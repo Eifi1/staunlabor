@@ -1,0 +1,141 @@
+{
+  "experiments": {
+    "wave": {
+      "refused": "This setting asks for pendulums shorter than 2 cm, which the page does not compute. Fewer pendulums, a longer cycle or fewer swings of the longest one help.",
+      "at": {
+        "row": "A row of pendulums hangs from a bar, the longest at one end, each next one a little shorter. A board holds them all out equally far and lets them go together.",
+        "pattern": "At first they swing together, then the row pulls apart into a wave, into snakes, into apparent chaos, into two, three, four groups – and after a minute they all swing in step again, as if nothing had happened."
+      },
+      "play": {
+        "title": "Let the row swing",
+        "hint": "The clock is running. Jump to a fraction of the cycle, or change how far the pendulums are let go from.",
+        "jump": "Jump to:",
+        "jumps": {
+          "2": "½ cycle",
+          "3": "⅓ cycle",
+          "4": "¼ cycle",
+          "1": "Whole cycle"
+        },
+        "amplitude": "Swing when let go",
+        "amplitude_hint": "The lengths are tuned for {{tuned}}°. Let go wider or narrower, the pendulums no longer quite meet again after a cycle.",
+        "pull_hint": "Or take a ball in the view from the end of the row with the mouse or a finger and pull the whole row aside. Letting go sets them all swinging.",
+        "time": "Time",
+        "cycles": "Cycles",
+        "spread": "Skew after one cycle"
+      },
+      "views": {
+        "top": "The row of pendulums from above: each bob as far out as it is swinging",
+        "side": "The row of pendulums from its end: all of them hang one behind the other from the same bar",
+        "top_caption": "From above",
+        "side_caption": "From the end of the row"
+      },
+      "change": {
+        "title": "Change the exhibit",
+        "hint": "The lengths follow from the cycle, from the swings of the longest pendulum and from the swing they are tuned for. Every change starts again.",
+        "count": "Number of pendulums",
+        "cycle": "Cycle Γ",
+        "cycle_hint": "After this time they all swing in step again.",
+        "swings": "Swings of the longest pendulum in Γ",
+        "swings_hint": "Each next pendulum swings once more in the same time.",
+        "tuned": "Tuned for",
+        "tuned_hint": "The swing the lengths are computed for. 0° is the textbook formula for small swings."
+      },
+      "figures": {
+        "longest": "Longest pendulum",
+        "shortest": "Shortest pendulum",
+        "period": "Period of the longest",
+        "spread": "Skew after one cycle",
+        "textbook": "Skew with the textbook formula"
+      },
+      "model": {
+        "intro": "No pendulum knows of the others. Each swings on its own, and the whole pattern is in the lengths.",
+        "period": "The period of a pendulum swinging a little depends on its length alone: four times as long, half as fast.",
+        "tuning": "The lengths are chosen so that in the cycle Γ the longest pendulum swings exactly N times, the next N + 1 times, the n-th N + n times. After Γ each has a whole number of swings behind it, and all stand where they were let go.",
+        "groups": "After a k-th of the cycle the n-th pendulum has made (N + n)/k swings. For k = 2 that is a whole number for one half of them and a half more for the other: two groups, opposite each other. For k = 3 three groups, for k = 4 four. The waves and snakes in between are the same at times that divide Γ less neatly.",
+        "wider": "What the textbook formula leaves out: a wider swing takes longer, by 1.7 % at 30°. So the row here is tuned for one swing with the exact period."
+      },
+      "symbols": {
+        "t0": "period of a small swing",
+        "length": "length of the pendulum, from the pivot to the middle of the bob",
+        "g": "gravitational acceleration, 9.81 m/s²",
+        "tn": "period of the n-th pendulum",
+        "cycle": "the cycle: the time until all swing in step again",
+        "swings": "swings of the longest pendulum in Γ",
+        "index": "the pendulum's number, counted from the longest: 0, 1, 2, …",
+        "k": "the fraction of the cycle: Γ/k",
+        "theta0": "the swing when let go",
+        "k_integral": "the complete elliptic integral of the first kind"
+      },
+      "sweet": {
+        "alone": "The trick is that there is none: no spring, no thread, no beat links the pendulums. The pattern is only what tuned lengths do – and so exactly as good as that tuning.",
+        "tuned": "This row is tuned for {{tuned}}°. Let it go wider or narrower and every pendulum is slow or fast by nearly the same share. After a cycle that comes to the most degrees for the short ones, which have more swings behind them: the row comes back skewed. The skew is measured in degrees of a swing, 360° being a whole one. Tuned by the textbook formula for small swings, the row would come back {{textbook}}° skewed at {{amplitude}}°."
+      },
+      "chart": {
+        "spread": "Skew after one cycle",
+        "amplitude": "Swing when let go",
+        "you": "You"
+      },
+      "computed": {
+        "system": "Each pendulum is one second-order equation, the plane pendulum's without friction, let go from rest.",
+        "theta": "the angle of the swing",
+        "theta_dd": "its angular acceleration",
+        "exact": "It has an exact solution in Jacobi's elliptic functions. For every frame the page computes every pendulum straight from the time, without stepping there – which is why it can jump to any moment of the cycle. As a check the engine solves the same equation step by step with the Runge–Kutta method; the two agree to a ten-millionth of a degree.",
+        "k": "the modulus, set by the swing when let go",
+        "cd": "Jacobi's elliptic function cn/dn",
+        "omega0": "the angular frequency of small swings",
+        "t": "the time since letting go",
+        "check": "As a check, computed here and now: the longest pendulum of this row, stepped for ten seconds, is at most {{apart}} degrees away from the exact solution."
+      }
+    },
+    "checks": {
+      "cases": {
+        "wave": {
+          "textbook_lengths": {
+            "title": "The lengths by the textbook's formula",
+            "setting": "Fifteen pendulums, a cycle of 60 s, the longest swinging 51 times in it; tuned for 0°, that is, by the formula for small swings.",
+            "reads": "A pendulum that swings exactly N + n times in the cycle Γ has the period Γ/(N + n); T = 2π√(L/g) gives its length.",
+            "why": "Checks how the row is tuned: the shortest pendulum swings 65 times in 60 s and is 21.1659 cm long. A miscounted number or another g would show here."
+          },
+          "tuned_lengths": {
+            "title": "Tuned for 15°",
+            "setting": "The page's row: fifteen pendulums, 60 s, the longest 51 times, tuned for 15°.",
+            "reads": "A swing of 15° takes longer than a small one by the factor 2K/π. For it to take Γ/(N + n) all the same, the pendulum is shorter by the square of that factor.",
+            "why": "Checks that the page tunes by the exact period, not by the textbook's formula: the longest pendulum is 34.0875 cm long. K is summed here as an integral, not by the arithmetic-geometric mean as in the engine.",
+            "step": "The first source gives the length from the small swing's period, the second the period of any swing: 4K, in units of √(L/g); the third defines K as an integral. So the small swing's period to put in is Γ/(N + n)·π/(2K)."
+          },
+          "together": {
+            "title": "Together again after a cycle",
+            "setting": "The page's row, let go at 15°; the clock at 60 s, one whole cycle.",
+            "reads": "In the cycle every pendulum has made a whole number of swings and stands where it was let go.",
+            "why": "Checks the page's clock over a whole minute: all fifteen stand at 15° again, none more than 10⁻¹²° off. The page computes each instant directly, without steps, so the sixtieth second is as exact as the first."
+          },
+          "third": {
+            "title": "A third of the way through the cycle",
+            "setting": "The page's row, let go at 15°; the clock at 20 s, a third of the cycle. Read at the second pendulum, which swings 52 times in the cycle.",
+            "reads": "The second pendulum has made 17⅓ swings. The exact solution of the pendulum's equation, with Jacobi's function sn, says where it stands a third of a swing after its release.",
+            "why": "Checks the shape of the swing between its turning points, not only how long it takes: −7.50807°, a little farther out than the half of 15° a cosine would give. sn is found here from its integral, not by the arithmetic-geometric mean as in the engine.",
+            "step": "The first source gives the solution in a time measured in units of √(L/g), in which a swing takes 4K. After 17⅓ swings the argument is 17⅓·4K + K = 35·2K + K/3, so by the second source sn = −sin φ with F(φ) = K/3; the third gives F as an integral."
+          },
+          "textbook_skew": {
+            "title": "Tuned by the textbook's formula",
+            "setting": "Fifteen pendulums, 60 s, the longest 51 times, tuned for 0° by the textbook's formula, but let go at 15°.",
+            "reads": "At 15° every swing takes longer by the factor 2K/π. The n-th pendulum manages only (N + n)·π/(2K) swings in the cycle; the shortest, with the most, falls behind the farthest.",
+            "why": "Checks the skew the page shows as its trick: the row comes back 21.5821° askew, the shortest pendulum that far behind the longest, in degrees of a swing.",
+            "step": "The first source gives the tuning, the second the period at 15°, the third K. In the cycle the n-th pendulum falls (N + n)(1 − π/(2K)) swings of 360° short; the shortest has c − 1 = 14 swings more than the longest."
+          }
+        }
+      },
+      "symbols": {
+        "cycle": "the cycle: the time until all swing in step again",
+        "swings": "swings of the longest pendulum in the cycle",
+        "index": "the pendulum's number, counted from the longest: 0, 1, 2, …",
+        "T0": "period of the smallest swing",
+        "theta_n": "angle of the n-th pendulum",
+        "sn": "Jacobi's elliptic function sn",
+        "omega0": "angular frequency of the smallest swing, √(g/L)",
+        "skew": "skew after a cycle, in degrees of a swing",
+        "count": "number of pendulums"
+      }
+    }
+  }
+}

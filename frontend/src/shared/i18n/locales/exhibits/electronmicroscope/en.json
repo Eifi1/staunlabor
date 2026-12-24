@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "electronmicroscope": {
+      "at": {
+        "waves": "A microscope cannot draw as finely as one likes. Every point becomes a small spot, at best just under half as wide as the wave one looks with. Anything smaller blurs away. A flu virus is smaller than any visible wave of light.",
+        "page": "Here the same thing lies under two microscopes: light on the left, electrons on the right, tiny particles that also behave like waves. You choose the thing, from a hair down to two atoms, and the colour of the light, the voltage of the electrons and the opening of their lens."
+      },
+      "view_scenes": "The same thing under the light microscope and under the electron microscope",
+      "view_sizes": "Seven things by size and the limits of light and electrons",
+      "view_opening": "Finest detail of the electron lens against its opening",
+      "by": {
+        "light": "Light",
+        "electrons": "Electrons"
+      },
+      "things": {
+        "hair": "Hair",
+        "blood": "Blood cell",
+        "bacterium": "Bacterium",
+        "flu": "Flu virus",
+        "mosaic": "Mosaic virus",
+        "dna": "DNA",
+        "atoms": "Atoms in graphene"
+      },
+      "sizes": {
+        "hair": "Hair, 80 µm thick",
+        "blood": "Red blood cell, 7.2 µm wide",
+        "bacterium": "Gut bacterium, 2 µm long",
+        "flu": "Flu virus, 100 nm wide",
+        "mosaic": "Tobacco mosaic virus, 18 nm thick",
+        "dna": "DNA, 2 nm thick",
+        "atoms": "Two atoms in graphene, 0.142 nm apart"
+      },
+      "play": {
+        "title": "Put something under both microscopes",
+        "hint": "Go from the hair to ever smaller things until light gives up. Then look for the best opening of the electron lens and try to separate two atoms.",
+        "scenes_caption": "The same thing at the same scale, drawn by hand and smeared as much as each microscope would smear it in this model. These are not real micrographs.",
+        "sizes_caption": "The things by size; equal distances are equal ratios. Dashed: the finest detail of each microscope. Coloured like the left circle: light is enough. Like the right one: only electrons. Empty: neither.",
+        "thing": "Thing",
+        "colour": "Colour of the light (wavelength)",
+        "colour_hint": "380 nm is violet, 550 nm green, 750 nm red.",
+        "voltage": "Voltage of the electrons",
+        "opening": "Opening of the electron lens",
+        "opening_hint": "Half the angle of the cone of rays. 17 mrad are about one degree.",
+        "lens": "Electron lens",
+        "lens_round": "round",
+        "lens_corrected": "with corrector",
+        "set_best": "Set the best opening",
+        "wave": "Wave of the electrons",
+        "shorter": "Times shorter than the light's",
+        "light_detail": "Light: finest detail",
+        "electron_detail": "Electrons: finest detail",
+        "finer": "Times finer than light",
+        "spread": "Spot of the wave",
+        "error": "Spot of the lens",
+        "best": "Best opening",
+        "status": {
+          "light": "Light separates down to {{detail}} nm: {{seen}}.",
+          "electrons": "Electrons separate down to {{detail}} nm: {{seen}}.",
+          "seen": {
+            "hidden": "too coarse, a blurred smudge at most",
+            "blurred": "only just separated, no clear shape",
+            "shape": "the shape can be seen"
+          },
+          "best": "The electron lens is open almost ideally.",
+          "narrow": "The electron lens is too narrow: now the wave sets the limit.",
+          "wide": "The electron lens is open too wide: now its own error sets the limit."
+        }
+      },
+      "model": {
+        "intro": "A lens turns every point into a small spot, because a wave that passes through an opening spreads out behind it. Two points can only just be separated if they lie this far apart:",
+        "limit": "The spot gets smaller the shorter the wave and the wider the cone of rays the lens takes in. Very good light microscopes work in oil and reach n·sin α = 1.4. Ernst Abbe's formula has 0.5 in place of 0.61.",
+        "virus": "Green light of 550 nm separates 240 nm in this way, violet light of 380 nm still only 166 nm. A flu virus measures about 100 nm. That is why no colour helps.",
+        "wave": "Electrons have a wavelength too, and the higher the voltage the shorter it is: 3.7 pm at 100 kV, about 150,000 times shorter than green light. The bracket allows for the electrons then moving at more than half the speed of light.",
+        "lens": "Electrons are steered with magnetic coils. A round magnetic lens bends the outer rays too strongly. Otto Scherzer showed in 1936 that this cannot be avoided in round lenses with a steady field and no charges in the beam. So every point becomes a second spot:",
+        "error": "Open twice as wide, this spot is eight times as broad. For the round lens the page takes 1.2 mm, the value of an instrument for 200 kV.",
+        "best": "A wide opening shrinks the spot of the wave and enlarges that of the lens. The picture is finest where both are equally wide: at 100 kV with the round lens at 6.6 mrad, which is 0.4 degrees. It then separates 0.34 nm.",
+        "thin": "The model only works out how much a picture blurs. But electrons get through a thing only if it is thin, mostly under 100 nm. A cell is cut into slices for this, or its surface is scanned with a scanning electron microscope. The samples mostly lie in a vacuum, and the electrons damage what they show: single atoms in biological samples cannot be seen directly at any voltage."
+      },
+      "computed": {
+        "larger": "Of the two spots the larger one counts. For light there is only the first, since the model takes the glass lens to be free of error.",
+        "smear": "For the drawing every thing is smeared with a bell curve of width σ. Between two points a distance d apart this leaves a gap that is still 71% as strong as the points themselves.",
+        "seen": "If the thing is smaller than the finest detail, it counts here as not seen; from three times that size its shape counts as visible. The three is our choice. For the bacterium the length counts, for the other things the width, for graphene the distance between two neighbouring atoms.",
+        "chosen": "For the lens with a corrector the page assumes a remaining error of 5 µm. That too is our choice: it gives 0.054 nm at 300 kV, close to the 0.047 nm that a group separated in a germanium crystal in 2009.",
+        "left_out": "Left out are the colour error from electrons of unequal speed, vibration, the noise of few electrons and the weak contrast of thin things. That only the larger spot counts is a simplification. For 200 kV our model gives 0.26 nm. A paper of 2005 got 0.28 nm from a similarly simple calculation, and 0.16 nm when it calculated with waves and readjusted the focus."
+      },
+      "sweet": {
+        "answer": "One takes a shorter wave. In light a flu virus stays a blurred smudge at most, because the finest detail is larger than the whole virus. The waves of electrons at 100 kV are about 150,000 times shorter.",
+        "lens": "In this model the picture still gets only about 700 times finer. That is due to the lens: a round magnetic lens has to stay almost shut, at 0.4 degrees, or its own error spoils the picture. A very good light objective in oil takes in rays up to 67 degrees. The electrons win despite the poor lens, because their wave is so much shorter.",
+        "corrector": "In 1998 a corrector was first demonstrated in an electron microscope that looks through the sample: extra lenses that are not round and cancel most of the error. The lens may then be open wider, 26 mrad at 100 kV in the model, and separates 0.09 nm: enough for two neighbouring atoms in graphene. Switching on the corrector alone and leaving the opening gains almost nothing.",
+        "history": "In 1932 Ernst Ruska and Max Knoll forecast a limit of 0.22 nm for their electron microscope. According to Ruska it was reached only 40 years later. Light too gets below its limit today, to about 20 nm, by tricks with glowing molecules.",
+        "electrons": "That electrons are waves too can be seen here:",
+        "bragg": "Atoms without a lens, only from the pattern behind them:",
+        "telescope": "The same limit in the sky:",
+        "stm": "Feeling atoms instead of looking at them:"
+      },
+      "chart": {
+        "wave": "Spot of the wave",
+        "round": "Spot of the round lens",
+        "corrected": "with corrector",
+        "axis": "Opening in mrad",
+        "caption": "Electron lens at 100 kV; on both axes equal distances are equal ratios. Falling: the spot of the wave. Rising: the spot of the lens, without a corrector (solid) and with one (dashed). Circles: the finest detail each lens allows."
+      },
+      "symbols": {
+        "d_wave": "spot of the wave: how far apart two points have to lie",
+        "lambda": "wavelength of the light or the electrons",
+        "n": "refractive index of what is in front of the lens, no unit (vacuum 1, oil 1.52)",
+        "alpha": "half the angle of the cone of rays, the opening",
+        "h": "Planck constant",
+        "m": "mass of the electron",
+        "e": "charge of the electron, without its sign",
+        "U": "voltage the electron has run through",
+        "c": "speed of light",
+        "d_lens": "spot due to the lens's error",
+        "Cs": "error of the lens (spherical aberration)",
+        "alpha_best": "best opening",
+        "d_best": "finest detail at the best opening",
+        "d": "finest detail in the picture",
+        "sigma": "width of the bell curve used for the drawing"
+      }
+    },
+    "checks": {
+      "cases": {
+        "electronmicroscope": {
+          "wave": {
+            "title": "300 kV: a wave of 1.970 pm",
+            "setting": "300 kV, opening 5.6 mrad.",
+            "reads": "The wavelength of the electrons.",
+            "why": "Tests the formula with relativity. Without the bracket it would be 2.24 pm."
+          },
+          "forecast": {
+            "title": "75 kV: Ruska's forecast of 1932",
+            "setting": "75 kV, opening 20 mrad.",
+            "reads": "The wavelength of the electrons.",
+            "why": "Tests the wave against the figure Ruska and Knoll put forward before their microscope was that fine. It does not allow for the lens's error.",
+            "step": "Ruska gives 2.2 Å for an opening of 0.02 rad. With d = λ/α, without the 0.61, the wave that belongs to it is 0.22 nm times 0.02, which is 4.4 pm."
+          },
+          "light": {
+            "title": "Light separates about 200 nm",
+            "setting": "Flu virus in blue-green light of 500 nm.",
+            "reads": "The finest detail of the light microscope.",
+            "why": "Tests the limit of light. The source rounds and names no colour; the model gives 218 nm here."
+          },
+          "round_lens": {
+            "title": "200 kV, round lens: about 0.25 nm",
+            "setting": "200 kV, round lens, opening 6.0 mrad.",
+            "reads": "The finest detail at the best opening.",
+            "why": "Tests the wave and the lens's error together. The source does not give the error of its lens; the model takes 1.2 mm."
+          },
+          "opening": {
+            "title": "200 kV: open 6 to 7 mrad",
+            "setting": "200 kV, round lens, opening 6.0 mrad.",
+            "reads": "The best opening.",
+            "why": "Tests where the two spots meet. It is compared with the middle, 6.5 mrad. The source adds the spots up a little differently."
+          },
+          "crossing": {
+            "title": "100 kV: the narrowest place, 0.343 nm",
+            "setting": "100 kV, round lens, opening 6.6 mrad.",
+            "reads": "The finest detail at the best opening.",
+            "why": "Tests the formula with the fourth root without using that formula.",
+            "step": "The source says that the larger of the two spots counts. It is worked out for many openings, and the smallest value is found by closing in on it."
+          }
+        }
+      },
+      "symbols": {
+        "electronmicroscope_lambda": "wavelength",
+        "electronmicroscope_h": "Planck constant",
+        "electronmicroscope_m": "mass of the electron",
+        "electronmicroscope_e": "charge of the electron, without its sign",
+        "electronmicroscope_U": "voltage",
+        "electronmicroscope_c": "speed of light",
+        "electronmicroscope_d": "finest detail",
+        "electronmicroscope_alpha": "opening: half the angle of the cone of rays",
+        "electronmicroscope_n": "refractive index of the oil in front of the lens, no unit",
+        "electronmicroscope_Cs": "error of the lens",
+        "electronmicroscope_dbest": "finest detail at the best opening",
+        "electronmicroscope_abest": "best opening"
+      }
+    }
+  }
+}

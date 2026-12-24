@@ -15,7 +15,7 @@ says so. Carman and Evans's paper on Eratosthenes' two earths did not arrive as
 a readable file and is not quoted.
 
 There is no time loop: the page draws the browser port
-(``simulate/eratosthenes.ts``), held to this engine by ``engine-cases.json``;
+(``simulate/eratosthenes.ts``), held to this engine by ``simulate/cases``;
 what is measured here is the engine's :func:`figures`. The expected values are
 the sources' numbers worked by hand, never the engine's functions.
 """

@@ -592,7 +592,7 @@ lie still 2.74 s after the start, heaped in the bottom.
 
 It is a time loop, some thirty thousand steps, so the page runs it, ported
 line for line (`features/experiments/simulate/pit.ts`), once per build, and the
-API sends only the pit's shape; `engine-cases.json` holds the port to the
+API sends only the pit's shape; `simulate/cases/` holds the port to the
 engine on three races (the default, hollow balls on the shortest run, blocks
 that slide on the longest) — exactly, not within a margin: balls knocking into
 balls is chaotic, and a last bit rounded the other way would part the two runs
@@ -677,7 +677,7 @@ is below the opening and beside it. The integral over the cross-section is a
 fixed rule of 288 points (twelve rings of equal area, 24 spokes, each node
 summed with the one opposite, so a ball on the axis feels exactly no sideways
 pull); the time loop is RK4 at 2 ms, ported to `simulate/elephant.ts` and held to
-the engine by `engine-cases.json` like the others.
+the engine by `simulate/cases/` like the others.
 
 **What it shows.** At 14.5 m/s out of the 10 cm trunk (410 m³ an hour) the
 default ball (15 cm, 30 g) floats with its centre 36 cm above the opening, its
@@ -1087,7 +1087,7 @@ time, fivefold or twentyfold; "Finish the drawing" draws the rest at once (to
 L₁·(p/(q·(1+d)))²`; the board's phase, both swings, the friction and the pen's
 length are sliders. **No route:** the build comes with `/experiments/defaults`
 and everything shown — the path and the figures — is the port's
-(`simulate/harmonograph.ts`), held to the engine by `engine-cases.json`;
+(`simulate/harmonograph.ts`), held to the engine by `simulate/cases/`;
 `write-test-fixtures.py` lists it as `UNROUTED`.
 
 **Left out, and said:** the board's swing in the second direction (a real board
@@ -2549,7 +2549,7 @@ the beat and the share. The nuts (15–40 mm) and the damping are sliders. The
 trick: the two shares over two beats, the sentence with beat and share, Rabi's
 formula, and the share along the arm. **No route**: the build comes with
 `/experiments/defaults` and everything shown is the port's
-(`simulate/spring.ts`), held to the engine by `engine-cases.json` (six cases:
+(`simulate/spring.ts`), held to the engine by `simulate/cases/` (six cases:
 every start, a hand with no coupling at a coarse step, detuned and damped, a
 far detuned mode scaled back); `write-test-fixtures.py` lists it as
 `UNROUTED`.
@@ -2744,7 +2744,7 @@ were in step). The
 count (1–7), the board's mass (0–2 kg) and the spread (0–3 %) are sliders.
 The trick's chart is R over two minutes from the scattered start, on the cans
 and on the table, run by the port. **No route**: the port's
-(`simulate/metronomes.ts`), held to the engine through `engine-cases.json`
+(`simulate/metronomes.ts`), held to the engine through `simulate/cases/`
 (five builds, the hand's three-of-five, the 70 s run to in-step).
 
 **Left out, and said:** the cans' mass, the board's friction (which, as he
@@ -9436,7 +9436,7 @@ never loads the digits. The defaults carry the page's first date, 15.07.1970
 (150770 from place 142 782, 15071970 not in the million). The fixture writer
 posts it, so `test_page_fixtures.py` computes the million once (5 s).
 
-**The chance** (the port `simulate/pi.ts`, held by `engine-cases.json`): for
+**The chance** (the port `simulate/pi.ts`, held by `simulate/cases/`): for
 random digits each of the `N − k + 1` places holds a `k`-digit string with
 `10^−k`; the finds are near enough Poisson, `P = 1 − e^(−(N−k+1)/10^k)`. A
 string that overlaps itself comes in clumps, so its first find waits longer:
@@ -10250,7 +10250,7 @@ Moon. A jump at `w` rises `w²/(2g)` in `2w/g`. Earth's `g` is standard
 gravity (the site's `constants.G`, which NASA's Earth sheet names), the
 Moon's 1.62 and Mars's mean 3.73 m/s² NASA's fact sheets'. Closed forms, no
 time loop: the page's port (`simulate/moon.ts`) is held to the engine by
-`engine-cases.json` (nine walkers, seven angles through the step's ends and
+`simulate/cases/` (nine walkers, seven angles through the step's ends and
 past them, ten gravities through the cap for three legs, sixteen flights).
 
 **What checking found while building it.** The brief's numbers came from a
@@ -29359,7 +29359,7 @@ twelve with the checks'. No sound, nothing stored, no course lesson. The preview
 stored in the wood, fog the leaves drink, that air fills one tube after another, frost and wind.
 
 **Checked by** `tests/unit/test_experiment_tree.py` (21 tests): every figure of the text, the closed forms against sums
-taken in steps, the limit against its neighbours, the refusals; `engine-cases.json` holds the port to thirteen trees.
+taken in steps, the limit against its neighbours, the refusals; `simulate/cases/` holds the port to thirteen trees.
 
 **Its checks** (six, all sourced): `pore` 145.5 bar against Venturas and others' 14.5 MPa; `ten_metres` 0.981 against
 0.99 bar; `predawn` 0.0981 against 0.096 ± 0.007 bar a metre; `foot` 62.0 against 59.8 µm; `noon` 11.7 against 11.0 bar
@@ -32347,7 +32347,7 @@ first of the rest (Marcel: "Prüffälle für alle Exponate ergänzen"), drafted 
 subagents with every quote fetched and found verbatim and run against the
 engine before they went in. `tests/unit/test_checks.py` holds every case to its
 tolerance; their runs take seconds, so the pages read them from
-`checks.json` (`scripts/write-checks.py`, held current by
+`checks/*.json` (`scripts/write-checks.py`, held current by
 `tests/unit/test_checks_file.py`).
 
 **Where the sources are thin**, and the cases say so: the hollow ball's
@@ -32679,7 +32679,7 @@ With the gyroscope every exhibit has its cases; a case with nothing to set
 (the overhang's furthest stack, the resonance's buckling rod) shows no button.
 
 **On the page** a section "Check it yourself" (`check-section.tsx`) lists the
-cases, each with its formula as an `Equation` (`check-formulas.ts`), both
+cases, each with its formula as an `Equation` (`checks/<exhibit>.ts`), both
 values to seven digits, the deviation, why the case would catch a mistake,
 and the sources linked and quoted. It is public and meant to teach (Marcel,
 the same day: "Wenn der Aufwand für Überprüfung getan wird kann der auch
@@ -32688,7 +32688,7 @@ gleich zu Lehrzwecken dienen").
 **Set it up** (Marcel, the same day, on a side agent's note that many cases
 used values no slider reached: "Regler erweitern"). Every case has a button
 that sets the exhibit above to it and scrolls up to it (`check-setting.ts`);
-its setting is in the page's own inputs, written into `checks.json` by the
+its setting is in the page's own inputs, written into `checks/<exhibit>.json` by the
 case's module. The page sets the build while it renders, and the twin, built
 anew for it, sets how it starts. For that the sliders grew:
 - **the sphere** a fourth "who pushes", **No hand**: the ball let go at a
@@ -32724,7 +32724,7 @@ engines import unchecks all of them, and so does a change to the cases. So
 the refactors of the engine (the audit's) go before an exhibit is checked,
 and a change after says which exhibits it unchecks. The browser ports in
 `simulate/` are not in the fingerprint: they are held to the engine by
-`engine-cases.json`, not by the check.
+`simulate/cases/`, not by the check.
 
 **Shared code out of the pendulum** (2026-11-22, Marcel's go-ahead while no
 exhibit was yet checked, so that every exhibit is unchecked once and for
@@ -32758,8 +32758,8 @@ and the harmonograph use it. Now:
 - The checks' `ENGINE` tuples are gone: the fingerprint walks from the check
   module alone, whose `import … as engine` names the same modules.
 
-Every number stayed to the bit: the four writers' files (`engine-cases.json`,
-the two `test-fixtures.json`, `checks.json`) came out unchanged, and the
+Every number stayed to the bit: the four writers' files (`simulate/cases/`,
+the two `test-fixtures.json`, `checks/*.json`) came out unchanged, and the
 check results agreed to the last bit. The commit unchecks all 35 exhibits
 with checks: arch, beats, bounce, cannon, chair, chaos, chladni, circuit,
 coil, cone, coriolis, coupled, cradle, diver, elephant, foucault, gyroscope,
@@ -32774,7 +32774,7 @@ modules (the same steps shared and the same ones left written out, chaos,
 coupled and peg calling `checkRun`), and `simulate/python.ts` holds the
 Python built-ins every port copies to the last bit (`roundHalfEven`, the
 degree conversions, `fmod`, Python's `%`, `copysign`), where each port had
-its own and the pendulum took its rounding from the sphere. `engine-cases.json`
+its own and the pendulum took its rounding from the sphere. `simulate/cases/`
 now carries what its cases were asked at (`inputs`, and each run's
 `duration_s` and sampling `every`), so `simulate.test.ts` no longer keeps
 copies of those lists; every number it held before stayed as it was.
@@ -32876,14 +32876,14 @@ below 1 cm/s.
    /experiments/race`, at about 45 ms with its velocities and accelerations
    written out; its pit runs in the browser). `tests/api/test_experiments_api.py` covers them.
 2. **The two loops in the browser.** Done 2026-11-07: `features/experiments/simulate/` (`sphere.ts`, `coil.ts`),
-   `scripts/write-experiments-cases.py` writing `engine-cases.json`,
+   `scripts/write-experiments-cases.py` writing `simulate/cases/`,
    `tests/unit/test_experiments_browser.py` and `simulate.test.ts`; the port
    agrees with the engine to 1.2·10⁻¹⁴ at worst, the coil's cases bit for bit.
    What follows was the plan: The sphere and the car have to answer a
    hand at 60 frames a second, so their steps are ported to TypeScript and run
    in the page (not a worker: a round trip per frame is the lag the port is for).
    They are held to the engine: a script writes
-   `engine-cases.json` (scripted drives and presses, the runs' samples), a
+   `simulate/cases/` (scripted drives and presses, the runs' samples), a
    backend test holds the file to the engine, and a frontend test holds the
    port to the file. The course's notes in Kurvenschmiede suggest generating a
    third port from one description instead of copying again; these two are small (six and
@@ -33462,7 +33462,7 @@ mean's error over the tosses against chance. "Ask everywhere" sweeps the window 
 arrow in the margin says so. A status line, four figures. **Nothing is held.** "The trick" lays
 one flash's curve over two flashes'. Topics atoms and quanta, technique; no lesson. **No route**: the
 defaults carry the start and the seed, the port (`simulate/atomclock.ts`) is held to the engine by
-`engine-cases.json`.
+`simulate/cases/`.
 
 **Checks**, 6, none derived: `toss`, 0.545 s (Weyers et al. 2018), within 0.5 %; `width`, 0.92 Hz
 (the same), within 2 %; `one`, 99.0 % at 5 Hz (Rabi's formula), exact; `two`, 43.0 % at 0.5 Hz
@@ -41222,7 +41222,7 @@ the side with tails for the speed, a thousand times slowed; the push over the sp
 figures, a status of five cases. A new tuning meets the cloud as it is; one heated before, which the light brakes ten times less well or
 worse than a slow atom, is told to be too fast for it, since it takes far longer than the brake time to cool. "The trick": the temperature over the tuning. **Nothing is held**: a button
 sets it. Six equations, twelve with the checks'. No route: the port (`simulate/lasercooling.ts`) is held to the engine by
-`engine-cases.json`, kick by kick. Left out, and said: sublevels, the beams' edges, collisions, gravity, any trap.
+`simulate/cases/`, kick by kick. Left out, and said: sublevels, the beams' edges, collisions, gravity, any trap.
 
 **Its checks** (six, `domain/checks/lasercooling.py`): `recoil`, 5.8845 mm/s; `limit`, 145.57 µK; `photons`, 7147 a millisecond by Steck's
 formula; `tuned`, 204 µK by Chang and others'; `sodium`, 235 µK against 240 measured in 1985, within 3 %; `stop`, 42 484 photons, derived.

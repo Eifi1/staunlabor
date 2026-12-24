@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "mars": {
+      "at": {
+        "sun": "In der Mitte steht die Sonne. Um sie laufen die Erde und, weiter aussen und langsamer, der Mars. Von der Erde startet eine Sonde: ein kurzer Stoss, danach zieht nur noch die Sonne an ihr.",
+        "miss": "Zuerst ist der Tag eingestellt, an dem die Erde den Mars überholt. Näher kommt er in diesem Modell nie: 78 Millionen Kilometer. Trotzdem verfehlt ihn die Sonde. Sie kreuzt seine Bahn, und er kommt dort erst 85 Tage später vorbei.",
+        "you": "Verschieben Sie den Starttag, bis sich beide treffen. Ändern Sie dann den Stoss: Kommt man mit mehr Kraft auch an anderen Tagen hin?"
+      },
+      "view_scene": "Die Sonne, die Bahnen von Erde und Mars und der Weg der Sonde",
+      "view_chart": "Abstand zwischen Sonde und Mars bei der Ankunft, über dem Starttag",
+      "view_trick": "Fahrplan: drei verschieden starke Stösse und eine Reise hin und zurück",
+      "play": {
+        "title": "Zum Mars starten",
+        "hint": "Stellen Sie den Starttag und den Stoss ein. «Nächster Bus» springt zum nächsten Tag, an dem die Sonde den Mars trifft.",
+        "bus": "Nächster Bus",
+        "nearest": "Mars am nächsten",
+        "sparing": "Sparsamster Stoss",
+        "day": "Starttag",
+        "day_unit": "Tage",
+        "day_hint": "Gezählt vom Tag, an dem die Erde den Mars überholt und er am nächsten ist; davor mit Minus. Die Marken stehen auf diesem Tag und auf dem nächsten Überholen, 780 Tage später.",
+        "push": "Stoss",
+        "push_hint": "So viel schneller als die Erde ist die Sonde, sobald sie deren Anziehung hinter sich hat, geradeaus in Flugrichtung der Erde. Die Marke ist der kleinste Stoss, der bis zur Marsbahn reicht: 2.95 km/s.",
+        "caption": "Das Bild ist so gedreht, dass die Erde immer rechts startet. Die Bahnen sind massstäblich, Sonne, Planeten und Sonde viel zu gross. Als getroffen gilt hier, wer höchstens einen Tag neben dem Mars ankommt, rund zwei Millionen Kilometer.",
+        "status_short": "Zu wenig Stoss: Die Sonde kehrt {{far}} Millionen Kilometer von der Sonne entfernt um. Die Marsbahn liegt bei 228.0 Millionen.",
+        "status_met": "Getroffen: Nach {{days}} Tagen kreuzt die Sonde die Marsbahn, und der Mars ist dort. Der nächste Bus fährt erst in {{next}} Tagen.",
+        "status_late": "Verfehlt: Nach {{days}} Tagen kreuzt die Sonde die Marsbahn, doch der Mars kommt dort erst {{gap}} Tage später vorbei. Beide sind {{km}} Millionen km auseinander. Der nächste Bus fährt in {{next}} Tagen.",
+        "status_early": "Verfehlt: Nach {{days}} Tagen kreuzt die Sonde die Marsbahn, doch der Mars war dort schon {{gap}} Tage vorher. Beide sind {{km}} Millionen km auseinander. Der nächste Bus fährt in {{next}} Tagen.",
+        "flight_tile": "Flug bis zur Marsbahn",
+        "ahead_tile": "Vorsprung des Mars beim Start",
+        "ahead_note": "Nötig sind {{lead}}°.",
+        "window_tile": "Von Bus zu Bus",
+        "orbit_tile": "Stoss aus 300 km Höhe",
+        "differs_tile": "Am Ziel anders als der Mars",
+        "wait_tile": "Warten auf den Rückflug",
+        "trip_tile": "Ganze Reise"
+      },
+      "scene": {
+        "earth": "Erde",
+        "mars": "Mars",
+        "probe": "Sonde",
+        "then": "Mars bei Ankunft",
+        "day": "Flugtag {{n}}",
+        "met": "Getroffen",
+        "apart": "{{km}} Mio. km daneben"
+      },
+      "chart": {
+        "caption": "Wie weit Sonde und Mars auseinander sind, wenn die Sonde die Marsbahn kreuzt. Nur an den Tagen des Busses geht die Linie auf null; der Punkt ist Ihr Starttag.",
+        "axis_gap": "Abstand, Mio. km",
+        "axis_day": "Starttag, vom Überholen an gezählt",
+        "bus": "Bus: {{day}}",
+        "none": "Mit diesem Stoss fährt kein Bus."
+      },
+      "trick": {
+        "caption": "Ein Fahrplan über drei Jahre: Mehr Stoss macht den Flug kürzer, doch alle starten fast am selben Tag. Unten eine Reise hin und zurück, der helle Balken ist die Wartezeit auf dem Mars.",
+        "days": "{{n}} Tage",
+        "nearest": "Mars am nächsten",
+        "both": "Hin und zurück",
+        "wait": "{{n}} Tage warten"
+      },
+      "model": {
+        "intro": "Eine Sonde, die von der Erde startet, fliegt nicht geradeaus. Sie läuft schon mit der Erde um die Sonne, mit rund 30 km/s, und ein Stoss nach vorn macht aus dem Kreis eine Ellipse, die weiter hinausreicht. Der sparsamste Weg berührt die Marsbahn gerade noch, genau auf der anderen Seite der Sonne. Walter Hohmann beschrieb ihn 1925. Gerechnet wird mit Kreisbahnen in einer Ebene.",
+        "flight": "Die Flugzeit ist die halbe Umlaufzeit der Ellipse. Sie folgt aus der Umlaufzeit der Erde nach Keplers drittem Gesetz: Wer im Mittel weiter von der Sonne entfernt ist, braucht länger.",
+        "flight_numbers": "Mit 150 und 228 Millionen Kilometern sind das 259 Tage.",
+        "lead": "So weit muss der Mars der Erde beim Start voraus sein: die halbe Runde der Sonde, weniger das Stück, das er in dieser Zeit selbst zurücklegt.",
+        "lead_numbers": "In 259 Tagen kommt der Mars um 136° weiter, also muss er 44° Vorsprung haben. Die schnellere Erde holt diesen Vorsprung in 96 Tagen auf: So lange vor dem Überholen fährt der Bus.",
+        "window": "Die Zeit von einem Überholen zum nächsten: Jeden Tag gewinnt die Erde ein kleines Stück auf den Mars, bis sie ihn einmal umrundet hat.",
+        "window_numbers": "Der Mars braucht für eine Runde 687 Tage. So vergehen von Bus zu Bus 780 Tage, 25.6 Monate. Rund sind es die 26 Monate im Titel.",
+        "push": "Der kleinste Stoss, mit dem die Ellipse bis zur Marsbahn reicht: so viel schneller als die Erde muss die Sonde sein.",
+        "orbit": "Was eine Rakete aus einer niedrigen Umlaufbahn dafür leisten muss. Die Quadrate der Geschwindigkeiten zählen sich zusammen, weil es um Energien geht.",
+        "push_numbers": "Es sind 2.95 km/s, ein Zehntel der Geschwindigkeit der Erde. Aus 300 km Höhe braucht es dafür 3.6 km/s, nur 0.4 km/s mehr, als um der Erde überhaupt zu entkommen.",
+        "wait": "Auch zurück fährt ein Bus, das Spiegelbild des Hinflugs. Bei der Landung ist die Erde dem Mars davongelaufen; warten muss man, bis sie ihm wieder gleich weit hinterherläuft. Die Formel gilt für den sparsamsten Flug.",
+        "wait_numbers": "Es sind 454 Tage. Hin, warten und zurück dauert 972 Tage, 2.7 Jahre. Wer nicht warten will, braucht einen Weg mit mehr Treibstoff.",
+        "real": "In Wirklichkeit sind die Bahnen leicht oval und gegeneinander geneigt. Der Mars ist 207 bis 249 Millionen Kilometer von der Sonne entfernt, und zwischen zwei Überholtagen liegen 764 bis 812 Tage. Darum wird jeder Flug einzeln gerechnet. Stoss und Richtung passt man dem Tag an, so ist ein echtes Startfenster einige Wochen breit. Im Jahr 2018 war die Raumsonde InSight 205 Tage unterwegs; hier dauert der Flug mit 3.15 km/s so lange.",
+        "cannon": "Warum ein Körper um die Erde oder die Sonne läuft, statt hinzufallen, zeigt ein anderes Exponat:",
+        "staging": "Woher eine Rakete ihren Stoss hat:",
+        "slingshot": "Wie man unterwegs ohne Treibstoff schneller wird:"
+      },
+      "computed": {
+        "system": "Alles steht in geschlossenen Formeln, nichts wird in kleinen Schritten nachgefahren. Die Planeten laufen gleichmässig auf Kreisen, ihre Umlaufzeiten folgen aus den Abständen. Aus dem Stoss ergibt sich die Ellipse und daraus der Ort, an dem sie die Marsbahn kreuzt.",
+        "ellipse": "Je stärker der Stoss, desto gestreckter die Ellipse. Die zweite Zeile sagt, bei welchem Winkel sie so weit von der Sonne entfernt ist wie der Mars.",
+        "time": "Keplers Gleichung: Über den Hilfswinkel E wird aus dem Ort auf der Ellipse die Zeit seit dem Start.",
+        "meeting": "In dieser Zeit rückt der Mars auf seinem Kreis vor. Der Winkel zwischen ihm und der Sonde ergibt den Abstand und die Tage, die er zu früh oder zu spät ist.",
+        "left_out": "Weggelassen sind die ovalen und geneigten Bahnen, die Anziehung der Planeten unterwegs, Stösse, die nicht geradeaus zeigen, Treffen erst nach dem fernsten Punkt der Ellipse und das Abbremsen am Mars."
+      },
+      "sweet": {
+        "trick": "Man zielt nicht auf den Mars, sondern auf den Ort, an dem er bei der Ankunft sein wird. Im sparsamsten Fall liegt dieser Ort beim Start genau hinter der Sonne. Der Fahrplan steht darum am Himmel und nicht bei der Rakete: Erst nach 780 Tagen stehen Erde und Mars wieder gleich zueinander.",
+        "push": "Mehr Kraft hilft wenig: Mit 5 km/s statt 2.95 dauert der Flug noch 129 Tage, halb so lang. Der Starttag verschiebt sich aber nur um 11 Tage. Bei jedem Stoss geradeaus bis 6 km/s liegt er in diesem Modell zwischen 98 und 82 Tagen vor dem Überholen. Und wer schneller fliegt, muss am Ziel stärker bremsen: 9.0 statt 2.6 km/s trennen die Sonde dann vom Mars.",
+        "back": "Auch die ganze Reise wird so kaum kürzer: 950 statt 972 Tage, wenn der Rückflug das Spiegelbild des Hinflugs ist. Was man unterwegs gewinnt, wartet man auf dem Mars ab."
+      },
+      "symbols": {
+        "TE": "Umlaufzeit der Erde, 365.256 Tage",
+        "TM": "Umlaufzeit des Mars",
+        "t": "Flugzeit bis zur Marsbahn",
+        "r1": "Abstand der Erde von der Sonne",
+        "r2": "Abstand des Mars von der Sonne",
+        "alpha": "Vorsprung des Mars vor der Erde beim Start",
+        "S": "Zeit von einem Überholen zum nächsten",
+        "dv": "Stoss: so viel ist die Sonde schneller als die Erde",
+        "vE": "Geschwindigkeit der Erde um die Sonne, 29.8 km/s",
+        "dv0": "Stoss aus der Umlaufbahn in 300 km Höhe",
+        "vf": "Fluchtgeschwindigkeit in 300 km Höhe, 10.93 km/s",
+        "v0": "Geschwindigkeit in dieser Umlaufbahn, 7.73 km/s",
+        "w": "Wartezeit auf dem Mars",
+        "theta": "Winkel um die Sonne vom Start bis zur Marsbahn",
+        "e": "Exzentrizität: wie gestreckt die Ellipse ist",
+        "E": "Hilfswinkel (exzentrische Anomalie)"
+      }
+    },
+    "checks": {
+      "cases": {
+        "mars": {
+          "flight": {
+            "title": "Halbe Runde zum Mars: 258.9 Tage",
+            "setting": "Die Sonde startet mit dem sparsamsten Stoss am Tag des Busses.",
+            "reads": "Die NASA rechnet in Jahren und Erdabständen: Die Ellipse ist im Mittel 1.261845 Erdabstände von der Sonne entfernt, eine Runde dauert 1.417454 Jahre, der einfache Weg die Hälfte, 0.70873 Jahre.",
+            "why": "Prüft die Flugzeit. Von Hand: 0.70873 · 365.25 = 258.86 Tage; die Seite hat 258.88. Die Quelle rechnet mit einem um weniger als ein Zehntausendstel kleineren Marsabstand."
+          },
+          "lead": {
+            "title": "Vorsprung des Mars: 44.35°",
+            "setting": "Die Sonde startet mit dem sparsamsten Stoss am Tag des Busses.",
+            "reads": "Der Winkel zwischen den beiden Körpern beim Start hängt nur vom Verhältnis ihrer Bahnradien ab.",
+            "why": "Prüft den nötigen Vorsprung mit den Abständen der NASA: 149.598 und 227.956 Millionen km geben 44.35°."
+          },
+          "push": {
+            "title": "Der sparsamste Stoss: 2.945 km/s",
+            "setting": "Die Sonde startet mit dem sparsamsten Stoss am Tag des Busses.",
+            "reads": "Die Erde läuft mit 29.785 km/s, die Sonde braucht am Anfang der Ellipse 32.730 km/s. Es fehlen also 2.945 km/s, rund 10 % der Bahngeschwindigkeit. Wikipedia nennt gerundet 2.9 km/s.",
+            "why": "Prüft den Stoss, bei dem die Ellipse die Marsbahn gerade berührt."
+          },
+          "window": {
+            "title": "Von Bus zu Bus: 779.9 Tage",
+            "setting": "Die Sonde nimmt den zweiten Bus, 780 Tage nach dem ersten.",
+            "reads": "Das Datenblatt der NASA nennt für den Mars eine synodische Umlaufzeit von 779.94 Tagen: So lange dauert es, bis er von der Erde aus wieder gleich steht.",
+            "why": "Prüft den Abstand der Busse. Die Seite hat 779.85 Tage, weil sie die Umlaufzeit des Mars aus den Abständen rechnet und nicht die gemessene nimmt."
+          },
+          "wait": {
+            "title": "Warten auf den Rückflug: 454 Tage",
+            "setting": "Die Sonde startet mit dem sparsamsten Stoss am Tag des Busses.",
+            "reads": "Bei der Ankunft ist die Erde dem Mars 75.14° voraus, beim Rückflug muss sie ihm 75.14° nachlaufen. Dafür muss sie 209.72° aufholen; für 360° braucht sie 2.13353 Jahre. Das gibt 1.2429 Jahre oder 454 Tage. Genauer gerechnet seien es 459, schreibt die Quelle.",
+            "why": "Prüft die Wartezeit. Von Hand: 1.2429 · 365.25 = 453.97 Tage; die Seite hat 454.23, beide auf Kreisbahnen gerechnet."
+          },
+          "fast": {
+            "title": "Mit 4 km/s: 154.97 Tage",
+            "setting": "Die Sonde startet mit 4 km/s, 90 Tage vor dem Überholen.",
+            "reads": "Keplers zweites Gesetz: Die Linie von der Sonne zum Körper überstreicht in gleichen Zeiten gleiche Flächen.",
+            "why": "Prüft die Flugzeit eines Stosses, der die Marsbahn schräg kreuzt, ohne Keplers Gleichung zu benutzen.",
+            "step": "Die Fläche von der Sonne bis zum Weg wird in 2000 Streifen aufsummiert, vom Start bis zum Kreuzen der Marsbahn. Am Start steht der Weg senkrecht zur Linie zur Sonne; dort überstreicht sie an einem Tag r₁ · v / 2. Fläche durch Fläche je Tag gibt die Tage."
+          }
+        }
+      },
+      "symbols": {
+        "mars_t": "Flugzeit bis zur Marsbahn",
+        "mars_alpha": "Vorsprung des Mars vor der Erde beim Start",
+        "mars_r1": "Abstand der Erde von der Sonne",
+        "mars_r2": "Abstand des Mars von der Sonne",
+        "mars_dv": "Stoss: so viel ist die Sonde schneller als die Erde",
+        "mars_S": "Zeit von einem Überholen zum nächsten",
+        "mars_TE": "Umlaufzeit der Erde, 365.256 Tage",
+        "mars_TM": "Umlaufzeit des Mars",
+        "mars_w": "Wartezeit auf dem Mars",
+        "mars_theta": "Winkel um die Sonne vom Start bis zur Marsbahn",
+        "mars_e": "Exzentrizität: wie gestreckt die Ellipse ist",
+        "mars_a": "mittlerer Abstand der Ellipse von der Sonne, in Erdabständen",
+        "mars_V1": "Geschwindigkeit der Sonde nach dem Stoss",
+        "mars_V0": "Geschwindigkeit der Erde um die Sonne",
+        "mars_beta": "Vorsprung der Erde vor dem Mars bei der Ankunft",
+        "mars_r": "Abstand der Sonde von der Sonne",
+        "mars_phi": "Winkel um die Sonne, vom Start an gezählt"
+      }
+    }
+  }
+}

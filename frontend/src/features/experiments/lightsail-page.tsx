@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/lightsail";
 import { ExhibitFrame } from "./exhibit-frame";
 import { LightsailComputed, LightsailModel, LightsailTrick } from "./lightsail-sections";
 import { DistanceChart, SailView } from "./lightsail-views";
@@ -54,6 +55,7 @@ export function LightsailPage() {
   return (
     <ExhibitFrame
       exhibit="lightsail"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.lightsail.at.push")}</p>

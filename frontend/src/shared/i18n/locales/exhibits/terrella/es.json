@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "terrella": {
+      "at": {
+        "globe": "Una pequeña esfera metálica con un imán dentro está en una gran esfera de vidrio llena de gas enrarecido.",
+        "stream": "Al pulsar un botón, una tensión lanza electrones contra la esfera, un viento solar artificial. Donde chocan con el gas cerca de la esfera, este brilla: alrededor de los polos, una aurora en miniatura.",
+        "magnet": "Si se cambia el campo magnético en el polo norte, el brillo se desplaza con él."
+      },
+      "play": {
+        "title": "Electrones sobre la terrella",
+        "hint": "Los electrones llegan por la izquierda. Haga el imán más fuerte o más débil, los electrones más rápidos o más lentos, e incline el imán: ¿dónde chocan ahora?",
+        "side_view": "La esfera de lado con las líneas de campo del imán, el anillo prohibido de Störmer y los electrones que llegan; {{struck}} impactos",
+        "pole_view": "Los impactos vistos desde encima del polo norte y desde debajo del polo sur",
+        "caption": "A la izquierda, de lado: los electrones desde la izquierda, las líneas de campo en color, el anillo prohibido de Störmer a trazos. A la derecha, los impactos vistos desde encima del polo norte y desde debajo del polo sur, con los círculos de 30° y 60° de latitud y la latitud de Störmer a trazos. Los electrones vuelan mucho más despacio que en realidad.",
+        "north": "Polo norte",
+        "south": "Polo sur",
+        "restart": "Empezar de nuevo",
+        "field": "Campo magnético en el ecuador de la esfera",
+        "field_hint": "La página empieza en 34 mT. Un imán más fuerte empuja los impactos hacia los polos.",
+        "energy": "Energía de los electrones",
+        "energy_hint": "La página empieza en 1 keV, unos 19 000 km por segundo. Los electrones más lentos se desvían más.",
+        "tilt": "Inclinación del imán",
+        "tilt_hint": "Positiva inclina el polo norte hacia los electrones, negativa lo aleja de ellos.",
+        "status": {
+          "flying": "{{sent}} electrones en camino, aún ningún impacto.",
+          "struck": "{{struck}} de {{sent}} electrones han alcanzado la esfera, ninguno más cerca del ecuador que {{lowest}}° de latitud. El límite de Störmer está en {{limit}}°.",
+          "open": "{{struck}} de {{sent}} electrones han alcanzado la esfera, el más bajo a {{lowest}}° de latitud. El imán es tan débil que Störmer no cierra ninguna latitud."
+        },
+        "gyro": "Girorradio en el ecuador",
+        "stormer": "Longitud de Störmer",
+        "limit": "Límite de Störmer",
+        "lowest": "Impacto más bajo",
+        "sent": "Electrones",
+        "struck": "Impactos"
+      },
+      "chart": {
+        "label": "Los {{count}} impactos según su latitud magnética",
+        "axis": "Latitud magnética: sur a la izquierda, norte a la derecha",
+        "caption": "Cuántos electrones chocan a cada latitud magnética, en franjas de 3°; a trazos, el límite de Störmer al norte y al sur."
+      },
+      "model": {
+        "intro": "Un campo magnético empuja al electrón de lado, nunca hacia delante ni hacia atrás: cambia su dirección, no su rapidez. La página sigue a cada electrón a lo largo de su trayectoria.",
+        "path": "La dirección de vuelo gira a lo largo del camino tanto más cuanto más fuerte es el campo transversal a la trayectoria y menor el momento. A 1 keV, γ = 1,002: casi sin relatividad todavía.",
+        "dipole_intro": "Fuera de la esfera, el imán de dentro actúa como un dipolo en su centro.",
+        "dipole": "El campo de un dipolo. En el ecuador de la esfera su intensidad es B₀, en sus polos el doble. La página da el imán por B₀: 34 mT son un momento de 42,5 A·m².",
+        "gyro_intro": "En un campo uniforme un electrón describiría un círculo.",
+        "gyro": "El girorradio, el radio de ese círculo. A 1 keV y 34 mT son 3,1 mm en el ecuador de la esfera y la mitad en sus polos.",
+        "stormer_intro": "Carl Størmer calculó adónde pueden llegar las partículas cargadas que vienen de muy lejos en el campo de un dipolo. La longitud que lo decide lleva hoy su nombre.",
+        "stormer": "La longitud de Störmer y el límite de Störmer: un electrón que viene de muy lejos nunca se acerca al centro más que r a la latitud magnética λ. La región prohibida es un anillo alrededor del ecuador. En la página C_st = 20 cm, cuatro veces el radio de la esfera; el anillo llega a 8,3 cm en el ecuador y toca la esfera a 42,3° de latitud.",
+        "rings": "Por eso los electrones solo alcanzan la esfera al norte y al sur de la latitud de Störmer. De los primeros 3000 electrones de la página chocan 40, 19 en el norte y 21 en el sur, todos entre 43,6° y 64,5° de latitud; los demás siguen volando. Como todos vienen del mismo lado, caen en manchas dentro de estas franjas.",
+        "tilt": "Si se inclina el imán 30° hacia los electrones, chocan 7 de 3000, todos en el norte entre 68° y 71°; inclinado al otro lado, chocan 9, todos en el sur. Un imán débil con electrones rápidos (5 mT, 5 keV) no cierra nada: entonces chocan 402 de 3000, hasta el ecuador."
+      },
+      "computed": {
+        "system": "La página calcula en radios de la esfera y el campo en unidades de B₀. Entonces una trayectoria solo depende de un número, κ = a/r_g0, el radio de la esfera en girorradios en el ecuador (15,9 a 1 keV y 34 mT), y de la inclinación del imán.",
+        "boris": "Un paso según Boris, como en los códigos de partículas de la física de plasmas: se gira la dirección y luego el electrón avanza h. Sin campo eléctrico el paso es un giro puro; la rapidez queda igual hasta las últimas cifras.",
+        "step": "El paso h es el más corto de dos: la dirección gira como mucho 0,1 rad por paso, y h es como mucho el 2 % de la distancia al centro. El giro usa la media h̄ del paso anterior y de este. Con la longitud de este paso solo, la magnitud conservada de Störmer se alejaba hasta que los electrones chocaban donde Störmer lo prohíbe.",
+        "integral": "La magnitud conservada de Störmer: el momento angular alrededor del eje del imán, incluida la parte del campo. Los pasos la mantienen en medio por ciento en cada impacto.",
+        "stream": "Los electrones salen 16 radios de la esfera a la izquierda del centro, todos con la misma energía, su dirección como mucho a 5,7° de la de la corriente, desde una ventana transversal a la corriente que crece con la longitud de Störmer. Los electrones de más afuera no alcanzan la esfera; la página no los lanza. Cada electrón saca sus números aleatorios de una semilla propia, así el n-ésimo electrón vuela siempre igual.",
+        "left_out": "Se omite: el gas, su brillo y la descarga que da a los electrones su energía (aquí simplemente la reciben, en lugar de ser acelerados por un campo); el campo eléctrico y la carga espacial de electrones e iones; los choques, que los desvían en la esfera de vidrio real; que el imán de una esfera real no es un punto. Supuesto, porque la construcción no está publicada: una esfera de 10 cm de diámetro, 34 mT en su ecuador, electrones de 1 keV."
+      },
+      "sweet": {
+        "trick": "El truco: el campo rodea el ecuador de la esfera con un anillo en el que no entra ningún electrón de fuera. Solo cerca de los polos, donde las líneas de campo entran en la esfera, pasan.",
+        "numbers": "Cuanto más fuerte el imán y más lentos los electrones, mayor la longitud de Störmer y más cerca de los polos el límite: 50,8° a 60 mT, 58,3° con electrones de 0,25 keV; a 17 mT y 1 keV solo 24,9°.",
+        "energy": "{{kev}} keV",
+        "latitude": "Límite de Störmer",
+        "field": "Campo magnético en el ecuador",
+        "yours": "Su imán",
+        "caption": "El límite de Störmer según la intensidad del imán, para electrones de 0,25, 1 y 5 keV; en vertical, su ajuste."
+      },
+      "symbols": {
+        "v_hat": "dirección de vuelo del electrón, un vector unitario",
+        "s": "camino a lo largo de la trayectoria",
+        "q": "carga del electrón, −e",
+        "p": "momento del electrón",
+        "B": "campo magnético",
+        "gamma": "factor de Lorentz",
+        "m": "masa del electrón",
+        "v": "velocidad",
+        "c": "velocidad de la luz",
+        "EK": "energía cinética",
+        "mu0": "constante magnética",
+        "r": "posición, desde el centro de la esfera",
+        "M": "momento magnético del imán",
+        "B0": "campo en el ecuador de la esfera",
+        "a": "radio de la esfera",
+        "rg": "girorradio",
+        "B_abs": "intensidad del campo transversal a la trayectoria",
+        "Cst": "longitud de Störmer",
+        "rg0": "girorradio en el campo B₀",
+        "r_abs": "distancia al centro",
+        "lambda": "latitud magnética",
+        "u": "dirección de vuelo antes y después del giro",
+        "x": "posición, en radios de la esfera",
+        "b": "campo en x, en unidades de B₀",
+        "kappa": "radio de la esfera en girorradios en el ecuador, a/r_g0",
+        "h": "longitud del paso",
+        "h_bar": "media del paso anterior y de este",
+        "p_phi": "momento angular alrededor del eje del imán, incluida la parte del campo",
+        "rho": "distancia al eje del imán",
+        "v_phi": "parte de la dirección de vuelo alrededor del eje"
+      }
+    },
+    "checks": {
+      "cases": {
+        "terrella": {
+          "gyroradius": {
+            "title": "El girorradio en el ecuador: 3,138 mm",
+            "setting": "La página al empezar: 34 mT en el ecuador de la esfera, electrones de 1 keV.",
+            "reads": "Para partículas relativistas r_c = p⊥/(|q|·B) = γ·m·v⊥/(|q|·B), γ el factor de Lorentz; vale también para las lentas. La energía cinética es la energía total γ·m·c² menos la energía en reposo m·c². La masa del electrón: 9,1093837139 · 10⁻³¹ kg.",
+            "why": "Comprueba el girorradio que muestra la página y del que saca κ. A mano: γ = 1 + 1 keV/(m·c²) = 1,00196, v = c·√(1 − 1/γ²) = 18,728 Mm/s, r = γ·m·v/(e·B) = 3,138 mm."
+          },
+          "dipole": {
+            "title": "El campo sobre la esfera a 50° de latitud: 56,49 mT",
+            "setting": "El imán inclinado 30° hacia los electrones; el campo sobre la esfera a 50° de latitud magnética.",
+            "reads": "El campo de un dipolo es B = μ₀/(4π)·[3r(m·r)/r⁵ − m/r³]; con el momento sobre el eje z, más sencillo H = |m|/(4π·r³)·(2·cos θ·r̂ + sin θ·θ̂).",
+            "why": "Comprueba el campo con el que calcula cada paso de cada trayectoria, en un lugar fuera de todos los ejes. A mano: en el ecuador B₀ = μ₀M/(4πa³) = 34 mT, a θ = 40° del polo B = B₀·√(4·cos²40° + sin²40°) = 34 mT · 1,6614 = 56,49 mT."
+          },
+          "stormer": {
+            "title": "La longitud de Störmer: 19,96 cm",
+            "setting": "La página al empezar.",
+            "reads": "El factor C_st = √(M·q·μ₀/(4π·γ·m·v)) tiene dimensiones de longitud y se llama longitud de Störmer; fija hasta dónde llega la región prohibida.",
+            "why": "Comprueba la longitud de Störmer de la página. A mano: M = 4π·a³·B₀/μ₀ = 42,5 A·m², γ·m·v = 1,7093 · 10⁻²³ kg·m/s, C_st = √(42,5 · 1,602 · 10⁻¹⁹ · 10⁻⁷/(1,7093 · 10⁻²³)) m = 19,96 cm, cuatro veces el radio de la esfera."
+          },
+          "ring": {
+            "title": "El impacto más bajo: 43,59° frente a los 42,28° de Störmer",
+            "setting": "La página al empezar; sus primeros 3000 electrones.",
+            "reads": "Una partícula que llega desde gran distancia nunca entra en una región prohibida interior cuyo borde es r = C_st·cos²λ/(1 + √(1 + cos³λ)), λ la latitud magnética y r la distancia al centro del dipolo.",
+            "why": "Comprueba las trayectorias con la teoría de Störmer: ningún impacto está más cerca del ecuador que la latitud de Störmer, y el más bajo de los 40 impactos de los primeros 3000 electrones queda 1,3° por encima (3,1 %). Se permite un 5 %, solo hacia arriba.",
+            "step": "El borde toca la esfera donde r = a: C_st·cos²λ/(1 + √(1 + cos³λ)) = a, con C_st = 19,96 cm y a = 5 cm resuelto por bisección, λ = 42,28°. Que el impacto más bajo se acerque a esta latitud desde arriba no lo escribe la fuente; ella da el borde."
+          },
+          "speed": {
+            "title": "La rapidez al final del vuelo más largo: 18,728 Mm/s",
+            "setting": "La página al empezar; el vuelo más largo de sus primeros 3000 electrones, 3161 pasos.",
+            "reads": "En un campo magnético estático sin campo eléctrico la fuerza de Lorentz es siempre perpendicular a la trayectoria, así que la rapidez de la partícula es constante. El paso de Boris: u′ = u + (u + u × h) × s, h = q′·B, s = 2h/(1 + h²), q′ = Δt·q/(2m).",
+            "why": "Comprueba que los pasos de la página no cambian la rapidez: tras 3161 pasos difiere en 4 · 10⁻¹⁴, el redondeo de las últimas cifras. A mano: v = c·√(1 − 1/γ²) = 18,728 Mm/s.",
+            "step": "Sin campo eléctrico el paso calcula (v_{k+1/2} − v_{k−1/2})/Δt = q/m·(v_{k+1/2} + v_{k−1/2})/2 × B: el cambio es perpendicular a la suma de las dos velocidades, luego |v_{k+1/2}|² − |v_{k−1/2}|² = (v_{k+1/2} − v_{k−1/2})·(v_{k+1/2} + v_{k−1/2}) = 0. La fuente no lo escribe; da el paso."
+          }
+        }
+      },
+      "symbols": {
+        "terrella_rc": "girorradio",
+        "terrella_gamma": "factor de Lorentz",
+        "terrella_m": "masa del electrón",
+        "terrella_v": "velocidad del electrón",
+        "terrella_q": "carga del electrón",
+        "terrella_B": "campo magnético",
+        "terrella_EK": "energía cinética",
+        "terrella_c": "velocidad de la luz",
+        "terrella_mu0": "constante magnética",
+        "terrella_M": "momento magnético del imán",
+        "terrella_a": "radio de la esfera",
+        "terrella_theta": "ángulo desde el polo del imán",
+        "terrella_B0": "campo en el ecuador de la esfera",
+        "terrella_Cst": "longitud de Störmer",
+        "terrella_lambda": "latitud magnética",
+        "terrella_vk": "velocidad antes y después de un paso",
+        "terrella_dt": "paso de tiempo"
+      }
+    }
+  }
+}

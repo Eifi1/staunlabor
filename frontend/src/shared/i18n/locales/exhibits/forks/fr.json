@@ -1,0 +1,145 @@
+{
+  "experiments": {
+    "forks": {
+      "at": {
+        "setup": "Deux fourchettes sont emboîtées par leurs dents, et un cure-dent est coincé entre les dents. Sa pointe est posée sur le bord d’un verre.",
+        "hangs": "Les fourchettes pendent à côté du verre, en l’air, et y restent. Poussées légèrement, elles se balancent et reviennent.",
+        "burn": "On peut même brûler la partie du cure-dent au-dessus du verre, jusqu’au bord : les fourchettes restent suspendues."
+      },
+      "view": "Le verre de côté, le cure-dent sur son bord et les deux fourchettes qui y pendent ; les cercles à la jonction des fourchettes et au bout des manches se laissent tirer",
+      "play": {
+        "title": "Suspendre les fourchettes",
+        "hint": "Tirez le cercle au bout des manches pour changer l’angle des fourchettes, et celui de la jonction pour les déplacer le long du cure-dent, ou utilisez les curseurs. Puis donnez-leur une petite poussée.",
+        "angle": "Angle des fourchettes sous le cure-dent",
+        "angle_hint": "À 0° les fourchettes prolongent le cure-dent, à 90° elles pendent à angle droit, au-delà elles s’éloignent du verre ; sous 0° les manches pointent vers le haut.",
+        "crossing": "Fourchettes depuis le bord",
+        "crossing_hint": "À quelle distance du bord les fourchettes tiennent le cure-dent ; le reste de ses {{length}} cm se trouve au-dessus du verre.",
+        "grip_handles": "Bout des manches : les flèches changent l’angle des fourchettes",
+        "grip_joint": "Jonction des fourchettes : les flèches la déplacent le long du cure-dent",
+        "nudge": "Pousser",
+        "still": "Au repos",
+        "burn": "Brûler",
+        "fresh": "Nouveau cure-dent",
+        "caption": "De côté, avec l’inclinaison au repos. Les deux fourchettes sont l’une derrière l’autre ; leurs manches passent de part et d’autre du verre. Le point, dès que vous avez essayé, est le centre de masse commun des fourchettes et du cure-dent ; la ligne tiretée est la verticale passant par le bord.",
+        "holds": "Ça tient : les fourchettes pendent au bord.",
+        "leans": "Ça ne tient que si le bord retient le cure-dent avec un coefficient de frottement d’au moins {{mu}} : au repos, il est incliné de {{tilt}}°, et seul le frottement l’empêche de glisser.",
+        "tips": "Ça bascule : le centre de masse est au-dessus du cure-dent. Aucune inclinaison ne l’amène sous le bord tant que le cure-dent y repose : les fourchettes se retournent et tombent.",
+        "where": "Le centre de masse pend {{depth}} cm sous le bord, juste sous le point où repose le cure-dent – en l’air, à côté du verre.",
+        "tilt": "Inclinaison, bout extérieur vers le bas",
+        "reach": "Les fourchettes dépassent du bord",
+        "back": "Les manches reviennent derrière le bord",
+        "depth": "Centre de masse sous le bord",
+        "period": "Période d’une petite oscillation",
+        "friction": "Frottement nécessaire au bord, μ"
+      },
+      "model": {
+        "intro": "Vus de côté, fourchettes et cure-dent forment un seul corps rigide qui repose sur un seul point : là où le cure-dent est posé sur le bord. Chaque partie est repérée depuis ce point, le long du cure-dent vers l’extérieur (x) et perpendiculairement, vers le haut tant qu’il est horizontal (z). Chaque fourchette est une tête (un bloc) et un manche (une tige) alignés ; les deux sont l’une derrière l’autre.",
+        "centre": "Le centre de masse commun est la moyenne des centres des parties, chacun pondéré par sa masse : deux fourchettes de {{fork}} g chacune et un cure-dent de {{pick}} g, {{total}} g en tout.",
+        "rest": "Suspendu au bord, le corps tourne jusqu’à ce que son centre de masse soit juste sous le bord, sur le fil à plomb qui passe par lui ; cela fixe l’inclinaison du cure-dent. Il ne peut pendre que tant que le centre est sous le cure-dent (z_S < 0). Ici il est {{depth}} cm sous le bord, et le cure-dent est presque horizontal, son bout extérieur {{tilt}}° plus haut.",
+        "inertia": "Le moment d’inertie par rapport au bord : celui de chaque partie autour de son centre, plus sa masse fois le carré de sa distance au bord (Steiner).",
+        "period": "Poussé, il oscille autour du bord comme un pendule pesant : plus son centre de masse est bas sous le bord, plus il est raide ; plus son moment d’inertie est grand, plus il est lent. Ici une oscillation dure {{period}} s.",
+        "friction": "Seul le frottement empêche le cure-dent de glisser le long du bord, et plus il est incliné, plus il en faut. Ici {{mu}} suffit, presque rien. Aucun frottement mesuré du bois sur le verre n’a été trouvé ; à partir de {{level}}, la page ne dit donc pas « Ça tient », mais avec quelle force le bord doit le retenir."
+      },
+      "symbols": {
+        "r_s": "où se trouve le centre de masse commun, depuis le bord",
+        "m_i": "masse d’une partie : tête ou manche d’une fourchette, le cure-dent",
+        "r_i": "où se trouve le centre de cette partie, depuis le bord",
+        "theta0": "inclinaison du cure-dent au repos, bout extérieur vers le bas",
+        "xz_s": "le centre de masse le long du cure-dent et perpendiculairement",
+        "d": "distance du centre de masse au bord",
+        "i_o": "moment d’inertie par rapport au bord",
+        "i_i": "moment d’inertie propre d’une partie autour de son centre",
+        "dist_i": "distance du centre de cette partie au bord",
+        "t_period": "période d’une petite oscillation",
+        "m": "masse des fourchettes et du cure-dent",
+        "g": "accélération de la pesanteur",
+        "mu": "coefficient de frottement statique entre cure-dent et bord",
+        "theta": "inclinaison du cure-dent, bout extérieur vers le bas",
+        "a": "de combien la poussée le fait osciller de chaque côté",
+        "t": "temps depuis la poussée"
+      },
+      "computed": {
+        "system": "Rien n’est calculé pas à pas ici : la page obtient le centre de masse, le repos et la période directement, dans votre navigateur, avec les mêmes formules que le moteur de calcul du site. Une poussée fait osciller les fourchettes de {{nudge}}° de chaque côté de leur repos ; une oscillation aussi petite est un cosinus :",
+        "swing": "L’inclinaison après une poussée : le repos plus un cosinus avec la période du pendule pesant.",
+        "check": "Les tests de la page confrontent le centre de masse à la moyenne pondérée des parties, l’inclinaison au fil à plomb passant par le bord, le repos à un minimum de l’énergie potentielle, la période à la formule du pendule pesant et à une oscillation calculée pas à pas par Runge-Kutta, et le cure-dent brûlé à une masse négative.",
+        "left_out": "Laissé de côté : le cure-dent qui glisse sur le bord (la page dit combien de frottement il faut pour le retenir) ; l’arrondi du bord ; l’amortissement de l’oscillation, si bien qu’ici elle continue jusqu’à ce que vous la mettiez au repos ; la rotation autour de la verticale et le balancement latéral, qu’une vue de côté ne voit pas ; le verre et la table sur le chemin des manches. La fourchette est une fourchette de table ZWILLING Nova telle que son fabricant l’indique, 20,5 cm et 38 g ; que sa masse soit répartie uniformément sur sa longueur et que sa tête soit un bloc de 6 cm de long et 1 cm de haut est supposé, tout comme le cure-dent : 6,5 cm et 0,13 g, en bouleau, 2 mm d’épaisseur."
+      },
+      "sweet": {
+        "below": "L’astuce : les fourchettes reviennent vers le verre et vers le bas. Leurs dents dépassent du bord de {{reach}} cm, et le bout des manches revient d’autant derrière lui, {{drop}} cm plus bas : le milieu de chaque fourchette pend sous le bord. Ainsi le centre de masse commun se trouve en l’air à côté du verre, {{depth}} cm sous l’unique point sur lequel tout repose, et il y pend comme un pendule. De quelque côté qu’on l’incline, le centre de masse monte, et il revient.",
+        "burn": "Brûler le cure-dent jusqu’au bord enlève ses {{inside}} cm au-dessus du verre, {{mg}} mg sur {{total}} g. Le centre de masse se déplace de {{shift}} µm et l’inclinaison de {{dtilt}}° – bien trop peu pour le voir.",
+        "down": "Si les fourchettes pendent plutôt tout droit, à 90° sous le cure-dent, elles l’inclinent de {{tilt}}°, bout extérieur vers le bas ; le bord doit alors le retenir avec un coefficient de frottement de {{mu}}. Manches vers le haut, le centre de masse est au-dessus du cure-dent et aucune inclinaison ne l’amène sous le bord : les fourchettes tombent."
+      },
+      "chart": {
+        "hint": "La hauteur du centre de masse au-dessus du bord en fonction de l’inclinaison du cure-dent, pour les fourchettes telles que vous les avez réglées et avec les manches relevés de {{up}}°. Il repose là où la courbe est la plus basse : une vallée tient, une colline bascule.",
+        "as_set": "Tel que réglé",
+        "up": "Manches relevés de {{up}}°",
+        "tilt": "Inclinaison du cure-dent, bout extérieur vers le bas",
+        "height": "Centre de masse au-dessus du bord"
+      }
+    },
+    "checks": {
+      "cases": {
+        "forks": {
+          "centre": {
+            "title": "Le centre de masse commun",
+            "setting": "Le montage de la page : la jonction des fourchettes à 5 cm du bord, les fourchettes à 60° sous le cure-dent.",
+            "reads": "Chaque fourchette, sa masse répartie uniformément, a son centre en son milieu, à 10,25 cm des dents ; le cure-dent, en son milieu. Le centre commun est la moyenne des trois, chacun pondéré par sa masse : R = Σ mᵢrᵢ / Σ mᵢ.",
+            "why": "Vérifie la somme de la page sur les têtes et les manches des fourchettes, chacun une partie à part, contre deux fourchettes entières et uniformes : le centre de masse est à 8,862 cm du bord."
+          },
+          "rest_tilt": {
+            "title": "L’inclinaison au repos",
+            "setting": "Le montage de la page, au repos.",
+            "reads": "Suspendu au bord, le centre de masse est sur le fil à plomb qui passe par lui. Tourné de θ, le centre est à x·cos θ + z·sin θ du bord à l’horizontale ; c’est nul pour tan θ = x/(−z).",
+            "why": "Vérifie l’inclinaison avec laquelle la page dessine les fourchettes : −0,787°, le bout extérieur un peu plus haut ; un signe faux les montrerait inclinées dans l’autre sens.",
+            "step": "Les sources disent que le centre de masse d’un corps suspendu est sur le fil à plomb passant par le point de suspension, sous lui. Le cure-dent tourne autour du bord jusqu’à ce que la distance horizontale du centre au bord soit nulle."
+          },
+          "stable": {
+            "title": "Une vallée, pas une colline",
+            "setting": "Les fourchettes pendant tout droit, à 90° sous le cure-dent, la jonction à 5 cm.",
+            "reads": "L’énergie potentielle est le poids fois la hauteur du centre de masse. En tournant autour du bord, le centre garde sa distance d : sa hauteur est −d·cos(θ − θ₀), la plus basse au repos, où V'' = m·g·d.",
+            "why": "Vérifie que le repos de la page est un minimum de l’énergie potentielle, d’où une poussée est ramenée : la courbure au repos, en différence seconde des hauteurs de la page, vaut m·g·d = 0,0850 N·m/rad. Un centre de masse au-dessus du bord donnerait le même nombre négatif.",
+            "step": "La source dit stable un équilibre où la dérivée seconde de l’énergie potentielle est positive. V(θ) = m·g·h(θ), et h = −d·cos(θ − θ₀) pour un corps qui tourne autour d’un point fixe à la distance d de son centre de masse."
+          },
+          "period": {
+            "title": "La petite oscillation",
+            "setting": "Le montage de la page, poussé.",
+            "reads": "Un corps rigide qui oscille autour d’un pivot est un pendule pesant : T = 2π·√(I_O/(m·g·r⊕)), r⊕ la distance de son centre de masse au pivot. Chaque fourchette est une tige mince autour de son bout à la jonction, m·ℓ²/3, déplacée au bord par le théorème de Steiner ; le cure-dent, une tige mince autour de son milieu, déplacée de même.",
+            "why": "Vérifie la période avec laquelle la page fait osciller les fourchettes, à partir des moments d’inertie propres des parties, contre des tiges entières autour de leur bout : 0,7186 s.",
+            "step": "Les sources donnent la période, les moments de la tige mince autour de son bout et de son centre, celui de la plaque autour de son centre et le théorème de Steiner. La hauteur de la tête, qu’une tige mince n’a pas, vient du (h² + w²)/12 de la plaque contre le w²/12 de la tige : m_k·h²/12 de plus."
+          },
+          "burnt": {
+            "title": "Brûlé jusqu’au bord",
+            "setting": "Le montage de la page, le cure-dent brûlé jusqu’au bord.",
+            "reads": "La partie au-dessus du verre, 1,5 cm de cure-dent, 30 mg, est retirée comme une masse négative en son milieu : R' = (m·R − m_in·r_in)/(m − m_in).",
+            "why": "Vérifie le cure-dent brûlé de la page : le centre de masse se déplace de 35,0 µm, surtout vers le bas, loin du cure-dent dont une partie manque. Trop peu pour changer quoi que ce soit de visible.",
+            "step": "La source compte un trou comme une masse négative. Brûlé, le cure-dent est l’entier moins sa partie au-dessus du verre, une tige uniforme de 1,5 cm dont le milieu est à 0,75 cm à l’intérieur du bord."
+          }
+        }
+      },
+      "symbols": {
+        "forks_R": "le centre de masse commun, depuis le bord",
+        "forks_mi": "masse d’une fourchette ou du cure-dent",
+        "forks_ri": "où se trouve son centre, depuis le bord",
+        "forks_d": "distance du centre de masse au bord",
+        "forks_theta0": "inclinaison du cure-dent au repos, bout extérieur vers le bas",
+        "forks_xz": "le centre de masse le long du cure-dent et perpendiculairement",
+        "forks_V": "énergie potentielle",
+        "forks_m": "masse des fourchettes et du cure-dent, 76,13 g",
+        "forks_h": "hauteur du centre de masse au-dessus du bord",
+        "forks_theta": "inclinaison du cure-dent",
+        "forks_IO": "moment d’inertie par rapport au bord",
+        "forks_Icm": "moment d’inertie d’une partie autour de son propre centre de masse",
+        "forks_a": "distance entre les deux axes",
+        "forks_Iend": "moment d’inertie d’une fourchette autour de ses dents",
+        "forks_mf": "masse d’une fourchette, 38 g",
+        "forks_l": "longueur d’une fourchette, 20,5 cm",
+        "forks_Icenter": "moment d’inertie du cure-dent autour de son milieu",
+        "forks_mt": "masse du cure-dent, 0,13 g",
+        "forks_L": "longueur du cure-dent, 6,5 cm",
+        "forks_Rb": "le centre de masse une fois brûlé",
+        "forks_min": "masse de la partie du cure-dent au-dessus du verre",
+        "forks_rin": "où se trouve son milieu, 0,75 cm à l’intérieur du bord"
+      }
+    }
+  }
+}

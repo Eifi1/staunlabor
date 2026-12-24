@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "vessels": {
+      "at": {
+        "fork": "Balról egy ér érkezik, és két ágra válik. Ön dönti el, milyen tág legyen mindhárom.",
+        "costs": "Szűk éren a szívnek nagy nyomással kell átpréselnie a vért. A tág érben sok vér fér el, és a vér fenntartása energiájába kerül a testnek. Valahol a kettő között a legolcsóbb az ér. Megtalálja a helyét?",
+        "model": "Az ötletet Cecil D. Murray írta le 1926-ban. Az oldal egy modellt mutat, körülbelül 1 mm tág erekre. Egy ember valamelyik konkrét eréről semmit sem mond."
+      },
+      "view_fork": "Egy két ágra váló ér a benne áramló vérrel",
+      "view_cost": "Mennyibe kerül a kiválasztott ér a tágassága szerint",
+      "view_drag": "Milyen erősen súrolja a vér a falat a tágasság szerint, két érre",
+      "scene": {
+        "label": "{{width}} mm, súrlódás {{drag}} Pa"
+      },
+      "chart": {
+        "up": "Költség µW-ban, 1 cm-re",
+        "along": "Az ér tágassága mm-ben",
+        "push": "Pumpálás",
+        "keep": "Fenntartás",
+        "sum": "Együtt",
+        "caption": "Mennyibe kerül a kiválasztott ér 1 cm-e azzal a vérrel, amelyet visz. A pont az Ön tágassága. Ha többe kerül, mint amennyit a kép mutat, a felső szélen áll."
+      },
+      "drag": {
+        "up": "Súrlódás a falon Pa-ban",
+        "along": "Az ér tágassága mm-ben",
+        "narrow": "túl szűk: táguljon",
+        "wide": "túl tág: szűküljön",
+        "caption": "Erős vonal: ér percenként 2,5 mL vérrel. Halvány vonal: ág ennek a felével. Mindkettő ott a legolcsóbb, ahol a szaggatott vonalat metszi."
+      },
+      "play": {
+        "title": "A legolcsóbb tágasság keresése",
+        "hint": "Válasszon egy eret, és változtassa a tágasságát, amíg a fala zöld nem lesz. Aztán jöhet a következő. Az alatta lévő gombok mindhármat egyszerre állítják be.",
+        "vessel": "Melyik ér?",
+        "parts": {
+          "trunk": "Törzs",
+          "upper": "Felső ág",
+          "lower": "Alsó ág"
+        },
+        "rules_label": "Mindhárom tágasság beállítása egy szabály szerint",
+        "rules": {
+          "cubes": "Legolcsóbb (3)",
+          "coronary": "Mint a szívnél (2,39)",
+          "squares": "Azonos felület (2)"
+        },
+        "half": "Felezés",
+        "width": "Tágasság",
+        "width_hint": "A kiválasztott ér belső átmérője.",
+        "flow": "Vér a törzsben",
+        "flow_hint": "Ennyi folyik át, akármilyen tágak az erek. A modell az áramlást rögzíti.",
+        "share": "Ebből a felső ágba",
+        "share_hint": "A többi az alsó ágon folyik át.",
+        "caption": "Okkersárga fal: túl szűk. Kék fal: túl tág. Zöld fal: a legolcsóbb tágasság. A pontok 40-szer lassabban futnak, mint a vér, a nagyon gyorsak még lassabban.",
+        "fork_title": "Az elágazás",
+        "push_tile": "Pumpálás",
+        "keep_tile": "A vér fenntartása",
+        "drag_tile": "Súrlódás a falon",
+        "speed_tile": "A vér sebessége",
+        "drop_tile": "Nyomásveszteség",
+        "drop_note": "a legolcsóbb tágasságnál lévő érték {{times}}-szerese",
+        "trunk_cube_tile": "A törzs tágasságának köbe",
+        "branch_cubes_tile": "Az ágak tágasságának köbei, együtt",
+        "exponent_tile": "Az elágazás kitevője",
+        "no_exponent": "nincs: az egyik ág olyan tág, mint a törzs, vagy tágabb",
+        "status": {
+          "narrow": "{{name}}: túl szűk. A pumpálás túl drága, egy centiméter {{more}} %-kal többe kerül a szükségesnél. A vér {{drag}} Pa erővel súrolja a falat.",
+          "wide": "{{name}}: túl tág. A fenntartás túl drága, egy centiméter {{more}} %-kal többe kerül a szükségesnél. A vér {{drag}} Pa erővel súrolja a falat.",
+          "best": "{{name}}: a legolcsóbb tágasság. A vér {{drag}} Pa erővel súrolja a falat.",
+          "fork": "Az egész elágazás {{more}} %-kal többe kerül a szükségesnél.",
+          "fork_best": "Mindhárom jó: az ágak tágasságának köbei együtt körülbelül a törzs tágasságának köbét adják."
+        }
+      },
+      "sweet": {
+        "feel": "Egyetlen ér sem ismeri az egész hálózat tervét. A modellben nincs is rá szüksége. A legolcsóbb tágasságnál a vér minden falat egyformán súrol, itt 1,5 Pa erővel, akár sok folyik át, akár kevés. Elég tehát egy szabály: ha erősebben súrol, tágulj. Ha gyengébben, szűkülj.",
+        "answer": "A valódi artériákban is nagy szava van a súrlódásnak abban, milyen tágak, azonnal is, hosszú távon is. Ezt kísérletek jól igazolják. Ott azonban nem mindenütt egyforma. Embereknél átlagosan 1,1–1,3 Pa-t mértek a nyaki verőérben, 0,3–0,5 Pa-t a felkar és a comb artériáiban; állatoknál nagyjából 1–5 Pa-t a legkisebb artériákban.",
+        "nearly": "Egy érnek nem kell pontosan eltalálnia a tágasságot, mert a legolcsóbb pont körül a görbe lapos. Tizennyolc vizsgálat közös elemzése a szív artériáira 3 helyett 2,39-es kitevőt talált. Ha a vér két egyenlő részre oszlik, egy ág így 0,79 helyett 0,75-ször olyan tág, mint a törzs. Ebben a modellben egy ilyen elágazás csak 0,8 %-kal kerül többe a legolcsóbbnál."
+      },
+      "model": {
+        "intro": "Minden érszakasz kétszer kerül valamibe: a vérnek át kell jutnia rajta, és a benne lévő vért fenn kell tartani. Az egyik a tág erek mellett szól, a másik a szűkek mellett.",
+        "cost": "Balra a pumpálás teljesítménye Hagen és Poiseuille törvénye szerint, jobbra a vér fenntartásáé. A pumpálás a tágasság negyedik hatványával lesz olcsóbb, a fenntartás a másodikkal drágább.",
+        "prices": "A vér itt 3,5 mPa·s. Az, hogy mennyibe kerül a fenntartása, itt feltevés: λ úgy van megválasztva, hogy a legolcsóbb súrlódás 1,5 Pa legyen. Ezt az értéket Reneman és Hoeks az elmélet értékeként említi. Ez 643 W/m³. A tágasságok aránya nem függ tőle.",
+        "best": "Az ér ott a legolcsóbb, ahol a fenntartás pontosan kétszer annyiba kerül, mint a pumpálás. Az áramlás ekkor a tágasság köbével nő: nyolcszor annyi vérhez csak kétszer olyan tág ér kell.",
+        "flat": "Percenként 2,5 mL-hez ez 1,00 mm, a feléhez 0,79 mm. Az egyötöddel szűkebb ér 24 %-kal, az egyötöddel tágabb 12 %-kal kerül többe.",
+        "cubes": "Ami a törzsön érkezik, az ágakon folyik tovább. Ha mindhárom a legolcsóbb, az ágak tágasságának köbei együtt a törzs tágasságának köbét adják. Ez Murray törvénye.",
+        "drag": "Ilyen erősen súrolja a vér a fal minden négyzetméterét. A legolcsóbb tágasságnál az áramlás kiesik a képletből: a súrlódás minden érben egyforma.",
+        "measured": "Az egész testre a törvény nem érvényes. Reneman és Hoeks mérésekből arra következtet, hogy a kitevő változik, talán a nagy artériák 2-esétől a legkisebbek körülbelül 3-asáig. A 2-es kitevőnél a keresztmetszet ugyanakkora marad, és vele a sebesség is.",
+        "plants": "A növények is csövekben vezetik a vizet. Katherine McCulloh és szerzőtársai összetett levelekben és kúszónövényekben általában egyezést találtak a törvénnyel. A tűlevelűek fájában nem találtak: ott a csövek a fát is tartják.",
+        "half": "Feleakkora tágasság ugyanolyan áramlásnál azt jelenti, hogy minden centiméteren 16-szor akkora nyomás vész el. Ez az ér ekkor 5,5-szer annyiba kerül, mint a legolcsóbb. Egy testben az áramlásnak nem kell változatlannak maradnia.",
+        "heart": "Miért folyik a vér két szívverés között is:",
+        "lung": "Újra meg újra elágazó csövek, vér helyett levegővel:",
+        "tree": "Hogyan emelkedik a víz a fa csöveiben:"
+      },
+      "computed": {
+        "closed": "Minden érhez elegendők a kész képletek, időlépések nélkül. A számítás a törzs és az ágak 1–1 cm-ére szól.",
+        "exponent": "Három tágassághoz az oldal ismételt felezéssel keresi meg azt az x kitevőt, amellyel a számítás kijön. Fordítva: egy kitevő megadja, milyen tág lesz egy ág a vér rá eső részéhez. Így állítja be az ágakat a három gomb.",
+        "assumed": "A törzs mindhárom gombnál a legolcsóbb tágasságát kapja. Itt az számít a legolcsóbbnak, ami legfeljebb 1,5 %-kal tér el tőle; ez kevesebb mint 0,1 %-kal kerül többe.",
+        "left_out": "Kimarad a pulzus, a rugalmas fal, a szűk erekben és gyors áramlásnál hígabbá váló vér, magának az elágazásnak a vesztesége, az örvények és az ágak szöge."
+      },
+      "symbols": {
+        "P": "Egy érszakasz költsége, teljesítmény",
+        "Q": "Áramlás, a vér másodpercenként",
+        "r": "Az ér sugara, a tágasság fele",
+        "r_best": "Az ér legolcsóbb sugara",
+        "l": "A szakasz hossza",
+        "mu": "A vér viszkozitása",
+        "lambda": "Egy köbméter vér fenntartásának teljesítménye",
+        "Q0": "Áramlás a törzsben",
+        "Q12": "Áramlás az ágakban",
+        "d0": "A törzs tágassága",
+        "d12": "Az ágak tágassága",
+        "tau": "Súrlódás a falon (nyírófeszültség)",
+        "x": "Az elágazás kitevője"
+      }
+    },
+    "checks": {
+      "cases": {
+        "vessels": {
+          "cost": {
+            "title": "Mennyibe kerül egy 1,4 mm-es törzs",
+            "setting": "Percenként 2,5 mL, a törzs 1,4 mm tág.",
+            "reads": "Az összeg, ahogy a Wikipédia Murray nyomán írja: 0,64 µW a pumpálásra és 9,90 µW a fenntartásra, együtt 10,54 µW centiméterenként.",
+            "why": "Egy ér mindkét költségét ellenőrzi."
+          },
+          "drag": {
+            "title": "Mindenütt ugyanaz a súrlódás",
+            "setting": "Percenként 2,5 mL, mindhárom ér a legolcsóbb tágasságánál.",
+            "reads": "Alarcón, Byrne és Maini: a súrlódás a fenntartás és a viszkozitás szorzatának gyöke. 643 W/m³ és 3,5 mPa·s esetén ez 1,5 Pa.",
+            "why": "A súrlódást ellenőrzi a felső ágban, amely csak a vér felét viszi."
+          },
+          "young": {
+            "title": "Két egyforma ág: 1,26",
+            "setting": "Percenként 2,5 mL, fele-fele az ágakba.",
+            "reads": "Thomas Young szabálya a 19. század elejéről: két egyforma ághoz a 2 köbgyökével, azaz 1,26-szor tágabb törzs tartozik.",
+            "why": "A legolcsóbb tágasságok arányát ellenőrzi."
+          },
+          "half": {
+            "title": "Feleolyan tág: 16-szoros nyomás",
+            "setting": "Percenként 2,5 mL, a törzs 0,498 mm-rel feleolyan tág, mint a legolcsóbb.",
+            "reads": "Az ellenállás a sugár negyedik hatványával csökken. Fele tágasságnál 16-szor akkora.",
+            "why": "A nyomásveszteséget ellenőrzi.",
+            "step": "Ugyanolyan áramlásnál a nyomásveszteség annyiszor nagyobb, ahányszor az ellenállás. 1 osztva ½ negyedik hatványával 16."
+          },
+          "least": {
+            "title": "A legmélyebb pont, próbálgatással",
+            "setting": "Percenként 2,5 mL, a törzs a legolcsóbb, 0,997 mm-es tágasságánál.",
+            "reads": "Kézzel tágasságokat próbálunk ki, és a tartományt egyre szűkítjük. Centiméterenként 7,52 µW-nál kevesebb nincs.",
+            "why": "Azt ellenőrzi, hogy a legolcsóbb tágasság valóban a legolcsóbb, és hogy ott a pumpálás a költség harmada.",
+            "step": "Az oldal a pumpálás költségének háromszorosát veszi a legolcsóbb tágasságnál. Ez csak akkor lehet a legmélyebb pont, ha a fenntartás ott pontosan kétszer annyiba kerül."
+          },
+          "coronary": {
+            "title": "Elágazás, mint a szívnél",
+            "setting": "Percenként 2,5 mL, fele-fele, a törzs 0,997 mm, az ágak 0,746 mm tágak.",
+            "reads": "Tizennyolc vizsgálat közös elemzése a szív artériáira 2,39-es kitevőt talált. Ebben a modellben egy ilyen elágazás 0,81 %-kal kerül többe a legolcsóbbnál.",
+            "why": "Az egész elágazás többletköltségét ellenőrzi.",
+            "step": "Az ágak a 2 −1/2,39-edik hatványaszor, azaz 0,748-szor olyan tágak, mint a törzs. A költségképlet ad egy összeget rájuk és egyet a legolcsóbb elágazásra; ezt a kettőt hasonlítjuk össze."
+          }
+        }
+      },
+      "symbols": {
+        "vessels_P": "Egy érszakasz költsége, teljesítmény",
+        "vessels_Pmin": "A legkisebb teljesítmény",
+        "vessels_l": "A szakasz hossza",
+        "vessels_Q": "Áramlás, a vér másodpercenként",
+        "vessels_r": "Az ér sugara",
+        "vessels_mu": "A vér viszkozitása",
+        "vessels_lambda": "Egy köbméter vér fenntartásának teljesítménye",
+        "vessels_tau": "Súrlódás a falon (nyírófeszültség)",
+        "vessels_d0": "A törzs tágassága",
+        "vessels_d1": "Egy ág tágassága",
+        "vessels_p": "Nyomásveszteség a legolcsóbb tágasságnál",
+        "vessels_ph": "Nyomásveszteség a fele tágasságnál",
+        "vessels_k": "Az elágazás többletköltsége"
+      }
+    }
+  }
+}

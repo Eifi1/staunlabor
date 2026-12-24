@@ -1,0 +1,205 @@
+{
+  "experiments": {
+    "sandpile": {
+      "at": {
+        "heap": "La arena cae sobre un montón. Este se hace más alto y más ancho, pero no más empinado: donde la ladera es demasiado empinada, algo resbala, unas veces poco y otras mucho.",
+        "play": "Aquí vierte usted. Haga el montón pequeño y grande, seco y mojado, y compare su pendiente. La segunda imagen es un modelo sencillo hecho de celdas. Allí cae un grano tras otro, y cada uno provoca un deslizamiento o ninguno."
+      },
+      "view_heap": "Un montón de arena en sección, con el ángulo en su pie",
+      "view_slope": "La pendiente máxima del montón según su altura, seco y como está ajustado",
+      "view_trick": "Un bloque pequeño y uno grande en la misma ladera, cada uno con el tirón cuesta abajo y el rozamiento",
+      "view_grid": "Una cuadrícula de celdas vista desde arriba, cada una con entre cero y tres granos",
+      "view_level": "Cuántos granos hay de media en una celda mientras van cayendo",
+      "view_sizes": "Con qué frecuencia aparecen los deslizamientos de cada tamaño, en ejes logarítmicos",
+      "scene": {
+        "high": "Altura {{height}}",
+        "in_cell": "granos en la celda",
+        "last_slide": "último deslizamiento"
+      },
+      "chart": {
+        "axis_slope": "pendiente",
+        "axis_height": "altura del montón",
+        "dry": "seca",
+        "caption_slope": "La pendiente máxima con la que aguanta el montón, según su altura. Línea continua: su arena; a trazos: la misma arena seca. 90° significa que se tiene como una pared.",
+        "axis_level": "granos por celda",
+        "axis_grains": "granos caídos",
+        "endless": "cuadrícula sin fin",
+        "caption_level": "Lo llena que está la cuadrícula, grano a grano. Sombreado: desde aquí se cuentan los deslizamientos.",
+        "axis_share": "parte de los deslizamientos",
+        "axis_size": "tamaño: cuántas veces vuelca una celda",
+        "not_yet": "Aún no se ha contado ninguno.",
+        "caption_sizes": "Con qué frecuencia aparecen los deslizamientos de cada tamaño, con ambos ejes logarítmicos. Se cuentan desde que la cuadrícula está llena. La recta aparece tras 1000 deslizamientos; sigue los puntos hasta una cuarta parte de las celdas."
+      },
+      "trick": {
+        "pull": "tirón cuesta abajo",
+        "grip": "rozamiento máximo",
+        "caption": "Dos bloques de arena en una ladera de 34°, el grande cuatro veces más pesado. En cada uno, el tirón y el rozamiento máximo son igual de largos: ambos aguantan por poco."
+      },
+      "play": {
+        "title": "Verter hasta que resbale",
+        "hint_heap": "Deje caer la arena, o ajuste usted la altura. Después, mójela.",
+        "hint_grid": "Llene la cuadrícula y añada después granos sueltos.",
+        "view": "Lo que ve",
+        "view_heap": "Montón",
+        "view_grid": "Cuadrícula",
+        "wet_it": "Mojar",
+        "dry_it": "Secar",
+        "one": "+1 grano",
+        "thousand": "+1000 granos",
+        "fill": "Llenar",
+        "height": "Altura del montón",
+        "grip": "Agarre del agua",
+        "grip_hint": "Con qué fuerza mantiene el agua unidos los granos, sin importar cuánto apriete la arena de encima. 0 es seco; la marca: 600 Pa, medidos en una arena mojada.",
+        "repose": "Ángulo de reposo, en seco",
+        "repose_hint": "Lo empinado que queda el material seco. La marca: 34°, arena seca. El trigo queda a 27°, la piedra triturada a 45°.",
+        "caption_heap": "El montón en sección. A trazos: la misma arena con la mitad y un cuarto de la altura, a partir de 2 cm. La escala cambia con la altura; la barra de abajo a la derecha dice cómo. Se vierte cada vez más deprisa.",
+        "caption_grid": "La cuadrícula desde arriba: cuanto más intenso el color, más granos. En otro color, las celdas que volcaron con el último grano.",
+        "slope": "Pendiente",
+        "friction": "Coeficiente de rozamiento µ",
+        "width": "Anchura en el pie",
+        "width_note": "en una pared, la que se quiera",
+        "sand": "Cantidad de arena",
+        "upright": "Se tiene como pared hasta",
+        "side": "Celdas",
+        "since_full": "Contado desde que la cuadrícula está llena",
+        "level": "Granos por celda",
+        "level_note": "cuadrícula sin fin: {{endless}}",
+        "mean": "Vuelcos por grano",
+        "mean_note": "calculado: {{mean}}",
+        "largest": "Mayor deslizamiento",
+        "none": "Granos sin deslizamiento",
+        "tau": "Caída de la recta τ",
+        "tau_note": "cuadrícula sin fin: {{endless}}",
+        "status": {
+          "growing_dry": "El montón crece. Su ladera sigue a {{slope}}°.",
+          "growing_wet": "El montón crece, y su ladera se va aplanando.",
+          "growing_wall": "El agua aún sostiene la arena como una pared.",
+          "dry": "Seco: {{height}} de alto, {{width}} de ancho, {{slope}}° de pendiente. Con el doble de altura no sería más empinado.",
+          "wet": "Mojado: {{height}} de alto y {{slope}}° de pendiente; seco serían {{dry}}°. Cuanto más alto, más plano.",
+          "hardly": "Mojado, pero con {{height}} de altura eso ya casi no ayuda: {{slope}}°, como en seco.",
+          "wall": "Mojado: hasta {{upright}} de altura, esta arena se tiene en el modelo como una pared. La suya mide {{height}}.",
+          "raining": "Los granos caen, cada uno en una celda al azar.",
+          "empty": "La cuadrícula está vacía. Deje caer granos.",
+          "still": "El último grano no provocó nada.",
+          "slide": "El último deslizamiento: vuelcos {{size}}, celdas afectadas {{cells}}, rondas {{sweeps}}, por el borde {{lost}}.",
+          "example": "El ejemplo de Dhar: 4 por 4 celdas, un grano en la segunda fila, tercera columna.",
+          "fallen": "Granos caídos: {{grains}}, de media {{level}} por celda.",
+          "full": "Llena: de media cae por el borde tanto como se añade."
+        }
+      },
+      "model": {
+        "intro": "En una ladera, el peso de la arena hace dos cosas: tira de ella hacia abajo y la aprieta contra lo que hay debajo. Solo porque está apretada la sujeta el rozamiento. Ambas cosas crecen por igual con el peso. Por eso no importa cuánta arena haya, sino solo lo empinada que esté.",
+        "friction": "A la izquierda, el tirón cuesta abajo; a la derecha, el rozamiento máximo. La masa m está en ambos lados y se cancela. La capa aguanta hasta el ángulo φ, el ángulo de reposo; su tangente es el coeficiente de rozamiento µ.",
+        "friction_numbers": "Una tabla da 34° para la arena seca, es decir, µ = 0,67. El trigo queda más plano, a 27°, y la piedra triturada más empinada, a 45°. Depende de los granos, no de cuántos haya.",
+        "cone": "La anchura y la arena de un montón que en todo su contorno es tan empinado como puede serlo en el modelo: un cono.",
+        "cone_numbers": "Medio metro de arena seca mide 1,48 m de ancho en el pie; un metro, 2,97 m. La pendiente es la misma, pero hace falta ocho veces más arena.",
+        "wet_intro": "Un poco de agua entre los granos los mantiene unidos como con pequeños puentes. Este agarre no crece con el peso. En un montón pequeño cuenta mucho; en uno grande, poco.",
+        "wet": "La pendiente máxima de la arena mojada según Halsey y Levine (1998). Al rozamiento se suma κ, el agarre del agua c frente a la presión del montón. La profundidad a la que cede la arena la ha elegido esta página: h·cos θ, desde el centro del pie en perpendicular a la ladera.",
+        "wall": "Por debajo de esta altura la ecuación no tiene solución, y en el modelo la arena se tiene como una pared. La misma altura resulta de la presión en el pie de una columna libre.",
+        "wet_numbers": "En un experimento, el agarre en arena mojada llegó a unos 600 Pa. Con este valor y 34°, la arena se tiene aquí como una pared hasta 14 cm. Con 20 cm de altura aún son 48°, con medio metro 39°, con un metro 36° y con diez metros 34,2°, casi como en seco. Para los castillos de arena se apisona la arena; eso no lo calcula este modelo.",
+        "grid_intro": "¿Y por qué unas veces resbala poco y otras mucho? Per Bak, Chao Tang y Kurt Wiesenfeld presentaron en 1987 un modelo de ello que solo cuenta. Los granos caen de uno en uno en celdas al azar de una cuadrícula.",
+        "rule": "La única regla: si una celda i tiene cuatro granos, vuelca y da uno a cada una de sus cuatro vecinas j. Eso puede hacer volcar también a estas, y así hasta que todo queda quieto. En el borde los granos caen fuera. El orden da igual: al final todo queda lo mismo.",
+        "grid_numbers": "Una cuadrícula de 30 por 30 celdas se llena hasta que hay de media 2,08 granos en cada celda. A la larga no se llena más, igual que el montón no se empina más. Desde entonces más de la mitad de los granos no provocan nada, pero de media hay 35,9 vuelcos por grano, y algún deslizamiento pasa de 1800. No hay un tamaño típico: los deslizamientos de 1, de 2 a 3, de 4 a 7 y así hasta 127 vuelcos son más o menos igual de frecuentes.",
+        "real": "La arena real no se atiene a esto. Deepak Dhar habla de experimentos cuidadosos en los que esta distribución no apareció. Allí un montón solo empieza a resbalar cuando es un par de grados más empinado de lo que queda después; entonces se produce un gran deslizamiento, y casi con regularidad. En montones de arroz de grano largo, en cambio, hubo deslizamientos de todos los tamaños, sin uno típico. Las celdas tampoco son las alturas de un montón real.",
+        "others": "En la nieve se añade una capa débil que se rompe:"
+      },
+      "computed": {
+        "system": "Aquí no corre ninguna ecuación diferencial. La pendiente del montón mojado es la solución menor de una ecuación de segundo grado para tan θ. La cuadrícula la calcula su navegador con números enteros. Las celdas las elige un generador aleatorio con una semilla fija, así que tras cada reinicio cae la misma secuencia.",
+        "mean": "Cuántos vuelcos hay de media por grano se sabe sin probar (Dhar): en la cuadrícula llena, cada celda entrega de media tantos granos como recibe. De este sistema de ecuaciones resultan 5,0, 35,9 y 135 para lados de 10, 30 y 60 celdas.",
+        "fit": "La recta en la imagen de los deslizamientos. En ejes logarítmicos, una ley de potencias es una recta, y τ es lo rápido que cae.",
+        "fit_numbers": "Con 30 por 30 celdas sale más o menos 1 tras 20 000 granos contados. Lübeck y Usadel extrapolaron en 1997 de cuadrículas mayores a una sin fin y obtuvieron 1,293. Una cuadrícula tan pequeña como esta da solo un número aproximado.",
+        "sources": "El trabajo de Bak, Tang y Wiesenfeld y los experimentos con arena y arroz no se han leído aquí completos: el modelo y el relato de los experimentos proceden de las lecciones de Dhar de 1999. El agarre del agua lo midieron Richefeu, El Youssoufi y Radjaï (2006).",
+        "left_out": "Se ha dejado fuera: la forma y el tamaño de los granos; la diferencia entre el ángulo al que un montón empieza a resbalar y aquel al que se queda quieto; el apisonado; el agua que escurre o se evapora, y el exceso de agua. La densidad, 1600 kg/m³, es una suposición redonda de esta página."
+      },
+      "sweet": {
+        "trick": "El tirón y el rozamiento crecen ambos con el peso. De una arena cuatro veces más pesada se tira hacia abajo con cuatro veces más fuerza, y se la sujeta con cuatro veces más fuerza. Si resbala, lo decide solo el ángulo, y el mayor que aún aguanta es el mismo para cualquier cantidad de la misma arena seca. Lo que lo supera resbala: el montón se ensancha en vez de empinarse.",
+        "grid": "La cuadrícula hace algo parecido. Nadie ajusta lo llena que está; lo que sobra encuentra, celda a celda, el camino por encima del borde. Así se queda siempre en el límite, y un solo grano puede no mover nada o mover muchísimo."
+      },
+      "symbols": {
+        "m": "masa de la capa",
+        "g": "aceleración de la gravedad",
+        "theta": "pendiente de la ladera",
+        "mu": "coeficiente de rozamiento",
+        "phi": "ángulo de reposo de la arena seca",
+        "w": "anchura en el pie",
+        "h": "altura del montón",
+        "V": "cantidad de arena",
+        "kappa": "agarre del agua frente a la presión del montón",
+        "c": "agarre del agua (cohesión)",
+        "rho": "densidad de la arena, 1600",
+        "hw": "altura hasta la que se tiene como pared",
+        "zi": "granos en la celda que vuelca",
+        "zj": "granos en cada una de sus cuatro vecinas",
+        "smean": "vuelcos por grano, de media",
+        "N": "celdas en un lado",
+        "Delta": "matriz de la regla: 4 para la propia celda, −1 para cada vecina",
+        "ij": "dos celdas: dónde cae el grano, cuál vuelca",
+        "s": "tamaño de un deslizamiento: cuántas veces vuelcan celdas",
+        "p": "parte de los deslizamientos que tienen el tamaño s",
+        "a": "parte con el tamaño 1",
+        "tau": "lo rápido que cae la recta"
+      }
+    },
+    "checks": {
+      "cases": {
+        "sandpile": {
+          "funnel": {
+            "title": "Un metro de arena mide 2,97 m de ancho",
+            "setting": "Arena seca, 34°, 1 m de alto.",
+            "reads": "Wikipedia, ángulo de reposo: si se divide la altura del cono entre la mitad de la anchura de su base, el arcotangente del resultado es el ángulo. Para la arena seca, la tabla da allí 34°.",
+            "why": "Comprueba la anchura del cono. A mano: 2 m entre tan 34°, es decir, 2 entre 0,6745, son 2,965 m. Exacto salvo redondeo."
+          },
+          "wet": {
+            "title": "Mojado, medio metro: 37,6°",
+            "setting": "Arena mojada, 33° y 600 Pa, 0,5 m de alto.",
+            "reads": "Halsey y Levine, 1998: en un montón de profundidad D, la arena húmeda cede como muy tarde a esa profundidad; el ángulo crítico disminuye con D. Richefeu y otros, 2006: en su arena mojada eran 33° y como mucho unos 600 Pa.",
+            "why": "Comprueba la solución de la ecuación de segundo grado: aquí la ecuación de la fuente se resuelve dividiendo por la mitad una y otra vez. Igual salvo redondeo.",
+            "step": "La fuente deja abierta la profundidad D. Esta página toma h·cos θ, el camino desde el centro del pie en perpendicular a la ladera."
+          },
+          "upright": {
+            "title": "Hasta 14,1 cm se tiene como pared",
+            "setting": "Arena mojada, 33° y 600 Pa, 0,14 m de alto.",
+            "reads": "Wikipedia, criterio de Mohr y Coulomb: la arena cede cuando la mitad de la diferencia de las tensiones principales es igual a la mitad de su suma por sen φ más c·cos φ. Richefeu y otros, 2006: 33° y como mucho unos 600 Pa.",
+            "why": "Comprueba la altura por debajo de la cual la ecuación de la página no tiene solución con la presión en el pie de una columna libre: ambas 14,1 cm. Exacto salvo redondeo.",
+            "step": "A una columna libre nada la aprieta de lado, así que la tensión principal menor es cero; la mayor es, en el pie, el peso de encima, ρ·g·h."
+          },
+          "example": {
+            "title": "Un grano, cuatro vuelcos",
+            "setting": "La cuadrícula de Dhar de 4 por 4 celdas y su grano en la segunda fila, tercera columna.",
+            "reads": "Dhar, 1999: el grano hace inestable la celda, esta vuelca, y así hasta que todas las celdas son estables. Son cuatro vuelcos.",
+            "why": "Comprueba la regla de la cuadrícula paso a paso. Dhar cuenta los granos de una celda de 1 a 4, la página de 0 a 3. Exacto."
+          },
+          "level": {
+            "title": "Llena significa 2,08 granos por celda",
+            "setting": "30 por 30 celdas, 12 700 granos.",
+            "reads": "Levine y Peres, 2011: en una cuadrícula cuadrada sin fin hay de media 17/8 granos en una celda.",
+            "why": "Comprueba lo llena que se mantiene la cuadrícula. 17/8 son 2,125; la página cuenta 2,08, un 2 % menos, pues en el borde se pierden granos. Se permite un 3 %."
+          },
+          "mean": {
+            "title": "35,9 vuelcos por grano",
+            "setting": "30 por 30 celdas; el valor figura como «calculado» bajo «Vuelcos por grano».",
+            "reads": "Dhar, 1999: como el número medio de granos en cada celda se mantiene, lo que llega de las vecinas y lo que la celda entrega deben compensarse.",
+            "why": "Comprueba la suma de la página con este equilibrio, resuelto para las 900 celdas: 35,94. Exacto salvo redondeo."
+          }
+        }
+      },
+      "symbols": {
+        "sandpile_w": "anchura en el pie",
+        "sandpile_h": "altura del montón",
+        "sandpile_phi": "ángulo de reposo de la arena seca",
+        "sandpile_theta": "pendiente máxima del montón mojado",
+        "sandpile_mu": "coeficiente de rozamiento, tan φ",
+        "sandpile_c": "agarre del agua (cohesión)",
+        "sandpile_rho": "densidad de la arena",
+        "sandpile_g": "aceleración de la gravedad",
+        "sandpile_sigma": "presión en el pie de la columna",
+        "sandpile_hw": "altura de la pared",
+        "sandpile_s": "vuelcos",
+        "sandpile_level": "granos por celda, de media",
+        "sandpile_gi": "número medio de vuelcos en la celda i por grano",
+        "sandpile_smean": "vuelcos por grano, de media",
+        "sandpile_N": "celdas en un lado"
+      }
+    }
+  }
+}

@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
+import { CHECKS } from "./checks/mirage";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -58,6 +59,7 @@ export function MiragePage() {
   return (
     <ExhibitFrame
       exhibit="mirage"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.mirage.at.toy")}</p>

@@ -1,0 +1,185 @@
+{
+  "experiments": {
+    "yeast": {
+      "at": {
+        "flask": "1913-ban T. Carlson közölte, hogyan nő az élesztő a sörlében, óráról órára mérve: az elején 9,6 egység, 18 óra után 661,8. Eleinte minden óra többet adott hozzá, mint az előző, aztán kevesebbet, a végén szinte semmit.",
+        "play": "Itt egy lombik ezzel az élesztővel, két egységenként egy pont. Állítsa be, milyen gyorsan nő, mennyi fér a lombikba, és mennyi van benne az elején, és vesse össze a görbéjét Carlson méréseivel.",
+        "end": "Aztán arasson: minden órában ugyanannyit. Mennyit vehet ki anélkül, hogy a lombik kiürülne?"
+      },
+      "view_flask": "A lombik, benne az élesztő pontokként",
+      "view_course": "Az élesztő a lombikban az órák során, Carlson méréseivel",
+      "view_pace": "Ami óránként visszanő, a lombikban lévő mennyiség szerint, az aratással",
+      "view_trick": "Milyen gyorsan nő egy egység élesztő, a lombikban lévő mennyiség szerint",
+      "flask": {
+        "hour": "{{hour}} óra",
+        "amount": "{{n}} egység",
+        "grows": "nő: {{n}} / h",
+        "taken": "aratás {{n}} / h"
+      },
+      "course": {
+        "axis_hours": "óra",
+        "axis_amount": "élesztő (egység)",
+        "harvest": "aratás: óránként {{n}}",
+        "watershed": "ez alatt kiürül: {{n}}",
+        "caption": "A vonal a modell, a vastag pont a mostani óra; a kis pontokat Carlson mérte. Meredeken szaggatva: ugyanaz az élesztő határ nélkül; vízszintesen szaggatva: amennyi a lombikba fér."
+      },
+      "pace": {
+        "axis_amount": "élesztő a lombikban (egység)",
+        "axis_growth": "növekedés óránként",
+        "caption": "Mennyi nő vissza óránként, a lombikban lévő mennyiség szerint: a legtöbb, ha félig van. A kis pontok Carlson órái. Aratással: ahol a domb az aratás vonala fölött van, ott gyarapszik, máshol fogy; ha a vonal a csúcs fölött fut, a lombik kiürül."
+      },
+      "trick": {
+        "axis_amount": "élesztő a lombikban (egység)",
+        "axis_growth": "növekedés egységenként és óránként",
+        "free": "határ nélkül: mindig r = {{r}}",
+        "caption": "Milyen gyorsan nő egy egység élesztő, a lombikban lévő mennyiség szerint: a modell egyenese, és Carlson 18 órája pontokként, mindegyik ln(N₂/N₁) a két mennyiség átlaga fölött. Szaggatva: ugyanaz az élesztő határ nélkül."
+      },
+      "play": {
+        "title": "Növekedés és aratás",
+        "hint": "Az „Indítás” elindítja az órákat, „A végére” oda ugrik, ahol már semmi sem változik, vagy üres a lombik. A „Mint 1913-ban” visszaállítja Carlson élesztőjét, aratás nélkül. Keresse meg a legnagyobb aratást, amely tartható.",
+        "as_1913": "Mint 1913-ban",
+        "to_end": "A végére",
+        "per_hour": "/ h",
+        "rate": "Növekedés, r",
+        "rate_hint": "Ilyen gyorsan nő az élesztő, amíg a lombik majdnem üres: óránként önmaga ekkora részével. A jel: 0,5355, Carlson élesztője Pearl szerint.",
+        "capacity": "A lombikba fér: K",
+        "capacity_hint": "Legfeljebb ennyi élesztő lehet, Carlson egységeiben. A jelek: 665 Pearl szerint, és 432, ennek 65 %-a, mint Richards 1,2 % hozzáadott alkoholjánál.",
+        "start": "Az elején",
+        "start_hint": "Ennyi élesztő kerül a lombikba a 0. órában. K-nál több is lehet: akkor fogyni kezd. A jel: 9,9, Pearl görbéje; Carlson 9,6-ot mért.",
+        "harvest": "Aratás, H",
+        "harvest_hint": "Ennyit vesz ki óránként, egyenletesen és mindig ugyanannyit, amíg van miből.",
+        "from": "Aratás kezdete",
+        "from_hint": "Ebben az órában kezdődik az aratás. A jel: 18, Carlson utolsó mérése, a lombik majdnem tele van. Kezdje egyszer korán is.",
+        "caption": "A lombik, két egység élesztőnként egy pont. Hogy hány van, azt a modell számolja; hogy hol lebegnek, azt a rajz választja.",
+        "doubled_tile": "Első duplázódás",
+        "turn_tile": "Félig van ennyi után",
+        "most_tile": "Legnagyobb növekedés",
+        "settles_tile": "Végül ennyi marad",
+        "empty_tile": "Kiürül ekkor",
+        "misses_tile": "Eltérés a mérésektől",
+        "free_tile": "Tele lombikok határ nélkül 18 h után",
+        "speeds": {
+          "1": "1 s = 1 óra",
+          "3": "1 s = 3 óra",
+          "10": "1 s = 10 óra"
+        },
+        "status": {
+          "start": "{{n}} egység élesztő a lombikban. {{doubled}} óra múlva kétszer annyi lesz.",
+          "growing": "{{hour}} óra után: {{n}} egység; óránként {{grown}} nő hozzá, és egyre több.",
+          "slowing": "{{hour}} óra után: {{n}} egység, már több mint félig van. Óránként még {{grown}} nő hozzá, és egyre kevesebb.",
+          "full": "{{hour}} óra után: {{n}} egység, {{share}} %-a annak, ami a lombikba fér. Már szinte semmi sem nő hozzá.",
+          "above": "{{hour}} óra után: {{n}} egység, több, mint a {{k}}, ami a lombikba fér. Addig fogy, amíg belefér.",
+          "lasting": "{{hour}} óra után: {{n}} egység. Óránként {{taken}} az aratás, {{grown}} nő vissza. Ez tartható: a végén {{settles}} marad.",
+          "emptying": "{{hour}} óra után: {{n}} egység. Óránként {{taken}} az aratás, de csak {{grown}} nő vissza. Ez nem tartható: {{empty}} óra után a lombik üres.",
+          "empty": "A lombik {{empty}} óra után kiürült. Ahol nincs több élesztő, ott nem is nő vissza."
+        }
+      },
+      "model": {
+        "intro": "A modell nem egyes sejteket számol, hanem a lombikban lévő N mennyiséget, Carlson egységeiben. Ő kicentrifugálta az élesztőt, és a térfogatát meg a tömegét mérte; Raymond Pearl szerint, aki 1925-ben újra közölte a számokat, ezek nagyon pontosan arányosak a sejtek számával. Amit a cukor, a meleg és az alkohol tesz az élesztővel, az két számban van benne: milyen gyorsan nő, amíg kevés van belőle (r), és mennyi fér a lombikba (K).",
+        "free": "Amíg van elég hely, az élesztő a mennyiségével arányosan nő: kétszer annyi élesztőből kétszer annyi új lesz. Ekkor újra meg újra ugyanannyi idő, t₂ alatt duplázódik meg.",
+        "free_numbers": "Carlson élesztőjére Pearl r = 0,5355-öt kapott óránként; így t₂ = 1,29 óra. Ha ez így menne tovább, 18 óra után egy helyett 229 tele lombik volna.",
+        "logistic": "A logisztikus egyenlet, amelyet Pierre-François Verhulst 1838-ban állított fel, ezt az 1 − N/K résszel fékezi, a még szabad hellyel: üres lombikban 1, félig telten ½, N = K-nál nulla. Ekkor már semmi sem nő hozzá.",
+        "alcohol": "Honnan jön a határ? Valószínűleg nem onnan, hogy elfogy a cukor. Az élesztő a cukorból alkoholt készít, és ez Richards (1928) és Gause (1934) szerint megöli a fiatal sarjakat, amikor cukor még van; Klem (1933) nem értett egyet, ilyen kevés alkoholnál nem látott hatást. 1,2 % hozzáadott alkohollal Richardsnál csak 65 %-nyi élesztő lett. Itt ez K = 432 volna.",
+        "curve": "A megoldás egy S alakú görbe: eleinte majdnem olyan, mint határ nélkül, a legmeredekebb a félig telt lombiknál, t½ idő után, majd egyre laposabban tart K felé.",
+        "curve_numbers": "E számítás szerint Carlson élesztőjének az első duplázódáshoz 1,32 óra kell, negyedről félre 2,05, és a felétől kezdve soha többé nem duplázódik meg. A lombik 7,8 óra után van félig; ekkor óránként 89 egység nő hozzá. Carlson a legjobb órában, a nyolcadikban 93,4-et mért, az utolsóban 2,2-t.",
+        "harvest": "Aki óránként H-t vesz ki, azt a növekedésből vonja le. Ez a félig telt lombikban a legnagyobb, r·K/4. Ennél többet tartósan nem lehet aratni.",
+        "harvest_numbers": "Carlson élesztőjénél ez óránként 89,0. A 18. órától aratva a 89 még éppen tartható: az állomány lassan 338-ra süllyed. Eggyel több, 90, és a lombik 122,8 óra után üres; 100-zal már 44,2 óra után.",
+        "levels": "Ez alatt két olyan mennyiség van, amelynél éppen H nő vissza. A felsőhöz, N₊-hoz az állomány magától visszatér. Az alsó, N₋ alatt kevesebb nő vissza, mint amennyit aratnak, és elfogy.",
+        "levels_numbers": "50-es aratásnál ezek 552,6 és 112,4. Ezért az is számít, mikor kezdik: az 5. órában 120 egység van, és ugyanez az aratás tartható; a 4. órában csak 76, és a lombik 6,8 óra után üres.",
+        "stock": "Aratással az egyenlet inkább egy halállományt ír le, mint egy lombikot; ott az r·K/4 neve legnagyobb fenntartható hozam. Egy igazi lombikban az alkohol bent maradna, és az élesztő nem nőne így vissza. A halászatban is veszélyesnek tartják ezt a hozamot: egy rossz év után, ugyanakkora aratás mellett az állomány egyre fogy."
+      },
+      "computed": {
+        "system": "Az egész modell egyetlen elsőrendű differenciálegyenlet N-re. Mivel r, K és H állandó, zárt alakban megoldható, időlépések nélkül: az aratásig az S alakú görbével, onnantól így:",
+        "solution": "u a K/2-től mért mennyiség, s az aratás kezdete óta eltelt idő. Ha H nagyobb, mint r·K/4, akkor w² negatív lesz, és a tangens hiperbolicusból tangens: ekkor már nincs olyan mennyiség, amelynél az állomány megállna.",
+        "solved": "A lombik u = −K/2-nél üres; ez az óra is a képletből adódik. Próbaképpen ugyanezt az egyenletet kis lépésekben is kiszámoltuk (Runge–Kutta): a mennyiségek tíz jegyre egyeznek. A böngésző ugyanezeket a képleteket számolja.",
+        "misses": "Átlagosan ennyire tér el a görbe Carlson 19 mérésétől: az eltérések négyzetes közepe.",
+        "fit_numbers": "Pearl számaival ez 3,6 egység; ő 3,59-et ad meg. Egy saját illesztés a legkisebb négyzetekkel, K = 663,0, r = 0,5470 és 9,1 egység az elején, 3,2-re jut. A csúszkákkal maga is keresheti.",
+        "source": "Magát Carlson munkáját itt nem olvastuk, csak Pearl 1925-ös újraközlését. Ott az egyenletben 665 helyett 66,5 áll, és órák helyett „napok”; a táblázat viszont 665-tel van számolva, és mások, akik Carlson számait közlik, órát írnak.",
+        "left_out": "Kimarad: az első órák, amikor a frissen beoltott élesztő gyakran alig nő; a későbbi napok, amikor a sejtek elpusztulnak; a cukor és az alkohol mint külön mennyiségek; az egyes sejtek és a véletlen. Az élő élesztő több két számnál: ha változik a sörlé, a meleg vagy a törzs, változik r és K is."
+      },
+      "sweet": {
+        "trick": "Senki sem fékezi az élesztőt; önmaga elől veszi el a helyet. Minél több van, annál lassabban nő minden egység, mégpedig egy egyenes mentén: r-től az üres lombikban nulláig a teltben. Az elején nagy a tempó és kevés az élesztő, a végén fordítva. A kettő szorzata, a növekedés, középen a legnagyobb.",
+        "numbers": "Carlson mérései követik az egyenest: a harmadik órában egy egység óránként 0,49-dal nőtt, a nyolcadikban, félig telt lombiknál, még 0,31-dal, az utolsóban 0,003-mal. A pontok az elején szóródnak a leginkább: ilyen kevés élesztőnél egy kis mérési hiba is sokat számít."
+      },
+      "symbols": {
+        "N": "élesztő a lombikban, Carlson egységeiben",
+        "N0": "élesztő az elején",
+        "r": "növekedési ráta, amíg kevés az élesztő",
+        "t": "az elejétől eltelt idő",
+        "t2": "duplázódási idő határ nélkül",
+        "K": "amennyi legfeljebb a lombikba fér",
+        "thalf": "idő, amíg a lombik félig megtelik",
+        "H": "aratás: amennyit óránként kivesznek",
+        "Hmax": "a legnagyobb tartható aratás",
+        "Nplus": "a mennyiség, amelynél az állomány megállapodik",
+        "Nminus": "a mennyiség, amely alatt elfogy",
+        "u": "K/2-től mért mennyiség: N − K/2",
+        "u0": "ugyanez az aratás kezdetén",
+        "s": "az aratás kezdete óta eltelt idő",
+        "w": "a két mennyiség, N₊ és N₋ távolsága K/2-től",
+        "tau": "segédmennyiség, amely az idővel nő",
+        "Delta": "a görbe átlagos eltérése a mérésektől",
+        "C": "Carlson mérése a h-adik órában",
+        "h": "a mérés órája, 0-tól 18-ig"
+      }
+    },
+    "checks": {
+      "cases": {
+        "yeast": {
+          "pearl": {
+            "title": "506,9 tíz óra után",
+            "setting": "Carlson élesztője Pearl számaival: K = 665, r = 0,5355 óránként, 9,9 az elején, aratás nélkül; 10 óra után.",
+            "reads": "Pearl, 1925: a sima görbe y = 66,5/(1 + e^(4,1896 − 0,5355x)), y az élesztő mennyisége, x az idő napokban. A táblázata: 10-nél mért 513,3, számított 506,9; négyzetes közép eltérés 3,59. Lomen és Lovelock ugyanezeket a méréseket órákban adja meg.",
+            "why": "Az oldal görbéjét Pearl saját táblázatával veti össze. A nyomtatott 66,5-del 50,7 jönne ki: nyomdahiba 665 helyett. Megengedett az utolsó jegy fele, 506,9-ből 0,05."
+          },
+          "steepest": {
+            "title": "Carlson legjobb órája: 93,4",
+            "setting": "Carlson élesztője Pearl számaival: K = 665, r = 0,5355 óránként, 9,9 az elején, aratás nélkül; 8 óra után.",
+            "reads": "Carlson mérései Pearl táblázatában: 7 óra után 257,3, 8 óra után 350,7, vagyis 93,4-del több. Egyetlen más órában sem nőtt hozzá ennyi.",
+            "why": "Magával a méréssel veti össze a modellt: ebben az órában a görbe 87,8-at nyer, 5,9 %-kal kevesebbet. Átlagosan 3,59-dal tér el egy méréstől, két mérés különbségénél 5,1-del; ennek a kétszerese, 10,9 % megengedett."
+          },
+          "doubling": {
+            "title": "Kétszer annyi mintegy 1,3 óra után",
+            "setting": "Carlson élesztője Pearl számaival: K = 665, r = 0,5355 óránként, 9,9 az elején, aratás nélkül; az elején.",
+            "reads": "Wikipédia: ami állandó rátával nő, rögzített idő alatt duplázódik meg: 2 természetes logaritmusa osztva a rátával. A logisztikus egyenletben ez a kezdet, r·P.",
+            "why": "Az oldalon látható első duplázódást veti össze ln 2/0,5355 = 1,294 órával. Ez 1,323 óráig tart, 2,2 %-kal tovább, mert a lombik nem egészen üres: az elején a hely 1,5 %-a foglalt, a végén 3,0 %-a. Ennél jobban nem lassulhat; 3 % megengedett."
+          },
+          "fastest": {
+            "title": "Legfeljebb 89 óránként",
+            "setting": "Carlson élesztője Pearl számaival: K = 665, r = 0,5355 óránként, 9,9 az elején, aratás nélkül; 7,8 óra után, félig telve.",
+            "reads": "Wikipédia: a legnagyobb tartós aratás az eltartóképesség negyede szorozva a növekedési rátával, H = K·r/4. Ott van, ahol a népesség a leggyorsabban nő, a kapacitás felénél.",
+            "why": "Azt a növekedést ellenőrzi, amelyet az oldal a félig telt lombiknál mutat: 665·0,5355/4 = 89,03 óránként. Ennél több sosem nő vissza, tehát ez a legnagyobb tartható aratás is. Kerekítési hibától eltekintve pontos."
+          },
+          "settles": {
+            "title": "50-es aratás: 552,6 marad",
+            "setting": "Carlson élesztője Pearl számaival, a 18. órától óránként 50-es aratással; a 48. órában mutatva.",
+            "reads": "Wikipédia: állandó H aratással dN/dt = rN(1 − N/K) − H; egyensúlyban annyi nő vissza, amennyit aratnak. A legnagyobb fenntartható hozam alatt stabil népesség alakul ki, ha a kezdet elég nagy volt.",
+            "why": "Azt veti össze a kézzel számolt egyensúllyal, hová süllyed az oldal állománya hosszú aratás után: 332,5·(1 + √(1 − 50/89,03)) = 552,6. 102 órával a kezdet után számolva.",
+            "step": "A forrás az egyensúlyt adja meg, nem a megoldását. rN(1 − N/K) = H másodfokú egyenlet N-re, megoldásai K/2·(1 ± √(1 − 4H/(rK))); a nagyobbiknál kevesebb nő vissza, ha az állomány emelkedik, és több, ha süllyed: ez a stabil."
+          },
+          "emptied": {
+            "title": "100-as aratás: 44,2 óra után üres",
+            "setting": "Carlson élesztője Pearl számaival, a 18. órától óránként 100-as aratással; a kezdetén mutatva.",
+            "reads": "Wikipédia: ha egy népességből állandóan többet vesznek ki a legnagyobb fenntartható hozamnál, addig fogy, míg kihal. Az egyenlet dN/dt = rN(1 − N/K) − H.",
+            "why": "Azt az órát veti össze egy kézzel számolt összeggel, amikor az oldal üresnek mutatja a lombikot: minden egység 1/(H − növekedés) óra alatt tűnik el; a 18. óra 662,2 egységétől nulláig összesen 26,2 óra. Megengedett 10⁻⁹.",
+            "step": "Egyik forrás sem adja meg az órát. A dN/dt = rN(1 − N/K) − H egyenletből dt = dN/(rN(1 − N/K) − H); N szerint 662,2-től nulláig összegezve (Simpson-szabály 2000 lépéssel) ez adja az időt."
+          }
+        }
+      },
+      "symbols": {
+        "yeast_N": "élesztő a lombikban, Carlson egységeiben",
+        "yeast_K": "amennyi legfeljebb a lombikba fér",
+        "yeast_r": "növekedési ráta, amíg kevés az élesztő",
+        "yeast_t2": "duplázódási idő határ nélkül",
+        "yeast_Hmax": "a legnagyobb tartható aratás",
+        "yeast_H": "aratás: amennyit óránként kivesznek",
+        "yeast_Nplus": "a mennyiség, amelynél az állomány megállapodik",
+        "yeast_N10": "élesztő 10 óra után",
+        "yeast_C78": "Carlson mérései 7 és 8 óra után",
+        "yeast_N78": "ugyanez a modellben",
+        "yeast_t0": "az óra, amikor a lombik üres",
+        "yeast_N18": "élesztő az aratás kezdetén, a 18. órában"
+      }
+    }
+  }
+}

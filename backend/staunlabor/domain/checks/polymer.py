@@ -12,7 +12,7 @@ net starts from nothing at the gel point and grows. Flory's papers of 1936 and 1
 Carothers and Hill's of 1932 were not read (paywalls); the patent stands in for the last.
 
 The page draws the browser port (``simulate/polymer.ts``), held to this engine by
-``engine-cases.json``; what is measured here is what the page shows, the beaker's count
+``simulate/cases``; what is measured here is what the page shows, the beaker's count
 where the source speaks of molecules. The expected values are the sources' numbers and
 formulas worked by hand, never the engine's.
 """

@@ -1,0 +1,199 @@
+{
+  "experiments": {
+    "arcs": {
+      "at": {
+        "nozzles": "A földben fúvókák sorakoznak, mindegyik ferdén a következő medencéjére irányul. A víz olyan simán lép ki belőlük, hogy minden sugár hajlított üvegpálcaként ugrik át az úton.",
+        "pieces": "Aztán egy szelep rövid darabokra vágja a sugarat. Minden darab magában repül a levegőben, mégis ugyanazt az ívet rajzolja, mint az imént az egész sugár.",
+        "question": "Egy rövid darab kevésbé messzire repül, mint az egész sugár, messzebbre vagy pontosan ugyanolyan messzire? És miért marad a sugár egyáltalán ilyen sima?"
+      },
+      "view_scene": "A fúvóka és a következő medence oldalról, a sugárral vagy a darabjaival repülés közben",
+      "view_chart": "Meddig marad egészben egy sugár a fúvóka átmérőjének függvényében, és meddig repül ez a sugár",
+      "view_trick": "Egyenlő időközönként a fúvókából kilépett víz az ívén",
+      "play": {
+        "title": "A sugár elvágása",
+        "hint": "Válassza ki, hogy a szelep nyitva marad-e, vagy darabokra vágja a sugarat, és állítsa be a nyomómagasságot, a szöget és a fúvókát. Szaggatott vonal: az egész sugár íve. A gyűrű: a legújabb darab tömegközéppontja.",
+        "valve": "Szelep",
+        "valve_steady": "Nyitva",
+        "valve_pieces": "Darabok",
+        "head": "Nyomómagasság",
+        "head_hint": "A fúvókánál uralkodó nyomás egy vízoszlop magasságaként. A víz olyan gyorsan lép ki, mintha ebből a magasságból szabadon esett volna: 1 m-ről 4,43 m/s-mal. Egyetlen ív sem emelkedik e magasság fölé.",
+        "angle": "Szög",
+        "angle_hint": "Milyen meredeken céloz a fúvóka. 45°-nál repül a víz a legmesszebbre, kétszer olyan messzire, mint amilyen magas a nyomómagasság; 30°-nál és 60°-nál ugyanolyan messze ér földet.",
+        "nozzle": "Fúvóka",
+        "nozzle_hint": "A fúvóka átmérője. A vékony sugár hamarabb esik szét cseppekre. A jelek: 8 mm, mint ezen az oldalon, és a legvékonyabb fúvóka, amelynek sugara itt még egészben ér célba.",
+        "open": "Nyitott szelep",
+        "open_hint": "Meddig marad nyitva a szelep egy darabhoz. 0,1 s-nál egy darab a fúvókánál 44 cm hosszú.",
+        "caption": "Szaggatottan az egész sugár íve, fölötte a nyomómagasság. A sugár vastagabbnak van rajzolva, mint amilyen.",
+        "head_line": "Nyomómagasság",
+        "lands": "Távolság",
+        "range": "Távolság",
+        "apex": "Legmagasabb pont",
+        "flight": "Repülési idő",
+        "piece": "Darab a fúvókánál",
+        "piece_apex": "Darab fent",
+        "thicker": "Fent vastagabb",
+        "re": "Re a fúvókánál",
+        "re_note": "csőben turbulens e fölött: {{limit}}",
+        "re_straw": "Re egy szívószálban",
+        "re_straw_note": "lamináris e alatt: {{limit}}",
+        "breakup": "Egészben marad",
+        "drop": "Cseppek",
+        "whole_from": "Egészben ettől a fúvókától",
+        "status": {
+          "steady": "Az egész sugár {{range}} m távolságban ér földet, {{flight}} s után. Egészben érkezik: cseppekre csak {{breakup}} s után esne szét.",
+          "pieces": "Minden darab, amely a fúvókánál {{piece}} cm hosszú, {{range}} m távolságban ér földet – pontosan ott, ahol az egész sugár.",
+          "drops": "A sugár {{t}} s után, repülése {{share}} százalékánál, {{drop}} mm-es cseppekre esik szét. A cseppek is {{range}} m távolságban érnek földet."
+        }
+      },
+      "chart": {
+        "caption": "Meddig marad egészben egy sugár a fúvóka átmérőjének függvényében; a vonal ennek a sugárnak a repülési ideje. Ahol a görbe fölötte van, a sugár egészben ér célba.",
+        "flight": "Repülési idő",
+        "whole_from": "egészben ettől:",
+        "axis_nozzle": "Fúvóka eddig:",
+        "axis_time": "egészben (s)"
+      },
+      "trick": {
+        "caption": "Egyenlő időközönként a fúvókából kilépett víz: minden részecske a saját hajítását repüli, mind ugyanazon az íven. Fent, ahol lassúak, összesűrűsödnek. Színesen: egy darab.",
+        "fast": "a fúvókánál",
+        "slow": "fent {{speed}}, {{times}}-szor olyan vastag"
+      },
+      "model": {
+        "intro": "Szabad sugárban a víz nyomása a levegőé; a felületi feszültség egy sima sugár mentén mindenütt ugyanannyit, nagyon keveset ad hozzá. Így egyik vízrészecske sem tolja a másikat: mindegyik magában repül, mint egy eldobott kő, és egy darab csak részecskék kiválasztása.",
+        "torricelli": "Torricelli: a víz olyan gyorsan lép ki a fúvókából, mintha a h nyomómagasságból szabadon esett volna.",
+        "path": "Minden részecske vízszintesen egyenletesen halad, és közben úgy esik, mint szabadeséskor: parabola.",
+        "range": "A fúvóka magasságába visszaérve a T repülési idő után az R távolságban ér földet; a repülési idő felénél van a legmagasabban.",
+        "range_numbers": "1 m nyomómagasságnál a víz 4,43 m/s-mal, 0,22 L/s-mal lép ki a 8 mm-es fúvókából. 45°-nál 0,64 s után 2,00 m-re ér földet, kétszer olyan messzire, mint amilyen magas a nyomómagasság, és messzebbre, mint bármely más szögnél; az ív 0,50 m magas. 30°-nál és 60°-nál ugyanolyan messzire, 1,73 m-re ér földet.",
+        "thicker": "A sugár minden keresztmetszetén ugyanannyi víz folyik át, fent pedig lassabb (Bernoulli): ott vastagabb a sugár.",
+        "thicker_numbers": "Fent a víz már csak 3,13 m/s-mal repül, sebességének vízszintes részével; a sugár sugara ott 4 helyett 4,76 mm, 1,19-szerese a fúvókánál mértnek. Egy 0,1 s-os darab a fúvókánál 44 cm hosszú, fent már csak 31 cm.",
+        "centre": "Egy darab tömegközéppontja részecskéinek átlaga. A darab az ív mentén meghajlik, ezért a tömegközéppont kicsit alatta van, saját parabolán.",
+        "centre_numbers": "A felületi feszültség lekerekíti egy darab végeit, és cseppekre is szakíthatja, de belül hat: a tömegközéppontot egyedül a nehézségi erő mozgatja, mint egy kőét. Egy 0,1 s-os darabnál a tömegközéppont 4,1 mm-rel a sugár íve alatt repül.",
+        "reynolds": "A Reynolds-szám a tehetetlenséget és a viszkozitást veti össze: a fúvókánál és egy előtte lévő csillapítótartály szívószálaiban.",
+        "reynolds_numbers": "A fúvókánál Re körülbelül 35 300; egy hosszú csőben a víz már körülbelül 2000 fölött turbulensen folyna. A sugár azért marad sima, mert a víz előtte lecsillapodik: szűk szívószálakban, ahol Re körülbelül 500 alatt marad, ahogy Fuller lamináris fúvókájának szabadalma leírja. Utána vékony nyíláson lép ki, hosszú cső nélkül, amelyben újra örvényleni kezdhetne. Feltételezve: egy 15 cm átmérőjű tartály, tele 5 mm-es szívószálakkal, bennük Re = 63.",
+        "rayleigh": "Rayleigh: a sugár instabil. Egy hullám rajta nő, a leggyorsabban a λ ≈ 9,02·a hullámhossznál, amíg cseppekre nem fűzi; minden csepp egy hullámhossznyi vizet tartalmaz.",
+        "breakup": "A hullám minden √(ρD³/σ)·(1 + 3Z) időtartam alatt e-szeresére nő. A legkisebb hullámtól indul, amely egy vízfelületen magától is megvan, a δ₀ hőmozgásos hullámtól, és a sugár akkor esik szét, amikor akkora, mint a sugár sugara.",
+        "breakup_numbers": "Kooij és munkatársai 2025-ben 4 mm-ig terjedő sima sugarakon azt találták, hogy nem számít, érdes vagy polírozott-e a fúvóka: a kezdet a felület hőmozgásos hulláma, víznél 0,45 Å. A 8 mm-es fúvókánál ln(a₀/δ₀) = 18,3, és a hullám 0,084 s-onként e-szeresére nő: a sugár 1,54 s-ig marad egészben, repülési idejének 2,4-szereséig, egyenes vonalban 6,82 m-en át. Ez csak a fúvókától függ, a sebességtől nem. Itt 4,5 mm-től felfelé ér célba egészben; egy 2 mm-es sugár 0,18 s után, repülése 28 százalékánál, 3,8 mm-es cseppekre esik szét. A 8 mm-es fúvóka hullámai 36 mm hosszúak, cseppjei 15 mm-esek."
+      },
+      "computed": {
+        "system": "Az egész modell két egyenlet: minden vízrészecske egy hajítás, kétszer integrálva, a sugáron lévő hullám pedig egy lineáris elsőrendű egyenlet szerint nő, exponenciálisan, mint egy állomány állandó növekedési ütemmel.",
+        "equations": "Egy részecskét csak a nehézségi erő gyorsít. A hullám Ω ütemmel nő, így a sugár ln(a₀/δ₀) darab 1/Ω időtartam után esik szét.",
+        "solved": "Mindkettő zárt alakban megoldott. Az oldal képkockáról képkockára minden részecskét oda tesz, ahová a kora helyezi; a cseppek egy hullámhossznyira lévő részecskék. A legvékonyabb fúvókát, amelynek sugara még egészben ér célba, 1 és 20 mm között ismételt felezéssel keresi meg.",
+        "left_out": "Kihagyva: a levegő, amely egy rövid darabot kicsit jobban fékez, mint a sugarat, amelynek a csúcs mögötti testét alig éri; a szelep nyitása és zárása, amely egy valódinál lassabb, porlódó farkat hagy; ahogy egy darab végei lekerekednek és visszahúzódnak, ami részecskéit mozgatja, de tömegközéppontját nem; hogy a sugár útközben összenyomódik és megnyúlik, ami megváltoztatja a hullám növekedését (a szétesési idő egy ugyanabból a fúvókából jövő egyenes sugáré); a szivattyú és a csövek hullámai, amelyek csak rövidítik a sugarat; a csillapítás nélküli fúvóka örvényei, amelyek sokkal hamarabb széttépik."
+      },
+      "sweet": {
+        "trick": "Szabad sugárban a víz nyomása a levegőé: egyik részecske sem tolja a következőt, mindegyik magában repül, mint egy eldobott kő, és hogy hová, az eldől, amint elhagyja a fúvókát. A szelep csak azt választja ki, mely részecskék repülnek, azt nem, hogyan. Ezért rajzolja egy darab pontosan az egész sugár ívét.",
+        "numbers": "A részecskék egyenlő időközönként hagyják el a fúvókát, de fent, ahol 4,43 helyett már csak 3,13 m/s-mal haladnak, összesűrűsödnek: a sugár ott 1,19-szer olyan vastag lesz, egy 44 cm-es darab pedig 31 cm-re rövidül. És mivel a felületi feszültség is csak belül hat, egy darab tömegközéppontja akkor is a parabolája mentén repül, ha a darab cseppekre esik szét."
+      },
+      "symbols": {
+        "v0": "sebesség a fúvókánál",
+        "g": "nehézségi gyorsulás",
+        "h": "nyomómagasság: a fúvókánál uralkodó nyomás egy vízoszlop magasságaként",
+        "xy": "a részecske helye vízszintesen és függőlegesen a fúvókától",
+        "t": "idő, mióta a részecske elhagyta a fúvókát",
+        "theta": "a fúvóka szöge a vízszintes fölött",
+        "R": "távolság a fúvóka magasságában",
+        "H": "az ív magassága a fúvóka fölött",
+        "T": "repülési idő vissza a fúvóka magasságáig",
+        "Q": "a fúvókán másodpercenként átfolyó víz",
+        "a": "a sugár sugara, a fúvókánál a₀",
+        "v": "a víz sebessége azon a helyen",
+        "centre": "a darab tömegközéppontja",
+        "dt": "idő, ameddig a szelep egy darabhoz nyitva van",
+        "tau": "a darab közepének kora",
+        "Re": "Reynolds-szám",
+        "D": "a fúvóka átmérője",
+        "nu": "a víz kinematikai viszkozitása",
+        "DT": "a csillapítótartály átmérője",
+        "d": "egy szívószál átmérője",
+        "omega": "egy hullám növekedési üteme",
+        "k": "hullámszám: 2π osztva a hullámhosszal",
+        "sigma": "a víz felületi feszültsége",
+        "rho": "a víz sűrűsége",
+        "bessel": "módosított Bessel-függvények",
+        "lambda": "a leggyorsabban növő hullám hullámhossza",
+        "drop": "egy csepp átmérője",
+        "tb": "idő a sugár széteséséig",
+        "delta0": "a felület hőmozgásos hulláma, a kezdet",
+        "Z": "Ohnesorge-szám: viszkozitás a tehetetlenség és a felületi feszültség ellenében",
+        "kB": "Boltzmann-állandó",
+        "Troom": "a víz hőmérséklete",
+        "mu": "a víz viszkozitása",
+        "delta": "a hullám magassága",
+        "Omega": "a leggyorsabb hullám növekedési üteme"
+      }
+    },
+    "checks": {
+      "cases": {
+        "arcs": {
+          "range": {
+            "title": "A távolság: 2,00 m, a nyomómagasság kétszerese",
+            "setting": "Ennek az oldalnak a sugara: 1 m nyomómagasság, 45°, 8 mm-es fúvóka.",
+            "reads": "Wikipédia: sík terepen egy hajítás d = v²·sin(2θ)/g távolságra jut, a legmesszebbre 45°-nál. Torricelli: egy h mélységben lévő nyíláson a víz v = √(2gh) sebességgel áramlik ki, olyan gyorsan, mint egy test, amely ebből a magasságból szabadon esik.",
+            "why": "Ellenőrzi a távolságot, ahová az oldal a következő medencét rajzolja: v = 4,4287 m/s, d = v²/g = 2h = 2,000 m."
+          },
+          "thicker": {
+            "title": "Fent 1,19-szer olyan vastag",
+            "setting": "Ennek az oldalnak a sugara, íve legmagasabb pontján.",
+            "reads": "Bush: minden keresztmetszeten ugyanannyi folyik át, Q = πa²U₀ = πr²U(z), és Bernoulli szerint a sebesség a z esési magassággal nő; felületi feszültség nélkül (We → ∞) r/a = (1 + 2gz/U₀²)^(−1/4). Függőlegesen eső sugárra írja fel.",
+            "why": "Ellenőrzi, milyen vastagra rajzolja az oldal a sugarat fent: 45°-nál r/a = (1 − sin²45°)^(−1/4) = 2^(1/4) = 1,1892.",
+            "step": "Bush függőlegesen eső sugárra írja fel. Az ív mentén ugyanaz a két mérleg érvényes, minden keresztmetszeten ugyanannyi víz és Bernoulli; fent az esési magasság z = −H = −v²·sin²θ/(2g), tehát r/a = (1 − sin²θ)^(−1/4) = 1/√cos θ."
+          },
+          "sag": {
+            "title": "Egy darab tömegközéppontja: 4,086 mm-rel az ív alatt",
+            "setting": "Egy 0,1 s-os darab ennek az oldalnak a sugarából, a legmagasabb pont fölé központosítva.",
+            "reads": "Wikipédia: minden részecske az x(t) = v₀t·cos θ, y(t) = v₀t·sin θ − ½gt² helyen van, az y = tan θ·x − g/(2v₀²cos²θ)·x² íven. Egy test úgy mozog, mintha egész tömege a tömegközéppontjában volna.",
+            "why": "Ellenőrzi, milyen messze van a tömegközéppont az ív alatt, az oldalon g·Δt²/24, 10 000 egyforma részecskével szemben, amelyek a 0,1 s alatt egyenletesen hagyták el a fúvókát, kézzel átlagolva: 4,086 mm.",
+            "step": "Egy darab tömegközéppontját egyik forrás sem adja meg. Ez a részecskéinek átlaga, amelyek a Δt idő alatt egyenletesen hagyták el a fúvókát, így a pályát koruk szerint átlagoljuk: t² átlaga τ² + Δt²/12, és a tömegközéppont g·Δt²/24-del az ív alatt van."
+          },
+          "wavelength": {
+            "title": "Rayleigh leggyorsabb hulláma: 36,06 mm",
+            "setting": "Ennek az oldalnak a fúvókája, 8 mm, azaz 4 mm sugár.",
+            "reads": "Wikipédia: egy k hullámszámú hullám ω² = σk/(ρa²)·I₁(ka)/I₀(ka)·(1 − k²a²) szerint nő; a leggyorsabban λmax ≈ 9,02·a-nál. Bush: kR₀ = 0,697.",
+            "why": "Ellenőrzi a cseppek hullámhosszát az oldalon a növekedési ütem kézzel keresett maximumával szemben: ka = 0,69702, λ = 2π · 4 mm / 0,69702 = 36,057 mm. Az oldal a források 9,02-jével számol, 36,08 mm: 0,06 % eltérés, 0,1 % megengedett, mert a 9,02 és a 0,697 háromjegyű."
+          },
+          "breakup": {
+            "title": "Egészben 6,82 m-en át",
+            "setting": "Ennek az oldalnak a sugara: 8 mm-es fúvóka, 4,43 m/s.",
+            "reads": "Kooij és munkatársai: egy zavartalan sugár L/D = ln(D/(2δ₀))·We^(1/2)·(1 + 3Z) után esik szét, ahol We = ρDV²/γ és az Ohnesorge-szám Z = μ/√(2ρRγ); a kezdet a δ₀ = √(k_B·T/(√8·π²·γ)) hőmozgásos hullám, víznél 0,5 Å. Víz 20 °C-on: 72,8 mN/m, 1,0016 mPa·s, 0,9982071 g/cm³.",
+            "why": "Ellenőrzi, meddig hagyja az oldal egészben a sugarat: δ₀ = 0,446 Å 20 °C-on, We = 2151, Z = 0,0013, tehát L = 8 mm · 18,31 · 46,38 · 1,0039 = 6,82 m egyenes vonalban; 4,43 m/s-nál ez 1,54 s."
+          },
+          "growth": {
+            "title": "Egy 1 cm-es sugár: 0,12 s az e-szereshez",
+            "setting": "Egy 1 cm-es fúvóka.",
+            "reads": "Bush: a legnagyobb növekedési ütemből következik a jellemző szétesési idő, 2,91·√(ρR₀³/σ); egy 1 cm átmérőjű vízsugárnál ez körülbelül 1/8 s.",
+            "why": "Ellenőrzi az oldal időtartamát, √(ρD³/σ)·(1 + 3Z) = 0,1175 s, Bush 0,1205 s-ával szemben: 2,5 % eltérés, 3 % megengedett, mert Kooij skálatörvénye a maximum 2,91-je helyett √8 = 2,83-at vesz (2,8 %-kal kevesebb), a viszkozitás pedig 0,4 %-ot ad hozzá."
+          }
+        }
+      },
+      "symbols": {
+        "arcs_d": "a hajítás távolsága",
+        "arcs_v": "sebesség a fúvókánál",
+        "arcs_h": "nyomómagasság",
+        "arcs_r": "a sugár sugara z-nél",
+        "arcs_a": "a sugár sugara a fúvókánál",
+        "arcs_z": "esési magasság a fúvóka alatt, fent negatív",
+        "arcs_U0": "sebesség a fúvókánál",
+        "arcs_mean": "a darab tömegközéppontja",
+        "arcs_N": "a részecskék száma",
+        "arcs_tk": "a k-adik részecske kora",
+        "arcs_sag": "a tömegközéppont távolsága az ív alatt",
+        "arcs_dt": "idő, ameddig a szelep nyitva van",
+        "arcs_omega": "a hullám növekedési üteme",
+        "arcs_sigma": "felületi feszültség",
+        "arcs_k": "hullámszám",
+        "arcs_rho": "a víz sűrűsége",
+        "arcs_bessel": "módosított Bessel-függvények",
+        "arcs_lambda": "a leggyorsabb hullám hullámhossza",
+        "arcs_L": "hossz, amely után a sugár szétesik",
+        "arcs_D": "a fúvóka átmérője, R a sugara",
+        "arcs_delta0": "hőmozgásos hullám a kezdetén",
+        "arcs_We": "Weber-szám",
+        "arcs_Z": "Ohnesorge-szám",
+        "arcs_kT": "Boltzmann-állandó szorozva a hőmérséklettel",
+        "arcs_mu": "a víz viszkozitása",
+        "arcs_tB": "Bush szétesési ideje",
+        "arcs_te": "idő, amely alatt az oldal hulláma e-szeresére nő",
+        "arcs_R0": "a sugár sugara"
+      }
+    }
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "experiments": {
+    "coupled": {
+      "at": {
+        "pair": "Deux pendules identiques pendent côte à côte, reliés sous leur suspension par un ressort souple. On écarte l'un et on le lâche ; l'autre pend immobile.",
+        "wanders": "Bientôt le second se met à osciller tandis que le premier s'arrête – puis l'inverse, encore et encore. Pour la paire standard, l'oscillation fait l'aller-retour en 23 s."
+      },
+      "refused": "Le ressort doit se trouver, sur les deux pendules, entre la suspension et la boule : le pendule droit est trop court pour un ressort aussi bas.",
+      "view": "Les deux pendules de face, le ressort entre eux",
+      "play": {
+        "title": "Pousser les pendules",
+        "hint": "Choisissez comment les pendules sont lâchés. Les barres montrent quelle part de l'énergie se trouve en ce moment dans chacun.",
+        "let_go": "Lâcher :",
+        "starts": {
+          "one": "Seulement le gauche",
+          "together": "Les deux pareil",
+          "against": "L'un contre l'autre"
+        },
+        "energy": "Énergie des deux pendules",
+        "left": "Pendule gauche",
+        "right": "Pendule droit"
+      },
+      "figures": {
+        "together": "Période à l'unisson",
+        "against": "Période en opposition",
+        "beat": "Aller-retour",
+        "share": "Part qui passe à l'autre"
+      },
+      "change": {
+        "title": "Modifier l'objet exposé",
+        "hint": "Un ressort plus raide, ou fixé plus bas, couple davantage : l'oscillation passe plus vite. Des longueurs différentes n'en laissent passer qu'une partie.",
+        "spring": "Raideur du ressort",
+        "spring_hint": "La force avec laquelle le ressort tire quand on l'allonge d'un mètre.",
+        "spring_at": "Hauteur du ressort",
+        "spring_at_hint": "À quelle distance sous la suspension le ressort est fixé.",
+        "right_length": "Longueur du pendule droit",
+        "right_length_hint": "Le gauche mesure 50 cm.",
+        "mass": "Masse de chaque boule",
+        "damping": "Amortissement"
+      },
+      "model": {
+        "intro": "Chaque pendule oscille sous la pesanteur, et le ressort le tire vers l'autre, d'autant plus que les deux se sont écartés à sa hauteur.",
+        "equation": "L'équation du pendule gauche ; celle du droit est construite de même, le ressort tirant dans l'autre sens.",
+        "modes": "Deux mouvements où les deux oscillent à la même cadence : à l'unisson, le ressort au repos, aussi vite qu'un pendule seul ; et l'un contre l'autre, le ressort travaillant aussi, plus vite. Tout autre mouvement est une somme de ces deux.",
+        "beat": "Ne pousser qu'un pendule, c'est la moitié de chacun. Les deux se décalent lentement et se retrouvent : l'oscillation fait l'aller-retour une fois en ce temps."
+      },
+      "symbols": {
+        "theta": "les oscillations des deux pendules",
+        "length": "la longueur d'un pendule",
+        "g": "accélération de la pesanteur, 9,81 m/s²",
+        "kappa": "la force du couplage",
+        "k": "la raideur du ressort",
+        "a": "à quelle distance sous la suspension le ressort est fixé",
+        "m": "la masse d'une boule",
+        "omega": "les pulsations à l'unisson et en opposition",
+        "beat": "le temps de l'aller-retour de l'oscillation",
+        "kappa_i": "le couplage tel que chacun des deux pendules le ressent"
+      },
+      "sweet": {
+        "modes": "Ce que la nature fait osciller ici, ce n'est pas un pendule puis l'autre, mais les deux cadences communes. L'oscillation qui passe de l'un à l'autre est leur somme – c'est pourquoi elle ne passe pas avec « Les deux pareil » ni « L'un contre l'autre ».",
+        "beat": "Ici l'oscillation fait l'aller-retour une fois en {{beat}} s, et environ {{share}} % en parviennent à l'autre pendule.",
+        "unequal": "Des pendules différents ne transmettent jamais tout : seulement cette part, d'autant plus grande que les pendules se ressemblent et que le ressort est fort."
+      },
+      "chart": {
+        "energy": "Part de l'énergie",
+        "time": "Temps"
+      },
+      "computed": {
+        "system": "Quatre équations du premier ordre, les oscillations et leurs vitesses, avec le sinus complet et le ressort entre eux. Le moteur les résout ensemble par la méthode de Runge-Kutta, une milliseconde à la fois ; la page fait de même avec les mêmes pas, quelques dizaines par image."
+      }
+    },
+    "checks": {
+      "cases": {
+        "coupled": {
+          "together": {
+            "title": "À l’unisson, le ressort se repose",
+            "setting": "Les pendules de la page, 50 cm et 200 g chacun, un ressort de 1 N/m à 25 cm sous la suspension, sans amortissement ; « Les deux pareil », écartés de 10°.",
+            "reads": "Si les deux oscillent pareil, le ressort garde sa longueur : chaque pendule oscille comme s’il était seul, avec la période exacte 4K(sin(θ₀/2))·√(L/g).",
+            "why": "Vérifie la boucle des pas de temps de la page et que le ressort ne fait rien à l’unisson : 1,421451 s à 10°. L’encadré « Période à l’unisson » donne la période des petites oscillations ; à 10°, l’oscillation est un peu plus lente.",
+            "step": "La première source donne ω = √(g/L), la deuxième l’équation du pendule dans le temps ω·t et sa période 4K, la troisième K."
+          },
+          "against": {
+            "title": "En opposition, le ressort travaille",
+            "setting": "Les mêmes pendules, « L’un contre l’autre » : tous deux écartés de 10°, de côtés opposés.",
+            "reads": "En opposition, le milieu du ressort reste immobile, et chaque pendule oscille dans V(θ) = −(g/L)·cos θ + κ·sin²θ, avec κ = k·a²/(m·L²). La période découle de l’énergie ; pour de petites oscillations, c’est la pulsation √(g/L + 2κ) de la source.",
+            "why": "Vérifie la force du ressort, son bras de levier a·cos θ et qu’il agit sur les deux pendules : 1,339555 s à 10°, sommé à partir de l’énergie. L’écart de 2 · 10⁻¹⁰ est celui de la boucle des pas de temps.",
+            "step": "La première source donne l’énergie potentielle de la boule et du ressort. Le ressort est allongé de a·(sin θ₂ − sin θ₁) = 2a·sin θ ; par pendule et par m·L², l’énergie vaut ½θ̇² + V(θ), et depuis le repos en θ₀ une période dure 4∫dθ/√(2(V(θ₀) − V(θ))). La deuxième donne le cas limite des petites oscillations, avec I = m·L² pour une boule au bout d’une tige légère."
+          },
+          "beat": {
+            "title": "Aller-retour",
+            "setting": "Les mêmes pendules, « Seulement le gauche » ; l’encadré « Aller-retour ».",
+            "reads": "Une poussée sur un pendule, c’est pour moitié chacun des deux modes d’oscillation. Ils se décalent à ω₋ = √(g/L) et ω₊ = √(g/L + 2κ), et l’oscillation fait l’aller-retour en 2π/(ω₊ − ω₋).",
+            "why": "Vérifie la formule de la page pour les deux pulsations, qui cherche, même pour des pendules différents, les racines d’un système 2×2 : 22,94913 s pour de petites oscillations.",
+            "step": "La source donne les deux pulsations avec le moment d’inertie I autour de la suspension ; pour une boule au bout d’une tige légère, I = m·L², et k·l²/I devient κ. Entre deux nœuds du battement s’écoule 1/(f₁ − f₂)."
+          },
+          "energy": {
+            "title": "L’énergie se conserve",
+            "setting": "Les mêmes pendules, « Seulement le gauche » écarté de 10° ; après 30 s, 30 000 pas.",
+            "reads": "Sans amortissement, la somme du mouvement et de la hauteur des deux boules et de l’allongement du ressort reste la même. Au début, ce sont la hauteur de la boule gauche, L(1 − cos 10°), et le ressort, allongé de a·sin 10°.",
+            "why": "Vérifie la boucle des pas de temps et que la force du ressort correspond à son énergie : 15,84081 mJ au début et après 30 s, identiques à 10⁻¹⁰ près."
+          }
+        }
+      },
+      "symbols": {
+        "V_pot": "énergie potentielle d’un pendule, par m·L²",
+        "kappa": "couplage par le ressort",
+        "k_spring": "raideur du ressort",
+        "a_spring": "hauteur du ressort sous la suspension",
+        "T_beat": "durée de l’aller-retour",
+        "omega_minus": "pulsation à l’unisson",
+        "omega_plus": "pulsation en opposition",
+        "E_pair": "énergie des deux pendules et du ressort",
+        "thetadot_i": "vitesse angulaire du i-ème pendule",
+        "coupled_theta_i": "écart du i-ème pendule"
+      }
+    }
+  }
+}

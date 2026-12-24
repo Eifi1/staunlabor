@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "nim": {
+      "at": {
+        "table": "Three heaps of matches lie on the table. Two people play, one after the other. Whoever's turn it is takes as many matches as they like from a single heap, but at least one. Whoever takes the last one wins.",
+        "play": "Here you play against the page. It makes no mistakes. It can be beaten all the same: with 3, 4 and 5 matches whoever begins can win by taking the right number every time. Show the groups, and you will see how it is done."
+      },
+      "view_heaps": "The heaps as rows of matches",
+      "view_map": "Every size of heaps A and B: filled where the four heaps together are safe, and a ring where the game stands",
+      "scene": {
+        "heap": "Heap {{heap}}, matches: {{n}}",
+        "marked": "Marked to take: {{n}}",
+        "heap_axis": "matches in heap {{heap}}"
+      },
+      "map": {
+        "caption": "Which heaps A and B are safe with {{c}} in C and {{d}} in D. For every A exactly one B fits. Ring: your game."
+      },
+      "trick": {
+        "before": "Before the move: 3, 4 and 5. The fours and the ones have partners, the two stands alone.",
+        "after": "After the move: 1, 4 and 5. Every group has a partner.",
+        "view_before": "Heaps of 3, 4 and 5 matches in groups, two matches of the first heap marked",
+        "view_after": "Heaps of 1, 4 and 5 matches in groups"
+      },
+      "play": {
+        "title": "Play against the page",
+        "hint": "Tap a match: it is marked with all those to its right. Then take them. On a keyboard: arrow keys and Enter.",
+        "take": "Take",
+        "hint_button": "Good move",
+        "groups": "Show the groups",
+        "groups_hint": "Lays every heap out in eights, fours, twos and ones.",
+        "caption": "Taken from the right: a tap marks a match and all those to its right.",
+        "caption_groups": "Below: in how many heaps the group occurs. Shaded: an odd number, so a group without a partner.",
+        "sum": "Nim-sum",
+        "sum_note": "the groups without a partner, added up",
+        "good": "Good moves",
+        "this_start": "This start",
+        "guess": "Whoever begins and only guesses wins one game in this many",
+        "guess_note": "on average, against this page; every move allowed equally likely",
+        "guess_never": "never: from here the page always wins",
+        "guess_rare": "fewer than one in {{n}}",
+        "last": "The last match",
+        "lasts": {
+          "wins": "wins",
+          "loses": "loses"
+        },
+        "first": "Who begins",
+        "firsts": {
+          "you": "Me",
+          "page": "The page"
+        },
+        "size": "Heap {{heap}}",
+        "fourth_hint": "At 0 the game has three heaps.",
+        "status": {
+          "your_turn": "It is your turn.",
+          "page_takes": "The page takes {{n}} from heap {{heap}}.",
+          "page_took": "The page took {{n}} from heap {{heap}}. It is your turn.",
+          "good": "A good move: {{n}} from heap {{heap}}.",
+          "none": "There is no good move here. Only a mistake by the other side would help now, and the page makes none.",
+          "end": {
+            "wins_you": "You took the last match and won.",
+            "wins_page": "The page took the last match and won.",
+            "loses_you": "You had to take the last match and lost.",
+            "loses_page": "The page had to take the last match. You won."
+          }
+        }
+      },
+      "model": {
+        "intro": "With two heaps the trick is plain to see: if they are the same size, copy every move of the other player in the other heap. That way you also take the last match. With more heaps it works just the same, only it is not whole heaps that face each other but groups.",
+        "groups": "Every heap up to 15 can be split in exactly one way into at most one eight, one four, one two and one one. That is its number in the binary system.",
+        "sum": "Two equal groups cancel. What remains are the groups that occur in an odd number of heaps. Added up they give the nim-sum. For 3, 4 and 5 it is 2.",
+        "leaving": "If the nim-sum is 0, the position is called safe, that is, for whoever leaves it. The other player must now change a single heap. At least one group then vanishes or appears in that one heap only, and its partner is missing. So no move leads from a safe position to a safe one.",
+        "move": "From every other position, though, there is a good move. Find the largest group without a partner and choose a heap that holds it. There it goes, and the smaller groups are arranged so that everything pairs up. The heap is sure to get smaller, because the smaller groups together are always less than the large one.",
+        "so": "So it goes on to the end: one player always leaves a safe position, the other never does. The empty table is a safe position too, and it is sure to come, because every move takes matches away. With three heaps there is either no good move, or one, or three.",
+        "misere": "It is often played the other way round: whoever takes the last match loses. Then almost the same rule holds. Only when the good move would leave nothing but heaps of one match must you leave an odd number of them instead of an even one.",
+        "history": "Charles Bouton of Harvard University published the name Nim and the proof in 1901. Where the game comes from is uncertain. In 1940, at the World's Fair in New York, there stood a machine that played it, the Nimatron. Whoever beat it was given a coin that said “Nim Champ”.",
+        "beyond": "Nim is more than a single game. Roland Sprague and Patrick Grundy found in 1936 and 1939, independently of each other: every game for two in which both have the same moves, nothing is hidden, there is always an end, and whoever cannot move loses, behaves like a single heap of Nim.",
+        "others": "Related, for there too odd or even decides, or a simple rule:"
+      },
+      "computed": {
+        "system": "No differential equation runs here. The page splits the heaps into groups, tries every move allowed and keeps those that leave a safe position.",
+        "count": "This many safe starts there are with three heaps, if each holds at least one match and fewer than 2ⁿ, and their order does not count. For heaps of up to 15 it is 35 out of 680.",
+        "share": "This is the share of safe starts: 5.1% for up to 15 matches. So whoever knows the rule and begins can force a win in 645 cases out of 680, with three heaps filled by lot, each of these starts being equally likely.",
+        "guess": "One who only guesses makes every move allowed equally often. His chance is the mean of the chances after each move and the page's answer. With 3, 4 and 5 he wins one game in 11,340 on average.",
+        "reply": "If there are several good moves, the page makes the one that takes the fewest matches. If there is none, it takes one match from the largest heap, so that the game lasts long and you may still go wrong.",
+        "left_out": "Left out: more and larger heaps, for which the same rule holds, games with a limit on each move, and how people really guess. Nobody draws their moves by lot. The rule and its proof were read in Bouton's paper, the history in Wikipedia."
+      },
+      "symbols": {
+        "h": "matches in a heap",
+        "digits": "1 if the heap holds an eight, a four, a two or a one, otherwise 0",
+        "X": "nim-sum",
+        "heaps": "matches in the four heaps",
+        "xor": "adding without carrying: equal groups cancel",
+        "after": "matches in the same heap after the good move",
+        "S": "number of safe starts",
+        "n": "number of groups: every heap holds fewer than 2ⁿ matches",
+        "p": "share of safe starts",
+        "W": "chance of winning by guessing alone",
+        "Z": "number of moves allowed, equal to the number of matches",
+        "Wi": "chance after move i and the page's answer"
+      },
+      "sweet": {
+        "trick": "Do not look at the heaps, look at the pairs. Lay every heap out in eights, fours, twos and ones. If every group has its partner in another heap, any move breaks a pair. And whoever comes next can close the pairs again.",
+        "answer": "So can one always win? Not from every start. But who can win is settled before the first move: if a group lacks its partner, it is the one who begins, otherwise the other. If that player then makes no mistake, no move of the opponent's can change it."
+      }
+    },
+    "checks": {
+      "cases": {
+        "nim": {
+          "sum": {
+            "title": "3, 4 and 5 give 2",
+            "setting": "Heaps of 3, 4 and 5; the number stands under “Nim-sum”.",
+            "reads": "Wikipedia, Nim: the nim-sum of the heaps 3, 4 and 5 is 2.",
+            "why": "Checks adding without carrying. Fours and ones occur twice and cancel, the two remains. Exactly the same."
+          },
+          "move": {
+            "title": "Bouton's example: take ten",
+            "setting": "Heaps of 7, 5 and 12; press “Good move”.",
+            "reads": "Bouton, 1901: in the heap of twelve one must leave two, so take ten.",
+            "why": "Checks the good move on the example with which Bouton explained his rule. Exactly the same."
+          },
+          "count": {
+            "title": "35 lost starts",
+            "setting": "Heaps of 5, 9 and 12, one of the 35.",
+            "reads": "Bouton, 1901: with three heaps below 16 there are (2³ − 1)(2⁴ − 1)/3 safe positions. He lists all 35.",
+            "why": "Checks the rule on all 680 starts with three heaps of up to 15 against Bouton's formula. Exactly the same."
+          },
+          "trying": {
+            "title": "Tried out without the rule: 64 positions",
+            "setting": "Heaps of 2, 5 and 7, one of the 64.",
+            "reads": "Wikipedia, Nim: whoever begins can win if and only if the nim-sum is not 0.",
+            "why": "Checks the rule without using it: for all 512 positions with three heaps of 0 to 7, every game is tried to its end. In 64 whoever is to move loses, and the rule names as many."
+          },
+          "misere": {
+            "title": "When the last one loses: four instead of five",
+            "setting": "Heaps of 1, 1 and 5, the last match loses; press “Good move”.",
+            "reads": "Bouton, 1901: from 1, 1 and n one leaves 1, 1 and 1 in this game.",
+            "why": "Checks the one place where the rule changes. Otherwise one would take all five. Exactly the same."
+          },
+          "guess": {
+            "title": "Guessing helps in one game out of four",
+            "setting": "Heaps of 1, 1 and 2; the number stands under “This start”.",
+            "reads": "Wikipedia, Nim: with a nim-sum above 0 whoever is to move can win, otherwise the other.",
+            "why": "Checks the sum over all games on a start for which they can be written down. Exactly the same.",
+            "step": "There are four moves. Only taking both from the third heap leaves 1 and 1 and wins; after any other the page wins."
+          }
+        }
+      },
+      "symbols": {
+        "nim_X": "nim-sum",
+        "nim_xor": "adding without carrying",
+        "nim_z": "matches one takes",
+        "nim_S": "number of safe starts",
+        "nim_n": "number of groups, here 4",
+        "nim_V": "number of positions in which whoever is to move loses",
+        "nim_abc": "matches in the three heaps, 0 to 7 each",
+        "nim_m": "matches in the large heap",
+        "nim_W": "chance of winning by guessing alone",
+        "nim_Z": "number of moves allowed",
+        "nim_G": "moves after which one wins"
+      }
+    }
+  }
+}

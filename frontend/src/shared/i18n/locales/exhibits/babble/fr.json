@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "babble": {
+      "at": {
+        "book": "Ouvrez un livre n’importe où et recopiez trois lettres. Ouvrez-le ailleurs, cherchez les trois mêmes et écrivez la lettre qui les suit à cet endroit. Et ainsi de suite, toujours avec les trois dernières. Personne n’a écrit ce qui en sort, et pourtant cela sonne comme une langue.",
+        "page": "Ici, un dé tourne les pages à votre place. Le livre, ce sont quatre contes des frères Grimm, en allemand ou en anglais. Vous choisissez combien de lettres le dé regarde en arrière : aucune, trois ou jusqu’à huit.",
+        "history": "C’est ainsi que Claude Shannon l’a décrit en 1948, dans « A Mathematical Theory of Communication ». Avec deux lettres avant, il a obtenu : IN NO IST LAT WHEY CRATICT FROURE BIRS. Dès 1913, Andreï Markov avait parcouru en comptant les 20 000 premières lettres d’« Eugène Onéguine » de Pouchkine : combien de fois une voyelle est suivie d’une autre voyelle, et combien de fois d’une consonne."
+      },
+      "view_paper": "La feuille avec les dernières lignes tirées ; dessous, en barres, les chances avec lesquelles le dernier signe est sorti",
+      "view_trick": "Graphique : plus il y a de mémoire, plus il y a de mots qui sont aussi dans le texte ; à partir de cinq lettres, la part recopiée augmente",
+      "odds": {
+        "even": "Tous les signes ont la même chance",
+        "alone": "Combien de fois chaque signe est dans le texte",
+        "after": "Ce qui suit « {{before}} » dans le texte"
+      },
+      "play": {
+        "title": "Le dé écrit",
+        "hint": "Réglez combien de lettres le dé regarde en arrière, et lisez. Avec « +1 », il n’est lancé qu’une fois.",
+        "step": "Tirer une lettre",
+        "shuffle": "Nouveau tirage",
+        "restart": "Feuille blanche",
+        "text": "Compté dans",
+        "texts": {
+          "german": "Contes, allemand",
+          "english": "Contes, anglais",
+          "abra": "Un mot"
+        },
+        "sources": {
+          "german": "{{signs}} signes sont comptés : « Hänsel und Grethel », « Rothkäppchen », « Dornröschen » et « Der Froschkönig », dans l’orthographe allemande de 1857.",
+          "english": "{{signs}} signes sont comptés : « Hänsel and Grethel », « Little Red-Cap », « Little Briar-Rose » et « The Frog-King », traduits par Margaret Hunt en 1884.",
+          "abra": "{{signs}} signes sont comptés : « abrakadabra » et une espace. Cela se vérifie à la main."
+        },
+        "memory": "Lettres en arrière",
+        "memory_hint": "La mémoire du dé : la lettre suivante dépend de ce nombre de lettres avant elle.",
+        "even": "Tous les signes à égalité",
+        "even_note": "Le dé ne connaît que l’alphabet, pas le texte.",
+        "caption": "Encadré : ce que le dé a regardé. Jaune : ce qui est sorti. Souligné : les mots qui ne sont pas dans le texte choisi. Fond coloré : au moins 20 signes de suite recopiés. ␣ est l’espace.",
+        "status": {
+          "running": "Le dé écrit. Arrêtez-le pour regarder un lancer de près.",
+          "blank": "La feuille est blanche, le dé est prêt.",
+          "start": "« {{before}} » est recopié, d’un endroit du texte où commence un mot. À partir d’ici, c’est le dé qui décide.",
+          "even": "« {{sign}} » est sorti, l’un des {{places}} signes de même chance.",
+          "alone": "« {{sign}} » est sorti. Dans le texte, il est à {{number}} endroits sur {{places}}.",
+          "drawn": "« {{sign}} » est sorti. Dans le texte, il suit « {{before}} » dans {{number}} cas sur {{places}}.",
+          "settled": "Dans le texte, « {{before}} » est toujours suivi de « {{sign}} », aux {{places}} endroits. Le dé n’avait pas le choix.",
+          "once": "« {{before}} » n’est qu’une fois dans le texte, et « {{sign}} » y suit. Le dé n’avait pas le choix."
+        },
+        "open": "Faces du dé",
+        "open_note": "Autant qu’en aurait un dé équilibré qui laisse autant ouvert : {{bits}} bits.",
+        "settled": "Sans choix",
+        "settled_note": "des endroits du texte : un seul signe y est possible",
+        "known": "Mots connus",
+        "known_note": "des mots tirés sont aussi dans le texte",
+        "copied": "Recopié",
+        "copied_note": "de la feuille, chaque fois au moins 20 signes de suite"
+      },
+      "trick": {
+        "known": "Mots connus",
+        "copied": "Recopié",
+        "memory": "Lettres en arrière"
+      },
+      "sweet": {
+        "words": "Si le dé ne regarde pas en arrière, il jette des lettres en vrac. S’il regarde trois lettres en arrière, environ trois de ses mots anglais sur quatre sont aussi dans les contes, et deux mots allemands sur trois. Les autres en ont seulement l’air : « anxietly », « unhapped », « thatever ». Certains mots inconnus existent pourtant, comme « spoken » ; ils ne figurent simplement pas dans les quatre contes.",
+        "caption": "Mesuré sur 20 000 signes tirés à chaque fois, en pour cent. Trait plein : allemand ; tirets : anglais. Est compté comme recopié ce qui figure exactement ainsi dans le texte sur au moins 20 signes.",
+        "copy": "Avec quatre lettres, environ neuf mots sur dix sont connus et presque rien n’est recopié. Plus de mémoire ne rend pas le dé plus malin, seulement plus fidèle : avec six lettres, plus d’un quart de la feuille est recopié, par morceaux d’au moins 20 signes ; avec huit, près de neuf dixièmes. Dans un texte aussi court, une suite de huit lettres n’apparaît le plus souvent qu’une fois, et il n’y a alors plus rien à tirer.",
+        "sentence": "Le hasard peut-il donc écrire une phrase ? Ce dé trouve des mots et de courtes tournures. Là où un long passage se lit comme une vraie phrase, il a surtout recopié. Ce qu’une phrase veut dire n’est dans aucune de ses tables."
+      },
+      "model": {
+        "intro": "La page compte quel signe suit quelles lettres dans le texte. Les majuscules, les virgules et les points disparaissent ; il reste les lettres et l’espace. Dans le texte allemand, ß est écrit ss.",
+        "odds": "La chance du signe x après les lettres w : la part des endroits avec w où x suit.",
+        "odds_numbers": "Dans le texte anglais, « the » est à 821 endroits. À 486 d’entre eux, une espace suit, soit 59 %. Après q vient toujours un u.",
+        "chain": "La lettre suivante ne dépend ainsi que des toutes dernières. Une telle suite s’appelle une chaîne de Markov. Dans le comptage de Markov, une voyelle n’était suivie d’une autre voyelle que dans 13 % des cas, une consonne d’une voyelle dans 66 %.",
+        "open": "Combien les lettres d’avant laissent ouvert en moyenne, en bits. Un dé équilibré à s faces laisse autant ouvert.",
+        "open_numbers": "Si le dé ne connaît que l’alphabet du texte allemand, il a 29 faces. S’il sait combien de fois chaque signe apparaît, il en reste 16,9 ; avec une lettre avant, 8,6 ; avec trois, 3,2 et avec huit, 1,2.",
+        "shannon": "En 1951, Shannon a trouvé pour l’anglais avec l’espace 4,03 bits si seule la fréquence compte, 3,32 avec une lettre avant et 3,1 avec deux. Les quatre contes anglais donnent 4,01, 3,12 et 2,32. Ils ne sont pas tout l’anglais : leur vocabulaire est restreint, et un texte court connaît peu de cas.",
+        "many": "Autant de suites de m signes sont possibles avec A signes différents.",
+        "many_numbers": "Avec 29 signes, il y a 707 281 suites de quatre. Le texte allemand n’a que 36 213 endroits, et 5775 groupes de quatre différents y apparaissent. Avec chaque lettre de plus, la table devient 29 fois plus grande et reste vide presque partout.",
+        "words": "Shannon a aussi tiré des mots entiers, chacun d’après le mot précédent : THE HEAD AND IN FRONTAL ATTACK ON AN ENGLISH WRITER THAT THE CHARACTER OF THIS POINT.",
+        "today": "Les modèles de langue d’aujourd’hui continuent eux aussi un texte morceau par morceau et choisissent le suivant selon des chances. Mais ils ne les cherchent pas dans une table : un réseau entraîné sur beaucoup plus de texte les calcule, même pour des débuts qui n’ont jamais été écrits nulle part."
+      },
+      "computed": {
+        "draw": "Parmi tous les endroits du texte où se trouve w, le dé en choisit un, tous avec la même chance. Il écrit le signe qui suit là. Shannon a fait de même avec le livre.",
+        "ring": "Pour cela, le texte est fermé en anneau : sa fin est suivie de son début. Ainsi, on peut continuer à partir de chaque endroit. À la longue, chaque suite formée de la mémoire et de la lettre suivante apparaît aussi souvent que dans le texte lui-même.",
+        "same": "Quand vous déplacez le curseur, le dé réécrit la feuille avec les mêmes nombres au hasard. « Nouveau tirage » en prend d’autres.",
+        "left_out": "Sont laissés de côté la ponctuation, la grammaire au-delà de ces quelques lettres et tout sens. Que 20 signes de suite comptent comme recopiés est un choix de cette page ; avec une autre limite, la courbe se déplace."
+      },
+      "symbols": {
+        "pxw": "chance que x suive w",
+        "nwx": "nombre de fois où x suit w dans le texte",
+        "nw": "nombre de fois où w est dans le texte",
+        "F": "ce qu’un signe laisse ouvert en moyenne",
+        "pwx": "part des endroits du texte où w se trouve et x suit",
+        "s": "faces d’un dé équilibré qui laisse autant ouvert",
+        "M": "nombre de suites possibles",
+        "A": "nombre de signes différents",
+        "m": "longueur de la suite",
+        "j": "numéro de l’endroit choisi, compté à partir de 0",
+        "u": "nombre au hasard de 0 à moins de 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "babble": {
+          "even": {
+            "title": "Un dé à 27 faces",
+            "setting": "Contes anglais, tous les signes à égalité.",
+            "reads": "26 lettres et l’espace font 27 signes. Si tous ont la même chance, chacun laisse ouverts log₂ 27 = 4,755 bits ; la table de Shannon donne 4,76.",
+            "why": "Vérifie l’alphabet : les 27 signes de Shannon apparaissent tous dans les contes."
+          },
+          "letters": {
+            "title": "Lettres fréquentes et rares",
+            "setting": "Contes anglais, aucune lettre en arrière.",
+            "reads": "Chaque signe compte aussi souvent qu’il apparaît. Shannon a obtenu 4,03 bits pour l’anglais avec l’espace ; les quatre contes donnent 4,01.",
+            "why": "Vérifie les fréquences : quatre contes répartissent les lettres presque comme la table de Shannon."
+          },
+          "pairs": {
+            "title": "Une lettre en arrière",
+            "setting": "Contes anglais, une lettre en arrière.",
+            "reads": "La lettre précédente connue, il reste chez Shannon 3,32 bits ouverts. Les contes en laissent un peu moins, 3,12.",
+            "why": "Vérifie les paires. L’écart est plus grand que pour les lettres seules, car les quatre contes sont un texte court au vocabulaire restreint."
+          },
+          "e": {
+            "title": "Combien de fois sort le e",
+            "setting": "Contes anglais, aucune lettre en arrière.",
+            "reads": "Shannon a tiré le E avec la chance 0,12, sa part en anglais. Dans les contes, 13,3 % des lettres sont un e, sans compter les espaces.",
+            "why": "Vérifie la lettre la plus fréquente avec le nombre dont Shannon lui-même s’est servi."
+          },
+          "abra": {
+            "title": "Abrakadabra à la main",
+            "setting": "Un mot, une lettre en arrière.",
+            "reads": "Il n’y a de choix qu’après a : deux fois b, une fois chacun k, d et l’espace. Le a est à 5 endroits sur 12. Cela fait en tout 0,80 bit.",
+            "why": "Vérifie le comptage sur un texte que l’on embrasse d’un coup d’œil.",
+            "step": "La source décrit le tirage d’après la lettre précédente. Le mot et le calcul sont de cette page : après a, les chances sont ⅖, ⅕, ⅕ et ⅕ ; aux sept autres endroits, il n’y a pas de choix."
+          },
+          "fork": {
+            "title": "Une seule bifurcation",
+            "setting": "Un mot, deux lettres en arrière.",
+            "reads": "Deux lettres avant ne laissent un choix qu’après « ra » : k ou l’espace, une fois chacun. Cela concerne 2 endroits sur 12, avec un bit chacun, soit en moyenne un sixième de bit.",
+            "why": "Vérifie que plus de mémoire laisse moins ouvert. À partir de cinq lettres, plus rien n’est ouvert, et le dé ne fait que recopier.",
+            "step": "La source décrit le tirage d’après les deux lettres précédentes. Le mot et le calcul sont de cette page."
+          }
+        }
+      },
+      "symbols": {
+        "babble_F": "ce qu’un signe laisse ouvert en moyenne ; le chiffre du bas est supérieur de un au nombre de lettres avant",
+        "babble_p": "part du signe x dans le texte",
+        "babble_pwx": "part des endroits où w se trouve et x suit",
+        "babble_pxw": "chance que x suive w",
+        "babble_q": "part du e parmi les lettres",
+        "babble_ne": "nombre de e dans le texte",
+        "babble_n": "nombre de lettres du texte, sans les espaces"
+      }
+    }
+  }
+}

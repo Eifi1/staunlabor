@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "caesar": {
+      "at": {
+        "wheel": "Two rings with the alphabet lie one on the other, the inner one turns. With the inner ring's D under the outer ring's a, every letter becomes the one three places on: that is how Caesar is said to have written his letters.",
+        "write": "Whoever knows the shift reads the cipher back in no time. Whoever does not sees a jumble of letters – but one in which every letter comes as often as in the plain text, only under another name.",
+        "crack": "Here the page cracks your text from those frequencies alone. Shorten it until the page gets it wrong: how much text does it take?"
+      },
+      "view_wheel": "Caesar's wheel: the plain text outside, the cipher inside, turned by the shift",
+      "view_profile": "How often each letter comes in the cipher, with the language's shares",
+      "view_chi": "χ² for each of the 26 shifts",
+      "play": {
+        "title": "The wheel and the cipher",
+        "hint": "Type a text of your own or take the book's first lines. The page shifts it, then looks for the shift from its letters' frequencies alone – with as many letters as you leave it.",
+        "language": "Language",
+        "languages": {
+          "de": "German",
+          "en": "English",
+          "fr": "French",
+          "es": "Spanish",
+          "it": "Italian"
+        },
+        "text": "Plain text",
+        "text_hint": "Ä, ö, ü become ae, oe, ue and ß ss, other accents are dropped. Spaces, digits and punctuation stay as they are and are not counted.",
+        "source": "A book's first lines: {{source}}, after Project Gutenberg (public domain).",
+        "sample": "Book's first lines",
+        "all": "All letters",
+        "shift": "Shift",
+        "shift_hint": "How far the inner ring is turned: 3 was Caesar's shift, 0 leaves the text as it is.",
+        "used": "Letters for the crack",
+        "used_hint": "Only the cipher's first so many letters go into the count.",
+        "cipher": "Cipher",
+        "read": "Shifted back by {{shift}}",
+        "caption": "The plain text outside, the cipher inside: every letter stands over the one it becomes. In colour the language's commonest letter and its counterpart, in the middle the shift.",
+        "profile_caption": "Bars: how often each letter comes among the cipher's letters counted. Dots: the language's shares, moved on by the shift guessed. Where the two agree, the shift is found.",
+        "chi_caption": "χ² for every shift from 0 to 25: the smaller, the better the letters shifted back fit the language. The shortest bar is the guess, the triangle the true shift.",
+        "status": {
+          "right": "With {{n}} letters χ² points to the shift {{guess}}: right, the text is cracked.",
+          "wrong": "With {{n}} letters χ² points to the shift {{guess}} – wrong, it is {{shift}}. Too little text.",
+          "tie": "With {{n}} letters the shifts {{tied}} fit equally well; the count cannot decide (right would be {{shift}}).",
+          "empty": "The text has no letter the page could count."
+        },
+        "figures": {
+          "letters": "Letters counted",
+          "guess": "Shift guessed",
+          "chi": "χ² of the guess",
+          "rule": "By the commonest letter"
+        }
+      },
+      "run": {
+        "title": "How much text does it take?",
+        "hint": "The page throws random texts from the language's letter shares, letter by letter, and cracks each anew after every letter. The curve shows the share cracked right with how many letters.",
+        "run": "Crack 1000 texts",
+        "empty": "No texts yet. Press “Crack 1000 texts”.",
+        "axis_letters": "letters",
+        "axis_share": "cracked right (%)",
+        "series": "χ² over every letter",
+        "even": "half",
+        "nine": "nine in ten",
+        "count": "Texts cracked",
+        "even_from": "Half from letters",
+        "nine_from": "Nine in ten from letters",
+        "at_used": "Right with {{n}} letters",
+        "sample_text": "The first random text looks like this:"
+      },
+      "trick": {
+        "chi": "χ² over every letter",
+        "top": "the commonest letter alone",
+        "axis_letters": "letters",
+        "axis_share": "cracked right (%)",
+        "nine": "nine in ten",
+        "caption": "The share of 1000 random German texts whose shift is found, against their length: with χ² over all 26 letters, and with the commonest alone."
+      },
+      "model": {
+        "intro": "The letters become numbers, a = 0 to z = 25, and the wheel counts modulo 26: whatever runs past the z starts again at the a (Wikipedia, “Caesar cipher”).",
+        "wheel": "Encrypting moves every letter k places on, decrypting k places back. Two shifts are one by their sum: encrypting twice does not help.",
+        "fold": "First the text is brought to the 26 letters: ä, ö, ü become ae, oe, ue and ß ss, as the German table of frequencies counts them; other accents are dropped (é to e, ñ to n). Spaces, digits and punctuation stay as they are and are neither shifted nor counted.",
+        "shares": "The letters' shares p_j: German after Beutelspacher (“Kryptologie”, 2005), as the German Wikipedia lists them, e 17.40 %, n 9.78 %, i 7.55 %; with ß as ss an e is 17.29 % of all letters. English after Lewand, and French, Spanish and Italian as the English Wikipedia lists them, their accented letters added to the plain ones.",
+        "chi": "For each of the 26 shifts k the cipher is shifted back and its count compared with the one expected: Pearson's χ². The smallest deviation wins; two equal to a part in a trillion are a tie. Kafka's novel's first lines (334 letters) are cracked so from their eighth letter on, at any shift.",
+        "chance": "How often does that work? A random text of n letters is drawn letter by letter from the shares, each independent of the one before – no words, no pairs of letters. A single letter is always an e to χ²: that is right with the probability p_e, 17.29 % in German.",
+        "run": "The share cracked right among T random texts; a tie between several shifts counts as a toss of a coin. German texts are cracked half the time from 5 letters on and nine times in ten from 14 (10,000 texts; the first 1000 manage it from 13, 99 in 100 from 34). For nine in ten English needs 17 letters, French and Spanish 14, Italian 11 (1000 texts each).",
+        "keys": "The shift has only 26 keys, and 25 of them change anything; a general substitution, any letter for any other, has 26! ≈ 4.03 · 10²⁶. Shannon's unicity distance says from how many letters on, on average, only one key still gives a text that makes sense (Wikipedia, “Unicity distance”):",
+        "unicity": "With English's redundancy, D = 3.2 bits a letter, that is 1.47 letters for the shift and 27.6 for the general substitution. A reader of words cracks a shift from a few letters; the count needs more, for it sees only how often a letter comes, not where."
+      },
+      "computed": {
+        "system": "There are no time steps: the count, χ² for all 26 shifts, the smallest. For the random texts anew after every letter, and for that with a shortcut:",
+        "shortcut": "χ² orders the shifts as S_k does, which counts with the weights w_j. When the letter i comes for the (c + 1)-th time, each S_k grows by (2c + 1)/w: 26 additions a letter instead of 676.",
+        "draw": "Every letter comes from a random number u between 0 and 1 of the generator Mulberry32, text t from the page's seed plus t, its i-th letter from the i-th draw: stretched to the weights' sum W and rounded down, it falls on the first letter whose running sum W_j passes it. The browser draws the same texts as the server, bit for bit.",
+        "data": "The books' first lines are in the public domain, after Project Gutenberg: Kafka, “Die Verwandlung” (1915); Austen, “Pride and Prejudice” (1813); Proust, “Du côté de chez Swann” (1913); Cervantes, “Don Quijote” (1605); Collodi, “Le avventure di Pinocchio” (1883).",
+        "left_out": "Left out: the letters' order – pairs and words, which a reader uses and the count does not; texts whose shares lie far from their language's, such as lists of names or texts without an e; other alphabets; ciphers with more than one shift."
+      },
+      "sweet": {
+        "trick": "A shift only renames the letters; how often each comes stays. The cipher's bars are the language's, moved on by the shift. χ² lays the language's shares over the count in each of the 26 positions and takes the one where they fit best – with every letter, the rare ones too: a letter where the language expects a q or an x costs a lot.",
+        "numbers": "Going by the commonest letter alone is far from enough. With 10 letters that rule finds a German text's shift a third of the time, half the time only from 21 letters on, and with 100 letters it still misses one in eight. χ² over every letter is right 82 % of the time with 10 letters, nine times in ten from 13, and always from 87."
+      },
+      "symbols": {
+        "x": "number of a plain letter, a = 0 to z = 25",
+        "y": "number of a cipher letter",
+        "k": "shift, 0 to 25",
+        "ED": "encrypting and decrypting with the shift k",
+        "chi": "Pearson's χ² of the cipher shifted back by k, against the language",
+        "C": "how often the letter i comes in the cipher counted",
+        "n": "letters counted",
+        "p": "share of the letter j in the language",
+        "khat": "the shift guessed, the one with the smallest χ²",
+        "P": "share of texts of n letters whose shift is found",
+        "T": "number of random texts",
+        "K": "the shifts with the smallest χ² in text t, several in a tie",
+        "pe": "share of the commonest letter, the e in German",
+        "U": "unicity distance, in letters",
+        "N": "number of keys: 26 for the shift, 26! for the general substitution",
+        "D": "the language's redundancy per letter",
+        "S": "the sum that orders the shifts as χ² does",
+        "w": "weight of the letter j: its share in thousandths of a per cent",
+        "W": "sum of all weights",
+        "i": "the letter just drawn",
+        "c": "how often it came before",
+        "u": "random number between 0 and 1",
+        "Wj": "running sum of the weights up to the letter j"
+      }
+    },
+    "checks": {
+      "cases": {
+        "caesar": {
+          "wheel": {
+            "title": "Wikipedia's example: 35 of 35 letters",
+            "setting": "English, Wikipedia's sentence with every letter, shift 23.",
+            "reads": "Wikipedia encrypts with a left shift of 3, equivalent to a right shift of 23: THE QUICK BROWN FOX JUMPS OVER THE LAZY DOG becomes QEB NRFZH YOLTK CLU GRJMP LSBO QEB IXWV ALD. As a formula E_n(x) = (x + n) mod 26, with A → 0 to Z → 25.",
+            "why": "Checks the page's wheel letter by letter against the source's cipher: a mistake in the direction, or in carrying past the Z, would hit most of the 35 letters."
+          },
+          "worked_key": {
+            "title": "Practical Cryptography's example: key 7",
+            "setting": "English, the example's text deciphered, shift 7.",
+            "reads": "Practical Cryptography deciphers a cipher of 162 letters with each of the 25 possible keys and works out for each χ²(C, E) = Σ (C_i − E_i)²/E_i, C_i counted, E_i expected. With key 7 it is 33.67, with every other above 460: the key was 7.",
+            "why": "Checks that the page's smallest χ² falls on the same key. The page counts with Lewand's English shares, which the source's own calculator uses too, and gets χ² = 30.7 at key 7 instead of 33.67, 1631.1 at key 0 instead of 1634.09: the example's table differs in the last places, the key does not."
+          },
+          "one_letter": {
+            "title": "One letter: cracked 17.29 % of the time",
+            "setting": "German, 10,000 random texts from the page's seed, 1 letter counted.",
+            "reads": "Beutelspacher, after the German Wikipedia: E 17.40 %, N 9.78 %, I 7.55 % … ẞ 0.31 %, the umlauts counted as ae, oe and ue, ß as a character of its own. Practical Cryptography: χ²(C, E) = Σ (C_i − E_i)²/E_i.",
+            "why": "Checks the page's random generator and count on a case that can be solved by hand. A share of 10,000 texts spreads by 6.6 % at three standard deviations; the page finds 17.66 %, 2.1 % off.",
+            "step": "With a single letter χ² is smallest where the letter is read as the language's commonest; so the text is cracked exactly when its letter is an e. With ß as ss: 17.40/(100.31 − 0.31 + 2 · 0.31) = 17.40/100.62 = 0.17293."
+          },
+          "three_letters": {
+            "title": "Three letters: cracked 35.75 % of the time",
+            "setting": "German, 10,000 random texts from the page's seed, 3 letters counted.",
+            "reads": "The same shares after Beutelspacher, the same χ² after Practical Cryptography; Wikipedia: a computer compares the letters' observed distribution with the one expected, for instance by the chi-squared statistic.",
+            "why": "Checks the page's shortcut, which carries χ² on after every letter through S_k, against χ² itself, written out over all 26 letters. The page finds 36.14 %, 1.1 % off; three standard deviations of 10,000 texts are 4.0 %.",
+            "step": "Three letters can come in 3276 ways, as counts. Each is weighed with its probability 3!/∏C_i! · ∏p_i^C_i, χ² worked out for all 26 shifts, and counted whether the smallest is at the right one, a tie shared: together 0.3575."
+          },
+          "unicity": {
+            "title": "General substitution: 27.6 letters",
+            "setting": "English.",
+            "reads": "Wikipedia: the expected unicity distance is U = H(k)/D, H(k) the entropy of the key space, D the redundancy in bits per character. A simple substitution has 26! = 4.0329 × 10^26 = 2^88.4 keys, H(k) = log₂(26!) = 88.4 bits; for English D = 3.2, thus U = 88.4/3.2 = 28.",
+            "why": "Checks the formula by which the page gives the shift with its 26 keys 1.47 letters, on the source's figure: log₂(26!)/3.2 = 27.62 against 88.4/3.2 = 27.625. The source's 88.4 is rounded to a tenth, so 6 · 10⁻⁴ is allowed."
+          }
+        }
+      },
+      "symbols": {
+        "caesar_E": "the letter encrypted",
+        "caesar_x": "number of the plain letter, A = 0 to Z = 25",
+        "caesar_n": "shift to the right",
+        "caesar_chi": "Pearson's χ² of a decryption",
+        "caesar_Ci": "how often the letter i is counted",
+        "caesar_Ei": "how often it is expected in the language",
+        "caesar_khat": "the key with the smallest χ²",
+        "caesar_P": "share of texts of n letters whose shift is found",
+        "caesar_pE": "share of the E in German, ß counted as ss",
+        "caesar_pi": "share of the letter i in German",
+        "caesar_K": "the shifts with the smallest χ²",
+        "caesar_U": "unicity distance, in letters",
+        "caesar_H": "entropy of the keys",
+        "caesar_D": "English's redundancy per letter"
+      }
+    }
+  }
+}

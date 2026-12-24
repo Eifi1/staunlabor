@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard, type Tile } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, useTakeCheckRequest, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/hose";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeldAnswer, useHeld, type Held } from "./held";
 import { HoseBuild, HoseComputed, HoseModel, HoseTrick } from "./hose-sections";
@@ -155,6 +156,7 @@ export function HosePage() {
   return (
     <ExhibitFrame
       exhibit="hose"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.hose.at.hangs")}</p>

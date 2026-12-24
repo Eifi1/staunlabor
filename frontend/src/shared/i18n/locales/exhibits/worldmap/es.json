@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "worldmap": {
+      "at": {
+        "wall": "Ante usted cuelga un mapamundi. Arriba a la izquierda está Groenlandia, y parece tan grande como África. Las dos están bien dibujadas, las costas son correctas. Y aun así algo no cuadra: en realidad África es 14 veces más grande.",
+        "you": "Agarre Groenlandia y muévala por el mapa. Siempre es el mismo trozo de tierra; solo el mapa hace de él otra cosa. Después cambie de mapa. Tiene tres para elegir, y cada uno comete un error distinto."
+      },
+      "view_map": "Un mapamundi con las costas de la Tierra; encima, un trozo de tierra en color que se puede mover y, en línea discontinua, su lugar verdadero",
+      "view_trick": "A la izquierda, una bola con un triángulo de tres ángulos rectos; a la derecha, un triángulo plano de lados igual de largos y tres veces 60 grados",
+      "scene": {
+        "zurich": "Zúrich",
+        "los_angeles": "Los Ángeles",
+        "ball": "En la bola: {{sum}}",
+        "flat": "En plano: {{sum}}"
+      },
+      "play": {
+        "title": "Mover un trozo de tierra",
+        "hint": "El trozo de color se puede arrastrar. En el globo sigue siendo exactamente igual; solo cambia su imagen en el mapa. Los tres mapas corresponden a un globo del mismo tamaño.",
+        "map": "Mapa",
+        "maps": {
+          "mercator": "Mercator",
+          "equal_earth": "Equal Earth",
+          "winkel": "Winkel"
+        },
+        "piece": "Trozo de tierra",
+        "pieces": {
+          "greenland": "Groenlandia",
+          "africa": "África",
+          "south_america": "Sudamérica",
+          "australia": "Australia"
+        },
+        "show": "Mostrar además",
+        "shows": {
+          "none": "Nada",
+          "circles": "Círculos",
+          "flight": "Vuelo"
+        },
+        "equator": "Al ecuador",
+        "home": "A su sitio",
+        "captions": {
+          "none": "En línea discontinua: dónde está de verdad el trozo. El mapa de Mercator está cortado a 84° norte y 60° sur.",
+          "circles": "En la bola, todas estas manchas son círculos iguales de 500 km de radio. El mapa los convierte en círculos de distintos tamaños o en elipses.",
+          "flight": "En color, el camino más corto de Zúrich a Los Ángeles; en línea discontinua, el que mantiene siempre el mismo rumbo."
+        },
+        "lat": "Latitud del centro",
+        "lat_hint": "Cuánto al norte (más) o al sur (menos) del ecuador está el centro del trozo. Llega hasta donde el trozo entero cabe en el mapa de Mercator.",
+        "lon": "Longitud del centro",
+        "lon_hint": "Cuánto al este (más) o al oeste (menos) de Greenwich está el centro. En el mapa de Mercator esto no cambia ni el tamaño ni la forma.",
+        "million_km2": "mill. km²",
+        "true_area": "Superficie real",
+        "drawn_area": "Superficie dibujada",
+        "growth": "Dibujada entre real",
+        "stretch": "Deformación en el centro",
+        "africa_drawn": "Veces en África, en este mapa",
+        "africa_true": "Veces en África, en realidad",
+        "status": {
+          "size": "{{piece}}: dibujada aquí {{times}} veces su tamaño real.",
+          "size_true": "{{piece}}: dibujada aquí en su tamaño real.",
+          "shape_true": "En su centro, la forma es correcta.",
+          "shape": "En su centro, el mapa estira {{times}} veces más en un sentido que en el transversal.",
+          "fits": "En el África de este mapa cabe {{here}} veces; en realidad, {{real}}.",
+          "flight": "El vuelo más corto mide {{great}} km; el de rumbo fijo, {{rhumb}} km."
+        }
+      },
+      "sweet": {
+        "trick": "Camine con la imaginación desde el Polo Norte en línea recta hasta el ecuador. Gire allí en ángulo recto, recorra un cuarto de vuelta a la Tierra y gire otra vez en ángulo recto, de regreso al polo. Los tres tramos miden lo mismo, unos 10 000 km, y las tres esquinas son ángulos rectos. En total, 270°. En una hoja, en cambio, tres tramos iguales dan siempre tres veces 60°. Un mapa con todas las longitudes correctas tendría que mostrar a la vez 60° y 90°. No puede.",
+        "caption": "A la izquierda, el triángulo en la bola con tres ángulos rectos; a la derecha, el único triángulo plano con tres lados iguales de esa longitud.",
+        "why": "No es culpa de los dibujantes. Carl Friedrich Gauss demostró que una superficie curva como la de la bola no se puede aplanar sin estirarla en algún sitio. Por eso todo mapa tiene que elegir. El de Mercator conserva los ángulos y a cambio infla las superficies. El Equal Earth conserva las superficies y deforma las formas. El de Winkel falla un poco en ambas cosas y en nada demasiado. Todo a la vez solo es correcto en el globo."
+      },
+      "model": {
+        "intro": "Un mapamundi es una regla: da a cada lugar de la bola un sitio en la hoja. La regla de Mercator pone todos los meridianos verticales y a igual distancia. Pero en la bola se juntan en el polo. En el norte, las tierras quedan así estiradas a lo ancho. Para que las formas sean correctas, Mercator las estira otro tanto a lo alto.",
+        "mercator": "Así se lee el mapa de Mercator: hacia la derecha cuenta la longitud; hacia arriba, una altura que crece cada vez más deprisa hacia el polo. En el polo mismo se hace infinita, y por eso todo mapa así está cortado en algún sitio.",
+        "scale": "Cuánto agranda el mapa de Mercator en un lugar: las longitudes por k, igual en todas direcciones, y las superficies por tanto por k por k. Solo cuenta la latitud.",
+        "scale_numbers": "A 60° norte las longitudes se duplican y las superficies se cuadruplican. Groenlandia está aún más arriba y sale con 16,6 veces su superficie. África está en el ecuador y sale con solo 1,1 veces la suya. Así, un 14 a 1 se vuelve casi un empate; en el mapa Groenlandia es incluso algo mayor. Llevada al ecuador, solo es un 1 % demasiado grande.",
+        "equal": "Esta condición conserva todas las superficies cuando los paralelos son horizontales en el mapa: lo que el mapa estira en un sentido debe encogerlo en el otro. El mapa de Mercator la incumple; el Equal Earth la cumple en todas partes.",
+        "equal_numbers": "Lo paga con la forma. En el ecuador estira todo 1,35 veces más a lo alto que a lo ancho, y en medio de Groenlandia estira 3,8 veces más en un sentido que en el transversal. Solo en el meridiano central, a 40,4°, son correctas ambas cosas.",
+        "winkel": "Oswald Winkel buscó un camino intermedio y tomó la media de otros dos mapas. Quería que los errores de superficie, dirección y distancia fueran pequeños. En su mapa Groenlandia tiene 1,9 veces su superficie real y África solo 0,85 veces la suya. Allí cabe, pues, 6,3 veces.",
+        "flight": "El mapa también curva los caminos. Quien vuela de Zúrich a Los Ángeles ve en la pantalla un gran arco hacia el norte. En la bola, ese arco es justamente el camino más corto.",
+        "great": "Esta es la longitud del camino más corto entre dos lugares de la bola. Está en el círculo alrededor del centro de la Tierra que pasa por los dos.",
+        "rhumb": "Esta es la longitud del camino en el que la brújula marca siempre lo mismo. En el mapa de Mercator es una línea recta, y su dirección da el rumbo.",
+        "flight_numbers": "El camino más corto mide 9534 km y sube hasta 63° norte, por el sur de Groenlandia. La línea recta en el mapa de Mercator mide 10 746 km, es decir, 1212 km más.",
+        "which": "¿Cuál es entonces el mejor mapa? Depende de la pregunta. El de Mercator se hizo para navegar con la brújula; para comparar superficies no sirve. En regiones pequeñas el error es minúsculo: también el mapa nacional suizo conserva los ángulos como el de Mercator, pero su cilindro está inclinado y parte de Berna en vez del ecuador."
+      },
+      "computed": {
+        "land": "Las costas proceden de los datos de dominio público de Natural Earth, muy aligerados. Cada trozo recuerda su costa vista desde el centro: a qué distancia está cada punto y en qué dirección respecto al norte.",
+        "moved": "Con el centro en un lugar nuevo, cada punto se vuelve a colocar a la misma distancia y en la misma dirección desde allí. Esta es su nueva latitud; la longitud sale igual. Así, en la bola el trozo permanece rígido.",
+        "ellipse": "Lo que el mapa hace con un círculo pequeño está en sus cuatro pendientes. El círculo se vuelve una elipse cuyos semiejes son el estiramiento mayor y el menor. Su producto dice cuántas veces crece la superficie. La elipse lleva el nombre de Nicolas Auguste Tissot.",
+        "area": "La página mide la superficie dibujada a partir de los puntos dibujados, a la escala del globo al que corresponde el mapa. La superficie real la suma en la bola con triángulos entre el centro y la costa.",
+        "left_out": "La Tierra es aquí una bola de 6371 km de radio; falta su achatamiento. Las costas son bastas y faltan muchas islas pequeñas. Por eso Groenlandia cabe aquí 13,9 veces en África; según las superficies habituales son 14,0. El vuelo no tiene en cuenta el viento ni las rutas aéreas."
+      },
+      "symbols": {
+        "xy": "lugar en la hoja, a la derecha y hacia arriba, en radios del globo al que corresponde el mapa",
+        "lam": "longitud geográfica",
+        "phi": "latitud geográfica",
+        "k": "aumento de las longitudes",
+        "s": "aumento de las superficies",
+        "d": "longitud del camino más corto",
+        "c": "ángulo entre los dos lugares, visto desde el centro de la Tierra",
+        "phi12": "latitudes de Zúrich y Los Ángeles",
+        "lam12": "longitudes de Zúrich y Los Ángeles",
+        "R": "radio de la Tierra, 6371 km",
+        "l": "longitud del camino de rumbo fijo",
+        "beta": "rumbo, el ángulo respecto al norte",
+        "y12": "alturas de los dos lugares en el mapa de Mercator",
+        "phi_new": "nueva latitud de un punto de la costa",
+        "phi0": "latitud del centro del trozo",
+        "delta": "distancia del punto al centro, como ángulo desde el centro de la Tierra",
+        "alpha": "dirección del punto desde el centro, medida desde el norte",
+        "M": "estiramiento del mapa en ese lugar, hacia el este y hacia el norte",
+        "ab": "estiramiento mayor y menor, los semiejes de la elipse"
+      }
+    },
+    "checks": {
+      "cases": {
+        "worldmap": {
+          "scale": {
+            "title": "La escala a 35°",
+            "setting": "Mapa de Mercator, el centro de Groenlandia a 35° norte.",
+            "reads": "1 / cos 35° = 1 / 0,8191520 = 1,2207746.",
+            "why": "Comprueba cuánto agranda las longitudes el mapa de Mercator, con el ejemplo resuelto del manual de Snyder."
+          },
+          "area": {
+            "title": "El centro de Groenlandia, 11,7 veces",
+            "setting": "Mapa de Mercator, Groenlandia en su sitio, el centro a 73° norte.",
+            "reads": "1 / cos² 73° = 1 / 0,2924² = 11,70.",
+            "why": "Comprueba el aumento de la superficie en un lugar. Toda Groenlandia llega a 16,6, porque el norte de la isla crece mucho más que su centro."
+          },
+          "africa": {
+            "title": "Catorce veces Groenlandia",
+            "setting": "El mapa Equal Earth, Groenlandia en su sitio.",
+            "reads": "30 370 000 km² / 2 166 086 km² = 14,02. La página da 13,9.",
+            "why": "Comprueba las costas y la superficie en la bola con las superficies habituales. Se permite un 2 % porque las costas son bastas y faltan islas pequeñas."
+          },
+          "stretch": {
+            "title": "El precio de la superficie correcta",
+            "setting": "El mapa Equal Earth, el centro de Groenlandia en el ecuador, a 0° de longitud.",
+            "reads": "a / b = 1,161 / 0,862 = 1,347, redondeado 1,35.",
+            "why": "Comprueba la deformación del mapa equivalente en el lugar para el que la da la fuente."
+          },
+          "great": {
+            "title": "El camino más corto a Los Ángeles",
+            "setting": "El mapa de Winkel con el vuelo.",
+            "reads": "cos c = 0,0742, c = 85,74°; 6371 km · 85,74° · π / 180° = 9534 km.",
+            "why": "Comprueba el camino más corto con otra fórmula, el teorema del coseno en la bola."
+          },
+          "rhumb": {
+            "title": "Siempre el mismo rumbo",
+            "setting": "El mapa de Mercator con el vuelo.",
+            "reads": "13,52° hacia el sur, el rumbo a 81,96° del sur: 6371 km · 13,52° · π / 180° / cos 81,96° = 10 746 km.",
+            "why": "Comprueba el camino que es recto en el mapa de Mercator. Se calcula con ángulos sin redondear."
+          }
+        }
+      },
+      "symbols": {
+        "worldmap_k": "aumento de las longitudes",
+        "worldmap_phi": "latitud geográfica",
+        "worldmap_s": "aumento de las superficies",
+        "worldmap_d": "longitud del camino más corto",
+        "worldmap_c": "ángulo entre los dos lugares, visto desde el centro de la Tierra",
+        "worldmap_phi12": "latitudes de Zúrich y Los Ángeles",
+        "worldmap_R": "radio de la Tierra, 6371 km",
+        "worldmap_l": "longitud del camino de rumbo fijo",
+        "worldmap_a": "estiramiento mayor",
+        "worldmap_b": "estiramiento menor",
+        "worldmap_v": "deformación, el estiramiento mayor entre el menor",
+        "worldmap_n": "cuántas veces cabe Groenlandia en África",
+        "worldmap_AA": "superficie de África",
+        "worldmap_AG": "superficie de Groenlandia",
+        "worldmap_dlam": "diferencia de las dos longitudes",
+        "worldmap_dphi": "diferencia de las dos latitudes",
+        "worldmap_beta": "ángulo del rumbo respecto al norte o al sur"
+      }
+    }
+  }
+}

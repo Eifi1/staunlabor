@@ -16,7 +16,7 @@ sunrise and sunset are the U.S. Naval Observatory's (its API, 2026), the
 noon heights German Wikipedia's "Sonnenstand".
 
 There is no time loop: the page draws the browser port (``simulate/seasons.ts``),
-held to this engine by ``engine-cases.json``; what is measured here is the
+held to this engine by ``simulate/cases``; what is measured here is the
 engine's :func:`figures`, :func:`year_figures` and :func:`calendar`, the
 numbers the page shows. The expected values are the sources' numbers or their
 formulas worked by hand, never the engine's closed forms.

@@ -1,0 +1,193 @@
+{
+  "experiments": {
+    "coil": {
+      "at": {
+        "track": "Una pista de dos rampas, a izquierda y derecha, que se curvan hacia arriba desde un tramo llano entre ellas. Alrededor del tramo llano hay una bobina de alambre, y un pequeño coche lleva un imán a través de ella. Un amperímetro digital, de −100 a +100 mA, muestra lo que induce el coche al pasar rodando por la bobina — y nada mientras se mantiene pulsado un botón.",
+        "buttons": "Dos botones conectan la bobina, uno en cada sentido. Pulse el primero cuando el coche entra en la bobina y el segundo en cuanto ha pasado el centro, y el coche sube más alto por la otra rampa en cada pasada, hasta llegar a lo alto de cada una."
+      },
+      "play": {
+        "title": "En los botones",
+        "hint": "Mantenga pulsado + mientras el coche entra en la bobina, y − en cuanto haya pasado el centro. ¿Demasiado difícil a toda velocidad? Ralentícelo, o deje que pulse la regla y observe cuándo lo hace.",
+        "let_go": "Soltar el coche",
+        "aim": "Objetivo: lleve el coche hasta las dos banderas.",
+        "done": "Conseguido: el coche ha llegado a las dos banderas.",
+        "plus": "Botón +, atrae el coche hacia la bobina",
+        "minus": "Botón −, empuja el coche fuera de la bobina",
+        "plus_caption": "Entrando",
+        "minus_caption": "Saliendo",
+        "last_peak": "Último punto de retorno",
+        "goal": "Cima de una rampa",
+        "tops": "Cimas alcanzadas",
+        "time": "Tiempo",
+        "autopilot": "Automático: sincronización perfecta",
+        "autopilot_hint": "Deje que la regla pulse y observe cuándo lo hace.",
+        "keys": "Con el teclado: mantenga pulsado + o ← para más, − o → para menos.",
+        "start": "Inicio: a esta distancia a la izquierda de la bobina",
+        "start_hint": "{{top}} cm: arriba de la rampa; {{half}} cm: a media altura."
+      },
+      "meter": {
+        "label": "El amperímetro, en miliamperios",
+        "caption": "Lo que induce el coche",
+        "buttons_label": "La corriente de los botones en la bobina, en miliamperios",
+        "buttons_caption": "Lo que impulsan los botones"
+      },
+      "track": {
+        "label": "La pista vista de lado: dos rampas, la bobina en el centro, el coche con su imán"
+      },
+      "change": {
+        "title": "Modifique la exposición",
+        "hint": "Los valores reales de la exposición no están publicados; estos son los de un montaje de sobremesa que coincide con lo que ve un visitante. Cada cambio vuelve a poner en marcha el coche.",
+        "supply": "Batería",
+        "turns": "Espiras",
+        "turns_hint": "El mismo alambre: más espiras, más resistencia y, por tanto, menos corriente — y aun así cada pasada gana más o menos lo mismo.",
+        "mass": "Masa del coche",
+        "rolling": "Resistencia a la rodadura",
+        "closed": "El amperímetro sigue conectado entre pulsaciones",
+        "closed_hint": "En la exposición es así: la lectura se mueve cuando el coche pasa rodando, y esa corriente frena un poco el coche.",
+        "radius": "Radio de la rampa",
+        "radius_hint": "Cada rampa es un arco de este radio que arranca horizontal en el tramo llano: cuanto menor es, más empinada y más alto sube en la misma longitud.",
+        "mass_hint": "Hasta 20 kg: un coche pesado apenas frena en la bobina."
+      },
+      "model": {
+        "flux_intro": "Todo empieza con una curva: cuánto del campo del imán atraviesa las espiras de la bobina, con el coche en un lugar dado.",
+        "flux": "El flujo del imán a través de todas las espiras: máximo con el imán en el centro de la bobina, pequeño lejos de ella. El imán se trata como un punto; para este, el error es de unos pocos por ciento.",
+        "coupling": "Lo rápido que cambia ese flujo cuando el coche avanza: positivo al entrar por la izquierda, cero en el centro, negativo al salir. Esta única curva cumple dos funciones.",
+        "induced": "La primera función: la tensión que el imán en movimiento induce en la bobina. Es lo que mueve el amperímetro cuando nadie pulsa — una oscilación al entrar y la opuesta al salir.",
+        "force": "La segunda función: el empuje que la bobina da al coche cuando circula corriente. Como k cambia de signo en el centro, la corriente también tiene que cambiar de signo allí — por eso hay dos botones, y por eso «+ al entrar, − al salir» funciona sea cual sea el sentido en que va el coche.",
+        "circuit": "El circuito de la bobina: la tensión del botón impulsa la corriente contra la resistencia del alambre y contra la tensión que induce el propio coche.",
+        "motion": "El coche: el empuje de la bobina, la gravedad a lo largo de la pista curva y la resistencia a la rodadura — que crece en la curva, donde la pista además tiene que empujar el coche para hacerle girar, con v²/R.",
+        "energy": "La energía de la batería va a la velocidad y la altura del coche, al calor en el alambre, al campo propio de la bobina y a la resistencia a la rodadura. El motor de cálculo lleva esa cuenta, y cuadra hasta una parte por millón."
+      },
+      "symbols": {
+        "psi": "flujo concatenado, el flujo del imán a través de todas las espiras",
+        "x": "la posición del coche, desde el centro de la bobina",
+        "mu0": "la constante magnética",
+        "moment": "la intensidad del imán (su momento dipolar)",
+        "turns": "el número de espiras",
+        "length": "la longitud de la bobina",
+        "radius": "el radio de la bobina",
+        "k": "acoplamiento: voltios por metro por segundo, y newtons por amperio",
+        "e": "la tensión inducida",
+        "v": "la velocidad del coche",
+        "force": "el empuje de la bobina sobre el coche",
+        "i": "la corriente en la bobina",
+        "inductance": "la inductancia de la bobina",
+        "u": "la tensión del botón: +U, 0 o −U",
+        "resistance": "la resistencia del alambre",
+        "mass": "la masa del coche",
+        "g": "la aceleración de la gravedad",
+        "alpha": "la pendiente de la pista: cero en el tramo llano, s/R en el arco de una rampa",
+        "rolling": "resistencia a la rodadura, una fracción del peso",
+        "tau": "la constante de tiempo de la bobina",
+        "gain": "la mayor energía que puede aportar una pasada",
+        "full_current": "la corriente con un botón pulsado",
+        "supply": "la tensión de la batería",
+        "top_speed": "la velocidad a partir de la cual ninguna pasada gana nada",
+        "arc": "la distancia recorrida por el arco, desde el final del tramo llano",
+        "ramp_radius": "el radio de las rampas"
+      },
+      "sweet": {
+        "timing": "La bobina es rápida y su mano es lenta. La corriente sigue a un botón en unos {{tau}} ms; el coche tarda unos {{between}} ms desde el momento de pulsar + hasta el momento de pulsar −. El juego no es la bobina, es la mano.",
+        "tau": "Lo rápido que la corriente sigue a un botón: al cabo de una constante de tiempo ha recorrido unos dos tercios del camino hacia su valor final.",
+        "gain": "Energía ganada en una pasada",
+        "late": "Retraso de la mano al pulsar −",
+        "reading": "Cómo leer la curva: conmutar a tiempo es lo que más gana; con 20 ms de retraso aún se obtienen unos dos tercios; con 30 ms de retraso el coche nunca llega arriba; con unos 60 ms de retraso, la atracción que queda frena el coche. Estas cifras valen para el montaje predeterminado.",
+        "gain_bound": "Lo máximo que puede dar una pasada: atraer el coche desde lejos hasta el centro gana I·Ψ(0), y empujarlo de nuevo hacia fuera, otro tanto. La tensión inducida y la resistencia a la rodadura se llevan parte de ello.",
+        "top_speed": "Por bien que pulse, hay una velocidad máxima. El propio coche induce en la bobina una corriente que lo frena, con más fuerza cuanto más rápido va. A esta velocidad, ese freno se lleva de una pasada tanto como la batería puede dar como mucho, aunque pulse más durante toda la entrada y menos durante toda la salida; por encima, se lleva más. La fórmula deja fuera la inductancia de la bobina; con ella, el límite queda alrededor de un 7 % más arriba."
+      },
+      "figures": {
+        "tau": "Constante de tiempo",
+        "between": "Entre los botones",
+        "current": "Corriente, botón pulsado",
+        "coasting": "Corriente, rodando libre",
+        "gain": "Mejor ganancia por pasada",
+        "speed": "Velocidad para la cima",
+        "vmax": "Velocidad máxima"
+      },
+      "computed": {
+        "system": "Juntas son tres ecuaciones diferenciales: dicen lo rápido que cambian la posición del coche, su velocidad y la corriente de la bobina, cada una a través de las demás — k(x) acopla la mecánica y el circuito. El sistema no tiene solución en forma cerrada, así que el motor de cálculo lo hace avanzar en el tiempo paso a paso con el método clásico de Runge–Kutta (RK4): cada {{step}} ms, {{steps}} pasos por cada segundo. Su navegador ejecuta exactamente los mismos pasos mientras usted juega.",
+        "circuit": "Por sí solo, el circuito es el sistema de primer orden del curso: tras pulsar un botón, la corriente sube hacia U/R con la constante de tiempo L/R. El movimiento del coche es un sistema de segundo orden — posición y velocidad —, empujado por la bobina y arrastrado por la gravedad en las rampas.",
+        "dot": "un punto indica lo rápido que cambia la magnitud con el tiempo: ẋ = dx/dt",
+        "fade": "por debajo de {{fade}} mm/s la resistencia a la rodadura entra de forma gradual, porque un coche en reposo no tiene ninguna dirección a la que oponerse",
+        "alpha": "la pendiente de la pista donde está el coche: cero en el tramo llano, s/R en una rampa",
+        "kappa": "la curvatura de la pista: cero en el tramo llano, 1/R en una rampa — donde la curva aprieta el coche contra la pista con v²/R más"
+      }
+    },
+    "checks": {
+      "cases": {
+        "coil": {
+          "rl_rise": {
+            "title": "La corriente sube",
+            "setting": "Botón + pulsado, el coche en lo alto de una rampa, lejos de la bobina; leído tras cuatro constantes de tiempo.",
+            "reads": "Al conectarla a una tensión, la corriente en una bobina sube solo despacio, con la constante de tiempo τ = L/R.",
+            "why": "Comprueba el circuito de la página: 94 mA tras 5 ms, 96 mA al final."
+          },
+          "wheeler": {
+            "title": "La inductancia de la bobina",
+            "setting": "1600 espiras, 60 mm de diámetro medio, 50 mm de longitud.",
+            "reads": "La fórmula de Wheeler de 1928, en pulgadas y microhenrios, con una precisión del 1 %.",
+            "why": "Comprueba la inductancia: los 118,1 mH de la página salen de la forma SI de la misma fórmula; la de Wheeler, tal como está impresa, da 117,8 mH. El 0,28 % queda dentro de su propio uno por ciento, pues su 9 y su 10 están redondeados."
+          },
+          "flux_centre": {
+            "title": "El flujo del imán en la bobina",
+            "setting": "El imán, Ø 20 × 10 mm y 1,3 T, en el centro de la bobina.",
+            "reads": "Cada espira abarca una parte del flujo del pequeño imán; sumado espira a espira sobre las 1600.",
+            "why": "Comprueba la curva Ψ(x), de la que salen la tensión y la fuerza: la suma sobre las espiras coincide con la fórmula cerrada de la página con una precisión de 10⁻⁷.",
+            "step": "La primera fuente da el campo de una espira en su eje; la segunda, que la inductancia mutua es la misma en ambos sentidos: el flujo del imán a través de la espira es su momento por ese campo por amperio. La tercera escribe lo mismo para una bobina."
+          },
+          "charge": {
+            "title": "La carga, la misma a cualquier velocidad",
+            "setting": "Sin botones y sin resistencia a la rodadura, soltado desde media altura de una rampa; contado hasta el centro de la bobina.",
+            "reads": "Por el amperímetro pasa la variación del flujo dividida entre la resistencia, sea cual sea la velocidad del coche.",
+            "why": "Comprueba la ley de Faraday en el bucle de pasos de tiempo: 888 µC. La desviación del 0,1 %: en el centro la bobina aún retiene L·i/R, y la página dibuja 200 veces por segundo.",
+            "step": "La fuente da la carga de una bobina exploradora sin inductancia. Con inductancia vale lo mismo siempre que la corriente sea nula al principio y al final; en el centro casi lo es."
+          },
+          "period": {
+            "title": "Sin bobina: un columpio sobre arcos",
+            "setting": "Bobina abierta, sin resistencia a la rodadura, soltado desde media altura de una rampa; el tiempo de ida y vuelta.",
+            "reads": "En cada arco el coche oscila medio periodo como un péndulo de longitud R; entre ellos cruza dos veces el tramo llano a la velocidad que le da la caída.",
+            "why": "Comprueba la pista y el bucle de pasos de tiempo: 2,71554 s con cinco decimales.",
+            "step": "La primera fuente da el movimiento sobre un arco de circunferencia, con β = 0 para un cuerpo que se desliza en lugar de rodar; la segunda, su periodo para cualquier amplitud."
+          },
+          "brake": {
+            "title": "El freno de la bobina",
+            "setting": "Un coche cien veces más pesado, 15 kg, para que apenas frene; bobina cerrada, sin resistencia a la rodadura, soltado desde la mitad de una rampa. Medido hasta su primer giro a la derecha.",
+            "reads": "La tensión inducida k·v impulsa una corriente que frena con k²v²/R; en una pasada (1/R)·∫k²v dx, con la velocidad v solo de la caída.",
+            "why": "Comprueba el freno de Lenz, que detiene antes al coche que rueda: 1,10 mJ al atravesar la bobina, medidos como la altura que le falta al coche pesado al otro lado.",
+            "step": "Las fuentes dan la fuerza de frenado de un imán en una bobina y la potencia de un conductor en movimiento; sumadas a lo largo del camino, con la velocidad de la conservación de la energía, dan la pérdida de una pasada."
+          },
+          "energy_account": {
+            "title": "El balance de energía cuadra",
+            "setting": "Diez segundos pulsando según la regla: + al entrar, − al salir.",
+            "reads": "Lo que da la batería se convierte en calor en el alambre, pérdida por rodadura, chispas al soltar, el golpe en el tope final, movimiento y altura del coche y energía en el campo de la bobina.",
+            "why": "Comprueba todo junto: 953 mJ de la batería, recuperados con una precisión de 4 · 10⁻⁷.",
+            "step": "Las fuentes dan la energía en el campo de una bobina y la corriente en el circuito; el balance solo suma las partidas."
+          }
+        }
+      },
+      "symbols": {
+        "R": "la resistencia de la bobina",
+        "a_in": "el radio de la bobina, en pulgadas",
+        "b_in": "la longitud de la bobina, en pulgadas",
+        "n": "espiras",
+        "Psi": "flujo a través de todas las espiras",
+        "dipole": "el momento magnético del imán",
+        "a": "el radio medio de una espira",
+        "z": "la distancia de una espira al imán, a lo largo del eje",
+        "Br": "la remanencia del imán",
+        "V": "el volumen del imán",
+        "Q": "carga que pasa por el amperímetro",
+        "R_arc": "el radio de los arcos de las rampas",
+        "l": "longitud del tramo llano",
+        "v0": "velocidad en el tramo llano",
+        "dE": "energía perdida en una pasada",
+        "coupling": "acoplamiento dΨ/dx: voltios por m/s, newtons por amperio",
+        "x": "la posición del coche",
+        "W": "pérdidas: rodadura, chispas, tope final",
+        "Emech": "la energía cinética y potencial del coche",
+        "h0": "altura desde la que se suelta el coche",
+        "hx": "altura de la pista en x"
+      }
+    }
+  }
+}

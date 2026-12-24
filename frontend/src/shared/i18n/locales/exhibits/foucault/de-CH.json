@@ -1,0 +1,110 @@
+{
+  "experiments": {
+    "foucault": {
+      "at": {
+        "swing": "Ein schweres Pendel an einem langen Seil schwingt ruhig hin und her, stundenlang. Nichts stösst es seitlich an – und doch zeigt seine Schwingebene nach einer Stunde in eine andere Richtung.",
+        "pins": "Ein Kranz von Kegeln steht am Boden; einer nach dem anderen fällt um, wenn die Ebene an ihm vorbeistreicht. In Winterthur dreht sie sich um 11.1° pro Stunde, im Uhrzeigersinn: eine ganze Runde in 32.5 Stunden."
+      },
+      "view": "Das Pendel von oben: die Schwingebene gestrichelt, die Spur der Kugel und der Kranz von Kegeln",
+      "play": {
+        "title": "Die Erde drehen lassen",
+        "hint": "Im Zeitraffer sehen Sie, wie die Ebene wandert und die Kegel fallen. Wählen Sie einen anderen Ort, und das Tempo ändert sich.",
+        "places_label": "Ort:",
+        "places": {
+          "winterthur": "Winterthur",
+          "pole": "Nordpol",
+          "equator": "Äquator",
+          "sydney": "Sydney"
+        },
+        "speed": "Zeitraffer",
+        "speeds": {
+          "1": "Echtzeit",
+          "60": "1 min pro s",
+          "600": "10 min pro s",
+          "3600": "1 h pro s"
+        },
+        "latitude": "Geografische Breite",
+        "latitude_hint": "Positiv im Norden, negativ im Süden.",
+        "hours": "Vergangen",
+        "turned": "Ebene gedreht",
+        "rate": "Pro Stunde",
+        "never": "Am Äquator dreht sich die Ebene nicht.",
+        "full_turn": "Eine ganze Runde dauert hier {{hours}} Stunden."
+      },
+      "change": {
+        "title": "Das Exponat verändern",
+        "hint": "Länge und Ausschlag ändern den Takt der Schwingung, nicht wie schnell sich die Ebene dreht.",
+        "length": "Länge des Pendels",
+        "amplitude": "Ausschlag"
+      },
+      "model": {
+        "intro": "Der Boden dreht sich mit der Erde. Wer auf ihm steht, sieht das Pendel darum von einer Kraft abgelenkt, die nur im drehenden Bezugssystem auftritt: der Corioliskraft.",
+        "coriolis": "Die Kugel wird zur Mitte zurückgezogen und von der Corioliskraft quer zu ihrer Bewegung abgelenkt – im Norden nach rechts.",
+        "latitude": "Wie schnell sich der Boden unter dem Pendel dreht, hängt von der Breite ab: am Pol mit der vollen Erddrehung, am Äquator gar nicht."
+      },
+      "symbols": {
+        "xy": "die Lage der Kugel über dem Boden",
+        "omega0": "die Kreisfrequenz der Schwingung",
+        "omega_z": "wie schnell sich der Boden unter dem Pendel dreht",
+        "omega": "die Drehung der Erde, einmal pro Sterntag",
+        "phi": "die geografische Breite"
+      },
+      "sweet": {
+        "floor": "Das Pendel dreht sich nicht mit dem Boden: In Winterthur dreht sich der Boden mit {{rate}}° pro Stunde unter seiner Ebene weg. So hat Foucault 1851 in Paris gezeigt, dass sich die Erde dreht, ohne in den Himmel zu schauen.",
+        "period": "Eine Schwingung dauert hier {{period}} s; die Ebene dreht sich davon unberührt. Ein kürzeres Pendel zeigt dasselbe, solange es lange genug weiterschwingt."
+      },
+      "chart": {
+        "rate": "Drehung pro Stunde",
+        "latitude": "Geografische Breite",
+        "here": "Hier"
+      },
+      "computed": {
+        "system": "Für kleine Ausschläge ist die Gleichung linear und hat eine geschlossene Lösung: eine Schwingung, deren Ebene sich mit dem Boden dreht. Die Seite kann damit jede Stunde sofort zeigen, ohne Schritt für Schritt dorthin zu rechnen; der Test prüft sie gegen eine Schrittrechnung über hundert Schwingungen.",
+        "zeta": "die Lage der Kugel als komplexe Zahl",
+        "a": "der Ausschlag beim Loslassen",
+        "omega_p": "die Kreisfrequenz der Schwingung im drehenden System"
+      }
+    },
+    "checks": {
+      "cases": {
+        "foucault": {
+          "winterthur": {
+            "title": "In Winterthur: 11.1° pro Stunde",
+            "setting": "Winterthur, 47.5° Nord; das Pendel 12 m lang, 50 cm ausgelenkt. Gelesen am ersten Umkehrpunkt nach einer Stunde.",
+            "reads": "Die Schwingebene dreht sich gegen den Boden mit Ω·sin φ, im Norden im Uhrzeigersinn: 360° · sin φ pro Umdrehung der Erde gegenüber den Sternen.",
+            "why": "Prüft die gezeichnete Schwingung selbst, nicht nur die Zahl daneben: Wo die Kugel nach einer Stunde umkehrt, liegt die Ebene 11.09° im Uhrzeigersinn gedreht. Die Abweichung von 2 · 10⁻⁸ ist die achte Stelle der Erddrehung, mit der die Seite rechnet, 7.2921150 · 10⁻⁵ pro Sekunde.",
+            "step": "Die erste Quelle gibt die Drehrate Ω·sin λ, die zweite den Sinn: im Norden im Uhrzeigersinn. Für Ω steht eine Umdrehung der Erde gegenüber den Sternen, 86 164.0989 s (dritte Quelle)."
+          },
+          "pole": {
+            "title": "Am Nordpol: eine Runde pro Erddrehung",
+            "setting": "Am Nordpol, 90° Nord; sonst wie in Winterthur.",
+            "reads": "Am Pol hält das Pendel seine Ebene gegenüber den Sternen, und die Erde dreht sich ganz darunter weg: eine Runde in einer Umdrehung der Erde gegenüber den Sternen.",
+            "why": "Prüft die Erddrehung, mit der die Seite rechnet: eine Runde in 23.934 h, gegenüber den Sternen gezählt und nicht gegenüber der Sonne.",
+            "step": "Am Pol dreht sich die Erde mit ihrem ganzen Ω unter dem Pendel (erste Quelle), einmal ganz herum gegenüber den Sternen in 86 164.0989 s (zweite Quelle)."
+          },
+          "south": {
+            "title": "In Sydney: andersherum",
+            "setting": "Sydney, 33.9° Süd; sonst wie in Winterthur.",
+            "reads": "Südlich des Äquators ist sin φ negativ: Die Ebene dreht sich im Gegenuhrzeigersinn.",
+            "why": "Prüft das Vorzeichen der Breite in der Zahl «Pro Stunde» der Seite: −8.39°, also 8.39° pro Stunde im Gegenuhrzeigersinn.",
+            "step": "Die erste Quelle zählt im Uhrzeigersinn und die Breiten im Süden negativ. Für den Tag steht wie oben eine Umdrehung der Erde gegenüber den Sternen (zweite Quelle)."
+          },
+          "period": {
+            "title": "Der Takt der Schwingung",
+            "setting": "Winterthur, das Pendel 12 m lang; gemessen vom Loslassen bis zum Umkehrpunkt nach einer Stunde, über alle halben Schwingungen dazwischen.",
+            "reads": "Ein Pendel mit kleinem Ausschlag schwingt mit T = 2π√(L/g), unabhängig von Masse und Ausschlag.",
+            "why": "Prüft Länge und Schwerkraft in der gezeichneten Schwingung: 6.9504 s. Die Drehung der Erde ändert sie nur um 2 · 10⁻⁹."
+          }
+        }
+      },
+      "symbols": {
+        "plane_rate": "wie schnell sich die Schwingebene gegen den Boden dreht, im Uhrzeigersinn positiv",
+        "earth_rate": "Drehung der Erde gegenüber den Sternen",
+        "latitude": "geografische Breite, im Süden negativ",
+        "stellar_day": "eine Umdrehung der Erde gegenüber den Sternen",
+        "full_turn": "Zeit für eine ganze Runde der Schwingebene",
+        "foucault_length": "Länge des Pendels"
+      }
+    }
+  }
+}

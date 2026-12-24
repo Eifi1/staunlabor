@@ -29,11 +29,12 @@ from staunlabor.domain.experiments import lasso as la
 from staunlabor.domain.experiments import lasso_drift_m_s
 from staunlabor.domain.experiments.numerics import rk4_second_order
 from tests.unit.ode import rk4
+from tests.unit.written_files import words_of
 
 pytestmark = pytest.mark.unit
 
 ROOT = Path(__file__).resolve().parents[3]
-DE = json.loads((ROOT / "frontend/src/shared/i18n/locales/de-CH.json").read_text(encoding="utf-8"))["experiments"]
+DE = words_of("de-CH")["experiments"]
 PAGE = DE["lasso"]
 CASES = DE["checks"]["cases"]["lasso"]
 
@@ -399,10 +400,10 @@ def test_the_cases_set_the_page_s_inputs_and_say_when_the_clock_stops():
 
 def test_the_browser_s_cases_cross_every_branch_the_page_can_reach():
     stored: dict[str, Any] = json.loads(
-        (ROOT / "frontend/src/features/experiments/simulate/engine-cases.json").read_text(encoding="utf-8")
+        (ROOT / "frontend/src/features/experiments/simulate/cases/lasso.json").read_text(encoding="utf-8")
     )
-    builds = stored["lasso"]["builds"]
+    builds = stored["builds"]
     assert any(b["lasso"]["gravity_m_s2"] == 0 for b in builds), "a chain without gravity"
     assert any(b["drift_m_s"][0] > 0 for b in builds), "a hanging loop whose kinks creep"
-    assert stored["lasso"]["run"]["tap_s"] < stored["lasso"]["run"]["throw_s"], "tapped on the wheel, then thrown"
-    assert stored["lasso"]["flight"]["run"]["landed_s"] is not None, "a thrown loop that lands"
+    assert stored["run"]["tap_s"] < stored["run"]["throw_s"], "tapped on the wheel, then thrown"
+    assert stored["flight"]["run"]["landed_s"] is not None, "a thrown loop that lands"

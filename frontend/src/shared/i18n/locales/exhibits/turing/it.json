@@ -1,0 +1,204 @@
+{
+  "experiments": {
+    "turing": {
+      "at": {
+        "tape": "Un nastro di carta scorre in una piccola macchina. È diviso in caselle, e in ognuna c’è 0 o 1. La macchina vede sempre una sola casella. Può scriverci sopra e poi spostarsi di una casella a sinistra o a destra.",
+        "cards": "Quello che fa è scritto su schede. Una scheda ha due righe, una per lo 0 e una per l’1. Ogni riga dice tre cose: che cosa scrivere, da che parte andare e quale scheda viene dopo. Due schede, cioè quattro regole, sono già una macchina.",
+        "real": "Alan Turing la ideò nel 1936 per chiarire che cosa vuol dire calcolare. Per quanto se ne sa, una macchina così, con abbastanza schede, nastro e tempo, può calcolare tutto ciò che può calcolare un computer. Un computer vero è solo molto più veloce e più comodo, e la sua memoria è finita."
+      },
+      "view_tape": "Un nastro di caselle con 0 e 1, la testina sopra una casella, sotto la scheda che è nella macchina",
+      "view_way": "Il nastro passo dopo passo, una riga sotto l’altra, gli uno in evidenza, la testina di un altro colore",
+      "view_map": "Mappa di tutte le 20 736 macchine con due schede, colorate secondo il numero dei passi",
+      "view_laps": "Quindici colonne sempre più alte: gli uno all’inizio di ogni giro, sotto il resto della divisione per 3",
+      "tape": {
+        "halt": "Alt",
+        "square": "Casella {{at}}: {{symbol}}"
+      },
+      "play": {
+        "title": "Schede, nastro e testina",
+        "hint": "Faccia andare la macchina oppure proceda passo per passo. Prima della partenza, un clic su una casella cambia lo 0 in 1 e viceversa.",
+        "step": "Un passo avanti",
+        "caption": "La testina legge la casella incorniciata. La scheda sotto dice che cosa scrive, da che parte si sposta e quale scheda segue; la riga in vigore è illuminata.",
+        "way_caption": "Tutto il percorso finora: il nastro riga per riga, il tempo scorre verso il basso. Gli uno sono in evidenza, la testina ha un altro colore.",
+        "status": {
+          "start": "Pronta: la scheda A legge {{symbol}}.",
+          "running": "Passo {{step}}: la scheda {{card}} legge {{symbol}}.",
+          "stopped": "Ferma. Passi: {{step}}, uno sul nastro: {{ones}}.",
+          "off": "Passo {{step}}: qui finisce il nastro di questa pagina. Questo non dice se la macchina si fermerebbe mai."
+        },
+        "machine": "Macchina",
+        "machines": {
+          "two": "Record con 2 schede",
+          "three": "Record con 3 schede",
+          "four": "Record con 4 schede",
+          "five": "Record con 5 schede",
+          "next": "Contare uno in più",
+          "sum": "Sommare",
+          "copy": "Copiare",
+          "trail": "Scia senza fine",
+          "antihydra": "Antihydra",
+          "own": "La Sua macchina"
+        },
+        "about": {
+          "two": "Quattro regole e un nastro vuoto. Nessuna macchina con due schede dura di più, a meno che non si fermi mai.",
+          "three": "21 passi sono il massimo con tre schede. Restano cinque uno; altre arrivano a sei, ma finiscono prima.",
+          "four": "107 passi e 13 uno: con quattro schede nessuna macchina che si ferma fa di più.",
+          "five": "Dieci regole. Per questa macchina serve la velocità più alta.",
+          "next": "Una sola scheda. Sul nastro c’è 1011, che in binario è 11. Alla fine c’è 1100, cioè 12.",
+          "sum": "Due trattini, un vuoto, tre trattini. Alla fine ce ne sono cinque in fila.",
+          "copy": "Tre trattini. La macchina li riscrive a destra, con un vuoto in mezzo.",
+          "trail": "Una sola scheda, e sul nastro vuoto la sua seconda riga non entra mai in gioco.",
+          "antihydra": "Sei schede. Nessuno sa se questa macchina si fermi mai.",
+          "own": "La Sua macchina. Si fermerà mai?"
+        },
+        "rate": "Passi al secondo",
+        "rate_most": "10 milioni",
+        "ask": "Si ferma prima o poi?",
+        "steps": "Passi",
+        "ones": "Uno",
+        "squares": "Caselle",
+        "squares_note": "lette dalla testina"
+      },
+      "verdict": {
+        "stops": "Sì. Passi fino all’arresto: {{steps}}.",
+        "no_stop": "No, mai. Nessuna scheda a cui può arrivare dice H.",
+        "round": "No, mai. Dopo il passo {{from}} tutto torna esattamente uguale, ogni {{period}} passi.",
+        "right": "No, mai. Dopo il passo {{from}} il suo percorso si ripete, ogni volta più a destra. Passi: {{period}}, caselle: {{shift}}.",
+        "left": "No, mai. Dopo il passo {{from}} il suo percorso si ripete, ogni volta più a sinistra. Passi: {{period}}, caselle: {{shift}}.",
+        "unknown": "La pagina non può dirlo. In {{look}} passi la macchina non si è fermata, e il suo percorso non si è ripetuto."
+      },
+      "cards": {
+        "title": "Le schede",
+        "how": "Prima dei due punti, che cosa legge la testina; dopo, che cosa scrive, da che parte si sposta e quale scheda segue. H vuol dire alt.",
+        "rule": "Scheda {{card}}, legge {{symbol}}: {{rule}}",
+        "change": "Cambiare la regola: scheda {{card}}, legge {{symbol}}",
+        "write": "Scrive",
+        "move": "Si sposta",
+        "left": "← a sinistra",
+        "right": "a destra →",
+        "next": "Scheda successiva",
+        "count": "Numero di schede"
+      },
+      "map": {
+        "title": "Tutte le macchine con due schede",
+        "hint": "Ogni punto è una delle 20 736 macchine, avviata sul nastro vuoto. Faccia clic su una, oppure scelga secondo il numero dei passi.",
+        "caption": "In orizzontale le 144 possibilità per la scheda A, in verticale quelle per la scheda B. Più il colore è forte, più a lungo va la macchina. Vuoto vuol dire che non si ferma mai.",
+        "kinds": "Passi fino all’arresto: numero di macchine",
+        "never": "mai",
+        "stops": "Questa si ferma. Passi: {{steps}}.",
+        "runs_on": "Questa non si ferma mai.",
+        "take": "Metterla qui sopra"
+      },
+      "records": {
+        "cards": "Schede",
+        "machines": "Macchine",
+        "steps": "Passi",
+        "ones": "Uno",
+        "caption": "I record dimostrati sul nastro vuoto. Non è sempre la stessa macchina a fare più passi e a lasciare più uno."
+      },
+      "model": {
+        "intro": "Ogni riga di una scheda fissa tre cose: 0 o 1, sinistra o destra, e una delle n schede oppure H per l’alt. Ne segue quante macchine ci sono:",
+        "count": "Ognuna delle 2n regole ha 2 · 2 · (n + 1) possibilità, e tutte le regole si combinano liberamente.",
+        "count_numbers": "Sono 64 macchine con una scheda, 20 736 con due e oltre 63 000 miliardi con cinque. Se le regole che portano all’alt si contano una volta sola, perché il resto non importa più, con cinque schede ne restano 16 679 880 978 201.",
+        "longest": "Fra tutte le macchine con n schede che prima o poi si fermano sul nastro vuoto, una dura più di tutte. S(n) è il numero dei suoi passi. Una macchina che dura di più non si ferma mai.",
+        "records": "Per due schede il conto lo fa questa pagina: 9784 macchine si fermano, nessuna dopo più di sei passi, e per le altre 10 952 è dimostrato che non lo fanno mai. Per quattro schede la dimostrazione è del 1983, per cinque soltanto del 2024. Un gruppo aperto su internet, bbchallenge, ha esaminato 181 385 789 macchine e ha fatto controllare la dimostrazione da un programma. S(6) non lo conosce nessuno. Una torre di 65 536 due, ciascuno esponente del precedente, al confronto è ancora piccola.",
+        "repeats": "Di sicuro non si ferma mai una macchina il cui percorso ritorna: la stessa scheda e gli stessi segni su tutte le caselle che la testina ha visto nel frattempo, magari spostati di d caselle. Se oltre quelle il nastro è vuoto entrambe le volte, succede sempre di nuovo la stessa cosa.",
+        "repeats_numbers": "La «scia senza fine» si ripete già dopo un solo passo, una casella più a destra. Altre macchine non si fermano mai eppure non si ripetono mai esattamente. Per loro servono altre dimostrazioni.",
+        "laps_intro": "Come fanno dieci regole a durare 47 milioni di passi? La testina va avanti e indietro su un blocco che intanto cresce. Quando la scheda A arriva sulla casella vuota alla sua sinistra, comincia un nuovo giro:",
+        "laps": "Si divide il numero degli uno per 3. Se il resto è 0 o 1, il blocco si allunga di circa due terzi. Se il resto è 2, la macchina si ferma.",
+        "laps_caption": "I giri della macchina record con cinque schede. Sopra le colonne il numero degli uno (scala logaritmica), sotto il resto della divisione per 3.",
+        "laps_numbers": "Per quattordici volte si va avanti; poi gli uno sono 12 284 e il resto è 2. Da solo, il giro precedente richiede 30 196 527 passi. In tutto sono 47 176 870, e sul nastro restano 4098 uno. Heiner Marxen e Jürgen Buntrock trovarono questa macchina nel 1989.",
+        "hydra": "In modo simile va «Antihydra», con sei schede. Qui un numero viene moltiplicato più e più volte per 3/2 e arrotondato per difetto, a partire da 8. La macchina si ferma esattamente se a un certo punto i dispari sono stati più del doppio dei pari.",
+        "hydra_numbers": "Fra i primi 1000 di questi numeri, 501 sono dispari e 499 pari. Si presume che continui più o meno così e che la macchina non si fermi mai. Nessuno è ancora riuscito a dimostrarlo (a marzo 2026).",
+        "history": "Nel 1936 Turing dimostrò che nessuna macchina può dire di ogni altra se darà cifre senza fine. Del fermarsi non scrisse; fu Martin Davis a porre la domanda come «problema della fermata» negli anni Cinquanta. Nel 1962 Tibor Radó ne fece un gioco, il «castoro indaffarato»: chi lascia con n schede più uno sul nastro prima che la macchina si fermi? Sua è anche la parola scheda. Altri parlano di stati."
+      },
+      "computed": {
+        "system": "A cambiare sono solo tre cose: la scheda che è nella macchina, il posto della testina e la scritta sul nastro. Un passo consulta la scheda e le cambia tutte e tre:",
+        "step": "δ indica le schede: a ogni scheda e a ogni segno letto corrispondono che cosa si scrive, da che parte si va e quale scheda segue. Sono tutti numeri interi; non si arrotonda nulla.",
+        "fast": "Alla velocità più alta la pagina fa fino a dieci milioni di passi al secondo, davvero uno dopo l’altro. La macchina record con cinque schede arriva così alla fine in circa cinque secondi su un dispositivo veloce. L’immagine conserva al massimo 200 righe e, quando diventano di più, ne toglie una su due. Il nastro arriva a 16 384 caselle per parte. Per «Si ferma prima o poi?» la pagina guarda 2000 passi.",
+        "left_out": "Tralasciati: le macchine di Turing stesso, con più segni; la sua macchina universale, che imita qualsiasi altra le cui schede siano scritte sul suo nastro; le dimostrazioni per le macchine difficili con cinque schede; e tutto ciò che serve ancora a un computer vero."
+      },
+      "sweet": {
+        "suppose": "Supponiamo che esista un’esaminatrice: una macchina che dica di ogni macchina, senza sbagliare, se si ferma. Le si scrivono sul nastro le schede dell’altra, e dopo un tempo finito risponde.",
+        "contrary": "Allora con essa si può costruire una macchina ribelle. Anche questa riceve delle schede sul nastro. Chiede all’esaminatrice se la macchina con quelle schede si ferma quando legge le proprie schede, e poi fa il contrario. Che cosa succede se alla macchina ribelle si danno le sue stesse schede?",
+        "stops": {
+          "says": "L’esaminatrice dice: «Si ferma.»",
+          "does": "La macchina ribelle continua senza fine."
+        },
+        "runs": {
+          "says": "L’esaminatrice dice: «Non si ferma mai.»",
+          "does": "La macchina ribelle si ferma."
+        },
+        "wrong": "Risposta sbagliata",
+        "caption": "La macchina ribelle legge le proprie schede. Qualunque cosa dica l’esaminatrice, non è vero.",
+        "so": "Entrambe le risposte sono sbagliate, dunque l’esaminatrice non può esistere. Non è colpa dei computer lenti: nessun programma può dire di ogni programma se si fermerà mai.",
+        "still": "Per singole macchine, però, si può. Se il nastro all’inizio è vuoto, questa pagina lo sa di tutte quelle con due schede, e di tutte quelle con cinque lo si sa dal 2024. Manca solo un metodo che funzioni sempre, e già con sei schede per alcune la risposta è aperta."
+      },
+      "symbols": {
+        "N": "numero di macchine con n schede",
+        "n": "numero di schede",
+        "S": "passi della macchina che dura più di tutte e tuttavia si ferma",
+        "sM": "passi della macchina M fino all’arresto",
+        "E": "tutte le macchine con n schede che si fermano sul nastro vuoto",
+        "q": "scheda nella macchina dopo t passi",
+        "x": "casella su cui sta la testina dopo t passi",
+        "b": "segno sulla casella x dopo t passi, 0 o 1",
+        "pd": "dopo tanti passi tutto ritorna, spostato di tante caselle (anche 0)",
+        "C": "la scheda A legge la casella vuota a sinistra di un blocco di m uno; il resto del nastro è vuoto",
+        "k": "numero intero, 0, 1, 2 …",
+        "H": "alt",
+        "m": "il numero prima del calcolo; m₀ è il primo",
+        "floor": "arrotondato per difetto a un numero intero",
+        "delta": "le schede in forma di tabella",
+        "wd": "segno scritto e direzione: −1 a sinistra, 1 a destra"
+      }
+    },
+    "checks": {
+      "cases": {
+        "turing": {
+          "two": {
+            "title": "Due schede: al massimo 6 passi",
+            "setting": "Record con 2 schede.",
+            "reads": "Fra le macchine con due schede che si fermano sul nastro vuoto, nessuna fa più di 6 passi (bbchallenge, da Radó 1962).",
+            "why": "Verifica la mappa di tutte le macchine: la pagina le fa andare tutte e 20 736 e prende la più lunga che si ferma."
+          },
+          "three": {
+            "title": "Tre schede: 21 passi",
+            "setting": "Record con 3 schede.",
+            "reads": "Lin e Radó dimostrarono nel 1965 che 21 passi sono il massimo con tre schede.",
+            "why": "Verifica un percorso breve, passo per passo fino all’alt."
+          },
+          "four": {
+            "title": "Quattro schede: 107 passi",
+            "setting": "Record con 4 schede.",
+            "reads": "Allen Brady dimostrò nel 1983 che con quattro schede i passi sono al massimo 107.",
+            "why": "Verifica un percorso più lungo, in cui la testina torna spesso indietro."
+          },
+          "five": {
+            "title": "Cinque schede: 47 176 870 passi",
+            "setting": "Record con 5 schede.",
+            "reads": "Il gruppo bbchallenge dimostrò nel 2024 che nessuna macchina con cinque schede che si ferma fa più di 47 176 870 passi.",
+            "why": "Verifica i giri della parte matematica: sommati devono dare il record. Sulla pagina la macchina va davvero, passo per passo."
+          },
+          "copy": {
+            "title": "Copiare due trattini",
+            "setting": "Copiare, con due trattini sul nastro.",
+            "reads": "Wikipedia elenca il percorso: 16 righe dalla partenza all’alt. In mezzo ci sono 15 passi.",
+            "why": "Verifica una macchina che fa qualcosa di utile, a partire da un nastro con degli uno."
+          },
+          "count": {
+            "title": "16 700 miliardi di macchine",
+            "setting": "Cinque schede.",
+            "reads": "Se ogni regola che porta all’alt si conta una volta sola, le macchine con cinque schede sono 16 679 880 978 201 (bbchallenge).",
+            "why": "Verifica la formula per il numero delle macchine nel secondo modo di contare."
+          }
+        }
+      },
+      "symbols": {
+        "turing_S": "passi della macchina con n schede che dura più di tutte e si ferma",
+        "turing_sM": "passi della macchina M fino all’arresto",
+        "turing_n": "numero di schede"
+      }
+    }
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "experiments": {
+    "lock": {
+      "at": {
+        "pins": "Nella serratura di una porta c’è un cilindro che deve girare. Cinque piccoli perni glielo impediscono: delle molle li spingono dall’alto dentro di esso. Ogni perno è tagliato di traverso, ognuno in un punto diverso.",
+        "key": "La chiave solleva i perni, ognuno tanto quanto è alto il suo bordo in quel punto. Quando tutti i tagli si trovano esattamente al bordo del cilindro, la via è libera. Qui la serratura è aperta in sezione, ed è Lei a decidere quanto è profonda la chiave in ogni punto.",
+        "history": "L’idea è antica: serrature con perni di legno esistevano forse già verso il 2000 a. C. in Egitto; lì bastava sollevare i perni abbastanza. Da un brevetto del 1805 non va bene nemmeno troppo, e nel 1861 Linus Yale junior brevettò la chiave piatta e dentellata."
+      },
+      "view_scene": "La serratura in sezione, di lato, con chiave e perni, e accanto vista di fronte",
+      "view_chart": "Il numero di chiavi con quattro fino a sette perni",
+      "play": {
+        "title": "Tagliare la chiave",
+        "hint": "Regoli ogni intaglio finché sotto il perno compare un ✓, poi giri. Oppure provi una chiave a caso.",
+        "turn": "Girare",
+        "stranger": "Chiave a caso",
+        "other_lock": "Altra serratura",
+        "line": "Linea di taglio",
+        "caption": "A sinistra la serratura in sezione: la chiave solleva i perni, le molle li respingono. Il numero sotto ogni perno è la profondità dell’intaglio; ✓ vuol dire giusto, ↑ troppo in alto, ↓ troppo in basso. A destra il cilindro di fronte. Con un passe-partout c’è in ogni perno un pezzo intermedio: così ha due tagli.",
+        "kind": "La serratura si apre con",
+        "kinds": {
+          "single": "una chiave",
+          "master": "anche un passe-partout"
+        },
+        "cut": "Chiavi su misura",
+        "own": "Chiave giusta",
+        "master_key": "Passe-partout",
+        "mixed_key": "Metà e metà",
+        "cut_at": "Intaglio {{pin}}",
+        "cut_hint": "1 è l’intaglio meno profondo e solleva di più il perno. Ogni gradino in più lo abbassa di altrettanto.",
+        "pins": "Perni",
+        "pins_hint": "Di solito sono da quattro a sette. Ogni cambiamento qui fa una serratura nuova, a caso.",
+        "depths": "Profondità per intaglio",
+        "depths_hint": "I fabbricanti tagliano solo a gradini fissi; di solito da quattro a dieci.",
+        "step": "Salto massimo al vicino",
+        "step_hint": "Due intagli vicini possono differire al massimo di tanti gradini. All’estrema destra tutto è permesso.",
+        "keys": "Chiavi possibili",
+        "of_all": "su {{all}} senza la regola dei vicini",
+        "opening": "Di queste girano la serratura",
+        "one_in": "Una estranea va bene: 1 su",
+        "bits": "Informazione nella chiave",
+        "bit": "bit",
+        "status": {
+          "fits": "Tutti i {{pins}} perni hanno insieme un taglio sulla linea: niente trattiene più il cilindro, che gira.",
+          "master": "Anche il passe-partout lo gira: ogni perno ha un secondo taglio, e tutti e {{pins}} sono ora sulla linea.",
+          "mixed": "Gira, anche se non è né la chiave propria né il passe-partout: ogni perno ha uno dei suoi tagli sulla linea, e la serratura non controlla altro.",
+          "blocked": "Giusti: {{at}} perni su {{pins}}. Troppo in alto: {{high}}, troppo in basso: {{low}}. Il cilindro è bloccato.",
+          "steep": "Gli intagli {{first}} e {{second}} distano {{apart}} gradini, ne sono permessi {{step}}. Nessun fabbricante taglia una chiave così; qui non conta come chiave."
+        }
+      },
+      "chart": {
+        "all": "tutte le serie",
+        "keys": "permesse",
+        "mastered": "con passe-partout",
+        "pins": "Perni",
+        "caption": "Quante chiavi ci sono con sette profondità: ogni riga verso l’alto vale dieci volte tanto. Tratteggiato, quante chiavi permesse ci sono per ognuna che va bene, se tutti i perni sono tagliati anche per un passe-partout."
+      },
+      "model": {
+        "intro": "Il cilindro gira solo se nessun perno attraversa il suo bordo, la linea di taglio. Perciò ogni perno deve avere il suo taglio esattamente lì. La chiave non è dunque che una serie di numeri: quanto è profonda sotto ogni perno.",
+        "fits": "La serratura gira quando ogni intaglio della chiave è profondo quanto il suo perno richiede, e tutti insieme. Uno solo sbagliato basta a tenerla chiusa.",
+        "all": "Per ogni perno ci sono D profondità, e ognuna può stare con qualsiasi altra al perno seguente. Con cinque perni e sette profondità sono 16 807 chiavi.",
+        "rule": "Non tutte queste serie sono utilizzabili: accanto a un intaglio pochissimo profondo, uno molto profondo non lascia posto al fianco che li unisce. Perciò i fabbricanti limitano il salto.",
+        "step": "Due intagli vicini possono distare al massimo m gradini. La pagina prende un esempio dell’informatico Matt Blaze: sette profondità, al massimo quattro gradini.",
+        "rule_numbers": "Delle 16 807 chiavi ne restano così 10 483, circa il 62 %. Con un sesto perno sarebbero 65 449.",
+        "master": "Se deve andar bene anche un passe-partout, ogni perno viene tagliato una seconda volta: una per la chiave propria, una per quella che apre tutta la casa. Ma i perni non sanno nulla l’uno dell’altro. Ognuno si accontenta di uno qualsiasi dei suoi due tagli.",
+        "chance": "Con due tagli per perno, tutte le mescolanze delle due chiavi girano perciò la serratura: con cinque perni 32, invece delle due volute. Se tutte le chiavi permesse sono ugualmente frequenti, una estranea va bene con probabilità K su N: nell’esempio 1 su 328, senza passe-partout 1 su 10 483.",
+        "real": "Una serratura vera è più di questo modello. La sua fessura ha un profilo in cui la maggior parte delle chiavi estranee non entra nemmeno. I perni hanno un po’ di gioco e le chiavi si consumano. I fabbricanti non usano nemmeno tutte le serie permesse. Blaze indica da parecchie migliaia a parecchi milioni di chiavi per le serrature comuni."
+      },
+      "computed": {
+        "system": "Si calcola solo con numeri interi: per ogni perno la pagina confronta la profondità dell’intaglio con quella richiesta. Conta le chiavi permesse esattamente, senza scriverle, perno dopo perno.",
+        "recursion": "Quante serie permesse finiscono al perno i con la profondità a? Al primo perno una per profondità. Per il seguente si sommano tutte quelle la cui ultima profondità dista al massimo m gradini. All’ultimo perno la somma è N. Questo conteggio è dedotto, e verificato provando tutte le serie.",
+        "bits": "Quante domande da sì o no la serratura pone alla chiave: 13,4 bit nell’esempio, e solo 8,4 con un passe-partout per tutti e cinque i perni. Ogni taglio in più costa qui un bit.",
+        "drawn": "Le serrature nuove e le chiavi estranee sono estratte a sorte, ogni serie permessa con uguale probabilità. Il passe-partout differisce dalla chiave propria a ogni perno.",
+        "left_out": "Tralasciati: il gioco e l’usura, il profilo della fessura, e che i fabbricanti evitano alcune serie. Le serie delle serrature d’esempio sono inventate. Come si apra una serratura senza la sua chiave non è argomento di questa pagina."
+      },
+      "sweet": {
+        "all_at_once": "In questo modello la serratura nota una cosa sola: se tutti i perni sono giusti insieme. Non dice quale è sbagliato né di quanto. Perciò le possibilità si moltiplicano di perno in perno: un sesto fa di 10 483 chiavi 65 449, poco più di sei volte tante. Una serratura vera non è così discreta, perché i suoi perni hanno un po’ di gioco.",
+        "master": "Con un passe-partout la stessa moltiplicazione gioca contro la serratura. Ogni perno si accontenta ora due volte più facilmente, i cinque insieme 32 volte: invece di una su 10 483 ne va bene una su 328. Anche con sei perni è solo una su 1023. Più sicuri, ma più cari, sono due cilindri in ogni serratura, uno per chiave."
+      },
+      "symbols": {
+        "a": "profondità dell’intaglio sotto il perno i (1 = la minore)",
+        "c": "profondità richiesta dal perno i",
+        "P": "numero di perni",
+        "D": "numero di profondità possibili",
+        "m": "salto massimo permesso al vicino, in gradini",
+        "K": "numero di chiavi che girano la serratura",
+        "p": "probabilità che una chiave a caso vada bene",
+        "N": "numero di tutte le chiavi permesse",
+        "w": "numero di serie permesse che finiscono al perno i con la profondità a",
+        "ab": "profondità di due intagli vicini",
+        "B": "informazione nella chiave"
+      }
+    },
+    "checks": {
+      "cases": {
+        "lock": {
+          "all_rows": {
+            "title": "Cinque perni, sette profondità: 16 807",
+            "setting": "La serratura della pagina, senza applicare la regola dei vicini.",
+            "reads": "Senza restrizioni per gli intagli vicini, il numero di chiavi distinte è D elevato a P.",
+            "why": "Verifica quante serie di intagli ci sono in tutto. A mano: 7 · 7 · 7 · 7 · 7 = 16 807."
+          },
+          "four_steps": {
+            "title": "Al massimo quattro gradini: 10 483",
+            "setting": "La serratura della pagina con cinque perni, sette profondità e al massimo quattro gradini fra vicini.",
+            "reads": "In un sistema con sette profondità la regola potrebbe esigere che intagli vicini non distino più di quattro gradini; un 1 accanto a un 7 sarebbe vietato.",
+            "why": "Verifica il conteggio perno dopo perno provando tutto: scritte tutte le 16 807 serie e cancellate quelle vietate, ne restano 10 483.",
+            "step": "La fonte dà la regola, non il numero di chiavi che lascia. Lo si ottiene controllando ogni serie una per una."
+          },
+          "ten_depths": {
+            "title": "Dieci profondità, al massimo sette gradini: 79 666",
+            "setting": "Cinque perni con dieci profondità e al massimo sette gradini fra vicini.",
+            "reads": "Se la differenza fra due intagli supera il numero del fabbricante, la chiave non funziona bene; per la marca Schlage il rivenditore indica 7. Il numero di profondità va di solito da quattro a dieci.",
+            "why": "Verifica lo stesso conteggio su una serratura più grande: di 100 000 serie, provandole tutte, ne restano 79 666.",
+            "step": "Le fonti danno la regola e il numero di profondità, non quello delle chiavi. Si conta controllando ogni serie una per una."
+          },
+          "stranger": {
+            "title": "Una chiave estranea: 1 su 1024",
+            "setting": "Cinque perni, quattro profondità, tutto permesso, nessun passe-partout; la chiave è sbagliata solo all’ultimo perno.",
+            "reads": "Il numero di chiavi distinte possibili dà la probabilità che una chiave tagliata a caso apra una data serratura.",
+            "why": "Verifica la probabilità di una chiave estranea. A mano: 4 · 4 · 4 · 4 · 4 = 1024 chiavi, e una sola va bene."
+          },
+          "lock_a": {
+            "title": "Con passe-partout, cinque perni: 32 chiavi",
+            "setting": "Cinque perni, quattro profondità; chiave propria 1-1-1-1-1, passe-partout 4-4-4-4-4, nella serratura una mescolanza: 1-1-1-1-4.",
+            "reads": "La serratura si aziona non solo con 11111 e 44444, ma con un totale di 2 elevato a 5 chiavi diverse, per esempio 11114 o 11141.",
+            "why": "Verifica quante chiavi girano una serratura con passe-partout. A mano: 2 · 2 · 2 · 2 · 2 = 32."
+          },
+          "six_pins": {
+            "title": "Con passe-partout, sei perni: 64 chiavi",
+            "setting": "Sei perni, sette profondità, al massimo quattro gradini; il passe-partout differisce a ogni perno.",
+            "reads": "Un comune cilindro a sei perni, pensato per una sola chiave, può essere azionato da fino a 2 elevato a 6 = 64 chiavi se ogni perno ha due tagli.",
+            "why": "Verifica la stessa cosa con un perno in più. Le serie sono scelte in modo che tutte le 64 mescolanze rispettino la regola dei vicini."
+          }
+        }
+      },
+      "symbols": {
+        "lock_D": "numero di profondità",
+        "lock_P": "numero di perni",
+        "lock_N": "numero di chiavi permesse",
+        "lock_m": "salto massimo al vicino",
+        "lock_a": "profondità dell’intaglio i",
+        "lock_p": "probabilità di una chiave estranea",
+        "lock_K": "chiavi che girano la serratura",
+        "lock_Z": "numero di tutte le serie di intagli"
+      }
+    }
+  }
+}

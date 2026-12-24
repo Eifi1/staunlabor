@@ -13,7 +13,7 @@ own copy answers a script with a check for bots and was left alone), the 1946
 report as page images of the institute's own scan, Wikipedia's articles from their wikitext.
 
 The page runs the browser port (``simulate/adder.ts``), held to this engine by
-``engine-cases.json``. Leibniz's result, Wikipedia's counts and the report's
+``simulate/cases``. Leibniz's result, Wikipedia's counts and the report's
 average are the sources' printed figures, Shannon's rule his sentence written
 as code; none is the engine's own.
 """

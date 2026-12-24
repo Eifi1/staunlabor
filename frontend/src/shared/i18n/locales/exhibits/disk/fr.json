@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "disk": {
+      "at": {
+        "spin": "Un disque ou un anneau d’acier lourd est lancé sur un socle lisse, légèrement concave. Il roule sur sa tranche, encore et encore, de plus en plus à plat, et son bourdonnement monte toujours plus haut.",
+        "end": "Puis, d’un instant à l’autre, c’est le silence, et il est couché à plat. Regardez d’en haut une marque sur le disque : elle tourne à peine, tandis que le point de contact fait le tour de plus en plus vite."
+      },
+      "side_view": "Le disque de côté, un peu d’en haut, sur son plateau",
+      "top_view": "Le disque d’en haut, avec le cercle que parcourt son point de contact et une marque sur lui",
+      "play": {
+        "title": "Le disque sur le plateau",
+        "hint": "Lancez le disque. En accéléré vous voyez toute la course, en temps réel et au ralenti la fin. Réglez son inclinaison et sa taille plus bas.",
+        "start": "Lancer",
+        "last": "Les 10 dernières s",
+        "caption": "À gauche de côté, à droite d’en haut. Le point est le point de contact, le trait une marque sur le disque. Quand il va trop vite pour l’œil, l’image montre son chemin en un soixantième de seconde.",
+        "ready": "Le disque est prêt, incliné de {{tilt}}°. Lancez-le.",
+        "rolling": "Il roule : encore {{left}} s avant l’arrêt.",
+        "still": "Immobile. Après {{time}} s, le disque est couché à plat.",
+        "verdict": "Plus aigu, toujours plus aigu : plus le disque est à plat, plus son point de contact tourne vite. Son bourdonnement est monté de {{start}} Hz à {{end}} Hz, puis, après {{time}} s, il s’est immobilisé."
+      },
+      "figures": {
+        "time": "Depuis le lancer",
+        "left": "Jusqu’à l’arrêt",
+        "tilt": "Inclinaison",
+        "whirr": "Bourdonnement, f = Ω/2π",
+        "face": "Marque sur le disque",
+        "per_minute": "tr/min",
+        "energy": "Énergie",
+        "mass": "Masse",
+        "stop": "Jusqu’à l’arrêt",
+        "start_hz": "Bourdonnement au début",
+        "end_hz": "Bourdonnement à la fin",
+        "lift": "Décollage avant la fin",
+        "turns": "Tours du point de contact"
+      },
+      "change": {
+        "title": "Changer le disque",
+        "hint": "Inclinez plus ou moins le disque au départ, et rendez-le plus grand ou plus petit. Le temps jusqu’à l’arrêt croît avec le cube de l’inclinaison.",
+        "tilt": "Inclinaison au départ",
+        "tilt_hint": "Le calcul de Moffatt vaut pour les petites inclinaisons. À 15°, le point de contact tourne en réalité 0,6 % plus vite qu’il ne le dit.",
+        "radius": "Rayon du disque",
+        "radius_hint": "Le disque du jouet a 3,75 cm de rayon et pèse 400 g. Plus grand ou plus petit, c’est le même disque mis à l’échelle : sa masse croît avec le cube de son rayon."
+      },
+      "chart": {
+        "hint": "La fréquence du bourdonnement au fil du temps depuis le lancer. Longtemps elle monte à peine, puis brusquement dans les dernières secondes.",
+        "whirr": "Bourdonnement",
+        "hz": "Fréquence f",
+        "time": "Temps",
+        "now": "maintenant"
+      },
+      "trick_chart": {
+        "hint": "Inclinaison et bourdonnement en fonction du temps restant jusqu’à l’arrêt, les deux axes logarithmiques. Les deux deviennent ainsi des droites : l’inclinaison baisse avec la racine cubique du temps restant, le bourdonnement monte avec sa racine sixième au dénominateur. En tirets : le bourdonnement.",
+        "tilt": "Inclinaison",
+        "hz": "Bourdonnement",
+        "left": "Temps jusqu’à l’arrêt"
+      },
+      "model": {
+        "intro": "La page calcule un disque mince, de masse uniforme, de rayon a et de masse M, qui roule sans glisser sur un plateau plan, incliné par rapport à lui de l’angle α. Son centre reste en place ; seul le point de contact parcourt un cercle, à la vitesse angulaire Ω. C’est ainsi que calculent McDonald et McDonald (2000) et Moffatt (2000).",
+        "steady": "C’est la vitesse à laquelle le point de contact doit tourner pour que la pesanteur ne renverse pas le disque, mais fasse seulement tourner son moment cinétique, comme pour une toupie : plus il est à plat, plus il va vite. Cela vaut pour les petites inclinaisons ; exactement, Ω²·sin α = 4g/a, 0,25 % plus vite à 10°.",
+        "face": "Le disque lui-même, en revanche, tourne à peine : à chaque tour, sa tranche déroule presque un tour entier, et il ne reste que la petite différence. Une marque sur le disque tourne avec lui.",
+        "energy": "L’énergie : la hauteur du centre, a·α au-dessus de la position couchée, et la rotation autour de la ligne allant du centre au point de contact. Avec Ω ci-dessus, le mouvement vaut la moitié de la hauteur. Tout ne dépend que de α : moins d’énergie veut dire plus à plat, et plus à plat veut dire plus vite.",
+        "air": "Où va l’énergie, Moffatt (2000) le calcule ainsi : dans l’air du coin plat sous le disque, chassé puis aspiré à chaque tour. Plus le coin est étroit, plus cela coûte.",
+        "law": "L’énergie se perdant au rythme Φ, le disque devient plus plat : le cube de l’inclinaison baisse régulièrement avec le temps. En t₀ il est nul – au bout d’un temps fini.",
+        "whirr": "Ainsi le bourdonnement croît sans limite à mesure que t₀ approche, avec la racine sixième du temps restant au dénominateur : l’énergie tend vers zéro, la fréquence vers l’infini.",
+        "lift": "Peu avant la fin, le centre du disque tombe de plus en plus vite. Dès qu’il devrait tomber plus vite qu’en chute libre, le disque quitte le plateau : τ avant t₀ le calcul s’arrête, et le disque retombe à plat.",
+        "ring": "La page calcule un disque plein. Sous un anneau, il n’y a guère de coin d’air. Qu’un anneau perde pourtant son énergie tout aussi vite est l’un des indices que l’air n’explique pas tout (voir « Le tour »)."
+      },
+      "symbols": {
+        "Omega": "à quelle vitesse le point de contact fait le tour",
+        "g": "accélération de la pesanteur",
+        "a": "rayon du disque",
+        "alpha": "inclinaison du disque par rapport au plateau",
+        "OmegaM": "à quelle vitesse le disque lui-même, et une marque sur lui, tourne autour de la verticale",
+        "E": "énergie du disque qui roule, par rapport au disque couché",
+        "M": "masse du disque",
+        "Phi": "puissance absorbée par l’air sous le disque",
+        "mu": "viscosité de l’air",
+        "alpha0": "inclinaison au départ",
+        "t": "temps depuis le lancer",
+        "t0": "temps jusqu’à l’arrêt",
+        "A": "préfacteur de l’inclinaison, tiré de la viscosité de l’air",
+        "tau": "combien de temps avant t₀ le disque décolle",
+        "phi": "de combien le point de contact a tourné depuis le départ",
+        "Omega0": "vitesse angulaire du point de contact au départ"
+      },
+      "sweet": {
+        "energy": "Pourquoi le bourdonnement monte au lieu de baisser, l’énergie le dit. Le disque qui roule n’en a qu’autant qu’il est incliné : {{energy}} mJ à {{tilt}}°, deux tiers dans la hauteur de son centre, un tiers dans le mouvement. En perdant de l’énergie, il devient plus plat, et plus il est à plat, plus son point de contact doit tourner vite : à un quart de l’inclinaison, deux fois plus vite.",
+        "air": "Dans le calcul de Moffatt, c’est l’air du coin sous le disque qui prend l’énergie. Plus le coin est étroit, plus il s’écoule difficilement : le cube de l’inclinaison baisse régulièrement, et le disque est couché à plat au bout d’un temps fini, ici après {{stop}} s. Une seconde avant, il est encore incliné de {{second_tilt}}° et bourdonne à {{second_hz}} Hz.",
+        "end": "Il ne devient pourtant pas infiniment rapide : {{lift}} ms avant la fin, le plateau devrait tirer le disque vers le bas pour qu’il suive le calcul. Là, il décolle et retombe à plat, à {{end_hz}} Hz et {{end_tilt}}°. D’ici là, le point de contact a fait environ {{turns}} tours, la marque sur le disque seulement {{face}}.",
+        "measured": "Voilà le calcul de Moffatt. Les mesures ont trouvé autre chose. Dans le vide, un disque ne tourne guère plus longtemps (van den Engh et collègues, 2000), et un anneau perd son énergie aussi vite qu’un disque (Petrie et collègues, 2002) : la plus grande part va au frottement de roulement au point de contact. L’inclinaison baisse donc autrement que ne le calcule Moffatt, et la fin arrive plus tôt que l’air seul ne la donnerait. Ce n’est que dans les dernières secondes que l’air freine le plus, et alors dans une mince couche contre le disque plutôt que dans tout le coin (Thorne et collègues, 2026).",
+        "time": "L’air seul ferait rouler le disque du jouet 496 s depuis une inclinaison de 10°, plus de trois fois plus longtemps que tournent les vrais : jusqu’à 150 s (Thorne et collègues, 2026)."
+      },
+      "computed": {
+        "system": "Ici, aucune équation n’est résolue pas à pas : le bilan d’énergie dE/dt = −Φ se résout sous forme fermée. Pour chaque image, la page calcule directement à partir du temps l’inclinaison, le bourdonnement et l’énergie.",
+        "angle": "De combien le point de contact a tourné depuis le départ : Ω sommée sur le temps, sous forme fermée elle aussi. C’est là que la page le dessine, et la marque de même, avec Ω·α²/2.",
+        "drawing": "Quand le point de contact tourne trop vite pour 60 images par seconde, la page dessine l’arc qu’il parcourt en un soixantième de seconde, et le disque en plusieurs positions superposées, tel que l’œil le voit. Le disque est dessiné avec une épaisseur d’un dixième de son rayon ; le calcul le prend mince.",
+        "data": "Le disque est celui du jouet, 3,75 cm de rayon et 400 g, tel que Bildsten l’indique d’après la figure de Moffatt. Les plus grands et les plus petits sont le même disque mis à l’échelle, leur masse avec le cube du rayon. L’air est à 20 °C, sa viscosité μ = 1,82·10⁻⁵ Pa·s.",
+        "check": "Les tests de la page tiennent le calcul aux formules des sources : le bourdonnement à Ω² = 4g/(aα), l’énergie à (3/2)·M·g·a·α, les exposants 1/3 et −1/6 à 10⁻⁹ près, t₀ à la formule de Moffatt, et le décollage à τ, lu sur la seule inclinaison calculée. Le calcul se fait dans votre navigateur, avec les mêmes formules que dans le noyau de calcul de la page.",
+        "left_out": "Omis : tout sauf l’air de Moffatt. Le frottement de roulement et le glissement au point de contact, la mince couche dans laquelle l’air s’écoule quand la fente est plus large (Bildsten 2002), l’épaisseur du disque et sa tranche arrondie, le socle concave (ici plan), le lancer depuis la position debout et le vacillement autour du mouvement régulier. Les mesures trouvent donc autre chose ; quoi, « Le tour » le dit."
+      }
+    },
+    "checks": {
+      "cases": {
+        "disk": {
+          "steady": {
+            "title": "Le bourdonnement au début",
+            "setting": "Le disque du jouet, 3,75 cm de rayon et 400 g, incliné de 10° au départ.",
+            "reads": "Pour de petites inclinaisons, le point de contact d’un disque uniforme tourne avec Ω² = 4g/(aα). Exactement, Ω²·sin α = 4g/a ; à 10°, c’est 0,25 % plus vite.",
+            "why": "Vérifie le mouvement régulier sur lequel repose tout le reste : la fréquence à laquelle la page commence le bourdonnement, 12,32 Hz."
+          },
+          "energy": {
+            "title": "Deux tiers de hauteur, un tiers de mouvement",
+            "setting": "Comme ci-dessus.",
+            "reads": "L’énergie du disque qui roule est E = 3·M·g·a·α/2 : M·g·a·α dans la hauteur de son centre, la moitié dans le mouvement. Un tiers est donc du mouvement.",
+            "why": "Vérifie que la page ajoute correctement le mouvement, tiré du bourdonnement : 38,51 mJ au départ."
+          },
+          "tilt_law": {
+            "title": "L’inclinaison baisse avec la racine cubique",
+            "setting": "Comme ci-dessus ; l’inclinaison 10 s et 10 ms avant l’arrêt.",
+            "reads": "Si l’air de la fente prend l’énergie avec Φ = πμga²/α², l’inclinaison baisse comme α = A·(t₀ − t)^(1/3), avec A = (2πμa/M)^(1/3).",
+            "why": "Vérifie l’exposant avec lequel la page fait baisser l’inclinaison : la pente de ln α en fonction de ln(t₀ − t), 1/3 à 10⁻⁹ près."
+          },
+          "whirr_law": {
+            "title": "Le bourdonnement monte sans limite",
+            "setting": "Comme ci-dessus ; le bourdonnement 10 s et 10 ms avant l’arrêt.",
+            "reads": "Avec Ω² ∝ 1/α, l’exposant 1/3 de l’inclinaison devient −1/6 pour le bourdonnement : Ω ∼ (t₀ − t)^(−1/6).",
+            "why": "Vérifie que le bourdonnement monte sans limite vers la fin, exactement aussi vite que le calcule Moffatt : −1/6 à 10⁻⁹ près."
+          },
+          "stop": {
+            "title": "À plat au bout d’une minute",
+            "setting": "Le disque du jouet, incliné de 5° au départ ; l’air à 20 °C, 1,82·10⁻⁵ Pa·s.",
+            "reads": "Le temps total du lancer à la position couchée est t₀ = α₀³·M/(2πμa), α₀ en radians ; la viscosité de l’air d’après la formule η = 2,791·10⁻⁷·T^0,7355 à 293,15 K.",
+            "why": "Vérifie le temps jusqu’à l’arrêt que donne la page : 62,0 s, tiré de la seule viscosité de l’air."
+          },
+          "lift_off": {
+            "title": "Là où le calcul s’arrête",
+            "setting": "Le disque du jouet réduit à 2,5 cm de rayon, 118,5 g, incliné de 10° au départ.",
+            "reads": "Le calcul s’arrête là où le centre devrait tomber plus vite qu’en chute libre, |a·α̈| = g : τ avant t₀. Moffatt a calculé que le disque fait alors environ cent tours par seconde.",
+            "why": "Vérifie quand la page fait décoller le disque : 1,344 ms avant la fin, là où la dérivée seconde de la seule inclinaison calculée atteint g. Ce disque y fait 112 tours par seconde."
+          }
+        }
+      },
+      "symbols": {
+        "disk_Omega": "à quelle vitesse le point de contact fait le tour",
+        "disk_a": "rayon du disque",
+        "disk_alpha": "inclinaison du disque par rapport au plateau",
+        "disk_f": "fréquence du bourdonnement",
+        "disk_E": "énergie du disque qui roule",
+        "disk_M": "masse du disque",
+        "disk_A": "préfacteur de l’inclinaison",
+        "disk_t0": "instant où le disque est couché à plat",
+        "disk_t": "temps depuis le lancer",
+        "disk_mu": "viscosité de l’air",
+        "disk_alpha0": "inclinaison au départ",
+        "disk_T": "température de l’air",
+        "disk_tau": "combien de temps avant t₀ le calcul s’arrête",
+        "disk_alpha_dd": "à quel point la chute de l’inclinaison s’accélère, sa dérivée seconde"
+      }
+    }
+  }
+}

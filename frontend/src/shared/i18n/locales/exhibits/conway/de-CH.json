@@ -1,0 +1,187 @@
+{
+  "experiments": {
+    "conway": {
+      "at": {
+        "field": "Ein Feld aus 112 × 56 Zellen, jede lebendig oder tot. Bei jedem Takt zählt jede Zelle ihre acht Nachbarn: Mit zwei oder drei lebenden lebt sie weiter, mit weniger oder mehr stirbt sie; eine tote Zelle mit genau drei lebenden Nachbarn wird lebendig. Alle Zellen wechseln zugleich.",
+        "play": "Tippen Sie Zellen lebendig oder tot, wählen Sie ein Muster oder eine Zufallssuppe und lassen Sie die Generationen laufen: einzeln, hundert auf einmal oder fortlaufend.",
+        "conway": "John Horton Conway erfand das Spiel 1970; Martin Gardner stellte es im Oktober jenes Jahres in seiner Kolumne im Scientific American vor."
+      },
+      "view_field": "Das Feld der Zellen",
+      "view_chart": "Lebende Zellen über die Generationen",
+      "view_trick": "Lebende Zellen des R-Pentominos und der Gleiterkanone über 1200 Generationen",
+      "view_glider": "Der Gleiter in den Generationen 0 bis 4",
+      "patterns": {
+        "glider": "Gleiter",
+        "pulsar": "Pulsar-Keim",
+        "rpentomino": "R-Pentomino",
+        "pi": "Pi-Heptomino",
+        "diehard": "Diehard",
+        "gun": "Gleiterkanone",
+        "soup": "Zufallssuppe",
+        "empty": "Leeres Feld",
+        "drawn": "Eigene Zeichnung"
+      },
+      "worlds": {
+        "plane": "Offene Ebene",
+        "torus": "Torus"
+      },
+      "play": {
+        "title": "Zellen, vier Regeln, Generationen",
+        "hint": "Ein Tippen weckt eine Zelle oder löscht sie; mit der Maus lässt sich auch ziehend zeichnen. Laufen lassen, eine Generation weiter oder hundert auf einmal.",
+        "pattern": "Muster",
+        "world": "Rand",
+        "speeds": {
+          "slow": "Langsam",
+          "medium": "Mittel",
+          "fast": "Schnell"
+        },
+        "density": "Dichte der Suppe",
+        "density_hint": "Anteil der Zellen, die am Anfang leben. Cornu und Hilhorst fanden für 15 bis 75 % dieselbe Enddichte.",
+        "step": "Eine Generation weiter",
+        "hundred": "Hundert Generationen weiter",
+        "new": "Neue Suppe",
+        "again": "Von vorn",
+        "caption": "Das Feld, 112 × 56 Zellen: auf der offenen Ebene ein Ausschnitt, auf dem Torus das Ganze, die Ränder verbunden.",
+        "generation": "Generation",
+        "cells": "Lebende Zellen",
+        "peak": "Höchststand",
+        "peak_note": "in Generation {{g}}",
+        "density_tile": "Dichte",
+        "density_note": "Cornu & Hilhorst: {{rho}} %",
+        "status": {
+          "empty": "Das Feld ist leer: Tippen Sie Zellen an oder wählen Sie ein Muster.",
+          "start": "Generation 0: {{n}} lebende Zellen.",
+          "changing": "Generation {{g}}: {{n}} lebende Zellen, noch im Wandel.",
+          "dies": "In Generation {{at}} ist die letzte Zelle gestorben.",
+          "still": "Seit Generation {{at}} steht das Muster still: ein Stillleben aus {{n}} Zellen.",
+          "oscillates": "Seit Generation {{at}} kehrt das Muster alle {{p}} Generationen wieder: ein Oszillator aus {{n}} Zellen.",
+          "moves": "Das Muster baut sich alle {{p}} Generationen versetzt neu auf und wandert so mit {{v}}: ein Raumschiff.",
+          "settles_one": "Seit Generation {{at}} bleibt die Zahl der Zellen bei {{n}}: Übrig sind Stillleben, Blinker und davonfliegende Gleiter. Ein Gleiter, der noch auf den Rest zufliegt, könnte das ändern.",
+          "settles": "Seit Generation {{at}} kehrt die Zahl der Zellen alle {{p}} Generationen wieder: Übrig sind Stillleben, Oszillatoren und davonfliegende Gleiter. Ein Gleiter, der noch auf den Rest zufliegt, könnte das ändern.",
+          "grows": "Es wächst: alle {{p}} Generationen {{k}} Zellen mehr, ohne Ende.",
+          "capped_generations": "Die Seite rechnet höchstens {{max}} Generationen.",
+          "capped_cells": "Über {{max}} lebende Zellen: Hier hält die Seite an."
+        }
+      },
+      "chart": {
+        "caption": "Lebende Zellen über die Generationen; gestrichelt, seit wann sich das Muster oder seine Zahl wiederholt.",
+        "axis_generation": "Generation",
+        "axis_cells": "lebende Zellen"
+      },
+      "trick": {
+        "caption": "Lebende Zellen auf der offenen Ebene: das R-Pentomino, ab Generation 1103 ruhig bei 116 (gestrichelt), und die Gleiterkanone, alle 30 Generationen fünf Zellen mehr.",
+        "axis_generation": "Generation",
+        "axis_cells": "lebende Zellen",
+        "pentomino": "R-Pentomino",
+        "gun": "Gleiterkanone",
+        "glider": "Der Gleiter, Generation 0 bis 4: nach zwei gespiegelt, nach vier wieder er selbst, eine Zelle schräg nach rechts unten versetzt (grau die Ecke, von der er ausging)."
+      },
+      "sweet": {
+        "trick": "Jede Zelle sieht nur ihre acht Nachbarn, und doch kann sich eine Form eine Zelle weiter selbst wieder aufbauen: Vier Generationen nach dem Start sind es wieder dieselben fünf Zellen des Gleiters, eine Zelle schräg versetzt. Das ist Bewegung aus nichts als Zählen, ein Viertel des Schnellsten, was überhaupt möglich ist.",
+        "numbers": "Aus solchen Teilen folgt der Rest. Die fünf Zellen des R-Pentominos wachsen bis Generation 821 auf 319 und kommen nach 1103 Generationen mit 116 zur Ruhe, sechs Gleiter fliegen davon. Die Gleiterkanone entlässt alle 30 Generationen einen Gleiter, jedes Mal fünf Zellen mehr, und wächst ohne Ende. Gleiter können Signale tragen, Kanonen und Blöcke als Schalter und Speicher dienen: So kann das Spiel alles berechnen, was ein Computer kann, und ob ein Muster je zur Ruhe kommt, lässt sich im Allgemeinen nicht vorhersagen."
+      },
+      "model": {
+        "intro": "Jede Zelle lebt (1) oder ist tot (0), und jede Generation folgt aus der vorigen nach einer einzigen Regel, auf alle Zellen zugleich angewandt.",
+        "rule": "Eine Zelle lebt in der nächsten Generation, wenn jetzt genau drei ihrer acht Nachbarn leben oder wenn sie selbst lebt und zwei davon: die Regel B3/S23, geboren mit drei, überlebend mit zwei oder drei.",
+        "rule_numbers": "Gardner: Alle Geburten und Tode geschehen zugleich, jede Zelle zählt die Nachbarn, wie sie vor dem Schritt waren. Eine einzelne Zelle und jedes Paar sterben sofort; drei in einer Reihe drehen sich um die Mitte, der Blinker.",
+        "light": "Eine Zelle sieht nur ihre Nachbarn, also breitet sich alles höchstens eine Zelle pro Generation aus, in jede Richtung: Conway nannte das die Lichtgeschwindigkeit c. Ein Muster, das sich alle p Generationen d Zellen weiter neu aufbaut, wandert mit v = d/p · c.",
+        "light_numbers": "Der Gleiter: d = 1 Zelle schräg, p = 4, also c/4, Gardners «ein Viertel der Lichtgeschwindigkeit»; er zieht nach rechts unten.",
+        "gun": "Die Kanone selbst kehrt alle 30 Generationen wieder, und jedes Mal ist ein Gleiter mehr unterwegs, fünf Zellen: Ihre Zahl wächst alle 30 Generationen um fünf, um ein Sechstel Zelle pro Generation.",
+        "gun_numbers": "Der erste Gleiter löst sich in Generation 15 (Wikipedia); nach 1200 Generationen sind es 236 lebende Zellen. Den Preis, den Conway für ein Muster ausgesetzt hatte, das ohne Ende wächst, gewann im November 1970 eine Gruppe um Bill Gosper am MIT mit dieser Kanone.",
+        "torus": "Auf dem Torus hat das Feld endlich viele Zustände, 2 hoch die Zahl seiner Zellen. Früher oder später muss einer wiederkehren, und von da an läuft alles im Kreis: Auf dem Torus endet jedes Muster in einem Zyklus. Auf der offenen Ebene nicht, dort wächst die Kanone ohne Ende.",
+        "torus_numbers": "112 × 56 Zellen: 2⁶²⁷², eine Zahl mit 1889 Stellen. Auf dem Torus kommen die Gleiter der Kanone von der anderen Seite zurück und zerschiessen sie: Ab Generation 605 bleiben 62 Zellen. Auch die Gleiter des R-Pentominos fliegen in seinen Rest zurück, der erst nach 1710 Generationen zur Ruhe kommt.",
+        "density": "Auch eine Zufallssuppe auf dem Torus kommt zur Ruhe, und es bleibt ein fester Anteil lebender Zellen: Cornu und Hilhorst fanden auf grossen Tori ρ* = 0.02872, gleich für Anfangsdichten von etwa 0.15 bis 0.75.",
+        "density_numbers": "Die Suppe der Seite (Startwert 1970, 30 %): 1928 Zellen, nach einer Generation 2133, ab Generation 4253 ein Zyklus der Periode 2 mit 180 Zellen, 2.87 %. Zwanzig Suppen (Startwerte 0 bis 19) enden zwischen 1.82 und 3.79 %, im Mittel bei 2.96 %, etwas über dem Wert von Cornu und Hilhorst auf viel grösseren Tori. Mit 5 % am Anfang bleiben 0.29 %, mit 90 % stirbt alles in Generation 2.",
+        "universal": "Zwei Gleiter, richtig auf einen Block geschossen, ziehen ihn näher heran, drei schieben ihn weiter weg: ein Zähler. Aus Gleitern lassen sich die Gatter UND, ODER und NICHT bauen. Damit kann das Spiel alles berechnen, was ein Computer kann (Wikipedia, nach Berlekamp, Conway und Guy). Die Kehrseite: Ob ein Muster je zur Ruhe kommt, lässt sich im Allgemeinen nicht entscheiden."
+      },
+      "computed": {
+        "system": "Das System ist die Menge der lebenden Zellen. Eine Generation: Jede lebende Zelle zählt bei ihren acht Nachbarn eins hoch, dann wird die Regel an den Zählern abgelesen; die Arbeit wächst mit den lebenden Zellen, nicht mit dem Feld. Auf dem Torus hält die Rechnung das Feld als eine einzige lange Binärzahl, ein Bit je Zelle, und eine Generation sind rund sechzig Operationen auf ihr: das Feld achtmal verschoben und Bit für Bit addiert.",
+        "sum": "Die Zahl der Nachbarn als Summe des Feldes, um eine Zelle in jede der acht Richtungen verschoben.",
+        "verdict": "Was aus einem Muster wird, liest die Seite aus seiner Geschichte ab: Gleicht eine Generation einer der 30 davor (auf der Ebene auch verschoben), wiederholt es sich sicher: ein Stillleben, ein Oszillator oder ein Raumschiff. Sonst gilt es als ruhig, sobald seine Zahl lebender Zellen seit 120 Generationen mit einer Periode von höchstens 30 wiederkehrt, und als wachsend, sobald sie so lange gleichmässig zunimmt. Das ist ein Urteil: Ein Gleiter auf dem Weg zum Rest könnte es umstossen.",
+        "settled": "Ruhig: Die Zahl wiederholt sich mit der Periode p von Generation t₀ bis zur erreichten Generation g, mindestens 120 Generationen lang.",
+        "verdict_numbers": "Die Regel trifft die Quellen genau: das R-Pentomino ruhig ab 1103 mit 116 Zellen (erkannt in Generation 1223), Pi ab 173, der Pulsar ab 32, die Kanone mit fünf Zellen alle 30.",
+        "soup": "Die Suppe: Jede Zelle des Feldes lebt, wenn ihre Zufallszahl unter der Dichte liegt; die Zahlen kommen aus Mulberry32 mit einem Startwert, Zeile für Zeile. Die erste Suppe kommt aus 1970, dem Jahr von Gardners Kolumne; «Neue Suppe» nimmt den nächsten Startwert.",
+        "left_out": "Weggelassen: andere Regeln (HighLife, Seeds) und andere Gitter; Hashlife für riesige Muster; ein grösseres Feld; die Rechner, die man im Spiel gebaut hat, beschreibt die Seite, rechnet sie aber nicht."
+      },
+      "symbols": {
+        "s": "Zustand der Zelle, 1 lebend, 0 tot",
+        "iverson": "1, wo die Aussage gilt, sonst 0",
+        "N": "lebende Nachbarn der Zelle x",
+        "U": "die acht Zellen neben x, gerade und schräg",
+        "t": "die Generation",
+        "v": "Geschwindigkeit eines Raumschiffs",
+        "d": "wie weit es gewandert ist, wenn es wieder es selbst ist",
+        "p": "seine Periode",
+        "c": "die Lichtgeschwindigkeit, eine Zelle pro Generation",
+        "vG": "Geschwindigkeit des Gleiters",
+        "Nt": "die lebenden Zellen",
+        "Z": "die Zustände des Feldes auf dem Torus",
+        "WH": "Breite und Höhe des Feldes",
+        "rho": "Anteil lebender Zellen am Feld",
+        "rhostar": "der Anteil, bei dem eine Suppe auf einem grossen Torus zur Ruhe kommt",
+        "sigma": "das Feld, um i Zellen nach rechts und j nach unten verschoben",
+        "ij": "die Verschiebung nach rechts und nach unten",
+        "t0": "die Generation, ab der sich die Zahl wiederholt",
+        "g": "die erreichte Generation",
+        "unit_speed": "Zellen/Generation",
+        "unit_cells": "Zellen",
+        "unit_generations": "Generationen"
+      }
+    },
+    "checks": {
+      "cases": {
+        "conway": {
+          "glider": {
+            "title": "Der Gleiter: c/4",
+            "setting": "Der Gleiter auf der offenen Ebene.",
+            "reads": "Gardner: Nach zwei Zügen ist der Gleiter gespiegelt, nach zwei weiteren hat er sich aufgerichtet und ist eine Zelle schräg nach rechts unten gerückt; da er sich in vier Zügen eine Zelle weiter wiederholt, gleitet er mit einem Viertel der Lichtgeschwindigkeit, der Geschwindigkeit eines Schachkönigs.",
+            "why": "Prüft die Regel der Seite und ihre Suche nach Wiederholungen: der Gleiter vier Generationen später gleich, eine Zelle weiter, 1/4 = 0.25 Zellen pro Generation."
+          },
+          "rpentomino": {
+            "title": "R-Pentomino: ruhig nach 1103",
+            "setting": "Das R-Pentomino auf der offenen Ebene, der Anfang der Seite.",
+            "reads": "Englische Wikipedia: Das R-Pentomino braucht 1103 Generationen, bis es stabil ist; dann hat es 116 Zellen und sechs Gleiter ausgesandt, die ersten Raumschiffe, die man fand. Gardner 1970: Sein Schicksal ist nach 460 Zügen noch unbekannt.",
+            "why": "Prüft das ganze Rechnen der Seite über 1103 Generationen und ihre Regel für «ruhig» gegen die Zahl der Quelle: Ab 1103 bleibt die Zahl bei 116."
+          },
+          "pi": {
+            "title": "Pi: ruhig nach 173",
+            "setting": "Das Pi-Heptomino auf der offenen Ebene.",
+            "reads": "Gardner: Rückt man den mittleren Stein des H um eine Zelle nach oben, zu einem Bogen, Pi, ändert sich alles; erst nach 173 Zügen hat es sich zu fünf Blinkern, sechs Blöcken und zwei Teichen beruhigt.",
+            "why": "Prüft die Suche nach Wiederholungen auf einer langen Geschichte: ab Generation 173 ein Zyklus der Periode 2, 5·3 + 6·4 + 2·8 = 55 Zellen."
+          },
+          "pulsar": {
+            "title": "Der Pulsar: nach 32",
+            "setting": "Der Keim des Pulsars auf der offenen Ebene: eine Reihe von fünf, unter jedem Ende eine Zelle.",
+            "reads": "Gardner: Der Pulsar CP 48-56-72 ist ein Oszillator der Periode 3 mit 48, 56 und 72 Steinen; er entsteht in 32 Zügen aus einem Heptomino, einer Reihe von fünf Steinen mit je einem unter jedem Ende.",
+            "why": "Prüft das Rechnen der Seite und die Suche nach Wiederholungen: Ab Generation 32 wiederholt sich das Muster alle 3, mit 48, 56 und 72 Zellen."
+          },
+          "gun": {
+            "title": "Die Gleiterkanone: einer alle 30",
+            "setting": "Gospers Gleiterkanone auf der offenen Ebene.",
+            "reads": "Englische Wikipedia: Die Gosper-Gleiterkanone erzeugt ihren ersten Gleiter in der 15. Generation und von da an alle 30 Generationen einen weiteren; Gardner: Der Gleiter hat fünf Steine.",
+            "why": "Prüft, wie die Seite Wachstum erkennt: Ihre Zahl wächst alle 30 Generationen um fünf, einen Gleiter."
+          },
+          "soup": {
+            "title": "Eine Suppe auf dem Torus: 0.02872",
+            "setting": "Die Suppe der Seite auf dem Torus: 30 % lebend, Startwert 1970.",
+            "reads": "Cornu und Hilhorst, Suppen der Dichte 0.3 auf L×L-Tori mit verbundenen Rändern: Die Dichte im Ruhezustand, auf einen unendlichen Torus hochgerechnet, ist ρ* = 0.02872 ± 0.00001; für Anfangsdichten von etwa 0.15 bis 0.75 ist sie dieselbe.",
+            "why": "Prüft die Suppe der Seite auf ihrem kleineren Torus gegen die Dichte der grossen Tori: eine einzige Suppe, darum ist die Toleranz weit, die Hälfte; zwanzig Suppen auf diesem Torus streuen um 17 % um 0.0296, und diese liegt zufällig 0.07 % neben der Quelle."
+          }
+        }
+      },
+      "symbols": {
+        "conway_v": "Geschwindigkeit des Gleiters, Zellen pro Generation",
+        "conway_d": "Zellen, um die er gewandert ist, wenn er wieder er selbst ist",
+        "conway_p": "Generationen, bis er wieder er selbst ist",
+        "conway_c": "Lichtgeschwindigkeit, eine Zelle pro Generation",
+        "conway_N": "lebende Zellen",
+        "conway_t": "die Generation",
+        "conway_t0": "die Generation, ab der es ruhig ist",
+        "conway_P": "das Muster, seine lebenden Zellen",
+        "conway_rho": "Anteil lebender Zellen am Torus",
+        "conway_rhostar": "der Anteil auf einem unendlichen Torus",
+        "conway_WH": "Breite und Höhe des Torus, Zellen"
+      }
+    }
+  }
+}

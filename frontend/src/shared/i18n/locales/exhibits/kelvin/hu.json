@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "kelvin": {
+      "at": {
+        "build": "Egy víztartályból két vékony vízsugár esik egymás mellett. Mindegyik egy fémgyűrűben cseppekre bomlik, és a cseppek egy szigetelő lábon álló fémdobozba hullanak. A drótok keresztben futnak: a bal gyűrűtől a jobb dobozhoz, a jobb gyűrűtől a bal dobozhoz.",
+        "sparks": "A dobozok között két fémgömb áll néhány milliméterre egymástól. Semmit sem kapcsolnak be, elem sincs. Néhány másodperc múlva szikra csattan át a résen, aztán megint, néhány másodpercenként, amíg a víz folyik.",
+        "origin": "Lord Kelvin 1867-ben írta le az eszközt, és „vízcsepegtető kondenzátorának” nevezte. Kelvin zivataraként is ismert."
+      },
+      "view": "Két vízsugár csöpög két gyűrűn át két dobozba, a drótok keresztben; a dobozok között a szikraköz",
+      "play": {
+        "title": "Folyjon a víz",
+        "hint": "A víz folyik. A cseppek a töltésük szerint színezettek, minél erősebben, annál több a töltés. Változtassa meg, hány csepp esik és milyen messze állnak a gömbök, akár menet közben is.",
+        "restart": "A dobozok kisütése",
+        "positive": "pozitív töltésű",
+        "negative": "negatív töltésű",
+        "caption": "A cseppek, a gyűrűk és a dobozok a töltésük szerint színezettek. Alatta a dobozok közötti feszültség az utolsó {{seconds}} s-ban, szaggatottan az átütési feszültség.",
+        "trace": "A dobozok közötti feszültség az utolsó {{seconds}} s-ban; {{kv}} kV-nál pattan át a szikra",
+        "waiting": "Még nincs szikra. Az elején az egyik dobozon {{start}} V-tal több van; innen nő a feszültség.",
+        "rate": "Cseppek másodpercenként, sugaranként",
+        "rate_hint": "A kiállítási tárgynál 50. Kétszer annyi csepp kétszer annyi töltést hoz: minden kétszer olyan gyorsan megy.",
+        "gap": "A gömbök távolsága",
+        "gap_hint": "A kiállítási tárgynál 5 mm. A levegő milliméterenként nagyjából 3 kV-ot bír, aztán átüt a szikra.",
+        "time": "Idő",
+        "between": "Feszültség a dobozok között",
+        "sparks": "Szikrák",
+        "next": "Következő szikra",
+        "charge": "Egy csepp töltése"
+      },
+      "figures": {
+        "title": "Mit ad az összeállítás",
+        "hint": "A fent beállított cseppszámra és távolságra.",
+        "growth": "Növekedési ráta, α",
+        "breakdown": "Átütési feszültség",
+        "first": "Első szikra ennyi idő után",
+        "interval": "Két szikra közötti idő",
+        "spark": "Egy szikra energiája",
+        "drop": "Egy csepp töltése a szikránál",
+        "share": "Az esési energia mezőnek jutó része"
+      },
+      "model": {
+        "intro": "Egy feszültség alatt álló fémgyűrű a belsejében futó vízsugárba ellentétes előjelű töltést vonz. Ha ott leválik egy csepp, magával viszi, és a dobozába juttatja. Mivel minden gyűrű a másik dobozzal van összekötve, a két doboz kölcsönösen felhajtja egymást.",
+        "drop": "A töltés, amelyet egy csepp a gyűrűben magával visz: annál több, minél nagyobb a gyűrű feszültsége, ellentétes előjellel.",
+        "cans": "Minden doboz összegyűjti a cseppjei töltését, másodpercenként n-et; a cseppek azt attól a gyűrűtől kapják, amely a másik dobozhoz van kötve.",
+        "grows": "A két doboz különbsége, a köztük lévő feszültség, nő, mégpedig annál gyorsabban, minél nagyobb már. A közös részük elhal: a végén a dobozok egyforma magasan állnak, ellentétes előjellel.",
+        "exponential": "Ezért a feszültség minden másodpercben ugyanannyiszorosára nő: exponenciálisan, abból a kis különbségből, amely mindig megvan.",
+        "breakdown": "A szikra akkor pattan át, amikor a feszültség átüti a gömbök közötti levegőt: nagyjából 3 kV-nál milliméterenként.",
+        "interval": "Egy szikra után kis maradék marad. Innen a feszültség újra az átütési feszültségig nő, és ez minden alkalommal ugyanannyi ideig tart.",
+        "energy": "Amit a dobozok energiában nyernek, azt a hulló cseppek fizetik meg: mindegyik egy olyan dobozba viszi a töltését, amely taszítja."
+      },
+      "symbols": {
+        "q": "a töltés, amelyet egy csepp magával visz",
+        "c": "mennyi töltést visz egy csepp a gyűrű minden voltjára (a csatolás)",
+        "ring": "a gyűrű feszültsége, vagyis a másik dobozé",
+        "C": "egy doboz kapacitása a gyűrűjével és a drótjával",
+        "v": "a bal és a jobb doboz feszültsége a környezethez képest",
+        "n": "a cseppek száma másodpercenként sugaranként",
+        "t": "az idő",
+        "U": "a dobozok közötti feszültség",
+        "S": "a két feszültség összege",
+        "alpha": "a növekedési ráta",
+        "U0": "a különbség az elején",
+        "Vb": "az átütési feszültség",
+        "Eb": "a levegő átütési térerőssége, nagyjából 3 MV/m",
+        "d": "a gömbök távolsága",
+        "T": "két szikra közötti idő",
+        "Vr": "amit egy szikra meghagy",
+        "E": "az energia a két dobozban",
+        "qLR": "egy csepp töltése bal és jobb oldalon",
+        "m": "egy csepp tömege",
+        "g": "a nehézségi gyorsulás",
+        "h": "milyen mélyre esik egy csepp"
+      },
+      "computed": {
+        "system": "A két egyenlet pontosan megoldható, a dobozok összege és különbsége külön-külön. Az oldal ezzel számol képkockáról képkockára, nagyjából másodpercenként 60-szor, és pontosan ott tesz szikrát, ahol a különbség eléri az átütési feszültséget. Ha megváltoztatja a cseppszámot vagy a távolságot, már a következő lépés azzal számol.",
+        "exact": "Egy lépés alatt a különbség e^(αΔt)-szeresére nő, az összeg e^(−αΔt)-szeresére csökken. Ha a különbség előbb eléri az átütési feszültséget, τ idő után szikra pattan; meghagyja a maradékot, és a lépés onnan folytatódik.",
+        "dt": "egy lépés hossza, egy képkocka",
+        "tau": "az idő a szikráig",
+        "check": "Az oldal tesztjei ezt a megoldást a dobozok két, lépésenként számolt egyenletével (Runge–Kutta) és az energiamérleggel vetik össze: amit a dobozok nyernek, az pontosan a cseppek munkája. A számítás az Ön böngészőjében fut, ugyanazokkal a képletekkel, mint az oldal számítómotorja.",
+        "drops": "Az egyenletek a töltést egyenletes áramként kezelik. Valójában minden cseppár egyszerre 2%-ot ad hozzá (c/C). Cseppenként számolva az első szikra nagyjából 1%-kal később pattan.",
+        "left_out": "Kimarad: hogy a töltött cseppek taszítják egymást, hogy a sugarak legyezőszerűen szétnyílnak, hogy a gyűrűk cseppeket vonzanak magukhoz, vagy a dobozok eltaszítják őket; hogy a töltés a levegőn és a lábakon át elszivárog; hogy néhány milliméteren a levegő valamivel több mint milliméterenként 3 kV-ot bír, és ez a páratartalomtól és a gömbök alakjától függ. Hogy mennyit hagy meg egy szikra, az feltevés: 100 V. Tízszer kevesebb ln 10/α-val, a kiállítási tárgynál 2,3 s-mal nyújtaná a várakozást. Az értékek példák: 0,2 pF csatolás, 10 pF-os dobozok, 0,05 g-os cseppek, amelyek 30 cm-t esnek, és 1 V különbség az elején."
+      },
+      "sweet": {
+        "cross": "A trükk a keresztezés. Egy kissé pozitív doboz a drótján át feltölti a túloldali gyűrűt. Az a gyűrű negatív töltést húz az ottani cseppekbe, amelyek a másik dobozt negatívvá teszik, és annak gyűrűje pozitív töltést küld az első dobozba. Minden doboz az ellentétévé teszi a másikat, és fordítva.",
+        "numbers": "Mivel minden csepp annál több töltést hoz, minél nagyobb már a feszültség, az minden másodpercben ugyanannyiszorosára nő, a kiállítási tárgynál e ≈ 2,7-szeresére. 1 V-tól 15 kV-ig ez 9,6 s; a dobozok ekkor +7,5 kV-on és −7,5 kV-on állnak. A szikra után, 100 V-tól, a következőig még 5,0 s.",
+        "gap": "Ezért kétszeres távolságnál alig kell tovább várni: kétszer olyan messze kétszer akkora feszültséget jelent, de minden kétszereződés csak ln 2/α = 0,69 s-ba kerül. A szikra cserébe négyszer annyi energiát visz. 1 mm-nél 3,4 s-onként pattan szikra 3 kV-nál, 10 mm-nél 5,7 s-onként egy 30 kV-nál. Kétszer annyi csepp minden várakozást megfelez.",
+        "energy": "Az energia a hulló vízből jön. Minden csepp egy olyan dobozba esik, amelynek ugyanolyan a töltése, mint az övé; a doboz taszítja és fékezi. Ami az esési energiájából hiányzik, az ezután a dobozokban van. A szikránál a mező minden csepp esési energiájának 7,6%-át veszi el (0,05 g, 30 cm-ről); egy szikra 0,56 mJ-t szabadít fel. 54 kV-nál a dobozok között ez 100% lenne: a cseppek már nem érkeznének meg.",
+        "share": "Az esési energiának az a része, amelyet a mező a szikránál egy cseppből elvesz: a töltése szorozva a dobozának feszültségével, osztva az esési energiájával."
+      },
+      "chart": {
+        "hint": "A dobozok közötti feszültség a kezdettől, logaritmikus skálán: minden emelkedés ugyanolyan α meredekségű egyenes, minden szikra egy visszaugrás. A fent beállított összeállításra.",
+        "between": "Feszültség a dobozok között",
+        "axis": "Feszültség (V, logaritmikus)",
+        "breakdown": "Átütés",
+        "remainder": "Maradék a szikra után",
+        "time": "Idő a kezdet óta"
+      }
+    },
+    "checks": {
+      "cases": {
+        "kelvin": {
+          "growth": {
+            "title": "A feszültség exponenciálisan nő",
+            "setting": "A kiállítási tárgy: másodpercenként 50 csepp, 5 mm távolság; 1 V különbségtől, öt másodpercig.",
+            "reads": "A két doboz két csatolt lineáris egyenletnek engedelmeskedik; a különbségük a b = n·C_ind/C_L pozitív sajátértékkel nő, vagyis U₀·e^(bt) szerint.",
+            "why": "Azt ellenőrzi, hogy az oldal képkockáról képkockára pontosan ilyen gyorsan tölt: 5 s után 148,41 V. Ha egy csepp töltésének rossz lenne az előjele, a feszültség elhalna, ahelyett hogy nőne.",
+            "step": "A forrás két ellenállással írja fel az egyenleteket, R_L-lel és R_g-vel. A klasszikus összeállításban R_L = 0 és R_g végtelen: ekkor m = 1 és a = 0, a sajátértékek pedig −b és +b."
+          },
+          "fades": {
+            "title": "A közös rész elhal",
+            "setting": "Mint fent; három másodperc után a két doboz összege.",
+            "reads": "A forrás megoldásának két része van: a különbség e^(bt) szerint nő, az összeg e^(−bt) szerint hal el. A végén a dobozok egyforma magasan állnak, ellentétes előjellel.",
+            "why": "A második részt ellenőrzi, amelyhez szikra nem nyúl: 1 V összegből 3 s után 49,79 mV lesz. Ha az oldal csak a különbséggel számolna, az egyes dobozok értéke hibás lenne.",
+            "step": "a = 0 mellett, mint az első esetben, c₁·e^((−a−b)t)-ből c₁·e^(−bt) lesz; az elején c₁ = ½·(1 V + 0 V)."
+          },
+          "breakdown": {
+            "title": "A szikra milliméterenként 3 kV-nál pattan",
+            "setting": "Másodpercenként 50 csepp, 8 mm távolság; az első szikra.",
+            "reads": "A levegő nagyjából 3 MV/m-nél, milliméterenként 3 kV-nál üt át; ekkor egy szikra áthidalja az egész rést.",
+            "why": "Azt a feszültséget ellenőrzi, amelynél az oldal első szikrája átpattan: 8 mm-nél 24 kV. Egy mértékegységhiba, méter helyett milliméter, itt ezerszeres eltérésként látszana."
+          },
+          "interval": {
+            "title": "Két szikra közötti idő",
+            "setting": "Másodpercenként 80 csepp, 2 mm távolság; az első négy szikra.",
+            "reads": "Egy szikra után V_r marad; a feszültség e^(bt) szerint nő, amíg el nem éri V_b-t: T = ln(V_b/V_r)/b.",
+            "why": "A szikrák ütemét ellenőrzi, három közre átlagolva: 2,559 s, ha b = 1,6/s és 6 kV. Egy rossz helyen pattanó szikra vagy rossz előjelű maradék eltolná.",
+            "step": "Az első forrás adja az exponenciális növekedést, a második az átütési feszültséget. Hogy mennyit hagy meg egy szikra, V_r = 100 V, az a modell feltevése; az időre megoldva adódik a képlet."
+          },
+          "energy": {
+            "title": "Az energia a hulló vízből jön",
+            "setting": "A kiállítási tárgy, a kezdettől 9 s-ig, röviddel az első szikra előtt.",
+            "reads": "A hulló cseppek munkát végeznek annak a doboznak a tere ellen, amelybe esnek; egy kondenzátor a V·dq munkát, amellyel a töltése bekerül, ½CV² alakban tárolja.",
+            "why": "Az oldal energiamérlegét ellenőrzi: a cseppek munkája, a töltésük szorozva a dobozuk feszültségével, időben összegezve 164,1 µJ, pontosan annyi, amennyit a dobozok nyernek. Ha az oldal cseppjeinek rossz lenne az előjele, a munka negatív lenne.",
+            "step": "A dobozok feszültségét a harmadik forrás (2.4) adja, az egyes dobozok energiáját a második; az első megmondja, honnan jön. Minden csepp a q töltését V feszültségű dobozba viszi, vagyis q·V munkát végez, sugaranként másodpercenként n csepp."
+          }
+        }
+      },
+      "symbols": {
+        "kelvin_between": "feszültség a dobozok között",
+        "kelvin_start": "különbség az elején",
+        "kelvin_b": "növekedési ráta",
+        "kelvin_n": "cseppek másodpercenként sugaranként",
+        "kelvin_cind": "töltés cseppenként és a gyűrű voltjánként",
+        "kelvin_cl": "egy doboz kapacitása",
+        "kelvin_resistors": "a forrás egyik összeállításának ellenállásai, itt nincsenek",
+        "kelvin_t": "idő a kezdet óta",
+        "kelvin_cans": "a két doboz feszültsége",
+        "kelvin_x0": "a két doboz feszültsége az elején",
+        "kelvin_vb": "átütési feszültség",
+        "kelvin_eb": "a levegő átütési térerőssége",
+        "kelvin_gap": "a gömbök távolsága",
+        "kelvin_interval": "két szikra közötti idő",
+        "kelvin_vr": "amit egy szikra meghagy",
+        "kelvin_q": "egy csepp töltése sugaranként"
+      }
+    }
+  }
+}

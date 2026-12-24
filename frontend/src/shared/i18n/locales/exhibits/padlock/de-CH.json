@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "padlock": {
+      "at": {
+        "lock": "Anna verteilt offene Vorhängeschlösser. Wer ihr etwas schicken will, legt es in eine Schachtel und drückt ihr Schloss zu. Dafür braucht niemand einen Schlüssel, und wer es zugedrückt hat, bekommt es selbst nicht mehr auf. Den Schlüssel hat nur Anna.",
+        "play": "Hier ist das Schloss eine Rechnung und der Inhalt eine Zahl. Alle kennen die Rechnung. Drücken Sie das Schloss zu und versuchen Sie es dann mit dem geheimen und mit dem öffentlichen Schlüssel. Weiter unten versucht ein Einbrecher, das Schloss aufzurechnen.",
+        "small": "Echte Schlösser dieser Art haben Zahlen mit Hunderten von Stellen und noch mehr Vorkehrungen. Die Zahlen hier sind klein genug zum Mitrechnen: eine Vorführung, nichts für echte Geheimnisse."
+      },
+      "view_lock": "Ein Vorhängeschloss mit einer Zahl darin, links, was alle sehen, rechts, was nur Anna weiss",
+      "view_burglar": "Der Einbrecher teilt die Zahl n durch eine Zahl nach der anderen, bis zur Wurzel von n",
+      "view_round": "Die Potenzen von 2 modulo 143: ein Durcheinander, das nach 60 Schritten von vorn beginnt",
+      "scene": {
+        "everyone": "sehen alle",
+        "owner": "weiss nur Anna",
+        "rest": "n ÷ {{divisor}}: Rest {{rest}}",
+        "exponent": "Exponent k von 2ᵏ mod 143"
+      },
+      "play": {
+        "title": "Zudrücken und aufschliessen",
+        "hint": "Wählen Sie eine Zahl, drücken Sie das Schloss zu und drehen Sie dann den gewählten Schlüssel. Mit zwei anderen Primzahlen entsteht ein anderes Schloss.",
+        "shut": "Zudrücken",
+        "turn": "Aufschliessen",
+        "key": "Schlüssel",
+        "keys": {
+          "secret": "geheim: d",
+          "public": "öffentlich: e"
+        },
+        "caption": "Die Zahl im Schloss: erst m, nach dem Zudrücken c. Links steht, was alle sehen dürfen, rechts, was nur Anna weiss.",
+        "steps_shut": "Zudrücken, Schritt für Schritt: hoch {{e}}, immer nur der Rest nach dem Teilen durch {{n}}",
+        "steps_open": "Aufschliessen: hoch {{d}}, wieder nur der Rest nach dem Teilen durch {{n}}",
+        "m": "Zahl im Schloss m",
+        "m_hint": "Was abgeschlossen wird: eine ganze Zahl unter n. Auch ein Text wird dafür zuerst zu Zahlen.",
+        "p": "Primzahl p",
+        "q": "Primzahl q",
+        "prime_hint": "Geheim. Der Regler springt von Primzahl zu Primzahl; beide müssen verschieden sein.",
+        "status": {
+          "open": "Das Schloss ist offen, darin liegt die {{m}}.",
+          "locked": "Zugedrückt: Aus {{m}} wurde {{c}}. Die {{c}} dürfen alle sehen.",
+          "same": "Zugedrückt, und doch steht wieder {{m}} da: Einige Zahlen lässt dieses Schloss, wie sie sind.",
+          "opened": "Annas Schlüssel {{d}} macht aus {{c}} wieder {{result}}: Das Schloss ist offen.",
+          "wrong": "Der öffentliche Schlüssel {{e}} macht aus {{c}} die {{result}}, nicht {{m}}. Was zudrückt, öffnet nicht.",
+          "lucky": "Zufall: Bei der {{m}} kommt hier auch der öffentliche Schlüssel {{e}} zurück zum Anfang. Bei den meisten Zahlen tut er das nicht.",
+          "alike": "Schlecht gewählte Primzahlen: Hier ist der geheime Schlüssel die {{d}}, also der öffentliche. Dieses Schloss kann jeder öffnen."
+        },
+        "n_tile": "n, öffentlich",
+        "c_tile": "c, die verschlossene Zahl",
+        "period_tile": "λ, geheim",
+        "d_tile": "d, der geheime Schlüssel"
+      },
+      "race": {
+        "title": "Der Einbrecher teilt",
+        "hint": "Er kennt nur n und will p und q finden. Er teilt durch 2, durch 3, durch 5 und so weiter, bis es aufgeht. Lassen Sie ihn laufen und geben Sie dem Schloss dann mehr Stellen.",
+        "caption": "Die Strecke geht bis zur Wurzel von n: Bis dahin muss die kleinere Primzahl kommen. Hier sind beide fast gleich gross, also kommt sie erst ganz am Ende.",
+        "digits": "Stellen von n",
+        "digits_hint": "Zwei Stellen mehr, und das Teilen dauert etwa zehnmal so lange.",
+        "ready": "Ein Schloss mit {{digits}} Stellen. Der Einbrecher hat noch nicht angefangen.",
+        "busy": "{{divisions}} Teilungen, und noch keine ging auf.",
+        "found": "Nach {{divisions}} Teilungen, {{seconds}} s bei einer Million je Sekunde, hat er {{p}} und {{q}}. Daraus rechnet er wie Anna den Schlüssel {{d}} aus. Ihr reichen damit {{steps}} Rechenschritte.",
+        "divisions": "Teilungen bisher",
+        "steps": "Annas Schritte"
+      },
+      "long": {
+        "title": "Und mit Hunderten von Stellen?",
+        "hint": "So lange Schlösser lassen sich hier nicht mehr aufrechnen, nur noch schätzen. Verlängern Sie die Zahl n und vergleichen Sie Annas Arbeit mit der des Einbrechers.",
+        "caption": "Jeder Teilstrich oben steht für viele Nullen mehr. Annas Linie bleibt fast am Boden; die Linie des Teilens steigt mit jeder Stelle.",
+        "length": "Länge von n in Stellen",
+        "length_hint": "617 Stellen hat eine Zahl von 2048 Bit, eine übliche Länge.",
+        "by_dividing": "Einbrecher, teilen",
+        "by_1978": "Einbrecher, beste Methode von 1978",
+        "by_owner": "Anna, höchstens",
+        "axis_steps": "Rechenschritte",
+        "axis_digits": "Stellen von n",
+        "status": "Mit der besten Methode, die die Erfinder 1978 kannten, bräuchte der Einbrecher {{time}}, bei einem Schritt je Mikrosekunde.",
+        "years": "{{value}} Jahre",
+        "days": "{{value}} Tage",
+        "hours": "{{value}} Stunden",
+        "broken": "Es kam anders: Eine Zahl mit {{digits}} Stellen aus dem öffentlichen Wettbewerb wurde {{year}} zerlegt, mit besseren Methoden und vielen Rechnern.",
+        "whole": "So lange Zahlen aus dem öffentlichen Wettbewerb hat bis Dezember 2026 niemand zerlegt.",
+        "owner_most": "Annas Schritte, höchstens",
+        "paper_steps": "Schritte, Methode von 1978",
+        "divisions": "Teilungen"
+      },
+      "model": {
+        "intro": "Das Schloss haben Ronald Rivest, Adi Shamir und Leonard Adleman 1977 vorgestellt; nach ihnen heisst es RSA. Beim britischen Geheimdienst GCHQ hatte Clifford Cocks 1973 etwas Ähnliches beschrieben, bekannt wurde das erst 1997. Gerechnet wird mit Resten: Nach jedem Schritt zählt nur, was beim Teilen durch n übrig bleibt.",
+        "lock": "Anna wählt zwei Primzahlen p und q und nennt allen nur ihr Produkt n und die Zahl e, hier immer 17. Zudrücken heisst: m hoch e rechnen und den Rest nach dem Teilen durch n nehmen. Aus 65 wird so mit 61 · 53 = 3233 die 2790.",
+        "key": "Wer p und q kennt, kennt auch λ, das kleinste gemeinsame Vielfache von p − 1 und q − 1. Anna sucht das d, für das e · d eins mehr ist als ein Vielfaches von λ. Bei 61 und 53 ist λ = 780 und d = 413, denn 17 · 413 = 7021 = 9 · 780 + 1.",
+        "open": "Ein Satz von Euler und Fermat sagt: Nach je λ Schritten sind die Reste der Potenzen wieder dieselben. Hoch e und dann hoch d ist zusammen hoch e · d, und das ist ein Schritt über volle Runden hinaus: Es kommt m heraus.",
+        "safe": "Alle kennen n, und darin stecken p und q. Wer n zerlegt, hat den Schlüssel. Dass Zerlegen für grosse Zahlen schwer ist, hat niemand bewiesen; es ist nur kein schneller Weg für gewöhnliche Computer veröffentlicht. Auch ob es einen Weg am Zerlegen vorbei gibt, ist offen.",
+        "quantum": "Ein genügend grosser und zuverlässiger Quantencomputer könnte n schnell zerlegen, mit dem Verfahren von Peter Shor von 1994; bis 2026 gelang das nur mit kleinen Zahlen.",
+        "to_caesar": "Ein Schloss, bei dem derselbe Schlüssel zudrückt und öffnet:",
+        "to_keys": "Wie zwei denselben Schlüssel vereinbaren, während alle mithören:",
+        "to_primes": "Woher die Primzahlen kommen:"
+      },
+      "computed": {
+        "steps": "Eine Zahl hoch 413 braucht keine 412 Malrechnungen. Es genügt, immer wieder zu quadrieren und an manchen Stellen einmal malzunehmen: höchstens zwei Schritte für jede Binärstelle des Exponenten. Beim Schloss 3233 sind es 5 Schritte zum Zudrücken und 13 zum Aufschliessen.",
+        "squares": "17 ist binär 10001: viermal quadrieren, dann einmal mal m. Nach jedem Schritt wird durch n geteilt und nur der Rest behalten, darum werden die Zahlen nie lang. Den Schlüssel d findet das Verfahren von Euklid.",
+        "divide": "So viele Teilungen braucht der Einbrecher dieser Seite: durch 2, dann durch jede ungerade Zahl bis p. Sind p und q fast gleich gross, ist das etwa die halbe Wurzel aus n. Bei 12 Stellen sind es 499 990, bei 15 Stellen 15.8 Millionen.",
+        "paper": "So viele Schritte schätzten Rivest, Shamir und Adleman 1978 für die beste Methode, die sie kannten, von Richard Schroeppel. Für 100 Stellen gaben sie 74 Jahre an, für 200 Stellen 3.8 Milliarden Jahre. 2005 wurde eine Zahl mit 200 Stellen zerlegt, 2026 eine mit 270: Die Methoden und die Computer wurden besser. Darum werden die Schlösser immer länger.",
+        "bad": "Kleine Schlösser haben Schwächen. Beim Schloss 3233 bleiben 25 der 3233 Zahlen beim Zudrücken, wie sie sind, zum Beispiel 0 und 1. Und bei 15 der 210 Primzahlpaare dieser Seite, etwa 13 und 37, ist der geheime Schlüssel ebenfalls 17. Fast gleich grosse Primzahlen halten nur dem blossen Durchteilen am längsten stand: Ein anderes altes Verfahren, jenes von Fermat, findet sie sofort. Bei echten Schlössern dürfen p und q darum nicht zu nahe beieinander liegen.",
+        "left_out": "Nicht dabei: das Auffüllen der Nachricht mit Zufall, ohne das die nackte Rechnung nicht sicher ist; Unterschriften, für die Anna ihren Schlüssel zuerst benutzt; wie man grosse Primzahlen findet; und die besseren Methoden zum Zerlegen. Das Vorhängeschloss ist ein Bild, die Rechnung ist das Original."
+      },
+      "sweet": {
+        "easy": "Der Trick ist eine Rechnung, die in eine Richtung leicht ist und zurück schwer. Zwei Primzahlen malnehmen geht schnell. Aus dem Ergebnis die beiden wiederfinden dauert lange, wenn sie gross sind.",
+        "round": "Warum aber passt der Schlüssel? Nimmt man eine Zahl immer wieder mal sich selbst und behält nur den Rest, springen die Reste scheinbar wild herum. Doch nach einer festen Zahl von Schritten geht alles von vorn los. Beim kleinen Schloss 11 · 13 = 143 sind es 60.",
+        "rest": "Zudrücken geht 17 Schritte weit und bleibt mitten im Durcheinander stehen, bei der 84. Annas Schlüssel ist 53, denn 17 · 53 = 901 = 15 · 60 + 1: fünfzehn volle Runden und ein Schritt, und das ist die 2 vom Anfang.",
+        "secret": "Um d auszurechnen, muss man wissen, wie lang eine Runde ist. Das verraten p und q sofort, n allein erst, wenn es jemand zerlegt. Darum dürfen n, e und die verschlossene Zahl an der Tafel stehen."
+      },
+      "trick": {
+        "caption": "Der Rest von 2ᵏ beim Teilen durch 143. Umrandet und gestrichelt: die 2 bei k = 1, 61 und 121. Umrandet bei k = 17: die verschlossene Zahl 84."
+      },
+      "symbols": {
+        "pq": "zwei verschiedene Primzahlen, geheim",
+        "n": "ihr Produkt, öffentlich",
+        "m": "die Zahl, die abgeschlossen wird, unter n",
+        "e": "der öffentliche Exponent, hier 17",
+        "c": "die verschlossene Zahl, öffentlich",
+        "mod": "der Rest beim Teilen durch die Zahl dahinter",
+        "lambda": "nach so vielen Schritten beginnen die Reste der Potenzen von vorn, geheim",
+        "lcm": "kleinstes gemeinsames Vielfaches",
+        "d": "der geheime Schlüssel",
+        "k": "eine ganze Zahl: die vollen Runden",
+        "T": "Teilungen, bis eine aufgeht",
+        "p_small": "die kleinere der beiden Primzahlen",
+        "S": "Rechenschritte",
+        "ln": "natürlicher Logarithmus"
+      }
+    },
+    "checks": {
+      "cases": {
+        "padlock": {
+          "locked": {
+            "title": "Aus 65 wird 2790",
+            "setting": "p = 61, q = 53, im Schloss die 65.",
+            "reads": "Die verschlossene Zahl im Beispiel der englischen Wikipedia.",
+            "why": "Prüft das Zudrücken: 65 hoch 17, der Rest nach dem Teilen durch 3233."
+          },
+          "secret": {
+            "title": "Der geheime Schlüssel 413",
+            "setting": "p = 61, q = 53, im Schloss die 65.",
+            "reads": "Der Schlüssel d aus demselben Beispiel.",
+            "why": "Prüft λ = 780 und das Verfahren von Euklid. 17 · 413 lässt beim Teilen durch 780 den Rest 1."
+          },
+          "greek": {
+            "title": "Das Beispiel von 1978: 948",
+            "setting": "p = 47, q = 59, im Schloss die 920.",
+            "reads": "Der erste Block von «ITS ALL GREEK TO ME» im Aufsatz von Rivest, Shamir und Adleman.",
+            "why": "Hält das Schloss an das Beispiel der Erfinder. 09 steht für I, 20 für T."
+          },
+          "burglar": {
+            "title": "499 990 Teilungen",
+            "setting": "Der Einbrecher vor einem Schloss mit 12 Stellen.",
+            "reads": "Wie oft er teilt, bis es aufgeht.",
+            "why": "Prüft die Formel der Seite, indem jede Teilung wirklich gemacht und gezählt wird.",
+            "step": "n = 999 962 000 357 wird durch 2 geteilt, dann durch 3, 5, 7 und jede weitere ungerade Zahl. Bei 999 979 geht es auf. Das sind 1 + (999 979 − 1)/2 = 499 990 Teilungen."
+          },
+          "owner": {
+            "title": "Annas Arbeit: höchstens 1328 Schritte",
+            "setting": "Ein Schloss mit 200 Stellen.",
+            "reads": "Wie viele Schritte Anna zum Aufschliessen höchstens braucht.",
+            "why": "Prüft die Schranke aus dem Aufsatz von 1978: zweimal der Zweierlogarithmus des Exponenten.",
+            "step": "Der Schlüssel d ist kleiner als n, also kleiner als 10²⁰⁰. Der Zweierlogarithmus davon ist 200 · 3.3219 = 664.4, das Doppelte 1328.8; ganze Schritte sind es höchstens 1328."
+          },
+          "table": {
+            "title": "74 Jahre für 100 Stellen",
+            "setting": "Ein Schloss mit 100 Stellen.",
+            "reads": "Die Zeit in der Tabelle des Aufsatzes von 1978, bei einem Schritt je Mikrosekunde.",
+            "why": "Prüft die Formel für die beste Methode von damals. Die Tabelle ist auf zwei Stellen gerundet; die Formel gibt 74.2 Jahre."
+          }
+        }
+      },
+      "symbols": {
+        "padlock_c": "die verschlossene Zahl",
+        "padlock_d": "der geheime Schlüssel",
+        "padlock_T": "Teilungen, bis eine aufgeht",
+        "padlock_p": "die kleinere der beiden Primzahlen",
+        "padlock_N": "Annas Schritte, höchstens",
+        "padlock_t": "Zeit in Jahren",
+        "padlock_n": "das Schloss, hier 10¹⁰⁰",
+        "padlock_a": "Mikrosekunden in einem Jahr: 3.156 · 10¹³"
+      }
+    }
+  }
+}

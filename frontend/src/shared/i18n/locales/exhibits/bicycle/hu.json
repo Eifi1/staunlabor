@@ -1,0 +1,182 @@
+{
+  "experiments": {
+    "bicycle": {
+      "view": "Egy kerékpár hátulról és oldalról, rácsos padlón: megdől és kormányoz, mögötte a hátsó kerék nyoma.",
+      "at": {
+        "push": "Egy kerékpáron merev kerékpáros ül, kezét levéve a kormányról; meglökik, tovább gurul, és senki sem kormányoz. Egy oldalsó lökés megbillenti. A kormány azonban magától arra fordul, amerre dől: a kerekek visszagurulnak a kerékpár alá, és az kiegyenesedik.",
+        "speed": "Ez csak egy sebességsávban sikerül. Túl lassan a kerékpár egyre jobban kígyózik, és felborul. Sokkal gyorsabban előbb visszaáll, aztán nagyon lassan az oldalára dől.",
+        "here": "Itt a szakirodalom referenciakerékpárja gurul. Egy merev, a kormányhoz nem érő kerékpáros tömegét viszi: itt sem kormányoz senki."
+      },
+      "play": {
+        "title": "A kerékpár hátulról és oldalról",
+        "hint": "Válassza ki a sebességet, és lökje meg a kerékpárt. Megdől, a kormány vele fordul – visszaáll magától?",
+        "push": "Meglökni",
+        "upright": "Felállítani",
+        "bike": "Kerékpár",
+        "caption": "Szaggatott vonal a függőleges; a talajon a hátsó kerék nyoma. A gömbök a hátsó váz és a kormány súlypontjai, méretük a tömegük szerint; a referenciakerékpárnál a kerékpáros a nagy gömbben van.",
+        "speed": "A kerékpár sebessége",
+        "speed_hint": "{{kmh}} km/h",
+        "ready": "Egyenesen, állva gurul. Lökje meg.",
+        "rolling": "Meglökve: megdől, és a kormány vele fordul.",
+        "fallen": "Felborult: a dőlés elérte a 30°-ot vagy a kormányszög a 45°-ot. A kis szögekre írt számítás nem ér el idáig."
+      },
+      "bikes": {
+        "benchmark": "Referenciakerékpár merev kerékpárossal",
+        "skate": "Korcsolyás kerékpár perdület és utánfutás nélkül"
+      },
+      "verdict": {
+        "steers": "{{speed}} m/s-nál a kerékpár magától visszaáll: minden kis dőlés elhal.",
+        "falls": "{{speed}} m/s-nál a kerékpár felborul: egyre jobban kígyózik, vagy rögtön eldől.",
+        "topples": "{{speed}} m/s-nál előbb visszaáll, aztán lassan az oldalára dől."
+      },
+      "figures": {
+        "lean": "Dőlés",
+        "steer": "Kormányszög",
+        "time": "A leglassabb mozgás ideje",
+        "from": "Visszaáll ettől",
+        "to": "Visszaáll eddig"
+      },
+      "chart": {
+        "hint": "A kerékpár minden kis mozgása e^(λt) szerint nő vagy csökken. A négy λ valós része a sebesség függvényében: ahol mind nulla alatt van, a satírozott sávban, ott a kerékpár magától visszaáll.",
+        "weave": "Kígyózás",
+        "capsize": "Felborulás",
+        "castering": "Az első kerék beállása",
+        "band": "magától visszaáll",
+        "rate": "λ valós része",
+        "speed": "Sebesség",
+        "here": "itt",
+        "caption": "−10 és 10 között másodpercenként, ahogy a szakirodalomban; nagy sebességnél az első kerék beállása mélyebben van."
+      },
+      "model": {
+        "intro": "A kerékpár itt négy merev részből áll: hátsó kerék, hátsó váz a merev kerékpárossal, kormány villával és első kerék, három súrlódásmentes csuklóval összekötve. A kerekek csúszás nélkül gördülnek. Egyenesen, állva, állandó sebességgel gurulni egyik lehetséges mozgása; az ettől való kis eltéréseket számoljuk: a φ dőlést és a δ kormányszöget.",
+        "motion": "Két csatolt egyenlet a dőlésre és a kormányszögre. M a tehetetlenséget tartalmazza, K₀ a nehézségi erőt, K₂ a kanyarbeli centrifugális erőt és a kerekek giroszkopikus erőit, C₁ a forgási sebességektől függő erőket. Mind a négy mátrix a kerékpár 25 tömegéből, hosszából és tehetetlenségi nyomatékából adódik.",
+        "eigen": "Az ilyen egyenleteknek e^(λt) szerint növő vagy csökkenő megoldásai vannak. Behelyettesítve egy negyedfokú egyenlet marad λ-ra.",
+        "characteristic": "Négy λ gyöke a kerékpár négy mozgásának üteme. Ha egy valós rész pozitív, egy mozgás nő; ha mind negatív, minden kis dőlés elhal.",
+        "modes": "A mozgásoknak nevük van. A kígyózás, a menetirány körüli ide-oda kormányzás, a referenciakerékpárnál 4,29 m/s-tól (15,5 km/h) csillapodik. A felborulás, egy egyre szűkebb kanyarba való lassú bedőlés, 6,02 m/s-tól (21,7 km/h) nő. A kettő között a kerékpár magától visszaáll. A harmadik mozgás, az első kerék beállása a kormánytengelye mögé, gyors és mindig csillapodó. 0,68 m/s alatt nem is kígyózik: eldől, mint egy bot.",
+        "time": "A leglassabb mozgás ideje: ennyi idő alatt csökken 1/e-re, vagy nő e-szeresére. 5 m/s-nál ez a felborulás, 3,1 s alatt csillapodik; 7 m/s-nál 9,7 s alatt nő e-szeresére. 5 m/s-nál a kígyózás 1,41 s alatt leng oda-vissza.",
+        "spin_intro": "A kerekek forognak, és pörgettyűként hatnak. Csak két számon át kerülnek be az egyenletekbe:",
+        "spin": "Egy kerék perdülete a tengelye körül, osztva a sebességgel. A referenciakerékpárnál hátul 0,4 kg·m, elöl 0,8 kg·m.",
+        "skate": "Sokáig a kerekek pörgettyűhatását vagy az utánfutást tartották annak okának, hogy egy kerékpár magától visszaáll. Kooijman és kollégái 2011-ben megmutatták, hogy egyikre sincs szükség. Vegye el a referenciakerékpártól csak a kerekek perdületét, és semmilyen sebességnél nem áll vissza. Egy másképp épített, korcsolyás kerékpár viszont, perdület és utánfutás nélkül, a kormány könnyű tömegével a vázénál lejjebb és a kormánytengely előtt, 2,84 m/s-tól visszaáll. Meg is építettek egy ilyen kerékpárt, és egy lökés után ismét egyenesen gurult.",
+        "left_out": "Nincs a modellben: csúszó vagy engedő gumik, rugalmas váz, holtjáték és súrlódás a kormányfejben, lég- és gördülési ellenállás (a sebesség állandó marad), mozgó kerékpáros, az első kerék gyors szitálása és a nagy szögek. Egy egyáltalán kerékpáros nélküli kerékpárnak más tömegei és így más sávja van; az egyenletek ugyanazok."
+      },
+      "symbols": {
+        "phi": "a hátsó váz dőlése, jobbra pozitív",
+        "delta": "kormányszög, jobbra pozitív",
+        "v": "sebesség",
+        "g": "nehézségi gyorsulás, a referenciakerékpárnál 9,81",
+        "m": "tömegmátrix",
+        "c1": "a forgási sebességektől függő erők mátrixa, szorozva v-vel",
+        "k0": "a nehézségi erőből adódó merevség, szorozva g-vel",
+        "k2": "a centrifugális erőből és a pörgettyűkből adódó merevség, szorozva v²-tel",
+        "q0": "egy mozgás kezdeti dőlése és kormányszöge",
+        "lambda": "egy mozgás üteme: valós része a növekedést vagy csökkenést, képzetes része a körfrekvenciát adja",
+        "t": "idő",
+        "tau": "a leglassabb mozgás ideje",
+        "s": "a hátsó és az első kerék perdülete osztva a sebességgel",
+        "i_axle": "egy kerék tehetetlenségi nyomatéka a tengelye körül",
+        "r": "a kerék sugara",
+        "psi": "menetirány",
+        "c": "utánfutás",
+        "w": "tengelytáv",
+        "lambda_s": "a kormánytengely dőlése a függőlegeshez képest",
+        "xy": "a hely, ahol a hátsó kerék a talajt érinti",
+        "a": "a negyedfokú egyenlet együtthatói"
+      },
+      "computed": {
+        "system": "A számítás a dőléssel, a kormányszöggel és ezek sebességével dolgozik, mellettük a ψ menetiránnyal és azzal a ponttal, ahol a hátsó kerék a talajt érinti. Egy lökés a dőlés sebességét 0,5 rad/s-ra állítja. A klasszikus Runge–Kutta-módszer ezredmásodpercenként lép, a böngészőben ugyanúgy, mint a szerveren. 30° dőlésnél vagy 45° kormányszögnél a számítás leáll: ott a kerékpár felborult.",
+        "track": "A menetirány a kormányszöggel és annak változásával fordul, a hátsó kerék pedig ebbe az irányba gurul: így keletkezik a nyom a talajon.",
+        "roots": "A négy gyököt az oldal Durand és Kerner módszerével találja meg, amely mindet egyszerre javítja. Hogy egy sebesség önstabil-e, azt Routh és Hurwitz feltételei döntik el az öt együtthatón, gyök kiszámítása nélkül; a sáv széleit az oldal egy 0,01 m/s-os intervallum ötvenszeri felezésével találja meg.",
+        "routh": "Mind a négy gyök valós része pontosan akkor negatív, ha ezek az egyenlőtlenségek teljesülnek, a₄ > 0 mellett."
+      },
+      "trick": {
+        "intro": "A kerékpár a dőlés felé kormányoz. 5 m/s-nál jobbra meglökve 0,36 s alatt 6,0°-kal jobbra dől, és a kormány kezdettől vele fordul, szintén jobbra, 0,40 s után 6,6°-ig. A kerekek egy íven visszafutnak a súlypont alá, a centrifugális erő kiegyenesíti a kerékpárt, és a dőlés elhal. Utána egyenesen gurul tovább egy új irányba, 20 s után 17°-kal a régi mellett.",
+        "lean": "Dőlés",
+        "steer": "Kormányszög",
+        "angle": "Szög",
+        "time": "Idő",
+        "caption": "Egy lökés után {{speed}} m/s-nál, jobbra pozitív; a számítás leáll, ha a kerékpár felborul.",
+        "gyro": "A kormány több okból együtt fordul a dőléssel: az első kerékre jutó súly miatt, amely a kormánytengely mögött érinti a talajt, a kormány és az első kerék tengely előtti tömege miatt, és az első kerék pörgettyűje miatt. Hogy ezek hogyan hatnak együtt, az építéstől függ. Kapcsolja ki lent a kerekek perdületét, vagy tolja el az utánfutást: perdület nélkül a referenciakerékpár sávja teljesen eltűnik; utánfutás nélkül egy keskeny marad, 2,93 és 3,13 m/s között."
+      },
+      "change": {
+        "title": "A kerékpár módosítása",
+        "hint": "Vegye el a kerekek perdületét, vagy tolja el a kormánytengelyt, hogy az első kerék távolabb mögötte vagy előtte érintse a talajt. A grafikon sávja ezzel együtt változik.",
+        "spin": "Perdülettel forgó kerekek",
+        "spin_hint": "Kikapcsolva a kerekeknek nincs perdülete a tengelyük körül, mintha mindegyikkel egy egyforma kerék ellentétesen forogna; többi tehetetlenségük megmarad.",
+        "trail": "Utánfutás",
+        "trail_hint": "Mennyivel a kormánytengely és a talaj metszéspontja mögött áll az első kerék; előtte negatív.",
+        "band": "Magától visszaáll: {{band}}.",
+        "s_r": "Hátsó perdület sebességenként, S_R",
+        "s_f": "Első perdület sebességenként, S_F"
+      },
+      "band": {
+        "none": "egyetlen sebességnél sem 10 m/s-ig",
+        "from": "{{from}} m/s-tól, ameddig a csúszka ér",
+        "between": "{{from}} és {{to}} m/s között"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bicycle": {
+          "weave": {
+            "title": "A kígyózás határa",
+            "setting": "A szakirodalom referenciakerékpárja, 1. táblázatának mind a 25 adatával; a sebesség 4,4 m/s, épp a határ fölött, és egy lökés.",
+            "reads": "E sebesség alatt a kígyózás nő, fölötte elhal. A forrás 14 jegyre adja meg a határt: 4,29238253634111 m/s.",
+            "why": "A 25 adatból számolt mátrixokat, a negyedfokú egyenletet és a sáv szélének keresését ellenőrzi: az oldal 2 · 10⁻¹⁵ pontossággal egyezik a forrással."
+          },
+          "capsize": {
+            "title": "A felborulás határa",
+            "setting": "A referenciakerékpár; a sebesség 6,5 m/s, a határ fölött, és egy lökés.",
+            "reads": "E sebesség fölött a felborulás lassan nő: a gyöke 6,02426201538837 m/s-nál halad át a nullán, a forrás táblázata szerint.",
+            "why": "A sáv felső szélét ellenőrzi, ahol Routh és Hurwitz feltételei az utolsó együtthatón buknak el: az oldal 3 · 10⁻¹⁶ pontossággal egyezik a forrással."
+          },
+          "slowest": {
+            "title": "A felborulás 5 m/s-nál",
+            "setting": "A referenciakerékpár 5 m/s-mal, és egy lökés.",
+            "reads": "5 m/s-nál a felborulás a leglassabb mozgás: gyöke másodpercenként −0,32286642900409, a forrás táblázata szerint. Egy dőlés 3,1 s alatt csökken 1/e-re.",
+            "why": "Egyetlen gyököt ellenőriz, nem csak az előjelét: Durand és Kerner módszere 10⁻¹⁵ pontossággal találja el."
+          },
+          "matrix": {
+            "title": "K₂ egy eleme, kézzel",
+            "setting": "A referenciakerékpár 5 m/s-mal.",
+            "reads": "K₂φδ = ((S_T − m_T·z_T)/w)·cos λ, ahol S_T = 0,12/0,3 + 0,28/0,35 = 1,2 kg·m, m_T·z_T = −80,95 kg·m, w = 1,02 m és λ = π/10. Ez 76,597345895732 kg; a forrás 76,59734589573222-t nyomtat.",
+            "why": "A függelék képleteit ellenőrzi, amelyeken át a kerekek perdülete bekerül az egyenletekbe: az oldal és a kézi számítás az utolsó bitig egyezik."
+          },
+          "no_spin": {
+            "title": "Perdület nélkül nincs sáv",
+            "setting": "A referenciakerékpár, kerekei saját perdület nélkül (I_Ryy = I_Fyy = 0), 5 m/s-mal, és egy lökés.",
+            "reads": "Kooijman és kollégái a referenciakerékpár giroszkopikus tagjait nullára állítják, és azt találják, hogy semmilyen sebességnél nem áll vissza magától. Az oldal 0 és 10 m/s között keres, és 0 m/s-ot talál, ahol visszaáll.",
+            "why": "Azt ellenőrzi, hogy a kerekek perdülete csak S_R és S_F révén kerül az egyenletekbe, és hogy hiánya ott a teljes, 4,29 és 6,02 m/s közötti sávot eltünteti."
+          },
+          "skate": {
+            "title": "A korcsolyás kerékpár perdület és utánfutás nélkül",
+            "setting": "A cikk kiegészítésének korcsolyás kerékpárja: tengelytáv 1 m, a kormánytengely 5°-kal döntött, utánfutás nincs; a hátsó váz 10 kg, 1,2 m-rel a hátsó korcsolya érintkezési pontja előtt és 40 cm magasan, a kormány 1 kg 1,02 m-nél és 20 cm magasan; a referenciakerékpár nehézségi gyorsulása, 9,81 m/s², amelyet a táblázat nem ad meg. 3,5 m/s-mal, és egy lökés.",
+            "reads": "2,8 m/s-tól mind a négy gyök valós része negatív, és így marad minden nagyobb sebességnél.",
+            "why": "Ugyanazokat a képleteket ellenőrzi egy egészen más kerékpáron, forgó kerekek és utánfutás nélkül: az oldal 2,841 m/s-ot talál; a forrás tizedre kerekít, ami 1,8 %-ot enged meg."
+          }
+        }
+      },
+      "symbols": {
+        "bike_matrices": "a kerékpár tömeg-, csillapítási és merevségi mátrixai a 25 adatából",
+        "bike_lambda": "gyök: egy mozgás üteme",
+        "bike_v": "sebesség",
+        "bike_g": "a referenciakerékpár nehézségi gyorsulása, 9,81",
+        "bike_lw": "a kígyózás gyöke",
+        "bike_vw": "sebesség, amelytől a kígyózás elhal",
+        "bike_lc": "a felborulás gyöke",
+        "bike_vc": "sebesség, amelytől a felborulás nő",
+        "bike_tau": "idő, amely alatt a felborulás 1/e-re csökken",
+        "bike_k2": "K₂ eleme: dőlési nyomaték kormányszögenként, szorozva v²-tel",
+        "bike_st": "mindkét kerék perdülete sebességenként",
+        "bike_mz": "teljes tömeg szorozva a súlypontja magasságával, lefelé pozitív",
+        "bike_w": "tengelytáv",
+        "bike_tilt": "a kormánytengely dőlése a függőlegeshez képest",
+        "bike_iyy": "a kerekek tehetetlenségi nyomatéka a tengelyük körül",
+        "bike_r": "a kerekek sugara",
+        "bike_m": "a hátsó kerék, a hátsó váz, a kormány és az első kerék tömege",
+        "bike_z": "a hátsó váz és a kormány súlypontjának magassága, lefelé pozitív",
+        "bike_s": "a hátsó és az első kerék perdülete sebességenként",
+        "bike_vmin": "a legkisebb sebesség, amelytől a kerékpár magától visszaáll"
+      }
+    }
+  }
+}

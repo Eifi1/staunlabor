@@ -1,0 +1,169 @@
+{
+  "experiments": {
+    "waggle": {
+      "at": {
+        "home": "Un’ape ha trovato un buon campo di fiori. Tornata nell’alveare buio, corre per un breve tratto dritta sul favo verticale agitando l’addome. Poi torna al punto di partenza con un giro, una volta a destra e una a sinistra, e ripete lo stesso tratto. Altre api la seguono da vicino e poi volano fuori.",
+        "code": "Karl von Frisch ha decifrato la danza; nel 1973 ha ricevuto il premio Nobel. «In alto» sul favo sta per il sole. Se i fiori sono 40° a sinistra del sole, la corsa dritta punta 40° a sinistra dell’alto. E più sono lontani, più a lungo l’ape si agita.",
+        "play": "Qui il favo e la carta stanno fianco a fianco. Metta dei fiori sulla carta e guardi come l’ape danza per loro. Oppure legga una danza e cerchi Lei i fiori."
+      },
+      "view_dance": "A sinistra il favo con l’ape che danza, a destra la carta con l’alveare, il sole e i fiori",
+      "view_run": "La durata di una corsa oscillante secondo la distanza dei fiori",
+      "view_turn": "Di quanto gira in un’ora la danza per lo stesso luogo, lungo un giorno di giugno e uno di settembre",
+      "scene": {
+        "comb": "dentro: alto = sole",
+        "map": "fuori: la carta",
+        "north": "N",
+        "east": "E",
+        "south": "S",
+        "west": "O",
+        "no_dance": "nessuna danza"
+      },
+      "chart": {
+        "axis_run": "corsa (s)",
+        "axis_distance": "distanza (km)"
+      },
+      "turn": {
+        "axis_turn": "rotazione in un’ora (°)",
+        "axis_clock": "ora del giorno",
+        "even": "uniforme: 15°",
+        "june": "21 giugno",
+        "autumn": "23 settembre"
+      },
+      "play": {
+        "title": "Il favo e la carta",
+        "hint": "Trascini i fiori sulla carta oppure tocchi un punto. «+1 ora» fa avanzare il sole, i fiori restano. In «Leggere una danza» solo l’ape conosce il luogo: legga l’angolo sull’anello, una tacca ogni 10°, e la durata in basso a sinistra. La curva dice a quale distanza corrisponde.",
+        "mode": "Che cosa desidera fare?",
+        "mode_set": "Mettere fiori",
+        "mode_read": "Leggere una danza",
+        "hour": "+1 ora",
+        "another": "Altra danza",
+        "check": "Verificare",
+        "distance_set": "Distanza dei fiori",
+        "distance_read": "Distanza della Sua bandierina",
+        "bearing_set": "Direzione dei fiori",
+        "bearing_read": "Direzione della Sua bandierina",
+        "bearing_hint": "Dall’alveare, in senso orario: 0° è il nord, 90° l’est, 180° il sud, 270° l’ovest.",
+        "clock": "Ora del giorno",
+        "clock_hint": "L’orologio di Winterthur, d’estate con l’ora legale. Decide dove si trova il sole.",
+        "day": "Giorno",
+        "sun_up": "Girare la carta finché il sole è in alto",
+        "sun_up_hint": "Allora la corsa sul favo e la via sulla carta puntano nella stessa direzione.",
+        "patch": "Mostrare quanto si disperdono le danze",
+        "patch_hint": "La macchia verso cui punta, in questo modello, quasi la metà delle danze per questo luogo. Quando si legge, solo dopo «Verificare».",
+        "caption_dance": "Giallo tratteggiato: a sinistra «in alto», a destra il sole. Rosa: a sinistra la corsa oscillante, a destra la via verso i fiori. L’angolo tra i due è lo stesso da entrambe le parti.",
+        "caption_run": "Una curva misurata sulle api: quanto dura la corsa oscillante per fiori a questa distanza. Tratteggiata la durata qui sopra; la fascia è la dispersione da una danza all’altra.",
+        "sun_tile": "Direzione del sole, dal nord",
+        "angle_tile": "Angolo della corsa, positivo a destra dell’alto",
+        "run_tile": "Durata di una corsa oscillante",
+        "turn_tile": "Rotazione della danza nella prossima ora, verso sinistra",
+        "stale_tile": "Scarto fra un’ora con l’angolo di adesso",
+        "aside_tile": "Dispersione delle danze alla meta, da ogni lato",
+        "status": {
+          "night": "{{clock}}: il sole è sotto l’orizzonte; in questo modello ora nessuna ape danza.",
+          "up": "I fiori sono a {{distance}} m, quasi esattamente nella direzione del sole. L’ape corre quasi dritta verso l’alto e si agita per {{run}} s.",
+          "down": "I fiori sono a {{distance}} m, quasi esattamente dalla parte opposta al sole. L’ape corre quasi dritta verso il basso e si agita per {{run}} s.",
+          "right": "I fiori sono a {{distance}} m, {{angle}}° a destra del sole. La corsa dell’ape punta {{angle}}° a destra dell’alto, e l’ape si agita per {{run}} s.",
+          "left": "I fiori sono a {{distance}} m, {{angle}}° a sinistra del sole. La corsa dell’ape punta {{angle}}° a sinistra dell’alto, e l’ape si agita per {{run}} s.",
+          "reading": "Dove sono i fiori? Pianti la Sua bandierina sulla carta e prema «Verificare».",
+          "inside": "Letto bene: la Sua bandierina è a {{apart}} m dai fiori. In questo modello quasi la metà delle danze stesse è così precisa.",
+          "outside": "La Sua bandierina è a {{apart}} m dai fiori: sbaglia di {{aside}}° nella direzione e di {{beyond}} m nella distanza."
+        }
+      },
+      "model": {
+        "intro": "Una danza contiene due indicazioni, una direzione e una distanza. Entrambe stanno nel tratto dritto, la corsa oscillante. Il giro di ritorno riporta soltanto l’ape all’inizio.",
+        "angle": "L’angolo della corsa a partire dall’alto è la direzione dei fiori meno quella del sole. Positivo vuol dire a destra, negativo a sinistra. L’ape traduce così una direzione nel cielo in una direzione rispetto alla gravità, perché nell’alveare buio il sole non si vede, ma un alto c’è.",
+        "sun": "Nemmeno fuori il sole deve essere visibile. Basta un pezzo di cielo azzurro: la sua luce è polarizzata, in una direzione che dipende da dove si trova il sole, e le api lo percepiscono.",
+        "time": "Tanto dura la corsa oscillante, in numeri arrotondati: due rette che si incontrano a circa un chilometro. Un secondo significa circa 500 m, 1,7 s un chilometro; oltre, ogni secondo in più aggiunge circa 1,5 km.",
+        "measured": "Patrick Kohl e Benjamin Rutschmann hanno determinato queste rette nel 2021 su 56 danze di api carniche, con mangiatoie a distanze da 100 m a 1,7 km. Oltre, la seconda retta è soltanto prolungata. Ciò concorda con von Frisch, che per 4,5 km indicava circa 4 s; qui sono 4,1 s. Altre api in un altro paesaggio si agitano per altri tempi: un’altra taratura legge in quattro secondi solo 2,8 km, invece di 4,4 km.",
+        "aside": "Le danze per lo stesso luogo non puntano tutte esattamente allo stesso modo. In genere si scostano di lato dell’angolo σ. Alla meta ciò conta tanto più quanto più è lontana.",
+        "numbers": "Qui σ = 11,6°, il valore con cui un gruppo di ricerca riporta sulle carte le danze lette. A un chilometro sono 200 m da ogni lato, a 4,5 km più di 900 m. Nella distanza la danza è più precisa: per fiori a un chilometro la dispersione va da circa 890 a 1190 m.",
+        "arrive": "La danza porta dunque le altre nelle vicinanze, non alla meta. In un esperimento si è seguito con il radar il volo di 47 api che avevano seguito una danza: prima un tratto dritto all’incirca nella direzione indicata, poi una ricerca tortuosa. Solo 3 trovarono la mangiatoia, che non aveva odore. Con i fiori, nell’ultimo tratto aiuta il profumo rimasto addosso alla danzatrice. Le api inoltre cercano più vicino alla meta di quanto indichino le singole corse; ciò si accorda con una media su circa otto corse.",
+        "proof": "Le api leggono davvero la danza o seguono soltanto l’odore? Se ne è discusso a lungo. Von Frisch mise un alveare su un fianco e coprì il cielo: senza un alto e senza sole le api danzavano in modo confuso, e quelle che uscivano cercavano in tutte e quattro le direzioni. Rimise l’alveare in piedi, e in pochi minuti volarono nella direzione del cibo. Nell’odore non era cambiato nulla.",
+        "real": "Le api vere non misurano metri. Stimano la via da quanto paesaggio scorre davanti ai loro occhi. Per fiori vicini all’alveare danzano soltanto in cerchio, a certi angoli le loro danze puntano regolarmente un po’ di lato, e la vivacità della danza dice alle altre quanto è buono il cibo. Nulla di tutto ciò è in questo modello."
+      },
+      "computed": {
+        "order": "Qui nulla viene seguito passo per passo, non c’è un’equazione differenziale. Dal giorno e dall’ora viene la posizione del sole sopra Winterthur, con lo stesso calcolo di «La meridiana in cui ci si mette». La si sottrae dalla direzione dei fiori, e la distanza viene tradotta in secondi. Mentre Lei trascina, ciò avviene di nuovo per ogni immagine.",
+        "azimuth": "La direzione del sole, contata dal nord passando per l’est. L’angolo orario H cresce di 15° ogni ora, A invece no: è il nocciolo del trucco.",
+        "spread": "La dispersione nella direzione è σ = 1/√κ con κ = 24,5, un numero della statistica delle direzioni. La dispersione della durata sale qui in linea retta da 0,10 s a 100 m fino a 0,19 s a 1,7 km. Misurati sono questi due estremi; la retta fra di essi e oltre è una nostra ipotesi. La macchia sulla carta si estende di una dispersione da ogni lato; vi cade il 47 % delle danze.",
+        "left_out": "Sono tralasciati il vento, le colline e le deviazioni, la dispersione da una corsa all’altra nella stessa danza, la danza in cerchio e tutto ciò che le api già sanno della loro zona. La lunghezza della corsa nel disegno non è in scala; la sua durata è giusta."
+      },
+      "sweet": {
+        "up": "L’ape lo dice con un angolo e una durata: volare di tanto a lato del sole, per tanto tempo. Il trucco è che sostituisce il sole con «in alto». Giri la carta finché il sole è in alto, e le due immagini mostrano la stessa cosa.",
+        "turn": "Solo che il sole non sta fermo. I fiori sì, e perciò la danza per loro gira nel corso della giornata, dello stesso angolo del sole ma al contrario. E non in modo uniforme.",
+        "caption": "Di quanto la danza per lo stesso luogo gira verso sinistra in un’ora, riportato a metà dell’ora. Tratteggiato: 15°, come se il sole girasse uniformemente attorno all’orizzonte.",
+        "speed": "Il 21 giugno a Winterthur sono circa 10° all’ora di primo mattino e 33° verso mezzogiorno. Il sole allora è alto, e un breve tratto del suo percorso spazza molte direzioni. Chi dalle 13 alle 14 mantenesse il vecchio angolo arriverebbe a 570 m da fiori distanti un chilometro. In settembre sono al massimo 20°.",
+        "clock": "Le api compensano. Conoscono il corso del sole e hanno un orologio interno: chi continua a danzare a lungo nell’alveare fa girare anche la danza."
+      },
+      "symbols": {
+        "alpha": "angolo della corsa oscillante dall’alto, positivo a destra, in gradi",
+        "beta": "direzione dei fiori dall’alveare, in gradi",
+        "A": "direzione del sole, il suo azimut, in gradi",
+        "t": "durata di una corsa oscillante, in secondi",
+        "d": "distanza dei fiori, in chilometri",
+        "s": "scarto di lato alla meta, in metri",
+        "D": "distanza dei fiori, in metri",
+        "sigma": "scarto tipico delle danze nella direzione, 11,6°",
+        "H": "angolo orario del sole, 15° all’ora dal mezzogiorno vero",
+        "delta": "declinazione del sole, il suo angolo sopra l’equatore celeste, in gradi",
+        "phi": "latitudine, a Winterthur 47,5°"
+      }
+    },
+    "checks": {
+      "cases": {
+        "waggle": {
+          "left": {
+            "title": "40° a sinistra del sole",
+            "setting": "Fiori a 1000 m, direzione 50°; 21 giugno, ore 9:00. Il sole è a 90°.",
+            "reads": "Von Frisch 1973: se la meta è 40° a sinistra del sole, la danzatrice gira la corsa dritta di 40° a sinistra della verticale.",
+            "why": "Verifica la traduzione dal sole all’«alto» e il segno: la sinistra resta sinistra. Alle nove il sole è a 89,9°; è ammesso mezzo grado."
+          },
+          "west": {
+            "title": "A mezzogiorno, cibo a ovest",
+            "setting": "Fiori a 1000 m, direzione 270°; 21 giugno, ore 13:27. Il sole è a sud, a 180°.",
+            "reads": "Schürch e Couvillon 2013: cibo a ovest dell’alveare, il sole a sud, quindi 90° a destra del sole. Anche l’ape danza a 90°.",
+            "why": "Verifica insieme l’altro lato e la posizione del sole. Quel giorno a Winterthur il mezzogiorno vero è alle 13:27, ora legale."
+          },
+          "run": {
+            "title": "Fiori a 1,7 km",
+            "setting": "Fiori a 1700 m, direzione 165°; 21 giugno, ore 11:00.",
+            "reads": "Kohl e Rutschmann 2021: a 1,7 km la corsa oscillante durava in media 2,20 s, con una dispersione di 0,19 s.",
+            "why": "Verifica la retta nel punto misurato più lontano. È stata adattata a questa misura, quindi non è una previsione. È ammessa la dispersione stessa, l’8,6 %."
+          },
+          "far": {
+            "title": "Molto oltre la misura",
+            "setting": "Fiori a 4500 m, direzione 165°; 21 giugno, ore 11:00.",
+            "reads": "Von Frisch 1973: per distanze da 200 a 4500 m la durata dell’oscillazione sale da circa 0,5 a circa 4 secondi.",
+            "why": "Verifica la retta prolungata su una misura a cui non è stata adattata. La fonte dà secondi interi; ne è ammesso mezzo, il 12,5 %."
+          },
+          "noon": {
+            "title": "Il mezzogiorno veloce",
+            "setting": "Fiori a 1000 m a sud; 21 giugno, ore 13:00. Si conta la rotazione fino alle 14:00.",
+            "reads": "L’Osservatorio navale degli Stati Uniti dà la formula per la direzione del sole. Von Frisch 1973: la danza gira dello stesso angolo del sole, ma al contrario.",
+            "step": "Attorno al mezzogiorno vero H è piccolo. Allora A cambia cos δ/sin(φ − δ) volte quanto H, e H cresce di 15° all’ora. Con φ = 47,5° e δ = 23,44° sono 33,8°.",
+            "why": "Verifica quanto in fretta gira la danza. In un’ora intera sono 33,2°, un po’ meno che nell’istante del mezzogiorno; è ammesso il 3 %."
+          },
+          "aside": {
+            "title": "Duecento metri di lato",
+            "setting": "Fiori a 1000 m, direzione 165°; 21 giugno, ore 11:00.",
+            "reads": "Ohlinger e altri 2025: la direzione di una danza è calcolata come distribuzione di von Mises con κ = 24,5, perché le danze sono imprecise.",
+            "step": "Per una distribuzione così stretta la deviazione standard è 1/√κ = 0,202, in radianti, cioè 11,6°. Due luoghi alla distanza D, ruotati di σ l’uno rispetto all’altro, distano 2D·sin(σ/2).",
+            "why": "Verifica la dispersione di lato. A un chilometro sono 202 m."
+          }
+        }
+      },
+      "symbols": {
+        "waggle_alpha": "angolo della corsa oscillante dall’alto, positivo a destra",
+        "waggle_beta": "direzione dei fiori",
+        "waggle_A": "direzione del sole",
+        "waggle_t": "durata di una corsa oscillante",
+        "waggle_da": "rotazione della danza in un’ora, negativa verso sinistra",
+        "waggle_delta": "declinazione del sole, il 21 giugno 23,44°",
+        "waggle_phi": "latitudine, 47,5°",
+        "waggle_s": "scarto di lato alla meta",
+        "waggle_D": "distanza dei fiori, 1000 m",
+        "waggle_sigma": "deviazione standard della direzione",
+        "waggle_kappa": "misura della nettezza della direzione, 24,5; più è grande, più è stretta"
+      }
+    }
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "heatpipe": {
+      "at": {
+        "pipe": "Vor Ihnen liegt ein Kupferrohr, 30 cm lang und längs aufgeschnitten. Links heizt ein Computerchip, rechts kühlen Lamellen, dünne Bleche in der Luft. Im Rohr ist keine Luft, nur ein Schluck Wasser und sein Dampf. Innen an der Wand sitzt der Docht, ein Filz aus feinen Kupferfasern.",
+        "play": "Heben Sie das heisse Ende an. Dann muss das Wasser bergauf zum Chip zurück. Ab welcher Neigung schafft es der Docht nicht mehr?"
+      },
+      "view_scene": "Ein aufgeschnittenes Rohr zwischen Chip und Lamellen: Dampf strömt in der Mitte zum kühlen Ende, Wasser kriecht im Docht zurück",
+      "view_drop": "Zwei Balken: der Temperaturunterschied auf dem Weg durch das Wärmerohr und durch den Kupferstab",
+      "view_limit": "Die grösste Wärme, die das Rohr trägt, über der Neigung",
+      "view_measured": "Sechs Grenzen: die des Modells über den gemessenen",
+      "scene": {
+        "chip": "Chip",
+        "vapour": "Dampf",
+        "water": "Wasser im Docht",
+        "fins": "Kühllamellen"
+      },
+      "drop": {
+        "pipe": "Wärmerohr: {{k}} K",
+        "dry": "Wärmerohr: trocken, das heisse Ende wird immer heisser",
+        "rod": "Kupferstab, gleich dick: {{k}} K",
+        "caption": "So viel Temperaturunterschied braucht die Wärme des Chips für den Weg durch das Rohr oder den Stab. Ein Kelvin (K) Unterschied ist gleich viel wie ein Grad Celsius. Für das Wärmerohr gilt überall der Wert, der flach an seinem Mittelstück gemessen wurde; der Docht an beiden Enden kostet zusätzlich etwas."
+      },
+      "limit": {
+        "up": "Wärme in W",
+        "along": "Neigung in Grad (positiv: Chip oben)",
+        "most": "so viel schafft es",
+        "now": "Wärme des Chips",
+        "caption": "Liegt der Punkt über der Linie, läuft der Docht trocken."
+      },
+      "measured": {
+        "up": "Grenze im Modell, W",
+        "along": "gemessene Grenze, W",
+        "equal": "beide gleich",
+        "fitted": "zum Anpassen benutzt",
+        "tested": "zum Prüfen",
+        "caption": "Die Grenzen zweier Rohre, flach und senkrecht, gemessen an der Auburn University. Vier davon kannte das Modell nicht."
+      },
+      "play": {
+        "title": "Wasser im Kreis",
+        "hint": "Neigen Sie das Rohr, oder drehen Sie die Wärme auf. Alle Zahlen gelten für dieses Modell zweier gemessener Rohre.",
+        "caption": "Die Punkte zeigen nur den Weg: Dampf und Wasser sind in Wirklichkeit verschieden schnell. Das Rohr ist viermal so dick gezeichnet, wie es im Verhältnis zur Länge ist.",
+        "pipes": {
+          "wide": "Rohr 9.5 mm",
+          "thin": "Rohr 6.35 mm"
+        },
+        "positions": {
+          "level": "flach",
+          "above": "Chip oben",
+          "below": "Chip unten"
+        },
+        "heat": "Wärme des Chips",
+        "heat_hint": "Wie viel Wärme der Chip jede Sekunde abgibt. 1 Watt (W) ist 1 Joule in der Sekunde.",
+        "tilt": "Neigung",
+        "tilt_hint": "Bei 90° steht das Rohr senkrecht mit dem Chip oben, bei −90° mit dem Chip unten.",
+        "temp": "Temperatur des Rohrs",
+        "temp_hint": "Warmes Wasser ist dünnflüssiger und kommt leichter durch den Docht.",
+        "limit_tile": "Höchstens",
+        "pipe_tile": "Unterschied längs des Wärmerohrs",
+        "rod_tile": "Unterschied im Kupferstab",
+        "flow_tile": "Wasser, das verdampft",
+        "round_tile": "Alles Wasser einmal herum",
+        "dry_tile": "Läuft trocken ab",
+        "no_drop": "trocken: kein fester Wert",
+        "never_dry": "bei keiner Neigung",
+        "always_dry": "bei jeder Neigung trocken",
+        "status": {
+          "wet": "Das Rohr trägt {{heat}} W, und auf seiner Länge fallen nur etwa {{pipe}} K ab. Ein gleich dicker Kupferstab bräuchte {{rod}} K. Der Docht käme in dieser Lage mit {{limit}} W mit.",
+          "dry": "Zu viel: Der Chip gibt {{heat}} W ab, der Docht bringt aber nur Wasser für {{limit}} W zurück. Das heisse Ende läuft trocken, und der Chip wird immer heisser."
+        }
+      },
+      "model": {
+        "intro": "Wasser braucht viel Wärme, um zu verdampfen. Diese Wärme steckt danach im Dampf und wird wieder frei, wo er zu Wasser wird. Weil im Rohr keine Luft ist, verdampft das Wasser auch weit unter 100 °C, und der Dampf strömt von selbst zum kühlen Ende.",
+        "carry": "Die Wärme ist das Wasser, das jede Sekunde verdampft, mal die Wärme, die ein Kilogramm dafür braucht. Für 40 W genügen bei 60 °C 17 Milligramm in der Sekunde.",
+        "pull": "Zurück holt das Wasser der Docht. Seine feinen Poren saugen wie ein Schwamm, je enger, desto stärker. Liegt der Chip höher, geht das Gewicht des Wassers davon ab. Liegt er tiefer, hilft es mit.",
+        "darcy": "Der übrige Druck schiebt das Wasser durch die Poren. Je länger der Weg und je zäher das Wasser, desto weniger kommt an. Verdampft am Chip mehr, als ankommt, läuft der Docht trocken.",
+        "warm": "Warm schafft das Rohr mehr: flach höchstens 34 W bei 20 °C, 63 W bei 60 °C und 88 W bei 100 °C. Das liegt vor allem daran, dass Wasser bei 100 °C 3.6-mal so dünnflüssig ist wie bei 20 °C.",
+        "bird": "Auch in diesem Exponat verdampft und kondensiert eine Flüssigkeit in einem geschlossenen Gefäss, und sie hält damit einen Vogel in Bewegung:"
+      },
+      "computed": {
+        "limit": "Alles zusammen ergibt die grösste Wärme, die der Docht mitmacht. Das ist eine geschlossene Formel; die Seite rechnet sie bei jeder Änderung neu.",
+        "fitted": "Die Rohre gibt es: Sie wurden 2020 für eine Masterarbeit an der Auburn University gemessen. Wie fein der Docht ist, stand dort nicht fest. Darum sind zwei Zahlen angepasst, an das dicke Rohr flach und senkrecht mit dem heissen Ende oben: Poren mit 36 Mikrometern Radius, und wie leicht Wasser hindurchkommt. Vier weitere Messungen trifft das Modell auf 13 % genau.",
+        "rough": "Den Temperaturunterschied im Rohr rechnet das Modell nicht aus. Es nimmt die gemessene Leitfähigkeit des dicken Rohrs, flach an seiner Grenze: 80 000 W/(m·K), 205-mal so viel wie Kupfer. Gemessen waren dabei nur 1.5 °C, als Unterschied zweier Fühler, die je auf 0.5 °C genau sind; der Wert kann also um rund die Hälfte daneben liegen. Der Verfasser schätzt seine geeichten Fühler auf rund 0.1 °C. Senkrecht war es das 142-Fache mit dem heissen Ende unten und das 56-Fache mit dem heissen Ende oben.",
+        "left_out": "Weggelassen ist der Weg vom Chip ins Rohr und vom Rohr in die Luft; auch dort braucht die Wärme einen Temperaturunterschied. Ebenso fehlt der Unterschied, den sie an beiden Enden durch den nassen Docht braucht: Die Messung galt nur dem Mittelstück. Es fehlen die Reibung des Dampfs, höchstens 4 % des Drucks, und andere Grenzen, etwa wenn das Wasser im Docht zu kochen beginnt."
+      },
+      "sweet": {
+        "answer": "So kommt die Hitze aus dem Computer: Am Chip verdampft Wasser und nimmt sie mit. Am anderen Ende des Rohrs wird der Dampf wieder zu Wasser und gibt sie an die Lamellen ab, und dort trägt die Luft sie fort. Eine Pumpe braucht es nicht, der Docht saugt das Wasser zurück.",
+        "trick": "Der Trick ist das Verdampfen. Ein Gramm Wasser nimmt dabei so viel Wärme mit wie rund 560 Gramm, die sich um ein Grad erwärmen, und wird selbst nicht heisser. Darum genügen im dicken Rohr 2.7 Gramm Wasser und auf dem Weg fast kein Temperaturunterschied.",
+        "rod": "Im Kupfer dagegen fliesst kein Wasser, die Wärme wird nur weitergereicht. Je mehr fliessen soll, desto grösser muss der Temperaturunterschied sein: 334 K für 40 W durch einen 9.5 mm dicken Stab, auf der Länge des Rohrs rund 1.6 K. Mit 1.6 K trüge der Stab nur 0.2 W.",
+        "price": "Der Preis ist die Lage. Flach schafft das dicke Rohr im Modell bei 60 °C 63 W, mit dem Chip unten 113 W, mit dem Chip oben nur 14 W. Für 40 W ist bei 28 Grad Schluss. Höher als 38 cm könnte dieser Docht Wasser gar nicht heben.",
+        "wire": "Dass Kupfer für ein Metall trotzdem sehr gut leitet, zeigt dieses Exponat:"
+      },
+      "symbols": {
+        "Q": "Wärme, die jede Sekunde fliesst",
+        "Qmax": "grösste Wärme, die der Docht mitmacht",
+        "flow": "Wasser, das jede Sekunde verdampft",
+        "mmax": "Wasser, das der Docht jede Sekunde höchstens bringt",
+        "h": "Verdampfungswärme des Wassers, bei 60 °C 2.36 MJ/kg",
+        "dp": "Druck, der das Wasser durch den Docht schiebt",
+        "sigma": "Oberflächenspannung des Wassers",
+        "r": "Radius der Poren im Docht, 36 µm",
+        "rho": "Dichte des Wassers",
+        "g": "Fallbeschleunigung, 9.81 m/s²",
+        "L": "Länge des Rohrs",
+        "phi": "Neigung, positiv mit dem heissen Ende oben",
+        "kappa": "Durchlässigkeit des Dochts, auf seine Poren bezogen",
+        "a": "Querschnitt der Poren im Docht",
+        "mu": "Zähigkeit des Wassers",
+        "way": "mittlerer Weg vom heissen zum kühlen Ende",
+        "lambda": "Wärmeleitfähigkeit, für Kupfer 390 W/(m·K)",
+        "A": "Querschnitt des Stabs",
+        "dT": "Temperaturunterschied auf diesem Weg"
+      }
+    },
+    "checks": {
+      "cases": {
+        "heatpipe": {
+          "wide_below": {
+            "title": "Dickes Rohr, Chip unten: 141.6 W",
+            "setting": "Rohr 9.5 mm, senkrecht mit dem heissen Ende unten, 88.2 °C.",
+            "reads": "Masterarbeit von C. Gomes, Auburn University 2020, Tabelle 6-2: Bei 141.6 W begann dieses Rohr trocken zu laufen. Die Arbeit gibt 8 % Unsicherheit an.",
+            "why": "Prüft, was die Schwerkraft hilft. Angepasst ist das Modell nur an die beiden anderen Lagen dieses Rohrs; hier rechnet es 147.7 W, 4 % mehr. Erlaubt sind 8 %."
+          },
+          "thin_level": {
+            "title": "Dünnes Rohr, flach: 16.4 W",
+            "setting": "Rohr 6.35 mm, flach, 28.1 °C.",
+            "reads": "Dieselbe Tabelle: Das dünne Rohr kam flach bis 16.4 W.",
+            "why": "Zeigt, wo das Modell am gröbsten ist: 18.5 W, 13 % zu viel. Die Grenze wurde beim schrittweisen Heizen von Auge abgelesen. Erlaubt sind 15 %."
+          },
+          "thin_below": {
+            "title": "Dünnes Rohr, Chip unten: 38.4 W",
+            "setting": "Rohr 6.35 mm, senkrecht mit dem heissen Ende unten, 38.3 °C.",
+            "reads": "Dieselbe Tabelle: Mit der Schwerkraft kam das dünne Rohr bis 38.4 W.",
+            "why": "Prüft das Modell an einem Rohr, an das nichts angepasst ist: 38.2 W. Erlaubt sind die 8 % der Messung."
+          },
+          "thin_above": {
+            "title": "Dünnes Rohr, Chip oben: 5.6 W",
+            "setting": "Rohr 6.35 mm, senkrecht mit dem heissen Ende oben, 26.4 °C.",
+            "reads": "Dieselbe Tabelle: Gegen die Schwerkraft war beim dünnen Rohr schon bei 5.6 W Schluss.",
+            "why": "Prüft, wie viel vom Saugen übrig bleibt, wenn das Wasser die ganze Länge hinauf muss: 5.4 W. Erlaubt sind 8 %."
+          },
+          "rod": {
+            "title": "Der Kupferstab bräuchte 334 K",
+            "setting": "40 W, 9.5 mm dick, flach, 60 °C.",
+            "reads": "Wikipedia, «Thermal conduction»: Die Wärme durch einen Stab ist Leitfähigkeit mal Querschnitt mal Temperaturunterschied, geteilt durch die Länge.",
+            "why": "Prüft den Vergleich, von dem die Seite lebt.",
+            "step": "Der Weg ist der mittlere Teil und je die Hälfte der beiden Enden, 23.2 cm. Der Stab hat 71.3 mm² Querschnitt. 40 W mal 0.232 m, geteilt durch 390 W/(m·K) und den Querschnitt, sind 334 K."
+          },
+          "flow": {
+            "title": "17 Milligramm Wasser in der Sekunde",
+            "setting": "40 W, Rohr 9.5 mm, flach, 60 °C.",
+            "reads": "Wikipedia, «Latent heat»: Die Wärme ist die Masse mal die Verdampfungswärme des Stoffs. Und die Masterarbeit, Tabelle 3-1: 2359 kJ/kg für Wasser bei 60 °C.",
+            "why": "Prüft, wie wenig Wasser genügt, um die Wärme eines Chips zu tragen.",
+            "step": "40 W sind 40 Joule in der Sekunde. Geteilt durch 2359 Joule je Gramm sind das 0.017 Gramm."
+          }
+        }
+      },
+      "symbols": {
+        "heatpipe_Q": "Wärme, die jede Sekunde fliesst",
+        "heatpipe_Qmax": "grösste Wärme, die der Docht mitmacht",
+        "heatpipe_flow": "Wasser, das jede Sekunde verdampft",
+        "heatpipe_h": "Verdampfungswärme des Wassers, bei 60 °C 2.36 MJ/kg",
+        "heatpipe_sigma": "Oberflächenspannung des Wassers",
+        "heatpipe_r": "Radius der Poren im Docht, 36 µm",
+        "heatpipe_rho": "Dichte des Wassers",
+        "heatpipe_g": "Fallbeschleunigung, 9.81 m/s²",
+        "heatpipe_L": "Länge des Rohrs",
+        "heatpipe_phi": "Neigung, positiv mit dem heissen Ende oben",
+        "heatpipe_kappa": "Durchlässigkeit des Dochts, auf seine Poren bezogen",
+        "heatpipe_a": "Querschnitt der Poren im Docht",
+        "heatpipe_mu": "Zähigkeit des Wassers",
+        "heatpipe_way": "mittlerer Weg vom heissen zum kühlen Ende",
+        "heatpipe_lambda": "Wärmeleitfähigkeit, für Kupfer 390 W/(m·K)",
+        "heatpipe_A": "Querschnitt des Stabs",
+        "heatpipe_dT": "Temperaturunterschied zwischen den Enden"
+      }
+    }
+  }
+}

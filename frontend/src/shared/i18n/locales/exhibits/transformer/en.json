@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "transformer": {
+      "at": {
+        "coils": "Two coils of insulated copper wire sit on a ring of iron. The left one is connected to 6 V, a small lamp hangs on the right one. No wire joins the two, and still the lamp is alight.",
+        "you": "You choose how many turns each coil has, pull the right half of the iron away, or connect a battery on the left instead of the alternating voltage.",
+        "history": "Michael Faraday wound such a ring in 1831: about 15 cm across, of iron 22 mm thick. When he connected a battery on one side, the needle of his meter on the other gave a kick and soon came to rest again. When he disconnected it, the needle kicked once more, the other way."
+      },
+      "view_scene": "An iron ring with two coils, the voltage source on the left, the lamp on the right, the magnetic flux in the iron",
+      "view_chart": "The lamp's voltage against the number of turns of the right coil",
+      "view_trick": "Magnetic flux and lamp voltage over time, with alternating current on the left, with a battery on the right",
+      "play": {
+        "title": "Send current through the iron",
+        "hint": "Change the turns, pull the iron apart, and then connect the battery.",
+        "caption": "The coloured band in the iron is the magnetic flux: the arrows show its direction, the thickness its strength, but not to scale. Alternating current runs 100 times slower here than in reality, the battery 10 times. With alternating current, voltages and currents are given as rms values. Only some of the turns are drawn.",
+        "source": "On the left coil",
+        "alternating": "Alternating",
+        "battery": "Battery",
+        "alternating_long": "6 V, 50 Hz",
+        "battery_long": "Battery, 6 V",
+        "lamp": "Lamp",
+        "turns": "{{n}} turns",
+        "time": "Time: {{ms}} ms",
+        "n1": "Turns on the left",
+        "n1_hint": "The coil on the voltage source.",
+        "n2": "Turns on the right",
+        "n2_hint": "The coil on the lamp. By the turns alone, the voltage falls with fewer turns than on the left and rises with more. A gap, or a lamp of low resistance, pulls it down.",
+        "gap": "Gap in the iron",
+        "gap_hint": "How far the right half of the ring is pulled away. The gap is there twice, at the top and at the bottom.",
+        "load": "Resistance of the lamp",
+        "load_hint": "The smaller the resistance, the more current the lamp draws.",
+        "lamp_v": "Voltage of the lamp",
+        "promised_v": "By the turns alone",
+        "i1": "Current on the left",
+        "i2": "Current on the right",
+        "lamp_w": "Power of the lamp",
+        "share": "Share that arrives",
+        "coupling": "Coupling",
+        "flux": "Greatest magnetic flux",
+        "flash": "Lamp, at most",
+        "fade": "Fall to 37%",
+        "end_a": "Current on the left in the end",
+        "end_w": "Heat on the left in the end",
+        "end_flux": "Magnetic flux in the end",
+        "status": {
+          "mains": "{{n1}} turns on the left, {{n2}} on the right: 6 V become {{lamp}} V at the lamp. It gets {{share}}% of the power the source supplies.",
+          "flash": "The battery is switched on and the magnetic flux grows. For a short time the lamp gets a voltage, {{flash}} V at most.",
+          "still": "The magnetic flux hardly changes any more, and the lamp gets next to no voltage. On the left {{current}} A flow in the end, and their {{heat}} W only heat the wire."
+        }
+      },
+      "chart": {
+        "caption": "The lamp's voltage with alternating current when only the right coil changes. Dashed, what the turns alone promise; the line below it holds for your lamp and your gap.",
+        "promised": "by the turns alone",
+        "lamp": "with this lamp",
+        "axis_volts": "voltage in V",
+        "axis_turns": "turns on the right"
+      },
+      "sweet": {
+        "trick": "The current does not get over at all. What gets over is a change: the current on the left magnetises the iron, and only while this magnetic flux is changing does a voltage arise in the right coil, which drives a current of its own there.",
+        "caption": "Above, the magnetic flux in the iron, below, the voltage at the lamp, with the coils the page starts with. The lamp does not follow the flux but its slope. The scales on the left and right differ.",
+        "flux": "magnetic flux in µWb",
+        "volts": "lamp in V",
+        "strong": "The flux does not have to be strong for this. In this model the battery makes it 48 times as strong as the alternating voltage does, 2094 instead of 43 µWb. Even so the lamp stays dark after the flash, because the flux stands still. The alternating voltage reverses it 100 times a second.",
+        "grid": "And because the same flux passes through every turn, every turn has the same voltage. If the right coil has more turns than the left one, the voltage on the right is higher, but correspondingly less current flows there than on the left. This is how power in the grid changes its voltage; why it has to is shown by the exhibit “Why the power goes so high”."
+      },
+      "model": {
+        "intro": "The magnetic flux says how much magnetic field passes through a turn. Faraday found that a voltage arises when it changes.",
+        "faraday": "Each turn has the voltage at which the flux through it changes. In a coil the turns follow one another, so their voltages add up. If the flux stands still, the voltage is zero.",
+        "ratio_intro": "The iron ring leads almost all of the flux through both coils. So both have the same voltage per turn.",
+        "ratio": "The voltages are in the ratio of the turns, the currents in the inverse ratio. This holds exactly only without losses: then the power, voltage times current, is the same on both sides.",
+        "ratio_numbers": "600 and 1200 turns promise 12 V. On the page it is 11.4 V, because the wire of both coils has resistance and a small part of the flux misses the other coil. A lamp of 100 instead of 1000 Ω draws more current and pulls the voltage down to 8.2 V.",
+        "seen_intro": "What does the source notice of the lamp? The current on the right weakens the flux, and at once so much more current flows on the left that it stays almost the same. To the source it looks as if the lamp were connected directly to it, only with another resistance.",
+        "seen": "The resistance appears with the square of the turns ratio. A lamp of 1000 Ω behind twice as many turns acts like 250 Ω.",
+        "iron_intro": "And what is the iron for? The same current makes far more flux in it than in air, and the iron leads it to the other coil.",
+        "iron": "This much flux per ampere is shared by two single turns. Below the line stands the way of the flux: the part through iron counts only a thousandth, the two gaps count in full.",
+        "iron_numbers": "Two gaps of 1 mm each hold the flux up as much as 2 m of this iron. At 20 mm the lamp still gets 5.7 V. At the same time the left coil needs much more current for the flux, 517 instead of 26 mA. Only 1.7% of the power then reaches the lamp; almost all the rest heats the wire on the left.",
+        "real": "The changing flux also drives currents in the iron itself, and they heat it. That is why real cores are made of thin sheets insulated from one another. Typical transformers in the distribution grid pass on 98 to 99% of the power. This page's coils manage 95%, and that leaves out the heat in the iron. What such currents do in a metal ring is shown by the exhibit “The jumping ring”.",
+        "charging": "Wireless charging works the same way, only without a closed iron ring: one coil in the charger, one in the phone, a gap between them. The flux may be weak if it changes fast. Chargers by the Qi standard typically work at 87 to 205 kHz. At 100 kHz the same voltage per turn needs only a two-thousandth of the flux it takes at 50 Hz."
+      },
+      "computed": {
+        "system": "On the left and on the right there is one circuit each. Only the shared flux couples them. A dot above a current means its change per second.",
+        "circuits": "Above, the left coil: the source's voltage covers the resistance of the wire and the change of the flux. Below, the right one: what acts across from the left drives the current through wire and lamp.",
+        "solved": "Both equations are linear and are solved exactly, without time steps. With alternating voltage both currents swing at 50 Hz; size and lag are one complex number each. With the battery they are a sum of two decaying exponentials. On the page the lamp is brightest after 0.65 ms, and from then on its voltage falls to 37% in every 0.22 s.",
+        "left_out": "Left out: that iron cannot be magnetised without limit (with the battery it is 1.3 tesla, transformer iron saturates from about 1.6) and responds unevenly before that; the heat in the iron; that the flux spreads at the gap; that a lamp's resistance changes as it gets hot; switching the battery off. The 6 V, the size of the ring, its permeability of 1000, the wire and the flux through the air are this page's choice."
+      },
+      "symbols": {
+        "U": "voltage of the coil",
+        "N": "number of turns",
+        "Phi": "magnetic flux through one turn",
+        "t": "time",
+        "U12": "voltage on the left and right",
+        "N12": "turns on the left and right",
+        "I12": "current on the left and right",
+        "Rs": "resistance the source feels",
+        "R": "resistance of the lamp",
+        "Lambda": "shared flux per ampere, for one turn on each side",
+        "mu0": "magnetic constant",
+        "A": "cross-section of the iron, here 16 cm²",
+        "l": "way through the iron, here 48 cm",
+        "mur": "relative permeability of the iron, here 1000",
+        "g": "width of one gap",
+        "Us": "voltage of the source",
+        "i12": "current on the left and right at this moment",
+        "R12": "resistance of the wire on the left and right",
+        "L12": "inductance of the left and right coil",
+        "M": "mutual inductance of the two coils"
+      }
+    },
+    "checks": {
+      "cases": {
+        "transformer": {
+          "pole": {
+            "title": "A fiftieth of the turns: from 12 kV to 240 V",
+            "setting": "1000 turns on the left, 20 on the right, a lamp of 10,000 Ω.",
+            "reads": "A transformer on a utility pole steps the voltage down from 12 kV to 240 V. Its first coil has 50 times as many turns as the second.",
+            "why": "Checks the ratio of the voltages. The page comes to 50.4 because a small part of the flux misses the right coil."
+          },
+          "currents": {
+            "title": "Twice the voltage, half the current",
+            "setting": "600 turns on the left, 1200 on the right, a lamp of 100 Ω.",
+            "reads": "If the voltage is stepped up, the current is stepped down, and vice versa.",
+            "why": "Checks the ratio of the currents: 2 times as much on the left as on the right. The page comes to 2.02 because the left coil needs a little extra current to magnetise the iron."
+          },
+          "seen": {
+            "title": "What the source feels: 0.144 W",
+            "setting": "The coils the page starts with and the lamp of 1000 Ω.",
+            "reads": "Seen from the first coil, the load's resistance is its resistance on the second side times the square of the turns ratio.",
+            "why": "Checks the power the source supplies. By hand: (6 V)² / 250 Ω = 0.144 W. On the page it is 0.137 W, because the coils' wire is in the circuit too."
+          },
+          "emf": {
+            "title": "The flux it takes for 6 V: 45 µWb",
+            "setting": "600 turns on both sides, a lamp of 10,000 Ω.",
+            "reads": "If the flux swings as a sine, the rms voltage is 4.44 times the frequency times the number of turns times the peak flux.",
+            "why": "Checks the magnetic flux. By hand: 6 V / (4.44 · 50 Hz · 600) = 45.0 µWb. The page has 44.7 µWb because the wire takes a part of the 6 V."
+          },
+          "idle": {
+            "title": "With a 1 mm gap: 63 mA when idle",
+            "setting": "600 turns on both sides, the iron 1 mm apart, a lamp of 10,000 Ω.",
+            "reads": "The magnetic resistance of a piece is its length divided by permeability times cross-section.",
+            "why": "Checks the current the left coil needs for the flux alone. By hand: 62.9 mA.",
+            "step": "The magnetic resistances of iron and gaps add up. The inverse, plus the flux through the air, gives the left coil's inductance, and from it follows the current at 6 V and 50 Hz."
+          },
+          "flash": {
+            "title": "The battery’s flash: 11.4 V at most",
+            "setting": "The coils the page starts with, 0.65 ms after the battery is switched on: that is when the lamp has the most voltage.",
+            "reads": "Faraday saw the needle kick as he made contact. While the battery stayed connected, the needle soon came to rest, as if quite indifferent to the arrangement.",
+            "why": "Checks the formula for the flash by another way: the two circuits are worked through in steps of 5 microseconds.",
+            "step": "The two equations are solved for the changes of the currents. In every small step the currents change by this change times the length of the step."
+          }
+        }
+      },
+      "symbols": {
+        "transformer_U12": "voltage on the left and right",
+        "transformer_N12": "turns on the left and right",
+        "transformer_I12": "current on the left and right",
+        "transformer_P": "power from the source",
+        "transformer_U1": "voltage of the source",
+        "transformer_R": "resistance of the lamp",
+        "transformer_Phi": "peak value of the magnetic flux",
+        "transformer_f": "frequency",
+        "transformer_N1": "turns on the left",
+        "transformer_I1": "current on the left",
+        "transformer_R1": "resistance of the wire on the left",
+        "transformer_L1": "inductance of the left coil",
+        "transformer_mu0": "magnetic constant",
+        "transformer_A": "cross-section of the iron",
+        "transformer_l": "way through the iron",
+        "transformer_mur": "relative permeability of the iron",
+        "transformer_g": "width of one gap",
+        "transformer_Ls": "flux of one turn through the air, per ampere",
+        "transformer_i12": "current on the left and right at this moment",
+        "transformer_u12": "voltage left over after the resistance, on the left and right",
+        "transformer_L12": "inductance of the left and right coil",
+        "transformer_M": "mutual inductance of the two coils",
+        "transformer_dt": "length of one step"
+      }
+    }
+  }
+}

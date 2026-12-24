@@ -1,0 +1,192 @@
+{
+  "experiments": {
+    "voltaic": {
+      "at": {
+        "lemon": "A galvanised nail and a copper coin are stuck into a lemon without touching each other. A voltmeter between them shows about 0.9 V.",
+        "row": "A light-emitting diode stays dark on it. But connect several lemons in a row, the copper of one to the zinc of the next, and it glows faintly.",
+        "volta": "On 20 March 1800 Alessandro Volta described the first battery to the Royal Society in London: many pairs of metals piled up, with card or cloth soaked in salt water between them. He thought the current came from the metals touching, and took the salt water to be of little account."
+      },
+      "view_scene": "Lemons cut open in a row, each with two metal plates, and a lamp on the wire",
+      "view_chart": "The current for one to twelve lemons",
+      "view_trick": "The voltage when zinc salt or copper salt is added",
+      "metals": {
+        "zinc": "Zinc",
+        "iron": "Iron",
+        "nickel": "Nickel",
+        "copper": "Copper"
+      },
+      "metals_the": {
+        "zinc": "the zinc",
+        "iron": "the iron",
+        "nickel": "the nickel",
+        "copper": "the copper"
+      },
+      "lamps": {
+        "red": "red LED",
+        "white": "white LED",
+        "bulb": "torch bulb",
+        "resistor": "1000 Ω"
+      },
+      "chart": {
+        "axis_current": "Current (mA)",
+        "axis_lemons": "Lemons in the row",
+        "most": "at most {{most}} mA",
+        "caption": "The current for each number of lemons. Through a diode nothing flows until the row's voltage is enough for it. Each further lemon adds less current than the one before; no row reaches the dashed limit."
+      },
+      "trick": {
+        "zinc": "zinc salt: the voltage falls",
+        "copper": "copper salt: no effect",
+        "daniell": "dashed: if copper took part",
+        "axis_shift": "Change of the voltage (mV)",
+        "axis_salt": "dissolved salt, multiple",
+        "caption": "What the voltage between zinc and copper in acid does when more salt is dissolved. Falling line: zinc salt by Nernst's equation; the band behind it is the slope measured in dilute hydrochloric acid with its error, drawn as a straight line. Level: copper salt, measured to have no effect. Dashed: what copper salt would do if copper ions took up the electrons."
+      },
+      "play": {
+        "title": "Lemons in a row",
+        "hint": "Choose two plates and a lamp and put lemons in a row. “Until it glows” takes as many as the diode needs. The clock runs while a current flows: a quarter of an hour a second, a day at most.",
+        "until": "Until it glows",
+        "left": "Left plate",
+        "right": "Right plate",
+        "lamp": "On the wire",
+        "lemons": "Lemons in the row",
+        "lemons_hint": "Each further lemon brings its voltage and its inner resistance.",
+        "resistance": "Inner resistance per lemon",
+        "resistance_hint": "How hard the current finds it inside the lemon. Larger plates closer together lower it. The mark: 1727 Ω, from a measurement on one lemon.",
+        "caption": "The lemons cut open. Dots on the wire: electrons on their way from the minus plate to the plus plate. In the juice: ions of the metal that dissolves, hydrogen ions (H⁺) of the acid, and at the plus plate bubbles of hydrogen (H₂). The dots' pace and number are drawn, not computed.",
+        "current_tile": "Current",
+        "electrons_tile": "Electrons per second",
+        "trillion": "trillion",
+        "cell_tile": "One lemon, measured",
+        "table_tile": "By the table",
+        "open_tile": "Row without a lamp",
+        "lamp_tile": "At the lamp",
+        "dissolved_tile": "Dissolved per lemon",
+        "gas_tile": "Hydrogen per lemon",
+        "status": {
+          "same": "Two plates of the same metal: neither gives up its electrons more easily than the other, so there is no voltage.",
+          "dark": "{{open}} V is too little: the diode needs about {{volts}} V and stays dark. In this model it glows from {{needed}} lemons on.",
+          "lit": "The diode glows: {{current}} mA flows through it and through every lemon. In each of them, {{metal}} dissolves.",
+          "bulb": "The torch bulb stays dark: {{current}} mA flows, and it needs {{needs}} mA. No row passes {{most}} mA, however long. It would take {{lemons}} such lemons to deliver its power.",
+          "resistor": "There are {{across}} V across the resistor, and {{current}} mA flows. Without it there would be {{open}} V: the rest is lost inside the lemons."
+        }
+      },
+      "model": {
+        "intro": "Something different happens at each plate. At the zinc, atoms go into the juice as ions and leave electrons behind in the metal. At the copper, hydrogen ions from the acid take up electrons and turn into gas. For both to go on, the electrons have to get from the zinc to the copper, and the only way is the wire.",
+        "reaction": "A zinc atom gives up two electrons, two hydrogen ions take them. Meanwhile ions move through the juice and close the circuit.",
+        "table_intro": "Which of two metals gives up its electrons more easily is told by the table of standard potentials: each metal in a solution of its own salt, compared with hydrogen. The lower the value, the more easily the metal gives up electrons. Zinc stands at −0.76 V, copper at +0.34 V.",
+        "table": "If each metal stands in its own salt, the voltage is the difference of the two values. For zinc and copper that is 1.10 V, the voltage of the Daniell cell of 1836.",
+        "table_numbers": "In the lemon this does not hold, for there is hardly any copper dissolved in the juice. Jerry Goodisman dipped pairs of metals into four per cent citric acid and read 0.91 V for zinc and copper. Zinc and nickel even gave 0.93 V where the table leads one to expect only 0.50 V. So the page takes the measured voltage of each pair. Hydrogen steps into copper's place, and for that Nernst's equation holds:",
+        "nernst": "The more zinc is dissolved already, the smaller the voltage; the more acidic the solution, the larger. Dissolved copper does not appear.",
+        "nernst_numbers": "Ten times as much dissolved zinc costs 29 mV at 21 °C by this equation. Goodisman measured 30 ± 2 mV in dilute hydrochloric acid. Below about pH 3.8 the voltage no longer followed the acid as the equation has it: probably because the zinc there dissolves noticeably even without a current. That is another reason why the page takes measured values.",
+        "current_intro": "A lemon is a weak battery, for its inside holds the current back like a resistor. In a row the voltages add up, but so do the inner resistances.",
+        "current": "What voltage the row has beyond what the diode needs for itself drives the current through every resistance in the circuit. If the voltage is not enough, nothing flows. A diode counts here as a fixed voltage (R = 0), the torch bulb and the resistor as a resistance with no voltage of its own.",
+        "current_numbers": "The inner resistance comes from a measurement at the Inter-University Accelerator Centre in New Delhi: a lemon gave nearly 0.9 V without a load and 0.33 V across 1000 Ω, so r = 1727 Ω. With this value two lemons drive 0.04 mA through the red diode and three 0.20 mA. Common diodes are built for 1 mA to over 20 mA, so it only glows faintly.",
+        "limit": "Each further lemon brings as much voltage and as much resistance. The current therefore stays below what a single lemon would give if short-circuited. And no lemon delivers more power than E²/(4r).",
+        "limit_numbers": "For this page's lemon with zinc and copper that is 0.53 mA and 0.12 mW. A torch bulb (type PR2) needs 500 mA and 1.19 W: at least 9841 such lemons, and in many rows side by side.",
+        "faraday": "Two electrons go with every zinc atom dissolved. The dissolved mass therefore grows with the charge I·t that has flowed, and is the same in every lemon of the row (Faraday's law).",
+        "faraday_numbers": "With the red diode glowing on three lemons, the current dissolves 0.25 mg of zinc per lemon in an hour and 5.9 mg in a day. Meanwhile 2.2 mL of hydrogen forms at each copper."
+      },
+      "computed": {
+        "system": "As long as nothing is changed, the current stays the same in this model. Two quantities grow with time, equally fast in every lemon: the dissolved mass m and the volume V of the hydrogen.",
+        "rates": "Both grow in step with the current: for two electrons there is one dissolved atom and one molecule of gas. With a steady current these are two straight lines.",
+        "solved": "So the page takes no time steps but puts the time into the formulas. The volume of gas is for 25 °C and 1013 hPa. The clock stops after 24 hours.",
+        "left_out": "A real lemon weakens with time, and that is left out here: zinc dissolves in the sour juice even without a current, bubbles of hydrogen settle on the copper, and the juice at the plates is used up. A real diode does not start all at once but glimmers a little below its voltage. The voltages were measured in citric acid, not in fruit, and the inner resistance of one single lemon serves here for all the metals. That iron and nickel give up two electrons an atom, as zinc does, is assumed."
+      },
+      "sweet": {
+        "trick": "There is no electricity stored in the lemon. The electrons come from the zinc, which dissolves: every zinc atom that goes into the juice leaves two of them behind in the nail. They run through the wire and the lamp to the copper, and there hydrogen ions from the acid take them up. This reaction of zinc and acid sets free the energy that shines in the lamp. The lemon supplies the acid and lets ions move; the copper only passes the electrons on.",
+        "proof": "How can one tell? The chemist Jerry Goodisman weighed the plates before and after running the cell: the zinc had become lighter, the copper had not. And he dissolved salts in dilute hydrochloric acid with zinc and copper dipping into it. More dissolved zinc lowered the voltage, more dissolved copper left it alone. If copper ions took up the electrons, it would have to rise."
+      },
+      "symbols": {
+        "Zn": "zinc atom in the nail",
+        "Zn2": "zinc ion in the juice, two electrons short",
+        "e": "electron",
+        "H": "hydrogen ion from the acid",
+        "H2": "hydrogen molecule, a gas",
+        "Etab": "voltage by the table",
+        "E0": "standard potential of the metal at the plus and at the minus pole",
+        "E": "voltage of one lemon without a load",
+        "Estd": "voltage with everything dissolved at 1 mol/L and the gas at 1 atm",
+        "Rg": "gas constant, 8.314",
+        "T": "temperature",
+        "F": "Faraday constant, 96,485",
+        "conc": "concentration of the zinc and of the hydrogen ions",
+        "pH2": "pressure of the hydrogen",
+        "I": "current",
+        "n": "number of lemons in the row",
+        "UD": "voltage the diode needs: 1.7 V red, 3.4 V white",
+        "r": "inner resistance of one lemon",
+        "R": "resistance on the wire",
+        "P1": "power one lemon delivers",
+        "m": "mass dissolved in one lemon",
+        "t": "time the current has flowed",
+        "M": "molar mass: 65.38 for zinc",
+        "V": "volume of the hydrogen at one plate",
+        "Tgas": "temperature of the gas, 298",
+        "p": "pressure of the air"
+      }
+    },
+    "checks": {
+      "cases": {
+        "voltaic": {
+          "daniell": {
+            "title": "Zinc and copper by the table: 1.10 V",
+            "setting": "Zinc on the left, copper on the right.",
+            "reads": "Wikipedia, “Daniell cell”: standard potential of zinc −0.7618 V, of copper +0.340 V, voltage without a load 1.1018 V. Goodisman's table has 1.103 V, and beside it the 0.914 V he measured in citric acid.",
+            "why": "Checks the voltage by the table, which the page puts beside the measured one."
+          },
+          "loaded": {
+            "title": "One lemon across 1000 Ω: 0.33 V",
+            "setting": "One lemon with zinc and copper, a resistor of 1000 Ω.",
+            "reads": "Inter-University Accelerator Centre, New Delhi: the voltage between copper and zinc is nearly 0.9 V; with the resistor it falls to 0.33 V. Wikipedia: the inner resistance follows from the two voltages and the resistor.",
+            "why": "Checks that the page's lemon gives way across 1000 Ω as far as the measured one. Its inner resistance is taken from this very measurement; the page has 0.335 V because it reckons with 0.914 V without a load instead of 0.9 V. Allowed are 2%."
+          },
+          "slope": {
+            "title": "More dissolved zinc lowers the voltage",
+            "setting": "One lemon with zinc and copper; the chart in the trick.",
+            "reads": "Goodisman: the line through his readings with zinc sulfate in dilute hydrochloric acid, not in a lemon, has the slope −0.0130 ± 0.0008 V for each unit of ln[Zn²⁺]; copper ions have no effect.",
+            "why": "Holds Nernst's equation with two electrons a zinc atom, −0.0127 V at 21 °C, against the measurement. Allowed is its error, 6%."
+          },
+          "three": {
+            "title": "Three lemons on the red diode: 0.20 mA",
+            "setting": "Three lemons with zinc and copper, 1727 Ω each, and the red diode.",
+            "reads": "Wikipedia: a red diode drops about 1.7 V; one subtracts this voltage from the source's and divides the rest by Ohm's law.",
+            "why": "Checks the current the page shows: (3 · 0.914 V − 1.7 V)/(3 · 1727 Ω) = 0.2011 mA.",
+            "step": "No source works it out for lemons. In a row the voltages and the inner resistances of the three lemons add up; from the sum of the voltages goes the diode's."
+          },
+          "zinc": {
+            "title": "5.9 mg of zinc in a day",
+            "setting": "Three lemons on the red diode for 24 hours.",
+            "reads": "Wikipedia: with a constant current the mass is m = I·t·M/(F·v), v the valency of the ion. IUPAC: zinc has the atomic weight 65.38.",
+            "why": "Checks how much zinc dissolves in each lemon: 0.2011 mA · 86,400 s · 65.38 g/mol/(2 · 96,485 C/mol) = 5.887 mg."
+          },
+          "bulb": {
+            "title": "Lemons for a torch bulb: 9841",
+            "setting": "Twelve lemons with zinc and copper and the torch bulb.",
+            "reads": "Wikipedia: a source delivers the most power when the resistance outside equals the one inside. Data sheet of the PR2 bulb: 2.38 V, 0.50 A, 1.19 W.",
+            "why": "Checks the number that stands under the sliders: 1.19 W divided by 0.1209 mW, rounded up.",
+            "step": "If the resistance outside is r, half the voltage lies across it, and the power is (E/2)²/r = E²/(4r). No lemon gives more than that, however they are joined; so the bulb's power divided by this value is the smallest possible number."
+          }
+        }
+      },
+      "symbols": {
+        "voltaic_Etab": "voltage by the table",
+        "voltaic_E0": "standard potentials of copper and zinc",
+        "voltaic_U": "voltage across the resistor",
+        "voltaic_E": "voltage of one lemon without a load, 0.914 V",
+        "voltaic_R": "resistor, 1000 Ω",
+        "voltaic_r": "inner resistance of one lemon, 1727 Ω",
+        "voltaic_Zn": "concentration of the zinc ions",
+        "voltaic_Rg": "gas constant",
+        "voltaic_T": "temperature, 294.15 K",
+        "voltaic_F": "Faraday constant",
+        "voltaic_I": "current",
+        "voltaic_UD": "voltage of the red diode",
+        "voltaic_m": "zinc dissolved per lemon",
+        "voltaic_t": "time",
+        "voltaic_M": "molar mass of zinc",
+        "voltaic_N": "smallest number of lemons",
+        "voltaic_P": "power of the torch bulb"
+      }
+    }
+  }
+}

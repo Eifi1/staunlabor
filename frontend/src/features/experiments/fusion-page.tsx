@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/fusion";
 import { ExhibitFrame } from "./exhibit-frame";
 import { FusionComputed, FusionModel, FusionTrick } from "./fusion-sections";
 import { HillView, PeakChart, PeakLegend } from "./fusion-views";
@@ -47,6 +48,7 @@ export function FusionPage() {
   return (
     <ExhibitFrame
       exhibit="fusion"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.fusion.at.heat")}</p>

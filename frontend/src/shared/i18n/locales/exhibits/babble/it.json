@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "babble": {
+      "at": {
+        "book": "Apra un libro a caso e copi tre lettere. Lo apra da un’altra parte, cerchi le stesse tre e scriva la lettera che lì le segue. E così via, sempre con le ultime tre. Quello che ne esce non l’ha scritto nessuno, eppure suona come una lingua.",
+        "page": "Qui è un dado a sfogliare per Lei. Il libro sono quattro fiabe dei fratelli Grimm, in tedesco o in inglese. È Lei a decidere quante lettere il dado guarda indietro: nessuna, tre o fino a otto.",
+        "history": "Così lo descrisse Claude Shannon nel 1948, in «A Mathematical Theory of Communication». Con due lettere precedenti ottenne: IN NO IST LAT WHEY CRATICT FROURE BIRS. Già nel 1913 Andrej Markov aveva passato in rassegna, contando, le prime 20 000 lettere dell’«Eugenio Onegin» di Puškin: quante volte una vocale è seguita da un’altra vocale e quante da una consonante."
+      },
+      "view_paper": "Il foglio con le ultime righe estratte; sotto, come barre, le probabilità con cui è uscito l’ultimo segno",
+      "view_trick": "Grafico: più memoria c’è, più parole sono anche nel testo, e da cinque lettere in su cresce la parte copiata",
+      "odds": {
+        "even": "Tutti i segni hanno la stessa probabilità",
+        "alone": "Quante volte ogni segno è nel testo",
+        "after": "Che cosa segue «{{before}}» nel testo"
+      },
+      "play": {
+        "title": "Il dado scrive",
+        "hint": "Scelga quante lettere il dado guarda indietro, e legga. Con «+1» viene lanciato una volta sola.",
+        "step": "Estrarre una lettera",
+        "shuffle": "Nuova estrazione",
+        "restart": "Foglio bianco",
+        "text": "Contato in",
+        "texts": {
+          "german": "Fiabe, tedesco",
+          "english": "Fiabe, inglese",
+          "abra": "Una parola"
+        },
+        "sources": {
+          "german": "Sono contati {{signs}} segni: «Hänsel und Grethel», «Rothkäppchen», «Dornröschen» e «Der Froschkönig», nella grafia tedesca del 1857.",
+          "english": "Sono contati {{signs}} segni: «Hänsel and Grethel», «Little Red-Cap», «Little Briar-Rose» e «The Frog-King», tradotti da Margaret Hunt nel 1884.",
+          "abra": "Sono contati {{signs}} segni: «abrakadabra» e uno spazio. Si può verificare a mano."
+        },
+        "memory": "Lettere indietro",
+        "memory_hint": "La memoria del dado: la lettera successiva dipende da questo numero di lettere precedenti.",
+        "even": "Tutti i segni alla pari",
+        "even_note": "Il dado conosce solo l’alfabeto, non il testo.",
+        "caption": "Riquadrato: ciò che il dado ha guardato. Giallo: ciò che è uscito. Sottolineate: parole che non sono nel testo scelto. Sfondo colorato: almeno 20 segni di fila copiati. ␣ è lo spazio.",
+        "status": {
+          "running": "Il dado scrive. Lo fermi per guardare da vicino un lancio.",
+          "blank": "Il foglio è bianco, il dado è pronto.",
+          "start": "«{{before}}» è copiato, da un punto del testo dove comincia una parola. Da qui in poi decide il dado.",
+          "even": "È uscito «{{sign}}», uno dei {{places}} segni con la stessa probabilità.",
+          "alone": "È uscito «{{sign}}». Nel testo sta in {{number}} posti su {{places}}.",
+          "drawn": "È uscito «{{sign}}». Nel testo segue «{{before}}» in {{number}} casi su {{places}}.",
+          "settled": "Nel testo «{{before}}» è sempre seguito da «{{sign}}», in tutti i {{places}} posti. Il dado non aveva scelta.",
+          "once": "«{{before}}» è una sola volta nel testo, e lì segue «{{sign}}». Il dado non aveva scelta."
+        },
+        "open": "Facce del dado",
+        "open_note": "Quante ne avrebbe un dado equo che lascia aperto altrettanto: {{bits}} bit.",
+        "settled": "Senza scelta",
+        "settled_note": "dei posti nel testo: lì è possibile un solo segno",
+        "known": "Parole note",
+        "known_note": "delle parole estratte sono anche nel testo",
+        "copied": "Copiato",
+        "copied_note": "del foglio, ogni volta almeno 20 segni di fila"
+      },
+      "trick": {
+        "known": "Parole note",
+        "copied": "Copiato",
+        "memory": "Lettere indietro"
+      },
+      "sweet": {
+        "words": "Se il dado non guarda indietro, esce un miscuglio di lettere. Se guarda indietro di tre lettere, circa tre su quattro delle sue parole inglesi sono anche nelle fiabe, e due su tre di quelle tedesche. Le altre lo sembrano soltanto: «anxietly», «unhapped», «thatever». Qualche parola ignota esiste davvero, come «spoken»; semplicemente non compare nelle quattro fiabe.",
+        "caption": "Misurato ogni volta su 20 000 segni estratti, in percentuale. Linea continua: tedesco; tratteggiata: inglese. Conta come copiato ciò che sta esattamente così nel testo per almeno 20 segni.",
+        "copy": "Con quattro lettere circa nove parole su dieci sono note e quasi nulla è copiato. Più memoria non rende il dado più furbo, solo più fedele: con sei lettere più di un quarto del foglio è copiato, in pezzi di almeno 20 segni, con otto quasi nove decimi. In un testo così corto una sequenza di otto lettere compare per lo più una volta sola, e allora non c’è nulla da estrarre.",
+        "sentence": "Può dunque il caso scrivere una frase? Questo dado indovina parole e brevi espressioni. Dove un lungo tratto si legge come una frase vera, ha soprattutto copiato. Che cosa significhi una frase non sta in nessuna delle sue tabelle."
+      },
+      "model": {
+        "intro": "La pagina conta quale segno segue quali lettere nel testo. Maiuscole, virgole e punti cadono; restano le lettere e lo spazio. Nel testo tedesco la ß è scritta ss.",
+        "odds": "La probabilità del segno x dopo le lettere w: la quota dei posti con w in cui segue x.",
+        "odds_numbers": "Nel testo inglese «the» sta in 821 posti. In 486 di essi segue uno spazio, cioè nel 59 %. Dopo q viene sempre una u.",
+        "chain": "La lettera successiva dipende così solo dalle ultime. Una sequenza del genere si chiama catena di Markov. Nel conteggio di Markov una vocale era seguita da un’altra vocale solo nel 13 % dei casi, una consonante da una vocale nel 66 %.",
+        "open": "Quanto lasciano aperto in media le lettere precedenti, in bit. Un dado equo con s facce lascia aperto altrettanto.",
+        "open_numbers": "Se il dado conosce solo l’alfabeto del testo tedesco, ha 29 facce. Se sa quante volte compare ogni segno, ne restano 16,9; con una lettera precedente 8,6, con tre 3,2 e con otto 1,2.",
+        "shannon": "Nel 1951 Shannon trovò per l’inglese con lo spazio 4,03 bit se conta solo la frequenza, 3,32 con una lettera precedente e 3,1 con due. Le quattro fiabe inglesi danno 4,01, 3,12 e 2,32. Non sono tutto l’inglese: il loro lessico è ridotto, e un testo corto conosce pochi casi.",
+        "many": "Tante sequenze di m segni sono possibili con A segni diversi.",
+        "many_numbers": "Con 29 segni ci sono 707 281 sequenze di quattro. Il testo tedesco ha solo 36 213 posti, e vi compaiono 5775 gruppi di quattro diversi. Con ogni lettera in più la tabella diventa 29 volte più grande e resta vuota quasi ovunque.",
+        "words": "Shannon estrasse anche parole intere, ognuna in base alla precedente: THE HEAD AND IN FRONTAL ATTACK ON AN ENGLISH WRITER THAT THE CHARACTER OF THIS POINT.",
+        "today": "Anche i modelli linguistici di oggi continuano un testo pezzo per pezzo e scelgono il successivo secondo probabilità. Ma non le cercano in una tabella: le calcola una rete addestrata su molto più testo, anche per inizi che non sono mai stati scritti da nessuna parte."
+      },
+      "computed": {
+        "draw": "Fra tutti i posti in cui w sta nel testo il dado ne sceglie uno, tutti con la stessa probabilità. Scrive il segno che lì segue. Shannon fece lo stesso con il libro.",
+        "ring": "Per questo il testo è chiuso ad anello: alla sua fine segue il suo inizio. Così da ogni posto si può proseguire. Alla lunga ogni sequenza di memoria e lettera successiva compare tante volte quante nel testo stesso.",
+        "same": "Se sposta il cursore, il dado riscrive il foglio con gli stessi numeri casuali. «Nuova estrazione» ne prende altri.",
+        "left_out": "Sono tralasciati la punteggiatura, la grammatica oltre quelle poche lettere e ogni significato. Che 20 segni di fila contino come copiati è una scelta di questa pagina; con un altro limite la curva si sposta."
+      },
+      "symbols": {
+        "pxw": "probabilità che x segua w",
+        "nwx": "quante volte x segue w nel testo",
+        "nw": "quante volte w sta nel testo",
+        "F": "ciò che un segno lascia aperto in media",
+        "pwx": "quota dei posti nel testo in cui sta w e segue x",
+        "s": "facce di un dado equo che lascia aperto altrettanto",
+        "M": "numero di sequenze possibili",
+        "A": "numero di segni diversi",
+        "m": "lunghezza della sequenza",
+        "j": "numero del posto scelto, contato da 0",
+        "u": "numero casuale da 0 a meno di 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "babble": {
+          "even": {
+            "title": "Un dado con 27 facce",
+            "setting": "Fiabe inglesi, tutti i segni alla pari.",
+            "reads": "26 lettere e lo spazio sono 27 segni. Se tutti sono ugualmente probabili, ciascuno lascia aperti log₂ 27 = 4,755 bit; la tabella di Shannon dice 4,76.",
+            "why": "Verifica l’alfabeto: i 27 segni di Shannon compaiono tutti nelle fiabe."
+          },
+          "letters": {
+            "title": "Lettere frequenti e rare",
+            "setting": "Fiabe inglesi, nessuna lettera indietro.",
+            "reads": "Ogni segno conta tante volte quante compare. Shannon ottenne 4,03 bit per l’inglese con lo spazio; le quattro fiabe danno 4,01.",
+            "why": "Verifica le frequenze: quattro fiabe distribuiscono le lettere quasi come la tabella di Shannon."
+          },
+          "pairs": {
+            "title": "Una lettera indietro",
+            "setting": "Fiabe inglesi, una lettera indietro.",
+            "reads": "Nota la lettera precedente, in Shannon restano aperti 3,32 bit. Le fiabe ne lasciano aperti un po’ meno, 3,12.",
+            "why": "Verifica le coppie. Lo scarto è maggiore che per le lettere singole, perché le quattro fiabe sono un testo corto con un lessico ridotto."
+          },
+          "e": {
+            "title": "Quante volte esce la e",
+            "setting": "Fiabe inglesi, nessuna lettera indietro.",
+            "reads": "Shannon estrasse la E con la probabilità 0,12, la sua quota in inglese. Nelle fiabe il 13,3 % delle lettere è una e, spazi non contati.",
+            "why": "Verifica la lettera più frequente con il numero usato da Shannon stesso."
+          },
+          "abra": {
+            "title": "Abrakadabra a mano",
+            "setting": "Una parola, una lettera indietro.",
+            "reads": "Solo dopo a c’è una scelta: due volte b, una volta ciascuno k, d e lo spazio. La a sta in 5 posti su 12. In tutto sono 0,80 bit.",
+            "why": "Verifica il conteggio su un testo che si abbraccia con uno sguardo.",
+            "step": "La fonte descrive l’estrazione in base alla lettera precedente. La parola e il calcolo sono di questa pagina: dopo a le probabilità sono ⅖, ⅕, ⅕ e ⅕, negli altri sette posti non c’è scelta."
+          },
+          "fork": {
+            "title": "Un solo bivio",
+            "setting": "Una parola, due lettere indietro.",
+            "reads": "Due lettere precedenti lasciano una scelta solo dopo «ra»: k o lo spazio, una volta ciascuno. Riguarda 2 posti su 12 con un bit ciascuno, in media un sesto di bit.",
+            "why": "Verifica che più memoria lascia aperto meno. Da cinque lettere in su non resta aperto più nulla, e il dado copia soltanto.",
+            "step": "La fonte descrive l’estrazione in base alle due lettere precedenti. La parola e il calcolo sono di questa pagina."
+          }
+        }
+      },
+      "symbols": {
+        "babble_F": "ciò che un segno lascia aperto in media; il numero in basso è di uno maggiore del numero di lettere precedenti",
+        "babble_p": "quota del segno x nel testo",
+        "babble_pwx": "quota dei posti in cui sta w e segue x",
+        "babble_pxw": "probabilità che x segua w",
+        "babble_q": "quota della e fra le lettere",
+        "babble_ne": "numero di e nel testo",
+        "babble_n": "numero di lettere nel testo, senza spazi"
+      }
+    }
+  }
+}

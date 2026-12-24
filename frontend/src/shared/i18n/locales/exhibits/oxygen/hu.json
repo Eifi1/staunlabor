@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "oxygen": {
+      "at": {
+        "blood": "A vérben szinte az összes oxigén egy festékanyagon, a hemoglobinon utazik. Minden molekulájának négy helye van az oxigén számára. A tüdőben szinte mind megtelik; a pihenő testben alig minden negyedik ürül ki.",
+        "play": "Itt húsz ilyen molekula kering a tüdő és a szövet között. Állítsa be, milyen magasan áll, mennyit lélegzik, és milyen kevés oxigén maradt a szövetben. Vagy cserélje ki a szállítót.",
+        "end": "A vér nem tudja, hol jár éppen. Miért hagy mégis ott a legtöbbet, ahol a legtöbb hiányzik?"
+      },
+      "view_blood": "Húsz hemoglobinmolekula útja a tüdő és a szövet között",
+      "view_curve": "Hány hely foglalt, az oxigénnyomás függvényében",
+      "view_climb": "Az oxigén nyomása a tüdőben és a vér töltése a magasság függvényében",
+      "view_trick": "Mennyi oxigént ad le egy liter a szövet nyomásának függvényében, három szállítóval",
+      "blood": {
+        "lung": "Tüdő: {{p}} mmHg",
+        "tissue": "Szövet: {{p}} mmHg",
+        "loaded": "töltve: {{share}} %",
+        "left": "marad: {{share}} %",
+        "given": "lead {{ml}} ml/l"
+      },
+      "curve": {
+        "axis_p": "oxigénnyomás (mmHg)",
+        "axis_s": "foglalt helyek (%)",
+        "lung": "tüdő",
+        "tissue": "szövet",
+        "caption": "A vastag vonal a választott szállító a tüdőben, szaggatottan ugyanaz a savas szövetben, a vékony egy olyan, amelynek helyei függetlenek. Kis pontok: az emberi vér szabványgörbéje. Az árnyalt sáv az, amit a vér lead."
+      },
+      "climb": {
+        "axis_km": "magasság (km)",
+        "axis_share": "arány (%)",
+        "caption": "Szaggatott: az oxigén nyomása a tüdőben, a tengerszinten, nyugodt légzésnél mérhetőhöz képest. Folytonos: mennyire telik meg a vér. Mindkettő a beállított légzéssel és szállítóval."
+      },
+      "trick": {
+        "axis_p": "nyomás a szövetben (mmHg)",
+        "axis_ml": "leadva (ml egy liter vérből)",
+        "blood": "a választott szállító",
+        "lone": "ugyanaz független helyekkel",
+        "myoglobin": "az izom mioglobinja",
+        "caption": "Mennyit ad le egy liter vér, amikor a szövet nyomása csökken (balra). Mindhárom szállító ugyanabban a tüdőben töltődik, az Önében; a pont az Ön szövete."
+      },
+      "play": {
+        "title": "Felvenni és leadni",
+        "hint": "A „Munka” egy sok oxigént igénylő izmot állít be, az „Everest” a csúcsot erős légzéssel, a „Nyugalom” mindent visszaállít a kezdetre. Utána keresse meg maga: hol ad le a vér a legtöbbet?",
+        "at_rest": "Nyugalom",
+        "at_work": "Munka",
+        "everest": "Everest",
+        "carrier": "Szállító",
+        "carriers": {
+          "blood": "Vér",
+          "lone": "Külön helyek",
+          "foetus": "Magzati vér",
+          "myoglobin": "Mioglobin"
+        },
+        "height": "Magasság",
+        "height_hint": "Fent ritkább a levegő. A jelek: 3454 m, a Jungfraujoch állomása, és 8848 m, az Everest.",
+        "breathing": "Légzés",
+        "breathing_hint": "Ennyi levegő jut a léghólyagokba a nyugodt légzéshez képest. Több levegő felhígítja a szén-dioxidot, és több helyet hagy az oxigénnek.",
+        "tissue": "Nyomás a szövetben",
+        "tissue_hint": "Az oxigén nyomása ott, ahol a vér lead. Minél többet fogyaszt a szövet, annál kisebb. A jelek: 40, a pihenő test átlaga, és 20, egy keményen dolgozó izom.",
+        "ph": "A szövet pH-ja",
+        "ph_hint": "A dolgozó szövet szén-dioxidot és savat ad le, a pH csökken. A savas vér lazábban tartja az oxigént. A külön helyeknél ezt a modell nem számolja.",
+        "p50": "Félig tele (p₅₀)",
+        "p50_hint": "Ennél a nyomásnál a helyek fele foglalt. Minél kisebb, annál erősebben tart a szállító. A jel: 26,6, a felnőttek vére.",
+        "hill": "Összjáték (n)",
+        "hill_hint": "Mennyire segítik a foglalt helyek az üreseket: az 1 azt jelenti, semennyire, a 4 mindent vagy semmit jelentene. A jel: 2,7, a vér.",
+        "caption": "Húsz molekula, egyenként négy hellyel; fehér: oxigénnel. A tüdőben és a szövetben egy pont 2 mmHg oxigénnyomás. Hogy hány hely foglalt, a modell számolja; hogy melyik ürül ki, a rajz választja.",
+        "air_tile": "Légnyomás",
+        "lung_tile": "Oxigén a tüdőben",
+        "loaded_tile": "Töltve a tüdőben",
+        "left_tile": "Marad a szövet után",
+        "given_tile": "Leadva literenként",
+        "lone_tile": "Ugyanez külön helyekkel",
+        "rest_tile": "Annyi, mint nyugalomban",
+        "status": {
+          "gives": "A tüdőben {{lung}} mmHg: a helyek {{loaded}} %-a foglalt. A szövetben {{tissue}} mmHg: még {{left}} %. Minden liter vér {{ml}} ml oxigént ad le, töltésének {{share}} %-át.",
+          "gives_less": "A tüdőben {{lung}} mmHg: a helyek {{loaded}} %-a foglalt. A szövetben {{tissue}} mmHg: még {{left}} %. Minden liter vér {{ml}} ml oxigént ad le, töltésének {{share}} %-át. Ez kevesebb, mint nyugalomban a tengerszinten.",
+          "level": "A szövetben akkora az oxigén nyomása, mint a tüdőben, {{p}} mmHg: a vér semmit sem ad le. Csökkentse a nyomást a szövetben.",
+          "breathless": "Ilyen légzésnél nem maradna oxigén a tüdőben. Ilyen magasan a nyugodt légzés kevés: állítsa feljebb a légzést."
+        }
+      },
+      "model": {
+        "intro": "Az oxigén oda megy, ahol kisebb a nyomása: a tüdőből a vérbe, a vérből a szövetbe. Ezt a nyomást higanymilliméterben, mmHg-ben mérik; a teljes levegő a tengerszinten 760-nal nyom. A modell csak azt számolja, hány hely foglalt melyik nyomásnál.",
+        "hill": "Hill 1910-es egyenlete. p₅₀ nyomásnál a helyek fele foglalt. Jobbra ugyanez a foglalt és az üres helyek arányaként: a nyomás n-edik hatványával nő. Ha n = 1, minden hely magában áll; a hemoglobinban minden foglalt hely megkönnyíti a következőt.",
+        "hill_numbers": "A felnőttek vérénél p₅₀ mintegy 26,6 mmHg, n mintegy 2,7. Ha a nyomás kétszeres, a foglalt és üres helyek aránya 6,5-szeresére nő; külön helyeknél csak 2-szeresére. Ezért olyan meredek a görbe középen. A tüdőben, 104 mmHg-nál a helyek 97,5 %-a foglalt, 40 mmHg-nál még 75,1 %.",
+        "acid": "A savas vér lazábban tart: ha a pH csökken, p₅₀ nő, és az egész görbe jobbra tolódik. Ez a Bohr-hatás, Christian Bohr írta le 1904-ben. A tüdőben a modell pH 7,4-gyel számol.",
+        "acid_numbers": "pH 7,2-nél p₅₀ 26,6-ről 33,8 mmHg-re nő. 20 mmHg-nál az izomban ekkor a helyek 19,5 %-a marad foglalt 31,6 % helyett.",
+        "lung": "Mennyi oxigén van a tüdőben: a levegő 21 %-a, miután a vízgőz elvette a részét, mínusz amit a vér szén-dioxidra cserél. Aki a-szor annyit lélegzik, ezt a szén-dioxidot 40/a-ra hígítja. A légnyomás a magasság függvényében John West képlete a magas hegyekre.",
+        "lung_numbers": "A tengerszinten 104 mmHg. A Jungfraujochon, 3454 m-en, nyugodt légzéssel 51, feleannyi; a vér mégis 85 %-ra töltődik. Az Everesten nyugodt légzéssel semmi sem maradna. Aki 5,3-szor annyit lélegzik, 35 mmHg-et ér el, ahogy a csúcson 1981-ben mérték, és 67 %-ra töltődik.",
+        "given": "Amit egy liter vér lead: 150 g hemoglobin grammonként 1,34 ml oxigént köt meg, összesen 201 ml-t. Ebből a két töltés különbsége marad a szövetben.",
+        "given_numbers": "Nyugalomban ez literenként 45,2 ml, a töltés 23 %-a. Az izomban 20 mmHg-nál és pH 7,2-nél 156,9 ml, 80 %: ugyanabból a vérből 3,5-szer annyi.",
+        "best": "Melyik szállító adna le a legtöbbet két nyomás között? Azonos pH-nál az, amelynek p₅₀-e a mértani közepükön van.",
+        "best_numbers": "Nyugalomban ez p₅₀ = 64,5 mmHg volna, és egy liter 114,3 ml-t adna le, 2,5-szer annyit, mint a mi vérünk. Az Everesten viszont, 20 mmHg-es izommal, az ilyen szállító csak 16 %-ra töltődne, és 23 ml-t adna le, a mi vérünk 71-et. Odafent 26,3 volna a legjobb, szinte pontosan a mi 26,6-unk. Hogy véletlen-e, a számítás nem mondja meg.",
+        "others": "Két másik szállító: a magzat vére már 19 mmHg-nál félig tele van. 30 mmHg-nál 77 %-ra töltött, az anyáé 58 %-ra. A méhlepényben a magzat oldalán kisebb a nyomás, ezért megy hozzá az oxigén; és mivel a vére erősebben megköti, ilyen kis nyomásnál is jól feltöltődik. Az izmok mioglobinjának egyetlen helye van, és 2,39 mmHg-nál van félig tele, lovakon mérve. 20 mmHg-nál még 89 %-ot tart: nem szállító, hanem tartalék."
+      },
+      "computed": {
+        "system": "Itt nem fut differenciálegyenlet: minden szám közvetlenül képletekből következik, először a légnyomás, aztán a tüdő oxigénje, aztán a két töltés és a különbségük. Összehasonlításul egy görbe szolgál, amelyet John Severinghaus 1979-ben illesztett emberi véren végzett mérésekhez:",
+        "standard": "A szabványgörbe. Severinghaus szerint mindenütt 0,55 százalékponton belül egyezik a mérésekkel.",
+        "standard_numbers": "Hill egyszerűbb görbéje legfeljebb 3,1 ponttal tér el tőle, 9 mmHg-nál; 20 mmHg-tól kevesebb mint 0,7-tel. Az oldal mégis Hill-lel számol, mert ott n és p₅₀ állítható.",
+        "inverse": "Ugyanez a görbe visszafelé: milyen nyomásnál foglalt még az S hányad? Így találja meg az oldal, meddig kell csökkennie a szövet nyomásának, hogy egy liter annyit adjon le, mint nyugalomban a tengerszinten.",
+        "inverse_numbers": "A tengerszinten ez 40 mmHg, a Jungfraujochon nyugodt légzéssel 32,4, az Everesten 5,3-szoros légzéssel 24,6.",
+        "source": "Hill 1910-es és Severinghaus munkáját itt nem olvastuk el egészében: az utóbbinak csak a kivonatát, amelyben a képlet áll, az előbbinek csak a Wikipédia szerinti leírását. West nyomásképlete az egyenlítőhöz közelebbi hegyekre való; az Alpokra mintegy 2 %-kal többet ad.",
+        "left_out": "Kimaradt: a vérben szabadon oldott kevés oxigén; hogy a vér nem éri el egészen a tüdő nyomását; a meleg, amely úgy hat, mint a sav; hogy mennyi vér áramlik. A test több, mint ez a görbe: szabályozza a légzést és a szívet, és a magasban idővel a vérét is megváltoztatja. Az oldal nem orvosi tanács, hegymászáshoz sem."
+      },
+      "sweet": {
+        "trick": "A vérnek semmit sem kell tudnia; a nyomás megmondja neki. Fent a görbe lapos: akár kicsit több, akár kicsit kevesebb az oxigén a tüdőben, a vér szinte megtelik. Lejjebb meredek, éppen ott, ahol a szövet nyomása van. Minél többet fogyaszt egy izom, annál lejjebb esik a nyomása, és annál többet enged el a vér.",
+        "numbers": "Ha a tüdőben 40 mmHg-rel esik a nyomás, 104-ről 64-re, a vér töltése 6 százalékponttal csökken. Ha a szövetben feleannyival esik, 40-ről 20-ra, a vér 43 ponttal többet ad le. Külön helyekkel ez 17 volna. Azonos p₅₀-ű külön helyek nyugalomban majdnem annyit adnának le, mint a vér, literenként 39-et 45 ml helyett, 20 mmHg-nál viszont csak 74-et 132 helyett."
+      },
+      "symbols": {
+        "S": "a foglalt helyek hányada",
+        "p": "oxigénnyomás",
+        "p50": "oxigénnyomás, amelynél a fele foglalt",
+        "n": "Hill-együttható: mennyire segítik egymást a helyek",
+        "p50s": "ugyanez a szövetben",
+        "pH": "a szövet savassága: minél kisebb, annál savasabb",
+        "pL": "oxigénnyomás a tüdőben",
+        "p0": "légnyomás",
+        "a": "légzés a nyugalomhoz képest",
+        "h": "tengerszint feletti magasság",
+        "dC": "oxigén, amelyet egy liter vér lead",
+        "pG": "oxigénnyomás a szövetben",
+        "dCmax": "a legtöbb, amit egy liter leadhatna",
+        "S79": "a foglalt helyek hányada Severinghaus szerint, 1979",
+        "prest": "a keresett nyomás a szövetben",
+        "Srest": "az a hányad, amely utána még foglalt lehet"
+      }
+    },
+    "checks": {
+      "cases": {
+        "oxygen": {
+          "venous": {
+            "title": "Nyugalomban 75 % marad foglalt",
+            "setting": "Vér a tengerszinten, nyugodt légzés; a szövetben 40 mmHg és pH 7,4.",
+            "reads": "Severinghaus, 1979: a szabványgörbe S = 1/(23 400/(p³ + 150p) + 1), mindenütt 0,0055-en belül. Collins és mások, 2015: a nyugalomban a szívhez visszatérő vérben jellemzően a helyek mintegy 75 %-a foglalt.",
+            "why": "Azt ellenőrzi, mennyi marad a szövet után, egy mérésekhez illesztett görbével. Kézzel: 70 000/93 400 = 74,95 %; az oldal Hill-lel számol, és 75,05 %-ot kap. Annyi eltérés megengedett, amennyit maga Severinghaus ad meg."
+          },
+          "muscle": {
+            "title": "A dolgozó izomban 32 % marad",
+            "setting": "Vér a tengerszinten, nyugodt légzés; a szövetben 20 mmHg és pH 7,4.",
+            "reads": "Severinghaus, 1979: a szabványgörbe S = 1/(23 400/(p³ + 150p) + 1), mindenütt 0,0055-en belül. Burchert és mások, 2025: kerékpárosok lábának vérében kemény munkánál a nyomás mintegy 21 mmHg-re esett.",
+            "why": "A görbe meredek részét ellenőrzi, ahol az izom van. Kézzel: 11 000/34 400 = 31,98 %; az oldal 31,65 %-ot kap, 1,0 %-kal kevesebbet. Ismét ±0,0055 a megengedett, itt 1,7 %."
+          },
+          "given": {
+            "title": "Nyugalomban egy liter mintegy 46 ml-t ad le",
+            "setting": "Vér a tengerszinten, nyugodt légzés; a szövetben 40 mmHg és pH 7,4.",
+            "reads": "Severinghaus, 1979: a szabványgörbe S = 1/(23 400/(p³ + 150p) + 1), mindenütt 0,0055-en belül. Wikipédia: egy gramm hemoglobin 1,34 ml oxigént köt meg. Collins és mások: 100 ml vérben 15 g a szokásos; teljesen feltöltve mintegy 20 ml-t visz.",
+            "why": "Azt a számot ellenőrzi, amelyről az oldal szól: 201·(0,9799 − 0,7495) = 46,3 ml. Hill-lel az oldal 45,2 ml-t kap, 2,4 %-kal kevesebbet. Mindkét végén ±0,0055 a megengedett, együtt 4,8 %.",
+            "step": "A különbséget egyik forrás sem adja meg. Egy liter töltése, 150 g szorozva 1,34 ml-rel, szorozva a két hányad különbségével: a tüdőben 104,05 mmHg-nál, a szövetben 40-nél."
+          },
+          "summit": {
+            "title": "35 mmHg a tüdőben az Everesten",
+            "setting": "Vér 8848 m-en, 5,3-szor annyi légzés, mint nyugalomban, így 7,5 mmHg szén-dioxid marad; a szövetben 20 mmHg.",
+            "reads": "West és mások, 1983: a csúcson 7,5 mmHg szén-dioxidot mértek a tüdő levegőjében; 0,85-ös cserearánnyal ebből 35 mmHg oxigén adódott. A légnyomást West 1996-os képlete adja.",
+            "why": "A légnyomást és a légzést együtt ellenőrzi ott, ahol az ember éppen hogy élni tud. Az oldal 34,6 mmHg-et kap, 1,0 %-kal kevesebbet; a nyomtatott érték 35, tehát az utolsó jegy fele megengedett."
+          },
+          "acid": {
+            "title": "Savas vér: csak 33 mmHg-nál van félig tele",
+            "setting": "Vér a tengerszinten, nyugodt légzés; a szövetben 20 mmHg és pH 7,2.",
+            "reads": "Böning és mások, 2023: a nyomás tízes alapú logaritmusa pH-egységenként −0,48-cal változik. Severinghaus, 1979: 26,6 mmHg-nál a természetes alapú 1 − 2,2 = −1,2-vel.",
+            "why": "A sav okozta eltolódást olyan értékkel ellenőrzi, amelyet az oldal nem használ: 26,6·10^(0,48·0,2) = 33,2 mmHg. Az oldal −1,2-vel számol, és 33,8-at kap, 1,9 %-kal többet. 2 % a megengedett, ennyire tér el a két adat."
+          },
+          "best": {
+            "title": "A legjobb szállító nyugalomhoz: 114 ml",
+            "setting": "Egy szállító n = 2,7-tel, 64,5 mmHg-nál félig tele, a tengerszinten nyugodt légzéssel; a szövetben 40 mmHg és pH 7,4.",
+            "reads": "Wikipédia: Hill egyenlete azt írja le, mennyi oxigént köt meg a hemoglobin melyik nyomásnál; egy gramm legfeljebb 1,34 ml-t köt meg.",
+            "why": "Az oldal leadását a kézzel számolt maximummal veti össze: 201·tanh(0,675·ln(104,05/40)) = 114,3 ml. Ha kicsit elállítja p₅₀-et, kevesebb lesz. Kerekítési hibáig pontos.",
+            "step": "A forrás nem adja meg a maximumot. S(p_L) − S(p_G) akkor a legnagyobb, ha a két nyomás logaritmikus tengelyen egyforma messze van p₅₀-től, vagyis ha p₅₀ = √(p_L·p_G). Ekkor S(p_G) = 1 − S(p_L), és a különbség tanh(n/4·ln(p_L/p_G))."
+          }
+        }
+      },
+      "symbols": {
+        "oxygen_S": "a foglalt helyek hányada",
+        "oxygen_p": "oxigénnyomás",
+        "oxygen_p50": "oxigénnyomás, amelynél a fele foglalt",
+        "oxygen_n": "Hill-együttható: mennyire segítik egymást a helyek",
+        "oxygen_p50s": "ugyanez a szövetben",
+        "oxygen_pH": "a szövet savassága: minél kisebb, annál savasabb",
+        "oxygen_pL": "oxigénnyomás a tüdőben",
+        "oxygen_p0": "légnyomás",
+        "oxygen_dC": "oxigén, amelyet egy liter vér lead",
+        "oxygen_pG": "oxigénnyomás a szövetben",
+        "oxygen_dCmax": "a legtöbb, amit egy liter leadhatna",
+        "oxygen_pCO2": "szén-dioxid-nyomás a tüdőben",
+        "oxygen_R": "kilélegzett szén-dioxid a felvett oxigénre, 0,85"
+      }
+    }
+  }
+}

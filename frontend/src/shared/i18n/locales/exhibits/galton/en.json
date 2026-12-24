@@ -1,0 +1,143 @@
+{
+  "experiments": {
+    "galton": {
+      "at": {
+        "funnel": "A funnel full of balls at the top, twelve rows of pins below it, thirteen bins at the bottom. The balls roll off one by one and bounce left or right at every pin.",
+        "heap": "Nobody can tell which way a ball will go. And yet the same heap grows below every time: high in the middle, flat towards the edges, a bell.",
+        "tilt": "Set the board at a slant, and the bell slides to one side. But it stays a bell."
+      },
+      "view": "The Galton board: the funnel at the top, the pins below it, the bins with the fallen balls at the bottom",
+      "play": {
+        "title": "Drop the balls",
+        "hint": "Drop the balls: they roll through the pins one after another, each going left or right at every pin. “New balls” takes a new run with other random numbers; the same run falls the same way every time.",
+        "drop": "Drop",
+        "all": "All at once",
+        "new": "New balls",
+        "again": "Back into the funnel",
+        "caption": "{{rows}} rows, {{bins}} bins, run {{run}} of {{balls}} balls, schematic. The bars are the balls in each bin.",
+        "waiting": "The balls are ready in the funnel.",
+        "falling": "The balls are falling.",
+        "done": "All {{balls}} balls have fallen. The heap’s middle lies at bin {{mean}}.",
+        "expected": "Dashed: the heap the paths lead one to expect."
+      },
+      "figures": {
+        "landed": "Fallen",
+        "mean": "The run’s middle (bin)",
+        "spread": "The run’s spread (bins)",
+        "expected_mean": "Expected middle n·p",
+        "expected_spread": "Expected spread σ"
+      },
+      "change": {
+        "title": "Rebuild the board",
+        "hint": "More or fewer rows, a slanted board, more balls. Every change puts the balls back into the funnel.",
+        "rows": "Rows",
+        "rows_hint": "How many rows of pins the board has; it has one bin more than rows.",
+        "p": "Share to the right",
+        "p_hint": "How often a ball goes right at a pin: 0.5 on a level board, more on one tilted to the right.",
+        "balls": "Balls",
+        "balls_hint": "How many balls a run has.",
+        "status": "{{rows}} rows, {{bins}} bins, {{paths}} paths through the board."
+      },
+      "model": {
+        "intro": "A ball that goes right k times in n rows lands in bin k, whatever the order. The bins are counted from the left, from 0 to n.",
+        "paths": "This many paths lead into bin k: with twelve rows one to each edge and 924 of the 4096 to the middle.",
+        "binomial": "Every path with k steps to the right is equally likely, pᵏ·(1 − p)ⁿ⁻ᵏ. Times the number of paths, that is the bin’s share: the binomial distribution.",
+        "moments": "The heap’s middle and its width, in bins: with twelve rows on a level board bin 6 and 1.73 bins.",
+        "normal": "With many rows the binomial distribution comes as close as one likes to the normal curve of the same middle and width (de Moivre and Laplace): the bell."
+      },
+      "symbols": {
+        "paths": "number of paths into bin k",
+        "n": "number of rows",
+        "k": "bin, counted from the left from 0; how often the ball went right",
+        "share": "share of the balls in bin k",
+        "p": "share to the right at every pin",
+        "mu": "the heap’s middle",
+        "sigma": "the heap’s spread",
+        "e": "Euler’s number, 2.718…"
+      },
+      "computed": {
+        "system": "Nothing here moves by a differential equation: chance decides, and the page computes what it does on average. It computes the shares row by row, the way the balls fall.",
+        "rows": "What reaches a pin goes on with the share p to the right and 1 − p to the left: each bin of the next row gets p of the bin up to its left and 1 − p of the bin above it. That is Pascal’s triangle’s rule with weights; with both weights one it counts the paths.",
+        "pj": "share of the balls that arrives at place k after j rows",
+        "j": "rows the balls have fallen through so far",
+        "random": "The balls themselves are drawn by a random generator with a seed (Mulberry32, from 32-bit whole numbers): ball i takes the numbers i·n to i·n + n − 1, one per row, and goes right where its number is below p. The same seed gives the same balls in your browser, in the page’s engine and in its tests; “New balls” takes the next one. How the balls fly is only drawn.",
+        "check": "The page’s tests recompute the shares of every board up to 24 rows in exact fractions and check the middle and the spread. In a run of 5000 balls every bin lies within four standard deviations of its expected count. Everything is computed in your browser, with the same formulas as in the page’s engine.",
+        "left_out": "Left out: how the tilt or the pins’ shape sets p, since the page takes p as given, the same at every pin; balls that jump over two pins or knock into each other, which on a real board makes the heap wider; bins that fill up."
+      },
+      "sweet": {
+        "paths": "The trick: each single ball is pure chance, but the heap is not. The number of paths decides it. Twelve rows have 4096 paths through them, all equally likely: only one into each edge bin, 924 into the middle one. That is why almost a quarter of the balls fall into the middle, 22.6 %, and only one in 4096 into an edge bin.",
+        "middle": "The three middle bins take 61 % of the balls, the three bins at each edge together only 3.9 %. The middle lies at bin 6, the spread is 1.73 bins.",
+        "all": "Paths through {{rows}} rows",
+        "peak": "Paths into bin {{bin}}",
+        "edge": "Paths to the edge",
+        "normal": "With more rows the bell grows wider, but more slowly than the board: the spread grows with the square root of the rows, with twice as many only 1.41 times as wide, from 1.73 to 2.45 bins. And it comes ever closer to the normal curve; with 24 rows the middle bin lies only 1.0 % under it."
+      },
+      "chart": {
+        "hint": "The share of each bin on the board you built, and the normal curve with the same middle and spread.",
+        "binomial": "share of the bin",
+        "normal": "normal curve",
+        "share": "Share",
+        "bin": "Bin"
+      }
+    },
+    "checks": {
+      "cases": {
+        "galton": {
+          "eight_rows": {
+            "title": "Eight rows, the middle bin",
+            "setting": "Eight rows, level (p = 0.5).",
+            "reads": "C(8, 4) = 70 of the 2⁸ = 256 paths lead into the middle bin of eight rows, each with the probability 1/256.",
+            "why": "Checks the shares the page computes row by row against the closed formula: 70/256 = 0.2734375, exactly."
+          },
+          "paths": {
+            "title": "The paths to the middle",
+            "setting": "Twelve rows, as the exhibit’s board.",
+            "reads": "The number of paths into bin k is the binomial coefficient n!/(k!·(n − k)!).",
+            "why": "Checks the number the trick names: 924 paths into the middle bin, computed here with factorials, on the page with additions in Pascal’s triangle."
+          },
+          "tilted_mean": {
+            "title": "A slanted board: the middle",
+            "setting": "Twelve rows, seven bounces in ten to the right (p = 0.7).",
+            "reads": "The middle of the binomial distribution is n·p = 12 · 0.7 = 8.4.",
+            "why": "Checks that the page’s shares have the right middle on a slanted board too: Σ k·P(k) = 8.4 bins."
+          },
+          "tilted_spread": {
+            "title": "A slanted board: the spread",
+            "setting": "Twelve rows, p = 0.7.",
+            "reads": "The variance is n·p·(1 − p) = 12 · 0.7 · 0.3 = 2.52; the spread is its root, 1.59 bins.",
+            "why": "Checks the heap’s width: Σ (k − μ)²·P(k) = 2.52, to 10⁻¹²."
+          },
+          "seeded_run": {
+            "title": "The exhibit’s run",
+            "setting": "Twelve rows, level, 500 balls, seed 1874.",
+            "reads": "The middle expected is n·p = 6. The middle of N balls scatters about it with the standard error σ/√N, here √3/√500 = 0.077 bins.",
+            "why": "Checks the balls the page drops: their middle, 5.876, lies 1.6 standard errors from 6. Three are allowed, 3.87 % of 6. A random generator that favoured one side would fail here.",
+            "step": "The sources give one ball’s middle n·p and spread σ = √(n·p·(1 − p)), and the standard error σ/√N of the middle of N balls. A run’s middle lies more than three standard errors off in only about three runs in a thousand; that is the deviation allowed, 3·√3/(√500·6) = 3.87 %."
+          },
+          "de_moivre": {
+            "title": "24 rows and the normal curve",
+            "setting": "24 rows, level, the middle bin.",
+            "reads": "The normal curve with the middle n·p = 12 and the variance n·p·q = 6 is 1/√(2π·6) = 0.16287 high at its middle.",
+            "why": "Checks how close the page’s bell comes to the normal curve: the middle bin has 0.16118, 1.036 % less.",
+            "step": "De Moivre and Laplace say only that the ratio tends to 1. How fast, the series of the central binomial coefficient says: with n = 2m rows the middle bin is C(2m, m)/4ᵐ = (1 − 1/(8m) + 1/(128m²) + …)/√(πm), and 1/√(πm) is exactly the normal curve’s height. So it lies 1/(8m) − 1/(128m²) − … under it; the first term is allowed, 1/(8m) = 1.042 % at m = 12."
+          }
+        }
+      },
+      "symbols": {
+        "galton_share": "share of the balls in bin k",
+        "galton_rows": "number of rows",
+        "galton_bin": "bin, counted from the left from 0",
+        "galton_p": "share to the right at every pin",
+        "galton_mean": "the distribution’s middle",
+        "galton_paths": "number of paths into bin k",
+        "galton_variance": "the distribution’s variance, in bins squared",
+        "galton_run_mean": "a run’s middle",
+        "galton_balls": "number of balls in a run",
+        "galton_ball_bin": "bin of ball i",
+        "galton_standard_error": "standard error of a run’s middle",
+        "galton_q": "share to the left, 1 − p",
+        "galton_half": "half the number of rows, n/2"
+      }
+    }
+  }
+}

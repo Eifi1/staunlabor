@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "stirling": {
+      "at": {
+        "engine": "A flat engine stands on a cup of hot water: two round metal plates, one above the other, air between them, and a large flywheel on top. After a while the flywheel starts to turn, sometimes only after a little push, and it keeps turning as long as the water stays warm.",
+        "inside": "The lower plate takes on the warmth of the cup; the upper one stays as warm as the room. Between them a light displacer of foam moves the air up and down, now to the warm plate, now to the cold one. A small piston in the lid drives the flywheel through a crank.",
+        "ice": "Stand the engine on ice and it runs as well – but the other way round."
+      },
+      "view": "The Stirling engine on a base at {{plate}} °C",
+      "play": {
+        "title": "The engine on the cup",
+        "hint": "Set how warm it is under the engine, from ice to hot water, and give the flywheel a push one way or the other. “Hold” stops it; whether it starts again by itself depends on where it stands.",
+        "push_clockwise": "Push clockwise",
+        "push_anticlockwise": "Push anticlockwise",
+        "hold": "Hold",
+        "caption": "Left, the engine from the side and its flywheel from the front, above it the room at {{room}} °C. Right, the air's pressure against its volume: the loop's area is the work of one turn; dashed, the ideal Stirling cycle, dotted, the room's pressure.",
+        "loop_view": "Pressure against volume; the loop encloses {{work}} mJ a turn",
+        "volume": "Volume",
+        "pressure": "Pressure",
+        "clockwise": "The flywheel turns clockwise, {{rpm}} turns a minute.",
+        "anticlockwise": "The flywheel turns anticlockwise, {{rpm}} turns a minute.",
+        "still": "The flywheel stands still.",
+        "warmer": "The base is warmer than the room: clockwise, the air gives off work.",
+        "colder": "The base is colder than the room: anticlockwise, the air gives off work.",
+        "same": "The base is as warm as the room: the air gives off no work.",
+        "plate": "Temperature under the engine",
+        "plate_hint": "The lower plate takes it on at once; the upper one stays at the room's 20 °C.",
+        "marks": {
+          "ice": "Ice",
+          "hand": "Hand",
+          "water": "Hot water"
+        }
+      },
+      "figures": {
+        "speed": "Speed",
+        "rpm": "rpm",
+        "work": "Work per turn",
+        "steady": "Speed in the long run",
+        "carnot": "Carnot's limit",
+        "ideal": "Ideal Stirling cycle",
+        "power": "Power in the long run"
+      },
+      "change": {
+        "title": "Change the engine",
+        "hint": "How far the piston lags behind the displacer, how far it moves, how much air is left beside the displacer, and how hard the bearings and the piston rub. The temperature under the engine stays as you set it above.",
+        "phase": "Piston behind the displacer",
+        "phase_hint": "A quarter turn, 90°, gives the most work; 30° or 150° half of it, 0° and 180° none.",
+        "stroke": "Piston's stroke",
+        "stroke_hint": "Twice the stroke, nearly twice the work per turn.",
+        "clearance": "Air above and below the displacer",
+        "clearance_hint": "This air is only pushed to and fro and damps the change of pressure: without it 46.3 mJ a turn, with 3 mm 26.8 mJ.",
+        "friction": "Friction of bearings and piston",
+        "friction_hint": "Only when a turn's work pays for this friction does the engine keep running.",
+        "volumes": "The displacer moves {{displacer}} cm³ of air, the piston {{piston}} cm³; {{dead}} cm³ are left above and below the displacer each.",
+        "starts": "The engine keeps running when it is colder than {{below}} °C under it, or warmer than {{above}} °C.",
+        "never": "Between −40 and 150 °C the work never pays for the friction: the engine stays still."
+      },
+      "model": {
+        "intro": "The engine holds a closed amount of air in two spaces: below the displacer, where it is as warm as the lower plate, and above it with the piston's cylinder, where it is as warm as the room. The displacer and the piston move up and down with the crank, the piston a quarter turn later.",
+        "volumes": "This is how large the two spaces are at the crank angle θ. The displacer only moves air from one space to the other; the piston alone changes the whole volume, by 4 %: from 78.5 to 81.8 cm³.",
+        "pressure": "The gas law for both spaces, with the same pressure p in both: warm air presses harder than cold. When the air is mostly down at the hot plate, the pressure rises. This is how Gustav Schmidt reckoned, with air that takes each space's temperature at once. On hot water (80 °C) the pressure swings between 939 and 1093 hPa; its mean is the room's, 1013 hPa, because the piston is not quite tight.",
+        "work": "The work of one turn is the area of the loop that pressure and volume trace together: on the way out the air pushes the piston, on the way back the piston pushes the air. On hot water 37.2 mJ a turn are left.",
+        "carnot": "The efficiency is the work over the heat the air takes in below. No engine between two temperatures gets past Carnot's limit: 17.0 % on hot water at 80 °C, 6.8 % on ice. The model reaches it exactly, because it assumes that the heat the air gives up on its way to the cold plate comes back on its way back. A real desk engine reaches only a fraction of it.",
+        "ideal": "For comparison, the ideal Stirling cycle between the same volumes: all the air warm while it expands, all of it cold while it is compressed. It would give 61.0 mJ; the crank's smooth motions manage 61 % of that.",
+        "ice": "On ice the lower plate is colder than the room, and everything turns round: the air is cold while the piston goes out and warm while it comes back. A clockwise turn then costs work, −14.2 mJ. Anticlockwise it is just the other way: the engine runs backwards."
+      },
+      "symbols": {
+        "vu": "volume below the displacer, at the lower plate's temperature",
+        "vo": "volume above the displacer and in the cylinder, at the room's temperature",
+        "vd": "air left above and below the displacer",
+        "v_displacer": "volume the displacer moves",
+        "v_piston": "volume the piston sweeps",
+        "theta": "crank angle; at 0 the displacer is down",
+        "phi": "how far the piston lags behind the displacer, a quarter turn",
+        "p": "the air's pressure, the same in both spaces",
+        "mr": "amount of air in the engine times the gas constant",
+        "tu": "temperature of the lower plate, absolute",
+        "to": "temperature of the room and the upper plate, absolute",
+        "w": "work per turn",
+        "v": "the air's whole volume, V_u + V_o",
+        "eta": "efficiency",
+        "qu": "heat the air takes in below, per turn",
+        "w_ideal": "work per turn of the ideal Stirling cycle",
+        "v_extremes": "the air's largest and smallest volume",
+        "omega": "the flywheel's angular speed",
+        "t": "time",
+        "i": "the flywheel's moment of inertia",
+        "p0": "the room's pressure behind the piston",
+        "tau_r": "dry friction of bearings and piston",
+        "b": "brake that grows with the speed",
+        "omega_bar": "mean angular speed once the wheel has settled"
+      },
+      "computed": {
+        "system": "The model's air follows the crank without delay: its pressure depends on the crank angle alone. What moves in time is the flywheel. The air pushes the piston against the room's air behind it, and friction brakes.",
+        "flywheel": "The flywheel as an equation: the air's pressure turns it through the crank, the dry friction τ_R brakes equally hard at any speed, the brake b the harder the faster it turns. Standing still, it is held by the dry friction as long as the air presses less.",
+        "steps": "The page steps the flywheel a millisecond at a time with the classical Runge–Kutta method, in your browser, with the same formulas as the page's engine. A turn's work it sums over 360 steps of the crank (the trapezoid rule); for a smooth curve that repeats, that is exact to the last digits, the same as Schmidt's closed formula.",
+        "steady": "After a few seconds the wheel has settled: a turn's work then just pays for the friction. If it turned quite evenly, this would be its speed: on hot water 148 turns a minute, 90 % of it after some 6 s; on a hand 24; on ice 48, backwards. Under 4.6 K of difference from the room the work does not pay for the dry friction: the engine stays still.",
+        "left_out": "Left out: that the air takes time to warm and cool – in a real engine it cannot keep up with fast turns, and that limits its speed more than the bearings do; here the brake b stands in for it. That the displacer does not give back all the heat the air gives up on its way: a real engine loses it and reaches only a fraction of Carnot's efficiency. In the model the plates take the warmth of what the engine stands on at once; a real one needs a while. Further: air that escapes past the piston within a turn; the slant of the connecting rods (the motions are pure sines); the flywheel's wobble."
+      },
+      "sweet": {
+        "loop": "The trick: the piston goes out while the air is mostly down at the warm plate and presses hard, and it comes back while the air is mostly up at the cold plate and presses lightly. Going out it gains more than it pays coming back. That is why it lags a quarter turn behind the displacer: the displacer sends the air to the warm plate just before the piston goes out.",
+        "order": "On ice warm and cold are swapped. Clockwise, the pressure then comes at the wrong time, anticlockwise at the right one – the same crank, only turned backwards. When it is as warm under the engine as in the room, the piston gains going out exactly what it pays coming back: no work.",
+        "chart_hint": "The work of a clockwise turn and the speed in the long run against the temperature under the engine, anticlockwise negative; dashed, the ideal Stirling cycle. Around the room's temperature the work does not pay for the friction, and the engine stands.",
+        "small": "The loop is narrow: the piston changes the volume by only 4 %, the pressure swings by less than a tenth. The 37.2 mJ of a turn are little, but they come 148 times a minute: some 92 mW, which in the long run go into friction."
+      },
+      "chart": {
+        "work": "Work per turn",
+        "ideal": "Ideal Stirling cycle",
+        "speed": "Speed",
+        "work_axis": "Work",
+        "room": "Room"
+      }
+    },
+    "checks": {
+      "cases": {
+        "stirling": {
+          "work": {
+            "title": "Schmidt's formula for the work",
+            "setting": "The engine on hot water at 80 °C, the room at 20 °C, the piston a quarter turn behind the displacer.",
+            "reads": "Schmidt's isothermal analysis for an engine with two pistons (alpha type): W = Wc + We, with Wc = π·Vswc·p_mean·sin β·(√(1 − b²) − 1)/b and We = π·Vswe·p_mean·sin(β − α)·(√(1 − b²) − 1)/b.",
+            "why": "Checks the work of a turn, the loop's area: 37.25 mJ, summed on the page over 360 steps of the crank, against Schmidt's closed formula. A wrong sign of the phase or a forgotten dead volume would give another number.",
+            "step": "Urieli's formulas hold for the alpha engine; for a gamma engine like this one, one takes the equivalent sinusoidal motions. The space below the displacer is the expansion space (Vswe = V_D, Vcle = V_d). The space above it with the cylinder swings as a single sine, (V_D/2)·cos θ − (V_P/2)·cos(θ − φ) = A·cos(θ + δ): Vswc = 2A, and the expansion space leads it by α = π − δ."
+          },
+          "carnot": {
+            "title": "Carnot's efficiency",
+            "setting": "The engine on hot water at 80 °C (353.15 K), the room at 20 °C (293.15 K).",
+            "reads": "η = W/Q_H = 1 − T_C/T_H; no engine between two temperatures is more efficient.",
+            "why": "Checks the heat the air takes in below and the work, both summed over the crank: 16.99 %. Schmidt's analysis, in which the heat comes all the way back on the return, reaches Carnot's limit exactly. Putting the temperatures in °C would give 75 %."
+          },
+          "ideal": {
+            "title": "The ideal Stirling cycle",
+            "setting": "The engine on hot water at 80 °C, between its smallest and its largest volume.",
+            "reads": "W = nR·(T_H − T_C)·ln CR, with CR = V2/V1, the air's largest volume over its smallest.",
+            "why": "Checks the dashed loop and its work, 60.99 mJ: the same air, expanded all warm and compressed all cold. Schmidt's loop encloses 61 % of it.",
+            "step": "The amount of air, nR, is the engine's: from Urieli's mean pressure p_mean = MR/(s·√(1 − b²)), with the room's pressure as p_mean. V1 is the displacer's volume with both dead volumes, V2 adds the piston's."
+          },
+          "speed": {
+            "title": "The speed it settles at",
+            "setting": "The engine on hot water at 80 °C, the flywheel let go from rest.",
+            "reads": "A torque acting through an angle does the work W = ∫ τ dθ; it changes the rotational energy ½Iω².",
+            "why": "Checks the page's flywheel, stepped through time: after 30 s it turns at a mean 15.51 rad/s, 148 turns a minute. Because it speeds up and slows down twice a turn, it brakes a little more than if it ran evenly: 9 parts in 100 000, with one in a thousand allowed.",
+            "step": "Over a settled turn the rotational energy comes back to the same value. So the air's work, Schmidt's W, just pays for the friction: for an even run W = 2π·τ_R + 2π·b·ω, so ω = (W/2π − τ_R)/b."
+          },
+          "ice": {
+            "title": "Backwards on ice",
+            "setting": "The engine on ice at 0 °C, the flywheel pushed clockwise.",
+            "reads": "With dry ice cooling the upper plate instead of the lower one, the wheel spins the other way, because warm and cold are swapped.",
+            "why": "Checks the turn-round: the clockwise push dies away, the wheel turns round, and after 30 s it turns at a mean −5.02 rad/s, 48 turns a minute anticlockwise. Slower than on hot water, it swings more; that costs 0.15 %, with 0.3 % allowed.",
+            "step": "Schmidt's work of a clockwise turn is negative on ice; anticlockwise it is positive and pays for the friction: ω = −(|W|/2π − τ_R)/b."
+          }
+        }
+      },
+      "symbols": {
+        "stirling_W": "work per turn",
+        "stirling_WcWe": "work of the compression and of the expansion space per turn",
+        "stirling_Vsw": "swept volume of the compression and of the expansion space",
+        "stirling_p_mean": "mean pressure, the room's",
+        "stirling_alpha": "lead of the expansion space over the compression space",
+        "stirling_beta": "auxiliary angle from Urieli's right-angled triangle",
+        "stirling_b": "relative swing of the gas law's denominator, c/s",
+        "stirling_eta": "efficiency",
+        "stirling_QH": "heat the air takes in at the warm plate",
+        "stirling_TH": "temperature of the warm plate, absolute",
+        "stirling_TC": "temperature of the cold plate, absolute",
+        "stirling_nR": "amount of air times the gas constant",
+        "stirling_V12": "the air's smallest and largest volume",
+        "stirling_tau": "the air's torque on the crank",
+        "stirling_theta": "crank angle",
+        "stirling_omega": "the flywheel's angular speed",
+        "stirling_tau_R": "dry friction",
+        "stirling_brake": "brake that grows with the speed"
+      }
+    }
+  }
+}

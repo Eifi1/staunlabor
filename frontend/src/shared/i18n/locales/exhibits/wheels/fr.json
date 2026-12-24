@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "wheels": {
+      "at": {
+        "ride": "Un tricycle à roues carrées se trouve sur une route faite de bosses toutes pareilles. Vous pédalez, et il roule en douceur par-dessus : les essieux restent à la même hauteur tout du long – et vous avec eux.",
+        "flat": "Sur un sol plat, le même trajet serait un cahotement : le carré bascule de coin en coin, et à chaque côté il monte et descend."
+      },
+      "view": "Le tricycle sur la route, vu de côté",
+      "play": {
+        "title": "Le tricycle sur la route à bosses",
+        "hint": "Poussez le tricycle avec la souris ou le doigt, ou laissez-le rouler. Changez de roue et de route, et affichez la trace de l’essieu.",
+        "wheel": "Roue",
+        "shapes": {
+          "triangle": "Triangle",
+          "square": "Carré",
+          "pentagon": "Pentagone",
+          "hexagon": "Hexagone"
+        },
+        "road": "Route",
+        "roads": {
+          "catenary": "Bosses",
+          "flat": "Plate"
+        },
+        "trace": "Trace de l’essieu",
+        "trace_hint": "Dessine le chemin de l’essieu avant et, en tirets, la hauteur à laquelle il reste sur les bosses.",
+        "caption": "Les deux roues roulent sans glisser, chacune à sa place sur la route ; le cadre relie leurs essieux. Un point marque un coin de la roue.",
+        "stuck": "Un triangle resterait coincé : son coin s’enfonce jusqu’à {{cut}} cm dans la bosse suivante avant d’atteindre son creux. Le dessin laisse passer la roue et colore ce qui est dans la route.",
+        "level": "L’essieu reste à la même hauteur, {{height}} cm au-dessus des creux : le tricycle roule en douceur.",
+        "level_stuck": "L’essieu resterait à la même hauteur, {{height}} cm au-dessus des creux – si le triangle ne restait pas coincé dans les bosses.",
+        "bobs": "L’essieu monte et descend de {{bob}} cm à chaque côté : le tricycle cahote.",
+        "along": "Position de l’essieu avant",
+        "axle": "Hauteur de l’essieu avant",
+        "turn": "Rotation de la roue avant",
+        "bob": "Montée et descente de l’essieu",
+        "cut": "Coin dans la route"
+      },
+      "change": {
+        "title": "Modifier la roue",
+        "hint": "Rendez les roues plus grandes ou plus petites. Les bosses grandissent avec elles : chaque roue a sa propre route.",
+        "inradius": "Essieu–côté",
+        "inradius_hint": "De l’essieu au milieu d’un côté, a ; pour le carré, la moitié du côté."
+      },
+      "figures": {
+        "side": "Côté",
+        "corner": "Essieu–coin",
+        "bump_length": "Longueur d’une bosse",
+        "bump_height": "Hauteur d’une bosse",
+        "arc": "Arc d’une bosse",
+        "flat_bob": "Montée et descente sur sol plat",
+        "valley": "Angle dans un creux"
+      },
+      "model": {
+        "intro": "Une roue qui ne glisse pas tourne à chaque instant autour du point où elle touche la route. Pour que l’essieu avance à l’horizontale, ce point doit se trouver juste au-dessous de lui – et deux choses doivent concorder : jusqu’où la roue descend sous l’essieu, et à quelle profondeur se trouve la route à cet endroit.",
+        "reach": "Jusqu’où un côté descend à la verticale sous l’essieu quand la roue a tourné de φ depuis la position où ce côté est à plat en bas : a quand il est à plat, davantage à mesure que la roue bascule vers un coin.",
+        "road": "La route : une bosse en forme de chaînette renversée, la courbe d’une chaîne suspendue. On mesure depuis la hauteur de l’essieu, x depuis le milieu de la bosse ; là, la route est à a sous l’essieu, plus loin elle est plus basse.",
+        "roll": "Sans glisser, il se déroule autant de côté que de route parcourue : sur le côté, a·tan φ de son milieu au point de contact ; sur la route, l’arc a·sinh(x/a) depuis le sommet. Donc tan φ = sinh(x/a), et la roue descend alors exactement aussi bas que la route : a/cos φ = a·cosh(x/a). L’essieu reste à la même hauteur.",
+        "cut": "Une bosse s’arrête là où son arc mesure un demi-côté. La route y monte sous l’angle 180°/n, et deux bosses se rejoignent dans un creux exactement sous l’angle que la roue a à un coin : le coin s’y loge pendant que le côté suivant se pose. Pour tout polygone de même a, c’est la même chaînette, seulement coupée plus court quand il a plus de côtés.",
+        "flat": "Sur un sol plat, la roue repose sur un coin et bascule par-dessus : l’essieu décrit un arc de cercle autour de ce coin, entre a, quand un côté est à plat, et R, quand le coin est juste en dessous. Il monte et descend de R − a – exactement la hauteur d’une bosse."
+      },
+      "symbols": {
+        "r": "jusqu’où la roue descend à la verticale sous l’essieu",
+        "a": "de l’essieu au milieu d’un côté (rayon inscrit) ; pour le carré, la moitié du côté",
+        "phi": "rotation de la roue depuis la position où un côté est à plat en bas",
+        "y": "hauteur de la route, mesurée depuis l’essieu ; négative : en dessous",
+        "x": "position sur la route, depuis le milieu de la bosse",
+        "s": "longueur de l’arc depuis le sommet de la bosse jusqu’à la position x",
+        "x1": "demi-longueur d’une bosse, du sommet au creux",
+        "n": "nombre de côtés de la roue",
+        "h": "hauteur de l’essieu au-dessus du sol plat",
+        "R": "de l’essieu à un coin (rayon circonscrit)",
+        "xE": "position du coin sur lequel la roue repose"
+      },
+      "sweet": {
+        "reach": "L’astuce est dans la roue elle-même : jusqu’où elle descend sous l’essieu dépend de combien elle est basculée. Avec un côté à plat, c’est {{inradius}} cm ; posée sur un coin, {{corner}} cm. Sur un sol plat, l’essieu monte et descend donc de {{bob}} cm à chaque côté.",
+        "road": "La route à bosses compense exactement cela : là où la roue descend plus bas, la route est plus basse, d’autant exactement. Chaque bosse a {{height}} cm de haut – ce dont l’essieu monterait et descendrait sur sol plat – et {{length}} cm de long. Son arc mesure {{arc}} cm : exactement un côté de la roue.",
+        "same": "Pour le triangle, le calcul tombe tout aussi juste, mais la roue ne tient pas sur sa route : avant qu’un coin n’atteigne son creux, il le dépasse et s’enfonce de {{cut}} cm dans la bosse suivante. Un vrai triangle y resterait coincé. À partir de quatre côtés, rien de la roue ne s’approche de la route plus que le côté sur lequel elle roule."
+      },
+      "chart": {
+        "hint": "Votre roue sur deux bosses : jusqu’où elle descend sous l’essieu, à quelle hauteur se trouve la route en dessous, et la somme des deux, la hauteur de l’essieu – elle reste la même. En tirets : l’essieu de la même roue sur sol plat.",
+        "reach": "Roue sous l’essieu",
+        "road": "Route",
+        "axle": "Essieu sur les bosses",
+        "flat": "Essieu sur sol plat",
+        "height": "Hauteur au-dessus des creux",
+        "along": "Distance"
+      },
+      "computed": {
+        "system": "Il n’y a ici aucune équation différentielle à résoudre : tout est géométrie, en formules fermées. Pour chaque position de l’essieu, la page calcule sur quelle bosse repose la roue, quelle part de son côté s’est déjà déroulée, de combien elle a tourné et à quelle hauteur se trouve son essieu. Que l’essieu reste à la même hauteur est un résultat, pas une hypothèse : la hauteur vient de celle de la route et de la position du côté, et sur toute autre courbe elle varierait.",
+        "drawing": "Le dessin pose chaque roue séparément sur la route, l’avant là où vous poussez le tricycle, l’arrière un peu derrière, et tend le cadre entre leurs essieux. Quand le tricycle roule, il avance régulièrement, comme si quelqu’un pédalait régulièrement. Si une roue entame la route, la page le vérifie arête par arête : pour chaque côté droit, elle cherche, au-dessus de chaque bosse, l’endroit où il s’en approche le plus.",
+        "check": "Les tests de la page vérifient, pour des roues de 3 à 12 côtés, que l’essieu reste à la même hauteur sur les bosses à 10⁻¹⁴ près, que l’arc d’une bosse, mesuré le long de la route dessinée, est aussi long qu’un côté, et qu’à partir de quatre côtés rien de la roue n’entame la route. Le calcul se fait dans votre navigateur, avec les mêmes formules que le moteur de calcul du site.",
+        "left_out": "Laissé de côté : tout sauf la géométrie. La roue ne glisse jamais, roue et route ne cèdent pas, et l’allure est un pédalage régulier, pas un calcul de forces. À allure régulière, la roue tourne plus vite sur un sommet que dans un creux – le carré, dans un creux, à 71 % seulement –, et les jambes sur les pédales devraient le compenser. Et les roues doivent être en phase avec la route, un côté sur un sommet ou un coin dans un creux ; une roue posée de travers ne s’adapte nulle part."
+      }
+    },
+    "checks": {
+      "cases": {
+        "wheels": {
+          "road": {
+            "title": "La route pour le carré",
+            "setting": "Le carré de la page, de 40 cm de côté (20 cm de l’essieu au côté), sur ses bosses.",
+            "reads": "Une roue carrée roule en douceur si le sol est fait de chaînettes renversées de forme régulière, de la bonne taille et de la bonne courbure. Pour le carré de côté 2, c’est la chaînette y = −cosh x, coupée en x = ±sinh⁻¹ 1 ; pour un polygone, y = −A·cosh(x/A) avec A = r, le rayon inscrit.",
+            "why": "Vérifie la route que dessine la page : une bosse va de −a·sinh⁻¹ 1 à +a·sinh⁻¹ 1, elle mesure donc 2 · 20 cm · ln(1 + √2) = 35,25 cm. À la main, sinh⁻¹ 1 s’écrit ln(1 + √2) ; la page calcule arsinh(tan 45°).",
+            "step": "La source donne le carré de côté 2, soit a = 1. Toutes les chaînettes sont la même courbe, seulement agrandie : pour a = 20 cm, c’est y = −a·cosh(x/a), coupée en x = ±a·sinh⁻¹ 1, comme le dit la deuxième formule de la source avec A = r = a."
+          },
+          "arc": {
+            "title": "Un arc aussi long qu’un côté",
+            "setting": "Le carré de la page sur ses bosses.",
+            "reads": "Comme chaque tronçon de chaînette de la route est exactement aussi long qu’un côté du carré, les coins roulent toujours sur les points bas de la route et les milieux des côtés sur les points hauts.",
+            "why": "Vérifie que la roue roule sans glisser : la page mesure l’arc de la route dessinée sur une bosse, de creux à creux, comme somme de nombreuses cordes courtes – sans formule pour l’arc, seulement à partir des hauteurs. Il mesure 40 cm, comme un côté, à 10⁻⁹ près."
+          },
+          "level": {
+            "title": "L’essieu reste à la même hauteur",
+            "setting": "Le carré de la page sur ses bosses.",
+            "reads": "Où que se trouve la roue sur la route, son centre est toujours à la même distance au-dessus de la table. Le cercle circonscrit d’un carré passe par ses quatre sommets ; son rayon est R = ℓ/√2.",
+            "why": "Vérifie la hauteur de l’essieu en de nombreux points sur deux bosses, telle que la page pose la roue : même le point le plus éloigné est à 28,28 cm, à 10⁻¹² près.",
+            "step": "Avec un coin dans un creux, ce coin est juste sous l’essieu, à la distance du rayon circonscrit R = ℓ/√2 = 40 cm/√2 = 28,28 cm. D’après la première source, cette distance est partout la même."
+          },
+          "flat": {
+            "title": "Sur sol plat : ça monte et ça descend",
+            "setting": "Le carré de la page sur sol plat.",
+            "reads": "Le centre du cercle inscrit est le centre du carré, son rayon r = ℓ/2. Le cercle circonscrit passe par les quatre sommets ; son rayon est R = ℓ/√2.",
+            "why": "Vérifie de combien l’essieu monte et descend sur sol plat pendant qu’un côté roule : 28,28 cm − 20 cm = 8,28 cm. C’est exactement la hauteur des bosses de la route.",
+            "step": "Avec un côté à plat sur le sol, l’essieu est au-dessus à la hauteur du rayon inscrit ℓ/2 ; quand la roue bascule sur un coin, ce coin passe une fois juste sous l’essieu, à la distance du rayon circonscrit ℓ/√2. La différence est la montée et la descente : ℓ/√2 − ℓ/2 = (√2 − 1)·a."
+          },
+          "hexagon": {
+            "title": "La route pour l’hexagone",
+            "setting": "Un hexagone, à 20 cm de l’essieu au milieu d’un côté, sur ses bosses.",
+            "reads": "Pour un n-gone régulier, la route est la chaînette y = −A·cosh(x/A) avec A = r = R·cot(π/n), r le rayon inscrit, chaque côté de longueur 2R. Sans glissement, les arcs de la roue et de la route entre des points de contact correspondants sont égaux. La longueur d’arc de la chaînette est s = a·sinh(x/a). Les roues peuvent être n’importe quel polygone régulier sauf un triangle.",
+            "why": "Vérifie que la page coupe correctement la route pour tout polygone : une bosse de l’hexagone mesure a·ln 3 = 21,97 cm, moins que les 23,09 cm d’un côté, parce que la route est courbe.",
+            "step": "Un demi-côté mesure R = a·tan 30° = a/√3 et roule sur une demi-bosse : a·sinh(x₁/a) = a/√3. Donc x₁ = a·sinh⁻¹(1/√3) = a·ln(1/√3 + 2/√3) = a·ln √3, et la bosse entière mesure 2x₁ = a·ln 3."
+          },
+          "triangle": {
+            "title": "Le triangle reste coincé",
+            "setting": "Un triangle, à 20 cm de l’essieu au milieu d’un côté, sur ses bosses ; le tricycle là où un coin est le plus enfoncé dans une bosse.",
+            "reads": "Le mouvement est régulier en ce sens que le centre suit une droite ; mais pour le triangle équilatéral, on ne pourrait construire aucun modèle réel, car les sommets resteraient « coincés » dans les ornières. Les roues peuvent être n’importe quel polygone régulier sauf un triangle.",
+            "why": "Vérifie de combien le coin du triangle s’enfonce dans la bosse suivante : 1,90 cm, presque un dixième de a. La page cherche l’endroit le plus profond arête par arête sur toute la roue ; à la main, on suit seulement le chemin du coin avant, point par point sur une demi-bosse.",
+            "step": "L’essieu reste à 2a au-dessus des creux (le rayon circonscrit du triangle) ; la roue a tourné de φ, avec tan φ = sinh(x/a) d’après la longueur d’arc de la chaînette. Le coin avant est alors à −30° − φ, à 2a de l’essieu. La bosse suivante a son sommet en 2x₁ avec a·sinh(x₁/a) = a·√3, un demi-côté, donc x₁ = a·ln(√3 + 2) ; elle se trouve à 2a − a·cosh((x − 2x₁)/a) au-dessus des creux. La profondeur maximale du coin en dessous est l’entaille."
+          }
+        }
+      },
+      "symbols": {
+        "wheels_y": "hauteur de la route, mesurée depuis l’essieu",
+        "wheels_x": "position sur la route, depuis le milieu d’une bosse",
+        "wheels_a": "de l’essieu au milieu d’un côté (rayon inscrit)",
+        "wheels_bump": "longueur d’une bosse le long de la route",
+        "wheels_arc": "longueur de l’arc d’une bosse",
+        "wheels_side": "côté de la roue",
+        "wheels_axle": "hauteur de l’essieu au-dessus des creux",
+        "wheels_R": "de l’essieu à un coin (rayon circonscrit)",
+        "wheels_r": "de l’essieu au milieu d’un côté (rayon inscrit)",
+        "wheels_bob": "montée et descente de l’essieu sur sol plat",
+        "wheels_x1": "demi-longueur d’une bosse, du sommet au creux",
+        "wheels_cut": "profondeur à laquelle le coin s’enfonce dans la bosse suivante",
+        "wheels_corner_pos": "position du coin avant",
+        "wheels_phi": "rotation de la roue depuis la position où un côté est à plat en bas"
+      }
+    }
+  }
+}

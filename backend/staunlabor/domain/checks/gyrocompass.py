@@ -5,7 +5,7 @@ his words and in the Anschütz table he quotes; German Wikipedia's 5 degrees at 
 the 1910 wheel against Chalmers' 145 grains at an inch; and one damped swing against the closed form (derived).
 
 There is no route: the page draws the browser port (``simulate/gyrocompass.ts``), held to this engine by
-``engine-cases.json``. The expected values are worked from the sources' numbers, never by the engine.
+``simulate/cases``. The expected values are worked from the sources' numbers, never by the engine.
 """
 
 from __future__ import annotations

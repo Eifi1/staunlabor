@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "boomerang": {
+      "at": {
+        "wood": "Un boomerang se lance presque debout, non à plat comme un frisbee, et en tournant vite. Il décrit une courbe vers la gauche, se penche de plus en plus en chemin et finit par revenir à la main en flottant. Pour les gauchers, il en existe un en miroir.",
+        "origin": "Le mot vient d’une langue aborigène de la région de Sydney ; les Dharawal nommaient ainsi le bâton de jet qui revient. La plupart des bâtons de chasse des peuples aborigènes ne revenaient pas. Ils volaient tout droit.",
+        "you": "Ici, vous lancez une croix de deux ailes, de 70 g et de 30 cm d’envergure. Vous choisissez la vitesse, la rotation et l’inclinaison. La trajectoire est calculée, avec un modèle simple et sans vent."
+      },
+      "view_flight": "Le lancer vu de dessus et de côté, et le boomerang vu de derrière",
+      "view_lean": "L’inclinaison du boomerang au cours du vol",
+      "view_trick": "Le boomerang en rotation vu de côté et son cercle vu de dessus",
+      "play": {
+        "title": "Lancez",
+        "hint": "Déplacez un curseur, et le lancer recommence. Cherchez ce qui empêche le boomerang de revenir.",
+        "good": "Bon lancer",
+        "flat": "À plat",
+        "slack": "Peu de rotation",
+        "stick": "Sans profil d’aile",
+        "speed": "Vitesse",
+        "speed_hint": "La vitesse à laquelle le boomerang quitte la main. Pour comparer : 20 m/s font 72 km/h.",
+        "spin": "Rotation",
+        "spin_hint": "Tours par seconde au lancer.",
+        "lean": "Inclinaison au lancer",
+        "lean_hint": "0° est debout, 90° à plat. La pointe du haut penche vers l’extérieur, loin de la tête.",
+        "climb": "Vers le haut",
+        "climb_hint": "De combien on lance au-dessus de l’horizontale.",
+        "mass": "Masse",
+        "mass_hint": "Les boomerangs de sport pèsent en général de 70 à 110 g. Plus lourd veut dire un cercle plus grand.",
+        "lift": "Coefficient de portance",
+        "lift_hint": "Combien les ailes portent, rapporté à tout le cercle qu’elles balaient. 0 est un bâton sans profil d’aile. Le 0,2 du début est choisi, pas mesuré.",
+        "far_tile": "Distance maximale",
+        "high_tile": "Hauteur maximale",
+        "radius_tile": "Rayon du cercle",
+        "no_circle": "Sans profil d’aile, pas de cercle.",
+        "circle_spin_tile": "Rotation pour le cercle",
+        "lift_tile": "Portance au lancer",
+        "lift_note": "Poids : {{weight}} N",
+        "top_tile": "Air à la pointe du haut",
+        "top_note": "À celle du bas : {{bottom}} m/s",
+        "caption": "À gauche, le lancer va vers le haut du dessin ; de côté, vers la droite. Le cercle en tirets est votre portée, 2 m. Le boomerang est dessiné plus grand et tourne ici bien plus lentement que dans le calcul ; le temps est réel.",
+        "status": {
+          "caught": "Il revient : après {{t}} s, il est à votre portée, penché de {{lean}}°. Au plus loin, il était à {{far}} m.",
+          "landed": "Il ne revient pas : après {{t}} s, il est au sol, à {{miss}} m de vous.",
+          "aloft": "Après {{t}} s, il vole encore, à {{miss}} m de vous. Le calcul s’arrête ici."
+        }
+      },
+      "scene": {
+        "above": "De dessus",
+        "side": "De côté",
+        "behind": "De derrière : penché de {{lean}}°",
+        "grid": "Grille : {{every}} m",
+        "lift": "Portance",
+        "weight": "Poids"
+      },
+      "chart": {
+        "caption": "L’inclinaison du lancer à la fin : 0° debout, 90° à plat. Au-dessous de 0°, le côté qui porte regarde vers le bas.",
+        "axis": "Secondes après le lancer"
+      },
+      "trick": {
+        "caption": "À gauche, le boomerang vole vers la droite : à quelle vitesse l’air atteint la pointe du haut et celle du bas, et la part de portance de chaque moitié. À droite, son cercle vu de dessus, sans poids ni traînée."
+      },
+      "model": {
+        "intro": "Le boomerang est ici une croix de deux ailes. Il tourne si vite qu’on peut faire la moyenne sur un tour : il agit comme un disque qui porte. C’est ainsi que calculaient Felix Hess, qui étudia ce vol dans les années 1970, et Hugh Hunt à Cambridge, dont viennent les formules jusqu’au rayon.",
+        "strip": "La portance d’un petit morceau d’aile croît avec le carré de la vitesse à laquelle l’air l’atteint. En haut, à θ = 90°, le vol et la rotation s’ajoutent ; en bas, ils se retranchent.",
+        "disc": "Tous les morceaux ensemble : une force perpendiculaire au disque et un moment qui veut faire basculer le bord supérieur.",
+        "disc_numbers": "À 20 m/s et 20 tours par seconde, l’air atteint la pointe du haut à 38,8 m/s, celle du bas à 1,2 m/s seulement. La moitié supérieure fournit donc 92 % de la portance. En tout, cela fait 3,3 N, pour un poids de 0,7 N.",
+        "gyro": "La réponse d’un gyroscope : le moment ne le renverse pas, il fait tourner son axe de côté, d’autant plus lentement qu’il tourne vite.",
+        "circle": "Si l’axe tourne exactement aussi vite que la trajectoire se courbe, on obtient un cercle. Le moment croît avec la vitesse fois la rotation. Les deux se simplifient : le rayon ne dépend que du boomerang et de l’air.",
+        "circle_numbers": "Pour le boomerang de cette page, cela fait 5,4 m, et à 20 m/s un tour dure 1,7 s. Une masse double donne un rayon double, une portance double la moitié.",
+        "flick": "Pour que la force impose exactement ce cercle, les pointes doivent tourner √2 fois plus vite que le boomerang ne vole. Hunt appelle cela le coup de poignet.",
+        "flick_numbers": "À 20 m/s, ce serait 30 tours par seconde. La page lance avec 20. Le boomerang sort alors un peu de la courbe, l’air l’atteint plus en biais, et il porte davantage.",
+        "over": "Pourquoi se penche-t-il ? Surtout à cause du poids : le boomerang descend, sa trajectoire pointe vers le bas, et l’axe, qui suit la trajectoire, se redresse. De plus, les ailes arrière volent dans un air que celles de devant ont déjà troublé. La portance s’exerce donc un peu en avant du centre, ici de 6 mm. Sans ces 6 mm, il ne serait penché, dans ce calcul, que de 36° au lieu de 50° après 5,8 s."
+      },
+      "computed": {
+        "intro": "Dans l’espace, le boomerang ne vole pas exactement dans son plan. S’il se déplace aussi en travers, l’angle sous lequel l’air atteint les ailes change, et la portance avec lui.",
+        "incidence": "La force F ci-dessus, complétée : si le boomerang se déplace vers son côté porteur, il porte moins ; s’il en est écarté, il porte plus. Le moment M change de la même façon. Ce complément a été établi pour cette page.",
+        "system": "Trois équations pour tout le vol : ce qui accélère le centre, ce qui fait tourner l’axe et ce qui freine la rotation.",
+        "solved": "La page calcule cela par la méthode de Runge-Kutta toutes les 5 ms, à partir du lancer à 1,7 m de hauteur. Elle s’arrête quand le boomerang est au sol, après 20 s, ou quand il a été à au moins 3 m et se trouve de nouveau à portée : à moins de 2 m et au-dessous de 2,5 m.",
+        "chosen": "Trois nombres sont choisis et non mesurés : comment la portance croît avec l’angle de l’air (0,6), la traînée (0,015) et de combien la portance s’exerce en avant (0,04 de la longueur de l’aile). Avec le coefficient de portance de 0,2, ils sont choisis pour qu’un lancer ordinaire revienne. Les trajectoires sont donc un exemple. De ces nombres, la règle du rayon n’a besoin que du coefficient de portance.",
+        "left_out": "Laissé de côté : le vent. Le boomerang habituel à deux bras coudés, qui porte inégalement en tournant. Le décrochage, quand l’air arrive trop en biais ; c’est sans doute pourquoi il accélère ici trop vite un boomerang peu tourné, de 10 à 31 tours par seconde en un tiers de seconde. Et le fait que l’air atteint en partie les ailes du bas par l’arrière ; les formules de Hunt le comptent comme s’il venait de l’avant."
+      },
+      "sweet": {
+        "answer": "Parce qu’il est à la fois aile et gyroscope. La moitié du haut tourne vers l’avant, contre le vent de son vol, celle du bas vers l’arrière. En haut, l’air est donc plus rapide, et en haut il porte davantage. Une planche basculerait. Un gyroscope s’esquive : la poussée du haut n’agit qu’un quart de tour plus tard, à l’avant. Le bord avant tourne ainsi vers la gauche, la portance continue de tirer vers le centre, et la trajectoire se referme en cercle.",
+        "circle": "Le plus surprenant : le lancer plus fort ne l’emmène guère plus loin. Ce qui le fait tourner croît aussi avec la vitesse, et dans le modèle le plus simple le cercle garde exactement la même taille. Avec le poids et la traînée, cela reste à peu près vrai : à 12 m/s, le boomerang va ici à 10 m, à 24 m/s à 11 m. Les vrais boomerangs de sport vont en général à 20 à 40 m ; celui-ci décrit un cercle plus serré.",
+        "needs": "S’il manque une chose, il ne revient pas. Dans ce modèle, lancé à plat, il monte à 9 m et retombe à 9 m de vous. Avec 10 tours par seconde seulement, il est au sol à 7 m. Sans profil d’aile, il ne reste qu’un bâton qui tombe à 16 m après 0,9 s."
+      },
+      "symbols": {
+        "dF": "portance d’un morceau d’aile",
+        "rho": "masse volumique de l’air, 1,225",
+        "C": "coefficient de portance, rapporté à l’aire du cercle",
+        "U": "vitesse de l’air à cet endroit",
+        "dA": "aire du morceau",
+        "V": "vitesse du vol",
+        "theta": "angle de l’aile dans sa rotation, 90° est en haut",
+        "omega": "vitesse de rotation",
+        "r": "distance au centre",
+        "F": "portance, perpendiculaire au disque",
+        "M": "moment qui veut faire basculer le bord supérieur",
+        "a": "longueur d’une aile du centre à la pointe, 0,15",
+        "J": "moment d’inertie de la croix",
+        "Omega": "vitesse à laquelle l’axe tourne de côté",
+        "m": "masse",
+        "R": "rayon du cercle",
+        "tip": "vitesse des pointes due à la rotation",
+        "u": "vitesse dans le plan du disque",
+        "w": "vitesse en travers, vers le côté porteur",
+        "S": "de combien le coefficient de portance croît avec l’angle de l’air, 0,6 par radian",
+        "v": "vitesse du centre ; avec un point, sa variation",
+        "nn": "direction de l’axe, vers le côté porteur",
+        "e": "direction du vol dans le plan du disque",
+        "D": "traînée",
+        "g": "accélération de la pesanteur, vers le bas",
+        "eps": "de combien la portance s’exerce en avant du centre, en part de a, 0,04",
+        "Q": "moment qui freine la rotation"
+      }
+    },
+    "checks": {
+      "cases": {
+        "boomerang": {
+          "radius": {
+            "title": "Le rayon du cercle : 5,39 m",
+            "setting": "Le lancer du début : 70 g, coefficient de portance 0,2.",
+            "reads": "L’équation 7 de Hunt, calculée à la main avec le moment d’inertie d’une croix.",
+            "why": "Vérifie la règle sur laquelle repose la page. On compare la case « Rayon du cercle »."
+          },
+          "any_throw": {
+            "title": "Deux fois moins vite, le même cercle",
+            "setting": "Le même boomerang à 10 m/s et 30 tours par seconde.",
+            "reads": "Hunt : le rayon ne dépend ni de la rotation ni de la vitesse. Il reste donc 5,39 m.",
+            "why": "Vérifie que la page ne montre pas seulement la formule finie : la vitesse est divisée par la rotation de l’axe, qui résulte de la portance et de la rotation du boomerang."
+          },
+          "lift": {
+            "title": "La portance au lancer : 3,27 N",
+            "setting": "20 m/s et 20 tours par seconde, 70 g.",
+            "reads": "L’équation 5 de Hunt, calculée à la main.",
+            "why": "Vérifie la force qui tire le boomerang dans sa courbe."
+          },
+          "flick": {
+            "title": "La rotation pour le cercle parfait",
+            "setting": "15 m/s.",
+            "reads": "L’équation 8 de Hunt : les pointes tournent √2 fois plus vite que le boomerang ne vole.",
+            "why": "Vérifie la case « Rotation pour le cercle » : 22,5 tours par seconde."
+          },
+          "strips": {
+            "title": "Un vol entier, morceau d’aile par morceau d’aile",
+            "setting": "Un boomerang lourd de 120 g, qui ne revient pas.",
+            "reads": "La portance et la traînée de 48 morceaux d’aile, calculées une à une et additionnées, à chaque pas de temps, jusqu’au sol.",
+            "why": "Vérifie les formules moyennées avec leur complément, et le vol calculé. On compare la distance maximale, 13,1 m.",
+            "step": "Force et moment additionnés comme des flèches dans l’espace, le moment cinétique suivi comme une flèche, pas de 5 ms."
+          }
+        }
+      },
+      "symbols": {
+        "boomerang_R": "rayon du cercle",
+        "boomerang_J": "moment d’inertie de la croix",
+        "boomerang_rho": "masse volumique de l’air",
+        "boomerang_C": "coefficient de portance",
+        "boomerang_a": "longueur d’une aile",
+        "boomerang_m": "masse",
+        "boomerang_V": "vitesse du vol",
+        "boomerang_Omega": "vitesse à laquelle l’axe tourne de côté",
+        "boomerang_F": "portance",
+        "boomerang_omega": "vitesse de rotation",
+        "boomerang_n": "tours par seconde",
+        "boomerang_dF": "portance d’un morceau d’aile",
+        "boomerang_U": "vitesse de l’air à cet endroit",
+        "boomerang_dA": "aire du morceau"
+      }
+    }
+  }
+}

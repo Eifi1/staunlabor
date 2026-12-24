@@ -9,6 +9,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/silence";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RunPauseButton, SoundSwitch } from "./play-controls";
@@ -70,6 +71,7 @@ export function SilencePage() {
   return (
     <ExhibitFrame
       exhibit="silence"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.silence.at.phones")}</p>

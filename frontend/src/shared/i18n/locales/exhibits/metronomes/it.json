@@ -1,0 +1,133 @@
+{
+  "experiments": {
+    "metronomes": {
+      "at": {
+        "board": "Su un’asse leggera stanno cinque metronomi, tutti regolati sullo stesso tempo. L’asse poggia su due lattine vuote e può rotolare di lato. I metronomi vengono avviati uno dopo l’altro, in momenti qualsiasi.",
+        "agree": "All’inizio battono in disordine. In meno di un minuto oscillano tutti a tempo, e l’asse dondola con loro. Con l’asse sul tavolo non si accordano mai."
+      },
+      "view": "L’asse su due lattine vista di fronte, con i metronomi sopra",
+      "play": {
+        "title": "Avviare i metronomi",
+        "hint": "Tocchi un metronomo per avviarlo o fermarlo. Il moto dell’asse è disegnato {{times}} volte più grande. Il cerchio mostra a che punto della sua oscillazione è ogni metronomo; la freccia è la loro media.",
+        "random": "Avviare tutti a caso",
+        "stop_all": "Fermare tutti",
+        "each": "I metronomi uno per uno",
+        "start_one": "Avviare il metronomo {{n}}",
+        "stop_one": "Fermare il metronomo {{n}}",
+        "board": "L’asse",
+        "free": "Sulle lattine",
+        "held": "Sul tavolo",
+        "dial": "A che punto della sua oscillazione è ogni metronomo, e la loro media come freccia",
+        "trace": "Quanto sono stati d’accordo nell’ultimo minuto",
+        "answer": "Ora sono d’accordo: R supera 0,99. Sul tavolo non si accordano mai da soli."
+      },
+      "figures": {
+        "order": "Accordo R",
+        "time": "Tempo",
+        "coupling": "Accoppiamento β"
+      },
+      "change": {
+        "title": "Modificare l’esperimento",
+        "hint": "Un’asse più leggera accoppia più forte. Se i tempi sono troppo distanti, i metronomi non si accordano più.",
+        "count": "Numero di metronomi",
+        "board": "Massa dell’asse",
+        "board_hint": "Senza i metronomi. Un’asse più pesante si muove meno, e l’accoppiamento si indebolisce.",
+        "spread": "Differenza di tempo",
+        "spread_hint": "Di quanto il metronomo più veloce va più rapido del più lento; gli altri stanno in mezzo."
+      },
+      "model": {
+        "intro": "James Pantaleone ha fatto questo esperimento nel 2002 con due e con sette metronomi e ne ha formulato un modello semplice. Ogni metronomo è un pendolo; lo scappamento che lo spinge è un termine che alimenta le oscillazioni piccole e frena quelle grandi.",
+        "equation": "L’equazione del metronomo i, con il tempo misurato in oscillazioni: il peso, la spinta che tiene l’oscillazione a circa 45° (θ₀ = 0,39 rad, μ = 0,010) e la forza d’inerzia dell’asse che si muove sotto il metronomo.",
+        "board": "Nulla spinge dall’esterno: il baricentro di asse e metronomi resta dov’è. Quando i pendoli vanno a destra, l’asse rotola a sinistra. β dice quanto forte lo sente ogni metronomo; per i due di Pantaleone sulla sua asse, x₀ = 0,088 cm e β = 0,011.",
+        "order": "Quanto sono d’accordo lo misura la media delle loro lancette: R = 1 quando tutti oscillano a tempo, vicino a 0 quando sono sparsi.",
+        "lock": "Per due metronomi Pantaleone ne ricava un’unica equazione per la loro differenza di fase ψ. Si ferma se Δ è abbastanza piccolo: allora il più veloce anticipa di ψ* = arcsin(μΔ/(β(3γ + β))). Per i suoi due, distanti mezzo per cento, sono 3,1°; il motore trova 3,3°."
+      },
+      "symbols": {
+        "theta": "lo scostamento del pendolo i",
+        "tau": "il tempo, contato in radianti dell’oscillazione",
+        "omega": "la pulsazione dei metronomi, 10,9 1/s (208 battiti al minuto)",
+        "delta": "di quanto il metronomo i è regolato più veloce o più lento",
+        "mu": "l’intensità della spinta",
+        "theta0": "l’angolo a cui la spinta passa a frenare: metà dello scostamento",
+        "beta": "l’accoppiamento attraverso l’asse",
+        "x": "dove si trova l’asse",
+        "mr": "la massa di un pendolo per la distanza del suo baricentro dall’asse di rotazione",
+        "M": "tutto ciò che rotola sulle lattine: asse e metronomi",
+        "g": "accelerazione di gravità, 9,81 m/s²",
+        "R": "quanto sono d’accordo, da 0 a 1",
+        "phi": "a che punto della sua oscillazione è il metronomo j",
+        "N": "il numero di metronomi in funzione",
+        "psi": "la differenza di fase dei due",
+        "gamma": "quanto la grande ampiezza rallenta il pendolo",
+        "F": "ciò che peso e spinta da soli accelerano",
+        "S": "la derivata seconda di Σ sin θⱼ: ciò che muove l’asse"
+      },
+      "sweet": {
+        "push": "Ogni battito spinge un po’ l’asse – a tempo, di circa 1,4 mm avanti e indietro –, e il moto dell’asse spinge ogni metronomo verso la stessa fase.",
+        "in_step": "Dalla posizione di partenza dell’esperimento, sulle lattine sono a tempo dopo {{seconds}} s (R sopra 0,99). Sul tavolo, R arriva al massimo a {{most}} negli stessi due minuti.",
+        "never": "Sulle lattine non si accordano in due minuti: i loro tempi sono troppo distanti per questo accoppiamento. Sul tavolo, R arriva al massimo a {{most}}.",
+        "why": "Sul tavolo manca proprio questo: l’asse sta ferma, nessuno sente gli altri e ognuno mantiene il proprio tempo. Le loro distanze si spostano lentamente, secondo quanto differiscono i loro tempi."
+      },
+      "chart": {
+        "order": "Accordo R",
+        "time": "Tempo"
+      },
+      "computed": {
+        "solve": "L’asse dipende dalle accelerazioni di tutti i pendoli, e ogni pendolo da quella dell’asse. Poiché tutti condividono la stessa asse, si risolve in un colpo solo: prima S con una somma, poi ogni accelerazione.",
+        "system": "Così le 2N equazioni del primo ordine, scostamenti e loro velocità, diventano esplicite. Il motore le risolve con il metodo di Runge-Kutta a passi di 4 ms, 144 per oscillazione; la pagina fa lo stesso con gli stessi passi, alcuni per fotogramma."
+      }
+    },
+    "checks": {
+      "cases": {
+        "metronomes": {
+          "lone": {
+            "title": "Un metronomo da solo oscilla a 2θ₀",
+            "setting": "Un metronomo, l’asse sul tavolo, lasciato da 10°; dopo due minuti, lo scostamento massimo degli ultimi cinque secondi.",
+            "reads": "La spinta alimenta le oscillazioni piccole e frena quelle grandi. Un metronomo da solo si assesta su uno scostamento di circa 2θ₀, con il θ₀ = 0,39 rad di Pantaleone a 44,69°.",
+            "why": "Verifica la spinta, il segno del suo termine e il suo angolo θ₀: il motore oscilla a 44,84°. I 2θ₀ valgono al primo ordine in μ; il seno completo del pendolo rende l’oscillazione più ampia dello 0,3 %."
+          },
+          "drift": {
+            "title": "Sul tavolo, due si sfasano",
+            "setting": "Due metronomi distanti mezzo per cento (Δ = 0,005), l’asse sul tavolo, lasciati insieme; i loro periodi su 200 s.",
+            "reads": "Senza accoppiamento la differenza di fase cresce in modo uniforme, con la differenza delle frequenze Δ: il più veloce guadagna un’oscillazione intera in 2π/(ωΔ(1 − 3γ/2)).",
+            "why": "Verifica che l’asse sul tavolo non accoppi nulla e che Δ stia dove lo mette Pantaleone: 119,95 s a mano, 119,96 s nel motore.",
+            "step": "La prima fonte dà la deriva con Δ, la seconda che uno scostamento di 2θ₀ rallenta ogni pulsazione del fattore 1 − 3γ/2, e quindi anche la loro differenza; la terza θ₀. Il più veloce guadagna un’oscillazione intera in 2π diviso la differenza delle pulsazioni."
+          },
+          "lag": {
+            "title": "Sulle lattine il più veloce anticipa",
+            "setting": "Due metronomi sull’asse di Pantaleone (58 g), distanti mezzo per cento, sulle lattine, lasciati insieme; dopo 200 s.",
+            "reads": "I due si agganciano, il più veloce in anticipo di ψ* = arcsin(μΔ/(β(3γ + β))), con β = x₀ω²/g dal x₀ = 0,088 cm di Pantaleone.",
+            "why": "Verifica l’accoppiamento attraverso l’asse, la sua intensità e il suo segno: 3,11° secondo la formula, 3,27° nel motore. La formula è di primo ordine e prende, nella spinta dell’asse, seno e coseno dello scostamento di 45° come per uno piccolo; ciò fa il 5,4 %."
+          },
+          "inphase": {
+            "title": "Avviati quasi in opposizione, due presto oscillano uguali",
+            "setting": "Due metronomi uguali sulle lattine, lasciati a 170° di distanza; la loro differenza di fase dopo 200 s.",
+            "reads": "Oscillare in opposizione è instabile sull’asse libera: i due passano a oscillare a tempo, mezza oscillazione più in là, come mostra la fig. 2 di Pantaleone.",
+            "why": "Verifica che l’asse libera renda stabile l’oscillazione a tempo e non l’opposizione: dopo 200 s i due distano 0,0006°."
+          },
+          "five": {
+            "title": "Cinque uguali diventano uno",
+            "setting": "Cinque metronomi uguali sull’asse di Pantaleone, sulle lattine, nella posizione di partenza sparsa dell’esperimento (R = 0,015); R dopo due minuti.",
+            "reads": "Il parametro d’ordine R è la media delle lancette di tutte le fasi: 1 quando tutti oscillano a tempo. Pantaleone vide sette metronomi agganciarsi a tempo ogni volta.",
+            "why": "Verifica l’asse con più di due metronomi e il parametro d’ordine della pagina: dopo due minuti a R mancano ancora 5 · 10⁻⁶ per arrivare a 1."
+          }
+        }
+      },
+      "symbols": {
+        "metronomes_amplitude": "lo scostamento su cui si assesta un metronomo da solo",
+        "metronomes_theta0": "l’angolo a cui la spinta passa a frenare",
+        "metronomes_T_drift": "il tempo in cui il più veloce guadagna un’oscillazione",
+        "metronomes_omega": "la pulsazione dei metronomi",
+        "metronomes_delta": "la differenza delle due pulsazioni, in unità di ω",
+        "metronomes_gamma": "quanto la grande ampiezza rallenta il pendolo",
+        "metronomes_psi": "di quanto anticipa il più veloce",
+        "metronomes_mu": "l’intensità della spinta",
+        "metronomes_beta": "l’accoppiamento attraverso l’asse",
+        "metronomes_x0": "di quanto si muove l’asse per unità di Σ sin θⱼ",
+        "metronomes_R": "il parametro d’ordine: quanto sono d’accordo",
+        "metronomes_phi": "la fase del metronomo j",
+        "metronomes_N": "il numero di metronomi"
+      }
+    }
+  }
+}

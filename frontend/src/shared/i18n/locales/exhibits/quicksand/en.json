@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "quicksand": {
+      "at": {
+        "beach": "A beach at low tide. The sand looks firm, but water presses up between the grains from below. If it presses hard enough, the ground no longer carries: it is quicksand, and whoever stands on it sinks in.",
+        "page": "Here a figure stands on it. You set how hard the water presses, how much sand is in it and how much the figure carries. How far does it sink?",
+        "danger": "This is a model, not a guide. Quicksand is dangerous all the same: one gets stuck in it, and by the sea the tide comes back."
+      },
+      "view_beach": "The beach cut open: grains in water, arrows for the push from below, a figure with its arms spread and a scale of how deep it has sunk; on the left its weight and the force that carries it, as arrows",
+      "view_forces": "Two forces over the depth of the soles: the lift in quicksand rises steeply and reaches the weight halfway, the lift in water only at the crown of the head",
+      "scene": {
+        "weight": "Weight",
+        "lift": "Lift",
+        "ground": "Ground",
+        "quick": "quicksand",
+        "firm": "firm sand",
+        "water": "water",
+        "thin": "too little sand"
+      },
+      "chart": {
+        "sand": "in quicksand",
+        "water": "in plain water",
+        "depth": "depth of the soles",
+        "force": "force (N)",
+        "caption": "The man without a load: where lift and weight cross, the sinking stops."
+      },
+      "play": {
+        "title": "Let the figure sink in",
+        "hint": "The arrow in a circle starts the sinking again. If the water presses too weakly, the ground carries and the figure stands on top.",
+        "caption": "Figure and depth are to scale, grains and load are not. The pace of the sinking is chosen, not computed.",
+        "who": "Who stands there?",
+        "people": {
+          "man": "Man",
+          "woman": "Woman"
+        },
+        "firm": "Firm sand",
+        "quick": "Quicksand",
+        "water": "Water only",
+        "gradient": "Push of the water from below",
+        "gradient_hint": "By how many centimetres of water the pressure falls on every centimetre upwards, beyond still water. 0 means the water stands still.",
+        "load": "The figure's load",
+        "load_hint": "A backpack, for instance. Here it lies on the head, so that it stays clear of the sand.",
+        "solids": "Share of grains",
+        "solids_hint": "The rest is water. A few grains alone would soon settle in reality; at 0 plain water is left.",
+        "grain": "Density of the grains",
+        "grain_hint": "Quartz, which much sand is made of: 2650 kg/m³.",
+        "body": "Density of the figure",
+        "body_hint": "A person is about as dense as water, 1000 kg/m³: a little less with full lungs, a little more after breathing out.",
+        "depth_tile": "How deep it sinks",
+        "share_tile": "Of the body under",
+        "density_tile": "Density of the mixture",
+        "most_tile": "Load that takes it right under in quicksand",
+        "need_tile": "How hard the water must press",
+        "contact_tile": "How hard the grains still press on each other",
+        "status": {
+          "firm": "The ground carries. It gives way when the water's pressure falls by {{need}} cm of water more on every centimetre up than in still water. The grains still rest on each other with {{left}} % of their weight under water.",
+          "floats": "The figure sinks {{depth}} m deep, then it stops: {{share}} % of its body is under.",
+          "at": {
+            "feet": "The surface is at the feet.",
+            "shanks": "The surface is at the lower legs.",
+            "thighs": "The surface is at the thighs.",
+            "lower_trunk": "The surface is between hip and navel.",
+            "middle_trunk": "The surface is between navel and breastbone.",
+            "chest": "The surface is at the chest.",
+            "head": "The surface is at the head."
+          },
+          "under": "With its load the figure weighs at least as much as the mixture it can displace: it goes right under.",
+          "under_water": "In water without sand, nothing of the figure stays above here.",
+          "thin": "So few grains do not rest on each other in reality and carry nobody. The model assumes it all the same; that is why the figure stands on top here."
+        },
+        "need_note": "cm of water per cm of height"
+      },
+      "sweet": {
+        "heavy": "Quicksand is heavy: a litre weighs almost two kilograms, a litre of person about one. The deeper the figure sinks, the more quicksand it displaces and the harder it is carried. With half its body under, the quicksand displaced weighs as much as the figure. It sinks no further.",
+        "water": "In plain water the sinking stops only when almost the whole body is under. In quicksand, in this model, it would take a load of 72 kg to press the man right under. A study from Amsterdam and Paris found the same on a small scale in 2005: beads as dense as a person sank only half-way.",
+        "stuck": "Why can one hardly get out, then? Whoever moves separates the quicksand into water and tightly packed sand, and that holds the leg fast. The researchers estimated that pulling out a foot at 1 cm a second takes about as much force as lifting a medium-sized car. This page does not work that out.",
+        "tide": "So, by this model and the study, a standing person does not go under completely. One can drown all the same: in the sea, when the tide rises and one is stuck. The British coastguard advises: sit back to spread your weight, stop others from trying to help, as they might get stuck too, and call the emergency number at once."
+      },
+      "model": {
+        "intro": "In firm sand the grains lie on each other and carry. In quicksand the water carries them. Two questions decide: when does the ground lose its hold, and how heavy is the mixture then?",
+        "density": "The mixture weighs as much as its grains and its water together; there is no air in it.",
+        "density_numbers": "Three fifths of quartz and two fifths of water: that is 1.59 kg and 0.40 kg in a litre, together 1990 kg/m³, about twice as much as for a person.",
+        "critical": "Water that flows upwards carries part of the grains. When its push i reaches the value i_c, it carries them all. Until then the grains still press on each other with the share k.",
+        "critical_numbers": "Here the limit is 0.99. At about half that push, 0.5, 49 % is left. In this model the ground carries as long as any of it remains. Real sand softens little by little and gives way under a foot sooner. A shock can liquefy it too, an earthquake for instance.",
+        "share": "Archimedes: the figure sinks until the mixture displaced weighs as much as the figure and its load. The share f of its body is then under.",
+        "share_numbers": "Without a load only the ratio of the densities counts, 1000 to 1990: 50 %. The mass drops out. A heavy person sinks in by the same share as a light one.",
+        "most": "So much load the mixture carries above the figure before it is right under.",
+        "most_numbers": "For the man of 73 kg it is 72 kg, almost himself once more. With 20 kg he sinks 1.21 m deep, to above the navel.",
+        "diver": "In water even a small bubble of air decides whether something sinks or rises:",
+        "iceberg": "Here too the ratio of the densities says how much is under:"
+      },
+      "computed": {
+        "parts": "How high half of a body reaches follows from a table by Paolo de Leva (1996): the mean masses and lengths of the body parts of young men and women. The page stacks the parts from the soles up: feet, lower legs, thighs, the piece from hip to navel and so on.",
+        "depth": "The parts that are right under count with their whole height, the next one only with the piece still missing.",
+        "numbers": "The man's legs are 40 % of his body. So the half ends higher up: 1.03 m above the soles, at a height of 1.74 m. That is just below the navel. For the woman it is 1.00 m.",
+        "left_out": "How fast one sinks is not computed, for quicksand gets thinner or firmer with every movement. Clay and salt, which real quicksand can hold, are missing. The body counts as equally dense everywhere, though the lungs make the chest lighter. The arms count with the chest. The load only presses; that it would displace quicksand too is left out."
+      },
+      "symbols": {
+        "rho": "density of the mixture",
+        "c": "share of the volume that is grains",
+        "rhos": "density of the grains",
+        "rhow": "density of water, 1000",
+        "ic": "push of the water that carries all the grains",
+        "i": "push of the water from below: fall in metres of water per metre of height, beyond still water",
+        "k": "share with which the grains still press on each other",
+        "f": "share of the body below the surface",
+        "m": "mass of the figure",
+        "ml": "mass of the load",
+        "V": "volume of the body",
+        "rhob": "density of the body",
+        "mmax": "load that takes the figure right under",
+        "t": "depth of the soles",
+        "l": "height of body part j, counted from the soles",
+        "a": "share of body part j in the whole body",
+        "n": "body part at the surface"
+      }
+    },
+    "checks": {
+      "cases": {
+        "quicksand": {
+          "density": {
+            "title": "Quicksand of quartz: 1990 kg/m³",
+            "setting": "60 % quartz grains, 40 % water.",
+            "reads": "The density of the mixture.",
+            "why": "Checks the weight of the mixture with the formula of soil mechanics. Wikipedia gives about 2 g/cm³ for quicksand."
+          },
+          "critical": {
+            "title": "When the ground gives way: at 0.624",
+            "setting": "39 % grains of 2600 kg/m³, as in the source's paper.",
+            "reads": "The push of the water that carries all the grains.",
+            "why": "Checks the limit against a value a research paper states for its own sand."
+          },
+          "half": {
+            "title": "Twice as dense: half under",
+            "setting": "A mixture of 2000 kg/m³, a figure of 1000 kg/m³ without a load.",
+            "reads": "The share of the body below the surface.",
+            "why": "Checks the lift against what the study of 2005 says: people sink only half-way."
+          },
+          "water": {
+            "title": "In water: 99 % is under",
+            "setting": "No sand; a figure of 990 kg/m³.",
+            "reads": "The share of the body below the surface.",
+            "why": "Checks the same lift without sand, on a swimming bulletin's example: 99 kg that can displace 100 kg of water."
+          },
+          "waist": {
+            "title": "Just below the navel: 1.032 m",
+            "setting": "The man without a load in quicksand of 1990 kg/m³.",
+            "reads": "How deep the soles are.",
+            "why": "Checks where on the body the half ends.",
+            "step": "The source gives the masses and lengths of the body parts. Feet and legs are 39.7 % of the body and 0.895 m high. Up to 50.25 %, 10.5 % is missing; the piece from hip to navel has 11.2 % on 0.146 m, so 0.137 m is added."
+          },
+          "load": {
+            "title": "Right under only with 72.27 kg",
+            "setting": "The man with a load of 72.27 kg in quicksand of 1990 kg/m³.",
+            "reads": "What the quicksand carries at this depth besides the man.",
+            "why": "Checks the lift over the whole body: from the load to the depth and back to the load.",
+            "step": "A body displaces its own volume at most, here 73 litres. That much quicksand weighs 145.27 kg. The man's 73 kg are taken off."
+          }
+        }
+      },
+      "symbols": {
+        "quicksand_rho": "density of the mixture",
+        "quicksand_c": "share of the volume that is grains",
+        "quicksand_rhos": "density of the grains",
+        "quicksand_rhow": "density of water, 1000",
+        "quicksand_ic": "push of the water that carries all the grains",
+        "quicksand_f": "share of the body below the surface",
+        "quicksand_rhob": "density of the body",
+        "quicksand_t": "depth of the soles",
+        "quicksand_mmax": "load that takes the figure right under",
+        "quicksand_V": "volume of the body",
+        "quicksand_m": "mass of the figure",
+        "quicksand_G": "density of the grains divided by that of water",
+        "quicksand_e": "volume of the water divided by that of the grains",
+        "quicksand_l": "heights of feet, lower leg, thigh and the piece from hip to navel",
+        "quicksand_a": "their shares of the whole body, both legs together"
+      }
+    }
+  }
+}

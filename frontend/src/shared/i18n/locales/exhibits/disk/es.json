@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "disk": {
+      "at": {
+        "spin": "Un disco o un anillo pesado de acero se hace girar sobre una base lisa y ligeramente cóncava. Rueda una y otra vez sobre su borde, cada vez más plano, y su zumbido sube más y más.",
+        "end": "Luego, de un instante a otro, se hace el silencio y queda tumbado. Observe desde arriba una marca sobre el disco: apenas gira, mientras el punto de contacto da vueltas cada vez más rápido."
+      },
+      "side_view": "El disco de lado, un poco desde arriba, sobre su placa",
+      "top_view": "El disco desde arriba, con el círculo que recorre su punto de contacto y una marca sobre él",
+      "play": {
+        "title": "El disco sobre la placa",
+        "hint": "Haga girar el disco. A cámara rápida ve toda la carrera; en tiempo real y a cámara lenta, el final. Ajuste su inclinación y su tamaño más abajo.",
+        "start": "Hacer girar",
+        "last": "Los últimos 10 s",
+        "caption": "A la izquierda de lado, a la derecha desde arriba. El punto es el punto de contacto, la raya una marca sobre el disco. Cuando corre demasiado rápido para el ojo, la imagen muestra su camino en una sexagésima de segundo.",
+        "ready": "El disco está listo, inclinado {{tilt}}°. Hágalo girar.",
+        "rolling": "Rueda: faltan {{left}} s para que quede quieto.",
+        "still": "Quieto. Tras {{time}} s el disco queda tumbado.",
+        "verdict": "Más agudo, cada vez más: cuanto más plano está el disco, más rápido gira su punto de contacto. Su zumbido subió de {{start}} Hz a {{end}} Hz; luego, tras {{time}} s, quedó quieto."
+      },
+      "figures": {
+        "time": "Desde que se hizo girar",
+        "left": "Hasta quedar quieto",
+        "tilt": "Inclinación",
+        "whirr": "Zumbido, f = Ω/2π",
+        "face": "Marca sobre el disco",
+        "per_minute": "rpm",
+        "energy": "Energía",
+        "mass": "Masa",
+        "stop": "Hasta quedar quieto",
+        "start_hz": "Zumbido al principio",
+        "end_hz": "Zumbido al final",
+        "lift": "Despegue antes del final",
+        "turns": "Vueltas del punto de contacto"
+      },
+      "change": {
+        "title": "Cambiar el disco",
+        "hint": "Incline más o menos el disco al principio y hágalo más grande o más pequeño. El tiempo hasta quedar quieto crece con el cubo de la inclinación.",
+        "tilt": "Inclinación al principio",
+        "tilt_hint": "El cálculo de Moffatt vale para inclinaciones pequeñas. A 15°, el punto de contacto gira en realidad un 0,6 % más rápido de lo que dice.",
+        "radius": "Radio del disco",
+        "radius_hint": "El disco del juguete tiene 3,75 cm de radio y pesa 400 g. Más grande o más pequeño, es el mismo disco a escala: su masa crece con el cubo del radio."
+      },
+      "chart": {
+        "hint": "La frecuencia del zumbido a lo largo del tiempo desde que se hizo girar. Durante mucho tiempo apenas sube; luego, en los últimos segundos, de golpe.",
+        "whirr": "Zumbido",
+        "hz": "Frecuencia f",
+        "time": "Tiempo",
+        "now": "ahora"
+      },
+      "trick_chart": {
+        "hint": "Inclinación y zumbido frente al tiempo que falta hasta quedar quieto, ambos ejes logarítmicos. Así ambos son rectas: la inclinación cae con la raíz cúbica del tiempo restante, el zumbido sube con su raíz sexta en el denominador. A trazos: el zumbido.",
+        "tilt": "Inclinación",
+        "hz": "Zumbido",
+        "left": "Tiempo hasta quedar quieto"
+      },
+      "model": {
+        "intro": "Se calcula un disco delgado y de peso uniforme, de radio a y masa M, que rueda sin deslizar sobre una placa plana, inclinado respecto a ella el ángulo α. Su centro permanece en su sitio; solo el punto de contacto recorre un círculo, con la velocidad angular Ω. Así lo calculan McDonald y McDonald (2000) y Moffatt (2000).",
+        "steady": "Así de rápido debe girar el punto de contacto para que la gravedad no vuelque el disco, sino que solo haga girar su momento angular, como en una peonza: cuanto más plano, más rápido. Vale para inclinaciones pequeñas; exactamente, Ω²·sen α = 4g/a, un 0,25 % más rápido a 10°.",
+        "face": "El disco en sí, en cambio, apenas gira: en cada vuelta su borde rueda casi una vuelta entera, y solo queda la pequeña diferencia. Con él gira una marca sobre él.",
+        "energy": "La energía: la altura del centro, a·α por encima de estar tumbado, y el giro en torno a la línea del centro al punto de contacto. Con Ω de arriba, el movimiento es la mitad de la altura. Todo depende solo de α: menos energía significa más plano, y más plano significa más rápido.",
+        "air": "Adónde va la energía, Moffatt (2000) lo calcula así: al aire de la cuña plana bajo el disco, que en cada vuelta es expulsado y vuelve a entrar. Cuanto más estrecha la cuña, más cuesta.",
+        "law": "Al perderse la energía al ritmo Φ, el disco se vuelve más plano: el cubo de la inclinación disminuye uniformemente con el tiempo. En t₀ es cero, tras un tiempo finito.",
+        "whirr": "Así, el zumbido crece sin límite a medida que se acerca t₀, con la raíz sexta del tiempo restante en el denominador: la energía tiende a cero y la frecuencia a infinito.",
+        "lift": "Poco antes del final, el centro del disco cae cada vez más deprisa. Cuando tendría que caer más rápido que en caída libre, el disco pierde la placa: τ antes de t₀ termina el cálculo, y el disco cae plano.",
+        "ring": "Se calcula un disco macizo. Bajo un anillo apenas hay cuña de aire. Que un anillo pierda su energía igual de rápido es uno de los indicios de que el aire no lo explica todo (véase «El truco»)."
+      },
+      "symbols": {
+        "Omega": "con qué rapidez gira el punto de contacto",
+        "g": "aceleración de la gravedad",
+        "a": "radio del disco",
+        "alpha": "inclinación del disco respecto a la placa",
+        "OmegaM": "con qué rapidez gira el propio disco, y una marca sobre él, en torno a la vertical",
+        "E": "energía del disco rodando, respecto al disco tumbado",
+        "M": "masa del disco",
+        "Phi": "potencia que absorbe el aire bajo el disco",
+        "mu": "viscosidad del aire",
+        "alpha0": "inclinación al principio",
+        "t": "tiempo desde que se hizo girar",
+        "t0": "tiempo hasta quedar quieto",
+        "A": "prefactor de la inclinación, a partir de la viscosidad del aire",
+        "tau": "cuánto antes de t₀ despega el disco",
+        "phi": "cuánto ha girado el punto de contacto desde el principio",
+        "Omega0": "velocidad angular del punto de contacto al principio"
+      },
+      "sweet": {
+        "energy": "Por qué el zumbido sube en lugar de bajar lo dice la energía. El disco rodando tiene solo tanta como inclinación: {{energy}} mJ a {{tilt}}°, dos tercios en la altura de su centro, un tercio en el movimiento. Al perder energía se vuelve más plano, y cuanto más plano está, más rápido debe girar su punto de contacto: con un cuarto de la inclinación, el doble de rápido.",
+        "air": "En el cálculo de Moffatt, la energía se la lleva el aire de la cuña bajo el disco. Cuanto más estrecha la cuña, más le cuesta fluir: el cubo de la inclinación disminuye uniformemente, y así el disco queda tumbado tras un tiempo finito, aquí tras {{stop}} s. Un segundo antes aún está inclinado {{second_tilt}}° y zumba a {{second_hz}} Hz.",
+        "end": "Aun así no se vuelve infinitamente rápido: {{lift}} ms antes del final, la placa tendría que tirar del disco hacia abajo para que siguiera el cálculo. Ahí despega y cae plano, a {{end_hz}} Hz y {{end_tilt}}°. Hasta entonces, el punto de contacto ha dado unas {{turns}} vueltas; la marca sobre el disco, solo {{face}}.",
+        "measured": "Ese es el cálculo de Moffatt. Las mediciones encontraron otra cosa. En el vacío, un disco apenas gira más tiempo (van den Engh y colaboradores, 2000), y un anillo pierde su energía igual de rápido que un disco (Petrie y colaboradores, 2002): la mayor parte se la lleva la fricción de rodadura en el punto de contacto. Por eso la inclinación cae de otro modo del que calcula Moffatt, y el final llega antes de lo que daría el aire solo. Solo en los últimos segundos frena más el aire, y aun entonces en una capa delgada junto al disco y no en toda la cuña (Thorne y colaboradores, 2026).",
+        "time": "Solo el aire haría rodar el disco del juguete 496 s desde una inclinación de 10°, más del triple de lo que giran los reales: hasta 150 s (Thorne y colaboradores, 2026)."
+      },
+      "computed": {
+        "system": "Aquí no se resuelve ninguna ecuación paso a paso: el balance de energía dE/dt = −Φ se resuelve en forma cerrada. Para cada imagen, la página calcula directamente a partir del tiempo la inclinación, el zumbido y la energía.",
+        "angle": "Cuánto ha girado el punto de contacto desde el principio: Ω sumada a lo largo del tiempo, también en forma cerrada. Ahí lo dibuja la página, y la marca igual, con Ω·α²/2.",
+        "drawing": "Cuando el punto de contacto gira demasiado rápido para 60 imágenes por segundo, la página dibuja el arco que recorre en una sexagésima de segundo, y el disco en varias posiciones superpuestas, como lo ve el ojo. El disco se dibuja con un grosor de una décima de su radio; el cálculo lo toma delgado.",
+        "data": "El disco es el del juguete, 3,75 cm de radio y 400 g, como lo indica Bildsten a partir de la figura de Moffatt. Los mayores y menores son el mismo disco a escala, su masa con el cubo del radio. El aire está a 20 °C, su viscosidad μ = 1,82·10⁻⁵ Pa·s.",
+        "check": "Las pruebas de la página sujetan el cálculo a las fórmulas de las fuentes: el zumbido a Ω² = 4g/(aα), la energía a (3/2)·M·g·a·α, los exponentes 1/3 y −1/6 hasta 10⁻⁹, t₀ a la fórmula de Moffatt, y el despegue a τ, leído solo de la inclinación calculada. Se calcula en su navegador, con las mismas fórmulas que el núcleo de cálculo de la página.",
+        "left_out": "Omitido: todo salvo el aire de Moffatt. La fricción de rodadura y el deslizamiento en el punto de contacto, la capa delgada en la que fluye el aire cuando la rendija es más ancha (Bildsten 2002), el grosor del disco y su borde redondeado, la base cóncava (aquí plana), el giro desde la posición vertical y el bamboleo en torno al movimiento uniforme. Por eso las mediciones hallan otra cosa; qué, lo dice «El truco»."
+      }
+    },
+    "checks": {
+      "cases": {
+        "disk": {
+          "steady": {
+            "title": "El zumbido al principio",
+            "setting": "El disco del juguete, 3,75 cm de radio y 400 g, inclinado 10° al principio.",
+            "reads": "Para inclinaciones pequeñas, el punto de contacto de un disco uniforme gira con Ω² = 4g/(aα). Exactamente, Ω²·sen α = 4g/a; a 10° es un 0,25 % más rápido.",
+            "why": "Comprueba el movimiento uniforme sobre el que se apoya todo lo demás: la frecuencia con la que la página empieza el zumbido, 12,32 Hz."
+          },
+          "energy": {
+            "title": "Dos tercios de altura, un tercio de movimiento",
+            "setting": "Como arriba.",
+            "reads": "La energía del disco rodando es E = 3·M·g·a·α/2: M·g·a·α en la altura de su centro, la mitad en el movimiento. Un tercio es, pues, movimiento.",
+            "why": "Comprueba que la página suma bien el movimiento, a partir del zumbido: 38,51 mJ al principio."
+          },
+          "tilt_law": {
+            "title": "La inclinación cae con la raíz cúbica",
+            "setting": "Como arriba; la inclinación 10 s y 10 ms antes de quedar quieto.",
+            "reads": "Si el aire de la rendija se lleva la energía con Φ = πμga²/α², la inclinación cae como α = A·(t₀ − t)^(1/3), con A = (2πμa/M)^(1/3).",
+            "why": "Comprueba el exponente con el que la página hace caer la inclinación: la pendiente de ln α frente a ln(t₀ − t), 1/3 hasta 10⁻⁹."
+          },
+          "whirr_law": {
+            "title": "El zumbido sube sin límite",
+            "setting": "Como arriba; el zumbido 10 s y 10 ms antes de quedar quieto.",
+            "reads": "Con Ω² ∝ 1/α, el exponente 1/3 de la inclinación se convierte en −1/6 para el zumbido: Ω ∼ (t₀ − t)^(−1/6).",
+            "why": "Comprueba que el zumbido sube sin límite hacia el final, exactamente con la pendiente que calcula Moffatt: −1/6 hasta 10⁻⁹."
+          },
+          "stop": {
+            "title": "Plano tras un minuto",
+            "setting": "El disco del juguete, inclinado 5° al principio; el aire a 20 °C, 1,82·10⁻⁵ Pa·s.",
+            "reads": "Todo el tiempo desde el giro hasta quedar tumbado es t₀ = α₀³·M/(2πμa), α₀ en radianes; la viscosidad del aire, de la fórmula η = 2,791·10⁻⁷·T^0,7355 a 293,15 K.",
+            "why": "Comprueba el tiempo hasta quedar quieto que da la página: 62,0 s, solo a partir de la viscosidad del aire."
+          },
+          "lift_off": {
+            "title": "Donde termina el cálculo",
+            "setting": "El disco del juguete reducido a 2,5 cm de radio, 118,5 g, inclinado 10° al principio.",
+            "reads": "El cálculo termina donde el centro tendría que caer más rápido que en caída libre, |a·α̈| = g: τ antes de t₀. Moffatt calculó que el disco gira entonces unas cien veces por segundo.",
+            "why": "Comprueba cuándo la página hace despegar el disco: 1,344 ms antes del final, donde la segunda derivada de la inclinación calculada, sola, alcanza g. Este disco gira ahí 112 veces por segundo."
+          }
+        }
+      },
+      "symbols": {
+        "disk_Omega": "con qué rapidez gira el punto de contacto",
+        "disk_a": "radio del disco",
+        "disk_alpha": "inclinación del disco respecto a la placa",
+        "disk_f": "frecuencia del zumbido",
+        "disk_E": "energía del disco rodando",
+        "disk_M": "masa del disco",
+        "disk_A": "prefactor de la inclinación",
+        "disk_t0": "instante en que el disco queda tumbado",
+        "disk_t": "tiempo desde que se hizo girar",
+        "disk_mu": "viscosidad del aire",
+        "disk_alpha0": "inclinación al principio",
+        "disk_T": "temperatura del aire",
+        "disk_tau": "cuánto antes de t₀ termina el cálculo",
+        "disk_alpha_dd": "cuánto se acelera la caída de la inclinación, su segunda derivada"
+      }
+    }
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "experiments": {
+    "orbit": {
+      "at": {
+        "mountain": "Ein Gedankenexperiment von Isaac Newton: Auf einem Berg, so hoch, dass er über die Luft hinausragt, steht eine Kanone. Sie schiesst eine Kugel waagrecht ab, erst langsam, dann immer schneller.",
+        "faster": "Je schneller die Kugel fliegt, desto weiter weg landet sie. Bei einem bestimmten Tempo landet sie gar nicht mehr: Sie fliegt einmal um die Erde und kommt über den Berg zurück. Noch schneller fliegt sie davon und kehrt nie wieder."
+      },
+      "view": "Die Erde mit dem Berg, der Kanone und den Bahnen der Kugel",
+      "play": {
+        "title": "Die Kanone abfeuern",
+        "hint": "Stellen Sie das Tempo ein und drücken Sie «Feuer». Die Zeit läuft im Zeitraffer. Frühere Bahnen bleiben blass stehen, so sehen Sie, wie sie mit dem Tempo wachsen.",
+        "fire": "Feuer",
+        "clear": "Bahnen löschen",
+        "speed": "Tempo der Kugel",
+        "speed_hint": "Waagrecht aus der Kanone, gemessen gegenüber den Sternen.",
+        "height": "Höhe des Bergs",
+        "height_hint": "Newton stellte die Kanone über die Luft; das Modell kennt keine Luft.",
+        "circle": "Kreisbahn",
+        "escape": "Flucht",
+        "pace": "Zeitraffer",
+        "paces": {
+          "120": "2 min pro s",
+          "600": "10 min pro s",
+          "3600": "1 h pro s"
+        },
+        "landed": "Gelandet nach {{t}} min, {{km}} km vom Berg entfernt.",
+        "away_back": "Aus dem Bild hinaus. Die Kugel kommt zurück, eine Runde dauert {{h}} Stunden.",
+        "away_gone": "Aus dem Bild hinaus – die Kugel kommt nie mehr zurück.",
+        "refused": "Das Modell rechnet mit Bergen bis 2000 km Höhe und mit Tempi bis 15 km/s."
+      },
+      "figures": {
+        "speed": "Tempo",
+        "height": "Höhe",
+        "time": "Flugzeit",
+        "ground": "Weg über dem Boden",
+        "laps": "Runden",
+        "lap": "Letzte Runde",
+        "circle": "Kreisbahn hier",
+        "escape": "Flucht hier"
+      },
+      "chart": {
+        "low": "Tiefster Punkt der Bahn",
+        "high": "Höchster Punkt der Bahn",
+        "height": "Höhe über dem Boden",
+        "speed": "Tempo beim Abschuss",
+        "ground": "Boden",
+        "circle": "Kreisbahn",
+        "escape": "Flucht",
+        "caption": "Waagrecht vom Berg in {{km}} km Höhe abgeschossen. Wo der tiefste Punkt unter null liegt, führt die Bahn in den Boden: Die Kugel landet."
+      },
+      "model": {
+        "intro": "Auf die Kugel wirkt nur eine Kraft: die Anziehung der Erde. Nach Newton nimmt sie mit dem Quadrat des Abstands vom Erdmittelpunkt ab.",
+        "gravity": "Die Beschleunigung zum Erdmittelpunkt: doppelt so weit weg viermal kleiner. Am Boden sind es 9.82 m/s².",
+        "circle": "Auf einem Kreis ist die Anziehung genau die Beschleunigung v²/r, die eine Kreisbewegung braucht. Daraus folgt das Tempo der Kreisbahn: am Boden 7.91 km/s, in 200 km Höhe 7.79 km/s.",
+        "period": "So lange dauert eine Runde auf dem Kreis: am Boden 84.3 Minuten, in 200 km Höhe 88.4 Minuten.",
+        "energy": "Bewegung und Höhe zusammen: Diese Energie pro Kilogramm bleibt auf der ganzen Bahn gleich. Liegt sie unter null, kommt die Kugel zurück.",
+        "escape": "Ist sie null, entkommt die Kugel gerade noch: mit dem √2-fachen Tempo der Kreisbahn, am Boden 11.19 km/s, in 200 km Höhe 11.01 km/s."
+      },
+      "symbols": {
+        "a": "die Beschleunigung zum Erdmittelpunkt",
+        "gm": "die Gravitationskonstante mal die Masse der Erde",
+        "r": "der Abstand vom Erdmittelpunkt",
+        "vc": "das Tempo der Kreisbahn",
+        "t": "die Zeit für eine Runde",
+        "eps": "die Energie pro Kilogramm",
+        "v": "das Tempo der Kugel",
+        "ve": "das Fluchttempo",
+        "x": "die Lage der Kugel quer zur Richtung des Bergs",
+        "y": "die Lage der Kugel in Richtung des Bergs"
+      },
+      "sweet": {
+        "fall": "Die Kugel fällt die ganze Zeit, wie jeder geworfene Stein: in der ersten Sekunde 4.9 m. Doch die Erde ist rund. Auf 7.9 km Weg sinkt der Boden 4.9 m unter die Waagrechte. Fliegt die Kugel 7.9 km in der Sekunde, sinkt der Boden unter ihr so schnell weg, wie sie fällt: Sie fällt um die Erde herum und kommt ihr nie näher.",
+        "lands": "Langsamer landet sie, und je schneller, desto weiter weg: vom Berg in 200 km Höhe mit 6 km/s nach 1936 km, mit 7 km/s nach 3310 km, mit 7.5 km/s nach 5911 km. Ab 7.73 km/s landet sie nicht mehr, schon unter den 7.79 km/s der Kreisbahn: Sie sinkt auf der anderen Seite der Erde tiefer, aber nicht bis zum Boden.",
+        "ellipse": "Schneller als die Kreisbahn steigt die Kugel auf der anderen Seite höher, auf einer Ellipse. Mit 10 km/s fliegt sie bis 4.8 Erdradien vom Erdmittelpunkt hinaus und ist nach 7.1 Stunden wieder über dem Berg. Ab 11.01 km/s, dem √2-fachen der Kreisbahn, kommt sie nie mehr zurück."
+      },
+      "computed": {
+        "system": "Die Kugel fliegt in einer Ebene durch den Erdmittelpunkt, zwei Koordinaten genügen. Ihre zwei Bewegungsgleichungen löst das Runge-Kutta-Verfahren in Schritten von einer Sekunde, im Browser mit denselben Schritten. Käme die Kugel in einem Schritt unter den Boden, wird der Schritt halbiert und wieder halbiert, bis der Aufprall genau sitzt. Der Test prüft Energie und Drehimpuls über eine ganze Ellipse auf 10⁻⁹, die Runde der Kreisbahn und die Landepunkte gegen die Bahngleichung.",
+        "left_out": "Weggelassen: die Luft – Newton stellte seinen Berg über sie –, die Drehung der Erde, denn die Tempi gelten gegenüber den Sternen, ihre Abplattung, der Mond und die Sonne."
+      }
+    },
+    "checks": {
+      "cases": {
+        "orbit": {
+          "circle": {
+            "title": "Das Tempo der Kreisbahn",
+            "setting": "Berg 200 km hoch, mit der Marke «Kreisbahn» abgeschossen, 7.788 km/s; gemessen das Tempo nach einer halben Runde, gegenüber dem Berg.",
+            "reads": "Auf dem Kreis ist die Anziehung GM/r² genau die Beschleunigung v²/r, die die Kugel im Kreis hält: v = √(GM/r). Mit diesem Tempo umrundet die Kugel die Erde und kommt zum Berg zurück, wie Newton es beschreibt.",
+            "why": "Prüft die Marke am Regler und die Zeitschleife zusammen: Wäre die Marke zu langsam, käme die Kugel gegenüber dem Berg tiefer und schneller an, wäre sie zu schnell, höher und langsamer. 7.788 km/s, auf 10⁻⁹ gleich."
+          },
+          "low_lap": {
+            "title": "Eine Runde dicht über dem Boden",
+            "setting": "Berg 0 km hoch, mit der Marke «Kreisbahn» abgeschossen, 7.910 km/s; gemessen die erste Runde.",
+            "reads": "Eine Runde auf dem Kreis dauert T = 2π·√(r³/GM). Dicht über dem Boden sind das nach der zweiten Quelle etwa 84.4 Minuten, so lange wie die Schwingung eines Pendels von der Länge des Erdradius.",
+            "why": "Prüft die Zeitschleife über gut 5000 Schritte und das Zählen der Runde, dazu den Boden, den die Kugel streift, ohne zu landen: 84.347 Minuten. Die zweite Quelle rechnet mit g = 9.81 m/s² statt 9.82 m/s² und kommt auf 84.4."
+          },
+          "escape": {
+            "title": "Das Fluchttempo",
+            "setting": "Berg 0 km hoch, mit der Marke «Flucht» abgeschossen.",
+            "reads": "Die Kugel entkommt, sobald ihre Energie ½v² − GM/r nicht mehr unter null liegt: mit dem √2-fachen Tempo der Kreisbahn, v = √(2GM/r).",
+            "why": "Prüft die Marke «Flucht» und die Werte für GM und den Erdradius: 11.186 km/s am Boden, wie in der Quelle."
+          },
+          "energy": {
+            "title": "Die Energie bleibt",
+            "setting": "Berg 200 km hoch, mit 10 km/s abgeschossen: eine Ellipse bis 4.8 Erdradien hinaus; gemessen nach der ersten Runde, 7.1 Stunden.",
+            "reads": "Ohne Luft verliert die Kugel nichts: Bewegung und Höhe zusammen, ½v² − GM/r pro Kilogramm, bleiben auf der ganzen Bahn gleich.",
+            "why": "Prüft die Zeitschleife dort, wo sie am meisten zu tun hat: 25 440 Schritte, zweimal durch das schnelle Stück nahe der Erde. −10.661 MJ/kg beim Abschuss und nach der Runde, auf 10⁻⁹ gleich."
+          },
+          "lands": {
+            "title": "Wo die Kugel landet",
+            "setting": "Berg 200 km hoch, mit 7 km/s abgeschossen; gemessen der Weg am Boden bis zum Aufprall.",
+            "reads": "Die Bahn ist ein Stück eines Kegelschnitts um den Erdmittelpunkt, r = p/(1 + e·cos θ). Waagrecht und langsamer als die Kreisbahn abgeschossen, ist der Berg ihr fernster Punkt; die Kugel landet, wo r auf den Erdradius sinkt.",
+            "why": "Prüft das Ende der Zeitschleife, den Aufprall zwischen zwei Schritten: 3309.53 km. Die Kugel gilt einen Millimeter unter dem Boden als gelandet; auf ihrem flachen Weg nach unten liegt das 9 mm weiter, 3 · 10⁻⁹.",
+            "step": "Die erste Quelle gibt die Bahngleichung mit dem Drehimpuls ℓ = m·r₀·v₀, also p = (r₀v₀)²/GM, und e aus der Energie. Nach der zweiten ist bei einem waagrechten Wurf, langsamer als die Kreisbahn, der Erdmittelpunkt der fernere Brennpunkt: Der Berg ist der fernste Punkt der Bahn, θ = π. Einen Winkel ψ weiter gilt cos ψ = (1 − p/R)/e, und der Weg am Boden ist R·ψ."
+          }
+        }
+      },
+      "symbols": {
+        "orbit_v": "das Tempo der Kreisbahn",
+        "orbit_gm": "die Gravitationskonstante mal die Masse der Erde",
+        "orbit_r": "der Abstand vom Erdmittelpunkt",
+        "orbit_T": "die Zeit für eine Runde",
+        "orbit_ve": "das Fluchttempo",
+        "orbit_eps": "die Energie pro Kilogramm",
+        "orbit_vball": "das Tempo der Kugel",
+        "orbit_p": "der Bahnparameter, (r₀v₀)²/GM",
+        "orbit_e": "die Exzentrizität der Bahn",
+        "orbit_theta": "der Winkel vom Punkt der Bahn, der dem Erdmittelpunkt am nächsten ist",
+        "orbit_r0": "der Abstand des Bergs vom Erdmittelpunkt",
+        "orbit_v0": "das Tempo beim Abschuss",
+        "orbit_s": "der Weg am Boden bis zum Aufprall",
+        "orbit_R": "der Erdradius",
+        "orbit_psi": "der Winkel vom Berg bis zum Aufprall, vom Erdmittelpunkt aus"
+      }
+    }
+  }
+}

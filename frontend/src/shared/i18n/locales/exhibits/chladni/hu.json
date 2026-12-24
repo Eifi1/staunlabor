@@ -1,0 +1,105 @@
+{
+  "experiments": {
+    "chladni": {
+      "at": {
+        "plate": "Egy négyzet alakú fémlemez a közepén egy rázóra van rögzítve, rajta homok. A rázót lassan emelkedő hang hajtja.",
+        "sand": "Bizonyos hangoknál a lemez hangosan szól, a homok vonalakba fut össze, és ott nyugton marad – mindegyik ilyen hangnál más mintában."
+      },
+      "view": "A lemez felülről, rajta a homokkal",
+      "play": {
+        "title": "A hang kiválasztása",
+        "hint": "Válassza ki a lemez egyik hangját, vagy fusson végig lassan a csúszkával. A hangok között a homok alig ugrál, és nem alakul ki minta.",
+        "restrew": "Homok újraszórása",
+        "tones": "A hangok, amelyeken a lemez megszólal",
+        "drive": "A rázó hangja",
+        "drive_hint": "Logaritmikus: minden egyenlő lépés egyenlő hangköz.",
+        "sound_hint": "A rázó hangja: hangos, ha a lemez szól, halk közöttük.",
+        "nearest": "A lemez legközelebbi hangja",
+        "swing": "Rezgés a közepén",
+        "swing_hint": "Mennyire erősen rezeg a lemez közepe, a legmélyebb hangnál mért rezgéséhez képest."
+      },
+      "model": {
+        "intro": "A vékony lemez hajlik, merevsége ellenáll. Mint egy húrnál, vannak hangok, amelyeken magától tovább rezeg; mindegyikhez tartozik egy alak, nyugalomban maradó vonalakkal.",
+        "plate": "A vékony lemez egyenlete: hajlítómerevsége egyensúlyt tart a tehetetlenségével. A szélek szabadok.",
+        "tones": "A hangok: λ csak az alaktól függ; a lemez mérete és anyaga adja a hangmagasságot.",
+        "driven": "A közepén rázva a lemez alakjainak összegével válaszol, mindegyikkel annál erősebben, minél közelebb van a hangja a rázóéhoz, és csak ha a közepén mozog."
+      },
+      "symbols": {
+        "w": "mennyire hajlik ki a lemez nyugalmi helyzetéből",
+        "d": "a lemez hajlítómerevsége",
+        "rho": "az acél sűrűsége",
+        "h": "a lemez vastagsága",
+        "omega": "egy hang körfrekvenciája",
+        "e": "a rugalmassági modulus",
+        "nu": "a Poisson-szám, itt 0,3",
+        "f": "a hangmagasság",
+        "lambda": "egy alak jellemző száma, minden négyzetes lemeznél azonos",
+        "a": "a lemez oldalhossza",
+        "phi": "a lemez k-adik alakja",
+        "big_omega": "a rázó körfrekvenciája",
+        "zeta": "az egyes alakok csillapítása"
+      },
+      "sweet": {
+        "still": "A homok ott gyűlik össze, ahol a lemez egyáltalán nem rezeg: a csomóvonalakon. Mindenhol máshol feldobódik, amíg egy ilyenre nem esik, és ott marad.",
+        "tones": "A lemez hangjai nem felhangok. Egy 24 cm oldalú, 1 mm vastag acéllemez a közepén rázva 102, 269 és 517 Hz-en szól – a legmélyebb 2,62- és 5,05-szörösén, nem a kétszeresén és háromszorosán, mint egy húr.",
+        "middle": "A közepén rázva a lemez csak azokat az alakokat mutatja, amelyek ott mozognak. Legmélyebb hangjának, amelynél elcsavarodik, a közepén csomópontja van, ezért néma marad.",
+        "history": "Ernst Chladni 1787-ben mutatta be az ábrákat. A lemez egyenletét Sophie Germain találta meg, és 1816-ban elnyerte érte a Párizsi Akadémia díját; a szabad szélek feltételeit Gustav Kirchhoff tette rendbe 1850-ben."
+      },
+      "computed": {
+        "system": "A behajlást Legendre-polinomok szorzatainak összegeként írjuk fel a 20. fokig; Ritz szerint az alakok azok, amelyeknél az energia stacionárius. Sajátértékeiket a szerver Jacobi-forgatásokkal egyszer kiszámolja, és elküldi az alakokat; az oldal minden hanghoz összegzi őket. A teszt az első értékeket Leissa táblázatához méri (13,468 · 19,596 · 24,270 · 34,801 · 63,686). A homok rajzolási szabály: a szemcsék feldobódnak, ahol a lemez rezeg, és odacsúsznak, ahol nyugton van.",
+        "left_out": "Kimaradt: a rázó rögzítése a közepén (tömege és merevsége kissé eltolja a hangokat), a lemez vastagsága a méretéhez képest, és hogyan ugrál valójában a homok."
+      }
+    },
+    "checks": {
+      "cases": {
+        "chladni": {
+          "lowest_tone": {
+            "title": "A legmélyebb hang",
+            "setting": "Az oldal lemeze, 24 cm, 1 mm acél; a rázó a legmélyebb hangon, amelyet a közepén gerjeszt.",
+            "reads": "Leissa táblázata a szabadon fekvő négyzetes lemezre λ = ωa²√(ρh/D) = 24,2702 értéket ad arra a legmélyebb rezgésre, amely mindkét középvonalra és mindkét átlóra szimmetrikus; hertzben f = λ/(2πa²)·√(D/(ρh)).",
+            "why": "A Ritz-módszert ellenőrzi, amellyel az oldal a rezgéseket keresi, és a hertzre való átszámítást: 102,43 Hz. A táblázat és az oldal 4 · 10⁻⁸ pontossággal egyezik."
+          },
+          "second_tone": {
+            "title": "A második hang, nem felhang",
+            "setting": "A rázó a második hangon, 268,8 Hz.",
+            "reads": "Leissa táblázata szerint a második gerjesztett hang 63,6870/24,2702-szer olyan magas, mint a legmélyebb, akármekkora és akármilyen vastag a lemez.",
+            "why": "Egy magasabb rezgést ellenőriz, az acéltól és a mérettől függetlenül: 2,624-szer olyan magas, nem egész számú többszörös, mint egy húrnál. Az 1,4 · 10⁻⁵ eltérés a táblázaté: Iguchi sorát öt tag után elvágták, a Ritz-módszer pedig sosem ad a pontos értéknél kisebbet, itt mégis a táblázaté alatt marad."
+          },
+          "sharpness": {
+            "title": "Mennyire éles egy hang",
+            "setting": "A rázó 0,2 Hz-cel a legmélyebb hang fölött, ahol a közép rezgése még a hangon mért 70,7 %-a.",
+            "reads": "Egy hang Δf = f/Q széles, ott mérve, ahol az energia a felére esik; ζ csillapítással Q = 1/(2ζ).",
+            "why": "A csillapítást ellenőrzi abban a törvényben, amely szerint az oldal a lemezt válaszoltatja: ζ = 0,002 mellett Q = 250, a legmélyebb hang tehát csak 0,41 Hz széles.",
+            "step": "A forrás egyetlen rezgőre adja meg Q-t. A legmélyebb hang közelében a lemez szinte csak ebben az egy alakban rezeg; a többi kilenc 1,4 · 10⁻⁵-nel járul hozzá."
+          },
+          "fourth_tone": {
+            "title": "A negyedik hang, a tömegével súlyozva",
+            "setting": "A rázó a negyedik hangon, 711,1 Hz; arról a mezőről leolvasva, amely megmutatja, mennyire rezeg a közép.",
+            "reads": "A saját hangján minden alak úgy rezeg, mint egyetlen rezgő, a közepén φ(0)²·F/(μ·ω²·2ζ) kitéréssel, ahol μ = ∫φ² ennek az alaknak a tömege. A legmélyebb hanghoz viszonyítva az erő és a csillapítás kiesik.",
+            "why": "Azt ellenőrzi, hogy minden alak a saját tömegével szerepel: a legmélyebb hang 4,70 %-a. μ nélkül 1,98 % lenne, az első változat hibája. μ itt a lemezre integrálva van, nem úgy, mint az oldalon, az együtthatók négyzeteinek összegeként.",
+            "step": "A forrás egy kéttömegű rendszert számol: a válasz az alakok összege, és mindegyik a saját hangján Q₁/K₁·1/(2ζ₁)-gyel válaszol, ahol Q₁ az alakra ható erő, K₁ a merevsége. A lemeznél a tömegekre vett összegből integrál lesz: K = μ·ω² és Q = φ(0)·F egy középen ható erőre. Maguk a φ alakok az oldaléi."
+          }
+        }
+      },
+      "symbols": {
+        "plate_lambda": "frekvenciaparaméter, ωa²√(ρh/D)",
+        "plate_side": "a lemez oldalhossza",
+        "plate_D": "a lemez hajlítómerevsége",
+        "plate_rho": "az acél sűrűsége, 7850",
+        "plate_h": "a lemez vastagsága",
+        "plate_E": "rugalmassági modulus, 200 GPa",
+        "plate_nu": "Poisson-szám, 0,3",
+        "plate_f12": "a legmélyebb és a második gerjesztett hang",
+        "plate_Q": "a hang jósági tényezője",
+        "plate_f1": "a legmélyebb gerjesztett hang",
+        "plate_df": "a hang szélessége a félenergiás pontok között",
+        "plate_zeta": "az egyes alakok csillapítási tényezője, 0,002",
+        "plate_w0": "a közép rezgési amplitúdója a k-adik hangon",
+        "plate_phi0": "a k-adik alak kitérése a közepén",
+        "plate_mu": "a k-adik alak tömege, ρh·(a/2)² egységekben",
+        "plate_omega": "a k-adik hang körfrekvenciája",
+        "plate_xi": "hely a lemezen, −1-től 1-ig"
+      }
+    }
+  }
+}

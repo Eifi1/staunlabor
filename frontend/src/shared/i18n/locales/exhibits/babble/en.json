@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "babble": {
+      "at": {
+        "book": "Open a book anywhere and copy three letters. Open it somewhere else, look for the same three and write down the letter that follows them there. And so on, always with the last three. Nobody wrote what comes out, and yet it sounds like a language.",
+        "page": "Here a die turns the pages for you. The book is four of the Brothers Grimm’s fairy tales, in German or in English. You decide how many letters the die looks back at: none, three or up to eight.",
+        "history": "Claude Shannon described it this way in 1948, in “A Mathematical Theory of Communication”. With two letters before, he got: IN NO IST LAT WHEY CRATICT FROURE BIRS. As early as 1913 Andrey Markov had counted through the first 20,000 letters of Pushkin’s “Eugene Onegin”: how often a vowel is followed by another vowel, and how often by a consonant."
+      },
+      "view_paper": "The sheet with the lines drawn last; below it, as bars, the odds with which the last sign came up",
+      "view_trick": "Chart: the more memory, the more words are in the text as well, and from five letters on the copied share grows",
+      "odds": {
+        "even": "Every sign has the same chance",
+        "alone": "How often each sign stands in the text",
+        "after": "What follows “{{before}}” in the text"
+      },
+      "play": {
+        "title": "The die writes",
+        "hint": "Set how many letters the die looks back at, and read. With “+1” it is thrown just once.",
+        "step": "Draw one letter",
+        "shuffle": "Throw anew",
+        "restart": "Empty sheet",
+        "text": "Counted in",
+        "texts": {
+          "german": "Tales, German",
+          "english": "Tales, English",
+          "abra": "One word"
+        },
+        "sources": {
+          "german": "{{signs}} signs are counted: “Hänsel und Grethel”, “Rothkäppchen”, “Dornröschen” and “Der Froschkönig”, in the German spelling of 1857.",
+          "english": "{{signs}} signs are counted: “Hänsel and Grethel”, “Little Red-Cap”, “Little Briar-Rose” and “The Frog-King”, translated by Margaret Hunt in 1884.",
+          "abra": "{{signs}} signs are counted: “abrakadabra” and a space. That can be checked by hand."
+        },
+        "memory": "Letters back",
+        "memory_hint": "The die’s memory: the next letter depends on this many before it.",
+        "even": "All signs equally often",
+        "even_note": "The die knows only the alphabet, not the text.",
+        "caption": "Framed: what the die looked at. Yellow: what came up. Underlined: words that are not in the chosen text. Coloured ground: at least 20 signs in a row copied. ␣ is the space.",
+        "status": {
+          "running": "The die is writing. Pause it to look at a single throw.",
+          "blank": "The sheet is empty, the die is ready.",
+          "start": "“{{before}}” is copied, from where a word begins in the text. From here on the die decides.",
+          "even": "“{{sign}}” came up, one of {{places}} signs with the same chance.",
+          "alone": "“{{sign}}” came up. It stands at {{number}} of the text’s {{places}} places.",
+          "drawn": "“{{sign}}” came up. In the text it follows “{{before}}” at {{number}} of {{places}} places.",
+          "settled": "In the text “{{before}}” is always followed by “{{sign}}”, at all {{places}} places. The die had no choice.",
+          "once": "“{{before}}” is in the text only once, and there “{{sign}}” follows. The die had no choice."
+        },
+        "open": "Sides of the die",
+        "open_note": "A fair die that leaves as much open would have this many: {{bits}} bits.",
+        "settled": "No choice",
+        "settled_note": "of the places in the text, where only one sign is possible",
+        "known": "Known words",
+        "known_note": "of the words drawn are in the text too",
+        "copied": "Copied",
+        "copied_note": "of the sheet, at least 20 signs in a row each"
+      },
+      "trick": {
+        "known": "Known words",
+        "copied": "Copied",
+        "memory": "Letters back"
+      },
+      "sweet": {
+        "words": "If the die does not look back, it throws alphabet soup. If it looks three letters back, about three in four of its English words are in the tales too, and two in three of the German ones. The others only sound as if: “anxietly”, “unhapped”, “thatever”. Some unknown words do exist, such as “spoken”; they just do not occur in the four tales.",
+        "caption": "Measured on 20,000 drawn signs each, in per cent. Solid: German, dashed: English. Copied means that at least 20 signs in a row stand in the text exactly so.",
+        "copy": "With four letters some nine in ten words are known and almost nothing is copied. More memory does not make the die cleverer, only more faithful: with six letters more than a quarter of the sheet is copied, in pieces of at least 20 signs, with eight almost nine tenths. In such a short text a run of eight letters mostly occurs only once, and then there is nothing to throw for.",
+        "sentence": "So can chance write a sentence? This die hits words and short phrases. Where a long stretch reads like a proper sentence, it has mainly been copying. What a sentence means is in none of its tables."
+      },
+      "model": {
+        "intro": "The page counts which sign follows which letters in the text. Capitals, commas and full stops are dropped; the letters and the space remain. In the German text ß is written as ss.",
+        "odds": "The chance of the sign x after the letters w: the share of the places with w at which x follows.",
+        "odds_numbers": "In the English text “the” stands at 821 places. At 486 of them a space follows, which is 59 %. After q there is always a u.",
+        "chain": "The next letter thus depends only on the last few. Such a sequence is called a Markov chain. In Markov’s count a vowel was followed by another vowel in only 13 % of cases, a consonant by a vowel in 66 %.",
+        "open": "How much the letters before leave open on average, in bits. A fair die with s sides leaves as much open.",
+        "open_numbers": "If the die knows only the German text’s alphabet, it has 29 sides. If it knows how often each sign occurs, 16.9 are left, with one letter before 8.6, with three 3.2 and with eight 1.2.",
+        "shannon": "In 1951 Shannon found 4.03 bits for English with the space if only the frequency counts, 3.32 with one letter before and 3.1 with two. The four English tales give 4.01, 3.12 and 2.32. They are not the whole of English: their vocabulary is small, and a short text knows few cases.",
+        "many": "This many sequences of m signs are possible with A different signs.",
+        "many_numbers": "With 29 signs there are 707,281 sequences of four. The German text has only 36,213 places, and 5,775 different groups of four occur in it. With each further letter the table gets 29 times as big and is empty almost everywhere.",
+        "words": "Shannon also drew whole words, each by the word before it: THE HEAD AND IN FRONTAL ATTACK ON AN ENGLISH WRITER THAT THE CHARACTER OF THIS POINT.",
+        "today": "Today’s language models also continue a text piece by piece and choose the next one by odds. But they do not look the odds up in a table: a network trained on far more text works them out, even for beginnings that have never stood anywhere."
+      },
+      "computed": {
+        "draw": "Among all the places where w stands in the text the die picks one, each with the same chance. It writes the sign that follows there. Shannon did the same with the book.",
+        "ring": "For this the text is closed to a ring: its end is followed by its beginning. So every place has a next sign. In the long run every sequence of memory and next letter occurs as often as in the text itself.",
+        "same": "When you move the slider, the die writes the sheet anew with the same random numbers. “Throw anew” takes others.",
+        "left_out": "Left out are punctuation, any grammar beyond the few letters, and all meaning. That 20 signs in a row count as copied is this page’s choice; another limit shifts the curve."
+      },
+      "symbols": {
+        "pxw": "chance that x follows w",
+        "nwx": "how often x follows w in the text",
+        "nw": "how often w stands in the text",
+        "F": "what a sign leaves open on average",
+        "pwx": "share of the places in the text where w stands and x follows",
+        "s": "sides of a fair die that leaves as much open",
+        "M": "number of possible sequences",
+        "A": "number of different signs",
+        "m": "length of the sequence",
+        "j": "number of the chosen place, counted from 0",
+        "u": "random number from 0 to below 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "babble": {
+          "even": {
+            "title": "A die with 27 sides",
+            "setting": "English tales, all signs equally often.",
+            "reads": "26 letters and the space are 27 signs. If all are equally likely, each leaves log₂ 27 = 4.755 bits open; Shannon’s table says 4.76.",
+            "why": "Checks the alphabet: all of Shannon’s 27 signs occur in the tales."
+          },
+          "letters": {
+            "title": "Common and rare letters",
+            "setting": "English tales, no letters back.",
+            "reads": "Each sign counts as often as it occurs. Shannon got 4.03 bits for English with the space, the four tales give 4.01.",
+            "why": "Checks the frequencies: four tales spread the letters almost as Shannon’s table does."
+          },
+          "pairs": {
+            "title": "One letter back",
+            "setting": "English tales, one letter back.",
+            "reads": "With the letter before known, Shannon has 3.32 bits left open. The tales leave a little less open, 3.12.",
+            "why": "Checks the pairs. The gap is wider than for single letters, since the four tales are a short text with a small vocabulary."
+          },
+          "e": {
+            "title": "How often the e comes up",
+            "setting": "English tales, no letters back.",
+            "reads": "Shannon drew the E with the chance 0.12, its share in English. In the tales 13.3 % of the letters are an e, spaces not counted.",
+            "why": "Checks the commonest letter against the number Shannon himself drew with."
+          },
+          "abra": {
+            "title": "Abrakadabra by hand",
+            "setting": "One word, one letter back.",
+            "reads": "Only after a is there a choice: twice b, once each k, d and the space. The a stands at 5 of 12 places. Together that makes 0.80 bits.",
+            "why": "Checks the counting on a text one can take in at a glance.",
+            "step": "The source describes drawing by the letter before. The word and the sum are this page’s: after a the chances are ⅖, ⅕, ⅕ and ⅕, at the other seven places there is no choice."
+          },
+          "fork": {
+            "title": "A single fork",
+            "setting": "One word, two letters back.",
+            "reads": "Two letters before leave a choice only after “ra”: k or the space, once each. That concerns 2 of 12 places with one bit each, a sixth of a bit on average.",
+            "why": "Checks that more memory leaves less open. From five letters on nothing at all is left open, and the die only copies.",
+            "step": "The source describes drawing by the two letters before. The word and the sum are this page’s."
+          }
+        }
+      },
+      "symbols": {
+        "babble_F": "what a sign leaves open on average; the number below is one more than the number of letters before",
+        "babble_p": "share of the sign x in the text",
+        "babble_pwx": "share of the places where w stands and x follows",
+        "babble_pxw": "chance that x follows w",
+        "babble_q": "share of the e among the letters",
+        "babble_ne": "number of e’s in the text",
+        "babble_n": "number of letters in the text, without spaces"
+      }
+    }
+  }
+}

@@ -1,0 +1,224 @@
+{
+  "experiments": {
+    "pedal": {
+      "at": {
+        "bike": "Un vélo sur un support, sa roue arrière entraîne une génératrice. Des interrupteurs y branchent un thermoplongeur dans une tasse d’eau, une ampoule ou une lampe LED.",
+        "heavy": "Quand rien n’est allumé, les pédales tournent presque à vide. Allumez le thermoplongeur et elles deviennent lourdes d’un coup : seul un courant dans la génératrice freine.",
+        "question": "Combien de temps pédale-t-on avant que l’eau bouille ? Et que coûte la même énergie à la prise ?"
+      },
+      "view_scene": "Le vélo sur son support avec le cycliste, la génératrice, la tasse et les lampes",
+      "view_chart": "La puissance aux pédales en fonction de la cadence, avec la puissance des trois cyclistes",
+      "view_trick": "Le temps que met la tasse à bouillir : trois cyclistes et une bouilloire",
+      "play": {
+        "title": "Pédaler et faire bouillir",
+        "hint": "Choisissez qui pédale, ou réglez vous-même la cadence, et allumez le thermoplongeur et les lampes. Laissez le temps défiler en accéléré et regardez l’eau.",
+        "riders": "Pédaler aussi fort que",
+        "riders_hint": "D’après Wikipédia (« Human power ») : un ouvrier tient 75 W pendant une journée de huit heures, un adulte en forme 50 à 150 W pendant une heure, un cycliste d’élite 440 W pendant une heure.",
+        "rider": {
+          "labourer": "Ouvrier, 75 W",
+          "fit": "En forme, 100 W",
+          "cyclist": "Cycliste d’élite, 440 W"
+        },
+        "minute": "Une minute par seconde",
+        "new_cup": "Nouvelle tasse",
+        "rated": "Lampes à 12 V",
+        "heater": "Thermoplongeur dans la tasse",
+        "heater_hint": "1,2 Ω : ce qu’il reçoit chauffe l’eau.",
+        "bulb": "Ampoule, 60 W à 12 V",
+        "bulb_hint": "Un filament, 2,4 Ω fixes.",
+        "led": "Lampe LED, 9 W à 12 V",
+        "led_hint": "À peu près aussi lumineuse que l’ampoule ; ici 16 Ω fixes.",
+        "cadence": "Cadence",
+        "cadence_hint": "Combien de fois les pédales tournent par minute. La génératrice tourne 30 fois plus vite.",
+        "rpm_unit": "tr/min",
+        "water": "Eau dans la tasse",
+        "water_hint": "À partir de 15 °C. Le repère : 2,5 dl, une tasse.",
+        "caption": "Le vélo sur son support, simplifié : la roue arrière entraîne la génératrice (G), dont la tension est appliquée à tout ce qui est allumé. La flèche sur la pédale est la force moyenne.",
+        "force": "Force sur une pédale",
+        "power": "Puissance aux pédales",
+        "volts": "Tension",
+        "efficiency": "Dont dans les récepteurs",
+        "water_now": "Eau maintenant",
+        "clock": "Temps",
+        "boil": "Bout après",
+        "boil_never": "jamais",
+        "socket": "La même chaleur à la prise",
+        "hour_kcal": "Nourriture par heure",
+        "hour_rp": "Une heure de pédalage vaut",
+        "rappen": "ct.",
+        "status": {
+          "still": "Les pédales sont immobiles.",
+          "pace": "{{rpm}} tr/min, {{force}} N sur chaque pédale : {{power}} W.",
+          "who": {
+            "labourer": "Un ouvrier tient cela pendant une journée de travail.",
+            "fit": "Un adulte en forme tient cela pendant une heure.",
+            "cyclist": "Seul un cycliste d’élite tient cela pendant une heure.",
+            "nobody": "Personne ne tient cela longtemps."
+          },
+          "capped": "La génératrice n’en prend pas plus ainsi : même à {{rpm}} tr/min, ce ne sont que {{power}} W.",
+          "free": "Rien n’est allumé : sans courant, seul le frottement de la génératrice freine.",
+          "boils": "Le thermoplongeur reçoit {{heat}} W : l’eau bout après {{time}}, et les jambes brûlent pour cela {{kcal}} kcal.",
+          "never": "Le thermoplongeur reçoit {{heat}} W, trop peu : l’eau ne dépasse jamais {{hottest}} °C, où elle perd autant de chaleur qu’elle en reçoit.",
+          "boiled": "L’eau bout, après {{time}}.",
+          "lamps": "Les lampes reçoivent {{share}} % de leur puissance nominale."
+        },
+        "time": {
+          "s": "{{s}} s",
+          "ms": "{{min}} min {{s}} s",
+          "hm": "{{h}} h {{min}} min"
+        }
+      },
+      "chart": {
+        "caption": "La puissance que demandent les pédales à chaque cadence : avec ce qui est allumé (courbe) et sans rien (tirets). À l’horizontale, les trois cyclistes ; là où leur ligne croise la courbe, ils pédalent. Le point est la cadence actuelle.",
+        "axis_rpm": "Cadence en tr/min",
+        "axis_power": "Puissance en W"
+      },
+      "trick": {
+        "caption": "Le temps que mettent 2,5 dl d’eau à 15 °C pour bouillir : avec le thermoplongeur seul pour les trois cyclistes, et avec une bouilloire de 2000 W sur la prise. L’axe du temps est logarithmique.",
+        "kettle": "Bouilloire, 2000 W"
+      },
+      "model": {
+        "intro": "De la jambe à l’eau, la puissance passe par trois étapes : les pédales, la génératrice et les récepteurs. Ce qui se perd en chemin devient chaleur dans la transmission, dans le bobinage de la génératrice et dans ses roulements.",
+        "rider": "La puissance aux pédales est leur couple fois leur vitesse angulaire ; la force sur une pédale est ce couple divisé par la longueur de la manivelle, en moyenne sur un tour.",
+        "rider_numbers": "Les cyclistes d’après Wikipédia (« Human power ») : un ouvrier tient 75 W pendant une journée de huit heures, un adulte en forme 50 à 150 W pendant une heure (la page prend 100 W), un cycliste d’élite 440 W pendant une heure. Les muscles changent environ un quart de la nourriture en travail, le reste en chaleur. La manivelle mesure 170 mm, la longueur la plus courante.",
+        "generator_intro": "La génératrice est une machine à courant continu à aimant permanent. La chaîne et un galet la font tourner 30 fois plus vite que les pédales et transmettent 95 % de la puissance (supposé). Quand elle tourne, elle produit une tension proportionnelle à sa vitesse ; quand un courant passe, elle freine proportionnellement au courant. Sans courant, pas de freinage, seulement du frottement.",
+        "generator": "La tension de la génératrice, le courant dans le bobinage et les récepteurs, la tension aux bornes et le couple que demande l’arbre. k est à la fois des volts par vitesse angulaire et des newtons-mètres par ampère.",
+        "balance": "Ce qui arrive à l’arbre va dans les récepteurs, en chaleur dans le bobinage et dans le frottement des roulements.",
+        "loads": "Les récepteurs sont côte à côte sous la même tension, et chacun prend V²/R. Une lampe pour 12 V a la résistance avec laquelle elle prend sa puissance nominale à 12 V.",
+        "loads_numbers": "Supposé : k = 0,06 V·s, un bobinage de 0,15 Ω, 0,02 N·m de frottement, un thermoplongeur de 1,2 Ω. Quand un adulte en forme pédale 100 W, les pédales tournent à 59 tr/min avec 95 N ; la génératrice donne 9,9 V et 8,2 A, le thermoplongeur reçoit 81 W, 81 % de la puissance. À 60 tr/min, il faut 3,7 N sur la pédale sans récepteur, 97 N avec le thermoplongeur. L’ampoule à ses 12 V demande 72 W aux pédales, ce qu’un ouvrier tient pendant une journée ; la lampe LED 14 W, dont 4 W pour le seul frottement de la génératrice.",
+        "cup_intro": "La tasse : 2,5 dl d’eau à partir de 15 °C. Pour atteindre 100 °C, il lui faut de la chaleur en proportion de sa masse et de la hausse de température. En chemin, elle cède de la chaleur à la pièce, d’autant plus qu’elle est chaude (loi de refroidissement de Newton).",
+        "heat": "La chaleur qu’il faut à l’eau pour bouillir si rien ne se perd.",
+        "newton": "La chaleur du thermoplongeur, moins ce que la tasse cède à la pièce, chauffe l’eau. C’est la loi de refroidissement de Newton avec un chauffage : la tasse ne tend pas vers la température de la pièce, mais vers T_R + P_h/hA (déduit).",
+        "cup_numbers": "Cela fait 88,9 kJ. La tasse cède 0,5 W par kelvin au-dessus des 20 °C de la pièce (supposé) ; sa constante de temps est de 34,9 minutes. Avec 40 W ou moins, elle ne bout jamais. Avec l’adulte en forme, elle bout après 24,7 minutes, avec l’ouvrier après 39,2, avec le cycliste d’élite après 4,3.",
+        "money_intro": "Nourriture et argent : ce que fournissent les jambes coûte quatre fois plus de nourriture. Ce que coûte la même énergie à la prise, c’est le prix de l’électricité qui le dit ; la page prend la médiane de l’ElCom pour 2027, 26,5 centimes le kilowattheure pour un ménage type consommant 4500 kWh par an.",
+        "money": "La nourriture pour une puissance P pendant un temps t, quand les muscles en changent un quart en travail ; et ce que coûte une énergie W à la prise."
+      },
+      "computed": {
+        "system": "À part l’horloge, rien n’est simulé pas à pas : à chaque cadence, la tension, le courant et les puissances découlent de formules fermées. Si l’on choisit un cycliste, la puissance est donnée et la cadence cherchée ; la puissance à l’arbre est quadratique en la vitesse de rotation.",
+        "cadence": "La vitesse de la génératrice à laquelle elle prend la puissance P_s à son arbre : la racine positive de l’équation du second degré, écrite de façon qu’une petite puissance ne perde pas de chiffres.",
+        "cup": "La température de la tasse comme solution de l’équation du premier ordre, et le temps jusqu’à ce qu’elle bouille.",
+        "solved": "L’horloge tourne en accéléré. Chaque image continue par la formule fermée depuis la température qu’a l’eau à ce moment, même si la cadence ou les récepteurs changent en route.",
+        "left_out": "Laissé de côté : la poussée inégale du coup de pédale (la force est moyennée) ; la fatigue (chaque cycliste tient sa puissance pendant ses heures, une minute ou huit heures pareil) ; le filament froid, dont la résistance est bien plus petite ; le pilote d’une lampe LED, qui maintient sa puissance sur une plage de tensions ; l’évaporation, qui refroidit plus vite une tasse chaude ; l’ébullition elle-même (l’eau reste à 100 °C) ; les pertes de la bouilloire en dehors de celles de la tasse ; l’inductance du bobinage, les balais et le fer."
+      },
+      "sweet": {
+        "trick": "Le courant de la prise est bon marché parce que les jambes sont faibles. Un adulte en forme pédale 100 W pendant une heure, et 81 W en arrivent au thermoplongeur. Pour un kilowattheure, il devrait pédaler 12,3 heures ; à la prise, il coûte 26,5 centimes. Une heure de pédalage vaut 2,2 centimes.",
+        "numbers": "Une bouilloire de 2000 W fait bouillir la tasse en 45 s ; cette puissance, 25 adultes en forme la donnent ensemble au thermoplongeur. Un ménage suisse consomme 4500 kWh par an, 513 W en moyenne, jour et nuit : il faudrait un peu plus de six adultes en forme pédalant jour et nuit. Et plus c’est lent, plus la tasse perd de chaleur en chemin : l’ouvrier met 39 minutes et 168 kcal, le cycliste d’élite 4,3 minutes et 108 kcal."
+      },
+      "symbols": {
+        "P": "puissance aux pédales",
+        "tau_c": "couple aux pédales",
+        "omega_c": "vitesse angulaire des pédales",
+        "n": "cadence",
+        "F": "force moyenne sur une pédale",
+        "L": "longueur de la manivelle",
+        "E": "tension que produit la génératrice",
+        "k": "constante de la génératrice",
+        "omega": "vitesse angulaire de la génératrice",
+        "G": "démultiplication : tours de la génératrice par tour de pédalier",
+        "I": "courant",
+        "R": "résistance du bobinage",
+        "RL": "résistance des récepteurs ensemble",
+        "V": "tension aux bornes",
+        "tau": "couple à l’arbre de la génératrice",
+        "tau_f": "frottement de la génératrice",
+        "eta_d": "rendement de la transmission, 0,95",
+        "Ri": "résistance d’un récepteur",
+        "Pi": "puissance d’un récepteur",
+        "PN": "puissance nominale d’une lampe à 12 V",
+        "Q": "chaleur jusqu’à l’ébullition",
+        "m": "masse de l’eau",
+        "c": "capacité thermique massique de l’eau, 4184 J/(kg·K)",
+        "Tb": "point d’ébullition, 100 °C",
+        "T0": "température de l’eau au départ",
+        "T": "température de l’eau",
+        "t": "temps",
+        "Ph": "puissance du thermoplongeur",
+        "hA": "perte de chaleur de la tasse par kelvin au-dessus de la pièce",
+        "TR": "température de la pièce",
+        "Ef": "nourriture",
+        "eta_m": "rendement des muscles, un quart",
+        "K": "prix à la prise",
+        "W": "énergie",
+        "Ps": "puissance à l’arbre de la génératrice",
+        "a": "facteur du terme quadratique",
+        "Tinf": "température vers laquelle tend la tasse",
+        "tau_b": "constante de temps de la tasse",
+        "tb": "temps jusqu’à l’ébullition"
+      }
+    },
+    "checks": {
+      "cases": {
+        "pedal": {
+          "cup_heat": {
+            "title": "La tasse jusqu’à l’ébullition : 88,91 kJ",
+            "setting": "La tasse de la page : 2,5 dl d’eau à partir de 15 °C.",
+            "reads": "L’eau a une capacité thermique massique très élevée : 4184 J/(kg·K) à 20 °C. La capacité thermique massique est la chaleur qu’il faut apporter à une unité de masse pour élever sa température d’une unité.",
+            "why": "Vérifie la chaleur avec laquelle compte la page. À la main : 0,25 kg · 4184 J/(kg·K) · 85 K = 88 910 J."
+          },
+          "boil_time": {
+            "title": "À 60 tr/min : bout après 1409,0 s",
+            "setting": "La tasse de la page, le thermoplongeur seul, les pédales à 60 tr/min : le thermoplongeur reçoit 84,22 W.",
+            "reads": "Loi de refroidissement de Newton pour un corps d’une seule température : dT/dt = −(hA/C)·(T − T_env), avec la constante de temps τ = mc/(hA). Sa solution est T(t) = T_env + (T(0) − T_env)·e^(−t/τ).",
+            "why": "Vérifie la formule fermée de la page contre l’équation elle-même, résolue à la main pas à pas : Runge-Kutta classique toutes les 50 ms, le passage par 100 °C lu dans le dernier pas sur une droite. Les deux donnent 1409,0 s, 23,5 minutes.",
+            "step": "Aucune source ne compte avec un chauffage. Il ajoute sa puissance P_h : m·c·dT/dt = P_h − hA·(T − T_R). C’est la loi de Newton avec T_env = T_R + P_h/hA : la tasse tend vers cette température au lieu de celle de la pièce."
+          },
+          "food": {
+            "title": "Une heure à 100 W : 344,17 kcal",
+            "setting": "Un adulte en forme pédale 100 W pendant une heure.",
+            "reads": "Un adulte en bonne forme fournit le plus souvent en moyenne 50 à 150 W de puissance mécanique pendant une heure. Le rendement des muscles peut atteindre 56 % dans les 30 premières secondes, puis baisse en moyenne à 25 % sur de nombreuses minutes. Une kilocalorie vaut exactement 4184 J.",
+            "why": "Vérifie la nourriture que la page compte aux jambes. À la main : 100 W · 3600 s / 0,25 / 4184 J = 344,17 kcal."
+          },
+          "socket": {
+            "title": "La même chaleur à la prise : 0,6545 centime",
+            "setting": "La chaleur pour la tasse de la page, 88 910 J, au prix de l’électricité de 2027.",
+            "reads": "Un ménage type (4500 kWh par an, profil de consommation H4) paie en 2027 une médiane de 26,5 centimes le kilowattheure. Un kilowattheure vaut 3,6 MJ.",
+            "why": "Vérifie le prix que donne la page. À la main : 88 910 J / 3 600 000 J/kWh · 26,5 ct./kWh = 0,6545 centime."
+          },
+          "generator": {
+            "title": "À 60 tr/min avec le thermoplongeur : 103,70 W",
+            "setting": "Le thermoplongeur seul, les pédales à 60 tr/min.",
+            "reads": "Un moteur en marche produit une force contre-électromotrice proportionnelle à sa vitesse, K_e = V/ω. K_T est le couple divisé par le courant d’induit ; en unités SI, les deux ont la même unité, 1 N·m/A = 1 V·s. Effet Joule : P = I·V = I²·R = V²/R. La puissance est le couple fois la vitesse angulaire, P = τ·ω. Les vélos de course modernes ont un rendement mécanique supérieur à 95 %.",
+            "why": "Vérifie la puissance aux pédales, d’où la page tire la force et le cycliste. À la main : ω = 30 · 2π/s = 188,50 rad/s, E = 11,310 V, I = 8,378 A, τ = 0,5227 N·m, 98,52 W à l’arbre, divisé par 0,95 : 103,70 W aux pédales.",
+            "step": "Les sources donnent les constantes et les lois une à une. Réunies pour une génératrice sur une résistance : I = k·ω/(R + R_h), à l’arbre τ = k·I + τ_f. Les valeurs de la machine et la transmission sont les hypothèses de la page."
+          },
+          "pedal_force": {
+            "title": "100 W à 59 tr/min : 95,37 N sur une pédale",
+            "setting": "Un adulte en forme pédale 100 W, le thermoplongeur seul ; les pédales tournent à 58,898 tr/min.",
+            "reads": "La puissance est le couple fois la vitesse angulaire, P = τ·ω ; avec la vitesse en tours par minute, il faut multiplier par 2π radians par tour. Les manivelles mesurent le plus souvent 170 mm.",
+            "why": "Vérifie la force qu’affiche la page. À la main : 100 W / (2π · 58,898/60 s) / 0,17 m = 95,37 N, en moyenne sur un tour."
+          }
+        }
+      },
+      "symbols": {
+        "pedal_Q": "chaleur jusqu’à l’ébullition",
+        "pedal_m": "masse de l’eau",
+        "pedal_c": "capacité thermique massique de l’eau",
+        "pedal_T0": "température de l’eau au départ",
+        "pedal_Tb": "point d’ébullition",
+        "pedal_T": "température de l’eau",
+        "pedal_t": "temps",
+        "pedal_Ph": "puissance du thermoplongeur",
+        "pedal_hA": "perte de chaleur de la tasse par kelvin",
+        "pedal_TR": "température de la pièce",
+        "pedal_tb": "temps jusqu’à l’ébullition",
+        "pedal_food": "nourriture",
+        "pedal_P": "puissance aux pédales",
+        "pedal_eta_m": "rendement des muscles",
+        "pedal_K": "prix à la prise",
+        "pedal_E": "tension de la génératrice",
+        "pedal_k": "constante de la génératrice",
+        "pedal_omega": "vitesse angulaire de la génératrice",
+        "pedal_I": "courant",
+        "pedal_R": "résistance du bobinage",
+        "pedal_Rh": "résistance du thermoplongeur",
+        "pedal_torque": "couple à l’arbre",
+        "pedal_tau_f": "frottement de la génératrice",
+        "pedal_eta_d": "rendement de la transmission",
+        "pedal_F": "force moyenne sur une pédale",
+        "pedal_omega_c": "vitesse angulaire des pédales",
+        "pedal_n": "cadence",
+        "pedal_L": "longueur de la manivelle"
+      }
+    }
+  }
+}

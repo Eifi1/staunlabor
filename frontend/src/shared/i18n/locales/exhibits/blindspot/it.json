@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "blindspot": {
+      "at": {
+        "cross": "Su una carta ci sono una croce e, accanto, un punto. Chiuda l’occhio sinistro e fissi la croce con il destro.",
+        "vanish": "Avvicini lentamente la carta al viso. A una certa distanza il punto sparisce all’improvviso; più vicino o più lontano ricompare.",
+        "fill": "Se una linea passa per quel punto, lì non sembra interrotta: il cervello completa il pezzo mancante con ciò che c’è intorno. Con l’altro occhio la macchia sta dall’altra parte."
+      },
+      "view_top": "L’occhio e lo schermo visti dall’alto: la croce davanti, i raggi dal punto attraverso l’occhio fino alla retina e lì la macchia cieca, dove esce il nervo ottico",
+      "top": {
+        "screen": "schermo",
+        "spot": "macchia cieca",
+        "away": "{{distance}} cm",
+        "nerve": "nervo ottico",
+        "nose": "naso",
+        "temple": "tempia"
+      },
+      "calibrate": {
+        "title": "Prima misurare lo schermo",
+        "hint": "Tenga una carta bancaria, o un’altra carta di questo formato, contro lo schermo e cambi il rettangolo finché è grande esattamente come la carta. Poi non zoomi più: così la pagina disegna il test nella sua vera grandezza.",
+        "label": "Un rettangolo grande come una carta bancaria",
+        "inside": "Appoggi qui la carta",
+        "size": "Lunghezza del rettangolo",
+        "size_hint": "Il lato lungo, in pixel del browser. Una carta bancaria è lunga 85,60 mm e alta 53,98 mm (ISO/IEC 7810).",
+        "orientation": "Carta",
+        "lying": "orizzontale",
+        "upright": "verticale",
+        "guess": "Non ancora misurato: la pagina suppone che 96 pixel siano un pollice, come stabilisce CSS. Sulla maggior parte degli schermi non è così, e allora le distanze qui sotto sono sbagliate.",
+        "measured": "Misurato: la pagina disegna il test nella grandezza data dalla sua carta.",
+        "wide": "Il rettangolo è più largo dello schermo: metta la carta in verticale."
+      },
+      "test": {
+        "title": "Il test",
+        "hint_right": "Chiuda l’occhio sinistro e guardi la croce con il destro, non il punto. Si avvicini lentamente allo schermo finché il punto sparisce.",
+        "hint_left": "Chiuda l’occhio destro e guardi la croce con il sinistro, non il punto. Si avvicini lentamente allo schermo finché il punto sparisce.",
+        "label_dot": "La carta di prova a grandezza reale: una croce e, accanto, un punto",
+        "label_gap": "La carta di prova a grandezza reale: una croce e, accanto, una linea con un’interruzione",
+        "eye": "Occhio aperto",
+        "eyes": {
+          "right": "destro",
+          "left": "sinistro"
+        },
+        "target": "Accanto alla croce",
+        "targets": {
+          "dot": "un punto",
+          "gap": "un’interruzione in una linea"
+        },
+        "separation": "Croce–punto",
+        "separation_hint": "Misurata sullo schermo, dalla croce al centro del punto. Più il punto è lontano dalla croce, più lontano sparisce.",
+        "dot": "Diametro del punto",
+        "dot_hint": "Anche la larghezza dell’interruzione. Un punto troppo grande non entra più per intero nella macchia cieca.",
+        "clamped": "Perché la carta stia sullo schermo, il punto è a {{cm}} cm dalla croce. Un telefono tenuto in orizzontale ha più spazio.",
+        "too_wide": "Questo punto è più largo della macchia cieca: non sparisce mai del tutto. A questa distanza spariscono punti fino a {{cm}} cm di diametro."
+      },
+      "figures": {
+        "per_mm": "Pixel per millimetro",
+        "per_px": "Un pixel misura",
+        "vanish": "Punto al centro della macchia",
+        "near": "Del tutto sparito da",
+        "far": "Del tutto sparito fino a",
+        "angle": "Punto visto a"
+      },
+      "eye": {
+        "title": "Nell’occhio, dall’alto",
+        "hint": "Avvicini l’occhio allo schermo. Dove i raggi dal punto colpiscono la retina presso il nervo ottico, l’occhio non lo vede.",
+        "distance": "Distanza dell’occhio",
+        "distance_hint": "Dall’occhio alla croce sullo schermo, con l’occhio proprio davanti alla croce.",
+        "caption": "Dall’alto, l’occhio ingrandito, gli angoli veri. I raggi si incrociano al centro dell’occhio. A colori la macchia cieca: sulla retina, dove esce il nervo ottico, e nel campo visivo come un cuneo fino allo schermo."
+      },
+      "status": {
+        "gone": "Il punto è a {{angle}}° dalla croce, tutto nella macchia cieca: l’occhio non lo vede.",
+        "partly": "Il punto è a {{angle}}° dalla croce, in parte nella macchia cieca: gli manca un bordo.",
+        "seen": "Il punto è a {{angle}}° dalla croce, fuori dalla macchia cieca: l’occhio lo vede."
+      },
+      "model": {
+        "intro": "Dove il nervo ottico lascia l’occhio, alla papilla, la retina non ha recettori. La sua immagine nel campo visivo è la macchia cieca; Edme Mariotte la scoprì verso il 1660. La pagina calcola dove si trova e quando il punto ci cade dentro.",
+        "angle": "Un punto a s dalla croce, visto dalla distanza d, sta all’angolo θ di lato. Il centro della macchia è a θ₀ = 15,5° dal punto che l’occhio guarda, misurato su 104 occhi (Rohrschneider 2004). Lì il punto è alla distanza d₀, 3,6 volte la sua distanza dalla croce.",
+        "ellipse": "La macchia è larga circa 5,5° e alta 7,5°, il suo centro 1,5° sotto l’altezza della croce. Il modello la prende come un’ellisse con semiassi a = 2,75° e b = 3,75°. All’altezza della croce arriva solo a c = 2,52° per parte: lì è larga 5,0°, non 5,5°.",
+        "range": "Un punto di raggio r sparisce del tutto finché entrambi i suoi bordi stanno nella macchia. Al più vicino, il suo bordo esterno sta sul bordo esterno della macchia; al più lontano, il bordo interno su quello interno. Il punto della pagina, largo 6 mm e a 8 cm dalla croce, sparisce da 25,5 a 33,4 cm.",
+        "largest": "Più il punto è largo, più questo tratto è corto; a D_max si chiude. Un punto più largo non sparisce mai del tutto: a 8 cm dalla croce sono 2,7 cm.",
+        "card": "Una pagina conosce le sue grandezze solo in pixel del browser, e secondo CSS 96 di essi sono un pollice su carta, non sullo schermo. Da qui il rettangolo: quando è lungo w pixel, quanto la carta con i suoi 85,60 mm, un pixel misura m millimetri."
+      },
+      "symbols": {
+        "theta": "angolo sotto cui l’occhio vede il punto accanto alla croce",
+        "s": "distanza dalla croce al centro del punto sullo schermo",
+        "d": "distanza dell’occhio dallo schermo",
+        "d0": "distanza a cui il punto sta al centro della macchia",
+        "theta0": "centro della macchia cieca accanto al punto che l’occhio guarda, 15,5°",
+        "c": "metà della larghezza della macchia all’altezza della croce",
+        "a": "metà della larghezza della macchia, 2,75°",
+        "b": "metà dell’altezza della macchia, 3,75°",
+        "phi0": "centro della macchia sotto l’altezza della croce, 1,5°",
+        "near": "distanza minima a cui il punto intero sparisce",
+        "far": "distanza massima a cui il punto intero sparisce",
+        "r": "raggio del punto",
+        "largest": "diametro del punto più largo che sparisce ancora del tutto",
+        "tangents": "tangenti dei due bordi della macchia",
+        "m": "millimetri per pixel",
+        "w": "lunghezza del rettangolo in pixel quando è lungo quanto la carta"
+      },
+      "sweet": {
+        "trick": "Il trucco: la macchia cieca sta a 15,5° dal punto che lei guarda, e tan 15,5° vale 0,28. Il punto deve quindi essere 3,6 volte più lontano dal suo occhio di quanto dista dalla croce: a 8 cm sono 28,8 cm.",
+        "range": "Lì la macchia copre 2,7 cm dello schermo. Un punto di 6 mm ci sta comodamente e resta sparito mentre lei si sposta da 25,5 a 33,4 cm. Un punto di più di 2,7 cm non ci sta mai per intero.",
+        "spread": "I 15,5° sono una media: nei 104 occhi la posizione della macchia variava di 1,1° (una deviazione standard), e con essa la distanza per 8 cm, tra 26,8 e 31,2 cm. Provi: la sua macchia può stare un po’ più vicino o più lontano.",
+        "chart_hint": "A quale distanza il punto sta al centro della macchia (linea continua) e da dove a dove sparisce del tutto (tratteggio), in funzione della distanza croce–punto, per il suo punto. La linea verticale è la sua carta; dove mancano le linee tratteggiate, il punto è troppo largo.",
+        "vanish": "centro della macchia",
+        "near": "sparito da",
+        "far": "sparito fino a",
+        "distance": "Distanza dell’occhio",
+        "separation": "Croce–punto",
+        "now": "ora"
+      },
+      "computed": {
+        "system": "Qui non c’è nessuna equazione differenziale da risolvere: dove appare il punto è un’arcotangente, e dove finisce la macchia all’altezza della croce, una corda di un’ellisse. Sono tutte formule chiuse.",
+        "card": "Il suo browser disegna la carta di prova in pixel, convertiti con la scala che lei ha impostato con la carta bancaria. Questa scala resta nella pagina: non viene né salvata né inviata, e alla prossima visita è di nuovo stimata.",
+        "check": "I test verificano che alla distanza indicata il punto stia esattamente a 15,5° dalla croce, che agli estremi dell’intervallo tocchi appena il bordo della macchia e che un punto più largo di quello indicato non sparisca mai del tutto. Il calcolo avviene nel suo browser, con le stesse formule del motore di calcolo della pagina.",
+        "left_out": "Tralasciato: quanto sono diversi gli occhi – già la posizione della macchia varia di 1,1°; la sua vera forma, che non è un’ellisse, e i vasi sanguigni che ne escono e creano piccole zone cieche proprie. L’altezza del punto: il modello chiede solo se la sua larghezza entra nella macchia alla sua altezza. Che l’occhio ruota e ha una grandezza propria: gli angoli sono misurati dal posto dell’occhio proprio davanti alla croce. E ciò che fa il cervello: riempie la macchia con ciò che c’è intorno; la pagina calcola solo dove si trova."
+      }
+    },
+    "checks": {
+      "cases": {
+        "blindspot": {
+          "position": {
+            "title": "Alla distanza della pagina: 15,5° dalla croce",
+            "setting": "La carta della pagina, il punto a 8 cm dalla croce, l’occhio alla distanza a cui, secondo la pagina, sparisce.",
+            "reads": "La distanza tra papilla e fovea differiva più in verticale che in orizzontale: −1,5 ± 0,9° contro 15,5 ± 1,1°.",
+            "why": "Verifica il numero su cui poggia tutto: dalla distanza che la pagina indica, il punto sta tanto lontano dalla croce quanto il centro della macchia dalla fovea."
+          },
+          "distance": {
+            "title": "A 8 cm dalla croce: 28,8 cm davanti allo schermo",
+            "setting": "La carta della pagina, il punto a 8 cm dalla croce.",
+            "reads": "La distanza tra papilla e fovea differiva più in verticale che in orizzontale: −1,5 ± 0,9° contro 15,5 ± 1,1°.",
+            "why": "Verifica la distanza che la pagina indica per la scomparsa, calcolata a mano: 288,5 mm.",
+            "step": "Con il punto a s = 80 mm dalla croce e l’occhio a d davanti, l’occhio lo vede con tan θ = s/d. Per θ = 15,5°, d = s · cos 15,5° / sen 15,5° = 80 mm · 3,606 = 288,5 mm."
+          },
+          "width": {
+            "title": "All’altezza della croce: larga 5,0°",
+            "setting": "La carta della pagina, un punto di 6 mm a 8 cm dalla croce.",
+            "reads": "Nell’uomo la macchia cieca si trova a circa 12–15° verso la tempia e 1,5° sotto l’orizzontale, ed è alta circa 7,5° e larga 5,5°.",
+            "why": "Verifica la larghezza che il punto della pagina trova alla macchia: alla distanza minima il suo bordo esterno sta sul bordo esterno della macchia, alla massima il bordo interno su quello interno. In mezzo ci sono 5,04°.",
+            "step": "Come ellisse larga 5,5° e alta 7,5°, con il centro 1,5° sotto l’altezza della croce, la macchia a quell’altezza è larga 2 · 2,75° · √(1 − (1,5/3,75)²) = 5,04°. Il centro a 15,5° viene dalla seconda fonte; la prima dà, più grossolanamente, 12–15°."
+          },
+          "near": {
+            "title": "Del tutto sparito da 25,5 cm",
+            "setting": "La carta della pagina, l’occhio a 25,5 cm dallo schermo.",
+            "reads": "Nell’uomo la macchia cieca si trova a circa 12–15° verso la tempia e 1,5° sotto l’orizzontale, ed è alta circa 7,5° e larga 5,5°.",
+            "why": "Verifica la distanza minima a cui il punto intero sparisce, trovata dimezzando il verdetto della pagina stessa («sparito») finché cambia: 255,1 mm.",
+            "step": "Alla distanza minima il bordo esterno del punto, a s + r = 83 mm dalla croce, sta sul bordo esterno della macchia, 15,5° + 2,52° = 18,02°: d = 83 mm / tan 18,02° = 255,1 mm."
+          },
+          "far": {
+            "title": "Del tutto sparito fino a 33,4 cm",
+            "setting": "La carta della pagina, l’occhio a 33,4 cm dallo schermo.",
+            "reads": "Nell’uomo la macchia cieca si trova a circa 12–15° verso la tempia e 1,5° sotto l’orizzontale, ed è alta circa 7,5° e larga 5,5°.",
+            "why": "Verifica allo stesso modo la distanza massima, dimezzando il verdetto della pagina: 334,1 mm.",
+            "step": "Alla distanza massima il bordo interno del punto, a s − r = 77 mm dalla croce, sta sul bordo interno della macchia, 15,5° − 2,52° = 12,98°: d = 77 mm / tan 12,98° = 334,1 mm."
+          },
+          "card": {
+            "title": "La carta bancaria secondo il pollice di CSS: alta 204,0 pixel",
+            "setting": "Il rettangolo lungo quanto CSS disegna la carta: 323,5 pixel.",
+            "reads": "Una carta in formato ID-1 misura 85,60 per 53,98 millimetri. Secondo CSS, 2,54 cm sono 96 pixel; se il pixel è l’unità di ancoraggio, le lunghezze sullo schermo possono non corrispondere.",
+            "why": "Verifica le misure della carta e il pollice con cui la pagina stima prima che lei misuri: se uno dei due fosse sbagliato, il rettangolo non corrisponderebbe alla carta.",
+            "step": "Secondo CSS un pollice, 25,4 mm, sono 96 pixel. La carta è allora lunga 85,60 / 25,4 · 96 = 323,5 pixel e alta 53,98 / 25,4 · 96 = 204,0 pixel."
+          }
+        }
+      },
+      "symbols": {
+        "blindspot_theta": "angolo sotto cui l’occhio vede il punto accanto alla croce",
+        "blindspot_theta0": "centro della macchia cieca accanto al punto che l’occhio guarda",
+        "blindspot_s": "distanza dalla croce al centro del punto sullo schermo",
+        "blindspot_d0": "distanza dell’occhio a cui il punto sta al centro della macchia",
+        "blindspot_c": "metà della larghezza della macchia all’altezza della croce",
+        "blindspot_a": "metà della larghezza della macchia",
+        "blindspot_b": "metà dell’altezza della macchia",
+        "blindspot_phi0": "centro della macchia sotto l’altezza della croce",
+        "blindspot_r": "raggio del punto",
+        "blindspot_near": "distanza minima dell’occhio a cui il punto intero sparisce",
+        "blindspot_far": "distanza massima dell’occhio a cui il punto intero sparisce",
+        "blindspot_w": "lato lungo della carta bancaria in pixel, secondo il pollice di CSS",
+        "blindspot_h": "lato corto della carta bancaria in pixel, secondo il pollice di CSS"
+      }
+    }
+  }
+}

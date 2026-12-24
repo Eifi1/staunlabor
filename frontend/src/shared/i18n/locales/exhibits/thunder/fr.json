@@ -1,0 +1,174 @@
+{
+  "experiments": {
+    "thunder": {
+      "at": {
+        "flash": "La foudre tombe à quelques kilomètres de vous. C’est aussitôt fini. Puis c’est le silence, puis un craquement, et cela gronde encore de longues secondes.",
+        "ring": "Tout l’éclair brille et tonne en même temps. Mais il est long de plusieurs kilomètres, et chaque morceau est à une autre distance de vous. L’anneau autour de vous montre d’où le son arrive en ce moment : il grandit sur l’éclair à la vitesse du son.",
+        "try": "Comptez les secondes jusqu’au tonnerre, déplacez l’éclair, laissez-le continuer dans le nuage et tirez-en un nouveau. Le son est coupé tant que vous ne l’activez pas."
+      },
+      "view_scene": "Un éclair vu de côté, vous au sol à côté de lui et l’anneau d’où le son arrive à cet instant",
+      "view_chart": "La pression sonore du tonnerre selon les secondes écoulées depuis l’éclair",
+      "view_trick": "La durée du tonnerre selon la distance de l’éclair",
+      "play": {
+        "title": "Éclair et tonnerre",
+        "hint": "Démarrez et comptez : l’horloge tourne en temps réel. « Au tonnerre » saute le silence, « Nouvel éclair » tire un autre zigzag.",
+        "new": "Nouvel éclair",
+        "skip": "Au tonnerre",
+        "flashes": {
+          "ground": "Vers le sol, à 3 km",
+          "cloud": "Plus loin dans le nuage",
+          "over": "Au-dessus de vous",
+          "far": "À 25 km"
+        },
+        "caption": "En hauteur et en largeur, la même échelle. En pâle, l’éclair tel que l’œil l’a vu ; en couleur, ce que vous avez déjà entendu. Sous la ligne pointillée, l’air courbe le son par-dessus vous.",
+        "clock": "Temps depuis l’éclair",
+        "clock_hint": "Faites passer l’anneau sur l’éclair à la main.",
+        "distance": "Distance de l’impact",
+        "distance_hint": "Mesurée au sol. Les repères sont 3, 10 et 25 km.",
+        "run": "Plus loin dans le nuage",
+        "run_hint": "Ce que l’éclair parcourt encore en haut, dans le nuage : à droite, en s’éloignant de vous ; à gauche, vers vous et au-dessus de vous. À 0, il s’arrête à 5 km de hauteur.",
+        "sound_hint": "Une brève impulsion de pression pour chaque source sonore de l’éclair, rien d’autre. Tous les tonnerres sont joués aussi fort. Dans la nature, un tonnerre lointain est plus sourd.",
+        "first_tile": "Premier son après",
+        "lasts_tile": "Le tonnerre dure",
+        "nearest_tile": "Morceau le plus proche",
+        "farthest_tile": "Morceau entendu le plus loin",
+        "length_tile": "Longueur de l’éclair",
+        "stroke_tile": "La décharge le parcourt en",
+        "across_tile": "En travers, parmi l’entendu",
+        "heard_tile": "Part audible",
+        "status": {
+          "silent": "L’éclair est à {{d}} km et, dans ce modèle, vous n’entendez rien : l’air courbe le son par-dessus vous.",
+          "ready": "La foudre va tomber à {{d}} km. Démarrez et comptez les secondes.",
+          "waiting": "C’est encore le silence. Le morceau audible le plus proche de l’éclair est à {{near}} km ; son bruit met {{s}} s.",
+          "waiting_above": "C’est encore le silence. Le plus proche de vous n’est pas l’impact, à {{d}} km, mais un morceau là-haut dans le nuage : {{near}} km, {{s}} s.",
+          "clap": "Ça craque : un morceau de l’éclair est en travers par rapport à vous, son bruit arrive presque d’un coup.",
+          "rumble": "Ça gronde : ce que vous entendez maintenant est en biais ou en long, son bruit arrive peu à peu.",
+          "over": "C’est fini. Le tonnerre a duré {{s}} s : vous avez entendu des morceaux situés entre {{near}} et {{far}} km.",
+          "gap": "Une courte pause : rien n’arrive de l’éclair en ce moment, le morceau suivant est un peu plus loin."
+        }
+      },
+      "scene": {
+        "you": "Vous",
+        "clock": "{{s}} s, le son est à {{r}} km",
+        "silent": "d’ici, vous n’entendez rien"
+      },
+      "chart": {
+        "clap": "en travers : craque",
+        "rumble": "en biais ou en long : gronde",
+        "flash": "Éclair",
+        "nothing": "pas de tonnerre",
+        "axis": "secondes depuis l’éclair",
+        "caption": "La pression qui vous parvient, dixième par dixième de seconde ; l’instant le plus fort est tout en haut. La couleur dit comment est orienté le morceau d’où vient l’essentiel."
+      },
+      "trick": {
+        "axis_distance": "distance de l’impact en km",
+        "axis_lasts": "durée du tonnerre en s",
+        "cloud": "puis 8 km de plus dans le nuage",
+        "upright": "vertical, 5 km de haut",
+        "caption": "Combien de temps dure le tonnerre d’un éclair lisse selon sa distance. À partir de 24,5 km, on ne l’entend plus. L’anneau est votre éclair, avec son zigzag."
+      },
+      "model": {
+        "intro": "Pour 3 km, la lumière met un cent-millième de seconde, le son presque neuf secondes. L’éclair se voit donc partout à la fois, mais ne s’entend pas partout à la fois. La page suit une idée d’Arthur Few : l’éclair est comme un collier de perles, et chaque perle émet son propre petit claquement.",
+        "arrival": "Une perle à la distance r s’entend après r divisé par la vitesse du son. Le son va plus vite dans l’air chaud que dans l’air froid.",
+        "arrival_numbers": "À 20 °C, c’est 343 m/s, donc 2,9 secondes par kilomètre. D’où la règle : compter les secondes, diviser par trois, cela donne des kilomètres. Elle donne le morceau audible le plus proche de l’éclair, qui peut aussi se trouver au-dessus de vous.",
+        "lasts": "Le tonnerre dure autant que le son du morceau audible le plus lointain met de plus que celui du plus proche.",
+        "lasts_numbers": "L’éclair de la page tombe à 3 km, fait 5 km de haut et, avec son zigzag, 5,5 km de long. La décharge le parcourt en 0,06 milliseconde environ. Vous entendez le premier son après 8,8 s, le dernier après 17,4 s. S’il continue en haut sur 8 km en s’éloignant de vous, le tonnerre dure 27 s.",
+        "clap_intro": "Pourquoi ces craquements au milieu ? Tout dépend de l’orientation d’un morceau de l’éclair par rapport à vous.",
+        "clap": "Voilà combien de temps s’entend un morceau droit et lointain. S’il est dans le sens de votre regard, son bruit arrive étiré ; s’il est en travers, tout arrive presque ensemble.",
+        "clap_numbers": "Un morceau de 250 m qui pointe à l’opposé de vous s’entend pendant 0,73 s. S’il s’écarte d’au plus 30° de la position en travers, c’est au plus 0,36 s : autant de son en moins de temps. Dans ce modèle, la pression est alors en moyenne le double. Few a trouvé deux autres raisons, absentes ici : un morceau rayonne le plus fort perpendiculairement à lui-même, et là les impulsions arrivent en cadence.",
+        "silence_intro": "En altitude, l’air est plus froid et le son plus lent. Son chemin se courbe donc vers le haut, loin du sol. Un point proche du sol ne s’entend ainsi que s’il n’est pas trop loin.",
+        "silence": "Le rayon sonore qui frôle tout juste le sol là où vous êtes est une parabole. À la distance l, vous n’entendez que ce qui est plus haut que h.",
+        "silence_numbers": "À 3 km, il ne manque ainsi que les 75 m du bas ; à 10 km, déjà 836 m. À partir de 24,5 km, même le sommet, à 5 km de hauteur, ne s’entend plus. Few donne 25 km, pour un air plus chaud ; plus loin, dit-il, le tonnerre s’entend rarement. C’est sans doute aussi pourquoi un orage lointain, le soir, lance souvent des éclairs muets.",
+        "warning": "En réalité, le tonnerre porte souvent moins loin. Le service météorologique des États-Unis indique environ 10 miles, 16 km, et écrit que quiconque entend le tonnerre dehors est à portée de l’orage et doit se mettre immédiatement en lieu sûr."
+      },
+      "computed": {
+        "channel": "L’éclair est un zigzag de morceaux qui montent chacun de 250 m en se décalant au hasard, de 200 m au plus, sur le côté ; dans le nuage, ils continuent et oscillent en hauteur. Ces dimensions sont choisies pour qu’il ressemble à un éclair, elles ne sont pas mesurées. Une perle est posée tous les 10 m environ. Un nombre que « Nouvel éclair » augmente de un fixe le zigzag.",
+        "sum": "Pour chaque dixième de seconde, on additionne les énergies des perles dont le son arrive alors ; chacune diminue avec le carré de la distance. La pression en est la racine.",
+        "solved": "Il n’y a pas d’équation différentielle ici : calculer des distances, diviser par la vitesse du son, ranger. Le navigateur le fait une fois à chaque nouveau réglage. Le son naît de la même façon : une impulsion de 5 millièmes de seconde pour chaque perle, à son heure ; ce n’est pas un enregistrement.",
+        "left_out": "Laissés de côté : l’air plus froid en altitude et le chemin courbe (de 5 km à la verticale, le son arriverait environ 5 % plus tard) ; l’air qui avale les sons aigus, ce qui rend sourd le tonnerre lointain ; le vent et l’air chaud au-dessus de l’air froid ; les échos du sol et des collines ; les branches de l’éclair et d’autres décharges dans le même canal ; ses détours hors du plan du dessin."
+      },
+      "sweet": {
+        "trick": "Le tonnerre ne dure pas longtemps parce que l’éclair dure longtemps, mais parce qu’il est long. Votre oreille le lit selon la distance, le morceau le plus proche d’abord. Ce qui est en travers arrive presque d’un coup et craque ; le reste gronde.",
+        "numbers": "Si un éclair lisse est vertical et haut de 5 km, son tonnerre dure 14 s quand il tombe à 200 m de vous, 8,2 s à 3 km et seulement 3,3 s à 10 km : de loin, son pied et son sommet sont presque à la même distance.",
+        "far": "Dans ce modèle, un tonnerre lointain ne gronde longtemps que si l’éclair continue dans le nuage : s’il s’éloigne de vous sur 8 km, c’est encore 25 s à 10 km de distance. Dans la nature, des échos s’y ajoutent."
+      },
+      "symbols": {
+        "t": "temps entre l’éclair et le son",
+        "r": "distance de la perle à vous",
+        "c": "vitesse du son, 343 m/s à 20 °C",
+        "theta_air": "température de l’air au sol, ici 20 °C",
+        "dt": "durée du tonnerre",
+        "rfar": "distance du morceau entendu le plus lointain",
+        "rnear": "distance du morceau entendu le plus proche",
+        "dtL": "temps pendant lequel s’entend le morceau",
+        "L": "longueur du morceau",
+        "alpha": "angle entre le morceau et votre regard",
+        "l": "distance au sol",
+        "h": "plus petite hauteur encore audible",
+        "T0": "température de l’air au sol, en kelvins : 293,15 K",
+        "Gamma": "refroidissement avec l’altitude, 0,0098 K/m",
+        "pk": "pression sonore au dixième de seconde k, à un facteur fixe près",
+        "ri": "distance de la perle i",
+        "tau": "un dixième de seconde",
+        "k": "numéro du dixième de seconde depuis l’éclair"
+      }
+    },
+    "checks": {
+      "cases": {
+        "thunder": {
+          "speed": {
+            "title": "Le son à 20 °C : 343,2 m/s",
+            "setting": "L’air de la page, à 20 °C.",
+            "reads": "À 293,15 K, soit 20 °C, la vitesse du son dans l’air est de 343,2 m/s.",
+            "why": "Vérifie le nombre qui change chaque distance en un temps. À la main : 331,3 · √(1 + 20/273,15) = 343,2 m/s."
+          },
+          "mile": {
+            "title": "Un mile : environ 5 s",
+            "setting": "Un éclair à un mile, 1609 m.",
+            "reads": "Le son du tonnerre met environ 5 secondes pour parcourir un mile ; les secondes comptées permettent de calculer la distance de l’éclair.",
+            "why": "Vérifie la règle du service météorologique des États-Unis. Le calcul exact donne 1609 : 343,2 = 4,7 s. La règle arrondit à la seconde entière, d’où les 6 % d’écart."
+          },
+          "bolt": {
+            "title": "Un éclair de 5 km à 3 km : 8,25 s",
+            "setting": "Un éclair vertical et lisse, haut de 5 km, à 3 km.",
+            "reads": "De l’auditeur au sommet, il y a environ 5,8 km. À 343 m/s, il faut environ 8,25 secondes pour que le son du sommet arrive, et le tonnerre dure à peu près autant. On entend d’abord le morceau le plus proche de l’éclair, puis des morceaux de plus en plus lointains.",
+            "why": "Vérifie la durée du tonnerre. À la main : (√(3² + 5²) − 3) km = 2,831 km, divisé par 343 m/s : 8,25 s. On compte à partir du premier son. L’éclair de la page a un zigzag, son tonnerre dure donc un peu différemment."
+          },
+          "lowest": {
+            "title": "Inaudibles à 3 km : les 82 m du bas",
+            "setting": "Un éclair à 3 km.",
+            "reads": "Par temps d’orage, le rayon sonore se courbe avec un rayon d’environ 55 km. À 3 km environ, les 82 m les plus bas de l’éclair ne s’entendent donc pas. Few décrit le rayon sonore comme une parabole, l² = 4·T₀·h/Γ.",
+            "why": "Vérifie la limite du silence avec une seconde approximation. Avec le cercle : 3000²/(2 · 55 000) = 82 m ; avec la parabole de la page, 75 m, 8 % de moins. Le rayon lui-même n’est donné que pour environ 55 km."
+          },
+          "silence": {
+            "title": "Le silence à partir de 25 km",
+            "setting": "Un éclair à 25 km, haut de 5 km au plus.",
+            "reads": "Avec T₀ = 30 °C, Γ = 9,8 K/km et h = 5 km, on trouve l = 25 km ; au-delà de 25 km, on entend rarement le tonnerre.",
+            "why": "Vérifie à partir d’où même le sommet de l’éclair reste muet. La page compte 20 °C au sol au lieu de 30 °C : √(4 · 293,15 · 5000/0,0098) = 24,5 km, 2 % de moins."
+          },
+          "farther": {
+            "title": "Le même éclair à 10 km : 3,34 s",
+            "setting": "Un éclair vertical et lisse, haut de 5 km, à 10 km.",
+            "reads": "Le tonnerre dure autant que le sommet de l’éclair est plus loin que son morceau audible le plus proche, divisé par la vitesse du son. On ne l’entend qu’au-dessus de la parabole l² = 4·T₀·h/Γ.",
+            "why": "Vérifie qu’un éclair vertical lointain tonne moins longtemps. À la main : h = 10 000² · 0,0098/(4 · 293,15) = 836 m ; (√(10² + 5²) − √(10² + 0,836²)) km = 1,145 km ; divisé par 343,2 m/s : 3,34 s.",
+            "step": "Aucune source ne fait ce calcul. Glassner tire la durée de la différence des distances, Few donne la plus petite hauteur encore audible ; ici, la partie audible commence à cette hauteur."
+          }
+        }
+      },
+      "symbols": {
+        "thunder_c": "vitesse du son",
+        "thunder_temp": "température de l’air au sol, 20 °C",
+        "thunder_t": "temps entre l’éclair et le son",
+        "thunder_s": "un mile, 1609 m",
+        "thunder_dt": "durée du tonnerre",
+        "thunder_D": "distance de l’impact",
+        "thunder_H": "hauteur de l’éclair, 5 km",
+        "thunder_h": "plus petite hauteur encore audible",
+        "thunder_R": "rayon de courbure du rayon sonore, environ 55 km",
+        "thunder_l": "distance à partir de laquelle on n’entend plus rien",
+        "thunder_T0": "température de l’air au sol, 293,15 K",
+        "thunder_Gamma": "refroidissement avec l’altitude, 0,0098 K/m"
+      }
+    }
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "heart": {
+      "at": {
+        "beat": "El corazón no bombea de forma uniforme, sino a golpes: en cada latido expulsa unos 70 ml de sangre a la aorta en algo menos de un tercio de segundo; luego se cierra la válvula y no llega nada más hasta el siguiente latido. Aun así, la presión arterial no cae a cero entre latidos; solo oscila entre unos 120 y 80 mmHg.",
+        "here": "Aquí un corazón late hacia su aorta, detrás de la cual están los vasos finos del cuerpo. La aorta se dilata con cada latido y la sangre sigue fluyendo también entre latidos. Ajuste lo rápido que late el corazón, cuánto expulsa, lo elástica que es la aorta y lo estrechos que son los vasos.",
+        "try": "Salte un latido, ponga las arterias rígidas como en la vejez o vacíe la aorta y observe cómo se vuelve a llenar latido a latido. La página muestra un modelo; no dice nada sobre una presión arterial medida."
+      },
+      "view_heart": "El corazón, la aorta que se dilata con la presión y los vasos finos por los que sigue la sangre",
+      "view_pressure": "La presión en la aorta durante los últimos cuatro segundos",
+      "view_trick": "Durante un latido: lo que el corazón bombea a la aorta y lo que sigue hacia el cuerpo",
+      "scene": {
+        "pressure": "{{p}} mmHg",
+        "open": "válvula abierta",
+        "shut": "válvula cerrada",
+        "heart": "corazón",
+        "aorta": "aorta",
+        "vessels": "siguen {{q}} ml/s"
+      },
+      "chart": {
+        "axis_s": "segundos, ahora = 0",
+        "axis_mmhg": "mmHg",
+        "systolic": "sistólica {{p}}",
+        "diastolic": "diastólica {{p}}",
+        "mean": "media {{p}}",
+        "caption": "La presión en la aorta durante los últimos cuatro segundos, el ahora a la derecha. En trazos, la presión más alta y la más baja del latido estable; en puntos, su media."
+      },
+      "trick": {
+        "caption": "Durante un latido estable: en rojo, lo que el corazón bombea a la aorta; en azul, lo que sigue hacia los vasos finos. La aorta acoge el área roja mientras la válvula está abierta y devuelve la azul cuando está cerrada: la misma cantidad.",
+        "axis_s": "segundos",
+        "axis_flow": "ml/s",
+        "in": "del corazón",
+        "up": "acoge {{ml}} ml",
+        "shut": "válvula cerrada",
+        "on": "hacia el cuerpo",
+        "back": "devuelve {{ml}} ml"
+      },
+      "play": {
+        "title": "Corazón y aorta",
+        "hint": "El corazón late solo. «Vaciar la aorta» lo hace latir hacia una aorta vacía; «Saltar un latido» suprime el siguiente. Ajuste el pulso, el volumen sistólico, la elasticidad y la resistencia, o elija arterias jóvenes o rígidas.",
+        "empty": "Vaciar la aorta",
+        "skip": "Saltar un latido",
+        "model": "Modelo",
+        "two": "Dos elementos (Frank)",
+        "three": "Tres elementos",
+        "young": "Arterias jóvenes",
+        "stiff": "Arterias rígidas",
+        "rate": "Pulso",
+        "rate_unit": "/min",
+        "rate_hint": "Cuántas veces late el corazón por minuto. La expulsión dura siempre 0,3 s; cuanto más rápido late, menos tiempo queda hasta el siguiente latido. La marca: 75 por minuto.",
+        "stroke": "Volumen sistólico",
+        "stroke_hint": "Lo que expulsa el corazón en cada latido. La marca: 70 ml, en reposo.",
+        "compliance": "Elasticidad C",
+        "compliance_hint": "Cuántos mililitros acogen las grandes arterias cuando la presión sube 1 mmHg. Las marcas: 1,1 ml/mmHg para arterias jóvenes, la mitad para rígidas.",
+        "resistance": "Resistencia R",
+        "resistance_hint": "Cuántos mmHg hacen falta para que 1 ml por segundo pase por los vasos finos. Las marcas: 1,08 para arterias jóvenes, un 15 % más para rígidas.",
+        "caption": "El corazón expulsa a la aorta; su pared se dibuja tan gruesa como alta es la presión en ella. Los puntos de los vasos finos corren tan rápido como sale la sangre, también con la válvula cerrada.",
+        "systolic_tile": "Sistólica",
+        "diastolic_tile": "Diastólica",
+        "mean_tile": "Presión media",
+        "tau_tile": "Constante de tiempo τ",
+        "stored_tile": "Fluye tras el cierre",
+        "output_tile": "Gasto cardiaco",
+        "rigid_tile": "Tubo rígido: pico",
+        "status": {
+          "skipped": "Se salta un latido: la válvula sigue cerrada, la aorta sigue cediendo sangre y la presión baja hasta {{low}} mmHg antes del siguiente latido, no hasta cero.",
+          "settling": "Aún no estable: este latido empieza en {{p}} mmHg; el latido estable, en {{target}}. Con cada latido la presión se acerca.",
+          "steady": "Estable: en cada latido la presión sube a {{sys}} mmHg y hasta el siguiente solo baja a {{dia}}, nunca a cero."
+        }
+      },
+      "model": {
+        "intro": "La aorta y las grandes arterias son un depósito elástico; los vasos finos detrás, una resistencia. Otto Frank escribió para ello en 1899 la ecuación del Windkessel, llamada así por la cámara de aire de las antiguas bombas de incendios, que convertía los golpes en un chorro uniforme; Stephen Hales había comparado las arterias con ella en 1733. Lo que hace el corazón como ser vivo entra en el modelo solo como tres números: cuántas veces late, cuánto expulsa y durante cuánto tiempo.",
+        "windkessel": "Lo que bombea el corazón o sigue por los vasos finos, P/R, o dilata las arterias: para que la presión suba dP necesitan C·dP más de sangre. Las venas se toman sin presión.",
+        "windkessel_numbers": "En la página R = 1,08 mmHg·s/ml, las 18 unidades Wood del ejemplo de la Wikipedia en inglés, y C = 1,1 ml/mmHg, elegida para que la presión de pulso ronde los 40 mmHg que la Wikipedia llama sanos. Shi y colaboradores dan, según Liu y colaboradores, de 0,47 a 1,86 ml/mmHg; el estudio Asklepios, 1,4 de media (Bikia y colaboradores).",
+        "inflow": "El corazón como en el ejemplo de la Wikipedia en inglés: media onda senoidal de duración T_s y luego nada hasta el siguiente latido. El área bajo ella es el volumen sistólico.",
+        "inflow_numbers": "A 75 latidos por minuto un latido dura 0,8 s: 0,3 s expulsa el corazón y 0,5 s está cerrada la válvula (Wikipedia en inglés). Para 70 ml fluyen 366,5 ml/s en el centro de la expulsión; en total, 5,25 l/min.",
+        "decay": "Con la válvula cerrada no entra nada, y la presión cae exponencialmente con la constante de tiempo τ = RC, el «tiempo de decaimiento característico» de Westerhof y colaboradores.",
+        "decay_numbers": "Aquí τ = 1,19 s: la presión se reduce a la mitad en 0,82 s, más que los 0,5 s hasta el siguiente latido. Por eso solo cae de 116 a 75 mmHg.",
+        "mean": "En promedio, por los vasos finos pasa lo que bombea el corazón: la presión media es el gasto cardiaco por la resistencia (Klabunde). La elasticidad no la cambia; solo cambia cuánto oscila la presión a su alrededor.",
+        "mean_numbers": "87,5 ml/s por 1,08 mmHg·s/ml son 94,5 mmHg. Quedan al 48 % del camino de la presión más baja a la más alta. En un pulso real es más o menos un tercio, 93 mmHg con 120/80 (Klabunde): el pulso del modelo es más redondo.",
+        "stored": "Lo que las arterias contienen de más al cerrarse la válvula, respecto al comienzo del latido, solo sigue después.",
+        "stored_numbers": "De los 70 ml de un latido, 26,7 ml siguen mientras la válvula está abierta y 43,3 ml, un 62 %, solo después. Justo antes del siguiente latido aún fluyen 69,7 ml/s, el 80 % de la media. Un tubo rígido tendría que empujarlo todo enseguida: su presión subiría a 396 mmHg en cada latido y entre latidos caería a cero.",
+        "three": "Westerhof y colaboradores: el modelo de dos elementos explica cómo cae la presión con la válvula cerrada, pero no la expulsión. Un tercer elemento, la impedancia característica Z_c a la entrada de la aorta, en todos los mamíferos de un 5 a un 7 % de la resistencia de los vasos finos, hace subir la presión en cuanto la sangre empieza a fluir.",
+        "three_numbers": "Con un 6 % y la misma resistencia total, Z_c = 0,061 mmHg·s/ml. La presión oscila entonces entre 123 y 70 mmHg, la presión de pulso es 53,3 en vez de 41,3 mmHg y la media sigue en 94,5 mmHg.",
+        "age": "Con la edad, escriben Westerhof y colaboradores, la resistencia puede subir de un 10 a un 20 % y la elasticidad bajar a la mitad o a la cuarta parte. «Arterias rígidas» toma un 15 % más de resistencia y la mitad de elasticidad: la presión oscila entre 152 y 71 mmHg, con tres elementos entre 159 y 66. La media sube solo un 15 %; la presión de pulso casi se duplica, hasta 81,5 mmHg. Las arterias acogen casi lo mismo, 42,5 ml, pero la presión tiene que subir el doble para ello."
+      },
+      "computed": {
+        "system": "Todo el modelo es una única ecuación diferencial lineal de primer orden para la presión en las arterias, impulsada por el corazón. Con la media onda senoidal tiene una solución cerrada, latido a latido; la página la evalúa en lugar de avanzar a pasos pequeños.",
+        "closed": "Durante la expulsión: la presión inicial que decae y la respuesta a la onda senoidal. Después, la presión cae exponencialmente desde su valor al cerrarse la válvula.",
+        "map": "Cada latido lleva linealmente la presión de su comienzo a la presión al comienzo del siguiente. El latido estable es el punto fijo de esta aplicación.",
+        "map_numbers": "Desde la aorta vacía, la presión está en 36,9 mmHg tras el primer latido, y cada latido más deja a = e^(−T/τ) = 0,51 de lo que aún falta: tras 7 latidos falta menos del 1 %. Si se salta un latido, la presión baja hasta 38,4 mmHg antes del siguiente.",
+        "solved": "La página encuentra la presión más alta y la más baja donde dP/dt cambia de signo: buscadas en 600 pasos a lo largo de la expulsión y bisecadas 60 veces. Suma la media con la regla de Simpson en 2000 tramos, no a partir del gasto cardiaco por la resistencia; así la media comprueba la fórmula de Klabunde. Como prueba, el método clásico de Runge-Kutta con pasos de 0,1 ms da la presión al final de un latido con nueve cifras. El navegador calcula las mismas fórmulas.",
+        "left_out": "Se deja fuera: el pulso como onda que recorre las arterias y se refleja en sus ramificaciones; la inercia de la sangre (el modelo de cuatro elementos); una elasticidad que disminuye con presión alta; los pocos mmHg de las venas; una expulsión con su máximo al principio, que se acorta con un pulso rápido.",
+        "living": "Donde el cuerpo es más que el modelo: la onda y sus reflexiones dan forma al pulso real, por ejemplo a su muesca tras cerrarse la válvula; por eso la Wikipedia en inglés dice que los modelos de ondas han desplazado en gran parte al Windkessel. Y el corazón y los vasos reajustan sin cesar el pulso, el volumen sistólico y la resistencia, lo que aquí hacen los controles. La página muestra un modelo; no dice nada sobre una presión arterial medida."
+      },
+      "sweet": {
+        "trick": "La aorta es un Windkessel, un depósito elástico. Mientras la válvula está abierta, el corazón bombea mucho más de lo que puede salir por los vasos finos; la aorta se dilata y acoge el resto. Con la válvula cerrada, su pared tensa empuja la sangre: la salida no se detiene nunca, y con ella se mantiene la presión.",
+        "numbers": "De cada latido, 43,3 de los 70 ml solo siguen cuando la válvula ya está cerrada. La constante de tiempo τ = 1,19 s es más del doble de los 0,5 s hasta el siguiente latido. En un tubo rígido la presión subiría a 396 mmHg en cada latido y entre latidos caería a cero."
+      },
+      "symbols": {
+        "Q": "flujo de sangre del corazón a la aorta",
+        "P": "presión en la aorta",
+        "R": "resistencia de los vasos finos",
+        "C": "elasticidad (distensibilidad) de las grandes arterias",
+        "t": "tiempo",
+        "Q0": "flujo máximo, en el centro de la expulsión",
+        "Ts": "tiempo de expulsión, 0,3 s",
+        "Vs": "volumen sistólico",
+        "td": "momento en que se cierra la válvula",
+        "tau": "constante de tiempo, RC",
+        "Pmean": "presión media",
+        "CO": "gasto cardiaco",
+        "f": "latidos por segundo",
+        "dV": "sangre que solo sigue tras cerrarse la válvula",
+        "Pc": "presión en el Windkessel detrás de la entrada de la aorta",
+        "Zc": "impedancia característica a la entrada de la aorta",
+        "Rp": "resistencia de los vasos finos",
+        "P0": "presión en el Windkessel al comienzo del latido",
+        "omega": "π/T_s",
+        "Pn": "presión al comienzo del n-ésimo latido",
+        "T": "duración de un latido, 60 s dividido entre el pulso",
+        "ab": "lo que queda de la presión inicial y lo que añade el latido",
+        "Pstar": "presión al comienzo del latido estable"
+      }
+    },
+    "checks": {
+      "cases": {
+        "heart": {
+          "mean": {
+            "title": "Presión media 94,5 mmHg = gasto cardiaco × resistencia",
+            "setting": "El corazón de la página: 75 latidos por minuto, 70 ml, R = 1,08 mmHg·s/ml, C = 1,1 ml/mmHg, dos elementos.",
+            "reads": "Klabunde: la presión arterial media es el gasto cardiaco por la resistencia vascular sistémica más la presión venosa central; como esta suele estar cerca de cero, PAM ≈ GC × RVS. Con un volumen sistólico dado, la distensibilidad fija la presión de pulso, no la media. Wikipedia en inglés: 120/80 mmHg y 5 l/min dan 18 unidades Wood.",
+            "why": "Comprueba la presión media que la página suma a lo largo del latido con la regla de Simpson frente a la fórmula: 75/60 · 70 ml = 87,5 ml/s, por 1,08 son 94,5 mmHg. Se admite 10⁻⁹."
+          },
+          "decay": {
+            "title": "Se salta un latido: queda un tercio de la presión",
+            "setting": "El corazón de la página; tras un latido estable, se salta el siguiente.",
+            "reads": "Wikipedia en inglés: con la válvula aórtica cerrada no entra nada, y P(t) = P(t_d)·e^(−(t − t_d)/(RC)). Westerhof y colaboradores: la presión decae exponencialmente con un tiempo de decaimiento característico RC.",
+            "why": "Comprueba cuánto queda de la presión al cerrarse la válvula cuando empieza el latido que sigue al saltado: 0,5 s y un latido entero de 0,8 s, 1,3 s en total, e^(−1,3/1,188) = 0,3348. Se admite 10⁻¹⁰."
+          },
+          "tau": {
+            "title": "La constante de tiempo a partir del pulso: 1,17 en vez de 1,19 s",
+            "setting": "El corazón de la página: 75 latidos por minuto, 70 ml, R = 1,08 mmHg·s/ml, C = 1,1 ml/mmHg, dos elementos.",
+            "reads": "Bikia y colaboradores: en el modelo de dos elementos, la constante de tiempo de la caída diastólica es R por C; a partir de mediciones la estiman como τ = k′·T·MBP/cPP. En 2263 personas del estudio Asklepios encaja k′ = 0,64, con un error medio del 5,5 %.",
+            "why": "Comprueba la constante de tiempo de la página, 1,08 · 1,1 = 1,188 s, frente a la estimación a partir de su presión media y de pulso: 0,64 · 0,8 s · 94,5/41,31 = 1,171 s, un 1,4 % de diferencia. Se admite el 5,5 % del estudio."
+          },
+          "stored": {
+            "title": "43,3 ml guardados en vez de unos 35 ml",
+            "setting": "El corazón de la página: 75 latidos por minuto, 70 ml, R = 1,08 mmHg·s/ml, C = 1,1 ml/mmHg, dos elementos.",
+            "reads": "Wikipedia en alemán: en un adulto joven se almacenan temporalmente unos 35 ml, aproximadamente la mitad del volumen sistólico normal.",
+            "why": "Comprueba cuánta sangre deja fluir la página solo tras cerrarse la válvula: 43,3 de los 70 ml, un 24 % más que 35 ml. «Unos» y «aproximadamente» no son cifras exactas, y la expulsión del modelo es la media onda senoidal uniforme; se admite un 30 %."
+          },
+          "sv_pp": {
+            "title": "Volumen sistólico entre presión de pulso: un 54 % de más",
+            "setting": "El corazón de la página: 75 latidos por minuto, 70 ml, R = 1,08 mmHg·s/ml, C = 1,1 ml/mmHg, dos elementos.",
+            "reads": "Westerhof y colaboradores: parte del volumen sistólico ya sale de las arterias por los vasos finos; por eso el volumen sistólico entre la presión de pulso sobreestima la distensibilidad, hasta un 60 %.",
+            "why": "Comprueba el volumen sistólico entre la presión de pulso de la página, 70/41,31 = 1,694 ml/mmHg, frente a la distensibilidad 1,1: 1,54 veces, un 3,7 % por debajo de las 1,6 veces que la fuente da como máximo. Se admite un 10 %."
+          }
+        }
+      },
+      "symbols": {
+        "heart_Pmean": "presión media",
+        "heart_CO": "gasto cardiaco",
+        "heart_R": "resistencia de los vasos finos",
+        "heart_f": "latidos por segundo, 75/60",
+        "heart_Vs": "volumen sistólico, 70 ml",
+        "heart_Ptd": "presión al cerrarse la válvula",
+        "heart_since": "tiempo desde que se cerró la válvula",
+        "heart_C": "elasticidad (distensibilidad) de las grandes arterias",
+        "heart_T": "duración de un latido, 0,8 s",
+        "heart_Ts": "tiempo de expulsión, 0,3 s",
+        "heart_tau": "constante de tiempo",
+        "heart_k": "factor ajustado al estudio Asklepios",
+        "heart_PP": "presión de pulso: la más alta menos la más baja",
+        "heart_dV": "sangre que solo sigue tras cerrarse la válvula",
+        "heart_Pends": "presión al cerrarse la válvula y al comienzo del latido"
+      }
+    }
+  }
+}

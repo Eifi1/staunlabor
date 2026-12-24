@@ -1,0 +1,149 @@
+{
+  "experiments": {
+    "cage": {
+      "at": {
+        "cage": "Ein Käfig aus Metallstäben, gross genug für einen Menschen, der darin auf einem Stuhl sitzt. Daneben steht ein Hochspannungsgenerator.",
+        "sparks": "Der Generator schleudert lange Funken gegen den Käfig. Sie schlagen krachend in die Stäbe ein – drinnen bleibt alles ruhig.",
+        "radio": "Ein Radio im Käfig verstummt, obwohl man zwischen den Stäben hindurchsieht."
+      },
+      "view": "Schnitt quer durch den Käfig: die Stärke des elektrischen Felds in Farbe, die Stäbe und der Messfühler",
+      "probe": "Messfühler",
+      "play": {
+        "title": "Der Käfig im Feld",
+        "hint": "Wählen Sie die Zahl der Stäbe oder eine geschlossene Hülle, stellen Sie das Feld draussen ein und ziehen Sie den Messfühler durch das Feld.",
+        "shell": "Geschlossene Hülle",
+        "shell_hint": "Statt Stäben eine Hülle aus Blech, ohne Löcher.",
+        "bars": "Stäbe rundum",
+        "bars_hint": "Mehr Stäbe heisst engere Lücken. Das Gitter der Rechnung lässt diese Zahlen zu.",
+        "bars_value": "{{count}} Stäbe",
+        "field": "Feld draussen",
+        "field_hint": "Das Feld des Generators um den Käfig, gemessen ohne Käfig.",
+        "relax": "Relaxation zeigen",
+        "outside_arrow": "Feld draussen",
+        "key_outside": "E₀ (draussen)",
+        "key_twice": "2 E₀",
+        "caption": "Ein Schnitt quer durch den Käfig, das Feld läuft von links nach rechts: dunkel kein Feld, hell ein starkes. Die Punkte sind die Stäbe in ihrer Dicke. Ziehen Sie den Messfühler oder tippen Sie ins Bild.",
+        "status_shell": "Geschlossene Hülle: Innen ist kein Feld.",
+        "status_bars": "{{count}} Stäbe: In der Mitte bleiben {{share}} % des Felds draussen.",
+        "probe_reads": "Am Messfühler: {{field}} kV/m, {{share}} % des Felds draussen.",
+        "sweeping": "Relaxation: Durchgang {{done}} von {{sweeps}}"
+      },
+      "figures": {
+        "centre": "Feld in der Mitte",
+        "surface": "An der Hülle, dem Feld zugewandt",
+        "spacing": "Abstand der Stäbe",
+        "bar": "Dicke der Stäbe",
+        "settled": "Ruhig nach Durchgängen"
+      },
+      "line": {
+        "title": "Quer durch den Käfig",
+        "hint": "Die Feldstärke entlang einer Linie durch die Mitte und durch eine Lücke zwischen zwei Stäben, neben der geschlossenen Hülle; 100 % ist das Feld draussen.",
+        "shell": "Geschlossene Hülle",
+        "field": "Feldstärke",
+        "along": "Ort auf der Linie"
+      },
+      "model": {
+        "intro": "Der Generator erzeugt um den Käfig ein elektrisches Feld. Im Metall sind Ladungen frei beweglich: Das Feld schiebt sie auf die eine Seite des Käfigs, bis das ganze Metall auf einem Potenzial liegt. Die verschobenen Ladungen erzeugen ein eigenes Feld, und das hebt das Feld draussen im Innern auf – ganz bei einer geschlossenen Hülle, zum grössten Teil bei Stäben.",
+        "laplace": "Zwischen den Stäben hat das Potenzial weder Berge noch Mulden: An jedem Punkt ist es der Mittelwert seiner Umgebung. Das Feld ist sein Gefälle.",
+        "shell": "Eine geschlossene Hülle, ein langer Zylinder quer im Feld: Aussen ist das Feld dort am stärksten, wo es auf die Hülle trifft, doppelt so stark wie draussen; innen ist es null.",
+        "ripple": "Nahe an einer Reihe von Stäben geht das Potenzial von Stab zu Lücke auf und ab. Dieses Auf und Ab fällt mit jedem Stababstand, den man sich von einer geraden Reihe entfernt, auf ein 535stel (e^2π, Feynman). Im Käfig ist die Reihe zum Ring gebogen, und es fällt nach innen mit einer Potenz von r/R.",
+        "cage": "Was übrig bleibt, ist ein gleichmässiges, schwaches Feld im ganzen Innern. Chapman, Hewett und Trefethen (2015) geben es für viele dünne Stäbe an: Es wird mit der Zahl der Stäbe nur etwa umgekehrt proportional kleiner, und dünnere Stäbe lassen mehr herein."
+      },
+      "symbols": {
+        "phi": "elektrisches Potenzial",
+        "xy": "Ort im Schnitt",
+        "e": "elektrisches Feld",
+        "e0": "Feld draussen, ohne Käfig",
+        "r_cage": "Radius des Käfigs",
+        "r": "Abstand von der Mitte",
+        "theta": "Winkel zur Richtung des Felds",
+        "ripple": "Auf und Ab des Potenzials von Stab zu Lücke",
+        "z": "Abstand von der Reihe der Stäbe",
+        "a": "Abstand der Stäbe",
+        "e_inside": "Feld im Innern",
+        "n": "Zahl der Stäbe",
+        "r_bar": "Radius eines Stabs",
+        "phi_ij": "Potenzial am Gitterpunkt i, j",
+        "omega": "Überrelaxation, hier 1.92",
+        "u": "Lage eines Rings im Gitter"
+      },
+      "sweet": {
+        "holes": "Der Trick: Nicht die Löcher lassen das Feld herein. Nahe an den Stäben geht das Feld von Stab zu Lücke auf und ab, doch dieses Auf und Ab stirbt nach innen rasch. Hinein reicht nur ein gleichmässiges, schwaches Feld – und eine geschlossene Hülle hält auch das ab.",
+        "linear": "Mit 12 Stäben bleiben in der Mitte 26 % des Felds draussen, mit 24 Stäben 10.5 %, mit 60 Stäben 1.8 %. Doppelt so viele Stäbe lassen 0.40 des Felds übrig, keinen winzigen Bruchteil: Der Schutz wächst nur etwa so schnell wie die Zahl der Stäbe.",
+        "thick": "Das liegt an der Dicke der Stäbe (Chapman, Hewett und Trefethen, 2015): Ladung auf einen dünnen Stab zu bringen, kostet Arbeit, und darum verschiebt sich nicht genug Ladung, um das Feld ganz aufzuheben. Ihre Formel und das Gitter der Seite stimmen bis 24 Stäbe auf 1.2 % überein; bei 60 Stäben, nur noch einen Gitterschritt auseinander, gibt das Gitter 18 % mehr.",
+        "grid": "Gitter der Seite",
+        "formula": "Formel von Chapman, Hewett und Trefethen",
+        "middle": "Feld in der Mitte",
+        "bars": "Stäbe rundum"
+      },
+      "computed": {
+        "grid": "Die Seite rechnet einen Schnitt quer durch einen langen Käfig von 1 m Radius: das Potenzial auf einem Gitter aus Ringen und Speichen, 120 Punkte rundum, die Ringe gleichmässig im Logarithmus des Abstands verteilt, von 5 cm um die Mitte bis 54 m hinaus. So lautet die Gleichung auf dem Gitter wie in x und y, und der Ring der Stäbe wird zu einer geraden Reihe. Weil das Feld spiegelbildlich ist, genügt ein Viertel des Kreises.",
+        "step": "Ein Durchgang der Relaxation: Jeder Punkt rückt um das 1.92-Fache des Wegs zum Mittelwert seiner vier Nachbarn. Sie beginnt mit dem Feld draussen überall, auch im Käfig, und macht 500 Durchgänge; nach spätestens 350 bewegt sich kein Punkt mehr um mehr als 10⁻¹² von E₀·R.",
+        "bars": "Jeder Stab ist ein Gitterpunkt, der auf dem Potenzial des Käfigs festgehalten wird. Ein solcher Punkt wirkt auf das Feld wie ein runder Stab von einem Fünftel der Gitterweite: hier 2.1 cm dick, bei 12 Stäben 52.4 cm voneinander. Die geschlossene Hülle ist ein Stab an jedem der 120 Punkte. Innerhalb von 5 cm um die Mitte gilt das Feld als gleichmässig. «Relaxation zeigen» rechnet den Käfig vor Ihren Augen noch einmal, Durchgang für Durchgang.",
+        "check": "Die Tests der Seite prüfen: In der geschlossenen Hülle bleibt vom Feld, mit dem die Relaxation beginnt, nichts übrig; aussen ist das Feld das eines leitenden Zylinders, an der Hülle doppelt so stark wie draussen. Im Käfig aus Stäben ist das Feld in der Mitte gleichmässig, wird mit mehr Stäben schwächer und stimmt mit der Formel von Chapman, Hewett und Trefethen überein; das Auf und Ab nahe den Stäben fällt nach innen wie eine Potenz von r. Gerechnet wird in Ihrem Browser, mit denselben Schritten wie im Rechenkern der Seite.",
+        "left_out": "Weggelassen: die dritte Dimension – gerechnet ist ein Schnitt durch einen langen Käfig aus Stäben, das Feld quer zu ihnen, ein echter Käfig ist dagegen ein Gitter, das ihn auf allen Seiten schliesst; die Dicke der Stäbe, die das Gitter vorgibt; Wellen wie die des Radios und das Licht der Funken, denn gerechnet ist ein ruhendes Feld; die Funken selbst und die Ladung, die sie auf den Käfig bringen."
+      }
+    },
+    "checks": {
+      "cases": {
+        "cage": {
+          "shell_inside": {
+            "title": "In der geschlossenen Hülle: kein Feld",
+            "setting": "Die geschlossene Hülle, 1 m Radius, im Feld von 100 kV/m; die Relaxation beginnt mit diesem Feld auch innen. Das stärkste Feld, das im Innern übrig bleibt.",
+            "reads": "Im Innern einer geschlossenen Hülle aus Metall ist kein Feld, wie stark es draussen auch ist.",
+            "why": "Prüft, dass die Hülle dicht ist und die Relaxation zu Ende gerechnet hat: Vom Feld, mit dem sie beginnt, bleibt weniger als 10⁻¹² übrig."
+          },
+          "shell_surface": {
+            "title": "An der Hülle: doppelt so stark",
+            "setting": "Die geschlossene Hülle im Feld; das Feld gleich ausserhalb der Hülle, wo das Feld auf sie trifft.",
+            "reads": "Ein leitender Zylinder quer in einem gleichmässigen Feld: Wo das Feld auf ihn trifft, ist es an seiner Oberfläche am stärksten, doppelt so stark wie das Feld draussen.",
+            "why": "Prüft den Rechenkern an einer Lösung, die man von Hand kennt. Die Wand 54 m entfernt, an der das Feld vorgegeben ist, und die Weite des Gitters verschieben das Ergebnis um 1.2 · 10⁻⁴."
+          },
+          "cage_centre": {
+            "title": "Zwölf Stäbe lassen ein Viertel herein",
+            "setting": "Der Käfig aus 12 Stäben im Feld von 100 kV/m; das Feld in der Mitte.",
+            "reads": "Chapman, Hewett und Trefethen geben das Feld in der Mitte eines Rings aus n dünnen Stäben vom Radius r an; die Formel gilt für viele dünne Stäbe.",
+            "why": "Prüft, wie viel Feld der Käfig hereinlässt: 25.9 % nach dem Gitter, 25.8 % nach der Formel, 0.6 % auseinander.",
+            "step": "Die Quelle rechnet mit einer Punktladung im Abstand |zs|; in einem gleichmässigen Feld draussen wird 1/|zs| zum Feld draussen. Ein festgehaltener Gitterpunkt wirkt wie ein Stab vom Radius e^(−γ)/√8 Gitterschritten (so wächst nach der zweiten Quelle das Potenzial um einen Gitterpunkt), bei 120 Punkten rundum 0.0104 Radien."
+          },
+          "doubling": {
+            "title": "Doppelt so viele Stäbe: nicht viel mehr als halb so viel Feld",
+            "setting": "Der Käfig aus 24 Stäben gegen den aus 12: das Feld in der Mitte, das eine durch das andere.",
+            "reads": "Mit jeder Verdopplung der Stäbe wird das Feld im Käfig nur etwa halb so stark – nicht um einen Faktor, der mit der Enge der Lücken exponentiell wächst.",
+            "why": "Prüft, dass der Schutz mit der Zahl der Stäbe nur langsam wächst: 0.405 nach dem Gitter, 0.403 nach der Formel.",
+            "step": "Wie oben: die Formel für 24 und für 12 Stäbe mit dem Radius eines Gitterpunkts, das eine durch das andere."
+          },
+          "ripple": {
+            "title": "Das Auf und Ab der Stäbe stirbt nach innen",
+            "setting": "Der Käfig aus 4 Stäben; der Anteil cos 3θ des Potenzials auf zwei Ringen, 10 und 30 Gitterschritte innerhalb der Stäbe, 0.59 und 0.21 Radien von der Mitte.",
+            "reads": "Vor einer geraden Reihe von Stäben fällt das Auf und Ab des Potenzials mit dem Abstand von der Reihe exponentiell, in Potenzen von e^(−2πy/a); im Ring aus N Stäben in Potenzen von (r/R)^N.",
+            "why": "Prüft, wie schnell die Lücken nach innen nicht mehr zu spüren sind. Auf dem Gitter fällt das Auf und Ab um 0.7 % langsamer als nach der Formel.",
+            "step": "Im Feld draussen tragen die Stäbe Ladungen, die rundum wie cos θ wechseln. Mit den N Stäben gibt das die Anteile cos((N − 1)θ) und cos((N + 1)θ); der erste fällt nach innen wie r^(N−1), bei 4 Stäben wie r³."
+          },
+          "settled": {
+            "title": "Die Relaxation ist am Ziel",
+            "setting": "Die geschlossene Hülle im Feld von 100 kV/m; das Potenzial 1.98 m von der Mitte, in Richtung des Felds.",
+            "reads": "Die Überrelaxation (SOR) kommt für jedes ω zwischen 0 und 2 ans Ziel, wenn die Gleichungen symmetrisch und positiv definit sind, wie die des Gitters.",
+            "why": "Prüft, dass 500 Durchgänge genügen: Das Potenzial dort, −147.04 kV, stimmt auf 10⁻¹² mit der genauen Lösung der Gittergleichungen überein.",
+            "step": "Um die Hülle löst (A·λ^k + B·λ^−k)·cos θ die Gittergleichungen genau, mit cosh(ln λ) = 2 − cos h und h dem Gitterschritt: Jeder Punkt ist dann der Mittelwert seiner vier Nachbarn. Null an der Hülle und das Feld draussen am äussersten Ring legen A und B fest."
+          }
+        }
+      },
+      "symbols": {
+        "cage_E": "elektrisches Feld",
+        "cage_E0": "Feld draussen",
+        "cage_R": "Radius der Hülle",
+        "cage_share": "Feld in der Mitte, als Anteil des Felds draussen",
+        "cage_n": "Zahl der Stäbe",
+        "cage_r": "Radius eines Stabs, in Radien des Käfigs",
+        "cage_gamma": "Eulersche Konstante, 0.5772",
+        "cage_h": "Gitterschritt, 2π/120",
+        "cage_c": "Anteil cos 3θ des Potenzials",
+        "cage_r12": "Abstand der beiden Ringe von der Mitte",
+        "cage_phi": "Potenzial",
+        "cage_lambda": "Faktor des Gitters von Ring zu Ring",
+        "cage_k": "Ringe ausserhalb der Hülle"
+      }
+    }
+  }
+}

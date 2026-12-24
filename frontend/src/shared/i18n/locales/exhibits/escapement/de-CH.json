@@ -1,0 +1,203 @@
+{
+  "experiments": {
+    "escapement": {
+      "at": {
+        "movement": "Das Werk einer Standuhr, offen von vorn: das Sekundenpendel, knapp einen Meter lang, darüber der Anker mit seinen zwei Paletten über dem Hemmungsrad mit 30 Zähnen, auf dessen Achse der Sekundenzeiger. Daneben hängt ein Gewicht von 12 Pfund an seiner Schnur.",
+        "push": "Mit der Hand angestossen, schwingt das Pendel. Bei jeder Schwingung lässt der Anker das Rad um einen halben Zahn weiter, und der Zahn gibt dem Pendel dabei einen kleinen Stoss. Ohne Gewicht erstirbt die Schwingung; mit ihm läuft die Uhr acht Tage.",
+        "question": "Der Stoss kommt vom Gewicht und soll doch den Takt nicht verstellen. Wo im Schwung muss er kommen?"
+      },
+      "view_scene": "Das Uhrwerk von vorn: Pendel, Anker, Hemmungsrad mit Sekundenzeiger und Gewicht",
+      "view_chart": "Der Ausschlag des Pendels über die Zeit",
+      "view_phase": "Die Schwingung als Punkt auf einem Kreis, und drei Stösse",
+      "view_places": "Was die Hemmung am Gang ändert, über dem Ort des Stosses",
+      "scene": {
+        "unhooked": "ausgehängt",
+        "beats": "Schläge: {{n}}"
+      },
+      "chart": {
+        "axis_h": "Stunden",
+        "axis_min": "Minuten",
+        "axis_swing": "Ausschlag (°)"
+      },
+      "trick": {
+        "before": "vorher: früher",
+        "middle": "Mitte: nur weiter",
+        "after": "nachher: später",
+        "round": "läuft im Uhrzeigersinn",
+        "anchor": "Anker",
+        "axis_place": "Ort des Stosses (°, − vor der Mitte)",
+        "axis_rate": "s pro Tag",
+        "caption": "Links die Schwingung als Punkt, der im Kreis läuft: quer der Winkel, hoch die Geschwindigkeit. Ein Stoss hebt nur die Geschwindigkeit. In der Mitte zeigt er geradewegs nach aussen: Der Kreis wird grösser, der Punkt bleibt, wo er war. Vor der Mitte landet er weiter vorn, danach weiter hinten. Rechts, was die Hemmung am Tag ausmacht, je nach Ort des Stosses, für das Gewicht und das Q oben: die Punkte schrittweise gerechnet, gestrichelt Hoyngs Mittelung, gepunktet der Anker."
+      },
+      "play": {
+        "title": "Anstossen und laufen lassen",
+        "hint": "Das Pendel startet von Hand bei 5°. «Graham» stösst es einmal je Schlag an der eingestellten Stelle an, der «Anker» schiebt es die ganze Schwingung. Wer das Gewicht aushängt, sieht die Schwingung sterben. Mit dem Tempo laufen eine oder zehn Minuten in einer Sekunde.",
+        "caption": "Links das Uhrwerk: Das Pendel hängt hinter dem Rad am Drehpunkt des Ankers, im wahren Winkel gezeichnet, gestrichelt der letzte Ausschlag; das Rad geht je Schlag einen halben Zahn weiter, und der Zeiger auf seiner Achse ist der Sekundenzeiger. Rechts der Ausschlag über die Zeit, gestrichelt Hoyngs Mittelung ab der letzten Änderung, waagrecht der eingeschwungene Ausschlag.",
+        "kind": "Hemmung",
+        "kind_deadbeat": "Graham",
+        "kind_anchor": "Anker",
+        "hook": "Gewicht",
+        "hooked": "eingehängt",
+        "unhooked": "ausgehängt",
+        "speeds": {
+          "1": "Echtzeit",
+          "60": "1 min pro Sekunde",
+          "600": "10 min pro Sekunde"
+        },
+        "weight": "Gewicht an der Schnur",
+        "weight_hint": "Es fällt in acht Tagen 1.52 m. Ein Viertel seiner Arbeit kommt beim Pendel an, der Rest geht in Rädern und Hemmung verloren. Die Marke: 12 Pfund, 5.44 kg.",
+        "place": "Ort des Stosses",
+        "place_hint": "Wo Grahams Hemmung das Pendel anstösst, in seiner Laufrichtung gemessen: negativ vor der Mitte, positiv danach. Der Anker schiebt die ganze Schwingung; für ihn gilt der Regler nicht.",
+        "q": "Güte Q des Pendels",
+        "q_hint": "Wie wenig das Pendel an Luft und Aufhängung verliert: Q/π Schwingungen, bis der Ausschlag auf 1/e gefallen ist. Eine gute Hausuhr hat etwa 10 000. Die Marken: Hoyngs Beispiel, 2000, und die Shortt-Uhr im Vakuum, 110 000.",
+        "status": {
+          "free": "Ohne Gewicht: Die Schwingung stirbt, auf 1/e in {{h}} h.",
+          "stops": "Zu schwach: Der Stoss hielte den Ausschlag nur bei {{deg}}° und erreicht die Stelle des Stosses nicht mehr. Die Uhr bleibt stehen.",
+          "stops_anchor": "Zu schwach: Der Anker hielte den Ausschlag nur bei {{deg}}°, unter den 1.72°, bei denen seine Paletten wechseln. Die Uhr bleibt stehen.",
+          "settling": "Schwingt sich ein: jetzt {{now}}°, eingeschwungen {{steady}}°.",
+          "steady_gains": "Eingeschwungen bei {{deg}}°: Die Uhr geht {{s}} s am Tag vor.",
+          "steady_loses": "Eingeschwungen bei {{deg}}°: Die Uhr geht {{s}} s am Tag nach."
+        },
+        "amplitude_tile": "Ausschlag, eingeschwungen",
+        "gain_tile": "Gang pro Tag",
+        "gain_note": "gegen ein kleines, freies Pendel; + vor, − nach",
+        "circular_tile": "davon Kreisfehler",
+        "escapement_tile": "davon Hemmung",
+        "escapement_note": "Hoyngs Mittelung: {{s}} s",
+        "heavier_tile": "10 % mehr Gewicht",
+        "power_tile": "Leistung des Gewichts",
+        "beat_tile": "Stoss je Schlag",
+        "decay_tile": "Ohne Gewicht auf 1/e",
+        "decay_note": "{{n}} Schwingungen",
+        "settle_tile": "Eingeschwungen nach"
+      },
+      "model": {
+        "intro": "Das Pendel dieser Seite ist ein Sekundenpendel: Ein kleiner Ausschlag dauert hin und zurück 2 s, jeder Schlag eine Sekunde. Die Linse ist ein Punkt von 15 Pfund am Ende einer masselosen Stange. Gerechnet wird mit der Bewegungsgleichung, von der Hoyng (2014) in seiner Untersuchung der Uhrenpendel ausgeht.",
+        "motion": "Die Winkelbeschleunigung: die Schwerkraft zurück zur Mitte, die Reibung gegen die Bewegung und das Drehmoment τ der Hemmung.",
+        "motion_numbers": "Für 2 s ist L = 0.994 m. Die Linse wiegt 6.80 kg, ihr Trägheitsmoment ist I = M·L² = 6.72 kg·m².",
+        "q_intro": "Die Reibung fasst eine Zahl zusammen, die Güte Q. Nach Wikipedia ist sie 2π mal die gespeicherte Energie durch den Verlust in einer Schwingung; man misst sie, indem man die Schwingungen zählt, bis der Ausschlag auf 1/e gefallen ist, und mit π malnimmt.",
+        "q": "Die Güte: 2π mal Energie durch Verlust je Schwingung, oder π mal die Schwingungen bis 1/e.",
+        "q_numbers": "Eine gute Hausuhr hat ein Q von etwa 10 000: Ohne Gewicht fällt ihr Ausschlag in 3183 Schwingungen, 1 h 46 min, auf 1/e. Bei Q = 1000 zählt die Rechnung dieser Seite die Schwingungen und kommt auf π · 318.2 = 999.6.",
+        "power_intro": "Die Arbeit kommt vom Gewicht. Eine Standuhr mit Achttagewerk läuft nach der Antiquarian Horological Society typischerweise mit 12 Pfund, die in acht Tagen etwa 5 Fuss fallen: rund 1/8500 W.",
+        "power": "Die Leistung des fallenden Gewichts, und die Arbeit, die je Schlag beim Pendel ankommt: der Anteil η dessen, was das Gewicht in einem der N_b Schläge fällt.",
+        "power_numbers": "Das sind 117.7 µW. Die Räder lassen das Gewicht bei jedem Schlag gleich weit fallen, 2.2 µm, und es gibt 118 µJ ab. Ein Viertel davon kommt beim Pendel an, 29.4 µJ; den Rest nehmen die Reibung der Räder und die Fallwege der Hemmung (angenommen; die gängigen Hemmungen allein bringen nach Headrick weniger als die Hälfte durch). Wikipedias 3° bei Q 10 000 mit einer Linse von 15 Pfund bräuchten 24 %.",
+        "balance_intro": "Im Takt bleibt die Uhr, wenn jeder Schlag so viel nachliefert, wie das Pendel in ihm verliert. Bei kleinem Ausschlag ist das Hoyngs eingeschwungener Ausschlag λ = (e/2πε)^½, hier in den Grössen der Seite.",
+        "balance": "Zwei Stösse je Schwingung ersetzen den Verlust 2πE/Q; mit der Energie eines kleinen Ausschlags folgt der eingeschwungene Ausschlag.",
+        "balance_numbers": "Mit 12 Pfund und Q = 10 000 sind das 3.05°, und das Pendel trägt 93.6 mJ: Jeder Stoss ersetzt 3.1 Zehntausendstel davon. Von Hand auf 5° angestossen, ist es nach 3.9 h bis auf ein Hundertstel eingeschwungen. Mehr Gewicht gibt einen weiteren Ausschlag, mit der Wurzel: doppelt so schwer, 1.41-mal so weit.",
+        "circular_intro": "Ganz gleich ist der Takt aber nicht: Ein weiterer Ausschlag dauert ein wenig länger, der Kreisfehler. Wikipedia gibt die Reihe dafür an.",
+        "circular": "Die Schwingungsdauer bei einem Ausschlag λ, als Vielfaches der Dauer T₀ eines kleinen Ausschlags.",
+        "circular_numbers": "Bei Wikipedias 3° einer Standuhr verliert sie so 14.80 s am Tag, «etwa 15». Das Pendel dieser Seite verliert bei 3.05° 15.26 s, und 10 % mehr Gewicht kosten weitere 1.53 s. Darum schwingen Pendeluhren klein: Bei 0.4 rad, 23°, wäre es ein ganzes Prozent, 14 Minuten am Tag.",
+        "airy_intro": "Was der Stoss selbst am Takt ändert, hat Airy 1826 gezeigt: Ein Stoss im tiefsten Punkt lässt die Dauer unberührt; vor ihm verkürzt er sie, nach ihm verlängert er sie. Hoyng schreibt es für einen Stoss an der Stelle a an.",
+        "airy": "Wie viel länger die Schwingung durch die Stösse dauert: die halbe Reibung ε mal den Tangens der Phase ψ₁, in der der Stoss kommt.",
+        "airy_numbers": "In der Mitte ist ψ₁ = 0, der Stoss ändert nichts: Die Uhr verliert genau ihren Kreisfehler, und die schrittweise Rechnung findet für die Hemmung weniger als eine Tausendstelsekunde am Tag. Ein Grad vor der Mitte geht sie 1.50 s am Tag vor, jeder Schlag kommt 17 µs früher; ein Grad danach geht sie 1.50 s nach. Bei Q = 2000 ist die Reibung fünfmal grösser und der Ausschlag nur 1.36°: Ein Grad vor der Mitte bringt dort 23.4 s am Tag.",
+        "anchor_intro": "Der Anker schiebt das Pendel die ganze Schwingung. Hoyng rechnet ihn als Drehmoment fester Grösse, das umschlägt, wo das Pendel nach aussen ϕ₀ = 0.03 rad passiert: Danach drückt das Pendel das Rad zurück, bis es umkehrt, dann schiebt der Zahn es durch die Mitte. Nach Airy hält der erste Teil nichts in Gang und verkürzt nur die Schwingung.",
+        "anchor": "Um so viel kürzer macht der Anker die Schwingung: die halbe Reibung mal eine Wurzel, die mit dem Ausschlag wächst. Sein Drehmoment gibt je Schlag dieselbe Arbeit wie Grahams Stoss.",
+        "anchor_numbers": "Mit dem Gewicht und dem Q dieser Seite gewinnt der Anker 6.32 s am Tag, und die Uhr verliert insgesamt 8.94 s. Mit 2 kg schwingt sie 1.85° weit, und 10 % mehr Gewicht ändern den Gang des Ankers nur um 0.01 s am Tag, den Grahams um 0.56 s: Der Anker gleicht den Kreisfehler fast aus, wie Wikipedia nach Rawlings schreibt. Bei Q = 2000 erreicht er seine 1.72° nicht mehr und bleibt stehen."
+      },
+      "computed": {
+        "system": "Das ganze Modell ist ein System erster Ordnung: der Winkel und die Winkelgeschwindigkeit. Dazwischen greift die Hemmung ein: Grahams Stoss lässt die Geschwindigkeit springen, beim Anker schlägt das Drehmoment um.",
+        "equations": "Die Bewegungsgleichung als zwei Gleichungen erster Ordnung; wo das Pendel die Stelle des Stosses passiert, springt die Winkelgeschwindigkeit so, dass die Energie um E_b wächst.",
+        "events": "Gelöst mit dem klassischen Runge-Kutta-Verfahren alle 5 ms, 400 Schritte je Schwingung. Wo das Pendel im Zeitschritt die Stelle des Stosses oder des Umschlagens passiert, sucht die Rechnung den Moment durch 40-maliges Halbieren und handelt genau dort; ebenso findet sie die Umkehrpunkte. Ein Schlag führt so von der Geschwindigkeit nach einem Stoss zu der nach dem nächsten: B(ω).",
+        "secant": "Eingeschwungen ist die Uhr, wenn ein Schlag die Geschwindigkeit zurückgibt, mit der er begann. Diesen Fixpunkt sucht das Sekantenverfahren, von Hoyngs gemitteltem Ausschlag aus.",
+        "solved": "Aus der Dauer des Schlags folgt der Gang, 86 400·(T₀/T − 1) s am Tag; der Kreisfehler aus der genauen Dauer bei diesem Ausschlag (über das arithmetisch-geometrische Mittel), die Hemmung als Rest. Die Kurve des Einschwingens ist Hoyngs gemittelte: λ² nähert sich dem eingeschwungenen Wert mit e^(−ω₀t/Q). Der Browser rechnet dieselben Zeilen wie der Server.",
+        "left_out": "Weggelassen: die Grösse der Linse und die Masse der Stange; ein Luftwiderstand, der mit dem Quadrat der Geschwindigkeit wächst, und die Aufhängefeder; die wirkliche Form der Paletten (ein echter Anker hält mit seinen gewölbten Flächen den Ausschlag fast fest, wenn das Gewicht wechselt; hier wächst er mit der Wurzel des Gewichts); die Reibung der Ruheflächen und der Fall der Zähne; die Trägheit des Rads; Temperatur und Luftdruck."
+      },
+      "sweet": {
+        "trick": "Ein Stoss ändert nur die Geschwindigkeit des Pendels, nicht seinen Ort. Im tiefsten Punkt ist die Geschwindigkeit ohnehin am grössten: Dort macht der Stoss die Schwingung nur weiter, und den weiteren Bogen durchläuft das Pendel schneller, in derselben Zeit. Vor der Mitte bringt er es früher hin, danach kommt es später zurück. Darum stösst Grahams Hemmung in der Mitte: Wie stark das Gewicht zieht, ändert dann nur den Ausschlag. Und das Pendel schwingt klein, damit ein anderer Ausschlag den Takt kaum ändert.",
+        "numbers": "Beim Gewicht und Q dieser Seite: in der Mitte nichts, ein Grad früher 1.50 s am Tag vor, ein Grad später 1.50 s nach, der Anker 6.32 s vor. Was bleibt, ist der Kreisfehler: 10 % mehr Gewicht machen den Ausschlag weiter und kosten 1.53 s am Tag."
+      },
+      "symbols": {
+        "theta": "Auslenkung des Pendels",
+        "omega0": "Kreisfrequenz kleiner Schwingungen",
+        "Q": "Güte des Pendels",
+        "tau": "Drehmoment der Hemmung",
+        "I": "Trägheitsmoment, M·L²",
+        "g": "Fallbeschleunigung",
+        "L": "Länge des Pendels",
+        "E": "Energie des Pendels",
+        "dE": "Verlust in einer Schwingung",
+        "N": "Schwingungen, bis der Ausschlag auf 1/e gefallen ist",
+        "P": "Leistung des Gewichts",
+        "m": "Masse des Gewichts",
+        "h": "Fallhöhe in acht Tagen",
+        "t": "Laufzeit, acht Tage",
+        "Eb": "Arbeit je Schlag am Pendel",
+        "eta": "Anteil, der beim Pendel ankommt",
+        "Nb": "Schläge in acht Tagen",
+        "lambda": "Ausschlag",
+        "M": "Masse der Linse",
+        "T": "Schwingungsdauer",
+        "T0": "Dauer einer kleinen Schwingung",
+        "dT": "Änderung der Schwingungsdauer durch die Hemmung",
+        "eps": "halbe Reibung, 1/(2Q)",
+        "psi1": "Phase, in der der Stoss kommt",
+        "a": "Ort des Stosses, in Laufrichtung",
+        "phi0": "Winkel, bei dem das Drehmoment des Ankers umschlägt",
+        "omega": "Winkelgeschwindigkeit",
+        "omegak": "Geschwindigkeit nach dem Stoss, k-te Schätzung",
+        "B": "ein Schlag: von der Geschwindigkeit nach einem Stoss zu der nach dem nächsten",
+        "F": "was ein Schlag an der Geschwindigkeit ändert"
+      }
+    },
+    "checks": {
+      "cases": {
+        "escapement": {
+          "power": {
+            "title": "Leistung des Gewichts: 117.7 µW",
+            "setting": "Die Uhr der Seite: 12 Pfund, die in acht Tagen 5 Fuss fallen.",
+            "reads": "Antiquarian Horological Society: Eine Standuhr mit Achttagewerk aus dem 17. Jahrhundert läuft typischerweise mit einem Gewicht von 12 Pfund (5.44 kg), das in den acht Tagen etwa 5 Fuss fällt; danach braucht sie etwa 1/8500 W.",
+            "why": "Prüft die Leistung, die die Seite dem Gewicht zuschreibt, gegen die Zahl der Quelle: 5.443 kg · 9.807 m/s² · 1.524 m / 691 200 s = 117.7 µW, gegen 1/8500 W = 117.6 µW. Die Quelle sagt «etwa»."
+          },
+          "decay": {
+            "title": "Ohne Gewicht, Q = 1000: π · 318.2 Schwingungen = 999.6",
+            "setting": "Ein Pendel mit Q = 1000, das Gewicht ausgehängt, von Hand bei 5° angestossen.",
+            "reads": "Wikipedia: Das Q eines Pendels misst man, indem man die Schwingungen zählt, bis der Ausschlag auf 1/e = 36.8 % gefallen ist, und mit π malnimmt. Hoyng: ϕ̈ + 2εϕ̇ + sin ϕ = m(ϕ), die Zeit so skaliert, dass eine kleine Schwingung 2π dauert.",
+            "why": "Prüft die Reibung der Seite: Sie zählt die Umkehrpunkte des schrittweise gerechneten Pendels, bis der Ausschlag unter 5°/e fällt, 318.2 Schwingungen, mal π 999.6. Ein Ausschlag von 5° ist nicht ganz klein, daher 4·10⁻⁴."
+          },
+          "circular": {
+            "title": "Kreisfehler bei 3°: −14.80 s am Tag",
+            "setting": "Eine Uhr, deren Pendel eingeschwungen 3° ausschlägt: 5.28 kg, Q = 10 000.",
+            "reads": "Wikipedia: T = 2π√(L/g)·(1 + θ₀²/16 + 11θ₀⁴/3072 + …). Bei einer typischen Standuhr mit 6° Schwung, also 3° Ausschlag, beträgt der Unterschied zur Dauer kleiner Schwingungen etwa 15 Sekunden am Tag.",
+            "why": "Prüft den Kreisfehler der Seite, gerechnet aus der genauen Dauer, gegen die Reihe der Quelle: 3° = 0.05236 rad, T/T₀ = 1 + 1.7135·10⁻⁴ + …; die Uhr verliert 86 400·(1 − T₀/T) = 14.80 s am Tag."
+          },
+          "airy": {
+            "title": "Stoss in der Mitte: nur der Kreisfehler, −15.26 s am Tag",
+            "setting": "Die Uhr der Seite: 12 Pfund, Graham, der Stoss in der Mitte, Q = 10 000.",
+            "reads": "Airy: Wird der Stoss gegeben, wenn das Pendel im tiefsten Punkt ist, ist c = 0, und die Schwingungsdauer bleibt unberührt; vor dem tiefsten Punkt verkürzt eine Kraft die Schwingung, danach verlängert sie sie. Wikipedia: Ein symmetrischer Stoss um die Ruhelage lässt die Dauer unabhängig von der Antriebskraft. Hoyng: Eingeschwungen ist λ = (e/2πε)^½.",
+            "why": "Prüft, dass die Hemmung in der Mitte nichts beiträgt: der Gang, den die Seite schrittweise rechnet, gegen den Kreisfehler allein bei Hoyngs Ausschlag von 3.045°, nach Wikipedias Reihe 15.26 s am Tag. Der gemittelte Ausschlag ist 7·10⁻⁵ kleiner als der schrittweise, daher 1.6·10⁻⁴."
+          },
+          "before": {
+            "title": "Ein Grad vor der Mitte, Q = 2000: +20.3 s am Tag",
+            "setting": "12 Pfund, Graham, der Stoss 1° vor der Mitte, Q = 2000.",
+            "reads": "Hoyng, Anhang C: eine Hemmung mit einem einzigen Stoss je Schwingung bei festem Winkel ϕ₁; eingeschwungen ist λ = (e/2πε)^½, und der Gang ψ̇ − 1 = −e/(32πε) − ε·tan ψ₁. Der letzte Term ist der Hemmungsfehler: Er beschleunigt die Uhr bei einem Stoss vor dem Nulldurchgang und bremst sie bei einem danach. Airy und Wikipedia: Ein Stoss vor dem tiefsten Punkt verkürzt die Schwingung.",
+            "why": "Prüft den Gang, den die Seite schrittweise rechnet, gegen Hoyngs Mittelung: λ = 1.362°, sin ψ₁ = −1°/1.362°, ε = 1/4000; −3.05 s + 23.4 s = +20.3 s am Tag. Die Mittelung über eine Schwingung lässt Glieder der Ordnung ε² weg, hier 1.3·10⁻⁴."
+          },
+          "anchor": {
+            "title": "Der Anker an Hoyngs Arbeitspunkt: +9.79 s am Tag",
+            "setting": "Der Anker mit 14.72 kg und Q = 2000, sodass ε = 2.5·10⁻⁴ und μ = 2·10⁻⁵ wie bei Hoyng.",
+            "reads": "Hoyng: ein festes Drehmoment μ, das nach einer halben Schwingung zu −μ umschlägt, bei einem festen Pendelwinkel ϕ₀; eingeschwungen λ = ϕ₀·(2μ/(πεϕ₀))^½ und ψ̇ − 1 = −μϕ₀/(8πε) + ε·(2μ/(πεϕ₀) − 1)^½, für diese Modellhemmung und ähnliche wie den Rückführer. Mit ε = 2.5·10⁻⁴, ϕ₀ = 0.03 und μ = 2·10⁻⁵ gewinnt das Pendel etwa 1.1·10⁻⁴, etwa 10 s am Tag. Airy: Beim Rückführer verkürzt der Teil der Kraft, der den Aufstieg bremst und den Abstieg beschleunigt, die Schwingung stets.",
+            "why": "Prüft den Anker der Seite gegen Hoyngs Formel an seinem eigenen Beispiel: −8.25 s + 18.04 s = +9.79 s am Tag, 1.13·10⁻⁴. Das Gewicht ist so gewählt, dass das Drehmoment des Ankers Hoyngs μ = 2·10⁻⁵ von M·g·L ist."
+          }
+        }
+      },
+      "symbols": {
+        "escapement_P": "Leistung des Gewichts",
+        "escapement_m": "Masse des Gewichts",
+        "escapement_h": "Fallhöhe in der Laufzeit",
+        "escapement_t": "Laufzeit, acht Tage",
+        "escapement_Q": "Güte des Pendels",
+        "escapement_N": "Schwingungen, bis der Ausschlag auf 1/e gefallen ist",
+        "escapement_D": "Gang der Uhr am Tag (+ vor, − nach)",
+        "escapement_T": "Schwingungsdauer, bei kleinem Ausschlag T₀",
+        "escapement_lambda": "Ausschlag",
+        "escapement_e": "Arbeit der Stösse je Schwingung, in Einheiten von M·g·L",
+        "escapement_eps": "Reibungszahl, 1/(2Q)",
+        "escapement_rate": "Gang des Pendels, 1 bei kleiner freier Schwingung",
+        "escapement_psi1": "Phase des Stosses",
+        "escapement_phi1": "Winkel des Stosses",
+        "escapement_mu": "Drehmoment des Ankers, in Einheiten von M·g·L",
+        "escapement_phi0": "Winkel, bei dem das Drehmoment umschlägt"
+      }
+    }
+  }
+}

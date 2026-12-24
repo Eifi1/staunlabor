@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "masking": {
+      "at": {
+        "tones": "Deux sons retentissent ensemble : A fort, B faible. La courbe du dessin montre à quel niveau un autre son doit être pour s’entendre à côté de ceux que l’on entend. Ce qui reste dessous est masqué et peut partir.",
+        "chord": "Faites passer B devant A, d’abord vers le haut, puis vers le bas. Prenez ensuite un accord entier : lesquels de ses 30 partiels ne manqueraient à personne ?"
+      },
+      "view_spectrum": "Des sons en traits au-dessus de leur hauteur, aussi hauts qu’ils sont forts, avec la courbe sous laquelle on n’entend rien",
+      "view_bits": "Barres : combien de bits il faut à chacune des 24 bandes de hauteur, contre 16 sur le CD",
+      "view_trick": "Ce que cache un son de 1000 Hz à 40, 60 ou 80 décibels",
+      "view": {
+        "curve": "seuil à présent",
+        "quiet": "seuil dans le silence",
+        "heard": "entendu",
+        "left_out": "non entendu"
+      },
+      "chart": {
+        "cd": "pâle : 16 bits par nombre sur le CD",
+        "axis": "hauteur en Hz",
+        "caption": "Bits par nombre dans les 24 bandes que l’oreille distingue. Les bandes sans son entendu n’en demandent aucun."
+      },
+      "play": {
+        "title": "Masquer des sons",
+        "hint": "Déplacez les deux sons ou choisissez l’accord. Dans ce modèle, personne n’entend les points creux sous la courbe.",
+        "kind": "Ce qui retentit",
+        "kinds": {
+          "two": "deux sons",
+          "chord": "accord"
+        },
+        "part": "À écouter",
+        "parts": {
+          "all": "tout",
+          "heard": "l’entendu seul",
+          "left": "l’omis seul"
+        },
+        "swap": "Échanger les hauteurs",
+        "low": "accord grave",
+        "high": "accord aigu",
+        "caption": "Chaque point est un son. La courbe vaut pour une oreille jeune et saine et pour ces sons : si le son change, elle change aussi.",
+        "a_hz": "Son A : hauteur",
+        "a_db": "Son A : niveau",
+        "b_hz": "Son B : hauteur",
+        "b_db": "Son B : niveau",
+        "pitch_hint": "En oscillations par seconde. Des pas égaux sur le dessin sont des pas égaux dans l’oreille.",
+        "level_hint": "En décibels. 20 dB de plus, c’est dix fois la pression sonore.",
+        "root": "Son le plus grave",
+        "root_hint": "La fondamentale de l’accord majeur. Les repères sont à l’accord grave et à l’accord aigu.",
+        "chord_db": "Niveau",
+        "chord_db_hint": "Le niveau des trois sons fondamentaux. Leurs harmoniques sont plus faibles.",
+        "fall": "Baisse par octave",
+        "fall_hint": "De combien les partiels sont plus faibles une octave plus haut. Plus de baisse sonne plus sourd.",
+        "sound_hint": "Votre navigateur calcule les sons. La page ignore à quel niveau ils vous parviennent ; seul leur rapport est juste. Les petits haut-parleurs ne rendent guère les graves.",
+        "at_a": "Seuil en A",
+        "at_b": "Seuil en B",
+        "heard_tile": "Partiels entendus",
+        "left_tile": "Peuvent partir",
+        "bits_tile": "Bits par nombre, au plus",
+        "bits_note": "au lieu de {{cd}} sur le CD",
+        "rate_tile": "Ce son",
+        "rate_note": "CD, un canal : {{cd}} kbit/s",
+        "filled_tile": "Toutes les bandes ainsi",
+        "filled_note": "si chacune des 24 bandes demandait autant de bits que la plus chère",
+        "status": {
+          "both": "Aucun des deux sons ne masque l’autre.",
+          "masked": "Le son {{x}} est {{under}} dB sous le seuil : {{y}} le masque. Dans ce modèle, il peut partir.",
+          "quiet": "Le son {{x}} est si faible que, dans ce modèle, on ne l’entend pas même seul.",
+          "silent": "Les deux sons sont si faibles que, dans ce modèle, on ne les entend pas même séparément.",
+          "chord_lost": "{{n}} des {{all}} partiels ne s’entendent pas dans ce modèle : ils peuvent partir.",
+          "chord_all": "Les {{all}} partiels s’entendent tous dans ce modèle ; aucun ne peut partir tout à fait.",
+          "chord_bits": "La bande la plus exacte demande {{bits}} bits par nombre au lieu de 16.",
+          "chord_silent": "L’accord est si faible que, dans ce modèle, on ne l’entend pas."
+        }
+      },
+      "sweet": {
+        "answer": "La chanson tient parce qu’un CD contient beaucoup de choses que personne n’entend : des sons sous le seuil et, bien plus, une exactitude superflue. Un fichier mp3 courant prend 128 au lieu de 1411 kilobits par seconde, soit 9 %. Pour quatre minutes, cela fait 3,8 au lieu de 42 mégaoctets.",
+        "above": "Ce sont surtout les sons plus graves qui décident lesquels peuvent manquer. Dans ce modèle, un son de 1000 Hz et 80 dB porte le seuil, une octave plus haut, à 36,7 dB. Une octave plus bas, il ne change presque rien. Et 20 dB de plus le relèvent là-haut de 30 dB.",
+        "coarse": "On peut omettre entièrement étonnamment peu. L’accord grave perd 12 de ses 30 partiels ; son son le plus grave ne garde que sa fondamentale. Deux octaves plus haut, aucun ne se perd. Le grand gain est dans les barres : dans ce modèle, 3 bits par nombre au plus suffisent à l’accord grave, 5 à l’accord aigu, là où le CD en écrit 16. L’erreur qui en résulte est masquée par le son lui-même."
+      },
+      "trick": {
+        "below": "plus grave : à peine",
+        "above": "plus aigu : loin vers le haut",
+        "caption": "Le seuil à côté d’un son de 1000 Hz, pour trois niveaux. Plus le son est fort, plus il s’étend vers le haut."
+      },
+      "model": {
+        "intro": "L’oreille interne décompose chaque son en ses hauteurs, chacune à sa place. Un son fort excite aussi le voisinage, et un son faible s’y perd. Le modèle dit, avec des courbes mesurées, à partir de quel niveau cela arrive.",
+        "quiet": "Le seuil dans le silence : le niveau qu’il faut à un son seul pour qu’une oreille jeune et bonne l’entende.",
+        "quiet_numbers": "D’après cette formule, l’oreille est la plus fine vers 3300 Hz, où −5 dB suffisent. À 1000 Hz il lui faut 3,4 dB, à 50 Hz 40 dB. Zéro décibel n’est qu’une référence convenue ; il y a donc des niveaux en dessous.",
+        "bark": "La hauteur telle que l’oreille la divise : un bark est une bande où les sons se gênent fortement.",
+        "bark_numbers": "Il y a 24 de ces bandes. Dans les graves, elles ont environ 100 Hz de large ; la dernière en a 3500.",
+        "tone": "Le seuil qu’un son seul relève autour de lui, en quatre segments : raide en dessous, doux au-dessus, et là d’autant plus doux que le son est fort.",
+        "tone_source": "La formule vient du modèle psychoacoustique 1 de la norme MPEG-1, dont fait partie le mp3, ici d’après la synthèse de Painter et Spanias. Les segments s’y arrêtent 3 barks au-dessous et 8 barks au-dessus du son, pour épargner du calcul. Cette page les prolonge. Pour le mp3 lui-même, la norme recommande un second modèle, plus élaboré.",
+        "sum": "Tous les seuils ensemble : leurs puissances s’additionnent, celle du silence comprise.",
+        "bits_intro": "Le CD écrit le son en 44 100 nombres par seconde et par canal, chacun de 16 bits. Moins de bits, c’est un arrondi plus grossier, et l’erreur d’arrondi sonne comme un bruit. Chaque bit en moins le rend plus fort de 6,02 dB. Tant qu’il reste sous le seuil, personne ne l’entend.",
+        "bits": "Les bits par nombre dans une bande : assez pour que le bruit descende sous le point le plus bas du seuil dans cette bande. Arrondi vers le haut, un au moins.",
+        "rate": "Les bits par seconde pour un canal. Une bande de largeur B demande 2B nombres par seconde.",
+        "rate_numbers": "L’accord grave se contente de 3 bits au plus et de 3,7 kbit/s. Mais il laisse vides la plupart des bandes, et une bande vide ne coûte rien. La musique en remplit davantage. Si chaque bande demandait 3 bits, ce serait 93 au lieu de 706 kbit/s, environ un huitième. Un fichier mp3 à 128 kbit/s a en moyenne 1,5 bit pour chaque nombre du CD ; il tasse en plus les nombres sans perte.",
+        "measured": "Une mesure pour comparer : un son de 1000 Hz et 80 dB masque tout juste un bruit étroit de 56 dB. Nos 5 bits pour ce son laissent le bruit à 50 dB, donc en dessous.",
+        "time": "On masque aussi dans le temps. Juste avant un son fort, le faible se perd pendant 1 à 2 millisecondes, après lui pendant 50 à 300 millisecondes. Ces procédés s’en servent aussi ; cette page ne le calcule pas.",
+        "history": "Le mp3 est né en grande partie à l’institut Fraunhofer d’Erlangen ; Karlheinz Brandenburg en dirigeait le développement. Il l’a éprouvé sur « Tom’s Diner », chanté par Suzanne Vega sans accompagnement. Là où le reste sonnait déjà bien, sa voix, selon ses mots, était encore horrible.",
+        "pictures": "La même chose pour l’œil, avec des images :"
+      },
+      "computed": {
+        "order": "La page va du son le plus fort au plus faible. Chacun est comparé au seuil relevé par ceux que l’on entend déjà. Les sons masqués ne masquent plus rien. Ainsi, tout ce qui est omis est masqué par ce qui reste. La courbe dessinée compte aussi les sons entendus plus faibles ; un son entendu peut donc se trouver jusqu’à environ 1 dB au-dessous d’elle.",
+        "rule": "Un son s’entend s’il atteint le seuil que donnent à sa place le silence et les sons plus forts que l’on entend.",
+        "own": "Cet ordre et le compte des bits ont été déduits pour cette page. Elle cherche le point le plus bas du seuil en neuf endroits de chaque bande. Il n’y a pas de boucle de temps.",
+        "left_out": "Laissé de côté : chaque oreille entend autrement. Un bruit masque plus qu’un son pur. Les vrais procédés coupent le son en courts morceaux, tirent parti de ce que les deux canaux ont en commun et répartissent leurs bits autrement. Et deux sons tout proches battent ; cela s’entend parfois même quand le modèle dit le plus faible masqué :"
+      },
+      "symbols": {
+        "Tq": "seuil dans le silence",
+        "f": "hauteur",
+        "z": "hauteur sur l’échelle de l’oreille",
+        "T": "seuil relevé par un son",
+        "P": "niveau de ce son",
+        "dz": "distance au son fort, positive vers le haut",
+        "S": "de combien le seuil baisse à côté du son",
+        "Tall": "seuil avec tous les sons entendus",
+        "Ti": "seuil relevé par le son i",
+        "b": "bits par nombre dans une bande",
+        "Pmax": "niveau du son entendu le plus fort de la bande",
+        "Tmin": "point le plus bas du seuil dans la bande",
+        "R": "bits par seconde pour un canal",
+        "RCD": "bits par seconde sur le CD, un canal",
+        "B": "largeur d’une bande",
+        "Pk": "niveau du son k",
+        "fk": "hauteur du son k",
+        "Hk": "les sons plus forts que l’on entend"
+      }
+    },
+    "checks": {
+      "cases": {
+        "masking": {
+          "quiet": {
+            "title": "Dans le silence : 22,95 dB à 100 Hz",
+            "setting": "Son A à 100 Hz. Il est le plus fort ; seul le silence compte donc pour lui.",
+            "reads": "La formule du seuil dans le silence, avec 0,1 kHz.",
+            "why": "Contrôle la courbe en tirets pour un son grave."
+          },
+          "same": {
+            "title": "Même hauteur : 71,63 dB",
+            "setting": "Son A à 1000 Hz et 80 dB, son B à la même hauteur.",
+            "reads": "Le niveau moins 0,275 fois 8,51 barks, moins 6,025.",
+            "why": "Contrôle l’échelle de l’oreille et la pointe de la courbe."
+          },
+          "above": {
+            "title": "Une octave plus haut : 36,67 dB",
+            "setting": "Son B à 2000 Hz.",
+            "reads": "La formule pour plus d’un bark au-dessus : 4,59 barks.",
+            "why": "Contrôle la pente douce qui masque les sons plus aigus."
+          },
+          "below": {
+            "title": "Un peu plus grave : 27,36 dB",
+            "setting": "Son B à 800 Hz.",
+            "reads": "La formule pour plus d’un bark au-dessous : 1,37 bark.",
+            "why": "Contrôle la pente raide. La page ajoute le seuil dans le silence et se trouve donc 0,02 dB plus haut."
+          },
+          "cd": {
+            "title": "Le CD : 1411,2 kbit/s",
+            "setting": "Les deux canaux d’un CD.",
+            "reads": "16 bits, 44 100 fois par seconde, deux fois.",
+            "why": "Contrôle le nombre auquel toutes les économies sont comparées."
+          },
+          "one_tone": {
+            "title": "Un seul son : 1,6 kbit/s",
+            "setting": "Son A seul ; le son B est à 0 dB et ne s’entend pas.",
+            "reads": "Deux fois 160 Hz fois 5 bits.",
+            "why": "Contrôle les bits : leur arrondi vers le haut, le point le plus bas de la bande et les nombres par seconde.",
+            "step": "Les sources donnent 6,02 dB par bit et le point le plus bas du seuil. Dans la bande de 920 à 1080 Hz, il est à 51,67 dB, 28,33 dB sous le son. Divisé par 6,02, cela fait 4,7, arrondi vers le haut 5 bits. Une bande de 160 Hz demande 320 nombres par seconde."
+          }
+        }
+      },
+      "symbols": {
+        "masking_Tq": "seuil dans le silence",
+        "masking_T": "seuil à côté du son fort",
+        "masking_P": "niveau du son fort",
+        "masking_z": "sa hauteur sur l’échelle de l’oreille",
+        "masking_dz": "distance au son fort",
+        "masking_R": "bits par seconde",
+        "masking_B": "largeur de la bande",
+        "masking_Tmin": "point le plus bas du seuil dans la bande"
+      }
+    }
+  }
+}

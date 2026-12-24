@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "spark": {
+      "at": {
+        "tube": "A glass tube holds two metal discs facing each other, a centimetre apart. A high-voltage supply is wired to them, and a pump to the tube.",
+        "pump": "At normal pressure nothing happens until the supply gives tens of thousands of volts; then a spark cracks across. Pump the air out, and a few hundred volts are enough: the gap fills with a soft glow. Pump on, and the voltage it takes climbs again, steeply; in a near vacuum the gap does not break down at all.",
+        "question": "Thinner air makes it easier, and even thinner air harder again. Why?"
+      },
+      "view_scene": "The tube with its two discs, the supply and the pump",
+      "view_curve": "The voltage at which the gap breaks down, over the pressure",
+      "view_trick": "Free paths and ionizations across the gap, over pressure times gap",
+      "play": {
+        "title": "Pump the air out",
+        "hint": "Start the pump and watch when the gas breaks down at the supply's voltage. “Minimum” sets the pressure at which the gap breaks down most easily; “Let air in” fills the tube again.",
+        "minimum": "Minimum",
+        "vent": "Let air in",
+        "gas": "Gas in the tube",
+        "gases": {
+          "air": "Air",
+          "nitrogen": "Nitrogen",
+          "argon": "Argon",
+          "helium": "Helium",
+          "hydrogen": "Hydrogen",
+          "co2": "Carbon dioxide"
+        },
+        "supply": "Supply's voltage",
+        "supply_hint": "The voltage across the gap. The marks: 1 kV as on this page, and 30 kV, 3 kV a millimetre over a centimetre.",
+        "pressure": "Pressure in the tube",
+        "pressure_hint": "The gas's pressure, from the air outside, 101.3 kPa, down to the pump's limit, 0.1 Pa. The mark: where this gap breaks down most easily.",
+        "gap": "Gap between the discs",
+        "gap_hint": "How far apart the two discs are. The mark: 1 cm as on this page. Only pressure times gap counts: twice the gap at half the pressure breaks down at the same voltage.",
+        "gamma": "Cathode's yield γ",
+        "gamma_hint": "How many electrons an ion of the gas knocks out of the negative disc when it strikes it: up to one in a hundred for nickel or copper. The more, the more easily the discharge keeps itself going. The mark: 0.01 as on this page.",
+        "caption": "The tube from the side: the two discs (their gap drawn on a logarithmic scale), the supply above, the pump below. When the gas breaks down the gap lights up: in dense gas as a thin spark, in thin gas as a glow that fills the tube.",
+        "status": {
+          "lit": "The gas breaks down: at {{p}} the gap needs {{vb}}, and the supply gives {{supply}}.",
+          "dense": "Too dense: at {{p}} the gap needs {{vb}}, but the supply gives only {{supply}}. Pump on: below {{high}} it breaks down.",
+          "thin": "Too thin: at {{p}} the gap needs {{vb}} again, more than the supply's {{supply}}. Above {{low}} it would break down.",
+          "weak": "The supply gives only {{supply}}, and this gap needs at least {{least}}, at {{at}}. At {{p}} it needs {{vb}}.",
+          "wall": "Too thin for any voltage: below {{wall}} an electron finds fewer than {{k}} free paths in the gap. Even if every one ionized, its ions would not free a new electron from the cathode."
+        },
+        "tiles": {
+          "breakdown": "Breaks down at",
+          "never": "at no voltage",
+          "field": "Field then",
+          "e_over_p": "E/p then",
+          "outside_fit": "beyond the constants' range",
+          "least": "Least voltage",
+          "measured": "Least, measured",
+          "lights": "Lights below",
+          "out": "Goes out below",
+          "too_weak": "supply too weak",
+          "paths": "Free paths in the gap",
+          "per_path": "Volts per free path"
+        }
+      },
+      "scene": {
+        "supply": "Supply",
+        "pump": "Pump",
+        "breakdown": "Breaks down at",
+        "never": "never"
+      },
+      "chart": {
+        "caption": "The voltage at which this gap breaks down, over the pressure, both on logarithmic scales: Paschen's law, dashed where the gas's constants are used beyond the field they were fitted for; dotted, the wall below which no voltage will do. The ring is the least voltage measured; for air the dots are Paschen's own sparks of 1889 and the cross is 3 kV a millimetre at normal pressure. Where the curve lies under the supply's line, the gas breaks down.",
+        "axis_p": "pressure (Pa)",
+        "wall": "wall",
+        "supply": "supply"
+      },
+      "trick": {
+        "caption": "Across the gap, over pressure times gap: an electron's free paths (dashed) and the ionizations it makes at this page's 1 kV (solid). Where they reach the line of what it takes, shaded, the gap breaks down; dotted, the minimum.",
+        "axis_pd": "p·d (Pa·m)",
+        "needed": "needed: {{k}}",
+        "paths": "free paths",
+        "ions": "ionizations at {{v}}"
+      },
+      "model": {
+        "intro": "A gas always holds a few free electrons, knocked loose by natural radioactivity or cosmic rays. The field between the discs drives each one towards the positive disc, and between two collisions it gains energy. Whether a collision ionizes a molecule depends on how far the electron flew since the last one.",
+        "townsend": "Townsend's first coefficient: the ionizations an electron makes per metre. A·p counts its free paths per metre, the more the denser the gas, and e^(−B·p/E) is the share of them long enough to gain the energy it takes. A and B are fitted to measurements for each gas.",
+        "condition": "Each electron that crosses the gap leaves e^(αd) − 1 ions behind. They drift to the negative disc, and each one that strikes it frees γ electrons. Once these replace the electron they came from, the discharge keeps itself going: the gas breaks down.",
+        "condition_numbers": "With γ = 0.01, one electron for a hundred ions, an electron must make ln 101 = 4.6 ionizations on its way across.",
+        "law": "Paschen's law: the condition with E = V/d, solved for the voltage. Pressure and gap appear only as their product p·d.",
+        "law_numbers": "For air, A = 10.95 per Pa·m and B = 273.8 V/(Pa·m), a centimetre at normal pressure, 101.3 kPa, takes 35.6 kV, a field of 3.56 MV/m. Measured is less, about 3 MV/m (Wikipedia): there E/p is 35 V/(Pa·m), and the constants were fitted from 75 up, so the formula is drawn beyond its range. At normal pressure it gives 5.1 kV/mm over a millimetre and 2.75 kV/mm over 10 cm; Kelvin's thunderstorm takes 3 kV/mm for every gap.",
+        "least": "Where the curve is lowest its slope is naught: the product at which the gap breaks down most easily, and there the voltage is simply B times it. e is Euler's number.",
+        "least_numbers": "For air with γ = 0.01 the least voltage is 313.7 V at p·d = 1.146 Pa·m, 115 Pa over a centimetre. There an electron has 12.5 free paths across the gap and gains 25.0 V on each. Measured are 327 V at 0.756 Pa·m (Naidu, in Lux's handbook; Wikipedia: 327 V over 7.5 µm at one atmosphere): the formula's minimum lies 4 % lower, at 1.5 times the product.",
+        "wall": "Left of the minimum the curve climbs ever more steeply, and at this product its denominator is naught: the gap holds just ln(1 + 1/γ) free paths. Even if every one ionized, an electron's ions would not free a new one from the cathode; below it no voltage makes the gap break down.",
+        "wall_numbers": "For air with γ = 0.01: 4.6 free paths, 0.42 Pa·m, 42 Pa over a centimetre. A real tube offers the discharge a longer way round the discs there, which the law does not know.",
+        "gases": "A and B, and the range of E/p over which they hold, are German Wikipedia's for six gases (after Lehr and Ron, 2017); the least voltages measured are Naidu's. The formula's minimum comes close for air and helium, 314 against 327 V and 142 against 156 V, but not for argon, 217 against 137 V: the constants are fitted where the curve rises to the right, and γ depends on the cathode and the gas. Move γ and see.",
+        "paschen": "Paschen (1889) measured air, hydrogen and carbon dioxide between two balls of 1 cm radius, at products of 0.2 to 45 centimetres of mercury times centimetres, and found that for one and the same gas the product of pressure and gap decides the voltage. His air is the dots on the curve: from P·δ = 5 to 10 the formula lies within 4 % of them, at his smallest product 41 % under, at his largest 14 % over. He never reached the minimum; it was found later."
+      },
+      "computed": {
+        "system": "Paschen's law is a closed formula: the page computes the voltage for each pressure directly, and the curve point by point. Where a supply makes the gap break down is the formula turned round: the ionizations α·d at that voltage rise and fall with p·d, highest at p·d = V/B, and their two crossings with ln(1 + 1/γ) are found by halving the interval 64 times, once on either side of the peak.",
+        "pump": "The pump draws the same volume S every second from the tube's volume Vᵣ: the pressure falls in proportion to itself, a first-order linear differential equation, and its solution is an exponential.",
+        "pump_numbers": "The page's pump takes Vᵣ/S = 1 s, quickened: from 101.3 kPa down to its limit of 0.1 Pa, which a two-stage rotary vane pump reaches (Wikipedia), it takes 13.8 s. Each frame the pressure is multiplied by e^(−Δt·S/Vᵣ).",
+        "window": "With 1 kV across a centimetre of air the gas breaks down from 1.23 kPa down to 48 Pa; under 314 V it does not break down at any pressure.",
+        "left_out": "Left out: why the formula's constants vary, the field they were fitted for and γ's dependence on the cathode's metal and surface; field emission from the cathode in gaps of micrometres; the streamers that carry the spark across long gaps; electrons caught by oxygen; the gas's temperature; and what follows the breakdown, when the current makes a glow or an arc."
+      },
+      "sweet": {
+        "trick": "An electron must make about 4.6 ionizations on its way across the gap. In dense gas it has very many free paths, but on each it gains too little energy, and only a rare long one ionizes. In thin gas each free path is long and gains plenty, but there are too few of them in the gap. In between the two balance, and there the least voltage is enough.",
+        "numbers": "In a centimetre of air at normal pressure an electron has 11,095 free paths and gains 3.2 V on each at the breakdown voltage, 35.6 kV. At the minimum, 115 Pa, it has 12.5 free paths and gains 25.0 V on each, at 314 V. Below 42 Pa there are fewer than 4.6: no voltage will do."
+      },
+      "symbols": {
+        "alpha": "ionizations of an electron per metre (Townsend's first coefficient)",
+        "A": "the gas's constant: free paths per metre and pascal",
+        "B": "the gas's constant for the energy an ionization takes",
+        "p": "pressure of the gas",
+        "E": "field between the discs",
+        "V": "voltage across the gap",
+        "d": "gap between the discs",
+        "gamma": "electrons an ion frees from the cathode",
+        "Vb": "breakdown voltage",
+        "pd_min": "pressure times gap at the minimum",
+        "Vmin": "least breakdown voltage",
+        "e": "Euler's number, 2.718",
+        "pd_wall": "pressure times gap at the wall",
+        "S": "pump's speed, the volume it draws a second",
+        "Vr": "volume of the tube",
+        "p0": "pressure as the pump starts",
+        "t": "time since the pump started"
+      }
+    },
+    "checks": {
+      "cases": {
+        "spark": {
+          "least": {
+            "title": "Air's least voltage: 313.69 V",
+            "setting": "Air with γ = 0.01, a centimetre between the discs, at the formula's minimum, 114.6 Pa.",
+            "reads": "Wikipedia: Paschen found the breakdown voltage V_B = Bpd/(ln(Apd) − ln[ln(1 + 1/γ_se)]), p in pascals and d in metres; setting its derivative to naught gives the minimum at pd = e·ln(1 + 1/γ_se)/A. German Wikipedia: for air A = 10.95 per Pa·m and B = 273.8 V/(Pa·m), valid for E/p from 75 to 600 V/(Pa·m). Lux's handbook: for air γ = 10⁻².",
+            "why": "Checks the least voltage the page shows against the source's minimum worked by hand: pd = 2.71828 · ln 101 / 10.95 = 1.1457 Pa·m, and there V = 273.8 · 1.1457 = 313.69 V."
+          },
+          "measured_least": {
+            "title": "Least voltage measured: 327 V",
+            "setting": "Air with γ = 0.01, a centimetre between the discs, at 75.6 Pa: the measured minimum's 0.567 torr·cm.",
+            "reads": "Lux's handbook, from Naidu: the minimum sparking potential of air is 327 V at pd = 0.567 torr·cm. Wikipedia: 327 V in air at standard atmospheric pressure over 7.5 µm. German Wikipedia: 340 V at about 7.3 bar·µm. A torr is exactly 1/760 of 101325 Pa.",
+            "why": "Checks the formula against the measured minimum: at 0.756 Pa·m it gives 354.3 V, 8.3 % more than the 327 V measured. The least voltage depends on the cathode's γ and surface, which the measurement does not name, and the sources differ by 4 % (327 and 340 V): a tenth is allowed. The formula's own minimum, 313.7 V, lies at 1.5 times the product."
+          },
+          "paschen": {
+            "title": "Paschen 1889, P·δ = 7.5: 4991.5 V",
+            "setting": "Air with γ = 0.01, 0.75 cm between the discs, at 10 cm of mercury, 13.33 kPa: Paschen's first spark at P·δ = 7.5.",
+            "reads": "Paschen, 1889: for one and the same medium the product P·δ of pressure and spark gap decides the discharge potential; P is the pressure in centimetres of mercury at 0°, the gas at 20 °C on average, the potentials in absolute electrostatic CGS units. His eight sparks in air at P·δ = 7.5: 16.23 to 17.00, mean 16.65. Wikipedia: a statvolt is 299.792458 volts.",
+            "why": "Checks the formula against Paschen's own measurement: 16.65 · 299.792458 V = 4991.5 V, where the page gives 5005.9 V at 99.99 Pa·m, 0.29 % more. Allowed is as far as his eight sparks lie from their mean: 16.23 is 2.5 % under it."
+          },
+          "centimetre": {
+            "title": "A centimetre at normal pressure: 35.637 kV",
+            "setting": "Air with γ = 0.01, a centimetre between the discs, at 101,325 Pa: the page's start.",
+            "reads": "Wikipedia: Paschen found the breakdown voltage V_B = Bpd/(ln(Apd) − ln[ln(1 + 1/γ_se)]). German Wikipedia: for air A = 10.95 per Pa·m and B = 273.8 V/(Pa·m), valid for E/p from 75 to 600 V/(Pa·m). Lux's handbook: γ = 10⁻². Wikipedia: air begins to break down at about 3 MV/m, 3 kV/mm.",
+            "why": "Checks the page's start against the formula by hand: 273.8 · 1013.25 / (ln(10.95 · 1013.25) − ln ln 101) = 35,637 V, 3.56 MV/m. Measured is about 3 MV/m: here E/p = 35 V/(Pa·m), below the 75 from which the constants hold, and the formula runs 19 % high."
+          },
+          "wall": {
+            "title": "No voltage below 42.15 Pa",
+            "setting": "Air with γ = 0.01, a centimetre between the discs, at 40 Pa, just below the wall.",
+            "reads": "Wikipedia: Paschen found the breakdown voltage V_B = Bpd/(ln(Apd) − ln[ln(1 + 1/γ_se)]); in air at one atmosphere the equation wrongly predicts an infinite voltage at a gap of about 2.7 µm. German Wikipedia: for air A = 10.95 per Pa·m. Lux's handbook: γ = 10⁻².",
+            "why": "Checks the pressure below which the page lets no voltage break the gap down: ln 101 / 10.95 = 0.4215 Pa·m, 42.15 Pa over a centimetre. At one atmosphere that is a gap of 4.2 µm; Wikipedia's 2.7 µm comes from other constants.",
+            "step": "No source gives the wall. The formula's denominator ln(A·pd) − ln[ln(1 + 1/γ)] is naught at A·pd = ln(1 + 1/γ) and negative below it: no voltage fulfils the condition there."
+          },
+          "glow": {
+            "title": "1 kV lights the gap below 1233 Pa",
+            "setting": "Air with γ = 0.01, a centimetre between the discs, a supply of 1 kV, at 1200 Pa: just inside.",
+            "reads": "Wikipedia: Paschen found the breakdown voltage V_B = Bpd/(ln(Apd) − ln[ln(1 + 1/γ_se)]). German Wikipedia: for air A = 10.95 per Pa·m and B = 273.8 V/(Pa·m). Lux's handbook: γ = 10⁻².",
+            "why": "Checks where the page's glow comes on as the pump draws the air out: the formula turned round for 1000 V and iterated by hand gives 12.33 Pa·m, 1233 Pa over a centimetre; the page halves the interval instead.",
+            "step": "No source turns the formula round. V = B·pd/(ln(A·pd) − ln[ln(1 + 1/γ)]) is solved for pd as pd = V·(ln(A·pd) − ln[ln(1 + 1/γ)])/B and iterated from pd = V/B; right of the minimum each step shrinks the error to about a third."
+          }
+        }
+      },
+      "symbols": {
+        "spark_VB": "breakdown voltage",
+        "spark_p": "pressure of the gas",
+        "spark_d": "gap between the electrodes",
+        "spark_pd": "pressure times gap",
+        "spark_A": "the gas's constant A",
+        "spark_B": "the gas's constant B",
+        "spark_gamma": "electrons an ion frees from the cathode",
+        "spark_e": "Euler's number",
+        "spark_torr": "a torr, 1/760 of an atmosphere",
+        "spark_V": "Paschen's potential",
+        "spark_P": "pressure in centimetres of mercury",
+        "spark_delta": "spark gap",
+        "spark_E": "breakdown field",
+        "spark_pdn": "the product after n steps",
+        "spark_Vs": "supply's voltage"
+      }
+    }
+  }
+}

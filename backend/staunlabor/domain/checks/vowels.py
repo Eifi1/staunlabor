@@ -12,7 +12,7 @@ Story's MRI areas (2008, Table I), the vowel chart Hillenbrand et al.'s data
 Kajiyama's book is 1942, not 1941 (Arai; Wikipedia's "Source–filter model").
 
 There is no time loop: the page draws the browser port (``simulate/vowels.ts``),
-held to this engine by ``engine-cases.json``; what is measured here is the
+held to this engine by ``simulate/cases``; what is measured here is the
 engine the port copies, :func:`formants_hz` on the page's tubes. The expected
 values are the sources' formulas and figures, never the engine's chain.
 """

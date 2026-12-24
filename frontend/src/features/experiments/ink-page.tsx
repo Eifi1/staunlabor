@@ -11,6 +11,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/ink";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeldAnswer, useHeld, type Held } from "./held";
 import { InkComputed, InkModel, InkTrick, type Cell } from "./ink-sections";
@@ -117,6 +118,7 @@ export function InkPage() {
   return (
     <ExhibitFrame
       exhibit="ink"
+      checks={CHECKS}
       atTheExhibit={<AtTheExhibit />}
       whatHappens={<InkModel />}
       computed={<InkComputed />}

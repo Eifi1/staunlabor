@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "pupil": {
+      "at": {
+        "mirror": "Vous vous regardez dans un miroir. Une lampe n’éclaire que votre œil gauche ; le droit reste dans l’ombre. Dans le miroir, vous voyez les deux pupilles se resserrer, celle de l’ombre autant que celle de la lumière. C’est un réflexe : personne ne peut le retenir.",
+        "range": "Qu’est-ce que cela apporte ? D’une nuit nuageuse sans lune à un ciel dégagé à midi, la lumière devient cent millions de fois plus intense. La pupille d’une personne de 20 ans mesure 8,1 mm la nuit et 2,15 mm à midi.",
+        "play": "Ici, vous réglez la lumière, de la nuit à midi, ainsi que votre âge, la taille du champ lumineux et s’il éclaire les deux yeux ou un seul."
+      },
+      "view_eyes": "Les deux yeux de face",
+      "view_curve": "La largeur de la pupille selon la luminance",
+      "view_trick": "La lumière sur la rétine selon la luminance",
+      "view": {
+        "shade": "dans l’ombre",
+        "width": "les deux pupilles : {{d}} mm",
+        "scale": "5 mm"
+      },
+      "play": {
+        "title": "Deux yeux dans la lumière",
+        "hint": "Faites glisser la lumière de la nuit à midi, ou ne la laissez entrer que dans un œil : les deux pupilles restent aussi larges l’une que l’autre.",
+        "eyes": "La lumière entre dans",
+        "eyes_both": "les deux yeux",
+        "eyes_one": "l’œil gauche seulement",
+        "night": "Nuit",
+        "noon": "Midi",
+        "luminance": "Luminance",
+        "luminance_hint": "La clarté du champ que vous regardez. La page commence à 1 cd/m². 0,0001 cd/m² est un ciel nocturne nuageux sans lune, 10 000 cd/m² un ciel dégagé à midi.",
+        "field": "Champ lumineux, diamètre",
+        "field_hint": "La taille apparente de la partie claire, comme angle. La page commence à 60° ; Winn et ses collègues ont mesuré avec 10° et la lumière dans un seul œil.",
+        "age": "Âge",
+        "years": "ans",
+        "age_hint": "La formule vaut de 20 à 83 ans. La page commence à 30.",
+        "diameter": "Les deux pupilles",
+        "area": "Aire d’une pupille",
+        "retina": "Rétine éclairée",
+        "held": "Moins de lumière que la nuit",
+        "span": "Écart de la nuit à midi",
+        "limit": "Au plus, selon la formule",
+        "caption": "Les deux yeux de face, les pupilles à l’échelle de l’iris. Si la lumière n’entre que dans l’œil gauche, le droit est dans l’ombre.",
+        "status": {
+          "both": "Les deux pupilles mesurent {{d}} mm. Par rapport à la nuit, la lumière est plus intense de {{light}} puissances de dix ; les pupilles en retirent {{pupil}}, et {{retina}} atteignent la rétine.",
+          "one": "Seul l’œil gauche est dans la lumière, et pourtant les deux pupilles mesurent {{d}} mm. Par rapport à la nuit, la lumière est plus intense de {{light}} puissances de dix ; les pupilles en retirent {{pupil}}, et {{retina}} atteignent la rétine."
+        }
+      },
+      "curve": {
+        "axis_l": "Luminance (cd/m²)",
+        "axis_d": "Pupille (mm)",
+        "both": "les deux yeux éclairés",
+        "one": "un œil éclairé",
+        "caption": "La largeur des deux pupilles de la nuit à midi, pour votre âge et votre champ : en trait plein avec la lumière dans les deux yeux, en tirets dans un seul. Le point est votre réglage."
+      },
+      "trick": {
+        "axis_l": "Luminance (cd/m²)",
+        "axis_t": "Rétine (trolands)",
+        "gap": "pupille ÷{{k}}",
+        "line": "droite, pente {{s}}",
+        "caption": "La lumière sur la rétine selon la luminance, toutes deux en puissances de dix, pour 30 ans, un champ de 60° et les deux yeux. En pointillés : la droite à travers la courbe ; en tirets : une pupille qui resterait aussi large que la nuit. L’écart à midi est ce que la pupille retire."
+      },
+      "model": {
+        "intro": "La largeur d’une pupille sous une lumière constante, Watson et Yellott l’ont réunie en 2012 dans une seule formule. Ce qui compte n’est pas la luminance seule, mais la luminance multipliée par l’aire du champ lumineux, et le fait que la lumière entre dans un œil ou dans les deux.",
+        "flux": "La lumière qui agit sur la cornée. Si elle n’entre que dans un œil, elle agit comme un dixième d’elle-même dans les deux : les pupilles restent plus larges.",
+        "sd_intro": "À l’âge de référence vaut la formule de Stanley et Davies (1995), avec la lumière F :",
+        "sd": "Dans l’obscurité complète, la pupille mesure 7,75 mm, dans la lumière la plus vive 7,75 − 5,75 = 2 mm. Au départ, 1 cd/m² sur un champ de 60°, F = 2827 et la pupille à l’âge de référence mesure 5,16 mm.",
+        "age_intro": "À un autre âge, la largeur se décale d’une quantité par an qui dépend elle-même de la largeur. L’âge de référence est l’âge moyen estimé des personnes étudiées par Stanley et Davies :",
+        "age": "Les pupilles plus âgées s’ouvrent moins dans l’obscurité : à 7,75 mm, elles se resserrent de 0,053 mm par an, à 2 mm elles s’élargissent de 0,002 mm. La formule vaut de 20 à 83 ans ; à 30 ans, la pupille mesure 5,12 mm au départ.",
+        "both": "La formule donne une seule largeur. Cela suffit : en général, les deux pupilles sont à peu près aussi larges, qu’un œil soit éclairé ou les deux. L’œil dans l’ombre se resserre avec l’œil éclairé ; c’est le réflexe photomoteur consensuel.",
+        "troland_intro": "La lumière qui tombe sur la rétine se mesure en trolands : la luminance multipliée par l’aire de la pupille en millimètres carrés.",
+        "troland": "Au départ, 1 cd/m² et 5,12 mm, cela fait 20,6 trolands. Rien n’atteint l’œil dans l’ombre, bien que sa pupille soit aussi large que l’autre.",
+        "decades_intro": "Par rapport à la nuit, 10⁻⁴ cd/m², toute hausse de la lumière se partage en deux : ce que la pupille retire, son aire la nuit divisée par son aire actuelle, et ce qui atteint la rétine.",
+        "decades": "En puissances de dix : à midi, la lumière est plus intense de 8 puissances de dix que la nuit. Les pupilles d’une personne de 30 ans en retirent 1,09, un facteur de 12,3 ; 6,91 atteignent la rétine."
+      },
+      "computed": {
+        "system": "La page n’a besoin d’aucune boucle temporelle : chaque nombre est une formule fermée, calculée dans votre navigateur comme le moteur la calcule sur le serveur, dans les mêmes étapes. La formule décrit la pupille une fois qu’elle s’est adaptée à la lumière ; à quelle vitesse elle y parvient n’y figure pas.",
+        "fit": "La droite à travers la courbe de l’astuce, par les moindres carrés : x sont les logarithmes de la luminance en 81 points espacés d’un dixième de puissance de dix, de 10⁻⁴ à 10⁴ cd/m², y ceux de l’éclairement de la rétine. Pour 30 ans, 60° et les deux yeux, elle monte de 0,837 puissance de dix par puissance de dix de lumière, vaut 1,208 à 1 cd/m² et explique 99,8 % de la dispersion.",
+        "left_out": "Laissé de côté : la vitesse à laquelle la pupille s’adapte, son délai et son agitation ; la lumière dans un œil pendant que l’autre voit sa propre lumière (la formule connaît un œil dans le noir ou les deux sous la même lumière) ; les différences entre personnes du même âge ; les enfants, que l’article n’atteint qu’avec peu de données ; un champ lumineux à côté de la ligne de regard ; la couleur de la lumière ; ce qui se passe derrière la pupille."
+      },
+      "sweet": {
+        "trick": "L’astuce : la pupille n’est pas le diaphragme qui compense la lumière du monde. Sur huit puissances de dix, elle en retire un peu plus d’une ; la rétine fait le reste, en s’adaptant à des clartés très différentes. En échange, la pupille est rapide, et une pupille étroite rend l’image plus nette.",
+        "numbers": "Sur les huit puissances de dix de la page, la pupille d’une personne de 30 ans change son aire d’un facteur 12,3, celle d’une personne de 20 ans de 14,1, celle d’une personne de 80 ans de 5,2. Même dans le noir complet et sous une lumière infinie, la formule ne dépasserait pas 17,1, à 20 ans. C’est pourquoi, sur l’image, la lumière sur la rétine monte presque en ligne droite, avec une pente de 0,837 au lieu de 1."
+      },
+      "symbols": {
+        "F": "lumière qui agit sur la cornée",
+        "L": "luminance du champ lumineux",
+        "a": "aire du champ lumineux, en degrés carrés",
+        "theta": "diamètre du champ lumineux, comme angle",
+        "M": "facteur des yeux : 0,1 avec un œil éclairé, 1 avec les deux",
+        "e": "nombre d’yeux éclairés",
+        "Dsd": "largeur de la pupille à l’âge de référence",
+        "F846": "lumière à laquelle la formule se rapporte (Stanley et Davies)",
+        "D": "largeur des deux pupilles",
+        "y": "âge",
+        "y0": "âge de référence",
+        "T": "éclairement de la rétine",
+        "p": "aire de la pupille",
+        "L0": "luminance de nuit, l’extrémité sombre de la page",
+        "p0": "aire de la pupille cette nuit-là",
+        "T0": "éclairement de la rétine cette nuit-là",
+        "sT": "pente de la droite",
+        "bT": "valeur de la droite à 1 cd/m², en puissance de dix",
+        "xy": "logarithmes de la luminance et de l’éclairement de la rétine aux 81 points",
+        "means": "leurs moyennes"
+      }
+    },
+    "checks": {
+      "cases": {
+        "pupil": {
+          "demonstration": {
+            "title": "La démonstration des auteurs : 4,839 mm",
+            "setting": "1 cd/m² sur un champ de 60°, les deux yeux, 40 ans.",
+            "reads": "Watson et Yellott présentent leur formule dans une démonstration (figure 17). Réglée sur un champ de 60°, 40 ans, les deux yeux et 1 cd/m², elle indique 4,839 mm.",
+            "why": "Vérifie toute la formule d’un coup : la lumière F = 1 · 900π = 2827, la largeur selon Stanley et Davies, 5,159 mm, et l’âge, 11,42 ans au-dessus de l’âge de référence fois −0,0280 mm par an. La figure arrondit à trois décimales."
+          },
+          "one_eye": {
+            "title": "Un œil dans la lumière : 3,828 mm",
+            "setting": "100 cd/m² sur un champ de 60°, seul l’œil gauche dans la lumière, 30 ans.",
+            "reads": "L’effet dépend du nombre d’yeux e : M(1) = 0,1, M(2) = 1. La lumière qui commande la pupille est le produit de la luminance, de l’aire et de ce facteur, F = L·a·M(e).",
+            "why": "Vérifie le facteur des yeux : avec un œil éclairé, 100 cd/m² comptent comme 10 cd/m² dans les deux, F = 100 · 900π · 0,1 = 28 274, et les deux pupilles mesurent 3,828 mm. L’œil droit reste dans l’ombre, et sa pupille est tout aussi large."
+          },
+          "winn": {
+            "title": "Mesuré par Winn et ses collègues : 5,90 mm à 50 ans",
+            "setting": "9 cd/m² sur un champ de 10°, un œil dans la lumière, 50 ans.",
+            "reads": "Winn et ses collègues ont mesuré les pupilles de 91 personnes de 17 à 83 ans, avec la lumière dans un œil et un champ lumineux de 10°. À 9 cd/m², ils ont ajusté une droite de pente −0,043 mm par an et d’ordonnée à l’origine 8,046 mm.",
+            "why": "Vérifie la formule sur des mesures : la droite donne à 50 ans 8,046 − 0,043 · 50 = 5,896 mm, la page 5,920 mm. Les yeux pris un à un s’écartent d’environ 1 mm de la droite ; sur 91 yeux, la droite elle-même est exacte à environ 1/√91 mm = 0,105 mm près, 1,8 % de 5,896 mm."
+          },
+          "troland": {
+            "title": "Un œil ébloui : 44 605 trolands",
+            "setting": "10 000 cd/m² sur un champ de 60°, seul l’œil gauche dans la lumière, 30 ans.",
+            "reads": "Le troland se définit par la luminance : T = L × p, L la luminance en cd/m², p l’aire de la pupille en mm².",
+            "why": "Vérifie la lumière sur la rétine de l’œil ébloui : les pupilles mesurent 2,383 mm, leur aire vaut 4,461 mm², et 10 000 cd/m² fois 4,461 mm² font 44 605 trolands. L’œil droit, dans l’ombre, ne reçoit rien, bien que sa pupille soit tout aussi étroite."
+          },
+          "span": {
+            "title": "Ce que fait la pupille seule : un facteur 12,3",
+            "setting": "Le ciel à midi, 10 000 cd/m², sur un champ de 60°, les deux yeux, 30 ans.",
+            "reads": "Chez l’être humain, le diamètre de la pupille va à peu près de 2 à 8 mm, et l’éclairement de la rétine est proportionnel à l’aire de la pupille. Le réflexe pupillaire ajuste très vite la lumière qui atteint la rétine d’un facteur d’environ dix. Un ciel nocturne nuageux sans lune a 100 µcd/m², un ciel dégagé à midi 10 kcd/m².",
+            "why": "Vérifie la réponse à la question de la page : à 30 ans, la pupille mesure 7,570 mm la nuit et 2,157 mm à midi ; son aire diminue d’un facteur (7,570/2,157)² = 12,3, tandis que la lumière devient 10⁸ fois plus intense.",
+            "step": "À luminance égale, le troland est proportionnel à l’aire de la pupille (T = L·p). Ce que la pupille change à elle seule est donc son aire la nuit divisée par son aire à midi, le carré du rapport des diamètres. Les sources donnent l’intervalle (de 2 à 8 mm, un facteur 16) et le « environ dix » ; le 12,3 est la formule aux extrémités de la page."
+          },
+          "fit": {
+            "title": "La droite des auteurs : pente 0,836772",
+            "setting": "Un champ de 60°, les deux yeux, 30 ans ; la droite sur toutes les luminances de 10⁻⁴ à 10⁴ cd/m².",
+            "reads": "Watson et Yellott montrent l’éclairement de la rétine en trolands selon la luminance, tous deux en échelle logarithmique, avec la droite la mieux ajustée : 0,836772 x + 1,20782, r² = 0,998, pour un champ de 60°, 30 ans et les deux yeux, de 10⁻⁴ à 10⁴ cd/m². Les courbes sont remarquablement droites.",
+            "why": "Vérifie toute la courbe d’un coup, et non un seul point : la pente de la page est 0,8367720, celle des auteurs 0,836772. Elle est inférieure à 1 parce que la pupille se resserre.",
+            "step": "Comment les auteurs ont tracé leur droite, ils ne le disent pas. La page prend les moindres carrés sur 81 points espacés d’un dixième de puissance de dix et retrouve ainsi les six décimales imprimées, l’ordonnée 1,20782 aussi ; avec des points espacés d’un centième, la pente serait 0,83584."
+          }
+        }
+      },
+      "symbols": {
+        "pupil_D": "largeur des deux pupilles",
+        "pupil_Dsd": "largeur selon Stanley et Davies, à l’âge de référence",
+        "pupil_F": "lumière qui agit sur la cornée : luminance fois aire du champ fois facteur des yeux",
+        "pupil_y": "âge",
+        "pupil_y0": "âge de référence, 28,58 ans",
+        "pupil_L": "luminance",
+        "pupil_theta": "diamètre du champ lumineux",
+        "pupil_M": "facteur des yeux : 0,1 pour un œil, 1 pour les deux",
+        "pupil_e": "nombre d’yeux éclairés",
+        "pupil_a": "aire du champ lumineux",
+        "pupil_Dw": "largeur sur la droite de Winn et ses collègues",
+        "pupil_b": "ordonnée à l’origine de la droite",
+        "pupil_s": "pente de la droite par année d’âge",
+        "pupil_T": "éclairement de la rétine",
+        "pupil_p": "aire de la pupille",
+        "pupil_d": "diamètre de la pupille",
+        "pupil_k": "facteur dont la pupille seule change la lumière",
+        "pupil_p01": "aire de la pupille la nuit et à midi",
+        "pupil_slope": "pente de la droite",
+        "pupil_intercept": "valeur de la droite à 1 cd/m², en puissance de dix",
+        "pupil_xy": "logarithmes de la luminance et de l’éclairement de la rétine aux 81 points"
+      }
+    }
+  }
+}

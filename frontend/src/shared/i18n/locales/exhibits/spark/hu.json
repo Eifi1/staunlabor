@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "spark": {
+      "at": {
+        "tube": "Egy üvegcsőben két fémkorong néz egymással szembe, egy centiméterre egymástól. Nagyfeszültségű tápegységre vannak kötve, a cső pedig egy szivattyúra.",
+        "pump": "Normál nyomáson semmi sem történik, amíg a tápegység nem ad több tízezer voltot; akkor egy szikra csattan át. Szivattyúzza ki a levegőt, és néhány száz volt is elég: a rést lágy derengés tölti ki. Szivattyúzzon tovább, és a szükséges feszültség ismét nő, meredeken; szinte teljes vákuumban a rés egyáltalán nem üt át.",
+        "question": "A ritkább levegő könnyebbé teszi, a még ritkább ismét nehezebbé. Miért?"
+      },
+      "view_scene": "A cső a két koronggal, a tápegységgel és a szivattyúval",
+      "view_curve": "Az átütési feszültség a nyomás függvényében",
+      "view_trick": "Szabad úthosszak és ionizációk a résen át, a nyomás és a távolság szorzatának függvényében",
+      "play": {
+        "title": "A levegő kiszivattyúzása",
+        "hint": "Indítsa el a szivattyút, és figyelje, mikor üt át a gáz a beállított feszültségen. A „Minimum” arra a nyomásra állít, amelyen a rés a legkönnyebben átüt; a „Levegő be” ismét megtölti a csövet.",
+        "minimum": "Minimum",
+        "vent": "Levegő be",
+        "gas": "Gáz a csőben",
+        "gases": {
+          "air": "Levegő",
+          "nitrogen": "Nitrogén",
+          "argon": "Argon",
+          "helium": "Hélium",
+          "hydrogen": "Hidrogén",
+          "co2": "Szén-dioxid"
+        },
+        "supply": "A tápegység feszültsége",
+        "supply_hint": "A rés két oldala közötti feszültség. A jelek: 1 kV, mint ezen az oldalon, és 30 kV, milliméterenként 3 kV egy centiméteren.",
+        "pressure": "Nyomás a csőben",
+        "pressure_hint": "A gáz nyomása a kinti levegő 101,3 kPa-jától a szivattyú határáig, 0,1 Pa-ig. A jel: ahol ez a rés a legkönnyebben átüt.",
+        "gap": "A korongok távolsága",
+        "gap_hint": "Milyen messze van egymástól a két korong. A jel: 1 cm, mint ezen az oldalon. Csak a nyomás és a távolság szorzata számít: kétszeres távolság fele akkora nyomáson ugyanakkora feszültségen üt át.",
+        "gamma": "A katód hozama γ",
+        "gamma_hint": "Hány elektront üt ki a gáz egy ionja a negatív korongból, amikor nekicsapódik: nikkel vagy réz esetén százból legfeljebb egyet. Minél többet, annál könnyebben tartja fenn magát a kisülés. A jel: 0,01, mint ezen az oldalon.",
+        "caption": "A cső oldalról: a két korong (távolságuk logaritmikus léptékben rajzolva), fent a tápegység, lent a szivattyú. Amikor a gáz átüt, a rés felvillan: sűrű gázban vékony szikraként, ritka gázban a csövet kitöltő derengésként.",
+        "status": {
+          "lit": "A gáz átüt: {{p}} nyomáson a résnek {{vb}} kell, és a tápegység {{supply}} ad.",
+          "dense": "Túl sűrű: {{p}} nyomáson a résnek {{vb}} kell, de a tápegység csak {{supply}} ad. Szivattyúzzon tovább: {{high}} alatt átüt.",
+          "thin": "Túl ritka: {{p}} nyomáson a résnek ismét {{vb}} kell, több, mint a tápegység {{supply}}. {{low}} fölött átütne.",
+          "weak": "A tápegység csak {{supply}} ad, ennek a résnek pedig legalább {{least}} kell, {{at}} nyomáson. {{p}} nyomáson {{vb}} kell neki.",
+          "wall": "Túl ritka bármilyen feszültséghez: {{wall}} alatt egy elektron {{k}}-nál kevesebb szabad úthosszat talál a résben. Még ha mindegyik ionizálna is, ionjai nem ütnének ki új elektront a katódból."
+        },
+        "tiles": {
+          "breakdown": "Átüt ennél",
+          "never": "semmilyen feszültségen",
+          "field": "Térerősség ekkor",
+          "e_over_p": "E/p ekkor",
+          "outside_fit": "az állandók tartományán kívül",
+          "least": "Legkisebb feszültség",
+          "measured": "Legkisebb, mért",
+          "lights": "Felvillan ez alatt",
+          "out": "Kialszik ez alatt",
+          "too_weak": "a tápegység túl gyenge",
+          "paths": "Szabad úthosszak a résben",
+          "per_path": "Volt szabad úthosszanként"
+        }
+      },
+      "scene": {
+        "supply": "Tápegység",
+        "pump": "Szivattyú",
+        "breakdown": "Átüt ennél",
+        "never": "soha"
+      },
+      "chart": {
+        "caption": "A feszültség, amelyen ez a rés átüt, a nyomás függvényében, mindkettő logaritmikus léptékben: Paschen törvénye, szaggatottan ott, ahol a gáz állandóit azon a téren túl használjuk, amelyre illesztették őket; pontozva a fal, amely alatt semmilyen feszültség sem elég. A gyűrű a mért legkisebb feszültség; levegőnél a pontok Paschen saját, 1889-es szikrái, a kereszt pedig milliméterenként 3 kV normál nyomáson. Ahol a görbe a tápegység vonala alatt fut, a gáz átüt.",
+        "axis_p": "nyomás (Pa)",
+        "wall": "fal",
+        "supply": "tápegység"
+      },
+      "trick": {
+        "caption": "A résen át, a nyomás és a távolság szorzatának függvényében: egy elektron szabad úthosszai (szaggatott) és az ionizációk, amelyeket ennek az oldalnak az 1 kV-ján kelt (folytonos). Ahol elérik a szükséges vonalát, árnyékolva, a rés átüt; pontozva a minimum.",
+        "axis_pd": "p·d (Pa·m)",
+        "needed": "szükséges: {{k}}",
+        "paths": "szabad úthosszak",
+        "ions": "ionizációk ennél: {{v}}"
+      },
+      "model": {
+        "intro": "Egy gázban mindig van néhány szabad elektron, amelyeket a természetes radioaktivitás vagy a kozmikus sugárzás szakított le. A korongok közötti tér mindegyiket a pozitív korong felé hajtja, és két ütközés között energiát nyer. Hogy egy ütközés ionizál-e egy molekulát, attól függ, mekkora utat tett meg az elektron az előző óta.",
+        "townsend": "Townsend első együtthatója: egy elektron méterenkénti ionizációi. A·p a méterenkénti szabad úthosszait számolja, annál többet, minél sűrűbb a gáz, e^(−B·p/E) pedig azok aránya, amelyek elég hosszúak a szükséges energia megszerzéséhez. A-t és B-t minden gázra mérésekhez illesztik.",
+        "condition": "Minden elektron, amely átszeli a rést, e^(αd) − 1 iont hagy maga után. Ezek a negatív koronghoz vándorolnak, és mindegyik, amely nekicsapódik, γ elektront üt ki belőle. Amint ezek pótolják az elektront, amelytől származnak, a kisülés fenntartja magát: a gáz átüt.",
+        "condition_numbers": "γ = 0,01 mellett, száz ionra egy elektron, egy elektronnak az úton 4,6 = ln 101 ionizációt kell keltenie.",
+        "law": "Paschen törvénye: a feltétel E = V/d-vel, a feszültségre megoldva. A nyomás és a távolság csak p·d szorzatukként szerepel.",
+        "law_numbers": "Levegőre, A = 10,95 Pa·m-enként és B = 273,8 V/(Pa·m), egy centiméterhez normál nyomáson, 101,3 kPa-on 35,6 kV kell, 3,56 MV/m térerősség. A mért érték kisebb, körülbelül 3 MV/m (Wikipédia): ott E/p 35 V/(Pa·m), az állandókat pedig 75-től fölfelé illesztették; a képletet tartományán túl rajzoljuk. Normál nyomáson egy milliméteren 5,1 kV/mm-t ad, 10 cm-en 2,75 kV/mm-t; Kelvin vízzivatarja minden távolságra 3 kV/mm-rel számol.",
+        "least": "Ahol a görbe a legmélyebben fut, ott a meredeksége nulla: az a szorzat, amelynél a rés a legkönnyebben átüt, és ott a feszültség egyszerűen B-szer ez. e az Euler-féle szám.",
+        "least_numbers": "Levegőre γ = 0,01 mellett a legkisebb feszültség 313,7 V p·d = 1,146 Pa·m-nél, egy centiméteren 115 Pa. Ott egy elektronnak 12,5 szabad úthossza van a résen át, és mindegyiken 25,0 V-ot nyer. A mért érték 327 V 0,756 Pa·m-nél (Naidu, Lux kézikönyvében; Wikipédia: 327 V 7,5 µm-en egy atmoszférán): a képlet minimuma 4 %-kal lejjebb, a szorzat 1,5-szeresénél van.",
+        "wall": "A minimumtól balra a görbe egyre meredekebben emelkedik, és ennél a szorzatnál a nevezője nulla: a résben épp ln(1 + 1/γ) szabad úthossz fér el. Még ha mindegyik ionizálna is, egy elektron ionjai nem ütnének ki újat a katódból; ez alatt semmilyen feszültség nem üti át a rést.",
+        "wall_numbers": "Levegőre γ = 0,01 mellett: 4,6 szabad úthossz, 0,42 Pa·m, egy centiméteren 42 Pa. Egy valódi cső ott hosszabb utat kínál a kisülésnek a korongok körül, amelyről a törvény nem tud.",
+        "gases": "A és B, valamint az E/p tartománya, amelyben érvényesek, hat gázra a német Wikipédiából valók (Lehr és Ron, 2017 nyomán); a mért legkisebb feszültségek Naidutól származnak. A képlet minimuma levegőnél és héliumnál közel jár, 314 a 327 V-tal és 142 a 156 V-tal szemben, argonnál viszont nem, 217 a 137 V-tal szemben: az állandókat ott illesztették, ahol a görbe jobbra emelkedik, és γ a katódtól és a gáztól függ. Mozgassa γ-t, és nézze meg.",
+        "paschen": "Paschen (1889) levegőt, hidrogént és szén-dioxidot mért két 1 cm sugarú gömb között, 0,2 és 45 higanycentiméter szor centiméter közötti szorzatoknál, és azt találta, hogy ugyanannál a gáznál a nyomás és a távolság szorzata dönti el a feszültséget. Az ő levegője a pontok a görbén: P·δ = 5 és 10 között a képlet 4 %-on belül van tőlük, legkisebb szorzatánál 41 %-kal alatta, a legnagyobbnál 14 %-kal fölötte. A minimumot sosem érte el; azt később találták meg."
+      },
+      "computed": {
+        "system": "Paschen törvénye zárt képlet: az oldal minden nyomásra közvetlenül kiszámítja a feszültséget, a görbét pedig pontról pontra. Hogy egy tápegység hol üti át a rést, az a megfordított képlet: az α·d ionizációk ezen a feszültségen p·d-vel nőnek, majd csökkennek, p·d = V/B-nél a legnagyobbak, és két metszéspontjukat ln(1 + 1/γ)-val az intervallum 64-szeri felezésével találjuk meg, a csúcs mindkét oldalán egyszer.",
+        "pump": "A szivattyú másodpercenként ugyanazt az S térfogatot szívja el a cső Vᵣ térfogatából: a nyomás önmagával arányosan csökken, ez elsőrendű lineáris differenciálegyenlet, megoldása exponenciális függvény.",
+        "pump_numbers": "Az oldal szivattyújánál Vᵣ/S = 1 s, gyorsítva: 101,3 kPa-ról a 0,1 Pa-os határáig, amelyet egy kétfokozatú forgólapátos szivattyú elér (Wikipédia), 13,8 s alatt jut el. Minden képkockánál a nyomást e^(−Δt·S/Vᵣ)-rel szorozzuk.",
+        "window": "1 kV-tal egy centiméter levegőn át a gáz 1,23 kPa-tól 48 Pa-ig üt át; 314 V alatt semmilyen nyomáson sem üt át.",
+        "left_out": "Kimaradt: miért ingadoznak a képlet állandói, a tér, amelyre illesztették őket, és hogyan függ γ a katód fémétől és felületétől; a katód téremissziója mikrométeres résekben; a streamerek, amelyek a szikrát hosszú távolságokon viszik át; az oxigén által befogott elektronok; a gáz hőmérséklete; és ami az átütés után jön, amikor az áram derengést vagy ívet kelt."
+      },
+      "sweet": {
+        "trick": "Egy elektronnak a résen át körülbelül 4,6 ionizációt kell keltenie. Sűrű gázban nagyon sok szabad úthossza van, de mindegyiken túl kevés energiát nyer, és csak egy-egy ritka hosszú ionizál. Ritka gázban minden szabad úthossz hosszú és sokat hoz, de túl kevés fér el belőlük a résben. A kettő között egyensúlyban vannak, és ott elég a legkisebb feszültség.",
+        "numbers": "Egy centiméter levegőben normál nyomáson egy elektronnak 11 095 szabad úthossza van, és mindegyiken 3,2 V-ot nyer az átütési feszültségen, 35,6 kV-on. A minimumban, 115 Pa-on 12,5 szabad úthossza van, és mindegyiken 25,0 V-ot nyer, 314 V-on. 42 Pa alatt kevesebb mint 4,6 van: semmilyen feszültség sem elég."
+      },
+      "symbols": {
+        "alpha": "egy elektron méterenkénti ionizációi (Townsend első együtthatója)",
+        "A": "a gáz állandója: szabad úthosszak méterenként és pascalonként",
+        "B": "a gáz állandója az ionizációhoz szükséges energiára",
+        "p": "a gáz nyomása",
+        "E": "térerősség a korongok között",
+        "V": "feszültség a résen",
+        "d": "a korongok távolsága",
+        "gamma": "elektronok, amelyeket egy ion a katódból kiüt",
+        "Vb": "átütési feszültség",
+        "pd_min": "nyomás szor távolság a minimumban",
+        "Vmin": "legkisebb átütési feszültség",
+        "e": "Euler-féle szám, 2,718",
+        "pd_wall": "nyomás szor távolság a falnál",
+        "S": "a szivattyú szívósebessége, a másodpercenként elszívott térfogat",
+        "Vr": "a cső térfogata",
+        "p0": "nyomás a szivattyú indulásakor",
+        "t": "a szivattyú indulása óta eltelt idő"
+      }
+    },
+    "checks": {
+      "cases": {
+        "spark": {
+          "least": {
+            "title": "Legkisebb feszültség levegőben: 313,69 V",
+            "setting": "Levegő γ = 0,01-gyel, egy centiméter a korongok között, a képlet minimumában, 114,6 Pa-on.",
+            "reads": "Wikipédia: Paschen az átütési feszültséget V_B = Bpd/(ln(Apd) − ln[ln(1 + 1/γ_se)]) alakban találta, p pascalban, d méterben; deriváltját nullává téve a minimum pd = e·ln(1 + 1/γ_se)/A-nál van. Német Wikipédia: levegőre A = 10,95 Pa·m-enként és B = 273,8 V/(Pa·m), E/p 75 és 600 V/(Pa·m) között érvényes. Lux kézikönyve: levegőre γ = 10⁻².",
+            "why": "Az oldal által mutatott legkisebb feszültséget a forrás kézzel számolt minimumával ellenőrzi: pd = 2,71828 · ln 101 / 10,95 = 1,1457 Pa·m, és ott V = 273,8 · 1,1457 = 313,69 V."
+          },
+          "measured_least": {
+            "title": "Mért legkisebb feszültség: 327 V",
+            "setting": "Levegő γ = 0,01-gyel, egy centiméter a korongok között, 75,6 Pa-on: a mért minimum 0,567 torr·cm-e.",
+            "reads": "Lux kézikönyve Naidu nyomán: a levegő legkisebb szikrafeszültsége 327 V pd = 0,567 torr·cm-nél. Wikipédia: 327 V levegőben normál légköri nyomáson 7,5 µm-en. Német Wikipédia: 340 V kb. 7,3 bar·µm-nél. Egy torr pontosan 101 325 Pa 1/760 része.",
+            "why": "A képletet a mért minimummal ellenőrzi: 0,756 Pa·m-nél 354,3 V-ot ad, 8,3 %-kal többet a mért 327 V-nál. A legkisebb feszültség a katód γ-jától és felületétől függ, amelyet a mérés nem nevez meg, és a források 4 %-kal eltérnek (327 és 340 V): egytized megengedett. A képlet saját minimuma, 313,7 V, a szorzat 1,5-szeresénél van."
+          },
+          "paschen": {
+            "title": "Paschen 1889, P·δ = 7,5: 4991,5 V",
+            "setting": "Levegő γ = 0,01-gyel, 0,75 cm a korongok között, 10 higanycentiméteren, 13,33 kPa-on: Paschen első szikrája P·δ = 7,5-nél.",
+            "reads": "Paschen, 1889: ugyanannál a közegnél a nyomás és a szikraköz P·δ szorzata határozza meg a kisülési potenciált; P a nyomás 0°-os higanycentiméterben, a gáz átlagosan 20 °C-os, a potenciálok abszolút elektrosztatikus CGS-egységekben. Nyolc szikrája levegőben P·δ = 7,5-nél: 16,23-tól 17,00-ig, átlag 16,65. Wikipédia: egy statvolt 299,792458 volt.",
+            "why": "A képletet Paschen saját mérésével ellenőrzi: 16,65 · 299,792458 V = 4991,5 V, ahol az oldal 99,99 Pa·m-nél 5005,9 V-ot ad, 0,29 %-kal többet. Annyi megengedett, amennyire nyolc szikrája az átlaguktól eltér: a 16,23 2,5 %-kal alatta van."
+          },
+          "centimetre": {
+            "title": "Egy centiméter normál nyomáson: 35,637 kV",
+            "setting": "Levegő γ = 0,01-gyel, egy centiméter a korongok között, 101 325 Pa-on: az oldal kiindulópontja.",
+            "reads": "Wikipédia: Paschen az átütési feszültséget V_B = Bpd/(ln(Apd) − ln[ln(1 + 1/γ_se)]) alakban találta. Német Wikipédia: levegőre A = 10,95 Pa·m-enként és B = 273,8 V/(Pa·m), E/p 75 és 600 V/(Pa·m) között érvényes. Lux kézikönyve: γ = 10⁻². Wikipédia: a levegő körülbelül 3 MV/m-nél, 3 kV/mm-nél kezd átütni.",
+            "why": "Az oldal kiindulópontját a képlettel kézzel ellenőrzi: 273,8 · 1013,25 / (ln(10,95 · 1013,25) − ln ln 101) = 35 637 V, 3,56 MV/m. A mért érték körülbelül 3 MV/m: itt E/p = 35 V/(Pa·m), a 75 alatt, amelytől az állandók érvényesek, és a képlet 19 %-kal magas."
+          },
+          "wall": {
+            "title": "42,15 Pa alatt semmilyen feszültség",
+            "setting": "Levegő γ = 0,01-gyel, egy centiméter a korongok között, 40 Pa-on, épp a fal alatt.",
+            "reads": "Wikipédia: Paschen az átütési feszültséget V_B = Bpd/(ln(Apd) − ln[ln(1 + 1/γ_se)]) alakban találta; levegőben egy atmoszférán az egyenlet tévesen végtelen feszültséget jósol körülbelül 2,7 µm-es résre. Német Wikipédia: levegőre A = 10,95 Pa·m-enként. Lux kézikönyve: γ = 10⁻².",
+            "why": "Azt a nyomást ellenőrzi, amely alatt az oldal semmilyen feszültséggel nem üti át a rést: ln 101 / 10,95 = 0,4215 Pa·m, egy centiméteren 42,15 Pa. Egy atmoszférán ez 4,2 µm-es rés; a Wikipédia 2,7 µm-e más állandókból adódik.",
+            "step": "Egyik forrás sem adja meg a falat. A képlet nevezője, ln(A·pd) − ln[ln(1 + 1/γ)], A·pd = ln(1 + 1/γ)-nál nulla, alatta negatív: ott semmilyen feszültség nem teljesíti a feltételt."
+          },
+          "glow": {
+            "title": "1 kV 1233 Pa alatt gyújtja be a rést",
+            "setting": "Levegő γ = 0,01-gyel, egy centiméter a korongok között, 1 kV-os tápegység, 1200 Pa-on: épp belül.",
+            "reads": "Wikipédia: Paschen az átütési feszültséget V_B = Bpd/(ln(Apd) − ln[ln(1 + 1/γ_se)]) alakban találta. Német Wikipédia: levegőre A = 10,95 Pa·m-enként és B = 273,8 V/(Pa·m). Lux kézikönyve: γ = 10⁻².",
+            "why": "Azt ellenőrzi, hol gyullad fel az oldal derengése, miközben a szivattyú elszívja a levegőt: az 1000 V-ra megfordított, kézzel iterált képlet 12,33 Pa·m-t ad, egy centiméteren 1233 Pa-t; az oldal ehelyett az intervallumot felezi.",
+            "step": "Egyik forrás sem fordítja meg a képletet. V = B·pd/(ln(A·pd) − ln[ln(1 + 1/γ)]) pd-re pd = V·(ln(A·pd) − ln[ln(1 + 1/γ)])/B alakban oldható meg, és pd = V/B-től iteráljuk; a minimumtól jobbra minden lépés nagyjából harmadára csökkenti a hibát."
+          }
+        }
+      },
+      "symbols": {
+        "spark_VB": "átütési feszültség",
+        "spark_p": "a gáz nyomása",
+        "spark_d": "az elektródák távolsága",
+        "spark_pd": "nyomás szor távolság",
+        "spark_A": "a gáz A állandója",
+        "spark_B": "a gáz B állandója",
+        "spark_gamma": "elektronok, amelyeket egy ion a katódból kiüt",
+        "spark_e": "Euler-féle szám",
+        "spark_torr": "egy torr, egy atmoszféra 1/760 része",
+        "spark_V": "Paschen potenciálja",
+        "spark_P": "nyomás higanycentiméterben",
+        "spark_delta": "szikraköz",
+        "spark_E": "átütési térerősség",
+        "spark_pdn": "a szorzat n lépés után",
+        "spark_Vs": "a tápegység feszültsége"
+      }
+    }
+  }
+}

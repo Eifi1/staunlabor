@@ -9,6 +9,7 @@ import { useTones } from "@/shared/lib/use-tones";
 import { useChartHue } from "@/shared/state/palette-store";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
+import { CHECKS } from "./checks/beats";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -53,6 +54,7 @@ export function BeatsPage() {
   return (
     <ExhibitFrame
       exhibit="beats"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.beats.at.forks")}</p>

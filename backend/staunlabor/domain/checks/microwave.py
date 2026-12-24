@@ -14,7 +14,7 @@ it was wanted for (an oven's size, its waves) comes from COMSOL's documented
 example and the SciELO paper instead.
 
 There is no time loop: the page draws the browser port
-(``simulate/microwave.ts``), held to this engine by ``engine-cases.json``.
+(``simulate/microwave.ts``), held to this engine by ``simulate/cases``.
 """
 
 from __future__ import annotations

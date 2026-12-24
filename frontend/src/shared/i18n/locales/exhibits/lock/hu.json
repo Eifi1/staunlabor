@@ -1,0 +1,148 @@
+{
+  "experiments": {
+    "lock": {
+      "at": {
+        "pins": "Az ajtózárban egy henger ül, amelynek el kell fordulnia. Öt kis csap akadályozza ebben: rugók nyomják őket felülről a hengerbe. Minden csap keresztben ketté van vágva, mindegyik más helyen.",
+        "key": "A kulcs megemeli a csapokat, mindegyiket annyira, amilyen magas ott az éle. Ha minden vágás pontosan a henger széléhez kerül, szabad az út. Itt a zár fel van metszve, és Ön dönti el, milyen mély legyen a kulcs bevágása az egyes helyeken.",
+        "history": "Az ötlet régi: facsapos zárak talán már Kr. e. 2000 körül is voltak Egyiptomban; ott elég volt a csapokat elég magasra emelni. Egy 1805-ös szabadalom óta a túl magas sem jó, 1861-ben pedig ifjabb Linus Yale szabadalmaztatta a lapos, fogazott kulcsot."
+      },
+      "view_scene": "A felmetszett zár oldalról a kulccsal és a csapokkal, mellette elölről",
+      "view_chart": "A kulcsok száma négytől hét csapig",
+      "play": {
+        "title": "Vágja ki a kulcsot",
+        "hint": "Állítsa be mindegyik bevágást úgy, hogy a csap alatt ✓ álljon, majd fordítsa el. Vagy próbáljon ki egy véletlen kulcsot.",
+        "turn": "Elfordít",
+        "stranger": "Véletlen kulcs",
+        "other_lock": "Másik zár",
+        "line": "Nyírási vonal",
+        "caption": "Balra a felmetszett zár: a kulcs emeli a csapokat, a rugók visszanyomják őket. A csap alatti szám a bevágás mélysége; ✓ jó, ↑ túl magasan, ↓ túl alacsonyan. Jobbra a henger elölről. Főkulcs esetén minden csapban van egy közdarab: így két vágása van.",
+        "kind": "A zárat nyitja",
+        "kinds": {
+          "single": "egy kulcs",
+          "master": "egy főkulcs is"
+        },
+        "cut": "Méretre vágott kulcsok",
+        "own": "Illő kulcs",
+        "master_key": "Főkulcs",
+        "mixed_key": "Fele-fele",
+        "cut_at": "{{pin}}. bevágás",
+        "cut_hint": "Az 1 a legsekélyebb bevágás, ez emeli legmagasabbra a csapot. Minden további fokozat ugyanannyival engedi lejjebb.",
+        "pins": "Csapok",
+        "pins_hint": "Négytől hétig szokásos. Itt minden változtatás új, véletlen zárat készít.",
+        "depths": "Mélységek bevágásonként",
+        "depths_hint": "A gyártók csak rögzített fokozatokban vágnak; négytől tízig szokásos.",
+        "step": "Legnagyobb ugrás a szomszédhoz",
+        "step_hint": "Két szomszédos bevágás legfeljebb ennyi fokozattal térhet el. Jobb szélen minden megengedett.",
+        "keys": "Lehetséges kulcsok",
+        "of_all": "{{all}} közül, a szomszédsági szabály nélkül",
+        "opening": "Ezek közül elfordítja a zárat",
+        "one_in": "Egy idegen illik: 1 /",
+        "bits": "Információ a kulcsban",
+        "bit": "bit",
+        "status": {
+          "fits": "Mind a {{pins}} csap vágása egyszerre a nyírási vonalon van: semmi sem tartja a hengert, elfordul.",
+          "master": "A főkulcs is elfordítja: minden csapon van egy második vágás, és most mind a {{pins}} a vonalon van.",
+          "mixed": "Elfordul, pedig ez sem a saját kulcs, sem a főkulcs: minden csapnak valamelyik vágása a vonalon van, és a zár mást nem ellenőriz.",
+          "blocked": "Helyes: {{at}} csap a {{pins}} közül. Túl magasan: {{high}}, túl alacsonyan: {{low}}. A henger zárva van.",
+          "steep": "A(z) {{first}}. és a(z) {{second}}. bevágás között {{apart}} fokozat a különbség, {{step}} megengedett. Ilyen kulcsot a gyártó nem vág; itt nem számít kulcsnak."
+        }
+      },
+      "chart": {
+        "all": "minden sorozat",
+        "keys": "megengedett",
+        "mastered": "főkulccsal",
+        "pins": "Csapok",
+        "caption": "Hány kulcs van hét mélység mellett: minden vonal felfelé tízszer annyi. Szaggatva: hány megengedett kulcs jut egy illőre, ha minden csap egy főkulcshoz is el van vágva."
+      },
+      "model": {
+        "intro": "A henger csak akkor fordul el, ha egyetlen csap sem nyúlik át a szélén, a nyírási vonalon. Ehhez minden csapnak pontosan ott kell lennie a vágásával. A kulcs tehát nem más, mint egy számsor: milyen mély a bevágása az egyes csapok alatt.",
+        "fits": "A zár akkor fordul el, ha a kulcs minden bevágása olyan mély, amilyet a csapja megkíván, mégpedig egyszerre mind. Egyetlen rossz is elég, hogy zárva maradjon.",
+        "all": "Minden csaphoz D mélység tartozik, és bármelyik társulhat a következő csap bármelyikével. Öt csappal és hét mélységgel ez 16 807 kulcs.",
+        "rule": "Nem mindegyik sorozat használható: egy nagyon sekély bevágás mellett a nagyon mélynek nem marad helye a köztük lévő lejtőre. A gyártók ezért korlátozzák az ugrást.",
+        "step": "Két szomszédos bevágás legfeljebb m fokozatra lehet egymástól. Az oldal Matt Blaze informatikus példáját veszi: hét mélység, legfeljebb négy fokozat.",
+        "rule_numbers": "A 16 807 kulcsból így 10 483 marad, körülbelül 62%. Egy hatodik csappal 65 449 lenne.",
+        "master": "Ha egy főkulcsnak is illenie kell, minden csapot másodszor is elvágnak: egyszer a saját kulcshoz, egyszer ahhoz, amely az egész házat nyitja. A csapok azonban nem tudnak egymásról. Mindegyik beéri a két vágása közül bármelyikkel.",
+        "chance": "Csaponként két vágással ezért a két kulcs minden keveréke elfordítja a zárat, öt csapnál 32 a szándékolt kettő helyett. Ha minden megengedett kulcs egyformán gyakori, egy idegen kulcs K osztva N valószínűséggel illik: a példában 1 a 328-hoz, főkulcs nélkül 1 a 10 483-hoz.",
+        "real": "Egy valódi zár több ennél a modellnél. A nyílásának profilja van, amelybe a legtöbb idegen kulcs be sem megy. A csapoknak van egy kis játékuk, és a kulcsok kopnak. A gyártók sem használnak minden megengedett sorozatot. Blaze a szokásos zárakra több ezertől több millióig terjedő kulcsszámot ad meg."
+      },
+      "computed": {
+        "system": "Itt csak egész számok vannak: az oldal minden csapnál összeveti a bevágás mélységét a megkívánttal. A megengedett kulcsokat pontosan, leírásuk nélkül, csapról csapra számolja meg.",
+        "recursion": "Hány megengedett sorozat végződik az i-edik csapnál a mélységgel? Az elsőnél mélységenként egy. A következőhöz össze kell adni mindazokat, amelyek utolsó mélysége legfeljebb m fokozatra van. Az utolsó csapnál az összeg N. Ez a számítás levezetett, és minden sorozat kipróbálásával ellenőrzött.",
+        "bits": "Hány igen-nem kérdést tesz fel a zár a kulcsnak: a példában 13,4 bit, mind az öt csaphoz illő főkulccsal már csak 8,4. Itt minden további vágás egy bitbe kerül.",
+        "drawn": "Az új zárakat és az idegen kulcsokat sorsolás adja, minden megengedett sorozat egyformán valószínű. A főkulcs minden csapnál eltér a saját kulcstól.",
+        "left_out": "Kimaradt: a játék és a kopás, a nyílás profilja, és hogy a gyártók egyes sorozatokat kerülnek. A példazárak sorozatai kitaláltak. Hogy hogyan nyitható egy zár a kulcsa nélkül, az itt nem téma."
+      },
+      "sweet": {
+        "all_at_once": "Ebben a modellben a zár csak egyet vesz észre: hogy minden csap egyszerre jó-e. Nem mondja meg, melyik rossz, sem azt, mennyivel. Ezért szorzódnak a lehetőségek csapról csapra: egy hatodik csap 10 483 kulcsból 65 449-et csinál, valamivel több mint hatszor annyit. Az igazi zár nem ennyire hallgatag, mert csapjainak van némi játéka.",
+        "master": "Főkulcs esetén ugyanez a szorzás a zár ellen dolgozik. Minden csap kétszer olyan könnyen beéri, az öt együtt 32-szer: 10 483 helyett 328 kulcsból illik egy. Még hat csappal is csak 1023-ból egy. Biztonságosabb, de drágább, ha minden zárban két henger van, kulcsonként egy."
+      },
+      "symbols": {
+        "a": "az i-edik csap alatti bevágás mélysége (1 = legsekélyebb)",
+        "c": "az i-edik csap által megkívánt mélység",
+        "P": "a csapok száma",
+        "D": "a lehetséges mélységek száma",
+        "m": "a szomszédhoz megengedett legnagyobb ugrás, fokozatban",
+        "K": "a zárat elfordító kulcsok száma",
+        "p": "annak valószínűsége, hogy egy véletlen kulcs illik",
+        "N": "az összes megengedett kulcs száma",
+        "w": "az i-edik csapnál a mélységgel végződő megengedett sorozatok száma",
+        "ab": "két szomszédos bevágás mélysége",
+        "B": "információ a kulcsban"
+      }
+    },
+    "checks": {
+      "cases": {
+        "lock": {
+          "all_rows": {
+            "title": "Öt csap, hét mélység: 16 807",
+            "setting": "Az oldal zárja, a szomszédsági szabály alkalmazása nélkül.",
+            "reads": "Ha a szomszédos bevágásokra nincs korlátozás, a különböző kulcsok száma D a P-ediken.",
+            "why": "Azt ellenőrzi, hány bevágássorozat van egyáltalán. Kézzel: 7 · 7 · 7 · 7 · 7 = 16 807."
+          },
+          "four_steps": {
+            "title": "Legfeljebb négy fokozat: 10 483",
+            "setting": "Az oldal zárja öt csappal, hét mélységgel és legfeljebb négy fokozattal a szomszédhoz.",
+            "reads": "Egy hét mélységű rendszerben a szabály előírhatja, hogy a szomszédos bevágások legfeljebb négy fokozatra legyenek egymástól; egy 1-es egy 7-es mellett tilos volna.",
+            "why": "A csaponkénti számolást a kipróbálással veti össze: mind a 16 807 sorozatot leírva és a tiltottakat kihúzva 10 483 marad.",
+            "step": "A forrás a szabályt adja meg, nem a megmaradó kulcsok számát. Ezt minden sorozat egyenkénti vizsgálata adja."
+          },
+          "ten_depths": {
+            "title": "Tíz mélység, legfeljebb hét fokozat: 79 666",
+            "setting": "Öt csap tíz mélységgel és legfeljebb hét fokozattal a szomszédhoz.",
+            "reads": "Ha két bevágás különbsége nagyobb a gyártó számánál, a kulcs nem működik jól; a Schlage márkánál a kereskedő 7-et ad meg. A mélységek száma általában négytől tízig terjed.",
+            "why": "Ugyanezt a számolást ellenőrzi egy nagyobb záron: 100 000 sorozatból mindet kipróbálva 79 666 marad.",
+            "step": "A források a szabályt és a mélységek számát adják meg, nem a kulcsokét. A szám minden sorozat egyenkénti vizsgálatából adódik."
+          },
+          "stranger": {
+            "title": "Egy idegen kulcs: 1 az 1024-hez",
+            "setting": "Öt csap, négy mélység, minden megengedett, nincs főkulcs; a kulcs csak az utolsó csapnál rossz.",
+            "reads": "A lehetséges különböző kulcsok száma megadja annak valószínűségét, hogy egy véletlenszerűen vágott kulcs nyit egy adott zárat.",
+            "why": "Egy idegen kulcs esélyét ellenőrzi. Kézzel: 4 · 4 · 4 · 4 · 4 = 1024 kulcs, és csak egy illik."
+          },
+          "lock_a": {
+            "title": "Főkulccsal, öt csap: 32 kulcs",
+            "setting": "Öt csap, négy mélység; saját kulcs 1-1-1-1-1, főkulcs 4-4-4-4-4, a zárban egy keverék: 1-1-1-1-4.",
+            "reads": "A zárat nemcsak az 11111 és a 44444 működteti, hanem összesen 2 az 5-ödiken különböző kulcs, például az 11114 vagy az 11141.",
+            "why": "Azt ellenőrzi, hány kulcs fordít el egy főkulcsos zárat. Kézzel: 2 · 2 · 2 · 2 · 2 = 32."
+          },
+          "six_pins": {
+            "title": "Főkulccsal, hat csap: 64 kulcs",
+            "setting": "Hat csap, hét mélység, legfeljebb négy fokozat; a főkulcs minden csapnál más.",
+            "reads": "Egy szokásos, egyetlen kulcsra tervezett hatcsapos hengert akár 2 a 6-odikon = 64 kulcs is működtethet, ha minden csapon két vágás van.",
+            "why": "Ugyanezt ellenőrzi eggyel több csappal. A sorozatok úgy vannak megválasztva, hogy mind a 64 keverék betartsa a szomszédsági szabályt."
+          }
+        }
+      },
+      "symbols": {
+        "lock_D": "a mélységek száma",
+        "lock_P": "a csapok száma",
+        "lock_N": "a megengedett kulcsok száma",
+        "lock_m": "legnagyobb ugrás a szomszédhoz",
+        "lock_a": "az i-edik bevágás mélysége",
+        "lock_p": "egy idegen kulcs esélye",
+        "lock_K": "a zárat elfordító kulcsok",
+        "lock_Z": "az összes bevágássorozat száma"
+      }
+    }
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "primes": {
+      "at": {
+        "table": "En la tabla están los números del 1 al 100. Tome el 2 y tache sus múltiplos: 4, 6, 8 y así sucesivamente, uno de cada dos. Luego el 3 y uno de cada tres. El 4 ya no está, así que sigue el 5: se toma siempre el siguiente número que queda en pie.",
+        "left": "Quedan los números primos: los que, a partir del 2, solo se pueden dividir entre 1 y entre sí mismos. Más adelante escasean. En la segunda tarjeta usted mismo reúne una lista de primos, y la página siempre encuentra uno que falta.",
+        "history": "El procedimiento lo describió Nicómaco de Gerasa a principios del siglo II. Lo atribuyó a Eratóstenes, que también midió la Tierra (página «¿Cómo de grande es la Tierra?»). Los programas siguen cribando así, las filas largas por trozos. Los primos enormes que necesita la página «Un secreto acordado ante todos» se buscan de otro modo: se examinan números sueltos."
+      },
+      "view_table": "Tabla de números, los tachados en color, los primos seguros en dorado",
+      "view_list": "El número formado por el producto más 1 como barra, una vez por cada primo de la lista y por cada uno encontrado",
+      "view_tiles": "31 casillas tres veces, cubiertas de dos en dos, de tres en tres y de cinco en cinco; cada vez sobra una",
+      "play": {
+        "title": "La criba",
+        "hint": "Haga clic en un número y se tacharán todos sus múltiplos. O deje que la criba avance por orden.",
+        "next": "Tomar el siguiente número",
+        "caption": "Dorado: primos seguros. En color: tachados, un color para cada uno de 2, 3, 5 y 7 y gris para el resto; más intenso, lo tachado al final. Una tabla larga continúa a la derecha.",
+        "status": {
+          "start": "Todavía no hay nada tachado.",
+          "struck": "Múltiplos de {{k}} tachados, nuevos: {{count}}.",
+          "none": "Múltiplos de {{k}}: ya estaban todos tachados.",
+          "beyond": "Ya el doble de {{k}} no cabe en la tabla.",
+          "next": "Siguiente: {{next}}.",
+          "done": "Listo. Quedan exactamente los primos hasta {{highest}}: {{count}}."
+        },
+        "highest": "Números hasta",
+        "columns": "Números por fila",
+        "columns_hint": "Con 6 por fila, todos los primos a partir del 5 están en solo dos columnas.",
+        "pick": "Elegir un número",
+        "strike": "Tachar los múltiplos",
+        "left": "Quedan",
+        "left_note": "desde el 2, sin tachar",
+        "sure": "Primos seguros",
+        "sure_note": "quedan y son menores que {{below}}",
+        "sure_all": "todos los que quedan",
+        "twins": "Gemelos",
+        "twins_note": "pares de primos seguros a distancia 2",
+        "guess": "Estimación",
+        "guess_note": "primos hasta {{highest}}, sin cribar"
+      },
+      "list": {
+        "title": "Siempre falta uno",
+        "hint": "Reúna una lista de primos. La página los multiplica todos y suma 1.",
+        "choose": "Su lista",
+        "prime": "{{number}} es a su vez primo y falta en la lista.",
+        "split": "{{number}} = {{factors}}. No están en la lista: {{found}}.",
+        "add": "Poner {{p}} en la lista",
+        "full": "Con {{p}} el producto sería demasiado grande para esta página. El razonamiento de Euclides sigue valiendo.",
+        "caption": "Arriba, la cuenta. Barras azules: al dividir el resultado entre un primo de la lista sobra 1, el trozo del extremo derecho. Barras doradas: estos primos lo dividen exactamente.",
+        "back": "Lista inicial"
+      },
+      "sweet": {
+        "list": "Tome una lista cualquiera de primos, tan larga como quiera. Multiplíquelos todos y sume 1. Al dividir el resultado entre un número de la lista, siempre sobra 1.",
+        "tiles_caption": "2 · 3 · 5 + 1 = 31. De dos en dos, de tres en tres y de cinco en cinco se llenan justo 30 casillas; la última queda siempre libre.",
+        "so": "Así que ningún primo de la lista divide el resultado. Pero todo número a partir del 2 es primo o divisible entre un primo. Ese no está en la lista. Por eso ninguna lista está completa: los primos no se acaban nunca.",
+        "not_always": "El resultado mismo no tiene por qué ser primo. 2 · 3 · 5 · 7 · 11 · 13 + 1 da 30 031, que es 59 · 509. Los nuevos son entonces 59 y 509.",
+        "euclid": "Así razonó Euclides hacia el 300 a. C. (Elementos, libro IX, proposición 20). Lo mostró con tres primos, pero vale para cuantos se quiera. El mayor primo conocido es 2 elevado a 136 279 841, menos 1. Tiene 41 024 320 cifras y se encontró en octubre de 2024 (a fecha de diciembre de 2026). También por encima de él hay infinitos más."
+      },
+      "model": {
+        "intro": "Un número que se descompone en dos factores menores es múltiplo de ambos y por eso se tacha. Un primo no es múltiplo de ningún otro número a partir del 2 y se queda. El 1 no se cuenta entre los primos.",
+        "root": "Si n se descompone en dos factores, el menor es como mucho la raíz de n. Por eso, quien ha cribado con todos los primos hasta la raíz de N ha terminado.",
+        "root_numbers": "Hasta 100 bastan el 2, el 3, el 5 y el 7. Tachan sucesivamente 49, 16, 6 y 3 números, y quedan 25. El 11 ya no encuentra nada: cada uno de sus múltiplos hasta 100 lo tachó antes un número menor. Hasta 1000 bastan once primos; el último es 31.",
+        "six": "Con seis números por fila aparecen franjas. En las columnas 2, 4 y 6 hay múltiplos de 2; en la 3, múltiplos de 3. A partir del 5, para los primos solo quedan la primera y la quinta.",
+        "twins": "Dos primos a distancia 2 se llaman gemelos, como 17 y 19. A partir de 5 y 7 están siempre a ambos lados de un múltiplo de 6. Hasta 100 hay 8 pares así, hasta 1000 son 35. Si tampoco los gemelos se acaban nunca, no lo sabe nadie (a fecha de diciembre de 2026).",
+        "product": "Es el número del truco, el producto más 1. Dividido entre cualquier primo de la lista, deja resto 1.",
+        "mullin": "Si se empieza solo con el 2 y se añade siempre el menor primo encontrado, sale la sucesión 2, 3, 7, 43, 13, 53, 5, 6 221 671. Sigue sin fin. Si todos los primos aparecen alguna vez en ella es una cuestión abierta.",
+        "density": "Cerca de x, en promedio es primo más o menos uno de cada ln x números. Sumado desde 0 hasta x, da li(x). La fórmula x / ln x es más sencilla; en 100 acierta incluso más, a partir de 1000 acierta menos.",
+        "thin": "Hasta 100 es primo uno de cada cuatro números; hasta mil millones, todavía más o menos uno de cada veinte. Con una cifra más, la distancia media en los alrededores crece en unos 2,3, pues ln 10 ≈ 2,3. Que el cociente entre recuento y fórmula tiende a 1 lo demostraron en 1896 Hadamard y de la Vallée Poussin, cada uno por su lado."
+      },
+      "table": {
+        "x": "hasta",
+        "count": "primos",
+        "every": "uno de",
+        "caption": "Contados y estimados. Hasta un millón los cuenta la propia página; el número para mil millones está publicado (OEIS A006880)."
+      },
+      "computed": {
+        "system": "La tabla es una lista del 1 al N. Al tomar un número k, la página avanza de k en k y anota, en cada número que sigue en pie, que lo tachó k. Nunca se divide nada.",
+        "multiples": "Estos números caen con k, si aún siguen en pie. Empiezan en el doble; el propio k se queda.",
+        "sure": "Un número se vuelve dorado en cuanto es seguro. Si sigue en pie y es menor que el cuadrado del siguiente número, un factor menor ya lo habría tachado.",
+        "series": "Así calcula la página li(x). Los términos pronto se hacen diminutos; toma 199.",
+        "factors": "El número formado con el producto se descompone probando: primero el 2, luego todos los impares hasta la raíz. Por eso la lista termina antes de que el producto llegue a un billón (10¹²). Para números de cientos de cifras este camino sería demasiado largo.",
+        "left_out": "Se ha dejado fuera: la criba por trozos, las pruebas para números grandes sueltos, los mayores huecos entre primos y la espiral de Ulam, donde se acumulan en diagonales."
+      },
+      "symbols": {
+        "n": "un número de la tabla que no es primo",
+        "ab": "sus dos factores, a el menor",
+        "N": "el último número de la tabla",
+        "p": "un primo a partir del 5",
+        "m": "número de un múltiplo de 6: 1, 2, 3 …",
+        "pi": "los primos de la lista, i de 1 a n",
+        "q": "su producto más 1",
+        "mod": "resto de la división",
+        "count": "número de primos hasta x",
+        "ln": "logaritmo natural",
+        "li": "integral de 1/ln t de 0 a x",
+        "k": "el número que se toma",
+        "V": "sus múltiplos en la tabla, sin el propio k",
+        "gamma": "constante de Euler, 0,5772",
+        "j": "número del término"
+      }
+    },
+    "checks": {
+      "cases": {
+        "primes": {
+          "hundred": {
+            "title": "Hasta 100: 25 primos",
+            "setting": "Números hasta 100, cribados con 2, 3, 5 y 7.",
+            "reads": "Por debajo de 100 hay 25 primos (OEIS A006880). La criba puede parar en cuanto el cuadrado del siguiente número pasa de 100: 11 · 11 = 121.",
+            "why": "Comprueba si tras cuatro rondas quedan justo los primos."
+          },
+          "thousand": {
+            "title": "Hasta 1000: 168 primos",
+            "setting": "Números hasta 1000, cribados con los once primos hasta 31.",
+            "reads": "Por debajo de 1000 hay 168 primos (OEIS A006880).",
+            "why": "Comprueba la tabla más grande de la página, con once rondas en vez de cuatro."
+          },
+          "twins": {
+            "title": "Hasta 1000: 35 pares de gemelos",
+            "setting": "Números hasta 1000, seis por fila, criba terminada.",
+            "reads": "Por debajo de 1000 hay 35 pares de primos a distancia 2 (OEIS A007508).",
+            "why": "Comprueba si quedan los números correctos y no solo la cantidad correcta."
+          },
+          "integral": {
+            "title": "Estimado en vez de contado",
+            "setting": "Números hasta 1000, aún sin cribar.",
+            "reads": "En 1000, li(x) queda 10 por encima de los 168 primos contados, redondeado a enteros (Wikipedia).",
+            "why": "Comprueba la casilla «Estimación». Se admite el redondeo de la tabla, es decir, medio."
+          },
+          "euclid": {
+            "title": "El 59 faltaba en la lista",
+            "setting": "Lista 2, 3, 5, 7, 11, 13.",
+            "reads": "2 · 3 · 5 · 7 · 11 · 13 + 1 = 30 031 = 59 · 509 (Wikipedia). El menor de los dos es 59.",
+            "why": "Comprueba el caso en que el resultado mismo no es primo."
+          },
+          "mullin": {
+            "title": "Del 2 al 6 221 671",
+            "setting": "Lista 2, 3, 7, 43, 13, 53, 5.",
+            "reads": "Si desde el 2 se añade siempre el menor primo encontrado, el octavo es 6 221 671 (OEIS A000945).",
+            "why": "Comprueba toda la cadena: un error por el camino lleva a otros números."
+          }
+        }
+      },
+      "symbols": {
+        "primes_count": "número de primos hasta x",
+        "primes_twins": "número de pares de primos a distancia 2 hasta x",
+        "primes_li": "integral de 1/ln t de 0 a x",
+        "primes_q": "producto de la lista más 1"
+      }
+    }
+  }
+}

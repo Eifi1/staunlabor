@@ -1,0 +1,200 @@
+{
+  "experiments": {
+    "acoustic": {
+      "at": {
+        "arrays": "Deux réseaux de petits haut-parleurs se font face, l’un en haut, l’autre en bas. Tous deux émettent le même son de 40 kHz, bien trop aigu pour être entendu.",
+        "beads": "Avec une pince, on place de petites billes de polystyrène expansé dans l’espace entre eux. Elles restent dans l’air, l’une au-dessus de l’autre, à intervalles égaux de 4,3 mm, une demi-longueur d’onde.",
+        "quieter": "Si l’on baisse le son, elles descendent un peu, et finissent par tomber. Une goutte d’eau demande bien plus de son qu’une bille de polystyrène ; la taille d’une petite bille, en revanche, ne joue aucun rôle."
+      },
+      "view_scene": "La colonne entre les deux réseaux de haut-parleurs avec l’onde stationnaire et les billes, à côté l’énergie d’une bille",
+      "view_trick": "La poussée du son autour d’un nœud et le poids des billes",
+      "play": {
+        "title": "Plus fort, plus doux, plus lourd",
+        "hint": "Réglez le niveau, le son, la bille et l’air. « Juste assez » règle le niveau le plus faible qui porte encore la bille.",
+        "enough": "Juste assez",
+        "material": "Bille en",
+        "materials": {
+          "eps": "Polystyrène expansé (21,5 kg/m³)",
+          "water": "Eau (1000 kg/m³)",
+          "sugar": "Sucre (1500 kg/m³)",
+          "silica": "Silice fondue (2200 kg/m³)",
+          "iridium": "Iridium (22 560 kg/m³)"
+        },
+        "level": "Niveau",
+        "level_hint": "La force du son aux endroits bruyants de l’onde. 150 dB, comme au départ, c’est aussi fort qu’un réacteur à 1 m, seulement trop aigu pour être entendu.",
+        "frequency": "Son",
+        "frequency_hint": "La fréquence des deux réseaux. TinyLev travaille à 40 kHz, la fréquence de la plupart des petits transducteurs à ultrasons. Plus le son est aigu, plus les nœuds sont serrés.",
+        "diameter": "Diamètre de la bille",
+        "diameter_hint": "Le calcul de Gor’kov vaut jusqu’à un rayon d’un dixième de la longueur d’onde, à 40 kHz jusqu’à 1,7 mm de diamètre. Plus large qu’une demi-longueur d’onde, une bille ne tient entre aucun couple d’endroits bruyants.",
+        "temp": "Température de l’air",
+        "temp_hint": "Dans l’air chaud, le son va plus vite et la longueur d’onde grandit : à 40 kHz de 8,28 mm à 0 °C à 8,87 mm à 40 °C.",
+        "caption": "À l’échelle, de côté : en haut et en bas les réseaux de haut-parleurs, à 40 mm l’un de l’autre ; entre eux, l’ampleur des variations de pression (bande) et leur état à l’instant (ligne, très ralentie) ; en tirets les nœuds. À droite, l’énergie d’une bille à la même hauteur : elle reste dans ses creux.",
+        "energy": "Énergie de la bille",
+        "energy_axis": "plus haute →",
+        "spacing_short": "λ/2 =",
+        "amplitude": "Pression aux endroits bruyants",
+        "threshold": "Nécessaire pour flotter",
+        "threshold_note": "{{pa}} Pa",
+        "carry": "Force portante sur poids",
+        "wavelength": "Longueur d’onde",
+        "sag": "Sous le nœud",
+        "trap": "Oscille à",
+        "weight": "Poids sans poussée de l’air",
+        "share": "Rayon sur longueur d’onde",
+        "share_note": "Gor’kov vaut jusqu’à 0,1",
+        "falls_note": "tombe",
+        "status": {
+          "floats": "{{n}} billes flottent, chacune {{sag}} µm sous un nœud et à {{spacing}} mm l’une au-dessus de l’autre. Le son pourrait porter {{carry}} fois leur poids.",
+          "falls": "Trop faible : le son porte au plus {{share}} % du poids, et les billes tombent. À partir de {{db}} dB, elles flottent.",
+          "too_big": "Trop grande : une bille de {{d}} mm est plus large qu’une demi-longueur d’onde, {{half}} mm, et ne tient entre aucun couple d’endroits bruyants. Elle tombe.",
+          "rough": "Son rayon dépasse un dixième de la longueur d’onde : ici, le calcul de Gor’kov ne vaut plus qu’approximativement."
+        }
+      },
+      "trick": {
+        "caption": "La poussée du son sur la bille de polystyrène de 1 mm à 150 dB autour d’un nœud (en tirets) : vers le haut en dessous, vers le bas au-dessus, maximale à un huitième de longueur d’onde. Là où elle égale le poids, la bille est suspendue (point) ; le poids d’une goutte d’eau, elle ne l’atteint nulle part.",
+        "axis_push": "Poussée vers le haut",
+        "node": "nœud",
+        "eighth": "λ/8",
+        "below": "← dessous",
+        "above": "dessus →",
+        "foam_line": "Polystyrène",
+        "water_line": "Eau"
+      },
+      "model": {
+        "intro": "Deux réseaux de petits haut-parleurs émettent le même son l’un vers l’autre. Leurs ondes se traversent et s’additionnent en une onde stationnaire : à certains endroits la pression varie fortement, à d’autres pas du tout. Une petite bille le ressent comme une poussée vers l’endroit calme le plus proche.",
+        "wave": "L’onde stationnaire entre les réseaux : la pression varie à la fréquence du son, le plus au milieu et pas du tout aux nœuds, à un quart de longueur d’onde de celui-ci, puis toutes les demi-longueurs d’onde. La vitesse du son ne dépend que de la température de l’air.",
+        "wave_numbers": "À 20 °C le son va à 343,2 m/s ; à 40 kHz une longueur d’onde mesure 8,58 mm et les nœuds sont à 4,29 mm l’un de l’autre. À 25 °C, c’est 8,65 mm, comme l’indique TinyLev.",
+        "level": "Le niveau en décibels mesure la pression efficace aux endroits bruyants, son amplitude divisée par √2, par rapport à 20 µPa, le seuil d’audition.",
+        "level_numbers": "150 dB, ce sont 894 Pa d’amplitude et 632 Pa efficaces : aussi fort qu’un réacteur à 1 m, que Wikipédia donne à 630 Pa et 150 dB – sauf qu’on n’entend pas 40 kHz.",
+        "potential_intro": "Là où la pression varie fortement, l’énergie d’une bille est élevée ; là où l’air va et vient fortement, elle est basse. Gor’kov (1962) a réuni les deux dans une expression qui ne dépend que de la pression et de l’écoulement à l’endroit de la bille, tant qu’elle est bien plus petite que la longueur d’onde.",
+        "potential": "L’énergie de Gor’kov d’une petite bille de rayon a : la variation de pression l’élève, l’écoulement de l’air l’abaisse. f₁ dit combien la bille est plus rigide que l’air (1 pour une bille solide), f₂ combien elle est plus dense.",
+        "force": "La poussée est la pente de cette énergie. Dans l’onde stationnaire, elle pointe des deux côtés vers le nœud le plus proche, varie en sin(2kz) deux fois plus souvent que la pression, et est maximale à un huitième de longueur d’onde du nœud.",
+        "force_numbers": "Pour la bille de polystyrène de 1 mm à 150 dB, Φ = 0,79, près de 5 % de moins que les 5/6 d’une bille dense, car elle n’est que 18 fois plus dense que l’air. Le son la pousse avec au plus 1,29 µN ; sa masse est de 11,3 µg, son poids sans la poussée de l’air de 0,104 µN.",
+        "sag": "Le poids tire la bille sous son nœud jusqu’à ce que la poussée soit aussi grande. Elle ne peut descendre plus bas qu’un huitième de longueur d’onde : là, la poussée est maximale, et si elle y est trop faible, la bille tombe.",
+        "sag_numbers": "À 150 dB, la bille de polystyrène est suspendue 55 µm sous son nœud ; le son pourrait porter 12,3 fois son poids. À 40 kHz, la limite est à 1,07 mm sous le nœud.",
+        "threshold": "Le son le plus faible qui porte une bille : poussée et poids croissent tous deux avec son volume, c’est pourquoi son diamètre n’apparaît pas.",
+        "threshold_numbers": "À 40 kHz, le polystyrène demande 255 Pa (139,1 dB), une goutte d’eau 1743 Pa (155,8 dB), la silice fondue 2586 Pa (159,2 dB) et l’iridium 8281 Pa (169,3 dB). Plus le son est aigu, moins il en faut : le polystyrène à 100 kHz 135,1 dB, à 20 kHz 142,1 dB.",
+        "tremble": "Poussée hors de sa place, la bille oscille autour comme une masse sur un ressort. Le ressort est la pente de la poussée à cet endroit ; plus la bille pend bas, plus il est mou.",
+        "tremble_numbers": "À 150 dB, la bille de polystyrène oscille 65 fois par seconde, une goutte d’eau à 160 dB 30 fois, à 266 µm sous son nœud."
+      },
+      "computed": {
+        "system": "Pas de pas de temps : la bille est suspendue là où poussée et poids sont égaux, F_max · sin(2kδ) = W, une seule équation résolue par l’arc sinus. Poussée, elle oscille autour de cette place, un mouvement du second ordre.",
+        "motion": "Le mouvement de la bille de haut en bas : la poussée du son moins le poids. Près de l’équilibre, c’est une masse sur un ressort de raideur K, qui oscille à Ω.",
+        "solved": "La page calcule tout sous forme fermée : la longueur d’onde, la poussée maximale, la place sous le nœud, le niveau le plus faible et l’oscillation, sans suivre le mouvement pas à pas. L’onde est montrée très ralentie : aucun écran ne montre 40 000 oscillations par seconde.",
+        "left_out": "Laissé de côté : que l’onde d’un vrai appareil est focalisée et plus forte au milieu, et les forces transversales à l’axe qui tiennent les billes en file ; les billes dont le rayon dépasse un dixième de la longueur d’onde, pour lesquelles le calcul de Gor’kov ne vaut qu’approximativement ; qu’une bille cède un peu ; la viscosité de l’air et l’amortissement de l’oscillation ; l’écoulement qu’entraîne un son fort ; la distorsion de l’onde à niveau élevé ; la façon dont les billes perturbent l’onde et les unes les autres."
+      },
+      "sweet": {
+        "trick": "Le son pousse toujours une bille vers l’endroit calme le plus proche, de bas en haut et de haut en bas. De tels endroits n’existent que toutes les demi-longueurs d’onde ; c’est pourquoi les billes flottent à cet intervalle, chacune un peu en dessous, là où la poussée porte son poids.",
+        "numbers": "À 150 dB et 40 kHz, le son porte une bille de polystyrène 12,3 fois, une goutte d’eau de même taille seulement à 26 % : elle tombe. Pour qu’elle flotte, il faut 155,8 dB, près de sept fois la pression qu’il faut au polystyrène."
+      },
+      "symbols": {
+        "p1": "variation de pression de l’onde stationnaire",
+        "p0": "amplitude de la pression aux endroits bruyants",
+        "z": "hauteur au-dessus du milieu entre les réseaux",
+        "k": "nombre d’onde",
+        "omega": "pulsation du son, 2π·f",
+        "lambda": "longueur d’onde",
+        "f": "fréquence du son",
+        "c": "vitesse du son dans l’air",
+        "gamma": "rapport des capacités thermiques de l’air, 1,4",
+        "R": "constante des gaz",
+        "M": "masse molaire de l’air",
+        "T": "température de l’air",
+        "L": "niveau",
+        "U": "énergie de Gor’kov de la bille",
+        "a": "rayon de la bille",
+        "means": "moyennes du carré de la pression et du carré de l’écoulement sur une oscillation",
+        "rho0": "masse volumique de l’air",
+        "kappa": "compressibilité de la bille et de l’air",
+        "rhotilde": "masse volumique de la bille sur celle de l’air",
+        "f12": "parts de la pression et de l’écoulement",
+        "F": "poussée du son sur la bille, comptée vers le haut",
+        "Phi": "facteur de contraste",
+        "Eac": "densité d’énergie de l’onde",
+        "W": "poids de la bille sans la poussée de l’air",
+        "rhop": "masse volumique de la bille",
+        "V": "volume de la bille",
+        "g": "accélération de la pesanteur",
+        "delta": "distance de la bille sous son nœud",
+        "Fmax": "poussée maximale, à un huitième de longueur d’onde du nœud",
+        "pmin": "plus petite amplitude qui porte la bille",
+        "Omega": "pulsation à laquelle oscille la bille",
+        "K": "raideur du ressort que forme le son",
+        "m": "masse de la bille",
+        "zn": "hauteur du nœud",
+        "epsilon": "écart à l’équilibre"
+      }
+    },
+    "checks": {
+      "cases": {
+        "acoustic": {
+          "spacing": {
+            "title": "TinyLev à 25 °C : billes à 4,33 mm",
+            "setting": "Le son de 40 kHz dans l’air à 25 °C ; la bille de polystyrène de 1 mm à 150 dB.",
+            "reads": "La vitesse du son dans l’air sec comme gaz parfait avec γ = 1,4 ; les nœuds de l’onde stationnaire à un quart de longueur d’onde de l’endroit bruyant puis toutes les demi-longueurs d’onde, les billes chacune à la même distance en dessous.",
+            "why": "Vérifie l’écart entre les billes, la question de la page. À la main : √(1,4 · 287,055 · 298,15 K) = 346,15 m/s, divisé par 2 · 40 kHz donne 4,327 mm ; les 8,65 mm de TinyLev divisés par deux font 4,33 mm."
+          },
+          "review": {
+            "title": "Une goutte d’eau à 20 kHz : 2466 Pa",
+            "setting": "Une goutte d’eau (1000 kg/m³) de 1 mm, le son à 20 kHz, l’air à 20 °C.",
+            "reads": "La plus petite pression à laquelle la poussée du son porte le poids d’une petite sphère dense ; son rayon se simplifie.",
+            "why": "Vérifie le son le plus faible qui porte une goutte d’eau. À la main avec l’air de la page : 2465,7 Pa. La revue prend 343 m/s et 1,2 kg/m³ et obtient 2458 Pa, ses « ≈2460 Pa ». La page ajoute la poussée de l’air et f₂ = 0,998 ; ensemble, ils font 6 cent-millièmes."
+          },
+          "push": {
+            "title": "La poussée maximale sur la bille de polystyrène : 1,285 µN",
+            "setting": "La bille de polystyrène de 1 mm à 150 dB et 40 kHz, l’air à 20 °C.",
+            "reads": "Le potentiel de Gor’kov d’une petite bille, ici dans l’onde stationnaire plane ; la poussée est sa pente négative.",
+            "why": "Vérifie la poussée qui tient les billes, et le facteur de contraste d’une bille légère. À la main : le potentiel de Bruus avec f₁ = 1 et f₂ = 0,918, dérivé numériquement à un huitième de longueur d’onde sous le nœud, donne 1,285 µN."
+          },
+          "sag": {
+            "title": "Une goutte d’eau à 170 dB : 25,9 µm sous le nœud",
+            "setting": "Une goutte d’eau de 1 mm à 170 dB et 40 kHz, l’air à 20 °C.",
+            "reads": "Près du nœud, le son agit comme un ressort de raideur K ; le poids l’allonge de mg/K.",
+            "why": "Vérifie à quelle distance sous son nœud pend une bille. À la main : 4 · 1,204 · 1000 · 343,23² · 9,807 / (5 · 732,2² · 8944²) = 25,9 µm. La page prend l’arc sinus au lieu du ressort, ainsi que la poussée de l’air et le contraste ; elle s’écarte de 1,2 dix-millième."
+          },
+          "tremble": {
+            "title": "La silice fondue à 170 dB oscille à 66 Hz",
+            "setting": "Une bille de silice fondue (2200 kg/m³) de 1 mm à 170 dB et 40 kHz, l’air à 20 °C.",
+            "reads": "Sans amortissement, une sphère poussée oscille autour du nœud comme un oscillateur harmonique, et sa fréquence croît avec l’amplitude de la pression.",
+            "why": "Vérifie l’oscillation de la bille. À la main : √(5 · 732,2² · 8944² / (4 · 1,204 · 2200 · 343,23²)) / 2π = 66,0 Hz. La bille de la page pend 57 µm sous le nœud, où le ressort est plus mou ; elle oscille à 65,8 Hz, 0,2 % de moins."
+          },
+          "edge": {
+            "title": "Tout juste portée : un huitième de longueur d’onde sous le nœud",
+            "setting": "La bille de polystyrène de 1 mm à 40 kHz, le niveau un millionième de décibel au-dessus du plus faible qui la porte, 139,09 dB.",
+            "reads": "Sous le nœud, la poussée croît comme sin(2kδ) et est maximale à 2kδ = π/2 ; si elle y égale tout juste le poids, la bille y est suspendue.",
+            "why": "Vérifie la limite à laquelle les billes tombent. À la main : 343,23 m/s / (8 · 40 kHz) = 1,073 mm ; un millionième de décibel au-dessus, la bille pend 0,04 % plus haut.",
+            "step": "Aucune source ne nomme le huitième de longueur d’onde. La poussée de Bruus 4πΦka³E_ac·sin(2kz) est maximale là où sin(2kδ) = 1, donc à δ = π/(4k) = λ/8 ; plus faible, elle ne porte le poids nulle part."
+          }
+        }
+      },
+      "symbols": {
+        "acoustic_lambda": "longueur d’onde",
+        "acoustic_c": "vitesse du son dans l’air",
+        "acoustic_f": "fréquence du son",
+        "acoustic_gamma": "rapport des capacités thermiques",
+        "acoustic_Rstar": "constante spécifique des gaz de l’air, R/M",
+        "acoustic_T": "température de l’air",
+        "acoustic_zn": "hauteur du n-ième nœud",
+        "acoustic_pmin": "plus petite amplitude de pression qui porte la sphère",
+        "acoustic_rho0": "masse volumique de l’air",
+        "acoustic_rhop": "masse volumique de la sphère",
+        "acoustic_g": "accélération de la pesanteur",
+        "acoustic_k": "nombre d’onde",
+        "acoustic_U": "potentiel de la force de radiation acoustique",
+        "acoustic_a": "rayon de la sphère",
+        "acoustic_f12": "coefficients de monopôle et de dipôle",
+        "acoustic_kappa0": "compressibilité de l’air, 1/(ρ₀c₀²)",
+        "acoustic_means": "moyennes temporelles du carré de la pression et du carré de la vitesse de l’onde incidente",
+        "acoustic_F": "force de radiation acoustique",
+        "acoustic_Phi": "facteur de contraste",
+        "acoustic_Eac": "densité d’énergie de l’onde",
+        "acoustic_dz": "distance de la sphère sous le nœud",
+        "acoustic_mK": "masse de la sphère et raideur du ressort acoustique",
+        "acoustic_Omega": "pulsation de l’oscillation",
+        "acoustic_pa": "amplitude de la pression",
+        "acoustic_delta": "distance sous le nœud",
+        "acoustic_WF": "poids sur la poussée maximale"
+      }
+    }
+  }
+}

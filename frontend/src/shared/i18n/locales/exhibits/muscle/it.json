@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "muscle": {
+      "at": {
+        "muscle": "Un muscolo tira una cordicella e così solleva un peso. Uno leggero vola su, uno pesante striscia, e uno troppo pesante resta fermo.",
+        "puzzle": "La potenza è forza per velocità. Senza alcun peso al muscolo non serve forza, e il peso più grande non ha velocità. In entrambi i casi la potenza è zero. In quale punto intermedio è massima?",
+        "you": "Qui a sollevare è il muscolo di una rana, descritto nel 1938 dal fisiologo A. V. Hill. Scelga un peso e lo sollevi. La ruota con due bordi funziona come il cambio di una bicicletta."
+      },
+      "view_scene": "A sinistra un muscolo tira verso il basso una cordicella su una ruota, a destra il peso sale appeso a una seconda cordicella",
+      "view_curves": "In alto la velocità del muscolo cala con la trazione; in basso la potenza sale a un massimo e torna a zero",
+      "view_gears": "La potenza in funzione del peso per cinque rapporti: cinque colline uguali affiancate",
+      "scene": {
+        "time": "Tempo",
+        "pull": "Trazione sul muscolo",
+        "shortens": "Velocità del muscolo",
+        "weight": "Peso",
+        "rises": "sale a",
+        "power": "Potenza"
+      },
+      "chart": {
+        "axis_speed": "velocità del muscolo in cm/s",
+        "axis_power": "potenza in mW",
+        "axis_pull": "trazione sul muscolo in g",
+        "axis_share": "parte della potenza massima in %",
+        "axis_weight": "peso in g",
+        "curves_caption": "Punti: il peso impostato. Cerchi: le misure di Hill, visibili con la sua curvatura. Zona colorata: almeno nove decimi della potenza massima."
+      },
+      "play": {
+        "title": "Sollevare",
+        "lift": "Solleva",
+        "hint": "Prema «Solleva» e confronti un peso leggero e uno pesante.",
+        "caption": "Il tempo è reale, il muscolo è molto ingrandito, il peso non è in scala. La barra è piena quando questo muscolo dà la sua potenza massima.",
+        "take_weight": "Peso migliore",
+        "take_gear": "Rapporto migliore",
+        "weight": "Peso",
+        "weight_hint": "La massa appesa alla cordicella di destra.",
+        "gear": "Rapporto",
+        "gear_hint": "Percorso del peso diviso per quello del muscolo. Sotto 1 il peso tira meno sul muscolo e sale più piano di quanto il muscolo si accorci; sopra 1 è il contrario.",
+        "ratio": "Curvatura a/F₀",
+        "ratio_hint": "Più il valore è piccolo, più la curva di Hill è incavata. La sua tabella va da 0,15 a 0,35.",
+        "power": "Potenza",
+        "share": "Parte del massimo",
+        "share_note": "che questo muscolo può dare",
+        "time": "Durata",
+        "never": "non si muove",
+        "rise": "Il peso sale di",
+        "work": "Lavoro per alzata",
+        "best_weight": "Peso migliore",
+        "best_gear": "Rapporto migliore",
+        "status": {
+          "stuck": "Da {{hold}} g in su il muscolo non solleva più nulla, e qui lo tirano {{pull}} g. Il peso non si muove.",
+          "best": "Proprio giusto: su in {{time}} s, con il {{share}}% della potenza massima.",
+          "light": "Troppo leggero per il massimo: su in {{time}} s, con il {{share}}% della potenza massima.",
+          "heavy": "Troppo pesante per il massimo: su solo dopo {{time}} s, con il {{share}}% della potenza massima."
+        }
+      },
+      "model": {
+        "intro": "Il modello è la curva che Hill pubblicò nel 1938. Stimolava elettricamente muscoli di rana e misurava a che velocità si accorciano sotto pesi diversi. Le forze sono qui in grammi, come nel suo articolo: 1 g è la forza con cui un grammo tira verso il basso.",
+        "hill": "Più forte è la trazione, più lentamente il muscolo si accorcia. La curva è un’iperbole.",
+        "hill_numbers": "Il muscolo usato qui è lungo 38 mm e stava in una soluzione salina a 0 °C. Secondo l’equazione di Hill regge al massimo 70,7 g e senza peso si accorcia a 5,1 cm/s. I suoi sette punti misurati, letti dalla figura stampata, distano dalla curva al massimo 0,15 cm/s. Al peso maggiore, 66 g, il muscolo era già quasi fermo; 70,7 g è il punto in cui finisce la curva.",
+        "power": "La potenza è la trazione per la velocità.",
+        "power_numbers": "5 g sono su in 0,16 s, ma il muscolo arriva solo al 57% della sua potenza massima. 60 g richiedono 3,8 s, e ne resta il 29%. Il lavoro di un’alzata è comunque maggiore con 60 g che con 5 g. Ci vuole solo molto più tempo.",
+        "best": "Con questa trazione la potenza è massima. Dipende solo da quanto il muscolo può reggere e da quanto è incurvata la sua curva.",
+        "best_numbers": "Qui sono 20,6 g e 3,0 mW. Per i muscoli di rana Hill indica a/F₀ = 0,25 come valore usuale; allora il punto migliore è al 31% di F₀. Più la curva è dritta, più si avvicina alla metà.",
+        "gear": "Le due cordicelle passano su due bordi della stessa ruota. Se il bordo del peso è grande la metà, solo metà del peso tira sul muscolo, e sale alla metà della velocità con cui il muscolo si accorcia.",
+        "gear_numbers": "La potenza resta la stessa, perché in questo modello la ruota gira senza attrito.",
+        "real": "Un muscolo vero segue l’iperbole solo all’incirca; con trazioni molto piccole o molto grandi se ne discosta. Se lo tira più di F₀, viene allungato, e questo modello non lo mostra. Nel corpo si aggiungono leve, tendini e stanchezza."
+      },
+      "symbols": {
+        "F": "trazione sul muscolo",
+        "v": "velocità con cui il muscolo si accorcia",
+        "F0": "massima trazione che il muscolo regge",
+        "a": "costante del muscolo, una forza",
+        "b": "costante del muscolo, una velocità",
+        "P": "potenza (1 g per 1 cm/s sono 0,098 mW)",
+        "best": "trazione con la potenza massima",
+        "i": "rapporto: percorso del peso diviso quello del muscolo",
+        "W": "peso",
+        "u": "velocità con cui il peso sale",
+        "t": "durata dell’alzata",
+        "s": "lunghezza di cui il muscolo si accorcia"
+      },
+      "computed": {
+        "closed": "Nel modello il peso sale alla stessa velocità dall’inizio alla fine. Bastano quindi delle formule, senza un calcolo passo per passo.",
+        "speed": "L’equazione di Hill, risolta per la velocità. La durata è il percorso del muscolo diviso per la sua velocità.",
+        "fit": "I numeri vengono dalla figura 12 di Hill: a = 14,35 g, b = 1,03 cm/s e un percorso di 5,6 mm. Dalla sua equazione risulta a/F₀ = 0,20; lì è stampato 0,22, senza spiegazione. Il cursore cambia solo la curvatura. F₀ e la velocità senza peso restano uguali.",
+        "left_out": "Sono tralasciati l’inerzia del peso, l’allungamento del tendine, la stanchezza e il fatto che un muscolo tira con forza diversa a seconda della sua lunghezza."
+      },
+      "sweet": {
+        "thirds": "Questo muscolo dà la massima potenza al 29% della trazione più grande che regge. Si accorcia allora al 29% della sua velocità massima; con la curva di Hill le due parti sono sempre uguali. Non serve centrare il punto esatto: tra 12 e 32 g si hanno almeno nove decimi del massimo.",
+        "gears": "E se il peso non è adatto? Allora aiuta un rapporto di trasmissione. Da solo questo muscolo non può sollevare 150 g. Con un rapporto di circa 0,14 sul muscolo ne tirano solo 20,6 g, ed esso dà di nuovo la potenza massima. In cambio il peso sale solo di 0,8 mm mentre il muscolo si accorcia di 5,6 mm.",
+        "caption": "Cinque rapporti, ciascuno la metà del precedente. La collina resta uguale e si sposta solo verso pesi maggiori. Da 10 a 165 g ce n’è sempre uno con cui il muscolo dà almeno il 95% della sua potenza massima (linea tratteggiata).",
+        "bicycle": "A questo servono anche le marce della bicicletta: riportano salita e vento a una trazione con cui le gambe danno molta potenza. Una gamba però non è un solo muscolo. Negli sprint misurati la forza sul pedale cala quasi in linea retta con la velocità, e la potenza è massima a circa metà della forza più grande. Come pedalare a lungo senza stancarsi, questo modello non lo dice.",
+        "near": "Vedi anche:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "muscle": {
+          "usual": {
+            "title": "Il muscolo usuale di Hill: 0,31",
+            "setting": "Curvatura 0,25, rapporto 1, peso migliore.",
+            "reads": "Il peso migliore come parte della trazione massima che il muscolo regge.",
+            "why": "Verifica il punto migliore con il numero di Hill stesso. Lui arrotonda a due cifre, la pagina dà 0,309."
+          },
+          "table": {
+            "title": "La meno incurvata nella tabella di Hill: 0,34",
+            "setting": "Curvatura 0,35, rapporto 1, peso migliore.",
+            "reads": "Il peso migliore come parte della trazione massima che il muscolo regge.",
+            "why": "Verifica la fine della tabella in cui Hill dà il punto migliore per cinque curvature. La pagina dà 0,337."
+          },
+          "forty": {
+            "title": "40 g secondo l’equazione stampata: 0,58 cm/s",
+            "setting": "Peso 40 g, rapporto 1, il muscolo di Hill.",
+            "reads": "L’equazione di Hill, risolta per la velocità.",
+            "why": "Verifica la velocità con i numeri della legenda. A mano: 87,6/(40 + 14,35) − 1,03 = 0,58 cm/s."
+          },
+          "circle": {
+            "title": "Un punto misurato: 1,82 cm/s con 16,1 g",
+            "setting": "Peso 16,1 g, rapporto 1, il muscolo di Hill.",
+            "reads": "L’equazione di Hill, risolta per la velocità.",
+            "why": "Verifica la curva con una misura. Il punto è letto dalla figura stampata di Hill, da cui il margine del 5%. La pagina dà 1,85 cm/s."
+          },
+          "review": {
+            "title": "Una rassegna del 2013: circa 0,3",
+            "setting": "Il muscolo di Hill, rapporto 1, peso migliore.",
+            "reads": "Il peso migliore come parte della trazione massima che il muscolo regge.",
+            "why": "Verifica il punto migliore di questo muscolo con la regola pratica di un articolo di rassegna sull’equazione di Hill. La pagina dà 0,291; la regola ha una sola cifra, da cui il margine del 5%."
+          },
+          "gear": {
+            "title": "150 g con il rapporto migliore: 2,98 mW",
+            "setting": "Peso 150 g, rapporto migliore, il muscolo di Hill.",
+            "reads": "La potenza massima in una sola formula, senza conoscere il peso migliore.",
+            "why": "Verifica che un rapporto sollevi un peso troppo grande a piena potenza. La formula è ricavata dall’equazione di Hill.",
+            "step": "La fonte dà il carico con la potenza massima. Messo nell’equazione di Hill, la potenza stessa diventa b·(√(P₀ + a) − √a)². Il rapporto migliore porta ogni peso a questo carico."
+          }
+        }
+      },
+      "symbols": {
+        "muscle_best": "trazione con la potenza massima",
+        "muscle_F0": "massima trazione che il muscolo regge",
+        "muscle_a": "costante del muscolo, una forza",
+        "muscle_b": "costante del muscolo, una velocità",
+        "muscle_v": "velocità con cui il muscolo si accorcia",
+        "muscle_F": "trazione sul muscolo",
+        "muscle_top": "potenza massima (1 g per 1 cm/s sono 0,098 mW)"
+      }
+    }
+  }
+}

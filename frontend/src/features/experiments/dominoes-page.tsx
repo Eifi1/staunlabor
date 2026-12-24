@@ -11,6 +11,7 @@ import { settingNumber, useCheckSetting } from "./check-setting";
 import { DominoesComputed, DominoesModel, DominoesTrick } from "./dominoes-sections";
 import { EnergyChart, RowView } from "./dominoes-views";
 import { massOf, powerOf, sizeOf, written } from "./dominoes-words";
+import { CHECKS } from "./checks/dominoes";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RestartButton, RunPauseButton } from "./play-controls";
@@ -53,6 +54,7 @@ export function DominoesPage() {
   return (
     <ExhibitFrame
       exhibit="dominoes"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.dominoes.at.row")}</p>

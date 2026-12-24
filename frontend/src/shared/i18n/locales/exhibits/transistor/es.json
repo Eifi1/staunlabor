@@ -1,0 +1,207 @@
+{
+  "experiments": {
+    "transistor": {
+      "at": {
+        "cut": "Aquí hay un transistor cortado. Abajo está el silicio, encima una capa fina que no conduce y sobre ella una placa, la puerta. Los electrones vienen de la fuente, a la izquierda, y deben llegar al drenador, a la derecha.",
+        "tap": "Aplique tensión a la puerta y observe cómo se forma un canal debajo. En el circuito del drenador hay una lámpara. Se calcula con los datos del 2N7000, un transistor suelto muy corriente.",
+        "pair": "Cambie después a la pareja: dos transistores en una misma entrada. De parejas así están hechos los chips de los ordenadores."
+      },
+      "view_scene": "Un transistor en sección: la puerta, la capa aislante, el canal con sus electrones y la lámpara",
+      "view_pair": "Dos transistores uno sobre otro en una misma entrada, con la salida entre ambos",
+      "view_chart": "La corriente según la tensión en el transistor, con la recta de la lámpara y el punto en que ambos coinciden",
+      "view_curve": "La tensión a la salida de la pareja según la tensión a la entrada",
+      "view_trick": "Lo que queda de la corriente por debajo del umbral, en pasos de diez",
+      "scene": {
+        "gate": "Puerta",
+        "source": "Fuente",
+        "drain": "Drenador",
+        "silicon": "Silicio",
+        "input": "Entrada",
+        "output": "Salida",
+        "open": "abierto",
+        "part": "a medias",
+        "shut": "cerrado"
+      },
+      "chart": {
+        "axis_i": "Corriente en mA",
+        "axis_v": "Tensión en el transistor en V",
+        "caption": "Curva fuerte: lo que deja pasar el transistor con la puerta ajustada; tenue, con otras cuatro tensiones. Recta: lo que deja pasar la lámpara. El punto está en ambas."
+      },
+      "curve": {
+        "axis_out": "Salida en V",
+        "axis_in": "Entrada en V",
+        "through": "directa, hasta {{ma}} mA",
+        "caption": "Gruesa: la salida. Cambia de golpe a la mitad de la tensión de alimentación. Fina, con su propia escala: la corriente que atraviesa entonces los dos."
+      },
+      "trick": {
+        "axis_y": "lo que queda, en pasos de diez",
+        "axis_x": "por debajo del umbral, en mV",
+        "typical": "habitual: 70 mV por décima",
+        "ideal": "en el mejor caso: 60 mV",
+        "caption": "Cada línea es la décima parte de la de encima. A trazos: 200 mV por debajo del umbral."
+      },
+      "play": {
+        "title": "Abrir el grifo",
+        "hint": "Suba despacio la tensión de la puerta por encima de 2,1 V y mire el canal y la lámpara.",
+        "kind": "Montaje",
+        "kinds": {
+          "one": "Uno con lámpara",
+          "pair": "Una pareja"
+        },
+        "shut": "Aplicar 0 V",
+        "full": "Aplicar 5 V",
+        "gate": "Tensión en la puerta",
+        "gate_hint": "La marca de 2,1 V es el umbral: por encima se forma el canal.",
+        "input": "Tensión a la entrada",
+        "input_hint": "Las marcas: desde 2,1 V se abre el de abajo, a 2,5 V cambia la salida, desde 2,9 V el de arriba está cerrado.",
+        "supply": "Tensión de alimentación",
+        "supply_hint": "La tensión entre la lámpara y el transistor juntos.",
+        "load": "Resistencia de la lámpara",
+        "load_hint": "Se calcula como resistencia fija. Una bombilla real tiene mucha menos en frío que en caliente.",
+        "caption_one": "En color bajo la puerta: la capa aislante y, debajo, el canal, más hondo donde la puerta atrae con más fuerza. Los puntos representan electrones. Su número, su velocidad y la profundidad del canal solo se insinúan.",
+        "caption_pair": "Dos transistores entre el positivo y tierra. El de abajo se abre con tensión alta a la entrada, el de arriba con tensión baja. A la derecha, la tensión de salida.",
+        "current": "Corriente",
+        "drain": "Tensión en el transistor",
+        "tap_heat": "Calor en el transistor",
+        "lamp_heat": "Potencia de la lámpara",
+        "gain": "Amplificación",
+        "gain_note": "cambio en el drenador por cambio en la puerta",
+        "left": "Resto bajo el umbral",
+        "left_note": "en el mejor caso, de la corriente en el umbral",
+        "left_open": "por encima del umbral",
+        "out": "Salida",
+        "through": "A través de ambos",
+        "energy": "Una subida y bajada",
+        "energy_note": "para las dos puertas de otra pareja",
+        "status": {
+          "off": "Cerrado: {{gate}} V en la puerta no superan el umbral de 2,1 V. En este modelo no pasa corriente.",
+          "saturated": "A medias: {{ma}} mA. El canal termina antes del drenador, y la puerta fija la corriente. En el transistor quedan {{v}} V.",
+          "linear": "Abierto: {{ma}} mA. El canal llega hasta el drenador. En el transistor quedan {{v}} V, el resto es para la lámpara.",
+          "high": "Con {{gate}} V a la entrada solo está abierto el de arriba. La salida tiene {{v}} V y no pasa corriente.",
+          "low": "Con {{gate}} V a la entrada solo está abierto el de abajo. La salida tiene {{v}} V y no pasa corriente.",
+          "both": "Con {{gate}} V ambos están algo abiertos: {{ma}} mA los atraviesan. La salida tiene {{v}} V.",
+          "half": "Justo a la mitad de la alimentación la salida cambia de golpe; se muestra el centro, {{v}} V. Los atraviesan {{ma}} mA, más que en ningún otro punto.",
+          "under": "menos de {{ma}}"
+        }
+      },
+      "model": {
+        "intro": "Cuanto más supera la tensión de la puerta el umbral, más electrones atrae. Hacia el drenador el canal se adelgaza, pues allí atrae el propio drenador y a la puerta le queda menos.",
+        "piece": "Por cada trozo del canal pasa la misma corriente: carga por velocidad. Donde hay poca carga, tiene que ir más deprisa.",
+        "law": "Todos los trozos sumados. Por debajo del umbral no pasa nada. Por encima, la corriente crece primero con la tensión del drenador y luego se queda igual, en cuanto el canal termina antes del drenador.",
+        "part": "El umbral y K salen de los valores típicos de la hoja de datos. Un ejemplar puede abrirse ya a 0,8 V o solo a 3 V. Con corrientes fuertes la ley promete demasiado: con 5 V en la puerta, 1,08 A, mientras que la curva de la hoja muestra unos 0,8 A. Esta página se queda por debajo de 200 mA.",
+        "lamp": "Por la lámpara y el transistor pasa la misma corriente. Lo que deja pasar la lámpara depende de cuánta tensión le queda.",
+        "lamp_numbers": "Con 5 V de alimentación y 50 Ω pasan 32 mA con 2,6 V en la puerta, 89 mA con 3 V y 97 mA con 5 V. Más de 100 mA no deja pasar la lámpara.",
+        "heat": "A medio abrir es cuando más se calienta el transistor: hasta 125 mW, tanto como recibe entonces la lámpara. Con 5 V en la puerta son 13 mW, y la lámpara recibe 474 mW. Por eso, para conmutar, se abre del todo o nada. A medias, en cambio, amplifica: en torno a 2,6 V en la puerta, la tensión del drenador cambia algo más de seis veces lo que cambia la de la puerta, en sentido contrario.",
+        "pair_intro": "En la pareja, el transistor de arriba es del otro tipo: se abre cuando la entrada está muy por debajo de la alimentación de 5 V. Aquí es la imagen especular exacta del de abajo.",
+        "pair": "Ambos dejan pasar la misma corriente; de ahí sale la tensión de salida. La fórmula vale desde el umbral hasta la mitad de la alimentación; más allá, su imagen especular.",
+        "pair_numbers": "Entre 2,4 y 2,6 V a la entrada, la salida cae de 4,9 a 0,1 V. Entonces los atraviesan hasta 20 mA. Por debajo de 2,1 V y por encima de 2,9 V siempre hay uno cerrado: en reposo no pasa corriente en este modelo.",
+        "energy": "Lo que cuesta cargar una línea una vez hasta la tensión de alimentación y descargarla. Todo ello acaba en calor.",
+        "energy_numbers": "Dos puertas del 2N7000 suman 40 pF. A 5 V, una subida y bajada cuesta 1 nJ. Mil millones de veces por segundo serían 1 W. En un chip las puertas son mucho más pequeñas.",
+        "nand": "Cuatro transistores forman una puerta lógica cuya salida solo es baja cuando las dos entradas son altas. Lo que se puede construir con puertas lógicas:"
+      },
+      "computed": {
+        "system": "Aquí no corre el tiempo. Para cada ajuste se busca el punto en que el transistor y la lámpara dejan pasar la misma corriente. Es una ecuación de segundo grado.",
+        "depth": "Con qué fuerza atrae todavía la puerta en cada lugar. De ahí salen en el dibujo la profundidad del canal y lo juntos que están los electrones.",
+        "solved": "En la pareja, la salida tiene una fórmula en cada tramo. Solo justo a la mitad de la alimentación el modelo la deja indeterminada; se muestra el centro.",
+        "left_out": "Se omiten la resistencia de las conexiones, el calentamiento, el diodo entre fuente y drenador y el tiempo que tarda la conmutación. En los transistores reales la corriente aún sube un poco con el canal estrangulado. En los diminutos transistores de los chips actuales los electrones suelen ir ya a su velocidad máxima, y el cuadrado deja de valer."
+      },
+      "sweet": {
+        "trick": "La puerta no toca el silicio. Entre ambos hay una capa que no conduce. Pero el campo eléctrico la atraviesa: la carga positiva de la puerta reúne electrones debajo de ella, y donde hay bastantes, el silicio conduce. Si se quita la tensión, el canal desaparece. Solo se han movido electrones.",
+        "numbers": "Por eso la puerta apenas necesita corriente. La hoja de datos admite como mucho 10 nA, a 15 V. Por la lámpara pasan 97 mA con 5 V en la puerta, casi diez millones de veces más.",
+        "seep_intro": "Pero el grifo no cierra del todo. También por debajo del umbral consiguen pasar algunos electrones, porque con el calor no todos se mueven con la misma fuerza.",
+        "seep": "Para reducir la corriente a la décima parte hacen falta, a temperatura ambiente, al menos 60 mV menos en la puerta. Eso lo fija la temperatura.",
+        "seep_numbers": "En los chips el umbral suele ser bajo, por ejemplo 0,2 V. Con 0 V en la puerta queda entonces, en el mejor caso, 1/2300 de la corriente en el umbral; con los 70 mV habituales por décima, 1/720. Es poco, pero con miles de millones de transistores se suma: una razón por la que un chip consume corriente aunque no haga nada.",
+        "history": "Julius Lilienfeld solicitó una patente para la idea en 1925; no pudo construirla. En 1947 John Bardeen y Walter Brattain mostraron en los Bell Labs un transistor de otro tipo, y en 1960 funcionó allí el primero con la puerta sobre óxido. El primer microprocesador, el Intel 4004 de 1971, tenía unos 2300 transistores; el chip de un teléfono de 2023 tiene 19 000 millones."
+      },
+      "symbols": {
+        "I": "corriente del drenador a la fuente",
+        "K": "fuerza del transistor, aquí 0,256",
+        "VGS": "tensión de la puerta respecto a la fuente",
+        "VT": "umbral, aquí 2,1 V",
+        "VDS": "tensión del drenador respecto a la fuente",
+        "V": "tensión en el canal en el lugar y",
+        "y": "lugar en el canal, desde la fuente",
+        "L": "longitud del canal",
+        "U": "tensión de alimentación",
+        "R": "resistencia de la lámpara",
+        "Vin": "tensión a la entrada",
+        "Vout": "tensión a la salida",
+        "a": "cuánto supera el de abajo su umbral",
+        "b": "cuánto supera el de arriba su umbral",
+        "E": "energía de una subida y bajada",
+        "C": "capacidad de las puertas conectadas",
+        "IT": "corriente en el umbral",
+        "S": "tensión para un factor 10",
+        "k": "constante de Boltzmann",
+        "T": "temperatura, 300 K",
+        "q": "carga del electrón"
+      }
+    },
+    "checks": {
+      "cases": {
+        "transistor": {
+          "open": {
+            "title": "Abierto: se pierden 0,14 V",
+            "setting": "4,5 V en la puerta, 3,9 V de alimentación y 50 Ω: así pasan 75 mA.",
+            "reads": "La hoja de datos del 2N7000 da como tensión típica 0,14 V con 4,5 V en la puerta y 75 mA.",
+            "why": "Comprueba la ley con un componente real. Da 0,126 V, un 10 % menos, pues falta la resistencia de las conexiones. Este valor no se usó para K."
+          },
+          "pinched": {
+            "title": "A medias: 20,5 mA",
+            "setting": "2,5 V en la puerta, 5 V de alimentación, 50 Ω.",
+            "reads": "El cuadrado de 0,4 V por la mitad de 0,256.",
+            "why": "Comprueba la corriente cuando el canal termina antes del drenador. La fuente conoce además un pequeño aumento con la tensión del drenador; aquí es cero."
+          },
+          "lamp": {
+            "title": "Transistor y lámpara de acuerdo: 97,3 mA",
+            "setting": "5 V en la puerta, 5 V de alimentación, 50 Ω.",
+            "reads": "El canal sumado en 200 trozos, y la tensión dividida por mitades hasta que ambos dejan pasar la misma corriente.",
+            "why": "Comprueba el punto en que se cruzan la curva y la recta.",
+            "step": "La fuente da la ecuación de un trozo del canal. La corriente de la lámpara es (U − V)/R; ambas se igualan."
+          },
+          "pair": {
+            "title": "La pareja a 2,3 V: 4,97 V a la salida",
+            "setting": "La pareja con 2,3 V a la entrada.",
+            "reads": "El transistor de abajo deja pasar 5,1 mA. El de arriba pierde justo la tensión con la que también deja pasar 5,1 mA.",
+            "why": "Comprueba la salida mientras aún es alta, antes del cambio.",
+            "step": "La fuente dice cuál de los dos está estrangulado en cada tramo. Igualando las dos corrientes sale la tensión de salida."
+          },
+          "seep": {
+            "title": "0,2 V bajo el umbral: queda el 0,044 %",
+            "setting": "1,9 V en la puerta.",
+            "reads": "A 300 K la corriente cae, en el mejor caso, a la décima parte cada 60 mV, más exactamente 59,5 mV.",
+            "why": "Comprueba lo que queda bajo el umbral. 0,2 V son algo más de tres de esos pasos."
+          },
+          "energy": {
+            "title": "Una subida y bajada: 1 nJ",
+            "setting": "La pareja con 0 V a la entrada.",
+            "reads": "La capacidad por el cuadrado de la tensión: 40 pF por 25 V².",
+            "why": "Comprueba la energía de conmutar. La hoja de datos da 20 pF por puerta, medidos con 0 V en la puerta y 25 V en el drenador."
+          }
+        }
+      },
+      "symbols": {
+        "transistor_VDS": "tensión en el transistor",
+        "transistor_VGS": "tensión en la puerta",
+        "transistor_VT": "umbral, 2,1",
+        "transistor_K": "fuerza del transistor, 0,256",
+        "transistor_U": "tensión de alimentación",
+        "transistor_R": "resistencia de la lámpara, 50",
+        "transistor_I": "corriente",
+        "transistor_V": "tensión en el canal",
+        "transistor_a": "transistor de abajo sobre su umbral",
+        "transistor_b": "transistor de arriba sobre su umbral",
+        "transistor_v": "tensión en el transistor de arriba",
+        "transistor_Vout": "salida",
+        "transistor_Vin": "entrada",
+        "transistor_IT": "corriente en el umbral",
+        "transistor_S": "tensión para un factor 10",
+        "transistor_kB": "constante de Boltzmann",
+        "transistor_T": "temperatura, 300",
+        "transistor_q": "carga del electrón",
+        "transistor_E": "energía",
+        "transistor_C": "capacidad de dos puertas, 40 pF"
+      }
+    }
+  }
+}

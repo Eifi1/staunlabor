@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "caesar": {
+      "at": {
+        "wheel": "Két ábécés gyűrű fekszik egymáson, a belső forgatható. Ha a belső gyűrű D-je a külső a-ja alá kerül, minden betűből a három hellyel későbbi lesz: állítólag így titkosította Caesar a leveleit.",
+        "write": "Aki ismeri az eltolást, egy pillanat alatt visszaolvassa a titkos szöveget. Aki nem ismeri, betűsalátát lát – de olyat, amelyben minden betű ugyanolyan gyakran fordul elő, mint a nyílt szövegben, csak más néven.",
+        "crack": "Itt az oldal pusztán ezekből a gyakoriságokból töri fel az Ön szövegét. Rövidítse addig, amíg az oldal téved: mennyi szöveg kell?"
+      },
+      "view_wheel": "Caesar-tárcsa: kívül a nyílt szöveg, belül a titkos, az eltolással elforgatva",
+      "view_profile": "Az egyes betűk gyakorisága a titkos szövegben, a nyelv arányaival",
+      "view_chi": "χ² mind a 26 eltolásra",
+      "play": {
+        "title": "A tárcsa és a titkos szöveg",
+        "hint": "Írjon be saját szöveget, vagy vegye a könyv kezdetét. Az oldal eltolja, majd pusztán a betűi gyakoriságából keresi meg az eltolást – annyi betűvel, amennyit Ön meghagy neki.",
+        "language": "Nyelv",
+        "languages": {
+          "de": "Német",
+          "en": "Angol",
+          "fr": "Francia",
+          "es": "Spanyol",
+          "it": "Olasz"
+        },
+        "text": "Nyílt szöveg",
+        "text_hint": "Az ä, ö, ü ae, oe, ue lesz, a ß ss, a többi ékezet elmarad. A szóközök, számjegyek és írásjelek maradnak, és nem számítanak.",
+        "source": "Könyvkezdet: {{source}}, a Project Gutenberg nyomán (közkincs).",
+        "sample": "Könyvkezdet",
+        "all": "Minden betű",
+        "shift": "Eltolás",
+        "shift_hint": "Mennyire van elforgatva a belső gyűrű: Caesar eltolása 3 volt, a 0 a szöveget változatlanul hagyja.",
+        "used": "Betűk a feltöréshez",
+        "used_hint": "Csak a titkos szöveg első ennyi betűje kerül a számlálásba.",
+        "cipher": "Titkos szöveg",
+        "read": "Visszatolva ennyivel: {{shift}}",
+        "caption": "Kívül a nyílt szöveg, belül a titkos: minden betű afölött áll, amivé válik. Színesen a nyelv leggyakoribb betűje és a párja, középen az eltolás.",
+        "profile_caption": "Oszlopok: milyen gyakran fordulnak elő az egyes betűk a titkos szöveg megszámolt betűi között. Pontok: a nyelv arányai, a feltételezett eltolással továbbléptetve. Ahol a kettő egyezik, megvan az eltolás.",
+        "chi_caption": "χ² minden eltolásra 0-tól 25-ig: minél kisebb, annál jobban illenek a visszatolt betűk a nyelvhez. A legrövidebb oszlop a feltevés, a háromszög a valódi eltolás.",
+        "status": {
+          "right": "A χ² {{n}} betű alapján ezt az eltolást adja: {{guess}}. Helyes, a szöveg feltörve.",
+          "wrong": "A χ² {{n}} betű alapján ezt az eltolást adja: {{guess}} – hibás, a valódi: {{shift}}. Túl kevés a szöveg.",
+          "tie": "{{n}} betű alapján ezek az eltolások egyformán illenek: {{tied}}; a számlálás nem tud dönteni (a helyes: {{shift}}).",
+          "empty": "A szövegben nincs olyan betű, amelyet az oldal megszámolhatna."
+        },
+        "figures": {
+          "letters": "Megszámolt betűk",
+          "guess": "Feltételezett eltolás",
+          "chi": "A feltevés χ²-e",
+          "rule": "A leggyakoribb betű szerint"
+        }
+      },
+      "run": {
+        "title": "Mennyi szöveg kell?",
+        "hint": "Az oldal véletlen szövegeket sorsol a nyelv betűarányai szerint, betűről betűre, és mindegyiket minden betű után újra feltöri. A görbe megmutatja, hány betűvel mekkora hányad törik fel helyesen.",
+        "run": "1000 szöveg feltörése",
+        "empty": "Még nincs szöveg. Nyomja meg: «1000 szöveg feltörése».",
+        "axis_letters": "betűk",
+        "axis_share": "helyesen feltörve (%)",
+        "series": "χ² minden betűre",
+        "even": "a fele",
+        "nine": "tízből kilenc",
+        "count": "Feltört szövegek",
+        "even_from": "A fele ennyi betűtől",
+        "nine_from": "Tízből kilenc ennyi betűtől",
+        "at_used": "Helyes ennyi betűvel: {{n}}",
+        "sample_text": "Így néz ki az első véletlen szöveg:"
+      },
+      "trick": {
+        "chi": "χ² minden betűre",
+        "top": "csak a leggyakoribb betű",
+        "axis_letters": "betűk",
+        "axis_share": "helyesen feltörve (%)",
+        "nine": "tízből kilenc",
+        "caption": "1000 véletlen német szöveg közül azok hányada, amelyeknek az eltolása megtalálható, a hosszuk szerint: χ²-tel mind a 26 betűre, és csak a leggyakoribbal."
+      },
+      "model": {
+        "intro": "A betűkből számok lesznek, a = 0-tól z = 25-ig, és a tárcsa modulo 26 számol: ami túlfut a z-n, az a-nál kezdődik újra (Wikipedia, «Caesar cipher»).",
+        "wheel": "A titkosítás minden betűt k hellyel tovább léptet, a visszafejtés k hellyel vissza. Két eltolás egyetlen eltolás az összegükkel: a kétszeri titkosítás nem segít.",
+        "fold": "Előbb a szöveg a 26 betűre kerül: az ä, ö, ü ae, oe, ue lesz, a ß ss, ahogy a német gyakorisági táblázat számolja; a többi ékezet elmarad (é-ből e, ñ-ből n). A szóközök, számjegyek és írásjelek maradnak, és sem eltolva, sem megszámolva nem lesznek.",
+        "shares": "A betűk p_j arányai: a német Beutelspacher szerint («Kryptologie», 2005), ahogy a német Wikipedia felsorolja, e 17,40 %, n 9,78 %, i 7,55 %; a ß-t ss-ként számolva az e az összes betű 17,29 %-a. Az angol Lewand szerint, a francia, a spanyol és az olasz úgy, ahogy az angol Wikipedia felsorolja, ékezetes betűiket az alapbetűhöz adva.",
+        "chi": "Mind a 26 k eltolásra a titkos szöveget visszatoljuk, és a számlálását összevetjük a várttal: ez Pearson χ²-e. A legkisebb eltérés nyer; ha kettő egy billiomodrészig egyenlő, az döntetlen. Kafka regénykezdete (334 betű) így a nyolcadik betűjétől kezdve feltörik, bármilyen eltolásnál.",
+        "chance": "Milyen gyakran sikerül? Egy n betűs véletlen szöveget betűről betűre sorsolunk az arányok szerint, mindegyiket az előzőtől függetlenül – szavak és betűpárok nélkül. Egyetlen betű a χ² számára mindig e: ez p_e valószínűséggel helyes, németül 17,29 %.",
+        "run": "A helyesen feltört szövegek hányada T véletlen szöveg közül; több eltolás döntetlenje fej vagy írásnak számít. A német szövegek fele 5 betűtől feltörik, tízből kilenc 14 betűtől (10 000 szöveg; az első 1000 már 13-tól, százból 99 pedig 34-től). Tízből kilenchez az angolnak 17 betű kell, a franciának és a spanyolnak 14, az olasznak 11 (mindegyiknél 1000 szöveg).",
+        "keys": "Az eltolásnak csak 26 kulcsa van, és ebből 25 változtat valamit; egy tetszőleges helyettesítésnek, bármely betűt bármely másikra cserélve, 26! ≈ 4,03 · 10²⁶. Shannon egyértelműségi távolsága megmondja, átlagosan hány betűtől kezdve ad már csak egyetlen kulcs értelmes szöveget (Wikipedia, «Unicity distance»):",
+        "unicity": "Az angol redundanciájával, D = 3,2 bit betűnként, ez 1,47 betű az eltolásra és 27,6 a tetszőleges helyettesítésre. Aki szavakat olvas, néhány betűből feltöri az eltolást; a számlálásnak több kell, mert csak azt látja, milyen gyakran fordul elő egy betű, azt nem, hogy hol."
+      },
+      "computed": {
+        "system": "Nincsenek időlépések: a számlálás, a χ² mind a 26 eltolásra, a legkisebb. A véletlen szövegeknél minden betű után újra, és ehhez egy rövidítéssel:",
+        "shortcut": "A χ² ugyanúgy rendezi az eltolásokat, mint S_k, amely a w_j súlyokkal számol. Amikor az i betű a (c + 1)-edik alkalommal jön, minden S_k (2c + 1)/w-vel nő: betűnként 26 összeadás 676 helyett.",
+        "draw": "Minden betű a Mulberry32 generátor egy 0 és 1 közötti u véletlen számából jön, a t-edik szöveg az oldal kezdőértéke plusz t-ből, az i-edik betűje az i-edik húzásból: a súlyok W összegére nyújtva és lefelé kerekítve arra az első betűre esik, amelynek W_j futó összege meghaladja. A böngésző bitről bitre ugyanazokat a szövegeket húzza, mint a szerver.",
+        "data": "A könyvkezdetek közkincsek, a Project Gutenberg nyomán: Kafka, «Die Verwandlung» (1915); Austen, «Pride and Prejudice» (1813); Proust, «Du côté de chez Swann» (1913); Cervantes, «Don Quijote» (1605); Collodi, «Le avventure di Pinocchio» (1883).",
+        "left_out": "Kimaradt: a betűk sorrendje – a betűpárok és szavak, amelyeket az ember használ, a számlálás nem; azok a szövegek, amelyeknek az arányai messze esnek a nyelvükétől, például névsorok vagy e nélküli szövegek; más ábécék; egynél több eltolást használó eljárások."
+      },
+      "sweet": {
+        "trick": "Az eltolás csak átnevezi a betűket; hogy melyik milyen gyakran fordul elő, az megmarad. A titkos szöveg oszlopai a nyelv oszlopai, az eltolással továbbléptetve. A χ² a nyelv arányait mind a 26 helyzetben a számlálásra fekteti, és azt választja, ahol a legjobban illenek – minden betűvel, a ritkákkal is: egy betű ott, ahol a nyelv q-t vagy x-et vár, sokba kerül.",
+        "numbers": "Csak a leggyakoribb betűre hagyatkozni korántsem elég. 10 betűnél ez a szabály egy német szöveg eltolását az esetek harmadában találja meg, a felében csak 21 betűtől, és 100 betűnél még mindig minden nyolcadikat elvéti. A χ² minden betűre 10 betűnél az esetek 82 %-ában talál, tízből kilencszer 13 betűtől, és mindig 87-től."
+      },
+      "symbols": {
+        "x": "egy nyílt betű száma, a = 0-tól z = 25-ig",
+        "y": "egy titkos betű száma",
+        "k": "eltolás, 0-tól 25-ig",
+        "ED": "titkosítás és visszafejtés k eltolással",
+        "chi": "a k-val visszatolt titkos szöveg Pearson-féle χ²-e a nyelvhez képest",
+        "C": "az i betű előfordulásainak száma a megszámolt titkos szövegben",
+        "n": "megszámolt betűk",
+        "p": "a j betű aránya a nyelvben",
+        "khat": "a feltételezett eltolás, a legkisebb χ²-ű",
+        "P": "azon n betűs szövegek hányada, amelyeknek az eltolása megtalálható",
+        "T": "a véletlen szövegek száma",
+        "K": "a legkisebb χ²-ű eltolások a t-edik szövegben, döntetlennél több",
+        "pe": "a leggyakoribb betű aránya, németül az e-é",
+        "U": "egyértelműségi távolság, betűkben",
+        "N": "a kulcsok száma: 26 az eltolásra, 26! a tetszőleges helyettesítésre",
+        "D": "a nyelv redundanciája betűnként",
+        "S": "az összeg, amely a χ²-hez hasonlóan rendezi az eltolásokat",
+        "w": "a j betű súlya: aránya egy százalék ezredrészeiben",
+        "W": "az összes súly összege",
+        "i": "az épp kihúzott betű",
+        "c": "hányszor jött már korábban",
+        "u": "véletlen szám 0 és 1 között",
+        "Wj": "a súlyok futó összege a j betűig"
+      }
+    },
+    "checks": {
+      "cases": {
+        "caesar": {
+          "wheel": {
+            "title": "A Wikipedia példája: 35-ből 35 betű",
+            "setting": "Angol, a Wikipedia minden betűt tartalmazó mondata, 23-as eltolás.",
+            "reads": "A Wikipedia 3-as balra tolással titkosít, ami 23-as jobbra tolásnak felel meg: a THE QUICK BROWN FOX JUMPS OVER THE LAZY DOG-ból QEB NRFZH YOLTK CLU GRJMP LSBO QEB IXWV ALD lesz. Képlettel E_n(x) = (x + n) mod 26, A → 0-tól Z → 25-ig.",
+            "why": "Az oldal tárcsáját betűről betűre ellenőrzi a forrás titkos szövegével: egy irányhiba vagy a Z-n túli átvitel hibája a 35 betű többségét érintené."
+          },
+          "worked_key": {
+            "title": "A Practical Cryptography példája: 7-es kulcs",
+            "setting": "Angol, a példa visszafejtett szövege, 7-es eltolás.",
+            "reads": "A Practical Cryptography egy 162 betűs titkos szöveget mind a 25 lehetséges kulccsal visszafejt, és mindegyikre kiszámítja: χ²(C, E) = Σ (C_i − E_i)²/E_i, C_i a megszámolt, E_i a várt. A 7-es kulcsnál 33,67, az összes többinél 460 fölött van: a kulcs a 7 volt.",
+            "why": "Ellenőrzi, hogy az oldal legkisebb χ²-e ugyanarra a kulcsra esik. Az oldal Lewand angol arányaival számol, amelyeket a forrás számológépe is használ, és a 7-es kulcsnál χ² = 30,7-et kap 33,67 helyett, a 0-s kulcsnál 1631,1-et 1634,09 helyett: a példa táblázata az utolsó jegyekben eltér, a kulcs nem."
+          },
+          "one_letter": {
+            "title": "Egy betű: az esetek 17,29 %-ában feltörve",
+            "setting": "Német, 10 000 véletlen szöveg az oldal kezdőértékétől, 1 megszámolt betű.",
+            "reads": "Beutelspacher, a német Wikipedia szerint: E 17,40 %, N 9,78 %, I 7,55 % … ẞ 0,31 %, az umlautok ae, oe és ue-ként számolva, a ß külön jelként. Practical Cryptography: χ²(C, E) = Σ (C_i − E_i)²/E_i.",
+            "why": "Az oldal véletlengenerátorát és számlálását egy kézzel megoldható eseten ellenőrzi. 10 000 szöveg hányada három szórásnyira 6,6 %-ot ingadozik; az oldal 17,66 %-ot talál, 2,1 % eltéréssel.",
+            "step": "Egyetlen betűnél a χ² ott a legkisebb, ahol a betűt a nyelv leggyakoribbjának olvassuk; a szöveg tehát pontosan akkor törik fel, ha a betűje e. A ß-t ss-ként számolva: 17,40/(100,31 − 0,31 + 2 · 0,31) = 17,40/100,62 = 0,17293."
+          },
+          "three_letters": {
+            "title": "Három betű: az esetek 35,75 %-ában feltörve",
+            "setting": "Német, 10 000 véletlen szöveg az oldal kezdőértékétől, 3 megszámolt betű.",
+            "reads": "Ugyanazok az arányok Beutelspacher szerint, ugyanaz a χ² a Practical Cryptography szerint; Wikipedia: a számítógép a betűk megfigyelt eloszlását veti össze a várttal, például a khi-négyzet statisztikával.",
+            "why": "Az oldal rövidítését ellenőrzi, amely minden betű után S_k-n keresztül viszi tovább a χ²-et, magával a mind a 26 betűre kiírt χ²-tel szemben. Az oldal 36,14 %-ot talál, 1,1 % eltéréssel; 10 000 szöveg három szórása 4,0 %.",
+            "step": "Három betű 3276-féleképpen eshet, számlálásként. Mindegyiket a 3!/∏C_i! · ∏p_i^C_i valószínűségével súlyozzuk, mind a 26 eltolásra kiszámítjuk a χ²-et, és megszámoljuk, hogy a legkisebb a helyesnél van-e, a döntetlent megosztva: együtt 0,3575."
+          },
+          "unicity": {
+            "title": "Tetszőleges helyettesítés: 27,6 betű",
+            "setting": "Angol.",
+            "reads": "Wikipedia: a várható egyértelműségi távolság U = H(k)/D, H(k) a kulcstér entrópiája, D a redundancia bitben karakterenként. Egy egyszerű helyettesítésnek 26! = 4,0329 × 10^26 = 2^88,4 kulcsa van, H(k) = log₂(26!) = 88,4 bit; angolra D = 3,2, tehát U = 88,4/3,2 = 28.",
+            "why": "Azt a képletet ellenőrzi, amellyel az oldal az eltolásnak a 26 kulcsával 1,47 betűt ad, a forrás számán: log₂(26!)/3,2 = 27,62 a 88,4/3,2 = 27,625-tel szemben. A forrás 88,4-e tizedre kerekített, így 6 · 10⁻⁴ megengedett."
+          }
+        }
+      },
+      "symbols": {
+        "caesar_E": "a titkosított betű",
+        "caesar_x": "a nyílt betű száma, A = 0-tól Z = 25-ig",
+        "caesar_n": "eltolás jobbra",
+        "caesar_chi": "egy visszafejtés Pearson-féle χ²-e",
+        "caesar_Ci": "az i betű megszámolt előfordulásai",
+        "caesar_Ei": "várt előfordulásai a nyelvben",
+        "caesar_khat": "a legkisebb χ²-ű kulcs",
+        "caesar_P": "azon n betűs szövegek hányada, amelyeknek az eltolása megtalálható",
+        "caesar_pE": "az E aránya a németben, a ß ss-ként számolva",
+        "caesar_pi": "az i betű aránya a németben",
+        "caesar_K": "a legkisebb χ²-ű eltolások",
+        "caesar_U": "egyértelműségi távolság, betűkben",
+        "caesar_H": "a kulcsok entrópiája",
+        "caesar_D": "az angol redundanciája betűnként"
+      }
+    }
+  }
+}

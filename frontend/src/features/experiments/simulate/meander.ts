@@ -1,7 +1,7 @@
 /**
  * Why a river winds, ported from the engine (`river_meander.py`), which has the model, its sources and what it leaves
  * out: a river's centre line moved sideways by its own bends and those upstream, its loops cut off where two reaches
- * meet. Held to the engine by `engine-cases.json`.
+ * meet. Held to the engine by `simulate/cases`.
  */
 
 /** How the river begins: one small bend, slightly crooked all along, or even bends. */

@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "ultrasound": {
+      "at": {
+        "click": "Une sonde est posée sur un bloc et y envoie un son très bref et très aigu. Le son est si aigu qu’aucun être humain ne l’entend : c’est un ultrason. Partout où la matière change, une partie revient en écho. Un écho tardif vient de loin, un écho fort est dessiné clair : chaque clic devient ainsi une ligne de l’image.",
+        "page": "Faites glisser la sonde sur le bloc, et l’image grandit. Ce qu’il contient est inventé : de la graisse, du tissu, un tuyau rempli de sang, un morceau d’os et de fins fils. Il s’agit du principe, pas d’un examen."
+      },
+      "view_scan": "En haut la sonde sur le bloc, dessous l’image grise jusqu’où elle est balayée, avec la profondeur en millimètres ; à côté les échos de la ligne actuelle ; à droite deux loupes sur quatre paires de fils, près de la surface et en profondeur",
+      "view_trade": "Quatre barres pendent plus ou moins bas : 2,5 MHz atteignent 240 mm et montrent 0,62 mm, 5 MHz 120 mm et 0,31 mm, 10 MHz 60 mm et 0,15 mm, 15 MHz 40 mm et 0,10 mm",
+      "scene": {
+        "fat": "graisse",
+        "tissue": "tissu",
+        "blood": "sang",
+        "bone": "os",
+        "trace": "échos",
+        "upper": "Loupe : en haut",
+        "lower": "Loupe : au fond",
+        "gaps": "écart de la paire, mm"
+      },
+      "chart": {
+        "deep": "{{n}} mm de fond",
+        "fine": "{{n}} mm de finesse",
+        "caption": "Jusqu’où le clic pénètre dans un tissu mou moyen si l’on accepte une perte de 60 dB aller et retour. Dessous, le plus petit écart en profondeur qu’il sépare encore."
+      },
+      "play": {
+        "title": "Construisez l’image",
+        "hint": "La sonde parcourt le bloc toute seule, douze lignes par seconde. Le curseur la déplace à la main. « Un clic » montre un seul clic, ralenti environ 40 000 fois.",
+        "caption": "Le bloc est inventé, 60 mm de large et 75 mm de profondeur. Les cadres dans l’image montrent où regardent les loupes ; elles étirent davantage la profondeur que la largeur.",
+        "click": "Un clic",
+        "mhz": "Hauteur du clic",
+        "mhz_hint": "La fréquence en millions d’oscillations par seconde. Plus haut : plus fin, mais moins profond.",
+        "line": "Place de la sonde",
+        "line_hint": "Chaque ligne que la sonde traverse s’ajoute à l’image.",
+        "contact": "Entre la sonde et la peau",
+        "contacts": {
+          "gel": "Gel",
+          "air": "Air"
+        },
+        "open": "Ouvrir le bloc",
+        "open_note": "Dessine ce qu’il y a vraiment dans le bloc.",
+        "detail_tile": "Plus petit écart séparé",
+        "reach_tile": "Profondeur atteinte par le clic",
+        "reach_note": "à 60 dB de perte, règle empirique",
+        "pulse_tile": "Durée du clic",
+        "echo_tile": "Écho du fond après",
+        "pictures_tile": "Images par seconde",
+        "pictures_note": "au plus, avec 120 lignes",
+        "status": {
+          "growing": "Clic après clic, une ligne s’ajoute.",
+          "none": "Dans la loupe du haut, aucune paire ne montre ses deux fils séparés : le clic est trop long.",
+          "apart": "Dans la loupe du haut, les deux fils sont séparés à partir d’un écart de {{gap}} mm.",
+          "deep": "La sonde reçoit encore aussi des échos des fils du fond.",
+          "lost": "Des fils du fond, la sonde ne reçoit plus rien.",
+          "air": "Il y a de l’air entre la sonde et la peau : entrer puis ressortir coûte {{db}} dB, et la sonde ne reçoit plus rien du bloc."
+        }
+      },
+      "sweet": {
+        "two": "De chaque écho, l’appareil lit deux choses : quand il arrive et quelle est sa force. Le temps donne la profondeur, la force donne la clarté. Ligne après ligne, cela fait une image. Le principe se résume à cela.",
+        "trade": "Pourquoi ne pas prendre simplement le son le plus aigu ? Un son aigu a des ondes courtes, le clic raccourcit et sépare des choses plus fines. Mais le tissu absorbe davantage les sons aigus. Dans ce modèle, le rapport reste le même : la portée vaut toujours environ 390 fois le plus petit écart séparé. Fin ou profond, pas les deux à la fois.",
+        "shadow": "L’image montre aussi ce que le son a vécu en route. L’os renvoie 41 % et absorbe presque tout le reste : derrière lui, tout est noir. Le sang absorbe peu : le tissu derrière lui est plus clair, bien qu’il n’y soit pas différent.",
+        "mri": "Sans aucun son, mais aussi avec un écho, un autre appareil regarde dans le corps :"
+      },
+      "model": {
+        "depth": "Le son fait l’aller et le retour ; au retard t correspond donc la moitié du chemin. L’appareil calcule partout avec la même vitesse du son.",
+        "depth_numbers": "À 1540 m/s, la valeur usuelle pour un tissu mou, un écho venu de 10 cm de profondeur revient après 130 microsecondes. Dans notre bloc, il faut 97 microsecondes depuis le fond. Alors seulement part le clic suivant. Avec 120 lignes, cela permet au plus 86 images par seconde.",
+        "step": "Un écho naît là où l’impédance change : la densité multipliée par la vitesse du son. R est la part de l’énergie sonore qui revient quand le son arrive de face sur la limite.",
+        "step_numbers": "De la graisse au tissu, c’est 1,4 %, du tissu au sang 0,014 %, du tissu à l’os 41 %. Le reste continue et peut donner des échos plus profonds. Le « tissu » a ici l’impédance du muscle.",
+        "gel": "De l’air à la graisse, 99,9 % reviennent. Un simple interstice d’air entre la sonde et la peau, plus large qu’une onde, suffit donc à bloquer le son : à l’entrée et à la sortie, 117 dB sont perdus. Le gel comble l’interstice ; il conduit le son à peu près comme l’eau.",
+        "loss": "En route, le son perd à chaque centimètre le même nombre de décibels, et d’autant plus qu’il est aigu. Le facteur 2 représente l’aller et le retour.",
+        "loss_numbers": "10 dB signifient un dixième de l’énergie, 20 dB un centième. Depuis 5 cm de profondeur, il manque 25 dB à 5 MHz et 50 dB à 10 MHz : il reste un cent-millième. L’appareil amplifie en conséquence les échos tardifs, pour que le même tissu soit partout aussi clair.",
+        "detail": "Deux choses l’une derrière l’autre donnent deux échos séparés si elles sont distantes d’au moins une demi-longueur de clic. Ici, le clic compte deux ondes ; à 5 MHz, il sépare 0,31 mm.",
+        "steer": "Une vraie sonde a beaucoup de petites sources sonores côte à côte. Si chacune émet son clic un peu plus tard que sa voisine, le son part de biais : le faisceau pivote sans que rien ne bouge.",
+        "steer_numbers": "Avec un espacement de 0,15 mm et 30°, il y a 0,05 microseconde d’une source à l’autre. Notre sonde ne fait pas pivoter le faisceau, on la fait glisser.",
+        "bat": "Un animal aussi s’oriente par les échos, mais dans l’air et avec des sons bien plus graves :"
+      },
+      "computed": {
+        "line": "Pour chacune des 120 lignes, on sait quelles matières se suivent à quelle profondeur. À chaque limite, la formule donne l’écho ; entre elles, la perte s’additionne. Le gris de chaque point s’en déduit directement, sans pas de temps. Dans l’image, chaque écho est aussi long que le plus petit écart séparé.",
+        "own": "Le bloc, la force des fils, le plus faible écho que la sonde reçoit encore et le grain du tissu sont notre choix. Dans les vraies images, le grain naît de la superposition d’innombrables échos minuscules ; ici, il est tiré au sort. Sur les côtés, l’image devient plus floue avec la profondeur, car le faisceau y est plus large.",
+        "left_out": "Nous avons omis que le son est un peu plus lent dans la graisse et bien plus rapide dans l’os. À 1450 m/s, les 12 mm de graisse apparaîtraient sur un vrai appareil comme 12,7 mm. Manquent aussi les échos renvoyés de biais, ceux qui font plusieurs allers et retours, et le bruit."
+      },
+      "symbols": {
+        "z": "profondeur",
+        "c": "vitesse du son",
+        "t": "temps du clic à l’écho",
+        "R": "part de l’énergie qui revient",
+        "Z1": "impédance avant la limite",
+        "Z2": "impédance après la limite",
+        "L": "perte aller et retour",
+        "alpha": "perte par centimètre et mégahertz",
+        "f": "fréquence du clic",
+        "Delta": "plus petit écart en profondeur qui est séparé",
+        "N": "nombre d’ondes dans un clic",
+        "lambda": "longueur d’onde",
+        "tau": "retard d’une source à la suivante",
+        "d": "espacement des sources",
+        "theta": "angle dont pivote le faisceau"
+      }
+    },
+    "checks": {
+      "cases": {
+        "ultrasound": {
+          "step": {
+            "title": "De la graisse au muscle : 1,4 %",
+            "setting": "5 MHz, gel, la sonde au-dessus des fils.",
+            "reads": "La part que renvoie la limite entre graisse et tissu.",
+            "why": "Vérifie la formule de l’écho à une limite. La source arrondit à deux chiffres, d’où la tolérance."
+          },
+          "air": {
+            "title": "L’air bloque : 99,9 % reviennent",
+            "setting": "5 MHz, de l’air au lieu du gel.",
+            "reads": "La part que renvoie la limite entre air et graisse.",
+            "why": "Vérifie pourquoi il faut du gel. La source calcule avec un tissu mou moyen, nous avec de la graisse."
+          },
+          "clock": {
+            "title": "Un écho venu de 7,5 cm : 97,5 microsecondes",
+            "setting": "5 MHz, gel.",
+            "reads": "Le temps jusqu’au retour de l’écho du fond du bloc.",
+            "why": "Vérifie l’aller et le retour. La source donne 130 microsecondes pour 10 cm, arrondi ; nous en prenons les trois quarts."
+          },
+          "detail": {
+            "title": "À 5 MHz : 0,31 mm séparés",
+            "setting": "5 MHz, gel, deux ondes par clic.",
+            "reads": "Le plus petit écart en profondeur qui est séparé.",
+            "why": "Vérifie la demi-longueur du clic. La source arrondit à deux chiffres, d’où la tolérance."
+          },
+          "reach": {
+            "title": "À 5 MHz : 12 cm de profondeur",
+            "setting": "5 MHz, gel.",
+            "reads": "La profondeur d’où un écho perd 60 dB aller et retour.",
+            "why": "Vérifie la perte par centimètre et mégahertz, et que le chemin compte double."
+          },
+          "gap": {
+            "title": "À travers l’air et retour : 117 dB",
+            "setting": "5 MHz, de l’air au lieu du gel.",
+            "reads": "La perte à la peau, aller et retour.",
+            "why": "Vérifie que les deux limites de l’interstice et les deux sens sont comptés.",
+            "step": "Le tableau des impédances donne, pour chacune des deux limites, la part 1 − R qui passe. Les deux parts sont multipliées entre elles, mises au carré pour le retour et converties en décibels."
+          }
+        }
+      },
+      "symbols": {
+        "ultrasound_R": "part de l’énergie qui revient",
+        "ultrasound_Z1": "impédance avant la limite",
+        "ultrasound_Z2": "impédance après la limite",
+        "ultrasound_t": "temps du clic à l’écho",
+        "ultrasound_z": "profondeur",
+        "ultrasound_c": "vitesse du son",
+        "ultrasound_Delta": "plus petit écart en profondeur qui est séparé",
+        "ultrasound_N": "nombre d’ondes dans un clic",
+        "ultrasound_lambda": "longueur d’onde",
+        "ultrasound_L": "perte aller et retour",
+        "ultrasound_alpha": "perte par centimètre et mégahertz",
+        "ultrasound_f": "fréquence du clic",
+        "ultrasound_R1": "part qui revient à la première limite",
+        "ultrasound_R2": "part qui revient à la seconde limite"
+      }
+    }
+  }
+}

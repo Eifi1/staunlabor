@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "led": {
+      "at": {
+        "board": "Cinco diodos luminosos (LED) están en fila, cada uno tras una resistencia, todos en la misma fuente de tensión. Cuatro tienen un color fijo: infrarrojo, rojo, verde y azul. El cristal del quinto es suyo. Debajo se mira dentro del cristal del diodo elegido.",
+        "play": "Suba la tensión despacio. ¿Cuál se enciende primero y cuál al final? ¿Y puede leer una constante de la naturaleza en cuatro colores y cuatro tensiones?"
+      },
+      "view_board": "Cinco diodos luminosos en fila; debajo, el cristal del elegido, con electrones, huecos y la colina entre ellos",
+      "view_line": "La tensión a la que cada uno de los cuatro diodos empieza a lucir, según la frecuencia de su luz, con una recta por los puntos",
+      "view_warmth": "Una barra para cada uno de los cuatro diodos reales: lo que la batería aporta a un cuanto de luz y lo que aporta el calor",
+      "names": {
+        "infrared": "Infrarrojo",
+        "red": "Rojo",
+        "green": "Verde",
+        "blue": "Azul",
+        "own": "Propio"
+      },
+      "scene": {
+        "gap": "Banda prohibida {{ev}} eV",
+        "hill": "Colina: quedan {{ev}} eV",
+        "electrons": "Electrones",
+        "holes": "Huecos"
+      },
+      "chart": {
+        "up": "Tensión en V a la que el diodo empieza a lucir",
+        "along": "Frecuencia de la luz en THz",
+        "slope": "Pendiente: h = {{h}} · 10⁻³⁴ J·s",
+        "dots": "infrarrojo, rojo, verde y azul",
+        "line": "recta por los cuatro puntos",
+        "whole": "lo que vale en voltios un cuanto de luz entero",
+        "caption": "Cada punto queda por debajo de la línea discontinua, pero la recta sube casi igual de empinada. En el modelo h sale exacta porque se puso dentro; elija «medido» para ver diodos reales."
+      },
+      "warmth": {
+        "parts": "{{name}}: {{whole}} eV = {{battery}} + {{warmth}}",
+        "battery": "de la batería",
+        "warmth": "del calor",
+        "caption": "Un cuanto de luz de cada uno de los cuatro diodos medidos, justo cuando empieza a brillar."
+      },
+      "play": {
+        "title": "Subir la tensión",
+        "hint": "Suba la tensión y mire cómo mengua la colina en el cristal. Elija otros diodos o dé al quinto una banda prohibida propia. Cambie después la recta a las tensiones medidas.",
+        "caption": "Arriba, los diodos; un anillo discontinuo indica luz que el ojo no ve. Abajo, el cristal del elegido: el electrón que supera la colina cae en un hueco y emite luz. Ni el número ni el ritmo de los electrones son los reales.",
+        "supply": "Tensión de la fuente",
+        "supply_hint": "El diodo y la resistencia se reparten esta tensión. Las marcas están donde los cinco diodos empiezan a lucir.",
+        "gap": "Banda prohibida del diodo propio",
+        "gap_hint": "La energía mínima que cede un electrón al caer en el cristal. De 1,3 eV, infrarrojo, a 3,1 eV, violeta.",
+        "glow": "Se considera encendido desde",
+        "glow_hint": "La menor corriente con la que usted dice que el diodo luce. Diez veces menos corriente son 60 mV menos para cualquier color. La marca: 0,01 mA, como en unas prácticas de la Universidad de Connecticut.",
+        "diode": "¿Qué diodo mirar?",
+        "readings": "¿Una recta por qué tensiones?",
+        "reading": {
+          "model": "modelo",
+          "diode": "medido",
+          "circuit": "medido, con resistencia"
+        },
+        "next": "Siguiente diodo",
+        "reset": "Volver al principio",
+        "photon_tile": "Energía de un cuanto de luz",
+        "start_tile": "Luce desde, en el diodo",
+        "across_tile": "Tensión en el diodo",
+        "current_tile": "Corriente",
+        "width_tile": "Anchura del color",
+        "alone_tile": "h solo con este diodo",
+        "mean_tile": "h, media de los cuatro",
+        "line_tile": "h por la recta",
+        "no_reading": "Nadie ha medido el diodo propio.",
+        "status": {
+          "dark": "A {{v}} V aún no luce ninguno. El primero llega desde {{at}} V: {{next}}.",
+          "some": "A {{v}} V lucen: {{names}}. El siguiente llega desde {{at}} V: {{next}}.",
+          "all": "A {{v}} V lucen los cinco.",
+          "unseen": "El ojo no ve esta luz; algunas cámaras sí."
+        }
+      },
+      "model": {
+        "intro": "En un cristal así, los electrones solo pueden tener ciertas energías. Hay una banda superior, una inferior y, entre ambas, una zona donde ningún electrón tiene sitio: la banda prohibida. En la banda inferior faltan algunos electrones; esos sitios vacíos se llaman huecos. Si un electrón cae desde arriba en un hueco, cede la energía en forma de un cuanto de luz.",
+        "colour": "La energía de un cuanto de luz fija su color. Es tan grande como la banda prohibida, más un poco de movimiento por el calor. Una banda ancha da luz azul; una estrecha, roja o infrarroja. En el diodo rojo de aquí son 1,88 eV, en el azul 2,65 eV. Un electronvoltio (eV) es la energía que gana un electrón con un voltio.",
+        "width": "Como unos electrones están más calientes que otros, el color no es del todo puro. A 27 °C el modelo da al diodo rojo una anchura de 16 nm y al azul 8 nm. Los diodos reales de cristales mixtos suelen lucir con más anchura.",
+        "dots": "La banda prohibida también se puede cambiar sin otra sustancia, solo con el tamaño de los granos:",
+        "hill": "El diodo tiene dos mitades: a la izquierda muchos electrones, a la derecha muchos huecos. En la frontera los electrones encuentran una colina, sin tensión casi tan alta como la banda prohibida. La tensión la rebaja. Por eso el azul necesita más voltios que el rojo: su banda prohibida es mayor, y con ella la colina.",
+        "current": "El calor ayuda a pasar lo que queda de la colina. En el modelo, cada 60 mV más en el diodo dejan pasar diez veces más corriente. No hay, pues, un comienzo nítido; aquí el diodo se considera encendido desde 0,01 mA. Más arriba frena la resistencia.",
+        "start": "Por eso todos los diodos empiezan a lucir antes de que la tensión valga un cuanto de luz entero. En el modelo a todos les falta lo mismo, 0,33 V: el rojo empieza a 1,55 V, el verde a 1,85 V, el azul a 2,32 V. Los 0,33 V no están predichos: son la media de cuatro diodos medidos.",
+        "planck": "Del color y la tensión se puede leer la constante de Planck h, el número que convierte frecuencia en energía. Vale 6,626 · 10⁻³⁴ J·s.",
+        "alone": "Con un solo diodo se pasan por alto los voltios que faltan, y h sale demasiado pequeña. A una recta por varios diodos eso no le importa: si a todos les falta lo mismo, baja y sigue igual de empinada.",
+        "board": "En la Universidad de California en Santa Bárbara, cuatro diodos empezaron a brillar a 1,06, 1,50, 1,78 y 2,36 V. Uno a uno dan de media una h un 17 % demasiado pequeña; la recta queda solo un 3 % por debajo. No siempre acierta tanto: a los cuatro les faltan entre 0,26 y 0,40 V, es decir, no lo mismo. Si se mide también la resistencia, la recta queda un 12 % por debajo. El método es discutido: un crítico objeta que la tensión leída en la curva de corriente es menor que la banda prohibida y que la longitud de onda del fabricante no es la más larga del diodo. Y cuándo empieza a brillar un diodo depende también del ojo y de la corriente.",
+        "backwards": "También funciona al revés: la luz entrega su energía a los electrones, y una tensión los frena:",
+        "white": "El blanco no es el color de una sola banda prohibida. La mayoría de los LED blancos son azules bajo una sustancia luminiscente amarilla: una parte de la luz azul pasa, la otra se vuelve amarilla, y juntas se ven blancas. Por el diodo azul brillante recibieron Isamu Akasaki, Hiroshi Amano y Shuji Nakamura el Premio Nobel en 2014.",
+        "lumen": "Según la Real Academia Sueca de Ciencias, que concede el premio, el mejor diodo blanco de 2014 daba algo más de {{diode}} lúmenes de luz por vatio, una bombilla {{bulb}}, una lámpara fluorescente casi {{tube}}. Es unas {{times}} veces lo de la bombilla, y era un récord, no una lámpara corriente.",
+        "bulb": "La bombilla luce porque está caliente, y la mayor parte de lo que emite no se ve:"
+      },
+      "computed": {
+        "system": "La tensión de la fuente se reparte: una parte se la lleva el diodo, el resto la resistencia de 100 Ω. Por ambos pasa la misma corriente, y esta depende de la tensión en el diodo.",
+        "lambert": "Así, la corriente está en ambos lados de la ecuación, una vez en el exponente. La W de Lambert la despeja en un paso: W(x) es el número w para el que w por e elevado a w es igual a x.",
+        "solved": "La página lo calcula de nuevo en cada posición de los controles, sin pasos de tiempo. La recta es la de mínimos cuadrados por los cuatro puntos. A 3,6 V pasan 19 mA por el diodo rojo y 11 mA por el azul.",
+        "left_out": "Se deja fuera: cuántos electrones caen sin dar luz y cuánta luz queda atrapada en el cristal (por eso la página no dice cuánto brilla un diodo), la resistencia propia de los diodos y sus diferencias, y que al calentarse la banda prohibida se estrecha."
+      },
+      "sweet": {
+        "trick": "Un LED luce antes de lo que su tensión debería permitir. La batería da a cada electrón menos energía de la que luego se lleva el cuanto de luz. El resto lo toma el electrón del calor del cristal: solo el que por azar lleva bastante impulso supera la colina.",
+        "numbers": "En el diodo azul medido, la batería dio 2,36 eV y la luz se llevó 2,65 eV; 0,29 eV vinieron del calor. Por lo general eso no enfría el diodo, pues muchos electrones caen sin dar luz y lo calientan. Pero en 2012 se midió en un diodo calentado, con una tensión diminuta, más potencia en forma de luz que la eléctrica que entraba.",
+        "switch": "También el transistor conmuta cuando una tensión rebaja una colina así:"
+      },
+      "symbols": {
+        "h": "constante de Planck",
+        "f": "frecuencia de la luz",
+        "c": "velocidad de la luz",
+        "lambda": "longitud de onda de la luz",
+        "Eg": "banda prohibida del cristal",
+        "k": "constante de Boltzmann",
+        "T": "temperatura del cristal, aquí 300 K",
+        "dlambda": "anchura del color a media altura",
+        "I": "corriente por el diodo",
+        "B": "corriente que pasaría sin ninguna colina",
+        "e": "carga elemental (como base de la potencia: el número 2,718)",
+        "U": "tensión en el diodo",
+        "U0": "tensión a la que empieza a lucir",
+        "Uf": "tensión que falta, en el modelo 0,33 V",
+        "h1": "h con un solo diodo",
+        "UN": "tensión de la fuente",
+        "R": "resistencia ante el diodo, 100 Ω",
+        "W": "función W de Lambert",
+        "I0": "corriente desde la que se considera encendido"
+      }
+    },
+    "checks": {
+      "cases": {
+        "led": {
+          "line": {
+            "title": "La recta por cuatro diodos",
+            "setting": "Tensiones medidas, en el diodo.",
+            "reads": "Universidad de California, Santa Bárbara, demostración 88.10: 1,06, 1,50, 1,78 y 2,36 V a 940, 660, 568 y 468 nm dan una pendiente de 6,410 · 10⁻³⁴ J·s.",
+            "why": "Comprueba la recta de la página: 6,42 frente a 6,41. Allí se redondearon antes las energías a tres cifras."
+          },
+          "circuit": {
+            "title": "Medido con la resistencia",
+            "setting": "Tensiones medidas, en diodo y resistencia juntos.",
+            "reads": "La misma demostración: medida en todo el circuito, 1,19, 1,50, 1,80 y 2,36 V, la pendiente es 5,79 · 10⁻³⁴ J·s, un 12 % demasiado pequeña.",
+            "why": "Comprueba lo que causa una resistencia medida a la vez: 5,81 frente a 5,79, de nuevo salvo el redondeo."
+          },
+          "green": {
+            "title": "El diodo verde solo",
+            "setting": "Verde, tensiones medidas.",
+            "reads": "La misma demostración: 568 nm y 2,85 · 10⁻¹⁹ J, es decir 1,78 V, dan 5,40 · 10⁻³⁴ J·s.",
+            "why": "Comprueba h con un solo diodo: 5,40, un 18 % demasiado pequeña."
+          },
+          "mean": {
+            "title": "La media de los cuatro",
+            "setting": "Tensiones medidas, en el diodo.",
+            "reads": "La misma demostración: la media de los cuatro valores es 5,48 · 10⁻³⁴ J·s, un 17 % demasiado pequeña.",
+            "why": "Comprueba la media de la página: 5,48. Más diodos no ayudan aquí si a todos les falta algo."
+          },
+          "width": {
+            "title": "La anchura del color",
+            "setting": "Diodo propio con 1,41 eV: luz de 870 nm.",
+            "reads": "NPTEL, lección sobre diodos luminosos: la anchura es 1,8 kT; para 870 nm y 300 K son 28,4 nm.",
+            "why": "Comprueba lo puro que es el color en el modelo: 28,3 nm. La página calcula con 1,795 en vez de 1,8."
+          },
+          "red": {
+            "title": "Rojo con una corriente habitual",
+            "setting": "Rojo a 3,6 V en la fuente: 19 mA.",
+            "reads": "Wikipedia, tabla de materiales: en los LED rojos hay entre 1,63 y 2,03 V, es decir 1,83 V en el centro.",
+            "why": "Comprueba el modelo muy por encima del primer brillo: 1,74 V. Se admite la mitad del intervalo, 0,20 V u 11 %."
+          }
+        }
+      },
+      "symbols": {
+        "led_h": "constante de Planck",
+        "led_e": "carga elemental",
+        "led_f": "frecuencia de la luz de un diodo",
+        "led_U": "tensión a la que empieza a brillar",
+        "led_bar": "media de las cuatro frecuencias y de las cuatro tensiones",
+        "led_h1": "h con un solo diodo",
+        "led_lambda": "longitud de onda de la luz",
+        "led_c": "velocidad de la luz",
+        "led_dlambda": "anchura del color a media altura",
+        "led_k": "constante de Boltzmann",
+        "led_T": "temperatura del cristal",
+        "led_Ur": "tensión en un diodo rojo"
+      }
+    }
+  }
+}

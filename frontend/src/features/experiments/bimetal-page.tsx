@@ -10,6 +10,7 @@ import { BimetalComputed, BimetalModel, BimetalTrick } from "./bimetal-sections"
 import { CoilView, SceneView } from "./bimetal-views";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/bimetal";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RestartButton, RunPauseButton } from "./play-controls";
@@ -73,6 +74,7 @@ export function BimetalPage() {
   return (
     <ExhibitFrame
       exhibit="bimetal"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.bimetal.at.strip")}</p>

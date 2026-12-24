@@ -1,0 +1,204 @@
+{
+  "experiments": {
+    "turing": {
+      "at": {
+        "tape": "Un ruban de papier traverse une petite machine. Il est divisé en cases, et chacune porte 0 ou 1. La machine ne voit jamais qu’une seule case. Elle peut écrire par-dessus, puis se déplacer d’une case vers la gauche ou vers la droite.",
+        "cards": "Ce qu’elle fait est écrit sur des cartes. Une carte a deux lignes, une pour le 0 et une pour le 1. Chaque ligne dit trois choses : ce qu’il faut écrire, dans quel sens aller et quelle carte vient ensuite. Deux cartes, donc quatre règles, forment déjà une machine.",
+        "real": "Alan Turing l’a imaginée en 1936 pour préciser ce que calculer veut dire. Autant qu’on sache, une telle machine, avec assez de cartes, de ruban et de temps, peut calculer tout ce qu’un ordinateur peut calculer. Un vrai ordinateur est seulement bien plus rapide et plus pratique, et sa mémoire est finie."
+      },
+      "view_tape": "Un ruban de cases portant 0 et 1, la tête sur une case, en dessous la carte qui est dans la machine",
+      "view_way": "Le ruban pas après pas, une ligne sous l’autre, les uns bien visibles, la tête d’une autre couleur",
+      "view_map": "Tableau des 20 736 machines à deux cartes, colorées selon leur nombre de pas",
+      "view_laps": "Quinze colonnes de plus en plus hautes : les uns au début de chaque tour, en dessous le reste de la division par 3",
+      "tape": {
+        "halt": "Arrêt",
+        "square": "Case {{at}} : {{symbol}}"
+      },
+      "play": {
+        "title": "Cartes, ruban et tête",
+        "hint": "Laissez tourner la machine ou avancez pas à pas. Avant le départ, un clic sur une case change le 0 en 1 et inversement.",
+        "step": "Un pas de plus",
+        "caption": "La tête lit la case encadrée. La carte en dessous dit ce qu’elle écrit, dans quel sens elle va et quelle carte suit ; la ligne en vigueur est éclairée.",
+        "way_caption": "Tout le chemin jusqu’ici : le ruban ligne après ligne, le temps descend. Les uns sont bien visibles, la tête a une autre couleur.",
+        "status": {
+          "start": "Prête : la carte A lit {{symbol}}.",
+          "running": "Pas {{step}} : la carte {{card}} lit {{symbol}}.",
+          "stopped": "Arrêtée. Pas : {{step}}, uns sur le ruban : {{ones}}.",
+          "off": "Pas {{step}} : le ruban de cette page finit ici. Cela ne dit pas si la machine s’arrêterait un jour."
+        },
+        "machine": "Machine",
+        "machines": {
+          "two": "Record à 2 cartes",
+          "three": "Record à 3 cartes",
+          "four": "Record à 4 cartes",
+          "five": "Record à 5 cartes",
+          "next": "Compter un de plus",
+          "sum": "Additionner",
+          "copy": "Recopier",
+          "trail": "Trace sans fin",
+          "antihydra": "Antihydra",
+          "own": "Votre propre machine"
+        },
+        "about": {
+          "two": "Quatre règles et un ruban vide. Aucune machine à deux cartes ne dure plus longtemps, sauf si elle ne s’arrête jamais.",
+          "three": "21 pas, c’est le maximum avec trois cartes. Il reste cinq uns ; d’autres arrivent à six, mais finissent plus tôt.",
+          "four": "107 pas et 13 uns : avec quatre cartes, aucune machine qui s’arrête ne fait mieux.",
+          "five": "Dix règles. Pour cette machine, il faut la vitesse la plus élevée.",
+          "next": "Une seule carte. Le ruban porte 1011, soit 11 en binaire. À la fin, il porte 1100, soit 12.",
+          "sum": "Deux traits, un vide, trois traits. À la fin, il y en a cinq côte à côte.",
+          "copy": "Trois traits. La machine les récrit à droite, avec un vide entre les deux.",
+          "trail": "Une seule carte, et sur un ruban vide sa deuxième ligne n’a jamais son tour.",
+          "antihydra": "Six cartes. Personne ne sait si cette machine s’arrête un jour.",
+          "own": "Votre propre machine. S’arrêtera-t-elle un jour ?"
+        },
+        "rate": "Pas par seconde",
+        "rate_most": "10 millions",
+        "ask": "S’arrête-t-elle un jour ?",
+        "steps": "Pas",
+        "ones": "Uns",
+        "squares": "Cases",
+        "squares_note": "que la tête a lues"
+      },
+      "verdict": {
+        "stops": "Oui. Pas jusqu’à l’arrêt : {{steps}}.",
+        "no_stop": "Non, jamais. Aucune carte à laquelle elle peut arriver ne porte H.",
+        "round": "Non, jamais. Après le pas {{from}}, tout revient exactement pareil, tous les {{period}} pas.",
+        "right": "Non, jamais. Après le pas {{from}}, son chemin se répète, chaque fois plus à droite. Pas : {{period}}, cases : {{shift}}.",
+        "left": "Non, jamais. Après le pas {{from}}, son chemin se répète, chaque fois plus à gauche. Pas : {{period}}, cases : {{shift}}.",
+        "unknown": "La page ne peut pas le dire. En {{look}} pas, la machine ne s’est pas arrêtée, et son chemin ne s’est pas répété."
+      },
+      "cards": {
+        "title": "Les cartes",
+        "how": "Avant les deux-points, ce que la tête lit ; après, ce qu’elle écrit, dans quel sens elle va et quelle carte suit. H veut dire arrêt.",
+        "rule": "Carte {{card}}, lit {{symbol}} : {{rule}}",
+        "change": "Changer la règle : carte {{card}}, lit {{symbol}}",
+        "write": "Écrit",
+        "move": "Va",
+        "left": "← à gauche",
+        "right": "à droite →",
+        "next": "Carte suivante",
+        "count": "Nombre de cartes"
+      },
+      "map": {
+        "title": "Toutes les machines à deux cartes",
+        "hint": "Chaque point est l’une des 20 736 machines, lancée sur un ruban vide. Cliquez sur l’une d’elles ou choisissez selon le nombre de pas.",
+        "caption": "En largeur, les 144 possibilités de la carte A ; en hauteur, celles de la carte B. Plus la couleur est forte, plus la machine tourne longtemps. Vide veut dire qu’elle ne s’arrête jamais.",
+        "kinds": "Pas jusqu’à l’arrêt : nombre de machines",
+        "never": "jamais",
+        "stops": "Celle-ci s’arrête. Pas : {{steps}}.",
+        "runs_on": "Celle-ci ne s’arrête jamais.",
+        "take": "La mettre en haut"
+      },
+      "records": {
+        "cards": "Cartes",
+        "machines": "Machines",
+        "steps": "Pas",
+        "ones": "Uns",
+        "caption": "Les records démontrés sur un ruban vide. Ce n’est pas toujours la même machine qui fait le plus de pas et qui laisse le plus de uns."
+      },
+      "model": {
+        "intro": "Chaque ligne d’une carte fixe trois choses : 0 ou 1, gauche ou droite, et l’une des n cartes ou H pour l’arrêt. On en tire le nombre de machines possibles :",
+        "count": "Chacune des 2n règles a 2 · 2 · (n + 1) possibilités, et toutes les règles se combinent librement.",
+        "count_numbers": "Cela fait 64 machines à une carte, 20 736 à deux et plus de 63 billions à cinq. Si l’on ne compte qu’une fois les règles qui mènent à l’arrêt, puisque le reste n’importe plus, il y en a encore 16 679 880 978 201 à cinq cartes.",
+        "longest": "Parmi toutes les machines à n cartes qui s’arrêtent un jour sur un ruban vide, l’une dure le plus longtemps. S(n) est le nombre de ses pas. Une machine qui dure plus longtemps ne s’arrête jamais.",
+        "records": "Pour deux cartes, cette page fait le calcul elle-même : 9784 machines s’arrêtent, aucune après plus de six pas, et pour les 10 952 autres il est démontré qu’elles ne le font jamais. Pour quatre cartes, la démonstration date de 1983, pour cinq de 2024 seulement. Un groupe ouvert sur internet, bbchallenge, a examiné pour cela 181 385 789 machines et fait vérifier sa démonstration par un programme. Personne ne connaît S(6). Une tour de 65 536 deux, chacun exposant du précédent, reste petite à côté.",
+        "repeats": "Une machine ne s’arrête sûrement jamais si son chemin revient : la même carte, et les mêmes signes sur toutes les cases que la tête a vues entre-temps, peut-être décalés de d cases. Si le ruban au-delà est vide les deux fois, la même chose se reproduit sans cesse.",
+        "repeats_numbers": "La « trace sans fin » se répète déjà après un seul pas, une case plus à droite. D’autres machines ne s’arrêtent jamais et ne se répètent pourtant jamais exactement. Il leur faut d’autres démonstrations.",
+        "laps_intro": "Comment dix règles tiennent-elles 47 millions de pas ? La tête va et vient sur un bloc qui grandit en même temps. Quand la carte A arrive sur la case vide à sa gauche, un nouveau tour commence :",
+        "laps": "On divise le nombre de uns par 3. S’il reste 0 ou 1, le bloc s’allonge d’environ deux tiers. S’il reste 2, la machine s’arrête.",
+        "laps_caption": "Les tours de la machine record à cinq cartes. Au-dessus des colonnes, le nombre de uns (échelle logarithmique) ; en dessous, le reste de la division par 3.",
+        "laps_numbers": "Quatorze fois, elle continue ; il y a alors 12 284 uns, et il reste 2. À lui seul, le tour d’avant demande 30 196 527 pas. En tout, cela fait 47 176 870, et 4098 uns restent sur le ruban. Heiner Marxen et Jürgen Buntrock ont trouvé cette machine en 1989.",
+        "hydra": "« Antihydra », avec six cartes, fonctionne de façon semblable. Ici, un nombre est sans cesse multiplié par 3/2 et arrondi vers le bas, en partant de 8. La machine s’arrête exactement si, à un moment, il y a eu plus de deux fois plus d’impairs que de pairs.",
+        "hydra_numbers": "Parmi les 1000 premiers de ces nombres, 501 sont impairs et 499 pairs. On suppose que cela continue à peu près ainsi et que la machine ne s’arrête jamais. Personne n’a encore pu le démontrer (en mars 2026).",
+        "history": "Turing a démontré en 1936 qu’aucune machine ne peut dire de chaque autre si elle donnera des chiffres sans fin. Il n’a rien écrit sur l’arrêt ; c’est Martin Davis qui a posé la question comme « problème de l’arrêt » dans les années 1950. Tibor Radó en a fait un jeu en 1962, le « castor affairé » : qui laisse, avec n cartes, le plus de uns sur le ruban avant que la machine s’arrête ? Le mot carte est aussi de lui. D’autres parlent d’états."
+      },
+      "computed": {
+        "system": "Trois choses seulement changent : la carte qui est dans la machine, la place de la tête et ce qui est écrit sur le ruban. Un pas consulte la carte et change les trois :",
+        "step": "δ désigne les cartes : à chaque carte et à chaque signe lu correspondent ce qui est écrit, le sens du déplacement et la carte qui suit. Ce ne sont que des nombres entiers ; rien n’est arrondi.",
+        "fast": "À la vitesse la plus élevée, la page fait jusqu’à dix millions de pas par seconde, vraiment l’un après l’autre. La machine record à cinq cartes arrive ainsi au bout en cinq secondes environ sur un appareil rapide. L’image garde au plus 200 lignes et en supprime une sur deux quand il y en a davantage. Le ruban va jusqu’à 16 384 cases de chaque côté. Pour « S’arrête-t-elle un jour ? », la page regarde 2000 pas.",
+        "left_out": "Laissés de côté : les machines de Turing lui-même, avec davantage de signes ; sa machine universelle, qui imite toute autre machine dont les cartes sont écrites sur son ruban ; les démonstrations pour les machines difficiles à cinq cartes ; et tout ce dont un vrai ordinateur a encore besoin."
+      },
+      "sweet": {
+        "suppose": "Supposons qu’il existe une examinatrice : une machine qui dise de chaque machine, sans se tromper, si elle s’arrête. On écrit les cartes de l’autre sur son ruban, et au bout d’un temps fini elle répond.",
+        "contrary": "On peut alors construire avec elle une machine rebelle. Elle aussi reçoit des cartes sur son ruban. Elle demande à l’examinatrice si la machine qui a ces cartes s’arrête quand elle lit ses propres cartes, puis elle fait le contraire. Que se passe-t-il si l’on donne à la machine rebelle ses propres cartes ?",
+        "stops": {
+          "says": "L’examinatrice dit : « Elle s’arrête. »",
+          "does": "La machine rebelle continue sans fin."
+        },
+        "runs": {
+          "says": "L’examinatrice dit : « Elle ne s’arrête jamais. »",
+          "does": "La machine rebelle s’arrête."
+        },
+        "wrong": "Réponse fausse",
+        "caption": "La machine rebelle lit ses propres cartes. Quoi que dise l’examinatrice, ce n’est pas vrai.",
+        "so": "Les deux réponses sont fausses, donc l’examinatrice ne peut pas exister. La lenteur des ordinateurs n’y est pour rien : aucun programme ne peut dire de tous les programmes s’ils s’arrêteront un jour.",
+        "still": "Pour des machines particulières, c’est pourtant possible. Si le ruban est vide au départ, cette page le sait pour toutes celles à deux cartes, et on le sait depuis 2024 pour toutes celles à cinq cartes. Il n’y a simplement pas de méthode qui marche toujours, et dès six cartes la réponse reste ouverte pour certaines."
+      },
+      "symbols": {
+        "N": "nombre de machines à n cartes",
+        "n": "nombre de cartes",
+        "S": "pas de la machine qui dure le plus longtemps et s’arrête quand même",
+        "sM": "pas de la machine M jusqu’à l’arrêt",
+        "E": "toutes les machines à n cartes qui s’arrêtent sur un ruban vide",
+        "q": "carte dans la machine après t pas",
+        "x": "case où se trouve la tête après t pas",
+        "b": "signe sur la case x après t pas, 0 ou 1",
+        "pd": "après tant de pas tout revient, décalé de tant de cases (0 aussi)",
+        "C": "la carte A lit la case vide à gauche d’un bloc de m uns ; le reste du ruban est vide",
+        "k": "nombre entier, 0, 1, 2 …",
+        "H": "arrêt",
+        "m": "le nombre avant le calcul ; m₀ est le premier",
+        "floor": "arrondi vers le bas à un nombre entier",
+        "delta": "les cartes sous forme de tableau",
+        "wd": "signe écrit, et sens : −1 à gauche, 1 à droite"
+      }
+    },
+    "checks": {
+      "cases": {
+        "turing": {
+          "two": {
+            "title": "Deux cartes : 6 pas au plus",
+            "setting": "Record à 2 cartes.",
+            "reads": "Parmi les machines à deux cartes qui s’arrêtent sur un ruban vide, aucune ne fait plus de 6 pas (bbchallenge, d’après Radó 1962).",
+            "why": "Vérifie le tableau de toutes les machines : la page fait tourner les 20 736 et prend la plus longue qui s’arrête."
+          },
+          "three": {
+            "title": "Trois cartes : 21 pas",
+            "setting": "Record à 3 cartes.",
+            "reads": "Lin et Radó ont démontré en 1965 que 21 pas sont le maximum avec trois cartes.",
+            "why": "Vérifie un parcours court, pas à pas jusqu’à l’arrêt."
+          },
+          "four": {
+            "title": "Quatre cartes : 107 pas",
+            "setting": "Record à 4 cartes.",
+            "reads": "Allen Brady a démontré en 1983 qu’avec quatre cartes il y a au plus 107 pas.",
+            "why": "Vérifie un parcours plus long, où la tête fait souvent demi-tour."
+          },
+          "five": {
+            "title": "Cinq cartes : 47 176 870 pas",
+            "setting": "Record à 5 cartes.",
+            "reads": "Le groupe bbchallenge a démontré en 2024 qu’aucune machine à cinq cartes qui s’arrête ne fait plus de 47 176 870 pas.",
+            "why": "Vérifie les tours de la partie mathématique : additionnés, ils doivent donner le record. Sur la page, la machine tourne vraiment, pas à pas."
+          },
+          "copy": {
+            "title": "Recopier deux traits",
+            "setting": "Recopier, avec deux traits sur le ruban.",
+            "reads": "Wikipédia donne le parcours : 16 lignes du départ à l’arrêt. Entre elles, il y a 15 pas.",
+            "why": "Vérifie une machine qui fait quelque chose d’utile, à partir d’un ruban portant des uns."
+          },
+          "count": {
+            "title": "16,7 billions de machines",
+            "setting": "Cinq cartes.",
+            "reads": "Si l’on ne compte qu’une fois chaque règle qui mène à l’arrêt, il y a 16 679 880 978 201 machines à cinq cartes (bbchallenge).",
+            "why": "Vérifie la formule du nombre de machines selon la deuxième façon de compter."
+          }
+        }
+      },
+      "symbols": {
+        "turing_S": "pas de la machine à n cartes qui dure le plus longtemps et s’arrête",
+        "turing_sM": "pas de la machine M jusqu’à l’arrêt",
+        "turing_n": "nombre de cartes"
+      }
+    }
+  }
+}

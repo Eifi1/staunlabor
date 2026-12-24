@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "dice": {
+      "at": {
+        "dice": "Cuatro dados con números extraños: A muestra cuatro veces el 4 y dos el 0, B el 3 en todas sus caras, C dos veces el 6 y cuatro el 2, D tres veces el 5 y tres el 1. Cada jugador elige un dado, ambos tiran y gana el número más alto.",
+        "second": "Deje que su adversario elija primero y tome después el suyo: ganará dos partidas de cada tres, sea cual sea el dado que él haya tomado.",
+        "circle": "No hay un dado mejor. A vence a B, B vence a C, C vence a D… y D vence a A."
+      },
+      "view": "Los dos dados de la última partida con el número que queda arriba, debajo sus seis caras, y las últimas partidas como puntos",
+      "view_you": "Usted: {{die}}",
+      "view_them": "Adversario: {{die}}",
+      "play": {
+        "title": "Tirar",
+        "hint": "Elija su dado; su adversario elige después. Juegue una partida, diez o cien: ambos tiran una vez y gana el número más alto. «Nuevas partidas» empieza de nuevo con otros números aleatorios; las mismas partidas salen siempre igual.",
+        "yours": "Su dado",
+        "theirs": "Dado de su adversario",
+        "counter": "Su adversario toma {{against}}, el dado que más a menudo vence a {{die}}.",
+        "chosen": "Usted le ha dado {{against}} a su adversario. Por sí mismo habría tomado {{best}}, el dado que más a menudo vence a {{die}}.",
+        "roll_one": "Jugar {{batch}} partida",
+        "roll_other": "Jugar {{batch}} partidas",
+        "new": "Nuevas partidas",
+        "caption": "Serie {{run}}: la última partida, bajo cada dado sus seis caras. Los puntos: las últimas {{strip}} partidas, rellenos donde ganó su adversario. Esquemático.",
+        "waiting": "Su dado {{die}} contra el {{against}} de su adversario. Tire.",
+        "status": "Partida {{game}}: usted {{mine}}, su adversario {{theirs}}. Ganadas hasta ahora: usted {{you}}, su adversario {{them}}.",
+        "expected": "A trazos en el gráfico: la probabilidad p de que su adversario gane una partida, y un error estándar por encima y por debajo."
+      },
+      "figures": {
+        "games": "Partidas N",
+        "you": "Ganadas por usted",
+        "them": "Ganadas por su adversario",
+        "share": "Parte del adversario (%)",
+        "expected": "Esperado p (%)",
+        "error": "Error estándar (puntos)"
+      },
+      "chart": {
+        "hint": "La parte de las partidas que ha ganado su adversario, tras cada partida, frente al número de partidas (logarítmico). Cuando la respuesta está a la vista: la probabilidad p, a trazos, y un error estándar a cada lado, que se estrecha con la raíz de las partidas.",
+        "share": "Parte del adversario",
+        "chance": "p",
+        "upper": "p + σ",
+        "lower": "p − σ",
+        "games": "Partidas N",
+        "value": "Ganadas por el adversario (%)"
+      },
+      "pairs": {
+        "title": "Todos los pares",
+        "hint": "Con qué frecuencia el dado de la izquierda vence al de arriba, contado sobre todos los pares de caras. En negrita: donde gana más a menudo de lo que pierde; sombreado: el par que está jugando.",
+        "each": "Dados por jugador",
+        "one": "Uno",
+        "two": "Dos, sumados",
+        "corner": "↓ vence a →",
+        "table": "Probabilidad de que el dado de la fila venza al dado de la columna",
+        "level_one": "Ningún par de dados comparte un número: ninguna partida acaba en empate.",
+        "level_two": "Empate donde ambas sumas son iguales: A contra C en {{ac}} de los pares, B contra D en {{bd}}."
+      },
+      "model": {
+        "intro": "Una partida: ambos tiran una vez y gana el número más alto. Cada una de las seis caras de un dado sale igual de a menudo, y los dos dados caen con independencia uno del otro. Así, cada uno de los 6 · 6 = 36 pares de caras es igual de probable, y la probabilidad de que un dado gane es la parte de los pares que gana.",
+        "count": "Se cuentan los pares en los que X muestra más que Y y se divide entre 36.",
+        "circle": "Alrededor del círculo: A gana siempre que muestra su 4; B, siempre que C muestra un 2; C siempre con su 6, y con su 2 frente al 1; D siempre con su 5, y con su 1 frente al 0. Cada vez 24 de los 36 pares, dos tercios.",
+        "across": "A través del círculo: C vence a A en 20 de los 36 pares, 5/9; B y D ganan la mitad cada uno.",
+        "level": "Ningún par de dados comparte un número, así que ninguna partida acaba en empate: lo que uno no gana, lo gana el otro.",
+        "tally": "Tras N partidas, la parte que ha ganado su adversario se dispersa en torno a p con el error estándar σ de la distribución binomial: 4,7 puntos porcentuales tras 100 partidas, 1,5 tras 1000. Una partida no dice nada; cien dicen mucho."
+      },
+      "symbols": {
+        "chance": "probabilidad de que el dado X muestre más que el dado Y en una partida",
+        "x": "número de la cara i de X",
+        "y": "número de la cara j de Y",
+        "bracket": "1 donde se cumple la condición, si no 0",
+        "dice": "los cuatro dados, con los números de arriba",
+        "share": "parte de las N partidas que ha ganado su adversario",
+        "wins": "partidas que ha ganado su adversario",
+        "games": "partidas jugadas",
+        "p": "probabilidad de que su adversario gane una partida",
+        "sigma": "error estándar de esa parte"
+      },
+      "computed": {
+        "system": "Aquí nada se mueve según una ecuación diferencial: la página cuenta los pares de caras, en números enteros; con dos dados por jugador, los 6⁴ = 1296 pares de sumas. Así cada probabilidad es una fracción exacta.",
+        "random": "Las partidas salen de un generador aleatorio con semilla (Mulberry32, con números enteros de 32 bits). La partida i toma los números 2i y 2i + 1, el primero para su dado y el segundo para el de su adversario. La misma semilla da las mismas partidas en su navegador, en el núcleo de cálculo de la página y en sus pruebas; «Nuevas partidas» toma la siguiente.",
+        "face": "El número u se convierte en la cara que queda arriba: la que está en el lugar ⌊6u⌋ + 1 de las seis.",
+        "a": "número que queda arriba",
+        "u": "número del generador aleatorio, de 0 a menos de 1",
+        "x": "número de la cara k del dado",
+        "check": "Las pruebas de la página vuelven a contar cada par de caras uno por uno, en fracciones exactas, con uno y con dos dados por jugador. En mil partidas de cada dado contra el que lo vence, desde diez semillas, comprueban que la parte queda a menos de tres errores estándar de dos tercios. Se calcula en su navegador, con las mismas fórmulas que en el núcleo de cálculo de la página.",
+        "left_out": "Se omite: dados que no caen de forma justa y una mano que tira de forma desigual. Y qué dado tomar cuando ambos eligen a la vez en lugar de uno tras otro: eso es un juego de estrategia aparte."
+      },
+      "sweet": {
+        "circle": "El truco: «vence a» da la vuelta en círculo, como en piedra, papel o tijera. A vence a B, B a C, C a D y D a A, cada vez dos de cada tres. Por eso no hay un dado mejor: tome el que tome su adversario, el anterior en el círculo lo vence. Quien elige segundo, gana.",
+        "grid_hint": "Los 36 pares de caras: arriba su dado, a la izquierda el de su adversario, cada par igual de probable. Rellenos: los pares que gana su adversario.",
+        "grid": "Los 36 pares de caras de {{die}} y {{against}}, rellenos donde gana {{against}}",
+        "grid_count": "{{against}} gana {{wins}} de los 36 pares contra {{die}}; {{die}} gana {{losses}}.",
+        "average": "Media de {{die}}",
+        "averages": "No es cuestión de la media: A muestra de media 2,67, lo menos, y aun así vence a B con su 3 dos veces de cada tres. C muestra de media lo más, 3,33, y pierde contra B. No cuenta cuánto muestra un dado, sino con qué frecuencia muestra más que el otro.",
+        "two": "Si ambos tiran dos dados y los suman, el círculo desaparece. B y D vencen ahora a A, 5/9 cada uno; C vence a B y a D, 5/9 cada uno, y a A en 11/27 de los pares, frente a 16/81 para A; los 32/81 restantes son empates, como la mitad de las partidas de B contra D. Ahora C vence a todos los demás dados y A pierde contra todos. Ponga la tabla de arriba en dos dados."
+      }
+    },
+    "checks": {
+      "cases": {
+        "dice": {
+          "a_beats_b": {
+            "title": "A contra B",
+            "setting": "Usted toma B, su adversario A.",
+            "reads": "B muestra el 3 en todas sus caras. Así que A gana siempre que muestra su 4: en cuatro caras de seis, P = 4/6 = 2/3.",
+            "why": "Comprueba la flecha más simple del círculo. La página cuenta los 36 pares de caras y A gana 24; las fuentes dan 2/3, una apuesta de 2 a 1."
+          },
+          "d_beats_a": {
+            "title": "D contra A cierra el círculo",
+            "setting": "Usted toma A, su adversario D: el dado con el que empieza la página y el que lo vence.",
+            "reads": "El 5 de D vence a todas las caras de A, su 1 solo al 0: 3/6 + 3/6 · 2/6 = 2/3.",
+            "why": "Comprueba la flecha que cierra el círculo, una de dos partes: los 18 pares del 5 y los 6 pares del 1 frente al 0, juntos 24 de los 36."
+          },
+          "c_beats_a": {
+            "title": "A través del círculo: C contra A",
+            "setting": "Usted toma A, su adversario C.",
+            "reads": "El 6 de C vence a todas las caras de A, su 2 solo al 0: 2/6 + 4/6 · 2/6 = 5/9. Así que A gana 4/9.",
+            "why": "Comprueba un par que no está en el círculo: C vence a A, pero por menos que en el círculo, en 20 en lugar de 24 de los 36 pares."
+          },
+          "b_against_d": {
+            "title": "B y D son igual de fuertes",
+            "setting": "Usted toma D, su adversario B.",
+            "reads": "El 3 de B vence al 1 de D y pierde contra su 5. Así que B gana cuando D muestra el 1: en tres caras de seis, 1/2.",
+            "why": "Comprueba el segundo par a través del círculo: ninguno gana más a menudo, cada uno 18 de los 36 pares."
+          },
+          "two_dice": {
+            "title": "Dos dados por jugador: B vence a A",
+            "setting": "Usted toma A, su adversario B; la tabla con dos dados por jugador, sumados.",
+            "reads": "Dos B suman siempre 6. Dos A suman 0, 4 u 8, y solo el 8 vence al 6: cuando ambos A muestran su 4, 4/6 · 4/6 = 4/9. Así que B gana 5/9.",
+            "why": "Comprueba cómo suma la página dos dados: con un dado por jugador A vence a B, con dos B vence a A; la flecha se invierte. La misma nota de la fuente dice que dos A nunca vencen a dos C; contados, lo hacen en 256 de los 1296 pares, 16/81, cuando ambos A muestran su 4 y ambos C su 2."
+          },
+          "seeded_run": {
+            "title": "Mil partidas",
+            "setting": "Usted toma A, su adversario D, mil partidas, semilla 1970.",
+            "reads": "Su adversario gana cada partida con p = 2/3. Por eso la parte de N partidas se dispersa en torno a p con el error estándar √(p·(1 − p)/N), 1,49 puntos porcentuales en mil partidas.",
+            "why": "Comprueba las partidas que juega la página: su adversario gana 637 de las mil, 63,7 %, 2,0 errores estándar por debajo de 2/3. Se permiten tres, 6,71 % de 2/3. Un generador aleatorio que favoreciera una cara de los dados fallaría aquí.",
+            "step": "Las fuentes dan la media n·p y la varianza n·p·(1 − p) de la distribución binomial, y el error estándar σ/√N de una media de N valores. Una partida cuenta 1 si gana su adversario, si no 0: media p, dispersión σ = √(p·(1 − p)). La parte de partidas ganadas es la media de N valores así. Solo en unas tres series de cada mil se aleja más de tres errores estándar; esa es la desviación permitida, 3·√(2/9)/√1000 dividido entre 2/3 = 6,71 %."
+          }
+        }
+      },
+      "symbols": {
+        "dice_chance": "probabilidad de que el dado X muestre más que el dado Y en una partida",
+        "dice_face": "parte de las caras de X que muestran el número x",
+        "dice_two_b": "suma de los números de dos dados B",
+        "dice_two_a": "suma de los números de dos dados A",
+        "dice_share": "parte de las N partidas que ha ganado el adversario",
+        "dice_wins": "partidas que ha ganado el adversario",
+        "dice_games": "partidas jugadas",
+        "dice_p": "probabilidad de que el adversario gane una partida",
+        "dice_error": "error estándar de la parte"
+      }
+    }
+  }
+}

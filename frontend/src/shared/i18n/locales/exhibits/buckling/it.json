@@ -1,0 +1,174 @@
+{
+  "experiments": {
+    "buckling": {
+      "at": {
+        "ruler": "Un sottile righello d’acciaio sta in piedi, incastrato in basso, con un piattino sulla sua estremità superiore. Si aggiungono pesi, uno dopo l’altro.",
+        "snap": "Non succede niente, non succede niente: il righello resta dritto. Poi, a un certo peso, si incurva di lato, molto e di colpo.",
+        "stiff": "Quanto regge non dipende da quanto è resistente l’acciaio, ma da quanto è rigido il righello: da quanto è spesso e da quanto è lungo."
+      },
+      "view": "Il righello di lato con i pesi sulla sua estremità superiore; i pesi si possono trascinare in basso per aggiungerne",
+      "ends": {
+        "clamped_free": "Incastrato, libero",
+        "pinned_pinned": "Cerniera, cerniera",
+        "clamped_clamped": "Incastrato, incastrato"
+      },
+      "play": {
+        "title": "Caricare il righello",
+        "hint": "Trascini i pesi in basso o sposti il cursore per aggiungerne, e scelga come sono tenute le estremità. Quando il righello è sbandato, «Spingere» lo manda dall’altra parte.",
+        "ends": "Estremità: in basso, in alto",
+        "load": "Peso in cima",
+        "load_hint": "Il peso appoggiato sull’estremità superiore. Quando il righello è sbandato, un segno mostra il carico critico.",
+        "mark": "Euler",
+        "push": "Spingere",
+        "unload": "Togliere tutto",
+        "straight": "Il righello sta dritto.",
+        "bowed": "Il righello è sbandato: sporge di {{cm}} cm di lato.",
+        "caption": "Un righello d’acciaio lungo {{length}} cm, largo {{width}} mm e spesso {{thickness}} mm, di lato; tratteggiato, dove sta dritto. Tenuto in alto, la sua estremità scende in una guida."
+      },
+      "figures": {
+        "critical": "Carico critico",
+        "ratio": "Quota del carico critico",
+        "sideways": "Di lato",
+        "drop": "Estremità più bassa di"
+      },
+      "grid": {
+        "title": "L’autovalore su una griglia",
+        "hint": "La pagina taglia il righello in pezzi e trova il carico critico come il più piccolo autovalore di un’equazione matriciale. Più pezzi, più vicino al valore di Euler.",
+        "pieces": "Pezzi",
+        "pieces_hint": "In quanti pezzi è tagliato il righello.",
+        "first": "Sulla griglia",
+        "euler": "Secondo Euler",
+        "gap": "Sotto il valore di Euler di",
+        "second": "Secondo autovalore / primo",
+        "chart_hint": "Il carico critico della griglia come quota di quello di Euler, secondo il numero di pezzi.",
+        "chart_share": "Griglia / Euler"
+      },
+      "change": {
+        "title": "Cambiare il righello",
+        "hint": "L’acciaio resta (200 GPa); cambiano le sue misure. Sotto, il carico critico per ogni modo di tenerlo.",
+        "length": "Lunghezza",
+        "length_hint": "La lunghezza libera sopra l’incastro.",
+        "width": "Larghezza",
+        "width_hint": "Di traverso al righello; si piega attorno al suo lato sottile.",
+        "thickness": "Spessore",
+        "thickness_hint": "Il lato sottile: conta al cubo.",
+        "moment": "Momento d’inerzia I",
+        "stiffness": "Rigidezza EI"
+      },
+      "model": {
+        "intro": "Un righello dritto sotto un carico lungo il suo asse è in equilibrio. La domanda è se possa esserlo anche uno piegato. Piegato di lato di w, il carico lo piega ancora con il suo braccio P·w; la rigidezza EI del righello lo raddrizza.",
+        "balance": "Sotto un certo carico la rigidezza vince qualunque sia la forma, e il righello dritto è l’unico equilibrio. A quel carico, il carico critico di Euler, anche un righello piegato è in equilibrio: il righello sbanda.",
+        "euler": "Il carico critico cresce con la rigidezza e cala con il quadrato della lunghezza che si piega.",
+        "factor": "Come sono tenute le estremità fissa quella lunghezza: il coefficiente di lunghezza libera K vale 2 incastrato in basso e libero in alto, 1 con cerniere a entrambe le estremità, ½ incastrato a entrambe. Così il righello di 30 cm regge 596 g incastrato in basso, quattro volte tanto con le cerniere, 2,39 kg, e sedici volte incastrato a entrambe le estremità, 9,54 kg.",
+        "moment": "Il righello si piega attorno al suo lato sottile: il suo momento d’inerzia cresce con il cubo dello spessore. Spesso il doppio, regge otto volte il carico; lungo il doppio, un quarto.",
+        "beyond": "Oltre il carico critico il righello si piega molto: l’elastica di Euler, esatta per qualunque flessione. Già il 2 % sopra il carico critico, la cima del righello incastrato sporge di 7,5 cm di lato, inclinata di 23° rispetto alla verticale.",
+        "elastica": "Di quanto il carico supera quello critico fissa di quanto ruota il righello dove non si piega: alla sua estremità superiore libera, alle cerniere o tra le sue curve."
+      },
+      "symbols": {
+        "p_cr": "carico critico",
+        "e": "modulo di Young, acciaio 200 GPa",
+        "i": "momento d’inerzia della sezione",
+        "k_factor": "coefficiente di lunghezza libera",
+        "l": "lunghezza del righello",
+        "b": "larghezza",
+        "h": "spessore",
+        "p": "carico sull’estremità superiore",
+        "k_integral": "integrale ellittico completo di prima specie",
+        "k_modulus": "modulo",
+        "alpha": "angolo rispetto al carico dove il righello non si piega",
+        "w": "flessione laterale",
+        "x": "altezza lungo il righello",
+        "ei": "rigidezza flessionale",
+        "w_nodes": "le flessioni nei nodi della griglia",
+        "a_matrix": "matrice di flessione",
+        "b_matrix": "matrice del carico"
+      },
+      "computed": {
+        "system": "La flessione w di un righello sotto un carico lungo il suo asse segue un’equazione, con condizioni alle sue due estremità: né flessione né pendenza in un incastro, né flessione né momento in una cerniera, né momento né taglio a un’estremità libera. Solo per certi carichi ha una soluzione diversa da w = 0: quei carichi sono i suoi autovalori, e il più piccolo è il carico critico.",
+        "beam": "La rigidezza del righello contro la sua flessione, e il carico che fa della flessione altra flessione.",
+        "grid": "La pagina taglia il righello in N pezzi. Ogni derivata diventa una differenza tra nodi vicini, e l’equazione un’equazione matriciale per le flessioni nei nodi:",
+        "matrix": "A dalla flessione, B dal carico; i carichi P che ammettono una flessione w ≠ 0 sono gli autovalori.",
+        "gap": "Quanti autovalori stanno sotto un carico lo conta l’eliminazione di A − P·B: tanti pivot negativi quanti ne incontra. Dimezzato 64 volte, ogni autovalore è fissato. La griglia resta un po’ sotto il valore di Euler, e lo scarto scende a un quarto ogni volta che i pezzi raddoppiano: un quinto di punto percentuale con 10 pezzi, 5 milionesimi con 200, per il righello incastrato in basso. Il suo secondo autovalore è la forma successiva, con una curva in più: nove volte il carico incastrato in basso, quattro volte con le cerniere.",
+        "elastica": "Oltre il carico critico la pagina disegna l’elastica con integrali ellittici, calcolati nel Suo browser con le stesse formule del motore di calcolo della pagina; un test percorre la stessa flessione con Runge–Kutta e arriva alla stessa estremità superiore.",
+        "left_out": "Tralasciato: un righello mai del tutto dritto e un carico mai del tutto centrato – un righello vero comincia a piegarsi un po’ prima del carico critico, e il suo difetto sceglie il lato; qui lo sceglie la pagina. Il peso proprio del righello, che abbassa un po’ il carico critico; l’acciaio che cede, così che un righello molto piegato resta storto; il suo accorciamento in lunghezza. Acciaio da 200 GPa, 30 cm, largo 25 mm, spesso 0,8 mm."
+      },
+      "sweet": {
+        "straight": "Il trucco: sotto il carico critico il righello non si piega affatto – non un po’, affatto. Non si indebolisce mentre i pesi si accumulano; la forma dritta è semplicemente il suo unico equilibrio. Al carico critico ne compare un secondo accanto, piegato, e quello dritto non regge più.",
+        "far": "E l’equilibrio piegato sta subito lontano: il 2 % sopra il carico critico la cima sporge di 7,5 cm di lato, il 10 % sopra di 15 cm, metà del righello. Per questo il righello sembra scattare, anche se si piega soltanto.",
+        "chart_hint": "Quanto sporge il righello, secondo il peso in cima: per niente fino al carico critico, poi di colpo molto, da una parte o dall’altra.",
+        "right": "piegato a destra",
+        "left": "piegato a sinistra",
+        "straight_line": "dritto",
+        "sideways": "Di lato",
+        "stiff": "Non decide quanto è resistente l’acciaio, ma quanto è rigido: il carico critico cresce con il cubo dello spessore e cala con il quadrato della lunghezza. Un righello spesso la metà regge un ottavo."
+      }
+    },
+    "checks": {
+      "cases": {
+        "buckling": {
+          "clamped_free": {
+            "title": "Incastrato in basso, libero in alto",
+            "setting": "Il righello della pagina incastrato in basso, libero in alto; la griglia più fine, 200 pezzi.",
+            "reads": "Il carico critico di Euler con il coefficiente di lunghezza libera K = 2: il righello si piega come metà di una colonna con cerniere lunga il doppio.",
+            "why": "Verifica l’autovalore della pagina rispetto a quello di Euler: 5,8487 N, 596 g; la griglia resta 5 milionesimi sotto."
+          },
+          "pinned_pinned": {
+            "title": "Cerniere a entrambe le estremità",
+            "setting": "Il righello della pagina con cerniere a entrambe le estremità; 200 pezzi.",
+            "reads": "Il carico critico di Euler con K = 1: il righello si piega in una mezza onda.",
+            "why": "Verifica le condizioni delle cerniere nella griglia: quattro volte il carico del righello incastrato in basso, 23,395 N; la griglia 21 milionesimi sotto."
+          },
+          "clamped_clamped": {
+            "title": "Incastrato a entrambe le estremità",
+            "setting": "Il righello della pagina incastrato a entrambe le estremità; 200 pezzi.",
+            "reads": "Il carico critico di Euler con K = 0,50: tra i suoi due punti di flesso solo metà del righello si piega come una colonna con cerniere.",
+            "why": "Verifica l’incastro in alto, nella griglia un nodo specchiato: sedici volte il carico, 93,58 N; la griglia 82 milionesimi sotto."
+          },
+          "grid": {
+            "title": "Dieci pezzi, esattamente",
+            "setting": "Il righello della pagina con cerniere a entrambe le estremità, tagliato in 10 pezzi.",
+            "reads": "La differenza seconda centrata su una griglia di n nodi tra due estremità fisse ha il più piccolo autovalore −4/h²·sin²(π/(2(n + 1))); con le cerniere, il carico critico della griglia è −EI per esso.",
+            "why": "Verifica la griglia stessa, non solo dove tende: 23,2028 N, lo 0,82 % sotto il valore di Euler, e l’autovalore della pagina coincide fino alle ultime cifre.",
+            "step": "Le cerniere tengono a zero la flessione e la sua curvatura. Allora la matrice di flessione è il quadrato della matrice della differenza seconda e la matrice del carico quella stessa matrice; gli autovalori di A·w = P·B·w sono quindi P = −EI·λ_j."
+          },
+          "second_mode": {
+            "title": "La seconda forma: nove volte",
+            "setting": "Il righello della pagina incastrato in basso, libero in alto; 200 pezzi.",
+            "reads": "La derivata seconda con pendenza nulla a un’estremità e valore nullo all’altra ha gli autovalori −(2j − 1)²π²/(4L²): il secondo è nove volte il primo.",
+            "why": "Verifica il secondo autovalore della griglia, la forma con una curva in più: 8,9996 volte il primo, nove man mano che i pezzi aumentano.",
+            "step": "Per il righello incastrato in basso e libero in alto, la sua flessione misurata dall’estremità superiore, u = δ − w, segue EI·u'' + P·u = 0 con u' = 0 all’incastro e u = 0 in cima: il caso misto della fonte, con P_j = EI·(2j − 1)²π²/(4L²)."
+          },
+          "elastica": {
+            "title": "La cima ad angolo retto",
+            "setting": "Il righello della pagina incastrato in basso, caricato finché la sua estremità superiore sta ad angolo retto: 1,393 volte il carico critico, 831 g.",
+            "reads": "Sull’elastica la curvatura è 2√m·cn(s, m) lungo l’arco, misurato in √(EI/P): si annulla per la prima volta in s = K(m), l’estremità libera, dove sin(θ/2) = √m; lì la distanza laterale y è passata da −2√m a 0.",
+            "why": "Verifica il righello piegato della pagina, non solo dove comincia a sbandare: l’estremità superiore sporge di 22,88 cm, rispetto a 2√m·L/K(m) con K(m) sommato a mano.",
+            "step": "La fonte scrive l’elastica nella lunghezza d’arco per √(P/EI). L’estremità libera è dove la curvatura si annulla per la prima volta, s = K(m), quindi L·√(P/EI) = K(m); con m = ½ l’estremità ruota di 90° e sporge di 2√m·L/K(m)."
+          }
+        }
+      },
+      "symbols": {
+        "buckling_force": "forza critica sulla colonna",
+        "buckling_youngs": "modulo di Young, 200 GPa",
+        "buckling_moment": "momento d’inerzia della sezione",
+        "buckling_factor": "coefficiente di lunghezza libera",
+        "buckling_length": "lunghezza del righello, 30 cm",
+        "buckling_width": "larghezza, 25 mm",
+        "buckling_thickness": "spessore, 0,8 mm",
+        "buckling_grid_load": "carico critico della griglia",
+        "buckling_eigen": "il più piccolo autovalore della differenza seconda",
+        "buckling_spacing": "lunghezza di un pezzo",
+        "buckling_nodes": "nodi che si muovono",
+        "buckling_pieces": "pezzi",
+        "buckling_stiffness": "rigidezza flessionale",
+        "buckling_mode_load": "carico della j-esima forma",
+        "buckling_mode": "numero della forma",
+        "buckling_load": "carico sull’estremità superiore",
+        "buckling_integral": "integrale ellittico completo di prima specie",
+        "buckling_parameter": "parametro, il quadrato del modulo",
+        "buckling_reach": "di quanto sporge l’estremità superiore",
+        "buckling_angle": "angolo dell’estremità superiore rispetto al carico"
+      }
+    }
+  }
+}

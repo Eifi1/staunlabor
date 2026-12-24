@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "front": {
+      "at": {
+        "tank": "Ein langes Becken voller Luft: auf der einen Seite kalte, auf der anderen warme, mit Nebel sichtbar gemacht, dazwischen ein Schieber. Zieht man ihn hoch, kriecht die kalte Luft am Boden unter die warme, und der warme Nebel steigt über die kalte Luft und strömt an der Decke in die andere Richtung.",
+        "weather": "So beginnt es auch im Wetter, nur Kilometer hoch. Die kalte Luft hebt die warme an; die warme kühlt beim Steigen ab, und ist sie feucht genug, wird aus ihrem Wasserdampf eine Wolke."
+      },
+      "play": {
+        "title": "Das Becken",
+        "hint": "Wählen Sie das Becken oder das Wetter, den Temperaturunterschied und den Taupunkt der warmen Luft. Dann ziehen Sie den Schieber hoch.",
+        "scale": "Massstab",
+        "scales": {
+          "tank": "Becken (50 cm hoch)",
+          "weather": "Wetter (2 km hoch)"
+        },
+        "contrast": "Die kalte Luft ist kälter um",
+        "contrast_hint": "Der Temperaturunterschied der beiden Luftmassen; die warme Luft behält ihre Temperatur.",
+        "dew": "Taupunkt der warmen Luft",
+        "dew_hint": "Je näher der Taupunkt an der Lufttemperatur liegt, desto feuchter ist die Luft. Bis zum Taupunkt abgekühlt, ist sie gesättigt.",
+        "ready": "Der Schieber trennt die kalte von der warmen Luft. Starten Sie, und er geht hoch.",
+        "running": "Seit {{time}} unterwegs: Jede Front ist {{distance}} vom Schieber entfernt.",
+        "done": "Nach {{time}} erreichen beide Fronten die Wände, mit {{speed}} km/h. Hier endet das Modell.",
+        "cloud_yes": "Die Luft vom Boden wird auf {{lift}} gehoben, über ihre Wolkenbasis in {{base}}: Es bildet sich eine Wolke.",
+        "cloud_no": "Die Luft vom Boden wird nur auf {{lift}} gehoben, ihre Wolkenbasis liegt bei {{base}}: keine Wolke.",
+        "restart": "Schieber zurück",
+        "view": "Das Becken von der Seite, {{time}} nach dem Hochziehen des Schiebers: unten kalte Luft von {{cold}} °C, oben warme von {{warm}} °C, jede Front {{distance}} vom Schieber",
+        "caption": "Ein Becken, {{depth}} hoch und viermal so lang, kalte Luft von {{cold}} °C neben warmer von {{warm}} °C. Gepunktet die Luft, die vor der kalten Front am Boden lag; gestrichelt ihre Wolkenbasis, wenn sie im Becken liegt. Die Form der Köpfe ist gezeichnet, nicht gerechnet; die Uhr läuft gerafft.",
+        "gate": "Schieber",
+        "cold": "kalt, {{cold}} °C",
+        "warm": "warm, {{warm}} °C",
+        "length": "{{length}} lang",
+        "base_label": "Wolkenbasis"
+      },
+      "figures": {
+        "time": "Zeit seit dem Hochziehen",
+        "distance": "Weg jeder Front",
+        "base": "Wolkenbasis",
+        "lift": "Oberkante der kalten Luft",
+        "speed": "Geschwindigkeit der Fronten"
+      },
+      "chart": {
+        "way": "Weg der Front",
+        "time": "Zeit",
+        "wall": "Wand",
+        "temperature": "Temperatur der gehobenen Luft",
+        "dew": "ihr Taupunkt",
+        "degrees": "Temperatur",
+        "height": "Höhe",
+        "base": "Wolkenbasis",
+        "lift": "Oberkante der kalten Luft"
+      },
+      "change": {
+        "title": "Becken und Luft genau einstellen",
+        "hint": "Tiefe des Beckens und Temperatur der warmen Luft frei wählen.",
+        "depth": "Tiefe des Beckens",
+        "depth_hint": "Von 10 cm bis 5 km; das Becken ist viermal so lang wie tief.",
+        "warm": "Temperatur der warmen Luft",
+        "warm_hint": "Der Taupunkt behält seinen Abstand zur Lufttemperatur.",
+        "gprime": "Reduzierte Schwerkraft g′",
+        "kmh": "Geschwindigkeit in km/h",
+        "length": "Länge des Beckens",
+        "wall": "Zeit bis zu den Wänden"
+      },
+      "model": {
+        "intro": "Gerechnet wird ein Austausch zweier Luftmassen in einem Kanal: ein Becken, H tief und viermal so lang, der Schieber in der Mitte, auf beiden Seiten ruhende Luft.",
+        "buoyancy": "Bei gleichem Druck ist die Dichte der Luft umgekehrt proportional zu ihrer absoluten Temperatur. Der Unterschied der beiden Dichten, geteilt durch ihr Mittel, ist darum genau der Temperaturunterschied, geteilt durch die mittlere absolute Temperatur: 8 K auf 289.15 K geben g′ = 0.271 m/s².",
+        "speed": "Ohne Verluste ist nur eine Strömung möglich: Die kalte Luft füllt die halbe Tiefe und läuft mit U = ½·√(g′H) am Boden unter die warme (Benjamin, 1968). Ebenso schnell strömt die warme Luft an der Decke in die andere Richtung.",
+        "place": "Beide Fronten laufen mit gleichbleibender Geschwindigkeit, bis sie nach 2H/U die Wände erreichen; dort endet das Modell. Bei 2 km Tiefe und 8 K sind das 11.65 m/s oder 41.9 km/h, und 343 s, 5.7 min, bis zu den Wänden 4 km vom Schieber; im Becken von 50 cm 18 cm/s und 5.4 s.",
+        "lift": "Die Luft, die vor der kalten Front am Boden lag, wird über deren Kopf auf die Oberkante der kalten Luft gehoben, auf die halbe Tiefe: bei 2 km Tiefe 1000 m.",
+        "dry": "Beim Steigen dehnt sich die Luft aus und kühlt ab, ohne Wärme abzugeben, solange sie nicht gesättigt ist: um g/c_p = 9.77 K pro Kilometer, mit c_p = 1003.5 J/(kg·K) für trockene Luft.",
+        "dew": "Ihr Taupunkt sinkt beim Steigen auch, weil der Druck sinkt, aber nur um etwa 1.8 K pro Kilometer.",
+        "base": "Wo sich Temperatur und Taupunkt treffen, ist die Luft gesättigt, und ihr Wasserdampf kondensiert: die Wolkenbasis, 125.4 m für jedes Grad zwischen Temperatur und Taupunkt am Boden. Liegt sie tiefer als die Oberkante der kalten Luft, entsteht eine Wolke."
+      },
+      "symbols": {
+        "gprime": "reduzierte Schwerkraft: wie stark die kalte Luft nach unten drängt",
+        "g": "Erdbeschleunigung, 9.80665 m/s²",
+        "rho": "Dichte der kalten und der warmen Luft",
+        "rho_mean": "Mittel der beiden Dichten",
+        "dT": "Temperaturunterschied der beiden Luftmassen",
+        "T_mean": "mittlere absolute Temperatur der beiden",
+        "U": "Geschwindigkeit der Fronten",
+        "H": "Tiefe des Beckens",
+        "x": "Weg jeder Front vom Schieber",
+        "t": "Zeit seit dem Hochziehen des Schiebers",
+        "T_z": "Temperatur der gehobenen Luft in der Höhe z",
+        "T": "ihre Temperatur am Boden",
+        "z": "Höhe über dem Boden",
+        "Gamma_d": "trockenadiabatischer Temperaturgradient",
+        "c_p": "spezifische Wärmekapazität trockener Luft bei konstantem Druck",
+        "Td_z": "Taupunkt der gehobenen Luft in der Höhe z",
+        "T_d": "ihr Taupunkt am Boden",
+        "Gamma_tau": "wie schnell der Taupunkt beim Steigen sinkt, etwa 1.8 K/km",
+        "z_B": "Wolkenbasis: die Höhe, in der die gehobene Luft gesättigt ist"
+      },
+      "sweet": {
+        "speed": "Der Trick der Geschwindigkeit: Sie wächst mit der Wurzel aus Temperaturunterschied und Tiefe. Viermal so tief, doppelt so schnell. Im Becken von 50 cm kriecht die Front darum mit 18 cm/s, in 2 km hoher Luft fährt dieselbe Front mit 41.9 km/h.",
+        "cloud": "Der Trick der Wolke: Die kalte Luft muss die warme nur bis zur Wolkenbasis heben. Bei 20 °C und einem Taupunkt von 15 °C liegt sie bei 627 m, unter der Oberkante der kalten Luft in 1000 m: eine Wolke. Bei einem Taupunkt von 12 °C läge sie bei 1003 m, knapp darüber: keine Wolke. Hier gibt es eine Wolke, solange der Taupunkt weniger als 7.97 K unter der Lufttemperatur liegt.",
+        "tank": "Im Becken reicht der Hub nie: Die kalte Luft hebt die warme um 25 cm, und die kühlt dabei um 0.0024 K ab. Darum macht man die warme Luft im Becken mit Nebel sichtbar; die Wolke braucht die Höhe des Wetters.",
+        "chart_hint": "Temperatur und Taupunkt der Luft vom Boden, gehoben, gegen die Höhe, für Ihre Einstellung. Wo sich die Linien kreuzen, liegt die Wolkenbasis; darüber wäre die Luft übersättigt und kondensiert, und das Modell folgt ihr nicht weiter."
+      },
+      "computed": {
+        "system": "Hier wird nichts Schritt für Schritt in der Zeit gerechnet. Der Weg der Fronten ist x = U·t bis zu den Wänden, die Wolkenbasis eine Formel; die Uhr der Seite läuft gerafft, so dass die Fronten in wenigen Sekunden die Wände erreichen, und die Zeit in den Anzeigen ist die echte.",
+        "data": "Die Erdbeschleunigung ist die Normschwere, 9.80665 m/s²; die Wärmekapazität trockener Luft, 1003.5 J/(kg·K), und wie schnell der Taupunkt sinkt, etwa 1.8 K/km, stammen aus der Wikipedia. Die Dichten folgen aus dem Gasgesetz: Bei gleichem Druck geht die Dichte mit 1/T.",
+        "check": "Die Tests der Seite rechnen die reduzierte Schwerkraft ein zweites Mal aus den Dichten der beiden Luftmassen und prüfen, dass sich Temperatur und Taupunkt der gehobenen Luft genau in der Wolkenbasis treffen. Gerechnet wird in Ihrem Browser, mit denselben Formeln wie im Rechenkern der Seite.",
+        "left_out": "Weggelassen: die flache Neigung echter Fronten – eine Warmfront steigt etwa 1 zu 200 an, die Front im Modell ist steil; die Drehung der Erde, die echte Fronten lenkt; das Mischen an der Grenzfläche, das die Strömung in Experimenten um einige Prozent bremst; der Deckel – die echte Luft hat über der Front keinen; die Form der Köpfe, die die Zeichnung nur andeutet; wie feucht die warme Luft über dem Boden ist – verfolgt wird nur die Luft vom Boden; die Wärme, die beim Kondensieren frei wird, so dass die Luft in der Wolke langsamer abkühlt; wie dick die Wolke wird; und was geschieht, wenn die Fronten die Wände erreichen."
+      }
+    },
+    "checks": {
+      "cases": {
+        "front": {
+          "froude": {
+            "title": "Benjamins Front: halb so schnell wie die Welle",
+            "setting": "Das Wetter der Seite: ein Kanal 2 km tief, warme Luft von 20 °C neben kalter von 12 °C.",
+            "reads": "Politis und Priede: Beim Austausch über die ganze Tiefe laufen die Fronten mit der Froude-Zahl 1/2, gemessen in C = √(2Hg·(ρ_k − ρ_w)/(ρ_k + ρ_w)); die Lösung erhält Masse, Impuls und Energie. Benjamin: Ohne Verluste liegt die Grenzfläche auf halber Höhe. Die Dichten aus dem Gasgesetz, ρ = p/(R·T).",
+            "why": "Prüft den Faktor ½ und die reduzierte Schwerkraft: Bei gleichem Druck ist der Unterschied der Dichten über ihr Mittel genau ΔT/T̄, die Seite sagt also genau 0.5. Shin, Dalziel und Linden finden echte Strömungen wegen des Mischens um einige Prozent langsamer."
+          },
+          "minute": {
+            "title": "Die Front nach einer Minute",
+            "setting": "Das Wetter der Seite, die Uhr eine Minute nach dem Hochziehen des Schiebers.",
+            "reads": "Politis und Priede: Die Front läuft mit ½·C, C = √(2Hg·(ρ_k − ρ_w)/(ρ_k + ρ_w)); die Dichten aus dem Gasgesetz.",
+            "why": "Prüft den Weg, den die Seite zeigt: 698.8 m nach 60 s.",
+            "step": "Ein Schritt von den Quellen: Die Front läuft mit gleichbleibender Geschwindigkeit, ihr Weg nach der Zeit t ist also ½·C·t."
+          },
+          "lapse": {
+            "title": "Der trockenadiabatische Temperaturgradient",
+            "setting": "Luft, die steigt, ohne gesättigt zu sein.",
+            "reads": "Wikipedia: Γ_d = −dT/dz = g/c_p = 9.8 °C/km, mit c_p = 1003.5 J/(kg·K) für trockene Luft.",
+            "why": "Prüft, wie schnell die gehobene Luft auf der Seite abkühlt: um 9.772 K/km, 0.28 % unter den gerundeten 9.8."
+          },
+          "espy": {
+            "title": "125 m je Grad",
+            "setting": "Warme Luft von 20 °C mit einem Taupunkt von 16 °C, 4 K darunter.",
+            "reads": "Espy (nach der Wikipedia): h_LCL = (T − T_d)/(Γ_d − Γ_dew) = 125·(T − T_d), mit Γ_d etwa 9.8 K/km und Γ_dew etwa 1.8 K/km; auf etwa 1 % genau.",
+            "why": "Prüft die Wolkenbasis der Seite: 501.7 m für 4 K, 125.43 m je Grad, 0.35 % über Espys 125."
+          },
+          "lawrence": {
+            "title": "Lawrences gehobenes Luftpaket",
+            "setting": "Luft von 15 °C bei 80 % relativer Feuchte, ihr Taupunkt nach der Magnus-Formel 11.58 °C.",
+            "reads": "Lawrence (2005), Tabelle 3: Ein Luftpaket von 15 °C und 80 % bei 1013 hPa, Schritt für Schritt gehoben, ist in 429.3 m gesättigt. Den Taupunkt gibt die Magnus-Formel mit b = 17.625 und c = 243.04 °C.",
+            "why": "Prüft die Wolkenbasis an einer genaueren Rechnung als der Faustregel: Die Seite sagt 429.30 m, Espys 125 m je Grad sagten 427.8 m."
+          }
+        }
+      },
+      "symbols": {
+        "front_U": "Geschwindigkeit der Fronten",
+        "front_C": "Geschwindigkeitsmass von Politis und Priede",
+        "front_H": "Tiefe des Kanals",
+        "front_rho": "Dichten der kalten (k) und der warmen (w) Luft",
+        "front_p": "Luftdruck, für beide gleich",
+        "front_R": "spezifische Gaskonstante trockener Luft",
+        "front_T": "absolute Temperatur der Luft",
+        "front_x": "Weg der Front vom Schieber",
+        "front_t": "Zeit seit dem Hochziehen des Schiebers",
+        "front_Gamma_d": "trockenadiabatischer Temperaturgradient",
+        "front_cp": "spezifische Wärmekapazität trockener Luft bei konstantem Druck",
+        "front_h": "Wolkenbasis, das Hebungskondensationsniveau",
+        "front_Tair": "Lufttemperatur am Boden",
+        "front_Td": "Taupunkt am Boden",
+        "front_Gamma_dew": "wie schnell der Taupunkt beim Steigen sinkt",
+        "front_RH": "relative Feuchte",
+        "front_gamma": "Hilfsgrösse der Magnus-Formel",
+        "front_bc": "die Magnus-Konstanten, 17.625 und 243.04 °C"
+      }
+    }
+  }
+}

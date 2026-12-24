@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "compost": {
+      "at": {
+        "heap": "A heap of grass cuttings and leaves, about a cubic metre. A thermometer is stuck into it, and you may put your hand inside.",
+        "heat": "Inside it is warm, after a few days even hot, and on cool days the heap steams. Nobody heats it: bacteria and fungi eat the dead grass and leaves, and their work sets heat free.",
+        "turn": "After some weeks it cools. Turn it over, so that the edge goes inside, and it warms up once more."
+      },
+      "view_scene": "The compost heap cut through, beside it its temperature over twelve weeks",
+      "view_trick": "The heat a square metre of surface makes and loses, over the temperature",
+      "scene": {
+        "day": "Day {{n}}",
+        "food": "Food: {{n}} %"
+      },
+      "chart": {
+        "axis_t": "days",
+        "axis_temp": "°C"
+      },
+      "trick": {
+        "caption": "How much heat a heap full of food makes for each square metre of its surface, over its core's temperature: for a quarter, one and four cubic metres, in air of 15 °C. Dashed, what a square metre loses, the same line for every heap. Where it meets a curve, the heap would stay if its food never ran out.",
+        "axis_t": "temperature (°C)",
+        "axis_w": "W/m²",
+        "loss": "loss",
+        "heap": "{{v}} m³"
+      },
+      "play": {
+        "title": "Build it and wait",
+        "hint": "Start the clock: twelve weeks run in time-lapse. «Turn» mixes the cool rim into the core, as often as you like (six times at most). Set the heap's size, the air and the food.",
+        "turn": "Turn",
+        "volume": "Size of the heap",
+        "volume_hint": "A round heap; its rim of 15 cm stays as cool as the air. A quarter of a cubic metre hardly warms, four grow hotter and stay hot longer. The mark: 1 m³ as on this page.",
+        "air": "Air",
+        "air_hint": "This warm is the air, and this warm is the heap when it is built. Below 5 °C the microbes do not eat. The marks: 5 °C and 15 °C as on this page.",
+        "food": "Food",
+        "food_hint": "The share of the dry matter that can be eaten: much in grass cuttings, less in leaves and twigs. With 30 % the heap does not reach 55 °C. The mark: 50 % as on this page.",
+        "caption": "On the left the heap cut through, to scale: outside the cool rim, inside the core, the warmer the more orange, with the thermometer in it. On the right the core's temperature over twelve weeks and the food left on the right-hand scale; what is still to come faint; dashed 55 °C and the air, at the top a mark for each turning.",
+        "peak_tile": "Hottest",
+        "peak_day_tile": "On day",
+        "warm_tile": "To 50 °C",
+        "hot_tile": "Above 55 °C",
+        "most_tile": "Most power",
+        "eaten_tile": "Eaten",
+        "heat_tile": "Heat",
+        "speeds": {
+          "1": "1 day a second",
+          "3": "3 days a second",
+          "7": "1 week a second"
+        },
+        "status": {
+          "cold": "At {{air}} °C the microbes do not eat; below {{least}} °C they rest, and the heap stays cold.",
+          "built": "Freshly built and as warm as the air: {{t}} °C. Start the clock.",
+          "heating": "The microbes eat and heat the core: {{t}} °C.",
+          "hot": "Hot: {{t}} °C. Above 55 °C the microbes slow down, so the heap keeps itself below 80 °C.",
+          "cooling": "The food runs out, the core cools: {{t}} °C, {{food}} % of the food left.",
+          "turned": "Turned: the core has cooled to {{t}} °C but has fresh food from the rim.",
+          "done": "After twelve weeks: {{eaten}} % of the food eaten, {{heat}} kWh of heat set free."
+        }
+      },
+      "model": {
+        "intro": "Bacteria and fungi live in the heap. They eat the dead grass and leaves and burn them slowly with the air's oxygen to carbon dioxide and water, like a stove, only cooler. The energy they gain by it turns to heat.",
+        "food": "How fast they eat, the page takes as proportional to the food still there (first-order kinetics): in his review (2006) Mason found that such models hit a heap's temperature best, better than ones with growing numbers of bacteria. The temperature changes the rate by the factor f(T).",
+        "food_numbers": "At 55 °C the page's microbes eat 5 % of their food a day (k = 0.05 a day, the page's assumption). A cubic metre holds 100 kg of food: 500 kg, 60 % of it water, half of the dry matter edible.",
+        "cardinal": "The factor f(T) is Rosso and colleagues' model of cardinal temperatures (1993): naught below T_min and above T_max, one at the optimum T_opt, a smooth curve in between. Richard and Walker (2006) found its values the steadiest in composting.",
+        "cardinal_numbers": "The page takes Mason's temperatures for compost, 5, 55 and 80 °C. At 15 °C the microbes work at a tenth of their top speed, at 40 °C at 0.78, at 68.4 °C, the hottest point of this page's heap, still at 0.75.",
+        "heat": "The heat they set free the page reckons as if the food were glucose, the building block of cellulose: its heat of combustion divided by its molar mass.",
+        "heat_numbers": "2805 kJ a mole are 15.6 MJ a kilogram of food. A mole takes six moles of oxygen: 14.6 kJ a gram of oxygen, close to the 14.0 kJ Kaiser (1996) reckoned with. This page's heap gives off at most 446 W and then takes 1.0 g of oxygen a kilogram of organic matter an hour, at the low end of what Haug measured in compost (under 1 to over 10 g).",
+        "heap": "The heap is a round mound. It loses heat through its surface, while it makes it in all its inside (Tom Richard, Cornell). Its outermost 15 cm stay as cool as the air; there the microbes eat only slowly. The core inside has one temperature.",
+        "loss": "What the core loses grows with the heap's surface A and with how much warmer it is than the air. U sums it all up: the steam, the air drawn through the heap, the heat conducted through the rim. No source read gives a value for an open heap; the page takes 1.5 W/(m²·K).",
+        "loss_numbers": "A cubic metre stands 0.78 m high with 3.84 m² of surface; 53 % of it is core. Half a cubic metre has 4.84 m² for each cubic metre, a quarter 6.09 m²: the smaller the heap, the more surface it has for its inside.",
+        "turn": "Turning mixes the heap: rim and core get equal shares of the food left, and the core's heat spreads over the whole heap; what goes into the rim gives it to the air. So the core first cools, but it has fresh food.",
+        "turn_numbers": "Turned on day 21, this page's core cools from 52.0 to 34.5 °C and grows hot once more, 58.3 °C on day 25. Instead of 16.5 days it is 21.3 days above 55 °C, and after twelve weeks 69 rather than 61 % of the food is eaten. Turned only on day 60, it no longer reaches 50 °C.",
+        "life": "Where a compost heap is more than the model: not one kind of microbe works but many, taking over from each other, those that like it moderately warm and those that love the heat (thermophiles). They need oxygen: a heap too dense or too wet suffocates, rots and smells, and turning brings air in too. A real heap loses much heat with its steam, the more the hotter it is; so large real heaps stay nearer 60 to 70 °C, where the page takes four cubic metres to 74.9 °C."
+      },
+      "computed": {
+        "system": "The whole model is three first-order differential equations: for the core's temperature T, its food B_c and the food in the rim B_r. The core's heat capacity C is its water's and its dry matter's: 0.80 MJ/K for this page's core.",
+        "equations": "The core warms by the heat the microbes make, less the loss through the surface; the food in the core dwindles at the rate for the core's temperature, that in the rim at the rate for the air's.",
+        "solved": "Because f(T) makes the equations nonlinear, the page steps them in time: by the classical Runge–Kutta method every hour, for twelve weeks, a sample every six hours. A turning is a jump between two steps. Steps ten times smaller change the temperature by less than a millionth of a degree; the browser takes the same steps.",
+        "left_out": "Left out: oxygen (a heap that runs out of air slows down, and turning brings air too); how wet or dry the heap is, except in its heat capacity, and the water that leaves as steam; that the loss with the steam grows faster than the temperature; the many kinds of microbe with their own temperatures; the quickly and slowly broken-down parts of the food; the ground under the heap, sun and rain; and that the heap is not equally warm everywhere."
+      },
+      "sweet": {
+        "trick": "Heat is made in the whole heap but lost only at its surface. A big heap has more food behind each square metre of surface than a small one, and so more heat. Up to 55 °C the microbes' work heats the heap ever faster; above it they slow down, and at 80 °C they stop. So a big heap holds itself just below, until the food runs out.",
+        "numbers": "In the picture, gain and loss meet for a quarter of a cubic metre at 44.1 °C, for one at 70.2 °C and for four at 75.5 °C. The small heap eats its food on the way there and reaches only 28.3 °C; this page's heap grows 68.4 °C hot, 50 °C already after 2.6 days, and stays above 55 °C for 16.5 days."
+      },
+      "symbols": {
+        "B": "food still there",
+        "t": "time",
+        "k": "share of the food the microbes eat a day at the optimum",
+        "f": "the temperature's factor, from naught to one",
+        "T": "the core's temperature",
+        "Tcard": "the three cardinal temperatures: minimum, optimum, maximum",
+        "P": "heat the microbes make a second",
+        "H": "heat a kilogram of food eaten gives",
+        "Hc": "glucose's heat of combustion",
+        "M": "glucose's molar mass",
+        "L": "heat the core loses a second",
+        "U": "loss a square metre and kelvin",
+        "A": "the heap's surface",
+        "Ta": "the air's temperature",
+        "R": "the heap's radius",
+        "V": "the heap's volume",
+        "Tturn": "the core's temperature after the turning",
+        "Vc": "the core's volume",
+        "Bcr": "food in the core and in the rim before the turning",
+        "Bturn": "food in the core after the turning",
+        "C": "the core's heat capacity"
+      }
+    },
+    "checks": {
+      "cases": {
+        "compost": {
+          "cardinal": {
+            "title": "Three-quarter speed at 68.4 °C",
+            "setting": "This page's heap: 1 m³ in air of 15 °C, half its dry matter food, freshly built.",
+            "reads": "Quiroz-Arita and colleagues write Rosso and colleagues' model of cardinal temperatures as their equation 2; Mason used it on compost with 5, 59 and 85 °C and with 5, 55 and 80 °C; Richard and Walker found its values the steadiest in composting.",
+            "why": "Checks the factor at which the page lets the microbes work at the heap's hottest point: Rosso's formula by hand at 68.4 °C with 5, 55 and 80 °C gives 0.7461."
+          },
+          "oxygen": {
+            "title": "14.6 kJ a gram of oxygen",
+            "setting": "This page's heap: 1 m³ in air of 15 °C, half its dry matter food, freshly built.",
+            "reads": "Chapman gathers how much heat a gram of oxygen sets free in decomposition: 14.0 kJ for Kaiser (1996), 15.94 kJ for Zanoni and Mueller; a mole of glucose takes six moles of oxygen. Wikipedia: glucose's heat of combustion is 2805 kJ/mol.",
+            "why": "Checks the heat the page gives a kilogram of food: 2805 kJ/mol over 6 · 32.0 g/mol is 14.61 kJ a gram of oxygen, 4.4 % above Kaiser's 14.0 kJ; 15 % is allowed, as far as the values in Chapman lie apart."
+          },
+          "heatup": {
+            "title": "To 50 °C in 2.6 days",
+            "setting": "This page's heap: 1 m³ in air of 15 °C, half its dry matter food, freshly built.",
+            "reads": "Cornell: a well-built compost heats up to 40 or 50 °C within two to three days; large plants take three to five days to 60 to 70 °C.",
+            "why": "Checks how fast this page's heap warms: 50 °C after 2.60 days, 3.9 % above the middle of two to three days; half a day is allowed. k and U were chosen for this: the case shows that they are, it is no independent test."
+          },
+          "hot": {
+            "title": "Hottest at 68.4 °C",
+            "setting": "This page's heap: 1 m³ in air of 15 °C, half its dry matter food, freshly built.",
+            "reads": "Wikipedia: by the temperature one speaks of hot rotting, at about 60 to 70 °C. Cornell: large plants grow 60 to 70 °C hot.",
+            "why": "Checks the hottest point of this page's heap: 68.4 °C, 5.2 % above the middle of 60 to 70 °C; 7.7 % is allowed, half the span. The model loses no more steam as it warms; with it, big heaps grow hotter than 70 °C."
+          },
+          "course": {
+            "title": "59.18 °C on the third day",
+            "setting": "This page's heap: 1 m³ in air of 15 °C, half its dry matter food, freshly built.",
+            "reads": "Quiroz-Arita and colleagues: decomposition is a first-order differential equation with factors for the surroundings, the temperature's after Rosso. Mason: models that break the food down at first order, corrected for temperature, hit the temperature best. Tom Richard: the loss goes with the surface, the heat with the volume.",
+            "why": "Checks the page's time steps: the equations by hand with the Runge–Kutta method every six minutes give 59.18 °C on the third day, the page with steps of an hour the same to within 2·10⁻⁸.",
+            "step": "No source writes the heap's heat balance like this. The core gains the heat H·k·f(T)·B of the food eaten and loses U·A·(T − T_a) through the surface; its heat capacity C turns that into the change of its temperature."
+          },
+          "balance": {
+            "title": "942 MJ in twelve weeks",
+            "setting": "This page's heap: 1 m³ in air of 15 °C, half its dry matter food, freshly built.",
+            "reads": "Mason: the models derive the heat from the decomposition with heat quotients. Wikipedia: glucose's heat of combustion is 2805 kJ/mol. Tom Richard: the loss goes with the surface.",
+            "why": "Checks that the page neither loses nor invents heat: what the food eaten sets free, 942 MJ, is by hand what went out through the surface, what the core still holds above the air's temperature and what the rim set free; the two agree to within a billionth.",
+            "step": "No source reckons this balance. It follows from the conservation of energy: the heat H a kilogram of the food eaten either leaves through the surface, stays in the core or is set free in the rim, which has the air's temperature."
+          }
+        }
+      },
+      "symbols": {
+        "compost_f": "Rosso's temperature factor",
+        "compost_T": "temperature",
+        "compost_Tcard": "cardinal temperatures: 5, 55 and 80 °C",
+        "compost_q": "heat a gram of oxygen",
+        "compost_Hc": "glucose's heat of combustion, 2805 kJ/mol",
+        "compost_MO2": "oxygen's molar mass",
+        "compost_t50": "days to 50 °C",
+        "compost_Tpeak": "the core's highest temperature",
+        "compost_C": "the core's heat capacity",
+        "compost_Tta": "the core's temperature and the air's",
+        "compost_t": "time",
+        "compost_H": "heat a kilogram of food",
+        "compost_k": "rate at the optimum",
+        "compost_B": "food in the core",
+        "compost_U": "loss a square metre and kelvin",
+        "compost_A": "the heap's surface",
+        "compost_Q": "heat set free",
+        "compost_Br": "food in the rim at the start"
+      }
+    }
+  }
+}

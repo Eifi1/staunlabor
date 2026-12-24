@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "muscle": {
+      "at": {
+        "muscle": "Ein Muskel zieht an einer Schnur und hebt damit ein Gewicht. Ein leichtes fliegt hoch, ein schweres kriecht, und ein zu schweres bleibt stehen.",
+        "puzzle": "Leistung ist Kraft mal Tempo. Ganz ohne Gewicht braucht der Muskel keine Kraft, und das schwerste Gewicht hat kein Tempo. Beide Male ist die Leistung null. Wo dazwischen ist sie am grössten?",
+        "you": "Hier hebt der Muskel eines Frosches, den der Physiologe A. V. Hill 1938 beschrieben hat. Wählen Sie ein Gewicht und heben Sie es. Das Rad mit den zwei Rändern wirkt wie die Gangschaltung am Velo."
+      },
+      "view_scene": "Links zieht ein Muskel eine Schnur über ein Rad nach unten, rechts steigt an einer zweiten Schnur das Gewicht",
+      "view_curves": "Oben fällt das Tempo des Muskels mit dem Zug, unten steigt die Leistung zu einem Höchsten und fällt wieder auf null",
+      "view_gears": "Die Leistung über dem Gewicht für fünf Übersetzungen: fünf gleiche Hügel nebeneinander",
+      "scene": {
+        "time": "Zeit",
+        "pull": "Zug am Muskel",
+        "shortens": "Tempo des Muskels",
+        "weight": "Gewicht",
+        "rises": "steigt mit",
+        "power": "Leistung"
+      },
+      "chart": {
+        "axis_speed": "Tempo des Muskels in cm/s",
+        "axis_power": "Leistung in mW",
+        "axis_pull": "Zug am Muskel in g",
+        "axis_share": "Anteil an der grössten Leistung in %",
+        "axis_weight": "Gewicht in g",
+        "curves_caption": "Punkte: das eingestellte Gewicht. Kreise: Hills Messungen, sichtbar bei seiner Krümmung. Getönt: mindestens neun Zehntel der grössten Leistung."
+      },
+      "play": {
+        "title": "Heben",
+        "lift": "Heben",
+        "hint": "Drücken Sie auf «Heben» und vergleichen Sie ein leichtes und ein schweres Gewicht.",
+        "caption": "Die Zeit ist echt, der Muskel ist stark vergrössert, das Gewicht nicht massstäblich. Der Balken ist voll, wenn dieser Muskel sein Höchstes leistet.",
+        "take_weight": "Bestes Gewicht",
+        "take_gear": "Beste Übersetzung",
+        "weight": "Gewicht",
+        "weight_hint": "Die Masse, die an der rechten Schnur hängt.",
+        "gear": "Übersetzung",
+        "gear_hint": "Weg des Gewichts geteilt durch Weg des Muskels. Unter 1 zieht das Gewicht schwächer am Muskel und steigt langsamer als er sich verkürzt, über 1 umgekehrt.",
+        "ratio": "Krümmung a/F₀",
+        "ratio_hint": "Je kleiner der Wert, desto stärker ist Hills Kurve durchgebogen. Seine Tabelle geht von 0.15 bis 0.35.",
+        "power": "Leistung",
+        "share": "Anteil am Höchsten",
+        "share_note": "was dieser Muskel leisten kann",
+        "time": "Dauer",
+        "never": "bewegt sich nicht",
+        "rise": "Gewicht steigt um",
+        "work": "Arbeit pro Hub",
+        "best_weight": "Bestes Gewicht",
+        "best_gear": "Beste Übersetzung",
+        "status": {
+          "stuck": "Ab {{hold}} g am Muskel hebt er nichts mehr, und hier ziehen {{pull}} g. Das Gewicht bewegt sich nicht.",
+          "best": "Genau richtig: in {{time}} s oben, mit {{share}} % der grössten Leistung.",
+          "light": "Zu leicht für das Höchste: in {{time}} s oben, mit {{share}} % der grössten Leistung.",
+          "heavy": "Zu schwer für das Höchste: erst nach {{time}} s oben, mit {{share}} % der grössten Leistung."
+        }
+      },
+      "model": {
+        "intro": "Das Modell ist die Kurve, die Hill 1938 veröffentlichte. Er reizte Froschmuskeln elektrisch und mass, wie schnell sie sich unter verschiedenen Gewichten verkürzen. Kräfte stehen hier wie bei ihm in Gramm: 1 g ist die Kraft, mit der ein Gramm nach unten zieht.",
+        "hill": "Je stärker der Zug, desto langsamer verkürzt sich der Muskel. Die Kurve ist eine Hyperbel.",
+        "hill_numbers": "Der Muskel hier ist 38 mm lang und lag in Salzlösung von 0 °C. Nach Hills Gleichung hält er höchstens 70.7 g und verkürzt sich ohne Gewicht mit 5.1 cm/s. Seine sieben Messpunkte, aus der gedruckten Abbildung abgelesen, liegen höchstens 0.15 cm/s neben der Kurve. Beim schwersten Gewicht, 66 g, stand der Muskel schon fast still; 70.7 g ist das Ende der Kurve.",
+        "power": "Die Leistung ist Zug mal Tempo.",
+        "power_numbers": "5 g sind in 0.16 s oben, doch der Muskel bringt es dabei nur auf 57 % seiner grössten Leistung. 60 g brauchen 3.8 s, und es sind noch 29 %. Die Arbeit pro Hub ist bei 60 g trotzdem grösser als bei 5 g. Sie dauert nur viel länger.",
+        "best": "Bei diesem Zug ist die Leistung am grössten. Er hängt nur davon ab, wie viel der Muskel halten kann und wie stark seine Kurve gekrümmt ist.",
+        "best_numbers": "Hier sind es 20.6 g und 3.0 mW. Für Froschmuskeln nennt Hill a/F₀ = 0.25 als üblichen Wert; dann liegt das Beste bei 31 % von F₀. Je gerader die Kurve, desto näher rückt es an die Hälfte.",
+        "gear": "Die beiden Schnüre laufen über zwei Ränder desselben Rads. Ist der Rand des Gewichts halb so gross, so zieht nur das halbe Gewicht am Muskel, und es steigt halb so schnell, wie der Muskel sich verkürzt.",
+        "gear_numbers": "Die Leistung bleibt dabei gleich, denn im Modell läuft das Rad ohne Reibung.",
+        "real": "Ein echter Muskel folgt der Hyperbel nur ungefähr; bei sehr kleinem und bei sehr grossem Zug weicht er ab. Zieht mehr als F₀ an ihm, so wird er gedehnt, was dieses Modell nicht zeigt. Im Körper kommen Hebel, Sehnen und Ermüdung dazu."
+      },
+      "symbols": {
+        "F": "Zug am Muskel",
+        "v": "Tempo, mit dem sich der Muskel verkürzt",
+        "F0": "grösster Zug, den der Muskel hält",
+        "a": "Konstante des Muskels, eine Kraft",
+        "b": "Konstante des Muskels, ein Tempo",
+        "P": "Leistung (1 g mal 1 cm/s sind 0.098 mW)",
+        "best": "Zug mit der grössten Leistung",
+        "i": "Übersetzung: Weg des Gewichts durch Weg des Muskels",
+        "W": "Gewicht",
+        "u": "Tempo, mit dem das Gewicht steigt",
+        "t": "Dauer des Hubs",
+        "s": "Weg, um den sich der Muskel verkürzt"
+      },
+      "computed": {
+        "closed": "Im Modell steigt das Gewicht vom Anfang bis zum Ende gleich schnell. Darum genügen Formeln, und es braucht keine Rechnung Schritt für Schritt.",
+        "speed": "Hills Gleichung, nach dem Tempo aufgelöst. Die Dauer ist der Weg des Muskels geteilt durch sein Tempo.",
+        "fit": "Die Zahlen stammen aus Hills Abbildung 12: a = 14.35 g, b = 1.03 cm/s und ein Weg von 5.6 mm. Aus seiner Gleichung folgt a/F₀ = 0.20; gedruckt steht dort 0.22, ohne Erklärung. Der Regler ändert nur die Krümmung. F₀ und das Tempo ohne Gewicht bleiben gleich.",
+        "left_out": "Weggelassen sind die Trägheit des Gewichts, die Dehnung der Sehne, die Ermüdung und dass ein Muskel je nach seiner Länge verschieden stark zieht."
+      },
+      "sweet": {
+        "thirds": "Am meisten leistet dieser Muskel bei 29 % des Zugs, den er höchstens hält. Er verkürzt sich dann mit 29 % seines grössten Tempos; bei Hills Kurve sind die beiden Anteile immer gleich. Genau treffen muss man das Beste nicht: Zwischen 12 und 32 g sind es mindestens neun Zehntel davon.",
+        "gears": "Und wenn das Gewicht nicht passt? Dann hilft eine Übersetzung. Ein Gewicht von 150 g kann dieser Muskel allein gar nicht heben. Bei einer Übersetzung von rund 0.14 ziehen davon nur noch 20.6 g an ihm, und er leistet wieder sein Höchstes. Dafür steigt das Gewicht nur 0.8 mm, während er sich um 5.6 mm verkürzt.",
+        "caption": "Fünf Übersetzungen, jede halb so gross wie die vorige. Der Hügel bleibt gleich und rückt nur zu schwereren Gewichten. Von 10 bis 165 g gibt es immer eine, bei der der Muskel mindestens 95 % seiner grössten Leistung bringt (gestrichelte Linie).",
+        "bicycle": "Dafür sind auch die Gänge am Velo da: Sie bringen Steigung und Wind auf einen Zug, bei dem die Beine viel leisten. Ein Bein ist allerdings kein einzelner Muskel. Bei Messungen im Sprint fällt die Kraft am Pedal fast geradlinig mit dem Tempo, und die Leistung ist etwa bei der halben grössten Kraft am höchsten. Wie man lange fährt, ohne müde zu werden, sagt dieses Modell nicht.",
+        "near": "Dazu passen:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "muscle": {
+          "usual": {
+            "title": "Hills üblicher Muskel: 0.31",
+            "setting": "Krümmung 0.25, Übersetzung 1, bestes Gewicht.",
+            "reads": "Das beste Gewicht als Anteil des grössten Zugs, den der Muskel hält.",
+            "why": "Prüft das Beste gegen Hills eigene Zahl. Er rundet auf zwei Stellen, die Seite kommt auf 0.309."
+          },
+          "table": {
+            "title": "Die flachste Kurve in Hills Tabelle: 0.34",
+            "setting": "Krümmung 0.35, Übersetzung 1, bestes Gewicht.",
+            "reads": "Das beste Gewicht als Anteil des grössten Zugs, den der Muskel hält.",
+            "why": "Prüft das Ende der Tabelle, in der Hill das Beste für fünf Krümmungen angibt. Die Seite kommt auf 0.337."
+          },
+          "forty": {
+            "title": "40 g nach der gedruckten Gleichung: 0.58 cm/s",
+            "setting": "Gewicht 40 g, Übersetzung 1, Hills Muskel.",
+            "reads": "Hills Gleichung, nach dem Tempo aufgelöst.",
+            "why": "Prüft das Tempo mit den Zahlen aus der Legende. Von Hand: 87.6/(40 + 14.35) − 1.03 = 0.58 cm/s."
+          },
+          "circle": {
+            "title": "Ein gemessener Punkt: 1.82 cm/s bei 16.1 g",
+            "setting": "Gewicht 16.1 g, Übersetzung 1, Hills Muskel.",
+            "reads": "Hills Gleichung, nach dem Tempo aufgelöst.",
+            "why": "Prüft die Kurve gegen eine Messung. Der Punkt ist aus Hills gedruckter Abbildung abgelesen, darum 5 % Spielraum. Die Seite kommt auf 1.85 cm/s."
+          },
+          "review": {
+            "title": "Eine Übersicht von 2013: ungefähr 0.3",
+            "setting": "Hills Muskel, Übersetzung 1, bestes Gewicht.",
+            "reads": "Das beste Gewicht als Anteil des grössten Zugs, den der Muskel hält.",
+            "why": "Prüft das Beste dieses Muskels gegen die Faustregel in einem Übersichtsartikel über Hills Gleichung. Die Seite kommt auf 0.291; die Faustregel hat nur eine Stelle, darum 5 % Spielraum."
+          },
+          "gear": {
+            "title": "150 g mit der besten Übersetzung: 2.98 mW",
+            "setting": "Gewicht 150 g, beste Übersetzung, Hills Muskel.",
+            "reads": "Die grösste Leistung in einer Formel, ohne das beste Gewicht zu kennen.",
+            "why": "Prüft, dass eine Übersetzung ein zu schweres Gewicht mit voller Leistung hebt. Die Formel ist aus Hills Gleichung hergeleitet.",
+            "step": "Die Quelle nennt die Last mit der grössten Leistung. In Hills Gleichung eingesetzt, wird die Leistung selbst zu b·(√(P₀ + a) − √a)². Der beste Gang bringt jedes Gewicht auf diese Last."
+          }
+        }
+      },
+      "symbols": {
+        "muscle_best": "Zug mit der grössten Leistung",
+        "muscle_F0": "grösster Zug, den der Muskel hält",
+        "muscle_a": "Konstante des Muskels, eine Kraft",
+        "muscle_b": "Konstante des Muskels, ein Tempo",
+        "muscle_v": "Tempo, mit dem sich der Muskel verkürzt",
+        "muscle_F": "Zug am Muskel",
+        "muscle_top": "grösste Leistung (1 g mal 1 cm/s sind 0.098 mW)"
+      }
+    }
+  }
+}

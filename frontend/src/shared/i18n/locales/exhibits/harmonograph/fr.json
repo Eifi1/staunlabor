@@ -1,0 +1,115 @@
+{
+  "experiments": {
+    "harmonograph": {
+      "at": {
+        "pen": "Deux pendules pendent côte à côte. L'un porte un stylo qui oscille en travers ; l'autre une planche à dessin qui oscille en long. On les écarte tous deux et on les lâche.",
+        "picture": "Le stylo dessine ce que font les deux oscillations ensemble. Comme elles s'amortissent lentement, la figure rapetisse tour après tour : une spirale de traits fins qui, selon la cadence des pendules, forme une rosace, une boucle ou une étoile."
+      },
+      "play": {
+        "title": "Laisser dessiner",
+        "hint": "Le stylo dessine en accéléré. Changez plus bas le rapport des pendules, et un nouveau dessin commence.",
+        "finish": "Terminer le dessin",
+        "restart": "Redessiner",
+        "save": "Enregistrer l'image",
+        "time": "Dessiné",
+        "ratio": "Proche du rapport {{p}} : {{q}} (stylo : planche)",
+        "detune": "Écart",
+        "turn": "Un tour de la figure",
+        "fades": "Amorti à un dixième"
+      },
+      "views": {
+        "drawing": "Le dessin sur la planche, avec le stylo là où il est maintenant",
+        "caption": "La planche à dessin vue d'en haut"
+      },
+      "change": {
+        "title": "Régler les pendules",
+        "hint": "Le rapport fixe la longueur du pendule de la planche : un quart de la longueur oscille deux fois plus vite. Chaque changement commence un nouveau dessin.",
+        "ratio": "Rapport stylo : planche",
+        "detune": "Désaccord",
+        "detune_hint": "De combien la planche s'écarte du rapport exact. Un pour cent suffit déjà à faire tourner la figure.",
+        "phase": "Départ de la planche",
+        "phase_hint": "Où, dans son oscillation, la planche commence : 0° tout à l'extérieur, 90° en passant par le milieu.",
+        "pen_amplitude": "Amplitude du pendule du stylo",
+        "board_amplitude": "Amplitude du pendule de la planche",
+        "damping": "Frottement",
+        "damping_hint": "La vitesse à laquelle les oscillations s'amortissent ; la même pour les deux pendules.",
+        "length": "Longueur du pendule du stylo",
+        "length_hint": "Un pendule plus long oscille plus lentement ; celui de la planche suit au rapport choisi."
+      },
+      "model": {
+        "intro": "Deux pendules, chacun pour soi. Le stylo se déplace en travers avec l'un, la planche en long avec l'autre ; ce qui est dessiné, c'est où le stylo se trouve sur la planche.",
+        "place": "La place du stylo sur la planche : en travers, l'écart du pendule du stylo ; en long, celui du pendule de la planche.",
+        "small": "Pour de petites amplitudes, chaque pendule oscille comme un cosinus dont l'amplitude s'amortit avec le temps. La fréquence ne dépend que de la longueur.",
+        "ratio": "Le rapport des deux cadences est donc la racine du rapport inverse des longueurs. À un rapport simple comme 2 : 3, la figure se referme sur elle-même et ne fait que rapetisser."
+      },
+      "symbols": {
+        "xy": "la place du stylo sur la planche, en travers et en long",
+        "lengths": "les longueurs des pendules du stylo et de la planche",
+        "theta": "leurs angles d'oscillation",
+        "theta0": "l'amplitude au départ",
+        "c": "l'amortissement : l'amplitude décroît comme e puissance −c·t/2",
+        "f": "la fréquence, oscillations par seconde",
+        "phi": "où, dans son oscillation, le pendule commence",
+        "g": "accélération de la pesanteur, 9,81 m/s²",
+        "f12": "les fréquences des pendules du stylo et de la planche",
+        "turn": "le temps d'un tour complet de la figure",
+        "pq": "le rapport simple dont les cadences sont proches"
+      },
+      "sweet": {
+        "near": "Quand les cadences sont proches d'un rapport simple p : q sans y être exactement, la figure garde sa forme et tourne lentement – un tour en ce temps. Plus c'est proche, plus c'est lent.",
+        "closed": "Ces pendules sont exactement au rapport {{p}} : {{q}} : la figure se referme et ne fait que rapetisser. Désaccordez la planche d'un pour cent, et elle se met à tourner.",
+        "turns": "Ces pendules sont à {{detune}} % de {{p}} : {{q}} : au début, la figure fait un tour en {{turn}} s.",
+        "widths": "Et elle tourne même à un rapport exact quand les pendules oscillent avec des amplitudes différentes : une grande oscillation dure un peu plus qu'une petite. Réglez le pendule du stylo sur 30° et celui de la planche sur 5°, et la figure fermée s'ouvre."
+      },
+      "computed": {
+        "system": "Deux équations du second ordre, celles du pendule amorti, avec le sinus complet plutôt que l'approximation des petites oscillations. Comme l'amortissement n'admet pas de solution fermée, le moteur les résout par la méthode de Runge-Kutta, une milliseconde à la fois, et la page dessine avec les mêmes pas – quelques centaines par image.",
+        "theta_dd": "l'accélération angulaire du pendule i",
+        "theta_d": "sa vitesse angulaire"
+      }
+    },
+    "checks": {
+      "cases": {
+        "harmonograph": {
+          "wide_slower": {
+            "title": "Plus d’amplitude, plus lent",
+            "setting": "Le pendule du stylo, 80 cm, écarté de 30°, sans frottement.",
+            "reads": "Le pendule exact met 4K(sin(θ₀/2)) pour un aller-retour, en unités de √(L/g) ; pour de petites amplitudes, cela devient 2π√(L/g).",
+            "why": "Vérifie le sin θ complet dans la boucle des pas de temps de la page : 1,8258 s, 1,7 % plus lent qu’avec une petite amplitude. K est ici sommée comme une intégrale, et non par la moyenne arithmético-géométrique qu’utilise le moteur de calcul.",
+            "step": "La première source traite le pendule dans une échelle de temps où g/L = 1, la deuxième définit K, la troisième donne l’unité de temps, 1/ω₀ = √(L/g)."
+          },
+          "closes": {
+            "title": "Exactement 2:3 : la figure se referme",
+            "setting": "Rapport 2:3 sans désaccord, les deux pendules écartés de 12°, sans frottement.",
+            "reads": "À un rapport entier des fréquences, la figure se referme ; pour une même amplitude, les périodes sont exactement dans le rapport √(L₁/L₂).",
+            "why": "Vérifie que la boucle des pas de temps garde les deux pendules en cadence : après deux oscillations du stylo, 3,599 s, il se trouve à 9 · 10⁻¹² m de son point de départ.",
+            "step": "La deuxième source donne la période 4K(sin(θ₀/2)) en unités de √(L/g) : à amplitude égale, K est le même pour les deux, et les périodes sont dans le rapport √(L₁/L₂) = 3/2. La première dit que la figure se referme alors."
+          },
+          "turns": {
+            "title": "Amplitudes différentes : la figure tourne",
+            "setting": "Rapport 2:3, désaccordé de 0,67 % comme à l’ouverture de la page, mais le stylo écarté de 30° et la planche de 5°, sans frottement.",
+            "reads": "Tout près de 2:3, la figure garde sa forme et tourne, un tour en 1/|3f₁ − 2f₂| ; les fréquences sont celles des pendules exacts à leurs amplitudes.",
+            "why": "Vérifie que l’oscillation la plus ample est plus lente : un tour en 25,7 s. Avec les fréquences des petites amplitudes, ce seraient 89,7 s, l’erreur de la première version.",
+            "step": "La première source dit qu’un léger désaccord fait se déplacer la figure. Pour un rapport p:q, la même forme revient dès que la phase s’est décalée de 2π/p, donc après 1/|q·f₁ − p·f₂|. Les fréquences viennent de la période donnée par la deuxième et la troisième source."
+          },
+          "fades": {
+            "title": "L’oscillation s’amortit",
+            "setting": "Le pendule du stylo écarté de 2°, avec le frottement de la page, 0,02 par seconde.",
+            "reads": "Avec le frottement c·θ′, l’amplitude s’amortit comme e^(−ct/2), jusqu’à un dixième après 2·ln 10/c.",
+            "why": "Vérifie le frottement dans la boucle des pas de temps : 230,26 s jusqu’au dixième. À 2°, le pendule n’est pas tout à fait linéaire et perd son énergie un peu plus vite au début ; d’où l’écart de 1,4 · 10⁻⁵.",
+            "step": "La source écrit le frottement sous la forme 2ζω₀ ; ici, c’est c, donc le taux d’amortissement ζω₀ vaut c/2."
+          }
+        }
+      },
+      "symbols": {
+        "harm_L": "longueur du pendule",
+        "harm_T12": "périodes du stylo et de la planche",
+        "harm_L12": "longueurs des pendules du stylo et de la planche",
+        "harm_xy": "place du stylo sur la planche",
+        "harm_turn": "temps en lequel la figure fait un tour",
+        "harm_f12": "fréquences du stylo et de la planche",
+        "harm_thetamax": "amplitude aux points de retour",
+        "harm_c": "frottement du pendule"
+      }
+    }
+  }
+}

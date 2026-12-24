@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "lights": {
+      "at": {
+        "ring": "Seven lamps stand in a ring, a key below each. A key switches its own lamp and the two beside it: whatever was on goes out, whatever was off lights up.",
+        "goal": "The lamps start in some pattern, and the aim is to light all seven, or to put all seven out.",
+        "guess": "Before you press: how many keys does the start need, and does it matter in which order you press them?"
+      },
+      "view_board": "The lamps and their keys, on a ring or a grid",
+      "view_trick": "Seven lamps with five keys pressed, six lamps with four, and how often each lamp is switched",
+      "key_one": "Key {{k}}, pressed once",
+      "key_other": "Key {{k}}, pressed {{count}} times",
+      "play": {
+        "title": "Lamps and keys",
+        "hint": "Tap a key: its lamp and the lamps beside it switch. The number on a key counts how often it was pressed.",
+        "caption_ring": "The lamps outside, numbered from the top, each key inside below its lamp; a key pointed at shows the three lamps it switches. Ringed: the keys that reach the goal with the fewest presses.",
+        "caption_grid": "Every square is a lamp with its key; a key switches its square and those above, below, left and right of it. Ringed: the keys that reach the goal with the fewest presses.",
+        "shape": "Board",
+        "shapes": {
+          "ring": "Ring",
+          "grid": "Grid"
+        },
+        "goal": "Goal",
+        "goals": {
+          "on": "all on",
+          "off": "all off"
+        },
+        "size_ring": "Lamps in the ring",
+        "size_ring_hint": "From 3 to 30. If three divides their number, only a quarter of the starts can be solved.",
+        "size_grid": "Lamps a side",
+        "size_grid_hint": "From 2 × 2 to 9 × 9. On 5 × 5 a quarter of the starts can be solved.",
+        "show": "Show keys",
+        "show_hint": "Rings the fewest keys that reach the goal.",
+        "solve": "Solve",
+        "again": "Again",
+        "new": "New start",
+        "lit": "Lamps on",
+        "of": "of {{n}}",
+        "fewest": "Fewest presses to the goal",
+        "other": "to “{{goal}}”: {{k}}",
+        "made": "Presses so far",
+        "odd": "keys pressed an odd number of times: {{k}}",
+        "ways": "Sets of keys to the goal",
+        "rank": "rank {{r}}",
+        "share": "Starts that can be solved",
+        "starts": "{{some}} of {{all}}",
+        "status": {
+          "done_on": "All {{n}} lamps on. Presses: {{made}}.",
+          "done_off": "All {{n}} lamps off. Presses: {{made}}.",
+          "open_one": "{{lit}} of {{n}} lamps on. The goal is one press away.",
+          "open_other": "{{lit}} of {{n}} lamps on. The goal is {{fewest}} presses away.",
+          "stuck": "{{lit}} of {{n}} lamps on: from here no keys reach the goal. On this board only {{share}} % of all starts can be solved."
+        }
+      },
+      "trick": {
+        "seven": "Seven lamps",
+        "six": "Six lamps",
+        "caption": "Left: the five coloured keys pressed once each; the number on a lamp counts how often it is switched, and only an odd count changes it. Right: four keys pressed, every lamp switched twice, nothing changes."
+      },
+      "sweet": {
+        "trick": "A key does not look at the lamps, it switches them. So all that counts is how often each lamp is switched, and of that only whether it is odd or even. A key pressed twice switches its lamps back; the same presses in any order switch every lamp just as often. All that matters is which keys were pressed an odd number of times.",
+        "numbers": "With seven lamps, the five keys other than the two standing two places to either side of a lamp switch that lamp three times and every other lamp twice: it alone changes. Every lamp can be put right on its own, so every one of the 128 starts can be solved, in exactly one way. With six lamps, keys 1, 2, 4 and 5 switch every lamp twice and change nothing; no lamp can be changed alone, and only 16 of the 64 starts can be solved."
+      },
+      "model": {
+        "intro": "A lamp that is on is 1, a lamp that is off is 0, and switching adds 1, with 1 + 1 = 0: arithmetic with two values, modulo 2. Anderson and Feil solved the 5 × 5 grid this way (Mathematics Magazine, 1998); the ring of seven goes the same way.",
+        "adding": "After the presses the lamps are the start plus every key's pattern as often as it was pressed. Adding does not depend on the order, and a pattern added twice is nothing, so each key counts once or not at all.",
+        "boards": "On the ring (left) a lamp is switched by its own key and the two beside it, round the ring; on the grid (right) by its own and up to four neighbours, keys beyond the edge left out. Either way A is symmetric: key j switches lamp i exactly when key i switches lamp j.",
+        "goal": "The keys to press solve N equations with two values: the change from the start to the goal, g all ones for all on and all naughts for all off.",
+        "goal_numbers": "The page's first start, from the seed 5: lamps 3 and 5 on. Keys 2, 4 and 6 light all seven; the other four keys, 1, 3, 5 and 7, put all seven out.",
+        "count": "r, the rank of A, is how many keys act independently of one another; d = N − r independent sets of keys change nothing, the quiet patterns. So of the 2^N starts only 2^r can be solved, a share of 2^−d, and each of them by 2^d sets of keys.",
+        "test": "A start can be solved exactly when every quiet pattern covers an even number of the lamps that must change (Anderson and Feil's Theorem 1, as A is symmetric): every key switches an even number of a quiet pattern's lamps, so an odd number can never be put right.",
+        "grid_numbers": "5 × 5: rank 23, two quiet patterns and their sum; 2²³ = 8,388,608 of the 33,554,432 starts can be solved, a quarter, each in four ways. Anderson and Feil's configuration f takes 6 presses, the fewest of its four ways; all on to all off takes 15, as many as the hardest start (Jaap's Puzzle Page). On 4 × 4 d = 4, a sixteenth of the starts; on 9 × 9 d = 8, one in 256, and all on to all off in 256 ways.",
+        "ring": "On a ring d is 2 when three divides the number of lamps, and naught otherwise (Sitaraman 2016): then the keys pressed and not pressed as 1, 1, 0, 1, 1, 0, …, and that pattern turned, change nothing.",
+        "ring_numbers": "Seven lamps: all 128 starts can be solved, each in one way. Six lamps: 16 of the 64, each in four ways. Thirty lamps: a quarter again.",
+        "complement": "Pressing every key of a ring switches every lamp three times, so all of them. On a ring where each start has one way, the keys to all on are therefore exactly the keys left out to all off, and their presses add up to n.",
+        "complement_numbers": "Of the 128 starts of seven lamps, 1, 7, 21, 35, 35, 21, 7 and 1 need 0 to 7 presses to all on. With either goal allowed, as at the exhibit, none needs more than three, 2.41 on average."
+      },
+      "computed": {
+        "system": "No time steps and no differential equation: N equations with two values, solved anew after every press.",
+        "reduce": "Gauss–Jordan elimination modulo 2 on A beside the identity: E is A reduced, R records the steps. Where R·(g + s₀) is naught in the rows past the rank, one solution presses the pivot keys it names and leaves the free keys alone.",
+        "fewest": "The fewest presses: each of the 2^d combinations of quiet patterns is added in turn, and the one with the fewest keys is kept.",
+        "solved": "The dearest board, 9 × 9: 81 equations, the elimination of 81 rows of 162 values, and 256 combinations to compare.",
+        "starts": "A new start lights each lamp with even chances, from Mulberry32 and a seed, so every start is as likely as any other: on 5 × 5 about one in four can be solved. The page's first start comes from the seed 5; “New start” takes the next.",
+        "left_out": "Left out: the exhibit's keys and lamps themselves (a key that sticks, a lamp that fails); other boards (a torus, a hexagonal grid, any network) and lamps with more than two states; a way a person can follow by hand, such as chasing the lights row by row down the grid."
+      },
+      "symbols": {
+        "s": "the lamps after the presses, 1 on, 0 off",
+        "s0": "the lamps at the start",
+        "A": "the keys' patterns side by side: 1 where key j switches lamp i",
+        "x": "the keys pressed an odd number of times, 1 each",
+        "i": "a lamp's place round the ring, counted round it",
+        "rc": "a lamp's row and column on the grid",
+        "g": "the goal: all 1 for all on, all 0 for all off",
+        "N": "lamps, as many as keys",
+        "r": "the rank of A",
+        "d": "independent quiet patterns, N − r",
+        "v": "a quiet pattern: keys that together change no lamp",
+        "n": "lamps in the ring",
+        "x10": "the keys to all on and to all off",
+        "one": "every key once",
+        "count": "the number of keys pressed",
+        "R": "the steps of the elimination, as a matrix",
+        "E": "A reduced",
+        "p": "the column of the i-th pivot",
+        "xstar": "the fewest keys",
+        "c": "whether quiet pattern k is added, 0 or 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "lights": {
+          "quarter": {
+            "title": "5 × 5: a quarter of the starts",
+            "setting": "The 5 × 5 grid, all off as the goal, Anderson and Feil's configuration g.",
+            "reads": "Anderson and Feil: Gauss–Jordan elimination gives a matrix of rank 23 with two free variables; a configuration is winnable if and only if it is perpendicular to the two vectors n1 and n2, so of the 2²⁵ configurations only one-fourth are winnable.",
+            "why": "Checks the page's elimination against the article's rank: 2²³ of the 2²⁵ starts, 25 %. The page cannot solve g either, as the article says."
+          },
+          "four_ways": {
+            "title": "Anderson and Feil's f: 6 presses",
+            "setting": "The 5 × 5 grid, all off as the goal, Anderson and Feil's configuration f.",
+            "reads": "Anderson and Feil: the four winning strategies for a winnable configuration b are Rb, Rb + n1, Rb + n2 and Rb + n1 + n2; for f they print Rf and the two vectors.",
+            "why": "Checks the page's fewest presses against the article's printed vectors added by hand: Rf presses 6 keys, Rf + n1 14, the other two 12 each."
+          },
+          "ring_seven": {
+            "title": "Seven lamps: all 128 starts",
+            "setting": "The ring of seven, the page's first start.",
+            "reads": "Sitaraman: a ring of length n is completely solvable if and only if n ≢ 0 (mod 3); completely solvable means that every configuration of bulbs has a unique set of switch flips that turns all of them off.",
+            "why": "Checks the page's rank for the exhibit's seven lamps: 7 is no multiple of 3, so all 2⁷ = 128 starts, each in one way."
+          },
+          "ring_six": {
+            "title": "Six lamps: 16 of the 64 starts",
+            "setting": "The ring of six, all on as the goal, only lamp 1 lit.",
+            "reads": "Sitaraman: on a ring a pattern that changes nothing must run 1, 1, 0, 1, 1, 0, …, which is possible exactly when three divides n. Seminar notes from Ben-Gurion University: with δ the dimension of the kernel, 2^(|V| − δ) configurations can be reached.",
+            "why": "Checks the page's rank for six lamps: 16 starts can be solved, a quarter; the page's start, one lamp lit, is not one of them.",
+            "step": "No source counts the six lamps' starts. The pattern 110110 and its turns 011011 and 101101, with pressing nothing, are four sets of keys that change nothing, and any two of the three add up to the third: δ = 2. So 2^(6 − 2) = 16 of the 64 starts."
+          },
+          "nine": {
+            "title": "9 × 9: 256 ways from all on to all off",
+            "setting": "The 9 × 9 grid, all lamps on, all off as the goal.",
+            "reads": "Anderson and Feil's table gives the dimension of the null space for n × n grids, 8 for 9 × 9; where it is naught, every configuration is winnable in one way. OEIS A075462 counts the solutions of the all-ones problem: 256 for 9 × 9.",
+            "why": "Checks the page's ways on its dearest board: 2⁸ = 256, the table's 8 as a count."
+          },
+          "fifteen": {
+            "title": "5 × 5: all on to all off in 15",
+            "setting": "The 5 × 5 grid, all lamps on, all off as the goal.",
+            "reads": "OEIS A075464: the fewest switch flips that solve the all-ones problem on an n × n square, 15 for 5 × 5. Jaap's Puzzle Page: no position needs more than 15 button presses.",
+            "why": "Checks the page's fewest presses, the best of four ways, against the published 15."
+          }
+        }
+      },
+      "symbols": {
+        "lights_r": "rank of the 5 × 5 grid's matrix",
+        "lights_N": "lamps of the grid",
+        "lights_x": "a set of keys that solves f",
+        "lights_Rf": "the solution the article prints",
+        "lights_n12": "the article's two vectors, quiet patterns",
+        "lights_count": "number of keys pressed",
+        "lights_n": "lamps in the ring",
+        "lights_v": "keys that together change nothing",
+        "lights_delta": "dimension of the kernel: independent quiet patterns",
+        "lights_null": "null space of the 9 × 9 grid's matrix",
+        "lights_a": "fewest presses from all on to all off on an n × n grid"
+      }
+    }
+  }
+}

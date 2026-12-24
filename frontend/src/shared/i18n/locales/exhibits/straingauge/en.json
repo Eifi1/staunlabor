@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "straingauge": {
+      "at": {
+        "step": "Many bathroom scales stand on four small metal bars. Whoever steps on bends them, too little to see. Strain gauges are glued to each bar: fine tracks of metal, laid to and fro like one long wire.",
+        "wire": "When the bar bends, its upper face is stretched and the track with it. At 75 kg the track's electrical resistance rises from 350 to 350.26 ohms in this model. The scale measures this tiny difference.",
+        "page": "Here you see one of the four bars and the circuit of four resistances called a bridge. Nobody stands on the scale yet, and still it shows 25 kg. Bring it to zero, then put somebody on it."
+      },
+      "view_bar": "One bar of the scale from the side with its strain gauges, above it the display",
+      "view_bridge": "The bridge of four resistances with the voltmeter in the middle",
+      "view_trick": "The voltages of the two middles on a scale from 0 to 5 volts, below it the part around 2.5 volts",
+      "scene": {
+        "load": "¼ × {{mass}} kg",
+        "strain": "Strain {{strain}} · 10⁻⁶",
+        "stretched": "stretched",
+        "squeezed": "squeezed",
+        "caption": "One bar from the side, clamped on the left. The bend is strongly exaggerated. Gauges that really sit side by side are drawn one behind the other."
+      },
+      "bridge": {
+        "caption": "The bridge: two resistances each on the left and right across the same battery, the voltmeter between them. The gauges are coloured, the arrow on R₂ is the trim."
+      },
+      "play": {
+        "title": "Set the scale to zero",
+        "hint": "Move the trim until the empty scale shows zero, then load it. Warm the bridge once with one gauge and once with four.",
+        "step_on": "Put 75 kg on",
+        "step_off": "Step off",
+        "zero": "Zero it empty",
+        "gauges": "Strain gauges in the bridge",
+        "mass": "Weight on the scale",
+        "temp": "Temperature",
+        "trim": "Trim of R₂",
+        "trim_hint": "Changes R₂ by thousandths.",
+        "thick": "Thickness of the bar",
+        "thick_hint": "The scale knows its bar and allows for its thickness.",
+        "shown": "Display",
+        "strain": "Strain",
+        "change": "Change of R₃",
+        "bridge": "Bridge voltage",
+        "per_kg": "Voltage per kg",
+        "noise": "Converter noise",
+        "status": {
+          "empty_zero": "Nobody is on it and the bridge is balanced: the scale shows zero.",
+          "empty_off": "Nobody is on it, and still the scale shows {{shown}} kg: the bridge is not balanced.",
+          "right": "{{mass}} kg stretch the track by {{strain}} millionths. The bridge gives {{mv}} mV, the scale shows {{shown}} kg.",
+          "offset": "There are {{mass}} kg on the scale, it shows {{shown}} kg. Even empty it would show {{empty}} kg.",
+          "curve": "There are {{mass}} kg on the scale, it shows {{shown}} kg. The bridge's voltage follows the load nearly, but not quite exactly.",
+          "scale": "There are {{mass}} kg on the scale, it shows {{shown}} kg. Empty it shows zero, but the temperature changes a little how much voltage one kilogram gives."
+        }
+      },
+      "model": {
+        "intro": "In this model each of the four bars carries a quarter of the weight. It is clamped at one end, and the load presses on the other. So its upper face is stretched and its lower face squeezed just as much.",
+        "strain": "By what share the upper face gets longer at the gauge. At 75 kg, 184 N press on each bar, which gives 376 millionths. A wire one metre long would grow by 0.38 mm. A whole thousandth takes 200 kg.",
+        "girder": "How a whole plank bends:",
+        "wire": "A stretched wire gets longer and thinner, and both raise its resistance. If its volume stayed the same, the resistance would rise twice as much as the length. For constantan, the common alloy for strain gauges, the total also comes to about twice.",
+        "gauge": "In proportion, the resistance changes k times as much as the length. At 75 kg it is 0.26 of 350 Ω, or 0.075 %. Another 100 g add one more millionth.",
+        "between": "Reading such fine differences straight off the resistance is hard. So the bridge measures only the difference: two pairs of resistances share one battery, and the voltage is taken between their middles.",
+        "bridge": "Each pair divides the battery's 5 V. If the ratios on the left and right are equal, the voltage between them is zero, however large the resistances are.",
+        "count": "This holds for small strains and a balanced bridge. Four gauges are placed so that two are stretched, two are squeezed and all work in the same direction. At 75 kg one gives 0.94 mV, four give 3.76 mV.",
+        "warm": "When it gets 10 degrees warmer, the resistance rises a little, and the bar grows more than the gauge on it. A single gauge reports that as 24.6 kg although nobody is on the scale. Two gauges in the same pair warm up alike: their ratio stays, and the empty scale still shows zero. Under 75 kg only 12 g are missing.",
+        "real": "Real gauges are also matched to the metal they are glued to. That cancels most of this effect within the gauge itself and is not included here."
+      },
+      "computed": {
+        "start": "Everything follows from formulas, without time steps. First come the four resistances:",
+        "ohms": "Plus is for stretched gauges (R₁ and R₃), minus for squeezed ones (R₂ and R₄). The first bracket also holds how much more the bar grows than the gauge, the second the resistance of the warmer metal. R₁ is a thousandth too large besides, and R₂ can be trimmed. Resistances that are not gauges stay the same.",
+        "display": "How the display turns the voltage into a weight: it divides by what one kilogram gives. With four gauges that is 50 millionths of a volt.",
+        "values": "Assumed are the bar (24 mm wide, 9 mm thick, the load 45 mm from the gauge) and the thousandth by which R₁ is too large. The bar is chosen so that 50 kg on it stretch the gauge by a thousandth. With two gauges that fits the data sheet of a load cell from bathroom scales: 1.0 mV per volt of the battery.",
+        "noise": "The HX711, a converter for scales, has a noise of 50 billionths of a volt by its data sheet. With four gauges that equals 1 g, with one 4 g. The load cell itself is less steady: by its data sheet its zero drifts by 1 % of its range per 10 degrees.",
+        "left_out": "Not in the model: that the bar gets softer when warm and yields a little under a long load, the cables, a load off the middle, and how a real bathroom scale joins its four bars into a single bridge."
+      },
+      "sweet": {
+        "answer": "How does a digital scale weigh? It measures how much a piece of metal bends. The bend stretches a strain gauge, and its resistance changes, at 75 kg by less than one part in a thousand. A bridge of four resistances turns that into a voltage that is zero when the scale is empty.",
+        "difference": "The zero is the trick. The voltage at one middle alone rises from 2.5000 to 2.5019 V. Whoever amplifies it amplifies the 2.5 V as well. The difference between the two middles starts at zero, so 3.76 mV can be magnified a great deal.",
+        "zero": "Four gauges are never quite equal. Here one is a thousandth too large, and the empty scale already shows 25 kg. Instead of trimming a resistance, a scale can also simply subtract the value it measures when empty.",
+        "history": "Samuel Hunter Christie published the circuit in 1833. Charles Wheatstone made it known in 1843, and it is called the Wheatstone bridge after him. Edward Simmons and Arthur Ruge invented the strain gauge independently of each other in the 1930s.",
+        "scale": "What a scale shows while the load is still falling:"
+      },
+      "trick": {
+        "left": "left",
+        "right": "right",
+        "caption": "Above, the whole 5 V: the two middles lie on top of each other. Below, the same range magnified 500 times, with 75 kg on the scale and four gauges."
+      },
+      "symbols": {
+        "eps": "strain: by what share the gauge gets longer",
+        "F": "force on one bar",
+        "m": "weight on the scale (mass)",
+        "g": "acceleration of gravity, 9.81",
+        "L": "distance from the force to the gauge",
+        "E": "stiffness of the metal (Young's modulus)",
+        "b": "width of the bar",
+        "h": "thickness of the bar",
+        "dR": "change of the resistance",
+        "R0": "resistance of the unloaded gauge",
+        "k": "gauge factor, about 2",
+        "U": "voltage between the two middles",
+        "U0": "voltage of the battery",
+        "R1": "resistance at the top left",
+        "R2": "resistance at the bottom left",
+        "R3": "resistance at the bottom right",
+        "R4": "resistance at the top right",
+        "n": "number of gauges in the bridge",
+        "Ri": "resistance of one gauge",
+        "betaA": "thermal expansion of the bar (aluminium)",
+        "betaK": "thermal expansion of the gauge (constantan)",
+        "alpha": "rise of the resistance per degree",
+        "dT": "warming above 20 °C",
+        "mshown": "weight shown",
+        "eps1": "strain from 1 kg on the scale"
+      }
+    },
+    "checks": {
+      "cases": {
+        "straingauge": {
+          "quarter": {
+            "title": "One gauge: 1.13 mV",
+            "setting": "90.3 kg, one gauge, balanced: a strain of 452 millionths.",
+            "reads": "The bridge voltage.",
+            "why": "Checks the bridge against a lecture's worked example. The source uses a straight line, the bridge itself gives 0.05 % less."
+          },
+          "full": {
+            "title": "Four gauges: 10 mV",
+            "setting": "199.7 kg, four gauges, balanced: a strain of one thousandth.",
+            "reads": "The bridge voltage.",
+            "why": "Checks that four gauges give four times as much as one. The signs have to be right for that."
+          },
+          "balance": {
+            "title": "Balance: R₂ at 350.44 Ω",
+            "setting": "Nobody on the scale, one gauge, 30 °C, R₂ raised by 1.25 thousandths.",
+            "reads": "The resistance R₂ at which the empty bridge gives zero.",
+            "why": "Checks the rule for the balance. R₁ is too large at 350.35 Ω, and the warmth has brought R₃ to 350.09 Ω.",
+            "step": "10 degrees change the gauge by the factor q = 1.000246, so R₃ = 350 Ω · q = 350.09 Ω. R₄ has 350 Ω. The rule then gives R₂ = 350.35 Ω · 350.09 / 350 = 350.44 Ω."
+          },
+          "cell": {
+            "title": "Load cell of a bathroom scale: 1.0 mV/V",
+            "setting": "200 kg, so 50 kg on each bar, two gauges.",
+            "reads": "The bridge voltage per volt of the battery.",
+            "why": "Checks the assumed bar against a real part. The data sheet allows 0.1 mV/V up and down."
+          },
+          "bar": {
+            "title": "75 kg stretch by 376 millionths",
+            "setting": "75 kg on the scale, the bar 9 mm thick.",
+            "reads": "The strain at the gauge.",
+            "why": "Checks the formula for the strain by way of the stress in the metal.",
+            "step": "183.9 N at a distance of 45 mm bend with 8.27 N·m. Divided by the section modulus of 0.324 cm³ that is 25.5 MPa, divided by 68 GPa 376 millionths."
+          },
+          "warm": {
+            "title": "10 degrees warmer: 24.6 kg",
+            "setting": "Nobody on the scale, one gauge, balanced at 20 °C, now 30 °C.",
+            "reads": "What the empty scale shows.",
+            "why": "Checks what a single gauge makes of the warmth.",
+            "step": "Per degree the resistance rises by 8 millionths, and by twice the 8.3 millionths by which aluminium grows more than constantan. With this factor q the bridge voltage is worked out and divided by what 1 kg gives."
+          }
+        }
+      },
+      "symbols": {
+        "straingauge_eps": "strain: by what share the gauge gets longer",
+        "straingauge_F": "force on one bar",
+        "straingauge_L": "distance from the force to the gauge",
+        "straingauge_E": "stiffness of the metal (Young's modulus)",
+        "straingauge_b": "width of the bar",
+        "straingauge_h": "thickness of the bar",
+        "straingauge_k": "gauge factor, about 2",
+        "straingauge_U": "voltage between the two middles",
+        "straingauge_U0": "voltage of the battery",
+        "straingauge_R1": "resistance at the top left",
+        "straingauge_R2": "resistance at the bottom left",
+        "straingauge_R3": "resistance at the bottom right",
+        "straingauge_R4": "resistance at the top right",
+        "straingauge_betaA": "thermal expansion of the bar (aluminium)",
+        "straingauge_betaK": "thermal expansion of the gauge (constantan)",
+        "straingauge_alpha": "rise of the resistance per degree",
+        "straingauge_dT": "warming above 20 °C",
+        "straingauge_mshown": "weight shown",
+        "straingauge_eps1": "strain from 1 kg on the scale",
+        "straingauge_S": "section modulus of the bar against bending",
+        "straingauge_q": "factor by which the warm gauge's resistance rises"
+      }
+    }
+  }
+}

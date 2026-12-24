@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "masking": {
+      "at": {
+        "tones": "Dos tonos suenan juntos: A fuerte, B débil. La curva del dibujo muestra lo fuerte que debe ser otro tono para que se oiga junto a los que se oyen. Lo que queda debajo está oculto y puede quitarse.",
+        "chord": "Deslice B más allá de A, primero hacia arriba, luego hacia abajo. Después tome un acorde entero: ¿cuáles de sus 30 parciales no echaría nadie de menos?"
+      },
+      "view_spectrum": "Tonos como líneas sobre su altura, tan altas como fuertes son, con la curva bajo la que no se oye nada",
+      "view_bits": "Barras: cuántos bits necesita cada una de las 24 bandas de altura, frente a 16 en el CD",
+      "view_trick": "Lo que oculta un tono de 1000 Hz a 40, 60 u 80 decibelios",
+      "view": {
+        "curve": "umbral ahora",
+        "quiet": "umbral en silencio",
+        "heard": "se oye",
+        "left_out": "no se oye"
+      },
+      "chart": {
+        "cd": "claro: 16 bits por número en el CD",
+        "axis": "altura en Hz",
+        "caption": "Bits por número en las 24 bandas que distingue el oído. Las bandas sin un tono audible no necesitan ninguno."
+      },
+      "play": {
+        "title": "Ocultar tonos",
+        "hint": "Mueva los dos tonos o elija el acorde. Los puntos huecos bajo la curva no los oye nadie en este modelo.",
+        "kind": "Qué suena",
+        "kinds": {
+          "two": "dos tonos",
+          "chord": "acorde"
+        },
+        "part": "Para escuchar",
+        "parts": {
+          "all": "todo",
+          "heard": "solo lo audible",
+          "left": "solo lo omitido"
+        },
+        "swap": "Intercambiar alturas",
+        "low": "acorde grave",
+        "high": "acorde agudo",
+        "caption": "Cada punto es un tono. La curva pertenece a un oído joven y sano y a estos tonos: si cambia el sonido, cambia con él.",
+        "a_hz": "Tono A: altura",
+        "a_db": "Tono A: nivel",
+        "b_hz": "Tono B: altura",
+        "b_db": "Tono B: nivel",
+        "pitch_hint": "En oscilaciones por segundo. Pasos iguales en el dibujo son pasos iguales en el oído.",
+        "level_hint": "En decibelios. 20 dB más son diez veces la presión sonora.",
+        "root": "Tono más grave",
+        "root_hint": "La fundamental de la tríada mayor. Las marcas están en el acorde grave y en el agudo.",
+        "chord_db": "Nivel",
+        "chord_db_hint": "El nivel de los tres tonos fundamentales. Sus armónicos son más débiles.",
+        "fall": "Caída por octava",
+        "fall_hint": "Cuánto más débiles son los parciales una octava más arriba. Con más caída suena más apagado.",
+        "sound_hint": "Los tonos los calcula su navegador. La página no sabe con qué fuerza le llegan; solo es correcta su proporción. Los altavoces pequeños apenas reproducen los tonos graves.",
+        "at_a": "Umbral en A",
+        "at_b": "Umbral en B",
+        "heard_tile": "Parciales audibles",
+        "left_tile": "Se pueden omitir",
+        "bits_tile": "Bits por número, como máximo",
+        "bits_note": "en vez de {{cd}} en el CD",
+        "rate_tile": "Este sonido",
+        "rate_note": "CD, un canal: {{cd}} kbit/s",
+        "filled_tile": "Todas las bandas así",
+        "filled_note": "si cada una de las 24 bandas necesitara tantos bits como la más cara",
+        "status": {
+          "both": "Ninguno de los dos tonos oculta al otro.",
+          "masked": "El tono {{x}} está {{under}} dB por debajo del umbral: {{y}} lo oculta. En este modelo puede quitarse.",
+          "quiet": "El tono {{x}} es tan débil que en este modelo no se oye ni solo.",
+          "silent": "Los dos tonos son tan débiles que en este modelo no se oyen ni por separado.",
+          "chord_lost": "{{n}} de {{all}} parciales no se oyen en este modelo: pueden quitarse.",
+          "chord_all": "Los {{all}} parciales se oyen en este modelo; ninguno puede quitarse del todo.",
+          "chord_bits": "La banda más exacta necesita {{bits}} bits por número en vez de 16.",
+          "chord_silent": "El acorde es tan débil que en este modelo no se oye."
+        }
+      },
+      "sweet": {
+        "answer": "La canción cabe porque en un CD hay mucho que nadie oye: tonos bajo el umbral y, mucho más, exactitud sobrante. Un archivo mp3 habitual usa 128 en vez de 1411 kilobits por segundo, el 9 %. Para cuatro minutos son 3,8 en vez de 42 megabytes.",
+        "above": "Qué tonos pueden faltar lo deciden sobre todo los más graves. En este modelo, un tono de 1000 Hz y 80 dB eleva el umbral una octava más arriba a 36,7 dB. Una octava más abajo no cambia casi nada. Y 20 dB más de nivel lo elevan arriba 30 dB.",
+        "coarse": "Omitir del todo se puede sorprendentemente poco. Al acorde grave le sobran 12 de 30 parciales; su tono más grave conserva solo la fundamental. Dos octavas más arriba no sobra ninguno. La gran ganancia está en las barras: en este modelo al acorde grave le bastan como máximo 3 bits por número, al agudo 5, donde el CD escribe 16. El error que resulta lo oculta el propio sonido."
+      },
+      "trick": {
+        "below": "más grave: apenas",
+        "above": "más agudo: muy arriba",
+        "caption": "El umbral junto a un tono de 1000 Hz, para tres niveles. Cuanto más fuerte es el tono, más arriba llega."
+      },
+      "model": {
+        "intro": "El oído interno descompone cada sonido en sus alturas, cada una en su lugar. Un tono fuerte excita también la vecindad, y allí un tono débil se pierde. El modelo dice, con curvas medidas, a partir de qué nivel ocurre.",
+        "quiet": "El umbral en silencio: lo fuerte que debe ser un solo tono para que lo oiga un oído joven y bueno.",
+        "quiet_numbers": "Según esta fórmula, el oído es más fino hacia los 3300 Hz, donde bastan −5 dB. A 1000 Hz necesita 3,4 dB, a 50 Hz 40 dB. Cero decibelios es solo una referencia acordada; por eso hay niveles por debajo.",
+        "bark": "La altura tal como la divide el oído: un bark es una banda en la que los tonos se estorban mucho.",
+        "bark_numbers": "Hay 24 bandas así. En los tonos graves tienen unos 100 Hz de ancho; la última, 3500 Hz.",
+        "tone": "El umbral que un solo tono eleva a su alrededor, en cuatro tramos rectos: empinado por debajo, suave por encima, y allí tanto más suave cuanto más fuerte es el tono.",
+        "tone_source": "La fórmula procede del modelo psicoacústico 1 de la norma MPEG-1, a la que pertenece mp3, aquí según la revisión de Painter y Spanias. Allí los tramos terminan 3 bark por debajo y 8 bark por encima del tono, para ahorrar cálculo. Esta página los prolonga. Para el propio mp3 la norma recomienda un segundo modelo, más elaborado.",
+        "sum": "Todos los umbrales juntos: se suman sus potencias, también la del silencio.",
+        "bits_intro": "El CD escribe el sonido como 44 100 números por segundo y canal, cada uno con 16 bits. Menos bits significan un redondeo más basto, y el error de redondeo suena como ruido. Cada bit menos lo hace 6,02 dB más fuerte. Mientras quede bajo el umbral, nadie lo oye.",
+        "bits": "Los bits por número en una banda: los suficientes para que el ruido baje del punto más bajo del umbral en esa banda. Redondeado hacia arriba, uno como mínimo.",
+        "rate": "Los bits por segundo de un canal. Una banda de anchura B necesita 2B números por segundo.",
+        "rate_numbers": "Al acorde grave le bastan como máximo 3 bits y 3,7 kbit/s. Pero deja vacías la mayoría de las bandas, y las vacías no cuestan nada. La música llena más. Si cada banda necesitara 3 bits, serían 93 en vez de 706 kbit/s, cerca de un octavo. Un archivo mp3 de 128 kbit/s tiene de media 1,5 bits por cada número del CD; además empaqueta los números sin pérdida.",
+        "measured": "Una medición para comparar: un tono de 1000 Hz y 80 dB oculta justo un ruido estrecho de 56 dB. Nuestros 5 bits para ese tono dejan el ruido en 50 dB, es decir, por debajo.",
+        "time": "También se oculta en el tiempo. Justo antes de un sonido fuerte lo débil se pierde durante 1 a 2 milisegundos, después durante 50 a 300 milisegundos. Esos métodos también lo aprovechan; esta página no lo calcula.",
+        "history": "Mp3 nació en gran parte en el instituto Fraunhofer de Erlangen; Karlheinz Brandenburg dirigió el desarrollo. Lo probó con «Tom’s Diner», cantada por Suzanne Vega sin acompañamiento. Donde lo demás ya sonaba bien, la voz de ella, según sus palabras, aún sonaba horrible.",
+        "pictures": "Lo mismo para el ojo, con imágenes:"
+      },
+      "computed": {
+        "order": "La página va del tono más fuerte al más débil. Compara cada uno con el umbral que elevan los ya oídos. Los tonos ocultos ya no ocultan nada. Así, todo lo omitido queda oculto por lo que permanece. La curva dibujada cuenta también los tonos audibles más débiles; por eso un tono audible puede quedar hasta cerca de 1 dB por debajo de ella.",
+        "rule": "Un tono se oye si alcanza el umbral que dan en su lugar el silencio y los tonos más fuertes que se oyen.",
+        "own": "Este orden y la cuenta de los bits se han deducido para esta página. Busca el punto más bajo del umbral en nueve lugares de cada banda. No hay bucle de tiempo.",
+        "left_out": "Se deja fuera: cada oído oye distinto. El ruido oculta más que un tono. Los métodos reales cortan el sonido en trozos breves, aprovechan lo que comparten los dos canales y reparten sus bits de otra forma. Y dos tonos muy próximos baten; eso se oye a veces aunque el modelo dé por oculto el más débil:"
+      },
+      "symbols": {
+        "Tq": "umbral en silencio",
+        "f": "altura",
+        "z": "altura en la escala del oído",
+        "T": "umbral que eleva un tono",
+        "P": "nivel de ese tono",
+        "dz": "distancia al tono fuerte, positiva hacia arriba",
+        "S": "cuánto cae el umbral junto al tono",
+        "Tall": "umbral con todos los tonos audibles",
+        "Ti": "umbral que eleva el tono i",
+        "b": "bits por número en una banda",
+        "Pmax": "nivel del tono audible más fuerte de la banda",
+        "Tmin": "punto más bajo del umbral en la banda",
+        "R": "bits por segundo de un canal",
+        "RCD": "bits por segundo en el CD, un canal",
+        "B": "anchura de una banda",
+        "Pk": "nivel del tono k",
+        "fk": "altura del tono k",
+        "Hk": "los tonos más fuertes que se oyen"
+      }
+    },
+    "checks": {
+      "cases": {
+        "masking": {
+          "quiet": {
+            "title": "En silencio: 22,95 dB a 100 Hz",
+            "setting": "Tono A a 100 Hz. Es el más fuerte, así que para él solo cuenta el silencio.",
+            "reads": "La fórmula del umbral en silencio, con 0,1 kHz.",
+            "why": "Comprueba la curva discontinua con un tono grave."
+          },
+          "same": {
+            "title": "La misma altura: 71,63 dB",
+            "setting": "Tono A a 1000 Hz y 80 dB, tono B a la misma altura.",
+            "reads": "El nivel menos 0,275 por 8,51 bark, menos 6,025.",
+            "why": "Comprueba la escala del oído y el pico de la curva."
+          },
+          "above": {
+            "title": "Una octava más arriba: 36,67 dB",
+            "setting": "Tono B a 2000 Hz.",
+            "reads": "La fórmula para más de un bark por encima: 4,59 bark.",
+            "why": "Comprueba la pendiente suave que oculta los tonos más agudos."
+          },
+          "below": {
+            "title": "Algo más grave: 27,36 dB",
+            "setting": "Tono B a 800 Hz.",
+            "reads": "La fórmula para más de un bark por debajo: 1,37 bark.",
+            "why": "Comprueba la pendiente empinada. La página suma el umbral en silencio y por eso queda 0,02 dB más arriba."
+          },
+          "cd": {
+            "title": "El CD: 1411,2 kbit/s",
+            "setting": "Los dos canales de un CD.",
+            "reads": "16 bits, 44 100 veces por segundo, dos veces.",
+            "why": "Comprueba el número con el que se comparan todos los ahorros."
+          },
+          "one_tone": {
+            "title": "Un tono: 1,6 kbit/s",
+            "setting": "Tono A solo; el tono B está a 0 dB y no se oye.",
+            "reads": "Dos veces 160 Hz por 5 bits.",
+            "why": "Comprueba los bits: su redondeo hacia arriba, el punto más bajo de la banda y los números por segundo.",
+            "step": "Las fuentes dan 6,02 dB por bit y el punto más bajo del umbral. En la banda de 920 a 1080 Hz está a 51,67 dB, 28,33 dB por debajo del tono. Dividido entre 6,02 son 4,7, redondeado hacia arriba 5 bits. Una banda de 160 Hz necesita 320 números por segundo."
+          }
+        }
+      },
+      "symbols": {
+        "masking_Tq": "umbral en silencio",
+        "masking_T": "umbral junto al tono fuerte",
+        "masking_P": "nivel del tono fuerte",
+        "masking_z": "su altura en la escala del oído",
+        "masking_dz": "distancia al tono fuerte",
+        "masking_R": "bits por segundo",
+        "masking_B": "anchura de la banda",
+        "masking_Tmin": "punto más bajo del umbral en la banda"
+      }
+    }
+  }
+}

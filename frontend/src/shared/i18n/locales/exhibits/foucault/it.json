@@ -1,0 +1,110 @@
+{
+  "experiments": {
+    "foucault": {
+      "at": {
+        "swing": "Un pendolo pesante appeso a un lungo cavo oscilla tranquillo per ore. Nulla lo spinge di lato – eppure dopo un'ora il suo piano di oscillazione punta in un'altra direzione.",
+        "pins": "Sul pavimento c'è una corona di birilli; cadono uno dopo l'altro quando il piano passa su di loro. A Winterthur ruota di 11,1° all'ora, in senso orario: un giro completo in 32,5 ore."
+      },
+      "view": "Il pendolo visto dall'alto: il piano di oscillazione tratteggiato, la traccia della sfera e la corona di birilli",
+      "play": {
+        "title": "Lasciar girare la Terra",
+        "hint": "In accelerato si vede il piano avanzare e i birilli cadere. Scelga un altro luogo, e il ritmo cambia.",
+        "places_label": "Luogo:",
+        "places": {
+          "winterthur": "Winterthur",
+          "pole": "Polo Nord",
+          "equator": "Equatore",
+          "sydney": "Sydney"
+        },
+        "speed": "Accelerato",
+        "speeds": {
+          "1": "Tempo reale",
+          "60": "1 min al s",
+          "600": "10 min al s",
+          "3600": "1 h al s"
+        },
+        "latitude": "Latitudine",
+        "latitude_hint": "Positiva a nord, negativa a sud.",
+        "hours": "Trascorso",
+        "turned": "Piano ruotato",
+        "rate": "All'ora",
+        "never": "All'equatore il piano non ruota.",
+        "full_turn": "Qui un giro completo dura {{hours}} ore."
+      },
+      "change": {
+        "title": "Modificare l'oggetto esposto",
+        "hint": "Lunghezza e ampiezza cambiano il ritmo dell'oscillazione, non quanto veloce ruota il piano.",
+        "length": "Lunghezza del pendolo",
+        "amplitude": "Ampiezza"
+      },
+      "model": {
+        "intro": "Il pavimento ruota con la Terra. Chi vi sta sopra vede quindi il pendolo deviato da una forza che compare solo nel sistema rotante: la forza di Coriolis.",
+        "coriolis": "La sfera viene richiamata verso il centro e deviata dalla forza di Coriolis di traverso al suo moto – verso destra a nord.",
+        "latitude": "Quanto velocemente ruota il pavimento sotto il pendolo dipende dalla latitudine: al polo con l'intera rotazione terrestre, all'equatore per niente."
+      },
+      "symbols": {
+        "xy": "dove si trova la sfera sopra il pavimento",
+        "omega0": "la pulsazione dell'oscillazione",
+        "omega_z": "quanto velocemente ruota il pavimento sotto il pendolo",
+        "omega": "la rotazione della Terra, una volta per giorno siderale",
+        "phi": "la latitudine"
+      },
+      "sweet": {
+        "floor": "Il pendolo non ruota con il pavimento: a Winterthur il pavimento ruota sotto il suo piano a {{rate}}° all'ora. Così Foucault mostrò a Parigi nel 1851 che la Terra ruota, senza guardare il cielo.",
+        "period": "Qui un'oscillazione dura {{period}} s; il piano ruota indipendentemente da ciò. Un pendolo più corto mostra lo stesso, purché continui a oscillare abbastanza a lungo."
+      },
+      "chart": {
+        "rate": "Rotazione all'ora",
+        "latitude": "Latitudine",
+        "here": "Qui"
+      },
+      "computed": {
+        "system": "Per piccole ampiezze l'equazione è lineare e ha una soluzione chiusa: un'oscillazione il cui piano ruota con il pavimento. Così la pagina mostra subito qualsiasi ora, senza calcolare passo dopo passo; il test la confronta con un calcolo passo dopo passo su cento oscillazioni.",
+        "zeta": "la posizione della sfera come numero complesso",
+        "a": "l'ampiezza al rilascio",
+        "omega_p": "la pulsazione dell'oscillazione nel sistema rotante"
+      }
+    },
+    "checks": {
+      "cases": {
+        "foucault": {
+          "winterthur": {
+            "title": "A Winterthur: 11,1° all'ora",
+            "setting": "Winterthur, 47,5° nord; il pendolo lungo 12 m, scostato di 50 cm. Letto al primo punto di inversione dopo un'ora.",
+            "reads": "Il piano di oscillazione ruota rispetto al pavimento con Ω·sin φ, a nord in senso orario: 360° · sin φ per ogni giro della Terra rispetto alle stelle.",
+            "why": "Verifica l'oscillazione disegnata stessa, non solo il numero accanto: dove la sfera si inverte dopo un'ora, il piano è ruotato di 11,09° in senso orario. Lo scarto di 2 · 10⁻⁸ è l'ottava cifra della rotazione terrestre con cui calcola la pagina, 7,2921150 · 10⁻⁵ al secondo.",
+            "step": "La prima fonte dà la velocità di rotazione Ω·sin λ, la seconda il verso: a nord orario. Per Ω si prende un giro della Terra rispetto alle stelle, 86.164,0989 s (terza fonte)."
+          },
+          "pole": {
+            "title": "Al Polo Nord: un giro per ogni rotazione della Terra",
+            "setting": "Al Polo Nord, 90° nord; per il resto come a Winterthur.",
+            "reads": "Al polo il pendolo mantiene il suo piano rispetto alle stelle, e la Terra gli ruota sotto per intero: un giro in un giro della Terra rispetto alle stelle.",
+            "why": "Verifica la rotazione terrestre con cui calcola la pagina: un giro in 23,934 h, contato rispetto alle stelle e non rispetto al Sole.",
+            "step": "Al polo la Terra ruota sotto il pendolo con tutto il suo Ω (prima fonte), un giro completo rispetto alle stelle in 86.164,0989 s (seconda fonte)."
+          },
+          "south": {
+            "title": "A Sydney: al contrario",
+            "setting": "Sydney, 33,9° sud; per il resto come a Winterthur.",
+            "reads": "A sud dell'equatore sin φ è negativo: il piano ruota in senso antiorario.",
+            "why": "Verifica il segno della latitudine nel numero «All'ora» della pagina: −8,39°, cioè 8,39° all'ora in senso antiorario.",
+            "step": "La prima fonte conta in senso orario, e le latitudini a sud come negative. Per il giorno si prende, come sopra, un giro della Terra rispetto alle stelle (seconda fonte)."
+          },
+          "period": {
+            "title": "Il ritmo dell'oscillazione",
+            "setting": "Winterthur, il pendolo lungo 12 m; misurato dal rilascio fino al punto di inversione dopo un'ora, su tutte le mezze oscillazioni in mezzo.",
+            "reads": "Un pendolo con piccola ampiezza oscilla con T = 2π√(L/g), indipendentemente da massa e ampiezza.",
+            "why": "Verifica lunghezza e gravità nell'oscillazione disegnata: 6,9504 s. La rotazione della Terra la cambia solo di 2 · 10⁻⁹."
+          }
+        }
+      },
+      "symbols": {
+        "plane_rate": "quanto velocemente ruota il piano di oscillazione rispetto al pavimento, positivo in senso orario",
+        "earth_rate": "rotazione della Terra rispetto alle stelle",
+        "latitude": "latitudine, negativa a sud",
+        "stellar_day": "un giro della Terra rispetto alle stelle",
+        "full_turn": "tempo per un giro completo del piano di oscillazione",
+        "foucault_length": "lunghezza del pendolo"
+      }
+    }
+  }
+}

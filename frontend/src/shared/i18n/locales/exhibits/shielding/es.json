@@ -1,0 +1,169 @@
+{
+  "experiments": {
+    "shielding": {
+      "at": {
+        "sources": "Una fuente radiactiva emite radiación y un contador hace clic con cada impacto. Entre los dos se ponen placas. Hay tres tipos que probar: partículas alfa (núcleos de helio), partículas beta (electrones rápidos) y rayos gamma (luz de energía muy alta).",
+        "plates": "Con el primer tipo, el contador enmudece detrás de una sola hoja de papel. El segundo necesita unos milímetros de aluminio. Con el tercero sigue haciendo clic incluso detrás de una placa de plomo, solo que con menos frecuencia.",
+        "you": "Aquí los tres vuelan uno junto a otro hacia la misma placa: alfa de americio-241, beta de itrio-90, gamma de cesio-137. Usted decide de qué es la placa y qué grosor tiene."
+      },
+      "view_scene": "Rayos alfa, beta y gamma vuelan desde la izquierda hacia la misma placa; a la derecha, un contador para cada uno cuenta lo que pasa",
+      "view_share": "Cuánto pasa de alfa, beta y gamma según el grosor de la placa",
+      "view_reach": "El grosor en el que terminan alfa y beta y el grosor que reduce gamma a la mitad, en seis materiales",
+      "rays": {
+        "alpha": "Alfa",
+        "beta": "Beta",
+        "gamma": "Gamma"
+      },
+      "materials": {
+        "air": "Aire",
+        "paper": "Papel",
+        "water": "Agua",
+        "aluminium": "Aluminio",
+        "concrete": "Hormigón",
+        "lead": "Plomo"
+      },
+      "scene": {
+        "sent": "enviados de cada tipo:",
+        "through": "han pasado"
+      },
+      "chart": {
+        "axis": "grosor en mm",
+        "caption": "Cuánto pasa en el modelo por una placa del material elegido, según su grosor. Cada número de la escala es diez veces más grueso que el anterior. A trazos: su placa; los puntos sobre ella son las proporciones contadas hasta ahora."
+      },
+      "reach": {
+        "alpha": "α termina",
+        "beta": "β termina",
+        "gamma": "γ, la mitad",
+        "caption": "El grosor tras el que alfa y beta terminan en el modelo (puntos llenos) y el que reduce gamma a la mitad (anillos). De una línea a la siguiente es cien veces más grueso."
+      },
+      "play": {
+        "title": "Poner una placa en el camino",
+        "hint": "Empiece con la hoja de papel. Después haga la placa más gruesa o tome otro material: ¿consigue llevar los tres a cero?",
+        "burst": "{{count}} más",
+        "clear": "Borrar el recuento",
+        "caption": "La placa se dibuja siempre igual de ancha; debajo pone qué grosor tiene. Un punto queda donde termina un rayo, a la escala de la placa. Aquí todos vuelan igual de rápido.",
+        "material": "La placa es de",
+        "thickness": "Grosor de la placa",
+        "thickness_hint": "De una centésima de milímetro a un metro. Una hoja de papel de oficina tiene unos 0,1 mm de grosor.",
+        "sound_hint": "Un clic cuando algo pasa; varios a la vez dan uno solo.",
+        "alpha_end": "Alfa termina tras",
+        "beta_end": "Beta termina tras",
+        "gamma_half": "Gamma se reduce a la mitad cada",
+        "halvings": "Reducciones a la mitad en esta placa",
+        "one_in": "De gamma pasa uno de cada",
+        "rare": "menos de uno de cada millón",
+        "mass": "Masa de la placa",
+        "status": {
+          "plate": "{{material}}, {{thickness}}",
+          "percent": "{{value}} %",
+          "over": "más del {{value}} %",
+          "under": "menos del {{value}} %",
+          "all": "{{plate}}: pasan los tres; alfa, entero; de media, de beta {{beta}} y de gamma {{gamma}}.",
+          "alpha": "{{plate}}: alfa se queda dentro. De media pasa {{beta}} de beta y {{gamma}} de gamma.",
+          "both": "{{plate}}: alfa y beta se quedan dentro. De media pasa {{gamma}} de gamma."
+        }
+      },
+      "model": {
+        "intro": "Los tres traen mucha energía: alfa, aquí, 5,49 MeV; beta, hasta 2,28 MeV; gamma, 0,66 MeV. Un MeV, un megaelectronvoltio, es lo que gana una carga elemental al recorrer un millón de voltios. Los detienen los átomos que encuentran en su camino. Por eso el grosor de una placa cuenta menos que su masa.",
+        "mass": "La masa que hay en el camino en cada centímetro cuadrado: densidad por grosor. En una hoja de papel de oficina son 0,008 g/cm²; en 5 mm de plomo, 5,7 g/cm².",
+        "alpha": "Una partícula alfa tiene carga y es pesada. Empuja un electrón tras otro, pierde cada vez un poco de energía y sigue casi en línea recta hasta que la agota. Por eso todas terminan tras casi la misma distancia. De las tablas del instituto de normas estadounidense NIST salen 41 mm de aire, 0,043 mm de agua o 0,024 mm de aluminio. Para el papel, el modelo da 0,055 mm: algo más de media hoja.",
+        "beta": "También las partículas beta tienen carga, pero son más de siete mil veces más ligeras que las alfa. Rebotan de un lado a otro y parten con energías muy distintas. Por eso disminuyen desde el principio, de forma más o menos exponencial. En el alcance R de las más rápidas, el modelo hace terminar a las últimas.",
+        "beta_numbers": "En aluminio queda en el modelo la mitad tras cada 0,51 mm, y tras 4,1 mm se acabó; hasta allí llegan cuatro de cada mil. Cuántas son en realidad depende también de cómo estén la fuente, la placa y el contador: cuatro valores medidos en aluminio se apartan hasta un 28 % de su media. Al frenarse, las partículas beta producen además rayos X, en plomo unas seis veces más que en aluminio según una regla aproximada. El modelo los omite.",
+        "gamma": "Un cuanto gamma, una sola partícula de luz, no tiene carga. Vuela sin estorbo hasta que un único choque lo absorbe o lo desvía. La probabilidad es la misma en cada centímetro. Así, tras cada espesor de semirreducción queda de media la mitad, y la curva nunca llega a cero.",
+        "gamma_numbers": "Para los rayos gamma del cesio-137 son 5,5 mm de plomo, 3,8 cm de hormigón u 8,1 cm de agua. Una medición de 2016 halló 5,6 mm de plomo y 3,8 cm de hormigón. Diez capas así dejan pasar uno de cada 1024; veinte, más o menos uno de cada millón.",
+        "weight": "Contados en masa, los materiales quedan muy cerca: para reducir a la mitad hacen falta 6,2 g de plomo en cada centímetro cuadrado y de 8,1 a 9,3 g de los otros cinco. A esta energía, el plomo protege sobre todo porque es muy denso.",
+        "distance": "La distancia ayuda incluso sin placa. Una fuente pequeña reparte su radiación en una esfera cada vez mayor: al doble de distancia, una cuarta parte en la misma superficie.",
+        "distance_numbers": "De 10 cm a 1 m queda una centésima. Con plomo, en el modelo harían falta 3,7 cm para el cesio-137. La agencia ambiental estadounidense EPA nombra tres principios de la protección radiológica: tiempo, distancia y blindaje."
+      },
+      "computed": {
+        "tables": "Para alfa y gamma, la página lee tablas del NIST. El papel lo compone de hidrógeno, carbono y oxígeno; el hormigón lo toma, para alfa, como cuarzo. El alcance de las partículas beta es la fórmula de Katz y Penfold (1952) para el aluminio. El modelo lo toma como masa para los seis materiales; en plomo será probablemente menor: una fórmula de la NASA da allí 0,64 en lugar de 1,10 g/cm². Lo rápido que disminuyen las beta lo dice una regla aproximada según Thümmel.",
+        "random": "Para cada cuanto gamma, la página saca de un número aleatorio u hasta qué profundidad llega. Para las partículas beta, en lugar de μ está k por la densidad, y ninguna llega más allá de R.",
+        "scatter": "Por eso el recuento oscila alrededor de la curva, como el de un contador real. Detrás de 5 mm de plomo, el modelo espera 532 de 1000 cuantos gamma, y en unos dos de cada tres casos el número está entre 517 y 548. Los primeros mil de esta página dan 554.",
+        "left_out": "Se omiten: el aire entre fuente, placa y contador, que por sí solo detiene las alfa tras 4 cm; que las alfa de igual energía no llegan todas exactamente igual de lejos; los cuantos gamma que solo se desvían y aun así llegan al contador, de modo que detrás de placas gruesas llega más que aquí; la demás radiación de las tres sustancias; y la radiación natural, con la que un contador hace clic incluso sin fuente."
+      },
+      "sweet": {
+        "trick": "Las partículas alfa y beta tienen carga. Entregan su energía en muchos pequeños choques a los átomos que encuentran. Cuando se agota, se acabó: hay un grosor que basta. Para alfa es menos de una hoja de papel; para estas beta, unos cuatro milímetros de aluminio.",
+        "gamma": "Los rayos gamma son luz. Un cuanto no pierde nada por el camino hasta que un único choque lo saca del haz, y dónde ocurre lo decide el azar. Por eso no hay un grosor que baste, solo uno que reduce a la mitad: unos 5,5 mm de plomo para el cesio-137. Otro tanto, y queda una cuarta parte. Si el contador marca cero detrás de una placa gruesa, solo significa que, de tan pocos rayos, no pasó ninguno.",
+        "detector": "En algunos detectores de humo hay un poco de americio-241. Sus partículas alfa hacen conductor el aire de una cámara, y el humo altera la corriente y dispara así la alarma. Hacia fuera no salen: según la EPA, basta para ello la envoltura de lámina y cerámica."
+      },
+      "symbols": {
+        "sigma": "masa de la placa por superficie",
+        "rho": "densidad del material",
+        "x": "grosor de la placa",
+        "N": "partículas beta que pasan",
+        "N0": "rayos que llegan a la placa",
+        "k": "lo rápido que disminuyen las beta, 5,06 cm²/g en aluminio",
+        "R": "alcance de las beta más rápidas, 1,10 g/cm²",
+        "E": "energía máxima de las beta, como número en MeV",
+        "Nx": "cuantos gamma que pasan",
+        "mu": "coeficiente de atenuación: número medio de choques por centímetro",
+        "half": "espesor de semirreducción",
+        "Nr": "radiación en una superficie a la distancia r",
+        "r0": "distancia de antes",
+        "r": "distancia de después",
+        "depth": "profundidad a la que choca el cuanto",
+        "u": "número aleatorio entre 0 y 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "shielding": {
+          "lead": {
+            "title": "El plomo, a la mitad: 5,58 mm, medido",
+            "setting": "Plomo de 5,58 mm: algo más de la mitad de gamma no pasa.",
+            "reads": "Medido con un contador para los rayos gamma del cesio-137 (662 keV), el plomo reduce a la mitad tras 0,5581 cm y el hormigón tras 3,8043 cm.",
+            "why": "Comprueba el espesor de semirreducción con una medición. La página obtiene 5,50 mm de la tabla del NIST, un 1,5 % menos; se admite un 3 %."
+          },
+          "air": {
+            "title": "Alfa en el aire: 41,2 mm",
+            "setting": "Aire, 41 mm de grosor: aquí las partículas alfa todavía no terminan, por poco.",
+            "reads": "Una partícula alfa de 5486 keV llega a 4,051 cm en aire seco a 15 °C y presión normal.",
+            "why": "Comprueba el alcance en el aire con el dato de unas prácticas universitarias. El aire de la página está a 20 °C y es menos denso: 40,51 mm · 1,2250/1,205 = 41,18 mm. La página obtiene 41,42 mm."
+          },
+          "foil": {
+            "title": "Alfa en aluminio: 25 milésimas de milímetro",
+            "setting": "Aluminio de 0,025 mm: una lámina fina en la que las alfa terminan por poco.",
+            "reads": "La regla de Bragg y Kleeman: los alcances en dos sustancias van al revés que sus densidades y como las raíces cuadradas de sus masas atómicas.",
+            "why": "Comprueba el alcance en un metal con una regla aproximada, sin la tabla de la página. A mano, 24,8 µm; la página obtiene 24,4 µm.",
+            "step": "La regla conoce una sola masa atómica por sustancia. Para el aire se toma aquí la media en masa: 75,5 % de nitrógeno, 23,2 % de oxígeno y 1,3 % de argón dan 14,8. Entonces 40 510 µm · 0,001225/2,699 · √(26,98/14,8) = 24,8 µm."
+          },
+          "metal": {
+            "title": "Beta en aluminio: se acabó tras 4,1 mm",
+            "setting": "Aluminio de 4,1 mm: terminan las últimas partículas beta.",
+            "reads": "La NASA reunió en 1972 mediciones con electrones de 1 a 3 MeV en una fórmula para el alcance en g/cm², con el número atómico Z y la masa atómica A del metal; de media se aparta un 4,4 %.",
+            "why": "Comprueba el alcance de las beta más rápidas con una segunda fórmula. A mano: 2,28 · (2,096 · 0,48181 − 0,471) + 0,7 · 0,48181 − 0,453 = 1,113 g/cm², que entre 2,699 g/cm³ son 4,12 mm; la página obtiene 4,06 mm."
+          },
+          "thin": {
+            "title": "La mitad de las beta: tras 0,53 mm",
+            "setting": "Aluminio de 0,53 mm: pasa algo menos de la mitad de las partículas beta.",
+            "reads": "Cuatro coeficientes de atenuación medidos del aluminio para partículas beta de hasta 2,28 MeV: 5,4062, 5,0000, 5,5700 y 3,5000 cm²/g.",
+            "why": "Comprueba lo rápido que disminuyen las beta. La media de los cuatro es 4,87 cm²/g, es decir, 0,53 mm; la página obtiene 0,51 mm. Los cuatro se apartan ellos mismos hasta un 28 % de su media, y otro tanto se admite."
+          },
+          "ten": {
+            "title": "Diez espesores de semirreducción: uno de cada 1024",
+            "setting": "Plomo, diez veces 5,5 mm, 55 mm en total.",
+            "reads": "Diez capas, cada una de un espesor de semirreducción, dejan pasar 2⁻¹⁰, es decir, 1/1024 de la radiación.",
+            "why": "Comprueba que cada capa vuelve a reducir a la mitad. A mano: ½ multiplicado diez veces por sí mismo es 1/1024 = 0,000977."
+          }
+        }
+      },
+      "symbols": {
+        "shielding_half": "espesor de semirreducción",
+        "shielding_mu": "coeficiente de atenuación del material",
+        "shielding_R20": "alcance en aire a 20 °C",
+        "shielding_R15": "alcance en aire a 15 °C, 40,51 mm",
+        "shielding_rho15": "densidad del aire a 15 °C, 0,001225 g/cm³",
+        "shielding_rho20": "densidad del aire a 20 °C, 0,001205 g/cm³",
+        "shielding_RAl": "alcance en aluminio",
+        "shielding_rhoAl": "densidad del aluminio, 2,699 g/cm³",
+        "shielding_AAl": "masa atómica del aluminio, 26,98",
+        "shielding_Aair": "masa atómica media del aire, 14,8",
+        "shielding_E": "energía máxima de las beta, 2,28, como número en MeV",
+        "shielding_ZA": "número atómico entre masa atómica, 0,48181 en el aluminio",
+        "shielding_k": "coeficiente de atenuación, media de las cuatro mediciones: 4,87 cm²/g",
+        "shielding_N": "cuantos que pasan",
+        "shielding_N0": "cuantos que llegan a la placa"
+      }
+    }
+  }
+}

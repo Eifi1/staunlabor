@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "silence": {
+      "at": {
+        "phones": "A fejhallgató külső oldalán mikrofon ül. Hallja a zajt, például egy repülőgép zúgását. A kagylóban lévő hangszóró ugyanazt a zajt még egyszer lejátssza, de megfordítva: ahol a zaj összenyomja a levegőt, ott a hangszóró széthúzza.",
+        "answer": "Kapcsolja ki az ellenhangot, aztán állítsa „ahogy van”, majd „megfordítva” állásba. Az egyiktől hangosabb lesz, a másiktól csend.",
+        "late": "Az ellenhang mindig késik egy kicsit. Válasszon először 100 Hz-et, aztán 3000 Hz-et, és hagyja a késést változatlanul: a mély zúgás eltűnik, a magas fütyülés nem egészen. A fejhallgató és a fül itt számítás, nem mérés."
+      },
+      "view_scene": "Balra a fejhallgató kagylója mikrofonnal, hangszóróval és füllel; jobbra három hullám: a zaj, az ellenhang és amit a kettő együtt a fülnél ad",
+      "view_chart": "Mennyivel lesz halkabb vagy hangosabb a fülnél, minden hangmagasságra 50 és 20 000 Hz között",
+      "view_trick": "Egy fej felülről, a jobb fülénél három csendes folt: 300 Hz-en nagy, 1000 Hz-en kicsi, 3000 Hz-en parányi",
+      "scene": {
+        "noise": "a zaj",
+        "counter": "az ellenhang",
+        "ear": "együtt a fülnél",
+        "silent": "csend",
+        "even": "ugyanolyan hangos",
+        "quieter": "{{db}} dB-lel halkabb",
+        "louder": "{{db}} dB-lel hangosabb",
+        "swing": "egy rezgés: {{ms}} ms"
+      },
+      "chart": {
+        "axis": "hangmagasság, Hz",
+        "alone": "olyan hangos, mint a zaj egyedül",
+        "caption": "Milyen hangos a fülnél, decibelben a puszta zajhoz képest, a beállított késéssel és erősséggel. A pont az Ön hangmagassága. −40 dB alatt a görbe le van vágva."
+      },
+      "trick": {
+        "patch": "{{hz}} Hz: {{cm}} cm széles",
+        "speaker": "hangszóró",
+        "caption": "Felülről, minden egy léptékben: egy fej, fültől fülig 21,5 cm, és ahol a szobában legalább 10 dB-lel halkabb. A szélesség a hangszóró irányában értendő. Azt, hogy maga a fej is zavarja a hangot, elhagytuk."
+      },
+      "play": {
+        "title": "Zaj és ellenhang",
+        "hint": "Állítsa be, mit játsszon a hangszóró, aztán a hangmagasságot és a késést. A szaggatott vonal a zaj egyik csúcsától ahhoz vezet, amit a hangszóró csinál belőle: minél ferdébb, annál később jön.",
+        "counter": "A hangszóró játssza",
+        "counters": {
+          "off": "semmit",
+          "same": "a zajt, ahogy van",
+          "inverted": "a zajt megfordítva"
+        },
+        "kind": "Zaj",
+        "kinds": {
+          "tone": "folyamatos hang",
+          "knock": "egy durranás"
+        },
+        "whole": "Egy rezgéssel később",
+        "pitch": "Hangmagasság",
+        "pitch_hint": "Rezgések másodpercenként. A 100 Hz mély zúgás, a 3000 Hz magas fütyülés. A durranásnál: milyen gyorsan ingadozik a nyomása.",
+        "delay": "Az ellenhang késése",
+        "delay_hint": "Milliomod másodpercben. A kezdeti 20 µs feltevés; ennyi idő alatt a hang 7 mm-t tesz meg.",
+        "strength": "Az ellenhang erőssége",
+        "strength_hint": "100 % pontosan olyan erős, mint a zaj. A túl gyenge és a túl erős egyformán árt, ha semmi sem késik.",
+        "caption": "Fent, amit a mikrofon hall, középen, amit a hangszóró játszik, lent a kettő együtt. A kagylóban álló szám az, amivel a zajt megszorozzuk. A kép mindig négy rezgést mutat, erősen lelassítva.",
+        "level_tile": "A fülnél, a puszta zajhoz képest",
+        "silent_note": "semmi sem marad",
+        "left_tile": "A nyomásból marad",
+        "energy_note": "a durranásnál az energia gyöke",
+        "way_tile": "Ennyit halad a hang ezalatt",
+        "quiet_tile": "10 dB-lel halkabb eddig a magasságig",
+        "gain_tile": "Egyáltalán halkabb eddig a magasságig",
+        "steady_note": "csak a folyamatos hangra, megfordítva",
+        "every_note": "minden hangmagasságon",
+        "never_note": "egyiken sem: nem jó az erősség",
+        "patch_tile": "Csendes folt a szobában, 10 dB-lel halkabb",
+        "sound_hint": "Csak a folyamatos hang, olyan erősen, ahogy a fülnél marad belőle. A kis hangszórók a 100 Hz-et alig adják vissza; 440 Hz-en jobban hallani a különbséget.",
+        "status": {
+          "off": "Csak a zaj hallatszik. Kapcsolja hozzá az ellenhangot.",
+          "silent": "A fülnél semmi sem marad.",
+          "even": "A fülnél ugyanolyan hangos, mint ellenhang nélkül.",
+          "quieter": "A fülnél {{db}} dB-lel halkabb, mint ellenhang nélkül.",
+          "louder": "A fülnél {{db}} dB-lel hangosabb, mint ellenhang nélkül.",
+          "late": "A késés egy rezgés {{late}} %-a."
+        }
+      },
+      "model": {
+        "intro": "A hang a légnyomás apró fel-le ingadozása. Ahol két hanghullám egyszerre érkezik, a nyomásuk összeadódik, előjelestül. Egy túlnyomás és egy ugyanakkora nyomáshiány a levegő rendes nyomását adja, azt pedig nem hallani.",
+        "sum": "A fülhöz megérkezik a zaj, és vele a megfordított képe, g-szer olyan erősen és τ késéssel. A mínuszjel a megfordítás. Késés nélkül és g = 1 mellett semmi sem marad.",
+        "left": "Ennyi marad egy folyamatos hangból, amelynek egyedül 1 volna az erőssége. Csak az fτ szorzat számít: a rezgés hányad része a késés.",
+        "level": "Ugyanez decibelben. 20 dB-lel kevesebb a nyomás tizede, 10 dB-lel kevesebb az energia tizede; a kétszeres nyomás 6 dB-lel több.",
+        "numbers": "20 milliomod másodperc késéssel, ahogy itt feltesszük: 100 Hz-en ez egy rezgés ötszázad része, és a nyomás 1,3 %-a marad, 38 dB-lel kevesebb. 3000 Hz-en nagyjából a tizenheted része, és 37 % marad, csak 8,5 dB-lel kevesebb. Az erősségnek is stimmelnie kell: ha egy tizeddel téves, legfeljebb 20 dB nyerhető.",
+        "limits": "Tíz decibelt nyerünk, amíg a késés a rezgés huszada alatt marad. Egy hatodtól már nincs nyereség, azon túl pedig hangosabb lesz. Mindkettő g = 1-re és fél rezgésnél kisebb késésre igaz.",
+        "limits_numbers": "20 µs-nál a határok nagyjából 2500 és 8300 Hz-nél vannak. Feleakkora késéssel mindkettő kétszer olyan magasan van.",
+        "knock_intro": "A folyamatos hangnak van egy sajátossága: ismétlődik. Ha az ellenhang egy egész rezgéssel később jön, a következővel találkozik, és az ugyanolyan. A durranás nem ismétlődik.",
+        "knock": "Ennek az oldalnak a durranása: egy rezgés, amely mindkét irányban gyorsan elhal, és nagyjából három rezgés után vége.",
+        "knock_numbers": "Egy egész rezgéssel később a folyamatos hang megint elnémul, a durranás viszont 1 dB-lel hangosabb, mint ellenhang nélkül. Ezért könnyebb kioltani a motorok és légcsavarok egyenletes zaját: ami most jön, az az előbb már megvolt.",
+        "room_intro": "Szobában, nem fejhallgatóban: a zaj minden irányból jön, az ellenhang egy hangszóróból. Egy ponton a kettő pontosan illik. Mellette minden hangnak más az útja, és megint túl korán vagy túl későn érkezik valami.",
+        "room": "Az energia ekkora része marad a csendes ponttól Δ távolságra. A hangszóró felé mutató vonalon a legalább 10 dB-lel halkabb folt 0,088 hullámhossz széles, keresztben nagyjából kétszer annyi.",
+        "room_numbers": "100 Hz-en ez 30 cm, 1000 Hz-en 3 cm, 3000 Hz-en már csak 1 cm. A könyvekben ökölszabályként a hullámhossz tizede áll.",
+        "real": "A 38 dB ehhez a modellhez tartozik, nem egy igazi fejhallgatóhoz: a mikrofon, a hangszóró és a hallójárat megváltoztatja a hangot, minden magasságot egy kicsit másképp. Egy 1957-es fülvédő legfeljebb körülbelül 20 dB-t tudott, nagyjából 50 és 500 Hz között. A magas hangokat a párnázat csillapítja. Paul Lueg 1933-ban jelentette be az eljárást szabadalomra Németországban; az amerikai szabadalmat 1936-ban kapta meg."
+      },
+      "computed": {
+        "system": "Itt semmit sem számolunk apró lépésekben. A folyamatos hangra a fenti képlet érvényes, a durranásra ugyanaz, csak más mértékkel arra, mennyire hasonlít a zaj önmagára, ha eltoljuk.",
+        "energy": "A durranásnál r² a megmaradó energia aránya. ρ késés nélkül 1, és nullához tart, ha a durranás és az ellendurranás már nem találkozik: akkor mindkettőt halljuk, 3 dB-lel hangosabban.",
+        "solved": "A csendes folt szélességét felezéssel találja meg a gép: vesz egy távolságot, megnézi, több marad-e ott az energia tizedénél, és megfelezi a tartományt, 52-szer. Ami a nyomás milliomoda alatt van, csendnek számít.",
+        "left_out": "Elhagytuk a kagyló párnázatát, a mikrofon, a hangszóró és a hallójárat sajátosságait és az elektronika sistergését. Sok fejhallgatónak van egy második mikrofonja is belül, a fülnél, és folyamatosan utánaállít; ez is hiányzik itt. A szobában elhagytuk, hogy a hangszóró közelről hangosabb."
+      },
+      "sweet": {
+        "trick": "A hang nem csak több vagy kevesebb, előjele is van: nyom vagy húz. Így lehet a több hang halkabb, ha a második éppen akkor húz, amikor az első nyom. Az „éppen akkor” mércéje azonban a rezgés. 20 milliomod másodperc, az itt feltett késés, egy mély zúgásnak szinte semmi, egy magas fütyülésnek jókora darab.",
+        "space": "Ugyanez áll a helyre is. A fültől néhány centiméterre az ellenhang korábban vagy később ér oda, mint a zaj. Mély hangoknál a csendes folt akkora, mint egy fej, magasaknál olyan kicsi, mint egy köröm, távolabb pedig néhol hangosabb, mint előtte. Ezért sikerül a csend sokkal könnyebben a fejhallgatóban, mint a szobában: a kagyló alatt a fül mindig ugyanazon a helyen van."
+      },
+      "symbols": {
+        "pear": "nyomás a fülnél, a levegő rendes nyomásához képest; a zaj csúcsa 1",
+        "p": "a zaj nyomása egyedül, a csúcsa 1",
+        "t": "idő",
+        "g": "az ellenhang erőssége; 1 olyan erős, mint a zaj",
+        "tau": "az ellenhang késése",
+        "r": "ami a fülnél marad, a zaj egyedül 1",
+        "f": "hangmagasság: rezgések másodpercenként",
+        "L": "mennyivel hangosabb a puszta zajnál; nulla alatt halkabb",
+        "f10": "eddig 10 dB-lel halkabb",
+        "f0": "eddig egyáltalán halkabb",
+        "eps": "a megmaradó energia aránya",
+        "k": "2π osztva a hullámhosszal",
+        "Delta": "távolság a csendes ponttól",
+        "phi": "szög a hangszóróhoz vezető vonallal",
+        "lambda": "hullámhossz: ennyit halad a hang egy rezgés alatt",
+        "rho": "mennyire hasonlít a durranás önmagára τ-val eltolva; 1 azonos",
+        "q": "egy nagyjából 0,00005-ös szám"
+      }
+    },
+    "checks": {
+      "cases": {
+        "silence": {
+          "late": {
+            "title": "Késve 3000 Hz-en: jó harmada marad",
+            "setting": "Folyamatos hang, 3000 Hz, megfordítva, 20 µs késéssel, ugyanolyan erősen.",
+            "reads": "Egy 2023-as dolgozat az órajel hibáiról: a hiba négyzete 2·[1 − cos(ωΔt)], ha a zaj erőssége 1; ω a hangmagasság 2π-szerese.",
+            "why": "Azt ellenőrzi, mit hagy egy kis késés egy magas hangból: 0,375-öt, azaz 8,5 dB-lel halkabb. A kerekítésig pontos."
+          },
+          "doubled": {
+            "title": "Ahogy van: 6 dB-lel hangosabb",
+            "setting": "Folyamatos hang, 100 Hz, nem megfordítva, késés nélkül, ugyanolyan erősen.",
+            "reads": "Wikipédia: két egyforma, egy ütemben járó hullám kétszer olyan magasat ad. A decibel az arány tízes logaritmusának hússzorosa.",
+            "why": "A csend ellenkezőjét ellenőrzi: ugyanaz a hangszóró megfordítás nélkül hangosabbá teszi."
+          },
+          "weak": {
+            "title": "Egy tizeddel gyengébb: 20 dB",
+            "setting": "Folyamatos hang, 100 Hz, megfordítva, késés nélkül, 90 %-os erősséggel.",
+            "reads": "Wikipédia: az ellenhangnak ugyanakkorának kell lennie, mint a zajnak. Ha egy tized hiányzik, egy tized marad.",
+            "why": "Azt ellenőrzi, mit tesz egyedül a rossz erősség. Így semmilyen magasságon nem nyerhető 20 dB-nél több.",
+            "step": "A fülnél a nyomás 1 − 0,9 = 0,1 része marad. A 0,1 tízes logaritmusának hússzorosa −20 dB."
+          },
+          "ears": {
+            "title": "Az egyik fülnél csend, a másiknál dupla",
+            "setting": "Folyamatos hang, 800 Hz, megfordítva, 627 µs késéssel: ennyi idő kell a hangnak a fültől fülig tartó 21,5 cm-re.",
+            "reads": "Wikipédia: egy oldalról jövő 800 Hz-es hang a két fülnél éppen fordított. Ami az egyik fülnél kioltja, a másiknál erősíti.",
+            "why": "Azt ellenőrzi, mit tesz fél rezgésnyi késés: a nyomás megkétszereződik, 6 dB-lel hangosabb.",
+            "step": "A 0,215 m-es út 343 m/s mellett d/c ideig tart. Két egyforma erős hullámból 2·|sin(πf·d/c)| marad."
+          },
+          "knock": {
+            "title": "Egy durranás, egy rezgéssel később",
+            "setting": "Egy 2000 Hz-es durranás, megfordítva, 500 µs késéssel, ugyanolyan erősen.",
+            "reads": "Wikipédia: az ismétlődő zajt könnyebb kioltani. A durranás alakját ez az oldal választotta.",
+            "why": "Azt ellenőrzi, hogy a durranáson nem segít a következő rezgésre várni: 1 dB-lel hangosabb lesz, a folyamatos hang elnémulna.",
+            "step": "A durranás és késő párja nyomását egy rezgés ezredrészének lépéseiben összeadjuk, négyzetre emeljük és elosztjuk a durranás saját energiájával; r ennek a gyöke."
+          },
+          "patch": {
+            "title": "A csendes folt 300 Hz-en: 10 cm",
+            "setting": "Folyamatos hang, 300 Hz, szobában, minden irányból jövő zajjal.",
+            "reads": "Rafaely (2001): a 10 dB-lel halkabb folt 300 Hz-en nagyjából 0,088 hullámhossz széles, valamivel kevesebb, mint az egy tizedes ökölszabály.",
+            "why": "A csendes folt méretét ellenőrzi. Annyi eltérés megengedett, amennyit a 0,088 utolsó jegye nyitva hagy."
+          }
+        }
+      },
+      "symbols": {
+        "silence_r": "ami a fülnél marad, a zaj egyedül 1",
+        "silence_f": "hangmagasság",
+        "silence_tau": "az ellenhang késése",
+        "silence_L": "szint a puszta zajhoz képest",
+        "silence_g": "az ellenhang erőssége, 0,9",
+        "silence_d": "fültől fülig, 0,215 m",
+        "silence_c": "hangsebesség, 343 m/s",
+        "silence_p": "a durranás nyomása",
+        "silence_t": "idő",
+        "silence_b": "a csendes folt szélessége",
+        "silence_lambda": "hullámhossz"
+      }
+    }
+  }
+}

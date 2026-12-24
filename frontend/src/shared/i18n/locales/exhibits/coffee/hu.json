@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "coffee": {
+      "at": {
+        "mugs": "Két frissen töltött bögre, mindegyikben 200 g 90 °C-os kávé és egy hőmérő. Mellettük egy kancsó tej a hűtőből, 5 °C-os. Tíz perc múlva iszik.",
+        "question": "A bal bögrébe rögtön kerül a tej, a jobba csak közvetlenül ivás előtt. Melyik lesz akkor melegebb? És segít-e, ha a tejet előre kiteszi az asztalra?"
+      },
+      "play": {
+        "title": "Két bögre",
+        "hint": "Állítsa be, mikor kerül tej a jobb bögrébe, és hol vár addig, majd indítsa el az órát.",
+        "pour": "Tej a jobb bögrébe ennyi idő után",
+        "pour_hint": "Teljesen jobbra: közvetlenül ivás előtt. A bal bögre mindig rögtön megkapja a tejét.",
+        "milk": "A tej vár",
+        "milks": {
+          "fridge": "a hűtőben",
+          "table": "az asztalon",
+          "room": "már szobahőmérsékletű"
+        },
+        "minute_a_second": "Egy perc másodpercenként",
+        "restart": "Újratöltés",
+        "ready": "Kitöltve. Indítsa el az órát.",
+        "running": "A töltés óta: {{time}} perc.",
+        "done": "Letelt a(z) {{wait}} perc: ideje inni.",
+        "caption": "Mindkét bögrében {{coffee}} g {{hot}} °C-os kávé, hozzá {{milk}} g tej a hűtőből, {{fridge}} °C-os; a szoba {{room}} °C-os. {{wait}} perc múlva iszik.",
+        "left": "Tej rögtön",
+        "right": "Tej {{pour}} perc után",
+        "right_end": "Tej a végén",
+        "jug": {
+          "fridge": "Hűtő",
+          "table": "Asztal",
+          "room": "Szobameleg"
+        },
+        "verdict_now": "{{wait}} perc után: bal {{left}} °C, jobb {{right}} °C. A rögtön beleöntött tej {{gap}} °C-kal melegebben tartja a kávét.",
+        "verdict_later": "{{wait}} perc után: bal {{left}} °C, jobb {{right}} °C. Ezúttal a jobb bögre {{gap}} °C-kal melegebb: a teje hőt vett fel az asztalon.",
+        "verdict_same": "{{wait}} perc után: mindkét bögre {{left}} °C, egyformán meleg.",
+        "view": "Bal {{left}} °C, jobb {{right}} °C, {{time}} perccel a töltés után"
+      },
+      "figures": {
+        "time": "Idő",
+        "left": "Bal bögre",
+        "right": "Jobb bögre",
+        "black": "Jobb, a kávé a tej előtt",
+        "milk": "Tej a jobb bögrébe"
+      },
+      "chart": {
+        "temperature": "Hőmérséklet",
+        "time": "Idő",
+        "left": "Bal: tej rögtön",
+        "right": "Jobb: tej később",
+        "later": "Jobb: tej a végén",
+        "pour": "Tej, jobb",
+        "heat": "Leadott hő"
+      },
+      "change": {
+        "title": "A kávé, a tej és a szoba módosítása",
+        "hint": "Több vagy kevesebb kávé és tej, melegebb vagy hűvösebb szoba, hosszabb vagy rövidebb várakozás – és hogy milyen gyorsan melegszik fel a tej az asztalon.",
+        "coffee": "Kávé bögrénként",
+        "coffee_hint": "Ugyanabban a bögrében több kávé lassabban hűl.",
+        "milk": "Tej",
+        "milk_hint": "Az oldal 50 g-mal indul, egy jó löttyintéssel.",
+        "room": "A szoba hőmérséklete",
+        "room_hint": "A hűtő 5 °C-on marad, a kávé 90 °C-ról indul.",
+        "wait": "Ennyi idő múlva iszik",
+        "wait_hint": "Az oldal tíz perccel indul.",
+        "half": "Tej az asztalon: félig felmelegszik ennyi idő alatt",
+        "half_hint": "Hogy milyen gyorsan, az a kancsón múlik. Az oldal 20 perccel indul, nagyjából annyival, amennyi alatt a fekete kávé félig kihűl (19,3 perc). Csak akkor számít, ha a tej az asztalon vár.",
+        "after": "{{wait}} perc után, tej {{milk}}",
+        "now": "Tej rögtön",
+        "later": "Tej közvetlenül ivás előtt",
+        "warmer": "A rögtön öntött tej előnye",
+        "mass": "Ebből a tömeg egymaga",
+        "turning": "Az asztalon váró tej megfordítja a választ, ha kevesebb mint {{half}} perc alatt félig felmelegszik a szoba felé; a fekete kávénak {{black}} perc kell, hogy félig kihűljön.",
+        "no_turning": "Itt egyetlen asztalon váró tej sem fordítja meg a választ: még a már szobahőmérsékletű tej is {{mass}} °C-kal hidegebben hagyja azt a bögrét, amelybe közvetlenül ivás előtt kerül."
+      },
+      "model": {
+        "intro": "Egy bögre kávé hőt ad le a szobának, annál többet, minél melegebb a szobánál. Ez Newton lehűlési törvénye: a szobahőmérséklettől való eltérés egyenlő idők alatt ugyanakkora hányaddal csökken.",
+        "newton": "Hogy milyen gyorsan, azt k mondja meg: hA az a hő, amelyet a bögre fokonként lead, m·c az a hő, amely a tartalmának egy fokhoz kell. Ugyanabban a bögrében több folyadék kisebb k-t jelent: feketén 200 g kávé percenként 0,036-os ütemben hűl, 50 g tejjel 0,029-osban.",
+        "solution": "A megoldás: a szobától való eltérés exponenciálisan csökken. A fekete kávé 19,3 perc alatt felezi, tejjel 23,7 percig tart. Tíz perc után a fekete kávé még 68,9 °C-os.",
+        "mix": "Amikor a tej belekerül, a kávé és a tej a keverési hőmérsékleten találkozik: hőmérsékleteik a tömeg és a fajlagos hőkapacitás szorzatával súlyozva (Richmann szabálya). 50 g 5 °C-os tej 200 g 90 °C-os kávéban 74,4 °C-ot ad.",
+        "budget": "A végén csak a hő számít: amit a kávé és a tej az elején hoz, mínusz a Q hő, amelyet a bögre leadott a szobának. Tejjel az elejétől tíz perc alatt 14,1 kJ-t ad le, feketén 17,6 kJ-t, mert végig melegebb. Iváskor a kezdettől tejes bögre 60,6 °C-os, a közvetlenül ivás előtt tejezett 57,2 °C-os.",
+        "table": "Ha a tej az asztalon vár, ugyanazon törvény szerint melegszik a szoba felé, félig a t½ idő alatt. Hőt vesz fel a szobától, ami később vele együtt kerül a bögrébe. Ha 20 perc alatt melegszik fel félig, tíz perc után 9,4 °C-os."
+      },
+      "symbols": {
+        "T": "a kávé hőmérséklete",
+        "t": "a töltés óta eltelt idő",
+        "TR": "a szoba hőmérséklete",
+        "k": "lehűlési ütem",
+        "hA": "a bögre fokonként leadott hője (hőátadási tényező szorozva a felülettel)",
+        "m": "a tartalom tömege",
+        "c": "fajlagos hőkapacitás",
+        "T0": "kezdeti hőmérséklet",
+        "Tmix": "keverési hőmérséklet",
+        "coffee": "a kávé tömege, fajlagos hőkapacitása és hőmérséklete",
+        "milk": "a tej tömege, fajlagos hőkapacitása és hőmérséklete",
+        "C": "a kávé és a tej hőkapacitása, m·c",
+        "TE": "hőmérséklet iváskor",
+        "Q": "a bögre által a szobának leadott hő",
+        "tE": "idő az ivásig",
+        "TF": "a hűtő hőmérséklete",
+        "half": "az idő, amely alatt a tej félig felmelegszik a szoba felé"
+      },
+      "sweet": {
+        "heat": "A trükk: mindkét bögre annak arányában ad le hőt, amennyivel melegebb a szobánál. A fekete kávé mind a tíz percben a melegebb, ezért többet ad le: 17,6 kJ-t 14,1 kJ helyett. A tej ugyanazt a hideget hozza, korán vagy későn – amit a fekete kávé többletként leadott, az a végén hiányzik: 3,5 kJ, 3,4 °C.",
+        "mass": "Ennek nagyjából négyötöde a tömeg: tejjel ugyanannak a bögrének több hőt kell elveszítenie, és lassabban hűl. Ezért a rögtön öntött tej még a már szobahőmérsékletű tejjel is nyer, 2,7 °C-kal, ahol a tankönyv, egyetlen k-val mindkettőre, döntetlent talál. A maradék 0,7 °C a tej hidege: rögtön beleöntve a szobának tíz perce van kiegyenlíteni.",
+        "table": "Csak az asztalon váró, melegedő tej fordíthatja meg: várakozás közben hőt vesz fel a szobától. A kiállítási tárgynál ez nem elég. Öt perc várakozásnál viszont a később öntött tej nyer, ha kevesebb mint 2,75 perc alatt félig felmelegszik a szoba felé – nagyjából hétszer olyan gyorsan, ahogy a fekete kávé hűl.",
+        "chart_hint": "A hő, amelyet az egyes bögrék a töltés óta leadtak a szobának, kJ-ban: balra a kezdettől tejjel, jobbra feketén a közvetlenül ivás előtti tejig."
+      },
+      "computed": {
+        "system": "Itt semmi sem lépésenként készül: minden hőmérséklet zárt képlet. Amíg a tej meg nem jön, a fekete kávé Newton szerint hűl; az öntéskor Richmann szabálya érvényes; utána a keverék a saját, kisebb k-jával hűl tovább. Az oldal azt az időt helyettesíti be, amelyet az óra mutat.",
+        "data": "A kávé víznek számít, 4184 J/(kg·K), a tej teljes tejnek, 3770 J/(kg·K) (Engineering ToolBox). A bögre fokonként 0,5 W-ot ad le, tejjel és tej nélkül ugyanannyit: így benne 200 g fekete kávé percenként 0,036-os ütemben hűl, azzal az ütemmel, amelyet Kurzweg (University of Florida) egy csésze fekete kávén mért.",
+        "check": "Az oldal tesztjei a bögrét és a tejet még egyszer lépésenként kiszámolják Runge–Kutta-módszerrel, és ellenőrzik a hőt: iváskor minden bögrében az van, amit a kávé és a tej hozott, mínusz amit leadott, plusz amit a tej az asztalon felvett. A számítás az Ön böngészőjében fut, ugyanazokkal a képletekkel, mint az oldal számítómotorja.",
+        "left_out": "Kimaradt: a párolgás és a hősugárzás, amelyek miatt a forró kávé többet veszít, mint amennyit a szobától való eltérése indokol; forró kávénál a párolgás viszi el a legtöbbet. A választ nem fordítják meg: Israel, Saltzman és Wagon bebizonyította, hogy a rögtön öntött tej melegebb marad, valahányszor a fokonkénti veszteség a hőmérséklettel nő, ha a kávé és a keverék ugyanazt a törvényt követi. Kimaradt az is, hogy a tej megemeli a szintet és több falat nedvesít, ami kissé növeli hA-t; maga a bögre, amely eleinte hőt von el a kávétól, mindkettőtől egyformán; a keverés, itt azonnali."
+      }
+    },
+    "checks": {
+      "cases": {
+        "coffee": {
+          "black": {
+            "title": "Tíz perc feketén",
+            "setting": "200 g 90 °C-os kávé a bögrében (hA = 0,5 W/K), a szoba 20 °C-os, 600 s után, mielőtt a tej megjön.",
+            "reads": "Newton lehűlési törvényének megoldása T(t) = T_env + (T(0) − T_env)·e^(−rt), ahol r = hA/C és C = m·c; a víz 4184 J/(kg·K).",
+            "why": "A fekete kávét ellenőrzi, amelyet a jobb bögre mutat, amíg a teje meg nem jön: 68,91 °C. Ha a kitevőben −rt helyett +rt állna, a kávé 90 °C fölé emelkedne, ahelyett hogy a szoba felé hűlne."
+          },
+          "mix": {
+            "title": "A tej rögtön",
+            "setting": "50 g 5 °C-os tej 200 g 90 °C-os kávéba, az öntés pillanatában.",
+            "reads": "Richmann keverési szabálya: T_m = (m₁·c₁·T₁ + m₂·c₂·T₂)/(m₁·c₁ + m₂·c₂); a víz 4184 J/(kg·K), a teljes tej 3,77 kJ/(kg·K).",
+            "why": "A keverési hőmérsékletet ellenőrzi, amellyel a bal bögre indul: 74,37 °C. Ha csak a tömegeket átlagolnánk, a hőkapacitások nélkül, 73,0 °C jönne ki."
+          },
+          "now": {
+            "title": "Tej rögtön, tíz perc után",
+            "setting": "A fentiek szerint keverve, majd 600 s ugyanabban a bögrében.",
+            "reads": "A rögtön beleöntött tejre George ezt adja: T(t) = T_R + ((V_c·T_c + V_m·T_m)/(V_c + V_m) − T_R)·e^(−kt), egyetlen k-val a kávéra és a keverékre.",
+            "why": "A bal bögrét ellenőrzi iváskor: 60,58 °C. Ha a keverék is a fekete kávé k-jával hűlne, mint a tankönyvben, csak 57,99 °C lenne.",
+            "step": "Két lépés a forrásoktól: a keverés a hőkapacitásokkal megy (Richmann) a térfogatok helyett, és a keverék a saját k = hA/(m_K·c_K + m_M·c_M) értékével hűl, a τ = mc/(hA) képletből a saját tömegére és hőkapacitására."
+          },
+          "later": {
+            "title": "Tej közvetlenül ivás előtt",
+            "setting": "A kávé 600 s feketén a bögrében, aztán hozzá 50 g 5 °C-os tej.",
+            "reads": "A később öntött tejre George ezt adja: T(t₁⁻) = T_R + (T_C − T_R)·e^(−kt₁) és T(t₁⁺) = (V_c·T(t₁⁻) + V_m·T_m)/(V_c + V_m).",
+            "why": "A jobb bögrét ellenőrzi iváskor: 57,16 °C, 3,42 °C-kal a bal alatt.",
+            "step": "A fekete kávé k = hA/(m_K·c_K) értékkel hűl, a τ = mc/(hA) képletből a kávéra egyedül; a keverés a hőkapacitásokkal megy (Richmann) a térfogatok helyett."
+          },
+          "room": {
+            "title": "Szobahőmérsékletű tej",
+            "setting": "A tej 20 °C-os, mint a szoba, egyszer rögtön, egyszer 600 s után öntve.",
+            "reads": "Egyetlen k-val a kávéra és a keverékre a szobahőmérsékletű tejnél mindegy, mikor kerül bele (George). Israel, Saltzman és Wagon megjegyzi, hogy a tej megváltoztatja a tömeget, és vele az egyfokos lehűlés idejét.",
+            "why": "Azt ellenőrzi, mit tesz ki egymagában a tömeg: a rögtön öntött tej 2,72 °C-kal előrébb, ahol egyetlen k mindkettőre 0-t adna.",
+            "step": "T_M = T_R esetén a bögrék különbsége ΔT = m_K·c_K·(T_K − T_R)/(m_K·c_K + m_M·c_M)·(e^(−r_KM·t) − e^(−r_K·t)), ahol r_K = hA/(m_K·c_K) és r_KM = hA/(m_K·c_K + m_M·c_M) a τ = mc/(hA) képletből. Csak akkor nulla, ha a két r egyenlő."
+          },
+          "turn": {
+            "title": "Mikor nyer az asztali tej",
+            "setting": "Öt perc az ivásig; a tej az asztalon vár, és 300 s után kerül a jobb bögrébe; épp olyan gyorsan melegszik, hogy a két bögre egyformán meleg legyen a végén.",
+            "reads": "George: ha a tej hidegebb a szobánál, a későbbi öntés jobban lehűti a kávét. Israel, Saltzman és Wagon: ha a tej egyszerűen mellette állna, nem lenne különbség; hidegen tartva nem vesz fel hőt, amíg a kávé hűl.",
+            "why": "Azt a határt ellenőrzi, amelyet az oldal a „Módosítás” alatt megad: 165 s, 2,75 perc a feléig. Gyorsabban melegedve a később öntött tej nyer, lassabban a rögtön öntött.",
+            "step": "A tej Newton megoldása szerint melegszik a szoba felé, r_M = ln 2/t½ mellett. Az oldal zárt képletként találja meg azt a t½-et, amelynél öt perc után mindkét bögre egyformán meleg; az ellenőrzés ehhez 200-szor felez egy egy másodperctől egy óráig tartó intervallumot."
+          }
+        }
+      },
+      "symbols": {
+        "coffee_T": "hőmérséklet a t időpontban",
+        "coffee_Tenv": "a környezet hőmérséklete",
+        "coffee_T0": "kezdeti hőmérséklet",
+        "coffee_r": "lehűlési ütem",
+        "coffee_t": "idő",
+        "coffee_hA": "a bögre fokonként leadott hője",
+        "coffee_m": "tömeg",
+        "coffee_c": "fajlagos hőkapacitás",
+        "coffee_Tm": "keverési hőmérséklet",
+        "coffee_m12": "a két folyadék tömege",
+        "coffee_c12": "fajlagos hőkapacitásuk",
+        "coffee_T12": "hőmérsékletük keverés előtt",
+        "coffee_TR": "a szoba hőmérséklete",
+        "coffee_mKM": "a kávé és a tej tömege",
+        "coffee_cKM": "a kávé és a tej fajlagos hőkapacitása",
+        "coffee_t1": "az időpont, amikor a tej belekerül",
+        "coffee_TK": "a kávé kezdeti hőmérséklete",
+        "coffee_TM": "a tej hőmérséklete",
+        "coffee_rK": "a fekete kávé lehűlési üteme",
+        "coffee_rKM": "a keverék lehűlési üteme",
+        "coffee_dT": "a rögtön öntött tej előnye a később öntöttel szemben",
+        "coffee_half": "az idő, amely alatt a tej félig felmelegszik a szoba felé"
+      }
+    }
+  }
+}

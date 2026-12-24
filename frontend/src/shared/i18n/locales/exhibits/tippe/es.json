@@ -1,0 +1,195 @@
+{
+  "experiments": {
+    "tippe": {
+      "at": {
+        "top": "Una peonza pequeña: una esfera truncada con un tallo corto en su cara plana. Su centro de masas está por debajo del centro de la esfera, hacia el lado redondo.",
+        "climb": "Hágala girar con fuerza por el tallo, con el lado redondo abajo. En pocos segundos se inclina cada vez más, se tumba de lado y se pone de pie sobre el tallo. Su centro de masas queda ahora más alto que antes.",
+        "spin": "¿De dónde saca la energía, y cabeza abajo gira en sentido contrario? La página la calcula como una esfera con el centro de masas desplazado, sin tallo: hasta que el tallo toca la mesa, es lo mismo."
+      },
+      "view_scene": "La peonza de lado: la mitad pesada sombreada, el lugar del tallo en color, el centro de masas con su altura sobre la mesa.",
+      "view_chart": "La inclinación de la peonza y la altura de su centro de masas a lo largo del tiempo.",
+      "view_trick": "El giro de la peonza alrededor de su propio eje y visto desde arriba, a lo largo del tiempo.",
+      "view": {
+        "tilt": "Inclinación",
+        "vertical": "desde arriba",
+        "own": "sobre el eje"
+      },
+      "play": {
+        "title": "Lanzarla y mirar",
+        "hint": "La peonza se lanza con el giro elegido; cada cambio la lanza de nuevo. A cámara lenta se ven girar con ella los puntos de su centro; las flechas de arriba muestran el sentido de giro.",
+        "caption": "Se calcula una esfera cuyo centro de masas (punto) está bajo su centro, sin tallo; en color su lugar. Sombreada la mitad pesada. ↺ y ↻: el sentido de giro visto desde arriba y sobre el eje, visto desde el tallo, en vueltas/s.",
+        "spin": "Giro",
+        "turns_unit": "vueltas/s",
+        "spin_hint": "Las marcas: desde la primera la peonza se sale de la posición vertical, desde la segunda su energía basta para todo el camino, desde la tercera se queda cabeza abajo. El control acaba en 25 vueltas/s: con 27 vueltas/s la peonza de la página se despegaría de la mesa.",
+        "offset": "Centro de masas bajo el centro (α)",
+        "offset_hint": "Como fracción del radio. Al invertirse, el centro de masas sube casi 2α·R; en la peonza de la página, de 20,0 a 30,0 mm.",
+        "ratio": "Forma (A/C)",
+        "ratio_hint": "El momento de inercia transversal al eje (A) dividido por el momento alrededor del eje (C). Entre las marcas 1 − α y 1 + α la peonza se invierte del todo; por debajo nunca, por encima solo hasta un ángulo.",
+        "friction": "Rozamiento (μ)",
+        "friction_hint": "Rozamiento de deslizamiento entre la esfera y la mesa. Más ayuda solo hasta cierto punto: la peonza de la página queda horizontal a los 3,97 s con μ = 0,05, a los 1,14 s con 0,3 y solo a los 1,68 s con 0,6.",
+        "tilt": "Inclinación al lanzarla",
+        "tilt_hint": "Ninguna peonza se lanza exactamente vertical. La marca: 0,1 rad, 5,7°, como en Cohen.",
+        "own_tile": "Sobre su propio eje",
+        "vertical_tile": "Visto desde arriba",
+        "lost_tile": "Energía al rozamiento",
+        "level_tile": "Horizontal a los",
+        "upright_tile": "Se vuelca desde",
+        "energy_tile": "Energía suficiente desde",
+        "inverted_tile": "Queda cabeza abajo desde",
+        "end_tile": "Cabeza abajo (Jellett)",
+        "never": "nunca",
+        "status": {
+          "now": "A los {{t}} s: inclinada {{tilt}}°, el centro de masas a {{h}} mm sobre la mesa.",
+          "over": "Está cabeza abajo: horizontal a los {{half}} s, a los {{t}} s inclinada {{tilt}}°, el centro de masas {{rise}} mm más alto. Vista desde arriba sigue girando en el mismo sentido, pero sobre su propio eje hacia atrás: {{own}} vueltas/s.",
+          "part": "Solo hace parte del camino: a los {{t}} s inclinada {{tilt}}°, el centro de masas a {{h}} mm sobre la mesa.",
+          "up": "Se queda de pie: a los {{t}} s inclinada {{tilt}}°.",
+          "lifted": "A los {{t}} s se despegaría de la mesa: la mesa ya no empuja y aquí termina el modelo."
+        },
+        "kind": {
+          "stays": "Con A/C ≤ 1 − α esta peonza nunca se invierte, por rápido que se la lance.",
+          "turns": "Con 1 − α < A/C < 1 + α es una peonza que se invierte: lanzada con suficiente rapidez, se pone del todo cabeza abajo.",
+          "part": "Con A/C ≥ 1 + α esta peonza solo se vuelca hasta un ángulo, nunca del todo cabeza abajo."
+        }
+      },
+      "chart": {
+        "caption": "La inclinación a lo largo del tiempo, a la izquierda en grados, a la derecha como altura del centro de masas en mm, R − a·cos θ. A trazos: el momento en que el eje queda horizontal.",
+        "axis_t": "tiempo en s",
+        "axis_tilt": "Inclinación",
+        "axis_height": "centro de masas en mm"
+      },
+      "trick": {
+        "caption": "La peonza de la página durante doce segundos: sobre su propio eje gira primero hacia delante y luego hacia atrás; vista desde arriba gira siempre en el mismo sentido. A trazos, los valores que da la integral de Jellett para la peonza invertida.",
+        "axis_t": "tiempo en s",
+        "axis_spin": "giro en vueltas/s",
+        "vertical": "desde arriba",
+        "own": "sobre el eje"
+      },
+      "model": {
+        "intro": "La página calcula la peonza como Ueda, Sasaki y Watanabe (2005) y Bou-Rabee, Marsden y Romero (2004): una esfera de radio R cuyo centro de masas G está a = α·R por debajo de su centro, en el lado contrario al tallo. Dejan fuera el tallo: hasta que toca la mesa, no cambia nada.",
+        "newton": "Newton y Euler: sobre la peonza actúan la gravedad, el empuje N de la mesa y el rozamiento F en el punto de contacto P. Ambos actúan a la distancia r de G y cambian el momento angular L.",
+        "friction": "El rozamiento es el de deslizamiento de Coulomb, μ·N, contra la dirección en que desliza el punto de contacto, suavizado para deslizamientos muy lentos, como hacen Ueda y sus colegas.",
+        "contact": "La esfera se queda sobre la mesa: su centro permanece a R por encima, y el centro de masas sube y baja con la inclinación θ del eje. Eso fija en cada momento el empuje N de la mesa.",
+        "jellett_intro": "Actúe como actúe, el rozamiento actúa en el punto de contacto, y su momento es perpendicular a r. Por eso se conserva una magnitud: la integral de Jellett.",
+        "jellett": "La integral de Jellett no cambia. Cuando la peonza está del todo cabeza abajo, fija cómo gira: vista desde arriba en el mismo sentido que al principio, solo que más despacio, y como el eje apunta ahora hacia abajo, sobre su propio eje hacia atrás.",
+        "energy": "El rozamiento solo quita energía. Así que el centro de masas solo puede subir si el giro cede energía suficiente: la peonza invertida gira más despacio, y la diferencia debe pagar la subida. Eso da el giro mínimo que basta (deducido).",
+        "kinds_intro": "Que se invierta depende de su forma: de A, el momento de inercia transversal al eje por G, y de C, el momento alrededor del eje.",
+        "kinds": "Ebenfeld y Scheck (1995) y Ueda y sus colegas encuentran tres clases: entre estos límites la peonza se invierte del todo, por debajo nunca, por encima solo hasta un ángulo. Lanzada más rápido que n₁, sale de la posición vertical; más rápido que n₄, se queda cabeza abajo.",
+        "numbers": "Para la peonza de la página, la de Cohen (15 g, 2,5 cm, α = 0,2, A = C, μ = 0,3): n₁ = 25,1 rad/s (4,0 vueltas/s), su energía basta desde 37,3 rad/s (5,9 vueltas/s), n₄ = 56,4 rad/s (9,0 vueltas/s). Lanzada a 100 rad/s (15,9 vueltas/s), queda horizontal a los 1,14 s, pasa de 150° a los 2,18 s y está a 175° a los 12 s, desplazándose hasta 20 cm. Su centro de masas sube de 20,0 a 30,0 mm; de 21,7 mJ quedan 12,6 mJ, el rozamiento se lleva el 42 %. Sobre su propio eje acaba girando a −66,27 rad/s; la integral de Jellett dice −66,25 rad/s."
+      },
+      "computed": {
+        "system": "El estado de la peonza son 13 números: la dirección de su eje, su velocidad angular, la velocidad y la posición de su centro de masas sobre la mesa, y una marca transversal al eje que gira con ella solo para el dibujo. En cada momento dan el empuje de la mesa y las aceleraciones.",
+        "step": "Un paso del método clásico de Runge-Kutta. El rozamiento frena un pequeño deslizamiento muy deprisa, con la tasa κ; el paso h es tan corto que h·κ vale como mucho 2.",
+        "solved": "El paso es de 0,5 ms y, donde el rozamiento es más rígido, una fracción entera de eso: 24 000 pasos para los doce segundos de la peonza de la página. El navegador calcula las mismas líneas que el servidor. Si el empuje de la mesa cae a cero, la ejecución termina: allí la peonza saltaría.",
+        "left_out": "Se deja fuera: el tallo y la cara plana de la esfera truncada, y por tanto el apoyo sobre el tallo; el rozamiento de rodadura y de pivotamiento, por lo que la peonza invertida sigue girando aquí para siempre, cuando una real se frena y se cae; el aire; un salto, donde la mesa ya no empuja."
+      },
+      "sweet": {
+        "trick": "El truco: el rozamiento en el punto de contacto no solo frena, también inclina el eje. Como el centro de masas está bajo el centro, el punto de contacto desliza de lado, y el rozamiento allí inclina la peonza cada vez más. La integral de Jellett fija entretanto cómo girará al final: vista desde arriba, en el mismo sentido. Pero su eje apunta ahora hacia abajo, y así, vista desde el tallo, gira hacia atrás.",
+        "numbers": "La peonza de la página gira sobre su eje primero a 15,9 vueltas/s y al final a −10,5 vueltas/s; vista desde arriba gira todo el tiempo en el mismo sentido y acaba a 10,5 vueltas/s."
+      },
+      "symbols": {
+        "M": "la masa de la peonza",
+        "rG": "la posición del centro de masas G",
+        "N": "el empuje de la mesa, vertical hacia arriba",
+        "F": "la fuerza de rozamiento en el punto de contacto, horizontal",
+        "L": "el momento angular respecto al centro de masas",
+        "omega": "la velocidad angular",
+        "AC": "los momentos de inercia transversal al eje y alrededor del eje, por G",
+        "k": "la dirección del eje, hacia el tallo",
+        "r": "el camino del centro de masas al punto de contacto",
+        "aR": "la distancia del centro de masas al centro, el radio de la esfera",
+        "g": "la aceleración de la gravedad",
+        "mu": "el coeficiente de rozamiento de deslizamiento",
+        "vP": "la velocidad de deslizamiento del punto de contacto",
+        "vG": "la velocidad del centro de masas",
+        "Lambda": "la velocidad de deslizamiento por debajo de la cual el rozamiento se suaviza",
+        "zG": "la altura del centro de masas sobre la mesa",
+        "theta": "la inclinación del eje respecto a la vertical",
+        "lambda": "la integral de Jellett",
+        "Omega": "el giro alrededor de la vertical, cabeza abajo",
+        "n0": "el giro alrededor del eje al lanzarla",
+        "theta0": "la inclinación al lanzarla",
+        "alpha": "la distancia del centro de masas al centro en radios",
+        "E": "la energía de la peonza",
+        "q": "la razón entre los giros cabeza abajo y al principio",
+        "n1": "el giro desde el que la peonza vertical se vuelca",
+        "n4": "el giro al lanzarla desde el que se queda cabeza abajo",
+        "y": "el estado de la peonza",
+        "e": "la marca transversal al eje",
+        "xG": "la posición del centro de masas sobre la mesa",
+        "h": "el paso de tiempo",
+        "stages": "las cuatro pendientes de un paso de Runge-Kutta",
+        "kappa": "la tasa con la que el rozamiento frena un pequeño deslizamiento"
+      }
+    },
+    "checks": {
+      "cases": {
+        "tippe": {
+          "upright": {
+            "title": "De pie hasta 36,39 rad/s",
+            "setting": "La peonza de Ueda y sus colegas: radio de 1,5 cm, 15 g, a = 0,15 cm, A = C = (2/5)·M·R², μ = 0,1.",
+            "reads": "Ueda, Sasaki y Watanabe: las peonzas de los grupos II y III se vuelven inestables de pie cuando n > n₁ = √(M·g·a/(C·(A/C − (1 − a/R))))·(1 − a/R); para esta peonza dan n₁ = 36 rad/s.",
+            "why": "Comprueba el giro desde el que la peonza vertical se vuelca: 36,39 rad/s con g = 9,80665 m/s² (la fuente usa 980 cm/s²). Lanzada más despacio se queda de pie: a 30 rad/s sigue vertical con Ueda y sus colegas, como en la página."
+          },
+          "part_way": {
+            "title": "Solo hasta 2,214 rad",
+            "setting": "La peonza del grupo III de Ueda y sus colegas: a/R = 0,15, A/C = 1,25, C = 0,8·(2/5)·M·R².",
+            "reads": "Ueda y sus colegas: las peonzas con A/C > 1 + a/R solo se vuelcan hasta el ángulo θ_f = arccos(a/(R·(1 − A/C))); para esta peonza 2,21 rad, y su simulación se queda por debajo.",
+            "why": "Comprueba el ángulo más allá del cual la página no deja volcarse a una peonza así: arccos(−0,6) = 2,214 rad, 126,9°. En la ejecución de la página está a 107° a los 12 s, por debajo, como en Ueda y sus colegas."
+          },
+          "inverted": {
+            "title": "Cabeza abajo desde 56,37 rad/s",
+            "setting": "La peonza de la página, la de Cohen.",
+            "reads": "Bou-Rabee, Marsden y Romero (teorema 4.1): el estado invertido es estable cuando −εμ(1 + ε)⁴ + Fr²(1 − ε)²(σ(1 + ε) − 1) > 0, con σ = C/A, μ = M·R²/A y ε la distancia del centro de masas al centro en radios.",
+            "why": "Comprueba el giro desde el que la peonza se queda cabeza abajo con otra forma de escribir la misma condición: Fr² = 8,1, el giro √(8,1·g/R) = 56,37 rad/s. Fr es aquí el giro en unidades de √(g/R), como exige el cuadrado del teorema."
+          },
+          "jellett": {
+            "title": "Hacia atrás a 66,25 rad/s",
+            "setting": "La peonza de la página, durante doce segundos.",
+            "reads": "Bou-Rabee y sus colegas: la integral de Jellett J = −π·q se conserva; el estado invertido gira a σFr·(1 − ε)/(1 + ε) alrededor de la vertical. Wikipedia: sobre su tallo, la peonza gira vista desde arriba en el mismo sentido que al lanzarla.",
+            "why": "Comprueba el giro sobre su propio eje al final de la ejecución: la integral de Jellett al principio, C·n₀·(R·cos θ₀ − a), dividida por C·(R + a), da 66,25 rad/s, así que −66,25 rad/s alrededor del eje que ahora apunta hacia abajo. A los 12 s el eje aún cabecea casi 5° fuera de la vertical; la página está en −66,27 rad/s, a 3·10⁻⁴, se permite 10⁻³."
+          },
+          "energy": {
+            "title": "Energía suficiente desde 37,35 rad/s",
+            "setting": "La peonza de la página, la de Cohen.",
+            "reads": "Bou-Rabee y sus colegas: con J fijo, la peonza invertida gira más despacio que la vertical; si el giro inicial es lo bastante rápido, la pérdida de energía de rotación supera la ganancia de energía potencial. Wikipedia: el rozamiento también quita energía de rotación; la energía total no aumenta.",
+            "why": "Comprueba el giro desde el que la energía basta para todo el camino: a mano, por bisección, 37,35 rad/s, como en la página.",
+            "step": "Ninguna fuente da la fórmula. La energía al principio, ½·C·n₀² + M·g·(R − a·cos θ₀), debe ser al menos la de la peonza invertida, ½·C·Ω² + M·g·(R + a), con Ω de la integral de Jellett, n₀·(R·cos θ₀ − a)/(R + a)."
+          },
+          "level": {
+            "title": "Horizontal a los 2,33 s",
+            "setting": "La peonza de Ueda y sus colegas, lanzada a 100 rad/s con una inclinación de 0,1 rad.",
+            "reads": "Ueda y sus colegas, figura 3: la inclinación θ de esta peonza a lo largo del tiempo, con el rozamiento de Coulomb suavizado para deslizamientos lentos con Λ = 1 cm/s.",
+            "why": "Comprueba la propia ejecución: en la figura la curva θ cruza la altura π/2 a los 2,33 s (leído); en la página la peonza queda horizontal a los 2,329 s. Leído con ±0,02 s, y la curva cabecea otro tanto: se permite un 2 %."
+          }
+        }
+      },
+      "symbols": {
+        "tippe_n1": "el giro desde el que la peonza vertical se vuelca",
+        "tippe_M": "la masa de la peonza",
+        "tippe_a": "la distancia del centro de masas al centro",
+        "tippe_R": "el radio de la esfera",
+        "tippe_AC": "los momentos de inercia transversal al eje y alrededor de él, por el centro de masas",
+        "tippe_thetaf": "el ángulo hasta el que se vuelca la peonza",
+        "tippe_eps": "la distancia del centro de masas al centro en radios",
+        "tippe_mass": "la masa en unidades de A/R²",
+        "tippe_sigma": "la razón de los momentos de inercia",
+        "tippe_Fr": "el giro en unidades de √(g/R)",
+        "tippe_Omega0": "el giro al lanzarla desde el que se queda cabeza abajo",
+        "tippe_lambda": "la integral de Jellett",
+        "tippe_n0": "el giro al lanzarla",
+        "tippe_theta0": "la inclinación al lanzarla",
+        "tippe_Omega": "el giro alrededor de la vertical, cabeza abajo",
+        "tippe_omega3": "el giro sobre su propio eje, cabeza abajo",
+        "tippe_C": "el momento de inercia alrededor del eje",
+        "tippe_aR": "la distancia del centro de masas al centro, el radio",
+        "tippe_thalf": "el momento en que el eje queda horizontal",
+        "tippe_theta": "la inclinación del eje",
+        "tippe_F": "la fuerza de rozamiento",
+        "tippe_mu": "el coeficiente de rozamiento de deslizamiento",
+        "tippe_N": "el empuje de la mesa",
+        "tippe_vP": "la velocidad de deslizamiento del punto de contacto",
+        "tippe_Lambda": "la velocidad de deslizamiento por debajo de la cual el rozamiento se suaviza"
+      }
+    }
+  }
+}

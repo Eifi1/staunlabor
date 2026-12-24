@@ -1,0 +1,149 @@
+{
+  "experiments": {
+    "mozart": {
+      "at": {
+        "game": "Due dadi, una tabella di numeri e un foglio con 176 battute numerate. Lei lancia sedici volte: in ogni colonna della tabella la somma dei dadi indica la battuta da suonare. Una dopo l’altra, le sedici battute formano un valzer.",
+        "print": "N. Simrock stampò il gioco a Bonn negli anni 1790 col nome di Mozart; che sia di Mozart non è mai stato dimostrato.",
+        "seven": "Un 7 esce sei volte più spesso di un 2 o di un 12. Eppure quasi ogni valzer che Lei lancia non è mai stato suonato."
+      },
+      "view": "I due dadi dell’ultimo lancio e la tabella dei numeri, evidenziate le battute scelte finora",
+      "roll": "Il suo valzer come rullo di note, {{bars}} delle sue 16 battute lanciate",
+      "first_part": "1ª parte",
+      "second_part": "2ª parte",
+      "play": {
+        "title": "Lanciare",
+        "hint": "Lanci i due dadi una volta o tutte e sedici insieme. Ogni lancio evidenzia nella colonna successiva la battuta che sceglie la sua somma; lanciate tutte e sedici, ascolti il suo valzer. «Nuovo valzer» lancia il successivo con altri numeri casuali, «+10 valzer» dieci in una volta per il conteggio qui sotto. Lo stesso valzer esce sempre uguale.",
+        "one": "Lancia",
+        "all": "Tutte e sedici",
+        "new": "Nuovo valzer",
+        "batch": "+{{n}} valzer",
+        "batch_label": "Lancia {{n}} valzer",
+        "caption": "Valzer {{waltz}}: i dadi dell’ultimo lancio sopra la tabella, evidenziata la battuta scelta da ogni lancio, più forte l’ultima; segnata la lettera della colonna successiva. Schematico.",
+        "waiting": "Lanci per la colonna A della prima parte.",
+        "status_first": "Lancio {{throw}}: {{a}} + {{b}} = {{sum}}. Colonna {{letter}} della prima parte: battuta {{bar}}.",
+        "status_second": "Lancio {{throw}}: {{a}} + {{b}} = {{sum}}. Colonna {{letter}} della seconda parte: battuta {{bar}}.",
+        "roll": "Il suo valzer come rullo di note: una riga per tasto, la voce superiore sopra il basso, a puntini il do centrale, sopra ogni battuta il suo numero. Nell’ottava battuta pieno il basso prima del ritornello, solo contornato quello che porta alla seconda parte. Durante l’ascolto una linea mostra dove si è.",
+        "chance": "Sedici lanci danno esattamente questo valzer con la probabilità {{chance}}.",
+        "listen": "Ascolta",
+        "stop": "Ferma",
+        "sound_hint": "Ogni nota un suono morbido; il valzer col ritornello dura {{seconds}} s.",
+        "volume": "Volume",
+        "answer": "{{count}} valzer diversi, non 11¹⁶ = {{naive}}: in due colonne i dadi non hanno quasi nulla da scegliere. Il trucco, più sotto, mostra perché."
+      },
+      "figures": {
+        "throws": "Lanci",
+        "waltzes": "Valzer lanciati",
+        "sevens": "Sette (%)",
+        "seven": "Atteso per il 7 (%)",
+        "different": "Valzer diversi"
+      },
+      "chart": {
+        "hint": "Quante volte è uscita ogni somma in tutti i suoi lanci. Una volta mostrata la risposta, tratteggiato: quante volte esce in media, 1 : 2 : 3 : 4 : 5 : 6 : 5 : 4 : 3 : 2 : 1.",
+        "thrown": "Lanciati",
+        "expected": "Atteso",
+        "count": "Lanci",
+        "sum": "Somma dei due dadi"
+      },
+      "model": {
+        "intro": "Ogni faccia di un dado resta in alto tanto spesso quanto ogni altra, e i due dadi cadono indipendentemente: ciascuna delle 6 · 6 = 36 coppie di facce è ugualmente probabile. Una somma S nasce da tante coppie quante la danno: il 7 da sei (1 + 6, 2 + 5, … 6 + 1), il 2 e il 12 da una ciascuno.",
+        "sum": "La probabilità di una somma è il numero delle sue coppie diviso 36: un 7 esce sei volte più spesso di un 2 o di un 12.",
+        "columns": "La tabella nomina 176 battute, ciascuna una volta: sedici colonne da undici. Undici numeri in ognuna di sedici colonne sembrano 11¹⁶ = 4,59 · 10¹⁶ valzer. Ma non ogni numero è un’altra battuta. Nella colonna H della prima parte tutti e undici indicano la stessa musica, un accordo di sol maggiore prima del ritornello. Nella colonna H della seconda parte dieci degli undici indicano la stessa battuta finale; solo l’11 ne sceglie un’altra, la battuta 78.",
+        "count": "I valzer diversi sono il prodotto delle battute diverse di ogni colonna: undici in quattordici colonne, una e due nell’ultima colonna di ciascuna parte. Circa 60 volte meno di 11¹⁶, e comunque 759 000 miliardi.",
+        "likely": "I dadi non li scelgono tutti allo stesso modo. Il valzer più probabile prende in ogni colonna la battuta con più coppie, quella del 7: sedici sette. Nella colonna H della prima parte ogni somma dà quella battuta, nella colonna H della seconda parte ogni somma tranne l’11.",
+        "likeliest": "Persino il valzer più probabile esce solo con questa probabilità, {{chance}}: una volta su circa 83 miliardi di valzer.",
+        "same": "Due persone lanciano un valzer ciascuna. Ottengono lo stesso se in ogni colonna entrambe hanno preso la stessa battuta: in una colonna di undici battute diverse con 146/1296, circa l’11 %. Su tutte e sedici fa {{chance}}, una volta su {{one_in}} coppie di valzer.",
+        "unheard": "Un valzer che Lei lancia, quindi, molto probabilmente non è mai stato suonato: i dadi rendono nuovo il pezzo, le battute sono quelle della stampa."
+      },
+      "symbols": {
+        "p": "probabilità della somma S con due dadi equi",
+        "s": "somma dei due dadi, da 2 a 12",
+        "n": "numero di valzer diversi",
+        "nk": "battute diverse nella colonna k: undici, oppure una e due nell’ultima colonna di ciascuna parte",
+        "pmax": "probabilità del valzer più probabile",
+        "psame": "probabilità che due serie di sedici lanci diano lo stesso valzer",
+        "pkg": "probabilità che il lancio per la colonna k scelga la g-esima delle sue battute diverse"
+      },
+      "computed": {
+        "system": "Qui nulla si muove secondo un’equazione differenziale: la pagina conta. Le coppie di facce in numeri interi; le battute diverse di una colonna confrontandone le note, voce superiore e basso; i valzer come prodotto sulle colonne.",
+        "random": "I lanci vengono da un generatore casuale con seme (Mulberry32, su interi a 32 bit). Il lancio i di un valzer prende i numeri 2i e 2i + 1, il primo per un dado, il secondo per l’altro; ogni nuovo valzer prende il seme successivo. Lo stesso seme dà gli stessi valzer nel suo browser, nel motore della pagina e nei suoi test.",
+        "face": "Dal numero u nasce la faccia che resta in alto: ⌊6u⌋ + 1, da uno a sei.",
+        "a": "faccia in alto",
+        "u": "numero del generatore casuale, da 0 a meno di 1",
+        "notes": "Ogni battuta è scritta come la riporta la stampa: voce superiore e basso, ogni nota un tasto e una durata in sedicesimi, sei in una battuta di 3/8. La prima parte si suona due volte, la prima finendo sulla sua colonna H come stampata, la seconda col secondo finale; poi la seconda parte una volta: 24 battute.",
+        "pitch": "Un tasto k suona a questa frequenza: temperamento equabile, il la centrale (k = 69) a 440 Hz, il do centrale (k = 60) a 261,6 Hz.",
+        "f": "frequenza della nota",
+        "k": "tasto della nota, 60 per il do centrale, uno in più per ogni semitono",
+        "sound": "Ogni nota è un suono breve a sé, che sale in pochi millisecondi e si spegne come una corda pizzicata, consegnato all’orologio audio del suo browser con un po’ di anticipo, perché il tempo tenga anche quando la pagina è occupata. La stampa non indica un tempo; la pagina suona una battuta in 0,75 s, il valzer in 18 s.",
+        "source": "Le note delle 176 battute vengono da una trascrizione donata al pubblico dominio (Tim Mendoza, 2016), confrontata battuta per battuta con una seconda, indipendente (Aswin van Woudenberg, 2023). Dove le due differivano, ha deciso la scansione della stampa di Simrock.",
+        "check": "I test della pagina elencano una per una le 36 coppie di facce, trovano le battute diverse di ogni colonna per una seconda via, dal testo della partitura, e calcolano ogni probabilità in frazioni esatte. Verificano i lanci sul generatore da cui vengono e contano mille valzer: 2680 sette in 16 000 lanci, a meno di un errore standard da un sesto. Il calcolo avviene nel suo browser, con le stesse formule del motore della pagina.",
+        "left_out": "Tralasciato: gli abbellimenti della stampa, trilli compresi, e le sue legature: le note suonano semplici. L’accordatura degli anni 1790: la pagina suona quella di oggi, temperamento equabile con la = 440 Hz. Se la seconda parte si ripete: le istruzioni mettono il segno di ritornello solo dopo la prima parte. E dadi che non cadono in modo equo."
+      },
+      "sweet": {
+        "columns": "Il trucco: la tabella sembra dare 11¹⁶ valzer, ma due delle sue sedici colonne non hanno quasi nulla da scegliere. La colonna H della prima parte ha la stessa battuta sotto tutte e undici le somme, la colonna H della seconda parte due diverse. I dadi scelgono solo in quattordici colonne: 2 · 11¹⁴ valzer, comunque 759 000 miliardi.",
+        "strip_hint": "Le sedici colonne, dalla A alla H della prima e della seconda parte, ognuna col numero delle sue battute diverse; colorate le due con meno di undici.",
+        "strip": "Le sedici colonne della tabella, ognuna con quante battute diverse contiene",
+        "dice": "E i dadi preferiscono il centro: le battute dei sette escono sei volte più spesso di quelle dei due e dei dodici. Eppure persino il valzer più probabile, tutti sette, esce solo con la probabilità {{likeliest}}, e due persone lanciano lo stesso valzer con la probabilità {{same}}. Sedici lanci danno quasi certamente un valzer che nessuno ha sentito."
+      }
+    },
+    "checks": {
+      "cases": {
+        "mozart": {
+          "seven": {
+            "title": "Un 7 con due dadi",
+            "setting": "Mille valzer dal primo seme della pagina: il conteggio mostra quante volte è uscita ogni somma.",
+            "reads": "Delle 36 coppie di facce, sei danno 7: 1 + 6, 2 + 5, 3 + 4, 4 + 3, 5 + 2, 6 + 1. P(7) = 6/36 = 1/6, sei volte P(2) = 1/36.",
+            "why": "Verifica la probabilità su cui poggia ogni lancio: la pagina conta le coppie come min(S − 1, 13 − S); qui sono elencate una per una."
+          },
+          "table_size": {
+            "title": "176 battute",
+            "setting": "Nulla da impostare: la tabella come stampata.",
+            "reads": "Undici somme, da 2 a 12, in sedici colonne: 11 · 16 = 176 numeri, ciascuno per un’altra battuta della partitura.",
+            "why": "Verifica che tabella e partitura combacino: un numero mancante o doppio, o una battuta mancante, si vedrebbe qui. La fonte conta 176 frammenti di una battuta nel manoscritto di Mozart."
+          },
+          "different_waltzes": {
+            "title": "2 · 11¹⁴ valzer diversi",
+            "setting": "Nulla da impostare: tabella e partitura come stampate.",
+            "reads": "Undici battute diverse in quattordici colonne, una nella colonna 8 e due nella colonna 16: 11¹⁴ · 1 · 2 = 759 499 667 166 482.",
+            "why": "Verifica il conteggio della pagina, che confronta colonna per colonna le note delle battute: se prendesse ogni numero per un’altra battuta, darebbe 11¹⁶; se leggesse male una battuta, una colonna ne avrebbe una in più o in meno."
+          },
+          "likeliest": {
+            "title": "Il valzer più probabile",
+            "setting": "Nulla da impostare: sedici sette.",
+            "reads": "In ognuna delle quattordici colonne da undici battute la battuta del 7 esce con 6/36; la colonna 8 dà sempre la stessa battuta; nella colonna 16 ogni somma tranne l’11 dà la stessa, 34/36. (6/36)¹⁴ · 1 · 34/36 = 1,2 · 10⁻¹¹.",
+            "why": "Verifica come la pagina somma le probabilità di somme che scelgono la stessa battuta: prese una per una, la colonna 16 darebbe 6/36 invece di 34/36, un valzer quasi sei volte più raro.",
+            "step": "Le fonti danno la probabilità di ogni somma, min(S − 1, 13 − S)/36, e la struttura della tabella: undici battute diverse in tutte le colonne tranne la 8 e la 16, una nella 8, due nella 16. Quale somma scelga l’altra battuta della colonna 16 si legge nella tabella: l’11, battuta 78. Il valzer più probabile prende la battuta più probabile di ogni colonna e, poiché i lanci sono indipendenti, le loro probabilità si moltiplicano."
+          },
+          "same_waltz": {
+            "title": "Due volte lo stesso valzer",
+            "setting": "Nulla da impostare: due serie di sedici lanci.",
+            "reads": "In una colonna di undici battute diverse due valzer coincidono con ΣP(S)² = (1 + 4 + 9 + 16 + 25 + 36 + 25 + 16 + 9 + 4 + 1)/1296 = 146/1296; nella colonna 8 sempre; nella colonna 16 con (34/36)² + (2/36)². Moltiplicato: 4,7 · 10⁻¹⁴.",
+            "why": "Verifica la probabilità dietro il «quasi certamente mai sentito» della pagina: una volta su circa 21 000 miliardi di coppie di valzer.",
+            "step": "Due serie indipendenti di lanci coincidono in una colonna quando entrambe scelgono la stessa delle sue battute diverse: la somma dei quadrati delle probabilità di quelle battute. Le colonne sono indipendenti, quindi queste somme si moltiplicano. Le fonti danno la probabilità di ogni somma e la struttura della tabella; il resto è quest’unico passo."
+          },
+          "seeded_tally": {
+            "title": "Mille valzer",
+            "setting": "Mille valzer dal primo seme della pagina, 1787: 16 000 lanci.",
+            "reads": "Un lancio è un 7 con p = 1/6. La quota di sette in N lanci si disperde attorno a p con l’errore standard √(p·(1 − p)/N), 0,29 punti percentuali in 16 000 lanci.",
+            "why": "Verifica i lanci che fa la pagina: 2680 sette su 16 000, il 16,75 %, lo 0,50 % sopra 1/6. Sono ammessi tre errori standard, il 5,30 % di 1/6. Un generatore che favorisse una faccia fallirebbe qui.",
+            "step": "Le fonti danno la media n·p e la varianza n·p·(1 − p) della distribuzione binomiale e l’errore standard σ/√N di una media di N valori. Un lancio conta 1 se è un 7, altrimenti 0: media p, dispersione σ = √(p·(1 − p)). La quota di sette è la media di N valori così. Si scosta più di tre errori standard solo circa tre volte su mille serie; questa è la deviazione ammessa, 3 · √(5/36)/√16 000 diviso 1/6 = 5,30 %."
+          }
+        }
+      },
+      "symbols": {
+        "mozart_p": "probabilità della somma S con due dadi equi",
+        "mozart_s": "somma dei due dadi, da 2 a 12",
+        "mozart_rows": "righe della tabella, le somme da 2 a 12",
+        "mozart_columns": "colonne della tabella, le battute del valzer",
+        "mozart_n": "numero di valzer diversi",
+        "mozart_nk": "battute diverse nella colonna k",
+        "mozart_pmax": "probabilità del valzer più probabile",
+        "mozart_psame": "probabilità che due serie di sedici lanci diano lo stesso valzer",
+        "mozart_share": "quota di sette in N lanci",
+        "mozart_sevens": "sette lanciati",
+        "mozart_throws": "lanci, sedici per valzer",
+        "mozart_p7": "probabilità di un 7",
+        "mozart_error": "errore standard della quota"
+      }
+    }
+  }
+}

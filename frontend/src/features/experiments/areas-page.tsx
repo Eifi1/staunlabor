@@ -10,6 +10,7 @@ import { AreasComputed, AreasModel, AreasTrick } from "./areas-sections";
 import { inYears, OrbitView, PaceChart } from "./areas-views";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/areas";
 import { ExhibitFrame } from "./exhibit-frame";
 import { startsRunning, useRunning } from "./play";
 import { RestartButton, RunPauseButton } from "./play-controls";
@@ -42,6 +43,7 @@ export function AreasPage() {
   return (
     <ExhibitFrame
       exhibit="areas"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.areas.at.comet")}</p>

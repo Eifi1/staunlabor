@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "thermos": {
+      "at": {
+        "flask": "Üvegpalack egy üvegpalackban, a nyakuknál összeolvasztva. Belül 95 °C-osan betöltött tea; az óra kezdetben hat órával későbbet mutat. Kívül a szoba.",
+        "gap": "Az üvegek között 5 mm-es rés van. Kiszivattyúzhatja, és beezüstözheti a falait.",
+        "you": "Elég az egyik? Próbálja ki külön-külön, aztán együtt. Utána töltsön bele hideg vizet."
+      },
+      "view_scene": "A palack metszete a hő három útjával, mellette az ital hőmérséklete egy napon át",
+      "view_trick": "A tea hőmérséklete hat óra után a résben lévő levegő nyomása szerint, csupasz és ezüstözött üvegnél",
+      "scene": {
+        "radiation": "Sugárzás: {{n}} W",
+        "gas": "Levegő a résben: {{n}} W",
+        "neck": "Nyak és dugó: {{n}} W",
+        "total": "Összesen: {{n}} W"
+      },
+      "chart": {
+        "axis_t": "Óra a betöltés után",
+        "bare": "Levegő és csupasz üveg",
+        "empty": "csak kiszivattyúzva",
+        "silver": "csak ezüstözve",
+        "both": "kiszivattyúzva és ezüstözve",
+        "yours": "az Ön palackja"
+      },
+      "trick": {
+        "axis_temp": "Tea 6 óra után (°C)",
+        "axis_p": "Légnyomás a résben (Pa), jobbra egyre üresebb",
+        "silver": "ezüstözve",
+        "glass": "csupasz üveg",
+        "caption": "Balra a rés tele van levegővel, a jobb szélen a százmilliomod része marad. Egyik osztástól a következőig a maradék 99%-a távozik."
+      },
+      "play": {
+        "title": "Három út elzárása",
+        "hint": "Engedjen levegőt a résbe, vagy vegye le az ezüstöt. A görbe mindig az egész napot mutatja a betöltéstől, a pont az órát.",
+        "caption": "A nyilak mutatják, merre folyik a hő; minél szélesebbek, annál több. A pontok a résben levegő, a szürke bevonat ezüst. Jobbra ugyanaz a töltet négy palackban; a halvány vízszintes vonal a szoba.",
+        "empty": "Rés kiszivattyúzva",
+        "silvered": "Falak ezüstözve",
+        "pour_cold": "Hideg víz",
+        "pour_hot": "Forró tea",
+        "drink": "Az ital betöltéskor",
+        "drink_hint": "A jelek: 4 °C a hűtőből és 95 °C, közvetlenül forrás után.",
+        "room": "Szoba",
+        "pressure": "Légnyomás a résben",
+        "pressure_hint": "Jobbra a körülöttünk lévő levegő nyomása, bal szélen ennek százmilliomoda.",
+        "neck": "Nyak és dugó",
+        "neck_hint": "Mennyi hő kerüli meg a rést fokonkénti különbségnél. A jel, 35 mW/K, egy jó bolti palacknak felel meg.",
+        "six": "6 óra után",
+        "day": "24 óra után",
+        "flow": "Hőáram betöltéskor",
+        "wall": "Külső fal betöltéskor",
+        "status": {
+          "same": "Az ital és a szoba egyforma meleg: nem folyik hő.",
+          "out": {
+            "radiation": "A legtöbb hő sugárzásként megy ki a résen át: {{share}}%.",
+            "gas": "A legtöbb hőt a résben lévő levegő viszi ki: {{share}}%.",
+            "neck": "A legtöbb hő a rést megkerülve megy ki, a nyakon és a dugón át: {{share}}%."
+          },
+          "in": {
+            "radiation": "A legtöbb hő sugárzásként jön be a résen át: {{share}}%.",
+            "gas": "A legtöbb hőt a résben lévő levegő hozza be: {{share}}%.",
+            "neck": "A legtöbb hő a rést megkerülve jön be, a nyakon és a dugón át: {{share}}%."
+          }
+        }
+      },
+      "model": {
+        "intro": "A hő a melegtől a hideg felé folyik. Ebből a palackból három útja van: a résben lévő levegőn át, sugárzásként a résen keresztül, és a rést megkerülve a nyakon és a dugón át.",
+        "gas": "A levegő faltól falig vezeti a hőt. A nevező azt veszi figyelembe, mennyire ritka: csak akkor nő nagyra, ha már alig maradt levegő. Ez Lasance közelítő képlete.",
+        "gas_numbers": "Kevesebb molekula kevesebb hőt visz, de messzebbre repül, mielőtt ütközne. A kettő kiegyenlíti egymást. Ha a levegő 99%-a eltűnt, a maradék még mindig több mint 99%-ban olyan jól vezet. Csak amikor egy molekula ütközés nélkül eléri a másik falat, akkor számít minden hiányzó. A levegő százezredénél, 1 Pa-nál átlagosan 6,5 mm-t repül, többet, mint a rés: ekkor még 18%-ban vezet.",
+        "convection": "Ebben a résben a levegő alig tud keringeni, ahhoz túl szűk. Áramlás nélkül számolunk.",
+        "radiation": "Minden fal hőt sugároz, még az üres semmin át is. Két egyforma fal annál kevesebbet cserél, minél kisebb az ε emissziós tényezőjük.",
+        "radiation_numbers": "Az üveg majdnem olyan erősen sugároz, ahogy csak lehet: ε = 0,91. A fényes ezüsté 0,02. Azonos hőmérsékleteknél az ezüstözött falak 83-szor kevesebbet engednek át.",
+        "camera": "Hogy milyen gyengén sugároz a fényes fém, itt is látható:",
+        "neck": "A harmadik út megkerüli a rést. Itt egyetlen G számmal számolunk a nyakra és a dugóra.",
+        "neck_numbers": "Frissen megtöltve a teljesen felszerelt palack 2,9 W-ot veszít. Ebből 2,6 W a nyakon és a dugón megy ki, kilenctized. Kétszer akkora G-vel a tea hat óra után 69 °C-os 80 helyett. Ha ott semmi sem menne ki, 93 °C-os volna.",
+        "cold": "A palack nem tudja, hogy melegen vagy hidegen tartson-e. Csak fékezi a hőt, mindkét irányban. A 4 °C-os víz hat óra után 7 °C-os, egy nap után 13 °C-os. Ekkorra a tea és a víz majdnem ugyanakkora részét tette meg a szoba hőmérsékletéig vezető útnak: 59 és 58%-át.",
+        "dewar": "James Dewar kémikus és fizikus ilyen edényeket épített folyékony oxigénhez. 1893-ban arról számolt be, hogy nagy vákuumban csak ötödannyi párolog el, mint levegőben. Ezüsttel az üvegen még jóval kevesebb.",
+        "mug": "És így hűl ki a kávé egy nyitott bögrében:"
+      },
+      "symbols": {
+        "PL": "hőáram a résben lévő levegőn át",
+        "A": "a belső fal felülete: 0,0500 m²",
+        "k0": "a sűrű levegő hővezető képessége: 0,0262",
+        "d": "a rés szélessége: 5 mm",
+        "T": "az ital abszolút hőmérséklete",
+        "Tw": "a külső fal abszolút hőmérséklete",
+        "C": "a közelítés állandója: 7,6 · 10⁻⁵",
+        "TL": "a levegő hőmérséklete, 300 K-nek véve",
+        "p": "a résben lévő levegő nyomása",
+        "PS": "hőáram sugárzással",
+        "sigma": "Stefan–Boltzmann-állandó: 5,67 · 10⁻⁸",
+        "eps": "mindkét fal emissziós tényezője: az 1 sugároz a lehető legerősebben",
+        "PH": "hőáram a nyakon és a dugón át",
+        "G": "amennyit a nyak és a dugó átenged: 0,035",
+        "Ta": "a szoba abszolút hőmérséklete",
+        "m": "az ital tömege: 0,9 kg",
+        "c": "a víz hőkapacitása: 4184",
+        "t": "a betöltés óta eltelt idő",
+        "h": "átadás a külső falról a szoba levegőjének: 10, feltételezve"
+      },
+      "computed": {
+        "wall": "Ami átjut a résen, azt a külső falnak tovább kell adnia a szobának. Éppen annyira melegszik fel, hogy a kettő egyenlő legyen. Vákuum és ezüst nélkül ez kezdetben 63 °C, mindkettővel 21 °C.",
+        "cooling": "A három áram együtt hűti az italt, vagy melegíti. Ezt ötperces lépésekben számoljuk Runge és Kutta módszerével.",
+        "fitted": "A nyak és a dugó G értéke nem számított, hanem illesztett. A Thermos gyártó egy 0,9 literes acélpalackra ezt ígéri: a 95 °C-os víz 20 °C-os szobában hat óra után is legalább 80 °C-os. 35 mW/K-nel a mi palackunk éppen ezt éri el. Ebben a számban tehát minden más veszteség is benne van. 4 °C-os vízre legfeljebb 9 °C-ot ígér; ugyanezzel a számmal mi 7 °C-ot kapunk.",
+        "left_out": "Kimaradt a falak vastagsága és hője, a rés görbülete, a rétegek az italban, a kinyitás és a kitöltés, valamint a gőz. A teát víznek számoljuk."
+      },
+      "sweet": {
+        "answer": "Ebben a modellben, 5 mm-es réssel, a vákuum egyedül hat óra után 33-ról 40 °C-ra emeli a teát, az ezüst egyedül 43 °C-ra. A kettő együtt: 80 °C, és egy nap után még 51 °C. Hogy magában melyik segít többet, az a réstől függ: 3 mm-nél az ezüst egyedül csak 36 °C-ot érne el, a vákuum egyedül maradna 40 °C-on. Az utak egymás mellett futnak. Ha csak az egyiket zárjuk el, a hő a másikon megy, méghozzá több, mint előbb. Csak ha mindkettő zárva van, akkor marad szinte csupán a nyak.",
+        "pump": "És félig üresen nem elég. Ha az ezüstözött palackból a levegő 99%-át kiszivattyúzzuk, marad a 43 °C. A résnek olyan üresnek kell lennie, hogy a molekulák már alig egymással, csak a falakkal találkozzanak. A levegő százezredénél 67 °C, a milliomodánál 78 °C."
+      }
+    },
+    "checks": {
+      "cases": {
+        "thermos": {
+          "silver": {
+            "title": "Ezüstözött falak között: 0,31 W",
+            "setting": "95 °C 20 °C-os szobában, a rés kiszivattyúzva és ezüstözve: az oldal kezdete.",
+            "reads": "Két nagy, egymással szemközti fal sugárzást cserél. Minél kisebb az ε, annál kevesebbet.",
+            "why": "Az ezüstöt ellenőrzi. Kézzel 0,313 W betöltéskor, a külső falnak az oldal által kiszámított 20,6 °C-os hőmérsékletével."
+          },
+          "glass": {
+            "title": "Csupasz üvegfalak között: 16,6 W",
+            "setting": "Kiszivattyúzva, de ezüst nélkül; egyébként mint az elején.",
+            "reads": "Ugyanaz a képlet az üveg emissziós tényezőjével, 0,91.",
+            "why": "Azt ellenőrzi, hogy a vákuum egyedül nem állítja meg a sugárzást. Kézzel 16,6 W betöltéskor, a külső falnak az oldal által kiszámított 53,2 °C-os hőmérsékletével."
+          },
+          "thin": {
+            "title": "A ritka levegő még 31%-ban vezet",
+            "setting": "2 Pa levegő az ezüstözött résben.",
+            "reads": "Csak a nyomás és a résszélesség szorzata számít. A lista 1 mm-re 10,1 Pa-nál 0,00800-et ad 0,0260 W/(m·K) helyett; ez ugyanaz, mint 5 mm 2,03 Pa-nál.",
+            "why": "A lista ugyanezzel a közelítő képlettel készült: azt ellenőrzi, hogy az oldal helyesen alkalmazza-e, nem magát a levegőt. Kézzel: 0,00800/0,0260 = 30,8%."
+          },
+          "promise": {
+            "title": "Hat óra után még 80 °C",
+            "setting": "95 °C 20 °C-os szobában, a rés kiszivattyúzva és ezüstözve: az oldal kezdete.",
+            "reads": "A gyártó egy 0,9 literes acélpalackra legalább 80 °C-ot ígér.",
+            "why": "Nem független próba: a nyak és a dugó értékét úgy választottuk, hogy ez jöjjön ki. 35 mW/K-re kerekítve 79,9 °C."
+          },
+          "cold": {
+            "title": "Hideg víz: hat óra után 7 °C",
+            "setting": "4 °C-os víz, egyébként mint az elején.",
+            "reads": "Newton lehűlési törvénye, itt felmelegedésre. A gyártó legfeljebb 9 °C-ot ígér.",
+            "why": "A másik irányt ellenőrzi ugyanazzal a számmal a nyakra és a dugóra. Kézzel 7,1 °C.",
+            "step": "Ezt az értéket egyik forrás sem adja meg. Kis különbségnél a sugárzás is a különbséggel nő: fokonként 4·σ·T³. Így egyetlen K ráta elég."
+          },
+          "day": {
+            "title": "Egy nap után még 51 °C",
+            "setting": "95 °C 20 °C-os szobában, a rés kiszivattyúzva és ezüstözve: az oldal kezdete.",
+            "reads": "Ugyanaz a számítás egyetlen rátával, 24 órán át.",
+            "why": "Az egész napot ellenőrzi ötperces lépésekben. Kézzel 50,9 °C, az oldalon 50,8 °C.",
+            "step": "T̄ a szoba és a nagyjából félidőben mért tea (68 °C) közötti közép. A sugárzás itt olyan keveset számít, hogy ez alig befolyásol."
+          }
+        }
+      },
+      "symbols": {
+        "thermos_PS": "hőáram sugárzással",
+        "thermos_A": "a belső fal felülete: 0,0500 m²",
+        "thermos_sigma": "Stefan–Boltzmann-állandó: 5,67 · 10⁻⁸",
+        "thermos_T": "az ital abszolút hőmérséklete",
+        "thermos_Tw": "a külső fal abszolút hőmérséklete",
+        "thermos_eps": "mindkét fal emissziós tényezője: az 1 sugároz a lehető legerősebben",
+        "thermos_k0": "a sűrű levegő hővezető képessége: 0,0262",
+        "thermos_C": "a közelítés állandója: 7,6 · 10⁻⁵",
+        "thermos_TL": "a levegő hőmérséklete, 300 K-nek véve",
+        "thermos_p": "a résben lévő levegő nyomása",
+        "thermos_d": "a rés szélessége: 5 mm",
+        "thermos_m": "az ital tömege: 0,9 kg",
+        "thermos_c": "a víz hőkapacitása: 4184",
+        "thermos_t": "a betöltés óta eltelt idő",
+        "thermos_PL": "hőáram a résben lévő levegőn át",
+        "thermos_PH": "hőáram a nyakon és a dugón át",
+        "thermos_Ta": "a szoba abszolút hőmérséklete",
+        "thermos_G": "amennyit a nyak és a dugó átenged: 0,035",
+        "thermos_k": "a ritka levegő hővezető képessége",
+        "thermos_T0": "a betöltéskori abszolút hőmérséklet",
+        "thermos_K": "amennyit az összes út együtt átenged",
+        "thermos_Tm": "az ital és a szoba átlagos abszolút hőmérséklete"
+      }
+    }
+  }
+}

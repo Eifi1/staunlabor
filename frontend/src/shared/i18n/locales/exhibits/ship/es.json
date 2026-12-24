@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "ship": {
+      "at": {
+        "basin": "En un estanque flota el casco de una maqueta. Un peso se desliza hacia arriba por un mástil o hacia abajo dentro de una quilla bajo el casco.",
+        "low": "Con el peso abajo, se inclina el casco con la mano y se suelta: se balancea y se endereza.",
+        "high": "Con el peso arriba en el mástil basta un pequeño empujón: el casco da la vuelta y flota con la quilla hacia arriba."
+      },
+      "view": "El estanque con el casco en sección, el peso en el mástil o la quilla, el centro de gravedad G y el centro de carena B",
+      "play": {
+        "title": "Inclinar el casco",
+        "hint": "Agarre el casco, inclínelo y suéltelo. Después suba o baje el peso y vuelva a intentarlo.",
+        "push": "Empujar",
+        "upright": "Enderezar",
+        "tilt": "Escora del casco: las flechas lo inclinan; al soltar se balancea libre",
+        "weight": "Altura del peso",
+        "weight_hint": "Sobre el fondo del casco: bajo cero está en la quilla, por encima de 12 cm en el mástil.",
+        "caption": "Un corte transversal del casco. Sombreado, lo que está bajo el agua: el empuje sube por su centro B, el peso baja por G, y su distancia horizontal es el brazo GZ.",
+        "motion": {
+          "held": "Su mano sujeta el casco.",
+          "upright": "Flota derecho.",
+          "on_edge": "Está en equilibrio inestable: un pequeño empujón y vuelca.",
+          "loll": "Se queda escorado: derecho no se sostiene.",
+          "keel_up": "Ha zozobrado y flota con la quilla hacia arriba.",
+          "capsizing": "Zozobra.",
+          "rolling": "Se balancea."
+        },
+        "heel": "Escora",
+        "arm": "Brazo GZ",
+        "gm": "Altura metacéntrica GM",
+        "period": "Periodo de balanceo"
+      },
+      "change": {
+        "title": "Reconstruir el casco",
+        "hint": "Haga el casco más ancho o más estrecho, el peso más pesado o más ligero, y deje que el agua frene más o menos.",
+        "beam": "Manga del casco",
+        "beam_hint": "Cuanto más ancha la flotación, más alto el metacentro: BM crece con el cuadrado de la manga.",
+        "weight": "Masa del peso",
+        "weight_hint": "El casco solo pesa 2 kg.",
+        "damping": "Amortiguación del agua",
+        "damping_hint": "Lo rápido que el agua frena el balanceo; con cero se balancea sin fin."
+      },
+      "figures": {
+        "draft": "Calado",
+        "kb": "Centro de carena KB",
+        "bm": "Radio metacéntrico BM",
+        "kg": "Centro de gravedad KG",
+        "limit": "Altura del peso a partir de la cual vuelca",
+        "vanishing": "Escora hasta la que vuelve"
+      },
+      "chart": {
+        "curve_hint": "El brazo GZ según la escora, con el peso a la altura elegida; a trazos GM·sen φ, la aproximación para ángulos pequeños. Donde la curva cae bajo cero, zozobra.",
+        "arm": "Brazo GZ",
+        "small": "GM·sen φ",
+        "heel": "Escora",
+        "trick_hint": "El brazo GZ según la escora para tres alturas del peso: al pie de la quilla, en la cubierta y arriba en el mástil.",
+        "weight_at": "Peso a {{cm}} cm"
+      },
+      "model": {
+        "intro": "El casco es aquí una caja cerrada, un rectángulo en sección. Se hunde hasta que el agua desplazada pesa tanto como el casco y el peso juntos.",
+        "draft": "Arquímedes para la caja: el agua desplazada pesa tanto como el casco y el peso. Aquí se hunde 3,0 cm.",
+        "gravity": "El centro de gravedad del casco y el peso, medido desde el fondo K. Cuando el peso se mueve, solo se mueve este; el calado sigue igual.",
+        "arm": "Inclinado, el centro de carena B, el centro de la parte sumergida, queda a una distancia horizontal GZ del centro de gravedad. Si GZ es positivo, B está del lado bajo, y el empuje y el peso devuelven el casco.",
+        "metacentre": "Para ángulos pequeños, la vertical por B corta siempre la línea media del casco en el mismo punto, el metacentro M; GM es su altura sobre G. Para la caja de aquí, B está 1,5 cm sobre el fondo, BM mide 11,1 cm y M está 12,6 cm sobre el fondo.",
+        "wall": "Mientras las paredes estén verticales en el agua, esta fórmula es exacta para la caja, aquí hasta 16,7°, donde emerge el fondo; para ángulos pequeños queda GM·sen φ. Más allá, la página calcula geométricamente la parte sumergida, hasta que el casco queda de costado o con la quilla hacia arriba."
+      },
+      "symbols": {
+        "rho": "densidad del agua",
+        "l": "eslora del casco",
+        "b": "manga del casco",
+        "d": "calado",
+        "mh": "masa del casco",
+        "mw": "masa del peso",
+        "kg": "altura del centro de gravedad G sobre el fondo K",
+        "zh": "altura del centro de gravedad del casco vacío",
+        "zw": "altura del peso",
+        "gz": "brazo entre empuje y peso",
+        "phi": "escora",
+        "yzb": "posición del centro de carena B en el casco, de través y en altura",
+        "gm": "altura metacéntrica",
+        "kb": "altura del centro de carena sobre el fondo",
+        "bm": "distancia del centro de carena al metacentro",
+        "i": "momento de inercia de área de la flotación",
+        "v": "volumen desplazado",
+        "inertia": "momento de inercia respecto al eje longitudinal por G",
+        "m": "masa del casco y el peso",
+        "g": "aceleración de la gravedad",
+        "beta": "amortiguación del agua",
+        "kh": "radio de giro del casco vacío",
+        "t": "periodo de balanceo"
+      },
+      "sweet": {
+        "moves": "El truco: cuando el casco se inclina, el lado bajo se hunde y el alto emerge. El agua desplazada, y con ella el centro de carena B, pasa al lado bajo. Mientras el metacentro M esté por encima del centro de gravedad G, B queda más afuera que G, y el empuje y el peso devuelven el casco.",
+        "numbers": "Aquí M está 12,6 cm sobre el fondo. Con el peso en la cubierta, G está a 7,3 cm: GM mide 5,3 cm, y vuelve desde hasta 75° de escora. Al pie de la quilla, G queda bajo el fondo, GM mide 14,3 cm, y vuelve desde cualquier posición, incluso de costado, donde un brazo de 7,7 cm lo endereza.",
+        "high": "Subir el peso eleva G y nada más: el calado, B y M siguen donde están. A partir de 27,8 cm en el mástil, G queda por encima de M. Derecho está entonces en equilibrio inestable, y un pequeño empujón lo hace zozobrar; a 35 cm GM es −2,4 cm. Con la quilla hacia arriba, en cambio, flota entonces de forma estable."
+      },
+      "computed": {
+        "system": "La página calcula el balanceo paso a paso, cada 2 ms (Runge-Kutta). En cada paso busca, para la escora, la flotación que deja bajo el agua exactamente el desplazamiento, recorta la parte sumergida de la sección y toma su centro como centro de carena.",
+        "roll": "El giro alrededor del centro de gravedad: el brazo GZ lo devuelve, el agua frena. El momento de inercia es el del casco, trasladado a G por el teorema de Steiner, y el del peso.",
+        "period": "Para ángulos pequeños se balancea como un péndulo: con el peso en la cubierta cada 0,58 s. Cuanto menor GM, más lento: con el peso a 25 cm en el mástil GM es solo 0,9 cm, y se balancea cada 2,3 s.",
+        "check": "Las pruebas de la página contrastan GM con KB + BM − KG, el brazo a 15° con la fórmula de paredes verticales, el casco de costado con el centro del rectángulo sumergido y el periodo de balanceo con la fórmula para ángulos pequeños. El cálculo se hace en su navegador, con las mismas fórmulas que el motor del sitio.",
+        "left_out": "Se omite: el agua que el casco arrastra al balancearse (alarga el periodo); que el casco suba y baje al inclinarse (aquí flota enseguida sobre su desplazamiento, en cada ángulo); la deriva lateral y las olas del balanceo; el volumen y el peso de la quilla y el mástil; el agua que entra. Los valores son un modelo supuesto: una caja de 20 cm de ancho, 12 cm de alto, 50 cm de largo y 2 kg, con su propio centro de gravedad 5 cm sobre el fondo; un peso de 1 kg, desde 15 cm bajo el casco hasta 40 cm en el mástil."
+      }
+    },
+    "checks": {
+      "cases": {
+        "ship": {
+          "metacentric_height": {
+            "title": "La altura metacéntrica de la caja",
+            "setting": "El casco de la página, 20 cm de ancho, 2 kg, con 1 kg en la cubierta (12 cm); inclinado 0,01°, calculado como GZ/sen φ.",
+            "reads": "El calado sale de Arquímedes: d = m/(ρ·L·b) = 3,006 cm. La parte sumergida es un rectángulo con su centro a media altura, KB = d/2. La flotación es un rectángulo de ancho b, su momento de inercia de área L·b³/12, y BM = I_t/∇ = b²/(12·d) = 11,09 cm.",
+            "why": "Comprueba la curva sobre la que calcula el bucle temporal de la página frente a GM = KB + BM − KG = 5,259 cm. A 0,01° queda por encima en ½·BM·tan²φ, 3 · 10⁻⁸ de GM.",
+            "step": "Las fuentes dan GM = KB + I_t/∇ − KG e I_t = L·b³/12; KB = d/2 es el centro del rectángulo sumergido."
+          },
+          "wall_sided": {
+            "title": "El brazo a 15°: paredes verticales",
+            "setting": "El casco con el peso en la cubierta, inclinado 15°.",
+            "reads": "En un casco de paredes verticales en la flotación, el punto donde la línea de empuje corta la línea media sube al escorar: GN_φ = KB + BM·(1 + ½·tan²φ) − KG, y GZ = GN_φ·sen φ.",
+            "why": "Comprueba la geometría de la página en una escora en la que GM·sen φ solo ya es un 7 % demasiado pequeño: 1,464 cm. Para la caja la fórmula es exacta hasta que el fondo emerge a 16,7°.",
+            "step": "La fuente da la fórmula (Scribanti) para 5 a 15°. Para una caja es exacta mientras ambas paredes estén en el agua: entonces las cuñas que entran y salen son triángulos."
+          },
+          "on_its_side": {
+            "title": "Tumbado de costado",
+            "setting": "El peso al pie de la quilla, 15 cm bajo el fondo; el casco inclinado 90°, de costado.",
+            "reads": "De costado, la parte sumergida es un rectángulo a lo largo de toda la altura H del casco; su centro, el centro de carena, está a media altura. El brazo es la distancia horizontal entre las dos líneas de acción, ahora a lo largo del casco: H/2 − KG.",
+            "why": "Comprueba el corte a 90°, donde dos esquinas están a la misma altura: 7,667 cm, positivo porque G (−1,67 cm) está bajo la media altura. Se endereza, incluso de costado.",
+            "step": "La primera fuente dice que el empuje actúa en el centro de la parte sumergida, la segunda que GZ es la distancia horizontal entre las dos líneas; el centro del rectángulo sumergido está a media altura."
+          },
+          "roll_period": {
+            "title": "El periodo de balanceo",
+            "setting": "El peso en la cubierta; el casco inclinado 0,5° y soltado, sin amortiguación; tres oscilaciones.",
+            "reads": "Para ángulos pequeños el casco se balancea como un péndulo: con el radio de giro k respecto al eje longitudinal por G y la altura metacéntrica como recuperación.",
+            "why": "Comprueba el bucle temporal de la página frente al periodo de 0,5774 s. A 0,5° el brazo es más rígido que GM·sen φ en ½·BM·tan²φ, y el periodo 2,5 · 10⁻⁵ más corto.",
+            "step": "La fuente suma el agua arrastrada como a₄₄; la página la omite, a₄₄ = 0. k² = I/m, con I por Steiner: el casco, 2 kg con 7 cm de radio de giro respecto a su propio centro de gravedad, trasladado a G, y el peso como un punto."
+          }
+        }
+      },
+      "symbols": {
+        "ship_GM": "altura metacéntrica",
+        "ship_KB": "altura del centro de carena sobre el fondo",
+        "ship_It": "momento de inercia de área de la flotación respecto al eje longitudinal",
+        "ship_volume": "volumen desplazado",
+        "ship_KG": "altura del centro de gravedad sobre el fondo",
+        "ship_d": "calado",
+        "ship_L": "eslora del casco",
+        "ship_b": "manga del casco",
+        "ship_m": "masa del casco y el peso",
+        "ship_rho": "densidad del agua",
+        "ship_GZ": "brazo entre empuje y peso",
+        "ship_GN": "distancia de G al punto donde la línea de empuje corta la línea media",
+        "ship_phi": "escora",
+        "ship_KB90": "altura del centro de carena sobre el fondo, de costado",
+        "ship_H": "altura del casco",
+        "ship_a44": "radio de giro del agua arrastrada",
+        "ship_k": "radio de giro respecto al eje longitudinal por G",
+        "ship_I": "momento de inercia respecto al eje longitudinal por G"
+      }
+    }
+  }
+}

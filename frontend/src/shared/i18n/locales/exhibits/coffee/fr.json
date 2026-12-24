@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "coffee": {
+      "at": {
+        "mugs": "Deux tasses fraîchement servies, chacune avec 200 g de café à 90 °C et un thermomètre. À côté, un pot de lait sorti du réfrigérateur, à 5 °C. Vous buvez dans dix minutes.",
+        "question": "Dans la tasse de gauche, le lait va tout de suite ; dans celle de droite, juste avant de boire. Laquelle est alors la plus chaude ? Et cela aide-t-il de sortir le lait sur la table ?"
+      },
+      "play": {
+        "title": "Deux tasses",
+        "hint": "Réglez quand le lait va dans la tasse de droite et où il attend jusque-là, puis lancez l’horloge.",
+        "pour": "Lait dans la tasse de droite après",
+        "pour_hint": "Tout à droite : juste avant de boire. La tasse de gauche reçoit toujours son lait tout de suite.",
+        "milk": "Le lait attend",
+        "milks": {
+          "fridge": "au réfrigérateur",
+          "table": "sur la table",
+          "room": "déjà à température ambiante"
+        },
+        "minute_a_second": "Une minute par seconde",
+        "restart": "Servir à nouveau",
+        "ready": "Servi. Lancez l’horloge.",
+        "running": "Depuis le service : {{time}} min.",
+        "done": "Les {{wait}} minutes sont écoulées : on boit.",
+        "caption": "Dans chaque tasse {{coffee}} g de café à {{hot}} °C, plus {{milk}} g de lait sorti du réfrigérateur à {{fridge}} °C ; la pièce est à {{room}} °C. On boit après {{wait}} minutes.",
+        "left": "Lait tout de suite",
+        "right": "Lait après {{pour}} min",
+        "right_end": "Lait à la fin",
+        "jug": {
+          "fridge": "Frigo",
+          "table": "Table",
+          "room": "Ambiante"
+        },
+        "verdict_now": "Après {{wait}} minutes : à gauche {{left}} °C, à droite {{right}} °C. Le lait tout de suite garde le café {{gap}} °C plus chaud.",
+        "verdict_later": "Après {{wait}} minutes : à gauche {{left}} °C, à droite {{right}} °C. Cette fois, la tasse de droite est {{gap}} °C plus chaude : son lait a pris de la chaleur sur la table.",
+        "verdict_same": "Après {{wait}} minutes : les deux tasses à {{left}} °C, aussi chaudes l’une que l’autre.",
+        "view": "À gauche {{left}} °C, à droite {{right}} °C, {{time}} minutes après le service"
+      },
+      "figures": {
+        "time": "Temps",
+        "left": "Tasse de gauche",
+        "right": "Tasse de droite",
+        "black": "À droite, le café avant son lait",
+        "milk": "Lait pour la droite"
+      },
+      "chart": {
+        "temperature": "Température",
+        "time": "Temps",
+        "left": "Gauche : lait tout de suite",
+        "right": "Droite : lait plus tard",
+        "later": "Droite : lait à la fin",
+        "pour": "Lait, droite",
+        "heat": "Chaleur cédée"
+      },
+      "change": {
+        "title": "Changer le café, le lait et la pièce",
+        "hint": "Plus ou moins de café et de lait, une pièce plus chaude ou plus fraîche, une attente plus longue ou plus courte – et la vitesse à laquelle le lait se réchauffe sur la table.",
+        "coffee": "Café dans chaque tasse",
+        "coffee_hint": "Plus de café dans la même tasse refroidit plus lentement.",
+        "milk": "Lait",
+        "milk_hint": "La page commence avec 50 g, une bonne giclée.",
+        "room": "Température de la pièce",
+        "room_hint": "Le réfrigérateur reste à 5 °C, le café commence à 90 °C.",
+        "wait": "On boit après",
+        "wait_hint": "La page commence avec dix minutes.",
+        "half": "Lait sur la table : à mi-chemin après",
+        "half_hint": "La vitesse dépend du pot. La page commence avec 20 minutes, à peu près le temps que met le café noir à refroidir à moitié (19,3 min). Cela ne compte que tant que le lait attend sur la table.",
+        "after": "Après {{wait}} minutes, lait {{milk}}",
+        "now": "Lait tout de suite",
+        "later": "Lait juste avant de boire",
+        "warmer": "Avance du lait tout de suite",
+        "mass": "Dont la masse seule",
+        "turning": "Le lait de la table renverse la réponse s’il se réchauffe à mi-chemin de la pièce en moins de {{half}} minutes ; le café noir met {{black}} minutes à refroidir à moitié.",
+        "no_turning": "Ici, aucun lait de la table ne renverse la réponse : même un lait déjà à température ambiante laisse la tasse où il va juste avant de boire {{mass}} °C plus froide."
+      },
+      "model": {
+        "intro": "Une tasse de café cède de la chaleur à la pièce, d’autant plus qu’elle est plus chaude qu’elle. C’est la loi de refroidissement de Newton : l’écart à la température de la pièce diminue de la même proportion en des temps égaux.",
+        "newton": "La vitesse, c’est k : hA est la chaleur que la tasse cède par degré d’écart, m·c la chaleur dont son contenu a besoin pour un degré. Plus de liquide dans la même tasse, c’est un k plus petit : noirs, 200 g de café refroidissent à 0,036 par minute ; avec 50 g de lait, à 0,029.",
+        "solution": "La solution : l’écart à la pièce décroît exponentiellement. Le café noir le réduit de moitié en 19,3 minutes ; avec le lait, il faut 23,7 minutes. Après dix minutes, le café noir est encore à 68,9 °C.",
+        "mix": "Quand le lait y va, café et lait se rejoignent à la température de mélange : leurs températures pondérées par la masse fois la capacité thermique massique (règle de Richmann). 50 g de lait à 5 °C dans 200 g de café à 90 °C donnent 74,4 °C.",
+        "budget": "À la fin, seule la chaleur compte : ce que café et lait apportent au départ, moins la chaleur Q que la tasse a cédée à la pièce. Avec le lait dès le départ, elle cède 14,1 kJ en dix minutes ; noire, 17,6 kJ, parce qu’elle est plus chaude tout le temps. Au moment de boire, la tasse avec le lait dès le départ est à 60,6 °C, celle avec le lait juste avant de boire à 57,2 °C.",
+        "table": "Si le lait attend sur la table, il se réchauffe vers la pièce selon la même loi, à mi-chemin dans le temps t½. Il prend de la chaleur à la pièce, qui va ensuite avec lui dans la tasse. S’il se réchauffe à mi-chemin en 20 minutes, il est à 9,4 °C après dix."
+      },
+      "symbols": {
+        "T": "température du café",
+        "t": "temps depuis le service",
+        "TR": "température de la pièce",
+        "k": "taux de refroidissement",
+        "hA": "chaleur que la tasse cède par degré d’écart (coefficient de transfert thermique fois surface)",
+        "m": "masse du contenu",
+        "c": "capacité thermique massique",
+        "T0": "température au départ",
+        "Tmix": "température de mélange",
+        "coffee": "masse, capacité thermique massique et température du café",
+        "milk": "masse, capacité thermique massique et température du lait",
+        "C": "capacités thermiques du café et du lait, m·c",
+        "TE": "température au moment de boire",
+        "Q": "chaleur que la tasse a cédée à la pièce",
+        "tE": "temps jusqu’à ce qu’on boive",
+        "TF": "température du réfrigérateur",
+        "half": "temps en lequel le lait se réchauffe à mi-chemin de la pièce"
+      },
+      "sweet": {
+        "heat": "L’astuce : les deux tasses cèdent de la chaleur en proportion de leur écart à la pièce. Le café noir est le plus chaud pendant les dix minutes, il cède donc davantage : 17,6 kJ au lieu de 14,1 kJ. Le lait apporte le même froid, tôt ou tard – ce que le café noir a cédé en trop manque à la fin : 3,5 kJ, 3,4 °C.",
+        "mass": "Environ quatre cinquièmes viennent de la masse : avec le lait, la même tasse a plus de chaleur à perdre et refroidit plus lentement. C’est pourquoi le lait tout de suite gagne même avec un lait déjà à température ambiante, de 2,7 °C, là où le manuel, avec un seul k pour les deux, trouve l’égalité. Le reste, 0,7 °C, est le froid du lait : versé tout de suite, la pièce a dix minutes pour le compenser.",
+        "table": "Seul un lait qui attend sur la table en se réchauffant peut renverser la réponse : il prend de la chaleur à la pièce pendant qu’il attend. À l’exposition, cela ne suffit pas. Avec cinq minutes d’attente, en revanche, le lait plus tard gagne s’il se réchauffe à mi-chemin de la pièce en moins de 2,75 minutes, quelque sept fois plus vite que le café noir ne refroidit.",
+        "chart_hint": "La chaleur que chaque tasse a cédée à la pièce depuis le service, en kJ : à gauche avec le lait dès le départ, à droite noire jusqu’à son lait juste avant de boire."
+      },
+      "computed": {
+        "system": "Rien n’est calculé pas à pas ici : chaque température est une formule fermée. Jusqu’à l’arrivée du lait, le café noir refroidit selon Newton ; au versement s’applique la règle de Richmann ; ensuite le mélange continue de refroidir avec son propre k, plus petit. La page y met le temps qu’indique l’horloge.",
+        "data": "Le café compte comme de l’eau, 4184 J/(kg·K), le lait comme du lait entier, 3770 J/(kg·K) (Engineering ToolBox). La tasse cède 0,5 W par degré d’écart, autant avec ou sans lait : 200 g de café noir y refroidissent ainsi à 0,036 par minute, le taux que Kurzweg (Université de Floride) a mesuré pour une tasse de café noir.",
+        "check": "Les tests de la page recalculent tasse et lait pas à pas avec Runge-Kutta et vérifient la chaleur : au moment de boire, chaque tasse contient ce qu’apportaient café et lait, moins ce qu’elle a cédé, plus ce que le lait a pris sur la table. Le calcul se fait dans votre navigateur, avec les mêmes formules que le moteur de calcul du site.",
+        "left_out": "Laissés de côté : l’évaporation et le rayonnement thermique, par lesquels un café chaud perd plus que ne le dit son écart à la pièce ; pour un café chaud, l’évaporation emporte même le plus. Ils ne renversent pas la réponse : Israel, Saltzman et Wagon ont démontré que le lait tout de suite reste plus chaud chaque fois que la perte par degré croît avec la température, si café et mélange suivent la même loi. Laissés de côté aussi : le lait qui élève le niveau et mouille plus de paroi, ce qui augmente un peu hA ; la tasse elle-même, qui prend d’abord de la chaleur au café, aux deux autant ; le remuage, immédiat ici."
+      }
+    },
+    "checks": {
+      "cases": {
+        "coffee": {
+          "black": {
+            "title": "Dix minutes noir",
+            "setting": "200 g de café à 90 °C dans la tasse (hA = 0,5 W/K), la pièce à 20 °C, après 600 s, avant l’arrivée du lait.",
+            "reads": "La loi de refroidissement de Newton a pour solution T(t) = T_env + (T(0) − T_env)·e^(−rt), avec r = hA/C et C = m·c ; l’eau a 4184 J/(kg·K).",
+            "why": "Vérifie le café noir que montre la tasse de droite jusqu’à l’arrivée de son lait : 68,91 °C. Avec +rt au lieu de −rt dans l’exposant, le café monterait au-delà de 90 °C au lieu de descendre vers la pièce."
+          },
+          "mix": {
+            "title": "Le lait tout de suite",
+            "setting": "50 g de lait à 5 °C dans 200 g de café à 90 °C, à l’instant du versement.",
+            "reads": "Règle des mélanges de Richmann : T_m = (m₁·c₁·T₁ + m₂·c₂·T₂)/(m₁·c₁ + m₂·c₂) ; l’eau a 4184 J/(kg·K), le lait entier 3,77 kJ/(kg·K).",
+            "why": "Vérifie la température de mélange par laquelle commence la tasse de gauche : 74,37 °C. En moyennant les seules masses, sans les capacités thermiques, on obtiendrait 73,0 °C."
+          },
+          "now": {
+            "title": "Lait tout de suite, après dix minutes",
+            "setting": "Mélangé comme ci-dessus, puis 600 s dans la même tasse.",
+            "reads": "Pour un lait versé tout de suite, George donne T(t) = T_R + ((V_c·T_c + V_m·T_m)/(V_c + V_m) − T_R)·e^(−kt), avec un seul k pour café et mélange.",
+            "why": "Vérifie la tasse de gauche au moment de boire : 60,58 °C. Avec le k du café noir aussi pour le mélange, comme dans le manuel, ce ne serait que 57,99 °C.",
+            "step": "Deux pas depuis les sources : on mélange avec les capacités thermiques (Richmann) plutôt qu’avec les volumes, et le mélange refroidit avec son propre k = hA/(m_K·c_K + m_M·c_M), tiré de τ = mc/(hA) pour sa masse et sa capacité thermique."
+          },
+          "later": {
+            "title": "Lait juste avant de boire",
+            "setting": "Le café 600 s noir dans la tasse, puis 50 g de lait à 5 °C ajoutés.",
+            "reads": "Pour un lait ajouté plus tard, George donne T(t₁⁻) = T_R + (T_C − T_R)·e^(−kt₁) et T(t₁⁺) = (V_c·T(t₁⁻) + V_m·T_m)/(V_c + V_m).",
+            "why": "Vérifie la tasse de droite au moment de boire : 57,16 °C, 3,42 °C sous celle de gauche.",
+            "step": "Le café noir refroidit avec k = hA/(m_K·c_K), tiré de τ = mc/(hA) pour le café seul ; on mélange avec les capacités thermiques (Richmann) plutôt qu’avec les volumes."
+          },
+          "room": {
+            "title": "Lait à température ambiante",
+            "setting": "Le lait à 20 °C, aussi chaud que la pièce, une fois versé tout de suite, une fois après 600 s.",
+            "reads": "Avec un seul k pour café et mélange, un lait à température ambiante ne change rien, quel que soit le moment où on le verse (George). Israel, Saltzman et Wagon notent que le lait change la masse et avec elle le temps qu’il faut pour perdre un degré.",
+            "why": "Vérifie ce que fait la masse seule : le lait tout de suite en avance de 2,72 °C, là où un seul k pour les deux donnerait 0.",
+            "step": "Avec T_M = T_R, les tasses diffèrent de ΔT = m_K·c_K·(T_K − T_R)/(m_K·c_K + m_M·c_M)·(e^(−r_KM·t) − e^(−r_K·t)), avec r_K = hA/(m_K·c_K) et r_KM = hA/(m_K·c_K + m_M·c_M) tirés de τ = mc/(hA). Il n’est nul que si les deux r sont égaux."
+          },
+          "turn": {
+            "title": "Quand le lait de la table gagne",
+            "setting": "Cinq minutes avant de boire ; le lait attend sur la table et va dans la tasse de droite après 300 s ; il se réchauffe juste assez vite pour que les deux tasses finissent aussi chaudes.",
+            "reads": "George : si le lait est plus froid que la pièce, le verser plus tard refroidit davantage le café. Israel, Saltzman et Wagon : si le lait était simplement posé à côté, il n’y aurait pas de différence ; gardé froid, il ne prend pas de chaleur pendant que le café refroidit.",
+            "why": "Vérifie la limite que la page donne sous « Changer » : 165 s, 2,75 minutes jusqu’à mi-chemin. Se réchauffant plus vite, le lait plus tard gagne ; plus lentement, le lait tout de suite.",
+            "step": "Le lait se réchauffe vers la pièce selon la solution de Newton, avec r_M = ln 2/t½. La page trouve sous forme fermée le t½ auquel les deux tasses finissent aussi chaudes après cinq minutes ; la vérification coupe pour cela 200 fois en deux un intervalle d’une seconde à une heure."
+          }
+        }
+      },
+      "symbols": {
+        "coffee_T": "température au temps t",
+        "coffee_Tenv": "température de l’environnement",
+        "coffee_T0": "température au départ",
+        "coffee_r": "taux de refroidissement",
+        "coffee_t": "temps",
+        "coffee_hA": "chaleur que la tasse cède par degré d’écart",
+        "coffee_m": "masse",
+        "coffee_c": "capacité thermique massique",
+        "coffee_Tm": "température de mélange",
+        "coffee_m12": "masses des deux liquides",
+        "coffee_c12": "leurs capacités thermiques massiques",
+        "coffee_T12": "leurs températures avant le mélange",
+        "coffee_TR": "température de la pièce",
+        "coffee_mKM": "masses du café et du lait",
+        "coffee_cKM": "capacités thermiques massiques du café et du lait",
+        "coffee_t1": "moment où le lait est versé",
+        "coffee_TK": "température du café au départ",
+        "coffee_TM": "température du lait",
+        "coffee_rK": "taux de refroidissement du café noir",
+        "coffee_rKM": "taux de refroidissement du mélange",
+        "coffee_dT": "avance du lait tout de suite sur le lait plus tard",
+        "coffee_half": "temps en lequel le lait se réchauffe à mi-chemin de la pièce"
+      }
+    }
+  }
+}

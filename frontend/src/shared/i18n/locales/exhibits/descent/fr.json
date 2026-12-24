@@ -1,0 +1,192 @@
+{
+  "experiments": {
+    "descent": {
+      "at": {
+        "fog": "Un épais brouillard couvre le terrain. On ne voit pas où est la vallée, on ne sent que la pente sous ses pieds. On fait donc un pas vers le bas, on sent de nouveau et on continue.",
+        "machine": "Ici, vous choisissez la longueur des pas. Trop courts, ils mènent lentement au but ; trop longs, ils n’y mènent pas. Dans le troisième terrain, la hauteur est une erreur : qui y descend trouve une droite à travers quinze points."
+      },
+      "view_map": "Le terrain vu d’en haut avec ses courbes de niveau, dans le brouillard ou dégagé, le chemin parcouru et le pas suivant",
+      "view_height": "La hauteur au-dessus du point le plus bas après chaque pas",
+      "view_data": "Quinze points de taille et de masse et la droite que représente la position sur la carte",
+      "view_trick": "La même vallée en coupe, parcourue à pas courts, longs et trop longs",
+      "play": {
+        "title": "Descendre à tâtons",
+        "hint": "Lancez la marche, ou avancez pas à pas. Un appui sur la carte fixe un nouveau départ.",
+        "land": "Terrain",
+        "lands": {
+          "valley": "Longue vallée",
+          "hills": "Deux creux",
+          "line": "Erreur d’une droite"
+        },
+        "fog": "Brouillard",
+        "fog_note": "Le chemin est le même, que vous voyiez le terrain ou non.",
+        "one_step": "Un pas",
+        "step": "Taille du pas η",
+        "step_hint": "Le pas mesure ce nombre multiplié par la pente. Là où c’est plat, il raccourcit de lui-même.",
+        "momentum": "Élan β",
+        "momentum_hint": "Cette part du dernier pas se prolonge dans le suivant, comme pour une boule qui roule.",
+        "stretch": "Courbure en travers de la vallée",
+        "stretch_hint": "En long, la courbure vaut 1. À 1, la vallée est une cuvette ronde, à 20 une longue rigole.",
+        "start_x": "Départ, vers la droite",
+        "start_y": "Départ, vers le haut",
+        "start_hint": "Mesuré depuis le milieu de la carte.",
+        "start_mass": "Départ : masse à 1,65 m",
+        "start_mass_hint": "Ce que la droite prédit au départ pour une taille de 1,65 m. À 0, elle ne sait encore rien.",
+        "start_more": "Départ : en plus par 10 cm",
+        "start_more_hint": "Ce que la droite prédit en plus au départ pour chaque tranche de 10 cm de taille.",
+        "caption": "Vu d’en haut : plus c’est bleu, plus c’est bas. Anneau : le départ. En tirets : le pas suivant. Croix : le fond d’un creux, caché dans le brouillard.",
+        "captions": {
+          "valley": "Vous réglez de combien la vallée est plus courbée en travers qu’en long.",
+          "hills": "À droite se trouve le creux profond, à gauche le peu profond.",
+          "line": "Vers la droite, la masse à 1,65 m, de −16 à 112 kg ; vers le haut, l’augmentation par 10 cm, de −34 à 46 kg."
+        },
+        "steps_tile": "Pas",
+        "height_tile": "Hauteur ici",
+        "error_tile": "Erreur ici",
+        "slope_tile": "Pente ici",
+        "curve_tile": "Plus forte courbure au fond",
+        "limit_tile": "Trop long dès η",
+        "best_tile": "Meilleur η sans élan",
+        "deeper": "dans le creux profond",
+        "status": {
+          "start": "Au départ, la hauteur est de {{height}} et la pente de {{slope}}. Le premier pas descend tout droit.",
+          "start_line": "Au départ, la droite dit {{mass}} kg à 1,65 m et {{more}} kg de plus par 10 cm. Son erreur est de {{height}} kg².",
+          "walking": "Après {{n}} pas : hauteur {{height}}, pente {{slope}}.",
+          "walking_line": "Après {{n}} pas, la droite dit {{mass}} kg à 1,65 m et {{more}} kg de plus par 10 cm. Erreur : {{height}} kg².",
+          "outside": "Après {{n}} pas, la position est hors de la carte, à une hauteur de {{height}}.",
+          "valley": "Au fond de la vallée après {{n}} pas : c’est plat, on ne descend pas plus loin.",
+          "deep": "Dans le creux profond après {{n}} pas : rien n’est plus bas sur cette carte.",
+          "shallow": "Dans le creux peu profond après {{n}} pas : c’est plat, mais ailleurs le terrain est plus bas.",
+          "level": "Sur un sol plat après {{n}} pas, sans être dans un creux : aucune pente n’indique le chemin.",
+          "line": "Après {{n}} pas, la droite convient aussi bien qu’une droite le peut : {{mass}} kg à 1,65 m, {{more}} kg de plus par 10 cm. Erreur : {{height}} kg².",
+          "lost": "Très loin de la carte après {{n}} pas ; le calcul s’arrête ici. Les pas sont trop longs.",
+          "restless": "Toujours pas au repos après {{n}} pas ; le calcul s’arrête ici."
+        },
+        "across": "en travers de la vallée"
+      },
+      "chart": {
+        "height": "Vers la droite, les pas ; vers le haut, la hauteur au-dessus du point le plus bas, en puissances de dix.",
+        "data": "Vers la droite, la taille en m ; vers le haut, la masse en kg. Points : mesurés. Trait épais : la droite que représente la position sur la carte. Traits fins : son écart."
+      },
+      "trick": {
+        "short": "arrive",
+        "long": "oscille, arrive",
+        "over": "s’éloigne en oscillant",
+        "caption": "La même vallée en coupe, neuf pas depuis chaque anneau. En dessous, taille du pas fois courbure : sous 2, on va vers l’intérieur, au-dessus vers l’extérieur."
+      },
+      "sweet": {
+        "trick": "L’astuce : il n’est pas nécessaire de voir le terrain, la pente sous les pieds suffit. Pour une machine qui apprend, la position sur la carte est un jeu de nombres et la hauteur est son erreur. Elle sent dans quelle direction l’erreur diminue, déplace un peu tous ses nombres par là et sent de nouveau.",
+        "length": "Seule la taille du pas doit convenir. Comme chaque pas est d’autant plus long que la pente est forte, les pas raccourcissent d’eux-mêmes vers le fond. Mais si la taille est trop grande, on atterrit sur le versant opposé plus haut qu’avant, là où c’est encore plus raide, et le pas suivant s’allonge encore.",
+        "hollow": "Cela ne garantit pas le point le plus bas. Le chemin s’arrête là où c’est plat, dans le creux peu profond aussi. Sur 1066 départs répartis régulièrement, 637 mènent au creux profond avec une taille de pas de 0,1 ; avec un élan de 0,9, il y en a 728."
+      },
+      "model": {
+        "intro": "Le terrain est une fonction f : à chaque lieu p de la carte correspond une hauteur. Qui se tient dans le brouillard ne connaît que la pente à cet endroit, sa direction et sa raideur. Le pas suivant en découle.",
+        "step": "Le nouveau lieu est l’ancien, déplacé vers le bas de η fois la pente. Le gradient ∇f pointe tout droit vers le haut, d’où le signe moins. Sur la carte, chaque pas est perpendiculaire à la courbe de niveau.",
+        "parabola": "Quelle longueur un pas peut-il avoir ? Au fond, presque tout creux lisse ressemble en coupe à une parabole. Sur une parabole, la pente est la courbure fois la distance au fond, et la question a une réponse exacte.",
+        "limit": "Chaque pas multiplie la distance au fond par le même nombre 1 − ηλ. Elle ne diminue que s’il est entre −1 et 1. La taille du pas doit donc rester sous 2/λ. Si le nombre est négatif, on change de versant à chaque pas.",
+        "limit_numbers": "Une vallée a deux courbures, au départ 1 en long et 10 en travers. La plus forte fixe la limite, ici 0,2 : exactement là, on oscille sans fin ; à 0,21, chaque écart vaut 1,1 fois le précédent. La plus faible fixe l’allure : 160 pas à 0,05, 812 à 0,01. Pour un départ quelconque, le mieux est 0,182, car les deux distances diminuent alors aussi vite : 50 pas. Depuis le départ de la page, 0,175 va encore plus vite, en 43.",
+        "momentum_intro": "Dans une longue rigole, on avance vite en travers et lentement en long. L’élan aide alors : une part du dernier pas est conservée, comme pour une boule qui roule. Ce qui s’annule en travers s’additionne en long.",
+        "momentum": "v accumule les pentes, les anciennes affaiblies par β à chaque pas. Avec β = 0, il reste le pas ordinaire. L’élan permet aussi des pas plus grands, jusqu’à (2 + 2β)/λ.",
+        "momentum_numbers": "Dans la vallée du début, avec η = 0,05, il faut 71 pas avec un élan de 0,5 au lieu de 160. Avec 0,9, il en faut 183, car trop d’élan fait osciller longtemps. Avec les deux creux, le chemin parti de la gauche traverse avec 0,9 le creux peu profond et finit dans le profond. On ne peut pas compter dessus.",
+        "line_intro": "Passons à l’apprentissage. On connaît quinze tailles et la masse moyenne correspondante, chez des Américaines de 30 à 39 ans. Une droite doit prédire la masse à partir de la taille. Elle a deux nombres, a et b, et chaque paire est un lieu sur la carte.",
+        "error": "La hauteur du terrain : pour chaque point, l’écart de la droite, au carré, puis la moitié de la moyenne. Au carré, trop compte comme trop peu, et les grandes erreurs pèsent davantage.",
+        "line_numbers": "Parti de 0 kg, donc sans rien savoir, le chemin arrive après 105 pas à η = 0,1 et après 5 seulement à 0,9 : 62,04 kg à 1,65 m et 6,13 kg de plus par 10 cm. La droite s’écarte alors encore de 0,7 kg en moyenne quadratique ; une ligne courbe conviendrait un peu mieux. On pourrait aussi calculer cette droite directement. Pour un réseau de neurones, il n’existe en général pas de telle formule.",
+        "floor": "Les unités comptent. Ici, la taille est comptée à partir de 1,65 m et par tranches de 10 cm, et le terrain est presque rond : 1,2 fois plus courbé dans une direction que dans l’autre. Comptée depuis le sol et en mètres, ce serait 1145 fois, une rigole sans fin.",
+        "many": "Un réseau de neurones apprend selon le même schéma, sauf que son terrain n’a pas deux directions, mais autant que de poids : environ 60 millions pour AlexNet, qui reconnaissait des images en 2012. Les pentes dans toutes les directions sont calculées par la rétropropagation, couche par couche, de l’arrière vers l’avant. Que le chemin puisse finir dans un creux peu profond a longtemps passé pour un grand défaut. Yann LeCun, Yoshua Bengio et Geoffrey Hinton soutiennent que, dans bien des problèmes pratiques, ce n’en est pas un.",
+        "history": "Augustin-Louis Cauchy proposa la méthode en 1847. Il voulait résoudre des équations, par exemple pour l’orbite d’un corps céleste avec ses six inconnues. Il notait déjà que le pas doit être assez petit et comptait y revenir plus longuement. Ce mémoire ne semble pas exister.",
+        "perceptron": "Une machine qui se passe de pente et n’apprend que de ses mauvaises réponses est présentée ailleurs :"
+      },
+      "computed": {
+        "system": "Aucun temps ne s’écoule ici, on compte des pas. Après chaque changement, la page calcule tout le chemin d’un coup, puis le montre pas à pas. Les pentes sont connues par des formules, d’abord celles de l’erreur.",
+        "slopes": "La pente de l’erreur dans les deux directions a et b. Chaque point tire sur les deux nombres avec sa propre erreur r : c’est ainsi que la droite apprend de ce qu’elle fait faux.",
+        "hills": "Le terrain aux deux creux : une cuvette large et peu profonde dont on a retiré deux courbes en cloche. Profondeur, lieu et largeur sont inventés : 2, (1,8 ; −0,6) et 0,9 à droite, 0,5, (−1,8 ; 0,5) et 0,7 à gauche.",
+        "curvature": "La plus forte et la plus faible courbure en un lieu, d’après les dérivées secondes. Au fond du creux profond, la plus forte atteint 2,56 ; la limite est donc 0,78.",
+        "end": "Le chemin est arrivé quand la pente et l’élan restant valent au plus 0,001. Le calcul s’arrête après 2000 pas, de même qu’à cent demi-largeurs de carte du milieu.",
+        "left_out": "On laisse de côté que la taille du pas peut s’adapter en route ; Cauchy la déterminait à nouveau à chaque pas. De plus, les réseaux ne mesurent souvent la pente que sur une partie des exemples, ce qui rend le chemin irrégulier. La vallée et les creux sont inventés et n’ont pas d’unité."
+      },
+      "symbols": {
+        "p": "lieu après n pas",
+        "n": "nombre de pas",
+        "eta": "taille du pas",
+        "f": "hauteur du terrain, pour une machine son erreur",
+        "grad": "gradient : pointe tout droit vers le haut, aussi grand que la pente",
+        "x": "distance au fond après n pas",
+        "lambda": "courbure du terrain : ce dont la pente croît par unité de longueur",
+        "v": "pentes accumulées, zéro au départ",
+        "beta": "élan : part conservée d’un pas à l’autre",
+        "E": "erreur de la droite",
+        "a": "masse que la droite prédit à 1,65 m",
+        "b": "masse prédite en plus par 10 cm",
+        "ab": "les deux nombres de la droite",
+        "u": "taille au-dessus de 1,65 m, par tranches de 10 cm",
+        "m": "masse moyenne à cette taille",
+        "N": "nombre de points, 15",
+        "r": "erreur au point i : prédiction moins mesure",
+        "xy": "lieu sur la carte, vers la droite et vers le haut",
+        "t": "profondeur de la cloche k",
+        "xk": "milieu de la cloche k",
+        "w": "largeur de la cloche k",
+        "second": "dérivées secondes de la hauteur vers la droite, vers le haut et mixte"
+      }
+    },
+    "checks": {
+      "cases": {
+        "descent": {
+          "limit": {
+            "title": "Le plus long pas dans la vallée : 0,2",
+            "setting": "Longue vallée, 10 fois plus courbée en travers, taille du pas 0,21, sans élan.",
+            "reads": "Taille du pas fois courbure doit rester sous 2, sinon la distance au fond augmente.",
+            "why": "Vérifie la limite avec la plus forte des deux courbures. Le pas réglé est juste au-dessus : le chemin s’éloigne en oscillant."
+          },
+          "heavy": {
+            "title": "Avec élan, jusqu’à 0,38",
+            "setting": "La même vallée, élan 0,9, taille du pas 0,37.",
+            "reads": "Avec un élan β, taille du pas fois courbure peut aller jusqu’à 2 + 2β.",
+            "why": "Vérifie que l’élan déplace la limite. Sans lui, 0,37 serait bien trop long ; avec lui, le chemin arrive."
+          },
+          "best": {
+            "title": "Le meilleur pas : il reste 0,8182",
+            "setting": "La même vallée, taille du pas 2/11, sans élan.",
+            "reads": "Avec le meilleur pas, la distance au fond se réduit chaque fois à la même part, en long comme en travers.",
+            "why": "Vérifie le chemin parcouru lui-même, en moyenne sur dix pas. Plus la vallée est longue, plus la part est proche de 1."
+          },
+          "line": {
+            "title": "La droite apprise : 6,1272 kg par 10 cm",
+            "setting": "Erreur d’une droite, départ à 0 kg, taille du pas 0,9, sans élan.",
+            "reads": "La pente de la droite de plus petite erreur, d’après les sommes des quinze points.",
+            "why": "Vérifie que la descente trouve la même droite que la formule directe. Elle arrive à 6,1273, car elle s’arrête juste avant le fond."
+          },
+          "left": {
+            "title": "L’erreur qui reste : 0,2497 kg²",
+            "setting": "Erreur d’une droite, départ à 0 kg, taille du pas 0,1, sans élan.",
+            "reads": "La source divise la somme des erreurs au carré par 13 et obtient 0,5762. Ici, elle est divisée par 30.",
+            "why": "Vérifie la hauteur du terrain à son point le plus bas. Elle ne s’annule pas : les points ne sont pas exactement alignés."
+          },
+          "ten": {
+            "title": "Dix pas en long : reste 2,0956",
+            "setting": "Longue vallée, départ à 3,5 à gauche du fond, taille du pas 0,05, sans élan.",
+            "reads": "En long, la courbure vaut 1 : après chaque pas, il reste 95 % de la distance.",
+            "why": "Vérifie le chemin pas à pas avec le produit tout fait. Déduit du facteur 1 − ηλ de la source.",
+            "step": "La source donne le facteur de chaque pas, 1 − ηλ. Avec η = 0,05 et λ = 1, il vaut 0,95 ; après dix pas, il reste 3,5 · 0,95¹⁰."
+          }
+        }
+      },
+      "symbols": {
+        "descent_etamax": "taille du pas à partir de laquelle le chemin n’arrive plus",
+        "descent_lambda": "plus forte courbure de la vallée ; pour les dix pas, celle en long",
+        "descent_beta": "élan : part conservée d’un pas à l’autre",
+        "descent_q": "part de la distance qui reste après chaque pas",
+        "descent_kappa": "rapport des deux courbures, 10",
+        "descent_lambdas": "plus forte et plus faible courbure",
+        "descent_b": "masse en plus par mètre de taille",
+        "descent_h": "taille i",
+        "descent_m": "masse moyenne à cette taille",
+        "descent_N": "nombre de points, 15",
+        "descent_E": "erreur de la droite",
+        "descent_s": "dispersion autour de la droite dans la source",
+        "descent_x": "lieu le long de la vallée après dix pas et au départ",
+        "descent_eta": "taille du pas"
+      }
+    }
+  }
+}

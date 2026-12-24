@@ -10,6 +10,7 @@ import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
 import { CloudComputed, CloudModel, CloudTrick } from "./cloud-sections";
 import { FADE_S, SideView, TopView, scientific } from "./cloud-views";
+import { CHECKS } from "./checks/cloud";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
@@ -137,6 +138,7 @@ export function CloudPage() {
   return (
     <ExhibitFrame
       exhibit="cloud"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.cloud.at.chamber")}</p>

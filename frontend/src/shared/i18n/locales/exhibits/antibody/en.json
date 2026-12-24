@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "antibody": {
+      "at": {
+        "antibody": "Antibodies are proteins in the blood that fasten on to one particular spot of a germ. For one to stick, its tip has to match that spot, like a key in a lock.",
+        "cells": "They are made by B cells, a kind of white blood cell. Each B cell can make one single sort of antibody and carries it on its skin. Billions of such cells are travelling in your blood. Where do they get the key for a germ that did not even exist yesterday?",
+        "page": "Here on the left lies a germ with a random lock. Cell after cell tries its key on it."
+      },
+      "view_scene": "On the left a germ with bumps of different lengths, at it the key of a cell with cuts of different depths, on the right the offspring of the cell whose key fits; below, the cell's gene pieces",
+      "view_growth": "How many fitting cells there are after how many days, at the first meeting with the germ and at the second",
+      "view_chance": "How likely it is that at least one of so many cells fits, for keys with four, five and six cuts",
+      "scene": {
+        "germ": "Germ",
+        "cell": "Cell {{number}}",
+        "copies": "Cells: {{copies}}",
+        "heavy": "Gene pieces, heavy chain",
+        "light": "light chain"
+      },
+      "growth": {
+        "axis": "Cells with the fitting key",
+        "first": "first meeting",
+        "second": "second meeting",
+        "days": "days",
+        "caption": "Each step up means ten times as many, so doubling is a straight line here. At the top there are enough. If more fitting cells are waiting at the second meeting, the line starts higher."
+      },
+      "chance": {
+        "axis": "At least one key fits, in %",
+        "cells": "so many cells",
+        "caption": "Worked out in this model, for 4, 5 and 6 cuts. Every further cut takes ten times as many cells, and then one is almost sure to fit here too."
+      },
+      "play": {
+        "title": "Look for the key that fits",
+        "hint": "Try single cells first, then let the search run. Once a key fits, its cell divides.",
+        "caption": "During the search the picture shows only two cells a second; all of them are tested. A full dot on the key means that this cut is as deep as the bump is long. On the right at most 400 cells are drawn.",
+        "one": "Test one cell",
+        "many": "Test a hundred thousand cells",
+        "another": "New germ",
+        "days": "Days since the match",
+        "days_hint": "Can be moved as soon as a key fits. The time lapse runs at a day a second.",
+        "cuts": "Cuts in the key",
+        "cuts_hint": "Each cut has one of ten depths. With five cuts one key in a hundred thousand fits, about as rarely as an arbitrary antibody matches an arbitrary spot.",
+        "division": "From one division to the next",
+        "division_hint": "The marks: 4 to 8 hours for B cells that divide fast.",
+        "needed": "Cells that are enough",
+        "needed_hint": "How many fitting cells it takes. An assumption of this page, not a measured number.",
+        "memory": "Times as many cells the second time",
+        "memory_hint": "How many fitting cells were left over from the first meeting and are waiting. This is an assumption too.",
+        "tiles": {
+          "keys": "Different keys",
+          "fits": "Fitting so far",
+          "share": "Chance of at least one match",
+          "half": "Cells for a chance of 50%",
+          "sure": "Cells for a chance of 99%",
+          "blood": "Fitting among 2 billion",
+          "first": "Enough at the first meeting after",
+          "second": "Enough at the second meeting after",
+          "saved": "Gained"
+        },
+        "status": {
+          "none": "The germ is here. There are {{keys}} different keys, and one of them fits.",
+          "search": "Cells tested: {{cells}}. No key fits yet. In {{share}}% of all cases one would have fitted by now.",
+          "growing": "The key of cell {{first}} fits. It divides. Cells after {{days}} days: {{copies}}.",
+          "enough": "Cell {{first}} fitted, and after {{days}} days there are {{needed}} cells: enough. At the second meeting it takes {{second}} days."
+        }
+      },
+      "model": {
+        "intro": "Three steps: chance makes keys before any germ is there. The germ picks out the one that fits. The cell picked multiplies.",
+        "pieces_intro": "There is not enough room in the genome to inherit a gene of its own for every key. Instead people have gene pieces in seven boxes, and every B cell draws one each from five of them. An antibody consists of two sorts of chains: the heavy one from the pieces V, D and J, and the light one from a V and a J. The light one comes in two builds, kappa (κ) and lambda (λ).",
+        "pieces": "So many pairs of a heavy and a light chain can be put together. The pieces add up when they are inherited but multiply when they are combined: 162 pieces give almost 2.5 million pairs.",
+        "joints": "And that is only the smaller part. Where two pieces meet, letters of the DNA are lost and others are added at random. Most of the variety arises there. What shape a gene gives in the end, this page cannot work out. So it draws the shape itself: a key with cuts of ten depths each, all equally likely.",
+        "chance": "The chance that an arbitrary key fits. With five cuts it is one in 100,000. That is about how large researchers estimate the chance that an arbitrary antibody grips an arbitrary spot. That is why the key has five cuts here.",
+        "none": "The chance that not a single one of n cells fits. It shrinks a little with every cell and becomes vanishingly small when there are many.",
+        "none_numbers": "At 69,315 cells it is fifty-fifty, at 460,515 at least one fits in 99 cases out of 100. A person's blood holds 2 to 4 billion B cells. If each carried a freshly drawn key, about 20,000 would fit among 2 billion alone. In reality many cells are copies of one another, so there are fewer different ones.",
+        "copies_intro": "One fitting cell is no protection yet; it takes many. The germ itself sets that off: a cell whose key grips divides, and all its offspring inherit the same key. This is called clonal selection. It is a choice among random differences, as with the bacteria that survive a drug:",
+        "copies": "The number of fitting cells doubles in every division time T.",
+        "days": "This is how long it takes for N₀ cells to become M. If k times as many are waiting the second time, the first doublings fall away. How much time that saves does not depend on how many are needed in the end.",
+        "days_numbers": "From one cell to a million it is 20 doublings. At 8 hours per division that takes 6.6 days in this model, at 4 hours 3.3. If 100 cells are waiting instead of one, it is 4.4 days instead of 6.6. The million and the hundred are assumptions. That the second time is faster is well established; vaccinations rest on it.",
+        "better": "There is something more, which the model leaves out: while the cells divide, their key genes change unusually often. Most changes do harm or do nothing. Cells that stick better win through, and after many rounds the antibodies bind about a thousand times as firmly as at the start."
+      },
+      "computed": {
+        "draws": "Every cell is really drawn: one random number for the cuts, one for the gene pieces. The two are not connected here. The page goes through cell after cell until a key is right in every cut.",
+        "enough": "So many cells are needed for at least one to fit with the chance q, rounded up to whole cells.",
+        "assumed": "Taken from sources are the number of gene pieces (a maximum; other lists count somewhat fewer), the estimated chance of about one in a hundred thousand and the division time of fast-dividing cells. Assumed are the five cuts with ten depths, how many cells are enough and how many are waiting the second time.",
+        "left_out": "Left out: that a key can fit better or worse; that a germ has many spots to grip; that cells which would attack the own body are sorted out beforehand; that some gene pieces are drawn more often; the run-up before the first division, the help of T cells, and cells that die or stop dividing. The page's days are therefore the shortest possible, and no forecast of how long an illness lasts."
+      },
+      "sweet": {
+        "trick": "The trick: the body does not know the germ, and it does not have to. It makes keys in advance, blindly and in huge numbers. Then it waits to see which one fits and copies only that one.",
+        "numbers": "A single key almost never fits, one in 100,000. With half a million keys it is the other way round: it would be a rare chance if none fitted. Almost never becomes almost always, through sheer numbers.",
+        "lock": "Without any intention, such a key fits a lock nobody made it for. How a real lock tells the right one:"
+      },
+      "symbols": {
+        "pairs": "number of possible pairs of a heavy and a light chain",
+        "heavy": "gene pieces of the heavy chain: 51, 25 and 6",
+        "kappa": "gene pieces of the light chain, kappa build: 40 and 5",
+        "lambda": "gene pieces of the light chain, lambda build: 31 and 4",
+        "chance": "chance that a random key fits",
+        "cuts": "number of cuts",
+        "none": "chance that none of the n cells fits",
+        "cells": "number of cells tested",
+        "clone": "cells with the fitting key at the time t",
+        "start": "fitting cells at the start",
+        "time": "time since the meeting",
+        "division": "time from one division to the next",
+        "until": "time until there are enough",
+        "enough": "number of cells that are enough",
+        "saved": "time gained at the second meeting",
+        "memory": "how many times as many cells wait at the second meeting",
+        "cells_for": "number of cells needed",
+        "wanted": "wanted chance of at least one that fits"
+      }
+    },
+    "checks": {
+      "cases": {
+        "antibody": {
+          "pieces": {
+            "title": "162 pieces, 2.5 million pairs",
+            "setting": "The page as it stands at the start. The sliders do not matter here.",
+            "reads": "The list of the working gene pieces of humans, at most: V 51, D 25, J 6 for the heavy chain; V 40 and J 5 for kappa, V 31 and J 4 for lambda. Drawn at random are one V, one D and one J for the heavy chain, and one V and one J for the light one.",
+            "why": "Checks from how many pairs the page draws. It must be right to the last one.",
+            "step": "Heavy chains: 51 · 25 · 6 = 7650. Light chains: 40 · 5 + 31 · 4 = 324, since a light chain is either kappa or lambda. Multiplied: 2,478,600. The source gives the pieces, the multiplying is our step."
+          },
+          "none": {
+            "title": "Three hundred thousand cells, and none fits",
+            "setting": "Five cuts, 300,000 cells tested.",
+            "reads": "The chance that a spot escapes the immune system is (1 − p) to the power of the number of keys, about e to the minus p times that number. The chance p for an arbitrary pair is estimated at about 10⁻⁵.",
+            "why": "Checks the chance the whole page rests on: e⁻³ = 0.0498, 5 cases in 100. The page shows the other side, 95.0%. It works without the source's approximation, so the two differ by one and a half hundred-thousandths."
+          },
+          "enough": {
+            "title": "How many keys are enough",
+            "setting": "Five cuts, 46,052 cells tested.",
+            "reads": "99% of germs with 10 spots to grip each are to be recognised by at least one antibody. From that follow, depending on p, 5 · 10⁴ to 5 · 10⁵ different keys; for p = 10⁻⁵ it is the smaller number.",
+            "why": "Checks the way back: from a wanted chance to the number of cells. At each single spot 37% is then enough, because the germ has ten of them. The page works out 46,052; the source rounds to one digit, so a tenth is allowed."
+          },
+          "draws": {
+            "title": "A million cells, really drawn",
+            "setting": "Four cuts, a million cells tested.",
+            "reads": "With the chance p for each key, a spot escapes all n keys with (1 − p) to the power n: the keys are drawn independently of one another.",
+            "why": "Checks the drawing itself and not only the formula. Chance spreads such a number by about 10; three times that is allowed.",
+            "step": "With four cuts one key in 10,000 fits. Among a million drawn independently, 1,000,000 / 10,000 = 100 fitting ones are expected on average."
+          },
+          "doubling": {
+            "title": "Two days, six divisions",
+            "setting": "8 hours from one division to the next, the fitting cell is found, 2 days later.",
+            "reads": "The germ makes just the matching cell multiply, and all its offspring are alike. B cells that divide fast take 4 to 8 hours per division.",
+            "why": "Checks the growth, counted division by division.",
+            "step": "48 hours are six times 8 hours: 2, 4, 8, 16, 32, 64 cells. The sources give the multiplying and the division time; that all cells divide at once is assumed by the model."
+          },
+          "saved": {
+            "title": "What a hundred waiting cells save",
+            "setting": "8 hours from one division to the next, 100 times as many cells the second time.",
+            "reads": "At a second meeting with the same germ the immune system recognises it and answers faster and more strongly. B cells that divide fast take 4 to 8 hours per division.",
+            "why": "Checks the time memory gains in this model. The source says only that it is faster, not by how much.",
+            "step": "The second time the doublings from 1 to 100 fall away: log₂ 100 = 6.64 of them at 8 hours, which is 53.2 hours or 2.21 days."
+          }
+        }
+      },
+      "symbols": {
+        "antibody_K": "number of possible pairs",
+        "antibody_P0": "chance that no cell fits",
+        "antibody_p": "chance that a key fits",
+        "antibody_n": "number of cells tested",
+        "antibody_R": "number of keys that are enough",
+        "antibody_pe": "chance that a spot escapes",
+        "antibody_F": "number of fitting keys on average",
+        "antibody_N": "cells after the time t",
+        "antibody_t": "time since the meeting",
+        "antibody_T": "time from one division to the next",
+        "antibody_dt": "time gained",
+        "antibody_k": "how many times as many cells wait"
+      }
+    }
+  }
+}

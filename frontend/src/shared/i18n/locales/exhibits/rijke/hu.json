@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "rijke": {
+      "at": {
+        "tubes": "Függőleges csövek állnak egymás mellett, alul és felül nyitva. Mindegyikben egy drótháló ül, amelyet árammal izzásig fűtenek. Hosszától függően minden cső más hangon szól – egy orgona, amelyen a forró levegő játszik.",
+        "grid": "Ha a háló a csőhossz negyedénél ül az alsó vég fölött, a cső addig szól, amíg a háló forró. Ha középen vagy a felső félben ül, a cső néma marad, akármilyen fényesen izzik a háló. Hol kell ülnie, és miért éppen ott?"
+      },
+      "view": "A felállított cső a fűtött hálóval, alatta a hűvös, fölötte a meleg levegővel; mellette az állóhullám, a nyomás és a légmozgás. A háló elmozdítható.",
+      "play": {
+        "title": "A háló mozgatása",
+        "hint": "Tolja feljebb vagy lejjebb a forró hálót a csőben, a rajzon vagy a csúszkán. Hol szól a cső, hol marad néma?",
+        "grid": "A háló magassága",
+        "grid_hint": "Milyen magasan ül a háló a cső alsó vége fölött. A jelek a hossz negyedét és felét mutatják. Háromnegyednél feljebb az oldal nem számol.",
+        "heat": "Háló fűtése",
+        "heat_hint": "A háló izzik, és melegíti a rajta átáramló levegőt. Kikapcsolva a cső elhallgat.",
+        "warming": "A levegő melegedése",
+        "warming_hint": "Mennyivel melegebben hagyja el a levegő a hálót, mint ahogy érkezett. Több hő több levegőt szív át a csövön, és több fűtőteljesítményt kíván.",
+        "sound_hint": "A cső hangját tiszta szinuszként játssza, olyan erősen, amilyen a rajzolt rezgés.",
+        "volume": "Hangerő",
+        "caption": "A felállított cső, szélesebbre rajzolva, mint amilyen. Alul hűvös levegő (kék) áramlik a hálóhoz, felül a meleg (narancs) száll fel, tízszer lassabban rajzolva, mint ahogy áramlik. Jobbra az állóhullám, lelassítva, mint egy stroboszkóplámpa alatt: a nyomás középen rezeg a legjobban, a levegő a végeken. A rezgés a számolt ütemben nő és halkul; hogy milyen hangos a cső, azt az oldal nem számolja.",
+        "pressure": "Nyomás",
+        "motion": "Levegő",
+        "tone": "Hang",
+        "growth": "Növekedési ütem",
+        "power": "Fűtőteljesítmény",
+        "draft": "Felhajtó légáram",
+        "verdict": "A cső szól, ha a háló az alsó vég fölött {{lowest}} és {{highest}} cm között ül, a legerősebben {{best}} cm-nél, hosszának valamivel több mint negyedénél. Középen és fölötte néma marad, akármennyire fűt.",
+        "verdict_none": "Ennél a melegítésnél a cső sehol sem szól: a hő gyengébben gerjeszti a rezgést, mint ahogy a veszteségek csillapítják. Fűtsön erősebben – a felső félben azonban akkor is néma marad.",
+        "onset": "Szükséges melegítés itt",
+        "onset_w": "Fűtőteljesítmény ehhez",
+        "tenfold": "Tízszer erősebb ennyi idő alatt"
+      },
+      "chart": {
+        "rate": "Ütem",
+        "place": "A háló magassága",
+        "drive": "Gerjesztés a hő által",
+        "losses": "Veszteségek",
+        "sounds": "Itt szól a cső",
+        "here": "Ön itt van",
+        "caption": "Mennyire gerjeszti a hő a rezgést a háló magasságának függvényében, {{warming}} K melegítésnél. Ahol a gerjesztés meghaladja a veszteségeket (szaggatott), ott szól a cső: a terület. A felső félben negatív: ott a hő csillapít."
+      },
+      "change": {
+        "title": "A cső megváltoztatása",
+        "hint": "Másik cső, másik terem.",
+        "length": "A cső hossza",
+        "length_hint": "A hosszabb cső mélyebben szól. Nehezebb is gerjeszteni: a hő állandó idővel késik, és ez lassabb rezgésének kisebb része.",
+        "diameter": "Átmérő",
+        "diameter_hint": "A szélesebb cső kissé mélyebben szól, mert nő a végkorrekciója, és ugyanahhoz a melegítéshez több teljesítmény kell. A cső legalább ötször olyan hosszú marad, mint amilyen széles.",
+        "air": "A levegő hőmérséklete",
+        "air_hint": "A terem és a cső levegője. Melegebben a cső magasabban szól, az abszolút hőmérséklet négyzetgyökével.",
+        "losses": "Veszteségek",
+        "losses_hint": "Milyen gyorsan cseng le egy rezgés hő nélkül: a falon való súrlódás és a nyitott végek által kibocsátott hang miatt. Az oldal másodpercenként 10-et vesz, saját választásként.",
+        "tone": "Hang",
+        "end": "Végkorrekció végenként",
+        "onset": "Szükséges melegítés a negyednél",
+        "onset_w": "Fűtőteljesítmény ehhez"
+      },
+      "model": {
+        "intro": "Az alul és felül nyitott cső orgonasíp. Legmélyebb hangján fél hullám rezeg a két vége között. A nyomás középen rezeg a legjobban, a nyitott végeken alig, mert ott a külső levegő van. A levegő viszont a végeken mozog a legjobban fel-le, középen egyáltalán nem.",
+        "tone": "A nyitott síp hangja: fél hullám az L′ hosszon. A nyomás csomópontja kicsit minden végen kívül van, 0,6133 sugárnyira (Levine és Schwinger). Rijke saját csöve, 80 cm hosszú és 3,5 cm széles, 20 °C-on: 343,2 m/s, végenként 1,07 cm többlet, 208,9 Hz. Végkorrekció nélkül 214,5 Hz volna: a korrekció 2,6 %-kal mélyíti a hangot. 0 °C-ról 40 °C-ra a hang 7,1 %-kal emelkedik, 201,7-ről 215,9 Hz-re.",
+        "rayleigh": "Miért szól a cső? Lord Rayleigh: a levegőnek a legnagyobb sűrűsödés pillanatában adott hő gerjeszti a rezgést; a legnagyobb ritkulás pillanatában adva csillapítja. A forró háló annál több hőt ad le, minél gyorsabban áramlik el mellette friss, hűvös levegő. A felhajtó légáram egyenletesen viszi felfelé a levegőt, a rezgés fel-le ringatja: a hő vele együtt ingadozik, kissé késve. Ez a késés hozza a hő egy részét a nyomás ütemébe.",
+        "drive": "Ilyen gyorsan gerjeszti a hő a rezgést, másodpercenként. Az utolsó tényező a nyomás szorozva a légmozgással a hálónál: lent pozitív, középen nulla, ahol a levegő nem rezeg, fent negatív, ahol a hő csillapít. A hossz negyede alatt 5,4 mm-rel, 19,5 cm-nél a legnagyobb; a végkorrekciók lejjebb tolják.",
+        "losses": "Hő nélkül minden rezgés lecseng: a levegő súrlódik a falon, a nyitott végek hangot bocsátanak ki. Az oldal mindezt egyetlen δ ütembe foglalja, másodpercenként 10-be, saját választásként.",
+        "growth": "Ha a gerjesztés meghaladja a veszteségeket, egy leheletnyi hang magától felerősödik, és a cső szól.",
+        "numbers": "Ha a háló 500 K-nel melegíti a levegőt, Rijke csöve akkor szól, ha a háló 11,3 és 30,0 cm között ül, a legerősebben 20,9 cm-nél. 20 cm-nél a hang másodpercenként 3,2-vel nő, és 0,72 s alatt tízszer erősebb lesz; a fűtés ott 1030 W-ot ad, körülbelül azt a kilowattot, amelyre Rijkének szüksége volt. 800 K-nél a tartomány 6,8-tól 33,9 cm-ig ér; 353 K alatt a cső 20 cm-nél egyáltalán nem szól. Középen a hő semmit sem gerjeszt, fölötte csillapít: 60 cm-nél minden rezgés másodpercenként 32,8-as ütemmel hal el."
+      },
+      "symbols": {
+        "f": "a cső hangja",
+        "c": "hangsebesség a cső levegőjében",
+        "l": "a cső hossza",
+        "l_eff": "hossz a végkorrekciókkal",
+        "r": "a cső sugara",
+        "theta": "a levegő hőmérséklete",
+        "drive": "gerjesztés a hő által",
+        "omega": "a hang körfrekvenciája",
+        "tau": "a hő késése a légmozgás mögött",
+        "warming": "a levegő melegedése a hálónál",
+        "room": "a levegő abszolút hőmérséklete",
+        "x": "a háló magassága az alsó vég fölött",
+        "end": "végkorrekció végenként",
+        "growth": "növekedési ütem: pozitív esetén a hang nő, negatív esetén lecseng",
+        "losses": "veszteségek: milyen gyorsan cseng le egy rezgés hő nélkül",
+        "draft": "a hálóhoz felszálló hűvös levegő sebessége",
+        "discharge": "kifolyási tényező, 0,65",
+        "gravity": "nehézségi gyorsulás",
+        "column": "a meleg légoszlop magassága a háló fölött",
+        "power": "fűtőteljesítmény",
+        "rho": "a terem levegőjének sűrűsége",
+        "cp": "a levegő hőkapacitása állandó nyomáson",
+        "area": "a cső keresztmetszete",
+        "heat": "a háló hője: ingadozása és átlaga",
+        "swing": "a levegő sebességének ingadozása a hálónál",
+        "t": "idő",
+        "wire": "a drót átmérője, 0,5 mm",
+        "s": "a rezgés sajátértéke: valós része a növekedés, képzetes része a körfrekvencia",
+        "k": "a hő és a rezgés csatolásának erőssége",
+        "a": "a rajzolt rezgés, teljes méretének hányadaként"
+      },
+      "computed": {
+        "system": "A számolás az Ön böngészőjében fut, ugyanazokkal a képletekkel, mint az oldal számítómagja. A cső hangja egyik sajátrezgése; a hő eltolja a sajátértékét, és ha annak valós része pozitívvá válik, a rezgés nőni kezd. Ami a hőt a hálóhoz viszi, az a felhajtó légáram.",
+        "draft": "A háló fölötti, h magas meleg légoszlop alul levegőt szív be, mint egy kémény (a kéményhatás, C = 0,65-tel). A fűtés adja ennek a levegőnek a hőjét. A lejjebb ülő háló fölött magasabb oszlop áll, több levegőt szív át, és ugyanahhoz a melegítéshez több teljesítmény kell: 500 K-nél legalul 1190 W, 20 cm-nél 1030 W, 60 cm-nél 595 W. 20 cm-nél a levegő 1,77 m/s-mal száll fel.",
+        "lag": "Egy drót hője az őt körüláramló levegő sebességének négyzetgyökével nő (King törvénye): ha a sebesség valamekkora hányaddal ingadozik, a hő ennek felével. Késve követi, τ = 0,2 d/ū-val (Lighthill); a drót 0,5 mm vastag, az oldal saját választása. 20 cm-nél és 500 K-nél ez egy rezgés 4,2°-a – kevés, de elég.",
+        "root": "A cső legmélyebb rezgésére vetítve ez egy egyenletet ad s-re, amelynek egy gyöke iω közelében van: képzetes része a hang, valós része a növekedés. Első rendben a valós rész pontosan a fenti D gerjesztés; a Newton-módszerrel keresett pontos gyök 20 cm-nél kevesebb mint ezreddel tér el tőle.",
+        "swell": "Hogy milyen hangos a cső, azt a modell nem mondja meg, mert lineáris. A rajzolt a rezgés ezért g ütemmel nő egy ezrednyi zajból, és teljes méretén tartjuk – ez a magától induló rezgés legegyszerűbb alakja –, vagy g ütemmel lecseng. Mindkettő zárt képlet, így minden kép pontos, akármeddig tart.",
+        "drawing": "A rajz a csövet szélesebbnek mutatja, mint amilyen, és az állóhullámot lelassítva, ahogy egy stroboszkóplámpa a hang mellett mutatná; a levegő tízszer lassabban áramlik, mint a valóságban.",
+        "left_out": "Kimaradt: a háló fölötti meleg levegő, amely egy valódi cső hangját emeli és legjobb helyét eltolja – az oldal az egész csövet a terem hőmérsékletén számolja; a hőnek a légmozgással egy ütemben járó része, amely szintén eltolja a hangot; a fal, amely hűti a meleg levegőt; a veszteségek egyetlen ütemként; a háló ellenállása a légárammal szemben és vezetéssel, sugárzással elvesztett hője; hogy milyen hangos a cső (Heckl azt találta, hogy a hő már nem lineárisan válaszol, amint a levegő a felhajtó légáram harmadával ingadozik); a cső magasabb hangjai. Háromnegyed magasság fölött az oldal nem számol: ott a meleg oszlop olyan rövid, hogy a légáram szinte megáll."
+      },
+      "sweet": {
+        "trick": "A trükk: a hálónak két dologra van szüksége egyszerre. Ott a levegőnek rezegnie kell, hogy a hője ingadozzon – leginkább a végeken. És ott a nyomásnak is rezegnie kell, hogy a hő hajthassa – leginkább középen. A kettő szorzata a negyednél a legnagyobb. A felső félben a levegő a nyomással szemben rezeg: ott a hő rossz pillanatban érkezik, és csillapít.",
+        "numbers": "Ezért a háló helye nem kényes, amíg az alsó félben ül: 500 K-nél Rijke csöve 11,3-tól 30,0 cm-ig szól. Az oldalon a legjobb hely 20,9 cm-nél van, 4,5 %-kal a negyed fölött, mert feljebb gyengébb a légáram, és a hő kicsit később érkezik.",
+        "sources": "Rijke 1859-ben fedezte fel egy körülbelül 0,8 m hosszú, 3,5 cm átmérőjű üvegcsövön, a hálóval a végétől mintegy 20 cm-re; elektromosan fűtve körülbelül 1 kW kellett. Lord Rayleigh a kritériumával magyarázta meg. 1 kW-tal 20 cm-nél az oldal hálója 488 K-nel melegíti a levegőt, és a hang másodpercenként 2,9-cel nő."
+      },
+      "trick": {
+        "pressure": "Nyomás",
+        "motion": "Légmozgás",
+        "product": "Nyomás × légmozgás",
+        "share": "A legnagyobb hányada",
+        "place": "Magasság a csőben",
+        "caption": "Mennyire rezeg a nyomás és a levegő a legmélyebb rezgésben a csőbeli magasság függvényében, és a szorzatuk (szaggatott): lent pozitív, a negyednél a legnagyobb, középen nulla, fent negatív."
+      }
+    },
+    "checks": {
+      "cases": {
+        "rijke": {
+          "tone": {
+            "title": "Rijke csövének hangja",
+            "setting": "Rijke csöve, 80 cm hosszú és 3,5 cm széles, 20 °C-on.",
+            "reads": "A két végén nyitott síp hosszában fél hullám fér el; nyitott végei a nyomás csomópontjai. A véges szélességű síp kicsit hosszabbnak hat, végenként 0,6133 sugárnyival (Levine és Schwinger). 20 °C-on a hang 343,2 m/s-mal terjed.",
+            "why": "Ellenőrzi a hangot, amelyet az oldal játszik: 208,90 Hz a kézzel számolt 208,89 Hz-cel szemben. A táblázat 343,2 m/s-a az oldal 343,215 m/s-a, kerekítve."
+          },
+          "warm": {
+            "title": "Melegebb terem",
+            "setting": "Rijke csöve 40 °C-on 0 °C helyett.",
+            "reads": "A hangsebesség száraz levegőben az abszolút hőmérséklet négyzetgyökével nő, c ≈ 331,32 m/s × √(1 + θ/273,15), és vele a síp hangja is.",
+            "why": "Ellenőrzi, hogyan emelkedik a hang a hőmérséklettel: 0 °C-ról 40 °C-ra √(313,15/273,15) = 1,0707-szeresére, pontosan, mint kézzel."
+          },
+          "middle": {
+            "title": "A háló középen",
+            "setting": "Rijke csöve, a háló 40 cm-en, középen, a levegőt 500 K-nel melegítve.",
+            "reads": "Középen a legmélyebb rezgésnek legnagyobb a nyomása, de ott a levegő nem rezeg. A középen ülő hőforrás nem érez légmozgást, a hője nem ingadozik, így a hangot sem gerjeszteni, sem csillapítani nem tudja.",
+            "why": "Ellenőrzi a nullát középen: az oldal gerjesztése ott nulla, a sin(π) utolsó jegyétől eltekintve."
+          },
+          "quarter": {
+            "title": "A legjobb hely",
+            "setting": "Rijke csöve, a levegőt 500 K-nel melegítve.",
+            "reads": "Rayleigh kritériuma: a legnagyobb sűrűsödés pillanatában adott hő gerjeszti a rezgést. Ha a hő kissé késve követi a légmozgást, a nyomás és a hő szorzata a hossz nagyjából negyedénél a legnagyobb.",
+            "why": "Ellenőrzi, hol találja az oldal a legjobb helyet a hálónak: 20,9 cm-en 20,0 cm helyett, 4,5 %-kal feljebb. A források „nagyjából” negyedet mondanak. A végkorrekciók 5,4 mm-rel lejjebb, a felhajtó légáram 1,4 cm-rel feljebb tolja a helyet: feljebb gyengébb, és a hő később érkezik. Ezért enged meg az eset 5 %-ot."
+          },
+          "upper": {
+            "title": "A felső fél",
+            "setting": "Rijke csöve, a háló 60 cm-en, a levegőt 800 K-nel melegítve.",
+            "reads": "Ha a háló a felső félben ül, a cső néma. Ha alulról lángot tolunk a csőbe, a hang nagyjából a negyedig erősödik, aztán gyengül, a közepétől pedig elhallgat.",
+            "why": "Ellenőrzi a néma felet: az oldal a növekedést 60 helyen olvassa le a közepétől háromnegyed magasságig, és 40 melegítésnél 20 és 800 K között – a cső sehol sem szól."
+          },
+          "rijke": {
+            "title": "Rijke saját csöve",
+            "setting": "Rijke csöve, a háló 20 cm-en, 1 kW-tal fűtve: a levegő 488 K-nel melegszik.",
+            "reads": "Rijke egy körülbelül 0,8 m hosszú, 3,5 cm átmérőjű üvegcsövet használt, benne egy dróthálót az egyik végétől mintegy 20 cm-re, az alsó félben. Elektromosan fűtve ez körülbelül 1 kW-ot igényelt, és a hang kitartott.",
+            "why": "Ellenőrzi, hogy Rijke csöve szól a fűtésével: 1 kW-nál az oldal hangja másodpercenként 2,9-cel nő, és 678 W-tól szól.",
+            "step": "A másodpercenkénti 10-es veszteség és a 0,5 mm-es drót az oldal saját választása, ezért az eset a nagyságrendet ellenőrzi, nem a wattot."
+          }
+        }
+      },
+      "symbols": {
+        "rijke_f": "a síp hangja",
+        "rijke_n": "a rezgés sorszáma, a legmélyebbé 1",
+        "rijke_v": "hangsebesség",
+        "rijke_L": "a cső hossza",
+        "rijke_Lp": "hossz a végkorrekciókkal",
+        "rijke_r": "a cső sugara",
+        "rijke_c": "hangsebesség száraz levegőben",
+        "rijke_theta": "a levegő hőmérséklete",
+        "rijke_I": "Rayleigh-integrál: a nyomás szorozva a hő ingadozásával, egy rezgésre átlagolva",
+        "rijke_T": "egy rezgés ideje",
+        "rijke_p": "nyomásingadozás",
+        "rijke_q": "a leadott hő ingadozása",
+        "rijke_u": "a levegő sebességének ingadozása",
+        "rijke_tau": "a hő késése",
+        "rijke_x": "a háló magassága az alsó vég fölött",
+        "rijke_count": "azon helyek száma, ahol a cső szól",
+        "rijke_P": "fűtőteljesítmény",
+        "rijke_g": "a hang növekedési üteme"
+      }
+    }
+  }
+}

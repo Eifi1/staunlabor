@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "drum": {
+      "at": {
+        "membrane": "Una membrana redonda de 30 cm de diámetro está bien tensada sobre un aro. Vibra más de cien veces por segundo, demasiado rápido para el ojo: solo se ve un parpadeo.",
+        "lamp": "En la oscuridad solo la ilumina una lámpara de destellos cuyo ritmo ajusta usted. Si destella casi tan a menudo como vibra la membrana, esta parece vibrar despacio; si destella exactamente igual, se congela. Entonces se ve su dibujo: anillos y radios quietos.",
+        "strike": "Golpeada con una baqueta, la membrana vibra en muchas formas a la vez. ¿Se puede congelar también entonces?"
+      },
+      "view_top": "La membrana vista desde arriba",
+      "view_mesh": "La membrana vista en diagonal",
+      "view_ladder": "Las notas de la membrana frente a los múltiplos enteros de la más grave",
+      "view_trick": "Qué tan rápido parece cada vibración cuando la lámpara destella en la nota más grave",
+      "play": {
+        "title": "La membrana bajo la lámpara de destellos",
+        "hint": "Elija un modo, o toque la membrana para golpearla ahí. Acerque la lámpara a la nota: el movimiento se vuelve lento y al final se detiene.",
+        "excitation": "Excitación",
+        "excitations": {
+          "mode": "Un modo",
+          "strike": "Golpeada"
+        },
+        "mode": "Modo (diámetros, círculos)",
+        "in_time": "Destellar a compás",
+        "slower": "1 Hz más lento",
+        "lamp": "Destellos por segundo",
+        "lamp_hint": "La página empieza en 217 Hz. Escriba un número para acertar exactamente. La marca muestra la nota del modo elegido: si la lámpara destella así de a menudo, o la mitad o un tercio, el modo se queda quieto.",
+        "tension": "Tensión",
+        "tension_hint": "La página empieza en 400 N por metro de borde. Cuatro veces más duplica cada nota; la lámpara se queda donde está.",
+        "strike_at": "Punto del golpe, distancia al centro",
+        "strike_hint": "Golpeada en el centro, solo vibran los anillos. La marca en 43,6 % es el círculo nodal del modo (0, 2): golpeada ahí, ese modo falta.",
+        "tone": "Nota del modo",
+        "ratio": "Veces la más grave",
+        "seen": "Vibración aparente",
+        "still": "quieta",
+        "speed": "Velocidad de las ondas",
+        "none": "ningún modo",
+        "caption": "Dibujada como la muestran los destellos: la imagen se queda hasta el siguiente destello. Rojo donde sube, azul donde baja, en trazos las líneas nodales. El desplazamiento está muy exagerado.",
+        "status": {
+          "mode": "Modo ({{m}}, {{n}}) a {{hz}} Hz, la lámpara destella {{lamp}} veces por segundo: la membrana parece vibrar {{seen}} veces por segundo.",
+          "still": "Modo ({{m}}, {{n}}) a {{hz}} Hz, la lámpara destella {{lamp}} veces por segundo: la membrana está quieta.",
+          "struck": "Golpeada al {{at}} % del radio. Quieto: {{still}}. Los otros modos más graves parecen vibrar a {{others}} Hz."
+        }
+      },
+      "ladder": {
+        "axis": "nota / más grave",
+        "caption": "Las notas de los 17 modos más graves como múltiplos de la más grave; en trazos, los múltiplos enteros donde están los armónicos de una cuerda. En rojo el modo elegido. Tras el golpe, cada raya es tan alta como fuerte vibra su modo (media cuadrática sobre la membrana, el más fuerte entero)."
+      },
+      "trick": {
+        "axis_seen": "aparente / más grave",
+        "axis_tone": "nota / más grave",
+        "caption": "Qué tan rápido parece vibrar cada vibración cuando la lámpara destella al compás de la nota más grave, como fracción de ella; hacia la derecha su nota como múltiplo de la más grave. Huecos: los armónicos de una cuerda, todos en cero. Llenos: las notas de la membrana. En trazos: los dientes sobre los que está cada nota."
+      },
+      "model": {
+        "intro": "La membrana de la página mide 30 cm de diámetro, pesa 0,25 kg por metro cuadrado y está tensada con 400 N por metro de borde. Las ondas corren sobre ella a 40 m/s.",
+        "wave": "Una membrana ideal no tiene rigidez propia; solo la tensión la devuelve, y está sujeta en el borde. Su pequeño desplazamiento obedece la ecuación de ondas, y las ondas corren con la raíz de la tensión entre la masa por superficie.",
+        "modes_intro": "Separando en coordenadas polares, hay vibraciones que conservan su forma: los modos. El modo (m, n) tiene m diámetros nodales y n círculos nodales, contando el borde.",
+        "modes": "Cada modo vibra con su propia frecuencia. Para que el borde quede quieto, j_mn debe ser un cero de la función de Bessel J_m, el n-ésimo.",
+        "bessel": "La función de Bessel como serie de potencias. La página la suma hasta que un término ya no cambia la suma.",
+        "zeros": "Sus primeros ceros: j₀₁ = 2,405, j₁₁ = 3,832, j₂₁ = 5,136, j₀₂ = 5.520. Por eso las notas de la membrana están en la proporción 1 : 1,593 : 2,136 : 2,295 : 2,653 : 2,917, ningún número entero como en una cuerda. En la membrana de la página son 102,1, 162,6, 218,0 y 234,3 Hz para las cuatro primeras. La página muestra los 17 modos por debajo de cinco veces la nota más grave.",
+        "rings": "Los círculos nodales interiores están a j_mk/j_mn del radio: el anillo del modo (0, 2) a 0,436, el del modo (1, 2) a 0.546. Los m diámetros nodales dividen el círculo en 2m partes iguales. Cuatro veces la tensión duplica cada nota.",
+        "lamp": "El ojo ve la membrana solo en los destellos. Una vibración de frecuencia f, iluminada f_s veces por segundo, se ve de destello en destello exactamente como una de f − n·f_s, para cualquier número entero n. Una vibración estacionaria no tiene dirección; el ojo ve la más lenta.",
+        "strobe": "La frecuencia aparente. Al inicio el modo (2, 1) vibra a 217,96 Hz y la lámpara destella 217 veces: la membrana parece vibrar 0,96 veces por segundo. Se queda quieta cuando f es un múltiplo entero de f_s: a 217,96 Hz, a la mitad, 108,98 Hz, y a un tercio, 72,65 Hz.",
+        "strike_intro": "Un golpe de baqueta empuja la membrana en un punto. Cada modo toma de él tanto como él mismo oscila ahí, dividido por su norma y su nota, y vibra desde cero como un seno. Esto se sigue de la ortogonalidad de los modos; las fuentes de la página no lo escriben así.",
+        "strike": "Cuánto vibra cada modo tras el golpe; el ángulo se cuenta desde el diámetro que pasa por el punto golpeado. Medido como media cuadrática sobre la membrana: golpeada en el centro, solo vibran los anillos (m = 0), en la proporción 1 : 0,66 : 0,53 : 0.46. A 0,436 del radio falta el modo (0, 2). A medio radio, (1, 1) vibra con el 99 % de (0, 1)."
+      },
+      "computed": {
+        "system": "La página no necesita bucle temporal: notas, formas e imagen son fórmulas cerradas, calculadas en su navegador con las mismas fórmulas que el motor de la página.",
+        "eigen": "Los modos son las funciones propias del operador de Laplace en el disco, nulas en el borde; sus valores propios son (j_mn/a)². Cada modo es un oscilador sin amortiguación con su propia frecuencia angular.",
+        "series": "La función de Bessel se suma como serie de potencias, cada término a partir del anterior; en el rango de la página cumple la recurrencia de Bessel J_(m−1) + J_(m+1) = (2m/x)·J_m con precisión de 10⁻¹². La página busca sus ceros en pasos de 0,25 hasta un cambio de signo y luego divide el intervalo a la mitad hasta que ya no se puede.",
+        "drawing": "La membrana se dibuja en el último destello; la imagen se queda hasta el siguiente. Si la lámpara destella más a menudo de lo que la pantalla muestra imágenes, se ve el destello más reciente. El desplazamiento está muy exagerado: un modo solo tiene el color pleno en su punto más alto. Tras el golpe cuentan los mayores desplazamientos de todos los modos, sumados en cuadrado; los raros puntos que lo superan quedan con el color pleno.",
+        "left_out": "Se omite: toda pérdida (golpeada, la membrana aquí suena para siempre); el aire por encima y por debajo de la membrana, que esta debe mover, y su propia rigidez, que desplazan ambos las notas de un tambor real; desplazamientos tan grandes que cambie la tensión; la cesión del aro; la duración de un destello; tras un golpe, todos los modos por encima de cinco veces la nota más grave; y cómo el objeto expuesto mueve su membrana."
+      },
+      "sweet": {
+        "trick": "El truco: la lámpara congela una vibración cuando esta va y viene un número entero de veces entre dos destellos. Los armónicos de una cuerda son múltiplos enteros de su fundamental: si la lámpara destella en la fundamental, todos se quedan quietos, y toda la cuerda se congela.",
+        "numbers": "Las notas del parche no son múltiplos enteros: 1,593, 2,136, 2,295 … veces la más grave. Si la lámpara destella en la nota más grave, solo esta se queda quieta. El modo (1, 1) parece entonces vibrar 41,5 veces por segundo, (2, 1) 13,8 veces, (0, 2) 30,2 veces: la membrana golpeada sigue temblando. Solo se puede detener un modo a la vez."
+      },
+      "symbols": {
+        "u": "desplazamiento de la membrana",
+        "t": "tiempo",
+        "c": "velocidad de las ondas",
+        "a": "radio de la membrana, hasta el borde",
+        "phi": "ángulo alrededor del centro",
+        "T": "tensión, fuerza por metro de borde",
+        "sigma": "masa por superficie",
+        "m": "número de diámetros nodales",
+        "n": "número de círculos nodales, contando el borde",
+        "Jm": "función de Bessel de primera especie de orden m",
+        "jmn": "n-ésimo cero de J_m",
+        "r": "distancia al centro",
+        "fmn": "nota del modo (m, n)",
+        "x": "argumento de la función",
+        "k": "número del término",
+        "fseen": "frecuencia aparente",
+        "f": "frecuencia de la vibración",
+        "fs": "destellos por segundo",
+        "ns": "el número entero más cercano a f/f_s",
+        "bmn": "desplazamiento del modo (m, n) tras el golpe, salvo la fuerza del golpe",
+        "rho0": "punto golpeado: distancia al centro como fracción del radio",
+        "Nmn": "cuadrado del modo, sumado sobre el disco de radio 1",
+        "eps": "integral sobre el ángulo: π sin, π/2 con diámetros nodales",
+        "shape": "modo (m, n)",
+        "kmn": "número de onda del modo, la raíz de su valor propio",
+        "q": "desplazamiento del modo en el tiempo",
+        "omega": "frecuencia angular del modo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "drum": {
+          "first_zero": {
+            "title": "El primer cero de J₀: 2,40483",
+            "setting": "El modo (0, 1), la membrana como al inicio.",
+            "reads": "La función de Bessel de primera especie puede escribirse como serie de potencias: J_α(x) = Σ (−1)^m/(m!·Γ(m + α + 1))·(x/2)^(2m+α). Los primeros ceros de J₀ están aproximadamente en 2,40483, 5,52008 y 8.65373.",
+            "why": "Comprueba la serie y la búsqueda de la página: el primer cero que encuentra dividiendo a la mitad es el tabulado, con cinco decimales."
+          },
+          "fundamental": {
+            "title": "La nota más grave: 102,064 Hz",
+            "setting": "El modo (0, 1) en la membrana de la página: radio 15 cm, 400 N por metro de borde, 0,25 kg por metro cuadrado.",
+            "reads": "La velocidad de las ondas es c = √(N*_rr/(ρh)): la tensión en el borde por metro dividida por la masa por superficie, densidad por espesor. Los modos vibran con las frecuencias angulares ω_mn = α_mn·c/a, α_mn los ceros de J_m; la fuente da α₀₁ = 2.40483.",
+            "why": "Comprueba la nota más grave de la página con las fórmulas de la fuente. A mano: c = √(400/0,25) = 40 m/s, f = ω/(2π) = 2,40483 · 40/(2π · 0,15) = 102,064 Hz."
+          },
+          "ratio_11": {
+            "title": "La segunda nota: 1,593 veces la más grave",
+            "setting": "El modo (1, 1): un diámetro nodal y el borde.",
+            "reads": "La fuente da α₁₁ = 3,83171 y α₀₁ = 2,40483; las frecuencias van como los ceros. Russell: la frecuencia del modo (1,1) es 1,593 veces la del modo (0,1).",
+            "why": "Comprueba que la segunda nota no es un múltiplo entero de la más grave; en esto el tambor se distingue de la cuerda. A mano: 3,83171/2,40483 = 1.59334."
+          },
+          "ratio_02": {
+            "title": "El anillo: 2,295 veces la nota más grave",
+            "setting": "El modo (0, 2): ningún diámetro, un anillo y el borde.",
+            "reads": "La fuente da α₀₂ = 5.52008. Russell: la frecuencia del modo (0,2) es 2,295 veces la del modo (0,1).",
+            "why": "Comprueba la nota del modo con un anillo. A mano: 5,52008/2,40483 = 2.29541."
+          },
+          "nodal_ring": {
+            "title": "El círculo nodal del modo (0, 2): 0,436 del radio",
+            "setting": "El modo (0, 2); en trazos, su círculo nodal interior.",
+            "reads": "El modo (0, 2) tiene dos círculos nodales: el borde y uno a 0,436·a del centro, a el radio (Russell). Su forma es J₀(α₀₂·r/a), y los ceros son los de J₀.",
+            "why": "Comprueba las líneas nodales del dibujo: el círculo interior está en α₀₁/α₀₂ = 2,40483/5,52008 = 0,43565 del radio.",
+            "step": "La forma J₀(α₀₂·r/a) se anula en el interior donde su argumento alcanza el primer cero de J₀: α₀₂·r/a = α₀₁, o sea r/a = α₀₁/α₀₂. Ninguna fuente escribe este cociente; Russell da su resultado, 0.436."
+          },
+          "strobe": {
+            "title": "Bajo la lámpara: 0,96 veces por segundo",
+            "setting": "La página como empieza: el modo (2, 1), la lámpara a 217 destellos por segundo.",
+            "reads": "Muestreada, una oscilación real tiene las frecuencias alias |f + N·f_s|; la reconstrucción habitual da la menor de ellas. Un objeto que gira 60 veces por segundo, iluminado por 60 destellos por segundo, parece quieto.",
+            "why": "Comprueba lo rápido que parece vibrar la membrana bajo la lámpara al inicio. A mano: f₂₁ =5,13562 · 40/(2π · 0,15) = 217,9625 Hz; de todas las |217,9625 + N · 217| Hz, la menor es 0,9625 Hz. El cero redondeado de la fuente lo desplaza 10⁻⁴ Hz.",
+            "step": "La primera fuente da las frecuencias alias de una oscilación real y que la reconstrucción toma la menor; la segunda, que una imagen igual en cada destello parece quieta. La vibración de un modo, cos(2π·f·t), es en los destellos la misma que la de la menor frecuencia alias; el ojo junta las imágenes en esa vibración lenta."
+          }
+        }
+      },
+      "symbols": {
+        "drum_J0": "función de Bessel de orden cero",
+        "drum_j01": "primer cero de J₀",
+        "drum_f01": "nota más grave de la membrana",
+        "drum_omega": "frecuencia angular del modo",
+        "drum_alpha": "cero de la función de Bessel, tal como lo da la fuente",
+        "drum_c": "velocidad de las ondas",
+        "drum_a": "radio de la membrana",
+        "drum_T": "tensión por metro de borde",
+        "drum_sigma": "masa por superficie",
+        "drum_fmn": "nota del modo (m, n)",
+        "drum_r": "radio del círculo nodal interior",
+        "drum_fseen": "frecuencia aparente",
+        "drum_N": "número entero",
+        "drum_fs": "destellos por segundo"
+      }
+    }
+  }
+}

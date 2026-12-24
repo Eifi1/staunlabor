@@ -1,0 +1,182 @@
+{
+  "experiments": {
+    "hourglass": {
+      "at": {
+        "scale": "Un sablier est posé sur une balance. Elle est réglée pour afficher zéro tant que le sable est au repos. Puis le trou s’ouvre et le sable coule.",
+        "air": "Dès lors, il y a toujours un peu de sable en l’air. Il ne touche rien, donc il n’appuie sur rien. On s’attendrait à ce que le sablier soit plus léger tant qu’il coule. Observez l’affichage.",
+        "lab": "Avec un sablier ordinaire, les différences sont minuscules. La page commence donc par un sablier de laboratoire : 801 g de lourde poudre de bronze passent en 1,16 seconde."
+      },
+      "view_scene": "Un sablier coule sur une balance ; à côté, les forces qui changent l’affichage",
+      "view_chart": "Ce que la balance affiche en trop ou en moins au fil du temps",
+      "view_trick": "En moins et en trop sur toute la durée, deux barres de même longueur",
+      "play": {
+        "title": "Le sablier sur la balance",
+        "hint": "Laissez couler le sablier et observez l’affichage. Changez sa durée, la hauteur de chute et la quantité de sable. Chaque changement reprend tout au début.",
+        "caption": "L’affichage donne la différence avec le poids au repos. Les hauteurs du sablier sont à l’échelle, les largeurs non. Les barres de droite montrent les trois forces qui font la différence, et leur somme.",
+        "powder": "Ce qui coule",
+        "bronze": "poudre de bronze",
+        "sand": "sable",
+        "lab": "Sablier de labo",
+        "timer": "Sablier de trois minutes",
+        "run": "Durée",
+        "run_hint": "Le temps que met la chambre du haut à se vider. La page choisit le trou qui convient.",
+        "height": "Hauteur d’une chambre",
+        "height_hint": "C’est la hauteur de chute du premier grain. Les deux chambres ont la même hauteur.",
+        "fill": "Remplissage",
+        "fill_hint": "La part de la chambre du bas qui est pleine à la fin.",
+        "moment": "Instant",
+        "moment_hint": "Amenez vous-même le sablier à n’importe quel point. Les premiers et les derniers grains sont montrés au ralenti ; le temps entre les deux, s’il est long, en accéléré.",
+        "clock": "{{s}} s",
+        "lighter": "plus léger",
+        "heavier": "plus lourd",
+        "stages": {
+          "shut": "fermé",
+          "start": "premiers grains",
+          "flow": "plein débit",
+          "end": "derniers grains",
+          "rest": "au repos"
+        },
+        "forces": {
+          "air": "encore en l’air",
+          "neck": "mis en route en haut",
+          "land": "impact",
+          "sum": "au total"
+        },
+        "status": {
+          "shut": "Le trou est encore fermé. En haut, il y a {{sand}} de sable.",
+          "start": "Les premiers grains tombent et ne sont pas encore arrivés. La balance affiche trop peu, au plus bas de {{dip}}.",
+          "flow": "Du sable tombe sans cesse, {{air}} à mi-parcours. Et pourtant la balance affiche trop : {{flow}} de plus.",
+          "end": "La chambre du haut est vide, les derniers grains arrivent. La balance affiche trop, au plus haut de {{peak}}.",
+          "rest": "Tout le sable est au repos. La balance affiche la même chose qu’avant."
+        },
+        "sand_tile": "Sable",
+        "rate_tile": "Débit",
+        "air_tile": "Au plus en l’air",
+        "hole_tile": "Diamètre du trou",
+        "first_tile": "Premier grain en bas après",
+        "land_tile": "Il arrive à",
+        "share": "À plein débit, la balance affiche en trop {{ppm}} millionièmes du poids du sable."
+      },
+      "chart": {
+        "reading": "différence en {{unit}}",
+        "time": "temps, chaque partie à son rythme",
+        "caption": "Sous la ligne, le sablier est trop léger ; au-dessus, trop lourd. La ligne pointillée est l’à-coup de l’ouverture, qui dans le modèle ne dure pas du tout."
+      },
+      "sweet": {
+        "trick": "Au début, le sable est au repos ; à la fin, il l’est de nouveau. La balance n’affiche autre chose que le poids que lorsque le sable, dans son ensemble, accélère ou ralentit. Ce qu’elle affiche d’abord en moins, elle doit l’afficher ensuite en trop : différence fois durée donne la même chose des deux côtés.",
+        "little": "en moins",
+        "much": "en trop",
+        "kick": "à-coup de l’ouverture",
+        "dip": "premiers grains",
+        "flow": "plein débit",
+        "peak": "derniers grains",
+        "caption": "Différence fois durée, pour votre sablier. Les deux barres ont toujours la même longueur.",
+        "answer": "La réponse est donc : un instant seulement. Tant que les premiers grains tombent, le sablier est plus léger. Dès qu’ils arrivent, leur impact compense tout ce qui est en l’air, et un rien de plus. En moyenne sur toute la durée, il pèse exactement autant qu’au repos.",
+        "kitchen": "Avec le sablier de trois minutes de cette page, les 19,6 g de sable sont au plus bas trop légers de 11,1 mg et, à plein débit, trop lourds de 3,1 µg. Une balance de cuisine qui affiche des grammes entiers ne remarque ni l’un ni l’autre."
+      },
+      "model": {
+        "intro": "Deux forces agissent sur le sable : la pesanteur tire vers le bas et la balance le retient à travers le verre. Si elles ne sont pas égales, la quantité de mouvement du sable change, c’est-à-dire sa masse fois sa vitesse. Tous les nombres donnés ici valent pour le sablier de laboratoire du début de la page.",
+        "rule": "La balance affiche le poids, moins ce que le sable gagne chaque seconde en quantité de mouvement vers le bas.",
+        "start_intro": "À l’ouverture, le sable au-dessus du trou descend lentement ; dans le trou, il va plus vite. À partir de là, il tombe librement. Jusqu’à l’arrivée du premier grain, chaque instant ajoute du sable que rien ne retient.",
+        "start": "La différence est négative et croît régulièrement avec le temps.",
+        "start_numbers": "Elle commence à 25,7 g en moins. Après 0,17 s, c’est 143,8 g. Puis le premier grain arrive, à 2,1 m/s.",
+        "flow_intro": "Maintenant, du sable arrive sans cesse. Il est freiné, et pour cela le fond doit pousser plus fort que sous du sable au repos. De plus, la surface du bas monte à la rencontre des grains.",
+        "flow": "Trois forces : ce qui est en l’air manque, ce qui est mis en route en haut manque, ce qui arrive s’ajoute. Presque tout s’annule. Il reste le débit fois la somme des deux vitesses lentes auxquelles les surfaces descendent et montent.",
+        "flow_numbers": "À mi-parcours, il manque 108,4 g en l’air et 25,7 g au-dessus du trou. L’impact ajoute 142,1 g. Il reste 7,9 g en trop.",
+        "share": "Par rapport au poids, seules ou presque comptent la profondeur du sable et la durée. Ce qui coule ne joue aucun rôle, et la largeur du sablier presque aucun.",
+        "share_numbers": "Dans le sablier de laboratoire, c’est un pour cent. Si le même sable met deux fois plus de temps, ce n’est plus que le quart environ.",
+        "end_intro": "Quand la chambre du haut est vide, plus aucun sable n’est mis en route, mais il en arrive encore. Il y en a de moins en moins en l’air.",
+        "end": "La différence croît jusqu’à l’arrivée du dernier grain.",
+        "end_numbers": "Le dernier grain arrive 0,14 s après que la chambre du haut s’est vidée. À cet instant précis, la balance affiche 128,7 g en trop et, aussitôt après, plus rien."
+      },
+      "computed": {
+        "system": "Ce sont des formules fermées ; rien n’est approché pas à pas. La surface du bas monte, les grains tombent donc de moins en moins haut. Leur vitesse d’arrivée découle du sable déjà passé par le trou.",
+        "landing": "La vitesse d’arrivée à chaque instant et, avec elle, la vitesse à laquelle monte la surface du bas.",
+        "hole_intro": "Contrairement à l’eau, le sable coule régulièrement, quelle que soit sa hauteur au-dessus du trou. La page compte donc avec un débit fixe et choisit le trou qui donne la durée réglée.",
+        "hole": "La loi de Beverloo : le débit croît comme l’aire du trou à la puissance 5/4. Le sable sort d’autant plus vite que le trou est large.",
+        "measured": "Achim Sack et Thorsten Pöschel ont pesé à Erlangen un tel sablier pendant qu’il coulait et l’ont publié en 2017. À plein débit, leur balance affichait 0,087 N en trop, soit environ 9 g. Pour le point le plus bas, nous lisons sur leur graphique environ 138 g en moins. Avec leurs dimensions, ce modèle donne 7,9 g et 143,6 g. Dans leur expérience, la bosse de la fin était plus petite et plus arrondie que dans le calcul.",
+        "assumed": "Le nombre C, 1,01, est calculé à partir de leur sablier. Leur chambre du haut finissait en entonnoir ; ici, elle est plate. Les dimensions du sablier de trois minutes sont supposées.",
+        "left_out": "Sont laissés de côté : le moment qu’il faut au jet pour s’établir et son amincissement à la fin, le cône du bas et le creux du haut, le rebond des grains, l’air, et le fait qu’une vraie balance oscille."
+      },
+      "symbols": {
+        "N": "ce que la balance porte du sable",
+        "M": "masse du sable",
+        "g": "accélération de la chute libre",
+        "P": "quantité de mouvement du sable vers le bas",
+        "t": "temps depuis l’ouverture",
+        "dN": "différence avec le poids au repos",
+        "F": "débit : sable par seconde",
+        "v0": "vitesse dans le trou",
+        "w": "vitesse à laquelle descend le sable du haut",
+        "u": "vitesse d’arrivée",
+        "h": "vitesse à laquelle monte la surface du bas",
+        "d": "profondeur du sable à la fin",
+        "T": "durée",
+        "H": "hauteur d’une chambre",
+        "C": "nombre pour le débit à travers le trou",
+        "rho": "masse volumique du sable au repos",
+        "a": "aire du trou"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hourglass": {
+          "landing": {
+            "title": "Le premier grain arrive après 0,17 s",
+            "setting": "Le sablier d’Erlangen : 0,8 kg de poudre de bronze, 0,69 kg par seconde, 21,5 cm de chute.",
+            "reads": "Le sable quitte le trou à une vitesse qui découle du débit, de la masse volumique et de l’aire du trou. De là, il tombe librement jusqu’au fond.",
+            "why": "Vérifie la vitesse dans le trou et la chute. À la main 0,1709 s ; la source prend 9,81 m/s² pour g, la page 9,80665."
+          },
+          "steady": {
+            "title": "Plein débit : un rien trop lourd",
+            "setting": "Le même sablier, à mi-parcours.",
+            "reads": "Dans un sablier à chambres verticales de même largeur, la balance affiche cette force en trop tant que le sable coule régulièrement.",
+            "why": "Vérifie ce qui reste quand le sable manquant et le sable qui arrive s’annulent. À la main 0,0766 N, la page donne 0,0777. La source laisse de côté le sable en l’air quand elle calcule la montée de la surface du bas."
+          },
+          "airborne": {
+            "title": "Combien de sable est en l’air",
+            "setting": "Le même sablier, juste quand le premier grain arrive.",
+            "reads": "La masse en chute libre est le débit fois la durée de chute.",
+            "why": "Vérifie le poids manquant. À la main 118 g sur les 800 g."
+          },
+          "measured": {
+            "title": "Ce que la balance affichait dans l’expérience",
+            "setting": "Le même sablier, à mi-parcours.",
+            "reads": "Dans l’expérience, la balance affichait à plein débit 0,087 N en trop. La valeur figure sur le graphique publié.",
+            "why": "Vérifie le modèle avec une mesure. La page donne 0,0777 N, soit 11 % de moins. Dans l’expérience, la chambre du haut finissait en entonnoir ; ici, elle est plate."
+          },
+          "lightest": {
+            "title": "L’affichage le plus bas",
+            "setting": "Le sablier de laboratoire du début de la page, juste avant l’arrivée du premier grain.",
+            "reads": "La force sur la balance découle de l’accélération du centre de masse du sable.",
+            "why": "Vérifie le creux par un autre chemin. À la main −1,41 N, soit 143,8 g en moins.",
+            "step": "La règle est dans la source, le nombre est de nous. Nous calculons le centre de masse du sable en haut et en l’air à trois instants espacés d’un cent-millième de seconde. Son accélération en découle."
+          },
+          "bump": {
+            "title": "L’affichage le plus haut du sablier de trois minutes",
+            "setting": "19,6 g de sable, trois minutes, 5 cm de chute, juste avant que le dernier grain se pose.",
+            "reads": "Ici aussi, c’est l’accélération du centre de masse qui décide.",
+            "why": "Vérifie la fin et les petites forces. À la main 0,0000771 N, soit 7,9 mg en trop.",
+            "step": "Comme pour l’affichage le plus bas, cette fois pour le sable en l’air et en bas. La hauteur de celui du bas découle des grains déjà arrivés."
+          }
+        }
+      },
+      "symbols": {
+        "hourglass_t1": "temps jusqu’à l’arrivée du premier grain",
+        "hourglass_v0": "vitesse dans le trou",
+        "hourglass_g": "accélération de la chute libre",
+        "hourglass_H": "hauteur d’une chambre",
+        "hourglass_dN": "différence avec le poids au repos",
+        "hourglass_F": "débit : sable par seconde",
+        "hourglass_rho": "masse volumique du sable au repos",
+        "hourglass_A": "section d’une chambre",
+        "hourglass_m": "sable en l’air",
+        "hourglass_u": "vitesse d’arrivée",
+        "hourglass_w": "vitesse à laquelle descend le sable du haut",
+        "hourglass_h": "vitesse à laquelle monte la surface du bas",
+        "hourglass_M": "masse du sable",
+        "hourglass_Z": "hauteur du centre de masse du sable"
+      }
+    }
+  }
+}

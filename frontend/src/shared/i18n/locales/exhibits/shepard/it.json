@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "shepard": {
+      "notes": "do,do♯,re,re♯,mi,fa,fa♯,sol,sol♯,la,la♯,si",
+      "at": {
+        "keys": "Davanti a lei ci sono dodici tasti, un’ottava come su un pianoforte. Li prema uno dopo l’altro, da sinistra a destra: ogni tono suona un semitono più acuto del precedente.",
+        "round": "Dopo l’ultimo tasto ricomincia da sinistra – e anche quel tono suona più acuto. Percorra la fila due o tre volte. Quale tasto suona il tono più acuto?"
+      },
+      "view_keys": "I dodici tasti, un’ottava da do a si",
+      "view_spectrum": "Le parziali del tono come barre su un asse di frequenza logaritmico, l’inviluppo fisso tratteggiato, un triangolo nel suo baricentro",
+      "view_circle": "Le dodici note in cerchio, {{note}} evidenziata",
+      "view_pole": "Ogni parziale lungo 24 passi: linee che salgono, compaiono in basso e scompaiono in alto, e il baricentro, che resta",
+      "play": {
+        "title": "Suonare i tasti",
+        "hint": "Prema i tasti, salga o scenda passo dopo passo, oppure lasci scivolare il tono. Quante volte può salire?",
+        "key": "Tasto {{note}}",
+        "steps": "Un semitono più in là",
+        "down": "Più grave",
+        "up": "Più acuto",
+        "glide": "Scivolare",
+        "glide_off": "No",
+        "glide_up": "Verso l’alto",
+        "glide_down": "Verso il basso",
+        "glide_hint": "Senza gradini, un’ottava in {{seconds}} secondi, come il glissando di Risset.",
+        "sound_hint": "Suona le parziali come toni sinusoidali puri, ognuna forte quanto la sua barra. L’altoparlante le suona da {{low}} a {{high}} Hz.",
+        "volume": "Volume",
+        "caption": "In alto i dodici tasti. Sotto le parziali del tono, ognuna una barra alta quanto la sua intensità, su un asse di frequenza che disegna ogni ottava larga uguale; tratteggiato l’inviluppo, che resta fermo, e il triangolo il suo baricentro. Accanto le dodici note in cerchio, la lancetta su quella che suona.",
+        "status": {
+          "start": "Prema un tasto.",
+          "up": "{{note}}, più acuto del tono prima: verso l’alto il cammino sul cerchio è più corto.",
+          "down": "{{note}}, più grave del tono prima: verso il basso il cammino sul cerchio è più corto.",
+          "either": "{{note}}, a mezza ottava: gli ascoltatori di Shepard sentivano questo passo, in media, tanto spesso più acuto quanto più grave.",
+          "same": "{{note}}, lo stesso tono di prima.",
+          "gliding_up": "Il tono scivola verso l’alto, senza fine.",
+          "gliding_down": "Il tono scivola verso il basso, senza fine."
+        },
+        "climbed": "Salito, in semitoni",
+        "centre": "Baricentro dello spettro",
+        "loudest": "Parziale più forte",
+        "verdict": "Nessun tasto suona il tono più acuto. Dopo dodici passi verso l’alto ogni parziale sta dove prima stava la successiva più acuta: lo spettro è di nuovo esattamente il primo, eppure ogni passo suonava più acuto. Intanto il baricentro dello spettro non si scosta mai più di {{wobble}} cent da {{peak}} Hz.",
+        "climbed_up": "È salito di {{steps}} semitoni, e il tasto {{note}} ha lo stesso spettro della prima volta.",
+        "climbed_down": "È sceso di {{steps}} semitoni, e il tasto {{note}} ha lo stesso spettro della prima volta.",
+        "wobble": "Massimo scostamento del baricentro",
+        "loudness": "Somma delle intensità"
+      },
+      "spectrum": {
+        "axis": "Frequenza (Hz), logaritmica"
+      },
+      "change": {
+        "title": "Cambiare l’inviluppo",
+        "hint": "Dove l’inviluppo ha la sua cima e quanto è largo.",
+        "peak": "Cima dell’inviluppo",
+        "peak_hint": "La pagina prende do5 a 523 Hz. Spostare l’inviluppo cambia il registro dei toni, non la loro nota.",
+        "octaves": "Larghezza dell’inviluppo, in ottave",
+        "octaves_hint": "Tante parziali suona ogni tasto: sei in questa pagina, dieci in quelli di Shepard.",
+        "bottom": "Bordo inferiore",
+        "top": "Bordo superiore",
+        "wobble": "Massimo scostamento del baricentro",
+        "loudness": "Somma delle intensità"
+      },
+      "model": {
+        "intro": "Ogni tasto non suona un solo tono sinusoidale, ma sei, a un’ottava l’uno dall’altro: il tasto do sei do da 65 Hz a 2093 Hz, il tasto la sei la da 110 Hz a 3520 Hz. Sono tutte le ottave della stessa nota tra 65 Hz e 4186 Hz, da do2 a do8.",
+        "partials": "Le parziali del tasto s: ogni ottava della sua nota che cade tra il bordo inferiore e quello superiore dell’inviluppo. Si conta da do0 a 16,35 Hz, accordato su la4 a 440 Hz.",
+        "bell": "Quanto forte suona ogni parziale lo stabilisce un inviluppo che non cambia mai: più forte al centro, a do5 con 523 Hz, più debole ai due lati e nullo ai bordi. Shepard prese un coseno; quasi ogni campana liscia che scende sotto la soglia dell’udito ai due lati sarebbe andata altrettanto bene, scrisse.",
+        "envelope": "L’intensità di una parziale come frazione dell’intensità in cima: un coseno rialzato della sua distanza d dalla cima, in ottave. Con w = 6 ottave il tasto do ha le intensità 0, ¼, ¾, 1, ¾ e ¼.",
+        "step": "Un passo verso l’alto sposta ogni parziale su di un semitono, del fattore 1,0595, la radice dodicesima di 2. L’inviluppo resta dov’è: in alto le parziali si indeboliscono, in basso ne cresce una nuova. Dopo dodici passi ogni parziale sta esattamente dove prima stava la successiva più acuta – lo spettro è di nuovo il primo.",
+        "sum": "Le intensità di tutte le parziali insieme: uguali a ogni tasto e anche in mezzo, la metà del loro numero, 3 con sei parziali. Nessun tono è più forte di un altro.",
+        "ear": "E l’orecchio? Shepard fece confrontare ad ascoltatori coppie di tali toni. Se i due erano vicini sul cerchio delle dodici note, sentivano il cammino più corto: da do a re più acuto, da do a la più grave. Più erano lontani, meno erano sicuri; a mezza ottava sentivano, in media, tanto spesso più acuto quanto più grave (Deutsch 2010, secondo Shepard 1964)."
+      },
+      "symbols": {
+        "f": "frequenza di una parziale",
+        "f_c0": "la nota do0, 16,35 Hz",
+        "s": "passo: semitoni da do, da 0 a 11 per i dodici tasti, qualsiasi numero scivolando",
+        "n": "numero intero: l’ottava",
+        "f_u": "bordo inferiore dell’inviluppo, w/2 ottave sotto la cima",
+        "f_o": "bordo superiore dell’inviluppo, w/2 ottave sopra la cima",
+        "w_f": "intensità della parziale a f, come frazione dell’intensità in cima",
+        "d": "distanza dalla cima",
+        "f_p": "cima dell’inviluppo, do5 a 523 Hz",
+        "w": "larghezza dell’inviluppo",
+        "octaves_unit": "ottave",
+        "w_k": "intensità della k-esima parziale",
+        "f_bar": "baricentro dello spettro",
+        "f_k": "frequenza della k-esima parziale",
+        "delta": "distanza sul cerchio delle dodici note, contata in avanti",
+        "s12": "i passi del primo e del secondo tono",
+        "arrows": "sentito più acuto, più grave, entrambi ugualmente spesso"
+      },
+      "computed": {
+        "system": "La pagina non ha bisogno di un ciclo temporale: ogni tono è una formula chiusa, calcolata nel suo browser con le stesse formule del motore di calcolo della pagina. Scivolando cresce solo il passo s con il tempo, un’ottava in 16 secondi.",
+        "centre": "Il baricentro dello spettro: la media delle parziali sull’asse logaritmico, ognuna contata con la sua intensità. Con sei ottave non si scosta mai più di 10,8 cent dalla cima, mentre ogni parziale sale di 1200 cent in un giro, un’ottava. Ai tasti do e fa♯ sta esattamente sulla cima.",
+        "ear": "La scoperta di Shepard come regola, come la pagina la mostra: da uno a cinque semitoni in avanti sul cerchio contano come più acuto, da sette a undici come più grave, sei come entrambi. Con quanta sicurezza un orecchio lo sente, la pagina non lo calcola.",
+        "sound": "Il suono: un seno per ogni parziale, con ampiezza √W, perché l’intensità cresce con il quadrato dell’ampiezza. L’altoparlante suona le parziali da 20 a 4000 Hz; quello che sta sopra è disegnato, ma non suonato.",
+        "left_out": "Tralasciato: quanto forte una parziale suona all’orecchio – non dipende solo dalla sua intensità, l’orecchio sente più deboli i toni gravi e quelli molto acuti; che nel paradosso del tritono ognuno sente diversamente a seconda della nota (Deutsch 1986); la sala; il timbro di uno strumento – le parziali sono toni sinusoidali puri."
+      },
+      "sweet": {
+        "trick": "Il trucco: l’altezza di un tono ha due lati – la nota, che continua a girare sul cerchio delle dodici note, e il registro, acuto o grave. L’orecchio segue ogni parziale di un semitono verso l’alto e sente: più acuto. Ma il registro sta nell’inviluppo, e quello resta fermo. I toni di Shepard hanno una nota, ma nessun registro.",
+        "numbers": "In un giro di dodici passi ogni parziale sale di 1200 cent; il baricentro dello spettro si sposta intanto al massimo di 10,8 cent e alla fine sta esattamente dove era all’inizio. Con un inviluppo di due ottave si sposta fino a 126 cent, con dieci solo di 3,8 cent.",
+        "sources": "Roger Shepard costruì questi toni al computer nel 1964 ai Bell Telephone Laboratories, ognuno di dieci parziali sotto una campana fissa. Jean-Claude Risset ne fece uno scivolamento che sale senza fine."
+      },
+      "pole": {
+        "steps": "Passi",
+        "caption": "Ogni parziale lungo 24 passi, due giri: sale, si indebolisce in alto e scompare, mentre in basso ne compare una nuova. Tratteggiato il baricentro dello spettro, che resta. In verticale la frequenza, logaritmica, da 65 Hz a 4186 Hz."
+      }
+    },
+    "checks": {
+      "cases": {
+        "shepard": {
+          "octaves": {
+            "title": "A un’ottava",
+            "setting": "Il tasto la, l’inviluppo della pagina: sei ottave attorno a do5.",
+            "reads": "Un tono di Shepard è una sovrapposizione di onde sinusoidali separate da ottave; quelli di Shepard avevano dieci parziali così sotto un inviluppo fisso a forma di campana.",
+            "why": "Verifica come la pagina costruisce un tono: il tasto la suona 110, 220, 440, 880, 1760 e 3520 Hz, ogni parziale esattamente il doppio di quella sotto."
+          },
+          "semitone": {
+            "title": "Un semitono per passo",
+            "setting": "Dal tasto do al tasto do♯, l’inviluppo della pagina.",
+            "reads": "Le frequenze delle parziali vengono spostate verso l’alto a passi di un semitono, circa il 6 %; l’inviluppo resta dov’è.",
+            "why": "Verifica il passo: ogni parziale sale del fattore 1,0595, la radice dodicesima di 2, né una di più né una di meno."
+          },
+          "cycle": {
+            "title": "Dopo dodici passi di nuovo il primo tono",
+            "setting": "Dodici passi sopra il tasto do, un’ottava più in alto, l’inviluppo della pagina.",
+            "reads": "Il tredicesimo tono è di nuovo lo stesso del primo, e il ciclo può continuare senza fine.",
+            "why": "Verifica il cuore dell’illusione: dopo dodici passi lo spettro ha le stesse parziali con le stesse intensità del primo, senza alcuna differenza."
+          },
+          "weights": {
+            "title": "L’intensità di una parziale",
+            "setting": "Il tasto do, l’inviluppo della pagina: cima a do5, 36 semitoni per lato.",
+            "reads": "L’intensità di ogni parziale è per esempio un coseno rialzato della sua distanza in semitoni da una frequenza di cima. Shepard scrisse che quasi ogni distribuzione liscia che scende sotto la soglia dell’udito ai due lati sarebbe andata bene quanto il suo coseno.",
+            "why": "Verifica le barre: do4 sta 12 semitoni sotto la cima, un terzo della semilarghezza; la sua intensità è ½ · (1 + cos 60°) = ¾."
+          },
+          "middle": {
+            "title": "Ugualmente forti nel mezzo",
+            "setting": "Il tasto fa♯, un inviluppo di sole due ottave attorno a do5, come nell’esempio della fonte.",
+            "reads": "Nell’esempio della fonte ogni tono ha due parziali: il primo tono è un do4 quasi impercettibile e un do5 forte, e nel mezzo dell’ottava fa♯4 e fa♯5 sono ugualmente forti.",
+            "why": "Verifica la simmetria dell’inviluppo: fa♯4 e fa♯5 stanno mezza ottava sotto e sopra la cima e hanno entrambe l’intensità ½. La fonte indica come cima B4 (si4); ma fa♯4 e fa♯5 sono ugualmente forti solo con una cima esattamente tra loro, a do5."
+          },
+          "half_octave": {
+            "title": "Mezza ottava: né più acuto né più grave",
+            "setting": "I tasti do e fa♯, l’inviluppo della pagina.",
+            "reads": "Gli ascoltatori di Shepard sentivano le coppie vicine nella direzione del cammino più corto sul cerchio; a mezza ottava le sentivano, in media, salire tanto spesso quanto scendere. Shepard vi vide una figura bistabile, come il cubo di Necker.",
+            "why": "Verifica perché: a do e a fa♯ il baricentro dello spettro sta esattamente sulla cima. Nessuno dei due toni sta più in alto.",
+            "step": "L’inviluppo è simmetrico rispetto alla sua cima. Le parziali di fa♯ stanno esattamente tra quelle di do, specchiate attorno a do5, e per ogni parziale ce n’è una ugualmente forte alla stessa distanza dall’altro lato della cima: la media pesata con l’intensità è la cima stessa, a do come a fa♯. La fonte riporta i giudizi degli ascoltatori, non i baricentri."
+          }
+        }
+      },
+      "symbols": {
+        "shepard_fk": "frequenza della k-esima parziale, contata dalla più grave",
+        "shepard_fk1": "frequenza della parziale successiva verso l’alto",
+        "shepard_f_c": "frequenza di una parziale del tasto do",
+        "shepard_f_cs": "frequenza della stessa parziale un passo più in alto, a do♯",
+        "shepard_wk": "intensità della k-esima parziale, come frazione dell’intensità in cima",
+        "shepard_s": "passo, in semitoni da do",
+        "shepard_W": "intensità della parziale, come frazione dell’intensità in cima",
+        "shepard_d": "distanza dalla cima, in semitoni",
+        "shepard_D": "semilarghezza dell’inviluppo, in semitoni",
+        "shepard_W_fs4": "intensità di fa♯4",
+        "shepard_W_fs5": "intensità di fa♯5",
+        "shepard_fbar": "baricentro dello spettro",
+        "shepard_fp": "cima dell’inviluppo, do5"
+      }
+    }
+  }
+}

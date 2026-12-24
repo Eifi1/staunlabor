@@ -10,7 +10,7 @@ the translation of 1948 (archived by the Wayback Machine), Little's look back of
 2011 in place of his proof of 1961.
 
 The page draws the browser port (``simulate/queue.ts``), held to this engine by
-``engine-cases.json``. The expected values are the sources' printed numbers, or
+``simulate/cases``. The expected values are the sources' printed numbers, or
 their formulas worked by hand, never the engine's.
 """
 

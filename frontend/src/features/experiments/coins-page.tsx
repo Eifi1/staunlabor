@@ -9,6 +9,7 @@ import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
 import { CoinCard, CoinsComputed, CoinsModel, CoinsTrick, PerDensityChart } from "./coins-sections";
 import { TrackView, type CoinState } from "./coins-views";
+import { CHECKS } from "./checks/coins";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RestartButton, RunPauseButton, SpeedToggle } from "./play-controls";
@@ -65,6 +66,7 @@ export function CoinsPage() {
   return (
     <ExhibitFrame
       exhibit="coins"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.coins.at.track")}</p>

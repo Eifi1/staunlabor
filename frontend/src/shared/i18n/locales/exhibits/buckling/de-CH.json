@@ -1,0 +1,174 @@
+{
+  "experiments": {
+    "buckling": {
+      "at": {
+        "ruler": "Ein dünnes Stahllineal steht aufrecht, unten eingespannt, oben mit einer kleinen Schale. Darauf kommen Gewichte, eines nach dem anderen.",
+        "snap": "Nichts passiert, nichts passiert: Das Lineal bleibt gerade. Dann, bei einem Gewicht, knickt es seitlich aus, weit und auf einmal.",
+        "stiff": "Wie viel es trägt, hängt nicht davon ab, wie fest der Stahl ist, sondern wie steif das Lineal ist: wie dick und wie lang."
+      },
+      "view": "Das Lineal von der Seite mit den Gewichten auf seinem oberen Ende; die Gewichte lassen sich nach unten ziehen, um mehr aufzulegen",
+      "ends": {
+        "clamped_free": "Eingespannt, frei",
+        "pinned_pinned": "Gelenk, Gelenk",
+        "clamped_clamped": "Eingespannt, eingespannt"
+      },
+      "play": {
+        "title": "Das Lineal belasten",
+        "hint": "Ziehen Sie die Gewichte nach unten oder verschieben Sie den Regler, um mehr aufzulegen, und wählen Sie, wie die Enden gehalten sind. Ist das Lineal ausgeknickt, schickt «Umstossen» es auf die andere Seite.",
+        "ends": "Enden: unten, oben",
+        "load": "Gewicht oben",
+        "load_hint": "Das Gewicht, das auf dem oberen Ende liegt. Sobald das Lineal ausgeknickt ist, zeigt eine Marke die Knicklast.",
+        "mark": "Euler",
+        "push": "Umstossen",
+        "unload": "Alles abnehmen",
+        "straight": "Das Lineal steht gerade.",
+        "bowed": "Das Lineal ist ausgeknickt: Es steht {{cm}} cm zur Seite hinaus.",
+        "caption": "Ein Stahllineal, {{length}} cm lang, {{width}} mm breit und {{thickness}} mm dick, von der Seite; gestrichelt, wo es gerade steht. Oben gehalten, gleitet sein Ende in einer Führung nach unten."
+      },
+      "figures": {
+        "critical": "Knicklast",
+        "ratio": "Anteil der Knicklast",
+        "sideways": "Zur Seite hinaus",
+        "drop": "Oberes Ende tiefer um"
+      },
+      "grid": {
+        "title": "Der Eigenwert auf einem Gitter",
+        "hint": "Die Seite teilt das Lineal in Stücke und findet die Knicklast als kleinsten Eigenwert einer Matrixgleichung. Je mehr Stücke, desto näher an Eulers Wert.",
+        "pieces": "Stücke",
+        "pieces_hint": "In wie viele Stücke das Lineal geteilt ist.",
+        "first": "Auf dem Gitter",
+        "euler": "Nach Euler",
+        "gap": "Unter Eulers Wert um",
+        "second": "Zweiter Eigenwert / erster",
+        "chart_hint": "Die Knicklast des Gitters als Anteil von Eulers Wert, je nach Zahl der Stücke.",
+        "chart_share": "Gitter / Euler"
+      },
+      "change": {
+        "title": "Das Lineal ändern",
+        "hint": "Der Stahl bleibt (200 GPa), seine Abmessungen ändern sich. Darunter die Knicklast für jede Art, es zu halten.",
+        "length": "Länge",
+        "length_hint": "Die freie Länge über der Einspannung.",
+        "width": "Breite",
+        "width_hint": "Quer zum Lineal; es biegt sich um seine dünne Seite.",
+        "thickness": "Dicke",
+        "thickness_hint": "Die dünne Seite: Sie zählt hoch drei.",
+        "moment": "Flächenträgheitsmoment I",
+        "stiffness": "Biegesteifigkeit EI"
+      },
+      "model": {
+        "intro": "Ein gerades Lineal unter einer Last entlang seiner Achse ist im Gleichgewicht. Die Frage ist, ob es ein gebogenes auch sein kann. Um w zur Seite gebogen, biegt die Last es mit ihrem Hebel P·w weiter; die Steifigkeit EI des Lineals biegt es zurück.",
+        "balance": "Unterhalb einer bestimmten Last gewinnt die Steifigkeit bei jeder Form, und das gerade Lineal ist das einzige Gleichgewicht. Bei dieser Last, Eulers Knicklast, ist auch ein gebogenes Lineal im Gleichgewicht: Das Lineal knickt aus.",
+        "euler": "Die Knicklast wächst mit der Steifigkeit und fällt mit dem Quadrat der Länge, die sich biegt.",
+        "factor": "Wie die Enden gehalten sind, bestimmt diese Länge: Der Knicklängenbeiwert K ist 2, unten eingespannt und oben frei, 1 mit Gelenken an beiden Enden, ½ an beiden Enden eingespannt. So trägt das 30-cm-Lineal unten eingespannt 596 g, mit zwei Gelenken viermal so viel, 2.39 kg, und an beiden Enden eingespannt sechzehnmal so viel, 9.54 kg.",
+        "moment": "Das Lineal biegt sich um seine dünne Seite: Sein Flächenträgheitsmoment wächst mit der Dicke hoch drei. Doppelt so dick trägt es achtmal so viel, doppelt so lang ein Viertel.",
+        "beyond": "Über der Knicklast biegt sich das Lineal weit: Eulers Elastica, genau für jede Biegung. Schon 2 % über der Knicklast steht das obere Ende des eingespannten Lineals 7.5 cm zur Seite hinaus, 23° gegen die Senkrechte geneigt.",
+        "elastica": "Wie weit die Last über der Knicklast liegt, bestimmt, wie weit sich das Lineal dort dreht, wo es sich nicht biegt: an seinem freien oberen Ende, an seinen Gelenken oder zwischen seinen Bögen."
+      },
+      "symbols": {
+        "p_cr": "Knicklast",
+        "e": "Elastizitätsmodul, Stahl 200 GPa",
+        "i": "Flächenträgheitsmoment",
+        "k_factor": "Knicklängenbeiwert",
+        "l": "Länge des Lineals",
+        "b": "Breite",
+        "h": "Dicke",
+        "p": "Last auf dem oberen Ende",
+        "k_integral": "vollständiges elliptisches Integral erster Art",
+        "k_modulus": "Modul",
+        "alpha": "Winkel gegen die Last, wo sich das Lineal nicht biegt",
+        "w": "seitliche Biegung",
+        "x": "Höhe entlang des Lineals",
+        "ei": "Biegesteifigkeit",
+        "w_nodes": "die Biegungen an den Knoten des Gitters",
+        "a_matrix": "Biegematrix",
+        "b_matrix": "Lastmatrix"
+      },
+      "computed": {
+        "system": "Die Biegung w eines Lineals unter einer Last entlang seiner Achse folgt einer Gleichung, mit Bedingungen an seinen beiden Enden: an einer Einspannung keine Auslenkung und keine Neigung, an einem Gelenk keine Auslenkung und kein Moment, an einem freien Ende kein Moment und keine Querkraft. Nur für bestimmte Lasten hat sie eine Lösung ausser w = 0: Diese Lasten sind ihre Eigenwerte, und der kleinste ist die Knicklast.",
+        "beam": "Die Steifigkeit des Lineals gegen seine Biegung, und die Last, die aus Biegung mehr Biegung macht.",
+        "grid": "Die Seite teilt das Lineal in N Stücke. Jede Ableitung wird zu einer Differenz zwischen benachbarten Knoten, und die Gleichung zu einer Matrixgleichung für die Biegungen an den Knoten:",
+        "matrix": "A aus der Biegung, B aus der Last; die Lasten P, die eine Biegung w ≠ 0 zulassen, sind die Eigenwerte.",
+        "gap": "Wie viele Eigenwerte unter einer Last liegen, zählt die Elimination von A − P·B: so viele negative Pivots, wie sie antrifft. 64-mal halbiert, ist jeder Eigenwert festgelegt. Das Gitter liegt etwas unter Eulers Wert, und der Abstand fällt auf ein Viertel, sooft sich die Stücke verdoppeln: ein Fünftel Prozent bei 10 Stücken, 5 Millionstel bei 200, für das unten eingespannte Lineal. Sein zweiter Eigenwert ist die nächste Form, mit einer Biegung mehr: unten eingespannt die neunfache Last, mit zwei Gelenken die vierfache.",
+        "elastica": "Über der Knicklast zeichnet die Seite die Elastica aus elliptischen Integralen, gerechnet in Ihrem Browser mit denselben Formeln wie im Rechenkern der Seite; ein Test schreitet dieselbe Biegung mit Runge–Kutta ab und kommt am selben oberen Ende an.",
+        "left_out": "Weggelassen: ein Lineal, das nie ganz gerade ist, und eine Last, die nie ganz mittig sitzt – ein echtes Lineal biegt sich schon etwas vor der Knicklast, und sein Fehler bestimmt, wohin es ausweicht; hier bestimmt das die Seite. Das Eigengewicht des Lineals, das die Knicklast etwas senkt; dass der Stahl nachgibt und ein weit gebogenes Lineal krumm bleibt; seine Stauchung in der Länge. Stahl mit 200 GPa, 30 cm, 25 mm breit, 0.8 mm dick."
+      },
+      "sweet": {
+        "straight": "Der Trick: Unter der Knicklast biegt sich das Lineal gar nicht – nicht ein wenig, gar nicht. Es wird nicht schwächer, während sich die Gewichte stapeln; die gerade Form ist einfach sein einziges Gleichgewicht. Bei der Knicklast erscheint ein zweites daneben, gebogen, und das gerade kann sich nicht mehr halten.",
+        "far": "Und das gebogene Gleichgewicht liegt sofort weit draussen: 2 % über der Knicklast steht das obere Ende 7.5 cm zur Seite, 10 % darüber 15 cm, die halbe Länge des Lineals. Darum scheint das Lineal zu schnappen, obwohl es sich nur biegt.",
+        "chart_hint": "Wie weit das Lineal hinaussteht, je nach Gewicht oben: bis zur Knicklast gar nicht, dann auf einmal weit, nach der einen oder der anderen Seite.",
+        "right": "nach rechts gebogen",
+        "left": "nach links gebogen",
+        "straight_line": "gerade",
+        "sideways": "Zur Seite hinaus",
+        "stiff": "Entscheidend ist nicht, wie fest der Stahl ist, sondern wie steif: Die Knicklast wächst mit der Dicke hoch drei und fällt mit der Länge im Quadrat. Ein halb so dickes Lineal trägt ein Achtel."
+      }
+    },
+    "checks": {
+      "cases": {
+        "buckling": {
+          "clamped_free": {
+            "title": "Unten eingespannt, oben frei",
+            "setting": "Das Lineal des Exponats, unten eingespannt, oben frei; das Gitter am feinsten, 200 Stücke.",
+            "reads": "Eulers Knicklast mit dem Knicklängenbeiwert K = 2: Das Lineal biegt sich wie die Hälfte einer doppelt so langen Stütze mit zwei Gelenken.",
+            "why": "Prüft den Eigenwert der Seite gegen Eulers Wert: 5.8487 N, 596 g; das Gitter liegt 5 Millionstel darunter."
+          },
+          "pinned_pinned": {
+            "title": "Gelenke an beiden Enden",
+            "setting": "Das Lineal des Exponats mit Gelenken an beiden Enden; 200 Stücke.",
+            "reads": "Eulers Knicklast mit K = 1: Das Lineal biegt sich als eine halbe Welle.",
+            "why": "Prüft die Bedingungen der Gelenke im Gitter: viermal die Last des unten eingespannten, 23.395 N; das Gitter 21 Millionstel darunter."
+          },
+          "clamped_clamped": {
+            "title": "An beiden Enden eingespannt",
+            "setting": "Das Lineal des Exponats, an beiden Enden eingespannt; 200 Stücke.",
+            "reads": "Eulers Knicklast mit K = 0.50: Zwischen seinen beiden Wendepunkten biegt sich nur die halbe Länge wie eine Stütze mit Gelenken.",
+            "why": "Prüft die Einspannung oben, im Gitter ein gespiegelter Knoten: sechzehnmal die Last, 93.58 N; das Gitter 82 Millionstel darunter."
+          },
+          "grid": {
+            "title": "Zehn Stücke, genau",
+            "setting": "Das Lineal des Exponats mit Gelenken an beiden Enden, in 10 Stücke geteilt.",
+            "reads": "Die zentrale zweite Differenz auf einem Gitter aus n Knoten zwischen zwei festen Enden hat den kleinsten Eigenwert −4/h²·sin²(π/(2(n + 1))); mit Gelenken ist die Knicklast des Gitters −EI mal diesen.",
+            "why": "Prüft das Gitter selbst, nicht nur, wohin es strebt: 23.2028 N, 0.82 % unter Eulers Wert, und der Eigenwert der Seite stimmt bis auf die letzten Stellen.",
+            "step": "Gelenke halten Auslenkung und Krümmung an den Enden auf null. Dann ist die Biegematrix das Quadrat der Matrix der zweiten Differenz und die Lastmatrix diese Matrix selbst; die Eigenwerte von A·w = P·B·w sind also P = −EI·λ_j."
+          },
+          "second_mode": {
+            "title": "Die zweite Form: neunmal",
+            "setting": "Das Lineal des Exponats, unten eingespannt, oben frei; 200 Stücke.",
+            "reads": "Die zweite Ableitung mit Neigung null am einen und Wert null am anderen Ende hat die Eigenwerte −(2j − 1)²π²/(4L²): Der zweite ist neunmal der erste.",
+            "why": "Prüft den zweiten Eigenwert des Gitters, die Form mit einer Biegung mehr: 8.9996-mal der erste, neunmal, je mehr Stücke es sind.",
+            "step": "Beim unten eingespannten, oben freien Lineal folgt seine Biegung, vom oberen Ende aus gemessen, u = δ − w, der Gleichung EI·u'' + P·u = 0 mit u' = 0 an der Einspannung und u = 0 oben: der gemischte Fall der Quelle, mit P_j = EI·(2j − 1)²π²/(4L²)."
+          },
+          "elastica": {
+            "title": "Das obere Ende im rechten Winkel",
+            "setting": "Das Lineal des Exponats, unten eingespannt, belastet, bis sein oberes Ende rechtwinklig steht: 1.393-mal die Knicklast, 831 g.",
+            "reads": "Auf der Elastica ist die Krümmung 2√m·cn(s, m) entlang des Bogens, gemessen in √(EI/P): Sie verschwindet zuerst bei s = K(m), am freien Ende, wo sin(θ/2) = √m; dort ist der seitliche Abstand y von −2√m auf 0 gelaufen.",
+            "why": "Prüft das gebogene Lineal der Seite, nicht nur, wo es auszuknicken beginnt: Das obere Ende steht 22.88 cm hinaus, gegen 2√m·L/K(m) mit K(m) von Hand summiert.",
+            "step": "Die Quelle schreibt die Elastica in der Bogenlänge mal √(P/EI). Das freie Ende liegt dort, wo die Krümmung zuerst verschwindet, s = K(m), also L·√(P/EI) = K(m); mit m = ½ dreht sich das obere Ende um 90°, und es steht 2√m·L/K(m) hinaus."
+          }
+        }
+      },
+      "symbols": {
+        "buckling_force": "Knicklast der Stütze",
+        "buckling_youngs": "Elastizitätsmodul, 200 GPa",
+        "buckling_moment": "Flächenträgheitsmoment",
+        "buckling_factor": "Knicklängenbeiwert",
+        "buckling_length": "Länge des Lineals, 30 cm",
+        "buckling_width": "Breite, 25 mm",
+        "buckling_thickness": "Dicke, 0.8 mm",
+        "buckling_grid_load": "Knicklast des Gitters",
+        "buckling_eigen": "kleinster Eigenwert der zweiten Differenz",
+        "buckling_spacing": "Länge eines Stücks",
+        "buckling_nodes": "bewegliche Knoten",
+        "buckling_pieces": "Stücke",
+        "buckling_stiffness": "Biegesteifigkeit",
+        "buckling_mode_load": "Last der j-ten Form",
+        "buckling_mode": "Nummer der Form",
+        "buckling_load": "Last auf dem oberen Ende",
+        "buckling_integral": "vollständiges elliptisches Integral erster Art",
+        "buckling_parameter": "Parameter, das Quadrat des Moduls",
+        "buckling_reach": "wie weit das obere Ende hinaussteht",
+        "buckling_angle": "Winkel des oberen Endes gegen die Last"
+      }
+    }
+  }
+}

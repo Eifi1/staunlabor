@@ -13,7 +13,7 @@ be read (its text is not in the page as sent), so the page quotes the US
 National Weather Service alone.
 
 The page draws the browser port (``simulate/thunder.ts``), held to this engine
-by ``engine-cases.json``. The expected values are the sources' numbers, or
+by ``simulate/cases``. The expected values are the sources' numbers, or
 their formulas worked by hand, never the engine's.
 """
 

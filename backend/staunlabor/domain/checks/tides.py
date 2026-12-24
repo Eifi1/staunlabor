@@ -16,7 +16,7 @@ matches neither the bulge nor the range), nor its spring-to-neap extremes 1.72
 and 4.52, which pair a spring tide of one sky with a neap tide of another.
 
 There is no time loop: the page draws the browser port (``simulate/tides.ts``),
-held to this engine by ``engine-cases.json``; what is measured here is the
+held to this engine by ``simulate/cases``; what is measured here is the
 engine's :func:`figures`, the numbers the page shows. The expected values are
 the sources' figures, or their formulas worked by hand with their own numbers,
 never the engine's closed forms.

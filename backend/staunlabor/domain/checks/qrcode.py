@@ -8,7 +8,7 @@ rest from its text), Denso Wave's page on error correction, English Wikipedia's 
 correction". The edition is the one of 2006; those of 2015 and 2024 are sold and were not read.
 
 There is no time loop: the page draws the browser port (``simulate/qrcode.ts``), held to this engine by
-``engine-cases.json``. The expected values are the sources' numbers worked by hand.
+``simulate/cases``. The expected values are the sources' numbers worked by hand.
 """
 
 from __future__ import annotations

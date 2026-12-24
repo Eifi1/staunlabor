@@ -1,0 +1,111 @@
+{
+  "experiments": {
+    "overhang": {
+      "at": {
+        "blocks": "Hay nueve bloques de madera iguales y el borde de una mesa. Sin cola ni clavos: ¿cuánto sobresale del borde el bloque de arriba?",
+        "most": "La mayoría construye una escalera de peldaños iguales y no llega del todo a la longitud de un bloque.",
+        "further": "Y sin embargo cuatro bloques bien desplazados ya sobresalen más de una longitud entera, y nueve una longitud y dos quintos."
+      },
+      "view": "El borde de la mesa con la pila; los bloques se pueden arrastrar o mover con las teclas de flecha",
+      "play": {
+        "title": "Apilar",
+        "hint": "Arrastre los bloques a derecha o izquierda, o elija uno con la tecla Tab y muévalo con las flechas, a pasos grandes con Mayúsculas. Los puntos son centros de masa: verdes donde la pila aguanta, rojos donde vuelca.",
+        "flush": "Alineados",
+        "even": "Peldaños iguales",
+        "furthest": "Lo más lejos",
+        "block": "Bloque {{n}} desde arriba",
+        "count": "Bloques",
+        "count_hint": "Cuántos bloques tiene la pila.",
+        "caption": "Bloques de {{length}} × {{height}} cm, esquemáticos de frente; a trazos, el borde de la mesa. Cada punto es el centro de masa de un bloque y de todos los de encima, donde se apoya en el bloque de abajo.",
+        "holds": "La pila aguanta. Sobresale {{cm}} cm del borde, {{lengths}} longitudes de bloque.",
+        "tips_one": "La pila vuelca: el centro de masa del bloque de arriba queda fuera del bloque de abajo.",
+        "tips_other": "La pila vuelca: el centro de masa de los {{count}} bloques de arriba queda fuera de su apoyo."
+      },
+      "figures": {
+        "reach": "Voladizo",
+        "best": "Lo más lejos posible",
+        "even": "En peldaños iguales"
+      },
+      "model": {
+        "intro": "Un bloque se queda quieto mientras su centro de masa esté sobre el bloque de abajo: el centro de masa de él y de todo lo que tiene encima. Todas las longitudes se miden en longitudes de bloque L.",
+        "holds": "La pila aguanta si en cada capa el centro de masa de todos los bloques de ella hacia arriba está sobre su apoyo: sobre el tramo en que toca el bloque de abajo, y la más baja sobre la mesa.",
+        "step": "Construida desde arriba, cada bloque tan lejos como permiten los de encima: el bloque k desde arriba sobresale 1/(2k) del siguiente.",
+        "harmonic": "Juntos, es la mitad de la serie armónica.",
+        "even": "En peldaños iguales, con el bloque de abajo sobresaliendo de la mesa lo mismo que cada uno sobre el de debajo, el centro de masa de toda la pila llega primero al borde: n bloques sobresalen n/(n + 1), nunca una longitud entera."
+      },
+      "symbols": {
+        "centre": "centro de masa de los bloques de la capa k hacia arriba",
+        "footing": "extremos del apoyo de la capa k",
+        "x": "extremo izquierdo del bloque j",
+        "n": "número de bloques",
+        "d": "cuánto sobresale el bloque k desde arriba sobre el siguiente",
+        "k": "puesto desde arriba",
+        "reach": "voladizo de toda la pila",
+        "h": "número armónico",
+        "even": "voladizo en peldaños iguales"
+      },
+      "sweet": {
+        "steps": "El truco: se construye desde arriba, no desde abajo. El bloque de arriba puede sobresalir media longitud, los dos de arriba juntos un cuarto sobre el tercero, los tres de arriba un sexto: los peldaños se hacen más pequeños hacia abajo. Así nueve bloques sobresalen 1,41 longitudes, 28 cm con bloques de 20 cm; en peldaños iguales, solo 0,9, y 0,94 con el bloque de abajo algo retrasado: nunca una longitud entera.",
+        "endless": "La serie armónica no tiene fin: con bloques suficientes la pila sobresale tanto como se quiera. Pero despacio, como un logaritmo. Hacen falta tantos bloques:",
+        "reach_one": "para {{count}} longitud",
+        "reach_other": "para {{count}} longitudes",
+        "knife": "Una pila así está en el filo de la navaja: cada capa queda justo en el extremo de su apoyo. Un bloque apenas un poco más afuera, y toda la pila vuelca sobre el borde de la mesa. Por eso una pila real se construye algo más corta."
+      },
+      "chart": {
+        "hint": "Cuánto puede sobresalir como mucho una pila, según el número de bloques: desplazada lo más lejos y en peldaños iguales.",
+        "furthest": "lo más lejos",
+        "even": "en peldaños iguales",
+        "reach": "Voladizo",
+        "lengths": "longitudes de bloque",
+        "blocks": "Bloques"
+      },
+      "computed": {
+        "system": "La página comprueba en cada capa si el centro de masa de los bloques de ella hacia arriba está sobre su apoyo; una pila de un bloque por capa no necesita más. La pila más lejana se construye desde arriba, cada bloque 1/(2k) más afuera.",
+        "check": "Las pruebas de la página recalculan el voladizo con fracciones exactas y buscan a ciegas entre veinte mil pilas aleatorias de tres y de cuatro bloques: ninguna que aguante sobresale más que la armónica. Se calcula en su navegador, con las mismas fórmulas que el motor de cálculo de la página.",
+        "left_out": "Se omite: pilas con varios bloques por capa, algunos de contrapeso, que llegan aún más lejos (Paterson y Zwick); el rozamiento, pues aquí los bloques nunca resbalan, solo vuelcan; que la madera cede; el temblor de la mano. Los bloques miden 20 cm de largo y 4 cm de alto."
+      },
+      "goal": "Meta: 1 bloque entero"
+    },
+    "checks": {
+      "cases": {
+        "overhang": {
+          "nine": {
+            "title": "Nueve bloques, lo más lejos posible",
+            "setting": "Nueve bloques de 20 cm, la pila «Lo más lejos».",
+            "reads": "Construyendo desde arriba, el bloque k sobresale 1/(2k) de longitud sobre el siguiente; en total son ∑1/(2i) longitudes, la mitad de la suma armónica.",
+            "why": "Comprueba la pila más lejana de la página, y que aguanta: 28,2897 cm, 1,41448 longitudes, más de una entera."
+          },
+          "knife_edge": {
+            "title": "Cada capa sobre su borde",
+            "setting": "La pila más lejana de nueve bloques.",
+            "reads": "El centro de masa de los k bloques de arriba queda exactamente sobre el borde del bloque de abajo, y el de los nueve, exactamente sobre el borde de la mesa.",
+            "why": "Comprueba que la pila más lejana descansa a la vez sobre cada borde: ningún centro de masa queda a más de 10⁻¹² de longitud de su borde. Por eso el menor empujón hacia fuera la hace volcar."
+          },
+          "even": {
+            "title": "En peldaños iguales",
+            "setting": "Nueve bloques, «Peldaños iguales».",
+            "reads": "Peldaños iguales s, el bloque de abajo s más allá del borde: el centro de masa de todos los bloques no puede pasar del borde de la mesa. De ahí sale s = 1/(n + 1), y el de arriba sobresale n/(n + 1) de longitud.",
+            "why": "Comprueba la pila que construye la mayoría, y que aguanta: 18 cm, 9/10 de longitud, nunca una entera.",
+            "step": "La fuente exige que el centro de masa de todos los bloques quede sobre el borde de la mesa. Los centros de los bloques están en i·s − ½ de longitud; su media, (n + 1)·s/2 − ½, cae justo en el borde con s = 1/(n + 1). Las capas de arriba aguantan entonces por sí solas: su centro de masa queda dentro del borde de abajo."
+          },
+          "four_lengths": {
+            "title": "Cuatro longitudes",
+            "setting": "Tantos bloques como hagan falta para que la pila más lejana sobresalga cuatro longitudes del borde; el número figura en «El truco».",
+            "reads": "La pila más lejana de n bloques sobresale ∑1/(2i) longitudes. La suma crece sin fin, pero solo como un logaritmo.",
+            "why": "Comprueba el número que da la página en «El truco»: 1674 bloques para cuatro longitudes, contados aquí con fracciones exactas; con 1673 no llega del todo."
+          }
+        }
+      },
+      "symbols": {
+        "d_over": "cuánto sobresale el bloque de arriba del borde de la mesa",
+        "n_blocks": "número de bloques",
+        "l_block": "longitud de un bloque",
+        "H_n": "número armónico 1 + 1/2 + … + 1/n",
+        "xbar_k": "centro de masa de los k bloques de arriba",
+        "r_edge": "borde del bloque de abajo; para el más bajo, el borde de la mesa",
+        "s_step": "peldaño, en longitudes",
+        "N_blocks": "número de bloques necesario"
+      }
+    }
+  }
+}

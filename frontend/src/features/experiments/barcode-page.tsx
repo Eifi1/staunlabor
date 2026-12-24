@@ -21,6 +21,7 @@ import {
 import { BarsView } from "./barcode-views";
 import { BuildPending } from "./build-pending";
 import { useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/barcode";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { IconAction, RestartButton } from "./play-controls";
@@ -57,6 +58,7 @@ export function BarcodePage() {
   return (
     <ExhibitFrame
       exhibit="barcode"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.barcode.at.till")}</p>

@@ -11,6 +11,7 @@ import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setti
 import { ConsonanceComputed, ConsonanceModel, ConsonanceTrick } from "./consonance-sections";
 import { useSlidingTones, type Voice } from "./consonance-sound";
 import { PartialsView } from "./consonance-views";
+import { CHECKS } from "./checks/consonance";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RunPauseButton, SoundSwitch } from "./play-controls";
@@ -81,6 +82,7 @@ export function ConsonancePage() {
   return (
     <ExhibitFrame
       exhibit="consonance"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.consonance.at.slide")}</p>

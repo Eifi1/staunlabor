@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "brakes": {
+      "at": {
+        "cars": "Two identical cars drive side by side, one at 50, the other at 60 km/h. Both drivers see a ball on the road at the same moment and in the same place, and both brake as hard as the road allows. The ball lies where the slower car just manages to stop.",
+        "reaction": "Until a driver brakes, the car rolls on at full speed. The Swiss Council for Accident Prevention (BFU) reckons with a normal reaction time of about 2 seconds; this page starts with that too.",
+        "wheels": "A braked wheel turns more slowly than the car is moving. Brake too hard and it stops turning altogether and just slides. An anti-lock braking system (ABS) prevents that, and the car can still be steered."
+      },
+      "view_scene": "Two cars on the road with their reaction distance and their braking distance",
+      "view_speed": "The speed of both cars over the distance",
+      "view_grip": "The grip over the slip on four roads",
+      "view_trick": "The squares of the speeds 50 and 60 and what is left between them",
+      "play": {
+        "title": "Both brake at the same moment",
+        "hint": "Let both cars drive, and change the speed, the reaction time and the road. Every change puts them back at the start.",
+        "caption": "Each line gives the speed at the start, and reaction distance + braking distance = distance so far. The broken line shows where the slower car stands. The distances are to scale, the cars are drawn larger.",
+        "now": "now {{v}} km/h",
+        "here": "still {{v}} km/h here",
+        "reaction_way": "Reaction distance",
+        "braking_way": "Braking distance",
+        "slow": "Speed of the first car",
+        "slow_hint": "The slower of the two.",
+        "more": "The second does more",
+        "more_hint": "How much faster the second car is.",
+        "reaction": "Reaction time",
+        "reaction_hint": "From seeing to braking, the same for both drivers. The BFU reckons with about 2 s.",
+        "road": "Road",
+        "roads": {
+          "dry": "dry",
+          "wet": "wet",
+          "snow": "snow",
+          "ice": "ice"
+        },
+        "brakes": "Wheels",
+        "kinds": {
+          "abs": "with ABS",
+          "locked": "locked",
+          "abs_note": "In this model the ABS always holds the best slip. A real one hunts around it.",
+          "locked_note": "The wheels stand still from the first moment and slide. The car cannot be steered like this either."
+        },
+        "status": {
+          "drive": "Both drivers see the ball at the same moment and in the same place.",
+          "rest": "Where the car from {{slow}} km/h stands, after {{way}} m, the second is still doing {{rest}} km/h.",
+          "unbraked": "Where the car from {{slow}} km/h stands, after {{way}} m, the second driver has not braked yet. That car is doing {{rest}} km/h."
+        },
+        "rest_tile": "The second car where the first stands",
+        "floor_tile": "The same without reaction time",
+        "further_tile": "How much further the second goes",
+        "ratio_tile": "The second's braking distance against the first's",
+        "slows_tile": "Deceleration",
+        "slip_tile": "Slip of the wheels"
+      },
+      "chart": {
+        "way": "Distance in m",
+        "speed": "Speed in km/h",
+        "from": "from {{v}} km/h",
+        "speed_caption": "The speed over the distance. At first it stays the same, while the driver reacts. Then it falls, gently to begin with and steeply over the last few metres. The ring shows how fast the second car is where the first one stands.",
+        "slip": "Slip in %",
+        "grip": "Grip",
+        "grip_caption": "How strongly a tyre grips, depending on how much it slides: on the left the wheel rolls freely, on the right it is locked. The broken line shows the best slip. The filled dot shows the slip at which the wheels are braking now."
+      },
+      "sweet": {
+        "trick": "A brake takes the same amount of energy from a car on every metre, not the same amount of speed. Energy grows with the square of the speed: 50 × 50 is 2500, 60 × 60 is 3600. The first car's braking distance uses up 2500. Over the same stretch of braking the second also loses 2500, and 1100 are left. That is the square of 33: it is still doing 33 km/h, not 10.",
+        "caption": "On the left the square of 60, with the square of 50 inside it. The border that is left over is as large as the square on the right, whose side is 33.",
+        "reaction": "Then there is the reaction time. In 2 s the second car rolls 5.6 m further than the first before it brakes, and those metres are missing at the end. That turns 33 km/h into 50. With a reaction time of 1 s it would be 42.",
+        "double": "Hence the title of this page: twice as fast, four times as far. From 100 km/h the braking distance on a dry road is 39.3 m, from 50 km/h it is 9.8 m. The reaction distance only doubles. With 2 s of reaction the whole stopping distance therefore becomes two and a half times as long, 94.9 instead of 37.6 m."
+      },
+      "model": {
+        "intro": "The stopping distance has two parts. During the first the car notices nothing yet: the driver sees, decides and steps on the brake.",
+        "reaction": "The reaction distance is speed times reaction time. At 2 s that is 27.8 m from 50 km/h and 33.3 m from 60 km/h.",
+        "energy_intro": "In the second part the car puts its energy of motion into brakes and tyres. The road can hold it back with at most the grip μ times its weight.",
+        "energy": "The energy of motion equals braking force times braking distance. The mass cancels out, and the braking distance grows with the square of the speed.",
+        "energy_numbers": "On a dry road the BFU reckons with a grip of 1.0 for a car, as this page does. From 50 km/h that gives a braking distance of 9.8 m and a stopping distance of 37.6 m, from 60 km/h 14.2 m and 47.5 m. 1.2 times the speed makes 1.44 times the braking distance.",
+        "rest_intro": "So how fast is the second car where the first one stands? Take its energy and subtract what the brake has removed on the way there.",
+        "rest": "The square of the speed that is left is the difference of the two squares, plus a part for the reaction time. The formula holds once the second car is already braking there; otherwise it is still at full speed.",
+        "rest_numbers": "Without reaction time the road drops out of the sum: on asphalt as on ice, 33 of the 60 km/h are left, only that on ice the place is much further away. From 50 km/h the braking distance is 12.0 m on a wet road, 32.8 m on snow and 98.4 m on ice. And where a car from 30 km/h stands, after 20.2 m, a driver doing 50 km/h with 2 s of reaction has not braked at all yet.",
+        "slip_intro": "Where does the grip come from? A tyre only brakes if it slides a little. How much is told by the slip.",
+        "slip": "The slip compares how fast the wheel rolls with the speed of the car. At 0 the wheel rolls freely, at 1, that is 100 %, it stands still.",
+        "grip": "Hans B. Pacejka's “Magic Formula” describes measured tyres with four numbers. There is no particular physical reason for its shape; it simply fits well.",
+        "grip_numbers": "With the numbers used here the tyre grips best at 18 % slip on a dry road and at 9 % on a wet one; another source gives about 8 to 25 % for the best slip. On snow and ice the flat top of these curves lies higher, at 31 and 39 %. In this model locked wheels need 9 % more braking distance on a dry road, and 29 % more on a wet one.",
+        "antilock": "An ABS releases the brake of a wheel that is about to lock and applies it again, in some systems 15 times a second. Its main gain is that the car can still be steered: a locked tyre passes on no sideways force. A real ABS does not always shorten the braking distance. On a dry road it can also become longer, on loose gravel or snow even considerably so. In this model that does not happen."
+      },
+      "computed": {
+        "system": "For every moment the page works out how far each car has come. While the driver reacts, that is speed times time; after that the speed falls evenly. These are closed formulas; nothing is approximated step by step.",
+        "way": "The distance during braking, until the car stands.",
+        "best": "The best slip. The sine is largest where its angle reaches π/2. That gives φ, and the slip that belongs to it is found by halving.",
+        "left_out": "Left out are: the short time until the brake bites fully; the hunting of a real ABS; that the grip changes with speed, load, temperature and wear; aquaplaning; air resistance and slopes. The page does not compute what happens in a collision.",
+        "cautious": "Others reckon more cautiously. On a wet road the BFU uses 0.75 instead of this page's 0.82 and gets a braking distance of 13.1 m from 50 km/h. In accident reconstruction 0.7 is a usual baseline; that makes 14 m instead of 9.8."
+      },
+      "symbols": {
+        "sr": "reaction distance",
+        "sb": "braking distance",
+        "v": "speed at the start",
+        "t": "reaction time",
+        "m": "mass of the car",
+        "mu": "grip between tyre and road",
+        "g": "acceleration of gravity",
+        "vr": "speed of the second car where the first stands",
+        "v1": "speed of the first car",
+        "v2": "speed of the second car",
+        "kappa": "slip, from 0 to 1",
+        "omega": "angular speed of the wheel",
+        "R": "radius of the wheel",
+        "phi": "an intermediate quantity that grows with the slip",
+        "B": "how steeply the curve starts",
+        "C": "shape of the curve",
+        "D": "highest grip",
+        "E": "curvature near the maximum",
+        "x": "distance since the moment the driver sees the ball",
+        "tau": "time since that moment",
+        "best": "best slip"
+      }
+    },
+    "checks": {
+      "cases": {
+        "brakes": {
+          "fifty": {
+            "title": "From 50 km/h: 37.6 m to a standstill",
+            "setting": "Dry road, 2 s of reaction, the first car at 50 km/h.",
+            "reads": "For 50 km/h the BFU's table gives a reaction distance of 27.8 m, a braking distance of 9.8 m and a stopping distance of 37.6 m. It assumes a coefficient of friction of 1.0 and a reaction time of 2 seconds.",
+            "why": "Checks the whole stopping distance against the Swiss council's table. The page gets 37.613 m; the table is rounded to 0.1 m."
+          },
+          "sixty": {
+            "title": "From 60 km/h: 14.2 m of braking",
+            "setting": "Dry road, the second car at 60 km/h.",
+            "reads": "Braking distance of a passenger car on a dry road from 60 km/h: 14.2 m.",
+            "why": "Checks the faster car's braking distance. The page gets 14.163 m; the table is rounded to 0.1 m."
+          },
+          "hundred": {
+            "title": "Twice as fast: 39.3 m",
+            "setting": "50 against 100 km/h on a dry road.",
+            "reads": "The BFU's table gives a braking distance of 39.3 m for 100 km/h and 9.8 m for 50 km/h.",
+            "why": "Checks that twice the speed makes four times the braking distance. The page gets 39.341 m."
+          },
+          "thirty": {
+            "title": "30 against 50: not braked at all yet",
+            "setting": "The first car at 30, the second at 50 km/h, 2 s of reaction.",
+            "reads": "Where a car from 30 km/h comes to a standstill after full braking, the car at 50 km/h is still in the reaction phase.",
+            "why": "Checks that nothing is missing from the second car's speed there. The first stands after 20.2 m, the second only brakes after 27.8 m."
+          },
+          "ice": {
+            "title": "Without reaction time, on ice: 33 km/h",
+            "setting": "50 against 60 km/h on ice, reaction time 0.",
+            "reads": "Braking distance equals the speed squared, divided by twice the acceleration of gravity times the coefficient of friction.",
+            "why": "Checks that the road drops out without a reaction time. By hand: √(60² − 50²) = √1100 = 33.166 km/h.",
+            "step": "No source writes the formula like this. The second car brakes over the first one's braking distance, v₁²/(2μg). On the way its squared speed loses 2μg times that distance, which is exactly v₁². What is left is v₂² − v₁²."
+          },
+          "locked": {
+            "title": "Locked on a wet road: 0.64",
+            "setting": "Wet road, locked wheels: 100 % slip.",
+            "reads": "The Magic Formula, with the numbers for wet asphalt: B = 12, C = 2.3, D = 0.82, E = 1.",
+            "why": "Checks the grip at the end of the curve. By hand: 0.82 · sin(2.3 · arctan(arctan 12)) = 0.6372."
+          }
+        }
+      },
+      "symbols": {
+        "brakes_s": "stopping distance",
+        "brakes_sb": "braking distance",
+        "brakes_v": "speed at the start",
+        "brakes_t": "reaction time",
+        "brakes_mu": "grip between tyre and road",
+        "brakes_g": "acceleration of gravity",
+        "brakes_s1": "stopping distance of the first car",
+        "brakes_v1": "speed of the first car",
+        "brakes_v2": "speed of the second car",
+        "brakes_vr": "speed of the second car where the first stands",
+        "brakes_B": "how steeply the curve starts",
+        "brakes_C": "shape of the curve",
+        "brakes_D": "highest grip"
+      }
+    }
+  }
+}

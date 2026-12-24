@@ -1,0 +1,174 @@
+{
+  "experiments": {
+    "electrons": {
+      "at": {
+        "dot": "Des électrons volent un par un vers une plaque percée de deux fentes étroites. Derrière, un film enregistre chaque impact. Chaque électron laisse exactement un point, et personne ne peut prédire où.",
+        "play": "Dix points semblent dus au pur hasard. Après quelques milliers, des franges sont là, alors que chaque électron était seul en route. Fermez une fente, ou placez un détecteur qui trahit le chemin des électrons : les franges disparaissent.",
+        "real": "De telles expériences existent vraiment. Merli, Missiroli et Pozzi en ont fait une en 1974 à Bologne, Tonomura et ses collègues en 1989 chez Hitachi, tous avec un fil chargé à la place de deux fentes. En 2013, Bach et ses collègues ont pris au Nebraska deux vraies fentes, larges de 62 nm et distantes de 272 nm. La page commence avec leurs dimensions. Les expériences de 1989 et de 2013 n’avaient pas de détecteur aux fentes ; il est ici pure théorie."
+      },
+      "view_film": "Le film vu de face, avec un point pour chaque électron",
+      "view_setup": "Source, plaque à deux fentes et film, vus de dessus",
+      "view_chart": "Combien d’électrons sont tombés où, et la probabilité selon la théorie",
+      "view_trick": "1000 électrons par chaque fente séparément et 2000 avec les deux ouvertes, avec les moitiés sombres",
+      "scene": {
+        "source": "Source",
+        "slits": "Fentes, {{nm}} nm",
+        "film": "Film",
+        "way": "1 m",
+        "watcher": "Détecteur"
+      },
+      "play": {
+        "title": "Point par point",
+        "hint": "Quand l’expérience tourne, les électrons arrivent d’abord un par un, puis de plus en plus vite, jusqu’à ce qu’il y en ait {{full}} sur le film. « +1 » et « +100 » en envoient d’autres. Chaque changement expose un nouveau film avec autant d’électrons.",
+        "one": "Envoyer 1 électron",
+        "hundred": "Envoyer 100 électrons",
+        "slits": "Ouvertes",
+        "both": "Les deux fentes",
+        "one_open": "Une seule",
+        "pictures": "Autant d’électrons que sur les images de 1989",
+        "picture": "Film avec {{n}} électrons",
+        "volts": "Tension",
+        "volts_hint": "Elle accélère les électrons. Plus elle est élevée, plus ils sont rapides et plus leur onde est courte.",
+        "spacing": "Écart des fentes",
+        "spacing_hint": "De milieu à milieu. Un nanomètre (nm) est un millionième de millimètre.",
+        "known": "Détecteur : chemin reconnaissable à",
+        "known_hint": "À 0 %, on ne peut que deviner le chemin. À 100 %, le détecteur placé aux fentes trahit à coup sûr par où passe l’électron.",
+        "caption": "Le film de face, large de 2 mm, agrandi. Chaque point est un électron ; tant qu’ils sont peu nombreux, le dernier est jaune.",
+        "chart_caption": "Barres : combien d’électrons sont tombés où. Ligne : la probabilité selon la théorie. Les moitiés claires sont les endroits plus proches du milieu d’une frange claire que de celui d’une frange sombre.",
+        "setup_caption": "De dessus, pas à l’échelle. Les arcs évoquent l’onde avec laquelle la théorie calcule, la courbe près du film la probabilité à chaque endroit.",
+        "bright_tile": "Dans les moitiés claires",
+        "bright_note": "attendu : {{n}} %",
+        "stripe_tile": "Espacement des franges",
+        "contrast_tile": "Contraste des franges",
+        "guess_tile": "Chemin bien deviné",
+        "guess_note": "sur 100 électrons",
+        "wave_tile": "Longueur d’onde",
+        "speed_tile": "Vitesse",
+        "status": {
+          "none": "Le film est vide.",
+          "single": "Il y a 1 électron sur le film, un seul point.",
+          "many": "Il y a {{n}} électrons sur le film, chacun envoyé séparément.",
+          "stripes": "La théorie prévoit des franges tous les {{mm}} mm.",
+          "partly": "Le chemin est en partie reconnaissable. La théorie prévoit des franges tous les {{mm}} mm, avec {{v}} % de leur contraste.",
+          "known": "Le chemin de chaque électron est reconnaissable. La théorie ne prévoit pas de franges.",
+          "one_slit": "Une seule fente est ouverte. La théorie ne prévoit pas de franges.",
+          "fine": "Sur l’image, elles sont trop fines pour être vues."
+        }
+      },
+      "trick": {
+        "apart": "D’abord une seule fente, puis seulement l’autre : {{each}} + {{each}}",
+        "both": "Les deux ouvertes : {{all}}",
+        "dark": "dans les moitiés sombres : {{n}}",
+        "caption": "En haut, deux films superposés, une couleur par fente. En bas, un film avec les deux fentes ouvertes. Les barres en dessous montrent où se trouvent les moitiés sombres."
+      },
+      "model": {
+        "intro": "En 1924, Louis de Broglie proposa qu’à chaque électron correspond une onde. Sa longueur ne dépend que de la quantité de mouvement, c’est-à-dire de la masse multipliée par la vitesse.",
+        "wave": "La longueur d’onde est la constante de Planck divisée par la quantité de mouvement : plus l’électron est rapide, plus elle est courte. La parenthèse est la contribution de la relativité.",
+        "stripes": "Les franges sont plus espacées si l’onde est plus longue ou le film plus loin, et plus serrées si les fentes sont plus écartées.",
+        "numbers": "600 V portent un électron à 14 500 km/s. Sa longueur d’onde est alors de 50 picomètres (pm, millièmes de milliardième de mètre), et sur un film à 1 m les franges sont espacées de 0,18 mm. Avec les 50 000 V de 1989, ce sont 5,4 pm, à 41 % de la vitesse de la lumière. Sans la relativité, l’onde sortirait 2,4 % trop longue.",
+        "sum_intro": "Dans la théorie, un nombre ψ correspond à chacun des deux chemins. La probabilité d’un point est le carré de sa grandeur. Tout dépend de ce que l’on fait d’abord : on additionne les deux nombres, et on n’élève au carré qu’ensuite.",
+        "sum": "Le dernier terme fait les franges. Si les deux nombres sont aussi grands l’un que l’autre et en phase, la probabilité est quatre fois celle d’une seule fente ; en opposition, elle est nulle.",
+        "film": "Sur le film : une large bosse, fixée par la largeur de chaque fente, et dedans les franges avec le contraste V.",
+        "way_intro": "Si l’on peut reconnaître quel chemin prend chaque électron, il n’y a pas de franges. Personne n’a besoin de regarder : il suffit que l’électron laisse une trace à la fente. Entre tout à fait et pas du tout, il y a des degrés.",
+        "way": "Mieux le chemin est reconnaissable (D), plus les franges sont faibles (V). Daniel Greenberger et Allaine Yasin ont établi cette limite en 1988 pour un chemin deviné d’après la préparation, Berthold-Georg Englert en 1996 pour un chemin trahi par un appareil.",
+        "way_numbers": "Si le chemin est reconnaissable à 60 %, on le devine bien dans 80 cas sur 100, et il reste aux franges au plus 80 % de leur contraste. À 90 %, il en reste 44 %. Elles ne disparaissent tout à fait que si le chemin est reconnaissable à coup sûr.",
+        "light": "La lumière fait aussi de telles franges. La page « La double fente » montre comment elles dépendent de la couleur et des fentes."
+      },
+      "computed": {
+        "system": "Le film montré est large de 2 mm et divisé en 2000 cases. Pour chacune, la formule ci-dessus donne une probabilité, et toutes ensemble font 1. Pour chaque électron, un nombre aléatoire décide ensuite dans quelle case il tombe ; un second dit à quelle hauteur.",
+        "draw": "L’électron tombe dans la case où la somme des probabilités dépasse pour la première fois le nombre aléatoire u. Rien des autres électrons n’entre dans ce calcul.",
+        "watcher": "Pour le détecteur, la page prend le meilleur cas, V = √(1 − D²), un détecteur qui ne perturbe pas plus qu’il ne doit. Un moins bon laisserait moins de franges.",
+        "left_out": "Sont laissés de côté l’épaisseur de la plaque et le fait que les vrais électrons ne volent pas tous à la même vitesse ni exactement droit, ce qui brouille les vraies franges. Dans l’expérience de 2013, une lentille électrique agrandissait le motif ; ici, le film est placé à 1 m derrière les fentes. À 600 V, 91 % des électrons tombent sur les 2 mm montrés. Les autres tombent à côté et ne sont pas comptés."
+      },
+      "sweet": {
+        "alone": "Les franges viennent-elles de ce que les électrons se gênent entre eux ? Non. En 1989, il arrivait environ 1000 électrons par seconde. À leur vitesse, cela fait en moyenne 124 km de l’un au suivant, et le trajet de la source à l’écran mesurait 1,5 m. Presque toujours, il y en avait donc au plus un en route.",
+        "both": "Cela tient aux deux fentes. Avec les valeurs de départ de la page, le calcul donne ceci : si une seule est ouverte, la moitié des électrons tombe là où se trouvent, avec les deux, les moitiés sombres : environ 500 sur 1000. Si l’on ouvre la seconde, il en passe deux fois plus, et pourtant il n’en tombe là plus qu’environ 360 sur 2000. Dans la théorie, ce ne sont pas deux électrons qui s’additionnent, mais les deux possibilités d’un seul. Le motif s’appelle interférence.",
+        "argued": "Ce qui est mesuré, ce sont les points et les franges, et la théorie les prédit correctement. Ce qui se passe entre les deux est discuté. Certains disent que la question du chemin n’a pas de sens sans mesure. Selon de Broglie et Bohm, chaque électron passe par une fente, guidé par une onde qui passe par les deux. Dans l’interprétation des mondes multiples, les deux chemins font partie de la réalité. Le motif sur le film est le même pour les trois.",
+        "others": "Les électrons ne sont pas seuls à se comporter ainsi. En 2013, un groupe de Vienne a montré de telles franges avec des molécules de 810 atomes, avec des réseaux au lieu de deux fentes. Leur onde est environ cent fois plus courte que celle d’un électron après 600 V."
+      },
+      "symbols": {
+        "lambda": "longueur d’onde de l’électron",
+        "p": "quantité de mouvement de l’électron",
+        "h": "constante de Planck, 6,626 · 10⁻³⁴ J·s",
+        "U": "tension que l’électron a traversée",
+        "e": "charge de l’électron, 1,602 · 10⁻¹⁹ C",
+        "m": "masse de l’électron, 9,109 · 10⁻³¹ kg",
+        "c": "vitesse de la lumière, 299 792 458 m/s",
+        "s": "distance d’une frange claire à la suivante",
+        "L": "distance des fentes au film, 1 m",
+        "d": "écart des fentes de milieu à milieu",
+        "P": "probabilité d’un point à un endroit",
+        "psi": "ce qu’apporte le chemin par la première et par la seconde fente",
+        "phi": "de combien les deux contributions sont déphasées",
+        "x": "endroit sur le film, depuis le milieu",
+        "a": "largeur d’une fente, 62 nm",
+        "beta": "de combien les bords d’une fente sont déphasés par rapport à son milieu",
+        "V": "contraste des franges, de 0 à 1",
+        "D": "à quel point le chemin est reconnaissable, de 0 à 1",
+        "Pmax": "plus grande et plus petite probabilité, côte à côte",
+        "Pj": "probabilité de la case j",
+        "u": "nombre aléatoire entre 0 et 1",
+        "j": "numéro de la case"
+      }
+    },
+    "checks": {
+      "cases": {
+        "electrons": {
+          "wave": {
+            "title": "600 V : 50 pm",
+            "setting": "Les électrons avec lesquels la page commence, comme dans l’expérience de 2013.",
+            "reads": "Un faisceau d’électrons d’une énergie de 600 eV a une longueur d’onde de De Broglie de 50 pm.",
+            "why": "Vérifie la longueur d’onde avec la valeur de Bach et ses collègues. La page calcule 50,05 pm. La source donne deux chiffres, d’où un écart admis de 1 %."
+          },
+          "stripe": {
+            "title": "Des franges tous les 0,184 mm",
+            "setting": "600 V, les fentes écartées de 272 nm, le film 1 m derrière.",
+            "reads": "À la distance z des fentes, les franges sont espacées de w = z·λ/d.",
+            "why": "Vérifie l’espacement des franges sur le film. À la main : 1 m · 50 pm / 272 nm = 0,184 mm."
+          },
+          "mask": {
+            "title": "Jusqu’au bord du cache : 50 franges",
+            "setting": "Le cache de l’expérience de 2013 : 240 µm derrière les fentes, son bord à 2250 nm du milieu.",
+            "reads": "Les bords du cache sont à 2250 nm du milieu et ne toucheraient que les ordres au-delà du 50ᵉ.",
+            "why": "Vérifie les franges loin du milieu. Jusqu’au bord, la page compte 50,9 franges : la 50ᵉ passe encore, la 51ᵉ non."
+          },
+          "fast": {
+            "title": "50 000 V : 5,4 pm",
+            "setting": "La tension de l’expérience de 1989.",
+            "reads": "λ = h/√(2meV₀·(1 + eV₀/2mc²)), dans l’expérience 0,054 Å, soit 5,4 pm.",
+            "why": "Vérifie la longueur d’onde à grande vitesse, où la relativité compte. La page calcule 5,36 pm ; sans elle, ce seraient 5,48 pm."
+          },
+          "biprism": {
+            "title": "L’expérience de 1989 : des franges tous les 700 nm",
+            "setting": "50 000 V et deux faisceaux qui se rejoignent sous 8 millionièmes de radian, comme depuis deux fentes vues sous cet angle depuis le film. Seule la tension est réglée ici.",
+            "reads": "L’espacement des franges est d = λ/2β. Avec λ = 0,054 Å et 2β = 8 · 10⁻⁶ rad, d = 7000 Å, soit 700 nm.",
+            "why": "Vérifie la même règle avec le fil chargé au lieu de la double fente. La page arrive à 669 nm. L’angle n’est donné qu’à un chiffre, d’où un écart admis d’un peu plus de 6 %."
+          },
+          "known": {
+            "title": "Chemin reconnaissable à 60 % : 80 % de contraste",
+            "setting": "600 V, 272 nm, le détecteur à 60 %.",
+            "reads": "D² + V² ≤ 1 avec V = (I_max − I_min)/(I_max + I_min).",
+            "why": "Vérifie le contraste au milieu du film, la large bosse mise à part. À la main : √(1 − 0,6²) = 0,8. La source donne une limite ; la page prend le meilleur cas, où elle est atteinte."
+          }
+        }
+      },
+      "symbols": {
+        "electrons_lambda": "longueur d’onde de l’électron",
+        "electrons_h": "constante de Planck, 6,626 · 10⁻³⁴ J·s",
+        "electrons_m": "masse de l’électron, 9,109 · 10⁻³¹ kg",
+        "electrons_e": "charge de l’électron, 1,602 · 10⁻¹⁹ C",
+        "electrons_U": "tension",
+        "electrons_c": "vitesse de la lumière",
+        "electrons_s": "espacement des franges",
+        "electrons_L": "distance des fentes au film",
+        "electrons_d": "écart des fentes",
+        "electrons_n": "combien de franges jusqu’au bord",
+        "electrons_b": "bord du cache, depuis le milieu",
+        "electrons_z": "distance des fentes au cache",
+        "electrons_beta": "angle entre les deux faisceaux",
+        "electrons_D": "à quel point le chemin est reconnaissable",
+        "electrons_V": "contraste des franges"
+      }
+    }
+  }
+}

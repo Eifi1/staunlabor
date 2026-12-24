@@ -1,0 +1,152 @@
+{
+  "experiments": {
+    "powerline": {
+      "at": {
+        "line": "À gauche une centrale, à droite une petite ville, entre les deux trois fils nus. La ville a besoin de 10 mégawatts, la ligne mesure 50 km. Vous choisissez la tension à laquelle le courant part en voyage. La lueur des fils montre la chaleur qu’ils dégagent ; sur une vraie ligne, on ne la voit pas.",
+        "levels": "Le réseau suisse a quatre niveaux de tension : 380 et 220 kV pour les longues distances, en dessous 36 à 150 kV, puis 1 à 36 kV, et moins de 1 kV pour les maisons. Entre les niveaux se trouvent des transformateurs. 400 V entre deux fils, c’est 230 V à la prise.",
+        "history": "En 1891, le courant triphasé a parcouru pour la première fois une longue distance : 175 km de Lauffen-sur-le-Neckar à Francfort, sous environ 16 000 V. Il y alluma 1060 lampes. Avec les 54 V de la machine de Lauffen, dans ce modèle, pas même 10 W ne seraient passés par les mêmes fils, moins que ce que demandait une seule de ces lampes."
+      },
+      "view_scene": "Une centrale, une ligne sur trois pylônes et une petite ville ; dessous, une bande avec la part qui arrive",
+      "view_chart": "La part perdue selon la tension",
+      "view_trick": "Les sections des fils pour quatre tensions, à côté d’une personne",
+      "play": {
+        "title": "Envoyer le courant en voyage",
+        "hint": "Choisissez une tension et regardez ce qui arrive. Les curseurs changent aussi la ville et la ligne.",
+        "caption": "La lueur autour des fils montre la chaleur par mètre, la plus forte à partir de 49 W. La bande partage ce que fournit la centrale. Les pylônes grandissent avec la tension, mais pas à l’échelle.",
+        "station": "Centrale",
+        "town": "Ville",
+        "dark": "sombre",
+        "band_arrives": "arrive : {{share}} %",
+        "band_heat": "chauffe l’air : {{share}} %",
+        "band_dead": "Autant de puissance ne passe pas",
+        "voltage": "Tension à la centrale",
+        "voltage_hint": "Entre deux des trois fils. À la maison, c’est 0,4 kV ; 16, 110 et 380 kV se trouvent dans les trois niveaux au-dessus.",
+        "power": "Puissance pour la ville",
+        "power_hint": "À titre de comparaison : toute la Suisse a consommé 6600 MW en moyenne en 2025.",
+        "length": "Longueur de la ligne",
+        "length_hint": "Deux fois plus long, c’est deux fois plus de résistance.",
+        "wire": "Aluminium par fil",
+        "wire_hint": "Le fil de cette page a 243 mm² d’aluminium autour d’une âme en acier. Deux fois plus d’aluminium, c’est deux fois moins de résistance.",
+        "lost": "Perdu en route",
+        "current": "Courant par fil",
+        "arriving": "Tension à la ville",
+        "heat": "Chaleur par mètre de fil",
+        "limit": "Il arrive au plus",
+        "ohms": "Résistance par fil",
+        "bird": "Entre les pattes de l’oiseau",
+        "never": "N’arrive pas",
+        "status": {
+          "arrives": "La ville reçoit ses {{power}}. En route, {{lost}} se perdent en chaleur, soit {{share}} % de ce que fournit la centrale.",
+          "hot": "La ville reçoit ses {{power}}, et {{share}} % se perdent en route. Mais chaque mètre de fil dégage {{heat}} W de chaleur. La fiche technique admet au plus {{most}} W pour le fil de cette page.",
+          "dead": "À {{volts}}, au plus {{limit}} passent par la ligne, quoi que fournisse la centrale. La ville a besoin de {{power}} et reste dans le noir."
+        }
+      },
+      "chart": {
+        "caption": "La part de la puissance de la centrale que prend la ligne quand seule la tension change. Dans la zone grise, la puissance demandée n’arrive pas ; à son bord, la moitié se perd. La tension est tracée de sorte que chaque multiplication par dix a la même largeur.",
+        "axis_lost": "perdu en %",
+        "axis_volts": "tension en kV",
+        "dead": "n’arrive pas"
+      },
+      "sweet": {
+        "trick": "Avec une tension dix fois plus élevée, un dixième du courant suffit pour la même puissance. La chaleur du fil croît avec le carré du courant : il en reste un centième. Qui ne veut pas élever la tension doit épaissir les fils : pour ne perdre que 5 % à 400 V, la ligne de cette page aurait besoin de trois barres d’aluminium de 1,56 m d’épaisseur chacune.",
+        "caption": "L’épaisseur que devrait avoir chacun des trois fils pour perdre 5 % sur 50 km à 10 MW. La personne mesure 1,70 m, à la même échelle. Les deux points de droite sont dessinés trop grands ; sinon, on ne les verrait pas.",
+        "instead": "À 16 kV, 39 mm suffisent, à 110 kV 5,7 mm, à 380 kV 1,6 mm : dix fois plus de tension, un fil dix fois plus fin. Les vraies lignes de 380 kV en profitent pour transporter davantage. Dans ce modèle, 300 MW sur 100 km perdent 2,5 % dans le fil de cette page ; à 110 kV, il en arriverait au plus 255 MW.",
+        "down": "Ce sont les transformateurs qui le permettent : ils élèvent la tension à la centrale et l’abaissent en plusieurs étapes avant les maisons. Cela ne va pas sans aucune perte. En Suisse, selon l’Office fédéral de l’énergie, 4,3 des 62,3 milliards de kilowattheures ont été perdus en 2025 dans le transport et la distribution, environ 7 %."
+      },
+      "model": {
+        "intro": "La puissance est la tension fois le courant. Mais pour la chaleur du fil, seul le courant compte. Le courant triphasé passe par trois fils ; U est la tension entre deux d’entre eux, d’où la racine de 3.",
+        "heat": "Dans chacun des trois fils naît la chaleur I²R. En tout, c’est la résistance fois le carré de la puissance divisée par la tension. La formule suppose que presque toute la tension arrive.",
+        "heat_numbers": "50 km du fil de cette page ont 5,94 Ω. Pour 10 MW à 110 kV, il passe 53 A, et 50 kW deviennent chaleur, soit 0,49 %. À 380 kV, c’est 4,1 kW, soit 0,041 %.",
+        "limit_intro": "À basse tension, l’hypothèse ne tient plus. Le fil a lui-même besoin de tension, il en arrive donc moins, la ville tire plus de courant pour sa puissance, et celui-ci demande encore plus de tension. Cela ne va que jusqu’à une limite.",
+        "limit": "Il n’arrive pas plus de puissance, quoi que fournisse la centrale. À la limite, la moitié se perd. C’est le théorème du transfert maximal de puissance, avec la ligne comme résistance interne.",
+        "limit_numbers": "À 400 V, cela fait 6,7 kW sur cette ligne, à 16 kV 10,8 MW. C’est pourquoi 16 kV suffisent tout juste à la ville, et 37 % se perdent. En dessous de 15,4 kV, elle reste dans le noir.",
+        "bird_intro": "Et l’oiseau sur le fil ? Ses pattes sont presque à la même tension. Entre elles, il n’y a que ce que le courant demande sur ce court morceau de fil.",
+        "bird": "La tension entre les pattes est le courant fois la résistance du fil entre elles.",
+        "bird_numbers": "Avec 5 cm entre les pattes, c’est 0,31 millivolt pour 110 kV sur la ligne. Même avec 645 A, le maximum de la fiche technique, c’est 3,8 millivolts. Pour un oiseau, toucher à la fois deux fils de tensions différentes peut être mortel.",
+        "higher": "Pourquoi pas encore plus haut ? Seul l’air isole les fils nus, et plus de tension demande plus de distance, donc des pylônes plus hauts. De plus, l’air au contact du fil se met à conduire, il grésille et coûte de la puissance : c’est l’effet couronne. Pour une ligne de 765 kV et 1000 MW, l’exploitant American Electric Power indiquait 4,4 MW de chaleur dans le fil sur 100 miles, et 6,4 MW d’effet couronne en moyenne annuelle. Plusieurs fils côte à côte au lieu d’un seul le réduisent."
+      },
+      "computed": {
+        "system": "Rien n’est simulé pas à pas. La centrale tient sa tension, la ville prend sa puissance, et chaque fil entre les deux est une résistance. Il en découle une équation du second degré pour la tension qui arrive.",
+        "arriving": "Des deux solutions, c’est celle de la tension la plus haute qui vaut ; l’autre donnerait la même puissance avec plus de courant et plus de pertes. Si le nombre sous la racine est négatif, la puissance n’arrive pas. La part 1 − Uᵣ/U de la puissance de la centrale se perd.",
+        "needed_intro": "Pour l’image de l’astuce, on retourne le calcul : quelle section maintient la perte à une part fixée ?",
+        "needed": "La section croît avec la longueur et la puissance et diminue avec le carré de la tension. La résistivité vient de la fiche technique : 0,1188 Ω/km fois 243,05 mm², cela fait 28,9 Ω·mm²/km.",
+        "left_out": "Laissé de côté : que, pour le courant alternatif, une ligne est aussi une bobine et un condensateur, ce qui limite souvent les longues lignes avant leur résistance ; l’effet couronne ; les pertes des transformateurs ; qu’un fil chaud conduit moins bien et que le courant alternatif se presse au bord des fils épais ; que les vraies lignes de 380 kV ont le plus souvent plusieurs fils par phase. Les 10 MW, les 50 km, les 5 % et les 5 cm entre les pattes sont le choix de cette page."
+      },
+      "symbols": {
+        "I": "courant dans un fil",
+        "P": "puissance dont la ville a besoin",
+        "U": "tension entre deux fils à la centrale",
+        "Ph": "chaleur des trois fils",
+        "R": "résistance d’un fil",
+        "Pmax": "plus grande puissance qui peut arriver",
+        "dU": "tension entre les pattes",
+        "r": "résistance d’un mètre de fil",
+        "a": "distance entre les pattes",
+        "Ur": "tension entre deux fils à la ville",
+        "A": "section de l’aluminium d’un fil",
+        "rho": "résistivité de l’aluminium",
+        "L": "longueur de la ligne",
+        "v": "part perdue de la puissance de la centrale, ici 0,05"
+      }
+    },
+    "checks": {
+      "cases": {
+        "powerline": {
+          "rail": {
+            "title": "Une vraie ligne de 765 kV : 4,4 MW",
+            "setting": "1000 MW sur 100 miles (161 km) à 765 kV, quatre fils du type Rail par phase.",
+            "reads": "American Electric Power indique pour cette ligne, à 1000 MW, 4,4 MW de pertes résistives sur 100 miles, et 6,4 MW d’effet couronne en plus. Un fabricant donne pour le fil 0,05988 Ω/km à 20 °C.",
+            "why": "Vérifie la chaleur du fil avec le chiffre d’un exploitant de réseau. À la main : 2,41 Ω · (1000 MW / 765 kV)² = 4,1 MW. La page est 6 % plus bas, car elle prend un fil à 20 °C et du courant continu ; un vrai fil est plus chaud et perd davantage."
+          },
+          "square": {
+            "title": "Deux fois la tension, un quart de la chaleur",
+            "setting": "La ligne de cette page à 220 kV, comparée à 110 kV.",
+            "reads": "Les pertes sont proportionnelles au carré du courant. Diviser le courant par deux divise par quatre l’énergie perdue dans le conducteur.",
+            "why": "Vérifie le carré. La page trouve 4,03, car à 110 kV il arrive un peu moins de tension et le courant est un peu plus que doublé."
+          },
+          "half": {
+            "title": "À la limite, la moitié se perd",
+            "setting": "La ligne de cette page à 15,4 kV, la plus basse tension à laquelle 10 MW arrivent encore.",
+            "reads": "Pour tirer le plus de puissance d’une source à résistance interne, la résistance de la charge doit être égale à celle de la source.",
+            "why": "Vérifie la part perdue à la limite. Si la ligne et la ville sont des résistances égales, chacune reçoit la moitié : 50 %."
+          },
+          "socket": {
+            "title": "À 400 V : 6,73 kW au plus",
+            "setting": "La ligne de cette page à 400 V, comme à la maison.",
+            "reads": "Le fabricant donne pour le fil 240/40 0,1188 Ω/km à 20 °C. Une charge reçoit le plus de puissance quand sa résistance est égale à celle de la source.",
+            "why": "Vérifie la limite à la tension de la maison. À la main : (400 V / 2)² / 5,94 Ω = 6,73 kW.",
+            "step": "Le théorème dit seulement quand la puissance est la plus grande. La ville a alors la moitié de la tension, 200 V, et une résistance de 5,94 Ω. Avec la tension entre deux fils, la même formule vaut pour le courant triphasé."
+          },
+          "lauffen": {
+            "title": "De Lauffen à Francfort en 1891 : 3,45 kW dans les fils",
+            "setting": "58 kW sur 175 km à 16 kV par des fils de cuivre de 4 mm, qui conduisent aussi bien que 21,6 mm² d’aluminium.",
+            "reads": "Selon Emil Huber, la tension moyenne était de 16 000 V. À Lauffen, volts fois ampères donnaient 80 500 W, et à Francfort 1060 lampes brûlaient avec 58 000 W : un rendement de 72 %. Mais le courant et la tension étaient décalés, il entrait donc moins ; Huber estimait le rendement plus élevé d’environ 5 %. Le fil de cuivre avait 4 mm d’épaisseur.",
+            "why": "Vérifie l’équation du second degré par un autre chemin : on calcule tour à tour le courant et la chute de tension jusqu’à ce qu’ils ne changent plus.",
+            "step": "Les fils ont 234 Ω chacun ; on suppose que les 16 000 V étaient entre deux fils. Seuls 3,45 kW restent dans les fils. Entre Lauffen et Francfort, il manquait au plus 22,5 kW ; le reste s’est donc perdu ailleurs, et cette page ne le calcule pas."
+          },
+          "bird": {
+            "title": "L’oiseau sur la ligne de 110 kV : 0,31 mV",
+            "setting": "La ligne de cette page à 110 kV, un oiseau avec 5 cm entre les pattes.",
+            "reads": "Ce n’est pas l’oiseau qui a une résistance négligeable, c’est le fil. Le courant continue par le fil ; presque rien ne fait le détour par l’oiseau.",
+            "why": "Vérifie la tension entre les pattes. À la main : 52,5 A · 0,1188 Ω/km · 5 cm = 0,312 mV. Sur la page, il passe 0,5 % de courant en plus, car les 110 kV n’arrivent pas tout à fait.",
+            "step": "La source ne donne pas de formule. C’est la loi d’Ohm pour le morceau de fil entre les pattes ; les 5 cm sont le choix de cette page."
+          }
+        }
+      },
+      "symbols": {
+        "powerline_I": "courant dans un fil",
+        "powerline_P": "puissance dont la ville a besoin",
+        "powerline_U": "tension entre deux fils à la centrale",
+        "powerline_Ph": "chaleur des trois fils",
+        "powerline_R": "résistance d’un fil",
+        "powerline_Pmax": "plus grande puissance qui peut arriver",
+        "powerline_dU": "tension entre les pattes",
+        "powerline_r": "résistance d’un mètre de fil",
+        "powerline_a": "distance entre les pattes",
+        "powerline_v": "part perdue de la puissance de la centrale",
+        "powerline_U1": "la tension la plus basse, 110 kV",
+        "powerline_U2": "la tension la plus haute, 220 kV"
+      }
+    }
+  }
+}

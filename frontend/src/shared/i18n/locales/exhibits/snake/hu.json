@@ -1,0 +1,146 @@
+{
+  "experiments": {
+    "snake": {
+      "at": {
+        "row": "Hatvan kocka, feldobva és hosszú sorba rakva: egy kígyó. Induljon az első hat egyikéről, olvassa le a pöttyeit, és lépjen annyi kockát előre. Ott olvassa le újra, és lépjen tovább, amíg a következő lépés túl nem futna a soron: az az utolsó kockája.",
+        "other": "Valaki más az első hat közül egy másikról indul, és ugyanígy számol. Szinte mindig az Ön utolsó kockáján ér véget.",
+        "trick": "Így egy bűvész meg tudja nevezni az utolsó kockáját anélkül, hogy tudná, honnan indult: ő maga az első kockától számol."
+      },
+      "view": "A kockák sora kígyóként lerakva, a fejtől bal felül, minden kocka a pöttyeivel; az utak ugrásai ívekként, minden út utolsó kockája bekarikázva, a kocka, ahol minden út találkozik, kiemelve",
+      "play": {
+        "title": "Dobás és számolás",
+        "hint": "Jelölje be azokat a kockákat az első {{count}} közül, amelyekről az utak indulnak, vagy kattintson rájuk a sorban; minden út ugrásról ugrásra rajzolódik ki. Az „Új sor” a következő sort dobja; tíz, száz vagy ezer további sor megszámolja, milyen gyakran érnek az utak ugyanazon a kockán véget. Ugyanazok a sorok mindig ugyanúgy esnek.",
+        "starts": "Indulás a kockáról",
+        "all": "Mind a(z) {{count}}",
+        "new": "Új sor",
+        "throw": "{{batch}} sor dobása",
+        "caption": "A sorozat {{row}}. sora: {{dice}} kocka a fejtől bal felül, az indulások az első {{count}} kockán. Ívek: minden út ugrásai; bekarikázva: az utolsó kockák; kiemelve: ahol minden út találkozik. Vázlatos.",
+        "status_one": "{{row}}. sor: a(z) {{start}}. kockától induló út a(z) {{last}}. kockán ér véget.",
+        "status_met": "{{row}}. sor: a(z) {{starts}}. kockától induló utak a(z) {{meet}}. kockán találkoznak, és mind a(z) {{last}}. kockán érnek véget.",
+        "status_apart": "{{row}}. sor: a(z) {{starts}}. kockától induló utak {{count}} különböző kockán érnek véget: {{lasts}}.",
+        "expected": "Pontosan kiszámítva egy ilyen hosszú sorra: annak a valószínűsége, hogy a bejelölt kockáktól induló utak ugyanazon a kockán érnek véget, és hogy mind a(z) {{count}} indulás útjai így tesznek."
+      },
+      "figures": {
+        "rows": "Dobott sorok",
+        "together": "Sorok egyetlen utolsó kockával",
+        "share": "A sorok aránya (%)",
+        "chance": "Valószínűség, ezek az indulások (%)",
+        "all": "Valószínűség, mind a(z) {{count}} indulás (%)"
+      },
+      "length": {
+        "title": "A sor hossza",
+        "hint": "Annak valószínűsége, hogy az utak ugyanazon a kockán érnek véget, a sorban lévő kockák számának függvényében: a bejelölt kockáktól és mind a(z) {{count}} indulástól. Szaggatott: a beállított sor.",
+        "these": "Bejelölt kockák",
+        "all": "Mind a(z) {{count}} indulás",
+        "dice": "Kockák a sorban",
+        "value": "Egy kockán ér véget (%)",
+        "now": "ez a sor"
+      },
+      "change": {
+        "title": "A kígyó módosítása",
+        "hint": "Hosszabbítsa vagy rövidítse meg a sort, vagy vegyen más kockákat. A hosszabb sor megtartja a kockáit, és a farkánál újakat kap.",
+        "dice": "Kockák a sorban",
+        "die": "Kocka",
+        "die_option": "k{{sides}}",
+        "status": "Egy út átlagosan {{mean}} kockát lép; az utak az első {{count}} kockáról indulnak."
+      },
+      "model": {
+        "intro": "Két út, amely ugyanarra a kockára érkezik, onnantól ugyanazokat a pöttyöket olvassa le: együtt haladnak tovább, ugyanahhoz az utolsó kockához. Csak az számít tehát, hogy találkoznak-e, mielőtt a sor véget ér.",
+        "step": "Egy út annyit lép, amennyit a kockája mutat, átlagosan a lapok átlagát: hatoldalú kockánál 3,5 kockát.",
+        "hop": "Amíg nem találkoznak, a hátsó út lép következőként. Az előtte lévő hat kocka egyikére érkezik, mindegyikre egyforma eséllyel, és az elülső út ezek egyikén áll: minden ilyen lépés 1/6 valószínűséggel éri utol, bármi történt is előtte.",
+        "landing": "Annak valószínűsége, hogy egy út egy adott kockára érkezik, gyorsan beáll az átlagos lépés reciprokára: egy út hét kockából kettőre érkezik.",
+        "numbers": "Egy hatvan kockás sorban két út együtt körülbelül 2 · 60/3,5 ≈ 34 lépést tesz, mindegyik a maga 1/6 valószínűségével. Az 1. és az 5. kockától induló utak 99,6 % valószínűséggel érnek véget ugyanazon a kockán, mind a hat 99,1 %-kal. Húsz kockás sorban mind a hat csak 58,8 %-kal, harminc kockásban 83,8 %-kal.",
+        "fade": "A sorban elég messze minden további kocka ugyanazzal a tényezővel szorozza meg annak valószínűségét, hogy az utak külön maradnak: hatoldalú kockáknál 0,908-cal, így 7,2 kockánként feleződik."
+      },
+      "symbols": {
+        "step": "átlagos lépés: hány kockát halad előre átlagosan egy út",
+        "a": "a kocka által mutatott pöttyök",
+        "s": "a kocka lapjai",
+        "hop": "annak valószínűsége, hogy egy lépés a másik út kockájára érkezik",
+        "u": "annak valószínűsége, hogy az első kockától induló út az n. kockára érkezik",
+        "n": "a kocka helye a sorban",
+        "q": "annak valószínűsége, hogy az utak nem mind ugyanazon a kockán érnek véget",
+        "N": "kockák a sorban",
+        "alpha": "az ütem, amellyel ez a valószínűség csökken, kockánként",
+        "C": "az indulások által meghatározott tényező"
+      },
+      "computed": {
+        "system": "Itt semmi sem mozog differenciálegyenlet szerint. Az oldal pontosan számítja ki a valószínűséget, egy Markov-lánccal az utak közötti távolságokon (Lagarias, Rains és Vanderbei bakugrás-láncával): állapota az, hogy az egyes utak mennyivel járnak a leghátsó előtt, és hány kocka van még a legelső előtt.",
+        "chain": "Két útra: a hátsó a = 1 … s kockát lép, mindegyiket 1/s valószínűséggel. A másik kockájára: eggyé válnak. Előtte: a távolság csökken. Azon túl: most a másik van hátul, és az elülső előtt kevesebb kocka van; a sor végén túli lépés végleg külön hagyja az utakat, ezt számolja az utolsó tag.",
+        "q": "annak valószínűsége, hogy a két út soha nem érkezik ugyanarra a kockára",
+        "d": "távolság: hány kockával jár elöl az elülső út",
+        "m": "kockák, amelyek még az elülső út előtt vannak",
+        "a": "annak a kockának a pöttyei, amelyen a hátsó út áll",
+        "s": "a kocka lapjai",
+        "many": "Több út esetén az állapot a távolságaik halmaza: hatoldalú kockákkal hat indulásnál legfeljebb 2⁵ = 32 halmaz, tizenkettőnél 2¹¹. Egy kocka, amelyen még egy út sem állt, friss, tisztességes dobás, ezért a lánc pontos. A külön maradás valószínűségét önmagában számítja ki, nem egy mínusz a találkozás valószínűségeként: így ott is megtartja a számjegyeit, ahol parányi.",
+        "random": "A sorokat egy kezdőértékes véletlenszám-generátor adja (Mulberry32, 32 bites egész számokon). A sorozat k. sorát a kezdőérték plusz k-val dobja, kockáit sorban. Ugyanaz a kezdőérték ugyanazt a sort adja az Ön böngészőjében, az oldal számítómotorjában és a tesztjeiben.",
+        "face": "A generátor i. számából lesz az i. kocka pöttyszáma.",
+        "ai": "az i. kocka pöttyei",
+        "ui": "a véletlenszám-generátor i. száma, 0-tól 1 alattig",
+        "check": "Az oldal tesztjei néhány kockából álló minden lehetséges sort ledobnak, és egész számokban megszámolják, milyen gyakran érnek az utak együtt véget; a láncot a cikk 1-től 10-ig értékű kártyákra vonatkozó táblázataihoz, a dobott sorokat pedig a pontos valószínűséghez mérik, három standard hibán belül. A számítás az Ön böngészőjében fut, ugyanazokkal a képletekkel, mint az oldal számítómotorjában.",
+        "left_out": "Kimaradt: a nem tisztességesen eső vagy nem sorrendben lerakott kockák, és a látogató, aki elszámolja magát. És egy valódi kártyapakli, amelynek lapjai nem függetlenek egymástól, mint a kockák: 52 lapra a cikk egy százaléknál kisebb különbséget talál."
+      },
+      "sweet": {
+        "trick": "A trükk: ez egy kártyatrükk, Martin Kruskalé. Egy néző titokban kiválasztja egy megkevert pakli első lapjainak egyikét, és a lapok értéke szerint számol végig a paklin; a bűvész is számol, az első laptól, és megnevezi a néző utolsó lapját. Igaza lesz, mert a két út szinte mindig találkozik. Az első lappal kezdeni a legjobb választása.",
+        "magician": "A bűvész eltalálja (%)",
+        "landing": "Az 1. kockától induló út az utolsó kockán ér véget (%)",
+        "factor": "Külön maradás, tényező kockánként",
+        "halving": "Ennyi kockánként feleződik",
+        "cards": "Tízoldalú kockákkal egy 52 kockás sor egy 1-től 10-ig értékű lapokból álló 52 lapos paklinak felel meg: ott a bűvész az esetek 15,1 %-ában téved, ahogy Lagarias, Rains és Vanderbei kiszámították. Hatoldalú kockákkal, hatvan kockás sorban az esetek 99,7 %-ában eltalálja: minél rövidebbek a lépések, annál hamarabb találkoznak az utak.",
+        "chart_hint": "Annak valószínűsége, hogy a bűvész téved, a sor hosszának függvényében, logaritmikusan, minden kockára. Egyenesek: a valószínűség minden kockával ugyanazzal a tényezővel csökken, annál lassabban, minél nagyobb a kocka.",
+        "misses": "A bűvész téved",
+        "halves": "Négy lappal 3,4 kockánként feleződik, hattal 7,2-enként, nyolccal 12,4-enként, tízzel 19,0-enként, tizenkettővel 27,0-enként: nagyjából a lapok számának négyzetével.",
+        "last": "Az első kockától induló út pedig hétből csak kétszer ér véget pontosan a sor utolsó kockáján: aki a fejtől számol, többnyire túllő a farkon. Vágja el a sort az utolsó kockája után, és számoljon újra egy másik indulástól: most a számolás pontosan a végén jön ki, valahányszor az új út találkozik a régivel – vagyis szinte mindig."
+      }
+    },
+    "checks": {
+      "cases": {
+        "snake": {
+          "landing": {
+            "title": "Egy út hét kockából kettőre érkezik",
+            "setting": "Hatvan hatoldalú kockából álló sor; az első kockától induló út.",
+            "reads": "Egy kocka átlagosan 3,5 pöttyöt mutat, így egy út lépésenként 3,5 kockát halad, és a sorban messze 1/3,5 = 2/7 valószínűséggel érkezik egy adott kockára.",
+            "why": "Az oldal valószínűségét ellenőrzi, hogy az első kockától induló út a sor utolsó kockájára érkezik: a hatvanadik kockánál 0,2857142873, 5,5 milliárdoddal 2/7 felett. Egy rosszul számolt lépés vagy egy kihagyott lap elmozdítaná.",
+            "step": "A források megadják egy kocka átlagát, 3,5-öt, és a megújulási tételt: a t és t + h közötti érkezések várható száma h/μ-höz tart, ahol μ az átlagos lépés. h = 1 esetén ez az egy kockára érkezés valószínűsége, 1/3,5."
+          },
+          "cards": {
+            "title": "A kártyatrükk 1-től 10-ig értékű lapokkal",
+            "setting": "52 tízoldalú kockából álló sor: egy 52 lapos pakli véletlen, 1-től 10-ig terjedő értékekkel.",
+            "reads": "A bűvész az első laptól számol, a néző az első tíz egyikétől, véletlenszerűen választva. Lagarias, Rains és Vanderbei pontosan kiszámították, milyen gyakran érnek véget különböző lapokon: 0,150944.",
+            "why": "Az egész láncot egy máshol kiszámított értékhez méri: az oldal 0,1509440-et ad, a táblázat utolsó jegyének fél egységén belül."
+          },
+          "rows": {
+            "title": "Tízezer sor",
+            "setting": "Hatvan hatoldalú kocka, utak az 1. és 2. kockától, 10 000 sor az 1975-ös kezdőértéktől.",
+            "reads": "A két útra vonatkozó bakugrás-lánc megadja annak valószínűségét, hogy ugyanazon a kockán érnek véget: p = 99,650 %. Az oldal által dobott R sor aránya √(p·(1 − p)/R) standard hibával szóródik p körül.",
+            "why": "Az oldal által dobott sorokat ellenőrzi: a 10 000-ből 9973-ban érnek az utak együtt véget, 99,73 %, 1,4 standard hibával p felett. Három a megengedett, p 0,18 %-a. Az a generátor, amely egyes lapokat előnyben részesítene, itt elbukna.",
+            "step": "A cikk bakugrás-lánca a hátsó bábut egy lap értékével lépteti előre, mindegyiket 1/B valószínűséggel, amíg a kettő egy lapon nem áll; két útra egy hatvan kockás sorban p-t adja. Egy sor 1-et számít, ahol az utak együtt érnek véget, különben 0-t: átlag p, szórás √(p·(1 − p)); R sor arányának standard hibája √(p·(1 − p)/R). Háromnál többel csak nagyjából ezerből háromszor tér el."
+          },
+          "rate": {
+            "title": "Milyen gyorsan csökken a külön maradás valószínűsége",
+            "setting": "Hatoldalú kockák, két út, hosszú sor.",
+            "reads": "A külön maradás valószínűsége exp(−αN) szerint csökken. A cikk α-t α⁺ = 0,0901 és α⁻ = 0,1192 közé szorítja, ezek két egyenletének gyökei B = 6 esetén.",
+            "why": "A valószínűséget ellenőrzi a sorban messze: az oldal α-ja, 0,0961, a korlátok között van. Az a lánc, amely túl gyakran vagy túl ritkán hagyná találkozni az utakat, kívül esne.",
+            "step": "4.1. tétel: a valószínűség exp(−αN) szerint csökken. A (4.13) P⁺ és P⁻ közé helyezi, amelyek a 4.2. tétel szerint exp(−α⁺N) és exp(−α⁻N) szerint csökkennek; α tehát α⁺ és α⁻ között van. Az eset a középpontjukat veszi, 0,1047-et, és a távolságuk felét engedi meg, 13,9 %-ot."
+          }
+        }
+      },
+      "symbols": {
+        "snake_mu": "az átlagos lépés: hány kockát halad előre átlagosan egy út",
+        "snake_eyes": "a kocka által mutatott pöttyök, 1-től 6-ig",
+        "snake_renewal": "azoknak a kockáknak a várható száma, amelyekre az út a t. kockáig érkezik",
+        "snake_die": "a kocka helye a sorban",
+        "snake_miss": "annak valószínűsége, hogy a bűvész rossz utolsó lapot nevez meg",
+        "snake_q": "annak valószínűsége, hogy az 52 lap közül az 1. és a j. laptól induló utak különböző lapon érnek véget",
+        "snake_start": "a lap, amelyről a néző indul, az első tíz egyike",
+        "snake_share": "az R sor közül azok aránya, amelyekben az utak ugyanazon a kockán érnek véget",
+        "snake_together": "sorok, amelyekben az utak ugyanazon a kockán érnek véget",
+        "snake_rows": "dobott sorok",
+        "snake_p": "annak valószínűsége, hogy az utak ugyanazon a kockán érnek véget",
+        "snake_error": "az arány standard hibája",
+        "snake_alpha": "az ütem, amellyel a külön maradás valószínűsége csökken, kockánként",
+        "snake_bounds": "a cikk korlátai erre az ütemre, B = 6 esetén"
+      }
+    }
+  }
+}

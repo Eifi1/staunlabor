@@ -1,0 +1,143 @@
+{
+  "experiments": {
+    "circuit": {
+      "at": {
+        "build": "Auf dem Tisch stehen ein Kondensator, eine grosse Spule auf einem geschlossenen Eisenkern, eine Batterie, ein Umschalter und ein Strommesser, dessen Nullpunkt in der Mitte liegt.",
+        "swing": "Steht der Schalter auf der Batterie, lädt sie den Kondensator. Legt man ihn zur Spule um, entlädt sich der Kondensator über sie: Der Zeiger schlägt zur einen Seite aus, kehrt durch null zur anderen und wieder zurück, etwa einmal pro Sekunde, jedes Mal etwas weniger weit, rund zehn Sekunden lang.",
+        "origin": "Ein klassischer Versuch aus dem Physikunterricht, hier so gross gebaut, dass man dem Zeiger zusehen kann."
+      },
+      "view": "Der Schwingkreis als Schaltbild: Batterie, Umschalter, Kondensator, Spule mit Eisenkern, Widerstand und Strommesser",
+      "twin": "Das Federpendel, das genau gleich schwingt: Wie weit der Klotz ausgelenkt ist, zeigt die Ladung des Kondensators",
+      "play": {
+        "title": "Laden und umschalten",
+        "hint": "Der Kondensator ist geladen. Legen Sie den Schalter zur Spule um und sehen Sie dem Zeiger zu. Das Federpendel darunter folgt derselben Gleichung.",
+        "throw": "Umschalten",
+        "recharge": "Neu laden",
+        "charged": "Der Kondensator ist auf {{voltage}} V geladen; der Schalter steht auf der Batterie.",
+        "caption": "Oben der Schwingkreis, der Strommesser mit ±{{range}} mA Messbereich; unten das Federpendel mit der Masse L, der Federhärte 1/C und der Reibung R.",
+        "energy": "Wo die Energie steckt",
+        "capacitor": "im Kondensator",
+        "coil": "in der Spule",
+        "heat": "zu Wärme geworden",
+        "time": "Zeit",
+        "current": "Strom",
+        "voltage": "Spannung am Kondensator"
+      },
+      "change": {
+        "title": "Den Schwingkreis umbauen",
+        "hint": "Ändern Sie Spule, Kondensator, Widerstand und Batterie. Danach ist der Kondensator neu geladen und der Schalter steht wieder auf der Batterie.",
+        "inductance": "Spule (Induktivität)",
+        "inductance_hint": "Je mehr Windungen und je mehr Eisen im Kern, desto grösser. Beim Exponat 200 H.",
+        "capacitance": "Kondensator (Kapazität)",
+        "capacitance_hint": "Beim Exponat 125 µF. Vierfache Kapazität, doppelte Schwingungsdauer.",
+        "resistance": "Widerstand im Kreis",
+        "resistance_hint": "Beim Exponat vor allem der Draht der Spule: 90 Ω. Ein Zusatzwiderstand macht ihn grösser.",
+        "voltage": "Batterie",
+        "voltage_hint": "Sie ändert nur, wie weit der Zeiger ausschlägt, nicht wie schnell er schwingt.",
+        "swings": "Der Strom schwingt.",
+        "critical": "Grenzfall: Der Strom kehrt gerade nicht mehr um.",
+        "creeps": "Zu viel Widerstand: Der Strom fliesst einmal und kriecht zurück, ohne umzukehren."
+      },
+      "figures": {
+        "period": "Schwingungsdauer",
+        "swings": "Ausschläge über ⅒",
+        "peak": "Stärkster Strom",
+        "quality": "Güte",
+        "critical": "Grenzwiderstand"
+      },
+      "chart": {
+        "time": "Zeit nach dem Umschalten",
+        "current": "Strom",
+        "energy": "Energie",
+        "capacitor": "im Kondensator",
+        "coil": "in der Spule",
+        "left": "zusammen",
+        "energy_hint": "Die Energie wandert zwischen Kondensator und Spule hin und her, zweimal pro Schwingung; was zusammen fehlt, ist im Draht zu Wärme geworden. Für den Aufbau, den Sie oben eingestellt haben."
+      },
+      "model": {
+        "intro": "Der Kondensator speichert Ladung: Je mehr darauf sitzt, desto höher seine Spannung. Die Spule wehrt sich gegen jede Änderung des Stroms durch sie: Sie hält ihn zurück, wenn er wächst, und treibt ihn weiter, wenn er nachlässt. In ihr hat der Strom eine Art Trägheit.",
+        "capacitor": "Die Spannung am Kondensator wächst mit seiner Ladung.",
+        "coil": "Die Spannung, mit der sich die Spule gegen eine Änderung des Stroms wehrt (Selbstinduktion).",
+        "loop": "Rund um den Kreis: Die Spannung des Kondensators treibt den Strom gegen die Spule und den Widerstand. Der Strom ist, wie schnell die Ladung vom Kondensator abfliesst.",
+        "twin": "Zusammen ist es die Gleichung des Federpendels mit Reibung: Die Spule spielt die Masse, der Kehrwert der Kapazität die Härte der Feder, der Widerstand die Reibung.",
+        "period": "Die Dauer einer Schwingung hin und zurück, ohne und mit Widerstand.",
+        "critical": "Ab diesem Widerstand schwingt nichts mehr: Der Strom fliesst einmal und kriecht zurück."
+      },
+      "symbols": {
+        "uc": "die Spannung am Kondensator",
+        "q": "die Ladung auf dem Kondensator",
+        "c": "die Kapazität des Kondensators",
+        "ul": "die Spannung an der Spule",
+        "l": "die Induktivität der Spule",
+        "i": "der Strom durch die Spule",
+        "t": "die Zeit",
+        "r": "der Widerstand im ganzen Kreis",
+        "m": "die Masse am Federpendel",
+        "b": "seine Reibung",
+        "k": "die Härte seiner Feder",
+        "x": "die Auslenkung der Masse",
+        "t0": "die Schwingungsdauer ohne Widerstand",
+        "period": "die Schwingungsdauer mit Widerstand",
+        "rc": "der Grenzwiderstand"
+      },
+      "sweet": {
+        "inertia": "Der Trick ist die Trägheit des Stroms. Ist der Kondensator leer, fliesst der Strom am stärksten – und die Spule lässt ihn nicht einfach aufhören. Er fliesst weiter und lädt den Kondensator verkehrt herum auf, bis er stillsteht; dann treibt ihn der Kondensator zurück. Genau so schwingt ein Pendel durch seinen tiefsten Punkt hindurch, weil die Masse in Bewegung ist.",
+        "twin": "Das Federpendel unter dem Schaltbild ist kein blosser Vergleich, sondern dieselbe Rechnung: 200 kg an einer Feder von 8000 N/m mit einer Reibung von 90 N·s/m schwingen genau wie die Spule mit 200 H, der Kondensator mit 125 µF und die 90 Ω des Drahts.",
+        "numbers": "Beim Exponat dauert eine Schwingung 0.99 s. Der Zeiger schlägt 21-mal aus, bis seine Ausschläge unter einen Zehntel des ersten fallen, nach rund 10 s; der stärkste Strom ist 7.5 mA. Bei jeder Schwingung hin und zurück bleiben 64 % der Energie, der Rest wird im Draht zu Wärme; nach 10 s ist noch 1 % übrig.",
+        "critical": "Ab 2530 Ω im Kreis schwingt er nicht mehr: Der Strom fliesst einmal und kriecht zurück. Mit 300 Ω schlägt der Zeiger noch 7-mal aus, mit 1000 Ω noch 2-mal."
+      },
+      "computed": {
+        "system": "Für den Kreis, der beim Umschalten die Ladung q₀ = C·U₀ trägt und noch ohne Strom ist, gibt es eine exakte Lösung. Die Seite rechnet sie für jeden Zeitpunkt direkt aus, ohne Schritt für Schritt vorzugehen.",
+        "exact": "Ladung und Strom, solange der Kreis schwingt. Über dem Grenzwiderstand treten cosh und sinh an die Stelle von cos und sin, genau am Grenzwiderstand 1 und t.",
+        "q0": "die Ladung beim Umschalten",
+        "omega0": "die Kreisfrequenz ohne Widerstand",
+        "gamma": "wie rasch die Ausschläge abklingen",
+        "omega_d": "die Kreisfrequenz mit Widerstand",
+        "check": "Die Tests der Seite halten diese Lösung gegen die Gleichungen des Kreises, Schritt für Schritt gerechnet (Runge-Kutta), und gegen die Energiebilanz: Was in Kondensator und Spule fehlt, ist genau die Wärme im Widerstand. Gerechnet wird in Ihrem Browser, mit denselben Formeln wie im Rechenkern der Seite.",
+        "left_out": "Weggelassen: die Verluste im Eisenkern (seine Magnetisierung hinkt nach, und Wirbelströme fliessen darin) und seine Sättigung; die Spule hat hier eine feste Induktivität. Ebenso der Leckstrom der Kondensatoren. Der Widerstand des Strommessers ist im Widerstand des Kreises enthalten. Die Werte sind ein Beispiel: eine Spule mit 200 H und 90 Ω Draht auf geschlossenem Eisenkern, 125 µF aus Folienkondensatoren (Elektrolytkondensatoren vertrügen das Umpolen nicht) und 10 V."
+      }
+    },
+    "checks": {
+      "cases": {
+        "circuit": {
+          "period": {
+            "title": "Einmal hin und zurück",
+            "setting": "Die Schaltung der Seite: 200 H, 125 µF, 90 Ω, 10 V; der Schalter umgelegt.",
+            "reads": "Ein Schwingkreis mit Widerstand schwingt mit ω′ = √(1/LC − (R/2L)²), etwas langsamer als ohne.",
+            "why": "Prüft die Zeit, die die Nadel für hin und zurück braucht: 0.9941 s, gemessen zwischen ihrem ersten und dritten Durchgang durch null."
+          },
+          "energy_kept": {
+            "title": "Was eine Schwingung von der Energie behält",
+            "setting": "Wie oben; verglichen werden der Moment des Umlegens und eine Periode später.",
+            "reads": "Nach einer Periode ist die Ladung wieder da, nur e^(−RT/2L)-mal so gross, und der Strom ist null: Die Energie q²/2C ist auf e^(−RT/L) gefallen.",
+            "why": "Prüft, dass Abklingen und Schwingen zusammenpassen: 63.9 % bleiben in Kondensator und Spule. Läge die Periode der Seite daneben, stünde der Strom eine Periode später nicht auf null, und der Anteil wiche ab.",
+            "step": "Die erste Quelle gibt die Ladung, die zweite die Energie in Kondensator und Spule. Nach einer vollen Periode wiederholt sich der Kosinus, nur um e^(−RT/2L) kleiner."
+          },
+          "energy_account": {
+            "title": "Die Energie geht nicht verloren",
+            "setting": "Wie oben; zehn Sekunden nach dem Umlegen.",
+            "reads": "Was in Kondensator und Spule fehlt, ist im Draht zu Wärme geworden, mit der Leistung R·i².",
+            "why": "Prüft den Balken der Seite, der die Wärme als Rest zeigt: 6.25 mJ aus der Batterie, nach 10 s noch 1.1 % davon in Kondensator und Spule; der Rest ist die Wärme, hier über den Strom summiert, auf 3 · 10⁻¹⁴ genau.",
+            "step": "Die erste Quelle sagt, wie schnell der Draht die Energie aufzehrt, die zweite, woraus sie besteht; über die Zeit summiert ergibt das die Bilanz."
+          },
+          "edge": {
+            "title": "An der Grenze: Es schwingt nicht mehr",
+            "setting": "Widerstand 2√(L/C) = 2529.8 Ω statt 90 Ω, sonst wie oben.",
+            "reads": "Bei R = 2√(L/C) fallen die beiden Wurzeln zusammen; aus der Ruhe ist der Strom q₀ω₀²·t·e^(−ω₀t), am stärksten nach 1/ω₀ mit q₀ω₀/e.",
+            "why": "Prüft den Zweig der Rechnung, den die Seite an der Grenze nimmt: 2.908 mA nach 0.158 s. Auf dem Regler sind es 2530 Ω, knapp darüber; dort liegt die Spitze 5 · 10⁻⁵ tiefer.",
+            "step": "Die erste Quelle gibt die Grenze, wo √(1/LC) = R/2L, die zweite die Lösungen e^(st) mit s = −ω₀(ζ ± i√(1 − ζ²)). An der Grenze ist ζ = 1, und beide s sind −ω₀; die zweite Lösung ist dann t·e^(−ω₀t). Aus der Ruhe gestartet folgt die Formel."
+          }
+        }
+      },
+      "symbols": {
+        "lc_omega": "Kreisfrequenz der gedämpften Schwingung",
+        "lc_C": "Kapazität des Kondensators",
+        "lc_R": "Widerstand des ganzen Kreises, vor allem der Spule",
+        "lc_E": "Energie in Kondensator und Spule",
+        "lc_q": "Ladung auf dem Kondensator",
+        "lc_q0": "Ladung beim Umlegen, C·U₀",
+        "lc_omega0": "Kreisfrequenz ohne Widerstand, 1/√(LC)"
+      }
+    }
+  }
+}

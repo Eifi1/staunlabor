@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "convection": {
+      "at": {
+        "dish": "Une coupe plate en verre contient cinq millimètres d’huile de silicone sur une plaque chauffante, un couvercle de verre par-dessus. Des paillettes brillantes dans l’huile montrent comment elle bouge. Montez doucement le chauffage.",
+        "cells": "Longtemps, rien ne se passe : la chaleur monte sans bruit à travers l’huile. Puis les paillettes dessinent des bandes : l’huile tourne en rouleaux, monte le long d’une ligne et descend le long de la suivante. Cela vient-il peu à peu, ou d’un coup ?"
+      },
+      "view_side": "La couche d’huile de côté, large de deux paires de rouleaux, avec les trajectoires de l’huile",
+      "view_top": "La coupe vue d’en haut, avec les bandes des rouleaux",
+      "play": {
+        "title": "Chauffer la couche",
+        "hint": "Montez le chauffage et regardez. Quand l’huile commence-t-elle à tourner, et à quelle vitesse ?",
+        "heating": "Chauffage",
+        "heating_hint": "De combien le fond est plus chaud que le dessus, sur une échelle logarithmique. Le repère est le seuil où la couche bascule.",
+        "threshold": "Seuil",
+        "meter": "Nombre de Rayleigh face au seuil",
+        "meter_value": "Ra = {{ra}}, seuil {{critical}}",
+        "out_of_reach": "Pour cette huile à cette profondeur, le seuil est à {{onset}} K, plus que les {{most}} K de la plaque : la couche reste immobile.",
+        "far": "{{times}} fois le seuil. Le modèle est la loi des rouleaux près du seuil ; si loin au-dessus, de vrais rouleaux vacillent, se brisent et deviennent turbulents. La page ne le calcule pas.",
+        "minute": "Une minute par seconde",
+        "still": "De nouveau immobile",
+        "rayleigh": "Nombre de Rayleigh",
+        "onset": "Seuil à",
+        "amplitude": "Amplitude A",
+        "time": "Temps dans l’huile",
+        "caption": "À gauche, une coupe de la couche vue de côté, à l’échelle : en bas la plaque chauffante, en haut le couvercle, l’huile chaude en bas et fraîche en haut. Dès que les rouleaux tournent, des pointillés montrent les trajectoires de l’huile et des couleurs les panaches chauds qui montent et les froids qui descendent, d’autant plus nets que les rouleaux sont forts. À droite, toute la coupe vue d’en haut avec les bandes des rouleaux.",
+        "verdict": "Pas peu à peu : jusqu’au seuil, Ra = {{critical}}, ici {{onset}} K, l’huile reste immobile et toute perturbation s’éteint. Ce n’est qu’au-dessus que des rouleaux tournent, et ils croissent jusqu’à se stabiliser à √ε."
+      },
+      "chart": {
+        "final": "Amplitude, stabilisée",
+        "ra": "Nombre de Rayleigh",
+        "here": "Maintenant",
+        "caption": "Où les rouleaux se stabilisent, en fonction du nombre de Rayleigh : rien jusqu’au seuil, √ε au-dessus. Le point est la couche maintenant ; tant que les rouleaux croissent, il traîne derrière la courbe."
+      },
+      "change": {
+        "title": "Modifier la coupe",
+        "hint": "Une autre profondeur, une autre huile, avec ou sans couvercle. Une coupe modifiée démarre immobile.",
+        "depth": "Profondeur de l’huile",
+        "depth_hint": "Le nombre de Rayleigh croît comme le cube de la profondeur : deux fois plus profond, huit fois plus.",
+        "oil": "Huile",
+        "oils": {
+          "thin": "Fluide, 10 mm²/s",
+          "medium": "Moyenne, 100 mm²/s",
+          "thick": "Épaisse, 1000 mm²/s"
+        },
+        "lid": "Couvercle",
+        "lid_hint": "Sans couvercle, l’huile est libre en haut et glisse : elle bascule dès Ra = 1100,65 au lieu de 1707,76, avec des rouleaux plus larges.",
+        "open": "Ouverte, la surface tire aussi : l’huile plus chaude a une tension superficielle plus faible, et la surface plus froide autour l’entraîne (convection de Bénard-Marangoni). Dans une couche mince ouverte, cela peut être le moteur le plus fort ; les propres cellules de Bénard en 1900 étaient de ce type. Le modèle l’omet.",
+        "onset": "Seuil à",
+        "pair": "Paire de rouleaux",
+        "settle": "Échelle de temps τ₀",
+        "prandtl": "Nombre de Prandtl"
+      },
+      "model": {
+        "intro": "En bas, l’huile est plus chaude et donc plus légère qu’en haut : elle voudrait monter. Sa viscosité la retient, et une tache chaude qui monte perd sa chaleur au profit de ses voisines. Le nombre de Rayleigh met en balance la poussée et ces deux freins.",
+        "rayleigh": "Le nombre de Rayleigh : poussée contre viscosité et conduction de la chaleur. Pour les 5 mm d’huile moyenne de la page, il vaut 107,1 par kelvin de chauffage, donc 1071 à 10 K.",
+        "threshold": "Une petite perturbation de la couche immobile, des rouleaux d’une certaine largeur, croît ou s’éteint. Sur la frontière entre les deux, elle reste juste immobile, et sa vitesse de montée W(z) résout un problème aux valeurs propres.",
+        "neutral": "À chaque nombre d’onde a correspond exactement un nombre de Rayleigh où des rouleaux de cette largeur ne croissent ni ne s’éteignent : la courbe neutre. Entre le fond et un couvercle, son point le plus bas est à Ra_c = 1707,76 et a_c = 3,116 ; une paire de rouleaux est large de 2π/a_c = 2,016 épaisseurs, 10,08 mm dans l’huile de la page. Sans couvercle, la surface est libre : 1100,65 à a_c = 2,682, une paire large de 2,342 épaisseurs.",
+        "growth": "Au-dessus du seuil, la perturbation croît, mais pas sans fin : les rouleaux emportent de la chaleur vers le haut, ce qui affaiblit leur moteur, et ils se stabilisent.",
+        "amplitude": "L’équation d’amplitude, sans sa partie spatiale : sous le seuil, ε < 0, A s’éteint ; au-dessus, A croît et se stabilise à √ε. A est compté dans la force des rouleaux au double du seuil, ε = 1.",
+        "time": "L’échelle de temps τ₀ vient de la conduction à travers la couche, d²/κ : 11,96 s dans la couche de la page, quatre fois plus pour une couche deux fois plus profonde. Avec le seuil vient le chauffage nécessaire : 15,94 K sous le couvercle, 10,27 K ouverte.",
+        "left_out": "Omis : où se trouvent les rouleaux et comment ils se courbent ; les rouleaux du modèle sont droits et infinis, alors que dans une coupe ronde ils se courbent vers la paroi. La partie spatiale de l’équation d’amplitude, si bien que les rouleaux apparaissent partout à la fois. Ce qui se passe loin au-dessus du seuil, où les rouleaux vacillent, se brisent et deviennent turbulents. Coupe ouverte, la traction de la surface (Marangoni) et la chaleur qu’elle cède à l’air. Que l’huile devienne plus fluide en chauffant : le modèle prend ses valeurs à une seule température et ne fait compter la densité que dans la poussée (Boussinesq). La vitesse à laquelle la plaque chauffe."
+      },
+      "symbols": {
+        "ra": "nombre de Rayleigh",
+        "g": "accélération de la pesanteur",
+        "alpha": "dilatation thermique de l’huile, en volume",
+        "dt": "de combien le fond est plus chaud que le dessus",
+        "d": "profondeur de l’huile",
+        "nu": "viscosité cinématique",
+        "kappa": "diffusivité thermique, k/(ρ·c_p)",
+        "w": "vitesse de montée des rouleaux selon la hauteur, leur forme",
+        "dz": "dérivée par rapport à la hauteur",
+        "z": "hauteur dans la couche, en épaisseurs",
+        "a": "nombre d’onde des rouleaux, en 1/d",
+        "k": "2π divisé par la largeur d’une paire de rouleaux",
+        "amp": "amplitude des rouleaux, comptée dans leur force à ε = 1",
+        "t": "temps",
+        "tau": "échelle de temps de l’équation d’amplitude",
+        "eps": "de combien au-dessus du seuil (négatif en dessous)",
+        "ra_c": "nombre de Rayleigh au seuil",
+        "q": "racines de (q² − a²)³ = −a²·Ra",
+        "b": "nombre complexe qui annule W à la paroi, sans pente",
+        "lambda": "grandeur auxiliaire : Ra = λ³a⁴",
+        "theta": "chaleur des rouleaux selon la hauteur, leur forme",
+        "mean": "moyenne sur la hauteur de la couche",
+        "pr": "nombre de Prandtl : viscosité contre diffusivité thermique",
+        "frame": "temps dans l’huile par image"
+      },
+      "computed": {
+        "system": "La page calcule dans votre navigateur, avec les mêmes formules que le moteur de calcul de la page. D’abord le seuil : la solution du problème aux valeurs propres est une somme d’un cosinus et de cosinus hyperboliques, ouverte d’un sinus et de sinus hyperboliques.",
+        "modes": "Les parois exigent W = W′ = 0 et aucune perturbation de la chaleur. Il reste une équation en λ, que la page résout par dichotomie pour chaque nombre d’onde ; le point le plus bas de la courbe, elle le cherche par la section dorée et deux paraboles. Ouverte, elle prend la moitié supérieure d’une couche deux fois plus profonde à deux rangées de rouleaux, comme dans les notes de cours de Ghorai.",
+        "time": "De la forme des rouleaux au seuil découle leur échelle de temps. Entre le fond et un couvercle, cela donne 1/19,649 et 0,5116 : les nombres que Cross a trouvés en 1980, 19,65 et 0,5117.",
+        "step": "La solution générale de l’équation d’amplitude, l’équation de Stuart-Landau. La page l’applique image par image, exactement, quelle que soit la durée de l’image : aucun pas ne fait d’erreur. Une petite perturbation est toujours là : A ne descend jamais sous un millième, et c’est d’elle que croissent les rouleaux.",
+        "drawing": "Les rouleaux sont dessinés d’après leur forme au seuil, d’autant plus nets que A est grand. La vitesse à laquelle les traits courent le long des trajectoires est dessinée, non calculée."
+      },
+      "sweet": {
+        "trick": "Le truc : la couche immobile bascule. Chaque largeur de rouleaux a son propre seuil, la courbe neutre ; les rouleaux étroits frottent trop, les larges emportent leur chaleur trop loin sur le côté. Le point le plus bas décide : en dessous, toute perturbation s’éteint ; au-dessus croît d’abord la largeur du point le plus bas, une paire de rouleaux d’un peu plus de deux épaisseurs.",
+        "numbers": "Au-dessus, le mouvement ne vient pas graduellement, mais comme √ε : 10 % au-dessus du seuil, les rouleaux tournent déjà avec 0,32 de leur force au double du seuil, 1 % au-dessus avec 0,1. Seulement, ils y viennent lentement : dans la couche de la page, il leur faut 12,9 minutes à 10 % au-dessus du seuil, 106 minutes à 1 % au-dessus. La perturbation croît à ε/τ₀, la valeur propre, qui tend vers zéro au seuil.",
+        "sources": "Les seuils sont ceux de Chandrasekhar (1961) et de Reid et Harris ; l’échelle de temps et la courbure de la courbe, ceux de M. C. Cross (1980). Henri Bénard a vu de telles cellules en 1900 ; Lord Rayleigh a calculé en 1916 quand une couche chauffée bascule. Les huiles sont des huiles de silicone d’après le tableau de Gelest."
+      },
+      "trick": {
+        "lid": "Avec couvercle",
+        "open": "Ouverte",
+        "ra": "Nombre de Rayleigh",
+        "width": "Largeur d’une paire de rouleaux, en épaisseurs",
+        "caption": "La courbe neutre : le nombre de Rayleigh où des rouleaux d’une largeur ne croissent ni ne s’éteignent, avec couvercle et ouverte. Les points sont leurs minima, les seuils."
+      }
+    },
+    "checks": {
+      "cases": {
+        "convection": {
+          "onset": {
+            "title": "Le seuil sous le couvercle",
+            "setting": "La couche de la page avec couvercle, chauffée jusqu’au seuil : 15,94 K.",
+            "reads": "Reid et Harris ont résolu le problème aux valeurs propres pour une couche entre deux parois rigides : a_c = 3,117 et R_c = 1707,762. Wikipédia l’arrondit à 1708.",
+            "why": "Vérifie le solveur du problème aux valeurs propres avec lequel la page trouve le seuil : 1707,7618, à 1,3·10⁻⁷ de la valeur de la source."
+          },
+          "width": {
+            "title": "Une paire de rouleaux, deux épaisseurs",
+            "setting": "La couche de la page, 5 mm, avec couvercle, chauffée 20 % au-dessus du seuil.",
+            "reads": "Les rouleaux se forment avec le nombre d’onde critique q_c = 3,117 et la longueur d’onde λ_c = 2π/q_c = 2,016, tous deux mesurés en épaisseur de couche d (Chandrasekhar 1961).",
+            "why": "Vérifie la largeur des rouleaux que dessine la page : 10,081 mm pour une paire dans 5 mm d’huile, contre 2,016 × 5 mm = 10,08 mm."
+          },
+          "open": {
+            "title": "Ouverte : un seuil plus bas",
+            "setting": "La couche de la page sans couvercle, chauffée jusqu’à son seuil : 10,27 K.",
+            "reads": "Fond rigide et surface libre, comme une casserole sans couvercle : Ra = 1100,65. C’est la solution impaire d’une couche deux fois plus profonde entre deux parois : 17610,39/2⁴ à a_c = 5,365/2 ≈ 2,682.",
+            "why": "Vérifie la coupe ouverte : 1100,6496, par le même calcul que sous le couvercle, la couche comme moitié supérieure."
+          },
+          "settle": {
+            "title": "L’échelle de temps des rouleaux",
+            "setting": "La couche de la page : 5 mm d’huile de silicone de 100 mm²/s sous le couvercle.",
+            "reads": "Cross a établi l’équation d’amplitude pour des parois rigides : τ₀⁻¹ = 19,65·Pr/(Pr + 0,5117), en κ/d². D’après le tableau de Gelest, 0,966 g/cm³, 3,7·10⁻⁴ cal/(cm·s·°C) et 0,36 cal/(g·°C), κ = k/(ρ·c_p) = 1,064·10⁻⁷ m²/s et Pr = 940.",
+            "why": "Vérifie à quelle vitesse les rouleaux croissent sur la page : τ₀ = 11,965 s d’après la forme des rouleaux, contre 11,964 s selon Cross. Une erreur dans la forme des rouleaux ou dans la condition dont découle τ₀ se verrait ici."
+          },
+          "curve": {
+            "title": "La courbure de la courbe",
+            "setting": "La couche de la page avec couvercle, 5 % au-dessus du seuil.",
+            "reads": "L’équation d’amplitude τ₀ ∂A/∂t = εA + ξ₀² ∂²A/∂x² − g|A|²A ; pour des parois rigides, ξ₀² = 0,148 (Cross 1980).",
+            "why": "Vérifie la courbe neutre autour de son point le plus bas, que la page dessine dans le truc : 0,1480 d’après sa dérivée seconde.",
+            "step": "Des rouleaux plus larges ou plus étroits de k − k_c figurent dans l’équation comme A ∝ e^{i(k − k_c)x} : ils croissent à (ε − ξ₀²(k − k_c)²)/τ₀ et restent immobiles là où ε = ξ₀²(k − k_c)². La courbe neutre est donc Ra(k)/Ra_c − 1 = ξ₀²(k − k_c)², k en 1/d, et ξ₀² la moitié de sa dérivée seconde divisée par Ra_c."
+          },
+          "root": {
+            "title": "Les rouleaux croissent comme √ε",
+            "setting": "La couche de la page avec couvercle, 40 % au-dessus du seuil : 22,31 K.",
+            "reads": "L’équation de Landau d|A|/dt = σ|A| − (l/2)|A|³ se stabilise à |A| = (2σ/l)^½ ; si σ est proportionnel à l’écart au seuil, l’amplitude croît comme sa racine.",
+            "why": "Vérifie le pas de la page, image par image avec une seconde de temps de l’huile, pendant 6000 s, une fois 10 % et une fois 40 % au-dessus du seuil : les rouleaux se stabilisent dans le rapport √0,4/√0,1 = 2, à 10⁻¹⁴ près."
+          }
+        }
+      },
+      "symbols": {
+        "convection_W": "vitesse de montée des rouleaux selon la hauteur, leur forme",
+        "convection_D": "dérivée par rapport à la hauteur z",
+        "convection_a": "nombre d’onde des rouleaux, en 1/d",
+        "convection_Ra": "nombre de Rayleigh",
+        "convection_z": "hauteur, en épaisseurs, le milieu à 0",
+        "convection_Rc": "nombre de Rayleigh au seuil",
+        "convection_lambda": "largeur d’une paire de rouleaux, en épaisseurs",
+        "convection_qc": "nombre d’onde critique, en 1/d",
+        "convection_d": "profondeur de l’huile",
+        "convection_pair": "largeur d’une paire de rouleaux",
+        "convection_tau0": "échelle de temps de l’équation d’amplitude",
+        "convection_Pr": "nombre de Prandtl",
+        "convection_kappa": "diffusivité thermique",
+        "convection_k": "conductivité thermique",
+        "convection_rho": "masse volumique",
+        "convection_cp": "capacité thermique massique",
+        "convection_nu": "viscosité cinématique",
+        "convection_A": "amplitude des rouleaux",
+        "convection_eps": "de combien au-dessus du seuil, Ra/Ra_c − 1",
+        "convection_xi": "longueur de cohérence de l’équation d’amplitude, au carré, en d²",
+        "convection_g": "coefficient de Landau",
+        "convection_kk": "nombre d’onde des rouleaux, en 1/d, k_c au seuil",
+        "convection_x": "position en travers des rouleaux, en d",
+        "convection_sigma": "taux de croissance d’une petite perturbation",
+        "convection_l": "constante de Landau"
+      }
+    }
+  }
+}

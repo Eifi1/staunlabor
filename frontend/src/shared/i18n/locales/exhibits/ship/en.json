@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "ship": {
+      "at": {
+        "basin": "A model hull floats in a basin. A weight slides up a mast or down into a keel below the hull.",
+        "low": "With the weight low, tilt the hull by hand and let go: it rocks back and rights itself.",
+        "high": "With it high up the mast, a small push is enough: the hull turns over and floats keel up."
+      },
+      "view": "The basin with the hull in section, the weight on mast or keel, the centre of gravity G and the centre of buoyancy B",
+      "play": {
+        "title": "Tilt the hull",
+        "hint": "Take hold of the hull, tilt it and let go. Then slide the weight up or down and try again.",
+        "push": "Push",
+        "upright": "Upright",
+        "tilt": "Heel of the hull: the arrow keys tilt it, letting go sets it free",
+        "weight": "Height of the weight",
+        "weight_hint": "Above the hull's bottom: below zero it is in the keel, above 12 cm on the mast.",
+        "caption": "A section across the hull. Shaded is what lies under water: buoyancy pushes up through its centre B, weight pulls down through G, and the horizontal distance between them is the arm GZ.",
+        "motion": {
+          "held": "Your hand holds the hull.",
+          "upright": "It floats upright.",
+          "on_edge": "It is on a knife's edge: a small push and it goes over.",
+          "loll": "It stays heeled: it cannot stand upright.",
+          "keel_up": "It has capsized and floats keel up.",
+          "capsizing": "It is capsizing.",
+          "rolling": "It rolls."
+        },
+        "heel": "Heel",
+        "arm": "Arm GZ",
+        "gm": "Metacentric height GM",
+        "period": "Roll period"
+      },
+      "change": {
+        "title": "Rebuild the hull",
+        "hint": "Make the hull wider or narrower, the weight heavier or lighter, and let the water brake more or less.",
+        "beam": "Beam of the hull",
+        "beam_hint": "The wider the waterline, the higher the metacentre: BM grows with the square of the beam.",
+        "weight": "Mass of the weight",
+        "weight_hint": "The hull alone weighs 2 kg.",
+        "damping": "Damping by the water",
+        "damping_hint": "How fast the water brakes the roll; at zero it rolls on for ever."
+      },
+      "figures": {
+        "draft": "Draft",
+        "kb": "Centre of buoyancy KB",
+        "bm": "Metacentric radius BM",
+        "kg": "Centre of gravity KG",
+        "limit": "Height of the weight from which it tips over",
+        "vanishing": "Heel up to which it comes back"
+      },
+      "chart": {
+        "curve_hint": "The arm GZ against the heel, with the weight at the height set; dashed GM·sin φ, the approximation for small angles. Where the curve falls below zero, it capsizes.",
+        "arm": "Arm GZ",
+        "small": "GM·sin φ",
+        "heel": "Heel",
+        "trick_hint": "The arm GZ against the heel for three heights of the weight: at the foot of the keel, on the deck and high up the mast.",
+        "weight_at": "Weight at {{cm}} cm"
+      },
+      "model": {
+        "intro": "The hull here is a closed box, a rectangle in section. It sinks in until the water it displaces weighs as much as hull and weight together.",
+        "draft": "Archimedes for the box: the displaced water weighs as much as hull and weight. Here it floats 3.0 cm deep.",
+        "gravity": "The centre of gravity of hull and weight, measured from the bottom K. When the weight moves, only this moves; the draft stays the same.",
+        "arm": "Heeled, the centre of buoyancy B, the centre of the part under water, lies horizontally GZ from the centre of gravity. If GZ is positive, B lies on the low side, and buoyancy and weight turn the hull back.",
+        "metacentre": "For small angles the vertical through B always crosses the hull's middle line at the same point, the metacentre M; GM is its height above G. For the box here B lies 1.5 cm above the bottom, BM is 11.1 cm, and M lies 12.6 cm above the bottom.",
+        "wall": "As long as the sides stand vertical in the water, this formula holds exactly for the box, here up to 16.7°, where the bottom comes out; for small angles GM·sin φ remains. Beyond, the page works out the part under water geometrically, until the hull lies on its side or keel up."
+      },
+      "symbols": {
+        "rho": "density of the water",
+        "l": "length of the hull",
+        "b": "beam of the hull",
+        "d": "draft",
+        "mh": "mass of the hull",
+        "mw": "mass of the weight",
+        "kg": "height of the centre of gravity G above the bottom K",
+        "zh": "height of the empty hull's centre of gravity",
+        "zw": "height of the weight",
+        "gz": "arm between buoyancy and weight",
+        "phi": "heel",
+        "yzb": "where the centre of buoyancy B lies in the hull, across and in height",
+        "gm": "metacentric height",
+        "kb": "height of the centre of buoyancy above the bottom",
+        "bm": "distance from the centre of buoyancy to the metacentre",
+        "i": "second moment of area of the waterline",
+        "v": "displaced volume",
+        "inertia": "moment of inertia about the long axis through G",
+        "m": "mass of hull and weight",
+        "g": "gravitational acceleration",
+        "beta": "damping by the water",
+        "kh": "radius of gyration of the empty hull",
+        "t": "roll period"
+      },
+      "sweet": {
+        "moves": "The trick: when the hull heels, the low side dips in and the high side comes out. The displaced water, and with it the centre of buoyancy B, moves to the low side. As long as the metacentre M lies above the centre of gravity G, B lies further out than G, and buoyancy and weight turn the hull back.",
+        "numbers": "Here M lies 12.6 cm above the bottom. With the weight on the deck, G lies at 7.3 cm: GM is 5.3 cm, and it comes back from up to 75° of heel. At the foot of the keel G lies below the bottom, GM is 14.3 cm, and it comes back from any position, even from its side, where an arm of 7.7 cm rights it.",
+        "high": "Sliding the weight up raises G and nothing else: the draft, B and M stay where they are. From 27.8 cm up the mast, G lies above M. Upright it is then on a knife's edge, and a small push capsizes it; at 35 cm GM is −2.4 cm. Keel up, on the other hand, it then floats stably."
+      },
+      "computed": {
+        "system": "The page steps the roll every 2 ms (Runge–Kutta). At each step it finds, for the heel, the waterline that leaves exactly the displacement under water, cuts the part under water out of the section and takes its centre as the centre of buoyancy.",
+        "roll": "The turn about the centre of gravity: the arm GZ turns it back, the water brakes. The moment of inertia is the hull's, moved to G by Steiner's theorem, and the weight's.",
+        "period": "For small angles it rolls like a pendulum: with the weight on the deck every 0.58 s. The smaller GM, the slower: with the weight 25 cm up the mast GM is only 0.9 cm, and it rolls every 2.3 s.",
+        "check": "The page's tests hold GM to KB + BM − KG, the arm at 15° to the formula for vertical sides, the hull on its side to the centre of the rectangle under water, and the roll period to the formula for small angles. The computing happens in your browser, with the same formulas as the site's engine.",
+        "left_out": "Left out: the water the rolling hull carries along (it lengthens the period); the hull rising and sinking as it heels (here it floats on its displacement at once, at every angle); drifting sideways and the waves the roll makes; the volume and weight of keel and mast; water coming in. The values are an assumed model: a box 20 cm wide, 12 cm deep, 50 cm long and 2 kg, its own centre of gravity 5 cm above the bottom; a weight of 1 kg, from 15 cm below the hull to 40 cm up the mast."
+      }
+    },
+    "checks": {
+      "cases": {
+        "ship": {
+          "metacentric_height": {
+            "title": "The box's metacentric height",
+            "setting": "The page's hull, 20 cm wide, 2 kg, with 1 kg on the deck (12 cm); heeled by 0.01°, taken as GZ/sin φ.",
+            "reads": "The draft follows from Archimedes: d = m/(ρ·L·b) = 3.006 cm. The part under water is a rectangle with its centre half-way up, KB = d/2. The waterline is a rectangle of width b, its second moment of area L·b³/12, and BM = I_t/∇ = b²/(12·d) = 11.09 cm.",
+            "why": "Checks the curve the page's time loop runs on against GM = KB + BM − KG = 5.259 cm. At 0.01° it lies above by ½·BM·tan²φ, 3 · 10⁻⁸ of GM.",
+            "step": "The sources give GM = KB + I_t/∇ − KG and I_t = L·b³/12; KB = d/2 is the centre of the rectangle under water."
+          },
+          "wall_sided": {
+            "title": "The arm at 15°: vertical sides",
+            "setting": "The hull with the weight on the deck, heeled by 15°.",
+            "reads": "For a hull with vertical sides at the waterline, the point where the line of buoyancy crosses the middle line rises as it heels: GN_φ = KB + BM·(1 + ½·tan²φ) − KG, and GZ = GN_φ·sin φ.",
+            "why": "Checks the page's geometry at a heel where GM·sin φ alone is already 7 % too small: 1.464 cm. For the box the formula is exact until the bottom comes out at 16.7°.",
+            "step": "The source gives the formula (Scribanti) for 5 to 15°. For a box it is exact as long as both sides stand in the water: then the wedges going in and coming out are triangles."
+          },
+          "on_its_side": {
+            "title": "Lying on its side",
+            "setting": "The weight at the foot of the keel, 15 cm below the bottom; the hull heeled by 90°, on its side.",
+            "reads": "On its side, the part under water is a rectangle along the whole depth H of the hull; its centre, the centre of buoyancy, lies half-way up. The arm is the horizontal distance between the two lines of action, now along the hull: H/2 − KG.",
+            "why": "Checks the section at 90°, where two corners lie at the same height: 7.667 cm, positive because G (−1.67 cm) lies below half the depth. It rights itself, even from its side.",
+            "step": "The first source says buoyancy acts at the centre of the part under water, the second that GZ is the horizontal distance between the two lines; the centre of the rectangle under water lies half-way up."
+          },
+          "roll_period": {
+            "title": "The roll period",
+            "setting": "The weight on the deck; the hull heeled by 0.5° and let go, undamped; three swings.",
+            "reads": "For small angles the hull rolls like a pendulum: with the radius of gyration k about the long axis through G and the metacentric height as its restoring term.",
+            "why": "Checks the page's time loop against the period of 0.5774 s. At 0.5° the arm is stiffer than GM·sin φ by ½·BM·tan²φ, and the period 2.5 · 10⁻⁵ shorter.",
+            "step": "The source adds the water carried along as a₄₄; the page leaves it out, a₄₄ = 0. k² = I/m, with I by Steiner: the hull, 2 kg with a 7 cm radius of gyration about its own centre of gravity, moved to G, and the weight as a point."
+          }
+        }
+      },
+      "symbols": {
+        "ship_GM": "metacentric height",
+        "ship_KB": "height of the centre of buoyancy above the bottom",
+        "ship_It": "second moment of area of the waterline about the long axis",
+        "ship_volume": "displaced volume",
+        "ship_KG": "height of the centre of gravity above the bottom",
+        "ship_d": "draft",
+        "ship_L": "length of the hull",
+        "ship_b": "beam of the hull",
+        "ship_m": "mass of hull and weight",
+        "ship_rho": "density of the water",
+        "ship_GZ": "arm between buoyancy and weight",
+        "ship_GN": "distance from G to where the line of buoyancy crosses the middle line",
+        "ship_phi": "heel",
+        "ship_KB90": "height of the centre of buoyancy above the bottom, lying on its side",
+        "ship_H": "depth of the hull",
+        "ship_a44": "radius of gyration of the water carried along",
+        "ship_k": "radius of gyration about the long axis through G",
+        "ship_I": "moment of inertia about the long axis through G"
+      }
+    }
+  }
+}

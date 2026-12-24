@@ -1,0 +1,208 @@
+{
+  "experiments": {
+    "maze": {
+      "at": {
+        "maze": "Sie stehen mitten in einem Labyrinth. Den Plan haben Sie nicht. Eine alte Regel sagt: Legen Sie eine Hand an die Wand und lassen Sie sie nie mehr los.",
+        "play": "Hier sehen Sie das Labyrinth von oben. Gehen Sie zuerst selbst, dann lassen Sie die Regeln laufen: die Hand, einen Zähler, Kreide, den Zufall und Wasser. Achten Sie auf die farbigen Wände."
+      },
+      "view_maze": "Ein Labyrinth von oben mit dem Weg, der bisher gegangen wurde",
+      "view_share": "In wie vielen von fünfzig Labyrinthen die Hand ans Ziel kommt, je nach Zahl der Inseln",
+      "view_trick": "Links eine Runde um eine Insel, rechts eine Runde innen an der Aussenwand",
+      "scene": {
+        "you": "Sie selbst. Mit den Pfeiltasten gehen Sie.",
+        "island": "um eine Insel",
+        "outer": "an der Aussenwand"
+      },
+      "chart": {
+        "axis_share": "Labyrinthe, in denen die Hand ankommt",
+        "axis_islands": "Inseln",
+        "caption": "Weg: {{way}}. Für jede Zahl von Inseln wurden fünfzig Labyrinthe Ihrer Art gezeichnet. Kräftig: Ihre Einstellung."
+      },
+      "trick": {
+        "caption": "Die rechte Hand liegt an der Wand. Links bleibt die Insel rechts von Ihnen: viermal rechtsum. Rechts bleibt die Aussenwand rechts von Ihnen: viermal linksum."
+      },
+      "play": {
+        "title": "Finden Sie hinaus",
+        "hint_self": "Ziehen Sie die Figur, tippen Sie auf eine Zelle im selben Gang oder nehmen Sie die Pfeiltasten.",
+        "hint": "Lassen Sie laufen, oder zeichnen Sie ein neues Labyrinth.",
+        "new": "Neues Labyrinth",
+        "method": "Wer geht",
+        "methods": {
+          "self": "Selbst",
+          "hand": "Hand",
+          "pledge": "Zähler",
+          "marks": "Kreide",
+          "drunk": "Zufall",
+          "water": "Wasser"
+        },
+        "rule": {
+          "self": "Sie gehen selbst, vom Ring zur Fahne.",
+          "hand": "Die rechte Hand bleibt an der Wand: wenn möglich rechts, sonst geradeaus, sonst links, sonst zurück.",
+          "pledge": "Geradeaus nach oben, bis eine Wand kommt. Dann die Hand an die Wand und jede Drehung zählen: links +1, rechts −1. Steht der Zähler auf 0, geht es wieder nach oben.",
+          "marks": "Ein Kreidestrich in jedem Gang. Zuerst in einen Gang ohne Strich. Kommt man an einen Ort, den man schon kennt: umkehren. Durch keinen Gang mehr als zweimal.",
+          "drunk": "In jeder Zelle entscheidet das Los, auch über den Weg zurück.",
+          "water": "Wasser läuft in alle Gänge zugleich, eine Zelle pro Schritt. Wo es zuerst ankommt, war der Weg am kürzesten."
+        },
+        "way": "Weg",
+        "ways": {
+          "out": "Hinaus",
+          "in": "In die Mitte",
+          "through": "Von Tür zu Tür"
+        },
+        "inside": "Nur sehen, was man drinnen sieht",
+        "inside_hint": "Der Plan zeigt nur die Gänge, in die Sie schon geblickt haben.",
+        "caption": "Ring: Start. Fahne: Ziel. Farbige Wände gehören zu einer Insel, die übrigen hängen mit der Aussenwand zusammen. Der Weg: kräftig, wo einmal gegangen wurde, blasser, wo öfter.",
+        "steps": "Schritte",
+        "turns": "Zähler",
+        "turns_note": "links +1, rechts −1",
+        "islands": "Inseln",
+        "islands_hint": "Wandstücke, die nicht mit der Aussenwand zusammenhängen. Für jede Insel wird eine Wand herausgenommen.",
+        "side": "Zellen pro Seite",
+        "side_hint": "So viele Zellen ist das Labyrinth breit und lang. Kleine Labyrinthe haben weniger Platz für Inseln.",
+        "kind": "Art des Labyrinths",
+        "kinds": {
+          "long": "Lange Gänge",
+          "short": "Viele Sackgassen",
+          "even": "Jedes gleich oft"
+        },
+        "grown": {
+          "long": "Gewachsen als ein einziger Gang, der weiterläuft, solange er kann, und dann Äste treibt.",
+          "short": "Die Wände kommen in zufälliger Reihenfolge weg, jede nur, wenn sie noch zwei Teile trennt.",
+          "even": "Gezeichnet mit Irrgängen ohne Schleifen: So ist ohne Inseln jedes mögliche Labyrinth gleich wahrscheinlich."
+        },
+        "this_maze": "Dieses Labyrinth",
+        "shortest": "Kürzester Weg, Schritte",
+        "lap": "Einmal rundum mit der Hand, Schritte",
+        "lap_note": "Zähler danach: {{turns}}",
+        "dead_ends": "Sackgassen",
+        "dead_ends_note": "in fünfzig dieser Art im Mittel {{share}} % der Zellen; endlos und jedes gleich oft: {{endless}} %",
+        "mean": "Zufall im Mittel, Schritte",
+        "mean_note": "hin und zurück: {{back}}",
+        "mean_none": "hier nur ohne Inseln berechnet",
+        "count": "So viele Labyrinthe gibt es",
+        "digits": "Stellen",
+        "count_note": "in dieser Grösse, ohne Inseln",
+        "compared": "{{count}} solche Labyrinthe",
+        "arrived": "am Ziel",
+        "median": "Schritte",
+        "compared_note": "Gleicher Weg, gleiche Art, gleich viele Inseln. Schritte: der Median derer, die ankamen: Die Hälfte brauchte weniger, die Hälfte mehr.",
+        "status": {
+          "your_turn": "Sie sind dran.",
+          "on_your_way": "Schritte bisher: {{steps}}.",
+          "there": "Am Ziel. Schritte: {{steps}}, auf dem kürzesten Weg {{shortest}}.",
+          "ready": "Noch nicht losgegangen.",
+          "walking": "Unterwegs.",
+          "rising": "Das Wasser steigt in alle Gänge.",
+          "paused": "Angehalten. Schritte bisher: {{steps}}.",
+          "water": "Das Wasser ist am Ziel. Schritte auf dem kürzesten Weg: {{shortest}}.",
+          "round_island": "Im Kreis. Nach einer Runde von {{steps}} Schritten wieder am Start, der Zähler steht auf {{turns}}: Die Hand liegt an einer Insel.",
+          "round_outer": "Im Kreis. Nach einer Runde von {{steps}} Schritten wieder an der Tür, der Zähler steht auf {{turns}}: Die Hand liegt an der Aussenwand, und die führt nicht am Ziel vorbei.",
+          "runs_on": "Der Zähler kommt nicht mehr auf 0 und steht jetzt auf {{turns}}. Diese Regel führt hinaus, aber nicht immer in die Mitte.",
+          "lost": "Nach {{steps}} Schritten aufgegeben."
+        }
+      },
+      "model": {
+        "intro": "Ob die Hand hinausführt, entscheiden die Wände. Hängen alle zusammen, auch mit der Aussenwand, so kommt die Hand auf ihrer Runde an jeder Wand vorbei, also auch an jeder Tür. Steht ein Stück Wand für sich, ist es eine Insel. Wer dort die Hand anlegt, umrundet nur sie.",
+        "islands": "Man kann die Inseln zählen, ohne eine Wand anzusehen. Ohne Schleife hat das Labyrinth einen Durchgang weniger als Zellen. Jeder weitere Durchgang schliesst eine Schleife, und in jeder Schleife steht eine Insel.",
+        "islands_numbers": "Das Labyrinth vom Anfang hat 196 Zellen und 201 Durchgänge, also 6 Inseln. In fünfzig solchen Labyrinthen führt die Hand 24-mal hinaus, bei einer Insel 46-mal, ohne Insel immer. Manchmal führt die Runde um eine Insel an der Tür vorbei; dann zählt das als Ankommen. Von Tür zu Tür kommt sie immer an, auch mit Inseln: Sie beginnt an der Aussenwand, und an der liegen beide Türen.",
+        "round": "Eine ganze Runde mit der Hand, wenn es keine Insel gibt: Sie geht durch jeden Durchgang einmal hin und einmal zurück. Bei 14 mal 14 Zellen sind das 390 Schritte.",
+        "counter": "Nach einer Runde sieht man wieder in die alte Richtung, hat sich also einmal ganz gedreht: um eine Insel rechtsum, innen an der Aussenwand linksum. So verrät der Zähler, woran die Hand liegt.",
+        "pledge": "Darauf beruht die Regel mit dem Zähler. Sie heisst nach Jon Pledge aus Exeter. Man geht immer in dieselbe Richtung, bis eine Wand kommt, und beginnt mit +1. An einer Insel nimmt der Zähler mit jeder Runde um 4 ab. Er kommt also an der 0 vorbei, und dort lässt man los und geht weiter. An der Aussenwand nimmt er mit jeder Runde um 4 zu. Irgendwann kommt er nicht mehr auf 0, und die Hand bleibt dort bis zur Tür.",
+        "pledge_in": "Hinaus führt das aus jedem flachen Labyrinth. Hinein nicht: In fünfzig Labyrinthen mit 6 Inseln kam der Zähler nur 30-mal in die Mitte.",
+        "marks": "Mit Kreide geht es immer, hinaus und hinein. Trémaux' Regel stand 1882 in einem Buch von Édouard Lucas, Gaston Tarry bewies 1895 eine einfachere: Den Gang, durch den man an einen Ort zum ersten Mal kam, nimmt man erst zurück, wenn kein anderer bleibt. So geht man durch jeden Gang höchstens einmal hin und einmal zurück. Ohne Inseln läuft die Kreide auf dieser Seite Schritt für Schritt wie die Hand, weil sie immer den Gang ganz rechts zuerst nimmt.",
+        "water": "Den kürzesten Weg kennt keine dieser Regeln. Wer drinnen steht, kann ihn erst wissen, wenn er genug gesehen hat. Wasser findet ihn, weil es überall zugleich ist: Vom Ziel aus geht man rückwärts, immer dorthin, wo es einen Schritt früher war.",
+        "random": "Auch der Zufall kommt an, nur spät. Ohne Inseln weiss man genau, wie viele Schritte er im Mittel für hin und zurück braucht: zweimal die Zahl aller Durchgänge mal die Länge des Wegs.",
+        "random_numbers": "In fünfzig Labyrinthen wie dem vom Anfang brauchte er hinaus rund hundertmal so viele Schritte wie der kürzeste Weg: Der Median ist 2190.5 statt 22.5. Median heisst: Die Hälfte brauchte weniger, die Hälfte mehr.",
+        "real": "Eine Hecke ist kein Gitter. In einem echten Labyrinth kann es Brücken, Plätze und Lücken in der Hecke geben. Über Brücken gilt die Regel mit der Hand nicht mehr sicher.",
+        "others": "Verwandt:"
+      },
+      "computed": {
+        "system": "Hier läuft keine Differentialgleichung. Das Labyrinth ist ein Netz aus Zellen und Durchgängen, und jede Regel geht Zelle um Zelle. Der Zufall hat eine feste Startzahl, darum ist jedes Labyrinth nach einem Neustart dasselbe.",
+        "count": "So viele Labyrinthe ohne Schleife gibt es auf einem Quadrat. Bei 4 mal 4 Zellen sind es 100 352, bei 14 mal 14 ist es eine Zahl mit 89 Stellen.",
+        "kinds": "Die drei Arten unterscheiden sich in den Sackgassen. Bei 14 mal 14 Zellen enden die langen Gänge in 11 % der Zellen, die beiden anderen Arten in 30 % und 29 %.",
+        "dead_ends": "Ist jedes Labyrinth gleich wahrscheinlich und das Gitter ohne Rand, so ist dieser Anteil der Zellen eine Sackgasse.",
+        "islands": "Für eine Insel nimmt die Seite eine Wand heraus. Ganz frei steht dabei nie ein Pfosten, sonst griffe die Hand ins Leere.",
+        "sources": "Die Regel mit dem Zähler steht in Abelsons und diSessas «Turtle Geometry». Das Buch wurde hier nicht gelesen; die Regel stammt aus Wikipedia und von Walter Pullens Seite «Think Labyrinth», Tarrys Arbeit wurde in der Übersetzung von Michael Behrend gelesen.",
+        "left_out": "Weggelassen: Plätze und krumme Wände, Brücken und Tunnel, was man über die Hecke sieht oder hört, andere Leute, und die Zeit zum Umdrehen und Malen."
+      },
+      "sweet": {
+        "trick": "Nehmen Sie eine Schnur statt der Hand. Hängen alle Wände zusammen, ist ihr Rand eine einzige geschlossene Linie, wie bei einem Handschuh mit vielen Fingern. Wer ihr folgt, kommt überall vorbei. Eine Insel hat ihren eigenen Rand, und von einem Rand zum anderen führt keine Hand.",
+        "answer": "Gibt es also einen sicheren Weg? Ja, aber die Hand allein ist es nur ohne Inseln. Wer hinaus will, zählt dazu die Drehungen. Wer irgendwohin will, braucht Kreide."
+      },
+      "symbols": {
+        "K": "Zahl der Inseln",
+        "P": "Zahl der Durchgänge",
+        "C": "Zahl der Zellen",
+        "s": "Schritte einer ganzen Runde",
+        "z": "Zähler nach einer Runde, in Vierteldrehungen",
+        "nL": "Vierteldrehungen nach links",
+        "nR": "Vierteldrehungen nach rechts",
+        "n12": "Schritte des Zufalls hin, im Mittel",
+        "n21": "Schritte des Zufalls zurück, im Mittel",
+        "d": "Schritte auf dem einzigen Weg",
+        "N": "Zahl der Labyrinthe ohne Schleife",
+        "a": "Zellen pro Seite",
+        "ij": "laufen von 0 bis a − 1, nicht beide 0",
+        "p": "Anteil der Sackgassen an den Zellen"
+      }
+    },
+    "checks": {
+      "cases": {
+        "maze": {
+          "count": {
+            "title": "100 352 Labyrinthe aus 16 Zellen",
+            "setting": "4 mal 4 Zellen, keine Insel.",
+            "reads": "Kirchhoffs Satz: Die Zahl der Labyrinthe ohne Schleife ist eine Determinante. Die Liste der ganzen Zahlen OEIS A007341 nennt für 4 mal 4 Zellen 100 352.",
+            "why": "Prüft das Produkt der Seite gegen die Determinante aus 15 Zeilen, in ganzen Zahlen gerechnet. Genau gleich."
+          },
+          "round": {
+            "title": "Einmal rundum sind 390 Schritte",
+            "setting": "14 mal 14 Zellen, keine Insel, die Hand.",
+            "reads": "Tarry, 1895: Jedes Labyrinth lässt sich in einem Zug begehen, jeder Gang zweimal in entgegengesetzter Richtung.",
+            "why": "Prüft die Regel mit der Hand über eine ganze Runde: 195 Durchgänge, jeder hin und zurück. Genau gleich.",
+            "step": "Ohne Insel liegt jeder Gang an derselben Wand, also geht auch die Hand durch jeden zweimal."
+          },
+          "turns": {
+            "title": "Um die Insel: Zähler −4",
+            "setting": "14 mal 14 Zellen, 6 Inseln, die Hand.",
+            "reads": "Wikipedia, Totalkrümmung: Die Aussenwinkel eines Vielecks ergeben zusammen 360°.",
+            "why": "Prüft den Zähler nach einer Runde. 360° sind vier Vierteldrehungen, und mit der Insel zur Rechten geht es rechtsum. Genau gleich.",
+            "step": "Die Runde um eine Insel ist ein geschlossener Weg ohne Kreuzung, auch wenn er in Sackgassen umkehrt."
+          },
+          "drunk": {
+            "title": "Zufall hin und zurück: 630 Schritte",
+            "setting": "8 mal 8 Zellen, keine Insel, der Zufall.",
+            "reads": "Sylvester, 2016: Hin und zurück braucht ein Zufallsgang im Mittel zweimal die Zahl der Kanten mal den elektrischen Widerstand zwischen den beiden Orten.",
+            "why": "Prüft den Mittelwert, den die Seite Durchgang um Durchgang zusammenzählt: 241 hinaus, 389 zurück. Von Hand 2 mal 63 mal 5. Genau gleich.",
+            "step": "Ohne Schleife ist der Widerstand so gross wie die Zahl der Durchgänge auf dem einzigen Weg, hier 5."
+          },
+          "dead_ends": {
+            "title": "29.1 % der Zellen sind Sackgassen",
+            "setting": "20 mal 20 Zellen, jedes Labyrinth gleich oft; der Mittelwert steht unter «Sackgassen».",
+            "reads": "Hladký, Nachmias und Tran, 2017: Auf einem grossen Gitter ohne Rand sind es 8/π² mal (1 − 2/π), rund 0.294. Pullens Tabelle nennt für diese Art 29 %.",
+            "why": "Prüft, ob die Seite wirklich jedes Labyrinth gleich oft zeichnet. Fünfzig Labyrinthe ergeben 29.1 % statt 29.5 %; 3 % Abweichung sind erlaubt, denn sie streuen und haben einen Rand."
+          },
+          "filling": {
+            "title": "Sackgassen zuschütten: 122 Schritte bleiben",
+            "setting": "14 mal 14 Zellen, keine Insel, das Wasser.",
+            "reads": "Wikipedia: Schüttet man in einem Labyrinth ohne Schleifen alle Sackgassen zu, so bleibt nur der richtige Weg.",
+            "why": "Prüft den Weg des Wassers auf eine ganz andere Art: Zelle um Zelle zuschütten, bis nichts mehr geht. Genau gleich."
+          }
+        }
+      },
+      "symbols": {
+        "maze_N": "Zahl der Labyrinthe ohne Schleife",
+        "maze_L": "Matrix des Gitters: Nachbarn auf der Diagonale, −1 für jedes Paar von Nachbarn; ohne letzte Zeile und Spalte",
+        "maze_s": "Schritte einer ganzen Runde",
+        "maze_C": "Zahl der Zellen",
+        "maze_z": "Zähler nach einer Runde, in Vierteldrehungen",
+        "maze_n12": "Schritte des Zufalls hin, im Mittel",
+        "maze_n21": "Schritte des Zufalls zurück, im Mittel",
+        "maze_P": "Zahl der Durchgänge",
+        "maze_d": "Schritte auf dem einzigen Weg",
+        "maze_p": "Anteil der Sackgassen an den Zellen",
+        "maze_rest": "Zellen, die nach dem Zuschütten bleiben"
+      }
+    }
+  }
+}

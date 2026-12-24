@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "heatpipe": {
+      "at": {
+        "pipe": "Davanti a Lei c’è un tubo di rame lungo 30 cm, tagliato per il lungo. A sinistra lo scalda il chip di un computer, a destra lo raffreddano delle alette, lamiere sottili nell’aria. Nel tubo non c’è aria, solo un sorso d’acqua e il suo vapore. All’interno la parete porta lo stoppino, un feltro di sottili fibre di rame.",
+        "play": "Sollevi l’estremità calda. Allora l’acqua deve risalire fino al chip. Da quale inclinazione lo stoppino non ce la fa più?"
+      },
+      "view_scene": "Un tubo tagliato fra chip e alette: il vapore scorre al centro verso l’estremità fredda, l’acqua torna nello stoppino",
+      "view_drop": "Due barre: la differenza di temperatura lungo il tubo di calore e lungo la barra di rame",
+      "view_limit": "Il massimo calore che il tubo trasporta secondo l’inclinazione",
+      "view_measured": "Sei limiti: quelli del modello rispetto a quelli misurati",
+      "scene": {
+        "chip": "chip",
+        "vapour": "vapore",
+        "water": "acqua nello stoppino",
+        "fins": "alette"
+      },
+      "drop": {
+        "pipe": "Tubo di calore: {{k}} K",
+        "dry": "Tubo di calore: asciutto, sempre più caldo",
+        "rod": "Barra di rame, altrettanto spessa: {{k}} K",
+        "caption": "Questa è la differenza di temperatura che serve al calore del chip per percorrere il tubo o la barra. Una differenza di un kelvin (K) vale un grado Celsius. Per il tubo di calore si usa sempre il valore misurato in piano sulla sua parte centrale; lo stoppino alle due estremità costa ancora qualcosa."
+      },
+      "limit": {
+        "up": "Calore in W",
+        "along": "Inclinazione in gradi (positiva: chip in alto)",
+        "most": "il massimo possibile",
+        "now": "calore del chip",
+        "caption": "Se il punto sta sopra la linea, lo stoppino si asciuga."
+      },
+      "measured": {
+        "up": "Limite nel modello, W",
+        "along": "Limite misurato, W",
+        "equal": "entrambi uguali",
+        "fitted": "usati per l’adattamento",
+        "tested": "per la verifica",
+        "caption": "I limiti di due tubi, in orizzontale e in verticale, misurati alla Auburn University. Quattro di essi il modello non li conosceva."
+      },
+      "play": {
+        "title": "Acqua in circolo",
+        "hint": "Inclini il tubo o aumenti il calore. Tutti i numeri valgono per questo modello di due tubi misurati.",
+        "caption": "I punti mostrano solo il percorso: in realtà vapore e acqua hanno altre velocità. Il tubo è disegnato quattro volte più spesso di quanto sia in rapporto alla lunghezza.",
+        "pipes": {
+          "wide": "Tubo da 9,5 mm",
+          "thin": "Tubo da 6,35 mm"
+        },
+        "positions": {
+          "level": "in piano",
+          "above": "chip in alto",
+          "below": "chip in basso"
+        },
+        "heat": "Calore del chip",
+        "heat_hint": "Quanto calore cede il chip ogni secondo. 1 watt (W) è 1 joule al secondo.",
+        "tilt": "Inclinazione",
+        "tilt_hint": "A 90° il tubo è verticale con il chip in alto, a −90° con il chip in basso.",
+        "temp": "Temperatura del tubo",
+        "temp_hint": "L’acqua calda è più fluida e passa più facilmente nello stoppino.",
+        "limit_tile": "Al massimo",
+        "pipe_tile": "Differenza lungo il tubo di calore",
+        "rod_tile": "Differenza nella barra di rame",
+        "flow_tile": "Acqua che evapora",
+        "round_tile": "Un giro di tutta l’acqua",
+        "dry_tile": "Si asciuga da",
+        "no_drop": "asciutto: nessun valore stabile",
+        "never_dry": "a nessuna inclinazione",
+        "always_dry": "asciutto a ogni inclinazione",
+        "status": {
+          "wet": "Il tubo trasporta {{heat}} W e lungo il percorso la temperatura scende solo di circa {{pipe}} K. Una barra di rame altrettanto spessa avrebbe bisogno di {{rod}} K. In questa posizione lo stoppino reggerebbe {{limit}} W.",
+          "dry": "Troppo: il chip cede {{heat}} W, ma lo stoppino riporta acqua solo per {{limit}} W. L’estremità calda si asciuga e il chip si scalda sempre di più."
+        }
+      },
+      "model": {
+        "intro": "L’acqua ha bisogno di molto calore per evaporare. Questo calore resta poi nel vapore e si libera dove torna acqua. Poiché nel tubo non c’è aria, l’acqua evapora anche molto al di sotto di 100 °C, e il vapore scorre da solo verso l’estremità fredda.",
+        "carry": "Il calore è l’acqua che evapora ogni secondo per il calore che serve a un chilogrammo. Per 40 W, a 60 °C bastano 17 milligrammi al secondo.",
+        "pull": "A riportare l’acqua è lo stoppino. I suoi pori sottili aspirano come una spugna, tanto più forte quanto più sono stretti. Se il chip sta più in alto, si sottrae il peso dell’acqua. Se sta più in basso, il peso aiuta.",
+        "darcy": "La pressione che resta spinge l’acqua attraverso i pori. Più lungo è il percorso e più viscosa l’acqua, meno ne arriva. Se al chip ne evapora più di quanta ne arriva, lo stoppino si asciuga.",
+        "warm": "Da caldo il tubo riesce a fare di più: in piano al massimo 34 W a 20 °C, 63 W a 60 °C e 88 W a 100 °C. Dipende soprattutto dal fatto che l’acqua a 100 °C è 3,6 volte più fluida che a 20 °C.",
+        "bird": "Anche in questo exhibit un liquido evapora e condensa in un recipiente chiuso, e così tiene in moto un uccello:"
+      },
+      "computed": {
+        "limit": "Tutto insieme dà il massimo calore che lo stoppino regge. È una formula chiusa; la pagina la ricalcola a ogni modifica.",
+        "fitted": "I tubi esistono: sono stati misurati nel 2020 per una tesi di master alla Auburn University. Quanto sia fine lo stoppino, lì non si sapeva. Perciò due numeri sono adattati, al tubo grosso in piano e in verticale con l’estremità calda in alto: pori di 36 micrometri di raggio e la facilità con cui l’acqua li attraversa. Altre quattro misure il modello le coglie entro il 13 %.",
+        "rough": "La differenza di temperatura nel tubo il modello non la calcola. Prende la conducibilità misurata del tubo grosso, in piano al suo limite: 80 000 W/(m·K), 205 volte quella del rame. Lì si misurarono solo 1,5 °C, come differenza fra due sensori, ciascuno preciso a 0,5 °C; il valore può quindi essere sbagliato di circa la metà. L’autore stima i suoi sensori calibrati a circa 0,1 °C. In verticale era 142 volte con l’estremità calda in basso e 56 volte con l’estremità calda in alto.",
+        "left_out": "È tralasciato il percorso dal chip al tubo e dal tubo all’aria; anche lì il calore ha bisogno di una differenza di temperatura. Manca pure quella che gli serve per attraversare lo stoppino bagnato alle due estremità: la misura riguardava solo la parte centrale. Mancano l’attrito del vapore, al massimo il 4 % della pressione, e altri limiti, per esempio quando l’acqua nello stoppino comincia a bollire."
+      },
+      "sweet": {
+        "answer": "Ecco come il calore esce dal computer: vicino al chip l’acqua evapora e lo porta con sé. All’altra estremità del tubo il vapore torna acqua e lo cede alle alette, e lì se lo porta via l’aria. Non serve una pompa: lo stoppino risucchia l’acqua.",
+        "trick": "Il trucco è l’evaporazione. Un grammo d’acqua porta così con sé tanto calore quanto circa 560 grammi che si scaldano di un grado, e non diventa più caldo. Perciò nel tubo grosso bastano 2,7 grammi d’acqua e quasi nessuna differenza di temperatura lungo il percorso.",
+        "rod": "Nel rame, invece, non scorre acqua: il calore viene solo trasmesso. Più ne deve scorrere, maggiore dev’essere la differenza di temperatura: 334 K per 40 W in una barra spessa 9,5 mm, circa 1,6 K lungo il tubo. Con 1,6 K la barra trasporterebbe solo 0,2 W.",
+        "price": "Il prezzo è la posizione. Nel modello, a 60 °C, il tubo grosso regge 63 W in piano, 113 W con il chip in basso, solo 14 W con il chip in alto. Per 40 W è finita a 28 gradi. Oltre 38 cm questo stoppino non riuscirebbe affatto a sollevare l’acqua.",
+        "wire": "Che il rame, per essere un metallo, conduca comunque molto bene lo mostra questo exhibit:"
+      },
+      "symbols": {
+        "Q": "calore che scorre ogni secondo",
+        "Qmax": "massimo calore che lo stoppino regge",
+        "flow": "acqua che evapora ogni secondo",
+        "mmax": "acqua che lo stoppino porta al massimo ogni secondo",
+        "h": "calore di evaporazione dell’acqua, 2,36 MJ/kg a 60 °C",
+        "dp": "pressione che spinge l’acqua nello stoppino",
+        "sigma": "tensione superficiale dell’acqua",
+        "r": "raggio dei pori dello stoppino, 36 µm",
+        "rho": "densità dell’acqua",
+        "g": "accelerazione di gravità, 9,81 m/s²",
+        "L": "lunghezza del tubo",
+        "phi": "inclinazione, positiva con l’estremità calda in alto",
+        "kappa": "permeabilità dello stoppino, riferita ai suoi pori",
+        "a": "sezione dei pori dello stoppino",
+        "mu": "viscosità dell’acqua",
+        "way": "percorso medio dall’estremità calda a quella fredda",
+        "lambda": "conducibilità termica, 390 W/(m·K) per il rame",
+        "A": "sezione della barra",
+        "dT": "differenza di temperatura su questo percorso"
+      }
+    },
+    "checks": {
+      "cases": {
+        "heatpipe": {
+          "wide_below": {
+            "title": "Tubo grosso, chip in basso: 141,6 W",
+            "setting": "Tubo da 9,5 mm, verticale con l’estremità calda in basso, 88,2 °C.",
+            "reads": "Tesi di master di C. Gomes, Auburn University 2020, tabella 6-2: a 141,6 W questo tubo cominciò ad asciugarsi. La tesi indica un’incertezza dell’8 %.",
+            "why": "Verifica quanto aiuta la gravità. Il modello è adattato solo alle altre due posizioni di questo tubo; qui calcola 147,7 W, il 4 % in più. È ammesso l’8 %."
+          },
+          "thin_level": {
+            "title": "Tubo sottile, in piano: 16,4 W",
+            "setting": "Tubo da 6,35 mm, in piano, 28,1 °C.",
+            "reads": "La stessa tabella: in piano il tubo sottile arrivò a 16,4 W.",
+            "why": "Mostra dove il modello è più grossolano: 18,5 W, il 13 % di troppo. Il limite fu letto a occhio scaldando a gradini. È ammesso il 15 %."
+          },
+          "thin_below": {
+            "title": "Tubo sottile, chip in basso: 38,4 W",
+            "setting": "Tubo da 6,35 mm, verticale con l’estremità calda in basso, 38,3 °C.",
+            "reads": "La stessa tabella: con l’aiuto della gravità il tubo sottile arrivò a 38,4 W.",
+            "why": "Verifica il modello su un tubo a cui nulla è adattato: 38,2 W. È ammesso l’8 % della misura."
+          },
+          "thin_above": {
+            "title": "Tubo sottile, chip in alto: 5,6 W",
+            "setting": "Tubo da 6,35 mm, verticale con l’estremità calda in alto, 26,4 °C.",
+            "reads": "La stessa tabella: contro la gravità il tubo sottile si fermò già a 5,6 W.",
+            "why": "Verifica quanto resta dell’aspirazione quando l’acqua deve salire per tutta la lunghezza: 5,4 W. È ammesso l’8 %."
+          },
+          "rod": {
+            "title": "La barra di rame avrebbe bisogno di 334 K",
+            "setting": "40 W, spessore 9,5 mm, in piano, 60 °C.",
+            "reads": "Wikipedia, «Thermal conduction»: il calore attraverso una barra è conducibilità per sezione per differenza di temperatura, diviso per la lunghezza.",
+            "why": "Verifica il confronto su cui si regge la pagina.",
+            "step": "Il percorso è la parte centrale e metà di ciascuna estremità, 23,2 cm. La sezione della barra è 71,3 mm². 40 W per 0,232 m, diviso per 390 W/(m·K) e per la sezione, fa 334 K."
+          },
+          "flow": {
+            "title": "17 milligrammi d’acqua al secondo",
+            "setting": "40 W, tubo da 9,5 mm, in piano, 60 °C.",
+            "reads": "Wikipedia, «Latent heat»: il calore è la massa per il calore latente della sostanza. E la tesi, tabella 3-1: 2359 kJ/kg per l’acqua a 60 °C.",
+            "why": "Verifica quanta poca acqua basta per portare via il calore di un chip.",
+            "step": "40 W sono 40 joule al secondo. Divisi per 2359 joule al grammo fanno 0,017 grammi."
+          }
+        }
+      },
+      "symbols": {
+        "heatpipe_Q": "calore che scorre ogni secondo",
+        "heatpipe_Qmax": "massimo calore che lo stoppino regge",
+        "heatpipe_flow": "acqua che evapora ogni secondo",
+        "heatpipe_h": "calore di evaporazione dell’acqua, 2,36 MJ/kg a 60 °C",
+        "heatpipe_sigma": "tensione superficiale dell’acqua",
+        "heatpipe_r": "raggio dei pori dello stoppino, 36 µm",
+        "heatpipe_rho": "densità dell’acqua",
+        "heatpipe_g": "accelerazione di gravità, 9,81 m/s²",
+        "heatpipe_L": "lunghezza del tubo",
+        "heatpipe_phi": "inclinazione, positiva con l’estremità calda in alto",
+        "heatpipe_kappa": "permeabilità dello stoppino, riferita ai suoi pori",
+        "heatpipe_a": "sezione dei pori dello stoppino",
+        "heatpipe_mu": "viscosità dell’acqua",
+        "heatpipe_way": "percorso medio dall’estremità calda a quella fredda",
+        "heatpipe_lambda": "conducibilità termica, 390 W/(m·K) per il rame",
+        "heatpipe_A": "sezione della barra",
+        "heatpipe_dT": "differenza di temperatura fra le estremità"
+      }
+    }
+  }
+}

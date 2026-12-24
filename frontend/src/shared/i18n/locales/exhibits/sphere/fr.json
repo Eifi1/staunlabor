@@ -1,0 +1,184 @@
+{
+  "experiments": {
+    "sphere": {
+      "at": {
+        "sphere": "Une sphère transparente est suspendue entre une corde vers le plafond et une corde vers le sol, avec une bille à l’intérieur. Les cordes la maintiennent dans un plan horizontal : vous pouvez la pousser à gauche et à droite, en avant et en arrière, ou en cercles.",
+        "push": "Poussez-la en cercles à la bonne cadence et la bille se met elle aussi à tourner, en montant le long de la paroi intérieure jusqu’à parcourir l’équateur, dans ce plan seulement. Pour la faire monter plus haut, il faut tourner plus vite — et retrouver le point idéal."
+      },
+      "play": {
+        "title": "Pousser la sphère",
+        "who": "Qui pousse",
+        "modes": {
+          "hand": "Vous",
+          "circle": "Un cercle régulier",
+          "perfect": "Automatique : synchronisation parfaite",
+          "release": "Sans la main"
+        },
+        "hint_hand": "Faites glisser dans la vue de dessus : la sphère suit votre doigt comme le ferait une main. Tournez autour du milieu — lentement d’abord, environ une fois par seconde, puis plus vite à mesure que la bille monte.",
+        "hint_circle": "La sphère est poussée sur un cercle de 2 cm à la cadence que vous réglez. Changez la cadence lentement et la bille suit ; changez-la d’un coup et elle prend du retard.",
+        "hint_perfect": "Ici, la sphère est poussée avec la meilleure synchronisation possible. Observez où se trouve la sphère pendant que la bille monte, et à quelle vitesse elle tourne à la fin.",
+        "tempo": "Cadence",
+        "change": "Changer la cadence",
+        "slowly": "Lentement",
+        "at_once": "D’un coup",
+        "angle": "Bille, montée sur la paroi",
+        "depth": "Sous l’équateur",
+        "your_tempo": "Votre cadence",
+        "needed": "Cadence pour cette hauteur",
+        "lead": "Avance de la sphère sur la bille",
+        "reading": "En dessous de {{f0}} Hz, il n’y a pas de cercle : la bille ne fait que vaciller au fond. Chaque hauteur a sa propre cadence — la ligne du graphique — et plus c’est haut, plus c’est rapide.",
+        "hint_release": "Choisissez où la bille part et à quelle vitesse elle roule de côté, puis lâchez-la : la sphère reste immobile.",
+        "start_angle": "Départ : angle depuis le point le plus bas",
+        "start_speed": "Départ : de côté à",
+        "release": "Lâcher"
+      },
+      "views": {
+        "top": "La sphère vue de dessus : faites glisser pour la pousser",
+        "top_caption": "De dessus — poussez ici",
+        "side": "La sphère vue de côté : à quelle hauteur roule la bille",
+        "side_caption": "De côté",
+        "goal": "Objectif : l’équateur"
+      },
+      "chart": {
+        "circle": "En cercle",
+        "swing": "En va-et-vient",
+        "tempo": "Cadence",
+        "angle": "Angle depuis le bas",
+        "you": "Vous"
+      },
+      "change": {
+        "title": "Modifier l’exposition",
+        "hint": "La taille réelle de l’exposition n’est pas publiée ; on suppose une sphère de table. Chaque modification relance la bille.",
+        "shell": "Diamètre de la sphère",
+        "shell_hint": "La taille change la cadence nécessaire en bas — pas la distance sous l’équateur à laquelle la bille roule pour une cadence donnée.",
+        "ball": "Diamètre de la bille",
+        "kind": "Bille",
+        "solid": "Pleine",
+        "hollow": "Creuse",
+        "rolling": "Résistance au roulement"
+      },
+      "model": {
+        "rolling_intro": "Une bille qui roule à l’intérieur d’une sphère déplace son centre exactement comme un pendule au bout d’un fil de longueur ρ — mais sous une pesanteur plus faible.",
+        "rolling": "Une partie de la traction de la pesanteur sert à faire tourner la bille sur elle-même, si bien que son centre ne ressent que g′ : 5/7 de la pesanteur pour une bille pleine, 3/5 pour une bille creuse. C’est exact tant que la bille ne tourne pas autour de la ligne qui la relie à la paroi, et une bille partie du repos n’acquiert jamais une telle rotation.",
+        "push": "Déplacer la sphère, c’est une seconde pesanteur : dans le référentiel de la sphère, son accélération A tire la bille dans l’autre sens — avec le même facteur 5/7.",
+        "orbit": "Une bille qui tourne à la vitesse angulaire Ω roule à cette profondeur sous l’équateur. Les cercles plus rapides roulent plus haut ; l’équateur lui-même demanderait une cadence infinie. La taille de la sphère n’intervient pas.",
+        "lowest": "Le cercle le plus lent qui existe — en dessous, la bille ne fait que vaciller au fond. C’est aussi la vitesse angulaire d’une petite oscillation.",
+        "wobble": "Un cercle légèrement incliné monte et descend à ce rythme : près de l’équateur, une fois par tour — la bille n’est pas encore « dans le plan ».",
+        "swing": "Le va-et-vient, c’est l’inverse : un pendule oscille d’autant plus lentement que son amplitude est grande. En cercle, c’est d’autant plus rapide que la bille roule haut."
+      },
+      "symbols": {
+        "g_share": "la pesanteur que ressent le centre de la bille",
+        "g": "l’accélération de la pesanteur",
+        "k": "la part de la masse de la bille située loin de son centre",
+        "inertia": "le moment d’inertie de la bille",
+        "mass": "la masse de la bille",
+        "ball_radius": "le rayon de la bille",
+        "push": "l’accélération de la sphère, due à votre poussée",
+        "rho": "la distance entre le centre de la bille et celui de la sphère",
+        "shell_radius": "le rayon intérieur de la sphère",
+        "theta": "l’angle de la bille sur la paroi, compté depuis le bas",
+        "omega": "la vitesse angulaire de la bille autour de la sphère (2π fois la cadence)",
+        "depth": "la distance sous l’équateur à laquelle elle roule",
+        "omega0": "la vitesse angulaire du cercle le plus bas",
+        "wobble": "la fréquence à laquelle un cercle incliné monte et descend",
+        "amplitude": "jusqu’où l’oscillation s’écarte de chaque côté",
+        "f0": "la cadence d’une petite oscillation",
+        "elliptic": "l’intégrale elliptique complète de première espèce"
+      },
+      "sweet": {
+        "moves": "La résonance se déplace pendant que vous pompez. La cadence à laquelle vous tournez fixe la hauteur de la bille — pour la faire monter plus haut, il faut donc tourner plus vite, avec la bille, et le point idéal que vous venez de trouver a disparu.",
+        "ahead": "Une poussée travaille le plus un quart de tour en avance sur la bille : la sphère poussée vers l’endroit où va la bille. « Automatique : synchronisation parfaite » fait exactement cela, et fait monter la bille plus vite que n’importe quel balayage régulier.",
+        "too_fast": "Accélérez trop vite et la bille prend du retard et retombe. Le moteur de calcul le montre : un balayage lent de 0.7 à 2.5 Hz en 30 s porte la bille à 81° ; sauter directement à 2.5 Hz la laisse près du fond. Les physiciens appellent cela l’autorésonance. Ces valeurs valent pour le montage par défaut.",
+        "limit": "Y a-t-il une vitesse maximale ? Sur un cercle régulier, la bille fait exactement autant de tours que la sphère, et chaque hauteur a sa propre cadence — l’équateur lui-même en demanderait une infinie. La bille n’accélère donc pas sans fin d’elle-même : laissez la sphère tranquille et la bille ralentit et redescend ; la limite, c’est le bras. À 4 Hz, à peu près aussi vite qu’on peut tourner, elle roule 1.1 cm sous l’équateur, à 86°, son centre à 4.5 m/s, et la paroi la presse avec près de douze fois son poids. Ces valeurs valent pour le montage par défaut.",
+        "figures_note": "Les cadences et les profondeurs sont les orbites du moteur de calcul pour cette sphère ; la poussée nécessaire est ce que la résistance au roulement prend à cette hauteur."
+      },
+      "figures": {
+        "f0": "Cercle le plus bas",
+        "at": "Cadence à {{angle}}°",
+        "depth": "Sous l’équateur à {{angle}}°",
+        "push": "Poussée nécessaire à {{angle}}°",
+        "friction": "Adhérence nécessaire, au plus",
+        "share": "Part de la pesanteur"
+      },
+      "computed": {
+        "system": "Six équations différentielles du premier ordre : la position et la vitesse du centre de la bille en trois dimensions, avec la poussée de votre main sous la forme de A. Elles n’ont pas non plus de solution analytique, alors le moteur de calcul les fait avancer avec RK4 toutes les {{step}} ms et, après chaque pas, ramène le centre sur sa sphère et la vitesse le long de la paroi, dont RK4 s’écarte de sa propre erreur infime. Votre navigateur calcule les mêmes pas, avec la poussée de votre main.",
+        "centripetal": "Le dernier terme maintient la bille contre la paroi : v²/ρ est l’accélération qu’exige un cercle de rayon ρ.",
+        "p": "la position du centre de la bille, comptée depuis le centre de la sphère",
+        "v": "sa vitesse",
+        "along": "la composante le long de la paroi",
+        "normal": "la poussée de la paroi, par kilogramme",
+        "n": "la direction du centre de la sphère vers celui de la bille",
+        "cr": "résistance au roulement, une fraction de N",
+        "fade": "en dessous de {{fade}} mm/s, la résistance au roulement s’établit progressivement, car une bille au repos n’a pas de sens de déplacement contre lequel elle pourrait agir"
+      }
+    },
+    "checks": {
+      "cases": {
+        "sphere": {
+          "small_swing": {
+            "title": "Une petite oscillation au fond",
+            "setting": "Sphère Ø 40 cm, bille pleine Ø 4 cm, sans résistance au roulement ni poussée de la main : lâchée à 2° sur la paroi.",
+            "reads": "En roulant, la bille oscille comme un pendule de longueur ρ sous 5/7 de la pesanteur ; les 2/7 restants la font tourner.",
+            "why": "Vérifie le roulement : en glissant, la même bille oscillerait à 1,17 Hz. L’écart de 0,008 % vient de l’oscillation de 2° elle-même, car la formule vaut pour la plus petite."
+          },
+          "hollow_ball": {
+            "title": "La bille creuse",
+            "setting": "Comme ci-dessus, avec une bille creuse à paroi mince.",
+            "reads": "La même formule avec k = 2/3 : une bille creuse a sa masse à l’extérieur et il faut davantage pour la faire tourner.",
+            "why": "Vérifie que le moment d’inertie intervient, et non un facteur fixe de 5/7.",
+            "step": "La première source donne la formule pour tout k = I/(m r²) ; on y met le k = 2/3 de la bille creuse, tiré de la seconde."
+          },
+          "wide_swing": {
+            "title": "Une grande oscillation jusqu’à l’horizontale",
+            "setting": "Bille pleine, sans résistance au roulement, lâchée à 90° sur la paroi.",
+            "reads": "Avec une grande amplitude, un pendule ralentit, d’un facteur π/(2K), avec l’intégrale elliptique K.",
+            "why": "Vérifie l’équation du mouvement loin des petits angles : 0,84 Hz au lieu de 0,99 Hz. K est ici sommée comme une intégrale, et non par la moyenne arithmético-géométrique qu’utilise le moteur de calcul.",
+            "step": "La première source montre que la bille qui roule obéit exactement à l’équation du pendule, avec g/(1+k) ; la seconde donne sa période pour toute amplitude."
+          },
+          "circle_any_size": {
+            "title": "Un cercle à la même profondeur dans toute sphère",
+            "setting": "Sphère Ø 1 m au lieu de 40 cm, bille pleine Ø 4 cm, sans résistance au roulement : lancée sur le cercle de 2 Hz et laissée tourner 10 s.",
+            "reads": "Un cercle à la vitesse angulaire Ω se trouve g′/Ω² sous l’équateur, quelle que soit la taille de la sphère.",
+            "why": "Vérifie le mouvement dans l’espace, pas seulement dans un plan : après 10 s, la bille est toujours 4,4358 cm plus bas, comme dans la sphère de 40 cm.",
+            "step": "Pour la bille qui roule, c’est un pendule conique sous g′ = g/(1+k). Les sources montrent que la rotation autour de la normale se conserve (Routh). Que le centre se meuve alors comme un pendule sphérique sous g′ en découle en une étape qu’aucune d’elles n’écrit."
+          },
+          "wobble": {
+            "title": "Le balancement d’un cercle incliné",
+            "setting": "Bille pleine sur le cercle à 60°, mais lancée 0,3° trop haut.",
+            "reads": "Un cercle légèrement perturbé monte et descend à Ω·√(1 + 3cos²θ).",
+            "why": "Vérifie la stabilité du cercle, ce que la page appelle « pas encore dans le plan ». 0,3° n’est pas infiniment petit, d’où l’écart de 0,02 %.",
+            "step": "La source traite le pendule sphérique, avec l’angle compté depuis la verticale descendante, comme ici ; pour la bille qui roule, sous g′ = g/(1+k), comme pour le cercle."
+          },
+          "energy": {
+            "title": "L’énergie se conserve",
+            "setting": "Bille pleine lancée à 60° avec 0,3 m/s de côté, sans résistance au roulement ni poussée de la main, pendant 20 s.",
+            "reads": "Sans pertes, la somme du mouvement, de la rotation et de la hauteur reste la même ; la rotation porte k fois l’énergie du mouvement.",
+            "why": "Vérifie la boucle des pas de temps elle-même : après 20 000 pas, l’énergie est la même à 10⁻¹¹ près."
+          },
+          "grip": {
+            "title": "Quelle adhérence le roulement exige",
+            "setting": "Bille pleine lâchée à 60° ; relevé au point de retour.",
+            "reads": "Rouler sans glisser demande une adhérence d’au moins tan θ/(1 + m r²/I), soit (2/7)·tan θ pour une bille pleine.",
+            "why": "Vérifie le frottement qu’indique la page : 0,49 à 60°.",
+            "step": "La source traite le plan incliné. Au point de retour, la bille est immobile et repose comme sur un plan incliné de même pente."
+          },
+          "leaves_wall": {
+            "title": "Où la bille se détache de la paroi",
+            "setting": "Bille pleine lancée au fond si vite que, sans la paroi, elle atteindrait 120°.",
+            "reads": "La paroi pousse avec g·cos θ + 2g′(cos θ − cos θ₀). Là où cela s’annule, la bille tombe : à cos θ = 2cos θ₀/(3 + k).",
+            "why": "Vérifie la poussée de la paroi, par laquelle la page remarque que la bille tombe : à 107,1°.",
+            "step": "La source donne la tension du fil du pendule simple, mg(3cos θ − 2cos θ_m). Pour la bille qui roule, l’énergie porte le facteur 1 + k ; la poussée perpendiculaire à la paroi reste g·cos θ + v²/ρ."
+          }
+        }
+      },
+      "symbols": {
+        "f0": "fréquence de la plus petite oscillation",
+        "k": "facteur d’inertie I/(m r²) de la bille",
+        "rho": "distance du centre de la bille au centre de la sphère, R − r",
+        "Omega": "vitesse angulaire du cercle",
+        "omega": "pulsation du balancement",
+        "mu": "coefficient d’adhérence nécessaire"
+      }
+    }
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "experiments": {
+    "fuelcell": {
+      "at": {
+        "cell": "L’hydrogène entre à gauche, l’air à droite. Entre les deux se trouve une fine peau de plastique, couverte d’un peu de platine sur ses deux faces. Un fil passe par l’extérieur d’un côté à l’autre et porte une lampe. Elle brille, et de l’eau goutte à droite. Il n’y a pas de flamme.",
+        "play": "Réglez le courant que la cellule doit donner et regardez ce que devient l’énergie de l’hydrogène. Le calcul porte sur une cellule de 25 cm², mesurée à Ankara en 2012. À quel courant donne-t-elle le plus de puissance, et combien devient alors de la chaleur ?"
+      },
+      "view_scene": "Une pile à combustible en coupe : hydrogène à gauche, air à droite, la peau entre les deux ; au-dessus, le fil avec la lampe",
+      "view_chart": "Tension et puissance d’une cellule selon le courant, avec une barre qui partage l’énergie de l’hydrogène",
+      "view_split": "Le même hydrogène dans une flamme, dans une cellule sans pertes et dans cette cellule : électricité et chaleur",
+      "view_ways": "Ce qui reste de l’électricité de la centrale après chaque étape jusqu’à la roue, par l’hydrogène et par une batterie",
+      "scene": {
+        "hydrogen": "Hydrogène",
+        "air": "Air",
+        "skin": "Peau",
+        "water": "Eau",
+        "stack": "1 cellule sur {{cells}}"
+      },
+      "chart": {
+        "lamp": "tension : va à la lampe",
+        "reaction": "réaction au platine : chaleur",
+        "skin": "passage de la peau : chaleur",
+        "supply": "arrivée des gaz : chaleur",
+        "always": "chaleur, même au mieux",
+        "power": "puissance (hauteur propre)",
+        "measured": "mesuré, comme au laboratoire",
+        "up": "tension d’une cellule en V",
+        "along": "courant en A",
+        "ideal": "au plus {{v}} V",
+        "whole": "toute l’énergie : {{v}} V",
+        "caption": "Une cellule. La barre est placée au courant réglé et partage toute l’énergie de l’hydrogène. Les anneaux sont des mesures sur la vraie cellule ; ils conviennent tant que le platine, la peau et l’arrivée des gaz restent comme mesurés."
+      },
+      "split": {
+        "flame": "Dans une flamme",
+        "best": "Cellule sans pertes",
+        "cell": "Cette cellule à 6 A",
+        "parts": "{{work}} kJ d’électricité, {{heat}} kJ de chaleur",
+        "work": "électricité",
+        "heat": "chaleur",
+        "caption": "Une mole d’hydrogène, soit 2 g, cède toujours 286 kJ. Le chemin décide de la part qui devient de l’électricité."
+      },
+      "ways": {
+        "by_hydrogen": "Par l’hydrogène",
+        "by_battery": "Par une batterie",
+        "start": "électricité de la centrale",
+        "electrolysis": "électrolyse",
+        "transport": "compression, transport",
+        "cell": "pile à combustible",
+        "inverter": "onduleur",
+        "motor": "moteur",
+        "grid": "réseau électrique",
+        "charger": "chargeur",
+        "battery": "batterie",
+        "caption": "Ce qui reste de l’électricité de la centrale après chaque étape. La part de chaque étape est celle que l’association Transport & Environment a supposée en 2020 pour l’année 2030."
+      },
+      "play": {
+        "title": "Tirer du courant",
+        "hint": "Tirez plus de courant, et la tension baisse. Cherchez le courant qui donne le plus de puissance et regardez quelle part de l’hydrogène devient alors de la chaleur. Changez ensuite le platine, la peau ou l’arrivée des gaz.",
+        "caption": "Les noyaux d’hydrogène traversent la peau, les électrons passent par l’extérieur à travers la lampe. À droite, tous deux forment de l’eau avec l’oxygène. Le rythme n’est pas le vrai.",
+        "to_peak": "Puissance max.",
+        "to_measured": "Comme mesuré",
+        "catalyst": "Platine : la réaction est-elle facile ?",
+        "catalysts": {
+          "poorer": "100 fois moins bon",
+          "measured": "comme mesuré",
+          "better": "100 fois meilleur"
+        },
+        "current": "Courant",
+        "current_hint": "La charge qui traverse la lampe chaque seconde. Le repère est à la plus grande puissance ; le curseur s’arrête au plus grand courant que la cellule peut donner.",
+        "skin": "Résistance de la peau",
+        "skin_hint": "La difficulté qu’ont les noyaux d’hydrogène à traverser. Si la peau sèche, la résistance monte. Le repère : 19,8 mΩ, tiré des mesures.",
+        "supply": "Les gaz suffisent pour",
+        "supply_hint": "Les gaz qui arrivent au platine ne donnent pas plus de courant que cela. Le repère : 18 A, tiré des mesures.",
+        "cells": "Cellules en série",
+        "cells_hint": "Le même courant les traverse toutes, et leurs tensions s’ajoutent. Le repère : 20 cellules, un peu plus de 12 V à 6 A.",
+        "power_tile": "Puissance à la lampe",
+        "heat_tile": "Chaleur",
+        "share_tile": "Part de l’hydrogène devenue électricité",
+        "volts_tile": "Tension par cellule",
+        "hydrogen_tile": "Hydrogène",
+        "water_tile": "Eau",
+        "kilogram_tile": "Électricité de 1 kg d’hydrogène",
+        "most_tile": "Plus grande puissance",
+        "status": {
+          "short": "À {{a}} A, il ne reste aucune tension pour la lampe : toute l’énergie de l’hydrogène devient de la chaleur dans la cellule.",
+          "runs": "{{a}} A à {{v}} V par cellule : la lampe reçoit {{w}} W, soit {{share}} % de l’énergie de l’hydrogène.",
+          "peak": "Cette cellule ne peut pas donner plus de puissance.",
+          "under": "Plus de courant donnerait plus de puissance, jusqu’à {{peak}} A, mais moins d’énergie par gramme d’hydrogène.",
+          "over": "C’est trop : à {{peak}} A, il y aurait plus de puissance, et chaque gramme d’hydrogène donnerait plus d’électricité."
+        }
+      },
+      "model": {
+        "intro": "Dans une flamme, l’hydrogène et l’oxygène se rencontrent directement, et tout devient de la chaleur. La pile à combustible fait la même eau avec les mêmes substances, mais sépare la réaction en deux moitiés.",
+        "halves": "À gauche, au contact du platine, l’hydrogène cède ses électrons (ligne du haut). À droite, l’oxygène les prend et forme de l’eau avec les noyaux d’hydrogène (ligne du bas). La peau laisse passer les noyaux, pas les électrons. Ceux-ci doivent passer par l’extérieur, et c’est cela, le courant.",
+        "ideal": "Une mole d’hydrogène cède 286 kJ quand il se forme de l’eau liquide. À 25 °C, au plus 237 kJ peuvent devenir de l’électricité, soit 83 %. Répartis sur deux électrons par molécule, cela fait 1,23 V. À 60 °C, la température de la cellule mesurée, il reste 1,20 V.",
+        "backwards": "La même réaction marche à l’envers quand un courant sépare l’eau. Là-bas, 1,23 V est le minimum ; ici, c’est le maximum :",
+        "losses": "Dès qu’un courant passe, il manque de la tension, pour trois raisons : la réaction au platine a besoin d’être poussée, la peau a une résistance, et à grand courant les gaz n’arrivent plus assez vite.",
+        "curve": "Trois pertes se retranchent de la plus haute tension. La première croît avec le logarithme du courant : elle est grande dès les petits courants, puis ne monte que lentement. La deuxième croît régulièrement. La troisième reste petite jusqu’à ce que le courant épuise presque l’arrivée des gaz.",
+        "numbers": "Les quatre nombres de la cellule, α, I₀, Rₛ et le courant auquel suffit l’arrivée des gaz, viennent d’un mémoire de master de la METU à Ankara (2012), ajustés à une vraie cellule. La courbe rejoint ses douze mesures avec courant à 24 mV près. À 6 A, le modèle perd 0,46 V pour la réaction, 0,12 V pour la peau et 0,01 V pour l’arrivée des gaz. Sans courant, la formule ne vaut pas : on y a mesuré 0,97 V et non 1,20 V.",
+        "share": "La tension dit quelle part de l’énergie devient de l’électricité. 1,48 V serait le tout. À 6 A, il reste 0,61 V, donc 41 % ; à 1 A, c’est 53 %, mais seulement 0,8 W.",
+        "stack": "Une cellule donne moins d’un volt. Pour plus, on en met beaucoup en série : 20 d’entre elles donnent 12,3 V et 74 W à 6 A.",
+        "round_trip": "L’hydrogène est ici une réserve, pas une source : l’hydrogène pur doit d’abord être fabriqué. Si l’on sépare pour cela de l’eau à 1,9 V, un kilogramme coûte 50,5 kWh. À 6 A, cette cellule en rend 16,3 kWh, soit 32 %.",
+        "ways": "Et une voiture ? Chaque étape laisse une part, et les parts se multiplient. Sur 100 kWh de la centrale, 36 arrivent à la roue par l’hydrogène et 78 par une batterie, 2,2 fois plus.",
+        "ways_real": "Ce sont des hypothèses pour 2030, et leur pile à combustible, avec 56 %, est meilleure que notre petite cellule. L’Institut Paul Scherrer trouve en 2025 un écart semblable : une voiture à hydrogène demande deux fois et demie plus d’électricité qu’une voiture à batterie. Ce calcul ne dit rien du poids, du temps de remplissage ni du coût.",
+        "battery": "Comment la batterie garde son électricité :"
+      },
+      "computed": {
+        "system": "Le temps ne court pas ici : à chaque courant correspond une tension, et la formule la donne directement. Seuls deux courants sont à chercher, celui de la plus grande puissance et le plus grand possible.",
+        "peak": "La puissance est la tension fois le courant. Elle est la plus grande là où un peu plus de courant coûte juste assez de tension pour que les deux se compensent.",
+        "solved": "On ne peut pas en tirer le courant par une formule. On coupe donc soixante fois en deux un intervalle qui contient la solution. Pour la cellule mesurée, cela donne 5,7 W à 14,7 A et 0,39 V ; seuls 26 % de l’énergie de l’hydrogène deviennent alors de l’électricité.",
+        "left_out": "Ce qui change avec le temps est laissé de côté : comment la cellule chauffe, comment la peau reste humide ou sèche, comment le platine vieillit. Manquent aussi l’électricité des pompes et des ventilateurs, et l’hydrogène qui traverse la peau ou ressort sans servir. Une vraie installation donne donc moins. Si vous changez le platine, la peau ou l’arrivée des gaz, le modèle continue de calculer ; une seule cellule a été mesurée."
+      },
+      "sweet": {
+        "trick": "On empêche l’hydrogène et l’oxygène de se rencontrer. Ils peuvent devenir de l’eau, mais seulement si les électrons font un détour, et c’est sur ce détour qu’on place la lampe. Ce qui ne fait que chauffer dans une flamme pousse ici en partie un courant.",
+        "numbers": "Sans pertes, 237 kJ sur 286 deviendraient de l’électricité, et 49 resteraient de la chaleur même alors. À 6 A, notre cellule fait 118 kJ d’électricité et 168 kJ de chaleur. En une heure, elle consomme 0,23 g d’hydrogène et en fait 2,0 g d’eau, environ neuf fois plus, car l’oxygène pèse aussi.",
+        "lemons": "La pile au citron envoie elle aussi des électrons par l’extérieur. Là-bas, un clou de zinc se dissout ; ici, le combustible continue simplement d’arriver :"
+      },
+      "symbols": {
+        "H2": "hydrogène, deux atomes par molécule",
+        "O2": "oxygène, deux atomes par molécule",
+        "Hplus": "noyau d’hydrogène, chargé positivement",
+        "e": "électron",
+        "H2O": "eau",
+        "E": "plus haute tension, sans pertes",
+        "dG": "énergie qui peut au plus devenir de l’électricité, par mole d’hydrogène",
+        "dH": "énergie totale par mole d’hydrogène",
+        "F": "constante de Faraday, la charge d’une mole d’électrons",
+        "U": "tension d’une cellule",
+        "I": "courant",
+        "alpha": "efficacité avec laquelle une tension en plus pousse la réaction, 0,778",
+        "I0": "courant d’échange : l’activité du platine sans poussée, 0,022 mA",
+        "Rs": "résistance de la peau et des contacts",
+        "IL": "courant pour lequel l’arrivée des gaz suffit tout juste",
+        "R": "constante des gaz",
+        "T": "température, comptée depuis le zéro absolu",
+        "eta": "part de l’énergie qui devient de l’électricité",
+        "etaH": "part à la roue par l’hydrogène",
+        "etaB": "part à la roue par une batterie",
+        "P": "puissance"
+      }
+    },
+    "checks": {
+      "cases": {
+        "fuelcell": {
+          "ideal": {
+            "title": "Au plus 83 % deviennent de l’électricité",
+            "setting": "6 A, comme mesuré ; la part n’en dépend pas.",
+            "reads": "Ministère de l’Énergie des États-Unis, Fuel Cell Handbook (2004) : sur 285,8 kJ par mole, 237,1 kJ sont utilisables comme travail à 25 °C, soit 0,83.",
+            "why": "Vérifie la limite de la page : 0,8300 contre 0,8296. La page utilise d’autres valeurs de table."
+          },
+          "rule": {
+            "title": "La règle simple : 0,675 fois la tension",
+            "setting": "6 A, comme mesuré.",
+            "reads": "Fuel Cell Handbook : le rendement d’une cellule est 0,675 fois sa tension. La tension elle-même est recalculée avec les nombres du mémoire.",
+            "why": "Vérifie la part que donne la page : 0,414 des deux façons."
+          },
+          "six_tenths": {
+            "title": "Mesuré à 0,60 V : 6,04 A",
+            "setting": "6,04 A, comme mesuré.",
+            "reads": "Mémoire de B. Özsan (METU, Ankara 2012), tableau A.1 : à 0,60 V, il passait 6,04 A.",
+            "why": "Vérifie la courbe sur la vraie cellule : 0,612 V. Les quatre nombres ont été ajustés à cette même cellule ; c’est donc l’ajustement qui est vérifié, pas une prévision. 4 % sont admis."
+          },
+          "four_tenths": {
+            "title": "Mesuré à 0,40 V : 14,78 A",
+            "setting": "14,78 A, comme mesuré.",
+            "reads": "Le même tableau : à 0,40 V, il passait 14,78 A.",
+            "why": "Vérifie l’autre bout de la courbe, près de la plus grande puissance : 0,387 V. 6 % sont admis."
+          },
+          "peak": {
+            "title": "La plus grande puissance : 0,23 W par cm²",
+            "setting": "14,67 A, comme mesuré.",
+            "reads": "Le même mémoire : la plus grande puissance était de 0,23 W par cm², donc 5,75 W pour 25 cm².",
+            "why": "Vérifie le sommet que cherche l’ordinateur : 5,73 W. La source donne deux chiffres, d’où les 2,2 % admis."
+          },
+          "wheel": {
+            "title": "Deux fois et demie plus d’électricité",
+            "setting": "6 A, comme mesuré ; la chaîne jusqu’à la roue n’en dépend pas.",
+            "reads": "Institut Paul Scherrer (2025) : une voiture à hydrogène demande deux fois et demie plus d’électricité qu’une voiture à batterie. La part de chaque étape : Transport & Environment (2020), pour 2030.",
+            "why": "Vérifie la comparaison des deux chemins : 2,2. Deux sources avec leurs propres hypothèses, d’où les 15 % admis."
+          }
+        }
+      },
+      "symbols": {
+        "fuelcell_dG": "énergie qui peut au plus devenir de l’électricité",
+        "fuelcell_dH": "énergie totale de l’hydrogène",
+        "fuelcell_eta": "part de l’énergie qui devient de l’électricité",
+        "fuelcell_U": "tension d’une cellule",
+        "fuelcell_P": "plus grande puissance de la cellule",
+        "fuelcell_etaB": "part à la roue par une batterie",
+        "fuelcell_etaH": "part à la roue par l’hydrogène"
+      }
+    }
+  }
+}

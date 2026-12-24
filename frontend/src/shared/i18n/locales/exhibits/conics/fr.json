@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "conics": {
+      "at": {
+        "laser": "Un laser envoie son rayon en rond par un miroir tournant : le rayon balaie la surface d’un cône, ici à 30° de son axe. Il tourne si vite que l’œil voit sur l’écran une ligne entière.",
+        "screen": "L’écran tourne autour d’un axe vertical qui croise le cône de lumière à 1 m du laser. En travers du rayon il montre un cercle ; un peu tourné, une ellipse.",
+        "cut": "Tournez encore, jusqu’à ce que l’écran soit aussi incliné sur l’axe que le rayon lui-même : alors la ligne ne se ferme plus. Ce que montre l’écran est toujours une coupe du cône de lumière : une conique."
+      },
+      "view_screen": "L’écran vu de face, avec la trace du rayon",
+      "view_plan": "Le laser, son cône de lumière et l’écran vus d’en haut, avec les sphères de Dandelin",
+      "view_trick": "Excentricité en fonction de l’angle de l’écran",
+      "plan": {
+        "laser": "Laser",
+        "screen": "Écran"
+      },
+      "play": {
+        "title": "Tourner l’écran",
+        "hint": "Le rayon tourne ; la ligne sur l’écran est sa trace. Tournez l’écran avec le premier curseur, déplacez-le avec le troisième ou arrêtez le rayon avec le dernier.",
+        "across": "En travers",
+        "parallel": "Parallèle au rayon",
+        "show": "Depuis la tache",
+        "shows": {
+          "foci": "Vers les foyers",
+          "directrix": "Vers la directrice"
+        },
+        "tilt": "Angle de l’écran avec l’axe",
+        "tilt_hint": "À 90°, l’écran se tient en travers du rayon. Le repère est l’angle du rayon lui-même.",
+        "half_angle": "Angle du rayon avec l’axe",
+        "half_angle_hint": "Le demi-angle d’ouverture du cône de lumière.",
+        "distance": "Distance de l’écran",
+        "distance_hint": "Du laser, le long de l’axe, jusqu’à l’axe de rotation de l’écran.",
+        "turn": "Rotation du rayon",
+        "turn_hint": "0° pointe vers l’extrémité lointaine de l’écran. Le déplacer arrête le rayon.",
+        "caption": "L’écran de face : la trace, les foyers (points), les directrices (tirets) et l’axe de rotation (pointillés). D’en haut : le laser, son cône, l’écran et les sphères de Dandelin, qui touchent le cône le long d’un cercle (tirets) et l’écran en un foyer.",
+        "eccentricity": "Excentricité ε",
+        "semi_latus": "Paramètre p",
+        "semi_major": "Demi-grand axe a",
+        "semi_minor": "Demi-petit axe b",
+        "share": "Tour sur le plan",
+        "kinds": {
+          "circle": "Cercle",
+          "ellipse": "Ellipse",
+          "parabola": "Parabole",
+          "hyperbola": "Hyperbole"
+        },
+        "status": {
+          "circle": "Un cercle : l’écran se tient en travers de l’axe, ε = 0. Rayon {{r}} m.",
+          "ellipse": "Une ellipse : l’écran est plus redressé sur l’axe ({{beta}}°) que le rayon ({{alpha}}°), ε = {{e}}.",
+          "parabola": "Une parabole : l’écran est aussi incliné sur l’axe que le rayon, {{alpha}}°, ε = 1. Un rayon court parallèlement à l’écran et ne l’atteint jamais.",
+          "hyperbola": "Une branche d’hyperbole : l’écran est plus couché sur l’axe ({{beta}}°) que le rayon ({{alpha}}°), ε = {{e}}. Le rayon n’atteint le plan de l’écran que pendant {{share}} % de son tour."
+        },
+        "spot": {
+          "sum": "À la tache : |PF₁| = {{d1}} m, |PF₂| = {{d2}} m, ensemble {{focal}} m.",
+          "difference": "À la tache : |PF₁| = {{d1}} m, |PF₂| = {{d2}} m, différence {{focal}} m.",
+          "one": "À la tache : |PF| = {{d1}} m ; une parabole n’a qu’un foyer.",
+          "directrix": "À la tache : |PF₁| = {{d1}} m, jusqu’à la directrice {{dl}} m, rapport {{ratio}}.",
+          "circle": "À la tache : |PF| = {{d1}} m, le rayon ; la directrice d’un cercle est infiniment loin.",
+          "away": "Le rayon pointe en ce moment à l’opposé de l’écran.",
+          "off": "La tache tombe en ce moment à côté de l’écran."
+        }
+      },
+      "trick": {
+        "caption": "L’excentricité ε = cos β/cos α en fonction de l’angle β de l’écran, pour le rayon à {{alpha}}°. Sous 1 une ellipse, à 1 la parabole, au-dessus de 1 une hyperbole ; le point est votre écran.",
+        "axis_e": "ε",
+        "axis_beta": "angle de l’écran β"
+      },
+      "model": {
+        "intro": "Le laser est au sommet du cône. Son rayon fait l’angle α avec l’axe et est tourné de φ autour de lui, φ = 0 vers l’extrémité lointaine de l’écran. L’écran tourne autour d’un axe qui croise l’axe du cône à la distance D du laser et fait avec lui l’angle β ; sur l’écran, u va de cet axe de rotation en s’éloignant du laser, v vers le haut.",
+        "beam": "Où le rayon atteint le plan de l’écran : la lumière va tout droit et seulement vers l’avant, donc seulement là où s, le chemin le long du rayon, sort positif.",
+        "quarter": "Après un quart de tour, le rayon pointe vers le haut et atteint toujours l’écran juste au-dessus de son axe de rotation, à D·tan α de haut : 0,577 m pour 30° et 1 m.",
+        "vertex_intro": "La Wikipédia en allemand déduit la courbe directement du cône. Avec s_z = D·sin β, la distance du laser au plan de l’écran, et x′ compté le long de u depuis le sommet le plus proche du laser :",
+        "vertex": "L’équation au sommet : son excentricité ε décide de la forme, 0 un cercle, sous 1 une ellipse, 1 une parabole, au-dessus de 1 une hyperbole.",
+        "vertices": "Les sommets : où tombe le rayon le plus proche du laser (φ = 180°) et où tombe le plus lointain (φ = 0), comptés depuis l’axe de rotation. Pour une hyperbole, le second est sur l’autre moitié du cône, derrière le laser ; une parabole n’en a pas.",
+        "kinds": "Donc un cercle pour β = 90°, une ellipse pour β > α, une parabole pour β = α et une hyperbole pour β < α. Au début de la page, avec α = 30°, β = 60° et D = 1 m : ε = 0,577 et p = 0,50 m ; l’ellipse commence 0,50 m avant l’axe de rotation et finit 1,00 m après, ses demi-axes mesurent 0,75 m et 0,61 m.",
+        "dandelin_intro": "Les sphères de Dandelin sont à l’intérieur du cône ; chacune le touche tout autour le long d’un cercle et touche l’écran en un point. Leurs centres sont sur l’axe :",
+        "dandelin": "Où sont les sphères, quelle est leur taille, où elles touchent l’écran et où le plan de leur cercle de contact coupe l’écran.",
+        "spheres": "Au début de la page, les sphères ont des rayons de 0,32 m et 1,18 m ; elles touchent l’écran 0,18 m avant et 0,68 m après l’axe de rotation. Une parabole n’en a qu’une ; pour une hyperbole, la seconde est sur l’autre moitié du double cône, derrière le laser.",
+        "focal": "Deux segments issus d’un même point et tangents à la même sphère ont la même longueur. Ainsi |PF₁| est aussi long que le morceau de la génératrice par P jusqu’au premier cercle de contact, et |PF₂| que le morceau jusqu’au second : additionnés (ellipse) ou soustraits (hyperbole), toujours la distance entre les deux cercles, 2a. Et |PF₁| vaut ε fois la distance à la directrice.",
+        "focal_numbers": "Au début de la page : 1,5 m ensemble, où que soit la tache ; à 20° (hyperbole), la différence vaut 2,227 m."
+      },
+      "computed": {
+        "system": "La page n’a besoin d’aucune boucle de temps : pour chaque rotation φ du rayon, elle calcule la tache en forme fermée, ainsi que les sphères, les foyers et les directrices, dans votre navigateur avec les mêmes étapes de calcul que le moteur de la page. Le rayon tourne lentement pour que l’œil puisse suivre la tache.",
+        "eigen_intro": "Quelle courbe apparaît, les valeurs propres le montrent aussi. Dans les axes de l’écran, la partie quadratique de l’équation n’a pas de terme mixte :",
+        "eigen": "La matrice de la forme quadratique a les valeurs propres λ₁ le long de u et λ₂ le long de v. De même signe, la courbe se ferme ; l’une nulle donne une parabole ; de signes opposés, une hyperbole. Leur produit, le déterminant, décide.",
+        "eigen_numbers": "Au début : λ₁ = 0,5 et λ₂ = 0,75, donc une ellipse, et ε² = 1 − λ₁/λ₂ = 1/3.",
+        "share": "Quelle part de son tour le rayon atteint le plan de l’écran : pour une hyperbole, il passe à côté tant que tan α·cos φ ≥ tan β.",
+        "left_out": "Laissé de côté : la largeur du rayon et la taille de la tache ; comment le module fait tourner le rayon et à quelle vitesse (la page suppose un miroir tournant) ; la lumière diffusée en route ; un écran passant par le laser lui-même, où la courbe dégénère en un point, une droite ou une paire de droites. L’écran mesure 2,4 m de côté ; ce qui le dépasse ne l’atteint pas."
+      },
+      "sweet": {
+        "trick": "L’écran montre une parabole quand il est parallèle à un rayon : ce seul rayon ne l’atteint jamais, et la ligne s’ouvre à l’infini. Cela arrive quand l’angle de l’écran avec l’axe égale celui du rayon, β = α, ici 30°.",
+        "numbers": "Plus redressé, chaque rayon va vers l’écran et la ligne se ferme en ellipse : à 60° avec ε = 0,577, longue de 1,5 m. Plus couché, deux rayons courent parallèlement à l’écran et tout un arc du tour le manque : à 20°, le rayon n’atteint le plan de l’écran que pendant 71,7 % de son tour et passe à côté jusqu’à 50,9° de part et d’autre de l’extrémité lointaine. L’autre branche de l’hyperbole serait sur le second cône, derrière le laser, où aucune lumière ne tombe."
+      },
+      "symbols": {
+        "s": "chemin le long du rayon jusqu’au plan de l’écran",
+        "D": "du laser, le long de l’axe, jusqu’à l’axe de rotation de l’écran",
+        "alpha": "angle du rayon avec l’axe du cône",
+        "beta": "angle de l’écran avec l’axe",
+        "phi": "rotation du rayon autour de l’axe, 0 vers l’extrémité lointaine de l’écran",
+        "u": "en travers de l’écran depuis l’axe de rotation, en s’éloignant du laser",
+        "v": "vers le haut de l’écran",
+        "x": "le long de u depuis le sommet le plus proche du laser",
+        "y": "vers le haut de l’écran (v)",
+        "eps": "excentricité",
+        "p": "paramètre : la demi-largeur de la courbe au foyer",
+        "sz": "distance du laser au plan de l’écran",
+        "u1": "sommet le plus proche du laser, depuis l’axe de rotation",
+        "u2": "l’autre sommet, depuis l’axe de rotation",
+        "z": "centre d’une sphère sur l’axe, depuis le laser (derrière : négatif)",
+        "r": "rayon d’une sphère",
+        "uF": "où la sphère touche l’écran : un foyer",
+        "ul": "la directrice : où le plan du cercle de contact coupe l’écran",
+        "P": "un point de la courbe : la tache",
+        "F": "les foyers",
+        "l": "la directrice de la première sphère",
+        "a": "demi-grand axe",
+        "lambda": "valeurs propres de la partie quadratique le long de u et de v",
+        "xy": "coordonnées sur l’écran, depuis le sommet",
+        "q": "part du tour pendant laquelle le rayon atteint le plan de l’écran"
+      }
+    },
+    "checks": {
+      "cases": {
+        "conics": {
+          "circle": {
+            "title": "En travers : un cercle de 0,57735 m",
+            "setting": "L’écran en travers de l’axe (90°), le rayon à 30° de celui-ci, l’axe de rotation à 1 m du laser ; le rayon arrêté à 120°.",
+            "reads": "Pour un angle de coupe β = 90°, l’ellipse est un cercle. Dans l’équation au sommet, p = s_z·tan α, s_z la distance du sommet du cône au plan ; pour le cercle, le rayon vaut p. Là où une sphère de Dandelin touche le plan se trouve un foyer.",
+            "why": "Vérifie la distance de la tache au foyer quand l’écran se tient en travers. À la main : s_z = 1 m · sin 90° = 1 m, p = tan 30° = 0,57735 m. Un foyer hors du centre se verrait aussitôt."
+          },
+          "eccentricity": {
+            "title": "Ellipse : |PF|/|Pl| = cos 60°/cos 30° = 0,57735",
+            "setting": "Le début de la page : l’écran à 60°, le rayon à 30°, l’axe de rotation à 1 m ; le rayon arrêté après un quart de tour, la tache juste au-dessus de l’axe de rotation.",
+            "reads": "Une conique est l’ensemble des points dont la distance à un foyer vaut e fois leur distance à une directrice, e l’excentricité. Si la surface du cône fait l’angle β avec son axe et le plan de coupe l’angle α, e = cos α/cos β (la Wikipédia en allemand les nomme à l’inverse, comme la page). Les directrices sont les intersections des plans des cercles de contact avec le plan de la conique.",
+            "why": "Vérifie le foyer et la directrice que la page tire de la première sphère de Dandelin par l’excentricité de la source. À la main : cos 60°/cos 30° = 0,5/0,86603 = 0,57735."
+          },
+          "focal_sum": {
+            "title": "Ellipse : |PF₁| + |PF₂| = 2a = 1,5 m",
+            "setting": "Le début de la page, le rayon arrêté à 120°.",
+            "reads": "Pour un point P de l’ellipse, PF1 = PP1 et PF2 = PP2 le long de la génératrice par P, donc PF1 + PF2 = P1P2, la distance entre les deux cercles, pour tout P. Cette constante est 2a, a le demi-grand axe, les sommets à a du centre. La Wikipédia en allemand donne les sommets principaux x₁,₂ = s_z(cos β sin β ± cos α sin α)/(cos²α − cos²β).",
+            "why": "Vérifie les foyers et la tache de la page par le grand axe tiré des sommets de la source. À la main : s_z = sin 60° = 0,86603 m ; 2a = x₁ − x₂ = 2 · 0,86603 · 0,86603 · 0,5/(0,75 − 0,25) = 1,5 m."
+          },
+          "parabola_vertex": {
+            "title": "Parabole : le sommet 0,57735 m avant l’axe de rotation",
+            "setting": "L’écran parallèle au rayon, tous deux à 30° de l’axe ; l’axe de rotation à 1 m du laser.",
+            "reads": "Pour β = α, la coupe est une parabole, et l’équation de son sommet est linéaire, x_S = s_z/tan 2α. La source compte x depuis le pied de la perpendiculaire abaissée du sommet du cône sur le plan, vers là où l’axe coupe le plan.",
+            "why": "Vérifie où tombe le rayon le plus proche du laser. À la main : s_z = sin 30° = 0,5 m, x_S = 0,5/tan 60° = 0,28868 m ; l’axe coupe le plan D·cos β = 0,86603 m plus loin, donc le sommet est à 0,28868 − 0,86603 = −0,57735 m de l’axe de rotation."
+          },
+          "parabola_focus": {
+            "title": "Parabole : le foyer p/2 = 0,14434 m après le sommet",
+            "setting": "L’écran parallèle au rayon à 30°, comme dans le cas précédent.",
+            "reads": "Depuis le sommet, le foyer d’une parabole est à p/2, avec p = s_z·tan α. Là où la sphère de Dandelin touche le plan se trouve le foyer.",
+            "why": "Vérifie la sphère unique de la page par le foyer de la source. À la main : p = 0,5 · tan 30° = 0,28868 m, p/2 = 0,14434 m."
+          },
+          "hyperbola": {
+            "title": "Hyperbole : ||PF₁| − |PF₂|| = 2a = 2,22668 m",
+            "setting": "L’écran à 20° de l’axe, plus couché que le rayon à 30° ; l’axe de rotation à 1 m ; le rayon arrêté à 120°.",
+            "reads": "Pour une hyperbole, les sphères de Dandelin sont des deux côtés du sommet du double cône, et |PF₁ − PF₂| = |PP₁ − PP₂| = P₁P₂ est constant. Cette constante est 2a, les sommets à a du centre ; la Wikipédia en allemand les donne comme x₁,₂ = s_z(cos β sin β ± cos α sin α)/(cos²α − cos²β).",
+            "why": "Vérifie la seconde sphère de la page, derrière le laser sur l’autre moitié du cône, et la tache. À la main : s_z = sin 20° = 0,34202 m ; 2a = 2 · 0,34202 · 0,86603 · 0,5/|0,75 − 0,88302| = 2,22668 m."
+          }
+        }
+      },
+      "symbols": {
+        "conics_r": "rayon du cercle",
+        "conics_p": "paramètre",
+        "conics_sz": "distance du laser au plan de l’écran",
+        "conics_D": "du laser à l’axe de rotation de l’écran",
+        "conics_alpha": "angle du rayon avec l’axe",
+        "conics_beta": "angle de l’écran avec l’axe",
+        "conics_eps": "excentricité",
+        "conics_PF": "de la tache à un foyer",
+        "conics_Pl": "de la tache à la directrice",
+        "conics_a": "demi-grand axe",
+        "conics_x12": "les sommets principaux, depuis le pied de la perpendiculaire",
+        "conics_xS": "sommet de la parabole, depuis le pied de la perpendiculaire",
+        "conics_uS": "sommet de la parabole, depuis l’axe de rotation",
+        "conics_uF": "le foyer, depuis l’axe de rotation"
+      }
+    }
+  }
+}

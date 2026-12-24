@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/jump";
 import { ExhibitFrame } from "./exhibit-frame";
 import { JumpComputed, JumpModel, JumpTrick } from "./jump-sections";
 import { SLOWER, SceneView, TALLER, tracksOf } from "./jump-views";
@@ -59,6 +60,7 @@ export function JumpPage() {
   return (
     <ExhibitFrame
       exhibit="jump"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.jump.at.tap")}</p>

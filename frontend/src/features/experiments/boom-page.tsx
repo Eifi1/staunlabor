@@ -10,6 +10,7 @@ import { BoomComputed, BoomModel, BoomTrick } from "./boom-sections";
 import { CarpetView, PLACES, SideView } from "./boom-views";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/boom";
 import { ExhibitFrame } from "./exhibit-frame";
 import { startsRunning, useRunning } from "./play";
 import { RestartButton, RunPauseButton, SpeedToggle } from "./play-controls";
@@ -77,6 +78,7 @@ export function BoomPage() {
   return (
     <ExhibitFrame
       exhibit="boom"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.boom.at.plane")}</p>

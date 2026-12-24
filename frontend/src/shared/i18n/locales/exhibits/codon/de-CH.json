@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "codon": {
+      "at": {
+        "strand": "Vor Ihnen liegt ein Streifen mit 60 Buchstaben, und es gibt nur vier verschiedene: U, C, A und G. Es ist der Anfang eines echten Bauplans, der für einen Teil des roten Blutfarbstoffs Hämoglobin. Die Zelle liest ihn in Wörtern aus drei Buchstaben, ohne Lücke, und hängt für jedes Wort einen Baustein an eine Kette, eine Aminosäure.",
+        "typo": "Tauschen Sie einen Buchstaben aus: In etwa einem von vier Fällen bleibt die Kette dieselbe, am ehesten beim letzten Buchstaben eines Worts. Nehmen Sie einen weg: Dann stehen alle späteren Wörter anders da. Nehmen Sie drei weg, und der Rest stimmt wieder.",
+        "history": "So fanden Francis Crick, Leslie Barnett, Sydney Brenner und Richard Watts-Tobin 1961 die Dreiergruppen. Sie fügten in ein Gen eines Virus Buchstaben ein oder nahmen welche heraus. Mit einem war das Gen oft unbrauchbar, mit dreien arbeitete es wieder."
+      },
+      "view_strand": "Der Streifen, Wort für Wort, und unter jedem gelesenen Wort sein Baustein",
+      "view_table": "Die Tabelle aller 64 Wörter mit ihren Bausteinen",
+      "view_heap": "Geloste Codes, aufgehäuft nach dem, was ein falscher Buchstabe in ihnen kostet, und der Platz des echten",
+      "view_lengths": "Wie viele Wörter es mit einem, zwei und drei Buchstaben gibt, gegen die 21, die es braucht",
+      "view_places": "Was die falschen Buchstaben an der ersten, zweiten und dritten Stelle eines Wortes bewirken",
+      "strand": {
+        "caption": "Über jedem Wort seine Nummer, darunter sein Baustein mit dem üblichen Kürzel. Kräftig getönt: Der Baustein hält sich gern an Wasser. Dicker Rand: Er steht neu in der Kette. ■: Schluss. Was blass ist, liest die Zelle nicht mehr."
+      },
+      "table": {
+        "word": "{{word}} steht für {{block}}. Von neun Tippfehlern: {{same}} ohne Folge, {{other}} mit anderem Baustein, {{stop}} mit Abbruch.",
+        "caption": "Links der erste Buchstabe, oben der zweite. Dick umrahmt: das gewählte Wort. Dünn: die neun Wörter, die ein Tippfehler daraus macht; = gleiche Bedeutung, ≠ ein anderer Baustein, ■ Abbruch."
+      },
+      "heap": {
+        "title": "Und wenn man die Tabelle auslost?",
+        "hint": "Welche Wörter dasselbe bedeuten, bleibt. Welcher Baustein zu welcher Gruppe gehört, entscheidet das Los.",
+        "more": "Weitere {{n}} losen",
+        "real": "der echte Code: {{cost}}",
+        "axis": "was ein falscher Buchstabe im Mittel kostet",
+        "caption": "Jeder Balken: geloste Codes mit etwa gleichen Kosten. Gestrichelt: der echte. Weiter links heisst: Ein Tippfehler bringt im Mittel einen ähnlicheren Baustein.",
+        "some": "Von {{drawn}} gelosten Codes besser als der echte: {{better}}.",
+        "none": "Von {{drawn}} gelosten Codes ist keiner besser als der echte.",
+        "real_tile": "Kosten im echten Code",
+        "mean_tile": "im Mittel der gelosten"
+      },
+      "play": {
+        "title": "Ein Bauplan und seine Kette",
+        "hint": "Wählen Sie einen Buchstaben, im Streifen oder mit dem Regler, und ändern Sie ihn. Gestartet wird der Streifen Wort für Wort gelesen, «+1» liest ein Wort.",
+        "original": "Ursprünglicher Streifen",
+        "step": "Ein Wort lesen",
+        "place": "Der gewählte Buchstabe",
+        "place_hint": "Gezählt von vorn. Das Startwort AUG bleibt, wie es ist.",
+        "letter": "Hier steht",
+        "lose": "Weglassen",
+        "double": "Verdoppeln",
+        "chain_tile": "Bausteine in der Kette",
+        "kept_tile": "davon wie zuvor",
+        "kept_note": "von {{n}} der ursprünglichen, von vorn und von hinten gezählt",
+        "silent_tile": "Tippfehler ohne Folge",
+        "silent_note": "von neun, im Wort des gewählten Buchstabens",
+        "status": {
+          "start": "Der Streifen wird gelesen, sobald Sie starten.",
+          "reading": "Wort {{i}}: {{word}} steht für {{block}}.",
+          "original": "Der ursprüngliche Streifen: {{n}} Wörter, {{n}} Bausteine. Ändern Sie einen Buchstaben.",
+          "same": "Der Streifen ist ein anderer, die Kette dieselbe: alle {{n}} Bausteine wie zuvor.",
+          "one": "Wort {{i}} ist ein anderes: {{new}} statt {{old}}. Alle anderen Bausteine sind wie zuvor.",
+          "stop": "Wort {{i}}, {{word}}, heisst jetzt Schluss. Die Kette bricht nach {{n}} Bausteinen ab.",
+          "shift_stop": "Die Dreiergruppen sind verschoben, und Wort {{i}}, {{word}}, heisst zufällig Schluss: Die Kette endet nach {{n}} Bausteinen.",
+          "shift": "Die Dreiergruppen sind verschoben. Wie zuvor sind nur die vordersten {{n}} Bausteine.",
+          "several": "Vorn sind {{front}} und hinten {{back}} Bausteine wie zuvor. Dazwischen: neu {{fresh}}, früher {{gone}}."
+        }
+      },
+      "blocks": {
+        "A": "Alanin",
+        "R": "Arginin",
+        "N": "Asparagin",
+        "D": "Asparaginsäure",
+        "C": "Cystein",
+        "Q": "Glutamin",
+        "E": "Glutaminsäure",
+        "G": "Glycin",
+        "H": "Histidin",
+        "I": "Isoleucin",
+        "L": "Leucin",
+        "K": "Lysin",
+        "M": "Methionin",
+        "F": "Phenylalanin",
+        "P": "Prolin",
+        "S": "Serin",
+        "T": "Threonin",
+        "W": "Tryptophan",
+        "Y": "Tyrosin",
+        "V": "Valin",
+        "stop": "das Ende der Kette"
+      },
+      "model": {
+        "intro": "Der Streifen ist Boten-RNA, eine Abschrift aus dem Erbgut; in der DNA steht T statt U. Ein Wort aus drei Buchstaben heisst Codon. Welches Wort welche Aminosäure bedeutet, steht in der Tabelle oben, und sie gilt mit wenigen Ausnahmen für alles, was lebt.",
+        "length": "Aus vier Buchstaben lassen sich 4ⁿ Wörter mit n Buchstaben bilden. Gebraucht werden 21: für zwanzig Bausteine und für das Ende.",
+        "length_numbers": "Mit zwei Buchstaben gibt es 16 Wörter, zu wenige. Mit drei sind es 64: genug, und 43 mehr als nötig. Das sagt, warum zwei nicht reichen, nicht, wie es zu drei kam.",
+        "frame": "Die Zelle setzt die Lücken nicht, sie zählt nur auf drei. Fehlen vorn v Buchstaben, so beginnt das Wort k v Buchstaben weiter hinten im alten Streifen.",
+        "frame_numbers": "Fehlt einer, beginnt jedes spätere Wort mit dem zweiten Buchstaben eines alten. Fehlen drei, beginnt es wieder mit einem ersten: Es ist einfach das nächste alte Wort. In diesem Streifen trifft die um eins verschobene Lesung spätestens beim 19. Wort auf ein Schlusswort, ausser der Buchstabe fehlt ganz am Ende.",
+        "count": "61 Wörter bedeuten einen Baustein. In jedem kann an drei Stellen einer von drei falschen Buchstaben stehen. Diese Fälle lassen sich alle durchgehen.",
+        "count_numbers": "134 der 549 Fehler, 24 von hundert, ändern nichts. 392 bringen einen anderen Baustein, 23 brechen die Kette ab. Im Streifen oben sind 44 von 171 ohne Folge. Hier zählt jeder Fehler gleich viel; in der Natur kommen manche öfter vor.",
+        "cost": "Ein anderer Baustein kann ähnlich sein oder fremd. David Haig und Laurence Hurst massen das 1991 daran, wie gern er sich an Wasser hält: Kosten ist das Quadrat des Unterschieds, gemittelt über alle Fehler, die nicht abbrechen. Fehler ohne Folge zählen mit 0 mit.",
+        "cost_numbers": "Im echten Code kostet ein Fehler so im Mittel 5.19, in gelosten 9.41. Haig und Hurst fanden unter 10 000 gelosten zwei bessere. Stephen Freeland und Hurst gewichteten 1998 die Fehler danach, wie oft sie vorkommen: Da war es einer in einer Million. Ob Auslese den Code so geformt hat und wie weit, ist nicht entschieden.",
+        "limits": "Wie schwer ein Fehler wiegt, sagt die Zahl der Bausteine nicht. Im 20. Buchstaben macht ein U statt A aus Glutaminsäure Valin, den sechsten Baustein, wenn man das Startwort nicht mitzählt. Dieser eine Tausch ergibt das Hämoglobin S der Sichelzellkrankheit."
+      },
+      "symbols": {
+        "n": "Buchstaben in einem Wort",
+        "p": "Platz im alten Streifen, an dem Wort k beginnt",
+        "k": "Nummer des Wortes",
+        "v": "so viele Buchstaben fehlen davor",
+        "same": "Fehler ohne Folge",
+        "other": "Fehler, die einen anderen Baustein bringen",
+        "stop": "Fehler, die die Kette abbrechen",
+        "cost": "mittlere Kosten eines falschen Buchstabens",
+        "x": "Polar Requirement der Aminosäure i: wie gern sie sich an Wasser hält, eine reine Zahl",
+        "Nij": "so viele Fehler führen von Aminosäure i zu j",
+        "mean": "dieselben Kosten, gemittelt über alle Codes, die sich auslosen lassen",
+        "xa": "Polar Requirement der Aminosäure a"
+      },
+      "computed": {
+        "system": "Es ist nichts zu integrieren, nur nachzuschlagen und zu zählen. Die Seite liest den Streifen vom Startwort bis zum ersten Schlusswort und vergleicht die Kette von vorn und von hinten mit der ursprünglichen. Für die Tabelle geht sie alle 549 Fehler durch.",
+        "lottery": "Für einen gelosten Code mischt sie die zwanzig Aminosäuren und verteilt sie auf die zwanzig Gruppen gleichbedeutender Wörter; die drei Schlusswörter bleiben. Dann rechnet sie die Kosten aus. Die Lose kommen aus einem festen Startwert, darum sieht jeder dieselben ersten 10 000: Einer davon ist besser. Unter 300 000 sind es 34, etwa einer von 9000.",
+        "mean": "Der Mittelwert lässt sich ohne Los angeben: In einem gelosten Code trifft an jeder Grenze zwischen zwei Gruppen jedes Paar verschiedener Aminosäuren gleich oft aufeinander.",
+        "left_out": "Weggelassen: wie die Zelle das Startwort findet und die Abschrift vorher zuschneidet; wie sich die Kette faltet und was sie dann tut; dass gleichbedeutende Wörter nicht überall gleich gern gelesen werden; und die abweichenden Tabellen, etwa in den Mitochondrien."
+      },
+      "sweet": {
+        "three": "Der Trick hat zwei Teile. Der erste: Drei ist die kleinste Zahl, bei der die Wörter reichen.",
+        "length": "Buchstaben: {{length}}, Wörter: {{n}}",
+        "lengths_caption": "Gestrichelt: die 21 Bedeutungen, die gebraucht werden.",
+        "spare": "Der zweite: Die überzähligen Wörter sind nicht leer. Sie bedeuten dasselbe wie andere, und die gleichbedeutenden stehen meist nebeneinander und unterscheiden sich im letzten Buchstaben. Dort bleiben 69 von hundert Tippfehlern ohne Folge, in der Mitte keiner, insgesamt etwa jeder vierte.",
+        "place": "Stelle {{i}}: ohne Folge {{same}}, anders {{other}}, Abbruch {{stop}}",
+        "places_caption": "Je 183 Tippfehler. Von links: ohne Folge, anderer Baustein, Abbruch.",
+        "near": "Und wo der Baustein doch ein anderer wird, ist er oft ein ähnlicher: Alle Wörter mit U in der Mitte stehen für Bausteine, die Wasser meiden. Am Exponat «Ein Fehler, der sich selbst verrät» wird ein Fehler gefunden und behoben; hier wird nichts gefunden, der Fehler kostet nur weniger."
+      }
+    },
+    "checks": {
+      "cases": {
+        "codon": {
+          "chain": {
+            "title": "Zwanzig Wörter, zwanzig Bausteine",
+            "setting": "Der ursprüngliche Streifen.",
+            "reads": "Alle 20 Bausteine stimmen mit denen überein, die das NCBI zu dieser Boten-RNA angibt.",
+            "why": "Prüft die Tabelle und das Lesen in Dreiergruppen an einem echten Bauplan."
+          },
+          "sickle": {
+            "title": "Ein Buchstabe: der sechste Baustein",
+            "setting": "Der 20. Buchstabe ist ein U statt eines A.",
+            "reads": "Der 20. Buchstabe gehört zum siebten Wort. Ohne das Startwort ist es das sechste.",
+            "why": "Prüft, dass ein Tausch genau den Baustein trifft, den MedlinePlus nennt: Valin statt Glutaminsäure an sechster Stelle."
+          },
+          "third": {
+            "title": "Dritter Buchstabe: 69 % ohne Folge",
+            "setting": "Alle 61 Wörter, je drei falsche Buchstaben an der dritten Stelle.",
+            "reads": "Tippfehler ohne Folge, geteilt durch alle an dieser Stelle.",
+            "why": "Prüft die Zählung nach der Stelle im Wort. Die Quelle nennt ganze Prozent."
+          },
+          "silent": {
+            "title": "134 Tippfehler ohne Folge",
+            "setting": "Alle 549 Tippfehler in den 61 Wörtern.",
+            "reads": "Acht Vierergruppen, zwölf Paare, die drei Wörter von Isoleucin, dazu Leucin und Arginin an der ersten Stelle.",
+            "why": "Prüft die Zählung, ohne alle Fälle durchzugehen.",
+            "step": "In einer Vierergruppe ist jeder der 4 · 3 Fehler an der dritten Stelle ohne Folge, in einem Paar sind es 2, bei Isoleucin 3 · 2. An der ersten Stelle verbinden 4 Fehler die Wörter von Leucin und 4 die von Arginin."
+          },
+          "cost": {
+            "title": "Der echte Code: 5.19",
+            "setting": "Die echte Tabelle.",
+            "reads": "Das mittlere Quadrat des Unterschieds über alle Fehler, die nicht abbrechen.",
+            "why": "Prüft die Kosten an dem Wert, den die Fachliteratur für den echten Code angibt."
+          },
+          "dealt": {
+            "title": "Geloste Codes: 9.41 im Mittel",
+            "setting": "Die ersten 10 000 gelosten Codes.",
+            "reads": "392 von 526 Fehlern führen zu einem anderen Baustein; dort gilt das mittlere Quadrat des Unterschieds zweier Aminosäuren.",
+            "why": "Prüft das Los: Würde es Aminosäuren bevorzugen, läge der Mittelwert daneben.",
+            "step": "Im gelosten Code steht an jeder Grenze jedes Paar gleich oft. Das mittlere Quadrat über alle Paare ist 12.63, mal 392/526 ergibt 9.41. Erlaubt ist ein halbes Prozent, die Streuung von 10 000 Losen."
+          }
+        }
+      },
+      "symbols": {
+        "codon_m": "übereinstimmende Bausteine",
+        "codon_a": "Baustein k der Kette",
+        "codon_b": "Baustein k beim NCBI",
+        "codon_k": "Nummer des Bausteins ohne Startwort",
+        "codon_q": "Anteil ohne Folge an der dritten Stelle",
+        "codon_N": "Tippfehler ohne Folge",
+        "codon_D": "mittlere Kosten eines falschen Buchstabens",
+        "codon_x": "Polar Requirement der Aminosäure",
+        "codon_Nij": "so viele Fehler führen von Aminosäure i zu j"
+      }
+    }
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "glowstick": {
+      "at": {
+        "stick": "Un bâton lumineux est un tube de plastique contenant deux liquides. Quand on le plie jusqu’à ce qu’il craque, ils se mélangent et une réaction chimique commence. Son énergie passe à un colorant, et celui-ci brille. Plus la réaction est rapide, plus la lumière est vive.",
+        "play": "Ici, deux bâtons identiques sont craqués au même moment. L’un est dans l’eau glacée, l’autre dans l’eau chaude. Réglez les deux températures et regardez quel bâton brille le plus et lequel brille le plus longtemps.",
+        "milk": "Ce que montre le bâton vaut pour beaucoup de réactions : le froid ne les arrête pas, mais il les freine fortement. Le lait tourne aussi au réfrigérateur, seulement bien plus tard."
+      },
+      "view_sticks": "Deux bâtons lumineux dans deux béchers d’eau ; dessous, la température, la luminosité et la lumière déjà émise",
+      "view_time": "La luminosité des deux bâtons au cours du temps, d’une minute à cent heures",
+      "view_tail": "La part des molécules ayant au moins cette énergie, selon l’énergie, à 0 et à 60 °C",
+      "view_measured": "La lumière mesurée de vrais bâtons au cours du temps, et la ligne du modèle",
+      "time": {
+        "min": "{{n}} min",
+        "h": "{{n}} h",
+        "d": "{{n}} jours"
+      },
+      "scene": {
+        "time": "{{time}} après le craquement",
+        "light": "luminosité : {{light}} %",
+        "half": "moitié moins en {{time}}",
+        "given": "lumière émise : {{given}} %"
+      },
+      "chart": {
+        "axis_time": "temps après le craquement",
+        "axis_light": "luminosité (%)",
+        "left": "à gauche, {{c}} °C",
+        "right": "à droite, {{c}} °C",
+        "caption": "Vers le haut, chaque pas vaut dix fois plus ; vers la droite, les temps longs se resserrent. 100 % : un bâton neuf à 22 °C. En tirets : 1 %, au-dessous un bâton compte ici comme presque éteint.",
+        "axis_energy": "énergie (kJ/mol)",
+        "axis_share": "part ayant au moins cette énergie",
+        "needed": "requise : {{kj}}",
+        "one_in": "{{c}} °C : 1 sur {{n}} milliards",
+        "axis_minutes": "minutes après le craquement",
+        "axis_lamberts": "luminosité (foot-lambert)"
+      },
+      "play": {
+        "title": "Deux bâtons, deux températures",
+        "hint": "Changez une température et laissez passer le temps. À l’image, cent heures passent en vingt secondes, d’abord lentement, puis de plus en plus vite.",
+        "level": "Même éclat",
+        "left_c": "Bâton de gauche T₁",
+        "left_c_hint": "Température de l’eau et du bâton. Dans le modèle, le bâton est aussitôt aussi chaud que l’eau.",
+        "right_c": "Bâton de droite T₂",
+        "right_c_hint": "70 °C au plus : au-delà, le tube fond, avertit l’université de Californie à San Diego.",
+        "minutes": "Temps après le craquement t",
+        "minutes_hint": "Les repères sont à une heure et à un jour.",
+        "energy_kj": "Énergie requise E",
+        "energy_kj_hint": "L’énergie qu’il faut à la réaction pour démarrer. Les repères : 56,4 kJ/mol pour les bâtons lumineux, 66,7 pour le lait qui tourne, dans une expérience.",
+        "caption": "Les deux bâtons ont le même contenu. 100 % : un bâton neuf à 22 °C. L’image comprime la luminosité : des pas égaux y sont des rapports égaux. La barre montre quelle part de toute sa lumière un bâton a déjà émise.",
+        "fresh_tile": "Juste craqués",
+        "fresh_note": "fois plus lumineux est le plus chaud",
+        "level_tile": "Même éclat après",
+        "left_tile": "Gauche presque éteint après",
+        "right_tile": "Droite presque éteint après",
+        "faint_note": "moins de 1 % d’un bâton neuf à 22 °C",
+        "unit": {
+          "min": "min",
+          "h": "h",
+          "d": "jours"
+        },
+        "status": {
+          "same": "Les deux bâtons ont la même température, donc le même éclat : {{light}} %.",
+          "warm": "Le bâton le plus chaud est maintenant {{times}} fois aussi lumineux que le plus froid.",
+          "level": "Les deux bâtons brillent maintenant à peu près autant.",
+          "cool": "C’est maintenant le bâton le plus froid qui brille le plus : {{times}} fois autant que le plus chaud.",
+          "burnt": "Le bâton le plus chaud est presque éteint. Le plus froid brille encore à {{light}} %.",
+          "dark": "Les deux bâtons sont presque éteints : moins de 1 %."
+        }
+      },
+      "model": {
+        "intro": "Les molécules se heurtent sans cesse, mais la plupart ne font que rebondir. Une réaction ne réussit que si assez d’énergie est réunie. Ce seuil s’appelle l’énergie d’activation E.",
+        "arrhenius": "C’est l’équation d’Arrhenius pour l’allure k d’une réaction. Le facteur en e est la part des molécules qui ont au moins l’énergie E. Plus il fait chaud, plus elle est grande.",
+        "rule": "Une règle empirique connue dit : dix degrés de plus, et une réaction va deux à trois fois plus vite. Ce n’est pas une loi de la nature. De 25 à 35 °C, elle ne vaut que si E est comprise entre environ 53 et 84 kJ/mol.",
+        "fading": "À chaque minute, la même part de la réserve c est consommée. La lumière I est aussi forte que la réaction est rapide ; elle diminue donc de la même façon.",
+        "half": "C’est le temps qu’il faut pour que la lumière diminue de moitié. Si la réaction va deux fois plus vite, il en faut deux fois moins.",
+        "total": "Toute la lumière additionnée : un bâton rapide part d’un I₀ plus grand, mais son k est plus grand dans la même mesure. Le résultat est le même à toute température."
+      },
+      "computed": {
+        "ratio": "Voici comment la page calcule : elle compare chaque bâton au même bâton à 22 °C. Le facteur A disparaît. À 22 °C, la lumière du modèle diminue de moitié toutes les 100 minutes.",
+        "energy": "Les 56,4 kJ/mol viennent de Bassam Shakhashiri, mesurés sur des bâtons dans des bains de −5 à 50 °C ; au-delà, la page prolonge l’équation sans vérification. D’autres, avec d’autres bâtons et méthodes, ont trouvé de 49 à 105 kJ/mol. Cela change beaucoup : avec 105, le bâton à 60 °C serait non pas 88, mais 4100 fois aussi lumineux que celui à 0 °C.",
+        "level": "À cet instant, les deux bâtons brillent autant. Avant, le plus chaud brille davantage ; après, c’est le plus froid.",
+        "measured_caption": "Points : la lumière de 14 vrais bâtons en moyenne, lue sur une figure. Ligne : moitié moins toutes les 100 minutes, tracée par le point à 30 minutes.",
+        "measured": "Les 100 minutes viennent de vrais bâtons. En 1998, Lee Task, d’un laboratoire de l’armée de l’air des États-Unis, a rendu compte de 14 bâtons vendus pour 12 heures. De la 30e à la 210e minute, ses valeurs s’écartent de la ligne de 9 % au plus. Il ne dit pas quelle température il faisait dans la salle ; la page suppose 22 °C.",
+        "real": "Dans les premières minutes, le modèle ne convient pas : après 3 minutes, un vrai bâton est 41 % plus lumineux que ne le dit la ligne, puis il faiblit bien plus vite. La température agit elle aussi autrement que dans le calcul. Après une heure, les bâtons de Task à 10 °C donnaient environ un cinquième de la lumière de ceux à 21 °C ; dans le modèle, c’est la moitié. Et à 27 °C, ils ne brillaient pas plus qu’à 21 °C.",
+        "left_out": "Laissés de côté : le colorant, qui peut briller autrement selon la température ; le liquide, plus épais à froid ; et le temps qu’il faut à un bâton pour devenir aussi chaud que l’eau."
+      },
+      "sweet": {
+        "trick": "De 0 à 60 °C, la température, comptée depuis le zéro absolu, n’augmente que de 22 %. Pourtant, la lumière du modèle devient 88 fois plus forte. La raison : ce n’est pas la molécule moyenne qui compte, mais seulement les rares qui ont énormément d’énergie. La chaleur les multiplie.",
+        "numbers": "Dans le modèle, à 0 °C, une molécule sur 61 milliards a l’énergie requise ; à 60 °C, une sur 0,7 milliard. Là où les lignes commencent, à faible énergie, les deux températures sont proches. Loin à droite, elles s’écartent.",
+        "caption": "Part des molécules qui ont au moins cette énergie, dans le modèle le plus simple. Chaque pas marqué vers le bas vaut dix mille fois moins. Les points sont à l’énergie qu’il faut au bâton lumineux.",
+        "same": "La lumière vive n’est pas gratuite. Dans le modèle, le bâton chaud est presque éteint après une bonne heure, le froid seulement après presque deux jours. Au total, les deux donnent autant de lumière.",
+        "milk": "C’est pourquoi le lait se garde plus longtemps au réfrigérateur : au froid, ce qui le fait tourner va plus lentement. Eric Xu et Laisheng Sun ont calculé d’après une expérience qu’à 25 °C, le lait en est après 53 heures au même point qu’à 4 °C après 17 jours. Mais il y a derrière des bactéries qui se multiplient, et le froid les freine souvent encore plus. Dans une étude de 2018, le lait s’est gardé 30 jours à 5 °C, mais seulement 24 heures à 19 °C. C’est 30 fois plus longtemps ; avec les 66,7 kJ/mol de la première expérience, ce serait 4 fois.",
+        "safe": "Le froid freine, il n’arrête pas. Et si un aliment est encore sûr, cette page ne le dit pas. L’Office fédéral suisse de la sécurité alimentaire et des affaires vétérinaires conseille de garder au frais les denrées périssables et les restes."
+      },
+      "symbols": {
+        "k": "allure de la réaction : la part de la réserve consommée par minute",
+        "A": "fréquence des chocs bien placés entre molécules ; ne dépend guère de la température",
+        "E": "énergie d’activation ; 56 400 J/mol pour le bâton lumineux",
+        "R": "constante des gaz, 8,314",
+        "T": "température au-dessus du zéro absolu : °C plus 273,15",
+        "c": "ce qui reste de la réserve",
+        "t": "temps après le craquement",
+        "I": "luminosité maintenant et au début",
+        "half": "temps en lequel la lumière diminue de moitié",
+        "k22": "allure à la température T et à 22 °C",
+        "T22": "température du bâton et celle de 22 °C, 295,15 K",
+        "level": "temps jusqu’au même éclat",
+        "k12": "allure dans le bâton le plus froid et dans le plus chaud"
+      }
+    },
+    "checks": {
+      "cases": {
+        "glowstick": {
+          "share": {
+            "title": "1,21 molécule sur un milliard",
+            "setting": "À gauche 20 °C, à droite 30 °C, énergie requise 50 kJ/mol ; on compare la part des molécules ayant assez d’énergie à 20 °C.",
+            "reads": "Jim Clark le calcule sur chemguide : à 293 K et 50 kJ/mol, la part est de 1,21 · 10⁻⁹.",
+            "why": "Vérifie le facteur sur lequel tout repose. La page donne 1,23, soit 2 % de plus, car Clark arrondit R et la température. 3 % sont permis."
+          },
+          "double": {
+            "title": "Dix degrés de plus : presque deux fois plus vite",
+            "setting": "À gauche 20 °C, à droite 30 °C, énergie requise 50 kJ/mol ; on compare combien de fois plus vite va la réaction de droite.",
+            "reads": "Dans l’exemple de Clark, la part passe de 1,21 à 2,38 · 10⁻⁹. Il y voit la valeur de la règle empirique, et la limite : seulement vers 50 kJ/mol et près de la température ambiante.",
+            "why": "Vérifie de combien l’allure augmente avec la température. La page donne 1,97. 1 % est permis."
+          },
+          "cooler": {
+            "title": "Dix degrés de moins : deux fois plus longtemps",
+            "setting": "À gauche 14 °C, à droite 24 °C, 56,4 kJ/mol ; on compare combien de fois plus de temps met la lumière de gauche à diminuer de moitié.",
+            "reads": "Un vendeur de bâtons Cyalume écrit : le même bâton est à 14 °C deux fois moins lumineux qu’à 24 °C, mais brille deux fois plus longtemps.",
+            "why": "Vérifie la durée à l’aide de la règle empirique pour de vrais bâtons. La page donne 2,21, soit 11 % de plus. 12 % sont permis, car la règle est arrondie."
+          },
+          "warmer": {
+            "title": "Dix degrés de plus : deux fois plus lumineux",
+            "setting": "À gauche 24 °C, à droite 34 °C, 56,4 kJ/mol ; on compare combien de fois plus lumineux est le bâton neuf de droite.",
+            "reads": "Le même vendeur : à 34 °C, le bâton est deux fois plus lumineux qu’à 24 °C, mais brille deux fois moins longtemps.",
+            "why": "Vérifie la luminosité à l’aide de la même règle. La page donne 2,10, soit 5 % de plus. 12 % sont permis."
+          },
+          "milk": {
+            "title": "Lait : 17 jours à 4 °C, 53 heures à 25 °C",
+            "setting": "À gauche 4 °C, à droite 25 °C, 66,7 kJ/mol ; on compare combien de fois plus de temps il faut à gauche.",
+            "reads": "Xu et Sun ont laissé tourner du lait à quatre températures, un échantillon à chaque fois, et trouvé 66,7 kJ/mol. D’après leur calcul, 53 heures à 25 °C coûtent 404 heures à 4 °C.",
+            "why": "Vérifie que l’équation ne vaut pas que pour les bâtons lumineux. La page donne 7,68 au lieu de 7,62. 2 % sont permis. Ce sont deux calculs avec la même énergie mesurée, pas une nouvelle mesure."
+          },
+          "school": {
+            "title": "Une classe mesure 58,6 kJ/mol",
+            "setting": "À gauche 35 °C, à droite 65 °C, 56,4 kJ/mol ; on compare l’énergie qui découle des deux luminosités.",
+            "reads": "Smith et Kraft ont laissé refroidir des bâtons d’environ 65 à 35 °C. Leurs groupes ont trouvé de 53,0 à 74,0 kJ/mol, 58,6 en moyenne.",
+            "why": "Vérifie la valeur du bâton lumineux à l’aide d’une deuxième mesure. La page rend ses 56,4, soit 4 % de moins. 5 % sont permis."
+          }
+        }
+      },
+      "symbols": {
+        "glowstick_E": "énergie d’activation",
+        "glowstick_R": "constante des gaz, 8,31",
+        "glowstick_T": "température, 293 K",
+        "glowstick_k": "allure de la réaction",
+        "glowstick_half": "temps en lequel la lumière diminue de moitié",
+        "glowstick_I": "luminosité d’un bâton neuf",
+        "glowstick_t": "temps pour que le lait en soit au même point",
+        "glowstick_I12": "luminosité du bâton le plus froid et du plus chaud",
+        "glowstick_T12": "les deux températures"
+      }
+    }
+  }
+}

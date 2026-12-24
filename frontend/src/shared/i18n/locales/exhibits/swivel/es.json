@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "swivel": {
+      "front_view": "La persona en la silla vista de frente, sujetando la rueda por su eje; la vista gira con la silla",
+      "top_view": "La silla vista desde arriba, con la persona y la rueda; las marcas del suelo no se mueven",
+      "at": {
+        "sit": "Una silla gira libremente sobre su columna. Uno se sienta en ella y sujeta una rueda de bicicleta por dos asas en los extremos de su eje; alguien hace girar la rueda con la mano, con el eje vertical.",
+        "tilt": "Si se inclina el eje hacia un lado, la silla empieza a girar. Con la rueda boca abajo gira aún más deprisa; si se devuelve la rueda a su posición, la silla vuelve a pararse – casi."
+      },
+      "play": {
+        "title": "En la silla giratoria",
+        "hint": "Tome el asa superior del eje e inclínela, o dé la vuelta a la rueda con el botón. La silla gira en cuanto el giro de la rueda deja de apuntar hacia arriba.",
+        "turn_over": "Dar la vuelta",
+        "tilt": "Inclinación del eje",
+        "tilt_hint": "Hasta dónde llevan las manos el eje, de vertical (0°) a boca abajo (180°); como mucho media vuelta por segundo.",
+        "reach": "Rueda delante del cuerpo",
+        "reach_hint": "De la columna al buje: cerca del pecho o con los brazos estirados. Si la acerca mientras la silla gira, gira más deprisa.",
+        "spin": "Giro de la rueda",
+        "spin_hint": "Vueltas por segundo, ajustadas antes de sentarse: un giro nuevo vuelve a empezar desde el reposo.",
+        "caption": "A la izquierda, de frente, la vista gira con la silla; a la derecha, desde arriba, el suelo está quieto. El punto de color es el extremo de un radio.",
+        "verdict": "Con la rueda boca abajo, la silla gira a {{flip}} vueltas por segundo, en el sentido en que giraba la rueda al principio – algo más del doble de deprisa que con el eje horizontal ({{level}})."
+      },
+      "figures": {
+        "turn": "Giro de la silla",
+        "per_s": "por s",
+        "tilt": "Inclinación",
+        "torque": "Par en las manos",
+        "push": "Par sobre la silla",
+        "chair_share": "Momento angular de la silla",
+        "wheel_up": "El de la rueda, hacia arriba",
+        "wheel_inertia": "Momento de inercia de la rueda",
+        "wheel_momentum": "Momento angular de la rueda",
+        "chair_inertia": "Momento de inercia de la silla",
+        "stops": "Dada la vuelta, se para tras"
+      },
+      "chart": {
+        "hint": "El giro de la silla frente a la inclinación, desde el reposo y sin rozamiento, para la posición de la rueda ajustada arriba; la línea marca la inclinación actual.",
+        "turn": "Giro de la silla",
+        "tilt": "Inclinación",
+        "now": "ahora",
+        "time": "Tiempo"
+      },
+      "change": {
+        "title": "Modifique la exposición",
+        "hint": "Los valores de la exposición no están publicados; se suponen una rueda de 28 pulgadas con llanta lastrada y una persona sentada de unos 70 kg. Cada cambio vuelve a empezar desde el reposo.",
+        "rim": "Masa de la llanta",
+        "rim_hint": "La llanta con su cubierta, como un anillo delgado; los radios y el buje se dejan fuera.",
+        "seated": "Silla y persona sentada",
+        "seated_hint": "Su momento de inercia respecto a la columna, sin los brazos. Supuesto: no hemos encontrado ninguna medida de una persona sentada respecto a la vertical.",
+        "friction": "Rozamiento del cojinete",
+        "friction_hint": "Un par constante contra el giro de la silla, supuesto; nunca la hace girar hacia atrás."
+      },
+      "model": {
+        "intro": "El cojinete de la silla sujeta la columna frente a cualquier empuje, salvo frente al giro. Respecto a la vertical solo actúa desde fuera su pequeño rozamiento; por eso el momento angular respecto a la vertical sigue siendo el que era.",
+        "kept": "El momento angular respecto a la vertical tiene dos partes: el giro de la silla con todo lo que lleva, y la parte del giro de la rueda que apunta hacia arriba. Lo que pierde una, lo gana la otra.",
+        "wheel": "El momento angular de la rueda está a lo largo de su eje: la llanta, un anillo delgado, tiene respecto a él el momento de inercia m·r². Su cojinete se supone libre, así que el giro alrededor del eje se mantiene; las manos solo cambian su dirección.",
+        "chair": "Lo que gira con la silla: la silla con la persona sentada (supuesto), cada brazo como una barra del hombro al buje, la rueda llevada delante, y el giro propio de la rueda inclinada alrededor de la vertical, que no va a lo largo de su eje: la mitad de m·r², tanto más cuanto más inclinada está.",
+        "turn": "Partiendo del reposo con el eje vertical, la silla gira solo según la inclinación: vertical, nada; horizontal, algo menos de la mitad de su máximo; y lo más deprisa boca abajo, cuando tiene el doble del momento angular de la rueda.",
+        "hands": "Inclinar el eje es girar la dirección del giro, y eso exige un par de las manos. Su parte vertical es el empuje que la silla recibe de vuelta: ninguno al empezar a inclinar, todo con el eje horizontal.",
+        "left_out": "Se dejan fuera: los radios y el buje, el cojinete de la rueda, el movimiento propio de los brazos al inclinar, la distancia de las asas al buje, el aire. Mientras la silla lleva en círculo la rueda inclinada, las manos notan además un par transversal; la indicación lo deja fuera."
+      },
+      "symbols": {
+        "Lz": "momento angular respecto a la vertical",
+        "Ic": "momento de inercia de lo que gira con la silla",
+        "Omega": "el giro de la silla",
+        "Iw": "el momento de inercia de la rueda respecto a su eje",
+        "omega": "el giro de la rueda",
+        "theta": "la inclinación del eje respecto a la vertical",
+        "m": "la masa de la llanta",
+        "r": "el radio de la llanta",
+        "n": "las vueltas por segundo de la rueda",
+        "I0": "la silla y la persona sentada, sin los brazos",
+        "ma": "la masa de un brazo",
+        "s": "a qué distancia está cada hombro a un lado de la columna",
+        "d": "a qué distancia está el buje delante de la columna",
+        "tau": "el par que gira el eje",
+        "theta_dot": "lo deprisa que se inclina el eje",
+        "tau_z": "su parte vertical, el empuje sobre la silla",
+        "Omega_flip": "el giro de la silla con la rueda boca abajo",
+        "h": "la parte de la silla en el momento angular, su momento de inercia por su giro",
+        "tau_f": "el par de rozamiento del cojinete",
+        "dt": "la duración de un fotograma"
+      },
+      "sweet": {
+        "flip": "Boca abajo, el giro de la rueda apunta hacia abajo: la silla tiene que aportar el doble de lo que apuntaba hacia arriba. En este montaje gira a {{flip}} vueltas por segundo, con el eje horizontal a {{level}}; dada la vuelta, por tanto, {{ratio}} veces más deprisa. Algo más del doble, porque en horizontal también el diámetro propio de la rueda gira con la silla.",
+        "formula": "Dada la vuelta desde el reposo: el doble del momento angular de la rueda, repartido entre todo lo que gira con la silla.",
+        "hands": "El giro no sale gratis. Dar la vuelta a la rueda en un segundo exige {{torque}} N·m en las manos, y la silla que gira tiene {{energy}} J de energía. Solo puede venir de los músculos de la persona, porque la rueda gira tan deprisa como antes.",
+        "replay_free": "La gráfica: dada la vuelta tras un segundo, sujeta diez, devuelta. Sin rozamiento en el cojinete, la silla conserva su giro mientras la rueda sigue boca abajo, y se para justo cuando la rueda vuelve a estar vertical.",
+        "replay": "La gráfica: dada la vuelta tras un segundo, sujeta diez, devuelta. Entretanto, el cojinete ha quitado a la silla algo de momento angular; por eso, al devolver la rueda, la silla no se para: gira hacia atrás a {{back}} vueltas por segundo hasta que el rozamiento la detiene. Dada la vuelta y sujeta, se pararía tras {{stops}} s."
+      },
+      "computed": {
+        "system": "No hay ecuación diferencial que resolver para el giro: lo que se conserva da directamente el giro de la silla en cada inclinación. Solo el rozamiento del cojinete actúa con el tiempo, y un par constante quita cada segundo lo mismo a la parte de la silla hasta que es cero – eso es exacto. La página da un paso por fotograma, una sesentava de segundo:",
+        "step": "La parte de la silla en el momento angular, lo que el cojinete deja de ella, el momento angular tras el paso y el giro de la silla.",
+        "hands": "Las manos llevan el eje hacia la inclinación pedida, como mucho media vuelta por segundo: una rueda dada la vuelta en un segundo, y el par en las manos es el par giroscópico de esa velocidad.",
+        "check": "El mismo paso corre en Python (el motor de cálculo) y en el navegador; ambos deben dar los mismos números, y las comprobaciones de abajo ejecutan el bucle del motor con el paso de la página."
+      }
+    },
+    "checks": {
+      "cases": {
+        "swivel": {
+          "wheel": {
+            "title": "El momento angular de la rueda",
+            "setting": "La rueda de la página: 2 kg de llanta a 33 cm, tres vueltas por segundo.",
+            "reads": "La llanta, un anillo delgado, tiene m·r² respecto a su eje; multiplicado por el giro, es el momento angular a lo largo del eje.",
+            "why": "Comprueba el número sobre el que descansa todo lo demás: 4,11 kg·m²/s."
+          },
+          "flip": {
+            "title": "Boca abajo: el doble de la rueda",
+            "setting": "Desde el reposo, la rueda vertical, dada la vuelta en un segundo; sin rozamiento en el cojinete.",
+            "reads": "En vertical la rueda lleva todo el momento angular; boca abajo el suyo apunta al revés, así que la silla asume el doble del de la rueda.",
+            "why": "Comprueba el bucle de la página frente al resultado del libro de texto: 2,58 rad/s, 0,41 vueltas por segundo. El momento de inercia de la silla se suma aquí, los brazos con el teorema de Steiner.",
+            "step": "La primera fuente da el doble; la segunda, que una suma se conserva donde no actúa ningún par – aquí respecto a la vertical, porque el cojinete no puede girar la silla; la tercera, la barra respecto a su centro, trasladada a la columna; la cuarta, el anillo."
+          },
+          "level": {
+            "title": "Inclinada en horizontal",
+            "setting": "Desde el reposo, el eje inclinado a la horizontal en medio segundo; sin rozamiento.",
+            "reads": "En horizontal nada del giro apunta hacia arriba: la silla lo tiene todo. La rueda horizontal gira además con la silla alrededor de su propio diámetro, ½·m·r².",
+            "why": "Comprueba el giro de la silla con el eje horizontal, 1,25 rad/s: algo menos de la mitad del giro tras dar la vuelta, como dice la página.",
+            "step": "Ninguna fuente trata la inclinación a medias; la parte vertical conservada (las dos primeras fuentes) y el anillo respecto a un diámetro (la tercera) la dan."
+          },
+          "push": {
+            "title": "El empuje con el eje horizontal",
+            "setting": "Dada la vuelta en un segundo, sin rozamiento: el eje girado a media vuelta por segundo.",
+            "reads": "Girar la dirección del giro a θ̇ exige τ = θ̇·L; con el eje horizontal actúa entero respecto a la vertical, y la silla lo recibe.",
+            "why": "Comprueba el empuje que el bucle da a la silla con el eje horizontal: 12,9 N·m.",
+            "step": "El τ = Ω × L de Tatum es para una peonza girada respecto a la vertical; aquí el eje se gira de través, Ω ⊥ L, así que τ = θ̇·L, y con el eje horizontal apunta hacia arriba."
+          },
+          "bearing": {
+            "title": "Lo que se lleva el cojinete",
+            "setting": "Dada la vuelta en un segundo y sujeta, 0,1 N·m de rozamiento en el cojinete.",
+            "reads": "El par del cojinete quita cada segundo el mismo momento angular: diez segundos después de empezar a dar la vuelta, la silla tiene el doble del momento angular de la rueda, menos diez segundos de par de rozamiento.",
+            "why": "Comprueba la lenta caída del giro en la página: 2,27 rad/s tras diez segundos, en lugar de 2,58.",
+            "step": "La primera fuente da dL/dt = Στ; el rozamiento del cojinete es el único par respecto a la vertical, y actúa desde el primer paso de la vuelta, cuando la silla empieza a girar."
+          }
+        }
+      },
+      "symbols": {
+        "swivel_L": "el momento angular de la rueda a lo largo de su eje",
+        "swivel_I": "el momento de inercia de la llanta respecto a su eje",
+        "swivel_omega": "el giro de la rueda",
+        "swivel_m": "la masa de la llanta",
+        "swivel_r": "el radio de la llanta",
+        "swivel_n": "las vueltas por segundo de la rueda",
+        "swivel_Omega": "el giro de la silla",
+        "swivel_Ic": "lo que gira con la silla, con el eje vertical",
+        "swivel_I0": "la silla y la persona sentada, sin los brazos",
+        "swivel_ma": "la masa de un brazo",
+        "swivel_l": "la longitud de un brazo, del hombro al buje",
+        "swivel_s": "a qué distancia está cada hombro a un lado de la columna",
+        "swivel_d": "a qué distancia está el buje delante de la columna",
+        "swivel_tau": "el empuje sobre la silla",
+        "swivel_theta_dot": "lo deprisa que se gira el eje",
+        "swivel_tauf": "el par de rozamiento del cojinete",
+        "swivel_t": "el tiempo desde que empezó la vuelta"
+      }
+    }
+  }
+}

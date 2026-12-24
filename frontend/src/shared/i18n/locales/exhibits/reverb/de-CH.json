@@ -1,0 +1,169 @@
+{
+  "experiments": {
+    "reverb": {
+      "at": {
+        "clap": "Sie stehen in einem Raum und klatschen einmal. In der Stube ist es fast sofort still. In der Kirche steht der Klang noch sekundenlang in der Luft.",
+        "hits": "Der Schall fliegt mit 343 Metern in der Sekunde von Fläche zu Fläche. Jede, die er trifft, verschluckt einen Teil. Was übrig bleibt, hören Sie als Nachhall.",
+        "question": "Klatschen Sie, und füllen Sie dann die Kirche mit Leuten. Was bestimmt, wie lange sie klingt?"
+      },
+      "view_hall": "Der Raum von der Seite mit den Punkten aus Schall",
+      "view_decay": "Wie der Schall über die Zeit abklingt",
+      "view_fogg": "Sabines Messungen im Hörsaal und die Formel",
+      "play": {
+        "title": "Ein Klatschen im Raum",
+        "hint": "Klatschen Sie und sehen Sie zu, wie der Schall von Fläche zu Fläche fliegt und schwächer wird. Ändern Sie die Grösse, die Auskleidung und die Leute; dann klatschen Sie noch einmal.",
+        "clap": "Klatschen",
+        "before": "Vor dem Klatschen",
+        "rooms": "Raum",
+        "room_names": {
+          "church": "Kirche",
+          "fifth": "Kirche, fünfmal kleiner",
+          "hall": "Konzertsaal, voll",
+          "living": "Stube"
+        },
+        "people": "Leute",
+        "people_hint": "Nach Sabine schluckt eine Person im Publikum so viel wie 0.44 m² offenes Fenster. Wer unten keinen Platz hat, sitzt auf einer Galerie.",
+        "cushions": "Kissen",
+        "cushions_hint": "Sabine trug Sitzkissen aus einem Theater herein. 1 m² davon schluckt so viel wie 0.8 m² offenes Fenster.",
+        "length_m": "Länge",
+        "width_m": "Breite",
+        "height_m": "Höhe",
+        "walls": "Wände",
+        "ceiling": "Decke",
+        "floor": "Boden",
+        "materials": {
+          "brick": "Backstein",
+          "plaster": "Gips auf Latten",
+          "wood": "Holz",
+          "carpet": "Teppich",
+          "curtain": "Vorhang",
+          "felt": "Filz"
+        },
+        "sabine": "Nachhall nach Sabine",
+        "eyring": "Nachhall nach Eyring",
+        "dots": "Punkte verklungen",
+        "open": "so viel wie offenes Fenster",
+        "surface": "alle Flächen",
+        "path": "Weg zwischen zwei Treffern",
+        "sound_hint": "Ein Rauschen um 512 Hz, das so lange abklingt, wie Sabines Formel sagt. Nur in Echtzeit.",
+        "caption": "Der Raum von der Seite, immer so gross gezeichnet, wie er passt; die Leute zeigen den Massstab. Jeder Punkt ist ein Stück Schall und wird blasser, je mehr er verloren hat. Je kräftiger eine Fläche gefärbt ist, desto mehr schluckt sie.",
+        "status": {
+          "rings": "Ein Klatschen ist hier nach {{time}} s auf ein Millionstel gefallen, sagt Sabines Formel. Bis dahin trifft der Schall etwa {{hits}}-mal auf eine Fläche, {{rate}}-mal in der Sekunde.",
+          "empty": "Ohne die Leute wären es {{time}} s.",
+          "soft": "Hier wird viel verschluckt: Eyrings Formel sagt {{time}} s.",
+          "full": "Hier wird mehr verschluckt, als der Raum Fläche hat: Eyrings Formel sagt dazu nichts."
+        }
+      },
+      "chart": {
+        "level": "Pegel, dB",
+        "time": "Zeit nach dem Klatschen",
+        "dots": "Punkte",
+        "caption": "Wie laut es noch ist. Bei −60 dB ist ein Millionstel der Energie übrig; bis dahin zählt man den Nachhall."
+      },
+      "fogg": {
+        "seconds": "Dauer, s",
+        "metres": "hereingetragene Kissen, m",
+        "read": "Sabines Messungen",
+        "line": "Formel der Seite",
+        "caption": "Vierzehn Messungen aus dem Hörsaal von 2740 m³. Wie viel der leere Saal schluckt, hat Sabine aus denselben Messungen bestimmt; der Faktor 0.161 kommt aus der Schallgeschwindigkeit. Die Linie liegt höchstens 8 % daneben. Sabine mass, wie lange der Ton hörbar blieb, die Formel rechnet bis zu einem Millionstel. Das ist nicht genau dasselbe, und die Linie liegt fast überall etwas höher."
+      },
+      "model": {
+        "intro": "Das Modell kennt den Schall nur als Energie, die durch den Raum fliegt und bei jedem Treffer etwas verliert. Es gilt für einen einzigen Ton, eine Oktave über dem mittleren C (512 Hz): Für ihn hat Wallace Sabine um 1900 gemessen, wie viel jeder Stoff schluckt.",
+        "path": "Zwischen zwei Treffern fliegt der Schall im Mittel viermal das Volumen geteilt durch alle Flächen.",
+        "path_numbers": "In der Kirche der Seite sind das 10.6 m, also 32 Treffer in der Sekunde. Sabine fand für einen Hörsaal der Bibliothek von Boston 7.8 bis 8.0 m; ein Quader von dessen Volumen und Proportionen kommt auf 7.8 m.",
+        "open": "Jede Fläche zählt so viel wie ein offenes Fenster, das gleich viel Schall hinauslässt. Dazu kommen die Leute und die Kissen; wo Leute sitzen, zählt der Boden darunter nicht.",
+        "open_numbers": "Die leere Kirche hat 1896 m² Fläche und schluckt so viel wie 66 m² offenes Fenster. 200 Leute bringen 82 m² dazu, mehr als die ganze Kirche.",
+        "sabine": "Der Nachhall dauert so lange, bis ein Millionstel der Energie übrig ist (60 dB). Er wächst mit dem Volumen und schrumpft mit allem, was schluckt.",
+        "sabine_numbers": "Die leere Kirche klingt 12.2 s nach, mit 200 Leuten 5.5 s.",
+        "eyring": "Sabine rechnet, als flösse die Energie stetig ab. Carl Eyring zählte 1930 Treffer: Bei jedem bleibt der Anteil 1 − ᾱ übrig. Seine Zeit ist immer kürzer.",
+        "eyring_numbers": "In der leeren Kirche macht das wenig aus, 12.0 statt 12.2 s. Im vollen Konzertsaal sind es 2.0 statt 2.3 s, in einem Raum ganz aus Filz 0.11 statt 0.22 s.",
+        "real": "Echte Räume weichen ab. Eine neuere Tabelle gibt Gips auf Latten bei 500 Hz 0.10 statt Sabines 0.034; mit ihr klänge die leere Kirche kürzer. Für den Konzertsaal in Boston rechnete Sabine vor dem Bau 2.31 s aus; die HyperPhysics-Seiten der Georgia State University nennen heute 1.8 s."
+      },
+      "computed": {
+        "why": "Warum gerade 4V/S? In einem Quader fliegt der Schall in alle Richtungen gleich oft. Zwei Wände im Abstand L trifft er umso öfter, je steiler er auf sie zufliegt; im Mittel über alle Richtungen ist das die Hälfte von c/L.",
+        "rate": "So oft in der Sekunde trifft der Schall auf eine Fläche: die drei Wandpaare zusammengezählt.",
+        "count": "Daneben zählt die Seite nach, ohne eine Formel für die Zeit. Jeder Punkt behält bei jedem Treffer den Anteil 1 − α. Verklungen ist der Schall, wenn alle Punkte zusammen ein Millionstel übrig haben.",
+        "dots": "Die Punkte starten beim Klatschen in alle Richtungen, fliegen gerade und verlassen jede Fläche in einer zufälligen Richtung, wie von einer rauen Wand. Gezeichnet sind 240; in Räumen, die viel schlucken, rechnet die Seite mit bis zu zehnmal so vielen.",
+        "mixed": "In der leeren Kirche sind sie nach 12.1 s verklungen, wie die Formeln sagen. Im vollen Konzertsaal schon nach 1.7 s; der Zufall verschiebt das um einige Zehntel. Dort schluckt fast nur der Boden, und der Schall ist nicht gleichmässig gemischt, wie beide Formeln annehmen. Spiegelglatte Wände täten das Gegenteil: In einer Rechnung für dieselbe leere Kirche bleibt der Schall 25 s, weil ein Teil lange der Länge nach fliegt.",
+        "left_out": "Nicht im Modell: andere Tonhöhen, die Luft, die in sehr grossen Räumen und bei hohen Tönen mitschluckt, Fenster, Säulen und Seitenschiffe, einzelne Echos und die Eigentöne kleiner Räume."
+      },
+      "sweet": {
+        "trick": "Eine Kirche ist hart und gross. Das sind zwei verschiedene Dinge. Woraus der Raum ist, bestimmt, wie viele Treffer der Schall übersteht. Wie gross er ist, bestimmt, wie lange er von einem Treffer zum nächsten braucht.",
+        "numbers": "Die leere Kirche und dieselbe Kirche, fünfmal kleiner, brauchen beide 395 Treffer. In der grossen liegen 31 Tausendstelsekunden dazwischen, in der kleinen 6.2. Darum klingt die eine 12.2 s nach und die andere 2.4 s.",
+        "sabine": "Gefunden hat das Wallace Sabine ab 1895 an der Harvard-Universität. Nachts mass er mit einer Orgelpfeife und einer Uhr, wie lange ein Ton in einem Hörsaal hörbar blieb, und trug Sitzkissen aus einem Theater herein: ohne Kissen 5.61 s, mit 242 Metern davon 2.22 s."
+      },
+      "symbols": {
+        "l": "mittlerer Weg zwischen zwei Treffern",
+        "V": "Volumen des Raums",
+        "S": "alle Flächen zusammen",
+        "A": "offenes Fenster, das gleich viel schluckt",
+        "alpha": "Anteil, den die Fläche i schluckt",
+        "Si": "Grösse der Fläche i",
+        "N": "Zahl der Leute",
+        "K": "Fläche der Kissen",
+        "T": "Nachhallzeit nach Sabine",
+        "c": "Schallgeschwindigkeit, 343 m/s",
+        "TE": "Nachhallzeit nach Eyring",
+        "abar": "mittlerer Anteil, den eine Fläche schluckt",
+        "n": "Treffer in der Sekunde",
+        "LWH": "Länge, Breite und Höhe",
+        "E": "Anteil der Energie, der noch da ist",
+        "M": "Zahl der Punkte",
+        "nk": "Treffer des Punkts k bis zur Zeit t",
+        "akj": "Anteil, den die Fläche beim Treffer j schluckt"
+      }
+    },
+    "checks": {
+      "cases": {
+        "reverb": {
+          "gewandhaus": {
+            "title": "Das Leipziger Gewandhaus: 2.30 s",
+            "setting": "38 × 19 × 15.8 m, Gips auf Latten, Holzboden, 1597 Leute.",
+            "reads": "Sabine berechnet für das Gewandhaus mit Publikum und Orchester 2.30 s.",
+            "why": "Prüft Sabines Formel an einem vollen Saal. Die Seite kommt auf 2.33 s: Sie rechnet mit 0.161 statt Sabines gemessenen 0.164 und mit einem Quader."
+          },
+          "boston": {
+            "title": "Boston, vor dem Bau berechnet: 2.31 s",
+            "setting": "39.5 × 22.8 × 20.3 m, Wände wie Backstein (Sabines Gips auf Ziegeln schluckt gleich viel), Decke aus Gips, Holzboden, 2659 Leute.",
+            "reads": "Für den neuen Konzertsaal in Boston sagt Sabine 2.31 s voraus.",
+            "why": "Prüft denselben Weg an einem grösseren Saal. Die Höhe ist so gewählt, dass das Volumen samt Bühne stimmt; die Seite kommt auf 2.33 s."
+          },
+          "path": {
+            "title": "Der Weg zwischen zwei Treffern: 7.8 m",
+            "setting": "23.4 × 11.7 × 7.8 m, leer.",
+            "reads": "Aus seinen Messungen schliesst Sabine auf 7.8, 8.0 und 8.0 m mittleren Weg.",
+            "why": "Prüft den mittleren Weg an einem Raum vom Volumen und den Proportionen seines Hörsaals. Die Seite kommt auf 7.80 m."
+          },
+          "cube": {
+            "title": "Ein Würfel aus Backstein: 10.74 s",
+            "setting": "10 × 10 × 10 m, alles Backstein.",
+            "reads": "Die Nachhallzeit ist 0.1611 s/m mal das Volumen geteilt durch Fläche mal Schluckgrad.",
+            "why": "Prüft die Formel an einem Raum aus einem einzigen Stoff. Von Hand: 0.1611 · 1000 / (600 · 0.025) = 10.74 s."
+          },
+          "felt": {
+            "title": "Ein Raum aus Filz: 0.112 s",
+            "setting": "10 × 8 × 4 m, alles Filz.",
+            "reads": "Eyrings Formel setzt für den Schluckgrad a den Logarithmus −ln(1 − a) ein.",
+            "why": "Prüft Eyrings Zeit dort, wo sie von Sabines stark abweicht. Von Hand: 0.161 · 320 / (304 · 1.514) = 0.112 s."
+          },
+          "twice": {
+            "title": "Doppelt so gross: doppelt so lang",
+            "setting": "20 × 20 × 20 m, alles Backstein.",
+            "reads": "Der mittlere Weg wächst mit den Massen des Raums; der Stoff bleibt derselbe.",
+            "why": "Prüft den Trick der Seite. Von Hand: 2 · 10.74 s = 21.48 s.",
+            "step": "Keine Quelle schreibt es so. Doppelte Länge, Breite und Höhe geben achtmal das Volumen und viermal die Fläche, also das Doppelte von V/S."
+          }
+        }
+      },
+      "symbols": {
+        "reverb_T": "Nachhallzeit nach Sabine",
+        "reverb_V": "Volumen des Raums",
+        "reverb_A": "offenes Fenster, das gleich viel schluckt",
+        "reverb_l": "mittlerer Weg zwischen zwei Treffern",
+        "reverb_S": "alle Flächen zusammen",
+        "reverb_TE": "Nachhallzeit nach Eyring",
+        "reverb_a": "Anteil, den die Fläche schluckt"
+      }
+    }
+  }
+}

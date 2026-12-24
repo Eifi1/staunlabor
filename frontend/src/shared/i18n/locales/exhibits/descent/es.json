@@ -1,0 +1,192 @@
+{
+  "experiments": {
+    "descent": {
+      "at": {
+        "fog": "Una niebla espesa cubre el terreno. No se ve dónde está el valle, solo se nota la pendiente bajo los pies. Así que se da un paso cuesta abajo, se vuelve a tantear y se sigue.",
+        "machine": "Aquí elige usted lo largos que son los pasos. Los demasiado cortos llegan despacio, los demasiado largos no llegan. En el tercer terreno la altura es un error: quien baja allí encuentra una recta entre quince puntos."
+      },
+      "view_map": "El terreno desde arriba con curvas de nivel, con niebla o despejado, el camino hecho y el paso siguiente",
+      "view_height": "La altura sobre el punto más bajo tras cada paso",
+      "view_data": "Quince puntos de estatura y masa y la recta que representa el lugar en el mapa",
+      "view_trick": "El mismo valle en corte, recorrido con pasos cortos, largos y demasiado largos",
+      "play": {
+        "title": "Bajar a tientas",
+        "hint": "Inicie el camino o avance paso a paso. Una pulsación en el mapa fija una nueva salida.",
+        "land": "Terreno",
+        "lands": {
+          "valley": "Valle largo",
+          "hills": "Dos hoyas",
+          "line": "Error de una recta"
+        },
+        "fog": "Niebla",
+        "fog_note": "El camino es el mismo, se vea el terreno o no.",
+        "one_step": "Un paso",
+        "step": "Tamaño de paso η",
+        "step_hint": "El paso mide esto multiplicado por la pendiente. Donde es llano, se acorta solo.",
+        "momentum": "Impulso β",
+        "momentum_hint": "Esta parte del último paso sigue actuando en el siguiente, como en una bola que rueda.",
+        "stretch": "Curvatura transversal del valle",
+        "stretch_hint": "A lo largo la curvatura es 1. Con 1 el valle es un cuenco redondo, con 20 un surco largo.",
+        "start_x": "Salida, hacia la derecha",
+        "start_y": "Salida, hacia arriba",
+        "start_hint": "Medido desde el centro del mapa.",
+        "start_mass": "Salida: masa a 1,65 m",
+        "start_mass_hint": "Lo que la recta predice al inicio para 1,65 m de estatura. Con 0 aún no sabe nada.",
+        "start_more": "Salida: más por cada 10 cm",
+        "start_more_hint": "Cuánto más predice la recta al inicio por cada 10 cm más de estatura.",
+        "caption": "Desde arriba: cuanto más azul, más bajo. Anillo: la salida. A trazos: el paso siguiente. Cruz: el fondo de una hoya, oculto en la niebla.",
+        "captions": {
+          "valley": "Usted ajusta cuánto más se curva el valle a lo ancho que a lo largo.",
+          "hills": "A la derecha está la hoya profunda, a la izquierda la poco profunda.",
+          "line": "Hacia la derecha, la masa a 1,65 m, de −16 a 112 kg; hacia arriba, el aumento por cada 10 cm, de −34 a 46 kg."
+        },
+        "steps_tile": "Pasos",
+        "height_tile": "Altura aquí",
+        "error_tile": "Error aquí",
+        "slope_tile": "Pendiente aquí",
+        "curve_tile": "Mayor curvatura en el fondo",
+        "limit_tile": "Demasiado largo desde η",
+        "best_tile": "Mejor η sin impulso",
+        "deeper": "en la hoya profunda",
+        "status": {
+          "start": "En la salida, la altura es {{height}} y la pendiente, {{slope}}. El primer paso va directo cuesta abajo.",
+          "start_line": "Al inicio, la recta dice {{mass}} kg a 1,65 m y {{more}} kg más por cada 10 cm. Su error es {{height}} kg².",
+          "walking": "Paso {{n}}: altura {{height}}, pendiente {{slope}}.",
+          "walking_line": "Paso {{n}}: la recta dice {{mass}} kg a 1,65 m y {{more}} kg más por cada 10 cm. Error: {{height}} kg².",
+          "outside": "Paso {{n}}: el lugar queda fuera del mapa, a una altura de {{height}}.",
+          "valley": "Paso {{n}}, en el fondo del valle: está llano, no se puede bajar más.",
+          "deep": "Paso {{n}}, en la hoya profunda: nada en este mapa está más bajo.",
+          "shallow": "Paso {{n}}, en la hoya poco profunda: está llano, pero en otra parte el terreno es más bajo.",
+          "level": "Paso {{n}}, en terreno llano, sin estar en una hoya: ninguna pendiente indica el camino.",
+          "line": "Paso {{n}}: la recta se ajusta tan bien como puede una recta: {{mass}} kg a 1,65 m, {{more}} kg más por cada 10 cm. Error: {{height}} kg².",
+          "lost": "Paso {{n}}, muy lejos del mapa; aquí se detiene el cálculo. Los pasos son demasiado largos.",
+          "restless": "Ni siquiera tras {{n}} pasos está en reposo; aquí se detiene el cálculo."
+        },
+        "across": "a lo ancho del valle"
+      },
+      "chart": {
+        "height": "Hacia la derecha, los pasos; hacia arriba, la altura sobre el punto más bajo, en potencias de diez.",
+        "data": "Hacia la derecha, la estatura en m; hacia arriba, la masa en kg. Puntos: medidos. Grueso: la recta que representa el lugar en el mapa. Fino: cuánto se desvía."
+      },
+      "trick": {
+        "short": "llega",
+        "long": "oscila, llega",
+        "over": "se aleja oscilando",
+        "caption": "El mismo valle en corte, nueve pasos desde cada anillo. Debajo, tamaño de paso por curvatura: por debajo de 2 va hacia dentro, por encima, hacia fuera."
+      },
+      "sweet": {
+        "trick": "El truco: no hace falta ver el terreno, basta la pendiente bajo los pies. Para una máquina que aprende, el lugar en el mapa es un conjunto de números y la altura es su error. Nota en qué dirección disminuye el error, mueve un poco todos los números hacia allí y vuelve a tantear.",
+        "length": "Solo el tamaño de paso tiene que ser adecuado. Como cada paso es tan largo como empinada la pendiente, los pasos se acortan solos hacia el fondo. Pero si el tamaño es excesivo, se cae en la ladera opuesta más arriba que antes, donde la pendiente es aún mayor, y el paso siguiente se alarga todavía más.",
+        "hollow": "Esto no garantiza el punto más bajo. El camino acaba donde está llano, también en la hoya poco profunda. De 1066 salidas repartidas por igual, 637 llevan a la hoya profunda con un tamaño de paso de 0,1; con un impulso de 0,9 son 728."
+      },
+      "model": {
+        "intro": "El terreno es una función f: a cada lugar p del mapa le corresponde una altura. Quien está en la niebla solo conoce la pendiente de su lugar, su dirección y su inclinación. De ahí sale el paso siguiente.",
+        "step": "El lugar nuevo es el anterior, desplazado cuesta abajo η veces la pendiente. El gradiente ∇f apunta directo cuesta arriba, de ahí el signo menos. En el mapa, cada paso es perpendicular a la curva de nivel.",
+        "parabola": "¿Cuánto puede medir un paso? En el fondo, casi toda hoya suave parece una parábola en corte. En una parábola, la pendiente es la curvatura por la distancia al fondo, y la pregunta tiene respuesta exacta.",
+        "limit": "Cada paso multiplica la distancia al fondo por el mismo número 1 − ηλ. Solo disminuye si está entre −1 y 1. El tamaño de paso debe quedar, pues, por debajo de 2/λ. Si el número es negativo, se cambia de ladera en cada paso.",
+        "limit_numbers": "Un valle tiene dos curvaturas, al inicio 1 a lo largo y 10 a lo ancho. La mayor fija el límite, aquí 0,2: justo ahí se oscila sin fin; con 0,21 cada oscilación es 1,1 veces la anterior. La menor marca el ritmo: 160 pasos con 0,05 y 812 con 0,01. Para cualquier salida, lo mejor es 0,182, porque ambas distancias disminuyen entonces igual de rápido: 50 pasos. Desde la salida de la página, 0,175 es aún más rápido, con 43.",
+        "momentum_intro": "En un surco largo se avanza rápido a lo ancho y despacio a lo largo. Ahí ayuda el impulso: se conserva una parte del último paso, como en una bola que rueda. Lo que a lo ancho se anula, a lo largo se suma.",
+        "momentum": "v acumula las pendientes, las antiguas atenuadas por β en cada paso. Con β = 0 queda el paso ordinario. El impulso permite además pasos mayores, hasta (2 + 2β)/λ.",
+        "momentum_numbers": "En el valle inicial, con η = 0,05 bastan 71 pasos con un impulso de 0,5 en vez de 160. Con 0,9 son 183, porque demasiado impulso sigue oscilando mucho tiempo. Con las dos hoyas, el camino desde la salida de la izquierda atraviesa con 0,9 la poco profunda y llega a la profunda. No se puede contar con ello.",
+        "line_intro": "Ahora, el aprendizaje. Se conocen quince estaturas y la masa media de cada una, de mujeres estadounidenses de 30 a 39 años. Una recta debe predecir la masa a partir de la estatura. Tiene dos números, a y b, y cada par es un lugar en el mapa.",
+        "error": "La altura del terreno: para cada punto, cuánto se desvía la recta, al cuadrado, y la mitad de la media. Al cuadrado, el exceso cuenta como el defecto, y los errores grandes pesan más.",
+        "line_numbers": "Desde 0 kg, es decir, sin saber nada, el camino llega tras 105 pasos con η = 0,1 y tras solo 5 con 0,9: 62,04 kg a 1,65 m y 6,13 kg más por cada 10 cm. La recta se desvía entonces aún 0,7 kg en media cuadrática; una línea curva encajaría algo mejor. Esta recta también podría calcularse directamente. Para una red neuronal no existe, en general, una fórmula así.",
+        "floor": "Las unidades importan. Aquí la estatura se cuenta desde 1,65 m y en pasos de 10 cm, y el terreno es casi redondo: en una dirección se curva 1,2 veces más que en la otra. Contada desde el suelo y en metros serían 1145 veces, un surco interminable.",
+        "many": "Una red neuronal aprende según el mismo patrón, solo que su terreno no tiene dos direcciones, sino tantas como pesos: unos 60 millones en AlexNet, que reconocía imágenes en 2012. Las pendientes en todas las direcciones las calcula la retropropagación, capa por capa, de atrás hacia delante. Que el camino pueda acabar en una hoya poco profunda se consideró mucho tiempo un gran inconveniente. Yann LeCun, Yoshua Bengio y Geoffrey Hinton sostienen que en muchos problemas prácticos no lo es.",
+        "history": "Augustin-Louis Cauchy propuso el método en 1847. Quería resolver ecuaciones, por ejemplo para la órbita de un cuerpo celeste, con sus seis incógnitas. Ya advirtió que el paso debe ser lo bastante pequeño y pensaba escribir más sobre ello. Ese trabajo, al parecer, no existe.",
+        "perceptron": "Otra pieza muestra una máquina que prescinde de la pendiente y solo aprende de las respuestas erróneas:"
+      },
+      "computed": {
+        "system": "Aquí no transcurre tiempo, se cuentan pasos. Tras cada cambio, la página calcula todo el camino de una vez y luego lo muestra paso a paso. Las pendientes se conocen como fórmulas; aquí, primero, las del error.",
+        "slopes": "La pendiente del error en las dos direcciones, a y b. Cada punto tira de los dos números con su propio error r: así aprende la recta de lo que hace mal.",
+        "hills": "El terreno con las dos hoyas: un cuenco ancho y poco profundo del que se han quitado dos campanas. Profundidad, lugar y anchura son inventados: 2, (1,8; −0,6) y 0,9 a la derecha; 0,5, (−1,8; 0,5) y 0,7 a la izquierda.",
+        "curvature": "La mayor y la menor curvatura en un lugar, a partir de las segundas derivadas. En el fondo de la hoya profunda, la mayor llega a 2,56, de modo que el límite es 0,78.",
+        "end": "El camino ha llegado cuando la pendiente y el impulso restante son como mucho 0,001. El cálculo se detiene tras 2000 pasos, y también a cien medias anchuras del mapa del centro.",
+        "left_out": "Se deja fuera que el tamaño de paso puede adaptarse por el camino; Cauchy lo determinaba de nuevo en cada paso. Además, las redes suelen medir la pendiente solo en una parte de los ejemplos, lo que vuelve irregular el camino. El valle y las hoyas son inventados y no tienen unidad."
+      },
+      "symbols": {
+        "p": "lugar tras n pasos",
+        "n": "número de pasos",
+        "eta": "tamaño de paso",
+        "f": "altura del terreno; para una máquina, su error",
+        "grad": "gradiente: apunta directo cuesta arriba, tan grande como la pendiente",
+        "x": "distancia al fondo tras n pasos",
+        "lambda": "curvatura del terreno: cuánto crece la pendiente por unidad de longitud",
+        "v": "pendientes acumuladas, cero al inicio",
+        "beta": "impulso: parte que se conserva de un paso a otro",
+        "E": "error de la recta",
+        "a": "masa que la recta predice a 1,65 m",
+        "b": "masa que predice de más por cada 10 cm",
+        "ab": "los dos números de la recta",
+        "u": "estatura por encima de 1,65 m, en pasos de 10 cm",
+        "m": "masa media a esa estatura",
+        "N": "número de puntos, 15",
+        "r": "error en el punto i: predicción menos medida",
+        "xy": "lugar en el mapa, hacia la derecha y hacia arriba",
+        "t": "profundidad de la campana k",
+        "xk": "centro de la campana k",
+        "w": "anchura de la campana k",
+        "second": "segundas derivadas de la altura hacia la derecha, hacia arriba y mixta"
+      }
+    },
+    "checks": {
+      "cases": {
+        "descent": {
+          "limit": {
+            "title": "El paso más largo en el valle: 0,2",
+            "setting": "Valle largo, 10 veces más curvo a lo ancho, tamaño de paso 0,21, sin impulso.",
+            "reads": "Tamaño de paso por curvatura debe quedar por debajo de 2; si no, la distancia al fondo crece.",
+            "why": "Comprueba el límite con la mayor de las dos curvaturas. El paso ajustado queda justo por encima: el camino se aleja oscilando."
+          },
+          "heavy": {
+            "title": "Con impulso, hasta 0,38",
+            "setting": "El mismo valle, impulso 0,9, tamaño de paso 0,37.",
+            "reads": "Con impulso β, tamaño de paso por curvatura puede llegar a 2 + 2β.",
+            "why": "Comprueba que el impulso desplaza el límite. Sin él, 0,37 sería demasiado; con él, el camino llega."
+          },
+          "best": {
+            "title": "El mejor paso: queda 0,8182",
+            "setting": "El mismo valle, tamaño de paso 2/11, sin impulso.",
+            "reads": "Con el mejor paso, la distancia al fondo se reduce cada vez a la misma parte, a lo largo y a lo ancho.",
+            "why": "Comprueba el propio camino recorrido, promediado sobre diez pasos. Cuanto más largo el valle, más cerca de 1 está la parte."
+          },
+          "line": {
+            "title": "La recta aprendida: 6,1272 kg por cada 10 cm",
+            "setting": "Error de una recta, salida en 0 kg, tamaño de paso 0,9, sin impulso.",
+            "reads": "La pendiente de la recta con el menor error, a partir de las sumas de los quince puntos.",
+            "why": "Comprueba que el camino cuesta abajo halla la misma recta que la fórmula directa. Llega a 6,1273, porque se detiene justo antes del fondo."
+          },
+          "left": {
+            "title": "El error que queda: 0,2497 kg²",
+            "setting": "Error de una recta, salida en 0 kg, tamaño de paso 0,1, sin impulso.",
+            "reads": "La fuente divide la suma de los errores al cuadrado entre 13 y obtiene 0,5762. Aquí se divide entre 30.",
+            "why": "Comprueba la altura del terreno en su punto más bajo. No llega a cero: los puntos no están exactamente en una recta."
+          },
+          "ten": {
+            "title": "Diez pasos a lo largo: quedan 2,0956",
+            "setting": "Valle largo, salida a 3,5 a la izquierda del fondo, tamaño de paso 0,05, sin impulso.",
+            "reads": "A lo largo la curvatura es 1, así que tras cada paso queda el 95 % de la distancia.",
+            "why": "Comprueba el camino paso a paso con el producto ya hecho. Derivado del factor 1 − ηλ de la fuente.",
+            "step": "La fuente da el factor de cada paso, 1 − ηλ. Con η = 0,05 y λ = 1 es 0,95; tras diez pasos queda 3,5 · 0,95¹⁰."
+          }
+        }
+      },
+      "symbols": {
+        "descent_etamax": "tamaño de paso a partir del cual el camino ya no llega",
+        "descent_lambda": "mayor curvatura del valle; para los diez pasos, la longitudinal",
+        "descent_beta": "impulso: parte que se conserva de un paso a otro",
+        "descent_q": "parte de la distancia que queda tras cada paso",
+        "descent_kappa": "razón de las dos curvaturas, 10",
+        "descent_lambdas": "mayor y menor curvatura",
+        "descent_b": "masa de más por metro de estatura",
+        "descent_h": "estatura i",
+        "descent_m": "masa media a esa estatura",
+        "descent_N": "número de puntos, 15",
+        "descent_E": "error de la recta",
+        "descent_s": "dispersión en torno a la recta en la fuente",
+        "descent_x": "lugar a lo largo del valle tras diez pasos y en la salida",
+        "descent_eta": "tamaño de paso"
+      }
+    }
+  }
+}

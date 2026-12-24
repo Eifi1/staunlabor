@@ -1,0 +1,192 @@
+{
+  "experiments": {
+    "dance": {
+      "at": {
+        "build": "On frotte une plaque de plastique avec un morceau de cuir, puis on la pose sur une plaque de cuivre munie d’un rebord, à quelques centimètres au-dessus du cuivre. Dans l’intervalle se trouvent de petites billes de polystyrène expansé.",
+        "dance": "Dès que la plaque est posée, les billes se mettent à sauter : vers le haut jusqu’à la plaque, vers le bas jusqu’au cuivre, plusieurs fois par seconde. Avec le temps elles ralentissent, l’une après l’autre reste en bas, et au bout de quelques secondes tout est immobile.",
+        "beads": "La page calcule 25 billes de 1,2 à 1,8 mm de rayon sous une plaque de 20 × 20 cm, à 3 cm au-dessus du cuivre."
+      },
+      "view": "La plaque de plastique au-dessus du cuivre vue de côté, les billes entre les deux, colorées selon leur charge",
+      "play": {
+        "title": "Frotter la plaque",
+        "hint": "La plaque est frottée et posée. Les billes sont colorées selon leur charge : plus la couleur est intense, plus elles sont chargées. « Frotter » recharge la plaque ; la charge, la taille des billes et l’intervalle se règlent à côté.",
+        "rub": "Frotter",
+        "plastic": "plaque de plastique",
+        "copper": "cuivre, à la terre",
+        "supply_short": "alimentation",
+        "positive": "chargée positivement",
+        "negative": "chargée négativement",
+        "plate": "Charge de la plaque",
+        "rate": "Allers-retours par seconde",
+        "caption": "Les billes et les plaques sont colorées selon leur charge. En dessous, les {{seconds}} dernières secondes : la charge de la plaque et les allers-retours par seconde de toutes les billes ; en pointillé, la charge à laquelle la plus petite bille décolle encore tout juste.",
+        "trace": "La charge de la plaque et les allers-retours par seconde pendant les {{seconds}} dernières secondes ; à partir de {{lift}} nC la plus petite bille décolle",
+        "weak": "Trop peu de charge : aucune bille ne décolle. La plus petite a besoin de {{first}} nC sur la plaque.",
+        "over": "Après {{time}} s la danse est finie : toutes les billes sont immobiles.",
+        "held_status": "Reliée à l’alimentation, la plaque ne perd rien : {{dancing}} billes sur {{total}} continuent de danser.",
+        "dancing": "{{dancing}} billes sur {{total}} dansent.",
+        "plate_mode": "La plaque",
+        "plates": {
+          "rubbed": "frottée",
+          "held": "sur alimentation"
+        },
+        "air": "Air",
+        "air_hint": "Sans air, les billes sautent comme dans le vide : plus vite, et jusqu’à ce que la plaque porte moins de charge.",
+        "time": "Temps",
+        "field": "Champ entre les plaques",
+        "current": "Courant",
+        "charge": "Charge après frottement",
+        "charge_hint": "Ici 100 nC sur 20 × 20 cm. Plus il y a de charge, plus le champ est fort ; au-delà de 1062,5 nC, une étincelle traverserait l’air.",
+        "radius": "Taille des billes (rayon)",
+        "radius_hint": "Le rayon moyen ; les billes sont jusqu’à {{spread}} % plus petites et plus grandes. Les plus grandes ont besoin d’un champ plus fort pour décoller.",
+        "gap": "Intervalle",
+        "gap_hint": "Du cuivre à la face inférieure de la plaque. Un intervalle plus large signifie des vols plus longs dans le même champ."
+      },
+      "figures": {
+        "title": "Ce que donne le montage",
+        "hint": "Pour la charge, la taille et l’intervalle réglés plus haut, et la bille moyenne.",
+        "field": "Champ après frottement",
+        "bead": "Charge d’une bille",
+        "lift": "Charge qui la soulève",
+        "across": "Premier vol jusqu’à la plaque",
+        "rate": "Allers-retours par seconde, charge maintenue",
+        "current": "Courant d’une bille",
+        "stop": "Charge à laquelle elle s’arrête",
+        "still": "Danse finie après",
+        "left": "Reste sur la plaque",
+        "verdict": "Non. Il reste {{left}} nC sur {{start}} nC sur la plaque, soit {{share}} %. Une bille au repos ne décolle que si la plaque porte au moins {{first}} nC : c’est pourquoi plus rien ne danse, même si l’on repose la plaque. Seul un nouveau frottement ramène la danse.",
+        "verdict_weak": "Rien ne danse ici : une bille au repos ne décolle que si la plaque porte au moins {{first}} nC."
+      },
+      "model": {
+        "intro": "La plaque frottée porte une charge Q. Dans le cuivre en dessous, relié à la terre, s’accumule autant de charge de signe opposé. Entre les deux règne un champ uniforme.",
+        "field": "Le champ dans l’intervalle : la charge de la plaque répartie sur sa surface. À l’exposition, 100 nC sur 20 × 20 cm, 282 kV/m.",
+        "charge": "Une bille qui touche une plaque lui prend de la charge : π²/6 fois ce que porte un morceau de plaque aussi grand que la surface de la bille. C’est le résultat de Maxwell pour une sphère conductrice posée sur un plan. À l’exposition, la bille moyenne porte 116 pC.",
+        "lift": "Sur le cuivre, elle porte la charge du cuivre et est poussée vers le haut. Comme le plan la retient encore, cette poussée n’est que de 83 % de q·E. Elle décolle dès que la poussée dépasse son poids : la bille moyenne à partir de 90 kV/m, soit 31,9 nC sur la plaque.",
+        "flight": "En vol, c’est une charge dans le champ : sur la bille agissent q·E, son poids et la résistance de l’air. En venant du cuivre, q est négative et elle monte ; en venant de la plaque, q est positive et elle descend.",
+        "touch": "À chaque contact, elle garde la fraction e de sa vitesse, supposée valoir la moitié, et échange sa charge contre celle de la plaque touchée. La plaque de plastique cède ce que la bille emporte ; au cuivre, la terre compense.",
+        "current": "Chaque aller-retour porte 2q de la plaque au cuivre. Avec f allers-retours par seconde, c’est un courant, et ce qu’il emporte manque à la plaque.",
+        "stop": "Sans air, une bille continue de sauter jusqu’à ce que q·E tombe sous la fraction (1 − e²)/(1 + e²) de son poids : le reste vient de l’élan qu’elle garde d’un aller-retour au suivant. Sans air, la bille moyenne s’arrête à 63,6 kV/m, avec air déjà à 69,1 kV/m, les deux sous les 90 kV/m qui la soulèvent depuis le repos.",
+        "foam": "Ce que la page suppose pour le polystyrène : les formules valent pour des sphères conductrices, mais la mousse isole. La page suppose qu’un film d’humidité à sa surface prend toute la charge pendant le contact, et que la plaque de plastique cède sa charge comme un conducteur là où une bille la touche. La vraie mousse se charge plus lentement et moins : elle saute moins souvent, et sa danse dure plus longtemps que ce qui est calculé ici."
+      },
+      "symbols": {
+        "E": "le champ entre les plaques",
+        "Q": "la charge de la plaque de plastique",
+        "eps0": "la constante électrique",
+        "A": "la surface de la plaque",
+        "q": "la charge d’une bille : positive comme la plaque après l’avoir touchée, négative après avoir touché le cuivre",
+        "r": "le rayon de la bille",
+        "F0": "la poussée du champ sur une bille posée sur une plaque",
+        "zeta": "la somme 1 + 1/2³ + 1/3³ + …, environ 1,202",
+        "m": "la masse de la bille",
+        "g": "l’accélération de la pesanteur",
+        "rho": "la masse volumique de la mousse",
+        "v": "la vitesse de la bille, positive vers le haut",
+        "t": "le temps",
+        "rhoL": "la masse volumique de l’air",
+        "cd": "le coefficient de traînée d’une sphère",
+        "e": "la fraction de la vitesse qui reste lors d’un contact",
+        "vv": "la vitesse avant et après le contact",
+        "qq": "la charge de la bille avant et après le contact",
+        "dQ": "de combien change la charge de la plaque de plastique quand une bille la touche",
+        "I": "le courant que porte une bille",
+        "dt": "la durée d’un aller-retour",
+        "f": "les allers-retours par seconde",
+        "Ec": "le champ auquel une bille sautante s’arrête"
+      },
+      "computed": {
+        "system": "Entre deux contacts, la force sur une bille est fixe : sa charge, le champ et son poids ne changent pas. Avec une résistance de l’air qui croît comme le carré de la vitesse, ce vol a une solution exacte. La page calcule avec elle de contact en contact : elle cherche la bille qui atteindra la première une plaque, calcule jusqu’à cet instant et applique le contact.",
+        "exact": "Dans le sens de la force, la vitesse tend vers la vitesse limite V, et le chemin est un logarithme. Contre la force, il en va de même avec tan au lieu de tanh, jusqu’à ce que la bille fasse demi-tour. Sans air, on retrouve le lancer ordinaire.",
+        "u": "la vitesse en unités de V, au départ u₀",
+        "V": "la vitesse limite, à laquelle traînée et force sont égales",
+        "a": "la force par unité de masse, issue de q·E/m et de g",
+        "k": "la traînée par mètre parcouru, ρ_L·c_d·π·r²/(2m)",
+        "y": "la hauteur de la bille au-dessus du cuivre, au départ y₀",
+        "touches": "Quand une bille touche la plaque de plastique, la charge de celle-ci baisse, et dès cet instant toutes les autres continuent de voler dans le champ plus faible. Au cuivre, seule la bille qui touche change. Si le saut après un rebond sur le cuivre devait durer moins de 0,1 ms, la bille reste en bas.",
+        "check": "Les tests de la page confrontent chaque vol à l’équation du mouvement, calculée pas à pas (Runge-Kutta), et le calcul dans votre navigateur, image par image, à celui du moteur de calcul du site.",
+        "left_out": "Laissé de côté : que les charges des billes en vol modifient le champ et se repoussent ; leurs mouvements latéraux et leurs collisions ; le bord de la plaque ; leur forme, des morceaux plutôt que des sphères, et leur rotation ; la force près d’une plaque, calculée comme q·E en vol et comme F₀ pour une bille posée ; la charge qui fuit par l’air. Les valeurs sont un exemple : mousse de 20 kg/m³, e = 0,5 et un coefficient de traînée de 0,47."
+      },
+      "sweet": {
+        "shuttle": "L’astuce : chaque bille est un taxi à charge. Au cuivre, elle se charge négativement et vole vers la plaque ; là, elle se charge positivement et revient. Chaque aller-retour porte 2q de la plaque au cuivre. Si une alimentation maintenait la charge, ce seraient 890 allers-retours par seconde pour les 25 billes ensemble, un courant de 0,21 µA.",
+        "square": "Deux fois plus de charge, c’est deux fois plus par aller-retour et deux fois plus d’allers-retours : quatre fois le courant. C’est pourquoi la charge ne diminue pas de moitié en des temps égaux comme dans une désintégration. À l’exposition, la première moitié part en une demi-seconde, la moitié suivante prend une seconde entière.",
+        "stop": "Et la danse s’arrête avant que la plaque soit vide : une bille qui saute garde de l’élan d’un aller-retour au suivant et monte encore là où le champ ne pourrait plus la soulever depuis le repos. À l’exposition, tout s’arrête après 4,5 s et 651 allers-retours, et 22,2 nC restent sur la plaque, un bon cinquième. La plus petite bille aurait besoin de 28,5 nC pour redécoller, la plus grande de 34,9 nC. Les grosses s’arrêtent d’abord, les petites en dernier.",
+        "foam": "Les vraies billes de mousse prennent leur charge plus lentement et pas entièrement. Elles sautent donc moins souvent et portent moins ; leur danse dure plus longtemps que ce qui est calculé ici, mais se déroule de la même façon : d’abord frénétique, puis plus lente, et immobile avant que la plaque soit vide."
+      },
+      "chart": {
+        "hint": "Les allers-retours par seconde de la bille moyenne en fonction de la charge de la plaque, maintenue par une alimentation. Depuis le repos, elle ne commence qu’au décollage ; si elle saute déjà, elle continue jusqu’à l’arrêt. Pour votre montage, {{travel}} mm de vol.",
+        "rest": "depuis le repos",
+        "hopping": "en train de sauter",
+        "rate": "Allers-retours par seconde",
+        "charge": "Charge de la plaque",
+        "lift": "décolle",
+        "stop": "s’arrête"
+      }
+    },
+    "checks": {
+      "cases": {
+        "dance": {
+          "charge": {
+            "title": "La charge d’une bille",
+            "setting": "L’exposition : 100 nC sur 20 × 20 cm ; la bille moyenne, de 1,5 mm de rayon, sur le cuivre quand la plaque est posée.",
+            "reads": "Une sphère conductrice de rayon r qui touche un plan de charge surfacique σ₀ porte q = (2/3)·π³·r²·σ₀ : π²/6 fois la charge que porterait sa propre surface à σ₀ (la solution de Maxwell).",
+            "why": "Vérifie la charge avec laquelle la page calcule : 116,27 pC. Un facteur 4π de trop ou de trop peu, ou un ε₀ en double, se verrait ici. Sous la plaque, le cuivre relié à la terre porte autant de charge par surface que la plaque : σ₀ = Q/A."
+          },
+          "lift": {
+            "title": "Le décollage depuis le repos",
+            "setting": "L’exposition ; la plus petite charge de la plaque à laquelle la bille moyenne quitte le cuivre.",
+            "reads": "La force sur une sphère conductrice qui touche un plan est c·a²·E² avec c = ζ(3) + 1/6 ; elle peut décoller dès que cette force porte son poids (4/3)·π·ρ·g·a³.",
+            "why": "Vérifie quand la page lâche une bille : à 31,86 nC sur la plaque. Si elle calculait avec q·E au lieu de la force au contact, la bille décollerait déjà à 29,1 nC.",
+            "step": "La première source calcule en unités gaussiennes : 4πρga/(3c) devient ρga/(3c·ε₀) en SI. La seconde donne la même formule en SI avec c = 1,368. La charge de la plaque pour ce champ est ε₀·A·E₁ ; ζ(3) est ici sommé comme une série."
+          },
+          "across": {
+            "title": "Le premier vol",
+            "setting": "La plaque sur alimentation avec 100 nC ; la bille moyenne, du repos sur le cuivre jusqu’à son premier contact avec la plaque.",
+            "reads": "Un corps qui tombe depuis le repos contre une résistance de l’air proportionnelle au carré de la vitesse parcourt (v∞²/g)·ln cosh(g·t/v∞) pendant le temps t, avec la vitesse limite v∞ = √(2mg/(ρ·C_D·A)).",
+            "why": "Vérifie les vols de la page avec la résistance de l’air : 23,26 ms pour 27 mm. Une erreur dans la traînée ou dans la force du champ décalerait ce temps.",
+            "step": "Dans le champ agit, au lieu du poids, la force fixe q·E − m·g vers le haut : l’équation reste la même, avec a = q·E/m − g à la place de g. Résolue pour le temps : t = (v∞/a)·arcosh(e^(a·s/v∞²))."
+          },
+          "current": {
+            "title": "Le courant d’une bille qui saute",
+            "setting": "La plaque sur alimentation avec 100 nC, sans air ; la bille moyenne, une fois que ses allers-retours se répètent.",
+            "reads": "Un disque qui va et vient entre deux plaques porte 2q à chaque aller-retour : son courant est I = 2q/(t₊ + t₋). Les temps de vol découlent des équations du second degré avec les vitesses du régime établi.",
+            "why": "Vérifie les allers-retours de la page sans air : 9,335 nA, 40,1 allers-retours par seconde. Une restitution ou un temps de vol erroné changerait le courant.",
+            "step": "La source calcule avec un disque plat à la tension V à travers l’écart d. Ici c’est une sphère portant la charge de Maxwell qui parcourt s = d − 2r : q·V devient q·E·s et d devient s."
+          },
+          "stop": {
+            "title": "Quand une bille qui saute s’arrête",
+            "setting": "Sans air, la plaque sur alimentation ; la plus petite charge à laquelle la bille moyenne atteint encore la plaque à chaque aller-retour.",
+            "reads": "Le disque s’arrête lorsqu’il arriverait en haut avec une vitesse nulle : q·V_c = (1 − η²)/(1 + η²)·m·g·d.",
+            "why": "Vérifie l’arrêt de la page : à 22,51 nC, sous les 31,86 nC qui soulèvent la bille depuis le repos. Sans l’élan d’un aller-retour au suivant, elle s’arrêterait déjà à 29,1 nC.",
+            "step": "q·V devient q·E·s et d devient s ; s se simplifie. Avec le q = (2/3)·π³·ε₀·E·r² de Maxwell, résolu pour le champ ; la charge de la plaque est ε₀·A·E_c."
+          }
+        }
+      },
+      "symbols": {
+        "dance_q": "charge de la bille",
+        "dance_r": "rayon de la sphère",
+        "dance_sigma": "charge par surface du plan",
+        "dance_Q": "charge de la plaque",
+        "dance_A": "surface de la plaque",
+        "dance_E1": "champ auquel la sphère décolle",
+        "dance_c": "le nombre de la source pour la force au contact",
+        "dance_rho": "masse volumique de la sphère",
+        "dance_eps0": "constante électrique",
+        "dance_zeta": "la somme 1 + 1/2³ + 1/3³ + …",
+        "dance_Q1": "charge de la plaque pour ce champ",
+        "dance_s": "vol du cuivre à la plaque",
+        "dance_t": "temps de vol",
+        "dance_vinf": "vitesse limite",
+        "dance_accel": "accélération due au champ et au poids",
+        "dance_m": "masse de la bille",
+        "dance_rho_air": "masse volumique de l’air",
+        "dance_cd": "coefficient de traînée",
+        "dance_E": "champ entre les plaques",
+        "dance_I": "courant d’une bille",
+        "dance_tpm": "temps de vol à la montée et à la descente",
+        "dance_v0": "vitesses au départ en bas et en haut",
+        "dance_apm": "accélérations à la montée et à la descente",
+        "dance_eta": "fraction de la vitesse qui reste lors d’un contact",
+        "dance_Ec": "champ auquel les sauts s’arrêtent",
+        "dance_Qc": "charge de la plaque pour ce champ"
+      }
+    }
+  }
+}

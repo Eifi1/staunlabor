@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "geiger": {
+      "at": {
+        "counter": "Ein Geigerzähler klickt jedes Mal, wenn ihn ein Teilchen trifft, das er bemerkt. Es klingt nicht wie eine Uhr: klick, klick, dann lange nichts, dann vier auf einmal. Man hört Schübe und fragt sich, was sie auslöst.",
+        "page": "Hier läuft eine Minute mit gerechneten Teilchen. Keines weiss von einem anderen. Sie bestimmen, wie viele im Mittel kommen, und können gleich viele Klicks in gleichen Abständen daneben hören."
+      },
+      "view_tape": "Ein Geigerzähler und sechs Zeilen zu zehn Sekunden: Jeder Klick ist ein Strich, die Striche stehen in Haufen und Lücken, die längste Pause ist getönt",
+      "view_gaps": "Wie oft jede Länge eines Abstands bisher vorkam, als Balken, und wie oft der Zufall sie verlangt, als Punkte",
+      "view_trick": "Rutherfords und Geigers Zählung von 1910: Abschnitte mit 0 bis 14 Teilchen als Balken, am meisten bei 3 und 4, dazu die Punkte des Zufalls, die fast überall dicht daran liegen",
+      "scene": {
+        "clicks": "Klicks",
+        "pause": "längste Pause: {{seconds}} s",
+        "lost": "ungezählt: {{n}}"
+      },
+      "chart": {
+        "axis": "Zahl der Abstände",
+        "foot": "Abstand in mittleren Abständen von {{seconds}} s",
+        "counted": "gezählt",
+        "chance": "nach dem Zufall",
+        "caption": "Je kürzer der Abstand, desto häufiger. Der letzte Balken fasst alles über vier mittlere Abstände zusammen. Mit einer Totzeit fehlen die kürzesten."
+      },
+      "play": {
+        "title": "Zählen Sie eine Minute lang mit",
+        "hint": "Jeder Strich ist ein Klick. Suchen Sie die Schübe und die Pausen, und schalten Sie dann auf gleiche Abstände um.",
+        "caption": "Eine Minute in sechs Zeilen. Getönt ist die längste Pause bisher. Mit einer Totzeit stehen die ungezählten Teilchen unter der Linie; grau ist die Zeit, in der der Zähler blind ist.",
+        "whole": "Ganze Minute",
+        "again": "Andere Minute",
+        "order": "Die Klicks kommen",
+        "order_chance": "wie im Zähler",
+        "order_even": "gleichmässig",
+        "rate": "Teilchen je Sekunde",
+        "rate_hint": "So viele kommen im Mittel am Zähler an und würden bemerkt. In der einzelnen Sekunde können es viel mehr sein oder keines.",
+        "dead": "Totzeit",
+        "dead_hint": "So lange ist der Zähler nach jedem Klick blind. Bei einem echten Zählrohr sind es typisch 50 bis 100 µs, hier ist die Zeit stark gedehnt, damit man sie sieht.",
+        "sound_hint": "Ein Knacken je Klick; mehrere im selben Bild geben ein einziges.",
+        "short": "Abstände unter dem halben Mittel",
+        "long": "Abstände über dem doppelten Mittel",
+        "chance_note": "Zufall: {{percent}} %",
+        "longest": "Längste Pause",
+        "shortest": "Kürzester Abstand",
+        "lost": "Durch die Totzeit verloren, im Mittel",
+        "percent": "Zählzeit für 1 % Streuung",
+        "status": {
+          "wait": "{{time}} s: Bis jetzt gibt es keine zwei Klicks, also auch keinen Abstand.",
+          "running": "{{time}} s, {{n}} Klicks. Im Mittel kommt alle {{gap}} s einer, die längste Pause dauerte {{longest}} s.",
+          "minute": "Die Minute ist um: {{n}} Klicks, zu erwarten waren {{mean}} ± {{scatter}}. Im Mittel kommt alle {{gap}} s einer, die längste Pause dauerte {{longest}} s.",
+          "even": "{{time}} s, {{n}} Klicks, genau alle {{gap}} s einer. Im Mittel sind es gleich viele, aber so regelmässig klickt eine Uhr, kein Geigerzähler.",
+          "blind": "In der Totzeit ungezählt: {{lost}}."
+        }
+      },
+      "model": {
+        "intro": "Das Modell kennt nur eines: In jedem kurzen Augenblick ist die Aussicht auf ein Teilchen gleich gross, gleichgültig, was vorher geschah. Nach einer langen Pause ist also kein Klick «fällig».",
+        "gaps": "Der Anteil der Abstände, die länger als t sind. Er fällt von Anfang an, am steilsten ganz am Anfang: Die kürzesten Abstände sind die häufigsten.",
+        "shares": "Im Mittel dauert ein Abstand 1/r. Kürzer als dieses Mittel sind 63 % der Abstände, kürzer als seine Hälfte 39 %, länger als sein Doppeltes 14 %.",
+        "counts": "Wie wahrscheinlich n Teilchen in einem festen Zeitabschnitt sind, wenn im Mittel x kommen: die Poisson-Verteilung. Harry Bateman leitete sie 1910 für Rutherfords und Geigers Zählung her.",
+        "scatter": "Ohne Totzeit streut die Zahl der Klicks um ihre Wurzel. 120 Klicks sind auf 9 % genau, für 1 % braucht es 10 000 Klicks: bei zweien je Sekunde 83 Minuten. Mit einer Totzeit streuen die Klicks weniger, das aus einer langen Zählung berechnete r aber wieder um 1/√N.",
+        "dead": "Nach jedem Klick ist der Zähler für die Zeit τ blind. Ein Teilchen, das dann kommt, fehlt in der Zählung. Aus den gezählten Klicks lässt sich im Mittel zurückrechnen, wie viele kamen.",
+        "tube": "Es kommt nur auf r·τ an. Ein Zählrohr mit 100 µs verliert bei 10 000 Teilchen je Sekunde die Hälfte, genau wie das gedehnte hier mit 100 ms bei zehn. Bei zwei Teilchen je Sekunde verliert es nur eines von fünftausend: Die Schübe hört man dann, wie sie kommen.",
+        "decay": "Dass Atome so zerfallen, ohne Gedächtnis, macht aus dem Zufall eine Halbwertszeit:",
+        "shielding": "Was die Teilchen aufhält, bevor sie den Zähler erreichen:"
+      },
+      "computed": {
+        "draw": "Die Wartezeit auf das nächste Teilchen, aus einer Zufallszahl u gezogen. Jede Wartezeit wird neu gezogen und hängt von keiner früheren ab.",
+        "minute": "So entsteht eine Minute, Teilchen um Teilchen. Fällt eines in die Totzeit nach einem Klick, gilt es als ungezählt und verlängert sie nicht. Der gleiche Startwert gibt immer die gleiche Minute; «Andere Minute» nimmt den nächsten.",
+        "left_out": "Weggelassen sind eine Quelle, die während des Zählens schwächer wird, Klicks, die das Rohr von selbst macht, und Teilchen, die die Totzeit verlängern. In sehr starker Strahlung kann ein echtes Zählrohr deshalb viel zu wenig anzeigen; das zeigt diese Seite nicht."
+      },
+      "sweet": {
+        "answer": "Ja, und gerade darum kommen sie in Schüben. Jeder Augenblick hat die gleiche Aussicht auf einen Klick, gleichgültig, wann der letzte war. Kurze Abstände sind darum die häufigsten: 39 % sind kürzer als die Hälfte des mittleren, und doch sind 14 % länger als das Doppelte. Die einen hört man als Schub, die anderen als Pause. Bei zwei Klicks je Sekunde dauert die längste Pause in mehr als der Hälfte aller Minuten über 2.5 s.",
+        "worry": "Ernest Rutherford und Hans Geiger wollten es 1910 genau wissen: Löst ein Atom, das zerfällt, vielleicht seine Nachbarn aus? Sie zählten 10 097 Alphateilchen aus Polonium, nicht mit einem Zählrohr, sondern von Auge als Lichtblitze auf einem Schirm, und teilten die Zeit in 2608 Abschnitte von {{seconds}} s.",
+        "verdict": "Im Mittel kamen 3.87 Teilchen in einem Abschnitt, doch 57-mal keines und einmal 14. Der Zufall verlangt 54 leere Abschnitte. Am auffälligsten ist die Acht, 45 statt 68; über alle Anzahlen zusammen weicht die Zählung nicht stärker ab, als es der Zufall oft tut. Würden die Teilchen einander auslösen, streuten die Anzahlen stärker als beim Zufall, bei dem das Quadrat der Streuung gleich dem Mittel ist. Gemessen ist das {{ratio}}-Fache: Hier bündelt niemand.",
+        "runs": "Auch bei Münzen sieht der echte Zufall klumpiger aus, als man ihn erfindet:"
+      },
+      "trick": {
+        "axis": "Zahl der Abschnitte",
+        "foot": "Alphateilchen in 7.5 s",
+        "counted": "gezählt 1910",
+        "chance": "nach dem Zufall",
+        "caption": "Wie viele der 2608 Abschnitte 0, 1, 2 … Teilchen brachten (Rutherford und Geiger 1910, Tabelle auf S. 701), und wie viele es bei reinem Zufall im Mittel wären."
+      },
+      "symbols": {
+        "S": "Anteil der Abstände, die länger als t sind",
+        "t": "Zeit seit dem letzten Teilchen",
+        "r": "Teilchen je Sekunde, im Mittel",
+        "Pn": "Wahrscheinlichkeit für n Teilchen in einem Zeitabschnitt",
+        "n": "Zahl der Teilchen, 0, 1, 2 …",
+        "x": "mittlere Zahl der Teilchen in einem Abschnitt",
+        "factorial": "n Fakultät, 1·2·3 … n; 0! ist 1",
+        "sigma": "Streuung der Zahl der Klicks (Standardabweichung)",
+        "N": "Zahl der Klicks, im Mittel",
+        "m": "Klicks je Sekunde, im Mittel",
+        "tau": "Totzeit nach einem Klick",
+        "wait": "Wartezeit auf das nächste Teilchen",
+        "u": "Zufallszahl von 0 bis unter 1, jede gleich wahrscheinlich"
+      }
+    },
+    "checks": {
+      "cases": {
+        "geiger": {
+          "none": {
+            "title": "Leere Abschnitte: 54 von 2608",
+            "setting": "0.52 Teilchen je Sekunde wie 1910, keine Totzeit.",
+            "reads": "Wie viele Abschnitte der Zufall leer lässt: der erste Punkt im Bild unter «Der Trick».",
+            "why": "Hält die Poisson-Verteilung der Seite an die Zahl, die Bateman 1910 für Rutherford und Geiger ausrechnete. Sie ist auf ganze Abschnitte gerundet."
+          },
+          "scatter": {
+            "title": "Bündelt jemand? 0.95 statt 1",
+            "setting": "0.52 Teilchen je Sekunde wie 1910, keine Totzeit.",
+            "reads": "Das Quadrat der Streuung geteilt durch das Mittel, aus der Zählung von 1910.",
+            "why": "Für reinen Zufall ist das Verhältnis 1, für Teilchen, die einander auslösen, grösser. Es ist eine Messung: Bei 2608 Abschnitten schwankt das Verhältnis selbst um 3 %; erlaubt ist das Doppelte."
+          },
+          "short": {
+            "title": "Kurze Abstände: 39 %",
+            "setting": "Zwei Teilchen je Sekunde, keine Totzeit.",
+            "reads": "Der Anteil der Abstände unter 0.25 s, der Hälfte des mittleren.",
+            "why": "Das sind die Schübe. Prüft die Verteilung der Abstände an der Formel aus dem Lehrbuch."
+          },
+          "minute": {
+            "title": "Eine Minute: 120 ± 11 Klicks",
+            "setting": "Zwei Teilchen je Sekunde, keine Totzeit.",
+            "reads": "Um wie viel die Zahl der Klicks von Minute zu Minute streut.",
+            "why": "Prüft die Wurzel aus der Zahl, die zu jeder Zählung gehört. In ungefähr einer Minute von dreien liegt die Zahl weiter weg."
+          },
+          "dead": {
+            "title": "Mit Totzeit: alle 0.2 s ein Klick",
+            "setting": "Zehn Teilchen je Sekunde, 100 ms Totzeit.",
+            "reads": "Der mittlere Abstand zweier Klicks.",
+            "why": "Die Totzeit verlängert den mittleren Abstand um sich selbst. Hier verdoppelt sie ihn, und die Hälfte der Teilchen geht verloren."
+          },
+          "percent": {
+            "title": "Auf ein Prozent genau: 83 Minuten",
+            "setting": "Zwei Teilchen je Sekunde, keine Totzeit.",
+            "reads": "Wie lange man zählen muss, bis die Zahl der Klicks um 1 % streut.",
+            "why": "Prüft die Zählzeit. Doppelt so genau heisst viermal so lange zählen.",
+            "step": "Die Zahl N streut um √N, also im Verhältnis um 1/√N. Das ist 0.01, wenn N = 1/0.01² = 10 000 ist. Bei zwei Klicks je Sekunde dauert das 5000 s."
+          }
+        }
+      },
+      "symbols": {
+        "geiger_K0": "Zahl der leeren Abschnitte",
+        "geiger_F": "Quadrat der Streuung durch das Mittel",
+        "geiger_sigma2": "Quadrat der Streuung (Varianz) der Teilchenzahlen",
+        "geiger_x": "mittlere Zahl der Teilchen in einem Abschnitt",
+        "geiger_A": "Anteil der Abstände unter der Hälfte des mittleren",
+        "geiger_sigma": "Streuung der Zahl der Klicks in einer Minute",
+        "geiger_T": "mittlerer Abstand zweier Klicks",
+        "geiger_r": "Teilchen je Sekunde, im Mittel",
+        "geiger_tau": "Totzeit nach einem Klick",
+        "geiger_tN": "Zählzeit bis zu 1 % Streuung"
+      }
+    }
+  }
+}

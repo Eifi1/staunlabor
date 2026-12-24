@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "cellar": {
+      "at": {
+        "ground": "A garden cut open to a depth of 15 m, and a year that goes by in 18 seconds. Above, summer comes, and winter again. In the ground, warm and cold layers sink slowly and fade on the way.",
+        "try": "Pull the thermometer down. At 2.5 m, about the level of a cellar floor, the temperature in rock still swings 41 % as much as outside. At 8.8 m it is warmest when outside it is the coldest day.",
+        "real": "A real cellar also has a door, air, and often a heated house above it. The model knows only the untouched ground."
+      },
+      "view_ground": "The ground cut open with a thermometer in it, and beside it the temperature at every depth",
+      "view_year": "The temperature outside and at the thermometer over a year",
+      "view_trick": "How much of the change of seasons is left, by how many days late it arrives, with measurements from Edinburgh and Japan",
+      "play": {
+        "title": "Lower the thermometer",
+        "hint": "Pull the bulb of the thermometer. Stop the year in January or in July and compare above and below.",
+        "january": "January",
+        "july": "July",
+        "cellar": "Cellar depth",
+        "half_year": "Half a year late",
+        "depth": "Depth of the thermometer",
+        "depth_hint": "Down to 15 m. “Cellar depth” hangs it at 2.5 m.",
+        "ground": "Ground",
+        "grounds": {
+          "dry_sand": "dry sand",
+          "japan": "soil (Japan)",
+          "edinburgh": "rock (Edinburgh)",
+          "wet_sand": "wet sand",
+          "rock": "well conducting rock"
+        },
+        "place": "Air as in",
+        "places": {
+          "bern": "Bern",
+          "davos": "Davos"
+        },
+        "mean": "Yearly mean of the air",
+        "mean_hint": "The year swings about this temperature. Deep in the ground it alone is left. Bern: 9.5 °C, Davos: 4 °C.",
+        "swing": "Swing over the year",
+        "swing_hint": "Summer is this much warmer than the mean, and winter this much colder. Bern: 9.4 K, Davos: 9 K.",
+        "caption": "On the left the ground: red where it is warmer than the yearly mean, blue where it is colder. The colour exaggerates small differences. On the right, at the same height, the temperature (line) and the bounds it keeps to all year (dashed).",
+        "warmest_tile": "Warmest there",
+        "coldest_tile": "Coldest there",
+        "left_tile": "Left of the swing",
+        "half_depth_tile": "Half a year late at",
+        "hundredth_tile": "Only 1 % left at",
+        "frost_tile": "Freezes at most to",
+        "status": {
+          "surface": "At the surface it is as warm as the air in this model.",
+          "still": "At {{depth}} m nothing is left of the year to notice: the thermometer stays almost exactly at {{mean}} °C.",
+          "half": "The world upside down at {{depth}} m: it is warmest around {{warm}}, about when it is coldest outside. But the year makes only ±{{swing}} K there.",
+          "late": "At {{depth}} m it is warmest around {{warm}}, {{late}} later than outside. The year still makes ±{{swing}} K there."
+        }
+      },
+      "scene": {
+        "air": "Air: {{t}}",
+        "depth_temp": "Temperature at every depth, °C"
+      },
+      "year": {
+        "air": "Outside",
+        "here": "At a depth of {{depth}} m",
+        "caption": "A year outside and at the thermometer, dashed the warmest day. On the right, how warm and how cold it gets. The lower curve has a scale of its own; deep down it would otherwise look like a straight line."
+      },
+      "trick": {
+        "axis_left": "Left of the swing",
+        "axis_late": "Days later than at the top",
+        "half": "after half a year: {{left}} %",
+        "edinburgh": "Edinburgh, 1837–1854",
+        "japan": "Japan, down to 7 m",
+        "yours": "Your thermometer",
+        "caption": "Line: what is left of the swing when it arrives so many days late, in any ground. Dots: measured with four thermometers in Edinburgh, against the topmost at just under 1 m. Squares: measured in Japan, against the surface. Near the surface less was left there than the line says."
+      },
+      "model": {
+        "intro": "The model knows only one way for heat to get through the ground: from layer to layer, from warm to cold. At the top a smooth year sets the beat, its warmest day on 18 July; the surface is as warm as the air. Then the temperature at every depth swings to the same beat.",
+        "wave": "The temperature at depth z at time t. With every metre the swing grows weaker by the same share and arrives later by the same number of days.",
+        "cellar": "In Bern the air was at 9.5 °C on average from 1991 to 2020, and the smoothed year departed from it by 9.4 K up and down. At 2.5 m in Edinburgh's rock 3.9 K of that is left: the temperature there stays between 5.6 and 13.4 °C all year, and it is warmest around 7 September.",
+        "skin": "After the depth d, 37 % of the swing is left, and it comes 58 days later. The faster warmth spreads through the ground, the larger d is.",
+        "grounds": "In dry sand d is 1.0 m, in the soil from Japan 1.6 m, in Edinburgh's rock 2.8 m and in well conducting rock 4.5 m. The swing comes half a year late at the depth π·d, so at 3 to 14 m depending on the ground. For the change of day and night d is 19 times smaller, 15 cm in Edinburgh's rock: a metre down practically nothing of it can be felt.",
+        "frost": "This is how deep the ground freezes at most in this model. It freezes at all only if the swing A is larger than the yearly mean in °C.",
+        "davos": "With the air of Davos, 4.0 °C on average and a swing of 9.0 K, it would be 2.3 m in Edinburgh's rock. What is measured is different: in Davos the ground at 20 cm is at 0.7 °C on average even in its coldest month, while the air is at −4.6 °C. It is above all the snow that keeps it warm. In Bern, on the other hand, the ground never freezes in this model, because it knows no cold weeks. Builders in Central Europe reckon with 60 to 120 cm of frost and lay water pipes below that."
+      },
+      "computed": {
+        "system": "Behind the wave stands a single equation, the heat equation in one direction: down.",
+        "balance": "A spot in the ground warms up if more heat flows in from the warmer side than flows out to the colder one. κ says how fast that evens out.",
+        "solved": "There is nothing here to compute in small steps: if the surface has always swung in smooth years, the wave is the exact solution. The browser only puts in the depth and the day.",
+        "measured": "κ comes from measurements: for Edinburgh's rock from Kelvin's table, for Japan from a textbook of 1913, for sand and well conducting rock from a Canadian digest of 1976, which calls its values approximate.",
+        "left_out": "Left out are the cellar itself, snow, sun and shade, and cold weeks, and freezing too: water in the ground gives off heat as it freezes and slows the frost. The warmth from the earth's interior is missing as well, 25 to 30 °C a kilometre, so less than half a degree over the 15 m here.",
+        "water": "No real ground is so uniform. On the Saclay plateau near Paris, d was measured as 2.52 m for the year and 0.17 m for the day, 15 times as much; here it would be 19 times. Rain also seeps down there and carries heat along, which this page leaves out."
+      },
+      "sweet": {
+        "trick": "There is no secret cold in a cellar. The ground is merely sluggish: each layer has to warm up itself before it passes warmth on to the next. So summer arrives below late and weakened, and winter does too. At 2.5 m it is only 11.9 °C in mid-July, with 18.9 °C outside, and still 7.1 °C in mid-January, with 0.1 °C outside.",
+        "half": "Later and weaker belong firmly together. If summer comes 58 days late, 37 % of it is left, after half a year 4 %. That is why at 8.8 m it is indeed warmest in January, but only 0.4 K warmer than the yearly mean. Much deeper, the thermometer stands still.",
+        "one": "What is left of the swing depends only on how late it comes. The ground merely decides how deep one has to dig for it.",
+        "edinburgh": "James Forbes let four thermometers into the rock of Calton Hill in Edinburgh, the deepest at 7.8 m. William Thomson, later Lord Kelvin, analysed the years 1837 to 1854: at the bottom it was warmest around 3 January, 141 days after the topmost thermometer at just under 1 m. If the rock is determined only from how much weaker the swing became, the formula predicts 141 days as well."
+      },
+      "symbols": {
+        "T": "temperature at depth z",
+        "z": "depth below the surface",
+        "t": "time",
+        "Tm": "yearly mean of the temperature",
+        "A": "swing at the surface, from the mean to the warmest day",
+        "d": "depth after which 37 % of the swing is left",
+        "omega": "beat of the year, 2π a year",
+        "t0": "moment at which the surface is warmest",
+        "kappa": "thermal diffusivity: how fast warmth spreads through the ground",
+        "P": "length of one swing, here a year",
+        "z0": "greatest depth that reaches 0 °C",
+        "Az": "swing at depth z",
+        "dt": "delay behind the surface"
+      }
+    },
+    "checks": {
+      "cases": {
+        "cellar": {
+          "late": {
+            "title": "From the topmost to the deepest thermometer: 140.9 days",
+            "setting": "Edinburgh's rock, the thermometer at 7.8 m (24 French feet).",
+            "reads": "Kelvin's table gives the warmest moment as an angle of the year: 223°54′ at 3 and 362°47′ at 24 French feet. Between them lie 138°53′, which are 140.9 days.",
+            "why": "Checks whether delay and weakening belong together. The rock is determined from the weakening alone; the delay of 141.4 days follows from it."
+          },
+          "middle": {
+            "title": "The thermometer in between: ±1.34 K",
+            "setting": "Edinburgh's rock, the thermometer at 3.9 m (12 French feet).",
+            "reads": "At 3 French feet the temperature swung by 7.1949 °F about its mean, at 12 feet by 2.4094 °F, that is by 1.34 K.",
+            "why": "Checks whether the swing shrinks by the same share with every metre. The page gets 1.41 K, a good 5 % more. Kelvin noticed such departures and held them to be larger than the errors of observation."
+          },
+          "japan": {
+            "title": "Japan, 5 m down: 177.5 days later",
+            "setting": "Soil from Japan, the thermometer at 5 m.",
+            "reads": "In Japan it was warmest at 5 m 177.5 days later than at the surface. Ingersoll and Zobel reckoned with κ = 2.7·10⁻⁷ m²/s in 1913 and got 176.5 days.",
+            "why": "Checks the delay in a second ground, almost half a year. Near the surface it fits less well: at 30 cm it was 2.5 days, computed it is 10.6."
+          },
+          "year_reach": {
+            "title": "How deep the year reaches: 14.5 m",
+            "setting": "Wet sand, the thermometer at 14.5 m.",
+            "reads": "The Canadian digest gives the depth at which a hundredth of the swing is left: 14.5 m in wet sand.",
+            "why": "Checks the depth d for the year. By hand: 3.17 m · ln 100 = 14.6 m; the digest rounds to half metres."
+          },
+          "day_reach": {
+            "title": "How deep the day reaches: 0.8 m",
+            "setting": "Wet sand, the thermometer at 0.8 m. The page shows the year; the day is only computed.",
+            "reads": "The same digest gives 0.80 m for the change of day and night.",
+            "why": "Checks how the depth depends on the length of the swing. A year lasts 365.25 times as long as a day and reaches √365.25 = 19.1 times as deep. The page gets 0.76 m, the digest rounds."
+          },
+          "frost": {
+            "title": "Frost with the air of Davos: 2.27 m",
+            "setting": "Edinburgh's rock under the air of Davos, without snow.",
+            "reads": "The formula of the wave, and the air in Davos: 4.0 °C on average from 1991 to 2020, a swing of 9.0 K.",
+            "why": "Checks the depth of frost. In Davos itself there is snow, and it does not freeze that deep there.",
+            "step": "No source gives it so, but the step is small: on the coldest day T_m − A·e^(−z/d) = 0, so z = d·ln(A/T_m), by hand 2.80 m · ln(9/4) = 2.27 m."
+          }
+        }
+      },
+      "symbols": {
+        "cellar_d": "depth after which 37 % of the swing is left",
+        "cellar_kappa": "thermal diffusivity of the ground",
+        "cellar_P": "length of one swing",
+        "cellar_dt": "delay of the warmest day",
+        "cellar_z12": "depth of the upper and of the lower thermometer",
+        "cellar_A12": "swing at the upper and at the lower thermometer",
+        "cellar_z": "depth of the thermometer",
+        "cellar_z1": "depth at which 1 % of the swing is left",
+        "cellar_z0": "greatest depth that reaches 0 °C",
+        "cellar_Tm": "yearly mean of the air",
+        "cellar_A": "swing of the air over the year"
+      }
+    }
+  }
+}

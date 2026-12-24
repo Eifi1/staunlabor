@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "elephant": {
+      "view": "The elephant from the side, blowing up through its trunk, with the ball in the air above it",
+      "at": {
+        "blow": "An elephant stands with its trunk raised, blowing a steady stream of air straight up. Beside it lies an inflatable ball, about 15 cm across.",
+        "float": "Set the ball on the end of the trunk and it lifts off, rises a hand's breadth and stays there, bobbing a little. Nudge it and it comes back."
+      },
+      "play": {
+        "title": "At the trunk",
+        "hint": "The ball sits on the trunk until the air lifts it. Change the air, tilt the trunk or push the ball, and watch where the air holds it, and when it no longer can.",
+        "hint_auto": "The trunk tilts further and further, until the air can no longer hold the ball; then the ball is set back on.",
+        "push_left": "Push left",
+        "push_right": "Push right",
+        "air": "Air leaving the trunk",
+        "air_hint": "{{flow}} m³ of air an hour through the trunk",
+        "tilt": "Tilt of the trunk",
+        "tilt_hint": "The exhibit's trunk does not tilt; here it does, to find where the ball falls.",
+        "auto": "Auto: tilt until it falls",
+        "auto_hint": "Tilts the trunk {{rate}}° a second from straight up until the ball falls out of the air, then sets it back on.",
+        "height": "Ball's centre above the trunk",
+        "air_at_ball": "Air at the ball",
+        "off_axis": "Off the jet's axis",
+        "falls_at": "Steady up to a tilt of",
+        "resting": "On the trunk: the air cannot lift it",
+        "floating": "Floating",
+        "fallen": "Fallen out of the air"
+      },
+      "change": {
+        "title": "Change the exhibit",
+        "hint": "The exhibit's real numbers are not published; these match what a visitor sees: a trunk about 10 cm across and a ball of about 15 cm, floating some 30 cm up. A change acts at once, on the ball in the air.",
+        "opening": "Trunk opening",
+        "diameter": "Ball's diameter",
+        "mass": "Ball's mass",
+        "coanda": "Sideways suction (model)",
+        "coanda_hint": "The model's one assumed number: how much of the air's suction acts sideways. About 1 is what a sphere's shape gives; at 0 nothing holds the ball in the jet."
+      },
+      "model": {
+        "intro": "Three things act on the ball: the air pushing it up, the air pulling it into the jet, and its weight less the buoyancy of the air it pushes aside.",
+        "jet": "The air leaves the trunk as a jet that widens as it rises: fastest on its axis, slower toward its edge, and about 12 cm wider for every metre.",
+        "momentum": "What the jet carries up, its momentum, stays what the trunk put in. So as the jet widens it slows: the same push, spread wider.",
+        "lift": "The ball feels the air it covers: the drag of a sphere, on the air's speed averaged over the ball's cross-section.",
+        "weight": "Pulling down is the weight, less the weight of the air the ball pushes aside, which for an inflatable ball is not nothing.",
+        "balance": "The ball floats where the push of the air is exactly that.",
+        "side": "Off the axis, the air streams faster past the side nearer the middle, and faster air presses less (Bernoulli): the ball is pulled back. How much of that acts sideways is the model's one assumed number.",
+        "tilt": "Tilted, the weight splits in two: along the jet it is carried by the push, across it by the suction. The ball sags to the low side until both balance, or falls once the suction no longer can."
+      },
+      "symbols": {
+        "u": "the air's speed",
+        "r": "the distance from the jet's axis",
+        "s": "the distance along the axis from the trunk",
+        "b": "the jet's width",
+        "uc": "the speed on the axis",
+        "u0": "the air's speed leaving the trunk",
+        "d": "the trunk's opening",
+        "k": "how fast the jet widens",
+        "rho": "the air's density",
+        "cd": "a sphere's drag coefficient",
+        "f": "the push of the air",
+        "area": "the ball's cross-section",
+        "m": "the ball's mass",
+        "v": "the ball's volume",
+        "g": "gravity",
+        "cb": "the share of the suction that acts sideways",
+        "phi": "the direction to a point of the cross-section, from the side nearer the axis",
+        "beta": "the trunk's tilt",
+        "fs": "the sideways pull",
+        "w": "the air's velocity relative to the ball",
+        "p": "the ball's position",
+        "mean": "the air's speed at the ball, averaged over its cross-section",
+        "a": "the jet's axis",
+        "n": "across the axis, toward its low side",
+        "y": "straight up"
+      },
+      "computed": {
+        "system": "Four differential equations, the ball's position and velocity across and up, solved by fourth-order Runge–Kutta every 2 ms. The integrals over the ball's cross-section are sums over 288 points, the same in the figures and in your browser, so the ball settles exactly where the figures say.",
+        "inertia": "the ball's mass, with half the mass of the air it displaces, which has to move with it"
+      },
+      "sweet": {
+        "height": "Why it stays at its height: higher up the jet is wider than the ball, so the ball catches less of it and sinks; lower down it catches more and rises. It floats where the push crosses its weight, {{height}} cm above the trunk, and bobs about that point {{bob}} times a second while the air damps it.",
+        "middle": "Why it stays in the middle: pushed aside, the ball is pulled back by the faster air on its inner side, the harder the farther it strays, up to about {{offset}} cm off the axis. Beyond that it is leaving the jet.",
+        "rise": "From the trunk to its height: the ball shoots up past it, comes back and settles, the bob dying away as a damped spring's does. The curve is the engine's run for the build on screen, the one the page plays above.",
+        "tilt": "How far the trunk can tilt: up to {{limit}}°. Before that, the ball hangs lower and to the low side. Past it, the ball does not drop out at once: it starts to rock, along the jet and across it, a little wider each time, until it falls. That takes time, and a trunk tilted quickly, as the auto mode does, gets further before the ball falls.",
+        "lift_off": "The air must be fast enough to lift the ball off the trunk at all: from {{speed}} m/s on.",
+        "buoyancy": "An inflatable ball pushes aside air weighing {{share}} % of its own weight, which the jet does not have to carry.",
+        "assumed": "What is assumed: the jet's shape right at the trunk (a real jet keeps its full speed on the axis for the first few diameters), a smooth ball's drag coefficient of 0.47, and the sideways share of the suction. The figures are the model's, not the exhibit's to the centimetre.",
+        "none": "This ball does not float: the air lifts it off the trunk only from {{speed}} m/s on."
+      },
+      "chart": {
+        "lift": "Push of the air",
+        "weight": "Weight less buoyancy",
+        "height": "Ball's centre above the trunk",
+        "side": "Pull toward the axis",
+        "offset": "Off the axis",
+        "tilt": "Tilt of the trunk",
+        "sag": "Ball off the axis",
+        "sink": "Ball above the trunk",
+        "force": "Force",
+        "time": "Time"
+      },
+      "figures": {
+        "height": "Floats at",
+        "lift_off": "Lifts off from",
+        "air": "Air at the ball",
+        "limit": "Steady up to a tilt of",
+        "bob": "Bobs",
+        "flow": "Air through the trunk"
+      }
+    },
+    "checks": {
+      "cases": {
+        "elephant": {
+          "momentum_flux": {
+            "title": "The jet keeps its momentum",
+            "setting": "The page's elephant: 14.5 m/s out of a 10 cm trunk; read at the height the ball floats at.",
+            "reads": "A free jet grows wider and slower, but the momentum it carries up each second, ∫2πr·ρ·u² dr, stays what the opening puts in: ρ·U₀²·πD²/4.",
+            "why": "Checks the jet the page takes its push and suction from: 1.98 N at the opening, as much 36 cm above it.",
+            "step": "The source shows that a round jet's momentum flux does not change with height. At the opening the air flows evenly at U₀ through the area πD²/4; further up the jet has the page's profile, u_c·e^(−r²/b²), here summed ring by ring."
+          },
+          "lift_off": {
+            "title": "How much air lifts the ball off",
+            "setting": "As above; the ball lies on the trunk's rim.",
+            "reads": "The ball lifts off once the drag ½·ρ·⟨u²⟩·c_d·A exceeds its weight less the buoyancy. ⟨u²⟩ is the mean over its cross-section, here integrated in closed form; it grows with U₀².",
+            "why": "Checks the page's figure \"Lifts off from\": 12.07 m/s. The page sums the cross-section at 288 points, here it is integrated exactly; the two lie 5 · 10⁻⁴ apart.",
+            "step": "The first source gives the momentum kept, from which the page takes the speed on the axis, u_c = U₀·D/(√2·b), at the width b = D/√2 + s/(√2·6). Averaged over a disc of radius r that gives ⟨u²⟩ = u_c²·b²/(2r²)·(1 − e^(−2r²/b²)). The other sources give the drag, with c_d = 0.47 for a sphere, and the buoyancy."
+          },
+          "float_balance": {
+            "title": "Where the ball floats",
+            "setting": "As above; the ball left to itself from the rim for 20 s.",
+            "reads": "The ball comes to rest where the drag carries its weight less the buoyancy: where the air at the ball is u = √(2(m − ρV)g/(ρ·c_d·A)) fast.",
+            "why": "Checks the page's time loop: it lets the ball float where the air at it is 7.407 m/s, as demanded. After 20 s the bob has died away to 10⁻¹¹."
+          }
+        }
+      },
+      "symbols": {
+        "m_flux": "the momentum the jet carries up each second",
+        "r_jet": "distance from the jet's axis",
+        "u_jet": "the air's speed in the jet",
+        "U0_jet": "the air's speed at the opening",
+        "opening_d": "the trunk opening's diameter",
+        "uc_jet": "the air's speed on the jet's axis",
+        "b_jet": "the jet's width",
+        "cd": "a sphere's drag coefficient, 0.47",
+        "A_ball": "the ball's cross-section",
+        "u2_mean": "the mean of u² over the ball's cross-section",
+        "m_ball": "the ball's mass",
+        "V_ball": "the ball's volume",
+        "s_jet": "the ball centre's height above the opening",
+        "B_decay": "the round jet's decay constant, here 6",
+        "u_ball": "the air's speed at the ball",
+        "elephant_rho_air": "the air's density"
+      }
+    }
+  }
+}

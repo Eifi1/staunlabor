@@ -1,0 +1,130 @@
+{
+  "experiments": {
+    "kapitza": {
+      "at": {
+        "rod": "A stiff rod with a weight at its end hangs from a pivot. Stand it upright and let go, and it falls over – like any pencil stood on its tip.",
+        "motor": "Then switch on the motor: it shakes the pivot up and down by a centimetre, some 40 times a second. Now the rod stays standing upside down. Nudge it, and it wobbles and rights itself again."
+      },
+      "view": "The rod on its shaken pivot, the weight at its end; dashed, the vertical upwards",
+      "play": {
+        "title": "Stand it up and shake it",
+        "hint": "Stand the rod upright, first without the motor, then with it. Nudge it, or pull the weight aside.",
+        "upright": "Stand upright",
+        "nudge": "Nudge",
+        "motor": "Motor",
+        "motor_hint": "Shakes the pivot up and down",
+        "drag_hint": "The weight can be held with the mouse or a finger and let go.",
+        "frequency": "Motor frequency",
+        "amplitude": "Pivot's stroke (up and down)",
+        "presets_label": "Settings:",
+        "presets": {
+          "fast": "Fast and fine",
+          "slow": "Slow and wide",
+          "swing": "Swing up"
+        },
+        "holds": "Shaken this fast, the rod stays standing at the top.",
+        "falls": "Shaken like this, the rod falls away from the top.",
+        "swings": "Shaken like this, even the hanging rod swings itself up.",
+        "off": "Without the motor, the rod falls away from the top."
+      },
+      "figures": {
+        "angle": "Angle from upright",
+        "least": "Least frequency, exact",
+        "kapitza": "Least frequency by Kapitza",
+        "gap": "Difference",
+        "wobble": "Wobble at the top, period",
+        "multiplier": "Largest Floquet multiplier (size)"
+      },
+      "change": {
+        "title": "Change the exhibit",
+        "hint": "The rod carries on from where it is.",
+        "length": "Length of the rod",
+        "damping": "Damping"
+      },
+      "model": {
+        "intro": "Moving with the pivot, the weight feels, besides gravity, the pivot's acceleration: now heavier, now lighter, 40 times a second. Averaged over the fast shaking, these forces do not cancel.",
+        "motion": "The rod's equation of motion: gravity and the shaking turn it towards the bottom, the damping brakes it. The pivot is at a·cos ωt below its middle.",
+        "potential": "Kapitza's averaged potential: to the energy of height comes a share of the shaking that is largest when the rod lies flat and smallest when it stands vertical – at the bottom and at the top alike.",
+        "bound": "At the top this potential is a valley as soon as a²ω² exceeds 2gl: for the 20 cm rod shaken by 1 cm, from 31.5 Hz. About the top the rod then wobbles slowly at the angular frequency Ω."
+      },
+      "symbols": {
+        "theta": "the rod's angle from straight down (π is upside down)",
+        "g": "gravitational acceleration, 9.81 m/s²",
+        "a": "the pivot's stroke",
+        "omega": "the motor's angular frequency, 2π times its frequency",
+        "l": "the rod's length to the weight",
+        "c": "the damping",
+        "u": "the averaged potential of the slow motion",
+        "m": "the weight's mass",
+        "big_omega": "the angular frequency of the slow wobble about the top"
+      },
+      "computed": {
+        "system": "Two first-order equations, angle and angular velocity, by the Runge–Kutta method in steps of a hundredth of a motor period, never longer than 1 ms. Whether the rod stays at the top, a second computation says without waiting: near the top the equation is linear with a periodic coefficient (Mathieu's equation). By Floquet, every period then does the same to every small deviation: it multiplies it by one fixed matrix M. The engine finds M by following two deviations through one period, in 1000 steps; its eigenvalues, the Floquet multipliers, decide. The least frequency it finds by 40 halvings.",
+        "floquet": "One motor period maps the deviation from the top by the matrix M. If both eigenvalues of M lie inside the unit circle, every small deviation stays small: that is exactly when the size of the trace is less than 1 plus the determinant. The determinant is e^(−cT), below 1 with damping.",
+        "phi": "the small deviation from straight up",
+        "t": "one period of the motor, 1/f",
+        "m": "the monodromy matrix: what one period does to the deviation"
+      },
+      "chart": {
+        "gravity": "Gravity",
+        "shaking": "Shaking",
+        "sum": "Together",
+        "potential": "Potential per mass",
+        "angle": "Angle from the bottom"
+      },
+      "sweet": {
+        "potential": "The trick: the fast shaking averages into an extra potential with its minimum at the top. Gravity alone has a hill at the top; shaken hard enough, the sum turns it into a hollow in which the rod stays (at 180°, in the middle).",
+        "approach": "Kapitza's bound is the first term of an approximation in a/l. The Floquet multipliers give the exact boundary: without damping it lies 0.002 % higher at a/l = 0.01, 0.055 % at 0.05, 0.86 % at 0.2 – the smaller the stroke against the rod, the closer Kapitza is.",
+        "band": "And hanging? The rod swings by itself at {{own}} Hz. If the motor shakes about twice as fast, between {{low}} and {{high}} Hz, it swings itself up (parametric resonance) – try “Swing up”.",
+        "no_band": "And hanging? The rod swings by itself at {{own}} Hz. With this stroke and this damping, not even twice that frequency swings it up."
+      }
+    },
+    "checks": {
+      "cases": {
+        "kapitza": {
+          "bound": {
+            "title": "Kapitza's bound at a small stroke",
+            "setting": "Rod 20 cm, stroke 2 mm (a/l = 0.01), no damping; the motor at 160 Hz, just above the bound, the rod 2° off the top.",
+            "reads": "At the top the rod is stable when the pivot's greatest speed, aω, exceeds √(2gl), the speed after a free fall through the rod's length. Solved for the frequency: 157.61 Hz.",
+            "why": "Checks the page's Floquet computation and halving where Kapitza's approximation is nearly exact: the exact boundary lies 2.2 · 10⁻⁵ higher, by (7/32)(a/l)², the approximation's next term."
+          },
+          "mathieu": {
+            "title": "The exact boundary at a wide stroke",
+            "setting": "Rod 20 cm, stroke 4 cm (a/l = 0.2), no damping; the motor at 8.5 Hz, the rod 2° off the top.",
+            "reads": "Near the top the motion is Mathieu's equation. Its stable region begins at the curve a₀(q), whose series the source gives up to q⁸. From it: 7.9478 Hz, where Kapitza's approximation says 7.88 Hz.",
+            "why": "Checks the monodromy matrix where Kapitza's approximation is 0.86 % off: the page meets the series to 7.5 · 10⁻⁷, as close as the series cut off after q⁸ is itself.",
+            "step": "With ωt = 2z the equation of a small deviation φ from the top, φ″ = (g + aω²·cos ωt)/l · φ, becomes Mathieu's equation with λ = −4g/(lω²) and q = 2a/l. The edge of the stable region is λ = a₀(q); solved for ω that is ω² = 4g/(l·|a₀(q)|)."
+          },
+          "wobble": {
+            "title": "The slow wobble about the top",
+            "setting": "The page's rod, 20 cm, 1 cm stroke, 40 Hz, no damping; let go 2° off the top, for 10 s.",
+            "reads": "About the top the rod wobbles slowly, with Ω² = a²ω²/(2l²) − g/l: a period of 1.1486 s, while the motor shakes 46 times.",
+            "why": "Checks the page's time loop: read once a motor period, as with a strobe, the rod wobbles in 1.1483 s, 3.0 · 10⁻⁴ from Kapitza. His averaging drops terms in (a/l)² and (Ω/ω)², both a few ten-thousandths."
+          },
+          "swing_up": {
+            "title": "Swinging up while hanging",
+            "setting": "Rod 20 cm, stroke 1 cm (q = 0.1), no damping; the motor at 2.23 Hz, the rod hanging, 5° out.",
+            "reads": "Hanging, the small motion is Mathieu's equation again. Between the curves b₁(q) and a₁(q) lies its first unstable region: the rod swings itself up when the motor shakes between 2.1264 and 2.3511 Hz, a band of 0.22469 Hz around twice its own frequency.",
+            "why": "Checks the Floquet computation for the bottom, both edges at once: the page meets the band's width to 3 · 10⁻¹².",
+            "step": "With ωt = 2z the equation of a small deflection φ from the bottom, φ″ = −(g + aω²·cos ωt)/l · φ, becomes Mathieu's equation with λ = 4g/(lω²) and q = −2a/l. Since a₁(−q) = b₁(q), the edges are λ = a₁(|q|) and λ = b₁(|q|); solved for ω, ω² = 4g/(l·λ)."
+          }
+        }
+      },
+      "symbols": {
+        "kap_a": "the pivot's stroke",
+        "kap_omega": "the motor's angular frequency",
+        "kap_l": "the rod's length",
+        "kap_f": "the motor's least frequency",
+        "kap_lambda": "Mathieu's parameter a (a in the source, λ here to keep it apart from the stroke)",
+        "kap_q": "Mathieu's parameter q",
+        "kap_z": "time in Mathieu's measure, ωt/2",
+        "kap_w": "the small deviation from the top or the bottom",
+        "kap_period": "period of the wobble about the top",
+        "kap_Omega": "angular frequency of the wobble about the top",
+        "kap_band": "width of the band in which the hanging rod swings itself up",
+        "kap_a0": "Mathieu's characteristic value at which the stable region begins",
+        "kap_a1b1": "Mathieu's characteristic values between which the first unstable region lies"
+      }
+    }
+  }
+}

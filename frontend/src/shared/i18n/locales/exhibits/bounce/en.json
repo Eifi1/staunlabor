@@ -1,0 +1,136 @@
+{
+  "experiments": {
+    "bounce": {
+      "at": {
+        "plate": "A steel ball and a table-tennis ball hang over a hard plate. Dropped, they bounce up again, each time a little less high.",
+        "rhythm": "You hear it in the clicking: the strikes come ever faster, until they run together into a buzz and fall silent.",
+        "steel": "The steel ball clicks for much longer than the table-tennis ball."
+      },
+      "view": "The plate with the steel ball and the table-tennis ball over it",
+      "strip": "Every strike of the two balls on a time line",
+      "short": {
+        "steel": "Steel ball",
+        "tennis": "Table-tennis ball"
+      },
+      "play": {
+        "title": "Let them fall",
+        "hint": "Both balls hang over the plate. Let them go and listen: with the sound on, every strike clicks. Below, every strike on a time line.",
+        "drop": "Let go",
+        "top": "Lift them again",
+        "sound_hint": "A click at every strike, as loud as the strike. Silent until you turn it on.",
+        "waiting": "The balls hang over the plate, waiting.",
+        "caption": "The balls at true size over the plate, from {{height}} cm; below, every strike on the time line, until both lie still.",
+        "time": "Time",
+        "strikes": "Strikes: {{ball}}"
+      },
+      "change": {
+        "title": "A ball of your own",
+        "hint": "Choose a ball, change its restitution and the height it falls from. The height applies to the two balls above too.",
+        "kind": "Ball",
+        "restitution": "Restitution",
+        "restitution_hint": "The share of its speed a strike gives back.",
+        "height": "Height",
+        "height_hint": "How high over the plate the ball is let go.",
+        "status": "Your ball lies still after {{time}} s; {{count}} of its bounces last longer than a hundredth of a second."
+      },
+      "figures": {
+        "still": "Until it lies still",
+        "counted": "Bounces over 0.01 s",
+        "apex": "First bounce, height",
+        "flight": "First bounce, time",
+        "rhythm": "Second bounce over first",
+        "terminal": "Terminal speed in air"
+      },
+      "chart": {
+        "height": "Height",
+        "time": "Time",
+        "still": "Until it lies still",
+        "restitution": "Restitution",
+        "still_hint": "How long the two balls bounce, by their restitution, from the height set; dashed, without air. Near 1 the time grows without bound.",
+        "no_air": "without air"
+      },
+      "model": {
+        "intro": "At every strike the ball loses a fixed share of its speed: it and the plate give a little, and motion turns into heat and sound. What is left, the restitution says.",
+        "bounce": "A strike gives back the share e of the speed; so the ball rises to e² of the height before.",
+        "series": "Without air every bounce lasts e times as long as the one before.",
+        "sum": "All the bounces' times together are a geometric series: infinitely many terms, but a finite sum.",
+        "air": "The air brakes with the square of the speed. For the heavy steel ball that is almost nothing, for the light table-tennis ball it shows."
+      },
+      "symbols": {
+        "e": "restitution",
+        "v": "speed at the strike",
+        "h": "height of the n-th bounce",
+        "tn": "time of the n-th bounce",
+        "still": "time until the ball lies still",
+        "t0": "time of the fall to the first strike",
+        "m": "mass of the ball",
+        "g": "acceleration of gravity",
+        "rho": "density of the air",
+        "cd": "drag coefficient of a sphere",
+        "a": "cross-section of the ball",
+        "vt": "terminal speed in air"
+      },
+      "sweet": {
+        "zeno": "The trick: the bounces grow not only lower but shorter too, each by the same share. So infinitely many bounces fit into a finite time, as in Zeno's riddle of Achilles and the tortoise.",
+        "steel": "From 30 cm the steel ball, restitution 0.95, lies still after 9.6 s, with 75 bounces that last longer than a hundredth of a second; the table-tennis ball, 0.92, after 5.2 s, with 44. The small difference in restitution counts for a lot, as the time grows with 1/(1 − e).",
+        "rhythm": "You can hear the restitution in the rhythm: the steel ball's second bounce lasts 0.95 times as long as its first, its restitution exactly. For the table-tennis ball it is 0.89 rather than 0.92, as the air brakes it too, the air that carries it whole at 8.6 m/s; the steel ball only at 60 m/s.",
+        "rules": "The rules of table tennis demand that a ball dropped from 305 mm onto a steel block bounce back to between 240 and 265 mm. With a restitution of 0.92 and the air, this one bounces to 240 mm, at the lower limit."
+      },
+      "computed": {
+        "system": "Between two strikes the ball flies straight up and down, with only its weight and the air's drag. That has an exact solution, upward with the tangent, downward with the hyperbolic tangent. The page computes flight after flight; once the flights are shorter than a tenth of a millisecond, the rest of the series is added in closed form, the air long negligible there.",
+        "exact": "Thrown up at v₀: the speed and the height of the top; coming down, the speed a time t into the fall.",
+        "v0": "speed after the strike",
+        "top": "height of the top",
+        "check": "The page's tests hold every flight to the equation of motion with air, stepped through (Runge–Kutta), and the sum for a ball the air hardly touches to the geometric series √(2h/g)·(1 + e)/(1 − e). The computing happens in your browser, with the same formulas as the site's engine.",
+        "left_out": "Left out: that the restitution depends on the speed (here it is fixed); the time the ball spends on the plate at each strike, less than a ten-thousandth of a second, which in reality ends the series with a buzz before its sum; spin; the plate giving way. The values: a steel ball of 20 mm (33 g) with a restitution of 0.95 on hardened steel, an assumption; a regulation table-tennis ball (2.7 g, 40 mm) with 0.92."
+      }
+    },
+    "checks": {
+      "cases": {
+        "bounce": {
+          "landing": {
+            "title": "The fall through the air",
+            "setting": "The table-tennis ball (2.7 g, 40 mm across) from 30 cm; the time to the first strike.",
+            "reads": "The air brakes with the square of the speed. So the ball falls by (v∞²/g)·ln cosh(gt/v∞) and nears its terminal speed v∞, where the air brakes as hard as the weight pulls.",
+            "why": "Checks the fall through the air and the light ball's terminal speed: 0.24898 s. The page solves the same motion in another form; the two agree to 10⁻¹⁵."
+          },
+          "apex": {
+            "title": "The first rise",
+            "setting": "As above, e = 0.92; the height after the first strike.",
+            "reads": "The ball springs back at e times the speed it came in at, and rises against its weight and the air to (v∞²/2g)·ln(1 + u²/v∞²).",
+            "why": "Checks the strike and the rise through the air: 23.66 cm, the number the page shows as the first rise.",
+            "step": "The first source gives the speed at the strike from the time of the fall, the second that the ball gets e of it back, the third the height of a throw straight up with drag; there μ = g/v∞²."
+          },
+          "flight": {
+            "title": "The first flight",
+            "setting": "As above, e = 0.92; the time from the first strike to the second.",
+            "reads": "On the way up weight and air brake together, on the way down they work against each other. The time up and the time down make the flight.",
+            "why": "Checks the time the page shows as the first flight: 0.4394 s.",
+            "step": "The first source gives the speed at the strike, the second that the ball gets e of it back. The third gives the time up, t_f·arctan(u/v∞), and the height; down, the ball falls from there by ln cosh(t/t_f)/μ until it has fallen the whole height."
+          },
+          "still": {
+            "title": "Endless bounces, a finite time",
+            "setting": "The steel ball with e = 0.5 from 5 cm: so slow that the air hardly brakes it.",
+            "reads": "Each flight lasts e times the one before. Endlessly many flights add up like a geometric series to a finite time: √(2h/g)·(1 + e)/(1 − e).",
+            "why": "Checks the page's series, which sums its last, shortest bounces in closed form: 0.3029 s. The air, which the formula leaves out, makes 6 · 10⁻⁵.",
+            "step": "The first source gives the time of the drop, √(2h/g), and the speed at the bottom, √(2gh); the second that each flight lasts e times the one before. The first lasts 2e·√(2gh)/g; the geometric series sums them all to 2e·√(2h/g)/(1 − e), and the drop comes on top."
+          }
+        }
+      },
+      "symbols": {
+        "v_inf": "terminal speed: where the air brakes as hard as the weight pulls",
+        "e_rest": "the share of the speed a strike gives back",
+        "u_up": "the speed after the first strike",
+        "y_peak": "the first rise's height",
+        "h_drop": "the height the ball falls from",
+        "rho_air": "the air's density",
+        "c_drag": "a smooth sphere's drag coefficient, 0.47",
+        "A_cross": "the ball's cross-section",
+        "t_land": "the time to the first strike",
+        "T_flight": "the first flight's duration",
+        "t_f": "the air's time constant, v∞/g",
+        "T_still": "the time until the ball lies still"
+      }
+    }
+  }
+}

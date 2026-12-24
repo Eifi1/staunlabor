@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "unstir": {
+      "at": {
+        "cylinders": "Two upright glass cylinders, one inside the other, with glycerine in the gap between them, 1.5 cm wide. In the glycerine hangs a drop of ink. A crank turns the inner cylinder; the outer one stands still.",
+        "turn": "Turn the crank four times: the drop is drawn out into a thin streak wound round the gap, and looks mixed in. Turn it back four times: the drop gathers again, almost as it was.",
+        "origin": "A classic of the physics lecture hall: J. P. Heller described it in 1960 as an “unmixing demonstration”, and G. I. Taylor filmed it in 1967."
+      },
+      "view": "The two cylinders from above: the glycerine in the gap, the drop of ink as points, dashed where it was put in, and the crank on the inner cylinder",
+      "play": {
+        "title": "Turn the crank",
+        "hint": "Drag the yellow knob round the middle, or turn it with the buttons: four turns forward, then back to the start. The arrow keys turn it a little at a time.",
+        "crank": "Crank of the inner cylinder",
+        "turns_value": "{{turns}} turns",
+        "forward": "Four turns",
+        "back": "Back to the start",
+        "new_drop": "New drop",
+        "caption": "From above. Dashed: where the drop was put in. At the inner cylinder the glycerine turns with it; at the outer glass it stands still.",
+        "fast": "At your pace the Reynolds number is {{re}}, above 1: the liquid's inertia would count, and the model leaves it out. Turn more slowly.",
+        "turned": "Cylinder turned",
+        "turns_unit": "turns",
+        "apart": "Ink from where it was put in",
+        "reynolds": "Reynolds number at your pace",
+        "time": "Since the drop was put in"
+      },
+      "change": {
+        "title": "Change the exhibit",
+        "hint": "From water to honey: the thinner the liquid, the faster the ink wanders, and the more the liquid's inertia counts.",
+        "viscosity": "Viscosity of the liquid",
+        "water": "Water",
+        "glycerine": "Glycerine",
+        "honey": "Honey",
+        "viscosity_hint": "How thick the liquid is. A new liquid gets a new drop. The density stays glycerine's, 1261 kg/m³.",
+        "thin": "At this viscosity the Reynolds number at the exhibit's pace is {{re}}, and Taylor's number {{ta}}: no longer a slow flow. The page's model leaves inertia out and does not hold here. A real liquid this thin would not come back: it coasts on when the hand stops, and past a Taylor number of 1708 it rolls up into vortices that carry the ink across the gap.",
+        "reynolds": "Reynolds number, a turn in 4 s",
+        "minute": "The ink wanders in a minute",
+        "settle": "Friction crosses the gap in"
+      },
+      "symbols": {
+        "v": "the liquid's speed round the axis",
+        "r": "the distance from the axis",
+        "omega": "the inner cylinder's angular velocity",
+        "r1": "the inner cylinder's radius, 3 cm",
+        "r2": "the outer glass's radius, 4.5 cm",
+        "a": "a constant of the profile, set by the walls",
+        "b": "a second constant of the profile, set by the walls",
+        "phi": "how far a ring of liquid has turned",
+        "alpha": "how far the inner cylinder has turned",
+        "s": "the ring's share of the cylinder's turn: 1 at the inner wall, 0 at the outer",
+        "re": "the Reynolds number: inertia against friction",
+        "rho": "the liquid's density",
+        "eta": "the liquid's viscosity",
+        "d": "the width of the gap, 1.5 cm",
+        "x2": "the mean square of how far the ink strays in one direction",
+        "diffusivity": "the ink's diffusion coefficient",
+        "t": "the time",
+        "kb": "Boltzmann's constant",
+        "temperature": "the temperature, here 20 °C",
+        "ink": "the radius of an ink molecule, taken as 0.5 nm"
+      },
+      "model": {
+        "intro": "The glycerine sticks to both glass walls. At the inner cylinder it goes round with it, at the outer glass it stands still, and in between each ring of liquid slides past its neighbours. Between two long cylinders this flow has a simple profile, the circular Couette flow:",
+        "profile": "The speed falls from the inner wall's to nothing at the outer one; Ω is how fast the inner cylinder turns.",
+        "share": "A ring at the distance r turns by the share s(r) of whatever the cylinder turns. The drop's middle makes 0.352 of each turn, its inner edge 0.64 and its outer edge 0.14: four turns draw the drop out over two turns of the gap.",
+        "back": "The share depends only on where the ring is, not on how fast or when the cylinder turns. Turn the cylinder back to where it started, and every ring turns back by exactly as much as it turned forward: the drop is there again.",
+        "reynolds": "This holds only while friction outweighs the liquid's inertia: a Stokes flow, with a Reynolds number well below 1. Then the flow follows the cylinder at once and keeps no motion of its own. Glycerine turned once in 4 s has Re = 0.63, and friction crosses the gap in 0.20 s.",
+        "diffusion": "What spoils the return is the ink itself: its molecules wander at random. In glycerine D is 3.0·10⁻¹³ m²/s, so the ink strays 6.0 µm in a minute. A step across the gap changes the share of the turn: after four turns there and back at the exhibit's pace, the drop is 0.15 mm off, root mean square.",
+        "water": "Water is 1410 times thinner. At the same pace its Reynolds number is 890 (with glycerine's density, as the slider keeps it) and Taylor's number 320,000, far past 1708. Only a Stokes flow runs backwards: a flow with inertia depends on how it moved before, coasts on when the hand stops, and past 1708 rolls up into Taylor's vortices, which carry the ink across the gap. The page's model leaves inertia out, so with water's viscosity it shows only how much faster the ink wanders, 0.23 mm in a minute – not what water does.",
+        "left_out": "Left out: the liquid's inertia; the cylinders' ends at the top and bottom, where the flow is not that of long cylinders; the ink's weight, which lets it sink slowly; and the drop's height – the page shows the gap from above."
+      },
+      "computed": {
+        "drop": "The drop is 800 points filling a disc 8 mm across in the middle of the gap, laid out on a sunflower's spiral.",
+        "step": "Each frame turns every point by its ring's share of the crank's turn, exactly, and then gives it a random kick across and along the gap, as large on average as diffusion makes it in that time.",
+        "point": "where a point of the drop is: its angle and its distance from the axis",
+        "turn": "how far the crank turned in the frame",
+        "kick": "the point's random kick in two directions",
+        "frame": "the length of the frame, about a 60th of a second",
+        "exact": "There is no differential equation to step through: a slow flow is at every instant what the cylinder makes it, so the turn is exact. The kicks come from a seeded generator, the same numbers in the browser as in the engine; each is uniform, and their sum over many frames spreads as diffusion does. A point kicked into a wall bounces off it."
+      },
+      "chart": {
+        "turns": "Turns of the ring",
+        "radius": "Distance from the axis",
+        "inner_edge": "Drop, inner edge",
+        "outer_edge": "Drop, outer edge"
+      },
+      "sweet": {
+        "trick": "The trick: every ring of liquid turns by its own share of the cylinder's turn – all of it at the inner wall, none at the outer – and the share depends only on where the ring is. So the drop is sheared, not mixed: every bit of ink stays on its ring. Turning back undoes the shear ring by ring.",
+        "edges": "After four turns of the cylinder the drop's inner edge has gone round {{inner}} times and its outer edge {{outer}} times: the drop is drawn out over {{spread}} turns of the gap.",
+        "blur": "What is left is diffusion: in glycerine the ink wanders a few micrometres a minute, and the drop comes back within 0.15 mm. The thinner the liquid, the more it blurs – try the slider."
+      }
+    },
+    "checks": {
+      "cases": {
+        "unstir": {
+          "profile": {
+            "title": "The speed across the gap",
+            "setting": "Inner cylinder 3 cm in radius turning once in 4 s, the outer one 4.5 cm at rest; the middle of the gap.",
+            "reads": "Between a turning inner cylinder and an outer one at rest, the liquid goes round at v = A·r + B/r: the inner wall's speed at the inner wall, none at the outer.",
+            "why": "Checks the share of each turn the page moves the ink by: in the middle of the gap, 3.75 cm out, the liquid goes 20.73 mm/s, 0.352 of the turn."
+          },
+          "reversal": {
+            "title": "There and back",
+            "setting": "Glycerine; the drop turned four times forward in 240 steps of 6° and back in four whole turns, with no time passing, so the ink cannot wander.",
+            "reads": "A Stokes flow run backwards solves the same equations as forwards. Turned back to where it started, the cylinder takes every bit of ink back to where it started, however it was turned on the way.",
+            "why": "Checks the heart of the exhibit: the drop's 800 points land where they were put in, to well under a picometre. On the page the ink wanders meanwhile, and four turns there and back at the exhibit's pace leave it 0.15 mm off."
+          },
+          "reynolds": {
+            "title": "Friction beats inertia",
+            "setting": "Glycerine at 20 °C, 1.261 g/cm³ and 1.412 Pa·s; a turn in 4 s.",
+            "reads": "The Reynolds number ρ·u·L/μ weighs the liquid's inertia against its friction. A Stokes flow needs it well below 1.",
+            "why": "Checks the number the page shows for the exhibit: Re = 0.63, below 1. Not far below: turned four times faster, the glycerine would leave the model's range.",
+            "step": "The source leaves u and L to convention. Here u is the inner wall's speed Ω₁·R₁ and L the gap R₂ − R₁, as is usual for the flow between cylinders."
+          },
+          "taylor": {
+            "title": "No vortices",
+            "setting": "Glycerine; a turn in 4 s; the outer cylinder at rest (μ = 0).",
+            "reads": "Past a Taylor number of 1708 the circles of a Couette flow roll up into Taylor's vortices, which carry the liquid across the gap. The source writes the number for a narrow gap.",
+            "why": "Checks that glycerine stays far from it: Ta = 0.16, ten thousand times short. The gap here, 1.5 cm round 3 cm, is not narrow, so 1708 is a guide, not an exact threshold."
+          },
+          "wander": {
+            "title": "The ink wanders",
+            "setting": "Glycerine; the drop left alone for 10 s at the page's 60 frames a second.",
+            "reads": "A molecule moving at random strays √(2·D·t) in each direction on average, with D = k_B·T/(6π·η·r) for a sphere of radius r in a liquid of viscosity η. The page takes the ink's molecule as 0.5 nm in radius.",
+            "why": "Checks the page's random kicks: 2.47 µm expected, the drop's 800 points give 2.51. Allowed: three standard errors of an average over 800 points, 5.3 %."
+          }
+        }
+      },
+      "symbols": {
+        "unstir_speed": "the liquid's speed round the axis",
+        "unstir_radius": "the distance from the axis",
+        "unstir_rates": "the angular velocities of the inner and the outer cylinder",
+        "unstir_walls": "the radii of the inner and the outer cylinder",
+        "unstir_mu": "the ratio of the two angular velocities, Ω₂/Ω₁: 0 with the outer cylinder at rest",
+        "unstir_eta": "the ratio of the two radii, R₁/R₂",
+        "unstir_ring_turn": "how far a ring of liquid turns",
+        "unstir_share": "the ring's share of the cylinder's turn",
+        "unstir_cylinder_turn": "how far the inner cylinder turns",
+        "unstir_reynolds": "the Reynolds number",
+        "unstir_density": "the liquid's density",
+        "unstir_wall_speed": "the inner wall's speed",
+        "unstir_gap": "the width of the gap",
+        "unstir_viscosity": "the liquid's viscosity",
+        "unstir_taylor": "Taylor's number",
+        "unstir_a": "the profile's constant A",
+        "unstir_inner_rate": "the inner cylinder's angular velocity",
+        "unstir_outer": "the outer cylinder's radius",
+        "unstir_kinematic": "the kinematic viscosity: viscosity over density",
+        "unstir_displacement": "how far a molecule strays in one direction",
+        "unstir_diffusivity": "the diffusion coefficient",
+        "unstir_time": "the time",
+        "unstir_boltzmann": "Boltzmann's constant",
+        "unstir_temperature": "the temperature",
+        "unstir_dynamic": "the liquid's viscosity",
+        "unstir_stokes_radius": "the molecule's radius, taken as a sphere"
+      }
+    }
+  }
+}

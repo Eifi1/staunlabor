@@ -1,0 +1,149 @@
+{
+  "experiments": {
+    "doppler": {
+      "at": {
+        "road": "You stand at the side of a straight road. A car drives past at 100 km/h, sounding its horn all the time. As long as it is coming, the horn sounds higher than it is; once it has passed, lower – and the closer you stand to the road, the more suddenly the note drops.",
+        "faster": "Make the car faster than sound: then it overtakes its own sound waves. You hear nothing until a cone of crowded waves sweeps over you – the sonic boom."
+      },
+      "view": "The road from above, to scale: the car, you at the roadside, and the horn's waves as circles",
+      "pitch_view": "The pitch you hear, over the time of the pass",
+      "play": {
+        "title": "Let the car drive past",
+        "hint": "Set the speed and see – or hear – how the note changes as the car passes. Drag yourself closer to the road or further away.",
+        "speed": "Speed of the car",
+        "speed_hint": "Up to one and a half times as fast as sound, which travels at {{sound}} km/h.",
+        "tone": "Note of the horn",
+        "tone_hint": "How the horn sounds when the car stands still.",
+        "sound_hint": "Plays the note you hear at the roadside as a pure sine tone; backwards it sounds the same as forwards. Above 4000 Hz it stays at 4000 Hz.",
+        "volume": "Volume",
+        "caption": "Above, the road from above, to scale; the circles are the horn's waves, one every 0.04 s. Below, the pitch you hear: dashed the horn itself, the line is now. Faster than sound you hear two notes; the coloured dashed one comes from the approach, backwards.",
+        "you": "You",
+        "passes": "passes",
+        "silent": "You hear nothing yet: the car is faster than its sound.",
+        "nothing": "You stand right at the car; there the model gives the sound no pitch.",
+        "boom": "Now the cone sweeps over you: the boom.",
+        "two": "You hear two notes at once: {{going}} Hz from going away and {{coming}} Hz, backwards, from coming.",
+        "same": "You hear {{hz}} Hz – the horn's own note.",
+        "higher": "You hear {{hz}} Hz – higher than the horn's {{tone}} Hz.",
+        "lower": "You hear {{hz}} Hz – lower than the horn's {{tone}} Hz."
+      },
+      "figures": {
+        "mach": "Mach number",
+        "heard": "You hear",
+        "car": "Where the car is",
+        "passing": "Note when the car is in front of you",
+        "own": "The horn's own note you hear after",
+        "approach": "Note as it comes",
+        "approach_reversed": "Note from the approach, backwards",
+        "recede": "Note as it goes",
+        "cents": "Interval between the notes",
+        "own_m": "How far on the car is then",
+        "cone": "Half-angle of the cone",
+        "boom": "Boom after the car passed"
+      },
+      "change": {
+        "title": "Stand by the road",
+        "hint": "Stand closer to the road or further away.",
+        "distance": "Your distance from the road",
+        "distance_hint": "At 0 m you stand on the road: the note stays high until the car is there, then jumps low."
+      },
+      "chart": {
+        "hint": "The pitch over time for the car at 100 km/h, heard 5, 20 and 80 m from the road; at 0 s it passes.",
+        "pitch": "Pitch",
+        "time": "Time"
+      },
+      "model": {
+        "intro": "At every instant the horn sends its sound out from where the car is just then. Each bit of it spreads as a circle at the speed of sound, whatever the car does after.",
+        "pitch": "When the car comes towards you, it sends out each crest a little closer to you than the one before: the crests arrive closer together, the note is higher. When it goes away, the other way round. Only the part of the speed that points towards you counts, v·cos θ.",
+        "far": "Far ahead of the car all its speed points towards you (θ = 0°), far behind all of it away from you (θ = 180°): the highest and the lowest pitch.",
+        "arrival": "What you hear at time t left the horn at the earlier time τ, when the car was further away. The page solves this equation for τ – a quadratic equation – and puts the angle of that moment into the first.",
+        "cone": "Faster than sound, the car overtakes its waves. All circles then touch a cone with the car at its tip; the faster, the more pointed. Until its edge reaches you, you hear nothing."
+      },
+      "symbols": {
+        "f": "note of the horn when the car stands still",
+        "f_heard": "pitch you hear",
+        "c": "speed of sound, 343 m/s",
+        "v": "speed of the car",
+        "theta": "angle between the car's way and the line from the car to you, when the sound left the car",
+        "f_coming": "pitch far ahead of the car",
+        "f_going": "pitch far behind the car",
+        "t": "time at which you hear the sound; at 0 the car passes you",
+        "tau": "time at which this sound left the horn",
+        "d": "your distance from the road",
+        "alpha": "half-angle of the cone",
+        "M": "Mach number: the speed in speeds of sound, v/c"
+      },
+      "sweet": {
+        "later": "The trick: the note does not drop when the car passes you, but when its sound from passing reaches you. When the car at 100 km/h is right in front of you, 20 m away, you still hear 442.9 Hz; the horn's own 440 Hz only 0.058 s later, when it is already 1.6 m further on. At seven tenths of the speed of sound you hear, at that moment, nearly double: 1.96 times the horn's note.",
+        "near": "The closer you stand to the road, the more suddenly the note drops: the middle half of its fall takes 0.21 s 5 m from the road, 3.3 s 80 m from it – sixteen times as long at sixteen times the distance. From 478.8 Hz as it comes it falls to 407.0 Hz as it goes, by 281 cents.",
+        "cone": "Faster than sound, everything turns round: at one and a half times the speed of sound you hear nothing until, 0.043 s after the car passed, the cone with a half-angle of 41.8° sweeps over you. After that you hear two notes at once, the one from the approach backwards."
+      },
+      "computed": {
+        "system": "There is no differential equation here: the page computes every instant in closed form – where the car is, which waves are in the air, when what you are hearing left the horn, and at what pitch. Assumed: 343 m/s, dry air at 20 °C, a horn of 440 Hz, and you 20 m from the road; one wave is drawn every 0.04 s.",
+        "check": "The page's tests find the time of sending also without the quadratic equation, by scanning the time of arrival, and check that the pitch is the spacing at which two crests reach you. Faster than sound every wave drawn touches the cone, slower every one encloses the car. The computing happens in your browser, with the same formulas as the site's engine.",
+        "left_out": "Left out: wind, and you moving; that an approaching car also gets louder, not only higher (here the sound only fades with distance, as 1/r beyond 10 m); that air swallows high notes; the road's echo; the size of the car. The boom here is the horn's waves piling up. A real sonic boom is the pressure jump of the shock wave the vehicle's body pushes ahead of it; a point source of sound cannot make that."
+      }
+    },
+    "checks": {
+      "cases": {
+        "doppler": {
+          "approach": {
+            "title": "Straight towards you",
+            "setting": "You stand on the road; the car comes straight towards you at seven tenths of the speed of sound (240.1 m/s), half a second before it arrives.",
+            "reads": "The source moves towards the receiver at rest: its speed is subtracted from the speed of sound in the denominator. At 0.7 times the speed of sound that gives 3.33 times the source's note.",
+            "why": "Checks the time of arrival and the angle by which the page computes the pitch, where the car comes straight at you: 1466.7 Hz for a horn of 440 Hz. The note stays so until the car is there."
+          },
+          "recede": {
+            "title": "Straight away from you",
+            "setting": "As above, half a second after the car was at you.",
+            "reads": "The source moves away from the receiver: its speed is added to the speed of sound. At 0.7 times the speed of sound that gives 0.59 times the source's note.",
+            "why": "Checks the other side: 258.8 Hz. On the road, the note jumps from 1466.7 Hz to 258.8 Hz at the instant the car is at you."
+          },
+          "ratio": {
+            "title": "Coming against going",
+            "setting": "The car at 100 km/h, you 20 m from the road, as the page starts.",
+            "reads": "Far ahead of the car one hears f₀·c/(c − v), far behind f₀·c/(c + v). Their ratio depends only on the speed, not on the horn's note.",
+            "why": "Checks the figures the page gives for the approach and for going away: the ratio 1.176, 281 cents.",
+            "step": "The source gives the pitch as the car comes (vₛ subtracted) and as it goes (vₛ added), both with the receiver at rest. Dividing the one by the other, f₀ and c cancel."
+          },
+          "perpendicular": {
+            "title": "The note from the closest point",
+            "setting": "The car at 100 km/h, you 20 m from the road; the clock stopped d/c = 0.058 s after the car passed.",
+            "reads": "When the car moves across the line to you, the part of its speed towards you is zero: you hear the horn's own note.",
+            "why": "Checks that the page hears the right note at the right time: the note from the closest point arrives d/c after the car passed, at exactly 440 Hz – the car is then already 1.6 m further on.",
+            "step": "The first source says that one hears the source's own note when it comes from across the motion, sent out at the closest point. The second gives the speed towards the receiver as vₛ·cos θ, zero at 90°; in the Doppler formula f = f₀ remains. From the closest point, d away, sound needs d/c."
+          },
+          "cone": {
+            "title": "The cone of the waves",
+            "setting": "The car at one and a half times the speed of sound (514.5 m/s), you 20 m from the road; the clock stopped 0.25 s after the car passed.",
+            "reads": "The sine of the cone's half-angle is 1/M: at M = 1.5 that is 41.8°.",
+            "why": "Checks the waves the page draws: the radius of the oldest over the distance of its centre behind the car is the sine of the angle at which the line from the tip touches it."
+          },
+          "boom": {
+            "title": "When the boom comes",
+            "setting": "The car at one and a half times the speed of sound, you 20 m from the road; the clock stopped at the boom.",
+            "reads": "The cone's edge trails the car at the angle α. It reaches you when the car is d/tan α past you, that is after d/(v·tan α).",
+            "why": "Checks the time of arrival the page computes: before 0.043 s no sound has reached you, after it two. Found by halving when a sound first arrives, and compared with the cone.",
+            "step": "The sources give the cone, sin α = c/v, and that one hears nothing until its edge sweeps past. The edge is a straight line through the tip at α to the road; it passes through where you stand when the car is d/tan α further on."
+          }
+        }
+      },
+      "symbols": {
+        "doppler_f": "pitch the receiver hears",
+        "doppler_f0": "note of the source, the horn",
+        "doppler_vm": "speed of sound in the air",
+        "doppler_vs": "speed of the source, the car",
+        "doppler_c": "speed of sound, 343 m/s",
+        "doppler_v": "speed of the car",
+        "doppler_v_radial": "part of the speed towards the receiver",
+        "doppler_theta": "angle between the car's way and the line to the receiver",
+        "doppler_alpha": "half-angle of the cone",
+        "doppler_M": "Mach number v/c",
+        "doppler_d": "listener's distance from the road",
+        "doppler_t": "time after the car passed",
+        "doppler_f_coming": "pitch far ahead of the car",
+        "doppler_f_going": "pitch far behind the car"
+      }
+    }
+  }
+}

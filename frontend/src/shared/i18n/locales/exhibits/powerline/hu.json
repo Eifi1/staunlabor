@@ -1,0 +1,152 @@
+{
+  "experiments": {
+    "powerline": {
+      "at": {
+        "line": "Balra egy erőmű, jobbra egy kisváros, köztük három csupasz huzal. A városnak 10 megawatt kell, a vezeték 50 km hosszú. Ön választja meg, mekkora feszültséggel induljon útnak az áram. A huzalok izzása a leadott hőt mutatja; egy igazi vezetéken ez nem látszik.",
+        "levels": "A svájci hálózatnak négy feszültségszintje van: 380 és 220 kV a nagy távolságokra, alatta 36–150 kV, aztán 1–36 kV, és 1 kV alatt a házaknak. A szintek között transzformátorok állnak. Két huzal között 400 V a konnektorban 230 V.",
+        "history": "1891-ben tett meg először nagy utat a háromfázisú áram: 175 km-t a Neckar menti Lauffentől Frankfurtig, körülbelül 16 000 V-tal. Ott 1060 lámpa égett tőle. A lauffeni gép 54 V-jával ebben a modellben ugyanazokon a huzalokon 10 W sem jutott volna át, kevesebb, mint amennyi egyetlen ilyen lámpának kellett."
+      },
+      "view_scene": "Egy erőmű, egy vezeték három oszlopon és egy kisváros, alatta egy sáv a megérkező hányaddal",
+      "view_chart": "Az elveszett hányad a feszültség függvényében",
+      "view_trick": "A huzalok keresztmetszete négy feszültségnél, egy ember mellett",
+      "play": {
+        "title": "Küldje útnak az áramot",
+        "hint": "Válasszon feszültséget, és nézze meg, mi érkezik meg. A csúszkák a várost és a vezetéket is változtatják.",
+        "caption": "A huzalok körüli izzás a méterenkénti hőt mutatja, 49 W-tól a legerősebb. A sáv felosztja, amit az erőmű ad. Az oszlopok a feszültséggel nőnek, de nem méretarányosan.",
+        "station": "Erőmű",
+        "town": "Város",
+        "dark": "sötét",
+        "band_arrives": "megérkezik: {{share}} %",
+        "band_heat": "a levegőt fűti: {{share}} %",
+        "band_dead": "Ennyi teljesítmény nem jut át",
+        "voltage": "Feszültség az erőműnél",
+        "voltage_hint": "A három huzal közül kettő között. A házban 0,4 kV; a 16, 110 és 380 kV a felette lévő három szinten van.",
+        "power": "A város teljesítménye",
+        "power_hint": "Összehasonlításul: egész Svájc 2025-ben átlagosan 6600 MW-ot fogyasztott.",
+        "length": "A vezeték hossza",
+        "length_hint": "Kétszer olyan hosszú: kétszer akkora ellenállás.",
+        "wire": "Alumínium huzalonként",
+        "wire_hint": "Az oldal huzalában 243 mm² alumínium van egy acélmag körül. Kétszer annyi alumínium: fele akkora ellenállás.",
+        "lost": "Útközben elveszett",
+        "current": "Áram huzalonként",
+        "arriving": "Feszültség a városnál",
+        "heat": "Hő a huzal méterén",
+        "limit": "Legfeljebb megérkezik",
+        "ohms": "Ellenállás huzalonként",
+        "bird": "A madár lábai között",
+        "never": "Nem érkezik meg",
+        "status": {
+          "arrives": "A város megkapja, amire szüksége van: {{power}}. Útközben {{lost}} vész el hőként, az erőmű teljesítményének {{share}} %-a.",
+          "hot": "A város megkapja, amire szüksége van: {{power}}, és {{share}} % vész el útközben. De a huzal minden métere {{heat}} W hőt ad le. Az adatlap az oldal huzalának legfeljebb {{most}} W-ot enged meg.",
+          "dead": "{{volts}} feszültséggel legfeljebb {{limit}} jut át a vezetéken, bármennyit ad is az erőmű. A városnak {{power}} kell, és sötét marad."
+        }
+      },
+      "chart": {
+        "caption": "Az erőmű teljesítményének mekkora részét veszi el a vezeték, ha csak a feszültség változik. A szürke részen a kért teljesítmény nem érkezik meg; a szélén a fele elvész. A feszültség úgy van felrajzolva, hogy minden tízszerezés egyforma széles.",
+        "axis_lost": "elveszett, %",
+        "axis_volts": "feszültség, kV",
+        "dead": "nem érkezik meg"
+      },
+      "sweet": {
+        "trick": "Tízszeres feszültségnél ugyanahhoz a teljesítményhez tizedannyi áram elég. A huzal hője az áram négyzetével nő, így a századrésze marad. Aki nem akarja növelni a feszültséget, annak vastagabb huzal kell: hogy 400 V-nál csak 5 % vesszen el, az oldal vezetékéhez három alumíniumrúd kellene, mindegyik 1,56 m vastag.",
+        "caption": "Ilyen vastagnak kellene lennie a három huzal mindegyikének, hogy 50 km-en 10 MW-nál 5 % vesszen el. Az ember 1,70 m magas, ugyanabban a méretarányban. A két jobb oldali pont túl nagyra van rajzolva, különben nem látszana.",
+        "instead": "16 kV-nál elég 39 mm, 110 kV-nál 5,7 mm, 380 kV-nál 1,6 mm: tízszer nagyobb feszültség, tízszer vékonyabb huzal. Az igazi 380 kV-os vezetékek arra használják ezt, hogy többet vigyenek. Ebben a modellben 300 MW 100 km-en 2,5 %-ot veszít az oldal huzalában; 110 kV-tal legfeljebb 255 MW érkezne meg.",
+        "down": "Ezt a transzformátorok teszik lehetővé: az erőműnél megemelik a feszültséget, a házak előtt pedig több lépésben újra csökkentik. Egészen veszteség nélkül nem megy. Svájcban a Szövetségi Energiaügyi Hivatal szerint 2025-ben a 62,3 milliárd kilowattórából 4,3 milliárd veszett el a szállításban és az elosztásban, körülbelül 7 %."
+      },
+      "model": {
+        "intro": "A teljesítmény feszültség szorozva árammal. A huzal hőjénél viszont csak az áram számít. A háromfázisú áram három huzalon folyik; U a feszültség kettő között, innen a 3 négyzetgyöke.",
+        "heat": "A három huzal mindegyikében I²R hő keletkezik. Ez együtt az ellenállás szorozva a teljesítmény és a feszültség hányadosának négyzetével. A képlet felteszi, hogy szinte a teljes feszültség megérkezik.",
+        "heat_numbers": "Az oldal huzalából 50 km ellenállása 5,94 Ω. 10 MW-hoz 110 kV-nál 53 A folyik, és 50 kW válik hővé, 0,49 %. 380 kV-nál ez 4,1 kW, 0,041 %.",
+        "limit_intro": "Kis feszültségnél ez már nem igaz. Magának a huzalnak is kell feszültség, ezért kevesebb érkezik meg, a város több áramot vesz fel a teljesítményéhez, és annak még több feszültség kell. Ez csak egy határig megy.",
+        "limit": "Ennél több teljesítmény nem érkezik meg, bármennyit ad is az erőmű. A határon a fele elvész. Ez a teljesítményillesztés tétele, a vezetékkel mint belső ellenállással.",
+        "limit_numbers": "400 V-nál ez a vezeték 6,7 kW-ot, 16 kV-nál 10,8 MW-ot enged át. Ezért a 16 kV a városnak épp csak elég, és 37 % elvész. 15,4 kV alatt sötét marad.",
+        "bird_intro": "És a madár a huzalon? A lábai szinte ugyanazon a feszültségen állnak. Köztük csak annyi van, amennyi az áramnak azon a rövid huzaldarabon kell.",
+        "bird": "A lábak közötti feszültség az áram szorozva a köztük lévő huzal ellenállásával.",
+        "bird_numbers": "Ha a lábak 5 cm-re vannak egymástól, ez 110 kV-os vezetéken 0,31 millivolt. Még 645 A-nél, az adatlap legnagyobb értékénél is csak 3,8 millivolt. Egy madárnak halálos lehet, ha egyszerre két különböző feszültségű huzalhoz ér.",
+        "higher": "Miért nem még magasabbra? A csupasz huzalokat csak a levegő szigeteli, és nagyobb feszültséghez nagyobb távolság, tehát magasabb oszlop kell. Ráadásul a huzalnál a levegő vezetni kezd, serceg, és teljesítménybe kerül: ez a koronakisülés. Egy 765 kV-os, 1000 MW-os vezetékre az American Electric Power hálózatüzemeltető 100 mérföldön 4,4 MW hőt adott meg a huzalban, és éves átlagban 6,4 MW koronaveszteséget. Egyetlen huzal helyett több, egymás mellett futó huzal csökkenti."
+      },
+      "computed": {
+        "system": "Semmit sem szimulálunk lépésről lépésre. Az erőmű tartja a feszültségét, a város felveszi a teljesítményét, és köztük minden huzal egy ellenállás. Ebből másodfokú egyenlet adódik a megérkező feszültségre.",
+        "arriving": "A két megoldás közül a nagyobb feszültségű érvényes; a másik ugyanazt a teljesítményt több árammal és több veszteséggel adná. Ha a gyök alatt negatív szám áll, a teljesítmény nem érkezik meg. Az erőmű teljesítményének 1 − Uᵣ/U része vész el.",
+        "needed_intro": "A trükk képéhez megfordítjuk a számítást: mekkora keresztmetszet tartja a veszteséget egy adott hányadon?",
+        "needed": "A keresztmetszet a hosszal és a teljesítménnyel nő, és a feszültség négyzetével csökken. A fajlagos ellenállás az adatlapból jön: 0,1188 Ω/km szorozva 243,05 mm²-rel 28,9 Ω·mm²/km.",
+        "left_out": "Kimaradt: hogy váltakozó áramnál a vezeték tekercs és kondenzátor is, ami a hosszú vezetékeket gyakran hamarabb korlátozza, mint az ellenállásuk; a korona; a transzformátorok vesztesége; hogy a meleg huzal rosszabbul vezet, és hogy a váltakozó áram a vastag huzalok széle felé szorul; hogy az igazi 380 kV-os vezetékeknek fázisonként többnyire több huzaluk van. A 10 MW-ot, az 50 km-t, az 5 %-ot és a lábak közti 5 cm-t ez az oldal választotta."
+      },
+      "symbols": {
+        "I": "áram egy huzalban",
+        "P": "a városnak szükséges teljesítmény",
+        "U": "feszültség két huzal között az erőműnél",
+        "Ph": "mindhárom huzal hője",
+        "R": "egy huzal ellenállása",
+        "Pmax": "a legnagyobb teljesítmény, amely megérkezhet",
+        "dU": "feszültség a lábak között",
+        "r": "egy méter huzal ellenállása",
+        "a": "a lábak távolsága",
+        "Ur": "feszültség két huzal között a városnál",
+        "A": "az alumínium keresztmetszete egy huzalban",
+        "rho": "az alumínium fajlagos ellenállása",
+        "L": "a vezeték hossza",
+        "v": "az erőmű teljesítményének elveszett hányada, itt 0,05"
+      }
+    },
+    "checks": {
+      "cases": {
+        "powerline": {
+          "rail": {
+            "title": "Egy igazi 765 kV-os vezeték: 4,4 MW",
+            "setting": "1000 MW 100 mérföldön (161 km) 765 kV-tal, fázisonként négy Rail típusú huzal.",
+            "reads": "Az American Electric Power erre a vezetékre 1000 MW-nál 100 mérföldönként 4,4 MW ellenállási veszteséget ad meg, és emellett 6,4 MW koronát. Egy gyártó a huzalra 0,05988 Ω/km-t ad meg 20 °C-on.",
+            "why": "A huzal hőjét egy hálózatüzemeltető adatával ellenőrzi. Kézzel: 2,41 Ω · (1000 MW / 765 kV)² = 4,1 MW. Az oldal 6 %-kal alacsonyabb, mert 20 °C-os huzallal és egyenárammal számol; egy igazi huzal melegebb, és többet veszít."
+          },
+          "square": {
+            "title": "Kétszeres feszültség, negyedannyi hő",
+            "setting": "Az oldal vezetéke 220 kV-tal, a 110 kV-hoz hasonlítva.",
+            "reads": "A veszteség az áram négyzetével arányos. Ha az áramot megfelezzük, a vezetőben elveszett energia a negyedére csökken.",
+            "why": "A négyzetet ellenőrzi. Az oldal 4,03-ot kap, mert 110 kV-nál valamivel kevesebb feszültség érkezik meg, ezért az áram valamivel több mint kétszeres."
+          },
+          "half": {
+            "title": "A határon a fele elvész",
+            "setting": "Az oldal vezetéke 15,4 kV-tal, a legkisebb feszültséggel, amelynél 10 MW még megérkezik.",
+            "reads": "Ahhoz, hogy egy belső ellenállású forrásból a legnagyobb teljesítményt vegyük ki, a terhelés ellenállásának egyenlőnek kell lennie a forráséval.",
+            "why": "Az elveszett hányadot ellenőrzi a határon. Ha a vezeték és a város egyforma ellenállás, mindkettő a felét kapja: 50 %."
+          },
+          "socket": {
+            "title": "400 V-tal: legfeljebb 6,73 kW",
+            "setting": "Az oldal vezetéke 400 V-tal, mint a házban.",
+            "reads": "A gyártó a 240/40-es huzalra 0,1188 Ω/km-t ad meg 20 °C-on. A terhelés akkor kapja a legnagyobb teljesítményt, ha ellenállása egyenlő a forráséval.",
+            "why": "A határt ellenőrzi a házi feszültségnél. Kézzel: (400 V / 2)² / 5,94 Ω = 6,73 kW.",
+            "step": "A tétel csak azt mondja meg, mikor a legnagyobb a teljesítmény. Ekkor a városra a feszültség fele jut, 200 V, és az ellenállása 5,94 Ω. A két huzal közötti feszültséggel ugyanez a képlet érvényes a háromfázisú áramra is."
+          },
+          "lauffen": {
+            "title": "Lauffentől Frankfurtig 1891-ben: 3,45 kW a huzalokban",
+            "setting": "58 kW 175 km-en 16 kV-tal, 4 mm vastag rézhuzalokon, amelyek olyan jól vezetnek, mint 21,6 mm² alumínium.",
+            "reads": "Emil Huber szerint az átlagos feszültség 16 000 V volt. Lauffenben a volt szorozva amperrel 80 500 W-ot adott, Frankfurtban 1060 lámpa égett 58 000 W-tal: 72 %-os hatásfok. Az áram és a feszültség azonban eltolódott egymáshoz képest, így ennél kevesebb ment be; Huber a hatásfokot mintegy 5 %-kal magasabbra becsülte. A rézhuzal 4 mm vastag volt.",
+            "why": "A másodfokú egyenletet más úton ellenőrzi: felváltva számoljuk ki az áramot és a feszültségesést, amíg már nem változnak.",
+            "step": "A huzalok ellenállása egyenként 234 Ω; feltesszük, hogy a 16 000 V két huzal között volt. A huzalokban csak 3,45 kW marad. Lauffen és Frankfurt között legfeljebb 22,5 kW hiányzott, a többi tehát máshol veszett el, és azt ez az oldal nem számolja."
+          },
+          "bird": {
+            "title": "A madár a 110 kV-os vezetéken: 0,31 mV",
+            "setting": "Az oldal vezetéke 110 kV-tal, egy madár, lábai között 5 cm.",
+            "reads": "Nem a madárnak elhanyagolható az ellenállása, hanem a huzalnak. Az áram továbbra is a huzalon folyik; szinte semmi nem kerül a madáron át.",
+            "why": "A lábak közötti feszültséget ellenőrzi. Kézzel: 52,5 A · 0,1188 Ω/km · 5 cm = 0,312 mV. Az oldalon 0,5 %-kal több áram folyik, mert nem a teljes 110 kV érkezik meg.",
+            "step": "A forrás nem ad képletet. Ez Ohm törvénye a lábak közötti huzaldarabra; az 5 cm-t ez az oldal választotta."
+          }
+        }
+      },
+      "symbols": {
+        "powerline_I": "áram egy huzalban",
+        "powerline_P": "a városnak szükséges teljesítmény",
+        "powerline_U": "feszültség két huzal között az erőműnél",
+        "powerline_Ph": "mindhárom huzal hője",
+        "powerline_R": "egy huzal ellenállása",
+        "powerline_Pmax": "a legnagyobb teljesítmény, amely megérkezhet",
+        "powerline_dU": "feszültség a lábak között",
+        "powerline_r": "egy méter huzal ellenállása",
+        "powerline_a": "a lábak távolsága",
+        "powerline_v": "az erőmű teljesítményének elveszett hányada",
+        "powerline_U1": "a kisebb feszültség, 110 kV",
+        "powerline_U2": "a nagyobb feszültség, 220 kV"
+      }
+    }
+  }
+}

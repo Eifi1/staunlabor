@@ -1,0 +1,191 @@
+{
+  "experiments": {
+    "vacuum": {
+      "at": {
+        "jar": "Bajo una campana de vidrio suena un timbre eléctrico, bien audible. Una bomba extrae el aire, y el sonido se vuelve cada vez más débil hasta que apenas se oye; mientras tanto se ve el martillo seguir golpeando la campanilla. Si vuelve a entrar el aire, suena fuerte otra vez.",
+        "boyle": "Hacia 1660 Robert Boyle colgó un reloj de bolsillo de un hilo dentro de su recipiente de vidrio. Vaciado, nadie oía ya su tictac, ni siquiera con el oído pegado al vidrio, y sin embargo el segundero seguía avanzando. Una campana sujeta por un palo apretado contra el vidrio, en cambio, apenas sonaba más bajo.",
+        "here": "Aquí usted mismo bombea, elige sobre qué se apoya el timbre y ve hasta qué distancia se oye todavía."
+      },
+      "view_scene": "La campana de vidrio en corte, con el timbre sobre su soporte, el aire y el sonido",
+      "view_chart": "Qué fuerte suena el timbre fuera, según la presión en la campana",
+      "view_trick": "Lo que el timbre cede al aire, lo que deja pasar el vidrio y la atenuación en el aire, según la presión",
+      "scene": {
+        "pressure": "Presión",
+        "heard": "se oye hasta",
+        "pump": "Bomba"
+      },
+      "play": {
+        "title": "Extraer el aire y escuchar",
+        "hint": "Ponga en marcha la bomba: el timbre suena más bajo, el martillo sigue golpeando. Elija sobre qué se apoya o ajuste directamente la presión. Si deja entrar el aire, vuelve a sonar fuerte.",
+        "vent": "Dejar entrar aire",
+        "mount": "El timbre se apoya",
+        "mount_foam": "sobre espuma",
+        "mount_stick": "sobre un palo contra el vidrio",
+        "pressure": "Aire en la campana",
+        "pressure_hint": "La presión que queda en la campana, desde el aire pleno (101 325 Pa) hasta 0,1 Pa. Las marcas: una décima y una centésima parte del aire pleno.",
+        "sound_hint": "Un tono de 2 kHz, tan fuerte como todavía se oye el timbre fuera.",
+        "caption": "La campana de vidrio en corte, muy simplificada: el timbre con su martillo sobre el soporte, el aire que queda como puntos (uno por cada noventava parte del aire pleno), el sonido dentro y fuera dibujado con la fuerza que tiene.",
+        "level": "Frente al aire pleno",
+        "heard": "Se oye hasta",
+        "air": "Por el aire",
+        "mount_tile": "Por el soporte",
+        "impedance": "Impedancia del aire",
+        "speed": "Velocidad del sonido",
+        "glass": "El vidrio retiene",
+        "loss": "Atenuación en el aire",
+        "free_path": "Recorrido libre medio",
+        "crossing": "Soporte lleva más por debajo de",
+        "status": {
+          "full": "Aire pleno: el timbre se oye hasta a {{r}}.",
+          "pumped": "Quedan {{p}}: {{db}} dB más bajo que con aire pleno, se oye hasta {{r}}.",
+          "floor": "Quedan {{p}}: ahora el soporte lleva más sonido afuera que el aire; el timbre ya no bajará mucho de {{db}} dB. Se oye hasta {{r}}.",
+          "rarefied": "Por debajo de {{pc}} el aire ya no es un gas continuo para este tono; allí la página dibuja el camino por el aire a trazos."
+        }
+      },
+      "chart": {
+        "caption": "Qué fuerte suena el timbre fuera, frente al aire pleno, según la presión en la campana, vaciada de izquierda a derecha: solo por el aire (fino), solo por el soporte (a trazos) y ambos juntos (grueso); en gris, donde el aire ya no es un gas continuo. El punto es la presión actual.",
+        "axis_pressure": "Presión en Pa",
+        "axis_level": "Nivel en dB",
+        "air_line": "Aire",
+        "mount_line": "Soporte",
+        "rarefied": "sin continuo"
+      },
+      "trick": {
+        "caption": "Lo que cuesta vaciar: lo que el timbre cede al aire (10 dB por cada décima), lo que el vidrio deja salir de ello (otros 10 dB), la atenuación en el propio aire y todo junto; en gris, donde el aire ya no es un gas continuo.",
+        "bell": "timbre → aire",
+        "glass": "aire → vidrio → fuera",
+        "loss": "atenuación",
+        "both": "juntos"
+      },
+      "model": {
+        "intro": "Al vaciar, el aire se vuelve más tenue, pero no más lento: presión y densidad bajan juntas, y la velocidad del sonido solo depende de su cociente. Lo que baja es la impedancia del aire: la fuerza con que responde cuando se lo empuja.",
+        "air": "La densidad del aire baja con la presión, la velocidad del sonido no. Su producto, la impedancia, baja por tanto como la presión.",
+        "air_numbers": "Con aire pleno a 20 °C son 1,204 kg/m³ y 343,2 m/s, una impedancia de 413 Pa·s/m; con una décima parte del aire, 41,3 Pa·s/m, a los mismos 343,2 m/s.",
+        "bell": "El timbre: su metal vibra como lo golpea el martillo, sea cual sea el aire que lo rodea. Si se mueve con velocidad v, empuja el aire con z·v y le cede la potencia A·z·v²: la fracción z/z₀ de lo que cede con aire pleno.",
+        "glass": "El vidrio, una pared delgada entre el aire tenue de dentro y el aire pleno de fuera, deja pasar la fracción τ del sonido que le llega (derivada de la transmisión a través de tres medios de Tiwari, para una pared delgada). Como ω·M es mucho mayor que z₀, también τ baja como z.",
+        "glass_numbers": "6 mm de vidrio pesan 15,1 kg/m²; a los 2 kHz del timbre, ω·M es 230 veces 2·z₀. Con incidencia perpendicular el vidrio retiene 47,2 dB con aire pleno y 57,2 dB con una décima parte del aire. Ya en 1705 Hauksbee halló que el vidrio entre la campana y el oído era un gran obstáculo para el sonido.",
+        "together": "Ambos juntos: lo que llega fuera baja como el cuadrado de la presión, 20 dB por cada décima; a ello se suma la atenuación en el propio aire.",
+        "together_numbers": "Una décima parte del aire: 20,0 dB más bajo; una centésima: 40,0 dB. Un timbre que con aire pleno se oye hasta 27,4 m, con una décima parte del aire solo se oye hasta 2,7 m.",
+        "hauksbee": "En 1705 Francis Hauksbee hizo lo contrario y metió aire a presión en un recipiente de latón con una campana: sin aire añadido se oía a 30 yardas en campo abierto, con el doble de aire a 60 y con el triple a 90 yardas. La presión sonora fuera crece como el aire de dentro y disminuye con la distancia como 1/r: la misma ley, leída desde el otro lado.",
+        "loss": "El aire también atenúa el sonido por sí mismo, por rozamiento interno y conducción del calor, y tanto más cuanto más tenue es. La norma ISO 9613-1 da para ello una parte que crece con f² y baja con la presión; la página la calcula sobre los 10 cm del timbre al vidrio.",
+        "loss_numbers": "Con aire pleno son 0,00006 dB, a 100 Pa 0,06 dB, a 10 Pa 0,65 dB. La norma garantiza su fórmula hasta 10 Hz/Pa, para el timbre por tanto hasta 200 Pa; por debajo es la atenuación de un gas continuo, prolongada.",
+        "rarefied": "¿Cuándo deja el aire de ser un gas continuo? Cuando las moléculas vuelan tanto entre dos choques que el tono apenas las arrastra. Fischer y Marques lo miden con el parámetro de rarefacción R: para R grande el cálculo del gas continuo coincide con las mediciones de Greenspan, entre R = 1 y 10 atenúa un 23 % de más, y por debajo solo vale aproximadamente.",
+        "rarefied_numbers": "Para el tono de 2 kHz del timbre, R = 10 a 2,3 Pa. El recorrido libre medio es entonces de 2,9 mm, la longitud de onda de 17,2 cm, 59 veces mayor; con aire pleno son 65 nm, con una diezmilésima parte del aire 0,65 mm. Por debajo, la página dibuja a trazos el camino por el aire.",
+        "mount": "El soporte: lo que el timbre transmite por él al vidrio y a la base no depende del aire de dentro. Un palo rígido lo transmite todo. Sobre espuma blanda el timbre es una masa sobre un muelle: muy por encima de su frecuencia propia solo transmite la fracción α₄ de su sacudida.",
+        "mount_numbers": "Para el palo la página supone que lleva afuera tanto como el aire pleno, como la campana de Boyle, que apenas sonaba más bajo al vaciar: el timbre solo baja 3,0 dB y se oye hasta 19,4 m. La espuma, supuesta con 25 Hz de frecuencia propia y amortiguamiento 0,1, transmite 0,0025 a 2 kHz, 52,0 dB por debajo del aire pleno: por debajo de 255 Pa lleva más que el aire, y el timbre sigue oyéndose hasta 6,9 cm."
+      },
+      "computed": {
+        "system": "El conjunto es una cadena de fracciones, no un movimiento: lo que llega fuera es la suma de dos caminos, por el aire y por el soporte, ambos calculados frente al aire pleno y sumados como potencias.",
+        "whole": "El nivel fuera frente al aire pleno: el camino por el aire y el del soporte, sumados como potencias, P_m = 1 para el palo y α₄² para la espuma. La distancia a la que se oye el timbre baja con la presión sonora, a partir de las 30 yardas de Hauksbee con aire pleno.",
+        "solved": "Nada se simula paso a paso: cada presión da sus números con fórmulas cerradas; dónde el soporte lleva más que el aire, la página lo halla por bisección en el logaritmo de la presión. La bomba de la página baja la presión de forma uniforme en pasos de diez; es solo la representación, no una bomba calculada.",
+        "left_out": "Se omite: la reverberación en la campana (aquí el sonido llega una vez al vidrio, y que las paredes lo absorban más a medida que el aire se enrarece no se calcula); el vidrio como pared plana con incidencia perpendicular, sin vibraciones propias y sin la base como camino propio; el tono como una sola frecuencia, sin armónicos y sin el traqueteo del martillo; el enfriamiento al vaciar. Se suponen los 2 kHz del timbre, sus 10 cm hasta el vidrio, los 6 mm de vidrio, la espuma y el palo. Este modelo no explica el «sonido pequeño y agudo» de los últimos restos que describió Hauksbee."
+      },
+      "sweet": {
+        "trick": "El aire tenue sigue llevando bien el sonido; la velocidad del sonido ni siquiera depende de la presión. Pero el timbre apenas puede empujar el aire tenue, y el aire tenue apenas puede empujar el vidrio. Por eso cada décima parte del aire cuesta dos veces 10 dB: una vez en el timbre y otra en el vidrio.",
+        "numbers": "Con una décima parte del aire el timbre suena 20 dB más bajo, con una centésima 40 dB. La atenuación en el propio aire solo cuenta a unos pocos Pa: a 2,3 Pa, donde el aire ya no es un gas continuo para el tono del timbre, quita 2,8 dB en los 10 cm hasta el vidrio, mientras que los dos pasos cuestan allí 93 dB."
+      },
+      "symbols": {
+        "rho": "densidad del aire en la campana",
+        "p": "presión en la campana",
+        "Rs": "constante específica del aire seco",
+        "T": "temperatura, 20 °C",
+        "c": "velocidad del sonido",
+        "gamma": "cociente de las capacidades caloríficas del aire, 7/5",
+        "z": "impedancia del aire en la campana",
+        "pb": "presión sonora delante del metal que vibra",
+        "v": "velocidad del metal que vibra",
+        "P": "potencia que el timbre cede al aire",
+        "A": "superficie del timbre que vibra",
+        "full": "lo mismo con aire pleno",
+        "tau": "fracción del sonido que el vidrio deja salir",
+        "omega": "frecuencia angular del tono, 2π·f",
+        "M": "masa del vidrio por metro cuadrado",
+        "Lair": "nivel por el camino del aire, frente al aire pleno",
+        "tau0": "fracción del vidrio con aire pleno",
+        "alpha": "atenuación en el aire, en néperes por metro; α₀ con aire pleno",
+        "d": "camino del timbre al vidrio, 10 cm",
+        "p0": "presión del aire pleno, 101 325 Pa",
+        "reference": "presión y temperatura de referencia de la norma, 101 325 Pa y 293,15 K",
+        "f": "frecuencia del tono, 2 kHz",
+        "R": "parámetro de rarefacción",
+        "mu": "viscosidad del aire",
+        "ell": "recorrido libre medio de las moléculas",
+        "alpha4": "fracción de la sacudida que transmite el soporte",
+        "D": "grado de amortiguamiento del soporte",
+        "eta": "cociente entre la frecuencia del tono y la propia",
+        "fn": "frecuencia propia del timbre sobre su soporte",
+        "L": "nivel fuera frente al aire pleno",
+        "Pm": "fracción del soporte, como potencia frente al aire pleno",
+        "r": "hasta dónde se oye el timbre",
+        "r0": "hasta dónde con aire pleno: 30 yardas, 27,4 m"
+      }
+    },
+    "checks": {
+      "cases": {
+        "vacuum": {
+          "twenty_db": {
+            "title": "Una décima parte del aire: −20 dB",
+            "setting": "El timbre de la página, la campana vaciada hasta una décima parte del aire, 10,13 kPa: el camino por el aire.",
+            "reads": "UCLA: el timbre suena más bajo porque la impedancia ya no casa entre el aire y el timbre ni entre el aire y el vidrio; la impedancia del aire es proporcional a la raíz de la presión por la densidad. Wikipedia: a temperatura constante la presión no influye en la velocidad del sonido; la potencia sonora a través de una superficie es P = A·p²/(ρc), la impedancia z₀ = ρc. Tiwari: la transmisión a través de tres medios.",
+            "why": "Comprueba cómo calcula la página el camino por el aire: una décima parte de la presión es una décima parte de la impedancia, en el timbre 10·lg 0,1 = −10 dB y en el vidrio otros −10 dB, −20 dB en total. La página muestra −20,0005 dB; el propio vidrio y la atenuación en 10 cm suponen 0,0005 dB, se permite una milésima.",
+            "step": "Ninguna fuente da los 20 dB por cada décima. Si el metal vibra con velocidad v, empuja con p = z·v y cede P = A·p²/z = A·z·v², es decir, z/z₀ del aire pleno. Según los tres medios de Tiwari, para una pared delgada, el vidrio deja pasar τ = 4·z·z₀/((z + z₀)² + (ω·M)²), con ω·M ≫ z₀ también proporcional a z. Juntos (z/z₀)², y z baja como la presión."
+          },
+          "hauksbee": {
+            "title": "La campana de Hauksbee: un tercio del aire, 10 yardas",
+            "setting": "El timbre de la página sobre espuma, la campana vaciada hasta un tercio del aire, 33,8 kPa: hasta dónde se oye.",
+            "reads": "Hauksbee 1705: sin aire añadido la campana se oía justo a 30 yardas; con una atmósfera más, a 60 yardas tan bien como antes a 30, y con una segunda a 90 yardas. Wikipedia: la presión sonora de una onda esférica disminuye como 1/r.",
+            "why": "Comprueba la ley de la página con una medición: con el triple de aire Hauksbee oyó su campana al triple de distancia, de modo que con un tercio del aire, a un tercio: 30 yardas · 30/90 = 10 yardas = 9,144 m. La página oye el timbre hasta 9,144 m; la espuma aporta un 0,0016 %. Sus distancias van en pasos de 30 yardas; se permite medio paso a 90 yardas, un 17 %."
+          },
+          "glass": {
+            "title": "El vidrio con aire pleno: 47,23 dB",
+            "setting": "La campana de la página con aire pleno: lo que retienen 6 mm de vidrio del tono del timbre, con incidencia perpendicular.",
+            "reads": "Tiwari, lección 35: para una pared delgada entre medios iguales la pérdida por transmisión es TL = 10·lg(1 + (M·ω/(2ρ₁c₁))²), M = ρ₂·l, la ley de masa de la pared flexible. Hauksbee 1705: el vidrio entre la campana y el oído era un gran obstáculo para su sonido. Aire a 20 °C: 1,2041 kg/m³ y 343,2 m/s; vidrio sódico-cálcico de envases: 2,52 g/cm³.",
+            "why": "Comprueba a mano el vidrio de la página con la ley de masa: M = 2520 kg/m³ · 6 mm = 15,12 kg/m², ω = 2π · 2000 Hz, M·ω/(2ρc) = 229,9, 10·lg(1 + 229,9²) = 47,23 dB. Los valores redondeados del aire suponen un 0,002 %, se permite un 0,01 %."
+          },
+          "free_path": {
+            "title": "Recorrido libre medio con aire pleno: 65,3 nm",
+            "setting": "La campana de la página con aire pleno, 101,325 kPa y 20 °C: cuánto vuela una molécula entre dos choques.",
+            "reads": "Wikipedia: en el aire a presión ambiente son de 64 a 68 nm; a partir de la viscosidad ℓ = (μ/p)·√(π·R_s·T/2), con R_s = 287 J/(kg·K) para el aire. La viscosidad del aire es μ = 2,791·10⁻⁷·T^0,7355 Pa·s.",
+            "why": "Comprueba el recorrido libre medio de la página con la tabla de la fuente: la página calcula 65,3 nm, la tabla da de 64 a 68 nm. Se compara con su punto medio, 66 nm; se permite su intervalo, 2 nm a cada lado, un 3,0 %."
+          },
+          "transition": {
+            "title": "Donde el aire deja de ser un continuo: 2,83 dB",
+            "setting": "La campana de la página a 2,288 Pa, donde R = p/(μ·ω) baja a 10 para el tono de 2 kHz: la atenuación en el aire en los 10 cm del timbre al vidrio.",
+            "reads": "ISO 9613-1: α = 8,686·f²·[1,84·10⁻¹¹·(p_a/p_r)⁻¹·(T/T₀)^½ + …] dB/m, con p_r = 101,325 kPa y T₀ = 293,15 K; su exactitud vale hasta 10 Hz/Pa. Fischer y Marques: R = p₀/(μ₀·ω) es el parámetro de rarefacción; entre R = 1 y 10 el cálculo del gas continuo atenúa un 23 % de más.",
+            "why": "Comprueba a mano la atenuación de la página en su límite: μ = 18,21 µPa·s, p = 10·μ·2π·2000 Hz = 2,288 Pa, α = 1,84·10⁻¹¹ · (101 325/2,288) · 2000² = 3,26 Np/m, en 10 cm 8,686 · 0,326 = 2,83 dB. La norma usa 8,686 y la página 20/ln 10; eso supone un 0,0013 %, se permite un 0,002 %. A 2000 Hz y 2,3 Pa la página está muy por encima de los 10 Hz/Pa de la norma; según Fischer y Marques el cálculo aún vale allí con un margen de una cuarta parte."
+          },
+          "pad": {
+            "title": "Espuma: −52,02 dB",
+            "setting": "El timbre de la página sobre espuma, la campana vaciada hasta 1 Pa: lo que todavía sale solo por el soporte.",
+            "reads": "Wikipedia en alemán: la función de amplificación de un oscilador de una masa excitado por la base es α₄ = √((1 + 4D²η²)/((1 − η²)² + 4D²η²)), con el amortiguamiento D y el cociente η entre la frecuencia de excitación y la propia. Wikipedia en inglés: las placas de elastómero y de corcho tienen frecuencias propias de 3 a 40 Hz.",
+            "why": "Comprueba a mano el suelo de la página: η = 2000/25 = 80, D = 0,1, α₄ = √(257/(6399² + 256)) = 0,002505, 20·lg α₄ = −52,02 dB. A 1 Pa el aire lleva 55 dB menos que la espuma; la desviación es del 0,00002 %, se permite un 0,001 %."
+          }
+        }
+      },
+      "symbols": {
+        "vacuum_L": "nivel fuera frente al aire pleno",
+        "vacuum_z": "impedancia del aire en la campana; z₀ con aire pleno",
+        "vacuum_tau": "fracción que deja pasar el vidrio; τ₀ con aire pleno",
+        "vacuum_p": "presión en la campana",
+        "vacuum_p0": "presión del aire pleno",
+        "vacuum_r": "hasta dónde se oye el timbre",
+        "vacuum_r0": "hasta dónde con aire pleno: las 30 yardas de Hauksbee",
+        "vacuum_TL": "lo que retiene el vidrio (pérdida por transmisión)",
+        "vacuum_M": "masa del vidrio por metro cuadrado",
+        "vacuum_omega": "frecuencia angular del tono",
+        "vacuum_rhoc": "impedancia del aire pleno",
+        "vacuum_ell": "recorrido libre medio",
+        "vacuum_mu": "viscosidad del aire",
+        "vacuum_Rs": "constante específica del aire",
+        "vacuum_T": "temperatura",
+        "vacuum_dL": "atenuación en el camino del timbre al vidrio",
+        "vacuum_pr": "presión de referencia de la norma, 101 325 Pa",
+        "vacuum_f": "frecuencia del tono",
+        "vacuum_d": "camino del timbre al vidrio",
+        "vacuum_alpha4": "fracción de la sacudida que transmite la espuma",
+        "vacuum_eta": "cociente entre la frecuencia del tono y la propia",
+        "vacuum_D": "grado de amortiguamiento de la espuma"
+      }
+    }
+  }
+}

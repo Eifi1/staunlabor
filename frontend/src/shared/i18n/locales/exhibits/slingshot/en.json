@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "slingshot": {
+      "at": {
+        "probe": "A space probe drifts towards Jupiter with its engine off. The planet pulls it in, it speeds up, swings round and flies away. Voyager 2 did this in 1979 and then travelled round the Sun about twice as fast as before.",
+        "puzzle": "That is odd: what the probe gains falling in, it loses again flying out, since Jupiter still pulls at it. Seen from Jupiter it leaves as fast as it came. And yet something is left over.",
+        "you": "Here you see the same flight twice: on the left as if Jupiter stood still, on the right as it looks from the Sun. Let the probe pass behind Jupiter, then in front of it."
+      },
+      "view_flight": "The same flight past twice: on the left Jupiter stands still, on the right it moves to the right; below, the probe’s speed",
+      "view_speed": "The probe’s speed over the days, seen from Jupiter and from the Sun",
+      "view_trick": "Arrows: Jupiter’s speed, at its tip the probe’s before and after, both reaching to the same circle",
+      "scene": {
+        "planet": "Seen from Jupiter",
+        "sun": "Seen from the Sun"
+      },
+      "chart": {
+        "axis": "days before and after the closest point",
+        "caption": "The curve that mirrors itself is the speed seen from Jupiter, the other the speed seen from the Sun, in km/s. Dashed: the speed seen from the Sun, long before and long after."
+      },
+      "play": {
+        "title": "Send the probe past Jupiter",
+        "hint": "Move the aim behind Jupiter or in front of it and compare the speed before and after.",
+        "caption": "The same scale left and right; only Jupiter and the probe are drawn too large. Dashed: the way without Jupiter’s pull. Below, the speed at this moment.",
+        "behind": "Pass behind",
+        "front": "Pass in front",
+        "aim": "Aim beside Jupiter",
+        "mkm": "million km",
+        "aim_hint": "How far beside Jupiter’s centre the probe aims. Above zero: behind Jupiter; below zero: in front of it. Close to zero it hits.",
+        "speed": "Speed of arrival",
+        "speed_hint": "How fast the probe comes towards Jupiter, far out and seen from Jupiter.",
+        "angle": "Direction of arrival",
+        "angle_hint": "The angle between Jupiter’s direction of flight and the probe’s, seen from Jupiter. Above 90° it comes from ahead.",
+        "before_tile": "Before, seen from the Sun",
+        "after_tile": "After, seen from the Sun",
+        "turn_tile": "Turned by",
+        "nearest_tile": "Closest point, from Jupiter’s centre",
+        "nearest_note": "{{radii}} Jupiter radii",
+        "peak_tile": "Top speed, seen from Jupiter",
+        "planet_loses": "Jupiter gets slower by",
+        "planet_gains": "Jupiter gets faster by",
+        "planet_note": "for a probe of one tonne",
+        "status": {
+          "gained": "The closest point lies on Jupiter’s rear side: the probe comes at {{before}} km/s and leaves at {{after}} km/s. It has gained speed.",
+          "lost": "The closest point lies on Jupiter’s front side: the probe comes at {{before}} km/s and leaves at {{after}} km/s. It has lost speed.",
+          "same": "The closest point lies to the side of Jupiter: the probe leaves at {{after}} km/s, as fast as it came. Only its direction is new.",
+          "hits": "Aimed too close: the probe plunges into Jupiter’s clouds."
+        }
+      },
+      "trick": {
+        "planet": "Jupiter {{speed}} km/s",
+        "before": "before {{speed}} km/s",
+        "after": "after {{speed}} km/s"
+      },
+      "sweet": {
+        "train": "NASA explains it with a ball and a train. Someone throws a ball at a speed of 30 at a train that comes towards them at 50. The driver sees it come at 80 and bounce off at 80. Seen from the platform it flies away at 80 + 50 = 130. Jupiter is the train, only it pulls the probe instead of hitting it.",
+        "arrows": "So the probe takes its speed from Jupiter, because Jupiter moves. Seen from Jupiter the flight past changes only the direction: the probe’s arrow turns on a circle. Seen from the Sun, Jupiter’s own arrow is added, and the sum gets longer or shorter. If the probe passes behind Jupiter, the planet pulls it forward along its way; in front, it pulls it back.",
+        "caption": "The flight from the start of the page. Level: Jupiter’s speed; at its tip the probe’s as seen from Jupiter, dashed before, solid after. From the start to the circle: the speed seen from the Sun.",
+        "payer": "Nothing is free. Jupiter gets slower, by 6·10⁻²¹ m/s for a probe of one tonne. At that speed one would get a fifth of a millimetre in a billion years."
+      },
+      "model": {
+        "intro": "Seen from Jupiter the probe comes from far away, is pulled in and flies far away again. Only Jupiter pulls. Its path is then a hyperbola, an open curve with two straight ends.",
+        "path": "Speed and aim fix the whole path: a is its scale, e says how open it is, and from them follows how close the probe comes.",
+        "turn": "The probe is turned by this angle: the more, the closer it aims and the slower it comes.",
+        "path_numbers": "At the start of the page a = 2.19 million km and e = 1.33. The probe comes within 722,000 km of Jupiter’s centre, ten Jupiter radii, is going 20.2 km/s there and is turned by 98°.",
+        "sun": "But Jupiter itself flies round the Sun, at 12.7 km/s. For the short flight past the model takes its way as straight.",
+        "sum": "Seen from the Sun the arrows of Jupiter and the probe add up, before and after. The probe’s arrow keeps its length and only points elsewhere.",
+        "gain": "This is the energy of motion every kilogram of the probe gains. What counts is where the closest point lies: exactly behind Jupiter φ = 0 and the gain is greatest for the same turn, to the side it is zero, in front it becomes a loss.",
+        "gain_numbers": "At the start of the page the closest point is only 8° off exactly behind. The probe’s arrow changes by 11.4 km/s, 11.3 of them along Jupiter’s way, and every kilogram gains 144 million joules. Aimed 4.8 million km in front of Jupiter, the probe leaves at only 5.1 km/s.",
+        "loss": "The momentum the probe gains along Jupiter’s way Jupiter loses. As it has so much more mass, nobody could tell.",
+        "loss_numbers": "Jupiter has 1.9·10²⁷ kg. A tonne that gains 11.3 km/s slows it by 6·10⁻²¹ m/s.",
+        "voyager": "The model for this is Voyager 2 on 9 July 1979, slightly rounded. By the orbit data of NASA’s JPL it flew round the Sun at 10.0 km/s 30 days before and at 19.9 km/s 30 days after. On the same days the model comes to 9.6 and 20.2 km/s; what it lacks is above all the Sun’s pull. The page’s 9.7 and 19.5 km/s hold far from Jupiter, where it no longer pulls either."
+      },
+      "computed": {
+        "system": "A differential equation of second order: the acceleration points to Jupiter and falls with the square of the distance.",
+        "kepler": "The solution of this equation is known. The time gives the helper number H, and H gives the place.",
+        "solved": "The first equation cannot be solved for H. The page finds H for every picture in a few steps of Newton’s method. A test follows the same paths in small steps of time with the Runge–Kutta method.",
+        "left_out": "Left out are the Sun’s pull, Jupiter’s moons, its flattening and the third dimension: Voyager’s path was tilted by 6° against Jupiter’s direction of flight. At the start of the page the flight shown lasts 16 days; at its ends Jupiter still pulls noticeably, so the curves lie beside the dashed lines there."
+      },
+      "symbols": {
+        "a": "scale of the hyperbola",
+        "GM": "Jupiter’s pull: constant of gravitation times mass, 1.267·10⁸",
+        "v": "the probe’s speed far out, seen from Jupiter",
+        "e": "eccentricity: how open the hyperbola is, at least 1",
+        "B": "aim: how far from Jupiter’s centre the probe would pass without any pull",
+        "rmin": "distance of the closest point from Jupiter’s centre",
+        "delta": "angle the probe is turned by",
+        "w": "the probe’s speed seen from the Sun, before and after",
+        "u": "Jupiter’s speed round the Sun, 12.7 km/s",
+        "vv": "the probe’s speed seen from Jupiter, before and after",
+        "phi": "angle from exactly behind Jupiter to the closest point",
+        "du": "change of Jupiter’s speed",
+        "m": "mass of the probe",
+        "M": "mass of Jupiter",
+        "dwx": "speed the probe gains along Jupiter’s way",
+        "r": "place of the probe from Jupiter’s centre; r is the distance",
+        "t": "time since the closest point",
+        "H": "helper number, zero at the closest point"
+      }
+    },
+    "checks": {
+      "cases": {
+        "slingshot": {
+          "closest": {
+            "title": "How close Voyager 2 came",
+            "setting": "Voyager 2 on 9 July 1979: 7.616 km/s, aimed 1.916 million km behind Jupiter.",
+            "reads": "2,184,219 km · 0.330267 = 721,375 km, as JPL’s orbit data have it.",
+            "why": "Checks the path round Jupiter, against the distance JPL gives for the closest point."
+          },
+          "turn": {
+            "title": "Turned by 98°",
+            "setting": "The flight from the start of the page.",
+            "reads": "2 · arctan(126,686,532 / (1,920,000 · 7.6²)) = 97.6°.",
+            "why": "Checks the turn with a formula other than the page’s: from the aim instead of the eccentricity."
+          },
+          "before": {
+            "title": "Voyager 2, a month before",
+            "setting": "Voyager 2 on 9 July 1979.",
+            "reads": "On 10 June 1979 it flew round the Sun at 9.96 km/s by the orbit data; the model says 9.59.",
+            "why": "Checks the model on the real flight. 5 % is allowed, as the model leaves out the Sun’s pull."
+          },
+          "after": {
+            "title": "Voyager 2, a month after",
+            "setting": "Voyager 2 on 9 July 1979.",
+            "reads": "On 9 August 1979 it flew round the Sun at 19.93 km/s by the orbit data; the model says 19.53 far from Jupiter.",
+            "why": "Checks the gain on the real flight. 5 % is allowed: after 30 days Jupiter still pulled at the probe, and the model leaves out the Sun’s pull."
+          },
+          "in_front": {
+            "title": "Straight against Jupiter’s way",
+            "setting": "Aimed 4.81 million km in front of Jupiter, speed and direction as at the start of the page.",
+            "reads": "The turn is 49°; with 131° that makes 180°. What is left is 12.749 − 7.6 = 5.149 km/s.",
+            "why": "Checks that passing in front slows down. Derived: where two arrows point against each other, one is taken off the other.",
+            "step": "Seen from Jupiter the speed stays the same and only the direction turns. If it then points straight against Jupiter's way, the speed as seen from the sun is the difference of the two."
+          },
+          "loss": {
+            "title": "What Jupiter loses",
+            "setting": "The flight from the start of the page, with a probe of one tonne.",
+            "reads": "5·10⁻²⁵ km/s for every km/s gained, times 11.33: 5.7·10⁻²¹ m/s.",
+            "why": "Checks who pays. 6 % is allowed, as the source rounds; the page gets 6.0·10⁻²¹ m/s."
+          }
+        }
+      },
+      "symbols": {
+        "slingshot_dwx": "speed the probe gains along Jupiter’s way",
+        "slingshot_u": "Jupiter’s speed round the Sun, 12.7 km/s",
+        "slingshot_du": "change of Jupiter’s speed",
+        "slingshot_B": "aim: how far from Jupiter’s centre the probe would pass without any pull",
+        "slingshot_e": "eccentricity: how open the hyperbola is, at least 1",
+        "slingshot_delta": "angle the probe is turned by",
+        "slingshot_a": "scale of the hyperbola",
+        "slingshot_v": "the probe’s speed far out, seen from Jupiter",
+        "slingshot_GM": "Jupiter’s pull: constant of gravitation times mass, 1.267·10⁸",
+        "slingshot_rmin": "distance of the closest point from Jupiter’s centre",
+        "slingshot_alpha": "angle between Jupiter’s direction of flight and the arriving probe",
+        "slingshot_w": "the probe’s speed seen from the Sun, before",
+        "slingshot_wp": "the probe’s speed seen from the Sun, after",
+        "slingshot_k": "loss per gain for one tonne, by Wikipedia about 5·10⁻²⁵"
+      }
+    }
+  }
+}

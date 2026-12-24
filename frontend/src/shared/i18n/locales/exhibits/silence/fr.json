@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "silence": {
+      "at": {
+        "phones": "À l’extérieur du casque se trouve un microphone. Il entend le bruit, par exemple le ronronnement d’un avion. Le haut-parleur de la coque rejoue le même bruit, mais à l’envers : là où le bruit comprime l’air, le haut-parleur le détend.",
+        "answer": "Coupez le contre-son, mettez-le ensuite « tel quel », puis « à l’envers ». Une fois c’est plus fort, l’autre fois c’est le silence.",
+        "late": "Le contre-son arrive toujours un peu en retard. Choisissez d’abord 100 Hz, puis 3000 Hz, sans toucher au retard : le ronronnement grave disparaît, le sifflement aigu pas tout à fait. Le casque et l’oreille sont ici calculés, pas mesurés."
+      },
+      "view_scene": "À gauche, la coque du casque avec microphone, haut-parleur et oreille ; à droite, trois ondes : le bruit, le contre-son et ce que les deux donnent ensemble à l’oreille",
+      "view_chart": "De combien le son baisse ou monte à l’oreille, pour chaque hauteur de 50 à 20 000 Hz",
+      "view_trick": "Une tête vue d’en haut et, à l’oreille droite, trois zones de silence : grande à 300 Hz, petite à 1000 Hz, minuscule à 3000 Hz",
+      "scene": {
+        "noise": "le bruit",
+        "counter": "le contre-son",
+        "ear": "ensemble à l’oreille",
+        "silent": "silence",
+        "even": "aussi fort",
+        "quieter": "{{db}} dB de moins",
+        "louder": "{{db}} dB de plus",
+        "swing": "une oscillation : {{ms}} ms"
+      },
+      "chart": {
+        "axis": "hauteur en Hz",
+        "alone": "aussi fort que le bruit seul",
+        "caption": "Le niveau à l’oreille, en décibels par rapport au bruit seul, avec le retard et la force choisis. Le point est votre hauteur. Sous −40 dB, la courbe est coupée."
+      },
+      "trick": {
+        "patch": "{{hz}} Hz : {{cm}} cm de large",
+        "speaker": "haut-parleur",
+        "caption": "Vu d’en haut, tout à la même échelle : une tête, 21,5 cm d’une oreille à l’autre, et l’endroit de la pièce où il y a au moins 10 dB de moins. La largeur est celle prise vers le haut-parleur. On néglige que la tête elle-même perturbe le son."
+      },
+      "play": {
+        "title": "Bruit et contre-son",
+        "hint": "Choisissez ce que joue le haut-parleur, puis la hauteur et le retard. La ligne en tirets va d’une crête du bruit à ce que le haut-parleur en fait : plus elle penche, plus il est en retard.",
+        "counter": "Le haut-parleur joue",
+        "counters": {
+          "off": "rien",
+          "same": "le bruit tel quel",
+          "inverted": "le bruit à l’envers"
+        },
+        "kind": "Bruit",
+        "kinds": {
+          "tone": "son continu",
+          "knock": "un claquement"
+        },
+        "whole": "Une oscillation de retard",
+        "pitch": "Hauteur",
+        "pitch_hint": "Oscillations par seconde. 100 Hz est un ronronnement grave, 3000 Hz un sifflement aigu. Pour le claquement : la vitesse à laquelle sa pression oscille.",
+        "delay": "Retard du contre-son",
+        "delay_hint": "En millionièmes de seconde. Les 20 µs du début sont supposés ; c’est le temps qu’il faut au son pour 7 mm.",
+        "strength": "Force du contre-son",
+        "strength_hint": "100 % est exactement aussi fort que le bruit. Trop faible ou trop fort nuit autant, si rien n’est en retard.",
+        "caption": "En haut, ce qu’entend le microphone ; au milieu, ce que joue le haut-parleur ; en bas, les deux ensemble. Le nombre dans la coque est celui par lequel le bruit est multiplié. L’image montre toujours quatre oscillations, très ralenties.",
+        "level_tile": "À l’oreille, par rapport au bruit seul",
+        "silent_note": "il ne reste rien",
+        "left_tile": "Reste de la pression",
+        "energy_note": "pour le claquement, la racine de l’énergie",
+        "way_tile": "Chemin du son pendant ce temps",
+        "quiet_tile": "10 dB de moins jusqu’à la hauteur de",
+        "gain_tile": "Un gain jusqu’à la hauteur de",
+        "steady_note": "seulement pour le son continu, à l’envers",
+        "every_note": "à toute hauteur",
+        "never_note": "à aucune : la force n’est pas la bonne",
+        "patch_tile": "Zone de silence dans une pièce, 10 dB de moins",
+        "sound_hint": "Seulement le son continu, aussi fort que ce qu’il en reste à l’oreille. Les petits haut-parleurs rendent à peine 100 Hz ; à 440 Hz, la différence s’entend mieux.",
+        "status": {
+          "off": "On n’entend que le bruit. Ajoutez le contre-son.",
+          "silent": "À l’oreille, il ne reste rien.",
+          "even": "À l’oreille, c’est aussi fort que sans contre-son.",
+          "quieter": "À l’oreille, il y a {{db}} dB de moins que sans contre-son.",
+          "louder": "À l’oreille, il y a {{db}} dB de plus que sans contre-son.",
+          "late": "Le retard vaut {{late}} % d’une oscillation."
+        }
+      },
+      "model": {
+        "intro": "Le son est un petit va-et-vient de la pression de l’air. Là où deux ondes sonores arrivent ensemble, leurs pressions s’additionnent, avec leur signe. Une surpression et une dépression de même taille donnent la pression ordinaire de l’air, et celle-là ne s’entend pas.",
+        "sum": "À l’oreille arrive le bruit, et avec lui son image à l’envers, g fois aussi forte et en retard de τ. Le signe moins est le retournement. Sans retard et avec g = 1, il ne reste rien.",
+        "left": "Voilà ce qui reste d’un son continu qui seul aurait la force 1. Seul compte le produit fτ : quelle part d’une oscillation représente le retard.",
+        "level": "La même chose en décibels. 20 dB de moins, c’est un dixième de la pression, 10 dB de moins un dixième de l’énergie ; le double de la pression fait 6 dB de plus.",
+        "numbers": "Avec un retard de 20 millionièmes de seconde, supposé ici : à 100 Hz, c’est un cinq-centième d’oscillation, et il reste 1,3 % de la pression, 38 dB de moins. À 3000 Hz, c’est environ un dix-septième, et il reste 37 %, seulement 8,5 dB de moins. La force doit être juste elle aussi : si elle est fausse d’un dixième, on gagne au plus 20 dB.",
+        "limits": "On gagne dix décibels tant que le retard reste sous un vingtième d’oscillation. À partir d’un sixième, on ne gagne plus rien, et au-delà c’est plus fort. Les deux valent pour g = 1 et des retards de moins d’une demi-oscillation.",
+        "limits_numbers": "À 20 µs, les limites sont vers 2500 et 8300 Hz. Avec deux fois moins de retard, toutes deux sont deux fois plus hautes.",
+        "knock_intro": "Un son continu a une particularité : il se répète. Si le contre-son arrive une oscillation entière trop tard, il rencontre la suivante, qui est pareille. Un claquement ne se répète pas.",
+        "knock": "Le claquement de cette page : une oscillation qui s’éteint vite des deux côtés et qui est finie après trois oscillations environ.",
+        "knock_numbers": "Avec une oscillation entière de retard, le son continu se tait de nouveau, mais le claquement est 1 dB plus fort que sans contre-son. C’est pourquoi le bruit régulier des moteurs et des hélices s’annule plus facilement : ce qui va venir vient justement de passer.",
+        "room_intro": "Dans une pièce au lieu d’un casque : le bruit vient de partout, le contre-son d’un haut-parleur. En un point, les deux s’accordent exactement. À côté, chaque son a un autre chemin, et de nouveau quelque chose arrive trop tôt ou trop tard.",
+        "room": "Voilà la part de l’énergie qui reste à la distance Δ du point silencieux. Sur la ligne vers le haut-parleur, la zone où il y a au moins 10 dB de moins est large de 0,088 longueur d’onde, et en travers d’à peu près le double.",
+        "room_numbers": "À 100 Hz, cela fait 30 cm, à 1000 Hz 3 cm, à 3000 Hz plus que 1 cm. La règle des livres est un dixième de la longueur d’onde.",
+        "real": "Les 38 dB sont ceux de ce modèle, pas d’un vrai casque : le microphone, le haut-parleur et le conduit auditif modifient le son, chaque hauteur un peu autrement. Un casque antibruit de 1957 gagnait au plus 20 dB environ, à peu près de 50 à 500 Hz. Les aigus sont amortis par le rembourrage. Paul Lueg avait déposé le brevet du procédé en Allemagne en 1933 ; le brevet américain lui fut accordé en 1936."
+      },
+      "computed": {
+        "system": "Rien n’est calculé ici par petits pas. Pour le son continu vaut la formule ci-dessus ; pour le claquement, la même avec une autre mesure de la ressemblance du bruit avec lui-même quand on le décale.",
+        "energy": "Pour le claquement, r² est la part d’énergie qui reste. ρ vaut 1 sans retard et tend vers zéro quand le claquement et son contraire ne se rencontrent plus : on entend alors les deux, 3 dB plus fort.",
+        "solved": "La largeur de la zone de silence se trouve par dichotomie : l’ordinateur prend une distance, regarde s’il y reste plus d’un dixième de l’énergie, et coupe l’intervalle en deux, 52 fois. Ce qui est sous un millionième de la pression compte comme silence.",
+        "left_out": "On laisse de côté le rembourrage, les particularités du microphone, du haut-parleur et du conduit auditif, et le souffle de l’électronique. Beaucoup de casques ont un second microphone à l’intérieur, près de l’oreille, et se corrigent sans cesse ; cela manque aussi ici. Dans la pièce, on néglige que le haut-parleur est plus fort de près."
+      },
+      "sweet": {
+        "trick": "Le son n’est pas seulement plus ou moins, il a un signe : il pousse ou il tire. Voilà comment plus de son peut faire moins de bruit, si le second tire juste quand le premier pousse. Mais « juste quand » se mesure à l’oscillation. 20 millionièmes de seconde, le retard supposé ici, ne sont presque rien pour un ronronnement grave, et un bon morceau pour un sifflement aigu.",
+        "space": "Il en va de même pour le lieu. À quelques centimètres de l’oreille, le contre-son arrive plus tôt ou plus tard que le bruit. Pour les graves, la zone de silence est grande comme une tête, pour les aigus petite comme un ongle, et plus loin c’est par endroits plus fort qu’avant. C’est pourquoi le silence réussit bien mieux dans un casque que dans une chambre : sous la coque, l’oreille est toujours à la même place."
+      },
+      "symbols": {
+        "pear": "pression à l’oreille, par rapport à la pression ordinaire de l’air ; la crête du bruit vaut 1",
+        "p": "pression du bruit seul, sa crête vaut 1",
+        "t": "temps",
+        "g": "force du contre-son ; 1 est aussi fort que le bruit",
+        "tau": "retard du contre-son",
+        "r": "ce qui reste à l’oreille, le bruit seul valant 1",
+        "f": "hauteur : oscillations par seconde",
+        "L": "de combien c’est plus fort que le bruit seul ; sous zéro, moins fort",
+        "f10": "jusqu’ici, 10 dB de moins",
+        "f0": "jusqu’ici, un gain",
+        "eps": "part de l’énergie qui reste",
+        "k": "2π divisé par la longueur d’onde",
+        "Delta": "distance au point silencieux",
+        "phi": "angle avec la ligne vers le haut-parleur",
+        "lambda": "longueur d’onde : le chemin du son en une oscillation",
+        "rho": "ressemblance du claquement avec lui-même décalé de τ ; 1 est identique",
+        "q": "un nombre d’environ 0,00005"
+      }
+    },
+    "checks": {
+      "cases": {
+        "silence": {
+          "late": {
+            "title": "En retard à 3000 Hz : il reste un bon tiers",
+            "setting": "Son continu de 3000 Hz, à l’envers, 20 µs de retard, aussi fort.",
+            "reads": "Un travail de 2023 sur les erreurs d’horloge : le carré de l’erreur est 2·[1 − cos(ωΔt)] si le bruit a la force 1 ; ω est 2π fois la hauteur.",
+            "why": "Vérifie ce qu’un petit retard laisse d’un son aigu : 0,375, soit 8,5 dB de moins. Exact aux arrondis près."
+          },
+          "doubled": {
+            "title": "Tel quel : 6 dB de plus",
+            "setting": "Son continu de 100 Hz, non retourné, sans retard, aussi fort.",
+            "reads": "Wikipedia : deux ondes égales en phase en donnent une de hauteur double. Les décibels sont 20 fois le logarithme décimal du rapport.",
+            "why": "Vérifie le contraire du silence : le même haut-parleur, sans retournement, rend le bruit plus fort."
+          },
+          "weak": {
+            "title": "Un dixième trop faible : 20 dB",
+            "setting": "Son continu de 100 Hz, à l’envers, sans retard, 90 % de la force.",
+            "reads": "Wikipedia : le contre-son doit avoir la même amplitude que le bruit. S’il manque un dixième, il reste un dixième.",
+            "why": "Vérifie l’effet d’une mauvaise force à elle seule. On ne gagne ainsi plus de 20 dB à aucune hauteur.",
+            "step": "À l’oreille, il reste 1 − 0,9 = 0,1 de la pression. 20 fois le logarithme décimal de 0,1 font −20 dB."
+          },
+          "ears": {
+            "title": "Silence à une oreille, le double à l’autre",
+            "setting": "Son continu de 800 Hz, à l’envers, 627 µs de retard : le temps du son sur les 21,5 cm d’une oreille à l’autre.",
+            "reads": "Wikipedia : un son de 800 Hz venu de côté est exactement inversé aux deux oreilles. Ce qui l’annule à l’une le renforce à l’autre.",
+            "why": "Vérifie l’effet d’une demi-oscillation de retard : la pression double, 6 dB de plus.",
+            "step": "Le chemin de 0,215 m prend le temps d/c à 343 m/s. De deux ondes aussi fortes, il reste 2·|sin(πf·d/c)|."
+          },
+          "knock": {
+            "title": "Un claquement, une oscillation trop tard",
+            "setting": "Un claquement de 2000 Hz, à l’envers, 500 µs de retard, aussi fort.",
+            "reads": "Wikipedia : un bruit qui se répète s’annule plus facilement. La forme du claquement est un choix de cette page.",
+            "why": "Vérifie qu’un claquement ne gagne rien à attendre l’oscillation suivante : il est 1 dB plus fort, là où le son continu se tairait.",
+            "step": "On additionne la pression du claquement et celle de son double tardif par pas d’un millième d’oscillation, on met au carré et on divise par l’énergie du claquement seul ; r est la racine."
+          },
+          "patch": {
+            "title": "La zone de silence à 300 Hz : 10 cm",
+            "setting": "Son continu de 300 Hz, dans une pièce, bruit venant de partout.",
+            "reads": "Rafaely (2001) : la zone où il y a 10 dB de moins mesure à 300 Hz environ 0,088 longueur d’onde, un peu moins que la règle d’un dixième.",
+            "why": "Vérifie la taille de la zone de silence. L’écart permis est ce que laisse ouvert le dernier chiffre de 0,088."
+          }
+        }
+      },
+      "symbols": {
+        "silence_r": "ce qui reste à l’oreille, le bruit seul valant 1",
+        "silence_f": "hauteur",
+        "silence_tau": "retard du contre-son",
+        "silence_L": "niveau par rapport au bruit seul",
+        "silence_g": "force du contre-son, 0,9",
+        "silence_d": "d’une oreille à l’autre, 0,215 m",
+        "silence_c": "vitesse du son, 343 m/s",
+        "silence_p": "pression du claquement",
+        "silence_t": "temps",
+        "silence_b": "largeur de la zone de silence",
+        "silence_lambda": "longueur d’onde"
+      }
+    }
+  }
+}

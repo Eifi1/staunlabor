@@ -7,6 +7,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard, type Tile } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/hermann";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HermannComputed, HermannModel, HermannTrick } from "./hermann-sections";
 import { FilteredView, GridView, ProfileChart } from "./hermann-views";
@@ -68,6 +69,7 @@ export function HermannPage() {
   return (
     <ExhibitFrame
       exhibit="hermann"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.hermann.at.grid")}</p>

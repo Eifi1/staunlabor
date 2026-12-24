@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "yoyo": {
+      "at": {
+        "reel": "Un carrete está en el suelo. Su hilo sale por debajo del núcleo y usted sujeta el extremo.",
+        "guess": "Tire con suavidad. ¿Rueda el carrete hacia usted o se aleja? Primero adivine. Después cambie el ángulo del hilo."
+      },
+      "view": {
+        "angle": "Ángulo",
+        "away": "se aleja de usted",
+        "toward": "hacia usted"
+      },
+      "view_reel": "Un carrete en el suelo y una mano que tira de su hilo",
+      "view_chart": "Aceleración del carrete según el ángulo del hilo",
+      "view_line": "Tres carretes con la línea del hilo prolongada: toca el suelo detrás, debajo y delante del carrete",
+      "chart": {
+        "up": "Aceleración en m/s²",
+        "along": "Ángulo del hilo sobre el suelo",
+        "toward": "viene hacia usted",
+        "away": "se aleja",
+        "caption": "Línea: con qué fuerza arranca el carrete en cada ángulo, con su núcleo, tirón y suelo. A trazos: el ángulo límite. Punto: su ángulo, en cuanto tire."
+      },
+      "line": {
+        "toward": "viene",
+        "still": "se queda",
+        "away": "se va",
+        "caption": "El mismo núcleo, tres tirones suaves. A trazos: la línea del hilo hasta el suelo. Triángulo: aquí toca el carrete el suelo."
+      },
+      "play": {
+        "title": "Tirar del hilo",
+        "hint": "Adivine hacia dónde rueda el carrete y deje que la mano tire. Sus bordes tienen 10 cm de radio y pesa 1 kg.",
+        "pulls": {
+          "flat": "Bajo, 20°",
+          "turning": "Ángulo límite",
+          "steep": "Alto, 80°"
+        },
+        "angle": "Ángulo del hilo",
+        "angle_hint": "0° es paralelo al suelo, 90° recto hacia arriba.",
+        "hub": "Radio del núcleo",
+        "hub_hint": "El hilo está enrollado en el núcleo. Los bordes siguen en 10 cm.",
+        "pull": "Tirón del hilo",
+        "pull_hint": "1 N es más o menos el peso de una tableta de chocolate de 100 g. El carrete pesa 9,8 N.",
+        "grip": "Agarre al suelo",
+        "grip_hint": "El coeficiente de rozamiento: pequeño en suelo liso, grande en suelo rugoso.",
+        "caption": "La flecha del hilo es el tirón; los puntos avanzan con el hilo. A trazos: la línea del hilo; el anillo muestra dónde toca el suelo. Triángulo: aquí toca el carrete el suelo. La mano lo acompaña y mantiene el ángulo. A los 40 cm u 8 s la imagen se detiene.",
+        "turning_tile": "Ángulo límite",
+        "accel_tile": "Aceleración",
+        "way_toward": "hacia usted",
+        "way_away": "se aleja de usted",
+        "end_tile": "Velocidad a los 40 cm",
+        "per_pull_tile": "Camino del carrete por cada 10 cm que tira la mano",
+        "slip_tile": "Los bordes resbalan desde",
+        "none_still": "Se queda quieto",
+        "none_slips": "Solo sin resbalar",
+        "status": {
+          "guess": "El hilo está tenso. ¿Qué cree: vendrá o se irá?",
+          "toward": "Con {{angle}}° el carrete viene hacia usted. Tarda {{s}} s en recorrer 40 cm.",
+          "away": "Con {{angle}}° el carrete se aleja de usted. Tarda {{s}} s en recorrer 40 cm.",
+          "still": "Con {{angle}}° el carrete se queda donde está.",
+          "slips": "Sus bordes resbalan: el tirón supera {{pull}} N."
+        }
+      },
+      "sweet": {
+        "foot": "No mire el eje, sino el pie: el lugar donde el carrete toca el suelo. Al rodar, ese lugar está quieto un instante y todo el carrete bascula a su alrededor.",
+        "line": "Prolongue el hilo con la imaginación hasta el suelo. Mientras los bordes no resbalen, vale esto: si lo toca detrás del pie, el tirón inclina el carrete hacia usted. Si lo toca delante del pie, lo inclina hacia el otro lado. Si la línea pasa justo por el pie, el tirón no tiene palanca y el carrete no rueda.",
+        "faster": "Con un tirón horizontal, el carrete incluso va más rápido que la mano. Si el núcleo mide la mitad que el borde, rueda 20 cm mientras la mano avanza solo 10 cm. Los otros 10 cm de hilo los enrolla."
+      },
+      "model": {
+        "intro": "Sobre el carrete actúan cuatro fuerzas: su peso, el suelo desde abajo, el rozamiento con el suelo y el hilo. Las tres primeras actúan en el pie o pasan por él. Solo el hilo puede hacer girar el carrete alrededor del pie.",
+        "lever": "La palanca del hilo respecto al pie es R cos α − r. Mientras nada resbale, el carrete rueda hacia la mano si es positiva y se aleja si es negativa. Su inercia solo decide con qué rapidez. Para este carrete, un disco macizo, c = ½.",
+        "turning": "En el ángulo límite la palanca es cero. Solo depende del tamaño del núcleo en relación con el borde. La masa, el tirón y el suelo no influyen en él mientras el carrete ruede sin resbalar.",
+        "numbers": "Con un núcleo de 5 cm y bordes de 10 cm es de 60°. Un núcleo fino de 2 cm lo sube a 78,5°, uno grueso de 9 cm lo baja a 25,8°.",
+        "friction": "Solo hay rodadura mientras el suelo sujeta los bordes. Cuanto más fuerte el tirón, más rozamiento hace falta. Además, un tirón inclinado alza un poco el carrete y el suelo puede sujetar menos.",
+        "slip": "Si los bordes resbalan, avance y giro van cada uno por su lado. El modelo usa al resbalar el mismo coeficiente de rozamiento que al agarrar. Los suelos reales suelen sujetar algo menos cuando se resbala.",
+        "slip_numbers": "Por eso, en este modelo, un carrete viene incluso con el hilo muy inclinado si se tira con bastante fuerza. Con 70° y un agarre de 0,4 resbala desde 4,8 N. Con 4 N se aleja rodando; con 6 N viene resbalando, con los bordes girando hacia atrás.",
+        "real": "En 2010 el físico Rhett Allain filmó un yoyó sobre dos superficies, una mucho más lisa que la otra. Las dos veces resbaló sin rodar a unos 53°. En la lisa solo tuvo que tirar con menos fuerza.",
+        "maxwell": "La misma forma, pero colgada en el aire de sus cintas:",
+        "cone": "Otra cosa que rueda de forma distinta a lo que se piensa:"
+      },
+      "computed": {
+        "closed": "El tirón y el ángulo no cambian, así que la aceleración tampoco. Por eso bastan fórmulas directas, sin pasos de tiempo.",
+        "path": "El camino y el giro crecen con el cuadrado del tiempo. Al rodar van unidos; al resbalar, no.",
+        "hand": "Esto es lo que la mano tira del hilo mientras el carrete, rodando, recorre x. Siempre es menos que el camino del carrete, porque este enrolla o suelta parte del hilo. Cuando se aleja, x y el paréntesis son negativos.",
+        "left_out": "Se omite: la resistencia a la rodadura, que retiene a un carrete real cerca del ángulo límite, el peso y el grosor del hilo, un tirón brusco de la mano y que el carrete se desvíe a un lado. El borde, la masa y la forma del carrete son supuestos."
+      },
+      "symbols": {
+        "a": "aceleración del carrete, positiva hacia la mano",
+        "T": "tirón del hilo",
+        "alpha": "ángulo del hilo sobre el suelo",
+        "alpha0": "ángulo límite",
+        "r": "radio del núcleo",
+        "R": "radio de los bordes",
+        "m": "masa del carrete",
+        "c": "parte de la inercia: c · m · R² es el momento de inercia; para un disco macizo, c = ½",
+        "mu": "agarre al suelo (coeficiente de rozamiento)",
+        "g": "aceleración de la gravedad, 9,81",
+        "F": "rozamiento con el suelo, en sentido contrario a la mano",
+        "omega": "aceleración angular, positiva si el hilo se desenrolla",
+        "x": "camino del carrete, positivo hacia la mano",
+        "phi": "ángulo girado por el carrete",
+        "t": "tiempo desde el inicio del tirón",
+        "l": "camino de la mano a lo largo del hilo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "yoyo": {
+          "flat": {
+            "title": "Tirón bajo: viene",
+            "setting": "20°, núcleo de 5 cm, tirón de 2 N, agarre 0,4.",
+            "reads": "La solución de la guía de estudio del MIT para un yoyó de dos discos, aquí de medio kilogramo cada uno: 0,586 m/s² hacia la mano.",
+            "why": "Comprueba la aceleración al rodar."
+          },
+          "steep": {
+            "title": "Tirón alto: se va",
+            "setting": "80°, núcleo de 5 cm, tirón de 2 N, agarre 0,4.",
+            "reads": "La solución de N. Alberding, Simon Fraser University: −0,435 m/s², es decir, alejándose de la mano.",
+            "why": "Comprueba el signo más allá del ángulo límite, con otra fuente."
+          },
+          "turning": {
+            "title": "Un yoyó de núcleo fino: 78,5°",
+            "setting": "Núcleo de 2 cm con borde de 10 cm: la forma del yoyó de la fuente, con 0,5 cm de núcleo y 2,5 cm de borde. El hilo está en el ángulo límite.",
+            "reads": "La misma guía: si cos α = r/R, el yoyó no rueda en absoluto. Eso da 78,46°.",
+            "why": "Comprueba el ángulo límite."
+          },
+          "slip": {
+            "title": "Desde qué tirón resbala",
+            "setting": "20°, núcleo de 5 cm, agarre 0,4.",
+            "reads": "La guía dice cómo: sustituir la aceleración e igualar el rozamiento necesario al máximo. Eso da 5,01 N.",
+            "why": "Comprueba el límite entre rodar y resbalar.",
+            "step": "A mano se acota el tirón por mitades hasta que el rozamiento necesario, T cos α − 2M a, iguala μ (2M g − T sin α). La página usa una fórmula directa."
+          },
+          "slick": {
+            "title": "53° en suelo liso",
+            "setting": "53°, el núcleo correspondiente de 6,02 cm, agarre 0,2 (supuesto).",
+            "reads": "Rhett Allain: su yoyó resbaló a unos 53°, en una superficie rugosa y en otra lisa. Según sus tres ecuaciones, un tirón de 2,58 N mantiene aquí al carrete resbalando sin rodar.",
+            "why": "Comprueba el tirón con el que los bordes resbalan en el ángulo límite.",
+            "step": "Sin aceleración: T cos α = F, N + T sin α = m g y T r = F R. Con F = μ N, al despejar T queda la fórmula de arriba."
+          },
+          "work": {
+            "title": "La velocidad a partir del trabajo de la mano",
+            "setting": "0°, núcleo de 5 cm, tirón de 1 N, agarre 0,4, a los 40 cm.",
+            "reads": "La misma guía da el momento de inercia de dos discos. Con la conservación de la energía resultan 0,516 m/s.",
+            "why": "Comprueba la velocidad sin fuerzas, solo con la energía, y con ello cuánto tira la mano.",
+            "step": "La mano solo tira 20 cm, porque el carrete enrolla 20 cm. 1 N a lo largo de 20 cm son 0,2 J. Eso es lo que hay después en avance y giro, con velocidad angular v/R."
+          }
+        }
+      },
+      "symbols": {
+        "yoyo_a": "aceleración del carrete, positiva hacia la mano",
+        "yoyo_T": "tirón del hilo",
+        "yoyo_alpha": "ángulo del hilo sobre el suelo",
+        "yoyo_alpha0": "ángulo límite",
+        "yoyo_r": "radio del núcleo",
+        "yoyo_R": "radio de los bordes",
+        "yoyo_m": "masa del carrete",
+        "yoyo_c": "parte de la inercia: c · m · R² es el momento de inercia; para un disco macizo, c = ½",
+        "yoyo_mu": "agarre al suelo (coeficiente de rozamiento)",
+        "yoyo_g": "aceleración de la gravedad, 9,81",
+        "yoyo_M": "masa de uno de los dos discos que forman el carrete",
+        "yoyo_x": "camino del carrete",
+        "yoyo_v": "velocidad del carrete tras el camino x"
+      }
+    }
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "penrose": {
+      "at": {
+        "pieces": "Ön előtt kétféle lap fekszik: a sárkány, egy négyszög 72°, 72°, 72° és 144° szögekkel, és a nyíl 36°, 72°, 36° és 216° szögekkel. Mindkettőnek ugyanaz a két oldalhossza; a hosszabb 1,618-szorosa a rövidebbnek.",
+        "lay": "Velük olyan padlót lehet rakni, amely hézag nélkül folytatódik a végtelenségig, de soha nem úgy, hogy egy eltolás önmagára vigye. Itt a darab nem kézzel nő: minden lapot kisebb sárkányokra és nyilakra vágunk, újra meg újra.",
+        "count": "Minden vágás után számolja meg a sárkányokat és a nyilakat."
+      },
+      "view_patch": "A sárkányokból és nyilakból álló padlódarab felülről",
+      "play": {
+        "title": "Vágás és számolás",
+        "hint": "Kezdjen a nappal vagy a csillaggal, és vágjon lépésről lépésre. Minden vágás minden lapot 1,618-szor kisebbé tesz; a körvonal marad.",
+        "start": "Kezdet",
+        "starts": {
+          "sun": "Nap (5 sárkány)",
+          "star": "Csillag (5 nyíl)"
+        },
+        "cut": "Vágás",
+        "join": "Összerakás",
+        "steps": "Vágások",
+        "steps_hint": "Az oldal a háromszor felvágott nappal kezdődik. Legfeljebb hét vágás: akkor 9870 féllap van.",
+        "marks": "A lapokon",
+        "marks_of": {
+          "none": "Semmi",
+          "arcs": "Ívek",
+          "halves": "Felek"
+        },
+        "figure": "Csúcsok jelölése",
+        "figures": {
+          "none": "Egyik sem",
+          "sun": "Nap",
+          "star": "Csillag",
+          "ace": "Ász",
+          "deuce": "Kettes",
+          "jack": "Bubi",
+          "queen": "Dáma",
+          "king": "Király"
+        },
+        "zoom": "Nagyítás",
+        "zoom_hint": "A közepét nagyítja. Hét vágás után minden lap az eredeti méretének 1/29 része.",
+        "caption_none": "A szélén féllapok fekszenek; ezek felet számítanak.",
+        "caption_arcs": "Penrose ívei: minden lapon kettő, és minden élen át kell folytatódniuk. Így kényszerítik ki a rakás szabályait; a vágások maguktól betartják őket.",
+        "caption_halves": "Szaggatottan a tengelyek: minden lap két háromszögből áll, és az oldal háromszögeket vág, nem lapokat.",
+        "kites": "Sárkányok",
+        "darts": "Nyilak",
+        "ratio": "Sárkány nyilanként",
+        "rim": "Felek a szélén",
+        "side": "Oldalhossz a kezdethez képest",
+        "share": "A sárkányok területe",
+        "vertices": "Belső csúcsok",
+        "ringed": "Ebből {{name}}",
+        "status": {
+          "sun": "A nap: öt sárkány, csúcsukkal középen, még egy nyíl sincs.",
+          "star": "A csillag: öt nyíl, csúcsukkal középen, még egy sárkány sincs.",
+          "cut": "Vágások: {{steps}}. {{kites}} sárkány és {{darts}} nyíl, nyilanként {{ratio}} sárkány (φ = {{phi}})."
+        }
+      },
+      "trick": {
+        "sun": "A napból",
+        "star": "A csillagból",
+        "axis_ratio": "Sárkány nyilanként",
+        "axis_cuts": "Vágások",
+        "caption": "Sárkány nyilanként minden vágás után: a napból felülről, a csillagból alulról, mindkettő φ = 1,618 felé."
+      },
+      "model": {
+        "intro": "Mindkét lap két háromszögből áll, amelyeket Raphael Robinsonról neveztek el: a sárkány két hegyesszögűből (36°, 72°, 72°), a tengelye mentén összeillesztve, a nyíl két tompaszögűből (36°, 36°, 108°). Mindkettőben a hosszú és a rövid oldal az aranymetszés arányában áll.",
+        "golden": "Az aranymetszés: az a szám, amelynek a négyzete eggyel nagyobb nála.",
+        "tiles": "A sárkány szögei 72°, 72°, 72° és 144°, a nyílé 36°, 72°, 36° és 216°. L hosszú oldallal a sárkány területe 0,5878·L², a nyílé 0,3633·L².",
+        "areas": "A sárkány területe φ-szerese a nyílénak.",
+        "cut": "Egy vágás minden háromszöget kisebbekre bont, mindegyik 1/φ akkora: egy félsárkányt két félsárkányra és egy félnyílra, egy félnyilat egy félsárkányra és egy félnyílra. Az egy félsárkányból keletkező két félsárkány együtt egy egész sárkányt alkot.",
+        "substitution": "A félsárkányok és félnyilak a következő vágás után, az azt megelőzőkből.",
+        "fibonacci": "n vágás után: a mátrix n-edik hatványa, csupa Fibonacci-szám. A nap tíz félsárkánnyal kezdődik, a csillag tíz félnyíllal.",
+        "limit": "Minden vágással mindkét szám nagyjából φ²-szeresére, 2,618-szorosára nő, és az arányuk egyre közelebb kerül φ-hez.",
+        "eigen": "A (φ, 1) vektort a mátrix csak megnyújtja, φ²-szeresére. Ezért tart a félsárkányok és félnyilak aránya φ-hez, akár a nappal, akár a csillaggal kezdünk.",
+        "vertices": "Ahol lapok találkoznak, szögeik összege 360°. Belül erre csak hét mód van, mindegyiknek beceneve: nap (5 sárkány), csillag (5 nyíl), ász (2 sárkány, 1 nyíl), kettes (2 és 2), bubi (3 és 2), dáma (4 és 1) és király (2 és 3). Minden nyíl bevágásába pontosan két sárkány illik: ezek egy ászt alkotnak. A nap öt vágása után 681 csúcs van belül, mind e hét fajtából. Középen a nap és a csillag váltakozik: egy vágás után csillag áll ott, kettő után ismét nap."
+      },
+      "computed": {
+        "system": "Az oldalnak nincs szüksége időbeli ciklusra: háromszögeket vág, legfeljebb hétszer, az Ön böngészőjében, ugyanazokkal a lépésekkel, mint az oldal számítómagja. Egy félsárkányt a feje (A), az oldalsó csúcsa (B) és a farka (C) ad meg, egy félnyilat a bevágása (P), a hegye (Q) és a szárnya (R).",
+        "cut": "Az új csúcsok: p és w egy félsárkány oldalait osztja, s egy félnyíl hosszú oldalát. Belőlük lesz a félnyíl (p, A, w) és a félsárkányok (B, w, p) és (B, w, C); a félnyílból a félsárkány (Q, P, s) és a félnyíl (s, R, P).",
+        "exact": "Minden csúcs a nap tíz, egymástól 36°-ra álló irányának egész számú többszöröseiből álló összeg. Mivel 1/φ is felírható így, az oldal csak egész számokkal számol, és pontosan ugyanazt a csúcsot találja meg újra; csak a rajzoláshoz lesz belőle x és y.",
+        "vertices": "Minden csúcsnál az oldal összeadja az ott fekvő háromszögek szögeit, 36°-os lépésekben. Ha 360°-ot adnak, a csúcs belül van, és az ott lévő sárkányok és nyilak száma határozza meg a fajtáját. A szélén kevesebbet adnak.",
+        "eigen": "A számok lineáris rekurziónak engedelmeskednek: minden vágás a féllapok vektorát ugyanazzal a mátrixszal szorozza. A nagyobbik sajátértéke, φ², szabja meg a növekedést, a sajátvektora, (φ, 1), az arányt; a kisebbik, 1/φ², zsugorítja a tőle való eltérést.",
+        "left_out": "Kimaradt: a kézzel rakott padló a zsákutcáival (csak a szabályok szerint rakva egy darab elakadhat; a vágások minden lapot helyesen raknak le); a rombuszok, Penrose harmadik formája, és de Bruijn öt párhuzamos egyenessereg alkotta rácsai, egy másik út ugyanazokhoz a mintákhoz; és minden minta, amely nem a napból vagy a csillagból nő ki."
+      },
+      "sweet": {
+        "trick": "Minden félsárkányból két félsárkány és egy félnyíl lesz, minden félnyílból egy félsárkány és egy félnyíl. Így k félsárkányból és d félnyílból 2k + d és k + d lesz. A napból ez 10, 20, 50, 130, 340, 890 félsárkány, mindegyik egy Fibonacci-szám tízszerese.",
+        "numbers": "Két egymást követő Fibonacci-szám aránya az aranymetszéshez tart. A nap öt vágása után 445 sárkány és 275 nyíl van, nyilanként 1,6182 sárkány, csak 0,009 %-kal φ fölött; minden további vágás 6,85-szörösére csökkenti az eltérést. A csillagból az arány alulról közelít: öt vágás után 1,6176.",
+        "never": "Ezért nem ismétlődik soha a minta: az a padló, amelyet egy eltolás önmagára visz, egyforma cellákból áll, és lapjainak aránya egy cella aránya, egész számok hányadosa. φ nem ilyen hányados."
+      },
+      "symbols": {
+        "phi": "aranymetszés, 1,618…",
+        "AK": "egy sárkány területe",
+        "AD": "egy nyíl területe",
+        "L": "a lapok hosszú oldala (bármely hosszegységben)",
+        "kn": "félsárkányok n vágás után",
+        "dn": "félnyilak n vágás után",
+        "n": "a vágások száma",
+        "M": "helyettesítési mátrix: az 1. oszlop az, amivé egy félsárkány válik, a 2. oszlop egy félnyílé",
+        "F": "Fibonacci-számok: 1, 1, 2, 3, 5, 8, …",
+        "phi2": "növekedés vágásonként, M nagyobbik sajátértéke",
+        "ratio": "félsárkány félnyilanként",
+        "ABC": "félsárkány: fej, oldalsó csúcs, farok",
+        "PQR": "félnyíl: bevágás, hegy, szárny",
+        "pws": "az új csúcsok",
+        "z": "egy csúcs komplex számként, a közép a nullában, a kezdeti hosszú oldal 1",
+        "abcd": "egész számok",
+        "zeta": "a 36°-os lépés, abszolút értéke 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "penrose": {
+          "sun_five": {
+            "title": "A nap ötször felvágva: 89/55",
+            "setting": "A nap, ötször felvágva.",
+            "reads": "Wikipedia: a sárkányok és nyilak számát az n-edik iteráció után a helyettesítési mátrix n-edik hatványa adja meg, az F_(2n+1), F_(2n) és F_(2n−1) Fibonacci-számokkal; a sárkányok és nyilak aránya ezért az aranymetszéshez közelít. Egy sárkány két sárkányra és két félnyílra bomlik, egy nyíl egy sárkányra és két félnyílra. A nap egyike annak a két csúcsnak, amely körül egy minta ötszörösen szimmetrikus lehet.",
+            "why": "Az oldal számolását ellenőrzi: háromszögenként számolt vágásai 890 félsárkányt és 550 félnyilat adnak. Kézzel: a nap tíz félsárkány, M⁵ ebből 10·F₁₁ = 890-et és 10·F₁₀ = 550-et csinál; 890/550 = 89/55 = 1,6181818. Egy féllappal több vagy kevesebb 2·10⁻³-mal tolná el."
+          },
+          "star_five": {
+            "title": "A csillag ötször felvágva: 55/34",
+            "setting": "A csillag, ötször felvágva.",
+            "reads": "Wikipedia: a sárkányok és nyilak számát az n-edik iteráció után a helyettesítési mátrix n-edik hatványa adja meg, Fibonacci-számokkal. A csillag a másik csúcs, amely körül egy minta ötszörösen szimmetrikus lehet.",
+            "why": "Ugyanezt ellenőrzi a csillagból, amely tíz félnyíllal kezdődik: M⁵ ebből 10·F₁₀ = 550 félsárkányt és 10·F₉ = 340 félnyilat csinál, 55/34 = 1,6176471, ezúttal φ alatt. Egy félnyíllal több vagy kevesebb 3·10⁻³-mal tolná el."
+          },
+          "golden": {
+            "title": "Hétszer felvágva, de Bruijn rombuszain át: φ",
+            "setting": "A nap, hétszer felvágva.",
+            "reads": "De Bruijn: egy rombuszmintából sárkány-nyíl minta lesz; a vastag rombuszból egy nyíl és két félsárkány, a vékonyból két félsárkány. Austin: minden vékony rombuszra τ ≈ 1,618 vastag jut, az aranymetszés. Wikipedia: minden elég nagy mintában a sárkányok és nyilak aránya az aranymetszéshez közelít.",
+            "why": "Az arányt ellenőrzi az oldal legnagyobb darabjában, 6100 félsárkány 3770 félnyílhoz, 1,6180371, φ = 1,6180340-hoz képest. 3,1·10⁻⁶-tal van fölötte, φ 1,9·10⁻⁶ részével, ahogy Binet képlete mondja F₁₅/F₁₄-re; 10⁻⁵ megengedett. Egy féllappal több vagy kevesebb 2·10⁻⁴-nyit tolná el.",
+            "step": "Egyik forrás sem számolja ki a nyilankénti sárkányokat a rombuszokból. A lépés: minden vastag rombusz egy nyilat és egy sárkányt ad (két felet), minden vékony egy sárkányt. Ha minden vékonyra τ vastag jut, τ nyílra τ + 1 sárkány jut, vagyis nyilanként 1 + 1/τ = τ sárkány, hiszen τ² = τ + 1."
+          },
+          "area": {
+            "title": "Sárkány per nyíl: φ",
+            "setting": "A nap, ahogy kezdődik.",
+            "reads": "Wikipedia: a hosszú és a rövid oldal aránya φ = (1 + √5)/2; a nagyobb Robinson-háromszög területe úgy aránylik a kisebbéhez, mint φ : 1, és ezért a sárkányé is a nyíléhoz. A sárkány szögei 72°, 72°, 72° és 144°, a nyílé 36°, 72°, 36° és 216°.",
+            "why": "Az oldal csúcsait ellenőrzi: a pontos csúcsokból háromszögek összegeként számolt területek 0,5878 és 0,3633, ha a hosszú oldal 1, arányuk 1,6180340, 10⁻¹⁴ pontossággal φ."
+          },
+          "seven": {
+            "title": "A csúcsok hét fajtája",
+            "setting": "A nap, ötször felvágva.",
+            "reads": "Wikipedia, Gardner nyomán: a lapok csak hétféleképpen találkozhatnak egy csúcsban; a csillag és a nap ötszörösen szimmetrikus, a többinek egy tükörtengelye van.",
+            "why": "A vágásokat a rakás szabályaival veti össze: az oldal a 681 belső csúcsot csak az ott találkozó szögek alapján különbözteti meg, a fajták nevének ismerete nélkül, és pontosan hét fajtát talál. Egy hibás vágás nyolcadikat hozna."
+          },
+          "ace": {
+            "title": "Minden bevágásban két sárkány",
+            "setting": "A nap, ötször felvágva.",
+            "reads": "Wikipedia, Gardner nyomán: a szabályok gyakran kikényszerítik, melyik lap hová kerül; így minden nyíl befelé álló csúcsát szükségképpen két sárkány tölti ki. Conway ezt az alakzatot ásznak nevezte.",
+            "why": "A szabályokat ott ellenőrzi, ahol egy lapot kikényszerítenek: öt vágás után 265 bevágás van belül, és mind a 265-ben pontosan két sárkány van, semmi más. Egy bevágás egy sárkány farkával a tiltott rombusz volna, és az arányt 264/265-re tenné, 4·10⁻³ eltéréssel."
+          }
+        }
+      },
+      "symbols": {
+        "penrose_kn": "félsárkányok n vágás után",
+        "penrose_dn": "félnyilak n vágás után",
+        "penrose_F": "Fibonacci-számok: 1, 1, 2, 3, 5, …",
+        "penrose_k": "sárkányok",
+        "penrose_d": "nyilak",
+        "penrose_thick": "vastag rombuszok",
+        "penrose_thin": "vékony rombuszok",
+        "penrose_tau": "aranymetszés (Austinnál τ)",
+        "penrose_AK": "egy sárkány területe",
+        "penrose_AD": "egy nyíl területe",
+        "penrose_phi": "aranymetszés, 1,618…",
+        "penrose_alpha": "a lapok szögei egy csúcsban",
+        "penrose_ways": "a belső csúcsok fajtái",
+        "penrose_notches": "a nyilak bevágásai belül",
+        "penrose_filled": "ebből két sárkánnyal és semmi mással"
+      }
+    }
+  }
+}

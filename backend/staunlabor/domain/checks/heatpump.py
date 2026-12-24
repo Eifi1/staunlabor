@@ -16,7 +16,7 @@ Wikipedia's 0.45 to 0.55 for "the temperature levels used"; between the air and
 the water flowing off, the measurements give 0.36 to 0.41.
 
 There is no time loop: the page draws the browser port (``simulate/heatpump.ts``),
-held to this engine by ``engine-cases.json``.
+held to this engine by ``simulate/cases``.
 """
 
 from __future__ import annotations

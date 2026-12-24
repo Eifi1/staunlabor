@@ -1,0 +1,130 @@
+{
+  "experiments": {
+    "kapitza": {
+      "at": {
+        "rod": "Une tige rigide portant un poids à son extrémité pend à un pivot. Redressée puis lâchée, elle tombe – comme tout crayon posé sur sa pointe.",
+        "motor": "On met alors le moteur en marche : il secoue le pivot de haut en bas, d’un centimètre, quelque 40 fois par seconde. La tige reste maintenant debout, la tête en bas. Poussée, elle oscille et se redresse."
+      },
+      "view": "La tige sur son pivot secoué, le poids à son extrémité ; en pointillé, la verticale vers le haut",
+      "play": {
+        "title": "Redresser et secouer",
+        "hint": "Redressez la tige, d’abord sans moteur, puis avec. Poussez-la ou tirez le poids de côté.",
+        "upright": "Redresser",
+        "nudge": "Pousser",
+        "motor": "Moteur",
+        "motor_hint": "Secoue le pivot de haut en bas",
+        "drag_hint": "Le poids peut être tenu à la souris ou au doigt, puis lâché.",
+        "frequency": "Fréquence du moteur",
+        "amplitude": "Course du pivot (haut et bas)",
+        "presets_label": "Réglages :",
+        "presets": {
+          "fast": "Rapide et fin",
+          "slow": "Lent et ample",
+          "swing": "Faire osciller"
+        },
+        "holds": "Secouée aussi vite, la tige reste debout en haut.",
+        "falls": "Secouée ainsi, la tige tombe du haut.",
+        "swings": "Secouée ainsi, même la tige pendante se met à osciller de plus en plus.",
+        "off": "Sans moteur, la tige tombe du haut."
+      },
+      "figures": {
+        "angle": "Angle à la verticale haute",
+        "least": "Fréquence minimale, exacte",
+        "kapitza": "Fréquence minimale selon Kapitza",
+        "gap": "Écart",
+        "wobble": "Oscillation en haut, période",
+        "multiplier": "Plus grand multiplicateur de Floquet (module)"
+      },
+      "change": {
+        "title": "Modifier l'objet exposé",
+        "hint": "La tige continue là où elle se trouve.",
+        "length": "Longueur de la tige",
+        "damping": "Amortissement"
+      },
+      "model": {
+        "intro": "Entraîné avec le pivot, le poids ressent, en plus de la pesanteur, l’accélération du pivot : tantôt plus lourd, tantôt plus léger, 40 fois par seconde. Moyennées sur les secousses rapides, ces forces ne s’annulent pas.",
+        "motion": "L’équation du mouvement de la tige : la pesanteur et les secousses la ramènent vers le bas, l’amortissement la freine. Le pivot se trouve à a·cos ωt sous sa position moyenne.",
+        "potential": "Le potentiel moyen de Kapitza : à l’énergie de hauteur s’ajoute une part due aux secousses, la plus grande quand la tige est horizontale et la plus petite quand elle est verticale – en bas comme en haut.",
+        "bound": "En haut, ce potentiel forme une vallée dès que a²ω² dépasse 2gl : pour la tige de 20 cm secouée d’1 cm, à partir de 31,5 Hz. Autour du haut, la tige oscille alors lentement à la pulsation Ω."
+      },
+      "symbols": {
+        "theta": "l’angle de la tige depuis la verticale basse (π : tête en bas)",
+        "g": "accélération de la pesanteur, 9,81 m/s²",
+        "a": "la course du pivot",
+        "omega": "la pulsation du moteur, 2π fois sa fréquence",
+        "l": "la longueur de la tige jusqu’au poids",
+        "c": "l’amortissement",
+        "u": "le potentiel moyen du mouvement lent",
+        "m": "la masse du poids",
+        "big_omega": "la pulsation de l’oscillation lente autour du haut"
+      },
+      "computed": {
+        "system": "Deux équations du premier ordre, angle et vitesse angulaire, par la méthode de Runge-Kutta, par pas d’un centième de période du moteur, jamais plus de 1 ms. Si la tige reste en haut, un second calcul le dit sans attendre : près du haut, l’équation est linéaire à coefficient périodique (équation de Mathieu). Selon Floquet, chaque période fait alors la même chose à chaque petit écart : elle le multiplie par une matrice fixe M. Le moteur de calcul trouve M en suivant deux écarts sur une période, en 1000 pas ; ses valeurs propres, les multiplicateurs de Floquet, décident. La fréquence minimale, il la trouve par 40 dichotomies.",
+        "floquet": "Une période du moteur transforme l’écart au haut par la matrice M. Si les deux valeurs propres de M sont dans le cercle unité, tout petit écart reste petit : c’est le cas exactement quand la valeur absolue de la trace est inférieure à 1 plus le déterminant. Le déterminant vaut e^(−cT), inférieur à 1 avec amortissement.",
+        "phi": "le petit écart à la verticale haute",
+        "t": "une période du moteur, 1/f",
+        "m": "la matrice de monodromie : ce qu’une période fait de l’écart"
+      },
+      "chart": {
+        "gravity": "Pesanteur",
+        "shaking": "Secousses",
+        "sum": "Ensemble",
+        "potential": "Potentiel par masse",
+        "angle": "Angle depuis le bas"
+      },
+      "sweet": {
+        "potential": "L’astuce : les secousses rapides se moyennent en un potentiel supplémentaire dont le minimum est en haut. La pesanteur seule y forme une bosse ; secouée assez fort, la somme en fait un creux où la tige reste (à 180°, au milieu).",
+        "approach": "La limite de Kapitza est le premier terme d’une approximation en a/l. Les multiplicateurs de Floquet donnent la limite exacte : sans amortissement, elle est plus haute de 0,002 % pour a/l = 0,01, de 0,055 % pour 0,05, de 0,86 % pour 0,2 – plus la course est petite devant la tige, plus Kapitza est juste.",
+        "band": "Et pendante ? La tige oscille d’elle-même à {{own}} Hz. Si le moteur secoue environ deux fois plus vite, entre {{low}} et {{high}} Hz, elle s’amplifie d’elle-même (résonance paramétrique) – essayez « Faire osciller ».",
+        "no_band": "Et pendante ? La tige oscille d’elle-même à {{own}} Hz. Avec cette course et cet amortissement, même la fréquence double ne l’amplifie pas."
+      }
+    },
+    "checks": {
+      "cases": {
+        "kapitza": {
+          "bound": {
+            "title": "La limite de Kapitza pour une petite course",
+            "setting": "Tige de 20 cm, course 2 mm (a/l = 0,01), sans amortissement ; moteur à 160 Hz, juste au-dessus de la limite, tige à 2° du haut.",
+            "reads": "En haut, la tige est stable quand la plus grande vitesse du pivot, aω, dépasse √(2gl), la vitesse après une chute libre de la longueur de la tige. Résolu pour la fréquence : 157,61 Hz.",
+            "why": "Vérifie le calcul de Floquet et la dichotomie de la page là où l’approximation de Kapitza est presque exacte : la limite exacte est 2,2 · 10⁻⁵ plus haute, de (7/32)(a/l)², le terme suivant de l’approximation."
+          },
+          "mathieu": {
+            "title": "La limite exacte pour une grande course",
+            "setting": "Tige de 20 cm, course 4 cm (a/l = 0,2), sans amortissement ; moteur à 8,5 Hz, tige à 2° du haut.",
+            "reads": "Près du haut, le mouvement suit l’équation de Mathieu. Sa région stable commence à la courbe a₀(q), dont la source donne la série jusqu’à q⁸. D’où : 7,9478 Hz, là où l’approximation de Kapitza dit 7,88 Hz.",
+            "why": "Vérifie la matrice de monodromie là où l’approximation de Kapitza se trompe de 0,86 % : la page rejoint la série à 7,5 · 10⁻⁷ près, aussi près que la série tronquée après q⁸ l’est elle-même.",
+            "step": "Avec ωt = 2z, l’équation d’un petit écart φ au haut, φ″ = (g + aω²·cos ωt)/l · φ, devient l’équation de Mathieu avec λ = −4g/(lω²) et q = 2a/l. Le bord de la région stable est λ = a₀(q) ; résolu pour ω : ω² = 4g/(l·|a₀(q)|)."
+          },
+          "wobble": {
+            "title": "L’oscillation lente autour du haut",
+            "setting": "La tige de la page, 20 cm, course 1 cm, 40 Hz, sans amortissement ; lâchée à 2° du haut, pendant 10 s.",
+            "reads": "Autour du haut, la tige oscille lentement, avec Ω² = a²ω²/(2l²) − g/l : une période de 1,1486 s, pendant laquelle le moteur secoue 46 fois.",
+            "why": "Vérifie la boucle temporelle de la page : lue une fois par période du moteur, comme avec un stroboscope, la tige oscille en 1,1483 s, à 3,0 · 10⁻⁴ de Kapitza. Sa moyenne néglige des termes en (a/l)² et (Ω/ω)², tous deux de quelques dix-millièmes."
+          },
+          "swing_up": {
+            "title": "L’oscillation qui s’amplifie en pendant",
+            "setting": "Tige de 20 cm, course 1 cm (q = 0,1), sans amortissement ; moteur à 2,23 Hz, tige pendante, écartée de 5°.",
+            "reads": "En pendant, le petit mouvement suit de nouveau l’équation de Mathieu. Entre les courbes b₁(q) et a₁(q) se trouve sa première région instable : la tige s’amplifie quand le moteur secoue entre 2,1264 et 2,3511 Hz, une bande de 0,22469 Hz autour du double de sa fréquence propre.",
+            "why": "Vérifie le calcul de Floquet pour le bas, les deux bords à la fois : la page rejoint la largeur de la bande à 3 · 10⁻¹² près.",
+            "step": "Avec ωt = 2z, l’équation d’un petit écart φ au bas, φ″ = −(g + aω²·cos ωt)/l · φ, devient l’équation de Mathieu avec λ = 4g/(lω²) et q = −2a/l. Comme a₁(−q) = b₁(q), les bords sont λ = a₁(|q|) et λ = b₁(|q|) ; résolu pour ω : ω² = 4g/(l·λ)."
+          }
+        }
+      },
+      "symbols": {
+        "kap_a": "la course du pivot",
+        "kap_omega": "la pulsation du moteur",
+        "kap_l": "la longueur de la tige",
+        "kap_f": "la fréquence minimale du moteur",
+        "kap_lambda": "le paramètre a de Mathieu (a dans la source, ici λ pour le distinguer de la course)",
+        "kap_q": "le paramètre q de Mathieu",
+        "kap_z": "le temps à l’échelle de Mathieu, ωt/2",
+        "kap_w": "le petit écart au haut ou au bas",
+        "kap_period": "période de l’oscillation autour du haut",
+        "kap_Omega": "pulsation de l’oscillation autour du haut",
+        "kap_band": "largeur de la bande où la tige pendante s’amplifie",
+        "kap_a0": "la valeur caractéristique de Mathieu où commence la région stable",
+        "kap_a1b1": "les valeurs caractéristiques de Mathieu entre lesquelles se trouve la première région instable"
+      }
+    }
+  }
+}

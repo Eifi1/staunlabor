@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/golfball";
 import { ExhibitFrame } from "./exhibit-frame";
 import { GolfballComputed, GolfballModel, GolfballTrick } from "./golfball-sections";
 import { DragChart, FlightView } from "./golfball-views";
@@ -49,6 +50,7 @@ export function GolfballPage() {
   return (
     <ExhibitFrame
       exhibit="golfball"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.golfball.at.ball")}</p>

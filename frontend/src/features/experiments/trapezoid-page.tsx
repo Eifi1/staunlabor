@@ -9,6 +9,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard, type Tile } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/trapezoid";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeldAnswer, useHeld, type Held } from "./held";
 import { useRunning } from "./play";
@@ -55,6 +56,7 @@ export function TrapezoidPage() {
   return (
     <ExhibitFrame
       exhibit="trapezoid"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.trapezoid.at.window")}</p>

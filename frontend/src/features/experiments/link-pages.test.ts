@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import type { ReactElement, ReactNode } from "react";
 import { createRoutesFromChildren, type RouteObject } from "react-router";
 import { describe, expect, it } from "vitest";
-import de from "@/shared/i18n/locales/de-CH.json";
+import type { Words } from "@/test/catalogue";
 import { AppRoutes } from "@/app/routes";
 import { BASICS_PATH, LESSONS } from "@/features/course/lessons";
 import { PRIVATE_PATHS, SITE_PATHS } from "@/shared/lib/site-paths";
@@ -26,7 +26,9 @@ import {
   type ShellPage,
 } from "../../../link-pages";
 import { SITE_ROUTES } from "../../../site-routes";
+import { catalogue } from "../../../whole-catalogue";
 
+const de = catalogue("de-CH") as Words;
 const at = (relative: string) => fileURLToPath(new URL(relative, import.meta.url));
 const INDEX = readFileSync(at("../../../index.html"), "utf8");
 const ROUTES = SITE_ROUTES;

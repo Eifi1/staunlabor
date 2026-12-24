@@ -1,0 +1,192 @@
+{
+  "experiments": {
+    "voltaic": {
+      "at": {
+        "lemon": "Un clou galvanisé et une pièce de cuivre sont plantés dans un citron sans se toucher. Un voltmètre entre les deux indique environ 0,9 V.",
+        "row": "Une diode lumineuse y reste éteinte. Mais si l’on relie plusieurs citrons à la file, le cuivre de l’un au zinc du suivant, elle brille faiblement.",
+        "volta": "Le 20 mars 1800, Alessandro Volta décrivit à la Royal Society de Londres la première pile : de nombreuses paires de métaux empilées, avec entre elles du carton ou du tissu imbibé d’eau salée. Il pensait que le courant venait du contact des métaux et tenait l’eau salée pour secondaire."
+      },
+      "view_scene": "Des citrons coupés, à la file, chacun avec deux plaques de métal, et une lampe sur le fil",
+      "view_chart": "Le courant pour un à douze citrons",
+      "view_trick": "La tension quand on ajoute du sel de zinc ou du sel de cuivre",
+      "metals": {
+        "zinc": "Zinc",
+        "iron": "Fer",
+        "nickel": "Nickel",
+        "copper": "Cuivre"
+      },
+      "metals_the": {
+        "zinc": "le zinc",
+        "iron": "le fer",
+        "nickel": "le nickel",
+        "copper": "le cuivre"
+      },
+      "lamps": {
+        "red": "LED rouge",
+        "white": "LED blanche",
+        "bulb": "ampoule",
+        "resistor": "1000 Ω"
+      },
+      "chart": {
+        "axis_current": "Courant (mA)",
+        "axis_lemons": "Citrons à la file",
+        "most": "au plus {{most}} mA",
+        "caption": "Le courant selon le nombre de citrons. Dans une diode, rien ne passe tant que la tension de la file ne lui suffit pas. Chaque citron de plus ajoute moins de courant que le précédent ; aucune file n’atteint la limite en tirets."
+      },
+      "trick": {
+        "zinc": "sel de zinc : la tension baisse",
+        "copper": "sel de cuivre : aucun effet",
+        "daniell": "en tirets : si le cuivre participait",
+        "axis_shift": "Variation de la tension (mV)",
+        "axis_salt": "sel dissous, multiple",
+        "caption": "Ce que fait la tension entre zinc et cuivre dans l’acide quand davantage de sel est dissous. Ligne descendante : le sel de zinc selon l’équation de Nernst ; la bande derrière est la pente mesurée dans l’acide chlorhydrique dilué avec son erreur, tracée comme une droite. Horizontale : le sel de cuivre, mesuré sans effet. En tirets : ce que ferait le sel de cuivre si les ions de cuivre prenaient les électrons."
+      },
+      "play": {
+        "title": "Des citrons à la file",
+        "hint": "Choisissez deux plaques et une lampe et mettez des citrons à la file. « Jusqu’à la lumière » en prend autant qu’il en faut à la diode. L’horloge tourne tant que le courant passe : un quart d’heure par seconde, un jour au plus.",
+        "until": "Jusqu’à la lumière",
+        "left": "Plaque de gauche",
+        "right": "Plaque de droite",
+        "lamp": "Sur le fil",
+        "lemons": "Citrons à la file",
+        "lemons_hint": "Chaque citron de plus apporte sa tension et aussi sa résistance interne.",
+        "resistance": "Résistance interne par citron",
+        "resistance_hint": "La peine qu’a le courant à traverser le citron. Des plaques plus grandes et plus proches la réduisent. Le repère : 1727 Ω, d’après une mesure sur un citron.",
+        "caption": "Les citrons coupés. Points sur le fil : des électrons en route de la plaque moins vers la plaque plus. Dans le jus : les ions du métal qui se dissout, les ions hydrogène (H⁺) de l’acide et, à la plaque plus, des bulles d’hydrogène (H₂). L’allure et le nombre des points sont dessinés, pas calculés.",
+        "current_tile": "Courant",
+        "electrons_tile": "Électrons par seconde",
+        "trillion": "billions",
+        "cell_tile": "Un citron, mesuré",
+        "table_tile": "D’après la table",
+        "open_tile": "File sans lampe",
+        "lamp_tile": "Aux bornes de la lampe",
+        "dissolved_tile": "Dissous par citron",
+        "gas_tile": "Hydrogène par citron",
+        "status": {
+          "same": "Deux plaques du même métal : aucune ne cède ses électrons plus facilement que l’autre, il n’y a pas de tension.",
+          "dark": "{{open}} V, c’est trop peu : la diode a besoin d’environ {{volts}} V et reste éteinte. Dans ce modèle, elle brille à partir de {{needed}} citrons.",
+          "lit": "La diode brille : {{current}} mA la traversent, ainsi que chaque citron. Dans chacun se dissout {{metal}}.",
+          "bulb": "L’ampoule reste éteinte : il passe {{current}} mA, il lui faut {{needs}} mA. Aucune file ne dépasse {{most}} mA, si longue soit-elle. Il faudrait {{lemons}} citrons de ce genre pour fournir sa puissance.",
+          "resistor": "La résistance reçoit {{across}} V et il passe {{current}} mA. Sans elle, ce serait {{open}} V : le reste se perd dans les citrons."
+        }
+      },
+      "model": {
+        "intro": "À chaque plaque se passe autre chose. Au zinc, des atomes passent dans le jus sous forme d’ions et laissent des électrons dans le métal. Au cuivre, des ions hydrogène de l’acide prennent des électrons et deviennent du gaz. Pour que les deux continuent, les électrons doivent aller du zinc au cuivre, et il n’y a pour cela que le fil.",
+        "reaction": "Un atome de zinc cède deux électrons, deux ions hydrogène les prennent. Pendant ce temps, des ions se déplacent dans le jus et ferment le circuit.",
+        "table_intro": "Lequel de deux métaux cède le plus facilement ses électrons, la table des potentiels standard le dit : chaque métal dans une solution de son propre sel, comparé à l’hydrogène. Plus la valeur est basse, plus le métal cède facilement des électrons. Le zinc est à −0,76 V, le cuivre à +0,34 V.",
+        "table": "Si chaque métal est dans son propre sel, la tension est la différence des deux valeurs. Pour le zinc et le cuivre, cela fait 1,10 V, la tension de la pile Daniell de 1836.",
+        "table_numbers": "Dans le citron, cela ne vaut pas, car il n’y a guère de cuivre dissous dans le jus. Jerry Goodisman a plongé des paires de métaux dans de l’acide citrique à quatre pour cent et a lu 0,91 V pour le zinc et le cuivre. Le zinc et le nickel ont même donné 0,93 V là où la table ne laisse attendre que 0,50 V. La page prend donc pour chaque paire la tension mesurée. L’hydrogène prend la place du cuivre, et pour lui vaut l’équation de Nernst :",
+        "nernst": "Plus il y a déjà de zinc dissous, plus la tension est petite ; plus la solution est acide, plus elle est grande. Le cuivre dissous n’apparaît pas.",
+        "nernst_numbers": "Dix fois plus de zinc dissous coûte, selon cette équation, 29 mV à 21 °C. Goodisman a mesuré 30 ± 2 mV dans de l’acide chlorhydrique dilué. En dessous d’un pH d’environ 3,8, la tension ne suivait plus l’acidité comme le veut l’équation : sans doute parce que le zinc s’y dissout nettement même sans courant. C’est aussi pourquoi la page prend des valeurs mesurées.",
+        "current_intro": "Un citron est une pile faible, car son intérieur freine le courant comme une résistance. À la file, les tensions s’ajoutent, mais les résistances internes aussi.",
+        "current": "La tension que la file a en plus de ce que la diode demande pour elle-même pousse le courant à travers toutes les résistances du circuit. Si la tension ne suffit pas, rien ne passe. Une diode compte ici comme une tension fixe (R = 0) ; l’ampoule et la résistance, comme une résistance sans tension propre.",
+        "current_numbers": "La résistance interne vient d’une mesure au Inter-University Accelerator Centre de New Delhi : un citron donnait près de 0,9 V à vide et 0,33 V sur 1000 Ω, donc r = 1727 Ω. Avec cette valeur, deux citrons font passer 0,04 mA dans la diode rouge et trois 0,20 mA. Les diodes courantes sont faites pour 1 mA à plus de 20 mA ; elle ne brille donc que faiblement.",
+        "limit": "Chaque citron de plus apporte autant de tension et autant de résistance. Le courant reste donc en dessous de ce que donnerait un seul citron en court-circuit. Et aucun citron ne fournit plus de puissance que E²/(4r).",
+        "limit_numbers": "Pour le citron de cette page avec zinc et cuivre, cela fait 0,53 mA et 0,12 mW. Une ampoule de lampe de poche (type PR2) demande 500 mA et 1,19 W : au moins 9841 citrons de ce genre, et en de nombreuses files côte à côte.",
+        "faraday": "À chaque atome de zinc dissous correspondent deux électrons. La masse dissoute croît donc avec la charge I·t qui a circulé, et elle est la même dans chaque citron de la file (loi de Faraday).",
+        "faraday_numbers": "Quand la diode rouge brille avec trois citrons, le courant dissout 0,25 mg de zinc par citron en une heure et 5,9 mg en un jour. À chaque cuivre se forment pendant ce temps 2,2 mL d’hydrogène."
+      },
+      "computed": {
+        "system": "Tant qu’on ne change rien, le courant reste le même dans ce modèle. Deux grandeurs croissent avec le temps, aussi vite dans chaque citron : la masse dissoute m et le volume V de l’hydrogène.",
+        "rates": "Les deux croissent au rythme du courant : pour deux électrons, il y a un atome dissous et une molécule de gaz. À courant constant, ce sont deux droites.",
+        "solved": "La page n’avance donc pas à petits pas : elle met le temps dans les formules. Le volume de gaz vaut pour 25 °C et 1013 hPa. L’horloge s’arrête au bout de 24 heures.",
+        "left_out": "Un vrai citron faiblit avec le temps, et cela est laissé de côté ici : le zinc se dissout dans le jus acide même sans courant, des bulles d’hydrogène se posent sur le cuivre et le jus près des plaques s’épuise. Une vraie diode ne s’allume pas d’un coup, elle luit déjà un peu en dessous de sa tension. Les tensions ont été mesurées dans de l’acide citrique, pas dans des fruits, et la résistance interne d’un seul citron vaut ici pour tous les métaux. Que le fer et le nickel cèdent deux électrons par atome, comme le zinc, est supposé."
+      },
+      "sweet": {
+        "trick": "Il n’y a pas d’électricité en réserve dans le citron. Les électrons viennent du zinc, qui se dissout : chaque atome de zinc qui passe dans le jus en laisse deux dans le clou. Ils courent par le fil et la lampe jusqu’au cuivre, et là des ions hydrogène de l’acide les prennent. Cette réaction du zinc et de l’acide libère l’énergie qui brille dans la lampe. Le citron fournit l’acide et laisse circuler les ions ; le cuivre ne fait que transmettre les électrons.",
+        "proof": "À quoi le voit-on ? Le chimiste Jerry Goodisman a pesé les plaques avant et après le fonctionnement : le zinc était plus léger, le cuivre non. Et il a dissous des sels dans de l’acide chlorhydrique dilué où plongeaient du zinc et du cuivre. Davantage de zinc dissous abaissait la tension, davantage de cuivre dissous n’y changeait rien. Si les ions de cuivre prenaient les électrons, elle devrait monter."
+      },
+      "symbols": {
+        "Zn": "atome de zinc dans le clou",
+        "Zn2": "ion de zinc dans le jus, auquel manquent deux électrons",
+        "e": "électron",
+        "H": "ion hydrogène de l’acide",
+        "H2": "molécule d’hydrogène, un gaz",
+        "Etab": "tension d’après la table",
+        "E0": "potentiel standard du métal au pôle plus et au pôle moins",
+        "E": "tension d’un citron à vide",
+        "Estd": "tension quand tout ce qui est dissous est à 1 mol/L et le gaz à 1 atm",
+        "Rg": "constante des gaz, 8,314",
+        "T": "température",
+        "F": "constante de Faraday, 96 485",
+        "conc": "concentration des ions de zinc et des ions hydrogène",
+        "pH2": "pression de l’hydrogène",
+        "I": "courant",
+        "n": "nombre de citrons à la file",
+        "UD": "tension que demande la diode : 1,7 V rouge, 3,4 V blanche",
+        "r": "résistance interne d’un citron",
+        "R": "résistance sur le fil",
+        "P1": "puissance fournie par un citron",
+        "m": "masse dissoute dans un citron",
+        "t": "temps pendant lequel le courant a passé",
+        "M": "masse molaire : 65,38 pour le zinc",
+        "V": "volume de l’hydrogène à une plaque",
+        "Tgas": "température du gaz, 298",
+        "p": "pression de l’air"
+      }
+    },
+    "checks": {
+      "cases": {
+        "voltaic": {
+          "daniell": {
+            "title": "Zinc et cuivre d’après la table : 1,10 V",
+            "setting": "Zinc à gauche, cuivre à droite.",
+            "reads": "Wikipedia, « Daniell cell » : potentiel standard du zinc −0,7618 V, du cuivre +0,340 V, tension à vide 1,1018 V. Goodisman a dans sa table 1,103 V et, à côté, les 0,914 V qu’il a mesurés dans l’acide citrique.",
+            "why": "Vérifie la tension d’après la table que la page met à côté de la tension mesurée."
+          },
+          "loaded": {
+            "title": "Un citron sur 1000 Ω : 0,33 V",
+            "setting": "Un citron avec zinc et cuivre, une résistance de 1000 Ω.",
+            "reads": "Inter-University Accelerator Centre, New Delhi : la tension entre cuivre et zinc est de près de 0,9 V ; avec la résistance, elle tombe à 0,33 V. Wikipedia : la résistance interne se déduit des deux tensions et de la résistance.",
+            "why": "Vérifie que le citron de la page faiblit sur 1000 Ω autant que celui qui a été mesuré. Sa résistance interne vient de cette même mesure ; la page a 0,335 V parce qu’elle compte avec 0,914 V à vide au lieu de 0,9 V. L’écart permis est de 2 %."
+          },
+          "slope": {
+            "title": "Plus de zinc dissous abaisse la tension",
+            "setting": "Un citron avec zinc et cuivre ; le diagramme du tour.",
+            "reads": "Goodisman : la droite à travers ses mesures avec le sulfate de zinc dans l’acide chlorhydrique dilué, non dans un citron, a la pente −0,0130 ± 0,0008 V par unité de ln[Zn²⁺] ; les ions de cuivre n’ont pas d’effet.",
+            "why": "Confronte l’équation de Nernst avec deux électrons par atome de zinc, −0,0127 V à 21 °C, à la mesure. L’écart permis est son erreur, 6 %."
+          },
+          "three": {
+            "title": "Trois citrons et la diode rouge : 0,20 mA",
+            "setting": "Trois citrons avec zinc et cuivre, 1727 Ω chacun, et la diode rouge.",
+            "reads": "Wikipedia : une diode rouge prend environ 1,7 V ; on retranche cette tension de celle de la source et on divise le reste selon la loi d’Ohm.",
+            "why": "Vérifie le courant que montre la page : (3 · 0,914 V − 1,7 V)/(3 · 1727 Ω) = 0,2011 mA.",
+            "step": "Aucune source ne le calcule pour des citrons. À la file, les tensions et les résistances internes des trois citrons s’ajoutent ; de la somme des tensions on retranche celle de la diode."
+          },
+          "zinc": {
+            "title": "5,9 mg de zinc en un jour",
+            "setting": "Trois citrons et la diode rouge pendant 24 heures.",
+            "reads": "Wikipedia : à courant constant, la masse est m = I·t·M/(F·v), v étant la valence de l’ion. IUPAC : le zinc a la masse atomique 65,38.",
+            "why": "Vérifie combien de zinc se dissout dans chaque citron : 0,2011 mA · 86 400 s · 65,38 g/mol/(2 · 96 485 C/mol) = 5,887 mg."
+          },
+          "bulb": {
+            "title": "Des citrons pour une ampoule : 9841",
+            "setting": "Douze citrons avec zinc et cuivre et l’ampoule.",
+            "reads": "Wikipedia : une source fournit le plus de puissance quand la résistance extérieure est égale à sa résistance interne. Fiche technique de l’ampoule PR2 : 2,38 V, 0,50 A, 1,19 W.",
+            "why": "Vérifie le nombre qui se trouve sous les réglages : 1,19 W divisé par 0,1209 mW, arrondi vers le haut.",
+            "step": "Si la résistance extérieure est r, la moitié de la tension s’y trouve, et la puissance est (E/2)²/r = E²/(4r). Aucun citron ne donne plus, de quelque façon qu’on les relie ; la puissance de l’ampoule divisée par cette valeur est donc le plus petit nombre possible."
+          }
+        }
+      },
+      "symbols": {
+        "voltaic_Etab": "tension d’après la table",
+        "voltaic_E0": "potentiels standard du cuivre et du zinc",
+        "voltaic_U": "tension aux bornes de la résistance",
+        "voltaic_E": "tension d’un citron à vide, 0,914 V",
+        "voltaic_R": "résistance, 1000 Ω",
+        "voltaic_r": "résistance interne d’un citron, 1727 Ω",
+        "voltaic_Zn": "concentration des ions de zinc",
+        "voltaic_Rg": "constante des gaz",
+        "voltaic_T": "température, 294,15 K",
+        "voltaic_F": "constante de Faraday",
+        "voltaic_I": "courant",
+        "voltaic_UD": "tension de la diode rouge",
+        "voltaic_m": "zinc dissous par citron",
+        "voltaic_t": "temps",
+        "voltaic_M": "masse molaire du zinc",
+        "voltaic_N": "plus petit nombre de citrons",
+        "voltaic_P": "puissance de l’ampoule"
+      }
+    }
+  }
+}

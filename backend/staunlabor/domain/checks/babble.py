@@ -10,7 +10,7 @@ text than four fairy tales of 36,000 signs: with two letters known he has 3.1 bi
 2.3, since a short text has seen each pair too seldom. So no check goes beyond one letter.
 
 The page runs the browser port (``simulate/babble.ts``), held to this engine by
-``engine-cases.json``.
+``simulate/cases``.
 """
 
 from __future__ import annotations

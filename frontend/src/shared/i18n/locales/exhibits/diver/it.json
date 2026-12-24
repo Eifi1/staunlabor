@@ -1,0 +1,136 @@
+{
+  "experiments": {
+    "diver": {
+      "at": {
+        "bottle": "In una bottiglia piena d’acqua galleggia una piccola provetta di vetro, aperta in basso, con in cima una bolla d’aria che la tiene appena a galla.",
+        "squeeze": "Stringendo la bottiglia il diavoletto affonda; lasciando, risale.",
+        "hover": "In mezzo c’è una profondità in cui resterebbe sospeso. Ma lì non si ferma mai: continua ad affondare o risale."
+      },
+      "view": "La bottiglia con l’acqua, il diavoletto e la profondità in cui resterebbe sospeso",
+      "play": {
+        "title": "Stringere la bottiglia",
+        "hint": "Stringa la bottiglia con il cursore. Provi a tenere il diavoletto sospeso a metà.",
+        "surface": "In superficie",
+        "squeeze": "Pressione della mano",
+        "squeeze_hint": "Di quanto la mano aumenta la pressione nella bottiglia.",
+        "caption": "La bottiglia, {{depth}} cm d’acqua; tratteggiata, la profondità in cui il diavoletto resterebbe sospeso con questa pressione. Il diavoletto è disegnato ingrandito.",
+        "hover_line": "sospeso qui",
+        "motion": {
+          "floats": "Il diavoletto galleggia in alto.",
+          "rises": "Il diavoletto risale.",
+          "hovers": "Il diavoletto è sospeso – per ora.",
+          "sinks": "Il diavoletto affonda.",
+          "bottom": "Il diavoletto è sul fondo."
+        },
+        "depth": "Profondità",
+        "speed": "Velocità di discesa",
+        "bubble": "Bolla",
+        "hover": "Profondità di equilibrio"
+      },
+      "change": {
+        "title": "Modificare il diavoletto",
+        "hint": "Dia al diavoletto più o meno aria e cambi l’altezza dell’acqua.",
+        "air": "Aria nel diavoletto",
+        "air_hint": "La bolla in superficie, senza pressione. Sotto 1,81 cm³ affonderebbe.",
+        "depth": "Altezza dell’acqua",
+        "depth_hint": "Quanto è profonda l’acqua nella bottiglia."
+      },
+      "figures": {
+        "reserve": "Riserva di spinta in superficie",
+        "bubble": "Bolla per restare sospeso",
+        "sinking": "Pressione che lo fa affondare dall’alto",
+        "bottom": "Pressione sotto cui risale dal fondo"
+      },
+      "chart": {
+        "hover_hint": "La profondità in cui il diavoletto resterebbe sospeso, secondo la pressione della mano; tratteggiati, superficie e fondo.",
+        "hover": "Profondità di equilibrio",
+        "surface": "Superficie",
+        "bottom": "Fondo",
+        "depth": "Profondità",
+        "squeeze": "Pressione della mano",
+        "lift_hint": "Spinta meno peso secondo la profondità, per tre pressioni della mano. Dove una linea incrocia lo zero resta sospeso; sopra risale, sotto affonda.",
+        "lift": "Spinta meno peso"
+      },
+      "model": {
+        "intro": "Il diavoletto galleggia perché con il suo vetro e la sua bolla sposta un po’ più acqua di quanto pesi. L’aria si comprime, il vetro no.",
+        "boyle": "La bolla si restringe al crescere della pressione: quella dell’aria, quella della mano e il peso dell’acqua sopra (legge di Boyle-Mariotte).",
+        "lift": "Spinta meno peso: sale finché l’acqua che sposta pesa più di lui.",
+        "hover": "La profondità in cui le due sono uguali. Ogni kilopascal di pressione della mano la alza di 10,2 cm.",
+        "motion": "Il moto: alla massa del vetro si aggiunge l’acqua trascinata, e l’acqua lo frena."
+      },
+      "symbols": {
+        "v": "bolla",
+        "v0": "bolla in superficie senza pressione",
+        "p0": "pressione dell’aria",
+        "dp": "pressione della mano",
+        "rho": "densità dell’acqua",
+        "g": "accelerazione di gravità",
+        "z": "profondità",
+        "f": "spinta meno peso",
+        "vg": "volume del vetro",
+        "m": "massa del vetro",
+        "zs": "profondità di equilibrio",
+        "cd": "coefficiente di resistenza",
+        "a": "sezione del diavoletto"
+      },
+      "sweet": {
+        "unstable": "Il trucco: l’equilibrio è instabile. Poco sotto la profondità di equilibrio l’acqua comprime di più la bolla, il diavoletto diventa più pesante per la sua grandezza e continua ad affondare fino al fondo. Poco sopra, la bolla cresce e risale fino in superficie. Basta mezzo centimetro per fargli fare tutta la strada.",
+        "numbers": "Il diavoletto qui ha 3 g di vetro (1,2 cm³) e 2 cm³ d’aria; in superficie regge 0,19 g più del suo peso. Da 10,9 kPa di pressione affonda dall’alto; sotto 7,9 kPa risale persino dal fondo della bottiglia di 30 cm. Per restare sospeso gli serve una bolla di 1,81 cm³.",
+        "chase": "Chi vuole tenerlo sospeso deve inseguirlo di continuo: allentare quando affonda, stringere quando risale – e più di quanto si pensi, perché la profondità di equilibrio si sposta di 10 cm per kilopascal."
+      },
+      "computed": {
+        "system": "La pagina calcola il moto passo per passo, ogni 2 ms (Runge-Kutta), con la pressione della mano com’è in quell’istante. In superficie il diavoletto galleggia; sul fondo resta fermo.",
+        "check": "I test della pagina confrontano la bolla con la legge di Boyle-Mariotte, mostrano che la spinta si annulla esattamente alla profondità di equilibrio, solleva sopra e tira sotto, e confrontano i passi con la stessa equazione calcolata venti volte più fine. Il calcolo avviene nel suo browser, con le stesse formule del motore di calcolo della pagina.",
+        "left_out": "Tralasciato: che l’acqua deve prima entrare nella provetta perché la bolla si restringa (qui segue subito la pressione); che acqua e bottiglia cedono un poco; l’aria nel collo della bottiglia, la cui pressione qui è direttamente quella della mano; che in superficie il diavoletto sporge un po’; la temperatura. I valori sono un diavoletto supposto: 3 g di vetro (1,2 cm³) e 2 cm³ d’aria, in una bottiglia di 30 cm."
+      }
+    },
+    "checks": {
+      "cases": {
+        "diver": {
+          "reserve": {
+            "title": "Quanta spinta avanza",
+            "setting": "Il diavoletto della pagina, 3 g di vetro da 1,2 cm³ e 2 cm³ d'aria, in superficie, senza pressione della mano.",
+            "reads": "Sposta acqua per il suo vetro e per la sua aria; ciò che quell'acqua pesa più del vetro lo tiene su.",
+            "why": "Verifica la spinta che la pagina mostra come riserva: 0,1936 g."
+          },
+          "sinks_from_top": {
+            "title": "La pressione che lo fa affondare dall'alto",
+            "setting": "Il diavoletto in superficie; la mano preme con 10,90 kPa. Con 10,85 kPa resta su.",
+            "reads": "La pressione della mano comprime la bolla (a temperatura costante p·V resta uguale); affonda appena la bolla è più piccola di m/ρ − V_g, la bolla con cui resta sospeso.",
+            "why": "Verifica Boyle e la spinta nel ciclo dei passi temporali della pagina: 10,884 kPa, cercati come la pressione da cui un solo passo lo stacca dalla superficie.",
+            "step": "La prima fonte dà p·V costante per l'aria, la seconda l'equilibrio tra spinta e peso; insieme danno la pressione alla quale la bolla in superficie lo regge ancora appena."
+          },
+          "rises_from_bottom": {
+            "title": "La pressione sotto cui risale dal fondo",
+            "setting": "Il diavoletto giace sul fondo della bottiglia da 30 cm (prima premere forte finché è giù); poi 7,90 kPa. Con 7,95 kPa resta giù.",
+            "reads": "Giù l'acqua preme in più con ρ·g·H; risale appena la mano preme ρ·g·H in meno della pressione che lo fa affondare dall'alto.",
+            "why": "Verifica la pressione dell'acqua in profondità: 7,947 kPa, 2,936 kPa in meno che in alto. Tra le due pressioni, la profondità in cui resterebbe sospeso si trova nella bottiglia.",
+            "step": "Come sopra, con la pressione alla profondità H presa dalla terza fonte."
+          },
+          "leaves_hover": {
+            "title": "Perché non resta sospeso",
+            "setting": "La mano preme con 10 kPa; il diavoletto fermo un micrometro sotto la profondità in cui resterebbe sospeso, 9,03 cm; per cinque secondi.",
+            "reads": "Un po' più in basso la bolla è un po' più piccola, e la spinta che manca lo trascina oltre: la distanza cresce come cosh(√k·t). A muoversi sono il vetro e l'acqua che si trascina dietro, la metà del suo volume.",
+            "why": "Verifica che lo stato sospeso è instabile, e quanto in fretta: la distanza presto si moltiplica per e ogni 1,71 s. Lo scarto di 1 · 10⁻⁵ viene dalla resistenza dell'acqua e dalla curvatura della legge di Boyle; entrambe crescono con la distanza.",
+            "step": "La prima fonte dà come la bolla si restringe con la pressione, la seconda la pressione in profondità; per un piccolo passo δz la variazione è lineare. La terza dà l'acqua trascinata da una sfera, la metà del suo volume, che la pagina adotta per la provetta."
+          }
+        }
+      },
+      "symbols": {
+        "diver_reserve": "spinta che avanza, come massa",
+        "diver_rho": "densità dell'acqua, 998",
+        "diver_Vg": "volume del vetro",
+        "diver_V0": "bolla in superficie, senza pressione",
+        "diver_m": "massa del vetro",
+        "diver_p0": "pressione dell'aria in superficie, 101.325 Pa",
+        "diver_dp": "pressione della mano",
+        "diver_Vstar": "bolla con cui resta sospeso",
+        "diver_H": "profondità dell'acqua nella bottiglia",
+        "diver_dz": "distanza dalla profondità di equilibrio",
+        "diver_k": "quanto la distanza si autoalimenta",
+        "diver_pstar": "pressione alla profondità di equilibrio",
+        "diver_zstar": "profondità in cui resterebbe sospeso"
+      }
+    }
+  }
+}

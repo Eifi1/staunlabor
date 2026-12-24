@@ -1,0 +1,195 @@
+{
+  "experiments": {
+    "tippe": {
+      "at": {
+        "top": "A small top: a ball cut off, with a short stem on its flat side. Its centre of mass lies below the middle of the ball, towards the round side.",
+        "climb": "Spin it hard by its stem, round side down. Within a few seconds it leans over further and further, lies on its side and stands up on its stem. Its centre of mass is now higher than before.",
+        "spin": "Where does it get the energy from, and does it spin the other way on its head? The page computes it as a ball with its centre of mass off the middle, without the stem: until the stem touches the table, that is the same."
+      },
+      "view_scene": "The top from the side: the heavy half shaded, the stem's place coloured, the centre of mass with its height above the table.",
+      "view_chart": "The top's tilt and its centre of mass's height over time.",
+      "view_trick": "The top's spin about its own axis and seen from above, over time.",
+      "view": {
+        "tilt": "Tilt",
+        "vertical": "from above",
+        "own": "about the axis"
+      },
+      "play": {
+        "title": "Spin it and watch",
+        "hint": "The top is spun with the spin set; every change spins it afresh. In slow motion the dots round its middle are seen turning with it; the arrows at the top show the sense of turning.",
+        "caption": "Computed is a ball whose centre of mass (dot) lies below its middle, without a stem; its place coloured. Shaded the heavy half. ↺ and ↻: the sense of turning seen from above and about the axis, seen from the stem, in turns a second.",
+        "spin": "Spin",
+        "turns_unit": "turns/s",
+        "spin_hint": "The marks: from the first the top tips out of upright, from the second its energy pays for the whole way, from the third it stays on its head. The slider ends at 25 turns/s: at 27 turns/s the page's top would lift off the table.",
+        "offset": "Centre of mass below the middle (α)",
+        "offset_hint": "As a share of the radius. Turning over, the centre of mass rises by almost 2α·R, for the page's top from 20.0 to 30.0 mm.",
+        "ratio": "Shape (A/C)",
+        "ratio_hint": "The moment of inertia across the axis (A) over the one about the axis (C). Between the marks 1 − α and 1 + α the top turns fully over; below them never, above them only up to an angle.",
+        "friction": "Friction (μ)",
+        "friction_hint": "Sliding friction between ball and table. More helps only up to a point: the page's top lies level after 3.97 s with μ = 0.05, after 1.14 s with 0.3, and only after 1.68 s with 0.6.",
+        "tilt": "Tilt when spun",
+        "tilt_hint": "No top is spun exactly upright. The mark: 0.1 rad, 5.7°, as in Cohen's.",
+        "own_tile": "About its own axis",
+        "vertical_tile": "Seen from above",
+        "lost_tile": "Energy to friction",
+        "level_tile": "Level after",
+        "upright_tile": "Tips from",
+        "energy_tile": "Energy enough from",
+        "inverted_tile": "Stays on its head from",
+        "end_tile": "On its head (Jellett)",
+        "never": "never",
+        "status": {
+          "now": "After {{t}} s: tilted {{tilt}}°, the centre of mass {{h}} mm above the table.",
+          "over": "It stands on its head: level after {{half}} s, after {{t}} s tilted {{tilt}}°, the centre of mass {{rise}} mm higher. Seen from above it keeps turning the same way, but about its own axis backwards: {{own}} turns/s.",
+          "part": "It gets only part of the way: after {{t}} s tilted {{tilt}}°, the centre of mass {{h}} mm above the table.",
+          "up": "It stays upright: after {{t}} s tilted {{tilt}}°.",
+          "lifted": "After {{t}} s it would lift off the table: the table no longer pushes, and here the model ends."
+        },
+        "kind": {
+          "stays": "With A/C ≤ 1 − α this top never turns over, however fast it is spun.",
+          "turns": "With 1 − α < A/C < 1 + α it is a tippe top: spun fast enough, it stands fully on its head.",
+          "part": "With A/C ≥ 1 + α this top tips only up to an angle, never fully onto its head."
+        }
+      },
+      "chart": {
+        "caption": "The tilt over time, on the left in degrees, on the right as the centre of mass's height in mm, R − a·cos θ. Dashed: the moment the axis lies level.",
+        "axis_t": "time in s",
+        "axis_tilt": "Tilt",
+        "axis_height": "centre of mass in mm"
+      },
+      "trick": {
+        "caption": "The page's top over twelve seconds: about its own axis it turns first forwards, then backwards; seen from above it always turns the same way. Dashed the values Jellett's integral gives for the top turned over.",
+        "axis_t": "time in s",
+        "axis_spin": "spin in turns/s",
+        "vertical": "from above",
+        "own": "about the axis"
+      },
+      "model": {
+        "intro": "The page computes the top as Ueda, Sasaki and Watanabe (2005) and Bou-Rabee, Marsden and Romero (2004) do: a ball of radius R whose centre of mass G lies a = α·R below its middle, on the side away from the stem. They leave the stem out: until it touches the table, it changes nothing.",
+        "newton": "Newton and Euler: gravity, the table's push N and friction F at the contact point P act on the top. Both act at the distance r from G and change the angular momentum L.",
+        "friction": "Friction is Coulomb's sliding friction μ·N against the direction the contact point slides in, softened for very slow sliding, as Ueda and colleagues do.",
+        "contact": "The ball stays on the table: its middle stays R above it, and the centre of mass rises and falls with the axis's tilt θ. That fixes the table's push N at every moment.",
+        "jellett_intro": "However friction acts, it acts at the contact point, and its torque is at right angles to r. So one quantity is kept: Jellett's integral.",
+        "jellett": "Jellett's integral stays the same. Once the top stands fully on its head, it fixes how it turns: seen from above the same way as at the start, only slower, and since the axis now points down, about its own axis backwards.",
+        "energy": "Friction only takes energy away. So the centre of mass can rise only if the spin gives up enough energy: the top turned over spins more slowly, and the difference must pay for the climb. That gives the least spin that is enough (derived).",
+        "kinds_intro": "Whether it turns over depends on its shape: on A, the moment of inertia across the axis through G, and on C, the one about the axis.",
+        "kinds": "Ebenfeld and Scheck (1995) and Ueda and colleagues find three kinds: between these bounds the top turns fully over, below them never, above them only up to an angle. Spun faster than n₁, it tips out of upright; faster than n₄, it stays on its head.",
+        "numbers": "For the page's top, Cohen's (15 g, 2.5 cm, α = 0.2, A = C, μ = 0.3): n₁ = 25.1 rad/s (4.0 turns/s), its energy is enough from 37.3 rad/s (5.9 turns/s), n₄ = 56.4 rad/s (9.0 turns/s). Spun at 100 rad/s (15.9 turns/s), it lies level after 1.14 s, is past 150° after 2.18 s and at 175° after 12 s, wandering up to 20 cm on the way. Its centre of mass rises from 20.0 to 30.0 mm; of 21.7 mJ, 12.6 mJ are left, friction takes 42 %. About its own axis it ends turning at −66.27 rad/s; Jellett's integral says −66.25 rad/s."
+      },
+      "computed": {
+        "system": "The top's state is 13 numbers: the direction of its axis, its angular velocity, the velocity and place of its centre of mass on the table, and a mark across the axis that turns with it for the drawing only. At every moment they give the table's push and the accelerations.",
+        "step": "One step of the classical Runge–Kutta method. Friction stops a small slide very quickly, at the rate κ; the step h stays short enough that h·κ is at most 2.",
+        "solved": "The step is 0.5 ms, where friction is stiffer a whole fraction of it: 24 000 steps for the page's top's twelve seconds. The browser computes the same lines as the server. Where the table's push falls to naught, the run ends: there the top would jump.",
+        "left_out": "Left out: the stem and the cut-off ball's flat side, so its landing on the stem; rolling and pivoting friction, so the top turned over spins on here for ever, where a real one slows down and falls over; the air; a jump, where the table no longer pushes."
+      },
+      "sweet": {
+        "trick": "The trick: friction at the contact point does not only brake, it tips the axis. Because the centre of mass lies below the middle, the contact point slides sideways, and the friction there tilts the top further and further. Jellett's integral meanwhile fixes how it will turn at the end: seen from above, the same way. But its axis now points down, and so, seen from the stem, it turns backwards.",
+        "numbers": "The page's top turns about its axis first at 15.9 turns/s and at the end at −10.5 turns/s; seen from above it turns the same way all the time and ends at 10.5 turns/s."
+      },
+      "symbols": {
+        "M": "the top's mass",
+        "rG": "the place of the centre of mass G",
+        "N": "the table's push, straight up",
+        "F": "the friction force at the contact point, level",
+        "L": "the angular momentum about the centre of mass",
+        "omega": "the angular velocity",
+        "AC": "the moments of inertia across the axis and about it, through G",
+        "k": "the direction of the axis, towards the stem",
+        "r": "the way from the centre of mass to the contact point",
+        "aR": "the centre of mass's distance from the middle, the ball's radius",
+        "g": "the acceleration of gravity",
+        "mu": "the coefficient of sliding friction",
+        "vP": "the contact point's sliding velocity",
+        "vG": "the centre of mass's velocity",
+        "Lambda": "the sliding speed below which friction softens",
+        "zG": "the centre of mass's height above the table",
+        "theta": "the axis's tilt from the vertical",
+        "lambda": "Jellett's integral",
+        "Omega": "the spin about the vertical once on its head",
+        "n0": "the spin about the axis when spun",
+        "theta0": "the tilt when spun",
+        "alpha": "the centre of mass's distance from the middle in radii",
+        "E": "the top's energy",
+        "q": "the ratio of the spins on its head and at the start",
+        "n1": "the spin from which the upright top tips",
+        "n4": "the spin when spun from which it stays on its head",
+        "y": "the top's state",
+        "e": "the mark across the axis",
+        "xG": "the place of the centre of mass on the table",
+        "h": "the time step",
+        "stages": "the four slopes of a Runge–Kutta step",
+        "kappa": "the rate at which friction stops a small slide"
+      }
+    },
+    "checks": {
+      "cases": {
+        "tippe": {
+          "upright": {
+            "title": "Upright up to 36.39 rad/s",
+            "setting": "Ueda and colleagues' top: radius 1.5 cm, 15 g, a = 0.15 cm, A = C = (2/5)·M·R², μ = 0.1.",
+            "reads": "Ueda, Sasaki and Watanabe: tops of Groups II and III become unstable upright when n > n₁ = √(M·g·a/(C·(A/C − (1 − a/R))))·(1 − a/R); for this top they give n₁ = 36 rad/s.",
+            "why": "Checks the spin from which the upright top tips: 36.39 rad/s with g = 9.80665 m/s² (the source computes with 980 cm/s²). Spun more slowly it stays up: at 30 rad/s it stays upright with Ueda and colleagues as on the page."
+          },
+          "part_way": {
+            "title": "Only up to 2.214 rad",
+            "setting": "Ueda and colleagues' Group III top: a/R = 0.15, A/C = 1.25, C = 0.8·(2/5)·M·R².",
+            "reads": "Ueda and colleagues: tops with A/C > 1 + a/R tip only up to the angle θ_f = arccos(a/(R·(1 − A/C))); for this top 2.21 rad, and their run stays below it.",
+            "why": "Checks the angle past which the page lets no such top tip: arccos(−0.6) = 2.214 rad, 126.9°. In the page's run it stands at 107° after 12 s, below it, as with Ueda and colleagues."
+          },
+          "inverted": {
+            "title": "On its head from 56.37 rad/s",
+            "setting": "The page's top, Cohen's.",
+            "reads": "Bou-Rabee, Marsden and Romero (Theorem 4.1): the inverted state is stable when −εμ(1 + ε)⁴ + Fr²(1 − ε)²(σ(1 + ε) − 1) > 0, with σ = C/A, μ = M·R²/A and ε the centre of mass's distance from the middle in radii.",
+            "why": "Checks the spin from which the top stays on its head against another way of writing the same condition: Fr² = 8.1, the spin √(8.1·g/R) = 56.37 rad/s. Fr is here the spin in units of √(g/R), as the square in the theorem requires."
+          },
+          "jellett": {
+            "title": "Backwards at 66.25 rad/s",
+            "setting": "The page's top, for twelve seconds.",
+            "reads": "Bou-Rabee and colleagues: Jellett's integral J = −π·q is kept; the inverted state turns at σFr·(1 − ε)/(1 + ε) about the vertical. Wikipedia: on its stem the top turns, seen from above, the same way as when spun.",
+            "why": "Checks the spin about its own axis at the end of the run: Jellett's integral at the start, C·n₀·(R·cos θ₀ − a), over C·(R + a), gives 66.25 rad/s, so −66.25 rad/s about the axis now pointing down. After 12 s the axis still nods just under 5° off the vertical; the page stands at −66.27 rad/s, 3·10⁻⁴ off, 10⁻³ allowed."
+          },
+          "energy": {
+            "title": "Energy enough from 37.35 rad/s",
+            "setting": "The page's top, Cohen's.",
+            "reads": "Bou-Rabee and colleagues: for a fixed J the top turned over spins more slowly than upright; if the initial spin is fast enough, the drop in rotational energy outweighs the gain in potential energy. Wikipedia: friction also takes rotational energy away; the total energy does not rise.",
+            "why": "Checks the spin from which the energy pays for the whole way: by hand, by halving, 37.35 rad/s, as on the page.",
+            "step": "No source gives the formula. The energy at the start, ½·C·n₀² + M·g·(R − a·cos θ₀), must be at least the turned top's, ½·C·Ω² + M·g·(R + a), with Ω from Jellett's integral, n₀·(R·cos θ₀ − a)/(R + a)."
+          },
+          "level": {
+            "title": "Level after 2.33 s",
+            "setting": "Ueda and colleagues' top, spun at 100 rad/s with a tilt of 0.1 rad.",
+            "reads": "Ueda and colleagues, Figure 3: this top's tilt θ over time, with Coulomb's friction softened for slow sliding with Λ = 1 cm/s.",
+            "why": "Checks the run itself: in the figure the curve θ crosses the height π/2 at 2.33 s (read off); on the page the top lies level after 2.329 s. Read to ±0.02 s, and the curve nods by as much: 2 % allowed."
+          }
+        }
+      },
+      "symbols": {
+        "tippe_n1": "the spin from which the upright top tips",
+        "tippe_M": "the top's mass",
+        "tippe_a": "the centre of mass's distance from the middle",
+        "tippe_R": "the ball's radius",
+        "tippe_AC": "the moments of inertia across the axis and about it, through the centre of mass",
+        "tippe_thetaf": "the angle up to which the top tips",
+        "tippe_eps": "the centre of mass's distance from the middle in radii",
+        "tippe_mass": "the mass in units of A/R²",
+        "tippe_sigma": "the ratio of the moments of inertia",
+        "tippe_Fr": "the spin in units of √(g/R)",
+        "tippe_Omega0": "the spin when spun from which it stays on its head",
+        "tippe_lambda": "Jellett's integral",
+        "tippe_n0": "the spin when spun",
+        "tippe_theta0": "the tilt when spun",
+        "tippe_Omega": "the spin about the vertical on its head",
+        "tippe_omega3": "the spin about its own axis on its head",
+        "tippe_C": "the moment of inertia about the axis",
+        "tippe_aR": "the centre of mass's distance from the middle, the radius",
+        "tippe_thalf": "the moment the axis lies level",
+        "tippe_theta": "the axis's tilt",
+        "tippe_F": "the friction force",
+        "tippe_mu": "the coefficient of sliding friction",
+        "tippe_N": "the table's push",
+        "tippe_vP": "the contact point's sliding velocity",
+        "tippe_Lambda": "the sliding speed below which friction softens"
+      }
+    }
+  }
+}

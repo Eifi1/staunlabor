@@ -1,0 +1,185 @@
+{
+  "experiments": {
+    "billiards": {
+      "at": {
+        "table": "Two balls of the same size and weight lie on the cloth of a billiard table. The cue sends the white cue ball against the coloured object ball, which it strikes off centre.",
+        "rules": "Players know two rules for where the cue ball goes. Struck at its centre, so that it slides without spin, it leaves at a right angle to the object ball. Struck higher, so that it rolls, it runs on along that line at first and then bends forward: after a half-ball hit it leaves its own line at about 30°.",
+        "coriolis": "Why it bends, Gaspard-Gustave Coriolis worked out in 1835, in a book of his own on the game of billiards."
+      },
+      "table_view": "The table from above: the white cue ball comes in from the left and strikes the coloured object ball. Dashed: the cue ball's line, and the lines at 90° and 30°.",
+      "cue_view": "The cue ball from behind: the dot is where the cue strikes it",
+      "trick_view": "The velocities after the hit: the cue ball's own along the tangent line, v₀, the one its spin would give it, w₀, and where five sevenths of the one and two sevenths of the other lead, v_f",
+      "play": {
+        "title": "The table",
+        "hint": "Drag the handle on the object ball's line to set the cut, choose where the cue strikes, and shoot. Speed and cloth are set below.",
+        "shoot": "Shoot",
+        "caption": "The cue ball's path is thick while it slides and thin once it rolls; the dot marks where it begins to roll. Dashed from where it strikes: the tangent line, at 90° to the object ball's path, and the line at 30° to its own.",
+        "stroke": "Where the cue strikes",
+        "strokes": {
+          "draw": "Draw",
+          "stun": "Stun",
+          "follow": "Follow"
+        },
+        "tip": "Height of the cue tip above the centre",
+        "tip_hint": "In radii of the ball. Above the centre gives topspin, below it backspin. At 0.4, two fifths of the radius, the ball rolls from the start. The page takes this spin to be the spin at the hit.",
+        "cut": "Cut angle",
+        "cut_hint": "Between the cue ball's line and the line through both centres at the hit. 0° is a full hit, 30° a half-ball hit.",
+        "phase": {
+          "ready": "Ready, at a cut of {{cut}}°. Shoot.",
+          "coming": "The cue ball runs to the object ball.",
+          "sliding": "Hit. The cue ball slides on the cloth.",
+          "rolling": "Both balls roll on in straight lines.",
+          "done": "Done: the balls lie still or have rolled out of the picture."
+        },
+        "verdict": {
+          "stop": "The cue ball stops dead: it hit full and without spin, gave the object ball all its speed and kept none.",
+          "full": "Hit full, the cue ball keeps no speed of its own, only its spin. The cloth turns that into rolling: it runs straight on or back at {{speed}} m/s, two sevenths of what its spin carried.",
+          "stun": "A right angle: without spin, the cue ball keeps to the tangent line and parts from the object ball at {{between}}°. On the cloth it only slows down.",
+          "follow": "Narrower: the cue ball first slides along the tangent line, at a right angle to the object ball, then its spin bends it forward by {{bend}}°. It parts from the object ball at {{between}}° and leaves its own line at {{cue}}°.",
+          "draw": "Wider: the cue ball first slides along the tangent line, then its backspin bends it back by {{bend}}°. It parts from the object ball at {{between}}° and leaves its own line at {{cue}}°."
+        }
+      },
+      "figures": {
+        "cut": "Cut angle φ",
+        "fraction": "Ball-hit fraction",
+        "spin": "Spin at the hit, R·ω/v",
+        "cue": "Cue ball from its line, θ",
+        "between": "Between the two balls",
+        "bend": "Bent while it slides",
+        "stopped": "It stops dead.",
+        "slide": "Cue ball slides for",
+        "roll": "Cue ball rolls from",
+        "speed": "Cue ball rolls on at",
+        "target_roll": "Object ball rolls from",
+        "stun_roll": "Struck at its centre, rolls from"
+      },
+      "chart": {
+        "hint": "Where the cue ball goes at every cut: without spin, rolling, and with the cue where you set it. Without spin it keeps to the tangent line, 90° − φ; rolling, it stays near 30° over a wide range.",
+        "stun": "Without spin",
+        "rolling": "Rolling",
+        "yours": "Your cue",
+        "angle": "Cue ball from its line θ",
+        "cut": "Cut angle φ",
+        "now": "your cut"
+      },
+      "change": {
+        "title": "Change the shot",
+        "hint": "Speed and cloth change how long and how far the cue ball slides, but not where it goes in the end.",
+        "speed": "Speed of the cue ball at the hit",
+        "speed_hint": "How hard the cue ball is shot. Twice as fast, the curve is four times as long.",
+        "friction": "Sliding friction on the cloth, μ",
+        "friction_hint": "Between ball and cloth, 0.15 to 0.4, typically {{typical}}. Twice the friction, half the curve."
+      },
+      "model": {
+        "intro": "The page computes two equal balls on a level cloth in two steps: the hit, then the run on the cloth. Each has a closed solution; nothing is stepped.",
+        "hit": "At the hit the balls push on each other only along the line through both centres: they are taken as smooth and perfectly elastic. So the object ball takes the cue ball's speed along that line, and the cue ball keeps the part across it, along the tangent line. Its spin it keeps whole: smooth balls cannot pass any on.",
+        "tip": "The spin comes from the cue. Struck the height h above the centre, the ball turns as well as moving off. At h = 2R/5 its spin matches its speed and it rolls from the start; below the centre it turns backwards.",
+        "slip": "On the cloth the ball's point of contact slips as long as its spin does not match its speed. Friction acts against the slip: it slows the ball's centre and changes its spin, both in the slip's own direction, so the slip shrinks without turning.",
+        "parabola": "A force of constant size and direction, as on a thrown stone: the path is a parabola, as Coriolis showed in 1835. It lasts Δt; then the ball rolls on in a straight line.",
+        "final": "Where it rolls on: five sevenths of the velocity it had after the hit, plus two sevenths of the velocity its spin would give it. The friction μ cancels out.",
+        "rolling": "For a cue ball that rolls at the hit, this gives its angle θ from its own line (Wallace and Schroeder). It is at most 33.7°, at a cut of 28.1°, and stays between 27.3° and 33.7° from a quarter to three quarters of a ball: the players' 30° rule.",
+        "stun": "A ball sliding without spin – the object ball after the hit, or a ball struck at its centre – rolls after the distance d and keeps five sevenths of its speed."
+      },
+      "symbols": {
+        "vO": "speed of the object ball after the hit",
+        "vC": "speed of the cue ball after the hit, along the tangent line",
+        "v": "speed of the cue ball at the hit",
+        "phi": "cut angle, between the cue ball's line and the line of the centres",
+        "R": "radius of the ball",
+        "omega": "spin of the ball",
+        "h": "height of the cue tip above the ball's centre",
+        "u": "slip of the point of contact on the cloth",
+        "w": "velocity the spin alone would give the ball, rolling",
+        "mu": "sliding friction between ball and cloth",
+        "g": "gravitational acceleration",
+        "dt": "how long the ball slides",
+        "u0": "slip right after the hit",
+        "vf": "velocity once it rolls",
+        "v0": "velocity right after the hit",
+        "w0": "velocity the spin would give it right after the hit",
+        "theta": "angle of the rolling cue ball from its own line",
+        "d": "distance until it rolls",
+        "p": "position of the ball's centre",
+        "p0": "position at the hit",
+        "t": "time since the hit",
+        "u0hat": "direction of the slip, the same throughout"
+      },
+      "sweet": {
+        "intro": "The trick is the slip at the point of contact. Friction pulls against it in one fixed direction until it is gone, and what the cue ball ends with is fixed at the hit already: five sevenths of its velocity and two sevenths of what its spin would give it.",
+        "view_hint": "Dashed: the cue ball's velocity after the hit, v₀, and its spin's, w₀, both in units of its speed at the hit. Solid: five sevenths of the one and two sevenths of the other, put end to end. The arrow v_f shows where it rolls on.",
+        "now": "Here the cue ball leaves the hit along the tangent line at {{v0}} m/s, and its spin would carry it at {{w0}} m/s along its old line, a minus meaning backwards. Five sevenths of the one and two sevenths of the other: it rolls on at {{vf}} m/s, {{cue}}° from its line.",
+        "stun": "Without spin there is nothing to add: the cue ball stays on the tangent line, at a right angle to the object ball, and slows to five sevenths. Rolling, the spin's two sevenths point along the old line and pull the path forward; drawn, they point back.",
+        "speed": "Neither the speed nor the cloth appears in the five and two sevenths. A harder shot or a smoother cloth only stretches the curve: here the cue ball slides for {{slide}} s and rolls from {{roll}} cm on. A ball struck at its centre at {{speed}} m/s slides {{stun}} cm before it rolls.",
+        "approach": "On the way from the cue to the object ball, the cloth turns every spin towards rolling as well. That is why players strike a little low for a stun shot from far off. The page leaves that run out and takes the spin the cue gives as the spin at the hit."
+      },
+      "computed": {
+        "system": "Nothing is solved step by step here. Each ball's run has a closed form: while it slides, its centre moves with constant acceleration; then in a straight line at constant speed.",
+        "position": "Where the centre is at the time t after the hit, while the ball slides; from Δt on it moves straight on at v_f.",
+        "drawing": "The page computes the position of both balls this way for every frame. The cue ball's run to the object ball is drawn at the speed of the hit; what the cloth does to it there is left out.",
+        "data": "The balls are pool balls, 57.15 mm (2.25 in) across. The cloth's sliding friction is 0.2, the typical value Alciatore gives (0.15 to 0.4).",
+        "check": "The page's tests hold the computation to the sources: the stun shot's right angle and the 33.67° after a half-ball hit to Alciatore's technical proofs, and the widest angle, 33.75°, found by halving; a drawn ball's angle to his formula for any spin; the distance to rolling to his and Coriolis's 12/49; and how long the path bends, read off the computed positions alone. It is computed in your browser, with the same formulas as in the page's engine.",
+        "left_out": "Left out: friction between the balls, which throws the object ball a little off the line of the centres; the balls' small losses at the hit; side spin; the cue's tilt and the speed it keeps; rolling resistance, so that the balls roll on until they leave the picture; the cushions; and the run from the cue to the object ball."
+      }
+    },
+    "checks": {
+      "cases": {
+        "billiards": {
+          "stun": {
+            "title": "The right angle: 90°",
+            "setting": "A cut of 40°, the cue at the centre: no spin at the hit; 2 m/s, cloth 0.2.",
+            "reads": "Two smooth balls of equal mass, one at rest: after the hit one moves only along the tangent line, the other only along the line of the centres. Their paths are perpendicular (Alciatore, TP 3.1; the tangent line in Wikipedia's glossary).",
+            "why": "Checks the angle between the two balls' paths once both roll: 90°, though the cue ball slides first."
+          },
+          "half_ball": {
+            "title": "The 30° rule: 33.67°",
+            "setting": "A half-ball hit, a cut of 30°; the cue two fifths of the radius above the centre, so that the cue ball rolls at the hit.",
+            "reads": "A rolling cue ball leaves its line at θ with tan θ = sin φ·cos φ/(sin² φ + 2/5), where φ = arcsin(1 − f) for the ball-hit fraction f (Wallace and Schroeder; Alciatore, TP 3.3).",
+            "why": "Checks where the page's rolling cue ball goes after a half-ball hit: 33.67° from its line."
+          },
+          "widest": {
+            "title": "The widest angle: 33.75°",
+            "setting": "Rolling, a cut of 28.13°.",
+            "reads": "The rolling cue ball's angle is widest where sin φ = √2/3, at a cut of 28.126°: 33.749° (Alciatore, TP 3.3).",
+            "why": "Checks the widest angle the page's cue ball reaches over all cuts, found by halving between 10° and 50°: 33.749°."
+          },
+          "draw": {
+            "title": "Five sevenths and two sevenths",
+            "setting": "A half-ball hit, the cue two fifths of the radius below the centre: drawn.",
+            "reads": "The cue ball ends with five sevenths of its velocity after the hit and two sevenths of what its spin would give it, whatever the cloth (Alciatore, TP A.4; Coriolis 1835): tan θ = 5v·sin φ·cos φ/(5v·sin² φ − 2Rω).",
+            "why": "Checks a drawn cue ball, which comes back: 109.11° from its line."
+          },
+          "roll": {
+            "title": "Until it rolls: 49.95 cm",
+            "setting": "A full hit at 2 m/s, cloth 0.2: the object ball leaves at 2 m/s without spin, like a ball struck at its centre.",
+            "reads": "A ball sliding without spin rolls after d = 12·v²/(49·μ·g) (Alciatore, TP 4.1; Coriolis's 24/49·W₀²/(2fg)).",
+            "why": "Checks how far the page's object ball slides before it rolls: 49.95 cm."
+          },
+          "bend": {
+            "title": "The parabola's end: 0.2523 s",
+            "setting": "The page's start: a half-ball hit, rolling, 2 m/s, cloth 0.2.",
+            "reads": "The slip keeps its direction, so the path is a parabola (Coriolis 1835) for Δt = 2u₀/(7μg); for a rolling cue ball Δt = (2v·sin φ/(7μg))·√(cos² φ + (sin φ − 1/sin φ)²) (Alciatore, TP A.4).",
+            "why": "Checks where the computed path stops bending, read off its positions alone: 0.2523 s after the hit."
+          }
+        }
+      },
+      "symbols": {
+        "billiards_phi": "cut angle",
+        "billiards_theta": "angle of the cue ball from its line once it rolls",
+        "billiards_f": "ball-hit fraction",
+        "billiards_v": "speed of the cue ball at the hit",
+        "billiards_vC": "velocity of the cue ball after the hit",
+        "billiards_vO": "velocity of the object ball after the hit",
+        "billiards_R": "radius of the ball",
+        "billiards_omega": "spin of the cue ball, about the axis across its line",
+        "billiards_omega0": "spin right after the hit",
+        "billiards_r": "from the point of contact up to the centre",
+        "billiards_mu": "sliding friction between ball and cloth",
+        "billiards_d": "distance until it rolls",
+        "billiards_dt": "how long the path bends",
+        "billiards_u0": "slip of the point of contact after the hit",
+        "billiards_vf": "velocity once it rolls",
+        "billiards_v0": "velocity after the hit"
+      }
+    }
+  }
+}

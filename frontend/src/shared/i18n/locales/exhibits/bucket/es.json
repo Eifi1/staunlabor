@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "bucket": {
+      "view_scene": "La varilla en su caja vista de lado, el recipiente encima en corte y el sonido como anillos",
+      "view_chart": "El nivel a 1 m según el tono, para la varilla sola y el recipiente abierto y con tapa",
+      "view_trick": "Lo bien que una superficie entrega su movimiento como sonido, según ka",
+      "at": {
+        "pin": "De una caja sobresale una varilla de metal. Un excitador la hace temblar arriba y abajo al ritmo de la música, a 440 Hz menos de una milésima de milímetro. Si acerca el oído, no oye casi nada.",
+        "vessel": "Ponga un vaso, un tarro o un cubo con el fondo sobre la punta, y la música suena fuerte y clara desde el recipiente. Su fondo se mueve con la varilla y se convierte en la membrana de un altavoz.",
+        "question": "¿Por qué el fondo más grande cambia tanto las cosas? ¿Y por qué un cubo abierto suena más pobre en los graves que uno con tapa?"
+      },
+      "play": {
+        "title": "Ponerlo y escuchar",
+        "hint": "Ponga un recipiente sobre la varilla y elija el tono. Los niveles valen a 1 m, promediados en todas las direcciones; la varilla se mueve igual de rápido con recipiente que sin él.",
+        "put_on": "Poner",
+        "take_off": "Quitar",
+        "vessel": "Recipiente",
+        "vessels": {
+          "cup": "Vaso",
+          "jar": "Tarro",
+          "bucket": "Cubo"
+        },
+        "top": "Arriba",
+        "open": "abierto",
+        "lid": "tapa",
+        "hz": "Tono",
+        "hz_hint": "La frecuencia que toca la varilla, de 50 Hz a 10 kHz. La marca: 440 Hz, el la con el que empieza la página.",
+        "across": "Diámetro del fondo",
+        "across_hint": "Cuanto más ancho el fondo, más aire empuja. Las marcas: vaso 6 cm, tarro 8 cm, cubo 24 cm.",
+        "depth": "Profundidad",
+        "depth_hint": "Lo que recorre el sonido desde la cara interior del fondo hasta la abertura. Las marcas: vaso 9 cm, tarro 12 cm, cubo 25 cm; 0 es una placa plana.",
+        "speed": "Velocidad de la varilla",
+        "speed_hint": "Lo rápido que sube y baja la varilla como máximo: el volumen del amplificador. La marca: 2 mm/s, como al principio.",
+        "caption": "La caja con el excitador, la varilla y, puesto, el recipiente en corte con el fondo sobre la punta. Los anillos muestran el sonido, más marcados cuanto más fuerte suena a 1 m; el temblor está muy exagerado.",
+        "pin_short": "Varilla",
+        "level_short": "A 1 m: {{db}} dB",
+        "status": {
+          "alone": "La varilla sola a {{hz}} Hz: {{pin}} dB a 1 m.",
+          "on": "Con el recipiente: {{vessel}} dB en vez de {{pin}} dB, {{gain}} dB más fuerte."
+        },
+        "pin_tile": "Varilla sola",
+        "vessel_tile": "Con recipiente",
+        "gain_tile": "Más fuerte en",
+        "closed_tile": "Con tapa",
+        "open_tile": "Abierto",
+        "low_tile": "Más fuerte, muy grave",
+        "corner_tile": "Abierto igual que cerrado",
+        "swing_tile": "Recorrido de la varilla",
+        "area_tile": "Fondo frente a punta",
+        "ka_tile": "ka del fondo",
+        "sound_hint": "Un tono senoidal en el tono elegido, tan fuerte como suena a 1 m: 70 dB a pleno volumen; la varilla sola queda muda. En silencio por encima de 4 kHz."
+      },
+      "chart": {
+        "caption": "El nivel a 1 m según el tono, de 50 Hz a 10 kHz: la varilla sola y, puesto, el recipiente abierto y con tapa (lo no elegido, a trazos); el punto en el tono elegido, la línea de puntos en 0 dB.",
+        "axis_db": "dB a 1 m",
+        "axis_hz": "Hz",
+        "pin_line": "varilla",
+        "open_line": "abierto",
+        "closed_line": "tapa"
+      },
+      "trick": {
+        "caption": "Lo bien que una superficie entrega su movimiento como sonido, r según ka, ambos en escala logarítmica: un pistón en una pared (a trazos), una superficie libre con la cara trasera cerrada (la mitad) y el cubo abierto. Los puntos: la punta de la varilla y el fondo del cubo abierto a 440 Hz.",
+        "pin_dot": "varilla",
+        "bottom_dot": "cubo",
+        "wall_line": "en una pared"
+      },
+      "model": {
+        "intro": "Un altavoz empuja el aire de un lado a otro. Que eso se convierta en sonido depende de lo grande que sea la superficie que empuja frente a la longitud de onda: una superficie pequeña sobre todo aparta el aire hacia el lado en vez de enviarlo lejos como onda.",
+        "power": "La potencia que una superficie S cede al aire al moverse de un lado a otro con la velocidad U. r es su resistencia de radiación dividida por ρcS (Aarts 2026): la parte del movimiento que se va como sonido.",
+        "wall": "Para un pistón circular de radio a en una pared (Aarts 2026, ec. 15): r crece con (ka)² mientras ka es pequeño y llega a 1 por encima de ka ≈ 1, con un rebase cerca de ka ≈ 2,5. k es el número de onda, 2π entre la longitud de onda.",
+        "wall_numbers": "A 440 Hz la punta de la varilla, de 3 mm, tiene ka = 0,012; el fondo del cubo, de 24 cm, ka = 0,97: en una pared entregaría su movimiento como sonido con r = 0,40.",
+        "open_intro": "Ni la varilla ni el recipiente están en una pared. Una superficie con la cara trasera cerrada, la punta sobre su varilla o el fondo de un recipiente con tapa, radia a todo el espacio y en los graves tiene la mitad de resistencia que en una pared (Aarts: el tubo frente al pistón).",
+        "half": "Libre, con la cara trasera cerrada: la mitad. Exacto en los graves; con ka = 1 queda un 11 % por debajo del tubo de Aarts, y donde una superficie concentra su sonido hacia delante, hasta 3 dB por debajo.",
+        "short": "Un recipiente abierto: la cara interior del fondo empuja el aire del recipiente en sentido contrario, y este sale por la abertura, el camino d más allá. Dos fuentes opuestas casi se anulan en los graves: el cortocircuito acústico. d es la profundidad h más el borde propio de la placa, 8a/(3π) (Soares y Debut 2023).",
+        "short_numbers": "En el cubo d = 35,2 cm. Abierto y con tapa suena igual de fuerte a 294 Hz; por encima, abierto suena más fuerte, por debajo más débil: 8,7 dB a 100 Hz, 14,6 dB a 50 Hz. Una placa plana sin profundidad es el disco de Mellow y Kärkkäinen que oscila en el espacio libre.",
+        "level": "El nivel a 1 m: la potencia sonora sobre 1 pW en decibelios, repartida sobre una esfera de 1 m de radio (Wikipedia, «Sound power»: L_W = L_p + 10·log₁₀(A_S/A₀)).",
+        "level_numbers": "A 440 Hz y 2 mm/s la varilla sola llega a −17,7 dB, por debajo de los 0 dB del umbral de audición a 1 kHz. Con el cubo abierto son 60,3 dB, 78,0 dB más: 63 millones de veces la potencia.",
+        "gain": "En los graves y con tapa, de la ganancia solo queda la razón de los diámetros: el área crece con su cuadrado, r con el cuadrado de ka, y la potencia, por tanto, con la cuarta potencia.",
+        "gain_numbers": "El cubo, 80 veces más ancho que la punta, gana así 76,1 dB; el tarro, 57,0 dB; el vaso, 52,0 dB. El doble de ancho son 12,0 dB más."
+      },
+      "computed": {
+        "system": "Todo son fórmulas cerradas: ningún bucle de tiempo, ninguna ecuación diferencial. La única función que no conoce una calculadora de bolsillo es la función de Bessel J₁ en la resistencia del pistón.",
+        "bessel": "La integral de Bessel, calculada con la regla del punto medio en N puntos. Para este integrando periódico es exacta hasta las últimas cifras con N = ⌊x⌋ + 40.",
+        "solved": "Por debajo de ka = 1 la página usa en su lugar la serie de r, Σ (−1)^(m+1)·(ka)^(2m)/(m!·(m+1)!), para que 1 − J₁(2ka)/(ka) no pierda cifras; lo mismo con la serie de 1 − sin(kd)/(kd) por debajo de kd = 0,1. El navegador recalcula las curvas del gráfico con cada cambio.",
+        "left_out": "Omitido: el excitador. La varilla mueve el fondo a su propia velocidad, como si el recipiente no pesara nada; un excitador real se frena bajo la masa del recipiente, y la ganancia es menor. También la flexión del fondo, las paredes y la mano, el aire del recipiente como un tubo con resonancias propias, la caja bajo la varilla, los ecos de la sala y cómo pondera el oído los tonos."
+      },
+      "sweet": {
+        "trick": "El área cuenta dos veces. Un fondo 80 veces más ancho que la punta empuja, a la misma velocidad, 6400 veces más aire. Y lo entrega mejor: bajo una superficie pequeña el aire simplemente se aparta hacia el lado, una grande tiene que empujarlo. Así r también crece con el área, y la potencia con la cuarta potencia del ancho.",
+        "numbers": "A 440 Hz la punta tiene r = 3,7·10⁻⁵, el cubo abierto 0,36: 9800 veces más. Por 6400 del área dan 63 millones, 78,0 dB."
+      },
+      "symbols": {
+        "Pi": "potencia sonora radiada",
+        "rho": "densidad del aire, 1,2041 kg/m³ a 20 °C",
+        "c": "velocidad del sonido, 343 m/s a 20 °C",
+        "S": "área de la superficie que vibra",
+        "U": "velocidad de la superficie (amplitud)",
+        "r": "resistencia de radiación dividida por ρcS",
+        "rwall": "r de un pistón circular en una pared",
+        "J1": "función de Bessel de primera especie y orden uno",
+        "k": "número de onda, 2π entre la longitud de onda",
+        "a": "radio de la superficie",
+        "f": "tono, la frecuencia",
+        "rclosed": "r de una superficie libre con la cara trasera cerrada",
+        "ropen": "r del fondo de un recipiente abierto",
+        "d": "camino desde la cara trasera del fondo hasta la delantera",
+        "h": "profundidad del recipiente",
+        "L": "nivel a 1 m, en todas las direcciones",
+        "P0": "potencia de referencia, 1 pW",
+        "DL": "ganancia del recipiente en los graves",
+        "D": "diámetro del fondo",
+        "ds": "diámetro de la punta de la varilla",
+        "x": "argumento de la función de Bessel, 2ka",
+        "tau": "variable de integración",
+        "N": "número de puntos"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bucket": {
+          "pin": {
+            "title": "La varilla sola como monopolo: −17,70 dB",
+            "setting": "La varilla sola a 440 Hz y 2 mm/s, su punta de 3 mm.",
+            "reads": "Un monopolo de intensidad de fuente Q crea el campo de presión p = Q/(4πr)·e^(i(ωt − kr)) y radia la potencia Π = |Q|²/(8πρc); un pistón de área S que vibra con la velocidad U tiene Q = iωρSU, en una pantalla con un factor 2. El tubo tiene la mitad de resistencia que el pistón, porque radia a todo el espacio y el pistón solo a un semiespacio. La potencia de referencia es 1 pW, y L_W = L_p + 10·log₁₀(A_S/A₀). Aire a 20 °C: unos 343 m/s y 1,2041 kg/m³.",
+            "why": "Comprueba el nivel de la varilla sola frente a un monopolo que radia a todo el espacio. A mano: Π = (2π·440 Hz · 1,2041 kg/m³ · 7,07 mm² · 2 mm/s)²/(8π · 1,2041 kg/m³ · 343 m/s) = 2,13·10⁻¹³ W, y 10·log₁₀(0,213) − 10·log₁₀(4π) = −6,71 − 10,99 = −17,70 dB."
+          },
+          "ka_one": {
+            "title": "El fondo en una pared con ka = 1: 0,4233",
+            "setting": "El cubo con tapa a 454,9 Hz, donde su fondo tiene ka = 1.",
+            "reads": "El pistón circular rígido del mismo radio en una pantalla infinita radia a un semiespacio; para él Zp/ρc = 1 − J₁(2ka)/(ka) − i·H₁(2ka)/(ka), H₁ la función de Struve. Con ka = 1, Z/ρc = 0,238 − 0,558 i para el tubo, 0,316 − 0,575 i para el casquete y 0,423 − 0,647 i para el pistón. J_α(x) = Σ (−1)^m/(m!·Γ(m + α + 1))·(x/2)^(2m+α), Γ la función gamma.",
+            "why": "Comprueba la integral de Bessel de la página frente a la serie. A mano: J₁(2) = 1 − 1/2 + 1/12 − 1/144 + 1/2880 − … = 0,5767248, de modo que r = 0,4232752; Aarts lo redondea a 0,423."
+          },
+          "closed_face": {
+            "title": "Con tapa frente al tubo de Aarts: un 11 % por debajo",
+            "setting": "El cubo con tapa a 454,9 Hz, ka = 1.",
+            "reads": "Las resistencias de los tres se acercan a 1, pero el tubo y el casquete se siguen de cerca; con ka = 1, Z/ρc = 0,238 − 0,558 i para el tubo, 0,316 − 0,575 i para el casquete y 0,423 − 0,647 i para el pistón. En los graves Z/ρc ≈ ¼·(ka)² para el tubo y ½·(ka)² para el pistón: el tubo tiene la mitad de resistencia, porque radia a todo el espacio y el pistón solo a un semiespacio; el casquete también radia a todo el espacio y en los graves tiene la misma resistencia que el tubo con un margen del 4 %.",
+            "why": "Comprueba cuánto se aparta, con ka = 1, la mitad del pistón que la página toma para una superficie libre con la cara trasera cerrada de un radiador a todo el espacio. La página: 0,4233/2 = 0,2116, un 11 % por debajo del tubo; se permite lo que allí distan el casquete y el tubo: 0,316/0,238 − 1 = 33 %."
+          },
+          "free_disc": {
+            "title": "El disco que oscila libre: 6,76·10⁻⁹",
+            "setting": "Una placa plana sin profundidad, de 4 cm, abierta, a 50 Hz.",
+            "reads": "A bajas frecuencias, la impedancia de radiación de un disco rígido en el espacio libre es Z_R = 2ρcS·((8/27π²)·(ka)⁴ + i·(4/3π)·ka), y la potencia radiada Π = ½·Re(Z)·U² = (ka)⁴·ρcS·(8/27π²)·U². Un dipolo también puede describirse como un par de monopolos cercanos en oposición de fase, separados por una pequeña distancia d, siempre que d ≪ λ.",
+            "why": "Comprueba el cortocircuito de la página en el límite que conoce una fuente: sin profundidad d = 8a/(3π), y ½·(ka)²·(kd)²/6 es exactamente (16/27π²)·(ka)⁴. A mano con ka = 0,01832: 6,76·10⁻⁹; se permite 10⁻³ por los términos siguientes, del orden de (ka)² = 3,4·10⁻⁴."
+          },
+          "two_sources": {
+            "title": "El cubo abierto a 100 Hz: −8,68 dB",
+            "setting": "El cubo abierto a 100 Hz, frente al mismo con tapa.",
+            "reads": "Un monopolo de intensidad de fuente Q crea el campo de presión p = Q/(4πr)·e^(i(ωt − kr)) y radia Π = |Q|²/(8πρc); un pistón de área S con la velocidad U tiene Q = iωρSU. Un dipolo también puede describirse como un par de monopolos cercanos en oposición de fase, separados por una pequeña distancia d, siempre que d ≪ λ. A bajas frecuencias un disco rígido en el espacio libre radia Π = (ka)⁴·ρcS·(8/27π²)·U².",
+            "why": "Comprueba el cortocircuito frente a dos monopolos opuestos, promediado en todas las direcciones. A mano: ½·∫₀^π |1 − e^(i·kd·cos θ)|² sin θ dθ en 20 000 anillos, con d = 25 cm + 8·12 cm/(3π) = 35,2 cm y kd = 0,6445, da 0,1356 de un monopolo solo, −8,68 dB.",
+            "step": "Ninguna fuente da la potencia del par para cualquier kd. Los campos Q/(4πr) de ambos, separados d, sumados, elevados al cuadrado y promediados sobre la esfera, dan 2·(1 − sin(kd)/(kd)) veces uno solo; esa es la razón entre abierto y con tapa cuando la tapa deja un monopolo."
+          },
+          "low_gain": {
+            "title": "Muy grave, 80 veces más ancho: 76,12 dB",
+            "setting": "El cubo con tapa frente a la varilla sola, a 50 Hz.",
+            "reads": "El primer término es la masa de radiación M₀ = 8/3π; el segundo da la resistencia de radiación ½·(ka)². En los graves Z/ρc ≈ ¼·(ka)² para el tubo y ½·(ka)² para el pistón; el tubo tiene la mitad de resistencia, porque radia a todo el espacio. Un monopolo radia Π = |Q|²/(8πρc), un pistón de área S con la velocidad U tiene Q = iωρSU.",
+            "why": "Comprueba la ganancia del cubo en los graves frente a la razón de los diámetros. A mano: 40·log₁₀(240 mm/3 mm) = 76,12 dB; con el ka = 0,11 del fondo, el término siguiente de la serie se lleva (ka)²/6 = 0,2 % de su potencia, 0,009 dB.",
+            "step": "Ninguna fuente da la ganancia. Con r = ¼·(ka)² para ambas superficies, Π = ½·ρcSU²·r va con S·a², la cuarta potencia del diámetro; a igual velocidad la razón es (D/d_s)⁴, en decibelios 40·log₁₀(D/d_s)."
+          }
+        }
+      },
+      "symbols": {
+        "bucket_Pi": "potencia sonora radiada",
+        "bucket_Q": "intensidad de fuente del monopolo",
+        "bucket_omega": "frecuencia angular, 2π·440 Hz",
+        "bucket_rho": "densidad del aire",
+        "bucket_c": "velocidad del sonido",
+        "bucket_S": "área de la superficie que vibra",
+        "bucket_U": "velocidad de la superficie (amplitud)",
+        "bucket_L": "nivel a 1 m",
+        "bucket_r": "resistencia de radiación dividida por ρcS",
+        "bucket_ka": "número de onda por radio",
+        "bucket_J1": "función de Bessel de primera especie y orden uno",
+        "bucket_x": "argumento de J₁",
+        "bucket_m": "índice de la serie",
+        "bucket_rpipe": "resistencia del tubo de Aarts con ka = 1",
+        "bucket_rcap": "resistencia del casquete de Aarts con ka = 1",
+        "bucket_ratio": "potencia del par dividida por la de un monopolo solo",
+        "bucket_kd": "número de onda por la distancia entre las fuentes",
+        "bucket_d": "distancia entre las dos fuentes",
+        "bucket_theta": "ángulo respecto al eje de las fuentes",
+        "bucket_DL": "ganancia del cubo",
+        "bucket_D": "diámetro del fondo",
+        "bucket_ds": "diámetro de la punta"
+      }
+    }
+  }
+}

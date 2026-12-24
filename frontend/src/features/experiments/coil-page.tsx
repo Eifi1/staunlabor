@@ -14,6 +14,7 @@ import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-m
 import { sameBuild, settingNumber, useCheckSetting, useTakeCheckRequest, type CheckSetting } from "./check-setting";
 import { useRunning } from "./play";
 import { RestartButton, RunPauseButton, SpeedToggle } from "./play-controls";
+import { CHECKS } from "./checks/coil";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import {
@@ -135,6 +136,7 @@ export function CoilPage() {
   return (
     <ExhibitFrame
       exhibit="coil"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.coil.at.track")}</p>

@@ -12,7 +12,7 @@ Balmer's paper was read in the translation of Boorse and Motz as Carmen Giunta h
 online, not in the *Annalen*.
 
 There is no time loop: the page draws the browser port (``simulate/balmer.ts``), held
-to this engine by ``engine-cases.json``; what is measured here is the engine's
+to this engine by ``simulate/cases``; what is measured here is the engine's
 :func:`figures`, the numbers the page shows.
 """
 

@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "bottles": {
+      "view_organ": "Otto bottiglie affiancate, ognuna con la sua acqua, e sotto la sua nota",
+      "view_chart": "La nota secondo il riempimento: quella della pagina, la formula di Helmholtz e il collo come tubo",
+      "view_trick": "Massa e molla nella bottiglia vuota e in quella piena per tre quarti",
+      "at": {
+        "row": "Otto bottiglie uguali stanno in fila, ognuna con un po’ d’acqua. Soffiando di traverso sull’apertura, la bottiglia emette un suono grave e rotondo.",
+        "water": "Più acqua contiene una bottiglia, più acuta suona. Con le altezze giuste le otto bottiglie suonano una scala, e ci si può soffiare una melodia.",
+        "question": "Quanta acqua serve all’ottava bottiglia per suonare un’ottava sopra quella vuota? Mezza piena? Di più?"
+      },
+      "play": {
+        "title": "Riempire, soffiare, suonare",
+        "hint": "Toccate una bottiglia per soffiarci dentro; il cursore «Acqua» riempie quella scelta. «Accordare» riempie tutte e otto secondo la scala sopra la vuota, e la riproduzione soffia la melodia scelta.",
+        "tune": "Accordare",
+        "blow": "Soffiare nella bottiglia {{n}}",
+        "bottle": "Bottiglia",
+        "bottles": {
+          "wine": "Vino",
+          "tea": "Tè",
+          "soda": "2 litri"
+        },
+        "melody": "Melodia",
+        "melodies": {
+          "scale": "Scala",
+          "twinkle": "Stellina",
+          "joy": "Gioia"
+        },
+        "water": "Acqua nella bottiglia {{n}}",
+        "water_hint": "Fin dove l’acqua riempie il corpo, dal fondo al collo. Il segno: 75 %, dove la formula pone l’ottava.",
+        "status": "Bottiglia {{n}}: piena al {{share}} %, {{hz}} Hz, {{note}} {{cents}} cent, {{over}} cent sopra la vuota.",
+        "caption": "Le otto bottiglie in scala, il corpo un cilindro fino al collo, la spalla solo disegnata; l’acqua a colori, la bottiglia scelta con il contorno a colori. Sotto ognuna la sua nota e quanto è piena.",
+        "tone_tile": "Nota",
+        "formula_tile": "Secondo la formula",
+        "excess_tile": "Formula alta di",
+        "water_tile": "Acqua",
+        "octave_tile": "Ottava a",
+        "formula_octave_tile": "Secondo la formula a",
+        "fails_tile": "Formula alta del 5 % da",
+        "neck_tile": "Collo come tubo",
+        "effective_tile": "Lunghezza efficace del collo",
+        "sound_tile": "Velocità del suono",
+        "volume": "Aria nel corpo, vuota",
+        "volume_hint": "Il volume fino al collo. I segni: la bottiglia di tè 0,435 L, quella di vino 0,75 L, quella da 2 litri.",
+        "neck_l": "Lunghezza del collo",
+        "neck_l_hint": "Dal corpo all’apertura. I segni: la bottiglia da 2 litri 3,05 cm, quella di tè 7 cm, quella di vino 9 cm.",
+        "neck_d": "Larghezza del collo",
+        "neck_d_hint": "Il diametro interno. I segni: la bottiglia di vino 1,85 cm, quella da 2 litri 2,22 cm, quella di tè 2,9 cm.",
+        "air": "Aria",
+        "air_hint": "La temperatura dell’aria nella bottiglia: l’aria più calda porta il suono più in fretta, e tutte le note salgono; le altezze della scala restano. Il segno: 20 °C.",
+        "sound_hint": "Un tono sinusoidale alla nota della bottiglia che suona, finché suona."
+      },
+      "chart": {
+        "caption": "La nota secondo il riempimento, in scala logaritmica: quella della pagina (continua), la formula di Helmholtz (tratteggiata), che va all’infinito con la bottiglia piena fino al collo, e il collo da solo come tubo chiuso dall’acqua (punteggiata). La linea verticale: da qui la formula è alta del 5 %. I punti: le otto bottiglie, la scelta come anello.",
+        "axis_share": "% piena",
+        "axis_hz": "Hz",
+        "neck_line": "collo come tubo",
+        "fails_line": "formula +5 %",
+        "formula_line": "formula",
+        "tone_line": "pagina"
+      },
+      "trick": {
+        "caption": "La bottiglia vuota e la stessa piena per tre quarti, in scala: l’aria nel collo è la massa, l’aria nel corpo la molla. Quattro volte più corta, la molla è quattro volte più rigida, e la nota secondo la formula due volte più alta.",
+        "empty": "vuota: {{hz}} Hz",
+        "quarter": "piena ¾: {{hz}} Hz",
+        "mass": "massa nel collo, molla nel corpo"
+      },
+      "model": {
+        "intro": "Soffiando sull’apertura, il getto d’aria trascina l’aria del collo, che oscilla avanti e indietro. Comprime e dilata l’aria del corpo, che la respinge. L’acqua toglie posto all’aria del corpo.",
+        "formula": "La formula di Helmholtz (Wikipedia, «Helmholtz resonance»): A è la sezione del collo, V l’aria nel corpo, L′ la lunghezza del collo insieme all’aria che oscilla con lui alle sue due estremità. Per un collo la cui estremità esterna è libera è L + 1,5·r (Monteiro et al. 2018; Irvine 2004).",
+        "spring": "Perché: l’aria nel collo è una massa m, l’aria nel corpo una molla K, tanto più rigida quanto meno aria resta. Massa e molla oscillano con √(K/m); la densità ρ si semplifica.",
+        "speed": "La velocità del suono nell’aria secca (Wikipedia, «Speed of sound»): 343,2 m/s a 20 °C.",
+        "formula_numbers": "La bottiglia di vino della pagina: 750 cm³ in un corpo largo 7 cm e alto 19,5 cm, il collo largo 18,5 mm e lungo 9 cm, 10,4 cm con le sue estremità. Vuota, la formula dà 101,5 Hz.",
+        "scale": "La nota va come 1/√V: un quarto dell’aria dà la nota doppia, l’ottava. Per s semitoni del temperamento equabile, ciascuno nel rapporto 2^(1/12) (Wikipedia, «Equal temperament»), l’aria deve scendere a 2^(−s/6); w_s è la parte del corpo che allora riempie l’acqua, la stessa per ogni bottiglia.",
+        "scale_numbers": "La scala maggiore sopra la bottiglia vuota secondo la formula: piena allo 0; 20,6; 37,0; 43,9; 55,5; 64,6; 71,9 e 75,0 %. Piena per tre quarti è l’ottava.",
+        "neck_intro": "Ma la formula vale solo finché la lunghezza d’onda è molto più grande della bottiglia (Rayleigh, «The Theory of Sound» §303; Monteiro et al.). Più la nota è acuta, più l’onda è corta, e presto il collo non è più corto rispetto a essa: la sua aria non è più solo una massa, vi corre anche un’onda.",
+        "neck": "La nota della pagina: il collo come tubo di lunghezza L′, aperto in alto, chiuso in basso dall’aria del corpo come molla (derivato). Finché x è piccolo è la formula; la nota sta sotto di un fattore 1/√(1 + A·L′/(3V)).",
+        "full": "Piena fino al collo, la formula non ha più una nota, cresce senza limite. Il collo da solo suona allora come un tubo chiuso in basso dall’acqua: un quarto d’onda, c/(4L′).",
+        "neck_numbers": "Vuota, la bottiglia di vino suona a 100,8 Hz, un sol2 e 49 cent; la formula sta 0,6 % sopra. Piena per tre quarti, dove la formula promette l’ottava, suona 198,0 Hz, 32 cent calante: l’ottava chiede il 75,9 % d’acqua, 570 mL invece di 562,5 mL. Dall’87,7 % la formula è alta del 5 %, e il collo è allora lungo un dodicesimo della lunghezza d’onda (x = 0,52); al 95 % alta del 12 %. Piena fino al collo: 826 Hz."
+      },
+      "computed": {
+        "system": "L’aria del collo è un tappo di massa ρAL′. Spinto di ξ nella bottiglia, comprime l’aria del corpo di A·ξ, e la pressione lo respinge: un’oscillazione del secondo ordine senza smorzamento.",
+        "motion": "Massa per accelerazione uguale alla forza della molla: la soluzione è una pura oscillazione coseno alla frequenza di Helmholtz.",
+        "solved": "Nessun ciclo nel tempo: la nota di Helmholtz è una formula chiusa, la nota della pagina la radice di x·tan x = A·L′/V tra 0 e π/2, trovata per bisezione fino all’ultimo bit. L’altezza dell’acqua per una nota la pagina la cerca allo stesso modo, per bisezione sulla parte del corpo; così per tutte le otto bottiglie della scala.",
+        "left_out": "Tralasciati: l’onda propria del corpo, la cui aria è un’unica molla (una bottiglia alta suona un po’ più grave); la spalla, perché il corpo è un cilindro fino al collo; come cambiano le correzioni d’estremità quando l’acqua si avvicina al collo; il soffio, il cui labbro e getto allungano l’apertura e che è più caldo della stanza; il vetro, le perdite, gli armonici."
+      },
+      "sweet": {
+        "trick": "La molla è l’aria nel corpo. Se l’acqua ne riempie tre quarti, resta un quarto dell’aria; ogni spinta del tappo la comprime quattro volte di più, la molla è quattro volte più rigida. La massa nel collo resta la stessa, e √4 = 2: la nota raddoppia, un’ottava.",
+        "numbers": "Secondo la formula ogni bottiglia chiede quindi tre quarti d’acqua per l’ottava, quella di vino 562,5 mL. Poiché nel collo stesso corre un’onda, ne serve un po’ di più: 75,9 %. La bottiglia di tè, col suo collo largo e lungo, 78,6 %; quella da 2 litri, col suo collo corto, 75,2 %."
+      },
+      "symbols": {
+        "fH": "nota secondo la formula di Helmholtz",
+        "c": "velocità del suono nell’aria",
+        "A": "sezione del collo",
+        "V": "aria nel corpo",
+        "Leff": "lunghezza efficace del collo, con le due estremità",
+        "L": "lunghezza del collo",
+        "r": "raggio del collo",
+        "m": "massa dell’aria nel collo",
+        "rho": "densità dell’aria",
+        "K": "costante elastica dell’aria nel corpo",
+        "theta": "temperatura dell’aria",
+        "s": "semitoni sopra la bottiglia vuota",
+        "fs": "nota della bottiglia vuota e s semitoni sopra",
+        "Vs": "aria nella bottiglia vuota e per s semitoni",
+        "ws": "parte del corpo che l’acqua riempie",
+        "x": "2π·f·L′/c, il collo in radianti dell’onda",
+        "f": "nota della pagina",
+        "full": "nessuna aria rimasta nel corpo",
+        "xi": "quanto il tappo entra nella bottiglia",
+        "t": "tempo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bottles": {
+          "inta": {
+            "title": "Il risonatore di Ra Inta secondo Wolfe: 89,82 Hz",
+            "setting": "Un corpo di 2,92 L, largo quanto la sfera, 17,7 cm, il collo lungo 8 cm e largo 3,25 cm (8,3 cm²), a 20 °C.",
+            "reads": "Ra Inta prese un risonatore di Helmholtz sferico di 0,00292 m³ con un collo cilindrico lungo 0,080 m e di sezione 0,00083 m². Il collo si allunga di una correzione d’estremità con flangia e di una senza, fino a una lunghezza efficace di 0,105 m; con una velocità del suono di 343 m/s l’espressione dà 90 Hz. La frequenza di risonanza è f_H = (v/2π)·√(A/(V₀·L_eq)). La lunghezza del collo sta al denominatore perché l’inerzia dell’aria nel collo le è proporzionale; il volume, perché la costante elastica dell’aria nella cavità gli è inversamente proporzionale. Per un’estremità esterna senza flangia, L′ = L + 1,5·a.",
+            "why": "Verifica la formula della pagina su un esempio con tutti i numeri. A mano: 343/(2π)·√(0,00083/(0,00292·0,105)) = 89,82 Hz. La pagina prende le sue estremità, 1,5 raggi, cioè 104,4 mm, e 343,2 m/s, e ottiene 90,14 Hz, 0,4 % in più; è ammesso l’1 %, quanto la sua lunghezza efficace e la sua velocità del suono arrotondata si scostano da quelle della pagina."
+          },
+          "tea": {
+            "title": "La bottiglia di tè di Monteiro et al.: 223,4 Hz",
+            "setting": "La loro bottiglia vuota: 435 cm³ fino al collo, il collo largo 29 mm e lungo 70 mm, a 22,3 °C.",
+            "reads": "La bottiglia viene riempita d’acqua fino al collo (7,0 cm sotto l’apertura), e la bilancia segna 435 g: il volume della cavità è V = 435 cm³. Il suo collo: d = 29,0 mm, L = 70 mm. L′ è la lunghezza equivalente del collo con la correzione d’estremità; per un’estremità esterna senza flangia, L′ = L + 1,5·a. Le espressioni valgono finché le dimensioni sono minori della lunghezza d’onda (L ≪ λ, a ≪ λ, h ≪ λ). Nel loro esperimento la velocità del suono ottenuta è c = 345(5) m/s, con un’incertezza inferiore al 2 %; a 22,3 °C concorda bene con il valore di riferimento, 344 m/s. Per l’aria secca, c ≈ 331,32 m/s·√(1 + θ/273,15).",
+            "why": "Verifica la formula e la velocità del suono della pagina su una misura. A mano: 345/(2π)·√(6,61 cm²/(435 cm³·91,75 mm)) = 223,4 Hz; la pagina usa 344,6 m/s a 22,3 °C e ottiene 223,1 Hz, 0,13 % in meno. È ammesso ciò che la misura lascia aperto: ±5 m/s, 1,45 %."
+          },
+          "sprite": {
+            "title": "La bottiglia da 2 litri di Irvine, soffiata: 106 Hz",
+            "setting": "2 L fino al collo, il collo largo 0,875 pollici (22,2 mm) e lungo 1,2 pollici (30,5 mm), a 20 °C.",
+            "reads": "Le = L + 1,5·r. Ogni apertura aveva un diametro interno di 0,875 pollici, un’area di 0,60 pollici². In ogni caso la frequenza misurata era un po’ più bassa di quella calcolata. Sprite, 2 litri: calcolata 110 Hz, misurata 106 Hz, 3,8 %; Arrowhead, 0,5 litri: 236 e 209 Hz, 12,9 %. La frequenza di risonanza è f_H = (v/2π)·√(A/(V₀·L_eq)).",
+            "why": "Verifica la nota della pagina su una bottiglia soffiata. La pagina dà 110,6 Hz, 4,4 % sopra i 106 Hz misurati. È ammesso quanto le quattro bottiglie di Irvine stavano sotto la sua formula, 12,9 %: i suoi volumi sono le capacità delle etichette, non l’aria fino al collo."
+          },
+          "octave": {
+            "title": "Un quarto dell’aria, un’ottava: 2",
+            "setting": "La bottiglia di vino, l’ottava piena per tre quarti, contro la vuota.",
+            "reads": "La frequenza di risonanza è f_H = (v/2π)·√(A/(V₀·L_eq)). Il volume della cavità sta al denominatore perché la costante elastica dell’aria nella cavità gli è inversamente proporzionale. La scala cromatica di dodici note ha come semitono il rapporto della radice dodicesima di 2 (¹²√2 ≈ 1,05946).",
+            "why": "Verifica che secondo la formula un quarto dell’aria dà l’ottava. A mano: √(V/(V/4)) = √4 = 2, e dodici semitoni sono (¹²√2)¹² = 2.",
+            "step": "Nessuna fonte lo dice per una bottiglia con acqua. La formula va come 1/√V; l’acqua riduce solo l’aria del corpo, collo e velocità del suono restano, quindi V/4 dà la nota doppia."
+          },
+          "end": {
+            "title": "Le correzioni d’estremità: 1,4333 raggi",
+            "setting": "La bottiglia di vino, il suo collo largo 18,5 mm.",
+            "reads": "Monteiro et al. e Irvine prendono L′ = L + 1,5·r per un collo con l’estremità esterna senza flangia. Levine e Schwinger calcolarono la correzione d’estremità di un tubo cilindrico ideale: 0,6133·r. Rayleigh: α è la correzione per un’estremità; per un tubo infinitamente lungo α non può arrivare a 0,82422 R, e il valore vero probabilmente non è lontano da 0,82 R. Wolfe: alla lunghezza geometrica del collo si aggiungono di solito (e molto approssimativamente) 0,6 raggi all’estremità esterna e un raggio a quella interna.",
+            "why": "Verifica le correzioni d’estremità della pagina, 1,5 raggi, contro la somma dei due calcoli: 0,6133 fuori senza flangia e 0,82 dentro, dove il collo sbocca nel corpo come in una parete, fanno 1,4333 raggi; la pagina sta 4,7 % sopra. È ammesso quanto gli 1,6 raggi «molto approssimativi» di Wolfe stanno sopra, 11,6 %."
+          },
+          "series": {
+            "title": "Il collo come tubo, a tre quarti: 198,09 Hz",
+            "setting": "La bottiglia di vino, l’ottava piena per tre quarti.",
+            "reads": "La massa inerte dell’aria nel collo è m = ρ₀·L·S₀, la costante elastica K = ρ₀·S₀²·c²/V₀, e ω₀ = √(K/m) = c·√(S₀/(V₀·L)). Un tubo chiuso a un’estremità ha risonanze a f = n·v/(4L), n dispari. Rayleigh: le ipotesi non sono rigorosamente esatte per i risonatori reali, ma abbastanza vicine; diventano rigorose solo nel limite in cui la lunghezza d’onda è infinitamente grande rispetto alle dimensioni del recipiente. Per l’aria secca, c ≈ 331,32 m/s·√(1 + θ/273,15).",
+            "why": "Verifica la radice di x·tan x = q, che la pagina trova per bisezione, contro la sua serie. A mano: q = A·L′/V = 0,149; la formula dà 202,94 Hz, divisi per √(1 + q/3) = 1,0245 fanno 198,09 Hz; la pagina trova 198,03 Hz. È ammesso 10⁻³: i termini successivi della serie, da q²/90 della nota in poi, fanno 2,9·10⁻⁴.",
+            "step": "Nessuna fonte dà la nota di una bottiglia il cui collo non è corto rispetto all’onda. L’aria del collo come tubo di lunghezza L′, aperto in alto e chiuso in basso dalla molla K = ρc²A²/V, ha la sua nota più grave dove x·tan x = A·L′/V con x = 2πfL′/c; la serie x·tan x = x² + x⁴/3 + … dà x² ≈ q/(1 + q/3), e per x piccolo la formula di Helmholtz."
+          }
+        }
+      },
+      "symbols": {
+        "bottles_fH": "nota secondo la formula di Helmholtz",
+        "bottles_v": "velocità del suono",
+        "bottles_c": "velocità del suono",
+        "bottles_A": "sezione del collo",
+        "bottles_V": "aria nel corpo",
+        "bottles_Leq": "lunghezza efficace del collo, con le correzioni d’estremità",
+        "bottles_L": "lunghezza del collo",
+        "bottles_a": "raggio del collo",
+        "bottles_x": "x = 2πfL′/c",
+        "bottles_f": "nota della pagina",
+        "bottles_fm": "nota misurata",
+        "bottles_end": "le due correzioni d’estremità insieme",
+        "bottles_ends": "correzione d’estremità fuori e dentro",
+        "bottles_q": "q = A·L′/V"
+      }
+    }
+  }
+}

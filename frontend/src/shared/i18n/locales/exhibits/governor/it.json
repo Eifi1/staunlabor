@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "governor": {
+      "at": {
+        "engine": "Una macchina a vapore muove una fabbrica. Se si aggiunge un telaio, rallenta; se se ne toglie uno, scappa via. Qualcuno dovrebbe stare sempre al rubinetto del vapore.",
+        "balls": "Di questo lavoro si occupano due sfere. Pendono da bracci e girano con la macchina. Più questa va veloce, più si allontanano. Così sollevano un manicotto che, con una leva, chiude la farfalla nel tubo del vapore.",
+        "you": "Qui Lei dà alla macchina più o meno carico e guarda come si riprende. Poi rende il regolatore più zelante, finché è lui a creare agitazione."
+      },
+      "view_scene": "A sinistra il tubo del vapore con la farfalla, al centro l’asse con le due sfere che girano e il manicotto, a destra il volano",
+      "view_trace": "La velocità nell’ultimo mezzo minuto",
+      "view_funnel": "La velocità a cui la macchina si assesta: più il regolatore è zelante, meno dipende dal carico; ombreggiato dove la macchina oscilla",
+      "view_runs": "Due curve della velocità dopo lo stesso cambio di carico: una si calma, l’altra continua a oscillare",
+      "scene": {
+        "steam": "Vapore {{n}} %",
+        "speed": "{{n}} giri/min",
+        "load": "Carico {{n}} %"
+      },
+      "chart": {
+        "target": "tratteggio: meta",
+        "ago": "{{s}} s fa",
+        "now": "ora",
+        "at_load": "{{n}} % di carico",
+        "hunting": "ombreggiato: oscilla",
+        "axis_gain": "la farfalla si chiude per cm del … %",
+        "axis_time": "secondi dopo il cambio di carico",
+        "gentle": "calmo: 3 % per cm",
+        "eager": "zelante: 12 % per cm",
+        "trace_caption": "La velocità in giri al minuto. Tratteggiata: la velocità a cui vapore e carico sarebbero in equilibrio.",
+        "funnel_caption": "Dove si assesta la macchina, al 10 %, al 90 % e (a colori) al Suo carico. A destra la velocità è più precisa, ma lì c’è la zona ombreggiata in cui, al Suo carico, non trova pace."
+      },
+      "play": {
+        "title": "Tenere la velocità",
+        "hint": "Dia più carico alla macchina e aspetti che giri tranquilla. Poi porti lo zelo dal 3 al 12 % e cambi di nuovo il carico.",
+        "more": "Carico +20 %",
+        "less": "Carico −20 %",
+        "governor": "Regolatore",
+        "governor_on": "Muove la farfalla",
+        "governor_off": "Sganciato",
+        "caption": "Se le sfere salgono, il manicotto si alza e la farfalla nel tubo si chiude. Sfere e volano girano alla stessa velocità, in tempo reale. La leva è disegnata in modo semplificato.",
+        "load": "Carico",
+        "load_hint": "In percentuale di ciò che la macchina dà con la farfalla tutta aperta: tanti telai muove.",
+        "gain": "Zelo: farfalla per cm",
+        "gain_hint": "Di quanto si chiude la farfalla quando il manicotto sale di 1 cm. I segni, 3 e 12 %, sono il regolatore calmo e quello zelante dell’immagine più in basso.",
+        "brake": "Freno sui bracci",
+        "brake_hint": "Attrito, per esempio di un pistone nell’olio. Con 2 al secondo un braccio in moto libero perderebbe in mezzo secondo quasi due terzi della sua velocità.",
+        "wheel": "Volano: tempo di avvio",
+        "wheel_hint": "Il tempo che il vapore pieno, senza carico, impiega da fermo a 50 giri al minuto. Un volano più pesante ci mette di più.",
+        "now": "Velocità ora",
+        "angle": "Angolo dei bracci",
+        "light": "Meta al 10 % di carico",
+        "heavy": "Meta al 90 % di carico",
+        "edge": "Oscilla da uno zelo di",
+        "edge_never": "qui mai, fino al 20 %",
+        "edge_always": "qui già dal 2 %",
+        "fade": "Un disturbo si smorza in",
+        "fade_never": "cresce",
+        "status": {
+          "calm": "Al {{load}} % di carico la macchina si assesta a {{rpm}} giri al minuto.",
+          "hunts": "Troppo zelo per questo freno e questo volano: al {{load}} % di carico la macchina oscilla intorno a {{rpm}} giri al minuto.",
+          "free_even": "Senza regolatore: vapore e carico sono proprio uguali e la velocità resta com’è. Cambi il carico.",
+          "free_up": "Senza regolatore: {{valve}} % di vapore per {{load}} % di carico. La macchina scappa via; a 100 giri al minuto la pagina la trattiene.",
+          "free_down": "Senza regolatore: solo {{valve}} % di vapore per {{load}} % di carico. La macchina rallenta fino a fermarsi."
+        },
+        "fade_note": "fino a un buon terzo"
+      },
+      "model": {
+        "intro": "Il calcolo gira in cerchio: la velocità dispone le sfere, le sfere regolano il vapore e il vapore cambia la velocità. Qui i bracci sono lunghi 0,5 m e l’asse gira veloce come la macchina. Queste misure le abbiamo scelte noi.",
+        "angle": "Se le sfere girano regolari, a ogni velocità corrisponde un solo angolo: la trazione dei bracci deve reggere il peso e insieme tenere le sfere sul loro cerchio.",
+        "angle_numbers": "A 50 giri al minuto i bracci si aprono di 44°. Quanto pesano le sfere non conta. Sotto i 42,3 giri al minuto pendono e basta.",
+        "valve": "Se il manicotto sale di h, la farfalla si chiude di k per h. A 50 giri al minuto è mezza aperta. Oltre tutta aperta o tutta chiusa non va.",
+        "engine": "Più vapore che carico accelera il volano, meno lo rallenta.",
+        "engine_numbers": "Senza regolatore niente la trattiene: se il carico scende dal 50 al 30 % e la farfalla resta ferma, con 4 s di avvio guadagna ogni secondo 2,5 giri al minuto. Dopo 20 s gira al doppio della velocità. Con il regolatore iniziale si assesta a 52,5.",
+        "offset_intro": "Più carico richiede più vapore. Per questo la farfalla deve restare più aperta e il manicotto più in basso, e le sfere lo fanno solo se girano più piano. Quindi resta per sempre un piccolo scarto.",
+        "offset": "Ecco quanto la velocità dipende dal carico. Un regolatore più zelante, cioè un k più grande, riduce lo scarto.",
+        "offset_numbers": "Con il 3 % per centimetro la macchina gira, all’80 % di carico, a 46,8 invece di 50 giri al minuto. Tra il 10 e il 90 % di carico sono 55,4 e 45,9. Con il 12 % per centimetro sarebbero 49,1, e 51,2 e 48,9, se solo si calmasse.",
+        "calm": "Solo allora un piccolo disturbo si smorza: freno per volano per scarto dev’essere maggiore di uno. Senza attrito non funziona mai, e senza scarto nemmeno. La condizione risale a Ivan Vyšnegradskij.",
+        "calm_numbers": "All’inizio il prodotto è 1,86. Con il 12 % per centimetro sarebbe 0,47, e la macchina oscilla. Al 50 % di carico il limite è al 5,6 % per centimetro; il doppio del freno o del volano lo sposta all’11,2 %.",
+        "history": "Pesi rotanti regolavano i mulini a vento già nel Seicento; James Watt li mise sulla macchina a vapore dal 1788. Nel 1868, nella sola Inghilterra, se ne stimavano 75 000. Nello stesso anno James Clerk Maxwell descrisse un regolatore che veniva reso sempre più pronto, finché cominciò a ballare. Calcolò quando succede, per tipi diversi da quello di qui. Nel 1876 Vyšnegradskij risolse il caso delle sfere di Watt.",
+        "today": "I regolatori di oggi sommano inoltre lo scarto nel tempo e correggono finché sparisce. Nelle centrali elettriche invece lo si lascia apposta: così molti generatori di una rete si dividono il carico."
+      },
+      "symbols": {
+        "phi": "angolo dei bracci con l’asse",
+        "g": "accelerazione di caduta libera",
+        "l": "lunghezza dei bracci",
+        "omega": "velocità di rotazione della macchina",
+        "u": "apertura della farfalla, da 0 a 1",
+        "k": "zelo: parte della farfalla per metro di salita",
+        "h": "salita del manicotto rispetto alla posizione a 50 giri al minuto",
+        "phin": "angolo a 50 giri al minuto",
+        "omegan": "velocità di rotazione a 50 giri al minuto",
+        "S": "tempo di avvio del volano",
+        "L": "carico, come parte della forza piena della macchina",
+        "delta": "scarto permanente della velocità, riferito al carico pieno",
+        "c": "attrito sui bracci diviso per la massa delle sfere",
+        "lambda": "crescita di un piccolo disturbo, un numero complesso",
+        "p": "quanto forte i bracci sono riportati al loro posto",
+        "q": "quanto forte agisce il ritorno attraverso vapore e volano"
+      },
+      "computed": {
+        "system": "Tre grandezze descrivono la macchina: l’angolo dei bracci, la rapidità con cui cambia e la velocità. Seguono tre equazioni del primo ordine.",
+        "motion": "A sinistra i bracci: la rotazione li spinge fuori, il peso li riporta dentro, l’attrito frena. A destra il volano, che mette a confronto vapore e carico.",
+        "small": "Se la macchina si calma lo decidono i piccoli disturbi. Per essi le equazioni diventano lineari, e i loro autovalori λ risolvono un’equazione di terzo grado.",
+        "cubic": "Tutti i disturbi si smorzano esattamente quando c·p è maggiore di q. Semplificando resta la condizione su freno, volano e scarto.",
+        "solved": "La pagina calcola la macchina in moto con il metodo classico di Runge-Kutta, a passi di al massimo 0,005 s. Ogni cambiamento dà ai bracci una spintarella; altrimenti anche un regolatore troppo zelante resterebbe a lungo in bilico. Stato, mete e limite vengono dalle formule.",
+        "left_out": "Sono tralasciati i singoli colpi del pistone, il vapore che aspetta tra farfalla e cilindro, il peso del manicotto e delle aste e l’aderenza delle articolazioni. Inoltre una macchina vera tira di meno quanto più va veloce, e questo la calma. Qui dei fermi tengono i bracci tra 10° e 75°."
+      },
+      "sweet": {
+        "trick": "La macchina misura la propria velocità e si chiude o si apre da sola il vapore. Nessuno dice alle sfere quanti telai girano: reagiscono solo allo scarto. Perciò non devono sapere nulla in anticipo, e perciò ne resta sempre un poco.",
+        "late": "Allora perché non farle semplicemente più zelanti? Perché le sfere sono lente a muoversi e arrivano tardi. Quando la velocità è finalmente giusta, la farfalla è ancora troppo aperta. La macchina va oltre, le sfere chiudono, di nuovo tardi. Dopo lo stesso salto del carico dal 50 all’80 %, la macchina calma si assesta a 46,8 giri al minuto. Quella zelante finisce per oscillare tra 46,7 e 49,8, una volta ogni 2,0 s, e ogni volta la farfalla si spalanca.",
+        "runs_caption": "Due volte la stessa macchina, due volte lo stesso salto del carico dal 50 all’80 %, in giri al minuto. Il regolatore zelante tiene la velocità con più precisione solo sulla carta.",
+        "price": "La precisione dunque costa tranquillità. Chi vuole dimezzare lo scarto ha bisogno, in questo modello, del doppio del freno sui bracci o di un volano con il doppio del tempo di avvio. L’attrito, di solito nemico di ogni macchina, è ciò che rende utilizzabile questa."
+      }
+    },
+    "checks": {
+      "cases": {
+        "governor": {
+          "angle": {
+            "title": "A 50 giri al minuto: 44,3°",
+            "setting": "50 % di carico, il regolatore iniziale, un giro in 1,2 s.",
+            "reads": "Una sfera che gira appesa a un braccio è un pendolo conico. Dal tempo di un giro segue l’angolo.",
+            "why": "Verifica dove girano le sfere. A mano: cos φ = 0,7154, cioè 44,32°."
+          },
+          "slower": {
+            "title": "Più carico, meno velocità: 46,8 invece di 50",
+            "setting": "80 % di carico, la farfalla si chiude del 3 % per centimetro.",
+            "reads": "In equilibrio il vapore è uguale al carico. Questo fissa l’angolo dei bracci, e l’angolo la velocità.",
+            "why": "Verifica lo scarto permanente. A mano: cos φ = 0,8154, cioè 46,83 giri al minuto.",
+            "step": "Nella fonte il vapore cresce con cos φ. Qui pure, solo più ripido: di 2lk per unità, partendo dalla metà a 50 giri. Da vapore uguale a carico segue cos φ, da g/(l·ω²) = cos φ la velocità."
+          },
+          "droop": {
+            "title": "Da leggero a pesante: 17,2 % più lenta",
+            "setting": "90 % di carico confrontato con il 10 %; la farfalla si chiude del 3 % per centimetro.",
+            "reads": "La differenza delle due velocità divisa per la maggiore. Nelle centrali questa misura si chiama statismo.",
+            "why": "Verifica le due mete mostrate accanto ai cursori. A mano: (55,43 − 45,90)/55,43 = 17,2 %."
+          },
+          "edge": {
+            "title": "Il freno che serve: 1,79 al secondo",
+            "setting": "50 % di carico, 5 % per centimetro, 4 s di avvio, il freno esattamente al limite.",
+            "reads": "Attrito per inerzia per scarto, diviso per la massa, dev’essere maggiore di uno. Con il vapore di questa pagina resta questa formula breve.",
+            "why": "Verifica quando la macchina comincia a oscillare. A mano: 5 · 0,7154/2 = 1,789. Con un po’ più di freno si calma, con un po’ meno no."
+          },
+          "beat": {
+            "title": "Al limite: avanti e indietro in 1,717 s",
+            "setting": "Come prima: 5 % per centimetro, il freno esattamente al limite.",
+            "reads": "Esattamente al limite una piccola oscillazione né si smorza né cresce. Il suo tempo è quello di un giro diviso per il seno dell’angolo.",
+            "why": "Verifica la macchina in moto: si cronometrano dieci oscillazioni dopo una spintarella. A mano: 1,2 s/sen 44,32° = 1,717 s.",
+            "step": "Il polinomio della fonte è λ³ + cλ² + pλ + q. Al limite q = c·p, e si scompone in (λ + c)(λ² + p). Resta un’oscillazione di pulsazione √p = ω·sen φ."
+          },
+          "runaway": {
+            "title": "Senza regolatore: già 65 dopo 4 s",
+            "setting": "Regolatore sganciato, farfalla all’80 %, carico 50 %.",
+            "reads": "L’eccesso di vapore accelera il volano ogni secondo della stessa quantità.",
+            "why": "Verifica il volano della macchina in moto. A mano: 50 + 0,3 · 50 · 4/4 = 65 giri al minuto dopo 4 s."
+          }
+        }
+      },
+      "symbols": {
+        "governor_phi": "angolo dei bracci con l’asse",
+        "governor_g": "accelerazione di caduta libera",
+        "governor_l": "lunghezza dei bracci",
+        "governor_omega": "velocità di rotazione della macchina",
+        "governor_k": "zelo: parte della farfalla per metro di salita",
+        "governor_c": "attrito sui bracci diviso per la massa delle sfere",
+        "governor_S": "tempo di avvio del volano",
+        "governor_u": "apertura della farfalla, da 0 a 1",
+        "governor_L": "carico, come parte della forza piena della macchina",
+        "governor_t": "tempo di un giro",
+        "governor_d": "calo della velocità",
+        "governor_n": "velocità al 10 e al 90 % di carico",
+        "governor_T": "tempo per andare e tornare una volta",
+        "governor_n0": "velocità dopo e prima",
+        "governor_time": "tempo trascorso"
+      }
+    }
+  }
+}

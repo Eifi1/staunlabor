@@ -1,0 +1,169 @@
+{
+  "experiments": {
+    "millikan": {
+      "at": {
+        "drops": "Entre deux plaques métalliques horizontales, distantes de 16 mm, descendent des gouttelettes d’huile de quelques millièmes de millimètre. La pulvérisation en a chargé certaines. Sous tension, le champ tire une telle gouttelette vers le haut.",
+        "page": "Immobilisez une gouttelette à l’aide de la tension, puis laissez-la tomber sans champ. Les deux ensemble donnent sa charge. Après quelques gouttes déjà, on voit ce que toutes les charges ont en commun."
+      },
+      "view_chamber": "Une gouttelette d’huile entre deux plaques horizontales, avec deux repères pour la chute, et à côté les deux forces sur la goutte en flèches",
+      "view_charges": "Les charges des gouttes notées en points, avec des lignes aux multiples entiers de la portion commune",
+      "view_forces": "Deux étapes : avec le champ, la force électrique porte le poids de la goutte ; sans champ, c’est le frottement de l’air",
+      "scene": {
+        "way": "{{mm}} mm",
+        "volts": "tension {{u}} V",
+        "off": "champ coupé",
+        "clock": "chute {{s}} s",
+        "forces": "forces sur la goutte",
+        "pull": "force électrique",
+        "drag": "frottement de l’air",
+        "weight": "poids"
+      },
+      "chart": {
+        "drops": "goutte",
+        "axis": "charge en 10⁻¹⁹ C",
+        "caption": "Chaque point est une goutte notée. Les lignes marquent les multiples entiers de la plus grande portion qui convient à toutes, dès deux gouttes."
+      },
+      "forces": {
+        "on": "Avec champ : immobile",
+        "off": "Sans champ : elle tombe",
+        "on_tells": "tension : charge par poids",
+        "off_tells": "temps de chute : le poids",
+        "caption": "Deux mesures, deux inconnues : le poids et la charge."
+      },
+      "play": {
+        "title": "Immobilisez la goutte",
+        "hint": "Cherchez la tension à laquelle la goutte ne monte ni ne descend. Laissez-la ensuite tomber, et sa charge est notée. Les notes restent sur cette page et disparaissent avec elle.",
+        "caption": "Plaques, repères et distances sont à l’échelle ; la goutte est dessinée bien trop grande. Tout va 20 fois plus vite qu’en réalité ; l’horloge indique le temps réel.",
+        "fall": "Lâcher",
+        "next": "Goutte suivante",
+        "ten": "Dix gouttes",
+        "volts": "Tension entre les plaques",
+        "volts_hint": "Immobile veut dire ici : la goutte dérive à 1 % au plus de sa vitesse de chute.",
+        "air": "Viscosité de l’air dans le calcul",
+        "air_1936": "Bond 1936",
+        "air_1913": "Millikan 1913",
+        "time": "Temps de chute",
+        "radius": "Rayon, par le temps de chute",
+        "weight": "Poids, moins la poussée",
+        "charge": "Charge",
+        "uncorrected": "Charge sans la correction pour petites gouttes",
+        "helping": "Portion commune",
+        "off": "Portion par rapport à la charge élémentaire actuelle",
+        "status": {
+          "sinking": "Le poids de la goutte l’emporte. Augmentez la tension.",
+          "rising": "Le champ tire plus fort que la goutte ne pèse. Réduisez la tension.",
+          "still": "À {{u}} V, la goutte est immobile : le champ tire autant qu’elle pèse. Combien, seul le temps de chute le dira. Lâchez-la.",
+          "falling": "Le champ est coupé. La goutte tombe régulièrement, freinée par l’air ; on mesure le temps d’un repère à l’autre.",
+          "one": "Cette goutte porte {{q}} · 10⁻¹⁹ C. Une seule ne révèle encore aucune portion. Prenez la suivante.",
+          "shared": "Cette goutte porte {{q}} · 10⁻¹⁹ C. Les {{n}} charges notées sont toutes des multiples entiers de {{e}} · 10⁻¹⁹ C, aux erreurs de mesure près.",
+          "none": "Cette goutte porte {{q}} · 10⁻¹⁹ C. Pour les {{n}} charges notées, le calcul ne trouve aucune portion commune."
+        },
+        "restart": "Nouvelle série"
+      },
+      "sweet": {
+        "trick": "On la pèse contre la gravité. Quand le champ immobilise la goutte, il tire exactement autant qu’elle pèse : le poids et la tension donnent la charge. Ce poids est bien trop petit pour une balance. Il se trahit quand le champ est coupé : dans l’air, une petite goutte tombe plus lentement qu’une grosse, et le temps de chute dit sa taille.",
+        "whole": "On ne voit jamais un électron isolé. Mais les charges ne sont pas quelconques : toutes sont des multiples entiers de 1,60 · 10⁻¹⁹ C, et cette portion est la charge d’un électron. Dans cette simulation, c’est prévu d’avance ; sur de vraies gouttes, il a fallu le mesurer.",
+        "one": "Une seule goutte ne suffit pas. Si la première de cette page ne portait qu’une portion, celle-ci vaudrait 6,41 · 10⁻¹⁹ C. Avec la deuxième, la moitié au plus convient encore, avec la troisième un quart. Chaque goutte de plus ne pourrait que réduire la portion, et elle reste ce qu’elle est."
+      },
+      "model": {
+        "intro": "Sur une goutte au repos, deux forces s’équilibrent. En 1913, Millikan procéda un peu autrement : il laissait chaque goutte tomber puis remonter dans le champ de nombreuses fois, tandis que sa charge changeait de temps à autre. L’immobiliser est la voie la plus simple vers le même résultat.",
+        "balance": "Entre les plaques, le champ vaut U/d. Il tire la charge q avec la force q·U/d, égale au poids quand la goutte est immobile.",
+        "weight": "Le poids d’une boule d’huile diminué de la poussée de l’air : le volume fois la différence des masses volumiques fois l’accélération de la pesanteur.",
+        "weight_numbers": "Les gouttes de cette page ont des rayons de 1 à 1,8 µm. Elles pèsent de 4 à 22 milliardièmes de milligramme.",
+        "fall": "Sans champ, la goutte tombe bientôt à vitesse constante : l’air la freine autant qu’elle pèse. La vitesse est celle de la loi de Stokes, multipliée par une correction pour les très petites gouttes.",
+        "slip_numbers": "Les très petites gouttes sentent que l’air est fait de particules et tombent plus vite que ne le dit la loi de Stokes. Millikan a déterminé de combien avec ses gouttes ; à la pression ordinaire, c = 0,082 µm. Sans la correction, les charges des gouttes de cette page seraient de 7 à 13 % trop grandes.",
+        "viscosity": "L’air de cette simulation a la viscosité donnée par W. N. Bond en 1936 : 1,8347 · 10⁻⁵ Pa·s à 23 °C. En 1913, Millikan calculait avec 1,824 · 10⁻⁵, soit 0,6 % de moins. Avec sa valeur, chaque charge est de 0,9 % plus petite, et dix gouttes mènent à 1,59 au lieu de 1,60 · 10⁻¹⁹ C.",
+        "history": "Millikan trouva 1,592 · 10⁻¹⁹ C, soit 0,6 % sous la valeur actuelle. La cause principale fut trouvée dans les années 1930 : précisément la viscosité de l’air. À elle seule, elle ferait ici 0,9 %, même un peu plus que tout l’écart.",
+        "left_drops": "Millikan écrivit que ses 58 gouttes étaient toutes celles qu’il avait étudiées pendant 60 jours consécutifs. Ailleurs dans le même article, il précise que ce sont les 58 dont les séries de mesures étaient complètes. Cela non plus n’est pas tout à fait exact : dans les cahiers de laboratoire, David Goodstein en a trouvé une centaine pour cette période, dont environ 75 mesurées complètement. Selon la nouvelle analyse d’Allan Franklin, les prendre toutes n’aurait guère changé la valeur ; de combien elle aurait été moins sûre, les récits divergent.",
+        "fletcher": "Le premier montage à gouttelettes d’huile fut réalisé par son doctorant Harvey Fletcher ; comme auteur de la mesure de la charge, Millikan ne nomma que lui-même.",
+        "photo": "Millikan a aussi mesuré comment la lumière arrache des électrons à un métal :"
+      },
+      "computed": {
+        "closed": "Aucun pas de temps n’est nécessaire. Après une chute, le calcul ne connaît que la tension réglée et le temps mesuré, pas la goutte elle-même.",
+        "radius": "La loi de chute résolue pour le rayon, avec v = s/t ; le rayon donne le poids, et celui-ci la charge.",
+        "helping": "On cherche la plus grande portion e dont chaque charge soit un multiple entier à 2,5 % près. Pour cela, la plus petite charge est prise tour à tour comme 1, 2, 3 et jusqu’à 12 portions.",
+        "even": "Si par hasard les dix gouttes portent toutes un nombre pair, le calcul trouve la portion double. Sur 3000 séries tirées au sort, c’est arrivé 3 fois.",
+        "jitter": "Les particules de l’air bousculent la goutte : pendant le temps t, son trajet se disperse de Δs. Pour les gouttes de cette page, cela fait 0,2 à 0,5 % du temps de chute.",
+        "brownian": "Ce tremblement à lui seul, c’est ce que montre",
+        "left_out": "Laissés de côté : l’évaporation lente des gouttes, les mouvements de l’air dans la chambre, le début et la fin de la chute, d’autres températures et pressions, et le fait que la charge peut changer en route."
+      },
+      "symbols": {
+        "q": "charge de la goutte",
+        "U": "tension entre les plaques",
+        "d": "distance entre les plaques, 0,016 m",
+        "w": "poids de la goutte moins la poussée",
+        "a": "rayon de la goutte",
+        "rho": "masse volumique de l’huile, 919,9 kg/m³",
+        "rho_air": "masse volumique de l’air, 1,192 kg/m³",
+        "g": "accélération de la pesanteur, 9,80665 m/s²",
+        "v": "vitesse de chute sans champ",
+        "eta": "viscosité de l’air",
+        "c": "mesure de la correction pour petites gouttes, 8,2 · 10⁻⁸ m",
+        "s": "distance de chute entre les repères, 0,01021 m",
+        "t": "temps de chute",
+        "qi": "charge de la i-ième goutte",
+        "ni": "nombre entier de portions sur la i-ième goutte",
+        "e": "portion commune",
+        "ds": "dispersion du trajet",
+        "D": "intensité du tremblement (coefficient de diffusion)",
+        "kT": "énergie thermique à 23 °C, 4,09 · 10⁻²¹ J"
+      }
+    },
+    "checks": {
+      "cases": {
+        "millikan": {
+          "fall": {
+            "title": "La vitesse de la goutte de Millikan : 0,545 mm/s",
+            "setting": "La goutte nº 16 de Millikan : rayon 2,188 µm, 16 portions, tenue à 2470 V puis tombée.",
+            "reads": "La vitesse de Stokes fois la correction pour petites gouttes ; la table de Millikan donne 0,05449 cm/s.",
+            "why": "Vérifie que la loi et les constantes de la page redonnent le calcul de Millikan lui-même : il a tiré le rayon de cette même vitesse. 1 % est admis : l’air de la page est de 0,6 % plus visqueux que celui du calcul de Millikan."
+          },
+          "slip": {
+            "title": "La seule loi de Stokes : 6 % de charge en trop",
+            "setting": "La goutte nº 16 de Millikan : rayon 2,188 µm, 16 portions, tenue à 2470 V puis tombée.",
+            "reads": "De ce facteur, la charge sans correction est trop grande ; chez Millikan, 5,065 contre 4,774.",
+            "why": "Vérifie la correction pour petites gouttes. Un demi pour cent est admis : des 58 gouttes de Millikan, une seule s’écartait autant de sa droite.",
+            "step": "La table de Millikan donne la charge selon Stokes seul, son résultat la charge corrigée ; leur rapport est le facteur. La table fut calculée avec une viscosité trop grande de 1/1825, ce qui est retiré."
+          },
+          "hold": {
+            "title": "La tension qui l’aurait tenue : 2484 V",
+            "setting": "La goutte nº 16 de Millikan : rayon 2,188 µm, 16 portions, tenue à 2470 V puis tombée.",
+            "reads": "D’après la tension de Millikan et ses temps de chute et de montée.",
+            "why": "Vérifie l’équilibre des forces sur des valeurs mesurées. 1 % est admis, car la charge élémentaire de Millikan était de 0,6 % sous la valeur actuelle, qu’utilise la page.",
+            "step": "À la tension V, le champ portait le poids et le frottement de la montée, soit 1 + t_chute/t_montée fois le poids. Pour le poids seul, la part correspondante de la tension suffit."
+          },
+          "helping": {
+            "title": "Dix gouttes : la charge élémentaire",
+            "setting": "Les dix gouttes de la première série, calculées avec la viscosité de Bond.",
+            "reads": "La portion commune aux dix charges.",
+            "why": "Vérifie tout le chemin, de la tension et du temps à la portion. Un demi pour cent est admis, car le tremblement et les pas de tension dispersent la mesure."
+          },
+          "old": {
+            "title": "Avec la viscosité de Millikan : la valeur de Millikan",
+            "setting": "Les mêmes dix gouttes, calculées avec la viscosité de Millikan de 1913.",
+            "reads": "La viscosité entre dans la charge presque exactement à la puissance 3/2 ; Millikan donna 1,5924 · 10⁻¹⁹ C.",
+            "why": "Montre à quel point la viscosité seule explique la valeur trop faible de Millikan. Un demi pour cent est admis : ses autres grandeurs avaient leurs propres petites erreurs, et les dix gouttes se dispersent."
+          }
+        }
+      },
+      "symbols": {
+        "millikan_q": "charge de la goutte",
+        "millikan_u": "tension entre les plaques",
+        "millikan_a": "rayon de la goutte",
+        "millikan_rho": "masse volumique de l’huile, 919,9 kg/m³",
+        "millikan_rho_air": "masse volumique de l’air, 1,192 kg/m³",
+        "millikan_g": "accélération de la pesanteur, 9,80665 m/s²",
+        "millikan_v": "vitesse de chute sans champ",
+        "millikan_eta": "viscosité de l’air",
+        "millikan_c": "mesure de la correction pour petites gouttes, 8,2 · 10⁻⁸ m",
+        "millikan_e": "portion commune",
+        "millikan_qs": "charge selon la seule loi de Stokes",
+        "millikan_v0": "tension de Millikan pour la montée",
+        "millikan_tf": "son temps de chute sans champ",
+        "millikan_tr": "son temps de montée avec champ, sur la même distance",
+        "millikan_old": "viscosité de l’air selon Millikan 1913",
+        "millikan_eold": "portion calculée avec la viscosité de Millikan"
+      }
+    }
+  }
+}

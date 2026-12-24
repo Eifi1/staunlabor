@@ -1,0 +1,184 @@
+{
+  "experiments": {
+    "guess": {
+      "at": {
+        "jar": "A jar full of sweets. How many are there? Counting is out of the question, so you guess – and then ask others.",
+        "one": "A single guess is usually far off, often by a third or more, too low or too high.",
+        "middle": "Take the middle of many guesses, the median – half lie above it, half below – and it comes close. But not exactly: where everyone errs the same way, so does the middle."
+      },
+      "jar_view": "A jar full of sweets, seen from the side: each sweet a coloured circle",
+      "histogram": "The guesses of the people asked, counted in classes by size, on a logarithmic axis; upright, the median, the mean, the geometric mean, your guess and, once the answer is out, the count in the jar",
+      "jars": {
+        "small": "Small",
+        "medium": "Medium",
+        "large": "Large",
+        "huge": "Huge"
+      },
+      "play": {
+        "title": "Make your guess",
+        "hint": "Choose a jar and guess how many sweets are in it. Every sweet is drawn, none hidden. Your guess counts as soon as you leave the field or press Enter; then the page shows the count in the jar.",
+        "jar": "Jar",
+        "guess": "Your guess",
+        "unit": "sweets",
+        "caption": "Schematic: the sweets lie flat in rows, all of them in sight.",
+        "ask": "How many sweets are in the jar? Guess before you look at the answer.",
+        "revealed": "The jar holds {{count}} sweets.",
+        "low": "Your guess: {{guess}}. The jar holds {{count}} sweets – {{off}} % too low.",
+        "high": "Your guess: {{guess}}. The jar holds {{count}} sweets – {{off}} % too high.",
+        "exact": "Your guess: {{guess}}. The jar holds exactly {{count}} sweets – spot on!",
+        "your_guess": "Your guess",
+        "count": "In the jar",
+        "off": "Off by (%)"
+      },
+      "crowd": {
+        "title": "Ask the people",
+        "hint": "Ask one more person, ten, a hundred or a thousand, up to ten thousand. Each guesses alone, without hearing the others. The guesses come from a model measured on real jars (Kao and colleagues, 2018); “New people” asks another crowd, and the same crowd guesses the same every time.",
+        "ask_one": "Ask one more person",
+        "ask_other": "Ask {{people}} more people",
+        "new": "New people",
+        "caption": "The guesses, counted in classes; the axis logarithmic, each class a twentieth of a power of ten.",
+        "chart_held": "The chart of how far the median is off comes with the count in the jar: guess first."
+      },
+      "figures": {
+        "people": "Asked N",
+        "median": "Median",
+        "mean": "Mean",
+        "geometric": "Geometric mean",
+        "median_off": "Median off by (%)",
+        "mean_off": "Mean off by (%)",
+        "geometric_off": "Geom. mean off by (%)",
+        "median_beats": "Further off than the median (%)",
+        "you_beat": "Further off than you (%)"
+      },
+      "legend": {
+        "median": "Median",
+        "mean": "Mean",
+        "geometric": "Geometric mean",
+        "guess": "Your guess",
+        "truth": "Count in the jar"
+      },
+      "chart": {
+        "hint": "Crowd {{run}}: how far the median of the first n people is off, against n (logarithmic). Dashed, the crowd's shared lean and, from ten people on, the band the median lands in two times in three: it narrows, the lean stays.",
+        "median": "Median of the first n",
+        "lean": "The crowd's lean",
+        "band": "Band, two in three",
+        "people": "People asked n",
+        "value": "Off by (%)"
+      },
+      "model": {
+        "intro": "Guesses of a count do not scatter by equal amounts up and down but by factors about their middle: twice the middle comes as often as half of it. Their logarithms scatter normally about a middle μ with a spread σ; the guesses themselves are log-normal.",
+        "lognormal": "A guess G is e to the power of a normally distributed number: middle μ, spread σ, z a standard normal number.",
+        "kao": "Albert Kao and colleagues had people in Princeton and Santa Fe guess jars of 54, 139, 659, 5897 and 27,852 objects (published 2018), each person one jar only. The middle and the spread of the logarithms both grow in a straight line with ln J; the page's four jars are their first four.",
+        "fit": "The lines Kao and colleagues fitted to their measurements: as the count in the jar grows, the spread grows, and the middle falls behind.",
+        "middles": "The lean b says where the crowd errs together. Many guesses have the median and the geometric mean e^μ, the mean e^(μ + σ²/2): the long tail of high guesses pulls it up. For the jar of 659: median 559, 15.1 % too low; mean 735, 11.5 % too high. For 139 the median is only 3.9 % too high.",
+        "median": "How close does the median of n guesses come? It is e to the median of their logarithms, and for many guesses that scatters normally about μ – with the standard error Laplace found for the median of a sample.",
+        "scatter": "The median's scatter shrinks like 1/√n until only the lean b is left, which everyone shares. A hundred guesses at the jar of 659: s = 0.093; two times in three the median lands between 23 % and 7 % too low.",
+        "within": "How often the median of n guesses is off by 5 % at most. At 139 sweets, where the lean is small, about every other time for a hundred guesses (49 %); at 659 only one time in ten (10 %) – and with a thousand guesses almost never, because the lean stays."
+      },
+      "symbols": {
+        "G": "one person's guess",
+        "mu": "middle of the guesses' logarithms",
+        "sigma": "spread of the guesses' logarithms",
+        "z": "normally distributed number, middle 0, spread 1",
+        "J": "number of sweets in the jar",
+        "b": "the crowd's lean: how far its middle is off, in the logarithm",
+        "median": "median of many guesses",
+        "mean": "mean of many guesses",
+        "median_n": "median of n guesses",
+        "n": "number of people asked",
+        "s": "spread of the median of n guesses, in the logarithm",
+        "P": "chance that the median is off by 5 % at most",
+        "Phi": "the normal distribution's cumulative distribution function"
+      },
+      "computed": {
+        "system": "Nothing here moves by a differential equation: the page draws guesses. A seeded random generator (Mulberry32, in whole 32-bit numbers) gives numbers u between 0 and 1; each two become two normally distributed numbers z by Marsaglia's polar method.",
+        "polar": "A point in the square is drawn until it lies in the circle of radius 1; stretched, it gives two independent normal numbers, used one after the other.",
+        "u": "numbers from the random generator, from 0 to below 1",
+        "xy": "the point in the square from −1 to 1",
+        "q": "its distance from the centre, squared",
+        "z": "the two normal numbers",
+        "round": "Guess i, rounded to whole sweets, at least one.",
+        "G_i": "guess of the i-th person asked",
+        "z_i": "the i-th normal number",
+        "stream": "Asking more people brings the next guesses of the same stream: the crowd of ten begins with the one person's guess. The trick's thousand crowds of a hundred are a thousand stretches of one stream. The same seed gives the same guesses in your browser, in the page's engine and in its tests; “New people” takes the next. The page computes Φ by Marsaglia's series ½ + φ(x)·(x + x³/3 + x⁵/(3·5) + …).",
+        "check": "The page's tests hold Kao and colleagues' lines to ten thousand drawn guesses, the median's standard error to a thousand crowds, Φ to the standard library's error function, and every jar's drawing to as many sweets as it holds. It is computed in your browser, with the same formulas as in the page's engine.",
+        "left_out": "Left out: why people underestimate large counts and how they guess; people who talk to each other or see other guesses first – Kao and colleagues measured that too, and it moves the crowd; jars under 54 or over 27,852, about which the measurements say nothing. And Galton's ox is another case: the butchers' and farmers' guesses scattered far more narrowly, and their long tail lay on the low side."
+      },
+      "sweet": {
+        "cancel": "The trick: chance errors cancel, shared ones do not. Each person errs differently, one too high, another too low, and in the middle of many guesses these errors even out – the median's scatter shrinks like 1/√n. What everyone shares stays: whoever underestimates large counts does so in a crowd too. So asking more helps only down to the lean.",
+        "chart_hint": "How often the median of n guesses is off by 5 % at most, against n (logarithmic, from ten people on), for each of the four jars. Where the lean is more than 5 %, the curve falls towards nought as more people are asked; only where it is less does it rise towards one.",
+        "value": "Off by 5 % at most (%)",
+        "people": "People asked n",
+        "figures": "The “{{jar}}” jar",
+        "lean": "The crowd's lean (%)",
+        "sigma": "Spread σ",
+        "scatter": "Median of 100: s",
+        "spread": "1000 crowds of 100: spread",
+        "chance": "Median of 100 off by 5 % at most (%)",
+        "inside": "1000 crowds of 100: so often (%)",
+        "galton": "Francis Galton found it in 1906 at a livestock show in Plymouth: 787 people guessed the weight of a slaughtered ox. The middle guess was 1207 pounds, the ox weighed 1198 pounds – the voice of the people was 9 pounds too high.",
+        "error": "How far a guess is off, as a share of the true number: positive too high. Galton's median was 0.75 % too high; he wrote “0.8 per cent”.",
+        "e": "how far off, as a share",
+        "G_hat": "the guess: Galton's median",
+        "J": "the ox's true weight",
+        "archive": "In 2014 Kenneth Wallis found in Galton's papers that two numbers had been miscopied: the median was 1208 pounds, the ox weighed 1197 – 11 pounds or 0.92 % off. And the mean of all 787 guesses, which Galton supplied when asked, 1197 pounds, hit the ox exactly."
+      }
+    },
+    "checks": {
+      "cases": {
+        "guess": {
+          "galton_ox": {
+            "title": "Galton's ox",
+            "setting": "Galton's figures; nothing on the page to set.",
+            "reads": "787 guesses of an ox's dressed weight: the median was 1207 pounds, the ox weighed 1198. Galton: “9 lb., or 0.8 per cent.” too high; 9/1198 = 0.75 %.",
+            "why": "Checks how the page measures an error: as a share of the true number, not of the guess. Wallis found 1208 and 1197 pounds in Galton's papers, 11 pounds or 0.92 %; the mean of all the guesses, 1197 pounds, hit it exactly."
+          },
+          "kao_median": {
+            "title": "The median of ten thousand",
+            "setting": "The large jar, ten thousand people asked, seed 1906.",
+            "reads": "Kao and colleagues: the guesses' logarithms have the middle μ = 0.87·ln J + 0.68, and the median of many guesses is e^μ. For J = 659: 559.4, 15.1 % too low.",
+            "why": "Checks the random generator and the model together: the page's ten thousand guesses have the median 556, 0.6 % under e^μ. Three standard errors of the median are allowed, 2.8 %.",
+            "step": "Wikipedia gives the median's variance, 1/(4n·f(m)²), and for normal values (π/2)·σ²/n. The guesses' logarithms are normal, and their median is the logarithm of the median: its standard error is σ·√(π/(2n)), at n = 10,000 and σ = 0.739 so 0.0093. Three of them, as the factor e^(3·0.0093) − 1, are 2.8 %."
+          },
+          "kao_mean": {
+            "title": "The mean of ten thousand",
+            "setting": "The large jar, ten thousand people asked, seed 1906.",
+            "reads": "Kao and colleagues: the mean of many guesses is e^(μ + σ²/2), with σ = 0.16·ln J − 0.30. For J = 659: σ = 0.739 and 734.8, 11.5 % too high – the long tail of high guesses.",
+            "why": "Checks the model's spread: the page's ten thousand guesses have the mean 732.7, 0.3 % under the expected one. Three standard errors of a mean are allowed, SD/√n with SD = E[X]·√(e^(σ²) − 1): 2.6 %."
+          },
+          "median_scatter": {
+            "title": "A thousand medians of a hundred",
+            "setting": "The large jar, a thousand crowds of a hundred, seed 1906.",
+            "reads": "The median of n guesses scatters in the logarithm by σ·√(π/(2n)): at n = 100 and σ = 0.739 by 0.0926.",
+            "why": "Checks the formula the page draws the band with: the logarithms of the thousand medians scatter by 0.0909, 1.8 % less. 6.7 % is allowed: the spread of 1000 values itself varies by 1/√(2·999) = 2.2 % of its size, three times that.",
+            "step": "Wikipedia gives the variance (π/2)·σ²/n for the median of n normal values. The guesses' logarithms are normal with the spread σ, and the logarithm of the median is the median of the logarithms: its spread is σ·√(π/(2n)). That the spread of N values varies by σ/√(2(N − 1)) follows from Cochran's theorem and Fisher's approximation for √(2χ²)."
+          },
+          "within_five": {
+            "title": "Off by 5 % at most",
+            "setting": "The medium jar, a thousand crowds of a hundred, seed 1906.",
+            "reads": "The median of a hundred guesses at the jar of 139 is off by 5 % at most with Φ((ln 1.05 − b)/s) − Φ((ln 0.95 − b)/s): with the lean b = 0.039 and s = 0.061, 49.5 %.",
+            "why": "Checks that the page gives the right expectation: of a thousand crowds of a hundred, 472 land within 5 %, 47.2 %, 4.6 % under the formula. Three standard errors of a share of a thousand are allowed, √(p·(1 − p)/1000) divided by p: 9.6 %.",
+            "step": "Wikipedia gives the chance that a normal quantity lies between a and b by the error function, and the median's variance. For many guesses, the median's logarithm is normal about ln J + b, with the spread s = σ·√(π/(2n)); off by 5 % at most means it lies between ln J + ln 0.95 and ln J + ln 1.05. That gives the formula. Counting the crowds that make it, their share is binomial."
+          }
+        }
+      },
+      "symbols": {
+        "guess_e": "how far off, as a share of the true number",
+        "guess_estimate": "the guess: Galton's median",
+        "guess_ox": "the ox's weight",
+        "guess_median": "median of many guesses",
+        "guess_mu": "middle of the guesses' logarithms",
+        "guess_J": "number of sweets in the jar",
+        "guess_mean": "mean of many guesses",
+        "guess_sigma": "spread of the guesses' logarithms",
+        "guess_n": "number of people asked",
+        "guess_median_n": "median of n guesses",
+        "guess_density": "density of the logarithms at their middle",
+        "guess_P": "chance of being off by 5 % at most",
+        "guess_Phi": "the normal distribution's cumulative distribution function",
+        "guess_b": "the crowd's lean, in the logarithm",
+        "guess_s": "spread of the median of n guesses, in the logarithm"
+      }
+    }
+  }
+}

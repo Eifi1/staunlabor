@@ -1,0 +1,195 @@
+{
+  "experiments": {
+    "stroop": {
+      "at": {
+        "card": "En una tarjeta está escrito el nombre de un color, impreso en un color. A veces coinciden y a veces no: dice «Rojo» y la tinta es azul.",
+        "do": "Nombre el color de la tinta, no la palabra. Responda con los cuatro botones de la página o con las cifras 1 a 4. Cuatro tarjetas de prueba no cuentan. Después verá sus tiempos en dos montones.",
+        "private": "Cada tarjeta espera hasta que usted responda. Sus tiempos se quedan en esta página: no se guarda ni se envía nada. Si distingue mal los cuatro colores, elija las formas. Una ronda es un experimento, no un examen de su persona."
+      },
+      "view_run": "Una tarjeta con el nombre de un color y debajo los tiempos de respuesta en dos montones: palabra y color coinciden o no",
+      "view_walk": "El modelo: los indicios vagan entre dos barreras hasta que hay respuesta",
+      "view_times": "Los tiempos de respuesta del modelo para palabras que coinciden y que no",
+      "view_trick": "El resultado de Stroop en dos barras: 2,3 segundos más al leer, 47 al nombrar colores",
+      "kinds": {
+        "fits": "coincide",
+        "clash": "no coincide"
+      },
+      "names": {
+        "red": "Rojo",
+        "blue": "Azul",
+        "green": "Verde",
+        "yellow": "Amarillo",
+        "circle": "Círculo",
+        "square": "Cuadrado",
+        "triangle": "Triángulo",
+        "diamond": "Rombo"
+      },
+      "chart": {
+        "time": "tiempo de respuesta, segundos",
+        "right": "respuesta correcta",
+        "wrong": "respuesta errónea"
+      },
+      "trick": {
+        "reading": "Leer 100 palabras en otro color",
+        "naming": "Nombrar 100 colores en palabras que no coinciden",
+        "caption": "Stroop, 1935: cuántos segundos más costaron 100 elementos cuando palabra y color no coincidían. En comparación con palabras impresas en negro y con cuadrados de color."
+      },
+      "run": {
+        "title": "¿Qué color es?",
+        "hint": "Elija el color de la tinta, lo más rápido que pueda sin adivinar. Con las formas cuenta la forma, no la palabra que contiene. Junto al inicio puede hacer que responda en su lugar el modelo de abajo.",
+        "start": "Empezar",
+        "stop": "Parar",
+        "model": "Que responda el modelo",
+        "answers": "Su respuesta",
+        "look": "Hay que nombrar",
+        "look_colour": "el color",
+        "look_shape": "la forma",
+        "count": "Tarjetas",
+        "practice": "Tarjeta de prueba {{n}} de {{all}}",
+        "progress": "Tarjeta {{n}} de {{all}}",
+        "caption": "Cada punto es una respuesta, un anillo abierto una errónea, la raya el tiempo central de las correctas. Lo que duró más de 5 segundos queda en el extremo derecho.",
+        "fits_tile": "Palabras que coinciden",
+        "clash_tile": "Palabras que no coinciden",
+        "difference_tile": "Diferencia",
+        "wrong": "tiempo central; erróneas: {{wrong}} de {{all}}",
+        "span": "incierta entre {{low}} y {{high}} ms",
+        "status": {
+          "idle": "La tarjeta dice rojo, y lo correcto sería azul. Con las formas dice círculo, y lo correcto sería cuadrado.",
+          "running": "La ronda está en marcha. Cada tarjeta espera su respuesta.",
+          "you": "Su ronda:",
+          "model": "Una ronda del modelo:",
+          "few": "Muy pocas respuestas correctas para comparar. Hacen falta tres en cada montón.",
+          "slower": "Las palabras que no coinciden tardaron {{ms}} ms más. Tan pocas tarjetas lo fijan solo a grandes rasgos: es muy posible cualquier valor entre {{low}} y {{high}} ms.",
+          "faster": "Aquí las palabras que no coinciden fueron {{ms}} ms más rápidas. Es raro; una segunda ronda dirá si sigue así.",
+          "unsure": "La diferencia medida es de {{ms}} ms, pero es muy posible cualquier valor entre {{low}} y {{high}} ms. Incluso ninguna: fueron muy pocas tarjetas para estar seguros."
+        }
+      },
+      "play": {
+        "title": "Dos tirones para una respuesta",
+        "hint": "Un modelo, no una imagen del cerebro: los indicios vagan entre dos barreras. El color siempre tira hacia arriba, la palabra solo si coincide. Al barajar salen otros ejemplos.",
+        "again": "Otros ejemplos",
+        "word": "Tirón de la palabra",
+        "word_hint": "0 significa que la palabra no dice nada. Con 1, cada paso iría hacia donde tira la palabra. Cuanto más practicada la lectura, más fuerte.",
+        "colour": "Tirón del color",
+        "colour_hint": "Con qué claridad habla el color a favor de la respuesta correcta.",
+        "first": "Atención en la palabra al principio",
+        "first_hint": "El resto está en el color.",
+        "shift": "Tiempo hasta soltar la palabra",
+        "shift_hint": "Pasado este tiempo, algo más de un tercio de la parte inicial sigue en la palabra.",
+        "barrier": "Cautela",
+        "barrier_hint": "Una respuesta necesita tantos pasos de ventaja. Pocos pasos: rápida y a menudo errónea.",
+        "caption_walk": "Finos, cuatro ejemplos sorteados de cada tipo; grueso, el camino medio sin barreras. Los primeros 0,3 segundos se reservan para ver y pulsar.",
+        "caption_times": "Cómo se reparten los tiempos del modelo: hacia arriba las respuestas correctas, hacia abajo las erróneas, la raya en el tiempo central de las correctas.",
+        "wrong": "erróneas: {{pct}} %",
+        "fits_tile": "Media, coincide",
+        "clash_tile": "Media, no coincide",
+        "delay_tile": "Retraso",
+        "rule_note": "regla práctica: {{ms}} ms",
+        "turn_tile": "La palabra manda durante",
+        "turn_note": "cuando no coincide",
+        "status": {
+          "none": "Aquí la palabra no llega a influir: los dos montones son iguales.",
+          "lost": "Gana la palabra: cuando no coincide, el modelo da la respuesta errónea en el {{wrong}} % de los casos.",
+          "delay": "Cuando la palabra no coincide, el modelo tarda de media {{ms}} ms más y se equivoca en el {{wrong}} % de los casos."
+        }
+      },
+      "model": {
+        "intro": "El modelo imagina la respuesta como una caminata. Cada 5 milisegundos llega un pequeño indicio y la marcha da un paso hacia arriba, hacia la respuesta correcta, o hacia abajo, hacia la errónea. Cuando alcanza una de las dos barreras, hay respuesta. Dos cosas guían los pasos: la palabra y el color. Al principio la atención es sobre todo de la palabra; luego pasa al color.",
+        "share": "La parte de la atención que tiene la palabra se apaga: en cada intervalo T baja a algo más de un tercio. Lo que pierde la palabra lo gana el color.",
+        "lean": "Los dos tirones juntos dan la inclinación de la caminata. El más es para la palabra que coincide, el menos para la que no. De la inclinación sale la probabilidad de que el siguiente paso vaya hacia arriba.",
+        "turn": "Una palabra que no coincide tira al principio más que el color, y la marcha va hacia la respuesta errónea. En este momento ambos se equilibran; después manda el color.",
+        "delay": "La palabra que coincide adelanta la marcha; la que no, la atrasa otro tanto. El color tiene que recuperar esa distancia a su propio ritmo. La regla vale si las barreras están lejos y la palabra se soltó mucho antes de la respuesta.",
+        "numbers": "Con los números de la página, la palabra que no coincide manda durante 55 ms. El modelo tarda entonces de media 826 ms en vez de 643, es decir, 183 ms más; la regla práctica dice 192. Si la palabra tira el doble, son 351 ms.",
+        "wrong": "Con qué frecuencia acaba la caminata en la barrera equivocada cuando solo tira el color. Es la vieja cuenta del jugador que juega con una moneda trucada hasta que uno de los dos se arruina. Más cautela reduce pronto los errores y cuesta tiempo. Con 5 pasos en vez de 15, el modelo falla en el 47 % de las palabras que no coinciden.",
+        "tail": "En el modelo la distancia crece en las respuestas lentas: 110 ms en la décima parte más rápida, 250 ms en la más lenta. No dice si con las personas ocurre lo mismo. Un estudio de 1991 halló que la larga cola de los tiempos era igual de larga con palabras que coinciden y que no, pero en ambos casos más larga que con palabras neutras (Heathcote, Popiel y Mewhort, según Roelofs y Piai 2017).",
+        "assumed": "La forma del modelo es de Ping-Shien Lee y David Sewell (2024), que lo probaron en dos tareas emparentadas con dos teclas, no en esta. Los números de los reguladores se suponen aquí de modo que salgan tiempos de seis a nueve décimas de segundo. El modelo muestra la dirección y de qué depende, no el tamaño del efecto en las personas."
+      },
+      "computed": {
+        "recursion": "Para los montones del modelo, el ordenador no sortea nada. Lleva la cuenta de lo probable que es cada posición y mueve esas partes paso a paso. Lo que llega a una barrera es una respuesta en ese momento y se retira.",
+        "sure": "En sus montones cuenta el tiempo central de las respuestas correctas; una sola muy tardía apenas lo cambia. La seguridad de la diferencia se comprueba así: el ordenador vuelve a sortear mil veces entre sus propios tiempos, con reposición, y calcula cada vez la diferencia. El 95 % central es el intervalo indicado. Con tan pocas tarjetas, también él es solo una estimación.",
+        "few": "Cuánto importa lo muestra el modelo, donde la diferencia es segura: en 100 rondas sorteadas de 24 tarjetas, el intervalo incluyó «ninguna diferencia» 48 veces; con 48 tarjetas, todavía 27.",
+        "left_out": "Se dejan fuera el habla, las cuatro teclas (el modelo solo conoce acierto y error), la práctica y el cansancio, y la vacilación tras un error. Sus tiempos contienen además el retraso de pantalla y tecla; está en ambos montones y casi desaparece en la diferencia."
+      },
+      "sweet": {
+        "trick": "Leer está tan ejercitado que apenas se puede desconectar. En nuestro modelo, cuando la atención llega al color, la palabra ya ha hablado a favor de su respuesta. El color tiene que recuperar primero lo que la palabra empujó en la dirección equivocada. Eso cuesta tiempo, y quien no espera dice la palabra. El efecto no está del todo aclarado: una revisión de la investigación de 1991 halló que la ventaja de la lectura ejercitada no basta por sí sola para explicarlo.",
+        "numbers": "John Ridley Stroop lo midió en 1935. Para nombrar 100 cuadrados de color, 100 estudiantes necesitaron de media 63,3 segundos; los mismos colores en palabras que no coinciden, 110,3 segundos, un 74 % más. En un experimento aparte con 70 estudiantes, el color apenas estorbó la lectura: 2,3 segundos más en 100 palabras, una diferencia que él no consideró fiable. Explicó ambas cosas por la práctica: leemos palabras mucho más a menudo de lo que nombramos colores."
+      },
+      "symbols": {
+        "w": "parte de la atención en la palabra",
+        "w0": "esa parte al principio",
+        "t": "tiempo desde que se vio la palabra",
+        "T": "tiempo en que la parte baja al 37 %",
+        "v": "inclinación de la caminata",
+        "vW": "tirón de la palabra",
+        "vF": "tirón del color",
+        "p": "probabilidad de un paso hacia arriba",
+        "turn": "tiempo en que una palabra que no coincide tira más que el color",
+        "D": "retraso por una palabra que no coincide en vez de una que sí",
+        "F": "proporción de respuestas erróneas",
+        "q": "probabilidad de un paso hacia abajo",
+        "M": "pasos hasta una barrera",
+        "P": "probabilidad de estar en la posición i tras k pasos",
+        "pk": "probabilidad de un paso hacia arriba en ese momento",
+        "k": "número de pasos, de 5 ms cada uno",
+        "i": "posición de los indicios, en pasos desde el inicio"
+      }
+    },
+    "checks": {
+      "cases": {
+        "stroop": {
+          "stroop": {
+            "title": "Stroop, 1935: un 74,3 % más",
+            "setting": "Los valores iniciales de la página.",
+            "reads": "El aumento a partir de las medias del propio Stroop, 63,3 y 110,3 segundos para 100 colores.",
+            "why": "Comprueba que las barras del truco muestran sus números. No tiene que ver con el modelo."
+          },
+          "wrong": {
+            "title": "Solo el color, débil: 11,85 % de errores",
+            "setting": "Sin tirón ni atención en la palabra, tirón del color 0,1, 10 pasos hasta cada barrera.",
+            "reads": "Dos jugadores con 10 monedas cada uno y una moneda que favorece a uno el 55 % de las veces: así de a menudo se arruina él primero pese a todo.",
+            "why": "Comprueba la caminata, paso a paso, con una fórmula mucho más antigua que el modelo."
+          },
+          "time": {
+            "title": "Solo el color: 673 ms de media",
+            "setting": "Sin tirón ni atención en la palabra; lo demás, los valores iniciales de la página.",
+            "reads": "El camino recorrido dividido por el camino medio por paso, más 300 ms para ver y pulsar.",
+            "why": "Comprueba los tiempos del modelo, no solo sus errores.",
+            "step": "Al final la caminata está en +15 o −15, de media en 15·(1 − 2F). Un paso aporta de media 0,2. Ecuación de Wald: el final medio es el número medio de pasos por ese valor. Aquí las respuestas correctas y las erróneas tardan de media lo mismo."
+          },
+          "turn": {
+            "title": "La palabra manda durante 55 ms",
+            "setting": "Los valores iniciales de la página.",
+            "reads": "El momento en que ambos tirones se anulan cuando la palabra no coincide.",
+            "why": "Comprueba el punto más bajo del camino medio. El modelo avanza en pasos de 5 ms, por eso lo encuentra a los 60 ms.",
+            "step": "De las ecuaciones 3 y 4 de la fuente: w·0,3 = (1 − w)·0,2, luego w = 0,4. La parte baja de 0,8 a 0,4 en 80 ms por ln 2."
+          },
+          "delay": {
+            "title": "La regla práctica: 192 ms de retraso",
+            "setting": "Los valores iniciales de la página, pero con la máxima cautela, 25 pasos.",
+            "reads": "El doble del empuje de la palabra, dividido por el ritmo del color.",
+            "why": "Comprueba de qué depende el retraso. El modelo da 197 ms; el resto se debe a los pasos de 5 ms y a los pocos errores.",
+            "step": "Sumada en todo el tiempo, la parte w da el área w₀·T. La palabra empuja adelante o atrás v_W por esa área; la diferencia es el doble. El color la recupera con v_F."
+          }
+        }
+      },
+      "symbols": {
+        "stroop_w0": "esa parte al principio",
+        "stroop_T": "tiempo en que la parte baja al 37 %",
+        "stroop_vW": "tirón de la palabra",
+        "stroop_vF": "tirón del color",
+        "stroop_p": "probabilidad de un paso hacia arriba",
+        "stroop_turn": "tiempo en que una palabra que no coincide tira más que el color",
+        "stroop_D": "retraso por una palabra que no coincide en vez de una que sí",
+        "stroop_F": "proporción de respuestas erróneas",
+        "stroop_q": "probabilidad de un paso hacia abajo",
+        "stroop_M": "pasos hasta una barrera",
+        "stroop_Z": "aumento del tiempo",
+        "stroop_tW": "100 colores en palabras que no coinciden",
+        "stroop_tQ": "100 colores en cuadrados",
+        "stroop_tbar": "tiempo medio de respuesta",
+        "stroop_t0": "tiempo para ver y pulsar",
+        "stroop_dt": "duración de un paso"
+      }
+    }
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "experiments": {
+    "surface": {
+      "at": {
+        "flour": "Flour burns, for it is mostly starch. In the sack one notices little of that: air reaches only the outside. When the same flour floats in the air as dust, every grain has air of its own around it, and the cloud can burn away in an instant.",
+        "page": "Here the same flour burns twice, lit at the same moment: on the left as one ball, on the right as grains. You choose how fine the grains are and how much flour there is."
+      },
+      "view_scene": "On the left a ball of flour, on the right the same flour as many grains, both with fire around them; the grains shrink and vanish, the ball stays almost whole and only then burns slowly away; below them a clock",
+      "view_chart": "Burning time over the width of the piece, both axes in powers of ten: a rising straight line for flour, just above it one for charcoal, with measured values; on the line two dots for your grain and your ball",
+      "scene": {
+        "ball": "one ball, {{cm}} cm",
+        "grains": "grains of {{mm}} mm",
+        "left": "{{share}} % left",
+        "gone": "burnt",
+        "clock": "Clock: {{time}}",
+        "slower": "{{times}} times slower",
+        "faster": "{{times}} times faster",
+        "real": "real time"
+      },
+      "chart": {
+        "time": "Burning time",
+        "width": "Width of the piece, mm",
+        "flour": "Flour (assumed)",
+        "coal": "Charcoal",
+        "caption": "Each step on an axis is ten times as much. Orange: your grain and your ball. Rings: measured, around 0.03 mm the flame of the gases from cellulose, around 0.5 mm maize straw, drawn at the width of a grain of flour of the same weight. Square: the first balls of charcoal of 8 mm to be burnt, in cold air."
+      },
+      "play": {
+        "title": "Light the ball and the grains together",
+        "hint": "Make the grains coarser and watch the ball catch up. Grains half as wide have twice the surface and burn four times as fast.",
+        "caption": "The clock first runs so that the grains burn in four seconds, then faster, until the ball is gone too. At most 220 grains are drawn, the fine ones much larger than they are.",
+        "grain": "Width of the grains",
+        "grain_hint": "The mark at 0.05 mm is about flour. Equal distances on the slider are equal factors.",
+        "mass": "Amount of flour",
+        "mass_hint": "More flour makes the ball bigger and lets it burn longer. A grain burns equally long, however many there are.",
+        "area": "Surface of all the grains",
+        "ball_area": "Surface of the ball",
+        "more": "Surface: so many times larger",
+        "faster": "A grain burns so many times faster",
+        "burn": "A grain burns for",
+        "ball_burn": "The ball burns for",
+        "coal": "Charcoal as wide as a grain burns for",
+        "too_small": "worked out only from 1 mm up",
+        "status": {
+          "hardly": "In this model every grain is burnt after {{grain}}, the ball after {{ball}}. When the grains are gone, the ball has not yet lost a thousandth.",
+          "left": "In this model every grain is burnt after {{grain}}, the ball after {{ball}}. When the grains are gone, {{left}} % of the ball is still there."
+        }
+      },
+      "sweet": {
+        "answer": "Fire needs air, and air reaches only the surface. A kilogram of flour as a ball has 0.037 m² of it, a little more than a sheet of paper 18 by 20 cm. Divided into grains of 0.05 mm it has 79 m². That is why dust is more dangerous than the lump: it offers the fire over 2000 times the area.",
+        "twice": "And that is only half of it. Oxygen also gets to a small grain more easily than to a large, flat wall. The two together give the square: half as wide means four times as fast. So a little over 2000 becomes a ratio of 4.7 million, and hours become thousandths of a second.",
+        "sack": "A heap of fine flour is not yet a cloud. Its grains lie close, hardly any air reaches the inner ones, and it burns more like one piece. It becomes dangerous when it is whirled up.",
+        "mills": "In mills this is an old danger. In the 19th century an explosion of flour dust destroyed the Washburn A Mill in Minneapolis. The British safety authority HSE counts sugar, dried milk and instant coffee, besides flour, among the dusts that can explode. It notes that finely ground solids may ignite more readily, and that people can be injured outside closed rooms too. How much dust in the air is dangerous is left out here on purpose.",
+        "flame": "How a flame runs through a mixture, and what stops it:"
+      },
+      "model": {
+        "intro": "The page turns the flour into equal balls. Their mass stays, only the number of cuts changes, and every cut lays open new surface.",
+        "area": "The surface A of all the flour. A ball has six times its volume, divided by its width, as its surface. Grains half as wide have twice as much of it together.",
+        "area_numbers": "A kilogram of flour makes a ball of 10.8 cm, or some ten thousand million grains of 0.05 mm. This counts the flour itself, 1510 kg/m³, without the air in between.",
+        "supply": "How long a grain burns depends on what is there and what gets in. The fuel grows with the cube of the width. But the oxygen that wanders to a ball through still air grows only with the width itself. Divide the one by the other, and the square remains.",
+        "time": "The burning time of a grain grows with the square of its width. For k the page assumes a round number: a grain of flour of 1 mm burns for one second.",
+        "measured": "The number is rounded from a measurement on grains of cellulose, chemically the like of starch, around 0.03 mm wide. In the hot gas of a flame they gave off gases, and the flame of these lasted for 0.85 to 1.63 ms, 1.1 ms on average; what glows on as char is not included. The model gives 0.96 ms. Flakes of maize straw, one and a half to two millimetres wide but only as heavy as a grain of flour of half a millimetre, burned for 190 to 235 ms. For the grain of the same weight the model gives 193 to 287 ms; with the width of the flakes it would come to more than ten times what was measured. So the times are good only to a factor of about two, and even that only for grains about as round and dense as in the model.",
+        "iron": "Iron is no different. A long wire has four times its volume, divided by its thickness, as its surface: a hundred times thinner means a hundred times as much. That is why a spark can light fine steel wool, but not a nail. As dust, iron can even explode, warns the American safety authority OSHA.",
+        "scaling": "Area and volume grow at different rates; that also decides how thick legs must be:"
+      },
+      "computed": {
+        "left": "What is still there of a grain at the time t, as a share of its mass. The square of the width falls evenly; after three quarters of the time the grain is half as wide, and an eighth is left.",
+        "coal_intro": "For charcoal the time can be worked out without any assumed number. It burns at its surface, as fast as oxygen gets there through the hot gas.",
+        "coal": "The burning time of a ball of charcoal. It is short if the coal is light and if much oxygen (a large Y) wanders quickly (a large D). The ¾ stands for the carbon that turns into carbon monoxide with one kilogram of oxygen.",
+        "coal_numbers": "With charcoal of 240 kg/m³ in gas of 1000 K this gives 204 s for a ball of 8 mm. In cold air the first balls were burnt after some 240 s, others not quite after 270 s. Below about 1 mm the formula no longer holds: then it is not the oxygen's way but the chemistry that slows the fire, and the page gives no figure.",
+        "left_out": "Left out: every piece burns here as if alone in fresh, hot air. In a cloud the grains share the air, and the flame first has to run from grain to grain; so the cloud is not quite as fast as a grain. A large piece often goes out again by itself, and in the midst of a fire it burns differently: building timber then chars at 0.65 mm a minute, so the ball would be through in 83 minutes instead of 3.2 hours. Lighting the flour and the pressure in a closed room are missing too."
+      },
+      "symbols": {
+        "A": "surface of all the grains together",
+        "m": "mass of the flour",
+        "rho": "density of the flour without the air in between, 1510 kg/m³",
+        "d": "width (diameter) of a grain",
+        "tb": "burning time",
+        "k": "burning time of a grain of 1 mm, assumed: 1 s/mm²",
+        "mt": "mass at the time t",
+        "m0": "mass at the start",
+        "t": "time since the lighting",
+        "rho_coal": "density of the charcoal, 240 kg/m³",
+        "rho_gas": "density of the hot gas, 0.35 kg/m³",
+        "D": "diffusion coefficient: how fast oxygen wanders through the gas, 1.7·10⁻⁴ m²/s",
+        "Y": "mass share of oxygen in air, 0.23"
+      }
+    },
+    "checks": {
+      "cases": {
+        "surface": {
+          "grains": {
+            "title": "A litre as grains of flour: 120 m²",
+            "setting": "1.51 kg of flour, a litre without the air in between, in grains of 0.05 mm.",
+            "reads": "The surface of all the grains together.",
+            "why": "Checks the surface against the source's example. It takes a kilogram of something as dense as water; that is a litre too."
+          },
+          "ball": {
+            "title": "The same litre as a ball: 0.048 m²",
+            "setting": "1.51 kg of flour, grains of 0.05 mm; the ball is compared.",
+            "reads": "The surface of a ball of one litre, 12.4 cm wide.",
+            "why": "Checks the ball beside them. The source gives two digits; hence the tolerance."
+          },
+          "square": {
+            "title": "Litre against grain: 6.16 million times as long",
+            "setting": "1.51 kg of flour, grains of 0.05 mm.",
+            "reads": "How many times longer the ball burns than a grain.",
+            "why": "Checks the square over the whole way from the lump to the dust.",
+            "step": "The source says that the time goes with the square of the width. The ball of one litre is 124.07 mm wide, the grain 0.05 mm: that is 2481 times as much, and 2481² is 6.16 million."
+          },
+          "cellulose": {
+            "title": "Cellulose in a flame's gas: 1.1 ms",
+            "setting": "Grains of 0.031 mm, 1 kg.",
+            "reads": "The mean of four measurements, read off a figure: how long the flame of the gases driven out of the grains lasted. What glows on as char is not included.",
+            "why": "Checks the assumed number against the measurement it was rounded from. The four values scatter from 0.85 to 1.63 ms; hence the wide tolerance."
+          },
+          "straw": {
+            "title": "Maize straw: 205 ms",
+            "setting": "Grains of 0.48 mm, 1 kg.",
+            "reads": "The mean of three flakes of maize straw of some 0.1 mg, read off where their temperature curves end; the grain is as heavy as they are.",
+            "why": "Checks the square against a measurement that did not go into the number. The model gives 12 % too much. Only the mass is compared: the flakes are three to four times as wide as the grain."
+          },
+          "charcoal": {
+            "title": "Charcoal of 8 mm: 240 s",
+            "setting": "Grains of 8 mm, 1 kg; the ball of charcoal is compared.",
+            "reads": "After so many seconds the first balls were burnt, read off a figure.",
+            "why": "Checks the formula without an assumed number. It is 15 % below; it holds for hot air, and the balls burned in cold."
+          }
+        }
+      },
+      "symbols": {
+        "surface_A": "surface of all the grains together",
+        "surface_V": "volume of the flour, one litre",
+        "surface_d": "width (diameter) of a grain",
+        "surface_dk": "width of the ball of the same flour",
+        "surface_tb": "burning time of a grain",
+        "surface_k": "burning time of a grain of 1 mm, assumed: 1 s/mm²",
+        "surface_rho_coal": "density of the charcoal, 240 kg/m³",
+        "surface_rho_gas": "density of the hot gas, 0.35 kg/m³",
+        "surface_D": "diffusion coefficient: how fast oxygen wanders through the gas, 1.7 cm²/s",
+        "surface_Y": "mass share of oxygen in air, 0.23",
+        "surface_A_ball": "surface of the ball",
+        "surface_tball": "burning time of the ball"
+      }
+    }
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "experiments": {
+    "orbit": {
+      "at": {
+        "mountain": "Un esperimento mentale di Isaac Newton: su una montagna così alta da sporgere sopra l’aria c’è un cannone. Spara una palla in orizzontale, prima piano, poi sempre più veloce.",
+        "faster": "Più la palla vola veloce, più lontano atterra. A una certa velocità non atterra più: fa il giro della Terra e ripassa sopra la montagna. Ancora più veloce, se ne va e non torna più."
+      },
+      "view": "La Terra con la montagna, il cannone e le traiettorie della palla",
+      "play": {
+        "title": "Sparare con il cannone",
+        "hint": "Impostate la velocità e premete «Fuoco». Il tempo scorre accelerato. Le traiettorie precedenti restano disegnate in chiaro, così vedete come crescono con la velocità.",
+        "fire": "Fuoco",
+        "clear": "Cancellare le traiettorie",
+        "speed": "Velocità della palla",
+        "speed_hint": "In orizzontale all’uscita dal cannone, misurata rispetto alle stelle.",
+        "height": "Altezza della montagna",
+        "height_hint": "Newton mise il cannone sopra l’aria; il modello non ha aria.",
+        "circle": "Orbita circolare",
+        "escape": "Fuga",
+        "pace": "Accelerato",
+        "paces": {
+          "120": "2 min al s",
+          "600": "10 min al s",
+          "3600": "1 h al s"
+        },
+        "landed": "Atterrata dopo {{t}} min, a {{km}} km dalla montagna.",
+        "away_back": "Fuori dall’immagine. La palla torna; un giro dura {{h}} ore.",
+        "away_gone": "Fuori dall’immagine – la palla non torna più.",
+        "refused": "Il modello accetta montagne alte fino a 2000 km e velocità fino a 15 km/s."
+      },
+      "figures": {
+        "speed": "Velocità",
+        "height": "Altezza",
+        "time": "Tempo di volo",
+        "ground": "Percorso sul suolo",
+        "laps": "Giri",
+        "lap": "Ultimo giro",
+        "circle": "Orbita circolare qui",
+        "escape": "Fuga qui"
+      },
+      "chart": {
+        "low": "Punto più basso della traiettoria",
+        "high": "Punto più alto della traiettoria",
+        "height": "Altezza sul suolo",
+        "speed": "Velocità allo sparo",
+        "ground": "Suolo",
+        "circle": "Orbita circolare",
+        "escape": "Fuga",
+        "caption": "Sparata in orizzontale da una montagna alta {{km}} km. Dove il punto più basso sta sotto lo zero, la traiettoria entra nel suolo: la palla atterra."
+      },
+      "model": {
+        "intro": "Sulla palla agisce una sola forza: l’attrazione della Terra. Secondo Newton diminuisce con il quadrato della distanza dal centro della Terra.",
+        "gravity": "L’accelerazione verso il centro della Terra: a distanza doppia, quattro volte più piccola. Al suolo vale 9,82 m/s².",
+        "circle": "Su un cerchio l’attrazione è esattamente l’accelerazione v²/r di cui ha bisogno un moto circolare. Ne segue la velocità dell’orbita circolare: 7,91 km/s al suolo, 7,79 km/s a 200 km di quota.",
+        "period": "Ecco quanto dura un giro sul cerchio: 84,3 minuti al suolo, 88,4 minuti a 200 km di quota.",
+        "energy": "Moto e altezza insieme: questa energia per chilogrammo resta la stessa lungo tutta la traiettoria. Se è minore di zero, la palla torna.",
+        "escape": "Se è zero, la palla sfugge appena: con √2 volte la velocità dell’orbita circolare, 11,19 km/s al suolo, 11,01 km/s a 200 km di quota."
+      },
+      "symbols": {
+        "a": "l’accelerazione verso il centro della Terra",
+        "gm": "la costante di gravitazione per la massa della Terra",
+        "r": "la distanza dal centro della Terra",
+        "vc": "la velocità dell’orbita circolare",
+        "t": "la durata di un giro",
+        "eps": "l’energia per chilogrammo",
+        "v": "la velocità della palla",
+        "ve": "la velocità di fuga",
+        "x": "la posizione della palla trasversale alla direzione della montagna",
+        "y": "la posizione della palla nella direzione della montagna"
+      },
+      "sweet": {
+        "fall": "La palla cade sempre, come ogni sasso lanciato: 4,9 m nel primo secondo. Ma la Terra è rotonda. Su 7,9 km di percorso il suolo scende di 4,9 m sotto l’orizzontale. Se la palla vola 7,9 km al secondo, il suolo sprofonda sotto di lei alla stessa velocità con cui cade: cade attorno alla Terra e non le si avvicina mai.",
+        "lands": "Più lenta atterra, e più è veloce, più lontano: dalla montagna alta 200 km, a 6 km/s dopo 1936 km, a 7 km/s dopo 3310 km, a 7,5 km/s dopo 5911 km. Da 7,73 km/s non atterra più, già sotto i 7,79 km/s dell’orbita circolare: dall’altra parte della Terra scende più in basso, ma non fino al suolo.",
+        "ellipse": "Più veloce che sull’orbita circolare, la palla sale più in alto dall’altra parte, su un’ellisse. A 10 km/s si allontana fino a 4,8 raggi terrestri dal centro della Terra e ripassa sopra la montagna dopo 7,1 ore. Da 11,01 km/s, √2 volte la velocità dell’orbita circolare, non torna più."
+      },
+      "computed": {
+        "system": "La palla vola in un piano che passa per il centro della Terra; bastano due coordinate. Il metodo di Runge-Kutta risolve le sue due equazioni del moto a passi di un secondo, con gli stessi passi nel browser. Se in un passo la palla finisse sotto il suolo, il passo viene dimezzato e ancora dimezzato finché l’impatto è esatto. Il test verifica energia e momento angolare su un’intera ellisse fino a 10⁻⁹, il giro dell’orbita circolare e i punti di atterraggio rispetto all’equazione dell’orbita.",
+        "left_out": "Tralasciati: l’aria – Newton mise la sua montagna sopra di essa –, la rotazione della Terra, perché le velocità valgono rispetto alle stelle, il suo schiacciamento, la Luna e il Sole."
+      }
+    },
+    "checks": {
+      "cases": {
+        "orbit": {
+          "circle": {
+            "title": "La velocità dell’orbita circolare",
+            "setting": "Montagna alta 200 km, sparo al segno «Orbita circolare», 7,788 km/s; misurata la velocità dopo mezzo giro, di fronte alla montagna.",
+            "reads": "Sul cerchio l’attrazione GM/r² è esattamente l’accelerazione v²/r che tiene la palla sul cerchio: v = √(GM/r). A questa velocità la palla fa il giro della Terra e torna alla montagna, come descrive Newton.",
+            "why": "Verifica insieme il segno sul cursore e il ciclo temporale: se il segno fosse troppo lento, la palla arriverebbe di fronte alla montagna più bassa e più veloce; troppo veloce, più alta e più lenta. 7,788 km/s, uguali fino a 10⁻⁹."
+          },
+          "low_lap": {
+            "title": "Un giro rasoterra",
+            "setting": "Montagna alta 0 km, sparo al segno «Orbita circolare», 7,910 km/s; misurato il primo giro.",
+            "reads": "Un giro sul cerchio dura T = 2π·√(r³/GM). Rasoterra sono, secondo la seconda fonte, circa 84,4 minuti, quanto l’oscillazione di un pendolo lungo quanto il raggio della Terra.",
+            "why": "Verifica il ciclo temporale su poco più di 5000 passi e il conteggio del giro, e anche il suolo, che la palla sfiora senza atterrare: 84,347 minuti. La seconda fonte calcola con g = 9,81 m/s² invece di 9,82 m/s² e arriva a 84,4."
+          },
+          "escape": {
+            "title": "La velocità di fuga",
+            "setting": "Montagna alta 0 km, sparo al segno «Fuga».",
+            "reads": "La palla sfugge non appena la sua energia ½v² − GM/r non è più sotto lo zero: con √2 volte la velocità dell’orbita circolare, v = √(2GM/r).",
+            "why": "Verifica il segno «Fuga» e i valori di GM e del raggio terrestre: 11,186 km/s al suolo, come nella fonte."
+          },
+          "energy": {
+            "title": "L’energia si conserva",
+            "setting": "Montagna alta 200 km, sparo a 10 km/s: un’ellisse fino a 4,8 raggi terrestri; misurata dopo il primo giro, 7,1 ore.",
+            "reads": "Senza aria la palla non perde nulla: moto e altezza insieme, ½v² − GM/r per chilogrammo, restano uguali lungo tutta la traiettoria.",
+            "why": "Verifica il ciclo temporale dove ha più da fare: 25 440 passi, due volte attraverso il tratto veloce vicino alla Terra. −10,661 MJ/kg allo sparo e dopo il giro, uguali fino a 10⁻⁹."
+          },
+          "lands": {
+            "title": "Dove atterra la palla",
+            "setting": "Montagna alta 200 km, sparo a 7 km/s; misurato il percorso sul suolo fino all’impatto.",
+            "reads": "La traiettoria è un pezzo di una conica attorno al centro della Terra, r = p/(1 + e·cos θ). Sparata in orizzontale e più lenta che sull’orbita circolare, la montagna è il suo punto più lontano; la palla atterra dove r scende fino al raggio della Terra.",
+            "why": "Verifica la fine del ciclo temporale, l’impatto tra due passi: 3309,53 km. La palla conta come atterrata un millimetro sotto il suolo; sulla sua discesa poco inclinata, ciò cade 9 mm più avanti, 3 · 10⁻⁹.",
+            "step": "La prima fonte dà l’equazione dell’orbita con il momento angolare ℓ = m·r₀·v₀, quindi p = (r₀v₀)²/GM, ed e dall’energia. Secondo la seconda, per un lancio orizzontale più lento dell’orbita circolare il centro della Terra è il fuoco lontano: la montagna è il punto più lontano della traiettoria, θ = π. Un angolo ψ più avanti vale cos ψ = (1 − p/R)/e, e il percorso sul suolo è R·ψ."
+          }
+        }
+      },
+      "symbols": {
+        "orbit_v": "la velocità dell’orbita circolare",
+        "orbit_gm": "la costante di gravitazione per la massa della Terra",
+        "orbit_r": "la distanza dal centro della Terra",
+        "orbit_T": "la durata di un giro",
+        "orbit_ve": "la velocità di fuga",
+        "orbit_eps": "l’energia per chilogrammo",
+        "orbit_vball": "la velocità della palla",
+        "orbit_p": "il parametro della traiettoria, (r₀v₀)²/GM",
+        "orbit_e": "l’eccentricità della traiettoria",
+        "orbit_theta": "l’angolo dal punto della traiettoria più vicino al centro della Terra",
+        "orbit_r0": "la distanza della montagna dal centro della Terra",
+        "orbit_v0": "la velocità allo sparo",
+        "orbit_s": "il percorso sul suolo fino all’impatto",
+        "orbit_R": "il raggio della Terra",
+        "orbit_psi": "l’angolo dalla montagna all’impatto, visto dal centro della Terra"
+      }
+    }
+  }
+}

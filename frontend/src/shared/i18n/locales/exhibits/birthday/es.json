@@ -1,0 +1,190 @@
+{
+  "experiments": {
+    "birthday": {
+      "at": {
+        "room": "Una sala con un gran calendario en la pared, una casilla para cada día del año. Quien entra clava un alfiler en la casilla de su cumpleaños.",
+        "match": "Cuando un segundo alfiler entra en la misma casilla, se enciende en rojo: dos con el mismo cumpleaños. También se puede esperar a tres el mismo día, o a alguien con su propio cumpleaños.",
+        "guess": "Haga una estimación antes de empezar: ¿a partir de cuántas personas es más probable un cumpleaños compartido que ninguno? El año tiene 365 días."
+      },
+      "view_calendar": "El calendario de la pared, una casilla para cada día",
+      "play": {
+        "title": "La sala con el calendario",
+        "hint": "Deje entrar a las personas, una tras otra. Cada una trae un cumpleaños al azar; al lado está la probabilidad exacta de que en la sala ya haya una coincidencia.",
+        "variant": "Una coincidencia es",
+        "variants": {
+          "pair": "Dos el mismo día",
+          "triple": "Tres el mismo día",
+          "you": "Alguien con el suyo"
+        },
+        "births": "Cumpleaños",
+        "births_of": {
+          "even": "Todos los días igual",
+          "real": "Como en EE. UU."
+        },
+        "people": "Personas en la sala",
+        "others": "Otros en la sala",
+        "people_hint": "La página empieza con la sala vacía. Arrastre o escriba un número: las mismas personas vuelven en el mismo orden.",
+        "one_more": "Una persona más",
+        "ten_more": "Diez personas más",
+        "to_match": "Hasta un par",
+        "even": "Mismas probabilidades",
+        "new": "Sala nueva",
+        "comparisons": {
+          "pair": "Parejas",
+          "triple": "Grupos de tres",
+          "you": "Comparaciones con usted"
+        },
+        "chance": "Probabilidad de coincidencia",
+        "first": "Primera coincidencia con la persona",
+        "caption_pair": "Un punto por cada persona en su cumpleaños; en rojo los días con dos o más, el número dice cuántas. Enmarcado, el día de la última persona que entró. El 29 de febrero solo cuenta con «Como en EE. UU.».",
+        "caption_triple": "Un punto por cada persona en su cumpleaños; más claros los días con dos, en rojo los que tienen tres o más. Enmarcado, el día de la última persona que entró. El 29 de febrero solo cuenta con «Como en EE. UU.».",
+        "caption_you": "Su cumpleaños está rodeado de color, un punto por cada otra persona; en rojo en cuanto alguien tiene su día. Enmarcado, el día de la última persona que entró. El 29 de febrero solo cuenta con «Como en EE. UU.».",
+        "status": {
+          "empty": "La sala está vacía. Deje entrar a la primera persona.",
+          "empty_you": "Su cumpleaños es el {{date}}. Todavía no hay nadie más en la sala.",
+          "none_pair": "Personas en la sala: {{people}}; todavía no hay dos con el mismo cumpleaños.",
+          "none_triple": "Personas en la sala: {{people}}; todavía no hay tres con el mismo cumpleaños.",
+          "none_you": "Otros en la sala: {{people}}; todavía nadie con su cumpleaños, el {{date}}.",
+          "lonely": "Otros en la sala: {{people}}, y todavía nadie con su cumpleaños, el {{date}}. En la sala no cabe nadie más.",
+          "match_pair": "La persona {{who}} cumple años el {{date}}, como la persona {{earlier}}: el primer cumpleaños compartido de la sala.",
+          "match_triple": "La persona {{who}} cumple años el {{date}}, como las personas {{first}} y {{second}}: las tres primeras en un mismo día.",
+          "match_you": "La persona {{who}} cumple años el {{date}}, como usted: la primera con su cumpleaños."
+        }
+      },
+      "rooms": {
+        "title": "Muchas salas",
+        "hint": "Una sala es azar. Mil salas, a partir de la semilla de esta, muestran con qué frecuencia llega la primera coincidencia hasta cuántas personas, junto a la probabilidad exacta.",
+        "run": "+1000 salas",
+        "empty": "Todavía no se ha llenado ninguna sala. Pulse «+1000 salas».",
+        "series_rooms": "Salas con coincidencia",
+        "series_exact": "probabilidad exacta",
+        "axis_share": "Coincidencia hasta aquí (%)",
+        "axis_people": "Personas en la sala",
+        "axis_others": "Otros en la sala",
+        "even": "mismas probabilidades",
+        "count": "Salas",
+        "mean": "Primera coincidencia, media de las salas",
+        "exact": "Primera coincidencia, media exacta",
+        "share": "Salas con coincidencia hasta {{n}}",
+        "none": "Salas sin coincidencia"
+      },
+      "trick": {
+        "pair": "Dos el mismo día",
+        "triple": "Tres el mismo día",
+        "you": "Alguien con su cumpleaños",
+        "axis_chance": "Probabilidad de coincidencia (%)",
+        "axis_people": "Personas (logarítmico)",
+        "even": "mismas probabilidades",
+        "caption": "La probabilidad exacta de una coincidencia frente al número de personas, todos los días igual: dos el mismo día son más probables que no a partir de 23, tres a partir de 88, alguien con su cumpleaños solo a partir de 253 otros."
+      },
+      "model": {
+        "intro": "Cada uno de los 365 días es igual de probable, y ningún cumpleaños depende de otro; las fuentes dejan fuera el 29 de febrero (Wikipedia, «Birthday problem»; Diaconis y Mosteller 1989).",
+        "product": "La persona 2 no puede haber nacido el día del cumpleaños de la persona 1, la persona 3 en ninguno de los dos primeros, y así sucesivamente. Las probabilidades de ello se multiplican; una coincidencia es el resto.",
+        "numbers": "Con 22 personas hay una coincidencia con un 47,57 %, con 23 personas con un 50,73 %: 23 es el menor número con probabilidades mejores que iguales. Con 50 personas es el 97,04 %, con 57 personas el 99,01 %.",
+        "pairs": "Mientras k sea pequeño frente a 365, 1 − k/365 es casi e^(−k/365), y los exponentes suman el número de parejas. 23 personas forman 253 parejas, y 1 − e^(−253/365) da un 50,00 %. Diaconis y Mosteller sacan de ahí la regla práctica N ≈ 1,2·√365 = 22,9.",
+        "yours": "Que alguien tenga su cumpleaños exige una comparación con usted; cada uno de los n otros falla su día con 364/365. Entre 23 otros alguien tiene su cumpleaños solo con un 6,1 %; las mismas probabilidades llegan solo a partir de 253 (252: 49,91 %, 253: 50,05 %).",
+        "three": "Para tres el mismo día, la página cuenta de cuántas maneras pueden caer los cumpleaños sin que ningún día tenga tres (en «Cómo se calcula»). Las mismas probabilidades llegan a partir de 88 personas, 51,11 %; con 87 es un 49,95 % (McKinney 1966, según Diaconis y Mosteller).",
+        "uneven": "Si los días no son igual de frecuentes, p_d la parte del día d en los nacimientos, lo mismo vale para cada elección de n días distintos, en cualquier orden. Los días desiguales solo hacen más probables dos o tres el mismo día (Wikipedia, según Bloom 1973).",
+        "real": "Los nacimientos en EE. UU. de 2000 a 2014: el 12 de septiembre un 12 % más que en un día medio, el 25 de diciembre un 43 % menos, el 29 de febrero una cuarta parte. Con ellos, 23 personas tienen una coincidencia con un 50,79 % en lugar de un 50,73 %, las mismas probabilidades siguen llegando a partir de 23, tres el mismo día ya a partir de 87 (50,15 %). Para su cumpleaños se queda en 253, y a partir de 420 otros la probabilidad es menor que con días iguales: quien nació en un día raro, por ejemplo el 29 de febrero, espera mucho.",
+        "mean": "Cuántas personas hay de media en la sala cuando llega la primera coincidencia: la suma de las probabilidades de que con n personas todavía no haya ninguna. Para dos el mismo día son 24,62 personas (Wikipedia: 1 + Q(365) ≈ 24,61659), para su cumpleaños 365 otros."
+      },
+      "computed": {
+        "system": "La página no necesita un bucle temporal: calcula las probabilidades de forma exacta, en su navegador con las mismas fórmulas que el motor de cálculo del sitio, y sortea los cumpleaños con un generador aleatorio que da los mismos números en ambos.",
+        "days": "Día a día: con el día d se añaden los casos en que j de las k personas cumplen años ese día, como mucho m: uno para dos el mismo día, dos para tres. Todos los términos son positivos, nada se cancela; para días iguales y m = 1 es el producto de arriba.",
+        "draw": "Una sala: la persona i recibe el número aleatorio u_i del generador Mulberry32, el mismo que el del tablero de Galton; su cumpleaños es el primer día en que la suma acumulada de los pesos supera ⌊u_i·W⌋. La primera sala de la página tiene la semilla 1939, el año en que Richard von Mises publicó el problema por primera vez; cada sala nueva toma la siguiente. Con «Alguien con el suyo», el primer número es su propio cumpleaños.",
+        "data": "Los nacimientos: el recuento de la Social Security Administration para cada día de 2000 a 2014, 62 187 024 nacimientos, publicado por FiveThirtyEight (CC BY 4.0). No se encontró un recuento por días para Suiza.",
+        "left_out": "Se deja fuera: los gemelos y todo lo demás que une dos cumpleaños; otros años y otros países. Con días iguales nadie cumple años el 29 de febrero, como en las fuentes."
+      },
+      "sweet": {
+        "trick": "El truco: no cuentan las personas, sino las parejas. 23 personas forman 23·22/2 = 253 parejas, y cada pareja comparte cumpleaños con una probabilidad de 1 entre 365. Para su propio cumpleaños solo cuentan las parejas con usted: para eso hacen falta 253 otros.",
+        "numbers": "El número de parejas crece con el cuadrado de las personas; por eso bastan 23 personas, unas 1,2 veces la raíz de 365, para las mismas probabilidades. Tres el mismo día necesitan 88 personas, alguien con su cumpleaños 253 otros."
+      },
+      "symbols": {
+        "Pbar": "probabilidad de que n personas tengan todas cumpleaños distintos",
+        "P": "probabilidad de que dos de las n personas cumplan años el mismo día",
+        "n": "personas en la sala",
+        "k": "personas que ya están en la sala",
+        "pairs": "número de parejas entre n personas",
+        "e": "número de Euler, 2,71828",
+        "q": "probabilidad de que uno de los n otros tenga su cumpleaños",
+        "others": "otras personas en la sala, aparte de usted",
+        "pd": "parte del día d en los nacimientos",
+        "en": "suma de los productos sobre todas las elecciones de n días distintos",
+        "days": "los n cumpleaños, todos distintos",
+        "mean": "personas en la sala en la primera coincidencia, de media",
+        "Q": "función de Ramanujan: las probabilidades de que de 1 a M personas tengan todas cumpleaños distintos, sumadas",
+        "M": "días del año, 365",
+        "Qk": "probabilidad de que k personas no pongan más de m en ninguno de los días hasta d",
+        "m": "cuántas en un mismo día aún no son coincidencia: 1 para dos, 2 para tres",
+        "j": "personas que cumplen años el día d",
+        "di": "cumpleaños de la persona i",
+        "u": "número aleatorio de la persona i, entre 0 y 1",
+        "Wd": "pesos de los días hasta d, sumados",
+        "w": "peso de un día: 1, o los nacimientos contados ese día",
+        "W": "todos los pesos juntos"
+      }
+    },
+    "checks": {
+      "cases": {
+        "birthday": {
+          "even_odds": {
+            "title": "23 personas: 50,7297 %",
+            "setting": "Dos el mismo día, todos los días igual, 23 personas en la primera sala de la página.",
+            "reads": "Wikipedia lo calcula para 23 personas: el número de maneras con todos los cumpleaños distintos, 365!/(365 − 23)!, dividido entre todas las 365^23, da P(A) ≈ 0,492703, luego P(B) = 1 − P(A) ≈ 0,507297 (50,7297 %). Diaconis y Mosteller escriben la probabilidad de que ninguna de c categorías reciba dos como el producto ∏(1 − i/c).",
+            "why": "Comprueba la probabilidad de la página, construida día a día, frente al producto de la fuente, calculado exactamente en fracciones: 1 − 365·364···343/365²³ = 0,507297."
+          },
+          "mean_first": {
+            "title": "La primera coincidencia de media: 24,61659 personas",
+            "setting": "Dos el mismo día, todos los días igual.",
+            "reads": "Wikipedia: al sacar uniformemente con reposición de M, la primera repetición llega de media en la extracción 1 + Q(M), Q(M) = Σ M!/((M − k)!·M^k). Con M = 365 días son 1 + Q(M) ≈ 24,61659 personas, algo más que las 23 de las mismas probabilidades.",
+            "why": "Comprueba la suma de las probabilidades sin coincidencia, que la página toma como media, frente a la Q de Ramanujan, término a término en fracciones."
+          },
+          "yours": {
+            "title": "Su cumpleaños: 253 otros",
+            "setting": "Alguien con su cumpleaños, todos los días igual, 253 otros en la sala.",
+            "reads": "Wikipedia: la probabilidad de que entre n otros alguien tenga el mismo cumpleaños que una persona concreta, por ejemplo usted, es q(n) = 1 − (364/365)^n. Para que supere el 50 % hacen falta al menos 253.",
+            "why": "Comprueba a partir de cuántos otros encuentra la página las mismas probabilidades: (364/365)^252 = 0,5009 está por encima de la mitad, (364/365)^253 = 0,4995 por debajo."
+          },
+          "three": {
+            "title": "Tres el mismo día: 88 personas",
+            "setting": "Tres el mismo día, todos los días igual, 88 personas en la sala.",
+            "reads": "Diaconis y Mosteller: ¿cuál es el menor número de personas para que la probabilidad de que tres o más de ellas cumplan años el mismo día supere 1/2? McKinney (1966) encontró 88, para cuatro 187; la tabla de Bruce Levin da 23, 88, 187, 313 … Wikipedia nombra los mismos 88 y 187.",
+            "why": "Comprueba el recuento de la página para tres: día a día, con como mucho dos personas en cada uno, llega al mismo número mínimo."
+          },
+          "real_births": {
+            "title": "Nacimientos reales: sigue siendo 23",
+            "setting": "Dos el mismo día, nacimientos como en EE. UU. de 2000 a 2014, 23 personas en la sala.",
+            "reads": "Wikipedia: los días igual de frecuentes hacen menos probable un cumpleaños compartido, y cualquier desigualdad lo hace más probable. Pero los cumpleaños reales no son lo bastante desiguales como para cambiar mucho: también con ellos hacen falta 23 personas para una probabilidad superior al 50 %. Los datos: los nacimientos de cada día de 2000 a 2014 en EE. UU., contados por la Social Security Administration.",
+            "why": "Comprueba la probabilidad de la página con días desiguales: con los nacimientos de EE. UU. sube al 50,79 % con 23 personas y se queda por debajo de la mitad con 22.",
+            "step": "Wikipedia no hace el cálculo con estos datos y no da ninguna fórmula para días desiguales. El paso: n personas tienen todas cumpleaños distintos con la probabilidad n!·e_n(p₁, …, p₃₆₆), la suma sobre todas las elecciones de n días distintos, cada una en cualquier orden; p_d es la parte del día d en los nacimientos contados."
+          },
+          "rooms": {
+            "title": "Mil salas: 25,02 personas de media",
+            "setting": "Dos el mismo día, todos los días igual: 1000 salas a partir de la primera semilla de la página, 1939.",
+            "reads": "Wikipedia: la primera repetición llega de media con 1 + Q(365) ≈ 24,61659 personas.",
+            "why": "Comprueba el generador aleatorio y la búsqueda de la primera coincidencia frente a la media de la fuente. La primera coincidencia se dispersa con una desviación típica de 12,19 personas, así que la media de mil salas con 0,39: tres de ellas son el 4,7 % de 24,62, y se permite un 5 %."
+          }
+        }
+      },
+      "symbols": {
+        "birthday_P": "probabilidad de que dos de las n personas cumplan años el mismo día",
+        "birthday_i": "personas que ya están en la sala",
+        "birthday_mean": "personas en la primera coincidencia, de media",
+        "birthday_Q": "función de Ramanujan",
+        "birthday_M": "días del año",
+        "birthday_k": "número del término",
+        "birthday_q": "probabilidad de que uno de los n otros tenga su cumpleaños",
+        "birthday_others": "otras personas en la sala",
+        "birthday_Nk": "menor número de personas con el que k el mismo día son más probables que no",
+        "birthday_Pk": "probabilidad de que k o más de N personas cumplan años el mismo día",
+        "birthday_kshare": "cuántas comparten el cumpleaños",
+        "birthday_en": "suma de los productos sobre todas las elecciones de n días distintos",
+        "birthday_pd": "parte del día d en los nacimientos",
+        "birthday_wd": "nacimientos el día d, EE. UU. 2000 a 2014",
+        "birthday_mean_rooms": "personas en la primera coincidencia, media de las salas",
+        "birthday_nr": "personas en la primera coincidencia en la sala r",
+        "birthday_R": "número de salas"
+      }
+    }
+  }
+}

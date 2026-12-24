@@ -1,0 +1,182 @@
+{
+  "experiments": {
+    "doors": {
+      "at": {
+        "doors": "Trois portes fermées. Derrière l’une d’elles se trouve une voiture, derrière chacune des deux autres une chèvre. Vous choisissez une porte ; elle reste fermée pour l’instant.",
+        "host": "Le présentateur sait où est la voiture. Il ouvre l’une des deux autres portes, toujours une avec une chèvre derrière, et demande : voulez-vous changer pour l’autre porte fermée ?",
+        "question": "Il reste deux portes. Garder ou changer – ou est-ce du cinquante-cinquante ?"
+      },
+      "view": "Les portes en rangée, numérotées à partir de 1 : fermées, ou ouvertes avec une chèvre ou la voiture derrière ; votre premier choix marqué sous sa porte",
+      "door_closed": "Porte {{door}}, fermée",
+      "door_mine": "Porte {{door}}, votre choix, fermée",
+      "door_goat": "Porte {{door}} : une chèvre",
+      "door_car": "Porte {{door}} : la voiture",
+      "mine": "Votre choix",
+      "play": {
+        "title": "Choisissez une porte",
+        "hint": "Cliquez sur une porte. Le présentateur en ouvre une autre. Cliquez ensuite à nouveau sur votre porte pour la garder, ou sur une autre porte fermée pour changer – ou utilisez les boutons : « Changer » va à l’autre porte fermée et, s’il en reste plusieurs, à l’une d’elles au hasard. Choisissez combien de portes il y a, combien le présentateur en ouvre et s’il sait où est la voiture.",
+        "stay": "Garder",
+        "switch": "Changer",
+        "new": "Nouvelle partie",
+        "caption": "Partie {{game}}. Schématique.",
+        "pick": "Choisissez une porte.",
+        "shown_door": "Vous avez choisi la porte {{pick}}. Le présentateur ouvre la porte {{opened}} : une chèvre. Gardez-vous la porte {{pick}}, ou changez-vous ?",
+        "shown_doors": "Vous avez choisi la porte {{pick}}. Le présentateur ouvre les portes {{opened}} : des chèvres. Gardez-vous la porte {{pick}}, ou changez-vous ?",
+        "void_door": "Vous avez choisi la porte {{pick}}. Le présentateur ouvre au hasard la porte {{opened}} – et montre la voiture. Cette partie ne compte pas.",
+        "void_doors": "Vous avez choisi la porte {{pick}}. Le présentateur ouvre au hasard les portes {{opened}} – et montre la voiture. Cette partie ne compte pas.",
+        "won_stay": "Vous avez gardé la porte {{door}} : la voiture !",
+        "lost_stay": "Vous avez gardé la porte {{door}} : une chèvre. La voiture était derrière la porte {{car}}.",
+        "won_switch": "Vous avez changé pour la porte {{door}} : la voiture !",
+        "lost_switch": "Vous avez changé pour la porte {{door}} : une chèvre. La voiture était derrière la porte {{car}}."
+      },
+      "setting": {
+        "doors": "Portes",
+        "opened": "Le présentateur ouvre",
+        "one": "Une porte",
+        "all": "Toutes sauf une",
+        "host": "Le présentateur",
+        "knows": "Sait",
+        "random": "Ouvre au hasard"
+      },
+      "tally": {
+        "stayed": "Gardé",
+        "stay_won": "Gagné en gardant",
+        "switched": "Changé",
+        "switch_won": "Gagné en changeant",
+        "void": "Voiture montrée, non comptée"
+      },
+      "many": {
+        "title": "Beaucoup de parties",
+        "hint": "Jouez cent ou mille parties d’un clic. Chaque partie est comptée des deux façons : garder gagne si la voiture est derrière le premier choix, changer si elle est derrière la porte vers laquelle on change. « Nouvelles parties » recommence avec d’autres nombres aléatoires ; les mêmes parties tombent chaque fois de la même façon.",
+        "play": "Jouer {{batch}} parties, chacune comptée pour les deux stratégies",
+        "new": "Nouvelles parties",
+        "expected": "En tirets dans le graphique : les probabilités que garder et changer gagnent, comptées exactement sur toutes les parties.",
+        "expected_random": "En tirets dans le graphique : les probabilités que garder et changer gagnent, comptées exactement sur les parties où le présentateur ne montre que des chèvres. Les parties où il montre la voiture ne comptent pas."
+      },
+      "figures": {
+        "games": "Parties N",
+        "counted": "Comptées, chèvres seules",
+        "stay": "Garder a gagné (%)",
+        "switch": "Changer a gagné (%)",
+        "p_stay": "Probabilité garder (%)",
+        "p_switch": "Probabilité changer (%)",
+        "error": "Erreur type, changer (points)"
+      },
+      "chart": {
+        "hint": "Série {{run}} : la part des parties gagnées en gardant et en changeant, après chaque partie, en fonction du nombre de parties (logarithmique). Une fois la réponse donnée : leurs probabilités, en tirets.",
+        "stay": "Garder",
+        "switch": "Changer",
+        "p_stay": "p garder",
+        "p_switch": "p changer",
+        "games": "Parties N",
+        "value": "Gagnées (%)"
+      },
+      "model": {
+        "intro": "Une partie : la voiture est derrière chaque porte aussi souvent, et votre premier choix peut tomber sur n’importe quelle porte avec la même probabilité. Le présentateur sait où est la voiture ; il ouvre toujours une porte que vous n’avez pas choisie, avec une chèvre derrière, et propose toujours de changer. Votre premier choix est juste une fois sur trois – et rien de ce que fait ensuite le présentateur ne change cela, puisqu’il peut toujours ouvrir une porte à chèvre.",
+        "three": "Garder gagne si votre premier choix était juste : 1/3. Les 2/3 restants, la probabilité que la voiture soit derrière l’une des portes que vous n’avez pas choisies, reposent entièrement sur la seule porte que le présentateur laisse fermée.",
+        "n_doors": "Avec n portes, dont le présentateur ouvre k avec des chèvres, garder gagne toujours 1/n ; les (n − 1)/n restants se répartissent sur les n − k − 1 portes encore fermées à côté de la vôtre, et changer va à l’une d’elles (D. L. Ferguson, 1975). Avec dix portes et une ouverte, changer gagne 9/80 = 11,25 %, garder 10 % ; avec toutes sauf une ouvertes (k = 8), changer gagne neuf fois sur dix.",
+        "fall": "Un présentateur qui ne sait pas où est la voiture ouvre une porte au hasard. Avec trois portes, il montre la voiture dans une partie sur trois. Ces parties ne comptent pas : la question ne vient qu’après une chèvre. Quand il montre par hasard une chèvre, c’est de la chance, pas du savoir.",
+        "proportion": "La règle de proportionnalité de J. S. Rosenthal : après ce qu’on a vu, B, la probabilité de chaque porte est proportionnelle à la probabilité qu’avait B avec la voiture derrière cette porte. Disons que vous avez choisi la porte 1 et que la porte 3 a été ouverte sur une chèvre. Un présentateur qui sait ouvre la porte 3 une fois sur deux quand la voiture est derrière votre porte, toujours quand elle est derrière la porte 2, jamais quand elle est derrière la porte 3 (deuxième ligne). Un présentateur qui ouvre au hasard ouvre la porte 3 une fois sur deux, et elle montre une chèvre sauf si la voiture est derrière (troisième ligne). Chaque ligne donne les portes 1, 2 et 3 dans l’ordre : avant la flèche, la probabilité qu’avait B, après elle les probabilités de la voiture.",
+        "random": "En général : un présentateur qui ouvre au hasard k des portes que vous n’avez pas choisies montre la voiture dans une part k/n des parties. Quand il ne montre que des chèvres, la voiture est derrière chaque porte fermée aussi souvent, la vôtre comprise : garder et changer gagnent autant.",
+        "tally": "Après N parties, la part gagnée se disperse autour de sa probabilité p avec l’erreur type σ de la loi binomiale : en changeant avec trois portes, de 4,7 points de pourcentage après 100 parties, de 1,49 après 1000. Quelques parties disent peu ; mille en disent beaucoup."
+      },
+      "symbols": {
+        "stay": "probabilité que garder le premier choix gagne",
+        "switch": "probabilité que changer gagne, vers l’une des autres portes fermées au hasard",
+        "n": "nombre de portes",
+        "k": "portes que le présentateur ouvre",
+        "a_d": "la voiture est derrière la porte d",
+        "b": "ce qu’on a vu : vous avez choisi la porte 1, la porte 3 a été ouverte, une chèvre",
+        "likelihood": "probabilité qu’avait B avec la voiture derrière la porte d",
+        "proportional": "proportionnel à",
+        "car": "part des parties où le présentateur montre la voiture",
+        "share": "part gagnée des N parties",
+        "wins": "parties gagnées",
+        "games": "parties jouées et comptées",
+        "p": "probabilité de gagner une partie",
+        "sigma": "erreur type de cette part"
+      },
+      "computed": {
+        "system": "Ici, rien ne se meut selon une équation différentielle : la page compte. Chaque porte derrière laquelle peut être la voiture et chaque premier choix forment n·n paires, toutes également probables, et chacune est divisée en un même nombre L de cas également probables. Chaque ensemble de portes que le présentateur peut y ouvrir en prend sa part, et chaque porte vers laquelle on peut changer sa part de celle-ci. Ainsi chaque probabilité est un rapport de nombres entiers, exact.",
+        "cases": "L est choisi pour que chaque part tombe juste : le présentateur choisit parmi les ensembles de k portes qu’il peut ouvrir, le changement parmi les n − 1 − k portes encore fermées à côté de la vôtre.",
+        "L": "cas également probables pour chaque paire formée par la porte de la voiture et le premier choix",
+        "n": "nombre de portes",
+        "k": "portes que le présentateur ouvre",
+        "random": "Les parties viennent d’un générateur aléatoire à graine (Mulberry32, sur des entiers de 32 bits). La partie i prend k + 3 nombres à partir de la place (k + 3)·i : la porte de la voiture, le premier choix, les k portes du présentateur, chacune parmi celles qui lui restent, et la porte vers laquelle on change, parmi les fermées. Dans vos propres parties, votre clic prend la place du nombre du premier choix. La même graine donne les mêmes parties dans votre navigateur, dans le moteur de calcul de la page et dans ses tests ; « Nouvelles parties » prend la suivante.",
+        "door": "Un nombre u choisit parmi m portes, dans leur ordre, celle de la place ⌊m·u⌋ + 1.",
+        "d": "place de la porte choisie parmi les m",
+        "m": "portes parmi lesquelles on choisit",
+        "u": "nombre du générateur aléatoire, de 0 à moins de 1",
+        "check": "Les tests de la page énumèrent chaque partie une seconde fois, chaque ordre dans lequel le présentateur peut ouvrir ses portes, en fractions exactes, pour chaque réglage jusqu’à sept portes, et confrontent le décompte aux formules ci-dessus pour chaque réglage jusqu’à dix. Sur 2000 parties de cinq réglages à partir de dix graines, ils vérifient que chaque part reste à moins de trois erreurs types de sa probabilité. Le calcul se fait dans votre navigateur, avec les mêmes formules que dans le moteur de calcul de la page.",
+        "left_out": "Laissé de côté : un présentateur qui, ayant le choix, préfère une porte – la porte qu’il ouvre en dit alors davantage ; un présentateur qui ne propose de changer que quand cela l’arrange. Et le jeu télévisé lui-même : son présentateur ouvrait bien une mauvaise porte, mais offrait un lot moindre en espèces plutôt qu’un changement."
+      },
+      "sweet": {
+        "knows": "Le truc, c’est le savoir du présentateur. Il n’ouvre jamais la porte de la voiture. Ainsi, chaque fois que votre premier choix est une chèvre – deux fois sur trois –, la seule porte qu’il laisse fermée doit cacher la voiture. Changer gagne exactement les parties que perd votre premier choix.",
+        "ten": "Avec plus de portes, c’est évident. Sur dix portes, vous en choisissez une ; le présentateur, qui sait, en ouvre huit, toutes avec des chèvres. Votre porte gagne toujours une fois sur dix, la dernière porte fermée neuf fois sur dix.",
+        "chart_hint": "La probabilité de gagner en fonction du nombre de portes : garder, et changer quand le présentateur ouvre une porte ou toutes sauf une ; et les deux, quand il ouvre au hasard une porte ou toutes sauf une et ne montre par hasard que des chèvres.",
+        "stay": "Garder",
+        "switch_one": "Changer, une ouverte",
+        "switch_all": "Changer, toutes sauf une ouvertes",
+        "random_one": "Les deux, une ouverte au hasard",
+        "random_all": "Les deux, toutes sauf une ouvertes au hasard",
+        "value": "Probabilité de gagner (%)",
+        "doors": "Portes n",
+        "figures": "{{doors}} portes, ouvertes : {{opened}}",
+        "p_stay": "Garder (%)",
+        "p_switch": "Changer (%)",
+        "p_car": "Voiture montrée (%)",
+        "fall": "Un présentateur qui ouvre au hasard peut montrer exactement la même chèvre – et pourtant elle signifie moins. Sa chèvre est de la chance : elle en dit autant sur votre porte que sur l’autre, si bien que les deux restent également probables, une moitié chacune avec trois portes (le « Monty Fall » de Rosenthal). Ce qui compte n’est pas seulement ce qu’on voit, mais comment cela a été montré."
+      }
+    },
+    "checks": {
+      "cases": {
+        "doors": {
+          "three_doors": {
+            "title": "Trois portes, un présentateur qui sait",
+            "setting": "Trois portes ; le présentateur sait où est la voiture et en ouvre une.",
+            "reads": "La voiture est avec 2/3 derrière l’une des deux portes que vous n’avez pas choisies, et la chèvre du présentateur n’y change rien : tout repose sur la porte qu’il laisse fermée. Changer gagne 1 − 1/3 = 2/3.",
+            "why": "Confronte le décompte de la page à la réponse classique : sur les 18 cas également probables en lesquels la page divise la partie, changer en gagne 12."
+          },
+          "ten_one": {
+            "title": "Dix portes, une ouverte",
+            "setting": "Dix portes ; le présentateur sait et en ouvre une.",
+            "reads": "La généralisation de D. L. Ferguson : avec N portes, dont le présentateur ouvre p, changer gagne (1/N)·(N − 1)/(N − p − 1). Pour N = 10 et p = 1 : 1/10·9/8 = 9/80.",
+            "why": "Confronte le décompte là où changer rapporte le moins : 11,25 % contre 10 % en gardant. Les neuf dixièmes qui ne sont pas sur votre porte se répartissent sur huit portes fermées."
+          },
+          "ten_all_but_one": {
+            "title": "Dix portes, toutes sauf une ouvertes",
+            "setting": "Dix portes ; le présentateur sait et en ouvre huit.",
+            "reads": "Avec p = N − 2 portes ouvertes, la probabilité de Ferguson devient (N − 1)/N : 9/10 pour dix portes. Le million de portes de Marilyn vos Savant est la même idée : le présentateur ouvre toutes les portes sauf la vôtre et une autre.",
+            "why": "Confronte l’autre extrémité : les huit chèvres du présentateur mettent neuf dixièmes sur la seule porte qu’il laisse fermée."
+          },
+          "monty_fall": {
+            "title": "Un présentateur qui ouvre au hasard",
+            "setting": "Trois portes ; le présentateur en ouvre une au hasard.",
+            "reads": "La règle de proportionnalité de Rosenthal : la porte contre laquelle tombe le présentateur ne montre pas de voiture avec 1, 1 et 0 si la voiture est derrière la porte 1, 2 ou 3. Les probabilités de la voiture sont dans la même proportion, 1/2, 1/2 et 0 : changer gagne 1/2.",
+            "why": "Vérifie que la page ne compte que les parties où le présentateur montre par hasard une chèvre. Compter comme perdues les parties qui montrent la voiture donnerait 1/3 à changer, comme gagnées 2/3."
+          },
+          "seeded_run": {
+            "title": "Mille parties",
+            "setting": "Trois portes, un présentateur qui sait, mille parties, graine 1975.",
+            "reads": "Changer gagne chaque partie avec p = 2/3. La part de N parties se disperse donc autour de p avec l’erreur type √(p·(1 − p)/N), 1,49 point de pourcentage pour mille parties.",
+            "why": "Vérifie les parties que joue la page : changer en gagne 670 sur mille, 67,0 %, 0,2 erreur type au-dessus de 2/3. Trois sont permises, 6,71 % de 2/3. Un générateur aléatoire qui favoriserait une porte échouerait ici.",
+            "step": "Les sources donnent la moyenne n·p et la variance n·p·(1 − p) de la loi binomiale, et l’erreur type σ/√N d’une moyenne de N valeurs. Une partie compte 1 quand changer gagne, 0 sinon : moyenne p, dispersion σ = √(p·(1 − p)). La part des parties gagnées est la moyenne de N telles valeurs. Elle s’écarte de plus de trois erreurs types dans environ trois séries sur mille seulement ; c’est l’écart permis, 3·√(2/9)/√1000 divisé par 2/3 = 6,71 %."
+          }
+        }
+      },
+      "symbols": {
+        "doors_stay": "probabilité que garder le premier choix gagne",
+        "doors_switch": "probabilité que changer gagne",
+        "doors_N": "nombre de portes",
+        "doors_p": "portes que le présentateur ouvre",
+        "doors_a_d": "la voiture est derrière la porte d",
+        "doors_b": "la porte contre laquelle tombe le présentateur ne montre pas de voiture",
+        "doors_share": "part des N parties gagnées en changeant",
+        "doors_wins": "parties gagnées en changeant",
+        "doors_games": "parties jouées",
+        "doors_chance": "probabilité que changer gagne une partie",
+        "doors_error": "erreur type de la part"
+      }
+    }
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "grover": {
+      "at": {
+        "boxes": "Beaucoup de boîtes identiques, une est pleine, et aucun ordre ne trahit laquelle. Qui les ouvre l’une après l’autre a besoin en moyenne de moitié moins d’essais qu’il n’y a de boîtes. Pour un million de boîtes, cela fait un demi-million.",
+        "machine": "Un ordinateur quantique peut interroger toutes les boîtes à la fois. Mais à la fin on n’en lit qu’une seule, et au départ elle serait tirée à l’aveugle. En 1996, Lov Grover a trouvé comment faire ressortir d’abord la boîte pleine : retourner, refléter, recommencer.",
+        "you": "Ici, vous parcourez vous-même les tours, avec 4 à un peu plus d’un million de boîtes. Quand mesurez-vous ? Trop tôt ne vaut rien, trop tard non plus."
+      },
+      "view_scene": "Une barre vers le haut ou le bas par boîte, la moyenne en tirets, les boîtes dessous",
+      "view_chart": "Probabilité d’une boîte pleine selon les tours : elle monte, descend et remonte ; à la main, elle croît lentement",
+      "view_turn": "Une flèche que chaque tour fait pivoter du même angle : presque droite après 6 tours, presque couchée après 12",
+      "scene": {
+        "mean": "moyenne",
+        "chance": "Probabilité",
+        "opened": "Mesuré :",
+        "full": "pleine !",
+        "empty": "vide",
+        "drawn": "Dessinées : {{drawn}} boîtes sur {{boxes}}"
+      },
+      "chart": {
+        "quantum": "avec les tours de Grover",
+        "by_hand": "à la main, autant de questions",
+        "axis": "Tours",
+        "caption": "La probabilité qu’une mesure après autant de tours tombe sur une boîte pleine. À la main veut dire : ouvrir autant de boîtes et, si toutes étaient vides, en désigner une de plus à l’aveugle."
+      },
+      "turn": {
+        "full": "boîte pleine",
+        "empty": "toutes les vides ensemble",
+        "caption": "64 boîtes, une pleine. Le nombre près de chaque flèche dit après combien de tours elle est ainsi."
+      },
+      "play": {
+        "title": "Chercher tour après tour",
+        "hint": "Chaque tour se compose d’un retournement et d’une réflexion. Mesurez quand vous voulez ; ensuite, tout recommence.",
+        "flip": "Retourner",
+        "mirror": "Refléter",
+        "measure": "Mesurer",
+        "to_best": "Au meilleur tour",
+        "caption": "Une barre par boîte, son amplitude. Son carré est la probabilité qu’une mesure donne cette boîte. Retourner renverse les barres des boîtes pleines, refléter les réfléchit toutes sur la ligne en tirets. Vous seul voyez où est la boîte pleine.",
+        "qubits": "Qubits",
+        "qubits_hint": "Chaque qubit de plus double le nombre de boîtes. Maintenant : {{boxes}}.",
+        "hits": "Boîtes pleines",
+        "hits_hint": "S’il y en a plusieurs, le meilleur moment vient plus tôt. Il faut donc savoir combien elles sont.",
+        "box": "La boîte pleine est la numéro",
+        "box_hint": "Cachez le contenu ailleurs : la méthode demande autant de tours. Les autres boîtes pleines sont à intervalles égaux.",
+        "boxes": "Boîtes",
+        "asked": "Questions jusqu’ici",
+        "chance": "Probabilité si vous mesurez maintenant",
+        "classical": "Probabilité à la main, autant de questions",
+        "best": "Meilleur tour",
+        "best_chance": "Probabilité alors",
+        "classical_mean": "Boîtes à la main, en moyenne",
+        "status": {
+          "start": "Toutes les barres sont égales. Mesurer maintenant, c’est tirer à l’aveugle : probabilité {{chance}} %.",
+          "flipped": "Tour {{under_way}}, retourné. Cela ne change encore rien aux probabilités : {{chance}} %. Il faut maintenant refléter.",
+          "climb": "Tours jusqu’ici : {{rounds}}. Probabilité : {{chance}} %. Elle monte encore.",
+          "best": "Tours jusqu’ici : {{rounds}}. Probabilité : {{chance}} %. C’est le premier sommet : mesurez maintenant !",
+          "past": "Tours jusqu’ici : {{rounds}}. Probabilité : {{chance}} %. Au tour {{best}}, elle était de {{top}} %, avec moins de questions.",
+          "spoiled": "Tours jusqu’ici : {{rounds}}. Probabilité : seulement {{chance}} %. Cherché trop longtemps : au tour {{best}}, elle était de {{top}} %.",
+          "again": "Tours jusqu’ici : {{rounds}}. Probabilité : {{chance}} %. Elle est de nouveau au moins aussi élevée qu’au tour {{best}}, mais a coûté plus de questions.",
+          "useless": "Tours jusqu’ici : {{rounds}}. Probabilité : {{chance}} %. Boîtes pleines : {{hits}} sur {{boxes}}. Avec autant, aucun tour n’aide : le tirage à l’aveugle est imbattable.",
+          "fast": "Tour après tour, il en faut {{best}} jusqu’au premier sommet …",
+          "found": "Questions posées : {{under_way}}. La mesure donne la boîte {{box}}, et elle est pleine ! La probabilité était de {{chance}} %.",
+          "missed": "Questions posées : {{under_way}}. La mesure donne la boîte {{box}}, et elle est vide. La probabilité d’une pleine était de {{chance}} %. Toutes les autres barres ont disparu, tout recommence."
+        }
+      },
+      "sweet": {
+        "answer": "Un ordinateur quantique n’est pas plus rapide en tout, mais pour certaines tâches dont quelqu’un a trouvé le calcul adapté. L’une d’elles est la recherche sans aucun ordre : le nombre de boîtes devient à peu près sa racine. Pour décomposer de grands nombres en facteurs, l’avance sur les méthodes connues est bien plus grande encore ; Peter Shor l’a montré en 1994. Et si une liste est ordonnée, vingt questions pour un million de noms suffisent aussi à un ordinateur ordinaire.",
+        "trick": "À chaque boîte appartient une barre. Son carré est la probabilité que la mesure donne cette boîte. La question « Es-tu pleine ? » ne retourne que la barre de la boîte pleine. Son carré reste le même, une mesure n’en remarque rien. Seule la réflexion sur la moyenne exploite la différence : la barre retournée est loin sous la moyenne et dépasse ensuite d’autant au-dessus.",
+        "root": "Pourquoi la racine ? À la main, avec 64 boîtes, chaque boîte ouverte ajoute une probabilité de 1/64. Un tour, lui, allonge la barre, au début de presque 2/√64 = 1/4, et seul son carré est la probabilité. Il ne faut donc que 6 tours pour porter la barre de 1/8 à presque 1.",
+        "turn": "Dessiné comme une flèche, chaque tour est une rotation du même angle, un peu plus de 14° avec 64 boîtes. La hauteur de la flèche est la barre de la boîte pleine. Après 6 tours, elle est presque droite et la probabilité est de 99,7 %. Après 12 tours, elle est presque couchée, et la probabilité est tombée à 0,01 %. Qui cherche trop longtemps reperd donc sa trouvaille.",
+        "cannot": "Tout essayer d’un coup, puis lire toutes les réponses : un ordinateur quantique ne le peut pas non plus. Une mesure donne une seule boîte, ensuite les autres barres ont disparu. Mesurez dès le début, et c’est un tirage à l’aveugle. Il est aussi démontré que, pour cette recherche, aucune méthode quantique n’arrive au but aussi sûrement avec moins de questions (Christof Zalka, 1997).",
+        "real": "Voilà pour le calcul avec des qubits sans défaut. En 2017, Caroline Figgatt et ses collègues ont exécuté un tour sur trois qubits faits d’ions piégés, donc avec huit boîtes. La bonne est sortie en moyenne dans 39 ou 44 % des cas, selon la construction de la question. Le calcul dit 78 % ; à la main, avec une question, c’est 25 %. Pour de grandes recherches, l’avance de la racine est jugée jusqu’ici trop petite pour compenser la lourdeur des ordinateurs quantiques actuels.",
+        "more": "Expériences apparentées :"
+      },
+      "model": {
+        "intro": "n qubits portent un nombre pour chacune des 2ⁿ boîtes, l’amplitude ; sur le dessin, c’est la barre. Une mesure donne exactement une boîte, chacune avec le carré de son amplitude pour probabilité.",
+        "start": "Au début, toutes les boîtes ont la même amplitude. La probabilité d’une pleine est la somme des carrés des t boîtes pleines, donc d’abord t/N.",
+        "round": "Un tour : la question change le signe des boîtes pleines. Puis toutes les amplitudes sont réfléchies sur la moyenne m. Ce qui était en dessous d’une certaine distance se trouve ensuite au-dessus de la même distance.",
+        "four": "Avec quatre boîtes, cela se calcule de tête. Toutes les amplitudes valent ½. Retournée : une fois −½, trois fois ½, moyenne ¼. Reflétées : 2 · ¼ + ½ = 1 pour la pleine, 2 · ¼ − ½ = 0 pour les vides. Une seule question, et la mesure tombe juste à coup sûr.",
+        "closed": "La probabilité après r tours en une ligne. L’angle croît de 2θ à chaque tour, aussi la probabilité monte et descend comme une onde. La formule a été trouvée par Michel Boyer, Gilles Brassard, Peter Høyer et Alain Tapp en 1996.",
+        "best": "C’est à peu près le nombre de tours jusqu’au premier sommet si peu de boîtes sont pleines. Pour 2²⁰ boîtes, un peu plus d’un million, il en faut 804, et la mesure tombe alors juste presque à coup sûr. Avec cent fois plus de boîtes, il ne faut que dix fois plus de tours.",
+        "unknown": "Il faut pour cela savoir combien de boîtes sont pleines. Après 804 tours, une seule boîte pleine serait pour ainsi dire trouvée. Mais s’il y en avait quatre, la probabilité après les mêmes 804 tours serait inférieure à une sur un million. Pour un nombre inconnu, il existe des variantes de la méthode."
+      },
+      "computed": {
+        "two": "Toutes les boîtes pleines ont toujours la même amplitude, toutes les vides aussi. Deux nombres suffisent donc au lieu de 2ⁿ, et la page les retourne et les reflète vraiment tour après tour, même avec un million de boîtes. Cela ne remplace pas un ordinateur quantique : la page sait dès le début quelle boîte est pleine.",
+        "by_hand": "À la main, pour comparer. À gauche, le nombre de boîtes ouvertes en moyenne jusqu’à en trouver une pleine. À droite, la probabilité avec une boîte pleine si l’on a ouvert q boîtes puis qu’on en désigne une autre à l’aveugle ; le groupe de Figgatt compte de même.",
+        "draw": "La mesure est un nombre aléatoire tiré d’un générateur à graine (Mulberry32). Selon les carrés des amplitudes, il tombe sur l’une des boîtes.",
+        "left_out": "Ici, chaque étape est sans défaut. Une question compte pour une, bien que la machine puisse regarder deux fois par tour : une fois pour la réponse, une fois pour effacer ses résultats intermédiaires. Compté ainsi, ce serait 1608 regards au lieu de 804 pour un million de boîtes. Combien de temps dure une question, le modèle ne le dit pas.",
+        "list": "Il manque aussi la façon dont les boîtes entrent dans la machine. Lire d’abord une longue liste peut durer bien plus longtemps que d’y chercher. La méthode convient donc plutôt aux questions dont la réponse se calcule, par exemple si une solution remplit toutes les conditions d’une énigme."
+      },
+      "symbols": {
+        "N": "nombre de boîtes",
+        "n": "nombre de qubits",
+        "v": "amplitude de chaque boîte pleine",
+        "l": "amplitude de chaque boîte vide",
+        "P": "probabilité qu’une mesure donne une boîte pleine",
+        "t": "nombre de boîtes pleines",
+        "m": "moyenne de toutes les amplitudes après le retournement",
+        "Pr": "probabilité après r tours",
+        "r": "nombre de tours",
+        "theta": "moitié de l’angle d’un tour",
+        "r1": "tours jusqu’au premier sommet",
+        "qmean": "boîtes ouvertes en moyenne",
+        "K": "probabilité à la main après q boîtes ouvertes",
+        "q": "boîtes ouvertes"
+      }
+    },
+    "checks": {
+      "cases": {
+        "grover": {
+          "four": {
+            "title": "Quatre boîtes : sûr après un tour",
+            "setting": "2 qubits, une boîte pleine, un tour.",
+            "reads": "Si exactement un quart des boîtes sont pleines, un seul tour en trouve une à coup sûr.",
+            "why": "Vérifie le retournement et la réflexion sur des nombres calculables de tête. À la main : sin θ = ½, θ = 30°, et sin² 90° = 1."
+          },
+          "eight": {
+            "title": "Huit boîtes : 78 % après une question",
+            "setting": "3 qubits, une boîte pleine, un tour.",
+            "reads": "Après un tour, l’amplitude de la boîte pleine est 5/(4√2), son carré 78,125 %.",
+            "why": "Vérifie un tour qui n’arrive pas tout à fait au but. À la main : 25/32 = 0,78125. C’est l’expérience menée en 2017 sur trois vrais qubits ; elle n’a atteint que 39 à 44 %."
+          },
+          "blind": {
+            "title": "À la main : 13 sur 28",
+            "setting": "3 qubits, deux boîtes pleines, un tour ; on vérifie la probabilité à la main avec une question.",
+            "reads": "À la main, on tombe juste dans 13 cas sur 28, 46,4 % ; avec un tour de la méthode, c’est 100 %.",
+            "why": "Vérifie la comparaison à laquelle la page se mesure. À la main : manquer deux fois vaut 6/8 · 5/7 = 15/28, il reste donc 13/28."
+          },
+          "million": {
+            "title": "Un million de boîtes : 804 tours",
+            "setting": "20 qubits, une boîte pleine, 804 tours.",
+            "reads": "Avec 2²⁰ boîtes dont une pleine, le succès est presque certain après 804 tours.",
+            "why": "Vérifie le meilleur tour, le nombre derrière les « 800 questions environ ». À la main : π/4 · 1024 = 804,2."
+          },
+          "early": {
+            "title": "S’arrêter plus tôt : 84 % après 596 tours",
+            "setting": "20 qubits, une boîte pleine, 596 tours.",
+            "reads": "Si l’on s’arrête dès 596 tours, la probabilité de succès est 0,8442.",
+            "why": "Vérifie la montée bien avant le sommet. Qui recommence après un échec a ainsi besoin en moyenne de 596/0,8442 ≈ 706 tours, encore moins que 804."
+          },
+          "late": {
+            "title": "Cherché trop longtemps : 9,5 % après 1448 tours",
+            "setting": "20 qubits, une boîte pleine, 1448 tours, soit √(2N).",
+            "reads": "Après r tours, la probabilité est sin²((r + ½) · 2θ). Après √(2N) tours, elle est tombée à moins de 9,5 %.",
+            "why": "Vérifie que plus de tours nuisent de nouveau, et si des erreurs d’arrondi s’accumulent sur 1448 tours. À la main : 0,0945."
+          }
+        }
+      },
+      "symbols": {
+        "grover_P": "probabilité d’une boîte pleine après autant de tours",
+        "grover_theta": "moitié de l’angle d’un tour",
+        "grover_K": "probabilité à la main après une boîte ouverte",
+        "grover_r": "tours jusqu’au premier sommet"
+      }
+    }
+  }
+}

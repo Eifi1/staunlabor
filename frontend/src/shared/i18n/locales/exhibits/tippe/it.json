@@ -1,0 +1,195 @@
+{
+  "experiments": {
+    "tippe": {
+      "at": {
+        "top": "Una piccola trottola: una sfera tagliata, con un gambo corto sulla faccia piatta. Il suo baricentro sta sotto il centro della sfera, verso il lato tondo.",
+        "climb": "Fatela girare con forza per il gambo, con il lato tondo in basso. In pochi secondi si inclina sempre di più, si corica sul fianco e si alza sul gambo. Ora il suo baricentro è più in alto di prima.",
+        "spin": "Da dove prende l’energia, e a testa in giù gira nell’altro verso? La pagina la calcola come una sfera con il baricentro spostato, senza gambo: finché il gambo non tocca il tavolo, è lo stesso."
+      },
+      "view_scene": "La trottola di lato: la metà pesante ombreggiata, il posto del gambo colorato, il baricentro con la sua altezza sopra il tavolo.",
+      "view_chart": "L’inclinazione della trottola e l’altezza del suo baricentro nel tempo.",
+      "view_trick": "La rotazione della trottola attorno al proprio asse e vista dall’alto, nel tempo.",
+      "view": {
+        "tilt": "Inclinazione",
+        "vertical": "dall’alto",
+        "own": "attorno all’asse"
+      },
+      "play": {
+        "title": "Lanciarla e guardare",
+        "hint": "La trottola viene lanciata con la rotazione scelta; ogni modifica la rilancia. Al rallentatore si vedono i punti attorno al suo centro girare con lei; le frecce in alto mostrano il verso di rotazione.",
+        "caption": "Si calcola una sfera il cui baricentro (punto) sta sotto il centro, senza gambo; colorato il suo posto. Ombreggiata la metà pesante. ↺ e ↻: il verso di rotazione visto dall’alto e attorno all’asse, visto dal gambo, in giri/s.",
+        "spin": "Rotazione",
+        "turns_unit": "giri/s",
+        "spin_hint": "I segni: dal primo la trottola esce dalla posizione verticale, dal secondo la sua energia basta per tutta la strada, dal terzo resta a testa in giù. Il cursore finisce a 25 giri/s: a 27 giri/s la trottola della pagina si staccherebbe dal tavolo.",
+        "offset": "Baricentro sotto il centro (α)",
+        "offset_hint": "Come frazione del raggio. Capovolgendosi, il baricentro sale di quasi 2α·R; per la trottola della pagina da 20,0 a 30,0 mm.",
+        "ratio": "Forma (A/C)",
+        "ratio_hint": "Il momento d’inerzia trasversale all’asse (A) diviso per quello attorno all’asse (C). Tra i segni 1 − α e 1 + α la trottola si capovolge del tutto; sotto mai, sopra solo fino a un angolo.",
+        "friction": "Attrito (μ)",
+        "friction_hint": "Attrito radente tra sfera e tavolo. Di più aiuta solo fino a un certo punto: la trottola della pagina è orizzontale dopo 3,97 s con μ = 0,05, dopo 1,14 s con 0,3 e solo dopo 1,68 s con 0,6.",
+        "tilt": "Inclinazione al lancio",
+        "tilt_hint": "Nessuna trottola viene lanciata esattamente verticale. Il segno: 0,1 rad, 5,7°, come in Cohen.",
+        "own_tile": "Attorno al proprio asse",
+        "vertical_tile": "Vista dall’alto",
+        "lost_tile": "Energia all’attrito",
+        "level_tile": "Orizzontale dopo",
+        "upright_tile": "Si ribalta da",
+        "energy_tile": "Energia sufficiente da",
+        "inverted_tile": "Resta a testa in giù da",
+        "end_tile": "A testa in giù (Jellett)",
+        "never": "mai",
+        "status": {
+          "now": "Dopo {{t}} s: inclinata di {{tilt}}°, il baricentro a {{h}} mm sopra il tavolo.",
+          "over": "È a testa in giù: orizzontale dopo {{half}} s, dopo {{t}} s inclinata di {{tilt}}°, il baricentro {{rise}} mm più in alto. Vista dall’alto continua a girare nello stesso verso, ma attorno al proprio asse all’indietro: {{own}} giri/s.",
+          "part": "Fa solo una parte della strada: dopo {{t}} s inclinata di {{tilt}}°, il baricentro a {{h}} mm sopra il tavolo.",
+          "up": "Resta in piedi: dopo {{t}} s inclinata di {{tilt}}°.",
+          "lifted": "Dopo {{t}} s si staccherebbe dal tavolo: il tavolo non spinge più, e qui il modello finisce."
+        },
+        "kind": {
+          "stays": "Con A/C ≤ 1 − α questa trottola non si capovolge mai, per quanto velocemente la si lanci.",
+          "turns": "Con 1 − α < A/C < 1 + α è una trottola che si capovolge: lanciata abbastanza veloce, si mette del tutto a testa in giù.",
+          "part": "Con A/C ≥ 1 + α questa trottola si ribalta solo fino a un angolo, mai del tutto a testa in giù."
+        }
+      },
+      "chart": {
+        "caption": "L’inclinazione nel tempo, a sinistra in gradi, a destra come altezza del baricentro in mm, R − a·cos θ. Tratteggiato: il momento in cui l’asse è orizzontale.",
+        "axis_t": "tempo in s",
+        "axis_tilt": "Inclinazione",
+        "axis_height": "baricentro in mm"
+      },
+      "trick": {
+        "caption": "La trottola della pagina per dodici secondi: attorno al proprio asse gira prima in avanti, poi all’indietro; vista dall’alto gira sempre nello stesso verso. Tratteggiati i valori che l’integrale di Jellett dà per la trottola capovolta.",
+        "axis_t": "tempo in s",
+        "axis_spin": "rotazione in giri/s",
+        "vertical": "dall’alto",
+        "own": "attorno all’asse"
+      },
+      "model": {
+        "intro": "La pagina calcola la trottola come Ueda, Sasaki e Watanabe (2005) e Bou-Rabee, Marsden e Romero (2004): una sfera di raggio R il cui baricentro G sta a = α·R sotto il suo centro, dalla parte opposta al gambo. Lasciano fuori il gambo: finché non tocca il tavolo, non cambia nulla.",
+        "newton": "Newton ed Eulero: sulla trottola agiscono la gravità, la spinta N del tavolo e l’attrito F nel punto di contatto P. Entrambi agiscono alla distanza r da G e cambiano il momento angolare L.",
+        "friction": "L’attrito è quello radente di Coulomb, μ·N, contro la direzione in cui scivola il punto di contatto, addolcito per scivolamenti molto lenti, come fanno Ueda e colleghi.",
+        "contact": "La sfera resta sul tavolo: il suo centro resta a R sopra di esso, e il baricentro sale e scende con l’inclinazione θ dell’asse. Questo fissa in ogni istante la spinta N del tavolo.",
+        "jellett_intro": "Comunque agisca, l’attrito agisce nel punto di contatto, e il suo momento è perpendicolare a r. Perciò una grandezza si conserva: l’integrale di Jellett.",
+        "jellett": "L’integrale di Jellett resta uguale. Quando la trottola è del tutto a testa in giù, fissa come gira: vista dall’alto nello stesso verso dell’inizio, solo più lentamente, e poiché l’asse ora punta in basso, attorno al proprio asse all’indietro.",
+        "energy": "L’attrito toglie soltanto energia. Il baricentro può quindi salire solo se la rotazione cede abbastanza energia: la trottola capovolta gira più lentamente, e la differenza deve pagare la salita. Questo dà la rotazione minima che basta (dedotto).",
+        "kinds_intro": "Se si capovolge dipende dalla sua forma: da A, il momento d’inerzia trasversale all’asse per G, e da C, quello attorno all’asse.",
+        "kinds": "Ebenfeld e Scheck (1995) e Ueda e colleghi trovano tre tipi: tra questi limiti la trottola si capovolge del tutto, sotto mai, sopra solo fino a un angolo. Lanciata più veloce di n₁, esce dalla posizione verticale; più veloce di n₄, resta a testa in giù.",
+        "numbers": "Per la trottola della pagina, quella di Cohen (15 g, 2,5 cm, α = 0,2, A = C, μ = 0,3): n₁ = 25,1 rad/s (4,0 giri/s), la sua energia basta da 37,3 rad/s (5,9 giri/s), n₄ = 56,4 rad/s (9,0 giri/s). Lanciata a 100 rad/s (15,9 giri/s), è orizzontale dopo 1,14 s, supera i 150° dopo 2,18 s ed è a 175° dopo 12 s, spostandosi fino a 20 cm. Il suo baricentro sale da 20,0 a 30,0 mm; di 21,7 mJ ne restano 12,6, l’attrito ne prende il 42 %. Attorno al proprio asse finisce a −66,27 rad/s; l’integrale di Jellett dice −66,25 rad/s."
+      },
+      "computed": {
+        "system": "Lo stato della trottola è fatto di 13 numeri: la direzione del suo asse, la sua velocità angolare, la velocità e la posizione del suo baricentro sul tavolo, e un segno trasversale all’asse che gira con lei solo per il disegno. In ogni istante danno la spinta del tavolo e le accelerazioni.",
+        "step": "Un passo del metodo classico di Runge-Kutta. L’attrito ferma molto in fretta un piccolo scivolamento, con il tasso κ; il passo h resta così corto che h·κ vale al massimo 2.",
+        "solved": "Il passo è di 0,5 ms e, dove l’attrito è più rigido, una frazione intera di esso: 24 000 passi per i dodici secondi della trottola della pagina. Il browser calcola le stesse righe del server. Se la spinta del tavolo scende a zero, il calcolo finisce: lì la trottola salterebbe.",
+        "left_out": "Lasciati fuori: il gambo e la faccia piatta della sfera tagliata, quindi l’appoggio sul gambo; l’attrito di rotolamento e di rotazione, per cui la trottola capovolta qui gira per sempre, dove una vera rallenta e cade; l’aria; un salto, dove il tavolo non spinge più."
+      },
+      "sweet": {
+        "trick": "Il trucco: l’attrito nel punto di contatto non frena soltanto, inclina l’asse. Poiché il baricentro sta sotto il centro, il punto di contatto scivola di lato, e l’attrito lì inclina la trottola sempre di più. Intanto l’integrale di Jellett fissa come girerà alla fine: vista dall’alto, nello stesso verso. Ma il suo asse ora punta in basso, e così, vista dal gambo, gira all’indietro.",
+        "numbers": "La trottola della pagina gira attorno al proprio asse prima a 15,9 giri/s e alla fine a −10,5 giri/s; vista dall’alto gira sempre nello stesso verso e finisce a 10,5 giri/s."
+      },
+      "symbols": {
+        "M": "la massa della trottola",
+        "rG": "la posizione del baricentro G",
+        "N": "la spinta del tavolo, verticale verso l’alto",
+        "F": "la forza d’attrito nel punto di contatto, orizzontale",
+        "L": "il momento angolare rispetto al baricentro",
+        "omega": "la velocità angolare",
+        "AC": "i momenti d’inerzia trasversale all’asse e attorno all’asse, per G",
+        "k": "la direzione dell’asse, verso il gambo",
+        "r": "il tratto dal baricentro al punto di contatto",
+        "aR": "la distanza del baricentro dal centro, il raggio della sfera",
+        "g": "l’accelerazione di gravità",
+        "mu": "il coefficiente d’attrito radente",
+        "vP": "la velocità di scivolamento del punto di contatto",
+        "vG": "la velocità del baricentro",
+        "Lambda": "la velocità di scivolamento sotto la quale l’attrito si addolcisce",
+        "zG": "l’altezza del baricentro sopra il tavolo",
+        "theta": "l’inclinazione dell’asse rispetto alla verticale",
+        "lambda": "l’integrale di Jellett",
+        "Omega": "la rotazione attorno alla verticale, a testa in giù",
+        "n0": "la rotazione attorno all’asse al lancio",
+        "theta0": "l’inclinazione al lancio",
+        "alpha": "la distanza del baricentro dal centro in raggi",
+        "E": "l’energia della trottola",
+        "q": "il rapporto tra le rotazioni a testa in giù e all’inizio",
+        "n1": "la rotazione da cui la trottola verticale si ribalta",
+        "n4": "la rotazione al lancio da cui resta a testa in giù",
+        "y": "lo stato della trottola",
+        "e": "il segno trasversale all’asse",
+        "xG": "la posizione del baricentro sul tavolo",
+        "h": "il passo temporale",
+        "stages": "le quattro pendenze di un passo di Runge-Kutta",
+        "kappa": "il tasso con cui l’attrito ferma un piccolo scivolamento"
+      }
+    },
+    "checks": {
+      "cases": {
+        "tippe": {
+          "upright": {
+            "title": "In piedi fino a 36,39 rad/s",
+            "setting": "La trottola di Ueda e colleghi: raggio di 1,5 cm, 15 g, a = 0,15 cm, A = C = (2/5)·M·R², μ = 0,1.",
+            "reads": "Ueda, Sasaki e Watanabe: le trottole dei gruppi II e III diventano instabili in verticale quando n > n₁ = √(M·g·a/(C·(A/C − (1 − a/R))))·(1 − a/R); per questa trottola danno n₁ = 36 rad/s.",
+            "why": "Verifica la rotazione da cui la trottola verticale si ribalta: 36,39 rad/s con g = 9,80665 m/s² (la fonte calcola con 980 cm/s²). Lanciata più lentamente resta in piedi: a 30 rad/s resta verticale da Ueda e colleghi come sulla pagina."
+          },
+          "part_way": {
+            "title": "Solo fino a 2,214 rad",
+            "setting": "La trottola del gruppo III di Ueda e colleghi: a/R = 0,15, A/C = 1,25, C = 0,8·(2/5)·M·R².",
+            "reads": "Ueda e colleghi: le trottole con A/C > 1 + a/R si ribaltano solo fino all’angolo θ_f = arccos(a/(R·(1 − A/C))); per questa trottola 2,21 rad, e la loro simulazione resta al di sotto.",
+            "why": "Verifica l’angolo oltre il quale la pagina non lascia ribaltare una tale trottola: arccos(−0,6) = 2,214 rad, 126,9°. Nel calcolo della pagina è a 107° dopo 12 s, al di sotto, come da Ueda e colleghi."
+          },
+          "inverted": {
+            "title": "A testa in giù da 56,37 rad/s",
+            "setting": "La trottola della pagina, quella di Cohen.",
+            "reads": "Bou-Rabee, Marsden e Romero (teorema 4.1): lo stato capovolto è stabile quando −εμ(1 + ε)⁴ + Fr²(1 − ε)²(σ(1 + ε) − 1) > 0, con σ = C/A, μ = M·R²/A ed ε la distanza del baricentro dal centro in raggi.",
+            "why": "Verifica la rotazione da cui la trottola resta a testa in giù con un altro modo di scrivere la stessa condizione: Fr² = 8,1, la rotazione √(8,1·g/R) = 56,37 rad/s. Fr è qui la rotazione in unità di √(g/R), come richiede il quadrato nel teorema."
+          },
+          "jellett": {
+            "title": "All’indietro a 66,25 rad/s",
+            "setting": "La trottola della pagina, per dodici secondi.",
+            "reads": "Bou-Rabee e colleghi: l’integrale di Jellett J = −π·q si conserva; lo stato capovolto gira a σFr·(1 − ε)/(1 + ε) attorno alla verticale. Wikipedia: sul gambo la trottola gira, vista dall’alto, nello stesso verso del lancio.",
+            "why": "Verifica la rotazione attorno al proprio asse alla fine del calcolo: l’integrale di Jellett all’inizio, C·n₀·(R·cos θ₀ − a), diviso per C·(R + a), dà 66,25 rad/s, quindi −66,25 rad/s attorno all’asse che ora punta in basso. Dopo 12 s l’asse oscilla ancora di poco meno di 5° attorno alla verticale; la pagina è a −66,27 rad/s, a 3·10⁻⁴, ammesso 10⁻³."
+          },
+          "energy": {
+            "title": "Energia sufficiente da 37,35 rad/s",
+            "setting": "La trottola della pagina, quella di Cohen.",
+            "reads": "Bou-Rabee e colleghi: a J fisso la trottola capovolta gira più lentamente di quella verticale; se la rotazione iniziale è abbastanza rapida, la perdita di energia di rotazione supera il guadagno di energia potenziale. Wikipedia: l’attrito toglie anche energia di rotazione; l’energia totale non aumenta.",
+            "why": "Verifica la rotazione da cui l’energia basta per tutta la strada: a mano, per bisezione, 37,35 rad/s, come sulla pagina.",
+            "step": "Nessuna fonte dà la formula. L’energia all’inizio, ½·C·n₀² + M·g·(R − a·cos θ₀), deve essere almeno quella della trottola capovolta, ½·C·Ω² + M·g·(R + a), con Ω dall’integrale di Jellett, n₀·(R·cos θ₀ − a)/(R + a)."
+          },
+          "level": {
+            "title": "Orizzontale dopo 2,33 s",
+            "setting": "La trottola di Ueda e colleghi, lanciata a 100 rad/s con un’inclinazione di 0,1 rad.",
+            "reads": "Ueda e colleghi, figura 3: l’inclinazione θ di questa trottola nel tempo, con l’attrito di Coulomb addolcito per scivolamenti lenti con Λ = 1 cm/s.",
+            "why": "Verifica il calcolo stesso: nella figura la curva θ incrocia l’altezza π/2 a 2,33 s (letto); sulla pagina la trottola è orizzontale dopo 2,329 s. Letto a ±0,02 s, e la curva oscilla altrettanto: ammesso il 2 %."
+          }
+        }
+      },
+      "symbols": {
+        "tippe_n1": "la rotazione da cui la trottola verticale si ribalta",
+        "tippe_M": "la massa della trottola",
+        "tippe_a": "la distanza del baricentro dal centro",
+        "tippe_R": "il raggio della sfera",
+        "tippe_AC": "i momenti d’inerzia trasversale all’asse e attorno a esso, per il baricentro",
+        "tippe_thetaf": "l’angolo fino al quale la trottola si ribalta",
+        "tippe_eps": "la distanza del baricentro dal centro in raggi",
+        "tippe_mass": "la massa in unità di A/R²",
+        "tippe_sigma": "il rapporto dei momenti d’inerzia",
+        "tippe_Fr": "la rotazione in unità di √(g/R)",
+        "tippe_Omega0": "la rotazione al lancio da cui resta a testa in giù",
+        "tippe_lambda": "l’integrale di Jellett",
+        "tippe_n0": "la rotazione al lancio",
+        "tippe_theta0": "l’inclinazione al lancio",
+        "tippe_Omega": "la rotazione attorno alla verticale, a testa in giù",
+        "tippe_omega3": "la rotazione attorno al proprio asse, a testa in giù",
+        "tippe_C": "il momento d’inerzia attorno all’asse",
+        "tippe_aR": "la distanza del baricentro dal centro, il raggio",
+        "tippe_thalf": "il momento in cui l’asse è orizzontale",
+        "tippe_theta": "l’inclinazione dell’asse",
+        "tippe_F": "la forza d’attrito",
+        "tippe_mu": "il coefficiente d’attrito radente",
+        "tippe_N": "la spinta del tavolo",
+        "tippe_vP": "la velocità di scivolamento del punto di contatto",
+        "tippe_Lambda": "la velocità di scivolamento sotto la quale l’attrito si addolcisce"
+      }
+    }
+  }
+}

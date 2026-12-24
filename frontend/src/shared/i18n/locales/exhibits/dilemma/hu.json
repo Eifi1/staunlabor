@@ -1,0 +1,207 @@
+{
+  "experiments": {
+    "dilemma": {
+      "at": {
+        "game": "Két játékos egyszerre és megbeszélés nélkül dönt: együttműködik vagy csal. Ha mindketten együttműködnek, mindkét fél 3 pontot kap; ha mindketten csalnak, 1-et-1-et. Aki csal, miközben a másik együttműködik, 5 pontot kap, a másik semmit.",
+        "dilemma": "Bármit tesz a másik, ebben a körben a csalás hoz többet. Ha azonban mindketten csalnak, mindketten rosszabbul járnak, mintha együttműködtek volna. Ez a dilemma.",
+        "repeated": "Itt nem egyszer játszanak, hanem körről körre, és mindkét fél látja, mit tett a másik legutóbb. Játsszon maga egy stratégia ellen, aztán mérjen össze hét stratégiát, ahogy Robert Axelrod számítógépes versenyein 1980 körül."
+      },
+      "view_game": "A játszma körei: fent az Ön lépései, lent az ellenfeléi",
+      "view_table": "A verseny: minden stratégia körönkénti pontjai mindegyik ellen",
+      "view_wins": "Megnyert játszmák és körönkénti pontok stratégiánként",
+      "view_duel": "Két „{{name}}” egyetlen hiba után",
+      "strategy": {
+        "allc": "Mindig együttműködik",
+        "alld": "Mindig csal",
+        "tft": "Szemet szemért",
+        "gtft": "Nagyvonalú szemet szemért",
+        "wsls": "Pavlov",
+        "grim": "Haragtartó",
+        "random": "Véletlen"
+      },
+      "code": {
+        "allc": "ALLC",
+        "alld": "ALLD",
+        "tft": "TFT",
+        "gtft": "GTFT",
+        "wsls": "WSLS",
+        "grim": "GRIM",
+        "random": "RAND"
+      },
+      "about": {
+        "allc": "Mindig együttműködik, bármi történjék.",
+        "alld": "Mindig csal, bármi történjék.",
+        "tft": "Először együttműködik, aztán azt teszi, amit a másik az előző körben.",
+        "gtft": "Mint a „Szemet szemért”, de csalás után az esetek {{g}} %-ában mégis együttműködik.",
+        "wsls": "Nyerj és maradj, veszíts és válts: jó kör után (kísértés vagy jutalom) megismétli a lépését, rossz után (büntetés vagy balek bére) vált.",
+        "grim": "Csak olyan kör után működik együtt, amelyben mindketten együttműködtek: ha egyszer valaki csalt, onnantól csal, hibák nélkül örökre.",
+        "random": "Minden körben pénzt dob fel."
+      },
+      "short": {
+        "C": "E",
+        "D": "Cs"
+      },
+      "play": {
+        "title": "Játsszon egy stratégia ellen",
+        "hint": "Válassza ki az ellenfelét, aztán körről körre „Együttműködés” vagy „Csalás”. Minden kör után a játszma a beállított valószínűséggel folytatódik; hogy mikor ér véget, nem tudja.",
+        "cooperate": "Együttműködés",
+        "defect": "Csalás",
+        "new": "Új játszma",
+        "opponent": "Ellenfél",
+        "you": "Ön",
+        "empty": "Még egy kör sem volt",
+        "caption": "Az utolsó körök: fent az Ön lépései, lent az ellenfeléi, zöld E az együttműködés, piros Cs a csalás; gyűrű jelöli a félresikerült lépést. Minden lépés alatt a pontjai.",
+        "mistake": "Hiba lépésenként",
+        "mistake_hint": "Milyen gyakran sikerül félre egy lépés: együttműködést szántak, csalás lesz belőle, vagy fordítva, Önnél is, az ellenfélnél is. A jelölések: 1 és 5 %, a példák hibái.",
+        "rounds": "Körök átlagosan",
+        "rounds_hint": "Minden kör után a játszma w valószínűséggel folytatódik, így átlagosan 1/(1 − w) körig tart. A jelölések: 3 kör, amelytől a „Szemet szemért” minden betolakodónak ellenáll, és Axelrod második versenye, w = 0,99654, átlagosan 289 kör.",
+        "mine_tile": "Az Ön pontjai",
+        "theirs_tile": "Az ellenfél pontjai",
+        "rounds_tile": "Körök",
+        "my_mean": "Az Ön pontjai körönként",
+        "their_mean": "Ellenfél körönként",
+        "status": {
+          "start": "Tegye meg az első lépést.",
+          "played": "{{n}}. kör, állás: Ön {{you}}, az ellenfél {{them}}.",
+          "over": "A játszma a(z) {{n}}. körrel véget ért. Állás: Ön {{you}}, az ellenfél {{them}}.",
+          "slip_mine": "Az Ön utolsó lépése félresikerült.",
+          "slip_theirs": "Az ellenfél utolsó lépése félresikerült."
+        }
+      },
+      "tour": {
+        "title": "Verseny és populáció",
+        "hint": "Minden stratégia játszik mindegyik ellen, önmaga ellen is, a fent beállított hibákkal és játszmahosszal, és átlagosan ennyi pontot kap körönként. Aztán mindegyik a pontjai arányában nő egy populációban, nemzedékről nemzedékre.",
+        "taking_part": "Részt vesz",
+        "temptation": "Kísértés T",
+        "temptation_hint": "Amennyit az együttműködő becsapása hoz; a jutalom 3, a büntetés 1 és a balek bére 0 marad. A jelölések: Axelrod 5-öse, és a 4,5, amelynél a „Pavlov” hibákkal is megmarad.",
+        "generations": "Nemzedékek",
+        "mean": "Átlag",
+        "place": "Hely",
+        "rank": "{{rank}}.",
+        "table_caption": "Amennyit a sor stratégiája körönként kap az oszlopé ellen, annál sötétebb, minél több; háromszög ott, ahol többet kapott az ellenfelénél, vagyis megnyerte a játszmát. Jobbra az átlaga mindenki ellen és a helye a versenyben. ALLC mindig együttműködik, ALLD mindig csal, TFT szemet szemért, GTFT nagyvonalú szemet szemért, WSLS Pavlov, GRIM haragtartó, RAND véletlen.",
+        "status_first": "Első hely: „{{name}}” körönként {{score}} ponttal.",
+        "status_alld": "A „Mindig csal” egyetlen játszmát sem veszít, és {{of}} közül a(z) {{place}}. helyen végez.",
+        "share_axis": "Részarány, %",
+        "generation_axis": "Nemzedék",
+        "chart_caption": "A stratégiák részaránya a populációban, egyenlő arányokból indulva, nemzedékről nemzedékre.",
+        "status_leader": "{{g}}. nemzedék: a „{{name}}” vezet {{share}} %-kal.",
+        "status_gone": "A „Mindig csal” a(z) {{g}}. nemzedéktől kihalt (egy ezrelék alatt).",
+        "status_kept": "A „Mindig csal” {{share}} %-ot tart."
+      },
+      "trick": {
+        "never_behind": "Aki mindig csal, minden egyes játszmában legalább annyi pontot kap, mint az ellenfele: soha nem a balek bérét, az ellenfél pedig soha nem a kísértést. A „Szemet szemért” viszont soha nem kap többet az ellenfelénél. Mégis az oldal versenyén második, a „Mindig csal” pedig a 7 közül hatodik.",
+        "why": "Pontot nem a győzelemért adnak. Aki visszaüt, az első kör után csak a büntetést hagyja a csalónak, körönként 1 pontot; egymás között a barátságosak 3-at kapnak, körről körre. A „Szemet szemért” ellen a csaló körönként 1,01 pontot kap, a „Szemet szemért” önmaga ellen 3,00-t.",
+        "wins_caption": "Minden stratégia az oldal versenyén, hibák nélkül, átlagosan 289 körrel: jobbra a megnyert játszmák (több pont, mint az ellenfélé), felfelé a körönkénti pontjai.",
+        "wins_axis": "megnyert játszmák",
+        "score_axis": "pont körönként",
+        "mistakes": "Hibákkal megváltozik a kép. Egyetlen hiba után két „Szemet szemért” felváltva üt vissza a következő hibáig; két „Pavlov” egy körig mindketten csalnak, aztán újra együttműködnek. Száz lépésből egy hibával a „Mindig csal” még a versenyt is megnyeri, körönként 2,35 ponttal, de a populációban az 56. nemzedéktől kihal; 200 nemzedék után a „Pavlov” 99,7 %-ot tart.",
+        "duels_caption": "Két egyforma stratégia, 16 kör véletlen nélkül; a negyedik körben egy lépés félresikerül (gyűrű)."
+      },
+      "model": {
+        "intro": "Minden kör ugyanaz a kis táblázat: R jutalom, ha mindketten együttműködnek, P büntetés, ha mindketten csalnak; aki egyedül csal, T kísértést kap, a másik S-t, a balek bérét. Axelrod és Hamilton 1981-ben adta meg a feltételeket és a számokat, amelyekkel versenyeiket játszották.",
+        "rules": "A csalás minden egyes körben megéri (T > R és P > S), a kölcsönös csalás rosszabb a kölcsönös együttműködésnél (R > P), és a felváltott kihasználás kevesebbet hoz, mint az együttműködés (2R > T + S).",
+        "strategies": "A hét stratégia mindegyike egy első lépés és négy valószínűség az együttműködésre: a négy lehetséges utolsó kör mindegyike után, a saját lépés elöl. A „Szemet szemért” (1, 0, 1, 0), a „Pavlov” (1, 0, 0, 1), a „Haragtartó” (1, 0, 0, 0), a „Véletlen” mindenütt ½.",
+        "generous": "Milyen gyakran működik együtt a „Nagyvonalú szemet szemért” csalás után is: olyan gyakran, amennyire csak lehet anélkül, hogy egy csaló többet kapna ellene, mint a „Szemet szemért” ellen (Molander 1985, Nowak és Sigmund). Axelrod számaival egyharmad.",
+        "trembling": "Egy hiba ε valószínűséggel megfordít egy lépést: az együttműködés x valószínűségéből x′ lesz.",
+        "long_intro": "Minden kör után a játszma w valószínűséggel folytatódik; az n-edik kör tehát wⁿ⁻¹ valószínűséggel jön létre. Összegezve:",
+        "long": "Balra a „Szemet szemért” önmaga ellen minden körben R-t kap; jobbra a csaló a „Szemet szemért” ellen egyszer T-t, aztán mindig P-t.",
+        "stable": "A „Szemet szemért” minden betolakodónak ellenáll, ha sem a csaló, sem a felváltott csalás és együttműködés nem kap ellene többet, mint ő önmaga ellen (Axelrod és Hamilton 1981, 1. egyenletük).",
+        "stable_numbers": "Axelrod számaival ez w ≥ 2/3-ot jelent: a játszmának átlagosan legalább 3 körig kell tartania. w = ½ esetén a csaló a „Szemet szemért” ellen pontosan 3 pontot kap körönként, annyit, mint a „Szemet szemért” önmaga ellen. A „Pavlov” ellen (T + P)/2 = 3-at kap körönként, pontosan azt a jutalmat, amelyet a „Pavlov” önmaga ellen kap.",
+        "ecology_intro": "A populáció: minden stratégia az egész populáció elleni pontjai arányában nő. Az átlag felett gyarapszik, alatta fogy.",
+        "ecology": "Egy stratégia új részaránya: a régi szorozva a populáció elleni pontjaival, osztva az összes átlagával (Axelrod ökológiai elemzése, a replikátordinamika).",
+        "mistakes_numbers": "Hibák nélkül a „Mindig csal” a 20. nemzedéktől kihal, a „Véletlen” a 18.-tól; a maradékon az öt barátságos osztozik. Száz lépésből egy hibával a visszaütés sokba kerül a „Szemet szemért”-nek: a „Pavlov” kiszorítja, és 200 nemzedék után 99,7 %-ot tart. De mivel a csaló a „Pavlov” ellen pontosan R-t kap, hibákkal még többet is, utána a „Haragtartó” kerekedik felül, amely egy hiba után csalóvá válik: 1000 nemzedék után 99,99 %. 4,5-ös kísértésnél a „Pavlov” megmarad."
+      },
+      "symbols": {
+        "T": "kísértés: egyedül csal",
+        "R": "jutalom: mindketten együttműködnek",
+        "P": "büntetés: mindketten csalnak",
+        "S": "balek bére: egyedül működik együtt",
+        "g": "az együttműködés valószínűsége csalás után",
+        "x": "az együttműködés valószínűsége, ahogy szánták",
+        "xp": "ugyanaz, ahogy játszották",
+        "eps": "annak valószínűsége, hogy egy lépés félresikerül",
+        "w": "egy újabb kör valószínűsége",
+        "p": "az i stratégia részaránya",
+        "pstar": "a részaránya a következő nemzedékben",
+        "V": "körönkénti pontjai a populáció ellen",
+        "Vbar": "a populáció összes pontjának átlaga",
+        "a": "az i stratégia körönkénti pontjai j ellen",
+        "ubar": "körönkénti pontok, a játszmára átlagolva",
+        "pi0": "a négy állapot valószínűsége az első körben",
+        "M": "átmenetmátrix egyik körről a másikra",
+        "I": "egységmátrix",
+        "u": "pontok a négy állapotban",
+        "xi": "az i stratégia részaránya",
+        "fi": "pontjai a populáció ellen",
+        "phi": "az összes pont átlaga"
+      },
+      "computed": {
+        "system": "Két stratégia játszmája négy állapotú Markov-lánc, az utolsó kör lépései: mindketten együttműködnek, csak én, csak a másik, mindketten csalnak. A kezdetből és az átmenetmátrixból pontosan következnek az egész játszma várható pontjai:",
+        "chain": "Az összes körre vett, w a kör hatványával súlyozott összeg mátrixok mértani sora; értéke egy inverz, vagyis négy lineáris egyenlet.",
+        "solved": "Az oldal Gauss-eliminációval oldja meg őket, sorcsere nélkül (a mátrix diagonálisan domináns): 28 pár az egész versenyhez. Minden nemzedék aztán a fenti szabály egy lépése, és ez a replikátoregyenlet egy Euler-lépése:",
+        "euler": "A replikátoregyenlet 1/φ hosszú Euler-lépése pontosan a nemzedékek szabálya.",
+        "seeded": "Az Ön játszmája és a párbajok véletlen számaikat kezdőértékes generátorból veszik (Mulberry32), mint a három ajtó és a kockák: az i-edik kör a 4i-től kezdődő négy számot veszi, az ellenfél választását, az ő hibáját, az Ön hibáját és azt, hogy folytatódik-e a játszma. Így ugyanaz a játszma ugyanazt a véletlent adja a böngészőben és a szerveren. Semmit sem tárolunk belőle.",
+        "left_out": "Kimarad: hosszabb emlékezetű stratégiák, amelyek tanulnak vagy számolják a köröket (ismert utolsó körnél csak a „Mindig csal” stabil); a látás hibái a cselekvés hibái helyett; mutációk, amelyek visszahoznak egy kihalt stratégiát; egy véges populáció a maga véletlenjével."
+      }
+    },
+    "checks": {
+      "cases": {
+        "dilemma": {
+          "invade": {
+            "title": "A csaló a „Szemet szemért” ellen, w = ½: 3 pont körönként",
+            "setting": "Hibák nélkül, minden kör után ½ eséllyel újabb, átlagosan 2 kör; Axelrod számai.",
+            "reads": "Ha a „Szemet szemért” egy másik „Szemet szemért” ellen játszik, minden lépésben R-t kap, összesen R/(1 − w)-t. A mindig csaló a „Szemet szemért” ellen az első lépésben T-t, utána P-t kap, így nem tud behatolni, ha R/(1 − w) ≥ T + wP/(1 − w). Akkor és csak akkor nem hatolhat be egyetlen stratégia sem, ha w ≥ (T − R)/(T − P) és w ≥ (T − R)/(R − S).",
+            "why": "Az oldal egész játszmáját ellenőrzi az első feltétel határán, w = (5 − 3)/(5 − 1) = ½. Kézzel: (1 − ½)·(5 + ½·1/(1 − ½)) = 2,5 + 0,5 = 3 pont körönként, pontosan R, annyi, mint a „Szemet szemért” önmaga ellen."
+          },
+          "echo": {
+            "title": "Két „Szemet szemért” hibákkal: 2,25 pont körönként",
+            "setting": "20 lépésből egy hiba, átlagosan 10 000 kör.",
+            "reads": "Ha két „Szemet szemért” játszik, és az egyik tévedésből csal, a másik visszavág, és az együttműködés és a csalás váltakozása következik. Zajjal, végtelenül ismételt játékban a „Szemet szemért” önmaga ellen körönként csak (R + S + T + P)/4-et kap.",
+            "why": "Az oldal hibákkal számolt pontos megoldását veti össze a négy állapot átlagával: (3 + 0 + 5 + 1)/4 = 2,25. A forrás végtelen játékra gondol; átlagosan 10 000 körnél a kezdet még érződik, 0,035 %-kal fölötte."
+          },
+          "repair": {
+            "title": "Két „Pavlov” száz lépésből egy hibával: 2,95",
+            "setting": "100 lépésből egy hiba, átlagosan 10 000 kör.",
+            "reads": "Ha két „Pavlov” egyike hibázik, az egyetlen kör büntetést vált ki, aztán mindketten visszatérnek az együttműködéshez. ε valószínűségű hibákkal a „Pavlov” önmaga ellen körönként R + ε(T + 2P + S − 4R)-t kap, az ε² rendű tagokat elhanyagolva.",
+            "why": "A pontos megoldást a forrás első rendjével veti össze: 3 + 0,01·(5 + 2 + 0 − 12) = 2,95. A második rend itt 0,04 %."
+          },
+          "exploited": {
+            "title": "A csaló a „Pavlov” ellen: 3 pont körönként",
+            "setting": "Hibák nélkül, átlagosan 10 000 kör.",
+            "reads": "A mindig csaló minden második körben kihasználja a „Pavlov”-ot, a „Szemet szemért”-et nem. A mindig csaló ellene körönként (P + T)/2-t kap; ha (P + T)/2 nagyobb R-nél, kiszorítja a „Pavlov”-ot.",
+            "why": "Az oldalt a forrás képletével veti össze: (1 + 5)/2 = 3, pontosan R. Axelrod számaival a csaló a „Pavlov” ellen tehát éppen a határon áll. A játszma T-vel kezdődik; átlagosan 10 000 körnél 3,3·10⁻⁵-nel fölötte."
+          },
+          "generous": {
+            "title": "A „Nagyvonalú szemet szemért” egyharmadot megbocsát",
+            "setting": "Axelrod számai: 5, 3, 1, 0.",
+            "reads": "Molander kiszámította: ha csalás után g(R, P, T, S) = min{1 − (T − R)/(R − S), (R − P)/(T − P)} valószínűséggel mégis együttműködünk, a nagyvonalú stratégiák egymás között a lehető legtöbbet kapják anélkül, hogy a fukarok többet kapnának ellenük, mint a „Szemet szemért” ellen. Nowak és Sigmund nyomán GTFT a neve.",
+            "why": "Az oldal stratégiáját a képlettel veti össze: min{1 − 2/3, 2/4} = 1/3. Az 5, 3, 1, 0 számokra a forrás „25%”-ot ír; saját képletéből egyharmad következik."
+          },
+          "one_shot": {
+            "title": "Egyetlen kör: a „Mindig csal” 21,6 %-ra nő",
+            "setting": "Hibák nélkül, egyetlen kör (w = 0), mind a hét egyenlő arányban, egy nemzedék.",
+            "reads": "Minden stratégia p* részaránya a következő populációban p·V/V̄, ahol V a pontszáma és V̄ az összes átlaga; aki az átlag fölött van, gyarapszik. Az egyszer játszott fogolydilemmában a mindig csalás evolúciósan stabil stratégia.",
+            "why": "Kézzel ellenőrzi az oldal nemzedékeit: a hétből öt együttműködéssel kezd. A csaló (5·5 + 1 + 3)/7 = 29/7-et kap, az öt egyenként (5·3 + 0 + 1,5)/7 = 16,5/7-et, a „Véletlen” 22,75/7-et; az átlag 134,25/49. Egy hetedből 29/134,25 = 21,6 % lesz."
+          }
+        }
+      },
+      "symbols": {
+        "dilemma_u": "a csaló körönkénti pontjai a „Szemet szemért” ellen",
+        "dilemma_u_tft": "a „Szemet szemért” körönkénti pontjai önmaga ellen",
+        "dilemma_u_wsls": "a „Pavlov” körönkénti pontjai önmaga ellen",
+        "dilemma_u_alld": "a csaló körönkénti pontjai a „Pavlov” ellen",
+        "dilemma_w": "egy újabb kör valószínűsége",
+        "dilemma_T": "kísértés",
+        "dilemma_R": "jutalom",
+        "dilemma_P": "büntetés",
+        "dilemma_S": "a balek bére",
+        "dilemma_eps": "annak valószínűsége, hogy egy lépés félresikerül",
+        "dilemma_g": "az együttműködés valószínűsége csalás után",
+        "dilemma_pstar": "a csaló részaránya egy nemzedék után",
+        "dilemma_p": "a részaránya előtte",
+        "dilemma_V": "pontjai a populáció ellen",
+        "dilemma_Vbar": "az összes pont átlaga"
+      }
+    }
+  }
+}

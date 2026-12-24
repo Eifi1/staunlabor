@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "lung": {
+      "at": {
+        "tube": "Die Luftröhre teilt sich in zwei Äste, jeder Ast wieder in zwei, im Mittel 23-mal. Zuletzt steht die Luft in Hunderten Millionen Lungenbläschen, und hinter deren Wand fliesst das Blut. Ewald Weibel gab diese Wand mit 130 m² an: ein halbes Tennisfeld, das Doppelfeld gerechnet.",
+        "play": "Hier teilen Sie die Röhre selbst. Neben ihr liegt ein Tennisfeld, und farbig ist darauf die Wand ausgelegt, vor der die Luft an den Enden steht. Wie viele Teilungen braucht es, bis davon viel zu sehen ist? Und warum wird es in der Brust trotzdem nicht eng?"
+      },
+      "view_scene": "Eine Röhre, die sich immer wieder teilt, und ein Tennisfeld, auf dem die Wand an ihren Enden ausgelegt ist",
+      "view_chart": "Wie schnell die Luft in jeder Teilung ist, im Modell und in Weibels Tabelle",
+      "view_trick": "Wand und Inhalt aller Röhren nach jeder Teilung, verglichen mit der Luftröhre",
+      "scene": {
+        "measured": "gemessen",
+        "divisions": "Teilungen: {{depth}}",
+        "drawn": "gezeichnet: {{drawn}} von {{depth}} Teilungen"
+      },
+      "chart": {
+        "axis_speed": "Geschwindigkeit der Luft (mm/s)",
+        "axis_z": "Teilung (0: Luftröhre)",
+        "caption": "Wie schnell die Luft in jeder Teilung ist. Linie: Ihr Baum; Punkte: Weibels Tabelle; getönt: wo der Sauerstoff in Ihrem Baum von selbst schneller vorankommt als mit der Luft."
+      },
+      "trick": {
+        "axis": "so viel wie die Luftröhre, mal",
+        "caption": "Wand (durchgezogen) und Inhalt (gestrichelt) aller Röhren zusammen, verglichen mit der Luftröhre allein, bei Ihrem Verhältnis der Weiten. Bei 0.794 kommt je Teilung gleich viel Inhalt dazu, aber immer mehr Wand; bei 0.85 wächst auch der Inhalt immer schneller."
+      },
+      "play": {
+        "title": "Teilen und teilen",
+        "hint": "Teilen Sie die Röhre Schritt für Schritt oder gleich 23-mal. Schneiden Sie dann die Enden in Bläschen, und verstellen Sie, wie rasch die Röhren enger werden.",
+        "divide": "Einmal teilen",
+        "all": "Bis 23",
+        "ends": "Enden",
+        "ends_smooth": "eine Kugel",
+        "ends_alveoli": "57 Bläschen",
+        "shrink": "Weite gegen die vorige Röhre",
+        "shrink_hint": "Wie weit eine Röhre ist, verglichen mit der, aus der sie kommt. Die Marken: 0.794, das billigste Verhältnis, und 0.85, das eine spätere Auswertung von Weibels Daten ergab.",
+        "flow": "Luft durch die Luftröhre",
+        "flow_hint": "Die Marke: 250 mL/s, ein halber Liter in zwei Sekunden, ein Atemzug in Ruhe.",
+        "caption": "Links die Röhre, gezeichnet bis zur neunten Teilung, die Luftröhre verkürzt; an den Enden als Kugeln die zwei Liter Luft der Bläschen, die selbst zu klein zum Zeichnen sind. Rechts ein Tennisfeld, darauf farbig die Wand an allen Enden. Die gemessene Fläche reicht bis zum Netz.",
+        "surface": "Wand an den Enden",
+        "piece": "Eine Kugel ist weit",
+        "last": "Die letzte Röhre ist weit",
+        "tubes": "Luft in allen Röhren",
+        "walls": "Wand aller Röhren",
+        "cost": "Mehrkosten je Teilung",
+        "cost_note": "gegen das billigste Verhältnis",
+        "speed": "Luft in der letzten Röhre",
+        "speed_note": "in Weibels Tabelle {{table}} mm/s",
+        "peclet": "Péclet-Zahl dort",
+        "peclet_note": "unter 1 ist der Sauerstoff von selbst schneller",
+        "status": {
+          "smooth": "Teilungen: {{depth}}, Enden: {{ends}}. Die Luft daran steht vor {{area}} m² Wand, {{share}} % eines Tennisfelds.",
+          "alveoli": "Teilungen: {{depth}}, Enden: {{ends}}, an jedem {{each}} Bläschen. Die Luft darin steht vor {{area}} m² Wand, {{share}} % eines Tennisfelds.",
+          "too_wide": "So weite Röhren fassen allein {{tubes}} L. Mit den {{sacs}} L der Bläschen ist das mehr als die {{lung}} L einer Lunge bei 60 % Füllung.",
+          "spreads": "Ab Teilung {{turn}} kommt der Sauerstoff in diesem Modell von selbst schneller voran als mit der Luft.",
+          "carried": "Bis in die letzten Röhren kommt der Sauerstoff mit der Luft schneller voran als von selbst."
+        }
+      },
+      "model": {
+        "intro": "Sauerstoff geht dort ins Blut, wo die Luft an einer Wand steht, hinter der Blut fliesst. Es kommt also auf die Fläche an, und Fläche gewinnt, wer denselben Raum in kleinere Stücke schneidet. Das Modell rechnet jedes Stück als Kugel.",
+        "balls": "Die Wand von N gleichen Kugeln, die zusammen das Volumen V fassen. Bei gleichem Volumen wächst sie mit der dritten Wurzel ihrer Zahl: achtmal so viele Kugeln, doppelt so viel Wand.",
+        "balls_numbers": "Ochs und andere zählten 2004 in sechs Lungen im Mittel 480 Millionen Bläschen (274 bis 790 Millionen), jedes im Mittel 4.2 Millionen Kubikmikrometer gross: zusammen 2.0 L. In einer einzigen Kugel hätte diese Luft 0.077 m² Wand. In 8.4 Millionen Kugeln, einer an jedem Ende, sind es 15.7 m²; in 480 Millionen, 57 an jedem Ende, 60.4 m². Jede ist dann 0.2 mm weit.",
+        "measured": "Weibel gibt 130 ± 12 m² an, mehr als das Doppelte; Wikipedia nennt 70 bis 80. Das Modell liegt darunter. Es rechnet mit glatten, geschlossenen Kugeln; wirkliche Bläschen sind Buchten, offen zum Gang hin. Woher der Unterschied kommt, sagt das Modell nicht.",
+        "tubes_intro": "Zu den Enden führt der Baum. Die Luftröhre ist 1.8 cm weit und 12 cm lang. Alle weiteren Röhren rechnet das Modell dreimal so lang wie weit, wie es ungefähr für die mittleren Bronchien gilt.",
+        "tubes": "Zahl, Weite und Länge der Röhren nach z Teilungen; jede ist h-mal so weit wie die vorige. So regelmässig ist auch Weibels Modell von 1963. Wirkliche Lungen teilen sich ungleich, in einen weiteren und einen engeren Ast.",
+        "cost_intro": "Wie rasch sollen die Röhren enger werden? Eine enge Röhre kostet Kraft beim Atmen. Eine weite kostet Platz, und die Luft in ihr kommt nicht bis zum Blut. Hess und Murray suchten 1914 und 1926 für Blutgefässe die Weite, bei der beides zusammen am wenigsten kostet.",
+        "cost": "Was ein Meter Röhre kostet: links, die Luft hindurchzutreiben (Gesetz von Hagen und Poiseuille), rechts, so viel Raum zu unterhalten. Am wenigsten ist es, wenn die Strömung Q mit der dritten Potenz des Radius wächst.",
+        "half": "Teilt sich eine solche Röhre in zwei gleiche, so trägt jede die halbe Strömung. Die dritten Potenzen der beiden neuen Radien geben zusammen die des alten.",
+        "cost_numbers": "Weibel und Gomez fanden 1962 an einem Ausguss der Bronchien im Mittel gerade dieses Verhältnis, 0.79. Eine spätere Auswertung derselben Daten ergab etwa 0.85: Die feineren Röhren sind etwas weiter als die billigsten. Das kostet im Modell je Teilung nur 1.8 % mehr. Weibel nennt eine Deutung dafür: ein Sicherheitszuschlag für den Fall, dass sich feine Röhren verengen. 23-mal hintereinander geht es im Modell aber nicht auf: Mit 0.85 fasst der Baum 8.3 L, mehr als eine ganz gefüllte Lunge.",
+        "speed_intro": "Und wie kommt der Sauerstoff hin? Durch alle Röhren einer Teilung fliesst zusammen gleich viel Luft. Werden ihre Querschnitte zusammen grösser, so wird die Luft langsamer. Daneben breitet sich Sauerstoff in der Luft auch von selbst aus, durch Diffusion.",
+        "speed": "Die Geschwindigkeit der Luft in Teilung z und die Péclet-Zahl: die Zeit, die Sauerstoff von selbst durch eine Röhre braucht, geteilt durch die Zeit, in der die Luft sie durchströmt. Unter 1 ist er von selbst schneller.",
+        "speed_numbers": "In Ruhe strömen rund 250 mL/s ein, ein halber Liter in zwei Sekunden. In der Luftröhre sind das 98 cm/s, am Ende des billigsten Baums 4.8 mm/s. Nach Weibels Tabelle sind es dort nur 0.2 mm/s: Die wirklichen Röhren werden von Teilung 16 an kaum mehr enger, 0.6 und zuletzt 0.4 mm, und ihre Querschnitte geben am Ende zusammen 1.2 m², die Luftröhre 2.5 cm². In beiden ist der Sauerstoff ab Teilung 17 von selbst schneller. Dass zwei so verschiedene Bäume dieselbe Zahl geben, ist Zufall: Mit 0.85 wäre es Teilung 15."
+      },
+      "computed": {
+        "system": "Hier läuft keine Differentialgleichung. Das Modell zählt 24 Stufen ab, die Luftröhre und 23 Teilungen, und summiert ihre Wände und ihren Inhalt. Von der ersten Teilung an genügen dafür zwei Verhältnisse:",
+        "ratio": "Von einer Teilung zur nächsten wächst die Wand aller Röhren auf das 2h²-Fache, ihr Inhalt auf das 2h³-Fache. Ist h die dritte Wurzel aus ½, so ist das zweite genau 1: Jede Teilung fasst gleich viel Luft, 13.7 mL, hat aber 1.26-mal so viel Wand wie die vorige.",
+        "table": "Die Punkte im Bild der Geschwindigkeit sind Weibels Tabelle von 1963, mit derselben Strömung gerechnet. In ihr sitzen 298 Millionen Bläschen an den letzten sieben Teilungen; Weibel kam damals auf rund 300 Millionen, spätere Zählungen auf mehr.",
+        "sources": "Weibels Buch von 1963 und die Arbeiten von Murray und Hess sind hier nicht gelesen: Die Tabelle stammt aus zwei neueren Arbeiten, die sie nachdrucken, das Gesetz aus Weibels Rückblick von 2009 und aus Wikipedia.",
+        "left_out": "Weggelassen: dass sich wirkliche Äste ungleich teilen; dass die Bläschen nicht wie Trauben am letzten Ende hängen, sondern die Wände der letzten acht oder neun Teilungen auskleiden; dass die ersten Äste kürzer sind als hier, sodass die Luftröhre und die ersten 14 Teilungen im Modell 223 mL fassen, in Weibels Tabelle 121; das Ein- und Ausatmen; der Film, der die Bläschen offen hält; das Blut. Die Seite ist kein ärztlicher Rat."
+      },
+      "sweet": {
+        "trick": "Wer denselben Raum feiner teilt, gewinnt Wand, ohne mehr Platz zu brauchen. Nach je drei Teilungen sind es achtmal so viele Enden und doppelt so viel Wand, und die Luft darin ist noch dieselbe. Auch der Baum davor bleibt klein, wenn jede Röhre knapp 0.8-mal so weit ist wie die vorige: Dann fasst jede Teilung nur so viel Luft wie die letzte, hat aber mehr Wand.",
+        "numbers": "Nach 23 Teilungen fassen im billigsten Baum alle Röhren zusammen 0.35 L, 11-mal so viel wie die Luftröhre allein. Ihre Wand ist 442-mal so gross, 3.0 m². Das meiste geben die Bläschen: 2.0 L Luft in 480 Millionen Kugeln stehen vor 60.4 m² Wand, 783-mal so viel wie in einer einzigen Kugel. 783 ist die dritte Wurzel aus 480 Millionen."
+      },
+      "symbols": {
+        "S": "Wand aller Kugeln zusammen",
+        "N": "Zahl der Kugeln",
+        "d": "Durchmesser einer Kugel",
+        "V": "Luft in allen Kugeln zusammen",
+        "z": "wie oft sich die Röhre geteilt hat",
+        "nz": "Zahl der Röhren nach z Teilungen",
+        "dz": "Weite einer Röhre; d₀ ist die der Luftröhre, 1.8 cm",
+        "h": "Weite einer Röhre gegen die vorige",
+        "lz": "Länge einer Röhre",
+        "P": "was ein Meter Röhre kostet, als Leistung",
+        "Q": "Luft, die je Sekunde hindurchströmt",
+        "r": "Radius der Röhre",
+        "a": "Zähigkeit der Luft, mal 8/π",
+        "b": "Kosten für den Raum, mal π",
+        "uz": "Geschwindigkeit der Luft",
+        "Pe": "Péclet-Zahl",
+        "D": "Diffusionskoeffizient von Sauerstoff in Luft, 0.21",
+        "Sz": "Wand aller Röhren der Teilung z",
+        "Vz": "Inhalt aller Röhren der Teilung z"
+      }
+    },
+    "checks": {
+      "cases": {
+        "lung": {
+          "cheapest": {
+            "title": "Am billigsten ist 0.794",
+            "setting": "Der Baum mit dem Verhältnis 0.794, 23 Teilungen, an jedem Ende eine Kugel.",
+            "reads": "Weibel, 2009: Die Röhren wurden von Teilung zu Teilung um einen ungefähr gleichen Faktor enger, im Mittel um die dritte Wurzel aus ½, 0.79. Wikipedia, Gesetz von Murray: Am wenigsten Energie braucht es, wenn die Strömung mit der dritten Potenz des Radius wächst.",
+            "why": "Prüft, wo die Mehrkosten verschwinden. Von Hand: die dritte Wurzel aus ½ ist 0.7937. Die Seite sucht das Minimum durch Probieren und findet dasselbe; verstellen Sie das Verhältnis, so werden aus 0 % mehr."
+          },
+          "ends": {
+            "title": "Acht Millionen Enden",
+            "setting": "23 Teilungen, an jedem Ende eine Kugel.",
+            "reads": "Weibel, 2009: Der menschliche Baum hat im Mittel 23 Teilungen in je zwei Äste. Seine Tabelle führt in der letzten 8 388 608 Röhren auf.",
+            "why": "Prüft das Zählen: 23-mal verdoppelt, 2 hoch 23 = 8 388 608. Exakt."
+          },
+          "speed": {
+            "title": "Die Luft wird langsam: 8 mm/s",
+            "setting": "17 Teilungen, 250 mL/s durch die Luftröhre; der Wert steht unter «Luft in der letzten Röhre» bei Weibels Tabelle.",
+            "reads": "Schmidt und andere, 2022: In Weibels Tabelle hat Teilung 17 131 072 Röhren von 0.0543 cm Weite; bei 250 mL/s in der Luftröhre strömt die Luft dort mit 0.80 cm/s.",
+            "why": "Prüft den Querschnitt aller Röhren zusammen und die Tabelle der Seite. Diese rechnet 8.24 mm/s, 3.0 % mehr. Die Spalte der Quelle ist auf eine Ziffer gerundet, also ist eine halbe Einheit davon erlaubt."
+          },
+          "balls": {
+            "title": "480 Millionen Kugeln: 60 m²",
+            "setting": "23 Teilungen, an jedem Ende 57 Bläschen.",
+            "reads": "Ochs und andere, 2004: im Mittel 480 Millionen Bläschen, jedes im Mittel 4.2 Millionen µm³ gross. Weibel, 2009: Die Fläche beträgt 130 ± 12 m².",
+            "why": "Prüft die Fläche der Seite gegen die von Hand: Eine Kugel von 4.2 Millionen µm³ ist 200 µm weit, 480 Millionen davon haben 60.4 m². Gemessen ist mehr als das Doppelte. Bis auf Rundungsfehler exakt.",
+            "step": "Keine Quelle rechnet mit Kugeln. Aus dem Volumen v folgt der Durchmesser d = (6v/π)^(1/3), die Wand einer Kugel ist π·d². Wirkliche Bläschen sind offen; die Summe ist für sie weder eine untere noch eine obere Grenze."
+          },
+          "wide": {
+            "title": "Mit 0.85 passt der Baum nicht hinein",
+            "setting": "Verhältnis der Weiten 0.85, 23 Teilungen, an jedem Ende eine Kugel.",
+            "reads": "Sapoval und Filoche, 2013: Der Inhalt eines Baums ist die Summe über alle Teilungen, 2^p mal die dritten Potenzen der Faktoren; mittlere Bronchien sind etwa dreimal so lang wie weit. Florens und andere, 2011: Die Luftröhre ist 1.8 cm weit und 12 cm lang. Weibel, 2009: Die Lunge fasste beim Messen 4.34 L, 60 % ihres grössten Inhalts.",
+            "why": "Prüft die Summe über alle Röhren: 8.32 L, fast doppelt so viel wie die Lunge beim Messen. Bis auf Rundungsfehler exakt.",
+            "step": "Die Quelle nimmt alle Röhren gleich geformt an. Hier ist die Luftröhre länger als dreimal ihre Weite; darum steht sie einzeln vor der Summe, und W ist der Inhalt einer 1.8 cm weiten, 5.4 cm langen Röhre."
+          },
+          "spreading": {
+            "title": "Ab hier ist der Sauerstoff schneller",
+            "setting": "Der Baum mit 0.794 nach 17 Teilungen, 250 mL/s durch die Luftröhre.",
+            "reads": "Haut und andere, 2023: Pe = l·u/D vergleicht das Strömen mit der Diffusion; von einer Teilung zur nächsten wird sie durch 2h geteilt. Wikipedia: Sauerstoff in Luft hat bei 25 °C den Diffusionskoeffizienten 0.21 cm²/s.",
+            "why": "Prüft die Geschwindigkeit, die Länge und den Übergang zusammen: Von den ersten beiden Ästen her gerechnet, ist Pe nach 17 Teilungen 0.98, knapp unter 1. Bis auf Rundungsfehler exakt."
+          }
+        }
+      },
+      "symbols": {
+        "lung_h": "Weite einer Röhre gegen die vorige",
+        "lung_n": "Zahl der Röhren",
+        "lung_u": "Geschwindigkeit der Luft",
+        "lung_Q": "Luft durch alle Röhren zusammen",
+        "lung_d": "Weite einer Röhre",
+        "lung_S": "Wand aller Bläschen, als Kugeln gerechnet",
+        "lung_N": "Zahl der Bläschen",
+        "lung_v": "Grösse eines Bläschens",
+        "lung_V": "Inhalt aller Röhren",
+        "lung_V0": "Inhalt der Luftröhre",
+        "lung_W": "Inhalt einer Röhre, 1.8 cm weit und 5.4 cm lang",
+        "lung_z": "Teilung",
+        "lung_Pe": "Péclet-Zahl nach so vielen Teilungen",
+        "lung_l": "Länge eines der ersten beiden Äste",
+        "lung_D": "Diffusionskoeffizient von Sauerstoff in Luft"
+      }
+    }
+  }
+}

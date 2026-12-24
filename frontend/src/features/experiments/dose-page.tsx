@@ -10,6 +10,7 @@ import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
 import { DoseComputed, DoseModel, DoseTrick } from "./dose-sections";
 import { BodyView, DayView, clockOf } from "./dose-views";
+import { CHECKS } from "./checks/dose";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RestartButton, RunPauseButton, SpeedToggle } from "./play-controls";
@@ -74,6 +75,7 @@ export function DosePage() {
   return (
     <ExhibitFrame
       exhibit="dose"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.dose.at.stand")}</p>

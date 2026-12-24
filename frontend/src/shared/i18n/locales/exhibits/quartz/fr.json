@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "quartz": {
+      "at": {
+        "watch": "Dans une montre à quartz se cache un minuscule diapason de quartz, long d’un peu plus de trois millimètres. Ici, il est à découvert et dessiné en grand. Il vibre 32 768 fois par seconde, trop vite pour l’œil et trop aigu pour l’oreille.",
+        "push": "Le quartz se plie quand on lui applique une tension électrique. À l’inverse, il donne une tension quand il se plie. Un petit circuit peut donc pousser le diapason et l’écouter en même temps.",
+        "look": "Du diapason, une chaîne d’interrupteurs mène à l’aiguille. Suivez le rythme de gauche à droite et ralentissez le temps jusqu’à le voir."
+      },
+      "view_scene": "Un diapason de quartz, une chaîne d’interrupteurs numérotés avec des lampes et un cadran à deux aiguilles des secondes",
+      "view_chart": "Combien de secondes la température coûte à la montre en 30 jours, avec le sommet à 25 °C",
+      "view_trick": "Quartz et acier comparés : le quartz reste presque plat, l’acier descend en pente raide",
+      "play": {
+        "title": "La montre, ouverte",
+        "hint": "Ralentissez le temps et regardez la chaîne compter. Chauffez ou refroidissez le diapason, changez ses dimensions ou le nombre de divisions. À chaque changement, les deux aiguilles repartent d’en haut.",
+        "caption": "L’aiguille épaisse est celle de la montre, la fine montre la vraie seconde. Les lampes et les branches trop rapides pour l’œil sont pâles. Le diapason est agrandi, sa vibration très exagérée.",
+        "speeds": {
+          "1": "Temps réel",
+          "1024": "1024× plus lent",
+          "32768": "32 768× plus lent"
+        },
+        "trim": "Accorder le diapason",
+        "temperature": "Température",
+        "temperature_hint": "La température du diapason. Au poignet, elle est proche de celle de votre peau.",
+        "length": "Longueur des branches",
+        "length_hint": "Des branches plus longues vibrent plus lentement. Même un millième de millimètre compte.",
+        "thickness": "Épaisseur des branches",
+        "thickness_hint": "Mesurée dans la direction où elles vibrent. Des branches plus épaisses sont plus raides et vibrent plus vite.",
+        "stages": "Divisions par deux",
+        "stages_hint": "Le nombre d’interrupteurs de la chaîne. Chacun réduit le rythme de moitié.",
+        "status": {
+          "right": "Dans ce modèle, la montre est juste : {{n}} divisions par deux font de {{hz}} vibrations un seul pas.",
+          "fast": "L’aiguille fait {{steps}} pas par seconde. La montre va beaucoup trop vite.",
+          "slow": "L’aiguille ne fait que {{steps}} pas par seconde. La montre va beaucoup trop lentement.",
+          "gains_day": "La montre avance de {{s}} s par jour.",
+          "loses_day": "La montre retarde de {{s}} s par jour.",
+          "gains_month": "La montre avance de {{s}} s en 30 jours.",
+          "loses_month": "La montre retarde de {{s}} s en 30 jours."
+        },
+        "hz_tile": "Le diapason vibre à",
+        "steps_tile": "L’aiguille avance à",
+        "day_tile": "Avance en un jour",
+        "gain_note": "Moins : la montre retarde.",
+        "month_tile": "Avance en 30 jours",
+        "shift_tile": "À cause de la température",
+        "ppm_note": "ppm : millionièmes",
+        "trimmed_tile": "La bonne longueur serait",
+        "nm_tile": "Longueur pour un millionième"
+      },
+      "chart": {
+        "month": "secondes en 30 jours",
+        "day": "secondes par jour",
+        "temperature": "température en °C",
+        "steel": "acier",
+        "quartz": "quartz",
+        "caption": "L’effet de la température seule, pour un diapason juste à 25 °C. Plus chaud ou plus froid, la montre retarde toujours."
+      },
+      "sweet": {
+        "answer": "C’est une chaîne d’interrupteurs qui compte les secondes, et ce qu’elle compte en réalité, ce sont des vibrations. Le premier interrupteur bascule à chaque vibration, le deuxième toutes les deux, le troisième toutes les quatre. Après quinze interrupteurs, 32 768 vibrations sont passées et l’aiguille reçoit une impulsion. Voilà pourquoi le diapason est accordé exactement sur ce nombre : c’est le produit de quinze fois le facteur 2.",
+        "top": "Compter ne suffit pas, le rythme doit aussi rester le même. Le tour est dans la coupe : on taille le diapason dans le cristal de façon qu’il vibre le plus vite vers 25 °C. Autour d’un sommet, le terrain est plat, et un degré d’écart ne change presque rien. Un diapason d’acier n’a pas de sommet ici. Chaque degré le ralentit d’autant.",
+        "caption": "Les deux diapasons sont justes à 25 °C. Le quartz perd aussi, mais si peu qu’on le voit à peine ici.",
+        "numbers": "Un degré de plus coûte 0,003 s par jour au diapason de quartz et 7,4 s à un diapason d’acier typique. Dix degrés de plus, c’est 0,29 s et 74 s. Pour le quartz, être dix fois plus loin du sommet coûte cent fois plus, et autant des deux côtés : au froid aussi, la montre retarde."
+      },
+      "model": {
+        "intro": "Chaque branche est une barre fixée en bas et libre en haut. Si on la plie, elle revient comme un ressort, et sa propre masse l’emporte au-delà du milieu.",
+        "fork": "La vitesse à laquelle une telle barre vibre dépend de ses dimensions et de sa matière. Plus épaisse, elle est plus rapide ; plus longue, plus lente. Sa largeur ne joue aucun rôle.",
+        "fork_numbers": "Avec du quartz épais de 0,402 mm, ce modèle demande une longueur de 3,284 mm pour 32 768 Hz. Une vibration dure alors 30,5 millionièmes de seconde.",
+        "length": "La longueur compte double : si la branche est trop longue d’un millionième, le diapason vibre trop lentement de deux millionièmes.",
+        "length_numbers": "Un millième de millimètre de trop, et la montre retarde de 52,6 s par jour. Pour une précision d’un millionième, la longueur devrait être juste à 1,64 nm près. Au lieu de tailler aussi finement, on ajuste les vrais diapasons après coup, par exemple au laser.",
+        "chain_intro": "Chaque interrupteur de la chaîne a deux positions. Il bascule quand le précédent revient en arrière, donc deux fois moins souvent.",
+        "chain": "Chaque étape divise le rythme par deux. Après n interrupteurs, il est divisé par 2 puissance n.",
+        "chain_numbers": "De 32 768 on passe à 16 384, puis à 8192, et ainsi de suite jusqu’à 2 et 1. Avec un interrupteur de moins, l’aiguille irait deux fois plus vite, avec un de plus deux fois moins vite.",
+        "temperature": "Loin du sommet, le diapason ralentit, de la même façon des deux côtés. La perte croît avec le carré de l’écart.",
+        "temperature_numbers": "À 5 °C, il manque 13,6 millionièmes, soit 35,3 s en 30 jours. À 45 °C, c’est pareil. Le nombre β vient de la fiche technique d’un fabricant ; il varie un peu d’une pièce à l’autre.",
+        "beside_fork": "Un grand diapason d’acier que l’on peut entendre :",
+        "beside_clock": "Une horloge dont un pendule donne le rythme :"
+      },
+      "computed": {
+        "system": "La page utilise des formules fermées et compte des vibrations entières. Les lampes montrent ce compte, interrupteur par interrupteur.",
+        "count": "L’aiguille a fait autant de pas que 2 puissance n tient de fois entières dans le nombre de vibrations. Ce dont le rythme s’écarte d’un pas par seconde s’accumule sur la journée.",
+        "real": "La longueur est accordée à ce modèle, pas à une vraie montre. Des chercheurs ont mesuré un vrai diapason : 3,12 mm de long, 0,402 mm d’épaisseur. La formule lui donne 36 293 Hz, soit 11 % de plus que les 32 768 Hz pour lesquels il était fabriqué. Comme raisons probables, ils citent le poids des électrodes déposées dessus, la direction dans le cristal et de petits écarts de forme.",
+        "factory": "Il y a aussi des différences d’un diapason à l’autre. Une fiche technique admet 20 millionièmes en plus ou en moins à 25 °C, ce qui ferait 52 s en 30 jours. Beaucoup de montres bon marché laissent donc exprès le diapason vibrer un peu trop vite et sautent quelques vibrations à intervalles fixes.",
+        "left_out": "Sont laissés de côté : le circuit qui entretient la vibration et son effet sur le rythme, les électrodes, les différences entre cristaux, le vieillissement et le petit moteur de l’aiguille. Sans le circuit, le diapason s’arrêterait bientôt."
+      },
+      "symbols": {
+        "f0": "fréquence du diapason à 25 °C",
+        "alpha": "première solution de cos α · cosh α = −1, pour une barre fixée à un bout",
+        "a": "épaisseur de la branche dans la direction de la vibration",
+        "l": "longueur de la branche",
+        "E": "module de Young du quartz : sa raideur",
+        "rho": "masse volumique du quartz",
+        "df": "écart de fréquence",
+        "dl": "ce que la branche a de trop en longueur",
+        "fn": "pas de l’aiguille par seconde",
+        "f": "fréquence du diapason",
+        "n": "nombre de divisions par deux",
+        "beta": "courbure du sommet",
+        "T": "température du diapason",
+        "T0": "température au sommet, 25 °C",
+        "N": "pas de l’aiguille jusqu’ici",
+        "t": "temps",
+        "G": "ce dont la montre avance en un jour",
+        "D": "durée du jour, 86 400 s"
+      }
+    },
+    "checks": {
+      "cases": {
+        "quartz": {
+          "chain": {
+            "title": "Quinze fois divisé par deux : un pas",
+            "setting": "Le diapason accordé à 25 °C, 15 interrupteurs.",
+            "reads": "Le rythme est divisé quinze fois par deux.",
+            "why": "Vérifie que la chaîne fait de 32 768 vibrations exactement un pas par seconde."
+          },
+          "real_fork": {
+            "title": "Un diapason mesuré",
+            "setting": "Des branches longues de 3,12 mm et épaisses de 0,402 mm à 25 °C.",
+            "reads": "La fréquence découle de la longueur, de l’épaisseur, de la raideur et de la masse volumique.",
+            "why": "Vérifie la formule sur le calcul d’un article de recherche : 36 293 Hz. Le diapason était fabriqué pour 32 768 Hz ; la page explique l’écart de 11 % sous « Comment c’est calculé »."
+          },
+          "example": {
+            "title": "L’exemple de la fiche technique",
+            "setting": "Le diapason accordé à 45 °C, 20 degrés au-dessus du sommet.",
+            "reads": "La perte est β fois le carré de l’écart au sommet.",
+            "why": "Vérifie la courbe de température. Le fabricant calcule −13,6 millionièmes."
+          },
+          "year": {
+            "title": "Dix degrés d’écart pendant un an",
+            "setting": "Le diapason accordé à 35 °C.",
+            "reads": "La perte en millionièmes, fois les secondes d’une année.",
+            "why": "Vérifie le passage des millionièmes aux secondes. Wikipédia donne 110 s par an et prend −0,035 pour β ; la page prend le −0,034 de la fiche technique et arrive à 107 s."
+          },
+          "cold_month": {
+            "title": "Un mois froid",
+            "setting": "Le diapason accordé à 5 °C, pendant 30 jours.",
+            "reads": "La perte en millionièmes, fois les secondes de 30 jours.",
+            "why": "Vérifie le côté froid de la courbe. À la main, −35,25 s.",
+            "step": "La courbe est dans la source, le nombre est le nôtre : −0,034 millionième fois 20 fois 20, fois 30 jours de 86 400 s."
+          },
+          "micron": {
+            "title": "Un millième de millimètre de trop",
+            "setting": "Des branches plus longues de 0,001 mm que l’accord, à 25 °C.",
+            "reads": "La fréquence baisse avec le carré de la longueur.",
+            "why": "Vérifie la sensibilité du diapason. À la main, −52,6 s par jour.",
+            "step": "La formule est dans la source, le nombre est le nôtre. Nous divisons la bonne longueur par la trop grande, prenons le carré et regardons ce qui manque pour faire 1. Fois 86 400 s, c’est la perte d’un jour."
+          }
+        }
+      },
+      "symbols": {
+        "quartz_fn": "pas de l’aiguille par seconde",
+        "quartz_f": "fréquence du diapason",
+        "quartz_n": "nombre de divisions par deux",
+        "quartz_a": "épaisseur de la branche dans la direction de la vibration",
+        "quartz_l": "longueur de la branche",
+        "quartz_E": "module de Young du quartz",
+        "quartz_rho": "masse volumique du quartz",
+        "quartz_rel": "écart de fréquence, en proportion",
+        "quartz_beta": "courbure du sommet",
+        "quartz_T": "température du diapason",
+        "quartz_T0": "température au sommet, 25 °C",
+        "quartz_G": "ce dont la montre avance",
+        "quartz_D": "secondes de la période",
+        "quartz_l0": "longueur accordée"
+      }
+    }
+  }
+}

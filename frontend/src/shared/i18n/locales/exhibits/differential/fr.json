@@ -1,0 +1,190 @@
+{
+  "experiments": {
+    "differential": {
+      "at": {
+        "bend": "Une voiture prend un virage à droite. La roue arrière gauche roule sur le plus grand cercle et doit aller plus loin que la droite. Si les deux étaient fixées sur un même essieu, l’une au moins devrait glisser. Les karts et certains trams roulent ainsi.",
+        "gears": "À côté, le mécanisme de l’essieu arrière est à découvert. Le moteur fait tourner une couronne dentée avec une cage. Dans la cage, deux petits pignons coniques sont libres sur un axe et engrènent, à gauche et à droite, avec un plus grand, relié à sa roue. Braquez, puis mettez une roue sur la glace."
+      },
+      "view_scene": "La voiture vue d’en haut et, à côté, les pignons coniques de son essieu arrière",
+      "view_trick": "Le petit pignon entre les deux grands : tout droit, en virage, une roue retenue",
+      "view_chart": "La pente maximale selon l’adhérence d’une roue, libre et bloqué",
+      "play": {
+        "title": "Braquer, et une roue sur la glace",
+        "hint": "Braquez à gauche et à droite et observez les petits pignons. Ensuite : « Sur la glace ».",
+        "scene": "Trajet",
+        "scene_bend": "Virage",
+        "scene_ice": "Sur la glace",
+        "axle": "Différentiel",
+        "axle_open": "libre",
+        "axle_locked": "bloqué",
+        "ice": "Glace sous",
+        "ice_none": "aucune",
+        "ice_left": "gauche",
+        "ice_right": "droite",
+        "ice_both": "les deux",
+        "ice_short": "glace",
+        "steer": "Braquage",
+        "steer_hint": "L’angle moyen des roues avant, positif vers la droite. En butée, à 32°, la voiture de cette page a besoin d’un cercle de 11,7 m.",
+        "track": "Voie",
+        "track_hint": "La distance entre les deux roues arrière, de milieu à milieu. Elle seule fixe combien de chemin la roue extérieure fait en plus.",
+        "slope": "Pente",
+        "slope_hint": "Ce que la voiture doit gravir. Les repères : la pente maximale avec une roue sur la glace (adhérence 0,1), 5 % libre et 25 % bloqué, et avec les deux sur l’asphalte 45 %.",
+        "grip": "Adhérence sur la glace",
+        "grip_hint": "Quelle part de sa charge une roue peut au plus transmettre comme poussée. Pour la glace, 0,10 est la valeur usuelle ; mesurée, elle varie beaucoup. Asphalte sec : 0,9.",
+        "caption_bend": "À gauche, la voiture vue d’en haut : les roues arrière roulent sur deux cercles autour d’un point, et à chaque quart de tour le pneu laisse une touche de peinture. À droite, l’essieu arrière vu de derrière, une dent ou un rayon de chaque pièce peint en foncé.",
+        "caption_ice": "À gauche, la voiture vue d’en haut sur sa pente ; les flèches montrent la poussée de chaque roue arrière. Si elle ne monte pas, les freins des roues avant la retiennent. À droite, l’essieu arrière vu de derrière.",
+        "above": "vue d’en haut",
+        "behind": "vue de derrière",
+        "per_ten": "pour 10 m de la voiture",
+        "asks": "{{slope}} % demande {{need}} N",
+        "per_turn": "tours par tour de la cage",
+        "tile_left": "Gauche, parcouru",
+        "tile_right": "Droite, parcouru",
+        "tile_quarter": "Extérieur en plus, quart de tour",
+        "quarter_note": "le même pour tout rayon",
+        "tile_circle": "Cercle de la roue la plus à l’extérieur",
+        "no_circle": "tout droit, pas de cercle",
+        "tile_front_left": "Braquage avant gauche",
+        "tile_front_right": "Braquage avant droite",
+        "tile_need": "Poussée nécessaire",
+        "tile_most": "Poussée possible",
+        "tile_left_nm": "Couple à gauche",
+        "tile_right_nm": "Couple à droite",
+        "tile_open": "Pente max., libre",
+        "tile_locked": "Pente max., bloqué",
+        "status": {
+          "straight": "Tout droit : les deux roues parcourent le même chemin, et les petits pignons ne tournent pas sur leur axe.",
+          "way_right": "Virage à droite, rayon {{radius}} m : pour 10 m de la voiture, la roue gauche a {{outer}} m à faire, la droite {{inner}} m.",
+          "way_left": "Virage à gauche, rayon {{radius}} m : pour 10 m de la voiture, la roue droite a {{outer}} m à faire, la gauche {{inner}} m.",
+          "evens": "Les petits pignons tournent sur leur axe et compensent.",
+          "scrubs": "Bloqué, les deux tournent à la même vitesse : chaque pneu glisse sur {{scrub}} % du chemin.",
+          "level": "Sur le plat, dans ce modèle, la voiture n’a besoin d’aucune poussée pour continuer : elle roule quelle que soit l’adhérence.",
+          "climbs": "La voiture monte : il lui faut {{need}} N, et les roues arrière ensemble pourraient pousser avec {{most}} N.",
+          "left_spins": "La roue gauche patine, deux fois plus vite que la cage, et la droite est immobile. Les deux poussent aussi peu, {{most}} N ensemble ; il faudrait {{need}} N.",
+          "right_spins": "La roue droite patine, deux fois plus vite que la cage, et la gauche est immobile. Les deux poussent aussi peu, {{most}} N ensemble ; il faudrait {{need}} N.",
+          "both_spin": "Les deux roues arrière patinent : ensemble elles poussent avec {{most}} N, il faudrait {{need}} N."
+        }
+      },
+      "model": {
+        "bend_intro": "En virage, les quatre roues roulent sur des cercles autour du même point, situé dans le prolongement de l’essieu arrière. Les deux roues arrière sont écartées de la voie, et un cercle est donc plus grand que l’autre.",
+        "ways": "Le chemin est l’angle fois le rayon. En soustrayant l’un de l’autre, le rayon disparaît : il reste l’angle dont tourne la voiture fois la voie.",
+        "bend_numbers": "Avec une voie de 1,5 m, cela fait 2,36 m dans un quart de tour et 9,42 m dans un cercle entier, sur un parking comme sur une large route. Avec un braquage de 20°, le milieu de l’essieu arrière suit un rayon de 7,4 m : pour 10 m, la roue extérieure a 11,0 m à faire, l’intérieure 9,0 m.",
+        "ackermann": "Pour qu’aucun pneu avant ne glisse de côté non plus, chaque roue avant doit être perpendiculaire à son rayon. L’intérieure braque donc davantage : à 20° au milieu, 22° contre 18° (direction d’Ackermann).",
+        "gears_intro": "Le moteur fait tourner la cage, pas les roues. La cage emmène en rond les petits pignons sur leur axe, et ceux-ci poussent un grand de chaque côté.",
+        "average": "Seule la somme est fixée : la cage tourne à la moyenne des deux roues. Ce que l’une gagne, l’autre le perd. Le partage de la somme, c’est la route qui le décide.",
+        "small": "C’est la vitesse des petits pignons sur leur axe. Tout droit, ils y sont immobiles et entraînent les deux côtés comme un coin. Cette page compte 16 et 10 dents.",
+        "torque": "Un petit pignon est une balance à bras égaux : s’il appuyait plus fort à gauche qu’à droite, il tournerait simplement. Les deux roues reçoivent donc toujours le même couple, quelle que soit leur vitesse. Le frottement du mécanisme est négligé ici.",
+        "ice_intro": "Quand une roue est sur la glace, l’équité devient un défaut : l’autre ne reçoit pas plus que ce que celle-ci transmet à la route. Bloqué, les deux roues sont liées, et chacune pousse autant que son sol le permet.",
+        "push": "Libre, c’est deux fois la plus faible adhérence qui compte ; bloqué, la somme des deux. La charge fois l’adhérence est la plus forte poussée d’une roue.",
+        "ice_numbers": "Les chiffres de cette page : adhérence 0,9 sur asphalte sec, 0,1 sur glace, 1400 kg, dont la moitié sur l’essieu arrière (supposé). Sur une pente de 10 %, il faut 1366 N à la voiture. Libre, chaque roue transmet 342 N, 683 N ensemble, et la voiture reste sur place. Bloqué, la roue sur l’asphalte pousse avec 1025 N, et la voiture monte.",
+        "remedies": "Les tout-terrain, les camions et les tracteurs ont donc souvent un blocage. D’autres voitures freinent la roue qui patine : elle absorbe alors plus de couple, et autant va à l’autre."
+      },
+      "computed": {
+        "system": "Rien n’est simulé pas à pas ici : le braquage, la voie et l’empattement donnent les chemins, et ceux-ci les vitesses. Sur la pente, un équilibre suffit : la poussée des roues arrière doit porter la part du poids qui tire vers le bas.",
+        "slope": "Poussée contre traction de la pente : la masse et la pesanteur se simplifient. Avec une roue sur la glace, c’est au plus 5 % libre et 25 % bloqué ; avec les deux sur asphalte sec, 45 %, pourvu que le moteur soit assez fort.",
+        "solved": "On suppose une petite voiture de 2,7 m d’empattement, 1,5 m de voie, des pneus de 0,3 m de rayon de roulement et 0,2 m de large, à l’allure du pas, 1 m/s. En butée, il lui faut un cercle de 11,7 m.",
+        "left_out": "Négligés : le glissement des pneus sous charge et à grande vitesse, où les angles d’Ackermann ne valent plus ; la résistance au roulement ; le report de charge vers l’arrière dans la pente ; le fait qu’une roue qui patine adhère moins qu’une roue sur le point de patiner ; le frottement du mécanisme ; le rapport entre moteur et cage. Qu’un essieu bloqué partage la poussée à parts égales tant que les deux roues adhèrent est supposé."
+      },
+      "sweet": {
+        "trick": "Le petit pignon est libre sur son axe. Poussez l’axe, et il entraîne les deux côtés. Si un côté traîne, il roule dessus, et l’autre avance d’autant. C’est ainsi qu’un arbre fait tourner deux roues à des vitesses différentes : il ne fixe que la moyenne.",
+        "price": "Le prix à payer : il appuie aussi également des deux côtés. Si une roue est sur la glace, elle décide seule de la poussée des deux. Dans ce modèle, avec une roue sur la glace, la voiture gravit 5 % libre et 25 % bloqué."
+      },
+      "trick": {
+        "caption": "Le petit pignon de face, les bords des deux grands à gauche et à droite. Les flèches montrent jusqu’où vont chaque bord et l’axe : l’axe est toujours au milieu.",
+        "straight": "tout droit",
+        "bend": "en virage",
+        "held": "droite immobile"
+      },
+      "chart": {
+        "caption": "Une roue sur le sol de l’axe horizontal, l’autre sur asphalte sec : la pente maximale. Les points montrent l’adhérence choisie sur la glace.",
+        "slope": "Pente maximale en %",
+        "grip": "Adhérence d’une roue"
+      },
+      "symbols": {
+        "s": "chemin de la roue arrière extérieure et de l’intérieure",
+        "phi": "angle dont la voiture tourne dans le virage",
+        "R": "rayon du virage, au milieu de l’essieu arrière",
+        "w": "voie : distance entre les roues arrière",
+        "delta": "braquage moyen des roues avant",
+        "delta_io": "braquage de la roue avant intérieure et de l’extérieure",
+        "L": "empattement : distance entre les essieux",
+        "omega_lr": "vitesse de rotation de la roue gauche et de la droite",
+        "omega_k": "vitesse de rotation de la cage",
+        "omega_z": "vitesse de rotation des petits pignons sur leur axe",
+        "Z": "dents d’un grand pignon, ici 16",
+        "z": "dents d’un petit pignon, ici 10",
+        "M_lr": "couple sur la roue gauche et sur la droite",
+        "M_k": "couple sur la cage",
+        "F": "plus forte poussée de l’essieu arrière, libre et bloqué",
+        "F_any": "plus forte poussée de l’essieu arrière : ligne du haut libre, du bas bloqué",
+        "mu": "adhérence sous la roue gauche et la droite",
+        "N": "charge sur une roue arrière",
+        "m": "masse de la voiture",
+        "g": "accélération de la pesanteur",
+        "theta": "angle de la pente ; sa tangente fois 100 est la pente en pour cent"
+      }
+    },
+    "checks": {
+      "cases": {
+        "differential": {
+          "twice": {
+            "title": "Une roue immobile : l’autre deux fois plus vite",
+            "setting": "La roue gauche sur la glace, pente de 10 %, différentiel libre : la droite est immobile.",
+            "reads": "La vitesse de rotation d’un arbre est la moyenne de celles des autres. Dans le cas extrême, une roue s’arrête et l’autre tourne deux fois plus vite.",
+            "why": "Vérifie la moyenne là où elle se voit le mieux. À la main : la cage tourne à 1 m/s ÷ 0,3 m = 3,33 rad/s ; une roue à zéro, il reste 6,67 rad/s à l’autre."
+          },
+          "inner": {
+            "title": "La roue avant intérieure sur un rayon de 5 m : 32,4°",
+            "setting": "Un braquage moyen de 28,4° à droite, qui met l’essieu arrière sur un rayon de 5 m.",
+            "reads": "Les équations d’Ackermann découlent de trois triangles rectangles avec l’empattement l et les distances r, r − w/2 et r + w/2 au centre de rotation : tan φ = l/r, tan φᵢ = l/(r − w/2), tan φₒ = l/(r + w/2).",
+            "why": "Vérifie que la roue intérieure braque davantage, et de combien. À la main : arctan(2,7 m ÷ (5 m − 0,75 m)) = 32,4°."
+          },
+          "circle": {
+            "title": "En butée : un cercle de 11,7 m",
+            "setting": "Le plus grand braquage de cette page, 32° au milieu.",
+            "reads": "Le rayon de braquage entre trottoirs s’exprime de façon simplifiée comme l’empattement divisé par le sinus du braquage plus une demi-largeur de pneu. Le braquage est ici celui de la roue avant extérieure.",
+            "why": "Vérifie le cercle de la roue la plus à l’extérieur. À la main : essieu arrière à 4,32 m, roue extérieure à 28,0°, 2 · (2,7 m ÷ sin 28,0° + 0,1 m) = 11,7 m."
+          },
+          "extra": {
+            "title": "Un cercle entier : 9,42 m de plus dehors",
+            "setting": "Le virage de la page, braquage de 20°, voie de 1,5 m, un tour complet.",
+            "reads": "En virage, les roues extérieures doivent parcourir plus de chemin que les intérieures, car elles suivent un plus grand rayon.",
+            "why": "Vérifie le chemin des deux roues sur un cercle entier. À la main : 2π · 8,17 m − 2π · 6,67 m = 9,42 m.",
+            "step": "La source dit que la roue extérieure va plus loin, pas de combien. La longueur d’un cercle est 2π fois son rayon ; les rayons diffèrent de la voie w, donc les longueurs de 2π·w."
+          },
+          "seventy": {
+            "title": "La roue sur la glace patine à 70 N·m : l’autre n’en reçoit que 70",
+            "setting": "La roue gauche sur une glace si glissante qu’elle patine à 70 N·m (adhérence 0,068), pente de 10 %.",
+            "reads": "Un pneu peut commencer à patiner dès 70 N·m, car il est sur la glace. Comme le même couple agit toujours aux deux roues, celle qui adhère ne reçoit pas plus de 70 N·m non plus, bien moins qu’il n’en faut pour déplacer le véhicule.",
+            "why": "Vérifie l’égalité des couples sur l’exemple de la source. À la main : 70 N·m à gauche, donc 70 N·m à droite, bien que la roue droite soit sur l’asphalte."
+          },
+          "locked": {
+            "title": "Bloqué avec une roue sur la glace : 25 %",
+            "setting": "La roue gauche sur la glace (0,1), la droite sur asphalte sec (0,9), différentiel bloqué, pente de 25 %.",
+            "reads": "Bloqué, les deux roues tournent à la même vitesse et chacune peut exercer autant de force que son adhérence le permet. Adhérences : 0,1 sur glace mouillée et 0,9 sur asphalte sec ; pour la glace, 0,10 est la valeur représentative, et les mesures varient beaucoup.",
+            "why": "Vérifie la pente maximale avec blocage. À la main : (0,1 + 0,9) ÷ 4 = 0,25, cinq fois les 5 % sans lui.",
+            "step": "La source ne donne pas de pente. Chaque roue arrière porte un quart du poids (supposé), N = m·g·cos θ/4 ; la poussée (0,1 + 0,9)·N doit porter m·g·sin θ, donc tan θ = (0,1 + 0,9)/4."
+          }
+        }
+      },
+      "symbols": {
+        "differential_omega_lr": "vitesse de rotation de la roue gauche et de la droite",
+        "differential_omega_K": "vitesse de rotation de la cage",
+        "differential_w": "voie : distance entre les roues arrière",
+        "differential_l": "empattement : distance entre les essieux",
+        "differential_r": "rayon du virage, au milieu de l’essieu arrière",
+        "differential_M": "couple sur la roue gauche et sur la droite",
+        "differential_mu": "adhérence sous la roue gauche et la droite",
+        "differential_N": "charge sur une roue arrière",
+        "differential_m": "masse de la voiture",
+        "differential_g": "accélération de la pesanteur",
+        "differential_theta": "angle de la pente ; sa tangente fois 100 est la pente en pour cent",
+        "differential_phi_i": "braquage de la roue avant intérieure",
+        "differential_phi_o": "braquage de la roue avant extérieure",
+        "differential_D": "diamètre du cercle qu’il faut à la roue la plus à l’extérieur",
+        "differential_b": "largeur du pneu",
+        "differential_ds": "chemin en plus de la roue arrière extérieure sur un cercle entier"
+      }
+    }
+  }
+}

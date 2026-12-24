@@ -10,6 +10,7 @@ import { BuildPending } from "./build-pending";
 import { CabbageComputed, CabbageModel, CabbageTrick } from "./cabbage-sections";
 import { GlassView, LightChart, ShareChart } from "./cabbage-views";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/cabbage";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RestartButton, RunPauseButton } from "./play-controls";
@@ -54,6 +55,7 @@ export function CabbagePage() {
   return (
     <ExhibitFrame
       exhibit="cabbage"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.cabbage.at.juice")}</p>

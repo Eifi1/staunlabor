@@ -1,0 +1,115 @@
+{
+  "experiments": {
+    "harmonograph": {
+      "at": {
+        "pen": "Két inga lóg egymás mellett. Az egyiken toll van, amely keresztben leng; a másikon rajztábla, amely hosszában leng. Mindkettőt kitérítik és elengedik.",
+        "picture": "A toll azt rajzolja, amit a két lengés együtt kiad. Mivel mindkettő lassan lecseng, az ábra körről körre kisebb lesz: finom vonalakból álló spirál, amely az ingák ütemétől függően rozettává, hurokká vagy csillaggá áll össze."
+      },
+      "play": {
+        "title": "Hagyja rajzolni",
+        "hint": "A toll gyorsítva rajzol. Változtassa meg lent az ingák arányát, és új rajz kezdődik.",
+        "finish": "Rajz befejezése",
+        "restart": "Újrarajzolás",
+        "save": "Kép mentése",
+        "time": "Megrajzolva",
+        "ratio": "A {{p}} : {{q}} arány közelében (toll : tábla)",
+        "detune": "Eltérés tőle",
+        "turn": "Az ábra egy fordulata",
+        "fades": "Egy tizedére lecsengett"
+      },
+      "views": {
+        "drawing": "A rajz a táblán, a tollal a mostani helyén",
+        "caption": "A rajztábla felülről"
+      },
+      "change": {
+        "title": "Az ingák beállítása",
+        "hint": "Az arány határozza meg a táblainga hosszát: negyed hossz kétszer olyan gyorsan leng. Minden változtatás új rajzot kezd.",
+        "ratio": "Arány toll : tábla",
+        "detune": "Elhangolás",
+        "detune_hint": "Mennyivel tér el a tábla a pontos aránytól. Már egy százalék is forgatja az ábrát.",
+        "phase": "A tábla indulása",
+        "phase_hint": "Lengésének mely pontján indul a tábla: 0° a szélén, 90° a középen áthaladva.",
+        "pen_amplitude": "A tollinga kitérése",
+        "board_amplitude": "A táblainga kitérése",
+        "damping": "Súrlódás",
+        "damping_hint": "Milyen gyorsan csengenek le a lengések; mindkét ingánál ugyanaz.",
+        "length": "A tollinga hossza",
+        "length_hint": "A hosszabb inga lassabban leng; a táblainga a választott arányban követi."
+      },
+      "model": {
+        "intro": "Két inga, mindegyik a maga útján. A toll az egyikkel keresztben mozog, a tábla a másikkal hosszában; az rajzolódik ki, hol áll a toll a táblán.",
+        "place": "A toll helye a táblán: keresztben a tollinga kitérése, hosszában a táblainga kitérése.",
+        "small": "Kis kitérésnél minden inga koszinuszként leng, amelynek szélessége idővel lecseng. A frekvencia csak a hossztól függ.",
+        "ratio": "A két ütem aránya ezért a hosszak fordított arányának gyöke. Egyszerű aránynál, mint a 2 : 3, az ábra önmagába záródik, és csak zsugorodik."
+      },
+      "symbols": {
+        "xy": "a toll helye a táblán, keresztben és hosszában",
+        "lengths": "a tollinga és a táblainga hossza",
+        "theta": "kitérésük",
+        "theta0": "a kitérés a kezdetkor",
+        "c": "a csillapítás: a szélesség e a −c·t/2-edik hatvány szerint csökken",
+        "f": "a frekvencia, lengés másodpercenként",
+        "phi": "lengésének mely pontján indul az inga",
+        "g": "nehézségi gyorsulás, 9,81 m/s²",
+        "f12": "a tollinga és a táblainga frekvenciája",
+        "turn": "az ábra egy teljes fordulatának ideje",
+        "pq": "az egyszerű arány, amelyhez az ütemek közel vannak"
+      },
+      "sweet": {
+        "near": "Ha az ütemek egy egyszerű p : q arány közelében vannak, de nem pontosan rajta, az ábra megtartja alakját, és lassan tovább fordul – ennyi idő alatt egyszer. Minél közelebb, annál lassabban.",
+        "closed": "Ezek az ingák pontosan {{p}} : {{q}} arányban állnak: az ábra záródik, és csak zsugorodik. Hangolja el a táblát egy százalékkal, és forogni kezd.",
+        "turns": "Ezek az ingák {{detune}} %-kal térnek el a {{p}} : {{q}} aránytól: az ábra eleinte {{turn}} s alatt fordul egyet.",
+        "widths": "És pontos aránynál is fordul, ha az ingák különböző szélesen lengenek: a széles lengés kicsit tovább tart, mint a keskeny. Állítsa a tollingát 30°-ra, a táblaingát 5°-ra, és a zárt ábra kinyílik."
+      },
+      "computed": {
+        "system": "Két másodrendű egyenlet, a csillapított ingáé, a teljes szinusszal a kis kitérésekre szóló közelítés helyett. Mivel a csillapítás nem enged zárt megoldást, a számítómag a Runge–Kutta-módszerrel ezredmásodpercenként lépteti őket, és az oldal ugyanezekkel a lépésekkel rajzol – képkockánként néhány százzal.",
+        "theta_dd": "az i-edik inga szöggyorsulása",
+        "theta_d": "a szögsebessége"
+      }
+    },
+    "checks": {
+      "cases": {
+        "harmonograph": {
+          "wide_slower": {
+            "title": "Nagyobb kitérés, lassabb lengés",
+            "setting": "A tollinga, 80 cm, 30°-kal kitérítve, súrlódás nélkül.",
+            "reads": "A pontos inga egy oda-vissza lengéshez 4K(sin(θ₀/2)) időt igényel √(L/g) egységekben; kis kitéréseknél ebből 2π√(L/g) lesz.",
+            "why": "A teljes sin θ-t ellenőrzi az oldal időléptető ciklusában: 1,8258 s, 1,7 %-kal lassabb, mint kis kitérésnél. K itt integrálként van összegezve, nem a számítómotor által használt számtani-mértani közép útján.",
+            "step": "Az első forrás olyan időegységben számolja az ingát, amelyben g/L = 1, a második definiálja K-t, a harmadik megadja az időegységet, 1/ω₀ = √(L/g)."
+          },
+          "closes": {
+            "title": "Pontosan 2:3: az ábra záródik",
+            "setting": "2:3 arány elhangolás nélkül, mindkét inga 12°-kal kitérítve, súrlódás nélkül.",
+            "reads": "A frekvenciák egész számú arányánál az ábra záródik; azonos kitérésnél a periódusok aránya pontosan √(L₁/L₂).",
+            "why": "Azt ellenőrzi, hogy az időléptető ciklus egy ütemben tartja a két ingát: a toll két lengése után, 3,599 s elteltével, a toll 9 · 10⁻¹² m-re van a kiindulópontjától.",
+            "step": "A második forrás megadja a 4K(sin(θ₀/2)) periódust √(L/g) egységekben: azonos kitérésnél K mindkettőre ugyanaz, és a periódusok aránya √(L₁/L₂) = 3/2. Az első forrás szerint az ábra ekkor záródik."
+          },
+          "turns": {
+            "title": "Különböző kitérések: az ábra fordul",
+            "setting": "2:3 arány, 0,67 %-kal elhangolva, mint az oldal megnyitásakor, de a toll 30°-kal, a tábla 5°-kal kitérítve, súrlódás nélkül.",
+            "reads": "Közvetlenül a 2:3 mellett az ábra megtartja alakját, és fordul, 1/|3f₁ − 2f₂| idő alatt egyszer; a frekvenciák a pontos ingák frekvenciái a saját kitérésüknél.",
+            "why": "Azt ellenőrzi, hogy a nagyobb kitérés lassabban leng: 25,7 s alatt egy fordulat. A kis kitérések frekvenciáival 89,7 s lenne, ez volt az első változat hibája.",
+            "step": "Az első forrás szerint egy kis elhangolás vándorlásra készteti az ábrát. Egy p:q aránynál ugyanaz az alak tér vissza, amint a fázis 2π/p-vel eltolódott, vagyis 1/|q·f₁ − p·f₂| után. A frekvenciák a második és a harmadik forrás periódusából adódnak."
+          },
+          "fades": {
+            "title": "A lengés lecseng",
+            "setting": "A tollinga 2°-kal kitérítve, az oldal súrlódásával, másodpercenként 0,02.",
+            "reads": "A c·θ′ súrlódással a kitérés e^(−ct/2) szerint cseng le, egy tizedére 2·ln 10/c idő után.",
+            "why": "A súrlódást ellenőrzi az időléptető ciklusban: 230,26 s, amíg a kitérés egy tizedére csökken. 2°-nál az inga nem egészen lineáris, és eleinte kicsit gyorsabban veszít energiát; innen az 1,4 · 10⁻⁵.",
+            "step": "A forrás a súrlódást 2ζω₀ alakban írja; itt ez c, így a ζω₀ lecsengési ráta c/2."
+          }
+        }
+      },
+      "symbols": {
+        "harm_L": "az inga hossza",
+        "harm_T12": "a toll és a tábla periódusa",
+        "harm_L12": "a tollinga és a táblainga hossza",
+        "harm_xy": "a toll helye a táblán",
+        "harm_turn": "az idő, amely alatt az ábra egyszer körbefordul",
+        "harm_f12": "a toll és a tábla frekvenciája",
+        "harm_thetamax": "a kitérés a fordulópontokban",
+        "harm_c": "az inga súrlódása"
+      }
+    }
+  }
+}

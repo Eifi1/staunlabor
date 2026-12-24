@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "gps": {
+      "at": {
+        "listen": "Fölöttünk műholdak keringenek, fedélzetükön atomórákkal. Mindegyik folyton közli, hol van és mennyi az idő. A telefon semmit sem küld nekik, csak hallgat. Az üzenet késve érkezik, és a késés elárulja a távolságot: a rádióhullám egy ezredmásodperc alatt 300 km-t tesz meg.",
+        "clock": "Ehhez a telefonnak pontosan tudnia kellene az időt. Csakhogy az órája nem atomóra. Ha egyetlen ezredmásodpercet siet, minden műhold 300 km-rel messzebbinek látszik.",
+        "you": "Itt a telefon órája rosszul jár, és Ön állítja be: először két műholddal, aztán hárommal. Az oldal mindent egy síkban rajzol, ott három is elég; a térben négy kell. Az oldal nem kérdezi le az Ön helyét."
+      },
+      "view_sky": "A Föld a telefonnal, fölötte a műholdak a pályájukon, mindegyik körül egy gyűrű; jobbra nagyító a telefonon",
+      "view_fixes": "200 megtalált hely pontfelhőként a telefon körül",
+      "view_miss": "Mennyivel kerüli el a 3. gyűrű a másik kettő metszéspontját az óra korrekciója szerint: csökkenő vonal, amely csak egyszer megy át a nullán",
+      "scene": {
+        "lens": "Nagyító: {{km}} km"
+      },
+      "fixes": {
+        "caption": "200-szor egymás után megkeresve, beállított órával. A kereszt a telefon. A fent fent van; a lépték bal alul a felhőhöz igazodik."
+      },
+      "miss": {
+        "axis": "a telefon órájából levonva, ms"
+      },
+      "play": {
+        "title": "Állítsa be a telefon óráját",
+        "hint": "Hallgasson először két műholdat, aztán mind a hármat, és vonjon le a telefon órájából, amíg a három gyűrű egy pontban találkozik. A műholdak elhúzhatók.",
+        "caption": "Balra a Föld és a pálya méretarányosan, jobbra a telefon környéke nagyítva. Mindegyik gyűrű azt mutatja, hol lenne a telefon az óra mostani állása szerint. A pont: az 1. és a 2. gyűrű metszéspontja; ha a nagyítón kívül esik, üresen áll a peremén.",
+        "taken": "Levonás a telefon órájából",
+        "taken_hint": "Minden ezredmásodperc {{km}} km-rel kisebbíti az összes gyűrűt. Nulla alatt időt ad hozzá.",
+        "satellite": "{{number}}. műhold",
+        "satellite_hint": "A Föld középpontjánál mért szög a telefon fölötti függőlegestől, jobbra pozitív. 60°-nál a műhold még 17°-kal a horizont fölött áll.",
+        "jitter": "Egy mérés szórása",
+        "jitter_hint": "Ennyire szór egy mért futási idő, milliárdod másodpercben (egy szórás). Itt ez {{metres}} m minden távolságban.",
+        "off": "Metszéspont távolsága a telefontól",
+        "across": "Szórás oldalirányban",
+        "up": "Szórás magasságban",
+        "blur": "Szórás együtt",
+        "heard": "A telefon hallja",
+        "heard_two": "két műhold",
+        "heard_three": "három műhold",
+        "reckon": "Számoljon a telefon",
+        "random": "Másik telefon",
+        "status": {
+          "apart": "Az 1. és a 2. gyűrű túl kicsi, már nem érnek össze: túl sok a levonás.",
+          "two": "A két gyűrű metszi egymást, de {{off}} km-re a telefontól. A telefon semmit sem vesz észre: két gyűrű nem árulja el, hogy rosszul jár az óra.",
+          "two_right": "A két gyűrű pontosan a telefonnál metszi egymást. Ezt ő nem tudhatja: rossz órával is metszették egymást, csak máshol.",
+          "open": "Az 1. és a 2. gyűrű {{off}} km-re a telefontól metszi egymást, és a 3. gyűrű {{miss}} km-rel kerüli el ezt a pontot. Az óra tehát még rosszul jár.",
+          "met_fast": "Mindhárom gyűrű a telefonnál találkozik. Ezzel megvan a hely is, és az is, hogy az óra {{ms}} ms-ot sietett.",
+          "met_slow": "Mindhárom gyűrű a telefonnál találkozik. Ezzel megvan a hely is, és az is, hogy az óra {{ms}} ms-ot késett."
+        }
+      },
+      "sweet": {
+        "trick": "Így tudja a telefon, hogy hol van: eggyel több műholdat hallgat, mint amennyi a helyhez kellene. A síkban két gyűrű akkor is metszi egymást, ha az óra rosszul jár. Csak a harmadik tiltakozik. Mivel a hiba minden távolságban ugyanakkora, egyetlen korrekció van, amelynél mindhárom találkozik.",
+        "caption": "Az oldal elején látható ég, az óra 3 ms-ot siet: hány kilométerrel kerüli el a 3. gyűrű az 1. és a 2. metszéspontját. Nulla alatt a metszéspont a 3. gyűrűn belül van. Csak 3 ms-nál (pont) találkozik mind.",
+        "clock": "Közben a telefon a pontos időt is megkapja. Kölcsönveszi az égi atomórákat, ahelyett hogy maga hordana egyet."
+      },
+      "model": {
+        "intro": "Minden műhold közli a helyét és az idejét. A telefon összeveti az időt a sajátjával. A különbség szorozva a fénysebességgel a távolság, és a telefonnak valahol az ekkora sugarú gyűrűn kell lennie a műhold körül. A telefon órájának hibája minden távolságban egyformán benne van.",
+        "ring": "Minden műholdhoz tartozik egy ilyen egyenlet: bal oldalon a távolság, jobb oldalon a telefon órája szerinti futási idő, az óra hibájával helyesbítve. Ismeretlen az x, y hely és a b hiba, vagyis három szám; ehhez három egyenlet kell.",
+        "ring_numbers": "Itt egy jel 67–80 ezredmásodpercig van úton. Ha az óra 3 ms-ot siet, minden gyűrű 900 km-rel túl nagy, és az oldal elején az 1. és a 2. gyűrű a telefontól 1470 km-re, a föld alatt metszi egymást.",
+        "space": "A térben a gyűrűkből gömbök lesznek, és a helyhez eggyel több szám tartozik. Ezért ott négy műhold kell. Az USA vállalja, hogy GPS-éhez az idő 95 %-ában legalább 24-et tart készenlétben, hat pályasíkon négyet-négyet, úgy elosztva, hogy a Földön szinte mindenhol négy legyen a horizont fölött.",
+        "blur": "Mennyire szór a megtalált hely, ha minden futási idő külön-külön τ-val szór. D megmondja, mennyivel rosszabb a hely, mint egyetlen távolság. Csak a műholdak állásától függ.",
+        "blur_numbers": "10 milliárdod másodperc minden távolságban 3 m. Az oldal elején D = 3,2, a hely tehát 9,5 m-t szór, szinte mindet magasságban. Ha két műhold 60°-ra áll balra és jobbra, a harmadik pedig fent, ez 5,6 m; ha a kettő 10°-ra közelít, 141 m, 25-ször annyi. A térben egy műhold pontosan fent és három körben 30° magasan D = 2,7-et ad, ha a három 60° magasan áll, D = 8,9-et. A GPS.gov szerint egy okostelefon szabad ég alatt jellemzően 4,9 m-re pontos.",
+        "orbit": "Kepler harmadik törvénye körpályára: a keringési időből következik a távolság a Föld középpontjától.",
+        "orbit_numbers": "Egy GPS-műhold naponta kétszer kerüli meg a Földet, pontosabban fél csillagnap alatt. Ebből körülbelül 20 200 km magasság adódik.",
+        "gain": "Einstein szerint ennyi részével jár gyorsabban egy óra a műholdon, mint a tengerszinten. Az első tag a Föld vonzását és forgását jelenti a tengerszinten, a második a vonzást és a sebességet a pályán.",
+        "gain_numbers": "Ez napi 38,6 milliomod másodperc: 45,8-del több, mert odafent gyengébb a vonzás, és 7,2-del kevesebb, mert olyan gyorsan repül. Ezért az órákat már a kilövés előtt kicsit lassabbra állítják, vagy közlik a járásukat, és beszámítják.",
+        "gain_sober": "A fénysebességgel szorozva ez napi 11,6 km, és gyakran mondják, hogy különben ennyivel lenne rossz a hely. Ebben a modellben nem így van: ha minden műhold órája egyformán sietne, a telefon a saját órája hibájának vélné, és mégis megtalálná a helyet. Rossz lenne viszont az ideje, és naponta mintegy 15 cm-rel a műholdak helye, amelyek közben továbbrepülnek. Akkor lesz baj, ha az órák különbözőképpen járnak rosszul."
+      },
+      "computed": {
+        "closed": "Hogy hol metszi egymást két gyűrű, azt egy képlet megmondja. A modellbeli telefon nem ismeri a helyét, ezért lépésekben keresi, Newton módszerével: a Föld középpontjából indul, egy jónak vélt órával.",
+        "newton": "Egy lépés: az eddigi hely körül a gyűrűket egyenesek helyettesítik. A három egyenlet ekkor megmondja, mennyivel kell eltolni a helyet és az órát.",
+        "newton_numbers": "Az oldal elején látható égnél a telefon az első lépés után még 1583 km-t téved, a második után 86 km-t, a harmadik után 261 m-t, a negyedik után nagyjából 2 mm-t.",
+        "dilution": "Ugyanezek az egyenesek mondják meg, hogyan adódnak át a kis mérési hibák a helyre. Q-ból D-be csak a hely két eleme számít; a harmadik az óráé.",
+        "cloud": "A pontfelhő minden helymeghatározáshoz három mérési hibát sorsol a haranggörbéből, kezdőértékes véletlengenerátorral (Mulberry32). A feltevés: minden műholdat egyformán pontosan és egymástól függetlenül mérnek.",
+        "left_out": "Kimaradt a levegő, amely lassítja a jelet, a házfalak visszhangja, a műholdak saját hibái, és az, hogy a műholdak és a Föld továbbmozognak, amíg a jel úton van. Azt sem mutatja az oldal, hogyan olvassa ki a telefon a gyenge jeleket a zajból. A valódi helymeghatározás tehát több ennél a modellnél."
+      },
+      "symbols": {
+        "c": "fénysebesség, 299 792 458 m/s",
+        "GM": "a Föld vonzása: gravitációs állandó szorozva a tömeggel, 3,986·10¹⁴",
+        "T": "keringési idő, fél csillagnap, 43 082 s",
+        "a": "a műhold távolsága a Föld középpontjától, 26 562 km",
+        "g": "ennyi részével jár gyorsabban a műhold órája",
+        "Phi": "a Föld vonzása és forgása a tengerszinten, kilogrammonkénti energiaként",
+        "D": "hányszor nagyobb a hely szórása, mint egy távolságé",
+        "b": "a telefon órájának hibája, pozitív, ha siet",
+        "xy": "a telefon helye",
+        "xyj": "a j-edik műhold helye",
+        "tj": "jelének futási ideje a telefon órája szerint",
+        "sigma": "a hely szórása",
+        "tau": "egy futási idő szórása",
+        "uv": "irány a j-edik műholdtól az eddigi helyhez, egységnyi hosszú nyílként",
+        "dxy": "a hely eltolása ebben a lépésben",
+        "db": "az órahiba változása ebben a lépésben",
+        "pj": "mért távolság, c szorozva a telefon órája szerinti idővel",
+        "rj": "a j-edik műhold távolsága az eddigi helytől",
+        "b_so_far": "az eddig feltételezett órahiba",
+        "Q": "táblázat a hely és az óra szórásnégyzeteivel",
+        "G": "táblázat műholdanként egy (u, v, 1) sorral, T: tükrözve"
+      }
+    },
+    "checks": {
+      "cases": {
+        "gps": {
+          "nanosecond": {
+            "title": "Egy milliárdod másodperc 30 cm",
+            "setting": "Egy mérés szórása 1 ns.",
+            "reads": "1 ns időhiba 30 cm nagyságrendű hibát okoz.",
+            "why": "Az összes távolság mértékét ellenőrzi. Kézzel: 299 792 458 · 10⁻⁹ = 0,2998 m. 1 % megengedett, mert a forrás kerekít."
+          },
+          "orbit": {
+            "title": "Naponta kétszer a Föld körül: 20 200 km magasan",
+            "setting": "Az oldal elején látható ég, három műholddal.",
+            "reads": "A műholdak körülbelül 20 200 km magasan repülnek, és naponta kétszer kerülik meg a Földet.",
+            "why": "A pályát ellenőrzi, amelyen a műholdak állnak. Kézzel, 43 082 s-mal: 26 562 km a Föld középpontjától, vagyis 20 191 km a föld fölött. 0,1 % megengedett, mert a forrás kerekít."
+          },
+          "rate": {
+            "title": "A műhold órái sietnek",
+            "setting": "Az oldal elején látható ég, három műholddal.",
+            "reads": "2,5046·10⁻¹⁰ − 6,9693·10⁻¹⁰ = −4,4647·10⁻¹⁰; a mínusz azt jelenti, hogy a pályán az óra túl gyorsan jár.",
+            "why": "Einstein képletét ellenőrzi a háttérből. 86 400 s-mal szorozva napi 38,6 milliomod másodperc. Az oldal a részt mínusz nélkül adja meg."
+          },
+          "clock": {
+            "title": "A rossz óra, kézzel kiszámolva",
+            "setting": "Az 1. és a 2. műhold 40°-ra balra és jobbra, a 3. pontosan fent. A telefon órája 3 ms-ot siet.",
+            "reads": "A mért távolság az 1. és a 2. műholdtól 22 964,27 km, a 3.-tól 21 090,38 km. Így K = 28 435,89 km, y = 6371 km és b = 3,000 ms.",
+            "why": "A lépésenkénti keresést ellenőrzi egy egylépéses megoldással. Levezetve: pontosan a telefon fölött p₃ = a − y + c·b. Ha innen c·b-t beírjuk az 1. műhold egyenletébe, y² kiesik.",
+            "step": "A forrás az egyenleteket adja meg, a megoldásukat nem. A telefon fölött függőlegesen p₃ = a − y + c·b; az ebből kapott c·b-t az 1. műhold egyenletébe írva y² kiesik, y és b pedig közvetlenül kiszámítható."
+          },
+          "plane": {
+            "title": "Három műhold: a hely szórása 2,6-szeres",
+            "setting": "Az 1. és a 2. műhold balra és jobbra 30° magasan (48° a Föld középpontjánál), a 3. pontosan fent.",
+            "reads": "Oldalt 1/(2·0,75) = 0,667, magasságban 1,5/0,25 = 6; D = √6,667 = 2,58.",
+            "why": "Azt ellenőrzi, hogyan adódnak át a mérési hibák a helyre. Levezetve: az 1. és a 2. műhold hibáinak különbsége oldalra tolja a helyet, átlaguk a 3. hibájához képest föl vagy le.",
+            "step": "A forrás mátrixa, itt három ismeretlennel: oldalirány, magasság és óra. Oldalt 1/(2·cos² 30°) marad, magasságban 1,5/(1 − sin 30°)²; D az összegük gyöke."
+          },
+          "space": {
+            "title": "Négy műhold a térben",
+            "setting": "Egy műhold pontosan fent, három körben 30° magasan, 120°-onként. A rajz a síkbeli esetet mutatja, kettővel 30° magasan.",
+            "reads": "Oldalt, a két irányban együtt, (4/3)/0,75 = 1,78, magasságban (4/3)/0,25 = 5,33; D = √7,11 = 2,67.",
+            "why": "A síkból a térbe tett lépést ellenőrzi, három helyett négy ismeretlennel. Levezetve, mint a síkbeli esetben.",
+            "step": "A forrás ugyanezen mátrixa négy ismeretlennel. A körben álló három műhold oldalt (4/3)/cos² 30°-ot ad, az átlaguk a fölöttünk állóval szemben (4/3)/(1 − sin 30°)²-et; D az összegük gyöke."
+          }
+        }
+      },
+      "symbols": {
+        "gps_c": "fénysebesség, 299 792 458 m/s",
+        "gps_GM": "a Föld vonzása: gravitációs állandó szorozva a tömeggel, 3,986·10¹⁴",
+        "gps_T": "keringési idő, fél csillagnap, 43 082 s",
+        "gps_a": "a műhold távolsága a Föld középpontjától, 26 562 km",
+        "gps_g": "ennyi részével jár gyorsabban a műhold órája",
+        "gps_Phi": "a Föld vonzása és forgása a tengerszinten, kilogrammonkénti energiaként",
+        "gps_D": "hányszor nagyobb a hely szórása, mint egy távolságé",
+        "gps_b": "a telefon órájának hibája, pozitív, ha siet",
+        "gps_s": "a fény útja",
+        "gps_t": "idő",
+        "gps_h": "magasság a föld fölött",
+        "gps_R": "a Föld sugara, 6371 km",
+        "gps_p1": "mért távolság az 1. és a 2. műholdtól",
+        "gps_p3": "mért távolság a 3. műholdtól",
+        "gps_y": "a telefon távolsága a Föld középpontjától",
+        "gps_theta": "szög a Föld középpontjánál az 1. és a 2. műholdhoz, 40°",
+        "gps_K": "rövidítés, amelyben az óra hibája kiesik",
+        "gps_e": "az oldalsó műholdak magassága a horizont fölött, 30°"
+      }
+    }
+  }
+}

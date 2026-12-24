@@ -1,0 +1,188 @@
+{
+  "experiments": {
+    "sail": {
+      "at": {
+        "boat": "Le vent souffle d'une bouée que vous aimeriez rejoindre. Aller droit dessus ne marche pas : la voile faseye ou repousse le bateau. Mais de biais par rapport au vent, il avance, et qui vire encore et encore arrive en zigzag.",
+        "try": "Tournez le bateau plus près du vent ou plus loin, et laissez sortir la voile plus ou moins. Quel cap vous mène le plus vite à la bouée ? Échangez ensuite le bateau contre un voilier à glace."
+      },
+      "view_scene": "À gauche le lac vu d'en haut avec deux bouées et le zigzag du bateau, à droite le bateau en grand avec le vent, le vent ressenti et les forces sur la voile",
+      "view_chart": "La vitesse à chaque cap avec la meilleure voile, le cap compté depuis le vent",
+      "view_trick": "Deux angles, pour le quillard et le voilier à glace : le vent ressenti au-dessus du cap, partagé entre la voile et la coque",
+      "play": {
+        "title": "Un bateau qui veut aller contre le vent",
+        "hint": "Réglez le cap et la voile, puis laissez partir le bateau. Il vire de lui-même.",
+        "craft": "Engin",
+        "crafts": {
+          "keelboat": "Quillard",
+          "iceboat": "Voilier à glace"
+        },
+        "course": "Cap par rapport au vent",
+        "course_hint": "0° est droit contre le vent, 90° en travers, 180° avec lui.",
+        "boom": "Voile sortie",
+        "boom_hint": "Angle entre la voile et l'axe du bateau. 0° : bordée à fond.",
+        "wind": "Vent",
+        "wind_hint": "5 m/s font 18 km/h : les feuilles et les brindilles bougent.",
+        "caption": "À gauche le lac, {{times}} fois plus vite qu'en réalité ; le bateau est dessiné bien trop grand. À droite le même bateau sur son bord vers la droite. Les flèches des forces montrent comment la force se partage, pas combien elle est grande.",
+        "speed_tile": "Vitesse",
+        "ratio_tile": "Comparée au vent",
+        "windward_tile": "Contre le vent",
+        "time_tile": "Temps jusqu'à la bouée",
+        "way_tile": "Chemin jusqu'à la bouée",
+        "felt_tile": "Vent ressenti, de {{deg}}°",
+        "ahead_tile": "Force vers l'avant",
+        "side_tile": "Force de côté",
+        "best_sail": "Meilleure voile",
+        "best_course": "Meilleur cap",
+        "status": {
+          "flutters": "La voile faseye : le vent ressenti file le long d'elle. Bordez-la.",
+          "badly_set": "Avec la voile ainsi réglée, le bateau ne démarre pas. Un autre angle y parviendrait.",
+          "no_way": "Trop près du vent : à ce cap, aucune voile ne fait avancer le bateau. Éloignez-vous du vent.",
+          "away": "À ce cap, le bateau ne gagne rien contre le vent. Il fait {{speed}} m/s, {{times}} fois le vent.",
+          "stalled": "La voile est trop bordée, l'air décroche : seulement {{speed}} m/s, dont {{gain}} m/s contre le vent.",
+          "faster": "{{times}} fois le vent : le bateau fait {{speed}} m/s et atteint la bouée en {{time}} s.",
+          "nearer": "Le bateau fait {{speed}} m/s, dont {{gain}} m/s contre le vent. Dans {{time}} s il est à la bouée."
+        }
+      },
+      "scene": {
+        "metres": "{{m}} m",
+        "wind": "vent sur le lac",
+        "felt": "vent ressenti par le bateau",
+        "force": "force du vent sur le bateau",
+        "ahead": "dont vers l'avant",
+        "side": "dont vers le côté",
+        "keel": "la quille la retient",
+        "runners": "les patins la retiennent"
+      },
+      "chart": {
+        "speeds": "meilleure voile par cap",
+        "wind": "aussi vite que le vent",
+        "best": "meilleur cap : {{deg}}°",
+        "here": "votre réglage",
+        "caption": "Plus on est loin du centre, à gauche, plus on va vite ; en haut le cap contre le vent, en bas celui avec le vent. Le point le plus haut de la courbe gagne le plus contre le vent."
+      },
+      "trick": {
+        "sail": "voile : {{deg}}°",
+        "water": "eau : {{deg}}°",
+        "ice": "patins : moins de 1°",
+        "keelboat": "Quillard : {{deg}}° en tout",
+        "iceboat": "Voilier à glace : {{deg}}° en tout",
+        "caption": "Tous deux à leur meilleur cap contre un vent de 5 m/s. La ligne du bas est le cap, la flèche le vent ressenti. Plus il peut arriver à plat, plus le bateau est rapide."
+      },
+      "sweet": {
+        "trick": "Le vent pousse la voile surtout de côté, et seulement un peu vers l'avant. De côté, la quille ne laisse guère partir le bateau : elle est large et se tient en travers de l'eau. Vers l'avant, la coque est fine. De la poussée, il reste donc la marche avant, même quand le vent vient de biais par l'avant.",
+        "zigzag": "Trop près du vent, la petite part vers l'avant ne suffit plus. D'où le zigzag, et d'où un cap meilleur que les autres. Par 5 m/s de vent et avec la meilleure voile : à 30° du vent, le chemin jusqu'à la bouée fait 346 m et dure 169 s ; à 42°, c'est 404 m et 138 s ; à 60°, déjà 600 m et 176 s.",
+        "ice": "Un voilier à glace glisse presque sans résistance. Dans ce modèle, ses patins retiennent 1,7 kN de côté et ne freinent qu'avec 12 N. Ici, il ne peut pas se renverser, contrairement à un vrai. À son meilleur cap contre le vent, il va 3,2 fois plus vite que le vent lui-même. Le vent qu'il ressent vient alors presque de face, et la voile est bordée serré.",
+        "real": "Les vrais voiliers s'approchent du vent jusqu'à 30 à 50° selon leur construction. Le modèle laisse avancer le quillard dès 28° par 5 m/s, car son bateau ne gîte pas et son lac n'a pas de vagues."
+      },
+      "model": {
+        "intro": "Le bateau avance régulièrement quand le vent le pousse vers l'avant autant que l'eau ou la glace le freine, et quand la quille ou les patins reprennent toute la force de côté. Le cap se compte depuis le vent : 0° est droit contre lui, 180° avec lui.",
+        "felt": "Le bateau ne ressent pas le vent qui passe sur le lac, mais ce vent et celui de sa propre marche ensemble. Contre le vent et en travers, plus il va vite, plus ce vent est fort et plus il vient de face. Avec le vent dans le dos, il commence par faiblir.",
+        "parts": "La portance est perpendiculaire au vent ressenti, la traînée va avec lui. Composées en long et en travers du bateau, elles donnent la force vers l'avant et la force de côté.",
+        "numbers": "Au début de la page, à 60° et par 5 m/s de vent, le bateau ressent 7,3 m/s venant de 37°. Il est poussé par 0,56 kN vers l'avant et par 1,11 kN de côté, deux fois plus. Il fait 3,3 m/s, dont 1,7 m/s contre le vent.",
+        "windward": "Contre le vent, seule compte la part de la vitesse qui pointe vers le vent.",
+        "best": "Plus près du vent, cette part est plus grande, mais le bateau est plus lent. Par 5 m/s de vent, le quillard gagne le plus à 42° : 2,9 m/s, dont 2,2 m/s contre le vent.",
+        "theorem": "À vitesse constante, l'angle d'où vient le vent ressenti est la somme de deux angles : combien de traînée pour la portance, et combien de freinage pour la force de côté. Pour le quillard à son meilleur cap, ce sont 11° et 16° ; pour le voilier à glace, 11° et 0,4°. Sans quille, l'eau ne freinerait que droit vers l'arrière, le second angle serait de 90°, et aucun cap ne mènerait contre le vent.",
+        "rule": "Si cet angle restait le même à tous les caps, la vitesse découlerait du seul triangle des vents, et le meilleur cap serait à 45° plus sa moitié. Pour le voilier à glace, cela donne 51° ; la recherche de la page trouve 52°. Pour le quillard, la règle ne vaut pas : son angle grandit avec le cap, de 27° pour un cap de 42° à 37° au début de la page.",
+        "wing": "D'où vient la portance, une autre page le montre :"
+      },
+      "computed": {
+        "sail": "La portance et la traînée croissent avec le carré du vent ressenti. Les coefficients dépendent du biais sous lequel il touche la voile ; le mât, la coque et l'équipage ajoutent une surface fixe.",
+        "sail_numbers": "Jusqu'à 28°, les coefficients sont ceux d'une grand-voile dans la méthode de calcul de l'Offshore Racing Congress, avec la traînée que coûte la portance elle-même. Ils y sont classés selon l'angle entre le vent ressenti et le bateau. La page suppose qu'ils valent aussi pour l'angle entre le vent et la voile et, sur le quillard, pour la voile d'avant également. Au-delà de 28°, l'air décroche et la page suit la formule de Viterna et Janetzke pour les ailes décrochées. Les voiles mesurent 33 m² et 6,2 m². On suppose pour le quillard un gréement haut de 10 m et 1,5 m² de prise au vent.",
+        "water": "L'eau freine par le frottement, par les vagues et par ce que la quille réclame pour la force de côté. Cette dernière part grandit quand le bateau ralentit : voilà pourquoi il ne démarre pas trop près du vent. Les mesures sont celles d'un J/24 : 6,10 m de flottaison, 1,23 m de tirant d'eau, 11,73 m² de surface mouillée ; sa vitesse de coque est de 3,1 m/s. Que les vagues y coûtent autant que le frottement est arrondi d'après un aperçu d'Anderson.",
+        "ice": "Les patins freinent d'une part fixe du poids, 0,8 pour cent sur bonne glace. Le voilier à glace est un DN : 68 kg et une personne supposée de 80 kg.",
+        "balance": "La page cherche la plus grande vitesse à laquelle le vent pousse encore autant que l'eau ou la glace freine, en partant du haut en cent pas, puis en coupant par moitiés. Elle cherche la meilleure voile au degré près, de même que le meilleur cap.",
+        "compared": "Comparé à 10 nœuds, 5,1 m/s : l'Offshore Racing Congress calcule pour un J/24 2,07 m/s contre le vent à 40°, la page 2,20 m/s à 42° ; en travers du vent, 3,15 contre 3,63 m/s, 15 pour cent de trop. La prise au vent du voilier à glace, 0,6 m², est choisie pour qu'il aille contre le vent environ trois fois plus vite que lui, comme dans un relevé de Dill. Avec le vent, le modèle donne alors 3,8 fois ; le relevé montrait 4 fois.",
+        "left_out": "Sont laissés de côté la gîte, les vagues, les rafales et les courants, la dérive latérale du bateau, une seconde voile pour le vent arrière et le temps que coûte chaque virement. Par vent fort, les vrais voiliers à glace sont plus lents qu'ici."
+      },
+      "symbols": {
+        "WA": "vent ressenti par le bateau",
+        "W": "vent sur le lac",
+        "V": "vitesse du bateau",
+        "gamma": "cap, compté depuis le vent",
+        "gammaBest": "cap qui gagne le plus contre le vent",
+        "beta": "angle entre le cap et le vent ressenti",
+        "FV": "force vers l'avant",
+        "FS": "force de côté",
+        "L": "portance de la voile, perpendiculaire au vent ressenti",
+        "D": "traînée de la voile et du gréement, avec le vent ressenti",
+        "VW": "vitesse contre le vent",
+        "deltaS": "angle de la voile : traînée sur portance",
+        "deltaR": "angle de la coque : force de freinage sur force de côté",
+        "R": "force de freinage de l'eau ou de la glace",
+        "rho": "masse volumique de l'air",
+        "S": "surface de la voile",
+        "ST": "prise au vent du mât, de la coque et de l'équipage",
+        "c": "coefficients de portance et de traînée",
+        "s": "angle de la voile avec l'axe du bateau",
+        "q": "pression dynamique de l'eau",
+        "SB": "surface mouillée",
+        "cF": "coefficient de frottement",
+        "VR": "vitesse de coque",
+        "T": "tirant d'eau",
+        "rhoW": "masse volumique de l'eau",
+        "g": "accélération de la pesanteur",
+        "l": "longueur de flottaison",
+        "mu": "frottement des patins",
+        "m": "masse avec une personne"
+      }
+    },
+    "checks": {
+      "cases": {
+        "sail": {
+          "fourteen": {
+            "title": "Dix et dix font 14,14",
+            "setting": "Un engin va à 10 nœuds en travers d'un vent de 10 nœuds.",
+            "reads": "Le vent et celui de la marche sont à angle droit ; le vent ressenti est la diagonale du carré.",
+            "why": "Vérifie le triangle des vents. À la main : √(10² + 10²) = 14,14."
+          },
+          "theorem": {
+            "title": "Deux angles font le troisième : 36,6°",
+            "setting": "Le début de la page : quillard, 5 m/s, cap 60°, voile 25°.",
+            "reads": "L'angle de la voile et celui de la coque donnent ensemble l'angle du vent ressenti.",
+            "why": "À partir des forces de la page : 9,95° + 26,67° = 36,6°. Vérifie que la recherche de la vitesse trouve l'équilibre.",
+            "step": "Le théorème est dans la source, pas les chiffres. Les angles de la voile et de la coque découlent des forces latérales et longitudinales de la page ; leur somme doit être l’angle du vent ressenti."
+          },
+          "windward": {
+            "title": "Contre le vent : 4,03 nœuds",
+            "setting": "Le quillard par 10 nœuds de vent à son meilleur cap, 42°.",
+            "reads": "Vitesse fois cosinus du cap, contre la prévision de l'Offshore Racing Congress pour un J/24.",
+            "why": "Vérifie tout le jeu des forces contre un calcul bien plus fin. La page calcule 4,28 nœuds, 6 % de plus."
+          },
+          "across": {
+            "title": "En travers du vent : 6,12 nœuds",
+            "setting": "Le quillard par 10 nœuds de vent, cap 90°, voile 27°.",
+            "reads": "À vitesse constante, la force vers l'avant est égale à la force de freinage de l'eau.",
+            "why": "Vérifie la résistance de la coque. La page calcule 7,06 nœuds, 15 % de plus : son bateau ne gîte pas et ses vagues sont simplifiées."
+          },
+          "ice": {
+            "title": "Avec le vent, quatre fois plus vite",
+            "setting": "Le voilier à glace par 10 milles à l'heure de vent, cap 140°.",
+            "reads": "Le relevé de Dill d'une course de DN : 40 milles à l'heure par un vent de 10.",
+            "why": "Vérifie le voilier à glace au cap pour lequel rien n'a été ajusté. La page calcule 3,78 fois."
+          },
+          "rule": {
+            "title": "45° et la moitié : 50,9°",
+            "setting": "Le voilier à glace par 10 milles à l'heure de vent à son meilleur cap.",
+            "reads": "Si l'angle du vent ressenti ne change pas, le meilleur cap est à 45° plus sa moitié.",
+            "why": "Vérifie la recherche du meilleur cap. Déduit : le triangle des vents donne cos γ · sin(γ − β), maximal à 45° + β/2. La page trouve 52° au degré près.",
+            "step": "D’après le triangle du vent, la vitesse au vent est proportionnelle à cos γ · sin(γ − β). C’est ½·(sin(2γ − β) − sin β), maximal à 2γ − β = 90°."
+          }
+        }
+      },
+      "symbols": {
+        "sail_WA": "vent ressenti par le bateau",
+        "sail_W": "vent sur le lac",
+        "sail_V": "vitesse du bateau",
+        "sail_gamma": "cap, compté depuis le vent",
+        "sail_gammaBest": "cap qui gagne le plus contre le vent",
+        "sail_beta": "angle entre le cap et le vent ressenti",
+        "sail_FV": "force vers l'avant",
+        "sail_L": "portance de la voile, perpendiculaire au vent ressenti",
+        "sail_D": "traînée de la voile et du gréement, avec le vent ressenti",
+        "sail_FS": "force de côté",
+        "sail_R": "force de freinage de l'eau ou de la glace",
+        "sail_VW": "vitesse contre le vent"
+      }
+    }
+  }
+}

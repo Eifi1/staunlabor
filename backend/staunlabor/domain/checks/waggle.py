@@ -6,7 +6,7 @@ beside the flowers dances point (derived).
 
 What is measured is the engine's
 :func:`~staunlabor.domain.experiments.waggle_dance.figures`, which the page shows through
-its port (``simulate/waggle.ts``, held to the engine by ``engine-cases.json``). The expected
+its port (``simulate/waggle.ts``, held to the engine by ``simulate/cases``). The expected
 values are the sources', worked by hand.
 """
 

@@ -1,0 +1,111 @@
+{
+  "experiments": {
+    "overhang": {
+      "at": {
+        "blocks": "Nine identical wooden blocks lie ready, and the edge of a table. No glue, no nails: how far does the top block reach out over the edge?",
+        "most": "Most people build a staircase in even steps and do not quite reach one block's length.",
+        "further": "Yet four blocks, shifted right, already reach more than a whole length out, and nine a length and two fifths."
+      },
+      "view": "The table's edge with the stack; the blocks can be dragged or moved with the arrow keys",
+      "play": {
+        "title": "Stack them",
+        "hint": "Drag the blocks right or left, or pick one with the Tab key and move it with the arrow keys, in big steps with Shift. The dots are centres of mass: green where the stack holds, red where it tips.",
+        "flush": "Flush",
+        "even": "Even steps",
+        "furthest": "Furthest",
+        "block": "Block {{n}} from the top",
+        "count": "Blocks",
+        "count_hint": "How many blocks the stack has.",
+        "caption": "Blocks of {{length}} × {{height}} cm, schematic from the front, the table's edge dashed. Each dot is the centre of mass of a block and all above it, where it rests on the block below.",
+        "holds": "The stack holds. It reaches {{cm}} cm out over the edge, {{lengths}} block lengths.",
+        "tips_one": "The stack tips: the top block's centre of mass lies beside the block below.",
+        "tips_other": "The stack tips: the centre of mass of the top {{count}} blocks lies beside their footing."
+      },
+      "figures": {
+        "reach": "Overhang",
+        "best": "Furthest possible",
+        "even": "In even steps"
+      },
+      "model": {
+        "intro": "A block stays put as long as its centre of mass lies over the block below – the centre of mass of it and of everything on it. All lengths are in block lengths L.",
+        "holds": "The stack holds if at every layer the centre of mass of all the blocks from it upward lies over its footing: over the stretch where it touches the block below, for the lowest over the table.",
+        "step": "Built from the top, each block as far out as the ones above allow: the k-th block from the top juts 1/(2k) out over the next.",
+        "harmonic": "Together that is half the harmonic series.",
+        "even": "In even steps, the bottom block jutting over the table as far as each block over the one below, the whole stack's centre of mass reaches the edge first: n blocks reach n/(n + 1) out, never a whole length."
+      },
+      "symbols": {
+        "centre": "centre of mass of the blocks from layer k up",
+        "footing": "ends of layer k's footing",
+        "x": "left end of block j",
+        "n": "number of blocks",
+        "d": "how far the k-th block from the top juts over the next",
+        "k": "place from the top",
+        "reach": "overhang of the whole stack",
+        "h": "harmonic number",
+        "even": "overhang in even steps"
+      },
+      "sweet": {
+        "steps": "The trick: build from the top, not from the bottom. The top block may jut half a length out, the top two together a quarter over the third, the top three a sixth: the steps grow smaller downward. Nine blocks then reach 1.41 lengths out, 28 cm with blocks of 20 cm; in even steps only 0.9, and 0.94 with the bottom block set back a little: never a whole length.",
+        "endless": "The harmonic series has no end: with enough blocks the stack reaches as far out as you like. But slowly, like a logarithm. This many blocks it takes:",
+        "reach_one": "for {{count}} length",
+        "reach_other": "for {{count}} lengths",
+        "knife": "A stack built so stands on a knife's edge: every layer lies exactly at the end of its footing. One block a breath further out and the whole stack tips over the table's edge. A real one is therefore built a little short."
+      },
+      "chart": {
+        "hint": "How far a stack can reach out at most, by the number of blocks: shifted furthest and in even steps.",
+        "furthest": "furthest",
+        "even": "in even steps",
+        "reach": "Overhang",
+        "lengths": "block lengths",
+        "blocks": "Blocks"
+      },
+      "computed": {
+        "system": "The page checks at every layer whether the centre of mass of the blocks from it upward lies over its footing; a stack of one block a layer needs nothing more. The furthest stack is built from the top, each block 1/(2k) further out.",
+        "check": "The page's tests work the overhang out again in exact fractions and search blindly among twenty thousand random stacks of three and of four blocks each: none that holds reaches further than the harmonic one. The computing happens in your browser, with the same formulas as the site's engine.",
+        "left_out": "Left out: stacks with several blocks to a layer, some of them counterweights – which reach further still (Paterson and Zwick); friction, as the blocks here never slide, they only tip; the wood giving way; a shaking hand. The blocks are 20 cm long and 4 cm high."
+      },
+      "goal": "Goal: 1 block length"
+    },
+    "checks": {
+      "cases": {
+        "overhang": {
+          "nine": {
+            "title": "Nine blocks, as far as it goes",
+            "setting": "Nine blocks of 20 cm, the stack “Furthest”.",
+            "reads": "Built from the top, the k-th block juts 1/(2k) of a length over the next; together that is ∑1/(2i) lengths, half the harmonic sum.",
+            "why": "Checks the page’s furthest stack, and that it holds: 28.2897 cm, 1.41448 lengths, more than a whole one."
+          },
+          "knife_edge": {
+            "title": "Every layer on its edge",
+            "setting": "The furthest stack of nine blocks.",
+            "reads": "The centre of mass of the top k blocks lies exactly over the edge of the block below, that of all nine exactly over the table’s edge.",
+            "why": "Checks that the furthest stack stands on every edge at once: no centre of mass lies more than 10⁻¹² of a length off its edge. So the smallest push outwards tips it."
+          },
+          "even": {
+            "title": "In even steps",
+            "setting": "Nine blocks, “Even steps”.",
+            "reads": "Even steps s, the lowest block s over the edge: the centre of mass of all the blocks must not pass the table’s edge. That gives s = 1/(n + 1), and the top one reaches n/(n + 1) of a length out.",
+            "why": "Checks the stack most people build, and that it holds: 18 cm, 9/10 of a length, never a whole one.",
+            "step": "The source asks for the centre of mass of all the blocks to lie over the table’s edge. The blocks’ middles lie at i·s − ½ of a length; their mean, (n + 1)·s/2 − ½, sits right on the edge at s = 1/(n + 1). The upper layers then hold by themselves: their centre lies inside the edge below."
+          },
+          "four_lengths": {
+            "title": "Four lengths out",
+            "setting": "As many blocks as it takes for the furthest stack to reach four lengths past the edge; the number is beside the trick.",
+            "reads": "The furthest stack of n blocks reaches ∑1/(2i) lengths out. The sum grows without end, but only like a logarithm.",
+            "why": "Checks the number the page gives beside the trick: 1674 blocks for four lengths, counted here with exact fractions; 1673 fall just short."
+          }
+        }
+      },
+      "symbols": {
+        "d_over": "how far the top block reaches past the table’s edge",
+        "n_blocks": "number of blocks",
+        "l_block": "length of a block",
+        "H_n": "harmonic number 1 + 1/2 + … + 1/n",
+        "xbar_k": "centre of mass of the top k blocks",
+        "r_edge": "edge of the block below; for the lowest, the table’s edge",
+        "s_step": "step, in lengths",
+        "N_blocks": "number of blocks needed"
+      }
+    }
+  }
+}

@@ -7,15 +7,21 @@
  * circuit is a classroom classic, not one of the museum's.
  */
 import { describe, expect, it } from "vitest";
-import checks from "@/features/experiments/checks.json";
-import deCH from "./locales/de-CH.json";
+import { EXHIBITS } from "@/features/experiments/exhibits";
+import { catalogue, exhibitFile } from "../../../whole-catalogue";
 import { LANGUAGE_CODES } from "./languages";
 
-const CHECKS = checks as unknown as Record<string, { key: string; derived: boolean }[]>;
+const CHECKS = import.meta.glob<{ key: string; derived: boolean }[]>("../../features/experiments/checks/*.json", {
+  eager: true,
+  import: "default",
+});
 
 type Tree = { [key: string]: string | Tree };
 
-const CATALOGUES = import.meta.glob<Tree>("./locales/*.json", { eager: true, import: "default" });
+const FILES = Object.keys(import.meta.glob("./locales/*.json"));
+const EXHIBIT_FILES = Object.keys(import.meta.glob("./locales/exhibits/*/*.json"));
+
+const read = (code: string) => catalogue(code);
 
 function flatten(tree: Tree, prefix = ""): Map<string, string> {
   const out = new Map<string, string>();
@@ -29,18 +35,32 @@ function flatten(tree: Tree, prefix = ""): Map<string, string> {
 
 const placeholders = (text: string) => [...text.matchAll(/\{\{\s*(\w+)\s*\}\}/g)].map((m) => m[1]).sort();
 
-const german = flatten(deCH as Tree);
+const german = flatten(read("de-CH"));
 
 describe("the catalogues", () => {
   it("are one per language the site offers", () => {
-    const files = Object.keys(CATALOGUES)
-      .map((path) => path.replace(/^.*\/(.+)\.json$/, "$1"))
-      .sort();
+    const files = FILES.map((path) => path.replace(/^.*\/(.+)\.json$/, "$1")).sort();
     expect(files).toEqual([...LANGUAGE_CODES].sort());
   });
 
+  // An exhibit's words come with its page (`index.ts`): a language's file that is
+  // missing would leave the page in German, one in the wrong nesting unread.
+  it("have each exhibit's words in a file per language, and only its own", () => {
+    const expected = EXHIBITS.flatMap(({ exhibit }) =>
+      LANGUAGE_CODES.map((code) => `./locales/exhibits/${exhibit}/${code}.json`),
+    );
+    expect([...EXHIBIT_FILES].sort()).toEqual(expected.sort());
+    for (const { exhibit } of EXHIBITS) {
+      const { experiments, ...others } = exhibitFile(exhibit, "de-CH") as Record<string, Tree>;
+      const { checks, ...own } = experiments as Record<string, Tree>;
+      expect(others).toEqual({});
+      expect(Object.keys(own)).toEqual([exhibit]);
+      expect(Object.keys((checks.cases ?? {}) as Tree)).toEqual([exhibit]);
+    }
+  });
+
   for (const code of LANGUAGE_CODES) {
-    const words = flatten(CATALOGUES[`./locales/${code}.json`]);
+    const words = flatten(read(code));
 
     it(`${code} has exactly the Swiss German keys, none of them empty`, () => {
       expect([...words.keys()].filter((key) => !german.has(key))).toEqual([]);
@@ -59,10 +79,10 @@ describe("the catalogues", () => {
   // A derived case shows the step from its sources (`check-section.tsx`); a
   // missing one printed its key on the hot-air organ's page (2026-12-03).
   it("give every derived check case the step it was derived by", () => {
-    const missing = Object.entries(CHECKS).flatMap(([exhibit, cases]) =>
+    const missing = Object.entries(CHECKS).flatMap(([file, cases]) =>
       cases
         .filter((item) => item.derived)
-        .map((item) => `experiments.checks.cases.${exhibit}.${item.key}.step`)
+        .map((item) => `experiments.checks.cases.${file.replace(/^.*\/(.+)\.json$/, "$1")}.${item.key}.step`)
         .filter((key) => !german.get(key)),
     );
     expect(missing).toEqual([]);

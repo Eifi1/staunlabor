@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "lightningrod": {
+      "at": {
+        "storm": "En muchos tejados hay varillas de metal unidas a la tierra. No mantienen alejado el rayo. Lo captan y llevan su corriente al suelo sin pasar por la casa. Pero ¿hasta dónde llega su protección?",
+        "page": "Aquí hace rodar una bola sobre una casa. Su centro es la punta del rayo justo antes de caer. Coloque varillas y vea dónde la bola sigue tocando el tejado."
+      },
+      "view_scene": "Una casa de tejado plano vista de lado, con varillas; el rayo baja, y alrededor de su punta una bola que toca algo",
+      "view_chart": "Qué parte de los rayos cae en el tejado, según la distancia de salto",
+      "play": {
+        "title": "La bola rueda sobre la casa",
+        "hint": "Haga rodar la bola y fíjese en lo rojo: ahí el rayo cae en el tejado. Pruebe luego con dos varillas, y después con un rayo débil.",
+        "pair": "Dos varillas en los bordes",
+        "weak": "Rayo débil",
+        "radius": "Distancia de salto del rayo",
+        "radius_hint": "Hasta ahí llega el último salto, y ese es el radio de la bola. Cuanto más fuerte el rayo, más lejos. Están marcados los cuatro niveles de la norma: 20, 30, 45 y 60 m.",
+        "rods": "Varillas en el tejado",
+        "rods_hint": "Una está en el centro. Dos o más se reparten por igual de un borde al otro.",
+        "rod": "Altura de las varillas",
+        "house": "Altura de la casa",
+        "leader": "Dónde baja el rayo",
+        "leader_hint": "Medido desde el centro de la casa. El tejado va de −15 a 15 m.",
+        "caption": "Corte de una casa con un tejado plano de 30 m de ancho. A trazos, la bola alrededor de la punta del rayo; grueso, su último salto. Azul es lo que la bola nunca alcanza; rojo, el tejado que toca. El zigzag de arriba es inventado.",
+        "current_tile": "Corriente del rayo",
+        "needed_tile": "Altura necesaria",
+        "needed_note": "para que la bola no toque el tejado",
+        "needed_none": "ninguna varilla colocada",
+        "needed_never": "Ninguna altura basta: el centro está demasiado lejos del borde",
+        "share_tile": "Caen en el tejado",
+        "catch_tile": "Ancho de captación",
+        "catch_note": "desde esta franja los rayos van a la casa o a las varillas",
+        "status": {
+          "rod": "Este rayo cae en una varilla.",
+          "edge": "Este rayo cae en el borde del tejado.",
+          "roof": "Este rayo cae en el tejado plano.",
+          "ground": "Este rayo cae en el suelo junto a la casa.",
+          "safe": "En este modelo ningún rayo así de fuerte o más fuerte llega al tejado mismo.",
+          "open": "De los rayos así de fuertes que van a la casa o a las varillas, en este modelo un {{share}} % aproximadamente cae en el tejado mismo.",
+          "few": "De los rayos así de fuertes que van a la casa o a las varillas, en este modelo menos del 1 % cae en el tejado mismo.",
+          "bare": "Sin varilla, todo rayo que va a la casa cae en el tejado."
+        }
+      },
+      "scene": {
+        "radius": "Distancia de salto: {{r}} m"
+      },
+      "chart": {
+        "axis": "% de los rayos a casa y varillas que caen en el tejado",
+        "across": "distancia de salto en m",
+        "caption": "Tantos caen en el tejado si en todas partes bajan igual de muchos rayos de la misma fuerza, con las varillas que usted ha elegido. A la izquierda los rayos débiles, a la derecha los fuertes. I a IV son los niveles de la norma."
+      },
+      "sweet": {
+        "trick": "El truco: el rayo fuerte es más fácil de captar que el débil. El fuerte salta lejos, su bola es grande y se queda apoyada en las varillas. El débil tiene que acercarse más. Su bola es pequeña y se hunde entre las varillas.",
+        "numbers": "En números: dos varillas de 3 m en los bordes del tejado están a 30 m una de otra. Una bola de 45 m se hunde 2,6 m entre ellas y no toca el tejado. Una de 20 m se hundiría 6,8 m. Se apoya en el tejado, y en el modelo cae en él alrededor del 13 % de estos rayos débiles. Con una tercera varilla en el centro son solo 1,5 m, y el tejado queda libre.",
+        "study": "También lo dicen cálculos más detallados: cuenta el borde. Para un edificio de 40 m por 40 m y 10 m de alto, un estudio de la TU Ilmenau llegó en 2022 a un 61 % de rayos captados con una varilla en el centro, y a más del 99 % con cables a lo largo de todo el borde del tejado."
+      },
+      "model": {
+        "leader": "El rayo baja de la nube casi siempre como un precursor de luz débil, en pasos de unos 50 m. Solo al final se decide qué alcanza: cuando su punta está lo bastante cerca de un objeto, salta el resto de una vez. Hasta dónde llega ese último salto se llama distancia de salto.",
+        "ball": "Todo lo que el rayo puede alcanzar ahora está en una bola alrededor de su punta. El modelo supone que baja en vertical y cae en lo primero que toca esa bola. Por eso los expertos la hacen rodar mentalmente sobre un edificio y lo llaman método de la esfera rodante. Donde la bola no llega está el espacio protegido.",
+        "current": "Cuanto más fuerte la corriente del rayo, más lejos salta. La fórmula es una aproximación a partir de observaciones. Según ella, a 20 m les corresponde una corriente de 2,9 kA. Un rayo negativo medio de 30 kA llegaría a 91 m, más de lo que permite aquí el control.",
+        "sag": "Entre dos varillas la bola se hunde. Si las varillas son más altas que esa profundidad, no toca el tejado que hay entre ellas.",
+        "sag_numbers": "Por eso una varilla más suele ayudar más que una más alta: con la mitad de distancia, la profundidad es solo una cuarta parte, más o menos.",
+        "reach": "A esta distancia del pie de una punta, la bola vuelve a tocar la superficie en la que está. Hasta ahí llega su sombra. La fórmula vale mientras la punta sea más baja que el radio de la bola.",
+        "attract": "¿Atrae la varilla el rayo? En este modelo solo porque hace la casa más alta: dos varillas de 3 m en los bordes ensanchan la franja de la que vienen los rayos del nivel III de 87 a 93 m, un 8 %.",
+        "after": "Captar es solo el principio. La corriente tiene que ir por cables a la tierra, y allí se extiende. Según el servicio meteorológico de EE. UU., esta corriente en el suelo es la que causa más muertes y heridas por rayo; es tanto más peligrosa cuanto más separados están los puntos en que un cuerpo toca el suelo. Por eso MeteoSuiza recomienda, en campo abierto y con rayos, ponerse en cuclillas, con los pies juntos y el menor contacto posible con el suelo, y no tumbarse.",
+        "car": "Las autoridades suizas aconsejan buscar refugio en un edificio o en el coche durante una tormenta. Por qué una envoltura de metal mantiene el rayo fuera lo muestra la jaula:",
+        "thunder": "Y por qué el rayo se acaba enseguida, pero el trueno no:"
+      },
+      "levels": {
+        "caption": "Los cuatro niveles de la norma IEC 62305-1. El nivel I es el más estricto: su bola es la más pequeña.",
+        "level": "Nivel",
+        "radius": "Radio de la bola",
+        "current": "Corriente mínima",
+        "share": "Rayos más fuertes"
+      },
+      "computed": {
+        "section": "Se calcula en un corte a través de las varillas. El tejado plano mide 30 m de ancho. Nada se simula paso a paso, todo sale de círculos y triángulos.",
+        "rest": "Aquí se detiene la punta si baja en el lugar x. Para cada punto de varillas, tejado y suelo que está a menos de r se calcula a qué altura lo toca la bola. Gana el valor más alto: ahí cae el rayo.",
+        "share": "La parte del tejado: el ancho desde el que los rayos van al tejado mismo, dividido por el ancho desde el que van a la casa o a las varillas. Se supone que en todas partes bajan igual de muchos, todos igual de fuertes.",
+        "left_out": "Falta mucho: la tercera dimensión, pues junto a una fila de varillas la bola se hunde más; los rayos que se ramifican o vienen de lado y alcanzan también las paredes; y todo lo que sigue a la caída, es decir, cables, toma de tierra y chispas dentro de la casa.",
+        "real": "También la bola misma es solo un modelo. Los expertos hablan de marcas de impacto a más o menos un metro de los lugares que toca. Y dice dónde puede caer un rayo, no con qué probabilidad. Por eso esta página no es un plano para una casa."
+      },
+      "symbols": {
+        "r": "distancia de salto, radio de la bola",
+        "I": "corriente máxima del rayo, en miles de amperios",
+        "p": "cuánto se hunde la bola entre las varillas",
+        "d": "distancia entre las dos varillas",
+        "a": "alcance de la sombra",
+        "t": "altura de la punta sobre la superficie",
+        "y": "altura de la punta del rayo sobre el suelo cuando la bola toca",
+        "x": "lugar donde baja el rayo",
+        "ti": "lugar y altura de un punto de varilla, tejado o suelo",
+        "s": "parte de los rayos que caen en el tejado mismo",
+        "broof": "ancho desde el que los rayos van al tejado mismo",
+        "b": "ancho de captación: desde el que los rayos van a la casa o a las varillas"
+      }
+    },
+    "checks": {
+      "cases": {
+        "lightningrod": {
+          "sag": {
+            "title": "Entre dos varillas: 2,57 m de profundidad",
+            "setting": "Bola de 45 m, dos varillas de 3 m, a 30 m una de otra.",
+            "reads": "La tabla de un fabricante de protección contra rayos da, para 30 m de distancia y un radio de 45 m, un hundimiento de 2,57 m.",
+            "why": "Comprueba cuánto cuelga la bola entre dos varillas, y con ello si bastan varillas de 3 m."
+          },
+          "dense": {
+            "title": "Tres varillas contra rayos débiles: 1,46 m",
+            "setting": "Bola de 20 m, tres varillas de 3 m, a 15 m una de otra.",
+            "reads": "La misma tabla da, para 15 m de distancia y un radio de 20 m, un hundimiento de 1,46 m.",
+            "why": "Comprueba a la vez el reparto de las varillas y la bola más pequeña: la tercera varilla aleja del tejado incluso los rayos del nivel I."
+          },
+          "single": {
+            "title": "Una sola varilla: la punta a 16,3 m",
+            "setting": "Bola de 60 m, casa de 6 m, en el centro una varilla de 10,4 m.",
+            "reads": "La tabla de la asociación alemana de electrotecnia (VDE) da, para un objeto de 6 m de alto cuyo borde está a 15 m de la varilla, en el nivel IV una punta a 16,3 m del suelo.",
+            "why": "Comprueba la protección del borde del tejado: la bola está en el suelo junto a la casa y se apoya a la vez en el borde y en la varilla."
+          },
+          "current": {
+            "title": "Distancia de salto de 60 m: 16 kA",
+            "setting": "Bola de 60 m, dos varillas de 3 m.",
+            "reads": "La norma asigna al nivel IV un radio de 60 m y una corriente mínima de 16 kA.",
+            "why": "Comprueba la fórmula entre corriente y distancia de salto. Da 15,7 kA; la norma redondea a números enteros."
+          },
+          "catch": {
+            "title": "Una casa sin varilla: 86,6 m de captación",
+            "setting": "Bola de 45 m, casa de 10 m, ninguna varilla.",
+            "reads": "La fórmula de la VDE dice a qué distancia de un objeto alto la bola toca el suelo.",
+            "why": "Comprueba cuánto suelo cubre la casa a su lado. En este valor se basan todos los porcentajes.",
+            "step": "Con una altura de 10 m y un radio de 45 m la fórmula da 28,3 m. A ambos lados del tejado de 30 m de ancho son 86,6 m."
+          },
+          "slip": {
+            "title": "Entre las varillas: 4,8 %",
+            "setting": "Bola de 30 m, dos varillas de 3 m en una casa de 10 m.",
+            "reads": "La misma fórmula dice hasta dónde llega la sombra de una varilla en el tejado y hasta dónde la de casa y varilla en el suelo.",
+            "why": "Comprueba la parte de los rayos que caen en el tejado mismo: en el nivel II es todavía una franja estrecha en el centro.",
+            "step": "Cada varilla cubre 13,08 m de tejado. De 30 m quedan abiertos 3,85 m. Casa y varilla juntas miden 13 m y cubren el suelo hasta 24,72 m; con el tejado, el ancho de captación es de 79,44 m. 3,85 dividido por 79,44 es 4,8 %."
+          }
+        }
+      },
+      "symbols": {
+        "lightningrod_p": "hundimiento de la bola",
+        "lightningrod_r": "radio de la bola",
+        "lightningrod_d": "distancia entre las varillas",
+        "lightningrod_H": "altura necesaria de la punta sobre el suelo",
+        "lightningrod_A": "distancia del borde del tejado a la varilla",
+        "lightningrod_h": "altura de la casa",
+        "lightningrod_I": "corriente máxima del rayo",
+        "lightningrod_b": "ancho de captación",
+        "lightningrod_B": "ancho del tejado",
+        "lightningrod_a": "sombra de una punta de esa altura",
+        "lightningrod_t": "altura de una varilla sobre el tejado",
+        "lightningrod_T": "altura de casa y varilla juntas",
+        "lightningrod_s": "parte de los rayos que caen en el tejado"
+      }
+    }
+  }
+}

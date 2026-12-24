@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "reaction": {
+      "at": {
+        "dish": "Egy főzőpohárban átlátszó folyadékot kevernek, benne oldott festékkel. Piros. Hirtelen kékre vált, aztán lassan újra pirosra – és néhány perccel később megint kékre, magától, újra meg újra, sokáig.",
+        "layer": "Vékony rétegben lapos csészébe öntve ugyanez a folyadék többet tesz: egyes pontokból kék gyűrűk indulnak, és ahol kettő találkozik, eltűnnek. Ahol egy gyűrű megszakad, a végei spirálokká csavarodnak. A kémiaóra klasszikusa."
+      },
+      "play": {
+        "title": "A kevert főzőpohár",
+        "hint": "Állítsa be az f tényezőt, és figyelje a színt és alatta a két koncentrációt: megnyugszik a pohár, vagy tovább váltakozik?",
+        "view": "A főzőpohár oldalról, a folyadék színe az oxidált katalizátor arányát mutatja",
+        "caption": "Piros: a katalizátor redukált. Kék: oxidált.",
+        "clock": "{{min}} perc",
+        "speed_60": "Egy perc másodpercenként",
+        "speed_240": "Négy perc másodpercenként",
+        "f": "f tényező",
+        "f_hint": "Mennyi bromidot képez a lassú lépés minden katalizátorionra, amelyet visszaredukál: a reakció fékje.",
+        "regime_flashing": "Tovább váltakozik: piros, egy kék villanás, lassan újra piros – a nyugvó elegy instabil.",
+        "regime_starting": "A nyugvó elegy instabil, de csak éppen: a lengés olyan lassan nő, hogy 25 perc alatt nem villan fel kétszer.",
+        "regime_resting_red": "Megnyugszik és piros marad: a nyugvó elegy stabil, a katalizátor redukált.",
+        "regime_resting_blue": "Megnyugszik és kék marad: a nyugvó elegy stabil, a katalizátor oxidált."
+      },
+      "figures": {
+        "growth": "A sajátértékek legnagyobb valós része",
+        "low": "Váltakozik f = értéktől",
+        "high": "Váltakozik f = értékig",
+        "period": "Kékre vált minden"
+      },
+      "chart": {
+        "x": "HBrO₂ (x)",
+        "z": "Oxidált katalizátor (z)",
+        "amount": "Mennyiség, skálázva",
+        "time": "Idő",
+        "growth": "A sajátértékek legnagyobb valós része",
+        "f": "f tényező"
+      },
+      "layer": {
+        "title": "A vékony réteg",
+        "hint": "Koppintson a csészébe, hogy oxidáljon egy pontot. Húzza át az ujját egy kék hullámon, hogy letöröljön belőle egy részt, és figyelje a végeit.",
+        "view": "A vékony réteg kerek csészéjében, felülről",
+        "caption": "Minden cella számolva: koppintás hullámot indít, húzás töröl.",
+        "fresh": "Friss réteg"
+      },
+      "model": {
+        "intro": "A bromát savas közegben oxidálja a malonsavat, és egy katalizátor – a ferroin, redukáltan piros, oxidáltan kék – közben elektronokat visz tovább. Field és Noyes a mechanizmust öt lépésre rövidítette: ez az Oregonator. A HBrO₂ önmagát szaporítja, és oxidálja a katalizátort. Az oxidált katalizátort a malonsav visszaredukálja, és közben bromid szabadul fel, amely elpusztítja a HBrO₂-t. A fék későn jön, és a reakció leng.",
+        "equations": "A bromid gyors, ezért stacionárius értékére állítjuk (Tyson és Fife). Két egyenlet marad: a HBrO₂ magától nő, és az oxidált katalizátorral arányosan pusztul; a katalizátor követi a HBrO₂-t, és visszaredukálódik.",
+        "scales": "A léptékek Field sebességi állandóiból és koncentrációiból jönnek: ε = 0,00992, q = 0,0000762, és egy τ 50 s. Az f tényező a gomb.",
+        "rest": "Az elegynek egy nyugalmi állapota van: z egyenlő x-szel, x pedig egy másodfokú egyenlet pozitív gyöke.",
+        "eigen": "Hogy az elegy ott maradhat-e, azt a Jacobi-mátrix dönti el a nyugalmi állapotban: nyoma, T és determinánsa, D adja a két sajátértéket.",
+        "edges": "D minden f-re pozitív. Így T dönt: ahol pozitív, minden kis eltérés nő, és az elegy nem nyugodhat – leng. Field számaival ez f = 0,505 és f = 2,397 között áll fenn, ahol egy komplex sajátérték-pár átlépi a képzetes tengelyt (Hopf). Minél lassabb a szerves lépés, annál szélesebb a tartomány, a 0,5 < f < 1 + √2 felé. f = 1-nél mindkét sajátérték valós és pozitív: az eltérés azonnal nő, a nagyobbik τ-nként 96-tal.",
+        "left": "Kimarad: a bromid saját üteme. Field számaival nem sokkal gyorsabb a katalizátornál, és a teljes három egyenlet 4 %-kal lassabban leng, 7,74 τ-nként 7,45 helyett. Kimarad továbbá: a katalizátor teljes mennyisége (z-t nem korlátozza), az órák alatt elfogyó anyagok és a pohár feletti levegő."
+      },
+      "computed": {
+        "step": "Implicit Euler: minden lépés a végén vett sebességekkel számol. x₁ + q-val szorozva ez egy x₁-ben harmadfokú egyenlet, pontosan egy pozitív gyökkel, amelyet a Newton-módszer felülről talál meg.",
+        "stiff": "Az egyenletek merevek: az alsó ágon x akár 180 000-szer gyorsabban áll be, mint ahogy z változik. A Runge–Kutta ott csak 1,5·10⁻⁵ τ alatti lépésekkel maradna stabil. Az implicit Euler bármilyen lépésnél stabil, és 2,5·10⁻⁴ τ-t lép; csak elsőrendű, ezért periódusa 1,2·10⁻⁴-del rövidebb.",
+        "layer": "A vékony réteg: ugyanaz a reakció mind a 100 × 100 cellában, 0,4 távolságra, x és z a négy szomszéd felé terjed, mindkettő egyformán gyorsan. Minden 0,03 τ-s lépés előbb terjeszt, aztán reagál, implicit módon, mint a pohárban.",
+        "layer_left": "A rétegnek saját számai vannak: ε = 0,05, q = 0,002 és f = 2,5, a felső határán túl, hogy nyugodjon, amíg egy pontot nem oxidálnak. Field ε-jával a frontok még meredekebbek lennének, és sokkal finomabb rács kellene. Kimarad: a réteg mélysége, a fölötte lévő levegő, a buborékok; a hullámok sem térben, sem időben nem méretarányosak."
+      },
+      "sweet": {
+        "intro": "A trükk a nyugalmi állapot sajátértékeiben rejlik. Ahol a nagyobbiknak pozitív a valós része, az elegy nem nyugodhat: minden apró eltérés addig nő, amíg be nem futja a nagy hurkot – egy kék villanás, lassú piros, egy villanás.",
+        "unstable": "f = {{f}}-nél a nagyobb valós rész {{re}} τ-nként: a nyugvó elegy instabil, és a pohár {{period}} percenként kékre vált.",
+        "slow": "f = {{f}}-nél a nagyobb valós rész csak {{re}} τ-nként: instabil, de a lengés túl lassan nő ahhoz, hogy a mutatott 25 perc alatt kétszer felvillanjon.",
+        "stable": "f = {{f}}-nél a nagyobb valós rész {{re}} τ-nként: minden eltérés lecseng, és a pohár nyugszik.",
+        "loop": "Maga a hurok kémia: a HBrO₂ önmagát termeli, gyorsan; a katalizátor lassan követi (ε kicsi); és a bromid, amely megállítja, csak akkor jön, amikor a katalizátor visszaredukálódik – későn."
+      },
+      "symbols": {
+        "x": "HBrO₂, skálázva",
+        "z": "az oxidált katalizátor, skálázva",
+        "f": "a tényező: bromid visszaredukált katalizátorionként",
+        "eps": "mennyivel lassabb a katalizátor a HBrO₂-nél",
+        "q": "a bromid saját lépésének súlya",
+        "tau": "idő, skálázva",
+        "t": "idő",
+        "ab": "bromát és malonsav",
+        "XZ": "HBrO₂ és az oxidált katalizátor",
+        "k": "az öt lépés sebességi állandói",
+        "rest": "a nyugalmi állapot",
+        "lambda": "egy sajátérték",
+        "TD": "a Jacobi-mátrix nyoma és determinánsa",
+        "ab_j": "milyen gyorsan felel x az x és a z változására",
+        "h": "a lépés",
+        "x0": "az állapot a lépés előtt",
+        "x1": "az állapot utána",
+        "R": "a HBrO₂ reakciósebessége",
+        "laplace": "a terjedés a cellák között",
+        "u": "x vagy z az i, j cellában",
+        "delta": "a cellák távolsága"
+      }
+    },
+    "checks": {
+      "cases": {
+        "reaction": {
+          "rates": {
+            "title": "A sebességi egyenletek, ahogy közölték",
+            "setting": "f = 1 tényező, ahogy az oldal nyílik; egy elegy 0,1 mM HBrO₂-vel és 1 mM oxidált katalizátorral, egy 10⁻⁹ τ-s implicit Euler-lépés.",
+            "reads": "Field és Noyes tömeghatás-sebességei: d[X]/dt = k₁AY − k₂XY + k₃AX − 2k₄X², a bromiddal (Y) a stacionárius értékén, ahol d[Y]/dt = 0.",
+            "why": "Egyszerre ellenőrzi a skálázást, Field sebességi állandóit és a két egyenletre rövidítést: 1,436·10⁻⁴ mol/(l·s) mindkét úton. A lépés sebessége a végén vett, 5·10⁻⁸-nal odébb.",
+            "step": "Az első forrás adja a sebességi egyenleteket, a második és harmadik a skálázást és Field számait, a negyedik a bromid stacionárius értékét skálázott alakban. Itt dY/dt = 0-t kézzel oldjuk meg Y-ra, Y = ½·f·k_c·B·Z/(k₁A + k₂X), és a számítómotor skálázott sebességét X = x·k₃A/(2k₄) és t = τ/(k_c·B) segítségével számoljuk vissza."
+          },
+          "resting": {
+            "title": "A felső határon túl az elegy nyugszik",
+            "setting": "f = 3 tényező; a pohár nyugalmi állapotából, meglökve, a mutatott 25 perc végén leolvasva.",
+            "reads": "Nyugalomban mindkét egyenlet megáll: z = x és x(1 − x) = f·x(x − q)/(x + q), tehát x² + (f + q − 1)x − q(1 + f) = 0.",
+            "why": "Ellenőrzi, hogy az időhurok nyugalmi állapota az egyenleteké: x = 1,524·10⁻⁴, piros. A lökés lecsengett; a 4·10⁻¹³ kerekítés.",
+            "step": "A forrás adja a két egyenletet; mindkét sebességet nullára állítva marad a másodfokú egyenlet, a szokásos képlettel megoldva."
+          },
+          "growth": {
+            "title": "Egy kis eltérés a sajátértékkel nő",
+            "setting": "f = 2,3 tényező, épp a felső határon belül; a nyugalmi állapot 10⁻⁷-nel meglökve, úgy számolva, mint az oldalon, az első két maximumnál leolvasva.",
+            "reads": "A nyugalmi állapot közelében egy eltérés e^(Re λ·τ) szerint nő, λ = (T ± √(T² − 4D))/2 a Jacobi-mátrix nyomából és determinánsából; itt a pár komplex, tehát Re λ = T/2.",
+            "why": "A Jacobi-mátrixot az időhurokkal ellenőrzi: kézzel 2,873 τ-nként, a hurokban 2,863. A 3,5·10⁻³ az implicit Euler saját csillapítása egy forgó eltérésen, h·(Im²λ − Re²λ)/2 τ-nként.",
+            "step": "Az első forrás adja az egyenleteket, a második egy 2×2-es mátrix sajátértékeit, a harmadik azt, hogy a nullát átlépő komplex pár a határ. A Jacobi-mátrixot kézzel számoljuk a nyugalmi állapotban (z = x): T = a − 1 és D = −a − b, a és b úgy, mint az oldalon."
+          },
+          "edge": {
+            "title": "Ahol a váltakozás véget ér",
+            "setting": "Ahogy az oldal nyílik, k_c = 1/(M·s); a „Váltakozik f = értékig” mezőről leolvasva.",
+            "reads": "A határon a komplex pár valós része átmegy a nullán: a T nyom eltűnik. f-et a nyugalmi állapoton át kiküszöbölve T = 0 ebből lesz: 2x³ − (1 − ε + 2q)x² + 2q(1 − q)x + (1 − ε)q² = 0.",
+            "why": "Az oldal által megadott határt egy második úton ellenőrzi: a számítómotor f-ben felezi T-t, ez az ellenőrzés x-ben megoldja a harmadfokú egyenletet, és visszaszámolja f-re. 2,3965 mindkét úton.",
+            "step": "A források szerint a határok Hopf-pontok, ahol egy komplex pár valós része átlépi a nullát. z = x és a nyugalmi állapotból vett f = (1 − x)(x + q)/(x − q) mellett T = 0 a fenti harmadfokú egyenlet; q feletti legkisebb gyöke a felső határ."
+          },
+          "limit": {
+            "title": "Egy lassú szerves lépés határesete",
+            "setting": "Nem az oldalon: k_c Field értékének milliomod része, így ε 10⁻⁸.",
+            "reads": "k_c → 0 esetén az instabilitás tartománya a 0,5 < f < 1 + √2 felé tart.",
+            "why": "A határt a határesetében ellenőrzi: 2,4135 az 1 + √2 = 2,4142-vel szemben. A forrás határesete q-t is nullához viszi; Field 7,6·10⁻⁵-ös q-ja a határt 3,1·10⁻⁴-nel lejjebb tartja."
+          },
+          "period": {
+            "title": "Kék 6,2 percenként",
+            "setting": "f = 1 tényező, ahogy az oldal nyílik; az utolsó köz két villanás között az oldal által mutatott 25 percben.",
+            "reads": "Field két egyenlete az ő számaival, az ellenőrzés saját implicit Eulerével számolva 10⁻³ és 5·10⁻⁴ τ lépéssel, és nulla lépésre extrapolálva: 2·T(h/2) − T(h).",
+            "why": "Az oldal által megadott periódust és annak lépését ellenőrzi: 6,2065 perc extrapolálva, 6,2057 az oldalon. Az implicit Euler elsőrendű, és az oldal lépésénél 1,2·10⁻⁴-del rövidebb.",
+            "step": "A források adják az egyenleteket, Field számait és τ = k_c·B·t-t, így egy τ 50 s. Egyetlen forrás sem adja meg a periódust ezekkel a számokkal; itt számoljuk és extrapoláljuk."
+          }
+        }
+      },
+      "symbols": {
+        "reaction_X": "HBrO₂",
+        "reaction_Y": "bromid",
+        "reaction_Z": "az oxidált katalizátor",
+        "reaction_AB": "bromát és malonsav",
+        "reaction_k": "a lépések sebességi állandói",
+        "reaction_f": "az f tényező",
+        "reaction_t": "idő",
+        "reaction_x": "HBrO₂, skálázva",
+        "reaction_z": "az oxidált katalizátor, skálázva",
+        "reaction_q": "a bromid saját lépésének súlya",
+        "reaction_eps": "mennyivel lassabb a katalizátor a HBrO₂-nél",
+        "reaction_lambda": "a Jacobi-mátrix egy sajátértéke nyugalomban",
+        "reaction_TD": "nyoma és determinánsa",
+        "reaction_kc": "a szerves lépés sebességi állandója",
+        "reaction_period": "a periódus",
+        "reaction_h": "a lépés",
+        "reaction_tau": "idő, skálázva"
+      }
+    }
+  }
+}

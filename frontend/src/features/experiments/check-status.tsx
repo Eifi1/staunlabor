@@ -5,7 +5,7 @@ import { useCurrentUser } from "@eifi1/ui-kit/accounts";
 import { accounts } from "@/shared/api/accounts";
 import { useLocale } from "@/shared/i18n/index";
 import { CHECKS_ANCHOR } from "./check-section";
-import { checkCases, checkedOn, useCheckVerdict, useChecks } from "./checks";
+import { checkedOn, useCheckVerdict, useChecks } from "./checks";
 import type { Exhibit } from "./exhibits";
 
 /** An admin's "checked" and "take it back", for an exhibit with cases. Only
@@ -41,13 +41,12 @@ function AdminVerdict({ exhibit, checked }: { exhibit: Exhibit; checked: boolean
  * a bare `YYYY-MM-DD`, which the kit's `formatDate` reads as the calendar day
  * it names in every time zone.
  */
-export function CheckStatus({ exhibit }: { exhibit: Exhibit }) {
+export function CheckStatus({ exhibit, hasCases }: { exhibit: Exhibit; hasCases: boolean }) {
   const { t } = useTranslation();
   const locale = useLocale();
   const checks = useChecks();
   const signedIn = accounts.useSession((session) => session.user !== null);
   const day = checkedOn(checks.data, exhibit);
-  const hasCases = checkCases(exhibit).length > 0;
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm">
       {day ? (

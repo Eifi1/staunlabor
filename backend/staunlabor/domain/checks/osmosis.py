@@ -14,7 +14,7 @@ skin, its volume and the part that takes no share in the osmosis (0.46; not wate
 on their cholesterol, so 4.45 is the middle of a window, not an average.
 
 The page draws the browser port (``simulate/osmosis.ts``), held to this engine by
-``engine-cases.json``. The expected values are the sources' numbers or their formulas worked
+``simulate/cases``. The expected values are the sources' numbers or their formulas worked
 by hand, never the engine's.
 """
 

@@ -10,7 +10,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { act, fireEvent, screen, waitFor } from "@testing-library/react";
 import { E, legends, mockExperiments } from "@/test/experiments";
 import { renderWithProviders } from "@/test/render";
-import { checkCases } from "./checks";
+import { CHECKS } from "./checks/stack";
 import { StackPage, StackPreview } from "./stack-page";
 import { useTried } from "./tried";
 
@@ -45,7 +45,7 @@ describe("the floating ring magnets", () => {
     expect(screen.getByRole("img", { name: S.view_chart })).toBeInTheDocument();
     expect(await screen.findByRole("img", { name: S.view_trick })).toBeInTheDocument();
     // Four in the model, two in how it is computed, and each check case's.
-    expect(checkCases("stack")).toHaveLength(5);
+    expect(CHECKS.cases).toHaveLength(5);
     expect(legends()).toHaveLength(6 + 5);
     expect(status()).toBe(spread(places.top, "27.4", "2.04", places.bottom, "13.4"));
     expect(screen.getByText(S.sweet.numbers)).toBeInTheDocument();

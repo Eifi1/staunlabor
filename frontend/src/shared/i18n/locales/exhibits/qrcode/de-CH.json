@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "qrcode": {
+      "at": {
+        "code": "Vor Ihnen liegt ein QR-Code, und jemand hat Kaffee darauf verschüttet. Das Lesegerät, etwa ein Handy, liest ihn trotzdem und zeigt den ganzen Text. Fehlt zu viel, zeigt es nichts.",
+        "play": "Ziehen Sie den Fleck über den Code, und machen Sie ihn grösser. Schreiben Sie einen eigenen Text hinein. Wo stört der Fleck am wenigsten, und wo genügt schon ein kleiner?"
+      },
+      "view_code": "Ein QR-Code mit einem Fleck, daneben seine 44 Bytes und darunter, was das Lesegerät liest",
+      "view_line": "Sechs Punkte einer Geraden, einige davon weg oder falsch, und die Gerade, die das Lesegerät findet",
+      "view_levels": "Die vier Stufen: wie viele der 44 Bytes den Text tragen und wie viele prüfen",
+      "view": {
+        "text": "{{n}} Bytes Text",
+        "checks": "{{n}} Prüfbytes",
+        "reads": "Das Lesegerät liest:"
+      },
+      "play": {
+        "title": "Fleck auf dem Code",
+        "hint": "Ziehen Sie den Fleck, oder tippen Sie auf eine Stelle. Die Stufen L, M, Q und H haben immer mehr Reserve.",
+        "caption": "Rechts die 44 Bytes, je acht Kästchen des Codes. Mit Kreuz: falsch gelesen. Mit braunem Rand: berührt, aber noch richtig, weil unter dem Fleck nur dunkle Kästchen liegen. Ein roter Rahmen im Code zeigt eine Ecke, die nicht mehr zu erkennen ist.",
+        "restart": "Zurück zum Start",
+        "level": "Stufe der Fehlerkorrektur",
+        "radius": "Radius des Flecks",
+        "radius_hint": "In Kästchen des Codes. Der ganze Code ist 25 Kästchen breit.",
+        "largest": "So gross wie hier möglich",
+        "x": "Fleck quer",
+        "x_hint": "Wo die Mitte des Flecks liegt, in Kästchen vom linken Rand des Codes.",
+        "y": "Fleck nach unten",
+        "y_hint": "Wo die Mitte des Flecks liegt, in Kästchen vom oberen Rand des Codes.",
+        "known": "Das Lesegerät weiss, wo der Fleck liegt",
+        "known_hint": "Dann gelten alle berührten Bytes als verloren statt vielleicht falsch.",
+        "text": "Text im Code",
+        "text_hint": "Höchstens {{most}} Zeichen, ohne Umlaute und Akzente. So viele passen auch in Stufe H.",
+        "share_tile": "Bedeckt",
+        "share_note": "{{n}} von {{all}} Kästchen",
+        "hit_tile": "Bytes berührt",
+        "wrong_tile": "Bytes falsch",
+        "limit_tile": "Falsche, die es heilt",
+        "limit_known_tile": "Verlorene, die es ersetzt",
+        "status": {
+          "read": "Gelesen. Falsche Bytes: {{n}}. Heilen kann das Lesegerät hier bis zu {{limit}}.",
+          "read_known": "Gelesen. Verlorene Bytes: {{n}}. Ersetzen kann das Lesegerät hier bis zu {{limit}}.",
+          "empty": "Gelesen, aber es steht kein Text im Code.",
+          "refused": "Nicht mehr zu lesen. Falsche Bytes: {{n}}. Heilen könnte das Lesegerät hier höchstens {{limit}}.",
+          "refused_known": "Nicht mehr zu lesen. Verlorene Bytes: {{n}}. Ersetzen könnte das Lesegerät hier höchstens {{limit}}.",
+          "corner": "Nicht zu lesen: Es sind nicht mehr alle drei Ecken zu erkennen. Ohne sie findet das Lesegerät den Code gar nicht erst.",
+          "format": "Nicht zu lesen: Die Angabe der Stufe steht zweimal im Code, und beide Stellen sind verdorben.",
+          "misread": "Falsch gelesen: So viele Bytes sind falsch, dass das Lesegerät einen anderen Text herausbekommt."
+        }
+      },
+      "line": {
+        "title": "Dasselbe mit zwei Zahlen",
+        "hint": "Zwei Zahlen a und b reisen als sechs Punkte einer Geraden. Tippen Sie auf einen Punkt: Er ist weg, dann falsch, dann wieder richtig.",
+        "caption": "Das Lesegerät sucht die Gerade, die durch die meisten Punkte geht. Ein Ring zeigt, wo nach dieser Geraden ein verlorener oder falscher Punkt hingehört.",
+        "restart": "Alle Punkte wieder richtig",
+        "point": "Punkt {{x}}: {{state}}",
+        "marks": {
+          "right": "richtig",
+          "gone": "weg",
+          "wrong": "falsch"
+        },
+        "a": "Erste Zahl a",
+        "a_hint": "Wie hoch die Gerade beginnt, einen Schritt vor dem ersten Punkt.",
+        "b": "Zweite Zahl b",
+        "b_hint": "Um wie viel die Gerade von Punkt zu Punkt steigt.",
+        "status": {
+          "read": "Das Lesegerät findet a = {{a}} und b = {{b}}. Das stimmt.",
+          "refused": "Keine Gerade passt gut genug. Das Lesegerät gibt auf.",
+          "misread": "Das Lesegerät findet a = {{a}} und b = {{b}}. Das ist falsch, und es merkt es nicht."
+        },
+        "gone_tile": "Punkte weg",
+        "off_tile": "Punkte falsch",
+        "used_tile": "Verbraucht",
+        "used_note": "von {{n}}; ein falscher Punkt zählt doppelt"
+      },
+      "levels": {
+        "row": "{{text}} + {{checks}} Bytes: heilt {{wrong}} falsche oder {{lost}} verlorene",
+        "caption": "Die vier Stufen eines Codes dieser Grösse. Vorne die Bytes für den Text, hinten die Prüfbytes. Verloren heisst: Das Lesegerät weiss, welche Bytes fehlen. Der Kreis zeigt die Stufe oben."
+      },
+      "sweet": {
+        "answer": "Man liest es nicht, man rechnet es aus. In Stufe H tragen nur 16 der 44 Bytes den Text. Die anderen 28 sind aus ihnen berechnet, und zwar so, dass je 16 beliebige Bytes alle übrigen festlegen. Es ist wie mit zwei Punkten: Wer sie kennt, kennt die ganze Gerade.",
+        "twice": "Das Lesegerät weiss aber nicht, wo der Fleck liegt. Es sieht nur hell oder dunkel, und ein falsches Byte sieht aus wie ein richtiges. Darum kostet jedes falsche Byte zwei Prüfbytes: eines für den Ort und eines für den Wert. So heilt Stufe H 14 falsche Bytes von 44, knapp ein Drittel. Wüsste es den Ort, wären es 25; drei Prüfbytes behält die Norm dann als Sicherheit zurück.",
+        "third": "Ein Drittel der Bytes ist nicht ein Drittel des Bildes. Am Startplatz darf der runde Fleck in diesem Modell 15 % des Bildes bedecken, am besten Platz, den wir fanden, 26 %. Mitten auf einer der drei Ecken genügen gut 3 %, an ihrem Rand schon weniger als 1 %, und nichts geht mehr. Dort ist kein Text, aber ohne sie findet das Lesegerät den Code nicht.",
+        "hamming": "Wie man ein einziges falsches Bit unter sieben findet, zeigt:",
+        "barcode": "Ein Strichcode merkt nur, dass etwas falsch ist, und heilt nichts:"
+      },
+      "model": {
+        "intro": "Dieser QR-Code hat 25 mal 25 Kästchen. Die drei Ecken, die Hilfslinien und die Angabe der Stufe brauchen einen Teil davon. Für die Nachricht bleiben {{modules}} Kästchen, das sind 44 Bytes zu je acht. Ein Byte ist eine Zahl von 0 bis 255. Der Fleck gilt hier als dunkel. Ein Byte wird also falsch, sobald er eines seiner hellen Kästchen bedeckt.",
+        "line": "Das ist die Idee mit zwei Zahlen. Sie werden zu einer Geraden, und verschickt werden sechs ihrer Punkte. Zwei davon genügen, um die Gerade wiederzufinden. Die anderen vier sind Reserve.",
+        "rule": "So viel darf fehlen. Ein Byte, das verloren ist und dessen Ort man kennt, kostet ein Prüfbyte. Ein falsches, von dem niemand etwas weiss, kostet zwei. Bei der Geraden ist d = 4 und p = 0.",
+        "rule_numbers": "In Stufe H ist d = 28 und p = 0. Das gibt 14 falsche Bytes, 31.8 % aller 44. In Stufe L ist d = 10 und p = 2, also 4. Sind die Orte bekannt und geht mehr als die Hälfte der Prüfbytes dafür weg, verlangt die Norm p = 3. Dann dürfen in Stufe H 25 Bytes fehlen.",
+        "field": "Der QR-Code rechnet mit Bytes, und jedes Ergebnis soll wieder ein Byte sein. Darum gelten eigene Regeln. Addiert wird Bit für Bit: Gleiche geben 0, verschiedene 1. Abziehen ist dasselbe. Beim Malnehmen wird, was über acht Bits hinausragt, mit der zweiten Regel zurückgefaltet. Teilen geht immer auf, nur durch null nicht.",
+        "word": "So entstehen die Prüfbytes. Die Bytes des Textes sind die Koeffizienten eines Polynoms m. Dahinter kommt Platz für d weitere Bytes, und dorthin kommt der Rest beim Teilen durch g. So lässt sich das ganze Wort c ohne Rest durch g teilen.",
+        "values": "Beim Lesen setzt man in das gelesene Wort dieselben d Zahlen ein. Ist alles richtig, kommt jedes Mal null heraus. Sonst hängen die Werte S nur noch von den Fehlern ab, denn der Text gibt null. Aus d Werten findet man die Orte und die Grössen der Fehler, je Fehler zwei Unbekannte.",
+        "elsewhere": "Irving Reed und Gustave Solomon beschrieben solche Codes 1960. Mit der CD kamen sie 1982 in die Haushalte. Den QR-Code entwickelte die Firma Denso Wave 1994 für Autoteile."
+      },
+      "computed": {
+        "reader": "Die Seite schreibt einen echten QR-Code der Grösse 2 und liest ihn nach den Regeln der Norm: Ecken suchen, Stufe lesen, 44 Bytes einsammeln, Fehler heilen, Text ausgeben. Das freie Leseprogramm ZXing kam am Startplatz fast bis zum selben Radius, an einem anderen Platz gab es früher auf. Halten Sie ruhig auch Ihr Handy davor.",
+        "locator": "Dieses Polynom wird genau dort null, wo ein Byte falsch ist. Das Verfahren von Berlekamp und Massey findet das kürzeste, das zu den Werten S passt. Danach gibt eine Formel von Forney an, was an jeder Stelle zu ändern ist. Am Ende wird geprüft, ob nun überall null herauskommt.",
+        "corners": "Für die Ecken gilt hier eine Regel dieser Seite: Eine Ecke gilt als gefunden, solange ihr Muster aus 1, 1, 3, 1 und 1 Kästchen noch in einer Zeile und in einer Spalte durch ihre Mitte steht. Die Norm nennt das Muster, sagt aber nicht, wie viel davon fehlen darf. Echte Leseprogramme können anders entscheiden.",
+        "left_out": "Weggelassen ist die Kamera: Das Bild ist flach, scharf und gleichmässig hell. Damit keine grossen Flächen entstehen, kehrt jeder QR-Code einen Teil seiner Kästchen nach einem Muster um. Die Norm probiert acht Muster und nimmt das beste. Hier ist es immer dasselbe, lesbar bleibt der Code so auch."
+      },
+      "symbols": {
+        "ab": "die beiden Zahlen, die reisen",
+        "x": "Nummer des Punkts",
+        "y": "Höhe des Punkts, die verschickte Zahl",
+        "e": "verlorene Bytes, deren Ort bekannt ist",
+        "t": "falsche Bytes an unbekanntem Ort",
+        "d": "Zahl der Prüfbytes",
+        "p": "Prüfbytes, die nur einen hoffnungslosen Fall anzeigen sollen",
+        "uv": "zwei Bytes",
+        "xor": "entweder das eine oder das andere, nicht beide",
+        "alpha": "das Byte 2; seine Potenzen durchlaufen alle Bytes ausser 0",
+        "g": "das Polynom, durch das geteilt wird, bei jedem Code derselben Stufe gleich",
+        "c": "das ganze Wort, 44 Bytes",
+        "m": "die Bytes des Textes als Polynom",
+        "z": "die Veränderliche; ihr Exponent nummeriert die Bytes",
+        "mod": "Rest beim Teilen",
+        "S": "Wert des gelesenen Worts an der Stelle α hoch i",
+        "r": "das gelesene Wort als Polynom",
+        "ej": "Fehler des Bytes j, null, wo es richtig ist",
+        "j": "Nummer eines falschen Bytes, vom Ende gezählt",
+        "Lambda": "Polynom, das die Orte der Fehler nennt"
+      }
+    },
+    "checks": {
+      "cases": {
+        "qrcode": {
+          "low": {
+            "title": "Vier falsche Bytes in Stufe L",
+            "setting": "Stufe L, Fleck mit Radius 2.5.",
+            "reads": "Die Norm rechnet diesen Fall vor: 10 Prüfbytes, 2 davon zurückgehalten, bleiben 8 für 4 Fehler.",
+            "why": "Prüft die Regel samt den zurückgehaltenen Prüfbytes. Ohne sie wären es 5."
+          },
+          "quarter": {
+            "title": "Ein Viertel in Stufe Q",
+            "setting": "Stufe Q, der Fleck wie am Anfang.",
+            "reads": "Denso Wave: Von 200 Bytes lassen sich 50 heilen, also 25 %. Das entspricht Stufe Q.",
+            "why": "Prüft, dass auch die 44 Bytes hier ein Viertel Fehler vertragen: 11."
+          },
+          "modules": {
+            "title": "Kästchen für die Nachricht",
+            "setting": "Der Code ohne Fleck.",
+            "reads": "Tabelle 1 der Norm: Von 25 mal 25 Kästchen gehen 235 für die festen Muster ab und 31 für die Angabe der Stufe.",
+            "why": "Zählt die Kästchen nach, die im gezeichneten Code übrig bleiben: 359, also 44 Bytes und 7 Kästchen Rest."
+          },
+          "thirty": {
+            "title": "Rund 30 % in Stufe H",
+            "setting": "Stufe H, Fleck mit Radius 5.7 am Startplatz.",
+            "reads": "Tabelle 8 der Norm: Stufe H heilt ungefähr 30 %.",
+            "why": "Lässt den Fleck wirklich 14 der 44 Bytes verderben und liest den Text trotzdem: 31.8 %. Die Norm rundet."
+          },
+          "told": {
+            "title": "Wenn der Ort bekannt ist",
+            "setting": "Stufe H, Fleck mit Radius 7.9, und das Lesegerät weiss, wo er liegt.",
+            "reads": "Die Norm: e + 2t ≤ d − p, mit p = 3, sobald mehr als die Hälfte der Prüfbytes für verlorene Bytes weggeht.",
+            "why": "Lässt 25 der 44 Bytes verloren gehen und liest den Text trotzdem. Das sind fast doppelt so viele wie ohne den Hinweis.",
+            "step": "Ohne unbekannte Fehler ist t = 0. Mit d = 28 und p = 3 bleibt e ≤ 25, geteilt durch 44 sind das 56.8 %."
+          },
+          "two_points": {
+            "title": "Zwei Punkte genügen",
+            "setting": "Die Zahlen 4 und 4, nur die Punkte 2 und 5 kommen an.",
+            "reads": "Reed und Solomon (nach Wikipedia): Der Leser bildet aus je k der n Werte das Polynom. Hier ist k = 2.",
+            "why": "Prüft, dass zwei von sechs Punkten beide Zahlen zurückgeben. Gezeigt ist b.",
+            "step": "Punkt 2 hat die Höhe 12, Punkt 5 die Höhe 24. Auf drei Schritte steigt die Gerade um 12, also um 4 je Schritt. Dann ist a = 12 − 2 · 4 = 4."
+          }
+        }
+      },
+      "symbols": {
+        "qrcode_t": "falsche Bytes an unbekanntem Ort",
+        "qrcode_d": "Zahl der Prüfbytes",
+        "qrcode_p": "Prüfbytes, die nur einen hoffnungslosen Fall anzeigen sollen",
+        "qrcode_e": "verlorene Bytes, deren Ort bekannt ist",
+        "qrcode_n": "alle Bytes des Codes",
+        "qrcode_A": "Kästchen je Seite",
+        "qrcode_B": "Kästchen der festen Muster",
+        "qrcode_C": "Kästchen für die Angabe der Stufe",
+        "qrcode_D": "Kästchen für die Nachricht",
+        "qrcode_b": "Anstieg der Geraden von Punkt zu Punkt",
+        "qrcode_yx": "Höhe des Punkts x"
+      }
+    }
+  }
+}

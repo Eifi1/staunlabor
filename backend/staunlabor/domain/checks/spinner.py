@@ -8,7 +8,7 @@ measurement (figure 7, right), so what they show is how far a model with three n
 the figure's left half, read off here at the end of the five runs in air: some 3050 rad.
 
 There is no route: the page asks the port (``simulate/spinner.ts``), held to this engine by
-``engine-cases.json``. The expected values are the sources' numbers and formulas worked by hand.
+``simulate/cases``. The expected values are the sources' numbers and formulas worked by hand.
 """
 
 from __future__ import annotations

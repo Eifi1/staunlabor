@@ -1,0 +1,105 @@
+{
+  "experiments": {
+    "chladni": {
+      "at": {
+        "plate": "Une plaque carrée de métal est fixée en son milieu sur un vibreur, du sable répandu dessus. Le vibreur est excité par un son qui monte lentement.",
+        "sand": "À certains sons, la plaque sonne fort, et le sable court se rassembler en lignes et y reste immobile – un dessin différent à chacun de ces sons."
+      },
+      "view": "La plaque vue d'en haut avec le sable dessus",
+      "play": {
+        "title": "Choisir le son",
+        "hint": "Choisissez l'un des sons de la plaque, ou balayez lentement avec le curseur. Entre les sons, le sable saute à peine et aucun dessin ne se forme.",
+        "restrew": "Répandre à nouveau le sable",
+        "tones": "Les sons auxquels la plaque sonne",
+        "drive": "Son du vibreur",
+        "drive_hint": "Logarithmique : chaque pas égal est un même intervalle musical.",
+        "sound_hint": "Le son du vibreur, fort quand la plaque sonne, doux entre deux.",
+        "nearest": "Son le plus proche de la plaque",
+        "swing": "Vibration au milieu",
+        "swing_hint": "La force avec laquelle le milieu de la plaque vibre, comparée à sa vibration au son le plus grave."
+      },
+      "model": {
+        "intro": "Une plaque mince se plie, et sa rigidité résiste. Comme pour une corde, il y a des sons auxquels elle continue de vibrer d'elle-même ; à chacun correspond une forme avec des lignes immobiles.",
+        "plate": "L'équation de la plaque mince : sa rigidité en flexion équilibre son inertie. Les bords sont libres.",
+        "tones": "Les sons : λ ne dépend que de la forme ; la taille et le matériau de la plaque fixent la hauteur.",
+        "driven": "Secouée en son milieu, la plaque répond par la somme de ses formes, chacune d'autant plus forte que son son est proche de celui du vibreur, et seulement si elle bouge au milieu."
+      },
+      "symbols": {
+        "w": "de combien la plaque se plie à partir du repos",
+        "d": "la rigidité en flexion de la plaque",
+        "rho": "la masse volumique de l'acier",
+        "h": "l'épaisseur de la plaque",
+        "omega": "la pulsation d'un son",
+        "e": "le module d'Young",
+        "nu": "le coefficient de Poisson, ici 0,3",
+        "f": "la hauteur du son",
+        "lambda": "le nombre caractéristique d'une forme, le même pour toute plaque carrée",
+        "a": "le côté de la plaque",
+        "phi": "la k-ième forme de la plaque",
+        "big_omega": "la pulsation du vibreur",
+        "zeta": "l'amortissement de chaque forme"
+      },
+      "sweet": {
+        "still": "Le sable se rassemble là où la plaque ne vibre pas du tout : sur les lignes nodales. Partout ailleurs, il est projeté jusqu'à retomber sur l'une d'elles, et il y reste.",
+        "tones": "Les sons d'une plaque ne sont pas des harmoniques. Une plaque d'acier de 24 cm de côté et 1 mm d'épaisseur, secouée en son milieu, sonne à 102, 269 et 517 Hz – 2,62 et 5,05 fois le plus grave, et non le double et le triple comme une corde.",
+        "middle": "Secouée en son milieu, la plaque ne montre que les formes qui bougent là. Son son le plus grave de tous, où elle se tord, a un nœud au milieu et reste muet.",
+        "history": "Ernst Chladni a montré les figures en 1787. Sophie Germain a trouvé l'équation de la plaque et reçu pour elle le prix de l'Académie de Paris en 1816 ; Gustav Kirchhoff a corrigé en 1850 les conditions des bords libres."
+      },
+      "computed": {
+        "system": "La flexion s'écrit comme une somme de produits de polynômes de Legendre jusqu'au degré 20 ; selon Ritz, les formes sont celles où l'énergie est stationnaire. Le serveur trouve leurs valeurs propres par les rotations de Jacobi, une fois, et envoie les formes ; la page les additionne pour chaque son. Le test confronte les premières valeurs à la table de Leissa (13,468 · 19,596 · 24,270 · 34,801 · 63,686). Le sable est une règle de dessin : les grains sont projetés là où la plaque vibre et glissent là où elle est immobile.",
+        "left_out": "Laissé de côté : la fixation du vibreur au milieu (sa masse et sa rigidité décalent un peu les sons), l'épaisseur de la plaque à côté de sa taille, et la façon dont le sable saute vraiment."
+      }
+    },
+    "checks": {
+      "cases": {
+        "chladni": {
+          "lowest_tone": {
+            "title": "Le son le plus grave",
+            "setting": "La plaque de la page, 24 cm et 1 mm d’acier ; le vibreur sur le son le plus grave qu’il excite au milieu.",
+            "reads": "La table de Leissa donne pour la plaque carrée libre λ = ωa²√(ρh/D) = 24,2702 pour la vibration la plus grave symétrique par rapport aux deux médianes et aux deux diagonales ; en hertz, f = λ/(2πa²)·√(D/(ρh)).",
+            "why": "Vérifie la méthode de Ritz, par laquelle la page cherche les vibrations, et la conversion en hertz : 102,43 Hz. La table et la page concordent à 4 · 10⁻⁸ près."
+          },
+          "second_tone": {
+            "title": "Le deuxième son, pas une harmonique",
+            "setting": "Le vibreur sur le deuxième son, 268,8 Hz.",
+            "reads": "D’après la table de Leissa, le deuxième son excité est 63,6870/24,2702 fois plus haut que le plus grave, quelles que soient la taille et l’épaisseur de la plaque.",
+            "why": "Vérifie une vibration plus haute, indépendante de l’acier et de la taille : 2,624 fois plus haut, pas un multiple entier comme sur une corde. L’écart de 1,4 · 10⁻⁵ vient de la table : la série d’Iguchi est tronquée après cinq termes, et la méthode de Ritz ne passe jamais sous la valeur exacte, mais ici elle passe sous la table."
+          },
+          "sharpness": {
+            "title": "La netteté d’un son",
+            "setting": "Le vibreur 0,2 Hz au-dessus du son le plus grave, là où le milieu vibre encore à 70,7 % de ce qu’il vibre sur le son.",
+            "reads": "Un son a une largeur Δf = f/Q, mesurée là où l’énergie tombe à la moitié ; avec l’amortissement ζ, Q = 1/(2ζ).",
+            "why": "Vérifie l’amortissement dans la loi selon laquelle la page fait répondre la plaque : avec ζ = 0,002, Q = 250, le son le plus grave n’a donc que 0,41 Hz de largeur.",
+            "step": "La source donne Q pour un oscillateur seul. Près du son le plus grave, la plaque vibre presque uniquement selon cette forme ; les neuf autres apportent 1,4 · 10⁻⁵."
+          },
+          "fourth_tone": {
+            "title": "Le quatrième son, pondéré par sa masse",
+            "setting": "Le vibreur sur le quatrième son, 711,1 Hz ; relevé dans l’encadré qui indique de combien vibre le milieu.",
+            "reads": "Sur son son, chaque forme vibre comme un oscillateur seul, au milieu de φ(0)²·F/(μ·ω²·2ζ), avec μ = ∫φ² la masse de cette forme. Rapportées au son le plus grave, la force et l’amortissement s’éliminent.",
+            "why": "Vérifie que chaque forme intervient avec sa propre masse : 4,70 % du son le plus grave. Sans μ, ce serait 1,98 %, l’erreur de la première version. μ est ici intégrée sur la plaque, et non, comme sur la page, sommée comme les carrés des coefficients.",
+            "step": "La source traite un système à deux masses : la réponse est la somme des formes, et chacune répond sur son son avec Q₁/K₁·1/(2ζ₁), Q₁ étant la force sur la forme et K₁ sa raideur. Pour la plaque, la somme sur les masses devient une intégrale : K = μ·ω² et Q = φ(0)·F pour une force au milieu. Les formes φ elles-mêmes sont celles de la page."
+          }
+        }
+      },
+      "symbols": {
+        "plate_lambda": "paramètre de fréquence ωa²√(ρh/D)",
+        "plate_side": "le côté de la plaque",
+        "plate_D": "la rigidité en flexion de la plaque",
+        "plate_rho": "masse volumique de l’acier, 7850",
+        "plate_h": "l’épaisseur de la plaque",
+        "plate_E": "module d’Young, 200 GPa",
+        "plate_nu": "coefficient de Poisson, 0,3",
+        "plate_f12": "le son excité le plus grave et le deuxième",
+        "plate_Q": "facteur de qualité du son",
+        "plate_f1": "le son excité le plus grave",
+        "plate_df": "largeur du son, entre les points à mi-énergie",
+        "plate_zeta": "taux d’amortissement de chaque forme, 0,002",
+        "plate_w0": "amplitude du milieu sur le son k",
+        "plate_phi0": "déplacement de la forme k au milieu",
+        "plate_mu": "masse de la forme k, en unités de ρh·(a/2)²",
+        "plate_omega": "pulsation du son k",
+        "plate_xi": "position sur la plaque, de −1 à 1"
+      }
+    }
+  }
+}

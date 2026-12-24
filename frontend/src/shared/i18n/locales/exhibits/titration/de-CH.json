@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "titration": {
+      "at": {
+        "glass": "Im Glas stehen 25 Milliliter Säure, und darin ist ein wenig Phenolphthalein gelöst, ein Farbstoff, der in Säure farblos ist. Darüber hängt ein Rohr mit Natronlauge. Lauge ist das Gegenstück zur Säure: Treffen sich die beiden, heben sie einander auf.",
+        "drip": "Öffnen Sie den Hahn. Fünfhundert Tropfen lang ist nichts zu sehen. Dann fällt noch einer, und das ganze Glas ist pink.",
+        "why": "Wer die Tropfen zählt, weiss danach, wie viel Säure im Glas war. Nicht jeder Farbstoff taugt dafür: Versuchen Sie Essigsäure, die Säure des Essigs, mit Methylorange. Das Glas hier ist gerechnet; jeder Tropfen verteilt sich darin sofort."
+      },
+      "view_scene": "Ein Glas unter einem Rohr mit Hahn, die Flüssigkeit in der Farbe des Farbstoffs; daneben der pH über den Tropfen Lauge",
+      "view_trick": "Die Tropfen vor und nach dem Sprung, einzeln: oben, wie viel Säure übrig ist, unten der pH",
+      "scene": {
+        "drops": "Tropfen: {{n}}"
+      },
+      "chart": {
+        "equal": "gleich viel",
+        "axis": "Tropfen Lauge"
+      },
+      "trick": {
+        "acid": "Säure noch da",
+        "lye": "Lauge zu viel",
+        "ph": "pH",
+        "axis": "Tropfen Lauge",
+        "caption": "Die letzten zehn Tropfen vor und die ersten zehn nach Tropfen 500, in Salzsäure mit Phenolphthalein. Oben, was übrig ist, gezählt in Tropfen; unten der pH, jeder Punkt in der Farbe des Glases."
+      },
+      "play": {
+        "title": "Tropfen für Tropfen",
+        "hint": "Lassen Sie die Lauge tropfen. Der Hahn läuft erst schnell, zuletzt Tropfen um Tropfen, und schliesst, sobald die Hälfte des Farbstoffs umgeschlagen ist. Öffnen Sie ihn noch einmal, läuft er weiter.",
+        "before": "Kurz davor",
+        "one": "+1 Tropfen",
+        "acid": "Säure",
+        "acids": {
+          "hydrochloric": "Salzsäure (stark)",
+          "acetic": "Essigsäure (schwach)"
+        },
+        "indicator": "Farbstoff",
+        "indicators": {
+          "phenolphthalein": "Phenolphthalein",
+          "bromothymol": "Bromthymolblau",
+          "methyl_orange": "Methylorange"
+        },
+        "drops": "Tropfen Lauge",
+        "drops_hint": "Ein Tropfen sind 0.05 mL. Die Lauge hat immer dieselbe Konzentration wie die Säure.",
+        "volume": "Säure im Glas",
+        "volume_hint": "Doppelt so viel Säure braucht doppelt so viele Tropfen. Jede Änderung beginnt mit einem frischen Glas.",
+        "strength": "Konzentration von Säure und Lauge",
+        "strengths": {
+          "0": "0.1 mol/L",
+          "1": "10-mal dünner",
+          "2": "100-mal dünner"
+        },
+        "caption": "Links das Glas, in der Farbe, die der Farbstoff bei diesem pH hat. Rechts der pH über den Tropfen; der Streifen an der Achse zeigt die Farbe zu jedem pH. Senkrecht gestrichelt: gleich viel Lauge wie Säure.",
+        "ph_tile": "pH",
+        "share_tile": "Farbstoff umgeschlagen",
+        "step_tile": "pH-Anstieg mit dem nächsten Tropfen",
+        "lye_tile": "Lauge im Glas",
+        "acid_tile": "Säure, eingefüllt",
+        "counted_tile": "Säure, an der Farbe abgelesen",
+        "counted_note": "sobald der Farbstoff umschlägt",
+        "status": {
+          "start": "Noch kein Tropfen Lauge: pH {{ph}}. Der erste hebt ihn um {{step}}.",
+          "waiting": "Nach Tropfen {{n}}: pH {{ph}}. Der nächste hebt ihn um {{step}}.",
+          "turning": "Nach Tropfen {{n}}: pH {{ph}}, {{share}} % des Farbstoffs sind umgeschlagen. Der nächste Tropfen hebt den pH um {{step}}.",
+          "sharp": "Tropfen {{n}} war es: Er hob den pH von {{from}} auf {{to}}. Vorher waren {{before}} % des Farbstoffs umgeschlagen, jetzt sind es {{after}} %.",
+          "gradual": "Mit Tropfen {{n}} ist die Hälfte des Farbstoffs umgeschlagen. Ein Zehntel war es schon bei Tropfen {{begun}}: Ein einzelner Tropfen war es hier nicht.",
+          "gradual_start": "Mit Tropfen {{n}} ist die Hälfte des Farbstoffs umgeschlagen. Ein Zehntel oder mehr war es schon vor dem ersten: Ein einzelner Tropfen war es hier nicht.",
+          "after": "Nach Tropfen {{n}}: pH {{ph}}. Umgeschlagen ist der Farbstoff bei Tropfen {{turned}}; die Säure im Glas reichte für {{equal}}.",
+          "at_once": "Schon ohne Lauge sind {{share}} % des Farbstoffs umgeschlagen: Für diese Säure taugt er nicht.",
+          "after_at_once": "Nach Tropfen {{n}}: pH {{ph}}. Umgeschlagen war der Farbstoff schon ohne Lauge; die Säure im Glas reichte für {{equal}} Tropfen."
+        }
+      },
+      "model": {
+        "intro": "Säure gibt im Wasser Wasserstoff-Ionen ab: Wasserstoffatome, denen ihr Elektron fehlt, geschrieben H⁺. Je mehr davon in einem Liter sind, desto saurer ist er. Natronlauge bringt Natrium-Ionen (Na⁺) und Hydroxid-Ionen (OH⁻) mit. H⁺ und OH⁻ werden zusammen zu Wasser. So nimmt jeder Tropfen Lauge der Säure gleich viel weg.",
+        "ph": "Der pH gibt nicht die Menge der Ionen an, sondern ihre Zehnerpotenz. Eins mehr heisst zehnmal weniger H⁺.",
+        "ph_numbers": "Die Salzsäure am Anfang hat pH 1.00. Nach Tropfen 499 ist von ihr noch ein Fünfhundertstel da, in fast doppelt so viel Wasser, und der pH ist erst 4.00.",
+        "balance": "Eine Lösung ist als Ganzes nicht geladen: Positive und negative Ionen gleichen sich aus. A⁻ ist, was von der Säure ohne ihr H⁺ bleibt, bei Salzsäure Chlorid, bei Essigsäure Acetat.",
+        "parts": "Natrium kommt nur mit der Lauge. OH⁻ und H⁺ ergeben im Wasser malgenommen immer K_w. Salzsäure gibt ihr H⁺ ganz ab, dann ist der letzte Bruch 1; Essigsäure gibt nur einen Teil ab.",
+        "jump": "Mit Tropfen 500 ist gleich viel Lauge wie Säure im Glas: pH 7.00. Tropfen 501 findet keine Säure mehr, die ihn aufhebt. Er ist in 50 mL Wasser rund tausendfach verdünnt, und selbst das ergibt pH 10.00. Von Tropfen 499 bis 501 sinkt [H⁺] auf ein Millionstel.",
+        "half": "Das ist die Gleichung von Henderson und Hasselbalch, K_a anders geschrieben. HA ist die Säure, die ihr H⁺ noch hat. Gibt es gleich viel mit wie ohne, so ist der pH gleich pK_a.",
+        "half_numbers": "Essigsäure hat pK_a 4.756. Am Anfang ist ihr pH 2.88, nicht 1.00: Nur 1.3 % von ihr haben das H⁺ abgegeben. Auf halbem Weg, nach Tropfen 250, ist der pH 4.76, und dort hebt ihn ein Tropfen am wenigsten, um 0.0035. Eine solche Mischung heisst Puffer. Mit Tropfen 500 ist der pH 8.73, nicht 7: Übrig ist Acetat, und das holt sich ein wenig H⁺ aus dem Wasser zurück.",
+        "dye": "Der Farbstoff ist selbst eine schwache Säure. Mit H⁺ hat er eine Farbe, ohne H⁺ eine andere; f ist der Anteil ohne. Phenolphthalein kann zwei H⁺ abgeben und ist erst ohne beide pink. Bei Bromthymolblau und Methylorange zählt ein Schritt; dort fällt die Klammer weg.",
+        "dye_numbers": "Bei pH 8.3, wo Tabellen den Umschlag von Phenolphthalein beginnen lassen, ist in diesem Modell 1 % pink, bei pH 10 sind es 74 %. Darum färbt es bei 0.1 mol/L beide Säuren mit einem Tropfen um. Methylorange ist schon bei pH 3.47 zur Hälfte umgeschlagen. In der Salzsäure ist das bei Tropfen 497, kurz vor dem Sprung, in der Essigsäure aber schon bei Tropfen 23.",
+        "count": "Dafür titriert man: Aus der Zahl der Tropfen bis zum Umschlag folgt die Konzentration der Säure.",
+        "count_numbers": "501 Tropfen zu 0.05 mL ergeben hier 2.505 mmol Säure; eingefüllt waren 2.500. Der eine Tropfen zu viel macht 0.2 % aus. Zum Vergleich: Essig aus dem Handel hat meistens 5 bis 6 g Essigsäure in 100 mL, acht- bis zehnmal so viel wie die Lösung hier."
+      },
+      "computed": {
+        "system": "Hier wird nicht in kleinen Schritten gerechnet. Zu jeder Zahl von Tropfen gehört eine Gleichung mit einer Unbekannten, h = [H⁺], und es ist dieselbe vor dem Sprung, im Sprung und danach.",
+        "root": "Alle Ladungen zusammen ergeben null. F wächst mit h, darum gibt es genau eine Lösung. Für Salzsäure ist der letzte Bruch 1.",
+        "solved": "Gefunden wird sie durch Halbieren: Zwischen pH −1 und pH 15 nimmt der Rechner die Mitte, sieht am Vorzeichen von F, auf welcher Seite die Lösung liegt, und halbiert wieder, 56-mal.",
+        "table": "Das Lehrbuch «Chemistry 2e» von OpenStax rechnet dieselben zwei Gläser mit einer eigenen Näherung für jeden Abschnitt. Seine 38 Werte und die der Seite unterscheiden sich um höchstens 0.02; für Essigsäure nimmt es pK_a 4.74.",
+        "left_out": "Weggelassen ist das Mischen: In einem echten Glas blitzt es pink auf, wo der Tropfen einfällt, bis umgerührt ist. Weggelassen sind auch Kohlendioxid aus der Luft, das Wasser etwas sauer macht, andere Temperaturen als 25 °C, die Lauge, die der Farbstoff selbst braucht, und dass Ionen einander stören; ein Messgerät zeigt darum etwas andere Werte. Dass der Farbstoff mit der Hälfte als umgeschlagen gilt, legt die Seite fest: Ein erstes Rosa kann man früher sehen."
+      },
+      "sweet": {
+        "trick": "Jeder Tropfen nimmt gleich viel Säure weg, der erste wie der letzte. Der pH und der Farbstoff richten sich aber nicht danach, wie viel fehlt, sondern danach, auf welchen Bruchteil H⁺ sinkt. Am Anfang ist ein Tropfen ein Fünfhundertstel der Säure. Am Ende ist er alles, was noch da ist.",
+        "numbers": "Der erste Tropfen hebt den pH der Salzsäure um 0.0017. Tropfen 499 halbiert, was noch da ist, und hebt ihn um 0.30. Tropfen 500 nimmt den Rest: 3.00 auf einmal. Tropfen 501 trifft auf keine Säure mehr, und seine Lauge hebt den pH noch einmal um 3.00. Danach wird es wieder ruhig. In hundertmal dünneren Lösungen ist der Sprung kleiner: Dort hebt Tropfen 501 den pH nur von 7.00 auf 8.00, und Phenolphthalein wird erst nach und nach pink."
+      },
+      "symbols": {
+        "pH": "wie sauer: unter 7 sauer, über 7 basisch (bei 25 °C)",
+        "H": "Wasserstoff-Ionen in einem Liter, in Mol (1 mol sind 6.02·10²³ Teilchen)",
+        "Na": "Natrium-Ionen aus der Lauge",
+        "OH": "Hydroxid-Ionen",
+        "A": "Säure, die ihr H⁺ abgegeben hat",
+        "c": "Konzentration der Lauge und der eingefüllten Säure",
+        "n": "Tropfen Lauge",
+        "v": "ein Tropfen, 0.05 mL",
+        "V": "eingefüllte Säure",
+        "Kw": "Ionenprodukt des Wassers, 10⁻¹⁴ bei 25 °C",
+        "Ka": "wie leicht die Säure ihr H⁺ abgibt",
+        "pKa": "K_a wie der pH geschrieben: −log₁₀ K_a",
+        "HA": "Säure, die ihr H⁺ noch hat",
+        "f": "Anteil des Farbstoffs, der umgeschlagen ist",
+        "K12": "dasselbe wie K_a für das erste und das zweite H⁺ des Farbstoffs; bei Phenolphthalein pK 9.05 und 9.50",
+        "ca": "Konzentration der Säure, die man sucht",
+        "nf": "Tropfen, bis der Farbstoff umschlägt",
+        "F": "Ladung, die übrig bliebe"
+      }
+    },
+    "checks": {
+      "cases": {
+        "titration": {
+          "before": {
+            "title": "Zwei Tropfen zu wenig: pH 3.70",
+            "setting": "25 mL Salzsäure, 0.1 mol/L; 498 Tropfen Lauge, 24.9 mL.",
+            "reads": "OpenStax: Die Lauge verbraucht gleich viel Säure; was übrig ist, teilt man durch das ganze Volumen. Das sind 0.01 mmol in 49.9 mL. In der Tabelle des Buchs steht 3.70.",
+            "why": "Prüft den pH kurz vor dem Sprung. Das Buch lässt die Ionen des Wassers weg; der Unterschied ist hier weniger als ein Millionstel."
+          },
+          "after": {
+            "title": "Zwei Tropfen zu viel: pH 10.30",
+            "setting": "25 mL Salzsäure, 0.1 mol/L; 502 Tropfen Lauge, 25.1 mL.",
+            "reads": "OpenStax: Nach dem Sprung zählt die Lauge, die übrig ist: pH = 14 + log [OH⁻]. Das sind 0.01 mmol in 50.1 mL. In der Tabelle des Buchs steht 10.30.",
+            "why": "Prüft den pH gleich nach dem Sprung. Vier Tropfen nach dem ersten Beispiel ist er um 6.6 höher."
+          },
+          "vinegar": {
+            "title": "Essigsäure endet nicht bei 7",
+            "setting": "25 mL Essigsäure, 0.1 mol/L; 500 Tropfen Lauge, 25 mL.",
+            "reads": "OpenStax: Bei gleich viel Lauge wie Säure ist nur noch Acetat da, 0.05 mol/L. Es nimmt dem Wasser H⁺ weg: [OH⁻]² = (K_w/K_a)·0.05. Das Buch rechnet mit pK_a 4.74 und findet 8.72.",
+            "why": "Prüft, ob der Sprung der schwachen Säure höher liegt. Die Seite nimmt pK_a 4.756, das ergibt 8.73. Erlaubt ist etwa das Dreifache dessen, was die Näherung des Buchs ausmacht."
+          },
+          "half": {
+            "title": "Auf halbem Weg: pH 4.76",
+            "setting": "25 mL Essigsäure, 0.1 mol/L; 250 Tropfen Lauge, 12.5 mL.",
+            "reads": "OpenStax: Die Hälfte der Essigsäure ist zu Acetat geworden, beide sind gleich viel, der Logarithmus ist null. Wikipedia: pK_a = 4.756.",
+            "why": "Prüft die flache Stelle der Kurve. Die Säure gibt von selbst noch ein wenig H⁺ ab; das verschiebt den pH um 0.0005."
+          },
+          "thin": {
+            "title": "Hundertmal dünner: nur pH 8.00",
+            "setting": "25 mL Salzsäure, 0.001 mol/L; 501 Tropfen ebenso dünner Lauge.",
+            "reads": "Wikipedia: Bei sehr wenig Säure oder Lauge zählen die Ionen des Wassers mit. OpenStax: Bei 25 °C ist K_w = 10⁻¹⁴.",
+            "why": "Prüft, wie klein der Sprung in dünnen Lösungen wird: Derselbe Tropfen hebt den pH oben auf 10.00. Bis auf Rundungsfehler exakt.",
+            "step": "Übrig ist ein Tropfen Lauge, d = 0.001·0.05/50.05 mol/L. Das Wasser gibt gleich viele H⁺ wie OH⁻ dazu. Ist x das ganze OH⁻, so ist [H⁺] = x − d, und x·(x − d) = K_w. Das ist eine quadratische Gleichung."
+          },
+          "pink": {
+            "title": "Drei Viertel pink mit einem Tropfen",
+            "setting": "25 mL Salzsäure, 0.1 mol/L, Phenolphthalein; 501 Tropfen Lauge.",
+            "reads": "Wikipedia: Phenolphthalein ist farblos, solange es ein H⁺ hat, und ohne beide pink; seine pK_a sind 9.05 und 9.50. Das Verhältnis der Formen folgt dem pH.",
+            "why": "Prüft die Farbe des Glases bei Tropfen 501: 74 % des Farbstoffs sind pink, einen Tropfen vorher war es praktisch nichts.",
+            "step": "Die Gleichung für einen Schritt, zweimal hintereinander: Mit einem H⁺ gibt es K₁/h mal so viel Farbstoff wie mit zweien, ohne H⁺ noch K₂/h mal so viel. Der Anteil ohne H⁺ ist dann K₁K₂/(h² + K₁h + K₁K₂)."
+          }
+        }
+      },
+      "symbols": {
+        "titration_pH": "wie sauer die Lösung ist",
+        "titration_OH": "Hydroxid-Ionen",
+        "titration_Kw": "Ionenprodukt des Wassers, 10⁻¹⁴",
+        "titration_Ka": "Säurekonstante der Essigsäure, 10⁻⁴·⁷⁵⁶",
+        "titration_c": "Stärke von Säure und Lauge am Anfang",
+        "titration_pKa": "−log₁₀ K_a der Essigsäure, 4.756",
+        "titration_A": "Acetat",
+        "titration_HA": "Essigsäure, die ihr H⁺ noch hat",
+        "titration_x": "Hydroxid-Ionen im Glas",
+        "titration_d": "Lauge, die übrig ist",
+        "titration_f": "Anteil des Farbstoffs, der pink ist",
+        "titration_h": "Wasserstoff-Ionen nach Tropfen 501, 1.001·10⁻¹⁰",
+        "titration_K12": "die beiden Säurekonstanten von Phenolphthalein, 10⁻⁹·⁰⁵ und 10⁻⁹·⁵⁰"
+      }
+    }
+  }
+}

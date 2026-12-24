@@ -11,7 +11,7 @@ illuminants, of the ColorChecker and its CIELAB formulas were read as rendered p
 the sodium lamp in its source text.
 
 There is no time loop: the page draws the browser port (``simulate/sodium.ts``), held to
-this engine by ``engine-cases.json``; what is measured here is what the page shows.
+this engine by ``simulate/cases``; what is measured here is what the page shows.
 """
 
 from __future__ import annotations

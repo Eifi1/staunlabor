@@ -1,0 +1,184 @@
+{
+  "experiments": {
+    "touch": {
+      "at": {
+        "grid": "Sous le verre d’un téléphone se trouvent deux couches de fins conducteurs transparents qui se croisent sans se toucher. Ici, il y a 12 colonnes et 9 lignes, à 5 mm les unes des autres. À chaque croisement règne un petit champ électrique.",
+        "finger": "Un doigt conduit l’électricité. S’il s’approche assez, il mène une partie de ce champ à la terre à travers le corps. Le téléphone mesure ce qui manque à chaque croisement.",
+        "do": "Faites glisser le doigt sur le verre, aussi entre les fils. Enfilez-lui ensuite un gant, ajoutez une goutte d’eau ou un deuxième doigt. La grille est simplifiée : les mesures sont celles d’un modèle, pas celles d’un téléphone précis."
+      },
+      "view_panel": "Le verre vu d’en haut : les fils croisés, les mesures, les doigts et les lieux calculés",
+      "view_profile": "Les mesures en travers du verre, avec le vrai lieu du doigt et le lieu calculé",
+      "view_trick": "Un croisement vu de côté : sans doigt, avec un doigt et avec un doigt ganté",
+      "scene": {
+        "finger": "Doigt {{n}}",
+        "drop": "Goutte"
+      },
+      "chart": {
+        "caption": "Les mesures le long de la ligne la plus proche du doigt 1, ou de toutes les colonnes avec « Lignes et colonnes seules ». En tirets, le milieu du doigt ; en trait plein, le lieu calculé."
+      },
+      "trick": {
+        "free": "libre",
+        "bare": "doigt",
+        "gloved": "avec un gant",
+        "column": "colonne",
+        "row": "ligne",
+        "caption": "Un croisement vu de côté, les fils en bas, le verre au-dessus. Sur 13 lignes de champ, trois finissent dans le doigt nu et une dans le doigt au gant de 1 mm. Ce sont les parts du modèle, arrondies : 23 % et 10 %. La forme des lignes est seulement esquissée."
+      },
+      "play": {
+        "title": "Où est le doigt ?",
+        "hint": "Faites glisser un doigt ou la goutte, ou touchez le verre. Au clavier, sélectionnez-le et déplacez-le avec les flèches.",
+        "glove_on": "Gant",
+        "drop_on": "Goutte",
+        "again": "Mesurer à nouveau",
+        "read": "On mesure",
+        "reads": {
+          "crossings": "Chaque croisement",
+          "lines": "Lignes et colonnes seules"
+        },
+        "fingers": "Doigts",
+        "glove": "Épaisseur du gant",
+        "glove_hint": "0 veut dire un doigt nu. Le gant est calculé comme du plastique.",
+        "threshold": "Seuil",
+        "threshold_hint": "En part de ce que donne un doigt nu sur un croisement. Réglé plus bas, le verre sent aussi des gants plus épais, mais prend plus vite du bruit pour un doigt.",
+        "noise": "Bruit",
+        "noise_hint": "L’erreur aléatoire de chaque mesure. Un croisement intact a ici 1000 fF (femtofarads).",
+        "pitch": "Distance entre les fils",
+        "pitch_hint": "Le bout du doigt s’appuie sur environ 8 mm. Si les fils sont plus écartés, le lieu devient moins précis.",
+        "cover": "Épaisseur du verre",
+        "cover_hint": "Plus le verre est épais, plus le doigt est loin des fils.",
+        "caption": "Le verre vu d’en haut. Plus un point plein est grand, plus il manque de champ à ce croisement ; un anneau vide signifie que la capacité a augmenté. Avec « Lignes et colonnes seules », des barres au bord les remplacent. En tirets, les doigts ; avec une croix, les lieux calculés.",
+        "share": "Signal d’un doigt",
+        "share_note": "par rapport au doigt nu, sans bruit",
+        "most": "Plus grande mesure",
+        "readings": "Mesures par image",
+        "scan": "Temps par image",
+        "scan_note": "selon des temps d’exemple de Microchip, 2010",
+        "status": {
+          "one": "Trouvé : le lieu calculé est à {{mm}} mm du milieu du doigt.",
+          "two": "Les deux doigts sont trouvés. Le moins précis des deux lieux est à {{mm}} mm du milieu de son doigt.",
+          "half": "Un seul des deux doigts est trouvé.",
+          "under": "Pas senti : le doigt ne donne que {{share}} % de ce que donne un doigt nu. Le seuil est à {{threshold}} %.",
+          "hidden": "Aucun lieu calculé n’est à moins de 4 mm d’un doigt : le bruit, des fils trop écartés ou un voisin trop proche peuvent le déplacer ou le cacher.",
+          "extra": "Lieux calculés sans doigt : {{n}}.",
+          "ghosts": "Lieux calculés sans doigt : {{n}}. Les lignes et les colonnes seules ne disent pas lesquelles vont ensemble.",
+          "drop": "La goutte augmente la capacité sous elle au lieu de la baisser.",
+          "drop_lines": "La goutte charge les fils dans le même sens qu’un doigt."
+        }
+      },
+      "model": {
+        "intro": "À chaque croisement, la colonne et la ligne forment un minuscule condensateur. Quand le téléphone envoie une impulsion de tension dans la colonne, un peu de charge arrive par lui dans la ligne. C’est cette charge que l’on mesure, pas la pression.",
+        "left": "Ce qui reste d’un croisement, d’après le guide de conception du fabricant Microchip : le chemin vers la terre par le doigt enlève de la charge, et en même temps le doigt relie un peu la colonne et la ligne.",
+        "ways": "Le chemin vers la terre passe par trois condensateurs en série : bout du doigt, corps et téléphone. Pour le corps et le téléphone, nous supposons 100 pF chacun, l’exemple du guide. Le pont est déduit ici, pour un conducteur posé à moitié sur les colonnes et à moitié sur les lignes.",
+        "numbers": "Juste sur un croisement, il manque ainsi 230 fF sur 1000. Un petit appareil à batterie peut avoir bien moins de 100 pF par rapport à la terre, dit le guide. Le doigt enlève alors moins : à 5 pF, 115 fF seulement, et avec un gant de 1 mm il en resterait 57 % au lieu de 39 %. Une goutte d’eau n’a pas de chemin vers la terre. Il ne lui reste que le pont, et la capacité augmente : jusqu’à 82 fF sous une goutte de 4 mm. Mais si l’eau atteint d’autres parties du circuit, elle peut tout de même compter comme un toucher, dit le guide.",
+        "contact": "Le bout du doigt comme un disque de 8 mm de diamètre. Le verre et le gant se trouvent entre lui et les fils comme deux couches.",
+        "contact_numbers": "À travers 1 mm de verre, cela fait 1,78 pF, et avec un gant de 1 mm un tiers de cela. Pour les croisements d’une grille, dit le guide, cette formule n’est pas applicable, et il n’en existe pas de simple. Elle sert ici seulement à montrer comment l’effet baisse avec l’épaisseur.",
+        "spread": "La façon dont le doigt se répartit sur les fils est supposée : une courbe en cloche, si large qu’un fil à 5 mm reçoit encore un dixième. Ce rapport figure dans un exemple chiffré de Microchip.",
+        "place": "Le lieu est le centre de gravité des neuf mesures autour de la plus forte, calculé de la même façon dans les deux directions. Elles ne comptent comme un toucher que si leur somme atteint le seuil.",
+        "place_numbers": "Sans bruit, le centre de gravité manque le doigt de moins de 0,12 mm dans chacune des deux directions, dans ce modèle. Le fil le plus proche seul serait jusqu’à 2,5 mm à côté, une formule plus simple à trois mesures, que décrit Microchip, ici jusqu’à 0,4 mm. Cela ne marche que parce que le bout du doigt est plus large que l’écart entre les fils : avec 10 mm entre eux, même le centre de gravité est jusqu’à 2,7 mm à côté, et à mi-chemin entre deux fils, même un doigt nu reste sous le seuil de 50 %.",
+        "lines": "Il est plus simple de mesurer chaque fil seul par rapport à la terre. Le doigt le change davantage, ici de 751 fF, et 21 mesures suffisent. Mais deux doigts donnent deux colonnes et deux lignes, qui se croisent quatre fois : deux des quatre lieux sont des fantômes."
+      },
+      "computed": {
+        "system": "Ici, aucun temps ne s’écoule. Pour chaque image, on calcule chaque croisement, avec une erreur aléatoire en plus, puis on y cherche les lieux. Ce que changent plusieurs doigts et la goutte est simplement additionné.",
+        "noise": "De combien le bruit déplace le lieu dans une direction, en moyenne quadratique sur beaucoup d’images.",
+        "noise_numbers": "Avec 5 fF de bruit, c’est environ 0,2 mm. Avec 20 fF et sans doigt, le modèle annonce un toucher qui n’en est pas un une à deux fois sur 100 images ; avec le seuil à 25 %, environ 50 fois.",
+        "scan": "Mesurer les 108 croisements prend plus de temps que 21 fils : avec les temps d’exemple de Microchip de 2010, 108 ms au lieu de 8,4 ms. Microchip décrit une voie moyenne : d’abord les fils, puis seulement les croisements de ceux qui sont touchés. Avec deux doigts, il y en a quatre, 12,4 ms en tout.",
+        "left_out": "Sont laissés de côté la forme et la résistance des fils, l’écran en dessous, la paume, le bord du verre et tout ce que fait le logiciel d’un téléphone sur plusieurs images."
+      },
+      "sweet": {
+        "trick": "Le verre ne mesure pas si quelque chose appuie, mais combien de champ manque. Pour cela, quelque chose de conducteur, relié à la terre, doit s’approcher. Le doigt ganté conduit tout aussi bien, mais il est trop loin : 1 mm de plastique compte autant que 2 mm de verre.",
+        "numbers": "Derrière 1 mm de verre, il reste dans ce modèle 39 % de la mesure avec un gant de 1 mm. C’est au-dessous du seuil de 50 % avec lequel la page commence. À travers 0,2 mm, le doigt est encore senti, avec 76 %. Certains appareils se règlent plus sensibles pour les gants : avec un seuil de 25 %, cela marcherait ici jusqu’à 1,9 mm. En échange, le verre prend plus vite du bruit pour un doigt.",
+        "place": "Le lieu aussi vient du champ qui manque. Le bout du doigt couvre toujours plusieurs fils, et chacun perd d’autant plus qu’il en est proche. De ces parts, on calcule son milieu bien plus finement que l’écart entre les fils."
+      },
+      "symbols": {
+        "left": "ce qui reste du croisement",
+        "Cxy": "capacité du croisement intact, ici 1 pF",
+        "Cf": "le chemin vers la terre par le doigt",
+        "Cxyt": "le pont que forme le doigt entre colonne et ligne",
+        "Ct": "part du bout du doigt au-dessus de ce croisement",
+        "Ch": "corps par rapport à la terre, ici 100 pF",
+        "Cg": "téléphone par rapport à la terre, supposé ici : 100 pF",
+        "cxy": "part du bout du doigt au-dessus de cette colonne et de cette ligne",
+        "C": "tout le bout du doigt face aux fils",
+        "Cb": "corps et téléphone en série, 50 pF",
+        "eps0": "constante électrique",
+        "A": "surface du bout du doigt",
+        "d": "épaisseur du verre",
+        "dg": "épaisseur du gant",
+        "eps": "permittivité du verre, ici 4",
+        "epsg": "permittivité du gant, ici 2",
+        "w": "part que reçoit un fil",
+        "u": "distance du fil au milieu du doigt, en travers ou en long",
+        "p": "distance entre les fils",
+        "s": "largeur de la courbe en cloche, 2,33 mm",
+        "x": "lieu calculé dans une direction",
+        "Si": "ce qui manque au croisement i",
+        "xi": "lieu du croisement i",
+        "sigmax": "incertitude du lieu",
+        "sigma": "bruit d’une mesure"
+      }
+    },
+    "checks": {
+      "cases": {
+        "touch": {
+          "plate": {
+            "title": "Un bout de doigt à travers du plastique : 0,89 pF",
+            "setting": "Un doigt nu à travers 2 mm de verre. Avec une permittivité double, ils comptent autant que le millimètre de plastique de la source.",
+            "reads": "Le guide calcule avec un disque de 8 mm : 0,89 pF.",
+            "why": "Vérifie le bout du doigt comme condensateur, dont dépend aussi le gant. La source arrondit la constante électrique."
+          },
+          "crossing": {
+            "title": "Juste sur le croisement, il manque 230 fF",
+            "setting": "Un doigt nu juste sur un croisement, 1 mm de verre, sans bruit.",
+            "reads": "L’équation 2-1 du guide, à la main : il reste 4/5,272 = 0,759 pF, plus le pont de 0,011 pF.",
+            "why": "Vérifie combien de champ le doigt enlève. L’équation est celle de la source ; la part du bout du doigt qui revient à un croisement est l’hypothèse de cette page."
+          },
+          "glove": {
+            "title": "Avec un gant de 1 mm, il reste un tiers du bout du doigt",
+            "setting": "1 mm de verre et 1 mm de gant, le doigt sur un croisement.",
+            "reads": "Deux couches en série : 1/4 pour le verre, 1/2 pour le gant. Il reste 1/4 sur 3/4.",
+            "why": "Vérifie que le gant n’agit que comme distance. Au croisement, il reste un peu plus d’un tiers de la mesure, car elle n’y baisse pas en proportion."
+          },
+          "wire": {
+            "title": "Un fil sous le doigt : 0,5 à 1,0 pF",
+            "setting": "Lignes et colonnes seules, le doigt juste sur un fil.",
+            "reads": "Microchip donne 0,5 à 1,0 pF pour un toucher fort. On compare avec le milieu, 0,75 pF.",
+            "why": "Vérifie l’ordre de grandeur du modèle avec les valeurs d’exemple d’un fabricant. Il trouve 0,75 pF ; qu’il tombe si exactement sur le milieu est un hasard."
+          },
+          "between": {
+            "title": "À 1 mm du fil : calculé à 23,42 mm",
+            "setting": "Le doigt à 23,5 mm, le fil le plus proche à 22,5 mm, sans bruit.",
+            "reads": "Le centre de gravité des mesures de trois colonnes, calculé à la main : 23,42 mm.",
+            "why": "Vérifie que le lieu est plus fin que la grille. Le centre de gravité est à 0,08 mm du doigt, le fil le plus proche à 1 mm.",
+            "step": "La source dit que l’on interpole entre les fils. Le centre de gravité est ici la façon de le faire ; les parts suivent de l’équation du guide et de la courbe en cloche supposée."
+          },
+          "ghosts": {
+            "title": "Deux doigts, quatre lieux",
+            "setting": "Lignes et colonnes seules, deux doigts sur les colonnes 2 et 5 et les lignes 3 et 7.",
+            "reads": "L’exemple de Microchip : deux colonnes touchées et deux lignes touchées, quatre croisements, dont deux vrais touchers.",
+            "why": "Vérifie pourquoi les lignes et les colonnes seules ne suffisent pas pour deux doigts."
+          }
+        }
+      },
+      "symbols": {
+        "touch_C": "bout du doigt face au fil",
+        "touch_eps0": "constante électrique, 8,85·10⁻¹²",
+        "touch_eps": "permittivité de la couverture",
+        "touch_A": "surface du bout du doigt, 50,3",
+        "touch_d": "épaisseur de la couverture",
+        "touch_S": "ce qui manque au croisement",
+        "touch_Cxy": "croisement intact",
+        "touch_Cf": "le chemin vers la terre par le doigt",
+        "touch_Cxyt": "le pont par le doigt",
+        "touch_q": "ce qui reste du bout du doigt avec le gant",
+        "touch_dg": "épaisseur du gant",
+        "touch_epsg": "permittivité du gant",
+        "touch_dC": "changement d’un fil sous le doigt",
+        "touch_x": "lieu calculé",
+        "touch_Si": "ce qui manque dans la colonne i",
+        "touch_xi": "lieu de la colonne i",
+        "touch_n": "lieux trouvés",
+        "touch_nxy": "colonnes touchées et lignes touchées"
+      }
+    }
+  }
+}

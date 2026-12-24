@@ -1,0 +1,119 @@
+[
+ {
+  "key": "fixed",
+  "unit": "Hz",
+  "expected": 284386.68245,
+  "measured": 284386.68245,
+  "deviation": 0.0,
+  "tolerance": 1e-12,
+  "derived": false,
+  "setting": {
+   "coil_h": 0.00135,
+   "tank_f": 2.2e-10,
+   "antenna_f": 1.2e-11,
+   "hand_m": 0.05,
+   "gap_m": 0.8
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “LC circuit”, §Resonance effect",
+    "url": "https://en.wikipedia.org/wiki/LC_circuit",
+    "quote": "The resonant frequency of the LC circuit is ω₀ = 1/√(LC), where L is the inductance in henries, and C is the capacitance in farads. … The equivalent frequency in units of hertz is f₀ = ω₀/2π = 1/(2π√(LC))."
+   },
+   {
+    "cite": "Moog Music, “Understanding, Customizing, and Hot-Rodding Your Etherwave Theremin” (2003), p. 1–2, Hand Capacitance",
+    "url": "https://web.archive.org/web/20071020164938/http://moogmusic.com/manuals/HotRodEtherwav.pdf",
+    "quote": "your hand is effectively grounded by being attached to your body, so the antenna and your hand form a variable capacitor to ground. We call this variable capacitance hand capacitance. You increase the hand capacitance by bringing your hand nearer to the antenna. In normal theremin playing, hand capacitance is less than one picofarad, a very small capacitance change indeed! In addition to hand capacitance, a theremin antenna has a fixed capacitance to ground, which we'll call the antenna capacitance. Antenna capacitance depends mostly on the size of the antenna, and is typically 10-15 picofarads."
+   }
+  ]
+ },
+ {
+  "key": "etherwave",
+  "unit": "Hz",
+  "expected": 3000.0,
+  "measured": 3000.0,
+  "deviation": 5.60855066093e-15,
+  "tolerance": 1e-09,
+  "derived": false,
+  "setting": {
+   "coil_h": 0.0013441958751543946,
+   "tank_f": 2.2e-10,
+   "antenna_f": 1.2e-11,
+   "hand_m": 0.05,
+   "gap_m": 0.009350353454812136
+  },
+  "sources": [
+   {
+    "cite": "Moog Music, “Understanding, Customizing, and Hot-Rodding Your Etherwave Theremin” (2003), p. 3, Tone Production and Pitch Control",
+    "url": "https://web.archive.org/web/20071020164938/http://moogmusic.com/manuals/HotRodEtherwav.pdf",
+    "quote": "It consists of two high-frequency oscillators, plus a detector circuit which extracts the difference frequency, or beat frequency. One of the high-frequency oscillators (called the fixed pitch oscillator) operates at about 285 kHz, while the other high-frequency oscillator (called the variable pitch oscillator) operates over a range of about 282 - 285 kHz. The difference frequency ranges from zero to about 3 kHz, which is three and a half octaves above middle C."
+   },
+   {
+    "cite": "Wikipedia, “Heterodyne”, §Applications, Music synthesis, and §Mathematical principle",
+    "url": "https://en.wikipedia.org/wiki/Heterodyne",
+    "quote": "The output of a fixed radio frequency oscillator is mixed with that of an oscillator whose frequency is affected by the variable capacitance between the antenna and the musician's hand as it is moved near the pitch control antenna. The difference between the two oscillator frequencies produces a tone in the audio range. … cos(2πf₁t) cos(2πf₂t) = ½cos[2π(f₁ − f₂)t] + ½cos[2π(f₁ + f₂)t] … The result is the sum of two sinusoidal signals, one at the sum f₁ + f₂ and one at the difference f₁ − f₂ of the original frequencies."
+   },
+   {
+    "cite": "Wikipedia, “Theremin”, §Operating principles",
+    "url": "https://en.wikipedia.org/wiki/Theremin",
+    "quote": "The instrument's pitch circuitry includes two radio-frequency oscillators set below 500 kHz to minimise radio interference. One oscillator operates at a fixed frequency. The frequency of the other oscillator is almost identical and is controlled by the performer's distance from the pitch-control antenna. … The mixer produces the audio-range difference between the frequencies of the two oscillators at each moment, which is the tone that is then wave-shaped, amplified, and sent to a loudspeaker."
+   }
+  ]
+ },
+ {
+  "key": "hand",
+  "unit": "pF",
+  "expected": 1.11907719357,
+  "measured": 1.11907719357,
+  "deviation": 1.98417594605e-16,
+  "tolerance": 1e-12,
+  "derived": false,
+  "setting": {
+   "coil_h": 0.00135,
+   "tank_f": 2.2e-10,
+   "antenna_f": 1.2e-11,
+   "hand_m": 0.05,
+   "gap_m": 0.1
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “Capacitance”, §Capacitance of conductors with simple shapes, “Sphere in front of wall” and “Sphere” (after Maxwell, A Treatise on Electricity and Magnetism, 1873, p. 266 ff)",
+    "url": "https://en.wikipedia.org/wiki/Capacitance",
+    "quote": "Sphere in front of wall: C = 4πεa Σₙ₌₁^∞ sinh(ln(D + √(D² − 1)))/sinh(n ln(D + √(D² − 1))); a: Radius; d: Distance, d > a; D = d/a. Sphere: C = 4πεa; a: Radius"
+   },
+   {
+    "cite": "S. Alonso-Pérez, “Playing with electromagnetic waves: The science of the theremin”, Physics Today 78 (11), Quick Study (2025)",
+    "url": "https://physicstoday.aip.org/news/playing-with-electromagnetic-waves-the-science-of-the-theremin",
+    "quote": "Together, the vertical antenna and the player’s hand make up the two conductive plates of a capacitor whose dielectric is the air between them. As the hand approaches the antenna, the capacitance increases, which changes the frequency of the alternating current in a circuit and results in a higher pitch. Specifically, the change in capacitance—typically only a few picofarads—changes the frequency of a variable oscillator."
+   }
+  ]
+ },
+ {
+  "key": "far",
+  "unit": "pF",
+  "expected": 0.168587746087,
+  "measured": 0.168587765096,
+  "deviation": 1.12754554512e-07,
+  "tolerance": 1e-05,
+  "derived": true,
+  "setting": {
+   "coil_h": 0.00135,
+   "tank_f": 2.2e-10,
+   "antenna_f": 1.2e-11,
+   "hand_m": 0.05,
+   "gap_m": 0.8
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “Capacitance”, §Capacitance of conductors with simple shapes, “Two spheres, equal radius” (after Maxwell 1873 and Rawlins 1985)",
+    "url": "https://en.wikipedia.org/wiki/Capacitance",
+    "quote": "C = 2πεa Σₙ₌₁^∞ sinh(ln(D + √(D² − 1)))/sinh(n ln(D + √(D² − 1))) = 2πεa[1 + 1/(2D) + 1/(4D²) + 1/(8D³) + 1/(8D⁴) + 3/(32D⁵) + O(1/D⁶)] … a: Radius; d: Distance, d > 2a; D = d/2a, D > 1"
+   },
+   {
+    "cite": "Wikipedia, “Capacitance”, §Capacitance of conductors with simple shapes, “Sphere in front of wall” and “Sphere” (after Maxwell, A Treatise on Electricity and Magnetism, 1873, p. 266 ff)",
+    "url": "https://en.wikipedia.org/wiki/Capacitance",
+    "quote": "Sphere in front of wall: C = 4πεa Σₙ₌₁^∞ sinh(ln(D + √(D² − 1)))/sinh(n ln(D + √(D² − 1))); a: Radius; d: Distance, d > a; D = d/a. Sphere: C = 4πεa; a: Radius"
+   }
+  ]
+ }
+]

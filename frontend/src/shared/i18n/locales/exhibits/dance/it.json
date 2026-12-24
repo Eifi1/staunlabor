@@ -1,0 +1,192 @@
+{
+  "experiments": {
+    "dance": {
+      "at": {
+        "build": "Si strofina una lastra di plastica con un pezzo di cuoio e la si appoggia poi su una lastra di rame con un bordo, pochi centimetri sopra il rame. Nell’intercapedine ci sono piccole palline di polistirolo espanso.",
+        "dance": "Appena la lastra è appoggiata, le palline cominciano a saltare: su fino alla lastra, giù fino al rame, molte volte al secondo. Col tempo rallentano, una dopo l’altra resta giù, e dopo qualche secondo tutto è fermo.",
+        "beads": "La pagina calcola 25 palline da 1,2 a 1,8 mm di raggio sotto una lastra di 20 × 20 cm, a 3 cm sopra il rame."
+      },
+      "view": "La lastra di plastica sopra il rame vista di lato, in mezzo le palline, colorate secondo la loro carica",
+      "play": {
+        "title": "Strofinare la lastra",
+        "hint": "La lastra è strofinata e appoggiata. Le palline sono colorate secondo la loro carica: più intenso il colore, più carica. «Strofinare» ricarica la lastra; la carica, la grandezza delle palline e l’intercapedine si regolano accanto.",
+        "rub": "Strofinare",
+        "plastic": "lastra di plastica",
+        "copper": "rame, a terra",
+        "supply_short": "alimentatore",
+        "positive": "carica positiva",
+        "negative": "carica negativa",
+        "plate": "Carica della lastra",
+        "rate": "Andate e ritorni al secondo",
+        "caption": "Palline e lastre sono colorate secondo la loro carica. Sotto, gli ultimi {{seconds}} s: la carica della lastra e le andate e ritorni al secondo di tutte le palline; tratteggiata, la carica con cui la pallina più piccola si stacca appena.",
+        "trace": "La carica della lastra e le andate e ritorni al secondo negli ultimi {{seconds}} s; da {{lift}} nC si stacca la pallina più piccola",
+        "weak": "Troppo poca carica: nessuna pallina si stacca. La più piccola ha bisogno di {{first}} nC sulla lastra.",
+        "over": "Dopo {{time}} s la danza è finita: tutte le palline sono ferme.",
+        "held_status": "Collegata all’alimentatore la lastra non perde nulla: {{dancing}} palline su {{total}} continuano a danzare.",
+        "dancing": "Danzano {{dancing}} palline su {{total}}.",
+        "plate_mode": "La lastra",
+        "plates": {
+          "rubbed": "strofinata",
+          "held": "all’alimentatore"
+        },
+        "air": "Aria",
+        "air_hint": "Senza aria le palline saltano come nel vuoto: più veloci, e finché la lastra porta meno carica.",
+        "time": "Tempo",
+        "field": "Campo tra le lastre",
+        "current": "Corrente",
+        "charge": "Carica dopo lo strofinio",
+        "charge_hint": "Qui 100 nC su 20 × 20 cm. Più carica, più intenso il campo; oltre 1062,5 nC scoccherebbe una scintilla attraverso l’aria.",
+        "radius": "Grandezza delle palline (raggio)",
+        "radius_hint": "Il raggio medio; le palline sono fino al {{spread}} % più piccole e più grandi. Le più grandi hanno bisogno di un campo più intenso per staccarsi.",
+        "gap": "Intercapedine",
+        "gap_hint": "Dal rame alla faccia inferiore della lastra. Un’intercapedine più larga significa voli più lunghi nello stesso campo."
+      },
+      "figures": {
+        "title": "Che cosa dà la costruzione",
+        "hint": "Per la carica, la grandezza e l’intercapedine impostate sopra, e la pallina media.",
+        "field": "Campo dopo lo strofinio",
+        "bead": "Carica di una pallina",
+        "lift": "Carica che la solleva",
+        "across": "Primo volo fino alla lastra",
+        "rate": "Andate e ritorni al secondo, carica mantenuta",
+        "current": "Corrente di una pallina",
+        "stop": "Carica a cui si ferma",
+        "still": "Danza finita dopo",
+        "left": "Resta sulla lastra",
+        "verdict": "No. Sulla lastra restano {{left}} nC su {{start}} nC, il {{share}} %. Una pallina ferma si stacca solo se la lastra porta almeno {{first}} nC: per questo non danza più nulla, anche se si appoggia di nuovo la lastra. Solo uno strofinio nuovo riporta la danza.",
+        "verdict_weak": "Qui non danza nulla: una pallina ferma si stacca solo se la lastra porta almeno {{first}} nC."
+      },
+      "model": {
+        "intro": "La lastra strofinata porta una carica Q. Nel rame sottostante, collegato a terra, si raccoglie altrettanta carica di segno opposto. Tra i due c’è un campo uniforme.",
+        "field": "Il campo nell’intercapedine: la carica della lastra distribuita sulla sua superficie. All’exhibit,100 nC su 20 × 20 cm, 282 kV/m.",
+        "charge": "Una pallina che tocca una lastra ne prende carica: π²/6 volte quella che si trova su un pezzo di lastra grande quanto la superficie della pallina. È il risultato di Maxwell per una sfera conduttrice su un piano. All’exhibit lapallina media porta 116 pC.",
+        "lift": "Sul rame porta la carica del rame e viene spinta verso l’alto. Poiché il piano la trattiene ancora, questa spinta è solo l’83 % di q·E. Si stacca appena la spinta supera il suo peso: la pallina media da 90 kV/m, cioè 31,9 nC sulla lastra.",
+        "flight": "In volo è una carica nel campo: sulla pallina agiscono q·E, il suo peso e la resistenza dell’aria. Venendo dal rame q è negativa e sale; venendo dalla lastra q è positiva e scende.",
+        "touch": "A ogni contatto conserva la frazione e della sua velocità, supposta la metà, e scambia la sua carica con quella della lastra toccata. La lastra di plastica cede ciò che la pallina porta via; al rame provvede la terra.",
+        "current": "Ogni andata e ritorno porta 2q dalla lastra al rame. Con f andate e ritorni al secondo è una corrente, e ciò che porta via manca alla lastra.",
+        "stop": "Senza aria una pallina continua a saltare finché q·E scende sotto la frazione (1 − e²)/(1 + e²) del suo peso: il resto lo dà lo slancio che si porta da un giro al successivo. Senza aria la pallina media si ferma a 63,6 kV/m, con l’aria già a 69,1 kV/m, entrambi sotto i 90 kV/m che la sollevano da ferma.",
+        "foam": "Che cosa la pagina suppone per il polistirolo: le formule valgono per sfere conduttrici, ma la schiuma isola. La pagina suppone che un velo di umidità sulla sua superficie prenda tutta la carica durante il contatto, e che la lastra di plastica ceda carica come un conduttore là dove una pallina la tocca. Il polistirolo vero si carica più lentamente e meno: salta più di rado, e la sua danza dura più a lungo di quanto calcolato qui."
+      },
+      "symbols": {
+        "E": "il campo tra le lastre",
+        "Q": "la carica della lastra di plastica",
+        "eps0": "la costante dielettrica del vuoto",
+        "A": "la superficie della lastra",
+        "q": "la carica di una pallina: positiva come la lastra dopo averla toccata, negativa dopo aver toccato il rame",
+        "r": "il raggio della pallina",
+        "F0": "la spinta del campo su una pallina appoggiata su una lastra",
+        "zeta": "la somma 1 + 1/2³ + 1/3³ + …, circa 1,202",
+        "m": "la massa della pallina",
+        "g": "l’accelerazione di gravità",
+        "rho": "la densità della schiuma",
+        "v": "la velocità della pallina, positiva verso l’alto",
+        "t": "il tempo",
+        "rhoL": "la densità dell’aria",
+        "cd": "il coefficiente di resistenza di una sfera",
+        "e": "la frazione della velocità che resta a un contatto",
+        "vv": "la velocità prima e dopo il contatto",
+        "qq": "la carica della pallina prima e dopo il contatto",
+        "dQ": "di quanto cambia la carica della lastra di plastica quando una pallina la tocca",
+        "I": "la corrente che porta una pallina",
+        "dt": "la durata di un’andata e ritorno",
+        "f": "le andate e ritorni al secondo",
+        "Ec": "il campo a cui si ferma una pallina che salta"
+      },
+      "computed": {
+        "system": "Tra due contatti la forza su una pallina è fissa: la sua carica, il campo e il suo peso non cambiano. Con una resistenza dell’aria che cresce col quadrato della velocità, questo volo ha una soluzione esatta. La pagina calcola con essa di contatto in contatto: cerca la pallina che raggiunge per prima una lastra, calcola fino a quel momento e applica il contatto.",
+        "exact": "Nel verso della forza la velocità tende alla velocità limite V, e il percorso è un logaritmo. Contro la forza vale lo stesso con tan al posto di tanh, finché la pallina inverte il moto. Senza aria resta il lancio ordinario.",
+        "u": "la velocità in unità di V, all’inizio u₀",
+        "V": "la velocità limite, a cui resistenza e forza sono uguali",
+        "a": "la forza per unità di massa, da q·E/m e g",
+        "k": "la resistenza dell’aria per metro percorso, ρ_L·c_d·π·r²/(2m)",
+        "y": "l’altezza della pallina sopra il rame, all’inizio y₀",
+        "touches": "Quando una pallina tocca la lastra di plastica, la carica di questa scende, e da quel momento tutte le altre continuano a volare nel campo più debole. Al rame cambia solo la pallina che tocca. Se il salto dopo un rimbalzo sul rame durasse meno di 0,1 ms, la pallina resta giù.",
+        "check": "I test della pagina confrontano ogni volo con l’equazione del moto, calcolata passo per passo (Runge-Kutta), e il calcolo nel vostro browser, fotogramma per fotogramma, con quello del motore di calcolo del sito.",
+        "left_out": "Tralasciato: che le cariche delle palline in volo modificano il campo e si respingono; i loro movimenti laterali e i loro urti; il bordo della lastra; la loro forma, pezzi anziché sfere, e la loro rotazione; la forza vicino a una lastra, calcolata come q·E in volo e come F₀ per una pallina appoggiata; la carica che sfugge attraverso l’aria. I valori sono un esempio: schiuma da 20 kg/m³, e = 0,5 e un coefficiente di resistenza di 0,47."
+      },
+      "sweet": {
+        "shuttle": "Il trucco: ogni pallina è un taxi per la carica. Sul rame si carica negativamente e vola verso la lastra; lì si carica positivamente e torna indietro. Ogni andata e ritorno porta 2q dalla lastra al rame. Se un alimentatore mantenesse la carica, sarebbero 890 andate e ritorni al secondo per tutte le 25 palline insieme, una corrente di 0,21 µA.",
+        "square": "Il doppio della carica significa il doppio per ogni giro e il doppio dei giri: quattro volte la corrente. Per questo la carica non si dimezza in tempi uguali come in un decadimento. All’exhibit laprima metà se ne va in mezzo secondo, la metà successiva impiega un secondo intero.",
+        "stop": "E la danza finisce prima che la lastra sia vuota: una pallina che salta si porta lo slancio da un giro al successivo e arriva ancora su dove il campo non potrebbe più sollevarla da ferma. All’exhibit tutto finisce dopo 4,5 s e 651 giri, e sulla lastra restano 22,2 nC, poco più di un quinto. La pallina più piccola avrebbe bisogno di 28,5 nC per staccarsi di nuovo, la più grande di 34,9 nC. Le grandi si fermano per prime, le piccole per ultime.",
+        "foam": "Le vere palline di polistirolo prendono la loro carica più lentamente e non del tutto. Per questo saltano più di rado e portano meno; la loro danza dura più a lungo di quanto calcolato qui, ma si svolge allo stesso modo: prima frenetica, poi più lenta, e ferma prima che la lastra sia vuota."
+      },
+      "chart": {
+        "hint": "Le andate e ritorni al secondo della pallina media in funzione della carica della lastra, mantenuta da un alimentatore. Da ferma comincia solo al distacco; se salta già, continua fino a fermarsi. Per la vostra costruzione, {{travel}} mm di volo.",
+        "rest": "da ferma",
+        "hopping": "già in salto",
+        "rate": "Andate e ritorni al secondo",
+        "charge": "Carica della lastra",
+        "lift": "si stacca",
+        "stop": "si ferma"
+      }
+    },
+    "checks": {
+      "cases": {
+        "dance": {
+          "charge": {
+            "title": "La carica di una pallina",
+            "setting": "L’exhibit: 100 nC su 20 × 20 cm; la pallina media, 1,5 mm di raggio, sul rame quando si appoggia la lastra.",
+            "reads": "Una sfera conduttrice di raggio r che tocca un piano con la carica superficiale σ₀ porta q = (2/3)·π³·r²·σ₀: π²/6 volte la carica che avrebbe la sua stessa superficie con σ₀ (la soluzione di Maxwell).",
+            "why": "Verifica la carica con cui calcola la pagina: 116,27 pC. Un fattore 4π in più o in meno, o un ε₀ doppio, si vedrebbe qui. Sotto la lastra il rame a terra porta tanta carica per superficie quanta la lastra: σ₀ = Q/A."
+          },
+          "lift": {
+            "title": "Il distacco da fermi",
+            "setting": "L’exhibit; la carica minima della lastra a cui la pallina media lascia il rame.",
+            "reads": "La forza su una sfera conduttrice che tocca un piano è c·a²·E² con c = ζ(3) + 1/6; può staccarsi appena questa forza ne regge il peso (4/3)·π·ρ·g·a³.",
+            "why": "Verifica quando la pagina lascia andare una pallina: a 31,86 nC sulla lastra. Se calcolasse con q·E invece che con la forza al contatto, si staccherebbe già a 29,1 nC.",
+            "step": "La prima fonte calcola in unità gaussiane: 4πρga/(3c) diventa in SI ρga/(3c·ε₀). La seconda fonte dà la stessa formula in SI con c = 1,368. La carica della lastra per questo campo è ε₀·A·E₁; ζ(3) è qui sommata come serie."
+          },
+          "across": {
+            "title": "Il primo volo",
+            "setting": "La lastra all’alimentatore con 100 nC; la pallina media, da ferma sul rame fino al primo contatto con la lastra.",
+            "reads": "Un corpo che cade da fermo contro una resistenza dell’aria proporzionale al quadrato della velocità percorre (v∞²/g)·ln cosh(g·t/v∞) nel tempo t, con la velocità limite v∞ = √(2mg/(ρ·C_D·A)).",
+            "why": "Verifica i voli della pagina con la resistenza dell’aria: 23,26 ms per 27 mm. Un errore nella resistenza o nella forza del campo sposterebbe questo tempo.",
+            "step": "Nel campo agisce, al posto del peso, la forza fissa q·E − m·g verso l’alto: l’equazione resta la stessa, con a = q·E/m − g al posto di g. Risolta per il tempo: t = (v∞/a)·arcosh(e^(a·s/v∞²))."
+          },
+          "current": {
+            "title": "La corrente di una pallina che salta",
+            "setting": "La lastra all’alimentatore con 100 nC, senza aria; la pallina media, una volta che i suoi giri si ripetono.",
+            "reads": "Un disco che vola avanti e indietro tra due lastre porta 2q a ogni giro: la sua corrente è I = 2q/(t₊ + t₋). I tempi di volo seguono dalle equazioni di secondo grado con le velocità del regime stazionario.",
+            "why": "Verifica i giri della pagina senza aria: 9,335 nA, 40,1 giri al secondo. Una restituzione o un tempo di volo sbagliati cambierebbero la corrente.",
+            "step": "La fonte calcola con un disco piatto alla tensione V attraverso la distanza d. Qui è una sfera con la carica di Maxwell che percorre s = d − 2r: q·V diventa q·E·s e d diventa s."
+          },
+          "stop": {
+            "title": "Quando si ferma una pallina che salta",
+            "setting": "Senza aria, la lastra all’alimentatore; la carica minima a cui la pallina media raggiunge ancora la lastra giro dopo giro.",
+            "reads": "Il disco si ferma quando arriverebbe in cima con velocità nulla: q·V_c = (1 − η²)/(1 + η²)·m·g·d.",
+            "why": "Verifica la fermata della pagina: a 22,51 nC, sotto i 31,86 nC che sollevano la pallina da ferma. Senza lo slancio da un giro al successivo si fermerebbe già a 29,1 nC.",
+            "step": "q·V diventa q·E·s e d diventa s; s si semplifica. Con la q = (2/3)·π³·ε₀·E·r² di Maxwell, risolta per il campo; la carica della lastra è ε₀·A·E_c."
+          }
+        }
+      },
+      "symbols": {
+        "dance_q": "carica della pallina",
+        "dance_r": "raggio della sfera",
+        "dance_sigma": "carica per superficie del piano",
+        "dance_Q": "carica della lastra",
+        "dance_A": "superficie della lastra",
+        "dance_E1": "campo a cui la sfera si stacca",
+        "dance_c": "il numero della fonte per la forza al contatto",
+        "dance_rho": "densità della sfera",
+        "dance_eps0": "costante dielettrica del vuoto",
+        "dance_zeta": "la somma 1 + 1/2³ + 1/3³ + …",
+        "dance_Q1": "carica della lastra per questo campo",
+        "dance_s": "volo dal rame alla lastra",
+        "dance_t": "tempo di volo",
+        "dance_vinf": "velocità limite",
+        "dance_accel": "accelerazione dovuta a campo e peso",
+        "dance_m": "massa della pallina",
+        "dance_rho_air": "densità dell’aria",
+        "dance_cd": "coefficiente di resistenza",
+        "dance_E": "campo tra le lastre",
+        "dance_I": "corrente di una pallina",
+        "dance_tpm": "tempi di volo in salita e in discesa",
+        "dance_v0": "velocità alla partenza in basso e in alto",
+        "dance_apm": "accelerazioni in salita e in discesa",
+        "dance_eta": "frazione della velocità che resta a un contatto",
+        "dance_Ec": "campo a cui i salti si fermano",
+        "dance_Qc": "carica della lastra per questo campo"
+      }
+    }
+  }
+}

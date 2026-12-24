@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "compost": {
+      "at": {
+        "heap": "Un montón de césped cortado y hojas, de un metro cúbico aproximadamente. Dentro hay un termómetro clavado, y se puede meter la mano.",
+        "heat": "Dentro está templado, al cabo de unos días incluso caliente, y en los días frescos el montón humea. Nadie lo calienta: bacterias y hongos se comen el césped y las hojas muertos, y con su trabajo se libera calor.",
+        "turn": "Al cabo de unas semanas se enfría. Si se voltea, de modo que el borde quede dentro, vuelve a calentarse."
+      },
+      "view_scene": "El montón de compost en corte y, al lado, su temperatura durante doce semanas",
+      "view_trick": "El calor que produce y pierde un metro cuadrado de superficie, frente a la temperatura",
+      "scene": {
+        "day": "Día {{n}}",
+        "food": "Alimento: {{n}} %"
+      },
+      "chart": {
+        "axis_t": "días",
+        "axis_temp": "°C"
+      },
+      "trick": {
+        "caption": "Cuánto calor produce un montón lleno de alimento por cada metro cuadrado de su superficie, frente a la temperatura de su núcleo: para un cuarto, uno y cuatro metros cúbicos, con el aire a 15 °C. A trazos, lo que pierde un metro cuadrado, la misma recta para todos los montones. Donde corta una curva, el montón se quedaría si nunca se le acabara el alimento.",
+        "axis_t": "temperatura (°C)",
+        "axis_w": "W/m²",
+        "loss": "pérdida",
+        "heap": "{{v}} m³"
+      },
+      "play": {
+        "title": "Amontonar y esperar",
+        "hint": "Ponga en marcha el reloj: doce semanas pasan a cámara rápida. «Voltear» mezcla el borde frío con el núcleo, tantas veces como quiera (seis como máximo). Ajuste el tamaño del montón, el aire y el alimento.",
+        "turn": "Voltear",
+        "volume": "Tamaño del montón",
+        "volume_hint": "Un montón redondo; su borde de 15 cm se queda tan frío como el aire. Un cuarto de metro cúbico apenas se calienta; cuatro se calientan más y durante más tiempo. La marca: 1 m³, como en esta página.",
+        "air": "Aire",
+        "air_hint": "Así de caliente está el aire, y así de caliente está el montón al amontonarlo. Por debajo de 5 °C los microbios no comen. Las marcas: 5 °C y 15 °C, como en esta página.",
+        "food": "Alimento",
+        "food_hint": "La parte de la materia seca que se puede comer: mucha en el césped cortado, menos en hojas y ramitas. Con un 30 % el montón no llega a 55 °C. La marca: 50 %, como en esta página.",
+        "caption": "A la izquierda, el montón cortado, a escala: fuera el borde frío, dentro el núcleo, cuanto más caliente más naranja, con el termómetro. A la derecha, la temperatura del núcleo durante doce semanas y el alimento que queda en la escala de la derecha; lo que está por venir, pálido; a trazos 55 °C y el aire, arriba una marca por cada volteo.",
+        "peak_tile": "Máxima",
+        "peak_day_tile": "El día",
+        "warm_tile": "Hasta 50 °C",
+        "hot_tile": "Sobre 55 °C",
+        "most_tile": "Potencia máxima",
+        "eaten_tile": "Comido",
+        "heat_tile": "Calor",
+        "speeds": {
+          "1": "1 día por segundo",
+          "3": "3 días por segundo",
+          "7": "1 semana por segundo"
+        },
+        "status": {
+          "cold": "A {{air}} °C los microbios no comen; por debajo de {{least}} °C descansan, y el montón se queda frío.",
+          "built": "Recién amontonado y tan templado como el aire: {{t}} °C. Ponga en marcha el reloj.",
+          "heating": "Los microbios comen y calientan el núcleo: {{t}} °C.",
+          "hot": "Caliente: {{t}} °C. Por encima de 55 °C los microbios se vuelven más lentos; así el montón se mantiene solo por debajo de 80 °C.",
+          "cooling": "El alimento se acaba y el núcleo se enfría: {{t}} °C, queda un {{food}} % del alimento.",
+          "turned": "Volteado: el núcleo se ha enfriado a {{t}} °C, pero tiene alimento fresco del borde.",
+          "done": "Tras doce semanas: comido el {{eaten}} % del alimento, liberados {{heat}} kWh de calor."
+        }
+      },
+      "model": {
+        "intro": "En el montón viven bacterias y hongos. Se comen el césped y las hojas muertos y los queman lentamente con el oxígeno del aire hasta dióxido de carbono y agua, como una estufa, solo que más fría. La energía que obtienen se convierte en calor.",
+        "food": "La página toma la velocidad a la que comen proporcional al alimento que queda (cinética de primer orden): en su revisión (2006), Mason encontró que esos modelos aciertan mejor la temperatura de un montón que los que hacen crecer el número de bacterias. La temperatura cambia la tasa con el factor f(T).",
+        "food_numbers": "A 55 °C los microbios de esta página comen el 5 % de su alimento al día (k = 0,05 al día, una suposición de la página). Un metro cúbico contiene 100 kg de alimento: 500 kg, el 60 % agua, y la mitad de la materia seca comestible.",
+        "cardinal": "El factor f(T) es el modelo de temperaturas cardinales de Rosso y colaboradores (1993): cero por debajo de T_min y por encima de T_max, uno en el óptimo T_opt, una curva suave entre medias. Richard y Walker (2006) encontraron sus valores los más estables en el compostaje.",
+        "cardinal_numbers": "La página toma las temperaturas de Mason para el compost, 5, 55 y 80 °C. A 15 °C los microbios trabajan a una décima parte de su velocidad máxima, a 40 °C a 0,78, y a 68,4 °C, el punto más caliente del montón de esta página, todavía a 0,75.",
+        "heat": "El calor que liberan, la página lo calcula como si el alimento fuera glucosa, el componente de la celulosa: su poder calorífico dividido por su masa molar.",
+        "heat_numbers": "2805 kJ por mol son 15,6 MJ por kilogramo de alimento. Un mol necesita seis moles de oxígeno: 14,6 kJ por gramo de oxígeno, cerca de los 14,0 kJ con los que calculó Kaiser (1996). El montón de esta página desprende como máximo 446 W y consume entonces 1,0 g de oxígeno por kilogramo de materia orgánica y hora, en el extremo bajo de lo que Haug midió en compost (de menos de 1 a más de 10 g).",
+        "heap": "El montón es un cerro redondo. Pierde calor por su superficie, mientras que lo produce en todo su interior (Tom Richard, Cornell). Sus 15 cm más exteriores se quedan tan fríos como el aire; allí los microbios comen solo despacio. El núcleo interior tiene una sola temperatura.",
+        "loss": "Lo que pierde el núcleo crece con la superficie A del montón y con cuánto más caliente está que el aire. U lo reúne todo: el vapor, el aire que atraviesa el montón, la conducción del calor por el borde. Ninguna fuente leída da un valor para un montón abierto; la página toma 1,5 W/(m²·K).",
+        "loss_numbers": "Un metro cúbico mide 0,78 m de alto y tiene 3,84 m² de superficie; el 53 % es núcleo. Medio metro cúbico tiene 4,84 m² por cada metro cúbico, un cuarto 6,09 m²: cuanto más pequeño el montón, más superficie tiene para su interior.",
+        "turn": "Al voltearlo, el montón se mezcla: el borde y el núcleo reciben partes iguales del alimento que queda, y el calor del núcleo se reparte por todo el montón; lo que pasa al borde lo cede al aire. Así el núcleo primero se enfría, pero tiene alimento fresco.",
+        "turn_numbers": "Volteado el día 21, el núcleo de esta página se enfría de 52,0 a 34,5 °C y vuelve a calentarse, 58,3 °C el día 25. En vez de 16,5 días pasa 21,3 días por encima de 55 °C, y tras doce semanas se ha comido el 69 % del alimento en vez del 61 %. Volteado solo el día 60, ya no llega a 50 °C.",
+        "life": "Donde un montón de compost es más que el modelo: no trabaja una sola clase de microbio, sino muchas que se relevan, las que prefieren un calor moderado y las que aman el calor (termófilas). Necesitan oxígeno: un montón demasiado denso o mojado se asfixia, se pudre y huele, y voltearlo también mete aire. Un montón real pierde mucho calor con el vapor, tanto más cuanto más caliente está; por eso los montones reales grandes se quedan más cerca de 60 a 70 °C, donde la página lleva cuatro metros cúbicos a 74,9 °C."
+      },
+      "computed": {
+        "system": "Todo el modelo son tres ecuaciones diferenciales de primer orden: para la temperatura T del núcleo, su alimento B_c y el alimento del borde B_r. La capacidad calorífica C del núcleo es la de su agua y su materia seca: 0,80 MJ/K para el núcleo de esta página.",
+        "equations": "El núcleo se calienta con el calor que producen los microbios, menos la pérdida por la superficie; el alimento del núcleo mengua con la tasa a la temperatura del núcleo, el del borde con la tasa a la del aire.",
+        "solved": "Como f(T) hace las ecuaciones no lineales, la página las calcula paso a paso: con el método clásico de Runge-Kutta cada hora, durante doce semanas, con una muestra cada seis horas. Un volteo es un salto entre dos pasos. Pasos diez veces más pequeños cambian la temperatura en menos de una millonésima de grado; el navegador da los mismos pasos.",
+        "left_out": "Omitido: el oxígeno (un montón que se queda sin aire se vuelve más lento, y voltearlo también aporta aire); lo húmedo o seco que está el montón, salvo en su capacidad calorífica, y el agua que se va como vapor; que la pérdida con el vapor crece más deprisa que la temperatura; las muchas clases de microbios con sus propias temperaturas; las partes del alimento que se descomponen rápido y despacio; el suelo bajo el montón, el sol y la lluvia; y que el montón no está igual de caliente en todas partes."
+      },
+      "sweet": {
+        "trick": "El calor se produce en todo el montón, pero solo se pierde en su superficie. Un montón grande tiene detrás de cada metro cuadrado de superficie más alimento que uno pequeño, y por tanto más calor. Hasta 55 °C el trabajo de los microbios calienta el montón cada vez más deprisa; por encima se vuelven más lentos, y a 80 °C paran. Así un montón grande se mantiene solo justo por debajo, hasta que se acaba el alimento.",
+        "numbers": "En la imagen, ganancia y pérdida se encuentran para un cuarto de metro cúbico a 44,1 °C, para uno a 70,2 °C y para cuatro a 75,5 °C. El montón pequeño se come su alimento por el camino y solo llega a 28,3 °C; el de esta página alcanza 68,4 °C, ya 50 °C a los 2,6 días, y pasa 16,5 días por encima de 55 °C."
+      },
+      "symbols": {
+        "B": "alimento que queda",
+        "t": "tiempo",
+        "k": "parte del alimento que los microbios comen al día en el óptimo",
+        "f": "factor de la temperatura, de cero a uno",
+        "T": "temperatura del núcleo",
+        "Tcard": "las tres temperaturas cardinales: mínima, óptima, máxima",
+        "P": "calor que producen los microbios por segundo",
+        "H": "calor que da un kilogramo de alimento comido",
+        "Hc": "poder calorífico de la glucosa",
+        "M": "masa molar de la glucosa",
+        "L": "calor que pierde el núcleo por segundo",
+        "U": "pérdida por metro cuadrado y kelvin",
+        "A": "superficie del montón",
+        "Ta": "temperatura del aire",
+        "R": "radio del montón",
+        "V": "volumen del montón",
+        "Tturn": "temperatura del núcleo tras voltear",
+        "Vc": "volumen del núcleo",
+        "Bcr": "alimento en el núcleo y en el borde antes de voltear",
+        "Bturn": "alimento en el núcleo tras voltear",
+        "C": "capacidad calorífica del núcleo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "compost": {
+          "cardinal": {
+            "title": "Tres cuartos de velocidad a 68,4 °C",
+            "setting": "El montón de esta página: 1 m³ con el aire a 15 °C, la mitad de su materia seca alimento, recién amontonado.",
+            "reads": "Quiroz-Arita y colaboradores escriben el modelo de temperaturas cardinales de Rosso y colaboradores como su ecuación 2; Mason lo usó para compost con 5, 59 y 85 °C y con 5, 55 y 80 °C; Richard y Walker encontraron sus valores los más estables en el compostaje.",
+            "why": "Comprueba el factor con el que la página hace trabajar a los microbios en el punto más caliente del montón: la fórmula de Rosso a mano a 68,4 °C con 5, 55 y 80 °C da 0,7461."
+          },
+          "oxygen": {
+            "title": "14,6 kJ por gramo de oxígeno",
+            "setting": "El montón de esta página: 1 m³ con el aire a 15 °C, la mitad de su materia seca alimento, recién amontonado.",
+            "reads": "Chapman recopila cuánto calor libera un gramo de oxígeno en la descomposición: 14,0 kJ en Kaiser (1996), 15,94 kJ en Zanoni y Mueller; un mol de glucosa necesita seis moles de oxígeno. Wikipedia: el poder calorífico de la glucosa es 2805 kJ/mol.",
+            "why": "Comprueba el calor que la página da a un kilogramo de alimento: 2805 kJ/mol entre 6 · 32,0 g/mol son 14,61 kJ por gramo de oxígeno, un 4,4 % por encima de los 14,0 kJ de Kaiser; se permite un 15 %, lo que distan los valores en Chapman."
+          },
+          "heatup": {
+            "title": "A 50 °C en 2,6 días",
+            "setting": "El montón de esta página: 1 m³ con el aire a 15 °C, la mitad de su materia seca alimento, recién amontonado.",
+            "reads": "Cornell: un compost bien hecho se calienta a 40 o 50 °C en dos o tres días; las plantas grandes tardan de tres a cinco días en llegar a 60-70 °C.",
+            "why": "Comprueba lo rápido que se calienta el montón de esta página: 50 °C a los 2,60 días, un 3,9 % por encima del centro de dos a tres días; se permite medio día. k y U se eligieron para ello: el caso muestra que lo están, y no es una prueba independiente."
+          },
+          "hot": {
+            "title": "Máxima de 68,4 °C",
+            "setting": "El montón de esta página: 1 m³ con el aire a 15 °C, la mitad de su materia seca alimento, recién amontonado.",
+            "reads": "Wikipedia: según la temperatura se habla de compostaje en caliente, a unos 60 a 70 °C. Cornell: las plantas grandes alcanzan 60-70 °C.",
+            "why": "Comprueba el punto más caliente del montón de esta página: 68,4 °C, un 5,2 % por encima del centro de 60 a 70 °C; se permite un 7,7 %, la mitad del intervalo. El modelo no pierde más vapor al calentarse; con él, los montones grandes superan los 70 °C."
+          },
+          "course": {
+            "title": "59,18 °C el tercer día",
+            "setting": "El montón de esta página: 1 m³ con el aire a 15 °C, la mitad de su materia seca alimento, recién amontonado.",
+            "reads": "Quiroz-Arita y colaboradores: la descomposición es una ecuación diferencial de primer orden con factores del entorno, el de la temperatura según Rosso. Mason: aciertan mejor la temperatura los modelos que descomponen el alimento en primer orden, corregidos por la temperatura. Tom Richard: la pérdida va con la superficie, el calor con el volumen.",
+            "why": "Comprueba los pasos de tiempo de la página: las ecuaciones a mano con el método de Runge-Kutta cada seis minutos dan 59,18 °C el tercer día; la página, con pasos de una hora, lo mismo hasta 2·10⁻⁸.",
+            "step": "Ninguna fuente escribe así el balance de calor del montón. El núcleo gana el calor H·k·f(T)·B del alimento comido y pierde U·A·(T − T_a) por la superficie; su capacidad calorífica C lo convierte en el cambio de su temperatura."
+          },
+          "balance": {
+            "title": "942 MJ en doce semanas",
+            "setting": "El montón de esta página: 1 m³ con el aire a 15 °C, la mitad de su materia seca alimento, recién amontonado.",
+            "reads": "Mason: los modelos derivan el calor de la descomposición con cocientes de calor. Wikipedia: el poder calorífico de la glucosa es 2805 kJ/mol. Tom Richard: la pérdida va con la superficie.",
+            "why": "Comprueba que la página no pierde ni inventa calor: lo que libera el alimento comido, 942 MJ, es a mano lo que salió por la superficie, lo que el núcleo aún guarda por encima de la temperatura del aire y lo que liberó el borde; ambos coinciden hasta una milmillonésima.",
+            "step": "Ninguna fuente calcula este balance. Se sigue de la conservación de la energía: el calor H por kilogramo del alimento comido o sale por la superficie, o se queda en el núcleo, o se libera en el borde, que está a la temperatura del aire."
+          }
+        }
+      },
+      "symbols": {
+        "compost_f": "factor de temperatura de Rosso",
+        "compost_T": "temperatura",
+        "compost_Tcard": "temperaturas cardinales: 5, 55 y 80 °C",
+        "compost_q": "calor por gramo de oxígeno",
+        "compost_Hc": "poder calorífico de la glucosa, 2805 kJ/mol",
+        "compost_MO2": "masa molar del oxígeno",
+        "compost_t50": "días hasta 50 °C",
+        "compost_Tpeak": "temperatura máxima del núcleo",
+        "compost_C": "capacidad calorífica del núcleo",
+        "compost_Tta": "temperatura del núcleo y del aire",
+        "compost_t": "tiempo",
+        "compost_H": "calor por kilogramo de alimento",
+        "compost_k": "tasa en el óptimo",
+        "compost_B": "alimento en el núcleo",
+        "compost_U": "pérdida por metro cuadrado y kelvin",
+        "compost_A": "superficie del montón",
+        "compost_Q": "calor liberado",
+        "compost_Br": "alimento en el borde al principio"
+      }
+    }
+  }
+}

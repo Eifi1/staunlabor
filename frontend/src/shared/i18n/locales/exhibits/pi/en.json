@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "pi": {
+      "at": {
+        "station": "At the exhibit stands a computer. You type in six digits, a date say, and it looks for them among the first ten million decimal places of π. It nearly always finds them and shows where they stand.",
+        "date": "A date becomes digits like this: day, month and year, two digits each. 15 July 1970 is 150770; with the whole year it is 15071970, eight digits.",
+        "here": "This page computes the first million decimal places of π itself, on its server, and searches there. That is a tenth of what the exhibit searches – and it makes a big difference."
+      },
+      "view": "The decimal places of π around the date's first find: six digits above, eight below, the digits searched for framed and lit; dashed where they are not in the first million",
+      "view_short": "6 digits",
+      "view_long": "8 digits",
+      "view_place": "from place {{place}}",
+      "view_absent": "not in the first million",
+      "view_searching": "searching …",
+      "play": {
+        "title": "Look for a date",
+        "hint": "Enter a date, your birthday for instance, or draw a random one between {{first}} and {{last}}. It is searched for as six digits (DDMMYY) and as eight (DDMMYYYY).",
+        "date": "Date",
+        "random": "Random date",
+        "strings": "Searching for {{short}} and {{long}}",
+        "caption": "Places count from the first digit after the point: the 1 in 3.14 stands at place 1. The server computes the digits; your browser never downloads them.",
+        "status": "{{date}}: {{short}}; {{long}}.",
+        "found_one": "{{string}} stands from place {{place}}, once in the first million",
+        "found_other": "{{string}} stands from place {{place}}, {{count}} times in the first million",
+        "absent": "{{string}} is not in the first million",
+        "searching": "Searching for {{short}} and {{long}} …",
+        "first_time": "The first question after the server starts waits a few seconds: that is when it computes the million places, once, and keeps them.",
+        "expected": "For random digits: as six digits a date stands in a million places with a chance of just under two in three, as eight only about one time in a hundred."
+      },
+      "figures": {
+        "short": "Place of {{string}}",
+        "long": "Place of {{string}}",
+        "short_chance": "Chance, 6 digits (%)",
+        "long_chance": "Chance, 8 digits (%)"
+      },
+      "chance": {
+        "title": "How many places it takes",
+        "hint": "The chance to find a date against the number of places searched, on a logarithmic scale: as six digits and as eight. Marked: this page's million and the exhibit's ten million.",
+        "short": "6 digits",
+        "long": "8 digits",
+        "page": "page",
+        "station": "exhibit",
+        "value": "Found (%)",
+        "decimals": "Places searched",
+        "read": "Each curve rises most steeply where there are as many places as possible numbers: at a million for six digits, at a hundred million for eight. Ten times as many places turn 63 % into near certainty."
+      },
+      "model": {
+        "intro": "If the digits of π were drawn at random, each as often as the others and independent of them, the sum would be simple: the number searched for can start at any place, and it really starts there with the chance 1/10ᵏ, k being the number of its digits.",
+        "finds": "The expected number of finds: as many starts as there is room for, times the chance of each. For six digits in a million places it is almost exactly 1.",
+        "chance": "Many rare, independent chances: the number of finds follows the Poisson distribution, and with the chance e^(−λ) there is none. The rest is the chance to find the number at least once.",
+        "six_page": "6 digits, 1 million places (%)",
+        "eight_page": "8 digits, 1 million places (%)",
+        "six_station": "6 digits, 10 million places (%)",
+        "eight_station": "8 digits, 10 million places (%)",
+        "station": "That is why the exhibit finds nearly everything: in ten million places λ is 10 for six digits, and of the million six-digit numbers only about 45 are missing on average. This page searches a tenth of that: a date as six digits stands in it only with 63.2 %, as eight with 1.0 %.",
+        "real": "Whether the digits of π really behave as if random, nobody has proved. The first million behaves so: each digit occurs between 99 548 and 100 359 times. Of the million six-digit numbers, 631 548 stand in it, 63.15 %, where the sum says 63.21 %. Of the 36 525 days of the years 1925 to 2024, 22 986 stand in it as six digits (62.9 %) and 331 as eight (0.91 %)."
+      },
+      "symbols": {
+        "N": "number of places searched",
+        "k": "number of digits of the number searched for",
+        "lambda": "expected number of finds",
+        "P": "chance to find the number at least once",
+        "W": "mean wait: how many places one reads until the number first stands there in full",
+        "R": "the lengths of the number's ends that are also its beginning, its whole length k included",
+        "L": "length of such an end, in digits"
+      },
+      "computed": {
+        "system": "Nothing here moves by a differential equation. What is computed is π itself: the page's server works out the first million decimal places with the series of the Chudnovsky brothers. Each term adds a little more than 14 places.",
+        "series": "The series for 1/π. Its terms shrink so fast that some 70 500 terms are enough for a million places.",
+        "t": "the series' j-th term",
+        "j": "number of the term, from 0",
+        "abc": "the series' numbers: A = 13591409, B = 545140134, C = 640320",
+        "split": "The terms are not added one by one but split in halves: the terms from a to b are put together from the halves a to m and m to b, as three whole numbers P, Q and T. So in the end the computer multiplies a few huge numbers instead of very many small ones.",
+        "join": "Two halves put together. With all n terms, Q over T gives π; Newton's method supplies the square root of 10005.",
+        "PQT": "whole numbers that sum up the terms from a to b",
+        "amb": "first term, middle and end of a half",
+        "n": "number of terms",
+        "kept": "That takes a few seconds and happens once, at the first question after the server starts. A second question waits for the same computation rather than starting it again. After that the server keeps the million digits, a megabyte, and every search is a look-up of milliseconds. Your browser computes the chances and the waits, with the same formulas as the page's engine.",
+        "check": "The tests compare the digits with published ones: the first thousand places, the six nines from place 762 and how often each digit occurs in the first million. And they compute π a second time, with Machin's formula, to 20 000 places.",
+        "left_out": "Left out: the proof that the digits of π behave as if random – nobody has one. The chances hold for random digits; the real ones are tested here only in their first million. The Poisson approximation takes the places as independent; for a number that overlaps itself it is a little too high. And a date written another way, without the zeros say, is another number."
+      },
+      "sweet": {
+        "trick": "The trick: not every six-digit number keeps you waiting equally long. On average each stands there once per million places. But 111111 comes in clumps: once it stands there, the very next 1 completes it a second time. In return the gaps between the clumps are larger, and the first find comes later.",
+        "wait": "The mean wait until a number first stands there: 10 to the power of its length, plus 10 to the power of the length of each end that is also its beginning.",
+        "table": "Numbers that overlap themselves",
+        "string": "Number",
+        "borders": "Ends equal to the beginning",
+        "waits": "Wait W",
+        "first": "First in π from place",
+        "none": "not in the first million",
+        "clumps": "123456 has no such end and waits 1 000 000 places on average, 111111 on the other hand 1 111 110, 11.1 % longer. 121212 waits 1 010 100 places, 123123 1 001 000.",
+        "luck": "A mean says little about the single case: 123456, which waits shortest, is not in the first million at all, while 111111 stands from place 255 945.",
+        "nines": "And the six nines from place 762, named after the physicist Richard Feynman: a given six-digit number stands that early with a chance of only 0.08 %. They stand a second time from place 193 034."
+      }
+    },
+    "checks": {
+      "cases": {
+        "pi": {
+          "feynman": {
+            "title": "Six nines from place 762",
+            "setting": "The number 999999 in the first million decimal places.",
+            "reads": "A run of six nines starts at the 762nd place after the point, the so-called Feynman point; a second time from place 193 034.",
+            "why": "Checks the page's first 767 places and how it counts: it finds 999999 from place 762. A wrong digit before it, or counting from the 3 before the point, would show."
+          },
+          "counts": {
+            "title": "How often each digit occurs",
+            "setting": "The first million decimal places.",
+            "reads": "The first million places hold 99 959 zeros, 99 758 ones, 100 026 twos, 100 229 threes, 100 230 fours, 100 359 fives, 99 548 sixes, 99 800 sevens, 99 985 eights and 100 106 nines.",
+            "why": "Checks every digit of the million: the page counts each of the ten numbers exactly so. A single wrong digit anywhere would change two of them."
+          },
+          "million": {
+            "title": "Six digits in a million places",
+            "setting": "A six-digit number, a million random digits.",
+            "reads": "At each place the number starts with the chance 0.1⁶; it is found with 1 − (1 − 0.1⁶)^N, so for N = 1 000 000 with 63.212 %. The source's table gives 63 % for eight digits in a hundred million places, the same ratio.",
+            "why": "Checks the page's chance, 63.2119 %. It counts only the N − 5 starts there is room for and takes the exponential instead of the power; together that makes 3.2 parts in a million, and 10 are allowed."
+          },
+          "station": {
+            "title": "Six digits in ten million places",
+            "setting": "A six-digit number, ten million random digits: as many as the exhibit searches.",
+            "reads": "The same formula with N = 10 000 000 gives 99.99546 %. The source's table gives 99.995 % for seven digits in a hundred million places, again the same ratio.",
+            "why": "Checks the chance for the exhibit's ten million: the page gives 99.99546 %, alike to less than a part in a million. Of the million six-digit numbers only about 45 are then missing on average."
+          },
+          "share": {
+            "title": "The real digits against the sum",
+            "setting": "All million six-digit numbers from 000000 to 999999, searched for in the first million decimal places.",
+            "reads": "Were the digits random, each six-digit number would stand in them with p = 63.212 %. The share found scatters about p with the standard error √(p·(1 − p)/M) for M = 1 000 000 numbers.",
+            "why": "Checks the real digits of π: 631 548 of the numbers stand in them, 63.155 %, 1.2 standard errors below p. Three are allowed, 0.23 % of p.",
+            "step": "Each number counts 1 if it stands there, else 0: p on average, by the Pi-Search page's formula, with the spread √(p·(1 − p)). The share of M numbers has the standard error √(p·(1 − p)/M) if the numbers were found independently of each other. That is not quite so, since numbers that overlap share places; the sum takes it as an approximation."
+          },
+          "wait": {
+            "title": "111111 keeps you waiting longer",
+            "setting": "The number 111111, random digits.",
+            "reads": "A fair casino: before each digit a new player bets 1 franc that it is the number's first digit and bets every win on the next. When the number stands there, everyone whose digits matched to the last has won: 10⁶ + 10⁵ + 10⁴ + 10³ + 10² + 10 = 1 111 110 francs. That many digits fall on average until then.",
+            "why": "Checks the page's wait: 1 111 110, exactly. A sum without the overlaps would give 1 000 000, as for 123456.",
+            "step": "The source works it out for ABRACADABRA with 26 letters: 26¹¹ + 26⁴ + 26, since A and ABRA are ends that are also beginnings. With ten digits and 111111 every end is a beginning too, and each of the last six players wins."
+          }
+        }
+      },
+      "symbols": {
+        "pi_place": "place where the number starts, counted from the first digit after the point",
+        "pi_count": "how often the digit d occurs in the page's first million",
+        "pi_published": "how often it occurs according to the source",
+        "pi_chance": "chance to find the number at least once",
+        "pi_digits": "number of digits of the number searched for",
+        "pi_decimals": "number of places searched",
+        "pi_share": "share of the six-digit numbers that stand in the first million",
+        "pi_found": "number of six-digit numbers found",
+        "pi_strings": "number of all six-digit numbers, 1 000 000",
+        "pi_p": "chance for one number, by the Pi-Search page's formula",
+        "pi_error": "standard error of the share",
+        "pi_wait": "mean number of digits until 111111 first stands there"
+      }
+    }
+  }
+}

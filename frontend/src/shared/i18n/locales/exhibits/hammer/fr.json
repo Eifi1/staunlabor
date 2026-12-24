@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "hammer": {
+      "at": {
+        "heads": "Deux marteaux aux têtes de même poids frappent une enclume à la même vitesse. L’une des têtes est pleine. L’autre est creuse, et dans le creux se trouve de la grenaille libre : de petites billes d’acier.",
+        "you": "Frappez et regardez ce qui se passe après l’impact. Changez ensuite la quantité de grenaille dans la tête, le chemin qu’elle doit parcourir et la matière de la face de frappe."
+      },
+      "view_scene": "Deux têtes de marteau au-dessus d’une enclume, à gauche une pleine, à droite une avec de la grenaille libre",
+      "view_force": "Force sur l’enclume au cours du temps, pour les deux têtes",
+      "view_share": "Vitesse du rebond selon la part de grenaille",
+      "scene": {
+        "solid": "tête pleine",
+        "shot": "{{n}} % de grenaille",
+        "up": "{{n}} m/s vers le haut",
+        "down": "{{n}} m/s vers le bas",
+        "still": "immobile",
+        "clock": "{{n}} ms"
+      },
+      "chart": {
+        "axis_force": "Force en kN",
+        "axis_time": "Temps depuis le contact en ms",
+        "force_caption": "La force avec laquelle les faces appuient sur l’enclume. Triangle : la grenaille arrive ici. Trait vertical : l’instant de l’image du haut.",
+        "solid": "tête pleine",
+        "shot": "tête à grenaille",
+        "axis_rebound": "Rebond en m/s",
+        "axis_share": "Part de grenaille en %",
+        "late": "Face en acier, 10 mm à parcourir : la grenaille arrive tard",
+        "early": "Face en caoutchouc, 2 mm à parcourir : la grenaille arrive trop tôt"
+      },
+      "play": {
+        "title": "Frapper",
+        "hint": "Les deux têtes pèsent 1 kg et arrivent à 5 m/s. L’image va 250 fois plus lentement que le coup.",
+        "strike": "Frapper",
+        "face": "Face de frappe",
+        "face_steel": "Acier",
+        "face_plastic": "Plastique",
+        "face_rubber": "Caoutchouc",
+        "caption": "À gauche la tête pleine, à droite la tête à grenaille, dont on voit le creux. L’image s’arrête 16 ms après l’impact.",
+        "share": "Part de grenaille",
+        "share_hint": "La tête entière pèse toujours 1 kg. Plus de grenaille veut dire une coque plus légère.",
+        "gap": "Chemin libre de la grenaille",
+        "gap_hint": "La distance que la grenaille parcourt dans le creux avant de heurter l’avant.",
+        "back": "Ressort du coup",
+        "back_hint": "La part de sa vitesse qu’un coup rend : 100 % serait un choc parfaitement élastique.",
+        "beside": "pleine : {{value}}",
+        "rebound": "Rebond",
+        "jump": "Elle sauterait à",
+        "peak": "Force maximale",
+        "push": "La face appuie",
+        "impulse": "Impulsion",
+        "landed": "La grenaille arrive après",
+        "in_shot": "Perdu dans la grenaille",
+        "struck": "Dans la face et l’enclume",
+        "quiet": "Immobile avec une part de",
+        "quiet_note": "si elle arrive assez tard",
+        "status": {
+          "solid": "Sans grenaille, cette tête rebondit aussi, à {{speed}} m/s.",
+          "early": "La grenaille arrive alors que la face appuie encore. La tête rebondit à {{speed}} m/s, la pleine à {{solid}} m/s.",
+          "still": "La tête pleine rebondit à {{solid}} m/s. Celle à grenaille reste presque sur place.",
+          "second": "Trop de grenaille : après {{ms}} ms, elle pousse la tête une deuxième fois contre l’enclume. Puis la tête rebondit à {{speed}} m/s.",
+          "kick": "La grenaille freine le rebond, mais ne suffit pas tout à fait : {{speed}} m/s au lieu de {{solid}} m/s."
+        }
+      },
+      "model": {
+        "intro": "À l’impact, la face de frappe se comprime comme un ressort raide. Elle repousse la tête jusqu’à l’arrêter, puis la relance vers le haut. Elle garde une partie de l’énergie.",
+        "bounce": "Une tête pleine repart donc plus lentement qu’elle n’est arrivée. La part e s’appelle le coefficient de restitution.",
+        "bounce_numbers": "Avec les valeurs de départ, la tête pleine arrive à 5 m/s et repart à 3 m/s. Cela suffirait pour un saut de 46 cm. Edwin Morrison et Robert Petry ont fait osciller des marteaux contre une bille d’acier. En moyenne, ils ont mesuré un coefficient de 0,95 pour un bon marteau de mécanicien et de 0,70 pour un marteau bon marché en fonte.",
+        "landing": "Dans la tête creuse, seule la coque rebondit. La grenaille n’a encore rien touché et continue vers le bas à pleine vitesse. Quand elle arrive à l’avant, les deux quantités de mouvement s’ajoutent : celle de la coque vers le haut, celle de la grenaille vers le bas.",
+        "quiet": "Avec cette part, elles s’annulent exactement et la tête reste sur place. Plus le coup est élastique, plus il faut de grenaille, mais jamais plus de la moitié.",
+        "quiet_numbers": "Pour e = 0,6, c’est 37,5 %, pour le coefficient du marteau de mécanicien 49 %, pour celui de la fonte 41 %. Un brevet pour de tels marteaux indique : 25 à 70 % du poids de la tête, de préférence 30 à 60 %.",
+        "second": "Avec encore plus de grenaille, le mouvement vers le bas l’emporte et la tête frappe une deuxième fois. À 70 %, cela se produit après 2,7 ms dans le modèle.",
+        "impulse": "L’impulsion est la force additionnée au cours du temps. Elle change la quantité de mouvement de la tête. Une tête qui rebondit a donc poussé plus fort qu’une tête qui reste sur place.",
+        "impulse_numbers": "Dans le modèle, la tête pleine donne à l’enclume 8,0 N·s, celle à grenaille 5,0 N·s. La force maximale est plus petite aussi, 28 au lieu de 35 kN, car au début seule la coque frappe. Les forces dépendent de la raideur supposée de la face.",
+        "measured": "Felipe Pacheco-Vázquez et Stéphane Dorbolo ont laissé tomber de petits tubes contenant des billes. Pour que le premier rebond disparaisse, il fallait environ 1,5 fois e fois la masse du tube vide. Ici, e fois la masse de la coque suffit. Mais là-bas, les billes heurtaient le sol en même temps que le tube, pas après.",
+        "space": "Le même remède a servi dans un instrument construit pour la sonde Mars Observer. Un petit disque y rebondissait sur sa butée. Une poche au dos du disque, remplie à 85 % de billes d’acier de 0,76 mm, l’a amorti.",
+        "ball": "Ce que le coefficient de restitution fait de nombreux rebonds :",
+        "grip": "Ce qu’un coup provoque à l’autre bout du manche :"
+      },
+      "computed": {
+        "face": "La face est un ressort qui rend moins qu’il ne reçoit. Les programmes pour matériaux en vrac calculent aussi de cette façon, d’après Otis Walton et Robert Braun.",
+        "spring": "Au premier enfoncement, c’est (1) qui vaut. Au retour, c’est (2) : la force tombe plus vite et un creux demeure. Si la grenaille enfonce de nouveau la face, (2) vaut d’abord, puis de nouveau (1). Un deuxième coup repart de zéro.",
+        "stiffness": "Les raideurs sont supposées, seul leur ordre de grandeur compte : 50 000 kN/m pour l’acier, 2000 pour le plastique, 300 pour le caoutchouc. Une tête pleine touche ainsi l’enclume pendant 0,4, 1,8 ou 4,6 ms.",
+        "swing": "Tant que la face appuie, la coque suit un morceau de sinusoïde ; en l’air, une droite. Les deux s’écrivent directement, sans pas de temps. La formule vaut pour le premier enfoncement.",
+        "landing": "La grenaille arrive quand elle a pris sur la coque une avance égale à son chemin libre. L’ordinateur cherche cet instant par moitiés successives.",
+        "left_out": "Ne sont pas pris en compte : le poids et la main, qui comptent peu dans les premiers centièmes de seconde, le manche et une enclume qui cède. La grenaille est un bloc qui ne rebondit pas. En réalité, les billes arrivent l’une après l’autre, se heurtent et se frottent, ce qui allonge le coup. Ici, avec les valeurs de départ, le bloc n’arrive qu’après le contact, et la face appuie 0,28 ms au lieu de 0,36 ms pour la tête pleine. Chaque face a ici le ressort que vous réglez."
+      },
+      "sweet": {
+        "late": "Le truc, c’est le retard. La grenaille se trouve au fond de la tête et ne sent d’abord rien de l’impact. Ce n’est que lorsque la coque repart déjà qu’elle la frappe de l’intérieur.",
+        "cancel": "Deux élans s’opposent alors. Une coque légère qui veut monter lentement et un peu de grenaille qui veut descendre vite : ensemble, il ne reste presque rien.",
+        "caption": "Trait plein : le rebond tombe à zéro, puis vient un deuxième coup. Tirets : les mêmes quantités, arrivées trop tôt. Point : la part qui immobilise la tête.",
+        "early": "Si la grenaille arrive trop tôt, la face appuie encore. Elle ne fait alors que l’enfoncer davantage, et la face relance le tout ensemble. Avec une face en caoutchouc et 2 mm à parcourir, la tête du modèle rebondit à 2,85 m/s, presque comme une pleine. Avec 20 mm, elle reste presque sur place.",
+        "price": "Ce n’est pas gratuit. Sur les 12,5 J du coup, 7,5 J restent dans la grenaille selon le modèle, en frottement et en chaleur. Ce marteau ne frappe donc pas plus fort qu’un marteau plein, mais plus doucement, et il reste en bas."
+      },
+      "symbols": {
+        "e": "coefficient de restitution : part de la vitesse qu’un coup rend",
+        "v": "vitesse à l’impact, 5 m/s",
+        "vs": "vitesse de la tête pleine après le coup, vers le haut",
+        "r": "part de grenaille dans la masse de la tête",
+        "u": "vitesse de la tête une fois la grenaille arrivée, positive vers le haut",
+        "r0": "part de grenaille avec laquelle la tête reste sur place",
+        "J": "impulsion donnée à l’enclume",
+        "M": "masse de la tête entière, 1 kg",
+        "F": "force de la face",
+        "k": "raideur de la face",
+        "x": "enfoncement de la face",
+        "xr": "creux qui demeure",
+        "omega": "pulsation de la coque sur la face",
+        "t": "temps depuis le contact",
+        "s": "chemin libre de la grenaille"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hammer": {
+          "claw": {
+            "title": "Un marteau à panne fendue sur l’acier",
+            "setting": "Sans grenaille, ressort 89,63 %, acier.",
+            "reads": "Edwin Morrison et Robert Petry ont mesuré 0,8981 et 0,8945 pour leur marteau à panne fendue. La moyenne fois 5 m/s donne 4,48 m/s.",
+            "why": "Vérifie le rebond d’une tête pleine."
+          },
+          "quiet": {
+            "title": "Combien de grenaille il faut",
+            "setting": "48 % de grenaille, 10 mm à parcourir, ressort 94,72 %, acier.",
+            "reads": "Le brevet préfère 30 à 60 % du poids de la tête, soit 45 % au milieu. Pour le coefficient du marteau de mécanicien, le modèle demande 48,6 %.",
+            "why": "Vérifie que la part qui immobilise la tête se trouve dans la plage des vrais marteaux. La largeur de cette plage est admise."
+          },
+          "late": {
+            "title": "Trop peu de grenaille",
+            "setting": "20 % de grenaille, 10 mm à parcourir, ressort 60 %, acier.",
+            "reads": "0,8 kg de coque montent à 3 m/s, 0,2 kg de grenaille descendent à 5 m/s. Il reste 1,4 m/s vers le haut.",
+            "why": "Vérifie l’arrivée de la grenaille.",
+            "step": "Le brevet ne décrit le processus qu’avec des mots. La quantité de mouvement se conserve : 0,8 · 3 − 0,2 · 5 = 1,4 kg·m/s, répartis sur 1 kg."
+          },
+          "impulse": {
+            "title": "La force, additionnée",
+            "setting": "20 % de grenaille, 10 mm à parcourir, ressort 60 %, acier.",
+            "reads": "L’impulsion est le changement de la quantité de mouvement : de 5 m/s vers le bas à 1,4 m/s vers le haut pour 1 kg, soit 6,4 N·s.",
+            "why": "Vérifie la force sur tout le coup. La page l’additionne au cours du temps."
+          },
+          "contact": {
+            "title": "Combien de temps la face appuie",
+            "setting": "Sans grenaille, ressort 60 %, plastique.",
+            "reads": "Un quart d’oscillation à l’aller et un autre, plus court, au retour donnent 1,78 ms.",
+            "why": "Vérifie la durée du contact.",
+            "step": "À l’aller, la tête oscille sur un ressort de raideur k, au retour sur un ressort de raideur k/e². Le deuxième quart dure donc e fois le premier."
+          },
+          "peak": {
+            "title": "Au début, seule la coque frappe",
+            "setting": "36 % de grenaille, 10 mm à parcourir, ressort 60 %, acier.",
+            "reads": "Avec une coque de 0,64 kg, la force maximale vaut 0,8 fois celle d’une tête pleine : 28,3 kN.",
+            "why": "Vérifie la force maximale.",
+            "step": "La face absorbe toute l’énergie cinétique de la coque : ½(1 − r)M v² = ½k x². Avec F = k x, on obtient la formule ci-dessus."
+          }
+        }
+      },
+      "symbols": {
+        "hammer_vs": "vitesse de la tête pleine après le coup, vers le haut",
+        "hammer_e": "coefficient de restitution : part de la vitesse qu’un coup rend",
+        "hammer_v": "vitesse à l’impact, 5 m/s",
+        "hammer_r0": "part de grenaille avec laquelle la tête reste sur place",
+        "hammer_u": "vitesse de la tête une fois la grenaille arrivée, positive vers le haut",
+        "hammer_r": "part de grenaille dans la masse de la tête",
+        "hammer_J": "impulsion donnée à l’enclume",
+        "hammer_M": "masse de la tête entière, 1 kg",
+        "hammer_T": "durée pendant laquelle la face appuie",
+        "hammer_k": "raideur de la face",
+        "hammer_F": "force maximale de la face"
+      }
+    }
+  }
+}

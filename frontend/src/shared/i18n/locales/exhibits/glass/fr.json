@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "glass": {
+      "at": {
+        "table": "Sur une table se trouvent des verres à vin, certains vides, d’autres remplis d’eau à des hauteurs différentes. Mouillez un doigt et faites-le tourner lentement et régulièrement sur le bord : le verre se met à chanter.",
+        "rub": "Lequel chante le plus aigu, le vide ou le plein ? Regardez l’eau en même temps : à quatre endroits elle se ride, à quatre endroits entre eux elle reste calme, et le motif tourne avec votre doigt."
+      },
+      "view_side": "Le verre à vin vu de côté, avec l’eau dedans ; la surface de l’eau peut être déplacée",
+      "view_top": "Le bord du verre vu d’en haut dans sa vibration à quatre nœuds, et les rides sur l’eau",
+      "play": {
+        "title": "Frotter le verre",
+        "hint": "Frottez le bord et versez de l’eau : faites glisser la surface de l’eau dans le dessin ou avec le curseur. Comment sonne le verre vide, comment le plein ?",
+        "fill": "Niveau de l’eau",
+        "fill_hint": "La hauteur de l’eau dans le calice, rapportée à sa hauteur. Vous pouvez aussi faire glisser la surface de l’eau dans le dessin.",
+        "rub": "Frotter le bord",
+        "rub_hint": "Un doigt mouillé tourne sur le bord, et le verre chante.",
+        "sound_hint": "Joue le son du verre comme une sinusoïde pure tant que vous frottez.",
+        "volume": "Volume",
+        "caption": "À gauche, le verre vu de côté, à l’échelle, avec l’eau dedans. À droite, le bord vu d’en haut, pas à l’échelle : en pointillé au repos, en couleur dans sa vibration, très agrandie et ralentie ; les traits sont les quatre nœuds, le point est le doigt. Sur l’eau, les rides là où le bord vibre.",
+        "tone": "Son maintenant",
+        "empty": "Son à vide",
+        "level": "Niveau de l’eau",
+        "verdict": "Le verre plein chante plus grave : {{full}} Hz au lieu de {{empty}} Hz, {{cents}} cents plus bas qu’à vide. Une octave fait 1200 cents.",
+        "cents": "Plus bas qu’à vide",
+        "half": "À moitié plein",
+        "full": "Plein"
+      },
+      "chart": {
+        "tone": "Son",
+        "fill": "Niveau de l’eau",
+        "here": "Vous êtes ici",
+        "caption": "Le son du verre en fonction du niveau de l’eau : d’abord il baisse à peine, puis de plus en plus vite. La ligne est à votre niveau d’eau."
+      },
+      "change": {
+        "title": "Changer le verre",
+        "hint": "Un autre verre, un autre liquide.",
+        "radius": "Rayon du bord",
+        "radius_hint": "Un verre plus large chante plus grave, à peu près comme 1/R². La paroi reste au plus d’un huitième du rayon, le calice au moins aussi haut que le rayon.",
+        "wall": "Épaisseur de la paroi",
+        "wall_hint": "Une paroi plus épaisse chante plus aigu, en proportion de son épaisseur, et avec de l’eau son son baisse moins.",
+        "height": "Hauteur du calice",
+        "height_hint": "Du fond au bord. Un calice bas est plus rigide en bas et chante plus aigu.",
+        "liquid": "Masse volumique du liquide",
+        "liquid_hint": "L’eau a 1000 kg/m³, l’isopropanol 790 kg/m³. Plus le liquide est dense, plus le verre plein chante grave.",
+        "ring": "Anneau libre",
+        "empty": "Vide",
+        "full": "Plein",
+        "full_cents": "Plein, plus bas qu’à vide"
+      },
+      "model": {
+        "intro": "Le doigt ne glisse pas régulièrement : il colle, glisse, colle de nouveau, et chaque fois il donne au bord une petite poussée. Le bord répond dans sa vibration de flexion la plus grave : vu d’en haut, le cercle devient une ellipse couchée dans un sens, puis en travers. Quatre endroits vibrent vers l’intérieur et l’extérieur, quatre entre eux restent immobiles, les nœuds ; l’un est au doigt, et le motif tourne avec lui autour du verre.",
+        "ring": "Un anneau mince de rayon R et d’épaisseur de paroi a, dans sa n-ième vibration de flexion. Pour n = 2, avec quatre nœuds, le facteur vaut 6/√5 = 2,683. Un anneau comme le bord du verre de la page – 3,5 cm de rayon, paroi de 1,2 mm, verre sodocalcique de 72 GPa et 2520 kg/m³ – vibre 645,5 fois par seconde.",
+        "shell": "Mais un verre n’est pas un anneau libre : c’est une coque, tenue en bas par son pied. French a pris le calice pour un cylindre encastré à sa base, ce qui le rend un peu plus rigide.",
+        "empty": "Le son du calice vide, un cylindre de hauteur H, d’après French. Pour le verre de la page, haut de 9 cm, la formule donne 655,3 Hz, 1,5 % de plus que l’anneau libre. C’est une estimation à partir des dimensions du verre, pas un verre mesuré.",
+        "water": "Et avec de l’eau ? L’eau ne rend pas le bord plus rigide. Mais elle doit vibrer avec lui là où la paroi la pousse de part et d’autre : le même ressort porte plus de masse, et le son baisse. La paroi vibre le plus au bord et presque pas au fond.",
+        "loaded": "Ainsi le son baisse avec le niveau de l’eau h (French). Plein jusqu’au bord, le verre de la page chante à 332,1 Hz au lieu de 655,3 Hz, 1177 cents plus bas : 23 cents de moins qu’une octave. À moitié plein, c’est 603,0 Hz, seulement 144 cents plus bas, car (1/2)⁴ fait un seizième.",
+        "finger": "La vitesse et la force avec lesquelles le doigt frotte rendent le verre plus fort ou plus doux, mais pas plus aigu ni plus grave : la hauteur est celle du bord, le doigt ne fait que le pousser. La page ne calcule rien de plus sur le doigt."
+      },
+      "symbols": {
+        "omega": "Pulsation de la n-ième vibration de flexion",
+        "n": "Nombre d’ondes autour du bord",
+        "e": "Module d’Young du verre",
+        "i": "Moment quadratique de la section de la paroi",
+        "a_cross": "Aire de la section de la paroi",
+        "rho_g": "Masse volumique du verre",
+        "r": "Rayon du bord",
+        "a": "Épaisseur de la paroi au bord",
+        "f0": "Son du verre vide",
+        "h_bowl": "Hauteur du calice, du fond au bord",
+        "f": "Son du verre rempli jusqu’à h",
+        "alpha": "Couplage entre le bord et le liquide, d’après French",
+        "rho_l": "Masse volumique du liquide",
+        "h": "Niveau de l’eau dans le calice, depuis le fond",
+        "omega_f": "Pulsation du son",
+        "u": "Énergie de flexion du bord pour une amplitude donnée",
+        "k": "Énergie de mouvement de la paroi, divisée par ω²",
+        "w_h": "Énergie de mouvement de l’eau entraînée, divisée par ω²",
+        "w": "Déplacement du bord vers l’intérieur et l’extérieur",
+        "theta": "Angle autour du bord",
+        "phi": "Angle du doigt",
+        "amp": "Déplacement le plus grand",
+        "t": "Temps"
+      },
+      "computed": {
+        "system": "La page n’a pas besoin de boucle temporelle : le son est une formule fermée. Il est calculé dans votre navigateur avec les mêmes formules que dans le moteur de la page. Derrière se trouve un oscillateur comme un poids au bout d’un ressort.",
+        "oscillator": "À chaque vibration, l’énergie passe de la flexion au mouvement et retour (Jundt et ses collègues, 2006). L’énergie de flexion U ne dépend que du verre ; l’eau bouge avec lui et augmente la masse en mouvement. Comme pour un poids au bout d’un ressort, ω² = k/m : plus de masse, un son plus grave. French estime la part de l’eau avec la puissance quatre du niveau de l’eau.",
+        "swing": "La vibration du bord pour n = 2 : quatre endroits vibrent le plus, tour à tour vers l’intérieur et l’extérieur ; entre eux se trouvent quatre nœuds, à π/2 l’un de l’autre, l’un au doigt. Avec le doigt, tout le motif tourne autour du verre.",
+        "drawing": "Un bord qui vibre des centaines de fois par seconde, et de quelques micromètres seulement, ne peut pas être montré tel quel. Le dessin vu d’en haut montre donc la vibration très agrandie et ralentie, comme la montre une lampe stroboscopique un peu décalée du son ; la vitesse à laquelle elle enfle et s’éteint est dessinée, pas calculée. Les rides sur l’eau sont dessinées d’autant plus fortes que l’eau est haute, là où la paroi vibre davantage. Le dessin vu de côté est à l’échelle.",
+        "left_out": "Laissé de côté : la vraie forme du calice et sa paroi, plus épaisse en bas (French calcule avec un cylindre d’épaisseur unique) ; Jundt et ses collègues ont trouvé qu’une puissance supérieure à 4 convenait mieux à leur verre – elle dépend de la forme ; l’effet du liquide sur la forme de la vibration, qui compte pour des liquides très denses ; le pied ; le doigt, hormis qu’il pousse le bord ; un verre pas tout à fait rond, qui a donc deux sons très proches ; l’air."
+      },
+      "sweet": {
+        "trick": "L’astuce : presque seule l’eau près du bord compte. La paroi vibre beaucoup en haut et à peine en bas, et l’eau au fond n’a presque pas à vibrer. C’est pourquoi la part de l’eau croît avec la puissance quatre du niveau de l’eau.",
+        "numbers": "À moitié plein, le verre n’a qu’un seizième du terme ajouté, 6,25 %, et chante seulement 144 cents plus bas, moins d’un ton entier ; rempli au quart, c’est 10 cents, à peine audible. Le verre de la page ne chante une quarte plus bas qu’à 72 % : le dernier quart fait l’essentiel.",
+        "sources": "Les formules sont celles d’A. P. French (1983), telles que Terwagne et Bush (2011) les donnent. Jundt et ses collègues (2006) ont mesuré un verre avec trois liquides : plus le liquide est dense, plus le son est grave, dans le rapport de leurs masses volumiques. Les verres d’une harpe de verre s’accordent avec de l’eau une quarte ou plus vers le bas."
+      },
+      "trick": {
+        "share": "Part du terme ajouté du verre plein",
+        "fill": "Niveau de l’eau, rapporté à la hauteur du calice",
+        "caption": "Quelle part du terme ajouté du verre plein l’eau apporte déjà, en fonction du niveau : (h/H)⁴. En pointillé : à moitié plein, un seizième."
+      }
+    },
+    "checks": {
+      "cases": {
+        "glass": {
+          "ring": {
+            "title": "L’anneau libre",
+            "setting": "Le verre de la page, vide : bord de 3,5 cm de rayon, paroi de 1,2 mm, verre sodocalcique.",
+            "reads": "La formule des vibrations de flexion d’un cylindre mince avec n ondes autour du bord et m cercles nodaux. Sans cercle nodal, m = 0, c’est la formule de l’anneau mince ; pour n = 2 elle contient le facteur 3/√(5/4) = 6/√5.",
+            "why": "Vérifie la vibration de flexion la plus grave du bord, avec laquelle la page calcule : 645,52 Hz, exactement comme la formule de la source. Le facteur 6/√5 va avec les quatre nœuds."
+          },
+          "empty": {
+            "title": "Le verre vide",
+            "setting": "Le verre de la page, vide : 3,5 cm de rayon, paroi de 1,2 mm, un calice de 9 cm de haut.",
+            "reads": "French prend le calice pour un cylindre, encastré en bas, qui vibre le plus au bord ; son son découle de l’énergie de mouvement et de flexion.",
+            "why": "Vérifie le son du verre vide, dont tout part : 655,28 Hz, 1,5 % au-dessus de l’anneau libre. Des verres mesurés chantent de même : chez Arane et ses collègues, les verres vides chantaient à 700 Hz."
+          },
+          "full": {
+            "title": "Plein jusqu’au bord",
+            "setting": "Le verre de la page, rempli d’eau jusqu’au bord.",
+            "reads": "La formule de French pour le calice rempli : l’eau près du bord doit vibrer avec lui, avec la puissance quatre du niveau de l’eau ; α ≈ 1,25.",
+            "why": "Vérifie le plus grand pas vers le bas : 332,09 Hz au lieu de 655,28 Hz, presque une octave plus bas."
+          },
+          "half": {
+            "title": "À moitié plein",
+            "setting": "Le verre de la page, à moitié rempli d’eau.",
+            "reads": "La même formule pour H = H₀/2 : (1/2)⁴ = 1/16 du terme ajouté du verre plein.",
+            "why": "Vérifie la puissance quatre : à moitié plein, le verre chante à 603,02 Hz, seulement 144 cents plus bas que vide, avec un seizième du terme ajouté complet."
+          },
+          "nodes": {
+            "title": "Quatre nœuds",
+            "setting": "Le verre de la page, à moitié plein, le doigt sur le bord.",
+            "reads": "Le mode fondamental (2,0) du récipient a 4 nœuds et 4 ventres : deux ondes entières autour du bord. Le motif tourne avec le doigt.",
+            "why": "Vérifie le dessin vu d’en haut : la page lit la vibration du bord en 3600 points tout autour et trouve quatre changements de signe, quatre nœuds. Là où le bord vibre, l’eau se ride."
+          },
+          "liquids": {
+            "title": "De l’isopropanol au lieu de l’eau",
+            "setting": "Le verre de la page, plein d’isopropanol, 790 kg/m³.",
+            "reads": "Jundt et ses collègues ont mesuré un verre avec trois liquides et trouvé le couplage α pour le dichlorométhane, l’eau et l’isopropanol dans le rapport 1 : 0,80 : 0,59, proche de leurs masses volumiques, 1 : 0,75 : 0,60.",
+            "why": "Vérifie contre une mesure que le liquide compte par sa masse volumique : mesurés, l’isopropanol et l’eau sont dans le rapport 0,7375 ; dans le modèle, comme leurs masses volumiques, 0,79 – 7,1 % d’écart. Une mesure, pas une formule : c’est pourquoi le cas admet 10 %."
+          }
+        }
+      },
+      "symbols": {
+        "glass_fnm": "Son avec n ondes autour du bord et m cercles nodaux",
+        "glass_n": "Nombre d’ondes autour du bord",
+        "glass_m": "Nombre de cercles nodaux",
+        "glass_Y": "Module d’Young du verre",
+        "glass_rho_s": "Masse volumique du verre",
+        "glass_a": "Épaisseur de la paroi au bord",
+        "glass_R": "Rayon du bord",
+        "glass_H0": "Hauteur du calice",
+        "glass_f0": "Son du verre vide",
+        "glass_fH": "Son du verre avec l’eau à la hauteur H",
+        "glass_alpha": "Couplage entre le bord et le liquide",
+        "glass_rho_l": "Masse volumique du liquide",
+        "glass_H": "Niveau de l’eau dans le calice",
+        "glass_nodes": "Nombre de nœuds",
+        "glass_antinodes": "Nombre de ventres",
+        "glass_alpha_fit": "Couplage mesuré pour l’isopropanol et pour l’eau",
+        "glass_f0_fH": "Son vide et plein",
+        "glass_rho_liquids": "Masse volumique de l’isopropanol et de l’eau"
+      }
+    }
+  }
+}

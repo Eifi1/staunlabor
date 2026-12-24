@@ -11,7 +11,7 @@ some 700 times finer, not a hundred thousand. Rose's paper prints the wave at 20
 others' paper of 1998 on the first corrected microscope was not to be had and is not quoted.
 
 There is no time loop: the page draws the browser port (``simulate/electronmicroscope.ts``),
-held to this engine by ``engine-cases.json``.
+held to this engine by ``simulate/cases``.
 """
 
 from __future__ import annotations

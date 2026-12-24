@@ -1,0 +1,195 @@
+{
+  "experiments": {
+    "superconductor": {
+      "at": {
+        "disc": "Eine schwarze Scheibe aus einer Keramik, YBCO, liegt auf einem Abstandhalter über einem Magneten. Flüssiger Stickstoff kühlt sie auf 77 K, −196 °C: Sie wird zum Supraleiter.",
+        "float": "Zieht man den Abstandhalter weg, bleibt die Scheibe in der Luft stehen. Stösst man sie an, wippt sie; und man kann den Magneten mit ihr umdrehen.",
+        "warm": "Ist der Stickstoff verdampft und die Scheibe wärmer als 93 K, fällt sie herunter."
+      },
+      "play": {
+        "title": "Scheibe und Magnet",
+        "hint": "Wählen Sie, wie weit vom Magneten die Scheibe gekühlt wird und wie schwer sie ist, und drehen Sie beide um. Stossen Sie die Scheibe an, oder wärmen Sie sie auf.",
+        "side": "Lage der Scheibe",
+        "sides": {
+          "above": "über dem Magneten",
+          "below": "unter dem Magneten"
+        },
+        "push": "Anstossen",
+        "cooling": "Abstand beim Kühlen",
+        "cooling_hint": "So dick ist der Abstandhalter: In diesem Abstand vom Magneten wurde die Scheibe gekühlt. Die Seite beginnt bei 10 mm.",
+        "mass": "Masse der Scheibe",
+        "mass_hint": "Die Seite beginnt bei 20 g.",
+        "temperature": "Temperatur der Scheibe",
+        "temperature_hint": "Im flüssigen Stickstoff 77 K. Ab 93 K ist YBCO kein Supraleiter mehr.",
+        "caption": "Magnet und Scheibe von der Seite, die Abstände massstäblich; gestrichelt die Höhe, auf der die Scheibe gekühlt wurde. Blass die zwei Bilder des Magneten, mit denen das Modell rechnet, nebeneinander gezeichnet: Beide stehen auf seiner Achse. Die Seite läuft zuerst zehnmal langsamer.",
+        "status": {
+          "floats": "Die Scheibe schwebt {{gap}} mm über dem Magneten, {{sag}} mm tiefer, als sie gekühlt wurde.",
+          "hangs": "Die Scheibe hängt {{gap}} mm unter dem Magneten, {{sag}} mm tiefer, als sie gekühlt wurde.",
+          "too_heavy": "Zu schwer: So gekühlt hält der Magnet kopfüber höchstens {{most}} g. Die Scheibe fällt ab.",
+          "warm_above": "Ab {{tc}} K ist die Scheibe kein Supraleiter mehr: Sie fällt auf den Magneten.",
+          "warm_below": "Ab {{tc}} K ist die Scheibe kein Supraleiter mehr: Sie fällt herunter."
+        }
+      },
+      "view": {
+        "magnet": "Magnet",
+        "disc": "Supraleiter",
+        "cooled": "gekühlt bei {{mm}} mm",
+        "mirror": "Spiegelbild",
+        "frozen": "eingefrorenes Bild",
+        "label_above": "Die Scheibe {{gap}} mm über dem Magneten, gekühlt bei {{cooled}} mm",
+        "label_below": "Die Scheibe {{gap}} mm unter dem Magneten, gekühlt bei {{cooled}} mm"
+      },
+      "figures": {
+        "gap": "Abstand zum Magneten",
+        "sag": "Tiefer als gekühlt",
+        "push": "Spiegelbild stösst ab",
+        "pull": "Eingefrorenes Bild zieht",
+        "net": "Zusammen",
+        "weight": "Gewicht",
+        "frequency": "Wippen",
+        "heaviest": "Hält kopfüber höchstens",
+        "margin": "Wärmer bis 93 K"
+      },
+      "forces": {
+        "title": "Die Kräfte über dem Abstand",
+        "hint": "Positiv drücken sie die Scheibe vom Magneten weg, negativ ziehen sie sie zu ihm hin. Wo die Summe das Gewicht erreicht, ruht die Scheibe.",
+        "sum": "Summe",
+        "push": "Spiegelbild",
+        "pull": "eingefrorenes Bild",
+        "sum_axis": "Summe",
+        "images_axis": "Bilder",
+        "gap": "Abstand zum Magneten",
+        "weight": "Gewicht",
+        "cooled": "gekühlt",
+        "balance": "Ruhelage"
+      },
+      "model": {
+        "cold": "YBCO, ein Kupferoxid mit Yttrium und Barium, leitet unter etwa 93 K Strom ohne Widerstand. Es war der erste Stoff, der das oberhalb von 77 K tut, wo flüssiger Stickstoff siedet: Stickstoff kühlt es weit genug.",
+        "pinning": "YBCO ist ein Supraleiter zweiter Art: Feldlinien, die beim Kühlen durch die Scheibe gehen, bleiben in ihr hängen. Danach wehrt sich die Scheibe gegen jede Änderung des Feldes, das durch sie geht.",
+        "magnet": "Der Magnet ist ein Zylinder aus Neodym-Magnet, 15 mm breit und 10 mm hoch, angenommen mit 1.3 T Remanenz. Von weitem wirkt er wie ein Dipol in seiner Mitte, ein Punkt mit dem magnetischen Moment",
+        "moment": "Das magnetische Moment eines Zylinders, der längs seiner Achse magnetisiert ist: Remanenz mal Volumen, geteilt durch die magnetische Feldkonstante.",
+        "dipoles": "Zwei solche Dipole auf einer Achse ziehen sich an, wenn sie gleich gerichtet sind, und stossen sich ab, wenn sie gegeneinander stehen, beide Male gleich stark:",
+        "coaxial": "Die Kraft zwischen zwei Dipolen auf einer Achse fällt mit der vierten Potenz ihres Abstands.",
+        "images": "Alexander Kordyuk zeigte 1998: Für den Magneten wirkt eine Scheibe, die das Feld ihrer Kühlung festhält, wie zwei Bilder von ihm hinter ihrer Oberfläche. Das Spiegelbild steht so weit hinter der Oberfläche wie der Magnet davor, verkehrt herum, und wandert mit; nur dieses hätte ein Supraleiter, der das Feld ganz verdrängt (der Meissner-Effekt). Das eingefrorene Bild steht, wo das Spiegelbild beim Kühlen stand, gleich herum wie der Magnet, und bleibt dort.",
+        "kordyuk": "Das Spiegelbild, 2z vom Magneten entfernt, stösst ab; das eingefrorene Bild, z + z₀ entfernt, zieht an. Positiv drückt die Summe die Scheibe weg.",
+        "spring": "Bei z = z₀ heben sich die beiden auf. Näher stösst die Summe ab, weiter weg zieht sie zurück: eine Feder um die Höhe, auf der gekühlt wurde, ob die Scheibe darüber schwebt oder darunter hängt.",
+        "balance": "Schwebend ruht die Scheibe, wo die Summe ihr Gewicht trägt, hängend, wo sie es hält. Am stärksten zieht sie beim 1.35-Fachen von z₀; eine schwerere Scheibe fällt kopfüber ab.",
+        "rests": "Mit 20 g, 10 mm über dem Magneten gekühlt, schwebt die Scheibe 9.48 mm über ihm, 0.52 mm tiefer als gekühlt; kopfüber hängt sie 10.71 mm darunter, 0.71 mm tiefer. Schwebend stösst das Spiegelbild mit 2.85 N ab und das eingefrorene Bild zieht mit 2.66 N: zwei grosse Kräfte, deren Unterschied von 0.196 N das Gewicht der Scheibe trägt. Kopfüber hält der Magnet so höchstens 56 g.",
+        "bounce_intro": "Stösst man die Scheibe an, wippt sie um ihre Ruhelage wie an einer Feder.",
+        "bounce": "Die Steifigkeit der Feder ist die Steigung der Kraft, daraus folgt die Frequenz des Wippens. Bei z = z₀ ist es Kordyuks Formel für kleine Schwingungen.",
+        "frequencies": "Schwebend wippt die Scheibe 23.3-mal in der Sekunde, hängend 17.1-mal. Kordyuks eigener Magnet, 0.021 g schwer und 2.5 mm über dem Supraleiter gekühlt, wippt nach dieser Formel 36.5-mal.",
+        "warm": "Über 93 K ist YBCO kein Supraleiter mehr: Die Bilder verschwinden, und die Scheibe fällt."
+      },
+      "computed": {
+        "system": "Gerechnet wird entlang der Achse des Magneten. Die Ruhelage findet die Seite durch 64 Halbierungen: schwebend zwischen der Oberfläche des Magneten und z₀, hängend zwischen z₀ und z*, wo die Kraft mit dem Abstand nur abnimmt. Hält keine Lage, fällt die Scheibe.",
+        "push": "Angestossen wippt die Scheibe um ihre Ruhelage, eine gedämpfte Schwingung:",
+        "oscillator": "Die Antwort einer gedämpften Feder auf einen Stoss aus der Ruhe: Sie schwingt mit fast ω und klingt mit ζ·ω ab.",
+        "drawn": "Die Seite stösst um A = 1 mm an und dämpft mit ζ = 0.02: gezeichnet, nicht gerechnet. Wie stark eine echte Scheibe dämpft, hängt von ihrer kritischen Stromdichte ab, die das Modell nicht kennt. Über 93 K fällt die Scheibe frei:",
+        "fall": "Der Weg im freien Fall nach der Zeit t.",
+        "slow": "In Echtzeit wäre beides zu schnell zum Sehen: Die Scheibe wippt 23-mal in der Sekunde, und ein Fall um 9.5 mm dauert 44 ms. Darum läuft die Seite zuerst zehnmal langsamer.",
+        "left_out": "Weggelassen: dass die Scheibe nicht unendlich breit ist und der Magnet kein Punkt (nahe beim Magneten weicht das Feld eines echten Zylinders ab); dass die Scheibe auch seitlich festgehalten wird; wie tief die Ströme in die Scheibe reichen und die Verluste, die ein echtes Wippen dämpfen; das langsame Nachgeben eines echten Supraleiters; dass das Festhalten schwächer wird, je näher die Scheibe an 93 K kommt (hier hält es bis 93 K gleich); dass ein grösseres Wippen langsamer ist. Angenommen, weil der Aufbau nicht veröffentlicht ist: der Magnet, 15 mm breit, 10 mm hoch, 1.3 T."
+      },
+      "sweet": {
+        "trick": "Der Trick: Die Scheibe merkt sich, wo sie gekühlt wurde. Das eingefrorene Feld zieht sie dorthin zurück, von oben wie von unten; darum hält sie auch kopfüber.",
+        "numbers": "Wie viel sie kopfüber trägt, hängt stark davon ab, wie nah am Magneten sie gekühlt wurde: Der stärkste Zug fällt mit der vierten Potenz des Abstands von der Mitte des Magneten. 2 mm über dem Magneten gekühlt, hält er 1.19 kg, bei 5 mm 286 g, bei 10 mm 56 g, bei 15 mm 18 g und bei 20 mm nur noch 7.3 g.",
+        "chart_hint": "Die schwerste Scheibe, die kopfüber hängen bleibt, über dem Abstand beim Kühlen; waagrecht Ihre Scheibe, senkrecht Ihr Abstand.",
+        "heaviest": "Schwerste Scheibe, die hängt",
+        "cooling": "Abstand beim Kühlen",
+        "yours": "Ihre Scheibe",
+        "cooled": "Ihr Abstand"
+      },
+      "symbols": {
+        "mu": "magnetisches Moment des Magneten",
+        "Br": "Remanenz des Magneten",
+        "V": "Volumen des Magneten",
+        "mu0": "magnetische Feldkonstante",
+        "F": "Kraft zwischen den Dipolen",
+        "mu12": "magnetische Momente der beiden Dipole",
+        "d": "Abstand der Dipole",
+        "Fz": "Kraft zwischen Magnet und Scheibe, positiv abstossend",
+        "z": "Abstand von der Mitte des Magneten zur Oberfläche der Scheibe",
+        "z0": "derselbe Abstand beim Kühlen",
+        "m": "Masse der Scheibe",
+        "g": "Fallbeschleunigung",
+        "zstar": "Abstand mit dem stärksten Zug",
+        "k": "Steifigkeit",
+        "f": "Frequenz des Wippens",
+        "x": "Auslenkung zum Magneten hin",
+        "t": "Zeit",
+        "c": "Dämpfung",
+        "A": "Weite des Anstosses",
+        "omega": "Kreisfrequenz ohne Dämpfung",
+        "zeta": "Dämpfungsgrad",
+        "s": "Fallweg"
+      }
+    },
+    "checks": {
+      "cases": {
+        "superconductor": {
+          "dipoles": {
+            "title": "Der Stoss des Spiegelbilds: 2.8513 N",
+            "setting": "Die Seite wie zu Beginn: 10 mm über dem Magneten gekühlt, 20 g, schwebend.",
+            "reads": "Sind zwei Magnete so klein oder so weit voneinander, dass ihre Form keine Rolle spielt, kann man sie als magnetische Dipole nehmen. Zwei Magnete, beide in z-Richtung, auf der z-Achse im Abstand z: F = −3μ₀m₁m₂/(2πz⁴) in z-Richtung. Kordyuk: Das Feld senkrecht zur Oberfläche ist das des umgekehrten Bildes, an der Oberfläche gespiegelt.",
+            "why": "Prüft den Stoss, den die Seite für das Spiegelbild zeigt. Von Hand: Die Scheibe ruht 14.479 mm von der Mitte des Magneten (durch Halbieren), das Spiegelbild steht 2z = 28.959 mm entfernt, dem Magneten entgegen gerichtet; mit μ = 1.83 A·m² ist F = 3μ₀μ²/(2π(2z)⁴) = 2.8513 N."
+          },
+          "hold": {
+            "title": "Die schwerste Scheibe, die hängt: 56.43 g",
+            "setting": "Die Seite wie zu Beginn, kopfüber: 10 mm unter dem Magneten gekühlt.",
+            "reads": "Kordyuk gibt für einen Punktdipol über einem ideal haftenden Supraleiter die Kraft F_z(z₁) = 6μ²[(2z₁)⁻⁴ − (z₁ + z₀)⁻⁴] an, in Gauss-Einheiten, z₀ der Abstand beim Kühlen. Das Feld ausserhalb ist das zweier Bilder: des eingefrorenen und des mitwandernden.",
+            "why": "Prüft die schwerste Scheibe, die die Seite kopfüber nennt, gegen Kordyuks Formel, in seinen Einheiten gerechnet (μ = 1828 G·cm³, z₀ = 1.5 cm, die Kraft in dyn) und erst am Ende in Gramm umgerechnet. In Gauss-Einheiten ist μ₀/4π genau 10⁻⁷; CODATA 2022 setzt es um 1.3 · 10⁻¹⁰ kleiner, darum ist 10⁻⁹ erlaubt.",
+            "step": "Kopfüber hält der Magnet die Scheibe, solange ihr Gewicht kleiner ist als der stärkste Zug, das tiefste F_z für z₁ > z₀. Von Hand mit dem goldenen Schnitt zwischen z₀ und 3z₀ gesucht: 55 343 dyn bei 2.024 cm, 0.5534 N, durch g sind das 56.43 g. Die Quelle nennt diesen Zug nicht; ihre Abbildung 2 zeigt ihn als Tal der Kurven."
+          },
+          "frequency": {
+            "title": "Kordyuks eigener Magnet wippt mit 36.52 Hz",
+            "setting": "Kordyuks Magnet, 0.021 g und 1.2 G·cm³, 2.5 mm über dem Supraleiter gekühlt; nicht der Magnet der Seite, darum ohne Einstellung.",
+            "reads": "Aus der Entwicklung der Kraft um die Lage beim Kühlen folgt die Frequenz kleiner Schwingungen, ω₀ = μ·√(k₀/(m·z₀⁵)), m die Masse des Magneten; für ein Moment längs z und Schwingen längs z ist k₀ = 3/4. Die gemessenen Frequenzen (m = 0.021 g, μ = 1.2 G·cm³, z₀ = 2.5 mm) stimmen mit der Theorie überein.",
+            "why": "Prüft die Steifigkeit der Seite dort, wo die Formel der Quelle gilt, mit den Zahlen der Quelle. Von Hand in Gauss-Einheiten: ω₀ = 1.2 · √(0.75/(0.021 · 0.25⁵)) = 229.5 pro Sekunde, f = ω₀/(2π) = 36.52 Hz. Erlaubt ist 10⁻⁹, wegen μ₀ wie beim Hängen."
+          },
+          "cold": {
+            "title": "Wie viel wärmer als der Stickstoff: 16 K",
+            "setting": "Die Seite wie zu Beginn: die Scheibe im flüssigen Stickstoff, 77 K.",
+            "reads": "YBCO war der erste Stoff, der oberhalb des Siedepunkts von flüssigem Stickstoff, 77 K, supraleitend wird, bei etwa 93 K. Flüssiger Stickstoff siedet bei etwa −196 °C (77 K).",
+            "why": "Prüft die Sprungtemperatur und das Bad der Seite: Die Scheibe darf sich um 93 K − 77 K = 16 K erwärmen, bevor sie fällt."
+          },
+          "floating": {
+            "title": "Die Höhe beim Schweben: 9.479 mm",
+            "setting": "Die Seite wie zu Beginn.",
+            "reads": "Kordyuk: F_z(z₁) = 6μ²[(2z₁)⁻⁴ − (z₁ + z₀)⁻⁴] in Gauss-Einheiten. In SI-Einheiten trägt die Kraft zweier Dipole den Faktor μ₀/(4π): F = −3μ₀m₁m₂/(2πz⁴).",
+            "why": "Prüft die Höhe, auf der die Seite die Scheibe schweben lässt.",
+            "step": "Schwebend ruht die Scheibe, wo Kordyuks Kraft ihr Gewicht trägt: F_z(z) = m·g = 0.196 N, mit z₀ = 15 mm und μ = 1.83 A·m². Von Hand 200-mal halbiert zwischen der Oberfläche des Magneten, 5 mm von seiner Mitte, und z₀: z = 14.479 mm, also 9.479 mm über dem Magneten. Die Quelle gibt die Kraft, nicht diese Lage."
+          },
+          "bounce": {
+            "title": "Das Wippen beim Hängen: 17.09 Hz",
+            "setting": "Die Seite wie zu Beginn, kopfüber.",
+            "reads": "Kordyuk: die Kraft F_z(z₁) = 6μ²[(2z₁)⁻⁴ − (z₁ + z₀)⁻⁴]; kleine Schwingungen um die Lage beim Kühlen mit ω₀ = μ·√(k₀/(m·z₀⁵)).",
+            "why": "Prüft die Frequenz, mit der die Seite die hängende Scheibe wippen lässt. Erlaubt ist 10⁻⁷, der Fehler einer Differenz über ±1 µm.",
+            "step": "Hängend ruht die Scheibe nicht bei z₀, sondern tiefer, wo F_z = −m·g: von Hand halbiert, z = 15.706 mm. Dort ist die Steifigkeit die Steigung der Kraft, k = −dF/dz, von Hand als Differenz über ±1 µm: 230.66 N/m, und f = √(k/m)/(2π) = 17.09 Hz. Bei z₀ wäre das Kordyuks ω₀; die Quelle rechnet ohne das Gewicht."
+          }
+        }
+      },
+      "symbols": {
+        "superconductor_F": "Kraft zwischen Magnet und Spiegelbild",
+        "superconductor_Fz": "Kraft zwischen Magnet und Supraleiter, positiv abstossend",
+        "superconductor_mu": "magnetisches Moment des Magneten",
+        "superconductor_z": "Abstand von der Mitte des Magneten zur Oberfläche des Supraleiters",
+        "superconductor_z0": "derselbe Abstand beim Kühlen",
+        "superconductor_mu0": "magnetische Feldkonstante",
+        "superconductor_Br": "Remanenz des Magneten",
+        "superconductor_V": "Volumen des Magneten",
+        "superconductor_mmax": "schwerste Scheibe, die hängt",
+        "superconductor_g": "Fallbeschleunigung",
+        "superconductor_omega0": "Kreisfrequenz kleiner Schwingungen",
+        "superconductor_k0": "Kordyuks Beiwert für Schwingen längs der Achse",
+        "superconductor_m": "Masse des schwingenden Körpers",
+        "superconductor_f": "Frequenz",
+        "superconductor_dT": "Erwärmung bis zum Fallen",
+        "superconductor_Tc": "Sprungtemperatur von YBCO",
+        "superconductor_TN2": "Siedepunkt von flüssigem Stickstoff",
+        "superconductor_h": "Abstand zwischen Magnet und Scheibe",
+        "superconductor_H": "Höhe des Magneten",
+        "superconductor_k": "Steifigkeit",
+        "superconductor_delta": "halbe Breite der Differenz"
+      }
+    }
+  }
+}

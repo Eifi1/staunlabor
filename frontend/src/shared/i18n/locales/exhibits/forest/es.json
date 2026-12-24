@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "forest": {
+      "at": {
+        "forest": "Un bosque visto desde arriba: en cada casilla de una cuadrícula hay un árbol o no, al azar. La densidad dice qué proporción de las casillas tiene un árbol.",
+        "fire": "Encienda el bosque por su borde izquierdo. El fuego salta de árbol en árbol, siempre a los vecinos, y deja ceniza detrás. En un bosque ralo pronto se detiene.",
+        "crossing": "Plante un poco más denso y el fuego de repente llega hasta el otro borde. ¿Dónde cambia el bosque?"
+      },
+      "view": "El bosque desde arriba, encendido por su borde izquierdo: en verde los árboles, en rojo los que arden, en gris la ceniza; las casillas vacías quedan en blanco",
+      "density": "Densidad",
+      "density_axis": "Densidad (%)",
+      "play": {
+        "title": "Encender el bosque",
+        "hint": "Plante el bosque con la densidad y el lado que elija, en una red de cuatro o seis vecinos, y encienda su borde izquierdo. Un bosque más denso de la misma semilla conserva todos sus árboles y gana otros; «Nuevo bosque» planta otro. El mismo bosque crece igual cada vez.",
+        "light": "Encender el borde",
+        "again": "Encender de nuevo",
+        "out": "Quemar hasta el final",
+        "new": "Nuevo bosque",
+        "lattice": "Vecinos",
+        "square": "Cuatro (cuadrada)",
+        "triangular": "Seis (triangular)",
+        "size": "Casillas por lado",
+        "caption": "Un bosque de {{size}} × {{size}} casillas con {{count}} árboles, encendido por su borde izquierdo. Esquemático.",
+        "waiting": "El bosque está en pie. Encienda su borde izquierdo.",
+        "burning": "Paso {{step}}: {{burnt}} de {{count}} árboles quemados o ardiendo.",
+        "crossed": "El fuego atravesó el bosque: ardió {{steps}} pasos y alcanzó el {{share}} % de los árboles.",
+        "died": "El fuego se apagó tras {{steps}} pasos, con el {{share}} % de los árboles quemado; no llegó al borde derecho.",
+        "expected": "Calculado para este bosque: la densidad a partir de la cual se atraviesa. Por debajo, el fuego se apaga; justo por encima, lo cruza."
+      },
+      "figures": {
+        "trees": "Árboles",
+        "burnt": "Quemado (% de los árboles)",
+        "steps": "Pasos",
+        "own": "Se atraviesa desde (%)"
+      },
+      "chance": {
+        "title": "La probabilidad de atravesarlo",
+        "hint": "La proporción de {{forests}} bosques de cada tamaño que el fuego atraviesa, frente a la densidad: cuanto mayor el bosque, más brusco el escalón en torno al umbral p_c. A trazos: la densidad elegida.",
+        "size": "{{size}} × {{size}}",
+        "value": "Bosques atravesados (%)",
+        "now": "este bosque",
+        "half": "La mitad de los bosques de {{size}} × {{size}} se atraviesa a partir del {{half}} %; el umbral de la red infinita está en el {{pc}} %."
+      },
+      "model": {
+        "intro": "Cada casilla tiene un árbol con la probabilidad p, tengan lo que tengan sus vecinas. El fuego pasa cuando una cadena de árboles vecinos une el borde izquierdo con el derecho: que el bosque arda entero es una cuestión de geometría, de cómo se conectan los árboles.",
+        "planted": "Cada casilla se planta con la probabilidad p, así que un bosque de L × L casillas tiene en promedio p·L² árboles.",
+        "by_hand": "Un bosque de 2 × 2 casillas se puede contar a mano: con cuatro vecinos, el fuego pasa exactamente cuando la fila de arriba o la de abajo está llena.",
+        "two": "Uno menos la probabilidad de que ninguna fila esté llena: en el umbral 57,9 %, a la mitad 7/16. Con seis vecinos ayuda la diagonal: 3p² − 2p³.",
+        "threshold": "En un bosque infinito hay una densidad nítida: por debajo, todo grupo de árboles es finito y el fuego siempre se apaga; por encima, una cadena de árboles llega hasta el infinito. Es el umbral de percolación p_c.",
+        "pc": "Con cuatro vecinos (la red cuadrada) está en 0,592746, medido con muchas cifras pero sin forma cerrada conocida; con seis (la red triangular), en exactamente la mitad.",
+        "finite": "Un bosque finito no tiene una densidad nítida: la probabilidad de atravesarlo sube en una curva en S alrededor de p_c. Cuanto mayor el bosque, más empinada la S.",
+        "width": "La anchura de la curva en S se reduce como una potencia del lado, con el exponente ν = 4/3: cada vez que el lado se duplica, a cerca de 0,6. Los bosques de 8 y de 32 casillas por lado lo muestran.",
+        "cardy": "¿Y justo en el umbral? Allí un bosque cuadrado se atraviesa con una probabilidad que tiende a la mitad al crecer: la fórmula de Cardy, que Langlands, Pouliot y Saint-Aubin confirmaron en un cuadrado de un millón de casillas de esta misma red."
+      },
+      "symbols": {
+        "p": "densidad: la probabilidad de que una casilla tenga un árbol",
+        "N": "árboles del bosque, en promedio",
+        "L": "casillas a lo largo de un lado",
+        "P2": "probabilidad de que un bosque de 2 × 2 casillas se atraviese",
+        "pc_square": "umbral de percolación con cuatro vecinos (red cuadrada)",
+        "pc_triangle": "umbral de percolación con seis vecinos (red triangular)",
+        "w": "anchura de la curva en S: la dispersión de las densidades a las que los bosques de lado L se atraviesan por primera vez",
+        "nu": "exponente crítico de la longitud de correlación, 4/3 en el plano",
+        "PL": "probabilidad de que un bosque de L × L casillas con seis vecinos se atraviese"
+      },
+      "computed": {
+        "system": "Aquí nada se mueve según una ecuación diferencial. El bosque lo planta un generador aleatorio con semilla, y el fuego se cuenta paso a paso.",
+        "tree": "En la casilla i hay un árbol cuando su número aleatorio está por debajo de la densidad. Así un bosque más denso de la misma semilla conserva todos sus árboles y gana otros.",
+        "ui": "i-ésimo número del generador aleatorio, de 0 a menos de 1",
+        "p": "densidad",
+        "i": "la casilla, contada fila a fila desde arriba a la izquierda",
+        "fire": "El fuego es una búsqueda en anchura: los árboles del borde izquierdo arden en el paso 0, y cada árbol prende en el paso siguiente al de su primer vecino. Un árbol arde un paso; luego es ceniza.",
+        "step": "El paso de un árbol es uno más que el menor paso entre sus vecinos: la longitud de su cadena de árboles más corta desde el borde izquierdo.",
+        "ti": "paso en que prende el árbol i",
+        "steps": "pasos",
+        "E": "los árboles del borde izquierdo",
+        "Ni": "los vecinos de la casilla i: cuatro o seis",
+        "own": "El gráfico necesita muchos bosques a cada densidad. Cada bosque tiene su propia densidad de cruce: la menor densidad a la que una cadena de sus árboles une los bordes. La página la halla por invasión: desde el borde izquierdo, siempre hacia la casilla vecina con el menor número aleatorio, hasta llegar al borde derecho; el mayor número tomado es ella.",
+        "share": "Un bosque se atraviesa a la densidad p cuando su propia densidad de cruce está por debajo de p. Así se conoce a la vez, para cada densidad, la proporción de N bosques que se atraviesan.",
+        "pstar": "densidad de cruce del bosque k",
+        "C": "una cadena de casillas vecinas del borde izquierdo al derecho",
+        "R": "proporción de los bosques de lado L que se atraviesan a la densidad p",
+        "N": "bosques",
+        "random": "Los bosques salen de un generador aleatorio con semilla (Mulberry32, sobre enteros de 32 bits); el bosque k de una serie, de la semilla más k. La misma semilla da el mismo bosque en su navegador, en el motor de la página y en sus pruebas.",
+        "check": "Las pruebas de la página prueban todas las plantaciones de bosques de hasta 4 × 4 casillas, 65 536, y cuentan cuántas se atraviesan; contrastan el fuego con un segundo cálculo y las densidades de cruce con un segundo método. Se calcula en su navegador, con las mismas fórmulas que en el motor de la página.",
+        "left_out": "Se omite: el viento y las pendientes, que empujan un fuego en una dirección; árboles que arden más de un paso o prenden desde más lejos que un vecino; un fuego que se apaga en un árbol sin quemarlo; y árboles que vuelven a crecer, como en otros modelos de incendio forestal. El tiempo del fuego se cuenta en pasos, no en minutos."
+      },
+      "sweet": {
+        "own": "El truco: cada bosque tiene una densidad propia a la que cambia. Suba el control despacio: el bosque conserva sus árboles y gana otros, y a cierta densidad se cierra la primera cadena de borde a borde. El fuego que hace un momento se apagaba ahora lo atraviesa entero. Un solo árbol puede marcar la diferencia.",
+        "hex": "En la red de seis vecinos el bosque es el tablero del juego Hex, un rombo: o los árboles unen izquierda y derecha, o las casillas vacías unen arriba y abajo, nunca ambos y nunca ninguno. A la densidad de la mitad, árboles y huecos son iguales, así que todo tablero así se atraviesa con una probabilidad de exactamente la mitad, por pequeño que sea.",
+        "hex_reads": "Los árboles a la densidad p son huecos a la densidad 1 − p, y el tablero volteado sobre su diagonal larga intercambia los dos pares de bordes. Con p = 1/2 ambos lados son iguales: la mitad, contada exactamente para tableros de hasta 4 × 4.",
+        "small": "La red cuadrada no tiene ese espejo. En el umbral sus bosques pequeños se atraviesan más de la mitad de las veces: 2 × 2 con 57,9 %, 3 × 3 con 56,7 %, 4 × 4 con 55,6 %, acercándose a la mitad al crecer.",
+        "small_title": "Contado exactamente al {{density}} %",
+        "exact": "{{size}} × {{size}} se atraviesa (%)",
+        "longest": "Y el fuego arde más tiempo cerca del umbral, un poco por encima: allí las primeras cadenas que lo cruzan son largas y sinuosas. En bosques de 32 × 32 los fuegos más largos arden a una densidad del 64 % con cuatro vecinos y del 54 % con seis; muy por encima, el fuego cruza en línea recta.",
+        "chart_hint": "{{forests}} bosques de {{size}} × {{size}} a cada densidad: los pasos que arde el fuego y la proporción de árboles que alcanza, frente a la densidad.",
+        "steps": "Pasos que arde el fuego",
+        "burnt": "Árboles quemados (%)"
+      }
+    },
+    "checks": {
+      "cases": {
+        "forest": {
+          "square": {
+            "title": "Donde la mitad de los bosques se atraviesa, cuatro vecinos",
+            "setting": "1000 bosques de 32 × 32 casillas en la red cuadrada, desde la semilla 1957.",
+            "reads": "Newman y Ziff sitúan el umbral de la red cuadrada infinita en p_c = 0,59274621. La mitad de los bosques de la página debería atravesarse cerca de él; su mediana se dispersa según el error estándar √(π/2)·σ/√N.",
+            "why": "Comprueba a la vez la plantación, los vecinos del fuego y las densidades de cruce: la mediana de los 1000 bosques está en 0,5905, un 0,38 % por debajo de p_c. Se permiten tres errores estándar, un 0,80 %. Un vecino de más o de menos la movería mucho.",
+            "step": "Las fuentes dan p_c para la red infinita. Cada bosque de 32 × 32 se atraviesa a una densidad propia, dispersa con σ ≈ 0,04 en torno a la mediana (0,0386 medido); la mediana de N = 1000 tiene el error estándar √(π/2)·σ/√N = 0,0016, como la mediana de muestras normales. Un bosque finito desplaza un poco la mediana; tres errores estándar dejan margen para ello."
+          },
+          "cardy": {
+            "title": "En el umbral, un bosque cuadrado se atraviesa con la mitad",
+            "setting": "1000 bosques de 32 × 32 casillas en la red cuadrada a la densidad p_c = 0,59274621, desde la semilla 1957.",
+            "reads": "La fórmula de Cardy da la probabilidad de que un cúmulo en el umbral cruce un rectángulo; para un cuadrado es 1/2. Langlands, Pouliot y Saint-Aubin midieron 0,5001 en un cuadrado de 1000 × 1000 casillas.",
+            "why": "Comprueba la proporción que se atraviesa justo en el umbral: el 52,1 % de los 1000 bosques, un 4,2 % por encima de la mitad. Se permiten tres errores estándar de una proporción, un 9,5 %.",
+            "step": "La relación de aspecto de Cardy r = K(1 − k²)/2K(k²) vale 1 en k = 3 − 2√2 (hallado aquí por bisección), así que η = ((1 − k)/(1 + k))² = 1/2 y (8) da 1/2. Un bosque cuenta 1 si se atraviesa y 0 si no: la proporción de N tiene el error estándar √(1/(4N)) = 1,6 puntos. La fórmula vale para cuadrados grandes; con 32 × 32 la proporción queda algo por encima."
+          },
+          "triangular": {
+            "title": "Donde la mitad de los bosques se atraviesa, seis vecinos",
+            "setting": "1000 bosques de 32 × 32 casillas en la red triangular, desde la semilla 1957.",
+            "reads": "Toda red totalmente triangulada, la triangular entre ellas, tiene el umbral de sitios 1/2. La mitad de los bosques de la página debería atravesarse cerca de él.",
+            "why": "Comprueba la red de seis vecinos: la mediana de los 1000 bosques está en 0,4995, un 0,11 % por debajo de la mitad. Se permiten tres errores estándar, un 0,95 %.",
+            "step": "Como con cuatro vecinos: la mediana de N = 1000 bosques, cada uno disperso con σ ≈ 0,04 (0,0389 medido), tiene el error estándar √(π/2)·σ/√N = 0,0016."
+          },
+          "hex": {
+            "title": "El tablero de Hex a la mitad",
+            "setting": "Un bosque de 4 × 4 casillas en la red triangular, un tablero de Hex, a la densidad 1/2: contadas las 65 536 plantaciones.",
+            "reads": "En un tablero de Hex, como sea que se llene, exactamente un jugador ha unido sus dos bordes: los árboles de izquierda a derecha o los huecos de arriba abajo, nunca ambos y nunca ninguno.",
+            "why": "Comprueba exactamente los seis vecinos: 32 768 de las 65 536 plantaciones se atraviesan, la mitad hasta la última cifra. Sin sus dos vecinos diagonales, el mismo tablero solo se atravesaría en el 33,9 % de las plantaciones.",
+            "step": "A la densidad 1/2 un árbol es tan probable como un hueco, y el tablero, volteado sobre su diagonal larga, intercambia izquierda y derecha con arriba y abajo; así los árboles cruzan tan a menudo como los huecos unen arriba y abajo, y por el teorema del Hex ambas suman uno."
+          },
+          "two_by_two": {
+            "title": "Un bosque de 2 × 2, contado a mano",
+            "setting": "Un bosque de 2 × 2 casillas en la red cuadrada a la densidad p_c = 0,59274621.",
+            "reads": "La probabilidad de cruzar de izquierda a derecha es la suma sobre todas las plantaciones que se atraviesan, cada una con el peso p^k·(1 − p)^(n² − k) para sus k árboles.",
+            "why": "Comprueba el conteo exacto frente a la mano: 57,93 % por ambos caminos. Un conteo que dejara saltar el fuego por una esquina daría 3p² − 2p³ = 63,8 %.",
+            "step": "Con cuatro vecinos, un bosque de 2 × 2 se atraviesa cuando su fila de arriba o la de abajo está llena, cada una con la probabilidad p²: uno menos la probabilidad de que ninguna lo esté, 1 − (1 − p²)² = 2p² − p⁴."
+          }
+        }
+      },
+      "symbols": {
+        "forest_pc": "umbral de percolación de la red infinita",
+        "forest_middle": "densidad a la que la mitad de los N bosques se atraviesa: la mediana de sus densidades de cruce",
+        "forest_sigma": "dispersión de las densidades de cruce de los bosques",
+        "forest_N": "bosques",
+        "forest_error": "error estándar de la mediana",
+        "forest_pi": "probabilidad de que un cúmulo en el umbral cruce el rectángulo de lado a lado",
+        "forest_eta": "razón doble de las cuatro esquinas del rectángulo",
+        "forest_r": "relación de aspecto del rectángulo, 1 para un cuadrado",
+        "forest_k": "módulo de las integrales elípticas",
+        "forest_K": "integral elíptica completa de primera especie",
+        "forest_P": "probabilidad de que el fuego atraviese el bosque",
+        "forest_p": "densidad: la probabilidad de que una casilla tenga un árbol",
+        "forest_A": "las plantaciones en las que una cadena de árboles une izquierda y derecha",
+        "forest_trees": "árboles de una plantación",
+        "forest_PL": "probabilidad de que los árboles unan izquierda y derecha en un tablero de Hex de lado L"
+      }
+    }
+  }
+}

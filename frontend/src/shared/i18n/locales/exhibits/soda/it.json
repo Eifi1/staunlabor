@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "soda": {
+      "at": {
+        "shut": "Una bottiglia di bibita gassata, ben chiusa. Non si vede nessuna bolla.",
+        "open": "Un giro di tappo: sibila, e dappertutto salgono bolle. In un litro con 7 g di anidride carbonica ci sono 3,8 litri di gas.",
+        "try": "Aprite e richiudete il tappo, scaldate la bottiglia, bevetene metà o metteteci una caramella alla menta. Tutto è calcolato, per acqua con anidride carbonica. La velocità con cui il gas esce è adattata a misure o supposta."
+      },
+      "view_scene": "Una bottiglia con un manometro, l’anidride carbonica disegnata a punti; accanto, una cavità della parete, molto ingrandita, da cui può crescere una bolla",
+      "view_course": "L’anidride carbonica disciolta nel tempo dopo l’apertura",
+      "view_trick": "Quanta anidride carbonica trattiene l’acqua secondo la pressione, a 5, 20 e 40 °C",
+      "scene": {
+        "gauge": "pressione interna",
+        "closed": "chiusa",
+        "after_h": "dopo {{t}} ore",
+        "after_min": "dopo {{t}} minuti",
+        "zoom_scratch": "graffio nel vetro, ingrandito",
+        "zoom_mint": "cavità nella caramella",
+        "zoom_still": "vetro liscio, ingrandito",
+        "critical": "crescono da {{r}} µm in su",
+        "shut": "la pressione la frena",
+        "none": "senza cavità niente bolle",
+        "grows": "la bolla cresce",
+        "small": "troppo piccola: niente bolle"
+      },
+      "chart": {
+        "axis_h": "ore",
+        "axis_min": "minuti",
+        "stops": "da qui niente più bolle",
+        "taste": "da qui è sgasata",
+        "caption": "Quanta anidride carbonica è disciolta in un litro dopo l’apertura. A puntini la previsione, a linea piena quello che è già passato."
+      },
+      "trick": {
+        "axis": "pressione dell’anidride carbonica in bar",
+        "outside": "un’atmosfera",
+        "caption": "Quello che l’acqua trattiene a 5, 20 e 40 °C. In orizzontale i 7 g di una bibita, sotto la pressione che richiedono. Sotto un’atmosfera restano 2,7, 1,7 e 1,1 g."
+      },
+      "play": {
+        "title": "Un giro di tappo",
+        "hint": "Il pulsante apre e chiude il tappo. Una corsa intera dura dodici secondi: secondo le cavità sono cinque minuti, un’ora o dodici ore.",
+        "open": "Aprire",
+        "shut": "Chiudere",
+        "germs": "Cavità da cui crescono le bolle",
+        "kinds": {
+          "scratch": "Graffi sottili",
+          "mint": "Caramella alla menta",
+          "still": "Nessuna"
+        },
+        "caption": "A sinistra la bottiglia: i punti sono anidride carbonica, fitti come calcolato, nella bibita e sopra. A destra la parete, molto ingrandita, con gas intrappolato; a trattini la bolla più piccola che può crescere.",
+        "celsius": "Temperatura",
+        "celsius_hint": "Con 7 g una bottiglia nuova ha 2,6 bar a 5 °C e 6,8 a 45 °C.",
+        "grams": "Anidride carbonica in un litro",
+        "grams_hint": "La cola ne ha circa 7 o 8 g. Dopo ogni giro di tappo il cursore indica quanto era disciolto in quel momento.",
+        "litres": "Bibita nella bottiglia",
+        "litres_hint": "Nuova contiene un litro, con 40 mL di gas sopra. Per bere, la bottiglia si apre e si richiude subito.",
+        "gauge_tile": "Pressione nella bottiglia",
+        "left_tile": "Disciolta",
+        "holds_tile": "Sotto un’atmosfera di questo gas l’acqua trattiene",
+        "gas_tile": "Anidride carbonica nella bottiglia, come gas",
+        "critical_tile": "Le bolle crescono da cavità oltre",
+        "no_critical": "non ne cresce nessuna",
+        "neck_tile": "Parte del gas sopra la bibita",
+        "stops_tile": "Le bolle finiscono dopo",
+        "no_bubbles": "niente bolle",
+        "still_shut": "ancora chiusa",
+        "status": {
+          "shut": "Il gas nel collo preme con {{bar}} bar e trattiene {{left}} g di anidride carbonica in ogni litro. Nessuna bolla può crescere.",
+          "again": "Di nuovo chiusa. In equilibrio il {{neck}} % del gas rimasto sta sopra la bibita, {{left}} g/L sono disciolti e dentro ci sono {{bar}} bar. Appena si è formata questa pressione, non cresce più nessuna bolla.",
+          "bubbles": "Per trattenere {{left}} g in ogni litro ci vorrebbero {{needs}} bar, e fuori c’è 1 bar. Le bolle crescono da cavità oltre {{critical}} µm, e quelle qui sono di {{size}} µm.",
+          "silent": "Ci sono ancora {{left}} g/L disciolti, ma non cresce nessuna bolla: cavità di {{size}} µm ora sono troppo piccole. Il gas esce solo dalla superficie.",
+          "still": "Senza cavità non cresce nessuna bolla. Ci sono ancora {{left}} g/L disciolti, e il gas esce solo dalla superficie.",
+          "flat": "Sgasata: restano disciolti solo {{left}} g/L. Nello spumante ci vogliono 1,2 g/L per sentire un pizzicore."
+        }
+      },
+      "model": {
+        "intro": "Di continuo delle molecole passano dal gas nell’acqua e altre tornano indietro. Se la bottiglia è chiusa da abbastanza tempo, sono altrettante. Allora la pressione nel collo e la quantità disciolta vanno insieme.",
+        "henry": "L’acqua trattiene tanto più gas quanto più forte quel gas preme su di essa, e tanto meno quanto più è calda. È la legge di William Henry.",
+        "henry_numbers": "A 25 °C un litro d’acqua assorbe 0,0336 mol per bar, a 0 °C poco più del doppio. Perciò una bottiglia nuova con 7 g in ogni litro ha 4,0 bar a 20 °C. In bottiglie di bibite Tom Kuntzleman e Andrea Sturgis hanno misurato per lo più da 2,7 a 4,7 bar.",
+        "germ": "La pelle di una bolla la stringe, tanto più forte quanto più è piccola. Il gas nella bibita deve vincere questa pelle e l’aria di fuori. Crescono solo le bolle di raggio maggiore di r_k, le più piccole spariscono. Nella formula le pressioni vanno in pascal: 1 bar sono 100 000 Pa.",
+        "germ_numbers": "Appena aperta sono 0,5 µm, mezzo millesimo di millimetro. In mezzo all’acqua una bolla così grande non si forma quasi mai da sola. Perciò le bolle crescono dove c’è già del gas intrappolato: in graffi sottili, in polvere e fibre o nelle cavità di una caramella alla menta.",
+        "stop": "Girata, la stessa formula dice quanto gas è ancora disciolto quando da cavità di raggio r non vengono più bolle.",
+        "stop_numbers": "A 20 °C i graffi di 5 µm lasciano 2,2 g/L, un terzo. In questo modello ci si arriva dopo 36 minuti, con un ritmo adattato allo champagne. La caramella finisce in 4 minuti, ma con cavità di 1,8 µm si ferma già a 3,0 g/L. Il resto esce solo dalla superficie. Se la bibita si scalda, tornano le bolle.",
+        "nyos": "Anche un lago può trattenere gas così. In fondo al lago Nyos, in Camerun, si scioglie anidride carbonica dal sottosuolo, e la pressione dell’acqua la trattiene lì. Il 21 agosto 1986 uscì all’improvviso e soffocò molte persone e animali nei villaggi intorno. Oggi dei tubi fanno uscire il gas poco a poco."
+      },
+      "computed": {
+        "shut": "Qui la bottiglia chiusa è sempre in equilibrio: il suo gas si divide tra la bibita e lo spazio sopra.",
+        "sealed": "Quello che sta nella bibita segue la legge di Henry, quello che sta sopra la legge dei gas, e insieme sono n moli. In una bottiglia richiusa a p si aggiunge un’atmosfera d’aria.",
+        "half": "Per questo la bottiglia mezza vuota si sgasa. Apritene una con 7 g, bevetene metà e richiudetela subito: allora il 54 % del gas rimasto sta sopra la bibita, e invece di 6,7 restano disciolti 3,1 g/L. Nella bottiglia piena sarebbero 6,4.",
+        "way_out": "Il primo termine sono le bolle; sparisce appena c scende sotto c*. Il secondo è la superficie; lascia uscire gas finché non ne resta quasi niente.",
+        "pace": "I due termini si spengono come un decadimento, e la soluzione è una formula senza piccoli passi. Il ritmo dei graffi è adattato allo champagne in un bicchiere alto, sceso da 7,4 a 3 g/L in 15 minuti. Quella misura quindi non verifica niente. Il ritmo della caramella è misurato, con una in mezzo litro e vicino al limite; una bibita forte fa schiuma più in fretta. Per una bottiglia tranquilla non abbiamo trovato nessuna misura. Si suppone che perda metà in quattro ore. Allora dopo dieci ore è sgasata.",
+        "left_out": "Restano fuori zucchero, acido e alcol, che cambiano k, la schiuma e la crescita delle bolle mentre salgono. Il calore cambia anche il ritmo. Una bottiglia chiusa che non viene agitata ci mette molto a raggiungere l’equilibrio, e attraverso la plastica si perde gas in mesi. Una piccola parte del gas diventa acido carbonico."
+      },
+      "sweet": {
+        "where": "Il gas era nella bibita stessa. Le sue molecole nuotano una a una tra quelle dell’acqua, e una molecola sola non si vede. Nel collo della bottiglia nuova ce n’è solo il 4 %, ma con la sua pressione quel poco gas trattiene tutto il resto.",
+        "pressure": "Perché a 20 °C restino disciolti 7 g in un litro ci vogliono 4,2 bar di anidride carbonica. Dopo l’apertura preme solo l’aria, con un’atmosfera. In una bolla a quella pressione il gas trattiene solo 1,7 g nel litro. Tutto quello che c’è in più vuole uscire in bolle.",
+        "germ": "Non può farlo tutto in una volta. Una bolla ha bisogno di una cavità in cui c’è già del gas intrappolato, e di quelle ce ne sono poche. Per questo in questo modello la bibita frizza ancora dopo mezz’ora, e per questo con una caramella alla menta fa subito schiuma: sulla sua superficie ruvida ci sono centinaia di migliaia di queste cavità."
+      },
+      "symbols": {
+        "c": "anidride carbonica disciolta",
+        "M": "massa di una mole di anidride carbonica, 44,01",
+        "k": "quanto l’acqua scioglie il gas, 0,0336 a 25 °C",
+        "T": "temperatura dallo zero assoluto",
+        "p": "pressione dell’anidride carbonica sopra la bibita",
+        "rk": "raggio minimo a cui una bolla cresce",
+        "gamma": "tensione superficiale dell’acqua, 0,072",
+        "p0": "pressione dell’aria fuori, 101 325",
+        "cs": "anidride carbonica disciolta a cui le bolle cessano",
+        "r": "raggio della cavità",
+        "n": "anidride carbonica in tutta la bottiglia",
+        "V": "bibita nella bottiglia",
+        "VH": "spazio sopra la bibita, 0,04 nella bottiglia nuova",
+        "R": "costante dei gas, 0,08314",
+        "t": "tempo dall’apertura",
+        "kb": "ritmo delle bolle",
+        "ks": "ritmo della superficie",
+        "ca": "quanto l’aria trattiene nell’acqua, meno di 0,001"
+      }
+    },
+    "checks": {
+      "cases": {
+        "soda": {
+          "held": {
+            "title": "4 bar trattengono circa 6 g",
+            "setting": "Una bottiglia nuova a 25 °C con 4 bar dentro.",
+            "reads": "Kuntzleman e Kuntzleman: 0,0336 mol per chilogrammo e bar, per 4 bar, per 44,01 g/mol. Arrotondano a 6 g.",
+            "why": "Verifica la legge di Henry con lo stesso numero che usa la pagina. Verificato è quindi il calcolo, non la costante."
+          },
+          "cold": {
+            "title": "L’acqua fredda trattiene di più",
+            "setting": "Una bottiglia nuova a 5 °C; si confronta quanto trattiene un litro per bar.",
+            "reads": "La raccolta di Rolf Sander: 0,034 mol per litro e bar a 25 °C, con 2400 K per la temperatura.",
+            "why": "Verifica la costante e la sua temperatura con un’altra raccolta. La pagina è più bassa dell’1,5 %."
+          },
+          "table": {
+            "title": "La tabella degli imbottigliatori: 3,72 atm",
+            "setting": "Una bottiglia nuova a 10 °C con 8,57 g/L disciolti.",
+            "reads": "Tabella dell’Università della Florida: a 10 °C 3,72 atm sciolgono 4,37 volumi di gas, di 1,96 g/L ciascuno.",
+            "why": "Verifica la pressione nella bottiglia con la tabella con cui si gassano le bibite. La pagina è più alta dell’1,4 %."
+          },
+          "germ": {
+            "title": "La cavità più piccola: mezzo micrometro",
+            "setting": "Appena aperta, 6 g/L disciolti, 25 °C.",
+            "reads": "Kuntzleman e Kuntzleman stimano 0,5 µm per gli stessi valori.",
+            "why": "Verifica il raggio minimo a cui una bolla cresce. La pagina calcola 0,47 µm, la fonte arrotonda."
+          },
+          "candy": {
+            "title": "Dove la caramella si ferma",
+            "setting": "Una caramella alla menta in mezzo litro d’acqua con 4,8 g/L a 20 °C, dopo un minuto.",
+            "reads": "Misurato in cinque prove: sotto 3,2 ± 0,4 g/L non vengono quasi più bolle. Le cavità sono dunque di 1,8 ± 0,7 µm.",
+            "why": "Verifica il limite con una misura. I ricercatori hanno calcolato la grandezza delle cavità da questo limite; si verifica quindi se formula e costanti vanno d’accordo. La pagina calcola 3,05."
+          },
+          "half": {
+            "title": "Mezza vuota e richiusa",
+            "setting": "Mezzo litro con 6,7 g/L, chiuso a 20 °C; sopra, 0,54 litri.",
+            "reads": "Liger-Belair e Cilindre: nella bottiglia chiusa la quantità di gas resta la stessa e si divide tra la bibita e lo spazio sopra. Si aggiunge un’atmosfera d’aria.",
+            "why": "Verifica la pressione nella bottiglia richiusa. La fonte dà il sistema di equazioni, il numero è calcolato qui.",
+            "step": "Per ogni litro di bibita ci sono 6,7/44,01 mol. Per ogni bar di pressione la bibita assorbe 0,0382 mol e lo spazio sopra 0,54/(0,5·24,37) mol. Dividendo si ha la pressione del gas."
+          }
+        }
+      },
+      "symbols": {
+        "soda_c": "anidride carbonica disciolta",
+        "soda_k": "quanto assorbe un litro per bar, a 5 °C",
+        "soda_p": "pressione dell’anidride carbonica",
+        "soda_rk": "raggio minimo a cui una bolla cresce",
+        "soda_cs": "anidride carbonica disciolta a cui le bolle cessano",
+        "soda_pi": "pressione nella bottiglia, con l’aria"
+      }
+    }
+  }
+}

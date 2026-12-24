@@ -1,0 +1,128 @@
+{
+  "experiments": {
+    "kaleidoscope": {
+      "at": {
+        "mirrors": "Deux miroirs verticaux sont reliés par un bord, comme les couvertures d’un livre, et posés sur un rapporteur au sol. Un bloc coloré se tient entre eux, et vous regardez dedans depuis l’avant.",
+        "close": "Refermez les miroirs, et le bloc se multiplie : plus ils sont fermés, plus il y en a. Les images se tiennent sur un cercle autour de la charnière et, avec le bloc sur la ligne médiane, forment une figure régulière : un carré à 90°, un hexagone à 60°.",
+        "between": "Arrêtez-vous à un angle qui ne tombe pas juste dans le cercle, 100° par exemple, et il suffit de déplacer le bloc pour changer le compte : trois images près d’un miroir, quatre au milieu."
+      },
+      "view": "Les deux miroirs vus d’en haut, le bloc entre eux, ses images autour de la charnière et les lignes de visée de l’œil vers elles",
+      "play": {
+        "title": "Refermer les miroirs",
+        "hint": "Faites glisser l’extrémité d’un miroir pour les ouvrir ou les fermer, faites glisser le bloc, et déplacez l’œil le long de l’avant. Chaque image porte le nombre de ses réflexions ; les traits pointillés montrent où l’œil la cherche.",
+        "angle": "Angle entre les miroirs",
+        "angle_hint": "Tel qu’on le lit sur le rapporteur près de la charnière, en degrés entiers. 180°, 120°, 90°, 72°, 60°, 45°, 40°, 36°, 30°, 24° et 20° tombent juste dans le cercle.",
+        "block": "Bloc, depuis le miroir de gauche",
+        "block_hint": "L’angle du bloc autour de la charnière, compté depuis le miroir de gauche. Sa distance à la charnière ne change rien au compte ; faites-le glisser dans le dessin pour le rapprocher ou l’éloigner.",
+        "eye": "Œil, depuis le miroir de gauche",
+        "eye_hint": "Où vous vous tenez, aux bords avant des miroirs, comme angle autour de la charnière depuis le miroir de gauche.",
+        "paths": "Chemins de la lumière",
+        "paths_hint": "Dessine, pour chaque image que voit l’œil, le chemin de la lumière du bloc à l’œil, renvoyée de miroir en miroir.",
+        "caption": "Vu d’en haut : les miroirs se rejoignent à la charnière, le bloc entre eux, l’œil à leurs bords avant. Derrière les miroirs, les images, chacune avec le nombre de réflexions de sa lumière ; pâles, celles que l’œil ne voit pas depuis sa place.",
+        "even_one": "{{count}} image : 360°/α = {{parts}} est pair, donc une de moins, où que soit le bloc.",
+        "even_other": "{{count}} images : 360°/α = {{parts}} est pair, donc une de moins, où que soit le bloc.",
+        "odd": "{{images}} images : 360°/α = {{parts}} est impair, donc autant ; avec le bloc sur la ligne médiane, une de moins.",
+        "odd_middle": "{{images}} images : 360°/α = {{parts}} est impair, et avec le bloc sur la ligne médiane une de moins, car la dernière copie tombe sur une autre image.",
+        "between": "Ici {{images}} images : 360°/α = {{parts}} n’est pas entier, et le compte dépend de la place du bloc : {{fewest}} ou {{most}}.",
+        "seen_all": "Depuis sa place, l’œil les voit toutes.",
+        "seen_some": "Depuis sa place, l’œil en voit {{seen}} ; déplacez-le le long de l’avant pour trouver les autres."
+      },
+      "figures": {
+        "images": "Images",
+        "seen": "Vues par l’œil",
+        "parts": "360°/α",
+        "most": "Réflexions au plus"
+      },
+      "model": {
+        "intro": "Vu d’en haut, chaque miroir est une droite passant par la charnière. Son image d’un point se trouve juste en face, de l’autre côté de cette droite, aussi loin derrière elle que le point est devant : à la même distance de la charnière, à l’angle réfléchi.",
+        "reflect": "Un miroir passant par la charnière à l’angle β envoie un point d’angle φ en 2β − φ, à la même distance r de la charnière. Le miroir de gauche est à β = 0, celui de droite à β = α.",
+        "turn": "D’abord le miroir de gauche, puis celui de droite : −φ, puis 2α − (−φ). Deux réflexions font une rotation autour de la charnière du double de l’angle entre les miroirs.",
+        "images": "Ainsi chaque image se tient sur le cercle passant par le bloc, à un nombre entier de ces rotations du bloc lui-même (+θ, après un nombre pair de réflexions : le bloc tourné) ou de sa première image (−θ, après un nombre impair : le bloc retourné, sa gauche devenue sa droite).",
+        "unfold": "Lesquelles existent ? Dépliez ce que montre chaque miroir : une copie du secteur entre les miroirs, retournée, juste à côté ; dans cette copie la suivante, et ainsi de suite autour de la charnière. La copie du bloc dans le k-ième secteur derrière un miroir est l’image dont la lumière vous parvient après k réflexions, la dernière dans ce miroir. Elle existe tant que son secteur se trouve à moins d’un demi-tour derrière le miroir ; plus loin, elle serait derrière la droite du miroir lui-même, là où le miroir ne la voit pas.",
+        "there": "Les copies qui sont des images, dans le dessin déplié : à moins d’un demi-tour derrière le miroir de gauche (sous 0°) ou derrière celui de droite (au-dessus de α).",
+        "count": "Si 360°/α est un nombre entier pair, les copies se referment après un tour, et la dernière, juste derrière la charnière, est atteinte des deux côtés : une seule image, vue dans les deux miroirs à la fois. Il y a donc une image de moins que de parts du cercle, où que soit le bloc : trois à 90°, cinq à 60°, sept à 45°, onze à 30°.",
+        "odd": "Si 360°/α est impair, comme à 72°, un cinquième du cercle, il y a autant d’images que de parts, cinq ; avec le bloc sur la ligne médiane une de moins, quatre, car la dernière copie se trouve alors exactement à un demi-tour, sur une autre image. Si 360°/α n’est pas entier, le compte est l’un de deux voisins : à 100°, trois avec le bloc à 20° au plus d’un miroir, quatre entre les deux.",
+        "eye": "Depuis votre place, vous ne les voyez peut-être pas toutes. Vous voyez une image le long de la droite qui y mène, et la lumière arrive le long de cette droite repliée entre les miroirs, tout aussi longue – mais seulement tant que la droite fait moins d’un demi-tour autour de la charnière. À 72°, avec le bloc à 20° du miroir de gauche, un œil sur la ligne médiane voit quatre des cinq ; la cinquième, seulement à 16° au plus du miroir de gauche."
+      },
+      "symbols": {
+        "phi": "Angle d’un point autour de la charnière, depuis le miroir de gauche",
+        "phi_out": "Angle de son image dans le miroir",
+        "beta": "Angle du miroir autour de la charnière",
+        "r": "Distance à la charnière, du point et de son image",
+        "phi_twice": "Angle de l’image après le miroir de gauche puis celui de droite",
+        "alpha": "Angle entre les miroirs",
+        "phi_k": "Angle d’une image autour de la charnière",
+        "k": "Nombre entier de rotations de 2α",
+        "theta": "Angle du bloc depuis le miroir de gauche",
+        "phi_unfolded": "Angle de la copie du bloc dans le dessin déplié",
+        "N": "Nombre d’images, sans compter le bloc lui-même"
+      },
+      "sweet": {
+        "unfold": "L’astuce : dépliez les miroirs. Chacun montre une copie du secteur entre eux, et les copies se rangent autour de la charnière comme les parts d’un gâteau, chacune avec sa copie du bloc. Les images sont les copies à moins d’un demi-tour de l’un ou l’autre miroir.",
+        "closed": "Si l’angle tombe un nombre pair de fois dans le cercle, les parts se referment exactement, et la dernière, juste derrière la charnière, est atteinte des deux côtés. C’est une seule image, vue dans la jointure entre les deux miroirs à la fois : d’où 360°/α − 1 images, et non 360°/α.",
+        "between": "Ailleurs, les parts ne se referment pas, et le compte est l’un de deux voisins, selon la place du bloc : à 100°, trois ou quatre ; à 50°, sept ou huit.",
+        "chart_hint": "Le moins et le plus d’images que le bloc peut avoir entre les miroirs, en fonction de l’angle qui les sépare, et 360°/α − 1, que les deux rejoignent là où 360°/α est entier et pair.",
+        "chart": {
+          "most": "Au plus",
+          "fewest": "Au moins",
+          "rule": "360°/α − 1",
+          "images": "Images",
+          "angle": "Angle entre les miroirs"
+        }
+      },
+      "computed": {
+        "system": "Pas de boucle temporelle : la page énumère les copies du bloc, 2kα ± θ, l’une après l’autre derrière chaque miroir, jusqu’à ce qu’une se trouve à un demi-tour ou plus. Les copies au même endroit autour de la charnière sont une seule image. Le compte, les places et les réflexions sont exacts, pour chaque angle et chaque place du bloc.",
+        "sight": "Pour chaque image, la droite qui va de l’œil à elle croise les copies des miroirs ; chaque croisement est une réflexion sur le miroir dont c’est la copie. Repliée en ces points, la droite est le chemin de la lumière : les tests tiennent chaque pli à la loi de la réflexion et la longueur du chemin à celle de la droite. L’œil se tient aux bords avant des miroirs, donc chaque réflexion tombe sur un miroir. Le calcul se fait dans votre navigateur, avec les mêmes formules que le moteur du site.",
+        "left_out": "Laissé de côté : la troisième dimension ; le bloc et l’œil sont vus d’en haut, à une même hauteur. Le bloc est un point : un vrai a une taille, et près d’un miroir ou derrière la charnière ses images se touchent et se chevauchent. Les miroirs sont parfaits et minces : ils ne perdent pas de lumière, alors qu’un vrai miroir en prend quelques pour cent à chaque réflexion et que les images plus lointaines s’assombrissent ; et la charnière n’a pas de largeur."
+      }
+    },
+    "checks": {
+      "cases": {
+        "kaleidoscope": {
+          "right": {
+            "title": "À angle droit : trois images",
+            "setting": "Miroirs à 90°, le bloc à 30° du miroir de gauche.",
+            "reads": "Deux miroirs à angle droit forment trois images : deux d’une réflexion chacune, la troisième des deux miroirs. N = 360°/90° − 1 = 3.",
+            "why": "Vérifie le premier compte au-delà de celui d’un seul miroir, avec l’image derrière le coin, atteinte par les deux miroirs et comptée une fois."
+          },
+          "sixty": {
+            "title": "À 60° : cinq images",
+            "setting": "Miroirs à 60°, le bloc à 20° du miroir de gauche.",
+            "reads": "N = 360°/θ − 1, θ l’angle entre les miroirs : 360°/60° − 1 = 5.",
+            "why": "Vérifie le compte sur lequel la page s’interroge : six parts du cercle, cinq images, le bloc lui-même la sixième."
+          },
+          "eighth": {
+            "title": "À 45° : sept images",
+            "setting": "Miroirs à 45°, le bloc à 15° du miroir de gauche.",
+            "reads": "Si 360°/θ est un nombre entier pair, n = 360°/θ − 1 : 360°/45° − 1 = 7.",
+            "why": "Vérifie le compte à quatre réflexions de profondeur."
+          },
+          "twelfth": {
+            "title": "À 30° : onze images",
+            "setting": "Miroirs à 30°, le bloc à 10° du miroir de gauche.",
+            "reads": "Si 360°/θ est un nombre entier pair, n = 360°/θ − 1 : 360°/30° − 1 = 11.",
+            "why": "Vérifie le plus étroit des quatre angles, à six réflexions de profondeur, où une copie de trop ou de moins se verrait aussitôt."
+          },
+          "odd": {
+            "title": "À 72° : une part impaire du cercle",
+            "setting": "Miroirs à 72°, le bloc à 24° du miroir de gauche, hors de la ligne médiane.",
+            "reads": "Si 360°/θ est un nombre entier impair et l’objet hors de la bissectrice de l’angle, n = 360°/θ : 360°/72° = 5.",
+            "why": "Vérifie le cas impair de la règle : autant d’images que de parts du cercle, pas une de moins, tant que le bloc est hors de la ligne médiane."
+          },
+          "turned": {
+            "title": "Deux réflexions : une rotation de 2α",
+            "setting": "Miroirs à 60°, le bloc à 20° du miroir de gauche ; l’image dont la lumière touche d’abord le miroir de gauche, puis celui de droite.",
+            "reads": "Réfléchir par rapport à un axe puis à un autre est une rotation du double de l’angle qui les sépare : de θ = 20° à θ + 2α = 140° autour de la charnière.",
+            "why": "Vérifie où se tient une image, pas seulement combien il y en a : sur le cercle passant par le bloc, tournée de 120° par rapport à lui."
+          }
+        }
+      },
+      "symbols": {
+        "kaleidoscope_N": "nombre d’images, sans compter l’objet lui-même",
+        "kaleidoscope_alpha": "angle entre les miroirs",
+        "kaleidoscope_phi": "angle de l’image autour de la charnière, depuis le miroir de gauche",
+        "kaleidoscope_theta": "angle du bloc depuis le miroir de gauche"
+      }
+    }
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "tugofwar": {
+      "at": {
+        "ice": "Deux personnes se font face sur la glace et tiennent une corde. L’une la ramène main sur main, l’autre ne fait que s’y tenir. Qui glisse ?",
+        "page": "Ici, la personne de gauche pèse 40 kg, celle de droite 80 kg, et 9 m de corde les séparent. Vous choisissez qui tire et avec quelle force, le poids de chacune et ce qu’elles ont sous les pieds : une glace sans aucun frottement, des patins, des chaussures sur glace ou sur bois."
+      },
+      "view_ice": "Deux personnes et une corde entre elles, sous le sol la traction égale aux deux bouts, avec leur centre de masse commun et la distance glissée par chacune",
+      "view_way": "La position des deux au fil du temps jusqu’à leur rencontre ; en tirets, leur centre de masse commun",
+      "view_spot": "Le point de rencontre selon la force de traction : sans frottement toujours à 6 m, avec frottement plus loin de la personne légère",
+      "scene": {
+        "center": "centre de masse commun",
+        "way": "glissé : {{way}}"
+      },
+      "floors": {
+        "smooth": "glace sans frottement",
+        "skates": "patins sur glace",
+        "shoes_ice": "chaussures sur glace",
+        "wood": "chaussures sur bois"
+      },
+      "chart": {
+        "axis_place": "position, m depuis la gauche",
+        "axis_time": "temps jusqu’à {{s}} s",
+        "caption": "Où se trouvent les deux jusqu’à leur rencontre ; en tirets, leur centre de masse commun. Si personne ne glisse, les lignes restent horizontales."
+      },
+      "spot": {
+        "axis_place": "rencontre, m depuis la légère",
+        "axis_pull": "traction jusqu’à {{n}} N",
+        "caption": "Où se rejoignent 40 kg et 80 kg avec 9 m de corde. Sans frottement, toujours à 6 m. Avec frottement, le point est plus loin de la personne légère et se rapproche de 6 m si l’on tire fort ; si l’on tire doucement, seule la légère glisse, sur les 9 m."
+      },
+      "play": {
+        "title": "Rapprochez les deux personnes",
+        "hint": "La gauche tire, la droite ne fait que tenir. Devinez où elles vont se rejoindre, puis lancez. Faites ensuite tirer la droite. Et pour finir, mettez les deux sur du bois.",
+        "hauler": "Qui ramène la corde ?",
+        "haulers": {
+          "left": "Gauche",
+          "both": "Les deux",
+          "right": "Droite"
+        },
+        "pull": "Traction dans la corde",
+        "pull_hint": "Agit également aux deux bouts. Même qui ne fait que tenir doit tenir avec cette force.",
+        "slip": "Tirer jusqu’à ce que ça glisse",
+        "left_kg": "Masse à gauche",
+        "right_kg": "Masse à droite",
+        "floor_left": "Sous les pieds à gauche",
+        "floor_right": "Sous les pieds à droite",
+        "gap": "Corde entre les deux",
+        "caption": "Les flèches sous le sol montrent la traction sur chacune : toujours de même longueur. Qui ramène de la corde l’a enroulée derrière soi.",
+        "status": {
+          "ready_left": "La gauche tire avec {{pull}} N, la droite ne fait que tenir. Où vont-elles se rejoindre ?",
+          "ready_both": "Les deux ramènent la corde, la traction y est de {{pull}} N. Où vont-elles se rejoindre ?",
+          "ready_right": "La droite tire avec {{pull}} N, la gauche ne fait que tenir. Où vont-elles se rejoindre ?",
+          "slide_both": "Les deux glissent l’une vers l’autre.",
+          "slide_left": "Seule la gauche glisse ; à droite, les pieds tiennent.",
+          "slide_right": "Seule la droite glisse ; à gauche, les pieds tiennent.",
+          "met_smooth": "La gauche a glissé de {{left}} m, la droite de {{right}} m. Elles se rejoignent à leur centre de masse commun, qui n’a pas bougé.",
+          "met_ground": "La gauche a glissé de {{left}} m, la droite de {{right}} m. Au départ, leur centre de masse commun était à {{center}} m de la place de gauche.",
+          "met_left": "La gauche a glissé sur les {{gap}} m entiers ; à droite, les pieds ont tenu.",
+          "met_right": "La droite a glissé sur les {{gap}} m entiers ; à gauche, les pieds ont tenu.",
+          "stuck": "À {{pull}} N, personne ne glisse : à gauche, les pieds tiennent jusqu’à {{hold_left}} N, à droite jusqu’à {{hold_right}} N."
+        },
+        "tiles": {
+          "time": "Temps jusqu’à la rencontre",
+          "center": "Centre de masse au départ, depuis la gauche",
+          "speed_left": "Vitesse à gauche à la rencontre",
+          "speed_right": "Vitesse à droite à la rencontre",
+          "energy_left": "Énergie cinétique à gauche",
+          "energy_right": "Énergie cinétique à droite",
+          "work_left": "Travail des mains à gauche",
+          "work_right": "Travail des mains à droite",
+          "heat": "Chaleur due au frottement",
+          "hold_left": "Pieds à gauche tiennent jusqu’à",
+          "hold_right": "Pieds à droite tiennent jusqu’à"
+        }
+      },
+      "model": {
+        "intro": "Une corde légère tire également aux deux bouts, peu importe qui la ramène. Qui ne fait que tenir doit la tenir aussi fort que l’autre tire.",
+        "force": "La même force agit sur les deux. Qui pèse moitié moins prend donc de la vitesse deux fois plus vite.",
+        "meet": "Les distances parcourues sont inversement proportionnelles aux masses. Le point de rencontre est le centre de masse commun ; la force n’apparaît pas dans la formule.",
+        "meet_numbers": "Avec 40 kg et 80 kg et 9 m de corde, cela fait 6 m pour la personne légère et 3 m pour la lourde. À 40 N, il faut 3,5 s, et à la fin elles vont à 3,46 et 1,73 m/s. Tirer quatre fois plus fort réduit le temps de moitié, à 1,7 s ; l’endroit reste le même.",
+        "rocket_link": "Les forces entre les parties ne déplacent pas le centre de masse commun. Comment avancer malgré tout, en jetant quelque chose vers l’arrière, c’est ce que montre",
+        "energy": "La force multipliée par la corde ramenée est le travail des mains. Sur une glace sans frottement, il devient entièrement du mouvement, et la personne légère en reçoit la plus grande part.",
+        "energy_numbers": "40 N fois 9 m font 360 J : 240 J pour les 40 kg, 120 J pour les 80 kg. Ici, qui tire compte : si une seule personne ramène la corde, ses mains fournissent les 360 J, y compris pour le mouvement de l’autre.",
+        "cannon_link": "Lors d’un choc aussi, le plus léger peut emporter beaucoup d’énergie, comme on le voit avec",
+        "hold": "La traction peut atteindre au plus cette valeur pour que les pieds tiennent. Plus on est lourd et plus le sol accroche, plus ils résistent.",
+        "hold_numbers": "Sur du bois, les pieds de 40 kg tiennent jusqu’à 353 N, ceux de 80 kg jusqu’à 706 N. Jusqu’à 353 N, il ne se passe rien. Un peu plus fort, et la personne légère glisse tandis que la lourde reste en place.",
+        "slide": "Une fois que l’on glisse, le sol freine encore, mais moins.",
+        "slide_numbers": "Sur patins et à 40 N, les deux se rejoignent à 6,5 au lieu de 6 m, car le sol freine davantage la personne lourde. À 400 N, ce n’est plus que 6,04 m. Entre 16 et 31 N, seule la légère glisse ; en dessous, personne.",
+        "table": "Les coefficients de frottement sont des valeurs approximatives tirées du tableau d’un manuel (OpenStax), d’abord statique, puis en glissement : acier sur glace 0,04 et 0,02, chaussures sur glace 0,1 et 0,05, chaussures sur bois 0,9 et 0,7. La glace sans aucun frottement n’existe que dans le modèle."
+      },
+      "symbols": {
+        "m": "masses des deux",
+        "m1": "masse d’une personne",
+        "a": "accélérations des deux",
+        "a1": "accélération de la personne",
+        "F": "traction dans la corde",
+        "s1": "distance parcourue par la première personne jusqu’à la rencontre",
+        "D": "corde entre les deux au départ",
+        "E": "énergies cinétiques à la rencontre",
+        "mus": "coefficient de frottement statique : à quel point le sol tient",
+        "muk": "coefficient de frottement de glissement : à quel point le sol freine quand on glisse",
+        "g": "accélération de la pesanteur",
+        "T": "temps jusqu’à la rencontre"
+      },
+      "computed": {
+        "closed": "La traction reste la même du début à la fin, les deux prennent donc de la vitesse régulièrement. Pas besoin de pas de temps : position et vitesse découlent directement des formules à chaque instant. L’image va aussi vite que dans la réalité.",
+        "time": "À elles deux, elles ont toute la corde à parcourir ; on en tire le temps, puis la distance de chacune.",
+        "left_out": "Sont laissés de côté le poids de la corde et son allongement, l’air, les à-coups, une traction oblique et les chutes. Chaque personne est un point, là où ses mains tiennent la corde.",
+        "real": "Le vrai tir à la corde est plus que cela : les équipes s’arc-boutent en oblique, et qui gagne marche à reculons. Dans une expérience en classe de 2020, la traction dans la corde baissait le plus souvent dès qu’un camp prenait le dessus. Qui déséquilibre les autres leur ôte leur force."
+      },
+      "sweet": {
+        "trick": "Les deux sont tirées. La corde tire autant à gauche qu’à droite, et sur une glace lisse rien ne retient personne. Qui tire l’autre se tire donc toujours aussi soi-même.",
+        "spot": "C’est pourquoi le point de rencontre est toujours le même : le centre de masse commun, là où une balançoire à bascule portant les deux serait en équilibre. Seule une force extérieure pourrait le déplacer. Tirer plus fort les réunit plus vite, mais pas ailleurs.",
+        "ground": "Sur la terre ferme, cette force extérieure existe : le sol retient les pieds. Dans ce modèle, ce qui décide n’est donc pas qui tire le plus fort sur la corde, mais qui a les pieds qui tiennent le mieux. Ainsi, 40 kg sur du bois attirent 80 kg en chaussures sur glace, à 100 N en 4,9 s."
+      }
+    },
+    "checks": {
+      "cases": {
+        "tugofwar": {
+          "meet": {
+            "title": "Rencontre de 58 kg et 78 kg : 4,6 m",
+            "setting": "58 kg et 78 kg, 8 m de corde, glace sans frottement.",
+            "reads": "La distance glissée par la personne de gauche jusqu’à la rencontre.",
+            "why": "Vérifie le point de rencontre sur un exercice de cours de physique. Il est arrondi au dixième de mètre, d’où la tolérance."
+          },
+          "waist": {
+            "title": "Une seule tire : au milieu quand même",
+            "setting": "Deux fois 60 kg, 6 m de corde, seule la gauche tire.",
+            "reads": "La distance glissée par la personne de gauche jusqu’à la rencontre.",
+            "why": "Vérifie que celui qui tire n’a pas d’influence sur le point de rencontre. L’exercice pose précisément cette question.",
+            "step": "Si les deux tirent, chacune glisse de 3 m selon l’exercice. Si une seule tire, la corde agit tout autant sur l’autre, d’après la troisième loi de Newton. Les forces ne changent pas, les distances non plus : 6 m / 2 = 3 m."
+          },
+          "speeds": {
+            "title": "90 kg vont aux deux tiers de la vitesse de 60 kg",
+            "setting": "60 kg et 90 kg, 20 m de corde, glace sans frottement.",
+            "reads": "La vitesse à droite divisée par la vitesse à gauche à la rencontre.",
+            "why": "Vérifie que les vitesses sont inversement proportionnelles aux masses.",
+            "step": "Les deux partent du repos, et masse fois vitesse croît également pour les deux : 60 kg · v₁ = 90 kg · v₂. D’où v₂/v₁ = 60/90 = 0,667."
+          },
+          "energies": {
+            "title": "Double masse, moitié d’énergie",
+            "setting": "40 kg et 80 kg, glace sans frottement.",
+            "reads": "L’énergie cinétique à droite divisée par celle de gauche.",
+            "why": "Vérifie le partage de l’énergie sur ce qui vaut pour le recul d’une arme. Là aussi, les deux parties reçoivent la même quantité de mouvement."
+          },
+          "grip": {
+            "title": "Des chaussures sur bois tiennent 80 kg jusqu’à 706 N",
+            "setting": "40 kg et 80 kg en chaussures sur bois, traction 600 N.",
+            "reads": "La plus forte traction à laquelle résistent les pieds de droite.",
+            "why": "Vérifie ce que le sol retient, avec le coefficient de frottement statique d’un manuel.",
+            "step": "Coefficient de frottement statique fois le poids : 0,9 · 80 kg · 9,80665 m/s² = 706 N."
+          },
+          "shoes": {
+            "title": "40 kg sur bois attirent 80 kg sur glace : 4,9 s",
+            "setting": "À gauche 40 kg sur bois, à droite 80 kg en chaussures sur glace, 9 m de corde, traction 100 N.",
+            "reads": "Le temps jusqu’à ce que la personne de droite atteigne celle de gauche.",
+            "why": "Vérifie que c’est le sol qui décide : la personne légère reste en place, la lourde glisse.",
+            "step": "À gauche, le sol tient jusqu’à 353 N, à droite seulement jusqu’à 78 N. Sur les 100 N, le frottement prend 0,05 · 80 kg · 9,80665 m/s² = 39,2 N pendant la glissade. Le reste accélère 80 kg à 0,76 m/s², et 9 m demandent √(2 · 9 m / 0,76 m/s²) = 4,87 s."
+          }
+        }
+      },
+      "symbols": {
+        "tugofwar_s1": "distance parcourue par la première personne jusqu’à la rencontre",
+        "tugofwar_D": "corde entre les deux au départ",
+        "tugofwar_m": "masses des deux",
+        "tugofwar_F": "traction dans la corde",
+        "tugofwar_g": "accélération de la pesanteur",
+        "tugofwar_T": "temps jusqu’à la rencontre",
+        "tugofwar_mus": "coefficient de frottement statique : à quel point le sol tient",
+        "tugofwar_muk": "coefficient de frottement de glissement : à quel point le sol freine quand on glisse",
+        "tugofwar_v": "vitesses des deux à la rencontre",
+        "tugofwar_E": "énergies cinétiques à la rencontre",
+        "tugofwar_Fmax": "plus forte traction à laquelle les pieds résistent",
+        "tugofwar_a2": "accélération de la personne de droite"
+      }
+    }
+  }
+}

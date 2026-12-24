@@ -1,0 +1,182 @@
+{
+  "experiments": {
+    "bicycle": {
+      "view": "Un vélo vu de l’arrière et de côté sur un sol quadrillé : il s’incline et braque, la trace de sa roue arrière derrière lui.",
+      "at": {
+        "push": "Sur un vélo, un cycliste est assis tout raide, les mains loin du guidon ; le vélo est lancé et roule, et personne ne dirige. Une poussée de côté le fait basculer. Mais le guidon tourne de lui-même du côté où il tombe : les roues repassent sous le vélo, et il se redresse.",
+        "speed": "Cela ne marche que dans une plage de vitesses. Trop lent, le vélo louvoie de plus en plus et tombe. Bien plus rapide, il se rattrape d’abord, puis se couche très lentement sur le côté.",
+        "here": "Ici roule le vélo de référence de la littérature. Il porte la masse d’un cycliste assis tout raide qui ne touche pas le guidon : ici non plus, personne ne dirige."
+      },
+      "play": {
+        "title": "Le vélo, vu de l’arrière et de côté",
+        "hint": "Choisissez la vitesse et poussez le vélo. Il s’incline, le guidon tourne avec lui – se rattrape-t-il ?",
+        "push": "Pousser",
+        "upright": "Redresser",
+        "bike": "Vélo",
+        "caption": "En tirets la verticale ; au sol, la trace de la roue arrière. Les boules sont les centres de masse du cadre arrière et du guidon, leur taille selon leur masse ; sur le vélo de référence, le cycliste est dans la grande.",
+        "speed": "Vitesse du vélo",
+        "speed_hint": "{{kmh}} km/h",
+        "ready": "Il roule debout, tout droit. Poussez-le.",
+        "rolling": "Poussé : il s’incline, et le guidon tourne avec lui.",
+        "fallen": "Tombé : l’inclinaison a atteint 30° ou le braquage 45°. Le calcul aux petits angles ne va pas si loin."
+      },
+      "bikes": {
+        "benchmark": "Vélo de référence, cycliste raide",
+        "skate": "Vélo à patins sans moment cinétique ni chasse"
+      },
+      "verdict": {
+        "steers": "À {{speed}} m/s, le vélo se rattrape seul : toute petite inclinaison s’éteint.",
+        "falls": "À {{speed}} m/s, le vélo tombe : il louvoie de plus en plus ou bascule d’un coup.",
+        "topples": "À {{speed}} m/s, il se rattrape d’abord, puis se couche lentement sur le côté."
+      },
+      "figures": {
+        "lean": "Inclinaison",
+        "steer": "Angle de braquage",
+        "time": "Temps du mouvement le plus lent",
+        "from": "Se rattrape dès",
+        "to": "Se rattrape jusqu’à"
+      },
+      "chart": {
+        "hint": "Tout petit mouvement du vélo croît ou décroît comme e^(λt). Les parties réelles des quatre λ en fonction de la vitesse : là où toutes sont sous zéro, dans la bande ombrée, le vélo se rattrape seul.",
+        "weave": "Louvoiement",
+        "capsize": "Chavirement",
+        "castering": "Rappel de la roue avant",
+        "band": "se rattrape seul",
+        "rate": "Partie réelle de λ",
+        "speed": "Vitesse",
+        "here": "ici",
+        "caption": "Montré de −10 à 10 par seconde, comme dans la littérature ; à grande vitesse, le rappel de la roue avant est plus bas."
+      },
+      "model": {
+        "intro": "Le vélo est ici fait de quatre pièces rigides : roue arrière, cadre arrière avec le cycliste raide, guidon avec fourche, et roue avant, reliées par trois articulations sans frottement. Les roues roulent sans glisser. Rouler debout et tout droit à vitesse fixe est l’un de ses mouvements ; on calcule de petits écarts à partir de lui : l’inclinaison φ et l’angle de braquage δ.",
+        "motion": "Deux équations couplées pour l’inclinaison et le braquage. M contient l’inertie, K₀ la pesanteur, K₂ la force centrifuge dans le virage et les forces gyroscopiques des roues, C₁ les forces qui dépendent des vitesses de rotation. Les quatre matrices découlent de 25 masses, longueurs et moments d’inertie du vélo.",
+        "eigen": "De telles équations ont des solutions qui croissent ou décroissent comme e^(λt). Une fois insérées, il reste une équation du quatrième degré en λ.",
+        "characteristic": "Ses quatre racines λ sont les taux des quatre mouvements du vélo. Si une partie réelle est positive, un mouvement croît ; si toutes sont négatives, toute petite inclinaison s’éteint.",
+        "modes": "Les mouvements ont des noms. Le louvoiement, un va-et-vient du guidon autour de la direction de marche, est amorti sur le vélo de référence dès 4,29 m/s (15,5 km/h). Le chavirement, une lente plongée dans un virage toujours plus serré, croît dès 6,02 m/s (21,7 km/h). Entre les deux, le vélo se rattrape seul. Le troisième mouvement, le rappel de la roue avant derrière son axe de direction, est rapide et toujours amorti. Sous 0,68 m/s, le vélo ne louvoie même pas : il tombe comme un bâton.",
+        "time": "Le temps du mouvement le plus lent : en ce temps, il retombe à 1/e ou croît d’un facteur e. À 5 m/s, c’est le chavirement, amorti en 3,1 s ; à 7 m/s, il croît d’un facteur e en 9,7 s. À 5 m/s, le louvoiement fait un aller-retour en 1,41 s.",
+        "spin_intro": "Les roues tournent et agissent comme des gyroscopes. Elles n’entrent dans les équations que par deux nombres :",
+        "spin": "Le moment cinétique d’une roue autour de son axe, divisé par la vitesse. Sur le vélo de référence, 0,4 kg·m à l’arrière et 0,8 kg·m à l’avant.",
+        "skate": "Longtemps, on a cru que l’effet gyroscopique des roues ou la chasse expliquait pourquoi un vélo se rattrape. Kooijman et ses collègues ont montré en 2011 qu’aucun des deux n’est nécessaire. Ôtez au vélo de référence seulement le moment cinétique de ses roues, et il ne se rattrape plus à aucune vitesse. Mais un vélo construit autrement, sur patins, sans moment cinétique et sans chasse, avec la masse légère du guidon plus basse que celle du cadre et devant l’axe de direction, se rattrape dès 2,84 m/s. Ils ont construit un tel vélo, et après une poussée il a de nouveau roulé debout.",
+        "left_out": "Absents du modèle : des pneus qui glissent ou cèdent, un cadre qui fléchit, le jeu et le frottement dans le tube de direction, la résistance de l’air et au roulement (la vitesse reste fixe), un cycliste qui bouge, le flottement rapide de la roue avant et les grands angles. Un vélo sans aucun cycliste a d’autres masses et donc une autre plage ; les équations sont les mêmes."
+      },
+      "symbols": {
+        "phi": "inclinaison du cadre arrière, positive vers la droite",
+        "delta": "angle de braquage, positif vers la droite",
+        "v": "vitesse",
+        "g": "pesanteur, 9,81 sur le vélo de référence",
+        "m": "matrice de masse",
+        "c1": "matrice des forces qui dépendent des vitesses de rotation, fois v",
+        "k0": "raideur due à la pesanteur, fois g",
+        "k2": "raideur due à la force centrifuge et aux gyroscopes, fois v²",
+        "q0": "inclinaison et braquage d’un mouvement au départ",
+        "lambda": "taux d’un mouvement : sa partie réelle dit croissance ou décroissance, sa partie imaginaire la pulsation",
+        "t": "temps",
+        "tau": "temps du mouvement le plus lent",
+        "s": "moment cinétique de la roue arrière et de la roue avant, divisé par la vitesse",
+        "i_axle": "moment d’inertie d’une roue autour de son axe",
+        "r": "rayon de la roue",
+        "psi": "direction de marche",
+        "c": "chasse",
+        "w": "empattement",
+        "lambda_s": "inclinaison de l’axe de direction par rapport à la verticale",
+        "xy": "point où la roue arrière touche le sol",
+        "a": "coefficients de l’équation du quatrième degré"
+      },
+      "computed": {
+        "system": "Le calcul porte sur l’inclinaison, le braquage et leurs vitesses, avec la direction de marche ψ et le point où la roue arrière touche le sol. Une poussée met la vitesse d’inclinaison à 0,5 rad/s. La méthode classique de Runge-Kutta avance d’une milliseconde à la fois, dans le navigateur comme sur le serveur. À 30° d’inclinaison ou 45° de braquage, le calcul s’arrête : là, le vélo est tombé.",
+        "track": "La direction de marche tourne avec l’angle de braquage et sa variation, et la roue arrière roule dans cette direction : ainsi naît la trace au sol.",
+        "roots": "La page trouve les quatre racines par la méthode de Durand et Kerner, qui les améliore toutes à la fois. Si une vitesse est autostable, les conditions de Routh et Hurwitz sur les cinq coefficients le disent, sans calculer de racine ; la page trouve les bords de la plage en coupant cinquante fois en deux un intervalle de 0,01 m/s.",
+        "routh": "Les quatre racines ont une partie réelle négative exactement quand ces inégalités sont vraies, avec a₄ > 0."
+      },
+      "trick": {
+        "intro": "Le vélo braque dans sa chute. Poussé vers la droite à 5 m/s, il s’incline de 6,0° vers la droite en 0,36 s, et le guidon tourne avec lui dès le départ, vers la droite aussi, jusqu’à 6,6° après 0,40 s. Les roues décrivent une courbe qui les ramène sous le centre de masse, la force centrifuge redresse le vélo, et l’inclinaison s’éteint. Ensuite il roule debout dans une nouvelle direction, à 17° de l’ancienne après 20 s.",
+        "lean": "Inclinaison",
+        "steer": "Angle de braquage",
+        "angle": "Angle",
+        "time": "Temps",
+        "caption": "Après une poussée à {{speed}} m/s, positif vers la droite ; le calcul s’arrête quand le vélo tombe.",
+        "gyro": "Le guidon tourne avec l’inclinaison pour plusieurs raisons à la fois : le poids sur la roue avant, qui touche le sol derrière l’axe de direction, la masse du guidon et de la roue avant devant l’axe, et le gyroscope de la roue avant. Leur jeu dépend de la construction. Coupez ci-dessous le moment cinétique des roues ou déplacez la chasse : sans moment cinétique, la plage du vélo de référence disparaît entièrement ; sans chasse, il en reste une étroite, de 2,93 à 3,13 m/s."
+      },
+      "change": {
+        "title": "Modifier le vélo",
+        "hint": "Ôtez aux roues leur moment cinétique, ou déplacez l’axe de direction pour que la roue avant touche le sol plus loin derrière ou devant lui. La plage du graphique change avec.",
+        "spin": "Roues avec moment cinétique",
+        "spin_hint": "Désactivé, les roues n’ont pas de moment cinétique autour de leur axe, comme si une roue identique tournait en sens inverse avec chacune ; le reste de leur inertie demeure.",
+        "trail": "Chasse",
+        "trail_hint": "À quelle distance derrière le point où l’axe de direction touche le sol la roue avant se pose ; négative devant.",
+        "band": "Se rattrape seul : {{band}}.",
+        "s_r": "Moment cinétique arrière par vitesse, S_R",
+        "s_f": "Moment cinétique avant par vitesse, S_F"
+      },
+      "band": {
+        "none": "à aucune vitesse jusqu’à 10 m/s",
+        "from": "dès {{from}} m/s, aussi vite que va le curseur",
+        "between": "de {{from}} à {{to}} m/s"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bicycle": {
+          "weave": {
+            "title": "La limite du louvoiement",
+            "setting": "Le vélo de référence de la littérature, avec les 25 grandeurs de son tableau 1 ; la vitesse à 4,4 m/s, juste au-dessus, et une poussée.",
+            "reads": "Sous cette vitesse, le louvoiement grandit ; au-dessus, il s’éteint. La source donne la limite à 14 chiffres : 4,29238253634111 m/s.",
+            "why": "Vérifie les matrices tirées des 25 grandeurs, l’équation du quatrième degré et la recherche du bord de la plage : la page rejoint la source à 2 · 10⁻¹⁵."
+          },
+          "capsize": {
+            "title": "La limite du chavirement",
+            "setting": "Le vélo de référence ; la vitesse à 6,5 m/s, au-dessus de la limite, et une poussée.",
+            "reads": "Au-dessus de cette vitesse, le chavirement grandit lentement : sa racine passe par zéro à 6,02426201538837 m/s, d’après le tableau de la source.",
+            "why": "Vérifie le bord supérieur de la plage, où les conditions de Routh et Hurwitz échouent au dernier coefficient : la page rejoint la source à 3 · 10⁻¹⁶."
+          },
+          "slowest": {
+            "title": "Le chavirement à 5 m/s",
+            "setting": "Le vélo de référence à 5 m/s, et une poussée.",
+            "reads": "À 5 m/s, le chavirement est le mouvement le plus lent : sa racine vaut −0,32286642900409 par seconde, d’après le tableau de la source. Une inclinaison retombe à 1/e en 3,1 s.",
+            "why": "Vérifie une racine seule, pas seulement son signe : la méthode de Durand et Kerner la rejoint à 10⁻¹⁵."
+          },
+          "matrix": {
+            "title": "Un coefficient de K₂, à la main",
+            "setting": "Le vélo de référence à 5 m/s.",
+            "reads": "K₂φδ = ((S_T − m_T·z_T)/w)·cos λ, avec S_T = 0,12/0,3 + 0,28/0,35 = 1,2 kg·m, m_T·z_T = −80,95 kg·m, w = 1,02 m et λ = π/10. Cela donne 76,597345895732 kg ; la source imprime 76,59734589573222.",
+            "why": "Vérifie les formules de l’annexe par lesquelles le moment cinétique des roues entre dans les équations : la page et le calcul à la main s’accordent au dernier bit près."
+          },
+          "no_spin": {
+            "title": "Sans moment cinétique, pas de plage",
+            "setting": "Le vélo de référence, ses roues sans moment cinétique propre (I_Ryy = I_Fyy = 0), à 5 m/s, et une poussée.",
+            "reads": "Kooijman et ses collègues annulent les termes gyroscopiques du vélo de référence et trouvent qu’il ne se rattrape à aucune vitesse. La page cherche de 0 à 10 m/s et trouve 0 m/s où il se rattrape.",
+            "why": "Vérifie que le moment cinétique des roues n’entre dans les équations que par S_R et S_F, et que son absence y efface toute la plage de 4,29 à 6,02 m/s."
+          },
+          "skate": {
+            "title": "Le vélo à patins sans moment cinétique ni chasse",
+            "setting": "Le vélo à patins du complément de l’article : empattement 1 m, axe de direction incliné de 5°, pas de chasse ; le cadre arrière 10 kg, 1,2 m devant le point de contact du patin arrière et à 40 cm de haut, le guidon 1 kg à 1,02 m et 20 cm ; la pesanteur du vélo de référence, 9,81 m/s², que le tableau ne donne pas. À 3,5 m/s, et une poussée.",
+            "reads": "À partir de 2,8 m/s, les quatre racines ont une partie réelle négative, et cela reste vrai à toute vitesse plus élevée.",
+            "why": "Vérifie les mêmes formules sur un vélo tout autre, sans roues qui tournent et sans chasse : la page trouve 2,841 m/s ; la source arrondit au dixième, ce qui permet 1,8 %."
+          }
+        }
+      },
+      "symbols": {
+        "bike_matrices": "matrices de masse, d’amortissement et de raideur du vélo, tirées de ses 25 grandeurs",
+        "bike_lambda": "racine : le taux d’un mouvement",
+        "bike_v": "vitesse",
+        "bike_g": "pesanteur du vélo de référence, 9,81",
+        "bike_lw": "racine du louvoiement",
+        "bike_vw": "vitesse à partir de laquelle le louvoiement s’éteint",
+        "bike_lc": "racine du chavirement",
+        "bike_vc": "vitesse à partir de laquelle le chavirement grandit",
+        "bike_tau": "temps en lequel le chavirement retombe à 1/e",
+        "bike_k2": "coefficient de K₂ : couple d’inclinaison par angle de braquage, fois v²",
+        "bike_st": "moment cinétique des deux roues par vitesse",
+        "bike_mz": "masse totale fois la hauteur de son centre, positive vers le bas",
+        "bike_w": "empattement",
+        "bike_tilt": "inclinaison de l’axe de direction par rapport à la verticale",
+        "bike_iyy": "moments d’inertie des roues autour de leur axe",
+        "bike_r": "rayons des roues",
+        "bike_m": "masses de la roue arrière, du cadre arrière, du guidon et de la roue avant",
+        "bike_z": "hauteurs des centres du cadre arrière et du guidon, positives vers le bas",
+        "bike_s": "moment cinétique de la roue arrière et de la roue avant par vitesse",
+        "bike_vmin": "plus petite vitesse à partir de laquelle le vélo se rattrape"
+      }
+    }
+  }
+}

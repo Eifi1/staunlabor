@@ -1,0 +1,207 @@
+{
+  "experiments": {
+    "dilemma": {
+      "at": {
+        "game": "Zwei Spielende entscheiden gleichzeitig und ohne Absprache: zusammenarbeiten oder betrügen. Arbeiten beide zusammen, bekommt jede Seite 3 Punkte, betrügen beide, je 1. Wer betrügt, während die andere Seite zusammenarbeitet, bekommt 5 Punkte, die andere Seite keinen.",
+        "dilemma": "Was die andere Seite auch tut: Betrügen bringt in dieser Runde mehr. Betrügen aber beide, stehen beide schlechter da, als hätten sie zusammengearbeitet. Das ist das Dilemma.",
+        "repeated": "Hier wird nicht einmal gespielt, sondern Runde um Runde, und jede Seite sieht, was die andere zuletzt tat. Spielen Sie selbst gegen eine Strategie, und lassen Sie dann sieben Strategien gegeneinander antreten, wie in Robert Axelrods Computerturnieren um 1980."
+      },
+      "view_game": "Die Runden des Spiels: oben Ihre Züge, unten die des Gegenübers",
+      "view_table": "Das Turnier: die Punkte pro Runde jeder Strategie gegen jede",
+      "view_wins": "Gewonnene Spiele und Punkte pro Runde jeder Strategie",
+      "view_duel": "Zweimal «{{name}}» nach einem einzigen Fehler",
+      "strategy": {
+        "allc": "Immer zusammenarbeiten",
+        "alld": "Immer betrügen",
+        "tft": "Wie du mir, so ich dir",
+        "gtft": "Grosszügig vergelten",
+        "wsls": "Pawlow",
+        "grim": "Nachtragend",
+        "random": "Zufall"
+      },
+      "code": {
+        "allc": "ALLC",
+        "alld": "ALLD",
+        "tft": "TFT",
+        "gtft": "GTFT",
+        "wsls": "WSLS",
+        "grim": "GRIM",
+        "random": "RAND"
+      },
+      "about": {
+        "allc": "Arbeitet immer zusammen, was auch geschieht.",
+        "alld": "Betrügt immer, was auch geschieht.",
+        "tft": "Arbeitet zuerst zusammen und tut dann, was die andere Seite in der Runde davor tat.",
+        "gtft": "Wie «Wie du mir, so ich dir», arbeitet aber nach einem Betrug in {{g}} % der Fälle trotzdem zusammen.",
+        "wsls": "Gewinnen bleibt, Verlieren wechselt: Nach einer guten Runde (Versuchung oder Belohnung) wiederholt es seinen Zug, nach einer schlechten (Strafe oder Reinfall) wechselt es.",
+        "grim": "Arbeitet nur nach einer Runde zusammen, in der beide zusammenarbeiteten: Hat einmal jemand betrogen, betrügt es fortan, ohne Fehler für immer.",
+        "random": "Wirft jede Runde eine Münze."
+      },
+      "short": {
+        "C": "Z",
+        "D": "B"
+      },
+      "play": {
+        "title": "Spielen Sie gegen eine Strategie",
+        "hint": "Wählen Sie Ihr Gegenüber, dann Runde um Runde «Zusammenarbeiten» oder «Betrügen». Nach jeder Runde geht das Spiel mit der eingestellten Wahrscheinlichkeit weiter; wann es endet, wissen Sie nicht.",
+        "cooperate": "Zusammenarbeiten",
+        "defect": "Betrügen",
+        "new": "Neues Spiel",
+        "opponent": "Gegenüber",
+        "you": "Sie",
+        "empty": "Noch keine Runde gespielt",
+        "caption": "Die letzten Runden: oben Ihre Züge, unten die des Gegenübers, grün Z für zusammenarbeiten, rot B für betrügen; ein Ring markiert einen Zug, der danebenging. Unter jedem Zug seine Punkte.",
+        "mistake": "Fehler pro Zug",
+        "mistake_hint": "So oft geht ein Zug daneben: Gemeint war zusammenarbeiten, gespielt wird betrügen, oder umgekehrt, bei Ihnen wie beim Gegenüber. Die Marken: 1 und 5 %, die Fehler der Beispiele.",
+        "rounds": "Runden im Mittel",
+        "rounds_hint": "Nach jeder Runde geht das Spiel mit der Wahrscheinlichkeit w weiter, im Mittel also 1/(1 − w) Runden lang. Die Marken: 3 Runden, ab denen «Wie du mir, so ich dir» jedem Eindringling standhält, und Axelrods zweites Turnier, w = 0.99654, im Mittel 289 Runden.",
+        "mine_tile": "Ihre Punkte",
+        "theirs_tile": "Punkte des Gegenübers",
+        "rounds_tile": "Runden",
+        "my_mean": "Ihre Punkte pro Runde",
+        "their_mean": "Gegenüber pro Runde",
+        "status": {
+          "start": "Spielen Sie den ersten Zug.",
+          "played": "Runde {{n}}, Stand: Sie {{you}}, das Gegenüber {{them}}.",
+          "over": "Das Spiel endete mit Runde {{n}}. Stand: Sie {{you}}, das Gegenüber {{them}}.",
+          "slip_mine": "Ihr letzter Zug ging daneben.",
+          "slip_theirs": "Der letzte Zug des Gegenübers ging daneben."
+        }
+      },
+      "tour": {
+        "title": "Turnier und Population",
+        "hint": "Jede Strategie spielt gegen jede, auch gegen sich selbst, mit den Fehlern und der Spieldauer von oben, und bekommt im Mittel so viele Punkte pro Runde. Dann wächst jede in einer Population im Verhältnis zu ihren Punkten, Generation um Generation.",
+        "taking_part": "Es spielen mit",
+        "temptation": "Versuchung T",
+        "temptation_hint": "Was Betrügen gegen Zusammenarbeit einbringt; Belohnung 3, Strafe 1 und Reinfall 0 bleiben. Die Marken: Axelrods 5, und 4.5, bei der «Pawlow» auch mit Fehlern bestehen bleibt.",
+        "generations": "Generationen",
+        "mean": "Mittel",
+        "place": "Platz",
+        "rank": "{{rank}}.",
+        "table_caption": "Was die Strategie der Zeile pro Runde gegen die der Spalte bekommt, je dunkler, desto mehr; ein Dreieck, wo sie mehr bekam als ihr Gegenüber, das Spiel also gewann. Rechts ihr Mittel über alle und ihr Platz im Turnier. ALLC immer zusammenarbeiten, ALLD immer betrügen, TFT wie du mir, so ich dir, GTFT grosszügig vergelten, WSLS Pawlow, GRIM nachtragend, RAND Zufall.",
+        "status_first": "Platz 1: «{{name}}» mit {{score}} Punkten pro Runde.",
+        "status_alld": "«Immer betrügen» verliert kein einziges Spiel und belegt Platz {{place}} von {{of}}.",
+        "share_axis": "Anteil in %",
+        "generation_axis": "Generation",
+        "chart_caption": "Die Anteile der Strategien in der Population, von gleichen Anteilen aus, Generation um Generation.",
+        "status_leader": "Generation {{g}}: «{{name}}» führt mit {{share}} %.",
+        "status_gone": "«Immer betrügen» ist ab Generation {{g}} ausgestorben (unter einem Tausendstel).",
+        "status_kept": "«Immer betrügen» hält {{share}} %."
+      },
+      "trick": {
+        "never_behind": "Wer immer betrügt, bekommt in jedem einzelnen Spiel mindestens so viele Punkte wie sein Gegenüber: Er bekommt nie den Reinfall, das Gegenüber nie die Versuchung. «Wie du mir, so ich dir» dagegen bekommt nie mehr als sein Gegenüber. Und doch liegt es im Turnier der Seite auf Platz 2, «Immer betrügen» auf Platz 6 von 7.",
+        "why": "Punkte gibt es eben nicht für Siege. Wer zurückschlägt, lässt dem Betrüger nach der ersten Runde nur die Strafe, 1 Punkt pro Runde; untereinander bekommen die Freundlichen 3, Runde um Runde. Gegen «Wie du mir, so ich dir» bekommt der Betrüger 1.01 Punkte pro Runde, «Wie du mir, so ich dir» gegen sich selbst 3.00.",
+        "wins_caption": "Jede Strategie im Turnier der Seite, ohne Fehler und im Mittel 289 Runden lang: nach rechts die Spiele, die sie gewann (mehr Punkte als ihr Gegenüber), nach oben ihre Punkte pro Runde.",
+        "wins_axis": "gewonnene Spiele",
+        "score_axis": "Punkte pro Runde",
+        "mistakes": "Mit Fehlern ändert sich das Bild. Ein einziger Fehler lässt zwei «Wie du mir, so ich dir» abwechselnd zurückschlagen, bis zum nächsten Fehler; zwei «Pawlow» betrügen eine Runde lang beide und arbeiten dann wieder zusammen. Mit einem Fehler in hundert Zügen gewinnt «Immer betrügen» sogar das Turnier, mit 2.35 Punkten pro Runde, stirbt aber in der Population ab Generation 56 aus; nach 200 Generationen hält «Pawlow» 99.7 %.",
+        "duels_caption": "Zwei gleiche Strategien, 16 Runden ohne Zufall; in der vierten Runde geht ein Zug daneben (Ring)."
+      },
+      "model": {
+        "intro": "Jede Runde ist dieselbe kleine Tabelle: die Belohnung R, wenn beide zusammenarbeiten, die Strafe P, wenn beide betrügen; wer allein betrügt, bekommt die Versuchung T, die andere Seite den Reinfall S. Axelrod und Hamilton nannten 1981 die Bedingungen und die Zahlen, mit denen ihre Turniere spielten.",
+        "rules": "Betrügen lohnt sich in jeder einzelnen Runde (T > R und P > S), beidseitiger Betrug ist schlechter als beidseitige Zusammenarbeit (R > P), und abwechselnd ausnützen bringt weniger als zusammenarbeiten (2R > T + S).",
+        "strategies": "Jede der sieben Strategien ist ein erster Zug und vier Wahrscheinlichkeiten, zusammenzuarbeiten: nach jeder der vier möglichen letzten Runden, der eigene Zug zuerst. «Wie du mir, so ich dir» ist (1, 0, 1, 0), «Pawlow» (1, 0, 0, 1), «Nachtragend» (1, 0, 0, 0), «Zufall» überall ½.",
+        "generous": "Wie oft «Grosszügig vergelten» nach einem Betrug trotzdem zusammenarbeitet: so oft wie möglich, ohne dass ein Betrüger dagegen mehr bekommt als gegen «Wie du mir, so ich dir» (Molander 1985, Nowak und Sigmund). Mit Axelrods Zahlen ein Drittel.",
+        "trembling": "Ein Fehler kehrt einen Zug mit der Wahrscheinlichkeit ε um: Aus der Wahrscheinlichkeit x, zusammenzuarbeiten, wird x′.",
+        "long_intro": "Nach jeder Runde geht das Spiel mit der Wahrscheinlichkeit w weiter; die n-te Runde findet also mit der Wahrscheinlichkeit wⁿ⁻¹ statt. Summiert ergibt das:",
+        "long": "Links bekommt «Wie du mir, so ich dir» gegen sich selbst in jeder Runde R, rechts der Betrüger gegen «Wie du mir, so ich dir» einmal T und danach immer P.",
+        "stable": "«Wie du mir, so ich dir» hält jedem Eindringling stand, wenn weder der Betrüger noch abwechselndes Betrügen und Zusammenarbeiten gegen es mehr bekommt als es gegen sich selbst (Axelrod und Hamilton 1981, ihre Gleichung 1).",
+        "stable_numbers": "Mit Axelrods Zahlen heisst das w ≥ 2/3: Das Spiel muss im Mittel mindestens 3 Runden dauern. Bei w = ½ bekommt der Betrüger gegen «Wie du mir, so ich dir» genau 3 Punkte pro Runde, so viel wie «Wie du mir, so ich dir» gegen sich selbst. Gegen «Pawlow» bekommt er (T + P)/2 = 3 pro Runde, genau die Belohnung, die «Pawlow» gegen sich selbst bekommt.",
+        "ecology_intro": "Die Population: Jede Strategie wächst im Verhältnis zu ihren Punkten gegen die ganze Population. Über dem Mittel nimmt sie zu, darunter ab.",
+        "ecology": "Der neue Anteil einer Strategie: der alte mal ihre Punkte gegen die Population, geteilt durch das Mittel aller (Axelrods ökologische Analyse, die Replikatordynamik).",
+        "mistakes_numbers": "Ohne Fehler stirbt «Immer betrügen» ab Generation 20 aus, «Zufall» ab 18; die fünf Freundlichen teilen sich den Rest. Mit einem Fehler in hundert Zügen kostet das Zurückschlagen «Wie du mir, so ich dir» viel: «Pawlow» verdrängt es und hält nach 200 Generationen 99.7 %. Doch weil der Betrüger gegen «Pawlow» genau R bekommt, mit Fehlern sogar mehr, setzt sich danach «Nachtragend» durch, das nach einem Fehler zum Betrüger wird: nach 1000 Generationen 99.99 %. Bei einer Versuchung von 4.5 bleibt «Pawlow»."
+      },
+      "symbols": {
+        "T": "Versuchung: wer allein betrügt",
+        "R": "Belohnung: beide arbeiten zusammen",
+        "P": "Strafe: beide betrügen",
+        "S": "Reinfall: wer allein zusammenarbeitet",
+        "g": "Wahrscheinlichkeit, nach einem Betrug zusammenzuarbeiten",
+        "x": "Wahrscheinlichkeit zusammenzuarbeiten, wie gemeint",
+        "xp": "dieselbe, wie gespielt",
+        "eps": "Wahrscheinlichkeit, dass ein Zug danebengeht",
+        "w": "Wahrscheinlichkeit einer weiteren Runde",
+        "p": "Anteil der Strategie i",
+        "pstar": "ihr Anteil in der nächsten Generation",
+        "V": "ihre Punkte pro Runde gegen die Population",
+        "Vbar": "Mittel aller Punkte in der Population",
+        "a": "Punkte pro Runde der Strategie i gegen j",
+        "ubar": "Punkte pro Runde, im Mittel über das Spiel",
+        "pi0": "Wahrscheinlichkeiten der vier Zustände in der ersten Runde",
+        "M": "Übergangsmatrix von einer Runde zur nächsten",
+        "I": "Einheitsmatrix",
+        "u": "Punkte in den vier Zuständen",
+        "xi": "Anteil der Strategie i",
+        "fi": "ihre Punkte gegen die Population",
+        "phi": "Mittel aller Punkte"
+      },
+      "computed": {
+        "system": "Ein Spiel zweier Strategien ist eine Markow-Kette über vier Zustände, die Züge der letzten Runde: beide zusammen, nur ich, nur die andere Seite, beide betrügen. Aus dem Start und der Übergangsmatrix folgen die zu erwartenden Punkte des ganzen Spiels exakt:",
+        "chain": "Die über alle Runden gewichtete Summe, w hoch die Runde, ist eine geometrische Reihe von Matrizen; ihr Wert ist eine Inverse, also vier lineare Gleichungen.",
+        "solved": "Die Seite löst sie mit dem Gauss-Verfahren, ohne Zeilen zu tauschen (die Matrix ist diagonaldominant): 28 Paare für das ganze Turnier. Die Generationen sind dann je ein Schritt der Regel oben, und dieser ist ein Euler-Schritt der Replikatorgleichung:",
+        "euler": "Ein Euler-Schritt der Länge 1/φ der Replikatorgleichung ist genau die Regel der Generationen.",
+        "seeded": "Ihr Spiel und die Duelle ziehen ihre Zufallszahlen aus einem Generator mit Startwert (Mulberry32), wie die drei Türen und die Würfel: Runde i nimmt die vier Zahlen ab 4i, die Wahl des Gegenübers, seinen Fehler, Ihren Fehler und ob es weitergeht. So gibt dasselbe Spiel im Browser und auf dem Server dieselben Zufälle. Nichts davon wird gespeichert.",
+        "left_out": "Weggelassen: Strategien mit längerem Gedächtnis, die lernen oder die Runden zählen (bei bekannter letzter Runde ist nur «Immer betrügen» stabil); Fehler beim Sehen statt beim Tun; Mutationen, die eine ausgestorbene Strategie zurückbringen; eine endliche Population mit ihrem Zufall."
+      }
+    },
+    "checks": {
+      "cases": {
+        "dilemma": {
+          "invade": {
+            "title": "Der Betrüger gegen «Wie du mir», w = ½: 3 Punkte pro Runde",
+            "setting": "Ohne Fehler, nach jeder Runde mit ½ eine weitere, im Mittel 2 Runden; Axelrods Zahlen.",
+            "reads": "Gegen sich selbst bekommt «Wie du mir, so ich dir» R pro Zug, zusammen R/(1 − w). Der Betrüger bekommt gegen es T im ersten Zug und danach P; er kann nicht eindringen, wenn R/(1 − w) ≥ T + wP/(1 − w). Keine Strategie dringt ein, genau wenn w ≥ (T − R)/(T − P) und w ≥ (T − R)/(R − S).",
+            "why": "Prüft das ganze Spiel der Seite an der Grenze der ersten Bedingung, w = (5 − 3)/(5 − 1) = ½. Von Hand: (1 − ½)·(5 + ½·1/(1 − ½)) = 2.5 + 0.5 = 3 Punkte pro Runde, genau R, so viel wie «Wie du mir, so ich dir» gegen sich selbst."
+          },
+          "echo": {
+            "title": "Zwei «Wie du mir» mit Fehlern: 2.25 Punkte pro Runde",
+            "setting": "Ein Fehler in 20 Zügen, im Mittel 10 000 Runden.",
+            "reads": "Spielen zwei «Wie du mir, so ich dir» und betrügt einer aus Versehen, schlägt der andere zurück, und es folgt ein Wechsel von Zusammenarbeit und Betrug. Mit Fehlern bekommt «Wie du mir, so ich dir» gegen sich selbst im unendlich langen Spiel nur (R + S + T + P)/4 pro Runde.",
+            "why": "Prüft die exakte Lösung der Seite mit Fehlern gegen das Mittel der vier Zustände: (3 + 0 + 5 + 1)/4 = 2.25. Die Quelle meint ein unendliches Spiel; bei 10 000 Runden im Mittel wirkt der Start noch nach, 0.035 % darüber."
+          },
+          "repair": {
+            "title": "Zwei «Pawlow» mit einem Fehler in hundert: 2.95",
+            "setting": "Ein Fehler in 100 Zügen, im Mittel 10 000 Runden.",
+            "reads": "Ein Fehler eines von zwei «Pawlow» führt zu einer einzigen Runde Strafe, dann arbeiten beide wieder zusammen. Mit Fehlern der Wahrscheinlichkeit ε bekommt «Pawlow» gegen sich selbst R + ε(T + 2P + S − 4R) pro Runde, Glieder der Ordnung ε² weggelassen.",
+            "why": "Prüft die exakte Lösung gegen die erste Ordnung der Quelle: 3 + 0.01·(5 + 2 + 0 − 12) = 2.95. Die zweite Ordnung macht hier 0.04 % aus."
+          },
+          "exploited": {
+            "title": "Der Betrüger gegen «Pawlow»: 3 Punkte pro Runde",
+            "setting": "Ohne Fehler, im Mittel 10 000 Runden.",
+            "reads": "«Pawlow» wird vom Betrüger jede zweite Runde ausgenützt, «Wie du mir, so ich dir» nicht. Der Betrüger bekommt dagegen (P + T)/2 pro Runde; ist (P + T)/2 grösser als R, verdrängt er «Pawlow».",
+            "why": "Prüft die Seite gegen die Formel der Quelle: (1 + 5)/2 = 3, genau R. Mit Axelrods Zahlen steht der Betrüger gegen «Pawlow» darum genau auf der Grenze. Das Spiel beginnt mit T; bei 10 000 Runden im Mittel liegt es 3.3·10⁻⁵ darüber."
+          },
+          "generous": {
+            "title": "«Grosszügig vergelten» verzeiht ein Drittel",
+            "setting": "Axelrods Zahlen 5, 3, 1, 0.",
+            "reads": "Molander berechnete: Arbeitet man nach einem Betrug mit der Wahrscheinlichkeit g(R, P, T, S) = min{1 − (T − R)/(R − S), (R − P)/(T − P)} trotzdem zusammen, bekommen die grosszügigen Strategien untereinander das Höchste, ohne dass knausrige gegen sie mehr bekommen als gegen «Wie du mir, so ich dir». Nach Nowak und Sigmund heisst sie GTFT.",
+            "why": "Prüft die Strategie der Seite gegen die Formel: min{1 − 2/3, 2/4} = 1/3. Die Quelle nennt für 5, 3, 1, 0 «25 %»; aus ihrer eigenen Formel folgt ein Drittel."
+          },
+          "one_shot": {
+            "title": "Eine einzige Runde: «Immer betrügen» wächst auf 21.6 %",
+            "setting": "Ohne Fehler, eine einzige Runde (w = 0), alle sieben zu gleichen Teilen, eine Generation.",
+            "reads": "Der Anteil p* jeder Strategie in der nächsten Population ist p·V/V̄, mit V ihren Punkten und V̄ dem Mittel aller; wer über dem Mittel liegt, nimmt zu. Im einmal gespielten Gefangenendilemma ist es evolutionär stabil, immer zu betrügen.",
+            "why": "Prüft die Generationen der Seite von Hand: Fünf der sieben beginnen mit Zusammenarbeit. Der Betrüger bekommt (5·5 + 1 + 3)/7 = 29/7, die fünf je (5·3 + 0 + 1.5)/7 = 16.5/7, «Zufall» 22.75/7; das Mittel ist 134.25/49. Aus einem Siebtel werden 29/134.25 = 21.6 %."
+          }
+        }
+      },
+      "symbols": {
+        "dilemma_u": "Punkte pro Runde des Betrügers gegen «Wie du mir»",
+        "dilemma_u_tft": "Punkte pro Runde von «Wie du mir» gegen sich selbst",
+        "dilemma_u_wsls": "Punkte pro Runde von «Pawlow» gegen sich selbst",
+        "dilemma_u_alld": "Punkte pro Runde des Betrügers gegen «Pawlow»",
+        "dilemma_w": "Wahrscheinlichkeit einer weiteren Runde",
+        "dilemma_T": "Versuchung",
+        "dilemma_R": "Belohnung",
+        "dilemma_P": "Strafe",
+        "dilemma_S": "Reinfall",
+        "dilemma_eps": "Wahrscheinlichkeit, dass ein Zug danebengeht",
+        "dilemma_g": "Wahrscheinlichkeit, nach einem Betrug zusammenzuarbeiten",
+        "dilemma_pstar": "Anteil des Betrügers nach einer Generation",
+        "dilemma_p": "sein Anteil davor",
+        "dilemma_V": "seine Punkte gegen die Population",
+        "dilemma_Vbar": "Mittel aller Punkte"
+      }
+    }
+  }
+}

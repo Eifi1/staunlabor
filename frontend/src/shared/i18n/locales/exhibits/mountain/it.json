@@ -1,0 +1,202 @@
+{
+  "experiments": {
+    "mountain": {
+      "at": {
+        "board": "Su uno schermo c’è una montagna in sezione, con una valle da ogni lato. Il vento spinge un pacchetto d’aria dalla valle su per il pendio, oltre la vetta e di nuovo giù dall’altra parte; un termometro viaggia con esso.",
+        "climb": "Salendo, l’aria si raffredda: partita da Zurigo con la sua media annua di 9,8 °C, arriva sul Säntis a −3,8 °C. Da 1058 m è satura, si forma una nuvola, piove, e l’aria si raffredda più lentamente.",
+        "foehn": "Dall’altra parte scende asciutta e si scalda più in fretta di quanto si sia raffreddata: in valle ha 15,3 °C, 5,5 K più di prima, ed è più secca. Questo è il favonio."
+      },
+      "view_scene": "Una montagna in sezione: il pacchetto d’aria nel suo cammino oltre la vetta, la nuvola e la pioggia sul lato del vento; accanto, la sua temperatura secondo l’altezza.",
+      "view_trick": "Quanto in fretta l’aria satura si raffredda salendo, secondo la sua temperatura.",
+      "scene": {
+        "wind": "Vento →",
+        "lee": "Sottovento",
+        "base": "Base della nuvola {{z}} m"
+      },
+      "chart": {
+        "axis_temp": "Temperatura (°C)",
+        "axis_height": "Altezza"
+      },
+      "trick": {
+        "caption": "Quanto in fretta l’aria satura si raffredda salendo, secondo la sua temperatura: alla pressione della valle (primo colore) e a quella della vetta (secondo); tratteggiata l’aria secca, punteggiata l’atmosfera standard; l’anello alla base della nuvola di questa pagina.",
+        "axis_temp": "Temperatura (°C)",
+        "axis_rate": "Raffreddamento (K/km)",
+        "dry": "secca {{rate}}",
+        "standard": "atmosfera standard {{rate}}"
+      },
+      "play": {
+        "title": "Aria oltre la montagna",
+        "hint": "All’inizio il pacchetto d’aria sta in valle. «Avvia» lo manda su per il pendio, oltre la vetta e giù dall’altra parte. Regolate l’aria della valle e la montagna: il pacchetto ricalcola il suo cammino.",
+        "temp": "Temperatura in valle",
+        "temp_hint": "Il segno: 9,8 °C, la media annua a Zurigo-Fluntern, 1991–2020.",
+        "humidity": "Umidità in valle",
+        "humidity_hint": "Quanto vapore acqueo porta l’aria, rispetto al massimo che può portare alla sua temperatura. Il segno: 76 %, la media annua di Zurigo. Al 100 % la nuvola comincia già in valle.",
+        "crest": "Vetta",
+        "crest_hint": "Il segno: il Säntis, 2502 m.",
+        "valley": "Valle",
+        "valley_hint": "La valle sui due lati della montagna. Il segno: Zurigo-Fluntern, 556 m.",
+        "caption": "A sinistra il pacchetto d’aria nel suo cammino, con il termometro sopra; in grigio la nuvola, in blu la pioggia, tratteggiata la base della nuvola. A destra, alla stessa altezza, la sua temperatura: in salita nel primo colore, in discesa nel secondo, punteggiato il punto di rugiada fino alla nuvola, tratteggiati i 6,5 °C al chilometro dell’atmosfera standard.",
+        "clear": "L’aria sarebbe satura solo a {{z}} m, sopra la vetta: non si forma nessuna nuvola, e torna calda come è salita.",
+        "base_tile": "Base della nuvola",
+        "crest_tile": "In vetta",
+        "standard_tile": "Atmosfera standard in vetta",
+        "climb_tile": "Raffreddamento in salita",
+        "lee_tile": "Di nuovo in valle",
+        "foehn_tile": "Più calda di prima",
+        "rain_tile": "Caduto in pioggia",
+        "lee_rh_tile": "Umidità dopo",
+        "pressure_tile": "Pressione in vetta",
+        "status": {
+          "ready": "Il pacchetto d’aria sta in valle: {{t}} °C, {{rh}} % di umidità. Mandatelo oltre la montagna.",
+          "rising": "A {{z}} m: {{t}} °C. L’aria sale, si espande e si raffredda di {{rate}} K al chilometro.",
+          "cloud": "A {{z}} m: {{t}} °C, nella nuvola. L’acqua cade in pioggia, e l’aria si raffredda solo di {{rate}} K al chilometro.",
+          "sinking": "A {{z}} m: {{t}} °C, {{rh}} % di umidità. L’aria scende, viene compressa e si scalda di {{rate}} K al chilometro.",
+          "foehn": "Di nuovo in valle: {{t}} °C, {{warmer}} K più di prima e solo {{rh}} % di umidità. Questo è il favonio.",
+          "same": "Di nuovo in valle: {{t}} °C, calda come prima, {{rh}} % di umidità. Senza nuvola l’aria non ha guadagnato calore."
+        }
+      },
+      "model": {
+        "intro": "Il modello segue un pacchetto d’aria, come fa la meteorologia: non scambia calore con l’aria intorno, perché l’aria conduce male il calore e il pacchetto è grande. Ha sempre la pressione dell’aria alla sua altezza.",
+        "dry": "Salendo, il pacchetto arriva in aria più rarefatta, si espande e compie lavoro sull’aria intorno. L’energia per farlo la prende dal proprio calore: si raffredda, uniformemente con l’altezza. Scendendo viene compresso e si scalda altrettanto in fretta.",
+        "dry_numbers": "Con l’accelerazione di gravità standard e i 1003,5 J/(kg·K) dell’aria secca sono 9,77 K al chilometro; Wikipedia indica 9,8 °C al chilometro, la Wikipedia tedesca 1,0 °C ogni 100 m.",
+        "pressure": "La pressione è quella dell’atmosfera standard: la sua temperatura scende di 6,5 K al chilometro, e con l’altezza il peso dell’aria sopra diminuisce sempre più lentamente.",
+        "pressure_numbers": "Al livello del mare 1013,25 hPa, un chilometro più in alto l’11,3 % in meno, ai 2501 m della stazione meteorologica del Säntis 746,7 hPa.",
+        "cloud": "L’aria porta vapore acqueo, ma solo quanto la sua temperatura permette; l’aria fredda meno di quella calda. Salendo, il pacchetto conserva il suo vapore, e la sua temperatura scende finché è saturo: lì comincia la nuvola.",
+        "vapour": "La pressione di vapore saturo cresce quasi esponenzialmente con la temperatura (la formula di August, Roche e Magnus, come adattata da Alduchov ed Eskridge); l’umidità relativa dice quale parte ne è nell’aria, e il rapporto di mescolanza quanti chilogrammi di vapore spettano a un chilogrammo d’aria secca.",
+        "base": "La base della nuvola sta dove il vapore che il pacchetto porta dalla valle è tutto quello che può contenere. La regola pratica di Espy: 125 m per ogni kelvin tra temperatura e punto di rugiada in valle.",
+        "base_numbers": "Con la media annua di Zurigo, 9,8 °C e 76 %, il punto di rugiada è a 5,8 °C, 4,0 K più in basso. La pagina trova la base della nuvola 502 m sopra la valle, a 1058 m; la regola di Espy dà 504 m.",
+        "moist": "Nella nuvola il vapore che l’aria più fredda non riesce più a contenere condensa e cede all’aria il suo calore di vaporizzazione. Per questo l’aria satura si raffredda più lentamente, tanto più lentamente quanto più è calda, perché l’aria calda perde più acqua a ogni grado.",
+        "moist_numbers": "L’aria satura a 20 °C al livello del mare si raffredda di 4,2 K al chilometro, a 0 °C e 1000 hPa di 6,5 K, a −40 °C e 500 hPa di 9,3 K, quasi come quella secca. Wikipedia indica come valore tipico circa 5 °C al chilometro, la Wikipedia tedesca circa 0,6 °C ogni 100 m.",
+        "foehn": "Tutta l’acqua che condensa cade subito in pioggia. Dall’altra parte l’aria scende asciutta e si scalda di 9,8 K al chilometro fino in valle. È allora più calda di prima del calore dell’acqua persa in pioggia: questo è il favonio.",
+        "foehn_numbers": "Sopra il Säntis cadono 2,21 g d’acqua per ogni chilogrammo d’aria. In basso l’aria ha 15,3 °C, 5,5 K più che a Zurigo, con il 34 % di umidità; MeteoSvizzera indica per il favonio classico per lo più dal 30 al 40 %.",
+        "earth": "Dove la Terra è più del modello: l’aria intorno alla montagna non è l’atmosfera standard. Tra Zurigo-Fluntern (9,8 °C) e il Säntis (−0,7 °C) si misurano in media annua 5,4 K al chilometro, nelle Alpi in generale da 5,4 a 5,8 K (Rolland). Il pacchetto sollevato è sul Säntis più freddo dell’aria lassù: l’atmosfera è stabile, e l’aria sollevata ridiscende se il vento non la spinge oltre la montagna. La maggior parte del favonio nelle Alpi si ha anche senza pioggia: aria d’alta quota viene richiamata in valle e compressa lungo il cammino (Steinacker). La pagina mostra solo la parte della pioggia."
+      },
+      "computed": {
+        "system": "La temperatura del pacchetto secondo l’altezza è un’equazione del primo ordine. Sotto la base della nuvola il tasso è fisso e la soluzione una retta; nella nuvola il tasso dipende dalla temperatura e dalla pressione.",
+        "equations": "In salita (↑, sopravvento) il pacchetto si raffredda a secco fino alla base della nuvola, saturo sopra fino alla vetta; in discesa (↓, sottovento) si scalda a secco.",
+        "solved": "La pagina trova la base della nuvola con 60 bisezioni tra la valle e 11 km. Sopra calcola con il metodo classico di Runge-Kutta in passi uguali di al massimo 10 m fino alla vetta; passi dieci volte più fini cambiano la temperatura in vetta di meno di un miliardesimo di kelvin. Il browser calcola gli stessi passi.",
+        "left_out": "Lasciato fuori: che la pressione dipende dalla temperatura dell’aria (la pagina prende sempre quella dell’atmosfera standard, mentre i tassi suppongono un pacchetto caldo quanto l’aria intorno; con l’aria di questa pagina la sua energia si conserva così all’1 %); che il pacchetto si mescola con l’aria intorno; il ghiaccio, che gelando cede altro calore; l’acqua che resta nell’aria come nuvola invece di cadere in pioggia; valli di altezza diversa; vento, sole, giorno e notte."
+      },
+      "sweet": {
+        "trick": "Un pacchetto d’aria che sale deve espandersi e paga il lavoro con il suo calore. Se così si raffredda sotto il suo punto di rugiada, l’acqua che condensa gli restituisce calore, e si raffredda più lentamente. Riscendendo si scalda ovunque altrettanto in fretta, e la differenza resta: tanto calore quanto l’acqua aveva portato e lasciato come pioggia.",
+        "numbers": "Nel cammino da Zurigo al Säntis il pacchetto si raffredda di 9,8 K al chilometro fino alla nuvola, alla base della nuvola solo di 5,6 K e in vetta di 6,4 K: in media 7,0 K al chilometro, −3,8 °C in vetta. In discesa si scalda di 9,8 K al chilometro per tutto il cammino e arriva a 15,3 °C."
+      },
+      "symbols": {
+        "Gd": "gradiente adiabatico secco: quanto in fretta l’aria limpida si raffredda salendo",
+        "T": "temperatura del pacchetto d’aria",
+        "z": "altezza sul mare",
+        "g": "accelerazione di gravità",
+        "cpd": "capacità termica dell’aria secca a pressione costante",
+        "p": "pressione dell’aria",
+        "p0": "pressione al livello del mare, 101 325 Pa",
+        "L": "gradiente di temperatura dell’atmosfera standard, 0,0065 K/m",
+        "T0": "temperatura al livello del mare, 288,15 K",
+        "M": "massa molare dell’aria",
+        "Rstar": "costante universale dei gas",
+        "es": "pressione di vapore saturo: la massima pressione di vapore che l’aria ammette",
+        "theta": "temperatura in gradi Celsius",
+        "abc": "le costanti della formula: 610,94 Pa, 17,625 e 243,04 °C",
+        "e": "pressione del vapore nell’aria",
+        "phi": "umidità relativa",
+        "r": "rapporto di mescolanza: chilogrammi di vapore acqueo per chilogrammo d’aria secca",
+        "eps": "rapporto delle costanti dei gas dell’aria secca e del vapore acqueo, 0,622",
+        "zB": "base della nuvola",
+        "z0": "altezza della valle",
+        "rs": "rapporto di mescolanza dell’aria satura",
+        "Td": "punto di rugiada in valle",
+        "Gw": "gradiente adiabatico saturo: quanto in fretta l’aria satura si raffredda salendo",
+        "Lv": "calore di vaporizzazione dell’acqua, 2501 kJ/kg",
+        "Rsd": "costante dei gas dell’aria secca, 287 J/(kg·K)",
+        "Rsw": "costante dei gas del vapore acqueo, 461,5 J/(kg·K)",
+        "dT": "di quanto l’aria arriva più calda in valle",
+        "dr": "acqua caduta in pioggia per chilogrammo d’aria secca",
+        "zK": "altezza della vetta"
+      }
+    },
+    "checks": {
+      "cases": {
+        "mountain": {
+          "dry": {
+            "title": "Aria limpida: 9,77 K al chilometro",
+            "setting": "20 °C e 30 % al livello del mare, una montagna di 1000 m: l’aria sarebbe satura solo a 2237 m.",
+            "reads": "Wikipedia: dall’adiabatica e dall’equilibrio idrostatico segue il gradiente adiabatico secco Γd = g/cp = 9,8 °C/km, per aria sotto il 100 % di umidità; g = 9,8067 m/s², cpd = 1003,5 J/(kg·K). Wikipedia tedesca: adiabatico secco 1,0 °C ogni 100 m, adiabatico umido circa 0,6 °C/100 m.",
+            "why": "Verifica il cammino secco: a mano g/cpd dà 9,7725 K/km, la pagina 9,7724 K/km; la differenza è solo la g di Wikipedia arrotondata a cinque cifre."
+          },
+          "moist": {
+            "title": "Satura a 20 °C: 4,25 K al chilometro",
+            "setting": "20 °C e 100 % al livello del mare: la nuvola comincia al suolo.",
+            "reads": "Wikipedia: il gradiente adiabatico umido varia molto con la temperatura, tipicamente circa 5 °C/km; la sua formula è Γw = g(1 + Hv r/(Rsd T))/(cpd + Hv² r/(Rsw T²)) con r = εe/(p − e). La pressione di vapore saturo secondo August, Roche e Magnus: es = 6,1094 exp(17,625 T/(T + 243,04)) hPa, T in °C.",
+            "why": "Verifica il tasso nella nuvola: a mano la formula dà a 20 °C e 1013,25 hPa, con r = 14,66 g/kg, 4,2465 K/km, la pagina 4,2464 K/km; di nuovo differisce solo la g arrotondata."
+          },
+          "cloud_base": {
+            "title": "Base della nuvola 502 m sopra Zurigo",
+            "setting": "La media annua di Zurigo, 9,8 °C e 76 %, a 556 m, e il Säntis.",
+            "reads": "Wikipedia: l’aria secca si raffredda di circa 9,8 K/km, il suo punto di rugiada scende di circa 1,8 K/km; secondo Espy la base della nuvola è a hLCL = 125 (T − Td) m, con una precisione di circa l’1 %. Il punto di rugiada secondo Magnus: γ = ln(RH/100) + bT/(c + T), Td = cγ/(b − γ), b = 17,625, c = 243,04 °C.",
+            "why": "Verifica la base della nuvola: il punto di rugiada è 5,770 °C, 4,030 K sotto la temperatura, secondo Espy 503,8 m più in alto; la pagina trova 501,7 m, lo 0,4 % più in basso. È ammesso l’uno per cento della fonte."
+          },
+          "foehn": {
+            "title": "Favonio: 5,455 K in più, il calore della pioggia",
+            "setting": "La media annua di Zurigo oltre il Säntis: il cammino di questa pagina.",
+            "reads": "Wikipedia tedesca: l’aria che scende si scalda in modo adiabatico secco di 1 °C/100 m, più in fretta di quanto si sia raffreddata nella fase adiabatica umida; le manca l’acqua caduta in pioggia, ma conserva l’entalpia di condensazione. Wikipedia: per questo il favonio a una data altezza è più caldo della stessa altezza sul lato del vento.",
+            "why": "Verifica tutto il cammino con l’energia: se c_pd·T + g·z + L·r resta uguale, l’aria arriva in valle 5,483 K più calda, il calore di 2,20 g di pioggia per chilogrammo; la pagina calcola 5,455 K, lo 0,5 % in meno. È ammesso il 2 %: la formula del tasso prende la pendenza di Clausius e Clapeyron invece di quella di Magnus, e un pacchetto caldo quanto l’aria intorno.",
+            "step": "Nessuna fonte scrive il calcolo così. A secco c_pd·T + g·z resta uguale, perché Γd = g/c_pd; nella nuvola ogni chilogrammo di vapore che condensa cede L all’aria. Così c_pd·T + g·z + L·r è uguale in valle e in vetta; in vetta l’aria è satura, r = r_s(T, p), e la bisezione ne dà la temperatura. Discesa a secco: ΔT = L·Δr/c_pd."
+          },
+          "pressure": {
+            "title": "Säntis: 746,7 invece di 750,9 hPa",
+            "setting": "Da Zurigo-Fluntern (556 m) alla stazione meteorologica del Säntis, 2501 m.",
+            "reads": "Normali climatiche dell’OMM 1991–2020: Säntis, 2501 m, pressione media alla quota della stazione 750,9 hPa; Zurigo/Fluntern, pressione media al livello del mare 1017,7 hPa. Wikipedia: la formula barometrica dell’atmosfera standard, 101 325 Pa e 288,15 K al livello del mare, −6,5 K/km.",
+            "why": "Verifica la pressione della pagina con una misura: l’atmosfera standard dà a 2501 m 746,7 hPa, lo 0,56 % meno del misurato. È ammesso un centesimo: già al livello del mare l’aria vicino a Zurigo pesa in media lo 0,44 % più della norma."
+          },
+          "alps": {
+            "title": "Zurigo–Säntis: 5,4 invece di 6,5 K al chilometro",
+            "setting": "Da Zurigo-Fluntern (556 m) alla stazione meteorologica del Säntis (2501 m), con la media annua di Zurigo.",
+            "reads": "Normali climatiche dell’OMM 1991–2020, temperatura media giornaliera sull’anno: Zurigo/Fluntern 9,8 °C, Säntis −0,7 °C. Wikipedia: l’atmosfera standard dell’ICAO assume 6,50 °C/km fino a 11 km. Rolland: nelle Alpi, su almeno 30 anni, da 0,54 a 0,58 °C ogni 100 m.",
+            "why": "Verifica l’aria intorno alla montagna con quella reale: misurati sono 10,5 K su 1945 m, 5,40 K al chilometro; l’atmosfera standard dà 12,64 K, il 20 % in più. È ammesso un quarto: la norma sta dal 12 al 20 % sopra le Alpi di Rolland, Zurigo–Säntis al loro estremo inferiore."
+          }
+        }
+      },
+      "symbols": {
+        "mountain_Gd": "gradiente adiabatico secco",
+        "mountain_T": "temperatura dell’aria",
+        "mountain_z": "altezza",
+        "mountain_cpd": "capacità termica dell’aria secca a pressione costante",
+        "mountain_Gw": "gradiente adiabatico saturo",
+        "mountain_Hv": "calore di vaporizzazione dell’acqua",
+        "mountain_r": "rapporto di mescolanza dell’aria satura",
+        "mountain_Rsd": "costante dei gas dell’aria secca",
+        "mountain_Rsw": "costante dei gas del vapore acqueo",
+        "mountain_eps": "rapporto delle due costanti, 0,622",
+        "mountain_es": "pressione di vapore saturo",
+        "mountain_p": "pressione dell’aria",
+        "mountain_theta": "temperatura in gradi Celsius",
+        "mountain_h": "altezza della base della nuvola sopra il suolo",
+        "mountain_Tg": "temperatura al suolo",
+        "mountain_Td": "punto di rugiada al suolo",
+        "mountain_RH": "umidità relativa",
+        "mountain_gamma": "grandezza ausiliaria della formula di Magnus",
+        "mountain_bc": "costanti della formula di Magnus, 17,625 e 243,04 °C",
+        "mountain_T0": "temperatura in valle",
+        "mountain_z0": "altezza della valle",
+        "mountain_r0": "rapporto di mescolanza in valle",
+        "mountain_TK": "temperatura in vetta",
+        "mountain_zK": "altezza della vetta",
+        "mountain_pK": "pressione dell’aria in vetta",
+        "mountain_rs": "rapporto di mescolanza dell’aria satura in vetta",
+        "mountain_dT": "di quanto l’aria arriva più calda in valle",
+        "mountain_P": "pressione dell’aria all’altezza H",
+        "mountain_Pb": "pressione al livello del mare, 101 325 Pa",
+        "mountain_Tb": "temperatura al livello del mare, 288,15 K",
+        "mountain_Lb": "gradiente di temperatura, −0,0065 K/m",
+        "mountain_H": "altezza sul mare",
+        "mountain_g0": "accelerazione di gravità, 9,80665 m/s²",
+        "mountain_M0": "massa molare dell’aria, 28,9644 kg/kmol",
+        "mountain_Rstar": "costante universale dei gas, 8314,32 J/(kmol·K)",
+        "mountain_dTm": "differenza di temperatura misurata tra Zurigo e il Säntis",
+        "mountain_Tz": "media annua a Zurigo-Fluntern",
+        "mountain_Ts": "media annua sul Säntis",
+        "mountain_dTisa": "differenza di temperatura dell’atmosfera standard",
+        "mountain_dh": "differenza di altezza delle stazioni, 1,945 km"
+      }
+    }
+  }
+}

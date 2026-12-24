@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "elephant": {
+      "view": "Der Elefant von der Seite, wie er durch den Rüssel nach oben bläst, mit dem Ball in der Luft darüber",
+      "at": {
+        "blow": "Ein Elefant steht mit erhobenem Rüssel da und bläst einen gleichmässigen Luftstrom senkrecht nach oben. Daneben liegt ein aufblasbarer Ball, etwa 15 cm gross.",
+        "float": "Setzt man den Ball auf die Rüsselspitze, hebt er ab, steigt eine Handbreit und bleibt dort, ein wenig wippend. Stösst man ihn an, kommt er zurück."
+      },
+      "play": {
+        "title": "Am Rüssel",
+        "hint": "Der Ball liegt auf dem Rüssel, bis die Luft ihn hebt. Ändern Sie die Luft, neigen Sie den Rüssel oder stossen Sie den Ball an, und sehen Sie, wo die Luft ihn hält und wann sie es nicht mehr kann.",
+        "hint_auto": "Der Rüssel neigt sich immer weiter, bis die Luft den Ball nicht mehr halten kann; dann wird der Ball wieder aufgesetzt.",
+        "push_left": "Nach links stossen",
+        "push_right": "Nach rechts stossen",
+        "air": "Luft aus dem Rüssel",
+        "air_hint": "{{flow}} m³ Luft pro Stunde durch den Rüssel",
+        "tilt": "Neigung des Rüssels",
+        "tilt_hint": "Am Exponat neigt sich der Rüssel nicht; hier schon, um zu finden, wo der Ball fällt.",
+        "auto": "Automatisch: neigen, bis er fällt",
+        "auto_hint": "Neigt den Rüssel von senkrecht aus um {{rate}}° pro Sekunde, bis der Ball aus der Luft fällt, und setzt ihn dann wieder auf.",
+        "height": "Ballmitte über dem Rüssel",
+        "air_at_ball": "Luft am Ball",
+        "off_axis": "Neben der Strahlachse",
+        "falls_at": "Ruhig bis zu einer Neigung von",
+        "resting": "Auf dem Rüssel: Die Luft kann ihn nicht heben",
+        "floating": "Schwebt",
+        "fallen": "Aus der Luft gefallen"
+      },
+      "change": {
+        "title": "Exponat verändern",
+        "hint": "Die echten Masse des Exponats sind nicht veröffentlicht; diese entsprechen dem, was man dort sieht: ein Rüssel von etwa 10 cm, ein Ball von etwa 15 cm, der rund 30 cm hoch schwebt. Eine Änderung wirkt sofort, auf den Ball in der Luft.",
+        "opening": "Rüsselöffnung",
+        "diameter": "Balldurchmesser",
+        "mass": "Ballmasse",
+        "coanda": "Seitlicher Sog (Modell)",
+        "coanda_hint": "Die einzige angenommene Zahl des Modells: wie viel vom Sog der Luft seitlich wirkt. Etwa 1 ergibt die Form einer Kugel; bei 0 hält nichts den Ball im Strahl."
+      },
+      "model": {
+        "intro": "Drei Dinge wirken auf den Ball: die Luft, die ihn nach oben drückt, die Luft, die ihn in den Strahl zieht, und sein Gewicht abzüglich des Auftriebs der Luft, die er verdrängt.",
+        "jet": "Die Luft verlässt den Rüssel als Strahl, der beim Aufsteigen breiter wird: auf seiner Achse am schnellsten, zum Rand hin langsamer, und auf jeden Meter etwa 12 cm breiter.",
+        "momentum": "Was der Strahl nach oben trägt, sein Impuls, bleibt, was der Rüssel hineingesteckt hat. Wird der Strahl breiter, wird er also langsamer: derselbe Schub, breiter verteilt.",
+        "lift": "Der Ball spürt die Luft, die er abdeckt: den Luftwiderstand einer Kugel, auf die über seinen Querschnitt gemittelte Luftgeschwindigkeit.",
+        "weight": "Nach unten zieht das Gewicht, abzüglich des Gewichts der Luft, die der Ball verdrängt, was bei einem aufblasbaren Ball nicht nichts ist.",
+        "balance": "Der Ball schwebt dort, wo der Schub der Luft genau das ist.",
+        "side": "Neben der Achse strömt die Luft an der Seite näher zur Mitte schneller vorbei, und schnellere Luft drückt weniger (Bernoulli): Der Ball wird zurückgezogen. Wie viel davon seitlich wirkt, ist die einzige angenommene Zahl des Modells.",
+        "tilt": "Geneigt teilt sich das Gewicht in zwei: Entlang des Strahls trägt es der Schub, quer dazu der Sog. Der Ball sinkt zur tiefen Seite, bis beides im Gleichgewicht ist, oder er fällt, sobald der Sog das nicht mehr schafft."
+      },
+      "symbols": {
+        "u": "die Luftgeschwindigkeit",
+        "r": "der Abstand von der Strahlachse",
+        "s": "der Abstand entlang der Achse vom Rüssel",
+        "b": "die Breite des Strahls",
+        "uc": "die Geschwindigkeit auf der Achse",
+        "u0": "die Luftgeschwindigkeit am Rüsselausgang",
+        "d": "die Rüsselöffnung",
+        "k": "wie schnell der Strahl breiter wird",
+        "rho": "die Dichte der Luft",
+        "cd": "der Widerstandsbeiwert einer Kugel",
+        "f": "der Schub der Luft",
+        "area": "der Querschnitt des Balls",
+        "m": "die Masse des Balls",
+        "v": "das Volumen des Balls",
+        "g": "die Erdbeschleunigung",
+        "cb": "der Anteil des Sogs, der seitlich wirkt",
+        "phi": "die Richtung zu einem Punkt des Querschnitts, von der Seite näher zur Achse aus",
+        "beta": "die Neigung des Rüssels",
+        "fs": "der seitliche Zug",
+        "w": "die Geschwindigkeit der Luft relativ zum Ball",
+        "p": "die Lage des Balls",
+        "mean": "die Luftgeschwindigkeit am Ball, über seinen Querschnitt gemittelt",
+        "a": "die Achse des Strahls",
+        "n": "quer zur Achse, zu ihrer tiefen Seite hin",
+        "y": "senkrecht nach oben"
+      },
+      "computed": {
+        "system": "Vier Differenzialgleichungen, Lage und Geschwindigkeit des Balls quer und nach oben, gelöst mit dem Runge-Kutta-Verfahren vierter Ordnung alle 2 ms. Die Integrale über den Querschnitt des Balls sind Summen über 288 Punkte, dieselben in den Kennzahlen und in Ihrem Browser, darum kommt der Ball genau dort zur Ruhe, wo die Kennzahlen es sagen.",
+        "inertia": "die Masse des Balls, dazu die Hälfte der verdrängten Luft, die sich mit ihm bewegen muss"
+      },
+      "sweet": {
+        "height": "Warum er auf seiner Höhe bleibt: Weiter oben ist der Strahl breiter als der Ball, der Ball fängt weniger davon und sinkt; weiter unten fängt er mehr und steigt. Er schwebt dort, wo der Schub sein Gewicht kreuzt, {{height}} cm über dem Rüssel, und wippt um diesen Punkt {{bob}}-mal pro Sekunde, während die Luft ihn dämpft.",
+        "middle": "Warum er in der Mitte bleibt: Zur Seite gestossen, zieht ihn die schnellere Luft auf seiner inneren Seite zurück, umso stärker, je weiter er abweicht, bis etwa {{offset}} cm neben der Achse. Darüber hinaus verlässt er den Strahl.",
+        "rise": "Vom Rüssel auf seine Höhe: Der Ball schiesst darüber hinaus, kommt zurück und pendelt sich ein, das Wippen klingt ab wie bei einer gedämpften Feder. Die Kurve ist der Lauf des Rechenkerns für den Aufbau auf dem Bildschirm, derselbe, den die Seite oben abspielt.",
+        "tilt": "Wie weit sich der Rüssel neigen lässt: bis {{limit}}°. Davor hängt der Ball tiefer und zur tiefen Seite hin. Darüber fällt er nicht sofort heraus: Er beginnt zu schaukeln, entlang des Strahls und quer dazu, jedes Mal etwas weiter, bis er fällt. Das braucht Zeit, und wer den Rüssel schnell neigt wie der Automodus, kommt weiter, bevor der Ball fällt.",
+        "lift_off": "Die Luft muss schnell genug sein, um den Ball überhaupt vom Rüssel zu heben: ab {{speed}} m/s.",
+        "buoyancy": "Ein aufblasbarer Ball verdrängt Luft, die {{share}} % seines eigenen Gewichts wiegt, und die muss der Strahl nicht tragen.",
+        "assumed": "Was angenommen ist: die Form des Strahls direkt am Rüssel (ein echter Strahl behält auf den ersten paar Durchmessern seine volle Geschwindigkeit auf der Achse), ein Widerstandsbeiwert von 0.47 für einen glatten Ball und der seitliche Anteil des Sogs. Die Zahlen sind die des Modells, nicht auf den Zentimeter die des Exponats.",
+        "none": "Dieser Ball schwebt nicht: Die Luft hebt ihn erst ab {{speed}} m/s vom Rüssel."
+      },
+      "chart": {
+        "lift": "Schub der Luft",
+        "weight": "Gewicht abzüglich Auftrieb",
+        "height": "Ballmitte über dem Rüssel",
+        "side": "Zug zur Achse",
+        "offset": "Neben der Achse",
+        "tilt": "Neigung des Rüssels",
+        "sag": "Ball neben der Achse",
+        "sink": "Ball über dem Rüssel",
+        "force": "Kraft",
+        "time": "Zeit"
+      },
+      "figures": {
+        "height": "Schwebt auf",
+        "lift_off": "Hebt ab ab",
+        "air": "Luft am Ball",
+        "limit": "Ruhig bis zu einer Neigung von",
+        "bob": "Wippt",
+        "flow": "Luft durch den Rüssel"
+      }
+    },
+    "checks": {
+      "cases": {
+        "elephant": {
+          "momentum_flux": {
+            "title": "Der Strahl behält seinen Impuls",
+            "setting": "Der Elefant der Seite: 14.5 m/s aus einem Rüssel von 10 cm; gelesen auf der Höhe, auf der der Ball schwebt.",
+            "reads": "Ein freier Strahl wird breiter und langsamer, aber was er pro Sekunde an Impuls nach oben trägt, ∫2πr·ρ·u² dr, bleibt das, was die Öffnung hineingibt: ρ·U₀²·πD²/4.",
+            "why": "Prüft den Strahl, aus dem die Seite Schub und Sog nimmt: 1.98 N an der Öffnung, gleich viel 36 cm darüber.",
+            "step": "Die Quelle zeigt, dass sich der Impulsfluss eines runden Strahls mit der Höhe nicht ändert. An der Öffnung strömt die Luft gleichmässig mit U₀ durch die Fläche πD²/4; weiter oben hat der Strahl das Profil der Seite, u_c·e^(−r²/b²), hier Ring für Ring summiert."
+          },
+          "lift_off": {
+            "title": "Ab welchem Luftstrom der Ball abhebt",
+            "setting": "Wie oben; der Ball liegt auf dem Rand des Rüssels.",
+            "reads": "Der Ball hebt ab, sobald der Luftwiderstand ½·ρ·⟨u²⟩·c_d·A sein Gewicht weniger den Auftrieb übersteigt. ⟨u²⟩ ist das Mittel über seinen Querschnitt, hier geschlossen integriert; es wächst mit U₀².",
+            "why": "Prüft die Zahl «Hebt ab ab» der Seite: 12.07 m/s. Die Seite summiert den Querschnitt an 288 Punkten, hier ist er genau integriert; die beiden liegen 5 · 10⁻⁴ auseinander.",
+            "step": "Die erste Quelle gibt den erhaltenen Impuls, aus dem die Seite die Geschwindigkeit auf der Achse nimmt, u_c = U₀·D/(√2·b), bei der Breite b = D/√2 + s/(√2·6). Über eine Kreisscheibe vom Radius r gemittelt, ergibt das ⟨u²⟩ = u_c²·b²/(2r²)·(1 − e^(−2r²/b²)). Die anderen Quellen geben den Luftwiderstand, mit c_d = 0.47 für eine Kugel, und den Auftrieb."
+          },
+          "float_balance": {
+            "title": "Wo der Ball schwebt",
+            "setting": "Wie oben; der Ball vom Rand aus 20 s sich selbst überlassen.",
+            "reads": "Der Ball kommt dort zur Ruhe, wo der Luftwiderstand sein Gewicht weniger den Auftrieb trägt: wo die Luft am Ball u = √(2(m − ρV)g/(ρ·c_d·A)) schnell ist.",
+            "why": "Prüft die Zeitschleife der Seite: Sie lässt den Ball dort schweben, wo die Luft an ihm 7.407 m/s schnell ist, wie verlangt. Nach 20 s ist das Wippen auf 10⁻¹¹ abgeklungen."
+          }
+        }
+      },
+      "symbols": {
+        "m_flux": "Impuls, den der Strahl pro Sekunde nach oben trägt",
+        "r_jet": "Abstand von der Achse des Strahls",
+        "u_jet": "Tempo der Luft im Strahl",
+        "U0_jet": "Tempo der Luft an der Öffnung",
+        "opening_d": "Durchmesser der Öffnung des Rüssels",
+        "uc_jet": "Tempo der Luft auf der Achse des Strahls",
+        "b_jet": "Breite des Strahls",
+        "cd": "Widerstandsbeiwert einer Kugel, 0.47",
+        "A_ball": "Querschnitt des Balls",
+        "u2_mean": "Mittel von u² über den Querschnitt des Balls",
+        "m_ball": "Masse des Balls",
+        "V_ball": "Volumen des Balls",
+        "s_jet": "Höhe der Ballmitte über der Öffnung",
+        "B_decay": "Abklingkonstante des runden Strahls, hier 6",
+        "u_ball": "Tempo der Luft am Ball",
+        "elephant_rho_air": "Dichte der Luft"
+      }
+    }
+  }
+}

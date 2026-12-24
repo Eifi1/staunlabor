@@ -8,6 +8,7 @@
  */
 import { beforeEach, describe, expect, it } from "vitest";
 import { act, fireEvent, screen, waitFor } from "@testing-library/react";
+import type { Words } from "@/test/catalogue";
 import { E, legends, mockExperiments, setSlider } from "@/test/experiments";
 import { renderWithProviders } from "@/test/render";
 import { TsunamiPage, TsunamiPreview } from "./tsunami-page";
@@ -91,7 +92,7 @@ describe("the wave nobody notices at sea", () => {
     const buttons = await screen.findAllByRole("button", { name: E.checks.set_up });
     expect(buttons).toHaveLength(6);
     const set = (title: string) => {
-      const at = Object.values(E.checks.cases.tsunami).findIndex((c) => c.title === title);
+      const at = Object.values<Words>(E.checks.cases.tsunami).findIndex((c) => c.title === title);
       act(() => fireEvent.click(buttons[at]));
     };
     set(E.checks.cases.tsunami.green.title);

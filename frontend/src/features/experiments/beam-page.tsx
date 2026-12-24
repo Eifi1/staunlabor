@@ -11,6 +11,7 @@ import { BeamComputed, BeamModel, BeamTrick } from "./beam-sections";
 import { BulbView, type Spot, cm } from "./beam-views";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/beam";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeldAnswer, useHeld } from "./held";
 import { useRunning } from "./play";
@@ -53,6 +54,7 @@ export function BeamPage() {
   return (
     <ExhibitFrame
       exhibit="beam"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.beam.at.bulb")}</p>

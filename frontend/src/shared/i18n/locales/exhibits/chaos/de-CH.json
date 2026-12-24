@@ -1,0 +1,111 @@
+{
+  "experiments": {
+    "chaos": {
+      "at": {
+        "pendulum": "An einem Pendel hängt ein zweites. Sanft angestossen schwingen beide ruhig hin und her; kräftig angestossen schlägt das untere Glied wild um, überschlägt sich, hält inne und schlägt weiter – nie zweimal gleich.",
+        "twice": "Wer es zweimal «gleich» anstösst, sieht zwei verschiedene Tänze. Hier geht das genauer als von Hand: zwei Pendel, deren Start sich um ein Tausendstelgrad unterscheidet."
+      },
+      "view": "Das Doppelpendel und sein Zwilling, der um einen winzigen Winkel anders gestartet ist, mit der Spur des unteren Gewichts",
+      "play": {
+        "title": "Zwei Pendel loslassen",
+        "hint": "Das kräftige Pendel und sein blasserer Zwilling starten fast gleich. Achten Sie darauf, wann sie sich trennen.",
+        "let_go": "Loslassen",
+        "presets_label": "Start:",
+        "presets": {
+          "gentle": "Sanft",
+          "wild": "Wild",
+          "headstand": "Fast im Kopfstand"
+        },
+        "upper": "Oberer Arm beim Start",
+        "lower": "Unterer Arm beim Start",
+        "nudge": "Unterschied des Zwillings",
+        "time": "Zeit",
+        "gap": "Abstand der beiden: {{gap}}"
+      },
+      "change": {
+        "title": "Das Exponat verändern",
+        "hint": "Jede Änderung lässt beide neu los.",
+        "length1": "Länge des oberen Arms",
+        "length2": "Länge des unteren Arms",
+        "mass1": "Masse am oberen Arm",
+        "mass2": "Masse am unteren Arm",
+        "damping": "Dämpfung"
+      },
+      "model": {
+        "intro": "Zwei Massen an zwei leichten Stangen, die untere am Ende der oberen. Die Bewegungsgleichungen folgen nach Lagrange aus der Energie; sie sind lang, aber nichts Geheimnisvolles – und sie haben keine geschlossene Lösung.",
+        "energy": "Die Energie des Doppelpendels: Bewegung beider Massen, ihre Kopplung über den Winkel zwischen den Armen, und ihre Höhe. Ohne Dämpfung bleibt sie gleich – das ist die Kontrolle der Rechnung.",
+        "modes": "Bei kleinen Ausschlägen ist alles geordnet: zwei Eigenschwingungen, im Gleichtakt langsam, gegeneinander schnell (hier für gleiche Arme und Massen).",
+        "lyapunov": "Bei grossen Ausschlägen wächst ein winziger Unterschied jede Sekunde um denselben Faktor, bis er so gross ist wie die Bewegung selbst. Die Rate dieses Wachstums ist der Ljapunow-Exponent."
+      },
+      "symbols": {
+        "theta": "die Winkel der beiden Arme zur Senkrechten",
+        "lengths": "die Längen der Arme",
+        "masses": "die beiden Massen",
+        "g": "Fallbeschleunigung, 9.81 m/s²",
+        "omega": "die Kreisfrequenzen der beiden Eigenschwingungen",
+        "d": "der Abstand der beiden Pendel, in Winkeln und Winkelgeschwindigkeiten",
+        "lambda": "der Ljapunow-Exponent"
+      },
+      "sweet": {
+        "gap": "Der Abstand der beiden Pendel über der Zeit, auf logarithmischer Skala: Eine Gerade heisst, er wächst jede Sekunde um denselben Faktor.",
+        "chaotic": "Gemessen für diesen Start über eine halbe Minute: λ ≈ {{lambda}} pro Sekunde – ein einzelnes Stück Bahn, also einige Zehntel mehr oder weniger. Ein Unterschied verdoppelt sich also etwa alle {{doubling}} s. Wer ihn um das Tausendfache kleiner macht, gewinnt nur zehn Verdopplungen Zeit – darum ist das Pendel nicht vorherzusagen, auch wenn jede Rechnung exakt ist.",
+        "regular": "Gemessen für diesen Start: λ = {{lambda}} pro Sekunde, praktisch null. So sanft geschwungen bleibt der Unterschied klein: Das Pendel ist vorhersagbar."
+      },
+      "chart": {
+        "gap": "Abstand der beiden",
+        "time": "Zeit"
+      },
+      "figures": {
+        "lambda": "Ljapunow-Exponent",
+        "slow": "Langsame Eigenschwingung"
+      },
+      "computed": {
+        "system": "Vier Gleichungen erster Ordnung, beide Winkel und ihre Geschwindigkeiten, mit dem Runge-Kutta-Verfahren in Schritten von einer Millisekunde, für das Pendel und seinen Zwilling; wo ein leichter oberer Arm unter einem schweren unteren herumschlägt, in gleichen Teilen davon, so dass sich kein Arm in einem Schritt um mehr als 0.035 rad dreht. Den Exponenten misst der Rechenkern nach Benettin: Ein Zwilling startet einen Hundertmillionstel daneben, alle Zehntelsekunden wird notiert, wie stark der Abstand gewachsen ist, und der Zwilling wieder auf den kleinen Abstand zurückgesetzt. Der Mittelwert der Logarithmen ist der Exponent – unabhängig davon, wie klein der Abstand gewählt wird.",
+        "d0": "der kleine Abstand, auf den der Zwilling jedes Mal zurückgesetzt wird",
+        "dk": "der Abstand nach der k-ten Zehntelsekunde",
+        "t": "die ganze Messdauer"
+      }
+    },
+    "checks": {
+      "cases": {
+        "chaos": {
+          "slow_mode": {
+            "title": "Die langsame Eigenschwingung",
+            "setting": "Zwei Stangen von 30 cm, zwei Gewichte von 500 g, ohne Dämpfung; oben 1°, unten √2° = 1.41°, aus der Ruhe losgelassen.",
+            "reads": "Mit kleinen Ausschlägen hat das Doppelpendel zwei Eigenschwingungen. In der langsamen schwingen beide Stangen im gleichen Takt, die untere √2-mal so weit, mit ω₀·√(2 − √2).",
+            "why": "Prüft die Bewegungsgleichungen und die Zeitschleife der Seite bei kleinen Ausschlägen: eine Schwingung in 1.43585 s. Weil 1° nicht unendlich klein ist, schwingt das Pendel um 2.5 · 10⁻⁵ langsamer."
+          },
+          "energy": {
+            "title": "Die Energie bleibt, auch wenn es wild wird",
+            "setting": "Ohne Dämpfung; beide Stangen bei 120° aus der Ruhe losgelassen («wild»), 20 s lang.",
+            "reads": "Ohne Reibung bleibt die Summe aus Bewegungs- und Lageenergie beider Gewichte gleich. Am Anfang ist alles Lageenergie: 2.2065 J, gezählt ab der Höhe der Aufhängung.",
+            "why": "Prüft die Zeitschleife dort, wo sie am meisten zu tun hat: Nach 20 000 Schritten von 1 ms ist die Energie bis auf 1.0 · 10⁻⁷ dieselbe. Hier aus Orten und Geschwindigkeiten der Gewichte gerechnet, nicht mit der Energieformel der Seite.",
+            "step": "Die zweite Quelle gibt Orte und Geschwindigkeiten der beiden Gewichte aus den Winkeln; mit ½mv² und mgy ergibt das die Energie, die nach der ersten erhalten bleibt, solange nichts bremst."
+          },
+          "damping": {
+            "title": "Die Dämpfung lässt den Ausschlag abklingen",
+            "setting": "Wie bei der langsamen Eigenschwingung, aber mit einer Dämpfung von 0.1 pro Sekunde; gelesen an der siebten Umkehr der oberen Stange.",
+            "reads": "Eine gedämpfte Schwingung klingt mit e^(−bt/2m) ab. Die Seite zieht von jeder Winkelbeschleunigung c mal die Winkelgeschwindigkeit ab; der Ausschlag fällt darum mit e^(−ct/2).",
+            "why": "Prüft die Dämpfung der Seite: Der Ausschlag fällt mit 0.05 pro Sekunde, halb so schnell wie die eingestellte Dämpfung. Die 5 · 10⁻⁵ Abweichung kommen vom Ausschlag von 1°.",
+            "step": "Die erste Quelle gibt die Lösung von m·x″ + b·x′ + k·x = 0, hier mit b/m = c. Das gilt für die langsame Eigenschwingung der zweiten Quelle, deren Form die Dämpfung nicht ändert, weil sie beide Stangen gleich bremst."
+          }
+        }
+      },
+      "symbols": {
+        "omega_slow": "Kreisfrequenz der langsamen Eigenschwingung",
+        "omega0_pend": "Kreisfrequenz eines einfachen Pendels der Länge L",
+        "length_rod": "Länge jeder der beiden Stangen",
+        "theta12": "Winkel der oberen und der unteren Stange, ab der Senkrechten",
+        "E_pend": "Energie beider Gewichte zusammen",
+        "m12": "Massen des oberen und des unteren Gewichts",
+        "v12": "Geschwindigkeiten der beiden Gewichte",
+        "y12": "Höhen der beiden Gewichte, ab der Aufhängung nach oben",
+        "L12": "Längen der oberen und der unteren Stange",
+        "theta_mode": "Ausschlag der oberen Stange in der langsamen Eigenschwingung",
+        "c_damp": "Dämpfung der Seite, pro Sekunde",
+        "omega_d": "Kreisfrequenz der gedämpften Schwingung",
+        "alpha_decay": "wie schnell der Ausschlag abklingt"
+      }
+    }
+  }
+}

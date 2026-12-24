@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "inrush": {
+      "at": {
+        "bulb": "Eine Glühbirne, deren Wolframdraht an einer Stelle dünner geworden ist. Im Modell würde diese Stelle das Dauerlicht noch aushalten. Drücken Sie auf «Einschalten» und sehen Sie ihr durch die Lupe zu.",
+        "play": "Stellen Sie ein, wie viel vom Durchmesser dort fehlt, und versuchen Sie, dieselbe Lampe heil anzuschalten: mit einer Spannung, die langsam steigt, oder mit einem Draht, der schon warm ist."
+      },
+      "view_scene": "Eine Glühbirne und daneben unter der Lupe die dünne Stelle ihres Drahts, beide in der Farbe ihrer Hitze",
+      "view_chart": "Oben der Strom, unten die Temperatur von Draht und dünner Stelle, vom Einschalten an",
+      "view_limit": "Wie heiss eine Stelle wird, der immer mehr vom Durchmesser fehlt: beim Einschalten und im Dauerlicht",
+      "scene": {
+        "current": "Strom",
+        "wire": "Draht",
+        "spot": "dünne Stelle",
+        "parted": "durchgebrannt"
+      },
+      "chart": {
+        "current": "Strom",
+        "heat": "Temperatur",
+        "melts": "Wolfram schmilzt:",
+        "spot": "dünne Stelle",
+        "wire": "übriger Draht",
+        "dashed": "gestrichelt: im Dauerlicht",
+        "time": "Zeit bis",
+        "caption": "Der Strom ist im ersten Moment am grössten und sinkt, während der Draht heiss wird. Die dünne Stelle eilt dem übrigen Draht voraus."
+      },
+      "limit": {
+        "start": "beim Einschalten",
+        "steady": "im Dauerlicht",
+        "heat": "Heisseste Temperatur",
+        "melts": "Wolfram schmilzt",
+        "thinner": "so viel vom Durchmesser fehlt",
+        "caption": "Die 100-Watt-Lampe im Modell, kalt eingeschaltet. Wo eine Linie den Schmelzpunkt erreicht, brennt die Lampe durch."
+      },
+      "play": {
+        "title": "Einschalten",
+        "hint": "Eine Lampe für 120 V. Die Zeit läuft stark verlangsamt; mit dem Zeitregler halten Sie jeden Moment an.",
+        "caption": "Links die Lampe, rechts die dünne Stelle, vergrössert. Hier vergeht die Zeit {{times}}-mal langsamer.",
+        "switch_on": "Einschalten",
+        "lamp": "Lampe",
+        "thinner": "Dünne Stelle: so viel fehlt",
+        "thinner_hint": "Der Anteil des Durchmessers, der an dieser Stelle fehlt. Die Marke zeigt, ab wann sie bei diesem Start schmilzt.",
+        "ramp": "Spannung steigt während",
+        "ramp_hint": "0 heisst: sofort die volle Spannung, wie bei einem gewöhnlichen Schalter.",
+        "start": "Draht vor dem Einschalten",
+        "start_hint": "293 K sind 20 °C. Bei etwa 800 K beginnt ein Draht zu glühen.",
+        "time": "Zeit seit dem Einschalten",
+        "time_hint": "Zeigt jeden Moment einzeln.",
+        "current_tile": "Grösster Strom",
+        "current_note": "{{times}}-mal der Strom im Dauerlicht, {{a}} A",
+        "resistance_tile": "Widerstand bei 20 °C",
+        "resistance_note": "im Dauerlicht {{ohm}} Ω",
+        "peak_tile": "Dünne Stelle höchstens",
+        "steady_tile": "Dünne Stelle im Dauerlicht",
+        "limit_tile": "So viel darf bei diesem Start fehlen",
+        "limit_note": "im Dauerlicht {{share}}",
+        "lit_tile": "90 % des Lichts nach",
+        "never_lit": "vorher durchgebrannt",
+        "wear_tile": "Dünne Stelle verdampft schneller",
+        "wear_note": "im heissesten Moment {{times}}-mal so schnell wie der Draht im Dauerlicht",
+        "life_tile": "Lebensdauer im Dauerlicht",
+        "status": {
+          "off": "Der Strom ist aus, der Draht ist {{k}} K warm.",
+          "running": "Der Strom ist an.",
+          "rising": "Nach {{ms}} ms fliessen {{a}} A. Der Draht hat {{wire}} K, die dünne Stelle {{spot}} K.",
+          "melted": "Durchgebrannt nach {{ms}} ms: Die dünne Stelle schmilzt, der übrige Draht hat erst {{wire}} K.",
+          "would_hold": "Im Dauerlicht hätte sie {{spot}} K und würde halten.",
+          "never_holds": "Sie würde auch im Dauerlicht schmelzen.",
+          "even": "Der Draht ist überall gleich dick und hält. Im Dauerlicht hat er {{wire}} K.",
+          "held": "Die Lampe hält: Die dünne Stelle wird höchstens {{peak}} K heiss, im Dauerlicht hat sie {{spot}} K."
+        }
+      },
+      "model": {
+        "intro": "Ein kaltes Metall leitet Strom besser als ein heisses. Bei Wolfram, dem Metall des Glühdrahts, macht das sehr viel aus.",
+        "resistance": "Der Widerstand wächst etwas schneller als die Temperatur, gemessen vom absoluten Nullpunkt aus. Die Hochzahl ist an Messungen angepasst.",
+        "wire": "Der Strom heizt den Draht, sein Leuchten kühlt ihn. Was übrig bleibt, macht ihn heisser, bis beides gleich gross ist.",
+        "numbers": "Die 100-Watt-Lampe des Modells hat kalt 9.2 Ω und heiss 144 Ω. Im ersten Moment fliessen darum 13.0 A statt 0.83 A, 15.6-mal so viel, und heizen mit 1558 W. Nach 10 ms ist es noch das 2.4-Fache. Im Dauerlicht hat der Draht 2814 K.",
+        "spot_intro": "Durch die dünne Stelle fliesst derselbe Strom wie durch den ganzen Draht. Dort hat er weniger Platz: Er heizt stärker, und es gibt weniger Metall zu erwärmen.",
+        "spot": "Bleibt vom Durchmesser der Anteil d, so ist die Heizung 1/d²-mal so stark, das Metall d²-mal so viel und die leuchtende Fläche d-mal so gross. Mit d = 0.9 wird die Stelle anfangs 1.5-mal so schnell heiss.",
+        "steady": "Im Dauerlicht ist die dünne Stelle nur wenig heisser als der übrige Draht: bei d = 0.9 sind es 3054 K statt 2814 K.",
+        "wear": "Heisses Wolfram verdampft. Schon wenig mehr Hitze macht es viel schneller, und die dünne Stelle wird noch dünner.",
+        "wear_numbers": "Fehlen an einer Stelle 5 %, so hat sie im Dauerlicht 2929 K und verdampft 3.6-mal so schnell wie der übrige Draht. Bliebe sie so heiss, hielte sie im Modell noch 0.95/3.6, also 26 % von dessen Lebensdauer; tatsächlich wird sie immer heisser, je dünner sie wird. Beim kalten Einschalten erreicht sie kurz 3151 K und verdampft in diesem Moment 34-mal so schnell wie der übrige Draht im Dauerlicht. Das ist rasch vorbei: Ein Start zehrt im Modell nur so viel zusätzlich an ihr wie knapp eine halbe Sekunde Brennen. Dünner wird sie also vor allem im Dauerlicht. Ist sie dünn genug, schmilzt sie beim nächsten Einschalten.",
+        "real": "Das Modell rechnet mit einer dünnen Stelle, die einige Millimeter lang ist. In 21 ms kriecht Wärme im Wolfram etwa einen Millimeter weit; eine kürzere Stelle wird von ihren Nachbarn gekühlt und hält mehr aus. Dass dünne Stellen beim Einschalten durchbrennen, beschreibt auch die deutsche Wikipedia; die Zahlen hier sind die des Modells, nicht gemessen.",
+        "glow": "Warum der Draht erst rot und dann weiss glüht, zeigt ein anderes Exponat:"
+      },
+      "computed": {
+        "system": "Zwei Gleichungen laufen miteinander: die Temperatur des Drahts bestimmt den Strom, und der Strom heizt die dünne Stelle. Schmilzt sie, ist der Stromkreis offen, und der Draht kühlt ab.",
+        "step": "Der Zeitschritt ist kurz, solange sich etwas schnell erwärmt: Draht und dünne Stelle werden in einem Schritt um höchstens etwa 8 K heisser.",
+        "solved": "Gerechnet wird mit dem klassischen Runge-Kutta-Verfahren. Wie dünn die Stelle höchstens sein darf, findet der Rechner durch sechzehnmaliges Halbieren. Drahtlänge, Drahtdicke und Temperatur der vier Lampen stammen aus einer Arbeit von D. C. Agrawal (2017) nach Angaben von General Electric.",
+        "left_out": "Weggelassen sind die Wärme, die im Draht weiterkriecht, das Gas im Kolben, die Zuleitungen und der Lichtbogen, der nach dem Durchbrennen entstehen kann. Die Spannung ist hier gleichmässig. Am Netz schwankt sie; wer im Scheitel der Spannung einschaltet, bekommt im ersten Moment noch √2-mal so viel Strom."
+      },
+      "sweet": {
+        "trick": "Im Dauerlicht begrenzt der heisse Draht den Strom, für die ganze Lampe und auch für die dünne Stelle. Beim Einschalten ist der übrige Draht noch kalt und lässt viel Strom durch. Die dünne Stelle ist schon heiss und bekommt trotzdem den Strom einer kalten Lampe.",
+        "numbers": "Darum schiesst sie über ihre spätere Temperatur hinaus. Fehlen 10 % des Durchmessers, schmilzt sie im Modell nach 21 ms bei 3695 K, während der übrige Draht erst 1849 K hat. Beim kalten Einschalten dürfen höchstens 9.6 % fehlen, im Dauerlicht 30 %. Eine Lampe kann also mit einer dünnen Stelle leuchten und das nächste Einschalten nicht mehr überstehen.",
+        "gentle": "Es hilft, den grossen Strom zu vermeiden. Steigt die Spannung während einer halben Sekunde, wird dieselbe Stelle nur 3061 K heiss; ist der Draht vorher 800 K warm, 3291 K. Beides hält sie aus."
+      },
+      "symbols": {
+        "R": "Widerstand des Drahts",
+        "R0": "Widerstand bei 20 °C",
+        "T": "Temperatur des Drahts",
+        "T0": "Zimmertemperatur, 293 K",
+        "m": "Masse des Drahts",
+        "c": "spezifische Wärme von Wolfram, wächst mit der Temperatur",
+        "V": "Spannung, 120 V",
+        "sigma": "Stefan-Boltzmann-Konstante",
+        "epsilon": "Emissionsgrad: so viel leuchtet Wolfram im Vergleich zu einem schwarzen Körper",
+        "delta": "Anteil der Oberfläche, der nach aussen strahlt; der Rest der Wendel bescheint sich selbst",
+        "A": "Oberfläche des Drahts",
+        "t": "Zeit",
+        "d": "Durchmesser der dünnen Stelle, geteilt durch den des Drahts",
+        "Ts": "Temperatur der dünnen Stelle",
+        "I": "Strom, überall im Draht gleich",
+        "Rs": "Widerstand, den der ganze Draht bei der Temperatur der dünnen Stelle hätte",
+        "w": "wievielmal schneller die dünne Stelle verdampft",
+        "H": "Verdampfungswärme von Wolfram, 774 kJ/mol",
+        "Rgas": "Gaskonstante",
+        "h": "Zeitschritt",
+        "te": "gezeigte Zeit",
+        "rate": "schnellste Erwärmung in diesem Moment"
+      }
+    },
+    "checks": {
+      "cases": {
+        "inrush": {
+          "cold": {
+            "title": "Kalt ein Fünfzehntel des Widerstands",
+            "setting": "100 W, gleichmässiger Draht, kalt, volle Spannung.",
+            "reads": "Wikipedia (en): Eine 100-Watt-Lampe für 120 V hat leuchtend 144 Ω und kalt etwa 9.5 Ω.",
+            "why": "Prüft den Sprung des Stroms: 15.6-mal gegen 15.2-mal. Erlaubt sind 5 %, denn die Quelle rundet."
+          },
+          "burns": {
+            "title": "Der Draht hat 2814 K",
+            "setting": "100 W, gleichmässiger Draht, kalt, volle Spannung.",
+            "reads": "D. C. Agrawal (2017), Tabelle IIb: 2814 K im Dauerlicht, 88 % der Oberfläche strahlen nach aussen.",
+            "why": "Prüft, ob Heizung und Leuchten bei der Temperatur der Quelle gleich gross sind: 2814 K auf beiden Seiten."
+          },
+          "lit": {
+            "title": "Hell nach 0.13 s",
+            "setting": "100 W, gleichmässiger Draht, kalt, volle Spannung.",
+            "reads": "General Electric, zitiert bei Agrawal: 90 % des Lichts sind im Mittel nach 0.13 s da.",
+            "why": "Prüft das Aufheizen an einer Messung: 0.11 s im Modell. Erlaubt sind 20 %; Gas und Zuleitungen fehlen im Modell."
+          },
+          "lit_large": {
+            "title": "Die grosse Lampe braucht 0.67 s",
+            "setting": "1000 W, gleichmässiger Draht, kalt, volle Spannung.",
+            "reads": "Dieselbe Tabelle: 0.67 s bei der 1000-Watt-Lampe.",
+            "why": "Prüft das Modell dort, wo es am schlechtesten trifft: 0.54 s. Erlaubt sind 25 %."
+          },
+          "service": {
+            "title": "1 % dünner kostet ein Viertel des Lebens",
+            "setting": "100 W, 1 % des Durchmessers fehlt, kalt, volle Spannung.",
+            "reads": "Wikipedia (en): Weicht der Durchmesser nur um 1 % ab, sinkt die Lebensdauer um 25 %.",
+            "why": "Prüft, wie schnell die dünne Stelle verdampft: 23 % im Modell. Erlaubt sind 10 % Abweichung von der Faustregel."
+          },
+          "spot": {
+            "title": "10 % dünner: im Dauerlicht 8.5 % heisser",
+            "setting": "100 W, 10 % des Durchmessers fehlen, kalt, volle Spannung.",
+            "reads": "Agrawal: Der Widerstand wächst mit T hoch 1.214, das Leuchten mit T hoch 4 und der Emissionsgrad mit T hoch 1.0748.",
+            "why": "Prüft die Temperatur der dünnen Stelle im Dauerlicht: das 1.085-Fache des Drahts auf beiden Wegen.",
+            "step": "Die Quelle spricht nicht von dünnen Stellen. Ist die Stelle r-mal so heiss, heizt der Strom sie r^1.214/d²-mal so stark, und sie leuchtet d·r^5.0748-mal so viel. Durch Halbieren gesucht, bis beides gleich ist."
+          }
+        }
+      },
+      "symbols": {
+        "inrush_R": "Widerstand des heissen Drahts",
+        "inrush_R0": "Widerstand bei 20 °C",
+        "inrush_T": "Temperatur des Drahts",
+        "inrush_T0": "Zimmertemperatur, 293 K",
+        "inrush_V": "Spannung, 120 V",
+        "inrush_sigma": "Stefan-Boltzmann-Konstante",
+        "inrush_epsilon": "Emissionsgrad von Wolfram",
+        "inrush_delta": "Anteil der Oberfläche, der nach aussen strahlt",
+        "inrush_A": "Oberfläche des Drahts",
+        "inrush_t90": "Zeit bis zu 90 % des Lichts",
+        "inrush_d": "Durchmesser der dünnen Stelle, geteilt durch den des Drahts",
+        "inrush_w": "wievielmal schneller die dünne Stelle verdampft",
+        "inrush_r": "Temperatur der dünnen Stelle, geteilt durch die des Drahts"
+      }
+    }
+  }
+}

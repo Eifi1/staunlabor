@@ -1,0 +1,821 @@
+{
+ "constants": {
+  "RAYS": [
+   "alpha",
+   "beta",
+   "gamma"
+  ],
+  "ALPHA_MEV": 5.486,
+  "BETA_MEV": 2.2814,
+  "GAMMA_MEV": 0.6617,
+  "ALPHA_ROWS_MEV": [
+   5.0,
+   5.5
+  ],
+  "GAMMA_ROWS_MEV": [
+   0.5,
+   0.6,
+   0.8,
+   1.0,
+   1.25
+  ],
+  "THUMMEL": [
+   15.2,
+   1.485
+  ],
+  "KATZ_PENFOLD": [
+   0.412,
+   1.265,
+   0.0954
+  ],
+  "LEAST_MM": 0.01,
+  "MOST_MM": 1000.0,
+  "MOST_SENT": 20000,
+  "MATERIALS": {
+   "air": {
+    "density": 0.001205,
+    "alpha_g": [
+     0.004331,
+     0.00501
+    ],
+    "beta_factor": 0.969082,
+    "gamma": [
+     0.08712,
+     0.08055,
+     0.07074,
+     0.06358,
+     0.05687
+    ]
+   },
+   "paper": {
+    "density": 0.8,
+    "alpha_g": [
+     0.003824,
+     0.004431
+    ],
+    "beta_factor": 0.958526,
+    "gamma": [
+     0.09255,
+     0.08557,
+     0.07515,
+     0.06756,
+     0.06042
+    ]
+   },
+   "water": {
+    "density": 1.0,
+    "alpha_g": [
+     0.003733,
+     0.004318
+    ],
+    "beta_factor": 0.999167,
+    "gamma": [
+     0.09687,
+     0.08956,
+     0.07865,
+     0.07072,
+     0.06323
+    ]
+   },
+   "aluminium": {
+    "density": 2.699,
+    "alpha_g": [
+     0.005748,
+     0.0066
+    ],
+    "beta_factor": 1.1329,
+    "gamma": [
+     0.08445,
+     0.07802,
+     0.06841,
+     0.06146,
+     0.05496
+    ]
+   },
+   "concrete": {
+    "density": 2.3,
+    "alpha_g": [
+     0.005229,
+     0.006011
+    ],
+    "beta_factor": 1.085425,
+    "gamma": [
+     0.08915,
+     0.08236,
+     0.07227,
+     0.06495,
+     0.05807
+    ]
+   },
+   "lead": {
+    "density": 11.35,
+    "alpha_g": [
+     0.01575,
+     0.01791
+    ],
+    "beta_factor": 1.719341,
+    "gamma": [
+     0.1614,
+     0.1248,
+     0.0887,
+     0.07102,
+     0.05876
+    ]
+   }
+  }
+ },
+ "plates": [
+  {
+   "plate": {
+    "material": "paper",
+    "thickness_mm": 0.1
+   },
+   "figures": {
+    "mass_g_cm2": 0.008000000000000002,
+    "alpha_share": 0.0,
+    "beta_share": 0.9663338726621635,
+    "gamma_share": 0.9993452402535276,
+    "alpha_end_mm": 0.055169717942771285,
+    "beta_end_mm": 13.700833970232843,
+    "beta_half_mm": 2.0240308271098755,
+    "gamma_half_mm": 105.8281662984989,
+    "halvings": 0.0009449280233953976
+   },
+   "shares": [
+    0.0,
+    0.9663338726621635,
+    0.9993452402535276
+   ],
+   "passed": [
+    0,
+    484,
+    500
+   ]
+  },
+  {
+   "plate": {
+    "material": "air",
+    "thickness_mm": 0.01
+   },
+   "figures": {
+    "mass_g_cm2": 1.205e-06,
+    "alpha_share": 1.0,
+    "beta_share": 0.999994784920959,
+    "gamma_share": 0.9999999071327597,
+    "alpha_end_mm": 41.41515739293403,
+    "beta_end_mm": 9095.989357830933,
+    "beta_half_mm": 1329.1176752793544,
+    "gamma_half_mm": 74638.49963106711,
+    "halvings": 1.3397911331858627e-07
+   },
+   "shares": [
+    1.0,
+    0.999994784920959,
+    0.9999999071327597
+   ],
+   "passed": [
+    500,
+    500,
+    500
+   ]
+  },
+  {
+   "plate": {
+    "material": "air",
+    "thickness_mm": 1.0
+   },
+   "figures": {
+    "mass_g_cm2": 0.00012049999999999999,
+    "alpha_share": 1.0,
+    "beta_share": 0.9994786266983534,
+    "gamma_share": 0.9999907133186564,
+    "alpha_end_mm": 41.41515739293403,
+    "beta_end_mm": 9095.989357830933,
+    "beta_half_mm": 1329.1176752793544,
+    "gamma_half_mm": 74638.49963106711,
+    "halvings": 1.3397911331858626e-05
+   },
+   "shares": [
+    1.0,
+    0.9994786266983534,
+    0.9999907133186564
+   ],
+   "passed": [
+    500,
+    500,
+    500
+   ]
+  },
+  {
+   "plate": {
+    "material": "air",
+    "thickness_mm": 1000.0
+   },
+   "figures": {
+    "mass_g_cm2": 0.12049999999999998,
+    "alpha_share": 0.0,
+    "beta_share": 0.5936239363117666,
+    "gamma_share": 0.9907562639836942,
+    "alpha_end_mm": 41.41515739293403,
+    "beta_end_mm": 9095.989357830933,
+    "beta_half_mm": 1329.1176752793544,
+    "gamma_half_mm": 74638.49963106711,
+    "halvings": 0.013397911331858628
+   },
+   "shares": [
+    0.0,
+    0.5936239363117666,
+    0.9907562639836942
+   ],
+   "passed": [
+    0,
+    295,
+    495
+   ]
+  },
+  {
+   "plate": {
+    "material": "paper",
+    "thickness_mm": 0.01
+   },
+   "figures": {
+    "mass_g_cm2": 0.0008,
+    "alpha_share": 1.0,
+    "beta_share": 0.9965812691526131,
+    "gamma_share": 0.9999345047253843,
+    "alpha_end_mm": 0.055169717942771285,
+    "beta_end_mm": 13.700833970232843,
+    "beta_half_mm": 2.0240308271098755,
+    "gamma_half_mm": 105.8281662984989,
+    "halvings": 9.449280233953977e-05
+   },
+   "shares": [
+    1.0,
+    0.9965812691526131,
+    0.9999345047253843
+   ],
+   "passed": [
+    500,
+    497,
+    500
+   ]
+  },
+  {
+   "plate": {
+    "material": "paper",
+    "thickness_mm": 1.0
+   },
+   "figures": {
+    "mass_g_cm2": 0.08,
+    "alpha_share": 0.0,
+    "beta_share": 0.7100223673741227,
+    "gamma_share": 0.9934716608542223,
+    "alpha_end_mm": 0.055169717942771285,
+    "beta_end_mm": 13.700833970232843,
+    "beta_half_mm": 2.0240308271098755,
+    "gamma_half_mm": 105.8281662984989,
+    "halvings": 0.009449280233953977
+   },
+   "shares": [
+    0.0,
+    0.7100223673741227,
+    0.9934716608542223
+   ],
+   "passed": [
+    0,
+    351,
+    495
+   ]
+  },
+  {
+   "plate": {
+    "material": "paper",
+    "thickness_mm": 1000.0
+   },
+   "figures": {
+    "mass_g_cm2": 80.0,
+    "alpha_share": 0.0,
+    "beta_share": 0.0,
+    "gamma_share": 0.0014304846837014603,
+    "alpha_end_mm": 0.055169717942771285,
+    "beta_end_mm": 13.700833970232843,
+    "beta_half_mm": 2.0240308271098755,
+    "gamma_half_mm": 105.8281662984989,
+    "halvings": 9.449280233953976
+   },
+   "shares": [
+    0.0,
+    0.0,
+    0.0014304846837014603
+   ],
+   "passed": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "plate": {
+    "material": "water",
+    "thickness_mm": 0.01
+   },
+   "figures": {
+    "mass_g_cm2": 0.001,
+    "alpha_share": 1.0,
+    "beta_share": 0.9955477049834487,
+    "gamma_share": 0.9999143158707149,
+    "alpha_end_mm": 0.04301222816451262,
+    "beta_end_mm": 10.960667176186274,
+    "beta_half_mm": 1.5533628893558895,
+    "gamma_half_mm": 80.89216638633688,
+    "halvings": 0.00012362136467257542
+   },
+   "shares": [
+    1.0,
+    0.9955477049834487,
+    0.9999143158707149
+   ],
+   "passed": [
+    500,
+    497,
+    500
+   ]
+  },
+  {
+   "plate": {
+    "material": "water",
+    "thickness_mm": 1.0
+   },
+   "figures": {
+    "mass_g_cm2": 0.1,
+    "alpha_share": 0.0,
+    "beta_share": 0.6400406429869985,
+    "gamma_share": 0.9914678273229316,
+    "alpha_end_mm": 0.04301222816451262,
+    "beta_end_mm": 10.960667176186274,
+    "beta_half_mm": 1.5533628893558895,
+    "gamma_half_mm": 80.89216638633688,
+    "halvings": 0.012362136467257543
+   },
+   "shares": [
+    0.0,
+    0.6400406429869985,
+    0.9914678273229316
+   ],
+   "passed": [
+    0,
+    312,
+    495
+   ]
+  },
+  {
+   "plate": {
+    "material": "water",
+    "thickness_mm": 1000.0
+   },
+   "figures": {
+    "mass_g_cm2": 100.0,
+    "alpha_share": 0.0,
+    "beta_share": 0.0,
+    "gamma_share": 0.00018994423327274126,
+    "alpha_end_mm": 0.04301222816451262,
+    "beta_end_mm": 10.960667176186274,
+    "beta_half_mm": 1.5533628893558895,
+    "gamma_half_mm": 80.89216638633688,
+    "halvings": 12.362136467257542
+   },
+   "shares": [
+    0.0,
+    0.0,
+    0.00018994423327274126
+   ],
+   "passed": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "plate": {
+    "material": "aluminium",
+    "thickness_mm": 0.01
+   },
+   "figures": {
+    "mass_g_cm2": 0.002699,
+    "alpha_share": 1.0,
+    "beta_share": 0.9864372728049253,
+    "gamma_share": 0.9997986546005776,
+    "alpha_end_mm": 0.024363285687585286,
+    "beta_end_mm": 4.0610104394910245,
+    "beta_half_mm": 0.5075940772776533,
+    "gamma_half_mm": 34.422311073825334,
+    "halvings": 0.00029050925658515654
+   },
+   "shares": [
+    1.0,
+    0.9864372728049253,
+    0.9997986546005776
+   ],
+   "passed": [
+    500,
+    492,
+    500
+   ]
+  },
+  {
+   "plate": {
+    "material": "aluminium",
+    "thickness_mm": 1.0
+   },
+   "figures": {
+    "mass_g_cm2": 0.2699,
+    "alpha_share": 0.0,
+    "beta_share": 0.2552392051333152,
+    "gamma_share": 0.9800648194461283,
+    "alpha_end_mm": 0.024363285687585286,
+    "beta_end_mm": 4.0610104394910245,
+    "beta_half_mm": 0.5075940772776533,
+    "gamma_half_mm": 34.422311073825334,
+    "halvings": 0.029050925658515657
+   },
+   "shares": [
+    0.0,
+    0.2552392051333152,
+    0.9800648194461283
+   ],
+   "passed": [
+    0,
+    121,
+    492
+   ]
+  },
+  {
+   "plate": {
+    "material": "aluminium",
+    "thickness_mm": 1000.0
+   },
+   "figures": {
+    "mass_g_cm2": 269.9,
+    "alpha_share": 0.0,
+    "beta_share": 0.0,
+    "gamma_share": 1.798042591600881e-09,
+    "alpha_end_mm": 0.024363285687585286,
+    "beta_end_mm": 4.0610104394910245,
+    "beta_half_mm": 0.5075940772776533,
+    "gamma_half_mm": 34.422311073825334,
+    "halvings": 29.050925658515656
+   },
+   "shares": [
+    0.0,
+    0.0,
+    1.798042591600881e-09
+   ],
+   "passed": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "plate": {
+    "material": "concrete",
+    "thickness_mm": 0.01
+   },
+   "figures": {
+    "mass_g_cm2": 0.0023,
+    "alpha_share": 1.0,
+    "beta_share": 0.9889127625128624,
+    "gamma_share": 0.9998188271732046,
+    "alpha_end_mm": 0.026037561210439812,
+    "beta_end_mm": 4.765507467907076,
+    "beta_half_mm": 0.6217035555373747,
+    "gamma_half_mm": 38.25542721865115,
+    "halvings": 0.0002614008188392306
+   },
+   "shares": [
+    1.0,
+    0.9889127625128624,
+    0.9998188271732046
+   ],
+   "passed": [
+    500,
+    493,
+    500
+   ]
+  },
+  {
+   "plate": {
+    "material": "concrete",
+    "thickness_mm": 1.0
+   },
+   "figures": {
+    "mass_g_cm2": 0.22999999999999998,
+    "alpha_share": 0.0,
+    "beta_share": 0.32794285699320236,
+    "gamma_share": 0.9820442367283088,
+    "alpha_end_mm": 0.026037561210439812,
+    "beta_end_mm": 4.765507467907076,
+    "beta_half_mm": 0.6217035555373747,
+    "gamma_half_mm": 38.25542721865115,
+    "halvings": 0.02614008188392306
+   },
+   "shares": [
+    0.0,
+    0.32794285699320236,
+    0.9820442367283088
+   ],
+   "passed": [
+    0,
+    165,
+    493
+   ]
+  },
+  {
+   "plate": {
+    "material": "concrete",
+    "thickness_mm": 1000.0
+   },
+   "figures": {
+    "mass_g_cm2": 230.0,
+    "alpha_share": 0.0,
+    "beta_share": 0.0,
+    "gamma_share": 1.3522321703437506e-08,
+    "alpha_end_mm": 0.026037561210439812,
+    "beta_end_mm": 4.765507467907076,
+    "beta_half_mm": 0.6217035555373747,
+    "gamma_half_mm": 38.25542721865115,
+    "halvings": 26.14008188392306
+   },
+   "shares": [
+    0.0,
+    0.0,
+    1.3522321703437506e-08
+   ],
+   "passed": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "plate": {
+    "material": "lead",
+    "thickness_mm": 0.01
+   },
+   "figures": {
+    "mass_g_cm2": 0.01135,
+    "alpha_share": 1.0,
+    "beta_share": 0.916538695173649,
+    "gamma_share": 0.9987396787902674,
+    "alpha_end_mm": 0.01572559797341081,
+    "beta_end_mm": 0.9656975485626673,
+    "beta_half_mm": 0.07953405516672389,
+    "gamma_half_mm": 5.496299588994047,
+    "halvings": 0.0018194059181243134
+   },
+   "shares": [
+    1.0,
+    0.916538695173649,
+    0.9987396787902674
+   ],
+   "passed": [
+    500,
+    455,
+    499
+   ]
+  },
+  {
+   "plate": {
+    "material": "lead",
+    "thickness_mm": 1.0
+   },
+   "figures": {
+    "mass_g_cm2": 1.135,
+    "alpha_share": 0.0,
+    "beta_share": 0.0,
+    "gamma_share": 0.88151645678898,
+    "alpha_end_mm": 0.01572559797341081,
+    "beta_end_mm": 0.9656975485626673,
+    "beta_half_mm": 0.07953405516672389,
+    "gamma_half_mm": 5.496299588994047,
+    "halvings": 0.18194059181243133
+   },
+   "shares": [
+    0.0,
+    0.0,
+    0.88151645678898
+   ],
+   "passed": [
+    0,
+    0,
+    452
+   ]
+  },
+  {
+   "plate": {
+    "material": "lead",
+    "thickness_mm": 1000.0
+   },
+   "figures": {
+    "mass_g_cm2": 1135.0,
+    "alpha_share": 0.0,
+    "beta_share": 0.0,
+    "gamma_share": 1.699904155708595e-55,
+    "alpha_end_mm": 0.01572559797341081,
+    "beta_end_mm": 0.9656975485626673,
+    "beta_half_mm": 0.07953405516672389,
+    "gamma_half_mm": 5.496299588994047,
+    "halvings": 181.94059181243134
+   },
+   "shares": [
+    0.0,
+    0.0,
+    1.699904155708595e-55
+   ],
+   "passed": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "plate": {
+    "material": "aluminium",
+    "thickness_mm": 0.0243
+   },
+   "figures": {
+    "mass_g_cm2": 0.00655857,
+    "alpha_share": 1.0,
+    "beta_share": 0.9673615501148362,
+    "gamma_share": 0.9995108011135415,
+    "alpha_end_mm": 0.024363285687585286,
+    "beta_end_mm": 4.0610104394910245,
+    "beta_half_mm": 0.5075940772776533,
+    "gamma_half_mm": 34.422311073825334,
+    "halvings": 0.0007059374935019304
+   },
+   "shares": [
+    1.0,
+    0.9673615501148362,
+    0.9995108011135415
+   ],
+   "passed": [
+    500,
+    485,
+    500
+   ]
+  },
+  {
+   "plate": {
+    "material": "aluminium",
+    "thickness_mm": 0.0244
+   },
+   "figures": {
+    "mass_g_cm2": 0.00658556,
+    "alpha_share": 0.0,
+    "beta_share": 0.9672294606793391,
+    "gamma_share": 0.9995087884439252,
+    "alpha_end_mm": 0.024363285687585286,
+    "beta_end_mm": 4.0610104394910245,
+    "beta_half_mm": 0.5075940772776533,
+    "gamma_half_mm": 34.422311073825334,
+    "halvings": 0.0007088425860677821
+   },
+   "shares": [
+    0.0,
+    0.9672294606793391,
+    0.9995087884439252
+   ],
+   "passed": [
+    0,
+    485,
+    500
+   ]
+  },
+  {
+   "plate": {
+    "material": "aluminium",
+    "thickness_mm": 0.5
+   },
+   "figures": {
+    "mass_g_cm2": 0.13495,
+    "alpha_share": 0.0,
+    "beta_share": 0.5052120397747022,
+    "gamma_share": 0.9899822318840518,
+    "alpha_end_mm": 0.024363285687585286,
+    "beta_end_mm": 4.0610104394910245,
+    "beta_half_mm": 0.5075940772776533,
+    "gamma_half_mm": 34.422311073825334,
+    "halvings": 0.014525462829257828
+   },
+   "shares": [
+    0.0,
+    0.5052120397747022,
+    0.9899822318840518
+   ],
+   "passed": [
+    0,
+    257,
+    494
+   ]
+  },
+  {
+   "plate": {
+    "material": "aluminium",
+    "thickness_mm": 4.06
+   },
+   "figures": {
+    "mass_g_cm2": 1.095794,
+    "alpha_share": 0.0,
+    "beta_share": 0.0039102666766213335,
+    "gamma_share": 0.9214981929292699,
+    "alpha_end_mm": 0.024363285687585286,
+    "beta_end_mm": 4.0610104394910245,
+    "beta_half_mm": 0.5075940772776533,
+    "gamma_half_mm": 34.422311073825334,
+    "halvings": 0.11794675817357356
+   },
+   "shares": [
+    0.0,
+    0.0039102666766213335,
+    0.9214981929292699
+   ],
+   "passed": [
+    0,
+    2,
+    470
+   ]
+  },
+  {
+   "plate": {
+    "material": "aluminium",
+    "thickness_mm": 4.07
+   },
+   "figures": {
+    "mass_g_cm2": 1.098493,
+    "alpha_share": 0.0,
+    "beta_share": 0.0,
+    "gamma_share": 0.9213126535075477,
+    "alpha_end_mm": 0.024363285687585286,
+    "beta_end_mm": 4.0610104394910245,
+    "beta_half_mm": 0.5075940772776533,
+    "gamma_half_mm": 34.422311073825334,
+    "halvings": 0.11823726743015874
+   },
+   "shares": [
+    0.0,
+    0.0,
+    0.9213126535075477
+   ],
+   "passed": [
+    0,
+    0,
+    470
+   ]
+  },
+  {
+   "plate": {
+    "material": "lead",
+    "thickness_mm": 50.0
+   },
+   "figures": {
+    "mass_g_cm2": 56.75,
+    "alpha_share": 0.0,
+    "beta_share": 0.0,
+    "gamma_share": 0.001826085978503037,
+    "alpha_end_mm": 0.01572559797341081,
+    "beta_end_mm": 0.9656975485626673,
+    "beta_half_mm": 0.07953405516672389,
+    "gamma_half_mm": 5.496299588994047,
+    "halvings": 9.097029590621567
+   },
+   "shares": [
+    0.0,
+    0.0,
+    0.001826085978503037
+   ],
+   "passed": [
+    0,
+    0,
+    2
+   ]
+  }
+ ],
+ "depths": [
+  [
+   0.01572559797341081,
+   3.784237804762163e-05,
+   2.003503825753196
+  ],
+  [
+   0.01572559797341081,
+   0.12972085530002597,
+   0.45618625542447344
+  ],
+  [
+   0.01572559797341081,
+   0.0844892287106647,
+   3.7218730286246586
+  ]
+ ]
+}

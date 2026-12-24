@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "triangles": {
+      "at": {
+        "lamp": "Une lampe à petite ampoule se tient devant un mur, ici à 2 m. Sur le mur est peint un motif de triangles équilatéraux, ici de 40 cm de côté chacun.",
+        "hold": "Vous tenez un triangle en carton dans la lumière : équilatéral, rectangle, long et étroit ou obtus. Son ombre tombe sur le mur, le plus souvent de travers et déformée.",
+        "any": "Inclinez-le, tournez-le et déplacez-le jusqu’à ce que son ombre recouvre exactement l’un des triangles du mur. Cela réussit avec chacun des quatre, même avec le long et étroit."
+      },
+      "view_scene": "La lampe, le triangle et le mur de côté et d’en haut",
+      "view_wall": "Le mur de face, avec l’ombre",
+      "view_map": "Quelles formes de triangle la lumière de cette lampe peut projeter en triangle équilatéral",
+      "scene": {
+        "lamp": "Lampe",
+        "wall": "Mur"
+      },
+      "map": {
+        "corner": "{{corner}} 180°"
+      },
+      "play": {
+        "title": "Tenir le triangle dans la lumière",
+        "hint": "Inclinez et tournez le plan dans lequel vous tenez le triangle, et déplacez-le vers la lampe ou vers le mur. La page pose le triangle dans ce plan là où il recouvre le mieux la coupe du plan dans la lumière.",
+        "find": "Trouver la position",
+        "flat": "Tenir à plat",
+        "triangle": "Triangle",
+        "triangles": {
+          "equilateral": "Équilatéral",
+          "right": "Rectangle",
+          "thin": "Étroit",
+          "obtuse": "Obtus"
+        },
+        "tilt": "Incliner",
+        "tilt_hint": "Positif incline le bord supérieur vers le mur. À 0° le plan est parallèle au mur.",
+        "turn": "Tourner",
+        "turn_hint": "Positif tourne le bord droit vers la lampe.",
+        "distance": "Distance du plan à la lampe",
+        "distance_hint": "Là où le plan croise la perpendiculaire de la lampe au mur.",
+        "lamp": "Distance de la lampe au mur",
+        "lamp_hint": "Plus la lampe est près du mur, plus sa lumière s’ouvre en éventail.",
+        "miss": "Plus grand écart",
+        "spread": "Éventail θ de la lumière",
+        "mid": "Milieu de AB dans l’ombre",
+        "cross": "Birapport dans l’ombre",
+        "caption": "À gauche, la lampe, sa lumière vers les sommets du triangle du mur (lignes), là où le plan coupe cette lumière (tirets), votre triangle et son ombre. À droite, le mur de face : le triangle devant la lampe entouré, l’ombre avec ses sommets A, B, C et le chemin (tirets) vers les sommets qu’ils doivent recouvrir.",
+        "cut": {
+          "sides": "Le plan découpe dans la lumière un triangle de {{cut}} cm ; le vôtre mesure {{held}} cm.",
+          "none": "Le plan n’atteint pas la lumière vers le sommet {{corner}} du triangle du mur."
+        },
+        "poses": {
+          "none": "Depuis cette lampe, il n’y a aucune position où l’ombre de ce triangle recouvre.",
+          "one": "Depuis cette lampe, il y a une position où son ombre recouvre.",
+          "some": "Depuis cette lampe, il y a {{n}} positions où son ombre recouvre.",
+          "at": "Position {{k}} sur {{n}}."
+        },
+        "status": {
+          "covers": "L’ombre recouvre le triangle du mur : aucun sommet n’est à 5 mm à côté.",
+          "misses": "L’ombre manque le triangle du mur de {{miss}} cm au plus.",
+          "behind": "Le triangle passe derrière la lampe et ne projette pas d’ombre entière.",
+          "wall": "Le triangle traverse le mur."
+        }
+      },
+      "trick": {
+        "caption": "Chaque point est une forme de triangle dont les angles sont des multiples entiers de 5° : en haut l’angle en A est grand, à gauche celui en B, à droite celui en C, au milieu le triangle équilatéral. Plein là où la lumière de la lampe à {{lamp}} m du mur peut la découper : {{possible}} sur {{all}}. En tirets, un angle égal à l’éventail θ = {{theta}}° ; en pointillés, un angle droit. Les anneaux sont les quatre triangles en carton, plein celui qu’on tient."
+      },
+      "sweet": {
+        "trick": "La lumière ne garde que les droites. Chaque sommet de votre triangle projette son ombre là où son rayon atteint le mur ; quand les trois sommets sont sur les trois rayons vers les sommets d’un triangle du mur, l’ombre recouvre ce triangle. Ce qui est près de la lampe grandit, ce qui est près du mur presque pas : tenu de biais, un triangle est étiré dans un sens et à peine dans l’autre.",
+        "numbers": "Le triangle long et étroit, 15 cm de large et 60 cm de long, recouvre quand il est presque dans l’axe de la lumière : incliné de 70,9°, la pointe à 1,32 m et le petit côté à 0,755 m de la lampe, ou incliné de 84,1° dans l’autre sens, la pointe à seulement 15,9 cm de la lampe. Toute forme ne réussit pas : depuis 2 m, la lumière vers deux sommets s’ouvre de θ = 11,4°, et un sommet tenu contre la lampe a exactement cet angle. La carte trouve chaque forme qui a au plus un angle inférieur à θ, 583 sur 595, et aucune qui en a deux. Le triangle obtus à 120° et deux angles de 30° ne réussit que si la lampe est à au moins 0,74 m du mur ; depuis 0,5 m, seul l’équilatéral trouve une position."
+      },
+      "model": {
+        "intro": "La lampe est un point, à H du mur. Un point de votre triangle, à z devant la lampe (le long de la perpendiculaire au mur) et à (x, y) sur le côté, projette son ombre là où la droite de la lampe passant par lui atteint le mur. Par le théorème de Thalès :",
+        "shadow": "Ce qui est plus près de la lampe grandit, du facteur H/z. Tenue à mi-chemin du mur, l’ombre est deux fois plus grande : au début de la page, elle fait 30 cm de large et manque le triangle du mur de 56,3 cm au plus.",
+        "lines": "Les droites restent droites, et un triangle redevient un triangle. Les longueurs, les angles et même les rapports de longueurs changent dès que le triangle est de biais. Seul le birapport de quatre points d’une droite est conservé, sur le côté AB par exemple celui de A, B, de son milieu M et du point au quart Q :",
+        "cross": "Le birapport : 3 sur le carton et de nouveau 3 dans l’ombre, quelle que soit la position du triangle. Les segments comptent avec leur signe, positifs dans un sens de la droite.",
+        "midpoint": "Le milieu, en revanche, ne reste pas le milieu. Son ombre partage l’ombre du côté dans le rapport des profondeurs z de ses extrémités, un pas à partir de la formule de l’ombre. La pointe du triangle étroit tenue à 15,9 cm de la lampe, l’ombre du milieu de AB est à 82,6 % du chemin depuis A ; dans l’autre position, à 36,4 %.",
+        "pose_intro": "Quand l’ombre recouvre-t-elle ? Exactement quand chaque sommet est sur le rayon vers le sommet correspondant du mur, à s₁, s₂ et s₃ de la lampe. Les côtés du triangle relient ces points, et la loi des cosinus donne trois équations pour les trois distances :",
+        "pose": "Le problème des trois points en perspective (P3P) : connaissant les côtés a, b, c et les angles α, β, γ entre les rayons à la lampe, on cherche les distances. Grunert l’a ramené en 1841 à une équation du quatrième degré ; elle a au plus quatre solutions réelles, le plus souvent deux.",
+        "grunert": "C’est pourquoi il y a le plus souvent deux positions : le triangle étroit, le rectangle et l’obtus en ont deux chacun depuis 2 m. L’équilatéral en a quatre : à plat sur le mur, où il est sa propre ombre, et trois inclinés de 13,2°, où deux sommets restent sur le mur et le troisième se trouve à 1,934 m de la lampe. La lampe face au centre du triangle, les trois rayons sont également écartés, de l’angle θ :",
+        "spread": "L’éventail de la lumière, l’angle entre les rayons vers deux sommets, par la loi des cosinus dans le triangle lampe–sommet–sommet. Plus la lampe est près du mur, plus la lumière s’ouvre.",
+        "numbers": "Depuis 2 m, θ = 11,4° ; depuis 1 m, 22,5° ; depuis 0,5 m, 42,6° ; et depuis 4 m, 5,7°."
+      },
+      "computed": {
+        "system": "La page n’a pas besoin de boucle temporelle : elle calcule tout dans votre navigateur, avec les mêmes étapes que le moteur de calcul de la page. Pour les positions, elle parcourt la troisième équation. Les sommets 1 et 2 sur leurs rayons, à la distance c l’un de l’autre, un angle φ décrit toutes les possibilités ; la deuxième équation donne alors deux distances du sommet 3, et de la première il reste un reste r(φ) :",
+        "walk": "La page parcourt φ en 2000 pas, pour les deux signes, et coupe en deux chaque intervalle où le reste change de signe, jusqu’à ce qu’il ne puisse plus être coupé. Deux solutions plus proches qu’un pas lui échappent ; cela n’arrive qu’au bord du possible, là où deux positions se confondent.",
+        "fit_intro": "Pour que vous n’ayez qu’à tenir le plan, la page y pose elle-même le triangle : là où il recouvre le mieux la coupe du plan dans la lumière, n’importe quel sommet sur n’importe lequel, le recto ou le verso vers la lumière.",
+        "fit": "La rotation ϑ qui rend minimale la somme des carrés des distances entre les sommets, et cette somme E : le problème de Procuste dans le plan, résolu sous forme fermée. Des six appariements des sommets et des deux faces, la page prend celui dont E est le plus petit.",
+        "left_out": "Laissé de côté : la taille de la lampe (un point, donc des ombres nettes) ; l’épaisseur du carton ; la main dans la lumière ; les dimensions des triangles du musée, que sa description ne donne pas (la page prend 40 cm pour ceux du mur). Une position ne compte que si chaque sommet est entre la lampe et le mur et que le plan est incliné ou tourné de 89° au plus."
+      },
+      "symbols": {
+        "xy_wall": "l’ombre du point sur le mur, depuis le centre du triangle qui s’y trouve",
+        "xy": "le point, de côté par rapport à la perpendiculaire de la lampe au mur",
+        "z": "le point devant la lampe, le long de la perpendiculaire",
+        "H": "de la lampe au mur",
+        "AB": "deux sommets de votre triangle",
+        "MQ": "le milieu de AB et le point au quart depuis A",
+        "signed": "segments sur la droite, avec leur signe",
+        "t": "où se trouve l’ombre du milieu sur l’ombre de AB, en part depuis A",
+        "zAB": "les profondeurs de A et B devant la lampe",
+        "s": "les distances des sommets à la lampe, le long de leurs rayons",
+        "abc": "les côtés du triangle, a = |BC|, b = |CA|, c = |AB|",
+        "angles": "les angles à la lampe entre les rayons vers les sommets 2 et 3, 1 et 3, 1 et 2",
+        "theta": "l’éventail, l’angle entre les rayons vers deux sommets",
+        "R": "du centre du triangle du mur à un sommet",
+        "side": "le côté des triangles du mur, 40 cm",
+        "phi": "l’angle au sommet 1 dans le triangle lampe–sommet 1–sommet 2",
+        "r": "le reste de la première équation",
+        "x_held": "les sommets de votre triangle, depuis leur centre de gravité",
+        "y_cut": "les sommets de la coupe, depuis leur centre de gravité",
+        "vartheta": "la rotation de votre triangle dans le plan",
+        "E": "la somme des carrés des distances entre les sommets"
+      }
+    },
+    "checks": {
+      "cases": {
+        "triangles": {
+          "parallel": {
+            "title": "Parallèle au mur : une coupe de 0,20 m",
+            "setting": "Le début de la page : le triangle étroit à plat, le plan à 1 m de la lampe, la lampe à 2 m du mur.",
+            "reads": "Deux rayons issus d’un point S, coupés par deux parallèles : les segments sur les parallèles sont dans le rapport des distances à S, |AC|/|BD| = |SA|/|SB| ; avec plus de rayons, cela vaut pour chaque segment des parallèles. Le plan de l’image se trouve à une distance f devant le centre de perspective.",
+            "why": "Vérifie où le plan coupe la lumière. À la main : 0,40 m · 1 m/2 m = 0,20 m. Une coupe à la mauvaise distance ou de la mauvaise taille se verrait ici."
+          },
+          "grunert": {
+            "title": "La pointe à 0,15894 m de la lampe, d’après l’équation de Grunert",
+            "setting": "Le triangle étroit, 15, 60 et 60 cm, dans sa deuxième position, la pointe vers la lampe ; la lampe à 2 m du mur.",
+            "reads": "Grunert (1841) pose s₂ = u·s₁ et s₃ = v·s₁ dans les trois lois des cosinus et obtient une équation du quatrième degré en v aux coefficients A₄ à A₀ ; pour chaque solution v, (8) donne u et (5) donne s₁. Haralick et ses coauteurs écrivent les coefficients.",
+            "why": "Vérifie les positions de la page avec une autre équation que celle qu’elle parcourt. À la main : cos α = cos β = cos γ = 0,98026 ; l’équation a la solution v = 4,75, puis u = 4,75 et s₁ = 0,15894 m."
+          },
+          "two_poses": {
+            "title": "Le triangle rectangle : deux positions",
+            "setting": "Le triangle rectangle, 30, 40 et 50 cm, dans sa première position ; la lampe à 2 m du mur.",
+            "reads": "L’équation du quatrième degré peut avoir jusqu’à quatre solutions réelles ; le plus souvent, elle en donne deux.",
+            "why": "Vérifie que la page ne manque aucune position et n’en invente aucune. À la main : les solutions v > 0 de l’équation comptées dont les trois distances sont positives et s’arrêtent avant le mur : deux."
+          },
+          "four_poses": {
+            "title": "Le triangle équilatéral incliné : un sommet à 1,93382 m de la lampe",
+            "setting": "Le triangle équilatéral, 40 cm, dans sa troisième position, incliné de 13,2° ; la lampe à 2 m du mur.",
+            "reads": "Les trois lois des cosinus du problème P3P, Y² + Z² − YZp = b′² et ainsi de suite, avec p = 2 cos α. Jusqu’à quatre solutions réelles.",
+            "why": "Vérifie que la page trouve les quatre positions, pas seulement celle à plat sur le mur. À la main : ℓ = 2,01329 m, cos θ = 0,98026, s₁ = 0,96053 · 2,01329 m = 1,93382 m.",
+            "step": "Deux sommets restant sur le mur, s₂ = s₃ = ℓ, le côté qui les joint vaut 2ℓ²(1 − cos θ) au carré, et la loi des cosinus pour s₁ devient s₁² − 2ℓ·cos θ·s₁ − ℓ²(1 − 2cos θ) = 0 : s₁ = ℓ (à plat sur le mur) ou s₁ = (2cos θ − 1)·ℓ."
+          },
+          "cross_ratio": {
+            "title": "Le birapport est conservé : 3",
+            "setting": "Le triangle étroit dans sa deuxième position, comme dans le deuxième cas.",
+            "reads": "Le birapport (A, B ; C, D) = (AC·BD)/(BC·AD) de quatre points d’une droite, segments signés, est conservé par une projection centrale ; les longueurs et leurs rapports ne le sont pas.",
+            "why": "Vérifie l’ombre du côté AB avec son milieu M et son point au quart Q. À la main : (½ · (−¾))/((−½) · ¼) = 3, sur le carton comme sur le mur."
+          },
+          "midpoint": {
+            "title": "Le milieu ne reste pas le milieu : à 0,82609 du chemin",
+            "setting": "Le triangle étroit dans sa deuxième position, comme dans le deuxième cas.",
+            "reads": "Une projection centrale ne conserve pas les rapports ; seul le birapport est conservé. Un point (x̄, ȳ, z̄) tombe sur le tableau en (x̄/(1 − z̄/d), ȳ/(1 − z̄/d)).",
+            "why": "Vérifie l’ombre du milieu de AB. À la main, avec les distances de Grunert du deuxième cas : 0,75498/(0,15894 + 0,75498) = 0,82609.",
+            "step": "D’après la formule de la projection : le point A + t·(B − A) projette son ombre à t·z_B/((1 − t)·z_A + t·z_B) du chemin de A′ à B′, le milieu donc à z_B/(z_A + z_B). Les profondeurs sont z = s·H/ℓ, avec le même facteur pour les trois rayons."
+          }
+        }
+      },
+      "symbols": {
+        "tri_cut": "le côté de la coupe du plan dans la lumière",
+        "tri_side": "le côté des triangles du mur",
+        "tri_d": "de la lampe au plan",
+        "tri_H": "de la lampe au mur",
+        "tri_uv": "les distances des sommets 2 et 3 divisées par celle du sommet 1",
+        "tri_A": "les coefficients de Grunert, à partir des côtés et des angles",
+        "tri_K": "(a² − c²)/b²",
+        "tri_s1": "la distance du sommet 1 à la lampe",
+        "tri_abc": "les côtés du triangle, a = |BC|, b = |CA|, c = |AB|",
+        "tri_angles": "les angles à la lampe entre les rayons",
+        "tri_N": "le nombre de positions",
+        "tri_s": "les distances des sommets à la lampe",
+        "tri_ell": "de la lampe à un sommet du triangle du mur",
+        "tri_theta": "l’angle entre les rayons vers deux sommets",
+        "tri_AB": "deux sommets du triangle",
+        "tri_MQ": "le milieu de AB et son point au quart depuis A",
+        "tri_primes": "leurs ombres",
+        "tri_signed": "segments sur la droite, avec leur signe",
+        "tri_t": "l’ombre du milieu, en part du chemin de A′ à B′",
+        "tri_z": "les profondeurs de A et B devant la lampe",
+        "tri_sAB": "les distances de A et B à la lampe"
+      }
+    }
+  }
+}

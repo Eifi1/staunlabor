@@ -1,0 +1,184 @@
+{
+  "experiments": {
+    "stack": {
+      "at": {
+        "rod": "Plusieurs aimants annulaires sont enfilés sur une tige verticale, un sur deux retourné : des voisins se présentent toujours les mêmes pôles et se repoussent. Seul le plus bas repose sur le socle ; les autres flottent les uns au-dessus des autres – serrés en bas, bien espacés en haut.",
+        "push": "Si l’on appuie sur l’anneau du haut, tous se rapprochent et rebondissent dès qu’on le lâche. Les presser complètement l’un contre l’autre demande une grande force.",
+        "here": "Ici, vous ajoutez des anneaux ou en retirez, appuyez sur celui du haut et choisissez la taille et la force des aimants. Les écarts sont indiqués à côté de la pile ; la page compte les forces entre tous les anneaux, pas seulement entre voisins."
+      },
+      "view_scene": "La pile d’aimants annulaires coupée le long de la tige, avec ses écarts",
+      "view_chart": "La répulsion entre deux anneaux selon leur écart, exacte et comme dipôles ponctuels",
+      "view_trick": "La pile de la page, calculée et comme dipôles ponctuels, côte à côte",
+      "play": {
+        "title": "Empiler des anneaux et appuyer",
+        "hint": "« Ajouter un anneau » en pose un en haut, « Retirer un anneau » enlève celui du haut, « Recommencer » rétablit le départ. Avec le curseur « Pression sur l’anneau du haut », vous appuyez par-dessus. Les écarts sont indiqués à côté de la pile, le plus grand en couleur.",
+        "add": "Ajouter un anneau",
+        "remove": "Retirer un anneau",
+        "again": "Recommencer",
+        "material": "Aimants",
+        "ferrite": "Ferrite",
+        "neodymium": "Néodyme",
+        "push": "Pression sur l’anneau du haut",
+        "push_hint": "À la main, par-dessus, en newtons. Le repère est au poids d’un anneau.",
+        "outer": "Diamètre",
+        "inner": "Trou",
+        "inner_hint": "Sans trou (0 mm), les aimants sont dans un tube au lieu d’une tige. Au plus quatre cinquièmes du diamètre, il reste une paroi de 1 mm.",
+        "thickness": "Épaisseur",
+        "remanence": "Rémanence",
+        "remanence_hint": "La force de l’aimant : ferrite de qualité Y30BH 0,38 à 0,39 T, néodyme N42 1,29 à 1,32 T (supermagnete). Les repères sont à leur milieu.",
+        "largest": "Plus grand écart",
+        "smallest": "Plus petit écart",
+        "ratio": "Plus grand sur plus petit",
+        "dipole_ratio": "Comme dipôles ponctuels",
+        "height": "Hauteur de la pile",
+        "mass": "Masse d’un anneau",
+        "contact": "Répulsion au contact",
+        "scale": "Charge sur l’anneau du bas",
+        "scale_note": "le poids des anneaux qui flottent et la pression",
+        "caption": "La pile coupée le long de la tige, à l’échelle : les parois de chaque anneau, pôles nord en rouge ; à côté, les écarts en mm, le plus grand en couleur.",
+        "status": {
+          "two": "L’anneau du haut flotte à {{gap}} mm au-dessus de celui du bas.",
+          "spread": "Le plus grand est {{large}} : {{large_mm}} mm, {{ratio}} fois {{small}} avec {{small_mm}} mm.",
+          "shut": "Le plus grand est {{large}} avec {{large_mm}} mm ; là où figure 0,0 mm, les anneaux reposent l’un sur l’autre.",
+          "all_shut": "Tous les anneaux reposent les uns sur les autres : la pression est plus forte que la répulsion des aimants.",
+          "places": {
+            "top": "l’écart du haut",
+            "bottom": "l’écart du bas",
+            "n": "l’écart n° {{n}} depuis le bas"
+          }
+        }
+      },
+      "chart": {
+        "caption": "La répulsion entre deux anneaux selon leur écart, la force en échelle logarithmique : calculée exactement (trait) et comme dipôles ponctuels (tirets). Les points sont les écarts de la pile à la charge qu’ils portent, pleins pour le calcul, creux pour les dipôles. Les points pleins sont à côté du trait, parce que les autres anneaux poussent et tirent aussi.",
+        "exact": "exacte",
+        "dipole": "dipôles",
+        "axis_gap": "écart en mm",
+        "axis_force": "force en N"
+      },
+      "trick": {
+        "caption": "La pile de la page, calculée (à gauche) et comme dipôles ponctuels (à droite), à la même échelle ; entre les deux, la charge de chaque écart en poids d’anneau m·g.",
+        "exact": "calculée",
+        "dipole": "dipôles ponctuels"
+      },
+      "sweet": {
+        "trick": "Chaque écart porte les anneaux au-dessus de lui : celui du haut un seul, celui du bas tous les autres. Si les anneaux étaient des dipôles ponctuels, leur force décroîtrait comme la quatrième puissance de la distance entre leurs centres, et une charge quatre fois plus grande ne rapprocherait les centres qu’à 1/√2. Mais les anneaux sont aussi larges que les écarts : de près, leur force croît plus lentement et reste finie au contact.",
+        "numbers": "Pour les cinq anneaux de ferrite de la page, la force ne décroît qu’à la puissance 2,5 entre l’écart du bas et celui du haut. C’est pourquoi l’écart du haut mesure 27,4 mm et celui du bas 13,4 mm : 2,04 fois plus, au lieu de 1,50 fois pour des dipôles ponctuels."
+      },
+      "model": {
+        "intro": "Chaque anneau est aimanté uniformément le long de son axe et garde son aimantation, quoi que fassent les autres. Son champ est alors celui de deux nappes de courant sur ses parois, M ampères par mètre de hauteur, celle de la paroi du trou dans l’autre sens (le modèle d’Ampère ; Wikipédia, « Force between magnets »).",
+        "ring": "L’aimantation est la rémanence divisée par μ₀ ; le moment dipolaire est celle-ci fois le volume, la masse la densité fois le volume.",
+        "force_intro": "Deux anneaux qui se présentent les mêmes pôles se repoussent. Deux boucles de courant s’attirent ou se repoussent selon le sens de leurs courants ; sommées sur la hauteur des deux parois, il reste une intégrale sur l’angle entre deux points des parois. Pour des aimants sans trou, c’est exactement la force que Vokoun, Beleggia, Heller et Šittner (2009) donnent avec des intégrales elliptiques.",
+        "force": "La force entre deux anneaux à un écart h : pour chaque paire de parois, la différence seconde de la fonction P sur l’épaisseur t, pondérée par cos φ et sommée sur l’angle. Positive signifie qu’ils se repoussent.",
+        "dipole_intro": "De loin, chaque aimant ressemble à un dipôle ponctuel de moment m.",
+        "dipole": "Deux dipôles ponctuels sur un même axe se repoussent selon la quatrième puissance de leur distance x, mesurée entre les centres.",
+        "numbers": "L’anneau de la page a 32 mm de diamètre, un trou de 17 mm et 6 mm d’épaisseur, en ferrite de 0,385 T et 5 g/cm³ : il pèse 17,3 g et a un moment de 1,06 A·m². Deux d’entre eux se repoussent au contact avec 17,45 N, 103 fois le poids d’un anneau. Aux écarts de la pile, la force exacte ne vaut qu’un sixième (en bas) à un peu moins de trois huitièmes (en haut) de celle des dipôles ; ce n’est qu’à un mètre l’un de l’autre que les deux concordent à deux pour mille.",
+        "balance_intro": "L’anneau k, compté depuis 0 en bas, est tourné (−1)^k : des voisins se repoussent, ceux qui sont séparés d’un anneau s’attirent, ceux séparés de deux se repoussent de nouveau. En additionnant les équilibres de tous les anneaux au-dessus d’un écart, il reste :",
+        "balance": "Toutes les forces entre un anneau sous l’écart c et un anneau au-dessus portent ensemble le poids des N − 1 − c anneaux au-dessus et la pression P sur celui du haut.",
+        "stack": "Cinq anneaux flottent à 13,4, 14,5, 18,8 et 27,4 mm les uns des autres, la pile a 104,2 mm de haut. L’écart du haut vaut 2,04 fois celui du bas. Comme dipôles ponctuels, ils seraient à 25,2 à 37,8 mm, seulement 1,50 fois.",
+        "more": "À chaque anneau de plus, l’écart du bas se resserre, celui du haut reste presque le même : deux anneaux flottent à 29,6 mm l’un de l’autre, et ensuite l’écart du haut mesure toujours 27,1 à 29,6 mm. Avec trois anneaux, il vaut 1,35 fois celui du bas, avec huit 2,88 fois. Avec huit anneaux, le deuxième écart depuis le bas est le plus petit, d’un cheveu : 9,57 contre 9,58 mm. À travers lui, deux paires d’anneaux séparés d’un anneau s’attirent, à travers celui du bas une seule.",
+        "neodymium": "Des anneaux de néodyme de même taille, avec 1,305 T et 7,5 g/cm³, flottent plus loin les uns des autres, 37,6 à 60,8 mm, et plus régulièrement, 1,62 fois ; là, le dipôle vaut mieux (1,46 fois). Au contact, ils se repoussent avec 200 N.",
+        "push": "Une pression de 1 N sur l’anneau du haut resserre tous les écarts à 7,5 à 9,5 mm, et la pile ne mesure plus que 62,8 mm. À partir de 12,97 N, le deuxième écart depuis le bas se ferme le premier ; à 20 N, tous les anneaux reposent les uns sur les autres.",
+        "scale": "Une balance sous la pile indique le poids de tous les anneaux, même de ceux qui flottent : les quatre du haut appuient sur celui du bas avec 0,679 N, leur poids. C’est ce que montre la démonstration « Weighing a Suspended Magnet » de l’Université Purdue avec deux anneaux."
+      },
+      "computed": {
+        "system": "On cherche les N − 1 écarts. Les équilibres ci-dessus sont la pente d’une énergie, celle des aimants et celle du poids et de la pression : la pile s’immobilise là où elle est la plus petite.",
+        "energy": "L’énergie de la pile : chaque paire d’anneaux avec son énergie W, de signe inversé pour les anneaux qui se présentent les mêmes pôles, plus chaque charge fois son écart.",
+        "newton_intro": "D’abord, la page calcule chaque écart comme si ses deux voisins seuls le portaient : la méthode de Newton pour une équation, tenue dans un encadrement. De là, tous ensemble :",
+        "newton": "Un pas de Newton pour tous les écarts à la fois : la matrice hessienne H, les raideurs entre les écarts, fois le pas donne la pente descendante de l’énergie. Le pas est divisé par deux jusqu’à ce que l’énergie baisse ; un écart qui passerait sous zéro se ferme, et l’anneau repose sur celui du dessous.",
+        "quadrature": "La page somme l’intégrale sur l’angle avec douze points de Gauss–Legendre sur chacun de morceaux quatre fois plus courts à chaque pas vers φ = 0, jusqu’en dessous d’un seizième de l’écart rapporté au rayon : c’est là que l’intégrande change le plus vite, au contact comme un logarithme. Pour des aimants sans trou, cela concorde avec les intégrales elliptiques de Vokoun à neuf chiffres.",
+        "cost": "Pour la pile de la page, cinq pas de Newton suffisent, chacun avec toutes les paires d’anneaux ; il y en a au plus 40. Le navigateur calcule dès que vous changez quelque chose.",
+        "left_out": "Non calculés : le frottement sur la tige et le jeu des anneaux (un vrai anneau bascule et s’appuie contre elle) ; une aimantation inégale, qui compte le plus au contact (Vokoun et ses collègues y ont mesuré 4,9 % de moins que leur calcul) ; la perméabilité des aimants eux-mêmes ; des anneaux différents ; et la façon dont la pile oscille avant de s’immobiliser. Le mouvement quand on pose un anneau est dessiné, pas calculé."
+      },
+      "symbols": {
+        "M": "aimantation",
+        "Br": "rémanence",
+        "mu0": "constante magnétique",
+        "Dd": "diamètre de l’anneau et de son trou",
+        "t": "épaisseur d’un anneau",
+        "V": "volume d’un anneau",
+        "m": "moment dipolaire magnétique d’un anneau",
+        "mR": "masse d’un anneau",
+        "rho": "densité",
+        "F": "répulsion entre deux anneaux qui se présentent les mêmes pôles",
+        "h": "écart entre les faces de deux anneaux",
+        "ab": "rayons des parois : à l’extérieur et au trou",
+        "eps": "+1 pour la paroi extérieure, −1 pour la paroi du trou",
+        "phi": "angle entre deux points des deux parois",
+        "sc": "grandeurs auxiliaires : une distance le long de la tige et le carré d’une distance en travers",
+        "FD": "répulsion entre deux dipôles ponctuels",
+        "x": "distance entre les centres",
+        "N": "nombre d’anneaux",
+        "ijc": "numéros des anneaux et des écarts, depuis 0 en bas",
+        "hij": "écart entre l’anneau i et l’anneau j : les écarts et anneaux entre eux",
+        "g": "accélération de la pesanteur",
+        "P": "pression de la main sur l’anneau du haut",
+        "U": "énergie de la pile",
+        "W": "énergie de deux anneaux tournés dans le même sens",
+        "L": "charge sur l’écart c",
+        "hc": "écart au-dessus de l’anneau c",
+        "H": "matrice hessienne de l’énergie",
+        "dh": "pas de Newton des écarts",
+        "lambda": "part du pas"
+      }
+    },
+    "checks": {
+      "cases": {
+        "stack": {
+          "contact": {
+            "title": "Les aimants de Vokoun au contact : 2,758 N",
+            "setting": "Deux cylindres de néodyme, 3 mm de diamètre et 3 mm de haut, 0,859 MA/m (1,079 T), mêmes pôles l’un contre l’autre.",
+            "reads": "Vokoun, Beleggia, Heller et Šittner donnent sous forme fermée la force entre deux aimants cylindriques identiques au contact, avec des intégrales elliptiques (leur éq. 10) ; pour leurs aimants 2,76 ± 0,04 N.",
+            "why": "Vérifie la force de la page là où elle est la plus difficile à calculer : au contact, l’intégrande sur l’angle change comme un logarithme. À la main, avec la moyenne arithmético-géométrique : 2,758 N."
+          },
+          "measured": {
+            "title": "Mesuré : 2,63 N",
+            "setting": "Deux cylindres de néodyme, 3 mm de diamètre et 3 mm de haut, 0,859 MA/m (1,079 T), mêmes pôles l’un contre l’autre.",
+            "reads": "Vokoun et ses collègues ont séparé deux de ces aimants dans une machine de traction et mesuré 2,63 ± 0,03 N au contact. Aux petits écarts, leurs mesures s’écartaient du calcul de jusqu’à 5 % ; le calcul lui-même est incertain à 1,4 %.",
+            "why": "Confronte le modèle à une mesure : la page donne 2,758 N, 4,9 % de plus que mesuré. Sont permis 6,5 % : les 5 % des auteurs au contact et leurs 1,4 % sur le calcul. Un vrai aimant n’est aimanté uniformément qu’à peu près."
+          },
+          "disc": {
+            "title": "Un disque de ferrite au-dessus d’un autre : 36,22 mm",
+            "setting": "Deux disques de ferrite sans trou, 32 mm de diamètre et 6 mm d’épaisseur, 0,385 T, 5 g/cm³.",
+            "reads": "La formule de Vokoun (éq. 6 et 7) donne la force entre deux aimants cylindriques à tout écart. Dans la démonstration de Purdue, la balance indique le poids de l’anneau qui flotte : la répulsion le porte.",
+            "why": "Vérifie la force et l’équilibre de la page à un écart plus grand que le rayon. À la main : la force de Vokoun égale au poids de 24,1 g, l’écart divisé par deux jusqu’à ce que cela tienne : 36,22 mm.",
+            "step": "Aucune source ne donne l’écart lui-même : elle donne la force, et le disque du haut flotte là où celle-ci porte son poids."
+          },
+          "dipole": {
+            "title": "Comme dipôles 15,90 mm, la page 15,95 mm",
+            "setting": "Deux des cylindres de néodyme de Vokoun, 3 mm de diamètre et de haut, 0,859 MA/m, 7,5 g/cm³, l’un au-dessus de l’autre.",
+            "reads": "De loin, la force entre deux aimants est celle entre deux dipôles, 3μ₀m₁m₂/(2πx⁴), avec le moment m = MV (Wikipédia, « Force between magnets »).",
+            "why": "Vérifie que la page rejoint la force des dipôles là où les aimants sont assez éloignés : celui du haut flotte à plus de cinq diamètres au-dessus de celui du bas. À la main : la force des dipôles égale au poids, x = (3μ₀m²/(2π·m_R·g))^(1/4), moins une hauteur : 15,90 mm ; la page 15,95 mm, 0,3 % de plus. Est permis 1 %.",
+            "step": "Aucune source ne donne l’écart lui-même : la force des dipôles porte le poids, et l’écart est la distance des centres moins une hauteur."
+          },
+          "balance": {
+            "title": "La balance sous cinq anneaux : 0,6793 N",
+            "setting": "La pile de la page : cinq anneaux de ferrite, 32 mm de diamètre avec un trou de 17 mm, 6 mm d’épaisseur, sans pression.",
+            "reads": "Université Purdue, démonstration 6A-02 : un aimant annulaire repose sur une balance, un second flotte au-dessus. La balance indique le poids de l’anneau qui flotte, bien qu’il ne touche rien.",
+            "why": "Vérifie avec quelle exactitude la page résout l’équilibre : les forces des quatre anneaux qui flottent sur celui du bas doivent donner leur poids. À la main : 4 · 5 g/cm³ · π/4 · (32² − 17²) mm² · 6 mm · g = 0,6793 N."
+          }
+        }
+      },
+      "symbols": {
+        "stack_F0": "force entre deux aimants au contact",
+        "stack_Kd": "constante d’énergie magnétostatique μ₀M²/2",
+        "stack_M": "aimantation",
+        "stack_R": "rayon des aimants",
+        "stack_t": "hauteur d’un aimant",
+        "stack_tau": "rapport d’aspect t/(2R)",
+        "stack_l": "grandeurs auxiliaires de la formule",
+        "stack_KE": "intégrales elliptiques complètes de première et de deuxième espèce",
+        "stack_Fm": "force mesurée au contact",
+        "stack_h": "écart entre les deux aimants",
+        "stack_tauzeta": "rapport d’aspect et distance des centres, en rayons",
+        "stack_omega": "grandeurs auxiliaires de la fonction A de Vokoun",
+        "stack_mR": "masse d’un aimant",
+        "stack_m": "moment dipolaire magnétique",
+        "stack_x": "distance entre les centres",
+        "stack_FW": "charge sur l’anneau du bas, qu’indique la balance",
+        "stack_N": "nombre d’anneaux",
+        "stack_rho": "densité de la ferrite",
+        "stack_Dd": "diamètre de l’anneau et de son trou"
+      }
+    }
+  }
+}

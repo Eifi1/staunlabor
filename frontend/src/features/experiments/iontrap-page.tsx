@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/iontrap";
 import { ExhibitFrame } from "./exhibit-frame";
 import { IontrapComputed, IontrapModel, IontrapTrick } from "./iontrap-sections";
 import { EdgeView, SaddleView, TrackChart } from "./iontrap-views";
@@ -62,6 +63,7 @@ export function IontrapPage() {
   return (
     <ExhibitFrame
       exhibit="iontrap"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.iontrap.at.trap")}</p>

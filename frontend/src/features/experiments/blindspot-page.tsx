@@ -9,6 +9,7 @@ import { BlindspotComputed, BlindspotModel, BlindspotTrick } from "./blindspot-s
 import { CardRectangle, TARGETS, TestCard, TopView, fittingSeparationMm, type Target } from "./blindspot-views";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/blindspot";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeldAnswer, useHeld, type Held } from "./held";
 import { PreviewPending } from "./preview-mode";
@@ -60,6 +61,7 @@ export function BlindspotPage() {
   return (
     <ExhibitFrame
       exhibit="blindspot"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.blindspot.at.cross")}</p>

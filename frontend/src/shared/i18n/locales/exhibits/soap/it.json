@@ -1,0 +1,151 @@
+{
+  "experiments": {
+    "soap": {
+      "at": {
+        "water": "In una padella è rimasto del grasso, e l’acqua da sola ci scivola sopra. Una goccia di detersivo per i piatti cambia tutto.",
+        "soap": "Una molecola di sapone è due cose insieme: la sua testa ama l’acqua, la sua lunga coda di carbonio la evita e ama il grasso. Faccia scorrere sapone nell’acqua e osservi dove vanno le code.",
+        "window": "Si vede un minuscolo pezzo d’acqua, largo 40 milionesimi di millimetro, con una goccia di grasso sul bordo sinistro. Il sapone è qui il sodio dodecilsolfato, in breve SDS, che si trova anche nello shampoo e nel dentifricio: se ne hanno buone misure. Tutto è calcolato, non filmato."
+      },
+      "view_scene": "Un pezzo d’acqua con molecole di sapone singole e palline di sapone; sul bordo sinistro una goccia di grasso",
+      "view_split": "Quanto sapone nuota da solo e quanto è in palline, in funzione di tutto il sapone nell’acqua",
+      "view_tail": "Il limite da cui si formano palline in funzione della lunghezza della coda, con sei valori misurati",
+      "scene": {
+        "grease": "grasso"
+      },
+      "split": {
+        "axis": "sapone nell’acqua, mmol/L",
+        "singles": "singole",
+        "balls": "in palline",
+        "limit": "limite",
+        "caption": "Verso destra tutto il sapone, verso l’alto dove si trova. I due punti sono la Sua miscela, la linea tratteggiata è il limite."
+      },
+      "tail": {
+        "axis": "atomi di carbonio nella coda",
+        "limit": "limite, mmol/L",
+        "caption": "Più lunga è la coda, meno sapone serve per formare palline. La linea è la regola della pagina, tracciata per i tre punti pieni; i tre anelli non li conosceva. L’asse a sinistra procede di dieci volte in dieci volte."
+      },
+      "play": {
+        "title": "Sapone nell’acqua",
+        "hint": "Faccia scorrere il sapone o sposti il cursore. Prima ce n’è soltanto di più, poi qualcosa cambia. Dopo, allunghi la coda.",
+        "to_limit": "Fino al limite",
+        "total": "Sapone nell’acqua",
+        "total_hint": "3,5 mmol/L di SDS sono circa 1 grammo in un litro d’acqua. Il segno è il limite.",
+        "tail": "Atomi di carbonio nella coda",
+        "tail_hint": "L’SDS ne ha 12. Con ognuno in più, la coda ama ancora meno l’acqua.",
+        "caption": "Un pezzo d’acqua largo 40 nm, alto 24 nm e profondo 8 nm, in scala; le palline sono tagliate a metà. È disegnato tanto sapone quanto ce n’è in media, arrotondato a molecole e palline intere. Quanto si posa sulla goccia di grasso è solo accennato.",
+        "singles_tile": "Molecole singole",
+        "inside_tile": "Sapone in palline",
+        "limit_tile": "Limite",
+        "ball_tile": "Molecole in una pallina",
+        "soap_tile": "Sapone nell’acqua",
+        "grease_tile": "Grasso nelle palline, al massimo circa",
+        "grease_note": "con due molecole di grasso per pallina",
+        "grease_note_other": "con due molecole di grasso per pallina, misurato solo per 12",
+        "status": {
+          "water": "Acqua da sola: il grasso resta una goccia sul bordo, niente lo raccoglie.",
+          "below": "Tutti i {{total}} mmol/L nuotano da soli. Le palline ci sono solo da circa {{limit}} mmol/L in poi.",
+          "limit": "Qui, a {{limit}} mmol/L, c’è il limite: solo il {{share}} % del sapone è già in palline. Aggiungendone altro, presto quasi tutto andrà nelle palline.",
+          "forming": "Si formano palline: contengono il {{share}} % del sapone, {{singles}} mmol/L nuotano da soli.",
+          "balls": "Solo {{singles}} mmol/L nuotano ancora da soli, {{inside}} sono in palline. Più sapone ora vuol dire quasi soltanto più palline.",
+          "unseen": "Nel pezzo d’acqua disegnato non ce n’è ancora in media nemmeno mezza."
+        }
+      },
+      "model": {
+        "intro": "Le molecole d’acqua si tengono l’una all’altra. Il grasso non può competere e viene spinto fuori; per questo grasso e acqua restano separati. Alla coda del sapone succede come al grasso. Ma la sua testa porta una carica, e l’acqua la trattiene. Così il sapone resta nell’acqua, e le code cercano un posto senz’acqua: sul grasso, in superficie o fra loro, dentro una pallina. Una pallina così si chiama micella.",
+        "balance": "Tutto il sapone è quello singolo più quello nelle palline. Le palline si formano e si disfano di continuo. Poiché per una pallina devono incontrarsi n molecole, il numero di palline cresce con la potenza n-esima delle molecole singole.",
+        "constant": "Così K è legata al limite, la concentrazione micellare critica. Come limite vale il punto in cui la curva piega più bruscamente.",
+        "balance_numbers": "Con 50 mmol/L di SDS, in questo modello 9,1 nuotano da soli e 40,9 sono in palline. Con il doppio del sapone sono 9,2 e 90,8.",
+        "rule": "Con ogni atomo di carbonio nella coda il limite cala dello stesso fattore. In un grafico che procede di dieci volte in dieci volte è una retta.",
+        "rule_numbers": "A 25 °C sono stati misurati 32,7, 8,16 e 2,05 mmol/L per 10, 12 e 14 atomi di carbonio. La retta è tracciata per questi tre e dice: un atomo di carbonio in più, e basta metà del sapone. Altri tre valori della stessa raccolta, 9 e 11 a 21 °C e 8 a 30 °C, li coglie entro il 3 %.",
+        "size": "Tante code riempiono una pallina il cui centro è appena raggiunto da una coda distesa. l è la sua lunghezza, v il suo volume.",
+        "size_numbers": "Per l’SDS fanno 56 molecole. La cifra corrente è circa 62. Una micella vera non è quindi una pallina così ordinata come quella disegnata.",
+        "sheets": "Se una testa ha due code, queste diventano troppo grosse per una pallina. Se la testa non richiede più spazio, queste molecole si dispongono insieme in un doppio strato, con le code verso l’interno. Di uno strato così è fatta la pelle di ogni cellula.",
+        "grease": "Tanto grasso sta nelle palline: h molecole in ciascuna.",
+        "grease_numbers": "Si è misurato con l’esadecano, un olio fatto di catene di 16 atomi di carbonio. Come media approssimativa si prendono due molecole per pallina. Riportate alle palline di questa pagina, quattro miscele misurate danno da 0,7 a 2,1. Con due molecole, un litro con 50 mmol/L di SDS, cioè 14,4 g, porta al massimo 0,33 g di olio, e ogni grammo di olio in più richiede 36 g di SDS.",
+        "washing": "Nelle palline sparisce quindi soltanto poco. Anche nel bucato la maggior parte dello sporco non se ne va disciolta, ma come particelle solide o goccioline. Anche lì il sapone aiuta: si posa sul grasso con le code in avanti, come a sinistra nel disegno, e le teste guardano verso l’acqua. Questo comincia già sotto il limite e sopra aumenta appena.",
+        "proper": "Il sapone vero e proprio ha un’altra testa. Con 12 atomi di carbonio il suo limite è a 24,4 mmol/L, tre volte quello dell’SDS. Nell’acqua dura si unisce al calcio in un sapone di calcio bianco. I detersivi sintetici soffrono meno l’acqua dura."
+      },
+      "computed": {
+        "system": "Qui nulla procede a piccoli passi di tempo. A ogni quantità di sapone corrisponde un’equazione con un’incognita: quanto ne nuota da solo.",
+        "root": "A sinistra dell’ultimo segno meno c’è il logaritmo del sapone in palline, a destra il logaritmo di ciò che resta oltre a quello singolo. I due devono essere uguali. I logaritmi servono perché altrimenti le potenze di 56 diventano troppo grandi o troppo piccole per il computer.",
+        "solved": "F cresce con s, perciò c’è esattamente una soluzione. La si trova dimezzando: il computer prende il punto a metà fra zero e tutto il sapone, vede dal segno da che parte sta la soluzione e dimezza ancora, 60 volte.",
+        "drawn": "Dal risultato segue quante molecole e palline ci sono nel pezzo d’acqua disegnato: 1 mmol/L sono lì 4,6 molecole. Dove nuotano è scelto liberamente.",
+        "left_out": "È tralasciata la carica delle teste, e con essa il sale: il sale da cucina nell’acqua abbassa il limite. È tralasciato anche che le palline non sono tutte uguali, che le code lunghe possono formare bastoncini, che una pallina con del grasso dentro si gonfia e che la temperatura ha la sua parte. E il tempo: nella misura con l’olio gli si sono date 700 ore per entrare nelle palline."
+      },
+      "sweet": {
+        "trick": "L’acqua si tiene all’acqua e non lascia entrare il grasso. Per questo l’acqua da sola non toglie il grasso. Il sapone sta da tutte e due le parti, ma una coda sola non ha dove nascondersi, e anche poche insieme lasciano avvicinare ancora troppa acqua. Solo a decine formano una pallina in cui le code sono fra loro, e il grasso con loro. Nel lavaggio, però, nelle palline sparisce solo poco. La maggior parte dello sporco se ne va come particelle o goccioline, e anche lì il sapone aiuta.",
+        "power": "Per questo c’è un limite. Per una pallina di 56 molecole conta la 56-esima potenza: se le molecole singole fossero un decimo in più, ci sarebbero circa 200 volte più palline. Sotto il limite, quindi, non ce n’è quasi nessuna. Sopra, quasi tutto quello che si aggiunge va nelle palline, e il numero di molecole singole quasi si ferma.",
+        "tail": "Quanto una coda evita l’acqua lo dice la sua lunghezza: ogni atomo di carbonio in più dimezza il sapone che serve per le prime palline. Da 10 a 14 il limite cala a un sedicesimo."
+      },
+      "symbols": {
+        "C": "tutto il sapone nell’acqua",
+        "s": "sapone che nuota da solo",
+        "m": "palline",
+        "n": "molecole in una pallina",
+        "K": "costante di equilibrio delle palline",
+        "cmc": "limite da cui si formano palline",
+        "N": "atomi di carbonio nella coda",
+        "l": "lunghezza della coda distesa",
+        "v": "volume di una coda",
+        "G": "grasso nelle palline",
+        "h": "molecole di grasso in una pallina, circa 2",
+        "MF": "massa molare del grasso, 226,4 per l’esadecano",
+        "F": "funzione di cui si cerca lo zero"
+      }
+    },
+    "checks": {
+      "cases": {
+        "soap": {
+          "eleven": {
+            "title": "Undici atomi di carbonio, ignoti alla regola",
+            "setting": "Coda di 11 atomi di carbonio, 16 mmol/L di sapone.",
+            "reads": "Mukerjee e Mysels, raccolta dell’ufficio americano delle norme del 1971: 0,0160 mol/L a 21 °C, misurato con la torbidità.",
+            "why": "Verifica la regola dove non è stata adattata. L’elenco ha anche 14,2, dalla tensione superficiale. 16,0 sta il 13 % sopra, e di tanto può scostarsi la pagina."
+          },
+          "sds": {
+            "title": "SDS: il limite a 8,2",
+            "setting": "Coda di 12 atomi di carbonio, 8,2 mmol/L di sapone.",
+            "reads": "Mukerjee e Mysels: 0,0082 mol/L a 25 °C, la loro misura meglio valutata per l’SDS.",
+            "why": "Verifica il limite dell’SDS. La regola è adattata a un altro valore dello stesso elenco, 8,16. I valori scelti dell’elenco vanno da 8,06 a 8,4."
+          },
+          "singles": {
+            "title": "Sei volte il sapone, appena più singole",
+            "setting": "SDS, 50 mmol/L.",
+            "reads": "Wikipedia: tutto il sapone è quello singolo più n volte le palline, e le palline crescono con la potenza n-esima di quello singolo. K segue dal limite.",
+            "why": "Verifica l’equilibrio: di 50 mmol/L, 9,1 nuotano da soli. A mano si rimette la formula in se stessa più volte; la pagina dimezza."
+          },
+          "ball": {
+            "title": "56 in una pallina, circa 62 secondo la cifra corrente",
+            "setting": "SDS, 20 mmol/L.",
+            "reads": "Wikipedia: per l’SDS si assumono circa 62 molecole per micella. Nagarajan: una pallina piena contiene al massimo 4πl³/3v code.",
+            "why": "Verifica la grandezza della pallina con la cifra corrente. La pagina calcola con la pallina piena e resta il 10 % sotto; è ammesso il 12 %."
+          },
+          "grease": {
+            "title": "Olio in SDS al tre per cento",
+            "setting": "SDS, 104 mmol/L, cioè 30 g in un litro.",
+            "reads": "Rahn-Chique e colleghi, da Ariyaprakai e Dungan: l’SDS al 3 % in peso prende in 700 ore lo 0,067 % di esadecano, cioè 0,67 g/L.",
+            "why": "Verifica le due molecole di grasso per pallina. Qui la pagina è il 14 % troppo in alto. In miscele più diluite va peggio: all’1 % calcola il triplo di quanto misurato. Due è una media approssimativa."
+          },
+          "price": {
+            "title": "36 grammi di sapone per un grammo di olio",
+            "setting": "SDS, 100 mmol/L, a confronto con 50.",
+            "reads": "Rahn-Chique e colleghi: in media circa due molecole di esadecano per micella. Nagarajan: al massimo 4πl³/3v code in una pallina, 56 per l’SDS.",
+            "why": "Verifica quanto sapone richiede ogni grammo di olio in più. Esatto a meno degli arrotondamenti.",
+            "step": "Per una molecola di olio ci sono 56/2 = 28 molecole di SDS. L’SDS pesa 288,38 g/mol, l’esadecano 226,448 g/mol. Il rapporto delle masse è 28·288,38/226,448."
+          }
+        }
+      },
+      "symbols": {
+        "soap_cmc": "limite da cui si formano palline",
+        "soap_s": "sapone che nuota da solo",
+        "soap_C": "tutto il sapone nell’acqua, 50 mmol/L",
+        "soap_n": "molecole in una pallina, 56",
+        "soap_K": "costante di equilibrio delle palline, dal limite",
+        "soap_nm": "molecole in una micella, misurate",
+        "soap_G": "olio nell’acqua",
+        "soap_mS": "massa del sapone",
+        "soap_mF": "massa dell’olio"
+      }
+    }
+  }
+}

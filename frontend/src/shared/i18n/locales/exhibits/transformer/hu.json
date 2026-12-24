@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "transformer": {
+      "at": {
+        "coils": "Egy vasgyűrűn két tekercs ül szigetelt rézdrótból. A bal oldalira 6 V van kapcsolva, a jobb oldalin egy kis lámpa függ. Semmilyen drót nem köti össze a kettőt, a lámpa mégis világít.",
+        "you": "Ön választja meg, hány menetes a két tekercs, elhúzhatja a vas jobb felét, vagy a váltakozó feszültség helyett elemet köthet a bal oldalra.",
+        "history": "Michael Faraday 1831-ben tekercselt ilyen gyűrűt: nagyjából 15 cm széles volt, 22 mm vastag vasból. Amikor az egyik oldalra telepet kapcsolt, a másikon kilendült a műszere mutatója, és hamar újra megnyugodott. Amikor lekapcsolta, még egyszer kilendült, az ellenkező irányba."
+      },
+      "view_scene": "Vasgyűrű két tekerccsel, bal oldalt a feszültségforrás, jobb oldalt a lámpa, a vasban a mágneses fluxus",
+      "view_chart": "A lámpa feszültsége a jobb oldali tekercs menetszámának függvényében",
+      "view_trick": "A mágneses fluxus és a lámpa feszültsége az időben, bal oldalt váltóárammal, jobb oldalt elemmel",
+      "play": {
+        "title": "Áramot küldeni a vason át",
+        "hint": "Változtassa meg a meneteket, húzza szét a vasat, aztán kapcsolja rá az elemet.",
+        "caption": "A vasban a színes sáv a mágneses fluxus: a nyilak az irányát mutatják, a vastagsága az erősségét, de nem méretarányosan. A váltóáram itt 100-szor, az elem 10-szer lassabban jár a valóságosnál. Váltóáramnál a feszültségek és az áramok effektív értékek. A meneteknek csak egy része van megrajzolva.",
+        "source": "A bal oldali tekercsen",
+        "alternating": "Váltóáram",
+        "battery": "Elem",
+        "alternating_long": "6 V, 50 Hz",
+        "battery_long": "Elem, 6 V",
+        "lamp": "Lámpa",
+        "turns": "{{n}} menet",
+        "time": "Idő: {{ms}} ms",
+        "n1": "Menetek bal oldalt",
+        "n1_hint": "A feszültségforrásra kötött tekercs.",
+        "n2": "Menetek jobb oldalt",
+        "n2_hint": "A lámpa tekercse. A menetek szerint a feszültség csökken, ha itt kevesebb a menet, mint bal oldalt, és nő, ha több. A rés vagy a kis ellenállású lámpa lejjebb húzza.",
+        "gap": "Rés a vasban",
+        "gap_hint": "Ennyire van elhúzva a gyűrű jobb fele. A rés kétszer van meg, fent és lent.",
+        "load": "A lámpa ellenállása",
+        "load_hint": "Minél kisebb az ellenállás, annál több áramot vesz fel a lámpa.",
+        "lamp_v": "A lámpa feszültsége",
+        "promised_v": "Csak a menetek szerint",
+        "i1": "Áram bal oldalt",
+        "i2": "Áram jobb oldalt",
+        "lamp_w": "A lámpa teljesítménye",
+        "share": "Ennyi érkezik meg",
+        "coupling": "Csatolás",
+        "flux": "Legnagyobb mágneses fluxus",
+        "flash": "Lámpa, legfeljebb",
+        "fade": "Esés 37%-ra",
+        "end_a": "Áram bal oldalt a végén",
+        "end_w": "Hő bal oldalt a végén",
+        "end_flux": "Mágneses fluxus a végén",
+        "status": {
+          "mains": "Bal oldalt {{n1}} menet, jobb oldalt {{n2}}: a 6 V-ból a lámpán {{lamp}} V lesz. A forrás teljesítményének {{share}}%-a jut el hozzá.",
+          "flash": "Az elem be van kapcsolva, a mágneses fluxus nő. A lámpa rövid ideig kap feszültséget, legfeljebb {{flash}} V-ot.",
+          "still": "A mágneses fluxus már alig változik, és a lámpa szinte semmi feszültséget nem kap. Bal oldalt a végén {{current}} A folyik, és a {{heat}} W csak a drótot fűti."
+        }
+      },
+      "chart": {
+        "caption": "A lámpa feszültsége váltóárammal, ha csak a jobb oldali tekercs változik. Szaggatottan az, amit a menetek önmagukban ígérnek; az alatta futó vonal az Ön lámpájára és résére érvényes.",
+        "promised": "csak a menetek szerint",
+        "lamp": "ezzel a lámpával",
+        "axis_volts": "feszültség, V",
+        "axis_turns": "menetek jobb oldalt"
+      },
+      "sweet": {
+        "trick": "Az áram egyáltalán nem jut át. Egy változás jut át: a bal oldali áram mágnesezi a vasat, és csak amíg ez a mágneses fluxus változik, addig keletkezik a jobb oldali tekercsben feszültség, amely ott saját áramot hajt.",
+        "caption": "Fent a mágneses fluxus a vasban, lent a lámpa feszültsége, az oldal kezdő tekercseivel. A lámpa nem a fluxust követi, hanem annak meredekségét. A bal és a jobb oldali skála különböző.",
+        "flux": "mágneses fluxus, µWb",
+        "volts": "lámpa, V",
+        "strong": "Ehhez a fluxusnak nem kell erősnek lennie. Ebben a modellben az elem 48-szor olyan erőssé teszi, mint a váltakozó feszültség, 2094 µWb-re a 43 helyett. A lámpa a felvillanás után mégis sötét marad, mert a fluxus nem változik. A váltakozó feszültség másodpercenként 100-szor megfordítja.",
+        "grid": "És mivel minden meneten ugyanaz a fluxus halad át, minden menetnek ugyanakkora a feszültsége. Ha a jobb oldali tekercsnek több menete van, mint a balnak, jobb oldalt nagyobb a feszültség, viszont ott ugyanolyan arányban kevesebb áram folyik, mint bal oldalt. Így vált feszültséget az áram a hálózatban; hogy miért kell ezt tennie, azt a „Miért kell az áramnak olyan magasra mennie” mutatja meg."
+      },
+      "model": {
+        "intro": "A mágneses fluxus azt mondja meg, mennyi mágneses tér halad át egy meneten. Faraday rájött: feszültség akkor keletkezik, amikor ez változik.",
+        "faraday": "Minden menet feszültsége akkora, amilyen gyorsan a rajta áthaladó fluxus változik. Egy tekercsben a menetek egymás után következnek, ezért a feszültségeik összeadódnak. Ha a fluxus nem változik, a feszültség nulla.",
+        "ratio_intro": "A vasgyűrű szinte az egész fluxust átvezeti mindkét tekercsen. Így mindkettőben ugyanakkora a menetenkénti feszültség.",
+        "ratio": "A feszültségek úgy aránylanak egymáshoz, mint a menetszámok, az áramok fordítva. Pontosan ez csak veszteség nélkül igaz: akkor a teljesítmény, a feszültség és az áram szorzata, mindkét oldalon ugyanakkora.",
+        "ratio_numbers": "600 és 1200 menet 12 V-ot ígér. Az oldalon 11,4 V lesz, mert mindkét tekercs drótjának van ellenállása, és a fluxus kis része elkerüli a másik tekercset. Egy 1000 helyett 100 Ω-os lámpa több áramot vesz fel, és 8,2 V-ra húzza le a feszültséget.",
+        "seen_intro": "Mit vesz észre a forrás a lámpából? A jobb oldali áram gyengíti a fluxust, és bal oldalt azonnal annyival több áram folyik, hogy a fluxus szinte ugyanakkora marad. A forrás számára olyan, mintha a lámpa közvetlenül rá volna kötve, csak más ellenállással.",
+        "seen": "Az ellenállás a menetszámok arányának négyzetével jelenik meg. Egy 1000 Ω-os lámpa kétszer annyi menet mögött úgy hat, mint 250 Ω.",
+        "iron_intro": "És mire való a vas? Ugyanaz az áram sokkal több fluxust kelt benne, mint a levegőben, és a vas átvezeti a másik tekercshez.",
+        "iron": "Ennyi az amperenkénti fluxus, amelyen két egyedüli menet osztozik. A nevezőben a fluxus útja áll: a vasban megtett rész csak ezredannyit számít, a két rés teljes egészében.",
+        "iron_numbers": "Két 1 mm-es rés annyira akadályozza a fluxust, mint 2 m ebből a vasból. 20 mm-nél a lámpa még 5,7 V-ot kap. Közben a bal oldali tekercsnek sokkal több áram kell a fluxushoz, 26 helyett 517 mA. A lámpához ekkor a teljesítménynek csak 1,7%-a jut el; szinte az egész maradék a bal oldali drótot fűti.",
+        "real": "A változó fluxus magában a vasban is áramokat hajt, és ezek fűtik. Ezért készülnek az igazi vasmagok vékony, egymástól elszigetelt lemezekből. Az elosztóhálózat szokásos transzformátorai a teljesítmény 98–99%-át adják tovább. Ennek az oldalnak a tekercsei 95%-ot érnek el, és ebben a vas melegedése nincs benne. Hogy mit művelnek az ilyen áramok egy fémgyűrűben, azt „Az ugráló gyűrű” mutatja meg.",
+        "charging": "A vezeték nélküli töltés ugyanígy működik, csak zárt vasgyűrű nélkül: egy tekercs a töltőben, egy a telefonban, köztük egy rés. A fluxus lehet gyenge, ha gyorsan változik. A Qi szabvány szerinti töltők jellemzően 87 és 205 kHz között dolgoznak. 100 kHz-en ugyanahhoz a menetenkénti feszültséghez csak a kétezred része kell annak a fluxusnak, amely 50 Hz-en szükséges."
+      },
+      "computed": {
+        "system": "Bal és jobb oldalt egy-egy áramkör van. Csak a közös fluxus csatolja össze őket. Az áram fölötti pont a másodpercenkénti változását jelenti.",
+        "circuits": "Fent a bal oldali tekercs: a forrás feszültsége fedezi a drót ellenállását és a fluxus változását. Lent a jobb oldali: ami balról áthat, az hajtja az áramot a dróton és a lámpán át.",
+        "solved": "Mindkét egyenlet lineáris, és a megoldás pontos, időlépések nélkül. Váltakozó feszültséggel mindkét áram 50 Hz-cel leng; a nagyságukat és a késésüket egy-egy komplex szám adja meg. Elemmel két lecsengő exponenciális függvény összegei. Az oldalon a lámpa 0,65 ms után a legfényesebb, azután a feszültsége 0,22 másodpercenként 37%-ra esik.",
+        "left_out": "Kihagyva: hogy a vas nem mágnesezhető korlátlanul (elemmel 1,3 tesla, a transzformátorvas nagyjából 1,6-tól telítődik), és már előtte is egyenetlenül válaszol; a vasban keletkező hő; hogy a fluxus a résnél szétterül; hogy a lámpa ellenállása melegedve változik; az elem lekapcsolása. A 6 V-ot, a gyűrű méreteit, az 1000-es permeabilitását, a drótot és a levegőn át haladó fluxust ez az oldal választotta."
+      },
+      "symbols": {
+        "U": "a tekercs feszültsége",
+        "N": "menetszám",
+        "Phi": "mágneses fluxus egy meneten át",
+        "t": "idő",
+        "U12": "feszültség bal és jobb oldalt",
+        "N12": "menetek bal és jobb oldalt",
+        "I12": "áram bal és jobb oldalt",
+        "Rs": "az ellenállás, amelyet a forrás érez",
+        "R": "a lámpa ellenállása",
+        "Lambda": "közös fluxus amperenként, oldalanként egy menetre",
+        "mu0": "mágneses állandó",
+        "A": "a vas keresztmetszete, itt 16 cm²",
+        "l": "út a vasban, itt 48 cm",
+        "mur": "a vas relatív permeabilitása, itt 1000",
+        "g": "egy rés szélessége",
+        "Us": "a forrás feszültsége",
+        "i12": "áram bal és jobb oldalt ebben a pillanatban",
+        "R12": "a drót ellenállása bal és jobb oldalt",
+        "L12": "a bal és a jobb oldali tekercs induktivitása",
+        "M": "a két tekercs kölcsönös induktivitása"
+      }
+    },
+    "checks": {
+      "cases": {
+        "transformer": {
+          "pole": {
+            "title": "Ötvened annyi menet: 12 kV-ról 240 V-ra",
+            "setting": "Bal oldalt 1000 menet, jobb oldalt 20, a lámpa 10 000 Ω-os.",
+            "reads": "Egy oszlopon lévő transzformátor 12 kV-ról 240 V-ra csökkenti a feszültséget. Az első tekercsének 50-szer annyi menete van, mint a másodiknak.",
+            "why": "A feszültségek arányát ellenőrzi. Az oldal 50,4-et ad, mert a fluxus kis része elkerüli a jobb oldali tekercset."
+          },
+          "currents": {
+            "title": "Kétszeres feszültség, fele áram",
+            "setting": "Bal oldalt 600 menet, jobb oldalt 1200, a lámpa 100 Ω-os.",
+            "reads": "Ha a feszültséget feltranszformáljuk, az áram csökken, és fordítva.",
+            "why": "Az áramok arányát ellenőrzi: bal oldalt 2-szer annyi, mint jobb oldalt. Az oldal 2,02-t ad, mert a bal oldali tekercsnek még egy kevés áram kell a vas mágnesezéséhez."
+          },
+          "seen": {
+            "title": "Amit a forrás érez: 0,144 W",
+            "setting": "Az oldal kezdő tekercsei az 1000 Ω-os lámpával.",
+            "reads": "Az első tekercs felől nézve a terhelés ellenállása a második oldali ellenállása szorozva a menetszámok arányának négyzetével.",
+            "why": "A forrás által leadott teljesítményt ellenőrzi. Kézzel: (6 V)² / 250 Ω = 0,144 W. Az oldalon 0,137 W, mert a tekercsek drótja is az áramkörben van."
+          },
+          "emf": {
+            "title": "Ennyi fluxus kell 6 V-hoz: 45 µWb",
+            "setting": "Mindkét oldalon 600 menet, a lámpa 10 000 Ω-os.",
+            "reads": "Ha a fluxus szinuszosan leng, a feszültség effektív értéke 4,44-szer a frekvencia, a menetszám és a fluxus csúcsértékének szorzata.",
+            "why": "A mágneses fluxust ellenőrzi. Kézzel: 6 V / (4,44 · 50 Hz · 600) = 45,0 µWb. Az oldalon 44,7 µWb van, mert a 6 V egy részét a drót veszi el."
+          },
+          "idle": {
+            "title": "1 mm-es réssel: 63 mA üresjáratban",
+            "setting": "Mindkét oldalon 600 menet, a vas 1 mm-re széthúzva, a lámpa 10 000 Ω-os.",
+            "reads": "Egy darab mágneses ellenállása a hossza osztva a permeabilitás és a keresztmetszet szorzatával.",
+            "why": "Azt az áramot ellenőrzi, amely a bal oldali tekercsnek csak a fluxushoz kell. Kézzel: 62,9 mA.",
+            "step": "A vas és a rések mágneses ellenállása összeadódik. A reciproka, hozzáadva a levegőn át haladó fluxust, adja a bal oldali tekercs induktivitását, abból pedig 6 V-nál és 50 Hz-nél az áram következik."
+          },
+          "flash": {
+            "title": "Az elem felvillanása: legfeljebb 11,4 V",
+            "setting": "Az oldal kezdő tekercsei, 0,65 ms-mal az elem bekapcsolása után: ekkor a legnagyobb a lámpa feszültsége.",
+            "reads": "Faraday látta, hogy a mutató az érintkezéskor kilendül. Amíg a telep rákapcsolva maradt, a mutató hamar megnyugodott, mintha közömbös volna számára az elrendezés.",
+            "why": "A felvillanás képletét ellenőrzi más úton: a két áramkört 5 mikroszekundumos lépésekben számolja végig.",
+            "step": "A két egyenletből kifejezzük az áramok változását. Minden kis lépésben az áramok ennek a változásnak és a lépés hosszának a szorzatával módosulnak."
+          }
+        }
+      },
+      "symbols": {
+        "transformer_U12": "feszültség bal és jobb oldalt",
+        "transformer_N12": "menetek bal és jobb oldalt",
+        "transformer_I12": "áram bal és jobb oldalt",
+        "transformer_P": "a forrás teljesítménye",
+        "transformer_U1": "a forrás feszültsége",
+        "transformer_R": "a lámpa ellenállása",
+        "transformer_Phi": "a mágneses fluxus csúcsértéke",
+        "transformer_f": "frekvencia",
+        "transformer_N1": "menetek bal oldalt",
+        "transformer_I1": "áram bal oldalt",
+        "transformer_R1": "a bal oldali drót ellenállása",
+        "transformer_L1": "a bal oldali tekercs induktivitása",
+        "transformer_mu0": "mágneses állandó",
+        "transformer_A": "a vas keresztmetszete",
+        "transformer_l": "út a vasban",
+        "transformer_mur": "a vas relatív permeabilitása",
+        "transformer_g": "egy rés szélessége",
+        "transformer_Ls": "egy menet fluxusa a levegőn át, amperenként",
+        "transformer_i12": "áram bal és jobb oldalt ebben a pillanatban",
+        "transformer_u12": "az ellenállás után megmaradó feszültség bal és jobb oldalt",
+        "transformer_L12": "a bal és a jobb oldali tekercs induktivitása",
+        "transformer_M": "a két tekercs kölcsönös induktivitása",
+        "transformer_dt": "egy lépés hossza"
+      }
+    }
+  }
+}

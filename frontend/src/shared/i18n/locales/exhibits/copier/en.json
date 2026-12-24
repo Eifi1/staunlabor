@@ -1,0 +1,182 @@
+{
+  "experiments": {
+    "copier": {
+      "at": {
+        "drum": "A photocopier has no printing plate. Inside the classic, analogue machine shown here turns a drum with a thin layer that holds electric charge in the dark and lets it go in the light. The sheet on the glass is lit, its picture falls on the drum, and afterwards the drum is dusted with toner, a fine black powder.",
+        "page": "Here you make copies with a computed drum. You decide how strongly it is charged and how bright the lamp is, and see why a copy comes out pale, grey or black."
+      },
+      "view_scene": "Three pictures side by side: the original, the drum, on which charge stays only under the dark parts, and the copy made of black grains",
+      "view_chart": "The drum’s voltage over the light: a curve falls to zero, on it four dots for black, dark grey, light grey and white, and the bias as a dashed line",
+      "view_trick": "A cut through the drum: on the left, in the dark, charge sits on the layer and holds grains; on the right light falls in, and the layer is empty",
+      "scene": {
+        "original": "Original",
+        "drum": "Charge on the drum",
+        "copy": "Copy"
+      },
+      "chart": {
+        "axis": "voltage of the drum, V",
+        "foot": "light up to",
+        "dust": "dust sticks here",
+        "bias": "bias",
+        "black": "black",
+        "dark": "dark grey",
+        "pale": "light grey",
+        "white": "white",
+        "caption": "The light takes the voltage down along the curve. Each tone of the original stops where its light runs out; above the bias (shaded) it draws dust."
+      },
+      "play": {
+        "title": "Make a copy",
+        "hint": "Change the light and the charge until white is white and black is black. Then try it with the steps of grey.",
+        "caption": "The bar of light wipes the charge off the drum behind it, then the dust follows. The grains are drawn much larger than they are. On a real drum the picture is mirror-reversed.",
+        "picture": "Original",
+        "picture_house": "House",
+        "picture_steps": "Greys",
+        "picture_ball": "Ball",
+        "light": "Light",
+        "light_hint": "So much falls on the drum where the original is white. Black throws back a twentieth of it, the two greys 40 and 70 % (assumed).",
+        "charge": "Charge on the drum",
+        "charge_hint": "As its voltage in the dark. More charge takes more light to wipe off.",
+        "bias": "Bias",
+        "bias_hint": "A voltage on the roller that brings the toner. Only what the drum has above it draws dust. So a remnant of charge does not turn the paper grey.",
+        "layer": "Thickness of the layer",
+        "layer_hint": "The light-sensitive layer on the drum. A thicker one reaches the same voltage with less charge, so less light is enough.",
+        "black_v": "Drum under black",
+        "white_v": "Drum under white",
+        "grains": "Grains per mm² in the black",
+        "covered": "Paper covered in the black",
+        "clean": "Light for a clean white",
+        "clean_never": "clean even without light",
+        "yield": "Charges per 100 photons, at the start",
+        "status": {
+          "light": "The light travels over the sheet. Where that is white, the charge leaves the drum.",
+          "dust": "Dust settles where charge is left, and the paper takes it over.",
+          "clean": "Black kept {{black}} V and is {{covered}} % covered with dust, white is clean. The light grey has vanished.",
+          "greys": "Black kept {{black}} V and is {{covered}} % covered with dust, white is clean. Both greys draw dust too.",
+          "bright": "Black is {{covered}} % covered and white is clean, but both greys have vanished: the light left them too little charge.",
+          "weak": "White is clean, but black kept only {{black}} V, too little for a full layer of dust. The copy is pale, {{covered}} % covered.",
+          "veil": "White kept {{white}} V, more than the bias: a grey veil lies over the sheet.",
+          "same": "White draws as much dust as black: nothing is left of the picture.",
+          "blank": "Black kept {{black}} V, no more than the bias: no dust sticks, the sheet stays empty."
+        }
+      },
+      "model": {
+        "intro": "In the dark the layer on the drum is an insulator: charge sprayed on it stays. A photon that it swallows can set a charge free, and that wipes out one on the surface.",
+        "light": "How fast the voltage V falls with the light X. The stronger the field V/d in the layer, the more photons take a charge away. The power 0.4 was measured in a patent on one organic layer.",
+        "measured": "The patent also gives the light that halves 700 V, for five thicknesses: 4.5, 3.6, 2.6, 2.3 and 2.0 mJ/m² at 10, 17, 25, 30 and 40 µm. The model is set by the middle one and gives 4.5, 3.3, 2.3 and 2.0 for the others, at worst 9 % off.",
+        "dust": "Toner is taken up until its own charge makes up the voltage above the bias. The first part comes from the height of the toner, the second from the layer below it.",
+        "full": "At the start 147 V are enough for a full layer of 8 g/m². The model lays down no more, since a machine has only so much toner to give; the figure is the thickest layer in a second patent. Black has 490 V and so more than enough.",
+        "black": "The grains fall by chance, some on top of others. This is the share of the paper they cover: with 40,000 grains per mm² it is 79 %. In a real machine heat then melts the grains, and gaps close.",
+        "pull": "What holds a charged grain on the drum: it draws the opposite charge up below it, as if its mirror image sat there. The formula holds for a conducting surface.",
+        "weight": "That makes {{pull}} nN, and the grain weighs {{weight}} nN. On the insulating layer of the drum the force is about half as large, but still some five hundred times the weight: the drum can carry the grain upside down. Real grains can sit more firmly still, where their charge is at the points that touch.",
+        "photoeffect": "How light takes charges out of a metal altogether:",
+        "dance": "What charge does with light beads:"
+      },
+      "computed": {
+        "start": "The drum starts in the dark at V₀. The equation of the light can then be solved in one go, without small steps:",
+        "solved": "The voltage after the light X. At X₀ the drum is empty, with the settings of the start at 7.6 mJ/m².",
+        "toner": "The toner follows from a quadratic equation, since its height h grows with its mass m. Each tone of the picture is worked out by itself, and each dot of the picture gets a grain if a random number drawn for it lies below the share covered.",
+        "assumed": "Assumed and not measured are: how much light the black and the greys of the original throw back, that toner always lies equally dense, and the sharp limit to the supply.",
+        "left_out": "Left out are the few volts that stay even in bright light, the charge lost in the dark, the stronger field at the edges of lines, grains with the wrong charge, and dust that stays on the drum instead of the paper."
+      },
+      "sweet": {
+        "answer": "The drum remembers the picture as charge. Under the white paper the light wipes it off, under the black lines it stays, and there the toner clings, which is charged the other way. Paper takes the dust over, and heat melts it on. Laser printers and digital copiers do it the other way round: their light draws the letters, and toner with the same charge as the drum goes where the charge is gone.",
+        "greys": "Why do photographs come out so harsh? With the settings of the start, everything in the model that throws back less than 38 % of the light gets the full layer, and everything over 58 % gets nothing. Greys exist only in between. That is why digital printers mix grey from tiny black and white dots.",
+        "first": "Chester Carlson and his assistant Otto Kornei made the first such picture on 22 October 1938 in Astoria, New York: with a zinc plate covered in sulphur and charged by rubbing it with a handkerchief, a lit glass with writing in Indian ink, and club moss spores for dust.",
+        "kelvin": "Charge can also gather by itself, from falling water:"
+      },
+      "trick": {
+        "dark": "under black",
+        "lit": "under white",
+        "layer": "light-sensitive layer",
+        "metal": "metal, earthed",
+        "caption": "A cut through the drum. The signs can also be the other way round: drums with selenium are charged positively."
+      },
+      "symbols": {
+        "V": "voltage of the drum",
+        "X": "light per area",
+        "d": "thickness of the light-sensitive layer",
+        "n": "power of the field, measured",
+        "k": "sensitivity of the layer",
+        "U": "bias",
+        "q": "charge of the toner per mass",
+        "m": "mass of the toner per area",
+        "h": "height of the layer of toner",
+        "eps0": "electric constant",
+        "epst": "relative permittivity of the toner, 2.5",
+        "epsd": "relative permittivity of the layer, 3.3",
+        "B": "share of the paper covered",
+        "N": "grains per area",
+        "r": "radius of a grain, 3.5 µm",
+        "F": "force that holds a grain",
+        "Q": "charge of a grain",
+        "V0": "voltage in the dark",
+        "X0": "light that empties the drum"
+      }
+    },
+    "checks": {
+      "cases": {
+        "copier": {
+          "thin": {
+            "title": "Thin layer: 4.5 mJ/m² halve 700 V",
+            "setting": "700 V, a layer of 10 µm, light 4.5 mJ/m².",
+            "reads": "The voltage of the drum under white.",
+            "why": "Holds the model to a measurement it was not set by. The patent gives two digits, which make up to 3 % here."
+          },
+          "thick": {
+            "title": "Thick layer: 2.0 mJ/m² are enough",
+            "setting": "700 V, a layer of 40 µm, light 2.0 mJ/m².",
+            "reads": "The voltage of the drum under white.",
+            "why": "Checks that a thicker layer needs less light. This measurement too has only two digits; 4 % are allowed."
+          },
+          "yield": {
+            "title": "Of 100 photons, 40 take effect",
+            "setting": "700 V on 25 µm, as the light begins.",
+            "reads": "Charges that vanish from the surface for each photon.",
+            "why": "Checks the way from volts to charges and from energy to photons. Above 1 the layer would be too good to be true.",
+            "step": "The halving at 2.6 mJ/m² and the power 0.4 say how steeply the voltage falls at the start: 152,700 V per J/m². Times the capacitance of 1.17 µF/m² that is the charge wiped off; divided by the photons of 2.25 eV each it gives 0.40."
+          },
+          "full": {
+            "title": "147 V for a full layer of dust",
+            "setting": "Layer 25 µm thick, 8 g/m² of toner with 16 µC/g.",
+            "reads": "The voltage that a full layer of toner makes up.",
+            "why": "Checks both parts of the formula: 37 V from the toner itself, 110 V from the layer below it."
+          },
+          "covered": {
+            "title": "Black is 79 % covered",
+            "setting": "Settings of the start: a full layer in the black.",
+            "reads": "The share of the paper under grains.",
+            "why": "Grains scattered by chance leave gaps, though their areas together would cover the paper one and a half times.",
+            "step": "8 g/m² are 40,000 grains per mm². Each covers 38.5 µm², so on average 1.54 lie over each point. That none at all lies over it has the probability e^(−1.54) = 0.21."
+          },
+          "pull": {
+            "title": "A grain sticks with 1.9 nN",
+            "setting": "A grain of 7 µm with 20,000 elementary charges on a conducting surface.",
+            "reads": "The force in the mathematical background.",
+            "why": "Does not hang on the sliders. Checks the distance to the mirror image: two radii, not one."
+          }
+        }
+      },
+      "symbols": {
+        "copier_V": "voltage of the drum after this light",
+        "copier_eta": "charges wiped off per photon",
+        "copier_C": "capacitance of the layer per area",
+        "copier_E": "energy of a photon",
+        "copier_slope": "fall of the voltage with the light, at the start",
+        "copier_e": "elementary charge",
+        "copier_dV": "voltage that the toner makes up",
+        "copier_q": "charge of the toner per mass",
+        "copier_m": "mass of the toner per area",
+        "copier_h": "height of the layer of toner",
+        "copier_d": "thickness of the light-sensitive layer",
+        "copier_eps0": "electric constant",
+        "copier_epst": "relative permittivity of the toner",
+        "copier_epsd": "relative permittivity of the layer",
+        "copier_B": "share of the paper covered",
+        "copier_N": "grains per area",
+        "copier_r": "radius of a grain",
+        "copier_F": "force that holds a grain",
+        "copier_Q": "charge of a grain"
+      }
+    }
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "heart": {
+      "at": {
+        "beat": "Le cœur ne pompe pas régulièrement, mais par à-coups : à chaque battement, il éjecte environ 70 ml de sang dans l’aorte en un peu moins d’un tiers de seconde, puis la valve se ferme et plus rien n’arrive jusqu’au battement suivant. Pourtant, la pression artérielle ne tombe pas à zéro entre-temps ; elle oscille seulement entre environ 120 et 80 mmHg.",
+        "here": "Ici, un cœur bat dans son aorte, derrière laquelle se trouvent les petits vaisseaux du corps. L’aorte se dilate à chaque battement, et le sang continue de couler entre les battements aussi. Réglez la vitesse à laquelle le cœur bat, la quantité qu’il éjecte, l’élasticité de l’aorte et l’étroitesse des vaisseaux.",
+        "try": "Sautez un battement, rendez les artères rigides comme avec l’âge, ou videz l’aorte et regardez-la se remplir à nouveau battement après battement. La page montre un modèle ; elle ne dit rien d’une pression artérielle mesurée."
+      },
+      "view_heart": "Le cœur, l’aorte qui se dilate avec la pression et les petits vaisseaux par lesquels le sang poursuit son chemin",
+      "view_pressure": "La pression dans l’aorte pendant les quatre dernières secondes",
+      "view_trick": "Sur un battement : ce que le cœur pompe dans l’aorte et ce qui s’écoule vers le corps",
+      "scene": {
+        "pressure": "{{p}} mmHg",
+        "open": "valve ouverte",
+        "shut": "valve fermée",
+        "heart": "cœur",
+        "aorta": "aorte",
+        "vessels": "{{q}} ml/s s’écoulent"
+      },
+      "chart": {
+        "axis_s": "secondes, maintenant = 0",
+        "axis_mmhg": "mmHg",
+        "systolic": "systolique {{p}}",
+        "diastolic": "diastolique {{p}}",
+        "mean": "moyenne {{p}}",
+        "caption": "La pression dans l’aorte pendant les quatre dernières secondes, maintenant à droite. En tirets, la pression la plus haute et la plus basse du battement établi ; en pointillés, sa moyenne."
+      },
+      "trick": {
+        "caption": "Sur un battement établi : en rouge, ce que le cœur pompe dans l’aorte ; en bleu, ce qui s’écoule vers les petits vaisseaux. L’aorte absorbe la surface rouge tant que la valve est ouverte et rend la bleue quand elle est fermée : autant.",
+        "axis_s": "secondes",
+        "axis_flow": "ml/s",
+        "in": "du cœur",
+        "up": "absorbe {{ml}} ml",
+        "shut": "valve fermée",
+        "on": "vers le corps",
+        "back": "rend {{ml}} ml"
+      },
+      "play": {
+        "title": "Cœur et aorte",
+        "hint": "Le cœur bat tout seul. « Vider l’aorte » le fait battre dans une aorte vide ; « Sauter un battement » supprime le suivant. Réglez le pouls, le volume d’éjection, l’élasticité et la résistance, ou choisissez des artères jeunes ou rigides.",
+        "empty": "Vider l’aorte",
+        "skip": "Sauter un battement",
+        "model": "Modèle",
+        "two": "Deux éléments (Frank)",
+        "three": "Trois éléments",
+        "young": "Artères jeunes",
+        "stiff": "Artères rigides",
+        "rate": "Pouls",
+        "rate_unit": "/min",
+        "rate_hint": "Combien de fois le cœur bat par minute. L’éjection dure toujours 0,3 s ; plus il bat vite, moins il reste de temps jusqu’au battement suivant. Le repère : 75 par minute.",
+        "stroke": "Volume d’éjection",
+        "stroke_hint": "Ce que le cœur éjecte à chaque battement. Le repère : 70 ml, au repos.",
+        "compliance": "Élasticité C",
+        "compliance_hint": "Combien de millilitres les grosses artères absorbent quand la pression monte de 1 mmHg. Les repères : 1,1 ml/mmHg pour des artères jeunes, la moitié pour des rigides.",
+        "resistance": "Résistance R",
+        "resistance_hint": "Combien de mmHg il faut pour que 1 ml par seconde traverse les petits vaisseaux. Les repères : 1,08 pour des artères jeunes, 15 % de plus pour des rigides.",
+        "caption": "Le cœur éjecte dans l’aorte ; sa paroi est dessinée aussi épaisse que la pression y est haute. Les points dans les petits vaisseaux avancent aussi vite que le sang s’écoule, même valve fermée.",
+        "systolic_tile": "Systolique",
+        "diastolic_tile": "Diastolique",
+        "mean_tile": "Pression moyenne",
+        "tau_tile": "Constante de temps τ",
+        "stored_tile": "S’écoule après fermeture",
+        "output_tile": "Débit cardiaque",
+        "rigid_tile": "Tuyau rigide : pic",
+        "status": {
+          "skipped": "Un battement saute : la valve reste fermée, l’aorte continue de se vider et la pression descend à {{low}} mmHg avant le battement suivant, pas à zéro.",
+          "settling": "Pas encore établi : ce battement commence à {{p}} mmHg, le battement établi à {{target}}. À chaque battement, la pression s’en approche.",
+          "steady": "Établi : à chaque battement, la pression monte à {{sys}} mmHg et ne redescend qu’à {{dia}} avant le suivant, jamais à zéro."
+        }
+      },
+      "model": {
+        "intro": "L’aorte et les grosses artères sont un réservoir élastique, les petits vaisseaux derrière elles une résistance. Otto Frank en a écrit l’équation du Windkessel en 1899, du nom de la chambre à air des anciennes pompes à incendie, qui changeait des à-coups en un jet régulier ; Stephen Hales y avait comparé les artères en 1733. Ce que fait le cœur en tant qu’être vivant n’entre dans le modèle que par trois nombres : combien de fois il bat, combien il éjecte et pendant combien de temps.",
+        "windkessel": "Ce que le cœur pompe soit s’écoule par les petits vaisseaux, P/R, soit dilate les artères : pour que la pression monte de dP, il leur faut C·dP de sang en plus. Les veines sont prises sans pression.",
+        "windkessel_numbers": "Sur la page, R = 1,08 mmHg·s/ml, les 18 unités Wood de l’exemple de calcul de Wikipédia en anglais, et C = 1,1 ml/mmHg, choisie pour que la pression pulsée avoisine les 40 mmHg que Wikipédia dit saine. Shi et ses collègues donnent, d’après Liu et ses collègues, 0,47 à 1,86 ml/mmHg ; l’étude Asklepios 1,4 en moyenne (Bikia et ses collègues).",
+        "inflow": "Le cœur comme dans l’exemple de Wikipédia en anglais : une demi-onde sinusoïdale de durée T_s, puis rien jusqu’au battement suivant. L’aire sous elle est le volume d’éjection.",
+        "inflow_numbers": "À 75 battements par minute, un battement dure 0,8 s : 0,3 s d’éjection, 0,5 s de valve fermée (Wikipédia en anglais). Pour 70 ml, 366,5 ml/s s’écoulent au milieu de l’éjection ; en tout, 5,25 l/min.",
+        "decay": "Une fois la valve fermée, plus rien n’entre, et la pression décroît exponentiellement avec la constante de temps τ = RC, le « temps de décroissance caractéristique » de Westerhof et ses collègues.",
+        "decay_numbers": "Ici τ = 1,19 s : la pression diminue de moitié en 0,82 s, plus que les 0,5 s jusqu’au battement suivant. Elle ne tombe donc que de 116 à 75 mmHg.",
+        "mean": "En moyenne, ce que pompe le cœur traverse les petits vaisseaux : la pression moyenne est le débit cardiaque fois la résistance (Klabunde). L’élasticité ne la change pas, seulement l’amplitude des oscillations autour d’elle.",
+        "mean_numbers": "87,5 ml/s fois 1,08 mmHg·s/ml font 94,5 mmHg. Elle se trouve à 48 % du chemin de la pression la plus basse à la plus haute. Dans un vrai pouls, c’est environ un tiers, 93 mmHg pour 120/80 (Klabunde) : le pouls du modèle est plus arrondi.",
+        "stored": "Ce que les artères contiennent de plus à la fermeture de la valve qu’au début du battement ne s’écoule qu’ensuite.",
+        "stored_numbers": "Des 70 ml d’un battement, 26,7 ml s’écoulent tant que la valve est ouverte, et 43,3 ml, 62 %, seulement après. Juste avant le battement suivant, 69,7 ml/s s’écoulent encore, 80 % de la moyenne. Un tuyau rigide devrait tout pousser aussitôt : sa pression monterait à 396 mmHg à chaque battement et tomberait à zéro entre deux.",
+        "three": "Westerhof et ses collègues : le modèle à deux éléments explique comment la pression tombe valve fermée, mais pas l’éjection. Un troisième élément, l’impédance caractéristique Z_c à l’entrée de l’aorte, chez tous les mammifères environ 5 à 7 % de la résistance des petits vaisseaux, fait monter la pression dès que le sang commence à s’écouler.",
+        "three_numbers": "Avec 6 % et la même résistance au total, Z_c = 0,061 mmHg·s/ml. La pression oscille alors entre 123 et 70 mmHg, la pression pulsée vaut 53,3 au lieu de 41,3 mmHg, et la moyenne reste à 94,5 mmHg.",
+        "age": "Avec l’âge, écrivent Westerhof et ses collègues, la résistance peut augmenter de 10 à 20 % et l’élasticité tomber de moitié, voire au quart. « Artères rigides » prend 15 % de résistance en plus et la moitié de l’élasticité : la pression oscille entre 152 et 71 mmHg, avec trois éléments entre 159 et 66. La moyenne ne monte que de 15 %, la pression pulsée double presque, à 81,5 mmHg. Les artères absorbent presque autant, 42,5 ml, mais la pression doit pour cela monter deux fois plus."
+      },
+      "computed": {
+        "system": "Tout le modèle est une seule équation différentielle linéaire du premier ordre pour la pression dans les artères, entraînée par le cœur. Avec la demi-onde sinusoïdale, elle a une solution exacte, battement après battement ; la page l’évalue au lieu d’avancer à petits pas.",
+        "closed": "Pendant l’éjection : la pression de départ qui décroît et la réponse à l’onde sinusoïdale. Ensuite, la pression décroît exponentiellement depuis sa valeur à la fermeture de la valve.",
+        "map": "Chaque battement envoie linéairement la pression à son début sur la pression au début du suivant. Le battement établi est le point fixe de cette application.",
+        "map_numbers": "Depuis l’aorte vide, la pression est à 36,9 mmHg après le premier battement, et chaque battement suivant laisse a = e^(−T/τ) = 0,51 de ce qui manque encore : après 7 battements, il manque moins de 1 %. Si un battement saute, la pression descend à 38,4 mmHg avant le suivant.",
+        "solved": "La page trouve la pression la plus haute et la plus basse là où dP/dt change de signe : cherchées sur 600 pas pendant l’éjection et dichotomisées 60 fois. Elle somme la moyenne par la méthode de Simpson sur 2000 tranches, pas à partir du débit cardiaque fois la résistance ; ainsi la moyenne vérifie la formule de Klabunde. Pour contrôle, la méthode classique de Runge-Kutta par pas de 0,1 ms retrouve la pression en fin de battement à neuf chiffres. Le navigateur calcule les mêmes formules.",
+        "left_out": "Laissé de côté : le pouls comme onde qui parcourt les artères et se réfléchit à leurs bifurcations ; l’inertie du sang (le modèle à quatre éléments) ; une élasticité qui diminue à haute pression ; les quelques mmHg dans les veines ; une éjection dont le débit culmine tôt et qui raccourcit quand le pouls est rapide.",
+        "living": "Là où le corps est plus que le modèle : l’onde et ses réflexions façonnent le vrai pouls, par exemple son encoche après la fermeture de la valve ; Wikipédia en anglais dit donc le Windkessel largement supplanté par les modèles d’ondes. Et le cœur et les vaisseaux réajustent sans cesse le pouls, le volume d’éjection et la résistance, ce que font ici les curseurs. La page montre un modèle ; elle ne dit rien d’une pression artérielle mesurée."
+      },
+      "sweet": {
+        "trick": "L’aorte est un Windkessel, un réservoir élastique. Tant que la valve est ouverte, le cœur pompe bien plus que ce qui peut s’écouler par les petits vaisseaux ; l’aorte se dilate et absorbe le reste. Une fois la valve fermée, sa paroi tendue pousse le sang : l’écoulement ne s’arrête jamais, et avec lui la pression se maintient.",
+        "numbers": "De chaque battement, 43,3 des 70 ml ne s’écoulent qu’une fois la valve déjà fermée. La constante de temps τ = 1,19 s fait plus du double des 0,5 s jusqu’au battement suivant. Dans un tuyau rigide, la pression monterait à 396 mmHg à chaque battement et tomberait à zéro entre deux."
+      },
+      "symbols": {
+        "Q": "débit de sang du cœur vers l’aorte",
+        "P": "pression dans l’aorte",
+        "R": "résistance des petits vaisseaux",
+        "C": "élasticité (compliance) des grosses artères",
+        "t": "temps",
+        "Q0": "débit le plus grand, au milieu de l’éjection",
+        "Ts": "durée d’éjection, 0,3 s",
+        "Vs": "volume d’éjection",
+        "td": "instant où la valve se ferme",
+        "tau": "constante de temps, RC",
+        "Pmean": "pression moyenne",
+        "CO": "débit cardiaque",
+        "f": "battements par seconde",
+        "dV": "sang qui ne s’écoule qu’après la fermeture de la valve",
+        "Pc": "pression dans le Windkessel derrière l’entrée de l’aorte",
+        "Zc": "impédance caractéristique à l’entrée de l’aorte",
+        "Rp": "résistance des petits vaisseaux",
+        "P0": "pression dans le Windkessel au début du battement",
+        "omega": "π/T_s",
+        "Pn": "pression au début du n-ième battement",
+        "T": "durée d’un battement, 60 s divisées par le pouls",
+        "ab": "ce qui reste de la pression de départ, et ce qu’ajoute le battement",
+        "Pstar": "pression au début du battement établi"
+      }
+    },
+    "checks": {
+      "cases": {
+        "heart": {
+          "mean": {
+            "title": "Pression moyenne 94,5 mmHg = débit cardiaque × résistance",
+            "setting": "Le cœur de la page : 75 battements par minute, 70 ml, R = 1,08 mmHg·s/ml, C = 1,1 ml/mmHg, deux éléments.",
+            "reads": "Klabunde : la pression artérielle moyenne est le débit cardiaque fois la résistance vasculaire systémique plus la pression veineuse centrale ; celle-ci étant le plus souvent proche de zéro, PAM ≈ DC × RVS. À volume d’éjection donné, la compliance fixe la pression pulsée, pas la moyenne. Wikipédia en anglais : 120/80 mmHg et 5 l/min donnent 18 unités Wood.",
+            "why": "Vérifie la pression moyenne que la page somme sur le battement par la méthode de Simpson contre la formule : 75/60 · 70 ml = 87,5 ml/s, fois 1,08 font 94,5 mmHg. Tolérance : 10⁻⁹."
+          },
+          "decay": {
+            "title": "Un battement saute : il reste un tiers de la pression",
+            "setting": "Le cœur de la page ; après un battement établi, le suivant saute.",
+            "reads": "Wikipédia en anglais : valve aortique fermée, rien n’entre, et P(t) = P(t_d)·e^(−(t − t_d)/(RC)). Westerhof et ses collègues : la pression décroît exponentiellement avec un temps de décroissance caractéristique RC.",
+            "why": "Vérifie ce qui reste de la pression à la fermeture de la valve quand commence le battement qui suit celui qui a sauté : 0,5 s et un battement entier de 0,8 s, 1,3 s en tout, e^(−1,3/1,188) = 0,3348. Tolérance : 10⁻¹⁰."
+          },
+          "tau": {
+            "title": "La constante de temps tirée du pouls : 1,17 au lieu de 1,19 s",
+            "setting": "Le cœur de la page : 75 battements par minute, 70 ml, R = 1,08 mmHg·s/ml, C = 1,1 ml/mmHg, deux éléments.",
+            "reads": "Bikia et ses collègues : dans le modèle à deux éléments, la constante de temps de la décroissance diastolique est R fois C ; à partir de mesures, ils l’estiment par τ = k′·T·MBP/cPP. Sur 2263 personnes de l’étude Asklepios, k′ = 0,64 convient, avec un écart moyen de 5,5 %.",
+            "why": "Vérifie la constante de temps de la page, 1,08 · 1,1 = 1,188 s, contre l’estimation tirée de ses pressions moyenne et pulsée : 0,64 · 0,8 s · 94,5/41,31 = 1,171 s, 1,4 % d’écart. Tolérance : les 5,5 % de l’étude."
+          },
+          "stored": {
+            "title": "43,3 ml stockés au lieu d’environ 35 ml",
+            "setting": "Le cœur de la page : 75 battements par minute, 70 ml, R = 1,08 mmHg·s/ml, C = 1,1 ml/mmHg, deux éléments.",
+            "reads": "Wikipédia en allemand : chez un jeune adulte, environ 35 ml, à peu près la moitié du volume d’éjection normal, sont stockés temporairement.",
+            "why": "Vérifie combien de sang la page ne laisse s’écouler qu’après la fermeture de la valve : 43,3 des 70 ml, 24 % de plus que 35 ml. « Environ » et « à peu près » ne sont pas des chiffres exacts, et l’éjection du modèle est la demi-onde sinusoïdale régulière ; tolérance : 30 %."
+          },
+          "sv_pp": {
+            "title": "Volume d’éjection sur pression pulsée : 54 % de trop",
+            "setting": "Le cœur de la page : 75 battements par minute, 70 ml, R = 1,08 mmHg·s/ml, C = 1,1 ml/mmHg, deux éléments.",
+            "reads": "Westerhof et ses collègues : une partie du volume d’éjection quitte déjà les artères par les petits vaisseaux ; le volume d’éjection divisé par la pression pulsée surestime donc la compliance, jusqu’à 60 %.",
+            "why": "Vérifie le volume d’éjection divisé par la pression pulsée de la page, 70/41,31 = 1,694 ml/mmHg, contre la compliance 1,1 : 1,54 fois, 3,7 % sous les 1,6 fois que la source donne au plus. Tolérance : 10 %."
+          }
+        }
+      },
+      "symbols": {
+        "heart_Pmean": "pression moyenne",
+        "heart_CO": "débit cardiaque",
+        "heart_R": "résistance des petits vaisseaux",
+        "heart_f": "battements par seconde, 75/60",
+        "heart_Vs": "volume d’éjection, 70 ml",
+        "heart_Ptd": "pression à la fermeture de la valve",
+        "heart_since": "temps depuis la fermeture de la valve",
+        "heart_C": "élasticité (compliance) des grosses artères",
+        "heart_T": "durée d’un battement, 0,8 s",
+        "heart_Ts": "durée d’éjection, 0,3 s",
+        "heart_tau": "constante de temps",
+        "heart_k": "facteur ajusté à l’étude Asklepios",
+        "heart_PP": "pression pulsée : la plus haute moins la plus basse",
+        "heart_dV": "sang qui ne s’écoule qu’après la fermeture de la valve",
+        "heart_Pends": "pression à la fermeture de la valve et au début du battement"
+      }
+    }
+  }
+}

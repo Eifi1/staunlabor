@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "zebra": {
+      "at": {
+        "skin": "A gepárdnak foltjai vannak, a farkán gyűrűk, a zebrának csíkjai. Senki sem festi őket: a minta az embrióban alakul ki, néhány hetes korban, és utána az állattal együtt nő.",
+        "play": "Itt a bőr sejtek rácsa: egy test és egy elvékonyodó farok. Minden sejtben két anyag reagál, és mindkettő átvándorol a szomszédokba, a gátló gyorsabban. Hagyja futni az időt: egy leheletnyi zajból foltok vagy csíkok nőnek.",
+        "life": "Alan Turing 1952-ben azt javasolta, hogy ilyen anyagok rajzolják az élőlények mintáit. Hogy a zebra így kapja-e a csíkjait, senki sem tudja; a modell megmutatja, hogy így is lehet."
+      },
+      "view_skin": "A bőr felülről, sejtről sejtre: sötét, ahol sok az aktivátor",
+      "view_ring": "Turing sejtgyűrűje, minden sejt a maga aktivátorával",
+      "view_trick": "Milyen gyorsan nő egy hullám a hossza szerint",
+      "play": {
+        "title": "Minták növesztése",
+        "hint": "Hagyja futni az időt. Fent egy zebra vagy egy gepárd bundáját választhatja; a csúszkák azt változtatják, milyen gyorsan terjed a két anyag, és mennyi utánpótlást kap a gátló. Az „Új zaj” más véletlennel kezd.",
+        "coat": "Bunda",
+        "coats": {
+          "zebra": "Zebra",
+          "cheetah": "Gepárd"
+        },
+        "noise": "Új zaj",
+        "speeds": {
+          "slow": "lassú",
+          "medium": "közepes",
+          "fast": "gyors"
+        },
+        "d_u": "Az aktivátor terjedése, D_u",
+        "d_u_hint": "A szomszéd sejttel való különbség ekkora része megy át időegységenként. A jel 0,25.",
+        "d_v": "A gátló terjedése, D_v",
+        "d_v_hint": "Logaritmikus. Minta csak akkor nő, ha a gátló a küszöbnél többszörösen gyorsabban terjed, mint az aktivátor. A jel 5, a 0,25 hússzorosa.",
+        "supply": "Utánpótlás B",
+        "supply_hint": "Ennyi gátló érkezik minden sejtbe; aktivátor 0,05. A jelek a gepárd, 1,0, és a zebra, 1,55.",
+        "ring_cells": "Sejtek a gyűrűben",
+        "ring_cells_hint": "Ennyi sejtje van Turing gyűrűjének; a jel az ő 20 sejtje.",
+        "caption": "A bőr felülről, minden sejt egy képpont: balra a test, jobbra a farok, amely lépcsőkben két sejtig keskenyedik. Sötét, ahol az aktivátor az egyenletes értéke fölött van.",
+        "time_tile": "Idő",
+        "lambda_tile": "Távolság λ* sejtekben",
+        "rate_tile": "Növekedés p*",
+        "critical_tile": "Küszöb D_v/D_u",
+        "rings_tile": "Gyűrűk a farkon",
+        "peaks_tile": "Csúcsok a gyűrűben",
+        "status": {
+          "none": "D_v/D_u = {{r}} a(z) {{c}} küszöb alatt van: minden hullám elhal, és a bőr egyenletes marad.",
+          "start": "Egyenletes, egy leheletnyi zajjal. D_v/D_u = {{r}} a(z) {{c}} küszöb fölött van: {{l}} sejtnyi távolságú minta fog nőni.",
+          "growing": "{{t}} időegység: a minta kinő a zajból.",
+          "spots": "{{t}} időegység: {{n}} folt a testen.",
+          "stripes": "{{t}} időegység: csíkok a testen.",
+          "mixed": "{{t}} időegység: foltok és csíkok vegyesen.",
+          "holes": "{{t}} időegység: világos foltok sötét alapon.",
+          "rings": "Gyűrűk a farok végén: {{n}}.",
+          "no_rings": "A farok végén még nincsenek gyűrűk."
+        }
+      },
+      "ring": {
+        "peaks": "{{n}} csúcs",
+        "rule": "N/λ* = {{x}}",
+        "none": "nincs minta",
+        "caption": "Turing sejtgyűrűje, minden sejtnek két szomszédja van, ugyanazokból az anyagokból: kifelé mutató vonás, ahol az aktivátor az egyenletes értéke fölött van. Középen a csúcsok és Turing szabálya, a sejtek száma osztva a kémiai hullámhosszal.",
+        "even": "még egyenletes"
+      },
+      "trick": {
+        "axis_lambda": "Hullámhossz λ sejtekben",
+        "axis_rate": "Növekedés p időegységenként, gyökös skála",
+        "yours": "Az Ön beállítása, D_v/D_u = {{r}}",
+        "even": "egyformán gyors: minden hullám elhal",
+        "caption": "Milyen gyorsan nő egy hullám a hossza szerint: az Ön beállításával (folytonos) és egy olyan gátlóval, amely nem gyorsabb az aktivátornál (szaggatott). Ahol a görbe nulla fölött van, a hullámok nőnek (árnyékolva); a nagy pont a leggyorsabb, a kémiai hullámhossz. A kis pontok azok a hullámok, amelyek pontosan beleférnek Turing gyűrűjébe. A függőleges tengely p gyökével nő, felfelé és lefelé is, hogy a kis növekedés is látható maradjon a gyors lecsengés mellett."
+      },
+      "model": {
+        "intro": "A semmiből születő mintához két dolog kell: egy anyag, amely önmagát sokszorozza, és egy ellenfél, amely gyorsabban terjed. A modell Schnakenberg reakciója, amelyet Maini és mások Turing ötletének példájaként használnak, olyan sejtekből álló bőrben, ahogy Turing elképzelte.",
+        "reaction": "Az u aktivátor A ütemben érkezik és lebomlik; két u és egy v egy harmadik u-t hoz létre. Az aktivátor tehát önmagát sokszorozza, és közben fogyasztja a v gátlót, amely B ütemben érkezik. Az időt az aktivátor élettartamában mérjük.",
+        "reaction_numbers": "Az oldal A = 0,05-öt vesz, a zebrának B = 1,55-öt, a gepárdnak 1,0-t. Egyenletesen u* = A + B és v* = B/(A + B)² marad, a zebránál 1,6 és 0,605. Terjedés nélkül ez stabil: minden kis zavar elhal.",
+        "cells": "Minden sejt mindkét anyagot kicseréli a négy szomszédjával, időegységenként a különbség akkora részét, amennyit D_u és D_v mond: Turing sejtgyűrűje, kiterítve. A bőr szélén semmi sem vész el.",
+        "cells_numbers": "A bőrnek 1610 sejtje van, 1404 a testben és 206 a farokban, amely lépcsőkben 8-ról 2 sejtre keskenyedik. Az oldal D_u = 0,25-öt és D_v = 5-öt vesz: a gátló hússzor gyorsabban terjed.",
+        "wave": "Egy λ hosszú hullámokból álló halvány minta p ütemben nő vagy fogy, ennek az egyenletnek a nagyobbik gyöke szerint (Turing 6.8-as egyenlete). Az f_u–g_v számok azt mondják meg, hogyan felel a reakció u és v kis változására.",
+        "wave_numbers": "A zebránál f_u = 0,9375, f_v = 2,56, g_u = −1,9375 és g_v = −2,56. A 4,83 sejtes hullám nő a leggyorsabban, időegységenként 0,073-mal; a 3,57 és 6,51 sejt közöttiek mind nőnek.",
+        "turing": "Turing feltétele: minta csak akkor nő, ha a gátló elég gyorsabban terjed az aktivátornál. Ahol az aktivátor gyarapszik, ott fogyasztja a gátlót; az gyorsan beáramlik a környékről, és aztán ott hiányzik, így körös-körül nem nőhet aktivátor.",
+        "turing_numbers": "A zebránál D_v-nek több mint 16,66-szor akkorának kell lennie, mint D_u, a gepárdnál 7,63-szor. Hússzoros aránynál B = 1,71-ig van minta, fölötte nincs. Ha mindkettő egyformán gyorsan terjed, minden hullám elhal, a leglassabb −0,81-dal időegységenként.",
+        "ring": "Egy gyűrűn a hullámoknak egészben kell beleférniük. Turing: a csúcsok száma nagyjából a kerület osztva a λ* kémiai hullámhosszal, és mindig a két legközelebbi egész szám egyike.",
+        "ring_numbers": "Turing 20 sejtje a zebránál 20/4,83 = 4,14-et ad, és 4 csúcs nő; 40 sejt 8,28-at és 8 csúcsot ad.",
+        "tail": "Egy w sejt széles, zárt szélű sáv keresztben csak olyan hullámokat hordoz, amelyek q értéke legalább 4 sin²(π/(2w)). Ha ez a még növő legnagyobb q fölött van, keresztben semmi sem nőhet, és a minta csak keresztben futhat át a sávon: gyűrűk. Woolley, Baker és Maini: ha a tartomány kisebb lesz, a foltok csíkokká válnak; a gepárd farka mutatja.",
+        "tail_numbers": "A zebránál a hullámok q₊ = 2,38-ig nőnek: 1,79 sejtnél keskenyebben keresztben semmi sem nő, a gepárdnál 1,45-nél keskenyebben. Ahol a farok 2 sejt széles, a keresztirányú hullám q-ja 2, és lassabban nő, mint a hosszanti leggyorsabb. 150 időegység után a zebrán 6 gyűrű van, már ott, ahol a farka 4 sejt széles; a gepárdon 40 időegység után 45 folt és 3 gyűrű a 2 sejt széles farokvégen."
+      },
+      "computed": {
+        "system": "A bőr 3220 elsőrendű differenciálegyenletből álló rendszer, kettő mind az 1610 sejtjéhez; Turing gyűrűjének minden sejtjéhez kettő tartozik. Minden egyenletesen kezdődik, minden sejt legfeljebb egy századdal megzavarva.",
+        "step": "Egy lépés Euler szerint: az új érték a régi plusz Δt szorozva a változással. A szélen hiányzó szomszéd maga a sejt, és nem ad hozzá semmit. Δt annak ötöde, amit a terjedés megenged, legfeljebb 0,05; a zebránál és a gepárdnál 0,04.",
+        "noise": "A zajt a Mulberry32 húzza, egy 32 bites egész számokkal dolgozó véletlengenerátor, amelyet a böngésző pontosan ugyanúgy számol: ugyanaz a véletlen ugyanazt a mintát adja. A lépésekhez csak összegek és szorzatok kellenek, így az oldal számai az utolsó bitig egyeznek a szerverével.",
+        "pattern": "Amit a bőr mutat: egy sejt sötét, ahol u az u* fölött van. Egy folt legfeljebb λ*² nagyságú sötét darab. Ha a test sötét részének háromnegyede foltokban van, foltos; ha sem a sötét, sem a világos rész negyedénél több nincs foltokban, csíkos. Egy gyűrű a farok szélétől szélig sötét oszlopainak sora, a farok végétől az első vegyes oszlopig számolva. Egyenletes azt jelenti: sehol sem tér el 5 %-nál jobban u*-tól.",
+        "cost": "A zebrának 3750 lépés kell 150 időegységig, a gepárdnak 1000 40-ig: a leggyorsabb hulláma négy és félszer gyorsabban nő. A szerver egyszerre legfeljebb kétmillió sejtlépést számol.",
+        "left_out": "Kimaradt: a bőr növekedése; hogy a test és a farok cső, nem sík; a négyzetes rács kissé előnyben részesíti a két tengelyét.",
+        "living": "Ahol egy élőlény több a modellnél: a zebránál a két anyagot nem ismerjük. A zebradánión Nakamasu és társai olyan pigmentsejteket találtak, amelyek közelről kiszorítják, távolról támogatják egymást, ahogy Turing feltétele megkívánja. Emlősöknél a bunda az embrióban alakul ki, és utána már csak együtt nő az állattal (Kondo és Asai). A makinak pedig egyszínű a teste és gyűrűs a farka, épp az ellenkezője annak, amit a modell vár."
+      },
+      "sweet": {
+        "trick": "A trükk a gátló előnye. Ahol az aktivátor kicsit nő, ott gátlót fogyaszt; mivel az gyorsan terjed, a környékről áramlik be, és aztán ott hiányzik. Így a csúcs nő, mellette pedig nem nőhet másik. A rövid hullámokat a terjedés elsimítja, a hosszúak olyanok, mint az egyenletes bőr, amely stabil: a kettő között egy hossz nő a leggyorsabban, és ez szabja meg a foltok és csíkok távolságát.",
+        "numbers": "A zebránál a 3,57 és 6,51 sejt közötti hullámok nőnek, a leggyorsabb 4,83 sejtnél. Ha a gátló nem terjed gyorsabban az aktivátornál, az egész görbe nulla alatt marad."
+      },
+      "symbols": {
+        "u": "aktivátor, mennyiség egy sejtben",
+        "v": "gátló, mennyiség egy sejtben",
+        "AB": "az aktivátor és a gátló utánpótlása",
+        "t": "idő, az aktivátor élettartamában",
+        "uk": "aktivátor és gátló a k-adik sejtben",
+        "j": "k négy szomszédos sejtje",
+        "D": "az aktivátor és a gátló terjedése: a különbség része időegységenként",
+        "p": "a hullám növekedési üteme, időegységenként",
+        "q": "mennyire változik a hullám sejtről sejtre",
+        "lambda": "a hullám hossza, sejtekben",
+        "rates": "hogyan felel u és v reakciója u és v kis változásaira, időegységenként",
+        "n": "csúcsok a gyűrűben",
+        "N": "sejtek a gyűrűben",
+        "lambda_star": "kémiai hullámhossz, a leggyorsabb, sejtekben",
+        "w": "a sáv szélessége, sejtekben",
+        "q_top": "a legnagyobb q, amely még nő",
+        "u_new": "aktivátor a k-adik sejtben a lépés után",
+        "neighbours": "aktivátor a négy szomszédos sejtben",
+        "dt": "lépés, időegységekben"
+      }
+    },
+    "checks": {
+      "cases": {
+        "zebra": {
+          "still": {
+            "title": "Egyformán gyors: a bőr sima marad",
+            "setting": "A zebra, de a gátló olyan lassan terjed, mint az aktivátor: D_u = D_v = 0,25; Turing 20 sejtes gyűrűje, 40 időegység.",
+            "reads": "Khudhair, Zhang és Fukawa: az egyenletes állapot u = b = A + B; stabil, ha tr J < 0 és det J > 0. Hogy minta nőjön, a gátlónak gyorsabban kell terjednie.",
+            "why": "Azt ellenőrzi, hogy a gátló előnye nélkül nem nő minta. Minden hullám elhal, a leglassabb −0,81-dal időegységenként; 40 időegység után a gyűrű minden sejtje u = 1,6-on van, a kerekítéstől eltekintve."
+          },
+          "critical": {
+            "title": "A zebra küszöbe: 16,665",
+            "setting": "A zebra: A = 0,05 és B = 1,55, Khudhairéknál a = 1,5 és b = 1,6.",
+            "reads": "Khudhair, Zhang és Fukawa: minta a_cr = b²r(br + 2)-től nő, ahol r = √(D_u/D_v).",
+            "why": "Az oldal által mutatott küszöböt a forrás képletével veti össze. b³r² + 2b²r = a megoldása r = 0,245 és D_v/D_u = 1/r² = 16,665, ahogy az oldalon."
+          },
+          "fastest": {
+            "title": "A gepárd kémiai hullámhossza: 5,967 sejt",
+            "setting": "A gepárd: B = 1,0, D_u = 0,25, D_v = 5.",
+            "reads": "Turing: a kémiai hullámhossz az, ahol az instabilitás a legnagyobb, vagyis az a hullám, amelynek (6.8) szerinti nagyobbik gyöke a legnagyobb.",
+            "why": "Az oldal által mutatott távolságot saját számítással veti össze. Turing egyenlete hullámról hullámra, egy ezred, majd egy tízmilliomod sejtnyi lépésekkel végigkeresve, 5,9671 sejtnél adja a legnagyobb gyököt."
+          },
+          "growth": {
+            "title": "Egy hullám a gyűrűben úgy nő, ahogy Turing mondja",
+            "setting": "A zebra; Turing 20 sejtes gyűrűje pontosan egy 4 hegyű hullámmal, 60 időegység.",
+            "reads": "Turing (6.8): az s hullám egy N sejtes gyűrűn a (p − a + 4μ sin²(πs/N))(p − d + 4ν sin²(πs/N)) = bc egyenlet nagyobbik p gyökével nő.",
+            "why": "Az oldal lépéseit veti össze az elmélettel. s = 4 és N = 20 esetén az egyenlet 0,07220-at ad időegységenként, a lépések 0,07210-et: Euler lépésenként 1 + 0,04·p-szeresére nő e^(0,04·p) helyett, 0,14 %-kal lassabban. Megengedett: 0,5 %."
+          },
+          "ring": {
+            "title": "Turing szabálya: 40 sejt, 8 csúcs",
+            "setting": "A zebra; Turing 40 sejtes gyűrűje, 200 időegység.",
+            "reads": "Turing: a csúcsok száma nagyjából a kerület osztva a kémiai hullámhosszal, és mindig a két legközelebbi egész szám egyike.",
+            "why": "A gyűrű mintáját Turing szabályával veti össze. 40 sejt osztva 4,833-mal 8,28; az oldal gyűrűjén 8 csúcs van, 3,3 %-kal kevesebb. Megengedett a két legközelebbi egész szám egyike: legfeljebb 1 a 8,28-ból, 12 %."
+          },
+          "tail": {
+            "title": "Milyen keskeny legyen a farok a gyűrűkhöz: 1,785 sejt",
+            "setting": "A zebra: A = 0,05, B = 1,55, D_u = 0,25, D_v = 5.",
+            "reads": "Woolley, Baker és Maini, (16) és (20): a hullámok k₋ és k₊ között nőnek; egy L hosszú tartományban csak azok az m hullámok, amelyekre Lk₋/π < m < Lk₊/π. Ha a tartomány kisebb lesz, a foltok csíkokká válnak.",
+            "why": "Sejtekre levezetve. Egy w sejtes sáv keresztben a leghosszabb hullám q-ja 4 sin²(π/(2w)), ahogy Turing gyűrűjén 4 sin²(πs/N); ha ez k₊² = 2,38 fölött van, keresztben semmi sem nő. Ez 1,785 sejtet ad, ahogy az oldalon.",
+            "step": "Sejtekre egyetlen forrás sem adja meg a képletet. Woolley hullámai egy w széles, zárt szélű tartományon keresztben cos(mπx/w) alakúak; w sejten a leghosszabb közülük cos(π(j + ½)/w), és a sejtek úgy érzik, ahogy Turing gyűrűje a hullámait: (π/w)² helyett 4 sin²(π/(2w)). Ha ez nagyobb k₊²-nél, keresztben egyetlen hullám sem nő."
+          }
+        }
+      },
+      "symbols": {
+        "zebra_ur": "aktivátor a gyűrű r-edik sejtjében",
+        "zebra_ueven": "az aktivátor egyenletes értéke",
+        "zebra_AB": "az aktivátor és a gátló utánpótlása",
+        "zebra_D": "az aktivátor és a gátló terjedése, időegységenként",
+        "zebra_ab": "a = B − A és b = B + A, ahogy Khudhair és társai írják",
+        "zebra_r": "D_u/D_v gyöke",
+        "zebra_p": "a hullám növekedési üteme, időegységenként",
+        "zebra_lambda": "a hullám hossza sejtekben; λ* a leggyorsabb",
+        "zebra_rates": "a reakció válasza kis változásokra, Turing a, b, c és d értéke",
+        "zebra_s": "a hullám hegyei a gyűrű körül",
+        "zebra_N": "sejtek a gyűrűben",
+        "zebra_n": "csúcsok a gyűrűben",
+        "zebra_w": "a sáv szélessége, sejtekben",
+        "zebra_k": "a növő hullámok határai; k² q-nak felel meg"
+      }
+    }
+  }
+}

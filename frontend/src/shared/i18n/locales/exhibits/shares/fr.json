@@ -1,0 +1,210 @@
+{
+  "experiments": {
+    "shares": {
+      "at": {
+        "sheets": "Deux feuilles transparentes, chacune imprimée de points noirs qui semblent semés au hasard : de loin, chacune est d’un gris uniforme. Posez l’une exactement sur l’autre, et une image apparaît.",
+        "shift": "Décalez la feuille du dessus de quelques points, et l’image a disparu.",
+        "naor": "Le procédé s’appelle cryptographie visuelle (Moni Naor et Adi Shamir, 1994) : on déchiffre avec les yeux, sans calculer. Chaque pixel de l’image devient quatre points sur chaque feuille, dont deux noirs."
+      },
+      "view_sheets": "Feuille 1 et feuille 2 sur une table lumineuse, la feuille 2 mobile",
+      "view_counts": "Combien de fois chacun des six motifs se trouve sur des pixels clairs et sur des pixels sombres",
+      "view_trick": "Les six motifs : feuille 1, feuille 2 sur des pixels clairs et sombres, et ce que donne la superposition",
+      "play": {
+        "title": "Superposer les feuilles",
+        "hint": "« Superposer » pousse la feuille 2 exactement sur la feuille 1 ; les curseurs la décalent point par point, et à la souris vous la tirez directement (sur un téléphone par sa languette bleue). « Nouvelles feuilles » tire une nouvelle paire. « En moyenne » veut dire : sur toutes les feuilles que le hasard peut tirer.",
+        "lay": "Superposer",
+        "apart": "À côté",
+        "new": "Nouvelles feuilles",
+        "sheet1": "Feuille 1",
+        "sheet2": "Feuille 2",
+        "picture": "Image",
+        "pictures": {
+          "heart": "Cœur",
+          "key": "Clé",
+          "star": "Étoile",
+          "eye": "Œil"
+        },
+        "scheme": "Motifs de la feuille 1",
+        "schemes": {
+          "six": "Au hasard parmi 6",
+          "two": "Au hasard parmi 2",
+          "one": "Toujours le même"
+        },
+        "dx": "Feuille 2 vers la droite (points)",
+        "dx_hint": "À quelle distance à droite de la feuille 1 se trouve la feuille 2, en points : 0 exactement dessus, 44 à côté. Dès 2 points, l’image a disparu.",
+        "dy": "Feuille 2 vers le bas (points)",
+        "dy_hint": "De combien la feuille 2 est plus bas que la feuille 1, en points ; négatif, plus haut.",
+        "subpixel": "Taille d’un point",
+        "subpixel_hint": "La largeur d’un point sur la feuille. Le repère : 1,75 mm, l’écart entre deux bords qu’un œil normal sépare encore tout juste à 6 m.",
+        "distance": "Votre distance",
+        "distance_hint": "De combien de mètres vous regardez les feuilles. Dès qu’un point paraît plus petit qu’une minute d’arc, les points se fondent en gris.",
+        "caption": "Les deux feuilles sur une table lumineuse, la feuille 2 bordée de bleu. Chaque pixel de l’image est sur chaque feuille un carré de 2 × 2 points, dont deux noirs. De loin, le dessin montre chaque carré par son gris.",
+        "status": {
+          "beside": "Côte à côte : chaque feuille seule est un bruit uniforme, deux points noirs sur quatre dans chaque pixel.",
+          "exact": "Exactement superposées : les pixels clairs sont noirs à {{light}} %, les sombres à {{dark}} %.",
+          "shifted": "Décalage à droite {{dx}}, vers le bas {{dy}} : pixels clairs noirs à {{light}} %, sombres à {{dark}} %.",
+          "seen": {
+            "clear": "L’image se voit nettement.",
+            "faint": "L’image se voit encore faiblement.",
+            "negative": "On voit un faible négatif : en moyenne, les pixels clairs sont plus sombres que les sombres.",
+            "gone": "L’image a disparu : en moyenne, pixels clairs et sombres sont aussi sombres les uns que les autres."
+          },
+          "far": "À {{distance}} m, les points se fondent en gris (dès {{merge}} m)."
+        },
+        "light": "Clair : noir",
+        "dark": "Sombre : noir",
+        "expected_light": "Clair, en moyenne",
+        "expected_dark": "Sombre, en moyenne",
+        "merge": "Les points se fondent dès"
+      },
+      "test": {
+        "title": "Examiner une feuille seule",
+        "hint": "Qui a une feuille et un soupçon sur l’image peut compter : combien de fois chaque motif se trouve sur les pixels clairs et combien sur les sombres. Si les motifs dépendent de l’image, le test du χ² de Pearson le montre. « Compter les motifs » compte la feuille ci-dessus et teste 1000 autres paires.",
+        "count": "Compter les motifs",
+        "sheet": "Feuille",
+        "first": "Feuille 1",
+        "second": "Feuille 2",
+        "waiting": "Pas encore compté. Qu’en pensez-vous : la feuille 2, qui est pourtant faite à partir de l’image, en révèle-t-elle quelque chose ?",
+        "caption": "Combien de fois chacun des six motifs se trouve sur les pixels clairs de l’image et combien sur les sombres, chaque fois en proportion ; en tirets, la proportion que donne un hasard uniforme.",
+        "light_bars": "sur pixels clairs",
+        "dark_bars": "sur pixels sombres",
+        "verdict": {
+          "same": "Cette feuille porte partout le même motif : il n’y a rien à compter, et elle ne révèle rien.",
+          "leaks": "p ≤ {{p}} : le hasard ne se répartit presque jamais aussi inégalement. Cette feuille révèle l’image.",
+          "flagged": "p = {{p}} : frappant – mais le pur hasard le fait aussi pour une feuille sur vingt. Les 1000 paires montrent à quelle fréquence.",
+          "quiet": "p = {{p}} : les motifs se répartissent sur les pixels clairs et sombres comme le fait le hasard. Aucun indice de l’image."
+        },
+        "chi": "χ² de cette feuille",
+        "dof": "Degrés de liberté",
+        "p": "Valeur p",
+        "flagged": "Frappantes sur 1000 (p ≤ 5 %)",
+        "mean": "χ² moyen sur 1000",
+        "mean_note": "pur hasard : {{dof}}"
+      },
+      "trick": {
+        "sheet1": "Feuille 1, 1/6 chacun",
+        "white2": "Feuille 2, clair",
+        "white_stack": "superposées",
+        "black2": "Feuille 2, sombre",
+        "black_stack": "superposées",
+        "caption": "Les six motifs, chacun avec la probabilité 1/6 sur la feuille 1. Sur un pixel clair, la feuille 2 porte le même motif, à moitié noir une fois superposé ; sur un sombre, le motif complémentaire, tout noir une fois superposé. Les deux lignes de la feuille 2 contiennent chacune les six motifs une fois."
+      },
+      "sweet": {
+        "trick": "La feuille 1 est un dé à six faces, lancé avant que quiconque regarde l’image. La feuille 2 montre la même face ou la face opposée, selon que le pixel est clair ou sombre. Comme chacun des six motifs a son complémentaire parmi les six, la feuille 2 est elle aussi un dé honnête – sur les pixels clairs comme sur les sombres. L’image n’est que dans la paire : pareil donne du gris, l’opposé donne du noir.",
+        "numbers": "Compté sur 1000 paires de feuilles du cœur : le test signale 5,9 % des feuilles 2, là où le pur hasard en signalerait 5 % ; leur χ² moyen est 5,01, le hasard donne 5. Sans hasard, toujours le même motif sur la feuille 1, la feuille 2 révèle le cœur avec χ² = 400."
+      },
+      "model": {
+        "intro": "L’image compte 20 × 20 pixels, clairs ou sombres. Sur chaque feuille, chaque pixel devient 2 × 2 points, deux noirs et deux transparents : l’un des six motifs de Naor et Shamir, deux horizontaux, deux verticaux, deux en diagonale. La feuille 1 en prend un au hasard pour chaque pixel, sans regarder l’image ; la feuille 2 le même sur les pixels clairs et le complémentaire sur les sombres.",
+        "share": "La règle : le motif de la feuille 1 est l’un des six, chacun avec 1/6. Sur un pixel clair, la feuille 2 porte le même motif, sur un sombre son complémentaire, noir et transparent échangés.",
+        "stack": "Superposé, un point noir reste noir quoi qu’il y ait par-dessus (un « ou »). Des motifs identiques donnent deux points noirs sur quatre, des complémentaires les quatre. La différence, divisée par les quatre points, est le contraste α de Naor et Shamir.",
+        "stack_numbers": "Un pixel clair superposé est ainsi à moitié noir, un gris moyen, et un sombre tout noir : le contraste vaut 1/2. Le cœur de la page compte 178 pixels sombres sur 400.",
+        "alone_intro": "Une feuille seule : la feuille 1 est faite avant que l’image soit fixée, elle ne peut donc rien en savoir. La feuille 2 est son motif ou le complémentaire de celui-ci. Comme les six motifs ont leurs complémentaires parmi eux, le complémentaire d’un motif tiré uniformément est de nouveau tiré uniformément.",
+        "alone": "Sur les pixels clairs comme sur les sombres, la feuille 2 porte chaque motif avec la même probabilité 1/6. Qui n’a qu’elle ne peut distinguer les pixels clairs des sombres, quelle que soit sa puissance de calcul.",
+        "test_intro": "On peut le vérifier l’image en main : on compte combien de fois chaque motif se trouve sur les pixels clairs et sur les sombres, un tableau de 2 lignes et 6 colonnes, et on teste selon Pearson si les motifs dépendent de la couleur.",
+        "test": "Le χ² de Pearson mesure l’écart entre les pixels comptés O et ceux attendus si motif et couleur étaient indépendants, E. Un tableau de 2 lignes et 6 colonnes a 5 degrés de liberté ; la valeur p est la probabilité que le pur hasard donne un χ² aussi grand ou plus grand.",
+        "test_numbers": "À 5 degrés de liberté, χ² = 11,07 est la limite pour p = 5 % : le pur hasard la dépasse pour une feuille sur vingt. Les feuilles de la page donnent χ² = 9,11 pour la feuille 1 et 4,25 pour la feuille 2 (p = 0,10 et 0,51). Sur 1000 paires, le test signale 5,7 % des feuilles 1 et 5,9 % des feuilles 2, aussi souvent que pour du pur bruit. Avec les deux seuls motifs horizontaux, il en reste ainsi ; avec toujours le même motif, la feuille 2 porte l’image elle-même, χ² = 400, autant que le nombre de pixels.",
+        "shift_intro": "Décalée : si la feuille 2 est à côté, un point de la feuille 1 rencontre un point de la feuille 2 qui appartient à un autre pixel ou au même. Les motifs de deux pixels sont tirés indépendamment, chaque point noir avec 1/2.",
+        "shift": "Deux points de pixels différents sont noirs superposés, sauf si tous deux sont transparents : avec 3/4. Décalé d’un pixel entier, cela vaut pour chaque point, que le pixel soit clair ou sombre.",
+        "shift_numbers": "Décalé de deux points, chaque pixel est donc noir à 75 % en moyenne, et l’image a disparu. Décalé d’un point, deux points de chaque pixel rencontrent encore des points du même pixel : les pixels clairs sont alors noirs à 79,2 % en moyenne, les sombres à 70,8 %, un faible négatif ; d’un point en diagonale, 77,1 % et 72,9 %.",
+        "eye_intro": "L’œil : Naor et Shamir impriment les points si serrés que l’œil en fait la moyenne. Un œil normal (acuité 10/10) sépare deux points lumineux distants d’une minute d’arc.",
+        "eye": "Un point de largeur S vu à la distance D apparaît sous l’angle visuel V. À partir de la distance où il apparaît sous une minute d’arc, les points se fondent ; la page en fait une limite nette.",
+        "eye_numbers": "Des points de 2 mm se fondent dès 6,9 m, de 1 mm dès 3,4 m. De loin, chaque feuille seule montre partout le même gris : deux points noirs sur quatre."
+      },
+      "computed": {
+        "system": "Rien ne bouge ici selon une équation : la page tire des nombres au hasard, pose des motifs et compte. Les feuilles viennent d’un générateur aléatoire avec graine (Mulberry32) : le pixel i, ligne par ligne, reçoit le i-ème nombre u_i et avec lui son motif. Une graine est donc une paire de feuilles ; « Nouvelles feuilles » prend la suivante.",
+        "draw": "Le motif de la feuille 1 pour le pixel i : le i-ème nombre aléatoire fois six, arrondi vers le bas.",
+        "pvalue": "La valeur p, la queue supérieure de la loi du χ² à k degrés de liberté, sous forme fermée pour k impair : la fonction d’erreur complémentaire et une courte somme.",
+        "solved": "Ce que montrent les feuilles superposées est compté point par point. Ce qu’elles montrent en moyenne est sommé exactement pour chaque pixel sur tous les motifs de la feuille 1 : dans un même pixel sur les motifs eux-mêmes, entre pixels différents comme produit de deux probabilités indépendantes. Les 1000 paires du test ont les graines à partir de celle de la page.",
+        "left_out": "Laissé de côté : le flou progressif de l’œil (la page trace une limite nette) ; des feuilles pas tout à fait transparentes et des points pas tout à fait noirs ; des feuilles posées de travers ou tournées ; les procédés pour trois feuilles et plus, et pour les niveaux de gris. Et une feuille 1 utilisée deux fois : les deux feuilles 2 de deux images montrent, superposées, où les images diffèrent (tout noir) et où non (à moitié). Comme un masque jetable, la feuille 1 ne sert qu’une fois."
+      },
+      "symbols": {
+        "a": "motif de la feuille 1 pour le pixel i, l’un des six",
+        "b": "motif de la feuille 2 pour le pixel i",
+        "abar": "complémentaire du motif : noir et transparent échangés",
+        "x": "couleur du pixel i : 0 clair, 1 sombre",
+        "j": "l’un des six motifs",
+        "H": "nombre de points noirs d’un pixel, superposé",
+        "or": "superposé : noir là où l’une des deux feuilles est noire",
+        "alpha": "contraste selon Naor et Shamir",
+        "m": "points par pixel",
+        "chi": "statistique de test de Pearson",
+        "O": "pixels comptés de couleur r avec le motif c",
+        "E": "nombre attendu en cas d’indépendance",
+        "N": "nombre de pixels",
+        "k": "degrés de liberté",
+        "Ps": "probabilité qu’un point superposé soit noir, les deux points venant de pixels différents",
+        "V": "angle visuel",
+        "S": "largeur d’un point",
+        "D": "distance de l’œil",
+        "u": "nombre aléatoire du générateur pour le pixel i",
+        "p": "valeur p",
+        "y": "moitié du χ²",
+        "Gamma": "fonction gamma"
+      }
+    },
+    "checks": {
+      "cases": {
+        "shares": {
+          "contrast": {
+            "title": "Superposées : contraste 1/2",
+            "setting": "Les feuilles de la page pour le cœur, exactement superposées.",
+            "reads": "Chaque feuille seule est un choix au hasard de deux points noirs et deux blancs et paraît gris moyen. Superposées, le résultat est soit gris moyen (pour le blanc), soit tout noir (pour le noir). Le contraste α est la différence relative de points noirs entre les deux.",
+            "why": "Vérifie que la page fait les feuilles selon la règle et les superpose correctement. À la main : (4 − 2)/4 = 1/2, comme 1/2^(k−1) pour k = 2 feuilles."
+          },
+          "critical": {
+            "title": "χ² = 11,07 à 5 degrés de liberté : p = 0,05",
+            "setting": "Le test avec lequel la page examine une feuille : 2 × 6 cases, donc 5 degrés de liberté.",
+            "reads": "La table de la source donne χ² = 11,07 pour la valeur p 0,05 à 5 degrés de liberté. La valeur p est la probabilité d’une valeur au moins aussi extrême : 1 moins la fonction de répartition.",
+            "why": "Vérifie la valeur p de la page là où elle dit d’une feuille qu’elle est « frappante ». À la main : la table ; la page donne 0,05001, et la table arrondit au centième, ce qui déplace p de 0,0001."
+          },
+          "mean_chi": {
+            "title": "1000 feuilles 2 : χ² moyen = 5",
+            "setting": "1000 paires de feuilles pour le cœur à partir de la graine de la page, chaque feuille 2 testée seule.",
+            "reads": "Une variable distribuée selon le χ² à k degrés de liberté a pour espérance k et pour variance 2k ; la moyenne de n d’entre elles a la variance 2k/n. Un tableau de r lignes et c colonnes a (r − 1)(c − 1) degrés de liberté.",
+            "why": "Vérifie que la feuille 2 se comporte comme du pur bruit : si elle dépendait de l’image, son χ² serait plus grand en moyenne. À la main : (2 − 1)(6 − 1) = 5 ; la page donne 5,01, trois erreurs types sont admises, 3·√(10/1000)/5 = 6 %."
+          },
+          "one_subpixel": {
+            "title": "Décalée d’un point : un faible négatif",
+            "setting": "Les feuilles de la page pour le cœur, la feuille 2 d’un point vers la droite.",
+            "reads": "Chaque pixel devient sur chaque feuille 2 × 2 points sous l’une de six formes : horizontale, verticale, en diagonale. Superposées, le « ou » s’applique : un point est noir s’il est noir sur l’une des feuilles.",
+            "why": "Vérifie ce que la page montre en moyenne quand les feuilles ne coïncident pas. À la main : les six motifs passés en revue donnent 17/24 aux pixels sombres et 19/24 aux clairs, une différence de −1/12.",
+            "step": "Aucune source ne calcule le décalage. D’un point vers la droite, la colonne de droite d’un pixel de la feuille 1 se trouve sous la colonne de gauche du même pixel de la feuille 2 (le même motif sur les pixels clairs, le complémentaire sur les sombres) ; sa colonne de gauche sous un autre pixel, dont les points sont noirs indépendamment avec 1/2 chacun, ensemble noirs avec 3/4. En moyenne sur les six motifs : clair 19/24, sombre 17/24."
+          },
+          "no_chance": {
+            "title": "Sans hasard : la feuille 2 révèle l’image, χ² = 400",
+            "setting": "La feuille 1 porte partout le même motif ; la feuille 2 testée seule.",
+            "reads": "Le coefficient phi, appelé MCC en apprentissage automatique, mesure l’association de deux caractères à deux valeurs chacun : +1 est une prédiction parfaite. Pour un tableau 2 × 2, |MCC| = √(χ²/n).",
+            "why": "Vérifie que le test de la page trouve une fuite là où il y en a une : sans hasard, le motif de la feuille 2 prédit la couleur de chaque pixel, |φ| = 1. À la main : χ² = n = 400 pixels."
+          },
+          "acuity": {
+            "title": "Des points de 1,75 mm se fondent dès 6 m",
+            "setting": "Des points de 1,75 mm, regardés à 6 m.",
+            "reads": "Une vision de 6/6 (20/20) signifie séparer deux points lumineux distants d’une minute d’arc ; à 6 m, un tel œil sépare des contours distants d’environ 1,75 mm. L’angle visuel est V = 2·arctan(S/2D).",
+            "why": "Vérifie la distance à partir de laquelle la page fond les points en gris. À la main : les 6 m de la source ; la page donne 6,016 m, 0,27 % de plus, et les 1,75 mm de la source sont arrondis à 0,29 % près."
+          }
+        }
+      },
+      "symbols": {
+        "shares_alpha": "contraste selon Naor et Shamir",
+        "shares_H1": "points noirs d’un pixel sombre, superposé",
+        "shares_H0": "points noirs d’un pixel clair, superposé",
+        "shares_m": "points par pixel",
+        "shares_k": "nombre de feuilles",
+        "shares_p": "valeur p",
+        "shares_F": "fonction de répartition de la loi du χ²",
+        "shares_chi": "χ² de Pearson",
+        "shares_dof": "degrés de liberté",
+        "shares_rc": "lignes et colonnes du tableau",
+        "shares_sigma": "variance de la moyenne",
+        "shares_sheets": "nombre de feuilles testées",
+        "shares_d1": "proportion de noir sur les pixels sombres, en moyenne",
+        "shares_d0": "proportion de noir sur les pixels clairs, en moyenne",
+        "shares_phi": "coefficient phi",
+        "shares_pixels": "nombre de pixels",
+        "shares_D": "distance à partir de laquelle les points se fondent",
+        "shares_S": "largeur d’un point",
+        "shares_V": "angle visuel, une minute d’arc"
+      }
+    }
+  }
+}

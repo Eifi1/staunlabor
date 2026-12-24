@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "jetengine": {
+      "at": {
+        "engine": "Devant vous est suspendu un réacteur, coupé dans sa longueur. L’air entre à gauche et sort à droite. Une partie traverse le cœur chaud, où brûle le carburant. Le reste, bien plus grand, est soufflé autour du cœur par la soufflante, la roue à aubes à l’avant.",
+        "play": "Retirez la soufflante, puis remettez-la, toujours avec autant de carburant. Laissez l’avion à l’arrêt, puis faites-le voler. Quand le réacteur pousse-t-il le plus ?"
+      },
+      "view_scene": "Un réacteur coupé : l’air entre à gauche et sort plus vite à droite, la poussée va vers la gauche",
+      "view_power": "Une barre : la part de la puissance qui pousse l’avion et celle qui reste dans l’air",
+      "view_thrust": "La poussée selon la vitesse de vol, pour trois taux de dilution",
+      "view_fuel": "Le carburant par poussée selon le taux de dilution : la courbe du modèle et 21 réacteurs",
+      "scene": {
+        "in": "entrée : {{speed}} m/s",
+        "out": "sortie : {{speed}} m/s",
+        "push": "Poussée : {{push}} kN"
+      },
+      "power": {
+        "all": "Puissance donnée à l’air : {{mw}} MW",
+        "push": "pousse l’avion : {{mw}} MW",
+        "wake": "reste derrière en vent : {{mw}} MW",
+        "caption": "À l’arrêt, la poussée appuie mais ne déplace rien : toute la puissance part dans le vent derrière l’avion."
+      },
+      "thrust": {
+        "up": "Poussée en kN",
+        "along": "Vitesse de vol en km/h",
+        "fan": "dilution {{ratio}} : 1",
+        "bare": "sans soufflante",
+        "caption": "Toujours 1,04 kg de carburant par seconde. La soufflante aide le plus quand l’avion est lent : au décollage."
+      },
+      "fuel": {
+        "up": "Carburant par poussée au décollage, g/(kN·s)",
+        "along": "Taux de dilution",
+        "model": "modèle",
+        "page": "réacteur de cette page (ajusté)",
+        "others": "20 autres réacteurs",
+        "caption": "La courbe est ajustée à un seul réacteur et atteint les 20 autres à 11 % près. Données de la liste de moteurs du livre « Civil Jet Aircraft Design »."
+      },
+      "play": {
+        "title": "Jeter de l’air vers l’arrière",
+        "hint": "Le carburant reste le même tant que vous ne touchez pas à son curseur. Changez la soufflante et comparez la poussée, au sol et en croisière.",
+        "caption": "Les points sont de l’air, cent fois plus lent qu’en réalité ; la montée de sa vitesse à l’intérieur est simplifiée. Vu du réacteur, il entre à la vitesse de vol.",
+        "ground": "Au sol",
+        "cruise": "Croisière",
+        "fans": {
+          "bare": "sans soufflante",
+          "page": "soufflante, 6 : 1",
+          "wide": "grande soufflante, 11 : 1"
+        },
+        "bypass": "Taux de dilution",
+        "bypass_hint": "Combien de fois plus d’air passe autour du cœur qu’à travers. Le repère : 6, le réacteur des premiers Airbus A320.",
+        "speed": "Vitesse de vol",
+        "speed_hint": "La vitesse à laquelle l’air vient au réacteur. Le repère : 854 km/h, Mach 0,8 à 10,7 km d’altitude.",
+        "fuel": "Carburant",
+        "fuel_hint": "La quantité de kérosène qui brûle dans le cœur. Le repère : 1,04 kg par seconde, pleine poussée au décollage.",
+        "push_tile": "Poussée",
+        "air_tile": "Air à travers le réacteur",
+        "gain_tile": "Sort plus vite de",
+        "share_tile": "Part qui pousse l’avion",
+        "sfc_tile": "Carburant par poussée",
+        "bare_tile": "Poussée sans soufflante",
+        "status": {
+          "ground_fan": "Chaque seconde, le réacteur jette {{air}} kg d’air vers l’arrière, du repos à {{out}} m/s : {{push}} kN de poussée. Sans soufflante, le même carburant donnerait {{bare}} kN dans le modèle.",
+          "ground_bare": "Sans soufflante, le réacteur ne jette que {{air}} kg d’air par seconde vers l’arrière, mais à {{out}} m/s. Cela donne {{push}} kN de poussée.",
+          "flight_fan": "Chaque seconde, {{air}} kg d’air entrent à {{in}} m/s et sortent à {{out}} m/s : {{push}} kN de poussée. {{share}} % de la puissance poussent l’avion.",
+          "flight_bare": "Sans soufflante : {{air}} kg d’air par seconde, entrée à {{in}} m/s, sortie à {{out}} m/s. Cela donne {{push}} kN de poussée, et seuls {{share}} % de la puissance poussent l’avion."
+        }
+      },
+      "model": {
+        "intro": "Pour se pousser en avant, il faut pousser autre chose en arrière. Le réacteur prend l’air qui le traverse. Il le presse vers l’arrière, et l’air presse tout autant vers l’avant, sur les aubes et les parois à l’intérieur. Le jet ne s’appuie pas sur l’air derrière l’avion.",
+        "push": "La poussée est l’air qui passe chaque seconde, fois la vitesse qu’il gagne. Au sol, ce sont 386 kg, de 0 à 288 m/s : 111 kN, le poids de 11,3 tonnes.",
+        "power": "Un air plus rapide coûte de la puissance, qui croît avec le carré de la vitesse. Ici, un kilogramme de kérosène donne à l’air 15,4 MJ d’énergie de mouvement, 36 % de sa chaleur. À 1,04 kg par seconde, cela fait 16,0 MW.",
+        "bypass": "À travers le cœur passent toujours 55 kg d’air par seconde. La soufflante en souffle B fois autant autour ; B s’appelle taux de dilution et vaut 6 ici. Dans le modèle, tout l’air sort à la même vitesse.",
+        "speed": "Plus l’avion est rapide, plus l’air arrive déjà vite, et moins il gagne de vitesse. Des 111 kN, il en reste 52 à 854 km/h dans le modèle, avec le même carburant. S’il sortait aussi vite qu’il entre, la poussée serait nulle.",
+        "rocket": "Une fusée peut voler même sans air, car elle emporte tout ce qu’elle jette vers l’arrière. Ici, c’est de l’eau :"
+      },
+      "computed": {
+        "out": "À l’énergie de mouvement de l’air qui arrive s’ajoute la puissance du carburant. On en tire la vitesse de sortie, puis la poussée. Ce sont des formules directes ; la page les recalcule à chaque changement.",
+        "share": "Seule une part de la puissance pousse l’avion, le reste demeure derrière en vent. À 854 km/h, dans le modèle, 78 % poussent avec la soufflante et 46 % sans elle. Cette part s’appelle rendement propulsif.",
+        "sources": "Le calcul prend le CFM56-5A1 des premiers Airbus A320. Un seul nombre est ajusté, l’énergie de mouvement par kilogramme de carburant, sur ce réacteur à l’arrêt. Au décollage, le modèle atteint le carburant de 20 autres réacteurs à 11 % près. Deux autres, le RB211-524H et le RB211-535E4, sont laissés de côté : pour le décollage, la liste semble donner presque leur valeur de croisière, et le modèle serait 33 et 38 % au-dessous. En croisière, il compte 17 % de trop.",
+        "left_out": "Il manque surtout l’altitude : l’air y est plus rare, il en passe moins, et le réacteur demande moins de carburant. La vitesse comprime déjà l’air à l’avant, et il est froid ; les deux aident le cœur. Manquent aussi les pertes dans la soufflante et la masse du carburant dans le jet, au plus 2,2 % de l’air."
+      },
+      "sweet": {
+        "trick": "Un avion à réaction pousse contre l’air qu’il jette lui-même vers l’arrière. Pour la poussée compte la masse fois la vitesse, mais on paie la masse fois la vitesse au carré. Il est donc plus économe d’accélérer un peu beaucoup d’air que d’accélérer énormément un peu d’air.",
+        "slow": "La même chose en une ligne : plus l’air sort lentement, plus la même puissance donne de poussée.",
+        "numbers": "Dans le modèle, à l’arrêt, le même carburant déplace sept fois plus d’air avec la soufflante. Il sort à 288 au lieu de 761 m/s, et la poussée est 2,6 fois plus grande : 111 au lieu de 42 kN. À 854 km/h, elle l’est encore 1,7 fois.",
+        "limit": "Pourquoi pas plus grande encore ? Avec 11 : 1 au lieu de 6 : 1, la poussée croît dans le modèle de 31 % au sol, mais de 9 % seulement à 854 km/h. Et une grande soufflante est lourde et freine elle-même dans l’air, ce que la page ne compte pas.",
+        "rotor": "Il en va de même pour l’hélicoptère : son grand rotor pousse beaucoup d’air lentement vers le bas."
+      },
+      "symbols": {
+        "T": "poussée",
+        "air": "tout l’air à travers le réacteur, chaque seconde",
+        "in": "vitesse de l’air qui arrive, égale à celle du vol",
+        "out": "vitesse de l’air derrière le réacteur, vue de lui",
+        "P": "puissance donnée à l’air",
+        "fuel": "carburant par seconde",
+        "core": "air à travers le cœur, 55 kg/s",
+        "B": "taux de dilution : air autour du cœur pour une part à travers",
+        "eta": "rendement propulsif : part de la puissance qui pousse l’avion",
+        "e": "énergie de mouvement de l’air par kilogramme de carburant, 15,4 MJ/kg"
+      }
+    },
+    "checks": {
+      "cases": {
+        "jetengine": {
+          "small_fan": {
+            "title": "Petite soufflante : 14,7 g par kN et seconde",
+            "setting": "Taux de dilution 1,77, au sol, plein carburant.",
+            "reads": "La liste de moteurs : le JT8D-219 de Pratt & Whitney demande au décollage 0,519 livre de carburant par heure et par livre de poussée, soit 14,70 g/(kN·s).",
+            "why": "Vérifie ce que coûte une soufflante plus petite, sur un réacteur auquel rien n’est ajusté : 14,86. 5 % sont admis. Le modèle n’est pas aussi proche de tous : d’autres réacteurs de la liste s’en écartent jusqu’à 11 %."
+          },
+          "middle_fan": {
+            "title": "Soufflante moyenne : 12,7 g par kN et seconde",
+            "setting": "Taux de dilution 3,07, au sol, plein carburant.",
+            "reads": "La même liste : pour le Tay 651 de Rolls-Royce, 0,450 livre par heure et par livre de poussée, 12,75 g/(kN·s).",
+            "why": "Vérifie un point entre les deux autres : 12,26, soit 4 % de moins. 5 % sont admis ; d’autres réacteurs de la liste s’écartent jusqu’à 11 %."
+          },
+          "cruise": {
+            "title": "En croisière : 16,9 g par kN et seconde",
+            "setting": "Taux de dilution 6, 854 km/h, plein carburant.",
+            "reads": "La même liste, le réacteur de cette page : à Mach 0,80 et 35 000 pieds, 0,596 livre par heure et par livre de poussée, 16,88 g/(kN·s).",
+            "why": "Montre où le modèle est trop simple : 19,82, soit 17 % de trop. En altitude, l’air est froid et déjà comprimé par la vitesse, et le cœur tire davantage du carburant. 20 % sont admis."
+          },
+          "efficiency": {
+            "title": "78 % de la puissance poussent",
+            "setting": "Taux de dilution 6, 854 km/h, plein carburant.",
+            "reads": "Wikipedia, « Propulsive efficiency » : pour les moteurs qui aspirent l’air, le rendement propulsif vaut 2/(1 + v₉/v₀), avec la vitesse v₉ du jet et celle du vol v₀.",
+            "why": "Vérifie le partage de la puissance : la page divise poussée fois vitesse par la puissance et trouve le même 0,78."
+          },
+          "no_fan": {
+            "title": "Sans soufflante : 42,0 kN",
+            "setting": "Sans soufflante, au sol, plein carburant.",
+            "reads": "NASA Glenn : la poussée dépend de la quantité d’air et de la différence de ses vitesses. Et la liste de moteurs : 25 000 livres de poussée pour un taux de dilution de 6.",
+            "why": "Vérifie ce qu’apporte la soufflante à l’arrêt : √7 fois la poussée avec le même carburant.",
+            "step": "Depuis le repos, la puissance vaut ½·ṁ·v² et la poussée ṁ·v, donc la poussée au carré vaut 2·P·ṁ. Un septième de l’air à puissance égale divise la poussée par √7 : 111,2 kN par 2,646."
+          },
+          "wake": {
+            "title": "3,56 MW restent derrière en vent",
+            "setting": "Taux de dilution 6, 854 km/h, plein carburant.",
+            "reads": "Wikipedia, « Propulsive efficiency » : toute propulsion de ce genre laisse un jet derrière elle, dont l’énergie est la puissance du moteur moins celle qui pousse en avant.",
+            "why": "Vérifie qu’aucune puissance ne se perd : la page calcule le vent d’après la vitesse de l’air par rapport au sol et trouve les mêmes 3,56 MW.",
+            "step": "La puissance est de 16,00 MW, comme à l’arrêt. La poussée, 52,4 kN, fois 237,2 m/s fait 12,44 MW. Le reste demeure dans l’air."
+          }
+        }
+      },
+      "symbols": {
+        "jetengine_T": "poussée",
+        "jetengine_air": "tout l’air à travers le réacteur, chaque seconde",
+        "jetengine_in": "vitesse de l’air qui arrive, égale à celle du vol",
+        "jetengine_out": "vitesse de l’air derrière le réacteur, vue de lui",
+        "jetengine_P": "puissance donnée à l’air",
+        "jetengine_fuel": "carburant par seconde",
+        "jetengine_core": "air à travers le cœur, 55 kg/s",
+        "jetengine_B": "taux de dilution : air autour du cœur pour une part à travers",
+        "jetengine_eta": "rendement propulsif : part de la puissance qui pousse l’avion",
+        "jetengine_T0": "poussée sans soufflante"
+      }
+    }
+  }
+}

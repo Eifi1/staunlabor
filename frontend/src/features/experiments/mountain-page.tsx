@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/mountain";
 import { ExhibitFrame } from "./exhibit-frame";
 import { MountainComputed, MountainModel, MountainTrick } from "./mountain-sections";
 import { SceneView } from "./mountain-views";
@@ -65,6 +66,7 @@ export function MountainPage() {
   return (
     <ExhibitFrame
       exhibit="mountain"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.mountain.at.board")}</p>

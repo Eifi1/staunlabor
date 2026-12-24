@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "tablecloth": {
+      "at": {
+        "setup": "A plate stands on a laid table, 40 cm from the cloth's far edge and 40 cm from the table's edge, over which the cloth hangs. A glass of water or a full bottle can take its place.",
+        "pull": "Seize the hanging end and jerk: the cloth shoots out from under the plate, which hardly moves. Pull slowly instead and the plate comes along with the cloth, over the edge and onto the floor.",
+        "classic": "A magician's classic and a favourite of physics lectures. It is often explained by inertia alone; what decides it is the friction between plate and cloth."
+      },
+      "view_scene": "The table from the side: the cloth, the dish, the hand that pulls",
+      "view_chart": "The dish's speed and the cloth's over time",
+      "view_trick": "How far the dish slides against how fast the cloth is pulled",
+      "play": {
+        "title": "Pull the cloth",
+        "hint": "Set the pull's speed and press «Pull», or swipe the cloth's end in the drawing: your swipe's speed is the pull's. The pull is shown slowed down.",
+        "pull": "Pull",
+        "just": "Just fast enough",
+        "dish": "Dish",
+        "dish_plate": "Plate",
+        "dish_glass": "Glass of water",
+        "dish_bottle": "Bottle",
+        "slow": "Slow motion",
+        "speed": "Pull speed",
+        "speed_hint": "How fast the hand pulls the cloth away, from the first instant on (the jerk itself is taken as sudden). The mark: just fast enough for less than 2 cm.",
+        "cloth": "Friction on the cloth μ_D",
+        "cloth_hint": "Kinetic friction between dish and cloth: 0.16 as UCSB measured a plate on a tablecloth, 0.2 in the olympiad's problem. Silk is smoother, linen and wool rougher.",
+        "table": "Friction on the table μ_T",
+        "table_hint": "Kinetic friction between dish and bare table (assumed: 0.4, as in the olympiad's problem). It brakes the dish once the cloth is gone.",
+        "behind": "Cloth behind the dish L",
+        "behind_hint": "How far the cloth reaches behind the dish: this much cloth must slip under it.",
+        "edge": "Dish to the table's edge D",
+        "edge_hint": "How far the dish stands from the edge over which the cloth is pulled; past it, the dish falls.",
+        "caption": "The table from the side, the fall to the floor drawn shorter. Dashed: where the dish stood; the tick: 2 cm on.",
+        "two_cm": "2 cm",
+        "swipe": "swipe the cloth's end",
+        "slip": "Under the cloth",
+        "off": "Speed off the cloth",
+        "impulse": "Friction's impulse",
+        "moved": "Slid",
+        "rides_note": "rides along",
+        "falls_note": "falls off",
+        "leave": "Leaves the cloth from",
+        "stay": "Stays on the table from",
+        "target": "Under 2 cm from",
+        "lift": "Edge lifts from μ",
+        "status": {
+          "ready": "Laid. The hand will pull at {{v}} m/s.",
+          "pulling": "The cloth is being pulled …",
+          "stays": "{{dish}}: leaves the cloth after {{t}} s at {{u}} m/s and stops {{moved}} cm on – {{cloth}} cm on the cloth, {{table}} cm on the table.",
+          "under": "Less than 2 cm: the trick worked.",
+          "falls": "{{dish}}: leaves the cloth after {{t}} s at {{u}} m/s, but slides over the table's edge and falls.",
+          "rides": "{{dish}}: too slow – after {{t}} s as fast as the cloth, rides along and falls off the table.",
+          "edge_on_cloth": "{{dish}}: still on the cloth at the table's edge – falls.",
+          "lifts_cloth": "On the cloth its back edge lifts: {{mu}} · {{h}} cm is more than {{r}} cm – it starts to tip.",
+          "lifts_table": "Braking on the table its front edge lifts: {{mu}} · {{h}} cm is more than {{r}} cm – it starts to tip."
+        }
+      },
+      "chart": {
+        "caption": "The dish's speed (the area under it is how far it goes) and the cloth's; the dot: where it leaves the cloth.",
+        "cloth": "Cloth",
+        "axis_time": "time in s, to",
+        "axis_speed": "speed in m/s"
+      },
+      "trick": {
+        "caption": "How far the dish slides at each pull, on logarithmic axes; dashed: the fast pull's limit, a quarter for each doubling. Shaded: so slow that it rides along.",
+        "rides": "rides along",
+        "edge": "table's edge",
+        "two_cm": "2 cm",
+        "axis_speed": "pull in m/s",
+        "axis_slide": "slide in cm"
+      },
+      "model": {
+        "intro": "While the cloth slips under the dish, kinetic friction pulls it along; once the cloth's far edge has passed, the bare table brakes it. Both forces are the same at every speed (Coulomb's law of friction), and the model takes the hand's pull as sudden and then steady, as the problem «Zaubertrick» of the German selection for the 2024 International Physics Olympiad does.",
+        "friction": "The cloth pulls the dish with its weight times the friction coefficient; divided by its mass, its acceleration: the same for every dish, heavy or light.",
+        "leave_intro": "The cloth runs on at v, the dish speeds up from rest. The cloth's far edge, L behind the dish, has passed under it when the cloth has gone L further than the dish.",
+        "leave": "The time the cloth slips under the dish, the smaller root of the quadratic. Below the speed √(2μ_D·g·L) there is no root: the dish reaches the cloth's speed first and rides along.",
+        "leave_numbers": "At the page's start, 1.5 m/s with UCSB's 0.16 and 40 cm of cloth behind the plate, the cloth slips under it for 0.32 s. Below 1.12 m/s the plate rides along and falls off the table.",
+        "impulse": "The friction's impulse is its force times the time it acts; it is the momentum the dish leaves the cloth with.",
+        "impulse_numbers": "On the 0.6 kg plate the friction pulls with 0.94 N for 0.32 s: 0.30 N·s, so it leaves the cloth at 0.50 m/s. A faster pull does not lessen the force, only the time.",
+        "slide": "How far the dish goes: speeding up on the cloth, then braking on the table, both with the speed u it leaves the cloth at.",
+        "slide_numbers": "The plate slides 8.1 cm on the cloth and 3.2 cm on the table: 11.3 cm in all. The glass and the bottle slide just as far – the mass cancels; only their impulse grows with it, 0.23 and 0.63 N·s.",
+        "least": "The slowest pull that leaves the dish at most s from where it stood: the slide's formula turned round, t* being the time the cloth may slip under it.",
+        "least_numbers": "Less than 2 cm takes 3.07 m/s; to stay on the table at all, 1.14 m/s. On the olympiad's table, a vase in the middle of a round table 30 cm in radius, with 0.2 and 0.4, it is 1.1 m/s, and the vase then stops exactly at the edge.",
+        "fast": "Pulled fast, the cloth's edge passes in about L/v, and the slide falls with the square of the speed.",
+        "fast_numbers": "Twice 3.07, 6.14 m/s, leaves the plate 4.7 mm: about a quarter. At 10 m/s it is 1.8 mm.",
+        "tip_intro": "A tall dish can tip: the friction pulls at its foot, its inertia acts at its centre of mass, h above it. The pressure under the foot shifts by μ·h to hold it upright, and it cannot shift past the foot's rim r.",
+        "tip": "The dish starts to tip when the friction coefficient times the height of its centre is more than its foot's half width – on the cloth backwards, braking on the table forwards. Derived (Mechanics Map, «Slipping vs. Tipping»); whether it then falls over, the page does not compute.",
+        "tip_numbers": "The full bottle, its centre 11 cm high on a foot 3.7 cm in radius, lifts its front edge braking on the table: 0.4 · 11 cm = 4.4 cm. The glass of water only past 0.64, the plate never (7.5)."
+      },
+      "computed": {
+        "system": "The whole model is one equation of motion for the dish whose right-hand side changes between three constants: while the cloth slips under it, while it rides along, and on the bare table; over the table's edge it falls freely to the floor, 0.75 m below.",
+        "phases": "The dish's acceleration, phase by phase: the friction's μ_D·g while the cloth is still under it and faster, none while it rides at the cloth's speed, the table's −μ_T·g once the cloth has gone, until it stops.",
+        "solved": "Each phase is a motion with constant acceleration, solved exactly; each change – the cloth's edge passing, the speeds becoming equal, the table's edge, the stop, the floor – is the root of a quadratic equation. No time steps: the browser computes where the dish is at any moment from these closed forms, frame by frame (held to the engine).",
+        "left_out": "Left out: how the hand gets the cloth up to speed (a real jerk takes milliseconds, in which the friction acts longer); static friction, which the sudden jerk breaks at once (UCSB measured 0.19); the cloth's mass, stretch and folds – a fold pushes against the dish's side; the angle of the pull over the edge; a dish falling over; the water sloshing; rolling, bouncing and the air."
+      },
+      "sweet": {
+        "trick": "The trick is not that the dish is too heavy to move: the friction pulls every dish with the same share of its weight, at every speed. It is the time. Pulled fast, the cloth is gone before the friction has given the dish much speed – and the slide grows with the square of that speed.",
+        "numbers": "At 1.5 m/s the cloth slips under the plate for 0.32 s, at 3.07 m/s for 0.135 s, at 6.14 m/s for 0.066 s; the plate slides 11.3 cm, 2 cm and 4.7 mm."
+      },
+      "symbols": {
+        "F": "the friction's force on the dish",
+        "muD": "kinetic friction coefficient between dish and cloth",
+        "m": "the dish's mass",
+        "g": "gravity's acceleration, 9.80665 m/s²",
+        "a": "the dish's acceleration on the cloth",
+        "v": "the cloth's speed",
+        "t1": "the time the cloth slips under the dish",
+        "L": "how far the cloth reaches behind the dish",
+        "J": "the friction's impulse",
+        "u": "the dish's speed as it leaves the cloth",
+        "s": "how far the dish slides in all",
+        "muT": "kinetic friction coefficient between dish and table",
+        "vs": "the slowest pull for a slide of at most s",
+        "tstar": "the time the cloth may slip under the dish for that slide",
+        "mu": "the friction coefficient under the dish's foot",
+        "h": "height of the dish's centre of mass",
+        "r": "from the foot's middle to its rim",
+        "x": "the dish's place, from where it stood",
+        "t": "time since the pull began",
+        "mus": "the friction coefficients on the cloth and on the table"
+      }
+    },
+    "checks": {
+      "cases": {
+        "tablecloth": {
+          "least_speed": {
+            "title": "The olympiad's table: 1.1072 m/s",
+            "setting": "A vase in the middle of a round table 30 cm in radius, as large as its cloth, μ_D = 0.2, μ_T = 0.4: the slowest pull at which it stays on the table.",
+            "reads": "The cloth is pulled at a steady speed; the friction forces on cloth and table do not depend on the speed of sliding, F_D = μ_D·m·g and F_T = −μ_T·m·g. The least speed is v_min = (√(1 + μ_D/μ_T) + 1/√(1 + μ_D/μ_T))·√(R·μ_D·g/2) = 1.1 m/s for R = 30 cm, μ_D = 0.2, μ_T = 0.4.",
+            "why": "Checks the page's slowest pull that keeps the dish on the table against the source's closed form. By hand: (√1.5 + 1/√1.5)·√(0.3 · 0.2 · 9.80665/2) = 2.04124 · 0.54240 = 1.1072 m/s; the source, with g = 9.81, rounds to 1.1."
+          },
+          "at_edge": {
+            "title": "At that speed it stops at the edge: 30 cm",
+            "setting": "The olympiad's table, pulled at its least speed, 1.1072 m/s.",
+            "reads": "The vase's whole slide is d = v²_Vase/(2g)·(1/μ_D + 1/μ_T); at the least speed it comes out d = R: the vase stops exactly at the table's edge.",
+            "why": "Checks the page's way of the dish, phase by phase – on the cloth, then braking on the table – against the source's statement that at its least speed the vase stops at the edge."
+          },
+          "off_speed": {
+            "title": "Off the cloth at 2 m/s: 0.3198 m/s",
+            "setting": "The olympiad's table, the cloth pulled at 2 m/s.",
+            "reads": "The vase's highest speed is its speed as it slides off the cloth: v_Vase = μ_D·g·t = v·(1 − √(1 − 2μ_D·g·R/v²)). The cloth has gone (1 + x)·R at v while the vase went x·R, accelerating at μ_D·g.",
+            "why": "Checks when the page's cloth edge passes under the dish and how fast the dish is then. By hand: 2 · (1 − √(1 − 2 · 0.2 · 9.80665 · 0.3/4)) = 0.3198 m/s, after 0.163 s."
+          },
+          "slide": {
+            "title": "The page's start: 11.27 cm",
+            "setting": "The page's plate, 40 cm from the cloth's far edge and from the table's edge, μ_D = 0.16 (UCSB's measurement), μ_T = 0.4, pulled at 1.5 m/s.",
+            "reads": "The whole slide is d = v²_Vase/(2g)·(1/μ_D + 1/μ_T), with v_Vase = v·(1 − √(1 − 2μ_D·g·R/v²)). UCSB measured a plate on its tablecloth: μ_s = 0.19, μ_k = 0.16 (11.85 N to keep it sliding under 73.2 N); glass and silverware probably not much different.",
+            "why": "Checks the page's start against the source's formula, with the cloth behind the plate and the room before the edge both 40 cm. By hand: u = 0.5026 m/s, d = 0.5026²/(2 · 9.80665) · (1/0.16 + 1/0.4) = 11.27 cm."
+          },
+          "leave_speed": {
+            "title": "Slower than 1.0848 m/s, it rides along",
+            "setting": "The olympiad's table pulled at 1.09 m/s, just above: the vase leaves the cloth, but too fast to stop on the table.",
+            "reads": "κ is the cloth's speed over the speed the vase would reach accelerating at μ_D·g across the whole radius, √(2μ_D·g·R). A real time for leaving the cloth exists only if κ ≥ 1; below, the vase reaches the cloth's speed and is pulled off the table with it.",
+            "why": "Checks the page's slowest pull at which the dish leaves the cloth against the source's κ = 1. By hand: √(2 · 0.2 · 9.80665 · 0.3) = 1.0848 m/s."
+          },
+          "impulse": {
+            "title": "The friction's impulse at the start: 0.3016 N·s",
+            "setting": "The page's start: the 0.6 kg plate, μ_D = 0.16, the cloth's edge 40 cm behind it, pulled at 1.5 m/s.",
+            "reads": "The friction force once sliding has begun is μ_k times the normal force, and kinetic friction does not depend on the sliding speed. An impulse is the change of momentum, J = ∫F dt = m·v₂ − m·v₁. The cloth goes v·t while the plate, accelerating at μ_D·g, goes ½·μ_D·g·t².",
+            "why": "Checks the page's impulse and the plate's momentum. By hand: t from 1.5·t − ½ · 0.16 · 9.80665 · t² = 0.4 by the quadratic formula, 0.3203 s; J = 0.16 · 0.6 kg · 9.80665 m/s² · 0.3203 s = 0.9414 N · 0.3203 s = 0.3016 N·s.",
+            "step": "No source states the impulse of the cloth's friction. The friction μ_D·m·g is constant while the cloth slips, so its impulse ∫F dt is the force times the time t the cloth takes to pass, and that is the plate's momentum m·u as it leaves the cloth."
+          }
+        }
+      },
+      "symbols": {
+        "tablecloth_vmin": "the slowest pull at which the vase stays on the table",
+        "tablecloth_muD": "kinetic friction between vase and cloth",
+        "tablecloth_muT": "kinetic friction between vase and table",
+        "tablecloth_R": "the table's radius: the cloth behind the vase and the room before the edge",
+        "tablecloth_d": "how far the vase slides in all",
+        "tablecloth_vV": "the vase's speed as it slides off the cloth",
+        "tablecloth_v": "the cloth's speed",
+        "tablecloth_kappa": "the cloth's speed over the speed the vase would reach across the radius",
+        "tablecloth_v1": "the slowest pull at which the vase leaves the cloth",
+        "tablecloth_J": "the friction's impulse",
+        "tablecloth_m": "the plate's mass",
+        "tablecloth_t": "the time the cloth slips under the plate"
+      }
+    }
+  }
+}

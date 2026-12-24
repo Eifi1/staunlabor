@@ -13,7 +13,7 @@ Young's paper in the Philosophical Transactions of 1800, which was not read;
 Mersenne's laws as Wikipedia gives them.
 
 There is no time loop: the page draws the browser port
-(``simulate/pluck.ts``), held to this engine by ``engine-cases.json``, and
+(``simulate/pluck.ts``), held to this engine by ``simulate/cases``, and
 what is measured here is the engine the port copies: :func:`fundamental_hz`,
 :func:`swing_m` and :func:`place_m`, through which :func:`corners` draws.
 """

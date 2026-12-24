@@ -35,7 +35,7 @@ import { RandomButton } from "./random-button";
 import { markSeen, randomHref } from "./random-exhibit";
 import { useTried } from "./tried";
 import { CHECKS_ANCHOR, CheckSection } from "./check-section";
-import { checkCases } from "./checks";
+import type { ExhibitChecks } from "./check-types";
 import { CheckStatus } from "./check-status";
 import { usePhoneStage } from "./phone-stage";
 import "@/shared/ui/formula-styles";
@@ -86,6 +86,7 @@ function nextExhibit(exhibit: Exhibit) {
 
 export function ExhibitFrame({
   exhibit,
+  checks,
   atTheExhibit,
   whatHappens,
   computed,
@@ -93,6 +94,8 @@ export function ExhibitFrame({
   children,
 }: {
   exhibit: Exhibit;
+  /** Its check cases, from the page's own `checks/<exhibit>.ts`. */
+  checks: ExhibitChecks;
   /** What a visitor sees and does. */
   atTheExhibit: ReactNode;
   /** The model, step by step. */
@@ -124,11 +127,10 @@ export function ExhibitFrame({
   // The bars name the parts this page has: the chair, which does not move,
   // has no "How it is computed", and an exhibit without cases no checks. The
   // phone's bar has an icon and a short word for each.
+  const hasCases = checks.cases.length > 0;
   const barParts: BarPart[] = [
     { id: PARTS.tryIt, label: t("experiments.frame.bar.try_it"), icon: Hand },
-    ...(checkCases(exhibit).length > 0
-      ? [{ id: CHECKS_ANCHOR, label: t("experiments.frame.bar.checks"), icon: ClipboardCheck }]
-      : []),
+    ...(hasCases ? [{ id: CHECKS_ANCHOR, label: t("experiments.frame.bar.checks"), icon: ClipboardCheck }] : []),
     { id: PARTS.sweetSpot, label: t("experiments.frame.bar.sweet_spot"), icon: Lightbulb },
     { id: PARTS.whatHappens, label: t("experiments.frame.bar.what_happens"), icon: Eye },
     ...(computed ? [{ id: PARTS.computed, label: t("experiments.frame.bar.computed"), icon: Cpu }] : []),
@@ -167,7 +169,7 @@ export function ExhibitFrame({
         description={t(`experiments.exhibits.${exhibit}.summary`)}
       />
 
-      <CheckStatus exhibit={exhibit} />
+      <CheckStatus exhibit={exhibit} hasCases={hasCases} />
 
       {/* The parts as a bar held under the site's header while the page
           scrolls (Marcel, 2026-11-24): every page has the same parts, so a
@@ -221,7 +223,7 @@ export function ExhibitFrame({
         {/* The examples are settings like the sliders: right under the play,
             and on a phone under its stuck picture, which stays in sight while
             the reader sets the exhibit to one (Marcel, 2026-12-14). */}
-        <CheckSection exhibit={exhibit} />
+        <CheckSection exhibit={exhibit} checks={checks} />
       </section>
 
       {/* The trick after the play and its examples, the formulas last (Marcel, 2026-12-14). */}

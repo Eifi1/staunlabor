@@ -1,0 +1,228 @@
+{
+  "experiments": {
+    "keys": {
+      "at": {
+        "room": "Anna és Ben egy emberekkel teli teremben áll, és olyan titkos számra van szükségük, amelyet csak ők ketten ismernek. Korábban sosem találkoztak. Négy számot kiáltanak egymásnak, és a teremben mindenki hallja mind a négyet. Ezután mindketten számolnak magukban, és ugyanazt a számot kapják.",
+        "listener": "Középen egy hallgatózó áll, és mindent felír. Ön átveheti a helyét, és megkeresheti a kulcsot. Vagy állítson oda egy csalót, aki nemcsak hallgatózik, hanem a saját számait adja tovább.",
+        "small": "Így állapodnak meg a kulcsokban az interneten is, csak sokkal nagyobb számokkal. Az itteniek elég kicsik ahhoz, hogy követni lehessen a számolást: bemutató, nem valódi titkokhoz való."
+      },
+      "view_room": {
+        "listens": "A terem: balra Anna, jobbra Ben a titkos számukkal, köztük a kikiáltott számok és a hallgatózó a jegyzeteivel",
+        "you": "A terem: balra Anna, jobbra Ben, a titkos számuk letakarva, középen Ön a jegyzeteivel",
+        "forges": "A terem: balra Anna, jobbra Ben, középen a csaló, aki mindkettejüknek a saját számát adja"
+      },
+      "view_clock": "Az óra számai (összesen {{p}}), rajta a hallgatózó próbái ugrásokként",
+      "view_paint": "A csere festékkel: két út ugyanazon a három színen át ugyanahhoz a barnához",
+      "view_jumps": "Az alap hatványai sorban, ugráló pontokként",
+      "room": {
+        "public": "nyilvános",
+        "anna": "Anna",
+        "ben": "Ben",
+        "listener": "A hallgatózó jegyzete",
+        "you": "Az Ön jegyzete",
+        "forger": "A csaló, m = {{m}}",
+        "both_keys": "Annával {{a}}, Bennel {{b}}"
+      },
+      "play": {
+        "title": "Négy szám a termen át",
+        "hint": "Indítsa el a cserét; utána a hallgatózó egymás után próbálja a kitevőket. Vagy válassza meg, ki álljon középen.",
+        "step": "Még egy próba",
+        "redraw": "Új titkok",
+        "middle": "Középen áll",
+        "middles": {
+          "listens": "egy hallgatózó",
+          "you": "én magam",
+          "forges": "egy csaló"
+        },
+        "captions": {
+          "listens": "Szaggatott az, amit csak a tulajdonosa lát. A termen p, g, A és B megy át; a K kulcs soha.",
+          "you": "Ön hallja p, g, A és B értékét. Keresse meg a kitevőt, amely A-t ad, és megvan a kulcs is.",
+          "forges": "A csaló elfogja A-t és B-t, és mindkettejüknek a saját M számát adja. Mindketten jól számolnak, de vele."
+        },
+        "clock_caption": "A maradékok órája, felül a 0: minden próba még egyszer szoroz g-vel és továbbugrik, az 1-től indulva. A teli pontokat g előbb-utóbb eléri, az üreseket soha. Bekarikázva A és B, valamint K, amint megvan.",
+        "p": "p prímszám",
+        "p_hint": "Nyilvános. Ennyi szám van az órán; a csúszka prímről prímre ugrik.",
+        "g": "g alap",
+        "g_hint": "Nyilvános. Ezzel szorzunk. Némelyik alap minden számot elér, némelyik csak néhányat.",
+        "a": "Anna titka, a",
+        "a_hint": "Anna kitevője. Nem hagyja el a fejét; csak A = gᵃ mod p hangzik el.",
+        "b": "Ben titka, b",
+        "b_hint": "Ben kitevője. Csak B = gᵇ mod p hangzik el.",
+        "m": "A csaló titka, m",
+        "m_hint": "A saját kitevője: mindkettejüknek M = gᵐ mod p értékét adja.",
+        "your_try": "Az Ön kitevője",
+        "tried": "A hallgatózó kitevője",
+        "tried_hint": "Az éppen próbált kitevő. Ha A-t ad, ugyanolyan jó, mint az igazi.",
+        "moments": {
+          "open": "Anna és Ben hangosan megállapodik p-ben és g-ben; mindkettő mindenki számára a táblán áll.",
+          "secrets": "Mindketten gondolnak egy titkos számra, és senkinek sem mondják el.",
+          "calls_a": "Anna átkiáltja A-t a termen.",
+          "calls_b": "Ben visszakiáltja B-t.",
+          "keys": "Mindketten a másik számával és a saját titkukkal számolnak."
+        },
+        "status": {
+          "not": "Annának és Bennek is ez a kulcsa: {{key}}. A hallgatózó próbája {{tried}}: {{power}} = {{value}}, a keresett szám {{call}}.",
+          "found": "Megfelelő kitevő: {{tried}}, mert {{power}} = {{call}}. Így a hallgatózónak is megvan a kulcs: {{sum}} = {{key}}.",
+          "you_not": "Az Ön próbája {{tried}}: {{power}} = {{value}}, a keresett szám {{call}}. Tovább.",
+          "you_found": "Megvan: {{power}} = {{call}}. A kulcs {{sum}} = {{key}}.",
+          "forged": "A közös kulcs Anna szerint {{a}}, Ben szerint {{b}}. Mindketten a csalóval osztoznak rajta, nem egymással, és nem veszik észre.",
+          "forged_same": "A közös kulcs Anna és Ben szerint is {{a}}. Ezúttal véletlenül ugyanaz a szám, de a csaló is ismeri, és egyikük sem veszi észre."
+        },
+        "clock_caption_forges": "A maradékok órája, felül a 0: a csaló az 1-től m-szer ugrik tovább, minden ugrás szorzás g-vel, egészen a saját M számáig. Bekarikázva A, B és M."
+      },
+      "figures": {
+        "call_a": "Anna kiáltja: A",
+        "call_b": "Ben kiáltja: B",
+        "key": "K kulcs",
+        "no_key": "nincs közös",
+        "order": "Számok, amelyeket g elér",
+        "order_full": "mind; ilyen alap itt {{roots}} van",
+        "order_weak": "összesen {{most}} közül: gyenge alap",
+        "steps": "Anna szorzásai",
+        "steps_note": "A kiszámításához",
+        "tries": "Próbák a találatig",
+        "tries_note": "táblázattal: {{table}} bejegyzés, ugrások: {{leaps}}",
+        "same_key": "véletlenül azonos, a csaló is ismeri",
+        "order_some": "összesen {{most}} közül: nem mind"
+      },
+      "duel": {
+        "title": "Ugyanez nagyobb számokkal",
+        "hint": "Hosszabbítsa meg a prímszámot, és hasonlítsa össze, mennyit kell számolnia Annának, és mennyit a hallgatózónak. 26 bitig valóban kiszámoljuk, afölött becsüljük.",
+        "again": "Új titkok",
+        "bits": "p hossza",
+        "bits_hint": "Kettes számrendszerbeli jegyekben (bit). 26 bitig az oldal az adott hosszúságú legnagyobb biztonságos prímet veszi.",
+        "status_real": "p = {{p}}, g = {{g}}: Anna száma {{a}}, Bené {{b}}, a kulcs {{key}}. A hallgatózónak eddig kell számolnia: {{secret}}.",
+        "status_years": "A rövidebb úton, másodpercenként egymilliárd lépéssel, a hallgatózónak {{years}} évre lenne szüksége.",
+        "status_short": "A rövidebb úton, másodpercenként egymilliárd lépéssel, a hallgatózó egy évnél hamarabb végez.",
+        "steps": "Anna szorzásai",
+        "tries": "A hallgatózó próbái",
+        "leaps": "Lépések táblázattal",
+        "leaps_note": "{{table}} bejegyzés, ugrások: {{leaps}}",
+        "most_steps": "Anna szorzásai, legfeljebb",
+        "most_tries": "Próbák, legfeljebb",
+        "most_leaps": "Lépések táblázattal, körülbelül"
+      },
+      "chart": {
+        "tries": "Hallgatózó, minden kitevőt kipróbálva",
+        "leaps": "Hallgatózó, táblázattal",
+        "steps": "Anna, legfeljebb",
+        "axis_work": "Számolási lépések",
+        "axis_bits": "p hossza (bit)",
+        "year": "egy év, másodpercenként egymilliárd",
+        "caption": "Számolási lépések tízhatványokban a prímszám hossza szerint: Anna vonala a földön marad, a hallgatózóé vég nélkül emelkedik. Függőlegesen a választott hossz."
+      },
+      "paint": {
+        "common": "mindenkié: sárga",
+        "anna": "Anna színe",
+        "ben": "Ben színe",
+        "first": "Anna keveréke",
+        "second": "Ben keveréke",
+        "open": "nyíltan cserélve",
+        "key": "a kulcs",
+        "again": "a saját szín is bele",
+        "caption": "Felül a mindenkinek szánt sárga és két titkos szín, középen a nyíltan kicserélt keverékek, alul mindketten még egyszer belekeverik a saját színüket. A két edényben ugyanaz a három szín van."
+      },
+      "jumps": {
+        "axis": "k kitevő",
+        "caption": "A maradék, ha {{g}}ᵏ osztója {{p}}, minden k kitevőre (az alap és a prím a fenti beállítás szerint). Egy pont magassága nem árulja el a kitevőjét."
+      },
+      "model": {
+        "intro": "Maradékokkal számolunk, mint az órán: p − 1 után újra 0 jön. Nyilvános egy p prímszám és egy g alap. Anna egy titkos a kitevőre gondol, Ben egy b kitevőre, és mindketten azt kiáltják, amit az alap ezzel ad:",
+        "call": "Ha p = 23, g = 5 és a = 6, akkor 5⁶ = 15 625 = 679 · 23 + 8: Anna a 8-at kiáltja. Ben, b = 15 kitevővel, a 19-et.",
+        "key": "Mindketten a hallott számot emelik a saját titkukra. Mivel a kitevők sorrendje nem számít, ugyanazt kapják: 19⁶ és 8¹⁵ is 2 maradékot ad 23-mal osztva.",
+        "listener": "Aki talál egy kitevőt, amely A-t ad, annak megvan a kulcs, akkor is, ha az nem Annáé. Ha p = 23, ez legfeljebb 22 próba. Gyors visszaút nem ismert; azt, hogy nincs, senki sem bizonyította.",
+        "order": "Egy alap hatványai mindig visszatérnek az 1-hez, és a lépések száma osztója p − 1-nek. Modulo 23 az 5 mind a 22 számot eléri, a 2 csak 11-et, a 22 csak 2-t. Ha p = 31 és g = 5, csak az 5, a 25 és az 1 fordul elő: mindössze három lehetséges kulcs van. Az oldal akkor nevez gyengének egy alapot, ha a számoknak legfeljebb a negyedét éri el. Ha p nagyon nagy, a fele is elég, mint az RFC 3526 2-es alapjánál. A mindent elérő alapok neve primitív gyök; a 23-nak 10 ilyen van.",
+        "middle": "A csere nem mondja meg, kivel beszélünk. Aki útközben ki tudja cserélni a számokat, mindkettejüknek a saját M számát adja, és utána mindegyikükkel van egy kulcsa. Segít például, ha a számok alá vannak írva, vagy ha ketten más úton összevetik a kulcsot.",
+        "real": "A gyakorlatban legalább 2048 bites prímeket használnak, ez 617 tízes számjegy (RFC 3526 és RFC 7919). Annának ott legfeljebb 4096 szorzásra van szüksége. Ekkora prímeknél a táblázat sem a legjobb támadás, hanem a számtestszita: ezzel találtak 2019-ben kitevőt egy 795 bites (240 jegyű) prímhez, mintegy 3200 magévnyi számolással (Boudot és mások). 2026 decemberéig nem találtunk ennél nagyobb ilyen számítást.",
+        "quantum": "Egy elég nagy kvantumszámítógép Shor 1994-es módszerével gyorsan megtalálná a kitevőt. Ezért ma olyan módszereket is hozzátesznek, amelyek más feladatokra épülnek.",
+        "history": "A módszert Whitfield Diffie és Martin Hellman tette közzé 1976-ban, Ralph Merkle egyik gondolatával. 1997-ben derült ki, hogy James Ellis, Clifford Cocks és Malcolm Williamson a brit GCHQ hírszerző szolgálatnál már korábban rájött ilyen módszerekre."
+      },
+      "computed": {
+        "system": "Itt semmit sem integrálunk; minden egész szám. Az oldal egy hatványt nem a − 1 szorzással számol ki, hanem a kitevő kettes számrendszerbeli jegyei mentén: minden további jegynél négyzetre emel, minden 1-esnél egyszer szoroz g-vel, és minden lépés után csak a maradékot tartja meg.",
+        "power": "Diffie és Hellman példája: a g¹⁸ kiszámításához négyszer kell négyzetre emelni és egyszer szorozni, ez 17 helyett öt lépés. A 18-as kitevő kettes számrendszerben 10010, két egyessel.",
+        "leaps": "A hallgatózó rövidebb útja (Shanks): táblázatot készít az első s hatványból, és A-tól mindig s kitevővel ugrik vissza, amíg a táblázatba nem ér. A 11ˣ mod 29 = 3 esetben 6 bejegyzés és 2 ugrás elég: x = 17.",
+        "duel": "26 bitnél ez 8192 bejegyzés és legfeljebb ugyanennyi ugrás a legfeljebb 67 millió próba helyett. Itt az oldal a választott hosszúságú legnagyobb biztonságos prímet veszi (a (p − 1)/2 is prím) és annak legkisebb primitív gyökét; a próbákat megadja, de nem végzi el, mert akkor számuk éppen Anna titka. 26 bitnél többet a böngésző egész számai szorzáskor nem bírnak el. A titkok egy egyszerű véletlengenerátorból jönnek, amely valódi kulcsokhoz alkalmatlan lenne.",
+        "left_out": "Kimaradt: a számtestszita, a p − 1 osztóin át vezető támadás (Pohlig és Hellman), az elliptikus görbék, az aláírások és az, amit a kulccsal azután titkosítanak. Nagyon nagy prímeknél a „táblázattal” görbe ezért túl magasra teszi a hallgatózó munkáját."
+      },
+      "sweet": {
+        "paint": "Festékkel azonnal látszik. Mindketten ugyanazzal a sárgával kezdenek, belekevernek egy titkos színt, és kicserélik a keverékeket. Ha a saját szín még egyszer belekerül, mindkét edényben ugyanaz a három van. Keverni gyors, és a sorrend mindegy; szétválasztani a hallgatózó nem tudja.",
+        "jumps": "Számoknál a maradék végzi a keverést. Nélküle könnyű lenne: 5⁷ nagyobb, mint 5⁶, tehát a kitevőt be lehetne keríteni. Modulo 23 azonban az 5⁶, 5⁷ és 5⁸ maradéka 8, 17 és 16. Egy próbán nem látszik, hogy közel járt-e.",
+        "numbers": "Ezért rövid az út oda, és hosszú vissza. A p minden további kettes számrendszerbeli jegye Annának legfeljebb két szorzással több, a hallgatózónak megduplázza a próbákat. 200 bitnél ez Annának legfeljebb 400, a hallgatózónak táblázattal is körülbelül 10³⁰: így számolta ki Diffie és Hellman 1976-ban."
+      },
+      "symbols": {
+        "p": "a prímszám, mindenki hallja",
+        "g": "az alap, mindenki hallja",
+        "ab": "Anna és Ben titkos kitevői, egész számok 1 és p − 1 között",
+        "AB": "a számok, amelyeket Anna és Ben kiált",
+        "mod": "az osztás maradéka",
+        "K": "a közös kulcs",
+        "x": "egy kitevő, amelyet a hallgatózó megtalál",
+        "ord": "az alap rendje: ennyi lépés után térnek vissza a hatványai az 1-hez",
+        "m": "a csaló titkos kitevője",
+        "M": "a szám, amelyet mindkettejüknek ad",
+        "KAKB": "a kulcsok, amelyeken Anna és Ben vele osztozik",
+        "S": "négyzetre emelések és szorzások az a kitevőjű hatványhoz",
+        "z": "az egyesek száma a kettes számrendszerbeli alakjában",
+        "s": "a táblázat hossza",
+        "i": "az ugrások száma",
+        "j": "hely a táblázatban, 0-tól"
+      }
+    },
+    "checks": {
+      "cases": {
+        "keys": {
+          "textbook": {
+            "title": "A tankönyvi példa: a kulcs 18",
+            "setting": "p = 23, g = 5, a = 4, b = 3.",
+            "reads": "Anna száma 5⁴ mod 23 = 4, Bené 5³ mod 23 = 10. Mindketten 18-at kapnak (Wikipédia).",
+            "why": "Az egész cserét ellenőrzi, számról számra. Véletlen, hogy itt Anna titka és a kiáltott száma is 4."
+          },
+          "eighteen": {
+            "title": "A 18. hatvány öt lépésben",
+            "setting": "p = 23, g = 5, a = 18.",
+            "reads": "Diffie és Hellman a 18. hatványt négy négyzetre emeléssel és egy szorzással számolja ki.",
+            "why": "Azt ellenőrzi, hogyan számolja az oldal Anna munkáját, az 1976-os cikk példáján."
+          },
+          "comes_round": {
+            "title": "A 4 modulo 7: három lépés után vissza",
+            "setting": "p = 7, g = 4.",
+            "reads": "A 4, a 16 és a 64 maradéka 7-tel osztva 4, 2 és 1. Aztán elölről kezdődik: a rend 3 (Wikipédia).",
+            "why": "Azt ellenőrzi, hány számot ér el egy alap. Ezzel az alappal csak három lehetséges kulcs van."
+          },
+          "ten_roots": {
+            "title": "Tíz jó alap modulo 23",
+            "setting": "p = 23, g = 7.",
+            "reads": "A Wikipédia táblázata szerint a 23 primitív gyökei: 5, 7, 10, 11, 14, 15, 17, 19, 20 és 21; számuk φ(22) = 10.",
+            "why": "Egyszerre ellenőrzi minden alap rendjét: az oldal azokat számolja, amelyek mind a 22 számot elérik."
+          },
+          "leaps": {
+            "title": "A rövidebb út: 11 a 17. hatványon modulo 29",
+            "setting": "p = 29, g = 11, a = 17.",
+            "reads": "A keresett x-re 11ˣ mod 29 = 3. Hat hatvány táblázatával 2 ugrás elég, a hely 5: x = 17 (német Wikipédia).",
+            "why": "A hallgatózó táblázatos útját ellenőrzi: a táblázatot, az ugrásokat és a találatot."
+          },
+          "two_hundred": {
+            "title": "200 bit: 10³⁰ lépés",
+            "setting": "p hossza: 200 bit.",
+            "reads": "Diffie és Hellman a hallgatózó munkáját √p-re, azaz 2¹⁰⁰-ra, mintegy 10³⁰-ra becsüli, szemben Anna legfeljebb 400 szorzásával.",
+            "why": "A görbe mögötti becslést ellenőrzi. A tízhatványokat hasonlítja össze, 30,10-et 30-cal; a cikk kerekít."
+          }
+        }
+      },
+      "symbols": {
+        "keys_K": "a közös kulcs",
+        "keys_AB": "a számok, amelyeket Anna és Ben kiált",
+        "keys_ab": "a titkos kitevőik",
+        "keys_p": "a prímszám",
+        "keys_g": "az alap",
+        "keys_ord": "a g alap rendje modulo p: ennyi lépés után jön 1",
+        "keys_phi": "Euler függvénye: 1 és n között hány számnak nincs közös osztója n-nel",
+        "keys_x": "a keresett kitevő",
+        "keys_s": "a táblázat hossza",
+        "keys_i": "az ugrások száma",
+        "keys_j": "hely a táblázatban, 0-tól",
+        "keys_n": "p hossza kettes számrendszerbeli jegyekben"
+      }
+    }
+  }
+}

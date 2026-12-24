@@ -1,0 +1,131 @@
+{
+  "experiments": {
+    "cone": {
+      "at": {
+        "rails": "Due binari diritti si aprono a V da un punto e intanto salgono. All'estremità stretta e bassa, un doppio cono vi è posato di traverso: due coni base contro base.",
+        "rolls": "Lasciato andare, rotola da solo fino all'estremità larga e alta – contro la gravità, a quanto pare."
+      },
+      "refused": {
+        "fall_through": "Così divaricati, i binari arrivano quasi alle punte del cono: ci cadrebbe in mezzo. Aiutano binari più corti, meno apertura o un cono più slanciato.",
+        "too_wide": "I binari partono più distanti di quanto sia lungo il cono: non vi poggerebbe."
+      },
+      "play": {
+        "title": "Lasciare andare il cono",
+        "hint_up": "Il cono è all'estremità bassa. Lo lasci andare e guardi dove rotola.",
+        "hint_down": "Il cono è all'estremità alta. Lo lasci andare e guardi dove rotola.",
+        "hint_stays": "Il cono è all'estremità bassa. Lo lasci andare e guardi dove rotola.",
+        "let_go": "Lasciare",
+        "verdict_up": "I binari salgono, l'asse del cono scende: rotola in su.",
+        "verdict_down": "I binari salgono più di quanto il cono si abbassi: rotola in giù.",
+        "verdict_stays": "Asse esattamente orizzontale: il cono resta fermo.",
+        "along": "Lungo i binari",
+        "axis": "Altezza dell'asse",
+        "speed_now": "Velocità dell'asse",
+        "spin": "Rotazione",
+        "spin_unit": "al s"
+      },
+      "views": {
+        "side": "Il doppio cono di lato: i binari in salita, il cono con il cerchio su cui rotola e, tratteggiato, il percorso del suo asse",
+        "front": "Il doppio cono di fronte: i binari si allargano salendo e il cono sprofonda tra di essi",
+        "side_caption": "Di lato",
+        "front_caption": "Di fronte, su per i binari"
+      },
+      "change": {
+        "title": "Modificare l'oggetto esposto",
+        "hint": "Decidono tre angoli: quanto salgono i binari, quanto si allargano e quanto è appuntito il cono.",
+        "slope": "Pendenza dei binari γ",
+        "slope_hint": "Quanto salgono i binari.",
+        "spread": "Apertura dei binari β",
+        "spread_hint": "L'angolo di ciascun binario con la linea centrale, visto dall'alto.",
+        "cone": "Angolo del cono α",
+        "cone_hint": "L'angolo tra superficie e asse del cono: più è grande, più rapidamente il cono si assottiglia verso le punte.",
+        "radius": "Raggio al centro",
+        "length": "Lunghezza dei binari",
+        "start_gap": "Distanza dei binari in basso",
+        "start_gap_hint": "Quanto distano i binari all'estremità bassa."
+      },
+      "model": {
+        "intro": "Il cono fa ciò che fa ogni corpo: rotola dove il suo baricentro sta più in basso. L'unica domanda è dove sia.",
+        "thin": "Il doppio cono è più spesso al centro e si assottiglia uniformemente verso le punte.",
+        "rails": "I binari si allargano verso l'alto e salgono.",
+        "axis": "Dove i binari sono più distanti, sostengono il cono più all'esterno, dove è più sottile: sta più in basso tra di essi. L'altezza del suo asse è quindi quella dei binari più un raggio che diminuisce verso l'alto.",
+        "condition": "Entrambe le parti cambiano in modo uniforme: l'asse percorre una retta. Se scende mentre i binari salgono, il cono rotola in su – esattamente quando tan γ è minore di tan α · tan β."
+      },
+      "symbols": {
+        "r": "il raggio del cono a distanza y dal suo centro",
+        "radius": "il raggio al centro",
+        "y": "la distanza dal centro, lungo l'asse",
+        "alpha": "l'angolo del cono, tra superficie e asse",
+        "x": "la posizione lungo i binari, dall'estremità bassa",
+        "d": "la distanza di ciascun binario dalla linea centrale",
+        "h": "l'altezza dei binari",
+        "beta": "l'apertura di ciascun binario",
+        "gamma": "la pendenza dei binari",
+        "z": "l'altezza dell'asse del cono",
+        "c": "il fattore del contatto esatto, vicino a 1"
+      },
+      "sweet": {
+        "heights": "Su tutta la loro lunghezza i binari salgono di {{rise}} cm. L'asse del cono intanto {{direction}} di {{fall}} cm.",
+        "falls": "scende",
+        "climbs": "sale",
+        "threshold": "Fino a una pendenza di {{threshold}}° questo cono rotola in su; qui i binari salgono di {{slope}}°.",
+        "exact": "Calcolato esattamente, un binario obliquo e in salita tocca il cono un po' a lato del punto sotto il suo asse. Il motore cerca quel punto: per l'oggetto standard l'asse sta 1,002 volte più in alto sul binario di quanto supponga il libro. Al limite, invece, il contatto è proprio sotto l'asse – lì la condizione dei libri è esatta."
+      },
+      "chart": {
+        "rail": "Altezza dei binari",
+        "axis": "Altezza dell'asse del cono",
+        "height": "Altezza",
+        "along": "Lungo i binari"
+      },
+      "figures": {
+        "threshold": "Pendenza limite",
+        "time": "Fino alla fine dei binari"
+      },
+      "computed": {
+        "energy": "Una sola coordinata, la posizione lungo i binari. Il cono rotola senza strisciare, quindi gira tanto veloce quanto avanza il suo asse, diviso per il raggio su cui sta rotolando – che diminuisce verso l'alto. L'energia di moto, rotazione e altezza resta la stessa. Con il metodo di Lagrange ne risulta un'equazione del secondo ordine, che il motore risolve con il metodo di Runge-Kutta a passi di un millisecondo.",
+        "m": "la pendenza del percorso dell'asse",
+        "rho": "il raggio su cui rotola il cono",
+        "x_dot": "la velocità lungo i binari",
+        "g": "accelerazione di gravità, 9,81 m/s²"
+      }
+    },
+    "checks": {
+      "cases": {
+        "cone": {
+          "axis_path": {
+            "title": "L'asse scende, i binari salgono",
+            "setting": "L'oggetto standard: raggio 6 cm, angolo del cono 20°, apertura 20°, pendenza 4°, binari lunghi 30 cm e distanti 6 cm in basso.",
+            "reads": "La linea dall'asse al contatto è inclinata dell'angolo δ, con sin δ = tan β·cos γ·tan α. Perciò l'asse percorre una retta che scende di δ − γ.",
+            "why": "Verifica il contatto esatto, che il motore di calcolo cerca per un'altra via, tramite la distanza del binario dal cono: su 30 cm l'asse scende di 1,88426 cm; le due vie coincidono a meno di 10⁻¹².",
+            "step": "La fonte misura i suoi angoli nel piano dei binari e chiama α ciò che qui è δ. Quel piano sale di γ; un binario che, visto dall'alto, si allarga di tan β per metro, nel piano si allarga di tan β·cos γ. Con tan φ = tan β·cos γ e l'angolo del cono α come ψ si ottiene sin δ, e visto dall'alto l'asse scende di l·tan(δ − γ) sulla lunghezza l."
+          },
+          "threshold": {
+            "title": "Il limite tra salire e scendere",
+            "setting": "Cono e apertura dell'oggetto standard; si cerca per bisezione tra 0° e 15° la pendenza alla quale l'asse resta alla stessa altezza su tutta la lunghezza.",
+            "reads": "Il cono rotola in su finché δ è maggiore della pendenza γ; al limite i due sono uguali. Ne segue la condizione dei libri, tan γ* = tan α·tan β, qui esatta.",
+            "why": "Verifica il limite che indica la pagina: 7,54628°. Lo si cerca con il contatto esatto del motore di calcolo, non con la formula della pagina; i due coincidono a meno di 10⁻¹².",
+            "step": "La prima fonte dà la condizione sin(δ − γ) > 0, al limite quindi δ = γ; la seconda sin δ = tan φ·tan ψ, convertita come sopra in tan β·cos γ·tan α. Con δ = γ si ha sin γ = tan β·cos γ·tan α, quindi tan γ = tan α·tan β."
+          },
+          "speed": {
+            "title": "La velocità dall'energia",
+            "setting": "L'oggetto standard, lasciato andare all'estremità bassa; letto dopo un secondo.",
+            "reads": "Ciò che l'asse perde in altezza diventa moto e rotazione: ½(1 + I/(M a²))·v² = g·Δz, con a il raggio su cui rotola il cono, e I = (3/10)·M·R² per due coni pieni.",
+            "why": "Verifica il ciclo dei passi temporali e il rotolamento sul raggio a che si restringe: 28,5357 cm/s dopo un secondo, a meno di 10⁻⁹. Più si sale, più energia sta nella rotazione.",
+            "step": "La prima fonte dà l'energia e, con le sue equazioni (7) e (8), dove sta l'asse e su quale raggio a rotola il cono, con gli angoli convertiti come sopra alla vista dall'alto. La seconda dà il momento d'inerzia di un cono; due coni uguali, base contro base, hanno lo stesso I/(M·R²)."
+          }
+        }
+      },
+      "symbols": {
+        "delta_cone": "inclinazione della linea dall'asse al contatto, rispetto alla normale al piano dei binari",
+        "alpha_cone": "angolo del cono, tra superficie e asse",
+        "beta_rail": "apertura di ciascun binario, vista dall'alto",
+        "gamma_rail": "pendenza dei binari",
+        "gamma_star": "pendenza limite",
+        "dz_axis": "di quanto scende l'asse",
+        "l_rails": "lunghezza dei binari, vista dall'alto",
+        "a_roll": "raggio su cui rotola il cono: dall'asse al contatto",
+        "radius_cone": "raggio del cono al centro"
+      }
+    }
+  }
+}

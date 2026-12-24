@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "cruising": {
+      "at": {
+        "car": "Un coche eléctrico circula a velocidad constante por una carretera llana. El aire le viene de frente aunque no sople viento: es el viento de la marcha.",
+        "forces": "Dos fuerzas lo frenan. Los neumáticos se amasan sin cesar bajo la carga, y hay que apartar el aire. El motor compensa ambas; solo por eso la velocidad se mantiene.",
+        "bar": "Usted elige la velocidad. La barra de abajo muestra adónde va la corriente para 100 km: a los neumáticos, al aire, a las pérdidas de la propulsión y a todo lo que funciona aparte."
+      },
+      "play": {
+        "title": "Conducir y ver quién se lleva la corriente",
+        "hint": "Vaya primero a 50 y luego a 120. «Empate» pone la velocidad a la que aire y neumáticos se llevan lo mismo, «Mínima corriente» la más ahorradora para el camino.",
+        "caption": "La carretera y el aire pasan tan rápido como el coche los encuentra. Con más área de resistencia el coche se dibuja más alto.",
+        "equal": "Empate",
+        "best": "Mínima corriente",
+        "speed": "Velocidad",
+        "speed_hint": "Constante, en carretera llana.",
+        "wind": "Viento de frente",
+        "wind_hint": "Por debajo de cero, el viento viene de atrás.",
+        "drag": "Área de resistencia al aire",
+        "drag_hint": "Superficie frontal por coeficiente aerodinámico. 0,65 m² es habitual en un turismo; más alto y anguloso significa más.",
+        "mass": "Masa con conductor",
+        "mass_hint": "Aprieta los neumáticos. Al aire le da igual.",
+        "aux": "Potencia aparte",
+        "aux_hint": "Luces, ordenadores, calefacción, refrigeración. Se suponen 0,5 kW; en un día frío el coche calienta con más.",
+        "status": {
+          "pushes": "El viento va más rápido que el coche y lo empuja. Solo lo frenan los neumáticos.",
+          "still": "El viento acompaña a {{speed}} km/h: alrededor del coche el aire está quieto y solo lo frenan los neumáticos.",
+          "tyres": "A {{speed}} km/h los neumáticos se llevan el {{tyres}} % del trabajo en las ruedas; el aire, el {{air}} %.",
+          "equal": "A {{speed}} km/h aire y neumáticos se llevan lo mismo. Más deprisa, pesa más el aire.",
+          "air": "A {{speed}} km/h el aire se lleva el {{air}} % del trabajo en las ruedas; los neumáticos, el {{tyres}} %."
+        },
+        "total_tile": "Corriente para 100 km",
+        "minutes_tile": "Tiempo para 100 km",
+        "wheels_tile": "Potencia en las ruedas",
+        "wind_tile": "De ella, por el viento",
+        "equal_tile": "Aire y neumáticos iguales a",
+        "best_tile": "Mínima corriente a",
+        "best_none": "Cuanto más despacio, menos",
+        "bar": "Corriente para 100 km:",
+        "car": "Coche",
+        "air_ahead": "Aire de frente",
+        "air_behind": "Aire de atrás",
+        "part": {
+          "tyres": "Neumáticos",
+          "air": "Aire",
+          "drive": "Pérdida en propulsión",
+          "aux": "Aparte"
+        }
+      },
+      "chart": {
+        "caption": "Corriente para 100 km a cada velocidad, desde abajo: neumáticos, aire, pérdida en la propulsión, aparte. La línea está en su velocidad.",
+        "speed": "velocidad en km/h",
+        "energy": "kWh para 100 km"
+      },
+      "trick": {
+        "caption": "Las dos fuerzas en el coche del principio, sin viento. El círculo marca el empate.",
+        "force": "fuerza en N",
+        "tyres": "Neumáticos: igual a cualquier velocidad",
+        "air": "Aire: doble velocidad, fuerza cuádruple"
+      },
+      "view_scene": "Un coche de lado con el aire pasando por encima y una barra: adónde va la corriente para 100 km",
+      "view_chart": "Gráfico: la corriente para 100 km según la velocidad, en cuatro partes apiladas",
+      "view_trick": "Gráfico: la fuerza de los neumáticos y la del aire según la velocidad",
+      "model": {
+        "intro": "El trabajo es fuerza por camino. En 100 km, cada 36 N de fuerza cuestan un kilovatio hora en las ruedas. Basta, pues, con conocer las fuerzas.",
+        "tyres": "La fuerza de los neumáticos es una parte fija del peso, aquí una centésima. La velocidad no aparece.",
+        "air": "La fuerza del aire crece con el cuadrado de su velocidad contra el coche. El viento de frente se suma a la velocidad propia.",
+        "air_numbers": "Al doble de velocidad, el coche encuentra en cada metro la misma cantidad de aire, pero tiene que darle el doble de velocidad, y eso es cuatro veces el trabajo. Para el aire, el coche del principio necesita en 100 km 2,1 kWh a 50 km/h y 8,4 a 100 km/h; para los neumáticos, 4,9 las dos veces.",
+        "way": "La corriente para un metro de camino: las dos fuerzas, divididas por la parte de la corriente que llega a las ruedas, más lo que funciona aparte. Esto último cuesta según el tiempo: cuanto más despacio, más.",
+        "way_numbers": "En este modelo, el coche del principio necesita para 100 km 9,5 kWh a 50 km/h, 21,0 a 120 km/h y 23,5 a 130 km/h. El viaje dura entonces 120, 50 y 46 minutos.",
+        "power": "La potencia es fuerza por velocidad. Por eso el aire exige ocho veces la potencia al doble de velocidad: cuatro veces el trabajo en la mitad del tiempo.",
+        "wind": "A 100 km/h contra un viento de 30 km/h, la fuerza del aire es la misma que a 130 km/h sin viento. El viento le cuesta entonces al coche del principio 7,0 kWh más en 100 km. De atrás, el mismo viento solo ahorra 5,2: entre ida y vuelta no se compensa."
+      },
+      "computed": {
+        "intro": "A velocidad constante no hay nada que seguir paso a paso: todo son fórmulas. De ellas salen dos velocidades.",
+        "equal": "El empate: aquí las dos fuerzas son iguales. Un coche pesado lo alcanza más tarde, uno alto y anguloso antes.",
+        "best": "La velocidad con la mínima corriente para el camino: más deprisa, el aire añade más de lo que se ahorra en lo que funciona aparte. Se busca entre los km/h enteros y luego partiendo por la mitad.",
+        "best_numbers": "Con 0,5 kW aparte está en 29 km/h; con 3 kW, en 53. Si no funciona nada aparte, no existe: cuanto más despacio, menos. Que se da en coches reales está medido: a 5 °C y en llano, un Renault ZOE gastó lo mínimo a 37 km/h en modo económico y a 50 en el normal (Mamala y otros, 2023).",
+        "measured": "Los fabricantes dejan rodar los coches y comunican a la agencia ambiental de EE. UU., la EPA, qué fuerzas los frenan. Para un Toyota Corolla de la lista de 2025, el modelo da a 100 km/h un 2,9 % menos de lo comunicado; para el turismo mediano de la lista, un 6 %. En ese coche mediano el empate está en 80 km/h; en el coche del principio, en 76.",
+        "assumed": "Se suponen el coche del principio (1800 kg, 0,65 m², neumáticos con una centésima del peso, 0,5 kW aparte) y que siempre llega a las ruedas el 82,5 % de la corriente. Es el centro de lo que indica el Departamento de Energía de EE. UU. para la propulsión eléctrica: de 15 a 20 % de pérdida.",
+        "left_out": "Quedan fuera acelerar y frenar, con la corriente que entonces vuelve, las cuestas, las curvas, la lluvia, el viento lateral y la pérdida al cargar. Además, los neumáticos reales piden algo más a mayor velocidad: en los modelos de 2019, la parte que no viene del aire (neumáticos y algo de roce de los frenos) creció cerca de un 30 % de 24 a 105 km/h. Y un motor de gasolina no cabe en este modelo, porque sus pérdidas dependen mucho de la carga."
+      },
+      "sweet": {
+        "trick": "Conducir rápido gasta tanto porque el aire se encarece con la velocidad y los neumáticos apenas. Despacio, la partida grande son los neumáticos y casi no se nota ir algo más deprisa. Por encima del empate se paga sobre todo aire.",
+        "numbers": "En el coche del principio los neumáticos tiran siempre con 177 N. El aire empuja con 75 N a 50 km/h y con 302 N a 100, y a 76 km/h son iguales. A 120 km/h, el 71 % del trabajo en las ruedas va al aire: no todo.",
+        "wind": "Para el aire no cuenta lo que marca el velocímetro, sino lo rápido que choca con el coche. Ponga un viento de atrás de 30 km/h y vaya a 30: los trazos se quedan quietos.",
+        "real": "Un coche más pesado cuesta lo mismo de más a cualquier velocidad: 500 kg cuestan 1,7 kWh en 100 km. Uno más alto apenas se nota en la ciudad y mucho en la autopista: 1 m² en vez de 0,65 cuesta 1,4 kWh más a 50 km/h y 7,9 más a 120 km/h."
+      },
+      "symbols": {
+        "FR": "fuerza de los neumáticos contra la marcha",
+        "cR": "coeficiente de rodadura, aquí 0,010",
+        "m": "masa del coche con conductor",
+        "g": "aceleración de la gravedad, 9,81 m/s²",
+        "FL": "fuerza del aire contra la marcha",
+        "rho": "densidad del aire, 1,2041 kg/m³ a 20 °C",
+        "cwA": "área de resistencia: coeficiente por superficie frontal",
+        "v": "velocidad del coche",
+        "w": "viento de frente, negativo de atrás",
+        "E": "corriente de la batería, como energía",
+        "s": "camino",
+        "eta": "parte de la corriente que llega a las ruedas, 0,825",
+        "PN": "potencia que funciona aparte",
+        "PL": "potencia contra el aire",
+        "vequal": "velocidad a la que aire y neumáticos cuestan lo mismo",
+        "vbest": "velocidad con la mínima corriente para el camino"
+      }
+    },
+    "checks": {
+      "cases": {
+        "cruising": {
+          "tonne": {
+            "title": "Una tonelada sobre ruedas: 98,1 N",
+            "setting": "Un coche de 1000 kg.",
+            "reads": "Una centésima del peso frena como fuerza de los neumáticos.",
+            "why": "Comprueba la fuerza de los neumáticos. A mano: 1000 kg · 9,81 m/s² · 0,01 = 98,1 N."
+          },
+          "eightfold": {
+            "title": "Doble velocidad, ocho veces la potencia",
+            "setting": "160 km/h frente a 80 km/h, sin viento.",
+            "reads": "La potencia contra el aire crece con el cubo de la velocidad.",
+            "why": "Comprueba el cubo. La fuente da 10 y 80 caballos, ocho veces más."
+          },
+          "headwind": {
+            "title": "A cien contra el viento: 14,2 kW",
+            "setting": "100 km/h contra un viento de 30 km/h.",
+            "reads": "Para la fuerza cuenta la suma de las dos velocidades; para la potencia, además, solo la del coche.",
+            "why": "Comprueba cómo entra el viento. A mano con la fórmula de la fuente: 14,175 kW."
+          },
+          "equal": {
+            "title": "Aire y neumáticos iguales: 76 km/h",
+            "setting": "El coche del principio.",
+            "reads": "Las dos fuerzas igualadas y despejada la velocidad.",
+            "why": "Comprueba el empate. A mano: los 176,58 N de los neumáticos dan 21,24 m/s, es decir, 76,5 km/h.",
+            "step": "Ambas fórmulas están en las fuentes. Igualadas, ½·ρ·c_w·A·v² = c_r·m·g, y despejando v dan la velocidad."
+          },
+          "thrifty": {
+            "title": "Mínima corriente con calefacción: 53 km/h",
+            "setting": "El coche del principio con 3 kW aparte, sin viento.",
+            "reads": "Sin viento, la velocidad con la mínima corriente para el camino es una raíz cúbica.",
+            "why": "Comprueba la búsqueda de la página, que no usa esta fórmula. A mano: 52,84 km/h.",
+            "step": "El consumo por trayecto es rodadura + aire + calefacción/v. Es mínimo donde la derivada es cero: ρ·c_w·A·v/η = P/v², es decir, v³ = η·P/(ρ·c_w·A) con η = 0,825."
+          },
+          "coasting": {
+            "title": "Un coche que rueda libre: 478,5 N",
+            "setting": "Un Toyota Corolla de 1531 kg a 100 km/h.",
+            "reads": "El fabricante comunica tres coeficientes: uno fijo, uno por la velocidad y uno por la velocidad al cuadrado.",
+            "why": "Comprueba las dos fuerzas juntas en un coche medido. La página da 464,7 N, un 2,9 % menos, porque le falta la parte central; se permite un 5 %. El área de resistencia de 0,677 m² sale de la misma fila de la lista."
+          }
+        }
+      },
+      "symbols": {
+        "cruising_FR": "fuerza de los neumáticos contra la marcha",
+        "cruising_cR": "coeficiente de rodadura",
+        "cruising_m": "masa del coche con conductor",
+        "cruising_g": "aceleración de la gravedad",
+        "cruising_PL": "potencia contra el aire",
+        "cruising_rho": "densidad del aire",
+        "cruising_cwA": "área de resistencia al aire",
+        "cruising_v": "velocidad del coche",
+        "cruising_w": "viento de frente",
+        "cruising_vequal": "velocidad del empate",
+        "cruising_vbest": "velocidad con la mínima corriente",
+        "cruising_eta": "parte de la corriente que llega a las ruedas",
+        "cruising_PN": "potencia que funciona aparte",
+        "cruising_F": "fuerza que frena al coche que rueda libre",
+        "cruising_A": "coeficiente fijo de la lista",
+        "cruising_B": "coeficiente por la velocidad",
+        "cruising_C": "coeficiente por la velocidad al cuadrado"
+      }
+    }
+  }
+}

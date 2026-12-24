@@ -13,7 +13,7 @@ texts of Rosso et al. (1993, 1995) were behind bot checks: their formula is
 quoted as Quiroz-Arita et al. print it.
 
 The page draws the browser port (``simulate/compost.ts``), held to this engine
-by ``engine-cases.json``; what is measured here is the engine's
+by ``simulate/cases``; what is measured here is the engine's
 :func:`~staunlabor.domain.experiments.compost_heap.run`, the course the page
 shows. The expected values are the sources' formulas worked by hand.
 """

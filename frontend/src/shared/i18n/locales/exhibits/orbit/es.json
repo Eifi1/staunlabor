@@ -1,0 +1,136 @@
+{
+  "experiments": {
+    "orbit": {
+      "at": {
+        "mountain": "Un experimento mental de Isaac Newton: en una montaña tan alta que sobresale por encima del aire hay un cañón. Dispara una bala en horizontal, primero despacio y luego cada vez más deprisa.",
+        "faster": "Cuanto más deprisa vuela la bala, más lejos aterriza. A cierta velocidad ya no aterriza: da una vuelta entera a la Tierra y vuelve a pasar sobre la montaña. Más deprisa aún, se aleja y no vuelve nunca."
+      },
+      "view": "La Tierra con la montaña, el cañón y las trayectorias de la bala",
+      "play": {
+        "title": "Disparar el cañón",
+        "hint": "Ajuste la velocidad y pulse «Fuego». El tiempo corre acelerado. Las trayectorias anteriores quedan dibujadas en pálido, así ve cómo crecen con la velocidad.",
+        "fire": "Fuego",
+        "clear": "Borrar las trayectorias",
+        "speed": "Velocidad de la bala",
+        "speed_hint": "En horizontal al salir del cañón, medida respecto a las estrellas.",
+        "height": "Altura de la montaña",
+        "height_hint": "Newton puso el cañón por encima del aire; el modelo no tiene aire.",
+        "circle": "Órbita circular",
+        "escape": "Escape",
+        "pace": "Cámara rápida",
+        "paces": {
+          "120": "2 min por s",
+          "600": "10 min por s",
+          "3600": "1 h por s"
+        },
+        "landed": "Ha aterrizado tras {{t}} min, a {{km}} km de la montaña.",
+        "away_back": "Fuera de la imagen. La bala vuelve; una vuelta dura {{h}} horas.",
+        "away_gone": "Fuera de la imagen: la bala ya no vuelve nunca.",
+        "refused": "El modelo admite montañas de hasta 2000 km de altura y velocidades de hasta 15 km/s."
+      },
+      "figures": {
+        "speed": "Velocidad",
+        "height": "Altura",
+        "time": "Tiempo de vuelo",
+        "ground": "Recorrido sobre el suelo",
+        "laps": "Vueltas",
+        "lap": "Última vuelta",
+        "circle": "Órbita circular aquí",
+        "escape": "Escape aquí"
+      },
+      "chart": {
+        "low": "Punto más bajo de la trayectoria",
+        "high": "Punto más alto de la trayectoria",
+        "height": "Altura sobre el suelo",
+        "speed": "Velocidad al disparar",
+        "ground": "Suelo",
+        "circle": "Órbita circular",
+        "escape": "Escape",
+        "caption": "Disparada en horizontal desde una montaña de {{km}} km de altura. Donde el punto más bajo queda por debajo de cero, la trayectoria entra en el suelo: la bala aterriza."
+      },
+      "model": {
+        "intro": "Sobre la bala actúa una sola fuerza: la atracción de la Tierra. Según Newton disminuye con el cuadrado de la distancia al centro de la Tierra.",
+        "gravity": "La aceleración hacia el centro de la Tierra: al doble de distancia, cuatro veces menor. En el suelo es de 9,82 m/s².",
+        "circle": "En un círculo, la atracción es justo la aceleración v²/r que necesita un movimiento circular. De ahí sale la velocidad de la órbita circular: 7,91 km/s en el suelo, 7,79 km/s a 200 km de altura.",
+        "period": "Esto dura una vuelta en el círculo: 84,3 minutos en el suelo, 88,4 minutos a 200 km de altura.",
+        "energy": "Movimiento y altura juntos: esta energía por kilogramo se mantiene igual en toda la trayectoria. Si es menor que cero, la bala vuelve.",
+        "escape": "Si es cero, la bala escapa justo: con √2 veces la velocidad de la órbita circular, 11,19 km/s en el suelo, 11,01 km/s a 200 km de altura."
+      },
+      "symbols": {
+        "a": "la aceleración hacia el centro de la Tierra",
+        "gm": "la constante de gravitación por la masa de la Tierra",
+        "r": "la distancia al centro de la Tierra",
+        "vc": "la velocidad de la órbita circular",
+        "t": "el tiempo de una vuelta",
+        "eps": "la energía por kilogramo",
+        "v": "la velocidad de la bala",
+        "ve": "la velocidad de escape",
+        "x": "la posición de la bala transversal a la dirección de la montaña",
+        "y": "la posición de la bala en la dirección de la montaña"
+      },
+      "sweet": {
+        "fall": "La bala cae todo el tiempo, como cualquier piedra lanzada: 4,9 m en el primer segundo. Pero la Tierra es redonda. En 7,9 km de recorrido, el suelo baja 4,9 m por debajo de la horizontal. Si la bala vuela 7,9 km por segundo, el suelo se hunde bajo ella tan deprisa como ella cae: cae alrededor de la Tierra y nunca se le acerca.",
+        "lands": "Más despacio aterriza, y cuanto más deprisa, más lejos: desde la montaña de 200 km de altura, a 6 km/s tras 1936 km, a 7 km/s tras 3310 km, a 7,5 km/s tras 5911 km. A partir de 7,73 km/s ya no aterriza, aún por debajo de los 7,79 km/s de la órbita circular: baja más al otro lado de la Tierra, pero no hasta el suelo.",
+        "ellipse": "Más deprisa que en la órbita circular, la bala sube más al otro lado, en una elipse. A 10 km/s se aleja hasta 4,8 radios terrestres del centro de la Tierra y vuelve a pasar sobre la montaña al cabo de 7,1 horas. A partir de 11,01 km/s, √2 veces la velocidad de la órbita circular, ya no vuelve nunca."
+      },
+      "computed": {
+        "system": "La bala vuela en un plano que pasa por el centro de la Tierra; bastan dos coordenadas. El método de Runge-Kutta resuelve sus dos ecuaciones de movimiento en pasos de un segundo, con los mismos pasos en el navegador. Si en un paso la bala acabara bajo el suelo, el paso se divide por la mitad una y otra vez hasta que el impacto queda exacto. La prueba comprueba la energía y el momento angular a lo largo de una elipse entera hasta 10⁻⁹, la vuelta de la órbita circular y los puntos de aterrizaje frente a la ecuación de la órbita.",
+        "left_out": "Se omite: el aire –Newton puso su montaña por encima de él–, el giro de la Tierra, pues las velocidades se miden respecto a las estrellas, su achatamiento, la Luna y el Sol."
+      }
+    },
+    "checks": {
+      "cases": {
+        "orbit": {
+          "circle": {
+            "title": "La velocidad de la órbita circular",
+            "setting": "Montaña de 200 km de altura, disparo con la marca «Órbita circular», 7,788 km/s; se mide la velocidad tras media vuelta, frente a la montaña.",
+            "reads": "En el círculo, la atracción GM/r² es justo la aceleración v²/r que mantiene la bala en el círculo: v = √(GM/r). A esta velocidad la bala da la vuelta a la Tierra y vuelve a la montaña, como lo describe Newton.",
+            "why": "Comprueba a la vez la marca del control deslizante y el bucle de tiempo: si la marca fuera demasiado lenta, la bala llegaría frente a la montaña más baja y más rápida; demasiado rápida, más alta y más lenta. 7,788 km/s, iguales hasta 10⁻⁹."
+          },
+          "low_lap": {
+            "title": "Una vuelta rozando el suelo",
+            "setting": "Montaña de 0 km de altura, disparo con la marca «Órbita circular», 7,910 km/s; se mide la primera vuelta.",
+            "reads": "Una vuelta en el círculo dura T = 2π·√(r³/GM). Rozando el suelo son, según la segunda fuente, unos 84,4 minutos, lo mismo que la oscilación de un péndulo tan largo como el radio de la Tierra.",
+            "why": "Comprueba el bucle de tiempo durante algo más de 5000 pasos y el recuento de la vuelta, además del suelo, que la bala roza sin aterrizar: 84,347 minutos. La segunda fuente calcula con g = 9,81 m/s² en lugar de 9,82 m/s² y llega a 84,4."
+          },
+          "escape": {
+            "title": "La velocidad de escape",
+            "setting": "Montaña de 0 km de altura, disparo con la marca «Escape».",
+            "reads": "La bala escapa en cuanto su energía ½v² − GM/r deja de ser menor que cero: con √2 veces la velocidad de la órbita circular, v = √(2GM/r).",
+            "why": "Comprueba la marca «Escape» y los valores de GM y del radio de la Tierra: 11,186 km/s en el suelo, como en la fuente."
+          },
+          "energy": {
+            "title": "La energía se conserva",
+            "setting": "Montaña de 200 km de altura, disparo a 10 km/s: una elipse hasta 4,8 radios terrestres; se mide tras la primera vuelta, 7,1 horas.",
+            "reads": "Sin aire, la bala no pierde nada: movimiento y altura juntos, ½v² − GM/r por kilogramo, se mantienen iguales en toda la trayectoria.",
+            "why": "Comprueba el bucle de tiempo donde más trabajo tiene: 25 440 pasos, dos veces por el tramo rápido cerca de la Tierra. −10,661 MJ/kg en el disparo y tras la vuelta, iguales hasta 10⁻⁹."
+          },
+          "lands": {
+            "title": "Dónde aterriza la bala",
+            "setting": "Montaña de 200 km de altura, disparo a 7 km/s; se mide el recorrido sobre el suelo hasta el impacto.",
+            "reads": "La trayectoria es un trozo de una cónica alrededor del centro de la Tierra, r = p/(1 + e·cos θ). Disparada en horizontal y más despacio que en la órbita circular, la montaña es su punto más lejano; la bala aterriza donde r baja hasta el radio de la Tierra.",
+            "why": "Comprueba el final del bucle de tiempo, el impacto entre dos pasos: 3309,53 km. La bala cuenta como aterrizada un milímetro bajo el suelo; en su descenso poco inclinado eso queda 9 mm más allá, 3 · 10⁻⁹.",
+            "step": "La primera fuente da la ecuación de la órbita con el momento angular ℓ = m·r₀·v₀, es decir p = (r₀v₀)²/GM, y e a partir de la energía. Según la segunda, en un lanzamiento horizontal más lento que la órbita circular el centro de la Tierra es el foco lejano: la montaña es el punto más lejano de la trayectoria, θ = π. Un ángulo ψ más allá, cos ψ = (1 − p/R)/e, y el recorrido sobre el suelo es R·ψ."
+          }
+        }
+      },
+      "symbols": {
+        "orbit_v": "la velocidad de la órbita circular",
+        "orbit_gm": "la constante de gravitación por la masa de la Tierra",
+        "orbit_r": "la distancia al centro de la Tierra",
+        "orbit_T": "el tiempo de una vuelta",
+        "orbit_ve": "la velocidad de escape",
+        "orbit_eps": "la energía por kilogramo",
+        "orbit_vball": "la velocidad de la bala",
+        "orbit_p": "el parámetro de la trayectoria, (r₀v₀)²/GM",
+        "orbit_e": "la excentricidad de la trayectoria",
+        "orbit_theta": "el ángulo desde el punto de la trayectoria más cercano al centro de la Tierra",
+        "orbit_r0": "la distancia de la montaña al centro de la Tierra",
+        "orbit_v0": "la velocidad al disparar",
+        "orbit_s": "el recorrido sobre el suelo hasta el impacto",
+        "orbit_R": "el radio de la Tierra",
+        "orbit_psi": "el ángulo de la montaña al impacto, visto desde el centro de la Tierra"
+      }
+    }
+  }
+}

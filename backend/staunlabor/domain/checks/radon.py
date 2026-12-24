@@ -13,7 +13,7 @@ and of a fifth; the paper's figure was read off by eye, its last three points at
 320 to 345 Bq/m³, and its authors took the inflow from the same curve.
 
 There is no time loop: the page draws the browser port (``simulate/radon.ts``),
-held to this engine by ``engine-cases.json``. The expected values are the sources'
+held to this engine by ``simulate/cases``. The expected values are the sources'
 numbers, or Bateman's sums worked here with radium as the first station, never the
 engine's balance with an inflow.
 """

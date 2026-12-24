@@ -1,0 +1,111 @@
+{
+  "experiments": {
+    "chaos": {
+      "at": {
+        "pendulum": "Egy inga végén egy második lóg. Finoman meglökve mindkettő nyugodtan leng; erősen meglökve az alsó kar vadul csapkod, átfordul, megtorpan és csapkod tovább – soha kétszer ugyanúgy.",
+        "twice": "Aki kétszer „ugyanúgy” löki meg, két különböző táncot lát. Itt ez pontosabb, mint kézzel: két inga, amelyek indulása egy ezred fokkal tér el."
+      },
+      "view": "A kettős inga és ikertestvére, amely parányi szöggel másképp indult, az alsó súly nyomvonalával",
+      "play": {
+        "title": "Két inga elengedése",
+        "hint": "Az élénk inga és halványabb ikre majdnem egyformán indul. Figyelje, mikor válnak el.",
+        "let_go": "Elengedés",
+        "presets_label": "Indulás:",
+        "presets": {
+          "gentle": "Finom",
+          "wild": "Vad",
+          "headstand": "Majdnem fejjel lefelé"
+        },
+        "upper": "A felső kar induláskor",
+        "lower": "Az alsó kar induláskor",
+        "nudge": "Az iker eltérése",
+        "time": "Idő",
+        "gap": "A kettő távolsága: {{gap}}"
+      },
+      "change": {
+        "title": "A kiállítási tárgy módosítása",
+        "hint": "Minden változtatás újra elengedi mindkettőt.",
+        "length1": "A felső kar hossza",
+        "length2": "Az alsó kar hossza",
+        "mass1": "Tömeg a felső karon",
+        "mass2": "Tömeg az alsó karon",
+        "damping": "Csillapítás"
+      },
+      "model": {
+        "intro": "Két tömeg két könnyű rúdon, az alsó a felső végén lóg. A mozgásegyenletek az energiából adódnak Lagrange módszerével; hosszúak, de nincs bennük titok – és nincs zárt megoldásuk.",
+        "energy": "A kettős inga energiája: a két tömeg mozgása, csatolásuk a karok közti szögön át, és a magasságuk. Csillapítás nélkül állandó – ez a számítás ellenőrzése.",
+        "modes": "Kis kitérésnél minden rendezett: két sajátrezgés, együtt lassú, egymás ellen gyors (itt egyforma karokra és tömegekre).",
+        "lyapunov": "Nagy kitérésnél egy parányi különbség másodpercenként ugyanazzal a tényezővel nő, amíg akkora nem lesz, mint maga a mozgás. Ennek a növekedésnek az üteme a Ljapunov-exponens."
+      },
+      "symbols": {
+        "theta": "a két kar szöge a függőlegeshez",
+        "lengths": "a karok hossza",
+        "masses": "a két tömeg",
+        "g": "nehézségi gyorsulás, 9,81 m/s²",
+        "omega": "a két sajátrezgés körfrekvenciái",
+        "d": "a két inga távolsága szögekben és szögsebességekben",
+        "lambda": "a Ljapunov-exponens"
+      },
+      "sweet": {
+        "gap": "A két inga távolsága az idő függvényében, logaritmikus skálán: az egyenes azt jelenti, hogy másodpercenként ugyanazzal a tényezővel nő.",
+        "chaotic": "Erre az indulásra fél perc alatt mérve: λ ≈ {{lambda}} másodpercenként – egyetlen pályaszakasz, tehát néhány tizeddel több vagy kevesebb. Egy különbség tehát nagyjából {{doubling}} s-onként megduplázódik. Ezerszer kisebbre véve csak tíz duplázódásnyi időt nyerünk – ezért nem jósolható meg az inga, bár minden számítás pontos.",
+        "regular": "Erre az indulásra mérve: λ = {{lambda}} másodpercenként, gyakorlatilag nulla. Ilyen finom lengésnél a különbség kicsi marad: az inga megjósolható."
+      },
+      "chart": {
+        "gap": "A kettő távolsága",
+        "time": "Idő"
+      },
+      "figures": {
+        "lambda": "Ljapunov-exponens",
+        "slow": "Lassú sajátrezgés"
+      },
+      "computed": {
+        "system": "Négy elsőrendű egyenlet, mindkét szög és sebességeik, a Runge–Kutta-módszerrel ezredmásodperces lépésekben, az ingára és ikrére; ahol egy könnyű felső kar egy nehéz alsó alatt körbecsapódik, annak egyenlő részeiben, hogy egy lépésben egyik kar se forduljon el 0,035 radiánnál többet. Az exponenst a számítómag Benettin módszerével méri: egy iker százmilliomodnyira indul, tizedmásodpercenként feljegyzi, mennyit nőtt a távolság, és az ikret visszaállítja a kis távolságra. A logaritmusok átlaga az exponens – bármilyen kicsi távolságot választunk.",
+        "d0": "a kis távolság, amelyre az ikret minden alkalommal visszaállítják",
+        "dk": "a távolság a k-adik tizedmásodperc után",
+        "t": "a teljes mérési idő"
+      }
+    },
+    "checks": {
+      "cases": {
+        "chaos": {
+          "slow_mode": {
+            "title": "A lassú sajátrezgés",
+            "setting": "Két 30 cm-es rúd, két 500 g-os nehezék, csillapítás nélkül; fent 1°, lent √2° = 1,41°, nyugalomból elengedve.",
+            "reads": "Kis kitéréseknél a kettős ingának két sajátrezgése van. A lassúban mindkét rúd együtt leng, az alsó √2-szer akkora kitéréssel, ω₀·√(2 − √2) körfrekvenciával.",
+            "why": "A mozgásegyenleteket és az oldal időléptető ciklusát ellenőrzi kis kitéréseknél: egy lengés 1,43585 s alatt. Mivel 1° nem végtelenül kicsi, az inga 2,5 · 10⁻⁵-nel lassabban leng."
+          },
+          "energy": {
+            "title": "Az energia megmarad, akkor is, ha vad lesz a mozgás",
+            "setting": "Csillapítás nélkül; mindkét rúd 120°-ról nyugalomból elengedve („Vad”), 20 s-ig.",
+            "reads": "Súrlódás nélkül a két nehezék mozgási és helyzeti energiájának összege változatlan. Kezdetben minden helyzeti energia: 2,2065 J, a felfüggesztési pont magasságától számítva.",
+            "why": "Az időléptető ciklust ott ellenőrzi, ahol a legtöbb dolga van: 20 000 darab 1 ms-os lépés után az energia 1,0 · 10⁻⁷ pontossággal ugyanannyi. Itt a nehezékek helyéből és sebességéből számolva, nem az oldal energiaképletével.",
+            "step": "A második forrás a szögekből megadja a két nehezék helyét és sebességét; ½mv²-tel és mgy-nal ebből adódik az energia, amely az első szerint megmarad, amíg semmi sem fékez."
+          },
+          "damping": {
+            "title": "A csillapítás lecsengeti a kitérést",
+            "setting": "Mint a lassú sajátrezgésnél, de másodpercenként 0,1 csillapítással; a felső rúd hetedik fordulópontjában leolvasva.",
+            "reads": "Egy csillapított rezgés e^(−bt/2m) szerint cseng le. Az oldal minden szöggyorsulásból levonja a szögsebesség c-szeresét; ezért a kitérés e^(−ct/2) szerint csökken.",
+            "why": "Az oldal csillapítását ellenőrzi: a kitérés másodpercenként 0,05-os ütemben csökken, feleannyira gyorsan, mint a beállított csillapítás. Az 5 · 10⁻⁵ eltérés az 1°-os kitérésből adódik.",
+            "step": "Az első forrás megadja az m·x″ + b·x′ + k·x = 0 egyenlet megoldását, itt b/m = c-vel. Ez érvényes a második forrás lassú sajátrezgésére, amelynek alakját a csillapítás nem változtatja meg, mert mindkét rudat egyformán fékezi."
+          }
+        }
+      },
+      "symbols": {
+        "omega_slow": "a lassú sajátrezgés körfrekvenciája",
+        "omega0_pend": "egy L hosszúságú egyszerű inga körfrekvenciája",
+        "length_rod": "mindkét rúd hossza",
+        "theta12": "a felső és az alsó rúd szöge a függőlegestől",
+        "E_pend": "a két nehezék együttes energiája",
+        "m12": "a felső és az alsó nehezék tömege",
+        "v12": "a két nehezék sebessége",
+        "y12": "a két nehezék magassága a felfüggesztési ponttól felfelé mérve",
+        "L12": "a felső és az alsó rúd hossza",
+        "theta_mode": "a felső rúd kitérése a lassú sajátrezgésben",
+        "c_damp": "az oldal csillapítása, másodpercenként",
+        "omega_d": "a csillapított rezgés körfrekvenciája",
+        "alpha_decay": "milyen gyorsan cseng le a kitérés"
+      }
+    }
+  }
+}

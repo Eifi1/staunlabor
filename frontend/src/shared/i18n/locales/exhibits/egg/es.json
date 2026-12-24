@@ -1,0 +1,203 @@
+{
+  "experiments": {
+    "egg": {
+      "at": {
+        "kitchen": "Un clásico de la cocina: una olla con agua hirviendo a borbotones, un huevo de la nevera y un reloj. ¿Cuántos minutos hasta que la clara esté cuajada y la yema todavía líquida?",
+        "question": "Un huevo pequeño está listo antes que uno grande, uno de la mesa de la cocina antes que uno de la nevera. Y en la montaña el mismo huevo tarda más, aunque el agua burbujee igual: allí hierve más fría."
+      },
+      "places": {
+        "zurich": "Zúrich",
+        "st_moritz": "St. Moritz",
+        "jungfraujoch": "Jungfraujoch",
+        "free": "Otra altura"
+      },
+      "play": {
+        "title": "El huevo en la olla",
+        "hint": "Elija el huevo, el lugar y cómo lo quiere, y deje correr el reloj. A la izquierda el huevo partido por la mitad como imagen térmica, a la derecha cómo se ve.",
+        "size": "Tamaño",
+        "size_of": "{{size}} ({{mass}} g)",
+        "start": "El huevo viene",
+        "starts": {
+          "fridge": "de la nevera (4 °C)",
+          "room": "de la mesa de la cocina (20 °C)"
+        },
+        "place": "Dónde está la olla",
+        "wish": "¿Cómo lo quiere?",
+        "wishes": {
+          "soft": "pasado por agua",
+          "medium": "mollet",
+          "hard": "duro"
+        },
+        "speeds": {
+          "30": "½ min por segundo",
+          "60": "1 min por segundo",
+          "120": "2 min por segundo"
+        },
+        "ready": "El huevo está en el agua hirviendo. Ponga en marcha el reloj.",
+        "running": "El huevo lleva {{time}} min hirviendo.",
+        "done_soft": "A los {{time}} min su huevo está pasado por agua: el borde de la yema está a 63 °C, su centro a {{centre}} °C.",
+        "done_medium": "A los {{time}} min su huevo está mollet: el borde de la yema ha cuajado a 70 °C, su centro está a {{centre}} °C.",
+        "done_hard": "A los {{time}} min su huevo está duro: también el centro de la yema está a 70 °C.",
+        "restart": "Otro huevo",
+        "heat": "Imagen térmica",
+        "look": "Partido",
+        "water_at": "Agua: {{water}} °C",
+        "view": "El huevo partido por la mitad a los {{time}} min: {{centre}} °C en el centro, {{edge}} °C en el borde de la yema, en agua a {{water}} °C",
+        "caption": "Un huevo de {{mass}} g, calculado como una bola de {{diameter}} cm, en agua a {{water}} °C. A la izquierda la temperatura en el corte, con el borde de la yema a trazos. A la derecha lo que ha cuajado: la clara se vuelve blanca entre 60 y 85 °C, la yema cuaja entre 65 y 70 °C."
+      },
+      "figures": {
+        "time": "Tiempo de cocción",
+        "centre": "Centro de la yema",
+        "edge": "Borde de la yema",
+        "water": "El agua hierve a",
+        "wish_soft": "Pasado por agua a los",
+        "wish_medium": "Mollet a los",
+        "wish_hard": "Duro a los"
+      },
+      "chart": {
+        "temperature": "Temperatura",
+        "time": "Tiempo",
+        "centre": "Centro de la yema",
+        "edge": "Borde de la yema",
+        "water": "Agua",
+        "minutes": "Tiempo de cocción",
+        "altitude": "Altura sobre el nivel del mar"
+      },
+      "change": {
+        "title": "El huevo y la olla, con precisión",
+        "hint": "Elija libremente el peso, la temperatura al meterlo y la altura.",
+        "mass": "Peso del huevo",
+        "mass_hint": "Los tamaños de la UE: S menos de 53 g, M de 53 a 63 g, L de 63 a 73 g, XL desde 73 g.",
+        "start": "Temperatura al meterlo",
+        "start_hint": "Nevera 4 °C, cocina 20 °C.",
+        "altitude": "Altura sobre el nivel del mar",
+        "altitude_hint": "Hasta 5000 m; cuanto más alto, más fría hierve el agua.",
+        "diameter": "Diámetro de la bola",
+        "pressure": "Presión del aire",
+        "water": "Punto de ebullición del agua",
+        "tau": "Constante de tiempo R²/(π²α)",
+        "times": "Tiempo de cocción según la serie completa",
+        "formula": "Fórmula del huevo de Williams, pasado por agua"
+      },
+      "model": {
+        "intro": "El huevo se calcula como una bola de un solo material, la clara: tan pesada como el huevo y tan densa como la clara, 1,038 g/cm³. Así, un huevo de tamaño M de 58 g se convierte en una bola de 4,74 cm de diámetro, un huevo S de 48 g en una de 4,45 cm, un huevo XL de 78 g en una de 5,24 cm.",
+        "ball": "El radio de la bola tan pesada como el huevo: la masa entre la densidad da su volumen.",
+        "heat": "En el agua hirviendo, su superficie tiene desde el primer instante la temperatura del agua. Desde allí el calor avanza hacia dentro tan rápido como lo permite la difusividad térmica α: 1,41·10⁻⁷ m²/s para la clara.",
+        "series": "Para una bola que empieza igual de caliente en todas partes, esta ecuación tiene una solución exacta, una serie. Sus términos se hacen pequeños tanto más deprisa cuanto más tiempo hierve el huevo; en el centro queda de la diferencia con el agua 2·Σ(−1)ⁿ⁺¹·e^(−n²π²αt/R²).",
+        "done": "El huevo está listo cuando un punto de él está lo bastante caliente. La yema es un tercio del huevo, así que su borde está a 0,691 del radio. Pasado por agua significa aquí: el borde de la yema a 63 °C, como en Williams. Mollet: el borde a 70 °C, donde la yema cuaja, el centro todavía blando. Duro: también el centro a 70 °C.",
+        "formula": "Si se conserva solo el primer término de la serie, el tiempo se calcula directamente: es la fórmula del huevo del físico Charles Williams. Para un huevo de 57 g de la nevera en agua a 100 °C da 4,5 min; la serie completa, 4,9 min. Williams mismo señala el límite: el primer término solo basta a partir de 0,1·R²/α; el huevo pasado por agua ya está listo a 0,075·R²/α.",
+        "air": "El agua hierve en cuanto la presión de su vapor alcanza la del aire. Cómo baja la presión del aire con la altura lo dice la fórmula barométrica para la capa más baja de la Atmósfera Estándar de EE. UU., en la que el aire se enfría 6,5 °C por kilómetro.",
+        "boil": "A qué temperatura la presión de vapor del agua alcanza esa presión lo dice la ecuación de Antoine. En Zúrich (408 m) el agua hierve a 98,6 °C, en St. Moritz (1822 m) a 94,0 °C, en la estación del Jungfraujoch (3454 m) a 88,5 °C."
+      },
+      "symbols": {
+        "R": "radio de la bola",
+        "M": "masa del huevo",
+        "rho": "densidad de la clara",
+        "T": "temperatura en el huevo",
+        "t": "tiempo desde que el huevo está en el agua",
+        "r": "distancia al centro",
+        "alpha": "difusividad térmica de la clara",
+        "kappa": "conductividad térmica de la clara",
+        "c": "capacidad calorífica específica de la clara",
+        "TW": "temperatura del agua hirviendo",
+        "T0": "temperatura del huevo al meterlo",
+        "n": "número del término",
+        "TD": "temperatura que debe alcanzar el borde de la yema: 63 °C para pasado por agua",
+        "p": "presión del aire a esa altura",
+        "p0": "presión del aire al nivel del mar, 101 325 Pa",
+        "Theta0": "temperatura del aire al nivel del mar, 288,15 K",
+        "L": "cambio de la temperatura del aire por metro de altura, −0,0065 K/m",
+        "h": "altura sobre el nivel del mar",
+        "g": "gravedad",
+        "ML": "masa molar del aire",
+        "Rstar": "constante de los gases",
+        "p_mmhg": "presión del aire en milímetros de mercurio",
+        "ABC": "constantes de Antoine para el agua: 8,07131, 1730,63, 233,426"
+      },
+      "sweet": {
+        "water": "El truco: el huevo no está listo tras un tiempo fijo, sino cuando el borde de la yema alcanza 63 °C. Lo que cuenta es cuánto más caliente está el agua que esos 63 °C: 35,6 °C en Zúrich, solo 25,5 °C en el Jungfraujoch. Cuanto menor la diferencia, más tarda el último tramo. Un huevo M de la nevera está pasado por agua a los 5,1 min en Zúrich, a los 6,5 min en el Jungfraujoch, una buena cuarta parte más tarde.",
+        "size": "También cuenta el tamaño: el tiempo crece con el cuadrado del diámetro. En Zúrich un huevo XL de 78 g necesita 6,2 min, un huevo S de 48 g, 4,5 min.",
+        "start": "Y de la mesa de la cocina en vez de la nevera, el mismo huevo M está pasado por agua en Zúrich ya a los 4,1 min.",
+        "chart_hint": "Los minutos hasta pasado por agua, mollet y duro frente a la altura, para su huevo. Los tres lugares están marcados."
+      },
+      "computed": {
+        "system": "Aquí nada se calcula paso a paso en el tiempo. Cada temperatura es la serie, sumada hasta que sus términos caen por debajo de 10⁻¹⁸; cada tiempo de cocción la página lo encuentra partiendo un intervalo de tiempo por la mitad 64 veces.",
+        "data": "Las propiedades de la clara – c = 3,7 J/(g·K), κ = 5,4·10⁻³ W/(cm·K), ρ = 1,038 g/cm³ – vienen de la tabla de Williams según Polley, Snyder y Kotnour (1980). La Atmósfera Estándar de EE. UU., las constantes de Antoine para el agua y las temperaturas a las que cuajan la clara y la yema vienen de Wikipedia. S, M, L y XL son las clases de peso de la UE, calculadas con 48, 58, 68 y 78 g.",
+        "check": "Las pruebas de la página calculan una segunda vez, paso a paso con volúmenes finitos, el calor que entra en el huevo y lo comparan con la serie. Todo se calcula en su navegador, con las mismas fórmulas que el motor del sitio.",
+        "left_out": "Se deja fuera: la cáscara; la forma del huevo – se calcula con una bola del mismo peso; que la yema conduce el calor algo más despacio que la clara; que el agua se enfría al meter el huevo; el calor que consume el cuajado; que clara y yema no cuajan a una sola temperatura sino en un intervalo y con el tiempo – Williams ve ahí la razón de que su fórmula dé tiempos demasiado cortos en la montaña; y el tiempo atmosférico, que desplaza la presión del aire y con ella el punto de ebullición."
+      }
+    },
+    "checks": {
+      "cases": {
+        "egg": {
+          "formula": {
+            "title": "La fórmula del huevo de Williams",
+            "setting": "Un huevo de 57 g de la nevera (4 °C) en agua a 100 °C, pasado por agua: el borde de la yema a 63 °C.",
+            "reads": "Williams: t = β·M^(2/3)·ln(0,76·(T_egg − T_water)/(T_yolk − T_water)) con β = c·ρ^(1/3)/(κ·π²·(4π/3)^(2/3)); para la clara c = 3,7 J/(g·K), κ = 5,4·10⁻³ W/(cm·K), ρ = 1,038 g/cm³.",
+            "why": "Comprueba el primer término de la serie en el borde de la yema, que la página muestra como fórmula del huevo: 272,0 s, algo más de cuatro minutos y medio, como escribe Williams. Él redondea el factor 0,76; para una yema del 33 % del huevo es 0,760."
+          },
+          "centre": {
+            "title": "El centro a los diez minutos",
+            "setting": "El mismo huevo, 600 s en agua a 100 °C.",
+            "reads": "La serie de Williams: T(r,t) = T_water + (T_egg − T_water)·(2a/(πr))·Σ (−1)^(N−1)/N·sin(Nπr/a)·exp(−N²π²t/τ₀), con τ₀ = c·ρ·a²/κ y a el radio de la bola de 57 g.",
+            "why": "Comprueba la temperatura en el centro que muestra la imagen térmica de la página: 57,53 °C. Con el primer término solo serían 57,05 °C."
+          },
+          "scale": {
+            "title": "La escala de tiempo de Williams",
+            "setting": "Un huevo de 57 g; se mide R²/(π²α) dividido por la masa elevada a dos tercios.",
+            "reads": "La tabla de Williams (según Polley, Snyder y Kotnour, 1980) da para la clara β = 27 s·g^(−2/3), a partir de c = 3,7 J/(g·K), κ = 5,4·10⁻³ W/(cm·K) y ρ = 1,038 g/cm³.",
+            "why": "Comprueba el radio y la difusividad con sus unidades: 27,05 s·g^(−2/3). Con el radio en metros y α en cm²/s el tiempo saldría diez mil veces equivocado."
+          },
+          "jungfraujoch": {
+            "title": "El punto de ebullición en el Jungfraujoch",
+            "setting": "La olla en la estación del Jungfraujoch, a 3454 m sobre el nivel del mar.",
+            "reads": "La fórmula barométrica de la Atmósfera Estándar de EE. UU.: P = P_b·(T_b/(T_b + L_b·(H − H_b)))^(g₀M₀/(R*·L_b)), con 101 325 Pa, 288,15 K y −6,5 K/km al nivel del mar; la ecuación de Antoine para el agua: log₁₀ p = 8,07131 − 1730,63/(233,426 + T), p en mmHg.",
+            "why": "Comprueba la temperatura del agua que la página toma para el Jungfraujoch: 88,51 °C a 661,5 hPa.",
+            "step": "Un paso desde las fuentes: el agua hierve donde su presión de vapor según Antoine alcanza la presión del aire según la fórmula barométrica. Así, la ecuación de Antoine se despeja para T, T = B/(A − log₁₀ p) − C, y se introduce la presión del aire en mmHg (760 mmHg = 101 325 Pa)."
+          },
+          "noaa": {
+            "title": "El punto de ebullición a 3048 m",
+            "setting": "La olla a 10 000 pies, 3048 m sobre el nivel del mar.",
+            "reads": "La tabla de la NOAA en Wikipedia: a 10 000 ft (3048 m) el agua pura hierve a 193,6 °F (89,8 °C).",
+            "why": "Comprueba la fórmula barométrica y la ecuación de Antoine con una tabla que no sale de ellas: la página dice 89,87 °C, 0,07 °C por encima de la tabla."
+          },
+          "hard": {
+            "title": "El huevo duro",
+            "setting": "El huevo de 57 g de la nevera en agua a 100 °C, duro: el centro a 70 °C.",
+            "reads": "Williams: para t > 0,1·τ₀ basta el primer término, T(r,t) ≈ T_water + (T_egg − T_water)·(2a/(πr))·sin(πr/a)·exp(−π²t/τ₀). La yema cuaja a 70 °C (Wikipedia).",
+            "why": "Comprueba el tiempo que la página da para un huevo duro, según la serie completa: 742,2 s, 12,4 min. El primer término solo dice 743,7 s; el huevo duro no está listo hasta 0,19·τ₀, donde los demás términos ya apenas cuentan.",
+            "step": "Un paso desde las fuentes: en el centro (a/(πr))·sin(πr/a) tiende a 1, y la ecuación se despeja para el tiempo: t = (τ₀/π²)·ln(2·(T_egg − T_water)/(70 °C − T_water))."
+          }
+        }
+      },
+      "symbols": {
+        "egg_t": "tiempo de cocción",
+        "egg_beta": "escala de tiempo de Williams",
+        "egg_M": "masa del huevo",
+        "egg_Tegg": "temperatura del huevo al meterlo",
+        "egg_Twater": "temperatura del agua",
+        "egg_Tyolk": "temperatura en el borde de la yema, 63 °C",
+        "egg_c": "capacidad calorífica específica de la clara",
+        "egg_rho": "densidad de la clara",
+        "egg_kappa": "conductividad térmica de la clara",
+        "egg_T": "temperatura en el huevo",
+        "egg_r": "distancia al centro",
+        "egg_a": "radio de la bola",
+        "egg_N": "número del término",
+        "egg_tau0": "tiempo de Williams c·ρ·a²/κ",
+        "egg_props": "capacidad calorífica, densidad y conductividad térmica de la clara",
+        "egg_alpha": "difusividad térmica de la clara",
+        "egg_P": "presión del aire a esa altura",
+        "egg_Pb": "presión del aire al nivel del mar, 101 325 Pa",
+        "egg_Tb": "temperatura del aire al nivel del mar, 288,15 K",
+        "egg_Lb": "cambio de la temperatura del aire por metro de altura, −0,0065 K/m",
+        "egg_H": "altura sobre el nivel del mar",
+        "egg_g0M0R": "gravedad, masa molar del aire y constante de los gases",
+        "egg_Tboil": "punto de ebullición del agua",
+        "egg_p": "presión del aire en milímetros de mercurio",
+        "egg_ABC": "constantes de Antoine para el agua: 8,07131, 1730,63, 233,426",
+        "egg_Tset": "temperatura a la que cuaja la yema, 70 °C"
+      }
+    }
+  }
+}

@@ -1,0 +1,210 @@
+{
+  "experiments": {
+    "bandit": {
+      "at": {
+        "machines": "Zwei Automaten nehmen je eine Münze und geben dafür einen Punkt oder nichts. Der eine zahlt öfter als der andere, doch welcher, steht nirgends.",
+        "do": "Sie haben 50 Münzen. Jede, mit der Sie probieren, landet vielleicht im schlechteren Automaten. Wann legen Sie sich fest?",
+        "private": "Es geht um Punkte, nicht um Geld. Ihre Runde bleibt auf dieser Seite: Nichts wird gespeichert, nichts wird gesendet."
+      },
+      "view": {
+        "machines": "Zwei Automaten, darunter jede eingeworfene Münze als Punkt, gefüllt, wenn sie einen Punkt brachte",
+        "bill": "Kurve: verschenkte Punkte nach der Länge des Tests, an beiden Enden am höchsten",
+        "players": "Drei Linien: verschenkte Punkte von je hundert Spielern nach der Zahl der Münzen",
+        "trick": "Drei Linien: Kosten des Tests steigen, Kosten des Irrtums fallen, ihre Summe hat dazwischen ein Tief"
+      },
+      "machine": {
+        "name": "Automat {{name}}",
+        "tally": "Punkte {{points}} / Münzen {{coins}}",
+        "pays": "zahlt in {{pct}} % der Fälle"
+      },
+      "round": {
+        "title": "Ihre 50 Münzen",
+        "hint": "Werfen Sie Münze um Münze ein, oder lassen Sie eine Regel weiterspielen. Die Chancen der Automaten liegen 10 bis 35 Prozentpunkte auseinander; am Ende werden sie aufgedeckt.",
+        "rule": "Regel, die weiterspielt",
+        "rules": {
+          "test": "Erst testen",
+          "greedy": "Immer der bisher bessere",
+          "epsilon": "Jede zehnte ausgelost",
+          "ucb": "Mit Zuschlag (UCB1)"
+        },
+        "says": {
+          "test": "Zuerst sieben Münzen in jeden Automaten, dann alle übrigen in den mit dem höheren Anteil.",
+          "greedy": "Je eine Münze, dann immer in den Automaten, der bisher den höheren Anteil hat.",
+          "epsilon": "Wie «Immer der bisher bessere», doch im Mittel geht jede zehnte Münze in einen ausgelosten Automaten.",
+          "ucb": "Jeder Automat bekommt zu seinem Anteil einen Zuschlag, einen umso grösseren, je weniger Münzen er bisher bekam. Die Münze geht in den mit der grösseren Summe."
+        },
+        "again": "Runde von vorn",
+        "new": "Neue Automaten",
+        "put_a": "In A",
+        "put_b": "In B",
+        "caption": "Im Fenster das Ergebnis der letzten Münze. Gefüllt: ein Punkt, leer: nichts. Der Balken zeigt den Anteil der Münzen, die einen Punkt brachten; am Ende markiert ein Strich die wahre Chance.",
+        "status": {
+          "first": "Sie haben {{n}} Münzen. Welcher Automat zahlt öfter?",
+          "left": "Übrige Münzen: {{n}}. Punkte: {{points}}.",
+          "never": "Automat {{name}} ist noch nicht probiert.",
+          "ahead": "Bisher hat Automat {{name}} den höheren Anteil; das kann noch Zufall sein.",
+          "level": "Bisher liegen beide gleichauf.",
+          "over": "Alle Münzen sind gespielt. Punkte: {{points}}. Öfter zahlt Automat {{better}}: Alle Münzen dort hätten im Mittel {{best}} Punkte gebracht. Münzen im schlechteren: {{wasted}}."
+        }
+      },
+      "play": {
+        "title": "Wie lange testen?",
+        "hint": "Hier kennen Sie die Chancen. Zuerst gehen gleich viele Münzen in jeden Automaten, dann alle übrigen in den, der dabei öfter zahlte. Alle Zahlen sind Mittelwerte über alle möglichen Runden.",
+        "best": "Bester Test",
+        "caption": "Verschenkte Punkte je nach Länge des Tests. Der Punkt ist Ihr Test, die gestrichelte Linie der beste.",
+        "status": {
+          "alike": "Beide Automaten zahlen gleich oft: Hier gibt es nichts zu verschenken.",
+          "none": "Kein Test: Das Los wählt den Automaten, und das kostet am meisten.",
+          "all": "Alle Münzen gehen in den Test: Das kostet so viel wie gar kein Test.",
+          "best": "Das ist hier der beste Test: Kein anderer verschenkt weniger.",
+          "short": "Kürzer als der beste Test: Der falsche Automat wird zu oft gewählt.",
+          "long": "Länger als der beste Test: Zu viele Testmünzen gehen in den schlechteren Automaten."
+        },
+        "tries": "Testmünzen je Automat",
+        "tries_hint": "So viele Münzen gehen zuerst in jeden der beiden Automaten.",
+        "coins": "Münzen insgesamt",
+        "coins_hint": "Der Test behält beim Ändern seinen Anteil an den Münzen.",
+        "chance_a": "Automat A zahlt",
+        "chance_b": "Automat B zahlt",
+        "chance_hint": "In so vielen von hundert Fällen bringt eine Münze einen Punkt.",
+        "waste": "Verschenkte Punkte",
+        "waste_note": "gegenüber dem besseren Automaten von Anfang an",
+        "testing": "davon beim Testen",
+        "picking": "davon durch falsche Wahl",
+        "wrong": "Der Test wählt den falschen",
+        "points": "Punkte im Mittel",
+        "best_waste": "Verschenkt beim besten Test"
+      },
+      "players": {
+        "title": "Hundert Spieler, 10 000 Münzen",
+        "hint": "Drei Regeln, die weder die Chancen noch die Zahl der Münzen kennen, spielen an den zwei Automaten, die Sie oben eingestellt haben.",
+        "run": "Hundert spielen lassen",
+        "empty": "Noch hat niemand gespielt.",
+        "caption": "Verschenkte Punkte im Mittel von hundert Spielern je Regel. Nach rechts zehnfacht sich die Zahl der Münzen in gleichen Schritten. Eine Linie, die oben hinausläuft, verliert noch mehr.",
+        "after": "Verschenkte Punkte nach 10 000 Münzen",
+        "stuck": "Bleiben hängen",
+        "stuck_note": "«Immer der bisher bessere»: mehr als die Hälfte der Münzen im schlechteren Automaten",
+        "ceiling": "Schranke für UCB1",
+        "ceiling_note": "mehr verschenkt sie im Mittel nie",
+        "floor": "Untere Grenze auf lange Sicht",
+        "floor_note": "gilt erst für sehr viele Münzen"
+      },
+      "chart": {
+        "axis_tries": "Testmünzen je Automat",
+        "axis_waste": "verschenkte Punkte",
+        "axis_coins": "Münzen",
+        "best": "bester Test: {{n}}",
+        "sum": "zusammen",
+        "testing": "beim Testen",
+        "picking": "durch falsche Wahl"
+      },
+      "model": {
+        "intro": "In der Mathematik heisst das Problem «mehrarmiger Bandit», nach dem einarmigen Banditen, dem Spitznamen des Spielautomaten. Gemessen wird, was man verschenkt: um wie viele Punkte man im Mittel hinter jemandem liegt, der von Anfang an nur den besseren Automaten füttert.",
+        "waste": "Jede Münze im schlechteren Automaten verschenkt im Mittel den Unterschied der beiden Chancen.",
+        "test": "Von den Testmünzen landen m sicher im schlechteren Automaten. Die übrigen N − 2m landen dort, wenn der Test den falschen wählt.",
+        "wrong": "Der Test irrt sich, wenn der schlechtere Automat dabei mehr Punkte gibt als der bessere. Bei Gleichstand entscheidet das Los.",
+        "numbers": "Ein Beispiel: 60 gegen 40 % und 100 Münzen. 3 Testmünzen je Automat verschenken 6.6 Punkte, 13 nur 4.9; der Test irrt sich dann noch in 15 % der Fälle. Genau treffen muss man die Zahl nicht: Von 7 bis 21 kostet es höchstens ein Zehntel mehr als beim besten Test.",
+        "lasting": "Wer weder die Chancen noch die Zahl der Münzen kennt, kann den besten Test nicht ausrechnen. Es gibt aber Regeln, die nie ganz aufhören zu testen. Eine davon, UCB1, untersuchten Peter Auer, Nicolò Cesa-Bianchi und Paul Fischer im Jahr 2002.",
+        "ucb": "Jeder Automat bekommt zu seinem bisherigen Anteil einen Zuschlag. Er schrumpft mit jeder Münze, die der Automat bekommt, und wächst langsam, solange er keine bekommt. Die nächste Münze geht in den mit der grösseren Summe.",
+        "bounds": "Rechts die Schranke, die Auer und seine Kollegen für UCB1 bewiesen. Links, was nach Lai und Robbins (1985) auf lange Sicht keine Regel unterbietet, die an allen Automaten gut ist. Beide Seiten wachsen mit dem Logarithmus: Zehnmal so viele Münzen kosten nur einen festen Betrag mehr.",
+        "players": "Je hundert gerechnete Spieler, wieder 60 gegen 40 %: Nach 10 000 Münzen hat «Immer der bisher bessere» im Mittel 560 Punkte verschenkt, denn 28 von 100 blieben beim schlechteren Automaten hängen. «Jede zehnte ausgelost» verschenkte 107, UCB1 61. Nach 1000 Münzen liegt UCB1 aber noch hinten, 26 gegen 17: Es testet am Anfang viel. Wer die Chancen kennt und die besten 50 Münzen je Automat testet, kommt bei 1000 Münzen mit 13.9 aus.",
+        "trials": "Dieselbe Frage stellt sich, wenn man zwei Behandlungen vergleicht. Sofía Villar, Jack Bowden und James Wason rechneten 2015 eine Studie mit 148 Erkrankten durch, in der die eine Behandlung 30 %, die andere 50 % half. Bei fester gleicher Aufteilung bekam die Hälfte die bessere, und 81 % der Studien wiesen den Unterschied nach. Eine Regel, die laufend dazulernt, gab 86 % die bessere, doch nur 36 % der Studien wiesen ihn nach. In wirklichen Studien, schrieben sie damals, war von dieser Theorie noch wenig verwendet worden; sie schlagen auch eine Regel vor, die den Unterschied öfter nachweisen soll. Eine Studie soll nicht nur gut wählen, sondern auch belegen."
+      },
+      "symbols": {
+        "points": "Punkte",
+        "V": "verschenkte Punkte im Mittel",
+        "gap": "Unterschied der beiden Chancen: was eine Münze im schlechteren Automaten im Mittel weniger bringt",
+        "pbest": "Chance des besseren Automaten, für eine Münze einen Punkt zu geben",
+        "pworse": "Chance des schlechteren Automaten",
+        "W": "Zahl der Münzen im schlechteren Automaten, im Mittel",
+        "N": "Zahl aller Münzen",
+        "m": "Testmünzen in jedem der beiden Automaten",
+        "Pm": "Chance, dass der Test den schlechteren Automaten wählt",
+        "X": "Punkte des besseren Automaten im Test",
+        "Y": "Punkte des schlechteren Automaten im Test",
+        "Pr": "Wahrscheinlichkeit des Ereignisses in der Klammer",
+        "mean": "bisheriger Anteil des Automaten j: seine Punkte geteilt durch seine Münzen",
+        "nj": "bisherige Münzen im Automaten j",
+        "n": "bisherige Münzen insgesamt",
+        "index": "Summe aus Anteil und Zuschlag für den Automaten j",
+        "D": "Abstand der beiden Chancen nach Kullback und Leibler: wie schnell sich die Automaten unterscheiden lassen",
+        "bm": "Wahrscheinlichkeit, nach m Münzen k Punkte zu haben",
+        "k": "Zahl der Punkte",
+        "p": "Chance des Automaten"
+      },
+      "computed": {
+        "coin": "Münze um Münze wird mitgeführt, wie wahrscheinlich jede Punktzahl eines Automaten ist: Entweder bringt die neue Münze nichts, oder ein Punkt kommt dazu.",
+        "chance": "Daraus folgt der Irrtum des Tests genau, für jede Länge bis zur Hälfte der Münzen; der beste Test ist der mit den wenigsten verschenkten Punkten. Eine Differentialgleichung kommt nicht vor. Ausgelost werden nur Ihre Runde und die hundert Spieler, von einem Zufallsgenerator mit festem Startwert. Darum fallen die Münzen gleich, wenn Sie dieselbe Runde noch einmal spielen.",
+        "left_out": "Nicht im Modell: Chancen, die sich mit der Zeit ändern, mehr als zwei Automaten, verschieden hohe Gewinne und Ergebnisse, die erst spät eintreffen. In all diesen Fällen gelten andere Zahlen."
+      },
+      "sweet": {
+        "trick": "Nie testen und bis zur letzten Münze testen kosten im Modell gleich viel: Beide Male landet im Mittel die Hälfte der Münzen im schlechteren Automaten. Dazwischen laufen zwei Kosten gegeneinander. Jede Testmünze kostet gleich viel, aber die ersten senken den Irrtum am stärksten.",
+        "caption": "60 gegen 40 %, 100 Münzen: Die Kosten des Testens steigen, die der falschen Wahl fallen. Zusammen sind sie bei 13 Testmünzen je Automat am kleinsten.",
+        "length": "Wie lange also? So lange, bis eine weitere Testmünze mehr kostet, als sie an Irrtum erspart. Bei 60 gegen 40 % sind das 13 Münzen je Automat, wenn Sie 100 haben, und 50, wenn Sie 1000 haben: Je mehr noch kommt, desto länger lohnt sich das Testen, aber ein kleinerer Teil genügt, 10 statt 26 %. Je ähnlicher die Automaten, desto länger der beste Test, und desto weniger bringt er. Bei 55 gegen 50 % und 100 Münzen sind es 17 je Automat, und statt 2.5 Punkten verschenkt man 2.1. Bei 90 gegen 10 % genügen 3.",
+        "unknown": "Am Automaten kennt den Unterschied niemand im Voraus. Darum legen sich gute Regeln nie ganz fest: Sie testen weiter, aber immer seltener, und am ehesten dort, wo sie noch wenig wissen.",
+        "secretary": "Dort kommt jede Gelegenheit nur einmal:",
+        "descent": "So lernt eine Maschine, der jeder Schritt zeigt, wo es bergab geht:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bandit": {
+          "pick": {
+            "title": "Zehn Testmünzen je Automat: 18.6092 % Irrtum",
+            "setting": "60 gegen 40 %, 100 Münzen, 10 Testmünzen je Automat.",
+            "reads": "Der Test irrt sich so oft, wie bei 19 Stimmen, die je mit 0.4 falsch ausfallen, mindestens 10 falsch sind.",
+            "why": "Prüft den Irrtum des Tests auf einem anderen Weg. Die Seite führt zwei Verteilungen Münze um Münze mit; hier wird eine einzige Abstimmung ausgezählt.",
+            "step": "Falsch zählt eine Münze, die im schlechteren Automaten einen Punkt bringt oder im besseren keinen. Beides hat die Chance 0.4, denn 1 − 0.6 = 0.4. Unter den 20 Testmünzen entscheidet die Mehrheit, bei Gleichstand das Los. Das ist gleich wahrscheinlich wie eine falsche Mehrheit unter 19: Die zwanzigste Stimme kann nur einen Gleichstand herstellen oder aufheben."
+          },
+          "ends": {
+            "title": "Kein Test: 10 Punkte verschenkt",
+            "setting": "60 gegen 40 %, 100 Münzen, keine Testmünze.",
+            "reads": "Verschenkt wird der halbe Unterschied mal die Zahl der Münzen.",
+            "why": "Prüft das linke Ende der Kurve. Das rechte, mit 50 Testmünzen je Automat, muss denselben Wert haben.",
+            "step": "Ohne Test entscheidet das Los, ob alle 100 Münzen in den schlechteren Automaten gehen. Im Mittel sind das 50 Münzen, und jede verschenkt 0.6 − 0.4 = 0.2 Punkte."
+          },
+          "best": {
+            "title": "Der beste Test für 100 Münzen: 13 je Automat",
+            "setting": "60 gegen 40 %, 100 Münzen, der beste Test.",
+            "reads": "Gesucht ist die Testlänge, bei der die Kosten des Testens und der falschen Wahl zusammen am kleinsten sind.",
+            "why": "Prüft die Antwort der Seite auf ihre Frage. Von Hand werden alle 51 Längen in Brüchen durchgerechnet.",
+            "step": "In die Kosten wird der Irrtum als Abstimmung mit 2m − 1 Stimmen eingesetzt, wie im ersten Fall. Unter allen Längen von 0 bis 50 gibt 13 den kleinsten Wert."
+          },
+          "bound": {
+            "title": "Schranke für UCB1: 369.27 Punkte",
+            "setting": "60 gegen 40 %, hundert Spieler mit je 10 000 Münzen.",
+            "reads": "Satz 1 von Auer, Cesa-Bianchi und Fischer: Mehr verschenkt UCB1 im Mittel nie.",
+            "why": "Prüft die Schranke der Seite gegen die Formel der Arbeit. Die hundert Spieler liegen mit 61 Punkten weit darunter."
+          },
+          "floor": {
+            "title": "Lai und Robbins: 22.72 Punkte",
+            "setting": "60 gegen 40 %, hundert Spieler mit je 10 000 Münzen.",
+            "reads": "Auf lange Sicht gehen mindestens ln n geteilt durch D Münzen in den schlechteren Automaten; jede verschenkt den Unterschied der Chancen.",
+            "why": "Prüft die untere Grenze der Seite. Für 60 gegen 40 % vereinfacht sich die Formel zu ln 10 000 geteilt durch ln 1.5."
+          },
+          "explorer": {
+            "title": "Jede zehnte ausgelost: mindestens 100 Punkte",
+            "setting": "60 gegen 40 %, hundert Spieler mit je 10 000 Münzen.",
+            "reads": "Allein die ausgelosten Münzen verschenken die halbe Quote mal den Unterschied mal die Zahl der Münzen.",
+            "why": "Prüft die ausgelosten Spieler der Seite gegen eine Rechnung ohne Zufall. Sie verschenken 106.7 Punkte. Der Rest kommt von den Münzen, bevor der bessere Automat gefunden ist; erlaubt sind darum 10 %.",
+            "step": "Im Mittel wird jede zehnte Münze ausgelost, und die Hälfte davon trifft den schlechteren Automaten: 500 von 10 000. Jede verschenkt 0.2 Punkte."
+          }
+        }
+      },
+      "symbols": {
+        "bandit_Pm": "Chance, dass der Test den schlechteren Automaten wählt",
+        "bandit_m": "Testmünzen in jedem der beiden Automaten",
+        "bandit_V": "verschenkte Punkte im Mittel",
+        "bandit_gap": "Unterschied der beiden Chancen: was eine Münze im schlechteren Automaten im Mittel weniger bringt",
+        "bandit_N": "Zahl aller Münzen",
+        "bandit_D": "Abstand der beiden Chancen nach Kullback und Leibler: wie schnell sich die Automaten unterscheiden lassen",
+        "bandit_pbest": "Chance des besseren Automaten, für eine Münze einen Punkt zu geben",
+        "bandit_pworse": "Chance des schlechteren Automaten",
+        "bandit_q": "Chance, dass eine Testmünze falsch ausfällt",
+        "bandit_k": "Zahl der falschen Stimmen",
+        "bandit_n": "Zahl der Münzen",
+        "bandit_eps": "Anteil der ausgelosten Münzen, 0.1"
+      }
+    }
+  }
+}

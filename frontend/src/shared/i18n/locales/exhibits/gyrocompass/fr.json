@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "gyrocompass": {
+      "at": {
+        "wheel": "Une lourde roue fait 20 000 tours par minute. Son axe est horizontal dans un anneau, et cet anneau peut tourner librement autour de la verticale. Il n’y a d’aimant nulle part.",
+        "north": "Une fois lâché, l’axe part lentement de côté, dépasse le nord, revient et finit par rester pointé vers le nord.",
+        "you": "Ici, vous choisissez le lieu sur la Terre et la vitesse de la roue. Et vous posez le tout sur un véhicule : l’axe ne montre alors plus tout à fait le nord."
+      },
+      "view_scene": "À gauche, la roue vue de dessus sur une rose des vents, son axe en flèche ; à droite, la Terre vue de côté et sa rotation à l’endroit de la roue",
+      "view_chart": "La direction de l’axe au fil du temps : il oscille autour de sa position de repos et se calme",
+      "view_turns": "Trois roues au même endroit : l’une immobile, une autre qui vole vers le nord, une autre vers l’ouest ; les flèches montrent la rotation due à la Terre, celle due au voyage et leur somme",
+      "letters": {
+        "north": "N",
+        "east": "E",
+        "south": "S",
+        "west": "O"
+      },
+      "scene": {
+        "axle": "Axe : {{n}}",
+        "rest": "Repos : {{n}}",
+        "real": "en temps réel",
+        "fast": "10 fois plus vite"
+      },
+      "chart": {
+        "axis_time": "Temps, secondes",
+        "caption": "La direction de l’axe depuis le lâcher ou le dernier changement. En fin, la suite de l’oscillation ; en tirets, la position de repos."
+      },
+      "turns": {
+        "stands": "immobile",
+        "to_north": "vers le nord",
+        "to_west": "vers l’ouest",
+        "off": "à {{n}}° du nord",
+        "nothing": "pas de nord",
+        "caption": "Trois roues à 47° de latitude vues de dessus, le nord est en haut. En fin, la part de la Terre, avec celle du voyage ; en épais, leur somme, que suit l’axe. À droite, les deux s’annulent."
+      },
+      "play": {
+        "title": "Roue, lieu et voyage",
+        "hint": "Regardez l’axe trouver le nord. Approchez ensuite la latitude du pôle, ou volez à 900 km/h.",
+        "tempo": "Horloge",
+        "tempo_real": "Temps réel",
+        "tempo_fast": "10 fois plus vite",
+        "caption": "À gauche, la roue vue de dessus : la flèche est l’axe, les tirets sa position de repos, la flèche au bord le voyage. À droite, la Terre vue de côté : en fin sa rotation, en épais la part qui court le long du sol.",
+        "latitude": "Latitude",
+        "latitude_hint": "0° est l’équateur, 90° un pôle, 47° la Suisse. Dans l’hémisphère sud, tout est pareil.",
+        "speed": "Vitesse du voyage",
+        "speed_hint": "Les repères : un navire à 20 nœuds, soit 37 km/h, et un avion de ligne à 900 km/h.",
+        "course": "Cap",
+        "course_hint": "0° est le nord, 90° l’est, 180° le sud, 270° l’ouest.",
+        "spin": "Rotation de la roue",
+        "spin_hint": "La roue d’un compas de navire de 1910 faisait 20 000 tours par minute.",
+        "damping": "Amortissement",
+        "damping_hint": "La force avec laquelle un amortisseur freine l’oscillation. À 0, elle ne finit jamais.",
+        "start": "Lâcher à",
+        "start_hint": "La direction de l’axe au départ : 90° est l’est, −90° l’ouest.",
+        "earth_part": "Rotation, part vers le nord",
+        "travel_part": "Rotation, part vers l’ouest",
+        "error": "Écart au nord",
+        "no_north": "au pôle, il n’y a pas de nord",
+        "none": "rien n’oriente la roue",
+        "period": "Une oscillation",
+        "period_note": "petite et sans amortissement",
+        "settled": "Calme après",
+        "settled_note": "à 1° près, dès le lâcher",
+        "settled_never": "pas en 20 minutes",
+        "moment": "Plus grand couple",
+        "status": {
+          "swings": "L’axe oscille encore.",
+          "forever": "L’axe oscille, et sans amortissement il ne s’arrête jamais.",
+          "stands": "L’axe est au repos.",
+          "upside": "L’axe pointe exactement à l’opposé de sa position de repos. Il y tient comme un crayon sur sa pointe : la moindre poussée le fait se retourner.",
+          "north": "Sa position de repos est le nord.",
+          "west": "Sa position de repos est à {{n}}° à l’ouest du nord. C’est la faute du voyage.",
+          "east": "Sa position de repos est à {{n}}° à l’est du nord. C’est la faute du voyage.",
+          "south": "Sa position de repos est le sud : le véhicule va vers l’ouest plus vite que le sol ne tourne ici vers l’est.",
+          "pole": "Au pôle, le sol ne tourne plus qu’autour de la verticale. L’axe horizontal n’en sent rien, et il n’y a pas de nord ici.",
+          "nothing": "L’axe reste où il est, ou tourne sans but jusqu’à s’arrêter."
+        }
+      },
+      "model": {
+        "turn_intro": "La Terre tourne de 15° en une heure, et le sol sous la roue tourne avec elle. Cette rotation se décompose en deux parts. L’une fait tourner le sol autour de la verticale, comme un plateau tournant. L’autre l’incline autour d’une ligne horizontale pointée vers le nord : l’horizon est descend, l’horizon ouest monte.",
+        "turn": "La part qui court le long du sol. À l’équateur, c’est toute la rotation de la Terre ; au pôle, zéro.",
+        "turn_numbers": "À 47° de latitude, cela fait 10,3° par heure le long du sol et 11,0° autour de la verticale. Comme l’anneau tourne librement autour de la verticale, la seconde part ne touche pas la roue.",
+        "pull_intro": "La première, si : la suspension tient l’axe horizontal et l’incline donc avec le sol. Une roue en rotation ne cède pas simplement à une telle contrainte, elle s’écarte de côté. Son axe se rapproche alors de l’axe autour duquel on la fait tourner, donc du nord.",
+        "pull": "Le couple autour de la verticale. Il est le plus grand quand l’axe pointe à l’est ou à l’ouest, et nul quand il pointe au nord. Au sud, il est nul aussi, mais le moindre écart y grandit.",
+        "pull_numbers": "La roue pèse ici 4,5 kg et mesure 15 cm. À 47° de latitude, cela donne au plus 1,4 millième de newton-mètre : autant que 14 g au bout d’un levier de 1 cm. C’est pourquoi la suspension doit être presque sans frottement.",
+        "gyroscope": "Comment une roue en rotation s’écarte de côté au lieu de céder, c’est ce que montre",
+        "period_intro": "Un couple qui grandit avec l’écart et ramène toujours en arrière, c’est celui d’un pendule. L’axe oscille donc de part et d’autre du nord.",
+        "period": "La durée d’une petite oscillation sans amortissement. Pour un disque mince, le moment d’inertie en travers de l’axe vaut la moitié de celui autour de l’axe. La masse et la taille de la roue s’éliminent ; il ne reste que sa vitesse et la latitude.",
+        "period_numbers": "À 20 000 tours par minute, une oscillation dure 11,4 s à l’équateur, 13,8 s à 47° de latitude, 27 s à 80° et 86 s à 89°. Vers le pôle, le rappel devient de plus en plus faible.",
+        "travel_intro": "Qui voyage sur la Terre ronde tourne lui aussi : aller vers le nord incline le sol vers l’avant, autour d’une ligne d’est en ouest. La roue ne peut distinguer les deux rotations. Elle suit leur somme.",
+        "travel": "À cette distance du nord, l’axe se met au repos, vers l’ouest quand on va vers le nord. Au dénominateur se trouve la vitesse du sol vers l’est avec la Terre, plus la part du voyage vers l’est.",
+        "travel_numbers": "Un navire qui va vers le nord à 20 nœuds a une erreur de 1,3° à l’équateur et de 1,9° à 47° de latitude. Pour un avion à 900 km/h, ce serait 38° à cet endroit. Sur les navires, on calcule l’erreur à partir du cap, de la vitesse et de la latitude, et on la retranche.",
+        "real": "Un vrai gyrocompas est bien plus lent que la roue nue de ce calcul. Un boîtier, un flotteur et un poids y sont accrochés : dans le compas de navire d’Anschütz de 1910, une oscillation sans amortissement durait à l’équateur environ 61 minutes, 334 fois plus que pour la roue seule. Avec son amortissement, et écarté de près de 45°, il se calmait en moins de trois heures.",
+        "foucault": "Ce pendule trahit lui aussi la rotation de la Terre, mais par l’autre part, celle autour de la verticale :"
+      },
+      "computed": {
+        "steps": "Un couple qui ramène vers la position de repos et un frein qui grandit avec la vitesse : le mouvement de l’axe en découle pas à pas, par pas d’un vingtième de seconde au plus. Ici, φ se compte depuis la position de repos.",
+        "motion": "À gauche, l’inertie de l’axe quand on le fait pivoter ; à droite, le rappel et l’amortissement. C’est l’équation d’un pendule amorti.",
+        "chosen": "La roue est celle du compas d’Anschütz de 1910, 10 livres et 6 pouces de diamètre, calculée comme un simple disque. L’amortissement est notre choix : le curseur donne c divisé par I⊥. Avec 0,2 par seconde, l’axe est calme à 1° près environ 45 s après le départ.",
+        "left_out": "Laissé de côté : tout ce qui pivote avec la roue ; le fait que l’axe d’un navire s’incline un peu en cherchant, parce que seul un poids le tient horizontal ; le frottement sec du palier, avec lequel l’axe resterait coincé quelque part ; l’aplatissement de la Terre ; et les erreurs pendant qu’un véhicule accélère ou vire."
+      },
+      "sweet": {
+        "trick": "La roue ne cherche pas le nord. Elle cherche l’axe autour duquel on fait tourner son support, et veut tourner dans le même sens que lui. Le support tourne avec la Terre, dont l’axe va du sud au nord. Comme la roue doit rester horizontale, elle pointe aussi près de cet axe qu’elle le peut : vers le nord.",
+        "travel": "C’est pourquoi on peut aussi la tromper. Si une seconde rotation s’ajoute, elle suit la somme. Qui vole vers l’ouest à 1141 km/h à 47° de latitude annule tout juste la rotation de la Terre le long du sol, et la roue ne trouve plus rien.",
+        "history": "Dès le XIXe siècle, Léon Foucault remarqua qu’un gyroscope à axe horizontal s’aligne sur le méridien. Hermann Anschütz-Kaempfe déposa en 1904 un brevet de gyrocompas ; il voulait gagner le pôle Nord en sous-marin, et dans sa coque de fer une boussole magnétique ne sert à rien."
+      },
+      "symbols": {
+        "Omegah": "rotation du sol autour d’une ligne horizontale ; en route, la rotation due au voyage s’y ajoute",
+        "Omega": "rotation de la Terre, 7,29 · 10⁻⁵",
+        "lambda": "latitude",
+        "M": "couple autour de la verticale",
+        "I": "moment d’inertie de la roue autour de son axe",
+        "omega": "vitesse angulaire de la roue",
+        "phi": "angle de l’axe avec sa position de repos",
+        "m": "masse de la roue, 4,54",
+        "r": "rayon de la roue, 0,0762",
+        "T": "durée d’une petite oscillation",
+        "Iperp": "moment d’inertie en travers de l’axe, pour un disque mince I/2",
+        "delta": "angle entre le nord et la position de repos, positif vers l’ouest",
+        "v": "vitesse du voyage",
+        "C": "cap, compté du nord vers l’est",
+        "R": "rayon de la Terre, 6,371 · 10⁶",
+        "c": "amortissement"
+      }
+    },
+    "checks": {
+      "cases": {
+        "gyrocompass": {
+          "equator": {
+            "title": "À l’équateur : 11,4 s",
+            "setting": "Latitude 0°, 20 000 tours par minute, sans amortissement, lâché à 5° du nord.",
+            "reads": "L’université de Californie calcule 11,4 s pour un disque mince à l’équateur ; Chalmers donnait environ onze secondes en 1920.",
+            "why": "Vérifie le calcul pas à pas : il compte le temps que met l’axe à atteindre le nord, un quart d’oscillation. La source compte un tour en 24 heures et arrondit ; le compas d’ici donne 11,37 s."
+          },
+          "latitude": {
+            "title": "À 60° : 16,08 s",
+            "setting": "Latitude 60°, 20 000 tours par minute, le reste comme au départ.",
+            "reads": "À 60° de latitude, il ne reste que la moitié de la rotation de la Terre. D’après la formule de Wikipédia, l’oscillation dure alors √2 fois plus qu’à l’équateur.",
+            "why": "Vérifie que la latitude entre par son cosinus."
+          },
+          "ship": {
+            "title": "Le navire : 2,5° d’écart",
+            "setting": "Latitude 60°, cap au nord à 20 nœuds, 37,04 km/h.",
+            "reads": "Chalmers donne 2,5° pour ce voyage, tout comme la table du compas d’Anschütz.",
+            "why": "Vérifie l’erreur due au voyage. À la main, on trouve 2,54° ; la source arrondit."
+          },
+          "fast": {
+            "title": "À 150 km/h : 5° d’écart",
+            "setting": "Équateur, cap au nord à 150 km/h.",
+            "reads": "Wikipédia en allemand donne une erreur de 5° pour 150 km/h.",
+            "why": "Vérifie la même erreur à une autre vitesse et à l’équateur. À la main, on trouve 5,12° ; la source arrondit au degré."
+          },
+          "moment": {
+            "title": "Le rappel de la roue : 2,3 mN·m",
+            "setting": "Équateur, la roue de 1910 à 20 000 tours par minute, l’axe vers l’est.",
+            "reads": "Chalmers donne la force dans les unités de son temps : 145 grains au bout d’un levier d’un pouce. Cela fait 2,34 millièmes de newton-mètre.",
+            "why": "Vérifie le couple. Comme simple disque, la roue donne 2,01, soit 14 % de moins : la vraie roue a sans doute plus de masse près du bord."
+          },
+          "damped": {
+            "title": "Après une oscillation : 1,57°",
+            "setting": "Équateur, amortissement de 0,2 par seconde, lâché à 5° du nord ; calculé après 11,56 s.",
+            "reads": "Avec l’amortissement, chaque oscillation diminue dans la même proportion.",
+            "why": "Vérifie l’amortissement dans le calcul pas à pas : après une oscillation entière, 5° sont devenus 1,57°.",
+            "step": "Les petites oscillations d’un axe amorti sont un cosinus dont l’amplitude décroît comme e à la puissance moins la moitié de l’amortissement fois le temps. L’amortissement allonge un peu l’oscillation : on retranche au carré de sa pulsation un quart du carré de l’amortissement."
+          }
+        }
+      },
+      "symbols": {
+        "gyrocompass_T": "durée d’une petite oscillation",
+        "gyrocompass_omega": "vitesse angulaire de la roue",
+        "gyrocompass_Omega": "rotation de la Terre",
+        "gyrocompass_lambda": "latitude",
+        "gyrocompass_delta": "angle entre le nord et la position de repos",
+        "gyrocompass_v": "vitesse du voyage",
+        "gyrocompass_R": "rayon de la Terre",
+        "gyrocompass_M": "plus grand couple autour de la verticale",
+        "gyrocompass_m": "masse de la roue",
+        "gyrocompass_r": "rayon de la roue",
+        "gyrocompass_phi": "écart après une oscillation",
+        "gyrocompass_phi0": "écart au départ, 5°",
+        "gyrocompass_k": "amortissement, 0,2",
+        "gyrocompass_Td": "durée d’une oscillation amortie"
+      }
+    }
+  }
+}

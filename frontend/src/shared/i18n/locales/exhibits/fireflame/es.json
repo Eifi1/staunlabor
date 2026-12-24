@@ -1,0 +1,133 @@
+{
+  "experiments": {
+    "fireflame": {
+      "at": {
+        "mine": "En las minas de carbón sale grisú de la roca, sobre todo metano. Mezclado con aire puede explotar. Por eso, desde 1816, los mineros llevaron una lámpara cuya llama arde dentro de una fina malla de alambre: el aire y el gas entran, la llama no sale.",
+        "page": "Aquí una llama avanza a cámara lenta por una mezcla de metano y aire hacia una malla. A la izquierda está el interior de la lámpara, a la derecha la mina. Usted decide cuánto metano hay en el aire y qué anchura tienen los agujeros."
+      },
+      "view_scene": "Corte de la lámpara y la mina: a la izquierda una llama avanza por el gas hacia una malla de alambre, y detrás de ella el gas está quemado; si la malla es fina, la llama acaba ahí; si es ancha, sigue hacia la derecha",
+      "view_chart": "Agujero más ancho que detiene la llama según la proporción de metano: el mínimo, algo más de 3 mm, a poco menos del 10 %, con fuerte subida a ambos lados; dentro, los valores medidos y, muy por debajo, la malla de Davy",
+      "scene": {
+        "lamp": "en la lámpara",
+        "mine": "en la mina",
+        "net": "malla",
+        "holds": "La malla detiene la llama",
+        "passes": "La llama atraviesa la malla",
+        "none": "Esta mezcla no arde"
+      },
+      "chart": {
+        "through": "la llama pasa",
+        "held": "la malla la detiene",
+        "hole": "Anchura del agujero, mm",
+        "methane": "Metano en el aire, %",
+        "davy": "malla de Davy",
+        "caption": "La curva es el modelo: por debajo, el agujero detiene la llama. Los anillos son mediciones de T. Hayashi (1983) con agujeros en latón. Las líneas discontinuas son los límites entre los que arde la mezcla."
+      },
+      "play": {
+        "title": "Detenga la llama con una malla",
+        "hint": "Ensanche los agujeros hasta que la llama pase. Cambie después la proporción de metano e inténtelo de nuevo.",
+        "caption": "Veinte veces más lento que en la realidad. Azul: la llama. Naranja: gas quemado. Los puntos son los alambres cortados; agujeros y distancias están a la misma escala.",
+        "methane": "Metano en el aire",
+        "methane_hint": "Proporción en volumen. Las marcas del 5 y el 15 % son los límites entre los que arde la mezcla.",
+        "hole": "Anchura de los agujeros",
+        "hole_hint": "Anchura libre entre los alambres. La marca es el agujero más ancho que aún detiene esta llama en el modelo. La malla segura más gruesa de Davy tenía 0,65 mm.",
+        "speed": "Velocidad de la llama en gas en reposo",
+        "quench": "Agujero más ancho que la detiene",
+        "times": "Ese agujero, relación con el suyo",
+        "ratio": "Metano respecto a lo que el aire puede quemar",
+        "assumed": "supuesta, aquí no medida",
+        "none": "no arde",
+        "status": {
+          "holds": "La malla resiste. En este modelo la llama solo pasaría por agujeros de más de {{quench}} mm; estos miden {{hole}} mm.",
+          "passes": "La llama pasa. Los agujeros miden {{hole}} mm; en este modelo solo detienen la llama hasta {{quench}} mm.",
+          "lean": "Demasiado poco metano: por debajo del 5 % ninguna llama recorre la mezcla.",
+          "rich": "Demasiado metano, demasiado poco aire: por encima del 15 % ninguna llama recorre la mezcla."
+        }
+      },
+      "sweet": {
+        "answer": "Una llama vive de su propio calor: tiene que calentar el gas frío que tiene delante para que arda. En un agujero estrecho el alambre le quita el calor y la llama se apaga. El gas del otro lado sigue frío y sin quemar. Por eso la lámpara no incendia la mina, mientras la malla esté entera y el aire en calma.",
+        "mixture": "Lo estrecho que debe ser el agujero depende de la mezcla. Cuanto más rápida es la llama, más delgada es y por agujeros más estrechos pasa. La más rápida se da con algo menos del 10 % de metano. Incluso entonces bastan en el modelo algo más de 3 mm; se midieron 3,6 mm. La malla de Davy tenía 0,65 mm, unas cinco veces menos de lo que pide el modelo.",
+        "draught": "Hace falta ese margen, porque en la mina corre el aire. El propio Davy lo sabía: a unos 2 m/s la corriente empuja la llama contra la malla y la calienta, y entonces el gas de fuera sí puede encenderse.",
+        "candle": "Lo que una llama hace con su combustible lo muestra la vela:"
+      },
+      "model": {
+        "intro": "En un gas en reposo la llama avanza a una velocidad fija que solo depende de la mezcla. En metano y aire se han medido de 12 a 37 cm por segundo, como mucho 1,3 km/h: más lento que un paseo. Una llama rápida es delgada, una lenta es gruesa. Y una llama gruesa toca pared fría por todas partes en un agujero estrecho.",
+        "rule": "El agujero más ancho d que aún detiene la llama. Si el gas transmite bien el calor (α grande), el agujero puede ser más ancho; si la llama arde deprisa (S grande), debe ser más estrecho.",
+        "rule_numbers": "El número Pe lo midieron A. Gutkowski y T. Parra-Santos con propano en tubos redondos: de mezclas pobres a ligeramente ricas se mantiene casi igual, entre 51 y 54; en las más ricas baja hasta 33 y luego sube hasta 60. La página toma siempre 52,5, también para el metano. Con un 9,5 % de metano resultan 3,2 mm. Las mediciones con metano se apartan de ello: con la llama más rápida el modelo es un 12 % demasiado estricto, y con un 7,2 % de metano acepta agujeros un 24 % demasiado anchos.",
+        "ratio": "Cuánto metano hay en la mezcla, comparado con el que su aire puede quemar. Cada molécula de metano necesita dos de oxígeno, y el aire seco contiene un 20,95 %.",
+        "ratio_numbers": "Con φ = 1 la cuenta sale exacta: es un 9,5 % de metano. Por debajo del 5 % la llama no se calienta lo suficiente, por encima del 15 % le falta aire; ahí no corre ninguna llama.",
+        "found": "Humphry Davy descubrió en 1815 que una explosión no atraviesa ranuras de metal más estrechas que un séptimo de pulgada, 3,6 mm, si son lo bastante largas. Tampoco atravesaba una fina malla de alambre. En enero de 1816 presentó la lámpara con la malla. Poco antes, George Stephenson había mostrado una lámpara en la que el aire entra por agujeros estrechos.",
+        "accidents": "Las minas no se volvieron más seguras: en 1835 una comisión del Parlamento británico informó de que había habido más accidentes desde la llegada de la lámpara. Se extraía carbón donde antes era demasiado peligroso, y un solo alambre roto volvía insegura la lámpara."
+      },
+      "computed": {
+        "speeds": "La velocidad de la llama procede de la tesis doctoral de R. Hermanns (Eindhoven 2007), medida a 25 °C entre el 6,4 y el 13,6 % de metano; líneas rectas unen los puntos medidos. Desde ahí hasta los límites es una suposición: 5 cm/s al 5 y al 15 %. La fuente solo dice «unos pocos centímetros por segundo».",
+        "gauze": "La anchura libre w de los agujeros de una malla. La malla segura más gruesa de Davy tenía 625 agujeros por pulgada cuadrada, es decir, 25 por pulgada de 25,4 mm, y alambre de 1/70 de pulgada: resultan 0,65 mm.",
+        "left_out": "Se deja fuera: en un espacio cerrado el gas quemado y caliente empuja la llama mucho más deprisa, y una llama empujada pasa por agujeros más estrechos. Aquí la malla sigue fría. Sus agujeros son cuadrados y cortos, y el número Pe vale para tubos largos y redondos. Se supone que el gas transmite el calor como el aire."
+      },
+      "symbols": {
+        "d": "agujero más ancho que detiene la llama",
+        "Pe": "número de Péclet al que se apaga la llama, aquí 52,5",
+        "alpha": "difusividad térmica: con qué rapidez se extiende el calor en el gas frío, 22,4 mm²/s",
+        "S": "velocidad de la llama en gas en reposo",
+        "phi": "metano respecto a lo que el aire puede quemar",
+        "x": "proporción de metano en la mezcla, en volumen",
+        "w": "anchura libre de un agujero",
+        "l": "una pulgada, 25,4 mm",
+        "N": "número de agujeros por pulgada",
+        "b": "grosor del alambre"
+      }
+    },
+    "checks": {
+      "cases": {
+        "fireflame": {
+          "exact": {
+            "title": "Metano y aire en su justa medida: 9,48 %",
+            "setting": "9,48 % de metano, agujeros de 0,65 mm.",
+            "reads": "Metano respecto a lo que el aire puede quemar: exactamente 1.",
+            "why": "Comprueba la cuenta del oxígeno con la tabla del Bureau of Mines de EE. UU. Da tres cifras; de ahí la tolerancia."
+          },
+          "fastest": {
+            "title": "La llama más rápida: 33,8 cm/s",
+            "setting": "9,9 % de metano, agujeros de 0,65 mm.",
+            "reads": "La mayor velocidad de una llama en metano y aire, de un informe de la NACA.",
+            "why": "Comprueba los valores usados con una segunda medición, medio siglo más antigua. Difieren un 10 %; de ahí la tolerancia."
+          },
+          "narrowest": {
+            "title": "El agujero más estrecho necesario: 3,6 mm",
+            "setting": "9,9 % de metano, agujeros de 3,6 mm.",
+            "reads": "El agujero más ancho en una placa de latón que detiene cualquier mezcla de metano y aire, medido por T. Hayashi.",
+            "why": "Comprueba la regla con el número tomado del propano. El modelo es un 12 % demasiado estricto: en la página la llama aún pasa con 3,6 mm."
+          },
+          "lean": {
+            "title": "Poco metano: 4,6 mm",
+            "setting": "7,2 % de metano, agujeros de 4,6 mm.",
+            "reads": "El agujero más ancho que detiene una llama pobre, leído en la figura 3 de Hayashi.",
+            "why": "Comprueba cómo crece el agujero con una llama más lenta. Aquí el modelo se aparta más: 5,7 mm, un 24 % demasiado."
+          },
+          "davy": {
+            "title": "El séptimo de pulgada de Davy: 3,63 mm",
+            "setting": "9,9 % de metano, agujeros de 3,6 mm.",
+            "reads": "La anchura por debajo de la cual una explosión no atravesaba ranuras de metal.",
+            "why": "Comprueba la regla con el descubrimiento de 1815. Davy da una fracción redonda, y ranuras en vez de agujeros; el modelo queda un 13 % por debajo."
+          },
+          "gauze": {
+            "title": "La malla segura más gruesa de Davy: 0,653 mm",
+            "setting": "9,5 % de metano, agujeros de 0,65 mm.",
+            "reads": "La anchura libre entre los alambres.",
+            "why": "Comprueba la anchura con la que empieza la página.",
+            "step": "La fuente da 625 agujeros por pulgada cuadrada, es decir, √625 = 25 por pulgada, y alambre de 1/70 de pulgada: 25,4 mm/25 − 25,4 mm/70 = 1,016 mm − 0,363 mm."
+          }
+        }
+      },
+      "symbols": {
+        "fireflame_d": "agujero más ancho que detiene la llama",
+        "fireflame_Pe": "número de Péclet al que se apaga la llama, aquí 52,5",
+        "fireflame_alpha": "difusividad térmica: con qué rapidez se extiende el calor en el gas frío, 22,4 mm²/s",
+        "fireflame_S": "velocidad de la llama en gas en reposo",
+        "fireflame_phi": "metano respecto a lo que el aire puede quemar",
+        "fireflame_x": "proporción de metano en la mezcla, en volumen",
+        "fireflame_w": "anchura libre de un agujero"
+      }
+    }
+  }
+}

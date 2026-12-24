@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "drain": {
+      "at": {
+        "vessel": "Un recipiente di vetro largo 30 cm è pieno d’acqua; al centro del fondo c’è uno scarico. Una pompa riporta l’acqua lungo la parete: il livello resta lo stesso e l’acqua gira lentamente nel recipiente.",
+        "funnel": "Sopra lo scarico la superficie sprofonda in uno stretto imbuto in cui l’acqua gira velocissima. Di lato sembra un tubo d’aria appeso nell’acqua.",
+        "valve": "Con una valvola regolate quanta acqua esce. L’imbuto diventa più profondo o meno profondo quando ne esce di più?"
+      },
+      "view_scene": "Il recipiente di lato, con l’imbuto sopra lo scarico",
+      "view_chart": "Quanto veloce gira l’acqua a ogni distanza dall’asse",
+      "view_trick": "Le velocità con metà, la stessa e il doppio della portata",
+      "play": {
+        "title": "Aprire lo scarico",
+        "hint": "Regolate la portata e la rotazione. «×2» raddoppia la portata, «÷2» la dimezza, «Fino al fondo» la regola in modo che l’imbuto tocchi appena il fondo. I punti sulla superficie mostrano quanto veloce gira lì l’acqua.",
+        "half": "Dimezzare la portata",
+        "double": "Raddoppiare la portata",
+        "to_floor": "Fino al fondo",
+        "outflow": "Portata",
+        "outflow_hint": "Quanta acqua passa dallo scarico in un minuto. Più portata allunga di più il vortice. I segni: 4 L/min come in questa pagina e la portata alla quale l’imbuto raggiunge il fondo. Non può uscire più di quanto lo scarico lasci passare in caduta libera.",
+        "swirl": "Rotazione al bordo",
+        "swirl_hint": "Quanto veloce gira l’acqua al bordo, a 15 cm dall’asse. Senza rotazione non c’è imbuto. I segni: 5 cm/s come in questa pagina e 11,8 cm/s, la rotazione nella vasca di Clemens e Duinmeijer.",
+        "drain": "Diametro dello scarico",
+        "drain_hint": "Uno scarico più stretto fa passare la stessa acqua più veloce e allunga di più il vortice. I segni: 2 cm come in questa pagina e 4,4 cm come da Clemens e Duinmeijer.",
+        "depth": "Profondità dell’acqua",
+        "depth_hint": "Quanto è profonda l’acqua lontano dall’asse. I segni: 50 cm come in questa pagina e 90 cm come nella vasca di Clemens e Duinmeijer.",
+        "caption": "Il recipiente di lato, tagliato lungo l’asse e in scala: la superficie con l’imbuto sopra lo scarico, tratteggiato il livello lontano dall’asse. I punti sulla superficie girano veloci come l’acqua lì, al rallentatore se scelto. Sotto, lo scarico con la sua portata.",
+        "level": "{{cm}} cm d’acqua",
+        "air": "Aria!",
+        "funnel": "Profondità dell’imbuto",
+        "core": "Raggio del nucleo",
+        "fastest": "Acqua più veloce",
+        "spin": "Giri del nucleo",
+        "critical": "Imbuto al fondo da",
+        "never": "mai, senza rotazione",
+        "pull": "Stiramento a",
+        "through": "Nello scarico",
+        "bucket": "Ruotando in blocco: centro più basso di",
+        "status": {
+          "funnel": "L’imbuto scende fino a {{s}} cm. Vicino all’asse l’acqua gira a {{v}} m/s, il nucleo {{turns}} volte al secondo.",
+          "reaches": "L’imbuto arriva nello scarico: viene trascinata giù dell’aria. Succede da {{q}} L/min.",
+          "still": "Senza rotazione niente imbuto: l’acqua esce dritta e la superficie resta piana."
+        }
+      },
+      "chart": {
+        "caption": "Quanto veloce gira l’acqua a ogni distanza dall’asse, la distanza in scala logaritmica. Tratteggiato il vortice lineare senza nucleo; sottile l’acqua se ruotasse in blocco, come nel secchio rotante, con la stessa velocità al bordo. Punteggiato il raggio del nucleo, il punto l’acqua più veloce.",
+        "axis_r": "Distanza dall’asse",
+        "axis_v": "m/s",
+        "core": "nucleo",
+        "bucket": "secchio"
+      },
+      "trick": {
+        "caption": "La stessa rotazione, tre portate: metà di quella di questa pagina, la stessa, il doppio. Più portata allunga il nucleo più sottile, l’acqua più veloce va più forte, l’imbuto è più profondo.",
+        "curve": "{{q}} L/min: {{s}} cm"
+      },
+      "model": {
+        "intro": "Il modello è il vortice di Burgers, una soluzione esatta delle equazioni di Navier-Stokes, come Odgaard (1986) lo applicò a uno scarico: la rotazione viene dal bordo, lo scarico assottiglia il nucleo e la superficie segue la pressione.",
+        "swirl": "Andando verso l’asse l’acqua conserva il suo momento angolare: distanza per velocità resta la stessa. A metà distanza dall’asse gira due volte più veloce, come in un vortice lineare. La circolazione Γ riassume la rotazione al bordo.",
+        "swirl_numbers": "Con 5 cm/s al bordo, a 15 cm dall’asse, Γ = 0,047 m²/s; a 1 cm dall’asse sarebbero già 0,75 m/s.",
+        "burgers": "Il vortice di Burgers: nel nucleo, entro il raggio c, l’acqua ruota come un corpo rigido, fuori come il vortice lineare. Inoltre scorre verso l’asse a −a·r e verso il basso a 2a·z; questo stiramento tiene stretto il nucleo contro l’attrito.",
+        "burgers_numbers": "L’acqua è più veloce a 1,121 raggi del nucleo dall’asse.",
+        "pull": "L’ipotesi di Odgaard per uno scarico: l’acqua accelera in modo uniforme verso il basso, da zero alla superficie fino alla velocità media nello scarico sul fondo. Ne segue lo stiramento a.",
+        "pull_numbers": "Con 4 litri al minuto attraverso uno scarico di 2 cm sotto 50 cm d’acqua, l’acqua passa dallo scarico a 0,21 m/s, e a vale 0,21 al secondo.",
+        "eddy": "Vicino al nucleo il flusso diventa irrequieto e piccoli vortici aggiungono attrito. Odgaard prende questa viscosità turbolenta proporzionale alla circolazione.",
+        "eddy_numbers": "In questa pagina ν_t = 3,8·10⁻⁶ m²/s, quasi quattro volte la viscosità della sola acqua. Il raggio del nucleo è così 6,0 mm; l’acqua gira più veloce a 6,7 mm dall’asse, a 0,80 m/s, e il nucleo fa 33 giri al secondo.",
+        "slope": "Dove l’acqua gira, la pressione cala verso l’asse. La superficie è ovunque sotto la stessa pressione dell’aria e quindi si abbassa con essa: la sua pendenza è v²/(g·r).",
+        "depth": "Sommato dall’asse fino a grande distanza, dà la profondità dell’imbuto. Poiché c² cala come 1/Q, cresce con la portata Q: il doppio della portata, il doppio della profondità.",
+        "depth_numbers": "In questa pagina sono 11,0 cm, con 8 litri al minuto 22,0 cm, con 2 litri 5,5 cm. A 18,2 litri al minuto l’imbuto raggiunge il fondo e viene risucchiata aria nello scarico; più di 59 litri al minuto lo scarico non li accoglie nemmeno in caduta libera. Il doppio della rotazione rende l’imbuto 2,3 volte più profondo, non quattro: con la rotazione cresce anche la viscosità turbolenta.",
+        "bucket": "Per confronto, il secchio rotante: se l’acqua ruota in blocco, con la stessa velocità al bordo, la superficie sale verso il bordo come un paraboloide.",
+        "bucket_numbers": "Il suo centro sta solo 0,13 mm sotto il bordo. L’imbuto del vortice è più di 800 volte più profondo: solo il momento angolare che l’acqua porta verso l’asse trasforma una piccola rotazione in un giro veloce.",
+        "measured": "Misurati, gli imbuti sono meno profondi. Andersen e colleghi (2003) trovarono che la maggior parte dell’acqua non scende dalla superficie: scorre in uno strato sottile sul fondo verso il centro e risale attorno a uno stretto «tubo di scarico» d’acqua che cade. Vicino alla superficie il vortice viene perciò stirato meno di quanto dica l’ipotesi di Odgaard. Clemens e Duinmeijer (2016) trovarono che il modello sovrastima molto la profondità: nella loro vasca, profonda 90 cm, dà già 36,5 cm a 2,5 m³/h e più dell’intera profondità a 4,3 m³/h. Ma i loro imbuti diventavano davvero più profondi con la portata, e molto più chiaramente che con la rotazione."
+      },
+      "computed": {
+        "system": "La superficie segue un’equazione differenziale ordinaria del primo ordine il cui membro destro dipende solo dalla distanza r: la si integra da r fino a grande distanza, senza passi di tempo.",
+        "surface": "La superficie alla distanza r in forma chiusa: J viene da un’integrazione per parti, E₁ è l’integrale esponenziale. Sull’asse J = 2 ln 2, lontano 1/x, il vortice lineare.",
+        "solved": "Si calcolano queste forme chiuse, E₁ fino a 1 con la sua serie e oltre con la sua frazione continua; il browser calcola le stesse righe del server. I punti sulla superficie avanzano di v(r)/r fotogramma per fotogramma, in tempo reale o al rallentatore.",
+        "left_out": "Tralasciato: come l’acqua raggiunge davvero lo scarico, attraverso lo strato limite del fondo (Andersen e colleghi); la tensione superficiale alla punta dell’imbuto e le bolle che vi si staccano; le onde sull’imbuto; l’acqua che l’imbuto sposta e che alza il livello; che l’acqua non è ugualmente veloce in tutto lo scarico; come la rotazione nasce e si perde alle pareti."
+      },
+      "sweet": {
+        "trick": "L’acqua si porta dietro il suo momento angolare mentre va verso l’asse: a metà distanza gira due volte più veloce, come una pattinatrice che raccoglie le braccia. Proprio al centro l’attrito la frena, e lì un nucleo ruota come un corpo rigido. Quanto è spesso questo nucleo lo decide lo scarico: tira l’acqua verso il basso e allunga il vortice, il nucleo si assottiglia e gira più veloce, e la superficie si abbassa con il quadrato della velocità.",
+        "numbers": "In questa pagina il doppio della portata, 8 invece di 4 litri al minuto, rende il nucleo √2 volte più sottile, 4,2 invece di 6,0 mm, e l’acqua più veloce √2 volte più rapida, 1,13 invece di 0,80 m/s: l’imbuto diventa profondo il doppio, 22,0 invece di 11,0 cm. Senza rotazione la superficie resta piana, per quanta acqua esca."
+      },
+      "symbols": {
+        "v": "velocità con cui l’acqua gira attorno all’asse",
+        "r": "distanza dall’asse",
+        "Gamma": "circolazione: la rotazione al bordo",
+        "R": "raggio del recipiente",
+        "vR": "velocità dell’acqua al bordo",
+        "c": "raggio del nucleo",
+        "nut": "viscosità con la viscosità turbolenta",
+        "a": "stiramento: quanto l’acqua accelera verso il basso",
+        "vrvz": "velocità verso l’asse e verso il basso",
+        "z": "profondità sotto la superficie",
+        "Q": "portata",
+        "D": "diametro dello scarico",
+        "H": "profondità dell’acqua lontano dall’asse",
+        "nu": "viscosità dell’acqua",
+        "k": "fattore di Odgaard",
+        "h": "altezza della superficie",
+        "g": "accelerazione di gravità",
+        "s": "profondità dell’imbuto",
+        "dh": "quanto il centro sta più in basso del bordo",
+        "omega": "velocità angolare del secchio",
+        "J": "forma della superficie, senza unità",
+        "x": "distanza al quadrato, in raggi del nucleo",
+        "E1": "integrale esponenziale",
+        "t": "variabile di integrazione"
+      }
+    },
+    "checks": {
+      "cases": {
+        "drain": {
+          "lautrup": {
+            "title": "L’esempio di Lautrup: 2,8 cm",
+            "setting": "Il vortice dell’esempio di Lautrup: raggio del nucleo 1 cm, velocità angolare del nucleo 63 al secondo; in questa pagina 4,2 cm/s al bordo e una portata di 1,27 L/min.",
+            "reads": "Lautrup: integrando la pendenza della superficie del vortice interpolante dall’asse all’infinito, la depressione centrale è profonda k·Ω²c²/g₀, con k = 0,693147 per integrazione numerica. Esempio: raggio del nucleo 1 cm, dieci giri al secondo, Ω = 63 s⁻¹: la depressione arriva a 2,8 cm.",
+            "why": "Controlla la profondità dell’imbuto con la formula di Lautrup: 0,693147 · (63 s⁻¹)² · (0,01 m)² / 9,80665 m/s² = 2,805 cm; la pagina calcola con ln 2."
+          },
+          "surface": {
+            "title": "La superficie a 1 cm dall’asse: 2,79 cm più in basso",
+            "setting": "Il recipiente di questa pagina: 4 L/min, 5 cm/s al bordo, scarico di 2 cm, 50 cm d’acqua.",
+            "reads": "Lautrup: con pressione costante sulla superficie libera, dh/dr = v²/(g₀·r). Clemens e Duinmeijer: la velocità di Burgers con a = 2Q/(πD²H) e ν_t = ν + kΓ, k ≈ 6·10⁻⁵. Acqua a 20 °C: 1,0016 mPa·s e 0,9982071 g/cm³.",
+            "why": "Controlla la forma chiusa della superficie, con E₁, contro la pendenza di Lautrup sommata a mano da 1 cm fino a grande distanza: 2,79 cm sotto il livello lontano."
+          },
+          "odgaard": {
+            "title": "La vasca di Clemens e Duinmeijer: 36,5 cm",
+            "setting": "La loro vasca: 0,90 m d’acqua, uscita di 0,044 m, 2,5 m³/h, Γ = 0,111 m²/s; in questa pagina 41,7 L/min e 11,8 cm/s al bordo.",
+            "reads": "Clemens e Duinmeijer: la profondità del nucleo d’aria è (1/g)·(Γ/2π)²·∫(1 − exp(−ar²/(2ν_t)))² r⁻³ dr. Secondo Odgaard a = 2Q/(πD²H), perché Vz = 2az in z = H è la velocità media nell’uscita, e ν_t = ν + kΓ con k ≈ 6·10⁻⁵.",
+            "why": "Controlla la profondità della pagina contro l’integrale della fonte sommato a mano: a = 0,2537 al secondo, ν_t = 7,66·10⁻⁶ m²/s, 36,52 cm. Il loro nucleo d’aria misurato era meno profondo: il modello sovrastima molto la profondità, scrivono."
+          },
+          "core": {
+            "title": "L’acqua più veloce: a 6,72 mm dall’asse",
+            "setting": "Il recipiente di questa pagina.",
+            "reads": "Clemens e Duinmeijer scrivono la velocità di Burgers come Γ/(2πr)·[1 − exp(−1,25 r²/r_c²)] = Γ/(2πr)·[1 − exp(−ar²/(2ν_t))]; l’acqua è più veloce in r = r_c, come mostrano molte misure.",
+            "why": "Controlla dove la pagina trova l’acqua più veloce: √(2,5 · ν_t/a) = 6,72 mm secondo la fonte, 6,74 mm nella pagina. L’1,25 della fonte è l’esatto 1,2564 a due decimali: 0,26 % sul raggio, ammesso lo 0,5 %."
+          },
+          "burgers": {
+            "title": "Il vortice di Burgers a 1 cm dall’asse: 0,703 m/s",
+            "setting": "Il recipiente di questa pagina.",
+            "reads": "Wikipedia: il vortice di Burgers ha v_r = −αr, v_z = 2αz e v_θ = Γ/(2πr)·(1 − exp(−αr²/(2ν))), con il tasso di deformazione α e la circolazione Γ. Clemens e Duinmeijer: α = 2Q/(πD²H), e al posto di ν sta ν_t = ν + kΓ.",
+            "why": "Controlla la velocità che la pagina disegna: gli 0,75 m/s del vortice lineare, frenati dal nucleo a 0,703 m/s."
+          },
+          "bucket": {
+            "title": "Il secchio rotante: 0,127 mm",
+            "setting": "Il recipiente di questa pagina, ruotando in blocco con 5 cm/s al bordo.",
+            "reads": "Menker e Herczyński: la superficie di un liquido in rotazione è il paraboloide z(r) = αr² + d con α = ω²/(2g).",
+            "why": "Controlla il confronto della pagina: ω = 0,05/0,15 al secondo, il bordo α·R² = 0,127 mm sopra il centro. L’imbuto è più di 800 volte più profondo."
+          }
+        }
+      },
+      "symbols": {
+        "drain_depth": "profondità della depressione",
+        "drain_k": "coefficiente di Lautrup",
+        "drain_Omega": "velocità angolare del nucleo",
+        "drain_c": "raggio del nucleo",
+        "drain_h": "altezza della superficie",
+        "drain_L": "livello lontano dall’asse",
+        "drain_v": "velocità attorno all’asse",
+        "drain_Gamma": "circolazione",
+        "drain_a": "stiramento",
+        "drain_nut": "viscosità con la viscosità turbolenta",
+        "drain_r": "distanza dall’asse",
+        "drain_HD": "profondità del nucleo d’aria",
+        "drain_Q": "portata",
+        "drain_D": "diametro dell’uscita",
+        "drain_H": "profondità dell’acqua",
+        "drain_nu": "viscosità dell’acqua",
+        "drain_kO": "fattore di Odgaard",
+        "drain_rc": "raggio dell’acqua più veloce",
+        "drain_alpha": "tasso di deformazione",
+        "drain_z": "altezza della superficie",
+        "drain_alphaP": "ripidità del paraboloide",
+        "drain_d": "altezza del centro",
+        "drain_omega": "velocità angolare",
+        "drain_R": "raggio del recipiente",
+        "drain_vR": "velocità al bordo"
+      }
+    }
+  }
+}

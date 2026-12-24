@@ -9,6 +9,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/waterfall";
 import { ExhibitFrame } from "./exhibit-frame";
 import { IconAction, RunPauseButton } from "./play-controls";
 import type { PreviewProps } from "./preview-mode";
@@ -57,6 +58,7 @@ export function WaterfallPage() {
   return (
     <ExhibitFrame
       exhibit="waterfall"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.waterfall.at.look")}</p>

@@ -1,0 +1,199 @@
+{
+  "experiments": {
+    "solar": {
+      "at": {
+        "row": "Egy mobil egyik eleme négy egymás melletti napelemet és egy kis villanymotort hord, amely forgatja. A cellák sorba vannak kötve: a feszültségük összeadódik, és mindegyiken ugyanaz az áram folyik át.",
+        "shade": "Ha egy lámpát a cellákra irányítunk, az elem forog. Ha egyetlen cella fölé kártyát tartunk, lelassul és megáll, pedig három cella még teljes fényben van.",
+        "question": "Miért bénítja meg az egész sort egyetlen árnyékba került cella? És mi segít ellene?"
+      },
+      "view_scene": "A lámpa a négy napelemből álló sor fölött, a kártyák a cellákon, a feszültségük és a motor a mobil karjával",
+      "view_curve": "A sor áram–feszültség görbéje, a motor jelleggörbéje és a metszéspontjuk",
+      "view_trick": "A motor fordulatszáma egy cella letakart részének függvényében, bypass-diódák nélkül és velük",
+      "play": {
+        "title": "Lámpa, cellák és motor",
+        "hint": "Vigye közelebb vagy távolabb a lámpát, takarjon le cellákat, kapcsolja be a bypass-diódákat: a motor ott jár, ahol a sor görbéje és a saját jelleggörbéje metszi egymást.",
+        "caption": "A sor a fénnyel fölötte: minden cella alatt a feszültsége, pirossal, ha fordított irányban üzemel. Egy koppintás kártyát tesz egy cellára, vagy leveszi. A kar hússzor lassabban forog, mint a motor.",
+        "light": "Fény",
+        "lamp": "Lámpa",
+        "sun": "Nap",
+        "distance": "A lámpa távolsága",
+        "distance_hint": "25 cm-től 1 m-ig. A besugárzás a távolság négyzetével csökken; a jel azt mutatja, meddig indul még el a motor.",
+        "cells": "Letakarás",
+        "cell": "{{n}}. cella",
+        "cells_hint": "Kártyát tenni a cellára vagy levenni róla; hogy mennyit takar, az alatta lévő csúszka állítja.",
+        "cover": "Letakart rész",
+        "cover_hint": "Mennyit takar minden kártya a cellájából. A kártya alatt a cella nem termel áramot.",
+        "bypass": "Bypass-diódák",
+        "bypass_hint": "Minden cellán egy ellentétes irányban bekötött Schottky-dióda: vezet, amint a cella 0,4 V-nál többet kapna fordított irányban.",
+        "uncover": "Mind felfedése",
+        "motor_rpm": "{{rpm}} ford./perc",
+        "rpm_unit": "ford./perc",
+        "irradiance": "Besugárzás",
+        "current": "Áram",
+        "volts": "Feszültség",
+        "speed": "Fordulatszám",
+        "power": "Teljesítmény a motorba",
+        "best": "A sor legjobb teljesítménye",
+        "efficiency": "Egy cella hatásfoka",
+        "fill": "Kitöltési tényező",
+        "heat": "Hő egy cellában",
+        "start": "A motor elindul eddig",
+        "status": {
+          "turns": "A motor {{rpm}} ford./perc fordulatszámmal forog: a sor {{ma}} mA áramot ad neki {{volts}} V feszültségen.",
+          "stands": "A motor áll: a sor csak {{ma}} mA áramot ad, az induláshoz pedig {{need}} mA kell neki.",
+          "reverse": "A(z) {{n}}. cella a fényéből csak {{light}} mA áramot termel; a többiek fordított irányban hajtják át rajta a sor áramát, {{volts}} V feszültséggel, és {{mw}} mW teljesítménnyel melegszik.",
+          "diode": "A(z) {{n}}. cella a fényéből csak {{light}} mA áramot termel; a bypass-diódája {{ma}} mA áramot vezet el mellette.",
+          "enough": "A(z) {{n}}. cella a fényéből {{light}} mA áramot termel, ez még elég a motor áramához."
+        }
+      },
+      "curve": {
+        "caption": "A sor görbéje, szaggatottan ugyanaz a sor kártyák nélkül, és a motor jelleggörbéje: ahol metszik egymást, ott jár a motor (a pont). A gyűrű a legjobb teljesítmény, amelyet a sor adhatna.",
+        "axis_v": "Feszültség (V)",
+        "axis_i": "Áram (mA)",
+        "motor": "Motor"
+      },
+      "trick": {
+        "caption": "A motor fordulatszáma, ha egy cella 0–100 %-ban le van takarva, a lámpa 30 cm-re: bypass-diódák nélkül és velük.",
+        "axis_cover": "letakarva (%)",
+        "axis_rpm": "ford./perc",
+        "without": "diódák nélkül",
+        "with": "diódákkal"
+      },
+      "sweet": {
+        "trick": "Soros kapcsolásban minden cellán ugyanaz az áram folyik át. Egy cella azonban csak annyi áramot termel, amennyit a fénye ad. Ha a sor többet kíván, az árnyékolt cella fordított irányban üzemel: a többiek a párhuzamos ellenállásán át tolják az áramot, és amit erre fordítanak, az a cellában hővé válik ahelyett, hogy a motorban munkát végezne. A leggyengébb cella szabja meg az egész sor áramát.",
+        "numbers": "A lámpa 30 cm-re van, a motor 1301 ford./perc fordulatszámmal forog. Ha egy cella negyedét letakarjuk, 942 marad, a felénél 530, a kilenctizedénél megáll. A bypass-dióda elvezeti az áramot az árnyékolt cella mellett: ekkor csak ennek a cellának a feszültsége hiányzik, és a motor sosem forog lassabban 1152 ford./percnél."
+      },
+      "model": {
+        "intro": "Minden cella egy áramforrás, amelynek árama a fénnyel nő, egy diódával párhuzamosan, egy soros és egy párhuzamos ellenállással. Négy ilyen sorba kötött cella egy egyenáramú motort hajt.",
+        "cell": "A cella a fény által termelt áramot adja le, levonva azt, ami a diódáján és a párhuzamos ellenállásán visszafolyik; a diódán a cella feszültsége és a soros ellenálláson eső feszültség összege van.",
+        "cell_numbers": "Egy kereskedelmi szilícium cella (PVEducation): 35 mA/cm² rövidzárási áram napfényben, I₀ = 10⁻¹² A/cm², 1,3 Ω·cm² sorosan és 1000 Ω·cm² párhuzamosan, n = 1, kT/q = 25,85 mV 300 K-en. Minden cella 10 cm²-es (feltételezés): napfényben 350 mA fényáram, R_s = 0,13 Ω, R_sh = 100 Ω.",
+        "light": "A fényáram a besugárzással arányosan nő, és a letakart résszel csökken; az üresjárási feszültség csak a logaritmusával nő.",
+        "quality": "A kitöltési tényező megmondja, hogy az üresjárási feszültség és a rövidzárási áram szorzatának mekkora részét adja le a cella valóban a legjobb pontjában; a hatásfok pedig azt, hogy a felületére eső fény mekkora részét.",
+        "quality_numbers": "Napfényben egy cella üresjárásban 0,627 V-ot, rövidzárban 350 mA-t ad, 0,757 kitöltési tényezővel: ez 16,6 % hatásfok. Shockley és Queisser szerint a szilícium legfeljebb kb. 32 %-ot érhet el; egy kereskedelmi cella ennek valamivel több mint a felét.",
+        "row": "Soros kapcsolásban minden cellán ugyanaz az áram folyik át, és a feszültségük összeadódik. A bypass-dióda nem engedi a cellája feszültségét −0,4 V alá esni: onnantól a dióda vezeti el az áram többi részét a cella mellett.",
+        "row_numbers": "Egy letakart cella nem tudja megtermelni a sor áramát: fordított irányban üzemel, és teljesítményt vesz fel ahelyett, hogy leadna, ez a forró pont. Teljesen letakarva, a lámpa 30 cm-re, a másik három már csak 17,5 mA-t hajt át rajta, −1,75 V mellett. Félig letakarva 114 mW-tal melegszik.",
+        "lamp": "A lámpa egy 50 W-os halogén spotlámpa, a fényét egy 36°-os kúpba veti; teljesítményének 30 %-a érkezik olyan fényként, amelyet a cellák úgy hasznosítanak, mint a napfényt (mindkettő feltételezés). A besugárzás a távolság négyzetével csökken.",
+        "motor": "A motornak szüksége van az ellen-elektromotoros erejére, k·ω-ra, és a tekercsén eső feszültségre. Egyenletesen ott forog, ahol a k·I nyomatéka éppen elviseli a súrlódást és a terhelés ellenállását, b·ω-t.",
+        "motor_numbers": "Feltételezés: k = 4 mV·s, R = 4 Ω, τ_f = 0,2 mN·m, b = 4 µN·m·s. Álló helyzetben a motor egy 4 Ω-os ellenállás; elindul, amint az áram meghaladja az 50 mA-t, és forgás közben a jelleggörbéje R + k²/b = 8 Ω meredekséggel emelkedik. A sor 144 W/m²-től ad 50 mA-t, így a lámpa legfeljebb 58,1 cm-re lehet; 22,1 cm-ről annyi fényt ad, mint a Nap."
+      },
+      "computed": {
+        "system": "A modell egyetlen egyenlet az I áramra: a négy cella feszültsége ennél az áramnál együtt annyi, amennyi feszültség kell a motornak ennél az áramnál.",
+        "equation": "Bal oldalon az összeg az árammal csökken, jobb oldalon a motor jelleggörbéje emelkedik: pontosan egy metszéspont van.",
+        "lambert": "Egy cella feszültsége adott áramnál zárt alakban, a Lambert-féle W-függvénnyel (Wikipedia, „Theory of solar cells”). Az argumentuma itt túl nagy egy lebegőpontos számhoz; ezért W-t a logaritmusából, L-ből keressük, Newton-módszerrel.",
+        "solved": "A metszéspontot a felezés találja meg: az I-re vonatkozó intervallumot addig felezzük, amíg már nem lesz kisebb. Ugyanígy a sor rövidzárási áramát; a legjobb pontot 200 mintapont, majd a teljesítmény deriváltjának zérushelye adja. Az alapok a numerikus módszerekről szóló leckében vannak.",
+        "left_out": "Kimaradt: a cellák hőmérséklete (az üresjárási feszültség csökken, ha felmelegszenek), a lámpa spektruma a feltételezett részen túl, a cellára egyenetlenül eső fény, a cella letörése záróirányban (messze e sor néhány voltján túl), egy valódi dióda könyöke, a motor induktivitása és tehetetlensége (az egyenletes fordulatszáma látszik a rajzon), valamint az üzeminél nagyobb tapadási súrlódás."
+      },
+      "symbols": {
+        "I": "a cellán (és a soron) átfolyó áram",
+        "IL": "fényáram: a fény által a cellában termelt áram",
+        "I0": "a dióda sötétben mért telítési árama",
+        "V": "a cella feszültsége",
+        "Rs": "a cella soros ellenállása",
+        "Rsh": "a cella párhuzamos (sönt) ellenállása",
+        "n": "a dióda idealitási tényezője",
+        "VT": "termikus feszültség, kT/q, 300 K-en 25,85 mV",
+        "Jsc": "rövidzárási áramsűrűség napfényben",
+        "A": "egy cella felülete",
+        "E": "a cellák besugárzása",
+        "c": "a cella letakart része",
+        "Voc": "egy cella üresjárási feszültsége",
+        "FF": "kitöltési tényező",
+        "Pmax": "a cella legnagyobb teljesítménye, a legjobb pontjában",
+        "Isc": "egy cella rövidzárási árama",
+        "eta": "hatásfok",
+        "Vi": "az i-edik cella feszültsége a diódájával együtt",
+        "VF": "a bypass-dióda nyitófeszültsége, 0,4 V",
+        "etaL": "a lámpa teljesítményének hasznosítható része, 0,3",
+        "PL": "a lámpa elektromos teljesítménye, 50 W",
+        "Omega": "a fénykúp térszöge",
+        "d": "a lámpa távolsága a celláktól",
+        "theta": "a kúp nyílásszögének fele, 18°",
+        "k": "motorállandó: ellen-elektromotoros erő szögsebességenként, nyomaték amperenként",
+        "omega": "a motor szögsebessége",
+        "R": "a motortekercs ellenállása",
+        "tau_f": "a motor súrlódási nyomatéka",
+        "b": "terhelési tényező: a terhelés nyomatéka szögsebességenként",
+        "ViI": "az i-edik cella feszültsége I áramnál",
+        "W": "a Lambert-féle W-függvény: a w·e^w = x egyenlet w megoldása",
+        "w": "W értéke",
+        "L": "W argumentumának logaritmusa"
+      }
+    },
+    "checks": {
+      "cases": {
+        "solar": {
+          "open_circuit": {
+            "title": "Üresjárási feszültség napfényben: 0,62760 V",
+            "setting": "A Nap, egyetlen cella sincs letakarva: egy cella 350 mA fényáramot termel.",
+            "reads": "Az üresjárási feszültséget úgy kapjuk, hogy a napelem egyenletében az áramot nullának vesszük: V_OC = (nkT/q)·ln(I_L/I_0 + 1). 300 K-en kT/q = 25,85 mV. A kereskedelmi cellák rövidzárási árama kb. 28 és 35 mA/cm² között van; a 10⁻¹² A/cm² telítési áram a forrás példája, az 1000 Ω·cm² a párhuzamos ellenállása kereskedelmi cellákra.",
+            "why": "A cella diódáját ellenőrzi. Kézzel: 25,85 mV · ln(0,35 A / 10⁻¹¹ A + 1) = 0,62760 V. Az oldal 0,62713 V-ot ad: a párhuzamos ellenállás elvesz 6,3 mA-t a 350 mA-ből, ez 0,47 mV-tal kevesebb; 0,1 % megengedett."
+          },
+          "doubling": {
+            "title": "Kétszer annyi fény: 17,92 mV-tal több",
+            "setting": "A lámpa 35,36 cm helyett 25 cm-re, egyetlen cella sincs letakarva: kétszer annyi fény.",
+            "reads": "Az üresjárási feszültség a fényerősség logaritmusával nő: V'_OC = V_OC + (nkT/q)·ln X; a fényerősség megkétszerezése (X = 2) 18 mV-tal emeli. Kevés fénynél a párhuzamos ellenállás hatása egyre fontosabb. A rövidzárási áram lineárisan függ a fényerősségtől. A megvilágítás megkétszerezéséhez a távolságot 0,7-szeresére (√½) kell csökkenteni. Egy 2θ csúcsszögű kúp térszöge Ω = 2π(1 − cos θ).",
+            "why": "Azt ellenőrzi, hogyan felel a cella a fényre. Kézzel: 25,85 mV · ln 2 = 17,92 mV. Az oldal 18,49 mV-ot ad, 3,2 %-kal többet: kevesebb fénynél a párhuzamos ellenállás nagyobb részt vesz el az áramból; 5 % megengedett."
+          },
+          "fill_factor": {
+            "title": "Kitöltési tényező napfényben: 0,7568",
+            "setting": "A Nap, egyetlen cella sincs letakarva.",
+            "reads": "Green empirikus képletei: FF_0 = (v_oc − ln(v_oc + 0,72))/(v_oc + 1), a normált üresjárási feszültséggel, v_oc = V_OC/(nkT/q); a soros ellenállással FF_s = FF_0·(1 − 1,1·r_s) + r_s²/5,4, érvényes r_s < 0,4 és v_oc > 10 esetén; mindkét ellenállással FF = FF_s·(1 − (v_oc + 0,7)/v_oc · FF_s/r_sh), az ellenállások R_CH = V_OC/I_SC-re vonatkoztatva.",
+            "why": "A legjobb pont teljesítményét ellenőrzi. Kézzel: v_oc = 24,279, FF_0 = 0,8331, r_s = 0,0725, FF_s = 0,7676, r_sh = 55,77, FF = 0,7568. Az oldal a görbéjén keresi a legjobb pontot, és 0,7573-at talál; Green képletei közelítések, 1 % megengedett."
+          },
+          "weakest": {
+            "title": "Egy cella félig letakarva: 111,86 mA rövidzárban",
+            "setting": "A lámpa 30 cm-re, a 4. cella félig letakarva: három cella 189,7 mA fényárammal, egy 94,8 mA-rel.",
+            "reads": "Soros kapcsolásban a cellákon ugyanaz az áram folyik át, a teljes feszültség pedig az egyes cellák feszültségeinek összege; az együttes áram a legkisebb áram. A metszéspont, ahol a feszültségek összege nulla (V1 + V2 = 0), a soros kapcsolás rövidzárási árama. Minden cella követi az I = I_L − I_0·(e^((V + I·R_s)/(nkT/q)) − 1) − (V + I·R_s)/R_sh egyenletet.",
+            "why": "Azt ellenőrzi, hogyan adja össze az oldal a sor feszültségeit. Kézzel: minden cella feszültsége felezéssel az egyenletéből, majd az az áram, amelynél 3·V_fényes + V_fél = 0, ismét felezéssel: 111,86 mA. Az oldal a Lambert-féle W-függvénnyel számol, és ugyanezt kapja. Ez 17,0 mA-rel több, mint a félig letakart cella 94,8 mA-e: ennyit hajtanak át a többiek a párhuzamos ellenállásán."
+          },
+          "motor_point": {
+            "title": "Napfényben: 2334,4 ford./perc",
+            "setting": "A Nap, egyetlen cella sincs letakarva.",
+            "reads": "Egy motoron átfolyó áram I = (V_kapocs − V_ellen)/R_armatúra. Egy járó motor a fordulatszámával arányos ellen-elektromotoros erőt kelt, K_e = V/ω; K_T a nyomaték osztva az armatúraárammal, mindkettő V·s-ban. Soros kapcsolásban a cellákon ugyanaz az áram folyik át, és a feszültségük összeadódik.",
+            "why": "Az oldalon látható munkapontot ellenőrzi. Kézzel a másik végéről: a V feszültséget felezzük, amíg az az áram, amelyet egy cella V/4-nél ad, egyenlő azzal, amelyet a motor V-nél felvesz: 2,156 V, 294,5 mA, 2334,4 ford./perc. Az oldal az áram szerint felez, és ugyanezt kapja.",
+            "step": "Egyik forrás sem köti össze a cellákat a motorral. Egyenletes forgásnál a motor k·I nyomatéka viseli a súrlódást és a terhelést, k·I − τ_f = b·ω; az I = (V − k·ω)/R összefüggéssel I = (V + k·τ_f/b)/(R + k²/b) adódik. Ahol ez az áram egyenlő a sor áramával, ott jár a motor."
+          },
+          "start": {
+            "title": "A motor 58,11 cm-ig indul el",
+            "setting": "A lámpa 58 cm-re, egyetlen cella sincs letakarva: a motor éppen hogy forog.",
+            "reads": "Egy motoron átfolyó áram I = (V_kapocs − V_ellen)/R_armatúra; K_T a nyomaték osztva az armatúraárammal. Minden cella követi az egyenletét, és a fényárama lineárisan függ a fényerősségtől. A megvilágítás a távolság négyzetével csökken, és egy 2θ csúcsszögű kúp térszöge Ω = 2π(1 − cos θ).",
+            "why": "Azt ellenőrzi, meddig indul el a motor. Kézzel: 50 mA az álló, 4 Ω-os motoron 0,2 V-ot ad, minden cellán 0,05 V-ot; ehhez egy cellának 50,6 mA fényáram kell, vagyis 144,5 W/m², és a lámpa ehhez 58,11 cm-re van.",
+            "step": "Egyik forrás sem mondja meg, mikor indul el egy napelemekre kötött motor. Álló helyzetben nincs ellen-elektromotoros ereje, és egy R ellenállás; elindul, amint a k·I nyomatéka meghaladja a τ_f súrlódást, tehát I = τ_f/k-tól. A sornak ezt az áramot V = I·R feszültségen kell adnia."
+          }
+        }
+      },
+      "symbols": {
+        "solar_Voc": "egy cella üresjárási feszültsége",
+        "solar_kTq": "termikus feszültség 300 K-en",
+        "solar_n": "idealitási tényező",
+        "solar_IL": "egy cella fényárama",
+        "solar_I0": "egy cella telítési árama",
+        "solar_Voc2": "üresjárási feszültség X-szeres fénynél",
+        "solar_nkTq": "idealitási tényező szorozva a termikus feszültséggel",
+        "solar_X": "a fényerősség szorzója",
+        "solar_E": "a cellák besugárzása",
+        "solar_d": "a lámpa távolsága",
+        "solar_FF": "kitöltési tényező: mindkét ellenállással, nélkülük, a soros ellenállással",
+        "solar_voc_norm": "normált üresjárási feszültség",
+        "solar_r": "soros és párhuzamos ellenállás V_OC/I_SC-re vonatkoztatva",
+        "solar_R_cell": "a cella soros vagy párhuzamos ellenállása",
+        "solar_Isc": "egy cella rövidzárási árama",
+        "solar_Vcells": "egy megvilágított és a félig letakart cella feszültsége",
+        "solar_V": "egy cella feszültsége",
+        "solar_I": "a soron átfolyó áram",
+        "solar_R": "egy cella soros és párhuzamos ellenállása",
+        "solar_Irow": "az áram, amelyet egy cella a feszültség negyedénél ad",
+        "solar_Vmotor": "a motor feszültsége",
+        "solar_k": "motorállandó",
+        "solar_omega": "a motor szögsebessége",
+        "solar_Rm": "a motortekercs ellenállása",
+        "solar_tau_f": "a motor súrlódási nyomatéka",
+        "solar_b": "terhelési tényező",
+        "solar_U": "egy cella diódájának feszültsége",
+        "solar_IL_sun": "egy cella fényárama napfényben, 350 mA",
+        "solar_lamp": "a lámpa hasznosítható teljesítménye, 15 W",
+        "solar_Omega": "a fénykúp térszöge"
+      }
+    }
+  }
+}

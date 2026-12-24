@@ -1,0 +1,130 @@
+{
+  "experiments": {
+    "resonance": {
+      "at": {
+        "rods": "Seis varillas de acero de distinta longitud están sujetas a una mesa que un motor sacude un poco de lado a lado.",
+        "one": "Con cierto ritmo, una sola varilla oscila con fuerza mientras las demás casi no se mueven. Un poco más rápido, y otra toma el relevo."
+      },
+      "view": "Las varillas de frente sobre su mesa, cada una con su frecuencia propia debajo",
+      "play": {
+        "title": "Buscar el ritmo",
+        "hint": "Sacuda la mesa y mueva el ritmo despacio. «Barrer» lo sube solo y registra cuánto oscila cada varilla mientras tanto.",
+        "shake": "Sacudir",
+        "stop": "Parar",
+        "sweep": "Barrer",
+        "calm": "Calmar",
+        "beat": "Ritmo de la mesa",
+        "beat_hint": "Cuántas veces por segundo va y viene la mesa.",
+        "sweeping": "El ritmo sube 0,05 Hz por segundo; mueva el regulador para detenerlo.",
+        "damping": "Amortiguación",
+        "damping_hint": "Lo rápido que una varilla se detiene sola: la fracción de la amortiguación con la que ya no oscilaría.",
+        "sound_hint": "Cada varilla suena con su frecuencia propia, siete octavas más alta, tan fuerte como oscila.",
+        "widest": "Mayor oscilación",
+        "table": "La mesa, de ida y vuelta",
+        "rod": "Varilla {{n}} ({{hz}} Hz)"
+      },
+      "chart": {
+        "swing": "Oscilación de la punta",
+        "beat": "Ritmo de la mesa",
+        "swept": "Varilla {{n}}, al barrer",
+        "caption": "Cuánto oscila cada varilla cuando la mesa mantiene el mismo ritmo el tiempo suficiente; en trazos, lo que llega de ello al barrer"
+      },
+      "model": {
+        "intro": "Cada varilla está sujeta abajo y libre arriba. De sus formas de vibrar aquí solo cuenta la primera: toda la varilla se dobla hacia un lado.",
+        "frequency": "Su frecuencia propia: cuanto más larga la varilla, más grave – casi con el cuadrado de la longitud. De pie, su propio peso la comprime a lo largo y la baja un poco más: la de la varilla de un metro, en una décima parte.",
+        "motion": "La mesa se sacude, y su aceleración empuja cada varilla, ponderada con Γ = 1,566 para la forma de la primera vibración. La amortiguación le quita impulso.",
+        "steady": "Sacudida con el mismo ritmo el tiempo suficiente, la punta oscila esta amplitud. Al compás (r = 1) es Γ·Y/(2ζ)."
+      },
+      "symbols": {
+        "beta": "la primera solución de cosh β · cos β = −1: 1,8751",
+        "lambda": "cuánto ablanda el propio peso de la varilla su primer modo: 1,571",
+        "g": "aceleración de la gravedad, 9,81 m/s²",
+        "l": "la longitud de la varilla",
+        "e": "el módulo de Young del acero",
+        "i": "el momento de inercia de la sección de una varilla redonda de diámetro d",
+        "rho": "la densidad del acero",
+        "a": "la sección",
+        "q": "cuánto se desvía la punta respecto a la mesa",
+        "omega": "la frecuencia propia, como frecuencia angular",
+        "zeta": "la amortiguación, como fracción de aquella con la que la varilla ya no oscilaría",
+        "gamma": "con qué fuerza la sacudida empuja la forma de la primera vibración",
+        "yb": "dónde está la mesa",
+        "r": "el ritmo de la mesa dividido por la frecuencia propia",
+        "y": "cuánto va y viene la mesa"
+      },
+      "sweet": {
+        "step": "Un pequeño empujón al ritmo justo mueve más que uno grande al ritmo equivocado. La mesa va y viene solo 1 mm; al compás de la varilla de 80 cm, a 2,09 Hz, su punta oscila 78 mm, sus vecinas como mucho 4 mm. Un tres por ciento fuera del ritmo, solo 26 mm.",
+        "patience": "La resonancia requiere paciencia: a 2,09 Hz la oscilación crece en 7,6 s hasta algo menos de dos tercios. Quien barre más deprisa se la pierde: a 0,05 Hz por segundo la misma varilla oscila como mucho 38 mm, la mitad, y solo a 2,3 Hz.",
+        "everywhere": "El mismo ir al compás hace estallar un vaso con la nota justa, balancea un puente bajo pasos de marcha y deja que una cuerda recoja la nota de un instrumento."
+      },
+      "computed": {
+        "system": "Cada varilla se calcula como una sola vibración: su primera forma con su frecuencia propia, empujada por la sacudida de la mesa, con Runge–Kutta en pasos de un milisegundo. Al barrer, el ritmo sube entre los pasos. La prueba contrasta las constantes de la primera forma con los valores de cualquier tabla (β₁² = 3,516, Γ = 1,566) y el cálculo paso a paso con la fórmula cerrada.",
+        "sound": "El sonido se genera en el navegador y está apagado hasta que usted lo enciende; nada de ello se guarda ni se envía.",
+        "left_out": "Se deja fuera: las formas de vibración superiores (la segunda está 6,27 veces más alta), el endurecimiento de la varilla con oscilaciones amplias, la flexibilidad de la mesa."
+      }
+    },
+    "checks": {
+      "cases": {
+        "resonance": {
+          "tone": {
+            "title": "El tono de la varilla más corta",
+            "setting": "La varilla de 50 cm, acero de 2 mm; la mesa exactamente a su ritmo.",
+            "reads": "Una varilla sujeta abajo oscila con ω₀ = (β₁L)²/L²·√(EI/μ), β₁L = 0,596864π. Su peso la comprime y la ablanda: entre ningún peso y el pandeo de Greenhill, ω² cae aquí a lo largo de una recta.",
+            "why": "Comprueba la raíz, la rigidez y el peso en el tono que la página escribe bajo cada varilla: 5,58 Hz; el peso le quita a ω² el 2,5 %. La página, según Rayleigh, baja ω² con una pendiente un 0,4 % mayor que la recta hacia el pandeo exacto de Greenhill; de ahí los 5 · 10⁻⁵.",
+            "step": "La primera fuente da el tono sin peso; la segunda, la longitud a la que la varilla pandea bajo su peso y su tono cae a cero. Entre ambos extremos, ω² se toma como una recta en función de la carga, una aproximación; la tolerancia la cubre."
+          },
+          "buckling": {
+            "title": "Demasiado larga para su peso",
+            "setting": "Una sola varilla del mismo acero de 2 mm, cada vez más larga, hasta que el cálculo ya no la acepta porque pandea bajo su peso.",
+            "reads": "Una columna exenta pandea bajo su propio peso en cuanto es más alta que (9B²/4·EI/(ρgA))^(1/3), con B el primer cero de la función de Bessel J₋₁/₃.",
+            "why": "Comprueba lo que el peso le quita al tono, allí donde se lo quita del todo: 1,720 m según la fuente, 1,723 m según la página. La página calcula con la forma de la oscilación en lugar de la del pandeo; eso eleva la carga de pandeo un 0,4 % y la longitud, un tercio de eso."
+          },
+          "in_step": {
+            "title": "Al compás: la varilla oscila con fuerza",
+            "setting": "La mesa exactamente al ritmo de la varilla de 80 cm, 2,09 Hz, 1 mm hacia cada lado, amortiguación 0,01; dos minutos desde el reposo.",
+            "reads": "La mesa empuja la oscilación de la varilla con Γ·Ω²·Y, Γ = ∫φ/∫φ²; al compás, la punta oscila de forma estacionaria con una amplitud de Γ·Y/(2ζ).",
+            "why": "Comprueba el bucle de pasos de tiempo, el empuje y la amortiguación: 78,3 mm a partir de 1 mm de la mesa. Γ = 1,566 se suma aquí a partir de la forma de la fuente; no se toma del motor de cálculo.",
+            "step": "La primera fuente da el oscilador forzado; la segunda, la forma de la oscilación; la tercera, el factor de participación para una forma de masa unidad; para una forma que vale 1 en la punta, se convierte en ∫φ/∫φ²."
+          },
+          "neighbour": {
+            "title": "Al lado: la vecina apenas se mueve",
+            "setting": "Como arriba; leído en la varilla de 90 cm, cuyo propio ritmo es de 1,61 Hz.",
+            "reads": "La misma fórmula fuera del ritmo: Γ·r²·Y/√((1 − r²)² + (2ζr)²), r = Ω/ω.",
+            "why": "Comprueba que la mesa empuja con su aceleración, Ω²·Y, y no con una fuerza fija: 3,86 mm; con la fuerza ω²·Y serían 2,30 mm. Tras dos minutos quedan 6 · 10⁻⁶ del arranque.",
+            "step": "Como arriba: el oscilador forzado de la primera fuente, con la forma y el factor de participación de las otras dos."
+          },
+          "growth": {
+            "title": "Desde el reposo: lo rápido que crece la oscilación",
+            "setting": "La mesa exactamente al ritmo de la varilla de 80 cm, desde el reposo; contado hasta que la oscilación alcanza 1 − 1/e de la estacionaria.",
+            "reads": "Desde el reposo, el movimiento es la oscilación estacionaria más otra que se extingue con e^(−ζωt); aproximadamente crece como 1 − e^(−ζωt), así que alcanza 1 − 1/e tras unas 1/(2πζ) = 15,9 oscilaciones.",
+            "why": "Comprueba cómo el bucle de pasos de tiempo une amortiguación y arranque: calculado con exactitud, 15,842 oscilaciones, 7,57 s a 2,09 Hz. La regla simple queda un 0,5 % por encima, porque el propio arranque tiene términos del orden de ζ.",
+            "step": "La fuente da la solución como la oscilación estacionaria más una que se extingue, con ω₁ = ω√(1 − ζ²) y la tasa ζω; sus dos constantes se eligen aquí de modo que posición y velocidad empiecen en cero."
+          }
+        }
+      },
+      "symbols": {
+        "rod_beta": "primera raíz de cosh x·cos x = −1",
+        "rod_L": "longitud de la varilla",
+        "rod_EI": "rigidez a la flexión de la varilla, E·πd⁴/64",
+        "rod_mu": "masa de la varilla por metro",
+        "rod_load": "peso frente a rigidez, μgL³/(EI)",
+        "rod_qc": "carga a la que pandea la varilla, 7,837",
+        "rod_B": "primer cero de la función de Bessel J₋₁/₃, 1,86635",
+        "rod_hc": "longitud a partir de la cual la varilla pandea bajo su peso",
+        "rod_rho": "densidad del acero, 7850",
+        "rod_A": "sección de la varilla",
+        "rod_w": "amplitud de la punta respecto a la mesa",
+        "rod_Gamma": "factor de participación de la primera oscilación, 1,566",
+        "rod_Omega": "frecuencia angular de la mesa",
+        "rod_Y": "recorrido de la mesa hacia cada lado, 1 mm",
+        "rod_omega": "frecuencia angular de la varilla",
+        "rod_zeta": "grado de amortiguación, 0,01",
+        "rod_phi": "forma de la primera oscilación, 1 en la punta",
+        "rod_xi": "posición a lo largo de la varilla, x/L",
+        "rod_tip": "desviación de la punta",
+        "rod_X": "amplitud estacionaria al compás",
+        "rod_omega1": "frecuencia angular de la oscilación que se extingue"
+      }
+    }
+  }
+}

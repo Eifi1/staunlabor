@@ -11,7 +11,7 @@ in-the-sky.org. Cambridge's almanac ("Turn Left at Orion") answered 403 and was
 left alone.
 
 The page draws the browser port (``simulate/retrograde.ts``), held to this
-engine by ``engine-cases.json``. The expected values are the sources' numbers,
+engine by ``simulate/cases``. The expected values are the sources' numbers,
 or their formulas worked by hand, never the engine's.
 """
 

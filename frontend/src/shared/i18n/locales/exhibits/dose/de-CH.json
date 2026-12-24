@@ -1,0 +1,185 @@
+{
+  "experiments": {
+    "dose": {
+      "at": {
+        "stand": "Hier läuft ein Tag ab: um 07:00, 13:00 und 19:00 Uhr je eine Tasse Filterkaffee mit 90 mg Koffein, um 23:00 Uhr ins Bett. Zwei Balken zeigen, was noch im Magen wartet und was im Körper ist.",
+        "play": "Stellen Sie ein, wie viele Tassen Sie trinken, wie stark sie sind, wann die erste kommt und wie weit die Tassen auseinanderliegen; dazu Ihr Gewicht, Ihre Halbwertszeit und Ihre Schlafenszeit.",
+        "end": "Alle Zahlen sind Mittelwerte gesunder Erwachsener und streuen stark. Die Seite rechnet nur die Menge aus, nicht die Wirkung, und gibt keine Empfehlung – weder zu Kaffee noch zu Schlaf noch zu Medikamenten."
+      },
+      "view_body": "Die Tasse, der Magen und der Körper zur Stunde jetzt",
+      "view_course": "Das Koffein im Blut über den Tag, mit den Tassen und der Schlafenszeit",
+      "view_trick": "Was von einer Tasse übrig bleibt, Stunde um Stunde nach dem Trinken",
+      "body": {
+        "clock": "{{clock}} Uhr",
+        "cups": "{{drunk}} von {{cups}} Tassen",
+        "cup": "Tasse: {{mg}} mg kommen an",
+        "stomach": "Im Magen: {{mg}} mg",
+        "body": "Im Körper: {{mg}} mg",
+        "level": "{{level}} mg pro Liter Blut",
+        "over": "über 100 mg",
+        "under": "unter 100 mg"
+      },
+      "course": {
+        "bed": "ins Bett",
+        "quiet": "unter 100 mg ab {{clock}}",
+        "axis_clock": "Uhrzeit",
+        "axis_level": "Koffein im Blut (mg/L)",
+        "now": "{{clock}} Uhr: {{level}} mg/L",
+        "caption": "Die Linie ist das Modell, der Punkt die Stunde jetzt; unten steht jede Tasse. Gestrichelt senkrecht: die Schlafenszeit. Gestrichelt waagrecht ansteigend: derselbe Tag, jeden Tag wieder getrunken."
+      },
+      "trick": {
+        "axis_after": "Stunden nach der Tasse",
+        "axis_share": "Anteil der Tasse",
+        "yours": "Ihre Halbwertszeit {{half}} h, Abbau {{rate}} pro Stunde",
+        "caption": "Die volle Linie ist Ihre Halbwertszeit, die Punkte markieren eine halbe, eine viertel, eine achtel Tasse. Gestrichelt: 3.5 Stunden wie bei Rauchenden und 11.5 Stunden wie am Ende einer Schwangerschaft."
+      },
+      "play": {
+        "title": "Trinken und abbauen",
+        "hint": "«Starten» lässt die Uhr laufen, «Zur Schlafenszeit» springt ins Bett, «Üblicher Tag» stellt die drei Tassen wieder ein. Suchen Sie die letzte Tasse, nach der um 23:00 Uhr weniger als 100 mg übrig sind.",
+        "to_bed": "Zur Schlafenszeit",
+        "as_usual": "Üblicher Tag",
+        "caption": "Die Tasse, der Magen und der Körper: Die Balken sind Anteile des grössten Wertes des Tages, damit sie sich vergleichen lassen.",
+        "cups": "Tassen",
+        "cups_hint": "So viele Tassen trinken Sie an diesem Tag, von der ersten an immer im gleichen Abstand. Null Tassen gehen auch.",
+        "mg": "Koffein je Tasse",
+        "mg_hint": "So viel Koffein steckt in einer Tasse. Die Marke: 90 mg, eine Tasse Filterkaffee. Mit den Gehalten aus der Tabelle der EFSA hat ein Espresso von 30 ml etwa 40 mg, eine Tasse Schwarztee von 200 ml etwa 44 mg.",
+        "first": "Erste Tasse um",
+        "first_hint": "Zu dieser Stunde trinken Sie die erste Tasse.",
+        "every": "Abstand der Tassen",
+        "every_hint": "So viele Stunden liegen zwischen zwei Tassen. Je enger, desto mehr läuft zusammen.",
+        "mass": "Körpermasse",
+        "mass_hint": "Das Koffein verteilt sich im Körperwasser, 0.671 Liter pro Kilogramm. Die Marke: 70 kg. Ein leichterer Körper kommt bei gleicher Tasse auf eine höhere Konzentration.",
+        "half": "Halbwertszeit",
+        "half_hint": "In dieser Zeit ist die Hälfte abgebaut. Die Marken: 4 Stunden im Mittel, 3.5 bei Rauchenden, 6 bei Nichtrauchenden derselben Untersuchung, 11.5 am Ende einer Schwangerschaft.",
+        "bed": "Ins Bett um",
+        "bed_hint": "Zu dieser Stunde legen Sie sich hin. Die Marke: 23:00 Uhr.",
+        "peak_tile": "Höchststand nach",
+        "high_tile": "Höchster Spiegel",
+        "bed_level_tile": "Spiegel im Bett",
+        "bed_tile": "Im Körper im Bett",
+        "share_tile": "Von der letzten Tasse",
+        "awake_tile": "Über 100 mg noch",
+        "piles_tile": "Tag für Tag mehr",
+        "water_tile": "Körperwasser",
+        "speeds": {
+          "1": "1 s = 1 h",
+          "3": "1 s = 3 h",
+          "10": "1 s = 10 h"
+        },
+        "status": {
+          "dry": "{{clock}} Uhr: kein Kaffee an diesem Tag, kein Koffein im Körper.",
+          "before": "{{clock}} Uhr: noch nichts getrunken. Die erste Tasse kommt um {{first}} Uhr.",
+          "over": "{{clock}} Uhr: {{mg}} mg im Körper, mehr als eine Tasse mit {{wakeful}} mg bringt. Ins Bett geht es um {{bed}} Uhr.",
+          "under": "{{clock}} Uhr: {{mg}} mg im Körper, weniger als eine Tasse mit {{wakeful}} mg bringt. Ins Bett geht es um {{bed}} Uhr.",
+          "bed": "{{bed}} Uhr, Zeit fürs Bett: {{mg}} mg im Körper, {{level}} mg pro Liter Blut, {{share}} % der letzten Tasse."
+        }
+      },
+      "model": {
+        "intro": "Das Modell zählt Milligramm, sonst nichts. Der Körper ist darin ein einziger Topf Wasser, und davor steht der Magen: Was in der Tasse war, wartet erst dort und geht dann ins Blut über. Wie wach jemand ist, steht in keiner dieser Gleichungen.",
+        "system": "Aus dem Magen geht das Koffein ins Blut über, aus dem Körper wird es abgebaut – beides im Verhältnis zu dem, was gerade da ist. Zwei Gleichungen erster Ordnung, hintereinander geschaltet.",
+        "rates": "Die Halbwertszeit gesunder Erwachsener liegt bei etwa 4 Stunden, im Bereich von 2 bis 8; das Koffein verteilt sich in 0.671 Litern Körperwasser je Kilogramm, und 99 % einer Tasse kommen im Blut an. Die Aufnahmerate ist hier nicht gemessen, sondern so gewählt, dass der Höchststand nach 45 Minuten kommt – in der Mitte der berichteten 30 bis 120 Minuten. Mit der ebenfalls berichteten Rate von 0.33 pro Minute käme er schon nach 14 Minuten.",
+        "numbers": "Die Abbaurate folgt aus der Halbwertszeit, das Körperwasser aus der Masse.",
+        "numbers_said": "Für 70 Kilogramm sind das 46.97 Liter Wasser, und bei 4 Stunden verschwinden 0.173 von dem, was da ist, pro Stunde.",
+        "curve": "Beide Gleichungen zusammen geben zwei Exponentialkurven, die voneinander abgezogen werden: Die schnelle füllt, die langsame leert. Dieselbe Form hat das mittlere Glied einer Zerfallsreihe.",
+        "curve_numbers": "Aus einer Tasse mit 90 mg kommen 89 mg an. Der Spiegel steigt 45 Minuten lang auf 1.67 mg pro Liter; dann stecken 81 der 89 mg im Körper, der Rest ist schon abgebaut.",
+        "peak": "Der Höchststand liegt dort, wo gerade so viel nachkommt, wie abgebaut wird. Dann ist der Spiegel die ganze Tasse im Körperwasser, abzüglich dessen, was bis dahin schon weg ist.",
+        "peak_numbers": "Mit 0.173 und 4.52 pro Stunde sind das 0.75 Stunden, also 45 Minuten, und 1.67 mg pro Liter. Wer 50 Kilogramm wiegt, kommt mit derselben Tasse auf 2.33 mg pro Liter: weniger Wasser, mehr Konzentration.",
+        "sum": "Weil beide Gleichungen linear sind, zählt jede Tasse für sich: Der Spiegel ist die Summe aller Tassen, jede von ihrer eigenen Stunde an. Wird derselbe Tag jeden Tag getrunken, so kommt zu jeder Tasse der Rest aller Tage davor, eine geometrische Reihe.",
+        "sum_numbers": "Die drei Tassen des Tages ergeben den höchsten Spiegel um 19:45 Uhr mit 2.49 mg pro Liter. Jeden Tag so getrunken, liegt der Spiegel um 23:00 Uhr nur 1.6 % höher als am ersten Tag – bei einer Halbwertszeit von 11.5 Stunden aber 31 %.",
+        "sleep": "Wie viel ist zu viel für den Schlaf? Die EFSA berichtet, dass einzelne Gaben von etwa 100 mg kurz vor dem Zubettgehen bei manchen Erwachsenen das Einschlafen verzögern und den Schlaf verkürzen können, kleinere Gaben offenbar nicht. Die Seite zeichnet deshalb die Stunde ein, in der noch so viel wie eine Tasse von 100 mg im Körper steckt: An diesem Tag ist das bis 20:49 Uhr der Fall, und um 23:00 Uhr sind es noch 68 mg, die Hälfte der Tasse von 19:00 Uhr. Was das für eine einzelne Person bedeutet, sagt keine dieser Zahlen."
+      },
+      "computed": {
+        "system": "Das ganze Modell sind zwei Differentialgleichungen erster Ordnung, hintereinander geschaltet. Weil die Raten fest sind, lassen sie sich geschlossen lösen, ohne Zeitschritte; jede Tasse wird einzeln gerechnet und dazugezählt. Das darf man, solange die Kinetik linear ist – berichtet ist das bis 10 mg je Kilogramm, also gut 700 mg für Erwachsene.",
+        "body": "Dieselben zwei Exponentialkurven geben auch, was insgesamt im Körper steckt: Magen und Blut zusammen. Für den Tag, der sich jeden Tag wiederholt, wird jede Kurve über alle Tage davor summiert; das ist eine geometrische Reihe und hat eine geschlossene Summe.",
+        "solved": "Nur zwei Stunden werden gesucht statt gerechnet: der Höchststand des Tages, der bei einer der Tassen liegt, und die Stunde, in der der Körper unter 100 mg fällt. Zwischen zwei Tassen fällt die Menge nur, also wird die letzte solche Strecke fünfzigmal halbiert. Zur Probe wurden beide Gleichungen in kleinen Schritten gerechnet (Runge-Kutta): Die Werte stimmen auf neun Stellen mit den Formeln überein. Dieselben Formeln rechnet der Browser.",
+        "sources": "Gelesen wurden die EFSA-Stellungnahme zum Koffein in der Fassung der öffentlichen Konsultation vom Januar 2015 und eine frei zugängliche Übersicht von 2026. Die Endfassung beim Verlag antwortet automatischen Lesern mit 403, und das Kapitel des Institute of Medicine von 2001 steht hinter einer Bot-Abfrage; beides wurde nicht umgangen und nicht gelesen.",
+        "left_out": "Weggelassen: die Abbauprodukte, die selbst wirken; Leber, Gehirn und Darm als eigene Räume; die Zeit, die das Koffein zum Verteilen braucht; ein voller Magen, der die Aufnahme bremst; Kinder, Neugeborene mit Halbwertszeiten bis 100 Stunden und Kranke. Und vor allem die Wirkung: Gewöhnung, Schlafdruck und innere Uhr stehen in keiner Gleichung dieser Seite."
+      },
+      "sweet": {
+        "trick": "Der Abbau nimmt nicht jede Stunde gleich viele Milligramm weg, sondern immer denselben Anteil. Darum ist nach vier Stunden die Hälfte weg, nach acht ein Viertel übrig, nach zwölf ein Achtel: Die Kurve fällt immer flacher, kommt aber nie ganz auf null. Aufgenommen ist eine Tasse dagegen in gut einer Stunde – das Trinken geht schnell, das Loswerden langsam.",
+        "numbers": "Von der Tasse um 19:00 Uhr sind um 23:00 Uhr noch 50 % da, um 03:00 Uhr 25 %, um 07:00 Uhr 12.5 % und um 11:00 Uhr 6.2 %. Bei einer Halbwertszeit von 3.5 Stunden wie bei Rauchenden ist es um 23:00 Uhr nur noch ein Viertel, bei 11.5 Stunden wie am Ende einer Schwangerschaft dagegen 79 %."
+      },
+      "symbols": {
+        "A": "Koffein, das noch im Magen wartet",
+        "c": "Koffein je Liter Blut",
+        "ka": "Aufnahmerate: Anteil des Magens, der pro Stunde übergeht",
+        "ke": "Abbaurate: Anteil des Körpers, der pro Stunde verschwindet",
+        "V": "Körperwasser, in dem sich das Koffein verteilt",
+        "t": "Zeit seit der Tasse",
+        "thalf": "Halbwertszeit: in dieser Zeit ist die Hälfte weg",
+        "m": "Körpermasse",
+        "F": "Anteil der Tasse, der im Blut ankommt",
+        "D": "Koffein in einer Tasse",
+        "tmax": "Zeit von der Tasse bis zum Höchststand",
+        "cmax": "höchster Spiegel nach einer Tasse",
+        "c1": "Spiegel nach einer einzelnen Tasse",
+        "ti": "Stunde, in der die Tasse getrunken wird",
+        "cinf": "Spiegel, wenn derselbe Tag jeden Tag getrunken wird",
+        "mt": "Koffein im ganzen Körper, Magen und Blut zusammen",
+        "q": "Anteil einer Tasse, der nach 24 Stunden noch da ist"
+      }
+    },
+    "checks": {
+      "cases": {
+        "dose": {
+          "plasma": {
+            "setting": "Drei Tassen mit 90 mg um 07:00, 13:00 und 19:00 Uhr, 70 kg, Halbwertszeit 4 Stunden; gezeigt um 19:45 Uhr, beim höchsten Spiegel.",
+            "title": "Gemessen: 2 bis 10 mg pro Liter",
+            "reads": "Wikipedia: Der Koffeinspiegel im Plasma liegt bei Kaffeetrinkenden üblicherweise zwischen 2 und 10 mg pro Liter. Die EFSA: Koffein wird vollständig aufgenommen, das Verteilungsvolumen beträgt 0.671 Liter je Kilogramm Körpermasse.",
+            "why": "Prüft die ganze Kette – Tasse, Körperwasser, Aufnahme, Abbau – gegen gemessene Blutwerte. Die Seite kommt auf 2.49 mg pro Liter und liegt damit 58 % unter der Mitte 6, aber im berichteten Bereich; erlaubt ist dessen halbe Breite, 67 %. Ein Fehler im Verteilungsvolumen oder in der Dosis fiele hier sofort auf."
+          },
+          "peak": {
+            "setting": "Eine Tasse mit 90 mg um 07:00 Uhr, 70 kg, Halbwertszeit 4 Stunden; gezeigt um 07:45 Uhr.",
+            "title": "Höchststand nach 30 bis 120 Minuten",
+            "reads": "Die EFSA: Koffein wird rasch (tmax 30 bis 120 Minuten) und vollständig aufgenommen. Liu und Xu geben in ihrer Tabelle 30 bis 60 Minuten bis zum Höchststand an, eine Halbwertszeit von etwa 4 Stunden und eine Aufnahmerate von etwa 0.33 pro Minute, mit der 99 % in etwa 45 Minuten ankommen.",
+            "why": "Prüft die Zeit von der Tasse bis zum Höchststand. Die Seite zeigt 45 Minuten, 40 % unter der Mitte des Fensters von 75 Minuten; erlaubt ist dessen halbe Breite, 60 %. Die Aufnahmerate der Seite ist gerade so gewählt, dass dies herauskommt: Geprüft wird, dass sie im berichteten Fenster liegt, nicht, woher sie stammt."
+          },
+          "cmax": {
+            "setting": "Eine Tasse mit 90 mg um 07:00 Uhr, 70 kg, Halbwertszeit 4 Stunden; gezeigt um 07:45 Uhr, im Höchststand.",
+            "title": "Der Höchststand: 1.67 mg pro Liter",
+            "reads": "Wikipedia zum Einkompartimentmodell: Der Abbau erster Ordnung ist dC/dt = −k·C mit der Lösung C = C₀·e^(−k·t). Wikipedia zur Bateman-Gleichung: Für eine Kette A → B → C ist N_B = λ_A/(λ_B − λ_A)·N_A0·(e^(−λ_A t) − e^(−λ_B t)).",
+            "why": "Hergeleitet in einem Schritt: Im Höchststand ist die Ableitung null, also kommt genau so viel nach, wie abgebaut wird; dann bleibt vom Spiegel die ganze Tasse im Körperwasser mal e^(−k_e·t_max). Von Hand sind das 1.67 mg pro Liter, und die Seite trifft es auf zwölf Stellen. Ein Vorzeichen- oder Faktorfehler in den zwei Exponentialkurven wäre hier zu sehen.",
+            "step": "Die Ableitung null gesetzt: Im Höchststand ist k_a·A = k_e·V·c, also A(t_max) = (k_e/k_a)·V·c(t_max). Setzt man A = F·D·e^(−k_a·t) ein, so heben sich die beiden Exponentialkurven weg und es bleibt c_max = F·D/V · e^(−k_e·t_max) – die ganze Tasse im Körperwasser, abzüglich dessen, was in dieser Zeit schon abgebaut ist. Der Höchststand selbst liegt bei t_max = ln(k_a/k_e)/(k_a − k_e)."
+          },
+          "bedtime": {
+            "setting": "Eine Tasse mit 90 mg um 16:00 Uhr, 70 kg, Halbwertszeit 4 Stunden; gezeigt um 23:00 Uhr.",
+            "title": "Nach sieben Stunden noch 26.5 mg",
+            "reads": "Die EFSA: Koffein hat eine Halbwertszeit im Plasma von etwa 4 Stunden, mit einem Bereich von etwa 2 bis 8 Stunden; die Kinetik ist bis 10 mg je Kilogramm linear. Und: Einzelne Gaben von etwa 100 mg verzögern kurz vor dem Zubettgehen das Einschlafen und verkürzen den Schlaf, Gaben unter 100 mg offenbar nicht.",
+            "why": "Prüft, was von einer Tasse um 16:00 Uhr um 23:00 Uhr noch im Körper ist, gegen die Halbwertszeit allein: 89 mg mal 2^(−7/4) = 26.5 mg. Die Seite zeigt 27.5 mg, 4.0 % mehr, denn die Tasse wird ab der Stunde des Trinkens gezählt, geht aber erst in der Stunde danach über; die Kurve zurückgerechnet trifft k_a/(k_a − k_e) = 1.040 der Dosis. Erlaubt sind 4.5 %, und 100 mg wären hier längst unterschritten."
+          },
+          "smoker": {
+            "setting": "Eine Tasse mit 90 mg um 16:00 Uhr, 70 kg, Halbwertszeit 3.5 Stunden wie bei Rauchenden; gezeigt um 23:00 Uhr.",
+            "title": "Rauchende: 0.56 der Nichtrauchenden",
+            "reads": "Liu und Xu: Die mittlere Clearance lag bei Rauchenden bei 2.0 ± 0.8 und bei Nichtrauchenden bei 1.5 ± 0.7 ml je Kilogramm und Minute, und die Halbwertszeit sank von 6.0 auf 3.5 Stunden. Die EFSA nennt im Mittel etwa 4 Stunden, Bereich 2 bis 8.",
+            "why": "Prüft den Unterschied der beiden berichteten Halbwertszeiten an derselben Tasse: 2^(−7/3.5) gegen 2^(−7/6), also 0.561. Die Seite kommt auf 0.572, 1.9 % mehr – derselbe Versatz wie oben, der bei der kürzeren Halbwertszeit grösser ausfällt (1.046 gegen 1.026). Erlaubt sind 2.2 %. Eine vertauschte Halbwertszeit wäre hier sofort sichtbar."
+          },
+          "repeats": {
+            "setting": "Drei Tassen mit 90 mg um 07:00, 13:00 und 19:00 Uhr, 70 kg, Halbwertszeit 11.5 Stunden wie am Ende einer Schwangerschaft; gezeigt um 23:00 Uhr.",
+            "title": "Jeden Tag wieder: das 1.308-Fache",
+            "reads": "Die EFSA: Halbwertszeit etwa 4 Stunden, Bereich 2 bis 8, und die Kinetik ist bis 10 mg je Kilogramm linear. Wikipedia: Der Abbau erster Ordnung ist dC/dt = −k·C mit der Lösung C = C₀·e^(−k·t).",
+            "why": "Hergeleitet: Nach 24 Stunden ist von einer Tasse noch q = 2^(−24/11.5) = 0.236 da; alle Tage davor zusammen geben 1 + q + q² + … = 1/(1 − q) = 1.308. Die Seite kommt auf dasselbe bis auf 2·10⁻⁹, den Rest im Magen; erlaubt sind 10⁻⁷. Fehlte in der Reihe ein Tag, stünde hier eine andere Zahl.",
+            "step": "Von einer Tasse ist nach 24 Stunden noch q = e^(−k_e·24) = 2^(−24/t½) da. Wird derselbe Tag jeden Tag getrunken, so kommt zu jeder Tasse der Rest aller Tage davor: 1 + q + q² + …, und für q < 1 ist diese Summe 1/(1 − q). Mit 11.5 Stunden ist q = 0.2355 und die Summe 1.30783."
+          }
+        }
+      },
+      "symbols": {
+        "dose_c": "Koffein je Liter Blut",
+        "dose_F": "Anteil der Tasse, der im Blut ankommt",
+        "dose_D": "Koffein in einer Tasse",
+        "dose_V": "Körperwasser, 0.671 L je Kilogramm",
+        "dose_ka": "Aufnahmerate aus dem Magen",
+        "dose_ke": "Abbaurate aus dem Körper",
+        "dose_ti": "Stunde, in der die Tasse getrunken wird",
+        "dose_tmax": "Zeit von der Tasse bis zum Höchststand",
+        "dose_cmax": "höchster Spiegel nach einer Tasse",
+        "dose_m": "Koffein im Körper",
+        "dose_dt": "Zeit seit der Tasse",
+        "dose_thalf": "Halbwertszeit",
+        "dose_mrn": "Koffein im Körper bei Rauchenden und bei Nichtrauchenden",
+        "dose_trn": "ihre beiden Halbwertszeiten, 3.5 und 6 Stunden",
+        "dose_q": "Anteil einer Tasse, der nach 24 Stunden noch da ist",
+        "dose_k": "Zahl der Tage davor, 0, 1, 2, …"
+      }
+    }
+  }
+}

@@ -9,6 +9,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { sameBuild, settingNumber, useCheckSetting, useTakeCheckRequest, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/kelvin";
 import { ExhibitFrame } from "./exhibit-frame";
 import { KelvinComputed, KelvinModel, KelvinTrick } from "./kelvin-sections";
 import { type Drop, KelvinView, NEGATIVE_HUE, POSITIVE_HUE, TRACE_S, TraceView } from "./kelvin-views";
@@ -104,6 +105,7 @@ export function KelvinPage() {
   return (
     <ExhibitFrame
       exhibit="kelvin"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.kelvin.at.build")}</p>

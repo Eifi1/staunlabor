@@ -1,0 +1,187 @@
+{
+  "experiments": {
+    "homopolar": {
+      "at": {
+        "setup": "Une pile est posée debout sur un aimant en disque au néodyme. Un fil de cuivre nu, plié en cadre, repose sur sa borne positive ; ses deux jambes descendent et touchent l’aimant sur le côté.",
+        "spin": "Dès que le fil relie les deux bornes, quelques ampères circulent et le cadre se met à tourner autour de la pile, de plus en plus vite, jusqu’à ce qu’on ne voie plus qu’un voile.",
+        "faraday": "C’est ainsi que Michael Faraday montra en 1821 le premier moteur électrique : un fil qui tourne autour d’un aimant. La pile et le fil chauffent pendant qu’il tourne."
+      },
+      "view_scene": "La pile sur l’aimant vue de côté avec le cadre de fil qui tourne, à côté la vitesse de rotation dans le temps",
+      "view_trick": "La poussée à l’arrêt et le frottement selon la paroi d’un anneau de cuivre autour de l’aimant",
+      "scene": {
+        "cell": "1,5 V",
+        "speed": "{{n}} tr/min"
+      },
+      "chart": {
+        "axis_t": "Temps depuis la fermeture (s)",
+        "axis_n": "Vitesse (tr/min)",
+        "steady": "régime {{n}} tr/min",
+        "stands": "à l’arrêt"
+      },
+      "trick": {
+        "caption": "La poussée de l’aimant sur le fil à l’arrêt (trait plein) et le frottement qu’elle doit vaincre (en tirets), selon la paroi d’un anneau de cuivre autour de l’aimant, sur l’extérieur duquel frottent les jambes ; le point est votre réglage. Là où la poussée passe sous le frottement, le fil ne démarre plus.",
+        "axis_ring": "Paroi de l’anneau (mm)",
+        "axis_tau": "Couple (µN·m)",
+        "friction": "Frottement",
+        "push": "Poussée à l’arrêt"
+      },
+      "play": {
+        "title": "Fermer le circuit et laisser tourner",
+        "hint": "Le fil démarre à l’arrêt dès que le circuit est fermé. Réglez l’aimant, un anneau autour de lui, l’appui des jambes et la pile ; chaque changement fait redémarrer le fil.",
+        "diameter": "Aimant : diamètre",
+        "diameter_hint": "Le repère : 15 mm, un peu plus large que la pile.",
+        "thickness": "Aimant : épaisseur",
+        "thickness_hint": "Un aimant plus épais, ou plusieurs empilés, a un champ plus fort à l’intérieur. Le repère : 6 mm.",
+        "ring": "Anneau de cuivre autour de l’aimant",
+        "ring_hint": "Les jambes frottent sur son extérieur, plus loin de l’axe. Les repères : 1 mm et 5 mm comme dans l’expérience de Härtel.",
+        "press": "Appui de chaque jambe",
+        "press_hint": "La force avec laquelle chaque jambe appuie sur le côté de l’aimant ; c’est de là que vient le frottement. Le repère : 5 mN, un léger contact (supposé).",
+        "cell": "Résistance interne de la pile",
+        "cell_hint": "Une pile alcaline AA neuve a environ 0,15 Ω (le repère) ; une pile usée en a plus.",
+        "caption": "À gauche, la pile sur l’aimant vue de côté, le fil qui tourne autour ; en tirets, le cercle sur lequel courent ses jambes. À droite, la vitesse depuis la fermeture du circuit, en tirets le régime établi.",
+        "current_tile": "Courant au démarrage",
+        "push_tile": "Poussée à l’arrêt",
+        "friction_tile": "Frottement",
+        "steady_tile": "Vitesse en régime",
+        "per_minute": "tr/min",
+        "rise_tile": "90 % atteints après",
+        "emf_tile": "Force contre-électromotrice",
+        "cell_tile": "Puissance de la pile",
+        "work_tile": "Puissance de la poussée",
+        "status": {
+          "spins": "Le fil tourne à {{rpm}} tr/min. En régime, il tourne à {{steady}} tr/min et en atteint 90 % après {{rise}} s.",
+          "stands": "Le fil reste à l’arrêt : la poussée de {{push}} µN·m ne vient pas à bout du frottement de {{friction}} µN·m."
+        }
+      },
+      "model": {
+        "intro": "Le courant va de la borne positive de la pile vers le bas dans le fil, entre dans l’aimant par le côté et le traverse jusqu’à la borne négative. Là où il croise le champ de l’aimant, la force de Lorentz pousse le fil de côté, autour de l’axe, de la même façon dans chaque position : c’est pourquoi ce moteur n’a pas besoin de collecteur.",
+        "push": "Sur chaque bout de fil agit la force I·dl × B. Additionné le long de tout le fil, son couple autour de l’axe est le courant fois le flux magnétique à travers le cercle sur lequel le fil touche l’aimant, divisé par 2π (déduit : le fil balaie une surface dont le bord est ce cercle, et aucun flux ne se perd entre les deux). La forme du fil ne compte pas, seulement l’endroit où il touche. Pour un champ B uniforme sur un disque de rayon r, c’est le T = iBr²/2 de Stewart.",
+        "push_numbers": "Avec la pile de cette page, 3,33 A circulent au démarrage ; la poussée vaut alors 62,8 µN·m.",
+        "flux": "L’aimant est aimanté uniformément le long de son axe, avec la rémanence du néodyme, B_r = 1,3 T. Son champ est celui d’une nappe de courant autour de son côté, un solénoïde court ; Wikipédia donne son potentiel vecteur A_φ sous forme fermée avec des intégrales elliptiques complètes, et le flux à travers un cercle autour de l’axe vaut 2πρ·A_φ. Au milieu, sur l’axe, cela donne le champ B₀ de Do et Nguyen.",
+        "flux_numbers": "L’aimant de cette page, 15 mm de large et 6 mm d’épaisseur, a 0,483 T en son milieu. À travers son bord passent 118,5 µWb, 39 % de plus que ne le donnerait un B₀ uniforme : vers le côté, le champ intérieur se renforce. Si le fil touche l’aimant à son arête supérieure, il en reçoit 69 % ; deux fois plus loin, plus que 42 % : là, le champ de l’aimant fait déjà demi-tour.",
+        "circuit": "La pile est une tension V derrière sa résistance interne. En tournant, le fil balaie le flux Φ une fois par tour et produit une force contre-électromotrice ε = Φω/2π (chez Stewart ½Br²ω). Le courant est ce qui reste, divisé par toute la résistance : la pile, le chemin dans l’aimant avec ses contacts et les deux bras du fil côte à côte.",
+        "circuit_numbers": "Une pile AA neuve a 1,5 V et 0,15 Ω ; l’aimant avec ses contacts 0,3 Ω, comme Stewart l’a mesuré ; le fil 0,7 mΩ. C’est presque un court-circuit : au démarrage, les bornes de la pile tombent à 1,00 V.",
+        "drag": "Deux choses freinent le fil. Le frottement, là où les jambes frottent sur l’aimant et là où le cadre repose sur la borne positive, avec μ = 0,36 (cuivre sur acier). Et l’air : chaque bout de fil qui avance de côté à ωr rencontre ½ρ_L(ωr)²C_d·d par mètre, avec C_d = 1,2 pour les fils ; additionné sur le cadre, cela croît avec le carré de la vitesse.",
+        "drag_numbers": "Le cadre de cette page, en cuivre de 1 mm, pèse 0,94 g ; ses jambes sont à 10,5 mm de l’axe et appuient chacune avec 5 mN (supposé) : 28,7 µN·m de frottement. En régime, il tourne à 5620 tr/min, l’air prenant alors 33,6 µN·m. La force contre-électromotrice n’est alors que de 11,1 mV, 0,74 % de la pile, et le courant ne tombe qu’à 3,30 A ; ce n’est que vers 760 000 tr/min qu’elle l’annulerait tout à fait."
+      },
+      "computed": {
+        "system": "Tout le modèle est une équation du premier ordre pour la vitesse angulaire ω : la poussée, un peu réduite par la force contre-électromotrice, contre le frottement et l’air, divisée par le moment d’inertie J du cadre.",
+        "equation": "Le membre de droite est quadratique en ω à coefficients constants, une équation de Riccati. Résolue depuis l’arrêt, ω monte jusqu’à la vitesse de régime ω∞, la racine positive du membre de droite ; λ et q découlent des coefficients.",
+        "solved": "La solution est fermée, et l’angle, son intégrale, aussi : la page calcule les deux à chaque image, sans pas. Sans l’air, ce serait l’exponentielle de Stewart. Là où la poussée à l’arrêt ne dépasse pas le frottement, le fil reste immobile. Le flux vient de l’algorithme de Bulirsch pour les intégrales elliptiques, itéré jusqu’au dernier chiffre. Pour le moteur de cette page : 90 % des 5620 tr/min après 2,34 s ; une seconde après la fermeture, 3138 tr/min et déjà 27,8 tours.",
+        "left_out": "Laissé de côté : la résistance des contacts qui varie avec l’appui, et les étincelles ; la pile qui chauffe et se vide ; le chemin exact du courant dans l’aimant (seuls comptent l’entrée et la sortie) ; le fil qui oscille et ses jambes qui s’écartent en tournant ; un frottement statique supérieur au frottement de glissement ; un C_d qui change avec la vitesse ; le différend de Härtel sur l’endroit où agit la réaction."
+      },
+      "sweet": {
+        "trick": "Seul compte l’endroit où le fil touche l’aimant : la poussée est le courant fois le flux à travers le cercle sur lequel courent les jambes. Au bord de l’aimant, ce cercle entoure tout son champ intérieur. Plus loin, le champ revient et reprend une partie de la poussée. Faraday voyait déjà son fil tourner plus lentement à mesure qu’il l’éloignait de l’aimant.",
+        "numbers": "Sur le moteur de cette page, l’aimant pousse sans anneau avec 62,8 µN·m. Avec un anneau de 1 mm, le fil tourne encore à 3870 tr/min ; à partir de 3,1 mm, il ne démarre plus. Avec les 5 mm de Härtel, il reste 32,6 µN·m contre 46,8 µN·m de frottement : le fil reste immobile, comme l’aimant de Härtel avec son anneau."
+      },
+      "symbols": {
+        "F": "force sur un bout de fil",
+        "I": "courant",
+        "dl": "bout de fil dans le sens du courant",
+        "B": "champ de l’aimant",
+        "tau": "couple autour de l’axe",
+        "Phi": "flux à travers le cercle où le fil touche",
+        "rho_z": "distance à l’axe et hauteur au-dessus du milieu de l’aimant",
+        "A": "potentiel vecteur de la nappe de courant",
+        "Br": "rémanence de l’aimant, 1,3 T",
+        "B0": "champ au milieu de l’aimant",
+        "l_r": "épaisseur et rayon de l’aimant",
+        "V": "tension de la pile, 1,5 V",
+        "emf": "force contre-électromotrice",
+        "omega": "vitesse angulaire",
+        "R": "résistance totale",
+        "Rparts": "pile, chemin dans l’aimant, fil",
+        "taufl": "frottement et résistance de l’air en couples",
+        "mu": "coefficient de frottement, 0,36",
+        "N": "appui d’une jambe",
+        "rc_rp": "rayon du contact et de l’appui du haut",
+        "mg": "poids du cadre",
+        "rhoL": "masse volumique de l’air",
+        "Cd": "coefficient de traînée d’un fil, 1,2",
+        "d": "épaisseur du fil",
+        "r_s": "distance d’un bout de fil à l’axe, longueur le long du fil",
+        "c": "résistance de l’air par carré de la vitesse angulaire",
+        "J": "moment d’inertie du cadre",
+        "t": "temps depuis la fermeture",
+        "omega_inf": "vitesse angulaire en régime",
+        "lambda": "taux de la montée",
+        "q": "forme de la montée, d’après la poussée, la force contre-électromotrice et l’air"
+      }
+    },
+    "checks": {
+      "cases": {
+        "homopolar": {
+          "axis": {
+            "title": "Champ au milieu de l’aimant : 0,4828 T",
+            "setting": "L’aimant de la page, 15 mm de large et 6 mm d’épaisseur ; un cercle d’un millième de son rayon autour de l’axe, en son milieu.",
+            "reads": "Do et Nguyen : un aimant cylindrique de rayon r et de longueur l, aimanté uniformément, a à l’intérieur le champ B₀ = μ₀M·l/(2√((l/2)² + r²)). Wikipédia : les aimants au néodyme ont typiquement une rémanence de 1,3 T.",
+            "why": "Vérifie le flux de la page près de l’axe : à travers un petit cercle, divisé par son aire, il donne le champ en ce point, 0,4828 T, à 3·10⁻⁷ près, 10⁻⁵ admis ; sur la largeur du petit cercle, le champ varie d’environ autant."
+          },
+          "current": {
+            "title": "Courant au démarrage : 3,328 A",
+            "setting": "Le moteur de la page, à l’arrêt.",
+            "reads": "Wikipédia : une pile peut être représentée par une source de tension en série avec une résistance ; une pile Energizer E91 neuve a environ 0,15 Ω à température ambiante. Stewart : le courant est la tension divisée par toute la résistance ; entre le milieu et le bord de son aimant, il a mesuré environ 0,3 Ω, V = 1,5 V. Le cuivre a 1,68·10⁻⁸ Ω·m, une pile AA mesure 50,5 mm de long.",
+            "why": "Vérifie à la main le circuit de la page : 1,5 V divisés par 0,15 Ω, 0,3 Ω et les deux bras de fil de 67 mm chacun côte à côte, 0,7 mΩ : 3,328 A."
+          },
+          "long_magnet": {
+            "title": "Un aimant long et mince : T = iBr²/2",
+            "setting": "Un aimant de 5 mm de diamètre et de 40 mm de long sous la pile, le reste comme sur la page.",
+            "reads": "Stewart : si le champ sur le disque de l’aimant est uniforme, le couple vaut T = iBr²/2. Wikipédia : dans un solénoïde, loin de ses extrémités, le champ devient uniforme, B = μ₀NI/l ; pour l’aimant, c’est sa rémanence de 1,3 T.",
+            "why": "Vérifie la poussée de la page là où vaut la formule de Stewart : 3,326 A · 1,3 T · (2,5 mm)²/2 = 13,51 µN·m ; la page donne 13,41 µN·m, 0,76 % de moins, 1 % admis. Long de huit rayons, le champ au milieu n’est pas encore tout à fait uniforme."
+          },
+          "flux": {
+            "title": "Flux à travers le bord : 1,1849·10⁻⁴ Wb",
+            "setting": "L’aimant de la page ; le cercle sur lequel courent les jambes, à son bord, en son milieu.",
+            "reads": "Derby et Olbert donnent le champ B_z d’une nappe de courant cylindrique avec une seule intégrale elliptique complète généralisée C (éq. 4), et le flux à travers une boucle comme l’intégrale de B_z sur sa surface (éq. 19).",
+            "why": "Vérifie le potentiel vecteur de la page contre le champ additionné sur le disque, par la règle du point milieu sur 2000 rayons et l’algorithme de Derby et Olbert pour C : 1,1849·10⁻⁴ Wb, à 1,1·10⁻⁷ près, 10⁻⁶ admis."
+          },
+          "air": {
+            "title": "Résistance de l’air à 5000 tr/min : 26,6 µN·m",
+            "setting": "Le cadre de la page, tournant à 5000 tr/min.",
+            "reads": "Wikipédia : la force de traînée vaut F = ½ρu²c_dA ; pour les fils et les câbles, c_d vaut 1,0 à 1,3 ; l’air sec à 20 °C a 1,2041 kg/m³.",
+            "why": "Vérifie la résistance de l’air de la page : les jambes, à 10,5 mm de l’axe, avancent à 5,50 m/s ; additionné bout par bout le long des bras avec la règle de Simpson, cela fait 26,6 µN·m.",
+            "step": "Aucune source ne calcule un cadre de fil qui tourne. Sur chaque bout de fil à la distance r agit la force de traînée avec u = ωr et la surface d par mètre, avec le bras de levier r : le bras du haut depuis l’axe vers l’extérieur, la jambe entière à la distance a, le pied depuis l’aimant vers l’extérieur."
+          },
+          "spin_up": {
+            "title": "Une seconde après la fermeture : 328,6 rad/s",
+            "setting": "Le moteur de la page, une seconde après la fermeture du circuit.",
+            "reads": "Stewart : la force contre-électromotrice d’un disque qui tourne vaut |ε| = ½Br²ω, et son rouleau prend de la vitesse depuis l’arrêt comme v(t) = v_t(1 − e^{−t/τ}). Wikipédia : la méthode classique de Runge-Kutta.",
+            "why": "Vérifie la solution fermée de la page contre 20 000 pas de Runge-Kutta : 328,6 rad/s, 3138 tr/min ; les deux concordent à 10⁻¹³.",
+            "step": "L’équation de Stewart n’a pas d’air ; avec lui, le membre de droite est quadratique en ω. Les pas résolvent la même équation avec les nombres de la page pour J, Φ/2π, R, le frottement et c, sans connaître la solution fermée."
+          }
+        }
+      },
+      "symbols": {
+        "homopolar_B0": "champ au milieu de l’aimant",
+        "homopolar_Br": "aimantation en tant que rémanence, 1,3 T",
+        "homopolar_lr": "longueur et rayon de l’aimant",
+        "homopolar_I": "courant",
+        "homopolar_V": "tension de la pile, 1,5 V",
+        "homopolar_R": "résistance interne, chemin dans l’aimant, fil",
+        "homopolar_rhoe": "résistivité du cuivre",
+        "homopolar_ell": "longueur d’un bras de fil",
+        "homopolar_A": "section du fil",
+        "homopolar_T": "couple",
+        "homopolar_B": "champ dans l’aimant, sa rémanence",
+        "homopolar_r": "rayon de l’aimant",
+        "homopolar_Phi": "flux à travers le cercle",
+        "homopolar_Bz": "champ le long de l’axe",
+        "homopolar_rho": "distance à l’axe",
+        "homopolar_tau": "couple de l’air",
+        "homopolar_f": "force de traînée par mètre de fil",
+        "homopolar_radii": "distance à l’axe, de la jambe et du contact",
+        "homopolar_h": "longueur d’une jambe",
+        "homopolar_rhoL": "masse volumique de l’air",
+        "homopolar_omega": "vitesse angulaire",
+        "homopolar_Cd": "coefficient de traînée, 1,2",
+        "homopolar_d": "épaisseur du fil",
+        "homopolar_J": "moment d’inertie du cadre",
+        "homopolar_t": "temps",
+        "homopolar_k": "poussée par ampère, Φ/2π",
+        "homopolar_Rsum": "résistance totale",
+        "homopolar_tauf": "frottement",
+        "homopolar_c": "résistance de l’air par carré de la vitesse angulaire"
+      }
+    }
+  }
+}

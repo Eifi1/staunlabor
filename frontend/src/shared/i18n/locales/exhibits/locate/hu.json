@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "locate": {
+      "at": {
+        "eyes": "Csukja be a szemét a szabadban, és várja meg, míg megszólal egy madár. Rögtön meg tudja mutatni, hol ül. Pedig mindkét füle csak azt hallotta, mikor jött a hang, és milyen hangos volt.",
+        "puzzle": "Ha a madár jobbra ül, a hangnak meg kell kerülnie a fejet a bal fülig. Egy kattanásnak ehhez legfeljebb körülbelül két harmad ezredmásodperccel több idő kell. Ilyen rövid idő elég ahhoz, hogy halljuk az oldalt.",
+        "you": "Itt felülről látja a fejet. Tegye valahová a madarat, olvassa le, mennyivel később hallja a távolabbi fül, aztán fordítsa el a fejet."
+      },
+      "view_scene": "A fej felülről a két füllel, a madár, az érkező hullám és a hosszabb út a távolabbi fülig",
+      "view_ears": "Mit hall a bal és a jobb fül az időben, és mennyivel később kerül sorra a távolabbi",
+      "view_pitch": "Mennyivel hangosabban hallja a közelebbi fül az állandó hangot, a hangmagasság szerint",
+      "view_place": "A jobb fül előnye a fejtől jobbra eső minden helyre, egyenes és elfordított fejjel",
+      "scene": {
+        "front": "elöl",
+        "behind": "hátul",
+        "left": "bal fül",
+        "right": "jobb fül"
+      },
+      "chart": {
+        "both": "az idő és a hangerő is segít",
+        "loudness": "csak a hangerő",
+        "just": "1 dB: éppen hallható",
+        "caption": "Hány decibellel hangosabban hallja a közelebbi fül az állandó hangot a fenti helyről, a hangmagasság szerint. A függőleges vonaltól jobbra, 1450 Hz fölött a kísérletekben már senki sem hallotta egy tiszta hang időkülönbségét."
+      },
+      "trick": {
+        "straight": "egyenes fej",
+        "turned": "{{deg}}°-kal elfordítva"
+      },
+      "sweet": {
+        "answer": "Az előny megmondja az oldalt: amelyik fül előbb hallja a hangot, az van közelebb a madárhoz, és minél nagyobb az előny, annál inkább oldalt ül a madár. Azt, hogy elöl vagy hátul ül-e, az előny nem árulja el. Jobbra 40°-ról és jobbra 140°-ról a hang ugyanolyan későn ér a bal fülbe, 342 µs-mal a jobb után.",
+        "turn": "Fordítsa a fejet 20°-kal jobbra, az elülső hely felé. Ha a madár elöl ül, az előny 176 µs-ra csökken, mert a madár most majdnem az orra előtt van. Ha hátul ülne, az előny 488 µs-ra nőne. Egyetlen fordulat elég, és már csak egy hely illik.",
+        "caption": "A jobb fül előnye a jobb oldal minden helyére. Mindkét görbe kétszer éri el a hallott értéket: teli kör a madárnál, üres a másik helynél, amely ugyanúgy illik. Csak a madár helye illik mindkét görbéhez.",
+        "people": "Így számol a modell. Az embereknek kicsit több kell: egy 2014-es kísérletben a résztvevők már 4°-os fordulatnál ritkábban keverték össze az elölt és a hátult, de csak 32°-nál szinte soha."
+      },
+      "play": {
+        "title": "Hol ül a madár?",
+        "hint": "Húzza a madarat a fej körül, és olvassa le az előnyt. Aztán fordítsa el a fejet. A dobókocka új helyre teszi a madarat, elrejtve.",
+        "caption": "A fej felülről, a madár túl közel rajzolva. Vastagon: ennyivel hosszabb az út a távolabbi fülig. A kérdőjeles gyűrű a másik hely, amely illik a hallottakhoz.",
+        "ears_caption": "Amit a két fül hall, nagyon lelassítva; egy µs a másodperc milliomod része. A kattanásnál a kép csak az időt mutatja, az állandó hangnál a hangerőt is.",
+        "turn_button": "Fej elfordítása",
+        "hide": "Új madár, elrejtve",
+        "kind": "Mi szól",
+        "kinds": {
+          "click": "kattanás",
+          "tone": "állandó hang"
+        },
+        "source": "A madár helye",
+        "source_hint": "0° elöl van, 90° jobbra, −90° balra, 180° hátul. A szobához képest számoljuk, nem az orrhoz.",
+        "turn": "A fej elfordítása",
+        "turn_hint": "Nulla fölött jobbra, alatta balra. Az első benyomás abból a fejtartásból származik, amelyben a madár leült.",
+        "radius": "A fej sugara",
+        "radius_hint": "A 8,75 cm felnőttekre jellemző értéknek számít. Kisebb fejnél minden előny kisebb.",
+        "pitch": "Az állandó hang magassága",
+        "pitch_hint": "Rezgések másodpercenként. Mély hangoknál az idő segít, magasaknál a hangerő.",
+        "late_tile": "A közelebbi fül előnye",
+        "extra_tile": "A kattanás útja a távolabbi fülig, ennyivel hosszabb",
+        "most_tile": "A legnagyobb előny ezzel a fejjel, kattanás",
+        "step_tile": "A legkisebb hallható lépés oldalra",
+        "level_tile": "Hangosabb a közelebbi fülnél",
+        "phase_tile": "Az előny egy rezgés részeként",
+        "tone_note": "csak állandó hangnál",
+        "sound_hint": "Fejhallgatóval, minden hullámnál egyszer. A hang oldalra vándorol, de a fejben marad. Hangszóróból mindkét fül mindkettőt hallja.",
+        "place": {
+          "ahead": "pontosan elöl",
+          "behind": "pontosan hátul",
+          "right": "jobbra {{deg}}°",
+          "left": "balra {{deg}}°"
+        },
+        "status": {
+          "even": "Mindkét fül egyszerre hallja.",
+          "right_first": "A jobb fül {{late}} µs-mal előbb hallja.",
+          "left_first": "A bal fül {{late}} µs-mal előbb hallja.",
+          "right_louder": "Jobbra {{db}} dB-lel hangosabb.",
+          "left_louder": "Balra {{db}} dB-lel hangosabb.",
+          "too_high": "Ilyen magasan a kísérletekben senki sem hallotta egy tiszta hang időkülönbségét; a hangerő marad.",
+          "misleads": "A hullámok több mint fél rezgésre vannak egymástól: magából a hullámból már nem olvasható le az oldal.",
+          "one": "Ez csak egy helyre illik: {{place}}.",
+          "told": "Mindkét fejtartáshoz csak egy hely illik: {{place}}, nem pedig {{mirror}}.",
+          "two": "Ez két helyre illik: {{one}} vagy {{other}}.",
+          "unsure": "Egy ilyen magasságú tiszta hangból magából nem olvasható le biztosan a hely."
+        }
+      },
+      "model": {
+        "intro": "A modell a fejet kemény golyónak veszi, két, egymással pontosan szemközti füllel. A madár olyan messze van, hogy a hullámai egyenesen érkeznek.",
+        "click": "Ennyivel később ér a kattanás a távolabbi fülhöz. A hang egyenesen halad, amíg a fejet nem súrolja, ez a szinuszos rész, aztán a görbület mentén megy tovább a fülig.",
+        "click_numbers": "8,75 cm-es sugárral és 343 m/s-mal pontosan jobbról 656 µs, mert az út 22,5 cm-rel hosszabb. Az oldal elején a madár jobbra 40°-nál ül: 11,7 cm-rel több út, 342 µs.",
+        "mirror": "Egy hely és a fülek mögötti tükörképe ugyanakkora előnyt ad. A golyón a hangerő különbsége is ugyanaz.",
+        "cone": "A térben még több ilyen hely van: a füleken átmenő egyenes körüli kúp minden pontja egyformán illik, fent és lent is. Ezt a zavar kúpjának nevezik.",
+        "smallest": "Ekkora szöggel kell a madárnak oldalra mozdulnia, hogy az előny 10 µs-mal változzon. Ez a legkisebb különbség, amelyet az emberek legjobb esetben meghallanak.",
+        "smallest_numbers": "Pontosan az orr előtt ez 1,1°. Legjobb esetben körülbelül 1°-ot mértek. Egészen oldalt a modellben 2,2°; ott a kísérletekben is rosszabbul halljuk az irányt.",
+        "tone_intro": "A kattanásnak van kezdete. Az állandó hangnak nincs, csak rezgései, egyik olyan, mint a másik. A fülek ilyenkor csak azt hasonlíthatják össze, hol tart a rezgés balra és jobbra, és milyen hangos.",
+        "phase": "Az előny szögként, egy egész rezgés 360°. 180°-nál balra hegy van ott, ahol jobbra völgy, és bármelyik fül lehetett az első.",
+        "phase_numbers": "Az oldal elején, 500 Hz-nél és 40°-nál 507 µs, vagyis 91°. A mély hangok tehát még a kattanásnál is később érnek a távolabbi fülhöz. A modellben a 180°-ot oldalról 690 Hz-nél, 40°-ról 1220 Hz-nél érjük el.",
+        "level": "Mennyivel hangosabb a hang a közelebbi fülnél, a két fülnél mért hangnyomásból. Körülbelül 1 dB éppen hallható.",
+        "level_numbers": "A mély hangok a fej mögött majdnem olyan hangosak, mint előtte. A magasakat visszaveri, és mögötte halkabb lesz. 40°-ról 500 Hz-nél 1,7 dB, 4000 Hz-nél 8,2 dB; az 1 dB-t 410 Hz-nél éri el. Pontosan oldalról 4000 Hz-nél csak 4,7 dB, mert a golyó mögött a hullámok éppen a távolabbi fülnél találkoznak újra.",
+        "measured": "Mély hangoknál az idő, magasaknál a hangerő: ezt Lord Rayleigh javasolta több mint száz éve. A kettő között egyik sem segít sokat. A kísérletekben a legkisebb hallható szög a 2000 Hz körüli hangoknál volt a legnagyobb, körülbelül 3°.",
+        "ear": "A fülkagyló többet tud, mint a modell. Redői irányonként másképp színezik a magas hangokat. Ebből gyakran fordulás nélkül is halljuk, hogy a madár elöl, hátul vagy fent ül-e.",
+        "owl": "A gyöngybagoly másképp oldja meg a fent és a lent kérdését: fülei különböző magasságban ülnek. Ami alatta zörög, balra hangosabb, ami fölötte van, jobbra."
+      },
+      "computed": {
+        "system": "A kattanáshoz elég az az egy képlet. Az állandó hangot az oldal a kemény golyó körüli hullámegyenletből számítja, amelynek megoldása összegként ismert.",
+        "sum": "A hangnyomás a golyón, a fej nélküli hullámhoz képest. Mindkét fülnek megvan a maga szöge a madárhoz. A két eredményből adódik az időkülönbség és a hangerő különbsége.",
+        "deep": "Nagyon mély hangoknál az összegből ez az egyszerű képlet lesz, pontosan jobbról 765 µs. Magas hangoknál az előny a kattanáséhoz közelít.",
+        "solved": "Az oldal minden beállításánál elég legfeljebb nagyjából ötven tag. Egy teszt más úton, az érkező és a szórt hullámból építi fel ugyanazt a megoldást, és ugyanazokat az értékeket kapja.",
+        "left_out": "Kimaradt a fülkagyló, az orr, a váll és a szoba visszhangja. Az igazi fülek kicsit hátrébb ülnek, és egyetlen fej sem golyó. Azt sem számítja ki az oldal, hogyan mérlegeli az agy a jeleket. Minden az Ön böngészőjében fut; semmit sem tárolunk és nem küldünk el."
+      },
+      "symbols": {
+        "dt": "a közelebbi fül előnye",
+        "a": "a fej sugara",
+        "c": "a hang sebessége, 343 m/s 20 °C-on",
+        "theta": "a madár szöge a középtől, 0 és π/2 között, elöl és hátul egyformán számolva",
+        "phi": "a madár szöge az orrhoz képest",
+        "delta": "a legkisebb hallható lépés oldalra",
+        "dtmin": "az előny legkisebb hallható különbsége",
+        "psi": "az előny egy rezgés részeként",
+        "f": "hangmagasság: rezgések másodpercenként",
+        "dL": "a hangerő különbsége",
+        "p1": "hangnyomás a közelebbi fülnél",
+        "p2": "hangnyomás a távolabbi fülnél",
+        "p": "hangnyomás a golyón",
+        "p0": "a hullám hangnyomása fej nélkül",
+        "k": "hullámszám",
+        "gamma": "a fül és a madár iránya közötti szög",
+        "Pm": "m-edrendű Legendre-polinom",
+        "hm": "az m-edrendű gömbi Hankel-függvény deriváltja"
+      }
+    },
+    "checks": {
+      "cases": {
+        "locate": {
+          "side": {
+            "title": "Pontosan jobbról",
+            "setting": "Kattanás 90°-ról, a fej sugara 8,75 cm.",
+            "reads": "0,0875 m / 343 m/s · (π/2 + 1) = 655,8 µs.",
+            "why": "A fej körüli utat ellenőrzi. Körülbelül 660 µs-ot mérnek."
+          },
+          "deep": {
+            "title": "Egy nagyon mély hang",
+            "setting": "50 Hz-es állandó hang 90°-ról.",
+            "reads": "3 · 0,0875 m / 343 m/s = 765,3 µs; az oldal összege 766,4-et ad.",
+            "why": "Az állandó hang összegét ellenőrzi a határesetben. Az 50 Hz még nem egészen a határ, ezért 0,5 % megengedett."
+          },
+          "one_degree": {
+            "title": "Egy fok pontosan elöl",
+            "setting": "A madár pontosan az orr előtt.",
+            "reads": "10 µs · 343 m/s / (2 · 0,0875 m) = 1,12°; körülbelül 1°-ot mértek.",
+            "why": "Azt ellenőrzi, hogy két kerekített mérés, a legkisebb hallható időkülönbség és a legkisebb hallható szög összeillik-e a képlet szerint."
+          },
+          "half_swing": {
+            "title": "Fél rezgéssel odébb",
+            "setting": "1000 Hz-es állandó hang 45°-ról.",
+            "reads": "Hartmann és Macaulay szerint az 1000 Hz-es hang 45° fölött, vagyis 180° fölött a rossz oldalra vezet; az oldal 174,7°-ot ad.",
+            "why": "Az állandó hang időkülönbségét ellenőrzi a nehéz tartomány közepén. A forrás hátrébb ülő fülekkel is számol, ezért 5 % megengedett."
+          },
+          "doubled": {
+            "title": "Kétszeres nyomás",
+            "setting": "8000 Hz-es állandó hang 90°-ról, a közelebbi fül a madár felé néz.",
+            "reads": "Az érkező és a visszavert hullám: 1 + 1 = 2; az oldal 1,98-at ad.",
+            "why": "A magas hangok hangnyomását ellenőrzi. Levezetett: rövid hullámoknak a fej olyan, mint egy fal, és a fal előtt a nyomás kétszeres. 2 % megengedett.",
+            "step": "Kemény falnál a visszavert hullám az érkezővel egy ütemben és ugyanolyan erősen rezeg: p₀ + p₀ = 2 p₀. A fül pontosan a madár felé néz. A hullám 4,3 cm hosszú, a fej 17,5 cm széles: majdnem fal, ezért 1,98."
+          },
+          "turned": {
+            "title": "Amit a fordulat megváltoztat",
+            "setting": "A madár jobbra 40°-nál, a fej 20°-kal jobbra fordítva.",
+            "reads": "Elöl 20° a középtől, hátul 60° volna: 488,1 − 176,3 = 311,8 µs.",
+            "why": "Az oldal trükkjét ellenőrzi. Levezetett: a kattanás képlete, a fordulat után mindkét helyre alkalmazva.",
+            "step": "A középtől θ szögben érkező kattanás r/c · (θ + sin θ) idővel később ér a távolabbi fülhöz, ahol r/c = 255,1 µs. 20°-nál ez 176,3 µs, 60°-nál 488,1 µs."
+          }
+        }
+      },
+      "symbols": {
+        "locate_dt": "a közelebbi fül előnye",
+        "locate_a": "a fej sugara, 0,0875 m",
+        "locate_c": "a hang sebessége, 343 m/s",
+        "locate_delta": "a legkisebb hallható lépés oldalra",
+        "locate_dtmin": "a legkisebb hallható időkülönbség, 10 µs",
+        "locate_psi": "az előny egy rezgés részeként",
+        "locate_f": "hangmagasság",
+        "locate_p": "hangnyomás a közelebbi fülnél",
+        "locate_p0": "a hullám hangnyomása fej nélkül",
+        "locate_dts": "az előny a fordulat után, ha a madár elöl és ha hátul ül",
+        "locate_thetas": "szög a középtől a fordulat után, elöl és hátul"
+      }
+    }
+  }
+}

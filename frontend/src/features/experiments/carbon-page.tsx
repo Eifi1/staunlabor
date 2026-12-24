@@ -12,6 +12,7 @@ import { CarbonComputed, CarbonModel, CarbonTrick } from "./carbon-sections";
 import { datedOf, rounded, said, sampleOf, setupFrom, startOf, type Setup } from "./carbon-setup";
 import { CalendarChart, ClockView } from "./carbon-views";
 import { useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/carbon";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { IconAction, RestartButton, RunPauseButton } from "./play-controls";
@@ -40,6 +41,7 @@ export function CarbonPage() {
   return (
     <ExhibitFrame
       exhibit="carbon"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.carbon.at.found")}</p>

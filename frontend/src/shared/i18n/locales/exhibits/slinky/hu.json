@@ -1,0 +1,130 @@
+{
+  "experiments": {
+    "slinky": {
+      "at": {
+        "hang": "Egy slinky, hosszú fém csavarrugó, lóg egy kézből. A saját súlya 1,26 m-re húzza szét: fent a menetek messze állnak egymástól, lent egymáson fekszenek.",
+        "drop": "A kéz elengedi. A felső vége lezúdul, a menetek egymás után összezárulnak – az alsó vége pedig a levegőben marad, mintha senki sem engedte volna el. Csak amikor az összezárult menetek leérnek, esik le az egész slinky."
+      },
+      "view": "A slinky a kézben, oldalról, felső és alsó végével és tömegközéppontjával",
+      "play": {
+        "title": "A slinky elengedése",
+        "hint": "Engedje el, és nézze lassítva. Az egymáson fekvő menetek színesek; a szaggatott vonal mutatja, hol lógott az alsó vég, a nagyobb pont a tömegközéppontot. Alatta a felső vég, a tömegközéppont és az alsó vég magassága, ameddig az idő eljutott.",
+        "let_go": "Elengedés",
+        "hang": "Visszaakasztás",
+        "clock": "t = {{t}} s",
+        "top": "Felső vég",
+        "centre": "Tömegközéppont",
+        "bottom": "Alsó vég"
+      },
+      "figures": {
+        "length": "Lóg",
+        "closed": "Lent zárt menetek",
+        "waits": "Az alsó vég vár"
+      },
+      "chart": {
+        "height": "Magasság a kézhez képest",
+        "time": "Idő az elengedés óta",
+        "collapse": "t_c",
+        "stone": "A tömegközéppontnál elengedett kő"
+      },
+      "change": {
+        "title": "Az eszköz módosítása",
+        "hint": "Az egész slinky tömege és rugóállandója. A meneteit összetartó előfeszítés 0,24 N marad, zárt hossza 58 mm.",
+        "mass": "Tömeg",
+        "stiffness": "Rugóállandó"
+      },
+      "model": {
+        "intro": "A lógó slinky minden darabja mindannak a súlyát tartja, ami alatta lóg. Fent ez majdnem az egész slinky, ezért ott a menetek messze állnak egymástól; lefelé egyre kevesebb. Ahol az előfeszítés alá csökken – ennyi erő kell két menet szétválasztásához –, ott a menetek egymáson maradnak.",
+        "open": "A tömegnek eddig a hányadáig, felülről számolva, nyitottak a menetek: ott az alatta lévő súly az előfeszítésig csökkent. Ennek az oldalnak a slinkyjénél ez 89 %; lent körülbelül 10 menet fekszik egymáson.",
+        "length": "Eddig ér le a lógó slinky a kéz alá: zárva ℓ₁, ehhez jön a nyitott rész megnyúlása, fent a legnagyobb. Cross és Wheatland ezt adja (11) egyenletükként.",
+        "release": "Amikor a kéz elenged, először csak fent változik valami. A legfelső menet lecsapódik a következőre, a kettő együtt a harmadikra, és így tovább: zárt menetek frontja fut lefelé. Alatta minden úgy lóg, mint előtte, mert minden darabot a fölötte lévő pontosan úgy tart, mint addig.",
+        "collapse": "Hogy a front mikor ér le, Cross és Wheatland az impulzusból számolja ki: a zárt meneteknek minden pillanatban pontosan annyi impulzusuk van, amennyit az egész slinky súlya addig adott nekik. Ebből adódik (18) egyenletük.",
+        "centre": "A menetek között minden erő páronként kiegyenlíti egymást; kívülről csak a súly hat. Ezért a tömegközéppont az első pillanattól úgy esik, mint egy kő, (19) egyenlet.",
+        "left": "Amit a modell elhagy: a levegőt; a slinky bármilyen lengését vagy csavarodását; a kezet, amely itt azonnal és rántás nélkül enged el. Egy valódi slinky a front mögött néhány menetnyi szakaszon zárja a meneteit; itt a front olyan éles, amilyen rövidek a számítás darabjai."
+      },
+      "symbols": {
+        "m": "az egész slinky tömege",
+        "g": "a nehézségi gyorsulás",
+        "xi1": "a tömegnek a felülről számolt, nyitott menetes hányada",
+        "f1": "az előfeszítés: az erő, amely két menetet szétválaszt",
+        "XB": "milyen mélyen lóg az alsó vég a kéz alatt",
+        "l1": "a zárt slinky hossza",
+        "k": "az egész slinky rugóállandója nyitott menetekkel",
+        "tc": "az idő az elengedéstől addig, amíg a front leér",
+        "xS": "milyen mélyen van a tömegközéppont a kéz alatt",
+        "XS": "ugyanez lógva",
+        "t": "az elengedés óta eltelt idő",
+        "xi": "milyen mélyen van az i-edik tömegpont a kéz alatt",
+        "mi": "a tömege: egy darab, a két végén fél darab",
+        "Fi": "a húzóerő az i-edik darabban, az i − 1-edik és az i-edik pont között",
+        "di": "az i-edik darab hossza",
+        "n": "a darabok száma, 43",
+        "Pi": "az egymáson fekvő menetek nyomása az i-edik darabban",
+        "kc": "az érintkezés rugóállandója",
+        "cc": "az érintkezés csillapítása"
+      },
+      "sweet": {
+        "stone": "A slinky egészében úgy esik, mint egy kő. Abban a 0,27 s-ban, amíg az alsó vége vár, a tömegközéppontja 0,36 m-t esik, pontosan annyit, mint egy kő ugyanennyi idő alatt. A felső vég ezalatt 1,20 m-t esik, a zárt slinky hosszától eltekintve egészen le; az alsó semennyit.",
+        "wait": "{{tc}} s után éri el a front az alsó véget Cross és Wheatland képlete szerint; ennek az oldalnak a láncában {{chain}} s után kezd esni. A tömegközéppont addigra {{stone}} m-t esett.",
+        "heavier": "Nehezebben vagy puhábban a slinky hosszabban lóg, és az alsó vége tovább vár: t_c nő a tömeggel és csökken a rugóállandóval."
+      },
+      "computed": {
+        "chain": "A számítás a slinkyt 43, egyenként két menetes darabra bontja: 44 tömegpontból álló lánc. Mindegyik g-vel esik, a fölötte lévő darab felfelé, az alatta lévő lefelé húzza. Egy darab az f₁ előfeszítéssel húz, és tovább nyújtva méterenként n·k-val többel.",
+        "contact": "Ha két pont közelebb kerül egymáshoz, mint amilyen hosszúak a zárt menetek, egy merev rugó csillapítóval széttolja őket, összehúzni soha. A csillapító miatt az egymásnak csapódó menetek egymáson maradnak, mint egy valódi slinkyn. Nélküle úgy adnák tovább az ütést, mint a Newton-inga golyói, és az alsó vég már 0,19 s után esni kezdene.",
+        "step": "A Runge–Kutta-módszer oldja meg a 88 elsőrendű egyenletet: minden pont helyét és sebességét. A lépést a merev érintkezések szabják meg, nem a slinky: két egymáson fekvő menet egy rezgésének ötöde, ennek az oldalnak a slinkyjénél 82 µs, nagyjából 3300 lépés a lenti becsapódásig. Az oldal ugyanezekkel a lépésekkel számol."
+      }
+    },
+    "checks": {
+      "cases": {
+        "slinky": {
+          "collapse": {
+            "title": "Amíg a front leér",
+            "setting": "Az oldal slinkyje, Cross és Wheatland A slinkyje: 215,5 g, 0,69 N/m, zárva 58 mm, előfeszítés 0,24 N; elengedve.",
+            "reads": "A zárt menetek frontja t_c = √(m·ξ₁³/(3k)) után éri el a zárt alsó véget, (18) egyenlet.",
+            "why": "Az oldal láncát veti össze a zárt alakú megoldással: a képlet szerint 0,26928 s; a lánc alsó vége 0,26958 s után mozdult el egy mikrométert. A 0,11 % a 43 darabból és az érintkezésekből jön, amelyek kissé engednek; 0,5 % megengedett.",
+            "step": "Az első forrás t_c-t adja a nyitott menetes ξ₁ hányadra. A második szerint a menetek csak az f₁ előfeszítésnél nagyobb erőre válnak szét, és a lógó slinky nyugalomban van: minden darab az alatta lévő súlyt tartja. A menetek tehát ott zártak, ahol ez a súly f₁ alatt van: mg·(1 − ξ₁) = f₁, itt ξ₁ = 0,8864."
+          },
+          "measured": {
+            "title": "Ahogy mérték",
+            "setting": "Ugyanaz a slinky: tömeg, zárt hossz és menetszám a mérés szerint, k Cross és Wheatland esésre illesztett értéke, az előfeszítés úgy választva, hogy a mérés szerint 1,26 m hosszan lógjon.",
+            "reads": "Cross és Wheatland az A slinkyjükre 0,27 s-ot adnak a lenti becsapódásig.",
+            "why": "Valódi slinkyn ellenőrzi a modellt: 0,27 s számolva, 0,16 %-kal a táblázat értéke mellett. A táblázat két jegyet ad, vagyis ±0,005 s-ot; 2 % megengedett."
+          },
+          "still": {
+            "title": "Az alsó vég vár",
+            "setting": "Ugyanaz a slinky, elengedve; t_c kilenc tizedénél, 0,242 s után megállítva.",
+            "reads": "Az alsó vég csak akkor kezd esni, amikor a felülről jövő menetek elérik. Addig 0 mm-t mozdult.",
+            "why": "Azt ellenőrzi, hogy a láncban semmi sem fut lefelé gyorsabban a frontnál: 2968 lépés után az alsó vég csak kerekítési hibányit mozdult, 4·10⁻¹³ mm-t; egy nanométer megengedett.",
+            "step": "Az első forrás szerint az alsó vég csak akkor esik, amikor a felülről jövő menetek elérik; a második szerint ez t_c után van; a harmadik szerint ξ₁ az előfeszítésből adódik, mint az első esetben. 0,9·t_c-nél tehát a front még nem ért le."
+          },
+          "centre": {
+            "title": "A tömegközéppont úgy esik, mint egy kő",
+            "setting": "Ugyanaz a slinky, elengedve; 0,2 s után megállítva, mielőtt az alsó vég esni kezd.",
+            "reads": "A tömegközéppont az elengedéstől fogva a nehézségi gyorsulással esik: x_com(t) = X_com + ½gt², (19) egyenlet. 0,2 s alatt ez 196,1 mm.",
+            "why": "Azt ellenőrzi, hogy a darabok közötti és az érintkezésekben ható erők páronként kiegyenlítik egymást: 2449 lépés után a lánc tömegközéppontja 4·10⁻¹⁵ pontossággal pontosan ott van; 10⁻⁹ megengedett."
+          },
+          "hanging": {
+            "title": "Milyen hosszan lóg",
+            "setting": "Ugyanaz a slinky, lógva, még elengedés előtt.",
+            "reads": "Lógva a slinky X_B = ℓ₁ + mg·ξ₁²/(2k) mélyre ér a kéz alá, (11) egyenlet: fent erősen megnyúlva, lent zárva.",
+            "why": "A lógó láncot ellenőrzi, amelyből minden eset indul: a képlet szerint 1,26133 m, a láncban 1,26131 m. A 10⁻⁵ abból a darabból jön, amelyben a menetek kezdenek összeérni, és az érintkezésekből, amelyek kissé engednek; 10⁻⁴ megengedett.",
+            "step": "Mint az első esetben: ξ₁ az mg·(1 − ξ₁) = f₁ egyenletből."
+          }
+        }
+      },
+      "symbols": {
+        "slinky_tc": "az idő az elengedéstől addig, amíg a front leér",
+        "slinky_m": "a slinky tömege",
+        "slinky_xi1": "a tömeg nyitott menetes hányada",
+        "slinky_k": "az egész slinky rugóállandója",
+        "slinky_f1": "előfeszítés, az erő, amely két menetet szétválaszt",
+        "slinky_xB": "az alsó vég helye a kéz alatt",
+        "slinky_xcom": "a tömegközéppont helye a kéz alatt",
+        "slinky_Xcom": "ugyanez lógva",
+        "slinky_t": "az elengedés óta eltelt idő",
+        "slinky_XB": "a lógó slinky hossza",
+        "slinky_l1": "a zárt slinky hossza"
+      }
+    }
+  }
+}

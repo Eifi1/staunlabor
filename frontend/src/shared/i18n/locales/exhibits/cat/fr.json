@@ -1,0 +1,187 @@
+{
+  "experiments": {
+    "cat": {
+      "at": {
+        "cat": "On tient un chat à l’envers, le ventre en haut, et on le lâche. Au début il ne tourne pas, et en l’air il n’a rien sur quoi prendre appui. Pourtant il retombe sur ses pattes, déjà d’environ 51 cm de haut.",
+        "model": "Ici, il est fait de deux cylindres égaux, la moitié avant et la moitié arrière, reliés au milieu : l’articulation se plie, mais ne se tord pas. Le chat se plie et fait tourner le pli une fois autour de son corps, du ventre par le flanc jusqu’au dos et retour au ventre.",
+        "question": "Choisissez de combien il se plie, la finesse de ses moitiés, la vitesse à laquelle le pli fait le tour et la hauteur de chute, et lâchez-le : retombe-t-il sur ses pattes ? Et qu’est-ce qui tourne, au juste, quand rien ne doit tourner du tout ?"
+      },
+      "view_scene": "Le chat qui tombe, de côté et de face, avec le moment cinétique de ses deux moitiés",
+      "view_trick": "La rotation d’un tour en fonction du pli",
+      "scene": {
+        "side": "de côté",
+        "front": "de face, le long de sa ligne",
+        "weightless": "en apesanteur",
+        "height": "hauteur en cm",
+        "front_half": "avant",
+        "back_half": "arrière",
+        "sum": "moment cinétique total : 0",
+        "turn": "tourné de {{turn}}°"
+      },
+      "trick": {
+        "axis_b": "pli en °",
+        "axis_t": "rotation d’un tour en °",
+        "cat": "chat, 2 : 1",
+        "astronaut": "astronaute, 3 : 1",
+        "sphere": "α = 1",
+        "half": "demi-tour",
+        "now": "maintenant {{turn}}°",
+        "caption": "De combien un tour du pli fait tourner le corps, en fonction du pli : pour des moitiés deux fois plus longues qu’épaisses (le chat), trois fois (l’astronaute) et avec α = 1, dont la rotation est l’angle solide de leur cône. En tirets le demi-tour, le point le réglage actuel."
+      },
+      "play": {
+        "title": "Le lâcher",
+        "hint": "Lâchez le chat, de préférence au ralenti. Vous pouvez aussi changer le pli pendant le tour ; tout autre changement remet le chat au départ.",
+        "body": "Qui tourne",
+        "body_cat": "Chat",
+        "body_astronaut": "Astronaute",
+        "flip": "Pli pour 180°",
+        "bend": "Pli",
+        "bend_hint": "De combien le chat se plie au milieu ; 0° est droit. Pour le chat, un tour à 60° le fait tourner de 157,8°, à 67,3° d’exactement un demi-tour, à 90° déjà de 237,8°. Le repère : 60°.",
+        "slender": "Finesse des moitiés",
+        "slender_hint": "Combien de fois chaque moitié est plus longue qu’épaisse. Une moitié fine tourne facilement autour de son propre axe, et un tour fait tourner le corps davantage : le chat (2 : 1) a besoin d’un pli de 67,3° pour un demi-tour, l’astronaute (3 : 1) de 46,0° seulement. Les repères : 2 et 3.",
+        "round": "Durée d’un tour",
+        "round_hint": "Le temps que met le pli pour faire une fois le tour du corps. Cela ne change pas de combien le chat tourne, seulement le temps que cela prend et de combien il tombe entre-temps : 0,3 s demandent 44,1 cm, 0,5 s déjà 1,23 m. Le repère : 0,3 s.",
+        "drop": "Hauteur de chute",
+        "drop_hint": "De la main au sol. Gerathewohl et Stallings lâchaient leurs chats d’environ 20 pouces, 50,8 cm : ils touchent le sol après 0,322 s, et les plus âgés se retournaient chaque fois sur leurs pattes. Le repère : 50,8 cm.",
+        "caption": "À gauche, le chat de côté pendant sa chute, avec sa hauteur au-dessus du sol en centimètres ; la tête à l’avant, la queue à l’arrière. À droite, de face, le long de sa ligne : les pattes montrent où regarde le ventre, l’arc de combien il a tourné depuis qu’on l’a lâché, et les deux flèches le moment cinétique de la moitié avant et de la moitié arrière, égaux et opposés.",
+        "turn_tile": "Rotation d’un tour",
+        "flip_tile": "Pli pour 180°",
+        "space_tile": "Tour du pli dans l’espace",
+        "landed_tile": "Tourné à l’atterrissage",
+        "round_tile": "Tourné après le tour",
+        "land_tile": "Touche le sol après",
+        "drop_tile": "Chute pendant un tour",
+        "rounds_tile": "Tours pour 180°",
+        "alpha_tile": "α des moitiés",
+        "momentum_tile": "Plus grand moment cinétique d’une moitié",
+        "status": {
+          "ready": "À l’envers, le ventre en haut, à {{height}} cm du sol et plié de {{bend}}°. Lâchez-le.",
+          "ready_float": "En apesanteur, le ventre en haut et plié de {{bend}}°. Faites tourner le pli.",
+          "turning": "Le pli fait le tour du corps, {{round}}° sur 360° : tourné de {{turn}}°, et le moment cinétique reste nul.",
+          "falling": "Le tour est fini, tourné de {{turn}}° ; encore {{height}} cm jusqu’au sol.",
+          "feet": "Au sol après {{time}} s, tourné de {{turn}}° : sur ses pattes.",
+          "short": "Au sol après {{time}} s, tourné de {{turn}}° seulement : pas sur ses pattes. Plus de pli, ou un tour plus rapide.",
+          "over": "Au sol après {{time}} s, tourné de {{turn}}°, trop : pas sur ses pattes. Moins de pli.",
+          "floated": "Le tour est fini : tourné de {{turn}}° en tout. Lancez un autre tour, et il continue de tourner."
+        }
+      },
+      "model": {
+        "intro": "Le chat de Kane et Scher (1969), tel que Montgomery le calcule : deux cylindres égaux reliés là où leurs axes se rencontrent. L’articulation se plie d’un angle δ, dans une direction qui peut faire le tour du corps, mais elle ne se tord pas. Le moment cinétique est nul et le reste.",
+        "halves": "Chaque moitié est un cylindre plein de la moitié de la masse et de la moitié de la longueur. Elle tourne bien plus facilement autour de son propre axe qu’en travers ; le rapport α ne dépend que du nombre de fois qu’elle est plus longue qu’épaisse.",
+        "halves_numbers": "Le chat de la page : 4 kg et 46 cm de la tête à la naissance de la queue, chaque moitié 2 kg, 23 cm de long et 11,5 cm d’épaisseur. Ainsi α = 6/19 = 0,316, comme pour les cylindres d’Iwai : A = 0,00331 kg·m² et C = 0,0105 kg·m².",
+        "twist": "Pas de torsion : chaque moitié tourne autour de son propre axe aussi vite que l’autre, en sens inverse vue depuis son propre bout, comme deux boîtes de conserve qui roulent l’une sur l’autre par leurs couvercles.",
+        "connection": "Les milieux des deux moitiés restent sur la ligne du chat, seule l’articulation tourne autour ; c’est pourquoi le chat ne peut tourner qu’autour de cette ligne. Quand le pli avance de dρ autour du corps, il recule de Γ·dρ dans l’espace, et le corps tourne du reste, (1 − Γ)·dρ. Droit, Γ = 1 et rien ne tourne ; plus il est plié, plus Γ est petit. Un tour entier fait tourner le corps de Δ.",
+        "connection_numbers": "À 60°, Γ = 0,562 : pendant que le pli fait une fois le tour du corps, il tourne de 202,2° dans l’espace dans un sens, et le chat tourne de 157,8° dans l’autre. À 10° c’est 7,2°, à 30° 56,3°, à 90° déjà 237,8°.",
+        "flip": "Un demi-tour avec un seul tour exige Γ = ½. Montgomery donne le pli correspondant sous forme fermée ; la page le trouve par dichotomie.",
+        "flip_numbers": "Pour le chat, ψ₀ = 112,7°, l’angle entre les axes, soit un pli de 67,3° ; à 60° il lui faut 1,14 tour. L’astronaute, dont les moitiés sont trois fois plus longues qu’épaisses (α = 0,154), n’a besoin que de 46,0° et tourne déjà de 228,7° à 60° ; à 20° il tourne de 55,9° par tour et il lui faut 3,2 tours.",
+        "spheres": "Des moitiés 0,866 fois plus longues qu’épaisses ont α = 1, et un tour fait tourner le corps exactement de l’angle solide Ω du cône que chaque moitié décrit autour de la ligne : une phase géométrique. À 60° cela fait 48,2°, et un demi-tour demande 120°.",
+        "momentum": "Chaque moitié décrit un cône autour de la ligne et tourne en même temps autour de son propre axe. Le long de la ligne, ces deux parties s’annulent dans chaque moitié ; ce qui reste est dirigé selon le pli, vers lui pour la moitié avant, à l’opposé pour l’arrière.",
+        "momentum_numbers": "Pour le chat de la page, dans un tour de 0,3 s, au plus 0,142 kg·m²/s par moitié, au milieu du tour ; ensemble, nul à chaque instant.",
+        "fall": "Partant du repos, le chat tombe de la hauteur H en un temps t_H ; pendant un tour il tombe de H_T. Le tour commence quand on le lâche ; s’il n’est pas fini à l’atterrissage, le chat arrive à moitié retourné.",
+        "fall_numbers": "De 50,8 cm, il touche le sol après 0,322 s. Un tour de 0,3 s demande 44,1 cm et finit à temps : tourné de 157,8°, à 22,2° du demi-tour, sur ses pattes (la page admet 30°). Un tour de 0,5 s n’en est qu’à 121,3° à l’atterrissage ; en entier il faudrait 1,23 m. D’un mètre, il reste 0,452 s."
+      },
+      "symbols": {
+        "A": "moment d’inertie d’une moitié autour de son propre axe",
+        "C": "moment d’inertie d’une moitié en travers, par son milieu",
+        "m": "masse d’une moitié",
+        "r": "rayon d’une moitié",
+        "h": "longueur d’une moitié",
+        "alpha": "rapport des deux moments",
+        "lambda": "combien de fois une moitié est plus longue qu’épaisse",
+        "omega3": "rotation propre de la moitié avant et de la moitié arrière autour de leur axe, chacune comptée en partant de l’articulation",
+        "delta": "pli au milieu, 0° droit",
+        "rho": "de combien le pli a avancé autour du corps",
+        "beta": "où se trouve le pli dans l’espace, autour de la ligne",
+        "chi": "de combien le corps a tourné",
+        "Gamma": "part dont le pli recule dans l’espace (selon Montgomery)",
+        "Delta": "rotation du corps après un tour entier",
+        "delta180": "pli pour lequel un tour donne exactement un demi-tour",
+        "Omega": "angle solide du cône que décrit une moitié",
+        "L": "moment cinétique de la moitié avant et de la moitié arrière, chacun par rapport à son milieu",
+        "rhodot": "vitesse à laquelle le pli avance autour du corps",
+        "n": "direction du pli, en travers de la ligne",
+        "tH": "temps jusqu’à l’atterrissage",
+        "H": "hauteur de chute",
+        "g": "accélération de la chute libre, 9,80665 m/s²",
+        "HT": "de combien le chat tombe pendant un tour",
+        "T": "durée d’un tour",
+        "u": "part du tour écoulée, de 0 à 1"
+      },
+      "computed": {
+        "system": "Tout le modèle est une équation du premier ordre pour la rotation χ, entraînée par la forme : de combien le chat est plié, δ, et de combien le pli a avancé autour du corps, ρ, c’est la page qui le fixe ; la rotation en découle.",
+        "equation": "La page fait faire au pli un tour en T secondes, du repos au repos. La vitesse ne change pas de combien le chat tourne : le temps se simplifie.",
+        "solved": "On la résout par la méthode de Runge-Kutta par pas de 1 ms ; là où le tour finit, le pas est coupé. Si vous changez le pli au milieu d’un tour, chaque pas prend le pli de son instant, et la rotation suit le chemin qu’a pris la forme. Le navigateur fait les mêmes pas.",
+        "left_out": "Laissés de côté : les pattes, la tête et la queue. Les vrais chats replient les pattes avant et tendent les pattes arrière, tournent d’abord la moitié avant puis l’arrière, et se tordent la colonne ce faisant (Marey 1894 ; Essén et Nordmark calculent ce « pattes repliées, pattes tendues »). Ici les moitiés sont égales, rigides et ne peuvent pas se tordre. Laissés de côté aussi : l’air, et la façon dont les muscles font tourner le pli."
+      },
+      "sweet": {
+        "trick": "Ce qui tourne quand rien ne doit tourner : chaque moitié décrit un cône autour de la ligne, comme un cerceau de hula hoop autour des hanches, et cela seul donnerait un moment cinétique autour de la ligne. Pour qu’il reste nul, chaque moitié tourne en même temps autour de son propre axe en sens inverse, et autour de cet axe une moitié fine tourne facilement, donc beaucoup. Les pattes tournent avec elle. Après un tour le chat a retrouvé sa forme, mais il est tourné autrement.",
+        "numbers": "Plus les moitiés sont fines, moins le demi-tour demande de pli : le chat 67,3°, l’astronaute 46,0°, des moitiés avec α = 1 jusqu’à 120°."
+      }
+    },
+    "checks": {
+      "cases": {
+        "cat": {
+          "alpha": {
+            "title": "Les cylindres d’Iwai : α = 6/19",
+            "setting": "Les moitiés du chat de la page, deux fois plus longues qu’épaisses, comme les cylindres d’Iwai de rayon 1 et de longueur 4.",
+            "reads": "Iwai : deux cylindres identiques à symétrie axiale, I₃ = α·I₁, et il choisit I₁ = 19/12 et α = 6/19. Wikipedia : un cylindre plein a I_z = ½·m·r² et I_x = (1/12)·m·(3r² + h²).",
+            "why": "Vérifie l’α avec lequel la page calcule contre les deux moments à la main : ½ divisé par 19/12 = 1,5833 donne 0,3158."
+          },
+          "flip": {
+            "title": "Un tour, un demi-tour : 67,29°",
+            "setting": "Le chat de la page, plié de sorte qu’un tour le fasse tourner d’exactement 180°.",
+            "reads": "Montgomery : le long des méridiens ψ = constante, le chat tourne de χ = 2π·α·s/(c² + α·s²) ; pour χ = π, ψ₀ = 2·sin⁻¹((α ± √(1 − α + α²))/(α − 1)).",
+            "why": "Vérifie le pli que la page trouve par dichotomie contre la forme fermée de Montgomery : ψ₀ = 112,71°, soit un pli de 67,29°."
+          },
+          "round": {
+            "title": "Le tour du pli dans l’espace : 202,23°",
+            "setting": "Le chat de la page, plié de 60°, un tour en 0,3 s.",
+            "reads": "Montgomery : pendant que le pli fait une fois le tour du corps, la rotation est χ = 2π·α·s/(c² + α·s²), avec s = sin(ψ/2), c = cos(ψ/2) et ψ l’angle entre les axes.",
+            "why": "Vérifie de combien le pli a tourné dans l’espace pendant le calcul de la page, Runge-Kutta par pas de 1 ms, contre le méridien de Montgomery à la main : 202,23° ; le chat lui-même tourne des 157,77° restants en sens inverse."
+          },
+          "spheres": {
+            "title": "α = 1 : l’angle solide, 48,23°",
+            "setting": "Des moitiés 0,866 fois plus longues qu’épaisses, donc α = 1, pliées de 60°.",
+            "reads": "Montgomery : pour α = 1, Γ = sin(ψ/2)·dθ, la connexion de Levi-Civita sur la sphère.",
+            "why": "Vérifie la rotation que montre le calcul de la page après un tour contre 360°·(1 − cos 30°) = 48,23°, l’angle solide du cône de demi-ouverture 30°.",
+            "step": "Montgomery compte la rotation dans l’autre sens, comme 2π·sin(ψ/2) = 311,77° ; c’est la même position, un tour entier en moins. Avec sin(ψ/2) = cos(δ/2), il reste 2π·(1 − cos(δ/2)), l’angle solide d’un cône de demi-ouverture δ/2."
+          },
+          "zero": {
+            "title": "Les deux moitiés ensemble : aucun moment cinétique",
+            "setting": "Le chat de la page pendant son tour, à cinq instants.",
+            "reads": "Montgomery : le moment cinétique total est constant si le corps tombe librement et que l’air ne compte pas, et on le prend nul. Guyou (1894) : la somme des aires reste constamment nulle, bien que la somme algébrique des rotations soit positive.",
+            "why": "Vérifie le mouvement que dessine la page : calculé à partir de lui, moitié par moitié avec les moments du cylindre et les vitesses angulaires tirées de différences de 1 µs, le moment cinétique des deux moitiés ensemble est nul, à moins d’un dix-millionième de celui d’une moitié."
+          },
+          "drop": {
+            "title": "De 20 pouces : 0,3219 s",
+            "setting": "Le chat de la page, lâché de 20 pouces (50,8 cm).",
+            "reads": "Gerathewohl et Stallings lâchaient leurs chats à l’envers d’environ 20 pouces ; les plus âgés se retournaient aussitôt, sans exception. Wikipedia : le temps de chute sur une distance d est √(2d/g).",
+            "why": "Vérifie le temps de chute que montre la page contre √(2d/g) à la main : 0,3219 s ; le tour de la page de 0,3 s finit 22 ms avant."
+          }
+        }
+      },
+      "symbols": {
+        "cat_alpha": "rapport des moments d’inertie d’une moitié, autour de son propre axe et en travers",
+        "cat_Iz": "moment d’inertie autour de l’axe du cylindre",
+        "cat_Ix": "moment d’inertie en travers de l’axe, par le milieu",
+        "cat_m": "masse du cylindre",
+        "cat_r": "rayon du cylindre",
+        "cat_h": "longueur du cylindre",
+        "cat_delta": "pli au milieu, 0° droit",
+        "cat_psi0": "angle entre les axes pour un demi-tour",
+        "cat_chi": "rotation après un tour, comptée comme Montgomery la compte",
+        "cat_psi": "angle entre les deux axes, chacun partant de l’articulation",
+        "cat_turn": "rotation du chat après un tour",
+        "cat_L": "moment cinétique des deux moitiés par rapport au centre de masse",
+        "cat_R": "orientation de la moitié i, en matrice de rotation",
+        "cat_I": "moments d’inertie de la moitié i dans ses propres axes",
+        "cat_omega": "vitesse angulaire de la moitié i",
+        "cat_mi": "masse de la moitié i",
+        "cat_ri": "position du milieu de la moitié i",
+        "cat_vi": "vitesse du milieu de la moitié i",
+        "cat_t": "temps de chute",
+        "cat_d": "hauteur de chute"
+      }
+    }
+  }
+}

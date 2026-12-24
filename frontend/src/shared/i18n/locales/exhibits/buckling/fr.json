@@ -1,0 +1,174 @@
+{
+  "experiments": {
+    "buckling": {
+      "at": {
+        "ruler": "Une fine règle en acier se tient debout, serrée en bas, avec une petite coupelle à son extrémité supérieure. On y pose des poids, l’un après l’autre.",
+        "snap": "Rien ne se passe, rien ne se passe : la règle reste droite. Puis, à un poids, elle se courbe sur le côté, loin et d’un coup.",
+        "stiff": "Ce qu’elle porte ne dépend pas de la résistance de l’acier, mais de la raideur de la règle : de son épaisseur et de sa longueur."
+      },
+      "view": "La règle de profil avec les poids sur son extrémité supérieure ; on peut tirer les poids vers le bas pour en ajouter",
+      "ends": {
+        "clamped_free": "Encastrée, libre",
+        "pinned_pinned": "Articulée, articulée",
+        "clamped_clamped": "Encastrée, encastrée"
+      },
+      "play": {
+        "title": "Charger la règle",
+        "hint": "Tirez les poids vers le bas ou déplacez le curseur pour en ajouter, et choisissez comment les extrémités sont tenues. Une fois la règle flambée, « Pousser » l’envoie de l’autre côté.",
+        "ends": "Extrémités : bas, haut",
+        "load": "Poids en haut",
+        "load_hint": "Le poids posé sur l’extrémité supérieure. Une fois la règle flambée, une marque indique la charge critique.",
+        "mark": "Euler",
+        "push": "Pousser",
+        "unload": "Tout enlever",
+        "straight": "La règle est droite.",
+        "bowed": "La règle a flambé : elle dépasse de {{cm}} cm sur le côté.",
+        "caption": "Une règle en acier de {{length}} cm de long, {{width}} mm de large et {{thickness}} mm d’épaisseur, de profil ; en tirets, là où elle est droite. Tenue en haut, son extrémité descend dans un guide."
+      },
+      "figures": {
+        "critical": "Charge critique",
+        "ratio": "Part de la charge critique",
+        "sideways": "Sur le côté",
+        "drop": "Extrémité plus basse de"
+      },
+      "grid": {
+        "title": "La valeur propre sur une grille",
+        "hint": "La page coupe la règle en morceaux et trouve la charge critique comme la plus petite valeur propre d’une équation matricielle. Plus il y a de morceaux, plus on est près de la valeur d’Euler.",
+        "pieces": "Morceaux",
+        "pieces_hint": "En combien de morceaux la règle est coupée.",
+        "first": "Sur la grille",
+        "euler": "Selon Euler",
+        "gap": "Sous la valeur d’Euler de",
+        "second": "Deuxième valeur propre / première",
+        "chart_hint": "La charge critique de la grille en part de celle d’Euler, selon le nombre de morceaux.",
+        "chart_share": "Grille / Euler"
+      },
+      "change": {
+        "title": "Modifier la règle",
+        "hint": "L’acier reste (200 GPa) ; ses dimensions changent. En dessous, la charge critique pour chaque manière de la tenir.",
+        "length": "Longueur",
+        "length_hint": "La longueur libre au-dessus de l’encastrement.",
+        "width": "Largeur",
+        "width_hint": "En travers de la règle ; elle plie autour de son côté mince.",
+        "thickness": "Épaisseur",
+        "thickness_hint": "Le côté mince : il compte au cube.",
+        "moment": "Moment quadratique I",
+        "stiffness": "Rigidité EI"
+      },
+      "model": {
+        "intro": "Une règle droite sous une charge le long de son axe est en équilibre. La question est de savoir si une règle courbée peut l’être aussi. Courbée de w sur le côté, la charge la courbe davantage avec son bras de levier P·w ; la rigidité EI de la règle la redresse.",
+        "balance": "En dessous d’une certaine charge, la rigidité l’emporte quelle que soit la forme, et la règle droite est le seul équilibre. À cette charge, la charge critique d’Euler, une règle courbée est elle aussi en équilibre : la règle flambe.",
+        "euler": "La charge critique croît avec la rigidité et décroît avec le carré de la longueur qui plie.",
+        "factor": "La manière de tenir les extrémités fixe cette longueur : le coefficient de longueur effective K vaut 2 encastrée en bas et libre en haut, 1 articulée aux deux bouts, ½ encastrée aux deux. Ainsi la règle de 30 cm porte 596 g encastrée en bas, quatre fois plus articulée, 2,39 kg, et seize fois plus encastrée aux deux bouts, 9,54 kg.",
+        "moment": "La règle plie autour de son côté mince : son moment quadratique croît avec le cube de l’épaisseur. Deux fois plus épaisse, elle porte huit fois plus ; deux fois plus longue, un quart.",
+        "beyond": "Au-delà de la charge critique, la règle plie loin : l’élastique d’Euler, exacte pour toute flexion. À peine 2 % au-dessus de la charge critique, le haut de la règle encastrée dépasse de 7,5 cm sur le côté, incliné de 23° sur la verticale.",
+        "elastica": "De combien la charge dépasse la charge critique fixe de combien la règle tourne là où elle ne plie pas : à son extrémité supérieure libre, à ses articulations ou entre ses courbes."
+      },
+      "symbols": {
+        "p_cr": "charge critique",
+        "e": "module de Young, acier 200 GPa",
+        "i": "moment quadratique de la section",
+        "k_factor": "coefficient de longueur effective",
+        "l": "longueur de la règle",
+        "b": "largeur",
+        "h": "épaisseur",
+        "p": "charge sur l’extrémité supérieure",
+        "k_integral": "intégrale elliptique complète de première espèce",
+        "k_modulus": "module",
+        "alpha": "angle avec la charge là où la règle ne plie pas",
+        "w": "flexion latérale",
+        "x": "hauteur le long de la règle",
+        "ei": "rigidité en flexion",
+        "w_nodes": "les flexions aux nœuds de la grille",
+        "a_matrix": "matrice de flexion",
+        "b_matrix": "matrice de charge"
+      },
+      "computed": {
+        "system": "La flexion w d’une règle sous une charge le long de son axe obéit à une équation, avec des conditions à ses deux extrémités : ni flexion ni pente à un encastrement, ni flexion ni moment à une articulation, ni moment ni effort tranchant à une extrémité libre. Elle n’a de solution autre que w = 0 que pour certaines charges : ce sont ses valeurs propres, et la plus petite est la charge critique.",
+        "beam": "La rigidité de la règle contre sa flexion, et la charge qui fait de la flexion davantage de flexion.",
+        "grid": "La page coupe la règle en N morceaux. Chaque dérivée devient une différence entre nœuds voisins, et l’équation une équation matricielle pour les flexions aux nœuds :",
+        "matrix": "A de la flexion, B de la charge ; les charges P qui admettent une flexion w ≠ 0 sont les valeurs propres.",
+        "gap": "Combien de valeurs propres se trouvent sous une charge, l’élimination de A − P·B le compte : autant de pivots négatifs qu’elle en rencontre. Divisée par deux 64 fois, chaque valeur propre est fixée. La grille reste un peu sous la valeur d’Euler, et l’écart tombe au quart chaque fois que les morceaux doublent : un cinquième de pour cent avec 10 morceaux, 5 millionièmes avec 200, pour la règle encastrée en bas. Sa deuxième valeur propre est la forme suivante, avec une courbe de plus : neuf fois la charge encastrée en bas, quatre fois articulée aux deux bouts.",
+        "elastica": "Au-delà de la charge critique, la page dessine l’élastique à partir d’intégrales elliptiques, calculées dans votre navigateur avec les mêmes formules que le moteur de calcul de la page ; un test parcourt la même flexion par Runge–Kutta et arrive à la même extrémité supérieure.",
+        "left_out": "Laissé de côté : une règle jamais tout à fait droite et une charge jamais tout à fait centrée – une vraie règle commence à plier un peu avant la charge critique, et son défaut choisit le côté ; ici, c’est la page qui le choisit. Le poids propre de la règle, qui abaisse un peu la charge critique ; l’acier qui cède, de sorte qu’une règle très courbée reste tordue ; son raccourcissement en longueur. Acier de 200 GPa, 30 cm, 25 mm de large, 0,8 mm d’épaisseur."
+      },
+      "sweet": {
+        "straight": "Le truc : sous la charge critique, la règle ne plie pas du tout – pas un peu, pas du tout. Elle ne s’affaiblit pas à mesure que les poids s’empilent ; la forme droite est simplement son seul équilibre. À la charge critique, un second apparaît à côté, courbé, et le droit ne tient plus.",
+        "far": "Et l’équilibre courbé est tout de suite loin : 2 % au-dessus de la charge critique, le haut dépasse de 7,5 cm sur le côté, 10 % au-dessus de 15 cm, la moitié de la règle. C’est pourquoi la règle semble casser, alors qu’elle ne fait que plier.",
+        "chart_hint": "De combien la règle dépasse, selon le poids en haut : pas du tout jusqu’à la charge critique, puis d’un coup loin, d’un côté ou de l’autre.",
+        "right": "courbée à droite",
+        "left": "courbée à gauche",
+        "straight_line": "droite",
+        "sideways": "Sur le côté",
+        "stiff": "Ce qui décide n’est pas la résistance de l’acier, mais sa raideur : la charge critique croît avec le cube de l’épaisseur et décroît avec le carré de la longueur. Une règle deux fois moins épaisse porte un huitième."
+      }
+    },
+    "checks": {
+      "cases": {
+        "buckling": {
+          "clamped_free": {
+            "title": "Encastrée en bas, libre en haut",
+            "setting": "La règle de la page encastrée en bas, libre en haut ; la grille la plus fine, 200 morceaux.",
+            "reads": "La charge critique d’Euler avec le coefficient de longueur effective K = 2 : la règle plie comme la moitié d’une colonne articulée deux fois plus longue.",
+            "why": "Vérifie la valeur propre de la page face à celle d’Euler : 5,8487 N, 596 g ; la grille reste 5 millionièmes en dessous."
+          },
+          "pinned_pinned": {
+            "title": "Articulée aux deux bouts",
+            "setting": "La règle de la page articulée aux deux bouts ; 200 morceaux.",
+            "reads": "La charge critique d’Euler avec K = 1 : la règle plie en une demi-onde.",
+            "why": "Vérifie les conditions des articulations dans la grille : quatre fois la charge de la règle encastrée en bas, 23,395 N ; la grille 21 millionièmes en dessous."
+          },
+          "clamped_clamped": {
+            "title": "Encastrée aux deux bouts",
+            "setting": "La règle de la page encastrée aux deux bouts ; 200 morceaux.",
+            "reads": "La charge critique d’Euler avec K = 0,50 : entre ses deux points d’inflexion, seule la moitié de la règle plie comme une colonne articulée.",
+            "why": "Vérifie l’encastrement en haut, dans la grille un nœud miroir : seize fois la charge, 93,58 N ; la grille 82 millionièmes en dessous."
+          },
+          "grid": {
+            "title": "Dix morceaux, exactement",
+            "setting": "La règle de la page articulée aux deux bouts, coupée en 10 morceaux.",
+            "reads": "La différence seconde centrée sur une grille de n nœuds entre deux bouts fixés a pour plus petite valeur propre −4/h²·sin²(π/(2(n + 1))) ; avec des articulations, la charge critique de la grille vaut −EI fois celle-ci.",
+            "why": "Vérifie la grille elle-même, pas seulement sa limite : 23,2028 N, 0,82 % sous la valeur d’Euler, et la valeur propre de la page concorde jusqu’aux derniers chiffres.",
+            "step": "Les articulations maintiennent à zéro la flexion et sa courbure. La matrice de flexion est alors le carré de la matrice de la différence seconde, et la matrice de charge cette matrice elle-même ; les valeurs propres de A·w = P·B·w sont donc P = −EI·λ_j."
+          },
+          "second_mode": {
+            "title": "La deuxième forme : neuf fois",
+            "setting": "La règle de la page encastrée en bas, libre en haut ; 200 morceaux.",
+            "reads": "La dérivée seconde avec une pente nulle à un bout et une valeur nulle à l’autre a pour valeurs propres −(2j − 1)²π²/(4L²) : la deuxième vaut neuf fois la première.",
+            "why": "Vérifie la deuxième valeur propre de la grille, la forme avec une courbe de plus : 8,9996 fois la première, neuf à mesure que les morceaux se multiplient.",
+            "step": "Pour la règle encastrée en bas et libre en haut, sa flexion mesurée depuis l’extrémité supérieure, u = δ − w, obéit à EI·u'' + P·u = 0 avec u' = 0 à l’encastrement et u = 0 en haut : le cas mixte de la source, avec P_j = EI·(2j − 1)²π²/(4L²)."
+          },
+          "elastica": {
+            "title": "Le haut à angle droit",
+            "setting": "La règle de la page encastrée en bas, chargée jusqu’à ce que son extrémité supérieure soit à angle droit : 1,393 fois la charge critique, 831 g.",
+            "reads": "Sur l’élastique, la courbure vaut 2√m·cn(s, m) le long de l’arc, mesuré en √(EI/P) : elle s’annule d’abord en s = K(m), l’extrémité libre, où sin(θ/2) = √m ; la distance latérale y y est passée de −2√m à 0.",
+            "why": "Vérifie la règle courbée de la page, pas seulement l’endroit où elle commence à flamber : l’extrémité supérieure dépasse de 22,88 cm, face à 2√m·L/K(m) avec K(m) sommée à la main.",
+            "step": "La source écrit l’élastique en longueur d’arc fois √(P/EI). L’extrémité libre est là où la courbure s’annule d’abord, s = K(m), donc L·√(P/EI) = K(m) ; avec m = ½, l’extrémité tourne de 90° et dépasse de 2√m·L/K(m)."
+          }
+        }
+      },
+      "symbols": {
+        "buckling_force": "force critique sur la colonne",
+        "buckling_youngs": "module de Young, 200 GPa",
+        "buckling_moment": "moment quadratique de la section",
+        "buckling_factor": "coefficient de longueur effective",
+        "buckling_length": "longueur de la règle, 30 cm",
+        "buckling_width": "largeur, 25 mm",
+        "buckling_thickness": "épaisseur, 0,8 mm",
+        "buckling_grid_load": "charge critique de la grille",
+        "buckling_eigen": "plus petite valeur propre de la différence seconde",
+        "buckling_spacing": "longueur d’un morceau",
+        "buckling_nodes": "nœuds qui bougent",
+        "buckling_pieces": "morceaux",
+        "buckling_stiffness": "rigidité en flexion",
+        "buckling_mode_load": "charge de la j-ième forme",
+        "buckling_mode": "numéro de la forme",
+        "buckling_load": "charge sur l’extrémité supérieure",
+        "buckling_integral": "intégrale elliptique complète de première espèce",
+        "buckling_parameter": "paramètre, le carré du module",
+        "buckling_reach": "de combien l’extrémité supérieure dépasse",
+        "buckling_angle": "angle de l’extrémité supérieure avec la charge"
+      }
+    }
+  }
+}

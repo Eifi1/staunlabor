@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "muscle": {
+      "at": {
+        "muscle": "Egy izom zsinórt húz, és ezzel súlyt emel. A könnyű felröppen, a nehéz vánszorog, a túl nehéz pedig meg sem mozdul.",
+        "puzzle": "A teljesítmény erő szorozva sebességgel. Súly nélkül az izomnak nem kell erő, a legnehezebb súlynak pedig nincs sebessége. Mindkétszer nulla a teljesítmény. Hol a legnagyobb a kettő között?",
+        "you": "Itt egy béka izma emel, amelyet A. V. Hill fiziológus írt le 1938-ban. Válasszon egy súlyt, és emelje fel. A két peremű kerék úgy működik, mint a kerékpár váltója."
+      },
+      "view_scene": "Balra egy izom lefelé húz egy zsinórt egy keréken át, jobbra egy másik zsinóron emelkedik a súly",
+      "view_curves": "Fent az izom sebessége csökken a húzással, lent a teljesítmény a csúcsig nő, majd visszaesik nullára",
+      "view_gears": "A teljesítmény a súly függvényében öt áttételnél: öt egyforma domb egymás mellett",
+      "scene": {
+        "time": "Idő",
+        "pull": "Húzás az izmon",
+        "shortens": "Az izom sebessége",
+        "weight": "Súly",
+        "rises": "emelkedik",
+        "power": "Teljesítmény"
+      },
+      "chart": {
+        "axis_speed": "az izom sebessége, cm/s",
+        "axis_power": "teljesítmény, mW",
+        "axis_pull": "húzás az izmon, g",
+        "axis_share": "a legnagyobb teljesítmény hány %-a",
+        "axis_weight": "súly, g",
+        "curves_caption": "Pontok: a beállított súly. Körök: Hill mérései, az ő görbületénél láthatók. Árnyékolva: a legnagyobb teljesítmény legalább kilenc tizede."
+      },
+      "play": {
+        "title": "Emelés",
+        "lift": "Emelés",
+        "hint": "Nyomja meg az „Emelés” gombot, és hasonlítson össze egy könnyű és egy nehéz súlyt.",
+        "caption": "Az idő valós, az izom erősen nagyított, a súly nem méretarányos. A sáv akkor van tele, amikor ez az izom a legnagyobb teljesítményét adja.",
+        "take_weight": "Legjobb súly",
+        "take_gear": "Legjobb áttétel",
+        "weight": "Súly",
+        "weight_hint": "A jobb oldali zsinóron függő tömeg.",
+        "gear": "Áttétel",
+        "gear_hint": "A súly útja osztva az izom útjával. 1 alatt a súly gyengébben húzza az izmot, és lassabban emelkedik, mint ahogy az rövidül; 1 fölött fordítva.",
+        "ratio": "Görbület a/F₀",
+        "ratio_hint": "Minél kisebb az érték, annál mélyebben ível Hill görbéje. Az ő táblázata 0,15-től 0,35-ig tart.",
+        "power": "Teljesítmény",
+        "share": "A csúcs hányada",
+        "share_note": "amit ez az izom elér",
+        "time": "Időtartam",
+        "never": "nem mozdul",
+        "rise": "A súly emelkedése",
+        "work": "Munka emelésenként",
+        "best_weight": "Legjobb súly",
+        "best_gear": "Legjobb áttétel",
+        "status": {
+          "stuck": "{{hold}} g-tól az izom már semmit sem emel, és itt {{pull}} g húzza. A súly nem mozdul.",
+          "best": "Pont jó: {{time}} s alatt fent van, a legnagyobb teljesítmény {{share}}%-ával.",
+          "light": "Túl könnyű a csúcshoz: {{time}} s alatt fent van, a legnagyobb teljesítmény {{share}}%-ával.",
+          "heavy": "Túl nehéz a csúcshoz: csak {{time}} s után van fent, a legnagyobb teljesítmény {{share}}%-ával."
+        }
+      },
+      "model": {
+        "intro": "A modell az a görbe, amelyet Hill 1938-ban közölt. Békaizmokat ingerelt elektromosan, és megmérte, milyen gyorsan rövidülnek különböző súlyok alatt. Az erők itt, ahogy nála is, grammban állnak: 1 g az az erő, amellyel egy gramm lefelé húz.",
+        "hill": "Minél erősebb a húzás, annál lassabban rövidül az izom. A görbe hiperbola.",
+        "hill_numbers": "Az itteni izom 38 mm hosszú, és 0 °C-os sóoldatban volt. Hill egyenlete szerint legfeljebb 70,7 g-ot tart meg, és súly nélkül 5,1 cm/s-mal rövidül. Hét mért pontja, a nyomtatott ábráról leolvasva, legfeljebb 0,15 cm/s-ra van a görbétől. A legnehezebb súlynál, 66 g-nál, az izom már szinte állt; 70,7 g a görbe vége.",
+        "power": "A teljesítmény a húzás szorozva a sebességgel.",
+        "power_numbers": "5 g 0,16 s alatt fent van, az izom mégis csak a legnagyobb teljesítményének 57%-át éri el. 60 g-hoz 3,8 s kell, és már csak 29% marad. Egy emelés munkája 60 g-nál mégis nagyobb, mint 5 g-nál. Csak sokkal tovább tart.",
+        "best": "Ennél a húzásnál a legnagyobb a teljesítmény. Csak attól függ, mennyit bír megtartani az izom, és mennyire görbült a görbéje.",
+        "best_numbers": "Itt ez 20,6 g és 3,0 mW. Békaizmokra Hill a/F₀ = 0,25-öt ad meg szokásos értékként; ekkor a legjobb pont F₀ 31%-ánál van. Minél egyenesebb a görbe, annál közelebb kerül a feléhez.",
+        "gear": "A két zsinór ugyanannak a keréknek két peremén fut. Ha a súly pereme feleakkora, csak a súly fele húzza az izmot, és fele olyan gyorsan emelkedik, mint ahogy az izom rövidül.",
+        "gear_numbers": "A teljesítmény közben ugyanaz marad, mert a modellben a kerék súrlódás nélkül forog.",
+        "real": "A valódi izom csak nagyjából követi a hiperbolát; nagyon kis és nagyon nagy húzásnál eltér tőle. Ha F₀-nál több húzza, megnyúlik, ezt a modell nem mutatja. A testben emelők, inak és fáradás is hozzájön."
+      },
+      "symbols": {
+        "F": "húzás az izmon",
+        "v": "az izom rövidülésének sebessége",
+        "F0": "a legnagyobb húzás, amelyet az izom megtart",
+        "a": "az izom állandója, egy erő",
+        "b": "az izom állandója, egy sebesség",
+        "P": "teljesítmény (1 g szorozva 1 cm/s-mal 0,098 mW)",
+        "best": "a legnagyobb teljesítményhez tartozó húzás",
+        "i": "áttétel: a súly útja osztva az izom útjával",
+        "W": "súly",
+        "u": "a súly emelkedésének sebessége",
+        "t": "az emelés időtartama",
+        "s": "az izom rövidülése"
+      },
+      "computed": {
+        "closed": "A modellben a súly az elejétől a végéig egyforma gyorsan emelkedik. Ezért elegendők a képletek, nem kell lépésenként számolni.",
+        "speed": "Hill egyenlete a sebességre rendezve. Az időtartam az izom útja osztva a sebességével.",
+        "fit": "A számok Hill 12. ábrájából valók: a = 14,35 g, b = 1,03 cm/s és 5,6 mm út. Az egyenletéből a/F₀ = 0,20 adódik; ott 0,22 áll, magyarázat nélkül. A csúszka csak a görbületet változtatja. F₀ és a súly nélküli sebesség ugyanaz marad.",
+        "left_out": "Kimarad a súly tehetetlensége, az ín nyúlása, a fáradás, és az, hogy az izom a hosszától függően más erővel húz."
+      },
+      "sweet": {
+        "thirds": "Ez az izom akkor adja a legnagyobb teljesítményt, ha a megtartható legnagyobb húzás 29%-a hat rá. Ekkor a legnagyobb sebességének 29%-ával rövidül; Hill görbéjénél a két hányad mindig egyenlő. Nem kell pontosan eltalálni: 12 és 32 g között legalább a csúcs kilenc tizede megvan.",
+        "gears": "És ha a súly nem megfelelő? Akkor segít az áttétel. Egyedül ez az izom 150 g-ot fel sem tud emelni. Körülbelül 0,14-es áttételnél már csak 20,6 g húzza, és újra a legnagyobb teljesítményét adja. Cserébe a súly csak 0,8 mm-t emelkedik, miközben az izom 5,6 mm-t rövidül.",
+        "caption": "Öt áttétel, mindegyik fele az előzőnek. A domb ugyanaz marad, csak a nehezebb súlyok felé tolódik. 10 és 165 g között mindig van olyan, amellyel az izom a legnagyobb teljesítményének legalább 95%-át adja (szaggatott vonal).",
+        "bicycle": "Erre valók a kerékpár fokozatai is: az emelkedőt és a szelet olyan húzássá alakítják, amelynél a lábak nagy teljesítményt adnak. A láb azonban nem egyetlen izom. Mért sprintekben a pedálra ható erő szinte egyenes vonalban csökken a sebességgel, és a teljesítmény a legnagyobb erő fele körül a legnagyobb. Hogy hogyan lehet sokáig fáradás nélkül tekerni, arról ez a modell nem szól.",
+        "near": "Lásd még:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "muscle": {
+          "usual": {
+            "title": "Hill szokásos izma: 0,31",
+            "setting": "Görbület 0,25, áttétel 1, legjobb súly.",
+            "reads": "A legjobb súly az izom által megtartott legnagyobb húzás hányadaként.",
+            "why": "A legjobb pontot Hill saját számával veti össze. Ő két jegyre kerekít, az oldal 0,309-et ad."
+          },
+          "table": {
+            "title": "Hill táblázatának legkevésbé görbült esete: 0,34",
+            "setting": "Görbület 0,35, áttétel 1, legjobb súly.",
+            "reads": "A legjobb súly az izom által megtartott legnagyobb húzás hányadaként.",
+            "why": "A táblázat végét ellenőrzi, amelyben Hill öt görbületre adja meg a legjobb pontot. Az oldal 0,337-et ad."
+          },
+          "forty": {
+            "title": "40 g a nyomtatott egyenlet szerint: 0,58 cm/s",
+            "setting": "Súly 40 g, áttétel 1, Hill izma.",
+            "reads": "Hill egyenlete a sebességre rendezve.",
+            "why": "A sebességet az ábraaláírás számaival ellenőrzi. Kézzel: 87,6/(40 + 14,35) − 1,03 = 0,58 cm/s."
+          },
+          "circle": {
+            "title": "Egy mért pont: 1,82 cm/s 16,1 g-nál",
+            "setting": "Súly 16,1 g, áttétel 1, Hill izma.",
+            "reads": "Hill egyenlete a sebességre rendezve.",
+            "why": "A görbét egy méréssel veti össze. A pont Hill nyomtatott ábrájáról van leolvasva, ezért 5% az eltérés megengedett mértéke. Az oldal 1,85 cm/s-ot ad."
+          },
+          "review": {
+            "title": "Egy 2013-as áttekintés: körülbelül 0,3",
+            "setting": "Hill izma, áttétel 1, legjobb súly.",
+            "reads": "A legjobb súly az izom által megtartott legnagyobb húzás hányadaként.",
+            "why": "Ennek az izomnak a legjobb pontját egy Hill egyenletéről szóló áttekintő cikk ökölszabályával veti össze. Az oldal 0,291-et ad; a szabálynak csak egy jegye van, ezért 5% az eltérés megengedett mértéke."
+          },
+          "gear": {
+            "title": "150 g a legjobb áttétellel: 2,98 mW",
+            "setting": "Súly 150 g, legjobb áttétel, Hill izma.",
+            "reads": "A legnagyobb teljesítmény egyetlen képletben, a legjobb súly ismerete nélkül.",
+            "why": "Azt ellenőrzi, hogy az áttétel a túl nehéz súlyt is teljes teljesítménnyel emeli. A képlet Hill egyenletéből levezetett.",
+            "step": "A forrás a legnagyobb teljesítményhez tartozó terhet adja meg. Hill egyenletébe írva maga a teljesítmény b·(√(P₀ + a) − √a)² lesz. A legjobb áttétel minden súlyt erre a teherre hoz."
+          }
+        }
+      },
+      "symbols": {
+        "muscle_best": "a legnagyobb teljesítményhez tartozó húzás",
+        "muscle_F0": "a legnagyobb húzás, amelyet az izom megtart",
+        "muscle_a": "az izom állandója, egy erő",
+        "muscle_b": "az izom állandója, egy sebesség",
+        "muscle_v": "az izom rövidülésének sebessége",
+        "muscle_F": "húzás az izmon",
+        "muscle_top": "legnagyobb teljesítmény (1 g szorozva 1 cm/s-mal 0,098 mW)"
+      }
+    }
+  }
+}

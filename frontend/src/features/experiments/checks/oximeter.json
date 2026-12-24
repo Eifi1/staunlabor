@@ -1,0 +1,160 @@
+[
+ {
+  "key": "swing",
+  "unit": "%",
+  "expected": 1.71171813953,
+  "measured": 1.71140975749,
+  "deviation": 0.000180159359947,
+  "tolerance": 0.001,
+  "derived": false,
+  "setting": {
+   "saturation": 1.0,
+   "layer_mm": 0.1,
+   "red_through": 0.02,
+   "veins": 0.0,
+   "reads": "calibration"
+  },
+  "sources": [
+   {
+    "cite": "S. Prahl, “Tabulated Molar Extinction Coefficient for Hemoglobin in Water”, Oregon Medical Laser Center, 1998",
+    "url": "https://omlc.org/spectra/hemoglobin/summary.html",
+    "quote": "µa = (2.303) e (x g/liter)/(64,500 g Hb/mole) where x is the number of grams per liter. A typical value of x for whole blood is x=150 g Hb/liter. … 660 319.6 3226.56 … 940 1214 693.44"
+   }
+  ]
+ },
+ {
+  "key": "full",
+  "unit": "",
+  "expected": 0.4,
+  "measured": 0.405018375364,
+  "deviation": 0.0125459384108,
+  "tolerance": 0.02,
+  "derived": false,
+  "setting": {
+   "saturation": 1.0,
+   "layer_mm": 0.1,
+   "red_through": 0.02,
+   "veins": 0.0,
+   "reads": "calibration"
+  },
+  "sources": [
+   {
+    "cite": "G. Blaney, A. Sassaroli, S. Fantini, “Critical analysis of the relationship between arterial saturation and the ratio-of-ratios used in pulse oximetry”, J. Biomed. Opt. 29, S33313 (2024)",
+    "url": "https://doi.org/10.1117/1.JBO.29.S3.S33313",
+    "quote": "However, to give an example range of values, R may vary between ∼0.4 and 1.4 when we focus on the range of 1.0 to 0.7 for SaO2 using 660 and 940 nm."
+   },
+   {
+    "cite": "S. Prahl, “Tabulated Molar Extinction Coefficient for Hemoglobin in Water”, Oregon Medical Laser Center, 1998",
+    "url": "https://omlc.org/spectra/hemoglobin/summary.html",
+    "quote": "µa = (2.303) e (x g/liter)/(64,500 g Hb/mole) where x is the number of grams per liter. A typical value of x for whole blood is x=150 g Hb/liter. … 660 319.6 3226.56 … 940 1214 693.44"
+   }
+  ]
+ },
+ {
+  "key": "even",
+  "unit": "%",
+  "expected": 85.0,
+  "measured": 85.5330315247,
+  "deviation": 0.00627095911461,
+  "tolerance": 0.01,
+  "derived": false,
+  "setting": {
+   "saturation": 0.855,
+   "layer_mm": 0.1,
+   "red_through": 0.02,
+   "veins": 0.0,
+   "reads": "calibration"
+  },
+  "sources": [
+   {
+    "cite": "G. Blaney, A. Sassaroli, S. Fantini, J. Biomed. Opt. 29, S33313 (2024), eq. 25",
+    "url": "https://doi.org/10.1117/1.JBO.29.S3.S33313",
+    "quote": "If we assume ⟨ℓΔV(a)⟩IR/⟨ℓΔV(a)⟩Red = 0.65, then α = 1.08 and β = −0.23, so that Eq. (22) becomes SaO2 ≈ 1.08 − 0.23 R"
+   }
+  ]
+ },
+ {
+  "key": "dark",
+  "unit": "%",
+  "expected": 97.9290744736,
+  "measured": 97.9290744736,
+  "deviation": 1.45113744734e-16,
+  "tolerance": 1e-06,
+  "derived": false,
+  "setting": {
+   "saturation": 0.98,
+   "layer_mm": 0.1,
+   "red_through": 0.0001,
+   "veins": 0.0,
+   "reads": "calibration"
+  },
+  "sources": [
+   {
+    "cite": "G. Blaney, A. Sassaroli, S. Fantini, J. Biomed. Opt. 29, S33313 (2024), eq. 26",
+    "url": "https://doi.org/10.1117/1.JBO.29.S3.S33313",
+    "quote": "SaO2 ≈ 1.10 − 0.25 R. Aside from the TIDA-00301 reference design, this equation is also widely used in the pulse oximetry literature"
+   },
+   {
+    "cite": "S. Prahl, “Tabulated Molar Extinction Coefficient for Hemoglobin in Water”, Oregon Medical Laser Center, 1998",
+    "url": "https://omlc.org/spectra/hemoglobin/summary.html",
+    "quote": "µa = (2.303) e (x g/liter)/(64,500 g Hb/mole) where x is the number of grams per liter. A typical value of x for whole blood is x=150 g Hb/liter. … 660 319.6 3226.56 … 940 1214 693.44"
+   }
+  ]
+ },
+ {
+  "key": "law",
+  "unit": "%",
+  "expected": 91.5599003398,
+  "measured": 91.5599003398,
+  "deviation": 1.55208280726e-16,
+  "tolerance": 1e-06,
+  "derived": true,
+  "setting": {
+   "saturation": 0.98,
+   "layer_mm": 0.1,
+   "red_through": 0.02,
+   "veins": 0.0,
+   "reads": "law"
+  },
+  "sources": [
+   {
+    "cite": "O. Yossef Hay and others, “Pulse Oximetry with Two Infrared Wavelengths without Calibration in Extracted Arterial Blood”, Sensors 18, 3457 (2018), eq. 2",
+    "url": "https://doi.org/10.3390/s18103457",
+    "quote": "Utilizing the Beer–Lambert equation, the measured parameter R and the physiological parameter SaO2 are related through Equation (2): SaO2 = (εD1 − R εD2) / (R (εO2 − εD2) + (εD1 − εO1))"
+   },
+   {
+    "cite": "G. Blaney, A. Sassaroli, S. Fantini, J. Biomed. Opt. 29, S33313 (2024), eq. 25",
+    "url": "https://doi.org/10.1117/1.JBO.29.S3.S33313",
+    "quote": "If we assume ⟨ℓΔV(a)⟩IR/⟨ℓΔV(a)⟩Red = 0.65, then α = 1.08 and β = −0.23, so that Eq. (22) becomes SaO2 ≈ 1.08 − 0.23 R"
+   }
+  ]
+ },
+ {
+  "key": "veins",
+  "unit": "%",
+  "expected": 87.6740652512,
+  "measured": 87.6740652512,
+  "deviation": 0.0,
+  "tolerance": 1e-06,
+  "derived": true,
+  "setting": {
+   "saturation": 0.98,
+   "layer_mm": 0.1,
+   "red_through": 0.02,
+   "veins": 0.4,
+   "reads": "calibration"
+  },
+  "sources": [
+   {
+    "cite": "V. Quaresima, M. Ferrari, F. Scholkmann, “Ninety years of pulse oximetry”, J. Biomed. Opt. 29, S33307 (2024)",
+    "url": "https://doi.org/10.1117/1.JBO.29.S3.S33307",
+    "quote": "The method does not rely on the assumption made by conventional PO that arterial blood is the sole pulsatile component that absorbs light in the tissue under investigation."
+   },
+   {
+    "cite": "G. Blaney, A. Sassaroli, S. Fantini, J. Biomed. Opt. 29, S33313 (2024), eq. 26",
+    "url": "https://doi.org/10.1117/1.JBO.29.S3.S33313",
+    "quote": "SaO2 ≈ 1.10 − 0.25 R. Aside from the TIDA-00301 reference design, this equation is also widely used in the pulse oximetry literature"
+   }
+  ]
+ }
+]

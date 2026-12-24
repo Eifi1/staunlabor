@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "stirling": {
+      "at": {
+        "engine": "Egy csésze forró vízen lapos motor áll: két kerek fémlap egymás fölött, köztük levegő, fölöttük nagy lendkerék. Egy idő után a lendkerék forogni kezd, néha csak egy kis lökés után, és forog tovább, amíg a víz meleg.",
+        "inside": "Az alsó lap felveszi a csésze melegét, a felső olyan meleg marad, mint a terem. Köztük egy könnyű habanyag kiszorító tolja a levegőt fel és le, hol a meleg, hol a hideg laphoz. A fedélben egy kis dugattyú hajtja forgattyún át a lendkereket.",
+        "ice": "Állítsa a motort jégre: ott is jár – csak a másik irányba."
+      },
+      "view": "A Stirling-motor egy {{plate}} °C-os alátéten",
+      "play": {
+        "title": "A motor a csészén",
+        "hint": "Állítsa be, milyen meleg van a motor alatt, a jégtől a forró vízig, és lökje meg a lendkereket egyik vagy másik irányba. A „Megállítás” megfogja; hogy magától újraindul-e, attól függ, hol áll meg.",
+        "push_clockwise": "Lökés az óramutató irányába",
+        "push_anticlockwise": "Lökés az óramutatóval szemben",
+        "hold": "Megállítás",
+        "caption": "Balra a motor oldalról, a lendkerék elölről, fölötte a {{room}} °C-os terem. Jobbra a levegő nyomása a térfogata függvényében: a hurok területe egy fordulat munkája; szaggatottan az ideális Stirling-körfolyamat, pontozva a terem nyomása.",
+        "loop_view": "Nyomás a térfogat függvényében; a hurok {{work}} mJ-t zár be fordulatonként",
+        "volume": "Térfogat",
+        "pressure": "Nyomás",
+        "clockwise": "A lendkerék az óramutató irányába forog, percenként {{rpm}} fordulattal.",
+        "anticlockwise": "A lendkerék az óramutatóval szemben forog, percenként {{rpm}} fordulattal.",
+        "still": "A lendkerék áll.",
+        "warmer": "Az alátét melegebb a teremnél: az óramutató irányába a levegő munkát ad le.",
+        "colder": "Az alátét hidegebb a teremnél: az óramutatóval szemben a levegő munkát ad le.",
+        "same": "Az alátét ugyanolyan meleg, mint a terem: a levegő nem ad le munkát.",
+        "plate": "Hőmérséklet a motor alatt",
+        "plate_hint": "Az alsó lap azonnal felveszi; a felső a terem 20 °C-án marad.",
+        "marks": {
+          "ice": "Jég",
+          "hand": "Kéz",
+          "water": "Forró víz"
+        }
+      },
+      "figures": {
+        "speed": "Fordulatszám",
+        "rpm": "1/perc",
+        "work": "Munka fordulatonként",
+        "steady": "Tartós fordulatszám",
+        "carnot": "Carnot-határ",
+        "ideal": "Ideális Stirling-körfolyamat",
+        "power": "Tartós teljesítmény"
+      },
+      "change": {
+        "title": "A motor megváltoztatása",
+        "hint": "Mennyivel késik a dugattyú a kiszorítóhoz képest, mennyit mozog, mennyi levegő marad a kiszorító mellett, és mennyire súrlódnak a csapágyak és a dugattyú. A motor alatti hőmérséklet marad, ahogy fent beállította.",
+        "phase": "Dugattyú a kiszorító mögött",
+        "phase_hint": "Egy negyed fordulat, 90°, adja a legtöbb munkát; 30° vagy 150° a felét, 0° és 180° semmit.",
+        "stroke": "A dugattyú lökete",
+        "stroke_hint": "Kétszeres löket, majdnem kétszeres munka fordulatonként.",
+        "clearance": "Levegő a kiszorító fölött és alatt",
+        "clearance_hint": "Ezt a levegőt csak ide-oda tolja, és tompítja a nyomás váltakozását: nélküle 46,3 mJ fordulatonként, 3 mm-rel 26,8 mJ.",
+        "friction": "A csapágyak és a dugattyú súrlódása",
+        "friction_hint": "A motor csak akkor jár tovább, ha egy fordulat munkája fedezi ezt a súrlódást.",
+        "volumes": "A kiszorító {{displacer}} cm³ levegőt mozgat, a dugattyú {{piston}} cm³-t; a kiszorító fölött és alatt is {{dead}} cm³ marad.",
+        "starts": "A motor tovább jár, ha alatta hidegebb van {{below}} °C-nál vagy melegebb {{above}} °C-nál.",
+        "never": "−40 és 150 °C között a munka sehol sem fedezi a súrlódást: a motor áll."
+      },
+      "model": {
+        "intro": "A motorban zárt mennyiségű levegő van, két térben: a kiszorító alatt, ahol olyan meleg, mint az alsó lap, és fölötte a dugattyú hengerével együtt, ahol olyan meleg, mint a terem. A kiszorító és a dugattyú a forgattyúval együtt mozog fel és le, a dugattyú egy negyed fordulattal később.",
+        "volumes": "Ekkorák a két tér a θ forgattyúszögnél. A kiszorító csak átteszi a levegőt egyik térből a másikba; a teljes térfogatot egyedül a dugattyú változtatja, 4 %-kal: 78,5-ről 81,8 cm³-re.",
+        "pressure": "A gáztörvény a két térre, mindkettőben ugyanazzal a p nyomással: a meleg levegő erősebben nyom, mint a hideg. Ha a levegő főleg lent van a forró lapnál, nő a nyomás. Így számolt Gustav Schmidt, olyan levegővel, amely azonnal felveszi minden tér hőmérsékletét. Forró vízen (80 °C) a nyomás 939 és 1093 hPa között ingadozik; átlaga a teremé, 1013 hPa, mert a dugattyú nem egészen zár.",
+        "work": "Egy fordulat munkája annak a huroknak a területe, amelyet a nyomás és a térfogat együtt leír: kifelé a levegő tolja a dugattyút, visszafelé a dugattyú a levegőt. Forró vízen fordulatonként 37,2 mJ marad.",
+        "carnot": "A hatásfok a munka osztva azzal a hővel, amelyet a levegő lent felvesz. Két hőmérséklet között egyetlen motor sem jut túl a Carnot-határon: 80 °C-os forró vízen 17,0 %, jégen 6,8 %. A modell pontosan eléri, mert feltételezi, hogy a hő, amelyet a levegő a hideg lap felé menet lead, visszafelé menet visszatér. Egy valódi asztali motor csak töredékét éri el.",
+        "ideal": "Összehasonlításul az ideális Stirling-körfolyamat ugyanazon térfogatok között: az egész levegő meleg, amíg tágul, és hideg, amíg összenyomják. 61,0 mJ-t adna; a forgattyú lágy mozgásai ennek 61 %-át érik el.",
+        "ice": "Jégen az alsó lap hidegebb a teremnél, és minden megfordul: a levegő hideg, amikor a dugattyú kifelé megy, és meleg, amikor visszajön. Egy fordulat az óramutató irányába ekkor munkába kerül, −14,2 mJ. Az óramutatóval szemben épp fordítva: a motor visszafelé jár."
+      },
+      "symbols": {
+        "vu": "térfogat a kiszorító alatt, az alsó lap hőmérsékletén",
+        "vo": "térfogat a kiszorító fölött és a hengerben, a terem hőmérsékletén",
+        "vd": "levegő, amely a kiszorító fölött és alatt marad",
+        "v_displacer": "a kiszorító által mozgatott térfogat",
+        "v_piston": "a dugattyú lökettérfogata",
+        "theta": "forgattyúszög; 0-nál a kiszorító lent van",
+        "phi": "a dugattyú késése a kiszorítóhoz képest, egy negyed fordulat",
+        "p": "a levegő nyomása, mindkét térben ugyanaz",
+        "mr": "a motorban lévő levegő mennyisége szorozva a gázállandóval",
+        "tu": "az alsó lap hőmérséklete, abszolút",
+        "to": "a terem és a felső lap hőmérséklete, abszolút",
+        "w": "munka fordulatonként",
+        "v": "a levegő teljes térfogata, V_u + V_o",
+        "eta": "hatásfok",
+        "qu": "a levegő által lent felvett hő fordulatonként",
+        "w_ideal": "az ideális Stirling-körfolyamat munkája fordulatonként",
+        "v_extremes": "a levegő legnagyobb és legkisebb térfogata",
+        "omega": "a lendkerék szögsebessége",
+        "t": "idő",
+        "i": "a lendkerék tehetetlenségi nyomatéka",
+        "p0": "a terem nyomása a dugattyú mögött",
+        "tau_r": "a csapágyak és a dugattyú száraz súrlódása",
+        "b": "fék, amely a fordulatszámmal nő",
+        "omega_bar": "átlagos szögsebesség, ha a kerék beállt"
+      },
+      "computed": {
+        "system": "A modell levegője késés nélkül követi a forgattyút: nyomása csak a forgattyúszögtől függ. Ami az időben mozog, az a lendkerék. A levegő a mögötte lévő termi levegővel szemben tolja a dugattyút, a súrlódás fékez.",
+        "flywheel": "A lendkerék egyenletként: a levegő nyomása a forgattyún át forgatja, a τ_R száraz súrlódás minden fordulatszámon egyformán fékez, a b fék annál jobban, minél gyorsabban forog. Álló helyzetben a száraz súrlódás megtartja, amíg a levegő gyengébben nyom.",
+        "steps": "Az oldal a lendkereket egy ezredmásodperces lépésekben számolja a klasszikus Runge–Kutta-módszerrel, az Ön böngészőjében, ugyanazokkal a képletekkel, mint az oldal számítómagja. Egy fordulat munkáját a forgattyú 360 lépésén összegzi (trapézszabály); egy sima, ismétlődő görbére ez az utolsó jegyekig pontos, ugyanaz, mint Schmidt zárt képlete.",
+        "steady": "Néhány másodperc után a kerék beáll: egy fordulat munkája ekkor épp fedezi a súrlódást. Ha teljesen egyenletesen forogna, ez lenne a fordulatszáma: forró vízen percenként 148, ennek 90 %-a valamivel több mint 6 s után; kézen 24; jégen 48, visszafelé. A teremtől való 4,6 K-nél kisebb különbségnél a munka nem fedezi a száraz súrlódást: a motor áll.",
+        "left_out": "Kimaradt: hogy a levegőnek idő kell a felmelegedéshez és lehűléshez – egy valódi motorban nem tud lépést tartani a gyors fordulatokkal, és ez jobban korlátozza a fordulatszámot, mint a csapágyak; itt a b fék áll helyette. Hogy a kiszorító nem adja vissza az összes hőt, amelyet a levegő útközben lead: egy valódi motor elveszíti, és a Carnot-hatásfoknak csak töredékét éri el. A modellben a lapok azonnal felveszik annak hőmérsékletét, amin a motor áll; egy valódinak ehhez idő kell. Továbbá: a dugattyú mellett egy fordulat alatt elszökő levegő; a hajtórudak ferdesége (a mozgások tiszta szinuszok); a lendkerék billegése."
+      },
+      "sweet": {
+        "loop": "A trükk: a dugattyú akkor megy kifelé, amikor a levegő főleg lent van a meleg lapnál és erősen nyom, és akkor jön vissza, amikor főleg fent van a hideg lapnál és gyengén nyom. Kifelé többet nyer, mint amennyit visszafelé fizet. Ezért késik egy negyed fordulattal a kiszorító mögött: a kiszorító épp azelőtt küldi a levegőt a meleg laphoz, hogy a dugattyú kifelé indul.",
+        "order": "Jégen a meleg és a hideg helyet cserél. Az óramutató irányába a nyomás ekkor rossz időben jön, ellene a jó időben – ugyanaz a forgattyú, csak visszafelé forgatva. Ha a motor alatt ugyanolyan meleg van, mint a teremben, a dugattyú kifelé pontosan annyit nyer, amennyit visszafelé fizet: nincs munka.",
+        "chart_hint": "Egy óramutató irányú fordulat munkája és a tartós fordulatszám a motor alatti hőmérséklet függvényében, az óramutatóval szemben negatív; szaggatottan az ideális Stirling-körfolyamat. A terem hőmérséklete körül a munka nem fedezi a súrlódást, és a motor áll.",
+        "small": "A hurok keskeny: a dugattyú csak 4 %-kal változtatja a térfogatot, a nyomás kevesebb mint egy tizedével ingadozik. Egy fordulat 37,2 mJ-ja kevés, de percenként 148-szor jön: mintegy 92 mW, amely tartósan a súrlódásba megy."
+      },
+      "chart": {
+        "work": "Munka fordulatonként",
+        "ideal": "Ideális Stirling-körfolyamat",
+        "speed": "Fordulatszám",
+        "work_axis": "Munka",
+        "room": "Terem"
+      }
+    },
+    "checks": {
+      "cases": {
+        "stirling": {
+          "work": {
+            "title": "Schmidt képlete a munkára",
+            "setting": "A motor 80 °C-os forró vízen, a terem 20 °C-os, a dugattyú egy negyed fordulattal a kiszorító mögött.",
+            "reads": "Schmidt izoterm számítása kétdugattyús (alfa típusú) motorra: W = Wc + We, ahol Wc = π·Vswc·p_mean·sin β·(√(1 − b²) − 1)/b és We = π·Vswe·p_mean·sin(β − α)·(√(1 − b²) − 1)/b.",
+            "why": "Egy fordulat munkáját, a hurok területét ellenőrzi: 37,25 mJ, az oldalon a forgattyú 360 lépésén összegezve, Schmidt zárt képletével szemben. A fázis rossz előjele vagy egy elfelejtett holttérfogat más számot adna.",
+            "step": "Urieli képletei az alfa motorra érvényesek; egy ilyen gamma motorra az egyenértékű szinuszos mozgásokat veszik. A kiszorító alatti tér a tágulási tér (Vswe = V_D, Vcle = V_d). A fölötte lévő tér a hengerrel együtt egyetlen szinuszként leng, (V_D/2)·cos θ − (V_P/2)·cos(θ − φ) = A·cos(θ + δ): Vswc = 2A, és a tágulási tér α = π − δ-val siet előtte."
+          },
+          "carnot": {
+            "title": "A Carnot-hatásfok",
+            "setting": "A motor 80 °C-os (353,15 K) forró vízen, a terem 20 °C-os (293,15 K).",
+            "reads": "η = W/Q_H = 1 − T_C/T_H; két hőmérséklet között egyetlen motor sem hatékonyabb.",
+            "why": "A levegő által lent felvett hőt és a munkát ellenőrzi, mindkettőt a forgattyún összegezve: 16,99 %. Schmidt számítása, amelyben a hő visszafelé menet teljesen visszatér, pontosan eléri a Carnot-határt. Ha °C-ban helyettesítenénk be a hőmérsékleteket, 75 % jönne ki."
+          },
+          "ideal": {
+            "title": "Az ideális Stirling-körfolyamat",
+            "setting": "A motor 80 °C-os forró vízen, legkisebb és legnagyobb térfogata között.",
+            "reads": "W = nR·(T_H − T_C)·ln CR, ahol CR = V2/V1, a levegő legnagyobb térfogata osztva a legkisebbel.",
+            "why": "A szaggatott hurkot és munkáját ellenőrzi, 60,99 mJ: ugyanaz a levegő, egészen melegen tágítva és egészen hidegen összenyomva. Schmidt hurka ennek 61 %-át zárja be.",
+            "step": "A levegő mennyisége, nR, a motoré: Urieli közepes nyomásából, p_mean = MR/(s·√(1 − b²)), ahol p_mean a terem nyomása. V1 a kiszorító térfogata a két holttérfogattal, V2 ehhez hozzáadja a dugattyúét."
+          },
+          "speed": {
+            "title": "A beálló fordulatszám",
+            "setting": "A motor 80 °C-os forró vízen, a lendkerék nyugalomból elengedve.",
+            "reads": "Egy szög mentén ható forgatónyomaték W = ∫ τ dθ munkát végez; ez megváltoztatja a ½Iω² forgási energiát.",
+            "why": "Az oldal lépésről lépésre számolt lendkerekét ellenőrzi: 30 s után átlagosan 15,51 rad/s-mal forog, percenként 148-at. Mivel fordulatonként kétszer gyorsul és lassul, valamivel jobban fékez, mint egyenletes járásnál: 9 százezred, megengedett egy ezred.",
+            "step": "Egy beállt fordulat alatt a forgási energia ugyanarra az értékre tér vissza. A levegő munkája, Schmidt W-je, tehát épp fedezi a súrlódást: egyenletes járásnál W = 2π·τ_R + 2π·b·ω, így ω = (W/2π − τ_R)/b."
+          },
+          "ice": {
+            "title": "Jégen visszafelé",
+            "setting": "A motor 0 °C-os jégen, a lendkerék az óramutató irányába meglökve.",
+            "reads": "Ha szárazjég az alsó helyett a felső lapot hűti, a kerék a másik irányba forog, mert a meleg és a hideg helyet cserél.",
+            "why": "A megfordulást ellenőrzi: az óramutató irányú lökés elhal, a kerék megfordul, és 30 s után átlagosan −5,02 rad/s-mal forog, percenként 48-at az óramutatóval szemben. Lassabban, mint forró vízen, jobban ingadozik; ez 0,15 %-ba kerül, megengedett 0,3 %.",
+            "step": "Schmidt munkája egy óramutató irányú fordulatra jégen negatív; az óramutatóval szemben pozitív, és fedezi a súrlódást: ω = −(|W|/2π − τ_R)/b."
+          }
+        }
+      },
+      "symbols": {
+        "stirling_W": "munka fordulatonként",
+        "stirling_WcWe": "a sűrítési és a tágulási tér munkája fordulatonként",
+        "stirling_Vsw": "a sűrítési és a tágulási tér lökettérfogata",
+        "stirling_p_mean": "közepes nyomás, a teremé",
+        "stirling_alpha": "a tágulási tér sietése a sűrítési térhez képest",
+        "stirling_beta": "segédszög Urieli derékszögű háromszögéből",
+        "stirling_b": "a gáztörvény nevezőjének relatív ingadozása, c/s",
+        "stirling_eta": "hatásfok",
+        "stirling_QH": "a levegő által a meleg lapnál felvett hő",
+        "stirling_TH": "a meleg lap hőmérséklete, abszolút",
+        "stirling_TC": "a hideg lap hőmérséklete, abszolút",
+        "stirling_nR": "a levegő mennyisége szorozva a gázállandóval",
+        "stirling_V12": "a levegő legkisebb és legnagyobb térfogata",
+        "stirling_tau": "a levegő forgatónyomatéka a forgattyún",
+        "stirling_theta": "forgattyúszög",
+        "stirling_omega": "a lendkerék szögsebessége",
+        "stirling_tau_R": "száraz súrlódás",
+        "stirling_brake": "fék, amely a fordulatszámmal nő"
+      }
+    }
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "queens": {
+      "at": {
+        "board": "Un échiquier et huit dames. Une dame se déplace à l’horizontale, à la verticale et en diagonale, aussi loin qu’elle veut. Placez les huit de sorte qu’aucune ne soit sur la ligne d’une autre.",
+        "page": "Ici, vous placez les dames vous-même, ou bien la page cherche. Elle pose une dame dans chaque rangée, de haut en bas. Quand une rangée n’a plus de case libre, elle reprend la dernière dame et essaie la case suivante. Un arbre montre où elle est déjà passée et ce qui reste devant elle.",
+        "history": "Le joueur d’échecs Max Bezzel a posé le problème en 1848. Franz Nauck a donné les 92 solutions en 1850. Carl Friedrich Gauss, à qui on l’attribue souvent, en avait alors trouvé 72. Qu’il n’y en a pas plus de 92, James Glaisher et Emil Pauls l’ont démontré en 1874."
+      },
+      "view_board": "Échiquier sur lequel vous placez des dames",
+      "view_tree": "Arbre de toutes les positions sans conflit, une rangée sous l’autre",
+      "view_ways": "Barres pour quatre façons de chercher : combien de positions chacune doit regarder",
+      "view_levels": "Deux barres par rangée : toutes les positions, et celles sans conflit",
+      "square": {
+        "queen": "Rangée {{row}}, case {{column}} : dame",
+        "free": "Rangée {{row}}, case {{column}} : libre",
+        "threatened": "Rangée {{row}}, case {{column}} : menacée"
+      },
+      "play": {
+        "title": "L’échiquier",
+        "hint": "Touchez une case pour poser ou enlever une dame. « Chercher » avance pas à pas, « Autre solution » saute jusqu’à la suivante.",
+        "search": "Chercher",
+        "clear": "Vider l’échiquier",
+        "next": "Autre solution",
+        "pace": "Allure de la recherche",
+        "paces": {
+          "slow": "Pour regarder",
+          "fast": "Rapide",
+          "full": "Très rapide"
+        },
+        "board_caption": "Points rouges : cases menacées. Lignes rouges : dames qui se menacent.",
+        "tree_caption": "Chaque trait pose une dame dans la rangée suivante ; les points du bas sont les solutions. En couleur : déjà regardé. En gras : les dames de l’échiquier, si elles se suivent depuis le haut et sans conflit.",
+        "side": "Rangées et dames",
+        "boards": "Positions regardées",
+        "boards_note": "sur {{all}}, échiquier vide compris",
+        "tests": "Cases testées",
+        "tests_note": "une dame y serait-elle menacée ?",
+        "found": "Solutions trouvées",
+        "found_note": "sur {{all}}",
+        "free": "Cases libres",
+        "free_note": "ni occupées ni menacées",
+        "possible": "Solutions possibles",
+        "possible_note": "avec les dames telles qu’elles sont",
+        "count": "{{n}} × {{n}} cases, {{n}} dames : il y a {{ways}} façons de les placer. Justes parmi elles : {{all}}.",
+        "families": "En ne comptant qu’une fois celles tournées ou reflétées : {{families}}.",
+        "status": {
+          "start": "Un échiquier vide pour {{n}} dames.",
+          "clash": "Deux dames se menacent.",
+          "clashes": "Paires de dames qui se menacent : {{pairs}}.",
+          "going": "Pour l’instant, aucune dame n’en menace une autre. Il en manque encore : {{missing}}.",
+          "lost": "Aucune n’en menace encore une autre, et il reste des cases libres. Pourtant, aucun chemin ne mène d’ici à une solution.",
+          "stuck": "Plus aucune case n’est libre. Il en manque encore : {{missing}}. Une dame doit repartir.",
+          "hopeless": "Cet échiquier n’a pas de solution, quel que soit le début.",
+          "solved": "Réussi ! La recherche trouve cette solution au n° {{i}} sur {{all}}.",
+          "begin": "La recherche commence à la rangée 1.",
+          "set": "Rangée {{row}} : dame posée sur la prochaine case libre.",
+          "back": "Rangée {{row}} : dame reprise. Au-dessous d’elle, tout est essayé.",
+          "found": "Solution n° {{i}} sur {{all}}.",
+          "done": "Terminé, tout est essayé. Solutions : {{all}}. Positions regardées : {{boards}}.",
+          "none": "Terminé, tout est essayé : cet échiquier n’a pas de solution. Positions regardées : {{boards}}."
+        }
+      },
+      "ways": {
+        "anywhere": "Huit cases quelconques",
+        "row": "Une dame par rangée",
+        "column": "Une par rangée et par colonne",
+        "back": "Demi-tour au premier conflit",
+        "time_anywhere": "140 ans",
+        "time_row": "194 jours",
+        "time_column": "11 heures",
+        "time_back": "34 minutes"
+      },
+      "levels_axis": "Rangées avec une dame",
+      "sweet": {
+        "early": "Regarder une à une toutes les positions complètes, à raison d’une par seconde, prendrait 140 ans. Mais une dame par rangée suffit, puisque deux dans la même se menacent de toute façon. Il reste alors 194 jours. La vraie astuce est de vérifier après chaque dame. Si les deux premières se menacent déjà, personne n’a besoin de regarder les 262 144 façons d’occuper les six autres rangées.",
+        "ways_caption": "Positions à regarder, et le temps à raison d’une par seconde. Chaque section d’une barre signifie dix fois plus. Avec le demi-tour, les positions de moins de huit dames comptent aussi.",
+        "rows": "Rangée par rangée, on voit ce que cela épargne. Avec un choix libre, il y aurait huit fois plus de positions à chaque rangée. Sans conflit, elles sont les plus nombreuses avec cinq dames, 568, puis elles diminuent. En tout, échiquier vide compris, la recherche regarde 2057 positions, et aucune solution ne lui échappe.",
+        "levels_caption": "À gauche, toutes les positions avec une dame dans chaque rangée jusque-là ; à droite, avec leur nombre, celles sans conflit. D’une ligne à l’autre, il y en a mille fois plus.",
+        "lost": "La recherche ne sait pas anticiper. Avec la première dame dans le coin et la deuxième sur la troisième case de la deuxième rangée, aucune ne menace l’autre. Pourtant, il n’y a alors plus de solution. La recherche ne s’en aperçoit qu’après avoir parcouru les 38 positions contenant ces deux dames."
+      },
+      "model": {
+        "intro": "Huit dames disposent de huit rangées, et deux dans la même rangée se menacent. Il y en a donc exactement une par rangée. Une position n’est alors qu’une liste de huit nombres : pour chaque rangée, la colonne de sa dame.",
+        "rule": "La règle pour deux dames : ni dans la même colonne, ni sur la même diagonale. Elles sont sur une diagonale si autant de colonnes que de rangées les séparent. Qu’une troisième se tienne entre elles ne compte pas ici.",
+        "ways": "Il y a ce nombre de façons de choisir huit cases sur 64. Pour chaque solution, il y a 48 millions de positions.",
+        "fewer": "Avec une dame par rangée, il reste 8⁸ = 16 777 216 positions. S’il n’y en a aussi qu’une par colonne, il y en a 8! = 40 320.",
+        "cut": "Ce nombre de positions complètes tombe dès que les deux premières rangées sont vérifiées. Sur les 64 façons d’y poser une dame par rangée, 22 sont fausses, et chacune aurait 8⁶ suites.",
+        "families": "Si l’on tourne ou reflète une solution, on obtient encore une solution. Onze solutions en donnent ainsi huit chacune. Une douzième reste la même après un demi-tour et n’en donne que quatre.",
+        "sizes": "Sur d’autres échiquiers, c’est différent. Avec deux et avec trois dames, c’est impossible ; avec cinq, il y a dix façons, avec six seulement quatre, avec dix 724. Personne ne connaît de formule exacte, il faut compter. Pour 27 dames, le calcul a duré un peu plus d’un an, jusqu’en 2016, sur des puces configurées pour cela : 234 907 967 154 122 528 solutions. L’Encyclopédie en ligne des suites de nombres entiers (OEIS) donne désormais des valeurs jusqu’à 30 dames."
+      },
+      "computed": {
+        "search": "La recherche va rangée par rangée, de haut en bas, et dans chacune de gauche à droite. Elle pose la dame sur la première case qu’aucune dame du dessus ne menace. S’il n’y en a pas, elle reprend la dame du dessus et y continue à la case suivante. En informatique, cela s’appelle le retour sur trace, ou « backtracking ». Rien n’est ainsi oublié : quand elle a fini, il est certain qu’il n’y a pas plus de 92 solutions.",
+        "boards": "Toutes les positions que la recherche regarde, classées par nombre de dames : de l’échiquier vide aux 92 solutions.",
+        "tests": "C’est le nombre de fois où elle teste si une case est menacée : pour chaque position encore incomplète, les huit cases de la rangée suivante. Jusqu’à la première solution, cela fait 876 tests.",
+        "page": "Si vous placez les dames vous-même, la page cherche à nouveau après chaque toucher, vos dames restant en place. C’est ainsi qu’elle sait combien de solutions sont encore possibles.",
+        "left_out": "Les raccourcis sont laissés de côté. Avec les images en miroir, il suffit d’essayer la moitié de la première rangée. Pour une seule solution, nul besoin de chercher : il existe des recettes pour tout échiquier à partir de quatre rangées. On peut aussi poser toutes les dames, puis déplacer sans cesse une dame menacée vers une meilleure case. Un rapport de 1992 place ainsi un million de dames en moins de quatre minutes."
+      },
+      "symbols": {
+        "c": "colonnes des dames des rangées i et j",
+        "ij": "numéros de deux rangées, comptées depuis le haut",
+        "A": "nombre de façons de poser huit dames sur 64 cases",
+        "W": "positions complètes, avec une dame par rangée, que plus personne n’a besoin de regarder",
+        "all": "nombre de toutes les solutions",
+        "eleven": "solutions qui ne ressemblent à aucune de leurs rotations",
+        "alike": "autant de solutions différentes naissent en tournant et en reflétant",
+        "B": "nombre de positions que la recherche regarde",
+        "bk": "parmi elles, celles à k dames",
+        "k": "nombre de dames sur l’échiquier",
+        "T": "nombre de tests pour savoir si une case est menacée",
+        "b8": "positions complètes, donc les solutions"
+      }
+    },
+    "checks": {
+      "cases": {
+        "queens": {
+          "ways": {
+            "title": "Plus de quatre milliards de façons",
+            "setting": "Huit rangées, échiquier vide.",
+            "reads": "Huit cases sur 64 : 64 · 63 · … · 57 divisé par 8 · 7 · … · 1 donne 4 426 165 368 (Wikipédia).",
+            "why": "Vérifie combien de façons de placer les dames la page indique."
+          },
+          "families": {
+            "title": "Onze fois huit et une fois quatre",
+            "setting": "Huit rangées, la recherche terminée.",
+            "reads": "Onze solutions de base en donnent huit chacune par rotation et reflet, la douzième en donne quatre : 88 + 4 = 92 (Wikipédia).",
+            "why": "Vérifie le nombre de solutions par un second chemin : on tourne et reflète les douze solutions de base et on compte ce qui en sort."
+          },
+          "four": {
+            "title": "Quatre dames, tout à la main",
+            "setting": "Quatre rangées, la recherche terminée.",
+            "reads": "Avec zéro à quatre dames, il y a 1, 4, 6, 4 et 2 positions sans conflit, 17 en tout (OEIS A319283).",
+            "why": "Vérifie toute la recherche sur un échiquier que l’on peut parcourir sur papier."
+          },
+          "nodes": {
+            "title": "2057 positions au lieu de milliards",
+            "setting": "Huit rangées, la recherche terminée.",
+            "reads": "Avec zéro à huit dames, il y a 1, 8, 42, 140, 344, 568, 550, 312 et 92 positions sans conflit (OEIS A319235), 2057 en tout.",
+            "why": "Vérifie que la recherche regarde chacune exactement une fois."
+          },
+          "tests": {
+            "title": "15 720 cases testées",
+            "setting": "Huit rangées, la recherche terminée.",
+            "reads": "Pour chaque position encore incomplète, les huit cases de la rangée suivante sont testées : 8 · (2057 − 92) = 15 720 (Wikipédia).",
+            "why": "Vérifie que la recherche n’oublie aucune case et n’en teste aucune deux fois.",
+            "step": "La source ne donne que le résultat et parle de positions vérifiées. Le calcul avec huit cases pour chaque position incomplète donne exactement ce nombre."
+          },
+          "first": {
+            "title": "La première solution après 876 tests",
+            "setting": "Huit rangées, une fois « Autre solution ».",
+            "reads": "Le programme du manuel de Niklaus Wirth teste 876 cases jusqu’à la première solution (tableau 3.2).",
+            "why": "Vérifie aussi l’ordre de la recherche, pas seulement sa fin."
+          }
+        }
+      },
+      "symbols": {
+        "queens_A": "nombre de façons de placer huit dames",
+        "queens_L": "nombre de solutions",
+        "queens_B": "nombre de positions que la recherche regarde",
+        "queens_T": "nombre de cases testées",
+        "queens_T1": "cases testées jusqu’à la première solution"
+      }
+    }
+  }
+}

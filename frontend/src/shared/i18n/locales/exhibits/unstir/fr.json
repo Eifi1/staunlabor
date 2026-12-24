@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "unstir": {
+      "at": {
+        "cylinders": "Deux cylindres de verre verticaux, l’un dans l’autre, avec de la glycérine dans la fente de 1,5 cm qui les sépare. Dans la glycérine flotte une goutte d’encre. Une manivelle fait tourner le cylindre intérieur ; l’extérieur reste immobile.",
+        "turn": "Tournez la manivelle quatre fois : la goutte s’étire en une mince traînée enroulée autour de la fente et semble mélangée. Tournez-la quatre fois en arrière : la goutte se rassemble, presque comme avant.",
+        "origin": "Un classique des amphithéâtres de physique : J. P. Heller l’a décrit en 1960 comme une « démonstration de démélange », et G. I. Taylor l’a filmé en 1967."
+      },
+      "view": "Les deux cylindres vus d’en haut : la glycérine dans la fente, la goutte d’encre en points, en tirets là où elle a été déposée, et la manivelle du cylindre intérieur",
+      "play": {
+        "title": "Tourner la manivelle",
+        "hint": "Faites glisser le bouton jaune autour du centre, ou tournez avec les boutons : quatre tours en avant, puis retour au départ. Les flèches du clavier tournent par petits pas.",
+        "crank": "Manivelle du cylindre intérieur",
+        "turns_value": "{{turns}} tours",
+        "forward": "Quatre tours",
+        "back": "Retour au départ",
+        "new_drop": "Nouvelle goutte",
+        "caption": "Vu d’en haut. En tirets : là où la goutte a été déposée. Contre le cylindre intérieur, la glycérine tourne avec lui ; contre le verre extérieur, elle reste immobile.",
+        "fast": "À votre rythme, le nombre de Reynolds vaut {{re}}, plus que 1 : l’inertie du liquide compterait, et le modèle la néglige. Tournez plus lentement.",
+        "turned": "Cylindre tourné",
+        "turns_unit": "tours",
+        "apart": "Encre éloignée de son point de départ",
+        "reynolds": "Nombre de Reynolds à votre rythme",
+        "time": "Depuis le dépôt de la goutte"
+      },
+      "change": {
+        "title": "Modifier l’objet exposé",
+        "hint": "De l’eau au miel : plus le liquide est fluide, plus l’encre se disperse vite et plus l’inertie du liquide compte.",
+        "viscosity": "Viscosité du liquide",
+        "water": "Eau",
+        "glycerine": "Glycérine",
+        "honey": "Miel",
+        "viscosity_hint": "L’épaisseur du liquide. Un nouveau liquide reçoit une nouvelle goutte. La masse volumique reste celle de la glycérine, 1261 kg/m³.",
+        "thin": "À cette viscosité, le nombre de Reynolds au rythme de l’objet exposé vaut {{re}} et celui de Taylor {{ta}} : ce n’est plus un écoulement lent. Le modèle de la page néglige l’inertie et ne vaut plus ici. Un vrai liquide aussi fluide ne reviendrait pas : il continue de tourner quand la main s’arrête et, au-delà d’un nombre de Taylor de 1708, s’enroule en tourbillons qui portent l’encre à travers la fente.",
+        "reynolds": "Nombre de Reynolds, un tour en 4 s",
+        "minute": "Écart de l’encre en une minute",
+        "settle": "Le frottement traverse la fente en"
+      },
+      "symbols": {
+        "v": "la vitesse du liquide autour de l’axe",
+        "r": "la distance à l’axe",
+        "omega": "la vitesse angulaire du cylindre intérieur",
+        "r1": "le rayon du cylindre intérieur, 3 cm",
+        "r2": "le rayon du verre extérieur, 4,5 cm",
+        "a": "une constante du profil, fixée par les parois",
+        "b": "une seconde constante du profil, fixée par les parois",
+        "phi": "de combien un anneau de liquide a tourné",
+        "alpha": "de combien le cylindre intérieur a tourné",
+        "s": "la part de la rotation du cylindre que fait l’anneau : 1 à la paroi intérieure, 0 à l’extérieure",
+        "re": "le nombre de Reynolds : l’inertie face au frottement",
+        "rho": "la masse volumique du liquide",
+        "eta": "la viscosité du liquide",
+        "d": "la largeur de la fente, 1,5 cm",
+        "x2": "le carré moyen de l’écart de l’encre dans une direction",
+        "diffusivity": "le coefficient de diffusion de l’encre",
+        "t": "le temps",
+        "kb": "la constante de Boltzmann",
+        "temperature": "la température, ici 20 °C",
+        "ink": "le rayon d’une molécule d’encre, supposé de 0,5 nm"
+      },
+      "model": {
+        "intro": "La glycérine adhère aux deux parois de verre. Contre le cylindre intérieur, elle tourne avec lui ; contre le verre extérieur, elle reste immobile ; entre les deux, chaque anneau de liquide glisse sur ses voisins. Entre deux longs cylindres, cet écoulement a un profil simple, l’écoulement de Couette circulaire :",
+        "profile": "La vitesse décroît de celle de la paroi intérieure jusqu’à zéro à la paroi extérieure ; Ω est la vitesse de rotation du cylindre intérieur.",
+        "share": "Un anneau à la distance r tourne de la part s(r) de ce que tourne le cylindre. Le milieu de la goutte fait 0,352 de chaque tour, son bord intérieur 0,64 et son bord extérieur 0,14 : quatre tours étirent la goutte sur deux tours de la fente.",
+        "back": "La part ne dépend que de l’endroit où se trouve l’anneau, pas de la vitesse ni du moment où tourne le cylindre. Ramenez le cylindre à son point de départ, et chaque anneau revient exactement d’autant qu’il avait avancé : la goutte est de nouveau là.",
+        "reynolds": "Cela ne vaut que tant que le frottement l’emporte sur l’inertie du liquide : un écoulement de Stokes, avec un nombre de Reynolds bien inférieur à 1. L’écoulement suit alors le cylindre immédiatement et n’a aucun mouvement propre. La glycérine tournée d’un tour en 4 s a Re = 0,63, et le frottement traverse la fente en 0,20 s.",
+        "diffusion": "Ce qui gâche le retour, c’est l’encre elle-même : ses molécules errent au hasard. Dans la glycérine, D vaut 3,0·10⁻¹³ m²/s, et l’encre s’écarte de 6,0 µm en une minute. Un pas à travers la fente change la part de la rotation : après quatre tours aller et retour au rythme de l’objet exposé, la goutte est décalée de 0,15 mm, en moyenne quadratique.",
+        "water": "L’eau est 1410 fois plus fluide. Au même rythme, son nombre de Reynolds vaut 890 (avec la masse volumique de la glycérine, que le curseur conserve) et celui de Taylor 320 000, bien au-delà de 1708. Seul un écoulement de Stokes peut repartir en arrière : un écoulement avec inertie dépend de la façon dont il s’est mû auparavant, continue de tourner quand la main s’arrête et, au-delà de 1708, s’enroule en tourbillons de Taylor qui portent l’encre à travers la fente. Le modèle de la page néglige l’inertie ; avec la viscosité de l’eau, il montre seulement combien l’encre se disperse plus vite, 0,23 mm en une minute – pas ce que fait l’eau.",
+        "left_out": "Négligés : l’inertie du liquide ; les extrémités des cylindres en haut et en bas, où l’écoulement n’est pas celui de longs cylindres ; le poids de l’encre, qui la fait couler lentement ; et la hauteur de la goutte – la page montre la fente vue d’en haut."
+      },
+      "computed": {
+        "drop": "La goutte est faite de 800 points qui remplissent un disque de 8 mm de diamètre au milieu de la fente, disposés sur la spirale d’un tournesol.",
+        "step": "Chaque image fait tourner chaque point exactement de la part de son anneau dans la rotation de la manivelle, puis lui donne une poussée aléatoire à travers la fente et le long d’elle, en moyenne aussi grande que ce que la diffusion produit dans ce temps.",
+        "point": "où se trouve un point de la goutte : son angle et sa distance à l’axe",
+        "turn": "de combien la manivelle a tourné pendant l’image",
+        "kick": "la poussée aléatoire du point dans deux directions",
+        "frame": "la durée de l’image, environ un soixantième de seconde",
+        "exact": "Il n’y a pas d’équation différentielle à parcourir pas à pas : un écoulement lent est à chaque instant ce que le cylindre en fait, donc la rotation est exacte. Les poussées viennent d’un générateur à graine fixe, les mêmes nombres dans le navigateur que dans le moteur ; chacune est uniforme, et leur somme sur de nombreuses images s’étale comme la diffusion. Un point poussé contre une paroi rebondit dessus."
+      },
+      "chart": {
+        "turns": "Tours de l’anneau",
+        "radius": "Distance à l’axe",
+        "inner_edge": "Goutte, bord intérieur",
+        "outer_edge": "Goutte, bord extérieur"
+      },
+      "sweet": {
+        "trick": "L’astuce : chaque anneau de liquide tourne de sa propre part de la rotation du cylindre – entièrement à la paroi intérieure, pas du tout à l’extérieure –, et cette part ne dépend que de l’endroit où se trouve l’anneau. La goutte est donc cisaillée, pas mélangée : chaque morceau d’encre reste sur son anneau. Tourner en arrière défait le cisaillement anneau par anneau.",
+        "edges": "Après quatre tours du cylindre, le bord intérieur de la goutte a fait {{inner}} tours et son bord extérieur {{outer}} : la goutte est étirée sur {{spread}} tours de la fente.",
+        "blur": "Ce qui reste, c’est la diffusion : dans la glycérine, l’encre se disperse de quelques micromètres par minute, et la goutte revient à 0,15 mm près. Plus le liquide est fluide, plus elle s’estompe – essayez le curseur."
+      }
+    },
+    "checks": {
+      "cases": {
+        "unstir": {
+          "profile": {
+            "title": "La vitesse à travers la fente",
+            "setting": "Cylindre intérieur de 3 cm de rayon, un tour en 4 s ; l’extérieur, de 4,5 cm, immobile ; le milieu de la fente.",
+            "reads": "Entre un cylindre intérieur qui tourne et un cylindre extérieur immobile, le liquide circule à v = A·r + B/r : à la vitesse de la paroi intérieure contre elle, sans vitesse contre la paroi extérieure.",
+            "why": "Vérifie la part de chaque tour dont la page déplace l’encre : au milieu de la fente, à 3,75 cm de l’axe, le liquide va à 20,73 mm/s, 0,352 du tour."
+          },
+          "reversal": {
+            "title": "Aller et retour",
+            "setting": "Glycérine ; la goutte tournée de quatre tours en avant en 240 pas de 6° et en arrière en quatre tours entiers, sans que le temps passe, de sorte que l’encre ne peut pas se disperser.",
+            "reads": "Un écoulement de Stokes renversé dans le temps vérifie les mêmes équations que l’original. Ramené à son point de départ, le cylindre ramène chaque morceau d’encre au sien, quelle que soit la façon dont il a tourné en chemin.",
+            "why": "Vérifie le cœur de l’objet exposé : les 800 points de la goutte retombent là où ils ont été déposés, à bien moins d’un picomètre près. Sur la page, l’encre se disperse entre-temps, et quatre tours aller et retour au rythme de l’objet exposé la laissent décalée de 0,15 mm."
+          },
+          "reynolds": {
+            "title": "Le frottement l’emporte sur l’inertie",
+            "setting": "Glycérine à 20 °C, 1,261 g/cm³ et 1,412 Pa·s ; un tour en 4 s.",
+            "reads": "Le nombre de Reynolds ρ·u·L/μ compare l’inertie du liquide à son frottement. Un écoulement de Stokes le demande bien inférieur à 1.",
+            "why": "Vérifie le nombre que la page affiche pour l’objet exposé : Re = 0,63, inférieur à 1. Pas de beaucoup : tournée quatre fois plus vite, la glycérine sortirait du domaine du modèle.",
+            "step": "La source laisse u et L à la convention. Ici, u est la vitesse de la paroi intérieure Ω₁·R₁ et L la fente R₂ − R₁, comme il est d’usage pour l’écoulement entre cylindres."
+          },
+          "taylor": {
+            "title": "Pas de tourbillons",
+            "setting": "Glycérine ; un tour en 4 s ; le cylindre extérieur immobile (μ = 0).",
+            "reads": "Au-delà d’un nombre de Taylor de 1708, les cercles d’un écoulement de Couette s’enroulent en tourbillons de Taylor qui portent le liquide à travers la fente. La source donne ce nombre pour une fente étroite.",
+            "why": "Vérifie que la glycérine en reste très loin : Ta = 0,16, dix mille fois moins. La fente ici, 1,5 cm autour de 3 cm, n’est pas étroite, donc 1708 est un repère, pas un seuil exact."
+          },
+          "wander": {
+            "title": "L’encre se disperse",
+            "setting": "Glycérine ; la goutte laissée en paix pendant 10 s, aux 60 images par seconde de la page.",
+            "reads": "Une molécule qui bouge au hasard s’écarte en moyenne de √(2·D·t) dans chaque direction, avec D = k_B·T/(6π·η·r) pour une sphère de rayon r dans un liquide de viscosité η. La page prend pour la molécule d’encre un rayon de 0,5 nm.",
+            "why": "Vérifie les poussées aléatoires de la page : 2,47 µm attendus, les 800 points de la goutte donnent 2,51. Toléré : trois erreurs types d’une moyenne sur 800 points, 5,3 %."
+          }
+        }
+      },
+      "symbols": {
+        "unstir_speed": "la vitesse du liquide autour de l’axe",
+        "unstir_radius": "la distance à l’axe",
+        "unstir_rates": "les vitesses angulaires des cylindres intérieur et extérieur",
+        "unstir_walls": "les rayons des cylindres intérieur et extérieur",
+        "unstir_mu": "le rapport des deux vitesses angulaires, Ω₂/Ω₁ : 0 avec le cylindre extérieur immobile",
+        "unstir_eta": "le rapport des deux rayons, R₁/R₂",
+        "unstir_ring_turn": "de combien tourne un anneau de liquide",
+        "unstir_share": "la part de la rotation du cylindre que fait l’anneau",
+        "unstir_cylinder_turn": "de combien tourne le cylindre intérieur",
+        "unstir_reynolds": "le nombre de Reynolds",
+        "unstir_density": "la masse volumique du liquide",
+        "unstir_wall_speed": "la vitesse de la paroi intérieure",
+        "unstir_gap": "la largeur de la fente",
+        "unstir_viscosity": "la viscosité du liquide",
+        "unstir_taylor": "le nombre de Taylor",
+        "unstir_a": "la constante A du profil",
+        "unstir_inner_rate": "la vitesse angulaire du cylindre intérieur",
+        "unstir_outer": "le rayon du cylindre extérieur",
+        "unstir_kinematic": "la viscosité cinématique : viscosité divisée par la masse volumique",
+        "unstir_displacement": "l’écart d’une molécule dans une direction",
+        "unstir_diffusivity": "le coefficient de diffusion",
+        "unstir_time": "le temps",
+        "unstir_boltzmann": "la constante de Boltzmann",
+        "unstir_temperature": "la température",
+        "unstir_dynamic": "la viscosité du liquide",
+        "unstir_stokes_radius": "le rayon de la molécule, prise pour une sphère"
+      }
+    }
+  }
+}

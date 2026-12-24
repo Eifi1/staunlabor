@@ -1,0 +1,187 @@
+{
+  "experiments": {
+    "launcher": {
+      "at": {
+        "machine": "Deux roues, écartées de la largeur d’une balle, tournent l’une contre l’autre. Une balle poussée entre elles est saisie par les deux bandes de roulement et projetée vers l’avant.",
+        "throw": "Si les deux roues tournent aussi vite, la balle part tout droit. Si l’une tourne plus vite, la balle part en tournant et, en vol, sa trajectoire s’incurve : avec les roues côte à côte, vers la gauche ou la droite ; avec l’une au-dessus de l’autre, vers le haut ou vers le bas.",
+        "pitching": "Les machines lanceuses de baseball fonctionnent ainsi : les vitesses des deux roues fixent la vitesse de la balle et la force de sa rotation."
+      },
+      "flight_view": "Le lancer vu d’en haut (en haut) et de côté (en bas), la machine agrandie à gauche de chaque vue. Trait plein : la balle avec l’effet des roues ; en tirets : le même lancer sans effet.",
+      "trick_view": "À travers la balle, de la première bande de roulement (en bas) à la seconde (en haut) : la vitesse à laquelle chaque point de la balle avance",
+      "play": {
+        "title": "La machine",
+        "hint": "Réglez la vitesse de la bande de roulement de chaque roue, placez les roues côte à côte ou l’une au-dessus de l’autre, et lancez. L’angle, la hauteur et l’air se règlent plus bas.",
+        "throw": "Lancer",
+        "caption": "En haut : vu d’en haut, la gauche du lanceur en haut. En bas : de côté. Trait plein : avec l’effet des roues ; en tirets : le même lancer sans effet. La ligne transversale en tirets marque où la déviation est lue. En travers du vol, l’échelle est étirée.",
+        "above": "Vu d’en haut",
+        "side": "De côté",
+        "layout": "Roues",
+        "layouts": {
+          "side": "Côte à côte",
+          "stacked": "L’une au-dessus de l’autre"
+        },
+        "wheel1": {
+          "side": "Bande de la roue gauche",
+          "stacked": "Bande de la roue inférieure"
+        },
+        "wheel2": {
+          "side": "Bande de la roue droite",
+          "stacked": "Bande de la roue supérieure"
+        },
+        "wheel_hint": "La vitesse de chaque bande de roulement là où elle saisit la balle. 10 m/s font 36 km/h.",
+        "distance": "Lire la déviation à",
+        "distance_hint": "Le long du sol, depuis la machine.",
+        "phase": {
+          "ready": "Prêt. Lancez la balle.",
+          "flying": "En vol : {{t}} s.",
+          "done": "Au sol après {{t}} s, à {{landing}} m de la machine."
+        },
+        "verdict": {
+          "straight": "Tout droit : les deux bandes vont aussi vite, la balle ne tourne pas et vole comme sans effet.",
+          "airless": "Rien ne s’incurve : sans air, l’effet n’a rien contre quoi pousser, et la balle vole comme sans effet.",
+          "right": "Vers la droite, du côté de la roue la plus lente : à {{distance}} m, la balle est {{bend}} cm à droite du lancer sans effet.",
+          "left": "Vers la gauche, du côté de la roue la plus lente : à {{distance}} m, la balle est {{bend}} cm à gauche du lancer sans effet.",
+          "floats": "Elle plane : la roue inférieure est plus rapide et lui donne un effet rétro. À {{distance}} m, elle est {{bend}} cm plus haut que sans effet.",
+          "dives": "Elle plonge : la roue supérieure est plus rapide et lui donne un effet lifté. À {{distance}} m, elle est {{bend}} cm plus bas que sans effet.",
+          "short": "La balle retombe avant {{distance}} m. Lisez la déviation plus près de la machine, ou lancez plus haut ou plus vite."
+        }
+      },
+      "figures": {
+        "launch": "Vitesse au lancer",
+        "spin": "Effet, tours par seconde",
+        "spin_factor": "Paramètre de rotation S",
+        "lift": "Force de Magnus au lancer, du poids",
+        "landing": "Retombe après",
+        "bend": "Déviation à la distance",
+        "short": "retombe avant",
+        "drag": "Traînée au lancer, par masse",
+        "lift_accel": "Force de Magnus au lancer, par masse",
+        "top": "Point le plus haut",
+        "flight": "Temps en l’air",
+        "plain_landing": "Sans effet, retombe après"
+      },
+      "chart": {
+        "hint_side": "La trajectoire vue d’en haut : de combien à droite, en fonction du chemin le long du sol, avec effet et sans. Négatif signifie à gauche.",
+        "hint_stacked": "La trajectoire vue de côté : la hauteur en fonction du chemin le long du sol, avec effet et sans.",
+        "ahead": "Le long du sol",
+        "across": "Vers la droite",
+        "height": "Hauteur",
+        "spin": "Avec effet",
+        "plain": "Sans effet",
+        "read": "lu ici"
+      },
+      "change": {
+        "title": "Changer le lancer",
+        "hint": "L’angle et la hauteur de la machine, et l’air. Sans air, la balle tourne toujours, mais rien ne s’incurve.",
+        "elevation": "Angle du lancer",
+        "elevation_hint": "Au-dessus de l’horizontale. 0° lance à l’horizontale.",
+        "height": "Hauteur de la machine",
+        "height_hint": "Là où la balle la quitte, au-dessus du sol.",
+        "air": "Masse volumique de l’air",
+        "air_hint": "{{sea}} kg/m³ est l’air de Nathan, près du niveau de la mer ; plus haut, il est plus léger. 0 est le vide."
+      },
+      "model": {
+        "intro": "La page calcule une balle de baseball lancée par deux roues, en deux parties : le lancer depuis les bandes de roulement, en forme close, puis le vol, pas à pas.",
+        "contact": "La balle roule sur les deux bandes sans glisser : là où elle touche une bande, sa surface va aussi vite qu’elle. Tournant à ω, un côté se déplace à v + rω, l’autre à v − rω. Elle part donc à la moyenne des deux bandes et tourne à leur différence divisée par son diamètre.",
+        "factor": "Ce que compte la rotation face à la vitesse, c’est le paramètre de rotation S. À partir des bandes, c’est leur différence divisée par leur somme : la taille de la balle disparaît. Une roue à l’arrêt donne S = 1.",
+        "drag": "En vol, l’air freine la balle, contre son mouvement, avec le carré de sa vitesse.",
+        "magnus": "Une balle qui tourne est en plus poussée en travers de sa trajectoire, perpendiculairement à son mouvement et à son axe : la force de Magnus. Elle va du côté de la balle contre la bande la plus rapide vers le côté contre la plus lente, si bien que la balle s’incurve vers la roue la plus lente.",
+        "fit": "La valeur de C_L a été mesurée. Nathan (2008) a lancé des balles de baseball avec une machine à deux roues et les a filmées, pour des paramètres de rotation de 0,09 à 0,6 ; de 0,1 à 0,3, ses valeurs suivent les deux droites de Sawicki, Hubbard et Stronge (2003). Au-delà de 0,6, la page prolonge la droite au-delà des mesures.",
+        "ball": "La balle est une balle officielle de baseball comme celle de Nathan, de 0,145 kg et 36,4 mm de rayon ; l’air a 1,23 kg/m³, le sien aussi. Pour la traînée, la page prend C_D = 0,35 : Kagan et Nathan ont trouvé 0,346 pour un lancer, et entre 0,28 et 0,58 sur des milliers."
+      },
+      "symbols": {
+        "v": "vitesse de la balle au départ",
+        "v12": "vitesses de la première et de la seconde bande",
+        "omega": "rotation de la balle (vitesse angulaire)",
+        "r": "rayon de la balle",
+        "S": "paramètre de rotation",
+        "FD": "traînée",
+        "CD": "coefficient de traînée",
+        "rho": "masse volumique de l’air",
+        "A": "section de la balle, πr²",
+        "FM": "force de Magnus",
+        "CL": "coefficient de portance",
+        "hats": "directions de l’axe de rotation et du mouvement",
+        "m": "masse de la balle",
+        "vec_v": "vitesse de la balle",
+        "g": "accélération de la pesanteur, vers le bas",
+        "vec_omega": "rotation de la balle, comme vecteur le long de son axe",
+        "vec_r": "position de la balle",
+        "t": "temps depuis le lancer"
+      },
+      "sweet": {
+        "intro": "L’astuce se joue là où la balle touche les bandes. Elle roule sur les deux à la fois, donc contre chaque bande sa surface va aussi vite que celle-ci. À travers la balle, la vitesse de ses points change régulièrement d’une bande à l’autre : le centre reçoit la moyenne, et la différence la fait tourner.",
+        "view_hint": "Chaque flèche indique à quelle vitesse ce point de la balle avance ; en tirets, le changement régulier d’une bande à l’autre. La flèche du milieu est la vitesse à laquelle la balle part ; l’inclinaison de la ligne est sa rotation.",
+        "now": "Ici, les bandes vont à {{v1}} et {{v2}} m/s : la balle part à {{v}} m/s et fait {{turns}} tours par seconde. Son paramètre de rotation est {{s}}, la différence des bandes divisée par leur somme.",
+        "faster": "Les deux bandes plus rapides dans le même rapport donnent le même paramètre de rotation et le même coefficient de portance ; la force de Magnus croît alors avec le carré de la vitesse. Ici, au lancer, elle vaut {{share}} % du poids de la balle.",
+        "air": "Mettez plus bas la masse volumique de l’air à 0 : la balle tourne toujours, mais rien ne la pousse de côté, et elle vole comme sans effet. La déviation est l’œuvre de l’air."
+      },
+      "computed": {
+        "system": "Le vol est un système de six équations, la position et la vitesse de la balle dans trois directions, avec la pesanteur, la traînée et la force de Magnus :",
+        "motion": "La part de la rotation en travers du mouvement fixe à chaque instant le paramètre de rotation S, et avec lui C_L. La rotation elle-même reste telle que les roues l’ont donnée.",
+        "steps": "Le système est résolu par la méthode classique de Runge-Kutta, par pas de 5 ms, dans votre navigateur avec les mêmes pas que dans le moteur de la page. L’endroit où la balle atteint le sol et celui où elle passe la distance sont trouvés à l’intérieur de leur pas en le coupant en deux quarante fois. Chaque lancer est volé deux fois, avec effet et sans ; la déviation est l’écart entre les deux là où ils passent la distance.",
+        "check": "Les tests de la page confrontent le calcul aux sources : la rotation à partir des bandes, déduite du roulement sans glissement ; la force de Magnus et la traînée au lancer aux formules de Nathan, avec l’ajustement de Sawicki, Hubbard et Stronge et le coefficient de traînée de Kagan et Nathan ; la déviation d’un lancer à 75 mph avec 1800 tours par minute après 55 pieds au tableau de Nathan, 21 pouces, la page 21,3 ; et la portée sans air à la formule du manuel.",
+        "left_out": "Laissés de côté : la lente baisse de la rotation en vol ; la façon dont la traînée change avec la vitesse et la rotation ; les coutures ; l’adhérence des roues, qui ici ne glisse jamais, et la balle écrasée entre elles ; le vent. Au-delà d’un paramètre de rotation de 0,6, la droite de C_L se prolonge au-delà des mesures."
+      }
+    },
+    "checks": {
+      "cases": {
+        "launcher": {
+          "contact": {
+            "title": "Rouler sur deux bandes : 21,86 tours par seconde",
+            "setting": "Le départ de la page : bandes à 30 et 20 m/s, les roues côte à côte.",
+            "reads": "En roulant sans glisser, les points de contact d’un corps se déplacent comme les surfaces qu’ils touchent (Wikipedia, « Rolling »). Dans une machine lanceuse à deux roues, la vitesse et la rotation de la balle sont fixées par les vitesses des deux roues (Nathan 2008).",
+            "why": "Vérifie la rotation avec laquelle la page fait voler la balle : (30 − 20)/(2 · 36,4 mm) = 137,4 par seconde, 21,86 tours.",
+            "step": "Les deux points de contact sont à un diamètre l’un de l’autre, en travers du lancer. Si la balle avance à v et tourne à ω, l’un se déplace à v + rω, l’autre à v − rω. En les égalant aux bandes : v = (v₁ + v₂)/2 et ω = (v₁ − v₂)/(2r)."
+          },
+          "lift": {
+            "title": "La force de Magnus au lancer : 2,32 m/s²",
+            "setting": "Le départ de la page : la balle part à 25 m/s avec un paramètre de rotation de 0,2.",
+            "reads": "F_M = ½·C_L·ρ·A·v², dans la direction ω̂ × v̂ (Nathan 2008), avec C_L = 0,09 + 0,6·S au-dessus de S = 0,1 (Sawicki, Hubbard et Stronge, tel que Meyer et Bohn le donnent) ; cela décrit excellemment les mesures de Nathan de S = 0,1 à 0,3.",
+            "why": "Vérifie ce que la rotation ajoute à l’accélération de la balle dans les équations du mouvement de la page au lancer : C_L = 0,21, 2,317 m/s², environ un quart de g."
+          },
+          "drag": {
+            "title": "La traînée au lancer : 3,86 m/s²",
+            "setting": "Le départ de la page : la balle part à 25 m/s.",
+            "reads": "F_D = ½·C_D·ρ·A·v², contre le mouvement (Nathan 2008) ; pour une balle de baseball lancée, Kagan et Nathan ont trouvé C_D = 0,346, et de 0,28 à 0,58 sur près de 8000 lancers.",
+            "why": "Vérifie la traînée dans les équations du mouvement de la page : avec 0,346, ce serait 3,818 m/s². La page prend 0,35, la valeur à deux chiffres, donc ses 3,862 m/s² font 1,2 % de plus, dans la moitié de son dernier chiffre."
+          },
+          "table": {
+            "title": "Le lancer de Nathan : 21 pouces après 55 pieds",
+            "setting": "Un lancer à 75 mph (33,5 m/s) avec 1800 tours par minute, S = 0,20 : bandes à 40,39 et 26,67 m/s, côte à côte, lancé à l’horizontale depuis 2 m ; la déviation lue à 55 pieds (16,76 m).",
+            "reads": "Le tableau de Nathan donne la déviation d’un tel lancer après 55 pieds : 21 pouces, calculée avec la traînée d’Adair et la portance de Sawicki, Hubbard et Stronge, et en accord avec les observations.",
+            "why": "Vérifie le vol de la page dans son ensemble : sa déviation après 55 pieds, 54,0 cm (21,3 pouces), contre les 53,3 cm du tableau, à un demi-pouce près, l’arrondi du tableau."
+          },
+          "vacuum": {
+            "title": "Sans air : 56,87 m",
+            "setting": "Pas d’air ; bandes égales à 25 m/s, donc pas de rotation ; lancé à 30° depuis 1 m.",
+            "reads": "Un corps lancé à v et θ depuis la hauteur y₀ retombe après d = (v·cos θ/g)·(v·sin θ + √((v·sin θ)² + 2g·y₀)) (Wikipedia, « Projectile motion »).",
+            "why": "Vérifie le vol calculé pas à pas et la chute trouvée à l’intérieur de son pas : 56,87 m le long du sol."
+          }
+        }
+      },
+      "symbols": {
+        "launcher_v": "vitesse de la balle au départ",
+        "launcher_r": "rayon de la balle",
+        "launcher_omega": "rotation de la balle",
+        "launcher_v12": "vitesses des deux bandes de roulement",
+        "launcher_f": "tours par seconde",
+        "launcher_aM": "force de Magnus par masse de la balle",
+        "launcher_FM": "force de Magnus",
+        "launcher_m": "masse de la balle",
+        "launcher_CL": "coefficient de portance",
+        "launcher_rho": "masse volumique de l’air",
+        "launcher_A": "section de la balle",
+        "launcher_S": "paramètre de rotation",
+        "launcher_aD": "traînée par masse de la balle",
+        "launcher_FD": "traînée",
+        "launcher_CD": "coefficient de traînée",
+        "launcher_d": "déviation après 55 pieds",
+        "launcher_x": "position en travers du lancer, avec effet et sans",
+        "launcher_range": "portée le long du sol",
+        "launcher_theta": "angle du lancer au-dessus de l’horizontale",
+        "launcher_y0": "hauteur d’où part la balle"
+      }
+    }
+  }
+}

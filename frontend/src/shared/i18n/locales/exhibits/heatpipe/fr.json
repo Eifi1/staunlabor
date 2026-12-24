@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "heatpipe": {
+      "at": {
+        "pipe": "Devant vous se trouve un tube de cuivre de 30 cm, coupé dans sa longueur. À gauche, une puce d’ordinateur le chauffe ; à droite, des ailettes le refroidissent, de fines tôles dans l’air. Le tube ne contient pas d’air, seulement une gorgée d’eau et sa vapeur. Sur la paroi intérieure se trouve la mèche, un feutre de fines fibres de cuivre.",
+        "play": "Levez le bout chaud. L’eau doit alors remonter jusqu’à la puce. À partir de quelle inclinaison la mèche n’y arrive-t-elle plus ?"
+      },
+      "view_scene": "Un tube coupé entre puce et ailettes : la vapeur file au milieu vers le bout frais, l’eau revient par la mèche",
+      "view_drop": "Deux barres : l’écart de température le long du caloduc et le long de la tige de cuivre",
+      "view_limit": "La plus grande chaleur transportée par le tube, selon l’inclinaison",
+      "view_measured": "Six limites : celles du modèle face aux mesures",
+      "scene": {
+        "chip": "puce",
+        "vapour": "vapeur",
+        "water": "eau dans la mèche",
+        "fins": "ailettes"
+      },
+      "drop": {
+        "pipe": "Caloduc : {{k}} K",
+        "dry": "Caloduc : à sec, le bout chaud chauffe de plus en plus",
+        "rod": "Tige de cuivre, aussi épaisse : {{k}} K",
+        "caption": "Voilà l’écart de température qu’il faut à la chaleur de la puce pour parcourir le tube ou la tige. Un écart d’un kelvin (K) vaut un degré Celsius. Pour le caloduc, on prend partout la valeur mesurée à plat sur sa partie centrale ; la mèche, aux deux bouts, en coûte encore un peu."
+      },
+      "limit": {
+        "up": "Chaleur en W",
+        "along": "Inclinaison en degrés (positive : puce en haut)",
+        "most": "le maximum possible",
+        "now": "chaleur de la puce",
+        "caption": "Si le point est au-dessus de la courbe, la mèche s’assèche."
+      },
+      "measured": {
+        "up": "Limite dans le modèle, W",
+        "along": "Limite mesurée, W",
+        "equal": "les deux égales",
+        "fitted": "utilisées pour l’ajustement",
+        "tested": "pour vérifier",
+        "caption": "Les limites de deux tubes, à plat et debout, mesurées à l’université d’Auburn. Le modèle n’en connaissait pas quatre."
+      },
+      "play": {
+        "title": "L’eau qui tourne en rond",
+        "hint": "Inclinez le tube ou augmentez la chaleur. Tous les nombres valent pour ce modèle de deux tubes mesurés.",
+        "caption": "Les points ne montrent que le chemin : en réalité, vapeur et eau vont à d’autres vitesses. Le tube est dessiné quatre fois plus épais qu’il ne l’est par rapport à sa longueur.",
+        "pipes": {
+          "wide": "Tube de 9,5 mm",
+          "thin": "Tube de 6,35 mm"
+        },
+        "positions": {
+          "level": "à plat",
+          "above": "puce en haut",
+          "below": "puce en bas"
+        },
+        "heat": "Chaleur de la puce",
+        "heat_hint": "La chaleur que la puce dégage chaque seconde. 1 watt (W), c’est 1 joule par seconde.",
+        "tilt": "Inclinaison",
+        "tilt_hint": "À 90°, le tube est debout, puce en haut ; à −90°, puce en bas.",
+        "temp": "Température du tube",
+        "temp_hint": "L’eau chaude est plus fluide et traverse plus facilement la mèche.",
+        "limit_tile": "Au plus",
+        "pipe_tile": "Écart le long du caloduc",
+        "rod_tile": "Écart dans la tige de cuivre",
+        "flow_tile": "Eau qui s’évapore",
+        "round_tile": "Un tour de toute l’eau",
+        "dry_tile": "S’assèche à partir de",
+        "no_drop": "à sec : pas de valeur stable",
+        "never_dry": "à aucune inclinaison",
+        "always_dry": "à sec à toute inclinaison",
+        "status": {
+          "wet": "Le tube transporte {{heat}} W, et la température n’y baisse que d’environ {{pipe}} K sur sa longueur. Une tige de cuivre aussi épaisse aurait besoin de {{rod}} K. Dans cette position, la mèche suivrait jusqu’à {{limit}} W.",
+          "dry": "C’est trop : la puce dégage {{heat}} W, mais la mèche ne ramène de l’eau que pour {{limit}} W. Le bout chaud s’assèche, et la puce chauffe de plus en plus."
+        }
+      },
+      "model": {
+        "intro": "L’eau a besoin de beaucoup de chaleur pour s’évaporer. Cette chaleur se trouve ensuite dans la vapeur et se libère là où elle redevient eau. Comme le tube ne contient pas d’air, l’eau s’évapore aussi bien au-dessous de 100 °C, et la vapeur file d’elle-même vers le bout frais.",
+        "carry": "La chaleur est l’eau qui s’évapore chaque seconde, multipliée par la chaleur qu’il faut pour un kilogramme. Pour 40 W, 17 milligrammes par seconde suffisent à 60 °C.",
+        "pull": "C’est la mèche qui ramène l’eau. Ses pores fins aspirent comme une éponge, d’autant plus fort qu’ils sont étroits. Si la puce est plus haute, le poids de l’eau s’en déduit. Si elle est plus basse, il aide.",
+        "darcy": "La pression qui reste pousse l’eau à travers les pores. Plus le chemin est long et l’eau visqueuse, moins il en arrive. S’il s’en évapore à la puce plus qu’il n’en arrive, la mèche s’assèche.",
+        "warm": "Chaud, le tube transporte davantage : à plat, au plus 34 W à 20 °C, 63 W à 60 °C et 88 W à 100 °C. C’est surtout parce que l’eau est 3,6 fois plus fluide à 100 °C qu’à 20 °C.",
+        "bird": "Dans cet objet aussi, un liquide s’évapore et se condense dans un récipient fermé, et fait ainsi bouger un oiseau :"
+      },
+      "computed": {
+        "limit": "Le tout donne la plus grande chaleur que la mèche peut suivre. C’est une formule directe ; la page la recalcule à chaque changement.",
+        "fitted": "Ces tubes existent : ils ont été mesurés en 2020 pour un mémoire de master à l’université d’Auburn. La finesse de la mèche n’y était pas connue. Deux nombres sont donc ajustés, sur le gros tube à plat et debout avec le bout chaud en haut : des pores de 36 micromètres de rayon, et la facilité avec laquelle l’eau les traverse. Le modèle retrouve quatre autres mesures à 13 % près.",
+        "rough": "Le modèle ne calcule pas l’écart de température dans le tube. Il prend la conductivité mesurée du gros tube, à plat et à sa limite : 80 000 W/(m·K), 205 fois celle du cuivre. On n’y a mesuré que 1,5 °C, comme écart entre deux capteurs, chacun précis à 0,5 °C ; la valeur peut donc être fausse de moitié environ. L’auteur estime ses capteurs étalonnés à environ 0,1 °C. Debout, c’était 142 fois avec le bout chaud en bas et 56 fois avec le bout chaud en haut.",
+        "left_out": "On laisse de côté le chemin de la puce au tube et du tube à l’air ; là aussi, la chaleur a besoin d’un écart de température. De même pour l’écart qu’il lui faut pour traverser la mèche mouillée aux deux bouts : la mesure ne portait que sur la partie centrale. Il manque le frottement de la vapeur, au plus 4 % de la pression, et d’autres limites, par exemple quand l’eau se met à bouillir dans la mèche."
+      },
+      "sweet": {
+        "answer": "Voici comment la chaleur sort de l’ordinateur : près de la puce, de l’eau s’évapore et l’emporte. À l’autre bout du tube, la vapeur redevient eau et la cède aux ailettes, et là, l’air l’emporte. Pas besoin de pompe : la mèche aspire l’eau en retour.",
+        "trick": "L’astuce, c’est l’évaporation. Un gramme d’eau emporte ainsi autant de chaleur qu’environ 560 grammes qui se réchauffent d’un degré, sans devenir plus chaud lui-même. C’est pourquoi 2,7 grammes d’eau et presque aucun écart de température en chemin suffisent dans le gros tube.",
+        "rod": "Dans le cuivre, en revanche, aucune eau ne circule : la chaleur est seulement transmise de proche en proche. Plus il doit en passer, plus l’écart de température doit être grand : 334 K pour 40 W dans une tige de 9,5 mm d’épaisseur, environ 1,6 K le long du tube. Avec 1,6 K, la tige ne transporterait que 0,2 W.",
+        "price": "Le prix, c’est la position. Dans le modèle, à 60 °C, le gros tube transporte 63 W à plat, 113 W avec la puce en bas, 14 W seulement avec la puce en haut. Pour 40 W, c’est fini à 28 degrés. Au-delà de 38 cm, cette mèche ne pourrait pas du tout lever l’eau.",
+        "wire": "Que le cuivre conduise tout de même très bien pour un métal, cet objet le montre :"
+      },
+      "symbols": {
+        "Q": "chaleur qui passe chaque seconde",
+        "Qmax": "plus grande chaleur que la mèche peut suivre",
+        "flow": "eau qui s’évapore chaque seconde",
+        "mmax": "eau que la mèche ramène au plus chaque seconde",
+        "h": "chaleur d’évaporation de l’eau, 2,36 MJ/kg à 60 °C",
+        "dp": "pression qui pousse l’eau dans la mèche",
+        "sigma": "tension superficielle de l’eau",
+        "r": "rayon des pores de la mèche, 36 µm",
+        "rho": "masse volumique de l’eau",
+        "g": "accélération de la pesanteur, 9,81 m/s²",
+        "L": "longueur du tube",
+        "phi": "inclinaison, positive avec le bout chaud en haut",
+        "kappa": "perméabilité de la mèche, rapportée à ses pores",
+        "a": "section des pores de la mèche",
+        "mu": "viscosité de l’eau",
+        "way": "chemin moyen du bout chaud au bout frais",
+        "lambda": "conductivité thermique, 390 W/(m·K) pour le cuivre",
+        "A": "section de la tige",
+        "dT": "écart de température sur ce chemin"
+      }
+    },
+    "checks": {
+      "cases": {
+        "heatpipe": {
+          "wide_below": {
+            "title": "Gros tube, puce en bas : 141,6 W",
+            "setting": "Tube de 9,5 mm, debout, bout chaud en bas, 88,2 °C.",
+            "reads": "Mémoire de master de C. Gomes, université d’Auburn 2020, tableau 6-2 : à 141,6 W, ce tube a commencé à s’assécher. Le mémoire indique 8 % d’incertitude.",
+            "why": "Vérifie l’aide de la pesanteur. Le modèle n’est ajusté qu’aux deux autres positions de ce tube ; ici, il calcule 147,7 W, 4 % de plus. On admet 8 %."
+          },
+          "thin_level": {
+            "title": "Tube mince, à plat : 16,4 W",
+            "setting": "Tube de 6,35 mm, à plat, 28,1 °C.",
+            "reads": "Le même tableau : à plat, le tube mince est allé jusqu’à 16,4 W.",
+            "why": "Montre où le modèle est le plus grossier : 18,5 W, 13 % de trop. La limite a été lue à l’œil en chauffant par paliers. On admet 15 %."
+          },
+          "thin_below": {
+            "title": "Tube mince, puce en bas : 38,4 W",
+            "setting": "Tube de 6,35 mm, debout, bout chaud en bas, 38,3 °C.",
+            "reads": "Le même tableau : avec l’aide de la pesanteur, le tube mince est allé jusqu’à 38,4 W.",
+            "why": "Vérifie le modèle sur un tube auquel rien n’est ajusté : 38,2 W. On admet les 8 % de la mesure."
+          },
+          "thin_above": {
+            "title": "Tube mince, puce en haut : 5,6 W",
+            "setting": "Tube de 6,35 mm, debout, bout chaud en haut, 26,4 °C.",
+            "reads": "Le même tableau : contre la pesanteur, le tube mince s’arrêtait déjà à 5,6 W.",
+            "why": "Vérifie ce qui reste de l’aspiration quand l’eau doit monter toute la longueur : 5,4 W. On admet 8 %."
+          },
+          "rod": {
+            "title": "La tige de cuivre aurait besoin de 334 K",
+            "setting": "40 W, 9,5 mm d’épaisseur, à plat, 60 °C.",
+            "reads": "Wikipédia, « Thermal conduction » : la chaleur à travers une tige est la conductivité fois la section fois l’écart de température, divisé par la longueur.",
+            "why": "Vérifie la comparaison sur laquelle repose la page.",
+            "step": "Le chemin est la partie centrale et la moitié de chaque bout, 23,2 cm. La section de la tige est de 71,3 mm². 40 W fois 0,232 m, divisé par 390 W/(m·K) et par la section, font 334 K."
+          },
+          "flow": {
+            "title": "17 milligrammes d’eau par seconde",
+            "setting": "40 W, tube de 9,5 mm, à plat, 60 °C.",
+            "reads": "Wikipédia, « Latent heat » : la chaleur est la masse fois la chaleur latente de la substance. Et le mémoire, tableau 3-1 : 2359 kJ/kg pour l’eau à 60 °C.",
+            "why": "Vérifie combien peu d’eau suffit pour emporter la chaleur d’une puce.",
+            "step": "40 W, ce sont 40 joules par seconde. Divisés par 2359 joules par gramme, cela fait 0,017 gramme."
+          }
+        }
+      },
+      "symbols": {
+        "heatpipe_Q": "chaleur qui passe chaque seconde",
+        "heatpipe_Qmax": "plus grande chaleur que la mèche peut suivre",
+        "heatpipe_flow": "eau qui s’évapore chaque seconde",
+        "heatpipe_h": "chaleur d’évaporation de l’eau, 2,36 MJ/kg à 60 °C",
+        "heatpipe_sigma": "tension superficielle de l’eau",
+        "heatpipe_r": "rayon des pores de la mèche, 36 µm",
+        "heatpipe_rho": "masse volumique de l’eau",
+        "heatpipe_g": "accélération de la pesanteur, 9,81 m/s²",
+        "heatpipe_L": "longueur du tube",
+        "heatpipe_phi": "inclinaison, positive avec le bout chaud en haut",
+        "heatpipe_kappa": "perméabilité de la mèche, rapportée à ses pores",
+        "heatpipe_a": "section des pores de la mèche",
+        "heatpipe_mu": "viscosité de l’eau",
+        "heatpipe_way": "chemin moyen du bout chaud au bout frais",
+        "heatpipe_lambda": "conductivité thermique, 390 W/(m·K) pour le cuivre",
+        "heatpipe_A": "section de la tige",
+        "heatpipe_dT": "écart de température entre les bouts"
+      }
+    }
+  }
+}

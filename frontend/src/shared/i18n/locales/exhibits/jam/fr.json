@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "jam": {
+      "at": {
+        "ring": "Une route en anneau à une seule voie, longue de 900 m, avec 20 voitures. Il n’y a ni accident, ni travaux, ni bretelle d’accès. Toutes partent à intervalles égaux, à 135 km/h. Peu après, une première voiture est à l’arrêt.",
+        "play": "Vous choisissez combien de voitures roulent, à quelle fréquence quelqu’un lambine et à quelle vitesse on peut aller au plus. Lambiner veut dire ici : pendant une seconde, une voiture roule 27 km/h moins vite qu’elle ne pourrait. Vous pouvez aussi arrêter une seconde la voiture entourée ; on voit le mieux ce qui s’ensuit quand personne d’autre ne lambine.",
+        "real": "Ces voitures sont un modèle. L’expérience a aussi été faite avec de vraies voitures : au Japon, 22 voitures ont roulé sur un anneau de 230 m, le plus régulièrement possible, à environ 30 km/h. Au bout d’un certain temps, plusieurs ont dû s’arrêter complètement. Le bouchon comptait cinq voitures et reculait à environ 20 km/h (Sugiyama et d’autres, 2008)."
+      },
+      "view_ring": "La route en anneau vue d’en haut avec toutes ses voitures",
+      "view_time": "La position de chaque voiture au cours des cent dernières secondes",
+      "view_trick": "Voitures par heure, selon le nombre de voitures sur l’anneau",
+      "play": {
+        "title": "Une route en anneau sans obstacle",
+        "hint": "Laissez rouler jusqu’à ce qu’une première voiture s’arrête.",
+        "another": "Nouvel essai",
+        "brake": "Un arrêt",
+        "cars": "Voitures sur l’anneau",
+        "cars_hint": "Jusqu’au repère, toutes ont assez de place pour la vitesse maximale, tant que personne ne lambine.",
+        "dawdle": "Lambiner",
+        "dawdle_hint": "À quelle fréquence une voiture roule pendant une seconde 27 km/h moins vite qu’elle ne pourrait.",
+        "top": "Vitesse maximale",
+        "top_hint": "Qui roule moins vite a besoin de moins de place devant soi.",
+        "caption": "Les voitures à l’arrêt ont une couleur à elles. On roule dans le sens des aiguilles d’une montre. Au trait en haut à gauche, l’anneau est coupé pour l’image du dessous.",
+        "standing_tile": "À l’arrêt maintenant",
+        "first_tile": "Premier arrêt après",
+        "none_yet": "aucun encore",
+        "long_standing_tile": "À l’arrêt, à la longue",
+        "speed_tile": "Vitesse moyenne, à la longue",
+        "calm_tile": "Vitesse moyenne si personne ne lambine",
+        "flow_tile": "Voitures en un point, à la longue",
+        "back_tile": "Un bouchon recule à",
+        "status": {
+          "calm": "Personne ne lambine et toutes ont assez de place : à la longue, toutes roulent à {{speed}} km/h. Si une voiture s’arrête un instant, la perturbation s’efface.",
+          "tight": "Personne ne lambine, mais il y a trop de monde pour {{top}} km/h. À la longue, les voitures roulent en moyenne à {{speed}} km/h.",
+          "fluid": "À la longue, presque aucune voiture ne s’arrête jamais. Elles roulent en moyenne à {{speed}} km/h.",
+          "jam": "À la longue, {{standing}} voitures sur {{cars}} sont en moyenne à l’arrêt, et rien ne barre la route. Si personne ne lambinait, elles pourraient rouler en moyenne à {{calm}} km/h."
+        }
+      },
+      "scene": {
+        "clock": "{{clock}} min",
+        "standing": "à l’arrêt : {{n}} sur {{cars}}",
+        "speed": "{{speed}} km/h en moyenne"
+      },
+      "chart": {
+        "axis_time": "temps en s",
+        "axis_place": "position sur l’anneau, sens de la marche →",
+        "stands": "à l’arrêt",
+        "drives": "roule",
+        "marked": "voiture entourée",
+        "backwards": "vitesse à laquelle un bouchon recule",
+        "caption": "Chaque ligne est une seconde, la plus récente en bas. Une voiture qui roule descend vers la droite, un bouchon vers la gauche : il va à contresens de la marche."
+      },
+      "trick": {
+        "axis_cars": "voitures sur l’anneau",
+        "axis_flow": "voitures par heure en un point",
+        "calm": "personne ne lambine",
+        "dawdling": "on lambine {{dawdle}} % du temps",
+        "caption": "Le point est votre réglage. À droite du sommet, plus il y a de voitures sur l’anneau, moins il en passe."
+      },
+      "sweet": {
+        "hand_on": "Le bouchon naît de petits retards qui ne se rattrapent plus. Quand une voiture ralentit un instant, l’espace derrière elle se réduit. S’il est assez grand, la suivante ne remarque rien. S’il est juste, elle doit freiner aussi, puis celle d’après, et la perturbation recule de voiture en voiture. Si d’autres lambinent en chemin, elle grandit jusqu’à ce que quelqu’un s’arrête.",
+        "room": "Dans le modèle, on peut calculer la place qu’il faut, car toute voiture peut s’y arrêter en une seconde. Les vraies ne le peuvent pas et ont besoin de bien plus. À 135 km/h, une voiture parcourt 37,5 m en une seconde. Il lui faut cet espace libre devant elle, plus 7,5 m pour elle-même, 45 m en tout. Sur 900 m, il y a donc place pour 20 voitures, mais sans aucune réserve. Si personne ne lambine, toutes roulent à 135 km/h. Si toutes lambinent 30 % du temps, elles ne font plus que 73 km/h en moyenne, et 4 sur 20 sont à l’arrêt.",
+        "tips": "Davantage de voitures n’en fait alors pas passer davantage. Si l’on lambine 30 % du temps, il passe en un point environ 1400 voitures par heure avec 10 voitures sur l’anneau, environ 1600 avec 20, et de nouveau environ 1400 avec 40. Le maximum se trouve vers 15.",
+        "help": "Une vitesse maximale plus basse aide-t-elle ? Réglez 24 voitures et passez de 135 à 81 km/h. En moyenne, 2,3 voitures sont alors à l’arrêt au lieu de 6,6, et la vitesse moyenne ne baisse que de 60 à 57 km/h. Dans le modèle, le trafic devient donc plus calme, mais pas plus rapide. Il devient plus rapide avec moins de voitures ou si l’on lambine moins."
+      },
+      "model": {
+        "intro": "Kai Nagel et Michael Schreckenberg ont publié ce modèle en 1992. La route est faite de cases, et le temps avance par pas d’une seconde. À chaque pas, les mêmes règles valent pour toutes les voitures à la fois.",
+        "rules": "D’abord : accélérer d’un cran, mais jamais au-delà de la vitesse permise ni plus loin que la voiture de devant. Ensuite : avec la probabilité p, ralentir d’un cran, c’est-à-dire lambiner. Enfin : rouler.",
+        "scale": "Une case mesure 7,5 m, la place que prend une voiture dans un bouchon. Une case par seconde, c’est 27 km/h ; cinq cases, 135 km/h. L’anneau a 120 cases. Lambiner représente tout ce qui fait que les gens roulent irrégulièrement.",
+        "edge": "Sans lambiner. Chaque voiture a besoin de sa propre case et, devant elle, d’autant de cases libres qu’elle en parcourt en une seconde. Si une plus grande part des cases est occupée, toutes ne peuvent plus atteindre la vitesse maximale. À cinq cases par seconde, c’est un sixième, ici 20 cases sur 120.",
+        "flow": "Toujours sans lambiner : tant de voitures passent en un point par seconde. Sur une route vide, c’est le nombre de voitures qui compte, sur une route pleine le nombre de cases libres.",
+        "stop": "Si, sans que personne ne lambine, une voiture sur 20 s’arrête une seconde, chacune des autres doit aussi s’arrêter une fois, l’une après l’autre, de l’avant vers l’arrière. Ensuite, toutes roulent de nouveau à 135 km/h. Avec 15 voitures, aucune autre n’a besoin de s’arrêter. Avec 24 voitures, il y en a désormais toujours exactement une à l’arrêt : l’arrêt fait sans fin le tour de l’anneau, à reculons, à 27 km/h.",
+        "back": "Quand on lambine. Seule la première voiture peut quitter un bouchon. À chaque seconde, elle y parvient avec la probabilité 1 − p. La suivante est alors la première, une case plus en arrière. La tête du bouchon recule donc, qu’il soit court ou long.",
+        "measured": "Pour p = 0,3, cela fait 18,9 km/h, pour p = 0,5 encore 13,5 km/h. Sur des autoroutes, on a mesuré environ 15 km/h (selon Nagel et Schreckenberg) et environ 20 km/h (selon Sugiyama et d’autres).",
+        "exact": "Combien de voitures passent quand on lambine, on ne le sait exactement que pour une vitesse maximale d’une case par seconde, et sur une route sans fin. Pour une vitesse maximale plus élevée, il faut faire tourner le modèle."
+      },
+      "computed": {
+        "system": "Il n’y a pas d’équation différentielle ici. Position, temps et vitesse sont des nombres entiers, et le navigateur applique les règles à chaque voiture, seconde après seconde.",
+        "means": "Les valeurs à la longue sont des moyennes sur toutes les voitures et 6000 secondes ; les 600 secondes d’avant ne comptent pas. Pour la courbe de l’astuce, ce sont 1500 secondes par point.",
+        "chance": "Un nombre aléatoire décide si une voiture lambine ; chaque voiture en reçoit un à elle à chaque seconde. La même valeur de départ donne toujours le même essai, quelle que soit la vitesse à laquelle on le regarde. « Nouvel essai » prend la valeur suivante.",
+        "left_out": "Laissés de côté : les dépassements, d’autres voies, les bretelles d’accès, les camions et le regard plus loin que la voiture de devant. Dans le modèle, toute voiture peut s’arrêter en une seconde ; les vraies ne le peuvent pas. Le nombre de voitures n’est juste qu’à peu près, lui aussi : pour une voie d’autoroute, Nagel et Schreckenberg donnent au plus environ 2000 voitures par heure ; dans leur modèle, si l’on lambine 50 % du temps, c’est au plus environ 1150. Et l’endroit où se trouve le sommet de la courbe dépend aussi de la longueur de l’anneau."
+      },
+      "symbols": {
+        "v": "vitesse d’une voiture en cases par seconde",
+        "vmax": "vitesse maximale en cases par seconde",
+        "d": "cases libres jusqu’à la voiture de devant",
+        "p": "probabilité de lambiner pendant une seconde",
+        "x": "case où se trouve la voiture",
+        "rhoc": "plus grande part de cases occupées pour laquelle toutes roulent à la vitesse maximale",
+        "rho": "part des cases occupées",
+        "J": "voitures qui passent en un point par seconde",
+        "w": "vitesse à laquelle un bouchon recule",
+        "l": "longueur d’une case, 7,5 m",
+        "tau": "durée d’un pas, 1 s",
+        "vbar": "vitesse moyenne en cases par pas",
+        "N": "nombre de voitures",
+        "T": "nombre de pas comptés",
+        "vk": "vitesse de la k-ième voiture au pas t"
+      }
+    },
+    "checks": {
+      "cases": {
+        "jam": {
+          "edge": {
+            "title": "De la place pour toutes : un sixième",
+            "setting": "20 voitures, personne ne lambine, 135 km/h ; l’une s’arrête un instant au début.",
+            "reads": "À cinq cases par seconde, un sixième des cases peut être occupé.",
+            "why": "Vérifie jusqu’à combien de voitures une perturbation s’efface entièrement. On cherche le plus grand nombre pour lequel toutes ont retrouvé la vitesse maximale au bout de dix minutes."
+          },
+          "crowded": {
+            "title": "40 voitures sans lambiner",
+            "setting": "40 voitures, personne ne lambine, 135 km/h.",
+            "reads": "Un tiers des cases est occupé, deux tiers sont libres. C’est la plus petite valeur qui compte.",
+            "why": "Vérifie combien de voitures passent sur une route pleine."
+          },
+          "coasting": {
+            "title": "Presque seul sur la route",
+            "setting": "5 voitures, on lambine 50 % du temps, 135 km/h.",
+            "reads": "Qui lambine une seconde sur deux roule en moyenne une demi-case de moins que permis. Nagel et Schreckenberg font correspondre cela à environ 120 km/h.",
+            "why": "Vérifie l’effet de lambiner et la conversion des cases en mètres."
+          },
+          "exact": {
+            "title": "Le seul nombre exact quand on lambine",
+            "setting": "60 voitures, on lambine 50 % du temps, 27 km/h.",
+            "reads": "La moitié des cases est occupée, et l’on lambine une fois sur deux.",
+            "why": "Vérifie le hasard dans le modèle. La formule vaut pour une route sans fin, l’essai est aléatoire et l’anneau court ; la valeur peut donc s’écarter de 2 %."
+          },
+          "stop": {
+            "title": "Un arrêt qui recule",
+            "setting": "24 voitures, personne ne lambine, 135 km/h ; l’une s’arrête un instant au début.",
+            "reads": "Sans hasard, le motif se décale d’une case vers l’arrière à chaque pas.",
+            "why": "Vérifie à quelle vitesse l’arrêt fait le tour de l’anneau, d’après la position de la voiture à l’arrêt au bout d’une minute."
+          },
+          "ring": {
+            "title": "Le bouchon sur le vrai anneau",
+            "setting": "20 voitures, on lambine 30 % du temps, 135 km/h.",
+            "reads": "Sept secondes sur dix, une voiture repart à l’avant.",
+            "why": "Compare la vitesse du bouchon à celle qui a été mesurée, environ 20 km/h. Que les voitures lambinent ici 30 % du temps est un choix de cette page."
+          }
+        }
+      },
+      "symbols": {
+        "jam_rhoc": "plus grande part de cases occupées pour laquelle toutes roulent à la vitesse maximale",
+        "jam_vmax": "vitesse maximale en cases par seconde",
+        "jam_J": "voitures qui passent en un point",
+        "jam_rho": "part des cases occupées",
+        "jam_vbar": "vitesse moyenne en cases par seconde",
+        "jam_p": "probabilité de lambiner pendant une seconde",
+        "jam_w": "vitesse à laquelle un bouchon recule",
+        "jam_l": "longueur d’une case",
+        "jam_tau": "durée d’un pas"
+      }
+    }
+  }
+}

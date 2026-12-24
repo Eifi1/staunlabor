@@ -1,23 +1,18 @@
 import { fireEvent, screen } from "@testing-library/react";
-import en from "@/shared/i18n/locales/en.json";
-import { checkCases } from "@/features/experiments/checks";
 import { EXHIBITS } from "@/features/experiments/exhibits";
 import fixtures from "@/features/experiments/test-fixtures.json";
 import { mockApi } from "@eifi1/ui-kit/testing";
 import { DEFAULT_EQUATION_LABELS } from "@eifi1/ui-kit/math";
 import { api } from "@/shared/api/client";
+import { EN } from "./catalogue";
 
 /** The exhibits' English words, as the screen shows them. */
-export const E = en.experiments;
+export const E = EN.experiments;
 
 /** No exhibit checked yet: what the server answers until an admin checks one.
- *  The exhibits with cases are the ones `checks.json` holds cases for, as the
- *  server lists them, so an exhibit that gains or loses its cases needs no
- *  edit here. */
+ *  Every exhibit has cases (each page hands the frame its own). */
 export const UNCHECKED = {
-  with_cases: EXHIBITS.map((entry) => entry.exhibit)
-    .filter((exhibit) => checkCases(exhibit).length > 0)
-    .sort(),
+  with_cases: EXHIBITS.map((entry) => entry.exhibit).sort(),
   checked: [] as { exhibit: string; checked_on: string }[],
 };
 

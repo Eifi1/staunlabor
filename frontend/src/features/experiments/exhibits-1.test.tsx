@@ -17,7 +17,8 @@ import type { ChairAnalysis, ElephantFigures, RaceAnalysis, SmokeFigures } from 
 import { ChairPage, autoView } from "./chair-page";
 import { CoilPage } from "./coil-page";
 import { CoilTrack } from "./coil-track";
-import { SpherePage, tempoFor } from "./sphere-page";
+import { tempoFor } from "./sphere-hand";
+import { SpherePage } from "./sphere-page";
 import { PlatformPage, autoPosture } from "./platform-page";
 import { RacePage } from "./race-page";
 import { ElephantPage } from "./elephant-page";

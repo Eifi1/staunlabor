@@ -13,7 +13,7 @@ PDF, which permits reading on screen; English Wikipedia's "Hamming(7,4)" and
 "Hamming code" from their wikitext.
 
 There is no time loop: the page plays the browser port (``simulate/hamming.ts``),
-held to this engine by ``engine-cases.json``; what is measured here is what
+held to this engine by ``simulate/cases``; what is measured here is what
 the page shows, the engine's :func:`play` and :func:`chances`. The expected
 values are the sources' own rules worked by hand (Hamming's parity checks over
 his Table II, his tables as printed, the binomial sum), never the engine's

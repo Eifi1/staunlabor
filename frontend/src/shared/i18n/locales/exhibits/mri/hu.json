@@ -1,0 +1,199 @@
+{
+  "experiments": {
+    "mri": {
+      "at": {
+        "water": "Minden hidrogénatomnak van egy magja, a proton, és ez egy parányi mágnes. Egy nagy mágnes terében az iránya úgy jár körbe, mint a pörgettyű tengelye: 1,5 teslánál másodpercenként 63,9 milliószor. A víz tele van velük, a testben lévő víz is.",
+        "echo": "Egy jó ütemű rádióimpulzus egyszerre dönti meg mindet. Ekkor maguk is jelet adnak, de csak rövid ideig: a tér nem mindenütt egyforma erős, egyesek gyorsabban forognak, mint mások, és jeleik hamar kioltják egymást. Egy második impulzus visszahívja őket, visszhangként.",
+        "you": "Itt Ön hívja elő a visszhangot. Alatta a visszhangból egy sor lesz egy fejen át, ahogyan egy MRI-készülék méri. A fej kitalált; az elv a lényeg."
+      },
+      "view_scene": "Balra a szétfutó, majd újra összeérő nyilak, jobbra a közös jelük az időben",
+      "view_picture": "A fejen átmenő sor szürke árnyalatokban, alatta a fényessége görbeként a hely és a frekvencia szerint",
+      "view_ahead": "Öt nyíl: hány fordulattal járnak a középső előtt a második impulzus előtt és után",
+      "tissues": {
+        "white": "fehér",
+        "grey": "szürke",
+        "fluid": "folyadék"
+      },
+      "scene": {
+        "arrows": "Nyilak felülről",
+        "signal": "Az összes közös jele",
+        "ms": "ms"
+      },
+      "picture": {
+        "caption": "Egy sor egy kitalált fejen át, fültől fülig, a visszhang 101 mért értékéből számolva: kívül folyadék, aztán az agy szürke- és fehérállománya, középen egy folyadékkal teli kamra. A legfényesebb rész fehér. A mm-ben megadott hely alatt az áll, hány kilohertzcel magasabb vagy mélyebb ott a frekvencia."
+      },
+      "ahead": {
+        "pulse": "2. impulzus",
+        "echo": "Visszhang",
+        "caption": "Fordulatnyi előny a középső nyílhoz képest, öt nyílra, 1 ppm egyenetlenségnél. A második impulzus az előnyből hátrányt csinál; a tempón nem változtat."
+      },
+      "play": {
+        "title": "Hívja elő a visszhangot",
+        "hint": "Hagyja szétfutni a nyilakat, amíg a jel eltűnik, majd adja meg a második impulzust. Utána hasonlítsa össze a korai és a késői képet.",
+        "call": "Visszhangot!",
+        "tissue": "Nyilak innen",
+        "early": "Korai kép",
+        "late": "Késői kép",
+        "caption": "Balra a nyilak lassítva, olyan helyről nézve, amely a középsővel együtt forog: az egyik színnel a gyorsabbak, a másikkal a lassabbak. Jobbra a közös jelük: az 1 és a 2 az impulzusok, a háromszög a visszhang időpontja. Szaggatva: ennél többet a szövet nem hagy meg.",
+        "time": "Idő az első impulzus után",
+        "time_hint": "Tolja az időt kézzel előre és hátra. A jelek a második impulzusnál és a visszhangnál állnak.",
+        "tau": "Második impulzus ennyi után",
+        "tau_hint": "A visszhang kétszer ennyi idő után jön. Minél később jön, annál többet nyelt már el a szövet.",
+        "flip": "A második impulzus fordít",
+        "flip_hint": "180°-nál az egész legyező átfordul. 90°-nál, mint Erwin Hahnnál 1950-ben, csak a fele jön vissza, 0°-nál semmi.",
+        "uneven": "A tér egyenetlensége",
+        "uneven_hint": "Hány milliomoddal (ppm) erősebb a tér a legerősebb helyén, mint a leggyengébben. 0-nál minden nyíl együtt marad.",
+        "repeat": "Ismétlés ennyinként",
+        "repeat_hint": "Csak a képhez: ehhez a mérést sokszor megismétlik. Ha nem várunk sokáig, csak a gyorsan regenerálódó szövet van újra kipihenve.",
+        "never": "Egyenletes térben soha",
+        "tiles": {
+          "echo": "Csak a visszhang",
+          "alone": "Ott második impulzus nélkül",
+          "fanned": "Körben szétterült ennyi után",
+          "white": "Kép: fehérállomány",
+          "grey": "Kép: szürkeállomány",
+          "fluid": "Kép: agyfolyadék"
+        },
+        "brightest": {
+          "none": "Második impulzus nélkül nincs visszhang, visszhang nélkül itt nincs kép.",
+          "alike": "A képen a két legfényesebb szövet szinte egyforma: alig lehet megkülönböztetni őket.",
+          "white": "A képen a legfényesebb: a fehérállomány.",
+          "grey": "A képen a legfényesebb: a szürkeállomány.",
+          "fluid": "A képen a legfényesebb: a folyadék."
+        },
+        "status": {
+          "start": "Az első impulzus minden nyilat megdöntött. Egymáson fekszenek: teljes jel.",
+          "even": "{{ms}} ms után: teljesen egyenletes térben a nyilak együtt maradnak. Jel: {{signal}}%.",
+          "fan": "{{ms}} ms után: a nyilak szétfutnak. Jel: {{signal}}%.",
+          "none": "{{ms}} ms után: második impulzus nélkül a nyilak tovább futnak szét, visszhang nincs. Jel: {{signal}}%.",
+          "gather": "{{ms}} ms után: a második impulzus megfordította a legyezőt. A visszhang {{echo_ms}} ms-nál jön. Jel: {{signal}}%.",
+          "done": "Visszhang {{echo_ms}} ms-nál: a teljes jel {{echo}}%-a. Második impulzus nélkül ott {{alone}}% lenne.",
+          "done_part": "{{echo_ms}} ms-nál: jel {{there}}%. 180° alatt a második impulzus csak részben fordítja át a nyilakat; a visszhang egymagában {{echo}}% lenne. Második impulzus nélkül ott {{alone}}% lenne."
+        }
+      },
+      "model": {
+        "intro": "Egyetlen atommagot csak a kvantummechanika ír le. Nagyon sok mag összegéhez elég a pörgettyű képe: itt minden nyíl már egy egész csoportot jelent, amely ugyanazt a teret érzi. Hogy egyetlen atom mit felel a „fel vagy le?” kérdésre, azt ez mutatja:",
+        "pitch": "Ennyiszer fordul egy proton másodpercenként: teslánként 42,58 milliószor. 1,5 T-nál ez 63,9 MHz, és csak a pontosan ilyen frekvenciájú rádióimpulzus találja el az ütemet.",
+        "excess": "A tér irányában csak alig több proton áll, mint ellene: a test melege szinte egyenletesen összekeveri őket.",
+        "excess_numbers": "1,5 T-nál és 37 °C-on a többlet egymillió protonra 4,9, 3 T-nál 9,9. Csak ez ad jelet; a többi kioltja egymást. Hogy mégis elég, az a mennyiségen múlik: egy köbmilliméter vízben ez még mindig 330 milliószor egymillió.",
+        "pulse": "A protonokkal együtt forgó gyenge tér negyed fordulattal dönti meg őket. Minden fordulatnál ugyanarra lök, ahogy a hintát ütemre lökjük.",
+        "pulse_numbers": "Ha az impulzus egy ezredmásodpercig tart, elég 5,9 µT, mintegy 255 000-szer kevesebb a mágnes terénél. Ezalatt egy proton mintegy 64 000-szer fordul körbe.",
+        "fan": "A jel az első impulzus után. A tört az egyenetlen térből ered: a nyilak legyezőként szétnyílnak. A mögötte álló rész magából a szövetből ered. A számítás olyan teret vesz, amelyben a legkisebb és a legnagyobb között minden erősség egyformán gyakori (levezetve).",
+        "fan_numbers": "Ha a tér egyik végétől a másikig egy milliomoddal egyenetlen, a leggyorsabb nyilak másodpercenként 64 fordulattal többet tesznek meg, mint a leglassabbak. 15,7 ms után körben minden irányba mutatnak, és a jel nulla.",
+        "echo": "A visszhang magassága a 2τ időpontban. 180°-nál minden visszatér, amit az egyenetlen tér elrontott; a szövet saját csillapítása megmarad.",
+        "echo_numbers": "A szürkeállományban 100 ms után 37%-os visszhang tér vissza, egy milliomoddal egyenetlen térben. Második impulzus nélkül ott 2% lenne.",
+        "history": "Erwin Hahn 1950-ben írta le a visszhangot. Két egyforma impulzust adott, és akkor kapott jelet, amikor semmit sem küldött. Kétszer 90°-nál a visszhang feleakkora, mint a teljes jel, a legmagasabb pedig kétszer 120°-nál. Herman Carr és Edward Purcell 1954-ben egy 90°-os és egy 180°-os impulzust vett, mint itt.",
+        "place": "Így lesz a helyből hangmagasság: a visszhang alatt egy másik tekercs a fej egyik oldalán kicsit erősebbé teszi a teret, mint a másikon. Kicsit arrébb minden kicsit gyorsabban forog.",
+        "place_numbers": "10 mT/m-nél minden milliméter 426 Hz-cel magasabban szól az előzőnél, a teljes, 200 mm-es sor 85 kHz-et fog át. A visszhang tehát minden hely közös akkordja. Frekvenciáira bontva mindegyiknél megmondja, mennyi jel jön onnan.",
+        "bright": "Mennyire lesz fényes egy szövet a képen. A zárójel megmondja, mennyire tért magához a legutóbbi óta, a mögötte álló rész, mennyit vesztett a visszhangig. A víztartalmat itt mindenütt egyformának vesszük.",
+        "bright_numbers": "Korán olvasva és hamar ismételve (16 ms, 500 ms-onként) a fehérállomány 40%-ot, a szürke 36%-ot, a folyadék 11%-ot ad. Későn olvasva és későn ismételve (100 ms, 4000 ms-onként) 33, 36 és 57%: a világos és a sötét helyet cserélt. Így különbözteti meg a gép a szöveteket pusztán a vizük alapján.",
+        "real": "Egy igazi készülék többet tesz: kiválaszt egy szeletet, a többi irányt is megméri, és küzd a zajjal meg a mozgással. Az amerikai NIBIB intézet szerint nem bocsátja ki a röntgen és a CT ionizáló sugárzását, mágnese viszont nagyon nagy erőt fejt ki a vasból és egyes acélokból készült tárgyakra."
+      },
+      "symbols": {
+        "f": "a protonok forgási frekvenciája",
+        "gamma": "fordulat másodpercenként és teslánként, a proton sajátja",
+        "B": "a mágnes tere",
+        "Nup": "a tér irányában álló protonok",
+        "Ndown": "a térrel szemben álló protonok",
+        "h": "Planck-állandó",
+        "k": "Boltzmann-állandó",
+        "T": "a test hőmérséklete",
+        "B1": "a rádióimpulzus együtt forgó tere",
+        "t1": "az impulzus hossza",
+        "S": "a jel a teljes jel hányadaként",
+        "t": "az első impulzus óta eltelt idő",
+        "W": "a leggyorsabb és a leglassabb frekvencia különbsége",
+        "T2": "idő, amely alatt egy szövet jele magától 37%-ra esik",
+        "SE": "a visszhang magassága a teljes jel hányadaként",
+        "theta": "a második impulzus fordítási szöge",
+        "tau": "idő az elsőtől a második impulzusig",
+        "df": "mennyivel magasabb ott a frekvencia, mint középen",
+        "G": "gradiens: a tér növekedése méterenként",
+        "x": "hely, középtől mérve",
+        "H": "egy szövet fényessége a teljes jel hányadaként",
+        "TR": "idő az ismétlésig",
+        "T1": "idő, amely alatt egy szövet 63%-ig magához tér",
+        "TE": "idő a visszhangig",
+        "xy": "egy nyíl helyzete a térre merőlegesen, a középső nyílról nézve",
+        "z": "a tér irányú rész; az 1 a kipihent",
+        "delta": "másodpercenként hány fordulattal gyorsabb a nyíl a középsőnél",
+        "Hx": "fényesség az x helyen",
+        "cn": "a visszhang mért értékei",
+        "n": "a mérés sorszáma a visszhang csúcsától számolva",
+        "L": "a sor hossza, 200 mm"
+      },
+      "computed": {
+        "bloch": "Felix Bloch egyenletei egy nyílra, olyan helyről nézve, amely a középsővel együtt forog: az előnyének megfelelően fordul tovább, a térre merőlegesen elhal, a tér irányában visszanő.",
+        "solved": "Az impulzusok között pontosan megoldhatók: egy forgás szorozva egy lecsengéssel. Maguk az impulzusok pillanatnyi fordulatnak számítanak. Az összes nyíl összege is képlet, ezért az oldalnak nincs szüksége időlépésekre. Próbaként az egyenleteket egyes nyilakra lépésenként integráltuk, ugyanazzal az eredménnyel.",
+        "fourier": "Így lesz a mért értékekből újra sor: mindegyik egy fejen átfutó hullám erőssége, és az összes hullám együtt adja a képet. A kitalált fej bal és jobb oldala egyforma, ezért elegendők a koszinuszhullámok.",
+        "fourier_numbers": "A 101 mérés együtt 1,2 ms-ig tart: a visszhang csúcsa, előtte 50 és utána 50. Mivel csak ennyi van, a görbe az éleknél kicsit túllendül.",
+        "left_out": "Kimaradt: hogy a víz mozog, ami gyengíti a késői visszhangokat; az időt igénylő impulzusok; a zaj; a szövetek eltérő víztartalma; csont, bőr és zsír; a tér egyenetlensége a kép olvasása közben. A T₁ és T₂ idők 1,5 T-ra érvényes közelítő értékek a Wikipédia egyik táblázatából; a folyadéknál a megadott tartomány közepe."
+      },
+      "sweet": {
+        "trick": "Képzeljen el egy versenyfutást. Mindenki együtt indul, és hamar szétnyúlik a mezőny. Egy jelre mindenki visszafordul, és tartja a tempóját. A leggyorsabbnak van a leghosszabb visszaútja, így mindenki ugyanabban a pillanatban ér vissza a rajtvonalra. A második impulzus ez a jel: átfordítja a legyezőt, és aki 1,6 fordulattal elöl járt, most 1,6-del van hátrányban.",
+        "limits": "Csak az jön vissza, amit az egyenetlen tér rontott el, mert az minden nyílnál ugyanaz marad. Amit a szövetbeli szomszédok véletlenül összezavarnak, azt nem lehet visszafordítani. Ez a veszteség minden szövetben más. Ezzel megvan a válasz: a frekvencia elárulja, hol van a víz, a visszhang erőssége pedig, hogy melyik szövetben."
+      }
+    },
+    "checks": {
+      "cases": {
+        "mri": {
+          "pitch": {
+            "title": "1,5 tesla: 63,87 MHz",
+            "setting": "Az oldal mágnese, 1,5 T, az első impulzus pillanata.",
+            "reads": "Wikipédia: 1 T-s térben hidrogénhez 42,5781 MHz-en adnak. A frekvencia a térrel együtt nő.",
+            "why": "Azt az ütemet ellenőrzi, amelyben minden nyíl forog. Egy tízezred megengedett, mert a forrás értéke az ötödik számjegyben eltér a maitól."
+          },
+          "excess": {
+            "title": "Többlet: 4,94 egymillióra",
+            "setting": "1,5 T és 37 °C, az első impulzus pillanata.",
+            "reads": "Wikipédia: a térrel szemben és a tér irányában álló protonok aránya a Boltzmann-eloszlást követi, r = exp(−ΔE/kT). Az energiakülönbség, ΔE, itt h·f.",
+            "why": "Azt ellenőrzi, milyen kevés proton járul hozzá egyáltalán a jelhez. Kézzel 63,866 MHz-cel, az oldal minden számjeggyel; egy tízezred megengedett."
+          },
+          "fan": {
+            "title": "10 ms után még a jel 0,409-e",
+            "setting": "Szürkeállomány, 1 ppm egyenetlenség, 10 ms az első impulzus után.",
+            "reads": "Carr és Purcell: az első impulzus után a nyilak legyezőként kezdenek szétnyílni, mert a tér a mintában változó. Hahn téglalappal számol: két vég között minden frekvencia egyformán gyakori.",
+            "why": "A legyező képletét egy összeggel ellenőrzi: 10 000 nyíl, egyenletesen a 32 Hz-cel lassabbtól a 32 Hz-cel gyorsabbig, egyenként összeadva.",
+            "step": "10 ms után minden nyíl az előnyének megfelelően fordult tovább. Keresztben a részek kioltják egymást, hosszában a koszinuszok átlaga marad. Ehhez jön a szövet csillapítása, exp(−10/100)."
+          },
+          "echo": {
+            "title": "Visszhang 100 ms-nál: 0,368",
+            "setting": "Szürkeállomány, 180°-os második impulzus 50 ms után, 100 ms az első impulzus után.",
+            "reads": "Wikipédia: ha a megfordító impulzus τ idő után jön, 2τ-nál visszhang keletkezik. Egyszerű esetben magassága exp(−2τ/T₂). A szürkeállományra T₂ 1,5 T-nál mintegy 100 ms.",
+            "why": "Azt ellenőrzi, hogy a visszhang mindent visszahoz, amit az egyenetlen tér elvett: az összes nyíl jelét hasonlítja össze, nem az oldal visszhangképletét."
+          },
+          "half": {
+            "title": "Kétszer 90°: fél visszhang, 0,478",
+            "setting": "Agyfolyadék, 90°-os második impulzus 50 ms után, 100 ms az első impulzus után.",
+            "reads": "Hahn 1950: ha mindkét impulzus 90°-os, a visszhang csillapítás nélkül M₀/2 magas. A folyadék 100 ms alatt keveset veszít: T₂-je a Wikipédia szerint 2100–2300 ms.",
+            "why": "A visszhangot ellenőrzi olyan impulzus után, amely nem fordítja át egészen a legyezőt. A mellette látható jel kicsit magasabb, mert ott más nyilak is beleszólnak; csak azt vetjük össze, ami visszhangként tér vissza."
+          },
+          "contrast": {
+            "title": "Fehérállomány a korai képen: 0,396",
+            "setting": "Visszhang 16 ms után, 500 ms-onként ismételve, 180°.",
+            "reads": "Wikipédia: 90°-os impulzus után egy szövet 1 − exp(−t/T₁) szerint tér magához. Szorozva exp(−T_E/T₂)-vel a visszhangig elszenvedett veszteségért. A fehérállományra 1,5 T-nál mintegy T₁ = 780 ms és T₂ = 90 ms.",
+            "why": "A kép fényességét ellenőrzi. Kézzel: 0,4732 · 0,8371 = 0,3962. Nem a számítás bizonytalan, hanem a táblázat: az idői közelítők."
+          }
+        }
+      },
+      "symbols": {
+        "mri_f": "a protonok forgási frekvenciája",
+        "mri_P": "többlet a tér irányában, egymillió protonra",
+        "mri_r": "a térrel szemben és a tér irányában álló protonok aránya",
+        "mri_h": "Planck-állandó",
+        "mri_k": "Boltzmann-állandó",
+        "mri_T": "a test hőmérséklete",
+        "mri_S": "a jel a teljes jel hányadaként",
+        "mri_N": "a nyilak száma, 10 000",
+        "mri_d": "mennyivel gyorsabb az i nyíl a középsőnél, −32 és 32 Hz között",
+        "mri_t": "idő az első impulzus után, 10 ms",
+        "mri_T2": "idő, amely alatt a szövet jele 37%-ra esik",
+        "mri_tau": "idő az elsőtől a második impulzusig",
+        "mri_H": "fényesség a képen a teljes jel hányadaként",
+        "mri_TR": "idő az ismétlésig",
+        "mri_T1": "idő, amely alatt a szövet 63%-ig magához tér",
+        "mri_TE": "idő a visszhangig"
+      }
+    }
+  }
+}

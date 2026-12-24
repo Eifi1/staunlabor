@@ -11,7 +11,7 @@ guide says so): the Gaussian spread over the crossings is this page's assumption
 picofarads of the crossings are its, not a phone's.
 
 There is no time loop: the page draws the browser port (``simulate/touch.ts``), held to this
-engine by ``engine-cases.json``. The expected values are worked by hand here, with the sources'
+engine by ``simulate/cases``. The expected values are worked by hand here, with the sources'
 constants written out again, never by the engine's functions.
 """
 

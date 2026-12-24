@@ -18,7 +18,7 @@ maker's sheet for the cell: Energizer's bulletin "Battery Internal
 Resistance" (2005), read from the archived copy.
 
 There is no time loop to hold: the page draws the browser port
-(``simulate/homopolar.ts``), held to this engine by ``engine-cases.json``; the
+(``simulate/homopolar.ts``), held to this engine by ``simulate/cases``; the
 expected values are the sources' formulas worked by hand, never the engine's
 closed forms.
 """

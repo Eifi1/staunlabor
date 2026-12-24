@@ -10,7 +10,7 @@ half the ozone, the page finds 1.3 percent for one. JPL's evaluation 19-5 could 
 (its servers do not answer or refuse); its predecessor 15-10 stands at NASA's own archive.
 
 The page draws the browser port (``simulate/ozone.ts``), held to this engine by
-``engine-cases.json``. The expected values are the sources' numbers or their formulas worked
+``simulate/cases``. The expected values are the sources' numbers or their formulas worked
 by hand, never the engine's.
 """
 

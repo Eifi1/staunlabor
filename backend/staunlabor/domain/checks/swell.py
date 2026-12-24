@@ -11,7 +11,7 @@ behind a bot check at PMC). The numbers from Guadalupe Island are from the slide
 talk by Munk and Pendarvis at the University of California, San Diego.
 
 The page draws the browser port (``simulate/swell.ts``), held to this engine by
-``engine-cases.json``; what is measured here is the engine's :func:`figures`. The
+``simulate/cases``; what is measured here is the engine's :func:`figures`. The
 expected values are the sources' numbers or formulas worked by hand, never the
 engine's functions.
 """

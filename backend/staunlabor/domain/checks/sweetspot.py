@@ -10,7 +10,7 @@ no check. The expected values are the source's or its formulas worked by hand,
 never the engine's.
 
 There is no time loop to check: the page draws the browser port
-(``simulate/sweetspot.ts``), held to this engine by ``engine-cases.json``.
+(``simulate/sweetspot.ts``), held to this engine by ``simulate/cases``.
 """
 
 from __future__ import annotations

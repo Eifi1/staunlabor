@@ -1,0 +1,115 @@
+{
+  "experiments": {
+    "harmonograph": {
+      "at": {
+        "pen": "Dos péndulos cuelgan uno junto al otro. Uno lleva un lápiz que oscila de lado a lado; el otro, un tablero de dibujo que oscila a lo largo. Se apartan ambos y se sueltan.",
+        "picture": "El lápiz dibuja lo que las dos oscilaciones hacen juntas. Como ambas se apagan poco a poco, la figura se hace más pequeña vuelta a vuelta: una espiral de líneas finas que, según el compás de los péndulos, forma una roseta, un lazo o una estrella."
+      },
+      "play": {
+        "title": "Dejar dibujar",
+        "hint": "El lápiz dibuja a cámara rápida. Cambie abajo la proporción de los péndulos y empieza un dibujo nuevo.",
+        "finish": "Terminar el dibujo",
+        "restart": "Dibujar de nuevo",
+        "save": "Guardar imagen",
+        "time": "Dibujado",
+        "ratio": "Cerca de la proporción {{p}} : {{q}} (lápiz : tablero)",
+        "detune": "Desviación",
+        "turn": "Un giro de la figura",
+        "fades": "Apagado a una décima"
+      },
+      "views": {
+        "drawing": "El dibujo en el tablero, con el lápiz donde está ahora",
+        "caption": "El tablero de dibujo visto desde arriba"
+      },
+      "change": {
+        "title": "Ajustar los péndulos",
+        "hint": "La proporción fija la longitud del péndulo del tablero: un cuarto de la longitud oscila el doble de rápido. Cada cambio empieza un dibujo nuevo.",
+        "ratio": "Proporción lápiz : tablero",
+        "detune": "Desafinación",
+        "detune_hint": "Cuánto se aparta el tablero de la proporción exacta. Un uno por ciento ya hace girar la figura.",
+        "phase": "Dónde empieza el tablero",
+        "phase_hint": "En qué punto de su oscilación empieza el tablero: 0° en el extremo, 90° al pasar por el centro.",
+        "pen_amplitude": "Amplitud del péndulo del lápiz",
+        "board_amplitude": "Amplitud del péndulo del tablero",
+        "damping": "Rozamiento",
+        "damping_hint": "Lo rápido que se apagan las oscilaciones; el mismo para ambos péndulos.",
+        "length": "Longitud del péndulo del lápiz",
+        "length_hint": "Un péndulo más largo oscila más despacio; el del tablero lo sigue en la proporción elegida."
+      },
+      "model": {
+        "intro": "Dos péndulos, cada uno por su cuenta. El lápiz se mueve de lado con uno, el tablero a lo largo con el otro; lo que se dibuja es dónde está el lápiz sobre el tablero.",
+        "place": "El lugar del lápiz sobre el tablero: de lado, cuánto se aparta el péndulo del lápiz; a lo largo, cuánto el del tablero.",
+        "small": "Con amplitudes pequeñas cada péndulo oscila como un coseno cuya amplitud se apaga con el tiempo. La frecuencia depende solo de la longitud.",
+        "ratio": "Por eso la proporción de los dos compases es la raíz de la proporción inversa de las longitudes. Con una proporción sencilla como 2 : 3 la figura se cierra y solo se encoge."
+      },
+      "symbols": {
+        "xy": "el lugar del lápiz sobre el tablero, de lado y a lo largo",
+        "lengths": "las longitudes de los péndulos del lápiz y del tablero",
+        "theta": "sus ángulos de oscilación",
+        "theta0": "la amplitud al empezar",
+        "c": "la amortiguación: la amplitud cae como e elevado a −c·t/2",
+        "f": "la frecuencia, oscilaciones por segundo",
+        "phi": "en qué punto de su oscilación empieza el péndulo",
+        "g": "aceleración de la gravedad, 9,81 m/s²",
+        "f12": "las frecuencias de los péndulos del lápiz y del tablero",
+        "turn": "el tiempo de un giro completo de la figura",
+        "pq": "la proporción sencilla cerca de la que están los compases"
+      },
+      "sweet": {
+        "near": "Si los compases están cerca de una proporción sencilla p : q pero no exactamente en ella, la figura conserva su forma y gira despacio – una vez en este tiempo. Cuanto más cerca, más despacio.",
+        "closed": "Estos péndulos están exactamente en {{p}} : {{q}}: la figura se cierra y solo se encoge. Desafine el tablero un uno por ciento y empezará a girar.",
+        "turns": "Estos péndulos están un {{detune}} % fuera de {{p}} : {{q}}: al principio la figura gira una vez en {{turn}} s.",
+        "widths": "Y gira incluso con una proporción exacta si los péndulos oscilan con amplitudes distintas: una oscilación amplia dura algo más que una estrecha. Ponga el péndulo del lápiz a 30° y el del tablero a 5°, y la figura cerrada se abre."
+      },
+      "computed": {
+        "system": "Dos ecuaciones de segundo orden, las del péndulo amortiguado, con el seno completo en lugar de la aproximación para amplitudes pequeñas. Como la amortiguación no admite solución cerrada, el motor las resuelve con el método de Runge-Kutta en pasos de un milisegundo, y la página dibuja con los mismos pasos – unos cientos por imagen.",
+        "theta_dd": "la aceleración angular del péndulo i",
+        "theta_d": "su velocidad angular"
+      }
+    },
+    "checks": {
+      "cases": {
+        "harmonograph": {
+          "wide_slower": {
+            "title": "Más amplitud, más lento",
+            "setting": "El péndulo del lápiz, 80 cm, apartado 30°, sin rozamiento.",
+            "reads": "El péndulo exacto tarda en ir y volver 4K(sin(θ₀/2)) en unidades de √(L/g); con amplitudes pequeñas eso se convierte en 2π√(L/g).",
+            "why": "Comprueba el sin θ completo en el bucle de pasos de tiempo de la página: 1,8258 s, un 1,7 % más lento que con una amplitud pequeña. Aquí K se suma como integral, no mediante la media aritmético-geométrica que usa el motor de cálculo.",
+            "step": "La primera fuente trata el péndulo en una escala de tiempo en la que g/L = 1, la segunda define K, la tercera da la unidad de tiempo, 1/ω₀ = √(L/g)."
+          },
+          "closes": {
+            "title": "Exactamente 2:3: la figura se cierra",
+            "setting": "Proporción 2:3 sin desafinación, ambos péndulos apartados 12°, sin rozamiento.",
+            "reads": "Con una proporción de números enteros entre las frecuencias, la figura se cierra; con la misma amplitud, los periodos están exactamente en la proporción √(L₁/L₂).",
+            "why": "Comprueba que el bucle de pasos de tiempo mantiene los dos péndulos al mismo compás: tras dos oscilaciones del lápiz, 3,599 s, este queda a 9 · 10⁻¹² m de donde empezó.",
+            "step": "La segunda fuente da el periodo 4K(sin(θ₀/2)) en unidades de √(L/g): con la misma amplitud, K es igual para ambos, y los periodos están en la proporción √(L₁/L₂) = 3/2. La primera dice que entonces la figura se cierra."
+          },
+          "turns": {
+            "title": "Amplitudes distintas: la figura gira",
+            "setting": "Proporción 2:3, desafinada un 0,67 % como al abrir la página, pero con el lápiz apartado 30° y el tablero 5°, sin rozamiento.",
+            "reads": "Muy cerca de 2:3 la figura conserva su forma y gira, una vez en 1/|3f₁ − 2f₂|; las frecuencias son las de los péndulos exactos con sus amplitudes.",
+            "why": "Comprueba que la oscilación más amplia es más lenta: una vez en 25,7 s. Con las frecuencias de las amplitudes pequeñas serían 89,7 s, el error de la primera versión.",
+            "step": "La primera fuente dice que una pequeña desafinación hace que la figura se desplace. Para una proporción p:q, la misma forma vuelve en cuanto la fase se ha desplazado 2π/p, es decir, tras 1/|q·f₁ − p·f₂|. Las frecuencias salen del periodo de la segunda y la tercera fuente."
+          },
+          "fades": {
+            "title": "La oscilación se apaga",
+            "setting": "El péndulo del lápiz apartado 2°, con el rozamiento de la página, 0,02 por segundo.",
+            "reads": "Con el rozamiento c·θ′ la amplitud se apaga como e^(−ct/2), hasta una décima tras 2·ln 10/c.",
+            "why": "Comprueba el rozamiento en el bucle de pasos de tiempo: 230,26 s hasta la décima. A 2° el péndulo no es del todo lineal y al principio pierde su energía algo más deprisa; de ahí la desviación de 1,4 · 10⁻⁵.",
+            "step": "La fuente escribe el rozamiento como 2ζω₀; aquí eso es c, así que la tasa de amortiguamiento ζω₀ es c/2."
+          }
+        }
+      },
+      "symbols": {
+        "harm_L": "longitud del péndulo",
+        "harm_T12": "periodos del lápiz y del tablero",
+        "harm_L12": "longitudes de los péndulos del lápiz y del tablero",
+        "harm_xy": "lugar del lápiz sobre el tablero",
+        "harm_turn": "tiempo en que la figura da un giro",
+        "harm_f12": "frecuencias del lápiz y del tablero",
+        "harm_thetamax": "amplitud en los puntos de retorno",
+        "harm_c": "rozamiento del péndulo"
+      }
+    }
+  }
+}

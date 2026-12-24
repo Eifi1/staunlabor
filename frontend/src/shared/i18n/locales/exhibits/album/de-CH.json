@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "album": {
+      "at": {
+        "album": "Ein Album mit 680 Plätzen für Fussballbilder. Die Bilder gibt es in Päckchen zu fünf, alle verschieden; welche drin sind, ist Zufall, und jedes Bild ist gleich häufig.",
+        "buy": "Die ersten Päckchen füllen das Album schnell. Bald aber bringt fast jedes Päckchen nur noch Bilder, die schon eingeklebt sind.",
+        "question": "Wie viele Päckchen braucht es, bis das Album voll ist? Und wie viele je Person, wenn zehn Freunde ihre doppelten Bilder tauschen?"
+      },
+      "view": "Die Seite des Albums, ein Feld je Bild: {{filled}} von {{places}} Plätzen gefüllt. Die Bilder der letzten Runde umrandet; unter der Seite das letzte Päckchen, die doppelten gestrichelt.",
+      "play": {
+        "title": "Päckchen öffnen",
+        "hint": "Öffnen Sie ein Päckchen, zehn oder alle bis zum vollen Album. Wählen Sie, wie viele Bilder das Album hat, wie viele in einem Päckchen sind und wie viele Sammler tauschen: Dann öffnet jede Person ein Päckchen je Runde, und jedes doppelte Bild geht an die, der es fehlt.",
+        "open_one": "Ein Päckchen je Person öffnen",
+        "open_ten": "Zehn Päckchen je Person öffnen",
+        "end": "Bis zum Ende",
+        "new": "Neues Album",
+        "caption": "Nach {{rounds}} Päckchen je Person. Schematisch.",
+        "start": "Ein leeres Album. Öffnen Sie das erste Päckchen.",
+        "status_alone": "Päckchen {{rounds}}: {{filled}} von {{places}} Bildern im Album, {{doubles}} doppelte.",
+        "status_group": "Runde {{rounds}}: Die {{collectors}} Alben sind zu {{percent}} % gefüllt; {{doubles}} Bilder sind übrig.",
+        "full_alone": "Voll nach {{rounds}} Päckchen: {{stickers}} Bilder gekauft für {{places}} Plätze, {{doubles}} davon doppelt.",
+        "full_group": "Alle {{collectors}} Alben voll nach {{rounds}} Päckchen je Person; {{doubles}} Bilder sind übrig.",
+        "expected": "Gestrichelt in der Grafik: der Anteil, der über viele Sammlungen im Mittel gefüllt ist, und die Linie bei den Päckchen je Person, die es im Mittel braucht, bis alle Alben voll sind."
+      },
+      "setting": {
+        "stickers": "Bilder im Album",
+        "packet": "Bilder je Päckchen",
+        "collectors": "Sammler, die tauschen",
+        "collectors_hint": "1: Sie sammeln allein. Mehr: Sie und Freunde kaufen Päckchen und tauschen, bis alle Alben voll sind.",
+        "price": "Preis eines Päckchens"
+      },
+      "figures": {
+        "rounds": "Päckchen je Person",
+        "filled": "Gefüllt (%)",
+        "missing": "Plätze noch leer",
+        "doubles": "Doppelte, übrig",
+        "cost": "Kosten je Person",
+        "expected": "Im Mittel bis voll: Päckchen je Person",
+        "sd": "Streuung allein (±)",
+        "expected_cost": "Erwartete Kosten je Person"
+      },
+      "chart": {
+        "title": "Gefüllt gegen gekauft",
+        "hint": "Der gefüllte Anteil der Alben nach jedem Päckchen je Person, gegen die Päckchen je Person. Sobald die Antwort heraus ist: der Mittelwert vieler Sammlungen, gestrichelt.",
+        "album": "Album {{album}}: «Neues Album» nimmt das nächste.",
+        "run": "Dieses Album",
+        "mean": "Im Mittel",
+        "packets": "Päckchen je Person",
+        "value": "Gefüllt (%)",
+        "expected": "im Mittel bis voll"
+      },
+      "symbols": {
+        "n": "Bilder im Album",
+        "k": "Bilder je Päckchen, alle verschieden",
+        "h_n": "die n-te harmonische Zahl, 1 + 1/2 + … + 1/n",
+        "m": "Sammler, die tauschen",
+        "e_t": "einzeln gekaufte Bilder, bis das Album voll ist, im Mittel",
+        "gamma": "die Euler-Mascheroni-Konstante, 0.5772",
+        "var_t": "Varianz der gekauften Bilder, bis das Album voll ist",
+        "h2_n": "die Summe der Kehrwerte der Quadrate, 1 + 1/4 + … + 1/n²",
+        "e_p": "gekaufte Päckchen, bis das Album voll ist, im Mittel",
+        "j": "Zahl der Bilder, die in einem Glied der Summe gemeinsam fehlen",
+        "f_p": "gefüllter Anteil der Alben nach p Päckchen je Person, im Mittel",
+        "p": "gekaufte Päckchen je Person",
+        "b_p": "Exemplare eines Bildes in den m·p Päckchen der Gruppe",
+        "e_r": "Päckchen je Person, bis alle Alben voll sind, im Mittel",
+        "r": "Runden: Päckchen je Person",
+        "b_r": "Wahrscheinlichkeit, dass ein Bild nach r Runden m Exemplare hat",
+        "short": "Wahrscheinlichkeit, dass das Album nach t Päckchen noch nicht voll ist",
+        "t": "gekaufte Päckchen"
+      },
+      "model": {
+        "intro": "Ein Bild nach dem anderen gekauft, jedes gleich wahrscheinlich: Am Anfang ist fast jedes neu, fehlen nur noch wenige, ist fast jedes doppelt. Mit i − 1 verschiedenen Bildern im Album ist das nächste mit der Wahrscheinlichkeit (n − i + 1)/n neu; auf das i-te neue wartet man darum im Mittel n/(n − i + 1) Bilder.",
+        "singles": "Zusammengezählt: n mal die harmonische Zahl H_n. Für 680 Bilder sind das 4828 einzeln gekaufte Bilder, mehr als sieben Mal so viele, wie ins Album passen.",
+        "variance": "Die Wartezeiten sind voneinander unabhängig, also addieren sich auch ihre Varianzen. Für 680 Bilder streut die Zahl um ± 869 Bilder: Glück und Pech machen viel aus.",
+        "packets": "Ein Päckchen bringt fünf verschiedene Bilder, nie zweimal dasselbe. Das ändert wenig, aber etwas: Für ihr Album mit 660 Bildern geben S. Sardy und Y. Velenik (Universität Genf, 2010) aus dieser Summe 930.84 Päckchen zu fünf an (W. Stadje, 1990). Für 680 Bilder: 963 Päckchen, ± 173.",
+        "share": "Wie voll ist das Album nach p Päckchen? Jedes Bild steckt mit der Wahrscheinlichkeit k/n in einem Päckchen, unabhängig von den anderen Päckchen; nach p Päckchen fehlt es noch mit (1 − k/n)^p. Mit Freunden zählt ein Bild in so vielen Alben, wie es Exemplare hat, höchstens m: Diese Exemplare sind binomialverteilt, genau.",
+        "friends": "Bis alle m Alben voll sind, nimmt die Seite die Wahrscheinlichkeit, dass jedes Bild m Exemplare hat, als Produkt der Wahrscheinlichkeiten der einzelnen Bilder, als kämen sie unabhängig voneinander. Jedes einzelne Bild zählt sie genau; dass ein Päckchen genau k Bilder hält, lässt sie aus. Allein liegt das 0.06 % unter der genauen Rechnung, bei den kleinsten Alben unter 0.9 %; darum rechnet die Seite allein genau und nur mit Freunden so. Zehn Sammler mit 680 Bildern brauchen je 311 Päckchen statt 963.",
+        "tail": "Die Wahrscheinlichkeit, nach t Päckchen noch nicht fertig zu sein, ist höchstens n-mal die Wahrscheinlichkeit, dass ein bestimmtes Bild fehlt. Bei 680 Bildern und mehr als dem Doppelten des Mittels, 1926 Päckchen: etwa ein Sammler von 2200."
+      },
+      "computed": {
+        "system": "Hier bewegt sich nichts nach einer Differentialgleichung: Die Seite rechnet mit einer Markow-Kette. Ihr Zustand ist die Zahl c verschiedener Bilder im Album. Ein Päckchen bringt j neue mit der hypergeometrischen Wahrscheinlichkeit unten. Rückwärts vom vollen Album gerechnet, gibt die Kette, wie viele Päckchen von c aus im Mittel noch fehlen, und ihre Varianz: die Wartezeit auf das nächste Päckchen mit etwas Neuem und das, was es bringt. Vorwärts gerechnet, Päckchen für Päckchen, gibt sie die ganze Verteilung und daraus die Wahrscheinlichkeit, nach so vielen Päckchen noch nicht fertig zu sein.",
+        "chain": "Von c verschiedenen Bildern aus bringt ein Päckchen zu k genau j neue, wenn j seiner Bilder unter den n − c fehlenden sind und die übrigen k − j unter den c eingeklebten. Die mittlere Wartezeit E_c folgt aus den Zuständen danach.",
+        "p_j": "Wahrscheinlichkeit, dass ein Päckchen j neue Bilder bringt",
+        "e_c": "Päckchen, die von c Bildern aus im Mittel noch fehlen",
+        "c": "verschiedene Bilder im Album",
+        "j": "neue Bilder, die ein Päckchen bringt",
+        "n": "Bilder im Album",
+        "k": "Bilder je Päckchen",
+        "random": "Die Päckchen kommen aus einem Zufallsgenerator mit Startwert (Mulberry32, mit ganzen 32-Bit-Zahlen). Päckchen i nimmt k Zahlen ab Stelle k·i; die j-te wählt einen Platz unter den Bildern, die noch nicht im Päckchen sind. Mit Freunden öffnet in Runde r jede Person eines, die Päckchen m·r bis m·r + m − 1. Derselbe Startwert gibt in Ihrem Browser, im Rechenkern der Seite und in ihren Tests dieselben Päckchen; «Neues Album» nimmt den nächsten.",
+        "draw": "Eine Zahl u wählt unter den n − j Bildern, die noch nicht im Päckchen sind, in ihrer Reihenfolge das an Stelle ⌊(n − j)·u⌋ + 1.",
+        "s": "Stelle des gewählten Bildes unter den übrigen",
+        "left": "Bilder, die noch nicht im Päckchen sind",
+        "u": "Zahl aus dem Zufallsgenerator, von 0 bis unter 1",
+        "check": "Die Tests der Seite rechnen die Kette ein zweites Mal in exakten Brüchen und halten sie an n·H_n, an die Varianz und an die Summe von Sardy und Velenik; die Wahrscheinlichkeit, noch nicht fertig zu sein, an Ein- und Ausschluss über die fehlenden Bilder; und das Produkt mit Freunden an 400 gezogene Sammlungen. Gerechnet wird in Ihrem Browser, mit denselben Formeln wie im Rechenkern der Seite.",
+        "left_out": "Weggelassen: seltene Bilder – Sardy und Velenik zählten die Bilder vieler Schachteln und fanden nichts dagegen, dass alle gleich häufig sind; Schachteln mit lauter verschiedenen Bildern; das Nachbestellen der letzten fehlenden Bilder beim Verlag, mit dem ihre Notiz rechnet und dieses Modell nicht; Tauschen, das nicht aufgeht (jede Person tauscht nur ihre eigenen Doppelten gegen das, was ihr fehlt); und Sammler, die aufgeben."
+      },
+      "sweet": {
+        "last": "Der Trick ist das letzte Bild. Fehlt nur noch eines, bringt jedes Päckchen es mit der Wahrscheinlichkeit k/n: Im Mittel dauert das n/k Päckchen, beim Album mit 680 Bildern 136 – mehr als die ganze erste Hälfte des Albums, die im Mittel 94 Päckchen braucht.",
+        "last_reads": "Fehlt ein Bild, steckt es in jedem Päckchen mit der Wahrscheinlichkeit k/n, was auch vorher kam: eine geometrische Wartezeit von im Mittel n/k Päckchen.",
+        "e_last": "Päckchen für das letzte Bild, im Mittel",
+        "n": "Bilder im Album",
+        "k": "Bilder je Päckchen",
+        "friends": "Tauschen hilft, weil die doppelten Bilder der einen die Lücken der anderen sind. Zehn Sammler brauchen je 311 Päckchen statt 963, mehr als zwei Drittel weniger. Weniger als n/k Päckchen je Person geht nie: So viele braucht es, damit jedes Album überhaupt genug Bilder bekommt.",
+        "ten": "Sardy und Velenik rechnen es vor: Zehn Freunde kaufen je 100 Päckchen, zusammen 5000 Bilder für ein Album mit 660 – und doch fehlt in etwas mehr als einem Viertel der Fälle mindestens ein Bild allen zehn. Die Seite rechnet 28 %.",
+        "chart_hint": "Päckchen je Person, bis alle Alben voll sind, gegen die Zahl der Sammler, die tauschen, für das eingestellte Album; gestrichelt die Untergrenze n/k.",
+        "each": "Päckchen je Person",
+        "floor": "Untergrenze n/k",
+        "value": "Päckchen je Person",
+        "collectors": "Sammler m",
+        "figures": "{{stickers}} Bilder, {{packet}} je Päckchen",
+        "alone": "Allein, im Mittel",
+        "group": "Mit {{collectors}} Sammlern, je Person",
+        "half": "Die erste Hälfte allein",
+        "last_tile": "Das letzte Bild allein",
+        "twice": "Mehr als doppelt so viele (%)",
+        "tail": "Und Pech gehört dazu: Mehr als doppelt so viele Päckchen wie im Mittel braucht beim Album mit 680 Bildern etwa ein Sammler von 2200."
+      }
+    },
+    "checks": {
+      "cases": {
+        "album": {
+          "fifty": {
+            "title": "Fünfzig Bilder, einzeln gekauft",
+            "setting": "Ein Album mit 50 Bildern; jedes Bild einzeln gekauft.",
+            "reads": "Wikipedia: Bei 50 Sammelbildern braucht es im Mittel 50·(1 + 1/2 + … + 1/50) = 224.9603 Käufe, n mal die harmonische Zahl H_n, etwa 225.",
+            "why": "Prüft die Kette der Seite am einfachsten Fall: Mit einem Bild je Päckchen bringt jedes Päckchen höchstens ein neues, und die Kette wird zur Summe der Wartezeiten."
+          },
+          "fifty_spread": {
+            "title": "Die Streuung bei fünfzig",
+            "setting": "Ein Album mit 50 Bildern; jedes Bild einzeln gekauft.",
+            "reads": "Die Wartezeiten auf das erste, zweite, … neue Bild sind unabhängig und geometrisch verteilt; ihre Varianzen addieren sich zu n²·H_n^(2) − n·H_n. Für 50 Bilder: eine Standardabweichung von 61.95 Käufen.",
+            "why": "Prüft, wie die Seite die Varianz rechnet: aus der Varianz der Wartezeit auf ein Päckchen mit etwas Neuem und der Varianz dessen, was es bringt. Ein Fehler darin fiele hier auf."
+          },
+          "packets": {
+            "title": "Sardy und Velenik: 660 Bilder in Päckchen zu fünf",
+            "setting": "Ein Album mit 660 Bildern, Päckchen zu fünf verschiedenen, allein gesammelt.",
+            "reads": "Die Notiz von Sardy und Velenik (Universität Genf, 2010) gibt für ihr Album die Summe von W. Stadje an: 930.84 Päckchen. Einzeln gekauft wären es 4666.3 Bilder, also 933.27 Päckchen: Dass ein Päckchen nie zweimal dasselbe Bild hält, spart 2.4 Päckchen.",
+            "why": "Prüft die Kette mit Päckchen gegen eine ganz andere Rechnung: eine Summe mit wechselnden Vorzeichen über alle Gruppen von Bildern, die fehlen können, hier in exakten Brüchen."
+          },
+          "table": {
+            "title": "Ein Album nach 699 Päckchen",
+            "setting": "660 Bilder, Päckchen zu fünf, allein; 699 Päckchen geöffnet.",
+            "reads": "Die Tabelle von Sardy und Velenik: im Mittel 550 verschiedene Bilder nach 233 Päckchen, 640 nach 466, 657 nach 699 und 660 nach 932. Jedes Bild steckt mit 5/660 in einem Päckchen und fehlt nach p Päckchen mit (1 − 5/660)^p.",
+            "why": "Prüft den gefüllten Anteil, den die Seite als gestrichelte Kurve zeigt: Nach 699 Päckchen sind im Mittel 656.76 Bilder eingeklebt; die Notiz rundet auf ganze Bilder, erlaubt ist darum ein halbes. Ihre ersten beiden Zahlen sind gröber gerundet: 547.8 und 640.9."
+          },
+          "exhibit": {
+            "title": "Das Album des Exponats: 680 Bilder",
+            "setting": "680 Bilder, Päckchen zu fünf, allein.",
+            "reads": "Dieselbe Summe wie bei Sardy und Velenik, mit 680 Bildern statt 660: im Mittel 963.16 Päckchen.",
+            "why": "Prüft die Zahl, nach der das Exponat fragt, mit derselben unabhängigen Summe.",
+            "step": "Die Quelle schreibt die Summe für 660 Bilder aus; für 680 steht 680, wo dort 660 steht. Mehr ändert sich nicht: Die Herleitung (Stadje 1990) gilt für jedes n und jedes k."
+          },
+          "twice": {
+            "title": "Pech: mehr als doppelt so viele Päckchen",
+            "setting": "680 Bilder, Päckchen zu fünf, allein; mehr als 1926 Päckchen, das Doppelte des Mittels.",
+            "reads": "Fehlt nach t Päckchen noch ein Bild, dann fehlt mindestens ein bestimmtes. Ein bestimmtes Bild fehlt mit (1 − k/n)^t, die Wahrscheinlichkeit ist also höchstens n·(1 − k/n)^t: 0.0456 % für 680 Bilder und 1926 Päckchen.",
+            "why": "Prüft die Verteilung, die die Seite Päckchen für Päckchen vorwärts rechnet, weit draussen in ihrem Rand: 0.0456 % gegen genau 0.0456 %, die Schranke liegt 0.022 % höher. Sie zählt ein Album, dem zwei Bilder fehlen, doppelt; solche sind hier etwa 2 von 10 000 der unfertigen. Erlaubt ist ein Tausendstel.",
+            "step": "Die Quellen nehmen ein Bild je Kauf: Ein bestimmtes fehlt nach T Käufen mit (1 − 1/n)^T, und die Wahrscheinlichkeit, dass irgendeines fehlt, ist höchstens n-mal so gross (die boolesche Ungleichung). Mit Päckchen zu k verschiedenen steckt ein bestimmtes Bild mit k/n in einem Päckchen, unabhängig von den anderen Päckchen: Es fehlt nach t Päckchen mit (1 − k/n)^t; der Rest bleibt gleich."
+          }
+        }
+      },
+      "symbols": {
+        "album_ET": "Käufe, bis jedes Bild da ist, im Mittel",
+        "album_n": "Bilder im Album",
+        "album_H": "die n-te harmonische Zahl, 1 + 1/2 + … + 1/n",
+        "album_H2": "die Summe der Kehrwerte der Quadrate, 1 + 1/4 + … + 1/n²",
+        "album_sigma": "Standardabweichung der Käufe",
+        "album_EP": "Päckchen, bis das Album voll ist, im Mittel",
+        "album_j": "Bilder, die in einem Glied der Summe gemeinsam fehlen",
+        "album_F": "verschiedene Bilder im Album nach p Päckchen, im Mittel",
+        "album_p": "geöffnete Päckchen",
+        "album_short": "Wahrscheinlichkeit, dass das Album nach t Päckchen nicht voll ist",
+        "album_k": "Bilder je Päckchen",
+        "album_t": "gekaufte Päckchen"
+      }
+    }
+  }
+}

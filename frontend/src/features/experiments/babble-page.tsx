@@ -11,6 +11,7 @@ import { BabbleComputed, BabbleModel, BabbleTrick } from "./babble-sections";
 import { PaperView, shown } from "./babble-views";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/babble";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { IconAction, RestartButton, RunPauseButton } from "./play-controls";
@@ -63,6 +64,7 @@ export function BabblePage() {
   return (
     <ExhibitFrame
       exhibit="babble"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.babble.at.book")}</p>

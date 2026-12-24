@@ -1,0 +1,137 @@
+[
+ {
+  "key": "growth",
+  "unit": "V",
+  "expected": 148.413159103,
+  "measured": 148.413159103,
+  "deviation": 2.66190520754e-14,
+  "tolerance": 1e-12,
+  "derived": true,
+  "setting": {
+   "drops_per_s": 50.0,
+   "gap_m": 0.005
+  },
+  "sources": [
+   {
+    "cite": "T. Knapen, Analyzing and optimally controlling the Kelvin water dropper, MSc thesis, University of Twente (2015), §2.2 Induction model, Eqs. (2.1)–(2.3)",
+    "url": "https://www.utwente.nl/ewi/sacs/teaching/Thesis/knapen.pdf",
+    "quote": "The amount of current that is hereby induced is proportional to the voltage of the opposite induction rings, i.e. the voltages over the two resistors Rg. … At last the proportionality constant for the current induction is given by the charge per droplet (Cind) and frequency by which the droplets fall (n). … −mnCind U2 = 1/(RL + Rg) U1 + CL dU1/dt, −mnCind U1 = 1/(RL + Rg) U2 + CL dU2/dt … From equation (2.2) we see that voltage build-up in the Kelvin water dropper can be described by an linear differential equation, for which solutions are given by x = e^(At) x0. … a = 1/(CL (RL + Rg)), b = mnCind/CL. (2.3)"
+   },
+   {
+    "cite": "T. Knapen, Analyzing and optimally controlling the Kelvin water dropper, MSc thesis, University of Twente (2015), §2.2 Induction model and §2.2.2 System behaviour",
+    "url": "https://www.utwente.nl/ewi/sacs/teaching/Thesis/knapen.pdf",
+    "quote": "The constant m in the current source equation represents the fractional voltage division in the system, and is given by m = Rg/(RL + Rg). … the eigenvalues of system matrix A, which are given by λ1,2 = −a ± b, directly describe the behaviour of the system. … If on the other hand we have that λ1 > 0 the system will be unstable, and the target voltages will grow exponentially. … In the traditional Kelvin setup, i.e. without a voltage divider and with well insulated targets, we have that RL = 0 and Rg ≈ ∞, which by (2.5) will indeed result in an unstable, over-charging system."
+   },
+   {
+    "cite": "T. Knapen, Analyzing and optimally controlling the Kelvin water dropper, MSc thesis, University of Twente (2015), §1.1.3, quoting W. Thomson, Proc. R. Soc. London 16 (1867)",
+    "url": "https://www.utwente.nl/ewi/sacs/teaching/Thesis/knapen.pdf",
+    "quote": "Using this analogy, Kelvin already proved that if losses are not significant: “ultimately the charges augment in proportion to e^(ρt) if ρ be the positive root.”"
+   }
+  ]
+ },
+ {
+  "key": "fades",
+  "unit": "mV",
+  "expected": 49.7870683679,
+  "measured": 49.7870683679,
+  "deviation": 1.19310846485e-13,
+  "tolerance": 1e-09,
+  "derived": true,
+  "setting": {
+   "drops_per_s": 50.0,
+   "gap_m": 0.005
+  },
+  "sources": [
+   {
+    "cite": "T. Knapen, Analyzing and optimally controlling the Kelvin water dropper, MSc thesis, University of Twente (2015), §2.2.1, Eq. (2.4), and §2.2.2",
+    "url": "https://www.utwente.nl/ewi/sacs/teaching/Thesis/knapen.pdf",
+    "quote": "U1(t) = c1 e^((−a−b)t) + c2 e^((−a+b)t), U2(t) = c1 e^((−a−b)t) − c2 e^((−a+b)t). (2.4) where c1 := ½(x0,1 + x0,2) and c2 := ½(x0,1 − x0,2). … so that we have that U1(t) ≈ −U2(t) as t → ∞."
+   },
+   {
+    "cite": "T. Knapen, Analyzing and optimally controlling the Kelvin water dropper, MSc thesis, University of Twente (2015), §2.2 Induction model, Eqs. (2.1)–(2.3)",
+    "url": "https://www.utwente.nl/ewi/sacs/teaching/Thesis/knapen.pdf",
+    "quote": "The amount of current that is hereby induced is proportional to the voltage of the opposite induction rings, i.e. the voltages over the two resistors Rg. … At last the proportionality constant for the current induction is given by the charge per droplet (Cind) and frequency by which the droplets fall (n). … −mnCind U2 = 1/(RL + Rg) U1 + CL dU1/dt, −mnCind U1 = 1/(RL + Rg) U2 + CL dU2/dt … From equation (2.2) we see that voltage build-up in the Kelvin water dropper can be described by an linear differential equation, for which solutions are given by x = e^(At) x0. … a = 1/(CL (RL + Rg)), b = mnCind/CL. (2.3)"
+   }
+  ]
+ },
+ {
+  "key": "breakdown",
+  "unit": "kV",
+  "expected": 24.0,
+  "measured": 24.0,
+  "deviation": 0.0,
+  "tolerance": 1e-12,
+  "derived": false,
+  "setting": {
+   "drops_per_s": 50.0,
+   "gap_m": 0.008
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “Electrical breakdown”, §Mechanisms, Gases",
+    "url": "https://en.wikipedia.org/wiki/Electrical_breakdown#Gases",
+    "quote": "Although air is normally an excellent insulator, when stressed by a sufficiently high voltage (an electric field of about 3 MV/m or 3 kV/mm), air can begin to break down, becoming partially conductive. … If the voltage is sufficiently high, complete electrical breakdown of the air will culminate in an electrical spark or an electric arc that bridges the entire gap."
+   },
+   {
+    "cite": "S. Garg, R. Shastri, B. R. Sivasankaran, L. Rani, B. K. Kaila, N. Singh, The Kelvin Water Dropper: Converting a physics toy into an educational device, arXiv:1707.06861 (2017), §III Working principle",
+    "url": "https://arxiv.org/abs/1707.06861",
+    "quote": "This completes a positive feedback loop, creating a self-amplifying process until voltage reaches breakdown voltage of air (Breakdown voltage of air is 3 kV/mm)."
+   }
+  ]
+ },
+ {
+  "key": "interval",
+  "unit": "s",
+  "expected": 2.55896535139,
+  "measured": 2.55896535139,
+  "deviation": 1.73542486462e-15,
+  "tolerance": 1e-09,
+  "derived": true,
+  "setting": {
+   "drops_per_s": 80.0,
+   "gap_m": 0.002
+  },
+  "sources": [
+   {
+    "cite": "T. Knapen, Analyzing and optimally controlling the Kelvin water dropper, MSc thesis, University of Twente (2015), §2.2 Induction model and §2.2.2 System behaviour",
+    "url": "https://www.utwente.nl/ewi/sacs/teaching/Thesis/knapen.pdf",
+    "quote": "The constant m in the current source equation represents the fractional voltage division in the system, and is given by m = Rg/(RL + Rg). … the eigenvalues of system matrix A, which are given by λ1,2 = −a ± b, directly describe the behaviour of the system. … If on the other hand we have that λ1 > 0 the system will be unstable, and the target voltages will grow exponentially. … In the traditional Kelvin setup, i.e. without a voltage divider and with well insulated targets, we have that RL = 0 and Rg ≈ ∞, which by (2.5) will indeed result in an unstable, over-charging system."
+   },
+   {
+    "cite": "Wikipedia, “Electrical breakdown”, §Mechanisms, Gases",
+    "url": "https://en.wikipedia.org/wiki/Electrical_breakdown#Gases",
+    "quote": "Although air is normally an excellent insulator, when stressed by a sufficiently high voltage (an electric field of about 3 MV/m or 3 kV/mm), air can begin to break down, becoming partially conductive. … If the voltage is sufficiently high, complete electrical breakdown of the air will culminate in an electrical spark or an electric arc that bridges the entire gap."
+   }
+  ]
+ },
+ {
+  "key": "energy",
+  "unit": "µJ",
+  "expected": 164.149917843,
+  "measured": 164.149917843,
+  "deviation": 5.88692418083e-15,
+  "tolerance": 1e-09,
+  "derived": true,
+  "setting": {
+   "drops_per_s": 50.0,
+   "gap_m": 0.005
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “Kelvin water dropper”, §Principles of operation",
+    "url": "https://en.wikipedia.org/wiki/Kelvin_water_dropper#Principles_of_operation",
+    "quote": "The opposite charges which build up on the buckets represent electrical potential energy, as shown by the energy released as light and heat when a spark passes between them. This energy comes from the gravitational potential energy released when the water falls. The charged falling water drops do work against the opposing electric field of the like-charged containers, which exerts an upward force against them, converting gravitational potential energy into electrical potential energy, plus motional kinetic energy."
+   },
+   {
+    "cite": "OpenStax, University Physics Volume 2, §8.3 Energy Stored in a Capacitor, Eq. 8.10",
+    "url": "https://openstax.org/books/university-physics-volume-2/pages/8-3-energy-stored-in-a-capacitor",
+    "quote": "U_C = ½V²C = ½Q²/C = ½QV. (8.10) … To move an infinitesimal charge dq from the negative plate to the positive plate (from a lower to a higher potential), the amount of work dW that must be done on dq is dW = V dq = (q/C) dq. This work becomes the energy stored in the electrical field of the capacitor."
+   },
+   {
+    "cite": "T. Knapen, Analyzing and optimally controlling the Kelvin water dropper, MSc thesis, University of Twente (2015), §2.2.1, Eq. (2.4), and §2.2.2",
+    "url": "https://www.utwente.nl/ewi/sacs/teaching/Thesis/knapen.pdf",
+    "quote": "U1(t) = c1 e^((−a−b)t) + c2 e^((−a+b)t), U2(t) = c1 e^((−a−b)t) − c2 e^((−a+b)t). (2.4) where c1 := ½(x0,1 + x0,2) and c2 := ½(x0,1 − x0,2). … so that we have that U1(t) ≈ −U2(t) as t → ∞."
+   }
+  ]
+ }
+]

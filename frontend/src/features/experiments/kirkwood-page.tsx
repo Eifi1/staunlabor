@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/kirkwood";
 import { ExhibitFrame } from "./exhibit-frame";
 import { KirkwoodComputed, KirkwoodModel, KirkwoodTrick } from "./kirkwood-sections";
 import { BeltView, PathView } from "./kirkwood-views";
@@ -65,6 +66,7 @@ export function KirkwoodPage() {
   return (
     <ExhibitFrame
       exhibit="kirkwood"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.kirkwood.at.belt")}</p>

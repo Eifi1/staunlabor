@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "polymer": {
+      "at": {
+        "hands": "Dans un bécher nagent 1200 molécules, des rouges et des bleues. Chacune a une main à chaque bout, et une main rouge ne prend qu’une main bleue. Il en va ainsi du nylon 6,6 : les unes portent deux groupes acides, les autres deux groupes amine.",
+        "rod": "Une baguette de verre pend au-dessus. Wallace Carothers décrit le geste dans son brevet du nylon : on touche la masse fondue avec une baguette et on la retire. Si un fil suit, les chaînes sont assez longues.",
+        "play": "Choisissez combien de mains sont prises, s’il manque des rouges et si certaines molécules ont trois mains. Le bécher est calculé : un vrai contient un nombre inimaginable de molécules."
+      },
+      "view_scene": "Un bécher plein de molécules rouges et bleues qui s’enchaînent, une baguette de verre au-dessus",
+      "view_lengths": "Quelle part des petites molécules se trouve dans des chaînes de quelle longueur",
+      "view_trick": "La longueur moyenne des chaînes selon la part des mains rouges prises, de 90 à 100 %",
+      "scene": {
+        "short": "pas de fil",
+        "thread": "un fil",
+        "net": "un réseau",
+        "longest": "la plus grande : {{n}}"
+      },
+      "chart": {
+        "axis": "maillons dans la molécule",
+        "counted": "compté",
+        "flory": "selon Flory",
+        "caption": "La longueur des molécules où se trouvent les petites. Barres : comptées dans le bécher. Points : le calcul de Flory, seulement pour des molécules à deux mains."
+      },
+      "trick": {
+        "axis": "mains rouges prises",
+        "length": "maillons en moyenne",
+        "even": "autant des deux",
+        "one": "il en manque 1 sur 100",
+        "five": "il en manque 5 sur 100",
+        "mark": "repère pour un fil : 88",
+        "caption": "La longueur moyenne sur les dix derniers pour cent. À gauche de là, tout reste sous dix maillons."
+      },
+      "play": {
+        "title": "Main dans la main",
+        "hint": "Lancez le film ou déplacez le premier curseur. Regardez bien les derniers pour cent.",
+        "again": "Mélanger de nouveau",
+        "even": "Exactement autant",
+        "few": "Une sur 100 manque",
+        "three": "Avec trois mains",
+        "mix": "Mélange",
+        "progress": "Mains rouges prises",
+        "progress_hint": "Jusqu’à 90 %, il se passe peu de chose. Le repère pour un fil est à 98,9 % si le mélange est juste.",
+        "balance": "Mains rouges pour 100 bleues",
+        "balance_hint": "S’il manque des rouges, des mains bleues restent libres à la fin et les chaînes ne grandissent plus.",
+        "branched": "Mains rouges sur des molécules à trois mains",
+        "branched_hint": "Une molécule à trois mains fait bifurquer la chaîne.",
+        "caption": "Chaque trait est une molécule, celles à trois mains sont des étoiles à trois traits. La plus grande structure est dessinée en gras, les points sont des mains libres. Ce qui pend à la baguette découle de la longueur moyenne calculée.",
+        "left_tile": "Molécules restantes",
+        "left_note": "sur {{start}}",
+        "mean_tile": "Maillons en moyenne",
+        "largest_tile": "Maillons dans la plus grande",
+        "mass_tile": "Masse moléculaire, si c’était du nylon 6,6",
+        "mass_note": "repère : 10 000",
+        "most_tile": "Au plus en moyenne",
+        "most_note": "pas de limite",
+        "net_tile": "Réseau dès",
+        "net_note": "jamais",
+        "alone_tile": "Encore seules",
+        "status": {
+          "none": "Aucune molécule n’en tient encore une autre.",
+          "short": "Des {{start}} molécules, il en reste {{left}}, longues en moyenne de {{mean}} maillons : trop courtes pour un fil selon le repère de Carothers.",
+          "stuck": "Il manque des mains rouges : même si toutes sont prises, les structures n’auront en moyenne que {{most}} maillons au plus, trop peu pour un fil selon le repère de Carothers. C’est maintenant {{mean}}.",
+          "thread": "Des {{start}} molécules, il en reste {{left}}, longues en moyenne de {{mean}} maillons : assez longues pour un fil selon le repère de Carothers.",
+          "net": "Depuis {{gel}} %, un réseau grandit, et la masse ne coule plus. La plus grande structure tient ensemble {{share}} % des petites molécules.",
+          "one": "Les {{start}} molécules tiennent à une seule chaîne : assez longue pour un fil selon le repère de Carothers."
+        }
+      },
+      "model": {
+        "intro": "Une longue molécule faite de beaucoup de petites s’appelle un polymère. Dans le nylon, elle grandit maillon par maillon : un groupe acide et un groupe amine se lient, et une molécule d’eau se libère. La nouvelle molécule a de nouveau deux bouts libres, et chaque morceau peut se lier à tout autre, même un long à un long.",
+        "count": "Chaque liaison fait de deux molécules une seule. Il n’en faut pas plus pour la longueur moyenne. C’est l’équation de Wallace Carothers, pour autant de mains rouges que de bleues.",
+        "count_numbers": "À 50 %, cela fait 2 maillons, à 90 % 10, à 99 % 100, à 99,5 % 200.",
+        "spread": "Les chaînes n’ont pas toutes la même longueur. Paul Flory a supposé que chaque main est prise avec la même probabilité, quelle que soit déjà la longueur de sa chaîne. Une chaîne a alors n maillons si n − 1 mains de suite sont prises et que la suivante est libre.",
+        "spread_numbers": "Les molécules seules restent donc toujours les plus fréquentes. À 90 %, une molécule sur dix dans le bécher est encore seule. Mais elles ne contiennent qu’un centième des petites molécules.",
+        "excess": "S’il manque des mains rouges, les chaînes finissent avec des mains bleues aux deux bouts. Alors plus rien n’avance.",
+        "excess_numbers": "S’il en manque une sur 100, la moyenne est de 199 maillons au plus ; s’il en manque cinq, de 39. En pratique, chauffer aide : dans deux exemples, Carothers a mis 5 % de trop d’une sorte et a quand même obtenu un polymère que l’on pouvait filer. Une partie de l’excès peut s’évaporer, jusqu’à ce que le mélange soit presque juste à la fin.",
+        "net_intro": "Une molécule à trois mains fait bifurquer la chaîne. De chaque bifurcation partent deux nouveaux chemins. Si, en moyenne, plus d’un mène à une autre bifurcation, la molécule ne finit plus.",
+        "net": "À partir de cette part, il y a dans le modèle un réseau sans fin. Il est d’abord minuscule et grandit vite. Paul Flory et Walter Stockmayer l’ont calculé.",
+        "net_numbers": "Si toutes les molécules rouges ont trois mains, le point est à 70,7 %. La longueur moyenne n’y est que de 6,6, car il reste tant de petites molécules. À 80 %, le réseau tient déjà 81 % du bécher. Si seule une main rouge sur dix est sur une molécule à trois mains, il commence à 95,3 %. La bakélite est un tel réseau.",
+        "net_measured": "Un rapport de 1971 pour la NASA l’a vérifié en laboratoire. Là où le réseau commence, la masse devient si visqueuse qu’elle ne coule plus ; c’est à cela qu’on le reconnaît. Dans les mélanges simples avec la sorte à deux mains en excès, le réseau est apparu là où l’équation de Flory le dit. Avec une autre molécule à trois mains, il est venu plus tard. Les auteurs supposent que les parties s’y gênaient."
+      },
+      "computed": {
+        "draw": "Le bécher est compté. Toutes les mains rouges sont mises dans un ordre au hasard, toutes les bleues dans un autre ; puis la première rouge prend la première bleue, et ainsi de suite. « Mélanger de nouveau » tire un nouvel ordre. Les chaînes à deux mains ne se ferment pas ici en anneaux, comme Flory l’a supposé : une main rouge qui le ferait prend la bleue suivante.",
+        "share": "Ce que tient le réseau découle d’une question posée à chaque main rouge : le chemin qui passe par elle finit-il quelque part ? La réponse figure des deux côtés d’une équation, que l’on résout.",
+        "share_numbers": "Une petite molécule n’est pas dans le réseau si tous les chemins qui en sortent finissent.",
+        "mark": "Le repère pour un fil est un nombre tiré d’un brevet, pas une limite mesurée. En réalité, la masse devient peu à peu plus tenace et plus facile à filer.",
+        "film": "Le film n’est pas une horloge. Les mains rouges libres y deviennent dix fois moins nombreuses toutes les quatre secondes. Avec un catalyseur, la longueur moyenne grandit régulièrement avec le temps : passer de 10 à 100 maillons prend alors dix fois plus de temps que de 1 à 10.",
+        "left_out": "Sont laissés de côté les anneaux, que de vraies chaînes forment aussi, et l’eau, qui défait des liaisons si on ne l’enlève pas. De même la façon dont les chaînes s’emmêlent ; c’est elle qui tient un vrai fil."
+      },
+      "sweet": {
+        "count": "Chaque poignée de main fait de deux molécules une seule. Quand 90 mains rouges sur 100 sont prises, il reste une molécule sur dix : les chaînes ont en moyenne dix maillons. À 99 sur 100, elles en ont cent, à 99,5 deux cents. Presque toute la longueur vient à la fin.",
+        "thread": "À partir de quand est-ce un fil ? Dans un brevet de 1937, Carothers revendiquait des substances d’une masse moléculaire d’au moins 10 000. Ramené au nylon 6,6, cela fait 88 maillons, et 98,9 % des mains doivent être prises. Ce n’est pas une limite nette.",
+        "wax": "Un ester du même brevet montre combien la cire et le fil sont proches. Avec une masse moléculaire d’environ 3000, c’était une cire cassante, déjà achevée à 97,6 % selon l’équation de Carothers. Sept jours de chaleur et de vide poussé ont fait partir ce qui était encore volatil, comme l’eau. Après cela, on pouvait l’étirer en fibres solides.",
+        "factory": "Le nylon 6,6 du commerce avait en 1966 une masse moléculaire de 15 000 à 18 000. Cela fait en moyenne 133 à 159 maillons, soit 99,2 à 99,4 % des mains prises."
+      },
+      "symbols": {
+        "X": "longueur moyenne des chaînes, en maillons",
+        "p": "part des mains rouges prises",
+        "N0": "molécules au début",
+        "N": "molécules maintenant",
+        "n": "longueur d’une chaîne, en maillons",
+        "Pn": "part des chaînes à n maillons parmi toutes les chaînes",
+        "r": "mains rouges par main bleue, au plus 1",
+        "rho": "part des mains rouges portées par des molécules à trois mains",
+        "pc": "part des mains rouges prises où commence le réseau",
+        "a": "probabilité que le chemin par une main rouge finisse quelque part",
+        "q": "probabilité que le chemin par une main rouge mène à la molécule rouge suivante"
+      }
+    },
+    "checks": {
+      "cases": {
+        "polymer": {
+          "hundred": {
+            "title": "99 % prises : 100 maillons",
+            "setting": "Autant de mains rouges que de bleues, 99 % prises.",
+            "reads": "Wikipédia : une longueur moyenne de 100 exige p = 99 %.",
+            "why": "Vérifie que le bécher compté suit l’équation de Carothers : de 1200 molécules, 1188 liaisons en laissent 12."
+          },
+          "excess": {
+            "title": "Une sur 100 manque : 199 au plus",
+            "setting": "99 mains rouges pour 100 bleues, 99,9 % prises.",
+            "reads": "Wikipédia : avec un excès de 1 %, r = 0,99, la longueur moyenne est de 199 au plus.",
+            "why": "Vérifie la limite que pose un mélange inexact. On compare la case « Au plus en moyenne »."
+          },
+          "alone": {
+            "title": "À 90 %, une sur dix est encore seule",
+            "setting": "Autant de mains rouges que de bleues, 90 % prises.",
+            "reads": "Wikipédia : la part des chaînes à x maillons est (1 − p)·p^(x−1). Pour x = 1 et p = 0,9, cela fait 0,1.",
+            "why": "Vérifie le début de la distribution de Flory. On compare le calcul de la page ; dans ce tirage, 10 sur 120 sont seules."
+          },
+          "ten_thousand": {
+            "title": "Masse moléculaire 10 000 : 98,9 % prises",
+            "setting": "Autant de mains rouges que de bleues, 98,9 % prises.",
+            "reads": "Une paire du nylon 6,6, C₁₂H₂₂N₂O₂, pèse 226,32 g/mol, un maillon donc 113,16. Le repère de Carothers, 10 000, fait 88,4 maillons.",
+            "why": "Vérifie où la page fait commencer le fil. Le repère vient du brevet de Carothers, la conversion en nylon 6,6 est de nous.",
+            "step": "De X = 1/(1 − p) suit p = 1 − 1/X, avec X = 10 000/113,16."
+          },
+          "net": {
+            "title": "Toutes les rouges à trois mains : réseau dès 70,7 %",
+            "setting": "Autant de mains des deux sortes, toutes les molécules rouges à trois mains, 70 % prises : juste avant.",
+            "reads": "Wikipédia : le point est à 1/√(r·(1 + ρ·(f − 2))). Avec r = 1, ρ = 1 et f = 3 mains, cela fait 1/√2.",
+            "why": "Vérifie où commence le réseau."
+          },
+          "edge": {
+            "title": "Mesuré : où le réseau ne vient pas",
+            "setting": "La moitié des mains rouges sur des molécules à trois mains, deux rouges pour trois bleues, 99,9 % prises.",
+            "reads": "Rapport pour la NASA, 1971 : le réseau commençait là où il y a 1 + P mains en surnombre pour chacune des autres. P est la part portée par des molécules à trois mains. Avec P = 0,5, cela fait trois bleues pour deux rouges, et seule la toute dernière main rouge amène le réseau.",
+            "why": "Vérifie le début du réseau sur des mesures plutôt que sur la formule. Pour l’une des sortes étudiées, la ramification mesurée était jusqu’à 0,6 % à côté de la théorie. La page ne calcule que jusqu’à 99,9 % ; le bécher est donc juste avant."
+          }
+        }
+      },
+      "symbols": {
+        "polymer_X": "longueur moyenne des chaînes, en maillons",
+        "polymer_p": "part des mains rouges prises",
+        "polymer_r": "mains rouges par main bleue",
+        "polymer_P1": "part des molécules seules",
+        "polymer_M": "masse moléculaire, repère pour un fil",
+        "polymer_m": "masse d’un maillon",
+        "polymer_pc": "part des mains rouges prises où commence le réseau",
+        "polymer_rho": "part des mains rouges sur des molécules à trois mains"
+      }
+    }
+  }
+}

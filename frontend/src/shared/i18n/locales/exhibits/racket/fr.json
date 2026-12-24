@@ -1,0 +1,199 @@
+{
+  "experiments": {
+    "racket": {
+      "at": {
+        "throw": "On lance en l’air, en le faisant tourner, une raquette de tennis, un téléphone ou un livre, et on le rattrape. Tournant dans sa longueur ou à plat comme une assiette, il redescend comme il est monté.",
+        "over": "Mais s’il tourne cul par-dessus tête, autour de l’axe qui traverse sa face en largeur, on le rattrape presque toujours l’autre face en haut, sans que la main l’ait tourné ainsi.",
+        "space": "En apesanteur, où personne ne le rattrape, il se retourne encore et encore : en 1985, le cosmonaute Vladimir Djanibekov l’a vu sur un écrou à oreilles, lors de la mission qui a sauvé la station spatiale Saliout 7."
+      },
+      "view_body": "Le corps lancé, tel qu’il tourne",
+      "view_chart": "Les trois vitesses angulaires au fil du temps",
+      "view_trick": "Les chemins du moment cinétique sur sa sphère, vus depuis le corps",
+      "drawing": {
+        "momentum": "L : moment cinétique (en tirets)",
+        "omega": "ω : vitesse angulaire"
+      },
+      "play": {
+        "title": "Lancer et regarder",
+        "hint": "Choisissez le corps et l’axe autour duquel il tourne ; chaque changement le relance. Le point est à un bout de cet axe : tant que le corps tourne calmement, il reste du côté où pointe le moment cinétique ; quand il passe de l’autre côté, le corps s’est retourné.",
+        "shape": "Corps",
+        "shapes": {
+          "racket": "Raquette",
+          "phone": "Téléphone",
+          "book": "Livre",
+          "box": "Boîte"
+        },
+        "axis": "Axe de rotation selon",
+        "axes": {
+          "1": "Longueur",
+          "2": "Largeur",
+          "3": "Épaisseur"
+        },
+        "spin": "Rotation",
+        "spin_hint": "Combien de tours par seconde le lancer donne. Plus vite, tout se passe plus vite et rien d’autre ne change. Le repère : 2 tours/s comme sur cette page.",
+        "turns_unit": "tours/s",
+        "wobble": "Vacillement du lancer",
+        "wobble_hint": "De combien la vitesse angulaire s’écarte de l’axe au lancer, penchée vers la longueur (vers la largeur pour une rotation selon la longueur). Les repères : 3° comme sur cette page et 0,001°, un lancer presque parfait.",
+        "length_m": "Longueur de la boîte",
+        "length_m_hint": "L’arête la plus longue ; la largeur reste au moins 0,5 cm plus courte. Le repère : 20 cm.",
+        "width_m": "Largeur de la boîte",
+        "width_m_hint": "L’arête du milieu, plus courte que la longueur et plus longue que l’épaisseur. Le repère : 10 cm.",
+        "thickness_m": "Épaisseur de la boîte",
+        "thickness_m_hint": "L’arête la plus courte. Le repère : 4 cm.",
+        "caption": "Le corps vu de face, de biais. En tirets, le moment cinétique, fixe dans l’espace ; en couleur, la vitesse angulaire, qui se promène dans le corps ; le point au bout de l’axe du lancer a la couleur de sa courbe dans le graphique. Les deux faces ont des couleurs différentes.",
+        "status": {
+          "steady": "Stable : l’axe vacille autour du moment cinétique, à {{tilt}}° de lui, mais il ne bascule jamais.",
+          "waiting": "Il tourne encore calmement, mais le vacillement grandit : il se retourne au bout de {{first}} s.",
+          "over": "Retournements jusqu’ici : {{n}}, le dernier au bout de {{last}} s. Le suivant vient toutes les {{between}} s."
+        }
+      },
+      "figures": {
+        "i1": "I₁ selon la longueur",
+        "i2": "I₂ selon la largeur",
+        "i3": "I₃ selon l’épaisseur",
+        "growth": "Le vacillement croît de",
+        "swing": "Le vacillement oscille toutes les",
+        "first": "Premier retournement après",
+        "between": "Puis toutes les",
+        "turns": "Tours entre deux",
+        "catch": "Face après un tour",
+        "ideal": "Au mieux après un tour",
+        "tilt": "Moment cinétique hors de l’axe",
+        "flips": "Retournements jusqu’ici",
+        "none": "aucun",
+        "middle_only": "seulement selon la largeur",
+        "drift": "Énergie, erreur numérique"
+      },
+      "chart": {
+        "hint": "Les trois vitesses angulaires dans le corps, les six dernières secondes. À chaque retournement, la rotation autour de l’axe du lancer passe par zéro et change de signe.",
+        "w1": "ω₁ selon la longueur",
+        "w2": "ω₂ selon la largeur",
+        "w3": "ω₃ selon l’épaisseur",
+        "omega": "Vitesse angulaire",
+        "time": "Temps"
+      },
+      "trick": {
+        "caption": "La sphère du moment cinétique, vue depuis la raquette : en fin, les chemins autour des axes 1 et 3 ; en couleur, la séparatrice par l’axe 2 ; en gras, le lancer de cette page avec son point de départ ; en continu devant, en tirets derrière."
+      },
+      "model": {
+        "intro": "Un corps rigide a trois axes principaux autour desquels il peut tourner sans vaciller. Autour de chacun son inertie est différente : la plus petite selon sa longueur, le manche pour une raquette (axe 1), la plus grande autour de l’axe qui traverse sa face (axe 3), et entre les deux autour de l’axe qui traverse sa face en largeur (axe 2).",
+        "moments": "L’inertie d’une boîte autour d’un axe le long d’une arête est fixée par les deux autres arêtes. Le téléphone est l’iPhone 8 Plus de Wheatland et ses collègues, 202 g et 158,4 × 78,1 × 7,5 mm : 1,04, 4,23 et 5,25 · 10⁻⁴ kg·m², comme dans leur tableau. Le livre, 24 × 17 × 3 cm, et la boîte pèsent ici 1 kg ; la masse ne change rien au mouvement. La raquette est la Wilson T-2000 de Van Damme et ses collègues : 0,121, 1,638 et 1,748 · 10⁻² kg·m².",
+        "euler": "Les équations d’Euler : aucun couple n’agit autour du centre de masse, et pourtant les vitesses angulaires autour des trois axes changent, chacune entraînée par les deux autres.",
+        "kept": "Deux grandeurs se conservent : l’énergie de la rotation et la norme du moment cinétique ; le moment cinétique lui-même reste fixe dans l’espace.",
+        "axes": "Si le corps tourne presque uniquement autour d’un axe, un petit vacillement autour des autres oscille de part et d’autre quand c’est le plus petit ou le plus grand axe. Autour de l’axe intermédiaire, il croît.",
+        "linear": "Autour de l’axe intermédiaire : les deux parenthèses sont positives, donc le vacillement croît exponentiellement, si petit soit-il au départ.",
+        "linear_numbers": "La raquette de cette page, avec a = 12,54 et b = 0,063 d’après Van Damme et ses collègues, lancée cul par-dessus tête à 2 tours par seconde : λ = 11,2 par seconde, le vacillement dix fois plus grand toutes les 0,21 s.",
+        "elliptic": "Résolues entièrement, les vitesses angulaires sont les fonctions elliptiques de Jacobi ; elles se répètent après la période T. C’est ainsi pour un lancer du côté du manche, L² < 2I₂E ; de l’autre côté, I₁ et I₃ échangent leurs rôles.",
+        "elliptic_numbers": "Le lancer de cette page, à 3° de l’axe : k = 0,9985 et T = 1,54 s. Il commence là où ω₂ est le plus grand ; après T/4 = 0,38 s, ω₂ passe par zéro, la raquette se retourne, puis de nouveau toutes les 0,77 s.",
+        "turns": "Entre deux retournements, le manche tourne de l’angle Δφ autour du moment cinétique (Mardešić et ses collègues). Plus le vacillement est petit, plus c est petit, mais Δφ ne croît que comme le logarithme de 1/c.",
+        "turns_numbers": "Avec le lancer de cette page, il y a 1,51 tour entre deux retournements. Lancée à seulement 0,0001° de l’axe, c’est 5,2, et chaque vacillement dix fois plus petit ajoute 0,83 tour : un lancer presque parfait tourne longtemps calmement puis se retourne d’un coup, comme l’écrou de Djanibekov. Le livre, lancé de même : 8,2 tours.",
+        "ideal": "De combien la face a-t-elle tourné quand le manche a fait un tour ? Sur la séparatrice, de ε₀ à π − ε₀, de π − 2ε₀ (Van Damme et ses collègues) ; ε₀ découle de leur équation et est d’autant plus petit que a·b est grand.",
+        "ideal_numbers": "Pour la raquette, c’est 166,8°, presque un demi-tour, pour le téléphone 163,8°, pour le livre 154,2°. Le lancer de cette page commence autrement : avec lui la face a tourné de 153° quand le manche a fait un tour."
+      },
+      "computed": {
+        "system": "Tout le modèle est un système de huit équations du premier ordre : les équations d’Euler, la rotation du corps dans l’espace sous forme de quaternion q, et l’angle φ dont le manche a tourné autour du moment cinétique.",
+        "system_reads": "ω change selon Euler, q tourne avec ω, et φ croît aussi vite que l’axe 1 tourne autour du moment cinétique (l’axe 2 pour une rotation selon la longueur).",
+        "solved": "On le résout par la méthode classique de Runge-Kutta, par pas d’une milliseconde, dans le navigateur comme dans le moteur ; après chaque pas, q est ramené à la longueur 1. L’énergie et le moment cinétique se conservent : après 10 s et 13 retournements, l’énergie s’écarte de moins de 10⁻¹⁰. Les équations linéarisées autour d’un axe sont un problème aux valeurs propres : leurs valeurs propres ±λ ou ±iΩ décident si un vacillement croît ou oscille.",
+        "left_out": "Laissés de côté : l’air (Wheatland et ses collègues ont mesuré que le moment cinétique et l’énergie d’un téléphone lancé baissent d’environ 3 et 7 % en vol, surtout à cause de l’air), la trajectoire du centre de masse, qui ne change rien à la rotation, et toute déformation : un corps souple perd de l’énergie jusqu’à tourner autour de son axe de plus grande inertie, comme le satellite Explorer 1."
+      },
+      "sweet": {
+        "trick": "Vu depuis le corps, le moment cinétique garde sa longueur, et avec l’énergie une deuxième grandeur reste fixe. Sa pointe court donc sur une sphère, le long d’un chemin où l’énergie est juste elle aussi. Autour des axes 1 et 3, ces chemins sont de petits anneaux : le corps vacille mais ne bascule pas. Par l’axe 2 passe la séparatrice, et tout chemin qui commence près de l’axe 2 fait le tour du corps jusqu’à l’autre côté, où l’axe 2 pointe dans l’autre sens. C’est le retournement.",
+        "numbers": "Le lancer de cette page (en gras) commence à 0,22° de l’axe 2 et fait le tour de la sphère du côté du manche ; toutes les 0,77 s, il est à l’autre axe 2."
+      },
+      "symbols": {
+        "I": "moments principaux d’inertie selon la longueur, la largeur et l’épaisseur",
+        "m": "masse",
+        "lwd": "longueur, largeur et épaisseur de la boîte",
+        "omega": "vitesses angulaires autour des trois axes, mesurées dans le corps",
+        "omega_dot": "leur variation par seconde",
+        "E": "énergie de la rotation",
+        "L": "norme du moment cinétique",
+        "lambda": "taux de croissance du vacillement",
+        "Omega": "vitesse de rotation du lancer, 2π fois les tours par seconde",
+        "t": "temps depuis le lancer",
+        "T": "période des vitesses angulaires",
+        "K": "intégrale elliptique complète de première espèce",
+        "k": "module elliptique, proche de 1 quand le vacillement est petit",
+        "a_rate": "fréquence de la solution elliptique",
+        "phi": "angle dont l’axe 1 tourne autour du moment cinétique",
+        "psi": "angle dont la face a tourné autour de l’axe 1",
+        "ab": "nombres de forme d’après Van Damme et ses collègues",
+        "c": "distance à la séparatrice, petite pour un petit vacillement",
+        "dpsi": "rotation de la face pendant que le manche fait un tour",
+        "eps": "écart au demi-tour exact, au début et à la fin",
+        "I_matrix": "matrice d’inertie dans les axes du corps",
+        "q": "quaternion : la rotation du corps vers l’espace"
+      }
+    },
+    "checks": {
+      "cases": {
+        "racket": {
+          "moments": {
+            "title": "Téléphone, moment d’inertie intermédiaire : 4,23 · 10⁻⁴ kg·m²",
+            "setting": "Le téléphone, un iPhone 8 Plus : 202 g, 158,4 × 78,1 × 7,5 mm, comme une boîte.",
+            "reads": "Wheatland et ses collègues : un téléphone est à peu près une boîte, autour de l’axe intermédiaire Ix = m·(h² + d²)/12 ; leur tableau donne 4,23 · 10⁻⁴ kg·m² pour l’iPhone 8 Plus.",
+            "why": "Vérifie les moments d’inertie avec lesquels la page calcule par rapport au tableau de la source. À la main : 0,202 kg · (0,1584² + 0,0075²) m² / 12 = 4,233 · 10⁻⁴ kg·m² ; on admet la moitié du dernier chiffre du tableau, 0,12 %."
+          },
+          "growth": {
+            "title": "Le vacillement croît : 11,16 par seconde",
+            "setting": "La raquette, lancée cul par-dessus tête à 2 tours par seconde, à seulement 0,0001° de l’axe.",
+            "reads": "Wheatland et ses collègues : autour de l’axe intermédiaire, les petites perturbations croissent comme e^(λt), λ² = (Iz − Ix)(Ix − Iy)/(Iy·Iz)·ω₁², x l’axe intermédiaire, y le plus petit et z le plus grand.",
+            "why": "Vérifie la boucle temporelle de la page par rapport à l’approximation linéaire : son taux à partir de ω₁ après 0,4 et après 0,8 s, ln(ω₁(0,8 s)/ω₁(0,4 s))/0,4 s. À la main : 4π · √((1,748 − 1,638)(1,638 − 0,121)/(0,121 · 1,748)) = 11,16 par seconde. La boucle croît comme cosh λt et pas tout à fait comme e^(λt) ; avec le vacillement lui-même, cela fait 3 · 10⁻⁵, on admet 10⁻⁴."
+          },
+          "swing": {
+            "title": "À plat : le vacillement oscille toutes les 0,506 s",
+            "setting": "Le téléphone, tournant à plat autour de l’axe qui traverse sa face, 2 tours par seconde, à 0,0001°.",
+            "reads": "Wikipédia (Euler-Kreisel) : si la toupie tourne surtout autour de son axe 3, un petit vacillement obéit à ω̈₁ + k·ω₁ = 0 avec k = (Θ₁ − Θ₃)/Θ₂ · (Θ₂ − Θ₃)/Θ₁ · ω₃² ; si k est positif, les mouvements sont périodiques.",
+            "why": "Vérifie la période complète que la page affiche pour le téléphone tournant à plat par rapport à l’oscillation du vacillement linéarisé, 2π/√k = 0,506 s, déduite en une étape. Avec un si petit vacillement, les deux diffèrent de 2 · 10⁻¹².",
+            "step": "La source ne donne que l’équation ω̈₁ + k·ω₁ = 0. Ses solutions sont cos(√k·t) et sin(√k·t) ; elles se répètent quand √k·t a avancé de 2π, donc après T = 2π/√k."
+          },
+          "period": {
+            "title": "Période du lancer : 1,539 s",
+            "setting": "Le lancer de cette page : la raquette cul par-dessus tête, 2 tours par seconde, à 3° de l’axe.",
+            "reads": "Wikipédia (Euler-Kreisel) : avec Θ₁ > Θ₂ > Θ₃ et L² < 2Θ₂E, les vitesses angulaires sont des fonctions elliptiques de Jacobi de fréquence a = √((Θ₂ − Θ₃)(2Θ₁E − L²)/(Θ₁Θ₂Θ₃)) et de module k ; elles sont périodiques de période T = 4K/a, K l’intégrale elliptique complète de première espèce.",
+            "why": "Vérifie la boucle temporelle de la page : entre son premier et son troisième retournement s’écoule exactement une période. À la main : a = 11,16 par seconde, k = 0,9985, K = 4,295 en somme, 4K/a = 1,539 s. Les retournements de la boucle, placés linéairement dans ses pas d’une milliseconde, s’en écartent de 1,5 · 10⁻⁹."
+          },
+          "turns": {
+            "title": "Lancer presque parfait : 8,17 tours",
+            "setting": "Le livre, lancé cul par-dessus tête, 2 tours par seconde, à seulement 0,0001° de l’axe.",
+            "reads": "Mardešić et ses collègues : pour l’écrou à oreilles, qui bascule soudain après un très grand nombre de tours, avec a = Iy/Iz − 1, b = 1 − Iy/Ix et c = 2Iy·H/J² − 1, l’angle du manche entre deux basculements est Δφ = ∫ (1 − b·cos²ψ)/√((a + b·cos²ψ)(c + b·cos²ψ)) dψ de −π/2 à π/2.",
+            "why": "Vérifie les tours entre deux retournements affichés par la page par rapport à l’intégrale de la source, calculée à la main par la méthode de Simpson : c = 7,6 · 10⁻¹³, Δφ/2π = 8,17. L’approximation (1/√(ab))·[ln(4b/c) + 2 ln 2] de la même source donnerait 8,42, car a·b ne vaut que 0,31 pour le livre."
+          },
+          "ideal": {
+            "title": "Le meilleur retournement de la raquette : 166,8°",
+            "setting": "La raquette de cette page, la Wilson T-2000.",
+            "reads": "Van Damme et ses collègues : pour la Wilson T-2000, 0,121, 1,638 et 1,748 · 10⁻² kg·m², la face tourne sur la séparatrice de π − 2ε₀ = π(1 − 0,0732) pendant que le manche fait un tour ; ε₀ découle sans approximation de leur équation 19.",
+            "why": "Vérifie la meilleure rotation de la face que la page affiche pour la raquette par rapport au tableau de la source : 180° · (1 − 0,0732) = 166,824°, la page 166,828° ; on admet la moitié du dernier chiffre du tableau, 5,4 · 10⁻⁵."
+          }
+        }
+      },
+      "symbols": {
+        "racket_Ix": "moment d’inertie autour de l’axe intermédiaire",
+        "racket_m": "masse du téléphone",
+        "racket_hd": "hauteur et épaisseur du téléphone",
+        "racket_lambda": "taux de croissance du vacillement",
+        "racket_Ixyz": "moments d’inertie : x l’axe intermédiaire, y le plus petit, z le plus grand",
+        "racket_omega1": "rotation autour de l’axe intermédiaire",
+        "racket_epsy": "petit vacillement autour d’un autre axe",
+        "racket_t": "temps",
+        "racket_k_linear": "carré de la pulsation du vacillement",
+        "racket_theta_spun": "moments d’inertie, Θ₃ autour de l’axe de rotation",
+        "racket_omega3": "rotation autour de l’axe de rotation",
+        "racket_T_swing": "période du vacillement",
+        "racket_T": "période des vitesses angulaires",
+        "racket_a_rate": "fréquence de la solution elliptique",
+        "racket_kK": "module elliptique et intégrale elliptique complète de première espèce",
+        "racket_theta": "moments principaux d’inertie, du plus grand au plus petit",
+        "racket_EL": "énergie de la rotation (J) et norme du moment cinétique (kg·m²/s)",
+        "racket_dphi": "angle du manche autour du moment cinétique entre deux basculements",
+        "racket_psi": "angle de la face autour du manche",
+        "racket_Izyx": "moments d’inertie : z autour du manche, y en travers de la face, x à travers la face",
+        "racket_HJ": "énergie de la rotation et norme du moment cinétique",
+        "racket_abc": "nombres de forme a, b et la distance c à la séparatrice",
+        "racket_dpsi": "rotation de la face pendant un tour du manche",
+        "racket_eps0": "écart au demi-tour exact",
+        "racket_ab": "nombres de forme : a = I₂/I₁ − 1, b = 1 − I₂/I₃"
+      }
+    }
+  }
+}

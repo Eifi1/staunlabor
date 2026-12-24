@@ -9,6 +9,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/led";
 import { ExhibitFrame } from "./exhibit-frame";
 import { LedComputed, LedModel, LedTrick } from "./led-sections";
 import { BoardView, isSeen, LineChart } from "./led-views";
@@ -88,6 +89,7 @@ export function LedPage() {
   return (
     <ExhibitFrame
       exhibit="led"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.led.at.board")}</p>

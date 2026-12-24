@@ -1,0 +1,192 @@
+{
+  "experiments": {
+    "ropewalk": {
+      "at": {
+        "rope": "Un funambule tient une longue perche en travers devant lui, le balancier. Au sol, on rattrape un écart de côté avec les pieds. Sur la corde, cela ne marche guère, car de côté il ne repose que sur la largeur de la corde.",
+        "page": "Ici, vous le voyez de face. Laissez-le basculer, avec et sans balancier. Ensuite il se tient lui-même, avec un temps de réaction que vous choisissez. Ou bien vous le tenez de votre propre main."
+      },
+      "view_walker": "Funambule de face sur la corde, avec son inclinaison ; en tirets, le même funambule sans balancier",
+      "view_chart": "L’inclinaison au cours du temps, de 30° à gauche à 30° à droite ; en tirets, sans balancier",
+      "view_lengths": "Durée de la chute selon la longueur du balancier : de 1 à 14 m, elle monte de 1,4 à environ 2,5 s, à peine plus avec un balancier qui pend ; sans balancier, elle reste à 1,4 s",
+      "scene": {
+        "tilt": "Inclinaison {{tilt}}°",
+        "time": "{{t}} s"
+      },
+      "chart": {
+        "axis_tilt": "Inclinaison : en haut à droite, en bas à gauche",
+        "axis_time": "temps en s",
+        "with": "avec balancier",
+        "without": "sans balancier",
+        "caption": "À 30°, aux bords en tirets, il est compté comme tombé."
+      },
+      "lengths": {
+        "axis_fall": "Durée de la chute en s, de 1° à 30°",
+        "axis_length": "longueur du balancier en m",
+        "straight": "balancier de 13 kg, droit",
+        "droops": "balancier de 13 kg, pendant de 1/6 de sa longueur",
+        "none": "sans balancier",
+        "caption": "Combien de temps il tombe si personne ne le tient, selon la longueur du balancier. Plus il est long, plus la courbe est raide."
+      },
+      "play": {
+        "title": "Gardez-le sur la corde",
+        "hint": "Il penche de 1°. Laissez courir le temps et choisissez qui le tient. Votre main pousse avec les deux flèches, aussi longtemps que vous voulez. Rien n’en est enregistré ni envoyé.",
+        "caption": "En tirets : le même funambule sans balancier, lâché au même instant et tenu de la même façon. Tant que votre main le tient, il est absent.",
+        "carries": "Il porte",
+        "carries_with": "un balancier",
+        "carries_without": "rien",
+        "holder": "Qui le tient ?",
+        "holder_none": "Personne",
+        "holder_reflex": "Lui-même",
+        "holder_own": "Votre main",
+        "left": "Pousser à gauche",
+        "right": "Pousser à droite",
+        "push": "Bousculer",
+        "length": "Longueur du balancier",
+        "length_hint": "Le repère est à 12 m, la longueur de la source, qui suit des funambules connus.",
+        "mass": "Poids du balancier",
+        "mass_hint": "Le repère est à 13 kg, la valeur de la source.",
+        "droop": "Fléchissement des bouts",
+        "droop_hint": "De combien les bouts pendent sous les mains, un sixième de la longueur au plus.",
+        "delay": "Temps de réaction",
+        "delay_hint": "Avec quel retard il répond à son inclinaison. Dans une expérience, 27 personnes sans pratique ont mis 0,27 s en moyenne. Le curseur ne compte que lorsqu’il se tient lui-même.",
+        "fall": "Durée de la chute de 1° à 30°",
+        "inertia": "Moment d’inertie autour de la corde",
+        "times": "{{n}} fois la valeur sans balancier",
+        "slowness": "Temps où l’inclinaison est multipliée par 2,7",
+        "latest": "Réaction la plus tardive qui peut encore le tenir, pour une inclinaison infime",
+        "tolerance": "De combien il peut se tromper",
+        "too_late": "trop tard pour toute correction",
+        "centre": "Centre de masse au-dessus de la corde",
+        "hang": "Profondeur du milieu du balancier sous les mains à partir de laquelle il tiendrait seul",
+        "no_pole": "pas de balancier",
+        "status": {
+          "start": "Il est sur la corde et penche de 1°.",
+          "fallen": "Tombé au bout de {{t}} s.",
+          "let_go": "Personne ne le tient : il lui faut {{fall}} s jusqu’à 30°, sans balancier {{alone}} s.",
+          "let_go_alone": "Personne ne le tient : sans balancier, il lui faut {{fall}} s jusqu’à 30°.",
+          "room_none": "Avec un temps de réaction de {{delay}} s, toute correction vient trop tard dans ce modèle ; même pour une inclinaison infime, la limite serait à {{latest}} s.",
+          "room_narrow": "Avec un temps de réaction de {{delay}} s, c’est juste : il peut se tromper de {{share}} % au plus, et tout près de la réaction la plus tardive il tombe même sans erreur. Dans une expérience, il restait en moyenne {{novices}} % à des personnes sans pratique.",
+          "room_wide": "Avec un temps de réaction de {{delay}} s, il a de la marge : il peut se tromper jusqu’à {{share}} %.",
+          "own": "Votre main le tient.",
+          "own_limit": "Qui pousse toujours à fond doit ici changer de côté en {{limit}} s dès qu’il bascule de l’autre côté."
+        }
+      },
+      "sweet": {
+        "trick": "Le balancier ne le retient pas, il lui donne du temps. Lâché, il tombe de 1° à 30° en 1,4 s sans balancier et en 2,2 s avec. Cela fait 0,8 s de plus. Sa correction vient aussi tard qu’avant, mais entre-temps il a moins basculé.",
+        "length": "C’est surtout la longueur qui compte : du poids près des mains ne sert à rien. Avec les mêmes 13 kg en un balancier de 1 m, il tombe de nouveau en 1,4 s. Avec 6 m, la moitié de la longueur, il ne gagne que 0,2 s. Car chaque morceau du balancier freine la bascule selon sa masse et le carré de sa distance à la corde. Dans un long balancier, plus de poids aide donc aussi : à 12 m, la chute dure 1,5 s avec 1 kg et 2,6 s avec 25 kg.",
+        "droop": "Que les bouts pendent aide aussi, mais peu. S’ils pendent de 2 m, le centre de masse commun est 10 cm plus bas, et la chute ne dure même pas 0,1 s de plus. Il ne tiendrait seul que si le milieu du balancier pendait 7 m sous ses mains."
+      },
+      "model": {
+        "intro": "Le corps et le balancier comptent ici comme une seule pièce rigide. Elle bascule autour de la corde comme un bâton debout sur son bout.",
+        "tip": "Plus il penche, plus son poids l’entraîne. Seule l’inertie s’y oppose : plus le moment d’inertie est grand, plus la bascule démarre lentement. La somme compte le corps et le balancier.",
+        "inertia": "Chaque morceau de masse compte avec le carré de sa distance à la corde. C’est pourquoi la longueur du balancier est au carré. Le balancier qui pend est calculé comme une parabole.",
+        "slowness": "Une fois qu’il bascule, une petite inclinaison est multipliée par 2,7 dans le temps T, encore une fois dans le T suivant, et ainsi de suite. Au départ, depuis le repos, le premier T ne la multiplie que par 1,5. T dit donc avec quelle lenteur il bascule.",
+        "numbers": "Les nombres viennent d’un chercheur qui a modélisé la marche sur la corde haute : un corps de 78 kg, son centre de masse 1 m au-dessus de la corde, un balancier de 12 m et 13 kg. Le balancier ne fait qu’un septième du poids total. Pourtant le moment d’inertie passe de 92 à 261 kg·m², soit 2,8 fois plus, et T de 0,35 à 0,54 s, 1,56 fois plus. La même bousculade le fait aussi tourner 2,8 fois plus lentement.",
+        "late_intro": "Qui tient en équilibre réagit toujours à ce qui était un instant plus tôt. Le temps que l’œil ou le sens de l’équilibre signalent quelque chose et que les muscles suivent, il continue de basculer.",
+        "feedback": "Il corrige d’autant plus fort qu’il penchait davantage un temps de réaction plus tôt et qu’il basculait plus vite.",
+        "latest": "Si le temps de réaction est plus long, aucune force de la réponse n’aide plus : en corrigeant ainsi, il tombe. Sans balancier, la limite est à 0,49 s, avec balancier à 0,77 s. Cela vaut pour de très petites inclinaisons : à partir de 1°, il tombe ici dès 0,45 s environ, avec balancier dès 0,70 s.",
+        "novices": "En dessous, il doit encore trouver la bonne force. À 0,27 s, sa réponse à l’inclinaison peut se tromper de 19 % sans balancier, de 46 % avec. À comparer avec une expérience où 27 personnes sans pratique tenaient un bâton en équilibre sur un écran : pour le bâton le plus court qu’elles tenaient encore, le même calcul admet 14,1 % en moyenne. Sans balancier, la corde est donc proche de ce que réussissent des personnes sans pratique ; avec le balancier, il reste beaucoup de marge.",
+        "stick": "Il en va de même d’un bâton sur la main : un long bascule plus lentement qu’un court. À 0,27 s, ce modèle s’arrête en dessous de 54 cm.",
+        "hand": "Pour votre main, la limite est plus sévère si vous poussez toujours à fond, tantôt d’un côté, tantôt de l’autre : après chaque bascule, vous devez changer de côté dans ce temps, sinon la pleine force ne suffit plus. Sans balancier, cela fait 0,24 s, avec balancier 0,38 s. Par petites touches, on peut aussi réagir plus tard.",
+        "forks": "Sur une corde ou une pointe, seul tient de lui-même ce dont le centre de masse est sous l’appui. C’est ce que montre :",
+        "cartpole": "Au lieu de tourner la charge, on peut aussi déplacer le pied sous elle :",
+        "bicycle": "Un vélo le fait en roulant, sans aucun cycliste :"
+      },
+      "computed": {
+        "steps": "Le mouvement est calculé 200 fois par seconde, par la méthode de Runge-Kutta. La page retient chaque inclinaison aussi longtemps que dure le temps de réaction. Au départ, il est immobile et penche de 1° ; tant qu’il ne le sent pas, rien ne se passe.",
+        "fall": "La durée de la chute sans appui découle de l’énergie : ce que le centre de masse perd en hauteur se trouve dans la rotation. La page additionne l’intégrale en 400 parts. Comme T n’est qu’un facteur, toute chute dure le même nombre de T.",
+        "region": "La force p doit se trouver entre 1/T² et le point le plus haut de cette courbe. Le funambule calculé prend le milieu. δ dit de quelle part il peut s’écarter ; à τ = √2·T, δ devient nul. La réponse peut être trop faible d’exactement cette part, trop forte d’un peu moins : avec balancier, de 43 au lieu de 46 %.",
+        "left_out": "On a laissé de côté la façon dont il corrige : en réalité, il déplace ou tourne le balancier, plie les hanches et bouge la corde sous ses pieds. Ici agit simplement un couple, aussi grand qu’il le faut ; votre main donne 80 N·m, une bousculade 10 N·m·s, deux valeurs supposées. La corde n’oscille pas, le balancier ne fléchit pas en mouvement et il n’y a pas de vent. De plus, un funambule exercé anticipe et n’a pas besoin d’attendre de basculer."
+      },
+      "symbols": {
+        "I": "moment d’inertie du corps et du balancier autour de la corde",
+        "theta": "inclinaison par rapport à la verticale",
+        "G": "moment de bascule du poids par radian d’inclinaison",
+        "g": "accélération de la chute libre, 9,81 m/s²",
+        "m": "masse du corps ou du balancier",
+        "h": "hauteur de son centre de masse au-dessus de la corde",
+        "IK": "moment d’inertie du corps autour de la corde, 92 kg·m²",
+        "mS": "masse du balancier",
+        "L": "longueur du balancier",
+        "hands": "hauteur des mains au-dessus de la corde, 0,997 m",
+        "s": "fléchissement des bouts sous les mains",
+        "T": "temps où une petite inclinaison est multipliée par 2,7",
+        "t": "temps",
+        "tau": "temps de réaction",
+        "p": "force de la réponse à l’inclinaison",
+        "d": "force de la réponse à la vitesse de bascule",
+        "tauH": "temps jusqu’à ce que votre main change de côté",
+        "tF": "durée de la chute",
+        "u": "grandeur auxiliaire qui court à la place de l’inclinaison, et sa valeur finale",
+        "k": "sinus de la moitié de l’inclinaison de départ",
+        "ends": "inclinaison au départ, 1°, et à la fin, 30°",
+        "pedge": "force à laquelle un balancement cesse tout juste de s’amortir",
+        "omega": "pulsation de ce balancement",
+        "pmax": "la plus grande de ces forces",
+        "delta": "erreur admise sur la force"
+      }
+    },
+    "checks": {
+      "cases": {
+        "ropewalk": {
+          "alone": {
+            "title": "Sans balancier : 0,3477 s",
+            "setting": "Pas de balancier ; personne ne le tient.",
+            "reads": "La racine du moment d’inertie divisé par le moment de bascule, pour le corps seul.",
+            "why": "Vérifie le corps sur la valeur de la source. Elle donne quatre chiffres ; d’où la tolérance."
+          },
+          "pole": {
+            "title": "Avec balancier : 0,5417 s",
+            "setting": "Balancier droit de 12 m et 13 kg ; personne ne le tient.",
+            "reads": "La même racine, le balancier compté dans le moment d’inertie et dans le poids.",
+            "why": "Vérifie l’effet du balancier sur la valeur de la source. Elle donne quatre chiffres ; d’où la tolérance."
+          },
+          "latest": {
+            "title": "Réaction la plus tardive : 0,766 s",
+            "setting": "Balancier droit de 12 m et 13 kg ; il se tient lui-même, avec 0,27 s.",
+            "reads": "Pendu la tête en bas à la corde, il oscillerait en 3,40 s aller et retour. Cette période divisée par π√2 est la limite.",
+            "why": "Vérifie la limite du temps de réaction sur la formule de la source."
+          },
+          "misjudge": {
+            "title": "Dix pour cent d’erreur admis",
+            "setting": "Pas de balancier ; il se tient lui-même, avec 0,32 s.",
+            "reads": "Un bâton de 1,665 m supporte à 0,31 s une erreur de 10 %. Sans balancier, 0,32 s est aussi tardif en proportion.",
+            "why": "Vérifie l’erreur admise sur le chiffre de la source. Elle écrit 0,3 s, mais ses propres longueurs vont avec 0,31 s ; d’où la tolérance."
+          },
+          "fall": {
+            "title": "La chute avec balancier : 2,221 s",
+            "setting": "Balancier droit de 12 m et 13 kg ; personne ne le tient.",
+            "reads": "Du repos à 1° jusqu’à 30°, calculé pas à pas.",
+            "why": "Vérifie l’intégrale de la page par un calcul en pas de 20 microsecondes.",
+            "step": "La source dit que le couple est le moment d’inertie multiplié par l’accélération angulaire. En y mettant le moment de bascule du poids, on obtient l’équation, que l’on calcule en avançant."
+          },
+          "droop": {
+            "title": "Balancier qui pend : 254,3 kg·m²",
+            "setting": "Balancier de 12 m et 13 kg, les bouts 2 m plus bas ; personne ne le tient.",
+            "reads": "Le balancier coupé en 20 000 morceaux, chacun avec sa masse fois le carré de sa distance à la corde.",
+            "why": "Vérifie la formule du balancier qui pend, qui ne figure dans aucune source.",
+            "step": "La source dit que le moment d’inertie est la somme de tous les morceaux de masse fois leur distance au carré. La hauteur de chaque morceau découle de la parabole ; le corps s’y ajoute."
+          }
+        }
+      },
+      "symbols": {
+        "ropewalk_T": "temps où une petite inclinaison est multipliée par 2,7",
+        "ropewalk_I": "moment d’inertie autour de la corde",
+        "ropewalk_G": "moment de bascule du poids par radian d’inclinaison",
+        "ropewalk_IK": "moment d’inertie du corps autour de la corde",
+        "ropewalk_M": "masse du corps",
+        "ropewalk_m": "masse du balancier",
+        "ropewalk_L": "longueur du balancier",
+        "ropewalk_h": "hauteur du centre de masse et des mains au-dessus de la corde",
+        "ropewalk_g": "accélération de la chute libre",
+        "ropewalk_taumax": "réaction la plus tardive qui peut encore le tenir",
+        "ropewalk_tau": "temps de réaction",
+        "ropewalk_ell": "longueur du bâton dans la source",
+        "ropewalk_theta": "inclinaison par rapport à la verticale",
+        "ropewalk_dm": "masse d’un morceau du balancier",
+        "ropewalk_xy": "place d’un morceau : distance de côté et hauteur au-dessus de la corde",
+        "ropewalk_s": "fléchissement des bouts"
+      }
+    }
+  }
+}

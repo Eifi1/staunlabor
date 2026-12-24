@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "elephant": {
+      "view": "L'elefante di lato, che soffia verso l'alto attraverso la proboscide, con la palla in aria sopra di essa",
+      "at": {
+        "blow": "Un elefante sta in piedi con la proboscide sollevata e soffia un flusso d'aria costante dritto verso l'alto. Accanto c'è una palla gonfiabile di circa 15 cm di diametro.",
+        "float": "Se appoggia la palla sulla punta della proboscide, la palla si stacca, sale di un palmo e resta lì, oscillando un poco. Se le dà un colpetto, torna al suo posto."
+      },
+      "play": {
+        "title": "Sulla proboscide",
+        "hint": "La palla poggia sulla proboscide finché l'aria non la solleva. Cambi l'aria, inclini la proboscide o spinga la palla, e osservi dove l'aria la trattiene, e quando non ci riesce più.",
+        "hint_auto": "La proboscide si inclina sempre di più, finché l'aria non riesce più a trattenere la palla; poi la palla viene rimessa sulla proboscide.",
+        "push_left": "Spingi a sinistra",
+        "push_right": "Spingi a destra",
+        "air": "Aria che esce dalla proboscide",
+        "air_hint": "{{flow}} m³ d'aria all'ora attraverso la proboscide",
+        "tilt": "Inclinazione della proboscide",
+        "tilt_hint": "La proboscide dell'exhibit non si inclina; qui sì, per trovare dove cade la palla.",
+        "auto": "Automatico: inclinare finché cade",
+        "auto_hint": "Inclina la proboscide di {{rate}}° al secondo a partire dalla verticale finché la palla non cade fuori dal getto d'aria, poi la rimette sopra.",
+        "height": "Centro della palla sopra la proboscide",
+        "air_at_ball": "Aria all'altezza della palla",
+        "off_axis": "Scostamento dall'asse del getto",
+        "falls_at": "Stabile fino a un'inclinazione di",
+        "resting": "Sulla proboscide: l'aria non riesce a sollevarla",
+        "floating": "Sospesa",
+        "fallen": "Caduta fuori dal getto d'aria"
+      },
+      "change": {
+        "title": "Modifichi l'exhibit",
+        "hint": "I valori reali dell'exhibit non sono pubblicati; questi corrispondono a ciò che vede un visitatore: una proboscide di circa 10 cm di diametro e una palla di circa 15 cm, sospesa a circa 30 cm di altezza. Una modifica agisce subito, sulla palla in aria.",
+        "opening": "Apertura della proboscide",
+        "diameter": "Diametro della palla",
+        "mass": "Massa della palla",
+        "coanda": "Risucchio laterale (modello)",
+        "coanda_hint": "L'unico numero assunto del modello: quanta parte del risucchio dell'aria agisce lateralmente. Circa 1 è ciò che dà la forma di una sfera; a 0 nulla trattiene la palla nel getto."
+      },
+      "model": {
+        "intro": "Sulla palla agiscono tre cose: l'aria che la spinge verso l'alto, l'aria che la attira nel getto, e il suo peso meno la spinta di Archimede dell'aria che sposta.",
+        "jet": "L'aria esce dalla proboscide come un getto che si allarga salendo: più veloce sul suo asse, più lento verso il bordo, e circa 12 cm più largo per ogni metro.",
+        "momentum": "Ciò che il getto porta verso l'alto, la sua quantità di moto, resta quella che la proboscide vi ha immesso. Perciò, allargandosi, il getto rallenta: la stessa spinta, distribuita su una larghezza maggiore.",
+        "lift": "La palla sente l'aria che copre: la resistenza aerodinamica di una sfera, calcolata sulla velocità dell'aria mediata sulla sezione trasversale della palla.",
+        "weight": "Verso il basso tira il peso, meno il peso dell'aria che la palla sposta, che per una palla gonfiabile non è trascurabile.",
+        "balance": "La palla resta sospesa dove la spinta dell'aria è esattamente questa.",
+        "side": "Fuori dall'asse, l'aria scorre più veloce lungo il lato più vicino al centro, e l'aria più veloce preme meno (Bernoulli): la palla viene richiamata indietro. Quanta parte di questo effetto agisce lateralmente è l'unico numero assunto del modello.",
+        "tilt": "Con la proboscide inclinata, il peso si divide in due: lungo il getto lo sostiene la spinta, di traverso il risucchio. La palla si abbassa verso il lato basso finché le due non si equilibrano, oppure cade appena il risucchio non ce la fa più."
+      },
+      "symbols": {
+        "u": "la velocità dell'aria",
+        "r": "la distanza dall'asse del getto",
+        "s": "la distanza dalla proboscide lungo l'asse",
+        "b": "la larghezza del getto",
+        "uc": "la velocità sull'asse",
+        "u0": "la velocità dell'aria all'uscita dalla proboscide",
+        "d": "l'apertura della proboscide",
+        "k": "quanto rapidamente si allarga il getto",
+        "rho": "la densità dell'aria",
+        "cd": "il coefficiente di resistenza aerodinamica di una sfera",
+        "f": "la spinta dell'aria",
+        "area": "la sezione trasversale della palla",
+        "m": "la massa della palla",
+        "v": "il volume della palla",
+        "g": "l'accelerazione di gravità",
+        "cb": "la quota del risucchio che agisce lateralmente",
+        "phi": "la direzione verso un punto della sezione trasversale, misurata dal lato più vicino all'asse",
+        "beta": "l'inclinazione della proboscide",
+        "fs": "il richiamo laterale",
+        "w": "la velocità dell'aria relativa alla palla",
+        "p": "la posizione della palla",
+        "mean": "la velocità dell'aria all'altezza della palla, mediata sulla sua sezione trasversale",
+        "a": "l'asse del getto",
+        "n": "di traverso all'asse, verso il suo lato basso",
+        "y": "dritto verso l'alto"
+      },
+      "computed": {
+        "system": "Quattro equazioni differenziali, posizione e velocità della palla in orizzontale e in verticale, risolte con il metodo di Runge–Kutta del quarto ordine ogni 2 ms. Gli integrali sulla sezione trasversale della palla sono somme su 288 punti, le stesse nei valori e nel Suo browser, perciò la palla si ferma esattamente dove dicono i valori.",
+        "inertia": "la massa della palla, più metà della massa dell'aria che sposta, che deve muoversi con essa"
+      },
+      "sweet": {
+        "height": "Perché resta alla sua altezza: più in alto il getto è più largo della palla, che ne cattura meno e scende; più in basso ne cattura di più e sale. Resta sospesa dove la spinta incrocia il suo peso, {{height}} cm sopra la proboscide, e oscilla attorno a quel punto {{bob}} volte al secondo, mentre l'aria la smorza.",
+        "middle": "Perché resta al centro: spinta di lato, la palla viene richiamata dall'aria più veloce sul suo lato interno, tanto più forte quanto più si allontana, fino a circa {{offset}} cm dall'asse. Oltre, sta uscendo dal getto.",
+        "rise": "Dalla proboscide alla sua altezza: la palla sale oltre, torna indietro e si assesta, e l'oscillazione si spegne come quella di una molla smorzata. La curva è la simulazione del motore di calcolo per il montaggio sullo schermo, la stessa che la pagina riproduce sopra.",
+        "tilt": "Quanto può inclinarsi la proboscide: fino a {{limit}}°. Prima di allora la palla sta più in basso e verso il lato basso. Oltre, non cade subito: comincia a dondolare, lungo il getto e di traverso, ogni volta un po' di più, finché cade. Questo richiede tempo, e chi inclina la proboscide in fretta, come la modalità automatica, arriva più in là prima che la palla cada.",
+        "lift_off": "Già per staccare la palla dalla proboscide l'aria deve essere abbastanza veloce: da {{speed}} m/s in su.",
+        "buoyancy": "Una palla gonfiabile sposta aria che pesa il {{share}} % del suo stesso peso: una parte che il getto non deve sostenere.",
+        "assumed": "Che cosa si assume: la forma del getto subito all'uscita della proboscide (un getto reale mantiene sull'asse tutta la sua velocità per i primi diametri), un coefficiente di resistenza aerodinamica di 0,47 per una palla liscia e la quota laterale del risucchio. I valori sono quelli del modello, non quelli dell'exhibit al centimetro.",
+        "none": "Questa palla non resta sospesa: l'aria la stacca dalla proboscide solo da {{speed}} m/s in su."
+      },
+      "chart": {
+        "lift": "Spinta dell'aria",
+        "weight": "Peso meno spinta di Archimede",
+        "height": "Centro della palla sopra la proboscide",
+        "side": "Richiamo verso l'asse",
+        "offset": "Scostamento dall'asse",
+        "tilt": "Inclinazione della proboscide",
+        "sag": "Scostamento della palla dall'asse",
+        "sink": "Altezza della palla sopra la proboscide",
+        "force": "Forza",
+        "time": "Tempo"
+      },
+      "figures": {
+        "height": "Sospesa a",
+        "lift_off": "Si stacca a partire da",
+        "air": "Aria all'altezza della palla",
+        "limit": "Stabile fino a un'inclinazione di",
+        "bob": "Oscilla",
+        "flow": "Aria attraverso la proboscide"
+      }
+    },
+    "checks": {
+      "cases": {
+        "elephant": {
+          "momentum_flux": {
+            "title": "Il getto conserva la sua quantità di moto",
+            "setting": "L'elefante della pagina: 14,5 m/s da una proboscide di 10 cm; letto all'altezza a cui la palla resta sospesa.",
+            "reads": "Un getto libero si allarga e rallenta, ma la quantità di moto che porta verso l'alto ogni secondo, ∫2πr·ρ·u² dr, resta quella che vi immette l'apertura: ρ·U₀²·πD²/4.",
+            "why": "Verifica il getto da cui la pagina ricava spinta e risucchio: 1,98 N all'apertura, altrettanti 36 cm più in alto.",
+            "step": "La fonte mostra che il flusso di quantità di moto di un getto circolare non cambia con l'altezza. All'apertura l'aria scorre uniformemente a U₀ attraverso l'area πD²/4; più in alto il getto ha il profilo della pagina, u_c·e^(−r²/b²), qui sommato corona per corona."
+          },
+          "lift_off": {
+            "title": "Con quale flusso d'aria la palla si stacca",
+            "setting": "Come sopra; la palla poggia sul bordo della proboscide.",
+            "reads": "La palla si stacca appena la resistenza aerodinamica ½·ρ·⟨u²⟩·c_d·A supera il suo peso meno la spinta di Archimede. ⟨u²⟩ è la media sulla sua sezione trasversale, qui integrata in forma chiusa; cresce con U₀².",
+            "why": "Verifica il numero «Si stacca a partire da» della pagina: 12,07 m/s. La pagina somma la sezione trasversale su 288 punti, qui è integrata esattamente; le due differiscono di 5 · 10⁻⁴.",
+            "step": "La prima fonte dà la quantità di moto conservata, da cui la pagina ricava la velocità sull'asse, u_c = U₀·D/(√2·b), con la larghezza b = D/√2 + s/(√2·6). Mediato su un disco di raggio r, ciò dà ⟨u²⟩ = u_c²·b²/(2r²)·(1 − e^(−2r²/b²)). Le altre fonti danno la resistenza aerodinamica, con c_d = 0,47 per una sfera, e la spinta di Archimede."
+          },
+          "float_balance": {
+            "title": "Dove la palla resta sospesa",
+            "setting": "Come sopra; la palla lasciata a sé stessa dal bordo per 20 s.",
+            "reads": "La palla si ferma dove la resistenza aerodinamica sostiene il suo peso meno la spinta di Archimede: dove l'aria all'altezza della palla va a u = √(2(m − ρV)g/(ρ·c_d·A)).",
+            "why": "Verifica il ciclo dei passi temporali della pagina: tiene la palla sospesa dove l'aria va a 7,407 m/s, come richiesto. Dopo 20 s l'oscillazione si è smorzata fino a 10⁻¹¹."
+          }
+        }
+      },
+      "symbols": {
+        "m_flux": "quantità di moto che il getto porta verso l'alto ogni secondo",
+        "r_jet": "distanza dall'asse del getto",
+        "u_jet": "velocità dell'aria nel getto",
+        "U0_jet": "velocità dell'aria all'apertura",
+        "opening_d": "diametro dell'apertura della proboscide",
+        "uc_jet": "velocità dell'aria sull'asse del getto",
+        "b_jet": "larghezza del getto",
+        "cd": "coefficiente di resistenza aerodinamica di una sfera, 0,47",
+        "A_ball": "sezione trasversale della palla",
+        "u2_mean": "media di u² sulla sezione trasversale della palla",
+        "m_ball": "massa della palla",
+        "V_ball": "volume della palla",
+        "s_jet": "altezza del centro della palla sopra l'apertura",
+        "B_decay": "costante di decadimento del getto circolare, qui 6",
+        "u_ball": "velocità dell'aria all'altezza della palla",
+        "elephant_rho_air": "densità dell'aria"
+      }
+    }
+  }
+}

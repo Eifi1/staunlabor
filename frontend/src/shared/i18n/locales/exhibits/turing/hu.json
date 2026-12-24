@@ -1,0 +1,204 @@
+{
+  "experiments": {
+    "turing": {
+      "at": {
+        "tape": "Egy papírszalag fut át egy kis gépen. Mezőkre van osztva, és mindegyikben 0 vagy 1 áll. A gép mindig csak egyetlen mezőt lát. Felülírhatja, azután egy mezővel balra vagy jobbra léphet.",
+        "cards": "Hogy mit tesz, az kártyákon áll. Egy kártyának két sora van, egy a 0-hoz és egy az 1-hez. Mindegyik sor három dolgot mond meg: mit kell írni, merre kell menni, és melyik kártya következik. Két kártya, vagyis négy szabály már egy gép.",
+        "real": "Alan Turing 1936-ban gondolta ki, hogy tisztázza, mit is jelent számolni. Amennyire tudjuk, egy ilyen gép elég kártyával, szalaggal és idővel mindent ki tud számolni, amit egy számítógép ki tud. Az igazi számítógép csak sokkal gyorsabb és kényelmesebb, a memóriája pedig véges."
+      },
+      "view_tape": "Szalag 0-t és 1-et mutató mezőkkel, a fej egy mező fölött, alatta a gépben lévő kártya",
+      "view_way": "A szalag lépésről lépésre egymás alatt, az egyesek erős színnel, a fej más színnel",
+      "view_map": "Mind a 20 736 kétkártyás gép térképe, a lépések száma szerint színezve",
+      "view_laps": "Tizenöt egyre magasabb oszlop: az egyesek száma minden kör elején, alatta a 3-mal való osztás maradéka",
+      "tape": {
+        "halt": "Állj",
+        "square": "{{at}}. mező: {{symbol}}"
+      },
+      "play": {
+        "title": "Kártyák, szalag és fej",
+        "hint": "Indítsa el a gépet, vagy haladjon lépésenként. Indulás előtt egy mezőre kattintva a 0-ból 1 lesz és fordítva.",
+        "step": "Egy lépéssel tovább",
+        "caption": "A fej a bekeretezett mezőt olvassa. Az alatta lévő kártya mondja meg, mit ír, merre lép, és melyik kártya következik; az érvényes sor világos.",
+        "way_caption": "Az eddigi teljes út: a szalag sorról sorra, az idő lefelé halad. Az egyesek erős színűek, a fej más színű.",
+        "status": {
+          "start": "Indulásra kész: az A kártya ezt olvassa: {{symbol}}.",
+          "running": "{{step}}. lépés: a kártya {{card}}, a fej ezt olvassa: {{symbol}}.",
+          "stopped": "Megállt. Lépések: {{step}}, egyesek a szalagon: {{ones}}.",
+          "off": "{{step}}. lépés: itt véget ér ennek az oldalnak a szalagja. Ez nem mondja meg, hogy a gép valaha megállna-e."
+        },
+        "machine": "Gép",
+        "machines": {
+          "two": "Rekord 2 kártyával",
+          "three": "Rekord 3 kártyával",
+          "four": "Rekord 4 kártyával",
+          "five": "Rekord 5 kártyával",
+          "next": "Eggyel továbbszámolás",
+          "sum": "Összeadás",
+          "copy": "Másolás",
+          "trail": "Végtelen nyom",
+          "antihydra": "Antihydra",
+          "own": "Saját gép"
+        },
+        "about": {
+          "two": "Négy szabály és egy üres szalag. Két kártyával egyetlen gép sem fut tovább, hacsak nem olyan, amely soha nem áll meg.",
+          "three": "Három kártyával 21 lépés a legtöbb. Öt egyes marad; mások hatig jutnak, de hamarabb végeznek.",
+          "four": "107 lépés és 13 egyes: négy kártyával egyetlen megálló gép sem tud többet.",
+          "five": "Tíz szabály. Ehhez a géphez a legnagyobb sebesség kell.",
+          "next": "Egyetlen kártya. A szalagon 1011 áll, ez kettes számrendszerben 11. A végén 1100 áll ott, vagyis 12.",
+          "sum": "Két vonás, egy hézag, három vonás. A végén öt áll egymás mellett.",
+          "copy": "Három vonás. A gép jobbra melléjük még egyszer leírja őket, közben egy hézaggal.",
+          "trail": "Csak egy kártya, és üres szalagon a második sorára soha nem kerül sor.",
+          "antihydra": "Hat kártya. Senki sem tudja, hogy ez a gép valaha megáll-e.",
+          "own": "Az Ön saját gépe. Vajon megáll valaha?"
+        },
+        "rate": "Lépés másodpercenként",
+        "rate_most": "10 millió",
+        "ask": "Megáll valaha?",
+        "steps": "Lépések",
+        "ones": "Egyesek",
+        "squares": "Mezők",
+        "squares_note": "amelyeket a fej olvasott"
+      },
+      "verdict": {
+        "stops": "Igen. Lépések a megállásig: {{steps}}.",
+        "no_stop": "Nem, soha. Egyetlen kártyán sem áll H, amelyhez eljuthat.",
+        "round": "Nem, soha. A(z) {{from}}. lépés után minden pontosan ugyanúgy visszatér. Lépések: {{period}}.",
+        "right": "Nem, soha. A(z) {{from}}. lépés után az útja ismétlődik, minden alkalommal jobbra eltolva. Lépések: {{period}}, mezők: {{shift}}.",
+        "left": "Nem, soha. A(z) {{from}}. lépés után az útja ismétlődik, minden alkalommal balra eltolva. Lépések: {{period}}, mezők: {{shift}}.",
+        "unknown": "Ezt az oldal nem tudja megmondani. {{look}} lépés alatt a gép nem állt meg, és az útja nem ismétlődött."
+      },
+      "cards": {
+        "title": "A kártyák",
+        "how": "A kettőspont előtt áll, mit olvas a fej; utána, hogy mit ír, merre lép, és melyik kártya következik. A H jelentése: állj.",
+        "rule": "{{card}} kártya, olvasott jel {{symbol}}: {{rule}}",
+        "change": "Szabály módosítása: {{card}} kártya, olvasott jel {{symbol}}",
+        "write": "Ír",
+        "move": "Lép",
+        "left": "← balra",
+        "right": "jobbra →",
+        "next": "Következő kártya",
+        "count": "Kártyák száma"
+      },
+      "map": {
+        "title": "Az összes kétkártyás gép",
+        "hint": "Minden pont a 20 736 gép egyike, üres szalagon elindítva. Kattintson egyre, vagy válasszon a lépések száma szerint.",
+        "caption": "Vízszintesen az A kártya 144 lehetősége, függőlegesen a B kártyáé. Minél erősebb a szín, annál tovább fut a gép. Az üres azt jelenti, hogy soha nem áll meg.",
+        "kinds": "Lépések a megállásig: gépek száma",
+        "never": "soha",
+        "stops": "Ez megáll. Lépések: {{steps}}.",
+        "runs_on": "Ez soha nem áll meg.",
+        "take": "Betenni felülre"
+      },
+      "records": {
+        "cards": "Kártyák",
+        "machines": "Gépek",
+        "steps": "Lépések",
+        "ones": "Egyesek",
+        "caption": "A bizonyított rekordok üres szalagon. A legtöbb lépés és a legtöbb egyes nem mindig ugyanazé a gépé."
+      },
+      "model": {
+        "intro": "Egy kártya minden sora három dolgot rögzít: 0 vagy 1, balra vagy jobbra, és az n kártya egyike vagy H, azaz állj. Ebből adódik, hány gép van:",
+        "count": "A 2n szabály mindegyikének 2 · 2 · (n + 1) lehetősége van, és minden szabály szabadon társítható.",
+        "count_numbers": "Ez egy kártyával 64 gép, kettővel 20 736, öttel több mint 63 billió. Ha a megálláshoz vezető szabályokat csak egyszer számoljuk, mert a többi már nem számít, öt kártyával még mindig 16 679 880 978 201 gép marad.",
+        "longest": "Az n kártyás gépek közül, amelyek üres szalagon valaha megállnak, egy fut a legtovább. S(n) az ő lépéseinek száma. Ha egy gép ennél tovább fut, soha nem áll meg.",
+        "records": "Két kártyára ez az oldal maga számolja ki: 9784 gép megáll, egyik sem hat lépésnél később, a többi 10 952 gépről pedig bizonyított, hogy soha nem áll meg. Négy kártyára 1983-ban született meg a bizonyítás, ötre csak 2024-ben. Egy nyitott internetes csoport, a bbchallenge ehhez 181 385 789 gépet vizsgált végig, és a bizonyítását egy programmal ellenőriztette. S(6) értékét senki sem ismeri. Egy 65 536 kettesből álló torony, amelyben mindegyik az előző kitevője, még mindig kicsi hozzá képest.",
+        "repeats": "Biztosan soha nem áll meg az a gép, amelynek az útja visszatér: ugyanaz a kártya, és ugyanazok a jelek minden mezőn, amelyet a fej közben látott, esetleg d mezővel eltolva. Ha ezeken túl a szalag mindkétszer üres, ugyanaz történik újra meg újra.",
+        "repeats_numbers": "A „végtelen nyom” már egyetlen lépés után ismétlődik, egy mezővel jobbra. Más gépek soha nem állnak meg, és mégsem ismétlődnek soha pontosan. Hozzájuk más bizonyítások kellenek.",
+        "laps_intro": "Hogyan bír ki tíz szabály 47 millió lépést? A fej egy tömb fölött jár ide-oda, amely közben nő. Amikor az A kártya a tömbtől balra lévő üres mezőre érkezik, új kör kezdődik:",
+        "laps": "Az egyesek számát elosztjuk 3-mal. Ha 0 vagy 1 marad, a tömb nagyjából kétharmadával hosszabb lesz. Ha 2 marad, a gép megáll.",
+        "laps_caption": "Az ötkártyás rekordgép körei. Az oszlopok fölött az egyesek száma (logaritmikus skála), alattuk a 3-mal való osztás maradéka.",
+        "laps_numbers": "Tizennégyszer megy tovább, akkor 12 284 egyes van, és 2 marad. Egyedül az előző kör 30 196 527 lépés. Összesen 47 176 870, és a szalagon 4098 egyes marad. Ezt a gépet Heiner Marxen és Jürgen Buntrock találta 1989-ben.",
+        "hydra": "Hasonlóan működik a hatkártyás „Antihydra”. Itt egy számot szorzunk újra meg újra 3/2-del, és lefelé kerekítjük, 8-tól kezdve. A gép pontosan akkor áll meg, ha valamikor több mint kétszer annyi páratlan szám volt köztük, mint páros.",
+        "hydra_numbers": "E számok közül az első 1000-ben 501 páratlan és 499 páros. Feltehetően nagyjából így is marad, és a gép soha nem áll meg. Bizonyítani ezt még senki sem tudta (2026. márciusi állapot).",
+        "history": "Turing 1936-ban bebizonyította, hogy egyetlen gép sem tudja minden másikról megmondani, vég nélkül ad-e számjegyeket. A megállásról nem írt; a kérdést „megállási problémaként” Martin Davis tette fel az 1950-es években. Tibor Radó 1962-ben játékot csinált belőle, a „szorgos hódot”: ki juttat n kártyával a legtöbb egyest a szalagra, mielőtt a gép megáll? A kártya szó is tőle származik. Mások állapotokról beszélnek."
+      },
+      "computed": {
+        "system": "Csak három dolog változik: a gépben lévő kártya, a fej helye és a szalag írása. Egy lépés megnézi a kártyát, és mindhármat megváltoztatja:",
+        "step": "δ a kártyákat jelenti: minden kártyához és minden olvasott jelhez tartozik, hogy mit írunk, merre megyünk, és melyik kártya következik. Ezek mind egész számok, semmit sem kerekítünk.",
+        "fast": "A legnagyobb sebességnél az oldal másodpercenként legfeljebb tízmillió lépést tesz, valóban egyiket a másik után. Az ötkártyás rekordgép így egy gyors eszközön nagyjából öt másodperc alatt ér a végére. A kép legfeljebb 200 sort őriz meg, és minden másodikat elhagyja, ha több lenne. A szalag mindkét irányban 16 384 mezőig ér. A „Megáll valaha?” kérdéshez az oldal 2000 lépést néz meg.",
+        "left_out": "Kimaradt: Turing saját gépei több jellel; az univerzális gépe, amely bármely másikat utánoz, ha annak kártyái a szalagján állnak; a nehéz ötkártyás gépek bizonyításai; és minden más, amire egy igazi számítógépnek szüksége van."
+      },
+      "sweet": {
+        "suppose": "Tegyük fel, hogy van egy vizsgálógép, amely minden gépről helyesen megmondja, hogy megáll-e. A másik gép kártyáit a szalagjára írjuk, és véges idő múlva válaszol.",
+        "contrary": "Akkor ebből építhető egy dacos gép. Ez is kártyákat kap a szalagjára. Megkérdezi a vizsgálógépet, hogy az ilyen kártyájú gép megáll-e, amikor a saját kártyáit olvassa, azután az ellenkezőjét teszi. Mi történik, ha a dacos gép a saját kártyáit kapja?",
+        "stops": {
+          "says": "A vizsgálógép azt mondja: „Megáll.”",
+          "does": "A dacos gép vég nélkül fut tovább."
+        },
+        "runs": {
+          "says": "A vizsgálógép azt mondja: „Soha nem áll meg.”",
+          "does": "A dacos gép megáll."
+        },
+        "wrong": "Hibás válasz",
+        "caption": "A dacos gép a saját kártyáit olvassa. Bármit mond is a vizsgálógép, nem igaz.",
+        "so": "Mindkét válasz hibás, tehát a vizsgálógép nem létezhet. Ez nem a lassú számítógépeken múlik: egyetlen program sem tudja minden programról megmondani, hogy valaha megáll-e.",
+        "still": "Egyes gépeknél azért lehetséges. Ha a szalag kezdetben üres, ez az oldal az összes kétkártyásról tudja, az összes ötkártyásról pedig 2024 óta tudjuk. Csak olyan módszer nincs, amely mindig segít, és már hat kártyánál is nyitott némelyikre a válasz."
+      },
+      "symbols": {
+        "N": "az n kártyás gépek száma",
+        "n": "a kártyák száma",
+        "S": "a legtovább futó, de megálló gép lépései",
+        "sM": "az M gép lépései a megállásig",
+        "E": "az összes n kártyás gép, amely üres szalagon megáll",
+        "q": "a gépben lévő kártya t lépés után",
+        "x": "a mező, amelyen a fej t lépés után áll",
+        "b": "az x mezőn álló jel t lépés után, 0 vagy 1",
+        "pd": "ennyi lépés után tér vissza minden, ennyi mezővel eltolva (0 is lehet)",
+        "C": "az A kártya az üres mezőt olvassa egy m egyesből álló tömbtől balra; a szalag többi része üres",
+        "k": "egész szám, 0, 1, 2 …",
+        "H": "állj",
+        "m": "a szám a művelet előtt; m₀ az első",
+        "floor": "egész számra lefelé kerekítve",
+        "delta": "a kártyák táblázatként",
+        "wd": "a leírt jel és az irány: −1 balra, 1 jobbra"
+      }
+    },
+    "checks": {
+      "cases": {
+        "turing": {
+          "two": {
+            "title": "Két kártya: legfeljebb 6 lépés",
+            "setting": "Rekord 2 kártyával.",
+            "reads": "Az üres szalagon megálló kétkártyás gépek közül egyik sem tesz 6 lépésnél többet (bbchallenge, Radó 1962 nyomán).",
+            "why": "Az összes gép térképét ellenőrzi: az oldal mind a 20 736 gépet lefuttatja, és a legtovább futó megállót veszi."
+          },
+          "three": {
+            "title": "Három kártya: 21 lépés",
+            "setting": "Rekord 3 kártyával.",
+            "reads": "Lin és Radó 1965-ben bebizonyította, hogy három kártyával 21 lépés a legtöbb.",
+            "why": "Egy rövid futást ellenőriz, lépésről lépésre a megállásig."
+          },
+          "four": {
+            "title": "Négy kártya: 107 lépés",
+            "setting": "Rekord 4 kártyával.",
+            "reads": "Allen Brady 1983-ban bebizonyította, hogy négy kártyával legfeljebb 107 lépés lehet.",
+            "why": "Egy hosszabb futást ellenőriz, amelyben a fej gyakran visszafordul."
+          },
+          "five": {
+            "title": "Öt kártya: 47 176 870 lépés",
+            "setting": "Rekord 5 kártyával.",
+            "reads": "A bbchallenge csoport 2024-ben bebizonyította, hogy egyetlen megálló ötkártyás gép sem tesz 47 176 870 lépésnél többet.",
+            "why": "A matematikai háttér köreit ellenőrzi: összeadva a rekordot kell adniuk. Az oldalon a gép valóban fut, lépésről lépésre."
+          },
+          "copy": {
+            "title": "Két vonás másolása",
+            "setting": "Másolás, két vonással a szalagon.",
+            "reads": "A Wikipédia felsorolja a futást: 16 sor az indulástól a megállásig. Közöttük 15 lépés van.",
+            "why": "Egy hasznos dolgot végző gépet ellenőriz, egyeseket tartalmazó szalagról indulva."
+          },
+          "count": {
+            "title": "16,7 billió gép",
+            "setting": "Öt kártya.",
+            "reads": "Ha minden megálláshoz vezető szabályt csak egyszer számolunk, 16 679 880 978 201 ötkártyás gép van (bbchallenge).",
+            "why": "A gépek számának képletét ellenőrzi a második számolási mód szerint."
+          }
+        }
+      },
+      "symbols": {
+        "turing_S": "a legtovább futó, de megálló n kártyás gép lépései",
+        "turing_sM": "az M gép lépései a megállásig",
+        "turing_n": "a kártyák száma"
+      }
+    }
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "greenhouse": {
+      "at": {
+        "board": "Egy képernyőn a Föld egy darabja látszik metszetben: felülről beesik a napfény, egy része visszaverődik, a többi felmelegíti a talajt. A talaj a hőt láthatatlan infravörös sugárzásként sugározza ki, és egy hőmérő mutatja, átlagosan mennyire meleg.",
+        "air": "Csúszkák állítják, milyen erősen süt a Nap, mennyi fényt ver vissza a Föld, és mennyi hősugárzást nyel el a levegő. Ha semmit sem nyel el, a hőmérő −18,6 °C-ot mutat; ha 78 %-ot, ahogy a valódi levegő a legegyszerűbb modellben, 14,9 °C-ot.",
+        "co2": "Több CO₂ mellett a levegő kicsit többet nyel el, és a Föld melegszik, de nem azonnal: a tengernek évekbe telik, míg utoléri."
+      },
+      "view_scene": "A sugárzás a Föld egy négyzetméterén át, mellette a talaj hőmérséklete az évek során",
+      "view_trick": "A talaj egyensúlyi hőmérséklete a levegő által elnyelt hányad függvényében",
+      "scene": {
+        "space": "Világűr",
+        "air": "Légréteg: {{t}} °C",
+        "ground": "Talaj és tenger"
+      },
+      "chart": {
+        "axis_years": "év",
+        "axis_temp": "°C"
+      },
+      "trick": {
+        "caption": "Milyen meleg lesz a talaj egyensúlyban, annak függvényében, hogy hősugárzásának mekkora hányadát nyeli el a levegő, az Ön Napjával és albedójával. Pontok 0-nál (nincs elnyelő levegő), 0,78-nál (a Föld a modellben) és 1-nél (a levegő mindent elnyel); a gyűrű az Ön levegője most.",
+        "axis_share": "a levegő által elnyelt hányad (ε)",
+        "axis_temp": "°C"
+      },
+      "play": {
+        "title": "Nap, levegő és tenger",
+        "hint": "Kezdetben a talaj olyan hideg, mintha a levegő semmit sem nyelne el. Az „Indítás” futtatja az éveket, és a talaj felmelegszik az egyensúlyáig. Állítsa be a Napot, az albedót, a levegőt és a CO₂-t: a talaj ekkor a saját hőmérsékletéről indul az új egyensúly felé.",
+        "sun": "Nap",
+        "sun_hint": "A Nap felé forduló négyzetméterre jutó sugárzás. A jelek: ma 1361 W/m², valamint 953 W/m², ennek 70 %-a, mint a fiatal Napé a Föld történetének elején: a mai levegővel a Föld ekkor −9,6 °C-os volna.",
+        "albedo": "Albedó",
+        "albedo_hint": "A napfénynek az a hányada, amelyet a felhők, a jég és a talaj azonnal visszavernek. A jel: 0,30, mint a Földé. 0-nál 41,8 °C-os, 0,6-nál −22,7 °C-os volna.",
+        "absorbed": "A levegő elnyel (ε)",
+        "absorbed_hint": "A talaj hősugárzásának mekkora hányada marad a légrétegben 278 ppm CO₂ mellett. A jel: 0,78, a Föld a modellben. 1-nél a levegő mindent elnyel, és a talaj 29,6 °C-os lesz.",
+        "co2": "CO₂",
+        "co2_hint": "A jelek: 278 ppm, mint 1750-ben, és ennek kétszerese, 556 ppm. Minden megduplázás ugyanannyival hajt: 3,71 W/m².",
+        "vapour": "Vízgőz",
+        "vapour_off": "változatlan",
+        "vapour_on": "erősít",
+        "caption": "Balra a sugárzás egy négyzetméteren át, minden nyíl olyan széles, amennyi a W/m²-e: sárga a napfény, egy része visszaverődik; piros a talaj hősugárzása, amelynek csak egy része jut át a légrétegen; narancs a légréteg saját sugárzása felfelé és lefelé. Jobbra a talaj hőmérséklete az utolsó változtatás óta, szaggatottan az egyensúlya, alul τ.",
+        "capped": "A légréteg ütközőnél van: mindent vagy semmit sem nyel el, és több vagy kevesebb CO₂ ebben a modellben már semmit sem változtat. A valódi levegőnek nincs ilyen határa: több CO₂ mellett magasabbról, hidegebb rétegből sugároz a világűrbe.",
+        "years": "év",
+        "absorbed_tile": "Megtartott napfény",
+        "bare_tile": "Levegő nélkül",
+        "surface_tile": "Egyensúly",
+        "greenhouse_tile": "Melegebb a levegőtől",
+        "share_tile": "A levegő elnyel",
+        "forcing_tile": "A CO₂ kényszere",
+        "warming_tile": "Melegebb a CO₂-tól",
+        "tau_tile": "Időállandó",
+        "speeds": {
+          "1": "1 év másodpercenként",
+          "2": "2 év másodpercenként",
+          "5": "5 év másodpercenként"
+        },
+        "status": {
+          "balance": "Egyensúlyban: {{t}} °C. A Föld annyit sugároz a világűrbe, amennyit a napfényből megtart.",
+          "ready": "A talaj hőmérséklete {{t}} °C, az egyensúlya {{target}} °C. Indítsa el az időt.",
+          "warming": "Év: {{year}}, {{t}} °C. A talaj melegszik, célja: {{target}} °C.",
+          "cooling": "Év: {{year}}, {{t}} °C. A talaj hűl, célja: {{target}} °C."
+        }
+      },
+      "model": {
+        "intro": "A modell a legegyszerűbb, amely megmutatja az üvegházhatást, ahogy a Wikipedia „idealizált üvegházmodellként” leírja: egyetlen hőmérsékletű Föld, nappalra és éjszakára, pólusokra és egyenlítőre átlagolva, felette egy légréteggel.",
+        "sun": "A Nap a Föld korongját világítja meg, fénye azonban az egész gömbre oszlik el, négyszer akkora felületre. Az α hányadot, az albedót, a felhők, a jég és a talaj azonnal visszaverik; a maradékot, Q-t, a Föld megtartja.",
+        "sun_numbers": "1361 W/m² mellett, ami a Nemzetközi Csillagászati Unió névleges értéke, átlagosan ennek negyede, 340,25 W/m² jut minden négyzetméterre; α = 0,30 mellett ebből 238,2 W/m² marad meg.",
+        "bare": "Elnyelő levegő nélkül a talaj Stefan és Boltzmann szerint fekete testként sugároz, σT⁴; egyensúlyban annyit, amennyit megtart.",
+        "bare_numbers": "Ez 254,6 K, −18,6 °C. A Wikipedia 255 K-t, −18 °C-ot ad meg, 1366 W/m²-rel számolva. Ilyen hideg volna a Föld üvegházhatás nélkül, és a világűrből nézve ezen a hőmérsékleten sugároz a levegőjével együtt is.",
+        "air": "A levegő a napfényt szinte akadálytalanul átengedi, a hősugárzás egy részét azonban elnyeli: a vízgőz, a CO₂ és más gázok. A modell ezt egyetlen rétegbe foglalja, amely a talaj hősugárzásának ε hányadát nyeli el. Amit elnyel, azt Kirchhoff szerint újra kisugározza, felét felfelé, felét lefelé.",
+        "layer": "A légréteg akkor van egyensúlyban, ha felfelé és lefelé együtt annyit sugároz ki, amennyit a talajtól elnyel; ezért 2^(1/4)-szer hidegebb a talajnál, akármennyit nyel is el.",
+        "ground": "A talaj megkapja a napfényt és a légréteg lefelé irányuló sugárzását, és mindkettőt ki kell sugároznia; ezért melegebb, mint levegő nélkül, annál inkább, minél többet nyel el a levegő.",
+        "ground_numbers": "A Wikipedia ε = 0,78-at vesz: a talaj 288,1 K-es, 14,9 °C-os lesz, 33,5 K-nel melegebb, mint levegő nélkül; a légréteg 242,2 K-es, −30,9 °C-os. Ha a levegő mindent elnyel, ε = 1, a talaj 302,7 K-es, 29,6 °C-os lesz.",
+        "co2": "Több CO₂ valamivel több hősugárzást nyel el: a ΔF kényszer a CO₂ logaritmusával nő (Myhre és munkatársai, 1998), a Wikipedia pedig nagyobb ε hányaddá számítja át, éppen annyival nagyobbá, hogy a korábbi hőmérsékleteken ΔF-fel kevesebb jusson a világűrbe.",
+        "co2_numbers": "Az 1750-es CO₂ kétszerese, 278 helyett 556 ppm, 3,71 W/m²-rel hajt; a réteg 0,019-dal többet nyel el, és a talaj 1,13 K-nel melegebb lesz, 16,0 °C-os. A melegebb levegő több vízgőzt tart, amely szintén elnyel; a Wikipedia ezért a CO₂ lépését másodszor is beszámítja: ekkor 2,29 K, 17,2 °C. A CO₂ fele 1,11 K-nel hűt, négyszerese pedig annyira melegít, mint a kétszerese a vízgőzzel.",
+        "effect": "Az üvegházhatás wattban: az a hősugárzás, amely elhagyja a talajt, de nem éri el a világűrt; a modellben ennek hányada fele annak, amit a levegő elnyel.",
+        "effect_numbers": "Ennek az oldalnak a talaja 390,5 W/m²-t sugároz, a világűrbe 238,2 W/m² jut: 152,3 W/m², 0,39-es hányad. Az IPCC mérések alapján 398 és 239 W/m²-t ad meg, vagyis 159 W/m²-t és 0,40-et.",
+        "earth": "Ahol a Föld több a modellnél: a valódi levegő nem egyetlen hőmérsékletű réteg; felfelé hidegebb lesz, és olyan magasságból sugároz a világűrbe, amely több CO₂ mellett emelkedik. Ezért nincs olyan határa, mint a rétegnek, amely egyszer mindent elnyel. A felhők visszaverik a fényt, és egyúttal visszatartják a hőt; a jég és a hó melegebben elolvad, és a Föld kevesebb fényt ver vissza; a víz elpárolog, és hőt visz felfelé. A modell mindezt elhagyja, és a valódi Föld sem mindenütt egyformán meleg."
+      },
+      "computed": {
+        "system": "Hogy a Föld milyen gyorsan követi egyensúlyát, azt főként a tenger szabja meg. Az oldal a tenger átkevert felső rétegét veszi, 70 m mélyen a Föld 70 %-án (Kleeman): 2,10·10⁸ J minden kelvinre és minden négyzetméterre. A levegő azonnal követi a talajt; teljes hője annyi, mint a tenger legfelső 2,5 m-éé.",
+        "equations": "A talaj annyival melegszik, amennyit a Naptól és a levegőtől kap, kevesebb azzal, amit kisugároz; egyensúlya közelében a τ időállandóval közelít hozzá, mint minden elsőrendű egyenletnél.",
+        "solved": "Mivel a kisugárzás a hőmérséklet negyedik hatványával nő, az egyenlet nemlineáris, és az oldal lépésekben számol: a klasszikus Runge–Kutta-módszerrel 0,05 évente, minden tized évben egy mintával, öt időállandón át. Ennek az oldalnak a Földjére τ = 2,0 év; a CO₂ megduplázása után a talaj 2 év alatt az út 63 %-át teszi meg. Ugyanezeket a lépéseket számolja a böngésző.",
+        "left_out": "Kimaradt: hogy a levegő felfelé hidegebb, és több CO₂ mellett magasabbról sugároz; a hősugárzás különböző hullámhosszai, egyetlen ε mindegyikre; a felhők; a jég és a hó, amelyek albedója a hőmérséklettől függ; a párolgás és a konvekció; a mély óceán, amelynek évszázadok kellenek; nappal és éjszaka, évszakok és szélességi körök; más gázok és a por. A vízgőz pótlék, nem a hőmérsékletre ható visszacsatolás."
+      },
+      "sweet": {
+        "trick": "A levegő átengedi a napfényt, a talaj hősugárzásának egy részét azonban feltartja, és felét visszasugározza lefelé. Így a talaj többet kap, mint pusztán a napfényt, és melegebbnek kell lennie, hogy mindent újra kisugározzon. A végén pontosan annyi jut a világűrbe, amennyit a Föld a Naptól megtart: csak egy része a hideg légrétegből jön, egy része pedig az ablakon át, amelyet a réteg nyitva hagy.",
+        "numbers": "Ennek az oldalnak a Földjén a talaj 238,2 W/m²-t kap a Naptól és 152,3 W/m²-t a levegőtől, összesen 390,5 W/m²-t. Hogy ennyit kisugározzon, −18,6 °C helyett 14,9 °C-osnak kell lennie. A világűrbe 85,9 W/m² jut az ablakon át és 152,3 W/m² a légrétegből, ismét 238,2 W/m²."
+      },
+      "symbols": {
+        "Q": "napfény, amelyet a Föld egy négyzetmétere átlagosan megtart",
+        "S": "a Nap sugárzása egy felé forduló négyzetméterre",
+        "alpha": "albedó: az azonnal visszavert hányad",
+        "sigma": "Stefan–Boltzmann-állandó",
+        "Te": "a talaj hőmérséklete elnyelő levegő nélkül",
+        "eps": "a hősugárzás légréteg által elnyelt hányada",
+        "Ta": "a légréteg hőmérséklete",
+        "Ts": "a talaj hőmérséklete",
+        "back": "a légréteg lefelé irányuló sugárzása",
+        "dF": "a CO₂ kényszere: ennyivel kevesebb jut a világűrbe",
+        "C": "CO₂ a levegőben",
+        "C0": "az 1750-es CO₂, 278 ppm",
+        "deps": "ennyivel többet nyel el a réteg",
+        "G": "üvegházhatás: a világűrt el nem érő hősugárzás",
+        "cap": "a Föld egy négyzetméterének hőkapacitása",
+        "t": "idő",
+        "tau": "időállandó",
+        "f": "a Föld tengerrel borított hányada",
+        "rho": "a tengervíz sűrűsége",
+        "c": "a víz fajhője",
+        "h": "az átkevert réteg mélysége"
+      }
+    },
+    "checks": {
+      "cases": {
+        "greenhouse": {
+          "bare": {
+            "title": "Elnyelő levegő nélkül 254,8 K",
+            "setting": "A Wikipedia Napja, 1366 W/m², 0,30-as albedó, a levegő semmit sem nyel el (ε = 0).",
+            "reads": "A Wikipedia S₀ = 1366 W/m²-rel és α = 0,30-cal számolja a modellt; légkör nélkül T_s egyenlő T_e = [S₀(1 − α)/(4σ)]^(1/4)-nel, 255 K, −18 °C, táblázatában 254,8 K. Penn State: A = 0,3 és S = 1370 W/m² mellett 255 K, „Too cold!”.",
+            "why": "Azt vizsgálja, milyen melegre számolja az oldal a talajt elnyelő levegő nélkül: a Wikipedia képlete kézzel 1366 W/m²-rel 254,81 K, −18,3 °C; az oldal 1361 W/m²-ével 254,6 K."
+          },
+          "earth": {
+            "title": "A légréteg alatt 288,3 K",
+            "setting": "A Wikipedia Napja, 1366 W/m², 0,30-as albedó és a Wikipedia levegője, ε = 0,78, 278 ppm CO₂ mellett.",
+            "reads": "Wikipedia: a réteg felfelé és lefelé sugároz, 2εσT_a⁴ = εσT_s⁴; ε = 0,78 mellett T_s = 288,3 K és T_a = 242,5 K, közel a mért 287,2 K-hez. A Wikipedia „Earth's energy budget” szócikke: 288 K és 242 K, közel a megfigyelt átlagokhoz. Penn State: ε = 0,77 mellett 288 K, „Just right!”.",
+            "why": "A légréteg alatti talajt vizsgálja: a Wikipedia képlete kézzel 288,33 K-t, a rétegre 242,45 K-t ad, tizedre úgy, mint a Wikipedia."
+          },
+          "window": {
+            "title": "Kétszer annyi CO₂: a réteg 0,019-dal többet nyel el",
+            "setting": "A Wikipedia Napja, 1366 W/m², 0,30-as albedó és a Wikipedia levegője, ε = 0,78, 556 ppm CO₂-vel, az 1750-es kétszeresével.",
+            "reads": "Wikipedia: a megduplázott CO₂ 3,71 W/m²-rel hajt; ΔF↑ = Δε(σT_a⁴ − σT_s⁴) az ε = 0,78-hoz tartozó hőmérsékletekkel Δε = 0,019-et ad. A Wikipedia „Radiative forcing” szócikke Myhre és munkatársai nyomán: ΔF = 5,35 · ln(C/C₀) W/m², C₀ = 278 ppm (1750). Myhre és munkatársai: CO₂-kényszerük 15 %-kal kisebb az IPCC korábbi értékénél.",
+            "why": "Azt vizsgálja, hogyan számítja át az oldal a CO₂-t a légrétegbe: 5,35 · ln 2 = 3,71 W/m² osztva σT_s⁴ − σT_a⁴-nel 288,33 és 242,45 K mellett kézzel Δε = 0,01893, a Wikipedia 0,019-e."
+          },
+          "vapour": {
+            "title": "A vízgőzzel 2,28 K-nel melegebb",
+            "setting": "A Wikipedia Napja, 1366 W/m², 0,30-as albedó és a Wikipedia levegője, ε = 0,78, 556 ppm CO₂-vel; a vízgőz erősít.",
+            "reads": "Wikipedia: a vízgőz visszacsatolásának egyszerű pótléka egy további Δε = 0,02, összesen 0,04; ekkor a modell kétszer annyi CO₂-ra 2,4 K-t jósol. A Wikipedia „Climate change feedbacks” szócikke: a vízgőz nagyjából megkétszerezi a pusztán CO₂ okozta melegedést.",
+            "why": "Az oldal vízgőzét vizsgálja: kétszer számítja be a CO₂ lépését, 0,0379, és a talaj 2,28 K-nel melegebb lesz, 5,0 %-kal kevesebbel, mint a Wikipedia 2,4 K-je. 6 % megengedett: a Wikipedia kétszer kerekíti 0,019-et 0,02-re, 0,04-e 5,7 %-kal több."
+          },
+          "effect": {
+            "title": "Üvegházhatás: 152,3 W/m²",
+            "setting": "Ennek az oldalnak a Földje: 1361 W/m², 0,30-as albedó, ε = 0,78, 278 ppm CO₂.",
+            "reads": "Wikipedia az IPCC nyomán: a felszínről átlagosan 398 W/m² hősugárzás indul, csak 239 W/m² éri el a világűrt; az üvegházhatás 159 W/m², 0,40-es hányad. A Wikipedia „Earth's energy budget” szócikke: az egyrétegű modell a megfigyelt átlagokhoz közeli hőmérsékleteket ad.",
+            "why": "Az oldal üvegházhatását veti össze a mérttel: σT_s⁴ − Q = 390,5 − 238,2 = 152,3 W/m², 4,2 %-kal kevesebb 159 W/m²-nél. Egy huszad megengedett: az oldalon az egész talajnak egy hőmérséklete van; a valódi itt melegebb, ott hidegebb, ezért többet sugároz, mint átlaghőmérsékletén tenné."
+          },
+          "course": {
+            "title": "2 év után 288,77 K",
+            "setting": "Ennek az oldalnak a Földje 556 ppm CO₂-vel; a talaj a 278 ppm-hez tartozó egyensúlyából indul.",
+            "reads": "Kleeman: a Föld egy négyzetméterének hőkapacitása 0,7 tengerből, 1025 kg/m³-ből, 4186 J/(kg·K)-ből és 70 m átkevert rétegből; δT = (P_gain − P_loss)δt/C_E; sok évig is eltarthat, míg a hőmérséklet eléri új egyensúlyát. Wikipedia: a réteg egyensúlya. Myhre és munkatársai a Wikipedián át: 5,35 · ln(C/C₀).",
+            "why": "Az oldal időlépéseit vizsgálja: az egyenlet zárt alakban megoldható; kézzel a hőmérsékletre megoldva 2 év után 288,77 K, az út 63 %-a; az oldal 0,05 évenkénti Runge–Kutta-lépésekkel ugyanezt adja több mint tíz jegyre.",
+            "step": "Egyetlen forrás sem írja így az egyenletet. Egy C hőkapacitású négyzetméternyi tenger Q-t kap a Naptól és εσT_a⁴-t a levegőtől, és σT_s⁴-t sugároz ki; T_a⁴ = T_s⁴/2 mellett marad C·dT_s/dt = Q − (1 − ε/2)σT_s⁴. Ha 1/(T∞⁴ − T⁴)-t két törtre bontjuk, integrálható."
+          }
+        }
+      },
+      "symbols": {
+        "greenhouse_Te": "a talaj hőmérséklete elnyelő levegő nélkül",
+        "greenhouse_S": "a Nap sugárzása, a Wikipedián 1366 W/m²",
+        "greenhouse_alpha": "albedó, 0,30",
+        "greenhouse_sigma": "Stefan–Boltzmann-állandó",
+        "greenhouse_Ts": "a talaj hőmérséklete",
+        "greenhouse_Ta": "a légréteg hőmérséklete",
+        "greenhouse_eps": "a légréteg által elnyelt hányad, 0,78",
+        "greenhouse_dF": "kényszer: ennyivel kevesebb jut a világűrbe",
+        "greenhouse_C": "CO₂, és az 1750-es, 278 ppm",
+        "greenhouse_deps": "ennyivel többet nyel el a réteg",
+        "greenhouse_dTs": "a talaj melegedése",
+        "greenhouse_G": "üvegházhatás",
+        "greenhouse_SLR": "a talaj hősugárzása",
+        "greenhouse_OLR": "hősugárzás a világűrbe",
+        "greenhouse_cap": "a Föld egy négyzetméterének hőkapacitása",
+        "greenhouse_b": "(1 − ε/2)·σ",
+        "greenhouse_T": "a talaj hőmérséklete a t időpontban, kezdetben T₀",
+        "greenhouse_Tinf": "a talaj egyensúlya",
+        "greenhouse_t": "idő"
+      }
+    }
+  }
+}

@@ -1,0 +1,210 @@
+{
+  "experiments": {
+    "bandit": {
+      "at": {
+        "machines": "Deux machines prennent une pièce à la fois et donnent en échange un point ou rien. L’une paie plus souvent que l’autre, mais rien n’indique laquelle.",
+        "do": "Vous avez 50 pièces. Chacune de celles qui servent à essayer finit peut-être dans la moins bonne machine. Quand vous décidez-vous ?",
+        "private": "On joue pour des points, pas pour de l’argent. Votre partie reste sur cette page : rien n’est enregistré, rien n’est envoyé."
+      },
+      "view": {
+        "machines": "Deux machines, et dessous chaque pièce mise sous forme de rond, plein si elle a rapporté un point",
+        "bill": "Courbe : points perdus selon la longueur du test, les plus élevés aux deux bouts",
+        "players": "Trois courbes : points perdus par cent joueurs chacune, selon le nombre de pièces",
+        "trick": "Trois courbes : le coût du test monte, celui de l’erreur baisse, leur somme a un creux entre les deux"
+      },
+      "machine": {
+        "name": "Machine {{name}}",
+        "tally": "Points {{points}} / pièces {{coins}}",
+        "pays": "paie dans {{pct}} % des cas"
+      },
+      "round": {
+        "title": "Vos 50 pièces",
+        "hint": "Mettez pièce après pièce, ou laissez une règle continuer. Les chances des machines diffèrent de 10 à 35 points de pourcentage ; elles sont dévoilées à la fin.",
+        "rule": "Règle qui continue",
+        "rules": {
+          "test": "D’abord tester",
+          "greedy": "Toujours la meilleure",
+          "epsilon": "Une sur dix au hasard",
+          "ucb": "Avec bonus (UCB1)"
+        },
+        "says": {
+          "test": "D’abord sept pièces dans chaque machine, puis toutes les autres dans celle qui a la plus grande part.",
+          "greedy": "Une pièce dans chacune, puis toujours dans la machine qui a jusqu’ici la plus grande part.",
+          "epsilon": "Comme « Toujours la meilleure », mais en moyenne une pièce sur dix va dans une machine tirée au sort.",
+          "ucb": "Chaque machine reçoit un bonus en plus de sa part, d’autant plus grand qu’elle a reçu peu de pièces. La pièce va dans celle qui a la plus grande somme."
+        },
+        "again": "Recommencer la partie",
+        "new": "Nouvelles machines",
+        "put_a": "Dans A",
+        "put_b": "Dans B",
+        "caption": "Dans la fenêtre, le résultat de la dernière pièce. Plein : un point ; vide : rien. La barre montre la part des pièces qui ont rapporté un point ; à la fin, un trait marque la vraie chance.",
+        "status": {
+          "first": "Vous avez {{n}} pièces. Quelle machine paie le plus souvent ?",
+          "left": "Pièces restantes : {{n}}. Points : {{points}}.",
+          "never": "La machine {{name}} n’a pas encore été essayée.",
+          "ahead": "Pour l’instant, la machine {{name}} a la plus grande part ; ce peut encore être le hasard.",
+          "level": "Pour l’instant, elles sont à égalité.",
+          "over": "Toutes les pièces sont jouées. Points : {{points}}. La machine {{better}} paie plus souvent : toutes les pièces y auraient rapporté {{best}} points en moyenne. Pièces dans la moins bonne : {{wasted}}."
+        }
+      },
+      "play": {
+        "title": "Tester combien de temps ?",
+        "hint": "Ici, vous connaissez les chances. D’abord autant de pièces dans chaque machine, puis toutes les autres dans celle qui a payé le plus souvent. Tous les nombres sont des moyennes sur toutes les parties possibles.",
+        "best": "Meilleur test",
+        "caption": "Points perdus selon la longueur du test. Le point est votre test, la ligne en tirets le meilleur.",
+        "status": {
+          "alike": "Les deux machines paient aussi souvent : il n’y a rien à perdre ici.",
+          "none": "Aucun test : le sort choisit la machine, et c’est ce qui coûte le plus.",
+          "all": "Toutes les pièces servent au test : cela coûte autant que de ne pas tester.",
+          "best": "C’est ici le meilleur test : aucun autre ne perd moins.",
+          "short": "Plus court que le meilleur test : la mauvaise machine est choisie trop souvent.",
+          "long": "Plus long que le meilleur test : trop de pièces de test vont dans la moins bonne machine."
+        },
+        "tries": "Pièces de test par machine",
+        "tries_hint": "Autant de pièces vont d’abord dans chacune des deux machines.",
+        "coins": "Pièces en tout",
+        "coins_hint": "Quand vous le changez, le test garde sa part des pièces.",
+        "chance_a": "La machine A paie",
+        "chance_b": "La machine B paie",
+        "chance_hint": "Dans autant de cas sur cent, une pièce rapporte un point.",
+        "waste": "Points perdus",
+        "waste_note": "par rapport à la meilleure machine dès le début",
+        "testing": "dont pendant le test",
+        "picking": "dont par mauvais choix",
+        "wrong": "Le test choisit la mauvaise",
+        "points": "Points en moyenne",
+        "best_waste": "Perdus avec le meilleur test"
+      },
+      "players": {
+        "title": "Cent joueurs, 10 000 pièces",
+        "hint": "Trois règles qui ne connaissent ni les chances ni le nombre de pièces jouent sur les deux machines que vous avez réglées plus haut.",
+        "run": "Faire jouer cent joueurs",
+        "empty": "Personne n’a encore joué.",
+        "caption": "Points perdus en moyenne par cent joueurs de chaque règle. Vers la droite, les pièces sont multipliées par dix à pas égaux. Une courbe qui sort en haut perd encore plus.",
+        "after": "Points perdus après 10 000 pièces",
+        "stuck": "Restent bloqués",
+        "stuck_note": "« Toujours la meilleure » : plus de la moitié des pièces dans la moins bonne machine",
+        "ceiling": "Borne pour UCB1",
+        "ceiling_note": "en moyenne, elle ne perd jamais plus",
+        "floor": "Limite inférieure à long terme",
+        "floor_note": "ne vaut que pour un très grand nombre de pièces"
+      },
+      "chart": {
+        "axis_tries": "pièces de test par machine",
+        "axis_waste": "points perdus",
+        "axis_coins": "pièces",
+        "best": "meilleur test : {{n}}",
+        "sum": "ensemble",
+        "testing": "pendant le test",
+        "picking": "par mauvais choix"
+      },
+      "model": {
+        "intro": "En mathématiques, le problème s’appelle « bandit à plusieurs bras », d’après le bandit manchot, surnom de la machine à sous. On mesure ce que l’on perd : de combien de points on est, en moyenne, derrière quelqu’un qui ne nourrit que la meilleure machine dès le début.",
+        "waste": "Chaque pièce dans la moins bonne machine perd en moyenne la différence des deux chances.",
+        "test": "Parmi les pièces de test, m finissent à coup sûr dans la moins bonne machine. Les N − 2m autres y finissent si le test choisit la mauvaise.",
+        "wrong": "Le test se trompe quand la moins bonne machine y donne plus de points que la meilleure. En cas d’égalité, on tire au sort.",
+        "numbers": "Un exemple : 60 contre 40 % et 100 pièces. 3 pièces de test par machine perdent 6,6 points, 13 seulement 4,9 ; le test se trompe alors encore dans 15 % des cas. Inutile de tomber juste : de 7 à 21, cela coûte au plus un dixième de plus qu’avec le meilleur test.",
+        "lasting": "Qui ne connaît ni les chances ni le nombre de pièces ne peut pas calculer le meilleur test. Mais il existe des règles qui ne cessent jamais tout à fait de tester. L’une d’elles, UCB1, a été étudiée par Peter Auer, Nicolò Cesa-Bianchi et Paul Fischer en 2002.",
+        "ucb": "Chaque machine reçoit un bonus en plus de sa part actuelle. Il diminue à chaque pièce que la machine reçoit et croît lentement tant qu’elle n’en reçoit pas. La pièce suivante va dans celle qui a la plus grande somme.",
+        "bounds": "À droite, la borne qu’Auer et ses collègues ont démontrée pour UCB1. À gauche, ce que, selon Lai et Robbins (1985), aucune règle bonne sur toutes les machines ne dépasse à long terme. Les deux côtés croissent comme le logarithme : dix fois plus de pièces ne coûtent qu’un montant fixe de plus.",
+        "players": "Cent joueurs calculés par règle, toujours 60 contre 40 % : après 10 000 pièces, « Toujours la meilleure » a perdu 560 points en moyenne, car 28 sur 100 sont restés bloqués sur la moins bonne machine. « Une sur dix au hasard » en a perdu 107, UCB1 61. Après 1000 pièces, UCB1 est pourtant encore derrière, 26 contre 17 : elle teste beaucoup au début. Qui connaît les chances et teste avec les 50 pièces optimales par machine s’en tire avec 13,9 pour 1000 pièces.",
+        "trials": "La même question se pose quand on compare deux traitements. En 2015, Sofía Villar, Jack Bowden et James Wason ont simulé un essai avec 148 malades où un traitement aidait 30 % d’entre eux et l’autre 50 %. Avec une répartition fixe à parts égales, la moitié recevait le meilleur, et 81 % des essais montraient la différence. Une règle qui apprend au fur et à mesure donnait le meilleur à 86 %, mais seuls 36 % des essais la montraient. Dans les essais réels, écrivaient-ils alors, peu de cette théorie avait encore été utilisé ; ils proposent aussi une règle censée montrer plus souvent la différence. Un essai ne doit pas seulement bien choisir, il doit aussi prouver."
+      },
+      "symbols": {
+        "points": "points",
+        "V": "points perdus en moyenne",
+        "gap": "différence des deux chances : ce qu’une pièce rapporte en moins, en moyenne, dans la moins bonne machine",
+        "pbest": "chance que la meilleure machine donne un point pour une pièce",
+        "pworse": "chance de la moins bonne machine",
+        "W": "nombre de pièces dans la moins bonne machine, en moyenne",
+        "N": "nombre total de pièces",
+        "m": "pièces de test dans chacune des deux machines",
+        "Pm": "chance que le test choisisse la moins bonne machine",
+        "X": "points de la meilleure machine pendant le test",
+        "Y": "points de la moins bonne machine pendant le test",
+        "Pr": "probabilité de l’événement entre parenthèses",
+        "mean": "part actuelle de la machine j : ses points divisés par ses pièces",
+        "nj": "pièces dans la machine j jusqu’ici",
+        "n": "pièces jusqu’ici en tout",
+        "index": "somme de la part et du bonus pour la machine j",
+        "D": "distance des deux chances selon Kullback et Leibler : à quelle vitesse on distingue les machines",
+        "bm": "probabilité d’avoir k points après m pièces",
+        "k": "nombre de points",
+        "p": "chance de la machine"
+      },
+      "computed": {
+        "coin": "Pièce après pièce, on tient à jour la probabilité de chaque nombre de points d’une machine : soit la nouvelle pièce ne rapporte rien, soit un point s’ajoute.",
+        "chance": "On en déduit exactement l’erreur du test, pour chaque longueur jusqu’à la moitié des pièces ; le meilleur test est celui qui perd le moins de points. Il n’y a pas d’équation différentielle. Seuls votre partie et les cent joueurs sont tirés au sort, par un générateur à graine fixe. C’est pourquoi les pièces tombent de la même façon quand vous rejouez la même partie.",
+        "left_out": "Absents du modèle : des chances qui changent avec le temps, plus de deux machines, des gains de tailles différentes et des résultats qui arrivent tard. Dans tous ces cas, d’autres nombres valent."
+      },
+      "sweet": {
+        "trick": "Dans le modèle, ne jamais tester et tester jusqu’à la dernière pièce coûtent autant : dans les deux cas, la moitié des pièces finit en moyenne dans la moins bonne machine. Entre les deux, deux coûts s’opposent. Chaque pièce de test coûte autant, mais les premières réduisent le plus l’erreur.",
+        "caption": "60 contre 40 %, 100 pièces : le coût du test monte, celui du mauvais choix baisse. Ensemble, ils sont au plus bas à 13 pièces de test par machine.",
+        "length": "Combien de temps, alors ? Jusqu’à ce qu’une pièce de test de plus coûte davantage que l’erreur qu’elle évite. À 60 contre 40 %, ce sont 13 pièces par machine si vous en avez 100, et 50 si vous en avez 1000 : plus il reste à jouer, plus il vaut la peine de tester longtemps, mais une part plus petite suffit, 10 au lieu de 26 %. Plus les machines se ressemblent, plus le meilleur test est long, et moins il rapporte. À 55 contre 50 % et 100 pièces, ce sont 17 par machine, et l’on perd 2,1 points au lieu de 2,5. À 90 contre 10 %, 3 suffisent.",
+        "unknown": "Devant la machine, personne ne connaît la différence à l’avance. C’est pourquoi les bonnes règles ne se fixent jamais tout à fait : elles continuent de tester, mais de plus en plus rarement, et surtout là où elles savent encore peu.",
+        "secretary": "Là, chaque occasion ne se présente qu’une fois :",
+        "descent": "Comment apprend une machine à qui chaque pas montre la descente :"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bandit": {
+          "pick": {
+            "title": "Dix pièces de test par machine : 18,6092 % d’erreur",
+            "setting": "60 contre 40 %, 100 pièces, 10 pièces de test par machine.",
+            "reads": "Le test se trompe aussi souvent que, parmi 19 votes faux chacun avec 0,4, au moins 10 sont faux.",
+            "why": "Vérifie l’erreur du test par un autre chemin. La page tient deux distributions à jour pièce par pièce ; ici, on dépouille un seul vote.",
+            "step": "Une pièce compte comme fausse si elle rapporte un point dans la moins bonne machine ou aucun dans la meilleure. Les deux ont la chance 0,4, car 1 − 0,6 = 0,4. Parmi les 20 pièces de test, la majorité décide ; à égalité, le sort. C’est aussi probable qu’une majorité fausse parmi 19 : le vingtième vote ne peut que créer ou défaire une égalité."
+          },
+          "ends": {
+            "title": "Aucun test : 10 points perdus",
+            "setting": "60 contre 40 %, 100 pièces, aucune pièce de test.",
+            "reads": "On perd la moitié de la différence fois le nombre de pièces.",
+            "why": "Vérifie le bout gauche de la courbe. Le droit, avec 50 pièces de test par machine, doit avoir la même valeur.",
+            "step": "Sans test, le sort décide si les 100 pièces vont dans la moins bonne machine. En moyenne, cela fait 50 pièces, et chacune perd 0,6 − 0,4 = 0,2 point."
+          },
+          "best": {
+            "title": "Le meilleur test pour 100 pièces : 13 par machine",
+            "setting": "60 contre 40 %, 100 pièces, le meilleur test.",
+            "reads": "On cherche la longueur du test pour laquelle les coûts du test et du mauvais choix sont, ensemble, les plus petits.",
+            "why": "Vérifie la réponse de la page à sa question. À la main, les 51 longueurs sont calculées en fractions.",
+            "step": "Dans les coûts, on met l’erreur sous forme d’un vote à 2m − 1 voix, comme dans le premier cas. De toutes les longueurs de 0 à 50, 13 donne la plus petite valeur."
+          },
+          "bound": {
+            "title": "Borne pour UCB1 : 369,27 points",
+            "setting": "60 contre 40 %, cent joueurs avec 10 000 pièces chacun.",
+            "reads": "Théorème 1 d’Auer, Cesa-Bianchi et Fischer : en moyenne, UCB1 ne perd jamais plus.",
+            "why": "Vérifie la borne de la page avec la formule de l’article. Les cent joueurs sont loin en dessous, à 61 points."
+          },
+          "floor": {
+            "title": "Lai et Robbins : 22,72 points",
+            "setting": "60 contre 40 %, cent joueurs avec 10 000 pièces chacun.",
+            "reads": "À long terme, au moins ln n divisé par D pièces vont dans la moins bonne machine ; chacune perd la différence des chances.",
+            "why": "Vérifie la limite inférieure de la page. Pour 60 contre 40 %, la formule se réduit à ln 10 000 divisé par ln 1,5."
+          },
+          "explorer": {
+            "title": "Une sur dix au hasard : au moins 100 points",
+            "setting": "60 contre 40 %, cent joueurs avec 10 000 pièces chacun.",
+            "reads": "À elles seules, les pièces tirées au sort perdent la moitié du taux fois la différence fois le nombre de pièces.",
+            "why": "Vérifie les joueurs tirés au sort de la page avec un calcul sans hasard. Ils perdent 106,7 points. Le reste vient des pièces mises avant que la meilleure machine soit trouvée ; on admet donc 10 %.",
+            "step": "En moyenne, une pièce sur dix est tirée au sort, et la moitié d’entre elles tombe sur la moins bonne machine : 500 sur 10 000. Chacune perd 0,2 point."
+          }
+        }
+      },
+      "symbols": {
+        "bandit_Pm": "chance que le test choisisse la moins bonne machine",
+        "bandit_m": "pièces de test dans chacune des deux machines",
+        "bandit_V": "points perdus en moyenne",
+        "bandit_gap": "différence des deux chances : ce qu’une pièce rapporte en moins, en moyenne, dans la moins bonne machine",
+        "bandit_N": "nombre total de pièces",
+        "bandit_D": "distance des deux chances selon Kullback et Leibler : à quelle vitesse on distingue les machines",
+        "bandit_pbest": "chance que la meilleure machine donne un point pour une pièce",
+        "bandit_pworse": "chance de la moins bonne machine",
+        "bandit_q": "chance qu’une pièce de test soit fausse",
+        "bandit_k": "nombre de votes faux",
+        "bandit_n": "nombre de pièces",
+        "bandit_eps": "part des pièces tirées au sort, 0,1"
+      }
+    }
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "experiments": {
+    "maxwell": {
+      "at": {
+        "wheel": "Une roue lourde est montée sur un axe mince, autour duquel sont enroulés deux rubans qui pendent d'en haut. On tourne la roue vers le haut jusqu'à enrouler les rubans, et on la lâche.",
+        "climbs": "La roue se déroule lentement, fait demi-tour en bas avec un à-coup et remonte en s'enroulant, presque jusqu'à son point de départ. La roue standard tombe en 3,3 s et remonte chaque fois à 94 % de la hauteur précédente."
+      },
+      "refused": "L'axe doit être plus mince que la roue.",
+      "view": "La roue de Maxwell de face, suspendue à ses deux rubans",
+      "play": {
+        "title": "Lâcher la roue",
+        "hint": "Au ralenti le plus lent, on voit l'à-coup en bas : les rubans s'allongent de quelques millimètres et relancent la roue.",
+        "let_go": "Lâcher",
+        "phases": {
+          "down": "Elle se déroule.",
+          "jerk": "En bas : les rubans s'allongent et la relancent.",
+          "up": "Elle remonte en s'enroulant."
+        },
+        "tension": "Traction des rubans",
+        "weight_times": "Fois le poids",
+        "speed_now": "Vitesse de l'axe",
+        "energy": "Énergie du mouvement",
+        "translation": "Dans la chute et la montée",
+        "rotation": "Dans la rotation",
+        "spin_unit": "tr/s"
+      },
+      "change": {
+        "title": "Modifier l'objet exposé",
+        "hint": "Un axe plus mince ou une roue plus lourde à sa périphérie tombe plus lentement – et rend l'à-coup du bas plus doux.",
+        "shape": "Roue",
+        "shapes": {
+          "disc": "Disque plein",
+          "ring": "Roue à rayons (masse dans la jante)"
+        },
+        "axle": "Rayon de l'axe",
+        "axle_hint": "Là où les rubans sont enroulés.",
+        "wheel": "Rayon de la roue",
+        "mass": "Masse de la roue",
+        "drop": "Longueur des rubans",
+        "loss": "Frottement des rubans",
+        "loss_hint": "Les rubans se plient autour de l'axe et frottent : cette part de leur traction comme couple de freinage.",
+        "stiffness": "Raideur des rubans",
+        "stiffness_hint": "La force avec laquelle les deux rubans ensemble tireraient s'ils étaient allongés d'un mètre. Plus raides : un à-coup plus court et plus dur."
+      },
+      "model": {
+        "intro": "Les rubans se déroulent de l'axe sans glisser : pour chaque centimètre de chute, la roue tourne d'un centimètre de la circonférence de l'axe. Comme l'axe est mince, cela fait beaucoup de rotation pour peu de chute.",
+        "roll": "La roue tombe avec une accélération uniforme, mais avec seulement une petite part de celle de la pesanteur : k dit combien il est plus difficile de mettre la roue en rotation qu'en mouvement. Le frottement des fils sur l'axe, la part c de leur traction, freine la rotation et la rend encore un peu plus lente.",
+        "tension": "C'est pourquoi les rubans portent presque tout le poids pendant le déroulement.",
+        "share": "Cette part de l'énergie du mouvement est dans la rotation – 98,8 % pour la roue standard."
+      },
+      "symbols": {
+        "a": "l'accélération de la roue en se déroulant",
+        "g": "accélération de la pesanteur, 9,81 m/s²",
+        "i": "le moment d'inertie de la roue : ½·M·R² pour un disque, M·R² pour un anneau",
+        "m": "la masse de la roue",
+        "r": "le rayon de l'axe",
+        "c": "le frottement des fils : cette part de leur traction freine la rotation",
+        "t": "la traction des deux rubans",
+        "s": "la raideur des deux rubans ensemble",
+        "v": "la vitesse de la roue quand les rubans sont déroulés"
+      },
+      "sweet": {
+        "spin": "Presque toute l'énergie est dans la rotation – ici {{share}} % –, c'est pourquoi la roue tombe si lentement : ce que donne la hauteur va dans la rotation, pas dans la chute.",
+        "jerk": "En bas, l'allongement des rubans arrête la chute. Pendant {{ms}} ms leur traction monte à {{peak}} N, {{times}} fois le poids. La rotation continue à travers l'à-coup et réenroule les rubans de l'autre côté.",
+        "climbs": "Chaque fois, la roue remonte à {{share}} % de la hauteur précédente : le frottement des rubans sur l'axe lui prend un peu en se déroulant et en s'enroulant."
+      },
+      "chart": {
+        "height": "Hauteur",
+        "tension": "Traction des rubans",
+        "time": "Temps"
+      },
+      "figures": {
+        "fall": "Durée de la chute",
+        "spin": "Rotation en bas",
+        "peak": "Traction maximale",
+        "stretch": "Allongement des rubans"
+      },
+      "computed": {
+        "system": "Ici tout a une solution fermée ; rien n'est calculé pas à pas : la chute et la montée sont uniformément accélérées, et pendant l'à-coup la roue fait une demi-oscillation de ressort sur les rubans allongés. À chaque image, la page demande où se trouve la roue.",
+        "z": "l'allongement des rubans pendant l'à-coup"
+      }
+    },
+    "checks": {
+      "cases": {
+        "maxwell": {
+          "fall_time": {
+            "title": "La chute lente",
+            "setting": "La roue de la page : disque plein, 0,5 kg, rayon 6,5 cm, axe 5 mm, rubans de 60 cm, sans frottement des rubans ; le temps jusqu’à ce qu’ils soient déroulés.",
+            "reads": "Les rubans obligent la roue à tourner pendant qu’elle tombe. Comme l’axe est si mince, presque toute l’énergie potentielle passe dans la rotation, et la roue tombe comme au ralenti.",
+            "why": "Vérifie le déroulement sur l’axe mince et le moment d’inertie du disque : 3,2345 s pour 60 cm, comme la page à 10⁻¹⁴ près."
+          },
+          "pull": {
+            "title": "Les rubans portent presque tout le poids",
+            "setting": "Comme ci-dessus, relevé après 1 s de chute.",
+            "reads": "Comme la roue tombe si lentement, les rubans tirent avec presque tout son poids ; ce qui manque accélère la chute.",
+            "why": "Vérifie la traction des rubans qu’indique la page : 4,846 N."
+          },
+          "back_up": {
+            "title": "Sans frottement, de retour jusqu’en haut",
+            "setting": "Comme ci-dessus ; relevé au point le plus haut après le premier à-coup.",
+            "reads": "En descendant, l’énergie potentielle devient chute et rotation, l’à-coup rend la vitesse inchangée, et en montant tout redevient énergie potentielle.",
+            "why": "Vérifie que la chute, l’à-coup et la montée s’accordent : la roue revient exactement à 60 cm.",
+            "step": "La première source donne l’énergie dans la chute, MgL = ½Mv² + ½Iω². L’à-coup est une oscillation de ressort dont l’énergie, d’après la seconde, reste la même : la roue en sort aussi vite qu’elle est arrivée. En montant, le calcul de la première vaut à rebours."
+          },
+          "jerk_time": {
+            "title": "L’à-coup : une demi-oscillation",
+            "setting": "Comme ci-dessus, les rubans ensemble à 10 kN/m ; de la fin des rubans jusqu’à ce que la roue remonte.",
+            "reads": "En bas, ce n’est plus le déroulement qui freine la roue, mais les rubans, qui s’allongent : elle y fait une demi-oscillation comme sur un ressort et fait demi-tour.",
+            "why": "Vérifie l’à-coup, le temps pendant lequel les rubans tirent le plus fort : 22,2 ms. Les rubans absorbent aussi le reste de l’accélération vers le bas ; c’est pourquoi il dure 1,4 · 10⁻³ de plus que la demi-oscillation.",
+            "step": "La source donne la période d’une masse suspendue à un ressort. L’à-coup en est la moitié, tant que la roue arrive assez vite pour que sa petite accélération vers le bas ne compte pas à côté."
+          },
+          "peak": {
+            "title": "La plus forte traction pendant l’à-coup",
+            "setting": "Comme ci-dessus, les rubans ensemble à 10 kN/m ; la plus forte traction pendant l’à-coup.",
+            "reads": "Seule l’énergie de la chute, ½Mv², passe dans les rubans, pas celle de la rotation : celle-ci continue à travers l’à-coup. Au point le plus bas, les rubans tirent avec le poids et, en plus, avec s·A.",
+            "why": "Vérifie la traction qu’indique la page pendant l’à-coup : 31,14 N, plus de six fois le poids de 4,90 N.",
+            "step": "La première source donne la vitesse v en bas. Pendant l’à-coup, la roue oscille sur les rubans autour de la position où ils portent son poids ; d’après la seconde, au point le plus bas l’énergie ½Mv² est tout entière dans l’allongement A au-delà de cette position : ½sA² = ½Mv²."
+          }
+        }
+      },
+      "symbols": {
+        "r_axle": "rayon de l’axe",
+        "R_wheel": "rayon de la roue",
+        "L_band": "longueur des rubans",
+        "T_pull": "traction des deux rubans ensemble",
+        "omega_spin": "vitesse de rotation de la roue",
+        "h_top": "point le plus haut après l’à-coup, au-dessus de l’extrémité inférieure",
+        "dt_jerk": "durée de l’à-coup",
+        "s_band": "raideur des deux rubans ensemble",
+        "v_bottom": "vitesse de la roue quand les rubans sont déroulés",
+        "F_band": "traction maximale des rubans",
+        "A_stretch": "allongement au-delà de la position où les rubans portent le poids"
+      }
+    }
+  }
+}

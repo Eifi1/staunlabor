@@ -1,0 +1,142 @@
+{
+  "experiments": {
+    "race": {
+      "at": {
+        "tracks": "Plusieurs pistes descendent du même départ jusqu’à la même arrivée, chacune selon une courbe différente. En haut de chacune se trouve une bille ; un seul levier les lâche toutes au même instant.",
+        "which": "La piste droite est la plus courte — et pas la première. La plus rapide plonge sous l’arrivée et remonte jusqu’à elle à la fin. Sur une autre piste, une vallée incurvée, des billes lâchées de hauteurs différentes atteignent toutes le fond au même instant."
+      },
+      "curves": {
+        "line": "Ligne droite",
+        "cycloid": "Cycloïde",
+        "circle": "Arc de cercle",
+        "parabola": "Parabole",
+        "hyperbola": "Départ raide",
+        "hump": "Bosse en chemin"
+      },
+      "balls": {
+        "solid": "Bille pleine",
+        "hollow": "Bille creuse",
+        "sliding": "Bloc glissant"
+      },
+      "play": {
+        "title": "Lâchez-les",
+        "hint": "Lancez la course et regardez où se trouve chaque bille. Dès qu'une bille arrive, sa place et son temps s'affichent, ceux du moteur de calcul. Au drapeau, chaque piste s’arrête et la bille s’envole jusque dans une fosse rembourrée, où les six finissent ensemble.",
+        "start": "Démarrer",
+        "view": "Six pistes d’un même départ à une même arrivée, une bille sur chacune",
+        "auto": "Automatique : course après course",
+        "auto_hint": "La course repart un instant après l’arrivée de la dernière bille."
+      },
+      "motion": {
+        "hint": "La vitesse et l’accélération de chaque bille, en flèches partant d’un même point et en chiffres : x vers la droite, y vers le haut. Sur sa piste, la pesanteur accélère la bille le long de celle-ci et la piste la fait tourner ; dans l’air, chaque bille tombe sous g seul, toutes les flèches identiques ; dans la fosse, chaque choc contre le rembourrage ou une autre bille est une secousse bien au-delà de l’échelle — la moyenne sur 5 ms, dessinée en pointillé, sa valeur dans le tableau.",
+        "velocity": "Vitesse",
+        "acceleration": "Accélération",
+        "velocity_label": "La vitesse de chaque bille, en flèche partant d’un même point",
+        "acceleration_label": "L’accélération de chaque bille, en flèche partant d’un même point",
+        "table": "Le temps, la vitesse et l’accélération de chaque bille",
+        "track": "Piste",
+        "time": "Temps"
+      },
+      "change": {
+        "title": "Modifier l’exposition",
+        "hint": "La taille réelle de l’exposition n’est pas publiée ; on suppose une piste de table. Chaque modification relance la course.",
+        "drop": "Dénivelé jusqu’à l’arrivée",
+        "run": "Distance horizontale jusqu’à l’arrivée",
+        "run_hint": "Au-delà de π/2 fois le dénivelé, la cycloïde plonge sous l’arrivée. En dessous de 1.1 fois le dénivelé, la bosse projetterait la bille depuis son sommet et l’arc de cercle se recourberait au-dessus de son propre départ ; c’est pourquoi la distance s’arrête là.",
+        "ball": "Ce qui descend"
+      },
+      "valley": {
+        "title": "La vallée où toutes arrivent ensemble",
+        "hint": "Quatre billes lâchées en même temps de hauteurs différentes, dans une vallée cycloïdale et, à côté, dans une cuvette circulaire de même courbure au fond.",
+        "let_go": "Lâcher",
+        "cycloid": "Vallée cycloïdale",
+        "circle": "Cuvette circulaire",
+        "to_bottom": "Jusqu’au fond, de n’importe quelle hauteur",
+        "bowl_from": "Cuvette, depuis {{height}} cm"
+      },
+      "model": {
+        "intro": "Rien d’autre que la pesanteur n’entraîne les billes, et la piste ne fait que les guider. La vitesse en chaque point découle donc de la seule hauteur.",
+        "speed": "La vitesse de la bille à une hauteur h sous le départ : quoi qu’ait fait la piste en chemin. Une bille qui roule ne ressent le long de la piste que g′ de la pesanteur — le reste passe dans sa rotation.",
+        "time": "Le temps d’une piste : sa longueur, morceau par morceau, divisée par la vitesse sur chaque morceau. La piste la plus rapide n’est pas la plus courte, mais celle qui prend de la vitesse tôt.",
+        "cycloid": "La cycloïde, la courbe que trace un point de la jante d’une roue qui roule : passant par le départ et l’arrivée, c’est la piste la plus rapide de toutes (Bernoulli, 1696), et son temps a une expression analytique.",
+        "line": "La droite, pour comparaison : la piste la plus courte, et une piste lente.",
+        "valley": "Dans une vallée cycloïdale, chaque bille atteint le fond au bout du même temps, quelle que soit la hauteur d’où elle part (Huygens, 1659 : la tautochrone). Dans une cuvette circulaire, une bille qui part plus haut arrive plus tard — un pendule oscille d’autant plus lentement que son amplitude est grande."
+      },
+      "symbols": {
+        "v": "la vitesse de la bille",
+        "h": "de combien elle est sous le départ",
+        "g_share": "la pesanteur que ressent une bille qui roule le long de la piste",
+        "k": "la part de la masse de la bille située loin de son centre : 2/5 pleine, 2/3 creuse, 0 en glissement",
+        "time": "le temps de la piste, du départ à l’arrivée",
+        "ds": "un petit morceau de la piste",
+        "r": "le rayon de la roue qui trace la cycloïde",
+        "theta": "de combien cette roue a tourné",
+        "theta_b": "de combien elle a tourné à l’arrivée",
+        "run": "la distance horizontale jusqu’à l’arrivée",
+        "drop": "de combien l’arrivée est sous le départ",
+        "bowl": "le rayon de la cuvette",
+        "phi0": "l’angle d’où part une bille dans la cuvette",
+        "elliptic": "l’intégrale elliptique complète de première espèce"
+      },
+      "computed": {
+        "system": "Ici, le temps n’est pas parcouru pas à pas : la vitesse à chaque hauteur est connue, donc le temps de chaque piste est une seule intégrale le long de celle-ci. Au départ, la vitesse est nulle et la fonction à intégrer tend vers l’infini ; le changement de variable p = u² supprime ce problème, et la méthode des trapèzes sur 1440 pas fait la somme à un dix-millionième près. La même somme, conservée au fil du calcul, donne l’horaire de chaque bille pour l’animation.",
+        "p": "la position le long de la piste, de 0 au départ à 1 à l’arrivée",
+        "r": "le point de la piste en p",
+        "u": "la racine carrée de p, qui adoucit le départ"
+      },
+      "sweet": {
+        "shortest": "La droite est la piste la plus courte et met {{line}} s ; la cycloïde, plus longue, met {{cycloid}} s. Ce qui gagne, c’est la vitesse prise tôt : sur une piste qui descend d’abord en pente raide, la bille va vite sur la plus grande partie du trajet.",
+        "dips": "Pour cette arrivée, la piste la plus rapide descend {{below}} cm sous l’arrivée et remonte sur la dernière partie : la vitesse gagnée en descendant plus bas vaut bien la remontée.",
+        "no_dip": "Pour cette arrivée, la cycloïde n’a pas besoin de plonger sous l’arrivée ; rendez la distance horizontale supérieure à π/2 fois le dénivelé, et elle le fera.",
+        "galileo": "Galilée pensait en 1638 que le cercle était le plus rapide ; il s’en approche, avec {{circle}} s, mais la cycloïde le bat.",
+        "same_speed": "Chaque bille franchit l’arrivée aussi vite que les autres, à {{speed}} m/s : sa vitesse ne dépend que de la hauteur descendue, jamais de la piste. Seule la durée décide de la course.",
+        "throw_up": "Après le drapeau, chaque bille s’envole dans la direction où pointe sa piste à la fin : celle de la cycloïde vers le haut — elle remonte vers l’arrivée par en dessous et allait encore plus vite à son point le plus bas —, celle de la droite vers le bas. Dans la fosse, elles rebondissent, roulent et se heurtent jusqu’à ce que les six reposent ensemble au fond.",
+        "throw_down": "Après le drapeau, chaque bille s’envole dans la direction où pointe sa piste à la fin — pour cette arrivée, même celle de la cycloïde vers le bas, puisqu’elle ne plonge pas sous l’arrivée. Dans la fosse, elles rebondissent, roulent et se heurtent jusqu’à ce que les six reposent ensemble au fond.",
+        "rolling": "Une bille qui roule est plus lente sur chaque piste, du même facteur {{factor}}, qu’un bloc qui glisse sans frottement — l’ordre ne change donc jamais, et la cycloïde est la plus rapide pour toute bille."
+      }
+    },
+    "checks": {
+      "cases": {
+        "race": {
+          "line": {
+            "title": "La droite : le plan incliné",
+            "setting": "Une bille pleine ; jusqu’à l’arrivée, 50 cm de dénivelé et 120 cm de distance horizontale.",
+            "reads": "Sur la droite, la bille roule avec une accélération fixe g′·H/L, en partant du repos : L = ½·a·T².",
+            "why": "Vérifie la somme de ds/v par laquelle la page calcule chaque piste, dans le cas le plus simple : 0,982374 s. Après le changement de variable de la page, le terme sommé est ici constant ; la somme est donc juste à l’arrondi près.",
+            "step": "La première source donne l’accélération d’une bille qui roule sur un plan incliné, g·sin θ/(1 + 2/5), avec sin θ = H/L ; la deuxième la distance parcourue depuis le repos, L = ½·a·T², avec L² = D² + H² ; la troisième le moment d’inertie de la bille pleine, 2/5·m·r²."
+          },
+          "cycloid": {
+            "title": "La cycloïde : la piste la plus rapide",
+            "setting": "Comme ci-dessus : bille pleine, 50 cm de dénivelé, 120 cm de distance horizontale.",
+            "reads": "Sur la cycloïde x = r(φ − sin φ), y = r(1 − cos φ), l’angle du cercle qui roule avance uniformément avec le temps : φ = t·√(g′/r). À l’arrivée, il vaut φ_B.",
+            "why": "Vérifie la piste la plus rapide et la façon dont la page fait passer sa cycloïde par l’arrivée : 0,747261 s. Près de la pointe au départ, 1 − cos φ perd des chiffres, d’où les 3 · 10⁻¹¹.",
+            "step": "La première source traite un corps qui glisse sans frottement, sous g. La bille qui roule ne ressent le long de toute piste que g′ = g/(1 + 2/5), ce que donne la deuxième ; ainsi ω = √(g′/r). φ_B est l’angle auquel la distance horizontale et le dénivelé de la cycloïde sont dans le rapport de 120 à 50."
+          },
+          "tautochrone": {
+            "title": "La vallée cycloïdale : même durée de partout",
+            "setting": "La vallée de la page, rayon 30 cm, une bille pleine ; relevé sur la plus haute, lâchée à 59 cm au-dessus du fond.",
+            "reads": "Dans une vallée cycloïdale, une bille met π·√(r/g′) pour atteindre le fond, d’où qu’elle soit lâchée.",
+            "why": "Vérifie la table des temps selon laquelle la page fait rouler les billes dans la vallée : 0,650151 s, même depuis 59 cm. La somme de la page sur 1440 pas s’en écarte de 7 · 10⁻⁸, une erreur qui diminue avec le carré du pas.",
+            "step": "La première source donne le temps pour un corps qui glisse sans frottement, sous g ; la bille qui roule ressent g′ = g/(1 + 2/5), ce que donne la deuxième."
+          },
+          "bowl": {
+            "title": "La cuvette circulaire d’à côté : plus ample, plus lent",
+            "setting": "La cuvette circulaire à côté de la vallée, rayon 1,2 m, quatre fois le rayon de la cycloïde ; la bille pleine depuis 59 cm de hauteur.",
+            "reads": "Dans la cuvette, la bille oscille comme un pendule de longueur R sous g′ ; jusqu’au fond, elle met un quart de sa période, √(R/g′)·K(sin(φ₀/2)).",
+            "why": "Vérifie la cuvette par laquelle la page montre que seule la cycloïde fait arriver toutes les billes ensemble : 0,696484 s depuis 59 cm, plus tard que dans la vallée. K est ici sommée comme une intégrale ; la somme de la page s’en écarte de 5 · 10⁻⁸.",
+            "step": "La première source donne la période du pendule, 4K en unités de √(R/g′), la deuxième K, la troisième g′ = g/(1 + 2/5) pour la bille qui roule. La cuvette a le rayon 4r, la courbure de la cycloïde en son fond, et la bille part à la même hauteur h que dans la vallée : cos φ₀ = 1 − h/R."
+          }
+        }
+      },
+      "symbols": {
+        "T_race": "temps du départ à l’arrivée",
+        "T_bottom": "temps jusqu’au fond",
+        "D_run": "distance horizontale jusqu’à l’arrivée",
+        "H_drop": "dénivelé jusqu’à l’arrivée",
+        "phi_B": "l’angle du cercle qui roule à l’arrivée",
+        "r_cycloid": "rayon du cercle qui trace la cycloïde",
+        "R_bowl": "rayon de la cuvette circulaire",
+        "phi0_bowl": "angle de départ dans la cuvette, depuis le fond"
+      }
+    }
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "experiments": {
+    "parrondo": {
+      "at": {
+        "coins": "Az asztalon két játék érméi fekszenek. Az A játékban egy olyan érmét dob fel, amely egy hajszállal ritkábban mutat fejet, mint írást: a fej nyer egy zsetont, az írás egybe kerül.",
+        "each": "A B játékban először megszámolja a zsetonjait. Ha a számuk osztható hárommal, egy rossz érmét dob, amely tíz dobásból csak egyet nyer, különben egy jót, amely négyből hármat. A B játék is veszít hosszú távon, akárcsak az A.",
+        "turns": "Most játsszon felváltva: kétszer A, kétszer B, és elölről. Vagy hagyja, hogy minden kör előtt egy szabályos érme válasszon. Két vesztes játékból egy nyerő lesz."
+      },
+      "view_scene": "A játékosok a zsetonjaik fölött, és hogyan oszlanak meg a hárommal való osztás maradékai között",
+      "view_chart": "Az átlagos tőke a körök során",
+      "view_trick": "Milyen gyakran dobja a B játék a rossz érmét, sorrendenként",
+      "scene": {
+        "round": "{{n}}. kör / {{of}}",
+        "next_A": "Most: A játék",
+        "next_B": "Most: B játék",
+        "next_R": "Most: A vagy B, az érme választ",
+        "done": "Minden kör lejátszva",
+        "capital": "Zsetonok",
+        "remainder": "Maradék ÷ 3"
+      },
+      "play": {
+        "title": "Két játék, sok játékos",
+        "hint": "Válassza ki, milyen sorrendben menjen a két játék, és engedje játszani a játékosokat. A „Minden kör” egyszerre végigjátssza őket, az „Új dobások” minden játékosnak új dobásokat ad. Pirosak azok a tőkék, amelyeknél a B játék a rossz érmét dobja.",
+        "pattern": "A játékok sorrendje",
+        "patterns": {
+          "A": "Mindig A",
+          "B": "Mindig B",
+          "AB": "Felváltva: A B",
+          "AABB": "Kettesével: A A B B",
+          "AAABB": "A A A B B",
+          "ABB": "A B B",
+          "ABABB": "A B A B B, a legjobb",
+          "random": "Véletlenszerűen, fele-fele"
+        },
+        "short": {
+          "A": "az A játék egyedül",
+          "B": "a B játék egyedül",
+          "AB": "az A B sorrend",
+          "AABB": "az A A B B sorrend",
+          "AAABB": "az A A A B B sorrend",
+          "ABB": "az A B B sorrend",
+          "ABABB": "az A B A B B sorrend",
+          "random": "a véletlen váltogatás"
+        },
+        "per_s": "{{n}}/s",
+        "epsilon": "Minden érme hátránya, ε",
+        "epsilon_hint": "Ennyivel ritkábban nyer minden érme: az A játék ½ − ε, a B játék 1/10 − ε vagy 3/4 − ε eséllyel. A jelek: 0,005, mint Harmernél és Abbottnál, és 0,012, ahonnan a kétszer A, kétszer B már nem nyer 100 kör alatt.",
+        "rounds": "Körök",
+        "rounds_hint": "Hány kört játszik minden játékos. A jel: 100 kör, mint Harmernél és Abbottnál.",
+        "players": "Játékosok",
+        "players_hint": "Hány játékos játszik egyszerre, mindegyik a saját dobásaival. Minél többen vannak, annál közelebb van az átlaguk a várt tőkéhez. A jel: 1000, mint kezdetben.",
+        "caption": "Minden oszlop az ennyi zsetonnal rendelkező játékosokat számolja; pirosak a hárommal osztható tőkék, amelyeknél a B játék a rossz érmét dobja. Kék szaggatott vonal a várt átlagos tőke, lila a játékosok átlaga. Jobbra azoknak a játékosoknak a része, akiknek a tőkéje hárommal osztva 0, 1 vagy 2 maradékot ad; a kék vonás a várt rész, szaggatottan egyharmad.",
+        "all": "Minden kör",
+        "redraw": "Új dobások",
+        "status": {
+          "round": "{{n}}. kör a(z) {{of}} közül: a(z) {{players}} játékos átlagosan {{mean}} zsetonnál tart, a várt érték {{expected}}; {{ahead}} % van nyereségben.",
+          "wins": "Hosszú távon {{pattern}} körönként {{rate}} zsetont nyer: a B játék dobásainak csak {{bad}} %-át dobja a rossz érmével, kevesebbet, mint a(z) {{even}} %, amelynél kiegyenlítettek lennének, és többet nyer, mint amennyit az A veszít.",
+          "loses_b": "Hosszú távon {{pattern}} körönként {{rate}} zsetont veszít: a B játék dobásainak {{bad}} %-át dobja a rossz érmével, többet, mint a(z) {{even}} %, amelynél kiegyenlítettek lennének.",
+          "loses_a": "Hosszú távon {{pattern}} körönként {{rate}} zsetont veszít: a B játék dobásainak csak {{bad}} %-át dobja a rossz érmével, kevesebbet, mint {{even}} %, de kevesebbet nyer, mint amennyit az A veszít.",
+          "a_only": "Hosszú távon {{pattern}} körönként {{rate}} zsetont veszít, kétszer ε-t.",
+          "fair": "Hosszú távon {{pattern}} sem nem nyer, sem nem veszít."
+        },
+        "rate": "Nyereség körönként hosszú távon",
+        "mean": "Várható {{n}} kör után",
+        "rate_b": "B játék egyedül, körönként",
+        "bad": "B a rossz érmét dobja",
+        "no_b": "nincs B játék",
+        "even": "Kiegyenlített ennél",
+        "critical": "Hosszú távon nyer eddig az ε-ig",
+        "critical_rounds": "{{n}} kör után nyer eddig az ε-ig",
+        "never": "sosem nyer",
+        "forget": "A kezdet elfelejtve",
+        "rounds_unit": "kör"
+      },
+      "chart": {
+        "caption": "Az átlagos tőke a körök során, nulláról: kékkel a választott sorrend várt értéke, szaggatottan az A egyedül és a B egyedül, lilával a játékosok átlaga a mostani körig.",
+        "rounds": "kör",
+        "axis": "Zsetonok",
+        "a": "A",
+        "b": "B",
+        "random": "Véletlen"
+      },
+      "trick": {
+        "caption": "A B játék dobásainak hosszú távon a rossz érmével dobott része, minden sorrendre a fent választott ε mellett. Szaggatottan az a rész, amelynél a B dobásai kiegyenlítettek lennének; jobbra a körönkénti nyereség. Egy sorrend csak a vonaltól balra nyerhet.",
+        "even": "kiegyenlített: {{share}}",
+        "gain": "körönként"
+      },
+      "model": {
+        "intro": "Minden körben egy zsetont nyer vagy veszít az ember. Az érmék szempontjából csak az számít, milyen maradékot ad a tőkéje hárommal osztva.",
+        "games": "Az A játék egy p_A eséllyel nyerő érmét dob. A B játék először az X tőkét nézi: ha osztható hárommal, a rossz érmét dobja, különben a jót (Harmer és Abbott, 1999, Parrondo számaival).",
+        "games_numbers": "ε = 0,005 mellett az A játék 0,495, a B játék 0,095 vagy 0,745 eséllyel nyer. Az A játék egyedül körönként 2ε = 0,01 zsetont veszít, 100 kör alatt egyet.",
+        "chain_intro": "Mivel csak a maradék számít, három szám elég: mekkora eséllyel áll az ember n kör után a 0, 1 vagy 2 maradéknál. Egy kör egy mátrixszal tolja el őket, és a kör várt nyeresége belőlük következik.",
+        "chain": "A 0 maradéktól egy nyerés az 1 maradékhoz, egy vesztés a 2 maradékhoz vezet; a 2 maradéktól egy nyerés a 0 maradékhoz. A mátrix minden oszlopa egy maradék, ahonnan játszanak, minden sora egy, ahová jutnak.",
+        "alone_intro": "A B játék egyedül nem a körök egyharmadában dobja a rossz érmét. Hárommal osztható tőkéről többnyire veszít, és a 2 maradékra esik; onnan a jó érme többnyire visszahozza. Hosszú távon a maradékok így állnak be:",
+        "alone": "ε = 0 mellett a B játék a körök 5/13 részében áll hárommal osztható tőkén, többször, mint egyharmadban, és így a körök pontosan felét nyeri: igazságos (Parrondo, Harmer és Abbott, 2000).",
+        "alone_numbers": "ε = 0,005 mellett a B játék a körök 38,36 %-ában dobja a rossz érmét, és körönként 0,0087 zsetont veszít, 100 kör alatt 1,39-et.",
+        "key": "Egy játék, amelynek érméi csak a maradéktól függenek, hosszú távon nyer, ha a nyerési esélyeinek szorzata a három maradékon nagyobb, mint a vesztési esélyeié, és veszít, ha kisebb (Key, Klosek és Abbott, 2002). A B játéknál ε = 0 mellett mindkettő 9/160.",
+        "key_numbers": "ε = 0,005 mellett 0,0527 áll szemben 0,0588-dal: a B játék veszít. Ha minden kör előtt egy szabályos érme választja az A-t vagy a B-t, 0,1134 áll szemben 0,1018-dal: a kevert játék nyer.",
+        "rate": "Hosszú távon egy sorrend körönként azt nyeri, amit az A-körei veszítenek és a B-körei nyernek. A B-körök a b résztől függenek, amelyben B a rossz érmét dobja: b* alatt nyernek.",
+        "rate_numbers": "ε = 0,005 mellett b* 37,69 %, és a B játék egyedül 38,36 %-kal fölötte van. A kétszer A, kétszer B 34,67 %-ra nyomja le b-t: a B-körök 0,0393 zsetont nyernek, az A-körök 0,01-et veszítenek, és a sorrend körönként 0,0147 zsetont nyer, 100 kör alatt 1,39-et.",
+        "mixed": "Ha minden kör előtt egy szabályos érme választja az A-t vagy a B-t, a két esély átlagával nyer az ember. ε = 0 mellett ekkor a köröknek csak 245/709 = 34,6 %-ában áll hárommal osztható tőkén, és a játék körönként 18/709 = 0,0254 zsetont nyer (Parrondo, Harmer és Abbott, 2000; Ethier és Lee, 2019).",
+        "mixed_numbers": "ε = 0,005 mellett a véletlen váltogatás körönként 0,0157 zsetont nyer, 100 kör alatt 1,29-et.",
+        "patterns": "Nem minden sorrend nyer: az A B, A B, … ε = 0,005 mellett hosszú távon körönként 0,0067 zsetont veszít, ε = 0 mellett pedig a keverékek közül egyedül marad igazságos. Az A A A B B 100 kör alatt 2,05 zsetont nyer, az A B B ε = 0 mellett körönként 2416/35601 = 0,0679-et, és a legjobb az A B A B B 0,0757-tel (Dinis, 2008). A kétszer A, kétszer B hosszú távon ε = 0,0124-ig nyer, 100 kör után 0,0121-ig; Harmer és Abbott „körülbelül 0,012”-t olvasott le.",
+        "ratchet": "Juan Parrondo 1996-ban egy Brown-racsni képeként találta ki a játékokat: a ki-be kapcsolt fűrészfog alakú potenciálban a részecskék felfelé vándorolnak, bár a két állapot külön-külön lefelé hajtaná őket. A B játék a fűrészfog, amelynél a tőkék összegyűlnek; az A játék kikapcsolja, és a tőkék mindkét irányba szétfolynak, amíg a B újra el nem kapja őket."
+      },
+      "computed": {
+        "system": "A számítás a maradékok három valószínűségével dolgozik, nem egyes játékosokkal: minden kör egy szorzás a játéka mátrixával, és a tőke, amelyet minden játékos átlagosan vár, a várt nyereségek összege. Egy L játékból álló sorrend ismétlődik, és vele mátrixainak T szorzata is.",
+        "eigen": "Hosszú távon a maradékok minden ciklus elején ott állnak, ahol T már nem változtat rajtuk: T sajátvektoránál az 1 sajátértékhez. Három állapotnál minden eleme I − T egy főminora. A másik két sajátérték megmondja, milyen gyorsan felejtődik el a kezdet.",
+        "eigen_numbers": "ε = 0,005 mellett a kétszer A, kétszer B esetén minden kör a kezdet hatásának 0,661-szeresét hagyja meg: 11 kör után egy század marad belőle. A B játéknál egyedül a tényező 0,872, és 34 kör kell hozzá.",
+        "crowd": "A játékosok saját véletlengenerátorral dobnak (Mulberry32), a j-edik játékos a kezdőérték plusz j-ből. Minden körben mindegyik két számot húz: az első választja a játékot, ahol a sorrend véletlen, a második dobja az érmét. Mindkettőt minden sorrendben kihúzzák, így minden sorrend ugyanazokkal a dobásokkal találkozik. Az „Új dobások” a játékosok számával lépteti tovább a kezdőértéket.",
+        "solved": "Minden mást az oldal pontosan számol, szimuláció nélkül: a várt tőkét körről körre, a maradékokat hosszú távon, a körönkénti nyereséget és ismételt felezéssel azt az ε-t, amelynél egy sorrend már nem nyer. A játékosok azt mutatják, mennyire szóródnak az egyes tőkék e középérték körül. A böngésző ugyanazt számolja, mint a szerver.",
+        "left_out": "Kimaradt: olyan játékok, amelyek érméi a tőke helyett az utolsó eredményektől függenek (Parrondo, Harmer és Abbott, 2000); a háromtól eltérő osztók és más érmék; egy játékos, aki a tőkéje szerint választ játékot, hiszen az már nem két játék lenne, hanem egy harmadik; maga a folytonos racsni; egy zsetonnál nagyobb tétek, és hogy valaki tönkremegy."
+      },
+      "sweet": {
+        "trick": "A B játék csak azért rossz, mert saját magát csalja csapdába: hárommal osztható tőkéről többnyire egy lépcsőt lejjebb esik, és a jó érme visszahozza a rossz elé. Az A-körök kirázzák a tőkét ebből a csapdából. Utána a B ritkábban áll a rossz érme előtt, és a dobásai többet nyernek, mint amennyit az A-éi veszítenek.",
+        "numbers": "ε = 0,005 mellett a B játék egyedül dobásainak 38,4 %-át dobja a rossz érmével; 37,7 %-nál lennének kiegyenlítettek. A kétszer A, kétszer B 34,7 %-ra viszi le ezt a részt, a véletlen váltogatás 34,5 %-ra, az A B B 30,7 %-ra, az A B A B B 28,8 %-ra. Csak az A B marad 38,0 %-kal fölötte, és veszít."
+      },
+      "symbols": {
+        "pA": "az A játék nyerési esélye egy körben",
+        "pB": "a B játék nyerési esélye X tőkénél",
+        "p12": "a B játék rossz és jó érméjének nyerési esélye",
+        "X": "tőke zsetonban",
+        "unit": "zseton",
+        "eps": "minden érme hátránya",
+        "sn": "a 0, 1, 2 maradék valószínűségei n kör után",
+        "Pg": "a g játék egy körének mátrixa",
+        "r": "a tőke maradéka hárommal osztva",
+        "gn": "az n-edik kör várt nyeresége",
+        "pi": "a maradékok valószínűségei hosszú távon",
+        "mu": "nyereség körönként hosszú távon",
+        "sAB": "az A- és a B-körök aránya",
+        "b": "a B rossz érmével tett dobásainak része",
+        "bstar": "az a rész, amelynél a B dobásai kiegyenlítettek",
+        "pmix": "nyerési esély, ha egy szabályos érme választja a játékot",
+        "pimix": "a maradékok valószínűségei hosszú távon, ha egy érme választja a játékot",
+        "T": "a sorrend egy teljes ciklusának mátrixa",
+        "L": "a sorrend játékainak száma",
+        "minor": "I − T az i-edik sor és oszlop nélkül",
+        "lambda": "T másik két sajátértéke"
+      }
+    },
+    "checks": {
+      "cases": {
+        "parrondo": {
+          "alone": {
+            "title": "A B játék egyedül: a rossz érme a körök 5/13 részében",
+            "setting": "A B játék egyedül, hátrány nélkül (ε = 0), 100 kör.",
+            "reads": "Magának a B játéknak a szabályai miatt annak valószínűsége, hogy a tőke osztható hárommal, nagyobb 1/3-nál. A hárommal való osztás maradékának stacionárius eloszlása ε = 0 mellett π0 = 5/13, π1 = 2/13, π2 = 6/13. A játék igazságosságát π0·p1 + (π1 + π2)·p2 = 1/2 mutatja.",
+            "why": "Az oldal főminoraiból kapott hosszú távú maradékokat ellenőrzi a forrás törtjei ellen: 5/13 = 0,3846, nem egyharmad."
+          },
+          "switched": {
+            "title": "Véletlenszerűen váltogatva: 245/709",
+            "setting": "A vagy B, minden kör előtt egy szabályos érme választja, hátrány nélkül, 100 kör.",
+            "reads": "Ha az A érme is játékba kerül, a stacionárius eloszlás megváltozik: az A és a B véletlen váltogatásakor π0′ = 245/709, π1′ = 180/709, π2′ = 284/709. A játék már nem igazságos, mert π0′ = 0,346 közelebb van 1/3-hoz, mint π0 = 0,385; a jó érmét gyakrabban játsszák, mint korábban.",
+            "why": "A kevert játék hosszú távú maradékait ellenőrzi a forrás ellen: 245/709 = 0,3456."
+          },
+          "steady": {
+            "title": "A B játék ε = 0,005 mellett: a rossz érme a körök 0,3836 részében",
+            "setting": "A B játék egyedül, ε = 0,005, 100 kör.",
+            "reads": "Harmer és Abbott szimulációval mutatja meg, hogy M = 3 és ε = 0,005 mellett a B játék is szinte biztosan veszít. A Markov-lánc átmenetmátrixából az adódik, hogy hosszú távon a 2. érmét, a rosszat, a körök 0,3836 részében dobják, a 3. érmét 0,6164 részében.",
+            "why": "A rossz érme hátránnyal vett részét ellenőrzi a forrás négy jegye ellen: az oldal 0,383612-t ad."
+          },
+          "best": {
+            "title": "A legjobb sorrend, A B A B B: körönként 0,0757 zseton",
+            "setting": "A B A B B újra és újra, hátrány nélkül, 100 kör.",
+            "reads": "Dinis (2008) azt találta, hogy az A B A B B sorrend nyeri hosszú távon a legtöbbet körönként, mégpedig µ(ABABB) = 3613392/47747645 ≈ 0,0756769-et.",
+            "why": "A hosszú távú körönkénti nyereséget ellenőrzi, a ciklusok eleji maradékokból, Ethier és Lee pontos törtje ellen."
+          },
+          "two_two": {
+            "title": "Kétszer A, kétszer B, 100 kör: 1,37 a 3. ábrán",
+            "setting": "A A B B újra és újra, ε = 0,005, 100 kör nulláról.",
+            "reads": "Harmer és Abbott kétszer A-t, kétszer B-t játszik, és így tovább: elkezdenek nyerni. A 3. ábrájuk az [a, b] sorrendeket mutatja ε = 0,005 mellett 100 játszmán át, 50 000 futás átlagában; a [2,2] vonal 1,37-nél ér véget.",
+            "why": "A 100 kör utáni, pontosan számolt várt tőkét ellenőrzi a leolvasott szimuláció ellen: 1,39 szemben 1,37-tel. Egy tized megengedett: 50 000 futásuk három standard hibája és a leolvasás."
+          },
+          "critical": {
+            "title": "A kétszer A, kétszer B ε = 0,012-ig nyer",
+            "setting": "A A B B, ε = 0,012, 100 kör: épp még nyereségben.",
+            "reads": "Ahogy ε nő, a nyereség csökken, amíg el nem ér egy kritikus értéket, körülbelül 0,012-t (a 3. ábra betétje), amelynél a játékok váltogatása már nem ad várható nyereséget. A betét a 100. játszma utáni eredményt mutatja.",
+            "why": "Azt az ε-t ellenőrzi, amelynél a 100 kör utáni várt tőke nulla, felezéssel keresve: 0,01206 szemben a „körülbelül 0,012”-vel. 5 % megengedett, a beosztások távolságának tizede."
+          }
+        }
+      },
+      "symbols": {
+        "parrondo_pi0": "a hárommal osztható tőkén, a rossz érmével játszott körök része",
+        "parrondo_pi12": "az 1 és a 2 maradéknál játszott körök része",
+        "parrondo_p12": "a rossz és a jó érme nyerési esélye",
+        "parrondo_pi0mix": "a hárommal osztható tőkén játszott körök része, ha egy érme választja a játékot",
+        "parrondo_pmix": "nyerési esély a 0 maradéknál és a többinél, ha egy érme választja a játékot",
+        "parrondo_M": "osztó, amely szerint a B játék az érméjét választja",
+        "parrondo_eps": "minden érme hátránya",
+        "parrondo_mu": "nyereség körönként hosszú távon",
+        "parrondo_X100": "átlagos tőke 100 kör után, nulláról",
+        "parrondo_epsc": "hátrány, amelynél a sorrend már nem nyer"
+      }
+    }
+  }
+}

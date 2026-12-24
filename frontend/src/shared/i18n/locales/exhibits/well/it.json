@@ -1,0 +1,108 @@
+{
+  "experiments": {
+    "well": {
+      "at": {
+        "funnel": "Un ampio imbuto, quasi piatto sul bordo e sempre più ripido verso il centro. Una pallina lanciata dal bordo gira a lungo attorno al buco centrale.",
+        "faster": "A ogni giro scende e accelera, alla fine in un vortice, finché non ci cade dentro."
+      },
+      "view_top": "L'imbuto dall'alto: curve di livello ogni 2 cm, il buco, la pallina e la sua traccia",
+      "view_side": "L'imbuto in sezione visto di lato, con la pallina alla sua altezza",
+      "play": {
+        "title": "Lanciare e lasciar girare",
+        "hint": "«Cerchio» lancia la pallina esattamente alla velocità che la terrebbe su un cerchio senza attrito. Con l'attrito scende giro dopo giro; il grafico confronta ogni giro con Keplero.",
+        "launch": "Lanciare",
+        "circle": "Cerchio",
+        "push": "Velocità del lancio",
+        "aim": "Direzione",
+        "aim_hint": "Rispetto alla direzione del bordo, positiva verso il buco.",
+        "resistance": "Resistenza al rotolamento",
+        "resistance_hint": "La frazione della spinta della parete che frena la pallina. 0 significa: nessun attrito.",
+        "laps": "Giri",
+        "last_lap": "Ultimo giro",
+        "distance": "Distanza dal centro",
+        "speed_now": "Velocità",
+        "dropped": "Caduta nel buco dopo {{t}} s e {{laps}} giri.",
+        "out": "Uscita oltre il bordo: lanciata troppo veloce o troppo verso l'esterno."
+      },
+      "chart": {
+        "lap": "Giro della pallina",
+        "kepler": "Cerchio secondo Keplero",
+        "period": "Durata del giro",
+        "radius": "Distanza media del giro",
+        "caption": "Ogni giro della pallina accanto alla durata del giro di un cerchio a quella distanza"
+      },
+      "model": {
+        "intro": "La pallina rotola sulla parete dell'imbuto. Come per un pianeta, conta quanto forte la attira il centro – qui, la pendenza della parete.",
+        "wall": "La parete dell'imbuto: più vicino al centro, più profonda, e la sua pendenza diminuisce verso l'esterno come 1/r².",
+        "circle": "Su un cerchio la pendenza fornisce la forza verso il centro – come 1/r², come la gravità del Sole. Il 5/7 viene dal rotolamento: una parte di ogni spinta fa girare la pallina.",
+        "kepler": "Ne segue la terza legge di Keplero: il quadrato della durata del giro cresce con il cubo della distanza.",
+        "resistance": "La resistenza al rotolamento frena la pallina con una piccola parte della forza con cui la parete la spinge."
+      },
+      "symbols": {
+        "z": "l'altezza della parete, misurata dall'altezza a cui si avvicina verso l'esterno",
+        "r": "la distanza dal centro",
+        "k": "la forma dell'imbuto",
+        "v": "la velocità della pallina",
+        "g": "l'accelerazione di gravità",
+        "t": "la durata del giro",
+        "f": "la forza frenante",
+        "c": "la resistenza al rotolamento",
+        "n": "la forza con cui la parete spinge la pallina"
+      },
+      "sweet": {
+        "kepler": "Più in basso, più veloce – come Mercurio rispetto a Nettuno. All'inizio, dodici volte più lontano dal centro del bordo del buco, un giro dura 5,1 s; al buco solo 0,12 s, 42 volte meno. È la terza legge di Keplero, e l'imbuto la rispetta perché la sua pendenza diminuisce verso l'esterno come la gravità del Sole: ogni giro della pallina coincide con la durata del suo cerchio entro il 3 %.",
+        "faster": "L'attrito frena la pallina – eppure accelera. Perde energia, scende su un cerchio più basso, e lì la velocità del cerchio è maggiore. Dal cerchio iniziale cade nel buco dopo 46 s e 75 giri, 42 dei quali negli ultimi 10 secondi, alla fine a più del triplo della velocità iniziale. Anche un satellite frenato dall'aria rarefatta scende e accelera.",
+        "rosette": "Qui il confronto finisce. Senza attrito e lanciata non esattamente in cerchio – a 0,30 m/s invece di 0,44 m/s – la traiettoria non si chiude in un'ellisse come quella di un pianeta: il suo punto più vicino al centro avanza di 40° a ogni giro. La parete ripida e la sua curvatura dicono la loro."
+      },
+      "computed": {
+        "system": "La pallina rotola senza strisciare; la sua rotazione conta come 2/5 di inerzia in più, così ogni spinta lungo la parete la muove per 5/7. Le equazioni del moto sulla superficie, in distanza e angolo, sono risolte con Runge–Kutta a passi di un millisecondo. La resistenza al rotolamento agisce contro tutta la spinta della parete, anche contro la parte che tiene la pallina sulla sua traiettoria curva. Il test verifica energia e momento angolare senza attrito, il cerchio e il tempo fino al buco rispetto a un calcolo indipendente dall'energia dei cerchi.",
+        "left_out": "Tralasciati: la rotazione della pallina attorno alla normale alla parete, le sue dimensioni rispetto alla curvatura della parete, l'aria. Una moneta, che rotola sul bordo e si inclina, è un altro problema."
+      }
+    },
+    "checks": {
+      "cases": {
+        "well": {
+          "kepler_period": {
+            "title": "La terza legge di Keplero nell'imbuto",
+            "setting": "Senza resistenza al rotolamento, lanciata a 36 cm con la velocità del cerchio, 0,4411 m/s («Cerchio»); misurato il primo giro.",
+            "reads": "Sul cerchio la pendenza della parete tira la pallina verso il centro con (5/7)·g·k/r²: un inverso del quadrato, come la gravità di una stella. Per questo vale la legge di Keplero T² = 4π²r³/(GM), con (5/7)·g·k al posto di GM.",
+            "why": "Verifica il moto verso il centro e la quota di 5/7 della pallina che rotola: 5,127873 s per il giro. Scivolando, senza il 5/7, sarebbe più veloce.",
+            "step": "La prima fonte dà la legge di Keplero per un'attrazione di GM/r² per chilogrammo. La seconda dà che una pallina piena che rotola su un pendio sente solo g·sin α/(1 + 2/5), i 5/7 dello scivolamento, con il momento d'inerzia 2/5·m·r² della pallina piena preso dalla terza. Sul cerchio questa parte tiene la pallina: (v²/r)·cos α = (5/7)·g·sin α, e con tan α = k/r² ciò dà v²/r = (5/7)·g·k/r²."
+          },
+          "equal_areas": {
+            "title": "Aree uguali in tempi uguali",
+            "setting": "Senza resistenza al rotolamento, lanciata a 36 cm lungo il bordo a 0,30 m/s, più lenta del cerchio; letto dopo 20 s.",
+            "reads": "La parete spinge nel piano che passa per l'asse, la gravità tira verso il basso: nulla fa girare la pallina attorno all'asse. Così r²·φ̇ resta uguale: il doppio dell'area che la linea verso il centro spazza in un secondo.",
+            "why": "Verifica l'equazione del giro attorno al centro, su una rosetta che si spinge molto verso l'interno e poi di nuovo fuori: dopo 20 s sono 0,108 m²/s, a meno di 10⁻¹⁰, come al lancio, 0,36 m per 0,30 m/s.",
+            "step": "La fonte ricava la seconda legge di Keplero dalla conservazione del momento angolare. Qui è il momento angolare attorno all'asse, con la rotazione della pallina che rotola, (7/5)·r²·φ̇ per chilogrammo; il fattore 7/5 resta fisso, quindi r²·φ̇ si conserva."
+          },
+          "energy": {
+            "title": "L'energia si conserva",
+            "setting": "Come sopra: senza resistenza al rotolamento, lanciata a 36 cm a 0,30 m/s; dopo 20 s, 20.000 passi.",
+            "reads": "Senza perdite la somma di moto, rotazione e altezza resta la stessa; la rotazione della pallina piena porta i 2/5 di ciò che porta il moto.",
+            "why": "Verifica il ciclo dei passi temporali lungo una rosetta che a ogni giro ruota un po' più avanti: −0,209407 J/kg al lancio e dopo 20 s, uguali a meno di 10⁻¹⁰."
+          },
+          "brake": {
+            "title": "Quanto costa la resistenza al rotolamento",
+            "setting": "Resistenza al rotolamento 0,002 come sulla pagina, lanciata a 36 cm sul cerchio; letto sul primo passo.",
+            "reads": "La resistenza al rotolamento frena con C·N contro il moto; ciò costa C·N·v al secondo. N, la spinta della parete, è la parte del peso perpendicolare alla parete più ciò che tiene la pallina sul suo cerchio.",
+            "why": "Verifica il freno e la spinta della parete da cui deriva: 8,6625 mW per chilogrammo. Già nel primo millisecondo la pallina rallenta un poco, e il freno con essa; e sotto 1 mm/s la pagina attenua la resistenza fino ad annullarla: insieme, uno scarto di 2 · 10⁻⁵.",
+            "step": "La prima fonte dà la resistenza al rotolamento C·N. La seconda tratta la curva sopraelevata: N·sin θ = mv²/r e N·cos θ = mg. Sommate perpendicolarmente alla parete danno N = mg·cos α + (mv²/r)·sin α; l'aderenza della pallina che rotola giace nel piano della parete e non contribuisce perpendicolarmente a essa."
+          }
+        }
+      },
+      "symbols": {
+        "T_lap": "durata di un giro",
+        "r_well": "distanza della pallina dal centro",
+        "GM": "intensità dell'attrazione di una stella: la costante di gravitazione per la sua massa",
+        "k_funnel": "forma dell'imbuto: la parete sta a z = −k/r",
+        "phidot": "velocità angolare attorno al centro",
+        "r0_well": "distanza al lancio",
+        "v0_push": "velocità del lancio",
+        "P_loss": "perdita al secondo",
+        "C_rr": "resistenza al rotolamento: la frazione della spinta della parete che frena",
+        "alpha_wall": "pendenza della parete"
+      }
+    }
+  }
+}

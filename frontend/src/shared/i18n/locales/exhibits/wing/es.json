@@ -1,0 +1,168 @@
+{
+  "experiments": {
+    "wing": {
+      "at": {
+        "dust": "Un ala está en el viento, vista de lado. Delante se suelta polvo, siempre una fila entera a la vez. En el ala cada fila se parte en dos: una parte pasa por arriba, la otra por abajo.",
+        "story": "A menudo se oye esta explicación: por arriba el camino es más largo, las dos partes tienen que llegar atrás a la vez, luego el aire de arriba va más rápido. Más rápido va de verdad. Pero fíjese en las filas detrás del ala: las dos partes no llegan a la vez.",
+        "try": "Incline el ala, cúrvela, conviértala en una tabla plana. Busque una posición en la que no sostenga nada y vuelva a mirar allí las filas. Solo con el ala sin curvar llegan del todo a la vez; con la curvada queda una diferencia, algo más de 1 cm en la del comienzo."
+      },
+      "view_scene": "Un ala en el viento vista de lado, con filas de polvo que se parten en ella",
+      "view_chart": "El coeficiente de sustentación según el ángulo: en el modelo, en el túnel de viento y según la historia",
+      "view_trick": "Tres alas y lo que sostiene cada una, en el modelo y según la historia",
+      "play": {
+        "title": "Poner el ala en el viento",
+        "hint": "Ajuste el ángulo, la curvatura, el grosor y el viento. La flecha indica lo que sostiene el ala; detrás, un trazo une los dos granos que pasaron más cerca de ella.",
+        "bent": "Curvada",
+        "plate": "Tabla",
+        "turned": "Invertida",
+        "caption": "El aire viene de la izquierda, mostrado {{slower}} veces más lento. Cada fila de polvo parte como una línea recta. El trazo detrás del ala: así de separados han quedado los dos granos más cercanos.",
+        "angle": "Ángulo de ataque",
+        "angle_hint": "Entre el viento y la línea del borde delantero al trasero. Positivo significa morro arriba.",
+        "bend": "Curvatura",
+        "bend_hint": "Cuánto se eleva la línea media sobre la recta, en porcentaje de la cuerda del ala. Negativo: curvada hacia abajo.",
+        "thickness": "Grosor",
+        "thickness_hint": "En porcentaje de la cuerda del ala. Con 0 es una chapa fina.",
+        "speed": "Viento",
+        "speed_hint": "Tan rápido como vuela el avión por el aire. 30 m/s son 108 km/h.",
+        "carries_tile": "El ala sostiene",
+        "story_tile": "Según la historia sostendría",
+        "lead_tile": "El aire de arriba llega antes por",
+        "way_tile": "Camino de arriba más largo en",
+        "cl_tile": "Coeficiente de sustentación",
+        "down_tile": "El aire de detrás baja",
+        "status": {
+          "nothing": "Así el ala no sostiene nada.",
+          "carries": "Cada metro cuadrado de ala sostiene {{kg}} kg.",
+          "presses": "El ala empuja hacia abajo, con {{kg}} kg por metro cuadrado.",
+          "together": "El aire de arriba y el de abajo llegan atrás casi a la vez.",
+          "above": "El aire de arriba llega atrás {{ms}} ms antes; en ese tiempo el viento avanza {{cm}} cm.",
+          "below": "Aquí el aire de abajo llega atrás {{ms}} ms antes; en ese tiempo el viento avanza {{cm}} cm.",
+          "strained": "Un ala de verdad podría haber entrado ya en pérdida: el aire se desprende y sostiene menos."
+        }
+      },
+      "scene": {
+        "above": "Aire que pasa por arriba",
+        "below": "Aire que pasa por abajo",
+        "wind": "Viento {{speed}} m/s →"
+      },
+      "chart": {
+        "model": "Esta ala en el modelo",
+        "tunnel": "Ala sin curvar, grosor 12 %, en el túnel",
+        "story": "Según la historia",
+        "axis": "Coeficiente de sustentación según el ángulo de ataque",
+        "caption": "El punto grande es su ala. El modelo sigue subiendo; el ala del túnel de viento (NACA 0012, siempre la misma) pierde de golpe buena parte de su sustentación más allá de 17°."
+      },
+      "trick": {
+        "caption": "Con 30 m/s de viento, por metro cuadrado de ala: la historia del camino más largo deja a cada una de las tres sostener demasiado poco.",
+        "bent": "Curvada, 6°: arriba {{more}} % más largo",
+        "plate": "Tabla plana, 5°: arriba {{more}} % más largo",
+        "turned": "Del revés, 8°: arriba {{more}} % más largo",
+        "story": "según la historia",
+        "wing": "en la corriente"
+      },
+      "model": {
+        "intro": "Un avión se mantiene arriba porque su ala desvía el aire hacia abajo y este, a cambio, la empuja hacia arriba. Cómo la rodea el aire se puede calcular con una maña. Alrededor de un círculo la corriente se conoce desde hace mucho. Una transformación que lleva el nombre de Nikolái Zhukovski convierte el círculo en un ala de borde trasero afilado, y una corriente en la otra.",
+        "map": "A cada punto fuera del círculo le corresponde un punto fuera del ala. Si se desplaza el círculo, el ala se hace más gruesa o más curva.",
+        "edge": "El aire también puede girar alrededor del círculo, y el cálculo por sí solo no dice con qué fuerza. Lo decide el borde trasero. El aire de verdad es un poco viscoso y no logra doblar el borde afilado; abandona allí el ala suavemente. Esta regla se llama condición de Kutta. Solo permite una única intensidad del giro, la circulación.",
+        "kutta": "La circulación crece con el viento, con el tamaño del ala y con el ángulo. Un ala curva ya tiene algo estando horizontal; por eso aparece β en la fórmula.",
+        "lift": "De la circulación se sigue la sustentación: densidad del aire por viento por circulación, por cada metro de envergadura (teorema de Kutta y Zhukovski). El coeficiente de sustentación dice lo mismo sin unidad, para poder comparar alas.",
+        "numbers": "El ala con la que empieza la página está a 6° en un viento de 30 m/s, tiene un metro de cuerda, una curvatura del 4 % y un grosor del 12 %. En el modelo cada metro cuadrado sostiene 68 kg. El aire de arriba llega al borde trasero 14,6 ms antes que el de abajo; en ese tiempo el viento avanza 44 cm. Más atrás el de abajo tampoco lo alcanza.",
+        "down": "Que la presión sea menor arriba que abajo y que el aire se desvíe hacia abajo son dos caras de lo mismo. Si en paredes altas imaginarias, delante y detrás del ala, se suma cuánto impulso hacia arriba o hacia abajo trae y se lleva el aire, sale la sustentación: delante del ala sube un poco, detrás baja. A una cuerda por detrás del borde todavía baja aquí 3,4°.",
+        "story": "¿Y la historia del camino más largo? Si las dos partes tuvieran que llegar a la vez, el aire de arriba iría más rápido justo en la proporción de los caminos. Si se supone además que por el camino más corto va tan rápido como el viento, con la presión de Bernoulli resulta un coeficiente de sustentación. En el ala de la página el camino de arriba es un 6 % más largo; eso sostendría solo 7 kg por metro cuadrado, una décima parte.",
+        "lead": "Cuánto antes llega el aire de arriba depende de la propia sustentación. En un ala fina con ángulo pequeño, la ventaja, medida como camino del viento, es media cuerda por el coeficiente de sustentación. Un ala así, si sostiene, no puede, pues, hacer que las dos partes lleguen a la vez. Un ala muy curvada, cerca de la posición sin sustentación, no cumple esto: curvada un 8 % hacia abajo, a 9° aún sostiene 5 kg por metro cuadrado, y el aire de abajo va 2,7 cm por delante. La fórmula está deducida; para el ala de la página, más gruesa, daría 61 cm en vez de 44.",
+        "planes": "¿Basta eso para un avión? A plena carga, uno pequeño como el Piper Warrior pone 70 kg sobre cada metro cuadrado de ala; un Boeing 737-400, 690 kg; un Airbus A321XLR, 825 kg. La sustentación crece con el cuadrado del viento: a 100 m/s, es decir 360 km/h, la misma ala sostiene en el modelo 758 kg.",
+        "real": "Un ala de verdad sostiene menos que este modelo. En el túnel de viento, una sin curvar y con un grosor del 12 % tenía a 10° un coeficiente de sustentación de 1,07; el modelo da un 13 % más. Sobre todo, el modelo no conoce la entrada en pérdida: el ala del túnel sostenía el máximo a algo más de 17°, y a 18° había perdido el 38 %. En otras alas ocurre a menudo ya entre 10° y 15°."
+      },
+      "computed": {
+        "system": "El polvo se arrastra en el plano del círculo, donde la corriente tiene una fórmula sencilla, y solo para el dibujo se traslada al ala.",
+        "dust": "La velocidad de un grano de polvo. Se compone del viento, del giro alrededor del círculo y de lo que el círculo aparta. La raya sobre W refleja la dirección en el eje horizontal; el denominador convierte del plano del círculo al del ala.",
+        "solved": "Se resuelve con el método de Runge-Kutta de cuarto orden, con pasos más cortos cerca del borde delantero y del trasero. Para la ventaja salen dos granos a la vez, uno junto al otro, una milésima de la cuerda por encima y por debajo de la línea en la que se divide el aire. Justo sobre el ala, un grano se quedaría parado en el borde delantero.",
+        "left_out": "Se omiten el rozamiento y, con él, la resistencia del aire y la entrada en pérdida, las puntas del ala (es infinitamente larga hacia los lados) y la compresión del aire. El aire tiene 1,225 kg por metro cúbico, como en el suelo a 15 °C; a gran altura es más ligero."
+      },
+      "sweet": {
+        "trick": "Una tabla plana acaba con la historia. Por arriba y por abajo mide prácticamente lo mismo, y sin embargo en el modelo, a 5° y con 30 m/s de viento, sostiene 31 kg por metro cuadrado; la historia le deja 2. Incluso un ala curva puesta del revés sostiene si se inclina lo bastante: a 8° son 26 kg.",
+        "cause": "El final de la historia es correcto: donde el aire va más rápido, la presión es menor. Así mantiene también su bola en el chorro el elefante de Bernoulli de este sitio. Lo falso es el motivo. Nada obliga a dos granos separados a reencontrarse atrás. El aire de arriba va más rápido de lo que pide la historia, y por eso llega primero."
+      },
+      "symbols": {
+        "z": "punto junto al ala, como número complejo (dos coordenadas en una; en una longitud para la que el círculo pasa por 1)",
+        "zeta": "el punto correspondiente junto al círculo",
+        "Gamma": "circulación: con qué fuerza gira el aire alrededor del ala",
+        "V": "velocidad del viento",
+        "R": "radio del círculo",
+        "alpha": "ángulo de ataque",
+        "beta": "ángulo que añade la curvatura: cuánto habría que bajar el morro para que el ala no sostenga nada",
+        "L": "sustentación por metro de envergadura",
+        "rho": "densidad del aire",
+        "cl": "coeficiente de sustentación",
+        "c": "cuerda del ala, del borde delantero al trasero",
+        "cs": "coeficiente de sustentación según la historia, si el camino de arriba es el más largo",
+        "so": "camino del aire por arriba, desde donde se divide hasta el borde trasero",
+        "su": "camino del aire por abajo, igualmente",
+        "dt": "ventaja del aire de arriba en el borde trasero",
+        "t": "tiempo",
+        "W": "velocidad del aire en el plano del círculo, como número complejo",
+        "mu": "centro del círculo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "wing": {
+          "plate": {
+            "title": "Tabla plana a 5°: coeficiente 0,548",
+            "setting": "Grosor y curvatura 0, ángulo 5°, viento 30 m/s.",
+            "reads": "La teoría del ala fina: sin curvatura y con envergadura infinita, el coeficiente de sustentación es 2π por el ángulo en radianes.",
+            "why": "Comprueba la sustentación del ala más sencilla. A mano: 2π · 0,0873 = 0,5483. La página usa el seno y obtiene un 0,13 % menos."
+          },
+          "circulation": {
+            "title": "Circulación del ala curva: 18,2 m²/s",
+            "setting": "El ala con la que empieza la página: 6°, curvatura 4 %, grosor 12 %, 30 m/s.",
+            "reads": "Para el perfil de Zhukovski, la condición de Kutta solo permite esta circulación; depende del radio del círculo y de la altura de su centro.",
+            "why": "Comprueba a la vez el grosor, la curvatura y la condición de Kutta, con un círculo construido a mano y convertido a una cuerda de un metro."
+          },
+          "pressure": {
+            "title": "La presión de todo el contorno levanta lo mismo: 1,213",
+            "setting": "El ala con la que empieza la página.",
+            "reads": "La NASA escribe: si se conoce la velocidad, se obtiene la presión y de ella la fuerza.",
+            "why": "Comprueba la sustentación por un segundo camino que no usa la circulación como fórmula de la fuerza. Ambos coinciden en ocho cifras.",
+            "step": "Bernoulli: la presión, dividida por ½ρV², supera en 1 − (v/V)² a la del viento. En 20 000 trozos cortos del contorno se multiplica por su longitud en la dirección del viento y se suma."
+          },
+          "lead": {
+            "title": "A 2° el aire de arriba llega 11 cm antes",
+            "setting": "Tabla plana de un metro de cuerda, ángulo 2°, viento 30 m/s.",
+            "reads": "La NASA escribe: el aire de arriba es mucho más rápido de lo que predice la teoría del camino más largo, y sus partículas llegan al borde trasero antes que las de abajo.",
+            "why": "Comprueba con una fórmula la ventaja que la página mide con dos granos de polvo. A la vez sería 0 cm. A mano: 100 cm · π · sen 2° = 10,96 cm; la página mide 10,93.",
+            "step": "Arriba el aire es más rápido que el viento en la misma medida en que abajo es más lento. La diferencia, sumada a lo largo de la tabla, es la circulación Γ. Con ángulo pequeño la diferencia de tiempo es, pues, Γ/V², y por V, Γ/V."
+          },
+          "warrior": {
+            "title": "Un Piper Warrior: 69,7 kg por metro cuadrado",
+            "setting": "Tabla plana a 5° con viento de 45,1 m/s.",
+            "reads": "Wikipedia: un Piper Warrior pesa 1055 kg a plena carga y tiene 15,14 m² de ala. En vuelo estable, sustentación y peso son iguales; de ahí sale la velocidad necesaria.",
+            "why": "Comprueba el paso del coeficiente de sustentación a kilogramos con un avión real. Que su ala sea una tabla plana se supone solo para el cálculo."
+          },
+          "tunnel": {
+            "title": "En el túnel de viento a 10,12°: 1,07 en vez de 1,21",
+            "setting": "Sin curvatura, grosor 12 %, ángulo 10,12°, viento 30 m/s.",
+            "reads": "Medición de la NASA en un NACA 0012, un ala sin curvar con un grosor del 12 %. Wikipedia: los cálculos sin rozamiento pueden errar la sustentación, por debajo de la pérdida, en un 10 a 20 %.",
+            "why": "Comprueba cuánto dista el modelo de la realidad: un 13 % de más, sin rozamiento y con una forma algo distinta del mismo grosor. Se admite el 20 %."
+          }
+        }
+      },
+      "symbols": {
+        "wing_mu": "altura del centro del círculo sobre el eje",
+        "wing_v": "velocidad del aire en el contorno del ala",
+        "wing_x": "lugar en el contorno, medido en la dirección del viento",
+        "wing_m": "masa del avión",
+        "wing_A": "superficie de las alas",
+        "wing_g": "aceleración de la gravedad",
+        "wing_cl": "coeficiente de sustentación",
+        "wing_alpha": "ángulo de ataque",
+        "wing_gamma": "circulación: con qué fuerza gira el aire alrededor del ala",
+        "wing_V": "velocidad del viento",
+        "wing_R": "radio del círculo",
+        "wing_c": "cuerda del ala, del borde delantero al trasero",
+        "wing_dt": "ventaja del aire de arriba en el borde trasero",
+        "wing_rho": "densidad del aire"
+      }
+    }
+  }
+}

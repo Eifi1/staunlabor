@@ -1,0 +1,185 @@
+{
+  "experiments": {
+    "vortex": {
+      "at": {
+        "tank": "De l’eau coule dans une cuve plate, traversée par une tige ronde. De fines traînées dans l’eau montrent comment elle contourne la tige et continue derrière elle.",
+        "rod": "Lentement, l’eau se referme derrière la tige. Un peu plus vite, deux tourbillons tournant en sens inverse restent immobiles derrière elle. Plus vite encore, ils se détachent tour à tour à gauche et à droite et s’éloignent en deux rangées décalées : une allée de tourbillons.",
+        "why": "La fréquence à laquelle un tourbillon se détache dépend presque seulement de la vitesse et de l’épaisseur de la tige. Les mêmes tourbillons font chanter les fils dans le vent et se dessinent dans les nuages derrière les îles."
+      },
+      "view": {
+        "speed": "U = {{u}} cm/s",
+        "rod": "D = {{d}} cm",
+        "label_attached": "La cuve vue de dessus à Re = {{re}} : l’eau se referme derrière la tige.",
+        "label_eddies": "La cuve vue de dessus à Re = {{re}} : deux tourbillons immobiles de {{length}} cm derrière la tige.",
+        "label_stable": "La cuve vue de dessus à Re = {{re}} : des tourbillons se détachent tour à tour et s’éloignent en deux rangées.",
+        "label_transition": "La cuve vue de dessus à Re = {{re}} : des tourbillons se détachent tour à tour et s’éloignent en deux rangées.",
+        "label_irregular": "La cuve vue de dessus à Re = {{re}} : des tourbillons se détachent tour à tour et s’éloignent en deux rangées."
+      },
+      "play": {
+        "title": "La tige dans le courant",
+        "hint": "Réglez le courant et l’épaisseur de la tige, ou prenez de l’huile au lieu de l’eau. Comptez les tourbillons qui s’éloignent d’un côté et lisez le temps à côté ; « Recompter » recommence. « Au seuil » règle le courant exactement là où se détachent les premiers tourbillons.",
+        "to_onset": "Au seuil",
+        "count_again": "Recompter",
+        "liquid": "Liquide",
+        "liquids": {
+          "water": "Eau",
+          "oil": "Huile de tournesol"
+        },
+        "liquid_in": {
+          "water": "dans l’eau",
+          "oil": "dans l’huile de tournesol"
+        },
+        "speed": "Courant",
+        "speed_hint": "Le repère montre à partir de quelle vitesse cette tige détache des tourbillons dans ce liquide : à Re = 47.",
+        "diameter": "Épaisseur de la tige",
+        "diameter_hint": "La page commence avec 2 cm (le repère).",
+        "caption": "La cuve vue de dessus, l’eau arrive par la gauche. Derrière la tige, les tourbillons immobiles ou l’allée de tourbillons, ceux des deux côtés en deux couleurs, chaque spirale dans le sens de rotation de son tourbillon. Dessiné en épaisseurs de tige : une tige fine paraît aussi grande qu’une épaisse.",
+        "status": {
+          "attached": "Re = {{re}} : l’eau se referme derrière la tige ; des tourbillons immobiles ne se forment qu’à partir de Re = {{separation}}.",
+          "eddies": "Re = {{re}} : deux tourbillons tournant en sens inverse restent derrière la tige, longs de {{length}} épaisseurs de tige. Ils se détacheraient {{liquid}} à partir de {{onset}} cm/s.",
+          "stable": "Re = {{re}} : les tourbillons se détachent tour à tour des deux côtés et s’éloignent en deux rangées, lisses et réguliers (le domaine stable de Roshko).",
+          "transition": "Re = {{re}} : les tourbillons se détachent tour à tour ; entre Re = 150 et 300 l’allée devient agitée (la transition de Roshko).",
+          "irregular": "Re = {{re}} : les tourbillons se détachent tour à tour, déjà turbulents en eux-mêmes ; l’allée demeure (le domaine irrégulier de Roshko)."
+        }
+      },
+      "figures": {
+        "re": "Nombre de Reynolds Re",
+        "above": "Tourbillons en haut",
+        "below": "Tourbillons en bas",
+        "since": "Comptés depuis",
+        "eddies": "Longueur des tourbillons",
+        "street": "L’allée avance à",
+        "f": "Fréquence de détachement f",
+        "period": "Période",
+        "st": "Nombre de Strouhal St",
+        "lambda": "Écart dans une rangée λ",
+        "h": "Écart des rangées h",
+        "gamma": "Circulation Γ"
+      },
+      "answer": {
+        "sheds": "Chaque côté détache un tourbillon {{f}} fois par seconde, toutes les {{period}} s ; en comptant les deux côtés, un toutes les {{half}} s. Le nombre de Strouhal vaut {{st}} : f = St·U/D.",
+        "none": "Rien ne se détache ici : le courant devrait passer cette tige {{liquid}} à {{onset}} cm/s au moins."
+      },
+      "chart": {
+        "roshko": "Roshko (la page)",
+        "quoted": "formule la plus citée",
+        "strouhal": "Nombre de Strouhal St",
+        "reynolds": "Nombre de Reynolds Re",
+        "here": "votre tige",
+        "caption": "Le nombre de Strouhal en fonction du nombre de Reynolds : les droites de Roshko, reliées en ligne droite entre 150 et 300, et en tirets la formule la plus souvent citée. Sous Re = 47, rien ne se détache."
+      },
+      "model": {
+        "intro": "Ce qui se passe derrière la tige tient à un seul nombre, le nombre de Reynolds : vitesse fois épaisseur, divisé par la viscosité du liquide. L’eau à 20 °C a 1,00 mm²/s, l’huile de tournesol non raffinée à 25 °C 53,5 mm²/s, 53 fois plus : la même tige dans le même courant a dans l’huile un nombre de Reynolds 53 fois plus petit.",
+        "reynolds": "Le nombre de Reynolds est la vitesse du courant fois le diamètre de la tige, divisé par la viscosité cinématique, qui est la viscosité dynamique divisée par la masse volumique.",
+        "eddies_intro": "Sous Re = 6,29 le courant se referme derrière la tige (Sen, Mittal et Biswas 2009). Au-dessus, il se décolle de la tige, et deux tourbillons tournant l’un contre l’autre restent derrière elle. Leur longueur croît comme Re ; la page la place sur la droite qui va de là jusqu’à 2,28 épaisseurs de tige à Re = 40, le calcul de Linnick et Fasel.",
+        "eddies": "La longueur des tourbillons immobiles, mesurée depuis l’arrière de la tige, croît régulièrement avec le nombre de Reynolds jusqu’à ce qu’ils se détachent à Re_c = 47 : 0,93 épaisseur de tige à Re = 20, comme Coutanceau et Bouard l’ont mesurée, 2,75 juste avant le seuil.",
+        "street_intro": "À partir de Re ≈ 47 les tourbillons ne restent plus immobiles (Jackson 1987 ; Provansal, Mathis et Boyer 1987) : ils se détachent tour à tour, d’abord d’un côté, puis de l’autre, et s’éloignent. À quelle fréquence, le nombre de Strouhal le dit.",
+        "strouhal": "Chaque côté détache f tourbillons par seconde : le nombre de Strouhal fois la vitesse divisée par l’épaisseur. Si St était fixe, un courant deux fois plus rapide en détacherait deux fois plus souvent, une tige deux fois plus épaisse deux fois moins.",
+        "roshko": "Les droites de Roshko (NACA Report 1191, 1954), tirées de mesures derrière des fils en soufflerie : dans le domaine stable jusqu’à Re = 150, St monte vite ; dans le domaine irrégulier à partir de 300, à peine. Entre les deux, Roshko dit le nombre de Strouhal « instable » ; la page y relie ses deux droites en ligne droite. Cela donne 0,116 au seuil, 0,182 à 150, 0,203 à 300 et 0,212 à 10 000, où s’arrêtent ses mesures et la page aussi.",
+        "karman_intro": "Les tourbillons des deux côtés tournent en sens contraires. Von Kármán a montré en 1911 que deux rangées de tels tourbillons ponctuels ne restent stables que décalées d’un demi-écart et avec des distances dans un rapport précis. Une telle allée recule par rapport à l’eau.",
+        "karman": "Les rangées sont à h l’une de l’autre, les tourbillons d’une rangée à λ ; l’allée n’est stable que pour h/λ = 0,281 (Lamb, §156). Elle recule alors par rapport à l’eau à V = Γ/(2√2·λ), Γ la circulation d’un tourbillon.",
+        "page_street": "Kim et Wu ont mesuré derrière des tiges rondes que l’allée passe la tige à 0,81 fois le courant, presque pareil à tout nombre de Reynolds. Les tourbillons d’une rangée sont alors à λ = u_s/f, et l’allée de Kármán a besoin de la circulation Γ = 2√2·λ·(U − u_s) pour reculer d’autant (déduit).",
+        "numbers": "Au départ, une tige de 2 cm d’épaisseur dans de l’eau à 5 cm/s : Re = 997, St = 0,209, f = 0,523 Hz. Chaque côté détache un tourbillon toutes les 1,91 s ; en comptant les deux côtés, un toutes les 0,96 s. L’allée s’éloigne à 4,05 cm/s, les tourbillons d’une rangée à 7,74 cm (3,87 épaisseurs de tige), les rangées à 2,17 cm ; chaque tourbillon tourne avec 20,8 cm²/s. La même tige détache des tourbillons dans l’eau dès 2,36 mm/s, dans l’huile seulement dès 12,57 cm/s ; dans l’huile à 5 cm/s (Re = 18,7) deux tourbillons de 0,84 épaisseur de tige restent derrière elle, et à 20 cm/s (Re = 74,8) elle en détache 1,52 par seconde."
+      },
+      "computed": {
+        "system": "Tout est calculé en forme fermée, sans pas de temps : le nombre de Reynolds, le domaine, la longueur des tourbillons immobiles, le nombre de Strouhal de Roshko et les mesures de l’allée. Seule la phase du détachement bouge. Elle compte les périodes depuis le départ et croît à chaque image de f fois le temps écoulé, de sorte qu’à une nouvelle vitesse l’allée continue là où elle est.",
+        "phase": "Le tourbillon k se détache à la phase k/2, un k pair du côté du haut, un impair en bas, à x₀ = 1,5 épaisseur de tige derrière le milieu de la tige, et avance de λ par période ; les rangées sont à h.",
+        "count": "Le comptage retient les tourbillons qui ont quitté le point de détachement depuis « Recompter » : en haut à chaque période entière, en bas une demi-période plus tard. Après cinq tourbillons en haut, la page montre d’elle-même la fréquence.",
+        "left_out": "Laissé de côté, et dit : comment les tourbillons se forment, la zone juste derrière la tige et sa longueur (les 1,5 épaisseur du dessin sont son propre choix) ; que les rangées s’élargissent en aval et que les tourbillons s’affaiblissent (Roshko : le rapport de Kármán ne vaut que près de la tige) ; la turbulence dans les tourbillons au-dessus de Re ≈ 300 ; le détachement oblique et tridimensionnel entre environ 180 et 260 ; les parois et le fond de la cuve ; la chute de la traînée bien au-dessus de 10 000."
+      },
+      "sweet": {
+        "trick": "Le nombre de Strouhal change à peine : de Re = 300 à 10 000, il reste entre 0,203 et 0,212. La tige détache donc une paire de tourbillons chaque fois que l’eau l’a dépassée d’un peu moins de cinq épaisseurs (4,78 à Re = 1000), quelles que soient sa vitesse et son épaisseur. Un courant deux fois plus rapide en détache un peu plus de deux fois plus souvent.",
+        "numbers": "Près du seuil seulement, il dépend davantage de la viscosité : 0,116 à Re = 47, 0,182 à 150. Comme la fréquence suit si fidèlement la vitesse, elle permet de mesurer un courant, comme Roshko lui-même l’a fait et comme le font aujourd’hui les débitmètres à vortex.",
+        "quoted": "La formule la plus souvent citée, St = 0,198·(1 − 19,7/Re), donne 0,194 au départ ; la droite de Roshko, avec laquelle la page calcule, est 7,8 % plus haut. Voilà l’écart entre les sources : pour les corps cylindriques, la Wikipédia allemande donne 0,18 à 0,22."
+      },
+      "symbols": {
+        "Re": "nombre de Reynolds",
+        "U": "vitesse du courant",
+        "D": "diamètre de la tige",
+        "nu": "viscosité cinématique",
+        "mu": "viscosité dynamique",
+        "rho": "masse volumique du liquide",
+        "L": "longueur des tourbillons immobiles",
+        "Res": "nombre de Reynolds à partir duquel le courant se décolle de la tige",
+        "Rec": "nombre de Reynolds à partir duquel les tourbillons se détachent",
+        "f": "tourbillons par seconde d’un côté",
+        "St": "nombre de Strouhal",
+        "h": "écart entre les deux rangées",
+        "lambda": "écart des tourbillons dans une rangée",
+        "V": "vitesse à laquelle l’allée recule par rapport à l’eau",
+        "Gamma": "circulation d’un tourbillon",
+        "us": "vitesse à laquelle l’allée passe la tige",
+        "c": "part du courant à laquelle l’allée avance",
+        "phi": "phase : périodes de détachement depuis le départ",
+        "k": "numéro d’un tourbillon",
+        "xy": "position du tourbillon k, depuis le milieu de la tige",
+        "x0": "endroit où un tourbillon se détache"
+      }
+    },
+    "checks": {
+      "cases": {
+        "vortex": {
+          "onset": {
+            "title": "Dès Re = 47 : dans l’huile dès 12,568 cm/s",
+            "setting": "Huile de tournesol, la tige de 2 cm d’épaisseur, le courant juste au seuil.",
+            "reads": "Le nombre de Reynolds est Re = U·L/ν avec ν = μ/ρ. Pour le sillage d’un cylindre circulaire, de longueur de référence son diamètre d, la limite inférieure à partir de laquelle des tourbillons se détachent est Re ≈ 47. Huile de tournesol non raffinée à 25 °C : masse volumique 918,8 kg/m³, viscosité 0,04914 kg/(m·s).",
+            "why": "Vérifie où la page fait commencer les tourbillons. À la main : ν = 0,04914/918,8 = 5,3483·10⁻⁵ m²/s, U = 47 · ν/0,02 m = 0,12568 m/s."
+          },
+          "eddies": {
+            "title": "Les tourbillons immobiles à Re = 20 : 0,93 épaisseur de tige",
+            "setting": "Huile de tournesol, la tige de 2 cm d’épaisseur, le courant assez rapide pour Re = 20.",
+            "reads": "Sen, Mittal et Biswas trouvent le décollement à partir de Re_s = 6,29 ; la longueur de la bulle croît comme Re. Le tableau de Feldman et Gulberg : à Re = 20, l/d = 0,93 mesuré (Coutanceau et Bouard) et 0,93 à 0,95 calculé ; à Re = 40, 2,13 à 2,35, Linnick et Fasel 2,28.",
+            "why": "Vérifie la droite de la page en un point par lequel elle n’a pas été tracée. Elle va de Re_s = 6,29 jusqu’à 2,28 à Re = 40 et donne à Re = 20 2,28 · 13,71/33,71 = 0,927, 0,3 % sous la mesure. Sont permis 3 % : c’est l’écart des cinq valeurs du tableau à Re = 20, plus le dernier chiffre de la mesure."
+          },
+          "stable": {
+            "title": "Le domaine stable de Roshko : 1,52 Hz dans l’huile",
+            "setting": "Huile de tournesol, la tige de 2 cm d’épaisseur, le courant à 20 cm/s : Re = 74,8.",
+            "reads": "Roshko écrit la fréquence de détachement n₁ (d’un côté du cylindre) comme nombre de Strouhal S = n₁d/U₀ ou comme F = n₁d²/ν. Dans le domaine stable, 50 < R < 150, la droite F = 0,212·R − 4,5 convient, ce qui correspond à S = 0,212·(1 − 21,2/R).",
+            "why": "Vérifie le nombre de Strouhal de la page sous l’autre forme de Roshko. À la main : R = 0,2 · 0,02/5,3483·10⁻⁵ = 74,79, F = 0,212 · 74,79 − 4,5 = 11,356, f = 11,356 · ν/d² = 1,5183 Hz ; la page calcule 1,5191 Hz. Est permis 10⁻³ : Roshko a arrondi, 0,212 · 21,2 = 4,494 et non 4,5."
+          },
+          "question": {
+            "title": "La question de la page : 0,523 Hz",
+            "setting": "Eau, la tige de 2 cm d’épaisseur, le courant à 5 cm/s, comme la page commence.",
+            "reads": "Le domaine irrégulier de Roshko, 300 < R < 2000 : F = 0,212·R − 2,7, ce qui correspond à S = 0,212·(1 − 12,7/R) ; prolongée jusqu’à R = 10 000, au plus 4 % à côté de sa meilleure droite. Eau à 20 °C : 1,0016 mPa·s et 0,9982071 g/cm³.",
+            "why": "Vérifie la réponse à la question de la page. À la main : ν = 1,0016·10⁻³/998,2071 = 1,0034·10⁻⁶ m²/s, R = 996,6, F = 0,212 · 996,6 − 2,7 = 208,58, f = 208,58 · ν/d² = 0,5232 Hz : un tourbillon de chaque côté toutes les 1,91 s. Est permis 10⁻³ comme plus haut (0,212 · 12,7 = 2,692 et non 2,7)."
+          },
+          "spread": {
+            "title": "La formule la plus citée : 0,194, la page 0,209",
+            "setting": "Comme la page commence : eau, la tige de 2 cm d’épaisseur, 5 cm/s, Re = 997.",
+            "reads": "Cette formule vaut en général pour 250 < Re_d < 200 000 : St = 0,198·(1 − 19,7/Re_d) avec St = f·d/U. La Wikipédia allemande : pour les corps cylindriques, Sr = 0,18–0,22 sur un large domaine de nombres de Reynolds.",
+            "why": "Montre l’écart entre les sources. À la main : 0,198 · (1 − 19,7/996,6) = 0,1941 ; la droite de Roshko, avec laquelle la page calcule, donne 0,2093, 7,8 % de plus. Sont permis 10 %, la dispersion des sources elles-mêmes : 0,18 à 0,22, un dixième de part et d’autre de 0,2."
+          },
+          "circulation": {
+            "title": "La circulation d’un tourbillon : 20,8 cm²/s",
+            "setting": "Comme la page commence : eau, la tige de 2 cm d’épaisseur, 5 cm/s.",
+            "reads": "Kim et Wu : l’allée de tourbillons avance à v_st = c·U, c ≈ 0,81 pour des tiges rondes, et sa fréquence est f = v_st/λ. Le modèle de tourbillons ponctuels de Kármán dit v_st/U = 1 − (κ/2Uλ)·tanh(πh/λ). Lamb : la double rangée décalée n’est stable que pour b/a = 0,281.",
+            "why": "Vérifie l’intensité des tourbillons que donne la page. À la main avec f = 0,52323 Hz : λ = 0,81 · 5/0,52323 = 7,740 cm, κ = 2 · 5 · 7,740 · 0,19/tanh(0,281π) = 20,78 cm²/s ; la page calcule 20,80 cm²/s. Est permis 2·10⁻³ : le 0,281 de Lamb est arrondi à trois chiffres, tanh(0,281π) = 0,70781 au lieu de 1/√2 = 0,70711.",
+            "step": "Les sources donnent la vitesse de l’allée de Kármán ; la page la résout pour la circulation. À l’écart stable, tanh(πh/λ) = 1/√2, donc κ = 2√2·λ·(U − v_st)."
+          }
+        }
+      },
+      "symbols": {
+        "vortex_Uc": "courant le plus lent où la tige détache des tourbillons",
+        "vortex_Rec": "nombre de Reynolds au seuil",
+        "vortex_nu": "viscosité cinématique",
+        "vortex_D": "diamètre de la tige",
+        "vortex_mu": "viscosité dynamique",
+        "vortex_rho": "masse volumique",
+        "vortex_L": "longueur des tourbillons immobiles",
+        "vortex_Re": "nombre de Reynolds",
+        "vortex_Res": "nombre de Reynolds à partir duquel le courant se décolle",
+        "vortex_f": "fréquence de détachement d’un côté",
+        "vortex_F": "fréquence sans dimension de Roshko",
+        "vortex_R": "nombre de Reynolds (la lettre de Roshko)",
+        "vortex_U": "vitesse du courant",
+        "vortex_d": "diamètre de la tige",
+        "vortex_St": "nombre de Strouhal",
+        "vortex_vst": "vitesse à laquelle l’allée de tourbillons passe la tige",
+        "vortex_kappa": "circulation d’un tourbillon",
+        "vortex_lambda": "écart des tourbillons dans une rangée",
+        "vortex_h": "écart des rangées",
+        "vortex_c": "part du courant à laquelle l’allée avance"
+      }
+    }
+  }
+}

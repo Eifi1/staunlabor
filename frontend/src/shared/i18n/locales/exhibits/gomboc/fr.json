@@ -1,0 +1,182 @@
+{
+  "experiments": {
+    "gomboc": {
+      "at": {
+        "body": "Sur la table se trouve un corps, presque une boule, fait partout de la même matière. Posez-le comme vous voulez : il se met à rouler et finit toujours par reposer sur le même point.",
+        "toy": "Un culbuto en est capable aussi, mais il a un poids en bas. Ici il n’y en a pas, et le corps n’a pas de creux non plus. Posez-le comme vous voulez et changez sa forme.",
+        "found": "En 1995, le mathématicien Vladimir Arnold supposa qu’un tel corps existe. En 2006, Gábor Domokos et Péter Várkonyi montrèrent que oui et en construisirent un : le gömböc, du hongrois « gömb », sphère. Le corps présenté ici a une autre forme, mais la même propriété."
+      },
+      "view_body": "Le corps sur la table, avec son centre de masse, la verticale et le point de contact",
+      "view_slice": "La plaque posée sur sa tranche, avec son centre de masse, la verticale et le point de contact",
+      "view_map": "La surface du corps déroulée et colorée selon sa distance au centre de masse",
+      "view_rim": "La distance au centre de masse, une fois autour de la plaque",
+      "view_trick": "Les décalages de toutes les couches mis bout à bout, pour trois rotations",
+      "play": {
+        "title": "Le poser et le laisser rouler",
+        "hint": "Posez-le n’importe comment, mettez-le sur la tête ou touchez, sur la deuxième image, le point sur lequel il doit reposer.",
+        "anyhow": "Le poser n’importe comment",
+        "head": "Sur la tête",
+        "figure": "Qu’y a-t-il sur la table ?",
+        "figure_body": "Le corps",
+        "figure_slice": "Une plaque plate",
+        "caption_body": "Le corps, à l’échelle, en deux couleurs : l’une montre où la surface est plus près du centre de masse que celle de la boule, l’autre où elle est plus loin. Tant que le point de contact (point) est à côté de la verticale du centre de masse (croix), il roule.",
+        "caption_slice": "La plaque est posée sur sa tranche et ne peut rouler qu’à gauche ou à droite. La croix est son centre de masse, les tirets la verticale, le petit point l’endroit où elle touche la table.",
+        "oval": "Ovale",
+        "oval_hint": "De combien la plaque dépasse sur deux côtés et manque sur les deux autres, en pour cent du rayon.",
+        "egg": "Triangulaire",
+        "egg_hint": "Une onde à trois crêtes autour du bord. Avec la forme ovale, cela donne un œuf.",
+        "weight": "Poids sur le bord",
+        "weight_hint": "Sa part de la masse totale. Avec assez de poids, la plaque devient un culbuto.",
+        "turn": "Rotations du décalage",
+        "turn_hint": "Le corps est une boule en couches minces, chacune un peu décalée. La direction tourne autant de fois du bas jusqu’en haut.",
+        "depth": "Ampleur du décalage",
+        "depth_hint": "En pour cent de la limite expliquée plus bas. Le curseur s’arrête avant qu’un creux n’apparaisse.",
+        "lows": "Points de repos",
+        "highs": "Points de bascule",
+        "saddles": "Points-selles",
+        "height": "Centre de masse au-dessus de la table",
+        "lowest": "Position la plus basse",
+        "highest": "Position la plus haute",
+        "off": "Centre de masse à côté du milieu",
+        "push": "Décalage d’une couche",
+        "status": {
+          "anywhere": "Une plaque ronde sans poids reste en place sur n’importe quel point.",
+          "body_one": "Un seul point de repos, sans aucun poids à l’intérieur.",
+          "body_many": "{{lows}} points de repos : ainsi, il ne se relève pas toujours pareil.",
+          "slice_one": "Un seul point de repos.",
+          "slice_many": "{{lows}} points de repos. Sans poids, aucune plaque n’en a moins de deux.",
+          "slice_weighted_one": "Un seul point de repos, grâce au poids : un culbuto.",
+          "slice_weighted_many": "{{lows}} points de repos : le poids ne suffit pas encore.",
+          "rolling": "Le point de contact est à côté de la verticale : rien n’est encore au repos.",
+          "lying": "Le centre de masse est maintenant à la verticale du point de contact, plus bas que partout autour.",
+          "balanced": "En équilibre, mais tout juste : la moindre poussée suffit."
+        }
+      },
+      "chart": {
+        "round": "une fois autour du bord",
+        "caption_body": "Toute la surface, déroulée comme une carte du monde, dans les mêmes couleurs : autour du point de repos, elle est près du centre de masse, autour du point de bascule, loin. Triangle vers le bas : point de repos ; vers le haut : point de bascule ; croix : point-selle ; ligne : le chemin du point de contact. Touchez n’importe où pour y poser le corps.",
+        "caption_slice": "La distance du centre de masse au bord. Triangle vers le bas : point de repos ; vers le haut : point de bascule ; point : là où la plaque touche maintenant. Touchez n’importe où pour l’y poser."
+      },
+      "trick": {
+        "caption": "Chaque petite flèche est le décalage de quelques couches, mises bout à bout du bas vers le haut. La grande flèche est ce qui reste : c’est là que va le centre de masse.",
+        "turn_0": "Aucun tour",
+        "turn_1": "Un demi-tour",
+        "turn_2": "Un tour entier",
+        "left_0": "tout reste",
+        "left_1": "il reste 64 %",
+        "left_2": "il ne reste rien"
+      },
+      "model": {
+        "intro": "Un corps est immobile sur une table quand son centre de masse est à la verticale du point de contact. C’est le cas là où la distance du centre de masse à la surface ne croît ni ne décroît tout autour : un creux de cette distance est un point de repos, un sommet un point de bascule. D’abord la plaque plate, d’épaisseur uniforme et posée sur sa tranche.",
+        "rim": "Le bord de la plaque : un cercle avec deux ondes, l’une à deux crêtes, l’autre à trois. L’intégrale dit que le centre de masse reste au milieu, d’où R est mesuré.",
+        "plane": "Si R n’avait sur tout le tour qu’un creux et un sommet, il y aurait une droite passant par le centre de masse d’un côté de laquelle le bord serait partout plus proche que de l’autre. Cette moitié serait partout la plus mince, et le centre de masse se trouverait de l’autre côté, pas sur la droite. Toute plaque uniforme et partout bombée a donc au moins deux points de repos et deux points de bascule.",
+        "weight": "Un poids sur le bord annule la démonstration : il tire le centre de masse hors du milieu. Avec la plaque de cette page, à partir d’environ un tiers de la masse totale, il ne reste qu’un point de repos.",
+        "solid_intro": "Dans l’espace, il y a une direction de plus. Le corps de cette page a été donné par M. L. Sloan en 2023 : une boule en minces couches horizontales, chacune décalée de la même petite distance, la direction tournant de couche en couche.",
+        "solid": "La surface du corps. Pour ε petit, c’est la boule en couches ; P est la direction dans laquelle est décalée la couche à la hauteur z.",
+        "centre": "Le centre de masse, depuis le milieu de la boule : ce qui reste de tous les décalages additionnés selon le volume des couches. La page prend le volume exact ; la formule donnée ici vaut pour ε petit.",
+        "centre_numbers": "Après une demi-rotation, pour une boule de 50 mm de rayon, il reste 2,7 mm ; après une rotation entière, rien. Le centre de masse est alors au milieu, et la distance jusqu’à lui n’a plus qu’un creux et un sommet. À 0,2 mm d’écart déjà, pour 0,9 rotation, il y a un second point de repos ; il n’en reste qu’un qu’à partir d’environ 0,96 rotation.",
+        "count": "Points de repos, de bascule et points-selles s’additionnent ainsi pour tout corps partout bombé (théorème de Poincaré et Hopf). À 0,9 rotation, cela fait 2 + 2 − 2 ; à une rotation entière, 1 + 1 − 0.",
+        "hollow": "Quand le décalage atteint cette limite, le point de repos se creuse de haut en bas. Le corps reposerait alors sur les bords d’un creux.",
+        "hollow_numbers": "Pour une rotation entière, ε_max = 0,0368, soit 1,84 mm pour un rayon de 50 mm. En biais, le creux commence plus tôt, ici vers 97 % de cette valeur ; c’est pourquoi la page ne va que jusqu’à 90 %. La note de Sloan dit que 0,17 ou moins devrait suffire. Le calcul de son équation montre que non : avec 0,17, le corps est creux à son point de repos.",
+        "real": "Le premier corps de ce genre donné par Domokos et Várkonyi s’écartait d’une sphère de moins de 0,00005 de son rayon : pour un mètre de diamètre, de 0,025 mm au plus. Le gömböc construit a des arêtes et une tout autre forme. Le corps de cette page est calculé ; nous ignorons si quelqu’un l’a construit. Dans les carapaces très bombées de tortues terrestres, les deux chercheurs ont trouvé une forme proche de la meilleure possible pour se redresser.",
+        "others": "Celle-ci se redresse aussi, mais seulement parce qu’elle tourne :"
+      },
+      "computed": {
+        "rests": "Les points de repos : pour la plaque, la page cherche autour du bord les endroits où la distance commence à croître ou à décroître. Pour le corps, chaque hauteur z a un point le plus éloigné et un point le plus proche ; la page les suit de hauteur en hauteur et trouve ainsi chaque creux, chaque sommet et chaque point-selle.",
+        "rolling": "Le roulement : n est la direction du corps qui pointe en ce moment vers le bas, h la hauteur du centre de masse au-dessus de la table. Le corps tourne toujours de façon que le centre de masse descende par la plus forte pente.",
+        "solved": "La page résout l’équation dans le navigateur avec 1200 pas par seconde (Runge-Kutta). Le chemin que prend le corps découle de sa forme. Sa vitesse est choisie pour qu’on puisse le suivre des yeux.",
+        "left_out": "Un corps réel a de l’élan : il dépasse son point de repos et se balance avant de s’immobiliser. Ici, il est freiné comme s’il baignait dans du miel. On néglige aussi la résistance au roulement : là où le corps et la table s’écrasent un peu, un corps réel peut s’arrêter juste à côté de son point de repos."
+      },
+      "sweet": {
+        "plane": "Une plaque plate n’y arrive jamais. Pour n’avoir qu’un point de repos, une moitié devrait être partout plus mince que l’autre. Mais le centre de masse serait alors dans la moitié épaisse, et le compte n’y serait pas.",
+        "space": "L’astuce dans l’espace : l’épais et le mince s’enroulent l’un autour de l’autre. Chaque couche de la boule est un peu décalée, et la direction fait un tour complet du bas vers le haut. Chaque couche seule est décentrée ; toutes ensemble, elles ne le sont pas.",
+        "numbers": "Si le corps a 50 mm de rayon, le centre de masse est à 48,3 mm de la table au point de repos et à 51,6 mm sur la tête. Ces 3,3 mm suffisent : de partout, le chemin descend, et il ne s’arrête qu’en un seul point."
+      },
+      "symbols": {
+        "R": "distance du centre de masse au bord, en rayons",
+        "phi": "angle autour",
+        "a": "hauteur de l’onde à deux crêtes (ovale)",
+        "b": "hauteur de l’onde à trois crêtes (triangulaire)",
+        "r": "distance de la surface au milieu, en rayons de la boule",
+        "theta": "angle depuis le haut",
+        "eps": "décalage de chaque couche, en rayons",
+        "P": "direction du décalage à la hauteur z",
+        "tau": "rotations du décalage du bas vers le haut",
+        "z": "hauteur dans la boule, de −1 à 1",
+        "c": "centre de masse à côté du milieu, en rayons",
+        "S": "nombre de points de repos",
+        "U": "nombre de points de bascule",
+        "D": "nombre de points-selles : creux dans un sens, sommet dans l’autre",
+        "epsmax": "décalage auquel le point de repos se creuse de haut en bas",
+        "k": "vitesse à laquelle P tourne avec z au milieu de la boule",
+        "n": "direction du corps qui pointe vers le bas",
+        "h": "hauteur du centre de masse au-dessus de la table, en rayons",
+        "grad": "pente de la hauteur h quand n tourne",
+        "drop": "hauteur entre la position la plus haute et la plus basse",
+        "v": "plus grande vitesse de rotation, ici 0,8",
+        "q": "pente qu’il faut pour qu’il roule d’un bon pas, ici 0,06"
+      }
+    },
+    "checks": {
+      "cases": {
+        "gomboc": {
+          "plane": {
+            "title": "Une plaque sans poids : 4 équilibres",
+            "setting": "Une plaque ovale sans poids, sur sa tranche.",
+            "reads": "Points de repos et de bascule additionnés : deux et deux.",
+            "why": "Vérifie comment la page compte. D’après le théorème de Domokos, Papadopulos et Ruina, aucune plaque uniforme n’en a moins de quatre."
+          },
+          "toy": {
+            "title": "Le culbuto : 35 mm de haut",
+            "setting": "Une plaque ronde avec 30 % de la masse en poids sur le bord.",
+            "reads": "Le centre de masse se rapproche du bord de la part du poids.",
+            "why": "Vérifie le centre de masse avec un poids sur son levier : 0,3 de 50 mm font 15 mm, il reste 35 mm.",
+            "step": "La source donne le centre de masse de deux masses, pas la hauteur : celui de la plaque (part 1 − w) est au milieu, celui du poids (part w) à la distance r₀. Ensemble, il est à w·r₀ du milieu ; au repos, le poids est en bas, la hauteur est donc r₀·(1 − w)."
+          },
+          "two": {
+            "title": "Le corps : 2 équilibres",
+            "setting": "Le corps avec une rotation entière, tel que la page le montre d’abord.",
+            "reads": "Tous les équilibres : un point de repos, un de bascule, aucun point-selle.",
+            "why": "Vérifie la recherche sur toute la surface avec l’équation 17 de Sloan : exactement un endroit de chaque sorte."
+          },
+          "low": {
+            "title": "Le point de repos : 48,26 mm",
+            "setting": "Le corps avec une rotation entière et 90 % du décalage maximal.",
+            "reads": "L’équation de Sloan à l’endroit où il donne la position stable.",
+            "why": "Vérifie à la main la hauteur du centre de masse au repos."
+          },
+          "half_turn": {
+            "title": "Une demi-rotation : 2,73 mm d’écart",
+            "setting": "Le corps avec une demi-rotation.",
+            "reads": "Le centre de masse comme somme sur tout le volume, dans 180 fois 180 directions.",
+            "why": "Vérifie la formule courte pour ce qui reste des décalages.",
+            "step": "La source ne calcule que la rotation entière. Ici, la direction du décalage est multipliée par τ = ½ et le centre de masse sommé directement : ∫r⁴/4 sur ∫r³/3, chaque direction pondérée par son angle solide."
+          },
+          "hollow": {
+            "title": "Creux de haut en bas à partir de 0,0368",
+            "setting": "Le corps avec une rotation entière.",
+            "reads": "À ce décalage, la surface au point de repos est droite de haut en bas ; au-delà, elle se creuse.",
+            "why": "Vérifie la limite dont la page prend au plus 90 %, par petits pas sur l’équation de Sloan. Sloan lui-même indiquait 0,17 ou moins.",
+            "step": "La source nomme la condition, pas cette limite. Dans toute coupe plane passant par le milieu, la courbe est droite là où r² + 2r′² − r·r″ = 0. Au point de repos, le long de la coupe φ = π, les dérivées sont tirées de l’équation de Sloan par petits pas ; on cherche le ε pour lequel l’expression s’annule."
+          }
+        }
+      },
+      "symbols": {
+        "gomboc_S": "nombre de points de repos",
+        "gomboc_U": "nombre de points de bascule",
+        "gomboc_D": "nombre de points-selles : creux dans un sens, sommet dans l’autre",
+        "gomboc_R": "distance du centre de masse au bord, en rayons",
+        "gomboc_phi": "angle autour",
+        "gomboc_r": "distance de la surface au milieu, en rayons de la boule",
+        "gomboc_eps": "décalage de chaque couche, en rayons",
+        "gomboc_epsmax": "décalage auquel le point de repos se creuse",
+        "gomboc_h": "hauteur du centre de masse au-dessus de la table",
+        "gomboc_r0": "rayon de la plaque ou de la boule",
+        "gomboc_w": "part du poids dans la masse totale",
+        "gomboc_c": "centre de masse à côté du milieu",
+        "gomboc_angles": "angles depuis le haut et autour",
+        "gomboc_slopes": "dérivées première et seconde de r par rapport à θ"
+      }
+    }
+  }
+}

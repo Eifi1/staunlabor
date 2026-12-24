@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "leidenfrost": {
+      "at": {
+        "plate": "Une plaque de métal est chauffée à la température que vous réglez, et une pipette au-dessus y laisse tomber de l’eau goutte à goutte. Un peu au-dessus de 100 °C, une goutte s’étale sur le métal, bout et disparaît en sifflant en une ou deux secondes.",
+        "drop": "Montez la plaque au-delà d’environ 200 °C et les gouttes se comportent tout autrement : elles se mettent en boule, filent sur la plaque comme si elle était huilée et tiennent une minute ou plus. Plus chaud encore, elles disparaissent un peu plus tôt – mais jamais aussi vite que sur la plaque moins chaude."
+      },
+      "view_hanging": "La goutte pend à la pipette au-dessus de la plaque à {{plate}} °C",
+      "view_floating": "La goutte flotte au-dessus de la plaque à {{plate}} °C sur {{film}} µm de vapeur",
+      "view_touching": "La goutte est étalée sur la plaque à {{plate}} °C et bout",
+      "view_gone": "La goutte a disparu ; la plaque à {{plate}} °C",
+      "play": {
+        "title": "La plaque chaude",
+        "hint": "Réglez la température de la plaque et laissez tomber une goutte. Vous pouvez monter ou baisser la plaque pendant que la goutte vit.",
+        "plate": "Température de la plaque",
+        "plate_hint": "Au-dessus de {{point}} °C, le point de Leidenfrost de la plaque, la goutte flotte.",
+        "drop": "Laisser tomber une goutte",
+        "caption": "Une goutte de {{radius}} mm de rayon. La couche de vapeur sous une goutte qui flotte est dessinée dix fois plus épaisse qu’elle ne l’est.",
+        "ready": "La goutte pend à la pipette. Réglez la plaque et laissez-la tomber.",
+        "floating": "La goutte flotte sur {{film}} µm de vapeur. Sur cette plaque, elle vit {{life}} s.",
+        "touching": "La goutte touche le métal et s’évapore en sifflant : en {{life}} s.",
+        "gone": "Après {{time}} s, la goutte avait disparu."
+      },
+      "figures": {
+        "time": "Depuis la chute de la goutte",
+        "radius": "Rayon de la goutte",
+        "film": "Couche de vapeur sous elle",
+        "life": "Durée de vie sur cette plaque"
+      },
+      "chart": {
+        "lifetime": "Durée de vie",
+        "plate": "Température de la plaque",
+        "point": "Point de Leidenfrost",
+        "here": "vous êtes ici",
+        "flux": "Flux de chaleur dans le dessous",
+        "lifetime_hint": "Combien de temps une goutte fraîche vit sur la plaque, en fonction de la température de la plaque, en échelle logarithmique : chaque décade vaut dix fois celle du dessous."
+      },
+      "change": {
+        "title": "Changer la plaque et la goutte",
+        "hint": "Une plaque rugueuse, entartrée ou ternie relève le point de Leidenfrost ; une goutte plus grande vit plus longtemps.",
+        "radius": "Rayon de la goutte",
+        "radius_hint": "Au-delà de la longueur capillaire, 2,5 mm, une vraie goutte s’aplatit en flaque ; le calcul la garde ronde.",
+        "point": "Point de Leidenfrost de la plaque",
+        "point_hint": "Environ 193 °C pour l’eau sur un métal lisse.",
+        "at_point": "Au point de Leidenfrost, {{point}} °C",
+        "peak": "Durée de vie au point, la plus longue",
+        "touching": "Juste en dessous, au contact",
+        "film": "Couche de vapeur au point",
+        "ratio": "De part et d’autre du point, la vie de la goutte est multipliée par {{times}}."
+      },
+      "model": {
+        "intro": "Là où le dessous de la goutte touche la plaque chaude, il bout aussitôt. Au-dessus du point de Leidenfrost, la vapeur ainsi produite soulève le reste de la goutte du métal avant qu’elle ne puisse le toucher de nouveau. Dès lors, toute la chaleur doit traverser une fine couche de vapeur, et la vapeur conduit mal la chaleur : la goutte vit de sa propre isolation.",
+        "flux": "La chaleur conduite à travers la couche, k·ΔT/e par mètre carré, évapore l’eau du dessous de la goutte : J kilogrammes par mètre carré et par seconde. Plus la couche est mince, plus c’est rapide.",
+        "film": "L’épaisseur de la couche, c’est sa propre pression qui en décide : la vapeur doit s’échapper sur les côtés par la fente étroite, ce qui demande une pression, et cette pression porte le poids de la goutte. Plus de chaleur fait plus de vapeur et une couche plus épaisse. Sous une goutte de 2 mm sur la plaque à 250 °C, 62 µm.",
+        "shrink": "L’eau que perd la goutte donne une équation du premier ordre pour son rayon r : la chaleur à travers la couche sur toute la largeur de la goutte, πr², et celle de la vapeur chaude qui l’entoure, comme autour d’une bille, 4πk·r·ΔT. À 250 °C, 89 % passent par la couche. Une goutte de 2 mm y vit 148 s ; au point, à 193 °C, 225 s, le plus longtemps.",
+        "touch": "Sous le point, la goutte touche le métal. C’est calculé grossièrement : la goutte s’étale en une flaque de s = 3 fois son rayon et en reçoit la chaleur avec un h = 40 000 W/(m²·K) fixe, si bien que son rayon diminue à vitesse constante. À 120 °C elle a disparu en 2,4 s, à 150 °C en 0,96 s ; juste sous le point en 0,52 s, 436 fois plus vite que juste au-dessus."
+      },
+      "symbols": {
+        "J": "eau évaporée du dessous, par mètre carré et par seconde",
+        "q": "flux de chaleur à travers la couche",
+        "k": "conductivité thermique de la vapeur",
+        "dT": "température de la plaque au-dessus des 100 °C de la goutte",
+        "L": "chaleur de vaporisation de l’eau, 2256 kJ/kg",
+        "e": "épaisseur de la couche de vapeur",
+        "mu": "viscosité de la vapeur",
+        "r": "rayon de la goutte",
+        "rho_v": "masse volumique de la vapeur",
+        "rho_w": "masse volumique de l’eau à 100 °C, 958 kg/m³",
+        "g": "accélération de la pesanteur",
+        "t": "temps",
+        "s": "rayon de la flaque rapporté à celui de la goutte, 3",
+        "h": "coefficient de transfert thermique de la flaque au contact, 40 000 W/(m²·K)",
+        "tau": "durée de vie de la goutte",
+        "r0": "rayon de la goutte quand elle tombe",
+        "E": "nombre d’évaporation",
+        "gamma": "tension superficielle de l’eau à 100 °C",
+        "lc": "longueur capillaire, 2,5 mm"
+      },
+      "computed": {
+        "system": "Le rayon est calculé par la méthode de Runge-Kutta classique toutes les 10 ms, en r², dont le taux reste fini quand la goutte disparaît – car la plaque peut être tournée à tout moment et la goutte doit répondre aussitôt ; au contact, le rayon diminue à vitesse constante, exactement. Pour la courbe, qui demande la durée de vie à trois cents températures, la même équation est sommée par quadrature, avec la règle de Simpson en r^(1/4) ; les deux concordent à une fraction de milliseconde près.",
+        "lifetime": "La durée de vie est le temps que met le rayon à passer de r₀ à zéro : chaque morceau dr du rayon prend dr divisé par la vitesse à laquelle il diminue.",
+        "number": "La couche écrite avec le nombre d’évaporation E de Sobac et ses collègues : la conductivité et la viscosité de la vapeur multipliées par la surchauffe de la plaque, rapportées à la tension superficielle et à la chaleur de vaporisation de l’eau. La couche croît comme la racine quatrième de E, l’exposant que Biance, Clanet et Quéré ont trouvé sous une flaque ; sous une petite goutte, ils ont trouvé la racine cubique.",
+        "data": "La masse volumique, la chaleur de vaporisation et la tension superficielle de l’eau à 100 °C, et la masse volumique, la viscosité et la conductivité de la vapeur à 1 atm, sont celles du NIST ; celles de la vapeur sont prises à la température moyenne de la couche, à mi-chemin entre la plaque et la goutte, comme le font Sobac et ses collègues (175 °C au-dessus de la plaque à 250 °C).",
+        "check": "Les tests de la page tiennent les pas à la quadrature, et à une méthode de Runge-Kutta à eux dans le rayon lui-même ; ils écrivent la pression de la couche comme une somme de forces et retrouvent le poids de la goutte. À 370 °C, le E de la page vaut 1,214·10⁻⁶, 0,37 % au-dessus des 1,21·10⁻⁶ de Sobac et ses collègues. Le calcul se fait dans votre navigateur, avec les mêmes formules que le moteur du site.",
+        "compare": "Sobac et ses collègues calculent la vraie forme de la couche, un anneau mince autour d’une poche plus épaisse, et la vapeur tout autour de la goutte ; ils donnent 230 s à une goutte de 0,1 ml à 300 °C. Cette page lui en donne 189, 18 % de moins.",
+        "left_out": "Laissé de côté : la vraie forme de la couche (sous une goutte, c’est un anneau mince, le col, autour d’une poche plus épaisse, et la plus grande partie de l’eau s’évapore au col ; ici la couche est plate et aussi large que la goutte) ; qu’une goutte au-delà de la longueur capillaire, 2,5 mm, s’aplatit en flaque ; que sous une petite goutte la couche croît comme la racine cubique de E et non la quatrième ; l’air dans la vapeur autour de la goutte, et la convection qui réchauffe son sommet ; le refroidissement de la plaque sous la goutte ; le rayonnement ; la transition sous le point, où une vraie goutte touche de temps en temps et où sa durée de vie monte sur les dernières dizaines de degrés vers le sommet – ici elle saute ; et que le point lui-même dépend de la plaque."
+      },
+      "sweet": {
+        "jump": "L’astuce : plus de chaleur en apporte moins. Juste sous le point, le métal déverse 3,7 MW par mètre carré dans la goutte ; juste au-dessus, la vapeur en laisse passer 51 kW, 73 fois moins. La durée de vie de la goutte en est le miroir : d’une demi-seconde à presque quatre minutes.",
+        "flux": "Au-dessus du point, une plaque plus chaude fait une couche plus épaisse, qui laisse passer la chaleur un peu moins bien ; la goutte disparaît donc plus tôt, mais lentement : à 400 °C, une goutte de 2 mm vit encore 77 s, sur 85 µm de vapeur. Au point, le nombre d’évaporation vaut {{number}}.",
+        "chart_hint": "Le flux de chaleur dans le dessous de la goutte en fonction de la température de la plaque, en échelle logarithmique : par le métal sous le point, à travers la vapeur au-dessus. Sa chute au point est le minimum de la courbe d’ébullition."
+      }
+    },
+    "checks": {
+      "cases": {
+        "leidenfrost": {
+          "point": {
+            "title": "La plus longue vie au point de Leidenfrost",
+            "setting": "La goutte de 2 mm de la page ; sa courbe parcourue tous les demi-degrés de 105 à 400 °C.",
+            "reads": "Le point de Leidenfrost de l’eau est d’environ 193 °C ; on peut aussi le prendre comme la température à laquelle la goutte en suspension dure le plus longtemps.",
+            "why": "Vérifie que la durée de vie de la page culmine là où la goutte commence à flotter : à 193,0 °C, 225 s, contre une demi-seconde juste en dessous. Une couche qui s’amincirait quand la plaque chauffe, ou une goutte au contact qui tiendrait, déplacerait le sommet."
+          },
+          "number": {
+            "title": "Le nombre d’évaporation de Sobac et ses collègues",
+            "setting": "La plaque à 370 °C ; la vapeur à la température moyenne de la couche, 235 °C.",
+            "reads": "E = λ_v·μ_v·ΔT/(γ·ρ_v·ℓ_c·L), les propriétés de la vapeur à la température moyenne de la couche, celles du liquide à l’ébullition ; pour l’eau à 1 atm et 370 °C, E = 1,21·10⁻⁶.",
+            "why": "Vérifie les données de l’eau et de la vapeur dont la couche est faite : les lignes du NIST donnent 1,214·10⁻⁶, 0,37 % au-dessus des trois chiffres de la source. De la vapeur prise à la température de la plaque plutôt qu’à celle de la couche donnerait un autre E."
+          },
+          "film": {
+            "title": "La couche de vapeur sous la goutte",
+            "setting": "Une goutte de 2 mm sur la plaque à 250 °C ; la vapeur à 175 °C.",
+            "reads": "La vapeur s’écoule hors de la couche en écoulement de Stokes, q = −(e³/12μ_v)·∇P ; elle naît de la chaleur conduite à travers la couche, J = λ_v·(T_w − T_sat)/(L·e). Biance et ses collègues ont été les premiers à mesurer la couche : 30 à 100 µm.",
+            "why": "Vérifie la couche que la page dessine et sur laquelle repose chaque durée de vie : 62,49 µm, dans la plage mesurée. Avec 1/6 au lieu de 1/12, ou sans le poids de la goutte, elle serait autre.",
+            "step": "La vapeur produite sur la largeur πr² de la goutte s’échappe sur les côtés : avec w = J/ρ_v, la pression dessous est p = 3μ_v·w·(r² − x²)/e³ (x la distance au milieu), sa force πr²·3μ_v·w·r²/(2e³). Cette force est le poids, (4/3)πr³·ρ_w·g : e⁴ = 9μ_v·λ_v·ΔT·r/(8ρ_v·L·ρ_w·g)."
+          },
+          "scaling": {
+            "title": "La racine quatrième de Biance et ses collègues",
+            "setting": "Une goutte de 2 mm sur la plaque à 250 °C et à 400 °C.",
+            "reads": "L’épaisseur de la couche croît comme une puissance de E : comme E^(1/4) sous une flaque, ont trouvé Biance et ses collègues, comme E^(1/3) sous une petite goutte ; Sobac et ses collègues trouvent E^(1/3) à l’endroit le plus mince, le col, pour toute taille.",
+            "why": "Vérifie comment la couche croît avec la chaleur de la plaque : de 250 à 400 °C, 1,365 fois plus épaisse. La couche de la page garde la racine quatrième de la flaque pour toute goutte, une couche plate aussi large que la goutte qui en porte le poids ; la racine cubique sous les petites gouttes fait partie de ce qu’elle laisse de côté.",
+            "step": "À rayon donné, la couche va comme e ∝ E^(1/4), et E ∝ λ_v·μ_v·ΔT/ρ_v (γ, ℓ_c et L de l’eau sont les mêmes pour les deux plaques), avec la vapeur du NIST à 175 et 250 °C."
+          },
+          "lifetime": {
+            "title": "Une goutte de 2 mm à 250 °C",
+            "setting": "Une goutte de 2 mm lâchée sur la plaque tenue à 250 °C, calculée pas à pas jusqu’à ce qu’elle disparaisse.",
+            "reads": "À travers la couche, la chaleur passe par conduction, J = λ_v·ΔT/(L·e) ; autour d’une goutte isolée, la vapeur a la température T(r) = T₁ + (T₀ − T₁)·R/r, T₁ au loin, ici celle de la plaque ; la durée de vie est τ = ρ_w∫dV/(−Ṁ). Le modèle plus complet de Sobac et ses collègues donne 230 s à 0,1 ml à 300 °C.",
+            "why": "Vérifie l’horloge de la page contre la même loi sommée à la main : 148,41 s, à moins d’un millionième près. Des pas qui perdraient la fin de la goutte à l’intérieur d’un pas, ou un taux en r² pris pour un taux en r, se tromperaient d’un pas ou d’un facteur.",
+            "step": "L’eau perdue, ρ_w·4πr²·dr/dt, est la chaleur à travers la couche, πr²·λ_v·ΔT/e, et celle de la vapeur autour de la goutte, 4π·λ_v·r·ΔT, divisées par L : dr/dt = −(λ_v·ΔT/(ρ_w·L))·(1/(4e) + 1/r). Puis τ = ∫₀^r₀ dr/|dr/dt|, sommée par la règle du point milieu en 20 000 morceaux."
+          }
+        }
+      },
+      "symbols": {
+        "leidenfrost_TL": "point de Leidenfrost",
+        "leidenfrost_tau": "durée de vie de la goutte",
+        "leidenfrost_Tw": "température de la plaque",
+        "leidenfrost_T12": "températures des deux plaques",
+        "leidenfrost_E": "nombre d’évaporation",
+        "leidenfrost_k": "conductivité thermique de la vapeur",
+        "leidenfrost_mu": "viscosité de la vapeur",
+        "leidenfrost_dT": "température de la plaque au-dessus de l’ébullition, T_w − T_sat",
+        "leidenfrost_gamma": "tension superficielle de l’eau",
+        "leidenfrost_rho_v": "masse volumique de la vapeur",
+        "leidenfrost_lc": "longueur capillaire",
+        "leidenfrost_L": "chaleur de vaporisation",
+        "leidenfrost_e": "épaisseur de la couche de vapeur",
+        "leidenfrost_r": "rayon de la goutte",
+        "leidenfrost_r0": "rayon de la goutte quand elle tombe",
+        "leidenfrost_rho_w": "masse volumique de l’eau",
+        "leidenfrost_g": "accélération de la pesanteur",
+        "leidenfrost_q": "débit volumique de vapeur à travers la couche",
+        "leidenfrost_P": "pression dans la couche",
+        "leidenfrost_J": "eau évaporée par mètre carré et par seconde"
+      }
+    }
+  }
+}

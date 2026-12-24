@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "shepard": {
+      "notes": "C,Cisz,D,Disz,E,F,Fisz,G,Gisz,A,Aisz,H",
+      "at": {
+        "keys": "Ön előtt tizenkét billentyű van, egy oktáv, mint a zongorán. Nyomja le őket egymás után, balról jobbra: minden hang egy félhanggal magasabban szól, mint az előző.",
+        "round": "Az utolsó billentyű után kezdje újra balról – és ez a hang is magasabban szól. Játssza végig a sort kétszer-háromszor. Melyik billentyű szólaltatja meg a legmagasabb hangot?"
+      },
+      "view_keys": "A tizenkét billentyű, egy oktáv C-től H-ig",
+      "view_spectrum": "A hang részhangjai oszlopokként logaritmikus frekvenciatengelyen, szaggatottan a rögzített burkológörbe, egy háromszög a súlypontjánál",
+      "view_circle": "A tizenkét hang körben, {{note}} kiemelve",
+      "view_pole": "Minden részhang 24 lépésen át: emelkedő vonalak, amelyek alul feltűnnek és felül eltűnnek, és a súlypont, amely marad",
+      "play": {
+        "title": "A billentyűk megszólaltatása",
+        "hint": "Nyomja le a billentyűket, lépjen lépésenként fel vagy le, vagy hagyja csúszni a hangot. Hányszor tud feljebb lépni?",
+        "key": "{{note}} billentyű",
+        "steps": "Egy félhanggal tovább",
+        "down": "Mélyebbre",
+        "up": "Magasabbra",
+        "glide": "Csúszás",
+        "glide_off": "Ki",
+        "glide_up": "Felfelé",
+        "glide_down": "Lefelé",
+        "glide_hint": "Lépcsők nélkül, egy oktáv {{seconds}} másodperc alatt, mint Risset glisszandója.",
+        "sound_hint": "A részhangokat tiszta szinuszhangként játssza, mindegyiket olyan erősen, mint az oszlopa. A hangszóró {{low}} és {{high}} Hz között játssza őket.",
+        "volume": "Hangerő",
+        "caption": "Fent a tizenkét billentyű. Alatta a hang részhangjai, mindegyik egy oszlop, olyan magas, mint az erőssége, egy frekvenciatengelyen, amely minden oktávot egyforma szélesnek rajzol; szaggatottan a burkológörbe, amely helyben marad, a háromszög a súlypontja. Mellette a tizenkét hang körben, a mutató a megszólalón.",
+        "status": {
+          "start": "Nyomjon le egy billentyűt.",
+          "up": "{{note}}, magasabb az előző hangnál: felfelé rövidebb az út a körön.",
+          "down": "{{note}}, mélyebb az előző hangnál: lefelé rövidebb az út a körön.",
+          "either": "{{note}}, fél oktávnyira: Shepard hallgatói ezt a lépést átlagosan ugyanolyan gyakran hallották magasabbnak, mint mélyebbnek.",
+          "same": "{{note}}, ugyanaz a hang, mint előtte.",
+          "gliding_up": "A hang felfelé csúszik, vég nélkül.",
+          "gliding_down": "A hang lefelé csúszik, vég nélkül."
+        },
+        "climbed": "Emelkedés, félhangokban",
+        "centre": "A spektrum súlypontja",
+        "loudest": "Legerősebb részhang",
+        "verdict": "Egyik billentyű sem szólaltatja meg a legmagasabb hangot. Tizenkét lépés után felfelé minden részhang ott áll, ahol korábban a következő magasabb állt: a spektrum ismét pontosan az első, és mégis minden lépés magasabbnak hangzott. Közben a spektrum súlypontja sosem tér el {{wobble}} centnél jobban {{peak}} Hz-től.",
+        "climbed_up": "{{steps}} félhangot emelkedett, és a(z) {{note}} billentyűnek ugyanaz a spektruma, mint első alkalommal.",
+        "climbed_down": "{{steps}} félhangot süllyedt, és a(z) {{note}} billentyűnek ugyanaz a spektruma, mint első alkalommal.",
+        "wobble": "A súlypont legnagyobb eltérése",
+        "loudness": "Az erősségek összege"
+      },
+      "spectrum": {
+        "axis": "Frekvencia (Hz), logaritmikus"
+      },
+      "change": {
+        "title": "A burkológörbe módosítása",
+        "hint": "Hol van a burkológörbe csúcsa, és milyen széles.",
+        "peak": "A burkológörbe csúcsa",
+        "peak_hint": "Az oldal a C5-öt veszi 523 Hz-cel. A burkológörbe eltolása a hangok fekvését változtatja meg, nem a hangnevüket.",
+        "octaves": "A burkológörbe szélessége, oktávban",
+        "octaves_hint": "Ennyi részhangot szólaltat meg minden billentyű: ezen az oldalon hatot, Shepardnál tízet.",
+        "bottom": "Alsó szél",
+        "top": "Felső szél",
+        "wobble": "A súlypont legnagyobb eltérése",
+        "loudness": "Az erősségek összege"
+      },
+      "model": {
+        "intro": "Minden billentyű nem egy szinuszhangot szólaltat meg, hanem hatot, egymástól egy oktávnyira: a C billentyű hat C-t 65 Hz-től 2093 Hz-ig, az A billentyű hat A-t 110 Hz-től 3520 Hz-ig. Ezek ugyanannak a hangnak az összes oktávja 65 Hz és 4186 Hz között, C2-től C8-ig.",
+        "partials": "Az s billentyű részhangjai: hangjának minden oktávja, amely a burkológörbe alsó és felső széle közé esik. A számolás a 16,35 Hz-es C0-tól indul, a hangolás A4 = 440 Hz.",
+        "bell": "Hogy egy részhang milyen erősen szól, azt egy soha nem változó burkológörbe határozza meg: középen a legerősebb, a C5-nél 523 Hz-en, mindkét oldal felé gyengébb, a széleken nulla. Shepard koszinuszt vett; szinte bármilyen sima harang, amely mindkét oldalon a hallásküszöb alá esik, ugyanígy megtette volna, írta.",
+        "envelope": "Egy részhang erőssége a csúcsbeli erősség hányadaként: emelt koszinusz a csúcstól mért d távolsága szerint, oktávban. w = 6 oktávnál a C billentyű erősségei 0, ¼, ¾, 1, ¾ és ¼.",
+        "step": "Egy lépés felfelé minden részhangot egy félhanggal feljebb tol, 1,0595-szörösére, 2 tizenkettedik gyökére. A burkológörbe a helyén marad: felül a részhangok gyengülnek, alul egy új nő fel. Tizenkét lépés után minden részhang pontosan ott áll, ahol korábban a következő magasabb állt – a spektrum ismét az első.",
+        "sum": "Az összes részhang erőssége együtt: minden billentyűnél és közöttük is ugyanannyi, számuk fele, hat részhangnál 3. Egyik hang sem erősebb a másiknál.",
+        "ear": "És a fül? Shepard hallgatókkal hasonlíttatott össze ilyen hangpárokat. Ha a kettő közel volt egymáshoz a tizenkét hang körén, a rövidebb utat hallották: C-ről D-re magasabbnak, C-ről A-ra mélyebbnek. Minél távolabb voltak, annál kevésbé voltak biztosak; fél oktávnyira átlagosan ugyanolyan gyakran hallották magasabbnak, mint mélyebbnek (Deutsch 2010, Shepard 1964 nyomán)."
+      },
+      "symbols": {
+        "f": "egy részhang frekvenciája",
+        "f_c0": "a C0 hang, 16,35 Hz",
+        "s": "lépés: félhangok C-től, 0-tól 11-ig a tizenkét billentyűre, csúszáskor bármilyen szám",
+        "n": "egész szám: az oktáv",
+        "f_u": "a burkológörbe alsó széle, w/2 oktávval a csúcs alatt",
+        "f_o": "a burkológörbe felső széle, w/2 oktávval a csúcs felett",
+        "w_f": "a részhang erőssége f-nél, a csúcsbeli erősség hányadaként",
+        "d": "távolság a csúcstól",
+        "f_p": "a burkológörbe csúcsa, C5, 523 Hz",
+        "w": "a burkológörbe szélessége",
+        "octaves_unit": "oktáv",
+        "w_k": "a k-adik részhang erőssége",
+        "f_bar": "a spektrum súlypontja",
+        "f_k": "a k-adik részhang frekvenciája",
+        "delta": "távolság a tizenkét hang körén, előre számolva",
+        "s12": "az első és a második hang lépése",
+        "arrows": "magasabbnak, mélyebbnek, mindkettőnek egyformán gyakran hallva"
+      },
+      "computed": {
+        "system": "Az oldalnak nincs szüksége időbeli ciklusra: minden hang zárt képlet, az Ön böngészőjében számolva, ugyanazokkal a képletekkel, mint az oldal számítómagjában. Csúszáskor csak az s lépés nő az idővel, egy oktáv 16 másodperc alatt.",
+        "centre": "A spektrum súlypontja: a részhangok átlaga a logaritmikus tengelyen, mindegyik az erősségével számolva. Hat oktávnál sosem tér el 10,8 centnél jobban a csúcstól, miközben minden részhang egy kör alatt 1200 centet emelkedik, egy oktávot. A C és a Fisz billentyűnél pontosan a csúcson áll.",
+        "ear": "Shepard megfigyelése szabályként, ahogy az oldal mutatja: a körön előre egy-öt félhang magasabbnak számít, hét-tizenegy mélyebbnek, hat mindkettőnek. Hogy egy fül mennyire biztosan hallja, azt az oldal nem számolja.",
+        "sound": "A hang: minden részhanghoz egy szinusz, √W amplitúdóval, mert az erősség az amplitúdó négyzetével nő. A hangszóró 20 és 4000 Hz között játssza a részhangokat; ami fölötte van, azt megrajzolja, de nem játssza.",
+        "left_out": "Kimaradt: milyen hangosnak hallja a fül a részhangot – ez nem csak az erősségétől függ, a fül a mély és a nagyon magas hangokat gyengébbnek hallja; hogy a tritonusz-paradoxonnál mindenki a hangtól függően másként hall (Deutsch 1986); a terem; egy hangszer hangszíne – a részhangok tiszta szinuszhangok."
+      },
+      "sweet": {
+        "trick": "A trükk: a hangmagasságnak két oldala van – a hangnév, amely a tizenkét hang körén tovább fut, és a fekvés, magas vagy mély. A fül minden részhangot egy félhanggal felfelé követ, és azt hallja: magasabb. A fekvés viszont a burkológörbében rejlik, az pedig áll. Shepard hangjainak van hangnevük, de nincs fekvésük.",
+        "numbers": "Egy tizenkét lépéses kör alatt minden részhang 1200 centet emelkedik; a spektrum súlypontja közben legfeljebb 10,8 centet mozdul, és a végén pontosan ott áll, ahol kezdett. Két oktáv széles burkológörbénél 126 centig mozdul, tíznél csak 3,8 centet.",
+        "sources": "Roger Shepard 1964-ben a Bell Telephone Laboratoriesnál számítógéppel építette meg ezeket a hangokat, mindegyiket tíz részhangból egy rögzített harang alatt. Jean-Claude Risset vég nélkül emelkedő csúszást csinált belőlük."
+      },
+      "pole": {
+        "steps": "Lépések",
+        "caption": "Minden részhang 24 lépésen, két körön át: emelkedik, felül gyengül és eltűnik, miközben alul egy új jelenik meg. Szaggatottan a spektrum súlypontja, amely marad. Függőlegesen a frekvencia, logaritmikusan, 65 Hz-től 4186 Hz-ig."
+      }
+    },
+    "checks": {
+      "cases": {
+        "shepard": {
+          "octaves": {
+            "title": "Oktávnyira egymástól",
+            "setting": "Az A billentyű, az oldal burkológörbéje: hat oktáv a C5 körül.",
+            "reads": "A Shepard-hang oktávnyira lévő szinuszhullámok szuperpozíciója; Shepard saját hangjainak tíz ilyen részhangja volt egy rögzített, harang alakú burkológörbe alatt.",
+            "why": "Azt ellenőrzi, hogyan építi fel az oldal a hangot: az A billentyű 110, 220, 440, 880, 1760 és 3520 Hz-et szólaltat meg, minden részhang pontosan kétszerese az alatta lévőnek."
+          },
+          "semitone": {
+            "title": "Lépésenként egy félhang",
+            "setting": "A C billentyűtől a Cisz billentyűig, az oldal burkológörbéje.",
+            "reads": "A részhangok frekvenciáit félhangnyi lépésekben tolják feljebb, mintegy 6 %-kal; a burkológörbe a helyén marad.",
+            "why": "A lépést ellenőrzi: minden részhang 1,0595-szörösére emelkedik, 2 tizenkettedik gyökére, egyik sem többel és egyik sem kevesebbel."
+          },
+          "cycle": {
+            "title": "Tizenkét lépés után ismét az első hang",
+            "setting": "Tizenkét lépéssel a C billentyű fölött, egy oktávval feljebb, az oldal burkológörbéje.",
+            "reads": "A tizenharmadik hang ismét ugyanaz, mint az első, és a kör vég nélkül folytatódhat.",
+            "why": "A csalódás lényegét ellenőrzi: tizenkét lépés után a spektrumnak ugyanazok a részhangjai vannak ugyanazokkal az erősségekkel, mint az elsőnek, minden különbség nélkül."
+          },
+          "weights": {
+            "title": "Egy részhang erőssége",
+            "setting": "A C billentyű, az oldal burkológörbéje: csúcs a C5-nél, mindkét oldalon 36 félhang.",
+            "reads": "Minden részhang erőssége például emelt koszinusz a csúcsfrekvenciától félhangokban mért távolsága szerint. Shepard azt írta, hogy szinte bármilyen sima eloszlás, amely mindkét oldalon a hallásküszöb alá esik, ugyanúgy megtette volna, mint a koszinusza.",
+            "why": "Az oszlopokat ellenőrzi: a C4 12 félhanggal a csúcs alatt van, a félszélesség harmadánál; erőssége ½ · (1 + cos 60°) = ¾."
+          },
+          "middle": {
+            "title": "Középen egyformán erős",
+            "setting": "A Fisz billentyű, csak két oktáv széles burkológörbe a C5 körül, mint a forrás példájában.",
+            "reads": "A forrás példájában minden hangnak két részhangja van: az első hang egy alig hallható C4 és egy hangos C5, az oktáv közepén pedig a Fisz4 és a Fisz5 egyformán hangos.",
+            "why": "A burkológörbe szimmetriáját ellenőrzi: a Fisz4 és a Fisz5 fél oktávval a csúcs alatt és fölött van, és mindkettő erőssége ½. A forrás csúcsként B4-et (H4) nevez meg; a Fisz4 és a Fisz5 azonban csak akkor egyformán hangos, ha a csúcs pontosan közöttük van, a C5-nél."
+          },
+          "half_octave": {
+            "title": "Fél oktáv: se nem magasabb, se nem mélyebb",
+            "setting": "A C és a Fisz billentyű, az oldal burkológörbéje.",
+            "reads": "Shepard hallgatói a közeli párokat a körön a rövidebb út irányában hallották; fél oktávnyira átlagosan ugyanolyan gyakran hallották emelkedőnek, mint ereszkedőnek. Shepard ebben egy átforduló alakzatot látott, mint a Necker-kocka.",
+            "why": "Azt ellenőrzi, miért: a C-nél és a Fisz-nél a spektrum súlypontja pontosan a csúcson van. Egyik hang sem áll magasabban.",
+            "step": "A burkológörbe a csúcsára szimmetrikus. A Fisz részhangjai pontosan a C részhangjai között vannak, a C5-re tükrözve, és minden részhangnak van egy ugyanolyan erős párja ugyanakkora távolságra a csúcs másik oldalán: az erősséggel súlyozott átlag maga a csúcs, a C-nél is, a Fisz-nél is. A forrás a hallgatók ítéleteit adja meg, nem a súlypontokat."
+          }
+        }
+      },
+      "symbols": {
+        "shepard_fk": "a k-adik részhang frekvenciája, a legmélyebbtől számolva",
+        "shepard_fk1": "a következő magasabb részhang frekvenciája",
+        "shepard_f_c": "a C billentyű egy részhangjának frekvenciája",
+        "shepard_f_cs": "ugyanannak a részhangnak a frekvenciája egy lépéssel feljebb, a Cisz-nél",
+        "shepard_wk": "a k-adik részhang erőssége, a csúcsbeli erősség hányadaként",
+        "shepard_s": "lépés, félhangokban C-től",
+        "shepard_W": "a részhang erőssége, a csúcsbeli erősség hányadaként",
+        "shepard_d": "távolság a csúcstól, félhangokban",
+        "shepard_D": "a burkológörbe félszélessége, félhangokban",
+        "shepard_W_fs4": "a Fisz4 erőssége",
+        "shepard_W_fs5": "a Fisz5 erőssége",
+        "shepard_fbar": "a spektrum súlypontja",
+        "shepard_fp": "a burkológörbe csúcsa, C5"
+      }
+    }
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "experiments": {
+    "mri": {
+      "at": {
+        "water": "In jedem Wasserstoffatom sitzt ein Kern, das Proton, und der ist ein winziger Magnet. Im Feld eines grossen Magneten dreht sich seine Richtung wie die Achse eines Kreisels: bei 1.5 Tesla 63.9 Millionen Mal in der Sekunde. Wasser ist voll davon, auch das Wasser im Körper.",
+        "echo": "Ein Radiopuls im richtigen Takt kippt sie alle zugleich. Nun senden sie selbst, aber nur kurz: Das Feld ist nicht überall gleich stark, die einen drehen sich schneller als die anderen, und bald heben sich ihre Signale auf. Ein zweiter Puls holt sie zurück, als Echo.",
+        "you": "Hier rufen Sie das Echo selbst. Darunter entsteht aus dem Echo eine Zeile durch einen Kopf, wie sie ein Magnetresonanztomograf misst. Der Kopf ist erfunden; es geht um das Prinzip."
+      },
+      "view_scene": "Links die Pfeile, die auseinander- und wieder zusammenlaufen, rechts ihr gemeinsames Signal über die Zeit",
+      "view_picture": "Die Zeile durch den Kopf als Grautöne, darunter ihre Helligkeit als Kurve über Ort und Tonhöhe",
+      "view_ahead": "Fünf Pfeile: wie viele Umdrehungen sie dem mittleren voraus sind, vor und nach dem zweiten Puls",
+      "tissues": {
+        "white": "weiss",
+        "grey": "grau",
+        "fluid": "Flüssigkeit"
+      },
+      "scene": {
+        "arrows": "Pfeile von oben",
+        "signal": "Signal aller zusammen",
+        "ms": "ms"
+      },
+      "picture": {
+        "caption": "Eine Zeile durch einen erfundenen Kopf, von einem Ohr zum andern, aus 101 Messwerten des Echos berechnet: aussen Flüssigkeit, dann graue und weisse Hirnsubstanz, in der Mitte eine Kammer voll Flüssigkeit. Das Hellste ist weiss gezeichnet. Unter dem Ort in mm steht, um wie viele Kilohertz es dort höher oder tiefer klingt."
+      },
+      "ahead": {
+        "pulse": "2. Puls",
+        "echo": "Echo",
+        "caption": "Umdrehungen Vorsprung auf den mittleren Pfeil, für fünf Pfeile bei 1 ppm Ungleichheit. Der zweite Puls macht aus Vorsprung Rückstand; am Tempo ändert er nichts."
+      },
+      "play": {
+        "title": "Rufen Sie das Echo",
+        "hint": "Lassen Sie die Pfeile auseinanderlaufen, bis das Signal weg ist, und geben Sie dann den zweiten Puls. Vergleichen Sie danach das frühe mit dem späten Bild.",
+        "call": "Echo rufen",
+        "tissue": "Pfeile aus",
+        "early": "Frühes Bild",
+        "late": "Spätes Bild",
+        "caption": "Links die Pfeile in Zeitlupe, von einem Platz aus gesehen, der mit dem mittleren mitdreht: in der einen Farbe die schnelleren, in der anderen die langsameren. Rechts das Signal, das sie zusammen geben: 1 und 2 sind die Pulse, das Dreieck zeigt den Zeitpunkt des Echos. Gestrichelt: mehr lässt das Gewebe nicht übrig.",
+        "time": "Zeit nach dem ersten Puls",
+        "time_hint": "Schieben Sie die Zeit von Hand vor und zurück. Die Marken stehen beim zweiten Puls und beim Echo.",
+        "tau": "Zweiter Puls nach",
+        "tau_hint": "Das Echo kommt nach der doppelten Zeit. Je später es kommt, desto mehr hat das Gewebe schon verschluckt.",
+        "flip": "Zweiter Puls wendet um",
+        "flip_hint": "Bei 180° klappt der ganze Fächer um. Bei 90°, wie bei Erwin Hahn 1950, kommt nur die Hälfte zurück, bei 0° nichts.",
+        "uneven": "Ungleichheit des Feldes",
+        "uneven_hint": "Um wie viele Millionstel (ppm) das Feld an der stärksten Stelle stärker ist als an der schwächsten. Bei 0 bleiben alle Pfeile beisammen.",
+        "repeat": "Wiederholt alle",
+        "repeat_hint": "Nur für das Bild: Dazu wird die Messung oft wiederholt. Wer nicht lange wartet, trifft nur Gewebe wieder ausgeruht an, das sich rasch erholt.",
+        "never": "Im gleichmässigen Feld nie",
+        "tiles": {
+          "echo": "Echo allein",
+          "alone": "Dort ohne zweiten Puls",
+          "fanned": "Rundum aufgefächert nach",
+          "white": "Bild: weisse Substanz",
+          "grey": "Bild: graue Substanz",
+          "fluid": "Bild: Hirnflüssigkeit"
+        },
+        "brightest": {
+          "none": "Ohne zweiten Puls kein Echo, und ohne Echo hier kein Bild.",
+          "alike": "Im Bild sind die zwei hellsten Gewebe fast gleich hell: Sie lassen sich kaum unterscheiden.",
+          "white": "Im Bild am hellsten: die weisse Substanz.",
+          "grey": "Im Bild am hellsten: die graue Substanz.",
+          "fluid": "Im Bild am hellsten: die Flüssigkeit."
+        },
+        "status": {
+          "start": "Der erste Puls hat alle Pfeile gekippt. Sie liegen aufeinander: volles Signal.",
+          "even": "Nach {{ms}} ms: Im völlig gleichmässigen Feld bleiben die Pfeile beisammen. Signal: {{signal}} %.",
+          "fan": "Nach {{ms}} ms: Die Pfeile laufen auseinander. Signal: {{signal}} %.",
+          "none": "Nach {{ms}} ms: Ohne zweiten Puls laufen die Pfeile weiter auseinander, ein Echo gibt es nicht. Signal: {{signal}} %.",
+          "gather": "Nach {{ms}} ms: Der zweite Puls hat den Fächer gewendet. Das Echo kommt bei {{echo_ms}} ms. Signal: {{signal}} %.",
+          "done": "Echo bei {{echo_ms}} ms: {{echo}} % des vollen Signals. Ohne zweiten Puls wären es dort {{alone}} %.",
+          "done_part": "Bei {{echo_ms}} ms: Signal {{there}} %. Unter 180° wendet der zweite Puls die Pfeile nur zum Teil; das Echo allein wäre {{echo}} %. Ohne zweiten Puls wären es dort {{alone}} %."
+        }
+      },
+      "model": {
+        "intro": "Einen einzelnen Atomkern beschreibt nur die Quantenmechanik. Für die Summe sehr vieler Kerne genügt das Bild vom Kreisel: Jeder Pfeil steht hier schon für eine ganze Gruppe, die dasselbe Feld spürt. Was ein einzelnes Atom auf die Frage «oben oder unten?» antwortet, zeigt",
+        "pitch": "So oft in der Sekunde dreht sich ein Proton: 42.58 Millionen Mal pro Tesla. Bei 1.5 T sind es 63.9 MHz, und nur ein Radiopuls genau dieser Frequenz trifft den Takt.",
+        "excess": "Entlang dem Feld stehen nur wenig mehr Protonen als dagegen: Die Wärme des Körpers wirbelt sie fast gleichmässig durcheinander.",
+        "excess_numbers": "Bei 1.5 T und 37 °C beträgt der Überschuss 4.9 auf eine Million Protonen, bei 3 T 9.9. Nur er gibt ein Signal; alle anderen heben sich auf. Dass es trotzdem reicht, liegt an der Menge: In einem Kubikmillimeter Wasser sind es immer noch 330 Millionen Millionen.",
+        "pulse": "Ein schwaches Feld, das mit den Protonen mitdreht, kippt sie um einen Viertelkreis. Es stösst bei jeder Umdrehung in dieselbe Richtung, wie man eine Schaukel im Takt anschiebt.",
+        "pulse_numbers": "Dauert der Puls eine Millisekunde, so genügen 5.9 µT, rund 255 000-mal weniger als das Feld des Magneten. In dieser Zeit dreht sich ein Proton rund 64 000 Mal.",
+        "fan": "Das Signal nach dem ersten Puls. Der Bruch kommt vom ungleichen Feld: Die Pfeile fächern auf. Der hintere Teil kommt vom Gewebe selbst. Gerechnet ist mit einem Feld, in dem alle Stärken zwischen der kleinsten und der grössten gleich häufig sind (hergeleitet).",
+        "fan_numbers": "Ist das Feld von Ende zu Ende um ein Millionstel ungleich, so drehen sich die schnellsten Pfeile 64-mal in der Sekunde öfter als die langsamsten. Nach 15.7 ms zeigen sie rundum in alle Richtungen, und das Signal ist null.",
+        "echo": "Die Höhe des Echos zur Zeit 2τ. Was das ungleiche Feld verdorben hat, ist bei 180° ganz wieder da; der Schwund des Gewebes bleibt.",
+        "echo_numbers": "In der grauen Substanz kommt nach 100 ms ein Echo von 37 % zurück, bei einem Feld, das um ein Millionstel ungleich ist. Ohne zweiten Puls wären es dort 2 %.",
+        "history": "Erwin Hahn beschrieb das Echo 1950. Er gab zwei gleiche Pulse und bekam ein Signal, als gar keiner gesendet wurde. Bei zweimal 90° ist das Echo halb so hoch wie das volle Signal, am höchsten wird es bei zweimal 120°. Herman Carr und Edward Purcell nahmen 1954 einen Puls von 90° und einen von 180°, wie hier.",
+        "place": "So wird aus dem Ort eine Tonhöhe: Während des Echos macht eine weitere Spule das Feld auf der einen Seite des Kopfes etwas stärker als auf der anderen. Ein Stück weiter drüben dreht sich alles etwas schneller.",
+        "place_numbers": "Bei 10 mT/m liegt jeder Millimeter 426 Hz höher als der vorige, die ganze Zeile von 200 mm umfasst 85 kHz. Das Echo ist also ein Klang aus allen Orten zugleich. Zerlegt man ihn in seine Tonhöhen, steht zu jeder da, wie viel Signal von dort kommt.",
+        "bright": "Wie hell ein Gewebe im Bild wird. Die Klammer sagt, wie weit es sich seit dem letzten Mal erholt hat, der hintere Teil, wie viel es bis zum Echo verloren hat. Der Wassergehalt ist hier überall gleich angenommen.",
+        "bright_numbers": "Früh gelesen und bald wiederholt (16 ms, alle 500 ms) kommen aus der weissen Substanz 40 %, aus der grauen 36 % und aus der Flüssigkeit 11 %. Spät gelesen und spät wiederholt (100 ms, alle 4000 ms) sind es 33, 36 und 57 %: Hell und Dunkel haben getauscht. So unterscheidet das Gerät die Gewebe allein an ihrem Wasser.",
+        "real": "Ein echter Tomograf macht mehr: Er wählt eine Schicht aus, misst auch die anderen Richtungen und kämpft mit Rauschen und Bewegung. Das US-Institut NIBIB hält fest, dass er nicht die ionisierende Strahlung von Röntgen und CT aussendet, dass sein Magnet aber sehr starke Kräfte auf Gegenstände aus Eisen und manchen Stählen ausübt."
+      },
+      "symbols": {
+        "f": "Drehfrequenz der Protonen",
+        "gamma": "Umdrehungen pro Sekunde und Tesla, eine Eigenschaft des Protons",
+        "B": "Feld des Magneten",
+        "Nup": "Protonen entlang dem Feld",
+        "Ndown": "Protonen gegen das Feld",
+        "h": "Planck-Konstante",
+        "k": "Boltzmann-Konstante",
+        "T": "Temperatur des Körpers",
+        "B1": "mitdrehendes Feld des Radiopulses",
+        "t1": "Dauer des Pulses",
+        "S": "Signal, als Anteil am vollen Signal",
+        "t": "Zeit seit dem ersten Puls",
+        "W": "Unterschied zwischen der schnellsten und der langsamsten Drehfrequenz",
+        "T2": "Zeit, in der das Signal eines Gewebes von selbst auf 37 % sinkt",
+        "SE": "Höhe des Echos, als Anteil am vollen Signal",
+        "theta": "Winkel, um den der zweite Puls wendet",
+        "tau": "Zeit vom ersten bis zum zweiten Puls",
+        "df": "wie viel höher die Frequenz dort ist als in der Mitte",
+        "G": "Gradient: Zunahme des Feldes pro Meter",
+        "x": "Ort, von der Mitte aus",
+        "H": "Helligkeit eines Gewebes, als Anteil am vollen Signal",
+        "TR": "Zeit bis zur Wiederholung",
+        "T1": "Zeit, in der sich ein Gewebe zu 63 % erholt",
+        "TE": "Zeit bis zum Echo",
+        "xy": "Lage eines Pfeils quer zum Feld, vom mittleren Pfeil aus gesehen",
+        "z": "Anteil entlang dem Feld; 1 ist ausgeruht",
+        "delta": "wie viele Umdrehungen pro Sekunde der Pfeil schneller ist als der mittlere",
+        "Hx": "Helligkeit am Ort x",
+        "cn": "Messwerte des Echos",
+        "n": "Nummer des Messwerts, vom höchsten Punkt des Echos aus gezählt",
+        "L": "Länge der Zeile, 200 mm"
+      },
+      "computed": {
+        "bloch": "Die Gleichungen von Felix Bloch für einen Pfeil, von einem Platz aus gesehen, der mit dem mittleren mitdreht: Er dreht sich um seinen Vorsprung weiter, schwindet quer zum Feld und wächst entlang dem Feld nach.",
+        "solved": "Zwischen den Pulsen lassen sie sich genau lösen: eine Drehung mal ein Abklingen. Die Pulse selbst gelten als augenblickliche Drehungen. Auch die Summe aller Pfeile steht als Formel da, darum braucht die Seite keine Zeitschritte. Zur Probe wurden die Gleichungen für einzelne Pfeile Schritt für Schritt integriert, mit demselben Ergebnis.",
+        "fourier": "So wird aus den Messwerten wieder eine Zeile: Jeder ist die Stärke einer Welle über den Kopf, und alle Wellen zusammen ergeben das Bild. Der erfundene Kopf ist links und rechts gleich, darum genügen Kosinuswellen.",
+        "fourier_numbers": "Die 101 Messwerte dauern zusammen 1.2 ms: der höchste Punkt des Echos und je 50 davor und danach. Weil es nur so viele sind, schwingt die Kurve an den Kanten etwas über.",
+        "left_out": "Weggelassen sind: dass das Wasser sich bewegt, was späte Echos schwächt; Pulse, die Zeit brauchen; Rauschen; der verschiedene Wassergehalt der Gewebe; Knochen, Haut und Fett; die Ungleichheit des Feldes, während das Bild gelesen wird. Die Zeiten T₁ und T₂ sind Richtwerte für 1.5 T aus einer Tabelle der Wikipedia; bei der Flüssigkeit ist es die Mitte des angegebenen Bereichs."
+      },
+      "sweet": {
+        "trick": "Stellen Sie sich ein Wettrennen vor. Alle starten zusammen, und bald ist das Feld weit auseinandergezogen. Auf ein Zeichen kehren alle um und behalten ihr Tempo. Wer am schnellsten war, hat den weitesten Rückweg, und so kommen alle im selben Augenblick wieder an der Startlinie an. Der zweite Puls ist dieses Zeichen: Er klappt den Fächer um, und wer 1.6 Umdrehungen voraus war, liegt nun 1.6 zurück.",
+        "limits": "Zurück kommt nur, was das ungleiche Feld verdorben hat, denn das bleibt für jeden Pfeil dasselbe. Was die Nachbarn im Gewebe zufällig durcheinanderbringen, lässt sich nicht umkehren. Dieser Verlust ist in jedem Gewebe anders. Damit ist die Frage beantwortet: Die Tonhöhe verrät, wo das Wasser sitzt, und die Stärke des Echos, in welchem Gewebe."
+      }
+    },
+    "checks": {
+      "cases": {
+        "mri": {
+          "pitch": {
+            "title": "1.5 Tesla: 63.87 MHz",
+            "setting": "Der Magnet der Seite, 1.5 T, der Zeitpunkt des ersten Pulses.",
+            "reads": "Wikipedia: In einem Feld von 1 T wird für Wasserstoff mit 42.5781 MHz gesendet. Die Frequenz wächst mit dem Feld.",
+            "why": "Prüft den Takt, in dem sich alle Pfeile drehen. Erlaubt ist ein Zehntausendstel, denn der Wert der Quelle weicht in der fünften Ziffer vom heutigen ab."
+          },
+          "excess": {
+            "title": "Überschuss: 4.94 auf eine Million",
+            "setting": "1.5 T und 37 °C, der Zeitpunkt des ersten Pulses.",
+            "reads": "Wikipedia: Das Verhältnis der Protonen gegen das Feld zu denen entlang dem Feld folgt der Boltzmann-Verteilung, r = exp(−ΔE/kT). Der Energieunterschied ΔE ist hier h·f.",
+            "why": "Prüft, wie wenige Protonen überhaupt zum Signal beitragen. Von Hand mit 63.866 MHz gerechnet, die Seite mit allen Stellen; erlaubt ist ein Zehntausendstel."
+          },
+          "fan": {
+            "title": "Nach 10 ms noch 0.409 des Signals",
+            "setting": "Graue Substanz, 1 ppm Ungleichheit, 10 ms nach dem ersten Puls.",
+            "reads": "Carr und Purcell: Nach dem ersten Puls beginnen die Pfeile aufzufächern, weil das Feld in der Probe verschieden stark ist. Hahn rechnet mit einem Rechteck: Alle Frequenzen zwischen zwei Enden sind gleich häufig.",
+            "why": "Prüft die Formel für den Fächer gegen eine Summe: 10 000 Pfeile, gleichmässig von 32 Hz zu langsam bis 32 Hz zu schnell, einzeln zusammengezählt.",
+            "step": "Jeder Pfeil hat sich nach 10 ms um seinen Vorsprung weitergedreht. Quer dazu heben sich die Anteile auf, längs bleibt der Mittelwert der Kosinus. Dazu kommt der Schwund des Gewebes, exp(−10/100)."
+          },
+          "echo": {
+            "title": "Echo bei 100 ms: 0.368",
+            "setting": "Graue Substanz, zweiter Puls von 180° nach 50 ms, 100 ms nach dem ersten Puls.",
+            "reads": "Wikipedia: Kommt der umkehrende Puls nach der Zeit τ, so entsteht bei 2τ ein Echo. In einfachen Fällen hat es die Höhe exp(−2τ/T₂). Für graue Hirnsubstanz ist T₂ bei 1.5 T rund 100 ms.",
+            "why": "Prüft, dass das Echo alles zurückholt, was das ungleiche Feld genommen hat: Verglichen wird mit dem Signal aller Pfeile, nicht mit der Formel der Seite für das Echo."
+          },
+          "half": {
+            "title": "Zweimal 90°: das halbe Echo, 0.478",
+            "setting": "Hirnflüssigkeit, zweiter Puls von 90° nach 50 ms, 100 ms nach dem ersten Puls.",
+            "reads": "Hahn 1950: Sind beide Pulse 90° stark, so hat das Echo ohne jeden Schwund die Höhe M₀/2. Die Flüssigkeit verliert in 100 ms nur wenig: T₂ liegt laut Wikipedia bei 2100 bis 2300 ms.",
+            "why": "Prüft das Echo hinter einem Puls, der nicht ganz umkehrt. Das Signal daneben ist etwas höher, weil dort auch andere Pfeile mitreden; verglichen wird nur, was als Echo zurückkommt."
+          },
+          "contrast": {
+            "title": "Weisse Substanz im frühen Bild: 0.396",
+            "setting": "Echo nach 16 ms, wiederholt alle 500 ms, 180°.",
+            "reads": "Wikipedia: Nach einem Puls von 90° erholt sich ein Gewebe wie 1 − exp(−t/T₁). Mal exp(−T_E/T₂) für den Verlust bis zum Echo. Weisse Hirnsubstanz hat bei 1.5 T rund T₁ = 780 ms und T₂ = 90 ms.",
+            "why": "Prüft die Helligkeit im Bild. Von Hand: 0.4732 · 0.8371 = 0.3962. Unsicher ist nicht die Rechnung, sondern die Tabelle: Ihre Zeiten sind Richtwerte."
+          }
+        }
+      },
+      "symbols": {
+        "mri_f": "Drehfrequenz der Protonen",
+        "mri_P": "Überschuss entlang dem Feld, auf eine Million Protonen",
+        "mri_r": "Verhältnis der Protonen gegen das Feld zu denen entlang dem Feld",
+        "mri_h": "Planck-Konstante",
+        "mri_k": "Boltzmann-Konstante",
+        "mri_T": "Temperatur des Körpers",
+        "mri_S": "Signal, als Anteil am vollen Signal",
+        "mri_N": "Zahl der Pfeile, 10 000",
+        "mri_d": "wie viel schneller Pfeil i ist als der mittlere, −32 bis 32 Hz",
+        "mri_t": "Zeit nach dem ersten Puls, 10 ms",
+        "mri_T2": "Zeit, in der das Signal des Gewebes auf 37 % sinkt",
+        "mri_tau": "Zeit vom ersten bis zum zweiten Puls",
+        "mri_H": "Helligkeit im Bild, als Anteil am vollen Signal",
+        "mri_TR": "Zeit bis zur Wiederholung",
+        "mri_T1": "Zeit, in der sich das Gewebe zu 63 % erholt",
+        "mri_TE": "Zeit bis zum Echo"
+      }
+    }
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "bucket": {
+      "view_scene": "Il perno nella sua scatola visto di lato, il recipiente sopra in sezione e il suono come anelli",
+      "view_chart": "Il livello a 1 m secondo il tono, per il perno da solo e il recipiente aperto e con coperchio",
+      "view_trick": "Quanto bene una superficie trasmette il suo moto come suono, secondo ka",
+      "at": {
+        "pin": "Da una scatola sporge un perno di metallo. Un eccitatore lo fa tremare su e giù al ritmo della musica, a 440 Hz di meno di un millesimo di millimetro. Avvicinando l’orecchio, non si sente quasi nulla.",
+        "vessel": "Appoggiate un bicchiere, un barattolo o un secchio con il fondo sulla punta, e la musica esce forte e chiara dal recipiente. Il suo fondo si muove con il perno e diventa la membrana di un altoparlante.",
+        "question": "Perché il fondo più grande fa tanta differenza? E perché un secchio aperto suona più povero nei bassi di uno con il coperchio?"
+      },
+      "play": {
+        "title": "Appoggiare e ascoltare",
+        "hint": "Appoggiate un recipiente sul perno e scegliete il tono. I livelli valgono a 1 m, mediati su tutte le direzioni; il perno si muove con la stessa velocità con e senza recipiente.",
+        "put_on": "Appoggiare",
+        "take_off": "Togliere",
+        "vessel": "Recipiente",
+        "vessels": {
+          "cup": "Bicchiere",
+          "jar": "Barattolo",
+          "bucket": "Secchio"
+        },
+        "top": "Sopra",
+        "open": "aperto",
+        "lid": "coperchio",
+        "hz": "Tono",
+        "hz_hint": "La frequenza che suona il perno, da 50 Hz a 10 kHz. Il segno: 440 Hz, il la da cui parte la pagina.",
+        "across": "Diametro del fondo",
+        "across_hint": "Più largo è il fondo, più aria spinge. I segni: bicchiere 6 cm, barattolo 8 cm, secchio 24 cm.",
+        "depth": "Profondità",
+        "depth_hint": "Quanto percorre il suono dalla faccia interna del fondo fino all’apertura. I segni: bicchiere 9 cm, barattolo 12 cm, secchio 25 cm; 0 è una lastra piatta.",
+        "speed": "Velocità del perno",
+        "speed_hint": "La velocità massima con cui il perno sale e scende: il volume dell’amplificatore. Il segno: 2 mm/s, come all’inizio.",
+        "caption": "La scatola con l’eccitatore, il perno e, appoggiato, il recipiente in sezione con il fondo sulla punta. Gli anelli mostrano il suono, tanto più marcati quanto più è forte a 1 m; il tremolio è molto esagerato.",
+        "pin_short": "Perno",
+        "level_short": "A 1 m: {{db}} dB",
+        "status": {
+          "alone": "Il perno da solo a {{hz}} Hz: {{pin}} dB a 1 m.",
+          "on": "Con il recipiente: {{vessel}} dB invece di {{pin}} dB, {{gain}} dB in più."
+        },
+        "pin_tile": "Perno da solo",
+        "vessel_tile": "Con recipiente",
+        "gain_tile": "Più forte di",
+        "closed_tile": "Con coperchio",
+        "open_tile": "Aperto",
+        "low_tile": "Più forte, molto in basso",
+        "corner_tile": "Aperto forte come chiuso",
+        "swing_tile": "Escursione del perno",
+        "area_tile": "Fondo rispetto alla punta",
+        "ka_tile": "ka del fondo",
+        "sound_hint": "Un tono sinusoidale alla frequenza scelta, forte quanto suona a 1 m: 70 dB a pieno volume, il perno da solo resta muto. Muto sopra 4 kHz."
+      },
+      "chart": {
+        "caption": "Il livello a 1 m secondo il tono, da 50 Hz a 10 kHz: il perno da solo e, appoggiato, il recipiente aperto e con coperchio (ciò che non è scelto, tratteggiato); il punto al tono scelto, la linea punteggiata a 0 dB.",
+        "axis_db": "dB a 1 m",
+        "axis_hz": "Hz",
+        "pin_line": "perno",
+        "open_line": "aperto",
+        "closed_line": "coperchio"
+      },
+      "trick": {
+        "caption": "Quanto bene una superficie trasmette il suo moto come suono, r secondo ka, entrambi in scala logaritmica: un pistone in una parete (tratteggiato), una superficie libera con il retro chiuso (la metà) e il secchio aperto. I punti: la punta del perno e il fondo del secchio aperto a 440 Hz.",
+        "pin_dot": "perno",
+        "bottom_dot": "secchio",
+        "wall_line": "in una parete"
+      },
+      "model": {
+        "intro": "Un altoparlante spinge l’aria avanti e indietro. Che ne nasca suono dipende da quanto è grande la superficie che spinge rispetto alla lunghezza d’onda: una superficie piccola sposta l’aria soprattutto di lato invece di mandarla lontano come onda.",
+        "power": "La potenza che una superficie S cede all’aria muovendosi avanti e indietro con la velocità U. r è la sua resistenza di radiazione divisa per ρcS (Aarts 2026): la parte del moto che se ne va come suono.",
+        "wall": "Per un pistone circolare di raggio a in una parete (Aarts 2026, eq. 15): r cresce come (ka)² finché ka è piccolo e raggiunge 1 sopra ka ≈ 1, con un superamento vicino a ka ≈ 2,5. k è il numero d’onda, 2π diviso la lunghezza d’onda.",
+        "wall_numbers": "A 440 Hz la punta del perno, larga 3 mm, ha ka = 0,012; il fondo del secchio, largo 24 cm, ka = 0,97: in una parete trasmetterebbe il suo moto come suono con r = 0,40.",
+        "open_intro": "Né il perno né il recipiente stanno in una parete. Una superficie con il retro chiuso, la punta sul suo perno o il fondo di un recipiente con coperchio, irradia in tutto lo spazio e nei bassi ha metà della resistenza che avrebbe in una parete (Aarts: il tubo rispetto al pistone).",
+        "half": "Libera, con il retro chiuso: la metà. Esatto nei bassi; a ka = 1 sta l’11 % sotto il tubo di Aarts, e dove una superficie concentra il suono in avanti, fino a 3 dB troppo in basso.",
+        "short": "Un recipiente aperto: la faccia interna del fondo spinge l’aria del recipiente in senso opposto, ed essa esce dall’apertura, il percorso d più in là. Due sorgenti opposte quasi si annullano nei bassi: il cortocircuito acustico. d è la profondità h più il bordo proprio della lastra, 8a/(3π) (Soares e Debut 2023).",
+        "short_numbers": "Per il secchio d = 35,2 cm. Aperto e con coperchio è forte uguale a 294 Hz; sopra, aperto è più forte, sotto più debole: di 8,7 dB a 100 Hz, di 14,6 dB a 50 Hz. Una lastra piatta senza profondità è il disco di Mellow e Kärkkäinen che oscilla nello spazio libero.",
+        "level": "Il livello a 1 m: la potenza sonora rispetto a 1 pW in decibel, distribuita su una sfera di 1 m di raggio (Wikipedia, «Sound power»: L_W = L_p + 10·log₁₀(A_S/A₀)).",
+        "level_numbers": "A 440 Hz e 2 mm/s il perno da solo arriva a −17,7 dB, sotto gli 0 dB della soglia uditiva a 1 kHz. Con il secchio aperto sono 60,3 dB, 78,0 dB in più: 63 milioni di volte la potenza.",
+        "gain": "Nei bassi e con il coperchio, del guadagno resta solo il rapporto dei diametri: l’area cresce con il suo quadrato, r con il quadrato di ka, e quindi la potenza con la quarta potenza.",
+        "gain_numbers": "Il secchio, 80 volte più largo della punta, guadagna così 76,1 dB, il barattolo 57,0 dB, il bicchiere 52,0 dB. Largo il doppio significa 12,0 dB in più."
+      },
+      "computed": {
+        "system": "Sono tutte formule chiuse: nessun ciclo nel tempo, nessuna equazione differenziale. L’unica funzione che una calcolatrice tascabile non conosce è la funzione di Bessel J₁ nella resistenza del pistone.",
+        "bessel": "L’integrale di Bessel, calcolato con la regola del punto medio in N punti. Per questo integrando periodico è esatta fino alle ultime cifre con N = ⌊x⌋ + 40.",
+        "solved": "Sotto ka = 1 la pagina usa invece la serie di r, Σ (−1)^(m+1)·(ka)^(2m)/(m!·(m+1)!), perché 1 − J₁(2ka)/(ka) non perda cifre; così pure la serie di 1 − sin(kd)/(kd) sotto kd = 0,1. Il browser ricalcola le curve del grafico a ogni modifica.",
+        "left_out": "Tralasciato: l’eccitatore. Il perno muove il fondo con la propria velocità, come se il recipiente non pesasse nulla; un eccitatore vero rallenta sotto la massa del recipiente, e il guadagno è minore. Così pure la flessione del fondo, le pareti e la mano, l’aria nel recipiente come un tubo con risonanze proprie, la scatola sotto il perno, gli echi della sala e come l’orecchio pesa i toni."
+      },
+      "sweet": {
+        "trick": "L’area conta due volte. Un fondo 80 volte più largo della punta spinge, alla stessa velocità, 6400 volte più aria. E la trasmette meglio: sotto una superficie piccola l’aria si sposta semplicemente di lato, una grande deve spingerla via. Così anche r cresce con l’area, e la potenza con la quarta potenza della larghezza.",
+        "numbers": "A 440 Hz la punta ha r = 3,7·10⁻⁵, il secchio aperto 0,36: 9800 volte tanto. Per 6400 dell’area fa 63 milioni, 78,0 dB."
+      },
+      "symbols": {
+        "Pi": "potenza sonora irradiata",
+        "rho": "densità dell’aria, 1,2041 kg/m³ a 20 °C",
+        "c": "velocità del suono, 343 m/s a 20 °C",
+        "S": "area della superficie che vibra",
+        "U": "velocità della superficie (ampiezza)",
+        "r": "resistenza di radiazione divisa per ρcS",
+        "rwall": "r di un pistone circolare in una parete",
+        "J1": "funzione di Bessel di prima specie, di ordine uno",
+        "k": "numero d’onda, 2π diviso la lunghezza d’onda",
+        "a": "raggio della superficie",
+        "f": "tono, la frequenza",
+        "rclosed": "r di una superficie libera con il retro chiuso",
+        "ropen": "r del fondo di un recipiente aperto",
+        "d": "percorso dal retro del fondo fino al suo davanti",
+        "h": "profondità del recipiente",
+        "L": "livello a 1 m, su tutte le direzioni",
+        "P0": "potenza di riferimento, 1 pW",
+        "DL": "guadagno del recipiente nei bassi",
+        "D": "diametro del fondo",
+        "ds": "diametro della punta del perno",
+        "x": "argomento della funzione di Bessel, 2ka",
+        "tau": "variabile d’integrazione",
+        "N": "numero di punti"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bucket": {
+          "pin": {
+            "title": "Il perno da solo come monopolo: −17,70 dB",
+            "setting": "Il perno da solo a 440 Hz e 2 mm/s, la sua punta larga 3 mm.",
+            "reads": "Un monopolo di intensità di sorgente Q crea il campo di pressione p = Q/(4πr)·e^(i(ωt − kr)) e irradia la potenza Π = |Q|²/(8πρc); un pistone di area S che vibra con la velocità U ha Q = iωρSU, in uno schermo con un fattore 2. Il tubo ha metà della resistenza del pistone, perché irradia in tutto lo spazio e il pistone solo in un semispazio. La potenza di riferimento è 1 pW, e L_W = L_p + 10·log₁₀(A_S/A₀). Aria a 20 °C: circa 343 m/s e 1,2041 kg/m³.",
+            "why": "Verifica il livello del perno da solo rispetto a un monopolo che irradia in tutto lo spazio. A mano: Π = (2π·440 Hz · 1,2041 kg/m³ · 7,07 mm² · 2 mm/s)²/(8π · 1,2041 kg/m³ · 343 m/s) = 2,13·10⁻¹³ W, e 10·log₁₀(0,213) − 10·log₁₀(4π) = −6,71 − 10,99 = −17,70 dB."
+          },
+          "ka_one": {
+            "title": "Il fondo in una parete a ka = 1: 0,4233",
+            "setting": "Il secchio con coperchio a 454,9 Hz, dove il suo fondo ha ka = 1.",
+            "reads": "Il pistone circolare rigido dello stesso raggio in uno schermo infinito irradia in un semispazio; per esso Zp/ρc = 1 − J₁(2ka)/(ka) − i·H₁(2ka)/(ka), H₁ la funzione di Struve. A ka = 1, Z/ρc = 0,238 − 0,558 i per il tubo, 0,316 − 0,575 i per la calotta e 0,423 − 0,647 i per il pistone. J_α(x) = Σ (−1)^m/(m!·Γ(m + α + 1))·(x/2)^(2m+α), Γ la funzione gamma.",
+            "why": "Verifica l’integrale di Bessel della pagina rispetto alla serie. A mano: J₁(2) = 1 − 1/2 + 1/12 − 1/144 + 1/2880 − … = 0,5767248, quindi r = 0,4232752; Aarts arrotonda a 0,423."
+          },
+          "closed_face": {
+            "title": "Con coperchio rispetto al tubo di Aarts: l’11 % sotto",
+            "setting": "Il secchio con coperchio a 454,9 Hz, ka = 1.",
+            "reads": "Le resistenze di tutti e tre si avvicinano a 1, ma il tubo e la calotta si seguono da vicino; a ka = 1, Z/ρc = 0,238 − 0,558 i per il tubo, 0,316 − 0,575 i per la calotta e 0,423 − 0,647 i per il pistone. Nei bassi Z/ρc ≈ ¼·(ka)² per il tubo e ½·(ka)² per il pistone: il tubo ha metà della resistenza, perché irradia in tutto lo spazio e il pistone solo in un semispazio; anche la calotta irradia in tutto lo spazio e nei bassi ha la stessa resistenza del tubo entro il 4 %.",
+            "why": "Verifica quanto la metà del pistone, che la pagina prende per una superficie libera con il retro chiuso, si scosta a ka = 1 da un radiatore in tutto lo spazio. La pagina: 0,4233/2 = 0,2116, l’11 % sotto il tubo; è ammesso quanto lì distano la calotta e il tubo: 0,316/0,238 − 1 = 33 %."
+          },
+          "free_disc": {
+            "title": "Il disco che oscilla libero: 6,76·10⁻⁹",
+            "setting": "Una lastra piatta senza profondità, larga 4 cm, aperta, a 50 Hz.",
+            "reads": "A basse frequenze, l’impedenza di radiazione di un disco rigido nello spazio libero è Z_R = 2ρcS·((8/27π²)·(ka)⁴ + i·(4/3π)·ka), e la potenza irradiata Π = ½·Re(Z)·U² = (ka)⁴·ρcS·(8/27π²)·U². Un dipolo si può descrivere anche come una coppia di monopoli vicini che irradiano in opposizione di fase, separati da una piccola distanza d, purché d ≪ λ.",
+            "why": "Verifica il cortocircuito della pagina al limite che una fonte conosce: senza profondità d = 8a/(3π), e ½·(ka)²·(kd)²/6 è esattamente (16/27π²)·(ka)⁴. A mano a ka = 0,01832: 6,76·10⁻⁹; è ammesso 10⁻³ per i termini successivi, dell’ordine di (ka)² = 3,4·10⁻⁴."
+          },
+          "two_sources": {
+            "title": "Il secchio aperto a 100 Hz: −8,68 dB",
+            "setting": "Il secchio aperto a 100 Hz, rispetto allo stesso con coperchio.",
+            "reads": "Un monopolo di intensità di sorgente Q crea il campo di pressione p = Q/(4πr)·e^(i(ωt − kr)) e irradia Π = |Q|²/(8πρc); un pistone di area S con la velocità U ha Q = iωρSU. Un dipolo si può descrivere anche come una coppia di monopoli vicini che irradiano in opposizione di fase, separati da una piccola distanza d, purché d ≪ λ. A basse frequenze un disco rigido nello spazio libero irradia Π = (ka)⁴·ρcS·(8/27π²)·U².",
+            "why": "Verifica il cortocircuito rispetto a due monopoli opposti, mediato su tutte le direzioni. A mano: ½·∫₀^π |1 − e^(i·kd·cos θ)|² sin θ dθ in 20 000 anelli, con d = 25 cm + 8·12 cm/(3π) = 35,2 cm e kd = 0,6445, dà 0,1356 di un monopolo da solo, −8,68 dB.",
+            "step": "Nessuna fonte dà la potenza della coppia per ogni kd. I campi Q/(4πr) dei due, a distanza d, sommati, elevati al quadrato e mediati sulla sfera, danno 2·(1 − sin(kd)/(kd)) volte uno solo; è il rapporto tra aperto e con coperchio quando il coperchio lascia un monopolo."
+          },
+          "low_gain": {
+            "title": "Molto in basso, 80 volte più largo: 76,12 dB",
+            "setting": "Il secchio con coperchio rispetto al perno da solo, a 50 Hz.",
+            "reads": "Il primo termine è la massa di radiazione M₀ = 8/3π; il secondo dà la resistenza di radiazione ½·(ka)². Nei bassi Z/ρc ≈ ¼·(ka)² per il tubo e ½·(ka)² per il pistone; il tubo ha metà della resistenza, perché irradia in tutto lo spazio. Un monopolo irradia Π = |Q|²/(8πρc), un pistone di area S con la velocità U ha Q = iωρSU.",
+            "why": "Verifica il guadagno del secchio nei bassi rispetto al rapporto dei diametri. A mano: 40·log₁₀(240 mm/3 mm) = 76,12 dB; al ka = 0,11 del fondo, il termine successivo della serie toglie (ka)²/6 = 0,2 % della sua potenza, 0,009 dB.",
+            "step": "Nessuna fonte dà il guadagno. Con r = ¼·(ka)² per entrambe le superfici, Π = ½·ρcSU²·r va come S·a², la quarta potenza del diametro; a pari velocità il rapporto è (D/d_s)⁴, in decibel 40·log₁₀(D/d_s)."
+          }
+        }
+      },
+      "symbols": {
+        "bucket_Pi": "potenza sonora irradiata",
+        "bucket_Q": "intensità di sorgente del monopolo",
+        "bucket_omega": "pulsazione, 2π·440 Hz",
+        "bucket_rho": "densità dell’aria",
+        "bucket_c": "velocità del suono",
+        "bucket_S": "area della superficie che vibra",
+        "bucket_U": "velocità della superficie (ampiezza)",
+        "bucket_L": "livello a 1 m",
+        "bucket_r": "resistenza di radiazione divisa per ρcS",
+        "bucket_ka": "numero d’onda per raggio",
+        "bucket_J1": "funzione di Bessel di prima specie, di ordine uno",
+        "bucket_x": "argomento di J₁",
+        "bucket_m": "indice della serie",
+        "bucket_rpipe": "resistenza del tubo di Aarts a ka = 1",
+        "bucket_rcap": "resistenza della calotta di Aarts a ka = 1",
+        "bucket_ratio": "potenza della coppia divisa per quella di un monopolo da solo",
+        "bucket_kd": "numero d’onda per la distanza delle sorgenti",
+        "bucket_d": "distanza tra le due sorgenti",
+        "bucket_theta": "angolo rispetto all’asse delle sorgenti",
+        "bucket_DL": "guadagno del secchio",
+        "bucket_D": "diametro del fondo",
+        "bucket_ds": "diametro della punta"
+      }
+    }
+  }
+}

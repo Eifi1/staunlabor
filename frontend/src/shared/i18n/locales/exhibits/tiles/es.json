@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "tiles": {
+      "at": {
+        "wall": "En la pared, cuadrados negros y blancos alternados, fila tras fila, cada fila desplazada media baldosa respecto a la de abajo, con estrechas juntas grises entre ellas. Las juntas son rectas y paralelas, y sin embargo parecen inclinadas: una sube, la siguiente baja, como largas cuñas.",
+        "change": "Las filas se pueden desplazar hasta que las baldosas forman franjas o un tablero de ajedrez, y las juntas se pueden hacer más claras o más oscuras. Con franjas y con el tablero de ajedrez las líneas se ven rectas; con juntas blancas o negras, casi.",
+        "ruler": "Ponga una regla junto a una junta: es recta. Si la quita, vuelve a inclinarse."
+      },
+      "view_wall": "La pared con sus baldosas y juntas",
+      "view_close": "La junta enmarcada de cerca, dibujada cuatro veces más alta que ancha",
+      "view_filtered": "La junta enmarcada de cerca, filtrada como por las primeras células del ojo",
+      "play": {
+        "title": "La pared",
+        "hint": "Desplace la fila de abajo, haga las juntas más claras o más oscuras y ponga la regla. La segunda imagen muestra la junta enmarcada de cerca: tal como es, o filtrada como la transmiten las primeras células del ojo.",
+        "caption_wall": "La pared; enmarcada, la junta que la segunda imagen muestra ampliada",
+        "caption_close": "La junta de cerca, cuatro veces más alta que ancha",
+        "caption_filtered": "Filtrada: clara donde la imagen es más clara que su entorno, oscura donde es más oscura; la línea muestra la inclinación del modelo, cuatro veces más empinada",
+        "filtered": "Imagen filtrada",
+        "filtered_hint": "Muestra la junta como la transmiten las primeras células del ojo: como la diferencia de dos campanas de Gauss.",
+        "ruler": "Poner la regla",
+        "ruler_hint": "Una regla recta junto a una junta; arrástrela a otra.",
+        "offset": "Desplazamiento de la fila de abajo",
+        "offset_hint": "Cuánto está desplazada hacia la derecha la fila bajo la junta enmarcada respecto a la de arriba: 0 da franjas, 1 un tablero de ajedrez.",
+        "tile_unit": "baldosas",
+        "grey": "Claridad de las juntas",
+        "grey_hint": "Cuánta luz devuelven las juntas, en proporción a las baldosas blancas: 0 % es negro, 100 % blanco."
+      },
+      "status": {
+        "rises": "En el modelo, la junta enmarcada sube hacia la derecha {{tilt}}°; las juntas de arriba y de abajo bajan otro tanto: cuñas.",
+        "falls": "En el modelo, la junta enmarcada baja hacia la derecha {{tilt}}°; las juntas de arriba y de abajo suben otro tanto: cuñas.",
+        "straight": "En el modelo, las juntas se ven rectas."
+      },
+      "figures": {
+        "tilt": "Inclinación de la junta enmarcada",
+        "wedge": "Cuña entre dos juntas",
+        "arcmin": "Ancho de junta en la pared de Gregory y Heard"
+      },
+      "chart": {
+        "hint": "La inclinación del modelo para cada claridad de las juntas, de negro a blanco, con su desplazamiento y su ancho de junta.",
+        "tilt": "Inclinación",
+        "grey": "Claridad de las juntas",
+        "now": "Usted"
+      },
+      "change": {
+        "title": "Cambiar las juntas",
+        "hint": "Qué anchas son las juntas, en proporción a la altura de una baldosa. Las juntas anchas invierten la inclinación del modelo.",
+        "mortar": "Ancho de junta",
+        "mortar_hint": "Ancho de las juntas en porcentaje de la altura de una baldosa. Las baldosas de Gregory y Heard medían 7,5 cm de alto, vistas desde 2 m.",
+        "chart_hint": "La inclinación del modelo para cada ancho de junta, con su desplazamiento y su claridad. Donde la curva cae por debajo de cero, la junta enmarcada se inclina en el modelo hacia el otro lado.",
+        "width": "Ancho de junta"
+      },
+      "model": {
+        "intro": "Las primeras células del ojo no informan de la luz en un punto, sino de cuánto más claro u oscuro es que su entorno. El modelo (Morgan y Moulden, 1986) filtra así la imagen de la pared y observa qué ocurre con la junta gris.",
+        "dog": "Cada célula cuenta una pequeña mancha en positivo y un halo mayor a su alrededor en negativo: la diferencia de dos campanas de Gauss, que juntas suman nada. Por eso una superficie uniforme da cero.",
+        "blur": "La pared está hecha de rectángulos, baldosas y juntas. Una campana de Gauss reparte un rectángulo en el producto de dos funciones error, una a lo ancho y otra a lo alto; así la imagen filtrada es exacta en cada punto.",
+        "middle": "En el centro de una junta entre dos baldosas negras, lejos de cualquier blanca: la parte de la campana interior que cae sobre la junta, menos la de la exterior, por su claridad.",
+        "pieces": "Filtrada, una junta gris se deshace en trozos cortos claros y oscuros: claros donde pasa entre dos baldosas negras, oscuros entre dos blancas. Donde una baldosa negra y una blanca se encuentran desplazadas, los trozos quedan oblicuos, más a la derecha arriba que abajo: un «cordón retorcido», como lo dibujó Fraser en 1908. El modelo mide cuán oblicuos quedan.",
+        "lean": "Cada trozo claro cuenta +1 y cada oscuro −1, con su área en su centroide. D dice dónde están los trozos a lo largo de la junta, C cómo se desplaza ese lugar del borde inferior de la junta al superior. θ es la inclinación; positiva, la junta sube hacia la derecha.",
+        "numbers": "En la pared de esta página (desplazada media baldosa, las juntas la mitad de claras que las baldosas blancas, de un 4 % de baldosa de ancho) la junta enmarcada sube 1,09° en el modelo y la siguiente baja otro tanto: cuñas de 2,19°. En el centro de la junta entre dos baldosas negras el filtro da 0,107. Con juntas negras o blancas quedan 0,008°, ni una centésima parte; con franjas y con el tablero de ajedrez, nada. Con juntas de más del 5,7 % de una baldosa, 7,3′ en la pared de Gregory y Heard, la inclinación del modelo se invierte."
+      },
+      "symbols": {
+        "K": "peso con que una célula cuenta la luz a la distancia r, por altura de baldosa al cuadrado",
+        "r": "distancia al centro de la célula, en alturas de baldosa",
+        "sigma_c": "ancho de la campana interior: 2 % de la altura de una baldosa",
+        "sigma_s": "ancho de la campana exterior: 1,6 veces mayor",
+        "F": "imagen filtrada: positiva, más clara que el entorno; negativa, más oscura",
+        "L": "claridad de un rectángulo, baldosa o junta: 0 negro, 1 blanco",
+        "B": "parte de una campana de Gauss en torno a x que cae en el tramo de a a b",
+        "xy": "punto de la pared, a lo ancho y a lo alto, en alturas de baldosa",
+        "ab": "extremos de un rectángulo, a lo ancho o a lo alto, en alturas de baldosa",
+        "F_middle": "imagen filtrada en el centro de una junta entre dos baldosas negras",
+        "g": "claridad de la junta: 0 negro, 1 blanco",
+        "L_d": "claridad de las baldosas negras: 0",
+        "w": "ancho de la junta, en alturas de baldosa",
+        "theta": "inclinación de la junta en el modelo, positiva si sube hacia la derecha",
+        "DC": "sumas sobre los trozos: dónde están, y cómo se desplaza eso a lo ancho de la junta",
+        "s_k": "+1 para un trozo claro, −1 para uno oscuro",
+        "A_k": "área de una parte de un trozo, en alturas de baldosa al cuadrado",
+        "xy_k": "centroide de la parte: a lo largo de la junta y sobre su centro, en alturas de baldosa",
+        "kappa": "π por altura de baldosa: una vuelta cada dos baldosas, negra y blanca",
+        "x_erf": "el punto en que se calcula la función error",
+        "n": "número del término de la serie",
+        "dx": "cuánto se desplazan hacia la derecha trozos uniformemente oblicuos del borde inferior de la junta al superior, en alturas de baldosa"
+      },
+      "sweet": {
+        "cords": "La ilusión no está en la pared, sino en el primer paso de la visión: las células informan de diferencias con el entorno, y así una junta gris recta se convierte en una cadena de trozos oblicuos claros y oscuros. La visión los une en una línea que queda oblicua como ellos.",
+        "grey": "Para eso hacen falta juntas grises: solo ellas se vuelven claras entre baldosas negras y oscuras entre blancas. Una junta blanca es casi en todas partes más clara que su entorno, una negra casi en todas partes más oscura; salvo manchas en las esquinas de las baldosas no hay trozos que puedan quedar oblicuos, y la línea se ve casi recta.",
+        "offset": "Y hace falta el desplazamiento: las franjas y el tablero de ajedrez son su propia imagen especular, donde una inclinación a la derecha tendría al lado otra igual a la izquierda. Entre ambos, en la pared de esta página, la junta enmarcada se inclina siempre hacia el mismo lado, más con algo más de media baldosa, como lo vieron Gregory y Heard: ningún cambio brusco cuando las filas pasan por el centro.",
+        "chart_hint": "La inclinación del modelo para cada desplazamiento, de franjas (0) al tablero de ajedrez (1), con sus juntas.",
+        "offset_axis": "Desplazamiento (baldosas)"
+      },
+      "computed": {
+        "system": "Sin paso de tiempo ni ecuación diferencial: la imagen filtrada es una suma de expresiones cerradas, la inclinación una suma sobre ella. La página calcula la función error ella misma, con una serie de términos todos positivos, igual en el navegador que en el modelo de Python; a partir de x = 6 vale 1 salvo 2·10⁻¹⁷.",
+        "series": "La función error como serie de términos positivos: nada se cancela, y cada término sale del anterior con una multiplicación y una división.",
+        "grid": "La junta enmarcada se lee en una cuadrícula: un período, de dos baldosas de largo, en 200 celdas, su ancho en 16. Cada celda se divide por su centro en cuatro triángulos, la imagen filtrada se toma como lineal en ellos y cada triángulo se corta donde cambia de signo (los pasos por cero de Marr y Hildreth); lo que se aparta de cero menos de una milmillonésima no cuenta ni como claro ni como oscuro. Reflejada, la cuadrícula es la misma, por eso las franjas y el tablero de ajedrez dan exactamente cero.",
+        "even": "Qué significa θ: para trozos uniformemente oblicuos, desplazados Δx del borde inferior de la junta al superior, θ es la inclinación del eje largo de un trozo de una baldosa de largo.",
+        "left_out": "Omitido, y dicho: con qué fuerza ven las personas la inclinación; el modelo da la dirección y dónde desaparece, y su ángulo es lo oblicuo de los trozos, no una ilusión medida. El paso de los trozos a la línea vista, que la visión da sobre muchos trozos; Kitaoka y sus colegas encontraron que un filtro redondo no daba cordones retorcidos de forma fiable en sus figuras. La óptica del ojo, sus muchos tamaños de filtro a la vez y la distancia: aquí el filtro tiene un solo tamaño respecto a las baldosas. Y la ligera inclinación que las personas aún ven con juntas negras finas (la figura de Münsterberg): el modelo la pierde."
+      }
+    },
+    "checks": {
+      "cases": {
+        "tiles": {
+          "uniform": {
+            "title": "Negro uniforme: el filtro da cero",
+            "setting": "Juntas negras; leído en el centro de una junta entre dos baldosas negras, a un cuarto de baldosa de la blanca más cercana.",
+            "reads": "La diferencia de dos campanas de Gauss suma cero; a una superficie uniforme no responde.",
+            "why": "Comprueba que la campana interior y la exterior pesan lo mismo: si una pesara más, un lugar uniformemente negro dejaría un resto, y cada junta tendría una base falsa.",
+            "step": "Junta negra entre baldosas negras: hasta donde llega el filtro, todo es negro. Las baldosas blancas están a un cuarto de baldosa, 12,5 anchos de la campana interior; lo que la exterior aún alcanza allí está por debajo de 10⁻¹⁴."
+          },
+          "filter": {
+            "title": "El centro de una junta gris entre negro: 0,107",
+            "setting": "La pared de la página: desplazada media baldosa, las juntas la mitad de claras que el blanco, de un 4 % de baldosa de ancho; leído en el centro de la junta entre dos baldosas negras.",
+            "reads": "La probabilidad de que una magnitud con distribución normal esté entre L_a y L_b es ½(erf((L_b − μ)/(√2σ)) − erf((L_a − μ)/(√2σ))); la diferencia de dos campanas de Gauss es una menos la otra, y la razón de sus anchos de Marr y Hildreth es 1,6.",
+            "why": "Comprueba la propia imagen filtrada, con la función error de la biblioteca estándar en lugar de la serie de la página: un factor √2 equivocado, las campanas intercambiadas o un ancho erróneo moverían el valor.",
+            "step": "A lo largo de la junta todo cae sobre ella, a lo ancho la parte erf(w/(2√2σ)) de cada campana; las baldosas de al lado son negras, 0. Con w = 0,04, σ_c = 0,02 y σ_s = 0,032: 0,5·(erf 0,7071 − erf 0,4419) = 0,5·(0,6827 − 0,4680) = 0,107."
+          },
+          "grey": {
+            "title": "Juntas negras o blancas: casi ninguna inclinación",
+            "setting": "La pared de la página con juntas negras; comparada con blancas y con grises.",
+            "reads": "Gregory y Heard: la distorsión solo aparece cuando la luminancia de las juntas está entre la de las baldosas oscuras y la de las claras, o no es mucho más oscura ni más clara. Nematzadeh y Powers encontraron en su modelo de filtros inclinaciones muy pequeñas para juntas negras y blancas.",
+            "why": "Comprueba el corazón de la ilusión: una junta negra es casi en todas partes más oscura que su entorno, una blanca más clara, y no hay trozos que queden oblicuos. Si el modelo contara simples restos de redondeo como trozos, quedaría una inclinación.",
+            "step": "Se mide la mayor de las dos inclinaciones, dividida por la de las juntas grises: 0,008° frente a 1,09°, 0,0075. Se admite una centésima; el resto procede de manchas en las esquinas de las baldosas blancas."
+          },
+          "stripes": {
+            "title": "Franjas y tablero de ajedrez: ninguna inclinación",
+            "setting": "La pared de la página sin desplazamiento (franjas); comparada con una baldosa de desplazamiento (tablero de ajedrez).",
+            "reads": "Las líneas entre filas escalonadas de rectángulos oscuros y claros parecen inclinadas; las cuñas se invierten cuando una fila de cada dos se desplaza medio ciclo.",
+            "why": "Comprueba la propia medición: las franjas y el tablero de ajedrez son su propia imagen especular. Si el modelo midiera una inclinación que no viene de los trozos, de su cuadrícula por ejemplo, aquí quedaría.",
+            "step": "Reflejada (x → −x), una inclinación θ pasa a −θ. Las franjas son simétricas respecto al centro de una baldosa, el tablero de ajedrez respecto al borde entre dos; así θ = −θ = 0. La cuadrícula de la página, reflejada en el mismo lugar, es la misma."
+          },
+          "wide": {
+            "title": "Juntas anchas: la inclinación se invierte, a 7,3′",
+            "setting": "La pared de la página con juntas de un 6 % de baldosa de ancho.",
+            "reads": "Gregory y Heard: la distorsión solo aparece con juntas estrechas, no más anchas de unos 10 minutos de arco, o se pierde; sus baldosas medían 7,5 cm de alto, vistas desde 2 m. A partir del filtro de Morgan y Moulden, Earle y Maskell predijeron que la inclinación se invierte con juntas lo bastante anchas, y lo mostraron.",
+            "why": "Comprueba el tamaño del filtro frente a la pared: si fuera mucho mayor o menor, la inclinación acabaría con anchos muy distintos. Se admite un tercio: «unos», y el modelo tiene un solo tamaño de filtro.",
+            "step": "Se busca el ancho de junta con que la inclinación del modelo pasa por cero, por bisección entre el 5 % y el 6 % de una baldosa: 5,68 %. En una baldosa de 7,5 cm son 4,26 mm, vistos desde 2 m 7,3′."
+          }
+        }
+      },
+      "symbols": {
+        "tiles_F": "imagen filtrada",
+        "tiles_K": "diferencia de las dos campanas de Gauss",
+        "tiles_L": "claridad, igual en todas partes",
+        "tiles_g": "claridad de la junta: 0,5",
+        "tiles_Ld": "claridad de las baldosas negras: 0",
+        "tiles_w": "ancho de la junta, en alturas de baldosa",
+        "tiles_sigma": "anchos de la campana interior y de la exterior: 0,02 y 0,032 alturas de baldosa",
+        "tiles_theta": "inclinación de la junta en el modelo con la claridad g o el desplazamiento s",
+        "tiles_grey": "claridad de la junta: 0 negro, ½ gris, 1 blanco",
+        "tiles_s": "desplazamiento de la fila de abajo, en baldosas",
+        "tiles_wstar": "ancho de junta con que la inclinación del modelo pasa por cero, en alturas de baldosa",
+        "tiles_hd": "altura de una baldosa y distancia del ojo: 7,5 cm y 2 m"
+      }
+    }
+  }
+}

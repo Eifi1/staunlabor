@@ -1,0 +1,115 @@
+{
+  "experiments": {
+    "harmonograph": {
+      "at": {
+        "pen": "Zwei Pendel hängen nebeneinander. Am einen ist ein Stift befestigt, der quer schwingt; am anderen ein Zeichenbrett, das längs schwingt. Man lenkt beide aus und lässt sie los.",
+        "picture": "Der Stift zeichnet, was beide Schwingungen zusammen ergeben. Weil beide langsam ausklingen, wird die Figur Runde um Runde kleiner: eine Spirale aus feinen Linien, die sich je nach Takt der Pendel zu einer Rosette, einer Schleife oder einem Stern fügt."
+      },
+      "play": {
+        "title": "Zeichnen lassen",
+        "hint": "Der Stift zeichnet im Zeitraffer. Ändern Sie unten das Verhältnis der Pendel, und eine neue Zeichnung beginnt.",
+        "finish": "Fertig zeichnen",
+        "restart": "Neu zeichnen",
+        "save": "Bild speichern",
+        "time": "Gezeichnet",
+        "ratio": "Nahe am Verhältnis {{p}} : {{q}} (Stift : Brett)",
+        "detune": "Abweichung davon",
+        "turn": "Eine Drehung der Figur",
+        "fades": "Auf ein Zehntel ausgeklungen"
+      },
+      "views": {
+        "drawing": "Die Zeichnung auf dem Brett, mit dem Stift an seiner jetzigen Stelle",
+        "caption": "Das Zeichenbrett von oben"
+      },
+      "change": {
+        "title": "Die Pendel einstellen",
+        "hint": "Das Verhältnis legt die Länge des Brettpendels fest: Ein Viertel der Länge schwingt doppelt so schnell. Jede Änderung beginnt eine neue Zeichnung.",
+        "ratio": "Verhältnis Stift : Brett",
+        "detune": "Verstimmung",
+        "detune_hint": "Wie weit das Brett vom genauen Verhältnis abweicht. Schon ein Prozent lässt die Figur sich drehen.",
+        "phase": "Startpunkt des Bretts",
+        "phase_hint": "Wo in seiner Schwingung das Brett startet: 0° ganz aussen, 90° beim Durchgang durch die Mitte.",
+        "pen_amplitude": "Ausschlag des Stiftpendels",
+        "board_amplitude": "Ausschlag des Brettpendels",
+        "damping": "Reibung",
+        "damping_hint": "Wie schnell die Schwingungen ausklingen; dieselbe für beide Pendel.",
+        "length": "Länge des Stiftpendels",
+        "length_hint": "Ein längeres Pendel schwingt langsamer; das Brettpendel folgt im gewählten Verhältnis."
+      },
+      "model": {
+        "intro": "Zwei Pendel, jedes für sich. Der Stift bewegt sich mit dem einen quer, das Brett mit dem anderen längs; gezeichnet wird, wo der Stift auf dem Brett steht.",
+        "place": "Die Stelle des Stifts auf dem Brett: quer, was das Stiftpendel ausschlägt, längs, was das Brettpendel ausschlägt.",
+        "small": "Bei kleinen Ausschlägen schwingt jedes Pendel wie ein Kosinus, dessen Weite mit der Zeit abklingt. Die Frequenz hängt nur von der Länge ab.",
+        "ratio": "Das Verhältnis der beiden Takte ist darum die Wurzel aus dem umgekehrten Verhältnis der Längen. Bei einem einfachen Verhältnis wie 2 : 3 schliesst sich die Figur und schrumpft nur."
+      },
+      "symbols": {
+        "xy": "die Stelle des Stifts auf dem Brett, quer und längs",
+        "lengths": "die Längen von Stift- und Brettpendel",
+        "theta": "ihre Ausschläge",
+        "theta0": "der Ausschlag zu Beginn",
+        "c": "die Dämpfung: die Weite fällt wie e hoch −c·t/2",
+        "f": "die Frequenz, Schwingungen pro Sekunde",
+        "phi": "wo in seiner Schwingung das Pendel startet",
+        "g": "Fallbeschleunigung, 9.81 m/s²",
+        "f12": "die Frequenzen von Stift- und Brettpendel",
+        "turn": "die Zeit für eine ganze Drehung der Figur",
+        "pq": "das einfache Verhältnis, nahe dem die Takte liegen"
+      },
+      "sweet": {
+        "near": "Liegen die Takte nahe an einem einfachen Verhältnis p : q, aber nicht genau darauf, behält die Figur ihre Form und dreht sich langsam weiter – einmal in dieser Zeit. Je näher, desto langsamer.",
+        "closed": "Diese Pendel stehen genau im Verhältnis {{p}} : {{q}}: Die Figur schliesst sich und schrumpft nur. Verstimmen Sie das Brett um ein Prozent, und sie beginnt sich zu drehen.",
+        "turns": "Diese Pendel liegen {{detune}} % neben {{p}} : {{q}}: Die Figur dreht sich anfangs einmal in {{turn}} s.",
+        "widths": "Und sie dreht sich selbst bei einem genauen Verhältnis, wenn die Pendel verschieden weit schwingen: Ein weiter Ausschlag dauert etwas länger als ein enger. Stellen Sie das Stiftpendel auf 30° und das Brettpendel auf 5°, und die geschlossene Figur öffnet sich."
+      },
+      "computed": {
+        "system": "Zwei Gleichungen zweiter Ordnung, die des gedämpften Pendels, mit dem vollen Sinus statt der Näherung für kleine Ausschläge. Weil die Dämpfung keine geschlossene Lösung zulässt, rechnet der Rechenkern sie mit dem Runge-Kutta-Verfahren in Schritten von einer Millisekunde, und die Seite zeichnet mit denselben Schritten – einige Hundert pro Bild.",
+        "theta_dd": "die Winkelbeschleunigung des Pendels i",
+        "theta_d": "seine Winkelgeschwindigkeit"
+      }
+    },
+    "checks": {
+      "cases": {
+        "harmonograph": {
+          "wide_slower": {
+            "title": "Weiter ausgelenkt, langsamer",
+            "setting": "Das Stiftpendel, 80 cm, um 30° ausgelenkt, ohne Reibung.",
+            "reads": "Das genaue Pendel braucht für hin und zurück 4K(sin(θ₀/2)) in Einheiten von √(L/g); bei kleinen Ausschlägen wird daraus 2π√(L/g).",
+            "why": "Prüft das volle sin θ in der Zeitschleife der Seite: 1.8258 s, 1.7 % langsamer als bei kleinem Ausschlag. K ist hier als Integral summiert, nicht wie in der Engine über das arithmetisch-geometrische Mittel.",
+            "step": "Die erste Quelle rechnet das Pendel in einer Zeit, in der g/L = 1 ist, die zweite definiert K, die dritte gibt die Einheit der Zeit, 1/ω₀ = √(L/g)."
+          },
+          "closes": {
+            "title": "Genau 2:3: Die Figur schliesst sich",
+            "setting": "Verhältnis 2:3 ohne Verstimmung, beide Pendel um 12° ausgelenkt, ohne Reibung.",
+            "reads": "Bei einem ganzzahligen Verhältnis der Frequenzen schliesst sich die Figur; gleich weit ausgelenkt, stehen die Perioden genau wie √(L₁/L₂).",
+            "why": "Prüft, dass die Zeitschleife beide Pendel im selben Takt hält: Nach zwei Schwingungen des Stifts, 3.599 s, steht er 9 · 10⁻¹² m neben seinem Anfang.",
+            "step": "Die zweite Quelle gibt die Periode 4K(sin(θ₀/2)) in Einheiten von √(L/g): Bei gleichem Ausschlag ist K für beide gleich, und die Perioden stehen wie √(L₁/L₂) = 3/2. Die erste sagt, dass sich die Figur dann schliesst."
+          },
+          "turns": {
+            "title": "Verschieden weit ausgelenkt: Die Figur dreht sich",
+            "setting": "Verhältnis 2:3, um 0.67 % verstimmt wie beim Öffnen der Seite, aber der Stift um 30° und das Brett um 5° ausgelenkt, ohne Reibung.",
+            "reads": "Knapp neben 2:3 behält die Figur ihre Form und dreht sich, einmal in 1/|3f₁ − 2f₂|; die Frequenzen sind die der genauen Pendel bei ihren Ausschlägen.",
+            "why": "Prüft, dass der weitere Ausschlag langsamer schwingt: einmal in 25.7 s. Mit den Frequenzen kleiner Ausschläge wären es 89.7 s, der Fehler der ersten Fassung.",
+            "step": "Die erste Quelle sagt, dass eine kleine Verstimmung die Figur wandern lässt. Für ein Verhältnis p:q kehrt dieselbe Form wieder, sobald sich die Phase um 2π/p verschoben hat, also nach 1/|q·f₁ − p·f₂|. Die Frequenzen kommen aus der Periode der zweiten und dritten Quelle."
+          },
+          "fades": {
+            "title": "Die Schwingung klingt ab",
+            "setting": "Das Stiftpendel um 2° ausgelenkt, mit der Reibung der Seite, 0.02 pro Sekunde.",
+            "reads": "Mit der Reibung c·θ′ klingt der Ausschlag wie e^(−ct/2) ab, auf ein Zehntel nach 2·ln 10/c.",
+            "why": "Prüft die Reibung in der Zeitschleife: 230.26 s bis zum Zehntel. Bei 2° ist das Pendel nicht ganz linear und verliert seine Energie anfangs etwas schneller; daher 1.4 · 10⁻⁵.",
+            "step": "Die Quelle schreibt die Reibung als 2ζω₀; hier ist das c, die Abklingrate ζω₀ also c/2."
+          }
+        }
+      },
+      "symbols": {
+        "harm_L": "Länge des Pendels",
+        "harm_T12": "Perioden von Stift und Brett",
+        "harm_L12": "Längen der Pendel von Stift und Brett",
+        "harm_xy": "Ort des Stifts auf dem Brett",
+        "harm_turn": "Zeit, in der sich die Figur einmal dreht",
+        "harm_f12": "Frequenzen von Stift und Brett",
+        "harm_thetamax": "Ausschlag an den Umkehrpunkten",
+        "harm_c": "Reibung des Pendels"
+      }
+    }
+  }
+}

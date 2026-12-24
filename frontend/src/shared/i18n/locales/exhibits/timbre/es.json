@@ -1,0 +1,147 @@
+{
+  "experiments": {
+    "timbre": {
+      "at": {
+        "note": "Cuando una flauta y un violín tocan la misma nota, el aire oscila en ambos casos las mismas veces por segundo. Aun así, se oye enseguida quién toca.",
+        "slide": "Empiece con un solo tono puro y vaya añadiendo los armónicos, tonos con el doble, el triple, el cuádruple de la frecuencia. Después quite el fundamental."
+      },
+      "view_mix": "Arriba, una onda durante doce milisegundos con sus parciales; abajo, diez barras: la fuerza de cada parcial",
+      "view_trick": "Tres ondas de formas distintas hechas de los mismos diez parciales",
+      "play": {
+        "title": "Mezclar un sonido",
+        "hint": "Arrastre las barras o elija una mezcla. Con el sonido activado oirá qué cambia y qué no.",
+        "add": "Añadir los parciales",
+        "add_all": "Mostrar todos",
+        "recipe": "Mezcla",
+        "recipe_own": "Mezcla: la suya",
+        "recipe_triangle": "Triángulo",
+        "recipe_square": "Cuadrada",
+        "recipe_sawtooth": "Diente de sierra",
+        "first": "Fundamental",
+        "first_with": "con",
+        "first_without": "sin",
+        "phase": "Los parciales empiezan",
+        "phase_start": "todos en cero",
+        "phase_crest": "todos en su cresta",
+        "phase_alternate": "alternando",
+        "highest": "Parciales hasta el número",
+        "picked": "Elegir un parcial",
+        "level": "Fuerza del parcial {{n}}",
+        "level_hint": "1 es tan fuerte como el fundamental en las tres mezclas. También se puede arrastrar la barra del dibujo.",
+        "pitch": "Frecuencia del fundamental",
+        "partial_axis": "Parcial: múltiplo del fundamental",
+        "sound_hint": "Un tono continuo con exactamente estos parciales, con la misma fuerza media en todas las mezclas.",
+        "caption": "Trazo grueso: la suma. Pálido: los parciales por separado. Discontinuo: la forma a la que tiende la mezcla. La medida de arriba muestra una repetición. «Alternando» significa: los parciales pares en su cresta y los impares en cero; sin pares no cambia nada.",
+        "repeats": "Repeticiones",
+        "top": "Parcial más alto",
+        "share": "Potencia en el fundamental",
+        "rms": "Fuerza media",
+        "peak": "Mayor oscilación",
+        "status": {
+          "silent": "Silencio: no suena ningún parcial.",
+          "single": "Un solo parcial: un tono puro de {{hz}} Hz.",
+          "tone": "{{parts}} parciales, una nota: la onda se repite {{hz}} veces por segundo, como el fundamental solo.",
+          "missing": "Falta el fundamental y, aun así, la onda se repite {{hz}} veces por segundo.",
+          "higher": "Estos parciales tienen una medida común mayor: la onda se repite {{hz}} veces por segundo en lugar de {{f}}."
+        }
+      },
+      "trick": {
+        "peak": "oscilación {{n}}",
+        "caption": "Diez parciales de la mezcla «diente de sierra», igual de fuertes en los tres casos, solo desplazados entre sí. Dos repeticiones."
+      },
+      "sweet": {
+        "note": "La nota dice cuántas veces se repite la onda. El timbre dice de qué está mezclada. La flauta y el violín repiten igual de a menudo, pero la flauta pone la mayor parte en sus primeros parciales y el violín tiene una larga serie de ellos.",
+        "phase": "Parece natural, pues, que el oído oiga la forma de la onda. Apenas: al desplazar los parciales entre sí surgen formas muy distintas. La mayor oscilación es de 1,71, 2,93 o 1,50. La fuerza media sigue siendo 0,88.",
+        "ear": "Hermann von Helmholtz mezcló tonos de diapasones y no oyó diferencia alguna entre tales desplazamientos. Experimentos posteriores encontraron una, pero pequeña, algo mayor en los tonos graves. Active el sonido y compare usted mismo.",
+        "end": "Un instrumento real se reconoce por algo más que su mezcla: por cómo empieza y se apaga el tono, por el aliento o el arco. Por eso nada aquí suena del todo como una flauta o un violín."
+      },
+      "model": {
+        "intro": "Un sonido uniforme puede componerse de tonos puros, sus parciales. El primero es el fundamental; los demás se llaman armónicos superiores. Sus frecuencias son múltiplos enteros de la primera.",
+        "sum": "La presión sonora es la suma de los parciales. Cada uno tiene una fuerza y una fase: el punto de su oscilación en el que empieza.",
+        "period": "Tras una oscilación del fundamental, cada parcial ha completado un número entero de oscilaciones y todo vuelve a empezar. Por eso todas las mezclas se repiten igual de a menudo.",
+        "missing": "Esto vale también cuando falta el fundamental: 440, 660 y 880 Hz juntos se repiten 220 veces por segundo. Casi siempre se sigue oyendo la nota de 220 Hz. Con pocos parciales las personas difieren; algunas oyen más bien los armónicos por separado.",
+        "mixes": "Las tres mezclas por orden: triángulo, cuadrada, diente de sierra. Con cada vez más parciales y las fases adecuadas, la suma se acerca a estas formas.",
+        "instruments": "Ningún instrumento suena exactamente así, pero cada uno se inclina hacia un lado. La flauta se acerca al tono puro. Las notas graves del clarinete tienen parciales impares fuertes y pares débiles, como la cuadrada; eso suena hueco. El arco del violín mueve la cuerda de forma parecida a un diente de sierra, con parciales pares e impares.",
+        "links": "De dónde viene la mezcla lo muestran",
+        "power": "La fuerza media de la onda, su valor eficaz. Las fases no aparecen en ella: desplazar cambia la forma, no la fuerza.",
+        "share": "Con diez parciales, el fundamental lleva el 98,6 % de la potencia en el triángulo, el 84,5 % en la cuadrada y el 64,5 % en el diente de sierra. Así, el triángulo es ya casi un tono puro.",
+        "gibbs": "Junto a cada salto, la suma se pasa de la onda cuadrada: con diez parciales, un 9,1 % del salto; con cuantos se quiera, todavía un 8,95 %. Más parciales hacen el pico más estrecho, no más bajo."
+      },
+      "computed": {
+        "wave": "La onda es la suma de diez curvas sinusoidales como máximo, calculada de nuevo en cada punto dibujado. La mayor oscilación es el valor más grande en 2000 puntos de una oscilación del fundamental.",
+        "repeats": "Cuántas veces se repite la onda lo decide el máximo común divisor de los números que suenan. Para 2, 3 y 4 es 1; para 2, 4 y 6 es 2.",
+        "sound": "El sonido se genera en el navegador con los mismos números, fases incluidas. Siempre se lleva a la misma fuerza media. Para el oído eso no es exactamente la misma sonoridad: oye mejor las frecuencias medias que las graves.",
+        "left_out": "Se dejan fuera el comienzo y la extinción, el ruido del aliento y del arco, el temblor de la altura y los parciales que no son múltiplos enteros, como en una cuerda rígida de piano."
+      },
+      "symbols": {
+        "p": "presión sonora, en relación con el primer parcial entero",
+        "t": "tiempo",
+        "n": "número del parcial",
+        "a": "fuerza del parcial n",
+        "f": "frecuencia del fundamental",
+        "phi": "fase del parcial n",
+        "rms": "fuerza media (valor eficaz)",
+        "delta": "exceso como parte del salto",
+        "x": "ángulo sobre el que se integra",
+        "frep": "repeticiones de la onda",
+        "gcd": "máximo común divisor"
+      }
+    },
+    "checks": {
+      "cases": {
+        "timbre": {
+          "orchestra": {
+            "title": "La nota de afinación de la orquesta: 1760 Hz",
+            "setting": "Fundamental de 440 Hz, parciales 1 a 4.",
+            "reads": "El cuarto parcial oscila cuatro veces más rápido que el fundamental.",
+            "why": "Comprueba que los parciales son múltiplos enteros."
+          },
+          "missing": {
+            "title": "Sin fundamental: 100 Hz",
+            "setting": "Fundamental de 100 Hz, pero solo los parciales 2 a 5.",
+            "reads": "200, 300, 400 y 500 Hz tienen el máximo común divisor 100.",
+            "why": "Comprueba que la onda conserva su nota cuando falta el fundamental."
+          },
+          "overshoot": {
+            "title": "Más allá de la meta: 8,95 %",
+            "setting": "Cuadrada, diez parciales, todos empezando en cero.",
+            "reads": "El exceso junto al salto con cualquier número de parciales.",
+            "why": "Comprueba el pico de la suma; con solo diez parciales queda todavía algo más alto, en 9,12 %."
+          },
+          "triangle": {
+            "title": "Casi un tono puro: 98,55 %",
+            "setting": "Triángulo, diez parciales.",
+            "reads": "La parte de la potencia que lleva el fundamental, con infinitos parciales.",
+            "why": "Comprueba las fuerzas de la mezcla del triángulo.",
+            "step": "La fuente da las fuerzas, 1/n² para n impar. La potencia va con el cuadrado, es decir, con 1/n⁴, y 1 + 1/3⁴ + 1/5⁴ + … es π⁴/96. Con diez parciales es el 98,57 %."
+          },
+          "crests": {
+            "title": "Diez crestas a la vez: 2,93",
+            "setting": "Diente de sierra, diez parciales, todos empezando en su cresta.",
+            "reads": "En el instante cero todos los parciales están en su punto más alto.",
+            "why": "Comprueba que las fases cambian la oscilación.",
+            "step": "El diente de sierra tiene todos los parciales con la fuerza 1/n. Si todos están en su cresta, las fuerzas simplemente se suman: 1 + 1/2 + 1/3 + … + 1/10 = 2,929."
+          },
+          "same_power": {
+            "title": "Desplazados e igual de fuertes: 0,88",
+            "setting": "Diente de sierra, diez parciales, empezando de forma alterna.",
+            "reads": "La raíz de la mitad de la suma de los cuadrados de todas las fuerzas.",
+            "why": "Comprueba que las fases no cambian nada en la fuerza media.",
+            "step": "El cuadrado medio de una curva sinusoidal es la mitad del cuadrado de su fuerza, y los parciales cuentan uno a uno: 1 + 1/4 + … + 1/100 = 1,5498, la mitad es 0,7749 y su raíz, 0,8803."
+          }
+        }
+      },
+      "symbols": {
+        "timbre_f4": "cuarto parcial",
+        "timbre_f": "frecuencia del fundamental",
+        "timbre_frep": "repeticiones de la onda",
+        "timbre_gcd": "máximo común divisor",
+        "timbre_delta": "exceso como parte del salto",
+        "timbre_x": "ángulo sobre el que se integra",
+        "timbre_s": "parte de la potencia que lleva el fundamental",
+        "timbre_peak": "mayor oscilación",
+        "timbre_rms": "fuerza media (valor eficaz)"
+      }
+    }
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "teacup": {
+      "at": {
+        "cylinder": "Un cylindre de verre plein d’eau, des paillettes colorées sur son fond, un peu plus lourdes que l’eau. On peut mettre l’eau en rotation en laissant le cylindre immobile, ou faire tourner le cylindre lui-même et l’arrêter de nouveau.",
+        "stir": "Quand l’eau tourne au-dessus du fond immobile, comme le thé qu’on vient de remuer, les paillettes vont au milieu du fond, pas au bord, où la rotation semble les projeter. Quand le cylindre tourne et que l’eau ne fait que suivre, elles partent vers la paroi.",
+        "einstein": "Albert Einstein expliqua en 1926 avec la tasse de thé pourquoi les rivières forment des méandres et rongent la berge à l’extérieur de leurs courbes."
+      },
+      "view": {
+        "top": "Le cylindre vu d’en haut : le fond avec les paillettes, des repères sur le bord qui tournent avec le cylindre, des points sur l’eau qui tournent avec l’eau, et des flèches pour le courant au fond",
+        "side": "Le cylindre en coupe, vu de côté : l’eau, la couche limite du fond dessinée plus épaisse, des flèches pour le courant en elle et au-dessus, et les paillettes sur le fond"
+      },
+      "play": {
+        "title": "Remuer et tourner",
+        "hint": "« Remuer » met l’eau en rotation, le cylindre immobile : comme le thé après la cuillère. « Tourner le cylindre » le fait tourner, et l’eau ne fait que suivre ; « Arrêter le cylindre » l’arrête, et l’eau continue de tourner. « Répartir à nouveau » étale de nouveau les paillettes. Les paillettes sont dessinées plus grandes qu’elles ne sont.",
+        "stir": "Remuer",
+        "turn": "Tourner le cylindre",
+        "brake": "Arrêter le cylindre",
+        "scatter": "Répartir à nouveau",
+        "top": "D’en haut. Flèches : où l’eau du fond pousse les paillettes.",
+        "side": "En coupe. La couche limite du fond est dessinée {{times}} fois plus épaisse ; en tirets, le chemin descendant le long de la paroi, que le modèle ne calcule pas.",
+        "speed": "Tours en remuant et du cylindre",
+        "speed_hint": "Vaut pour le prochain « Remuer » ; un cylindre qui tourne passe aussitôt à cette vitesse.",
+        "rpm_unit": "tr/min",
+        "depth": "Profondeur de l’eau",
+        "depth_hint": "Plus l’eau est profonde, plus longtemps elle continue de tourner : le frottement au fond doit freiner plus d’eau.",
+        "status": {
+          "still": "L’eau et le cylindre sont immobiles. Remuez, ou faites tourner le cylindre.",
+          "stirred": "L’eau tourne plus vite que le fond : au fond, elle s’écoule vers l’intérieur, et là où elle entraîne plus que le frottement ne retient, les paillettes vont au milieu.",
+          "spun": "Le cylindre tourne plus vite que l’eau : au fond, elle s’écoule vers l’extérieur, et là où elle entraîne plus que le frottement ne retient, les paillettes vont à la paroi.",
+          "together": "L’eau et le cylindre tournent ensemble : au fond, plus rien ne s’écoule, et les paillettes restent où elles sont."
+        }
+      },
+      "figures": {
+        "water": "Tours de l’eau",
+        "cup": "Tours du cylindre",
+        "layer": "Épaisseur de la couche limite δ",
+        "spin": "Temps d’amortissement τ aux tours réglés",
+        "inflow": "Courant au fond près du bord, vers l’intérieur",
+        "upflow": "Courant montant hors de la couche limite",
+        "since": "Depuis le dernier appui"
+      },
+      "chart": {
+        "rotation_hint": "La vitesse de rotation de l’eau et du cylindre depuis le dernier appui, d’après les formules fermées ; à la verticale : maintenant et le temps d’amortissement τ.",
+        "water": "Eau",
+        "cup": "Cylindre",
+        "rate": "Tours",
+        "time": "Temps depuis l’appui",
+        "now": "maintenant",
+        "along": "avec la rotation",
+        "inward": "vers l’intérieur",
+        "share": "Part de la vitesse de l’eau au-dessus du fond",
+        "height": "Hauteur au-dessus du fond, en épaisseurs de couche limite z/δ",
+        "hint": "Le courant dans la couche limite par rapport au fond, en part de la vitesse de l’eau au-dessus : avec la rotation (monte depuis le fond et dépasse 1) et vers l’intérieur (le plus fort à π/4, nul à π)."
+      },
+      "model": {
+        "intro": "L’eau qui tourne a besoin d’une poussée vers le centre pour rester sur ses cercles. C’est la pression qui la donne : elle croît vers l’extérieur, d’autant plus vite que l’eau tourne vite.",
+        "pressure": "La pression croît avec la distance à l’axe, juste assez pour maintenir l’eau sur ses cercles.",
+        "floor": "Au fond, l’eau adhère. Dans une couche mince au-dessus, la couche limite, elle tourne plus lentement ; mais la pression d’en haut pousse tout aussi fort. Elle pousse donc l’eau plus lente vers l’intérieur (Einstein 1926). Dans le modèle linéaire (d’après Ekman, comme le prennent Greenspan et Davidson & Pothérat), la couche a une épaisseur qui ne dépend que de la viscosité et de la rotation :",
+        "thickness": "L’épaisseur de la couche limite : 0,57 mm à 30 tours par minute. Ω est la rotation qui fixe le repère : celle du cylindre tant qu’il tourne, sinon celle de l’eau.",
+        "spiral": "Le courant dans la couche limite par rapport au fond. Au fond, il va à 45° vers l’intérieur de la rotation de l’eau ; vers l’intérieur, il est le plus rapide à la hauteur π/4·δ, avec 0,32 de la vitesse de l’eau au-dessus du fond ; à la hauteur π·δ, il est de nouveau parallèle à l’eau au-dessus. Si le fond tourne plus vite que l’eau, Δ est négatif et tout s’inverse : vers l’extérieur.",
+        "upflow": "Ce qui s’écoule vers l’intérieur monte : de la couche limite, l’eau monte à w dans l’eau au-dessus (1,78 mm/s à 30 tours par minute), repart vers l’extérieur en haut et redescend le long de la paroi. La couche limite exacte de Bödewadt envoie environ 35 % de plus vers le haut (1,349 au lieu de 1) ; ce modèle le laisse de côté.",
+        "slows": "L’eau qui monte porte de l’eau de l’intérieur vers l’extérieur ; elle garde son moment cinétique et y tourne plus lentement : ainsi la couche limite freine toute l’eau. Le cylindre immobile, la couche s’épaissit à mesure que l’eau ralentit, et le freinage diminue (Davidson & Pothérat) :",
+        "spin_down": "Eau remuée dans un cylindre immobile : à 30 tours par minute et 10 cm d’eau, τ = 56 s ; après 47 s elle tourne deux fois moins vite, après 56 s aux 4/9 (13,3 tr/min), après une minute à 12,8 tr/min.",
+        "spin_up": "Quand le cylindre tourne, l’eau le rattrape, avec le temps de Greenspan et Howard à la rotation du cylindre ; après τ, l’eau a rattrapé 63 % de son retard. La profondeur H prend la place de la demi-hauteur de leur récipient entre deux disques : la surface libre agit comme un plan de symétrie.",
+        "flakes": "Les paillettes reposent dans la couche limite du fond (hypothèse : leur milieu 0,1 mm au-dessus du fond). Une paillette va avec l’eau à sa hauteur, plus lentement de ce que son frottement sur le fond lui retire (hypothèse : 2 mm/s) ; là où l’eau y est plus lente, elle reste immobile. C’est un modèle simplifié, non mesuré.",
+        "flake": "La vitesse d’une paillette sur le fond : dans la direction de l’eau à sa hauteur, plus lente de u_s. Après avoir remué, toutes les paillettes sont ainsi à moins de 5 mm du milieu après 10 s ; une paillette à 9 cm est encore à 1 cm du milieu après 5,9 s. Dans le cylindre qu’on fait tourner, toutes sont à la paroi après 20 s.",
+        "left_out": "Ce que le modèle laisse de côté : la couche limite de la paroi, où l’eau descend et qui freine aussi dans un cylindre étroit ; les tourbillons d’un vrai brassage ; les vagues et le creux de la surface, qu’il prend plane ; le profil exact de Bödewadt, plus épais et au courant montant plus fort que le linéaire ; comment l’eau d’un cylindre mis en rotation depuis le repos le rattrape vraiment, de la paroi vers l’intérieur (Wedemeyer 1964), là où la loi linéaire la fait rattraper partout à la fois ; le poids des paillettes au-delà de leur frottement, leur inertie et comment elles s’empilent au milieu."
+      },
+      "symbols": {
+        "p": "pression",
+        "r": "distance à l’axe",
+        "rho": "masse volumique de l’eau",
+        "omega": "rotation de l’eau au-dessus de la couche limite",
+        "delta": "épaisseur de la couche limite",
+        "nu": "viscosité cinématique de l’eau, 1,00 mm²/s à 20 °C",
+        "Omega": "rotation qui fixe le repère : celle du cylindre tant qu’il tourne, sinon celle de l’eau",
+        "ur": "courant dans la couche limite vers l’extérieur, négatif vers l’intérieur",
+        "utheta": "courant dans la couche limite avec la rotation, par rapport au fond",
+        "Delta": "de combien l’eau tourne plus vite que le fond",
+        "z": "hauteur au-dessus du fond",
+        "Omegac": "rotation du cylindre",
+        "w": "courant montant hors de la couche limite",
+        "omega0": "rotation de l’eau à l’appui",
+        "t": "temps depuis l’appui",
+        "tau": "temps d’amortissement",
+        "H": "profondeur de l’eau",
+        "vf": "vitesse d’une paillette sur le fond",
+        "uzf": "courant par rapport au fond à la hauteur du milieu de la paillette",
+        "zf": "hauteur du milieu d’une paillette, 0,1 mm",
+        "us": "ce que le frottement retire à la vitesse, 2 mm/s",
+        "rf": "distance d’une paillette à l’axe",
+        "theta": "angle d’une paillette autour de l’axe",
+        "vfparts": "vitesse d’une paillette vers l’extérieur et avec la rotation"
+      },
+      "computed": {
+        "system": "L’eau au-dessus de la couche limite tourne d’un bloc ; ce que la couche envoie vers le haut la freine ou l’entraîne. Une équation différentielle du premier ordre pour sa rotation :",
+        "water": "Le cylindre immobile, Ω = ω et l’équation s’écrit dω/dt = −ω·√(νω)/H ; elle se sépare et donne ω₀/(1 + t/2τ)². Le cylindre tournant, elle est linéaire et donne l’exponentielle.",
+        "closed": "Aucune n’est calculée pas à pas ; toutes deux sont des formules fermées : la rotation de l’eau, la couche limite et le courant au-dessus à chaque instant. Seules les paillettes sont calculées pas à pas :",
+        "flakes": "Chaque paillette se déplace vers l’extérieur et autour de l’axe ; à son glissement sur le fond s’ajoute la rotation du cylindre.",
+        "steps": "La page calcule les paillettes par la méthode classique de Runge-Kutta, par pas de 1/60 s au plus, aussi aux vitesses rapides, exactement comme le serveur ; une paillette qui atteint la paroi y reste.",
+        "check": "Le navigateur calcule les nombres de la page avec une transposition du code du serveur, que les tests comparent avec lui nombre par nombre."
+      },
+      "sweet": {
+        "intro": "L’astuce : la rotation ne projette pas les feuilles vers l’extérieur ; elle maintient l’eau sur des cercles, et pour cela la pression croît vers l’extérieur. Au fond, l’eau est plus lente et a besoin de moins de poussée, mais reçoit la poussée entière : elle est poussée vers l’intérieur et emporte les feuilles.",
+        "now": "À {{rpm}} tours par minute, la couche limite a {{delta}} mm d’épaisseur. Vers l’intérieur, le courant est le plus rapide à {{peak}} mm au-dessus du fond, au bord d’abord à {{inflow}} cm/s ; à partir de {{parallel}} mm de hauteur, l’eau est de nouveau parallèle à l’eau au-dessus.",
+        "spin": "Si le fond tourne plus vite que l’eau, c’est l’inverse : l’eau du fond est entraînée, tourne plus vite que l’eau au-dessus et part vers l’extérieur. C’est pourquoi les paillettes vont à la paroi quand on fait tourner le cylindre, et reviennent au milieu quand on l’arrête.",
+        "rivers": "Dans la courbe d’une rivière, il se passe la même chose : au fond, l’eau coule vers l’intérieur de la courbe, en haut vers l’extérieur. Là, l’eau rapide ronge la berge, à l’intérieur le sable se dépose, et la courbe s’accentue toujours plus : c’est ainsi que naissent les méandres (Einstein 1926)."
+      }
+    },
+    "checks": {
+      "cases": {
+        "teacup": {
+          "floor": {
+            "title": "45° vers l’intérieur au fond",
+            "setting": "Remué à 30 tr/min, 10 cm d’eau ; le courant à un millionième de couche au-dessus du fond, à mi-chemin du bord.",
+            "reads": "La spirale d’Ekman au fond : près du fond, le courant diffère de 45 degrés du courant au-dessus, du côté de la pression la plus basse (Wikipedia, « Ekman transport » ; Davidson & Pothérat, éq. 19). Einstein : les feuilles de thé sont entraînées vers le milieu de la tasse.",
+            "why": "Vérifie où va le courant au fond : à 45° vers l’intérieur de la rotation de l’eau, à 6·10⁻⁷ près. Un mauvais signe enverrait les paillettes vers l’extérieur."
+          },
+          "parallel": {
+            "title": "De nouveau parallèle : 1,78 mm au-dessus du fond",
+            "setting": "Remué à 30 tr/min ; à mi-chemin du bord.",
+            "reads": "À z/d = π, le courant est de nouveau dans la direction du courant au-dessus (Wikipedia, « Ekman transport »), avec d = δ_Ω = (ν/Ω)^½ (Davidson & Pothérat).",
+            "why": "Vérifie l’épaisseur de la couche limite par sa forme : la hauteur à laquelle la page ne montre plus de courant vers l’intérieur ni vers l’extérieur, trouvée par dichotomie, est π·δ = 1,78 mm. Un mauvais facteur √2 dans δ la déplacerait de 40 %."
+          },
+          "catch_up": {
+            "title": "Le cylindre mis en rotation : 56,32 s",
+            "setting": "Le cylindre mis en rotation à 30 tr/min, l’eau au repos, 10 cm de profondeur.",
+            "reads": "Le temps de Greenspan et Howard, T = (L²/νΩ)^½ : le temps qu’il faut à l’eau pour s’approcher à 1/e de la nouvelle rotation ; L est la demi-hauteur de leur récipient entre deux disques.",
+            "why": "Vérifie quand l’eau de la page est encore en retard de 1/e sur la rotation du cylindre : après 56,32 s, égal à 10⁻¹² près.",
+            "step": "Greenspan et Howard prennent deux disques distants de 2L, avec une couche d’Ekman sur chacun. Le cylindre n’a qu’un fond ; sa surface libre agit comme un plan de symétrie (c’est ainsi que le prennent Davidson & Pothérat). La profondeur de l’eau H tient donc lieu de L."
+          },
+          "spin_down": {
+            "title": "Remué, une minute plus tard : 12,77 tr/min",
+            "setting": "Remué à 30 tr/min, 10 cm d’eau, 60 s après.",
+            "reads": "Davidson & Pothérat : Ω/Ω₀ = (1 + t/t_E)⁻², avec 1/t_E = ½·ε₀·Ω₀ et ε₀ = (ν/Ω₀W²)^½, W la profondeur d’un bassin à surface libre.",
+            "why": "Vérifie comment l’eau de la page ralentit : après 60 s, 12,77 au lieu de 30 tr/min, égal à 10⁻¹² près. Un amortissement exponentiel donnerait 10,3 tr/min."
+          },
+          "bodewadt": {
+            "title": "Le courant montant : 1,78 au lieu de 2,40 mm/s",
+            "setting": "Remué à 30 tr/min, à l’instant où l’on remue.",
+            "reads": "La couche limite exacte de Bödewadt envoie vers le haut H∞ = 1,349 fois √(νΩ) ; l’approximation linéaire (d’Ekman) sous-estime H∞ d’environ 35 % (Davidson & Pothérat).",
+            "why": "Montre où le modèle de la page simplifie : il envoie 1,78 mm/s vers le haut hors de la couche limite, la couche de Bödewadt 2,40 mm/s, 26 % de moins. On admet 30 % : c’est l’écart de l’approximation linéaire selon Davidson & Pothérat."
+          },
+          "arrival": {
+            "title": "Une paillette à 9 cm : 5,86 s jusqu’à 1 cm",
+            "setting": "Remué à 30 tr/min, 10 cm d’eau ; une paillette à 9 cm du milieu.",
+            "reads": "La rotation de l’eau selon Davidson & Pothérat, le courant à la hauteur de la paillette selon la spirale d’Ekman, moins 2 mm/s de frottement : dr/dt = −e^(−ζ)·sin ζ·(ωr − u_s/m(ζ)).",
+            "why": "Vérifie les pas de la page : sa paillette, calculée image par image, atteint 1 cm après 5,86 s, comme le calcul à la main avec des pas seize fois plus petits, égal à 10⁻⁵ près.",
+            "step": "Aucune source ne calcule une paillette. Le calcul à la main assemble les sources : ω(t) selon Davidson & Pothérat, ζ = z_f·√(ω/ν) avec δ = (ν/ω)^½, le courant vers l’intérieur e^(−ζ)·sin ζ et son module m(ζ) = |1 − e^(−(1+i)ζ)| selon la spirale d’Ekman, et retire le frottement u_s du module. Il calcule dr/dt par Runge-Kutta, par pas de 1/960 s."
+          }
+        }
+      },
+      "symbols": {
+        "teacup_uv": "courant dans la couche limite par rapport au fond, en travers et en long",
+        "teacup_uvbar": "courant au-dessus de la couche limite",
+        "teacup_z": "hauteur au-dessus du fond",
+        "teacup_d": "épaisseur de la couche d’Ekman",
+        "teacup_nuE": "viscosité, ici celle de l’eau",
+        "teacup_f": "paramètre de Coriolis, 2Ω dans une cuve qui tourne à Ω",
+        "teacup_nu": "viscosité cinématique de l’eau",
+        "teacup_Omega": "rotation, ici celle de l’eau remuée",
+        "teacup_T": "temps de mise en rotation",
+        "teacup_L": "demi-hauteur du récipient entre deux disques",
+        "teacup_H": "profondeur de l’eau",
+        "teacup_Omega_t": "rotation de l’eau à l’instant t",
+        "teacup_Omega0": "rotation de l’eau quand on remue",
+        "teacup_t": "temps depuis qu’on a remué",
+        "teacup_tE": "temps de frottement d’une couche d’Ekman linéaire",
+        "teacup_eps0": "racine du nombre d’Ekman au départ",
+        "teacup_W": "profondeur du bassin",
+        "teacup_winf": "courant montant hors de la couche limite",
+        "teacup_Hinf": "courant montant divisé par √(νΩ)",
+        "teacup_r": "distance de la paillette à l’axe",
+        "teacup_omega": "rotation de l’eau",
+        "teacup_zeta": "hauteur du milieu de la paillette divisée par l’épaisseur de la couche",
+        "teacup_zf": "hauteur du milieu de la paillette au-dessus du fond, 0,1 mm",
+        "teacup_us": "ce que le frottement retire à la vitesse de la paillette",
+        "teacup_m": "module du courant dans la couche divisé par la vitesse de l’eau au-dessus"
+      }
+    }
+  }
+}

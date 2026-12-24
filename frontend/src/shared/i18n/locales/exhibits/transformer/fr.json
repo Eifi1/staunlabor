@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "transformer": {
+      "at": {
+        "coils": "Deux bobines de fil de cuivre isolé sont posées sur un anneau de fer. Celle de gauche est reliée à 6 V, une petite lampe est branchée sur celle de droite. Aucun fil ne relie les deux, et pourtant la lampe brille.",
+        "you": "Vous choisissez le nombre de spires de chaque bobine, vous écartez la moitié droite du fer, ou vous branchez à gauche une pile au lieu de la tension alternative.",
+        "history": "Michael Faraday a bobiné un tel anneau en 1831 : environ 15 cm de large, en fer de 22 mm d’épaisseur. Quand il branchait une batterie d’un côté, l’aiguille de son appareil, de l’autre, déviait puis revenait vite au repos. Quand il la débranchait, elle déviait encore une fois, dans l’autre sens."
+      },
+      "view_scene": "Un anneau de fer avec deux bobines, à gauche la source de tension, à droite la lampe, dans le fer le flux magnétique",
+      "view_chart": "La tension de la lampe selon le nombre de spires de la bobine de droite",
+      "view_trick": "Flux magnétique et tension de la lampe au cours du temps, à gauche en courant alternatif, à droite avec une pile",
+      "play": {
+        "title": "Envoyer du courant à travers le fer",
+        "hint": "Changez les spires, écartez le fer, puis branchez la pile.",
+        "caption": "La bande colorée dans le fer est le flux magnétique : les flèches montrent son sens, l’épaisseur sa force, mais pas à l’échelle. Le courant alternatif va ici 100 fois plus lentement qu’en réalité, la pile 10 fois. En alternatif, tensions et courants sont des valeurs efficaces. Une partie seulement des spires est dessinée.",
+        "source": "Sur la bobine de gauche",
+        "alternating": "Alternatif",
+        "battery": "Pile",
+        "alternating_long": "6 V, 50 Hz",
+        "battery_long": "Pile, 6 V",
+        "lamp": "Lampe",
+        "turns": "{{n}} spires",
+        "time": "Temps : {{ms}} ms",
+        "n1": "Spires à gauche",
+        "n1_hint": "La bobine reliée à la source de tension.",
+        "n2": "Spires à droite",
+        "n2_hint": "La bobine de la lampe. D’après les spires seules, la tension baisse avec moins de spires qu’à gauche et monte avec plus. Une fente dans le fer ou une lampe de faible résistance la réduit.",
+        "gap": "Fente dans le fer",
+        "gap_hint": "De combien la moitié droite de l’anneau est écartée. La fente existe deux fois, en haut et en bas.",
+        "load": "Résistance de la lampe",
+        "load_hint": "Plus la résistance est petite, plus la lampe prend de courant.",
+        "lamp_v": "Tension de la lampe",
+        "promised_v": "D’après les spires seules",
+        "i1": "Courant à gauche",
+        "i2": "Courant à droite",
+        "lamp_w": "Puissance de la lampe",
+        "share": "Part qui arrive",
+        "coupling": "Couplage",
+        "flux": "Flux magnétique maximal",
+        "flash": "Lampe, au plus",
+        "fade": "Chute à 37 %",
+        "end_a": "Courant à gauche à la fin",
+        "end_w": "Chaleur à gauche à la fin",
+        "end_flux": "Flux magnétique à la fin",
+        "status": {
+          "mains": "{{n1}} spires à gauche, {{n2}} à droite : 6 V deviennent {{lamp}} V à la lampe. Elle reçoit {{share}} % de la puissance que fournit la source.",
+          "flash": "La pile est branchée et le flux magnétique grandit. La lampe reçoit une tension pour un court moment, {{flash}} V au plus.",
+          "still": "Le flux magnétique ne change presque plus, et la lampe ne reçoit presque plus de tension. À gauche passent à la fin {{current}} A, dont les {{heat}} W ne font que chauffer le fil."
+        }
+      },
+      "chart": {
+        "caption": "La tension de la lampe en courant alternatif quand seule la bobine de droite change. En tirets, ce que promettent les spires seules ; la ligne en dessous vaut pour votre lampe et votre fente.",
+        "promised": "d’après les spires seules",
+        "lamp": "avec cette lampe",
+        "axis_volts": "tension en V",
+        "axis_turns": "spires à droite"
+      },
+      "sweet": {
+        "trick": "Le courant ne passe pas du tout de l’autre côté. Ce qui passe, c’est un changement : le courant de gauche aimante le fer, et tant que ce flux magnétique change, mais seulement alors, une tension naît dans la bobine de droite et y pousse un courant qui lui est propre.",
+        "caption": "En haut le flux magnétique dans le fer, en bas la tension de la lampe, avec les bobines du début de la page. La lampe ne suit pas le flux mais sa pente. Les échelles de gauche et de droite sont différentes.",
+        "flux": "flux magnétique en µWb",
+        "volts": "lampe en V",
+        "strong": "Le flux n’a pas besoin d’être fort pour cela. Dans ce modèle, la pile le rend 48 fois plus fort que la tension alternative, 2094 au lieu de 43 µWb. La lampe reste pourtant sombre après l’éclair, car le flux ne bouge plus. La tension alternative l’inverse 100 fois par seconde.",
+        "grid": "Et comme le même flux traverse chaque spire, chaque spire a la même tension. Si la bobine de droite a plus de spires que celle de gauche, la tension est plus haute à droite, mais il y passe moins de courant qu’à gauche, dans la même proportion. C’est ainsi que le courant change de tension dans le réseau ; pourquoi il le doit, « Pourquoi le courant doit monter si haut » le montre."
+      },
+      "model": {
+        "intro": "Le flux magnétique dit combien de champ magnétique traverse une spire. Faraday a trouvé qu’une tension naît quand il change.",
+        "faraday": "Chaque spire a la tension à laquelle change le flux qui la traverse. Dans une bobine, les spires se suivent, donc leurs tensions s’ajoutent. Si le flux ne bouge pas, la tension est nulle.",
+        "ratio_intro": "L’anneau de fer conduit presque tout le flux à travers les deux bobines. Toutes deux ont donc la même tension par spire.",
+        "ratio": "Les tensions sont dans le rapport des spires, les courants dans le rapport inverse. Ce n’est exact que sans pertes : la puissance, tension fois courant, est alors la même des deux côtés.",
+        "ratio_numbers": "600 et 1200 spires promettent 12 V. Sur la page il y en a 11,4, car le fil des deux bobines a une résistance et une petite partie du flux manque l’autre bobine. Une lampe de 100 au lieu de 1000 Ω prend plus de courant et fait tomber la tension à 8,2 V.",
+        "seen_intro": "Que remarque la source de la lampe ? Le courant de droite affaiblit le flux, et aussitôt il passe à gauche assez de courant en plus pour que le flux reste presque le même. Pour la source, c’est comme si la lampe était branchée directement sur elle, mais avec une autre résistance.",
+        "seen": "La résistance apparaît avec le carré du rapport des spires. Une lampe de 1000 Ω derrière deux fois plus de spires agit comme 250 Ω.",
+        "iron_intro": "Et à quoi sert le fer ? Le même courant y crée bien plus de flux que dans l’air, et le fer le conduit à l’autre bobine.",
+        "iron": "C’est le flux par ampère que partagent deux spires seules. Au dénominateur se trouve le chemin du flux : la partie dans le fer ne compte que pour un millième, les deux fentes comptent en entier.",
+        "iron_numbers": "Deux fentes de 1 mm freinent le flux autant que 2 m de ce fer. À 20 mm, la lampe reçoit encore 5,7 V. En même temps, il faut à la bobine de gauche bien plus de courant pour le flux, 517 au lieu de 26 mA. Il n’arrive alors que 1,7 % de la puissance à la lampe ; presque tout le reste chauffe le fil de gauche.",
+        "real": "Le flux changeant pousse aussi des courants dans le fer lui-même, et ils le chauffent. C’est pourquoi les vrais noyaux sont faits de tôles minces, isolées les unes des autres. Les transformateurs courants du réseau de distribution transmettent 98 à 99 % de la puissance. Les bobines de cette page arrivent à 95 %, sans compter la chaleur dans le fer. Ce que font de tels courants dans un anneau de métal, « L’anneau sauteur » le montre.",
+        "charging": "La recharge sans fil marche de la même façon, mais sans anneau de fer fermé : une bobine dans le chargeur, une dans le téléphone, un espace entre les deux. Le flux peut être faible s’il change vite. Les chargeurs au standard Qi travaillent typiquement entre 87 et 205 kHz. À 100 kHz, la même tension par spire ne demande qu’un deux-millième du flux qu’il faut à 50 Hz."
+      },
+      "computed": {
+        "system": "À gauche et à droite, il y a un circuit de chaque côté. Seul le flux commun les couple. Un point sur un courant désigne son changement par seconde.",
+        "circuits": "En haut, la bobine de gauche : la tension de la source couvre la résistance du fil et le changement du flux. En bas, celle de droite : ce qui agit depuis la gauche pousse le courant à travers le fil et la lampe.",
+        "solved": "Les deux équations sont linéaires et résolues exactement, sans pas de temps. En tension alternative, les deux courants oscillent à 50 Hz ; taille et retard forment un nombre complexe pour chacun. Avec la pile, ils sont une somme de deux exponentielles décroissantes. Sur la page, la lampe brille le plus après 0,65 ms ; ensuite sa tension tombe à 37 % toutes les 0,22 s.",
+        "left_out": "Laissé de côté : que le fer ne s’aimante pas sans limite (1,3 tesla avec la pile ; le fer de transformateur sature à partir d’environ 1,6) et répond déjà irrégulièrement avant ; la chaleur dans le fer ; que le flux s’élargit à la fente ; que la résistance d’une lampe change quand elle chauffe ; le débranchement de la pile. Les 6 V, les dimensions de l’anneau, sa perméabilité de 1000, le fil et le flux dans l’air sont le choix de cette page."
+      },
+      "symbols": {
+        "U": "tension de la bobine",
+        "N": "nombre de spires",
+        "Phi": "flux magnétique à travers une spire",
+        "t": "temps",
+        "U12": "tension à gauche et à droite",
+        "N12": "spires à gauche et à droite",
+        "I12": "courant à gauche et à droite",
+        "Rs": "résistance que ressent la source",
+        "R": "résistance de la lampe",
+        "Lambda": "flux commun par ampère, pour une spire de chaque côté",
+        "mu0": "constante magnétique",
+        "A": "section du fer, ici 16 cm²",
+        "l": "chemin dans le fer, ici 48 cm",
+        "mur": "perméabilité relative du fer, ici 1000",
+        "g": "largeur d’une fente",
+        "Us": "tension de la source",
+        "i12": "courant à gauche et à droite à cet instant",
+        "R12": "résistance du fil à gauche et à droite",
+        "L12": "inductance des bobines de gauche et de droite",
+        "M": "inductance mutuelle des deux bobines"
+      }
+    },
+    "checks": {
+      "cases": {
+        "transformer": {
+          "pole": {
+            "title": "Un cinquantième des spires : de 12 kV à 240 V",
+            "setting": "1000 spires à gauche, 20 à droite, une lampe de 10 000 Ω.",
+            "reads": "Un transformateur sur un poteau abaisse la tension de 12 kV à 240 V. Sa première bobine a 50 fois plus de spires que la seconde.",
+            "why": "Vérifie le rapport des tensions. La page arrive à 50,4 parce qu’une petite partie du flux manque la bobine de droite."
+          },
+          "currents": {
+            "title": "Tension double, courant moitié",
+            "setting": "600 spires à gauche, 1200 à droite, une lampe de 100 Ω.",
+            "reads": "Si la tension est élevée, le courant est abaissé, et inversement.",
+            "why": "Vérifie le rapport des courants : à gauche 2 fois plus qu’à droite. La page arrive à 2,02 car la bobine de gauche a besoin d’un peu de courant en plus pour aimanter le fer."
+          },
+          "seen": {
+            "title": "Ce que ressent la source : 0,144 W",
+            "setting": "Les bobines du début de la page avec la lampe de 1000 Ω.",
+            "reads": "Vue de la première bobine, la résistance de la charge est sa résistance du second côté fois le carré du rapport des spires.",
+            "why": "Vérifie la puissance que fournit la source. À la main : (6 V)² / 250 Ω = 0,144 W. Sur la page il y a 0,137 W, car le fil des bobines est aussi dans le circuit."
+          },
+          "emf": {
+            "title": "Le flux qu’il faut pour 6 V : 45 µWb",
+            "setting": "600 spires des deux côtés, une lampe de 10 000 Ω.",
+            "reads": "Si le flux oscille en sinus, la tension efficace est 4,44 fois la fréquence fois le nombre de spires fois la valeur de crête du flux.",
+            "why": "Vérifie le flux magnétique. À la main : 6 V / (4,44 · 50 Hz · 600) = 45,0 µWb. La page a 44,7 µWb car le fil prend une partie des 6 V."
+          },
+          "idle": {
+            "title": "Avec une fente de 1 mm : 63 mA à vide",
+            "setting": "600 spires des deux côtés, le fer écarté de 1 mm, une lampe de 10 000 Ω.",
+            "reads": "La résistance magnétique d’un morceau est sa longueur divisée par la perméabilité fois la section.",
+            "why": "Vérifie le courant qu’il faut à la bobine de gauche pour le flux seul. À la main : 62,9 mA.",
+            "step": "Les résistances magnétiques du fer et des fentes s’ajoutent. L’inverse, plus le flux dans l’air, donne l’inductance de la bobine de gauche, d’où le courant à 6 V et 50 Hz."
+          },
+          "flash": {
+            "title": "L’éclair de la pile : 11,4 V au plus",
+            "setting": "Les bobines du début de la page, 0,65 ms après le branchement de la pile : c’est alors que la lampe a le plus de tension.",
+            "reads": "Faraday vit l’aiguille dévier au contact. Tant que la batterie restait branchée, l’aiguille revenait vite au repos, comme si le montage lui était indifférent.",
+            "why": "Vérifie la formule de l’éclair par un autre chemin : les deux circuits sont calculés par pas de 5 microsecondes.",
+            "step": "On tire des deux équations les changements des courants. À chaque petit pas, les courants varient de ce changement fois la durée du pas."
+          }
+        }
+      },
+      "symbols": {
+        "transformer_U12": "tension à gauche et à droite",
+        "transformer_N12": "spires à gauche et à droite",
+        "transformer_I12": "courant à gauche et à droite",
+        "transformer_P": "puissance de la source",
+        "transformer_U1": "tension de la source",
+        "transformer_R": "résistance de la lampe",
+        "transformer_Phi": "valeur de crête du flux magnétique",
+        "transformer_f": "fréquence",
+        "transformer_N1": "spires à gauche",
+        "transformer_I1": "courant à gauche",
+        "transformer_R1": "résistance du fil de gauche",
+        "transformer_L1": "inductance de la bobine de gauche",
+        "transformer_mu0": "constante magnétique",
+        "transformer_A": "section du fer",
+        "transformer_l": "chemin dans le fer",
+        "transformer_mur": "perméabilité relative du fer",
+        "transformer_g": "largeur d’une fente",
+        "transformer_Ls": "flux d’une spire dans l’air, par ampère",
+        "transformer_i12": "courant à gauche et à droite à cet instant",
+        "transformer_u12": "tension qui reste après la résistance, à gauche et à droite",
+        "transformer_L12": "inductance des bobines de gauche et de droite",
+        "transformer_M": "inductance mutuelle des deux bobines",
+        "transformer_dt": "durée d’un pas"
+      }
+    }
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "experiments": {
+    "dose": {
+      "at": {
+        "stand": "Ici se déroule une journée : une tasse de café filtre avec 90 mg de caféine à 07:00, 13:00 et 19:00, au lit à 23:00. Deux barres montrent ce qui attend encore dans l'estomac et ce qui est dans le corps.",
+        "play": "Réglez le nombre de tasses, leur force, l'heure de la première et l'écart entre elles ; puis votre masse, votre demi-vie et votre heure de coucher.",
+        "end": "Tous les chiffres sont des moyennes pour des adultes en bonne santé et varient beaucoup. La page calcule seulement la quantité, pas l'effet, et ne donne aucun conseil — ni sur le café, ni sur le sommeil, ni sur les médicaments."
+      },
+      "view_body": "La tasse, l'estomac et le corps à l'heure actuelle",
+      "view_course": "La caféine dans le sang au fil de la journée, avec les tasses et le coucher",
+      "view_trick": "Ce qu'il reste d'une tasse, heure après heure après l'avoir bue",
+      "body": {
+        "clock": "{{clock}}",
+        "cups": "{{drunk}} tasses sur {{cups}}",
+        "cup": "Tasse : {{mg}} mg arrivent",
+        "stomach": "Dans l'estomac : {{mg}} mg",
+        "body": "Dans le corps : {{mg}} mg",
+        "level": "{{level}} mg par litre de sang",
+        "over": "au-dessus de 100 mg",
+        "under": "en dessous de 100 mg"
+      },
+      "course": {
+        "bed": "coucher",
+        "quiet": "sous 100 mg dès {{clock}}",
+        "axis_clock": "Heure",
+        "axis_level": "Caféine dans le sang (mg/L)",
+        "now": "{{clock}} : {{level}} mg/L",
+        "caption": "La ligne est le modèle, le point l'heure actuelle ; chaque tasse figure en bas. Verticale en tirets : le coucher. La courbe en tirets : la même journée, bue chaque jour."
+      },
+      "trick": {
+        "axis_after": "Heures après la tasse",
+        "axis_share": "Fraction de la tasse",
+        "yours": "Votre demi-vie {{half}} h, dégradation {{rate}} par heure",
+        "caption": "La ligne pleine est votre demi-vie, les points marquent la moitié, le quart, le huitième de la tasse. En tirets : 3,5 heures comme chez les fumeurs et 11,5 heures comme en fin de grossesse."
+      },
+      "play": {
+        "title": "Boire et dégrader",
+        "hint": "« Démarrer » lance l'horloge, « À l'heure du coucher » saute au lit, « Journée habituelle » rétablit les trois tasses. Cherchez la dernière tasse qui laisse moins de 100 mg à 23:00.",
+        "to_bed": "À l'heure du coucher",
+        "as_usual": "Journée habituelle",
+        "caption": "La tasse, l'estomac et le corps : les barres sont des fractions de la plus grande valeur du jour, pour pouvoir les comparer.",
+        "cups": "Tasses",
+        "cups_hint": "Vous buvez ce nombre de tasses ce jour-là, à partir de la première toujours au même écart. Zéro tasse est aussi un réglage.",
+        "mg": "Caféine par tasse",
+        "mg_hint": "Voici la caféine d'une tasse. Le repère : 90 mg, une tasse de café filtre. D'après les teneurs du tableau de l'EFSA, un espresso de 30 ml en contient environ 40 mg, une tasse de thé noir de 200 ml environ 44 mg.",
+        "first": "Première tasse à",
+        "first_hint": "À cette heure, vous buvez la première tasse.",
+        "every": "Écart entre les tasses",
+        "every_hint": "Voici les heures entre deux tasses. Plus elles sont rapprochées, plus cela s'additionne.",
+        "mass": "Masse du corps",
+        "mass_hint": "La caféine se répartit dans l'eau du corps, 0,671 litre par kilogramme. Le repère : 70 kg. La même tasse atteint un niveau plus élevé dans un corps plus léger.",
+        "half": "Demi-vie",
+        "half_hint": "Dans ce temps, la moitié est dégradée. Les repères : 4 heures en moyenne, 3,5 chez les fumeurs, 6 chez les non-fumeurs de la même étude, 11,5 en fin de grossesse.",
+        "bed": "Au lit à",
+        "bed_hint": "À cette heure, vous vous couchez. Le repère : 23:00.",
+        "peak_tile": "Maximum après",
+        "high_tile": "Niveau le plus haut",
+        "bed_level_tile": "Niveau au coucher",
+        "bed_tile": "Dans le corps au coucher",
+        "share_tile": "De la dernière tasse",
+        "awake_tile": "Au-dessus de 100 mg pendant",
+        "piles_tile": "Plus jour après jour",
+        "water_tile": "Eau du corps",
+        "speeds": {
+          "1": "1 s = 1 h",
+          "3": "1 s = 3 h",
+          "10": "1 s = 10 h"
+        },
+        "status": {
+          "dry": "{{clock}} : pas de café ce jour-là, pas de caféine dans le corps.",
+          "before": "{{clock}} : rien bu encore. La première tasse arrive à {{first}}.",
+          "over": "{{clock}} : {{mg}} mg dans le corps, plus que n'en apporte une tasse de {{wakeful}} mg. Au lit à {{bed}}.",
+          "under": "{{clock}} : {{mg}} mg dans le corps, moins que n'en apporte une tasse de {{wakeful}} mg. Au lit à {{bed}}.",
+          "bed": "{{bed}}, l'heure du coucher : {{mg}} mg dans le corps, {{level}} mg par litre de sang, {{share}} % de la dernière tasse."
+        }
+      },
+      "model": {
+        "intro": "Le modèle compte des milligrammes, rien d'autre. Le corps y est un unique réservoir d'eau, précédé de l'estomac : ce qui était dans la tasse y attend d'abord, puis passe dans le sang. L'éveil de quelqu'un ne figure dans aucune de ces équations.",
+        "system": "De l'estomac la caféine passe dans le sang, du corps elle est dégradée — les deux proportionnellement à ce qui s'y trouve alors. Deux équations du premier ordre, l'une après l'autre.",
+        "rates": "La demi-vie des adultes en bonne santé est d'environ 4 heures, dans une plage de 2 à 8 ; la caféine se répartit dans 0,671 litre d'eau corporelle par kilogramme, et 99 % d'une tasse atteint le sang. Le taux d'absorption n'est pas mesuré ici mais choisi pour que le maximum tombe après 45 minutes, le milieu des 30 à 120 rapportées. Avec le taux de 0,33 par minute, rapporté lui aussi, il viendrait dès 14 minutes.",
+        "numbers": "Le taux de dégradation découle de la demi-vie, l'eau du corps de la masse.",
+        "numbers_said": "Pour 70 kilogrammes cela fait 46,97 litres d'eau, et avec 4 heures 0,173 de ce qui est là disparaît par heure.",
+        "curve": "Les deux équations ensemble donnent deux exponentielles soustraites l'une de l'autre : la rapide remplit, la lente vide. Le maillon intermédiaire d'une chaîne de désintégration a la même forme.",
+        "curve_numbers": "D'une tasse de 90 mg, 89 mg arrivent. Le niveau monte pendant 45 minutes jusqu'à 1,67 mg par litre ; 81 des 89 mg sont alors dans le corps, le reste est déjà dégradé.",
+        "peak": "Le maximum se situe là où il arrive autant qu'il est dégradé. Le niveau vaut alors toute la tasse dans l'eau du corps, moins ce qui est déjà parti.",
+        "peak_numbers": "Avec 0,173 et 4,52 par heure, cela fait 0,75 heure, soit 45 minutes, et 1,67 mg par litre. Avec 50 kilogrammes, la même tasse donne 2,33 mg par litre : moins d'eau, plus de concentration.",
+        "sum": "Comme les deux équations sont linéaires, chaque tasse compte pour elle-même : le niveau est la somme des tasses, chacune à partir de son heure. Si la même journée est bue chaque jour, le reste de tous les jours précédents s'ajoute à chaque tasse, une série géométrique.",
+        "sum_numbers": "Les trois tasses de la journée donnent le niveau le plus haut à 19:45 avec 2,49 mg par litre. Bues ainsi chaque jour, le niveau à 23:00 n'est que 1,6 % plus haut que le premier jour — mais 31 % avec une demi-vie de 11,5 heures.",
+        "sleep": "Combien est-ce trop pour le sommeil ? L'EFSA rapporte que des doses uniques d'environ 100 mg peu avant le coucher peuvent retarder l'endormissement et raccourcir le sommeil chez certains adultes, les doses plus petites apparemment non. La page marque donc l'heure jusqu'à laquelle il reste dans le corps autant qu'une tasse de 100 mg : ce jour-là jusqu'à 20:49, et à 23:00 il reste 68 mg, la moitié de la tasse de 19:00. Ce que cela signifie pour une personne, aucun de ces chiffres ne le dit."
+      },
+      "computed": {
+        "system": "Tout le modèle tient en deux équations différentielles du premier ordre, l'une après l'autre. Comme les taux sont fixes, elles se résolvent en forme close, sans pas de temps ; chaque tasse est calculée à part puis ajoutée. C'est permis tant que la cinétique est linéaire — rapporté jusqu'à 10 mg par kilogramme, soit quelque 700 mg pour un adulte.",
+        "body": "Les deux mêmes exponentielles donnent aussi ce qui est dans le corps en tout : l'estomac et le sang réunis. Pour la journée qui se répète chaque jour, chaque courbe est sommée sur tous les jours précédents ; c'est une série géométrique, de somme close.",
+        "solved": "Deux heures seulement sont cherchées plutôt que calculées : le maximum du jour, qui tombe à l'une des tasses, et l'heure où le corps passe sous 100 mg. Entre deux tasses la quantité ne fait que baisser ; le dernier intervalle est donc divisé en deux cinquante fois. Pour vérifier, les deux équations ont été calculées à petits pas (Runge-Kutta) : les valeurs concordent avec les formules à neuf chiffres. Le navigateur calcule les mêmes formules.",
+        "sources": "Ont été lus l'avis de l'EFSA sur la caféine dans la version de la consultation publique de janvier 2015 et une revue en accès libre de 2026. La version finale chez l'éditeur répond 403 aux lecteurs automatiques, et le chapitre de l'Institute of Medicine de 2001 est derrière une vérification anti-robots ; ni l'un ni l'autre n'a été contourné ni lu.",
+        "left_out": "Laissés de côté : les métabolites, qui agissent eux-mêmes ; le foie, le cerveau et l'intestin comme compartiments propres ; le temps que met la caféine à se répartir ; un estomac plein, qui ralentit l'absorption ; les enfants, les nouveau-nés avec des demi-vies jusqu'à 100 heures et les malades. Et surtout l'effet : l'accoutumance, la pression de sommeil et l'horloge interne ne figurent dans aucune équation de cette page."
+      },
+      "sweet": {
+        "trick": "La dégradation n'enlève pas le même nombre de milligrammes chaque heure, mais toujours la même fraction. Ainsi, après quatre heures la moitié est partie, après huit il reste un quart, après douze un huitième : la courbe descend de plus en plus lentement et n'atteint jamais tout à fait zéro. Une tasse, elle, est absorbée en une bonne heure : boire est rapide, s'en débarrasser est lent.",
+        "numbers": "De la tasse de 19:00, il reste 50 % à 23:00, 25 % à 03:00, 12,5 % à 07:00 et 6,2 % à 11:00. Avec une demi-vie de 3,5 heures comme chez les fumeurs, il n'en reste qu'un quart à 23:00 ; avec 11,5 heures comme en fin de grossesse, 79 %."
+      },
+      "symbols": {
+        "A": "caféine qui attend encore dans l'estomac",
+        "c": "caféine par litre de sang",
+        "ka": "taux d'absorption : fraction de l'estomac qui passe par heure",
+        "ke": "taux de dégradation : fraction du corps qui disparaît par heure",
+        "V": "eau du corps dans laquelle la caféine se répartit",
+        "t": "temps depuis la tasse",
+        "thalf": "demi-vie : dans ce temps la moitié est partie",
+        "m": "masse du corps",
+        "F": "fraction de la tasse qui atteint le sang",
+        "D": "caféine dans une tasse",
+        "tmax": "temps de la tasse au maximum",
+        "cmax": "niveau le plus haut après une tasse",
+        "c1": "niveau après une seule tasse",
+        "ti": "heure à laquelle la tasse est bue",
+        "cinf": "niveau lorsque la même journée est bue chaque jour",
+        "mt": "caféine dans tout le corps, estomac et sang réunis",
+        "q": "fraction d'une tasse encore présente après 24 heures"
+      }
+    },
+    "checks": {
+      "cases": {
+        "dose": {
+          "plasma": {
+            "setting": "Trois tasses de 90 mg à 07:00, 13:00 et 19:00, 70 kg, demi-vie 4 heures ; montré à 19:45, au niveau le plus haut.",
+            "title": "Mesuré : 2 à 10 mg par litre",
+            "reads": "Wikipédia : la caféine plasmatique se situe habituellement entre 2 et 10 mg/L chez les buveurs de café. L'EFSA : la caféine est complètement absorbée et le volume de distribution vaut 0,671 L/kg de masse corporelle.",
+            "why": "Vérifie toute la chaîne — la tasse, l'eau du corps, l'absorption, la dégradation — face à des valeurs sanguines mesurées. La page atteint 2,49 mg par litre, 58 % sous le milieu de 6, mais dans la plage rapportée ; la tolérance est sa demi-largeur, 67 %. Une erreur sur le volume ou la dose se verrait aussitôt."
+          },
+          "peak": {
+            "setting": "Une tasse de 90 mg à 07:00, 70 kg, demi-vie 4 heures ; montré à 07:45.",
+            "title": "Maximum après 30 à 120 minutes",
+            "reads": "L'EFSA : la caféine est absorbée rapidement (tmax 30-120 min) et complètement. Le tableau de Liu et Xu donne 30 à 60 minutes jusqu'au maximum, une demi-vie d'environ 4 heures et un taux d'absorption d'environ 0,33 par minute, avec lequel 99 % arrivent en 45 minutes environ.",
+            "why": "Vérifie le temps de la tasse au maximum. La page affiche 45 minutes, 40 % sous le milieu de la fenêtre, 75 ; la tolérance est sa demi-largeur, 60 %. Le taux d'absorption de la page est choisi pour donner exactement cela : on vérifie qu'il se situe dans la fenêtre rapportée, non d'où il vient."
+          },
+          "cmax": {
+            "setting": "Une tasse de 90 mg à 07:00, 70 kg, demi-vie 4 heures ; montré à 07:45, au maximum.",
+            "title": "Le maximum : 1,67 mg par litre",
+            "reads": "Wikipédia sur le modèle à un compartiment : l'élimination d'ordre un est dC/dt = −k·C, de solution C = C₀·e^(−k·t). Wikipédia sur l'équation de Bateman : pour une chaîne A → B → C, N_B = λ_A/(λ_B − λ_A)·N_A0·(e^(−λ_A t) − e^(−λ_B t)).",
+            "why": "Dérivé en une étape : au maximum la dérivée est nulle, il arrive donc autant qu'il est dégradé ; le niveau vaut alors toute la tasse dans l'eau du corps fois e^(−k_e·t_max). À la main cela fait 1,67 mg par litre, et la page le retrouve à douze chiffres. Un signe ou un facteur faux dans les deux exponentielles se verrait ici.",
+            "step": "La dérivée annulée : au maximum k_a·A = k_e·V·c, donc A(t_max) = (k_e/k_a)·V·c(t_max). En y portant A = F·D·e^(−k_a·t), les deux exponentielles se simplifient et il reste c_max = F·D/V · e^(−k_e·t_max) — toute la tasse dans l'eau du corps, moins ce qui a été dégradé dans ce temps. Le maximum se situe en t_max = ln(k_a/k_e)/(k_a − k_e)."
+          },
+          "bedtime": {
+            "setting": "Une tasse de 90 mg à 16:00, 70 kg, demi-vie 4 heures ; montré à 23:00.",
+            "title": "Après sept heures, encore 26,5 mg",
+            "reads": "L'EFSA : la caféine a une demi-vie plasmatique d'environ 4 heures, dans une plage d'environ 2 à 8 heures ; la cinétique est linéaire jusqu'à 10 mg/kg. Et : des doses uniques d'environ 100 mg peu avant le coucher retardent l'endormissement et raccourcissent le sommeil, les doses inférieures à 100 mg apparemment pas.",
+            "why": "Vérifie ce qu'il reste dans le corps à 23:00 d'une tasse de 16:00 face à la seule demi-vie : 89 mg fois 2^(−7/4) = 26,5 mg. La page affiche 27,5 mg, 4,0 % de plus, car la tasse est comptée dès l'heure où elle est bue mais ne passe que dans l'heure suivante ; la courbe prolongée en arrière donne k_a/(k_a − k_e) = 1,040 de la dose. La tolérance est de 4,5 %, et 100 mg sont ici dépassés depuis longtemps."
+          },
+          "smoker": {
+            "setting": "Une tasse de 90 mg à 16:00, 70 kg, demi-vie 3,5 heures comme chez les fumeurs ; montré à 23:00.",
+            "title": "Fumeurs : 0,56 des non-fumeurs",
+            "reads": "Liu et Xu : la clairance moyenne était de 2,0 ± 0,8 chez les fumeurs contre 1,5 ± 0,7 mL·kg⁻¹·min⁻¹ chez les non-fumeurs, et la demi-vie est passée de 6,0 à 3,5 heures. L'EFSA donne une moyenne d'environ 4 heures, plage de 2 à 8.",
+            "why": "Vérifie l'écart entre les deux demi-vies rapportées sur la même tasse : 2^(−7/3,5) contre 2^(−7/6), soit 0,561. La page atteint 0,572, 1,9 % de plus — le même décalage que ci-dessus, plus grand pour la demi-vie la plus courte (1,046 contre 1,026). La tolérance est de 2,2 %. Une demi-vie inversée se verrait aussitôt."
+          },
+          "repeats": {
+            "setting": "Trois tasses de 90 mg à 07:00, 13:00 et 19:00, 70 kg, demi-vie 11,5 heures comme en fin de grossesse ; montré à 23:00.",
+            "title": "Chaque jour à nouveau : 1,308 fois",
+            "reads": "L'EFSA : demi-vie d'environ 4 heures, plage de 2 à 8, et cinétique linéaire jusqu'à 10 mg/kg. Wikipédia : l'élimination d'ordre un est dC/dt = −k·C, de solution C = C₀·e^(−k·t).",
+            "why": "Dérivé : après 24 heures il reste q = 2^(−24/11,5) = 0,236 d'une tasse ; tous les jours précédents réunis donnent 1 + q + q² + … = 1/(1 − q) = 1,308. La page y parvient à 2·10⁻⁹ près, le reste dans l'estomac ; la tolérance est de 10⁻⁷. S'il manquait un jour dans la série, un autre nombre figurerait ici.",
+            "step": "D'une tasse, il reste q = e^(−k_e·24) = 2^(−24/t½) après 24 heures. Si la même journée est bue chaque jour, le reste de tous les jours précédents s'ajoute à chaque tasse : 1 + q + q² + …, et pour q < 1 cette somme vaut 1/(1 − q). Avec 11,5 heures, q = 0,2355 et la somme 1,30783."
+          }
+        }
+      },
+      "symbols": {
+        "dose_c": "caféine par litre de sang",
+        "dose_F": "fraction de la tasse qui atteint le sang",
+        "dose_D": "caféine dans une tasse",
+        "dose_V": "eau du corps, 0,671 L par kilogramme",
+        "dose_ka": "taux d'absorption depuis l'estomac",
+        "dose_ke": "taux de dégradation dans le corps",
+        "dose_ti": "heure à laquelle la tasse est bue",
+        "dose_tmax": "temps de la tasse au maximum",
+        "dose_cmax": "niveau le plus haut après une tasse",
+        "dose_m": "caféine dans le corps",
+        "dose_dt": "temps depuis la tasse",
+        "dose_thalf": "demi-vie",
+        "dose_mrn": "caféine dans le corps chez les fumeurs et les non-fumeurs",
+        "dose_trn": "leurs deux demi-vies, 3,5 et 6 heures",
+        "dose_q": "fraction d'une tasse encore présente après 24 heures",
+        "dose_k": "nombre de jours précédents, 0, 1, 2, …"
+      }
+    }
+  }
+}

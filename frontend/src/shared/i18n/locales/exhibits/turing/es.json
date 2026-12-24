@@ -1,0 +1,204 @@
+{
+  "experiments": {
+    "turing": {
+      "at": {
+        "tape": "Una cinta de papel pasa por una pequeña máquina. Está dividida en casillas, y en cada una pone 0 o 1. La máquina solo ve una casilla a la vez. Puede escribir encima y luego moverse una casilla a la izquierda o a la derecha.",
+        "cards": "Lo que hace está escrito en tarjetas. Una tarjeta tiene dos líneas, una para el 0 y otra para el 1. Cada línea dice tres cosas: qué escribir, hacia dónde ir y qué tarjeta viene después. Dos tarjetas, es decir cuatro reglas, ya son una máquina.",
+        "real": "Alan Turing la ideó en 1936 para aclarar qué significa calcular. Por lo que se sabe, una máquina así, con tarjetas, cinta y tiempo suficientes, puede calcular todo lo que puede calcular un ordenador. Un ordenador real solo es mucho más rápido y práctico, y su memoria es finita."
+      },
+      "view_tape": "Una cinta de casillas con 0 y 1, el cabezal sobre una casilla, debajo la tarjeta que está en la máquina",
+      "view_way": "La cinta paso a paso, una fila debajo de otra, los unos intensos, el cabezal de otro color",
+      "view_map": "Mapa de las 20 736 máquinas de dos tarjetas, coloreadas según su número de pasos",
+      "view_laps": "Quince columnas cada vez más altas: los unos al comienzo de cada vuelta, debajo el resto al dividir por 3",
+      "tape": {
+        "halt": "Alto",
+        "square": "Casilla {{at}}: {{symbol}}"
+      },
+      "play": {
+        "title": "Tarjetas, cinta y cabezal",
+        "hint": "Ponga en marcha la máquina o avance paso a paso. Antes de empezar, un clic en una casilla cambia el 0 por 1 y al revés.",
+        "step": "Un paso más",
+        "caption": "El cabezal lee la casilla enmarcada. La tarjeta de debajo dice qué escribe, hacia dónde se mueve y qué tarjeta sigue; la línea vigente está iluminada.",
+        "way_caption": "Todo el camino hasta ahora: la cinta fila a fila, el tiempo corre hacia abajo. Los unos son intensos, el cabezal tiene otro color.",
+        "status": {
+          "start": "Lista: la tarjeta A lee {{symbol}}.",
+          "running": "Paso {{step}}: la tarjeta {{card}} lee {{symbol}}.",
+          "stopped": "Detenida. Pasos: {{step}}, unos en la cinta: {{ones}}.",
+          "off": "Paso {{step}}: aquí se acaba la cinta de esta página. Eso no dice si la máquina se detendría algún día."
+        },
+        "machine": "Máquina",
+        "machines": {
+          "two": "Récord con 2 tarjetas",
+          "three": "Récord con 3 tarjetas",
+          "four": "Récord con 4 tarjetas",
+          "five": "Récord con 5 tarjetas",
+          "next": "Contar uno más",
+          "sum": "Sumar",
+          "copy": "Copiar",
+          "trail": "Rastro sin fin",
+          "antihydra": "Antihydra",
+          "own": "Su propia máquina"
+        },
+        "about": {
+          "two": "Cuatro reglas y una cinta vacía. Ninguna máquina de dos tarjetas dura más, salvo que no se detenga nunca.",
+          "three": "21 pasos es lo máximo con tres tarjetas. Quedan cinco unos; otras llegan a seis, pero terminan antes.",
+          "four": "107 pasos y 13 unos: con cuatro tarjetas, ninguna máquina que se detenga consigue más.",
+          "five": "Diez reglas. Esta máquina necesita la velocidad más alta.",
+          "next": "Una sola tarjeta. En la cinta pone 1011, que en binario es 11. Al final pone 1100, es decir 12.",
+          "sum": "Dos trazos, un hueco, tres trazos. Al final hay cinco seguidos.",
+          "copy": "Tres trazos. La máquina los vuelve a escribir a la derecha, con un hueco en medio.",
+          "trail": "Una sola tarjeta, y con la cinta vacía nunca le llega el turno a su segunda línea.",
+          "antihydra": "Seis tarjetas. Nadie sabe si esta máquina se detiene algún día.",
+          "own": "Su propia máquina. ¿Se detendrá algún día?"
+        },
+        "rate": "Pasos por segundo",
+        "rate_most": "10 millones",
+        "ask": "¿Se detiene algún día?",
+        "steps": "Pasos",
+        "ones": "Unos",
+        "squares": "Casillas",
+        "squares_note": "que ha leído el cabezal"
+      },
+      "verdict": {
+        "stops": "Sí. Pasos hasta detenerse: {{steps}}.",
+        "no_stop": "No, nunca. En ninguna tarjeta a la que pueda llegar pone H.",
+        "round": "No, nunca. Tras el paso {{from}} todo vuelve exactamente igual, cada {{period}} pasos.",
+        "right": "No, nunca. Tras el paso {{from}} su camino se repite, cada vez más a la derecha. Pasos: {{period}}, casillas: {{shift}}.",
+        "left": "No, nunca. Tras el paso {{from}} su camino se repite, cada vez más a la izquierda. Pasos: {{period}}, casillas: {{shift}}.",
+        "unknown": "La página no puede decirlo. En {{look}} pasos la máquina no se detuvo, y su camino no se repitió."
+      },
+      "cards": {
+        "title": "Las tarjetas",
+        "how": "Antes de los dos puntos, lo que lee el cabezal; después, lo que escribe, hacia dónde se mueve y qué tarjeta sigue. H significa alto.",
+        "rule": "Tarjeta {{card}}, lee {{symbol}}: {{rule}}",
+        "change": "Cambiar la regla: tarjeta {{card}}, lee {{symbol}}",
+        "write": "Escribe",
+        "move": "Se mueve",
+        "left": "← izquierda",
+        "right": "derecha →",
+        "next": "Tarjeta siguiente",
+        "count": "Número de tarjetas"
+      },
+      "map": {
+        "title": "Todas las máquinas de dos tarjetas",
+        "hint": "Cada punto es una de las 20 736 máquinas, puesta en marcha con la cinta vacía. Haga clic en una o elija por número de pasos.",
+        "caption": "En horizontal, las 144 posibilidades de la tarjeta A; en vertical, las de la tarjeta B. Cuanto más intenso el color, más tiempo funciona la máquina. Vacío significa que no se detiene nunca.",
+        "kinds": "Pasos hasta detenerse: número de máquinas",
+        "never": "nunca",
+        "stops": "Esta se detiene. Pasos: {{steps}}.",
+        "runs_on": "Esta no se detiene nunca.",
+        "take": "Ponerla arriba"
+      },
+      "records": {
+        "cards": "Tarjetas",
+        "machines": "Máquinas",
+        "steps": "Pasos",
+        "ones": "Unos",
+        "caption": "Los récords demostrados con la cinta vacía. No siempre es la misma máquina la que da más pasos y la que deja más unos."
+      },
+      "model": {
+        "intro": "Cada línea de una tarjeta fija tres cosas: 0 o 1, izquierda o derecha, y una de las n tarjetas o H de alto. De ahí sale cuántas máquinas hay:",
+        "count": "Cada una de las 2n reglas tiene 2 · 2 · (n + 1) posibilidades, y todas las reglas se combinan libremente.",
+        "count_numbers": "Son 64 máquinas con una tarjeta, 20 736 con dos y más de 63 billones con cinco. Si las reglas que llevan al alto se cuentan una sola vez, porque lo demás ya no importa, quedan todavía 16 679 880 978 201 con cinco tarjetas.",
+        "longest": "Entre todas las máquinas de n tarjetas que se detienen algún día con la cinta vacía, una es la que más dura. S(n) es el número de sus pasos. Si una máquina dura más, no se detiene nunca.",
+        "records": "Con dos tarjetas, esta página lo calcula ella misma: 9784 máquinas se detienen, ninguna tras más de seis pasos, y de las otras 10 952 queda demostrado que no lo hacen nunca. Para cuatro tarjetas la demostración llegó en 1983; para cinco, solo en 2024. Un grupo abierto en internet, bbchallenge, examinó para ello 181 385 789 máquinas e hizo comprobar su demostración por un programa. S(6) no lo conoce nadie. Una torre de 65 536 doses, cada uno exponente del anterior, todavía es pequeña a su lado.",
+        "repeats": "Seguro que no se detiene nunca una máquina cuyo camino vuelve: la misma tarjeta y los mismos signos en todas las casillas que el cabezal ha visto entretanto, quizá desplazados d casillas. Si más allá la cinta está vacía las dos veces, ocurre lo mismo una y otra vez.",
+        "repeats_numbers": "El «rastro sin fin» se repite ya tras un solo paso, una casilla más a la derecha. Otras máquinas no se detienen nunca y, sin embargo, nunca se repiten exactamente. Para ellas hacen falta otras demostraciones.",
+        "laps_intro": "¿Cómo aguantan diez reglas 47 millones de pasos? El cabezal va y viene sobre un bloque que crece mientras tanto. Cuando la tarjeta A llega a la casilla vacía de su izquierda, empieza una nueva vuelta:",
+        "laps": "Se divide el número de unos por 3. Si sobra 0 o 1, el bloque se alarga unos dos tercios. Si sobran 2, la máquina se detiene.",
+        "laps_caption": "Las vueltas de la máquina récord con cinco tarjetas. Sobre las columnas, el número de unos (escala logarítmica); debajo, el resto al dividir por 3.",
+        "laps_numbers": "Catorce veces sigue adelante; entonces hay 12 284 unos y sobran 2. Solo la vuelta anterior necesita 30 196 527 pasos. En total son 47 176 870, y en la cinta quedan 4098 unos. Heiner Marxen y Jürgen Buntrock encontraron esta máquina en 1989.",
+        "hydra": "De modo parecido funciona «Antihydra», con seis tarjetas. Aquí un número se multiplica una y otra vez por 3/2 y se redondea hacia abajo, empezando por 8. La máquina se detiene exactamente si en algún momento ha habido más del doble de impares que de pares.",
+        "hydra_numbers": "De los primeros 1000 de estos números, 501 son impares y 499 pares. Es de suponer que seguirá más o menos así y que la máquina no se detiene nunca. Nadie ha podido demostrarlo todavía (a marzo de 2026).",
+        "history": "Turing demostró en 1936 que ninguna máquina puede decir de cada una de las demás si dará cifras sin fin. No escribió sobre detenerse; fue Martin Davis quien planteó la pregunta como «problema de la parada» en los años cincuenta. Tibor Radó hizo de ella un juego en 1962, el «castor afanoso»: ¿quién deja con n tarjetas más unos en la cinta antes de que la máquina se detenga? Suya es también la palabra tarjeta. Otros hablan de estados."
+      },
+      "computed": {
+        "system": "Solo cambian tres cosas: la tarjeta que está en la máquina, el lugar del cabezal y lo escrito en la cinta. Un paso consulta la tarjeta y cambia las tres:",
+        "step": "δ representa las tarjetas: a cada tarjeta y a cada signo leído les corresponde lo que se escribe, hacia dónde se va y qué tarjeta sigue. Son todos números enteros; no se redondea nada.",
+        "fast": "A la velocidad más alta, la página da hasta diez millones de pasos por segundo, de verdad uno tras otro. Así, la máquina récord con cinco tarjetas llega al final en unos cinco segundos en un dispositivo rápido. La imagen conserva como máximo 200 filas y suprime una de cada dos cuando hay más. La cinta llega a 16 384 casillas a cada lado. Para «¿Se detiene algún día?» la página mira 2000 pasos.",
+        "left_out": "Se ha dejado fuera: las máquinas del propio Turing, con más signos; su máquina universal, que imita a cualquier otra cuyas tarjetas estén escritas en su cinta; las demostraciones para las máquinas difíciles de cinco tarjetas; y todo lo demás que necesita un ordenador real."
+      },
+      "sweet": {
+        "suppose": "Supongamos que hubiera una examinadora: una máquina que dijera de cada máquina, sin equivocarse, si se detiene. Se le escriben en la cinta las tarjetas de la otra, y al cabo de un tiempo finito responde.",
+        "contrary": "Entonces se podría construir con ella una máquina rebelde. También a esta se le dan tarjetas en la cinta. Pregunta a la examinadora si la máquina de esas tarjetas se detiene cuando lee sus propias tarjetas, y luego hace lo contrario. ¿Qué ocurre si a la máquina rebelde se le dan sus propias tarjetas?",
+        "stops": {
+          "says": "La examinadora dice: «Se detiene.»",
+          "does": "La máquina rebelde sigue sin fin."
+        },
+        "runs": {
+          "says": "La examinadora dice: «No se detiene nunca.»",
+          "does": "La máquina rebelde se detiene."
+        },
+        "wrong": "Respuesta equivocada",
+        "caption": "La máquina rebelde lee sus propias tarjetas. Diga lo que diga la examinadora, no es cierto.",
+        "so": "Ambas respuestas son falsas, así que la examinadora no puede existir. La culpa no es de los ordenadores lentos: ningún programa puede decir de todos los programas si se detendrán algún día.",
+        "still": "Con máquinas concretas sí es posible. Si la cinta empieza vacía, esta página lo sabe de todas las de dos tarjetas, y de todas las de cinco se sabe desde 2024. Lo que no hay es un método que sirva siempre, y ya con seis tarjetas la respuesta sigue abierta para algunas."
+      },
+      "symbols": {
+        "N": "número de máquinas con n tarjetas",
+        "n": "número de tarjetas",
+        "S": "pasos de la máquina que más dura y aun así se detiene",
+        "sM": "pasos de la máquina M hasta detenerse",
+        "E": "todas las máquinas de n tarjetas que se detienen con la cinta vacía",
+        "q": "tarjeta que está en la máquina tras t pasos",
+        "x": "casilla en la que está el cabezal tras t pasos",
+        "b": "signo en la casilla x tras t pasos, 0 o 1",
+        "pd": "tras tantos pasos vuelve todo, desplazado tantas casillas (también 0)",
+        "C": "la tarjeta A lee la casilla vacía a la izquierda de un bloque de m unos; el resto de la cinta está vacío",
+        "k": "número entero, 0, 1, 2 …",
+        "H": "alto",
+        "m": "el número antes del cálculo; m₀ es el primero",
+        "floor": "redondeado hacia abajo a un número entero",
+        "delta": "las tarjetas en forma de tabla",
+        "wd": "signo escrito y dirección: −1 izquierda, 1 derecha"
+      }
+    },
+    "checks": {
+      "cases": {
+        "turing": {
+          "two": {
+            "title": "Dos tarjetas: 6 pasos como máximo",
+            "setting": "Récord con 2 tarjetas.",
+            "reads": "De las máquinas de dos tarjetas que se detienen con la cinta vacía, ninguna da más de 6 pasos (bbchallenge, según Radó 1962).",
+            "why": "Comprueba el mapa de todas las máquinas: la página pone en marcha las 20 736 y toma la que más dura de las que se detienen."
+          },
+          "three": {
+            "title": "Tres tarjetas: 21 pasos",
+            "setting": "Récord con 3 tarjetas.",
+            "reads": "Lin y Radó demostraron en 1965 que 21 pasos es lo máximo con tres tarjetas.",
+            "why": "Comprueba un recorrido corto, paso a paso hasta el alto."
+          },
+          "four": {
+            "title": "Cuatro tarjetas: 107 pasos",
+            "setting": "Récord con 4 tarjetas.",
+            "reads": "Allen Brady demostró en 1983 que con cuatro tarjetas son 107 pasos como máximo.",
+            "why": "Comprueba un recorrido más largo, en el que el cabezal da la vuelta a menudo."
+          },
+          "five": {
+            "title": "Cinco tarjetas: 47 176 870 pasos",
+            "setting": "Récord con 5 tarjetas.",
+            "reads": "El grupo bbchallenge demostró en 2024 que ninguna máquina de cinco tarjetas que se detenga da más de 47 176 870 pasos.",
+            "why": "Comprueba las vueltas del trasfondo matemático: sumadas tienen que dar el récord. En la página la máquina funciona de verdad, paso a paso."
+          },
+          "copy": {
+            "title": "Copiar dos trazos",
+            "setting": "Copiar, con dos trazos en la cinta.",
+            "reads": "Wikipedia detalla el recorrido: 16 filas desde el comienzo hasta el alto. Entre ellas hay 15 pasos.",
+            "why": "Comprueba una máquina que hace algo útil, a partir de una cinta con unos."
+          },
+          "count": {
+            "title": "16,7 billones de máquinas",
+            "setting": "Cinco tarjetas.",
+            "reads": "Si cada regla que lleva al alto se cuenta una sola vez, hay 16 679 880 978 201 máquinas de cinco tarjetas (bbchallenge).",
+            "why": "Comprueba la fórmula del número de máquinas en la segunda manera de contar."
+          }
+        }
+      },
+      "symbols": {
+        "turing_S": "pasos de la máquina de n tarjetas que más dura y se detiene",
+        "turing_sM": "pasos de la máquina M hasta detenerse",
+        "turing_n": "número de tarjetas"
+      }
+    }
+  }
+}

@@ -10,6 +10,7 @@ import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setti
 import { LotteryCard } from "./codon-lottery";
 import { CodonComputed, CodonModel, CodonTrick } from "./codon-sections";
 import { StrandView, TableView } from "./codon-views";
+import { CHECKS } from "./checks/codon";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RestartButton, RunPauseButton } from "./play-controls";
@@ -66,6 +67,7 @@ export function CodonPage() {
   return (
     <ExhibitFrame
       exhibit="codon"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.codon.at.strand")}</p>

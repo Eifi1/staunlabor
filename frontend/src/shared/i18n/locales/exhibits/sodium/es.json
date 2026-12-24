@@ -1,0 +1,169 @@
+{
+  "experiments": {
+    "sodium": {
+      "at": {
+        "room": "De una cuerda cuelgan una camisa roja y una verde; debajo, en la mesa, hay un limón, una naranja y una berenjena junto a una jarra azul. Encima arde una lámpara de sodio amarilla.",
+        "play": "Todo tiene el mismo amarillo, en la pantalla más bien naranja, solo más claro o más oscuro. Cambie de lámpara: con luz de día, e incluso a la luz de una vela, los colores están ahí.",
+        "twin": "Pruebe también la lámpara de rojo y verde. Brilla casi con el mismo amarillo que el sodio y, sin embargo, bajo ella la camisa roja es roja."
+      },
+      "play": {
+        "title": "Seis lámparas sobre la misma mesa",
+        "hint": "Cambie de lámpara o construya la suya con los controles.",
+        "lamp": "Lámpara",
+        "lamps": {
+          "sodium": "Sodio",
+          "day": "Luz de día",
+          "led": "LED blanco",
+          "candle": "Vela",
+          "twin": "Rojo + verde",
+          "own": "La suya"
+        },
+        "eye": "Visto",
+        "eyes": {
+          "camera": "a primera vista",
+          "used": "con la vista acostumbrada"
+        },
+        "thing": "Objeto seguido",
+        "things": {
+          "red": "camisa roja",
+          "green": "camisa verde",
+          "blue": "jarra azul",
+          "yellow": "limón",
+          "orange": "naranja",
+          "purple": "berenjena",
+          "white": "mantel blanco"
+        },
+        "centre": "Su lámpara: centro",
+        "centre_hint": "La longitud de onda en el centro de su luz: 450 nm es azul, 520 verde, 589 el amarillo del sodio, 640 rojo.",
+        "width": "Su lámpara: anchura",
+        "width_hint": "En cuántos nanómetros se reparte su luz. Cuanto más ancha, más color vuelve.",
+        "caption": "«A primera vista» muestra la imagen como la toma una cámara ajustada a la luz de día. «Con la vista acostumbrada» la muestra como si el ojo tomara la lámpara por blanca; con una luz tan amarilla, el ojo real no llega del todo a tanto.",
+        "left": "Color que queda",
+        "left_note": "media de los seis objetos de color, luz de día = 100",
+        "bright": "Devuelve",
+        "chroma": "Croma C*",
+        "chroma_note": "0 es gris",
+        "status": {
+          "sodium": "Aquí solo hay más claro y más oscuro: la camisa roja devuelve el {{red}} % de la luz y la verde el {{green}} %. No queda color.",
+          "day": "La luz de día contiene todas las longitudes de onda visibles. Cada objeto devuelve su propia selección, y eso es lo que usted ve como color.",
+          "led": "El LED blanco emite azul y un resto ancho. Los colores están ahí: un {{left}} % de su viveza con luz de día.",
+          "candle": "También la vela da una luz amarillenta, pero con todas las longitudes de onda visibles. Para un ojo acostumbrado a ella, en este modelo queda el {{left}} % del color de la luz de día.",
+          "twin": "Casi el mismo amarillo que el sodio, pero mezclado con rojo y verde. La camisa roja devuelve el rojo y vuelve a ser roja.",
+          "single": "Casi una sola longitud de onda: otra vez solo hay más claro y más oscuro. La camisa roja devuelve el {{red}} %, la verde el {{green}} %.",
+          "equal": "Con esta longitud de onda las dos camisas devuelven cerca del {{red}} % de la luz: la roja y la verde se ven iguales.",
+          "band": "Su luz contiene ahora varias longitudes de onda y los colores vuelven: el {{left}} % de los de la luz de día.",
+          "vivid": "Su luz es ahora azulada y ancha, y los colores salen aquí más vivos que con la luz de día: el {{left}} %. Se debe a la medida: toma como blanco la luz de la propia lámpara."
+        }
+      },
+      "curve": {
+        "up": "Parte en %",
+        "along": "Longitud de onda en nm",
+        "caption": "Pálida, la luz de la lámpara, con su longitud de onda más fuerte en 100. La línea dice qué parte devuelve el objeto seguido; en color vivo, lo que llega a su ojo."
+      },
+      "view_scene": "Dos camisas, una jarra y frutas a la luz de la lámpara elegida",
+      "view_curve": "La luz de la lámpara y lo que devuelve el objeto seguido, según la longitud de onda",
+      "view_twin": "Dos lámparas de casi el mismo amarillo y las dos camisas bajo cada una",
+      "sweet": {
+        "trick": "El color no está solo en la camisa. Una camisa roja es roja porque, de muchas longitudes de onda, devuelve sobre todo las rojas. Si la lámpara ofrece una sola, no hay nada que elegir. Queda un número: cuánta vuelve.",
+        "twin": "Que la culpa no es del amarillo lo muestra la segunda lámpara: luz roja de 640 nm y verde de 550 nm, mezcladas en casi el mismo amarillo. La camisa roja devuelve el 65 % del rojo, pero solo el 5 % del verde. En la camisa verde son el 8 % y el 32 %.",
+        "left": "Sodio: un color",
+        "right": "Rojo + verde",
+        "caption": "Arriba el color de las lámparas, debajo sus longitudes de onda y abajo las dos camisas como las toma una cámara.",
+        "any": "Funciona con cualquier longitud de onda única, no solo con el amarillo. Ponga su lámpara estrecha en 640 nm: la camisa roja es entonces la clara, con el 65 %, y la verde la oscura, con el 8 %. En 520 nm es al revés, 4 % frente a 32 %."
+      },
+      "model": {
+        "intro": "Un objeto que no brilla por sí mismo solo muestra la luz que recibe de la lámpara. De cada longitud de onda devuelve una parte determinada. En el ojo, tres sensibilidades pesan esa luz, y de las tres sumas sale el color.",
+        "sum": "Lámpara por objeto por sensibilidad, sumado para todas las longitudes de onda. Para Y y Z vale lo mismo con las otras dos sensibilidades; Y es la claridad.",
+        "sodium": "El vapor de sodio brilla casi solo en dos líneas amarillas, a 588,995 y 589,592 nm, separadas por apenas 0,6 nm. Para el ojo es una sola longitud de onda.",
+        "balmer": "Por qué cada elemento tiene sus propias líneas lo muestra",
+        "single": "Con una sola longitud de onda queda un término de cada suma. Las tres se reducen por el mismo factor R: la luz de cada objeto tiene el color de la lámpara y solo es más débil.",
+        "numbers": "En el amarillo del sodio, R es del 11 % para la camisa roja y del 16 % para la verde. Con luz de día devuelven el 12 % y el 24 % de la claridad, pero además cada una su color.",
+        "metamer": "Dos luces de longitudes de onda distintas que el ojo toma por iguales se llaman metámeras. Sobre una pared blanca apenas se distinguen; sobre objetos de color, sí. Cómo se mezcla la luz lo muestran",
+        "cri": "Lo bien que una lámpara muestra los colores lo dice el índice de reproducción cromática, como máximo 100. Una lámpara LED corriente tiene unos 83; la de sodio de baja presión, −44. Las lámparas anaranjadas de sodio de alta presión tienen líneas más anchas y llegan a 24: bajo ellas queda algo de color."
+      },
+      "symbols": {
+        "X": "primera de las tres sumas del ojo",
+        "S": "intensidad de la lámpara en esta longitud de onda",
+        "R": "parte que devuelve el objeto",
+        "xbar": "primera de las tres sensibilidades del ojo",
+        "lambda": "longitud de onda",
+        "XYZ": "las tres sumas del objeto",
+        "XYZn": "las mismas para la luz de la propia lámpara",
+        "lambda0": "la única longitud de onda de la lámpara",
+        "L": "lo claro que parece un objeto, de 0 negro a 100 blanco",
+        "a": "de verde (bajo 0) a rojo (sobre 0)",
+        "b": "de azul (bajo 0) a amarillo (sobre 0)",
+        "f": "raíz cúbica (cerca de cero, una recta)",
+        "C": "croma: lo lejos que está un color del gris",
+        "x": "coordenada de color: parte de la primera suma en las tres",
+        "xgr": "primera sensibilidad en el verde y en el rojo",
+        "sgr": "suma de las tres sensibilidades ahí",
+        "q": "intensidad de la luz roja, la verde = 1"
+      },
+      "computed": {
+        "data": "Los objetos de la imagen están dibujados, pero sus colores se midieron: cada uno lleva un campo de la carta de color ColorChecker tal como la dio Noboru Ohta en 1997, cada 5 nm de 380 a 780 nm. La luz de día y el LED son los iluminantes patrón D65 y LED-B3; la vela es un cuerpo negro de 1850 K. Su propia lámpara se suma en 41 puntos.",
+        "lab": "Así calculamos la claridad y el color de un objeto, tomando la propia lámpara como blanco (CIELAB).",
+        "chroma": "Si las tres fracciones son iguales, como bajo la lámpara de sodio, a* y b* son cero y con ellas el croma. Con luz de día la camisa roja tiene 59.",
+        "twin": "La lámpara de rojo y verde: elegimos q de modo que x sea igual que la del sodio, 0,5702. Hace falta 4,2 veces más rojo que verde. La segunda coordenada difiere entonces en 0,0015.",
+        "left_out": "Se ha omitido: la poca luz de neón y argón de una lámpara de sodio real; los colorantes fluorescentes, que transforman la luz en otras longitudes de onda y por eso pueden mostrar color incluso aquí; que el ojo nunca se acostumbra del todo a una luz tan amarilla y adivina los colores conocidos. Los colores muy saturados, su pantalla solo los muestra aproximadamente."
+      }
+    },
+    "checks": {
+      "cases": {
+        "sodium": {
+          "red_grey": {
+            "title": "La camisa roja devuelve 0,105",
+            "setting": "Lámpara de sodio, camisa roja.",
+            "reads": "NIST: las dos líneas están en 588,995 y 589,592 nm, la primera el doble de intensa. Ohta: el campo rojo devuelve 0,086 a 585 nm y 0,109 a 590 nm.",
+            "why": "Comprueba que con una sola longitud de onda solo cuenta esta parte. Se admite una milésima, porque el ojo pondera las dos líneas de forma algo distinta.",
+            "step": "Media de las líneas: (2 · 588,995 + 589,592)/3 = 589,194 nm. En línea recta entre ambos: 0,086 + 4,194/5 · 0,023 = 0,1053."
+          },
+          "no_colour": {
+            "title": "A la naranja no le queda color",
+            "setting": "Lámpara de sodio, naranja.",
+            "reads": "Wikipedia: la luz de la lámpara es prácticamente monocromática; a* y b* son las diferencias entre X/Xₙ, Y/Yₙ y Z/Zₙ.",
+            "why": "Comprueba el núcleo de la página. Se admiten 0,02 de unos 65 con luz de día, porque son dos líneas y no una.",
+            "step": "Con una longitud de onda X/Xₙ = Y/Yₙ = Z/Zₙ = R, así que a* = b* = 0."
+          },
+          "twin_yellow": {
+            "title": "El mismo amarillo con rojo y verde",
+            "setting": "Lámpara rojo + verde.",
+            "reads": "CIE: las tres sensibilidades son 0,9786, 0,8163 y 0,0014 a 585 nm y 1,0263, 0,757 y 0,0011 a 590 nm. El NIST da las líneas del sodio.",
+            "why": "Comprueba que la lámpara mezclada acierta el color de la de sodio. Se admite una diezmilésima, porque a mano se calcula con la media de las líneas.",
+            "step": "A 589,194 nm: 1,0186/(1,0186 + 0,7666 + 0,0011) = 0,5702."
+          },
+          "red_by_day": {
+            "title": "El rojo con luz de día: L* = 41",
+            "setting": "Luz de día, camisa roja.",
+            "reads": "Wikipedia: el fabricante da para el campo rojo el color de pantalla #af363c. Resulta Y = 0,1208 y L* = 41,3.",
+            "why": "Comprueba el paso de la curva medida al color con un dato del fabricante. La página obtiene 40,9; se admite un 3 %."
+          },
+          "daylight": {
+            "title": "El color de la luz de día",
+            "setting": "Luz de día, mantel blanco.",
+            "reads": "Wikipedia: el iluminante patrón D65 tiene las coordenadas de color x = 0,31272 e y = 0,32903.",
+            "why": "Comprueba x para la luz de la lámpara. Se admite una diezmilésima, porque la página suma en pasos de 5 nm."
+          },
+          "white_led": {
+            "title": "El color del LED blanco",
+            "setting": "LED blanco, mantel blanco.",
+            "reads": "Wikipedia: el iluminante patrón LED-B3 tiene las coordenadas de color x = 0,3756 e y = 0,3723.",
+            "why": "Comprueba x para la segunda lámpara de luz ancha. La fuente da cuatro cifras."
+          }
+        }
+      },
+      "symbols": {
+        "sodium_R": "parte que devuelve el objeto",
+        "sodium_XYZ": "las tres sumas del objeto",
+        "sodium_XYZn": "las mismas para la luz de la propia lámpara",
+        "sodium_a": "de verde (bajo 0) a rojo (sobre 0)",
+        "sodium_b": "de azul (bajo 0) a amarillo (sobre 0)",
+        "sodium_x": "coordenada de color: parte de la primera suma en las tres",
+        "sodium_L": "lo claro que parece un objeto, de 0 negro a 100 blanco",
+        "sodium_mean": "media de las dos líneas",
+        "sodium_sens": "las tres sensibilidades del ojo",
+        "sodium_Y": "claridad, la de la lámpara = 1"
+      }
+    }
+  }
+}

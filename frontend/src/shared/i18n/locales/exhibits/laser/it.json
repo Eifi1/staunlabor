@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "laser": {
+      "at": {
+        "box": "Tra due specchi ci sono degli atomi. Lo specchio di sinistra rimanda tutta la luce, quello di destra ne lascia uscire una parte. Una pompa fornisce energia agli atomi: li eccita. Un atomo eccitato restituisce l’energia come un lampo di luce, un fotone.",
+        "play": "Cominci con un pompaggio debole: un bagliore in tutte le direzioni. Poi pompi forte e aspetti qualche secondo. Alla fine sostituisca lo specchio di destra con semplice vetro.",
+        "real": "Theodore Maiman accese il primo laser il 16 maggio 1960, con un rubino. I puntatori laser la cui radiazione supera una certa intensità possono causare gravi danni agli occhi, scrive l’Ufficio federale della sanità pubblica svizzero. In Svizzera sono ammessi solo quelli di classe 1, e solo al chiuso."
+      },
+      "scene": {
+        "full": "100 %",
+        "part": "{{r}} %",
+        "pump": "Pompa",
+        "beam": "Fascio"
+      },
+      "chart": {
+        "axis_pump": "Pompaggio p, per vita media",
+        "beam": "fotoni nel fascio, per vita media",
+        "excited": "atomi eccitati",
+        "threshold": "soglia",
+        "none": "nessuna soglia: troppo pochi atomi",
+        "caption": "Entrambe le linee secondo le equazioni di bilancio, per lo specchio scelto. Punto pieno: la sua impostazione. Punto vuoto: contato nella scatola nelle ultime cinque vite medie. Tratteggio: gli atomi eccitati che lo specchio richiede."
+      },
+      "modes": {
+        "axis_photons": "fotoni n nel fascio tra gli specchi",
+        "axis_times": "pompaggio, in multipli della soglia",
+        "usual": "laser comune",
+        "box": "la nostra scatola",
+        "lamp": "lampadina, 2800 K",
+        "half": "n = 1: la metà chiamati"
+      },
+      "play": {
+        "title": "Atomi tra due specchi",
+        "hint": "Scelga quanto forte si pompa e quanta luce rimanda lo specchio di destra. La scatola tira i dadi per ogni atomo e ogni fotone.",
+        "weak": "Pompa piano",
+        "strong": "Pompa forte",
+        "mirror_pick": "Specchio di destra",
+        "mirrors": {
+          "glass": "Semplice vetro, 4 %",
+          "half": "50 %",
+          "good": "80 %"
+        },
+        "pump": "Pompaggio p",
+        "pump_hint": "Quante volte in media la pompa eccita un atomo a riposo nel tempo in cui uno eccitato resterebbe tale senza altra luce (la sua vita media, tre secondi nell’immagine). Il segno è la soglia.",
+        "mirror": "Lo specchio di destra rimanda",
+        "mirror_hint": "Il resto esce: è il fascio. Già il semplice vetro rimanda il 4 %.",
+        "caption": "I punti pieni sono atomi eccitati, quelli vuoti sono a riposo. Un trattino rosso è un fotone: orizzontale nel fascio, obliquo se sfugge di lato. I fotoni chiamati volano accanto a quello che li ha chiamati, da qui i gruppi. Al rallentatore, non in scala.",
+        "excited_tile": "Atomi eccitati, ora",
+        "excited_note": "ne servirebbero {{need}}",
+        "inside_tile": "Fotoni nel fascio tra gli specchi, ora",
+        "called_tile": "Di questi chiamati, in media",
+        "beam_tile": "Usciti per vita media, calcolati",
+        "counted_tile": "Usciti per vita media, contati",
+        "threshold_tile": "Soglia: pompaggio p*",
+        "status": {
+          "off": "La pompa è ferma: non arriva più energia. Ciò che ancora brilla si spegne.",
+          "never": "Questo specchio lascia uscire troppo: richiede {{need}} atomi eccitati, e nella scatola ce ne sono {{all}}. Per quanto pompi, non sarà un laser.",
+          "below": "Sotto la soglia: allo specchio si perde più luce di quanta ne aggiungano i fotoni chiamati. Della luce nel fascio, in media, il {{share}} % è chiamata.",
+          "above": "Sopra la soglia: della luce nel fascio, in media, il {{share}} % è chiamata. Ciò che pompa in più va per la maggior parte nel fascio."
+        }
+      },
+      "model": {
+        "intro": "Un atomo eccitato ha due vie. Lampeggia da sé, in un momento e in una direzione qualsiasi. Oppure lo chiama un fotone di passaggio: allora l’atomo emette un secondo fotone, dello stesso colore, nella stessa direzione e a tempo con il primo. In fisica si chiama emissione stimolata; Einstein la previde nel 1916.",
+        "called": "Più fotoni di un tipo ci sono già, prima si aggiunge il successivo. Uno solo ne chiama in media tanti quanti vengono da sé: la metà è chiamata. Con cento sono 99 su 100.",
+        "axis": "Gli specchi scelgono. Solo la luce che va e viene esattamente ripassa accanto agli stessi atomi. Quella obliqua se ne va dopo un solo passaggio. Per questo nasce un fascio e non un bagliore in tutte le direzioni.",
+        "rates": "Il bilancio della scatola, per vita media. Sopra gli atomi: la pompa eccita quelli a riposo, quelli eccitati lampeggiano da sé o vengono chiamati. Sotto la luce nel fascio: fotoni chiamati, un rivolo di fotoni venuti da sé e ciò che lo specchio lascia uscire.",
+        "mirror": "La soglia: tra andata e ritorno deve aggiungersi tanta luce quanta ne lascia uscire lo specchio. Se ne rimanda la metà, nella nostra scatola servono 34,7 atomi eccitati, con l’80 % solo 11,2. Il semplice vetro ne richiede 161, e ce ne sono solo 120.",
+        "pump": "Tanto forte deve lavorare la pompa per tenere eccitati così tanti atomi benché lampeggino da sé. Con lo specchio al 50 %, p* = 0,41.",
+        "clamped": "Sopra la soglia il numero di atomi eccitati quasi si ferma. Se salisse ancora, la luce crescerebbe sempre più in fretta, e questo richiama subito gli atomi. Da p = 0,5 a 1,5, con lo specchio al 50 %, cresce solo da 31 a 34, ma il fascio da 16 a 97 fotoni per vita media.",
+        "picture": "I trattini in volo sono un’immagine. Ciò che la teoria fornisce sono frequenze: quanto spesso un atomo lampeggia, quanti fotoni arrivano a un rivelatore. Dove si trovi un singolo fotone lungo la strada, non lo dice."
+      },
+      "computed": {
+        "system": "La scatola ha 24 colonne di 5 atomi. A ogni passo ogni fotone avanza di una colonna e ogni atomo tira i dadi. Le linee del diagramma vengono dalle due equazioni di bilancio, la scatola soltanto dai dadi.",
+        "steady": "Quando non cambia più nulla, i due lati del bilancio sono zero. Ne segue un’equazione di secondo grado per il numero di fotoni; questa è la sua soluzione positiva.",
+        "dice": "Molto sopra la soglia dadi ed equazione concordano: con p = 1 e lo specchio al 50 % l’equazione dà 55 fotoni per vita media, la scatola ne ha dati 53 nella nostra prova. Vicino alla soglia si scosta di più, perché i suoi fotoni arrivano a raffiche: con p = 0,6 in una prova ne ha dati un quinto in meno.",
+        "lamp": "Tanti fotoni di un tipo contiene la luce di un corpo incandescente. Per un filamento a 2800 K e luce rossa di 632,8 nm sono 0,0003: solo circa un fotone su 3400 è chiamato.",
+        "tube": "Tanti ce ne sono in un vero laser. Un laser a elio-neon da 1 mW, con 30 cm tra gli specchi, uno dei quali lascia uscire l’1 %, ne contiene oltre 600 milioni, ripartiti in pochi tipi.",
+        "assumed": "I numeri della scatola sono ipotesi: un fotone chiama un atomo eccitato su cento tra quelli accanto a cui passa, una vita media dura tre giri di andata e ritorno della luce, 6 lampi su 100 vanno da sé nel fascio. Nei laser comuni sono molti meno, da circa uno su centomila a uno su cento milioni.",
+        "left_out": "Non sono calcolate le perdite nella scatola, la luce assorbita dagli atomi a riposo, più tipi di luce insieme, l’onda stessa e l’allargarsi del fascio. Nemmeno il fatto che molti laser a stato solido all’accensione prima sfarfallano. E il rubino di Maiman funziona diversamente dalla nostra scatola: i suoi atomi ricadono nello stato fondamentale e lì possono riassorbire la luce."
+      },
+      "sweet": {
+        "trick": "In una lampada ogni atomo lampeggia per conto suo, quando e dove capita. Nel laser quasi ogni fotone è stato chiamato da uno che c’era già: stesso colore, stessa direzione, stesso ritmo. È questa la differenza.",
+        "jump": "Perché accada, ogni fotone deve avere in media almeno un successore prima di perdersi attraverso lo specchio. Al di sotto resta un bagliore; al di sopra la luce cresce finché la pompa non riesce più a starle dietro.",
+        "caption": "Entrambi gli assi a passi di dieci, calcolati per laser a cui gli atomi non finiscono mai. Laser comune: un lampo su dieci milioni va da sé nel fascio. Tra metà e doppio della soglia, lì n balza da 1 a 10 milioni. La nostra piccola scatola ha solo un gomito morbido."
+      },
+      "symbols": {
+        "s": "parte della luce nel fascio che è chiamata",
+        "n": "fotoni nel fascio tra gli specchi",
+        "N": "atomi eccitati",
+        "M": "tutti gli atomi nella scatola, 120",
+        "p": "quante volte un atomo a riposo viene eccitato per vita media",
+        "b": "parte dei lampi che vanno da sé nel fascio, 0,06",
+        "k": "quanta luce lo specchio lascia uscire per vita media",
+        "t": "tempo, contato in vite medie di un atomo eccitato",
+        "R": "parte che lo specchio di destra rimanda",
+        "q": "probabilità che un fotone di passaggio chiami un atomo eccitato, 0,01",
+        "Nth": "atomi eccitati alla soglia",
+        "pth": "pompaggio alla soglia",
+        "A": "abbreviazione: la metà di k·(p + 1) − b·p·M",
+        "h": "costante di Planck, 6,626·10⁻³⁴ J·s",
+        "c": "velocità della luce",
+        "lambda": "lunghezza d’onda della luce",
+        "kB": "costante di Boltzmann, 1,381·10⁻²³ J/K",
+        "T": "temperatura del filamento",
+        "P": "potenza del fascio",
+        "L": "distanza tra gli specchi",
+        "n_mode": "fotoni di un tipo, cioè dello stesso colore e della stessa direzione"
+      },
+      "view_scene": "La scatola: atomi tra due specchi, fotoni che vanno e vengono, il fascio che esce a destra",
+      "view_chart": "Fotoni nel fascio e atomi eccitati, secondo la forza del pompaggio",
+      "view_modes": "Fotoni nel fascio secondo il pompaggio, per un laser comune e la nostra scatola, accanto a una lampadina"
+    },
+    "checks": {
+      "cases": {
+        "laser": {
+          "mirror": {
+            "title": "Mezzo specchio: 34,7 atomi eccitati",
+            "setting": "Specchio di destra 50 %, pompaggio 0,4, appena sotto la soglia.",
+            "reads": "Wikipedia: alla soglia il guadagno di un’andata e ritorno compensa tutte le perdite, R₁·R₂·exp(2gl)·exp(−2αl) = 1.",
+            "why": "Controlla che cosa lo specchio richiede agli atomi. Esatto salvo arrotondamenti.",
+            "step": "Nella scatola R₁ = 1 e α = 0. Il guadagno di un’andata, g·l, è il numero di atomi eccitati per un centesimo. Da 0,5·exp(0,02·N) = 1 segue N = ln 2/0,02."
+          },
+          "balance": {
+            "title": "26,5 fotoni tengono l’equilibrio",
+            "setting": "Specchio di destra 50 %, pompaggio 1.",
+            "reads": "Saldutti, Yu e Mørk: le equazioni di bilancio per emettitori eccitati e fotoni. Wikipedia: nel laser a quattro livelli il livello inferiore è praticamente vuoto.",
+            "why": "Controlla il numero di fotoni quando non cambia più nulla. Esatto salvo arrotondamenti.",
+            "step": "Il livello inferiore è vuoto, quindi nulla viene assorbito. Entrambe le equazioni poste a zero e risolte per N: a sinistra ciò che richiede la luce, a destra ciò che lascia la pompa. Si cerca per bisezione dove sono uguali."
+          },
+          "clamped": {
+            "title": "Più pompaggio, quasi nessun atomo eccitato in più",
+            "setting": "Specchio di destra 80 %, pompaggio 1,5, circa quindici volte la soglia.",
+            "reads": "Saldutti, Yu e Mørk: quando il laser è acceso, il numero di emettitori eccitati resta bloccato al valore di soglia. Qui è ln(1/0,8)/0,02 = 11,16.",
+            "why": "Controlla che sopra la soglia gli atomi non aumentino più. È ammesso l’1 %: la regola è esatta solo per moltissimi fotoni."
+          },
+          "dice": {
+            "title": "La scatola dei dadi contro l’equazione",
+            "setting": "Specchio di destra 50 %, pompaggio 1; 30 vite medie contate, dopo 8 di assestamento.",
+            "reads": "Le stesse equazioni di bilancio: ciò che lo specchio lascia uscire per vita media è k·n.",
+            "why": "Controlla i dadi che vede nell’immagine con il calcolo a mano. È ammesso il 10 %, perché i numeri tirati a sorte si disperdono.",
+            "step": "A ogni andata e ritorno resta la parte R, e una vita media ne conta tre: k = 3·ln 2 = 2,08. Per 26,5 fotoni fa 55,2 per vita media."
+          },
+          "lamp": {
+            "title": "Una lampadina: 0,0003 fotoni",
+            "setting": "Non nella scatola: un filamento a 2800 K, luce rossa di 632,8 nm.",
+            "reads": "Wikipedia, legge di Planck: l’energia media di un modo della luce è, senza l’energia di punto zero, ε/(exp(ε/kT) − 1), con ε per un fotone.",
+            "why": "Controlla il numero con cui la pagina confronta lampada e laser. Esatto salvo arrotondamenti."
+          },
+          "tube": {
+            "title": "Un vero laser: 634 milioni di fotoni",
+            "setting": "Non nella scatola: laser a elio-neon, 1 mW, 632,8 nm, 30 cm tra gli specchi, uno lascia uscire l’1 %.",
+            "reads": "Wikipedia: i laser commerciali a elio-neon sono di solito lunghi da 15 a 50 cm e danno da 0,5 a 50 mW; lo specchio di uscita lascia passare circa l’1 %.",
+            "why": "Controlla l’ordine di grandezza in un vero laser. È ammesso l’1 %: a mano l’1 % si perde di colpo a ogni andata e ritorno, la pagina lo calcola in modo continuo.",
+            "step": "Un fotone resta in media 100 andate e ritorni di 0,6 m, cioè 0,2 microsecondi. In questo tempo il laser emette 2·10⁻¹⁰ J, divisi per 3,14·10⁻¹⁹ J per fotone."
+          }
+        }
+      },
+      "symbols": {
+        "laser_Nth": "atomi eccitati alla soglia",
+        "laser_N": "atomi eccitati",
+        "laser_R": "parte che lo specchio di destra rimanda",
+        "laser_q": "probabilità che un fotone di passaggio chiami un atomo eccitato, 0,01",
+        "laser_n": "fotoni nel fascio tra gli specchi",
+        "laser_k": "quanta luce lo specchio lascia uscire per vita media",
+        "laser_b": "parte dei lampi che vanno da sé nel fascio, 0,06",
+        "laser_p": "quante volte un atomo a riposo viene eccitato per vita media",
+        "laser_M": "tutti gli atomi nella scatola, 120",
+        "laser_B": "fotoni nel fascio per vita media",
+        "laser_h": "costante di Planck",
+        "laser_c": "velocità della luce",
+        "laser_lambda": "lunghezza d’onda della luce",
+        "laser_kB": "costante di Boltzmann",
+        "laser_T": "temperatura del filamento",
+        "laser_P": "potenza del fascio",
+        "laser_L": "distanza tra gli specchi",
+        "laser_n_mode": "fotoni di un tipo, cioè dello stesso colore e della stessa direzione"
+      }
+    }
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "footbridge": {
+      "at": {
+        "bridge": "Una passerella vista dall’alto. Può oscillare di lato, e chi la attraversa la spinge un poco a sinistra o a destra a ogni passo. Il modello è il Millennium Bridge di Londra: quando il 10 giugno 2000 moltissima gente attraversò il ponte nuovo, ondeggiò tanto che fu chiuso due giorni dopo.",
+        "page": "Faccia passare più o meno persone. Fino a un certo numero non succede quasi nulla. Se se ne aggiungono alcune, cresce un’oscillazione che nessuno vuole."
+      },
+      "view_bridge": "Il ponte dall’alto con la sua gente, piegato di lato, e accanto un quadrante con i passi di tutti",
+      "view_chart": "Andamento nel tempo: sopra il numero di persone, sotto l’oscillazione del ponte",
+      "view_steady": "L’oscillazione che resta secondo il numero di persone per due smorzamenti: zero fino al numero critico, poi cresce in fretta",
+      "scene": {
+        "now": "{{n}} persone, oscillazione {{mm}} mm per lato",
+        "push": "spinge da quella parte",
+        "along": "con l’oscillazione",
+        "against": "contro"
+      },
+      "chart": {
+        "people": "persone",
+        "sway": "oscillazione (mm)",
+        "time": "tempo (min)",
+        "caption": "Sopra il numero di persone; tratteggiato, il numero critico del modello se entra nell’immagine. Sotto, di quanto il ponte oscilla per lato.",
+        "remains": "oscillazione che resta (mm)",
+        "remains_caption": "Di quanto oscilla alla fine il ponte nel modello con una grande folla: con lo 0,75 % di smorzamento (linea continua) da 149 persone, con l’1 % (tratteggiata) solo da 198."
+      },
+      "play": {
+        "title": "Quante persone regge tranquillo?",
+        "hint": "Imposti il numero di persone. Un’oscillazione impiega minuti a diventare grande; «+1 minuto» ne anticipa uno. La prova comincia con 100 persone sul ponte fermo e ne fa salire altre dieci ogni minuto, fino a 200.",
+        "caption": "La campata nord del ponte dall’alto, molto accorciata; l’oscillazione è ingrandita dieci volte. Tratteggiato: fin dove oscilla ora. Sul quadrante ogni punto è una persona; in alto sta chi spinge proprio con l’oscillazione. La barra mostra la loro media e arriva al bordo se tutti spingono insieme.",
+        "people": "Persone sul ponte",
+        "people_hint": "Tutte sulla campata nord, lunga 81 m.",
+        "test": "Prova: 10 in più al minuto",
+        "minute": "+1 minuto",
+        "others": "Altre persone",
+        "damping": "Smorzamento",
+        "damping_hint": "In percentuale dello smorzamento con cui il ponte non oscillerebbe più affatto. Nel 2000 si misurò dallo 0,6 allo 0,8 %.",
+        "spread": "Dispersione dei ritmi di passo",
+        "spread_hint": "Quanto i ritmi delle persone si disperdono attorno a quello del ponte (deviazione standard).",
+        "sway": "Oscillazione ora, per lato",
+        "shake": "Accelerazione massima, in millesimi di quella di gravità",
+        "together": "Passo comune (100 %: tutti insieme)",
+        "carried": "Persone che una simile oscillazione trascina",
+        "least": "Nel modello l’oscillazione cresce da … persone",
+        "steady": "Oscillazione che resta, grande folla",
+        "arup": "Limite secondo la formula degli ingegneri",
+        "status": {
+          "quiet": "{{n}} persone. Con una grande folla, in questo modello l’oscillazione cresce da sola soltanto da {{least}} in su. Il caso spinge un poco il ponte; non ne viene molto.",
+          "calming": "{{n}} persone, meno delle {{least}} da cui l’oscillazione cresce da sola in questo modello. Con una grande folla ora si smorza.",
+          "growing": "{{n}} persone: da {{least}} in su l’oscillazione cresce da sola in questo modello. Con una grande folla una piccola diventa 2,7 volte più grande ogni {{min}} minuti, e alla fine restano {{mm}} mm per lato."
+        }
+      },
+      "sweet": {
+        "trick": "La colpa non è di una spinta forte, ma di un conto che si ribalta. Lo smorzamento toglie a ogni oscillazione una parte fissa della sua energia. Intanto l’oscillazione porta la gente a spingere un poco con essa, tanto più quanto più è forte. Anche il guadagno è dunque una parte fissa, ma cresce con il numero di persone. Finché prevale la perdita, il ponte si calma. Se prevale il guadagno, il minimo caso diventa una grande oscillazione.",
+        "cause": "Perché la gente spinge insieme al ponte? A lungo si è detto: perché finisce per andare al passo, e così calcola anche il modello di questa pagina. Lavori più recenti non sono d’accordo. Chi tiene l’equilibrio su un suolo che ondeggia in media spinge già con esso, anche se ognuno cammina al proprio ritmo. Il passo comune sarebbe allora una conseguenza e non la causa. Il conto di perdita e guadagno resta lo stesso in entrambi i casi.",
+        "cure": "Non si voleva limitare il numero di persone, e allora si aumentò lo smorzamento; nel modello, uno smorzamento doppio regge il doppio della gente. Si progettarono smorzatori per più del 20 % dello smorzamento critico. Circa venti mesi dopo la chiusura il ponte riaprì. Anche una torre si può calmare così:"
+      },
+      "model": {
+        "intro": "Si calcola la campata nord del ponte com’era nel 2000, secondo un modello che Steven Strogatz e quattro colleghi pubblicarono nel 2005. Ha due parti: un ponte che può oscillare e persone il cui passo può essere spostato dall’oscillazione. Gli autori stessi definiscono la seconda parte molto più provvisoria della prima.",
+        "bridge": "Il ponte oscilla come una sola massa: a sinistra l’inerzia, lo smorzamento e la forza che lo riporta indietro, a destra la somma di tutte le spinte laterali. Se la gente cammina in disordine, le spinte quasi si annullano.",
+        "numbers": "La campata nord agisce come 113 tonnellate che oscillano 1,03 volte al secondo, con lo 0,75 % dello smorzamento critico. Ognuno spinge a turno a sinistra e a destra con 30 N al massimo, il peso di circa 3 kg.",
+        "walker": "Ognuno ha il proprio ritmo. L’oscillazione accelera o frena il suo passo in modo che la spinta si accordi con il ponte, tanto più quanto più lontano oscilla. Le persone non badano le une alle altre; solo il ponte le collega.",
+        "fitted": "Nessuno ha misurato il valore C = 16. Gli autori lo scelsero in modo che il loro modello si accordasse con una prova sul ponte. Che il numero critico sia vicino a quello osservato non dimostra dunque nulla.",
+        "critical": "Oltre questo numero critico una grande folla fa ondeggiare il ponte. Con uno smorzamento doppio il numero è doppio, e così pure se i ritmi delle persone si disperdono il doppio.",
+        "critical_numbers": "Per la campata nord sono 148; da 149 persone in su l’oscillazione cresce. In una prova sul ponte accadde con circa 165. Lì si aggiungevano persone più in fretta di quanto l’oscillazione potesse seguire; questo, scrivono gli autori, fa apparire troppo grande il numero critico.",
+        "balance": "Gli ingegneri di Arup fecero a meno dei passi. Determinarono quanto una persona spinge a tempo con il ponte: circa 300 N per ogni metro al secondo con cui esso si muove. Ciò agisce come uno smorzamento di segno opposto.",
+        "arup": "Questo numero di persone, distribuite in modo uniforme sulla campata, annulla appena lo smorzamento.",
+        "arup_numbers": "Con i dati della campata nord sono 73, la metà che nel modello dei passi. Gli ingegneri definiscono prudente il loro metodo: nelle prove il numero reale era più alto.",
+        "seen": "Il passo comune non si è quasi visto. Nel modello il ponte trascina alla fine nove persone su dieci fra 200; su un altro ponte, in Giappone, dai video si stimò al massimo un quinto. Un lavoro del 2021 (Belykh e altri) passa in rassegna le osservazioni su quasi 30 ponti e conclude: prima ondeggia il ponte, e solo dopo, semmai, la gente cammina a tempo.",
+        "metronomes": "Meccanismi che un sostegno mobile porta allo stesso tempo si vedono in"
+      },
+      "computed": {
+        "loop": "Il ponte e le persone si calcolano insieme, a passi di 0,04 secondi al massimo (Runge-Kutta, quarto ordine). Il ritmo e il primo passo di ognuno sono sorteggiati, i ritmi secondo una curva a campana attorno a quello del ponte.",
+        "steady": "L’oscillazione che resta alla fine con una grande folla soddisfa questa equazione. A destra sta quanto bene le persone spingono ancora il ponte quando oscilla già di A, rispetto a un’oscillazione minuscola: tanto meno quanto più lontano. Con 160 persone restano 31 mm, con 200 sono 66 mm.",
+        "growth": "Una piccola oscillazione diventa 2,7 volte più grande nel tempo 1/λ. Appena sopra il numero critico ci vuole molto: 4,6 minuti con 160 persone, 1,1 minuti con 200.",
+        "chance": "Una folla sorteggiata non vi si attiene esattamente. Nella prova la prima di questa pagina resta sotto i 7 mm fino a 150 persone e alla fine, con 200, oscilla di 5 cm; un’altra nello stesso tempo non supera i 5 mm. Dipende da chi si aggiunge e quando.",
+        "left_out": "È tralasciato che su un suolo che ondeggia la gente cammina a gambe più larghe e spinge più forte; così l’oscillazione crescerebbe più in fretta. È tralasciato anche che si ferma quando è troppo. Con moltissime persone il modello esagera: con 300 restano 119 mm, mentre il giorno dell’apertura se ne videro al massimo circa 70, nella campata centrale e con molta più gente. Mancano anche le altre oscillazioni e campate del ponte e il punto in cui ognuno cammina."
+      },
+      "symbols": {
+        "X": "spostamento laterale del ponte",
+        "M": "massa con cui oscilla il ponte",
+        "B": "smorzamento del ponte",
+        "K": "rigidezza del ponte",
+        "G": "massima spinta laterale di una persona",
+        "N": "numero di persone",
+        "Theta": "punto del passo della i-esima persona",
+        "Omegai": "ritmo proprio della i-esima persona",
+        "C": "quanto l’oscillazione sposta un passo, 16/(m·s)",
+        "A": "oscillazione per lato",
+        "Psi": "punto dell’oscillazione del ponte",
+        "Nc": "numero critico di persone",
+        "zeta": "smorzamento come parte di quello critico",
+        "P0": "parte delle persone per larghezza di ritmo, a quello del ponte",
+        "sigma": "dispersione dei ritmi (deviazione standard)",
+        "NL": "limite per persone distribuite in modo uniforme",
+        "f": "oscillazioni del ponte al secondo",
+        "k": "spinta di una persona con il ponte per velocità del ponte, 300 N·s/m",
+        "Omega0": "frequenza propria del ponte, 6,47 rad/s",
+        "Asteady": "oscillazione che resta, per lato",
+        "theta": "punto del passo su cui si somma",
+        "lambda": "crescita di una piccola oscillazione",
+        "erfc": "area sotto la coda della curva a campana (funzione degli errori complementare)"
+      }
+    },
+    "checks": {
+      "cases": {
+        "footbridge": {
+          "beat": {
+            "setting": "100 persone, 0,75 % di smorzamento, ritmi con una dispersione di 0,1 Hz.",
+            "title": "Il ritmo del ponte",
+            "reads": "Rigidezza su massa e la radice: 6,47 rad/s sono 1,03 oscillazioni al secondo.",
+            "why": "Verifica massa e rigidezza della campata nord. È ammesso un millesimo, perché la fonte dà tre cifre."
+          },
+          "critical": {
+            "setting": "149 persone, 0,75 % di smorzamento, ritmi con una dispersione di 0,1 Hz.",
+            "title": "Il numero critico: 148",
+            "reads": "Fino a questo numero di persone il ponte resta calmo con una grande folla.",
+            "why": "Verifica la formula del numero critico con il valore dato dagli autori stessi. È ammesso mezzo per cento, perché lo arrotondano a un intero; qui è 148,2."
+          },
+          "onset": {
+            "setting": "164 persone, 0,75 % di smorzamento, ritmi con una dispersione di 0,1 Hz.",
+            "title": "Sedici di troppo: 200 secondi",
+            "reads": "È il tempo che, con 164 persone, una piccola oscillazione impiega a diventare 2,7 volte più grande.",
+            "why": "Verifica quanto lentamente cresce l’oscillazione appena sopra il numero critico. È ammesso il 5 %: la regola della fonte vale esattamente al numero critico ed è arrotondata; la pagina calcola 206 secondi."
+          },
+          "steady": {
+            "setting": "200 persone, 0,75 % di smorzamento, ritmi con una dispersione di 0,1 Hz.",
+            "title": "Quel che resta con 200 persone: 66 mm",
+            "reads": "L’oscillazione che resta per lato, calcolata per altra via dalla stessa equazione.",
+            "why": "Verifica di quanto oscilla alla fine il ponte nel modello. È ammesso un milionesimo; entrambe le vie sommano un numero finito di termini.",
+            "step": "Si inserisce la curva a campana nell’equazione della fonte. Con cos²θ = (1 + cos 2θ)/2 e sin²θ = (1 − cos 2θ)/2 l’integrale diventa due funzioni di Bessel, e s segue da N_c/N = 0,741."
+          },
+          "arup": {
+            "setting": "100 persone, 0,75 % di smorzamento, ritmi con una dispersione di 0,1 Hz.",
+            "title": "Il limite degli ingegneri: 73",
+            "reads": "Questo numero di persone distribuite in modo uniforme annulla lo smorzamento della campata nord.",
+            "why": "Verifica la seconda formula, indipendente, che non suppone nulla sui passi.",
+            "step": "La formula e k = 300 N·s/m sono in Dallard e altri; massa, frequenza e smorzamento della campata nord vengono dai dati di Strogatz e altri."
+          },
+          "swing": {
+            "setting": "160 persone, 0,75 % di smorzamento, ritmi con una dispersione di 0,1 Hz.",
+            "title": "Un’oscillazione di 20 mm: circa 80 milli-g",
+            "reads": "L’accelerazione massima di un ponte che oscilla di 20 mm per lato, in millesimi di quella di gravità.",
+            "why": "Verifica la conversione dell’oscillazione in accelerazione sul valore massimo della prova prima che fosse interrotta. È ammesso il 10 %, perché la fonte arrotonda a 20 mm: 80 milli-g sarebbero 18,7 mm."
+          }
+        }
+      },
+      "symbols": {
+        "footbridge_Omega0": "frequenza propria del ponte, 6,47 rad/s",
+        "footbridge_K": "rigidezza del ponte",
+        "footbridge_M": "massa con cui oscilla il ponte",
+        "footbridge_Nc": "numero critico di persone",
+        "footbridge_zeta": "smorzamento come parte di quello critico",
+        "footbridge_sigma": "dispersione dei ritmi (deviazione standard)",
+        "footbridge_G": "massima spinta laterale di una persona",
+        "footbridge_C": "quanto l’oscillazione sposta un passo, 16/(m·s)",
+        "footbridge_N": "numero di persone",
+        "footbridge_A": "oscillazione per lato",
+        "footbridge_NL": "limite per persone distribuite in modo uniforme",
+        "footbridge_f": "oscillazioni del ponte al secondo",
+        "footbridge_k": "spinta di una persona con il ponte per velocità del ponte, 300 N·s/m",
+        "footbridge_T": "tempo in cui l’oscillazione diventa 2,7 volte più grande",
+        "footbridge_s": "misura dell’oscillazione, (C·A/2σ)²",
+        "footbridge_I": "funzioni di Bessel modificate, sommate come serie",
+        "footbridge_a": "accelerazione massima del ponte"
+      }
+    }
+  }
+}

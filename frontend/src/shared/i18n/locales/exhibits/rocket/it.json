@@ -1,0 +1,204 @@
+{
+  "experiments": {
+    "rocket": {
+      "at": {
+        "build": "Una bottiglia di plastica vuota da 1,5 litri, con alette e un naso, sta capovolta su una rampa di lancio. Dal collo entra un po’ d’acqua, poi una pompa da bicicletta aggiunge aria finché il manometro segna 4 bar sopra la pressione esterna.",
+        "launch": "Uno strappo al grilletto libera la bottiglia: l’acqua schizza fuori dal collo e il razzo sale fischiando per decine di metri. Senza acqua esce solo aria e non va lontano; quasi piena, si stacca appena.",
+        "question": "Un classico delle lezioni di fisica e dei campi estivi: quanta acqua dà il volo più alto?"
+      },
+      "view": "Il razzo ad acqua: la bottiglia da vicino con {{water}} ml d’acqua, accanto il suo volo, ora a {{height}} m di altezza.",
+      "play": {
+        "title": "Riempire, pompare, lanciare",
+        "hint": "Regoli l’acqua e la pressione e prema «Lancia». Al rallentatore vede l’acqua schizzare fuori e poi il soffio d’aria.",
+        "launch": "Lancia",
+        "again": "Di nuovo sulla rampa",
+        "fill": "Acqua",
+        "fill_hint": "La parte della bottiglia piena d’acqua: ora {{ml}} ml. Il resto è aria, che spinge fuori l’acqua.",
+        "pressure": "Pressione",
+        "pressure_hint": "Di quanto la pompa porta l’aria nella bottiglia sopra la pressione esterna, come la mostra il manometro.",
+        "ready": "Sulla rampa: {{ml}} ml d’acqua a {{bar}} bar.",
+        "phase": {
+          "water": "L’acqua schizza fuori.",
+          "air": "L’acqua è uscita; l’aria rimasta sfugge in un soffio.",
+          "rise": "Più nulla spinge: il razzo sale solo per lo slancio.",
+          "fall": "Arrivato in cima, ricade."
+        },
+        "landed": "Atterrato dopo {{time}} s; il punto più alto era a {{height}} m.",
+        "time": "Tempo",
+        "height": "Altezza",
+        "speed": "Velocità",
+        "peak": "Punto più alto",
+        "water": "Acqua a bordo",
+        "gauge": "Pressione nella bottiglia",
+        "caption": "A sinistra la bottiglia da vicino, a destra il suo volo su una scala fino a {{top}} m."
+      },
+      "chart": {
+        "height": "Punto più alto",
+        "fill": "Acqua nella bottiglia",
+        "pulse": "con il soffio d’aria",
+        "bare": "senza il soffio d’aria",
+        "best": "il più alto: {{fill}} %",
+        "here": "il Suo riempimento",
+        "caption": "Ogni riempimento lanciato una volta, alla Sua pressione. Il razzo sale più in alto con il {{best}} % d’acqua, {{height}} m. Senza il soffio d’aria dopo l’acqua sarebbero il {{bare}} %, {{bare_height}} m.",
+        "dv": "Velocità",
+        "ideal": "Solo l’acqua, senza gravità né aria",
+        "first": "Ciolkovskij con il primo getto",
+        "last": "Ciolkovskij con l’ultimo getto",
+        "most": "fino al {{fill}} % l’aria spinge fuori tutto",
+        "trick_caption": "Ciò che la sola acqua dà al razzo, senza gravità né resistenza dell’aria, e i due limiti dell’equazione di Ciolkovskij: calcolati con il primo getto, veloce, e con l’ultimo, lento."
+      },
+      "change": {
+        "title": "Modificare il razzo",
+        "hint": "Un’altra bottiglia, un altro collo, un razzo più pesante, un’altra forma, e come si comporta l’aria espandendosi.",
+        "volume": "Bottiglia",
+        "volume_hint": "Quanto contiene la bottiglia.",
+        "nozzle": "Collo",
+        "nozzle_hint": "L’apertura del collo da cui schizza l’acqua: al massimo un terzo della larghezza della bottiglia.",
+        "dry": "Peso a vuoto",
+        "dry_hint": "Il razzo vuoto: bottiglia, alette e naso.",
+        "diameter": "Diametro",
+        "diameter_hint": "Quanto è larga la bottiglia: ne dipende la resistenza dell’aria.",
+        "drag": "Coefficiente di resistenza C_d",
+        "drag_hint": "Quanto è aerodinamico il razzo: circa 0,5 per un razzo a bottiglia con naso e alette.",
+        "exponent": "Esponente n",
+        "exponent_hint": "Come si espande l’aria: 1,4 senza calore dall’esterno (adiabatica), 1 se la bottiglia la tiene calda (isoterma). L’aria umida sta in mezzo.",
+        "spent": "Così piena, l’aria è tornata alla pressione esterna prima che l’acqua sia uscita: {{left}} g d’acqua volano come zavorra."
+      },
+      "figures": {
+        "jet": "Primo getto",
+        "thrust": "Spinta alla partenza",
+        "burn": "Acqua fuori dopo",
+        "burnout": "Velocità, acqua fuori",
+        "top": "Velocità dopo il soffio",
+        "apogee": "Punto più alto",
+        "flight": "Durata del volo",
+        "most": "Riempimento massimo che si svuota"
+      },
+      "model": {
+        "intro": "L’aria pompata è la molla, l’acqua la massa che il razzo scaglia verso il basso. Tre equazioni descrivono l’acqua nel collo della bottiglia.",
+        "jet": "Bernoulli tra la superficie dell’acqua nella bottiglia e il getto: la sovrapressione diventa tutta moto dell’acqua. Il lento moto dell’acqua nella bottiglia stessa è tralasciato.",
+        "adiabatic": "L’aria si espande mentre l’acqua esce, troppo in fretta per prendere calore dalla bottiglia: la sua pressione scende, e con essa il getto. Per l’aria secca n = 1,4.",
+        "thrust": "Ogni secondo il getto porta via ρAu chilogrammi alla velocità u: questa è la spinta, il doppio della sovrapressione sull’area del collo.",
+        "numbers": "A 4 bar l’acqua lascia il collo di 22 mm a 28,3 m/s, e la spinta è di 304 N: il razzo mezzo pieno accelera a 346 m/s², 35 volte la gravità. Dopo 0,105 s l’acqua è uscita; il razzo va allora a 35,2 m/s ed è solo a 1,7 m di altezza. L’aria rimasta spinge ancora per 16 ms e aggiunge 2,3 m/s. Poi il razzo sale solo per lo slancio fino a 37,3 m, è in cima dopo 2,5 s e atterra dopo 5,6 s.",
+        "rocket": "L’equazione del razzo di Ciolkovskij: senza gravità né resistenza dell’aria, ogni grammo d’acqua che esce a u dà al razzo u·dm/m. Con u fissa la somma è il logaritmo del rapporto delle masse; qui u cala mentre l’aria si espande, e la somma corre su ogni grammo.",
+        "limit": "Per la bottiglia mezza piena la sola acqua dà così 36,6 m/s. Calcolato con il primo getto, veloce, sarebbero 59,4 m/s; con l’ultimo, lento, 28,0 m/s: l’equazione di Ciolkovskij è il limite, e la verità sta tra le sue due versioni. Gravità e resistenza dell’aria ne tolgono 1,4 m/s in quel decimo di secondo."
+      },
+      "symbols": {
+        "u": "Velocità del getto d’acqua",
+        "p": "Pressione dell’aria nella bottiglia",
+        "pa": "Pressione dell’aria esterna",
+        "rho": "Densità dell’acqua",
+        "V": "Volume dell’aria nella bottiglia",
+        "start": "Pressione e volume d’aria alla partenza",
+        "n": "Esponente dell’espansione: 1,4 adiabatica, 1 isoterma",
+        "F": "Spinta",
+        "A": "Area del collo",
+        "dv": "Guadagno di velocità",
+        "masses": "Massa del razzo con e senza l’acqua",
+        "y": "Altezza",
+        "v": "Velocità del razzo",
+        "m": "Massa del razzo con acqua e aria",
+        "g": "Accelerazione di gravità",
+        "rho_air": "Densità dell’aria esterna",
+        "cd": "Coefficiente di resistenza",
+        "AR": "Sezione della bottiglia",
+        "mdot": "Aria che esce ogni secondo",
+        "star": "Pressione, densità e velocità del suono nel collo",
+        "gamma": "Rapporto delle capacità termiche dell’aria, 1,4",
+        "hc": "Altezza che il razzo guadagna ancora dopo la spinta",
+        "vb": "Velocità alla fine della spinta",
+        "M": "Massa del razzo vuoto con l’aria rimasta",
+        "psi": "Resistenza dell’aria per unità di massa",
+        "fmax": "Massima parte d’acqua che l’aria spinge tutta fuori"
+      },
+      "computed": {
+        "system": "Tre tratti, ognuno un sistema di equazioni differenziali ordinarie, risolto passo per passo con il metodo classico di Runge-Kutta: ogni 0,1 ms finché il razzo spinge, ogni 5 ms dopo. Dove un tratto finisce, il passo viene tagliato lì, dimezzandolo 60 volte.",
+        "water": "L’acqua: il volume d’aria cresce di quanto esce dal collo; la spinta tira il razzo in su, il peso e la resistenza dell’aria in giù, e la sua massa cala con l’acqua. Finché la spinta non supera il peso, resta sulla rampa.",
+        "air": "Il soffio d’aria: l’aria rimasta esce dal collo finché la sua pressione supera quella esterna. Oltre 1,89 volte raggiunge nel collo la velocità del suono e non va più veloce (flusso strozzato); sotto, si espande fino alla pressione esterna.",
+        "coast": "Poi il razzo sale solo per lo slancio, contro il suo peso e la resistenza dell’aria. Per questo tratto c’è una soluzione chiusa: l’altezza che guadagna ancora.",
+        "check": "I passi sono verificati: il tempo fino all’uscita dell’acqua, contro l’integrale sul volume d’aria, al miliardesimo; la spinta dell’acqua senza gravità né aria, contro la somma di Ciolkovskij; la salita, contro la soluzione chiusa qui sopra.",
+        "left_out": "Tralasciati: il lento moto dell’acqua nella bottiglia stessa; l’inerzia dell’acqua e la gravità apparente nella bottiglia accelerata, che in gran parte si compensano; aria e acqua che alla fine escono mescolate, il che costa spinta, mentre altro tralasciato ne aggiunge: con il soffio d’aria il modello resta entro il 4 % da tre dei quattro voli misurati da Fischer e colleghi e l’11 % sotto il quarto, senza di esso tra il 10 e il 24 % sotto tutti e quattro; la nebbia di vapore che si condensa; la rampa, la bottiglia che si dilata sotto pressione, il vento e l’inclinazione. Il razzo sale e ricade in verticale, senza paracadute."
+      },
+      "sweet": {
+        "why": "Perché non quanta più acqua possibile? L’acqua è la massa che il razzo scaglia via, e più acqua dà più spinta, finché l’aria preme. Ma ogni millilitro d’acqua toglie spazio all’aria: con poca aria la pressione cala in fretta, il getto rallenta e l’ultima acqua vola con il razzo invece di spingerlo.",
+        "water": "Oltre un certo riempimento l’aria è tornata alla pressione esterna prima che l’acqua sia uscita. A 4 bar è il 68 %; ciò che si versa in più vola come zavorra.",
+        "most": "L’aria spinge fuori tutta l’acqua finché può espandersi, dalla pressione di partenza a quella esterna, più di quanto occupi l’acqua.",
+        "pulse": "La sola acqua, senza gravità né aria, dà il massimo con il 38 % d’acqua, 38,8 m/s. L’aria che esce ancora dopo aiuta di più dove c’era poca acqua: con essa, a 4 bar, il razzo sale più in alto con il 28 % d’acqua, 43,8 m; senza sarebbero il 38 % e 36,4 m. Un terzo, la regola pratica, sale a 43,4 m, meno dell’1 % sotto il migliore: il massimo è ampio. Senz’acqua il razzo sale a 13,6 m con la sola aria; con l’80 %, solo a 3,1 m."
+      }
+    },
+    "checks": {
+      "cases": {
+        "rocket": {
+          "flight": {
+            "title": "Un volo misurato",
+            "setting": "Il lancio 1 di Fischer e colleghi: 1 l, 350 ml d’acqua, 3,5 bar assoluti contro la loro pressione esterna di 1 bar (2,5 bar sopra), 143 g a vuoto, largo 8 cm. Ripreso dal resto del loro articolo: il loro ugello di 9 mm, C_d = 0,6 e n = 1,35.",
+            "reads": "Misurato, letto nel video su un’asta graduata accanto alla rampa: 17,5 ± 0,5 m.",
+            "why": "Misura l’intero modello con un volo reale: la pagina dà 17,4 m, lo 0,3 % in meno. È ammesso il 5 %: la misura stessa è precisa al 3 %, e ugello, C_d e n sono presunti. Senza il soffio d’aria il modello darebbe 15,5 m, l’11 % in meno, quindi il caso verifica anche il soffio d’aria."
+          },
+          "burn": {
+            "title": "Finché l’acqua è uscita",
+            "setting": "Come sopra; si calcola passo per passo finché l’aria riempie tutta la bottiglia.",
+            "reads": "Con p·Vⁿ = p₀·V₀ⁿ e il getto di Bernoulli, il tempo di combustione è l’integrale t_b = (1/A)·√(ρ/2)·∫ dV/√(p₀V₀ⁿV⁻ⁿ − p_a) da V₀ al volume della bottiglia.",
+            "why": "Verifica i passi della pagina nel tempo contro un integrale sul volume d’aria: 0,105 s, al miliardesimo. Un’aria che si espandesse nel modo sbagliato (isoterma invece che adiabatica) darebbe un altro tempo."
+          },
+          "reference": {
+            "title": "Un calcolo pubblicato",
+            "setting": "Il razzo di Fischer e colleghi: 1 l, 0,35 l d’acqua, 3 bar assoluti (2 bar sopra l’esterno), un ugello di 9 mm, 125 g a vuoto, largo 8 cm, C_d = 1, aria umida con n = 1,35.",
+            "reads": "La loro soluzione di Runge-Kutta delle stesse equazioni: v_b ≈ 15,32 m/s quando l’acqua è uscita, a 2,71 m di altezza.",
+            "why": "Verifica tutta la fase dell’acqua contro il calcolo di altri: la pagina dà 15,27 m/s a 2,70 m, lo 0,34 % più lento. La fonte usa 1 bar di pressione esterna invece di 1,013 bar, g = 9,81 e 1,8 g d’aria invece di 2,3 g a 20 °C; per questo è ammesso l’uno per cento."
+          },
+          "tsiolkovsky": {
+            "title": "L’equazione del razzo di Ciolkovskij",
+            "setting": "La bottiglia della pagina, calcolata senza gravità né resistenza dell’aria, con la sola acqua.",
+            "reads": "Senza forze esterne −m·dv = v_e·dm; con v_e fissa ne segue Δv = v_e·ln(m₀/m_f).",
+            "why": "Verifica i passi della pagina nel tempo contro una somma sull’acqua: 36,60 m/s, al miliardesimo. Poiché il getto rallenta, sta tra Ciolkovskij con il primo getto (59,4 m/s) e con l’ultimo (28,0 m/s).",
+            "step": "La fonte prende v_e fissa. Qui v_e cala con la pressione: ogni grammo d’acqua dà dv = u·dm/m con la u con cui esce, quindi Δv = ∫ u·dm/m sull’acqua, con dm = ρ·dV, u da Bernoulli e la pressione da p·Vⁿ."
+          },
+          "coast": {
+            "title": "La salita senza spinta",
+            "setting": "La bottiglia della pagina, dalla fine del soffio d’aria al punto più alto.",
+            "reads": "Con la resistenza dell’aria ψv², ψ = ρ_L·C_d·A_R/(2M), il razzo guadagna ancora h_c = (1/(2ψ))·ln(1 + ψ·v²/g) dopo la spinta.",
+            "why": "Verifica i passi di 5 ms contro la soluzione chiusa: 37,29 m, al miliardesimo. M è il razzo vuoto con l’aria rimasta. Una resistenza con il segno sbagliato o senza il fattore ½ si noterebbe."
+          },
+          "best": {
+            "title": "Il riempimento migliore",
+            "setting": "La bottiglia della pagina a 4 bar; si cerca il riempimento con cui sale più in alto.",
+            "reads": "Come regola pratica un terzo della bottiglia, dentro un massimo ampio; il valore esatto si trova meglio provando.",
+            "why": "Misura il modello con la regola pratica: il più alto con il 28,5 % invece del 33,3 %, il 15 % di scarto. Senza il soffio d’aria sarebbe il 38 %; un terzo sta in mezzo e sale solo lo 0,8 % meno in alto del migliore. Una regola pratica per ogni bottiglia e pressione: è ammesso un quinto di scarto."
+          }
+        }
+      },
+      "symbols": {
+        "rocket_hmes": "Punto più alto misurato",
+        "rocket_hmax": "Punto più alto del modello",
+        "rocket_Pa": "Pressione dell’aria esterna",
+        "rocket_rho": "Densità dell’acqua",
+        "rocket_ve": "Velocità del getto",
+        "rocket_y": "Altezza del razzo",
+        "rocket_Ae": "Area dell’ugello",
+        "rocket_tb": "Tempo di combustione, finché l’acqua è uscita",
+        "rocket_V": "Volume d’aria nella bottiglia",
+        "rocket_V0": "Volume d’aria alla partenza",
+        "rocket_Vb": "Volume della bottiglia",
+        "rocket_p0": "Pressione alla partenza",
+        "rocket_n": "Esponente dell’espansione",
+        "rocket_v": "Velocità del razzo",
+        "rocket_D": "Fattore di resistenza ½·ρ_L·C_d·A_R",
+        "rocket_M": "Massa del razzo vuoto",
+        "rocket_mair": "Massa dell’aria nella bottiglia",
+        "rocket_dv": "Guadagno di velocità",
+        "rocket_m0": "Massa con l’acqua",
+        "rocket_mf": "Massa senza l’acqua",
+        "rocket_u": "Velocità del getto quando esce la massa dm",
+        "rocket_m": "Massa del razzo",
+        "rocket_hc": "Altezza guadagnata ancora dopo la spinta",
+        "rocket_psi": "Resistenza dell’aria per unità di massa",
+        "rocket_vmax": "Velocità alla fine della spinta",
+        "rocket_rhoair": "Densità dell’aria esterna",
+        "rocket_cd": "Coefficiente di resistenza",
+        "rocket_AR": "Sezione del razzo",
+        "rocket_fill": "Parte della bottiglia piena d’acqua"
+      }
+    }
+  }
+}

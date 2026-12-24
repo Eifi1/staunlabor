@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "cannon": {
+      "view": "La pila de cerca, a la escala de las pelotas: el alambre, el suelo y las pelotas donde se encuentran en la caída, aplastadas una contra otra mientras se tocan",
+      "climb_view": "Toda la subida: cada pelota como un punto, y una marca donde la pelota de arriba cambió de sentido",
+      "at": {
+        "balls": "Tres pelotas de goma, de unos 10, 7 y 5 cm de diámetro, están ensartadas en un alambre de acero que se alza vertical desde el suelo, la más grande abajo.",
+        "drop": "Levántelas juntas, apiladas, y suéltelas. La pelota grande golpea el suelo y la pequeña de arriba sale disparada por el alambre, mucho más alto que desde donde usted la dejó caer."
+      },
+      "play": {
+        "title": "En el alambre",
+        "hint": "Arrastre la pila hacia arriba en el dibujo y suéltela, o ajuste la altura y pulse «Dejar caer»: la subida de la pelota pequeña se marca a la derecha, y debajo aparecen las fuerzas del impacto.",
+        "hint_auto": "Una pelota, luego dos, luego tres y así hasta la pila entera, cada vez desde la misma altura: observe cómo crece la subida de la pelota de arriba.",
+        "height": "Altura de la pelota de abajo",
+        "drop": "Dejar caer",
+        "drag": "O arrastre la pila hacia arriba en el dibujo y suéltela.",
+        "slow": "Cámara lenta en el impacto",
+        "slow_hint": "Las pelotas se tocan durante unas diez milésimas de segundo; ralentizado cien veces, se ve cómo se aplastan una contra otra.",
+        "auto": "Automático: una pelota, luego más",
+        "auto_hint": "Deja caer la pelota de abajo sola, luego las dos de abajo, y así hasta la pila entera, una y otra vez.",
+        "launch": "La pelota de arriba sale a",
+        "apex": "Punto más alto de la pelota de arriba",
+        "times": "Subida respecto a la caída",
+        "of_one": "Última caída: una pelota desde {{height}} m.",
+        "of_other": "Última caída: {{count}} pelotas desde {{height}} m."
+      },
+      "forces": {
+        "title": "Las fuerzas en el impacto",
+        "contact": "Contacto",
+        "peak": "Fuerza máxima",
+        "squash": "Aplastamiento",
+        "duration": "Duración",
+        "impulse": "Impulso",
+        "force": "Fuerza",
+        "time": "Tiempo desde el primer contacto",
+        "floor_contact": "Suelo – {{ball}}",
+        "ball_contact": "{{lower}} – {{upper}}"
+      },
+      "change": {
+        "title": "Modifique la pila",
+        "hint": "Las pelotas de la exposición miden unos 10, 7 y 5 cm de diámetro y son de un elastómero; aquí se apilan hasta cinco, una cuarta y una quinta de 3,5 y 2,5 cm al principio. Lo elásticas y lo rígidas que son es una estimación, y usted puede cambiarlo.",
+        "count": "Cuántas pelotas",
+        "balls_one": "{{count}} pelota",
+        "balls_other": "{{count}} pelotas",
+        "flip": "Dar la vuelta a la pila",
+        "ball_bottom": "Pelota de abajo",
+        "ball_middle": "Pelota del medio",
+        "ball_top": "Pelota de arriba",
+        "ball_n": "Pelota {{n}} desde abajo",
+        "gap": "Separación entre las pelotas",
+        "gap_hint": "Si las pelotas se tocan, sus contactos se solapan y el cañón es débil; con unos milímetros de separación, los choques se suceden uno tras otro.",
+        "youngs": "Rigidez del elastómero (módulo de Young)",
+        "youngs_hint": "Valor supuesto: la goma blanda tiene de 1 a 10 MPa. Determina con cuánta fuerza y durante qué poco tiempo se aprietan las pelotas, y cambia la subida solo un poco.",
+        "floor_e": "Rebote en el suelo",
+        "e_hint": "La fracción de la velocidad de aproximación que devuelve un contacto: 1 no pierde nada; una pelota de elastómero, alrededor de 0.85. La fórmula de la amortiguación lo cumple con un 2 % desde 0,85; por debajo devuelve menos: una quinta parte menos a 0,3.",
+        "ball_e": "Rebote entre dos pelotas"
+      },
+      "model": {
+        "intro": "Cada pelota se mueve según la segunda ley de Newton, todas a la vez: la gravedad y el aire tiran de ella, y el contacto de abajo la empuja hacia arriba mientras el de arriba la empuja hacia abajo. Las pelotas solo se tocan donde se aplastan una contra otra.",
+        "motion": "La masa de la pelota i por su aceleración es su peso, el arrastre del aire y las dos fuerzas de contacto — una ecuación por pelota, resueltas juntas.",
+        "hertz": "Dos pelotas aplastadas una contra otra con un solapamiento δ se separan empujando con la fuerza de Hertz, que crece con δ elevado a uno y medio. El amortiguamiento del paréntesis quita energía mientras se acercan y se separan, de modo que un contacto devuelve la fracción e de su velocidad de aproximación.",
+        "stiffness": "La rigidez de un contacto se deduce del módulo de Young y del coeficiente de Poisson del elastómero y de los dos radios; el suelo se considera rígido.",
+        "textbook": "El atajo de los libros de texto: cada choque instantáneo y terminado antes del siguiente, sin pérdidas, y cada pelota mucho más ligera que la de abajo. Entonces cada pelota sale con esta velocidad, lo que da 3v para dos pelotas, 7v para tres y 31v para cinco — y una pelota que sale a 7v sube 49 veces la altura desde la que cayó; una que sale a 31v, 961 veces.",
+        "real": "Las pelotas reales se quedan por debajo: sus masas no son muy distintas, cada contacto pierde algo de energía, y las pelotas aplastadas se tocan durante milisegundos, así que las pelotas en contacto se aprietan unas contra otras todas a la vez, en lugar de una tras otra."
+      },
+      "computed": {
+        "system": "Las ecuaciones de todas las pelotas como un solo sistema, la altura y la velocidad de cada pelota, calculadas con Runge–Kutta: cada medio milisegundo mientras las pelotas vuelan libres, cada 10 microsegundos mientras un contacto está cerrado o a punto de cerrarse."
+      },
+      "symbols": {
+        "y": "la altura de la pelota i",
+        "m": "su masa",
+        "g": "la aceleración de la gravedad",
+        "rho": "la densidad del aire",
+        "cd": "el coeficiente de arrastre de una esfera",
+        "a": "su sección transversal",
+        "f": "la fuerza en el contacto bajo la pelota i",
+        "delta": "cuánto se aplastan las dos una contra otra",
+        "ddelta": "lo rápido que lo hacen, ahora y en el momento en que se tocaron por primera vez",
+        "e": "qué parte de la velocidad de aproximación devuelve un contacto",
+        "k": "la rigidez del contacto",
+        "young": "el módulo de Young del elastómero",
+        "nu": "su coeficiente de Poisson, 0.5 para la goma",
+        "r": "los radios de las dos pelotas",
+        "v": "la velocidad de la pila en el suelo",
+        "uk": "la velocidad de salida de la pelota k",
+        "n": "el número de pelotas",
+        "hh": "la subida de la pelota de arriba, y la altura desde la que cayó la pila",
+        "u": "la velocidad de la pelota i",
+        "kdrag": "la intensidad del arrastre para una pelota de ese tamaño y peso",
+        "dt": "el paso"
+      },
+      "sweet": {
+        "climb_one": "Si se deja caer sola desde {{height}} m, una pelota vuelve a subir {{times}} veces esa altura.",
+        "climb_other": "Si se dejan caer {{count}} pelotas apiladas desde {{height}} m, la de arriba sube {{times}} veces esa altura, hasta {{apex}} m.",
+        "level_one": "{{count}} pelota",
+        "level_other": "{{count}} pelotas",
+        "speeds": "La pila llega al suelo a {{impact}} m/s y la pelota de arriba sale a {{launch}} m/s. Con choques instantáneos uno tras otro saldría a {{sequential}} m/s; si además no hubiera pérdidas, a {{ideal}} m/s; con cada pelota mucho más ligera que la de abajo, a {{textbook}} m/s.",
+        "overlap": "La diferencia entre las dos primeras es el aplastamiento. Las pelotas que se tocan no chocan una tras otra: la del medio ya se aprieta contra la de abajo mientras esta todavía se aplasta contra el suelo, y la de arriba aprieta sobre ambas. Empujada desde arriba mientras intenta rebotar, la pelota de abajo transmite menos.",
+        "forces": "El suelo empuja de vuelta con hasta {{force}} kN — unas {{weight}} veces el peso de la pelota de abajo — mientras la pelota se aplasta {{squash}} mm, durante unas {{duration}} milésimas de segundo.",
+        "gap": "Mantenga las pelotas a unos milímetros unas de otras y los contactos se suceden uno tras otro: la subida casi alcanza lo que darían choques instantáneos. Pruebe la separación.",
+        "masses": "El {{factor}}v de los libros de texto exige que cada pelota sea mucho más ligera que la de abajo. Estas pesan {{masses}} g.",
+        "five": "Con cinco pelotas —las tres de la exposición y dos más de 3,5 y 2,5 cm encima—, el 31v de los libros de texto mandaría la de arriba 961 veces más alto de lo que cayó la pila: desde un metro, casi un kilómetro. Calculada, sube a 9,5 m desde un metro, donde tres llegan a 4,0 m, y a 36,8 m desde 3 m (tres: 13,5 m); sin pérdidas en los contactos (e = 1), a 19,7 m desde un metro. Masas de cerca de un tercio de la de abajo, contactos que se solapan y pierden, y el aire que frena la ligera pelota de arriba se llevan casi todo.",
+        "energy": "Aun así, el {{share}} % de la energía con la que toda la pila llegó al suelo sale en la pelota más pequeña.",
+        "flip": "Dé la vuelta a la pila y ya no es un cañón: la pelota grande de arriba vuelve a subir menos de lo que cayó; las ligeras de abajo solo la amortiguan.",
+        "name": "Por qué un cañón: los libros de física lo llaman el cañón de Galileo, porque la pelota pequeña sale disparada de la pila en vertical hacia arriba, como de un tubo. Nada sale disparado hacia los lados.",
+        "assumed": "Lo que se supone: pelotas macizas de 1100 kg/m³, la rigidez del elastómero y lo elástico que es, contactos que siguen la ley de Hertz con un amortiguamiento que devuelve una fracción fija de la velocidad de aproximación, y un suelo rígido. La ley de Hertz es para abolladuras pequeñas; la pelota de abajo se aplasta una quinta parte de su radio. Se dejan fuera el rozamiento con el alambre y el giro de las pelotas."
+      }
+    },
+    "checks": {
+      "cases": {
+        "cannon": {
+          "impact": {
+            "title": "A qué velocidad llega la pila al suelo",
+            "setting": "La exposición: tres pelotas de 10, 7 y 5 cm, soltadas desde 1 m; la velocidad de la de abajo en el suelo.",
+            "reads": "El aire frena con el cuadrado de la velocidad. Por eso la pelota de abajo cae según las fórmulas de la caída con resistencia del aire, no tan deprisa como en el vacío.",
+            "why": "Comprueba la caída con la que empieza todo: 4,4202 m/s. La página calcula la caída paso a paso y busca el suelo dividiendo el paso a la mitad una y otra vez; las dos coinciden con una precisión de 10⁻¹⁴."
+          },
+          "floor_peak": {
+            "title": "Una pelota golpea el suelo: la fuerza máxima",
+            "setting": "Solo la pelota de abajo, 10 cm, 3 MPa, desde 1 m; el suelo lo devuelve todo (e = 1).",
+            "reads": "El aplastamiento es máximo cuando la energía de movimiento de la pelota y el trabajo de su peso en el camino hacia dentro están enteros en él. Ahí el suelo empuja con más fuerza: K·δ^(3/2).",
+            "why": "Comprueba la rigidez según Hertz para la pelota y el suelo: 1325 N con 10,7 mm de aplastamiento, como lo muestra la tabla de las fuerzas.",
+            "step": "La primera fuente da la fuerza de una esfera sobre un plano, con el suelo rígido (E₂ infinito). La segunda da la energía en el aplastamiento, (2/5)·K·δ^(5/2), y el balance de energía, al que aquí se añade el trabajo del peso m·g·δ."
+          },
+          "floor_time": {
+            "title": "Cuánto tiempo se queda la pelota en el suelo",
+            "setting": "Como arriba: solo la pelota de abajo, sin pérdidas, desde 1 m.",
+            "reads": "El choque dura hasta que la pelota se ha aplastado y ha recuperado su forma. Como el contacto de Hertz se vuelve más rígido con la profundidad, la duración depende solo débilmente de la velocidad, como v^(−1/5).",
+            "why": "Comprueba la duración de la tabla de las fuerzas: 7,113 ms a mano, 7,12 ms en la página, que cuenta en pasos de 10 µs.",
+            "step": "La primera fuente da la duración del choque de dos esferas con la masa reducida µ. El suelo es infinitamente pesado e infinitamente grande: µ = m, y e·r^½ pasa a ser el K de la esfera sobre el plano, tomado de la segunda."
+          },
+          "floor_impulse": {
+            "title": "El suelo invierte la cantidad de movimiento",
+            "setting": "Como arriba: solo la pelota de abajo, sin pérdidas, desde 1 m.",
+            "reads": "La pelota llega con m·v y se va con m·v. El suelo da ambas, 2·m·v, y además lo que el peso quita durante el choque: m·g·τ.",
+            "why": "Comprueba cómo la página suma la fuerza a lo largo del choque: 5,1319 N·s; el peso supone el 0,8 % de ello.",
+            "step": "La primera fuente da que el impulso es la variación de la cantidad de movimiento. Sobre la pelota actúan el suelo y el peso; sin pérdidas, se va tan deprisa como llegó, así que el impulso del suelo es 2mv más m·g por la duración tomada de la segunda."
+          },
+          "five_ideal": {
+            "title": "Cinco pelotas, un choque tras otro, sin pérdidas",
+            "setting": "Cinco pelotas de 10, 7, 5, 3,5 y 2,5 cm que caen desde 1 m; la velocidad que la página da para choques uno tras otro sin pérdidas.",
+            "reads": "La pelota de abajo vuelve del suelo tan rápido como llegó. Luego cada pelota de arriba choca de frente con la de abajo, sola y elásticamente, y sale como dice la fórmula del choque elástico en una dimensión.",
+            "why": "Comprueba el modelo de los libros de texto que la página contrasta con la salida calculada: 37,704 m/s, 8,5 veces la velocidad en el suelo. El factor 31 de los libros de texto exige que cada pelota sea mucho más ligera que la de abajo; estas pesan cada una cerca de un tercio de ella.",
+            "step": "La fuente da las velocidades tras un choque elástico de dos cuerpos. El suelo, infinitamente pesado, devuelve la pelota de abajo a v. Cada pelota de arriba aún cae a v cuando la de abajo, que sale a u_{k−1}, la alcanza; sale a u_k = (2m_{k−1}u_{k−1} + (m_{k−1} − m_k)v)/(m_{k−1} + m_k), cuatro veces seguidas, de abajo arriba."
+          }
+        }
+      },
+      "symbols": {
+        "v_impact": "velocidad de la pelota en el suelo",
+        "K_floor": "rigidez de la pelota y el suelo según Hertz",
+        "F_floor": "fuerza máxima del suelo",
+        "youngs": "módulo de Young de la goma",
+        "nu_poisson": "coeficiente de Poisson, 0,5 para la goma",
+        "J_impulse": "impulso que transmite el suelo",
+        "cannon_A_cross": "sección transversal de la pelota",
+        "cannon_c_drag": "coeficiente de arrastre de una esfera lisa, 0,47",
+        "cannon_h_drop": "altura desde la que cae la pelota",
+        "cannon_rho_air": "densidad del aire",
+        "cannon_v_inf": "velocidad límite: donde el aire frena tanto como tira el peso",
+        "cannon_u_k": "velocidad con la que sale la pelota k hacia arriba, choque a choque",
+        "cannon_m_k": "masa de la pelota k, contando desde abajo"
+      }
+    }
+  }
+}

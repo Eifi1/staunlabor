@@ -1,0 +1,182 @@
+{
+  "experiments": {
+    "copier": {
+      "at": {
+        "drum": "Un photocopieur n’a pas de plaque d’impression. Dans l’appareil classique, analogique, montré ici tourne un tambour couvert d’une fine couche qui garde la charge électrique dans le noir et la lâche à la lumière. La feuille posée sur la vitre est éclairée, son image tombe sur le tambour, que l’on saupoudre ensuite de toner, une fine poudre noire.",
+        "page": "Ici, vous copiez avec un tambour calculé. Vous choisissez sa charge et la force de la lampe, et vous voyez pourquoi une copie sort pâle, grise ou noire."
+      },
+      "view_scene": "Trois images côte à côte : l’original, le tambour, où la charge ne reste que sous les parties sombres, et la copie faite de grains noirs",
+      "view_chart": "La tension du tambour selon la lumière : une courbe tombe à zéro, avec quatre points pour le noir, le gris foncé, le gris clair et le blanc, et la polarisation en tirets",
+      "view_trick": "Coupe du tambour : à gauche, dans le noir, la charge reste sur la couche et retient des grains ; à droite, la lumière entre et la couche est vide",
+      "scene": {
+        "original": "Original",
+        "drum": "Charge du tambour",
+        "copy": "Copie"
+      },
+      "chart": {
+        "axis": "tension du tambour, V",
+        "foot": "lumière jusqu’à",
+        "dust": "ici la poussière tient",
+        "bias": "polarisation",
+        "black": "noir",
+        "dark": "gris foncé",
+        "pale": "gris clair",
+        "white": "blanc",
+        "caption": "La lumière fait descendre la tension le long de la courbe. Chaque ton de l’original s’arrête où sa lumière s’épuise ; au-dessus de la polarisation (teinté), il attire la poussière."
+      },
+      "play": {
+        "title": "Faites une copie",
+        "hint": "Changez la lumière et la charge jusqu’à ce que le blanc soit blanc et le noir, noir. Essayez ensuite avec les gris.",
+        "caption": "La barre de lumière efface derrière elle la charge du tambour, puis vient la poussière. Les grains sont dessinés bien plus gros qu’ils ne sont. Sur un vrai tambour, l’image est inversée comme dans un miroir.",
+        "picture": "Original",
+        "picture_house": "Maison",
+        "picture_steps": "Gris",
+        "picture_ball": "Boule",
+        "light": "Lumière",
+        "light_hint": "Ce qui tombe sur le tambour là où l’original est blanc. Le noir en renvoie un vingtième, les deux gris 40 et 70 % (supposé).",
+        "charge": "Charge du tambour",
+        "charge_hint": "Donnée par sa tension dans le noir. Plus de charge demande plus de lumière pour l’effacer.",
+        "bias": "Polarisation",
+        "bias_hint": "Une tension sur le rouleau qui apporte le toner. Seul ce que le tambour a en plus attire la poussière. Ainsi, un reste de charge ne grise pas le papier.",
+        "layer": "Épaisseur de la couche",
+        "layer_hint": "La couche photosensible du tambour. Plus épaisse, elle atteint la même tension avec moins de charge ; moins de lumière suffit donc.",
+        "black_v": "Tambour sous le noir",
+        "white_v": "Tambour sous le blanc",
+        "grains": "Grains par mm² dans le noir",
+        "covered": "Papier couvert dans le noir",
+        "clean": "Lumière pour un blanc propre",
+        "clean_never": "propre même sans lumière",
+        "yield": "Charges pour 100 photons, au début",
+        "status": {
+          "light": "La lumière parcourt la feuille. Là où elle est blanche, la charge quitte le tambour.",
+          "dust": "La poussière se pose où il reste de la charge, et le papier la reprend.",
+          "clean": "Le noir a gardé {{black}} V et est couvert de poussière à {{covered}} %, le blanc est propre. Le gris clair a disparu.",
+          "greys": "Le noir a gardé {{black}} V et est couvert de poussière à {{covered}} %, le blanc est propre. Les deux gris attirent aussi la poussière.",
+          "bright": "Le noir est couvert à {{covered}} % et le blanc est propre, mais les deux gris ont disparu : la lumière leur a laissé trop peu de charge.",
+          "weak": "Le blanc est propre, mais le noir n’a gardé que {{black}} V, trop peu pour une couche complète de poussière. La copie est pâle, couverte à {{covered}} %.",
+          "veil": "Le blanc a gardé {{white}} V, plus que la polarisation : un voile gris couvre la feuille.",
+          "same": "Le blanc attire autant de poussière que le noir : il ne reste rien de l’image.",
+          "blank": "Le noir a gardé {{black}} V, pas plus que la polarisation : aucune poussière ne tient, la feuille reste vide."
+        }
+      },
+      "model": {
+        "intro": "Dans le noir, la couche du tambour est un isolant : la charge qu’on y dépose reste. Un photon qu’elle absorbe peut libérer une charge, qui en annule une à la surface.",
+        "light": "La vitesse à laquelle la tension V tombe avec la lumière X. Plus le champ V/d dans la couche est fort, plus il y a de photons qui enlèvent une charge. L’exposant 0,4 a été mesuré dans un brevet sur une couche organique.",
+        "measured": "Le brevet donne aussi la lumière qui réduit 700 V de moitié, pour cinq épaisseurs : 4,5, 3,6, 2,6, 2,3 et 2,0 mJ/m² à 10, 17, 25, 30 et 40 µm. Le modèle est réglé sur la valeur du milieu et donne pour les autres 4,5, 3,3, 2,3 et 2,0, au pire à 9 % près.",
+        "dust": "Le toner s’accumule jusqu’à ce que sa propre charge compense la tension au-dessus de la polarisation. La première partie vient de la hauteur du toner, la seconde de la couche en dessous.",
+        "full": "Au début, 147 V suffisent pour une couche complète de 8 g/m². Le modèle n’en pose pas plus, car une machine n’a qu’une quantité limitée de toner à donner ; ce chiffre est la couche la plus épaisse d’un second brevet. Le noir a 490 V, donc plus qu’assez.",
+        "black": "Les grains tombent au hasard, certains les uns sur les autres. Voici la part du papier qu’ils couvrent : avec 40 000 grains par mm², c’est 79 %. Dans une vraie machine, la chaleur fait ensuite fondre les grains, et des trous se ferment.",
+        "pull": "Ce qui retient un grain chargé sur le tambour : il attire sous lui la charge opposée, comme si son image dans un miroir s’y trouvait. La formule vaut pour une surface conductrice.",
+        "weight": "Cela fait {{pull}} nN, et le grain pèse {{weight}} nN. Sur la couche isolante du tambour, la force est d’environ la moitié, mais encore quelque cinq cents fois le poids : le tambour peut porter le grain la tête en bas. De vrais grains peuvent tenir plus fort encore, là où leur charge se trouve aux points de contact.",
+        "photoeffect": "Comment la lumière arrache tout à fait des charges à un métal :",
+        "dance": "Ce que la charge fait de billes légères :"
+      },
+      "computed": {
+        "start": "Le tambour part dans le noir de V₀. L’équation de la lumière se résout alors d’un coup, sans petits pas :",
+        "solved": "La tension après la lumière X. À X₀, le tambour est vide ; avec les réglages du début, à 7,6 mJ/m².",
+        "toner": "Le toner s’obtient par une équation du second degré, car sa hauteur h croît avec sa masse m. Chaque ton de l’image est calculé pour lui-même, et chaque point de l’image reçoit un grain si le nombre tiré au hasard pour lui est inférieur à la part couverte.",
+        "assumed": "Supposés et non mesurés : la lumière que renvoient le noir et les gris de l’original, un toner toujours aussi dense, et la limite nette de la réserve.",
+        "left_out": "Sont laissés de côté les quelques volts qui restent même en pleine lumière, la charge perdue dans le noir, le champ plus fort au bord des traits, les grains de mauvaise charge et la poussière qui reste sur le tambour au lieu de passer sur le papier."
+      },
+      "sweet": {
+        "answer": "Le tambour retient l’image sous forme de charge. Sous le papier blanc, la lumière l’efface ; sous les traits noirs, elle reste, et là s’accroche le toner, de charge opposée. Le papier reprend la poussière, et la chaleur la fait fondre. Les imprimantes laser et les photocopieurs numériques font l’inverse : leur lumière dessine les lettres, et un toner de même charge que le tambour va là où la charge est partie.",
+        "greys": "Pourquoi les photos sortent-elles si dures ? Avec les réglages du début, dans le modèle, tout ce qui renvoie moins de 38 % de la lumière reçoit la couche complète, et tout ce qui dépasse 58 % ne reçoit rien. Il n’y a de gris qu’entre les deux. C’est pourquoi les imprimantes numériques composent le gris de minuscules points noirs et blancs.",
+        "first": "Chester Carlson et son assistant Otto Kornei ont fait la première image de ce genre le 22 octobre 1938 à Astoria, à New York : avec une plaque de zinc couverte de soufre et chargée en la frottant d’un mouchoir, une lame de verre éclairée portant une inscription à l’encre de Chine, et des spores de lycopode pour poussière.",
+        "kelvin": "La charge peut aussi s’amasser toute seule, avec de l’eau qui tombe :"
+      },
+      "trick": {
+        "dark": "sous le noir",
+        "lit": "sous le blanc",
+        "layer": "couche photosensible",
+        "metal": "métal, à la terre",
+        "caption": "Une coupe du tambour. Les signes peuvent aussi être inversés : les tambours au sélénium sont chargés positivement."
+      },
+      "symbols": {
+        "V": "tension du tambour",
+        "X": "lumière par surface",
+        "d": "épaisseur de la couche photosensible",
+        "n": "exposant du champ, mesuré",
+        "k": "sensibilité de la couche",
+        "U": "polarisation",
+        "q": "charge du toner par masse",
+        "m": "masse du toner par surface",
+        "h": "hauteur de la couche de toner",
+        "eps0": "constante électrique",
+        "epst": "permittivité relative du toner, 2,5",
+        "epsd": "permittivité relative de la couche, 3,3",
+        "B": "part couverte du papier",
+        "N": "grains par surface",
+        "r": "rayon d’un grain, 3,5 µm",
+        "F": "force qui retient un grain",
+        "Q": "charge d’un grain",
+        "V0": "tension dans le noir",
+        "X0": "lumière qui vide le tambour"
+      }
+    },
+    "checks": {
+      "cases": {
+        "copier": {
+          "thin": {
+            "title": "Couche fine : 4,5 mJ/m² réduisent 700 V de moitié",
+            "setting": "700 V, une couche de 10 µm, lumière de 4,5 mJ/m².",
+            "reads": "La tension du tambour sous le blanc.",
+            "why": "Confronte le modèle à une mesure sur laquelle il n’est pas réglé. Le brevet donne deux chiffres, ce qui fait ici jusqu’à 3 %."
+          },
+          "thick": {
+            "title": "Couche épaisse : 2,0 mJ/m² suffisent",
+            "setting": "700 V, une couche de 40 µm, lumière de 2,0 mJ/m².",
+            "reads": "La tension du tambour sous le blanc.",
+            "why": "Vérifie qu’une couche plus épaisse demande moins de lumière. Cette mesure aussi n’a que deux chiffres ; 4 % sont admis."
+          },
+          "yield": {
+            "title": "Sur 100 photons, 40 agissent",
+            "setting": "700 V sur 25 µm, au début de la lumière.",
+            "reads": "Les charges qui disparaissent de la surface pour chaque photon.",
+            "why": "Vérifie le passage des volts aux charges et de l’énergie aux photons. Au-delà de 1, la couche serait trop belle pour être vraie.",
+            "step": "De la réduction de moitié à 2,6 mJ/m² et de l’exposant 0,4 découle la pente de la tension au début : 152 700 V par J/m². Multipliée par la capacité de 1,17 µF/m², c’est la charge effacée ; divisée par les photons de 2,25 eV chacun, elle donne 0,40."
+          },
+          "full": {
+            "title": "147 V pour une couche complète de poussière",
+            "setting": "Couche de 25 µm, 8 g/m² de toner à 16 µC/g.",
+            "reads": "La tension que compense une couche complète de toner.",
+            "why": "Vérifie les deux parties de la formule : 37 V du toner lui-même, 110 V de la couche en dessous."
+          },
+          "covered": {
+            "title": "Le noir est couvert à 79 %",
+            "setting": "Réglages du début : couche complète dans le noir.",
+            "reads": "La part du papier sous les grains.",
+            "why": "Des grains semés au hasard laissent des trous, même si leurs surfaces réunies couvriraient le papier une fois et demie.",
+            "step": "8 g/m² font 40 000 grains par mm². Chacun couvre 38,5 µm² ; il y en a donc en moyenne 1,54 au-dessus de chaque point. Qu’il n’y en ait aucun a la probabilité e^(−1,54) = 0,21."
+          },
+          "pull": {
+            "title": "Un grain tient avec 1,9 nN",
+            "setting": "Un grain de 7 µm portant 20 000 charges élémentaires sur une surface conductrice.",
+            "reads": "La force dans l’arrière-plan mathématique.",
+            "why": "Ne dépend pas des curseurs. Vérifie la distance à l’image : deux rayons, pas un seul."
+          }
+        }
+      },
+      "symbols": {
+        "copier_V": "tension du tambour après cette lumière",
+        "copier_eta": "charges effacées par photon",
+        "copier_C": "capacité de la couche par surface",
+        "copier_E": "énergie d’un photon",
+        "copier_slope": "chute de la tension avec la lumière, au début",
+        "copier_e": "charge élémentaire",
+        "copier_dV": "tension que compense le toner",
+        "copier_q": "charge du toner par masse",
+        "copier_m": "masse du toner par surface",
+        "copier_h": "hauteur de la couche de toner",
+        "copier_d": "épaisseur de la couche photosensible",
+        "copier_eps0": "constante électrique",
+        "copier_epst": "permittivité relative du toner",
+        "copier_epsd": "permittivité relative de la couche",
+        "copier_B": "part couverte du papier",
+        "copier_N": "grains par surface",
+        "copier_r": "rayon d’un grain",
+        "copier_F": "force qui retient un grain",
+        "copier_Q": "charge d’un grain"
+      }
+    }
+  }
+}

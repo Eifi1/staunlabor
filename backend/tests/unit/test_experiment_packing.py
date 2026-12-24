@@ -12,21 +12,19 @@ the checks' figures held to their words.
 
 from __future__ import annotations
 
-import json
 import math
 import statistics
-from pathlib import Path
 from typing import Any
 
 import pytest
 
 from staunlabor.domain.checks import results
 from staunlabor.domain.experiments import packing_attempt, packing_look, sphere_packing
+from tests.unit.written_files import words_of
 
 pytestmark = pytest.mark.unit
 
-LOCALES = Path(__file__).parents[3] / "frontend/src/shared/i18n/locales"
-WORDS: dict[str, Any] = json.loads((LOCALES / "en.json").read_text(encoding="utf-8"))["experiments"]
+WORDS: dict[str, Any] = words_of("en")["experiments"]
 SAID = WORDS["packing"]
 
 #: What the sources state and the page repeats.

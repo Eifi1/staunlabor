@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "zebra": {
+      "at": {
+        "skin": "Un guepardo tiene manchas y anillos en la cola, una cebra tiene rayas. Nadie las pinta: el dibujo se forma en el embrión, a las pocas semanas, y después crece con el animal.",
+        "play": "Aquí la piel es una rejilla de células, un cuerpo y una cola que se estrecha. En cada célula reaccionan dos sustancias, y ambas pasan a las vecinas, el inhibidor más deprisa. Deje correr el tiempo: de un soplo de ruido crecen manchas o rayas.",
+        "life": "Alan Turing propuso en 1952 que sustancias así trazan los dibujos de los seres vivos. Nadie sabe si la cebra consigue así sus rayas; el modelo muestra que puede ser así."
+      },
+      "view_skin": "La piel vista desde arriba, célula a célula: oscura donde hay mucho activador",
+      "view_ring": "El anillo de células de Turing, cada una con su activador",
+      "view_trick": "Lo rápido que crece una onda, según su longitud",
+      "play": {
+        "title": "Dejar crecer dibujos",
+        "hint": "Deje correr el tiempo. Arriba elige el pelaje de una cebra o de un guepardo; los reguladores cambian lo rápido que se difunden las dos sustancias y cuánto aporte recibe el inhibidor. «Ruido nuevo» empieza con otro azar.",
+        "coat": "Pelaje",
+        "coats": {
+          "zebra": "Cebra",
+          "cheetah": "Guepardo"
+        },
+        "noise": "Ruido nuevo",
+        "speeds": {
+          "slow": "lento",
+          "medium": "medio",
+          "fast": "rápido"
+        },
+        "d_u": "Difusión del activador, D_u",
+        "d_u_hint": "Esta parte de la diferencia con la célula vecina pasa por unidad de tiempo. La marca es 0,25.",
+        "d_v": "Difusión del inhibidor, D_v",
+        "d_v_hint": "Logarítmica. Solo crece un dibujo si el inhibidor se difunde más rápido que el activador en más que el umbral. La marca es 5, veinte veces 0,25.",
+        "supply": "Aporte B",
+        "supply_hint": "Tanto inhibidor llega a cada célula; activador 0,05. Las marcas son el guepardo, 1,0, y la cebra, 1,55.",
+        "ring_cells": "Células del anillo",
+        "ring_cells_hint": "Tantas células tiene el anillo de Turing; la marca son sus 20.",
+        "caption": "La piel vista desde arriba, cada célula un píxel: a la izquierda el cuerpo, a la derecha la cola, que se estrecha por escalones hasta dos células. Oscura donde el activador está por encima de su valor uniforme.",
+        "time_tile": "Tiempo",
+        "lambda_tile": "Separación λ* en células",
+        "rate_tile": "Crecimiento p*",
+        "critical_tile": "Umbral D_v/D_u",
+        "rings_tile": "Anillos en la cola",
+        "peaks_tile": "Picos en el anillo",
+        "status": {
+          "none": "D_v/D_u = {{r}} está por debajo del umbral {{c}}: toda onda muere y la piel queda uniforme.",
+          "start": "Uniforme, con un soplo de ruido. D_v/D_u = {{r}} está por encima del umbral {{c}}: crecerá un dibujo con {{l}} células de separación.",
+          "growing": "{{t}} unidades de tiempo: el dibujo crece a partir del ruido.",
+          "spots": "{{t}} unidades de tiempo: {{n}} manchas en el cuerpo.",
+          "stripes": "{{t}} unidades de tiempo: rayas en el cuerpo.",
+          "mixed": "{{t}} unidades de tiempo: manchas y rayas mezcladas.",
+          "holes": "{{t}} unidades de tiempo: manchas claras sobre fondo oscuro.",
+          "rings": "Anillos en la punta de la cola: {{n}}.",
+          "no_rings": "Aún no hay anillos en la punta de la cola."
+        }
+      },
+      "ring": {
+        "peaks": "{{n}} picos",
+        "rule": "N/λ* = {{x}}",
+        "none": "sin dibujo",
+        "caption": "El anillo de células de Turing, cada una con dos vecinas, con las mismas sustancias: un trazo hacia fuera donde el activador está por encima de su valor uniforme. En el centro, los picos y la regla de Turing: las células divididas por la longitud de onda química.",
+        "even": "aún uniforme"
+      },
+      "trick": {
+        "axis_lambda": "Longitud de onda λ en células",
+        "axis_rate": "Crecimiento p por unidad de tiempo, escala de raíz",
+        "yours": "Su ajuste, D_v/D_u = {{r}}",
+        "even": "igual de rápidas: toda onda muere",
+        "caption": "Lo rápido que crece una onda, según su longitud: con su ajuste (continua) y con un inhibidor que no se difunde más rápido que el activador (discontinua). Donde la curva está por encima de cero, las ondas crecen (sombreado); el punto grande es la más rápida, la longitud de onda química. Los puntos pequeños son las ondas que caben exactamente en el anillo de Turing. El eje vertical crece con la raíz de p, hacia arriba y hacia abajo, para que el pequeño crecimiento siga viéndose junto a la rápida extinción."
+      },
+      "model": {
+        "intro": "Un dibujo de la nada necesita dos cosas: una sustancia que se multiplica a sí misma y un oponente que se difunde más deprisa. El modelo es la reacción de Schnakenberg, que Maini y otros toman como ejemplo de la idea de Turing, en una piel de células como Turing la imaginó.",
+        "reaction": "El activador u llega con la tasa A y se descompone; dos u y un v forman un tercer u. Así el activador se multiplica a sí mismo y gasta el inhibidor v, que llega con la tasa B. El tiempo se cuenta en la vida del activador.",
+        "reaction_numbers": "La página toma A = 0,05, para la cebra B = 1,55, para el guepardo 1,0. Uniformes se quedan en u* = A + B y v* = B/(A + B)², en la cebra 1,6 y 0,605. Sin difusión es estable: toda pequeña perturbación se apaga.",
+        "cells": "Cada célula intercambia ambas sustancias con sus cuatro vecinas, por unidad de tiempo la parte de la diferencia que dicen D_u y D_v: el anillo de células de Turing, extendido en plano. En el borde de la piel no se pierde nada.",
+        "cells_numbers": "La piel tiene 1610 células, 1404 en el cuerpo y 206 en la cola, que se estrecha por escalones de 8 a 2 células. La página toma D_u = 0,25 y D_v = 5: el inhibidor se difunde veinte veces más rápido.",
+        "wave": "Un dibujo débil de ondas de longitud λ crece o se apaga con la tasa p, la mayor raíz de esta ecuación (la 6.8 de Turing). Los números f_u a g_v dicen cómo responde la reacción a un pequeño cambio de u y v.",
+        "wave_numbers": "En la cebra f_u = 0,9375, f_v = 2,56, g_u = −1,9375 y g_v = −2,56. La onda de 4,83 células crece más rápido, con 0,073 por unidad de tiempo; crecen todas entre 3,57 y 6,51 células.",
+        "turing": "La condición de Turing: un dibujo solo crece si el inhibidor se difunde bastante más rápido que el activador. Donde el activador aumenta, gasta el inhibidor; este acude deprisa desde el entorno y entonces falta allí, de modo que alrededor no puede crecer activador.",
+        "turing_numbers": "En la cebra D_v debe ser más de 16,66 veces D_u, en el guepardo 7,63 veces. Con veinte veces hay dibujo hasta B = 1,71, por encima ninguno. Si ambas se difunden igual de rápido, toda onda muere, la más lenta con −0,81 por unidad de tiempo.",
+        "ring": "En un anillo, las ondas tienen que caber enteras. Turing: el número de picos es aproximadamente la circunferencia dividida por la longitud de onda química λ*, y siempre uno de los dos números enteros más cercanos.",
+        "ring_numbers": "Las 20 células de Turing dan en la cebra 20/4,83 = 4,14, y crecen 4 picos; 40 células dan 8,28 y 8 picos.",
+        "tail": "Una franja de w células de ancho con bordes cerrados solo lleva ondas a lo ancho con q de al menos 4 sin²(π/(2w)). Si eso supera el mayor q que aún crece, nada puede crecer a lo ancho y el dibujo solo puede cruzar la franja: anillos. Woolley, Baker y Maini: al encoger el dominio, las manchas pasan a rayas; la cola del guepardo lo muestra.",
+        "tail_numbers": "En la cebra crecen ondas hasta q₊ = 2,38: con menos de 1,79 células de ancho nada crece a lo ancho, en el guepardo con menos de 1,45. Donde la cola tiene 2 células de ancho, la onda transversal tiene q = 2 y crece más despacio que la más rápida a lo largo. A las 150 unidades de tiempo la cebra lleva 6 anillos, ya donde su cola tiene 4 células de ancho; el guepardo, a las 40 unidades, 45 manchas y 3 anillos en su punta de 2 células."
+      },
+      "computed": {
+        "system": "La piel es un sistema de 3220 ecuaciones diferenciales de primer orden, dos por cada una de sus 1610 células; el anillo de Turing tiene dos por cada una de sus células. Todo empieza uniforme, cada célula perturbada hasta en una centésima.",
+        "step": "Un paso según Euler: el valor nuevo es el viejo más Δt por el cambio. Una vecina que falta en el borde es la propia célula y no aporta nada. Δt es un quinto de lo que permite la difusión, como mucho 0,05; para la cebra y el guepardo 0,04.",
+        "noise": "El ruido sale de Mulberry32, un generador aleatorio en números enteros de 32 bits que el navegador calcula exactamente igual: el mismo azar da el mismo dibujo. Los pasos solo necesitan sumas y productos, así que los números de la página coinciden con los del servidor hasta el último bit.",
+        "pattern": "Lo que muestra la piel: una célula es oscura donde u está por encima de u*. Una mancha es un trozo oscuro no mayor que λ*². Si tres cuartos de lo oscuro del cuerpo están en manchas, lleva manchas; si ni de lo oscuro ni de lo claro lo está más de un cuarto, rayas. Un anillo es una serie de columnas de la cola oscuras de borde a borde, contadas desde la punta hasta la primera columna mezclada. Uniforme significa: en ninguna parte más de un 5 % lejos de u*.",
+        "cost": "La cebra necesita 3750 pasos hasta 150 unidades de tiempo, el guepardo 1000 hasta 40: su onda más rápida crece cuatro veces y media más deprisa. El servidor calcula como mucho dos millones de pasos de célula de una vez.",
+        "left_out": "Se omite: el crecimiento de la piel; que cuerpo y cola son tubos, no superficies; la rejilla cuadrada favorece un poco sus dos ejes.",
+        "living": "Donde un ser vivo es más que el modelo: en la cebra no se conocen las dos sustancias. En el pez cebra, Nakamasu y otros hallaron células de pigmento que se desplazan de cerca y se sostienen de lejos, como exige la condición de Turing. En los mamíferos el pelaje se forma en el embrión y después solo crece con el animal (Kondo y Asai). Y el lémur tiene el cuerpo de un color y la cola anillada, lo contrario de lo que espera el modelo."
+      },
+      "sweet": {
+        "trick": "El truco es la ventaja del inhibidor. Donde el activador crece un poco, gasta allí inhibidor; como este se difunde deprisa, acude desde el entorno y entonces falta allí. Así crece el pico y alrededor no puede crecer otro. Las ondas cortas las alisa la difusión, las largas son como la piel uniforme, que es estable: entre medias, una longitud crece más rápido y fija la separación de manchas y rayas.",
+        "numbers": "En la cebra crecen las ondas entre 3,57 y 6,51 células, la más rápida con 4,83 células. Si el inhibidor no se difunde más rápido que el activador, toda la curva queda por debajo de cero."
+      },
+      "symbols": {
+        "u": "activador, cantidad en una célula",
+        "v": "inhibidor, cantidad en una célula",
+        "AB": "aporte de activador e inhibidor",
+        "t": "tiempo, en la vida del activador",
+        "uk": "activador e inhibidor en la célula k",
+        "j": "las cuatro células vecinas de k",
+        "D": "difusión de activador e inhibidor: parte de la diferencia por unidad de tiempo",
+        "p": "tasa de crecimiento de la onda, por unidad de tiempo",
+        "q": "cuánto cambia la onda de célula a célula",
+        "lambda": "longitud de la onda, en células",
+        "rates": "cómo responde la reacción de u y v a pequeños cambios de u y v, por unidad de tiempo",
+        "n": "picos en el anillo",
+        "N": "células del anillo",
+        "lambda_star": "longitud de onda química, la más rápida, en células",
+        "w": "ancho de la franja, en células",
+        "q_top": "el mayor q que aún crece",
+        "u_new": "activador en la célula k tras el paso",
+        "neighbours": "activador en las cuatro células vecinas",
+        "dt": "paso, en unidades de tiempo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "zebra": {
+          "still": {
+            "title": "Igual de rápidas: la piel queda lisa",
+            "setting": "La cebra, pero el inhibidor se difunde tan despacio como el activador: D_u = D_v = 0,25; el anillo de Turing de 20 células, 40 unidades de tiempo.",
+            "reads": "Khudhair, Zhang y Fukawa: el estado uniforme es u = b = A + B; es estable si tr J < 0 y det J > 0. Para que crezca un dibujo, el inhibidor debe difundirse más rápido.",
+            "why": "Comprueba que sin la ventaja del inhibidor no crece ningún dibujo. Toda onda muere, la más lenta con −0,81 por unidad de tiempo; a las 40 unidades cada célula del anillo está en u = 1,6, salvo redondeo."
+          },
+          "critical": {
+            "title": "El umbral de la cebra: 16,665",
+            "setting": "La cebra: A = 0,05 y B = 1,55, en Khudhair y otros a = 1,5 y b = 1,6.",
+            "reads": "Khudhair, Zhang y Fukawa: un dibujo crece a partir de a_cr = b²r(br + 2), con r = √(D_u/D_v).",
+            "why": "Comprueba el umbral que muestra la página con la fórmula de la fuente. b³r² + 2b²r = a da r = 0,245 y D_v/D_u = 1/r² = 16,665, como en la página."
+          },
+          "fastest": {
+            "title": "La longitud de onda química del guepardo: 5,967 células",
+            "setting": "El guepardo: B = 1,0, D_u = 0,25, D_v = 5.",
+            "reads": "Turing: la longitud de onda química es aquella en que la inestabilidad es mayor, la onda cuya raíz mayor de (6.8) es la mayor.",
+            "why": "Comprueba la separación que muestra la página con un cálculo propio. La ecuación de Turing, recorrida onda a onda a una milésima y luego a una diezmillonésima de célula, tiene su mayor raíz en 5,9671 células."
+          },
+          "growth": {
+            "title": "Una onda en el anillo crece como dice Turing",
+            "setting": "La cebra; el anillo de Turing de 20 células con exactamente una onda de 4 crestas, 60 unidades de tiempo.",
+            "reads": "Turing (6.8): la onda s en un anillo de N células crece con la raíz mayor p de (p − a + 4μ sin²(πs/N))(p − d + 4ν sin²(πs/N)) = bc.",
+            "why": "Comprueba los pasos de la página con la teoría. Para s = 4 y N = 20 la ecuación da 0,07220 por unidad de tiempo, los pasos 0,07210: Euler crece por paso en 1 + 0,04·p en vez de e^(0,04·p), un 0,14 % lento. Se permite un 0,5 %."
+          },
+          "ring": {
+            "title": "La regla de Turing: 40 células, 8 picos",
+            "setting": "La cebra; el anillo de Turing de 40 células, 200 unidades de tiempo.",
+            "reads": "Turing: el número de picos es aproximadamente la circunferencia dividida por la longitud de onda química, y siempre uno de los dos números enteros más cercanos.",
+            "why": "Comprueba el dibujo del anillo con la regla de Turing. 40 células entre 4,833 son 8,28; el anillo de la página tiene 8 picos, un 3,3 % menos. Se permite uno de los dos enteros más cercanos: como mucho 1 de 8,28, un 12 %."
+          },
+          "tail": {
+            "title": "Lo estrecha que debe ser una cola para tener anillos: 1,785 células",
+            "setting": "La cebra: A = 0,05, B = 1,55, D_u = 0,25, D_v = 5.",
+            "reads": "Woolley, Baker y Maini, (16) y (20): las ondas crecen entre k₋ y k₊; en un dominio de longitud L solo las ondas m con Lk₋/π < m < Lk₊/π. Al encoger el dominio, las manchas pasan a rayas.",
+            "why": "Derivado para células. A lo ancho de una franja de w células, la onda más larga tiene q = 4 sin²(π/(2w)), como en el anillo de Turing 4 sin²(πs/N); si eso supera k₊² = 2,38, nada crece a lo ancho. Eso da 1,785 células, como en la página.",
+            "step": "Ninguna fuente da la fórmula para células. Las ondas de Woolley a lo ancho de un dominio de ancho w con bordes cerrados son cos(mπx/w); en w células la más larga es cos(π(j + ½)/w), y las células la sienten como el anillo de Turing sus ondas, con 4 sin²(π/(2w)) en lugar de (π/w)². Si eso es mayor que k₊², ninguna onda crece a lo ancho."
+          }
+        }
+      },
+      "symbols": {
+        "zebra_ur": "activador en la célula r del anillo",
+        "zebra_ueven": "valor uniforme del activador",
+        "zebra_AB": "aporte de activador e inhibidor",
+        "zebra_D": "difusión de activador e inhibidor, por unidad de tiempo",
+        "zebra_ab": "a = B − A y b = B + A, como los escriben Khudhair y otros",
+        "zebra_r": "raíz de D_u/D_v",
+        "zebra_p": "tasa de crecimiento de la onda, por unidad de tiempo",
+        "zebra_lambda": "longitud de la onda en células; λ* la más rápida",
+        "zebra_rates": "respuesta de la reacción a pequeños cambios, a, b, c y d de Turing",
+        "zebra_s": "crestas de la onda alrededor del anillo",
+        "zebra_N": "células del anillo",
+        "zebra_n": "picos en el anillo",
+        "zebra_w": "ancho de la franja, en células",
+        "zebra_k": "límites de las ondas que crecen; k² equivale a q"
+      }
+    }
+  }
+}

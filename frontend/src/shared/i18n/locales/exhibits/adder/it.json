@@ -1,0 +1,221 @@
+{
+  "experiments": {
+    "adder": {
+      "at": {
+        "switches": "Su una tavola ci sono otto interruttori in due file da quattro. Ogni fila è un numero: l’interruttore all’estrema destra vale 1, i successivi 2, 4 e 8. In basso ci sono cinque lampade, che mostrano la somma.",
+        "carry": "In mezzo non c’è nulla che sappia che cos’è un numero, solo porte semplici. Ognuna guarda due fili e decide se la sua uscita porta corrente. Dove in un posto si incontrano due uno, un riporto passa al posto successivo. Qui Lei può guardarlo correre.",
+        "real": "Anche un processore somma con porte così, solo con 32 o 64 posti invece di quattro, incomparabilmente più in fretta e con scorciatoie per il riporto che qui mancano."
+      },
+      "view_row": "Due file di quattro interruttori, sotto quattro posti, il filo del riporto e cinque lampade",
+      "view_place": {
+        "five": "Un posto dall’interno: cinque porte tra tre fili a sinistra e due uscite a destra",
+        "nand": "Un posto dall’interno: nove porte NAND tra tre fili a sinistra e due uscite a destra"
+      },
+      "view_count": "Nessuno, uno, due o tre fili accesi, sotto il riporto e la lampada come numero binario",
+      "view_circuits": "Tre circuiti con due interruttori e una lampada ciascuno: in serie, in parallelo e come la luce delle scale",
+      "view_runs": "Due numeri binari a caso, uno sotto l’altro, sotto una barra per ogni riporto, e le lampade",
+      "row": {
+        "ninth": "Nono interruttore, uno in più: {{state}}",
+        "switch": "Numero {{number}}, interruttore del {{value}}: {{state}}",
+        "place": "Aprire il posto {{value}}",
+        "not_counted": "non conta"
+      },
+      "gate": {
+        "xor": "XOR",
+        "and": "AND",
+        "or": "OR"
+      },
+      "count": {
+        "wires": "Fili accesi",
+        "carry": "Riporto",
+        "lamp": "Lampada",
+        "binary": "insieme"
+      },
+      "circuits": {
+        "and": "servono entrambi",
+        "or": "ne basta uno",
+        "xor": "esattamente uno"
+      },
+      "play": {
+        "title": "Otto interruttori, cinque lampade",
+        "hint": "Sposti gli interruttori e segua il riporto da destra a sinistra. Un clic su un posto mostra che cosa c’è dentro.",
+        "again": "Ancora una volta",
+        "step": "Un passo avanti",
+        "caption": "In alto i numeri A e B, in basso le lampade, in mezzo i quattro posti; i loro punti mostrano quanti dei tre fili sono accesi. Ciò che è arancione porta corrente.",
+        "caption_signed": "Gli stessi interruttori e le stesse lampade, letti in altro modo: il posto all’estrema sinistra vale −8, e la quinta lampada non conta.",
+        "place_caption": {
+          "five": "Il posto {{value}} dall’interno. =1: è acceso esattamente uno dei due ingressi. &: lo sono entrambi. ≥1: lo è almeno uno. c viene da destra, c′ prosegue verso sinistra.",
+          "nand": "Il posto {{value}} fatto di porte tutte uguali. Ognuna è spenta solo se entrambi i suoi ingressi sono accesi; il cerchietto significa «non»."
+        },
+        "status": {
+          "running": "Passo {{step}}: le lampade mostrano ora {{value}}.",
+          "sum": "{{sum}} = {{total}}.",
+          "over": "{{sum}} = {{total}}. Senza la quinta lampada si leggerebbe {{shown}}.",
+          "signed": "Letto con il segno: {{sum}} = {{total}}. Le quattro lampade hanno ragione.",
+          "signed_over": "Letto con il segno: {{sum}} = {{total}}. Ma quattro posti vanno solo da −8 a 7, e le lampade mostrano {{shown}}."
+        },
+        "longest": "1111 + 0001",
+        "negate": "Trasformare B in −B",
+        "clear": "Tutto spento",
+        "signed": "Leggere con il segno",
+        "signed_hint": "Gli stessi fili, il posto a sinistra vale −8. Così quattro interruttori vanno da −8 a 7.",
+        "place": "Posto aperto",
+        "build": "Un posto è fatto di",
+        "builds": {
+          "five": "cinque porte",
+          "nand": "nove NAND"
+        },
+        "steps": "Passi",
+        "steps_note": "dall’ultimo spostamento",
+        "carries": "Riporti",
+        "carries_note": "posti che passano un uno",
+        "gates": "Porte",
+        "gates_note": {
+          "five": "cinque per posto",
+          "nand": "nove per posto"
+        }
+      },
+      "wide": {
+        "title": "E con 64 posti?",
+        "hint": "Allarghi la fila ed estragga nuovi numeri. Fin dove corre il riporto più lungo?",
+        "again": "Nuovi numeri",
+        "rows": "A, B, i riporti e la somma",
+        "caption": "Una casella piena è un 1. Ogni barra è un riporto: nasce dove entrambi i numeri hanno un 1 e corre verso sinistra finché c’è esattamente un 1. Quella spessa è la più lunga.",
+        "width": "Posti",
+        "width_hint": "Quanti interruttori ha ogni numero.",
+        "status": "Posti attraversati dal riporto più lungo: {{longest}}. Il numero più grande con questi interruttori: {{largest}}.",
+        "status_none": "Questi due numeri non provocano alcun riporto. Il numero più grande con questi interruttori: {{largest}}.",
+        "longest": "Riporto più lungo",
+        "longest_note": "in posti, questi due numeri",
+        "mean": "In media",
+        "mean_note": "su tutte le coppie di numeri",
+        "gates": "Porte",
+        "steps": "Passi, al massimo",
+        "steps_note": "una porta dopo l’altra"
+      },
+      "chart": {
+        "worst": "caso peggiore",
+        "mean": "media su tutte le coppie di numeri",
+        "axis_run": "riporto più lungo (posti)",
+        "axis_places": "posti",
+        "caption": "Fin dove corre il riporto più lungo: nel caso peggiore attraverso tutti i posti, in media solo attraverso pochi. La linea verticale è la larghezza scelta."
+      },
+      "model": {
+        "intro": "Un interruttore conosce solo acceso e spento, cioè 1 e 0. Per ricavarne dei numeri, ogni interruttore vale il doppio del suo vicino di destra:",
+        "value": "Il valore di un numero è la somma dei posti il cui interruttore è acceso. 0110 è 4 + 2 = 6.",
+        "half_intro": "Due cifre insieme fanno 0, 1 o 2. Due porte lo scrivono in binario; si chiamano semisommatore:",
+        "half": "La lampada è accesa se esattamente una delle due cifre è 1. Se lo sono entrambe resta spenta, e il 2 passa come riporto al posto successivo.",
+        "full": "Da destra arriva ancora un riporto. Un secondo semisommatore lo raccoglie, e una porta OR trasmette ciò che riporta l’uno o l’altro.",
+        "full_numbers": "I due semisommatori non riportano mai insieme: se g = 1, allora x = 0. Così s e c′ contengono sempre il numero di uno, da 0 a 3, in binario.",
+        "nand": "Basta un solo tipo di porta. Una NAND è spenta solo se entrambi i suoi ingressi sono accesi, e quattro di esse formano una XOR.",
+        "nand_numbers": "Due XOR di quattro NAND ciascuna e una nona per il riporto formano il posto intero; quattro posti richiedono così 36 porte invece di 20.",
+        "row": "Nella fila il riporto di ogni posto diventa il terzo filo del successivo. L’ultimo, la quinta lampada, vale 16.",
+        "row_numbers": "5 + 11 = 16: qui riportano tutti i posti. Senza la quinta lampada le altre quattro mostrano 0: contano come un contachilometri, e dopo 15 torna 0.",
+        "delay": "Ogni porta impiega un passo. Con cinque porte per posto, il percorso più lungo attraversa tre porte nel primo posto e due in ciascuno degli altri.",
+        "delay_numbers": "Sono 9 passi con quattro posti e 65 con 32; con nove NAND per posto sono 12 per quattro posti. 1111 + 0001 ne richiede 8 con cinque porte per posto, e lungo la via le lampade mostrano 14, 12, 8 e 0 prima che compaia 16. Chi legge il risultato deve quindi aspettare il caso peggiore. Per questo i processori calcolano i riporti in anticipo con porte aggiuntive (Weinberger e Smith, 1958).",
+        "signed": "Per i numeri negativi non serve un altro circuito. Basta far contare come negativo il posto più alto, e −B si ottiene spostando tutti gli interruttori di B e aggiungendo 1.",
+        "signed_numbers": "Così 1111 è −1, perché 1111 + 0001 dà 0000. Per 7 − 3 la fila calcola 0111 + 1100 + 1 e mostra 4. Con 7 + 1 mostra −8: in quattro posti per l’8 non c’è più spazio.",
+        "mean": "Un riporto nasce dove entrambe le cifre sono 1 e prosegue dove lo è esattamente una. Perciò la probabilità di una catena di v posti si dimezza a ogni posto in più.",
+        "mean_numbers": "In media su tutte le coppie di numeri il riporto più lungo attraversa 1,2 posti con 4 posti, 4,62 con 40 e 5,3 con 64. Il doppio dei posti ne costa in media circa uno in più. Così calcolarono Burks, Goldstine e von Neumann nel 1946 per la macchina da 40 posti che progettavano.",
+        "history": "Leibniz pubblicò il calcolo con 0 e 1 nel 1703. Questa pagina si apre con il suo primo esempio, 110 + 111 = 1101. Nel 1937 Claude Shannon mostrò nella sua tesi di master al MIT che i circuiti di commutazione obbediscono alle regole della logica, e con esse progettò un sommatore elettrico a relè. Più o meno nello stesso periodo George Stibitz ne costruì uno per un solo posto sul tavolo della cucina, con relè scartati."
+      },
+      "computed": {
+        "system": "Qui non si integra nulla. Lo stato è un elenco di zeri e di uno, uno per ogni porta. A ogni passo tutte le porte guardano insieme com’erano i loro ingressi un attimo prima:",
+        "step": "Quando non cambia più nulla, la fila è a riposo. Poiché nessun filo torna indietro, ci arriva sempre, anche se Lei sposta un altro interruttore lungo la via.",
+        "wide": "I numeri più larghi vengono da un semplice generatore casuale, ogni cifra 0 o 1 con la stessa probabilità. La media non è estratta a sorte, ma calcolata su tutte le coppie di numeri con la formula di p.",
+        "left_out": "Tralasciati: le tensioni, e il fatto che porte diverse impiegano tempi diversi; le scorciatoie per il riporto; l’orologio che aspetta finché le lampade hanno ragione; la moltiplicazione. Un passo dura qui 0,6 secondi, perché lo si veda."
+      },
+      "sweet": {
+        "count": "Un posto non sa che cosa sta calcolando. Conta soltanto quanti dei suoi tre fili sono accesi e scrive questo numero in binario: a destra la lampada, a sinistra il riporto. Con uno o tre fili la lampada è accesa; da due in su il riporto prosegue. A tutto il resto pensa la fila.",
+        "count_caption": "Nella cornice c’è ciò che conta il posto aperto {{value}} quando la fila è a riposo.",
+        "wiring": "E le porte stesse sono interruttori. Due in serie lasciano passare la corrente solo se sono chiusi entrambi. Due in parallelo, se ne è chiuso uno. La terza la conosce dalle scale: un interruttore in basso, uno in alto, e ciascuno dei due cambia la luce.",
+        "wiring_caption": "a e b stanno come nel posto aperto. Sulle scale la luce è accesa quando i due interruttori sono in posizioni diverse.",
+        "relay": "Manca solo che un circuito sposti l’interruttore del successivo. Lo può fare un relè, un interruttore con un elettromagnete, e oggi un transistor. Del resto anche a «Tutte le lampade accese» basta sapere se è pari o dispari, e da questo «Un errore che si tradisce da sé» riconosce lo sbaglio."
+      },
+      "symbols": {
+        "A": "valore del numero A",
+        "aj": "cifra al posto j, 0 o 1; j = 0 è all’estrema destra",
+        "n": "numero di posti",
+        "ab": "le due cifre di questo posto, 0 o 1",
+        "x": "1 se esattamente una delle due è 1",
+        "g": "1 se entrambe sono 1",
+        "xor": "XOR, l’o esclusivo: 1 se le due sono diverse",
+        "c": "riporto che arriva da destra",
+        "s": "lampada di questo posto",
+        "c1": "riporto al posto successivo",
+        "or": "OR: 1 se almeno una delle due è 1",
+        "nand": "NAND: 0 solo se entrambe sono 1, altrimenti 1",
+        "h": "uscita della prima delle quattro NAND",
+        "AB": "i due numeri sugli interruttori",
+        "c0": "nono interruttore: uno in più o no",
+        "cn": "ultimo riporto, la quinta lampada",
+        "S": "numero sulle lampade sotto i posti",
+        "T": "passi necessari al massimo con cinque porte per posto, una porta un passo",
+        "Apm": "valore delle stesse cifre, lette con il segno",
+        "Bbar": "B con tutti gli interruttori spostati",
+        "mod": "uguali a meno di multipli di 2 alla n, che porta l’ultimo riporto",
+        "an": "riporto più lungo in posti, in media su tutte le coppie di numeri di n posti",
+        "pn": "probabilità che un riporto attraversi v posti o più; 0 se v è maggiore di n",
+        "v": "lunghezza di un riporto in posti",
+        "y": "uscita della porta i, 0 o 1",
+        "uw": "i suoi due ingressi: interruttori o uscite di altre porte",
+        "f": "la sua regola: AND, OR, XOR o NAND",
+        "k": "passo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "adder": {
+          "leibniz": {
+            "title": "Leibniz, 1703: 101 + 1011",
+            "setting": "A = 5, B = 11.",
+            "reads": "Leibniz scrive 5 + 11 in zeri e uno, uno sotto l’altro, e ottiene 10000, cioè 16.",
+            "why": "Verifica l’intera fila su un esempio stampato in cui riportano tutti i posti. Leibniz mise un punto sotto ciascuno."
+          },
+          "shannon": {
+            "title": "La regola di Shannon per un posto",
+            "setting": "Tutti gli otto stati dei tre fili; è impostato l’ultimo, tutti e tre accesi.",
+            "reads": "Secondo Shannon la cifra della somma è 1 se lo sono esattamente una o tutte e tre le cifre, e il riporto è 1 se lo sono due o tre. In tutti gli otto casi è così.",
+            "why": "Verifica per intero un singolo posto; altri stati oltre a questi otto non ce ne sono."
+          },
+          "nine_nand": {
+            "title": "Un posto di nove NAND",
+            "setting": "Un posto è fatto di: nove NAND.",
+            "reads": "Quattro NAND per ogni XOR e una per il riporto, in tutto nove (Wikipedia).",
+            "why": "Verifica la seconda costruzione: le sue porte si contano solo se conta giusto in tutti gli otto stati e contiene davvero soltanto NAND."
+          },
+          "sixty_five": {
+            "title": "32 posti: 65 passi",
+            "setting": "32 posti.",
+            "reads": "Tre porte nel primo posto e due in ciascuno degli altri 31 fanno 65 (Wikipedia).",
+            "why": "Verifica la corsa del riporto: la pagina sposta l’interruttore meno favorevole e conta i passi fino al riposo, senza usare la formula."
+          },
+          "minus_one": {
+            "title": "−1 + 3 = 2",
+            "setting": "A = 1111, B = 0011, letti con il segno.",
+            "reads": "1111 + 0011 dà 10010. Tolto il quinto posto resta 0010, cioè 2 (Wikipedia).",
+            "why": "Verifica la lettura con il segno: senza, si leggerebbe 15 + 3 = 18."
+          },
+          "average": {
+            "title": "40 posti: in media 4,62",
+            "setting": "40 posti.",
+            "reads": "Burks, Goldstine e von Neumann indicano per il riporto più lungo con 40 posti la media 4,62.",
+            "why": "Verifica la curva della seconda scheda con il numero del rapporto del 1946. La pagina calcola 4,619; il rapporto dà due decimali."
+          }
+        }
+      },
+      "symbols": {
+        "adder_two": "letto come numero binario",
+        "adder_abc": "le due cifre del posto e il riporto da destra",
+        "adder_s": "lampada del posto",
+        "adder_c1": "riporto al posto successivo",
+        "adder_wires": "i due ingressi di una porta, 0 o 1",
+        "adder_nand": "NAND: non entrambi",
+        "adder_T": "passi necessari al massimo",
+        "adder_n": "numero di posti",
+        "adder_an": "riporto più lungo in posti, in media su tutte le coppie di numeri",
+        "adder_pn": "probabilità che un riporto attraversi v posti o più"
+      }
+    }
+  }
+}

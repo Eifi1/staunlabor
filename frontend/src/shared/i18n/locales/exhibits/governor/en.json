@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "governor": {
+      "at": {
+        "engine": "A steam engine drives a factory. When one more loom is coupled on, it slows down; when one is taken off, it runs away. Someone would have to stand at the steam tap all the time.",
+        "balls": "Two balls take over that job. They hang on arms and circle with the engine. The faster it runs, the further out they swing. As they do, they pull up a sleeve, and through a lever the sleeve closes the flap in the steam pipe.",
+        "you": "Here you give the engine more or less load and watch it recover. Then you make the governor more eager, until it becomes the trouble itself."
+      },
+      "view_scene": "The steam pipe with its flap at the left, the spindle with the two circling balls and the sleeve in the middle, the flywheel at the right",
+      "view_trace": "The speed over the last half minute",
+      "view_funnel": "The speed at which the engine settles: the more eager the governor, the less it depends on the load; shaded where the engine hunts",
+      "view_runs": "Two curves of the speed after the same change of load: one comes to rest, the other keeps swinging",
+      "scene": {
+        "steam": "Steam {{n}} %",
+        "speed": "{{n}} rpm",
+        "load": "Load {{n}} %"
+      },
+      "chart": {
+        "target": "dashed: target",
+        "ago": "{{s}} s ago",
+        "now": "now",
+        "at_load": "{{n}} % load",
+        "hunting": "shaded: hunts",
+        "axis_gain": "flap closes per cm of lift by … %",
+        "axis_time": "seconds after the change of load",
+        "gentle": "gentle: 3 % a cm",
+        "eager": "eager: 12 % a cm",
+        "trace_caption": "The speed in turns a minute. Dashed: the speed at which steam and load would balance.",
+        "funnel_caption": "Where the engine settles, at 10 %, at 90 % and (in colour) at your load. Further right the speed is held more closely, but there lies the shaded range in which it finds no rest at your load."
+      },
+      "play": {
+        "title": "Hold the speed",
+        "hint": "Give the engine more load and wait until it runs calmly. Then set the eagerness from 3 to 12 % and change the load again.",
+        "more": "Load +20 %",
+        "less": "Load −20 %",
+        "governor": "Governor",
+        "governor_on": "Works the flap",
+        "governor_off": "Unhooked",
+        "caption": "When the balls rise, the sleeve lifts and the flap in the pipe closes. Balls and flywheel turn equally fast, in real time. The lever is drawn in a simplified way.",
+        "load": "Load",
+        "load_hint": "As a percentage of what the engine manages with the flap fully open: that many looms hang on it.",
+        "gain": "Eagerness: flap per cm of lift",
+        "gain_hint": "How far the flap closes when the sleeve rises by 1 cm. The marks, 3 and 12 %, are the gentle and the eager governor of the picture further down.",
+        "brake": "Brake on the arms",
+        "brake_hint": "Friction, for example from a piston in oil. At 2 a second an arm moving freely would lose nearly two thirds of its speed in half a second.",
+        "wheel": "Flywheel: time to speed",
+        "wheel_hint": "This is how long full steam without load takes from standstill to 50 turns a minute. A heavier wheel takes longer.",
+        "now": "Speed now",
+        "angle": "Angle of the arms",
+        "light": "Target at 10 % load",
+        "heavy": "Target at 90 % load",
+        "edge": "Hunts from an eagerness of",
+        "edge_never": "never here, up to 20 %",
+        "edge_always": "here already from 2 %",
+        "fade": "A disturbance dies away in",
+        "fade_never": "it grows",
+        "status": {
+          "calm": "At {{load}} % load the engine settles at {{rpm}} turns a minute.",
+          "hunts": "Too eager for this brake and this flywheel: at {{load}} % load the engine hunts up and down around {{rpm}} turns a minute.",
+          "free_even": "Without the governor: steam and load are just equal and the speed stays as it is. Change the load.",
+          "free_up": "Without the governor: {{valve}} % steam for {{load}} % load. The engine runs away; at 100 turns a minute the page holds it.",
+          "free_down": "Without the governor: only {{valve}} % steam for {{load}} % load. The engine slows down until it stands still."
+        },
+        "fade_note": "down to a good third"
+      },
+      "model": {
+        "intro": "The calculation goes round in a loop: the speed sets the balls, the balls set the steam, and the steam changes the speed. Here the arms are 0.5 m long and the spindle turns as fast as the engine. These dimensions are our choice.",
+        "angle": "When the balls circle steadily, each speed has exactly one angle: the pull of the arms must carry the weight and at the same time keep the balls on their circle.",
+        "angle_numbers": "At 50 turns a minute the arms stand out at 44°. How heavy the balls are makes no difference to that. Below 42.3 turns a minute they simply hang down.",
+        "valve": "When the sleeve rises by h, the flap closes by k times h. At 50 turns a minute it stands half open. It cannot go beyond fully open or fully shut.",
+        "engine": "More steam than load speeds the flywheel up, less slows it down.",
+        "engine_numbers": "Without the governor nothing holds it: if the load drops from 50 to 30 % and the flap stays put, with 4 s to speed the engine gains 2.5 turns a minute every second. After 20 s it runs twice as fast. With the governor as at the start it settles at 52.5.",
+        "offset_intro": "More load needs more steam. For that the flap must stay further open and the sleeve lower, and the balls only do that if they circle more slowly. So a small offset stays for good.",
+        "offset": "This is how strongly the speed depends on the load. A more eager governor, that is a larger k, makes the offset smaller.",
+        "offset_numbers": "At 3 % a centimetre the engine runs at 46.8 instead of 50 turns a minute under 80 % load. Between 10 and 90 % load it is 55.4 and 45.9. At 12 % a centimetre it would be 49.1, and 51.2 and 48.9, if only it came to rest.",
+        "calm": "Only then does a small disturbance die away: brake times flywheel times offset must be more than one. Without friction it never works, and without an offset neither. The condition goes back to Ivan Vyshnegradsky.",
+        "calm_numbers": "At the start the product is 1.86. At 12 % a centimetre it would be 0.47, and the engine hunts. At 50 % load the limit lies at 5.6 % a centimetre; twice the brake or twice the flywheel moves it to 11.2 %.",
+        "history": "Whirling weights governed windmills as early as the 17th century; James Watt put them on the steam engine from 1788. In 1868 an estimated 75,000 of them were at work in England alone. In the same year James Clerk Maxwell described a governor that was set sharper and sharper until it began to dance. He worked out when that happens, for other designs than the one here. In 1876 Vyshnegradsky solved the case with Watt's balls.",
+        "today": "Today's controllers also add the offset up over time and keep adjusting until it is gone. In power stations, by contrast, it is left in place on purpose: that is how many generators on one grid share the load."
+      },
+      "symbols": {
+        "phi": "angle of the arms to the spindle",
+        "g": "acceleration of free fall",
+        "l": "length of the arms",
+        "omega": "turning speed of the engine",
+        "u": "opening of the flap, from 0 to 1",
+        "k": "eagerness: share of the flap per metre of lift",
+        "h": "lift of the sleeve above its place at 50 turns a minute",
+        "phin": "angle at 50 turns a minute",
+        "omegan": "turning speed at 50 turns a minute",
+        "S": "the flywheel's time to speed",
+        "L": "load, as a share of the engine's full force",
+        "delta": "lasting offset of the speed, scaled to the full load",
+        "c": "friction on the arms divided by the mass of the balls",
+        "lambda": "growth of a small disturbance, a complex number",
+        "p": "how strongly the arms are pulled back to their place",
+        "q": "how strongly the loop through steam and flywheel acts back"
+      },
+      "computed": {
+        "system": "Three quantities describe the engine: the angle of the arms, how fast it changes, and the speed. They obey three first-order equations.",
+        "motion": "On the left the arms: circling drives them out, the weight pulls them in, friction brakes. On the right the flywheel, which weighs steam against load.",
+        "small": "Whether the engine comes to rest is decided by small disturbances. For them the equations become linear, and their eigenvalues λ solve a cubic equation.",
+        "cubic": "All disturbances die away exactly when c·p is greater than q. Once cancelled down, the condition of brake, flywheel and offset remains.",
+        "solved": "The page computes the running engine with the classical Runge–Kutta method in steps of at most 0.005 s. Every change gives the arms a tiny nudge; otherwise even a governor that is too eager would stay balanced for a long time. Status, targets and limit come from the formulas.",
+        "left_out": "Left out are the separate thrusts of the piston, the steam waiting between flap and cylinder, the weight of sleeve and links, and the sticking of the joints. A real engine also pulls less the faster it runs, and that calms it. Here stops keep the arms between 10° and 75°."
+      },
+      "sweet": {
+        "trick": "The engine measures its own speed and turns its own steam down or up. No one tells the balls how many looms are running: they react only to the deviation. So they need to know nothing in advance, and so a little of it always remains.",
+        "late": "So why not simply make them more eager? Because the balls are sluggish and come too late. When the speed is right at last, the flap still stands too far open. The engine shoots past, the balls close, too late again. After the same jump of the load from 50 to 80 % the gentle engine calms down at 46.8 turns a minute. The eager one ends up hunting between 46.7 and 49.8, once every 2.0 s, and each time the flap swings fully open.",
+        "runs_caption": "The same engine twice, the same jump of the load from 50 to 80 % twice, in turns a minute. Only on paper does the eager governor hold the speed more closely.",
+        "price": "So precision costs calm. To halve the offset, this model needs twice the brake on the arms or a flywheel with twice the time to speed. Friction, otherwise the enemy of every machine, is what makes this one usable."
+      }
+    },
+    "checks": {
+      "cases": {
+        "governor": {
+          "angle": {
+            "title": "At 50 turns a minute: 44.3°",
+            "setting": "50 % load, the governor as at the start, one round in 1.2 s.",
+            "reads": "A ball circling on an arm is a conical pendulum. The time for one round gives the angle.",
+            "why": "Checks where the balls circle. By hand: cos φ = 0.7154, so 44.32°."
+          },
+          "slower": {
+            "title": "More load, less speed: 46.8 instead of 50",
+            "setting": "80 % load, the flap closes 3 % a centimetre.",
+            "reads": "In balance the steam equals the load. That fixes the angle of the arms, and the angle fixes the speed.",
+            "why": "Checks the lasting offset. By hand: cos φ = 0.8154, so 46.83 turns a minute.",
+            "step": "In the source the steam grows with cos φ. Here it does too, only more steeply: by 2lk per unit, starting from one half at 50 turns. Steam equal to load gives cos φ, and g/(l·ω²) = cos φ gives the speed."
+          },
+          "droop": {
+            "title": "From light to heavy: 17.2 % slower",
+            "setting": "90 % load compared with 10 % load; the flap closes 3 % a centimetre.",
+            "reads": "The difference of the two speeds divided by the higher one. In power stations this measure is called droop.",
+            "why": "Checks the two targets shown beside the sliders. By hand: (55.43 − 45.90)/55.43 = 17.2 %."
+          },
+          "edge": {
+            "title": "The brake it takes: 1.79 a second",
+            "setting": "50 % load, 5 % a centimetre, 4 s to speed, the brake exactly at the limit.",
+            "reads": "Friction times inertia times offset, divided by the mass, must be more than one. With this page's steam this short formula remains.",
+            "why": "Checks when the engine starts to hunt. By hand: 5 · 0.7154/2 = 1.789. With a little more brake it calms down, with a little less it does not."
+          },
+          "beat": {
+            "title": "At the limit: to and fro in 1.717 s",
+            "setting": "As before: 5 % a centimetre, the brake exactly at the limit.",
+            "reads": "Exactly at the limit a small swing neither dies away nor grows. Its time is that of one round divided by the sine of the angle.",
+            "why": "Checks the running engine: ten swings after a small nudge are timed. By hand: 1.2 s/sin 44.32° = 1.717 s.",
+            "step": "The source's polynomial is λ³ + cλ² + pλ + q. At the limit q = c·p, and it splits into (λ + c)(λ² + p). What remains is a swing at the angular frequency √p = ω·sin φ."
+          },
+          "runaway": {
+            "title": "Without the governor: 65 after 4 s",
+            "setting": "Governor unhooked, flap at 80 %, load 50 %.",
+            "reads": "The surplus of steam speeds the flywheel up by the same amount every second.",
+            "why": "Checks the flywheel of the running engine. By hand: 50 + 0.3 · 50 · 4/4 = 65 turns a minute after 4 s."
+          }
+        }
+      },
+      "symbols": {
+        "governor_phi": "angle of the arms to the spindle",
+        "governor_g": "acceleration of free fall",
+        "governor_l": "length of the arms",
+        "governor_omega": "turning speed of the engine",
+        "governor_k": "eagerness: share of the flap per metre of lift",
+        "governor_c": "friction on the arms divided by the mass of the balls",
+        "governor_S": "the flywheel's time to speed",
+        "governor_u": "opening of the flap, from 0 to 1",
+        "governor_L": "load, as a share of the engine's full force",
+        "governor_t": "time for one round",
+        "governor_d": "drop of the speed",
+        "governor_n": "speed at 10 and at 90 % load",
+        "governor_T": "time for once to and fro",
+        "governor_n0": "speed after and before",
+        "governor_time": "time passed"
+      }
+    }
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "hammer": {
+      "at": {
+        "heads": "Zwei Hämmer mit gleich schwerem Kopf treffen gleich schnell auf einen Amboss. Der eine Kopf ist durch und durch fest. Der andere ist hohl, und in der Höhlung liegt loses Schrot: kleine Kugeln aus Stahl.",
+        "you": "Schlagen Sie zu und schauen Sie, was nach dem Aufprall geschieht. Dann ändern Sie, wie viel Schrot im Kopf liegt, wie weit es fliegen muss und woraus die Schlagfläche ist."
+      },
+      "view_scene": "Zwei Hammerköpfe über einem Amboss, links voll, rechts mit losem Schrot",
+      "view_force": "Kraft auf den Amboss über der Zeit, für beide Köpfe",
+      "view_share": "Tempo des Rückschlags über dem Anteil des Schrots",
+      "scene": {
+        "solid": "voller Kopf",
+        "shot": "{{n}} % Schrot",
+        "up": "{{n}} m/s hinauf",
+        "down": "{{n}} m/s hinunter",
+        "still": "steht still",
+        "clock": "{{n}} ms"
+      },
+      "chart": {
+        "axis_force": "Kraft in kN",
+        "axis_time": "Zeit seit der Berührung in ms",
+        "force_caption": "Womit die Flächen auf den Amboss drücken. Dreieck: Hier landet das Schrot. Senkrechte Linie: der Augenblick im Bild oben.",
+        "solid": "voller Kopf",
+        "shot": "Kopf mit Schrot",
+        "axis_rebound": "Rückschlag in m/s",
+        "axis_share": "Anteil des Schrots in %",
+        "late": "Stahlfläche, 10 mm Weg: Das Schrot landet spät",
+        "early": "Gummifläche, 2 mm Weg: Das Schrot landet zu früh"
+      },
+      "play": {
+        "title": "Zuschlagen",
+        "hint": "Beide Köpfe wiegen 1 kg und kommen mit 5 m/s an. Das Bild läuft 250-mal langsamer als der Schlag.",
+        "strike": "Zuschlagen",
+        "face": "Schlagfläche",
+        "face_steel": "Stahl",
+        "face_plastic": "Kunststoff",
+        "face_rubber": "Gummi",
+        "caption": "Links der volle Kopf, rechts der Kopf mit Schrot, in dessen Höhlung man hineinsieht. Das Bild endet 16 ms nach dem Aufprall.",
+        "share": "Anteil des Schrots",
+        "share_hint": "Der ganze Kopf wiegt immer 1 kg. Mehr Schrot heisst: eine leichtere Schale.",
+        "gap": "Freier Weg des Schrots",
+        "gap_hint": "So weit fliegt das Schrot in der Höhlung, bis es vorn aufschlägt.",
+        "back": "Federung des Schlags",
+        "back_hint": "So viel vom Tempo gibt ein Schlag zurück: 100 % wäre ein vollkommen federnder Stoss.",
+        "beside": "voll: {{value}}",
+        "rebound": "Rückschlag",
+        "jump": "So hoch spränge er",
+        "peak": "Grösste Kraft",
+        "push": "Die Fläche drückt",
+        "impulse": "Kraftstoss",
+        "landed": "Schrot landet nach",
+        "in_shot": "Im Schrot verloren",
+        "struck": "In Fläche und Amboss",
+        "quiet": "Ruhig bei Schrot von",
+        "quiet_note": "wenn es spät genug landet",
+        "status": {
+          "solid": "Ohne Schrot springt auch dieser Kopf mit {{speed}} m/s zurück.",
+          "early": "Das Schrot landet, während die Fläche noch drückt. Der Kopf springt mit {{speed}} m/s zurück, der volle mit {{solid}} m/s.",
+          "still": "Der volle Kopf springt mit {{solid}} m/s zurück. Der mit Schrot bleibt fast stehen.",
+          "second": "Zu viel Schrot: Es stösst den Kopf nach {{ms}} ms ein zweites Mal auf den Amboss. Dann springt er mit {{speed}} m/s zurück.",
+          "kick": "Das Schrot bremst den Rückschlag, reicht aber nicht ganz: {{speed}} m/s statt {{solid}} m/s."
+        }
+      },
+      "model": {
+        "intro": "Beim Aufprall wird die Schlagfläche zusammengedrückt wie eine steife Feder. Sie drückt zurück, bis der Kopf steht, und wirft ihn dann wieder hinauf. Einen Teil der Energie behält sie.",
+        "bounce": "Darum springt ein voller Kopf langsamer zurück, als er kam. Der Anteil e heisst Stosszahl.",
+        "bounce_numbers": "Bei den Startwerten kommt der volle Kopf mit 5 m/s und geht mit 3 m/s. Das reichte für einen Sprung von 46 cm. Edwin Morrison und Robert Petry liessen Hämmer gegen eine Stahlkugel pendeln. Im Mittel massen sie eine Stosszahl von 0.95 für einen guten Maschinistenhammer und von 0.70 für einen billigen aus Gusseisen.",
+        "landing": "Im hohlen Kopf springt nur die Schale zurück. Das Schrot hat noch nichts berührt und fliegt mit vollem Tempo weiter hinunter. Wenn es vorn landet, zählen die beiden Schwünge zusammen: der der Schale hinauf, der des Schrots hinunter.",
+        "quiet": "Bei diesem Anteil heben sie sich genau auf, und der Kopf bleibt stehen. Je stärker der Schlag federt, desto mehr Schrot braucht es, aber nie mehr als die Hälfte.",
+        "quiet_numbers": "Bei e = 0.6 sind es 37.5 %, bei der Stosszahl des Maschinistenhammers 49 %, bei der des Gusseisens 41 %. In einem Patent für solche Hämmer steht: 25 bis 70 % des Kopfgewichts, am besten 30 bis 60 %.",
+        "second": "Mit noch mehr Schrot überwiegt der Schwung nach unten, und der Kopf schlägt ein zweites Mal auf. Bei 70 % geschieht das im Modell nach 2.7 ms.",
+        "impulse": "Der Kraftstoss ist die Kraft, über die Zeit zusammengezählt. Er ändert den Schwung des Kopfs. Ein Kopf, der zurückspringt, hat also stärker gestossen als einer, der liegen bleibt.",
+        "impulse_numbers": "Im Modell gibt der volle Kopf dem Amboss 8.0 N·s, der mit Schrot 5.0 N·s. Auch die grösste Kraft ist kleiner, 28 statt 35 kN, denn zuerst trifft nur die Schale auf. Die Kräfte hängen an der angenommenen Steifigkeit der Fläche.",
+        "measured": "Felipe Pacheco-Vázquez und Stéphane Dorbolo liessen Röhrchen mit Kügelchen fallen. Bis der erste Sprung ausblieb, brauchte es etwa 1.5-mal e-mal die Masse des leeren Röhrchens. Hier genügt e-mal die Masse der Schale. Dort prallten die Kügelchen allerdings zugleich mit dem Röhrchen auf, nicht danach.",
+        "space": "Dasselbe Mittel half einem Messgerät für die Raumsonde Mars Observer. Eine kleine Scheibe darin prallte an ihrem Anschlag zurück. Eine Tasche an ihrer Rückseite, zu 85 % mit Stahlkugeln von 0.76 mm gefüllt, dämpfte sie.",
+        "ball": "Was die Stosszahl aus vielen Sprüngen macht:",
+        "grip": "Was ein Schlag am anderen Ende des Stiels anrichtet:"
+      },
+      "computed": {
+        "face": "Die Fläche ist eine Feder, die weniger zurückgibt, als sie bekommt. So rechnen auch Programme für Schüttgut, nach Otis Walton und Robert Braun.",
+        "spring": "Beim ersten Eindrücken gilt (1). Beim Zurückfedern gilt (2): Die Kraft fällt schneller ab, und eine Delle bleibt. Drückt das Schrot die Fläche wieder hinein, gilt zuerst (2), dann wieder (1). Ein zweiter Schlag beginnt von vorn.",
+        "stiffness": "Die Steifigkeiten sind angenommen, nur ihre Grössenordnung zählt: 50 000 kN/m für Stahl, 2000 für Kunststoff, 300 für Gummi. Ein voller Kopf berührt den Amboss damit 0.4, 1.8 oder 4.6 ms lang.",
+        "swing": "Solange die Fläche drückt, bewegt sich die Schale auf einem Stück einer Sinuskurve, in der Luft auf einer Geraden. Beides lässt sich hinschreiben, ohne Zeitschritte. Die Formel gilt für das erste Eindrücken.",
+        "landing": "Das Schrot landet, wenn es der Schale um seinen freien Weg vorausgeeilt ist. Diesen Zeitpunkt sucht der Rechner durch Halbieren.",
+        "left_out": "Weggelassen sind: Gewicht und Hand, die in den ersten Hundertstelsekunden wenig ausrichten, der Stiel und ein Amboss, der nachgibt. Das Schrot ist ein Klumpen, der nicht federt. In Wirklichkeit kommen die Kugeln nacheinander an und stossen und reiben sich dabei; das zieht den Schlag in die Länge. Der Klumpen hier landet bei den Startwerten erst nach der Berührung, und die Fläche drückt nur 0.28 ms lang, beim vollen Kopf 0.36 ms. Jede Fläche hat hier die Federung, die Sie einstellen."
+      },
+      "sweet": {
+        "late": "Der Trick ist die Verspätung. Das Schrot liegt hinten im Kopf und merkt vom Aufprall zuerst nichts. Erst wenn die Schale schon auf dem Rückweg ist, trifft es sie von innen.",
+        "cancel": "Dann stehen zwei Schwünge gegeneinander. Eine leichte Schale, die langsam hinauf will, und wenig Schrot, das schnell hinunter will: Zusammen bleibt fast nichts übrig.",
+        "caption": "Durchgezogen: Der Rückschlag sinkt auf null, danach folgt ein zweiter Schlag. Gestrichelt: dieselben Mengen, zu früh gelandet. Punkt: der ruhige Anteil.",
+        "early": "Landet das Schrot zu früh, drückt die Fläche noch. Dann presst es sie nur tiefer hinein, und sie wirft alles zusammen zurück. Mit einer Gummifläche und 2 mm Weg springt der Kopf im Modell mit 2.85 m/s zurück, fast wie ein voller. Mit 20 mm Weg bleibt er fast stehen.",
+        "price": "Geschenkt ist das nicht. Von den 12.5 J des Schlags bleiben im Modell 7.5 J im Schrot, als Reibung und Wärme. Dieser Hammer schlägt also nicht härter als ein voller, sondern sanfter, und er bleibt liegen."
+      },
+      "symbols": {
+        "e": "Stosszahl: Anteil des Tempos, den ein Schlag zurückgibt",
+        "v": "Tempo beim Aufprall, 5 m/s",
+        "vs": "Tempo des vollen Kopfs nach dem Schlag, hinauf",
+        "r": "Anteil des Schrots an der Masse des Kopfs",
+        "u": "Tempo des Kopfs, nachdem das Schrot gelandet ist, hinauf positiv",
+        "r0": "Anteil des Schrots, bei dem der Kopf stehen bleibt",
+        "J": "Kraftstoss auf den Amboss",
+        "M": "Masse des ganzen Kopfs, 1 kg",
+        "F": "Kraft der Fläche",
+        "k": "Steifigkeit der Fläche",
+        "x": "Wie tief die Fläche eingedrückt ist",
+        "xr": "Delle, die zurückbleibt",
+        "omega": "Kreisfrequenz der Schale auf der Fläche",
+        "t": "Zeit seit der Berührung",
+        "s": "Freier Weg des Schrots"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hammer": {
+          "claw": {
+            "title": "Ein Klauenhammer auf Stahl",
+            "setting": "Kein Schrot, Federung 89.63 %, Stahl.",
+            "reads": "Edwin Morrison und Robert Petry massen für ihren Klauenhammer 0.8981 und 0.8945. Das Mittel mal 5 m/s ergibt 4.48 m/s.",
+            "why": "Prüft den Rückschlag eines vollen Kopfs."
+          },
+          "quiet": {
+            "title": "Wie viel Schrot es braucht",
+            "setting": "48 % Schrot, 10 mm Weg, Federung 94.72 %, Stahl.",
+            "reads": "Das Patent zieht 30 bis 60 % des Kopfgewichts vor, in der Mitte also 45 %. Für die Stosszahl des Maschinistenhammers verlangt das Modell 48.6 %.",
+            "why": "Prüft, ob der ruhige Anteil im Bereich echter Hämmer liegt. Erlaubt ist die Breite dieses Bereichs."
+          },
+          "late": {
+            "title": "Zu wenig Schrot",
+            "setting": "20 % Schrot, 10 mm Weg, Federung 60 %, Stahl.",
+            "reads": "0.8 kg Schale gehen mit 3 m/s hinauf, 0.2 kg Schrot mit 5 m/s hinunter. Es bleiben 1.4 m/s hinauf.",
+            "why": "Prüft die Landung des Schrots.",
+            "step": "Das Patent beschreibt den Vorgang nur in Worten. Der Schwung bleibt beim Landen erhalten: 0.8 · 3 − 0.2 · 5 = 1.4 kg·m/s, verteilt auf 1 kg."
+          },
+          "impulse": {
+            "title": "Die Kraft, zusammengezählt",
+            "setting": "20 % Schrot, 10 mm Weg, Federung 60 %, Stahl.",
+            "reads": "Der Kraftstoss ist die Änderung des Schwungs: von 5 m/s hinunter zu 1.4 m/s hinauf bei 1 kg, also 6.4 N·s.",
+            "why": "Prüft die Kraft über den ganzen Schlag. Die Seite zählt sie über die Zeit zusammen."
+          },
+          "contact": {
+            "title": "Wie lange die Fläche drückt",
+            "setting": "Kein Schrot, Federung 60 %, Kunststoff.",
+            "reads": "Eine Viertelschwingung hinein und eine kürzere hinaus ergeben 1.78 ms.",
+            "why": "Prüft die Zeit der Berührung.",
+            "step": "Hinein schwingt der Kopf auf einer Feder mit der Steifigkeit k, hinaus auf einer mit k/e². Die zweite Viertelschwingung dauert darum e-mal so lang wie die erste."
+          },
+          "peak": {
+            "title": "Zuerst trifft nur die Schale",
+            "setting": "36 % Schrot, 10 mm Weg, Federung 60 %, Stahl.",
+            "reads": "Mit 0.64 kg Schale ist die grösste Kraft 0.8-mal so gross wie bei einem vollen Kopf: 28.3 kN.",
+            "why": "Prüft die grösste Kraft.",
+            "step": "Die Fläche nimmt die ganze Bewegungsenergie der Schale auf: ½(1 − r)M v² = ½k x². Mit F = k x folgt die Formel oben."
+          }
+        }
+      },
+      "symbols": {
+        "hammer_vs": "Tempo des vollen Kopfs nach dem Schlag, hinauf",
+        "hammer_e": "Stosszahl: Anteil des Tempos, den ein Schlag zurückgibt",
+        "hammer_v": "Tempo beim Aufprall, 5 m/s",
+        "hammer_r0": "Anteil des Schrots, bei dem der Kopf stehen bleibt",
+        "hammer_u": "Tempo des Kopfs, nachdem das Schrot gelandet ist, hinauf positiv",
+        "hammer_r": "Anteil des Schrots an der Masse des Kopfs",
+        "hammer_J": "Kraftstoss auf den Amboss",
+        "hammer_M": "Masse des ganzen Kopfs, 1 kg",
+        "hammer_T": "Zeit, während der die Fläche drückt",
+        "hammer_k": "Steifigkeit der Fläche",
+        "hammer_F": "Grösste Kraft der Fläche"
+      }
+    }
+  }
+}

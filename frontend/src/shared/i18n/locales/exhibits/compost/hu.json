@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "compost": {
+      "at": {
+        "heap": "Egy kupac fűnyesedék és lomb, nagyjából egy köbméter. Hőmérő áll benne, és bele is lehet nyúlni.",
+        "heat": "Belül langyos, néhány nap múlva egyenesen forró, és hűvös napokon gőzölög. Senki sem fűti: baktériumok és gombák eszik az elhalt füvet és leveleket, és munkájuk közben hő szabadul fel.",
+        "turn": "Néhány hét múlva lehűl. Ha átforgatják, úgy, hogy a széle belülre kerüljön, még egyszer felmelegszik."
+      },
+      "view_scene": "A komposztkupac metszetben, mellette a hőmérséklete tizenkét héten át",
+      "view_trick": "Az a hő, amelyet egy négyzetméter felület termel és veszít, a hőmérséklet függvényében",
+      "scene": {
+        "day": "Nap: {{n}}",
+        "food": "Táplálék: {{n}} %"
+      },
+      "chart": {
+        "axis_t": "nap",
+        "axis_temp": "°C"
+      },
+      "trick": {
+        "caption": "Mennyi hőt termel egy táplálékkal teli kupac felületének minden négyzetméterére, a magja hőmérsékletének függvényében: negyed, egy és négy köbméterre, 15 °C-os levegőben. Szaggatottan, amit egy négyzetméter veszít, minden kupacra ugyanaz az egyenes. Ahol egy görbét metsz, ott maradna a kupac, ha sosem fogyna el a tápláléka.",
+        "axis_t": "hőmérséklet (°C)",
+        "axis_w": "W/m²",
+        "loss": "veszteség",
+        "heap": "{{v}} m³"
+      },
+      "play": {
+        "title": "Felrakni és várni",
+        "hint": "Indítsa el az órát: tizenkét hét telik el gyorsítva. Az „Átforgatás” a hűvös szélét a magba keveri, ahányszor csak akarja (legfeljebb hatszor). Állítsa be a kupac méretét, a levegőt és a táplálékot.",
+        "turn": "Átforgatás",
+        "volume": "A kupac mérete",
+        "volume_hint": "Kerek kupac; 15 cm-es széle olyan hűvös marad, mint a levegő. Egy negyed köbméter alig melegszik fel, négy forróbb lesz, és tovább is marad az. A jel: 1 m³, mint ezen az oldalon.",
+        "air": "Levegő",
+        "air_hint": "Ilyen meleg a levegő, és ilyen meleg a kupac, amikor felrakják. 5 °C alatt a mikrobák nem esznek. A jelek: 5 °C és 15 °C, mint ezen az oldalon.",
+        "food": "Táplálék",
+        "food_hint": "A szárazanyag ehető része: a fűnyesedékben sok, a lombban és a gallyakban kevesebb. 30 %-kal a kupac nem éri el az 55 °C-ot. A jel: 50 %, mint ezen az oldalon.",
+        "caption": "Balra a kupac metszetben, méretarányosan: kívül a hűvös szél, belül a mag, minél melegebb, annál narancsosabb, benne a hőmérő. Jobbra a mag hőmérséklete tizenkét héten át és a megmaradt táplálék a jobb oldali skálán; ami még hátravan, halványan; szaggatottan 55 °C és a levegő, fent egy jel minden átforgatásnál.",
+        "peak_tile": "Legmelegebb",
+        "peak_day_tile": "Napon",
+        "warm_tile": "50 °C-ig",
+        "hot_tile": "55 °C felett",
+        "most_tile": "Legnagyobb teljesítmény",
+        "eaten_tile": "Megevett",
+        "heat_tile": "Hő",
+        "speeds": {
+          "1": "1 nap másodpercenként",
+          "3": "3 nap másodpercenként",
+          "7": "1 hét másodpercenként"
+        },
+        "status": {
+          "cold": "{{air}} °C-on a mikrobák nem esznek; {{least}} °C alatt pihennek, és a kupac hideg marad.",
+          "built": "Frissen felrakva, olyan langyos, mint a levegő: {{t}} °C. Indítsa el az órát.",
+          "heating": "A mikrobák esznek és fűtik a magot: {{t}} °C.",
+          "hot": "Forró: {{t}} °C. 55 °C felett a mikrobák lelassulnak, így a kupac magától 80 °C alatt marad.",
+          "cooling": "Fogy a táplálék, a mag hűl: {{t}} °C, a táplálék {{food}} %-a maradt.",
+          "turned": "Átforgatva: a mag {{t}} °C-ra hűlt, de friss táplálékot kapott a széléről.",
+          "done": "Tizenkét hét után: a táplálék {{eaten}} %-a elfogyott, {{heat}} kWh hő szabadult fel."
+        }
+      },
+      "model": {
+        "intro": "A kupacban baktériumok és gombák élnek. Megeszik az elhalt füvet és leveleket, és a levegő oxigénjével lassan szén-dioxiddá és vízzé égetik el, mint egy kályha, csak hidegebben. Az így nyert energia hővé válik.",
+        "food": "Azt, hogy milyen gyorsan esznek, az oldal a még meglévő táplálékkal arányosnak veszi (elsőrendű kinetika): Mason az áttekintésében (2006) azt találta, hogy az ilyen modellek találják el legjobban egy kupac hőmérsékletét, jobban, mint a növekvő baktériumszámmal számolók. A hőmérséklet az f(T) tényezővel változtatja a sebességet.",
+        "food_numbers": "55 °C-on az oldal mikrobái naponta táplálékuk 5 %-át eszik meg (k = 0,05 naponta, az oldal feltevése). Egy köbméterben 100 kg táplálék van: 500 kg, ennek 60 %-a víz, a szárazanyag fele ehető.",
+        "cardinal": "Az f(T) tényező Rosso és munkatársai kardinális hőmérsékleti modellje (1993): T_min alatt és T_max felett nulla, a T_opt optimumon egy, közöttük sima görbe. Richard és Walker (2006) szerint értékei a komposztálásban a legállandóbbak.",
+        "cardinal_numbers": "Az oldal Mason kompostra vett hőmérsékleteit használja: 5, 55 és 80 °C. 15 °C-on a mikrobák legnagyobb sebességük tizedével dolgoznak, 40 °C-on 0,78-dal, 68,4 °C-on, az oldal kupacának legmelegebb pontján még 0,75-tel.",
+        "heat": "A felszabaduló hőt az oldal úgy számolja, mintha a táplálék szőlőcukor volna, a cellulóz építőköve: égéshője osztva a moláris tömegével.",
+        "heat_numbers": "Molonként 2805 kJ kilogrammonként 15,6 MJ táplálék. Egy molhoz hat mol oxigén kell: oxigén grammonként 14,6 kJ, közel ahhoz a 14,0 kJ-hoz, amellyel Kaiser (1996) számolt. Az oldal kupaca legfeljebb 446 W-ot ad le, és ekkor szerves anyag kilogrammonként óránként 1,0 g oxigént fogyaszt, annak alsó szélén, amit Haug komposztban mért (1 g alattitól 10 g fölöttiig).",
+        "heap": "A kupac kerek domb. Hőt a felületén át veszít, termelni viszont az egész belsejében termeli (Tom Richard, Cornell). Legkülső 15 cm-e olyan hűvös marad, mint a levegő; ott a mikrobák csak lassan esznek. A belső magnak egyetlen hőmérséklete van.",
+        "loss": "Amit a mag veszít, az a kupac A felületével nő, és azzal, mennyivel melegebb a levegőnél. U mindent összefog: a gőzt, a kupacon átáramló levegőt, a hővezetést a szélén át. Egyetlen elolvasott forrás sem ad értéket nyitott kupacra; az oldal 1,5 W/(m²·K)-t vesz.",
+        "loss_numbers": "Egy köbméter 0,78 m magas, felülete 3,84 m², 53 %-a mag. Fél köbméternek köbméterenként 4,84 m² felülete van, egy negyednek 6,09 m²: minél kisebb a kupac, annál több felület jut a belsejére.",
+        "turn": "Átforgatáskor a kupac összekeveredik: a szél és a mag egyenlő részt kap a megmaradt táplálékból, és a mag hője eloszlik az egész kupacban; ami a szélre kerül, átadja a levegőnek. A mag így először lehűl, de friss táplálékot kap.",
+        "turn_numbers": "A 21. napon átforgatva az oldal magja 52,0-ról 34,5 °C-ra hűl, majd újra felforrósodik, a 25. napon 58,3 °C-ra. 16,5 nap helyett 21,3 napig van 55 °C felett, és tizenkét hét után a táplálék 61 % helyett 69 %-a fogy el. Ha csak a 60. napon forgatják át, már nem éri el az 50 °C-ot.",
+        "life": "Ahol a komposztkupac több a modellnél: nem egyféle mikroba dolgozik, hanem sokféle, egymást váltva, a mérsékelt meleget kedvelők és a hőséget kedvelők (termofilek). Oxigénre van szükségük: a túl tömör vagy túl nedves kupac megfullad, rothad és bűzlik, és az átforgatás levegőt is visz bele. Egy valódi kupac sok hőt veszít a gőzzel, annál többet, minél forróbb; ezért a nagy valódi kupacok inkább 60–70 °C körül maradnak, ahol az oldal négy köbmétert 74,9 °C-ra visz."
+      },
+      "computed": {
+        "system": "Az egész modell három elsőrendű differenciálegyenlet: a mag T hőmérsékletére, B_c táplálékára és a szél B_r táplálékára. A mag C hőkapacitása a vizéé és a szárazanyagáé együtt: az oldal magjára 0,80 MJ/K.",
+        "equations": "A mag a mikrobák termelte hővel melegszik, levonva a felületen át elvesző hőt; a mag tápláléka a mag hőmérsékletéhez tartozó sebességgel fogy, a szélé a levegőéhez tartozóval.",
+        "solved": "Mivel f(T) nemlineárissá teszi az egyenleteket, az oldal lépésenként számol: a klasszikus Runge–Kutta-módszerrel óránként, tizenkét héten át, hatóránként egy mintával. Az átforgatás ugrás két lépés között. Tízszer kisebb lépések kevesebb mint egymilliomod fokkal változtatják a hőmérsékletet; a böngésző ugyanezeket a lépéseket teszi meg.",
+        "left_out": "Kimaradt: az oxigén (az a kupac, amelyből kifogy a levegő, lelassul, és az átforgatás levegőt is visz be); hogy mennyire nedves vagy száraz a kupac, kivéve a hőkapacitásában, és a gőzként távozó víz; hogy a gőzzel járó veszteség gyorsabban nő a hőmérsékletnél; a sokféle mikroba a maga hőmérsékleteivel; a táplálék gyorsan és lassan bomló részei; a kupac alatti talaj, a nap és az eső; és hogy a kupac nem mindenütt egyformán meleg."
+      },
+      "sweet": {
+        "trick": "Hő az egész kupacban keletkezik, de csak a felületén vész el. Egy nagy kupacnak minden négyzetméter felülete mögött több tápláléka van, mint egy kicsinek, és így több hője. 55 °C-ig a mikrobák munkája egyre gyorsabban fűti a kupacot; felette lelassulnak, 80 °C-on pedig leállnak. Így egy nagy kupac magától éppen ez alatt tartja magát, amíg el nem fogy a táplálék.",
+        "numbers": "A képen a nyereség és a veszteség negyed köbméternél 44,1 °C-on, egynél 70,2 °C-on, négynél 75,5 °C-on találkozik. A kis kupac útközben megeszi a táplálékát, és csak 28,3 °C-ig jut; az oldal kupaca 68,4 °C-ig forrósodik, már 2,6 nap után 50 °C, és 16,5 napig marad 55 °C felett."
+      },
+      "symbols": {
+        "B": "még meglévő táplálék",
+        "t": "idő",
+        "k": "a táplálék naponta megevett része az optimumon",
+        "f": "a hőmérséklet tényezője, nullától egyig",
+        "T": "a mag hőmérséklete",
+        "Tcard": "a három kardinális hőmérséklet: minimum, optimum, maximum",
+        "P": "a mikrobák által másodpercenként termelt hő",
+        "H": "egy kilogramm megevett táplálék hője",
+        "Hc": "a szőlőcukor égéshője",
+        "M": "a szőlőcukor moláris tömege",
+        "L": "a mag által másodpercenként elvesztett hő",
+        "U": "veszteség négyzetméterenként és kelvinenként",
+        "A": "a kupac felülete",
+        "Ta": "a levegő hőmérséklete",
+        "R": "a kupac sugara",
+        "V": "a kupac térfogata",
+        "Tturn": "a mag hőmérséklete átforgatás után",
+        "Vc": "a mag térfogata",
+        "Bcr": "táplálék a magban és a szélén átforgatás előtt",
+        "Bturn": "táplálék a magban átforgatás után",
+        "C": "a mag hőkapacitása"
+      }
+    },
+    "checks": {
+      "cases": {
+        "compost": {
+          "cardinal": {
+            "title": "Háromnegyed sebesség 68,4 °C-on",
+            "setting": "Az oldal kupaca: 1 m³ 15 °C-os levegőben, szárazanyagának fele táplálék, frissen felrakva.",
+            "reads": "Quiroz-Arita és munkatársai Rosso és munkatársai kardinális hőmérsékleti modelljét 2. egyenletükként írják fel; Mason kompostra 5, 59 és 85 °C-kal, valamint 5, 55 és 80 °C-kal használta; Richard és Walker szerint értékei a komposztálásban a legállandóbbak.",
+            "why": "Azt a tényezőt ellenőrzi, amellyel az oldal a mikrobákat a kupac legmelegebb pontján dolgoztatja: Rosso képlete kézzel 68,4 °C-on, 5, 55 és 80 °C-kal 0,7461-et ad."
+          },
+          "oxygen": {
+            "title": "14,6 kJ oxigén grammonként",
+            "setting": "Az oldal kupaca: 1 m³ 15 °C-os levegőben, szárazanyagának fele táplálék, frissen felrakva.",
+            "reads": "Chapman összegyűjti, mennyi hőt szabadít fel egy gramm oxigén a lebontásban: Kaisernél (1996) 14,0 kJ, Zanoni és Muellernél 15,94 kJ; egy mol szőlőcukorhoz hat mol oxigén kell. Wikipédia: a szőlőcukor égéshője 2805 kJ/mol.",
+            "why": "Azt a hőt ellenőrzi, amelyet az oldal egy kilogramm tápláléknak ad: 2805 kJ/mol osztva 6 · 32,0 g/mol-lal oxigén grammonként 14,61 kJ, 4,4 %-kal Kaiser 14,0 kJ-ja felett; 15 % megengedett, ennyire térnek el az értékek Chapmannél."
+          },
+          "heatup": {
+            "title": "2,6 nap alatt 50 °C-ra",
+            "setting": "Az oldal kupaca: 1 m³ 15 °C-os levegőben, szárazanyagának fele táplálék, frissen felrakva.",
+            "reads": "Cornell: egy jól felrakott komposzt két-három nap alatt 40 vagy 50 °C-ra melegszik; a nagy telepeknek három-öt nap kell a 60–70 °C-hoz.",
+            "why": "Azt ellenőrzi, milyen gyorsan melegszik fel az oldal kupaca: 2,60 nap után 50 °C, 3,9 %-kal a két-három nap közepe felett; fél nap megengedett. k és U ehhez lett választva: az eset azt mutatja, hogy így van, nem független próba."
+          },
+          "hot": {
+            "title": "A legmelegebb 68,4 °C",
+            "setting": "Az oldal kupaca: 1 m³ 15 °C-os levegőben, szárazanyagának fele táplálék, frissen felrakva.",
+            "reads": "Wikipédia: a hőmérséklet szerint forró érlelésről beszélnek, nagyjából 60–70 °C-on. Cornell: a nagy telepek 60–70 °C-ra melegszenek.",
+            "why": "Az oldal kupacának legmelegebb pontját ellenőrzi: 68,4 °C, 5,2 %-kal a 60–70 °C közepe felett; 7,7 % megengedett, a tartomány fele. A modell melegedve sem veszít több gőzt; vele a nagy kupacok 70 °C fölé melegszenek."
+          },
+          "course": {
+            "title": "A harmadik napon 59,18 °C",
+            "setting": "Az oldal kupaca: 1 m³ 15 °C-os levegőben, szárazanyagának fele táplálék, frissen felrakva.",
+            "reads": "Quiroz-Arita és munkatársai: a lebontás elsőrendű differenciálegyenlet a környezet tényezőivel, a hőmérsékletét Rosso szerint. Mason: azok a modellek találják el legjobban a hőmérsékletet, amelyek elsőrendben bontják a táplálékot, a hőmérséklettel korrigálva. Tom Richard: a veszteség a felülettel, a hő a térfogattal jár.",
+            "why": "Az oldal időlépéseit ellenőrzi: az egyenletek kézzel, a Runge–Kutta-módszerrel hatpercenként a harmadik napon 59,18 °C-ot adnak, az oldal egyórás lépésekkel ugyanezt 2·10⁻⁸ pontossággal.",
+            "step": "Egyik forrás sem írja így a kupac hőmérlegét. A mag megkapja a megevett táplálék H·k·f(T)·B hőjét, és U·A·(T − T_a)-t veszít a felületén át; C hőkapacitása ebből adja hőmérséklete változását."
+          },
+          "balance": {
+            "title": "942 MJ tizenkét hét alatt",
+            "setting": "Az oldal kupaca: 1 m³ 15 °C-os levegőben, szárazanyagának fele táplálék, frissen felrakva.",
+            "reads": "Mason: a modellek hőhányadosokkal vezetik le a hőt a lebontásból. Wikipédia: a szőlőcukor égéshője 2805 kJ/mol. Tom Richard: a veszteség a felülettel jár.",
+            "why": "Azt ellenőrzi, hogy az oldal nem veszít és nem talál ki hőt: amit a megevett táplálék felszabadít, 942 MJ, az kézzel számolva annyi, amennyi a felületen át távozott, amennyit a mag még a levegő hőmérséklete felett tart, és amennyit a szél felszabadított; a kettő egymilliárdod pontossággal egyezik.",
+            "step": "Egyik forrás sem számolja ezt a mérleget. Az energiamegmaradásból következik: a megevett táplálék kilogrammonkénti H hője vagy a felületen át távozik, vagy a magban marad, vagy a szélén szabadul fel, amely a levegő hőmérsékletén van."
+          }
+        }
+      },
+      "symbols": {
+        "compost_f": "Rosso hőmérsékleti tényezője",
+        "compost_T": "hőmérséklet",
+        "compost_Tcard": "kardinális hőmérsékletek: 5, 55 és 80 °C",
+        "compost_q": "hő oxigén grammonként",
+        "compost_Hc": "a szőlőcukor égéshője, 2805 kJ/mol",
+        "compost_MO2": "az oxigén moláris tömege",
+        "compost_t50": "napok 50 °C-ig",
+        "compost_Tpeak": "a mag legmagasabb hőmérséklete",
+        "compost_C": "a mag hőkapacitása",
+        "compost_Tta": "a mag és a levegő hőmérséklete",
+        "compost_t": "idő",
+        "compost_H": "hő táplálék kilogrammonként",
+        "compost_k": "sebesség az optimumon",
+        "compost_B": "táplálék a magban",
+        "compost_U": "veszteség négyzetméterenként és kelvinenként",
+        "compost_A": "a kupac felülete",
+        "compost_Q": "felszabadult hő",
+        "compost_Br": "táplálék a szélén kezdetben"
+      }
+    }
+  }
+}

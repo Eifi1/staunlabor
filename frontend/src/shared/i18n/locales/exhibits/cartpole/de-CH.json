@@ -1,0 +1,199 @@
+{
+  "experiments": {
+    "cartpole": {
+      "view": "Ein Wagen auf einer Schiene, von der Seite: Auf ihm stehen ein, zwei oder drei Glieder, gelenkig aufeinander gesetzt, mit einem Gewicht an jedem Ende.",
+      "at": {
+        "cart": "Auf einem Wagen, der auf einer Schiene fährt, stehen ein, zwei oder drei Glieder senkrecht, gelenkig aufeinander gesetzt. Von selbst kippen sie sofort. Ein Regler misst ihre Winkel und fährt den Wagen unter sie, so wie eine Hand einen Besen auf der Fingerspitze balanciert.",
+        "push": "Einen Stupser fängt er auf. Hängen die Glieder herab, schwingt er sie hinauf und fängt sie oben. Ist der Regler zu langsam oder kommt er zu spät, fallen sie: Je mehr Glieder, desto schneller und früher muss er handeln.",
+        "here": "Ein Klassiker der Regelungstechnik. Hier sind die Glieder 20 cm lang und tragen je 100 g. Der Antrieb beschleunigt den Wagen mit höchstens 20 m/s², etwa 2 g, auf höchstens 2 m/s, und die Schiene ist 1 m lang. Die Zahlen sind gewählt, nicht gemessen."
+      },
+      "play": {
+        "title": "Der Wagen und seine Glieder",
+        "hint": "Wählen Sie die Glieder, die Abtastrate und die Verzögerung des Reglers. Stupsen Sie an, schalten Sie den Regler aus, lassen Sie ihn aufschwingen – oder ziehen Sie am obersten Gewicht.",
+        "swing": "Aufschwingen",
+        "nudge": "Stupsen",
+        "on": "Regler ein",
+        "off": "Regler aus",
+        "upright": "Aufrichten",
+        "links": "Glieder",
+        "caption": "Gestrichelt die Senkrechte über dem Wagen, an den Enden der Schiene die Anschläge. Das oberste Gewicht lässt sich mit Maus oder Finger ziehen.",
+        "rate": "Abtastrate des Reglers",
+        "rate_hint": "So oft pro Sekunde misst der Regler und stellt einen neuen Befehl ein; dazwischen hält der Antrieb den letzten.",
+        "latency": "Verzögerung",
+        "latency_hint": "So lange braucht ein Befehl vom Messen bis zum Antrieb, auf ganze Abtastschritte gerundet. Der Regler weiss davon und plant damit."
+      },
+      "links": {
+        "1": "Ein Glied",
+        "2": "Zwei Glieder",
+        "3": "Drei Glieder"
+      },
+      "status": {
+        "holding": "Der Regler hält die Glieder oben.",
+        "swinging": "Der Regler schwingt die Glieder hinauf.",
+        "off": "Der Regler ist aus: Der Antrieb bremst den Wagen, die Glieder fallen frei.",
+        "fell": "Umgefallen: Ein Glied ist über die Waagrechte gekippt, und der Regler hat aufgegeben.",
+        "lost": "Verloren: Die Glieder sind zu weit von ihrer Bahn abgekommen, und der Regler hat aufgegeben.",
+        "rail": "Am Ende der Schiene: Der Wagen ist an den Anschlag gefahren und steht still, der Regler hat aufgegeben."
+      },
+      "verdict": {
+        "holds": "Mit dieser Abtastrate und Verzögerung fängt der Regler den Stupser auf.",
+        "falls": "Mit dieser Abtastrate und Verzögerung fallen die Glieder nach dem Stupser um."
+      },
+      "figures": {
+        "angle": "Glied {{n}}, aus der Senkrechten",
+        "cart": "Wagen, aus der Mitte",
+        "samples": "Verzögerung in Abtastschritten",
+        "eigen": "Grösster Eigenwert des Regelkreises, Betrag",
+        "least": "Kleinste Abtastrate ohne Verzögerung",
+        "most": "Grösste Verzögerung bei dieser Rate"
+      },
+      "motion": {
+        "angle": "Glied {{n}}",
+        "angles": "Winkel aus der Senkrechten",
+        "cart": "Wagen",
+        "time": "Zeit",
+        "caption": "Die letzten zehn Sekunden: die Winkel der Glieder an der linken Achse, der Platz des Wagens gestrichelt an der rechten."
+      },
+      "map": {
+        "latency": "Verzögerung",
+        "rate": "Abtastrate",
+        "here": "hier",
+        "caption": "Unter der Kante jeder Fläche fängt der Regler den Stupser auf, darüber fallen die Glieder. Gerechnet bei 15 Abtastraten von 2 bis 200 Hz; dazwischen ist die Kante gerade gezogen."
+      },
+      "model": {
+        "intro": "Jedes Glied ist ein leichter Stab mit einem Gewicht am Ende; θₖ ist sein Winkel aus der Senkrechten, nach rechts positiv. Der Antrieb ist steif: Der Regler gibt die Beschleunigung a des Wagens vor, und die Glieder drücken ihn nicht zurück.",
+        "lagrange": "Die Gleichungen von Lagrange für die Glieder auf dem beschleunigten Wagen. μₖ ist die Masse am und über dem Glied k, μₖⱼ die über dem späteren der beiden; C enthält die Fliehkräfte. Beschleunigt der Wagen nicht, bleibt die Energie der Glieder erhalten.",
+        "top": "Nahe der Senkrechten werden die Gleichungen linear, und ihre Lösungen wachsen wie e^(λt):",
+        "poles": "Für ein Glied ist λ = √(g/l) = 7.00 pro Sekunde, für zwei gleiche Glieder 12.94 und 5.36, für drei 17.56, 10.61 und 4.52. Die schnellste Rate wächst mit jedem Glied: Eine kleine Neigung wächst bei einem Glied in 143 ms auf das e-Fache, bei zweien in 77 ms, bei dreien in 57 ms.",
+        "sample": "Der Regler misst nur zu seinen Abtastzeitpunkten und hält seinen Befehl bis zum nächsten. Über einen Schritt T geht der Zustand z, der Platz des Wagens, die Winkel und ihre Geschwindigkeiten, dann genau in den nächsten über:",
+        "hold": "Φ und Γ kommen aus einer einzigen Matrix-Exponentialfunktion; A und B sind die linearen Gleichungen nahe der Senkrechten.",
+        "lqr_intro": "Der Regler ist linear-quadratisch: Er wählt die Befehle so, dass eine Summe aus Abweichungen und Beschleunigungen möglichst klein wird. Die Gewichte nach Bryson: Der Wagen soll innerhalb von 50 cm und 2 m/s bleiben, jedes Glied innerhalb von 0.2 rad und 2 rad/s, der Befehl innerhalb von 20 m/s².",
+        "lqr": "Die diskrete Riccati-Gleichung für P und daraus die Verstärkung K; der Befehl ist u = −K·z.",
+        "late_intro": "Kommt ein Befehl d Schritte nach der Messung beim Antrieb an, sind die d Befehle unterwegs Teil des Zustands, und der Regler plant mit ihnen. Das Ergebnis ist dieselbe Verstärkung, angewandt auf den Zustand, den er in d Schritten erwartet:",
+        "late": "Die Eigenwerte des Regelkreises sind dann die ohne Verzögerung und dazu d-mal null: Die Verzögerung schiebt keinen aus dem Einheitskreis. Was einen späten Regler scheitern lässt, ist der Antrieb. Er muss einen Stupser auffangen, der länger gewachsen ist, und braucht dafür mehr Beschleunigung und mehr Schiene, als er hat.",
+        "swing_intro": "Ein Glied schwingt der Regler über seine Energie hinauf, nach Åström und Furuta: Der Wagen pumpt Energie hinein, bis sie der Energie oben entspricht.",
+        "energy": "Ist E kleiner als E₀, fährt der Wagen so, dass die Energie wächst; sie ändert sich mit −m·a·l·θ̇·cos θ. Die Beschleunigung ist bei 8 m/s² gekappt. Ein Zug zur Mitte (kₓ = 10/s², kᵥ = 5/s) hält den Wagen auf der Schiene; Åström und Furuta brauchten ihn nicht, ihr Wagen hatte kein Schienenende. Innerhalb von 0.35 rad (20°) um die Senkrechte übernimmt der Regler von oben. Mit 100 Hz und 10 ms fängt er das Glied nach 1.62 s, und der Wagen bleibt innerhalb von 31 cm.",
+        "path_intro": "Zwei und drei Glieder lassen sich so nicht hinaufpumpen. Wie bei Graichen, Treuer und Zeitz (zwei Glieder) und bei Glück, Eder und Kugi (drei) fährt der Wagen eine vorab gerechnete Bahn: Seine Beschleunigung ist eine kurze Sinusreihe, deren Koeffizienten so gewählt sind, dass die Glieder hängend in Ruhe beginnen und aufrecht in Ruhe ankommen, der Wagen wieder in der Mitte.",
+        "path": "Ein Randwertproblem für die Koeffizienten pᵢ. Für zwei Glieder dauert die Bahn 2.0 s und braucht höchstens 12.6 m/s², 1.76 m/s und 42 cm der Schiene, für drei 2.5 s, 12.2 m/s², 1.70 m/s und 30 cm. Glück und Kollegen schwingen ihr 1.23 m hohes Dreifachpendel in 3.5 s auf; die Zeit eines Pendels wächst mit der Wurzel seiner Länge.",
+        "track": "Eine Bahn allein trifft nicht: Nahe der Senkrechten wächst jeder kleine Fehler. Ein zweiter Regler hält die Glieder an der Bahn. Er rechnet die Riccati-Gleichung entlang der Bahn rückwärts, ausgehend vom Regler oben, und addiert seine Korrektur zur Beschleunigung der Bahn; am Ende der Bahn übernimmt der Regler oben.",
+        "left_out": "Nicht im Modell: Reibung in den Gelenken und in der Luft, die Masse der Stäbe und des Wagens (der Antrieb bewegt ihn, was auch immer er trägt), ein Antrieb, der nachgibt oder rutscht, und Rauschen in den Messungen. Der Regler sieht den Zustand genau, nur spät. Die Bahnen zum Aufschwingen gelten nur für die Glieder dieser Seite."
+      },
+      "symbols": {
+        "theta": "Winkel des Glieds k aus der Senkrechten, nach rechts positiv",
+        "a": "Beschleunigung des Wagens, vom Antrieb gestellt",
+        "mu": "Masse am und über einem Glied",
+        "l": "Länge eines Glieds",
+        "g": "Erdbeschleunigung, 9.80665",
+        "c": "Matrix der Fliehkräfte",
+        "upright": "Die Gleichungen nahe der Senkrechten: Trägheit, Schwerkraft, Antrieb",
+        "lambda": "Wachstumsrate einer Neigung",
+        "z": "Zustand: Platz des Wagens, Winkel, ihre Geschwindigkeiten",
+        "u": "Befehl des Reglers, eine Beschleunigung",
+        "T": "Abtastschritt, 1/f",
+        "ab": "Die linearen Gleichungen z′ = A·z + B·a",
+        "qr": "Gewichte der Abweichungen und des Befehls",
+        "p": "Lösung der Riccati-Gleichung",
+        "k": "Verstärkung des Reglers",
+        "d": "Verzögerung in Abtastschritten",
+        "e": "Energie des Glieds und Energie oben",
+        "k_e": "Verstärkung des Energiegesetzes",
+        "centre": "Zug des Wagens zur Mitte",
+        "xv": "Platz und Geschwindigkeit des Wagens",
+        "m": "Masse eines Gewichts",
+        "p_i": "Koeffizienten der Bahn",
+        "h_i": "Ordnungen der Sinusglieder",
+        "T_s": "Dauer des Aufschwingens",
+        "phi_j": "Die Gleichungen entlang der Bahn, über einen Schritt",
+        "star": "Zustand und Beschleunigung auf der Bahn",
+        "omega": "Winkelgeschwindigkeiten der Glieder",
+        "held": "Beschleunigung, die der Antrieb über den Schritt hält",
+        "f": "Matrix des Regelkreises, mit den Befehlen unterwegs",
+        "rho": "Betrag des grössten Eigenwerts"
+      },
+      "computed": {
+        "system": "Der ganze Zustand: Platz und Geschwindigkeit des Wagens, Winkel und Winkelgeschwindigkeiten. Zwischen zwei Abtastschritten hält der Antrieb die Beschleunigung, die d Schritte früher befohlen wurde, gekappt auf seine 2 m/s.",
+        "stepped": "Gerechnet mit dem klassischen Runge-Kutta-Verfahren, in gleichen Schritten von höchstens 1 ms. Fährt der Wagen an den Anschlag, steht er schlagartig still; das reisst die Glieder um M⁻¹·b·v herum.",
+        "riccati": "Die Riccati-Gleichung wird durch Verdoppeln gelöst: Jeder Schritt verdoppelt den Planungshorizont, nach wenigen Dutzend steht P fest. Ob der Regelkreis stabil ist, sagt der Betrag seines grössten Eigenwerts:",
+        "gelfand": "Die Formel von Gelfand: Die Matrix wird dreissigmal quadriert und jedes Mal auf die Norm eins zurückgeführt. Ist ρ kleiner als eins, klingt im linearen Modell jeder kleine Stoss ab.",
+        "paths": "Die Bahnen zum Aufschwingen werden einmal im Voraus gerechnet. Die 2.0 oder 2.5 s werden in 16 Stücke geschnitten, und der Anfang jedes Stücks wird zur weiteren Unbekannten (Mehrfachschiessen). Das Verfahren von Gauss und Newton mit der Dämpfung von Levenberg und Marquardt löst nach den Koeffizienten und den Stücken, zuerst mit einem kleinen Gewicht auf den Koeffizienten, das eine sanfte Bahn wählt. Es beginnt mit Winkeln, die gerade von hängend nach aufrecht laufen, und ohne Beschleunigung.",
+        "map": "Die Karte ebenso: Bei 15 Abtastraten wird die Verzögerung halbiert, bis der Stupser gerade noch aufgefangen wird; jedes Urteil ist ein Lauf von 5 s. Das Urteil für Ihre Einstellung rechnet der Browser selbst."
+      },
+      "trick": {
+        "intro": "Derselbe Stupser kostet den Wagen mit jedem Glied mehr. Die Beschleunigung, die der Regler nach dem Stupser befiehlt, bei 100 Hz und 10 ms Verzögerung:",
+        "accel": "Beschleunigung des Wagens",
+        "time": "Zeit nach dem Stupser",
+        "caption": "Ein Stoss von 0.005 N·s auf das oberste Gewicht: So schnell wie 5 cm/s würde ein freies Gewicht von 100 g.",
+        "why": "Ein Glied fängt der Wagen mit 4.1 m/s² und 1.9 cm Schiene auf, zwei mit 14.7 m/s² und 5.2 cm, drei nur noch mit den vollen 20 m/s² des Antriebs und 15.8 cm. Mehr hat der Antrieb nicht. Darum verträgt ein Glied bei 100 Hz eine Fünftelsekunde Verzögerung, zwei vertragen 120 ms, drei nur 10 ms. Ohne Verzögerung genügen einem Glied 2 Messungen pro Sekunde, zweien 5.1, dreien 22.5."
+      }
+    },
+    "checks": {
+      "cases": {
+        "cartpole": {
+          "pole": {
+            "title": "Ein Glied fällt mit √(g/l)",
+            "setting": "Ein Glied, 20 cm lang, senkrecht auf dem Wagen.",
+            "reads": "Nahe der Senkrechten wird θ̈ = (g/l)·sin θ zu θ̈ = (g/l)·θ. Die Lösung wächst wie e^(λt) mit λ = √(9.80665/0.2) = 7.0024 pro Sekunde.",
+            "why": "Prüft die Gleichung eines Glieds und die Eigenwerte der Rechnung: Die Seite trifft die Formel auf das letzte Bit.",
+            "step": "Wikipedia schreibt das stehende Pendel als θ̈ = (g/ℓ)·sin θ. Für kleine Winkel ist sin θ ≈ θ, und θ = e^(λt) eingesetzt gibt λ² = g/ℓ."
+          },
+          "double": {
+            "title": "Zwei Glieder fallen schneller",
+            "setting": "Zwei gleiche Glieder, je 20 cm und 100 g, senkrecht auf dem Wagen.",
+            "reads": "Das hängende Doppelpendel mit gleichen Massen und Längen schwingt mit ω = ω₀·√(2 ∓ √2), ω₀² = g/L. Auf dem Kopf wird daraus λ = ω₀·√(2 + √2) = 12.9387 pro Sekunde für die schnellere Bewegung.",
+            "why": "Prüft die gekoppelten Gleichungen zweier Glieder und ihre Massenmatrix: Die Seite trifft die Formel auf das letzte Bit.",
+            "step": "Die Quelle rechnet das hängende Doppelpendel. Auf dem Kopf zieht die Schwerkraft die Winkel weg statt zurück: g wird zu −g, und aus ω² wird −λ²."
+          },
+          "hold": {
+            "title": "Ein Abtastschritt, gehalten",
+            "setting": "Ein Glied; der Regler misst 10-mal pro Sekunde, ohne Verzögerung.",
+            "reads": "Über einen Schritt T = 0.1 s wird aus der Neigung θ der Faktor Φ_θθ = cosh(√(g/l)·T) = cosh(0.70024) = 1.2553.",
+            "why": "Prüft die Matrix-Exponentialfunktion, aus der Φ und Γ kommen: Die Seite trifft die geschlossene Form auf 3 · 10⁻¹⁵.",
+            "step": "Für ein Glied gilt θ̇ = ω und ω̇ = (g/l)·θ. Die Reihe von e^(AT) dieses Teils summiert sich zu cosh(λT), sinh(λT)/λ, λ·sinh(λT) und cosh(λT) mit λ = √(g/l)."
+          },
+          "riccati": {
+            "title": "Die Verstärkung, von Hand wiederholt",
+            "setting": "Ein Glied; der Regler misst 100-mal pro Sekunde, ohne Verzögerung.",
+            "reads": "Die Riccati-Gleichung, 2000-mal wiederholt ab P = Q, mit A und B aus einer eigenen Reihe der Exponentialfunktion, gibt für die Neigung F_θ = −118.68 m/s² pro rad. Neigt sich das Glied um 0.01 rad, fährt der Wagen mit 1.19 m/s² darunter.",
+            "why": "Prüft das Verdoppeln, mit dem die Seite die Gleichung löst: Seite und Rechnung von Hand stimmen auf 10⁻¹⁴ überein.",
+            "step": "Die Quelle schreibt die Gleichung als Differenz. So wiederholt, verliert die Rechnung nach etwa 600 Schritten den Anteil des Wagens an P im Runden und endet bei einer Lösung, die den Wagen nicht hält. Darum wird sie mit F eingesetzt wiederholt, P ← (A − BF)ᵀP(A − BF) + FᵀRF + Q; das ist dieselbe Gleichung. Der Winkel bei Wikipedia zählt in die andere Richtung, daher das Vorzeichen von ẍ."
+          },
+          "energy": {
+            "title": "Die Energie wächst, wie Åström und Furuta rechnen",
+            "setting": "Ein Glied beim Aufschwingen, 2.5 rad aus der Senkrechten und mit 4 rad/s; der Wagen ruht in der Mitte.",
+            "reads": "E − E₀ = m·g·l·(½·(θ̇/ω₀)² + cos θ − 1) = −0.3213 J. Das Gesetz kappt bei 8 m/s² und gibt mit dem Vorzeichen von θ̇·cos θ den Befehl u = 8 m/s². Die Energie ändert sich dann mit −m·u·l·θ̇·cos θ = 0.5127 W.",
+            "why": "Prüft das Gesetz zum Aufschwingen und dass die Gleichungen der Seite die Energie so ändern, wie die Quelle sagt: auf 2 · 10⁻⁹, so genau, wie eine Differenz über ±10 µs reicht."
+          },
+          "swing": {
+            "title": "Die Bahnen kommen oben an",
+            "setting": "Drei Glieder hängen in der Mitte; der Regler schwingt sie auf.",
+            "reads": "Die gespeicherten Bahnen, aus hängender Ruhe neu gerechnet in Schritten von 1 ms, setzen zwei und drei Glieder aufrecht ab: Der grösste Winkel aus der Senkrechten am Ende ist kleiner als 10⁻⁵°.",
+            "why": "Prüft, dass die Randbedingungen wirklich erfüllt sind und die Bahnen zu den Gleichungen der Seite passen: hängend in Ruhe am Anfang, aufrecht in Ruhe am Ende, der Wagen wieder in Ruhe in der Mitte.",
+            "step": "Glück, Eder und Kugi schreiben die Randbedingungen für drei Glieder: η(0) = [π π π], η̇(0) = 0, η(T) = [0 0 0], η̇(T) = 0, der Wagen am Anfang und am Ende in Ruhe bei null. Für zwei Glieder gelten dieselben mit zwei Winkeln; die Arbeit von Graichen und Kollegen (2007) dazu war nicht zugänglich, Käpernick und Graichen beschreiben sie."
+          }
+        }
+      },
+      "symbols": {
+        "cp_theta": "Neigung aus der Senkrechten",
+        "cp_l": "Länge eines Glieds, 0.2",
+        "cp_lambda": "Wachstumsrate der Neigung",
+        "cp_omega": "Eigenfrequenzen des hängenden Doppelpendels",
+        "cp_omega0": "Eigenfrequenz eines Glieds, √(g/L)",
+        "cp_ad": "Die Gleichungen über einen gehaltenen Schritt",
+        "cp_a": "Die linearen Gleichungen nahe der Senkrechten",
+        "cp_t": "Abtastschritt, 0.1",
+        "cp_ab": "Die Gleichungen über einen Abtastschritt",
+        "cp_qr": "Gewichte nach Bryson",
+        "cp_p": "Lösung der Riccati-Gleichung",
+        "cp_f": "Verstärkung; ihr Eintrag für die Neigung",
+        "cp_e": "Energie des Glieds, Energie oben",
+        "cp_u": "Beschleunigung des Wagens",
+        "cp_m": "Masse des Gewichts, 0.1",
+        "cp_theta_rate": "Winkel aus der Senkrechten und seine Geschwindigkeit",
+        "cp_k": "Verstärkung des Energiegesetzes",
+        "cp_eta": "Winkel der drei Glieder",
+        "cp_y": "Platz des Wagens",
+        "cp_transition": "Dauer des Aufschwingens"
+      }
+    }
+  }
+}

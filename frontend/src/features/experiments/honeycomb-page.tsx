@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/honeycomb";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HoneycombComputed, HoneycombModel, HoneycombTrick } from "./honeycomb-sections";
 import { BottomView, CombView, WallBars } from "./honeycomb-views";
@@ -92,6 +93,7 @@ export function HoneycombPage() {
   return (
     <ExhibitFrame
       exhibit="honeycomb"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.honeycomb.at.comb")}</p>

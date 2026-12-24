@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "ammonia": {
+      "at": {
+        "air": "El aire es sobre todo nitrógeno, y las plantas necesitan nitrógeno para crecer. Pero la mayoría no puede tomarlo directamente del aire. Antes tiene que unirse con hidrógeno y formar amoníaco, la materia prima de los abonos nitrogenados.",
+        "play": "Aquí una mezcla de los dos gases pasa sobre hierro caliente. Ajuste la temperatura, la presión y el tiempo, y busque la temperatura con la que al final hay más amoníaco.",
+        "real": "Fritz Haber mostró en 1909 que funciona. Desde 1913, una fábrica de Oppau, en Alemania, produjo así amoníaco a gran escala. El proceso se usa todavía, a unos 400 a 500 °C."
+      },
+      "view_gas": "32 porciones de gas sobre el hierro, algunas ya amoníaco; debajo, con qué rapidez se forma y se deshace",
+      "view_warmth": "La proporción de amoníaco según la temperatura: el máximo posible y tras el hierro",
+      "view_times": "La proporción de amoníaco según la temperatura a 200 atm, tras tres tiempos distintos",
+      "view_measured": "La proporción máxima de amoníaco según la presión a cuatro temperaturas, calculada y medida",
+      "scene": {
+        "time": "{{s}} de {{all}} s sobre el hierro",
+        "share": "amoníaco: {{share}} %",
+        "made": "se forma",
+        "apart": "se deshace"
+      },
+      "chart": {
+        "axis_share": "amoníaco (%)",
+        "axis_warmth": "temperatura (°C)",
+        "axis_pressure": "presión (atm)",
+        "most": "máximo posible",
+        "after": "tras {{s}} s",
+        "hill": "{{s}} s: mejor {{c}} °C",
+        "caption": "Con su presión y su tiempo. Discontinua: el máximo de amoníaco que puede haber. En color: lo que hay tras el hierro. El punto es su temperatura."
+      },
+      "play": {
+        "title": "Caliente, comprimido y sobre hierro",
+        "hint": "Cambie la temperatura y fíjese en cuánto amoníaco hay al final. En la imagen cada paso dura ocho segundos, dure lo que dure en realidad.",
+        "best": "Mejor temperatura",
+        "celsius": "Temperatura T",
+        "celsius_hint": "Del hierro y del gas. El calor lo acelera todo: la formación y la descomposición.",
+        "atm": "Presión P",
+        "atm_hint": "1 atm es la presión del aire a nivel del mar. La segunda marca: 200 atm, más o menos la de las fábricas de 1920, según Haber.",
+        "contact": "Tiempo sobre el hierro τ",
+        "contact_hint": "Con 1 s, cada litro de hierro recibe un litro de gas por segundo, medido a 0 °C y 1 atm. El doble de hierro da el doble de tiempo.",
+        "caption": "Cada casilla es 1/32 del gas: un N₂ y tres H₂, o, sobre color, dos NH₃. Cuántas casillas son amoníaco lo calcula el modelo; cuáles son y cada cuánto cambian lo elige la imagen. Barras: tanto se deshace mientras se forma la longitud entera.",
+        "share_tile": "Amoníaco al final",
+        "most_tile": "Máximo posible",
+        "turned_tile": "Gas transformado",
+        "rounds_tile": "Vueltas",
+        "rounds_note": "hasta transformar el 98 %",
+        "status": {
+          "cold": "Demasiado frío: el tiempo solo alcanza para un {{share}} % de amoníaco; sería posible un {{most}} %. Con más calor habría más al final.",
+          "best": "Difícil de mejorar: {{share}} % de amoníaco, de un máximo de {{most}} %. Con esta presión y este tiempo ninguna otra temperatura da más, o solo un poco.",
+          "hot": "Demasiado caliente: aquí no puede haber más de un {{most}} % de amoníaco, y hay un {{share}} %. Con menos calor habría más al final."
+        }
+      },
+      "model": {
+        "intro": "En el modelo, una parte de nitrógeno y tres de hidrógeno pasan sobre hierro caliente. Ocurren dos cosas a la vez: se forma amoníaco y se deshace amoníaco.",
+        "scheme": "De un nitrógeno y tres hidrógenos salen dos amoníacos, y de dos amoníacos vuelven a salir las cuatro moléculas del principio.",
+        "balance": "En algún momento se deshace tanto como se forma: es el equilibrio. Allí las tres presiones parciales guardan una relación fija K. Para una mezcla de una a tres, de ella se obtiene la proporción z de amoníaco.",
+        "pressure": "A la derecha está la presión P: cuanto más alta, más amoníaco. Porque de cuatro moléculas salen dos, y dos ocupan menos sitio. A 450 °C, el modelo da como máximo un 2,1 % a 10 atm, un 16,4 % a 100 atm y un 69,7 % a 1000 atm.",
+        "heat": "Es la ecuación de van ’t Hoff. Al formarse amoníaco se libera calor; por eso ΔH es negativa, y K baja cuando sube la temperatura. Es el precio del calor.",
+        "heat_numbers": "A 450 °C, en el modelo se liberan 52 kJ por mol de amoníaco, que son 17 g. A 200 atm puede haber como máximo un 66,7 % de amoníaco a 300 °C, un 18,8 % a 500 °C y un 4,4 % a 700 °C.",
+        "rate": "Así de rápido va, según Temkin y Pyzhev (1939). La primera parte es la formación, la segunda la descomposición; ambas crecen con el calor. Cuanto más amoníaco hay ya, más despacio sigue.",
+        "iron": "El hierro acelera ambas cosas. Cambia cuándo se llega al equilibrio, no dónde está.",
+        "rounds": "El gas que aún no ha reaccionado vuelve a pasar sobre el hierro. Si cada paso transforma la proporción X, tras n vueltas queda (1 − X)ⁿ. La página cuenta hasta que queda como máximo un 2 %.",
+        "rounds_numbers": "A 493 °C, 200 atm y 0,2 s, un paso transforma el 29 % del gas, lo que da 12 vueltas. Para plantas reales, el profesor de química Jim Clark da alrededor de un 15 % por paso y un 98 % en total. Según esta fórmula serían 25 vueltas."
+      },
+      "computed": {
+        "constant": "Así calcula la página K: con la ecuación de Gillespie y Beattie (1930), tal como la imprimen Månsson y Andresen. La última parte crece con la presión, pues los gases muy comprimidos ya no se comportan como ideales.",
+        "measured_caption": "Puntos: mediciones de Larson y Dodge, publicadas en 1923 y 1924. Líneas: calculadas. En la presión, cada paso igual hacia la derecha la multiplica por lo mismo.",
+        "measured": "Las 20 mediciones de la imagen se apartan de las líneas 0,2 puntos porcentuales en promedio (media cuadrática), como máximo 0,5. La comparación no es del todo independiente: la ecuación procede de un trabajo sobre mediciones de este tipo. A 427 °C y 1 atm da un 0,285 % de amoníaco; de las tablas actuales del NIST resulta un 0,306 %.",
+        "haber": "En su conferencia Nobel de 1920, Fritz Haber dio un 36,3 % para 400 °C y 200 atm; la página da un 38,8 %. Los números de su tabla siguen, a cada temperatura, una sola K para todas las presiones, como en los gases ideales.",
+        "time": "El tiempo τ hasta que se ha transformado la proporción X: cada pequeño paso dura más cuanto más despacio va allí. La página suma los pasos y luego lee hasta dónde ha llegado el gas en su tiempo.",
+        "iron": "Lo incierto es sobre todo la velocidad, porque cada hierro es distinto. La página toma el primero de tres juegos de constantes que imprimen Månsson y Andresen; con los otros dos, la mejor temperatura a 200 atm y 0,2 s no sería 493 °C, sino 476 o 459 °C. Un libro de 1928 da, a 475 °C y 300 atm, alrededor de un 25 % de amoníaco tras 0,36 s y un 10 % tras 0,036 s. La página da un 26 y un 13 %. Según Månsson y Andresen, la ecuación se comprobó de 100 a 1000 atm; por debajo, la página la prolonga sin comprobar.",
+        "left_out": "Se omite: el calor que se libera (en el modelo el gas está igual de caliente en todas partes); otros gases como el argón y el metano; el amoníaco que se queda en el gas al recircular; y que el hierro se agota con el tiempo. Tampoco calcula la página sin hierro: según Jim Clark, entonces prácticamente no ocurre nada."
+      },
+      "sweet": {
+        "trick": "El calor ayuda y perjudica a la vez. Acelera la formación, pero aún más la descomposición. Si hace demasiado frío, el tiempo no alcanza. Si hace demasiado calor, la mayor parte se deshace enseguida. La mejor temperatura está en medio.",
+        "numbers": "Un ejemplo en el modelo, a 200 atm y 0,2 segundos. A 350 °C sería posible un 52,5 % de amoníaco, pero solo se llega a un 6,3 %. A 600 °C hay todo lo posible, pero es solo un 8,8 %. El máximo está a 493 °C: un 17,1 %; dónde está exactamente la mejor temperatura depende del hierro. Más presión, en cambio, da más amoníaco a cualquier temperatura. Por eso se comprime y se calienta el gas.",
+        "caption": "Todo a 200 atm. Discontinua: máximo posible. En color: tras 1, 0,2 y 0,05 segundos sobre el hierro; el punto es la mejor temperatura.",
+        "iron": "El hierro también ayuda. Cinco veces más hierro da al gas cinco veces más tiempo: entonces bastan 454 °C, y se llega a un 23,5 %. Un hierro que trabajara cinco veces más rápido haría lo mismo. Después se saca el amoníaco, y el resto del gas vuelve a pasar sobre el hierro, vuelta tras vuelta.",
+        "world": "Haber dijo en 1920 que el agricultor, en la buena tierra, convierte piedras en pan, y que la industria química acude en su ayuda. Hoy los abonos nitrogenados alimentan a cerca de la mitad de la humanidad, según una estimación incierta de Our World in Data. El proceso consume, según Wikipedia, entre el 1 y el 2 % de la energía del mundo. El mismo Fritz Haber convirtió el cloro en un arma en la Primera Guerra Mundial."
+      },
+      "symbols": {
+        "N2": "una molécula de nitrógeno",
+        "H2": "una molécula de hidrógeno",
+        "NH3": "una molécula de amoníaco",
+        "K": "constante de equilibrio; depende de la temperatura y, a alta presión, también algo de la presión",
+        "p": "presiones parciales del nitrógeno, el hidrógeno y el amoníaco: su parte de la presión total",
+        "z": "proporción de amoníaco entre todas las moléculas",
+        "P": "presión del gas",
+        "T": "temperatura sobre el cero absoluto",
+        "dH": "calor de reacción por mol de amoníaco, negativo porque se libera",
+        "R": "constante de los gases, 8,314",
+        "r": "velocidad de la reacción: nitrógeno transformado por segundo y metro cúbico de hierro",
+        "k": "con qué facilidad se forma y se deshace el amoníaco; ambas crecen con la temperatura",
+        "alpha": "un exponente fijo, aquí 0,75",
+        "X": "proporción transformada del nitrógeno y el hidrógeno",
+        "n": "número de vueltas",
+        "abc": "cinco números fijos del trabajo de 1930",
+        "g": "corrección para gases muy comprimidos; depende de la temperatura y de la mezcla",
+        "tau": "tiempo sobre el hierro: volumen de hierro entre volumen de gas por segundo, medido a 0 °C y 1 atm",
+        "n0": "moléculas en un metro cúbico del gas a 0 °C y 1 atm: 44,6 mol"
+      }
+    },
+    "checks": {
+      "cases": {
+        "ammonia": {
+          "haber": {
+            "title": "La tabla de Haber de 1920: 17,6 % a 500 °C y 200 atm",
+            "setting": "500 °C y 200 atm; se compara el máximo de amoníaco posible.",
+            "reads": "Haber, conferencia Nobel, tabla de los equilibrios: a 500 °C, un 0,129, 3,62, 10,4 y 17,6 % de amoníaco a 1, 30, 100 y 200 atm. En 1920 las fábricas trabajaban a unas 200 atm.",
+            "why": "Comprueba juntos la presión y el calor, donde trabajaban las primeras fábricas. La página da un 18,8 %, un 7 % más que Haber: sus columnas siguen una sola K para todas las presiones, como en los gases ideales. Se admite un 8 %."
+          },
+          "hundred": {
+            "title": "Medido: 16,36 % a 450 °C y 100 atm",
+            "setting": "450 °C y 100 atm; se compara el máximo de amoníaco posible.",
+            "reads": "El manual de Glasstone reproduce las mediciones de Larson y Dodge: a 723 K y 100 atm, un 16,36 % de amoníaco en el equilibrio.",
+            "why": "Comprueba la ecuación de K con una medición. La página da un 16,40 %. Las 20 mediciones de la imagen de esta página quedan dentro del 2 %, que es también lo admitido aquí."
+          },
+          "thousand": {
+            "title": "Medido: 69,4 % a 1000 atm",
+            "setting": "450 °C y 1000 atm; se compara el máximo de amoníaco posible.",
+            "reads": "La misma tabla en Glasstone: a 723 K y 1000 atm, un 69,4 % de amoníaco en el equilibrio.",
+            "why": "Comprueba que la presión ayuda, también con gases muy comprimidos que ya no son ideales. La página da un 69,7 %. Se admite un 2 %."
+          },
+          "tables": {
+            "title": "A la presión del aire, casi nada: 0,306 %",
+            "setting": "427 °C (700 K) y 1 atm; se compara el máximo de amoníaco posible.",
+            "reads": "NIST-JANAF, tabla del amoníaco: log K = −2,029 a 700 K, con presiones en bar. Para un gas ideal de una a tres, de ahí se obtiene la proporción z.",
+            "why": "Comprueba la ecuación de 1930 con tablas actuales independientes. La página da un 0,285 %, un 7 % menos. Se admite un 8 %."
+          },
+          "heat": {
+            "title": "Al formarse se liberan 52,6 kJ",
+            "setting": "427 °C (700 K) y 1 atm; se compara el calor por mol de amoníaco.",
+            "reads": "NIST-JANAF, tabla del amoníaco: calor de formación −52,618 kJ por mol a 700 K. El signo menos significa que se libera.",
+            "why": "Comprueba cuánto baja K con el calor: de esa pendiente, según van ’t Hoff, se obtiene el calor de reacción. La página da 52,1 kJ. Se admite un 2 %."
+          },
+          "flow": {
+            "title": "Hierro de 1928: alrededor de un 25 % tras 0,36 segundos",
+            "setting": "475 °C, 300 atm y 0,36 segundos sobre el hierro; se compara el amoníaco al final.",
+            "reads": "Ernst, «Fixation of Atmospheric Nitrogen»: a 300 atm y con 10 000 litros de gas por hora y litro de catalizador, el gas contenía después alrededor de un 25 % de amoníaco.",
+            "why": "Comprueba la velocidad. La página da un 26,4 %; se admite un 10 %, pues la fuente dice «alrededor». Con un paso diez veces más rápido, la fuente da un 10 % y la página un 13,0 %: ahí el modelo queda un 30 % por encima."
+          }
+        }
+      },
+      "symbols": {
+        "ammonia_z": "proporción de amoníaco en el equilibrio",
+        "ammonia_K": "constante de equilibrio para un mol de amoníaco",
+        "ammonia_P": "presión",
+        "ammonia_q": "magnitud auxiliar: K por la presión, con el factor de la mezcla",
+        "ammonia_dH": "calor por mol de amoníaco",
+        "ammonia_T": "temperatura, 700 K",
+        "ammonia_R": "constante de los gases, 8,314",
+        "ammonia_tau": "tiempo sobre el hierro"
+      }
+    }
+  }
+}

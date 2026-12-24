@@ -10,6 +10,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { sameBuild, settingNumber, useCheckSetting, useTakeCheckRequest, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/teacup";
 import { ExhibitFrame } from "./exhibit-frame";
 import { startsRunning, useRunning } from "./play";
 import { IconAction, RunPauseButton, SpeedToggle } from "./play-controls";
@@ -95,6 +96,7 @@ export function TeacupPage() {
   return (
     <ExhibitFrame
       exhibit="teacup"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.teacup.at.cylinder")}</p>

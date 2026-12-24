@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "bat": {
+      "at": {
+        "home": "Eine mondlose Sommernacht. Eine Fledermaus fliegt auf einen Falter zu, den sie nicht sehen kann, und schnappt ihn aus der Luft. Dabei ruft sie in einem fort, nur so hoch, dass Menschen es nicht hören.",
+        "code": "Jeder Ruf läuft zum Falter, und ein wenig davon kommt zurück. Je länger das Echo braucht, desto weiter ist der Falter weg: fast sechs Tausendstelsekunden je Meter. Kommt gar kein Echo zurück, das laut genug ist, weiss die Fledermaus nichts von ihm.",
+        "play": "Hier fliegt sie so langsam, dass Sie dem Schall zusehen können. Stellen Sie ein, wie hoch und wie laut sie ruft und wie gross das Insekt ist. Wer die Rufe hören möchte, schaltet den Ton ein: Er ist gleich stark verlangsamt wie das Bild."
+      },
+      "view_hunt": "Eine Fledermaus fliegt nach rechts auf einen Falter zu. Bögen zeigen ihre Rufe, Kreise die Echos, ein Balken darunter die Zeit seit dem letzten Ruf",
+      "view_rate": "Wie viele Rufe in der Sekunde die Fledermaus macht, über dem Abstand zum Insekt, und wie viele das Echo zuliesse",
+      "view_pitch": "Aus welcher Entfernung ein Insekt zu hören ist, über der Tonhöhe des Rufs, für drei Grössen",
+      "scene": {
+        "since": "seit dem letzten Ruf: {{ms}} ms",
+        "echo": "Echo"
+      },
+      "chart": {
+        "axis_rate": "Rufe je Sekunde",
+        "axis_distance": "Abstand (m)",
+        "limit": "Grenze des Echos",
+        "bat": "Fledermaus"
+      },
+      "pitch": {
+        "axis_range": "hörbar bis (m)",
+        "axis_pitch": "Tonhöhe des Rufs (kHz)",
+        "band": "Insektenjäger"
+      },
+      "play": {
+        "title": "Die Jagd in Zeitlupe",
+        "hint": "Der Balken unter dem Bild wächst, bis das Echo da ist. Er ist dann etwa so lang wie der Abstand im Bild: So misst die Fledermaus mit der Zeit den Weg. Wählen Sie die langsame Zeitlupe, um den Schall zu sehen, und die schnellere, um die ganze Jagd zu hören.",
+        "speed": "Zeitlupe",
+        "speed_of": "{{n}}-mal langsamer",
+        "sound_hint": "Die Rufe und ihre Echos, so verlangsamt wie das Bild und darum tief genug für unsere Ohren. Die Echos sind viel lauter gemacht, als sie wären.",
+        "distance": "Abstand am Anfang",
+        "approach": "Annäherung",
+        "approach_hint": "So schnell kommen sich die beiden näher.",
+        "pitch": "Tonhöhe des Rufs",
+        "pitch_hint": "Eine Welle ist dann {{wave}} mm lang. Menschen hören bis etwa 20 kHz.",
+        "prey": "Grösse des Insekts",
+        "prey_hint": "Hier ist das Insekt eine harte Kugel mit diesem Durchmesser.",
+        "level": "Lautstärke des Rufs",
+        "level_hint": "Schalldruckpegel 10 cm vor dem Maul.",
+        "caption_hunt": "Gelb der Ruf, blau das Echo; gestrichelt, wenn es zu leise ist. Abstände und Schall sind massstäblich, die Tiere nicht.",
+        "caption_rate": "Dick: So oft ruft die Fledermaus hier. Dünn: So oft könnte sie höchstens rufen, wenn jedes Echo vor dem nächsten Ruf zurück sein soll. Der Punkt ist der Abstand von jetzt.",
+        "delay_tile": "Laufzeit des Echos",
+        "echo_tile": "Pegel des Echos (hörbar ab {{least}} dB)",
+        "range_tile": "Zu hören ist das Insekt bis",
+        "rate_tile": "Rufe in der Sekunde",
+        "clear_tile": "Echos vor dem nächsten Ruf zurück bis",
+        "shift_tile": "Das Echo ist höher um",
+        "status": {
+          "quiet": "{{distance}} m: Das Echo ist zu leise. Erst unter {{range}} m hört die Fledermaus das Insekt; bis dahin ruft sie zehnmal in der Sekunde.",
+          "close": "{{distance}} m: Das Echo kommt nach {{delay}} ms zurück. Die Fledermaus ruft {{rate}}-mal in der Sekunde.",
+          "buzz": "{{distance}} m: Jetzt ruft die Fledermaus so schnell, wie sie kann, {{rate}}-mal in der Sekunde.",
+          "caught": "Gefangen, nach {{calls}} Rufen in {{time}} s.",
+          "missed": "Vorbeigeflogen: Kein Ruf brachte ein Echo zurück, das laut genug war."
+        }
+      },
+      "model": {
+        "intro": "Blind sind Fledermäuse nicht. Aber wo kein Licht ist, sehen auch sie nichts. Viele von ihnen machen sich darum ihr eigenes Signal: Sie rufen und werten das Echo aus. Vier Dinge sagt es ihnen hier: ob etwas da ist, wie weit, wie schnell es näher kommt und ob es flattert.",
+        "delay": "Wie weit? Der Schall legt in der Nachtluft 340 m in der Sekunde zurück, hin und zurück braucht er 5.9 ms je Meter. Die Fledermaus fliegt dem Echo dabei ein Stück entgegen, darum steht v mit unter dem Bruch.",
+        "fine": "Sie hört Zeiten sehr genau. In Versuchen unterschieden Fledermäuse zwei Ziele, die weniger als einen halben Millimeter verschieden weit weg waren. Das sind drei Millionstelsekunden.",
+        "level": "Ist etwas da? Nur wenn das Echo laut genug ist. Vom Pegel des Rufs geht zweimal ab, was der Weg kostet: Der Schall verteilt sich auf eine immer grössere Fläche, und die Luft verschluckt einen Teil.",
+        "fourth": "Von einem auf zwei Meter verliert das Echo 12 dB, weil es sich auf dem Hin- und auf dem Rückweg verdünnt, und noch einmal 2.8 dB an die Luft. Darum hilft Schreien nur wenig: Ein Ruf mit zehnfachem Schalldruck, 140 statt 120 dB, trägt in diesem Modell nur doppelt so weit, 6.0 statt 3.1 m. Gemessen hat man bei jagenden Fledermäusen im Mittel 114 bis 134 dB, zehn Zentimeter vor dem Maul. Bei einem lauten Rockkonzert sind es 115 bis 120 dB.",
+        "strength": "Wie viel ein Insekt zurückwirft, hängt von der Wellenlänge ab. Hier steht für das Insekt eine harte Kugel. Ist sie viel kleiner als die Welle, läuft der Schall fast ungestört um sie herum; bei doppelt so hohem Ton kommt dann 12 dB mehr zurück. Ist sie viel grösser, zählt nur noch ihre Grösse. Bei 45 kHz ist eine Welle 7.6 mm lang.",
+        "shift": "Wie schnell? Wer auf eine Wand zufliegt, hört sein Echo höher, als er gerufen hat. Bei 5 m/s und 45 kHz sind es 1.3 kHz, drei Prozent.",
+        "horseshoe": "Die Grosse Hufeisennase macht daraus eine Kunst. Ihr Ohr hört Töne um 83 kHz besonders fein, und im Flug ruft sie so viel tiefer, dass die Echos genau dort ankommen; bei 5 m/s sind das 2.4 kHz. Versuche mit ihrer japanischen Verwandten zeigten 2026: Sie richtet sich dabei nach den Wänden und nicht nach dem Falter. Höher als deren Echos kommt dann nichts zurück, ausser wenn die Flügel eines Falters schlagen: Sie machen das Echo für einen Augenblick höher. So verrät er sich.",
+        "moth": "Viele Falter hören den Ruf. Er muss zu ihnen nur einen Weg zurücklegen, das Echo zwei. Mit einem Ohr, das ab 54 dB hört, bemerkt ein Falter von 10 mm diese Fledermaus aus rund 16 m, sie ihn erst aus 3.1 m. In diesem Modell nützt ihm das nichts, er bleibt, wo er ist.",
+        "real": "Wirkliche Jagden sind verwickelter. Der Ruf der meisten Insektenjäger ist kein einzelner Ton, seine Tonhöhe fällt rasch ab. Aus der Nähe rufen sie leiser, und ihr Ohr hört gleich nach dem eigenen Ruf schlechter. Die Richtung hören sie mit zwei Ohren, zwischen Blättern hallt es von überall, und ein flatternder Flügel wirft bald mehr, bald weniger zurück als eine Kugel. Jagende Zwergfledermäuse sah man erst auf ein bis zwei Meter reagieren, also später, als dieses Modell sie hören lässt."
+      },
+      "computed": {
+        "order": "Für einen Abstand folgen alle Zahlen direkt aus Formeln, eine Differentialgleichung gibt es nicht. Die Jagd ist eine Liste von Rufen: Aus dem Abstand beim einen Ruf ergibt sich die Pause, aus der Pause der Abstand beim nächsten, bis das Insekt in Reichweite ist, 10 cm vor dem Maul.",
+        "pause": "Solange die Fledermaus nichts hört, ruft sie alle 100 ms. Danach wartet sie drei Laufzeiten des Echos, aber nie weniger als 1/170 s.",
+        "rule": "Der Faktor drei ist unsere Annahme. Er ist so gewählt, dass die Zahlen zu Messungen passen: 20 bis 80 Rufe in der Sekunde bei der Annäherung und am Ende etwa 170. Dieses Ende nennt die Forschung «buzz», Summen.",
+        "air": "Wie viel die Luft verschluckt, sagt die Norm ISO 9613-1, hier für 15 °C und 80 % Luftfeuchte. Bei einer Stimme von 1 kHz ist es weniger als ein Hundertstel Dezibel je Meter, bei 45 kHz sind es 1.4 dB, bei 100 kHz 3.3 dB. Hörbar ist ein Echo ab 20 dB, mit etwas Reserve für den Lärm des eigenen Flugs.",
+        "left_out": "Weggelassen sind die Richtung, die Bedenkzeit, Echos von Blättern und Boden, die Flucht des Falters und dass echte Insekten keine Kugeln sind. Der Übergang zwischen kleiner und grosser Kugel ist eine glatte Kurve; bei einer wirklichen Kugel schwankt er um einige Dezibel."
+      },
+      "sweet": {
+        "time": "Der Trick der Fledermaus: Sie misst Zeit statt Weg. Und je näher sie kommt, desto schneller ist das Echo zurück, desto öfter kann sie also fragen, gerade dann, wenn es darauf ankommt. In diesem Modell wartet sie nach jedem Ruf drei Laufzeiten des Echos. Näher als etwa 34 cm müsste sie dafür mehr als 170-mal in der Sekunde rufen, und so schnell ist ihr Kehlkopf nicht.",
+        "pitch": "Dazu braucht sie den richtigen Ton. Tiefe Töne laufen um eine Mücke herum, als wäre sie nicht da. Sehr hohe Töne prallen gut ab, aber die Luft verschluckt sie unterwegs. Dazwischen liegt für jede Grösse ein bester Ton.",
+        "caption": "Aus dieser Entfernung ist ein Insekt bei einem Ruf von 120 dB zu hören, in diesem Modell. Das Band: Dort rufen die meisten Fledermäuse, die Insekten in der Luft jagen, 20 bis 60 kHz.",
+        "best": "Für ein Insekt von 3 mm liegt der beste Ton bei etwa 33 kHz, und selbst dann ist es nur auf 2.0 m zu hören. Bei 4 kHz, noch im Bereich unserer Ohren, wäre es nicht einmal ein halber Meter, bei 150 kHz 1.3 m.",
+        "large": "Für ein Insekt von 10 mm wären 12 bis 13 kHz noch besser, dann reicht der Ruf 4.3 m weit. Trotzdem rufen die meisten höher. Das Modell zählt nur die Reichweite; hohe Töne zeigen auch feinere Einzelheiten und fallen den Insekten weniger auf."
+      },
+      "symbols": {
+        "t": "Zeit vom Ruf bis zum Echo, in Sekunden",
+        "d": "Abstand zum Insekt beim Ruf, in Metern",
+        "c": "Schallgeschwindigkeit, 340 m/s bei 15 °C",
+        "v": "Geschwindigkeit der Annäherung, in m/s",
+        "L": "Pegel des Echos bei der Fledermaus, in dB",
+        "L0": "Pegel des Rufs 10 cm vor dem Maul, in dB",
+        "S": "Zielstärke: so viel lauter oder leiser als der ankommende Schall ist das Echo 10 cm vor dem Insekt, in dB",
+        "d0": "Bezugsabstand, 0.1 m",
+        "alpha": "was die Luft je Meter verschluckt, in dB/m",
+        "a": "Radius der Kugel, in Metern",
+        "x": "5/3·(2πa/λ)², klein für kleine Kugeln, gross für grosse",
+        "lambda": "Wellenlänge des Rufs, in Metern",
+        "fe": "Tonhöhe des Echos, in kHz",
+        "f": "Tonhöhe des Rufs, in kHz",
+        "T": "Zeit von einem Ruf zum nächsten, in Sekunden"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bat": {
+          "near": {
+            "title": "85 cm, 5 ms",
+            "setting": "Insekt in 0.85 m, Annäherung 1 m/s.",
+            "reads": "Wer alle 5 ms ruft, hört nur Echos aus höchstens 85 cm rechtzeitig. Umgekehrt braucht ein Echo aus 85 cm also 5 ms.",
+            "why": "Prüft die Laufzeit hin und zurück. Die Fledermaus der Quelle steht still, unsere fliegt mit 1 m/s; das macht 0.3 % aus."
+          },
+          "pause": {
+            "title": "Die Pause beim Suchen",
+            "setting": "Insekt in 6 m, zu weit weg. Die Fledermaus ruft alle 100 ms.",
+            "reads": "In 100 ms legt der Schall rund 34 m zurück, die Fledermaus hört also Echos aus höchstens 17 m, bevor sie wieder ruft.",
+            "why": "Prüft die Pause zwischen zwei Rufen beim Suchen und wie weit sie reicht. Erlaubt ist ein halber von 34 Metern."
+          },
+          "range": {
+            "title": "Ein kleiner Falter in Panama",
+            "setting": "Ruf mit 32 kHz und 123.4 dB; Kugel von 40 mm, die −20 dB zurückwirft.",
+            "reads": "Surlykke und Kalko 2008 berechnen aus gemessenen Rufen, wie weit neun Arten Beute hören. Für Lasiurus ega und einen kleinen Falter: 7 m.",
+            "why": "Prüft Lautstärke, Ausbreitung und Luft zusammen. Dort war es 28 °C warm und feucht, und die Luft verschluckt bei diesem Ton ein Drittel weniger als hier; darum sind es hier 6.3 m. Erlaubt ist ein Meter."
+          },
+          "shift": {
+            "title": "Die Hufeisennase ruft tiefer",
+            "setting": "Ruf mit 28.5 kHz, Annäherung 3.8 m/s.",
+            "reads": "Schoeppler und andere 2023: Damit die Echos bei ihrem besten Ton ankommen, ruft eine Hufeisennase bei 3.8 m/s um 625 Hz tiefer.",
+            "why": "Prüft den Dopplereffekt an einem lebenden Tier. Hier kommt das Echo um 644 Hz höher zurück. Erlaubt sind 5 %."
+          },
+          "ball": {
+            "title": "Eine Kugel, viel grösser als die Welle",
+            "setting": "Ruf mit 100 kHz, die Welle ist 3.4 mm lang; Kugel von 40 mm.",
+            "reads": "Eine Kugel mit Radius a, gross gegen die Wellenlänge, hat in einem Meter Abstand die Zielstärke 10·log₁₀(a²/4).",
+            "step": "Hier zählt das Echo in 10 cm statt in 1 m Abstand. So nah ist der Schalldruck zehnmal so gross, das sind 20 dB mehr: −40 + 20 = −20 dB.",
+            "why": "Prüft, was das Insekt zurückwirft, dort, wo die Welle keine Rolle mehr spielt."
+          },
+          "echo": {
+            "title": "Der Pegel des Echos, von Hand",
+            "setting": "Ruf mit 100 kHz und 130 dB, Kugel von 40 mm in 2.5 m.",
+            "reads": "Surlykke und Kalko nennen die Grössen der Sonargleichung, die Norm ISO 9613-1 das, was die Luft verschluckt.",
+            "step": "130 dB − 20 dB für die Kugel − 2·28.0 dB, weil sich der Schall von 0.1 auf 2.5 m verteilt, − 2·8.0 dB für 2.4 m Luft mit 3.35 dB je Meter. Es bleiben 38.0 dB.",
+            "why": "Prüft die ganze Gleichung bei einem Ton, den die Luft stark verschluckt."
+          }
+        }
+      },
+      "symbols": {
+        "bat_t": "Zeit vom Ruf bis zum Echo",
+        "bat_d": "Abstand zum Insekt",
+        "bat_c": "Schallgeschwindigkeit, 340 m/s",
+        "bat_dP": "Abstand, aus dem ein Echo vor dem nächsten Ruf zurück ist",
+        "bat_T": "Zeit von einem Ruf zum nächsten",
+        "bat_L": "Pegel des Echos",
+        "bat_L0": "Pegel des Rufs, 10 cm vor dem Maul",
+        "bat_S": "Zielstärke, 10 cm vor dem Insekt",
+        "bat_V": "Verlust auf einem Weg der Länge d",
+        "bat_Lmin": "leisestes hörbares Echo, 20 dB",
+        "bat_df": "um so viel ist das Echo höher als der Ruf",
+        "bat_a": "Radius der Kugel, 0.02 m",
+        "bat_d0": "Bezugsabstand, 0.1 m",
+        "bat_alpha": "was die Luft je Meter verschluckt"
+      }
+    }
+  }
+}

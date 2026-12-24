@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "bubbles": {
+      "at": {
+        "column": "Un’alta colonna di vetro è piena di olio di silicone trasparente e molto denso. In fondo, un ugello lascia salire bolle d’aria nell’olio.",
+        "slow": "Le bolle salgono così lente che si possono seguire con lo sguardo, e restano quasi perfettamente rotonde.",
+        "second": "Mandate una seconda bolla dietro la prima. Se la seconda è più grande, raggiunge la prima, e le due diventano una sola bolla. Perché la più grande è più veloce?"
+      },
+      "view_scene": "La colonna d’olio con le due bolle e, accanto, la loro altezza nel tempo",
+      "view_trick": "Quanto veloce sale una bolla, secondo il suo diametro",
+      "play": {
+        "title": "Far salire due bolle",
+        "hint": "Regolate l’olio e le due bolle; le bolle salgono da sole. «Stessa grandezza» rende la seconda bolla grande come la prima, «Seconda grande il doppio» grande il doppio. Il ritmo fa scorrere il tempo più in fretta.",
+        "equal": "Stessa grandezza",
+        "double": "Seconda grande il doppio",
+        "surface": "Superficie delle bolle",
+        "surface_clean": "Pulita",
+        "surface_rigid": "Rigida",
+        "viscosity": "Densità dell’olio",
+        "viscosity_hint": "La viscosità cinematica dell’olio di silicone; 1 mm²/s è 1 cSt, l’unità sull’etichetta. Un olio dieci volte più denso, bolle dieci volte più lente. I segni: 1000 mm²/s come in questa pagina e 10 000 mm²/s.",
+        "first": "Prima bolla, diametro",
+        "first_hint": "Quanto è grande la bolla che sale per prima. Il segno: 4 mm come in questa pagina.",
+        "second": "Seconda bolla, diametro",
+        "second_hint": "Quanto è grande la bolla che sale dopo. I segni: 4 mm, grande come la prima, e 6 mm come in questa pagina.",
+        "delay": "Seconda bolla dopo",
+        "delay_hint": "Quanti secondi dopo la prima la seconda bolla lascia l’ugello. Il segno: 10 s come in questa pagina.",
+        "caption": "A sinistra la colonna, 1 m dall’ugello alla superficie, con le altezze in cm; le bolle sono disegnate {{times}} volte più grandi. La seconda aspetta all’ugello, tratteggiata, finché parte. A destra l’altezza di ogni bolla nel tempo; dal punto in poi le due salgono come una sola bolla.",
+        "first_tile": "Prima bolla",
+        "second_tile": "Seconda bolla",
+        "ratio": "Seconda più veloce",
+        "catch_tile": "Raggiunta dopo",
+        "height_tile": "Raggiunta a",
+        "never": "non nella colonna",
+        "re": "Numero di Reynolds della più grande",
+        "flat": "Più larga che alta",
+        "slower": "Più lenta con l’inerzia",
+        "clean_only": "solo per bolle pulite",
+        "tau": "Tempo di avvio τ",
+        "status": {
+          "caught": "La seconda bolla sale {{ratio}} volte più veloce e raggiunge la prima dopo {{t}} s, {{h}} cm sopra l’ugello. Insieme salgono come una bolla di {{d}} mm a {{v}} mm/s.",
+          "at_once": "La seconda bolla tocca la prima già all’ugello: le due diventano subito una bolla di {{d}} mm, che sale a {{v}} mm/s.",
+          "too_late": "La seconda bolla sale {{ratio}} volte più veloce, ma la prima raggiunge la superficie prima di essere raggiunta: allora sono ancora a {{gap}} cm di distanza.",
+          "equal": "Bolle della stessa grandezza salgono altrettanto veloci, entrambe a {{v}} mm/s: la distanza tra loro resta di {{gap}} cm finché la prima arriva in cima.",
+          "behind": "La seconda bolla è più piccola e sale solo {{ratio}} volte più veloce: resta indietro, e quando la prima arriva in cima sono a {{gap}} cm di distanza."
+        }
+      },
+      "chart": {
+        "axis_t": "tempo ({{unit}})",
+        "axis_h": "altezza (cm)",
+        "caught": "raggiunta"
+      },
+      "trick": {
+        "caption": "Quanto veloce sale una bolla nell’olio di questa pagina, secondo il suo diametro: pulita (linea continua) e con superficie rigida (tratteggiata). Sono due parabole: il doppio del diametro, il quadruplo della velocità. I punti sono le due bolle.",
+        "axis_d": "diametro (mm)",
+        "axis_v": "mm/s",
+        "rigid": "rigida",
+        "clean": "pulita",
+        "dot": "{{n}}: {{v}} mm/s"
+      },
+      "model": {
+        "intro": "Una bolla sale perché l’olio che sposta pesa più dell’aria che contiene. L’olio la frena tanto più quanto più veloce sale. Dopo un istante spinta e attrito si equilibrano, e la bolla sale in modo uniforme.",
+        "balance": "Spinta uguale ad attrito: la spinta cresce con il volume della bolla, con R³; l’attrito nell’olio denso solo con il suo raggio R e la sua velocità u. Per una sfera a superficie rigida k = 6 (Stokes), per una bolla pulita k = 4.",
+        "hadamard": "Hadamard e Rybczynski (1911): ecco quanto veloce sale una sfera di gas o di liquido in un altro liquido. Poiché la viscosità dell’aria è oltre cinquantamila volte più piccola di quella dell’olio, resta in pratica g·R²/(3ν): la velocità cresce con il quadrato della grandezza.",
+        "hadamard_numbers": "Nell’olio di questa pagina, 1000 mm²/s e 970 kg/m³, una bolla di 4 mm sale a 13,1 mm/s, una di 6 mm a 29,4 mm/s: grande 1,5 volte, veloce 2,25 volte. L’aria nella bolla, 1,18 kg/m³, toglie alla spinta solo lo 0,12 %.",
+        "surface": "Quale superficie? Lungo la pelle di una bolla pulita l’olio scivola, l’aria dentro circola con esso e l’attrito è minore. Nell’acqua, semplici tracce di sapone o di sporco si raccolgono sulle bolle piccole e ne irrigidiscono la pelle; allora salgono come sfere solide. L’olio di silicone è apolare: Takemura, Magnaudet e Dimitrakopoulos (2009) non trovarono traccia di contaminazione nei loro esperimenti con olio di silicone, e l’attrito corrispondeva a bolle pulite. Perciò le bolle di questa pagina sono pulite.",
+        "stokes": "Stokes (1851): una sfera a superficie rigida sale solo a due terzi di questa velocità.",
+        "stokes_numbers": "Con superficie rigida, la bolla di 4 mm salirebbe a 8,7 mm/s invece che a 13,1 mm/s.",
+        "catch_intro": "Le due bolle lasciano lo stesso ugello, la seconda Δt più tardi, e ognuna sale alla propria velocità. La seconda tocca la prima quando la distanza tra i loro centri si è ridotta alla somma dei raggi; allora diventano una bolla con il volume di entrambe.",
+        "catch": "Le altezze sono rette nel tempo; dove la seconda si avvicina alla prima fino ai raggi, l’ha raggiunta. La nuova bolla ha il volume di entrambe, da cui d³ = d₁³ + d₂³.",
+        "catch_numbers": "In questa pagina la prima bolla è a 130,6 mm di altezza quando parte la seconda; tra le loro superfici ci sono 125,6 mm. La seconda recupera 16,3 mm/s e tocca la prima 7,7 s dopo, 17,7 s dopo la partenza della prima, 22,7 cm sopra l’ugello. La nuova bolla di 6,5 mm sale a 34,9 mm/s e arriva in cima dopo 39,8 s; la prima da sola avrebbe impiegato 76,6 s.",
+        "equal": "Bolle della stessa grandezza sono altrettanto veloci e non si raggiungono mai. Nel flusso strisciante ciò vale anche tenendo conto dell’olio che ogni bolla trascina e che porta con sé l’altra: due sfere uguali mantengono la loro distanza (Stimson e Jeffery, 1926). È dunque la grandezza che fa recuperare la seconda bolla. Con un po’ di inerzia non è più del tutto così: Steinberger, Pruppacher e Neiburger (1968) lasciarono cadere due sfere uguali una dietro l’altra, a numeri di Reynolds da 0,06 a 0,22, e quella dietro cadeva più veloce. La bolla di 6 mm di questa pagina, con 0,18, sta in quell’intervallo: così anche bolle uguali possono riunirsi lentamente nella colonna. Questa pagina lo tralascia.",
+        "inertia_intro": "Senza alcuna inerzia una bolla che sale resta una sfera, per quanto grande sia (Taylor e Acrivos, 1964). Con un po’ di inerzia, con un numero di Reynolds e un numero di Weber sotto 1, si appiattisce leggermente e rallenta un poco.",
+        "inertia": "Il numero di Reynolds confronta l’inerzia con l’attrito, il numero di Weber l’inerzia con la tensione superficiale. Secondo Taylor e Acrivos la bolla è χ volte più larga che alta, e il suo coefficiente di resistenza C_D cresce di Re/8 + We/12.",
+        "inertia_numbers": "Per la bolla di 6 mm di questa pagina Re = 0,18 e, con la tensione superficiale dell’olio di 21 mN/m, We = 0,24: è più larga che alta del 3,7 % e sale più lenta del 3,8 %, a 28,3 mm/s invece che a 29,4 mm/s. Con i cursori di questa pagina Re resta sotto 0,2; fino a Re = 1 Stokes è giusto entro il 10 %. La pagina fa salire le bolle alla velocità senza inerzia; queste cifre mostrano quanto bene funzioni."
+      },
+      "computed": {
+        "system": "Ogni bolla segue un’equazione differenziale del primo ordine: la sua velocità u si avvicina alla velocità limite u∞ tanto più in fretta quanto più ne è ancora lontana. A essere accelerato è soprattutto l’olio intorno alla bolla, tanto olio quanto ne sta nella metà del volume della bolla (la massa aggiunta, Legendre e Zenit).",
+        "relax": "L’equazione è lineare, la sua soluzione un’esponenziale: dopo il tempo τ la bolla ha il 63 % della sua velocità limite, dopo 3τ il 95 %. Per una bolla pulita τ = d²/(24ν), tralasciando la massa dell’aria.",
+        "relax_numbers": "Per la bolla di 4 mm nell’olio di questa pagina τ = 0,67 ms, per quella di 6 mm 1,5 ms: dopo 2,0 ms la più piccola ha il 95 % della sua velocità. Per questo la pagina fa partire ogni bolla subito alla sua velocità limite.",
+        "solved": "Così l’altezza di ogni bolla è una retta, z = u·(t − t₀), e l’istante in cui la seconda tocca la prima è la soluzione di un’equazione lineare: formule chiuse, nessun passo di tempo. Il browser calcola le stesse righe del server.",
+        "left_out": "Tralasciato: la trazione che ogni bolla esercita sull’altra attraverso l’olio che trascina (nel flusso strisciante decresce solo con la distanza e non cambia nulla per bolle della stessa grandezza); la spinta nella scia con un po’ di inerzia (Steinberger e colleghi); il film d’olio tra due bolle che si toccano, che impiega un po’ a defluire prima che si fondano; la parete della colonna, che frena una bolla vicina; che le bolle crescono un poco salendo, con meno olio sopra di sé; la temperatura dell’olio (le viscosità del produttore valgono a 25 °C); l’avvio e la forza di storia."
+      },
+      "sweet": {
+        "trick": "La spinta di una bolla cresce con il suo volume, cioè con il cubo del suo diametro. L’attrito nell’olio denso cresce solo con il diametro stesso. Perciò una bolla più grande sale più veloce, con il quadrato del suo diametro: grande il doppio, veloce il quadruplo. Se la colonna è abbastanza alta, la più grande raggiunge sempre la più piccola.",
+        "numbers": "In questa pagina la seconda bolla è grande 1,5 volte la prima, 6 mm invece di 4, e sale 2,25 volte più veloce. Bolle della stessa grandezza sono altrettanto veloci e mantengono la loro distanza. In un olio dieci volte più denso tutto sale dieci volte più lento, il rapporto resta; una bolla di 1 mm impiega 34 ore per il metro in un olio di 100 000 mm²/s."
+      },
+      "symbols": {
+        "rho": "densità dell’olio",
+        "rhob": "densità dell’aria nella bolla",
+        "g": "accelerazione di gravità",
+        "R": "raggio della bolla",
+        "k": "fattore d’attrito: 4 per una bolla pulita, 6 per una sfera rigida",
+        "mu": "viscosità dell’olio",
+        "u": "velocità della bolla",
+        "mub": "viscosità dell’aria",
+        "nu": "viscosità cinematica dell’olio",
+        "us": "velocità di una sfera a superficie rigida",
+        "z": "altezza dei centri sopra l’ugello",
+        "u12": "velocità delle due bolle",
+        "t": "tempo dalla partenza della prima bolla",
+        "dt": "quanto più tardi parte la seconda bolla",
+        "d12": "diametri delle due bolle",
+        "tc": "istante in cui la seconda tocca la prima",
+        "d": "diametro della bolla riunita",
+        "Re": "numero di Reynolds",
+        "We": "numero di Weber",
+        "sigma": "tensione superficiale dell’olio",
+        "chi": "larghezza diviso altezza della bolla",
+        "CD": "coefficiente di resistenza",
+        "uinf": "velocità limite",
+        "tau": "tempo di avvio",
+        "V": "volume della bolla",
+        "trel": "tempo da quando la bolla è stata lasciata"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bubbles": {
+          "hadamard": {
+            "title": "Hadamard–Rybczynski, 4 mm: 13,06 mm/s",
+            "setting": "La prima bolla della pagina, 4 mm, pulita, nell’olio di silicone KF-96-1,000cs: 1000 mm²/s e 970 kg/m³ a 25 °C.",
+            "reads": "Wikipedia: l’equazione di Hadamard-Rybczynski dà la velocità limite di una bolla sferica che si muove lentamente in un fluido, W_b = (2/3)·R²g(ρ_b − ρ₀)/μ₀·(μ₀ + μ_b)/(2μ₀ + 3μ_b); tensione superficiale e inerzia sono trascurate. Takemura e colleghi non trovarono contaminazione nell’olio di silicone KF-96; l’attrito corrispondeva a bolle pulite. L’aria: ρ = pM/(RT) e μ = 2,791·10⁻⁷·T^0,7355.",
+            "why": "Verifica la velocità con cui la pagina fa salire la prima bolla con l’equazione della fonte, con i valori del produttore e l’aria a 25 °C. A mano: (2/3) · (2 mm)² · 9,80665 m/s² · (970 − 1,18) kg/m³ / 0,97 Pa·s · (0,97 + 1,84·10⁻⁵)/(1,94 + 5,5·10⁻⁵) = 13,06 mm/s."
+          },
+          "stokes": {
+            "title": "Superficie rigida, 4 mm: 8,71 mm/s",
+            "setting": "La stessa bolla con superficie rigida, come una bolla contaminata.",
+            "reads": "Wikipedia: una particella in un fluido viscoso su cui agiscono solo il suo peso, la spinta e l’attrito raggiunge la velocità limite v = (2/9)·(ρ_p − ρ_f)/μ·g·R²; se ρ_p < ρ_f, verso l’alto. Legendre e Zenit: per bolle contaminate vale la curva della sfera solida.",
+            "why": "Verifica la superficie rigida con la legge di Stokes: (2/9) · (970 − 1,18) kg/m³ / 0,97 Pa·s · 9,80665 m/s² · (2 mm)² = 8,71 mm/s, due terzi della bolla pulita."
+          },
+          "relaxation": {
+            "title": "Tempo di avvio, 4 mm: 0,667 ms",
+            "setting": "La prima bolla della pagina, 4 mm, pulita, lasciata da ferma.",
+            "reads": "Legendre e Zenit: con la massa aggiunta C_M = 1/2 la bolla segue du/dt + u/τ = −2g con τ = d²/(24νK(Re)), K = 1 a piccoli numeri di Reynolds; u = u∞(1 − exp(−t/τ)), il 95 % dopo circa 3τ. La massa propria della bolla è trascurata.",
+            "why": "Verifica il tempo di avvio della pagina con la formula della fonte: (4 mm)² / (24 · 1000 mm²/s) = 0,667 ms. La pagina somma la massa dell’aria alla massa aggiunta dell’olio; ciò fa lo 0,24 % in più, è ammesso lo 0,5 %."
+          },
+          "acrivos": {
+            "title": "Con l’inerzia, 6 mm: 28,26 mm/s",
+            "setting": "La seconda bolla della pagina, 6 mm, pulita, nell’olio della pagina.",
+            "reads": "Legendre e Zenit: per Re ≪ 1 Taylor e Acrivos (1964) danno χ = 1 + (5/32)·We e C_D = (16/Re)·[1 + Re/8 + We/12], con Re = ρdu/μ e We = du²ρ/σ; senza inerzia C_D = 16/Re, l’attrito 4πμRu. La tensione superficiale del KF-96 è tra 20 e 21 mN/m.",
+            "why": "Verifica la velocità con inerzia che la pagina mostra con la resistenza di Taylor e Acrivos, risolta a mano per bisezione: 28,26 mm/s invece di 29,38 mm/s senza inerzia, a Re = 0,17 e We = 0,22. La pagina tiene conto della viscosità dell’aria; ciò fa 1·10⁻⁵, è ammesso 10⁻⁴."
+          },
+          "catch": {
+            "title": "Raggiunta dopo 17,69 s",
+            "setting": "Le due bolle della pagina: 4 mm, poi 6 mm, 10 s dopo.",
+            "reads": "Wikipedia: la forza netta cresce come R³ e la resistenza di Stokes come R, quindi la velocità limite cresce come R² e varia molto con la grandezza. La velocità di ogni bolla secondo Hadamard e Rybczynski.",
+            "why": "Verifica l’istante in cui la pagina riunisce le bolle: la prima è a 130,6 mm di altezza quando parte la seconda, con 125,6 mm tra le superfici; la seconda recupera 16,32 mm/s, impiega 7,69 s e tocca la prima 17,69 s dopo la sua partenza.",
+            "step": "Nessuna fonte dà il raggiungimento. Ogni bolla sale alla sua velocità dall’ugello, la seconda Δt più tardi: z₁ = u₁t, z₂ = u₂(t − Δt). Si toccano quando z₁ − z₂ è la somma dei raggi, (d₁ + d₂)/2."
+          },
+          "equal": {
+            "title": "Bolle della stessa grandezza: 126,6 mm di distanza",
+            "setting": "Due bolle di 4 mm, a 10 s l’una dall’altra.",
+            "reads": "Datt ed Elfring su Stimson e Jeffery (1926): due sfere della stessa grandezza che sedimentano una dietro l’altra in un fluido newtoniano vanno alla stessa velocità e mantengono la loro distanza iniziale. Steinberger, Pruppacher e Neiburger (1968): a numeri di Reynolds da 0,060 a 0,216 la superiore di due sfere uguali cadeva più veloce dell’inferiore, al contrario della teoria di Stimson e Jeffery.",
+            "why": "Verifica che la pagina non riunisca bolle della stessa grandezza: 130,6 mm tra i centri e 126,6 mm tra le superfici quando parte la seconda, e altrettanto quando la prima arriva in cima. La pagina tralascia la trazione tra le bolle; secondo la fonte, nel flusso strisciante non cambia nulla della distanza."
+          }
+        }
+      },
+      "symbols": {
+        "bubbles_W": "velocità limite della bolla",
+        "bubbles_R": "raggio della bolla",
+        "bubbles_rho": "densità dell’olio e dell’aria",
+        "bubbles_mu": "viscosità dell’olio e dell’aria",
+        "bubbles_muo": "viscosità dell’olio",
+        "bubbles_air": "pressione dell’aria, massa molare dell’aria, costante dei gas, temperatura",
+        "bubbles_v": "velocità limite, verso l’alto",
+        "bubbles_rhopf": "densità della particella (l’aria) e del fluido (l’olio)",
+        "bubbles_tau": "tempo di avvio",
+        "bubbles_d": "diametro della bolla",
+        "bubbles_nu": "viscosità cinematica dell’olio",
+        "bubbles_ub": "velocità della bolla e la sua velocità limite",
+        "bubbles_u": "velocità della bolla",
+        "bubbles_t": "tempo da quando è stata lasciata",
+        "bubbles_CD": "coefficiente di resistenza",
+        "bubbles_Re": "numero di Reynolds",
+        "bubbles_We": "numero di Weber",
+        "bubbles_Rd": "raggio e diametro della bolla",
+        "bubbles_sigma": "tensione superficiale dell’olio",
+        "bubbles_tc": "istante del contatto, dalla partenza della prima bolla",
+        "bubbles_u12": "velocità delle due bolle",
+        "bubbles_dt": "quanto più tardi parte la seconda bolla",
+        "bubbles_d12": "diametri delle due bolle",
+        "bubbles_z": "altezza dei centri sopra l’ugello"
+      }
+    }
+  }
+}

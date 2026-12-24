@@ -1,0 +1,182 @@
+{
+  "experiments": {
+    "copier": {
+      "at": {
+        "drum": "A fénymásolóban nincs nyomólemez. Az itt látható klasszikus, analóg gépben egy dob forog, vékony réteggel, amely sötétben megtartja az elektromos töltést, fényben elengedi. Az üvegre tett lapot megvilágítják, a képe a dobra esik, majd a dobot tonerrel, finom fekete porral szórják be.",
+        "page": "Itt Ön számított dobbal másol. Megszabja, mennyire töltődjön fel, és milyen erős legyen a lámpa, és látja, miért lesz egy másolat halvány, szürke vagy fekete."
+      },
+      "view_scene": "Három kép egymás mellett: az eredeti, a dob, amelyen csak a sötét részek alatt marad töltés, és a fekete szemcsékből álló másolat",
+      "view_chart": "A dob feszültsége a fény függvényében: egy görbe nullára esik, rajta négy pont a feketének, a sötétszürkének, a világosszürkének és a fehérnek, szaggatottan az előfeszültség",
+      "view_trick": "A dob metszete: balra, sötétben töltés ül a rétegen, és szemcséket tart; jobbra fény esik be, és a réteg üres",
+      "scene": {
+        "original": "Eredeti",
+        "drum": "A dob töltése",
+        "copy": "Másolat"
+      },
+      "chart": {
+        "axis": "a dob feszültsége, V",
+        "foot": "fény eddig:",
+        "dust": "itt tapad a por",
+        "bias": "előfeszültség",
+        "black": "fekete",
+        "dark": "sötétszürke",
+        "pale": "világosszürke",
+        "white": "fehér",
+        "caption": "A fény a görbe mentén viszi le a feszültséget. Az eredeti minden tónusa ott áll meg, ahol a fénye elfogy; az előfeszültség fölött (árnyékolva) port vonz."
+      },
+      "play": {
+        "title": "Készítsen másolatot",
+        "hint": "Változtassa a fényt és a töltést, amíg a fehér fehér, a fekete fekete lesz. Aztán próbálja meg a szürkékkel.",
+        "caption": "A fénycsík maga mögött letörli a töltést a dobról, aztán jön a por. A szemcséket a valóságosnál sokkal nagyobbra rajzoltuk. Az igazi dobon a kép tükörfordított.",
+        "picture": "Eredeti",
+        "picture_house": "Ház",
+        "picture_steps": "Szürkék",
+        "picture_ball": "Gömb",
+        "light": "Fény",
+        "light_hint": "Ennyi esik a dobra ott, ahol az eredeti fehér. A fekete ennek huszadát veri vissza, a két szürke 40 és 70%-át (feltevés).",
+        "charge": "A dob töltése",
+        "charge_hint": "A sötétben mért feszültségével megadva. A több töltés letörléséhez több fény kell.",
+        "bias": "Előfeszültség",
+        "bias_hint": "Feszültség a tonert hozó hengeren. Csak az vonz port, amivel a dob ennél többet tart. Így a maradék töltés nem szürkíti be a papírt.",
+        "layer": "A réteg vastagsága",
+        "layer_hint": "A dob fényérzékeny rétege. A vastagabb kevesebb töltéssel éri el ugyanazt a feszültséget, ezért kevesebb fény is elég.",
+        "black_v": "A dob a fekete alatt",
+        "white_v": "A dob a fehér alatt",
+        "grains": "Szemcse mm²-enként a feketében",
+        "covered": "Fedett papír a feketében",
+        "clean": "Fény a tiszta fehérhez",
+        "clean_never": "fény nélkül is tiszta",
+        "yield": "Töltés 100 fotononként, az elején",
+        "status": {
+          "light": "A fény végigvonul a lapon. Ahol a lap fehér, a töltés elhagyja a dobot.",
+          "dust": "A por ott telepszik meg, ahol maradt töltés, és a papír átveszi.",
+          "clean": "A fekete {{black}} V-ot tartott meg, és {{covered}}%-ban por fedi; a fehér tiszta. A világosszürke eltűnt.",
+          "greys": "A fekete {{black}} V-ot tartott meg, és {{covered}}%-ban por fedi; a fehér tiszta. Mindkét szürke is vonz port.",
+          "bright": "A fekete {{covered}}%-ban fedett, a fehér tiszta, de mindkét szürke eltűnt: a fény túl kevés töltést hagyott nekik.",
+          "weak": "A fehér tiszta, de a fekete csak {{black}} V-ot tartott meg, ez kevés egy teljes porréteghez. A másolat halvány, {{covered}}%-ban fedett.",
+          "veil": "A fehér {{white}} V-ot tartott meg, többet az előfeszültségnél: szürke fátyol borítja a lapot.",
+          "same": "A fehér ugyanannyi port vonz, mint a fekete: a képből semmi sem maradt.",
+          "blank": "A fekete {{black}} V-ot tartott meg, nem többet az előfeszültségnél: nem tapad por, a lap üres marad."
+        }
+      },
+      "model": {
+        "intro": "Sötétben a dob rétege szigetelő: a rávitt töltés ott marad. Az elnyelt foton felszabadíthat egy töltést, és az kiolt egyet a felszínen.",
+        "light": "Ilyen gyorsan esik a V feszültség az X fénnyel. Minél erősebb a V/d tér a rétegben, annál több foton visz el egy töltést. A 0,4-es kitevőt egy szabadalomban mérték egy szerves rétegen.",
+        "measured": "A szabadalom azt a fényt is megadja, amely a 700 V-ot megfelezi, öt vastagságra: 4,5, 3,6, 2,6, 2,3 és 2,0 mJ/m² 10, 17, 25, 30 és 40 µm-nél. A modellt a középső értékhez igazítottuk; a többire 4,5, 3,3, 2,3 és 2,0 adódik, legrosszabb esetben 9% eltéréssel.",
+        "dust": "A toner addig rakódik le, amíg a saját töltése ki nem egyenlíti az előfeszültség fölötti feszültséget. Az első rész a toner magasságából ered, a második az alatta lévő rétegből.",
+        "full": "Az elején 147 V elég egy teljes, 8 g/m²-es réteghez. A modell többet nem rak le, mert egy gép csak korlátozott mennyiségű tonert tud adni; a szám egy másik szabadalom legvastagabb rétege. A feketének 490 V-ja van, bőven elég.",
+        "black": "A szemcsék véletlenszerűen hullanak, némelyik egymásra. A papír ekkora részét fedik be: mm²-enként 40 000 szemcsénél ez 79%. Az igazi gépben ezután hő olvasztja meg a szemcséket, és a rések záródnak.",
+        "pull": "Ami a töltött szemcsét a dobon tartja: maga alá vonzza az ellentétes töltést, mintha ott ülne a tükörképe. A képlet vezető felületre érvényes.",
+        "weight": "Ez {{pull}} nN, a szemcse súlya pedig {{weight}} nN. A dob szigetelő rétegén az erő nagyjából fele ekkora, de még mindig a súly mintegy ötszázszorosa: a dob a szemcsét fejjel lefelé is elviszi. Az igazi szemcsék még erősebben ülhetnek ott, ahol a töltésük az érintkezési pontokban van.",
+        "photoeffect": "Hogyan szakít ki a fény teljesen töltéseket egy fémből:",
+        "dance": "Mit tesz a töltés könnyű golyócskákkal:"
+      },
+      "computed": {
+        "start": "A dob sötétben V₀-ról indul. A fény egyenlete ekkor egyetlen lépésben megoldható, apró lépések nélkül:",
+        "solved": "A feszültség az X fény után. X₀-nál a dob üres, a kezdeti beállításokkal 7,6 mJ/m²-nél.",
+        "toner": "A toner egy másodfokú egyenletből adódik, mert a h magassága az m tömegével nő. A kép minden tónusát külön számoljuk, és a kép egy pontja akkor kap szemcsét, ha a hozzá húzott véletlen szám kisebb a fedett résznél.",
+        "assumed": "Feltevés, nem mérés: mennyi fényt ver vissza az eredeti feketéje és két szürkéje, hogy a toner mindig egyformán tömör, és hogy a készlet határa éles.",
+        "left_out": "Kimaradt az a néhány volt, amely erős fényben is megmarad, a sötétben elvesző töltés, a vonalak szélén erősebb tér, a rossz töltésű szemcsék, és a por, amely a papír helyett a dobon marad."
+      },
+      "sweet": {
+        "answer": "A dob töltésként jegyzi meg a képet. A fehér papír alatt a fény letörli, a fekete vonalak alatt megmarad, és ott tapad meg az ellentétes töltésű toner. A papír átveszi a port, a hő pedig ráolvasztja. A lézernyomtatók és a digitális fénymásolók fordítva csinálják: a fényük rajzolja a betűket, és a dobbal azonos töltésű toner oda megy, ahonnan a töltés eltűnt.",
+        "greys": "Miért lesznek a fényképek olyan kemények? A kezdeti beállításokkal a modellben minden teljes réteget kap, ami a fény 38%-ánál kevesebbet ver vissza, és semmit sem kap, ami 58%-nál többet. Szürke csak a kettő között van. Ezért a digitális nyomtatók apró fekete és fehér pontokból keverik a szürkét.",
+        "first": "Az első ilyen képet Chester Carlson és segédje, Otto Kornei készítette 1938. október 22-én a New York-i Astoriában: kénnel bevont, zsebkendővel dörzsölve feltöltött cinklemezzel, egy megvilágított, tussal írt üveglappal és porként korpafűspórával.",
+        "kelvin": "A töltés magától is összegyűlhet, hulló vízből:"
+      },
+      "trick": {
+        "dark": "a fekete alatt",
+        "lit": "a fehér alatt",
+        "layer": "fényérzékeny réteg",
+        "metal": "fém, földelve",
+        "caption": "A dob metszete. Az előjelek fordítva is lehetnek: a szelénes dobokat pozitívan töltik fel."
+      },
+      "symbols": {
+        "V": "a dob feszültsége",
+        "X": "fény felületegységenként",
+        "d": "a fényérzékeny réteg vastagsága",
+        "n": "a tér kitevője, mért érték",
+        "k": "a réteg érzékenysége",
+        "U": "előfeszültség",
+        "q": "a toner töltése tömegegységenként",
+        "m": "a toner tömege felületegységenként",
+        "h": "a tonerréteg magassága",
+        "eps0": "elektromos állandó",
+        "epst": "a toner relatív permittivitása, 2,5",
+        "epsd": "a réteg relatív permittivitása, 3,3",
+        "B": "a papír fedett része",
+        "N": "szemcsék száma felületegységenként",
+        "r": "egy szemcse sugara, 3,5 µm",
+        "F": "a szemcsét tartó erő",
+        "Q": "egy szemcse töltése",
+        "V0": "feszültség sötétben",
+        "X0": "a dobot kiürítő fény"
+      }
+    },
+    "checks": {
+      "cases": {
+        "copier": {
+          "thin": {
+            "title": "Vékony réteg: 4,5 mJ/m² megfelezi a 700 V-ot",
+            "setting": "700 V, 10 µm-es réteg, 4,5 mJ/m² fény.",
+            "reads": "A dob feszültsége a fehér alatt.",
+            "why": "Olyan méréshez hasonlítja a modellt, amelyhez nem igazítottuk. A szabadalom két számjegyet ad, ez itt legfeljebb 3%-ot jelent."
+          },
+          "thick": {
+            "title": "Vastag réteg: 2,0 mJ/m² elég",
+            "setting": "700 V, 40 µm-es réteg, 2,0 mJ/m² fény.",
+            "reads": "A dob feszültsége a fehér alatt.",
+            "why": "Ellenőrzi, hogy a vastagabb rétegnek kevesebb fény kell. Ez a mérés is csak kétjegyű; 4% a megengedett."
+          },
+          "yield": {
+            "title": "100 fotonból 40 hat",
+            "setting": "700 V 25 µm-en, a megvilágítás kezdetén.",
+            "reads": "Fotononként hány töltés tűnik el a felszínről.",
+            "why": "Ellenőrzi az átszámítást voltból töltésre és energiából fotonokra. 1 fölött a réteg túl jó lenne ahhoz, hogy igaz legyen.",
+            "step": "A 2,6 mJ/m²-nél bekövetkező feleződésből és a 0,4-es kitevőből következik, milyen meredeken esik a feszültség az elején: 152 700 V J/m²-enként. Az 1,17 µF/m² kapacitással szorozva ez a letörölt töltés; az egyenként 2,25 eV-os fotonokkal osztva 0,40."
+          },
+          "full": {
+            "title": "147 V egy teljes porréteghez",
+            "setting": "25 µm-es réteg, 8 g/m² toner 16 µC/g töltéssel.",
+            "reads": "A feszültség, amelyet egy teljes tonerréteg kiegyenlít.",
+            "why": "A képlet mindkét részét ellenőrzi: 37 V magából a tonerből, 110 V az alatta lévő rétegből."
+          },
+          "covered": {
+            "title": "A fekete 79%-ban fedett",
+            "setting": "Kezdeti beállítások: teljes réteg a feketében.",
+            "reads": "A papír szemcsék alatti része.",
+            "why": "A véletlenül szórt szemcsék réseket hagynak, noha a felületük együtt másfélszer befedné a papírt.",
+            "step": "8 g/m² mm²-enként 40 000 szemcse. Mindegyik 38,5 µm²-t fed, így minden pont fölött átlagosan 1,54 van. Annak valószínűsége, hogy egy sincs, e^(−1,54) = 0,21."
+          },
+          "pull": {
+            "title": "Egy szemcse 1,9 nN-nal tapad",
+            "setting": "7 µm-es szemcse 20 000 elemi töltéssel, vezető felületen.",
+            "reads": "Az erő a matematikai háttérben.",
+            "why": "Nem függ a csúszkáktól. A tükörkép távolságát ellenőrzi: két sugár, nem egy."
+          }
+        }
+      },
+      "symbols": {
+        "copier_V": "a dob feszültsége e fény után",
+        "copier_eta": "fotononként letörölt töltések",
+        "copier_C": "a réteg kapacitása felületegységenként",
+        "copier_E": "egy foton energiája",
+        "copier_slope": "a feszültség esése a fénnyel, az elején",
+        "copier_e": "elemi töltés",
+        "copier_dV": "a toner által kiegyenlített feszültség",
+        "copier_q": "a toner töltése tömegegységenként",
+        "copier_m": "a toner tömege felületegységenként",
+        "copier_h": "a tonerréteg magassága",
+        "copier_d": "a fényérzékeny réteg vastagsága",
+        "copier_eps0": "elektromos állandó",
+        "copier_epst": "a toner relatív permittivitása",
+        "copier_epsd": "a réteg relatív permittivitása",
+        "copier_B": "a papír fedett része",
+        "copier_N": "szemcsék száma felületegységenként",
+        "copier_r": "egy szemcse sugara",
+        "copier_F": "a szemcsét tartó erő",
+        "copier_Q": "egy szemcse töltése"
+      }
+    }
+  }
+}

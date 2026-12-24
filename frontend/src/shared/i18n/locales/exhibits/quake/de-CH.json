@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "quake": {
+      "at": {
+        "quake": "Bei einem Erdbeben bricht tief im Gestein ein Stück Erdkruste. Von dort laufen zwei Wellen gleichzeitig los: die P-Welle, die das Gestein in ihrer Laufrichtung zusammendrückt und dehnt, und die langsamere S-Welle, die es quer dazu hin und her schüttelt.",
+        "record": "Ein Seismograf schreibt zuerst die P-Welle, dann die stärkere S-Welle. Je weiter weg das Beben, desto länger hinkt die S-Welle hinterher. Eine Station weiss so, wie weit weg das Beben war, aber nicht, wo; erst drei Stationen finden den Ort.",
+        "page": "Hier sehen Sie drei Stationen des Schweizer Messnetzes. Tippen Sie auf die Karte, und dort bebt es: Sie sehen die Wellen laufen, die Seismogramme schreiben und die Kreise das Epizentrum finden."
+      },
+      "view_map": "Die Karte der Schweiz mit drei Stationen, dem Beben, den Wellen und den Kreisen",
+      "view_records": "Die Seismogramme der drei Stationen",
+      "view_trick": "Die Laufzeiten der P- und der S-Welle über dem Weg",
+      "stations": {
+        "ZUR": "Zürich",
+        "DAVOX": "Davos",
+        "SENIN": "Sanetsch"
+      },
+      "play": {
+        "title": "Beben, Wellen, Kreise",
+        "hint": "Tippen Sie auf die Karte: Dort bebt es, und die Wellen laufen fünfmal so schnell wie in Wirklichkeit zu den Stationen. «Zufälliges Beben» verrät seinen Ort erst, wenn drei Kreise ihn gefunden haben.",
+        "random": "Zufälliges Beben",
+        "reading": "Verspätung ablesen",
+        "exact": "genau",
+        "seconds": "auf ganze Sekunden",
+        "depth": "Tiefe des Bebens",
+        "depth_hint": "Die Seite nimmt 8 km. Der Schweizerische Erdbebendienst findet Beben bis an die Grenze zum Erdmantel, in der Schweiz bis 50 km tief. Die Marke bei 33 km ist die Tiefe der Tabelle des USGS.",
+        "magnitude": "Magnitude",
+        "magnitude_hint": "Die Seite nimmt 4. Eine Magnitude mehr gibt an jeder Station zehnmal grössere Ausschläge.",
+        "vp": "Geschwindigkeit der P-Welle",
+        "vp_hint": "Die obere Kruste des IASPEI-Modells: 5.80 km/s. Der Schweizerische Erdbebendienst nennt etwa 6 bis 8 km/s.",
+        "vs": "Geschwindigkeit der S-Welle",
+        "vs_hint": "Die obere Kruste des IASPEI-Modells: 3.36 km/s. Der Schweizerische Erdbebendienst nennt etwa 3 bis 4 km/s.",
+        "caption": "Die Schweiz mit drei Stationen des Schweizerischen Erdbebendienstes. Der Stern ist das Epizentrum, die Ringe sind die P- und die S-Welle an der Oberfläche, die gestrichelten Kreise die Abstände, die die Stationen aus der Verspätung lesen.",
+        "station_note": "{{km}} km · {{swing}}",
+        "factor_tile": "km je Sekunde Verspätung",
+        "miss_tile": "Gefunden: daneben",
+        "depth_tile": "Gefunden: Tiefe",
+        "magnitude_tile": "Magnitude, abgelesen",
+        "status": {
+          "waiting": "Die Wellen sind unterwegs; noch hat keine Station etwas gespürt.",
+          "p": "{{station}} spürt die P-Welle. Die S-Welle kommt später.",
+          "one": "{{station}}: {{lag}} s zwischen P- und S-Welle, also {{km}} km. Das Beben liegt irgendwo auf diesem Kreis.",
+          "two": "Zwei Kreise schneiden sich an zwei Orten. Die dritte Station entscheidet.",
+          "found": "Drei Kreise, ein Ort: Die Stationen finden das Epizentrum, das Beben {{depth}} km tief, Magnitude {{ml}}.",
+          "read": "Auf ganze Sekunden abgelesen, treffen sich die Kreise nicht genau: gefunden {{miss}} km neben dem Epizentrum und {{depth}} km tief, Magnitude {{ml}}."
+        }
+      },
+      "records": {
+        "caption": "Die drei Seismogramme, alle im selben Massstab: zuerst die P-Welle, dann die stärkere S-Welle. Links stehen, wie lange die S-Welle hinter der P-Welle kommt, wie weit weg das Beben damit ist, und der grösste Ausschlag. Die Zacken sind gezeichnet; wo sie beginnen und wie gross sie werden, ist gerechnet.",
+        "lag": "{{lag}} s → {{km}} km"
+      },
+      "trick": {
+        "caption": "Die Laufzeit der P- und der S-Welle über dem Weg vom Hypozentrum: zwei Geraden aus demselben Punkt. Die Striche sind die Verspätungen an den drei Stationen beim Beben der Seite.",
+        "factor": "1 s Verspätung = {{km}} km",
+        "axis_km": "Weg bis {{far}} km"
+      },
+      "model": {
+        "intro": "Ein Beben beginnt an einem Punkt im Untergrund, dem Hypozentrum; das Epizentrum liegt senkrecht darüber an der Oberfläche. Von dort laufen die Wellen geradeaus durch eine Kruste, die überall gleich ist, zu den Stationen.",
+        "times": "Die Laufzeiten: der gerade Weg r vom Hypozentrum zur Station, geteilt durch die Geschwindigkeit der Welle. d ist der Abstand an der Oberfläche, h die Tiefe.",
+        "speeds": "Die Seite nimmt die obere Kruste des IASPEI-Modells von 1991: 5.80 km/s für die P-Welle, 3.36 km/s für die S-Welle, 1.73-mal langsamer. Der Schweizerische Erdbebendienst nennt etwa 6 bis 8 und 3 bis 4 km/s.",
+        "lag": "Wann das Beben war, weiss keine Station. Die Verspätung der S-Welle braucht das nicht: Sie wächst mit dem Weg, und umgekehrt gibt sie den Weg.",
+        "lag_numbers": "Auf jedem Kilometer fällt die S-Welle 0.125 s zurück: Jede Sekunde Verspätung sind 7.99 km. Beim Beben der Seite, 8 km unter der Mitte der Karte, sind es in Zürich 8.77 s, also 70.1 km, in Davos 16.04 s, 128.1 km, am Sanetsch 10.57 s, 84.4 km. Davos bekommt die S-Welle als letzte Station, nach 38.1 s.",
+        "spheres": "Jede Station kennt nur ihren Abstand: Das Beben liegt auf einer Kugel um sie, auf der Karte auf einem Kreis. Zwei Kreise schneiden sich an zwei Orten; der dritte wählt einen davon.",
+        "circles_numbers": "Liegt das Beben tief, ist jeder Kreis etwas grösser als der Abstand an der Oberfläche, und die Kreise überlappen sich um das Epizentrum. Liest man die Verspätungen nur auf ganze Sekunden ab, verfehlen sie sich: Beim Beben der Seite liegt der gefundene Ort 1.7 km daneben, und die Tiefe kommt als 20.5 statt 8 km heraus.",
+        "magnitude": "Richters Lokalmagnitude in der Form des IASPEI-Standards: A ist der grösste Ausschlag eines Wood-Anderson-Seismografen, ohne seine Vergrösserung gerechnet, R der gerade Abstand. Weiter weg wird der Ausschlag kleiner, die Magnitude bleibt.",
+        "magnitude_numbers": "Eine Magnitude mehr gibt zehnmal so grosse Ausschläge. Das Beben der Seite, Magnitude 4, bewegt den Boden in Zürich um 8.1 µm, in Davos um 3.2 µm; ein Wood-Anderson-Seismograf schreibt das 2080-fach vergrössert, in Zürich 16.9 mm. Richters Nullpunkt, 1 µm auf dem Seismogramm in 100 km Entfernung, ist mit dieser Formel 0.998 µm.",
+        "real": "In Wirklichkeit ist die Kruste geschichtet: Unter 20 km laufen die Wellen schneller, und ab etwa 100 km kommt die erste P-Welle über den obersten Erdmantel. Die Tabelle des USGS (IASPEI-Modell, ein Beben 33 km tief) gibt in 111 km Abstand 13.5 s Verspätung, die eine Schicht der Seite 14.5 s. Der Schweizerische Erdbebendienst ortet mit vielen Stationen und einem Geschwindigkeitsmodell für die Schweiz, in dem die Wellen in den Alpen schneller laufen als in den Sedimenten des Mittellands."
+      },
+      "computed": {
+        "system": "Es gibt nichts zu integrieren: Laufzeiten, Verspätungen und Ausschläge sind geschlossene Formeln, und die Seite rechnet sie in jedem Bild neu. Die Ringe auf der Karte sind dort, wo der Weg v·t vom Hypozentrum die Oberfläche trifft, im Abstand √((v·t)² − h²) vom Epizentrum.",
+        "chords": "Zieht man die Kugel der ersten Station von den beiden anderen ab, fallen die Tiefe und die Quadrate von x und y weg: zwei Geraden, die gemeinsamen Sehnen der Kreise, die sich im Epizentrum schneiden. Was von jeder Kugel darunter bleibt, ist die Tiefe.",
+        "solved": "Die Seite löst die zwei Gleichungen mit der Cramerschen Regel und nimmt für die Tiefe den Mittelwert über die drei Stationen; bleibt dabei weniger als nichts, liegt das Beben an der Oberfläche. Die Stationen liegen flach auf der Karte, auf einer Kugel von 6371 km um 46.8° N und 8.2° O ausgebreitet.",
+        "left_out": "Weggelassen sind die Schichten der Kruste und die gekrümmten Wege der Wellen, Berge und Sedimente, die Oberflächenwellen nach der S-Welle, das Rauschen und die Korrekturen der einzelnen Stationen. Die Zacken der Seismogramme sind gezeichnet; nur wo sie beginnen und wie gross sie werden, ist gerechnet."
+      },
+      "sweet": {
+        "trick": "Der Trick: Beide Wellen starten im selben Augenblick, aber die P-Welle ist 1.73-mal so schnell. Die Uhrzeit des Bebens kennt keine Station, doch das macht nichts: Die S-Welle fällt auf jedem Kilometer um dasselbe Stück zurück. So ist jede Sekunde zwischen P und S ein fester Weg, rund 8 km, und drei solche Wege finden den Ort.",
+        "numbers": "Im Diagramm laufen die beiden Laufzeitgeraden auseinander: In 70 km kommt die S-Welle 8.8 s nach der P-Welle, in 128 km 16.0 s danach."
+      },
+      "symbols": {
+        "tPS": "Laufzeiten der P- und der S-Welle",
+        "r": "gerader Weg vom Hypozentrum zur Station",
+        "vPS": "Geschwindigkeiten der P- und der S-Welle",
+        "d": "Abstand an der Oberfläche, vom Epizentrum zur Station",
+        "h": "Tiefe des Bebens",
+        "dt": "Verspätung der S-Welle hinter der P-Welle",
+        "xy": "Epizentrum auf der Karte, östlich und nördlich der Mitte",
+        "xiyi": "Station i auf der Karte",
+        "ri": "Abstand, den die Verspätung an Station i gibt",
+        "ML": "Lokalmagnitude",
+        "A": "grösster Ausschlag, ohne die Vergrösserung des Seismografen",
+        "R": "gerader Abstand vom Hypozentrum"
+      }
+    },
+    "checks": {
+      "cases": {
+        "quake": {
+          "eight": {
+            "title": "Jede Sekunde 8 km: 7.987 km/s",
+            "setting": "Das Beben der Seite in der oberen Kruste des IASPEI-Modells: v_P = 5.80 km/s, v_S = 3.36 km/s.",
+            "reads": "Für ein Beben weniger als 200 km entfernt gibt die Verspätung der S-Welle hinter der P-Welle in Sekunden, mal 8 km/s, die Entfernung.",
+            "why": "Prüft, wie die Seite aus der Verspätung den Abstand macht. Von Hand: 5.80 · 3.36 / (5.80 − 3.36) = 7.987 km je Sekunde. Die Faustregel hat eine Stelle; eine halbe Einheit, 0.5 von 8, sind 6.25 %."
+          },
+          "straight_down": {
+            "title": "Senkrecht über einem Beben in 33 km Tiefe: 4.0 s",
+            "setting": "Das Beben 33 km tief unter der Station Lac de Senin (SENIN) am Sanetsch.",
+            "reads": "Die Tabelle des USGS nach dem IASPEI-Modell gibt für ein Beben in 33 km Tiefe, direkt darüber gemessen, 5.4 s bis zur P-Welle und 4.0 s von der P- zur S-Welle.",
+            "why": "Prüft die Laufzeiten der Seite gegen eine veröffentlichte Tabelle. Von Hand: 33 km · (1/3.36 − 1/5.80) s/km = 4.13 s, 3.3 % mehr. Das Modell der Tabelle ist unter 20 km schneller (6.50 und 3.75 km/s); auf den untersten 13 km macht das 0.16 s aus, 4 %. Erlaubt sind 5 %."
+          },
+          "richter_zero": {
+            "title": "Richters Nullpunkt: 1 µm in 100 km",
+            "setting": "Ein Beben der Magnitude 0 an der Oberfläche, 100 km östlich der Station Lac de Senin.",
+            "reads": "Ein Beben der Magnitude 0 schreibt in 100 km Entfernung auf einem Wood-Anderson-Seismografen einen grössten Ausschlag von 1 µm.",
+            "why": "Prüft die Formel, mit der die Seite Ausschläge und Magnituden rechnet. Von Hand: 10^(0 − 1.11 · 2 − 0.00189 · 100 + 2.09) nm = 0.480 nm, mal die 2080-fache Vergrösserung des Standards 0.998 µm. Die −2.09 hat zwei Nachkommastellen; eine halbe Einheit der letzten macht 1.16 %."
+          },
+          "hundredfold": {
+            "title": "Zwei Magnituden mehr: hundertmal der Ausschlag",
+            "setting": "Das Beben der Seite mit der Magnitude 5 statt 3.",
+            "reads": "Von Magnitude 3 zu Magnitude 5 wird die gemessene Amplitude der Erdbebenwellen hundertmal grösser: Jede ganze Magnitude mehr verzehnfacht sie.",
+            "why": "Prüft, dass die Seite die Magnitude als Zehnerlogarithmus des Ausschlags rechnet: In Zürich ist der Ausschlag bei Magnitude 5 hundertmal so gross wie bei 3."
+          },
+          "three_circles": {
+            "title": "Drei Kreise treffen sich im Epizentrum: 40 km westlich",
+            "setting": "Ein Beben an der Oberfläche, 40 km westlich und 30 km nördlich der Mitte der Karte.",
+            "reads": "Das Epizentrum liegt im Schnittpunkt dreier Kreise um drei Stationen; den Radius jedes Kreises gibt die Verspätung der S-Welle hinter der P-Welle an der Station. Eine Station gibt einen Kreis, zwei geben zwei Orte, erst die dritte einen.",
+            "why": "Prüft, wie die Seite aus drei Kreisen den Ort findet. Die Verspätungen sind 9.59 s in Zürich, 21.40 s in Davos und 10.46 s am Sanetsch, mal 7.987 km/s die Radien; die drei Kreise treffen sich bis auf Rundung 40 km westlich der Mitte."
+          },
+          "depth": {
+            "title": "Drei Kugeln geben die Tiefe: 30 km",
+            "setting": "Ein Beben 30 km tief, 60 km östlich und 30 km südlich der Mitte der Karte.",
+            "reads": "Das Hypozentrum ist der Ort des Erdbebenherds im Untergrund, mit Tiefe, Länge und Breite; das Epizentrum liegt senkrecht darüber an der Oberfläche.",
+            "why": "Prüft, wie die Seite aus drei Verspätungen die Tiefe findet: Die Kreise des Bebens sind grösser als die Abstände an der Oberfläche, und was von jeder Kugel unter dem Epizentrum bleibt, ist die Tiefe. Die Seite findet 30 km bis auf Rundung.",
+            "step": "Keine Quelle gibt die Tiefe als Formel. Jede Station liegt an der Oberfläche, ihre Verspätung gibt den geraden Weg r zum Hypozentrum: (x − x_i)² + (y − y_i)² + h² = r_i². Zieht man die Gleichung der ersten Station von den beiden anderen ab, fallen h² und die Quadrate von x und y weg, und zwei Geraden geben das Epizentrum; dann ist h = √(r_i² − d_i²)."
+          }
+        }
+      },
+      "symbols": {
+        "quake_d": "Entfernung des Bebens",
+        "quake_dt": "Verspätung der S-Welle hinter der P-Welle",
+        "quake_vP": "Geschwindigkeit der P-Welle",
+        "quake_vS": "Geschwindigkeit der S-Welle",
+        "quake_h": "Tiefe des Bebens",
+        "quake_AWA": "grösster Ausschlag auf dem Seismogramm eines Wood-Anderson-Seismografen",
+        "quake_ML": "Lokalmagnitude",
+        "quake_R": "gerader Abstand vom Hypozentrum",
+        "quake_A": "grösster Ausschlag der Bodenbewegung",
+        "quake_xy": "Epizentrum auf der Karte",
+        "quake_xiyi": "Station i auf der Karte",
+        "quake_ri": "Radius des Kreises um Station i",
+        "quake_dti": "Verspätung an Station i",
+        "quake_di": "Abstand des Epizentrums von Station i an der Oberfläche"
+      }
+    }
+  }
+}

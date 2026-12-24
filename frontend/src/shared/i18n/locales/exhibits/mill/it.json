@@ -1,0 +1,151 @@
+{
+  "experiments": {
+    "mill": {
+      "top_view": "Il mulino visto dall’alto: l’albero al centro, due ruote sui loro assi, la manovella per girarlo e il momento angolare di ogni ruota come freccia",
+      "side_view": "Una ruota di lato, di traverso al suo asse: l’albero, lo snodo, la ruota sul suo pezzo di pista e sotto la bilancia, con le forze come frecce",
+      "at": {
+        "wheels": "Due ruote pesanti stanno ritte su una pista rotonda. Ognuna gira su un asse orizzontale, e ogni asse è appeso a un albero verticale con uno snodo: la ruota può alzarsi e abbassarsi. È così che è costruita una molazza, di quelle che schiacciano noci, minerale o carta da macero.",
+        "turn": "Girando l’albero, le ruote rotolano in cerchio sulla pista. La pista poggia su molle; quanto si abbassa mostra con quanta forza premono le ruote – e questo dipende da quanto vanno veloci."
+      },
+      "play": {
+        "title": "Il mulino",
+        "hint": "Avvii il mulino, trascini la manovella o imposti la rotazione dell’albero. A mulino fermo, la bilancia mostra solo il peso della ruota.",
+        "rpm": "Rotazione dell’albero",
+        "rpm_unit": "giri/min",
+        "rpm_hint": "Giri al minuto; sotto zero l’albero gira nell’altro verso.",
+        "radius": "Raggio della ruota",
+        "radius_hint": "Dall’asse al bordo della ruota.",
+        "track": "Distanza dall’albero",
+        "track_hint": "Dall’albero al centro della ruota, dove poggia sulla pista.",
+        "mass": "Massa di una ruota",
+        "mass_hint": "Cambia tutte le forze nella stessa misura, ma non il loro rapporto con il peso.",
+        "shape": "La ruota",
+        "shapes": {
+          "disc": "Disco",
+          "ring": "Anello"
+        },
+        "caption": "A sinistra dall’alto, a destra una ruota di lato. Le frecce in basso mostrano con che cosa la ruota preme sulla pista – in grigio il suo peso m·g, a colori la spinta in più ΔN –, le frecce allo snodo con che cosa l’asse tira l’albero: di ΔN verso l’alto e di F verso l’esterno. L è il momento angolare di ogni ruota.",
+        "verdict": "A {{rpm}} giri al minuto la bilancia segna {{scale}} kg invece di {{mass}} kg: la ruota preme sulla pista il {{share}} % in più di quanto pesa. Girata nell’altro verso, esattamente lo stesso.",
+        "verdict_still": "Con l’albero fermo, la ruota preme sulla pista con il suo peso, non di più. Giri l’albero, in un verso o nell’altro.",
+        "scale": "Bilancia"
+      },
+      "figures": {
+        "scale": "La bilancia segna",
+        "extra": "Più del peso",
+        "spin": "Rotazione della ruota",
+        "torque": "Coppia giroscopica",
+        "pull": "Tiro verso il centro",
+        "lift": "Tiro sull’albero verso l’alto",
+        "twice": "Doppio del peso da"
+      },
+      "chart": {
+        "hint": "Con quanta forza la ruota preme sulla pista, rispetto alla rotazione dell’albero nei due versi; la linea tratteggiata è il suo peso, il punto il mulino adesso.",
+        "press": "Spinta sulla pista",
+        "rpm": "Rotazione dell’albero",
+        "weight": "Peso",
+        "now": "adesso"
+      },
+      "model": {
+        "intro": "Una ruota che rotola gira attorno al suo asse. L’albero porta l’asse in cerchio, quindi gira anche la direzione attorno a cui gira la ruota – e per questo serve una coppia.",
+        "rolling": "La ruota rotola senza strisciare: il suo centro percorre il cerchio a Ω·R, mentre il punto sulla pista sta fermo. Così gira R/a volte più veloce dell’albero.",
+        "spin": "Il momento angolare della ruota giace lungo il suo asse e punta verso l’albero. Un disco pieno ha attorno al suo asse il momento d’inerzia ½·m·a², un anello sottile, con tutta la massa sul bordo, il doppio: k vale ½ o 1.",
+        "torque": "L’albero gira l’asse e con esso il momento angolare: la sua direzione cambia di Ω ogni secondo. Questo richiede una coppia L·Ω attorno alla linea orizzontale che passa per lo snodo, di traverso all’asse.",
+        "press": "Attorno a questa linea lo snodo lascia inclinare liberamente l’asse; non può dare alcuna coppia. Il peso fa girare la ruota verso il basso, la pista spinge contro. La coppia che manca può darla solo la pista: spinge di ΔN in più, con il braccio di leva R – e R si semplifica.",
+        "hinge": "Perché la ruota percorra il cerchio, l’asse la tira verso il centro con F. E poiché niente sale né scende, lo snodo trattiene l’asse verso il basso con ΔN: la bilancia segna di più, l’albero viene sollevato di altrettanto, e il mulino intero non pesa di più.",
+        "numbers": "In questo montaggio la ruota gira {{spin}} volte al minuto. Il suo momento angolare è {{momentum}} kg·m²/s, l’albero lo gira con {{torque}} N·m, e con il braccio di leva di {{track}} m sono {{extra}} kN in più sulla pista.",
+        "left_out": "Tralasciati: la larghezza della ruota – un cilindro largo non può rotolare su un cerchio senza strisciare di traverso, ed è proprio questo che macina il materiale –, la massa dell’asse, la resistenza al rotolamento, l’aria, il cedimento della pista e l’inclinazione dell’asse che ne deriva. La rotazione è uniforme. Ogni ruota ha il suo snodo: due ruote su un unico asse rigido che attraversa l’albero annullerebbero le loro coppie nell’asse, che si fletterebbe soltanto."
+      },
+      "symbols": {
+        "omega": "la rotazione della ruota attorno al suo asse",
+        "Omega": "la rotazione dell’albero",
+        "R": "la distanza del centro della ruota dall’albero",
+        "a": "il raggio della ruota",
+        "L": "il momento angolare della ruota",
+        "Is": "il momento d’inerzia della ruota attorno al suo asse",
+        "k": "½ per il disco, 1 per l’anello",
+        "m": "la massa della ruota",
+        "M": "la coppia che gira la direzione del momento angolare",
+        "dN": "la spinta sulla pista oltre il peso",
+        "F": "il tiro dell’asse verso il centro",
+        "g": "l’accelerazione di gravità",
+        "Omega2": "la rotazione dell’albero alla quale la ruota preme con il doppio del suo peso",
+        "phi": "l’angolo dell’albero",
+        "psi": "l’angolo della ruota attorno al suo asse",
+        "dt": "la durata di un fotogramma"
+      },
+      "sweet": {
+        "ratio": "Dividendo la spinta in più per il peso, la massa e la distanza dall’albero spariscono. Restano il raggio della ruota e la rotazione, al quadrato – per questo il mulino preme esattamente lo stesso girato nell’altro verso.",
+        "formula": "La spinta in più in proporzione al peso: per il disco la metà che per l’anello.",
+        "numbers": "A {{rpm}} giri al minuto un disco di {{radius}} m di raggio preme il {{disc}} % in più di quanto pesa, un anello della stessa grandezza il {{ring}} % – il doppio, perché tutta la sua massa sta sul bordo.",
+        "twice_formula": "Quanto veloce deve girare l’albero perché la ruota prema con il doppio del suo peso.",
+        "twice": "Il disco preme con il doppio del suo peso da {{disc}} giri al minuto, l’anello da {{ring}}. Le ruote grandi ne chiedono meno: la rotazione scende con la radice quadrata del raggio.",
+        "magnus": "Un esempio dal libro sui giroscopi di Kurt Magnus (1971): una ruota di 20 cm di raggio, portata in cerchio 100 volte al minuto, preme sulla pista con una spinta in più già maggiore del suo peso – il {{share}} % in più.",
+        "chart_hint": "La rotazione per il doppio del peso rispetto al raggio della ruota, per il disco e l’anello; il punto è la ruota adesso."
+      },
+      "computed": {
+        "system": "Qui non c’è nessuna equazione differenziale da risolvere: con una rotazione uniforme ogni forza è una formula chiusa. A ogni fotogramma il disegno fa avanzare l’albero di Ω·Δt e la ruota di ω·Δt attorno al suo asse:",
+        "step": "L’angolo dell’albero e quello della ruota dopo un fotogramma.",
+        "hand": "Trascinando la manovella, l’angolo dell’albero segue la mano, e la rotazione è quella che la mano ha tenuto all’incirca nell’ultimo quarto di secondo.",
+        "check": "Le stesse formule stanno in Python (nel motore di calcolo) e nel browser; entrambi devono dare gli stessi numeri."
+      }
+    },
+    "checks": {
+      "cases": {
+        "mill": {
+          "spin": {
+            "title": "Quanto veloce rotola la ruota",
+            "setting": "Il mulino della pagina: un disco di 50 cm di raggio e una tonnellata, a 80 cm dall’albero, 30 giri al minuto.",
+            "reads": "Se la ruota rotola senza strisciare, il suo centro va a Ω·R e il suo bordo sulla pista sta fermo: ω = Ω·R/a.",
+            "why": "Verifica il numero su cui poggia tutto il resto: 5,03 al secondo, 48 giri al minuto."
+          },
+          "magnus": {
+            "title": "L’esempio di Magnus",
+            "setting": "Un disco di 20 cm di raggio, 100 giri al minuto.",
+            "reads": "Per un disco pieno la spinta in più in proporzione al peso è a·Ω²/(2g), qualunque siano la distanza dall’albero e la massa.",
+            "why": "Verifica la spinta in più contro un esempio della letteratura: 1,118 volte il peso, quindi più del peso, come dice la fonte."
+          },
+          "twice": {
+            "title": "Con il doppio del peso",
+            "setting": "Il disco della pagina, girato così veloce da premere con il doppio del suo peso.",
+            "reads": "Se la pista spinge con il doppio del peso, la spinta in più dà al braccio di leva proprio m·g·R; con L·Ω = ½·m·a·R·Ω² ne segue Ω = √(2g/a).",
+            "why": "Verifica la rotazione che la pagina indica per il doppio del peso: 59,81 giri al minuto."
+          },
+          "ring": {
+            "title": "Un anello invece di un disco",
+            "setting": "Il mulino della pagina con un anello sottile della stessa massa e grandezza.",
+            "reads": "Nell’anello tutta la massa sta sul bordo: il suo momento d’inerzia è m·a², il doppio di quello del disco, e così anche la spinta in più.",
+            "why": "Verifica la spinta in più dell’anello: 0,5032 volte il peso, il doppio di quella del disco.",
+            "step": "La prima fonte dà N = C·ψ̇²/r per una ruota con il momento d’inerzia C attorno al suo asse; vi si mette il C = m·r² dell’anello sottile dalla seconda e si divide per G = m·g."
+          },
+          "couple": {
+            "title": "Lo snodo trattiene l’asse verso il basso",
+            "setting": "Il mulino della pagina.",
+            "reads": "L’albero gira il momento angolare L con Ω: questo richiede la coppia Ω·L. Pista e snodo la danno come coppia di forze con il braccio di leva R: la pista spinge di ΔN in più, lo snodo tira di ΔN verso il basso.",
+            "why": "Verifica che la spinta in più sulla pista e il tiro dello snodo corrispondano alla coppia giroscopica attraverso il braccio R: 2467 N.",
+            "step": "Il τ = Ω × L di Tatum vale per ogni momento angolare che una rotazione Ω si porta dietro; qui L = I·ω con I = ½·m·a² del disco (terza fonte) e ω dal rotolamento (quarta). Che lo snodo non dia coppia e tiri verso il basso lo dice la seconda; la coppia di forze con il braccio R è l’unico passo."
+          },
+          "pull": {
+            "title": "Il tiro verso il centro",
+            "setting": "Il mulino della pagina: una tonnellata, a 80 cm dall’albero, 30 giri al minuto.",
+            "reads": "Il centro della ruota percorre un cerchio: per questo serve la forza centripeta m·R·Ω², e la dà l’asse.",
+            "why": "Verifica il tiro che la pagina indica: 7896 N."
+          }
+        }
+      },
+      "symbols": {
+        "mill_omega": "la rotazione della ruota attorno al suo asse",
+        "mill_Omega": "la rotazione dell’albero",
+        "mill_R": "la distanza del centro della ruota dall’albero",
+        "mill_a": "il raggio della ruota",
+        "mill_dN": "la spinta sulla pista oltre il peso",
+        "mill_m": "la massa della ruota",
+        "mill_Omega2": "la rotazione dell’albero alla quale la ruota preme con il doppio del suo peso",
+        "mill_Is_ring": "il momento d’inerzia dell’anello sottile attorno al suo asse",
+        "mill_Is": "il momento d’inerzia del disco attorno al suo asse",
+        "mill_hold": "la spinta in più sulla pista e il tiro dello snodo verso il basso",
+        "mill_L": "il momento angolare della ruota",
+        "mill_F": "il tiro dell’asse verso il centro"
+      }
+    }
+  }
+}

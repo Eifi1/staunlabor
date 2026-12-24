@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "unstir": {
+      "at": {
+        "cylinders": "Dos cilindros de vidrio verticales, uno dentro del otro, con glicerina en la rendija de 1,5 cm que los separa. En la glicerina flota una gota de tinta. Una manivela hace girar el cilindro interior; el exterior está quieto.",
+        "turn": "Gire la manivela cuatro veces: la gota se estira en una franja fina enrollada alrededor de la rendija y parece mezclada. Gírela cuatro veces hacia atrás: la gota se reúne de nuevo, casi como estaba.",
+        "origin": "Un clásico de las aulas de física: J. P. Heller lo describió en 1960 como una «demostración de desmezcla», y G. I. Taylor lo filmó en 1967."
+      },
+      "view": "Los dos cilindros vistos desde arriba: la glicerina en la rendija, la gota de tinta como puntos, en trazos donde se puso, y la manivela del cilindro interior",
+      "play": {
+        "title": "Girar la manivela",
+        "hint": "Arrastre el botón amarillo alrededor del centro, o gire con los botones: cuatro vueltas hacia delante y luego de vuelta al inicio. Las flechas del teclado giran poco a poco.",
+        "crank": "Manivela del cilindro interior",
+        "turns_value": "{{turns}} vueltas",
+        "forward": "Cuatro vueltas",
+        "back": "De vuelta al inicio",
+        "new_drop": "Gota nueva",
+        "caption": "Desde arriba. En trazos: donde se puso la gota. Junto al cilindro interior la glicerina gira con él; junto al vidrio exterior está quieta.",
+        "fast": "A su ritmo el número de Reynolds es {{re}}, mayor que 1: la inercia del líquido contaría, y el modelo la omite. Gire más despacio.",
+        "turned": "Cilindro girado",
+        "turns_unit": "vueltas",
+        "apart": "Tinta lejos de donde se puso",
+        "reynolds": "Número de Reynolds a su ritmo",
+        "time": "Desde que se puso la gota"
+      },
+      "change": {
+        "title": "Cambiar el objeto expuesto",
+        "hint": "Del agua a la miel: cuanto más fluido es el líquido, más rápido se dispersa la tinta y más cuenta la inercia del líquido.",
+        "viscosity": "Viscosidad del líquido",
+        "water": "Agua",
+        "glycerine": "Glicerina",
+        "honey": "Miel",
+        "viscosity_hint": "Lo espeso que es el líquido. Un líquido nuevo recibe una gota nueva. La densidad sigue siendo la de la glicerina, 1261 kg/m³.",
+        "thin": "Con esta viscosidad, el número de Reynolds al ritmo del objeto expuesto es {{re}} y el de Taylor {{ta}}: ya no es un flujo lento. El modelo de la página omite la inercia y aquí no vale. Un líquido real así de fluido no volvería: sigue girando cuando la mano se para y, pasado un número de Taylor de 1708, se enrolla en vórtices que llevan la tinta a través de la rendija.",
+        "reynolds": "Número de Reynolds, una vuelta en 4 s",
+        "minute": "La tinta se dispersa en un minuto",
+        "settle": "El rozamiento cruza la rendija en"
+      },
+      "symbols": {
+        "v": "la velocidad del líquido alrededor del eje",
+        "r": "la distancia al eje",
+        "omega": "la velocidad angular del cilindro interior",
+        "r1": "el radio del cilindro interior, 3 cm",
+        "r2": "el radio del vidrio exterior, 4,5 cm",
+        "a": "una constante del perfil, fijada por las paredes",
+        "b": "otra constante del perfil, fijada por las paredes",
+        "phi": "cuánto ha girado un anillo de líquido",
+        "alpha": "cuánto ha girado el cilindro interior",
+        "s": "la parte del giro del cilindro que hace el anillo: 1 en la pared interior, 0 en la exterior",
+        "re": "el número de Reynolds: inercia frente a rozamiento",
+        "rho": "la densidad del líquido",
+        "eta": "la viscosidad del líquido",
+        "d": "el ancho de la rendija, 1,5 cm",
+        "x2": "el cuadrado medio de cuánto se aleja la tinta en una dirección",
+        "diffusivity": "el coeficiente de difusión de la tinta",
+        "t": "el tiempo",
+        "kb": "la constante de Boltzmann",
+        "temperature": "la temperatura, aquí 20 °C",
+        "ink": "el radio de una molécula de tinta, supuesto de 0,5 nm"
+      },
+      "model": {
+        "intro": "La glicerina se adhiere a las dos paredes de vidrio. Junto al cilindro interior gira con él, junto al vidrio exterior está quieta, y entre ambos cada anillo de líquido se desliza sobre sus vecinos. Entre dos cilindros largos este flujo tiene un perfil sencillo, el flujo de Couette circular:",
+        "profile": "La velocidad cae desde la de la pared interior hasta cero en la exterior; Ω es lo rápido que gira el cilindro interior.",
+        "share": "Un anillo a la distancia r gira la parte s(r) de lo que gire el cilindro. El centro de la gota hace 0,352 de cada vuelta, su borde interior 0,64 y el exterior 0,14: cuatro vueltas estiran la gota a lo largo de dos vueltas de la rendija.",
+        "back": "La parte solo depende de dónde está el anillo, no de lo rápido ni de cuándo gire el cilindro. Gire el cilindro hasta donde empezó y cada anillo vuelve exactamente lo que avanzó: la gota está otra vez ahí.",
+        "reynolds": "Esto solo vale mientras el rozamiento supere a la inercia del líquido: un flujo de Stokes, con un número de Reynolds muy por debajo de 1. Entonces el flujo sigue al cilindro al instante y no tiene movimiento propio. La glicerina girada una vez en 4 s tiene Re = 0,63, y el rozamiento cruza la rendija en 0,20 s.",
+        "diffusion": "Lo que estropea la vuelta es la propia tinta: sus moléculas se mueven al azar. En la glicerina D vale 3,0·10⁻¹³ m²/s, así que la tinta se aleja 6,0 µm en un minuto. Un paso a través de la rendija cambia la parte del giro: tras cuatro vueltas de ida y vuelta al ritmo del objeto expuesto, la gota queda desviada 0,15 mm, en media cuadrática.",
+        "water": "El agua es 1410 veces más fluida. Al mismo ritmo su número de Reynolds es 890 (con la densidad de la glicerina, como la mantiene el control deslizante) y el de Taylor 320 000, muy por encima de 1708. Solo un flujo de Stokes marcha hacia atrás: un flujo con inercia depende de cómo se movió antes, sigue girando cuando la mano se para y, por encima de 1708, se enrolla en vórtices de Taylor que llevan la tinta a través de la rendija. El modelo de la página omite la inercia; con la viscosidad del agua solo muestra cuánto más rápido se dispersa la tinta, 0,23 mm en un minuto, no lo que hace el agua.",
+        "left_out": "Se omite: la inercia del líquido; los extremos de los cilindros arriba y abajo, donde el flujo no es el de cilindros largos; el peso de la tinta, que la hace hundirse despacio; y la altura de la gota: la página muestra la rendija desde arriba."
+      },
+      "computed": {
+        "drop": "La gota son 800 puntos que llenan un disco de 8 mm de diámetro en medio de la rendija, dispuestos en la espiral de un girasol.",
+        "step": "Cada fotograma gira cada punto exactamente la parte de su anillo del giro de la manivela, y luego le da un empujón aleatorio a través de la rendija y a lo largo de ella, en promedio tan grande como lo que la difusión lo desplaza en ese tiempo.",
+        "point": "dónde está un punto de la gota: su ángulo y su distancia al eje",
+        "turn": "cuánto giró la manivela en el fotograma",
+        "kick": "el empujón aleatorio del punto en dos direcciones",
+        "frame": "la duración del fotograma, cerca de una sesentava de segundo",
+        "exact": "No hay ecuación diferencial que recorrer paso a paso: un flujo lento es en cada instante lo que el cilindro hace de él, así que el giro es exacto. Los empujones salen de un generador con semilla fija, los mismos números en el navegador que en el motor; cada uno es uniforme, y su suma a lo largo de muchos fotogramas se extiende como la difusión. Un punto empujado contra una pared rebota en ella."
+      },
+      "chart": {
+        "turns": "Vueltas del anillo",
+        "radius": "Distancia al eje",
+        "inner_edge": "Gota, borde interior",
+        "outer_edge": "Gota, borde exterior"
+      },
+      "sweet": {
+        "trick": "El truco: cada anillo de líquido gira su propia parte del giro del cilindro, toda en la pared interior y nada en la exterior, y esa parte solo depende de dónde está el anillo. Así la gota se cizalla, no se mezcla: cada trozo de tinta se queda en su anillo. Girar hacia atrás deshace la cizalla anillo por anillo.",
+        "edges": "Tras cuatro vueltas del cilindro, el borde interior de la gota ha dado {{inner}} vueltas y el exterior {{outer}}: la gota queda estirada a lo largo de {{spread}} vueltas de la rendija.",
+        "blur": "Lo que queda es la difusión: en la glicerina la tinta se dispersa unos pocos micrómetros por minuto, y la gota vuelve con una precisión de 0,15 mm. Cuanto más fluido el líquido, más se difumina: pruebe el control deslizante."
+      }
+    },
+    "checks": {
+      "cases": {
+        "unstir": {
+          "profile": {
+            "title": "La velocidad a través de la rendija",
+            "setting": "Cilindro interior de 3 cm de radio, una vuelta en 4 s; el exterior, de 4,5 cm, quieto; el centro de la rendija.",
+            "reads": "Entre un cilindro interior que gira y uno exterior quieto, el líquido circula a v = A·r + B/r: con la velocidad de la pared interior junto a ella, sin velocidad junto a la exterior.",
+            "why": "Comprueba la parte de cada vuelta con la que la página mueve la tinta: en el centro de la rendija, a 3,75 cm del eje, el líquido va a 20,73 mm/s, 0,352 de la vuelta."
+          },
+          "reversal": {
+            "title": "Ida y vuelta",
+            "setting": "Glicerina; la gota girada cuatro vueltas hacia delante en 240 pasos de 6° y hacia atrás en cuatro vueltas enteras, sin que pase el tiempo, así que la tinta no puede dispersarse.",
+            "reads": "Un flujo de Stokes invertido en el tiempo cumple las mismas ecuaciones que el original. Vuelto a donde empezó, el cilindro devuelve cada trozo de tinta a su lugar de partida, se haya girado como se haya girado por el camino.",
+            "why": "Comprueba el corazón del objeto expuesto: los 800 puntos de la gota caen donde se pusieron, con mucho menos de un picómetro de error. En la página la tinta se dispersa mientras tanto, y cuatro vueltas de ida y vuelta al ritmo del objeto expuesto la dejan a 0,15 mm."
+          },
+          "reynolds": {
+            "title": "El rozamiento vence a la inercia",
+            "setting": "Glicerina a 20 °C, 1,261 g/cm³ y 1,412 Pa·s; una vuelta en 4 s.",
+            "reads": "El número de Reynolds ρ·u·L/μ compara la inercia del líquido con su rozamiento. Un flujo de Stokes lo necesita muy por debajo de 1.",
+            "why": "Comprueba el número que la página muestra para el objeto expuesto: Re = 0,63, menor que 1. No mucho menor: girada cuatro veces más rápido, la glicerina saldría del alcance del modelo.",
+            "step": "La fuente deja u y L a la convención. Aquí u es la velocidad de la pared interior Ω₁·R₁ y L la rendija R₂ − R₁, como es habitual para el flujo entre cilindros."
+          },
+          "taylor": {
+            "title": "Sin vórtices",
+            "setting": "Glicerina; una vuelta en 4 s; el cilindro exterior quieto (μ = 0).",
+            "reads": "Por encima de un número de Taylor de 1708, los círculos de un flujo de Couette se enrollan en vórtices de Taylor que llevan el líquido a través de la rendija. La fuente da el número para una rendija estrecha.",
+            "why": "Comprueba que la glicerina queda muy lejos: Ta = 0,16, diez mil veces menos. La rendija aquí, 1,5 cm alrededor de 3 cm, no es estrecha, así que 1708 es una orientación, no un umbral exacto."
+          },
+          "wander": {
+            "title": "La tinta se dispersa",
+            "setting": "Glicerina; la gota dejada en paz durante 10 s, a los 60 fotogramas por segundo de la página.",
+            "reads": "Una molécula que se mueve al azar se aleja en promedio √(2·D·t) en cada dirección, con D = k_B·T/(6π·η·r) para una esfera de radio r en un líquido de viscosidad η. La página toma la molécula de tinta con 0,5 nm de radio.",
+            "why": "Comprueba los empujones aleatorios de la página: se esperan 2,47 µm, los 800 puntos de la gota dan 2,51. Se permite: tres errores estándar de una media sobre 800 puntos, 5,3 %."
+          }
+        }
+      },
+      "symbols": {
+        "unstir_speed": "la velocidad del líquido alrededor del eje",
+        "unstir_radius": "la distancia al eje",
+        "unstir_rates": "las velocidades angulares de los cilindros interior y exterior",
+        "unstir_walls": "los radios de los cilindros interior y exterior",
+        "unstir_mu": "la razón de las dos velocidades angulares, Ω₂/Ω₁: 0 con el cilindro exterior quieto",
+        "unstir_eta": "la razón de los dos radios, R₁/R₂",
+        "unstir_ring_turn": "cuánto gira un anillo de líquido",
+        "unstir_share": "la parte del giro del cilindro que hace el anillo",
+        "unstir_cylinder_turn": "cuánto gira el cilindro interior",
+        "unstir_reynolds": "el número de Reynolds",
+        "unstir_density": "la densidad del líquido",
+        "unstir_wall_speed": "la velocidad de la pared interior",
+        "unstir_gap": "el ancho de la rendija",
+        "unstir_viscosity": "la viscosidad del líquido",
+        "unstir_taylor": "el número de Taylor",
+        "unstir_a": "la constante A del perfil",
+        "unstir_inner_rate": "la velocidad angular del cilindro interior",
+        "unstir_outer": "el radio del cilindro exterior",
+        "unstir_kinematic": "la viscosidad cinemática: viscosidad entre densidad",
+        "unstir_displacement": "cuánto se aleja una molécula en una dirección",
+        "unstir_diffusivity": "el coeficiente de difusión",
+        "unstir_time": "el tiempo",
+        "unstir_boltzmann": "la constante de Boltzmann",
+        "unstir_temperature": "la temperatura",
+        "unstir_dynamic": "la viscosidad del líquido",
+        "unstir_stokes_radius": "el radio de la molécula, tomada como esfera"
+      }
+    }
+  }
+}

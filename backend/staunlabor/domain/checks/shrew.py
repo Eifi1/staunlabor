@@ -5,7 +5,7 @@ mass from which rest alone keeps warm (derived).
 
 **The food is no exact proof**: the animals' air is not in the tables, and the page's shrew stands at 10 °C.
 
-There is no route: the page asks the port (``simulate/shrew.ts``), held to this engine by ``engine-cases.json``.
+There is no route: the page asks the port (``simulate/shrew.ts``), held to this engine by ``simulate/cases``.
 """
 
 from __future__ import annotations

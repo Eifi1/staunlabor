@@ -11,7 +11,6 @@ engine no longer gives.
 
 from __future__ import annotations
 
-import json
 import math
 from pathlib import Path
 
@@ -21,11 +20,12 @@ from staunlabor.domain import checks
 from staunlabor.domain.experiments import ring as r
 from staunlabor.domain.experiments import ring_figures
 from staunlabor.domain.experiments.constants import G
+from tests.unit.written_files import words_of
 
 pytestmark = pytest.mark.unit
 
 ROOT = Path(__file__).resolve().parents[3]
-DE = json.loads((ROOT / "frontend/src/shared/i18n/locales/de-CH.json").read_text(encoding="utf-8"))["experiments"]
+DE = words_of("de-CH")["experiments"]
 PAGE = DE["ring"]
 CASES = DE["checks"]["cases"]["ring"]
 

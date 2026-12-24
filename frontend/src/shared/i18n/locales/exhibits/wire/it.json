@@ -1,0 +1,184 @@
+{
+  "experiments": {
+    "wire": {
+      "at": {
+        "block": "Un blocco di ghiaccio poggia su due sostegni, sopra un cappio di filo con un peso pesante. Il filo affonda lentamente nel ghiaccio, attraversa tutto il blocco ed esce sotto – e il blocco resta in un pezzo solo.",
+        "track": "Sotto il filo il ghiaccio fonde, perché la pressione abbassa il suo punto di fusione. L’acqua gira attorno al filo e sopra rigela; resta solo una traccia sottile.",
+        "race": "Qui due fili pendono affiancati nello stesso blocco, ugualmente spessi e ugualmente caricati, ma di materiali diversi. Quale passa per primo?"
+      },
+      "view_scene": "Il blocco di ghiaccio di lato, con due fili e i loro pesi",
+      "view_chart": "Quanto in fretta affondano i cinque fili, a confronto",
+      "view_cut": "Un filo in sezione: sotto il ghiaccio fonde, sopra rigela, il calore lo attraversa",
+      "play": {
+        "title": "Appendere i pesi e guardare",
+        "hint": "Scegliete i due fili e avviate: i pesi pendono, i fili affondano. L’orologio corre in time-lapse.",
+        "left": "Filo di sinistra",
+        "right": "Filo di destra",
+        "materials": {
+          "copper": "Rame",
+          "aluminium": "Alluminio",
+          "steel": "Acciaio",
+          "stainless": "Acciaio inox",
+          "nylon": "Nylon"
+        },
+        "diameter": "Diametro dei fili",
+        "diameter_hint": "Un filo più sottile preme di più, e il calore ha una strada più corta: spesso la metà, affonda quattro volte più in fretta. I segni: 0,45 mm come da Telford e Turner, 0,5 mm come in questa pagina.",
+        "load": "Peso su ogni filo",
+        "load_hint": "Con il doppio del peso, il filo affonda il doppio più in fretta. Il segno in basso è il salto a 1 bar di sovrapressione: al di sotto, nelle misure, tutti i fili affondavano molto più lentamente del calcolo.",
+        "width": "Spessore del blocco",
+        "width_hint": "È la lunghezza di ogni filo nel ghiaccio; distribuito su una lunghezza maggiore, lo stesso peso preme meno. I segni: 1 cm come da Telford e Turner, 10 cm come in questa pagina. Il blocco è alto 10 cm.",
+        "lapse": "Time-lapse",
+        "lapse_60": "1 s = 1 min",
+        "lapse_600": "1 s = 10 min",
+        "lapse_3600": "1 s = 1 h",
+        "caption": "Il blocco di ghiaccio di lato, guardando lungo i fili: ogni filo è un punto, il suo cappio pende davanti e dietro il blocco fino al peso. Tratteggiata sopra il filo, la traccia che è rigelata.",
+        "clock": "dopo {{time}}",
+        "through": "passato dopo {{time}}",
+        "whole": "Il blocco resta intero.",
+        "minutes": "{{n}} min",
+        "hours": "{{n}} h",
+        "pressure": "Pressione sotto il filo",
+        "stress": "Sovrapressione alla base",
+        "drop": "Punto di fusione alla base",
+        "speed": "{{wire}}: velocità",
+        "through_tile": "{{wire}}: attraverso il blocco",
+        "heat": "{{wire}}: flusso di calore",
+        "transition": "1 bar raggiunto a",
+        "status": {
+          "left_faster": "{{left}} a sinistra passa dopo {{tl}}, {{right}} a destra dopo {{tr}}: il filo di sinistra affonda {{ratio}} volte più in fretta.",
+          "right_faster": "{{left}} a sinistra passa dopo {{tl}}, {{right}} a destra dopo {{tr}}: il filo di destra affonda {{ratio}} volte più in fretta.",
+          "same": "I due fili sono uguali ({{left}}) e veloci uguali: passano dopo {{tl}}.",
+          "fast": "Alla base la sovrapressione supera 1 bar. Nelle misure, qui i fili poco conduttori affondavano più o meno come calcolato, ma quelli di rame a volte solo a un ottavo (Drake e Shreve, 1973).",
+          "slow": "Alla base la sovrapressione resta sotto 1 bar. Nelle misure, qui tutti i fili affondavano molto più lentamente del calcolo (Drake e Shreve, 1973)."
+        }
+      },
+      "chart": {
+        "caption": "Quanto in fretta affonda ciascuno dei cinque fili con questo diametro, questo peso e questo blocco, secondo il calcolo, in millimetri al minuto (scala logaritmica). I due scelti sono a colori; tratteggiato per il rame, quanto più lento può risultare nelle misure: fino a un ottavo.",
+        "axis": "mm al minuto"
+      },
+      "trick": {
+        "caption": "Un filo in sezione, molto ingrandito. Sotto preme sul ghiaccio, che fonde; l’acqua gli gira attorno in una pellicola sottile e sopra rigela. Il calore liberato sopra scende attraverso il filo (frecce spesse) e il ghiaccio accanto (sottili).",
+        "freezes": "rigela a +{{dt}} °C",
+        "melts": "fonde a −{{dt}} °C",
+        "water": "acqua",
+        "heat": "calore"
+      },
+      "model": {
+        "intro": "Il ghiaccio è più leggero dell’acqua: gelando, l’acqua occupa circa il 9 % di spazio in più. Per questo, sotto pressione, il ghiaccio fonde già sotto 0 °C – la pressione lo spinge verso l’acqua, più densa.",
+        "clapeyron": "Di quanto scende il punto di fusione per ogni pascal di pressione (Clausius-Clapeyron): la temperatura di fusione per la differenza dei volumi specifici di acqua e ghiaccio, divisa per il calore di fusione.",
+        "clapeyron_numbers": "Con acqua a 999,84 kg/m³, ghiaccio a 916,7 kg/m³ e un calore di fusione di 333,55 kJ/kg, sono 0,0743 K per megapascal, 0,0074 K per bar. La curva di fusione dell’IAPWS, adattata alle misure, ha all’inizio la stessa pendenza entro lo 0,03 %.",
+        "stress_intro": "Il filo non preme ovunque allo stesso modo: alla base preme il ghiaccio più forte, sui fianchi non più dell’ambiente, sopra lo scarica. Secondo Nye, la pressione si distribuisce come il coseno dell’angolo.",
+        "stress": "La pressione attorno al filo, con l’angolo misurato dall’alto. Il suo picco alla base è il carico per lunghezza distribuito su metà della circonferenza del filo – Drake e Shreve la chiamano tensione motrice. Il peso diviso per l’ombra del filo è maggiore, di un fattore π/2.",
+        "stress_numbers": "Con 5 kg su un filo di 0,5 mm in un blocco spesso 10 cm, sono 6,2 bar alla base; diviso per l’ombra del filo sarebbero 9,8 bar.",
+        "drop": "Alla base, quindi, il ghiaccio fonde ΔT sotto il suo punto di fusione, e sopra l’acqua rigela altrettanto al di sopra.",
+        "drop_numbers": "A 6,2 bar sono solo 0,046 K; tra la base e la cima del filo ci sono 0,093 K.",
+        "heat_intro": "Il calore: dove sotto fonde ghiaccio, ogni secondo serve il calore di fusione di una striscia larga quanto il filo. Sopra, rigelando, se ne libera esattamente altrettanto. Deve scendere lungo il minuscolo salto di temperatura, attraverso il filo e il ghiaccio accanto.",
+        "heat": "Il calore che ogni secondo deve passare dall’alto in basso, e il salto di temperatura che gli serve. Per una pellicola d’acqua sottile, la conducibilità termica efficace è la media di quella del filo e di quella del ghiaccio (Nye 1967, come la scrivono Meyer, Bellamy e Rempel 2024).",
+        "speed": "Insieme danno la velocità di Nye: cresce con la conducibilità termica e con il peso, e cala con il quadrato del diametro.",
+        "speed_numbers": "Il rame, 401 W/(m·K), affonda così di 14,7 mm al minuto, e 3,7 W passano dall’alto in basso. L’alluminio fa 8,7 mm, l’acciaio 2,0 mm, l’acciaio inox 0,60 mm e un filo di nylon ancora 0,09 mm al minuto – con lui conduce quasi solo il ghiaccio, 2,22 W/(m·K).",
+        "measured": "Misurato, è più complicato. Nel 1973 Drake e Shreve tirarono fili di rame, cromel e nylon attraverso il ghiaccio: verso 1 bar di tensione motrice le velocità fanno un salto, di sessanta volte per il rame. Al di sotto tutti i fili erano molto più lenti del calcolo, perché attorno al filo si raccolgono sostanze disciolte. Al di sopra il calcolo reggeva per i fili poco conduttori, e il rame era fino a otto volte più lento. Per il filo di questa pagina il salto cade a 0,80 kg.",
+        "cold": "E sotto 0 °C? Nel 1963 Telford e Turner videro un filo d’acciaio affondare ancora in ghiaccio ben al di sotto del suo punto di fusione, solo molto più lentamente: tra filo e ghiaccio resta una pellicola d’acqua che scorre anche senza fusione per pressione. Il loro filo, di 0,45 mm, con 2,1 kg su 1 cm di ghiaccio, premeva con circa 45 atmosfere.",
+        "skating": "Nel pattinaggio, la pressione di una lama è ben lontana dal bastare per questa fusione; il rigelo non spiega perché il ghiaccio scivola (Wikipedia in inglese, «Regelation»)."
+      },
+      "computed": {
+        "system": "Il modello non ha bisogno di passi di tempo: finché peso e ghiaccio restano uguali, il filo affonda in modo uniforme. La sua profondità cresce linearmente con il tempo, finché esce sotto.",
+        "motion": "La profondità del filo dopo il tempo t, e il tempo attraverso il blocco di altezza H.",
+        "solved": "Si calcola la formula chiusa di Nye; il browser calcola le stesse righe del server e, a ogni fotogramma, la profondità dall’orologio. L’orologio corre in time-lapse: un secondo per un minuto, dieci minuti o un’ora.",
+        "left_out": "Tralasciato: ciò che Drake e Shreve misurarono oltre Nye – le sostanze disciolte che frenano ogni filo sotto 1 bar, il sottoraffreddamento e l’instabilità del fronte di congelamento che frenano il rame al di sopra, le bolle nella sua traccia; ghiaccio sotto 0 °C, attraverso cui un filo striscia molto più lentamente; il calore della stanza che entra lungo il filo; il filo che si piega e se regge il peso; il tempo perché un filo tiepido si raffreddi."
+      },
+      "sweet": {
+        "trick": "Fondere richiede calore, e sotto il filo non c’è nessuna fiamma. Il calore viene dall’alto, dove l’acqua rigela e ne libera esattamente altrettanto. Deve attraversare il filo verso il basso, con un salto di temperatura di nemmeno un decimo di grado – e il rame conduce il calore 28 volte meglio dell’acciaio inox.",
+        "numbers": "Con il ghiaccio accanto che conduce anch’esso, il filo di rame di questa pagina affonda 24 volte più in fretta di quello d’acciaio inox: 14,7 mm al minuto contro 0,60 mm, 10 cm in 6,8 minuti invece di 2,8 ore. Nelle misure il rame può essere fino a otto volte più lento; anche un ottavo sarebbe ancora tre volte più veloce dell’acciaio inox secondo il calcolo."
+      },
+      "symbols": {
+        "C": "pendenza di Clapeyron: di quanto scende il punto di fusione per pascal",
+        "Tm": "temperatura di fusione del ghiaccio",
+        "rho_w": "densità dell’acqua a 0 °C",
+        "rho_i": "densità del ghiaccio a 0 °C",
+        "L": "calore di fusione",
+        "sigma": "pressione del ghiaccio sul filo all’angolo θ",
+        "sigma0": "pressione sui fianchi, quella dell’ambiente",
+        "tau": "sovrapressione alla base: la tensione motrice",
+        "theta": "angolo, misurato dalla cima del filo",
+        "F": "peso sul filo",
+        "r": "raggio del filo",
+        "d": "diametro del filo",
+        "ell": "spessore del blocco lungo il filo",
+        "p": "peso diviso per l’ombra del filo",
+        "dT": "di quanto sotto il suo punto di fusione fonde il ghiaccio alla base",
+        "P": "calore che passa ogni secondo dall’alto in basso",
+        "v": "velocità del filo",
+        "k": "conducibilità termica efficace",
+        "kD": "conducibilità termica del filo",
+        "kE": "conducibilità termica del ghiaccio",
+        "y": "profondità del filo nel blocco",
+        "t": "tempo da quando sono appesi i pesi",
+        "H": "altezza del blocco",
+        "tH": "tempo attraverso il blocco"
+      }
+    },
+    "checks": {
+      "cases": {
+        "wire": {
+          "iapws": {
+            "title": "Sotto il filo: 0,0464 K più in basso",
+            "setting": "Il filo di rame di questa pagina, 0,5 mm, 5 kg, nel blocco di 10 cm: 6,243 bar di sovrapressione alla base.",
+            "reads": "IAPWS: la pressione di fusione del ghiaccio Ih è π = 1 + Σ aᵢ(1 − θ^bᵢ), con π = p/611,657 Pa e θ = T/273,16 K, con una precisione del 2 %. Meyer, Bellamy e Rempel: attorno al filo lo sforzo varia come f·cos θ/(πaℓ), e la variazione di temperatura per fondere e rigelare è ΔT = C₀·f/(πaℓ). Drake e Shreve: la tensione motrice è la forza per unità di lunghezza divisa per metà della circonferenza.",
+            "why": "Verifica la retta della pagina contro la curva di fusione misurata. A mano, con l’equazione dell’IAPWS invertita: sotto 101 325 Pa e 6,243 bar in più, il ghiaccio fonde 0,04644 K più in basso che sotto l’aria sola; la pagina calcola 0,04638 K, lo 0,15 % in meno."
+          },
+          "nye": {
+            "title": "Il rame secondo Nye: 0,2446 mm/s",
+            "setting": "Il filo di rame di questa pagina: 0,5 mm, 5 kg, blocco di 10 cm.",
+            "reads": "I dati sono scalati con la velocità di rigelo di Nye, v·a/(2k·C₀) = f/(πaℓ·ρᵢ·ℒ), dove la conducibilità efficace k è la media di quella del ghiaccio e del filo, per pellicole d’acqua sottili; C₀ = Tₘ(ρw − ρᵢ)/(ρᵢρw·ℒ). Il rame conduce 401 W/(m·K) a 0 °C, il ghiaccio 2,22; il ghiaccio ha 0,9167 g/cm³ a 0 °C, l’acqua 0,99984 g/mL; fondere 1 kg di ghiaccio richiede 333,55 kJ.",
+            "why": "Verifica la velocità della pagina con la formula di Nye, a mano: 2 · 201,61 W/(m·K) · 7,428·10⁻⁸ K/Pa · 49,03 N / (π · (0,25 mm)² · 0,1 m · 916,7 kg/m³ · 333 550 J/kg) = 0,2446 mm/s, 14,7 mm al minuto."
+          },
+          "copper_steel": {
+            "title": "Rame contro acciaio inox: 24,26 volte",
+            "setting": "A sinistra rame, a destra acciaio inox, tutto il resto uguale.",
+            "reads": "Il rigelo riesce meglio con materiali ad alta conducibilità termica come il rame, perché il calore di fusione deve passare dall’alto in basso. Il rame conduce 401 W/(m·K), l’acciaio inox (tipo 304) 14,4, il ghiaccio 2,22.",
+            "why": "Verifica il rapporto delle due velocità: (401 + 2,22)/(14,4 + 2,22) = 24,26.",
+            "step": "Nessuna fonte dà il rapporto. Nella formula di Nye tutto è uguale per i due fili tranne la conducibilità efficace k = (k_filo + k_ghiaccio)/2; le velocità stanno quindi come k_filo + k_ghiaccio."
+          },
+          "telford": {
+            "title": "Telford e Turner: circa 45 atmosfere",
+            "setting": "Un filo d’acciaio di 0,45 mm con 2,1 kg in un blocco di 1 cm, come da Telford e Turner.",
+            "reads": "Un filo d’acciaio di 0,045 cm di diametro, un carico di 2,1 kg, un blocco spesso in media 1,0 cm: la pressione sotto l’area proiettata del filo era di circa 45 atmosfere. Gilpin: la pressione sulla sezione del filo, P = F/(2Rl).",
+            "why": "Verifica la pressione della pagina contro la misura: 2,1 kg · 9,80665 m/s² / (0,045 cm · 1,0 cm) = 4,58 MPa, 45,2 atm; la fonte dice «circa 45», a un’atmosfera."
+          },
+          "transition": {
+            "title": "Il salto a 1 bar: 0,801 kg",
+            "setting": "Il filo di questa pagina, 0,5 mm in 10 cm di ghiaccio, con il peso a cui la tensione motrice è 1 bar.",
+            "reads": "Il calcolo semplice prevede velocità proporzionali alla tensione motrice, la forza per unità di lunghezza divisa per metà della circonferenza. Misurate, le velocità fanno un salto verso 1 bar (10⁵ Pa), di sei volte per il nylon, di sessanta per il rame.",
+            "why": "Verifica da quale peso la pagina calcola sopra il salto: 10⁵ Pa · π · 0,25 mm · 0,1 m / 9,80665 m/s² = 0,801 kg."
+          }
+        }
+      },
+      "symbols": {
+        "wire_pmelt": "pressione di fusione",
+        "wire_triple": "pressione e temperatura del punto triplo",
+        "wire_ab": "coefficienti dell’equazione dell’IAPWS",
+        "wire_T": "temperatura di fusione",
+        "wire_dT": "di quanto più in basso fonde il ghiaccio alla base",
+        "wire_p0": "pressione dell’aria",
+        "wire_tau": "tensione motrice",
+        "wire_v": "velocità del filo",
+        "wire_k": "conducibilità termica efficace",
+        "wire_kci": "conducibilità termica del filo e del ghiaccio",
+        "wire_C0": "pendenza di Clapeyron",
+        "wire_f": "carico sul filo",
+        "wire_a": "raggio del filo",
+        "wire_ell": "lunghezza del filo nel ghiaccio",
+        "wire_rho": "densità del ghiaccio e dell’acqua",
+        "wire_L": "calore di fusione",
+        "wire_Tm": "temperatura di fusione",
+        "wire_v12": "velocità dei due fili",
+        "wire_k12": "conducibilità termica dei due fili",
+        "wire_ki": "conducibilità termica del ghiaccio",
+        "wire_P": "pressione sulla sezione del filo",
+        "wire_F": "carico sul filo",
+        "wire_R": "raggio del filo",
+        "wire_m": "massa a cui la tensione motrice è 1 bar"
+      }
+    }
+  }
+}

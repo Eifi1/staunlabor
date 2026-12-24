@@ -45,8 +45,6 @@ const COMPLEXITY_LIMIT = 20;
 
 // Long by being lists, not logic. Each with its reason; a file joins only with one.
 const EXEMPT = new Set([
-  // The formula and legend of every check case: rows of TeX and symbols.
-  "src/features/experiments/check-formulas.ts",
   // The catalogue: one entry per exhibit, its path, topics, lessons and start day.
   "src/features/experiments/exhibits.ts",
   // The wire types of every exhibit's route: no code runs.

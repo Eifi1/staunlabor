@@ -1,0 +1,168 @@
+{
+  "experiments": {
+    "piston": {
+      "view_scene": "Il pistone del fuoco di lato: tubo, pistone e l’esca sulla sua punta",
+      "view_chart": "La temperatura dell’aria durante la spinta e dopo",
+      "view_trick": "La temperatura più alta dell’aria rispetto alla compressione, per quattro spinte più o meno rapide",
+      "at": {
+        "tube": "Un tubo stretto di vetro o di metallo, chiuso a un’estremità, e un pistone che vi entra a tenuta. In un piccolo incavo sulla punta del pistone c’è un batuffolo di cotone o di tessuto carbonizzato.",
+        "push": "Spinto con forza e in fretta, il pistone comprime l’aria a una piccola parte del suo volume, e nel vetro c’è un lampo: il cotone ha preso fuoco, per la sola aria. Spinto piano, non succede nulla.",
+        "question": "Non c’è fiamma né scintilla. Da dove viene il calore, e di quanto e quanto in fretta bisogna comprimere l’aria?"
+      },
+      "play": {
+        "title": "Spingere e guardare",
+        "hint": "Scegliete l’esca, di quanto e quanto in fretta spingere, poi spingete. Il disegno mostra la spinta rallentata o accelerata; il grafico, la temperatura dell’aria rispetto a quella dell’esca.",
+        "push": "Spingere",
+        "enough": "Quanto basta",
+        "tinder": "Esca",
+        "tinders": {
+          "cotton": "Cotone",
+          "paper": "Carta",
+          "charcloth": "Tessuto carbonizzato"
+        },
+        "wall": "Parete",
+        "wall_cools": "prende calore",
+        "wall_insulates": "isola (ideale)",
+        "ratio": "Compressione V₀/V",
+        "ratio_hint": "Di quanto la spinta comprime l’aria: 3 vuol dire a un terzo del suo volume. I segni: 15 come nella siringa del fuoco della UC Santa Barbara, 25 come si costruiscono i pistoni del fuoco (Wikipedia).",
+        "stroke": "Durata della spinta",
+        "stroke_hint": "Quanto dura la spinta, a velocità costante. Più è rapida, meno calore può prendere la parete prima della fine. Il segno: un decimo di secondo, come in questa pagina.",
+        "bore": "Alesaggio",
+        "bore_hint": "La larghezza interna del tubo. Un alesaggio più largo tiene più a lungo il calore dell’aria, ma la stessa pressione spinge allora su un pistone più grande. I segni: 6,5 mm, il centro dei 6–7 mm che Wikipedia indica per i pistoni del fuoco piccoli, e 14 mm per quelli grandi.",
+        "room": "Temperatura ambiente",
+        "room_hint": "Quella dell’aria all’inizio e quella della parete. I segni: 20 °C come in questa pagina, 27 °C (300 K) come nell’esempio di Wikipedia.",
+        "caption": "Il pistone del fuoco di lato: a sinistra il tubo chiuso, da destra il pistone, sulla sua punta l’esca. L’aria è tanto più colorata quanto più è calda; il segno sotto il tubo mostra fin dove arriva la spinta. Il tubo è in scala nella lunghezza, disegnato più largo di quanto sia. La spinta è mostrata rallentata o accelerata; l’orologio indica il suo tempo.",
+        "air_short": "Aria",
+        "flash": "Lampo!",
+        "glow": "Brace",
+        "status": {
+          "lights": "Compressa a 1/{{ratio}} in {{time}}, l’aria arriva a {{peak}} °C. {{tinder}}: servono {{ignition}} °C, e prende fuoco.",
+          "cold": "Compressa a 1/{{ratio}} in {{time}}, l’aria arriva solo a {{peak}} °C. {{tinder}}: servono {{ignition}} °C, non brucia nulla."
+        },
+        "peak": "L’aria al massimo",
+        "ideal": "Senza perdite",
+        "pressure": "Pressione alla fine",
+        "force": "Forza alla fine",
+        "work": "Lavoro della mano",
+        "lost": "di cui nella parete",
+        "least": "Compressione necessaria con questa spinta",
+        "least_never": "nemmeno 40",
+        "slowest": "Spinta più lenta che accende",
+        "slowest_never": "nemmeno la più rapida",
+        "slowest_always": "anche 20 s",
+        "tau": "Costante di tempo all’inizio"
+      },
+      "chart": {
+        "caption": "La temperatura dell’aria durante la spinta e per altrettanto tempo dopo, con il pistone tenuto: con la parete che prende calore (continua) e senza perdite (tratteggiata). La linea è la temperatura di accensione dell’esca; il punto segue la spinta.",
+        "axis": "°C",
+        "end": "fine della spinta"
+      },
+      "trick": {
+        "caption": "Quanto si scalda l’aria di questa pagina rispetto alla compressione, per spinte di 10 ms, 0,1 s, 1 s e 10 s, e senza perdite (tratteggiata). La linea sono i 235 °C del cotone.",
+        "axis_ratio": "compressione"
+      },
+      "model": {
+        "intro": "Comprimere un gas vuol dire compiere lavoro su di esso. Se il calore non può uscire, tutto quel lavoro resta nell’aria come calore: si scalda, e la sua pressione sale più in fretta di quanto il volume si riduca. Un motore diesel accende così il suo carburante, senza scintilla. Il contrario è nella pagina degli emisferi di Magdeburgo: l’aria che si espande di colpo si raffredda. Il motore Stirling comprime ed espande l’aria a turno.",
+        "adiabatic": "Un gas ideale compresso senza che il calore attraversi la sua parete mantiene T·V^(γ−1). Compresso a 1/r del suo volume, la sua temperatura si moltiplica per r^(γ−1) e la sua pressione per r^γ; γ vale 7/5 per l’aria, le cui molecole hanno due atomi.",
+        "adiabatic_numbers": "Da 20 °C, compressa a un terzo, l’aria arriverebbe a 181,8 °C; a un venticinquesimo, come si costruiscono i pistoni del fuoco (Wikipedia: «about 25 to 1»), a 789,2 °C e 91,8 bar. Il cilindro di motore di Wikipedia, 10:1 da 300 K, arriva a 753,6 K.",
+        "work": "Il lavoro che la mano compie sull’aria: senza perdite e, per confronto, a temperatura ambiente, quando la parete se lo prende tutto.",
+        "work_numbers": "Comprimere a un venticinquesimo l’aria di questa pagina, 3,32 cm³, costa 2,21 J senza perdite e solo 1,08 J a temperatura ambiente: la differenza è il calore che resta nell’aria.",
+        "wall_intro": "Ma la parete è a temperatura ambiente, e l’aria le cede calore mentre viene compressa. Quanto in fretta? La pagina prende il modo più lento con cui il calore esce da un cilindro chiuso attraverso tutte le sue pareti e lascia uscire tutto il calore dell’aria a quel ritmo (ricavato: nessuna fonte lo dà per un gas che viene compresso). La conducibilità termica dell’aria non dipende dalla sua densità, solo dalla sua temperatura (la tabella del TPRC per l’aria da 100 a 1500 K).",
+        "cooling": "Il primo principio per l’aria: comprimerla la scalda a (γ − 1)·T volte la parte di volume che perde ogni secondo; la parete la raffredda verso la temperatura ambiente con la costante di tempo τ.",
+        "tau": "La costante di tempo: il calore dell’aria in ogni metro cubo, p/((γ−1)·T), diviso per ciò che prende la parete, la conducibilità per il ritmo del modo più lento in un cilindro di raggio R e della lunghezza ℓ della colonna d’aria fino al pistone.",
+        "tau_numbers": "Nel pistone di questa pagina, 6,5 mm di alesaggio e 10 cm di lunghezza, l’aria all’inizio perde il suo calore con τ = 62 ms; compressa a un venticinquesimo in un decimo di secondo, alla fine con 0,30 s. L’aria compressa tiene il calore più a lungo: ogni centimetro cubo ne contiene 25 volte tanto e non lo cede più in fretta.",
+        "tinder_intro": "Quando prende fuoco l’esca? La pagina dice: appena l’aria è stata calda quanto la sua temperatura di accensione. Le fibre di cotone si accendono a 455 °F, 235 °C (Wikipedia, «Fire piston»); la carta a 506 K, 233 °C (le note di dimostrazione dell’Oberlin College); il tessuto carbonizzato, carbonizzato come il carbone di legna, a 349 °C, l’estremo basso dell’intervallo del carbone (Wikipedia, «Char cloth»). Il tessuto carbonizzato richiede più calore del cotone, ma resta in brace; il cotone fa un lampo e basta.",
+        "least": "Senza perdite, la compressione minima che porta l’aria da T₀ alla temperatura di accensione T_z dell’esca: T·V^(γ−1) mantenuto, risolto per V₀/V.",
+        "tinder_numbers": "Da 20 °C, senza perdite, il cotone richiede una compressione di 3,96, la carta 3,91, il tessuto carbonizzato 6,56.",
+        "race_numbers": "Con la parete che prende calore, il cotone richiede una compressione di 4,1 con una spinta di 10 ms, 5,7 in un decimo di secondo, 15,7 in un secondo e 29,4 in tre; in dieci secondi non basta nemmeno 40. Compressa 25 volte, l’aria di questa pagina accende il cotone con una spinta fino a 2,3 s."
+      },
+      "computed": {
+        "system": "Il modello sono due equazioni del primo ordine, per la temperatura dell’aria e il lavoro compiuto su di essa, mentre il volume si riduce a ritmo costante; dopo la spinta il pistone resta tenuto per altrettanto tempo e agisce solo la parete.",
+        "equations": "La temperatura dell’aria e il lavoro della mano, calcolati insieme passo per passo. Il volume scende lungo una retta nella durata t_s della spinta; la pressione segue dalla legge dei gas ideali.",
+        "solved": "Risolto con il metodo classico di Runge-Kutta a passi uguali, almeno 480 durante la spinta e nessuno più lungo di un quarto della costante di tempo più breve che la spinta può raggiungere; altrettanti per il tempo tenuto. La compressione minima e la spinta più lenta si trovano dimezzando, quaranta volte: la temperatura più alta cresce con la compressione e cala con la durata della spinta. Il browser calcola le stesse righe del server.",
+        "left_out": "Tralasciato: l’aria rimescolata dal pistone in movimento, che porta il calore alla parete più in fretta di quanto lo conduca l’aria ferma, e i primi istanti, in cui l’aria vicino alla parete si raffredda prima del resto. Entrambi rendono la perdita reale più grande; la spinta più lenta che indica la pagina è quindi un limite superiore. Il riscaldamento dell’esca stessa: il cotone deve assorbire calore prima di arroventarsi, e l’aria è così calda solo per un istante; per questo i veri pistoni del fuoco comprimono circa 25 volte invece di 4. Una guarnizione che perde, il pistone che rallenta mentre la pressione sale, il vetro che si scalda, γ che cala ad alte temperature, e la combustione stessa."
+      },
+      "sweet": {
+        "trick": "Comprimere scalda l’aria, la parete la raffredda: una gara. Una spinta rapida la vince, perché il calore non ha il tempo di uscire e l’aria diventa calda quasi come senza perdite. Una lenta la perde: la parete prende il calore man mano che nasce, l’aria resta vicina alla temperatura ambiente, come dice la legge di Boyle, e non brucia nulla. Di quanto bisogna comprimere l’aria dipende da quanto in fretta.",
+        "numbers": "Compressa a un venticinquesimo in un decimo di secondo, l’aria di questa pagina arriva a 634,1 °C invece di 789,2 °C; dei 1,95 J che mette la mano, 0,19 J sono finiti nella parete alla fine. Un alesaggio di 14 mm tiene di più il calore, e il cotone richiede allora in un decimo di secondo una compressione di soli 4,4, ma ogni compressione costa 4,6 volte la forza: a 25 il pistone stretto richiede già 257 N alla fine."
+      },
+      "symbols": {
+        "T": "temperatura dell’aria",
+        "T0": "temperatura ambiente: quella dell’aria all’inizio e quella della parete",
+        "V": "volume dell’aria",
+        "V0": "volume dell’aria prima della spinta",
+        "r": "compressione, V₀/V",
+        "p": "pressione dell’aria",
+        "p0": "pressione ambiente, 101 325 Pa",
+        "gamma": "rapporto delle capacità termiche dell’aria",
+        "W": "lavoro della mano senza perdite",
+        "Wiso": "lavoro a temperatura ambiente",
+        "t": "tempo dall’inizio della spinta",
+        "tau": "costante di tempo con cui la parete prende il calore dell’aria",
+        "k": "conducibilità termica dell’aria a T (TPRC)",
+        "j01": "primo zero della funzione di Bessel J₀",
+        "R": "raggio dell’alesaggio",
+        "ell": "lunghezza della colonna d’aria fino al pistone",
+        "L": "lunghezza della colonna d’aria prima della spinta",
+        "rstar": "compressione necessaria senza perdite",
+        "Tz": "temperatura di accensione dell’esca",
+        "Vdot": "quanto in fretta cambia il volume",
+        "ts": "durata della spinta"
+      }
+    },
+    "checks": {
+      "cases": {
+        "piston": {
+          "engine": {
+            "title": "Il motore di Wikipedia: 753,6 K",
+            "setting": "Il pistone di questa pagina senza perdite, compresso 10 volte da 300 K (26,85 °C).",
+            "reads": "Il cilindro di un motore a benzina: 1 L compresso a 0,1 L, l’aria come gas di molecole biatomiche con γ = 7/5, da circa 300 K e 1 bar: una temperatura finale di 753 K, cioè 479 °C. Un gas ideale compresso senza scambio di calore mantiene costante T·V^(γ−1).",
+            "why": "Verifica i passi della pagina rispetto alla formula chiusa. A mano: 300 K · 10^0,4 = 753,6 K, che la fonte arrotonda a 753 K."
+          },
+          "ucsb": {
+            "title": "La siringa del fuoco della UC Santa Barbara: 44,31 atm",
+            "setting": "Senza perdite, compresso 15 volte da 295 K.",
+            "reads": "Per l’aria γ = 1,40, e p₂ = p₁(V₁/V₂)^γ. Con un rapporto di compressione di 15 la pressione in fondo alla corsa è (1 atm)(15)^1,40 = 44,3 atm, e la temperatura (295 K)(15)^0,40 = 870 K.",
+            "why": "Verifica la pressione alla fine della spinta rispetto a quella della fonte. A mano: 15^1,4 = 44,31 atmosfere."
+          },
+          "cotton": {
+            "title": "Cotone senza perdite: 3,956",
+            "setting": "Senza perdite, da 20 °C, con cotone.",
+            "reads": "Le fibre di cotone si accendono a 455 °F (235 °C) e fanno un lampo vivo, ma non tengono la brace. Un gas ideale compresso senza scambio di calore mantiene costante T·V^(γ−1).",
+            "why": "Verifica la compressione minima che la pagina trova dimezzando. A mano: (508,15 K/293,15 K)^(5/2) = 3,956.",
+            "step": "Nessuna fonte dà la compressione. Mantenendo T·V^(γ−1) dalla temperatura ambiente T₀ alla temperatura di accensione T_z si ottiene V₀/V = (T_z/T₀)^(1/(γ−1)); 455 °F sono 508,15 K."
+          },
+          "work": {
+            "title": "Compresso 25 volte: 2,206 J",
+            "setting": "Il pistone di questa pagina, 6,5 mm e 10 cm, senza perdite, compresso 25 volte.",
+            "reads": "Il lavoro del gas è W = ∫P dV, e W = −α·P₁V₁·((V₂/V₁)^(1−γ) − 1), con α il numero di gradi di libertà diviso 2. I pistoni del fuoco comprimono circa 25 a 1; quelli piccoli hanno un alesaggio di 6–7 mm.",
+            "why": "Verifica il lavoro che la pagina somma passo per passo rispetto alla formula chiusa. A mano: 5/2 · 101 325 Pa · 3,318 cm³ · (25^0,4 − 1) = 2,206 J, il lavoro compiuto sull’aria."
+          },
+          "slow": {
+            "title": "Una spinta lenta: i 202 650 Pa di Boyle",
+            "setting": "Compresso a metà in 20 s, con la parete che prende calore.",
+            "reads": "Spingendo piano, il calore prodotto dal lavoro passa dal gas nella parete del tubo e la temperatura resta più o meno costante; comprimendo troppo piano, il calore va nell’ambiente. Legge di Boyle: a temperatura costante il prodotto di pressione e volume resta lo stesso, P₁V₁ = P₂V₂.",
+            "why": "Verifica che la costante di tempo della parete fa seguire la legge di Boyle a una spinta lenta. A mano: 2 · 101 325 Pa = 202 650 Pa; la pagina finisce lo 0,24 % sopra, l’aria 0,7 K più calda dell’ambiente; è ammesso un centesimo."
+          }
+        }
+      },
+      "symbols": {
+        "piston_T2": "temperatura dell’aria dopo la compressione",
+        "piston_T1": "temperatura dell’aria prima",
+        "piston_V12": "compressione: volume prima diviso volume dopo",
+        "piston_gamma": "rapporto delle capacità termiche dell’aria",
+        "piston_p2": "pressione dopo la compressione",
+        "piston_p1": "pressione prima",
+        "piston_r": "compressione minima per l’esca",
+        "piston_Tz": "temperatura di accensione del cotone",
+        "piston_T0": "temperatura ambiente",
+        "piston_W": "lavoro del gas (negativo nella compressione)",
+        "piston_alpha": "numero di gradi di libertà diviso 2",
+        "piston_P1": "pressione prima della compressione",
+        "piston_V1": "volume prima della compressione",
+        "piston_p2_pa": "pressione dopo la compressione lenta",
+        "piston_p1_pa": "pressione ambiente"
+      }
+    }
+  }
+}

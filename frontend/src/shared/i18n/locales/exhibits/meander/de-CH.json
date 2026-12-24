@@ -1,0 +1,182 @@
+{
+  "experiments": {
+    "meander": {
+      "at": {
+        "river": "Von oben gesehen zieht ein Fluss in der Ebene Schlinge um Schlinge. Daneben liegen oft gebogene Seen: Altarme, die er sich selbst abgeschnitten hat.",
+        "page": "Hier geben Sie einem fast geraden Fluss einen kleinen Bogen und lassen in einem Rechenmodell bis zu 300 Jahre vergehen."
+      },
+      "view_river": "Der Fluss von oben, blasser die abgeschnittenen Schlingen",
+      "view_chart": "Wie viel länger der Fluss mit den Jahren wird als das Tal",
+      "view_growth": "Wie schnell flache Bögen je nach ihrer Länge wachsen oder verflachen",
+      "scene": {
+        "year": "Jahr {{year}}",
+        "downstream": "flussabwärts"
+      },
+      "play": {
+        "title": "Lassen Sie den Fluss wandern",
+        "hint": "Lassen Sie die Jahre laufen oder springen Sie 50 Jahre weiter; nach {{most}} Jahren ist Schluss. Jede neue Einstellung beginnt wieder im Jahr 0.",
+        "leap": "+{{years}} Jahre",
+        "start": "So beginnt der Fluss",
+        "start_one": "ein Bogen",
+        "start_crooked": "leicht krumm",
+        "start_even": "gleiche Bögen",
+        "size": "Höhe der ersten Bögen",
+        "size_hint": "So weit weicht der Fluss anfangs von der Geraden ab, bei «leicht krumm» nur ungefähr. Kleine Bögen brauchen länger, aber im Fluss der Seite genügen auch 5 m.",
+        "bends": "Bögen im Tal",
+        "bends_hint": "Auf 12 km Tal, je ein Bogen links und rechts zusammen als einer gezählt. Bei 5 wachsen sie im Fluss der Seite fast am schnellsten, bei 100 m Höhe werden sie dort ab 10 zuerst flacher.",
+        "width": "Breite des Flusses",
+        "width_hint": "In diesem Modell wandert ein breiter Fluss schneller und schneidet seine Schlingen früher ab. Die Länge der Bögen, die am schnellsten wachsen, ändert die Breite allein nicht.",
+        "depth": "Tiefe des Flusses",
+        "depth_hint": "In tieferem Wasser bremst der Grund weniger: Ein Bogen wirkt weiter flussabwärts nach, und im Modell werden die Bögen länger.",
+        "caption": "Eine Sekunde sind {{years}} Jahre. Der Fluss ist so breit gezeichnet, wie er im Massstab ist; blasser die Schlingen, die er abgeschnitten hat. Das gerechnete Stück Tal, 12 km, wiederholt sich links und rechts.",
+        "status": {
+          "straight": "Jahr {{years}}: Der Fluss sieht fast gerade aus.",
+          "curved": "Jahr {{years}}: Der Fluss schwingt hin und her und ist {{times}}-mal so lang wie das Tal.",
+          "meandering": "Jahr {{years}}: Der Fluss mäandriert und ist {{times}}-mal so lang wie das Tal.",
+          "cut_one": "Eine Schlinge hat er schon abgeschnitten.",
+          "cut_many": "{{count}} Schlingen hat er schon abgeschnitten.",
+          "even_grow": "Bögen von {{length}} m wachsen hier, solange sie flach sind, um {{percent}} % pro Jahr.",
+          "even_fade": "Bögen von {{length}} m verflachen hier, solange sie flach sind, um {{percent}} % pro Jahr."
+        },
+        "sinuosity": "Flusslänge durch Tallänge",
+        "length": "Länge des Flusses",
+        "belt": "Breite des Mäandergürtels",
+        "cut_offs": "Abgeschnittene Schlingen",
+        "fastest": "So lange Bögen wachsen am schnellsten",
+        "widths": "Das sind so viele Flussbreiten",
+        "growth": "Ihr Wachstum, solange sie flach sind",
+        "percent": "% pro Jahr",
+        "drift": "So schnell wandern sie flussabwärts",
+        "per_year": "m/Jahr",
+        "shortest": "Kürzere Bögen verflachen",
+        "memory": "So weit wirkt ein Bogen nach"
+      },
+      "chart": {
+        "caption": "Wievielmal so lang wie das Tal der Fluss ist. Mit den Bögen steigt die Kurve, mit jeder abgeschnittenen Schlinge fällt sie. Gestrichelt: ab 1.5 nennt man einen Fluss mäandrierend.",
+        "axis_times": "Flusslänge durch Tallänge",
+        "axis_years": "Jahre"
+      },
+      "trick": {
+        "caption": "Der Fluss der Seite: Wie schnell flache Bögen wachsen, je nachdem, wie lang ein Bogen nach links und einer nach rechts zusammen sind. Gestrichelt die Länge, die gewinnt.",
+        "axis_growth": "Wachstum, % pro Jahr",
+        "axis_length": "Länge der Bögen, km",
+        "fastest": "Am schnellsten",
+        "grow": "über der Linie: sie wachsen",
+        "fade": "darunter: sie verflachen"
+      },
+      "model": {
+        "water": "In einem Bogen fliesst das Wasser aussen schneller und trägt dort das Ufer ab. Zugleich strömt es am Grund zur Innenseite, wo Sand und Kies liegen bleiben. So rückt der ganze Fluss nach aussen, und seine Breite bleibt ungefähr gleich.",
+        "rate": "So schnell rückt der Fluss zur Seite. Je enger der Bogen, desto grösser seine Krümmung. Im Modell zählt der Bogen an Ort und Stelle mit minus eins und das Mittel der Bögen flussaufwärts mit 2.5, die nahen stärker als die fernen. In einem langen gleichmässigen Bogen bleiben 1.5, und der Fluss rückt nach aussen.",
+        "memory": "So weit flussabwärts wirkt ein Bogen nach, bis auf gut ein Drittel. Erst nach dieser Strecke hat der Grund die schiefe Strömung ausgebremst. Im Fluss der Seite, 6 m tief, sind es 273 m.",
+        "growth": "Für flache, gleichmässige Bögen lässt sich die Regel ausrechnen: Sie wachsen jedes Jahr um denselben Anteil. Ist σ negativ, verflachen sie.",
+        "fastest": "Die Länge der Bögen, die am schnellsten wachsen, und die Grenze, unter der alle verflachen. Im Fluss der Seite sind es 2248 m und 1399 m. Beide hängen im Modell nur an der Strecke, die ein Bogen nachwirkt, also an Tiefe und Reibung.",
+        "widths": "2248 m sind 11.2 Breiten dieses Flusses. An wirklichen Flüssen massen Leopold und Langbein 10 bis 14 Breiten, im Mittel 11. An wirklichen Flüssen wächst die Länge mit der Breite; im Modell hängt sie nur an Tiefe und Reibung. Die gute Übereinstimmung liegt darum am gewählten Fluss: Bei gleicher Breite und 10 m Tiefe gäbe das Modell 18.7.",
+        "sinuosity": "Wie stark ein Fluss sich windet: seine Länge durch die des Tals. Ein gerader hat 1; ab 1.5 nennt man ihn mäandrierend.",
+        "oxbow": "Wird der Hals einer Schlinge zu schmal, bricht der Fluss hindurch, oft bei Hochwasser, und nimmt den kürzeren Weg. Die Enden der alten Schlinge verlanden, und zurück bleibt ein gebogener See, ein Altarm.",
+        "to_teacup": "Die Strömung am Grund zur Innenseite, im Kleinen:",
+        "to_washboard": "Auch hier wächst eine kleine Unebenheit von selbst zum Muster:"
+      },
+      "computed": {
+        "points": "Der Fluss ist eine Kette von Punkten, alle rund 50 m einer, in der Mitte zwischen den Ufern. An jedem Punkt gibt der Kreis durch ihn und seine beiden Nachbarn die Krümmung.",
+        "chain": "Das Mittel der Bögen flussaufwärts braucht keine Summe über den ganzen Fluss: Jeder Punkt übernimmt es von seinem Vorgänger, etwas abgeschwächt, und gibt die eigene Krümmung dazu.",
+        "step": "Dann rückt jeder Punkt quer zum Fluss, 25-mal für ein Jahr. Je länger der Fluss, desto geringer sein Gefälle und desto langsamer alles; so rechnet es auch das Programm, dem die Seite folgt.",
+        "neck": "Kommen sich zwei Stellen des Flusses auf zwei Flussbreiten nahe, von Mitte zu Mitte, wird die Schlinge dazwischen abgeschnitten.",
+        "chosen": "Das Modell stammt von Alan Howard und Thomas Knutson (1984); gerechnet wird es wie in Zoltan Sylvesters offenem Programm meanderpy, mit dessen Beispielfluss: 200 m breit, 6 m tief, Reibungsbeiwert 0.011, k = 60 m pro Jahr. Die Jahre auf der Seite hängen an diesem k; wo die Ufer fester sind, dauert alles länger.",
+        "left_out": "Weggelassen: das Wasser selbst, für das die Regel steht; Hochwasser und die Abkürzungen, die es quer über weite Schlingen gräbt; feste und weiche Ufer; der Rand des Tals; das Verlanden der Altarme. Mit den Einstellungen vom Anfang breiten sich die Schlingen im Modell in 300 Jahren auf 31 Flussbreiten aus; wirkliche Mäandergürtel haben meist 15 bis 18. Howard und Knutson liessen sehr enge Bögen wieder langsamer wandern; neuere Messungen am Amazonas fanden das nicht, und die Seite folgt ihnen. Was rechts hinausfliesst, kommt links wieder herein."
+      },
+      "sweet": {
+        "push": "Ein gerader Fluss ist wie ein Bleistift auf der Spitze: möglich, aber nicht von Dauer. Der kleinste Bogen lenkt das schnelle Wasser an sein äusseres Ufer. Dort wird Erde abgetragen, der Bogen wird grösser und lenkt das Wasser noch stärker ab. In diesem Modell werden aus einem einzigen Bogen von 100 m, der halben Flussbreite, nach 76 Jahren Mäander, und nach gut 100 Jahren ist die erste Schlinge abgeschnitten.",
+        "memory": "Warum bekommen die Schlingen alle etwa dieselbe Grösse? Im Modell, weil das Wasser einen Bogen nicht sofort vergisst. Folgen links und rechts zu dicht aufeinander, hebt sich das Nachwirken auf, und kleine Bögen verflachen. Sehr lange Bögen sind so sanft, dass sie kaum etwas bewirken. Dazwischen liegt eine Länge, die am schnellsten wächst. Ohne dieses Nachwirken wüchsen die kleinsten Knicke am schnellsten.",
+        "never": "Probieren Sie 12 gleiche Bögen von 100 m Höhe: Sie verflachen, und nach 50 Jahren wirkt der Fluss gerade. Doch nach 300 Jahren windet er sich trotzdem, weil winzige Ungenauigkeiten der Rechnung genügen. In der Natur genügt irgendein Hindernis, das der Zufall dem Fluss in den Weg legt."
+      },
+      "symbols": {
+        "v": "Tempo, mit dem der Fluss zur Seite rückt, nach rechts positiv",
+        "k": "wie leicht das Ufer nachgibt",
+        "W": "Breite des Flusses",
+        "C": "Krümmung, eins durch den Radius des Bogens; in Linksbögen positiv, in Rechtsbögen negativ",
+        "Cbar": "Krümmung, flussaufwärts gemittelt",
+        "s": "Ort am Fluss, der Strömung nach",
+        "xi": "Strecke flussaufwärts",
+        "ell": "Strecke, die ein Bogen nachwirkt",
+        "D": "Tiefe des Flusses",
+        "Cf": "Reibungsbeiwert des Grundes",
+        "sigma": "Wachstum flacher Bögen",
+        "q": "Wellenzahl der Bögen",
+        "lambda": "Länge eines Bogens links und eines rechts zusammen",
+        "lmax": "Länge der Bögen, die am schnellsten wachsen",
+        "l0": "Länge, unter der Bögen verflachen",
+        "S": "Windungsgrad (Sinuosität)",
+        "L": "Länge des Flusses",
+        "Lv": "Länge des Tals",
+        "Cbari": "gemitteltes Nachwirken am Punkt i",
+        "Ci": "Krümmung am Punkt i, in Linksbögen positiv, in Rechtsbögen negativ",
+        "di": "Abstand vom Punkt davor",
+        "xi_point": "Ort des Punktes i auf der Karte",
+        "ni": "Richtung quer zum Fluss, flussabwärts gesehen nach rechts",
+        "vi": "Tempo am Punkt i",
+        "dt": "Zeitschritt, 1/25 Jahr"
+      }
+    },
+    "checks": {
+      "cases": {
+        "meander": {
+          "memory": {
+            "title": "So weit wirkt ein Bogen nach: 273 m",
+            "setting": "Ein Bogen von 100 m, Fluss 200 m breit und 6 m tief, Jahr 0.",
+            "reads": "Die Tiefe geteilt durch das Doppelte des Reibungsbeiwerts.",
+            "why": "Prüft die Länge, an der im Modell alle anderen hängen. 6 m durch 0.022 sind 273 m."
+          },
+          "widths": {
+            "title": "Bögen von rund elf Flussbreiten",
+            "setting": "Ein Bogen von 100 m, Fluss 200 m breit und 6 m tief, Jahr 0.",
+            "reads": "Die Länge der Bögen, die am schnellsten wachsen, geteilt durch die Breite des Flusses.",
+            "why": "Prüft das Modell an wirklichen Flüssen: 10 bis 14 Breiten, im Mittel 11. Es kommt auf 11.2, aber nur bei dieser Tiefe und Reibung; ein Beweis für das Modell ist das nicht."
+          },
+          "sine": {
+            "title": "Eine Sinuskurve: 1.216-mal so lang",
+            "setting": "5 gleiche Bögen von 382 m Höhe, Fluss 200 m breit und 6 m tief, Jahr 0.",
+            "reads": "Die Länge der Kurve sin x, geteilt durch die gerade Strecke.",
+            "why": "Prüft, wie die Seite die Länge des Flusses misst. Ihre Punkte liegen 50 m auseinander, darum kommt sie um 0.02 % zu kurz heraus."
+          },
+          "grows": {
+            "title": "Bögen von 2400 m wachsen: aus 10 m werden 29 m",
+            "setting": "5 gleiche Bögen von 5 m Höhe, Fluss 200 m breit und 6 m tief, nach 20 Jahren.",
+            "reads": "Vom äussersten Punkt links bis zum äussersten rechts, von Anfang an um 5.5 % pro Jahr gewachsen.",
+            "why": "Prüft die Rechnung Schritt für Schritt an der ausgerechneten Regel. Erlaubt ist 1 %, denn die Punkte liegen 50 m auseinander.",
+            "step": "Keine gelesene Quelle gibt diese Formel. Sie folgt aus der Regel des Programms für eine flache Sinuswelle: Die Krümmung ist q² mal die Höhe, und das Mittel flussaufwärts lässt davon den Anteil 1/(1 + q²ℓ²) im Takt mit dem Bogen."
+          },
+          "fades": {
+            "title": "Bögen von 1000 m verflachen: aus 40 m werden 7 m",
+            "setting": "12 gleiche Bögen von 20 m Höhe, Fluss 200 m breit und 6 m tief, nach 10 Jahren.",
+            "reads": "Vom äussersten Punkt links bis zum äussersten rechts, von Anfang an um 15.9 % pro Jahr geschrumpft.",
+            "why": "Prüft, dass zu kurze Bögen verschwinden. Auf einen Bogen links und rechts kommen nur 20 Punkte, darum sind 3 % erlaubt.",
+            "step": "Keine gelesene Quelle gibt diese Formel. Sie folgt aus der Regel des Programms für eine flache Sinuswelle: Die Krümmung ist q² mal die Höhe, und das Mittel flussaufwärts lässt davon den Anteil 1/(1 + q²ℓ²) im Takt mit dem Bogen."
+          },
+          "drift": {
+            "title": "Die Bögen wandern: 40 m im Jahr",
+            "setting": "Ein Bogen von 100 m, Fluss 200 m breit und 6 m tief, Jahr 0.",
+            "reads": "Das Tempo flussabwärts der flachen Bögen, die am schnellsten wachsen.",
+            "why": "Prüft die andere Folge des Nachwirkens: Es drückt erst hinter dem Scheitel am stärksten, und so schiebt sich der Bogen flussabwärts.",
+            "step": "Keine gelesene Quelle gibt diese Formel. Sie folgt aus derselben Regel: Der Teil des Mittels, der dem Bogen um eine Viertelwelle nachhinkt, verschiebt ihn, statt ihn zu vergrössern. Zur Kontrolle ist das Mittel hier als Integral ausgerechnet, nicht mit der Formel."
+          }
+        }
+      },
+      "symbols": {
+        "meander_k": "wie leicht das Ufer nachgibt",
+        "meander_W": "Breite des Flusses",
+        "meander_ell": "Strecke, die ein Bogen nachwirkt",
+        "meander_D": "Tiefe des Flusses",
+        "meander_Cf": "Reibungsbeiwert des Grundes",
+        "meander_sigma": "Wachstum flacher Bögen",
+        "meander_q": "Wellenzahl der Bögen",
+        "meander_lmax": "Länge der Bögen, die am schnellsten wachsen",
+        "meander_S": "Windungsgrad (Sinuosität)",
+        "meander_x": "Winkel in der Sinuskurve",
+        "meander_B": "Breite des Mäandergürtels",
+        "meander_a": "Höhe der Bögen am Anfang",
+        "meander_t": "Zeit",
+        "meander_c": "Tempo, mit dem die Bögen flussabwärts wandern"
+      }
+    }
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "surfer": {
+      "at": {
+        "web": "Elf Webseiten, A bis K, und Links dazwischen. Auf einer davon beginnt ein Surfer. Er liest nichts: Er würfelt, welchem Link er folgt. Ab und zu wird ihm langweilig, dann springt er auf irgendeine Seite.",
+        "count": "Gezählt wird, wo er landet. Jeder Ring zeigt, welchen Teil seiner Zeit er auf die Dauer auf der Seite verbringt, die Füllung, wie es bisher war. Dieser Anteil ist das Gewicht der Seite, ihr PageRank.",
+        "play": "Sie können Links setzen und löschen, den Surfer nie oder immer springen lassen und der letzten Seite mit einer Linkfarm nach vorn helfen. Das Verfahren ist das von 1998; eine heutige Suchmaschine berücksichtigt viel mehr."
+      },
+      "view_web": "Das Netz: Seiten als Ringe, so gross wie ihr Anteil, Links als Pfeile, darauf der Surfer",
+      "view_shares": "Die Anteile der Seiten als Balken, gerechnet und bisher gezählt",
+      "view_near": "Wie falsch die Anteile noch sind, über die Klicks des Surfers und über die Runden der Rechnung",
+      "view_votes": "Links zu jeder Seite und ihr Anteil, die wichtigste Seite zuoberst",
+      "view_boredom": "Die Anteile der Seiten über der Wahrscheinlichkeit, einem Link zu folgen",
+      "page_label": "Seite {{page}}, Anteil {{share}} %",
+      "farm_page_label": "Farmseite {{page}}, Anteil {{share}} %",
+      "play": {
+        "title": "Auf gut Glück durchs Netz",
+        "hint": "Lassen Sie den Surfer laufen. Oder tippen Sie zwei Seiten nacheinander an: Der Link von der ersten zur zweiten kommt dazu oder fällt weg.",
+        "step": "Ein Klick weiter",
+        "again": "Neue Würfe",
+        "network": "Netz",
+        "networks": {
+          "eleven": "Elf Seiten",
+          "three": "Drei Seiten",
+          "ring": "Sechs im Kreis"
+        },
+        "speed": "Klicks pro Sekunde",
+        "speeds": {
+          "2": "2",
+          "50": "50",
+          "5000": "5000"
+        },
+        "caption_web": "Die Fläche eines Rings ist der Anteil der Seite, die Füllung der bisherige Lauf. Je dicker ein Link, desto mehr trägt er.",
+        "caption_shares": "Umriss: der Anteil auf die Dauer, gerechnet. Gefüllt: wie oft der Surfer bisher dort war.",
+        "caption_near": "Wie viel von den Anteilen noch auf falschen Seiten liegt. Gestrichelt: 1/√n. Für eine Stelle mehr braucht der Surfer hundertmal so viele Klicks, die Rechnung bei d = 0.85 rund 14 Runden mehr.",
+        "d": "Wahrscheinlichkeit d, einem Link zu folgen",
+        "d_hint": "Sonst ist der Surfer gelangweilt und springt. 1998 war d meist 0.85. Bei 1 springt er nur noch aus Sackgassen, bei 0 jedes Mal.",
+        "farm": "Linkfarm für {{page}}, Seiten",
+        "farm_hint": "So viele neue Seiten verweisen nur auf {{page}}, und {{page}} verweist nur noch auf sie.",
+        "links_back": "Links wie am Anfang",
+        "farm_page": "Farmseite {{k}}",
+        "status": {
+          "chosen": "Gewählt ist {{page}}. Tippen Sie auf eine zweite Seite, um den Link dorthin zu setzen oder zu löschen.",
+          "start": "Ausgelost für den Anfang: {{page}}.",
+          "link": "Klick {{n}}: dem Link von {{from}} nach {{to}} gefolgt.",
+          "jump": "Klick {{n}}: Sprung von {{from}} nach {{to}}.",
+          "run": "Nach {{n}} Klicks liegen noch {{wrong}} % der Anteile auf falschen Seiten."
+        }
+      },
+      "figures": {
+        "clicks": "Klicks",
+        "jumps": "davon Sprünge: {{n}}",
+        "wrong": "Noch falsch verteilt",
+        "first": "Zuvorderst: Seite {{page}}",
+        "back": "Wieder dort, im Mittel nach",
+        "back_unit": "Klicks",
+        "looked": "Seite {{page}}",
+        "place": "Platz {{place}}, Links dorthin: {{links}}",
+        "rounds": "Runden bis unter 0.1 % Fehler",
+        "rounds_never": "mehr als 200 oder nie"
+      },
+      "near": {
+        "axis": "Klicks oder Runden",
+        "surfer": "Surfer, nach Klicks",
+        "rounds": "Rechnung, nach Runden"
+      },
+      "votes": {
+        "links": "Links zur Seite",
+        "share": "Anteil"
+      },
+      "boredom": {
+        "axis": "Wahrscheinlichkeit d, einem Link zu folgen"
+      },
+      "sweet": {
+        "who": "Es zählt nicht, wie viele Links auf eine Seite zeigen, sondern woher sie kommen. Im Netz der elf Seiten, wie es zu Beginn steht, zeigt auf C ein einziger Link, auf E zeigen sechs. Trotzdem hat C 34.3 % und E nur 8.1 %: Der eine Link kommt von B, der wichtigsten Seite, und B hat keinen zweiten, mit dem C teilen müsste.",
+        "caption_votes": "Links im Bild: jeder Strich ein Link zur Seite. Rechts: ihr Anteil, bei den Links und dem d, die oben eingestellt sind, ohne Linkfarm.",
+        "try": "Probieren Sie es oben aus: Ein neuer Link von B nach K hebt K von 1.6 auf 13.3 %, gleichauf mit C, das nun teilen muss. Ein Link von J nach K bringt K nur auf 2.3 %.",
+        "boredom": "Ohne Langeweile ginge es nicht. B und C verweisen nur aufeinander: Wer dort ankommt, bleibt. Bei d = 1 verbringt der Surfer auf die Dauer alle Zeit auf diesen zwei Seiten, und über die neun anderen ist nichts mehr zu erfahren. Bei d = 0 springt er jedes Mal, und alle Seiten sind gleich. Der Wert von 1998 liegt dazwischen.",
+        "caption_boredom": "Der Anteil jeder Seite von «immer gelangweilt» links bis «nie» rechts. Beschriftet sind die drei grössten, senkrecht steht das eingestellte d."
+      },
+      "model": {
+        "intro": "Eine Seite ist wichtig, wenn wichtige Seiten auf sie verweisen. Das klingt nach einem Kreis, denn auch deren Gewicht steckt in Links. Der Surfer löst ihn auf: Auf die Dauer ist er auf jeder Seite einen festen Teil der Zeit, und diese Anteile hängen so zusammen:",
+        "share": "Auf die Seite i kommt er auf zwei Wegen: durch einen Sprung, der jede der N Seiten gleich oft trifft, oder über einen Link von einer Seite j, die ihren Anteil gleichmässig auf ihre Links aufteilt. Eine Seite ohne Links zählt, als verwiese sie auf alle. Zusammen ergeben die Anteile 1.",
+        "c": "Für C im Netz der elf Seiten: Aus Sprüngen kommen 1.6 %, alles Übrige von B, das nur diesen einen Link hat und 85 % seines Anteils weitergibt.",
+        "ends": "Zwei Dinge hielten einen Surfer auf, der nur Links folgt. Eine Sackgasse wie A hat keinen Ausgang; von dort springt er immer. Eine Falle sind Seiten, die nur aufeinander verweisen, wie B und C; aus ihr hilft nur die Langeweile. Im Bericht von 1999 heisst sie «rank sink», ein Ausguss für das Gewicht.",
+        "back": "So viele Klicks dauert es im Mittel, bis er wieder auf derselben Seite ist: 2.6 bei B, 62 bei G.",
+        "farm": "Eine Linkfarm sind m Seiten, die nur auf eine Zielseite verweisen, und die Zielseite nur auf sie. In einem Netz ohne Sackgassen verstärkt sie bei d = 0.85 das, was von aussen kommt, 3.6-mal und fügt 0.46 · m/N hinzu. Im Netz der elf Seiten heben sechs Farmseiten K von 1.6 auf 21.4 % und damit vor B. Suchmaschinen müssen solche Gruppen darum erkennen.",
+        "written": "Im Aufsatz von 1998 steht 1 − d ohne das N. So geschrieben sind alle Zahlen N-mal so gross, bei B 4.23 statt 0.384, und ergeben zusammen N, nicht 1, wie es dort heisst. Auch nennt der Text d die Wahrscheinlichkeit, sich zu langweilen; nach der Formel ist das 1 − d. Hier wird mit Anteilen gerechnet, die zusammen 1 ergeben.",
+        "history": "Sergey Brin und Larry Page beschrieben das Verfahren 1998 an der Universität Stanford; sein Name, PageRank, spielt auf Page an und auf «web page», die Webseite. Für 26 Millionen Seiten rechnete ein mittlerer Arbeitsplatzrechner einige Stunden. Der Gedanke ist älter: Edmund Landau schlug 1895 eine solche Rechnung vor, um den Sieger eines Schachturniers zu bestimmen.",
+        "today": "Der Anteil sagt nichts darüber, worum es auf einer Seite geht. Schon die Suchmaschine von 1998 achtete daneben auf die gesuchten Wörter, auf ihre Nähe zueinander und auf den Text der Links. Heute ist er nur eines von vielen Merkmalen."
+      },
+      "symbols": {
+        "x_i": "Anteil der Seite i, zwischen 0 und 1",
+        "d": "Wahrscheinlichkeit, einem Link zu folgen, hier 0.85",
+        "N": "Zahl der Seiten",
+        "j": "jede Seite j mit einem Link zur Seite i",
+        "L_j": "Zahl der Links auf der Seite j",
+        "x_abc": "Anteile der Seiten A, B und C",
+        "T_i": "Klicks bis zur Rückkehr auf die Seite i, im Mittel",
+        "y": "Anteil der Zielseite",
+        "x": "was von aussen zur Zielseite kommt, ihr Teil der Sprünge eingerechnet",
+        "m": "Zahl der Farmseiten",
+        "vec": "alle Anteile, untereinander geschrieben",
+        "G": "Tabelle der Übergänge: von der Seite j in der Spalte zur Seite i in der Zeile",
+        "S": "Teil, der von j nach i geht: 1 durch die Zahl der Links auf j, wenn einer davon zu i führt, sonst 0; hat j keine Links, 1/N",
+        "k": "Nummer der Runde",
+        "e_k": "Teil der Anteile, der nach k Runden noch auf falschen Seiten liegt",
+        "n": "Zahl der Klicks",
+        "n_i": "Besuche auf der Seite i"
+      },
+      "computed": {
+        "system": "Hier läuft keine Zeit, die Anteile sind ein lineares Gleichungssystem mit einer Unbekannten je Seite. Für höchstens 23 Seiten wird es genau gelöst, durch Elimination.",
+        "eigen": "Gesucht sind die Anteile, an denen ein weiterer Klick nichts mehr ändert: der Eigenvektor der Tabelle G zum Eigenwert 1.",
+        "rounds": "Für ein echtes Netz ist Elimination zu aufwendig. Man beginnt mit gleichen Anteilen und lässt jede Seite den ihren über ihre Links weitergeben, Runde um Runde. Was noch falsch liegt, schrumpft dabei jedes Mal mindestens um den Faktor d: Bei den elf Seiten ist es nach 29 Runden weniger als ein Tausendstel. Im Bericht von 1999 reichten für 322 Millionen Links rund 52 Runden; 0.85⁵² ist 0.0002.",
+        "run": "Der Surfer würfelt mit einem Zufallsgenerator, ein Wurf je Klick. Seine Zählung nähert sich den Anteilen langsam: Nach 100 Klicks liegen im Mittel 9 % falsch, nach 10 000 noch 0.9 %.",
+        "never": "Bei d = 1 kommt die Rechnung mit Runden nicht ans Ziel: B und C tauschen ihre Anteile jedes Mal, für immer. Gezeigt wird dort der Grenzwert für d gegen 1, das Mittel über eine lange Zeit.",
+        "left_out": "Weggelassen: die gesuchten Wörter, Links, die mehr zählen als andere, und Seiten, die kommen und gehen. Und so klickt niemand; der Surfer ist ein Bild für die Rechnung."
+      }
+    },
+    "checks": {
+      "cases": {
+        "surfer": {
+          "eleven": {
+            "title": "Elf Seiten: B hat 38.4 %",
+            "setting": "Elf Seiten, d = 0.85.",
+            "reads": "Zur Zeichnung in der Wikipedia steht die genaue Lösung als Bruch: 222 822 800 durch 579 662 461.",
+            "why": "Prüft die Anteile samt der Sackgasse A, die als Link auf alle Seiten zählt."
+          },
+          "half": {
+            "title": "Öfter gelangweilt: E hat 15.2 %",
+            "setting": "Elf Seiten, d = 0.5.",
+            "reads": "Dieselbe Quelle gibt die Lösung für jedes d an. Für E ist sie dieser Bruch.",
+            "why": "Prüft, wie die Anteile von d abhängen. Bei d = 0.85 hat E 8.1 %."
+          },
+          "three": {
+            "title": "Drei Seiten, nie gelangweilt: A hat 40 %",
+            "setting": "Drei Seiten, d = 1.",
+            "reads": "Page, Brin, Motwani und Winograd zeichnen drei Seiten mit den Anteilen 0.4, 0.2 und 0.4.",
+            "why": "Prüft die Rechnung ohne Sprünge. Sie läuft hier mit d = 1 − 10⁻⁹, was erst weit hinter dem Komma auffällt."
+          },
+          "farm": {
+            "title": "Linkfarm aus sechs Seiten: F hat 41.7 %",
+            "setting": "Sechs Seiten im Kreis, dazu sechs Farmseiten für F, d = 0.85.",
+            "reads": "Das Lehrbuch von Leskovec, Rajaraman und Ullman: Die Farm verstärkt, was von aussen kommt, um 1/(1 − d²) und fügt d/(1 + d) · m/N hinzu.",
+            "why": "Prüft die Linkfarm. Ohne sie hätte F 16.7 %, so viel wie jede der sechs Seiten.",
+            "step": "Das Lehrbuch lässt den Teil der Sprünge weg, der die Zielseite trifft, weil er in einem grossen Netz nicht zählt. Hier gehört er dazu. Mit t = (1 − d)/N hat A den Anteil t, B hat t(1 + d) und so weiter bis E. Mit dem, was E weitergibt, und dem eigenen t wird x = t(1 + d + … + d⁵) = (1 − d⁶)/N."
+          },
+          "rate": {
+            "title": "Jede Runde lässt 85 % des Fehlers",
+            "setting": "Elf Seiten, d = 0.85.",
+            "reads": "Haveliwala und Kamvar beweisen: Der zweite Eigenwert der Tabelle ist dem Betrag nach höchstens d. Um diesen Faktor schrumpft der Fehler auf die Dauer in jeder Runde.",
+            "why": "Prüft die Runden. Weil B und C ihre Anteile immerzu tauschen, ist es hier genau d. Verglichen wird der Fehler nach 60 Runden mit dem nach 59."
+          },
+          "run": {
+            "title": "100 000 Klicks: zu 38.5 % auf B",
+            "setting": "Elf Seiten, d = 0.85, die ersten Würfe der Seite, 100 000 Klicks.",
+            "reads": "Brin und Page: Die Wahrscheinlichkeit, dass der Zufallssurfer eine Seite besucht, ist ihr PageRank.",
+            "why": "Prüft die Würfe gegen den gerechneten Anteil. Bei so vielen Klicks streut die Zählung um etwa 0.12 Prozentpunkte; erlaubt ist gut das Dreifache."
+          }
+        }
+      },
+      "symbols": {
+        "surfer_xB": "Anteil der Seite B",
+        "surfer_xE": "Anteil der Seite E",
+        "surfer_xABC": "Anteile der drei Seiten",
+        "surfer_d": "Wahrscheinlichkeit, einem Link zu folgen",
+        "surfer_y": "Anteil der Zielseite F",
+        "surfer_x": "was von aussen zu F kommt, der eigene Teil der Sprünge eingerechnet",
+        "surfer_m": "Zahl der Farmseiten, 6",
+        "surfer_N": "Zahl aller Seiten, 12",
+        "surfer_e": "Teil der Anteile, der nach k Runden falsch liegt",
+        "surfer_lambda": "zweitgrösster Eigenwert der Tabelle der Übergänge",
+        "surfer_nB": "Besuche auf B",
+        "surfer_n": "Klicks, 100 000"
+      }
+    }
+  }
+}

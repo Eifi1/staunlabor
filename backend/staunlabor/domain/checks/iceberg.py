@@ -13,7 +13,7 @@ library) and Spada and others 2013 were not read; the depths are Michailos and o
 of 2023.
 
 There is no time loop: the page draws the browser port (``simulate/iceberg.ts``), held to
-this engine by ``engine-cases.json``. The expected values are the sources' own numbers,
+this engine by ``simulate/cases``. The expected values are the sources' own numbers,
 never the engine's functions.
 """
 

@@ -1,0 +1,149 @@
+{
+  "experiments": {
+    "mozart": {
+      "at": {
+        "game": "Zwei Würfel, eine Zahlentafel und ein Notenblatt mit 176 nummerierten Takten. Sie würfeln sechzehnmal: In jeder Spalte der Tafel nennt die Augensumme den Takt, der gespielt wird. Hintereinander ergeben die sechzehn Takte einen Walzer.",
+        "print": "N. Simrock in Bonn druckte das Spiel in den 1790er-Jahren unter Mozarts Namen; dass es von Mozart stammt, ist nicht belegt.",
+        "seven": "Eine 7 fällt sechsmal so oft wie eine 2 oder eine 12. Und doch ist fast jeder Walzer, den Sie würfeln, noch nie gespielt worden."
+      },
+      "view": "Die beiden Würfel des letzten Wurfs und die Zahlentafel, die bisher gewählten Takte hervorgehoben",
+      "roll": "Ihr Walzer als Notenrolle, {{bars}} seiner 16 Takte gewürfelt",
+      "first_part": "1. Teil",
+      "second_part": "2. Teil",
+      "play": {
+        "title": "Würfeln",
+        "hint": "Werfen Sie die beiden Würfel einmal oder gleich sechzehnmal. Jeder Wurf hebt in der nächsten Spalte den Takt hervor, den seine Augensumme wählt; sind alle sechzehn geworfen, hören Sie Ihren Walzer an. «Neuer Walzer» würfelt den nächsten mit anderen Zufallszahlen, «+10 Walzer» zehn auf einmal für die Auszählung unten. Derselbe Walzer fällt jedes Mal gleich.",
+        "one": "Werfen",
+        "all": "Alle sechzehn",
+        "new": "Neuer Walzer",
+        "batch": "+{{n}} Walzer",
+        "batch_label": "{{n}} Walzer würfeln",
+        "caption": "Walzer {{waltz}}: die Würfel des letzten Wurfs über der Zahlentafel, hervorgehoben der Takt, den jeder Wurf wählte, am stärksten der letzte; markiert der Buchstabe der nächsten Spalte. Schematisch.",
+        "waiting": "Würfeln Sie für Spalte A des ersten Teils.",
+        "status_first": "Wurf {{throw}}: {{a}} + {{b}} = {{sum}}. Spalte {{letter}} des ersten Teils: Takt {{bar}}.",
+        "status_second": "Wurf {{throw}}: {{a}} + {{b}} = {{sum}}. Spalte {{letter}} des zweiten Teils: Takt {{bar}}.",
+        "roll": "Ihr Walzer als Notenrolle: eine Zeile für jede Taste, die Oberstimme über dem Bass, gepunktet das eingestrichene C, über jedem Takt seine Nummer. Im achten Takt ausgefüllt der Bass vor der Wiederholung, umrandet der, der in den zweiten Teil führt. Beim Abspielen zeigt ein Strich, wo der Walzer steht.",
+        "chance": "Genau diesen Walzer ergeben sechzehn Würfe mit der Wahrscheinlichkeit {{chance}}.",
+        "listen": "Anhören",
+        "stop": "Stopp",
+        "sound_hint": "Jede Note ein weicher Ton; der Walzer mit Wiederholung dauert {{seconds}} s.",
+        "volume": "Lautstärke",
+        "answer": "{{count}} verschiedene Walzer, nicht 11¹⁶ = {{naive}}: In zwei Spalten haben die Würfel fast nichts zu wählen. Warum, zeigt der Trick unten."
+      },
+      "figures": {
+        "throws": "Würfe",
+        "waltzes": "Gewürfelte Walzer",
+        "sevens": "Siebenen (%)",
+        "seven": "Erwartet für die 7 (%)",
+        "different": "Verschiedene Walzer"
+      },
+      "chart": {
+        "hint": "Wie oft jede Augensumme in all Ihren Würfen fiel. Sobald die Antwort draussen ist, gestrichelt: wie oft sie im Mittel fällt, 1 : 2 : 3 : 4 : 5 : 6 : 5 : 4 : 3 : 2 : 1.",
+        "thrown": "Gewürfelt",
+        "expected": "Erwartet",
+        "count": "Würfe",
+        "sum": "Augensumme der beiden Würfel"
+      },
+      "model": {
+        "intro": "Jede Seite eines Würfels liegt gleich oft oben, und die beiden Würfel fallen unabhängig voneinander: Jedes der 6 · 6 = 36 Paare von Seiten ist gleich wahrscheinlich. Eine Augensumme S entsteht aus so vielen Paaren, wie sie ergeben: die 7 aus sechs (1 + 6, 2 + 5, … 6 + 1), die 2 und die 12 aus je einem.",
+        "sum": "Die Wahrscheinlichkeit einer Augensumme ist die Zahl ihrer Paare durch 36: Eine 7 fällt sechsmal so oft wie eine 2 oder eine 12.",
+        "columns": "Die Tafel nennt 176 Takte, jeden einmal: sechzehn Spalten zu elf. Elf Zahlen in jeder der sechzehn Spalten sehen nach 11¹⁶ = 4.59 · 10¹⁶ Walzern aus. Doch nicht jede Zahl ist ein anderer Takt. In Spalte H des ersten Teils stehen alle elf für dieselbe Musik, einen G-Dur-Akkord vor der Wiederholung. In Spalte H des zweiten Teils stehen zehn der elf für denselben Schlusstakt; nur die 11 wählt einen anderen, Takt 78.",
+        "count": "Die Zahl der verschiedenen Walzer ist das Produkt der verschiedenen Takte jeder Spalte: elf in vierzehn Spalten, einer und zwei in der letzten Spalte jedes Teils. Rund sechzigmal weniger als 11¹⁶, und immer noch 759 Billionen.",
+        "likely": "Die Würfel wählen sie nicht alle gleich oft. Der wahrscheinlichste Walzer nimmt in jeder Spalte den Takt mit den meisten Paaren, den der 7: sechzehn Siebenen. In Spalte H des ersten Teils ergibt jede Augensumme diesen Takt, in Spalte H des zweiten Teils jede ausser der 11.",
+        "likeliest": "Selbst der wahrscheinlichste Walzer kommt nur mit dieser Wahrscheinlichkeit, {{chance}}: einmal in rund 83 Milliarden Walzern.",
+        "same": "Zwei Personen würfeln je einen Walzer. Sie erhalten denselben, wenn in jeder Spalte beide denselben Takt wählten: in einer Spalte mit elf verschiedenen Takten mit 146/1296, rund 11 %. Über alle sechzehn sind das {{chance}}, einmal in {{one_in}} Paaren von Walzern.",
+        "unheard": "Ein Walzer, den Sie würfeln, ist darum sehr wahrscheinlich noch nie gespielt worden: Die Würfel machen das Stück neu, die Takte sind die des Drucks."
+      },
+      "symbols": {
+        "p": "Wahrscheinlichkeit der Augensumme S mit zwei gerechten Würfeln",
+        "s": "Augensumme der beiden Würfel, 2 bis 12",
+        "n": "Zahl der verschiedenen Walzer",
+        "nk": "verschiedene Takte in Spalte k: elf, oder einer und zwei in der letzten Spalte jedes Teils",
+        "pmax": "Wahrscheinlichkeit des wahrscheinlichsten Walzers",
+        "psame": "Wahrscheinlichkeit, dass zweimal sechzehn Würfe denselben Walzer ergeben",
+        "pkg": "Wahrscheinlichkeit, dass der Wurf für Spalte k den g-ten ihrer verschiedenen Takte wählt"
+      },
+      "computed": {
+        "system": "Hier bewegt sich nichts nach einer Differentialgleichung: Die Seite zählt. Die Paare von Seiten in ganzen Zahlen; die verschiedenen Takte einer Spalte, indem sie deren Noten vergleicht, Oberstimme und Bass; die Walzer als Produkt über die Spalten.",
+        "random": "Die Würfe zieht ein Zufallsgenerator mit Startwert (Mulberry32, aus ganzen Zahlen mit 32 Bit). Wurf i eines Walzers nimmt die Zahlen 2i und 2i + 1, die erste für den einen Würfel, die zweite für den anderen; jeder neue Walzer nimmt den nächsten Startwert. Derselbe Startwert gibt in Ihrem Browser, im Rechenkern der Seite und in ihren Tests dieselben Walzer.",
+        "face": "Aus der Zahl u wird die Seite, die oben liegt: ⌊6u⌋ + 1, eins bis sechs.",
+        "a": "Augenzahl, die oben liegt",
+        "u": "Zahl des Zufallsgenerators, von 0 bis unter 1",
+        "notes": "Jeder Takt ist so aufgeschrieben, wie ihn der Druck hat: Oberstimme und Bass, jede Note eine Taste und eine Länge in Sechzehnteln, sechs in einem Dreiachteltakt. Der erste Teil wird zweimal gespielt, beim ersten Mal mit seiner Spalte H, wie gedruckt, beim zweiten Mal mit dem zweiten Schluss; danach der zweite Teil einmal: 24 Takte.",
+        "pitch": "Eine Taste k klingt mit dieser Frequenz: gleichstufig gestimmt, das eingestrichene A (k = 69) mit 440 Hz, das eingestrichene C (k = 60) mit 261.6 Hz.",
+        "f": "Frequenz der Note",
+        "k": "Taste der Note, 60 für das eingestrichene C, eins mehr für jeden Halbton",
+        "sound": "Jede Note ist ein kurzer Ton für sich, der in wenigen Millisekunden ansteigt und wie eine gezupfte Saite verklingt, der Audiouhr Ihres Browsers etwas im Voraus übergeben, damit der Takt hält, wenn die Seite beschäftigt ist. Der Druck nennt kein Tempo; die Seite spielt einen Takt in 0.75 s, den Walzer in 18 s.",
+        "source": "Die Noten der 176 Takte stammen aus einer gemeinfrei gestellten Abschrift (Tim Mendoza, 2016), Takt für Takt mit einer zweiten, unabhängigen verglichen (Aswin van Woudenberg, 2023). Wo die beiden abwichen, entschied der Scan des Simrock-Drucks.",
+        "check": "Die Tests der Seite zählen die 36 Paare von Seiten einzeln ab, finden die verschiedenen Takte jeder Spalte noch auf einem zweiten Weg, aus dem Text der Noten, und rechnen jede Wahrscheinlichkeit in genauen Brüchen. Sie prüfen die Würfe am Zufallsgenerator, aus dem sie stammen, und zählen tausend Walzer aus: 2680 Siebenen in 16 000 Würfen, weniger als einen Standardfehler von einem Sechstel entfernt. Gerechnet wird in Ihrem Browser, mit denselben Formeln wie im Rechenkern der Seite.",
+        "left_out": "Weggelassen: die Verzierungen des Drucks, darunter Triller, und seine Bögen: Die Noten erklingen schlicht. Die Stimmung der 1790er-Jahre: Die Seite spielt die heutige, gleichstufig mit A = 440 Hz. Ob der zweite Teil wiederholt wird: Die Anleitung setzt das Wiederholungszeichen nur nach dem ersten Teil. Und Würfel, die nicht gerecht fallen."
+      },
+      "sweet": {
+        "columns": "Der Trick: Die Tafel sieht nach 11¹⁶ Walzern aus, aber zwei ihrer sechzehn Spalten haben fast nichts zu wählen. Spalte H des ersten Teils hat unter allen elf Augensummen denselben Takt, Spalte H des zweiten Teils zwei verschiedene. Die Würfel wählen nur in vierzehn Spalten: 2 · 11¹⁴ Walzer, immer noch 759 Billionen.",
+        "strip_hint": "Die sechzehn Spalten, A bis H des ersten und des zweiten Teils, jede mit der Zahl ihrer verschiedenen Takte; farbig die zwei mit weniger als elf.",
+        "strip": "Die sechzehn Spalten der Tafel, jede mit der Zahl ihrer verschiedenen Takte",
+        "dice": "Dazu bevorzugen die Würfel die Mitte: Die Takte der Siebenen kommen sechsmal so oft wie die der Zweien und Zwölfen. Und doch kommt selbst der wahrscheinlichste Walzer, lauter Siebenen, nur mit der Wahrscheinlichkeit {{likeliest}}, und zwei Personen würfeln denselben Walzer mit der Wahrscheinlichkeit {{same}}. Sechzehn Würfe ergeben fast sicher einen Walzer, den noch niemand gehört hat."
+      }
+    },
+    "checks": {
+      "cases": {
+        "mozart": {
+          "seven": {
+            "title": "Eine 7 mit zwei Würfeln",
+            "setting": "Tausend Walzer vom ersten Startwert der Seite: Die Auszählung zeigt, wie oft jede Augensumme fiel.",
+            "reads": "Von den 36 Paaren von Seiten ergeben sechs die 7: 1 + 6, 2 + 5, 3 + 4, 4 + 3, 5 + 2, 6 + 1. P(7) = 6/36 = 1/6, sechsmal P(2) = 1/36.",
+            "why": "Prüft die Wahrscheinlichkeit, auf der jeder Wurf steht: Die Seite zählt die Paare als min(S − 1, 13 − S); hier werden sie einzeln aufgezählt."
+          },
+          "table_size": {
+            "title": "176 Takte",
+            "setting": "Nichts einzustellen: die Tafel, wie gedruckt.",
+            "reads": "Elf Augensummen, 2 bis 12, in sechzehn Spalten: 11 · 16 = 176 Zahlen, jede für einen anderen Takt der Noten.",
+            "why": "Prüft, dass Tafel und Noten zusammenpassen: Eine fehlende oder doppelte Zahl oder ein fehlender Takt fiele hier auf. Die Quelle zählt 176 eintaktige Bruchstücke in Mozarts Handschrift."
+          },
+          "different_waltzes": {
+            "title": "2 · 11¹⁴ verschiedene Walzer",
+            "setting": "Nichts einzustellen: Tafel und Noten, wie gedruckt.",
+            "reads": "Elf verschiedene Takte in vierzehn Spalten, einer in Spalte 8 und zwei in Spalte 16: 11¹⁴ · 1 · 2 = 759 499 667 166 482.",
+            "why": "Prüft die Zählung der Seite, die die Noten der Takte Spalte für Spalte vergleicht: Nähme sie jede Zahl für einen anderen Takt, käme sie auf 11¹⁶; läse sie einen Takt falsch, hätte eine Spalte einen Takt mehr oder weniger."
+          },
+          "likeliest": {
+            "title": "Der wahrscheinlichste Walzer",
+            "setting": "Nichts einzustellen: sechzehn Siebenen.",
+            "reads": "In jeder der vierzehn Spalten mit elf Takten kommt der Takt der 7 mit 6/36; Spalte 8 gibt immer denselben Takt; in Spalte 16 gibt jede Augensumme ausser der 11 denselben, 34/36. (6/36)¹⁴ · 1 · 34/36 = 1.2 · 10⁻¹¹.",
+            "why": "Prüft, wie die Seite die Wahrscheinlichkeiten von Augensummen zusammenzählt, die denselben Takt wählen: Einzeln genommen gäbe Spalte 16 nur 6/36 statt 34/36, einen fast sechsmal selteneren Walzer.",
+            "step": "Die Quellen geben die Wahrscheinlichkeit jeder Augensumme, min(S − 1, 13 − S)/36, und den Aufbau der Tafel: elf verschiedene Takte in allen Spalten ausser 8 und 16, einen in 8, zwei in 16. Welche Augensumme den anderen Takt von Spalte 16 wählt, ist aus der Tafel abgelesen: die 11, Takt 78. Der wahrscheinlichste Walzer nimmt in jeder Spalte den wahrscheinlichsten Takt, und weil die Würfe unabhängig sind, multiplizieren sich ihre Wahrscheinlichkeiten."
+          },
+          "same_waltz": {
+            "title": "Zweimal derselbe Walzer",
+            "setting": "Nichts einzustellen: zweimal sechzehn Würfe.",
+            "reads": "In einer Spalte mit elf verschiedenen Takten stimmen zwei Walzer mit ΣP(S)² = (1 + 4 + 9 + 16 + 25 + 36 + 25 + 16 + 9 + 4 + 1)/1296 = 146/1296 überein; in Spalte 8 immer; in Spalte 16 mit (34/36)² + (2/36)². Multipliziert: 4.7 · 10⁻¹⁴.",
+            "why": "Prüft die Wahrscheinlichkeit hinter dem «fast sicher noch nie gehört» der Seite: einmal in rund 21 Billionen Paaren von Walzern.",
+            "step": "Zweimal sechzehn unabhängige Würfe stimmen in einer Spalte überein, wenn beide denselben ihrer verschiedenen Takte wählen: die Summe der quadrierten Wahrscheinlichkeiten dieser Takte. Die Spalten sind unabhängig, darum multiplizieren sich die Summen. Die Quellen geben die Wahrscheinlichkeit jeder Augensumme und den Aufbau der Tafel; der Rest ist dieser eine Schritt."
+          },
+          "seeded_tally": {
+            "title": "Tausend Walzer",
+            "setting": "Tausend Walzer vom ersten Startwert der Seite, 1787: 16 000 Würfe.",
+            "reads": "Ein Wurf ist mit p = 1/6 eine 7. Der Anteil der Siebenen in N Würfen streut darum mit dem Standardfehler √(p·(1 − p)/N) um p, in 16 000 Würfen um 0.29 Prozentpunkte.",
+            "why": "Prüft die Würfe, die die Seite macht: 2680 Siebenen in 16 000, 16.75 %, 0.50 % über 1/6. Erlaubt sind drei Standardfehler, 5.30 % von 1/6. Ein Zufallsgenerator, der eine Seite bevorzugte, fiele hier durch.",
+            "step": "Die Quellen geben das Mittel n·p und die Varianz n·p·(1 − p) der Binomialverteilung und den Standardfehler σ/√N eines Mittels aus N Werten. Ein Wurf zählt 1, wenn er eine 7 ist, sonst 0: Mittel p, Streuung σ = √(p·(1 − p)). Der Anteil der Siebenen ist das Mittel von N solchen Werten. Weiter als drei Standardfehler liegt er nur in etwa drei von tausend Läufen daneben; das ist die erlaubte Abweichung, 3 · √(5/36)/√16 000 geteilt durch 1/6 = 5.30 %."
+          }
+        }
+      },
+      "symbols": {
+        "mozart_p": "Wahrscheinlichkeit der Augensumme S mit zwei gerechten Würfeln",
+        "mozart_s": "Augensumme der beiden Würfel, 2 bis 12",
+        "mozart_rows": "Zeilen der Tafel, die Augensummen 2 bis 12",
+        "mozart_columns": "Spalten der Tafel, die Takte des Walzers",
+        "mozart_n": "Zahl der verschiedenen Walzer",
+        "mozart_nk": "verschiedene Takte in Spalte k",
+        "mozart_pmax": "Wahrscheinlichkeit des wahrscheinlichsten Walzers",
+        "mozart_psame": "Wahrscheinlichkeit, dass zweimal sechzehn Würfe denselben Walzer ergeben",
+        "mozart_share": "Anteil der Siebenen in N Würfen",
+        "mozart_sevens": "gewürfelte Siebenen",
+        "mozart_throws": "Würfe, sechzehn pro Walzer",
+        "mozart_p7": "Wahrscheinlichkeit einer 7",
+        "mozart_error": "Standardfehler des Anteils"
+      }
+    }
+  }
+}

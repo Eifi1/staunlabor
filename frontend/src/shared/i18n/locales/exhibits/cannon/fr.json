@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "cannon": {
+      "view": "La pile vue de près, à l’échelle des balles : le fil, le sol et les balles là où elles en sont de leur chute, enfoncées l’une dans l’autre tant qu’elles se touchent",
+      "climb_view": "Toute la montée : chaque balle comme un point, et une marque là où la balle du dessus a fait demi-tour",
+      "at": {
+        "balls": "Trois balles caoutchouteuses, d’environ 10, 7 et 5 cm de diamètre, sont enfilées sur un fil d’acier dressé verticalement sur le sol, la plus grosse en bas.",
+        "drop": "Soulevez-les ensemble, empilées, et lâchez-les. La grosse balle frappe le sol et la petite du dessus est projetée le long du fil, bien plus haut que la hauteur d’où vous l’avez lâchée."
+      },
+      "play": {
+        "title": "Au pied du fil",
+        "hint": "Faites glisser la pile vers le haut dans le dessin et relâchez, ou réglez la hauteur et appuyez sur « Lâcher » : la montée de la petite balle est marquée à droite, et les forces de l’impact apparaissent en dessous.",
+        "hint_auto": "Une balle, puis deux, puis trois et ainsi de suite jusqu’à la pile entière, chaque fois de la même hauteur : regardez la montée de la balle du dessus grandir.",
+        "height": "Hauteur de la balle du bas",
+        "drop": "Lâcher",
+        "drag": "Ou faites glisser la pile vers le haut dans le dessin et relâchez.",
+        "slow": "Ralenti à l’impact",
+        "slow_hint": "Les balles se touchent pendant environ dix millièmes de seconde ; ralenti cent fois, on les voit s’enfoncer l’une dans l’autre.",
+        "auto": "Automatique : une balle, puis plus",
+        "auto_hint": "Lâche la balle du bas seule, puis les deux du bas, et ainsi de suite jusqu’à la pile entière, encore et encore.",
+        "launch": "La balle du dessus part à",
+        "apex": "Point le plus haut de la balle du dessus",
+        "times": "Montée rapportée à la chute",
+        "of_one": "Dernière chute : une balle depuis {{height}} m.",
+        "of_other": "Dernière chute : {{count}} balles depuis {{height}} m."
+      },
+      "forces": {
+        "title": "Les forces à l’impact",
+        "contact": "Contact",
+        "peak": "Force maximale",
+        "squash": "Écrasement",
+        "duration": "Durée",
+        "impulse": "Impulsion",
+        "force": "Force",
+        "time": "Temps depuis le premier contact",
+        "floor_contact": "Sol – {{ball}}",
+        "ball_contact": "{{lower}} – {{upper}}"
+      },
+      "change": {
+        "title": "Modifier la pile",
+        "hint": "Les balles de l’exposition font environ 10, 7 et 5 cm de diamètre et sont en élastomère ; ici, on en empile jusqu’à cinq, une quatrième et une cinquième de 3,5 et 2,5 cm au départ. Leur élasticité et leur raideur sont estimées, et vous pouvez les modifier.",
+        "count": "Nombre de balles",
+        "balls_one": "{{count}} balle",
+        "balls_other": "{{count}} balles",
+        "flip": "Retourner la pile",
+        "ball_bottom": "Balle du bas",
+        "ball_middle": "Balle du milieu",
+        "ball_top": "Balle du dessus",
+        "ball_n": "Balle {{n}} depuis le bas",
+        "gap": "Écart entre les balles",
+        "gap_hint": "Quand les balles se touchent, leurs contacts se chevauchent et le canon est faible ; à quelques millimètres d’écart, les chocs se succèdent.",
+        "youngs": "Raideur de l’élastomère (module d’Young)",
+        "youngs_hint": "Valeur supposée : un caoutchouc souple se situe entre 1 et 10 MPa. Ce module fixe la force et la brièveté avec lesquelles les balles se pressent, et ne modifie que peu la montée.",
+        "floor_e": "Rebond sur le sol",
+        "e_hint": "La part de la vitesse de rapprochement qu’un contact restitue : 1 ne perd rien, une balle en élastomère environ 0.85. La formule de l’amortissement le tient à 2 % près à partir de 0,85 ; en dessous, elle rend moins : un cinquième de moins à 0,3.",
+        "ball_e": "Rebond entre deux balles"
+      },
+      "model": {
+        "intro": "Chaque balle se meut selon la deuxième loi de Newton, toutes en même temps : la pesanteur et l’air la tirent, le contact du dessous la pousse vers le haut et le contact du dessus vers le bas. Les balles ne se touchent que là où elles s’enfoncent l’une dans l’autre.",
+        "motion": "La masse de la balle i fois son accélération, c’est son poids, la traînée de l’air et les deux forces de contact — une équation par balle, résolues ensemble.",
+        "hertz": "Deux balles enfoncées l’une dans l’autre d’une interpénétration δ se repoussent avec la force de Hertz, qui croît comme δ à la puissance un et demi. L’amortissement entre parenthèses retire de l’énergie pendant qu’elles se rapprochent et se séparent, si bien qu’un contact restitue la fraction e de sa vitesse de rapprochement.",
+        "stiffness": "La raideur d’un contact découle du module d’Young et du coefficient de Poisson de l’élastomère ainsi que des deux rayons ; le sol est considéré comme rigide.",
+        "textbook": "Le raccourci des manuels : chaque choc instantané et terminé avant le suivant, aucune perte, et chaque balle bien plus légère que celle du dessous. Chaque balle part alors avec cette vitesse, ce qui donne 3v pour deux balles, 7v pour trois et 31v pour cinq — et une balle qui part à 7v monte à 49 fois la hauteur dont elle est tombée, une qui part à 31v à 961 fois.",
+        "real": "Les vraies balles restent en dessous : leurs masses ne sont pas très différentes, chaque contact perd un peu d’énergie, et des balles écrasées restent en contact pendant des millisecondes, si bien que des balles qui se touchent se pressent toutes en même temps au lieu de l’une après l’autre."
+      },
+      "computed": {
+        "system": "Les équations de toutes les balles en un seul système, la hauteur et la vitesse de chaque balle, calculé pas à pas par Runge–Kutta : toutes les demi-millisecondes tant que les balles volent librement, toutes les 10 microsecondes tant qu’un contact est fermé ou sur le point de se fermer."
+      },
+      "symbols": {
+        "y": "la hauteur de la balle i",
+        "m": "sa masse",
+        "g": "l’accélération de la pesanteur",
+        "rho": "la masse volumique de l’air",
+        "cd": "le coefficient de traînée d’une sphère",
+        "a": "sa section",
+        "f": "la force dans le contact sous la balle i",
+        "delta": "de combien les deux s’enfoncent l’une dans l’autre",
+        "ddelta": "à quelle vitesse elles le font, maintenant et au premier contact",
+        "e": "la part de la vitesse de rapprochement qu’un contact restitue",
+        "k": "la raideur du contact",
+        "young": "le module d’Young de l’élastomère",
+        "nu": "son coefficient de Poisson, 0.5 pour le caoutchouc",
+        "r": "les rayons des deux balles",
+        "v": "la vitesse de la pile au sol",
+        "uk": "la vitesse de départ de la balle k",
+        "n": "le nombre de balles",
+        "hh": "la montée de la balle du dessus, et la hauteur dont la pile est tombée",
+        "u": "la vitesse de la balle i",
+        "kdrag": "l’intensité de la traînée pour une balle de cette taille et de ce poids",
+        "dt": "le pas"
+      },
+      "sweet": {
+        "climb_one": "Lâchée seule de {{height}} m, une balle remonte à {{times}} fois cette hauteur.",
+        "climb_other": "Quand {{count}} balles empilées sont lâchées de {{height}} m, celle du dessus monte à {{times}} fois cette hauteur, jusqu’à {{apex}} m.",
+        "level_one": "{{count}} balle",
+        "level_other": "{{count}} balles",
+        "speeds": "La pile touche le sol à {{impact}} m/s et la balle du dessus part à {{launch}} m/s. Avec des chocs instantanés l’un après l’autre, elle partirait à {{sequential}} m/s ; sans pertes en plus, à {{ideal}} m/s ; si chaque balle était bien plus légère que celle du dessous, à {{textbook}} m/s.",
+        "overlap": "L’écart entre les deux premières valeurs, c’est l’écrasement. Des balles qui se touchent ne s’entrechoquent pas l’une après l’autre : la balle du milieu s’enfonce déjà dans celle du bas pendant que celle-ci s’écrase encore contre le sol, et la balle du dessus appuie sur les deux. Poussée vers le bas par le dessus alors qu’elle cherche à rebondir, la balle du bas transmet moins.",
+        "forces": "Le sol repousse avec jusqu’à {{force}} kN — environ {{weight}} fois le poids de la balle du bas — pendant que la balle s’écrase de {{squash}} mm, durant environ {{duration}} millièmes de seconde.",
+        "gap": "Tenez les balles à quelques millimètres l’une de l’autre et les contacts se succèdent : la montée atteint presque ce que donneraient des chocs instantanés. Essayez l’écart.",
+        "masses": "Le {{factor}}v des manuels exige que chaque balle soit bien plus légère que celle du dessous. Celles-ci pèsent {{masses}} g.",
+        "five": "Avec cinq balles — les trois de l’exposition et deux de plus de 3,5 et 2,5 cm au-dessus —, le 31v des manuels enverrait celle du dessus 961 fois plus haut que la pile n’est tombée : d’un mètre, presque un kilomètre. Calculée, elle monte à 9,5 m d’un mètre, là où trois atteignent 4,0 m, et à 36,8 m de 3 m (trois : 13,5 m) ; sans perte dans les contacts (e = 1), à 19,7 m d’un mètre. Des masses d’environ un tiers de celle du dessous, des contacts qui se chevauchent et perdent, et l’air qui freine la légère balle du dessus en prennent presque tout.",
+        "energy": "Pourtant, {{share}} % de l’énergie avec laquelle toute la pile a frappé le sol repart dans la plus petite balle.",
+        "flip": "Retournez la pile, et ce n’est plus un canon : la grosse balle du haut remonte moins haut qu’elle n’est tombée ; les balles légères en dessous ne font que l’amortir.",
+        "name": "Pourquoi un canon : les livres de physique l’appellent le canon de Galilée, parce que la petite balle est projetée tout droit vers le haut hors de la pile, comme si elle sortait d’un tube. Rien n’y est tiré de côté.",
+        "assumed": "Ce qui est supposé : des balles pleines de 1100 kg/m³, la raideur de l’élastomère et son élasticité, des contacts qui suivent la loi de Hertz avec un amortissement qui restitue une part fixe de la vitesse de rapprochement, et un sol rigide. La loi de Hertz vaut pour de petites indentations ; la balle du bas s’écrase d’un cinquième de son rayon. Le frottement sur le fil et la rotation des balles sont laissés de côté."
+      }
+    },
+    "checks": {
+      "cases": {
+        "cannon": {
+          "impact": {
+            "title": "À quelle vitesse la pile touche le sol",
+            "setting": "L’exposition : trois balles de 10, 7 et 5 cm, lâchées de 1 m ; la vitesse de celle du bas au sol.",
+            "reads": "L’air freine avec le carré de la vitesse. La balle du bas tombe donc selon les formules de la chute avec résistance de l’air, pas tout à fait aussi vite que dans le vide.",
+            "why": "Vérifie la chute par laquelle tout commence : 4,4202 m/s. La page calcule la chute pas à pas et cherche le sol en coupant le pas en deux, encore et encore ; les deux concordent à 10⁻¹⁴ près."
+          },
+          "floor_peak": {
+            "title": "Une balle touche le sol : la force maximale",
+            "setting": "Seulement la balle du bas, 10 cm, 3 MPa, depuis 1 m ; le sol rend tout (e = 1).",
+            "reads": "L’écrasement est le plus profond quand l’énergie de mouvement de la balle et le travail de son poids sur le chemin de l’enfoncement y sont tout entiers. C’est là que le sol pousse le plus fort : K·δ^(3/2).",
+            "why": "Vérifie la raideur selon Hertz pour la balle et le sol : 1325 N pour un écrasement de 10,7 mm, comme le montre le tableau des forces.",
+            "step": "La première source donne la force d’une sphère sur un plan, le sol étant rigide (E₂ infini). La deuxième donne l’énergie dans l’écrasement, (2/5)·K·δ^(5/2), et le bilan d’énergie, auquel on ajoute ici le travail du poids m·g·δ."
+          },
+          "floor_time": {
+            "title": "Combien de temps la balle reste au sol",
+            "setting": "Comme ci-dessus : seulement la balle du bas, sans perte, depuis 1 m.",
+            "reads": "Le choc dure jusqu’à ce que la balle se soit écrasée puis ait repris sa forme. Comme le contact de Hertz devient plus raide avec la profondeur, la durée ne dépend que faiblement de la vitesse, comme v^(−1/5).",
+            "why": "Vérifie la durée dans le tableau des forces : 7,113 ms à la main, 7,12 ms sur la page, qui compte par pas de 10 µs.",
+            "step": "La première source donne la durée du choc de deux sphères avec la masse réduite µ. Le sol est infiniment lourd et infiniment grand : µ = m, et e·r^½ devient le K de la sphère sur le plan, tiré de la seconde."
+          },
+          "floor_impulse": {
+            "title": "Le sol renverse la quantité de mouvement",
+            "setting": "Comme ci-dessus : seulement la balle du bas, sans perte, depuis 1 m.",
+            "reads": "La balle arrive avec m·v et repart avec m·v. Le sol fournit les deux, 2·m·v, et en plus ce que le poids prend pendant le choc : m·g·τ.",
+            "why": "Vérifie comment la page somme la force sur la durée du choc : 5,1319 N·s ; le poids en représente 0,8 %.",
+            "step": "La première source établit que l’impulsion est la variation de la quantité de mouvement. Sur la balle agissent le sol et le poids ; sans perte, elle repart aussi vite qu’elle est arrivée, donc l’impulsion du sol vaut 2mv plus m·g fois la durée tirée de la seconde."
+          },
+          "five_ideal": {
+            "title": "Cinq balles, un choc après l’autre, sans perte",
+            "setting": "Cinq balles de 10, 7, 5, 3,5 et 2,5 cm lâchées de 1 m ; la vitesse que la page donne pour des chocs l’un après l’autre sans pertes.",
+            "reads": "La balle du bas revient du sol aussi vite qu’elle est arrivée. Chaque balle au-dessus rencontre alors celle du dessous de front, seule et élastiquement, et part comme le dit la formule du choc élastique à une dimension.",
+            "why": "Vérifie le modèle des manuels que la page oppose au départ calculé : 37,704 m/s, 8,5 fois la vitesse au sol. Le facteur 31 des manuels exige que chaque balle soit bien plus légère que celle du dessous ; celles-ci en pèsent chacune environ un tiers.",
+            "step": "La source donne les vitesses après un choc élastique de deux corps. Le sol, infiniment lourd, renvoie la balle du bas à v. Chaque balle au-dessus tombe encore à v quand celle du dessous, partant à u_{k−1}, la rencontre ; elle part à u_k = (2m_{k−1}u_{k−1} + (m_{k−1} − m_k)v)/(m_{k−1} + m_k), quatre fois de suite, de bas en haut."
+          }
+        }
+      },
+      "symbols": {
+        "v_impact": "vitesse de la balle au sol",
+        "K_floor": "raideur de la balle et du sol selon Hertz",
+        "F_floor": "force maximale du sol",
+        "youngs": "module d’Young du caoutchouc",
+        "nu_poisson": "coefficient de Poisson, 0,5 pour le caoutchouc",
+        "J_impulse": "impulsion que le sol transmet",
+        "cannon_A_cross": "section de la balle",
+        "cannon_c_drag": "coefficient de traînée d’une sphère lisse, 0,47",
+        "cannon_h_drop": "hauteur d’où tombe la balle",
+        "cannon_rho_air": "masse volumique de l’air",
+        "cannon_v_inf": "vitesse limite : là où l’air freine aussi fort que le poids tire",
+        "cannon_u_k": "vitesse à laquelle la balle k part vers le haut, choc après choc",
+        "cannon_m_k": "masse de la balle k, comptée depuis le bas"
+      }
+    }
+  }
+}

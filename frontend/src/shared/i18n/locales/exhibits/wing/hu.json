@@ -1,0 +1,168 @@
+{
+  "experiments": {
+    "wing": {
+      "at": {
+        "dust": "Egy szárny áll a szélben, oldalról nézve. Előtte port engednek el, mindig egy egész sort egyszerre. A szárnynál minden sor kettészakad: az egyik része felül megy el, a másik alul.",
+        "story": "Gyakran hallani ezt a magyarázatot: felül hosszabb az út, a két résznek egyszerre kell hátraérnie, tehát a felső levegő gyorsabb. Gyorsabb valóban. De figyelje a sorokat a szárny mögött: a két rész nem egyszerre ér oda.",
+        "try": "Döntse meg a szárnyat, hajlítsa meg, csináljon belőle sima lapot. Keressen egy állást, amelyben semmit sem tart, és nézze meg ott újra a sorokat. Teljesen egyszerre csak a hajlítatlan szárnynál érkeznek; a hajlítottnál marad különbség, a kezdeti szárnynál valamivel több mint 1 cm."
+      },
+      "view_scene": "Szárny a szélben oldalról, rajta kettéváló porsorokkal",
+      "view_chart": "A felhajtóerő-tényező a szög szerint: a modellben, a szélcsatornában és a mese szerint",
+      "view_trick": "Három szárny, és mennyit tart mindegyik a modellben és a mese szerint",
+      "play": {
+        "title": "A szárny a szélbe",
+        "hint": "Állítsa be a szöget, a hajlást, a vastagságot és a szelet. A nyíl mutatja, mennyit tart a szárny; mögötte vonal köti össze a két porszemet, amely a legközelebb ment el mellette.",
+        "bent": "Hajlított",
+        "plate": "Lap",
+        "turned": "Fordított",
+        "caption": "A levegő balról jön, {{slower}}-szor lassítva. Minden porsor egyenes vonalként indul. A vonal a szárny mögött: ennyire távolodott el egymástól a két legbelső szem.",
+        "angle": "Állásszög",
+        "angle_hint": "A szél és az orrtól a hátsó élig húzott vonal között. Pozitív: orral felfelé.",
+        "bend": "Hajlás",
+        "bend_hint": "Mennyivel emelkedik a középvonal az egyenes fölé, a szárny húrhosszának százalékában. Negatív: lefelé hajlik.",
+        "thickness": "Vastagság",
+        "thickness_hint": "A szárny húrhosszának százalékában. 0-nál vékony lemez.",
+        "speed": "Szél",
+        "speed_hint": "Ilyen gyorsan repül a gép a levegőben. 30 m/s az 108 km/h.",
+        "carries_tile": "A szárny tart",
+        "story_tile": "A mese szerint tartana",
+        "lead_tile": "A felső levegő előbb ér hátra",
+        "way_tile": "A felső út hosszabb",
+        "cl_tile": "Felhajtóerő-tényező",
+        "down_tile": "Mögötte a levegő lefelé tart",
+        "status": {
+          "nothing": "Így a szárny semmit sem tart.",
+          "carries": "A szárny minden négyzetmétere {{kg}} kg-ot tart.",
+          "presses": "A szárny lefelé nyom, négyzetméterenként {{kg}} kg-mal.",
+          "together": "A felső és az alsó levegő szinte egyszerre ér hátra.",
+          "above": "A felső levegő {{ms}} ms-mal előbb ér hátra; ennyi idő alatt a szél {{cm}} cm-t tesz meg.",
+          "below": "Itt az alsó levegő ér hátra {{ms}} ms-mal előbb; ennyi idő alatt a szél {{cm}} cm-t tesz meg.",
+          "strained": "Egy igazi szárny itt már áteshetett: a levegő leválik róla, és kevesebbet tart."
+        }
+      },
+      "scene": {
+        "above": "Felül elmenő levegő",
+        "below": "Alul elmenő levegő",
+        "wind": "Szél {{speed}} m/s →"
+      },
+      "chart": {
+        "model": "Ez a szárny a modellben",
+        "tunnel": "Hajlás nélküli, 12%-os szárny, szélcsatorna",
+        "story": "A mese szerint",
+        "axis": "Felhajtóerő-tényező az állásszög szerint",
+        "caption": "A nagy pont az Ön szárnya. A modell egyre csak emelkedik; a szélcsatornában lévő szárny (NACA 0012, mindig ugyanaz) 17° fölött egy csapásra elveszti felhajtóerejének jó részét."
+      },
+      "trick": {
+        "caption": "30 m/s szélben, a szárny egy négyzetméterére: a hosszabb út meséje szerint mindhárom szárny túlságosan keveset tartana.",
+        "bent": "Hajlított, 6°: felül {{more}}%-kal hosszabb",
+        "plate": "Sima lap, 5°: felül {{more}}%-kal hosszabb",
+        "turned": "Fejjel lefelé, 8°: felül {{more}}%-kal hosszabb",
+        "story": "a mese szerint",
+        "wing": "az áramlásban"
+      },
+      "model": {
+        "intro": "A repülőgép azért marad fenn, mert a szárnya lefelé tereli a levegőt, az pedig cserébe felfelé nyomja. Hogy a levegő miként kerüli meg, egy fogással kiszámítható. A kör körüli áramlás régóta ismert. Egy Nyikolaj Zsukovszkijról elnevezett leképezés a körből éles hátsó élű szárnyat csinál, az egyik áramlásból pedig a másikat.",
+        "map": "A kör minden külső pontjához a szárny egy külső pontja tartozik. Ha a kört eltoljuk, a szárny vastagabb vagy hajlottabb lesz.",
+        "edge": "A levegő a kör körül örvényleni is tud, és a számítás magában nem mondja meg, milyen erősen. Ezt a hátsó él dönti el. Az igazi levegő kissé sűrűn folyós, és nem jut át az éles perem körül; ott simán hagyja el a szárnyat. Ez a szabály a Kutta-feltétel. Az örvénylésnek csak egyetlen erősségét engedi meg, a cirkulációt.",
+        "kutta": "A cirkuláció a széllel, a szárny méretével és a szöggel nő. A hajlított szárnynak vízszintesen is van; ezért áll β a képletben.",
+        "lift": "A cirkulációból következik a felhajtóerő: a levegő sűrűsége szorozva a széllel és a cirkulációval, a fesztáv minden méterére (Kutta és Zsukovszkij tétele). A felhajtóerő-tényező ugyanezt mondja mértékegység nélkül, hogy a szárnyakat össze lehessen hasonlítani.",
+        "numbers": "A szárny, amellyel az oldal indul, 6°-ban áll 30 m/s szélben, a húrja egy méter, a hajlása 4%, a vastagsága 12%. A modellben minden négyzetméter 68 kg-ot tart. A felső levegő 14,6 ms-mal előbb ér a hátsó élhez, mint az alsó; ennyi idő alatt a szél 44 cm-t tesz meg. Az alsó hátrébb sem éri utol.",
+        "down": "Az, hogy felül kisebb a nyomás, mint alul, és az, hogy a levegő lefelé terelődik, ugyanannak a dolognak a két oldala. Ha a szárny előtt és mögött magas, képzelt falakon összeadjuk, mennyi felfelé vagy lefelé irányuló lendületet hoz és visz a levegő, éppen a felhajtóerő jön ki: a szárny előtt kicsit emelkedik, mögötte süllyed. Egy húrhossznyira az él mögött itt még 3,4°-kal tart lefelé.",
+        "story": "És a hosszabb út meséje? Ha a két résznek egyszerre kellene megérkeznie, a felső levegő pontosan az utak arányában volna gyorsabb. Ha azt is feltesszük, hogy a rövidebb úton a levegő olyan gyors, mint a szél, Bernoulli nyomásával felhajtóerő-tényező adódik. Az oldal szárnyánál a felső út 6%-kal hosszabb; ez csak 7 kg-ot tartana négyzetméterenként, a tizedét.",
+        "lead": "Hogy a felső levegő mennyivel előbb érkezik, magán a felhajtóerőn múlik. Vékony szárnynál, kis szögnél az előny, a szél útjában mérve, a fél húrhossz szorozva a felhajtóerő-tényezővel. Az ilyen szárny, ha tart, tehát nem engedheti, hogy a két rész egyszerre érkezzen. Az erősen hajlított szárny a felhajtóerő nélküli állás közelében nem követi ezt: 8%-kal lefelé hajlítva 9°-nál még 5 kg-ot tart négyzetméterenként, és az alsó levegő van 2,7 cm-rel előrébb. A képlet levezetett; az oldal vastagabb szárnyára 44 helyett 61 cm-t adna.",
+        "planes": "Elég ez egy repülőgéphez? Teljes terheléssel egy kisgép, például a Piper Warrior, 70 kg-ot rak a szárny minden négyzetméterére, egy Boeing 737-400 690 kg-ot, egy Airbus A321XLR 825 kg-ot. A felhajtóerő a szél négyzetével nő: 100 m/s-nál, vagyis 360 km/h-nál ugyanez a szárny a modellben 758 kg-ot tart.",
+        "real": "Az igazi szárny kevesebbet tart, mint ez a modell. A szélcsatornában egy hajlás nélküli, 12% vastag szárny felhajtóerő-tényezője 10°-nál 1,07 volt; a modell 13%-kal többet ad. Főleg pedig a modell nem ismeri az átesést: a szélcsatorna szárnya valamivel 17° fölött tartott a legtöbbet, 18°-nál pedig ennek 38%-a már elveszett. Más szárnyaknál ez gyakran már 10° és 15° között bekövetkezik."
+      },
+      "computed": {
+        "system": "A por a kör síkjában sodródik, ahol az áramlásnak egyszerű képlete van, és csak a rajzhoz kerül át a szárnyra.",
+        "dust": "Egy porszem sebessége. A szélből, a kör körüli örvénylésből és abból áll, amit a kör félretol. A W fölötti vonal a vízszintes tengelyre tükrözi az irányt; a nevező a kör síkjáról a szárnyéra számít át.",
+        "solved": "A megoldás negyedrendű Runge–Kutta-módszerrel készül, az orr és a hátsó él közelében rövidebb lépésekkel. Az előnyhöz két szem indul egyszerre egymás mellett, a húrhossz ezredrészével a levegőt kettéosztó vonal fölött és alatt. Közvetlenül a szárnyon egy szem megállna az orrnál.",
+        "left_out": "Kimarad a súrlódás, vele a légellenállás és az átesés, a szárnyvégek (a szárny oldalirányban végtelen hosszú) és a levegő összenyomása. A levegő köbmétere 1,225 kg, mint a talajon 15 °C-on; nagy magasságban ritkább."
+      },
+      "sweet": {
+        "trick": "Egy sima lap leszámol a mesével. Felül és alul gyakorlatilag egyforma hosszú, mégis 5°-os állásban, 30 m/s szélben a modellben 31 kg-ot tart négyzetméterenként; a mese 2-t hagy neki. Még a fejjel lefelé tartott hajlított szárny is tart, ha eléggé megdöntik: 8°-nál 26 kg-ot.",
+        "cause": "A mese vége igaz: ahol a levegő gyorsabban áramlik, ott kisebb a nyomás. Így tartja labdáját a légsugárban az oldal Bernoulli-elefántja is. Az ok hamis. Semmi sem kényszerít két szétvált porszemet, hogy hátul újra találkozzon. A felső levegő gyorsabb, mint amit a mese kíván, ezért ér oda elsőként."
+      },
+      "symbols": {
+        "z": "pont a szárny mellett, komplex számként (két koordináta egyben; olyan hosszegységben, amelyben a kör átmegy az 1-en)",
+        "zeta": "a neki megfelelő pont a kör mellett",
+        "Gamma": "cirkuláció: milyen erősen örvénylik a levegő a szárny körül",
+        "V": "a szél sebessége",
+        "R": "a kör sugara",
+        "alpha": "állásszög",
+        "beta": "a hajlásból adódó szög: ennyivel kellene az orrot lejjebb vinni, hogy a szárny semmit se tartson",
+        "L": "felhajtóerő a fesztáv egy méterére",
+        "rho": "a levegő sűrűsége",
+        "cl": "felhajtóerő-tényező",
+        "c": "a szárny húrja, az orrtól a hátsó élig",
+        "cs": "felhajtóerő-tényező a mese szerint, ha a felső út a hosszabb",
+        "so": "a levegő útja felül, a szétválástól a hátsó élig",
+        "su": "a levegő útja alul, ugyanígy",
+        "dt": "a felső levegő előnye a hátsó élnél",
+        "t": "idő",
+        "W": "a levegő sebessége a kör síkjában, komplex számként",
+        "mu": "a kör középpontja"
+      }
+    },
+    "checks": {
+      "cases": {
+        "wing": {
+          "plate": {
+            "title": "Sima lap 5°-nál: a tényező 0,548",
+            "setting": "Vastagság és hajlás 0, állásszög 5°, szél 30 m/s.",
+            "reads": "A vékony szárny elmélete: hajlás nélkül, végtelen fesztávnál a felhajtóerő-tényező 2π szorozva a radiánban mért szöggel.",
+            "why": "A legegyszerűbb szárny felhajtóerejét ellenőrzi. Kézzel: 2π · 0,0873 = 0,5483. Az oldal a szinusszal számol, és 0,13%-kal kevesebbet kap."
+          },
+          "circulation": {
+            "title": "A hajlított szárny cirkulációja: 18,2 m²/s",
+            "setting": "Az oldal kezdő szárnya: 6°, 4% hajlás, 12% vastagság, 30 m/s.",
+            "reads": "Zsukovszkij profiljánál a Kutta-feltétel csak ezt a cirkulációt engedi meg; a kör sugarától és középpontjának magasságától függ.",
+            "why": "A vastagságot, a hajlást és a Kutta-feltételt együtt ellenőrzi, kézzel felépített körrel, egyméteres húrra átszámítva."
+          },
+          "pressure": {
+            "title": "A nyomás körben ugyanannyit emel: 1,213",
+            "setting": "Az oldal kezdő szárnya.",
+            "reads": "A NASA szerint: ha ismerjük a sebességet, megkapjuk a nyomást, és abból az erőt.",
+            "why": "A felhajtóerőt egy második úton ellenőrzi, amely nem a cirkulációból számítja az erőt. A két út nyolc jegyig egyezik.",
+            "step": "Bernoulli: a nyomás ½ρV²-tel osztva 1 − (v/V)²-tel nagyobb a szélénél. A körvonal 20 000 rövid darabján megszorozzuk a szélirányú hosszukkal, és összeadjuk."
+          },
+          "lead": {
+            "title": "2°-nál a felső levegő 11 cm-rel előbb ér oda",
+            "setting": "Sima lap egyméteres húrral, állásszög 2°, szél 30 m/s.",
+            "reads": "A NASA szerint: a felső levegő sokkal gyorsabb, mint a hosszabb út elmélete jósolja, és részecskéi az alsók előtt érnek a hátsó élhez.",
+            "why": "Képlettel ellenőrzi az előnyt, amelyet az oldal két porszemmel mér. Az egyszerre 0 cm volna. Kézzel: 100 cm · π · sin 2° = 10,96 cm; az oldal 10,93-at mér.",
+            "step": "Felül a levegő annyival gyorsabb a szélnél, amennyivel alul lassabb. A különbség a lap mentén összeadva a Γ cirkuláció. Kis szögnél az időkülönbség ezért Γ/V², V-vel szorozva Γ/V."
+          },
+          "warrior": {
+            "title": "Egy Piper Warrior: 69,7 kg négyzetméterenként",
+            "setting": "Sima lap 5°-ban, 45,1 m/s szélben.",
+            "reads": "Wikipédia: egy Piper Warrior teljes terheléssel 1055 kg, szárnya 15,14 m². Egyenletes repülésben a felhajtóerő és a súly egyenlő; ebből adódik a szükséges sebesség.",
+            "why": "A felhajtóerő-tényező átszámítását kilogrammra ellenőrzi egy valódi repülőgépen. Hogy a szárnya sima lap, azt csak a számításhoz tesszük fel."
+          },
+          "tunnel": {
+            "title": "Szélcsatornában 10,12°-nál: 1,21 helyett 1,07",
+            "setting": "Hajlás nélkül, 12% vastag, állásszög 10,12°, szél 30 m/s.",
+            "reads": "A NASA mérése egy NACA 0012-n, hajlás nélküli, 12% vastag szárnyon. Wikipédia: a súrlódás nélküli számítások az átesés alatt 10–20%-kal is eltéveszthetik a felhajtóerőt.",
+            "why": "Azt ellenőrzi, mennyire van a modell a valóságtól: 13%-kal több, súrlódás nélkül és kissé más, ugyanolyan vastag alakkal. 20% a megengedett."
+          }
+        }
+      },
+      "symbols": {
+        "wing_mu": "a kör középpontjának magassága a tengely fölött",
+        "wing_v": "a levegő sebessége a szárny körvonalánál",
+        "wing_x": "hely a körvonalon, szélirányban mérve",
+        "wing_m": "a repülőgép tömege",
+        "wing_A": "a szárnyak területe",
+        "wing_g": "nehézségi gyorsulás",
+        "wing_cl": "felhajtóerő-tényező",
+        "wing_alpha": "állásszög",
+        "wing_gamma": "cirkuláció: milyen erősen örvénylik a levegő a szárny körül",
+        "wing_V": "a szél sebessége",
+        "wing_R": "a kör sugara",
+        "wing_c": "a szárny húrja, az orrtól a hátsó élig",
+        "wing_dt": "a felső levegő előnye a hátsó élnél",
+        "wing_rho": "a levegő sűrűsége"
+      }
+    }
+  }
+}

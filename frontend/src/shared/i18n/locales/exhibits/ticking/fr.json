@@ -1,0 +1,204 @@
+{
+  "experiments": {
+    "ticking": {
+      "at": {
+        "flasher": "Un clignotant, comme sur une voiture. Une pile remplit lentement un réservoir. Quand il est assez plein, la lampe s’allume et le vide ; quand il est assez vide, elle s’éteint, et tout recommence.",
+        "play": "Personne ne donne la cadence. Changez la pile, la résistance et les seuils jusqu’à ce que le tic-tac s’arrête : il y a deux façons. Envoyez ensuite des impulsions de l’extérieur, comme le nœud sinusal dans le cœur."
+      },
+      "view_scene": "À gauche un réservoir qui se remplit et se vide, au-dessus une lampe clignotante, à droite la tension au fil du temps entre deux seuils",
+      "view_swing": "À gauche la vitesse selon l’écart, à droite l’écart au fil du temps, tous deux pour l’équation de van der Pol",
+      "view_goals": "Vers quoi tend la tension, lampe éteinte et lampe allumée, pour différentes résistances",
+      "scene": {
+        "on": "s’allume : {{v}} V",
+        "off": "s’éteint : {{v}} V",
+        "lamp": "lumière",
+        "pulse": "impulsions",
+        "battery": "pile {{v}} V",
+        "last": "les {{s}} dernières s"
+      },
+      "play": {
+        "title": "Le clignotant",
+        "hint": "Un condensateur pour réservoir, une pile, deux résistances, un interrupteur à deux seuils. Les valeurs sont inventées, elles ne viennent pas d’une voiture.",
+        "caption": "La tension du réservoir monte jusqu’au seuil haut et descend jusqu’au seuil bas. Si la lampe clignote plus de trois fois par seconde, elle est dessinée ici d’un éclat régulier.",
+        "supply": "Pile",
+        "supply_hint": "La tension jusqu’à laquelle le réservoir veut se remplir.",
+        "fill": "Résistance de remplissage",
+        "fill_hint": "Plus elle est grande, plus le réservoir se remplit lentement.",
+        "store": "Taille du réservoir",
+        "store_hint": "Deux fois plus grand veut dire que tout dure deux fois plus longtemps.",
+        "upper": "Seuil haut",
+        "upper_hint": "Ici, la lampe s’allume.",
+        "lower": "Seuil bas",
+        "lower_hint": "Ici, la lampe s’éteint.",
+        "pulses": "Impulsions de l’extérieur",
+        "pulses_hint": "Une brève poussée allume aussitôt la lampe éteinte si le réservoir est au-dessus du seuil bas.",
+        "pulse_rate": "Impulsions par minute",
+        "pulse_rate_hint": "Le repère montre la cadence propre du clignotant.",
+        "tile_rate": "Cadence propre",
+        "tile_rate_note": "Règle pour les clignotants : {{a}} à {{b}}. Cœur au repos : {{c}} à {{d}}.",
+        "tile_paced": "Avec impulsions",
+        "tile_dark": "Éteinte",
+        "tile_lit": "Allumée",
+        "never": "ne finit jamais",
+        "tile_goal": "But, lampe allumée",
+        "tile_goal_note": "doit être sous {{v}} V",
+        "tile_least": "Plus petite résistance",
+        "tile_least_note": "en dessous, elle reste allumée",
+        "status": {
+          "ticks": "Il bat tout seul : {{n}} fois par minute, chaque fois {{dark}} s éteint et {{lit}} s allumé.",
+          "fast": "Il bat {{n}} fois par minute. C’est trop rapide pour compter.",
+          "dark": "Pas de tic-tac : le réservoir se remplit au plus jusqu’à {{v}} V et ne dépasse pas le seuil haut. La lampe reste éteinte.",
+          "lit": "Pas de tic-tac : la pile remplit si vite que le réservoir ne descend pas sous {{v}} V. La lampe reste allumée.",
+          "both": "Pas de tic-tac : les deux états peuvent durer. Éteinte, elle reste éteinte ; allumée, elle reste allumée.",
+          "both_pulses": "Pas de tic-tac : une impulsion allume la lampe, et elle reste alors allumée.",
+          "led": "Les impulsions mènent : la lampe s’allume à chaque impulsion, {{n}} fois par minute.",
+          "mixed": "Les impulsions ne mènent pas : la lampe s’allume environ {{n}} fois par minute, dont environ {{own}} fois toute seule.",
+          "missed": "La lampe ne répond qu’à environ {{n}} impulsions sur {{all}} par minute. Les autres arrivent quand elle est encore allumée ou le réservoir encore trop vide."
+        }
+      },
+      "swing": {
+        "title": "Du rond au saccadé",
+        "hint": "Une équation qui sait faire les deux : osciller comme un pendule et basculer comme le clignotant.",
+        "caption": "Dans la bande claire, l’oscillation est entretenue ; en dehors, elle est freinée. Le trait épais est la trajectoire où tout aboutit, le trait fin votre départ.",
+        "mu": "Intensité μ",
+        "mu_hint": "À quel point elle est entretenue et freinée. À 0, ni l’un ni l’autre.",
+        "start": "Départ à",
+        "start_hint": "On lâche à cet écart.",
+        "round": "Rond",
+        "jerky": "Saccadé",
+        "phase": "Vitesse selon l’écart",
+        "time": "Écart au fil du temps",
+        "tile_period": "Durée d’une oscillation",
+        "tile_size": "Écart au but",
+        "tile_own": "chaque départ garde le sien",
+        "tile_between": "Temps entre −1 et 1",
+        "tile_between_note": "un tiers si l’oscillation est ronde",
+        "status": {
+          "free": "Sans entretien ni frein, chaque oscillation garde sa taille, ici {{last}}.",
+          "arrived": "Partie de {{start}}, elle finit à un écart de {{last}}. Il en va ainsi depuis n’importe quel départ.",
+          "growing": "Elle grandit encore : l’écart est à {{last}}, le but à {{goal}}.",
+          "shrinking": "Elle diminue encore : l’écart est à {{last}}, le but à {{goal}}."
+        }
+      },
+      "goals": {
+        "dark": "but, lampe éteinte ",
+        "lit": "but, lampe allumée",
+        "on": "s’allume ",
+        "off": "s’éteint ",
+        "stays": "reste allumée",
+        "ticks": "bat",
+        "axis": "résistance de remplissage, kΩ",
+        "caption": "Le clignotant ci-dessus avec 12 V. Il bat tant que les deux buts sont hors de la bande colorée, l’un au-dessus, l’autre en dessous."
+      },
+      "model": {
+        "intro": "Il y a une tension dans le réservoir. Elle tend toujours vers un but, vite au début puis de plus en plus lentement.",
+        "filling": "Plus le but est loin, plus la tension change vite. Le temps τ dit combien le réservoir est lent.",
+        "goals": "Lampe éteinte, le but est la pile. Lampe allumée, une partie s’écoule par elle pendant que la pile continue de remplir. Le but est alors plus bas, et le réservoir plus vif.",
+        "numbers": "Pour le clignotant ci-dessus, les buts sont 12 V et 3 V, les seuils 8 V et 4 V. Il est éteint 0,52 s et allumé 0,30 s, soit 0,82 s en tout : 73 fois par minute.",
+        "period": "Un battement dure le temps d’aller du seuil bas au seuil haut et retour. Les deux parties croissent avec le réservoir : réservoir double, cadence moitié.",
+        "condition": "Le but lampe allumée doit être sous le seuil bas, et le but lampe éteinte au-dessus du seuil haut. Sinon la tension s’arrête avant, et rien ne bat.",
+        "heart": "Dans le nœud sinusal du cœur aussi, la tension des cellules monte lentement jusqu’à un seuil ; elles se déclenchent alors et recommencent. D’autres cellules du cœur en sont capables, mais plus lentement. L’impulsion du nœud sinusal les atteint avant qu’elles soient prêtes, et c’est pourquoi il donne la cadence.",
+        "pulses": "Dans le modèle, c’est pareil : des impulsions à 90 par minute mènent le clignotant, qui seul arriverait à 73. Des impulsions à 60 par minute ne le mènent pas. Il s’allume alors 90 fois par minute, dont 60 fois tout seul, et la cadence devient irrégulière.",
+        "pol_intro": "Dans les années 1920, Balthasar van der Pol trouva une équation qui mène de l’oscillation ronde à celle qui bascule. Il nomma cette dernière oscillation de relaxation. En 1928, J. van der Mark et lui construisirent un modèle électrique du cœur avec trois de ces oscillateurs.",
+        "pol": "Sans la partie du milieu, c’est un pendule. Celle-ci entretient tant que x est entre −1 et 1, et freine en dehors. Les petites oscillations grandissent donc, les grandes diminuent, et toutes finissent à la même. En mathématiques, on l’appelle cycle limite.",
+        "limits": "Si μ est petit, une oscillation dure autant que celle du pendule. Si μ est grand, la durée croît avec μ : une lente dérive alterne avec des sauts soudains.",
+        "pol_numbers": "L’écart au but est toujours presque 2. À μ = 0,1, une oscillation dure 6,29, à μ = 10 déjà 19,1 ; la valeur simple 1,61·μ y est encore trop petite de 2,9. L’oscillation ronde passe un tiers du temps entre −1 et 1, la saccadée à μ = 10 plus que 7 %.",
+        "real": "Le modèle ne montre que ce qu’ils ont en commun. Autrefois, dans les voitures, une lame bimétallique qui chauffait et refroidissait coupait le courant ; aujourd’hui, un oscillateur de relaxation dans le calculateur s’en charge, et le clic vient souvent du haut-parleur. Une cellule du cœur n’est pas un condensateur avec un interrupteur : elle a plusieurs sortes de canaux dans sa membrane, et des nerfs l’accélèrent ou la ralentissent.",
+        "more": "Expositions proches :"
+      },
+      "computed": {
+        "system": "Le clignotant a deux états, éteint et allumé. Dans chacun vaut une équation linéaire du premier ordre, qui se résout exactement.",
+        "exact": "La distance au but diminue de la même part en des temps égaux. On calcule ainsi quand le prochain seuil est atteint, et l’ordinateur saute d’événement en événement : un seuil ou une impulsion.",
+        "solved": "La réponse du clignotant aux impulsions est comptée sur 240 d’entre elles. L’équation de van der Pol n’a pas de telle solution ; elle est calculée par la méthode classique de Runge-Kutta, par pas de 0,005. Les durées concordent avec la table de J. A. Zonneveld (1966).",
+        "left_out": "On a laissé de côté le temps que prend l’interrupteur lui-même, le circuit de la lampe et tout ce qui fait vieillir et varier les composants. De vraies horloges de ce genre ne battent jamais tout à fait régulièrement."
+      },
+      "sweet": {
+        "trick": "Personne n’a besoin de donner la cadence. Il faut un apport régulier, un réservoir et deux seuils. L’astuce : aucun des deux états ne doit arriver là où il va. L’éteint veut atteindre 12 V et est interrompu à 8 V, l’allumé veut atteindre 3 V et est interrompu à 4 V.",
+        "numbers": "Si un état arrive, c’en est fini du tic-tac. Avec une pile de 8 V, le réservoir ne dépasse jamais le seuil haut : la lampe reste éteinte. Avec 50 kΩ ou moins, la pile remplit si vite qu’il ne descend plus sous 4 V : la lampe reste allumée.",
+        "slower": "Remplir plus vite ne fait donc battre plus vite que jusqu’à un certain point. Le plus rapide est à environ 65 kΩ, 75 fois par minute. À 52 kΩ, on n’en est plus qu’à 61, car la lampe met 0,62 s à vider le réservoir."
+      },
+      "symbols": {
+        "tau": "temps au bout duquel la distance au but tombe à 37 %",
+        "v": "tension du réservoir",
+        "g": "but de la tension",
+        "t": "temps",
+        "Vs": "tension de la pile",
+        "R": "résistance de remplissage",
+        "r": "résistance par où se vide le réservoir, lampe allumée",
+        "C": "capacité du réservoir",
+        "gd": "but, lampe éteinte",
+        "gl": "but, lampe allumée",
+        "taud": "τ, lampe éteinte",
+        "taul": "τ, lampe allumée",
+        "T": "durée d’un battement",
+        "hi": "seuil haut",
+        "lo": "seuil bas",
+        "x": "écart",
+        "mu": "intensité de l’entretien et du frein",
+        "Tp": "durée d’une oscillation, dans l’unité de temps de l’équation",
+        "h": "temps jusqu’au prochain événement",
+        "tpol": "temps, dans l’unité de l’équation"
+      }
+    },
+    "checks": {
+      "cases": {
+        "ticking": {
+          "dark": {
+            "title": "0,520 s éteint",
+            "setting": "12 V, 75 kΩ, 10 µF, seuils à 4 et 8 V, pas d’impulsions.",
+            "reads": "Wikipédia : le temps du seuil bas au seuil haut est RC fois le logarithme du rapport des distances à la tension de la pile.",
+            "why": "Vérifie combien de temps le clignotant est éteint : 0,75 s fois ln 2."
+          },
+          "period": {
+            "title": "0,822 s par battement",
+            "setting": "Comme ci-dessus : 12 V, 75 kΩ, 10 µF, seuils à 4 et 8 V.",
+            "reads": "Le temps éteint et le temps allumé, chacun jusqu’à son seuil.",
+            "why": "Vérifie le battement entier, avec le temps allumé.",
+            "step": "La source ne calcule que le remplissage. Lampe allumée, les deux résistances sont reliées au réservoir : but 12 V · 25/100 = 3 V, τ = 18,75 kΩ · 10 µF = 0,1875 s. La même solution donne 0,1875 s · ln 5 = 0,302 s."
+          },
+          "stuck": {
+            "title": "À 50 kΩ et moins, il reste allumé",
+            "setting": "12 V, 50 kΩ au remplissage, 25 kΩ lampe allumée, seuil bas 4 V.",
+            "reads": "Le but lampe allumée est exactement au seuil bas.",
+            "why": "Vérifie la plus petite résistance, sous laquelle il ne bat plus.",
+            "step": "La source dit en mots que la lampe ne s’éteint jamais si R est trop petit. La limite est là où V_s·r/(R + r) atteint le seuil bas : 12 · 25/(R + 25) = 4 donne R = 50 kΩ."
+          },
+          "led": {
+            "title": "90 impulsions mènent une cadence de 73",
+            "setting": "Le clignotant à 73 par minute, et 90 impulsions par minute.",
+            "reads": "Si chaque impulsion arrive avant le seuil propre, la cadence est celle des impulsions.",
+            "why": "Vérifie que l’horloge la plus rapide mène, comme le nœud sinusal dans le cœur.",
+            "step": "La source le décrit pour le cœur : la plus rapide déclenche les plus lentes avant qu’elles soient prêtes. Ici, une impulsion arrive toutes les 0,667 s ; seul, le clignotant mettrait 0,822 s. Il s’allume donc 90 fois par minute."
+          },
+          "jerky": {
+            "title": "μ = 10 : une oscillation dure 19,078",
+            "setting": "L’équation de van der Pol avec μ = 10.",
+            "reads": "La table de Zonneveld donne 19,07837 pour 10.",
+            "why": "Vérifie la durée de l’oscillation saccadée par un calcul de 1966."
+          },
+          "round": {
+            "title": "μ = 0,5 : une oscillation dure 6,381",
+            "setting": "L’équation de van der Pol avec μ = 0,5.",
+            "reads": "La série pour μ petit, ici jusqu’à la puissance quatre.",
+            "why": "Vérifie la durée de l’oscillation presque ronde : un peu plus que 2π."
+          }
+        }
+      },
+      "symbols": {
+        "ticking_Td": "temps éteint",
+        "ticking_R": "résistance de remplissage",
+        "ticking_C": "capacité du réservoir",
+        "ticking_Vs": "tension de la pile",
+        "ticking_hi": "seuil haut",
+        "ticking_lo": "seuil bas",
+        "ticking_T": "durée d’un battement ou d’une oscillation",
+        "ticking_taud": "lenteur, lampe éteinte, RC",
+        "ticking_taul": "lenteur, lampe allumée",
+        "ticking_gl": "but, lampe allumée",
+        "ticking_r": "résistance par où se vide le réservoir, lampe allumée",
+        "ticking_n": "battements par minute",
+        "ticking_mu": "intensité de l’entretien et du frein"
+      }
+    }
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "pupil": {
+      "at": {
+        "mirror": "Vi guardate in uno specchio. Una lampada illumina solo il vostro occhio sinistro; il destro resta in ombra. Nello specchio vedete restringersi entrambe le pupille, quella in ombra quanto quella alla luce. È un riflesso: nessuno può trattenerlo.",
+        "range": "Quanto serve? Da una notte nuvolosa senza luna a un cielo sereno a mezzogiorno, la luce diventa cento milioni di volte più intensa. La pupilla di una persona di 20 anni misura 8,1 mm di notte e 2,15 mm a mezzogiorno.",
+        "play": "Qui regolate la luce, dalla notte a mezzogiorno, e poi la vostra età, quanto è grande il campo luminoso e se la luce entra in entrambi gli occhi o in uno solo."
+      },
+      "view_eyes": "Entrambi gli occhi di fronte",
+      "view_curve": "L’ampiezza della pupilla secondo la luminanza",
+      "view_trick": "La luce sulla retina secondo la luminanza",
+      "view": {
+        "shade": "in ombra",
+        "width": "entrambe le pupille: {{d}} mm",
+        "scale": "5 mm"
+      },
+      "play": {
+        "title": "Due occhi alla luce",
+        "hint": "Portate la luce dalla notte a mezzogiorno, oppure fatela entrare in un solo occhio: entrambe le pupille restano ugualmente ampie.",
+        "eyes": "La luce entra in",
+        "eyes_both": "entrambi gli occhi",
+        "eyes_one": "solo l’occhio sinistro",
+        "night": "Notte",
+        "noon": "Mezzogiorno",
+        "luminance": "Luminanza",
+        "luminance_hint": "Quanto è luminoso il campo che guardate. La pagina parte da 1 cd/m². 0,0001 cd/m² è un cielo notturno nuvoloso senza luna, 10 000 cd/m² un cielo sereno a mezzogiorno.",
+        "field": "Campo luminoso, diametro",
+        "field_hint": "Quanto appare grande la parte chiara, come angolo. La pagina parte da 60°; Winn e colleghi misurarono con 10° e la luce in un solo occhio.",
+        "age": "Età",
+        "years": "anni",
+        "age_hint": "La formula vale da 20 a 83 anni. La pagina parte da 30.",
+        "diameter": "Entrambe le pupille",
+        "area": "Area di una pupilla",
+        "retina": "Retina illuminata",
+        "held": "Meno luce che di notte",
+        "span": "Escursione da notte a mezzogiorno",
+        "limit": "Al massimo, secondo la formula",
+        "caption": "Entrambi gli occhi di fronte, le pupille in scala con l’iride. Se la luce entra solo nell’occhio sinistro, il destro sta in ombra.",
+        "status": {
+          "both": "Entrambe le pupille misurano {{d}} mm. Rispetto alla notte la luce è più intensa di {{light}} potenze di dieci; le pupille ne tolgono {{pupil}}, alla retina ne arrivano {{retina}}.",
+          "one": "Solo l’occhio sinistro è alla luce, eppure entrambe le pupille misurano {{d}} mm. Rispetto alla notte la luce è più intensa di {{light}} potenze di dieci; le pupille ne tolgono {{pupil}}, alla retina ne arrivano {{retina}}."
+        }
+      },
+      "curve": {
+        "axis_l": "Luminanza (cd/m²)",
+        "axis_d": "Pupilla (mm)",
+        "both": "entrambi gli occhi alla luce",
+        "one": "un occhio alla luce",
+        "caption": "L’ampiezza di entrambe le pupille dalla notte a mezzogiorno, per la vostra età e il vostro campo: continua con la luce in entrambi gli occhi, tratteggiata in uno. Il punto è la vostra impostazione."
+      },
+      "trick": {
+        "axis_l": "Luminanza (cd/m²)",
+        "axis_t": "Retina (troland)",
+        "gap": "pupilla ÷{{k}}",
+        "line": "retta, pendenza {{s}}",
+        "caption": "La luce sulla retina secondo la luminanza, entrambe in potenze di dieci, per 30 anni, un campo di 60° ed entrambi gli occhi. Punteggiata: la retta attraverso la curva; tratteggiata: una pupilla che restasse ampia come di notte. La distanza a mezzogiorno è ciò che la pupilla toglie."
+      },
+      "model": {
+        "intro": "Quanto è ampia una pupilla con una luce costante, Watson e Yellott lo hanno riunito nel 2012 in una sola formula. Ciò che conta non è la luminanza da sola, ma la luminanza per l’area del campo luminoso, e se la luce entra in un occhio o in entrambi.",
+        "flux": "La luce che agisce sulla cornea. Se entra in un solo occhio, agisce come un decimo di essa in entrambi: le pupille restano più ampie.",
+        "sd_intro": "All’età di riferimento vale la formula di Stanley e Davies (1995), con la luce F:",
+        "sd": "Al buio completo la pupilla misura 7,75 mm, con la luce più intensa 7,75 − 5,75 = 2 mm. All’inizio, 1 cd/m² su un campo di 60°, F = 2827 e la pupilla all’età di riferimento misura 5,16 mm.",
+        "age_intro": "A un’altra età l’ampiezza si sposta di una quantità all’anno che a sua volta dipende dall’ampiezza. L’età di riferimento è l’età media stimata delle persone studiate da Stanley e Davies:",
+        "age": "Le pupille più anziane si aprono meno al buio: a 7,75 mm si restringono di 0,053 mm all’anno, a 2 mm si allargano di 0,002 mm. La formula vale da 20 a 83 anni; a 30 anni la pupilla misura 5,12 mm all’inizio.",
+        "both": "La formula dà una sola ampiezza. Basta così: di solito entrambe le pupille sono più o meno ugualmente ampie, che sia illuminato un occhio o entrambi. L’occhio in ombra si restringe con quello illuminato; si chiama riflesso fotomotore consensuale.",
+        "troland_intro": "Quanta luce arriva alla retina si misura in troland: la luminanza per l’area della pupilla in millimetri quadrati.",
+        "troland": "All’inizio, 1 cd/m² e 5,12 mm, sono 20,6 troland. All’occhio in ombra non arriva nulla, anche se la sua pupilla è ampia come l’altra.",
+        "decades_intro": "Rispetto alla notte, 10⁻⁴ cd/m², ogni aumento della luce si divide in due parti: ciò che toglie la pupilla, la sua area di notte divisa per quella attuale, e ciò che arriva alla retina.",
+        "decades": "Contando in potenze di dieci: a mezzogiorno la luce è più intensa di 8 potenze di dieci rispetto alla notte. Le pupille di una persona di 30 anni ne tolgono 1,09, un fattore 12,3; alla retina ne arrivano 6,91."
+      },
+      "computed": {
+        "system": "La pagina non ha bisogno di alcun ciclo temporale: ogni numero è una formula chiusa, calcolata nel vostro browser come la calcola il motore sul server, negli stessi passi. La formula descrive la pupilla dopo che si è adattata alla luce; quanto in fretta lo fa non vi compare.",
+        "fit": "La retta attraverso la curva del trucco, con i minimi quadrati: x sono i logaritmi della luminanza in 81 punti distanti un decimo di potenza di dieci, da 10⁻⁴ a 10⁴ cd/m², y quelli dell’illuminamento della retina. Per 30 anni, 60° ed entrambi gli occhi sale di 0,837 potenze di dieci per ogni potenza di dieci di luce, vale 1,208 a 1 cd/m² e spiega il 99,8 % della dispersione.",
+        "left_out": "Tralasciato: quanto in fretta si adatta la pupilla, il suo ritardo e la sua irrequietezza; la luce in un occhio mentre l’altro vede una luce propria (la formula conosce un occhio al buio o entrambi nella stessa luce); le differenze tra persone della stessa età; i bambini, che l’articolo raggiunge solo con pochi dati; un campo luminoso accanto alla linea di sguardo; il colore della luce; ciò che accade dietro la pupilla."
+      },
+      "sweet": {
+        "trick": "Il trucco: la pupilla non è il diaframma che compensa la luce del mondo. Di otto potenze di dieci ne toglie poco più di una; il resto lo fa la retina, adattandosi a luminosità molto diverse. In cambio la pupilla è rapida, e una pupilla stretta rende l’immagine più nitida.",
+        "numbers": "Sulle otto potenze di dieci della pagina, la pupilla di una persona di 30 anni cambia la sua area di un fattore 12,3, quella di una di 20 anni di 14,1, quella di una di 80 anni di 5,2. Nemmeno al buio completo e con una luce infinita la formula andrebbe oltre 17,1, a 20 anni. Perciò nell’immagine la luce sulla retina sale quasi in linea retta, con pendenza 0,837 invece di 1."
+      },
+      "symbols": {
+        "F": "luce che agisce sulla cornea",
+        "L": "luminanza del campo luminoso",
+        "a": "area del campo luminoso, in gradi quadrati",
+        "theta": "diametro del campo luminoso, come angolo",
+        "M": "fattore degli occhi: 0,1 con un occhio illuminato, 1 con entrambi",
+        "e": "numero di occhi illuminati",
+        "Dsd": "ampiezza della pupilla all’età di riferimento",
+        "F846": "luce a cui si riferisce la formula (Stanley e Davies)",
+        "D": "ampiezza di entrambe le pupille",
+        "y": "età",
+        "y0": "età di riferimento",
+        "T": "illuminamento della retina",
+        "p": "area della pupilla",
+        "L0": "luminanza di notte, l’estremo scuro della pagina",
+        "p0": "area della pupilla in quella notte",
+        "T0": "illuminamento della retina in quella notte",
+        "sT": "pendenza della retta",
+        "bT": "valore della retta a 1 cd/m², come potenza di dieci",
+        "xy": "logaritmi della luminanza e dell’illuminamento della retina negli 81 punti",
+        "means": "le loro medie"
+      }
+    },
+    "checks": {
+      "cases": {
+        "pupil": {
+          "demonstration": {
+            "title": "La dimostrazione degli autori: 4,839 mm",
+            "setting": "1 cd/m² su un campo di 60°, entrambi gli occhi, 40 anni.",
+            "reads": "Watson e Yellott mostrano la loro formula in una dimostrazione (figura 17). Impostata su un campo di 60°, 40 anni, entrambi gli occhi e 1 cd/m², indica 4,839 mm.",
+            "why": "Verifica tutta la formula in una volta: la luce F = 1 · 900π = 2827, l’ampiezza secondo Stanley e Davies, 5,159 mm, e l’età, 11,42 anni sopra quella di riferimento per −0,0280 mm all’anno. La figura arrotonda a tre cifre."
+          },
+          "one_eye": {
+            "title": "Un occhio alla luce: 3,828 mm",
+            "setting": "100 cd/m² su un campo di 60°, solo l’occhio sinistro alla luce, 30 anni.",
+            "reads": "L’effetto dipende dal numero di occhi e: M(1) = 0,1, M(2) = 1. La luce che comanda la pupilla è il prodotto di luminanza, area e questo fattore, F = L·a·M(e).",
+            "why": "Verifica il fattore degli occhi: con un occhio illuminato, 100 cd/m² contano come 10 cd/m² in entrambi, F = 100 · 900π · 0,1 = 28 274, ed entrambe le pupille misurano 3,828 mm. L’occhio destro resta in ombra, e la sua pupilla è ampia uguale."
+          },
+          "winn": {
+            "title": "Misurato da Winn e colleghi: 5,90 mm a 50 anni",
+            "setting": "9 cd/m² su un campo di 10°, un occhio alla luce, 50 anni.",
+            "reads": "Winn e colleghi misurarono le pupille di 91 persone tra 17 e 83 anni, con la luce in un occhio e un campo luminoso di 10°. A 9 cd/m² tracciarono una retta con pendenza −0,043 mm all’anno e intercetta 8,046 mm.",
+            "why": "Verifica la formula su misure: la retta dà a 50 anni 8,046 − 0,043 · 50 = 5,896 mm, la pagina 5,920 mm. I singoli occhi si scostano di circa 1 mm dalla retta; su 91 occhi la retta stessa è precisa a circa 1/√91 mm = 0,105 mm, l’1,8 % di 5,896 mm."
+          },
+          "troland": {
+            "title": "Un occhio abbagliato: 44 605 troland",
+            "setting": "10 000 cd/m² su un campo di 60°, solo l’occhio sinistro alla luce, 30 anni.",
+            "reads": "Il troland si definisce tramite la luminanza: T = L × p, L la luminanza in cd/m², p l’area della pupilla in mm².",
+            "why": "Verifica la luce sulla retina dell’occhio abbagliato: le pupille misurano 2,383 mm, la loro area è 4,461 mm², e 10 000 cd/m² per 4,461 mm² fanno 44 605 troland. L’occhio destro in ombra non riceve nulla, anche se la sua pupilla è stretta uguale."
+          },
+          "span": {
+            "title": "Ciò che fa la pupilla da sola: un fattore 12,3",
+            "setting": "Il cielo a mezzogiorno, 10 000 cd/m², su un campo di 60°, entrambi gli occhi, 30 anni.",
+            "reads": "Nell’occhio umano il diametro della pupilla va all’incirca da 2 a 8 mm, e l’illuminamento della retina è proporzionale all’area della pupilla. Il riflesso pupillare adatta molto in fretta la luce che raggiunge la retina di un fattore di circa dieci. Un cielo notturno nuvoloso senza luna ha 100 µcd/m², un cielo sereno a mezzogiorno 10 kcd/m².",
+            "why": "Verifica la risposta alla domanda della pagina: a 30 anni la pupilla misura 7,570 mm di notte e 2,157 mm a mezzogiorno; la sua area si riduce di (7,570/2,157)² = 12,3, mentre la luce diventa 10⁸ volte più intensa.",
+            "step": "A parità di luminanza il troland è proporzionale all’area della pupilla (T = L·p). Ciò che la pupilla cambia da sola è quindi la sua area di notte divisa per quella a mezzogiorno, il quadrato del rapporto dei diametri. Le fonti danno l’intervallo (da 2 a 8 mm, un fattore 16) e il «circa dieci»; il 12,3 è la formula agli estremi della pagina."
+          },
+          "fit": {
+            "title": "La retta degli autori: pendenza 0,836772",
+            "setting": "Un campo di 60°, entrambi gli occhi, 30 anni; la retta su tutte le luminanze da 10⁻⁴ a 10⁴ cd/m².",
+            "reads": "Watson e Yellott mostrano l’illuminamento della retina in troland secondo la luminanza, entrambi in scala logaritmica, con la retta che si adatta meglio: 0,836772 x + 1,20782, r² = 0,998, per un campo di 60°, 30 anni ed entrambi gli occhi, da 10⁻⁴ a 10⁴ cd/m². Le curve sono sorprendentemente diritte.",
+            "why": "Verifica tutta la curva in una volta, non un solo punto: la pendenza della pagina è 0,8367720, quella degli autori 0,836772. È sotto 1 perché la pupilla si restringe.",
+            "step": "Come gli autori abbiano tracciato la loro retta non lo dicono. La pagina prende i minimi quadrati su 81 punti distanti un decimo di potenza di dieci e così coglie tutte e sei le cifre stampate, anche l’intercetta 1,20782; con punti distanti un centesimo la pendenza sarebbe 0,83584."
+          }
+        }
+      },
+      "symbols": {
+        "pupil_D": "ampiezza di entrambe le pupille",
+        "pupil_Dsd": "ampiezza secondo Stanley e Davies, all’età di riferimento",
+        "pupil_F": "luce che agisce sulla cornea: luminanza per area del campo per fattore degli occhi",
+        "pupil_y": "età",
+        "pupil_y0": "età di riferimento, 28,58 anni",
+        "pupil_L": "luminanza",
+        "pupil_theta": "diametro del campo luminoso",
+        "pupil_M": "fattore degli occhi: 0,1 per un occhio, 1 per entrambi",
+        "pupil_e": "numero di occhi illuminati",
+        "pupil_a": "area del campo luminoso",
+        "pupil_Dw": "ampiezza sulla retta di Winn e colleghi",
+        "pupil_b": "intercetta della retta",
+        "pupil_s": "pendenza della retta per anno di età",
+        "pupil_T": "illuminamento della retina",
+        "pupil_p": "area della pupilla",
+        "pupil_d": "diametro della pupilla",
+        "pupil_k": "fattore di cui la pupilla da sola cambia la luce",
+        "pupil_p01": "area della pupilla di notte e a mezzogiorno",
+        "pupil_slope": "pendenza della retta",
+        "pupil_intercept": "valore della retta a 1 cd/m², come potenza di dieci",
+        "pupil_xy": "logaritmi della luminanza e dell’illuminamento della retina negli 81 punti"
+      }
+    }
+  }
+}

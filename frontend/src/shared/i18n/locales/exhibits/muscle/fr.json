@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "muscle": {
+      "at": {
+        "muscle": "Un muscle tire sur une ficelle et soulève ainsi un poids. Un poids léger s’envole, un lourd se traîne, et un poids trop lourd ne bouge pas.",
+        "puzzle": "La puissance, c’est la force multipliée par la vitesse. Sans aucun poids, le muscle n’a pas besoin de force, et le poids le plus lourd n’a pas de vitesse. Dans les deux cas, la puissance est nulle. Où est-elle la plus grande entre les deux ?",
+        "you": "Ici, c’est un muscle de grenouille qui soulève le poids ; le physiologiste A. V. Hill l’a décrit en 1938. Choisissez un poids et soulevez-le. La roue à deux jantes agit comme les vitesses d’un vélo."
+      },
+      "view_scene": "À gauche, un muscle tire une ficelle vers le bas sur une roue ; à droite, le poids monte au bout d’une autre ficelle",
+      "view_curves": "En haut, la vitesse du muscle baisse quand la traction augmente ; en bas, la puissance monte à un maximum puis retombe à zéro",
+      "view_gears": "La puissance selon le poids pour cinq rapports : cinq collines égales côte à côte",
+      "scene": {
+        "time": "Temps",
+        "pull": "Traction du muscle",
+        "shortens": "Vitesse du muscle",
+        "weight": "Poids",
+        "rises": "monte à",
+        "power": "Puissance"
+      },
+      "chart": {
+        "axis_speed": "vitesse du muscle en cm/s",
+        "axis_power": "puissance en mW",
+        "axis_pull": "traction du muscle en g",
+        "axis_share": "part de la puissance maximale en %",
+        "axis_weight": "poids en g",
+        "curves_caption": "Points : le poids choisi. Cercles : les mesures de Hill, visibles avec sa courbure. Zone teintée : au moins neuf dixièmes de la puissance maximale."
+      },
+      "play": {
+        "title": "Soulever",
+        "lift": "Soulever",
+        "hint": "Appuyez sur « Soulever » et comparez un poids léger et un poids lourd.",
+        "caption": "Le temps est réel, le muscle est fortement agrandi, le poids n’est pas à l’échelle. La barre est pleine quand ce muscle fournit sa puissance maximale.",
+        "take_weight": "Meilleur poids",
+        "take_gear": "Meilleur rapport",
+        "weight": "Poids",
+        "weight_hint": "La masse suspendue à la ficelle de droite.",
+        "gear": "Rapport",
+        "gear_hint": "Chemin du poids divisé par celui du muscle. En dessous de 1, le poids tire moins sur le muscle et monte moins vite que le muscle ne se raccourcit ; au-dessus de 1, c’est l’inverse.",
+        "ratio": "Courbure a/F₀",
+        "ratio_hint": "Plus la valeur est petite, plus la courbe de Hill est creusée. Son tableau va de 0,15 à 0,35.",
+        "power": "Puissance",
+        "share": "Part du maximum",
+        "share_note": "que ce muscle peut fournir",
+        "time": "Durée",
+        "never": "ne bouge pas",
+        "rise": "Le poids monte de",
+        "work": "Travail par levée",
+        "best_weight": "Meilleur poids",
+        "best_gear": "Meilleur rapport",
+        "status": {
+          "stuck": "À partir de {{hold}} g, le muscle ne soulève plus rien, et ici il subit {{pull}} g. Le poids ne bouge pas.",
+          "best": "Juste ce qu’il faut : en haut en {{time}} s, avec {{share}} % de la puissance maximale.",
+          "light": "Trop léger pour le maximum : en haut en {{time}} s, avec {{share}} % de la puissance maximale.",
+          "heavy": "Trop lourd pour le maximum : en haut seulement après {{time}} s, avec {{share}} % de la puissance maximale."
+        }
+      },
+      "model": {
+        "intro": "Le modèle est la courbe que Hill a publiée en 1938. Il stimulait électriquement des muscles de grenouille et mesurait la vitesse à laquelle ils se raccourcissent sous différents poids. Les forces sont données ici en grammes, comme chez lui : 1 g est la force avec laquelle un gramme tire vers le bas.",
+        "hill": "Plus la traction est forte, plus le muscle se raccourcit lentement. La courbe est une hyperbole.",
+        "hill_numbers": "Le muscle utilisé ici mesure 38 mm et baignait dans une solution saline à 0 °C. D’après l’équation de Hill, il retient au plus 70,7 g et se raccourcit à 5,1 cm/s sans poids. Ses sept points de mesure, lus sur la figure imprimée, sont à 0,15 cm/s au plus de la courbe. Au poids le plus lourd, 66 g, le muscle était déjà presque immobile ; 70,7 g est le point où finit la courbe.",
+        "power": "La puissance est la traction multipliée par la vitesse.",
+        "power_numbers": "5 g sont en haut en 0,16 s, mais le muscle n’atteint que 57 % de sa puissance maximale. 60 g demandent 3,8 s, et il n’en reste que 29 %. Le travail d’une levée est pourtant plus grand avec 60 g qu’avec 5 g. Il prend seulement beaucoup plus de temps.",
+        "best": "À cette traction, la puissance est maximale. Elle ne dépend que de ce que le muscle peut retenir et de la courbure de sa courbe.",
+        "best_numbers": "Ici, ce sont 20,6 g et 3,0 mW. Pour les muscles de grenouille, Hill donne a/F₀ = 0,25 comme valeur habituelle ; le meilleur point est alors à 31 % de F₀. Plus la courbe est droite, plus il se rapproche de la moitié.",
+        "gear": "Les deux ficelles passent sur deux jantes de la même roue. Si la jante du poids est deux fois plus petite, seule la moitié du poids tire sur le muscle, et il monte deux fois moins vite que le muscle ne se raccourcit.",
+        "gear_numbers": "La puissance reste la même, car dans ce modèle la roue tourne sans frottement.",
+        "real": "Un vrai muscle ne suit l’hyperbole qu’à peu près ; il s’en écarte aux tractions très faibles et très fortes. Si plus que F₀ tire sur lui, il est étiré, ce que ce modèle ne montre pas. Dans le corps s’ajoutent les leviers, les tendons et la fatigue."
+      },
+      "symbols": {
+        "F": "traction sur le muscle",
+        "v": "vitesse à laquelle le muscle se raccourcit",
+        "F0": "plus grande traction que le muscle retient",
+        "a": "constante du muscle, une force",
+        "b": "constante du muscle, une vitesse",
+        "P": "puissance (1 g fois 1 cm/s font 0,098 mW)",
+        "best": "traction de la puissance maximale",
+        "i": "rapport : chemin du poids sur celui du muscle",
+        "W": "poids",
+        "u": "vitesse à laquelle le poids monte",
+        "t": "durée de la levée",
+        "s": "longueur dont le muscle se raccourcit"
+      },
+      "computed": {
+        "closed": "Dans le modèle, le poids monte à la même vitesse du début à la fin. Des formules suffisent donc, sans calcul pas à pas.",
+        "speed": "L’équation de Hill, résolue pour la vitesse. La durée est le chemin du muscle divisé par sa vitesse.",
+        "fit": "Les nombres viennent de la figure 12 de Hill : a = 14,35 g, b = 1,03 cm/s et un chemin de 5,6 mm. Son équation donne a/F₀ = 0,20 ; on y lit 0,22, sans explication. Le curseur ne change que la courbure. F₀ et la vitesse sans poids restent les mêmes.",
+        "left_out": "Sont laissés de côté l’inertie du poids, l’étirement du tendon, la fatigue et le fait qu’un muscle tire plus ou moins fort selon sa longueur."
+      },
+      "sweet": {
+        "thirds": "Ce muscle fournit le plus de puissance à 29 % de la plus grande traction qu’il retient. Il se raccourcit alors à 29 % de sa vitesse maximale ; avec la courbe de Hill, les deux parts sont toujours égales. Pas besoin de viser juste : entre 12 et 32 g, on a au moins neuf dixièmes du maximum.",
+        "gears": "Et si le poids ne convient pas ? Alors un rapport de transmission aide. Seul, ce muscle ne peut pas du tout soulever 150 g. Avec un rapport d’environ 0,14, il n’en subit plus que 20,6 g et fournit de nouveau sa puissance maximale. En échange, le poids ne monte que de 0,8 mm pendant que le muscle se raccourcit de 5,6 mm.",
+        "caption": "Cinq rapports, chacun la moitié du précédent. La colline reste la même et se déplace seulement vers des poids plus lourds. De 10 à 165 g, il y en a toujours un avec lequel le muscle fournit au moins 95 % de sa puissance maximale (ligne tiretée).",
+        "bicycle": "C’est aussi à cela que servent les vitesses d’un vélo : elles ramènent la pente et le vent à une traction où les jambes fournissent beaucoup de puissance. Mais une jambe n’est pas un muscle unique. Dans les sprints mesurés, la force sur la pédale baisse presque en ligne droite avec la vitesse, et la puissance est maximale vers la moitié de la plus grande force. Comment rouler longtemps sans se fatiguer, ce modèle ne le dit pas.",
+        "near": "À voir aussi :"
+      }
+    },
+    "checks": {
+      "cases": {
+        "muscle": {
+          "usual": {
+            "title": "Le muscle habituel de Hill : 0,31",
+            "setting": "Courbure 0,25, rapport 1, meilleur poids.",
+            "reads": "Le meilleur poids, en part de la plus grande traction que le muscle retient.",
+            "why": "Vérifie le meilleur point avec le nombre de Hill lui-même. Il arrondit à deux chiffres, la page donne 0,309."
+          },
+          "table": {
+            "title": "La moins courbée du tableau de Hill : 0,34",
+            "setting": "Courbure 0,35, rapport 1, meilleur poids.",
+            "reads": "Le meilleur poids, en part de la plus grande traction que le muscle retient.",
+            "why": "Vérifie la fin du tableau où Hill donne le meilleur point pour cinq courbures. La page donne 0,337."
+          },
+          "forty": {
+            "title": "40 g selon l’équation imprimée : 0,58 cm/s",
+            "setting": "Poids 40 g, rapport 1, le muscle de Hill.",
+            "reads": "L’équation de Hill, résolue pour la vitesse.",
+            "why": "Vérifie la vitesse avec les nombres de la légende. À la main : 87,6/(40 + 14,35) − 1,03 = 0,58 cm/s."
+          },
+          "circle": {
+            "title": "Un point mesuré : 1,82 cm/s à 16,1 g",
+            "setting": "Poids 16,1 g, rapport 1, le muscle de Hill.",
+            "reads": "L’équation de Hill, résolue pour la vitesse.",
+            "why": "Vérifie la courbe avec une mesure. Le point est lu sur la figure imprimée de Hill, d’où la marge de 5 %. La page donne 1,85 cm/s."
+          },
+          "review": {
+            "title": "Une revue de 2013 : environ 0,3",
+            "setting": "Le muscle de Hill, rapport 1, meilleur poids.",
+            "reads": "Le meilleur poids, en part de la plus grande traction que le muscle retient.",
+            "why": "Vérifie le meilleur point de ce muscle avec la règle approximative d’un article de synthèse sur l’équation de Hill. La page donne 0,291 ; la règle n’a qu’un chiffre, d’où la marge de 5 %."
+          },
+          "gear": {
+            "title": "150 g avec le meilleur rapport : 2,98 mW",
+            "setting": "Poids 150 g, meilleur rapport, le muscle de Hill.",
+            "reads": "La puissance maximale en une seule formule, sans connaître le meilleur poids.",
+            "why": "Vérifie qu’un rapport de transmission soulève un poids trop lourd à pleine puissance. La formule est déduite de l’équation de Hill.",
+            "step": "La source donne la charge de plus grande puissance. Portée dans l’équation de Hill, la puissance elle-même devient b·(√(P₀ + a) − √a)². Le meilleur rapport ramène tout poids à cette charge."
+          }
+        }
+      },
+      "symbols": {
+        "muscle_best": "traction de la puissance maximale",
+        "muscle_F0": "plus grande traction que le muscle retient",
+        "muscle_a": "constante du muscle, une force",
+        "muscle_b": "constante du muscle, une vitesse",
+        "muscle_v": "vitesse à laquelle le muscle se raccourcit",
+        "muscle_F": "traction sur le muscle",
+        "muscle_top": "puissance maximale (1 g fois 1 cm/s font 0,098 mW)"
+      }
+    }
+  }
+}

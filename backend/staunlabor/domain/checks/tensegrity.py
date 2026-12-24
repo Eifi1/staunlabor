@@ -18,7 +18,7 @@ Tibert and Pellegrino's review and Tibert's thesis (both read from the
 authors' archived pages), Aloui et al. (arXiv) and Guest's preprint.
 
 There is no time loop: the page draws the browser port
-(``simulate/tensegrity.ts``), held to this engine by ``engine-cases.json``;
+(``simulate/tensegrity.ts``), held to this engine by ``simulate/cases``;
 what is measured here is the engine's :func:`figures`, :func:`let_go` and
 :func:`eigenvalues`, the numbers the page shows. The expected values are the
 sources' formulas worked by hand, never the engine's closed forms.

@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "transformer": {
+      "at": {
+        "coils": "Auf einem Ring aus Eisen sitzen zwei Spulen aus isoliertem Kupferdraht. An der linken liegen 6 V, an der rechten hängt eine kleine Lampe. Kein Draht verbindet die beiden, und trotzdem leuchtet die Lampe.",
+        "you": "Sie wählen, wie viele Windungen jede Spule hat, ziehen die rechte Hälfte des Eisens weg oder schliessen links statt der Wechselspannung eine Batterie an.",
+        "history": "So einen Ring wickelte Michael Faraday 1831: rund 15 cm gross, aus 22 mm dickem Eisen. Als er eine Batterie an die eine Seite schloss, schlug auf der anderen die Nadel seines Messgeräts aus und kam gleich wieder zur Ruhe. Beim Trennen schlug sie noch einmal aus, in die Gegenrichtung."
+      },
+      "view_scene": "Ein Eisenring mit zwei Spulen, links die Spannungsquelle, rechts die Lampe, im Eisen der Magnetfluss",
+      "view_chart": "Die Spannung an der Lampe über der Windungszahl der rechten Spule",
+      "view_trick": "Magnetfluss und Lampenspannung über der Zeit, links mit Wechselstrom, rechts mit einer Batterie",
+      "play": {
+        "title": "Strom durch das Eisen schicken",
+        "hint": "Ändern Sie die Windungen, ziehen Sie das Eisen auseinander, und schliessen Sie dann die Batterie an.",
+        "caption": "Das farbige Band im Eisen ist der Magnetfluss: Die Pfeile zeigen seine Richtung, die Dicke seine Stärke, aber nicht massstäblich. Wechselstrom läuft hier 100-mal, die Batterie 10-mal langsamer als in Wirklichkeit. Mit Wechselstrom sind Spannungen und Ströme als Effektivwerte angeschrieben. Von den Windungen ist nur ein Teil gezeichnet.",
+        "source": "An der linken Spule",
+        "alternating": "Wechselstrom",
+        "battery": "Batterie",
+        "alternating_long": "6 V, 50 Hz",
+        "battery_long": "Batterie, 6 V",
+        "lamp": "Lampe",
+        "turns": "{{n}} Windungen",
+        "time": "Zeit: {{ms}} ms",
+        "n1": "Windungen links",
+        "n1_hint": "Die Spule an der Spannungsquelle.",
+        "n2": "Windungen rechts",
+        "n2_hint": "Die Spule an der Lampe. Nach den Windungen allein sinkt die Spannung mit weniger Windungen als links und steigt mit mehr. Ein Spalt oder eine Lampe mit kleinem Widerstand drückt sie.",
+        "gap": "Spalt im Eisen",
+        "gap_hint": "So weit ist die rechte Hälfte des Rings weggezogen. Der Spalt kommt zweimal vor, oben und unten.",
+        "load": "Widerstand der Lampe",
+        "load_hint": "Je kleiner der Widerstand, desto mehr Strom zieht die Lampe.",
+        "lamp_v": "Spannung der Lampe",
+        "promised_v": "Nach den Windungen allein",
+        "i1": "Strom links",
+        "i2": "Strom rechts",
+        "lamp_w": "Leistung der Lampe",
+        "share": "Anteil, der ankommt",
+        "coupling": "Kopplung",
+        "flux": "Grösster Magnetfluss",
+        "flash": "Lampe, höchstens",
+        "fade": "Abfall auf 37 %",
+        "end_a": "Strom links am Ende",
+        "end_w": "Wärme links am Ende",
+        "end_flux": "Magnetfluss am Ende",
+        "status": {
+          "mains": "Links {{n1}} Windungen, rechts {{n2}}: Aus 6 V werden an der Lampe {{lamp}} V. Bei ihr kommen {{share}} % der Leistung an, die die Quelle liefert.",
+          "flash": "Die Batterie ist eingeschaltet, und der Magnetfluss wächst. Die Lampe bekommt kurz Spannung, höchstens {{flash}} V.",
+          "still": "Der Magnetfluss ändert sich kaum noch, und die Lampe bekommt fast keine Spannung mehr. Links fliessen am Ende {{current}} A, und ihre {{heat}} W heizen nur den Draht."
+        }
+      },
+      "chart": {
+        "caption": "Die Lampenspannung mit Wechselstrom, wenn sich nur die rechte Spule ändert. Gestrichelt, was die Windungen allein versprechen; die Linie darunter gilt für Ihre Lampe und Ihren Spalt.",
+        "promised": "nach den Windungen allein",
+        "lamp": "mit dieser Lampe",
+        "axis_volts": "Spannung in V",
+        "axis_turns": "Windungen rechts"
+      },
+      "sweet": {
+        "trick": "Der Strom kommt gar nicht hinüber. Hinüber kommt eine Änderung: Der Strom links macht das Eisen magnetisch, und nur solange sich dieser Magnetfluss ändert, entsteht in der rechten Spule eine Spannung, die dort einen eigenen Strom antreibt.",
+        "caption": "Oben der Magnetfluss im Eisen, unten die Spannung an der Lampe, mit den Spulen vom Start der Seite. Die Lampe folgt nicht dem Fluss, sondern seiner Steigung. Die Skalen links und rechts sind verschieden.",
+        "flux": "Magnetfluss in µWb",
+        "volts": "Lampe in V",
+        "strong": "Stark muss der Fluss dafür nicht sein. Mit der Batterie wird er in diesem Modell 48-mal so stark wie mit der Wechselspannung, 2094 statt 43 µWb. Trotzdem bleibt die Lampe nach dem Blitz dunkel, denn der Fluss steht still. Die Wechselspannung kehrt ihn 100-mal in der Sekunde um.",
+        "grid": "Und weil derselbe Fluss durch jede Windung geht, hat jede Windung gleich viel Spannung. Hat die rechte Spule mehr Windungen als die linke, ist die Spannung rechts höher, dafür fliesst dort entsprechend weniger Strom als links. So wechselt der Strom im Netz seine Spannung; warum er das muss, zeigt das Exponat «Warum der Strom so hoch hinauf muss»."
+      },
+      "model": {
+        "intro": "Der Magnetfluss sagt, wie viel Magnetfeld durch eine Windung geht. Faraday fand: Eine Spannung entsteht, wenn er sich ändert.",
+        "faraday": "Jede Windung hat die Spannung, mit der sich der Fluss durch sie ändert. In einer Spule liegen die Windungen hintereinander, also zählen ihre Spannungen zusammen. Steht der Fluss still, ist die Spannung null.",
+        "ratio_intro": "Der Eisenring führt fast den ganzen Fluss durch beide Spulen. Beide haben damit gleich viel Spannung je Windung.",
+        "ratio": "Die Spannungen verhalten sich wie die Windungszahlen, die Ströme umgekehrt. Das gilt genau nur ohne Verluste: Dann ist die Leistung, Spannung mal Strom, auf beiden Seiten gleich.",
+        "ratio_numbers": "600 und 1200 Windungen versprechen 12 V. Auf der Seite sind es 11.4 V, denn der Draht beider Spulen hat Widerstand, und ein kleiner Teil des Flusses geht daneben. Eine Lampe mit 100 statt 1000 Ω zieht mehr Strom und drückt die Spannung auf 8.2 V.",
+        "seen_intro": "Was merkt die Quelle von der Lampe? Der Strom rechts schwächt den Fluss, und links fliesst sofort so viel mehr Strom, dass er fast gleich bleibt. Für die Quelle sieht es aus, als hinge die Lampe direkt an ihr, nur mit einem anderen Widerstand.",
+        "seen": "Der Widerstand erscheint mit dem Quadrat des Windungsverhältnisses. Eine Lampe mit 1000 Ω hinter doppelt so vielen Windungen wirkt wie 250 Ω.",
+        "iron_intro": "Und wozu das Eisen? Der gleiche Strom macht darin viel mehr Fluss als in Luft, und das Eisen führt ihn zur anderen Spule.",
+        "iron": "So viel Fluss je Ampere teilen sich zwei einzelne Windungen. Im Nenner steht der Weg des Flusses: der durch das Eisen zählt nur einen Tausendstel, die zwei Spalte zählen ganz.",
+        "iron_numbers": "Zwei Spalte von je 1 mm halten den Fluss so stark auf wie 2 m von diesem Eisen. Bei 20 mm bekommt die Lampe noch 5.7 V. Zugleich braucht die linke Spule für den Fluss viel mehr Strom, 517 statt 26 mA. Bei der Lampe kommen dann nur 1.7 % der Leistung an; fast der ganze Rest heizt den Draht links.",
+        "real": "Der wechselnde Fluss treibt auch im Eisen selbst Ströme an, und die heizen es. Darum bestehen echte Kerne aus dünnen Blechen, die gegeneinander isoliert sind. Übliche Transformatoren im Verteilnetz geben 98 bis 99 % der Leistung weiter. Die Spulen dieser Seite schaffen 95 %, und die Wärme im Eisen ist dabei nicht mitgerechnet. Was solche Ströme in einem Metallring anrichten, zeigt das Exponat «Der springende Ring».",
+        "charging": "Kabelloses Laden geht gleich, nur ohne geschlossenen Eisenring: eine Spule im Ladegerät, eine im Telefon, dazwischen ein Spalt. Der Fluss darf schwach sein, wenn er schnell wechselt. Ladegeräte nach dem Standard Qi arbeiten typisch mit 87 bis 205 kHz. Bei 100 kHz genügt für die gleiche Spannung je Windung ein Zweitausendstel des Flusses, den es bei 50 Hz braucht."
+      },
+      "computed": {
+        "system": "Links und rechts steht je ein Stromkreis. Gekoppelt sind sie nur über den gemeinsamen Fluss. Ein Punkt über einem Strom heisst: seine Änderung je Sekunde.",
+        "circuits": "Oben die linke Spule: Die Spannung der Quelle deckt den Widerstand des Drahts und die Änderung des Flusses. Unten die rechte: Was von links herüberwirkt, treibt den Strom durch Draht und Lampe.",
+        "solved": "Beide Gleichungen sind linear und werden exakt gelöst, ohne Zeitschritte. Mit Wechselspannung schwingen beide Ströme mit 50 Hz; Grösse und Verzögerung sind je eine komplexe Zahl. Mit der Batterie sind sie eine Summe aus zwei abklingenden Exponentialfunktionen. Auf der Seite ist die Lampe nach 0.65 ms am hellsten, danach fällt ihre Spannung in je 0.22 s auf 37 %.",
+        "left_out": "Weggelassen: dass Eisen sich nicht beliebig stark magnetisieren lässt (mit der Batterie sind es 1.3 Tesla, Transformatoreisen sättigt ab etwa 1.6) und schon vorher ungleichmässig antwortet; die Wärme im Eisen; dass sich der Fluss am Spalt ausbreitet; dass eine Lampe ihren Widerstand ändert, wenn sie heiss wird; das Ausschalten der Batterie. Die 6 V, die Masse des Rings, seine Permeabilität von 1000, der Draht und der Fluss durch die Luft hat diese Seite gewählt."
+      },
+      "symbols": {
+        "U": "Spannung der Spule",
+        "N": "Zahl der Windungen",
+        "Phi": "Magnetfluss durch eine Windung",
+        "t": "Zeit",
+        "U12": "Spannung links und rechts",
+        "N12": "Windungen links und rechts",
+        "I12": "Strom links und rechts",
+        "Rs": "Widerstand, den die Quelle spürt",
+        "R": "Widerstand der Lampe",
+        "Lambda": "gemeinsamer Fluss je Ampere, für je eine Windung",
+        "mu0": "magnetische Feldkonstante",
+        "A": "Querschnitt des Eisens, hier 16 cm²",
+        "l": "Weg durch das Eisen, hier 48 cm",
+        "mur": "relative Permeabilität des Eisens, hier 1000",
+        "g": "Breite eines Spalts",
+        "Us": "Spannung der Quelle",
+        "i12": "Strom links und rechts in diesem Moment",
+        "R12": "Widerstand des Drahts links und rechts",
+        "L12": "Induktivität der Spulen links und rechts",
+        "M": "Gegeninduktivität der beiden Spulen"
+      }
+    },
+    "checks": {
+      "cases": {
+        "transformer": {
+          "pole": {
+            "title": "Ein Fünfzigstel der Windungen: von 12 kV auf 240 V",
+            "setting": "1000 Windungen links, 20 rechts, eine Lampe mit 10 000 Ω.",
+            "reads": "Ein Transformator am Leitungsmast senkt die Spannung von 12 kV auf 240 V. Seine erste Spule hat 50-mal so viele Windungen wie die zweite.",
+            "why": "Prüft das Verhältnis der Spannungen. Die Seite kommt auf 50.4, weil ein kleiner Teil des Flusses die rechte Spule verfehlt."
+          },
+          "currents": {
+            "title": "Doppelte Spannung, halber Strom",
+            "setting": "600 Windungen links, 1200 rechts, eine Lampe mit 100 Ω.",
+            "reads": "Wird die Spannung hinaufgesetzt, wird der Strom herabgesetzt, und umgekehrt.",
+            "why": "Prüft das Verhältnis der Ströme: links 2-mal so viel wie rechts. Die Seite kommt auf 2.02, denn die linke Spule braucht zusätzlich etwas Strom, um das Eisen zu magnetisieren."
+          },
+          "seen": {
+            "title": "Was die Quelle spürt: 0.144 W",
+            "setting": "Die Spulen vom Start der Seite mit der Lampe von 1000 Ω.",
+            "reads": "Von der ersten Spule aus gesehen ist der Widerstand der Last ihr Widerstand auf der zweiten Seite mal das Quadrat des Windungsverhältnisses.",
+            "why": "Prüft die Leistung, die die Quelle liefert. Von Hand: (6 V)² / 250 Ω = 0.144 W. Auf der Seite sind es 0.137 W, weil der Draht der Spulen mit im Kreis liegt."
+          },
+          "emf": {
+            "title": "So viel Fluss braucht es für 6 V: 45 µWb",
+            "setting": "600 Windungen auf beiden Seiten, eine Lampe mit 10 000 Ω.",
+            "reads": "Schwingt der Fluss sinusförmig, ist der Effektivwert der Spannung 4.44 mal Frequenz mal Windungszahl mal Scheitelwert des Flusses.",
+            "why": "Prüft den Magnetfluss. Von Hand: 6 V / (4.44 · 50 Hz · 600) = 45.0 µWb. Die Seite hat 44.7 µWb, weil der Draht einen Teil der 6 V braucht."
+          },
+          "idle": {
+            "title": "Mit 1 mm Spalt: 63 mA im Leerlauf",
+            "setting": "600 Windungen auf beiden Seiten, das Eisen 1 mm auseinander, eine Lampe mit 10 000 Ω.",
+            "reads": "Der magnetische Widerstand eines Stücks ist seine Länge geteilt durch Permeabilität mal Querschnitt.",
+            "why": "Prüft den Strom, den die linke Spule allein für den Fluss braucht. Von Hand: 62.9 mA.",
+            "step": "Die magnetischen Widerstände von Eisen und Spalten zählen zusammen. Der Kehrwert, dazu der Fluss durch die Luft, gibt die Induktivität der linken Spule, und daraus folgt der Strom bei 6 V und 50 Hz."
+          },
+          "flash": {
+            "title": "Der Blitz der Batterie: höchstens 11.4 V",
+            "setting": "Die Spulen vom Start der Seite, 0.65 ms nach dem Einschalten der Batterie: Dann hat die Lampe am meisten Spannung.",
+            "reads": "Faraday sah die Nadel beim Anschliessen ausschlagen. Blieb die Batterie angeschlossen, kam die Nadel bald wieder zur Ruhe, als wäre ihr die Anordnung gleichgültig.",
+            "why": "Prüft die Formel für den Blitz auf einem anderen Weg: Die beiden Stromkreise werden in Schritten von 5 Mikrosekunden durchgerechnet.",
+            "step": "Die beiden Gleichungen werden nach den Änderungen der Ströme aufgelöst. In jedem kleinen Schritt ändern sich die Ströme um diese Änderung mal die Schrittlänge."
+          }
+        }
+      },
+      "symbols": {
+        "transformer_U12": "Spannung links und rechts",
+        "transformer_N12": "Windungen links und rechts",
+        "transformer_I12": "Strom links und rechts",
+        "transformer_P": "Leistung aus der Quelle",
+        "transformer_U1": "Spannung der Quelle",
+        "transformer_R": "Widerstand der Lampe",
+        "transformer_Phi": "Scheitelwert des Magnetflusses",
+        "transformer_f": "Frequenz",
+        "transformer_N1": "Windungen links",
+        "transformer_I1": "Strom links",
+        "transformer_R1": "Widerstand des Drahts links",
+        "transformer_L1": "Induktivität der linken Spule",
+        "transformer_mu0": "magnetische Feldkonstante",
+        "transformer_A": "Querschnitt des Eisens",
+        "transformer_l": "Weg durch das Eisen",
+        "transformer_mur": "relative Permeabilität des Eisens",
+        "transformer_g": "Breite eines Spalts",
+        "transformer_Ls": "Fluss einer Windung durch die Luft, je Ampere",
+        "transformer_i12": "Strom links und rechts in diesem Moment",
+        "transformer_u12": "Spannung, die links und rechts nach dem Widerstand übrig bleibt",
+        "transformer_L12": "Induktivität der Spulen links und rechts",
+        "transformer_M": "Gegeninduktivität der beiden Spulen",
+        "transformer_dt": "Länge eines Schritts"
+      }
+    }
+  }
+}

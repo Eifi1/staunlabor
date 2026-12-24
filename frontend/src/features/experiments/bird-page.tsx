@@ -11,6 +11,7 @@ import { BirdComputed, BirdModel, BirdTrick } from "./bird-sections";
 import { BirdView } from "./bird-views";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/bird";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeldAnswer, useHeld, type Held } from "./held";
 import { useRunning } from "./play";
@@ -64,6 +65,7 @@ export function BirdPage() {
   return (
     <ExhibitFrame
       exhibit="bird"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.bird.at.toy")}</p>

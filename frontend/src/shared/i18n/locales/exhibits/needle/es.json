@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "needle": {
+      "at": {
+        "floor": "Un suelo rayado con líneas paralelas, todas a la misma distancia, y al lado una caja de agujas exactamente tan largas como esa distancia. Usted deja caer un puñado de agujas y cuenta cuántas quedan cruzando una línea.",
+        "pi": "Divida el doble del número de agujas entre el número de las que cruzan una línea, y sale aproximadamente 3,14: π, el número del círculo, aunque no haya ningún círculo. Cuantas más agujas, más cerca, pero solo poco a poco.",
+        "buffon": "La pregunta es de Buffon. En 1733 preguntó a la Academia de Ciencias de París qué probabilidad tiene una aguja, dejada caer sobre un suelo de tablas, de quedar cruzando la junta entre dos de ellas."
+      },
+      "view": "El suelo visto desde arriba: líneas paralelas y las agujas caídas sobre él, en color las que cruzan una línea",
+      "play": {
+        "title": "Dejar caer agujas",
+        "hint": "Deje caer una aguja tras otra, o diez, cien, mil a la vez: cada una cae al azar, con su lugar y su dirección sacados del valor inicial del lanzamiento. En color: las agujas que cruzan una línea. «Recoger» despeja el suelo para un lanzamiento nuevo.",
+        "drop_one": "Dejar caer una aguja",
+        "drop_other": "Dejar caer {{batch}} agujas",
+        "pick_up": "Recoger",
+        "caption": "Lanzamiento {{run}}, visto desde arriba, esquemático. En color: las agujas que cruzan una línea.",
+        "drawn": "Se dibujan las últimas {{drawn}}.",
+        "waiting": "El suelo está vacío. Deje caer agujas.",
+        "none_one": "{{needles}} aguja, ninguna cruza todavía una línea.",
+        "none_other": "{{needles}} agujas, ninguna cruza todavía una línea.",
+        "status_one": "Con {{needles}} aguja: π ≈ {{estimate}}.",
+        "status_other": "Con {{needles}} agujas: π ≈ {{estimate}}.",
+        "expected": "A trazos en el gráfico: π y, por encima y por debajo, la dispersión esperada."
+      },
+      "figures": {
+        "needles": "Agujas N",
+        "crossings": "Cruces C",
+        "share": "Cruzan una línea (%)",
+        "estimate": "Estimación de π",
+        "expected_share": "Esperado que crucen P (%)",
+        "expected_spread": "Dispersión esperada ±σ"
+      },
+      "chart": {
+        "hint": "La estimación de π tras cada aguja, a partir de diez agujas, frente al número de agujas (logarítmico). Una vez mostrada la respuesta: π a trazos y, a cada lado, la dispersión esperada, que se estrecha con la raíz de las agujas.",
+        "estimate": "Estimación",
+        "pi": "π",
+        "upper": "π + σ",
+        "lower": "π − σ",
+        "needles": "Agujas N",
+        "value": "Estimación de π",
+        "trick_hint": "Por cada cien agujas, frente a la longitud de la aguja en distancias entre líneas: las agujas que cruzan al menos una línea, y todos los cruces contados. Hasta una distancia son iguales; más allá, las agujas que cruzan se acercan a cien y los cruces siguen creciendo con la longitud.",
+        "share": "Agujas que cruzan una línea",
+        "mean": "Cruces",
+        "per_needle": "Por cada 100 agujas",
+        "ratio": "Longitud de la aguja l/d"
+      },
+      "change": {
+        "title": "Cambiar las agujas",
+        "hint": "Agujas más cortas o más largas. Las agujas se quedan donde cayeron y crecen o encogen alrededor de su centro: el mismo lanzamiento, con otras agujas.",
+        "ratio": "Longitud de la aguja l/d",
+        "ratio_hint": "La longitud de la aguja en distancias entre líneas: con 1 es tan larga como la distancia entre las líneas; una aguja más larga puede cruzar varias líneas.",
+        "short": "La aguja mide {{ratio}} veces la distancia entre las líneas: cruza como mucho una línea.",
+        "long": "La aguja mide {{ratio}} veces la distancia entre las líneas: puede cruzar hasta {{most}} líneas, y cuenta cada cruce."
+      },
+      "model": {
+        "intro": "Una aguja cruza una línea cuando su centro está lo bastante cerca de una: más cerca que la mitad de su longitud por el seno de su ángulo con las líneas. El centro cae en cualquier lugar entre dos líneas y la aguja apunta en cualquier dirección, cada una tan probable como cualquier otra.",
+        "buffon": "Promediada sobre cada lugar y cada dirección, esta es la probabilidad de que una aguja no más larga que la distancia cruce una línea: para una aguja tan larga como la distancia, 2/π, el 63,7 %, casi dos de cada tres.",
+        "estimate": "Al revés: N agujas con C cruces dan π. Con agujas tan largas como la distancia, es el doble de las agujas entre los cruces.",
+        "long": "Una aguja más larga que la distancia puede cruzar varias líneas. Entonces esta es la probabilidad de que cruce al menos una (la aguja larga de Buffon): el 83,7 % para una aguja del doble de la distancia.",
+        "mean": "Contando cruce por cruce, una aguja de cualquier longitud cruza en promedio tantas líneas: 1,27 con el doble de la distancia. Por eso la página cuenta cada cruce, y por eso la estimación vale también para agujas largas (Barbier, 1860).",
+        "spread": "Los cruces se dispersan como los lanzamientos de una moneda, y lo mismo la estimación: para agujas tan largas como la distancia, en 2,37/√N, 0,24 tras cien agujas, 0,075 tras mil. Es la dispersión en primer orden; con pocas agujas la estimación se dispersa más y queda en promedio por encima de π."
+      },
+      "symbols": {
+        "P": "probabilidad de que una aguja cruce una línea",
+        "l": "longitud de la aguja",
+        "d": "distancia entre las líneas",
+        "N": "número de agujas lanzadas",
+        "C": "cruces contados: cada línea que cruza una aguja",
+        "arccos": "arcocoseno: el ángulo cuyo coseno es d/l",
+        "k_mean": "cruces por aguja, en promedio",
+        "sigma": "dispersión esperada de la estimación tras N agujas, una desviación estándar"
+      },
+      "computed": {
+        "system": "Aquí nada se mueve según una ecuación diferencial: decide el azar, y la página cuenta. Cada aguja recibe su centro y su dirección de un generador de números aleatorios con valor inicial (Mulberry32, con números enteros de 32 bits): el mismo valor inicial da las mismas agujas en su navegador, en el motor de cálculo de la página y en sus pruebas; «Recoger» toma el siguiente.",
+        "direction": "La dirección no necesita π: la página saca un punto en el cuadrado de −1 a 1 hasta que cae dentro del círculo de radio uno, y la aguja apunta hacia donde está el punto. Así π sale del recuento sin haberse metido en el lanzamiento.",
+        "ab": "punto sacado al azar en el cuadrado de −1 a 1, conservado en cuanto cae dentro del círculo unidad",
+        "theta": "ángulo de la aguja con las líneas",
+        "count": "Una aguja cruza tantas líneas como números enteros hay entre las alturas de sus dos extremos, medidas en distancias entre líneas: ninguna, una o, en una aguja larga, varias.",
+        "k": "líneas que cruza la aguja",
+        "y": "altura del centro de la aguja, en distancias entre líneas",
+        "h": "mitad de la extensión de la aguja a través de las líneas, en distancias entre líneas",
+        "band": "La banda: los cruces de una aguja se dispersan en s; para una aguja corta s² = P(1 − P), para una larga la página lo calcula intervalo de ángulos por intervalo de ángulos. La estimación con N agujas se dispersa entonces en esta cantidad, en primer orden.",
+        "s": "dispersión de los cruces de una aguja, una desviación estándar",
+        "check": "Las pruebas de la página comparan la s de la aguja larga con una suma sobre doscientos mil ángulos y con cien mil agujas, y las agujas de un lanzamiento, aguja por aguja, con las del motor de cálculo. Se calcula en su navegador, con las mismas fórmulas que el motor de cálculo de la página.",
+        "left_out": "Omitido: agujas que rebotan, ruedan o caen unas sobre otras; líneas con anchura propia; una mano que no lanza al azar. El dibujo corta las agujas en el borde del suelo; el recuento no."
+      },
+      "sweet": {
+        "ring": "El truco: doble una aguja en un anillo tan ancho como la distancia entre las líneas. Caiga donde caiga, cruza las líneas exactamente dos veces, y su longitud es π·d. Una aguja recta cuenta sus cruces trozo a trozo, cada trozo con la misma probabilidad de cruzar que cualquier otro, así que los cruces crecen con la longitud: dos para π·d, 2l/(πd) para una aguja de longitud l. De ahí sale la π.",
+        "slow": "Y por qué es tan lento: los cruces se dispersan en la raíz de su número, así que la dispersión solo encoge con la raíz de las agujas. Cada cifra más de π cuesta cien veces más agujas: la dispersión es 0,24 tras cien agujas y 0,024 tras diez mil.",
+        "lazzarini": "En 1901 Mario Lazzarini informó de 3408 agujas, de 5/6 de la distancia, y 1808 cruces: π ≈ 355/113 = 3,1415929, que solo falla en el séptimo decimal. Agujas honestas de ese tipo se dispersan en 0,051 con 3408; las suyas cayeron 190 000 veces más cerca. 3408 es 213 × 16, un número con el que 355/113 puede salir siquiera; lo más probable es que parase cuando salió, si es que lanzó alguna vez. Acercarse tanto honestamente requeriría unos 120 billones de agujas.",
+        "guess": "El 355/113 de Lazzarini",
+        "spread": "Dispersión con 3408 agujas ±σ",
+        "miss": "Su distancia a π"
+      }
+    },
+    "checks": {
+      "cases": {
+        "needle": {
+          "buffon": {
+            "title": "Agujas tan largas como la distancia",
+            "setting": "Las agujas de la exposición, tan largas como la distancia entre las líneas: 100 000, desde el valor inicial 1777.",
+            "reads": "Una aguja no más larga que la distancia d (t en la fuente) cruza una línea con la probabilidad p = (2/π)·(l/d); para l = d es 2/π = 0,63662.",
+            "why": "Comprueba las agujas que deja caer la página, sus centros, direcciones y cruces a la vez: 63 691 de las 100 000 cruzan una línea, una proporción de 0,63691, un 0,05 % por encima de 2/π. Un generador que prefiriera una dirección, o un cruce mal contado, fallaría aquí.",
+            "step": "La fuente da la probabilidad p. Cuántas de N agujas cruzan una línea sigue una distribución binomial con varianza N·p·(1 − p), así que la proporción se dispersa en √(p(1 − p)/N) = 0,0015 alrededor de p. Se permiten tres de ellas, el 0,72 % de p: un lanzamiento cae más lejos solo unas tres veces de cada mil."
+          },
+          "long": {
+            "title": "Agujas el doble de largas",
+            "setting": "Agujas del doble de la distancia, las mismas 100 000 desde el valor inicial 1777.",
+            "reads": "Una aguja más larga que la distancia cruza al menos una línea con la probabilidad P = (2/π)·arccos(d/l) + (2/π)·(l/d)·(1 − √(1 − (d/l)²)); para l = 2d es 2/3 + (4/π)·(1 − √3/2) = 0,83725.",
+            "why": "Comprueba las agujas largas, que pueden cruzar dos líneas: 83 730 de las 100 000 cruzan al menos una, un 0,006 % de diferencia. La cifra de la página usa la primera forma de la fuente, con el arcoseno; la comprobación calcula la segunda, con el arcocoseno.",
+            "step": "Como para las agujas tan largas como la distancia: que una aguja cruce al menos una línea es un sí o un no con la probabilidad P, así que la proporción de N agujas se dispersa en √(P(1 − P)/N). Se permiten tres de ellas, el 0,42 % de P."
+          },
+          "noodle": {
+            "title": "Cada cruce contado",
+            "setting": "Agujas del doble de la distancia, las mismas 100 000 desde el valor inicial 1777; cuenta cada línea que cruza una aguja.",
+            "reads": "Contando cruce por cruce, una aguja de longitud ℓ, recta o doblada (un fideo), cruza en promedio 2ℓ/(πD) líneas, para cualquier longitud; para ℓ = 2D es 4/π = 1,27324.",
+            "why": "Esto permite a la página estimar π también con agujas largas: 127 350 cruces de 100 000 agujas, 1,2735 por aguja, un 0,02 % de diferencia.",
+            "step": "Una aguja del doble de la distancia abarca a través de las líneas como mucho dos distancias, así que cruza ninguna, una o dos (tres solo en un conjunto sin tamaño). El cuadrado de su número es entonces como mucho el doble del número, y su varianza como mucho 2μ − μ² = 0,925, con μ = 4/π. La media de N agujas se dispersa en σ/√N; se permiten tres de ellas, el 0,72 % de μ."
+          },
+          "lazzarini": {
+            "title": "El 355/113 de Lazzarini",
+            "setting": "Agujas de 5/6 de la distancia, 3408, como informó Lazzarini en 1901.",
+            "reads": "Con agujas de 5/6 de la distancia, n agujas y x cruces dan π ≈ (5/3)·n/x. Para informar 355/113 necesitaba x = 113·n/213 cruces: con n = 3408 = 213 × 16, x = 1808.",
+            "why": "Comprueba la estimación de la página, 2lN/(dC), con la de la fuente: 2 · (5/6) · 3408/1808 = 355/113 = 3,1415929, hasta la última cifra. «Configurar» deja caer 3408 agujas de esa longitud desde el valor inicial de la página; no caen en 1808."
+          },
+          "spread": {
+            "title": "Cuánto se dispersan las agujas de Lazzarini",
+            "setting": "Agujas de 5/6 de la distancia, 3408.",
+            "reads": "La estimación de 1/π con n agujas de longitud L < 1 sobre tablas de anchura 1, N_n/(2Ln), tiene el error cuadrático medio (π − 2L)/(2Lnπ²); la estimación de π es su inverso.",
+            "why": "Comprueba la banda que dibuja la página: una dispersión a cada lado de π, 0,0506 con las 3408 agujas de Lazzarini, igual con la varianza de los cruces de una aguja de la página que con la fuente, salvo redondeo. Su 355/113 queda a 2,7·10⁻⁷ de π, 190 000 veces más cerca.",
+            "step": "El inverso: para f = a·A^b la dispersión es σ_f ≈ |f·b·σ_A/A|; con b = −1, f = π y A = 1/π, σ_f = π²·σ_A = π·√((π − 2L)/(2Ln)) = 0,0506. Esto vale en primer orden: con cien agujas la estimación se dispersa un 3 % más, con mil un 0,3 %; con 3408 la banda se acerca lo suficiente."
+          },
+          "scatter": {
+            "title": "Tandas de diez agujas",
+            "setting": "Las 100 000 agujas de la exposición desde el valor inicial 1777, cortadas en 10 000 tandas de diez.",
+            "reads": "Cuántas de n agujas cruzan una línea sigue una distribución binomial: su varianza es n·p·(1 − p), para diez agujas tan largas como la distancia 2,3134.",
+            "why": "Comprueba que las agujas caen independientes unas de otras, en lo que se apoya la banda: agujas que se agruparan o se alternaran se dispersarían de otra forma de tanda en tanda. La varianza de las tandas es 2,3541, un 1,8 % más.",
+            "step": "Una varianza medida con M tandas se dispersa ella misma: Var[S²] = (σ⁴/M)·(κ − 1 + 2/(M − 1)), con la curtosis de la distribución binomial κ = 3 + (1 − 6pq)/(npq) = 2,83 para diez agujas. Se permiten tres de sus desviaciones estándar, el 4,06 % de σ²."
+          }
+        }
+      },
+      "symbols": {
+        "needle_p": "probabilidad de que una aguja cruce una línea",
+        "needle_l": "longitud de la aguja",
+        "needle_d": "distancia entre las líneas (t en la fuente)",
+        "needle_N": "número de agujas",
+        "needle_sigma_p": "dispersión de la proporción que cruza, un error estándar",
+        "needle_P": "probabilidad de que una aguja larga cruce al menos una línea",
+        "needle_mu": "cruces por aguja, en promedio",
+        "needle_sigma_mu": "dispersión de los cruces medios, un error estándar",
+        "needle_n": "agujas lanzadas",
+        "needle_x": "cruces entre ellas",
+        "needle_Nn": "cruces entre n agujas",
+        "needle_L": "longitud de la aguja, en anchuras de tabla",
+        "needle_sigma_pi": "dispersión de la estimación de π",
+        "needle_sigma_inv": "dispersión de la estimación de 1/π",
+        "needle_sigma2": "varianza de las agujas que cruzan, en una tanda",
+        "needle_run": "agujas por tanda",
+        "needle_q": "probabilidad de que una aguja no cruce ninguna línea, 1 − p",
+        "needle_S2": "varianza medida con las tandas",
+        "needle_M": "número de tandas",
+        "needle_kappa": "curtosis de la distribución binomial"
+      }
+    }
+  }
+}

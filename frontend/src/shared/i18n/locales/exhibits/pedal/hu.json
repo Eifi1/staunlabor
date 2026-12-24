@@ -1,0 +1,224 @@
+{
+  "experiments": {
+    "pedal": {
+      "at": {
+        "bike": "Egy állványon álló kerékpár, a hátsó kereke generátort hajt. Kapcsolókkal egy bögre vízbe merülő merülőforralót, egy izzólámpát vagy egy LED-lámpát lehet rákötni.",
+        "heavy": "Ha semmi sincs bekapcsolva, a pedálok szinte üresen forognak. Kapcsolja be a merülőforralót, és egyszerre nehezek lesznek: csak a generátorban folyó áram fékez.",
+        "question": "Meddig kell tekerni, míg a víz felforr? És mennyibe kerül ugyanez az energia a konnektorból?"
+      },
+      "view_scene": "A kerékpár az állványon a tekerővel, a generátorral, a bögrével és a lámpákkal",
+      "view_chart": "A pedálokon szükséges teljesítmény a pedálfordulat függvényében, a három tekerő teljesítményével",
+      "view_trick": "Mennyi idő alatt forr fel a bögre: három tekerő és egy vízforraló",
+      "play": {
+        "title": "Tekerni és forralni",
+        "hint": "Válassza ki, ki teker, vagy állítsa be maga a pedálfordulatot, és kapcsolja be a merülőforralót és a lámpákat. Futtassa gyorsítva az időt, és figyelje a vizet.",
+        "riders": "Olyan erősen tekerni, mint",
+        "riders_hint": "A Wikipédia szerint („Human power”): egy munkás egy nyolcórás műszakon át bír 75 W-ot, egy edzett ember egy órán át 50–150 W-ot, egy profi kerékpáros egy órán át 440 W-ot.",
+        "rider": {
+          "labourer": "Munkás, 75 W",
+          "fit": "Edzett, 100 W",
+          "cyclist": "Profi kerékpáros, 440 W"
+        },
+        "minute": "Egy perc másodpercenként",
+        "new_cup": "Új bögre",
+        "rated": "Lámpák 12 V-on",
+        "heater": "Merülőforraló a bögrében",
+        "heater_hint": "1,2 Ω: amit kap, az melegíti a vizet.",
+        "bulb": "Izzólámpa, 60 W 12 V-on",
+        "bulb_hint": "Egy izzószál, állandó 2,4 Ω.",
+        "led": "LED-lámpa, 9 W 12 V-on",
+        "led_hint": "Nagyjából olyan fényes, mint az izzó; itt állandó 16 Ω.",
+        "cadence": "Pedálfordulat",
+        "cadence_hint": "Hányszor fordulnak körbe a pedálok percenként. A generátor 30-szor olyan gyorsan forog.",
+        "rpm_unit": "ford./perc",
+        "water": "Víz a bögrében",
+        "water_hint": "15 °C-ról. A jel: 2,5 dl, egy bögre.",
+        "caption": "A kerékpár az állványon, egyszerűsítve: a hátsó kerék hajtja a generátort (G), amelynek feszültsége mindenre jut, ami be van kapcsolva. A nyíl a pedálon az átlagos erő.",
+        "force": "Erő egy pedálon",
+        "power": "Teljesítmény a pedálokon",
+        "volts": "Feszültség",
+        "efficiency": "Ebből a fogyasztókba",
+        "water_now": "A víz most",
+        "clock": "Idő",
+        "boil": "Felforr ennyi idő után",
+        "boil_never": "soha",
+        "socket": "Ugyanez a hő a konnektorból",
+        "hour_kcal": "Táplálék óránként",
+        "hour_rp": "Egy óra tekerés értéke",
+        "rappen": "Rp.",
+        "status": {
+          "still": "A pedálok állnak.",
+          "pace": "{{rpm}} ford./perc, {{force}} N minden pedálon: {{power}} W.",
+          "who": {
+            "labourer": "Ezt egy munkás egy műszakon át bírja.",
+            "fit": "Ezt egy edzett ember egy órán át bírja.",
+            "cyclist": "Ezt csak egy profi kerékpáros bírja egy órán át.",
+            "nobody": "Ezt senki sem bírja sokáig."
+          },
+          "capped": "Így a generátor nem vesz fel többet: még {{rpm}} ford./perc mellett is csak {{power}} W.",
+          "free": "Semmi sincs bekapcsolva: áram nélkül csak a generátor súrlódása fékez.",
+          "boils": "A merülőforraló teljesítménye {{heat}} W: a víz {{time}} után felforr, és a lábak ehhez {{kcal}} kcal energiát égetnek el.",
+          "never": "A merülőforraló teljesítménye {{heat}} W, ez túl kevés: a víz sosem melegszik {{hottest}} °C fölé, ahol annyi hőt ad le, amennyit kap.",
+          "boiled": "A víz forr, {{time}} után.",
+          "lamps": "A lámpák névleges teljesítményük {{share}} %-át kapják."
+        },
+        "time": {
+          "s": "{{s}} s",
+          "ms": "{{min}} min {{s}} s",
+          "hm": "{{h}} h {{min}} min"
+        }
+      },
+      "chart": {
+        "caption": "A pedálokon szükséges teljesítmény minden pedálfordulatnál: azzal, ami be van kapcsolva (görbe), és semmivel (szaggatott). Vízszintesen a három tekerő; ahol vonaluk metszi a görbét, ott tekernek. A pont a mostani pedálfordulat.",
+        "axis_rpm": "Pedálfordulat, ford./perc",
+        "axis_power": "Teljesítmény, W"
+      },
+      "trick": {
+        "caption": "Mennyi idő alatt forr fel 2,5 dl 15 °C-os víz: a három tekerőnél csak a merülőforralóval, és egy 2000 W-os vízforralóval a konnektorból. Az időtengely logaritmikus.",
+        "kettle": "Vízforraló, 2000 W"
+      },
+      "model": {
+        "intro": "A lábtól a vízig a teljesítmény három állomáson halad át: a pedálokon, a generátoron és a fogyasztókon. Ami útközben elvész, hővé válik a hajtásban, a generátor tekercsében és csapágyaiban.",
+        "rider": "A pedálokon a teljesítmény a nyomaték és a szögsebesség szorzata; a pedálra ható erő ez a nyomaték osztva a hajtókar hosszával, egy fordulatra átlagolva.",
+        "rider_numbers": "A tekerők a Wikipédia szerint („Human power”): egy munkás egy nyolcórás műszakon át bír 75 W-ot, egy edzett ember egy órán át 50–150 W-ot (az oldal 100 W-tal számol), egy profi kerékpáros egy órán át 440 W-ot. Az izmok a táplálék nagyjából negyedét alakítják munkává, a többi hővé válik. A hajtókar 170 mm hosszú, ez a leggyakoribb hossz.",
+        "generator_intro": "A generátor egy állandó mágneses egyenáramú gép. A lánc és egy görgő 30-szor olyan gyorsan forgatja, mint a pedálokat, és a teljesítmény 95 %-át adja tovább (feltételezés). Forogva a fordulatszámmal arányos feszültséget kelt; ha áram folyik, az árammal arányosan fékez. Áram nélkül nincs fékezés, csak súrlódás.",
+        "generator": "A generátor feszültsége, az áram a tekercsen és a fogyasztókon át, a kapcsokon mért feszültség, és a nyomaték, amelyet a tengely igényel. k egyszerre volt per szögsebesség és newtonméter per amper.",
+        "balance": "Ami a tengelyre jut, az a fogyasztókba, hőként a tekercsbe és a csapágyak súrlódásába megy.",
+        "loads": "A fogyasztók egymás mellett, ugyanazon a feszültségen vannak, és mindegyik V²/R teljesítményt vesz fel. Egy 12 V-os lámpa ellenállása akkora, hogy 12 V-on a névleges teljesítményét vegye fel.",
+        "loads_numbers": "Feltételezve: k = 0,06 V·s, 0,15 Ω-os tekercs, 0,02 N·m súrlódás, 1,2 Ω-os merülőforraló. Ha egy edzett ember 100 W-tal teker, a pedálok 59 ford./perc fordulattal forognak 95 N erővel; a generátor 9,9 V-ot és 8,2 A-t ad, a merülőforraló 81 W-ot kap, a teljesítmény 81 %-át. 60 ford./percnél fogyasztó nélkül 3,7 N kell a pedálon, a merülőforralóval 97 N. Az izzó a maga 12 V-ján 72 W-ot kér a pedálokon, ennyit egy munkás egy műszakon át bír; a LED-lámpa 14 W-ot, ebből 4 W-ot csak a generátor súrlódására.",
+        "cup_intro": "A bögre: 2,5 dl víz 15 °C-ról. 100 °C-ig a tömegével és a hőmérséklet-emelkedéssel arányos hőre van szüksége. Útközben hőt ad le a helyiségnek, annál többet, minél melegebb (Newton lehűlési törvénye).",
+        "heat": "A hő, amely a víznek a forráshoz kell, ha semmi sem vész el.",
+        "newton": "A merülőforraló hője, mínusz amit a bögre a helyiségnek lead, melegíti a vizet. Ez Newton lehűlési törvénye egy fűtővel: a bögre nem a szobahőmérséklethez, hanem a T_R + P_h/hA értékhez tart (levezetett).",
+        "cup_numbers": "Ez 88,9 kJ. A bögre a helyiség 20 °C-a fölötti minden kelvinre 0,5 W-ot ad le (feltételezés); időállandója 34,9 perc. 40 W-tal vagy kevesebbel sosem forr fel. Az edzett emberrel 24,7 perc után forr fel, a munkással 39,2, a profi kerékpárossal 4,3 perc után.",
+        "money_intro": "Táplálék és pénz: amit a lábak teljesítenek, annak négyszerese táplálékba kerül. Hogy ugyanez az energia mennyibe kerül a konnektorból, azt az áramár mondja meg; az oldal az ElCom 2027-es mediánját veszi, kilowattóránként 26,5 rappent egy évi 4500 kWh-t fogyasztó tipikus háztartásra.",
+        "money": "A táplálék egy P teljesítményhez t ideig, ha az izmok ennek negyedét alakítják munkává; és amennyibe egy W energia kerül a konnektorból."
+      },
+      "computed": {
+        "system": "Az órán kívül semmit sem szimulálunk lépésről lépésre: minden pedálfordulathoz a feszültség, az áram és a teljesítmények zárt képletekből adódnak. Ha egy tekerőt választ, a teljesítmény adott, és a pedálfordulatot keressük; a tengelyen a teljesítmény a fordulatszámban másodfokú.",
+        "cadence": "A generátor fordulatszáma, amelynél a tengelyén P_s teljesítményt vesz fel: a másodfokú egyenlet pozitív gyöke, úgy felírva, hogy kis teljesítménynél se vesszenek el jegyek.",
+        "cup": "A bögre hőmérséklete az elsőrendű egyenlet megoldásaként, és az idő a forrásig.",
+        "solved": "Az óra gyorsítva jár. Minden képkocka a zárt megoldással halad tovább attól a hőmérséklettől, amely a víznek éppen van, akkor is, ha útközben változik a pedálfordulat vagy a fogyasztók.",
+        "left_out": "Kimarad: a tekerés egyenetlen nyomása (az erő átlagolt); a fáradás (minden tekerő a maga óráin át tartja a teljesítményét, akár egy percig, akár nyolc óráig); a hideg izzószál, amelynek ellenállása sokkal kisebb; a LED-lámpa meghajtója, amely egy feszültségtartományban tartja a teljesítményét; a párolgás, amely gyorsabban hűti a forró bögrét; maga a forrás (a víz 100 °C-on marad); a vízforraló veszteségei a bögréén túl; a tekercs induktivitása, a kefék és a vas."
+      },
+      "sweet": {
+        "trick": "A konnektorból jövő áram azért olcsó, mert a lábak gyengék. Egy edzett ember egy órán át 100 W-tal teker, és ebből 81 W jut el a merülőforralóba. Egy kilowattóráért 12,3 órát kellene tekernie; a konnektorból 26,5 rappenbe kerül. Egy óra tekerés 2,2 rappent ér.",
+        "numbers": "Egy 2000 W-os vízforraló 45 s alatt forralja fel a bögrét; ekkora teljesítményt 25 edzett ember ad együtt a merülőforralóba. Egy svájci háztartás évente 4500 kWh-t használ, átlagosan 513 W-ot, éjjel-nappal: ehhez valamivel több mint hat edzett embernek kellene éjjel-nappal tekernie. És minél lassabban, annál több hőt veszít a bögre útközben: a munkásnak 39 perc és 168 kcal kell, a profi kerékpárosnak 4,3 perc és 108 kcal."
+      },
+      "symbols": {
+        "P": "teljesítmény a pedálokon",
+        "tau_c": "nyomaték a pedálokon",
+        "omega_c": "a pedálok szögsebessége",
+        "n": "pedálfordulat",
+        "F": "átlagos erő egy pedálon",
+        "L": "a hajtókar hossza",
+        "E": "a generátor által keltett feszültség",
+        "k": "a generátor állandója",
+        "omega": "a generátor szögsebessége",
+        "G": "áttétel: a generátor fordulatai a pedálok egy fordulatára",
+        "I": "áram",
+        "R": "a tekercs ellenállása",
+        "RL": "a fogyasztók együttes ellenállása",
+        "V": "feszültség a kapcsokon",
+        "tau": "nyomaték a generátor tengelyén",
+        "tau_f": "a generátor súrlódása",
+        "eta_d": "a hajtás hatásfoka, 0,95",
+        "Ri": "egy fogyasztó ellenállása",
+        "Pi": "egy fogyasztó teljesítménye",
+        "PN": "egy lámpa névleges teljesítménye 12 V-on",
+        "Q": "hő a forrásig",
+        "m": "a víz tömege",
+        "c": "a víz fajhője, 4184 J/(kg·K)",
+        "Tb": "forráspont, 100 °C",
+        "T0": "a víz kezdeti hőmérséklete",
+        "T": "a víz hőmérséklete",
+        "t": "idő",
+        "Ph": "a merülőforraló teljesítménye",
+        "hA": "a bögre hőleadása kelvinenként a helyiség fölött",
+        "TR": "szobahőmérséklet",
+        "Ef": "táplálék",
+        "eta_m": "az izmok hatásfoka, egy negyed",
+        "K": "ár a konnektorból",
+        "W": "energia",
+        "Ps": "teljesítmény a generátor tengelyén",
+        "a": "a másodfokú tag tényezője",
+        "Tinf": "a hőmérséklet, amelyhez a bögre tart",
+        "tau_b": "a bögre időállandója",
+        "tb": "idő a forrásig"
+      }
+    },
+    "checks": {
+      "cases": {
+        "pedal": {
+          "cup_heat": {
+            "title": "A bögre a forrásig: 88,91 kJ",
+            "setting": "Az oldal bögréje: 2,5 dl víz 15 °C-ról.",
+            "reads": "A víz fajhője nagyon nagy: 20 °C-on 4184 J/(kg·K). A fajhő az a hő, amelyet egységnyi tömegnek kell átadni, hogy hőmérséklete egy egységgel emelkedjen.",
+            "why": "Ellenőrzi a hőt, amellyel az oldal számol. Kézzel: 0,25 kg · 4184 J/(kg·K) · 85 K = 88 910 J."
+          },
+          "boil_time": {
+            "title": "60 ford./percnél: 1409,0 s után forr fel",
+            "setting": "Az oldal bögréje, csak a merülőforraló, a pedálok 60 ford./percen: a merülőforraló 84,22 W-ot kap.",
+            "reads": "Newton lehűlési törvénye egyetlen hőmérsékletű testre: dT/dt = −(hA/C)·(T − T_env), időállandója τ = mc/(hA). Megoldása T(t) = T_env + (T(0) − T_env)·e^(−t/τ).",
+            "why": "Ellenőrzi az oldal zárt képletét magával az egyenlettel, kézzel lépésről lépésre megoldva: klasszikus Runge–Kutta 50 ms-onként, a 100 °C-on való áthaladást az utolsó lépésben egyenes mentén leolvasva. Mindkettő 1409,0 s-ot ad, 23,5 percet.",
+            "step": "Egyik forrás sem számol fűtővel. Ez hozzáadja P_h teljesítményét: m·c·dT/dt = P_h − hA·(T − T_R). Ez Newton törvénye T_env = T_R + P_h/hA mellett: a bögre ehhez a hőmérséklethez tart a szobahőmérséklet helyett."
+          },
+          "food": {
+            "title": "Egy óra 100 W-tal: 344,17 kcal",
+            "setting": "Egy edzett ember egy órán át 100 W-tal teker.",
+            "reads": "Egy jó erőnlétű felnőtt egy órán át többnyire átlagosan 50–150 W mechanikai teljesítményt ad le. Az izmok hatásfoka az első 30 másodpercben elérheti az 56 %-ot, aztán sok perc alatt átlagosan 25 %-ra csökken. Egy kilokalória pontosan 4184 J.",
+            "why": "Ellenőrzi a táplálékot, amelyet az oldal a lábaknak felszámol. Kézzel: 100 W · 3600 s / 0,25 / 4184 J = 344,17 kcal."
+          },
+          "socket": {
+            "title": "Ugyanez a hő a konnektorból: 0,6545 rappen",
+            "setting": "Az oldal bögréjének hője, 88 910 J, a 2027-es áramáron.",
+            "reads": "Egy tipikus háztartás (évi 4500 kWh, H4 fogyasztási profil) 2027-ben medián 26,5 rappent fizet kilowattóránként. Egy kilowattóra 3,6 MJ.",
+            "why": "Ellenőrzi az árat, amelyet az oldal megad. Kézzel: 88 910 J / 3 600 000 J/kWh · 26,5 Rp./kWh = 0,6545 rappen."
+          },
+          "generator": {
+            "title": "60 ford./percnél a merülőforralóval: 103,70 W",
+            "setting": "Csak a merülőforraló, a pedálok 60 ford./percen.",
+            "reads": "Egy járó motor a fordulatszámával arányos ellen-elektromotoros erőt kelt, K_e = V/ω. K_T a nyomaték osztva az armatúraárammal; SI-egységekben a kettőnek ugyanaz a mértékegysége, 1 N·m/A = 1 V·s. Joule-hő: P = I·V = I²·R = V²/R. A teljesítmény a nyomaték és a szögsebesség szorzata, P = τ·ω. A modern versenykerékpárok mechanikai hatásfoka 95 % fölötti.",
+            "why": "Ellenőrzi a pedálokon szükséges teljesítményt, amelyből az oldal az erőt és a tekerőt adja. Kézzel: ω = 30 · 2π/s = 188,50 rad/s, E = 11,310 V, I = 8,378 A, τ = 0,5227 N·m, a tengelyen 98,52 W, 0,95-tel osztva a pedálokon 103,70 W.",
+            "step": "A források az állandókat és a törvényeket egyenként adják meg. Egy ellenállásra kötött generátorra összerakva: I = k·ω/(R + R_h), a tengelyen τ = k·I + τ_f. A gép értékei és a hajtás az oldal feltételezései."
+          },
+          "pedal_force": {
+            "title": "100 W 59 ford./percnél: 95,37 N egy pedálon",
+            "setting": "Egy edzett ember 100 W-tal teker, csak a merülőforralóval; a pedálok 58,898 ford./perccel forognak.",
+            "reads": "A teljesítmény a nyomaték és a szögsebesség szorzata, P = τ·ω; ha a fordulatszámot percenkénti fordulatban mérjük, fordulatonként 2π radiánnal kell szorozni. A hajtókarok többnyire 170 mm hosszúak.",
+            "why": "Ellenőrzi az erőt, amelyet az oldal mutat. Kézzel: 100 W / (2π · 58,898/60 s) / 0,17 m = 95,37 N, egy fordulatra átlagolva."
+          }
+        }
+      },
+      "symbols": {
+        "pedal_Q": "hő a forrásig",
+        "pedal_m": "a víz tömege",
+        "pedal_c": "a víz fajhője",
+        "pedal_T0": "a víz kezdeti hőmérséklete",
+        "pedal_Tb": "forráspont",
+        "pedal_T": "a víz hőmérséklete",
+        "pedal_t": "idő",
+        "pedal_Ph": "a merülőforraló teljesítménye",
+        "pedal_hA": "a bögre hőleadása kelvinenként",
+        "pedal_TR": "szobahőmérséklet",
+        "pedal_tb": "idő a forrásig",
+        "pedal_food": "táplálék",
+        "pedal_P": "teljesítmény a pedálokon",
+        "pedal_eta_m": "az izmok hatásfoka",
+        "pedal_K": "ár a konnektorból",
+        "pedal_E": "a generátor feszültsége",
+        "pedal_k": "a generátor állandója",
+        "pedal_omega": "a generátor szögsebessége",
+        "pedal_I": "áram",
+        "pedal_R": "a tekercs ellenállása",
+        "pedal_Rh": "a merülőforraló ellenállása",
+        "pedal_torque": "nyomaték a tengelyen",
+        "pedal_tau_f": "a generátor súrlódása",
+        "pedal_eta_d": "a hajtás hatásfoka",
+        "pedal_F": "átlagos erő egy pedálon",
+        "pedal_omega_c": "a pedálok szögsebessége",
+        "pedal_n": "pedálfordulat",
+        "pedal_L": "a hajtókar hossza"
+      }
+    }
+  }
+}

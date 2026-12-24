@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "codon": {
+      "at": {
+        "strand": "In front of you lies a strip of 60 letters, and there are only four different ones: U, C, A and G. It is the beginning of a real blueprint, the one for a part of haemoglobin, the red of the blood. The cell reads it in words of three letters, without a gap, and for each word adds one building block to a chain, an amino acid.",
+        "typo": "Swap a letter: in about one case in four the chain stays the same, most readily at the last letter of a word. Take one away: every later word is then a different one. Take three away, and the rest is right again.",
+        "history": "This is how Francis Crick, Leslie Barnett, Sydney Brenner and Richard Watts-Tobin found the threes in 1961. They put letters into a gene of a virus or took some out. With one the gene was often useless, with three it worked again."
+      },
+      "view_strand": "The strip, word by word, and under each word read its building block",
+      "view_table": "The table of all 64 words with their building blocks",
+      "view_heap": "Random codes, heaped up by what a wrong letter costs in them, and the place of the real one",
+      "view_lengths": "How many words there are of one, two and three letters, against the 21 that are needed",
+      "view_places": "What the wrong letters at the first, second and third place of a word do",
+      "strand": {
+        "caption": "Over each word its number, under it its building block by its usual short name. Strongly tinted: the block likes to keep to water. Thick edge: it is new in the chain. ■: the end. What is pale the cell no longer reads."
+      },
+      "table": {
+        "word": "{{word}} stands for {{block}}. Of nine typos: {{same}} without effect, {{other}} with another block, {{stop}} breaking off.",
+        "caption": "On the left the first letter, along the top the second. Thick frame: the chosen word. Thin: the nine words a typo makes of it; = the same meaning, ≠ another block, ■ breaking off."
+      },
+      "heap": {
+        "title": "And if the table were drawn by lot?",
+        "hint": "Which words mean the same stays. Which building block goes with which group is decided by lot.",
+        "more": "Draw {{n}} more",
+        "real": "the real code: {{cost}}",
+        "axis": "what a wrong letter costs on average",
+        "caption": "Each bar: random codes with about the same cost. Dashed: the real one. Further left means that a typo brings a more similar block on average.",
+        "some": "Of {{drawn}} random codes, better than the real one: {{better}}.",
+        "none": "Of {{drawn}} random codes none is better than the real one.",
+        "real_tile": "Cost in the real code",
+        "mean_tile": "mean of the random ones"
+      },
+      "play": {
+        "title": "A blueprint and its chain",
+        "hint": "Choose a letter, in the strip or with the slider, and change it. Once started, the strip is read word by word; “+1” reads one word.",
+        "original": "Original strip",
+        "step": "Read one word",
+        "place": "The chosen letter",
+        "place_hint": "Counted from the front. The start word AUG stays as it is.",
+        "letter": "It reads",
+        "lose": "Leave out",
+        "double": "Double",
+        "chain_tile": "Blocks in the chain",
+        "kept_tile": "of them as before",
+        "kept_note": "of the original {{n}}, counted from the front and from the back",
+        "silent_tile": "Typos without effect",
+        "silent_note": "of nine, in the chosen letter’s word",
+        "status": {
+          "start": "The strip is read as soon as you start.",
+          "reading": "Word {{i}}: {{word}} stands for {{block}}.",
+          "original": "The original strip: {{n}} words, {{n}} building blocks. Change a letter.",
+          "same": "The strip is a different one, the chain the same: all {{n}} blocks as before.",
+          "one": "Word {{i}} is a different one: {{new}} instead of {{old}}. All other blocks are as before.",
+          "stop": "Word {{i}}, {{word}}, now means the end. The chain breaks off after {{n}} blocks.",
+          "shift_stop": "The threes are shifted, and word {{i}}, {{word}}, happens to mean the end: the chain ends after {{n}} blocks.",
+          "shift": "The threes are shifted. Only the first {{n}} blocks are as before.",
+          "several": "At the front {{front}} and at the back {{back}} blocks are as before. In between: new {{fresh}}, formerly {{gone}}."
+        }
+      },
+      "blocks": {
+        "A": "alanine",
+        "R": "arginine",
+        "N": "asparagine",
+        "D": "aspartic acid",
+        "C": "cysteine",
+        "Q": "glutamine",
+        "E": "glutamic acid",
+        "G": "glycine",
+        "H": "histidine",
+        "I": "isoleucine",
+        "L": "leucine",
+        "K": "lysine",
+        "M": "methionine",
+        "F": "phenylalanine",
+        "P": "proline",
+        "S": "serine",
+        "T": "threonine",
+        "W": "tryptophan",
+        "Y": "tyrosine",
+        "V": "valine",
+        "stop": "the end of the chain"
+      },
+      "model": {
+        "intro": "The strip is messenger RNA, a copy taken from the genome; in DNA there is a T in place of the U. A word of three letters is called a codon. Which word means which amino acid stands in the table above, and with few exceptions it holds for everything that lives.",
+        "length": "Four letters give 4ⁿ words of n letters. Needed are 21: for twenty building blocks and for the end.",
+        "length_numbers": "With two letters there are 16 words, too few. With three there are 64: enough, and 43 more than needed. That says why two would not do, not how three came about.",
+        "frame": "The cell does not set the gaps, it only counts to three. If v letters are missing in front, word k begins v letters further on in the old strip.",
+        "frame_numbers": "With one missing, every later word begins with the second letter of an old one. With three missing it begins with a first letter again: it is simply the next old word. In this strip, reading shifted by one meets an end word by the 19th word at the latest, unless the letter is missing at the very end.",
+        "count": "61 words mean a building block. In each, one of three wrong letters can stand at each of three places. All of these cases can be gone through.",
+        "count_numbers": "134 of the 549 mistakes, 24 in a hundred, change nothing. 392 bring another block, 23 break the chain off. In the strip above 44 of 171 are without effect. Every mistake counts alike here; in nature some happen more often.",
+        "cost": "Another block can be similar or strange. In 1991 David Haig and Laurence Hurst measured this by how much it likes to keep to water: the cost is the square of the difference, averaged over all mistakes that do not break off. Mistakes without effect count as 0.",
+        "cost_numbers": "In the real code a mistake costs 5.19 on average this way, in random ones 9.41. Haig and Hurst found two better ones among 10,000 random codes. In 1998 Stephen Freeland and Hurst weighted the mistakes by how often they happen: then it was one in a million. Whether selection shaped the code like this, and how far, is not settled.",
+        "limits": "How grave a mistake is, the number of blocks does not say. At the 20th letter a U in place of the A turns glutamic acid into valine, the sixth block if the start word is not counted. This one swap makes the haemoglobin S of sickle cell disease."
+      },
+      "symbols": {
+        "n": "letters in a word",
+        "p": "place in the old strip where word k begins",
+        "k": "number of the word",
+        "v": "so many letters are missing before it",
+        "same": "mistakes without effect",
+        "other": "mistakes that bring another block",
+        "stop": "mistakes that break the chain off",
+        "cost": "mean cost of a wrong letter",
+        "x": "polar requirement of amino acid i: how much it likes to keep to water, a pure number",
+        "Nij": "so many mistakes lead from amino acid i to j",
+        "mean": "the same cost, averaged over all codes that can be drawn",
+        "xa": "polar requirement of amino acid a"
+      },
+      "computed": {
+        "system": "There is nothing to integrate, only to look up and to count. The page reads the strip from the start word to the first end word and compares the chain with the original one from the front and from the back. For the table it goes through all 549 mistakes.",
+        "lottery": "For a random code it shuffles the twenty amino acids and deals them out to the twenty groups of words that mean the same; the three end words stay. Then it works out the cost. The lots come from a fixed seed, so everyone sees the same first 10,000: one of them is better. Among 300,000 there are 34, about one in 9,000.",
+        "mean": "The mean can be given without drawing lots: in a random code, every pair of different amino acids meets equally often at every border between two groups.",
+        "left_out": "Left out: how the cell finds the start word and trims the copy beforehand; how the chain folds and what it then does; that words of the same meaning are not read equally readily everywhere; and the tables that differ, in mitochondria for example."
+      },
+      "sweet": {
+        "three": "The trick has two parts. The first: three is the smallest number at which there are words enough.",
+        "length": "letters: {{length}}, words: {{n}}",
+        "lengths_caption": "Dashed: the 21 meanings that are needed.",
+        "spare": "The second: the spare words are not empty. They mean the same as others, and those that mean the same mostly stand side by side and differ in the last letter. There 69 typos in a hundred are without effect, in the middle none, and overall about one in four.",
+        "place": "place {{i}}: without effect {{same}}, other {{other}}, breaking off {{stop}}",
+        "places_caption": "183 typos each. From the left: without effect, another block, breaking off.",
+        "near": "And where the block does become another, it is often a similar one: all words with a U in the middle stand for blocks that shun water. At the exhibit “An error that gives itself away” a mistake is found and put right; here nothing is found, the mistake just costs less."
+      }
+    },
+    "checks": {
+      "cases": {
+        "codon": {
+          "chain": {
+            "title": "Twenty words, twenty blocks",
+            "setting": "The original strip.",
+            "reads": "All 20 blocks agree with those the NCBI gives for this messenger RNA.",
+            "why": "Checks the table and the reading in threes on a real blueprint."
+          },
+          "sickle": {
+            "title": "One letter: the sixth block",
+            "setting": "The 20th letter is a U in place of an A.",
+            "reads": "The 20th letter belongs to the seventh word. Without the start word it is the sixth.",
+            "why": "Checks that a swap hits exactly the block MedlinePlus names: valine instead of glutamic acid at the sixth place."
+          },
+          "third": {
+            "title": "Third letter: 69 % without effect",
+            "setting": "All 61 words, three wrong letters each at the third place.",
+            "reads": "Typos without effect, divided by all at this place.",
+            "why": "Checks the count by the place in the word. The source gives whole per cent."
+          },
+          "silent": {
+            "title": "134 typos without effect",
+            "setting": "All 549 typos in the 61 words.",
+            "reads": "Eight groups of four, twelve pairs, isoleucine’s three words, and leucine and arginine at the first place.",
+            "why": "Checks the count without going through all cases.",
+            "step": "In a group of four each of the 4 · 3 mistakes at the third place is without effect, in a pair 2 are, for isoleucine 3 · 2. At the first place 4 mistakes join leucine’s words and 4 arginine’s."
+          },
+          "cost": {
+            "title": "The real code: 5.19",
+            "setting": "The real table.",
+            "reads": "The mean square of the difference over all mistakes that do not break off.",
+            "why": "Checks the cost against the value the literature gives for the real code."
+          },
+          "dealt": {
+            "title": "Random codes: 9.41 on average",
+            "setting": "The first 10,000 random codes.",
+            "reads": "392 of 526 mistakes lead to another block; there the mean square of the difference of two amino acids holds.",
+            "why": "Checks the lots: if they favoured some amino acids, the mean would be off.",
+            "step": "In a random code every pair stands at every border equally often. The mean square over all pairs is 12.63, times 392/526 gives 9.41. Half a per cent is allowed, the scatter of 10,000 lots."
+          }
+        }
+      },
+      "symbols": {
+        "codon_m": "agreeing blocks",
+        "codon_a": "block k of the chain",
+        "codon_b": "block k at the NCBI",
+        "codon_k": "number of the block without the start word",
+        "codon_q": "share without effect at the third place",
+        "codon_N": "typos without effect",
+        "codon_D": "mean cost of a wrong letter",
+        "codon_x": "polar requirement of the amino acid",
+        "codon_Nij": "so many mistakes lead from amino acid i to j"
+      }
+    }
+  }
+}

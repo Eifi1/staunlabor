@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "quantumdot": {
+      "at": {
+        "vials": "Six flacons contiennent la même substance, du séléniure de cadmium, en grains minuscules. Sous une lampe ultraviolette, le flacon aux plus petits grains luit en bleu, celui aux plus gros en rouge. Les grains mesurent environ 2 à 7 millionièmes de millimètre (nanomètres, nm). On les appelle points quantiques ou boîtes quantiques.",
+        "play": "Laissez grandir un grain et regardez la couleur changer, ou choisissez un des flacons. En dessous figure, pour comparer, ce que prédit une simple boîte contenant un électron.",
+        "real": "De tels grains ne se broient pas : ils grandissent dans un liquide chaud. En prélevant un échantillon après l’autre, on obtient toute une série de tailles, et donc de couleurs."
+      },
+      "view_scene": "Un flacon qui luit, à côté un de ses grains agrandi, en dessous six flacons rangés selon la taille de leurs grains",
+      "view_box": "Le grain comme une boîte avec les ondes de l’électron et du trou, à côté l’énergie calculée et l’énergie mesurée en flèches",
+      "view_sizes": "L’énergie d’un quantum de lumière selon la taille du grain : mesurée et d’après la boîte",
+      "scene": {
+        "light": "{{nm}} nm",
+        "lamp": "Lampe UV",
+        "grain": "Un grain,",
+        "wide": "de {{size}} nm"
+      },
+      "box": {
+        "axis": "Énergie en eV",
+        "gap": "bande interdite",
+        "box": "boîte",
+        "measured": "mesurée",
+        "caption": "Aussi large que le grain : en haut oscille l’onde de l’électron, en bas celle du trou qu’il laisse. Plus la boîte est étroite, plus les deux s’écartent. En tirets, l’énergie de l’onde ronde suivante de l’électron, si l’image lui laisse de la place. Les flèches comparent un quantum de lumière selon la boîte à celui qu’on mesure ; la boîte retranche l’attraction entre l’électron et le trou."
+      },
+      "chart": {
+        "axis_energy": "Énergie d’un quantum de lumière en eV",
+        "axis_size": "Diamètre des grains en nm",
+        "crystal": "grand cristal",
+        "box": "d’après la boîte",
+        "measured": "mesurée"
+      },
+      "play": {
+        "title": "Un grain qui grandit",
+        "hint": "Réglez la taille des grains, choisissez un flacon ou laissez grandir le grain. Observez la couleur et les deux flèches de la deuxième image.",
+        "vial": "Flacon, grains en nm",
+        "size": "Diamètre D",
+        "size_hint": "Un nanomètre (nm) est un millionième de millimètre. Les repères sont les six flacons d’un fabricant.",
+        "caption": "Le grain et la barre de 1 nm sont à la même échelle ; la place des atomes n’est qu’esquissée. La couleur est celle qu’on a mesurée pour cette taille, seulement approchée à l’écran : les deux derniers flacons y paraissent du même rouge. Elle vaut pour la lumière que les grains absorbent ; celle qu’ils émettent est un peu plus rouge. En bas, les six flacons d’un fabricant se tiennent à la taille de leurs grains.",
+        "wavelength_tile": "Couleur, mesurée",
+        "quantum_tile": "Un quantum de cette couleur",
+        "box_tile": "Un quantum selon la boîte",
+        "box_note": "ce serait {{nm}} nm",
+        "atoms_tile": "Atomes dans le grain, environ",
+        "status": {
+          "violet": "Des grains de {{size}} nm absorbent de la lumière violette, à environ {{nm}} nm ; ils luisent un peu plus rouge.",
+          "blue": "Des grains de {{size}} nm absorbent de la lumière bleue, à environ {{nm}} nm ; ils luisent un peu plus rouge.",
+          "green": "Des grains de {{size}} nm absorbent de la lumière verte, à environ {{nm}} nm ; ils luisent un peu plus rouge.",
+          "yellow": "Des grains de {{size}} nm absorbent de la lumière jaune, à environ {{nm}} nm ; ils luisent un peu plus rouge.",
+          "orange": "Des grains de {{size}} nm absorbent de la lumière orange, à environ {{nm}} nm ; ils luisent un peu plus rouge.",
+          "red": "Des grains de {{size}} nm absorbent de la lumière rouge, à environ {{nm}} nm ; ils luisent un peu plus rouge.",
+          "over": "La boîte simple exagère ici : {{box}} eV au lieu des {{quantum}} eV mesurés.",
+          "near": "La boîte simple tombe ici presque juste : {{box}} eV, et l’on mesure {{quantum}} eV."
+        }
+      },
+      "model": {
+        "intro": "On décrit un électron par une onde ; son carré dit avec quelle probabilité on le trouve à un endroit. Dans le grain, cette onde est enfermée et doit s’arrêter aux parois. Seules certaines ondes y tiennent donc, comme pour la corde de « La corde stationnaire », et à chacune correspond une énergie précise. Des énergies aussi petites se comptent en électronvolts (eV) : ce qu’un électron gagne en traversant un volt.",
+        "levels": "Les énergies dans une boîte droite aux parois infiniment hautes. Deux fois plus étroite, c’est quatre fois plus d’énergie. Dans une boule, il en va de même pour les ondes rondes, avec le rayon comme longueur.",
+        "hole": "Quand le grain absorbe un quantum de lumière, une seule portion, un électron franchit une bande d’énergie interdite. Il reste un trou, qui se déplace comme une particule à part entière. Quand l’électron retombe, l’énergie ressort en lumière. Dans le grand cristal, cette bande est large de 1,74 eV ; dans le grain, l’électron et le trou sont en plus enfermés.",
+        "grain": "La formule qui porte le nom de Louis Brus : la bande interdite du grand cristal, plus l’énergie que coûte l’enfermement de l’électron et du trou, moins ce qu’épargne leur attraction. Comme R figure au carré au dénominateur, la taille compte énormément.",
+        "light": "L’énergie d’un quantum de lumière donne la couleur : beaucoup d’énergie, c’est du bleu, peu, c’est du rouge. Au grand cristal, avec ses 1,74 eV, correspondraient 713 nm, un rouge très sombre.",
+        "prize": "Alexeï Ekimov décrivit l’effet en 1981 sur du chlorure de cuivre dans du verre, Louis Brus en 1983 sur du sulfure de cadmium dans un liquide, sans rien savoir d’Ekimov. En 1993, Moungi Bawendi trouva un procédé qui donne des grains de taille presque égale. Tous trois ont reçu le prix Nobel de chimie 2023.",
+        "screens": "Dans les écrans QLED, de tels grains transforment une partie de la lumière bleue des diodes en rouge et en vert. Le Q est celui de « quantum dot », le point quantique.",
+        "poison": "Le séléniure de cadmium a sa place au laboratoire : l’université du Wisconsin à Madison le dit cancérogène dans ses instructions."
+      },
+      "computed": {
+        "system": "Les couleurs de la page sont mesurées, non calculées d’après la boîte. En 2003, W. William Yu et trois collègues ont fait passer une courbe par des grains dont ils avaient déterminé la taille au microscope électronique. La page retourne la courbe : pour un diamètre, elle cherche la longueur d’onde, entre 400 et 680 nm.",
+        "sizing": "La courbe mesurée. Elle décrit les points mesurés, mais n’explique rien : les cinq nombres sont ajustés.",
+        "shift": "La courbe vaut pour la lumière que les grains absorbent, plus exactement pour le pic de plus grande longueur d’onde. La lumière émise est un peu plus rouge : dans trois échantillons mesurés par un autre groupe en 2007, d’environ 10, 16 et 35 nm, lus sur leur figure. La page ne dessine pas cet écart.",
+        "atoms": "Le nombre d’atomes : le volume de la boule fois la densité, divisé par la masse d’une paire de cadmium et de sélénium, fois deux. De 2 à 7,5 nm, cela fait environ 150 à 8100 atomes.",
+        "constants": "Pour le séléniure de cadmium, la boîte prend une bande interdite de 1,74 eV, 0,13 masse d’électron pour l’électron et 0,45 pour le trou, car dans le cristal tous deux se déplacent plus facilement, et des charges qui s’y attirent 10,6 fois moins que dans le vide.",
+        "left_out": "Ne sont pas calculés la hauteur finie des parois, la forme des grains, la couche d’autres molécules à leur surface et la chaleur. Dans un flacon, les grains n’ont d’ailleurs jamais tous la même taille : cela rend la couleur moins pure."
+      },
+      "sweet": {
+        "trick": "La substance fixe le point de départ, la taille la couleur. Un électron dans le grain est comme une onde entre deux parois : plus la place est étroite, plus l’onde est courte et plus elle porte d’énergie. Quand l’électron retombe, cette énergie sort en lumière. Les grains étroits en donnent beaucoup, donc du bleu ; les larges peu, donc du rouge.",
+        "numbers": "Pour des grains de 2,2 nm, on mesure 2,57 eV par quantum de lumière, pour 6,95 nm 1,94 eV. Ce petit écart va du bleu au rouge.",
+        "caption": "Épaisse et colorée, la courbe mesurée ; mince, la boîte. Les crochets sont les six flacons d’un fabricant, du plus petit au plus gros grain, les points trois échantillons de 2007 avec l’incertitude du microscope. En tirets, la bande interdite du grand cristal, 1,74 eV.",
+        "limits": "La boîte donne la bonne direction, mais pas les bons nombres. À 7 nm, elle n’est que 0,04 eV trop haut ; à 2,5 nm, elle demande 3,93 au lieu de 2,41 eV : de l’ultraviolet invisible là où luit en réalité du vert. D. L. Ferreira et ses collègues nomment comme raison principale les parois infiniment hautes du modèle. Les vraies parois sont finies, et l’onde dépasse un peu."
+      },
+      "symbols": {
+        "En": "énergie de l’onde n",
+        "n": "numéro de l’onde : 1, 2, 3…",
+        "h": "constante de Planck, 6,626·10⁻³⁴ J·s",
+        "m": "masse de la particule",
+        "L": "longueur de la boîte",
+        "E": "énergie d’un quantum de lumière",
+        "Eg": "bande interdite du grand cristal, 1,74 eV",
+        "R": "rayon du grain, la moitié de D",
+        "me": "masse de l’électron dans le cristal",
+        "mh": "masse du trou dans le cristal",
+        "e": "charge élémentaire, 1,602·10⁻¹⁹ C",
+        "eps0": "constante électrique, 8,854·10⁻¹² F/m",
+        "eps": "combien les charges s’attirent moins dans le cristal, 10,6",
+        "lambda": "longueur d’onde de la lumière",
+        "c": "vitesse de la lumière, 299 792 458 m/s",
+        "D": "diamètre du grain",
+        "lambda_abs": "plus grande longueur d’onde à laquelle le grain absorbe la lumière particulièrement fort",
+        "N": "nombre d’atomes dans le grain",
+        "rho": "masse volumique du séléniure de cadmium, 5810 kg/m³",
+        "NA": "constante d’Avogadro, 6,022·10²³ par mole",
+        "M": "masse d’une mole de séléniure de cadmium, 0,1914 kg"
+      }
+    },
+    "checks": {
+      "cases": {
+        "quantumdot": {
+          "vial_blue": {
+            "title": "Le flacon bleu : 480 nm",
+            "setting": "Des grains de 2,2 nm.",
+            "reads": "Brevet américain 10831066 B2, tableau 1, sur les flacons d’un fabricant : CdSe 480, pic de la lumière émise à 480 nm (± 10 nm), grains de 2,1 à 2,3 nm.",
+            "why": "Vérifie la couleur des petits grains sur un catalogue. On admet ses 10 nm. Le catalogue donne la lumière émise, la courbe la lumière absorbée ; l’écart, 10 nm et plus dans d’autres échantillons, n’entre pas dans le calcul."
+          },
+          "vial_red": {
+            "title": "Le flacon rouge : 640 nm",
+            "setting": "Des grains de 6,95 nm.",
+            "reads": "Brevet américain 10831066 B2, tableau 1 : CdSe 640, pic à 640 nm (± 10 nm), grains de 6,2 à 7,7 nm, au milieu 6,95 nm.",
+            "why": "Vérifie l’autre bout. Que cela tombe si juste ne dit pas grand-chose : le fabricant a sans doute déterminé les tailles avec la même courbe. Le catalogue donne la lumière émise, la courbe la lumière absorbée ; l’écart, 10 nm et plus dans d’autres échantillons, n’entre pas dans le calcul."
+          },
+          "sample_2007": {
+            "title": "Un échantillon de 2007 : 563 nm",
+            "setting": "Des grains de 3,5 nm.",
+            "reads": "Masadeh et autres, 2007, tableau I : diamètre au microscope électronique 3,5 ± 0,2 nm. Lu sur leur figure 2 : pic de plus grande longueur d’onde de la lumière absorbée à 563 nm.",
+            "why": "Vérifie la courbe sur des grains qu’un autre groupe a mesurés lui-même. On admet 2 % : 0,2 nm sur le diamètre et environ 5 nm sur la lecture."
+          },
+          "electron_level": {
+            "title": "Un électron enfermé : 2,39 eV",
+            "setting": "Des grains de 2,2 nm.",
+            "reads": "Wikipédia : l’énergie la plus basse dans la boîte est E₁ = h²/(8mL²). Pour le séléniure de cadmium, la masse de l’électron est de 0,13 masse d’électron.",
+            "why": "Vérifie ce que coûte l’enfermement seul. Exact aux arrondis près.",
+            "step": "Dans la boule, L est le rayon, 1,1 nm : 4,390·10⁻⁶⁷ J²s² divisé par 8 · 1,184·10⁻³¹ kg · 1,21·10⁻¹⁸ m² donne 3,830·10⁻¹⁹ J."
+          },
+          "box_sum": {
+            "title": "La boîte entière à 5 nm : 2,24 eV",
+            "setting": "Des grains de 5 nm.",
+            "reads": "Université du Wisconsin à Madison : à l’énergie du grand cristal s’ajoute (1/mₑ + 1/mₕ)·h²/(8r²) et se retranche 1,8e²/(εr), pour le séléniure de cadmium avec mₑ = 0,13, mₕ = 0,45 et ε = 10,6. Wikipédia : bande interdite 1,74 eV.",
+            "why": "Vérifie que la page calcule bien la formule, non que la nature la suit : à cette taille, on mesure 2,04 eV.",
+            "step": "Avec R = 2,5 nm : 1,74 eV, plus 0,463 eV pour l’électron et 0,134 eV pour le trou, moins 0,098 eV d’attraction. Les instructions écrivent la charge dans une autre unité ; dans le SI, 4πε₀ figure sous son carré."
+          },
+          "atoms": {
+            "title": "Un grain de 5 nm : 2393 atomes",
+            "setting": "Des grains de 5 nm.",
+            "reads": "Wikipédia : le séléniure de cadmium a une masse volumique de 5,81 g/cm³. Fondation Nobel : un point quantique se compose souvent de quelques milliers d’atomes seulement.",
+            "why": "Vérifie comment la page compte les atomes. Exact aux arrondis près ; un vrai grain n’est pas une boule lisse.",
+            "step": "La boule contient 6,545·10⁻²⁰ cm³, soit 3,803·10⁻¹⁹ g. Une mole de 112,414 g de cadmium et de 78,971 g de sélénium compte 6,022·10²³ paires : 1196,5 paires, 2393 atomes."
+          }
+        }
+      },
+      "symbols": {
+        "quantumdot_D": "diamètre du grain",
+        "quantumdot_lambda_abs": "plus grande longueur d’onde à laquelle le grain absorbe la lumière particulièrement fort",
+        "quantumdot_h": "constante de Planck, 6,626·10⁻³⁴ J·s",
+        "quantumdot_E": "énergie d’un quantum de lumière",
+        "quantumdot_Eg": "bande interdite du grand cristal, 1,74 eV",
+        "quantumdot_R": "rayon du grain, la moitié de D",
+        "quantumdot_mh": "masse du trou dans le cristal",
+        "quantumdot_e": "charge élémentaire, 1,602·10⁻¹⁹ C",
+        "quantumdot_eps0": "constante électrique, 8,854·10⁻¹² F/m",
+        "quantumdot_eps": "combien les charges s’attirent moins dans le cristal, 10,6",
+        "quantumdot_N": "nombre d’atomes dans le grain",
+        "quantumdot_rho": "masse volumique du séléniure de cadmium, 5810 kg/m³",
+        "quantumdot_NA": "constante d’Avogadro, 6,022·10²³ par mole",
+        "quantumdot_M": "masse d’une mole de séléniure de cadmium, 0,1914 kg",
+        "quantumdot_me": "masse de l’électron dans le cristal",
+        "quantumdot_E1": "énergie de l’onde la plus basse de l’électron"
+      }
+    }
+  }
+}

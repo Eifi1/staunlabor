@@ -1,0 +1,190 @@
+{
+  "experiments": {
+    "birthday": {
+      "at": {
+        "room": "Une salle avec un grand calendrier au mur, une case pour chaque jour de l’année. Qui entre plante une épingle dans la case de son anniversaire.",
+        "match": "Quand une deuxième épingle entre dans la même case, elle s’allume en rouge : deux personnes ont le même anniversaire. On peut aussi attendre trois personnes le même jour, ou quelqu’un qui a votre propre anniversaire.",
+        "guess": "Estimez avant de commencer : à partir de combien de personnes un anniversaire commun est-il plus probable qu’aucun ? L’année compte 365 jours."
+      },
+      "view_calendar": "Le calendrier au mur, une case pour chaque jour",
+      "play": {
+        "title": "La salle au calendrier",
+        "hint": "Faites entrer des personnes, l’une après l’autre. Chacune apporte un anniversaire tiré au hasard ; à côté figure la probabilité exacte que la salle compte déjà une coïncidence.",
+        "variant": "Une coïncidence, c’est",
+        "variants": {
+          "pair": "Deux le même jour",
+          "triple": "Trois le même jour",
+          "you": "Quelqu’un avec le vôtre"
+        },
+        "births": "Anniversaires",
+        "births_of": {
+          "even": "Chaque jour pareil",
+          "real": "Comme aux États-Unis"
+        },
+        "people": "Personnes dans la salle",
+        "others": "Autres dans la salle",
+        "people_hint": "La page commence avec une salle vide. Faites glisser ou saisissez un nombre : les mêmes personnes reviennent dans le même ordre.",
+        "one_more": "Une personne de plus",
+        "ten_more": "Dix personnes de plus",
+        "to_match": "Jusqu’à une paire",
+        "even": "Chances égales",
+        "new": "Nouvelle salle",
+        "comparisons": {
+          "pair": "Paires",
+          "triple": "Groupes de trois",
+          "you": "Comparaisons avec vous"
+        },
+        "chance": "Probabilité d’une coïncidence",
+        "first": "Première coïncidence avec la personne",
+        "caption_pair": "Un point pour chaque personne à son anniversaire ; en rouge les jours avec deux personnes ou plus, le nombre dit combien. Encadré, le jour de la dernière personne entrée. Le 29 février ne compte qu’avec « Comme aux États-Unis ».",
+        "caption_triple": "Un point pour chaque personne à son anniversaire ; plus clairs les jours avec deux, en rouge ceux avec trois ou plus. Encadré, le jour de la dernière personne entrée. Le 29 février ne compte qu’avec « Comme aux États-Unis ».",
+        "caption_you": "Votre anniversaire est entouré de couleur, un point pour chaque autre personne ; en rouge dès que quelqu’un a votre jour. Encadré, le jour de la dernière personne entrée. Le 29 février ne compte qu’avec « Comme aux États-Unis ».",
+        "status": {
+          "empty": "La salle est vide. Faites entrer la première personne.",
+          "empty_you": "Votre anniversaire est le {{date}}. Personne d’autre dans la salle pour l’instant.",
+          "none_pair": "Personnes dans la salle : {{people}} – pas encore deux avec le même anniversaire.",
+          "none_triple": "Personnes dans la salle : {{people}} – pas encore trois avec le même anniversaire.",
+          "none_you": "Autres dans la salle : {{people}} – personne encore avec votre anniversaire, le {{date}}.",
+          "lonely": "Autres dans la salle : {{people}} – et toujours personne avec votre anniversaire, le {{date}}. La salle n’en contient pas davantage.",
+          "match_pair": "La personne {{who}} a son anniversaire le {{date}}, comme la personne {{earlier}} : le premier anniversaire commun de la salle.",
+          "match_triple": "La personne {{who}} a son anniversaire le {{date}}, comme les personnes {{first}} et {{second}} : les trois premières un même jour.",
+          "match_you": "La personne {{who}} a son anniversaire le {{date}}, comme vous : la première avec votre anniversaire."
+        }
+      },
+      "rooms": {
+        "title": "Beaucoup de salles",
+        "hint": "Une salle, c’est le hasard. Mille salles, à partir de la graine de celle-ci, montrent à quelle fréquence la première coïncidence arrive jusqu’à combien de personnes – à côté de la probabilité exacte.",
+        "run": "+1000 salles",
+        "empty": "Aucune salle remplie pour l’instant. Appuyez sur « +1000 salles ».",
+        "series_rooms": "Salles avec coïncidence",
+        "series_exact": "probabilité exacte",
+        "axis_share": "Coïncidence jusqu’ici (%)",
+        "axis_people": "Personnes dans la salle",
+        "axis_others": "Autres dans la salle",
+        "even": "chances égales",
+        "count": "Salles",
+        "mean": "Première coïncidence, moyenne des salles",
+        "exact": "Première coïncidence, moyenne exacte",
+        "share": "Salles avec coïncidence jusqu’à {{n}}",
+        "none": "Salles sans coïncidence"
+      },
+      "trick": {
+        "pair": "Deux le même jour",
+        "triple": "Trois le même jour",
+        "you": "Quelqu’un avec votre anniversaire",
+        "axis_chance": "Probabilité d’une coïncidence (%)",
+        "axis_people": "Personnes (logarithmique)",
+        "even": "chances égales",
+        "caption": "La probabilité exacte d’une coïncidence en fonction du nombre de personnes, chaque jour pareil : deux le même jour deviennent plus probables qu’improbables à partir de 23, trois à partir de 88, quelqu’un avec votre anniversaire seulement à partir de 253 autres."
+      },
+      "model": {
+        "intro": "Chacun des 365 jours est également probable, et aucun anniversaire ne dépend d’un autre ; les sources laissent de côté le 29 février (Wikipedia, « Birthday problem » ; Diaconis et Mosteller 1989).",
+        "product": "La personne 2 ne doit pas être née le jour de l’anniversaire de la personne 1, la personne 3 ni l’un ni l’autre des deux premiers, et ainsi de suite. Les probabilités se multiplient ; une coïncidence, c’est le reste.",
+        "numbers": "Avec 22 personnes, il y a une coïncidence à 47,57 %, avec 23 personnes à 50,73 % : 23 est le plus petit nombre avec des chances meilleures qu’égales. Avec 50 personnes, c’est 97,04 %, avec 57 personnes 99,01 %.",
+        "pairs": "Tant que k est petit devant 365, 1 − k/365 vaut presque e^(−k/365), et les exposants s’additionnent pour donner le nombre de paires. 23 personnes forment 253 paires, et 1 − e^(−253/365) donne 50,00 %. Diaconis et Mosteller en tirent la règle empirique N ≈ 1,2·√365 = 22,9.",
+        "yours": "Que quelqu’un ait votre anniversaire demande une comparaison avec vous ; chacun des n autres manque votre jour avec 364/365. Parmi 23 autres, quelqu’un a votre anniversaire à seulement 6,1 % ; les chances égales ne viennent qu’à partir de 253 (252 : 49,91 %, 253 : 50,05 %).",
+        "three": "Pour trois le même jour, la page compte de combien de façons les anniversaires peuvent tomber sans qu’aucun jour n’en ait trois (sous « Comment c’est calculé »). Les chances égales viennent à partir de 88 personnes, 51,11 % ; avec 87, c’est 49,95 % (McKinney 1966, d’après Diaconis et Mosteller).",
+        "uneven": "Si les jours ne sont pas également fréquents, p_d étant la part du jour d dans les naissances, il en va de même pour chaque choix de n jours différents, dans chaque ordre. Des jours inégaux ne font que rendre plus probables deux ou trois le même jour (Wikipedia, d’après Bloom 1973).",
+        "real": "Les naissances aux États-Unis de 2000 à 2014 : le 12 septembre 12 % de plus qu’un jour moyen, le 25 décembre 43 % de moins, le 29 février un quart. Avec elles, 23 personnes ont une coïncidence à 50,79 % au lieu de 50,73 %, les chances égales toujours à partir de 23, trois le même jour dès 87 (50,15 %). Pour votre anniversaire, cela reste 253 – et à partir de 420 autres, la probabilité est plus faible qu’avec des jours égaux : qui est né un jour rare, le 29 février par exemple, attend longtemps.",
+        "mean": "Combien de personnes se trouvent en moyenne dans la salle quand arrive la première coïncidence : la somme des probabilités qu’avec n personnes il n’y en ait pas encore. Pour deux le même jour, c’est 24,62 personnes (Wikipedia : 1 + Q(365) ≈ 24,61659), pour votre anniversaire 365 autres."
+      },
+      "computed": {
+        "system": "La page n’a pas besoin de boucle temporelle : elle calcule les probabilités exactement, dans votre navigateur avec les mêmes formules que le moteur de calcul du site, et tire les anniversaires avec un générateur aléatoire qui donne les mêmes nombres dans les deux.",
+        "days": "Jour après jour : avec le jour d s’ajoutent les cas où j des k personnes ont leur anniversaire ce jour-là, au plus m – un pour deux le même jour, deux pour trois. Tous les termes sont positifs, rien ne s’annule ; pour des jours égaux et m = 1, c’est le produit ci-dessus.",
+        "draw": "Une salle : la personne i reçoit le nombre aléatoire u_i du générateur Mulberry32, le même que celui de la planche de Galton ; son anniversaire est le premier jour où la somme cumulée des poids dépasse ⌊u_i·W⌋. La première salle de la page a la graine 1939, l’année où Richard von Mises publia le problème pour la première fois ; chaque nouvelle salle prend la suivante. Avec « Quelqu’un avec le vôtre », le premier nombre est votre propre anniversaire.",
+        "data": "Les naissances : le décompte de la Social Security Administration pour chaque jour de 2000 à 2014, 62 187 024 naissances, publié par FiveThirtyEight (CC BY 4.0). Aucun décompte par jour pour la Suisse n’a été trouvé.",
+        "left_out": "Laissés de côté : les jumeaux et tout ce qui lie deux anniversaires ; d’autres années et d’autres pays. Avec des jours égaux, personne n’a son anniversaire le 29 février, comme dans les sources."
+      },
+      "sweet": {
+        "trick": "L’astuce : ce ne sont pas les personnes qui comptent, mais les paires. 23 personnes forment 23·22/2 = 253 paires, et chaque paire partage un anniversaire avec une chance sur 365. Pour votre propre anniversaire, seules comptent les paires avec vous : il faut pour cela 253 autres.",
+        "numbers": "Le nombre de paires croît avec le carré du nombre de personnes ; c’est pourquoi 23 personnes, environ 1,2 fois la racine de 365, suffisent pour des chances égales. Trois le même jour demandent 88 personnes, quelqu’un avec votre anniversaire 253 autres."
+      },
+      "symbols": {
+        "Pbar": "probabilité que n personnes aient toutes des anniversaires différents",
+        "P": "probabilité que deux des n personnes aient leur anniversaire le même jour",
+        "n": "personnes dans la salle",
+        "k": "personnes déjà dans la salle",
+        "pairs": "nombre de paires parmi n personnes",
+        "e": "nombre d’Euler, 2,71828",
+        "q": "probabilité que l’un des n autres ait votre anniversaire",
+        "others": "autres personnes dans la salle, en dehors de vous",
+        "pd": "part du jour d dans les naissances",
+        "en": "somme des produits sur tous les choix de n jours différents",
+        "days": "les n anniversaires, tous différents",
+        "mean": "personnes dans la salle à la première coïncidence, en moyenne",
+        "Q": "fonction de Ramanujan : les probabilités que 1 à M personnes aient toutes des anniversaires différents, additionnées",
+        "M": "jours de l’année, 365",
+        "Qk": "probabilité que k personnes n’en mettent plus de m sur aucun des jours jusqu’à d",
+        "m": "combien le même jour ne font pas encore une coïncidence : 1 pour deux, 2 pour trois",
+        "j": "personnes dont l’anniversaire tombe le jour d",
+        "di": "anniversaire de la personne i",
+        "u": "nombre aléatoire de la personne i, entre 0 et 1",
+        "Wd": "poids des jours jusqu’à d, additionnés",
+        "w": "poids d’un jour : 1, ou les naissances comptées ce jour-là",
+        "W": "tous les poids ensemble"
+      }
+    },
+    "checks": {
+      "cases": {
+        "birthday": {
+          "even_odds": {
+            "title": "23 personnes : 50,7297 %",
+            "setting": "Deux le même jour, chaque jour pareil, 23 personnes dans la première salle de la page.",
+            "reads": "Wikipedia fait le calcul pour 23 personnes : le nombre de façons d’avoir des anniversaires tous différents, 365!/(365 − 23)!, divisé par toutes les 365^23, donne P(A) ≈ 0,492703, donc P(B) = 1 − P(A) ≈ 0,507297 (50,7297 %). Diaconis et Mosteller écrivent la probabilité qu’aucune de c catégories n’en reçoive deux comme le produit ∏(1 − i/c).",
+            "why": "Vérifie la probabilité de la page, construite jour après jour, contre le produit de la source, calculé exactement en fractions : 1 − 365·364···343/365²³ = 0,507297."
+          },
+          "mean_first": {
+            "title": "La première coïncidence en moyenne : 24,61659 personnes",
+            "setting": "Deux le même jour, chaque jour pareil.",
+            "reads": "Wikipedia : en tirant uniformément avec remise parmi M, la première répétition arrive en moyenne au tirage 1 + Q(M), Q(M) = Σ M!/((M − k)!·M^k). Avec M = 365 jours, cela fait 1 + Q(M) ≈ 24,61659 personnes, un peu plus que les 23 des chances égales.",
+            "why": "Vérifie la somme des probabilités sans coïncidence, que la page prend pour moyenne, contre la Q de Ramanujan, terme à terme en fractions."
+          },
+          "yours": {
+            "title": "Votre anniversaire : 253 autres",
+            "setting": "Quelqu’un avec votre anniversaire, chaque jour pareil, 253 autres dans la salle.",
+            "reads": "Wikipedia : la probabilité que parmi n autres quelqu’un ait le même anniversaire qu’une personne donnée, vous par exemple, est q(n) = 1 − (364/365)^n. Pour qu’elle dépasse 50 %, il en faut au moins 253.",
+            "why": "Vérifie à partir de combien d’autres la page trouve des chances égales : (364/365)^252 = 0,5009 est au-dessus de la moitié, (364/365)^253 = 0,4995 en dessous."
+          },
+          "three": {
+            "title": "Trois le même jour : 88 personnes",
+            "setting": "Trois le même jour, chaque jour pareil, 88 personnes dans la salle.",
+            "reads": "Diaconis et Mosteller : quel est le plus petit nombre de personnes pour que la probabilité que trois ou plus d’entre elles aient leur anniversaire le même jour dépasse 1/2 ? McKinney (1966) a trouvé 88, pour quatre 187 ; le tableau de Bruce Levin donne 23, 88, 187, 313 … Wikipedia cite les mêmes 88 et 187.",
+            "why": "Vérifie le décompte de la page pour trois : jour après jour, avec au plus deux personnes sur chacun, il aboutit au même plus petit nombre."
+          },
+          "real_births": {
+            "title": "Naissances réelles : toujours 23",
+            "setting": "Deux le même jour, naissances comme aux États-Unis de 2000 à 2014, 23 personnes dans la salle.",
+            "reads": "Wikipedia : des jours également fréquents rendent un anniversaire commun le moins probable, et toute inégalité le rend plus probable. Mais les anniversaires réels ne sont pas assez inégaux pour changer grand-chose : avec eux aussi, il faut 23 personnes pour une probabilité supérieure à 50 %. Les données : les naissances de chaque jour de 2000 à 2014 aux États-Unis, comptées par la Social Security Administration.",
+            "why": "Vérifie la probabilité de la page avec des jours inégaux : avec les naissances des États-Unis, elle monte à 50,79 % pour 23 personnes et reste sous la moitié pour 22.",
+            "step": "Wikipedia ne fait pas le calcul avec ces données et ne donne pas de formule pour des jours inégaux. L’étape : n personnes ont toutes des anniversaires différents avec la probabilité n!·e_n(p₁, …, p₃₆₆), la somme sur tous les choix de n jours différents, chacun dans chaque ordre ; p_d est la part du jour d dans les naissances comptées."
+          },
+          "rooms": {
+            "title": "Mille salles : 25,02 personnes en moyenne",
+            "setting": "Deux le même jour, chaque jour pareil : 1000 salles à partir de la première graine de la page, 1939.",
+            "reads": "Wikipedia : la première répétition arrive en moyenne avec 1 + Q(365) ≈ 24,61659 personnes.",
+            "why": "Vérifie le générateur aléatoire et la recherche de la première coïncidence contre la moyenne de la source. La première coïncidence se disperse avec un écart-type de 12,19 personnes, la moyenne de mille salles donc avec 0,39 : trois de ces écarts font 4,7 % de 24,62, et 5 % sont admis."
+          }
+        }
+      },
+      "symbols": {
+        "birthday_P": "probabilité que deux des n personnes aient leur anniversaire le même jour",
+        "birthday_i": "personnes déjà dans la salle",
+        "birthday_mean": "personnes à la première coïncidence, en moyenne",
+        "birthday_Q": "fonction de Ramanujan",
+        "birthday_M": "jours de l’année",
+        "birthday_k": "numéro du terme",
+        "birthday_q": "probabilité que l’un des n autres ait votre anniversaire",
+        "birthday_others": "autres personnes dans la salle",
+        "birthday_Nk": "plus petit nombre de personnes pour lequel k le même jour sont plus probables qu’improbables",
+        "birthday_Pk": "probabilité que k personnes ou plus parmi N aient leur anniversaire le même jour",
+        "birthday_kshare": "combien partagent l’anniversaire",
+        "birthday_en": "somme des produits sur tous les choix de n jours différents",
+        "birthday_pd": "part du jour d dans les naissances",
+        "birthday_wd": "naissances le jour d, États-Unis 2000 à 2014",
+        "birthday_mean_rooms": "personnes à la première coïncidence, moyenne des salles",
+        "birthday_nr": "personnes à la première coïncidence dans la salle r",
+        "birthday_R": "nombre de salles"
+      }
+    }
+  }
+}

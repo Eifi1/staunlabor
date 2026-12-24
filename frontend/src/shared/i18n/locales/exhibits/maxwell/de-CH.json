@@ -1,0 +1,136 @@
+{
+  "experiments": {
+    "maxwell": {
+      "at": {
+        "wheel": "Ein schweres Rad sitzt auf einer dünnen Achse, und um die Achse sind zwei Bänder gewickelt, die von oben herabhängen. Man dreht das Rad hoch, bis die Bänder aufgewickelt sind, und lässt los.",
+        "climbs": "Das Rad rollt sich langsam ab, kehrt unten mit einem Ruck um und wickelt sich wieder hinauf, fast bis dorthin, wo es losgelassen wurde. Das Standard-Rad fällt in 3.3 s und steigt jedes Mal auf 94 % der Höhe davor."
+      },
+      "refused": "Die Achse muss dünner sein als das Rad.",
+      "view": "Das Maxwell-Rad von vorn an seinen zwei Bändern",
+      "play": {
+        "title": "Das Rad loslassen",
+        "hint": "In der langsamsten Zeitlupe sehen Sie den Ruck unten: Die Bänder dehnen sich um wenige Millimeter und werfen das Rad zurück.",
+        "let_go": "Loslassen",
+        "phases": {
+          "down": "Es rollt sich ab.",
+          "jerk": "Unten: Die Bänder dehnen sich und werfen es zurück.",
+          "up": "Es wickelt sich wieder hinauf."
+        },
+        "tension": "Zug der Bänder",
+        "weight_times": "Vielfaches des Gewichts",
+        "speed_now": "Tempo der Achse",
+        "energy": "Energie der Bewegung",
+        "translation": "Im Fallen und Steigen",
+        "rotation": "In der Drehung",
+        "spin_unit": "U/s"
+      },
+      "change": {
+        "title": "Das Exponat verändern",
+        "hint": "Eine dünnere Achse oder ein schwereres Rad aussen lässt es langsamer fallen – und macht den Ruck unten sanfter.",
+        "shape": "Rad",
+        "shapes": {
+          "disc": "Volle Scheibe",
+          "ring": "Speichenrad (Masse im Ring)"
+        },
+        "axle": "Radius der Achse",
+        "axle_hint": "Wo die Bänder aufgewickelt sind.",
+        "wheel": "Radius des Rads",
+        "mass": "Masse des Rads",
+        "drop": "Länge der Bänder",
+        "loss": "Reibung der Bänder",
+        "loss_hint": "Die Bänder biegen sich um die Achse und reiben: dieser Anteil ihres Zugs als bremsendes Moment.",
+        "stiffness": "Steifigkeit der Bänder",
+        "stiffness_hint": "Wie stark beide Bänder zusammen ziehen, wenn sie um einen Meter gedehnt würden. Steifer: ein kürzerer, härterer Ruck."
+      },
+      "model": {
+        "intro": "Die Bänder wickeln sich ohne zu gleiten von der Achse: Für jeden Zentimeter, den das Rad fällt, dreht es sich um einen Zentimeter Achsumfang weiter. Weil die Achse dünn ist, heisst das: sehr viel Drehung für wenig Fall.",
+        "roll": "Das Rad fällt gleichmässig beschleunigt, aber nur mit einem kleinen Teil der Fallbeschleunigung: k sagt, wie viel schwerer das Rad in Drehung zu bringen ist als in Bewegung. Das Reiben der Schnüre an der Achse, der Anteil c ihres Zugs, bremst die Drehung und macht es noch etwas langsamer.",
+        "tension": "Die Bänder tragen darum beim Abrollen fast das ganze Gewicht.",
+        "share": "Dieser Anteil der Bewegungsenergie steckt in der Drehung – beim Standard-Rad 98.8 %."
+      },
+      "symbols": {
+        "a": "die Beschleunigung des Rads beim Abrollen",
+        "g": "Fallbeschleunigung, 9.81 m/s²",
+        "i": "das Trägheitsmoment des Rads: ½·M·R² für eine Scheibe, M·R² für einen Ring",
+        "m": "die Masse des Rads",
+        "r": "der Radius der Achse",
+        "c": "das Reiben der Schnüre: dieser Anteil ihres Zugs bremst die Drehung",
+        "t": "der Zug beider Bänder",
+        "s": "die Steifigkeit beider Bänder zusammen",
+        "v": "das Tempo des Rads, wenn die Bänder abgewickelt sind"
+      },
+      "sweet": {
+        "spin": "Fast alle Energie steckt in der Drehung – hier {{share}} % –, darum fällt das Rad so langsam: Was die Höhe hergibt, geht in das Drehen, nicht in das Fallen.",
+        "jerk": "Unten fängt die Dehnung der Bänder den Fall auf. Der Zug steigt für {{ms}} ms auf {{peak}} N, das {{times}}-Fache des Gewichts. Die Drehung läuft durch den Ruck hindurch und wickelt die Bänder von der anderen Seite wieder auf.",
+        "climbs": "Jedes Mal steigt das Rad auf {{share}} % der Höhe davor: Die Reibung der Bänder an der Achse nimmt ihm beim Ab- und Aufwickeln etwas weg."
+      },
+      "chart": {
+        "height": "Höhe",
+        "tension": "Zug der Bänder",
+        "time": "Zeit"
+      },
+      "figures": {
+        "fall": "Fallzeit",
+        "spin": "Drehzahl unten",
+        "peak": "Grösster Zug",
+        "stretch": "Dehnung der Bänder"
+      },
+      "computed": {
+        "system": "Hier ist alles geschlossen lösbar, nichts muss Schritt für Schritt gerechnet werden: Fallen und Steigen sind gleichmässig beschleunigt, und im Ruck schwingt das Rad eine halbe Federschwingung auf den gedehnten Bändern. Die Seite fragt für jedes Bild, wo das Rad gerade ist.",
+        "z": "wie weit die Bänder im Ruck gedehnt sind"
+      }
+    },
+    "checks": {
+      "cases": {
+        "maxwell": {
+          "fall_time": {
+            "title": "Der langsame Fall",
+            "setting": "Das Rad der Seite: volle Scheibe, 0.5 kg, Radius 6.5 cm, Achse 5 mm, Bänder 60 cm lang, ohne Reibung der Bänder; die Zeit, bis sie abgewickelt sind.",
+            "reads": "Die Bänder zwingen das Rad, sich zu drehen, während es fällt. Weil die Achse so dünn ist, geht fast die ganze Lageenergie in die Drehung, und das Rad fällt wie in Zeitlupe.",
+            "why": "Prüft das Abrollen an der dünnen Achse und das Trägheitsmoment der Scheibe: 3.2345 s für 60 cm, auf 10⁻¹⁴ wie die Seite."
+          },
+          "pull": {
+            "title": "Die Bänder tragen fast das ganze Gewicht",
+            "setting": "Wie oben, gelesen nach 1 s Fall.",
+            "reads": "Weil das Rad so langsam fällt, ziehen die Bänder fast mit seinem ganzen Gewicht; was fehlt, beschleunigt den Fall.",
+            "why": "Prüft den Zug der Bänder, den die Seite zeigt: 4.846 N."
+          },
+          "back_up": {
+            "title": "Ohne Reibung zurück bis oben",
+            "setting": "Wie oben; gelesen am höchsten Punkt nach dem ersten Ruck.",
+            "reads": "Hinunter wird die Lageenergie zu Fall und Drehung, der Ruck gibt das Tempo unverändert zurück, und hinauf wird alles wieder Lageenergie.",
+            "why": "Prüft, dass Fall, Ruck und Steigen zusammenpassen: Das Rad kommt genau auf 60 cm zurück.",
+            "step": "Die erste Quelle gibt die Energie beim Fall, MgL = ½Mv² + ½Iω². Der Ruck ist eine Federschwingung, deren Energie nach der zweiten gleich bleibt: Das Rad verlässt ihn so schnell, wie es kam. Hinauf gilt die Rechnung der ersten rückwärts."
+          },
+          "jerk_time": {
+            "title": "Der Ruck: eine halbe Schwingung",
+            "setting": "Wie oben, die Bänder zusammen mit 10 kN/m; vom Ende der Bänder, bis das Rad wieder steigt.",
+            "reads": "Unten bremst nicht mehr das Abrollen das Rad, sondern die Bänder, die sich dehnen: Es schwingt an ihnen eine halbe Schwingung wie an einer Feder und kehrt um.",
+            "why": "Prüft den Ruck, die Zeit, in der die Bänder am stärksten ziehen: 22.2 ms. Die Bänder fangen dabei auch den Rest der Beschleunigung nach unten ab, darum dauert er 1.4 · 10⁻³ länger als die halbe Schwingung.",
+            "step": "Die Quelle gibt die Periode einer Masse an einer Feder. Der Ruck ist die Hälfte davon, solange das Rad so schnell ankommt, dass seine kleine Beschleunigung nach unten daneben nicht zählt."
+          },
+          "peak": {
+            "title": "Der grösste Zug im Ruck",
+            "setting": "Wie oben, die Bänder zusammen mit 10 kN/m; der grösste Zug während des Rucks.",
+            "reads": "In die Bänder geht nur die Energie des Fallens, ½Mv², nicht die der Drehung: Die läuft durch den Ruck weiter. Am tiefsten Punkt ziehen die Bänder mit dem Gewicht und dazu mit s·A.",
+            "why": "Prüft den Zug, den die Seite im Ruck zeigt: 31.14 N, über sechsmal das Gewicht von 4.90 N.",
+            "step": "Die erste Quelle gibt das Tempo v unten. Im Ruck schwingt das Rad an den Bändern um die Lage, in der sie sein Gewicht tragen; nach der zweiten steckt am tiefsten Punkt die Energie ½Mv² ganz in der Dehnung A über diese Lage hinaus: ½sA² = ½Mv²."
+          }
+        }
+      },
+      "symbols": {
+        "r_axle": "Radius der Achse",
+        "R_wheel": "Radius des Rads",
+        "L_band": "Länge der Bänder",
+        "T_pull": "Zug beider Bänder zusammen",
+        "omega_spin": "Drehrate des Rads",
+        "h_top": "höchster Punkt nach dem Ruck, über dem unteren Ende",
+        "dt_jerk": "Dauer des Rucks",
+        "s_band": "Steifigkeit beider Bänder zusammen",
+        "v_bottom": "Tempo des Rads, wenn die Bänder abgewickelt sind",
+        "F_band": "grösster Zug der Bänder",
+        "A_stretch": "Dehnung über die Lage hinaus, in der die Bänder das Gewicht tragen"
+      }
+    }
+  }
+}

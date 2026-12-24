@@ -1,0 +1,202 @@
+{
+  "experiments": {
+    "clutch": {
+      "at": {
+        "rig": "A rod hangs from an axle and can swing. Halfway down it carries a heavy disc on a bearing of its own. A lever clamps the disc to the rod or releases it again.",
+        "do": "Let the pendulum swing once with the disc free and once with it clamped, and compare how long a swing takes. Here two equal pendulums swing side by side, the left one's disc free, the right one's clamped.",
+        "question": "Both weigh the same and are built the same. Why does the clamped one fall behind – and what does the line on the free disc do while it swings along?"
+      },
+      "view_scene": "The two pendulums side by side, each with its disc and the disc's mark",
+      "view_chart": "The angles of the two pendulums over time",
+      "view_period": "The period by where the disc sits, free and clamped",
+      "view_drift": "The two pendulums from the same start until the free one is a whole swing ahead",
+      "play": {
+        "title": "Free or clamped",
+        "hint": "Both pendulums start together. The switches above the picture clamp a disc or release it, in mid-swing too. «Clutch acts» makes the lever wait for the lowest point or the next turning point.",
+        "side": {
+          "left": "left",
+          "right": "right"
+        },
+        "left_disc": "Left disc",
+        "right_disc": "Right disc",
+        "free": "free",
+        "clamped": "clamped",
+        "wait": "Clutch acts",
+        "wait_now": "at once",
+        "wait_bottom": "at the bottom",
+        "wait_turn": "at a turn",
+        "shape": "Disc",
+        "shape_disc": "solid",
+        "shape_ring": "wheel",
+        "radius": "Disc's radius",
+        "radius_hint": "The mass stays the same; it only spreads further out. The mark: 35 cm as on this page.",
+        "at": "Disc below the axle",
+        "at_hint": "Where the disc's centre sits on the 1 m rod. The marks: 50 cm as on this page, and the place where the clamped pendulum swings fastest.",
+        "disc_mass": "Disc's mass",
+        "disc_mass_hint": "The mark: 3 kg as on this page.",
+        "rod_mass": "Rod's mass",
+        "rod_mass_hint": "The marks: 0 kg, a rod without mass, and 0.5 kg as on this page.",
+        "start": "Let go at",
+        "start_hint": "How far out both pendulums start on a restart. The mark: 20° as on this page.",
+        "period_free": "Period free",
+        "period_clamped": "Period clamped",
+        "ratio": "Clamped over free",
+        "own": "Inertia from the disc's own turning",
+        "length_free": "Equivalent length free",
+        "length_clamped": "Equivalent length clamped",
+        "measured_left": "Measured left",
+        "measured_right": "Measured right",
+        "measured_note": "from the last turning points",
+        "after": "Thrown at the bottom",
+        "after_note": "the swing after, from the start's angle, clamping or releasing",
+        "heat": "Heat in the clutches",
+        "caption": "Left and right a pendulum each with its disc; the dark line is a mark on the disc, a filled dot at its centre means clamped. Beside them the two angles over the last 15 seconds.",
+        "label_free": "free",
+        "label_clamped": "clamped",
+        "label_free_waiting": "free · clamps soon",
+        "label_clamped_waiting": "clamped · releases soon",
+        "label_swing": "swing {{deg}}°",
+        "label_spin": "swing {{deg}}° · disc {{rpm}} rpm",
+        "status": {
+          "waiting": "The {{side}} clutch waits for its moment.",
+          "clamp": "The {{side}} disc is clamped: the swing kept {{pct}} % of its energy, the rest became heat in the clutch.",
+          "release": "The {{side}} disc is released and spins on at {{rpm}} rpm; the swing kept {{pct}} % of its energy.",
+          "both_free": "Both discs are free: the two pendulums keep in step as long as they swing as far.",
+          "both_clamped": "Both discs are clamped: the two pendulums keep in step as long as they swing as far.",
+          "start": "Both swing off. The {{side}} pendulum, with the free disc, comes back a little sooner each time.",
+          "ahead": "The {{side}} pendulum, with the free disc, is {{n}} swings ahead."
+        }
+      },
+      "chart": {
+        "axis_t": "time (s)",
+        "axis_angle": "angle (°)",
+        "left": "left",
+        "right": "right"
+      },
+      "trick": {
+        "axis_place": "disc below the axle, 5 cm to the rod's end",
+        "axis_period": "period (s)",
+        "free": "free",
+        "clamped": "clamped",
+        "caption": "Left, a small swing's period by where the disc sits on this page's rod, free and clamped, the dots at this page's place; dashed, where the clamped pendulum is fastest. Right, the two pendulums from the same start until the free one is a whole swing ahead (40 s at most); dashed the middle, where they swing against each other."
+      },
+      "sweet": {
+        "trick": "The free disc does not turn along. Nothing turns it about its own centre: gravity and the bearing both act there. So its line always points up, and the pendulum only carries it along, like a weight at a point. Clamped, the rod must turn the disc to and fro with every swing. That turning has to be driven too, but gravity pulls just as hard: the pendulum is more sluggish and swings more slowly.",
+        "numbers": "On this page the disc's own turning makes up 16.7 % of the clamped pendulum's inertia. It takes 1.603 s for a swing instead of 1.463 s, 9.6 % longer. After 8.4 s the two swing against each other; after 16.8 s the free one is a whole swing ahead: 11.5 swings against 10.5. The nearer the disc sits to the axle, the more its own turning counts: clamped, the pendulum swings fastest with the disc 26.8 cm below the axle, free with the disc at 16.7 cm."
+      },
+      "model": {
+        "intro": "The rod swings about its top end; the disc's centre sits d below the axle. How fast the pendulum swings depends on how sluggishly it turns, its moment of inertia, and on how hard gravity turns it back.",
+        "inertia": "Free, the disc counts only with its mass at its centre, like a point (the parallel axis theorem); clamped, its moment of inertia about its own axle is added: half of M·R² for a solid disc, the whole of it for a wheel whose mass sits in its rim.",
+        "inertia_numbers": "On this page: the rod 0.167 kg·m², the disc about its axle 0.184 kg·m², free together 0.917 kg·m², clamped 1.100 kg·m²; S = 1.75 kg·m.",
+        "motion": "Gravity turns the pendulum back towards the middle with all its masses times their distances below the axle, S. That is the same free and clamped, for clamping changes no weight and no centre of mass; only the moment of inertia I differs.",
+        "period": "The period: T₀ for small swings, longer by the factor 2K/π for larger ones, K the complete elliptic integral. The pendulum swings like a simple pendulum of the equivalent length I/S.",
+        "period_numbers": "On this page the equivalent length is 52.4 cm free and 62.9 cm clamped; small swings take 1.452 s and 1.591 s, swings of 20° 1.463 s and 1.603 s. At 90° a swing takes 18 % longer than a small one, free and clamped alike.",
+        "point": "With a rod without mass, the free pendulum is exactly a simple pendulum of 50 cm: 1.430 s at 20°, 1.419 s for small swings. With the free disc at the end of the 0.5 kg rod the equivalent length is 0.974 m. A wheel with its mass in its rim, on a rod without mass, takes 1.221 times as long clamped as free.",
+        "free_intro": "Why does the free disc not turn? Only gravity and the bearing's push act on it, both at its centre. Neither turns it about that centre.",
+        "free": "With no torque about its centre the free disc keeps its own angular momentum: what was still stays still; what turned turns on just as fast.",
+        "clutch_intro": "When the clutch closes in mid-swing, it is quick: clutch and disc push on each other equally hard, and the axle has no lever about itself. So the angular momentum about the axle is kept, as in a perfectly inelastic collision.",
+        "clutch": "Before, rod and disc turn at different rates; after, together. The kinetic energy that goes missing becomes heat Q in the clutch, the more the more differently the two turned. On release nothing changes at that moment: the disc spins on with its momentum and takes its energy of turning with it.",
+        "bottom": "Thrown at the lowest point, the swing keeps the share I_f/I_k of 1 − cos A, clamping as well as releasing; at a turning point, where nothing turns, throwing costs nothing.",
+        "bottom_numbers": "On this page the swing keeps 83.3 % and goes out 18.24° instead of 20° afterwards. Clamping turns 0.173 J of the 1.035 J into heat in the clutch; on release the disc spins on at 13.1 rpm, without friction for ever.",
+        "fastest_intro": "Where on the rod should the disc sit for the pendulum to swing fastest? Far down the long path counts; near the axle the inertia, against which gravity hardly has a lever any more.",
+        "fastest": "Where the equivalent length I/S is least follows from its derivative by d; free, I_s drops out.",
+        "fastest_numbers": "On this page the clamped pendulum swings fastest with the disc 26.8 cm below the axle, the free one at 16.7 cm, where the rod decides. At 5 cm the clamped one takes 1.43 times as long as the free one, at the rod's end only 1.029 times.",
+        "measured": "Measured: Estupiñán, Pico and Ortiz clamped a disc of 1.611 kg and 5 cm radius to a bar of 1 m and 1.333 kg and timed ten swings three times at each place. With the disc 95 cm below the axle they measured 1.880 s a swing; the model gives 1.867 s, 0.7 % less. Their small disc carries hardly any turning of its own: free, their pendulum would be only 0.05 % faster."
+      },
+      "computed": {
+        "system": "The model as a first-order system for each of the two pendulums: the rod's angle, its angular velocity and the angle of the mark on the disc, with the disc's own rate, which changes only when the clutch is thrown.",
+        "equations": "Between the throws the equation of motion as two first-order equations, with I_k or I_f; the mark turns with the rod while clamped, at its own steady rate while free.",
+        "solved": "Solved by the classical Runge–Kutta method every millisecond, in the browser as on the server. Where the clutch waits for the lowest point or a turning point, the computation finds that moment within the step by 40 halvings and throws it there; it finds every turning point the same way, and the measured periods come from them.",
+        "left_out": "Left out: friction in the axle and in the disc's bearing (a real bearing slowly drags the disc along) and the air; a clutch that slips as it engages (here it locks at once); the disc's thickness and the mass of its axle; a rod that bends."
+      },
+      "symbols": {
+        "I": "moment of inertia about the axle, free and clamped",
+        "rod": "the rod's mass and length",
+        "disc": "the disc's mass and radius",
+        "d": "the disc's centre below the axle",
+        "kappa": "shape factor: ½ for a solid disc, 1 for a wheel with its mass in its rim",
+        "theta": "the rod's angle from the vertical",
+        "I_now": "moment of inertia as the clutch stands",
+        "S": "the masses times their distances below the axle",
+        "g": "acceleration of gravity",
+        "T": "period at amplitude A and for small swings",
+        "A": "amplitude",
+        "K": "complete elliptic integral of the first kind",
+        "lr": "equivalent length",
+        "Omega": "the disc's own rate of turning",
+        "Is": "the disc's moment of inertia about its own axle",
+        "omega12": "the rod's angular velocity before and after clamping",
+        "Q": "heat in the clutch",
+        "A12": "amplitude before and after the throw",
+        "omega": "the rod's angular velocity",
+        "phi": "the mark's angle, clamped and free",
+        "IS": "moment of inertia, and masses times distances"
+      }
+    },
+    "checks": {
+      "cases": {
+        "clutch": {
+          "point": {
+            "title": "Free on a rod without mass: a simple pendulum, 1.4296 s",
+            "setting": "This page's disc 50 cm below the axle, free, on a rod without mass; let go at 20°.",
+            "reads": "Wikipedia: the simple pendulum is the special case where all the mass is located at the bob swinging at a distance ℓ from the pivot; then ω₀² = g/ℓ. For large amplitudes T = 4K(sin²(θ_max/2))·√(I_O/(m·g·r⊕)). The University of Maryland on the wheel free to rotate: because the wheel does not rotate, this pendulum is equivalent to one with the wheel's mass at the radius L.",
+            "why": "Checks the period the page measures between its turning points against the simple pendulum of 50 cm: 4·K(sin 10°)·√(0.5 m/g) = 1.4296 s."
+          },
+          "heavy": {
+            "title": "Free at the end of a heavy rod: 0.974 m, 1.9957 s",
+            "setting": "This page's disc free at the end of the 1 m rod of 0.5 kg; let go at 20°.",
+            "reads": "Wikipedia: a heavy simple pendulum, a homogeneous rod of mass m_rod and length ℓ swinging from its end with a bob m_bob at the other end, has the equivalent length ℓ·(1 + m_rod/(3·m_bob))/(1 + m_rod/(2·m_bob)).",
+            "why": "Checks that the free disc counts as a point: (1 + 0.5/9)/(1 + 0.5/6) m = 0.9744 m, 1.9957 s at 20°."
+          },
+          "clamped": {
+            "title": "Clamped: a compound pendulum, 1.6032 s",
+            "setting": "This page's pendulum with the disc clamped: the rod 1 m and 0.5 kg, the disc 3 kg of 35 cm radius, its centre 50 cm below the axle; let go at 20°.",
+            "reads": "Wikipedia builds the moment of inertia of a pendulum of a thin rod and a thin disc from their moments about their centres of mass, ml²/12 and ½mR², shifted to the pivot by the parallel axis theorem: I_P = I_C,rod + M_rod·(L/2)² + I_C,disc + M_disc·(L + R)². The compound pendulum's period is T = 4K(sin²(θ_max/2))·√(I_O/(m·g·r⊕)), m the whole mass, r⊕ the distance of its centre.",
+            "why": "Checks the page's clamped period against Wikipedia's sum with the disc's centre at 50 cm in place of L + R: 1/24 + 1/8 + 0.18375 + 0.75 = 1.10042 kg·m² over 1.75 kg·m gives 0.6288 m, 1.6032 s at 20°."
+          },
+          "wheel": {
+            "title": "A wheel, tied down and free: 1.2207 times as long",
+            "setting": "In place of the disc a wheel with its mass in its rim, 35 cm radius, 50 cm below the axle, on a rod without mass; left free, right clamped, let go at 20°.",
+            "reads": "University of Maryland, a lecture demonstration with a bicycle wheel on a pendulum: if the wheel's mass is much greater than the pendulum's, its moment of inertia is mL² + mr² tied down and mL² free to rotate; free, it is equivalent to a pendulum with the wheel's mass at the radius L. Wikipedia: a thin loop has the moment of inertia mr² about its axis.",
+            "why": "Checks the ratio of the two periods the page measures against √((0.25 + 0.1225)/0.25) = 1.2207; both swing 20°, so the large swing's factor drops out."
+          },
+          "bottom": {
+            "title": "Clamped at the lowest point: 18.238° instead of 20°",
+            "setting": "This page's pendulum, the left disc free; the clutch acts at the bottom, and the left lever is moved as the pendulum is let go.",
+            "reads": "Wikipedia: angular momentum is conserved if there is no external torque; the internal torques cancel. The spin angular momentum is the one about the centre of mass, the orbital one about a chosen centre of rotation, the total their sum. In a perfectly inelastic collision the bodies stick together: m_a·u_a + m_b·u_b = (m_a + m_b)·v.",
+            "why": "Checks the first turning point after clamping against the angular momentum kept: 1 − cos 20° = 0.060307 times I_f/I_k = 0.91667/1.10042 = 0.83302 gives 0.050237, so 18.238°.",
+            "step": "At the lowest point the free disc does not turn, its own angular momentum is naught; the angular momentum about the axle is I_f·θ̇. Clamped, both turn together: I_k·θ̇′ = I_f·θ̇. The energy after, ½·I_k·θ̇′² = (I_f/I_k)·½·I_f·θ̇², lifts the pendulum to its turning point: 1 − cos A′ = (I_f/I_k)·(1 − cos A)."
+          },
+          "bar": {
+            "title": "A bar with a disc in the lab: 1.867 s against a measured 1.880 s",
+            "setting": "Estupiñán, Pico and Ortiz's pendulum: the bar 1 m and 1.333 kg, the disc 1.611 kg of 5 cm radius, 95 cm below the axle, clamped; let go at 5°.",
+            "reads": "Estupiñán, Pico and Ortiz built a physical pendulum of a bar and a disc that can be moved along it, with I = ⅓·m_b·L² + m_d·L_y² + ½·m_d·R², and timed ten oscillations three times: at 0.95 m 18.84, 18.76 and 18.80 s, a period of 1.88 s.",
+            "why": "Checks the page's computation against a measurement: 1.867 s, 0.7 % shorter than measured. 2 % is allowed: their three timings at one place spread by up to 3.4 %, and their own fit gives g 2.85 % low, 1.4 % on a period."
+          }
+        }
+      },
+      "symbols": {
+        "clutch_T": "period",
+        "clutch_A": "amplitude as let go",
+        "clutch_d": "the disc's centre below the axle",
+        "clutch_leq": "equivalent length",
+        "clutch_l": "the rod's length",
+        "clutch_masses": "the rod's and the disc's mass",
+        "clutch_IP": "moment of inertia about the axle",
+        "clutch_rod": "the rod's mass and length",
+        "clutch_disc": "the disc's mass and radius",
+        "clutch_Tkf": "period clamped and free",
+        "clutch_mwheel": "the wheel's mass",
+        "clutch_L": "the wheel's centre below the axle",
+        "clutch_r": "the wheel's radius",
+        "clutch_Ifk": "moment of inertia free and clamped",
+        "clutch_w12": "angular velocity before and after clamping",
+        "clutch_A12": "amplitude before and after clamping",
+        "clutch_t": "times for ten swings",
+        "clutch_mbd": "the bar's and the disc's mass",
+        "clutch_lengths": "the bar's length, the disc's place and radius",
+        "clutch_I": "moment of inertia about the axle"
+      }
+    }
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "padlock": {
+      "at": {
+        "lock": "Anna distribue des cadenas ouverts. Qui veut lui envoyer quelque chose le met dans une boîte et ferme son cadenas. Personne n’a besoin de clé pour cela, et celui qui l’a fermé ne peut plus l’ouvrir. Seule Anna a la clé.",
+        "play": "Ici, le cadenas est un calcul et ce qu’il garde est un nombre. Tout le monde connaît le calcul. Fermez le cadenas, puis essayez la clé secrète et la clé publique. Plus bas, un cambrioleur tente d’ouvrir le cadenas par le calcul.",
+        "small": "Les vrais cadenas de ce genre ont des nombres de plusieurs centaines de chiffres et d’autres précautions. Les nombres d’ici sont assez petits pour suivre le calcul : une démonstration, pas pour de vrais secrets."
+      },
+      "view_lock": "Un cadenas avec un nombre dedans ; à gauche ce que tous voient, à droite ce que seule Anna sait",
+      "view_burglar": "Le cambrioleur divise le nombre n par un nombre après l’autre, jusqu’à la racine de n",
+      "view_round": "Les puissances de 2 modulo 143 : un fouillis qui recommence après 60 pas",
+      "scene": {
+        "everyone": "vu de tous",
+        "owner": "connu d’Anna seule",
+        "rest": "n ÷ {{divisor}} : reste {{rest}}",
+        "exponent": "exposant k de 2ᵏ mod 143"
+      },
+      "play": {
+        "title": "Fermer, puis ouvrir",
+        "hint": "Choisissez un nombre, fermez le cadenas, puis tournez la clé choisie. Deux autres nombres premiers donnent un autre cadenas.",
+        "shut": "Fermer",
+        "turn": "Ouvrir",
+        "key": "Clé",
+        "keys": {
+          "secret": "secrète : d",
+          "public": "publique : e"
+        },
+        "caption": "Le nombre dans le cadenas : d’abord m, puis c une fois fermé. À gauche, ce que tous peuvent voir, à droite ce que seule Anna sait.",
+        "steps_shut": "Fermer, pas à pas : à la puissance {{e}}, toujours le seul reste de la division par {{n}}",
+        "steps_open": "Ouvrir : à la puissance {{d}}, de nouveau le seul reste de la division par {{n}}",
+        "m": "Nombre dans le cadenas, m",
+        "m_hint": "Ce que l’on enferme : un nombre entier inférieur à n. Un texte aussi est d’abord changé en nombres.",
+        "p": "Nombre premier p",
+        "q": "Nombre premier q",
+        "prime_hint": "Secret. Le curseur saute d’un nombre premier à l’autre ; les deux doivent être différents.",
+        "status": {
+          "open": "Le cadenas est ouvert, avec {{m}} dedans.",
+          "locked": "Fermé : {{m}} est devenu {{c}}. Tout le monde peut voir {{c}}.",
+          "same": "Fermé, et pourtant on lit de nouveau {{m}} : ce cadenas laisse certains nombres tels quels.",
+          "opened": "La clé {{d}} d’Anna change {{c}} de nouveau en {{result}} : le cadenas est ouvert.",
+          "wrong": "La clé publique {{e}} change {{c}} en {{result}}, pas en {{m}}. Ce qui ferme n’ouvre pas.",
+          "lucky": "Hasard : avec {{m}}, même la clé publique {{e}} ramène ici au départ. Avec la plupart des nombres, non.",
+          "alike": "Nombres premiers mal choisis : ici la clé secrète est {{d}}, donc la clé publique. N’importe qui peut ouvrir ce cadenas."
+        },
+        "n_tile": "n, public",
+        "c_tile": "c, le nombre enfermé",
+        "period_tile": "λ, secret",
+        "d_tile": "d, la clé secrète"
+      },
+      "race": {
+        "title": "Le cambrioleur divise",
+        "hint": "Il ne connaît que n et cherche p et q. Il divise par 2, par 3, par 5 et ainsi de suite, jusqu’à ce que cela tombe juste. Laissez-le travailler, puis donnez plus de chiffres au cadenas.",
+        "caption": "Le trajet va jusqu’à la racine de n : le plus petit nombre premier doit venir avant. Ici les deux sont presque égaux, il ne vient donc qu’à la toute fin.",
+        "digits": "Chiffres de n",
+        "digits_hint": "Deux chiffres de plus, et la division dure environ dix fois plus longtemps.",
+        "ready": "Un cadenas à {{digits}} chiffres. Le cambrioleur n’a pas encore commencé.",
+        "busy": "{{divisions}} divisions, et aucune n’est encore tombée juste.",
+        "found": "Après {{divisions}} divisions, {{seconds}} s à un million par seconde, il a {{p}} et {{q}}. Il en tire, comme Anna, la clé {{d}}. Avec elle, il lui suffit à elle de {{steps}} étapes.",
+        "divisions": "Divisions jusqu’ici",
+        "steps": "Étapes d’Anna"
+      },
+      "long": {
+        "title": "Et avec des centaines de chiffres ?",
+        "hint": "Des cadenas aussi longs ne s’ouvrent plus ici par le calcul, on ne peut qu’estimer. Allongez le nombre n et comparez le travail d’Anna à celui du cambrioleur.",
+        "caption": "Chaque repère plus haut représente beaucoup de zéros en plus. La ligne d’Anna reste presque au sol ; celle de la division monte à chaque chiffre.",
+        "length": "Longueur de n en chiffres",
+        "length_hint": "Un nombre de 2048 bits, une longueur courante, a 617 chiffres.",
+        "by_dividing": "cambrioleur, en divisant",
+        "by_1978": "cambrioleur, meilleure méthode de 1978",
+        "by_owner": "Anna, au plus",
+        "axis_steps": "étapes de calcul",
+        "axis_digits": "chiffres de n",
+        "status": "Avec la meilleure méthode que les inventeurs connaissaient en 1978, il faudrait au cambrioleur {{time}}, à une étape par microseconde.",
+        "years": "{{value}} ans",
+        "days": "{{value}} jours",
+        "hours": "{{value}} heures",
+        "broken": "Il en est allé autrement : un nombre de {{digits}} chiffres du concours public a été décomposé en {{year}}, avec de meilleures méthodes et beaucoup d’ordinateurs.",
+        "whole": "Des nombres aussi longs du concours public, personne n’en avait décomposé jusqu’en décembre 2026.",
+        "owner_most": "Étapes d’Anna, au plus",
+        "paper_steps": "Étapes, méthode de 1978",
+        "divisions": "Divisions"
+      },
+      "model": {
+        "intro": "Ce cadenas a été présenté en 1977 par Ronald Rivest, Adi Shamir et Leonard Adleman ; on l’appelle RSA d’après eux. Au service de renseignement britannique GCHQ, Clifford Cocks avait décrit quelque chose de semblable en 1973, ce que l’on n’a su qu’en 1997. On calcule avec des restes : après chaque étape, seul compte ce qui reste de la division par n.",
+        "lock": "Anna choisit deux nombres premiers p et q et ne donne à tous que leur produit n et le nombre e, ici toujours 17. Fermer signifie : calculer m à la puissance e et prendre le reste de la division par n. Avec 61 · 53 = 3233, 65 devient ainsi 2790.",
+        "key": "Qui connaît p et q connaît aussi λ, le plus petit commun multiple de p − 1 et q − 1. Anna cherche le d pour lequel e · d vaut un de plus qu’un multiple de λ. Avec 61 et 53, λ = 780 et d = 413, car 17 · 413 = 7021 = 9 · 780 + 1.",
+        "open": "Un théorème d’Euler et de Fermat dit : tous les λ pas, les restes des puissances redeviennent les mêmes. À la puissance e puis à la puissance d, c’est en tout à la puissance e · d, soit un pas au-delà de tours complets : on retrouve m.",
+        "safe": "Tout le monde connaît n, et p et q sont dedans. Qui décompose n a la clé. Que décomposer de grands nombres soit difficile, personne ne l’a démontré ; simplement, aucune voie rapide n’a été publiée pour les ordinateurs ordinaires. Savoir s’il existe un chemin sans décomposer reste ouvert aussi.",
+        "quantum": "Un ordinateur quantique assez grand et assez fiable pourrait décomposer n rapidement, par la méthode de Peter Shor de 1994 ; jusqu’en 2026, cela n’a réussi qu’avec de petits nombres.",
+        "to_caesar": "Un cadenas où la même clé ferme et ouvre :",
+        "to_keys": "Comment deux personnes conviennent de la même clé pendant que tous écoutent :",
+        "to_primes": "D’où viennent les nombres premiers :"
+      },
+      "computed": {
+        "steps": "Élever un nombre à la puissance 413 ne demande pas 412 multiplications. Il suffit d’élever au carré encore et encore et de multiplier une fois de plus par endroits : au plus deux étapes par chiffre binaire de l’exposant. Avec le cadenas 3233, il faut 5 étapes pour fermer et 13 pour ouvrir.",
+        "squares": "17 s’écrit 10001 en binaire : quatre fois au carré, puis une fois par m. Après chaque étape, on divise par n et on ne garde que le reste, si bien que les nombres ne deviennent jamais longs. La clé d se trouve par l’algorithme d’Euclide.",
+        "divide": "Voici le nombre de divisions du cambrioleur de cette page : par 2, puis par chaque nombre impair jusqu’à p. Si p et q sont presque égaux, c’est environ la moitié de la racine de n. Avec 12 chiffres, cela fait 499 990, avec 15 chiffres 15,8 millions.",
+        "paper": "Voici le nombre d’étapes que Rivest, Shamir et Adleman estimaient en 1978 pour la meilleure méthode qu’ils connaissaient, celle de Richard Schroeppel. Pour 100 chiffres ils donnaient 74 ans, pour 200 chiffres 3,8 milliards d’années. En 2005, un nombre de 200 chiffres a été décomposé, en 2026 un de 270 : les méthodes et les ordinateurs se sont améliorés. C’est pourquoi les cadenas s’allongent sans cesse.",
+        "bad": "Les petits cadenas ont des faiblesses. Avec le cadenas 3233, 25 des 3233 nombres restent tels quels à la fermeture, par exemple 0 et 1. Et pour 15 des 210 paires de nombres premiers de cette page, comme 13 et 37, la clé secrète est elle aussi 17. Deux nombres premiers presque égaux ne résistent le plus longtemps qu'aux simples divisions : une autre méthode ancienne, celle de Fermat, les trouve aussitôt. Dans les vrais cadenas, p et q ne doivent donc pas être trop proches.",
+        "left_out": "Ne sont pas compris : le remplissage du message par du hasard, sans lequel le calcul nu n’est pas sûr ; les signatures, pour lesquelles Anna utilise d’abord sa clé ; la recherche de grands nombres premiers ; et les meilleures méthodes de décomposition. Le cadenas est une image, le calcul est l’original."
+      },
+      "sweet": {
+        "easy": "L’astuce est un calcul facile dans un sens et difficile dans l’autre. Multiplier deux nombres premiers va vite. Retrouver les deux à partir du résultat prend longtemps s’ils sont grands.",
+        "round": "Mais pourquoi la clé va-t-elle ? Si l’on multiplie sans cesse un nombre par lui-même en ne gardant que le reste, les restes semblent sauter en désordre. Pourtant, après un nombre fixe de pas, tout recommence. Avec le petit cadenas 11 · 13 = 143, c’est 60.",
+        "rest": "Fermer avance de 17 pas et s’arrête en plein fouillis, à 84. La clé d’Anna est 53, car 17 · 53 = 901 = 15 · 60 + 1 : quinze tours complets et un pas, et c’est le 2 du départ.",
+        "secret": "Pour calculer d, il faut savoir combien dure un tour. p et q le révèlent aussitôt, n seul uniquement quand quelqu’un le décompose. C’est pourquoi n, e et le nombre enfermé peuvent figurer au tableau."
+      },
+      "trick": {
+        "caption": "Le reste de 2ᵏ dans la division par 143. Cerclé et en tirets : le 2 à k = 1, 61 et 121. Cerclé à k = 17 : le nombre enfermé, 84."
+      },
+      "symbols": {
+        "pq": "deux nombres premiers différents, secrets",
+        "n": "leur produit, public",
+        "m": "le nombre que l’on enferme, inférieur à n",
+        "e": "l’exposant public, ici 17",
+        "c": "le nombre enfermé, public",
+        "mod": "le reste de la division par le nombre qui suit",
+        "lambda": "après autant de pas, les restes des puissances recommencent, secret",
+        "lcm": "plus petit commun multiple",
+        "d": "la clé secrète",
+        "k": "un nombre entier : les tours complets",
+        "T": "divisions jusqu’à ce que l’une tombe juste",
+        "p_small": "le plus petit des deux nombres premiers",
+        "S": "étapes de calcul",
+        "ln": "logarithme naturel"
+      }
+    },
+    "checks": {
+      "cases": {
+        "padlock": {
+          "locked": {
+            "title": "65 devient 2790",
+            "setting": "p = 61, q = 53, avec 65 dans le cadenas.",
+            "reads": "Le nombre enfermé dans l’exemple de Wikipédia en anglais.",
+            "why": "Vérifie la fermeture : 65 à la puissance 17, le reste de la division par 3233."
+          },
+          "secret": {
+            "title": "La clé secrète 413",
+            "setting": "p = 61, q = 53, avec 65 dans le cadenas.",
+            "reads": "La clé d du même exemple.",
+            "why": "Vérifie λ = 780 et l’algorithme d’Euclide. 17 · 413 laisse le reste 1 dans la division par 780."
+          },
+          "greek": {
+            "title": "L’exemple de 1978 : 948",
+            "setting": "p = 47, q = 59, avec 920 dans le cadenas.",
+            "reads": "Le premier bloc de « ITS ALL GREEK TO ME » dans l’article de Rivest, Shamir et Adleman.",
+            "why": "Compare le cadenas à l’exemple de ses inventeurs. 09 vaut I, 20 vaut T."
+          },
+          "burglar": {
+            "title": "499 990 divisions",
+            "setting": "Le cambrioleur devant un cadenas à 12 chiffres.",
+            "reads": "Combien de fois il divise jusqu’à ce que cela tombe juste.",
+            "why": "Vérifie la formule de la page en faisant et en comptant vraiment chaque division.",
+            "step": "n = 999 962 000 357 est divisé par 2, puis par 3, 5, 7 et chaque nombre impair suivant. À 999 979, cela tombe juste. Cela fait 1 + (999 979 − 1)/2 = 499 990 divisions."
+          },
+          "owner": {
+            "title": "Le travail d’Anna : au plus 1328 étapes",
+            "setting": "Un cadenas à 200 chiffres.",
+            "reads": "Combien d’étapes il faut au plus à Anna pour ouvrir.",
+            "why": "Vérifie la borne de l’article de 1978 : deux fois le logarithme binaire de l’exposant.",
+            "step": "La clé d est plus petite que n, donc que 10²⁰⁰. Son logarithme binaire est 200 · 3,3219 = 664,4, le double 1328,8 ; en étapes entières, au plus 1328."
+          },
+          "table": {
+            "title": "74 ans pour 100 chiffres",
+            "setting": "Un cadenas à 100 chiffres.",
+            "reads": "La durée du tableau de l’article de 1978, à une étape par microseconde.",
+            "why": "Vérifie la formule de la meilleure méthode d’alors. Le tableau est arrondi à deux chiffres ; la formule donne 74,2 ans."
+          }
+        }
+      },
+      "symbols": {
+        "padlock_c": "le nombre enfermé",
+        "padlock_d": "la clé secrète",
+        "padlock_T": "divisions jusqu’à ce que l’une tombe juste",
+        "padlock_p": "le plus petit des deux nombres premiers",
+        "padlock_N": "étapes d’Anna, au plus",
+        "padlock_t": "durée en années",
+        "padlock_n": "le cadenas, ici 10¹⁰⁰",
+        "padlock_a": "microsecondes dans une année : 3,156 · 10¹³"
+      }
+    }
+  }
+}

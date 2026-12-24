@@ -1,0 +1,169 @@
+{
+  "experiments": {
+    "shielding": {
+      "at": {
+        "sources": "Une source radioactive émet un rayonnement, un compteur claque à chaque impact. Entre les deux, on place des plaques. Il y a trois sortes à essayer : les particules alpha (noyaux d’hélium), les particules bêta (électrons rapides) et les rayons gamma (lumière de très haute énergie).",
+        "plates": "Avec la première sorte, le compteur se tait derrière une seule feuille de papier. La deuxième demande quelques millimètres d’aluminium. Avec la troisième, il claque encore derrière une plaque de plomb, seulement moins souvent.",
+        "you": "Ici, les trois volent côte à côte vers la même plaque : alpha de l’américium 241, bêta de l’yttrium 90, gamma du césium 137. Vous choisissez la matière de la plaque et son épaisseur."
+      },
+      "view_scene": "Des rayons alpha, bêta et gamma arrivent de la gauche sur la même plaque ; à droite, un compteur pour chacun compte ce qui passe",
+      "view_share": "Ce qui passe d’alpha, de bêta et de gamma selon l’épaisseur de la plaque",
+      "view_reach": "L’épaisseur où finissent alpha et bêta et celle qui réduit gamma de moitié, dans six matières",
+      "rays": {
+        "alpha": "Alpha",
+        "beta": "Bêta",
+        "gamma": "Gamma"
+      },
+      "materials": {
+        "air": "Air",
+        "paper": "Papier",
+        "water": "Eau",
+        "aluminium": "Aluminium",
+        "concrete": "Béton",
+        "lead": "Plomb"
+      },
+      "scene": {
+        "sent": "envoyés de chaque sorte :",
+        "through": "passés"
+      },
+      "chart": {
+        "axis": "épaisseur en mm",
+        "caption": "Ce qui passe, dans le modèle, à travers une plaque de la matière choisie, selon son épaisseur. Chaque nombre de l’échelle est dix fois plus épais que le précédent. En tirets : votre plaque ; les points dessus sont les parts comptées jusqu’ici."
+      },
+      "reach": {
+        "alpha": "α finit",
+        "beta": "β finit",
+        "gamma": "γ, la moitié",
+        "caption": "L’épaisseur après laquelle alpha et bêta finissent dans le modèle (points pleins) et celle qui réduit gamma de moitié (anneaux). D’un trait au suivant, c’est cent fois plus épais."
+      },
+      "play": {
+        "title": "Mettre une plaque sur le chemin",
+        "hint": "Commencez par la feuille de papier. Épaississez ensuite la plaque, ou prenez une autre matière : arrivez-vous à mettre les trois à zéro ?",
+        "burst": "{{count}} de plus",
+        "clear": "Effacer le comptage",
+        "caption": "La plaque est toujours dessinée de la même largeur ; son épaisseur est écrite dessous. Un point reste là où un rayon finit, à l’échelle de la plaque. Ici, tous volent à la même vitesse.",
+        "material": "La plaque est en",
+        "thickness": "Épaisseur de la plaque",
+        "thickness_hint": "D’un centième de millimètre à un mètre. Une feuille de papier de bureau fait environ 0,1 mm d’épaisseur.",
+        "sound_hint": "Un claquement quand quelque chose passe ; plusieurs à la fois n’en font qu’un.",
+        "alpha_end": "Alpha finit après",
+        "beta_end": "Bêta finit après",
+        "gamma_half": "Gamma est réduit de moitié tous les",
+        "halvings": "Réductions de moitié dans cette plaque",
+        "one_in": "De gamma, il en passe un sur",
+        "rare": "moins d’un sur un million",
+        "mass": "Masse de la plaque",
+        "status": {
+          "plate": "{{material}}, {{thickness}}",
+          "percent": "{{value}} %",
+          "over": "plus de {{value}} %",
+          "under": "moins de {{value}} %",
+          "all": "{{plate}} : les trois passent, alpha en entier, bêta en moyenne à {{beta}} et gamma à {{gamma}}.",
+          "alpha": "{{plate}} : alpha reste dedans. Bêta passe en moyenne à {{beta}}, gamma à {{gamma}}.",
+          "both": "{{plate}} : alpha et bêta restent dedans. Gamma passe en moyenne à {{gamma}}."
+        }
+      },
+      "model": {
+        "intro": "Les trois apportent beaucoup d’énergie : alpha ici 5,49 MeV, bêta jusqu’à 2,28 MeV, gamma 0,66 MeV. Un MeV, un mégaélectronvolt, est ce que gagne une charge élémentaire en parcourant un million de volts. Ce sont les atomes sur leur chemin qui les arrêtent. L’épaisseur d’une plaque compte donc moins que sa masse.",
+        "mass": "La masse qui se trouve sur le chemin par centimètre carré : masse volumique fois épaisseur. Pour une feuille de papier de bureau, c’est 0,008 g/cm² ; pour 5 mm de plomb, 5,7 g/cm².",
+        "alpha": "Une particule alpha est chargée et lourde. Elle bouscule un électron après l’autre, perd chaque fois un peu d’énergie et continue presque tout droit jusqu’à l’avoir épuisée. Toutes finissent donc après presque la même distance. Des tables de l’institut américain de normalisation NIST, on tire 41 mm d’air, 0,043 mm d’eau ou 0,024 mm d’aluminium. Pour le papier, le modèle donne 0,055 mm : un peu plus d’une demi-feuille.",
+        "beta": "Les particules bêta sont chargées aussi, mais plus de sept mille fois plus légères que les alpha. Elles sont ballottées de côté et d’autre et partent avec des énergies très différentes. Elles diminuent donc dès le début, de façon à peu près exponentielle. À la portée R des plus rapides, le modèle fait finir les dernières.",
+        "beta_numbers": "Dans l’aluminium, il en reste dans le modèle la moitié après chaque tranche de 0,51 mm, et après 4,1 mm c’est fini ; quatre sur mille vont jusque-là. Combien il y en a vraiment dépend aussi de la disposition de la source, de la plaque et du compteur : quatre valeurs mesurées pour l’aluminium s’écartent de leur moyenne jusqu’à 28 %. En freinant, les bêta produisent en outre des rayons X, dans le plomb environ six fois plus que dans l’aluminium selon une règle approchée. Le modèle les laisse de côté.",
+        "gamma": "Un quantum gamma, une seule particule de lumière, n’est pas chargé. Il vole sans être gêné jusqu’à ce qu’un seul choc l’absorbe ou le dévie. La probabilité en est la même sur chaque centimètre. Après chaque couche de demi-atténuation, il en reste donc en moyenne la moitié, et la courbe n’atteint jamais zéro.",
+        "gamma_numbers": "Pour les rayons gamma du césium 137, c’est 5,5 mm de plomb, 3,8 cm de béton ou 8,1 cm d’eau. Une mesure de 2016 a trouvé 5,6 mm de plomb et 3,8 cm de béton. Dix couches de ce genre en laissent passer un sur 1024, vingt environ un sur un million.",
+        "weight": "Comptées en masse, les matières sont proches : pour réduire de moitié, il faut 6,2 g de plomb par centimètre carré, et de 8,1 à 9,3 g des cinq autres. À cette énergie, le plomb protège surtout parce qu’il est très dense.",
+        "distance": "La distance aide même sans plaque. Une petite source répartit son rayonnement sur une sphère toujours plus grande : au double de la distance, un quart sur la même surface.",
+        "distance_numbers": "De 10 cm à 1 m, il reste un centième. Avec du plomb, il en faudrait dans le modèle 3,7 cm pour le césium 137. L’agence américaine de l’environnement EPA nomme trois principes de la radioprotection : le temps, la distance et l’écran."
+      },
+      "computed": {
+        "tables": "Pour alpha et gamma, la page lit des tables du NIST. Elle compose le papier d’hydrogène, de carbone et d’oxygène ; pour alpha, elle prend le béton comme du quartz. La portée des bêta est la formule de Katz et Penfold (1952) pour l’aluminium. Le modèle la prend comme une masse pour les six matières ; dans le plomb, elle est sans doute plus courte : une formule de la NASA y donne 0,64 au lieu de 1,10 g/cm². La vitesse à laquelle les bêta diminuent suit une règle approchée d’après Thümmel.",
+        "random": "Pour chaque quantum gamma, la page tire d’un nombre aléatoire u jusqu’où il va. Pour les bêta, k fois la masse volumique remplace μ, et aucune ne va plus loin que R.",
+        "scatter": "Le comptage oscille donc autour de la courbe, comme celui d’un vrai compteur. Derrière 5 mm de plomb, le modèle attend 532 quanta gamma sur 1000, et dans environ deux cas sur trois le nombre se trouve entre 517 et 548. Les mille premiers de cette page donnent 554.",
+        "left_out": "Laissés de côté : l’air entre source, plaque et compteur, qui arrête à lui seul les alpha après 4 cm ; le fait que des alpha de même énergie ne vont pas toutes exactement aussi loin ; les quanta gamma qui sont seulement déviés et arrivent quand même au compteur, si bien qu’il en arrive plus qu’ici derrière des plaques épaisses ; le reste du rayonnement des trois substances ; et le rayonnement naturel, qui fait claquer un compteur même sans source."
+      },
+      "sweet": {
+        "trick": "Les particules alpha et bêta sont chargées. Elles cèdent leur énergie en beaucoup de petits chocs aux atomes sur leur chemin. Une fois l’énergie épuisée, c’est fini : il existe une épaisseur qui suffit. Pour alpha, c’est moins d’une feuille de papier ; pour ces bêta, environ quatre millimètres d’aluminium.",
+        "gamma": "Les rayons gamma sont de la lumière. Un quantum ne perd rien en route jusqu’à ce qu’un seul choc le retire du faisceau, et c’est le hasard qui décide où. Il n’y a donc pas d’épaisseur qui suffise, seulement une qui réduit de moitié : environ 5,5 mm de plomb pour le césium 137. Encore autant, et il reste un quart. Si le compteur affiche zéro derrière une plaque épaisse, cela veut seulement dire que, de si peu de rayons, aucun n’est passé.",
+        "detector": "Certains détecteurs de fumée contiennent un peu d’américium 241. Ses particules alpha rendent l’air d’une chambre conducteur, et la fumée perturbe le courant et déclenche ainsi l’alarme. Elles ne sortent pas : selon l’EPA, l’enveloppe de feuille métallique et de céramique y suffit."
+      },
+      "symbols": {
+        "sigma": "masse de la plaque par surface",
+        "rho": "masse volumique de la matière",
+        "x": "épaisseur de la plaque",
+        "N": "particules bêta qui passent",
+        "N0": "rayons qui arrivent sur la plaque",
+        "k": "vitesse à laquelle les bêta diminuent, 5,06 cm²/g dans l’aluminium",
+        "R": "portée des bêta les plus rapides, 1,10 g/cm²",
+        "E": "plus grande énergie des bêta, en nombre de MeV",
+        "Nx": "quanta gamma qui passent",
+        "mu": "coefficient d’atténuation : nombre moyen de chocs par centimètre",
+        "half": "couche de demi-atténuation",
+        "Nr": "rayonnement sur une surface à la distance r",
+        "r0": "distance avant",
+        "r": "distance après",
+        "depth": "profondeur à laquelle le quantum est touché",
+        "u": "nombre aléatoire entre 0 et 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "shielding": {
+          "lead": {
+            "title": "Le plomb réduit de moitié : 5,58 mm, mesuré",
+            "setting": "Plomb, 5,58 mm d’épaisseur : un peu plus de la moitié de gamma ne passe pas.",
+            "reads": "Mesuré avec un compteur pour les rayons gamma du césium 137 (662 keV), le plomb réduit de moitié après 0,5581 cm, le béton après 3,8043 cm.",
+            "why": "Vérifie la couche de demi-atténuation avec une mesure. La page tire 5,50 mm de la table du NIST, 1,5 % de moins ; 3 % sont admis."
+          },
+          "air": {
+            "title": "Alpha dans l’air : 41,2 mm",
+            "setting": "Air, 41 mm d’épaisseur : ici, les alpha ne finissent pas encore, de justesse.",
+            "reads": "Une particule alpha de 5486 keV va à 4,051 cm dans l’air sec à 15 °C et à pression normale.",
+            "why": "Vérifie la portée dans l’air avec la valeur de travaux pratiques universitaires. L’air de la page est à 20 °C et moins dense : 40,51 mm · 1,2250/1,205 = 41,18 mm. La page trouve 41,42 mm."
+          },
+          "foil": {
+            "title": "Alpha dans l’aluminium : 25 millièmes de millimètre",
+            "setting": "Aluminium, 0,025 mm d’épaisseur : une feuille mince où les alpha finissent de justesse.",
+            "reads": "La règle de Bragg et Kleeman : les portées dans deux substances varient à l’inverse de leurs masses volumiques et comme les racines carrées de leurs masses atomiques.",
+            "why": "Vérifie la portée dans un métal avec une règle approchée, sans la table de la page. À la main, 24,8 µm ; la page trouve 24,4 µm.",
+            "step": "La règle ne connaît qu’une masse atomique par substance. Pour l’air, on prend ici la moyenne en masse : 75,5 % d’azote, 23,2 % d’oxygène et 1,3 % d’argon donnent 14,8. Alors 40 510 µm · 0,001225/2,699 · √(26,98/14,8) = 24,8 µm."
+          },
+          "metal": {
+            "title": "Bêta dans l’aluminium : fini après 4,1 mm",
+            "setting": "Aluminium, 4,1 mm d’épaisseur : les dernières bêta finissent.",
+            "reads": "La NASA a réuni en 1972 des mesures sur des électrons de 1 à 3 MeV en une formule pour la portée en g/cm², avec le numéro atomique Z et la masse atomique A du métal ; elle s’écarte en moyenne de 4,4 %.",
+            "why": "Vérifie la portée des bêta les plus rapides avec une seconde formule. À la main : 2,28 · (2,096 · 0,48181 − 0,471) + 0,7 · 0,48181 − 0,453 = 1,113 g/cm², soit 4,12 mm une fois divisé par 2,699 g/cm³ ; la page trouve 4,06 mm."
+          },
+          "thin": {
+            "title": "La moitié des bêta : après 0,53 mm",
+            "setting": "Aluminium, 0,53 mm d’épaisseur : un peu moins de la moitié des bêta passent.",
+            "reads": "Quatre coefficients d’atténuation mesurés de l’aluminium pour des bêta allant jusqu’à 2,28 MeV : 5,4062, 5,0000, 5,5700 et 3,5000 cm²/g.",
+            "why": "Vérifie à quelle vitesse les bêta diminuent. La moyenne des quatre est de 4,87 cm²/g, donc 0,53 mm ; la page trouve 0,51 mm. Les quatre s’écartent eux-mêmes de leur moyenne jusqu’à 28 %, et autant est admis."
+          },
+          "ten": {
+            "title": "Dix couches de demi-atténuation : un sur 1024",
+            "setting": "Plomb, dix fois 5,5 mm, 55 mm en tout.",
+            "reads": "Dix couches, chacune d’une demi-atténuation, laissent passer 2⁻¹⁰, soit 1/1024 du rayonnement.",
+            "why": "Vérifie que chaque couche réduit encore de moitié. À la main : ½ multiplié dix fois par lui-même fait 1/1024 = 0,000977."
+          }
+        }
+      },
+      "symbols": {
+        "shielding_half": "couche de demi-atténuation",
+        "shielding_mu": "coefficient d’atténuation de la matière",
+        "shielding_R20": "portée dans l’air à 20 °C",
+        "shielding_R15": "portée dans l’air à 15 °C, 40,51 mm",
+        "shielding_rho15": "masse volumique de l’air à 15 °C, 0,001225 g/cm³",
+        "shielding_rho20": "masse volumique de l’air à 20 °C, 0,001205 g/cm³",
+        "shielding_RAl": "portée dans l’aluminium",
+        "shielding_rhoAl": "masse volumique de l’aluminium, 2,699 g/cm³",
+        "shielding_AAl": "masse atomique de l’aluminium, 26,98",
+        "shielding_Aair": "masse atomique moyenne de l’air, 14,8",
+        "shielding_E": "plus grande énergie des bêta, 2,28, en nombre de MeV",
+        "shielding_ZA": "numéro atomique sur masse atomique, 0,48181 pour l’aluminium",
+        "shielding_k": "coefficient d’atténuation, moyenne des quatre mesures : 4,87 cm²/g",
+        "shielding_N": "quanta qui passent",
+        "shielding_N0": "quanta qui arrivent sur la plaque"
+      }
+    }
+  }
+}

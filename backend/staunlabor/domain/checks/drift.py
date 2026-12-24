@@ -15,7 +15,7 @@ What is measured is the engine's
 :func:`~staunlabor.domain.experiments.genetic_drift.outlook` and
 :func:`~staunlabor.domain.experiments.genetic_drift.figures`, the numbers the page
 shows through its port (``simulate/drift.ts``, held to the engine by
-``engine-cases.json``). The expected values are the sources', worked by hand.
+``simulate/cases``). The expected values are the sources', worked by hand.
 """
 
 from __future__ import annotations

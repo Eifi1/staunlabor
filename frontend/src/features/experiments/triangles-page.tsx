@@ -7,6 +7,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/triangles";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
@@ -118,6 +119,7 @@ export function TrianglesPage() {
   return (
     <ExhibitFrame
       exhibit="triangles"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.triangles.at.lamp")}</p>

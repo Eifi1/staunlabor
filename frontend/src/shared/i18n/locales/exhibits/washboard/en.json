@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "washboard": {
+      "at": {
+        "road": "Nobody builds them, nobody wants them, and yet they keep appearing on gravel roads with traffic: ripples across the road at even distances, mostly half a metre to a metre long and up to 5 cm high.",
+        "blade": "Physicists in Cambridge, Toronto and Lyon brought the washboard into the laboratory: a ring of dry sand and over it a wheel on an arm, without a spring and without a motor. Even a slanting blade in place of the wheel makes ripples.",
+        "here": "Here such a blade pushes over a ring of 2.5 m, pass after pass. You choose how fast it goes and how heavy it is, and grade the road when it gets too bumpy for you."
+      },
+      "view_scene": "The road from the side, with the blade pushing over the sand",
+      "view_history": "The road after each pass, one under the other",
+      "view_chart": "What a pass makes of ripples of every length",
+      "view_trick": "The blade's path over the same ripple, slow and fast",
+      "play": {
+        "title": "Drive and grade",
+        "hint": "Let the blade drive until ripples stand. Then go on below the limit, without grading.",
+        "one": "1 pass",
+        "ten": "10 passes",
+        "grade": "Grade",
+        "below": "Below the limit",
+        "above": "Above the limit",
+        "speed": "Speed",
+        "speed_hint": "The mark is the limit for this blade. For a wheel in the laboratory it was about 1.5 m/s, a good 5 km/h.",
+        "mass": "Mass of the blade",
+        "mass_hint": "What presses the blade into the sand. The paper's values run from 150 g to 1.7 kg, not up to cars.",
+        "limit": "Critical speed",
+        "height": "Height now",
+        "wave": "Fastest ripple",
+        "change": "Per pass",
+        "caption": "The ring of sand, cut open and laid flat: behind the blade the new road, before it the old one. Time is sped up, heights are enlarged.",
+        "heightened": "heights × {{times}}",
+        "pass": "Passes: {{n}}",
+        "status": {
+          "fresh_fast": "Freshly graded, uneven by {{height}} mm at most. The blade goes faster than the limit of {{limit}} m/s: ripples will grow.",
+          "fresh_slow": "Freshly graded, uneven by {{height}} mm at most. The blade goes slower than the limit of {{limit}} m/s: the road will get smoother.",
+          "grows": "Above the limit: the fastest ripple grows by {{percent}} % with every pass. From trough to crest it is now {{height}} mm.",
+          "shrinks": "Below the limit: every ripple loses at least {{percent}} % with every pass. From trough to crest it is now {{height}} mm.",
+          "smooth": "The road is smooth: from trough to crest it is less than a tenth of a millimetre.",
+          "leaves": "After {{n}} passes the blade takes off; the road has {{height}} mm from trough to crest. Here the model ends. Drive more slowly, or grade the road.",
+          "leaves_first": "This fast, the blade takes off on the very first pass. Here the model ends. Drive more slowly."
+        }
+      },
+      "history": {
+        "caption": "The road after each pass, the newest at the bottom; on the left the number of passes. Slanting crests mean that the ripples are moving."
+      },
+      "chart": {
+        "caption": "What a pass makes of a ripple, depending on its length. Above the dashed line it grows, below it shrinks. Each dot is a ripple that fits the ring a whole number of times.",
+        "axis_change": "Change per pass in %",
+        "axis_length": "Length of the ripple in cm"
+      },
+      "trick": {
+        "caption": "The same ripple (area) and the blade's path over it (line), with 300 g. Going fast, it leaps higher and comes later.",
+        "path": "blade's path:",
+        "left": "stays in the sand:"
+      },
+      "model": {
+        "intro": "The model is by Percier, Manneville and Taberlet (2013). They measured how sand carries a slanting blade and worked out from that what many passes do. It holds for small ripples, as long as the blade touches the sand.",
+        "motion": "What raises and lowers the blade: its weight downwards, and upwards the heap of sand it pushes. The sand also acts like a spring and a brake: it pushes harder where the road under the blade is higher or rising.",
+        "road": "The heap grows by what the blade takes off and shrinks by what it leaves behind. What remains is the blade's path, but only at 90 % of its height.",
+        "ripple_intro": "In a pass, a single ripple remains a ripple of the same length. So one number is enough: what does a pass make of it?",
+        "gain": "The ripple after a pass divided by the ripple before it, as a complex number. If its absolute value is more than 1 the ripple grows, otherwise it shrinks. Its angle says how far it moves. The logarithm of the absolute value is the paper's growth rate.",
+        "parts": "The three abbreviations: the sand's heap, spring and brake, each divided by the blade's inertia. All depend on the speed.",
+        "numbers": "With 300 g the limit is 0.89 m/s, 3.2 km/h: a leisurely walk. At 1.2 m/s a ripple of 21 cm grows fastest, 9.4 % a pass. At 0.6 m/s every ripple loses at least 5.9 %.",
+        "mass_numbers": "In this model a heavier blade may go faster: 0.58 m/s with 100 g, 1.39 m/s with 1 kg. In return its ripples are longer, 50 cm instead of 10. With a wheel, Taberlet and others (2007) found the opposite: heavier wheels made higher but shorter ripples. Here the limit grows as the mass to the power 0.38; the paper gives 0.35, an earlier experiment 0.25.",
+        "takeoff": "The sand can only push the blade, never hold it. If it had to fall faster than a stone, it takes off. For a single ripple this is the greatest height from trough to crest; at 1.2 m/s it is 13 mm.",
+        "froude": "The Froude number, by which Bitbol and others (2009) order their experiments: it compares the force of the moving sand with its weight. With their blade, ripples came from about 2.6. In this model the limit lies between 1.3 and 2.4, depending on the mass.",
+        "measured": "The critical speed agrees well with the paper's values: to 3 % at 150 g and at 900 g. Whether these were measured or calculated, it does not clearly say. The length of the ripples agrees less well: with 0.3 kg of sand before the blade, so a blade of 168 g, of the ripples tried in the experiment at 1.1 m/s the one of 19.5 cm grew fastest; here it is the one of 14.7 cm. The movement does not agree: here a ripple takes 18 passes to move by its own length, in a simulation with a wheel 200 to 300. And under a blade just above the limit, the ripples in the experiment even moved backwards."
+      },
+      "computed": {
+        "lap": "The ring has room only for ripples that go round a whole number of times, here 4 to 50 of them, so 62.5 to 5 cm long. That is the range that was measured. The road is the sum of these 47 waves; after grading, a little of each is there, at a random place, 2.3 mm all together.",
+        "pass": "A pass multiplies every wave by its number G: that changes its height and shifts it. Nothing is stepped through in small times. Then the page checks at 250 places whether the blade still touches the sand.",
+        "sand": "One number is missing in the paper: how heavy the sand is. The page takes 145 kg/m² (density times the blade's width), so that the limit at 300 g matches the paper's 0.9 m/s. With the density Bitbol and others give for their sand it would be 1.02 m/s, a seventh more.",
+        "left_out": "Left out: what comes after the take-off, when the ripples stop growing higher, merge and get longer; how a wheel sinks in and packs the sand; suspension and tyres; stones, moisture and sand that flies aside. The numbers hold for a blade of a few hundred grams, not for a car."
+      },
+      "sweet": {
+        "trick": "It takes no pothole, no spring and no wheel, only speed. Over every bump the blade rises a little too late and a little too high, because its mass carries it on. What it leaves behind is its own path.",
+        "limit": "The sand keeps only 90 % of that path. So if the blade leaps less than 11 % too high, the bump gets smaller; if it leaps higher, the bump gets bigger. At 0.6 m/s it is 5 %, at 1.2 m/s 22 %. Repetition does the rest: in the model 33 passes turn 2.3 mm of unevenness into ripples of 12.7 mm.",
+        "roads": "That is why driving slowly helps: below the limit every pass smooths what is there, in the model as in the experiment. On real roads, though, the limit is low. For a wheel in the laboratory it was about 1.5 m/s, a good 5 km/h, and the researchers write that this is much like on the road."
+      },
+      "symbols": {
+        "m": "mass of the blade",
+        "y": "height of the blade; with one dot its upward speed, with two its acceleration",
+        "g": "acceleration of free fall",
+        "mu": "the blade's coefficient of friction at 45°, 0.56",
+        "heap": "mass of the heap of sand before the blade",
+        "h_before": "height of the road before the pass",
+        "b": "the sand's spring, B₀·v",
+        "c": "the sand's brake, m·v·γ",
+        "rho": "density of the sand times the blade's width, 145",
+        "v": "speed",
+        "h": "height of the road after the pass",
+        "chi": "share of the path that stays in the sand, 0.9",
+        "G": "what a pass makes of the ripple",
+        "k": "wavenumber of the ripple",
+        "lambda": "length of the ripple",
+        "abc": "the sand's heap, spring and brake, divided by the inertia",
+        "i": "imaginary unit",
+        "B0": "measured value for the spring, 560",
+        "C0": "measured value for the brake, 0.087",
+        "v0": "measured value for the brake, 0.1",
+        "H": "height of the ripple from trough to crest",
+        "Fr": "Froude number",
+        "A": "height and position of wave j",
+        "j": "number of ripples in the ring",
+        "L": "length of the ring, 2.5",
+        "creep": "how far the ripple moves per pass, forwards positive"
+      }
+    },
+    "checks": {
+      "cases": {
+        "washboard": {
+          "light": {
+            "title": "A light blade: 0.70 m/s",
+            "setting": "150 g at 0.70 m/s, freshly graded.",
+            "reads": "In their Figure 10, Percier and others give the limit for various masses. At 150 g we read 0.70 m/s. Whether the points were measured or worked out from their model, the paper does not clearly say.",
+            "why": "Checks the limit at a mass nothing was adjusted to. Compared is the tile “Critical speed”."
+          },
+          "heavy": {
+            "title": "A heavy blade: 1.37 m/s",
+            "setting": "900 g at 1.37 m/s, freshly graded.",
+            "reads": "Read from the same figure: a blade of 900 g, 1.37 m/s.",
+            "why": "Checks that a heavy blade may go faster, by as much as in the paper."
+          },
+          "rate": {
+            "title": "Growth by the paper's formula",
+            "setting": "300 g at 1.1 m/s, twelve ripples in the ring.",
+            "reads": "Equation (10) of the paper, worked by hand with its measured values and this page's density of sand.",
+            "why": "Checks that the page calculates the published formula. Compared is the growth rate σ, the logarithm of the change per pass."
+          },
+          "stepped": {
+            "title": "The same, driven step by step",
+            "setting": "300 g at 1.1 m/s, twelve ripples in the ring.",
+            "reads": "The paper's equation of motion (9), calculated in small steps of time over a ripple of 1 mm until the start is forgotten.",
+            "why": "Checks the formula against the motion it follows from.",
+            "step": "The height of the crest afterwards, times 0.9 and divided by the height before; of that the logarithm."
+          },
+          "takeoff": {
+            "title": "Where the blade takes off",
+            "setting": "300 g at 1.1 m/s, twelve ripples in the ring.",
+            "reads": "Bitbol and others: the force of the sand goes to zero when the blade leaves the surface.",
+            "why": "Checks the height at which the model ends.",
+            "step": "Over a wave of height a the path accelerates downwards with at most a·(kv)²/χ. Set equal to g and doubled, from trough to crest."
+          }
+        }
+      },
+      "symbols": {
+        "washboard_vc": "critical speed, the limit",
+        "washboard_sigma": "growth rate per pass",
+        "washboard_k": "wavenumber of the ripple",
+        "washboard_abc": "the sand's heap, spring and brake, divided by the inertia",
+        "washboard_chi": "share of the path that stays in the sand",
+        "washboard_m": "mass of the blade",
+        "washboard_y": "height of the blade",
+        "washboard_g": "acceleration of free fall",
+        "washboard_mu": "the blade's coefficient of friction",
+        "washboard_heap": "mass of the heap of sand",
+        "washboard_b": "the sand's spring",
+        "washboard_c": "the sand's brake",
+        "washboard_h": "height of the road before the pass",
+        "washboard_high": "height of the ripple from trough to crest",
+        "washboard_v": "speed"
+      }
+    }
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "experiments": {
+    "buckling": {
+      "at": {
+        "ruler": "A thin steel ruler stands upright, clamped at its foot, with a small dish on its top end. Weights go on, one after another.",
+        "snap": "Nothing happens, nothing happens: the ruler stays straight. Then, at one weight, it bows out sideways, far and all at once.",
+        "stiff": "What it carries depends not on how strong the steel is but on how stiff the ruler is: how thick and how long."
+      },
+      "view": "The ruler from the side with the weights on its top end; the weights can be dragged down to add more",
+      "ends": {
+        "clamped_free": "Clamped, free",
+        "pinned_pinned": "Hinged, hinged",
+        "clamped_clamped": "Clamped, clamped"
+      },
+      "play": {
+        "title": "Load the ruler",
+        "hint": "Drag the weights down or move the slider to put more on, and choose how the ends are held. Once the ruler has buckled, “Push over” sends it to the other side.",
+        "ends": "Ends: foot, top",
+        "load": "Weight on top",
+        "load_hint": "The weight resting on the top end. Once the ruler has buckled, a mark shows the critical load.",
+        "mark": "Euler",
+        "push": "Push over",
+        "unload": "Take all off",
+        "straight": "The ruler stands straight.",
+        "bowed": "The ruler has buckled: it stands {{cm}} cm out to the side.",
+        "caption": "A steel ruler {{length}} cm long, {{width}} mm wide and {{thickness}} mm thick, from the side; dashed, where it stands straight. Held at the top, its end slides down a guide."
+      },
+      "figures": {
+        "critical": "Critical load",
+        "ratio": "Of the critical load",
+        "sideways": "Out to the side",
+        "drop": "Top end lower by"
+      },
+      "grid": {
+        "title": "The eigenvalue on a grid",
+        "hint": "The page cuts the ruler into pieces and finds the critical load as the smallest eigenvalue of a matrix equation. The more pieces, the closer to Euler's.",
+        "pieces": "Pieces",
+        "pieces_hint": "How many pieces the ruler is cut into.",
+        "first": "On the grid",
+        "euler": "Euler's",
+        "gap": "Short of Euler's by",
+        "second": "Second eigenvalue / first",
+        "chart_hint": "The grid's critical load as a share of Euler's, by the number of pieces.",
+        "chart_share": "Grid / Euler"
+      },
+      "change": {
+        "title": "Change the ruler",
+        "hint": "The steel stays (200 GPa); its size changes. Below, the critical load for each way of holding it.",
+        "length": "Length",
+        "length_hint": "The free length above the clamp.",
+        "width": "Width",
+        "width_hint": "Across the ruler; it bends about its thin side.",
+        "thickness": "Thickness",
+        "thickness_hint": "The thin side: it counts cubed.",
+        "moment": "Second moment I",
+        "stiffness": "Stiffness EI"
+      },
+      "model": {
+        "intro": "A straight ruler under a load along its axis is in balance. The question is whether a bent one can be too. Bent sideways by w, the load bends it further with its lever P·w; the ruler's stiffness EI bends it back.",
+        "balance": "Below one load the stiffness wins whatever the shape, and the straight ruler is the only balance. At that load, Euler's critical load, a bent ruler is in balance as well: the ruler buckles.",
+        "euler": "The critical load grows with the stiffness and falls with the square of the length that bends.",
+        "factor": "How the ends are held sets that length: the effective length factor K is 2 clamped at the foot and free at the top, 1 hinged at both ends, ½ clamped at both. So the 30 cm ruler carries 596 g clamped below, four times as much hinged, 2.39 kg, and sixteen times clamped at both ends, 9.54 kg.",
+        "moment": "The ruler bends about its thin side: its second moment of area grows with the thickness cubed. Twice as thick, it carries eight times the load; twice as long, a quarter.",
+        "beyond": "Past the critical load the ruler bends far: Euler's elastica, exact for any bend. Just 2 % over the critical load, the top of the clamped ruler stands 7.5 cm out to the side, 23° off the vertical.",
+        "elastica": "How far the load lies past the critical one sets how far the ruler turns where it does not bend: at its free top end, at its hinges, or between its curves."
+      },
+      "symbols": {
+        "p_cr": "critical load",
+        "e": "Young's modulus, steel 200 GPa",
+        "i": "second moment of area",
+        "k_factor": "effective length factor",
+        "l": "length of the ruler",
+        "b": "width",
+        "h": "thickness",
+        "p": "load on the top end",
+        "k_integral": "complete elliptic integral of the first kind",
+        "k_modulus": "modulus",
+        "alpha": "angle to the load where the ruler does not bend",
+        "w": "sideways bend",
+        "x": "height along the ruler",
+        "ei": "bending stiffness",
+        "w_nodes": "the bends at the grid's nodes",
+        "a_matrix": "bending matrix",
+        "b_matrix": "load matrix"
+      },
+      "computed": {
+        "system": "The bend w of a ruler under a load along it obeys one equation, with conditions at its two ends: no bend and no slope at a clamp, no bend and no moment at a hinge, no moment and no shear at a free end. Only for some loads does it have a solution other than w = 0: those loads are its eigenvalues, and the smallest is the critical load.",
+        "beam": "The ruler's stiffness against its bend, and the load that turns bend into more bend.",
+        "grid": "The page cuts the ruler into N pieces. Each derivative becomes a difference between neighbouring nodes, and the equation a matrix equation for the bends at the nodes:",
+        "matrix": "A from the bending, B from the load; the loads P that let a bend w ≠ 0 through are the eigenvalues.",
+        "gap": "How many eigenvalues lie below a load, the elimination of A − P·B counts: as many negative pivots as it meets. Halved 64 times, each eigenvalue is pinned down. The grid lies a little under Euler's value, and the gap falls to a quarter each time the pieces double: a fifth of a per cent at 10 pieces, 5 parts in a million at 200, for the ruler clamped below. Its second eigenvalue is the next shape, with one more bend: nine times the load clamped below, four times hinged at both ends.",
+        "elastica": "Past the critical load the page draws the elastica from elliptic integrals, computed in your browser with the same formulas as the site's engine; a test steps the same bend by Runge–Kutta and arrives at the same top end.",
+        "left_out": "Left out: a ruler that is never quite straight and a load never quite central – a real ruler starts to bend a little before the critical load, and its flaw picks the side; here the page picks it. The ruler's own weight, which lowers the critical load a little; the steel giving way, so that a ruler bent far stays bent; its squeeze along its length. Steel of 200 GPa, 30 cm, 25 mm wide, 0.8 mm thick."
+      },
+      "sweet": {
+        "straight": "The trick: below the critical load the ruler does not bend at all – not a little, not at all. It does not weaken as the weights pile up; the straight shape is simply its only balance. At the critical load a second one appears beside it, bent, and the straight one can no longer hold.",
+        "far": "And the bent balance lies far out at once: 2 % over the critical load the top stands 7.5 cm to the side, 10 % over 15 cm, half the ruler's length. So the ruler seems to snap, though it only bends.",
+        "chart_hint": "How far the ruler stands out, by the weight on top: not at all up to the critical load, then at once far, to one side or the other.",
+        "right": "bent right",
+        "left": "bent left",
+        "straight_line": "straight",
+        "sideways": "Out to the side",
+        "stiff": "What decides is not how strong the steel is but how stiff: the critical load grows with the thickness cubed and falls with the length squared. A ruler half as thick carries an eighth."
+      }
+    },
+    "checks": {
+      "cases": {
+        "buckling": {
+          "clamped_free": {
+            "title": "Clamped below, free above",
+            "setting": "The exhibit's ruler clamped at its foot, free at its top; the grid at its finest, 200 pieces.",
+            "reads": "Euler's critical load with the effective length factor K = 2: the ruler bends as half of a hinged column twice its length.",
+            "why": "Checks the page's eigenvalue against Euler's: 5.8487 N, 596 g; the grid falls short by 5 parts in a million."
+          },
+          "pinned_pinned": {
+            "title": "Hinged at both ends",
+            "setting": "The exhibit's ruler hinged at both ends; 200 pieces.",
+            "reads": "Euler's critical load with K = 1: the ruler bends as one half wave.",
+            "why": "Checks the hinged ends' conditions in the grid: four times the load clamped below, 23.395 N; the grid 21 parts in a million short."
+          },
+          "clamped_clamped": {
+            "title": "Clamped at both ends",
+            "setting": "The exhibit's ruler clamped at both ends; 200 pieces.",
+            "reads": "Euler's critical load with K = 0.50: between its two inflections only half the ruler bends as a hinged column.",
+            "why": "Checks the clamp at the top, a mirrored node in the grid: sixteen times the load, 93.58 N; the grid 82 parts in a million short."
+          },
+          "grid": {
+            "title": "Ten pieces, exactly",
+            "setting": "The exhibit's ruler hinged at both ends, cut into 10 pieces.",
+            "reads": "The central second difference on a grid of n nodes between two fixed ends has the smallest eigenvalue −4/h²·sin²(π/(2(n + 1))); with hinged ends the grid's critical load is −EI times it.",
+            "why": "Checks the grid itself, not only where it tends: 23.2028 N, 0.82 % under Euler's, and the page's eigenvalue agrees to the last digits.",
+            "step": "Hinged ends keep the bend and its curvature at zero. Then the bending matrix is the square of the second-difference matrix and the load matrix that matrix itself, so the eigenvalues of A·w = P·B·w are P = −EI·λ_j."
+          },
+          "second_mode": {
+            "title": "The second shape: nine times",
+            "setting": "The exhibit's ruler clamped below, free above; 200 pieces.",
+            "reads": "The second derivative with zero slope at one end and zero value at the other has the eigenvalues −(2j − 1)²π²/(4L²): the second is nine times the first.",
+            "why": "Checks the grid's second eigenvalue, the shape with one more bend: 8.9996 times the first, nine as the pieces grow.",
+            "step": "For the ruler clamped below and free above, its bend measured from its top end, u = δ − w, obeys EI·u'' + P·u = 0 with u' = 0 at the clamp and u = 0 at the top: the source's mixed case, with P_j = EI·(2j − 1)²π²/(4L²)."
+          },
+          "elastica": {
+            "title": "The top end turned square",
+            "setting": "The exhibit's ruler clamped below, loaded until its top end stands at right angles: 1.393 times the critical load, 831 g.",
+            "reads": "On the elastica the curvature is 2√m·cn(s, m) along the arc, measured in √(EI/P): it first vanishes at s = K(m), the free end, where sin(θ/2) = √m; there the sideways distance y has gone from −2√m to 0.",
+            "why": "Checks the page's bent ruler, not only where it starts to bend: the top end stands 22.88 cm out, against 2√m·L/K(m) with K(m) summed by hand.",
+            "step": "The source writes the elastica in the arc length times √(P/EI). The free end is where the curvature first vanishes, s = K(m), so L·√(P/EI) = K(m); with m = ½ the top end turns 90°, and it stands 2√m·L/K(m) out."
+          }
+        }
+      },
+      "symbols": {
+        "buckling_force": "critical force on the column",
+        "buckling_youngs": "Young's modulus, 200 GPa",
+        "buckling_moment": "second moment of area",
+        "buckling_factor": "effective length factor",
+        "buckling_length": "length of the ruler, 30 cm",
+        "buckling_width": "width, 25 mm",
+        "buckling_thickness": "thickness, 0.8 mm",
+        "buckling_grid_load": "the grid's critical load",
+        "buckling_eigen": "smallest eigenvalue of the second difference",
+        "buckling_spacing": "length of a piece",
+        "buckling_nodes": "nodes that move",
+        "buckling_pieces": "pieces",
+        "buckling_stiffness": "bending stiffness",
+        "buckling_mode_load": "load of the j-th shape",
+        "buckling_mode": "number of the shape",
+        "buckling_load": "load on the top end",
+        "buckling_integral": "complete elliptic integral of the first kind",
+        "buckling_parameter": "parameter, the square of the modulus",
+        "buckling_reach": "how far the top end stands out",
+        "buckling_angle": "angle of the top end to the load"
+      }
+    }
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "thermos": {
+      "at": {
+        "flask": "Eine Glasflasche in einer Glasflasche, oben am Hals zusammengeschmolzen. Innen ist Tee, eingefüllt mit 95 °C; die Uhr steht am Anfang auf sechs Stunden danach. Aussen ist das Zimmer.",
+        "gap": "Zwischen den Gläsern liegt ein Spalt von 5 mm. Sie können ihn leer pumpen, und Sie können seine Wände versilbern.",
+        "you": "Genügt eines davon? Probieren Sie es einzeln, dann zusammen. Und füllen Sie danach kaltes Wasser ein."
+      },
+      "view_scene": "Die Flasche im Schnitt mit den drei Wegen der Wärme, daneben die Temperatur des Getränks über einen Tag",
+      "view_trick": "Die Temperatur des Tees nach sechs Stunden über dem Druck der Luft im Spalt, für blankes und für versilbertes Glas",
+      "scene": {
+        "radiation": "Strahlung: {{n}} W",
+        "gas": "Luft im Spalt: {{n}} W",
+        "neck": "Hals und Stopfen: {{n}} W",
+        "total": "Zusammen: {{n}} W"
+      },
+      "chart": {
+        "axis_t": "Stunden nach dem Einfüllen",
+        "bare": "Luft und blankes Glas",
+        "empty": "nur leer gepumpt",
+        "silver": "nur versilbert",
+        "both": "leer gepumpt und versilbert",
+        "yours": "Ihre Flasche"
+      },
+      "trick": {
+        "axis_temp": "Tee nach 6 Stunden (°C)",
+        "axis_p": "Luftdruck im Spalt (Pa), nach rechts immer leerer",
+        "silver": "versilbert",
+        "glass": "blankes Glas",
+        "caption": "Links ist der Spalt voll Luft, ganz rechts bleibt von ihr ein Hundertmillionstel. Von einem Teilstrich zum nächsten gehen 99 % des Rests hinaus."
+      },
+      "play": {
+        "title": "Drei Wege zumachen",
+        "hint": "Lassen Sie Luft in den Spalt oder nehmen Sie das Silber weg. Die Kurve zeigt immer den ganzen Tag ab dem Einfüllen, der Punkt die Stunde.",
+        "caption": "Die Pfeile zeigen, wohin die Wärme fliesst; je breiter, desto mehr. Die Punkte im Spalt sind Luft, der graue Belag ist Silber. Rechts dieselbe Füllung in vier Flaschen; die blasse waagrechte Linie ist das Zimmer.",
+        "empty": "Spalt leer gepumpt",
+        "silvered": "Wände versilbert",
+        "pour_cold": "Kaltes Wasser",
+        "pour_hot": "Heisser Tee",
+        "drink": "Getränk beim Einfüllen",
+        "drink_hint": "Die Marken: 4 °C aus dem Kühlschrank und 95 °C, kurz nach dem Kochen.",
+        "room": "Zimmer",
+        "pressure": "Luftdruck im Spalt",
+        "pressure_hint": "Rechts der Druck der Luft um uns, ganz links ein Hundertmillionstel davon.",
+        "neck": "Hals und Stopfen",
+        "neck_hint": "Wie viel Wärme je Grad Unterschied am Spalt vorbeigeht. Die Marke, 35 mW/K, passt zu einer guten Flasche aus dem Laden.",
+        "six": "Nach 6 Stunden",
+        "day": "Nach 24 Stunden",
+        "flow": "Wärmestrom beim Einfüllen",
+        "wall": "Aussenwand beim Einfüllen",
+        "status": {
+          "same": "Getränk und Zimmer sind gleich warm: Es fliesst keine Wärme.",
+          "out": {
+            "radiation": "Am meisten Wärme geht als Strahlung durch den Spalt hinaus: {{share}} %.",
+            "gas": "Am meisten Wärme trägt die Luft im Spalt hinaus: {{share}} %.",
+            "neck": "Am meisten Wärme geht am Spalt vorbei hinaus, durch Hals und Stopfen: {{share}} %."
+          },
+          "in": {
+            "radiation": "Am meisten Wärme kommt als Strahlung durch den Spalt herein: {{share}} %.",
+            "gas": "Am meisten Wärme trägt die Luft im Spalt herein: {{share}} %.",
+            "neck": "Am meisten Wärme kommt am Spalt vorbei herein, durch Hals und Stopfen: {{share}} %."
+          }
+        }
+      },
+      "model": {
+        "intro": "Wärme fliesst vom Warmen zum Kalten. Aus dieser Flasche hat sie drei Wege: durch die Luft im Spalt, als Strahlung quer durch den Spalt und am Spalt vorbei durch Hals und Stopfen.",
+        "gas": "Die Luft leitet Wärme von Wand zu Wand. Der Nenner rechnet ein, wie dünn sie ist: Er wird erst gross, wenn fast keine Luft mehr da ist. Das ist eine Näherungsformel von Lasance.",
+        "gas_numbers": "Weniger Moleküle tragen weniger Wärme, fliegen aber weiter, bis sie zusammenstossen. Beides hebt sich auf. Sind 99 % der Luft weg, leitet der Rest noch immer über 99 % so gut. Erst wenn ein Molekül ohne Stoss bis zur anderen Wand kommt, zählt jedes, das fehlt. Bei einem Hunderttausendstel der Luft, 1 Pa, fliegt es im Mittel 6.5 mm weit, also weiter als der Spalt: Dann leitet sie noch 18 %.",
+        "convection": "Umwälzen kann sich die Luft in diesem Spalt kaum, dafür ist er zu eng. Wir rechnen ohne Strömung.",
+        "radiation": "Jede Wand strahlt Wärme ab, auch durch das leere Nichts. Zwei gleiche Wände tauschen umso weniger aus, je kleiner ihr Emissionsgrad ε ist.",
+        "radiation_numbers": "Glas strahlt fast so stark, wie es überhaupt geht: ε = 0.91. Poliertes Silber hat 0.02. Bei gleichen Temperaturen lassen versilberte Wände 83-mal weniger hindurch.",
+        "camera": "Wie schwach blankes Metall strahlt, sieht man auch hier:",
+        "neck": "Der dritte Weg führt am Spalt vorbei. Hier rechnen wir mit einer einzigen Zahl G für Hals und Stopfen.",
+        "neck_numbers": "Frisch gefüllt verliert die ganz ausgerüstete Flasche 2.9 W. Davon gehen 2.6 W durch Hals und Stopfen, neun Zehntel. Ist G doppelt so gross, hat der Tee nach sechs Stunden 69 °C statt 80. Ginge dort gar nichts hinaus, wären es 93 °C.",
+        "cold": "Die Flasche weiss nicht, ob sie warm oder kalt halten soll. Sie bremst nur die Wärme, in beide Richtungen. Wasser mit 4 °C hat nach sechs Stunden 7 °C und nach einem Tag 13 °C. Der Tee und das Wasser haben dann fast gleich viel vom Weg zum Zimmer hinter sich: 59 und 58 %.",
+        "dewar": "Solche Gefässe baute der Chemiker und Physiker James Dewar für flüssigen Sauerstoff. 1893 berichtete er: Im Hochvakuum verdampft nur ein Fünftel dessen, was in Luft verdampft. Mit Silber auf dem Glas verdampft noch einmal deutlich weniger.",
+        "mug": "Und so kühlt Kaffee im offenen Becher ab:"
+      },
+      "symbols": {
+        "PL": "Wärmestrom durch die Luft im Spalt",
+        "A": "Fläche der inneren Wand: 0.0500 m²",
+        "k0": "Wärmeleitfähigkeit dichter Luft: 0.0262",
+        "d": "Breite des Spalts: 5 mm",
+        "T": "Temperatur des Getränks, absolut",
+        "Tw": "Temperatur der äusseren Wand, absolut",
+        "C": "Konstante der Näherung: 7.6 · 10⁻⁵",
+        "TL": "Temperatur der Luft, mit 300 K gerechnet",
+        "p": "Druck der Luft im Spalt",
+        "PS": "Wärmestrom durch Strahlung",
+        "sigma": "Stefan-Boltzmann-Konstante: 5.67 · 10⁻⁸",
+        "eps": "Emissionsgrad beider Wände: 1 strahlt so stark wie möglich",
+        "PH": "Wärmestrom durch Hals und Stopfen",
+        "G": "Durchlass von Hals und Stopfen: 0.035",
+        "Ta": "Temperatur des Zimmers, absolut",
+        "m": "Masse des Getränks: 0.9 kg",
+        "c": "Wärmekapazität von Wasser: 4184",
+        "t": "Zeit seit dem Einfüllen",
+        "h": "Übergang von der Aussenwand an die Zimmerluft: 10, angenommen"
+      },
+      "computed": {
+        "wall": "Was durch den Spalt kommt, muss die äussere Wand an das Zimmer weitergeben. Sie wird gerade so warm, dass beides gleich ist. Ohne Vakuum und Silber sind das am Anfang 63 °C, mit beidem 21 °C.",
+        "cooling": "Alle drei Ströme zusammen kühlen das Getränk ab, oder sie wärmen es auf. Wir rechnen das in Schritten von fünf Minuten nach dem Verfahren von Runge und Kutta.",
+        "fitted": "Die Zahl G für Hals und Stopfen ist nicht berechnet, sondern angepasst. Der Hersteller Thermos verspricht für eine Stahlflasche von 0.9 l: Wasser von 95 °C hat nach sechs Stunden in einem Zimmer von 20 °C noch mindestens 80 °C. Mit 35 mW/K kommt unsere Flasche gerade darauf. In dieser Zahl steckt damit alles, was jene Flasche sonst noch verliert. Für Wasser von 4 °C verspricht er höchstens 9 °C; mit derselben Zahl kommen wir auf 7 °C.",
+        "left_out": "Weggelassen sind die Dicke und die Wärme der Wände, die Krümmung des Spalts, Schichten im Getränk, das Öffnen und Ausgiessen und der Dampf. Tee rechnen wir als Wasser."
+      },
+      "sweet": {
+        "answer": "In diesem Modell, mit einem Spalt von 5 mm, bringt Vakuum allein den Tee nach sechs Stunden von 33 auf 40 °C, Silber allein auf 43 °C. Beides zusammen: 80 °C, und nach einem Tag noch 51 °C. Was allein mehr hilft, hängt vom Spalt ab: Bei 3 mm käme Silber allein nur auf 36 °C, Vakuum allein bliebe bei 40 °C. Die Wege liegen nebeneinander. Schliesst man nur einen, geht die Wärme durch den anderen, und zwar mehr als vorher. Erst wenn beide zu sind, bleibt fast nur noch der Hals.",
+        "pump": "Und halb leer genügt nicht. Pumpt man in der versilberten Flasche 99 % der Luft ab, bleibt es bei 43 °C. Der Spalt muss so leer sein, dass die Moleküle kaum noch einander treffen, sondern nur die Wände. Bei einem Hunderttausendstel der Luft sind es 67 °C, bei einem Millionstel 78 °C."
+      }
+    },
+    "checks": {
+      "cases": {
+        "thermos": {
+          "silver": {
+            "title": "Zwischen versilberten Wänden: 0.31 W",
+            "setting": "95 °C im Zimmer von 20 °C, Spalt leer gepumpt und versilbert: der Anfang der Seite.",
+            "reads": "Zwei grosse Wände, die sich gegenüberstehen, tauschen Strahlung aus. Je kleiner ε, desto weniger.",
+            "why": "Prüft das Silber. Von Hand 0.313 W beim Einfüllen, mit den 20.6 °C der Aussenwand, die die Seite ausrechnet."
+          },
+          "glass": {
+            "title": "Zwischen blanken Glaswänden: 16.6 W",
+            "setting": "Leer gepumpt, aber ohne Silber; sonst wie am Anfang.",
+            "reads": "Dieselbe Formel mit dem Emissionsgrad von Glas, 0.91.",
+            "why": "Prüft, dass ein Vakuum allein die Strahlung nicht aufhält. Von Hand 16.6 W beim Einfüllen, mit den 53.2 °C der Aussenwand, die die Seite ausrechnet."
+          },
+          "thin": {
+            "title": "Dünne Luft leitet noch 31 %",
+            "setting": "2 Pa Luft im versilberten Spalt.",
+            "reads": "Es kommt nur auf Druck mal Spaltbreite an. Die Liste nennt 0.00800 statt 0.0260 W/(m·K) für 1 mm bei 10.1 Pa; das ist dasselbe wie 5 mm bei 2.03 Pa.",
+            "why": "Die Liste ist mit derselben Näherungsformel gerechnet: Geprüft wird, dass die Seite sie richtig anwendet, nicht die Luft selbst. Von Hand: 0.00800/0.0260 = 30.8 %."
+          },
+          "promise": {
+            "title": "Nach sechs Stunden noch 80 °C",
+            "setting": "95 °C im Zimmer von 20 °C, Spalt leer gepumpt und versilbert: der Anfang der Seite.",
+            "reads": "Der Hersteller verspricht für eine Stahlflasche von 0.9 l mindestens 80 °C.",
+            "why": "Keine unabhängige Probe: Der Wert für Hals und Stopfen ist so gewählt, dass dies herauskommt. Auf 35 mW/K gerundet sind es 79.9 °C."
+          },
+          "cold": {
+            "title": "Kaltes Wasser: nach sechs Stunden 7 °C",
+            "setting": "Wasser mit 4 °C, sonst wie am Anfang.",
+            "reads": "Newtons Abkühlungsgesetz, hier zum Aufwärmen. Der Hersteller verspricht höchstens 9 °C.",
+            "why": "Prüft die andere Richtung mit derselben Zahl für Hals und Stopfen. Von Hand 7.1 °C.",
+            "step": "Keine Quelle nennt diesen Wert. Bei kleinen Unterschieden wächst auch die Strahlung mit dem Unterschied: 4·σ·T³ je Grad. So genügt eine einzige Rate K."
+          },
+          "day": {
+            "title": "Nach einem Tag noch 51 °C",
+            "setting": "95 °C im Zimmer von 20 °C, Spalt leer gepumpt und versilbert: der Anfang der Seite.",
+            "reads": "Derselbe Weg mit einer einzigen Rate, über 24 Stunden.",
+            "why": "Prüft den ganzen Tag in Schritten von fünf Minuten. Von Hand 50.9 °C, auf der Seite 50.8 °C.",
+            "step": "Für T̄ steht die Mitte zwischen dem Zimmer und dem Tee nach etwa halber Zeit, 68 °C. Strahlung macht hier so wenig aus, dass es darauf kaum ankommt."
+          }
+        }
+      },
+      "symbols": {
+        "thermos_PS": "Wärmestrom durch Strahlung",
+        "thermos_A": "Fläche der inneren Wand: 0.0500 m²",
+        "thermos_sigma": "Stefan-Boltzmann-Konstante: 5.67 · 10⁻⁸",
+        "thermos_T": "Temperatur des Getränks, absolut",
+        "thermos_Tw": "Temperatur der äusseren Wand, absolut",
+        "thermos_eps": "Emissionsgrad beider Wände: 1 strahlt so stark wie möglich",
+        "thermos_k0": "Wärmeleitfähigkeit dichter Luft: 0.0262",
+        "thermos_C": "Konstante der Näherung: 7.6 · 10⁻⁵",
+        "thermos_TL": "Temperatur der Luft, mit 300 K gerechnet",
+        "thermos_p": "Druck der Luft im Spalt",
+        "thermos_d": "Breite des Spalts: 5 mm",
+        "thermos_m": "Masse des Getränks: 0.9 kg",
+        "thermos_c": "Wärmekapazität von Wasser: 4184",
+        "thermos_t": "Zeit seit dem Einfüllen",
+        "thermos_PL": "Wärmestrom durch die Luft im Spalt",
+        "thermos_PH": "Wärmestrom durch Hals und Stopfen",
+        "thermos_Ta": "Temperatur des Zimmers, absolut",
+        "thermos_G": "Durchlass von Hals und Stopfen: 0.035",
+        "thermos_k": "Wärmeleitfähigkeit der dünnen Luft",
+        "thermos_T0": "Temperatur beim Einfüllen, absolut",
+        "thermos_K": "Durchlass aller Wege zusammen",
+        "thermos_Tm": "mittlere Temperatur von Getränk und Zimmer, absolut"
+      }
+    }
+  }
+}

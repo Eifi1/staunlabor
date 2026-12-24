@@ -1,0 +1,143 @@
+{
+  "experiments": {
+    "tornado": {
+      "at": {
+        "ring": "In una corona di lamelle verticali, larga 30 cm e alta 90 cm, arde una piccola fiamma su un bruciatore di 4 cm. Le lamelle sono inclinate: l’aria entra solo di lato, e di sbieco.",
+        "whirl": "Il fuoco aspira aria. Le lamelle le danno una rotazione, l’aria gira attorno alla fiamma e la fiamma diventa una colonna sottile che vortica, molto più alta della fiamma da sola."
+      },
+      "play": {
+        "title": "La torre di lamelle",
+        "hint": "Ruoti le lamelle e regoli il fuoco: la torre di lato e dall’alto, con il percorso dell’aria.",
+        "caption_side": "Di lato: la fiamma nella torre; tratteggiata, l’altezza che avrebbe senza rotazione.",
+        "caption_top": "Dall’alto: le lamelle ruotate di {{angle}}° rispetto al raggio, l’aria sulle sue spirali verso l’interno, il nucleo tratteggiato.",
+        "side_view": "La torre di lato, le lamelle ruotate di {{angle}}°; senza rotazione la fiamma sarebbe alta {{plain}}.",
+        "top_view": "La corona dall’alto, le lamelle ruotate di {{angle}}°, l’aria su spirali verso il centro.",
+        "plain_label": "senza rotazione",
+        "core_label": "nucleo",
+        "angle": "Angolo delle lamelle",
+        "angle_hint": "A 0° l’aria va dritta al centro, senza rotazione. Le misure stanno tra i due segni.",
+        "power": "Potenza del fuoco",
+        "power_hint": "Misurato fino a 1,9 kW.",
+        "whirling": "L’aria gira con una circolazione di {{circulation}} m²/s: la fiamma cresce in un vortice.",
+        "weak": "La rotazione è troppo debole per un vortice: la fiamma resta alta {{plain}}, come senza rotazione.",
+        "outside": "Fuori dalle misure: qui la legge è prolungata, non misurata.",
+        "answer": "Il vortice è alto {{flame}}, la fiamma senza rotazione {{plain}}: {{ratio}} volte più alto."
+      },
+      "figures": {
+        "circulation": "Circolazione",
+        "swirl": "Rotazione al nucleo",
+        "pull": "Spinta al nucleo",
+        "plain": "Fiamma senza rotazione",
+        "flame": "Fiamma con rotazione",
+        "ratio": "Quanto più alta"
+      },
+      "symbols": {
+        "Gamma": "circolazione dell’aria attorno all’asse",
+        "R": "raggio della corona, 0,15 m",
+        "u": "velocità dell’aria tra le lamelle, assunta 0,25 m/s",
+        "alpha": "angolo delle lamelle rispetto al raggio",
+        "v": "velocità con cui l’aria gira attorno all’asse",
+        "r": "distanza dall’asse",
+        "a": "raggio del nucleo, largo come il bruciatore: 2 cm",
+        "phi": "di quanto l’aria ha girato attorno all’asse dalle lamelle",
+        "Phi": "discriminante di Rayleigh",
+        "Omega": "velocità angolare del nucleo, Γ/(2πa²)",
+        "a_z": "spinta verso l’esterno al bordo del nucleo",
+        "v_a": "rotazione al bordo del nucleo",
+        "L": "altezza media della fiamma senza rotazione",
+        "Q": "potenza del fuoco",
+        "D": "diametro del bruciatore, 4 cm",
+        "H": "altezza del vortice",
+        "Gamma_star": "circolazione adimensionale",
+        "g": "accelerazione di gravità"
+      },
+      "model": {
+        "intro": "Il modello non calcola come nasce un vortice di fuoco: dai principi primi non è risolto. Mette insieme ciò che è noto e misurato: la rotazione che le lamelle danno all’aria, il vortice in cui essa si stringe verso l’interno, la fiamma senza rotazione e l’altezza misurata su un vortice di fuoco di queste dimensioni.",
+        "circulation": "Le lamelle deviano l’aria che entra di un angolo α: oltre alla sua velocità u verso l’interno ha la rotazione u·tan α. Attorno alla corona questo dà la circolazione Γ. Il modello non calcola quanto velocemente il fuoco aspira l’aria; assume 0,25 m/s. A 55°, Γ = 0,34 m²/s.",
+        "vortex": "Verso l’interno l’aria conserva il suo momento angolare, r·v = Γ/2π: gira sempre più in fretta, alle lamelle a 0,36 m/s, al bordo del nucleo, 7,5 volte più vicino all’asse, a 2,68 m/s. Nel nucleo gira come un corpo rigido (un vortice di Rankine). Il modello assume il nucleo largo come il bruciatore.",
+        "spiral": "La velocità verso l’interno e la rotazione crescono entrambe come 1/r. Perciò l’aria va al centro su una spirale logaritmica, ovunque con l’angolo delle lamelle. A 55° gira di 165° dalle lamelle fino al nucleo.",
+        "rayleigh": "Criterio di Rayleigh: una rotazione è stabile contro il rovesciamento dove il momento angolare per unità di massa non diminuisce verso l’esterno. Nel nucleo aumenta, fuori resta uguale: lì nulla alimenta i mulinelli che altrimenti mescolerebbero l’aria al combustibile.",
+        "pull": "Al bordo del nucleo la rotazione spinge verso l’esterno, a 55° con 37 volte la gravità. Il gas caldo e leggero resta dentro, l’aria fredda e pesante fuori, a strati come l’olio sull’acqua. Una tale stratificazione smorza il mescolamento.",
+        "plain": "La fiamma senza rotazione secondo la correlazione di Heskestad, come la calcola per gli incendi l’autorità di sicurezza nucleare degli Stati Uniti (NRC): L in metri, Q in kilowatt, D in metri. A 1,5 kW sul bruciatore di 4 cm è alta 24 cm.",
+        "whirl": "L’altezza del vortice come l’hanno misurata Hartl, Blackburn e Smits su un bruciatore di 4 cm tra due semicilindri di 30 cm, fino a 1,9 kW: dipende dalla circolazione, appena dalla potenza. Hanno misurato con Γ* da 6,6 a 20,3; con queste lamelle, tra 35° e 65°. Dove la legge dà meno della fiamma senza rotazione, la rotazione è troppo debole per un vortice e la pagina mostra la fiamma senza rotazione."
+      },
+      "sweet": {
+        "mixing": "La rotazione frena il mescolamento. Una fiamma è alta quanto il combustibile deve salire prima di aver trovato aria a sufficienza. Senza rotazione l’aria entra a mulinelli nella fiamma; nel vortice di fuoco arriva appena al combustibile, e questo sale più in alto.",
+        "layered": "Al bordo del nucleo l’aria gira a {{swirl}} m/s e spinge verso l’esterno con {{pull}} volte la gravità. Il gas caldo e leggero sta dentro, l’aria fredda e pesante fuori, a strati come l’olio sull’acqua.",
+        "fit": "Misurato su un vortice di queste dimensioni: l’altezza dipende dalla circolazione, appena dalla potenza del fuoco. Quattro volte la circolazione rende la fiamma alta il doppio.",
+        "chart_hint": "L’altezza della fiamma in funzione della circolazione, a {{power}} kW. Le misure stanno tra le linee verticali; tratteggiata, la legge da sola, anche dove sta sotto la fiamma senza rotazione."
+      },
+      "chart": {
+        "flame": "Fiamma",
+        "law": "Legge del vortice",
+        "height": "Altezza",
+        "circulation": "Circolazione",
+        "measured": "misurato",
+        "plain": "senza rotazione",
+        "here": "{{angle}}°"
+      },
+      "computed": {
+        "system": "Nessuna equazione del moto: tutto è calcolato in forma chiusa. Dall’angolo delle lamelle seguono la circolazione, la rotazione al nucleo e l’altezza del vortice; dalla potenza, la fiamma senza rotazione. La pagina mostra la più alta delle due.",
+        "data": "Il browser calcola con una trasposizione delle formule Python, verificata rispetto al calcolo in Python.",
+        "drawn": "Il tremolio della fiamma, le sue torsioni e i punti sulle spirali sono disegnati, non calcolati; le altezze e le spirali sono quelle del modello.",
+        "left_out": "Tralasciato: quanto velocemente il fuoco aspira l’aria (assunto, non calcolato), e che un fuoco più forte aspira più in fretta; lo strato limite sul pavimento, attraverso cui l’aria entra davvero (la spirale vale per l’aria sopra); che una vaschetta di combustibile liquido brucia più in fretta in un vortice, ed è così che i vortici sopra pozze di combustibile diventano da 10 a 30 volte più alti della fiamma da sola, mentre il bruciatore qui riceve sempre lo stesso gas; lo scoppio del vortice più in alto; e che lo stesso gruppo ha poi adattato una legge un po’ diversa. Un vortice di fuoco di diversi metri sta ben fuori dalle misure."
+      }
+    },
+    "checks": {
+      "cases": {
+        "tornado": {
+          "heskestad": {
+            "title": "La fiamma di Heskestad nell’esempio della NRC",
+            "setting": "Un fuoco di 250 kW su 0,28 m², il cerchio di 0,597 m di diametro: molto più grande del fuoco della pagina; non si può impostare.",
+            "reads": "NUREG-1805, esempio 19,11-6: L = −1,02·D + 0,235·Q^(2/5), L in m, Q in kW, D in m, secondo il manuale della SFPE; ne risultano 1,53 m. La formula è la correlazione di Heskestad del 1983.",
+            "why": "Verifica la fiamma senza rotazione su un esempio che la fonte stessa svolge: la pagina dà 1,5301 m."
+          },
+          "rankine": {
+            "title": "La rotazione al bordo del nucleo",
+            "setting": "Le lamelle a 55°, il fuoco a 1,5 kW.",
+            "reads": "Vortice di Rankine (Wikipedia): fuori dal nucleo v = Γ/(2πr), nel nucleo v = Γ·r/(2πa²), a il raggio del nucleo. La circolazione delle lamelle è Γ = 2πR·u·tan α.",
+            "why": "Verifica che l’aria porti il suo momento angolare verso l’interno: alle lamelle ha 0,36 m/s di rotazione, al bordo del nucleo, 7,5 volte più vicino all’asse, 2,68 m/s."
+          },
+          "hartl": {
+            "title": "L’altezza del vortice secondo Hartl, Blackburn e Smits",
+            "setting": "Le lamelle a 55°, il fuoco a 1,5 kW.",
+            "reads": "Hartl, Blackburn e Smits (2014), bruciatore di 4 cm, fino a 1,9 kW: adattate alle loro misure Γ* = 6,6·x^−0,65 e H* = 8,7·x^−0,32, con x = S*/√q*; sostituendo l’una nell’altra, H* = 3,4·√Γ*, con H* = H/D e Γ* = Γ/(D·√(gD)). L’altezza dipenderebbe quindi appena dalla potenza.",
+            "why": "Verifica la legge della pagina con i due adattamenti da cui proviene: 0,498 m contro 0,494 m, lo 0,95 % di differenza. La fonte arrotonda a 3,4 e alla radice quadrata; è ammesso l’1,5 %."
+          },
+          "rayleigh": {
+            "title": "Il criterio di Rayleigh nel nucleo",
+            "setting": "Le lamelle a 55°, a metà dentro il nucleo, a 1 cm dall’asse.",
+            "reads": "Rayleigh (Wikipedia): una rotazione senza viscosità è stabile esattamente se Φ = r⁻³·d(r·v)²/dr ≥ 0 ovunque, cioè se il momento angolare per unità di massa cresce verso l’esterno. Nel vortice di Rankine il nucleo gira come un corpo rigido, con Ω = Γ/(2πa²).",
+            "why": "Verifica la stabilità che frena il mescolamento: calcolato a mano come differenza, Φ nel nucleo vale 7,17·10⁴ 1/s², esattamente 4Ω² con Ω = 134 1/s; fuori dal nucleo Φ = 0."
+          },
+          "ratio": {
+            "title": "Di quanto cresce la fiamma",
+            "setting": "Le lamelle a 55°, il fuoco a 1,5 kW.",
+            "reads": "Hartl, Blackburn e Smits: H = 3,4·D·√Γ*. NUREG-1805: L = 0,235·Q^(2/5) − 1,02·D. Tohidi, Gollner e Xiao: sopra pozze di combustibile i vortici di fuoco diventano da 10 a 30 volte più alti della fiamma senza rotazione, anche perché bruciano più in fretta.",
+            "why": "Verifica la risposta della pagina: 0,498 m contro 0,236 m, 2,12 volte più alta. Il bruciatore della pagina riceve sempre lo stesso gas; per questo qui la fiamma cresce meno che sopra una pozza.",
+            "step": "Un passo dalle fonti: la pagina divide l’altezza del vortice per quella della fiamma senza rotazione, entrambe con il fuoco e le lamelle della pagina."
+          }
+        }
+      },
+      "symbols": {
+        "tornado_L": "altezza media della fiamma senza rotazione",
+        "tornado_Q": "potenza del fuoco",
+        "tornado_D": "diametro del fuoco o del bruciatore",
+        "tornado_A": "superficie del combustibile",
+        "tornado_v": "velocità della rotazione",
+        "tornado_r": "distanza dall’asse",
+        "tornado_a": "raggio del nucleo, 2 cm",
+        "tornado_Gamma": "circolazione",
+        "tornado_R": "raggio della corona, 0,15 m",
+        "tornado_u": "velocità dell’aria tra le lamelle, 0,25 m/s",
+        "tornado_alpha": "angolo delle lamelle rispetto al raggio",
+        "tornado_Hstar": "altezza adimensionale del vortice",
+        "tornado_Gstar": "circolazione adimensionale",
+        "tornado_x": "fessura divisa per la radice della potenza, adimensionale (Hartl, Blackburn e Smits)",
+        "tornado_H": "altezza del vortice",
+        "tornado_Phi": "discriminante di Rayleigh",
+        "tornado_Omega": "velocità angolare del nucleo"
+      }
+    }
+  }
+}

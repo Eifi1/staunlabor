@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "masking": {
+      "at": {
+        "tones": "Two tones sound together: A loud, B soft. The curve in the picture shows how loud another tone must be to be heard beside the ones that are heard. What stays below it is hidden and can go.",
+        "chord": "Slide B past A, first upwards, then downwards. Then take a whole chord: which of its 30 partials would nobody miss?"
+      },
+      "view_spectrum": "Tones as lines over their pitch, as high as they are loud, with the curve below which nothing is heard",
+      "view_bits": "Bars: how many bits each of the 24 bands of pitch needs, against 16 on the CD",
+      "view_trick": "What a tone of 1000 Hz hides when it is 40, 60 or 80 decibels loud",
+      "view": {
+        "curve": "threshold now",
+        "quiet": "threshold in quiet",
+        "heard": "heard",
+        "left_out": "not heard"
+      },
+      "chart": {
+        "cd": "pale: 16 bits a number on the CD",
+        "axis": "pitch in Hz",
+        "caption": "Bits a number in the 24 bands the ear tells apart. Bands without a heard tone need none."
+      },
+      "play": {
+        "title": "Hide some tones",
+        "hint": "Move the two tones, or choose the chord. Hollow dots under the curve are heard by nobody in this model.",
+        "kind": "What sounds",
+        "kinds": {
+          "two": "two tones",
+          "chord": "chord"
+        },
+        "part": "To be heard",
+        "parts": {
+          "all": "everything",
+          "heard": "only what is heard",
+          "left": "only what is left out"
+        },
+        "swap": "Swap the pitches",
+        "low": "low chord",
+        "high": "high chord",
+        "caption": "Every dot is a tone. The curve belongs to a young, healthy ear and to these tones: when the sound changes, so does the curve.",
+        "a_hz": "Tone A: pitch",
+        "a_db": "Tone A: loudness",
+        "b_hz": "Tone B: pitch",
+        "b_db": "Tone B: loudness",
+        "pitch_hint": "In swings a second. Equal steps in the picture are equal steps in the ear.",
+        "level_hint": "In decibels. 20 dB more is ten times the sound pressure.",
+        "root": "Lowest tone",
+        "root_hint": "The root of the major triad. The marks stand at the low and the high chord.",
+        "chord_db": "Loudness",
+        "chord_db_hint": "The loudness of the three fundamental tones. Their overtones are softer.",
+        "fall": "Fall per octave",
+        "fall_hint": "How much softer the partials are an octave higher. More sounds duller.",
+        "sound_hint": "Your browser computes the tones. How loud they reach you the page does not know; only their proportion is right. Small loudspeakers hardly play low tones.",
+        "at_a": "Threshold at A",
+        "at_b": "Threshold at B",
+        "heard_tile": "Partials heard",
+        "left_tile": "Can be left out",
+        "bits_tile": "Bits a number, at most",
+        "bits_note": "instead of {{cd}} on the CD",
+        "rate_tile": "This sound",
+        "rate_note": "CD, one channel: {{cd}} kbit/s",
+        "filled_tile": "Every band as exact",
+        "filled_note": "if each of the 24 bands needed as many bits as the dearest",
+        "status": {
+          "both": "Neither of the two tones hides the other.",
+          "masked": "Tone {{x}} is {{under}} dB below the threshold: {{y}} hides it. In this model it can go.",
+          "quiet": "Tone {{x}} is so soft that in this model it is not heard even alone.",
+          "silent": "Both tones are so soft that in this model neither is heard even alone.",
+          "chord_lost": "{{n}} of {{all}} partials are not heard in this model: they can go.",
+          "chord_all": "All {{all}} partials are heard in this model, none can go entirely.",
+          "chord_bits": "The most exact band needs {{bits}} bits a number instead of 16.",
+          "chord_silent": "The chord is so soft that in this model it is not heard."
+        }
+      },
+      "sweet": {
+        "answer": "The song fits because a CD holds much that nobody hears: tones below the threshold and, far more, needless exactness. A usual mp3 file takes 128 instead of 1411 kilobits a second, 9%. For four minutes that is 3.8 instead of 42 megabytes.",
+        "above": "Which tones may be missing is decided mostly by the lower ones. In this model a tone of 1000 Hz and 80 dB lifts the threshold an octave above it to 36.7 dB. An octave below it changes next to nothing. And 20 dB more loudness lift it by 30 dB up there.",
+        "coarse": "Surprisingly little can be left out entirely. The low chord loses 12 of 30 partials, its lowest tone keeps only its fundamental. Two octaves higher none is lost. The great gain is in the bars: in this model the low chord gets by with 3 bits a number at most, the high one with 5, where the CD writes 16. The error this makes is hidden by the sound itself."
+      },
+      "trick": {
+        "below": "lower: hardly",
+        "above": "higher: far up",
+        "caption": "The threshold beside a tone of 1000 Hz, for three loudnesses. The louder the tone, the further up it reaches."
+      },
+      "model": {
+        "intro": "The inner ear takes every sound apart into its pitches, each at its own place. A strong tone stirs the neighbourhood too, and a soft tone drowns there. The model uses measured curves to say from which loudness on that happens.",
+        "quiet": "The threshold in quiet: how loud a single tone must be for a young, good ear to hear it.",
+        "quiet_numbers": "By this formula the ear is keenest at about 3300 Hz, where −5 dB are enough. At 1000 Hz it needs 3.4 dB, at 50 Hz 40 dB. Zero decibels is only an agreed reference, so there are levels below it.",
+        "bark": "Pitch as the ear divides it: a Bark is a band within which tones disturb each other strongly.",
+        "bark_numbers": "There are 24 such bands. For low tones they are about 100 Hz wide, the last one is 3500 Hz.",
+        "tone": "The threshold a single tone lifts round itself, in four straight pieces: steep below the tone, gentle above it, and there the gentler the louder the tone.",
+        "tone_source": "The formula comes from psychoacoustic model 1 of the standard MPEG-1, to which mp3 belongs, here after the survey by Painter and Spanias. There the pieces end 3 Bark below and 8 Bark above the tone, to save computing time. This page draws them on. For mp3 itself the standard recommends a second, more elaborate model.",
+        "sum": "All thresholds together: their powers are added, that of the quiet included.",
+        "bits_intro": "A CD writes sound as 44,100 numbers a second and channel, each with 16 bits. Fewer bits mean coarser rounding, and the rounding error sounds like noise. Every bit less makes it 6.02 dB louder. As long as it stays below the threshold, nobody hears it.",
+        "bits": "The bits a number in one band: enough for the noise to sink below the lowest place of the threshold in that band. Rounded up, one at least.",
+        "rate": "The bits a second for one channel. A band of width B needs 2B numbers a second.",
+        "rate_numbers": "The low chord gets by with 3 bits at most and 3.7 kbit/s. But it leaves most bands empty, and empty ones cost nothing. Music fills more. If every band needed 3 bits, it would be 93 instead of 706 kbit/s, about an eighth. An mp3 file of 128 kbit/s has 1.5 bits on average for every number of the CD; it also packs the numbers without loss.",
+        "measured": "A measurement to compare: a tone of 1000 Hz and 80 dB just hides a narrow noise at 56 dB. Our 5 bits for this tone leave the noise at 50 dB, so below that.",
+        "time": "Hiding happens in time as well. Just before a loud sound soft ones are lost for 1 to 2 milliseconds, after it for 50 to 300 milliseconds. Such methods use that too; this page does not compute it.",
+        "history": "Mp3 was made largely at the Fraunhofer institute in Erlangen; Karlheinz Brandenburg led the development. He tested it on “Tom’s Diner”, sung by Suzanne Vega without accompaniment. Where other music already sounded good, her voice, in his words, still sounded horrible.",
+        "pictures": "The same for the eye, with pictures:"
+      },
+      "computed": {
+        "order": "The page goes from the loudest tone to the softest. Each is compared with the threshold lifted by those already heard. Hidden tones hide nothing in turn. So everything left out is hidden by what remains. The curve as drawn counts the softer heard tones too, so a heard tone can lie up to about 1 dB below it.",
+        "rule": "A tone is heard if it reaches the threshold that the quiet and the louder heard tones give at its place.",
+        "own": "This order and the counting of the bits are derived for this page. It looks for the lowest place of the threshold at nine points of every band. There is no time loop.",
+        "left_out": "Left out: every ear hears differently. Noise hides more than a tone does. Real methods cut the sound into short pieces, use what the two channels have in common, and share out their bits differently. And two tones close together beat; that is sometimes heard even where the model calls the softer one hidden:"
+      },
+      "symbols": {
+        "Tq": "threshold in quiet",
+        "f": "pitch",
+        "z": "pitch on the ear’s own scale",
+        "T": "threshold a tone lifts",
+        "P": "loudness of this tone",
+        "dz": "distance from the loud tone, positive upwards",
+        "S": "how far the threshold falls beside the tone",
+        "Tall": "threshold with all heard tones",
+        "Ti": "threshold that tone i lifts",
+        "b": "bits a number in a band",
+        "Pmax": "loudness of the strongest heard tone in the band",
+        "Tmin": "lowest place of the threshold in the band",
+        "R": "bits a second for one channel",
+        "RCD": "bits a second on the CD, one channel",
+        "B": "width of a band",
+        "Pk": "loudness of tone k",
+        "fk": "pitch of tone k",
+        "Hk": "the louder tones that are heard"
+      }
+    },
+    "checks": {
+      "cases": {
+        "masking": {
+          "quiet": {
+            "title": "In quiet: 22.95 dB at 100 Hz",
+            "setting": "Tone A at 100 Hz. It is the louder one, so only the quiet counts for it.",
+            "reads": "The formula for the threshold in quiet, with 0.1 kHz.",
+            "why": "Tests the dashed curve at a low tone."
+          },
+          "same": {
+            "title": "The same pitch: 71.63 dB",
+            "setting": "Tone A at 1000 Hz and 80 dB, tone B at the same pitch.",
+            "reads": "The loudness less 0.275 times 8.51 Bark, less 6.025.",
+            "why": "Tests the ear’s scale and the peak of the curve."
+          },
+          "above": {
+            "title": "An octave higher: 36.67 dB",
+            "setting": "Tone B at 2000 Hz.",
+            "reads": "The formula for more than one Bark above: 4.59 Bark.",
+            "why": "Tests the gentle slope that hides the higher tones."
+          },
+          "below": {
+            "title": "A little lower: 27.36 dB",
+            "setting": "Tone B at 800 Hz.",
+            "reads": "The formula for more than one Bark below: 1.37 Bark.",
+            "why": "Tests the steep slope. The page adds the threshold in quiet and so lies 0.02 dB higher."
+          },
+          "cd": {
+            "title": "The CD: 1411.2 kbit/s",
+            "setting": "Both channels of a CD.",
+            "reads": "16 bits, 44,100 times a second, twice.",
+            "why": "Tests the number all savings are compared with."
+          },
+          "one_tone": {
+            "title": "One tone: 1.6 kbit/s",
+            "setting": "Tone A alone; tone B is set to 0 dB and cannot be heard.",
+            "reads": "Twice 160 Hz times 5 bits.",
+            "why": "Tests the bits: their rounding up, the lowest place in the band and the numbers a second.",
+            "step": "The sources give 6.02 dB a bit and the lowest place of the threshold. In the band from 920 to 1080 Hz it lies at 51.67 dB, 28.33 dB below the tone. Divided by 6.02 that is 4.7, rounded up 5 bits. A band of 160 Hz needs 320 numbers a second."
+          }
+        }
+      },
+      "symbols": {
+        "masking_Tq": "threshold in quiet",
+        "masking_T": "threshold beside the loud tone",
+        "masking_P": "loudness of the loud tone",
+        "masking_z": "its pitch on the ear’s own scale",
+        "masking_dz": "distance from the loud tone",
+        "masking_R": "bits a second",
+        "masking_B": "width of the band",
+        "masking_Tmin": "lowest place of the threshold in the band"
+      }
+    }
+  }
+}

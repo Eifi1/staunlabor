@@ -1,0 +1,113 @@
+{
+  "experiments": {
+    "coriolis": {
+      "at": {
+        "seats": "A round platform turns slowly; two people sit opposite each other at its edge and roll a ball across.",
+        "misses": "The ball curves away and misses, though nobody pushes it. At 6 turns a minute a sliding puck, thrown straight at 3 m/s, misses the other seat by 86°; aiming 50° ahead hits it. A rolled ball needs 43°."
+      },
+      "view": "The carousel from above: the two seats, the aim dashed and the ball's path",
+      "play": {
+        "title": "Aim and throw",
+        "hint": "Throw straight at the other seat once, then switch to “From outside”: there the puck flies straight.",
+        "sling_hint": "Or pull back from your own seat with the mouse or a finger, as on a sling: direction and length give the aim and the speed, letting go throws. Taking the rim and pushing turns the carousel.",
+        "throw": "Throw",
+        "aim_lead": "Aim ahead",
+        "frame": "View",
+        "frames": {
+          "riding": "Riding along",
+          "outside": "From outside"
+        },
+        "body": "What is thrown",
+        "bodies": {
+          "puck": "Sliding puck",
+          "ball": "Rolling ball"
+        },
+        "aim": "Aim",
+        "aim_hint": "How far beside the other seat it is aimed, anticlockwise positive.",
+        "speed": "Speed of the throw",
+        "rpm": "Carousel's speed",
+        "rpm_unit": "rpm",
+        "rpm_hint": "Positive: anticlockwise, seen from above.",
+        "miss": "Missed by",
+        "flight": "On its way",
+        "no_lead": "At this speed no throw reaches the other seat: it turns away too fast."
+      },
+      "model": {
+        "intro": "Seen from outside, there is no force pushing the puck aside. When it leaves the hand it has two velocities: the throw, and the speed at which the thrower is carried round at the edge.",
+        "puck": "So seen from outside it flies straight – just not to where the thrower aimed.",
+        "riding": "Whoever rides along sees the same path curved, and explains it with two fictitious forces that appear only in the turning frame: the Coriolis force across the motion and the centrifugal force outward. Seen from outside, neither exists. Nor does a centripetal force pull the puck inward: it flies straight.",
+        "ball": "A rolling ball is stranger still: the platform keeps turning under it, and the friction that keeps it rolling turns its velocity steadily along – at 2/7 of the platform's rate. Seen from outside, it runs on a circle."
+      },
+      "symbols": {
+        "r0": "where the ball is let go",
+        "u": "the throw, measured on the carousel",
+        "omega": "the carousel's turn",
+        "primed": "acceleration, velocity and place as a rider measures them",
+        "k": "how hard the ball is to set spinning: 2/5 for a solid ball"
+      },
+      "sweet": {
+        "nobody": "Nobody pushes the ball aside. The curve comes from turning along oneself: while the ball is on its way, the other seat moves on. The same “force” on the turning Earth deflects the winds flowing into a low-pressure area and makes them circle round it.",
+        "ball": "And a rolled ball is not straight even from outside: rolling on the turning platform, it runs on a circle at 2/7 of the carousel's rate."
+      },
+      "computed": {
+        "system": "Both paths have closed forms: the puck on a straight line, the ball on a circle, both seen from outside and turned back for the rider. Where the ball reaches the edge again, and where one must aim to hit, the page finds by halving. The test holds the puck's turned-back path to a stepped solution with the Coriolis and the centrifugal force."
+      },
+      "target": "Target"
+    },
+    "checks": {
+      "cases": {
+        "coriolis": {
+          "at_rest": {
+            "title": "Standing still: the throw as a chord",
+            "setting": "The carousel at rest (0 rpm); the puck at 3 m/s, aimed 30° beside the other seat.",
+            "reads": "The puck goes straight, from the thrower's seat along a chord to the rim. The angle at the rim between the chord and the diameter is half the angle at the centre on the same arc: the puck arrives 2 · 30° = 60° beside the other seat.",
+            "why": "Checks which way the aim turns and where the page finds the rim: with no turning, only geometry is left. The page finds the rim by halving the flight time sixty times; the two meet to 10⁻⁹.",
+            "step": "With no force the puck goes straight (first source). Its path and the line to the other seat both start at the thrower's seat on the rim; by Euclid the angle at the centre, between the other seat and the path's end, is twice as large (second source)."
+          },
+          "straight_puck": {
+            "title": "The straight throw misses by 86°",
+            "setting": "6 rpm, radius 2 m; the puck at 3 m/s aimed straight at the other seat.",
+            "reads": "Seen from outside the puck goes straight, with the throw u and, across it, the speed ΩR the thrower rides at. Its chord leans δ off the diameter and ends 2δ short of the other seat, which has meanwhile moved on by Ωt.",
+            "why": "Checks both things that turn the throw aside: the thrower's own ride, δ = 22.7°, and the turning during the 1.13 s of flight. Together 86.3° clockwise, as the riders see it.",
+            "step": "The first source gives the velocity seen from outside, v₀ = v + Ω × r: the throw and, across it, ΩR, so tan δ = ΩR/u. By Euclid the chord ends 2δ short of the other seat and is 2R·cos δ long, as the angle in a semicircle is right; at the speed √(u² + Ω²R²) the flight takes t. The rider turns it all back by −Ωt (fourth source)."
+          },
+          "coriolis_push": {
+            "title": "The Coriolis force as the puck leaves the hand",
+            "setting": "6 rpm, radius 2 m; the puck at 3 m/s straight at the other seat, read at the moment of the throw, riding along.",
+            "reads": "A rider sees the puck pushed across the throw at 2Ωu: the Coriolis force per kilogram. At the throw the centrifugal force points outward along the line of the throw and adds nothing across it.",
+            "why": "Checks the turning back into the riders' view: 3.77 m/s² to the right, as an anticlockwise turn demands. Read off the page's path as a second derivative over three steps of 1 ms; the method is 7 · 10⁻⁷ off.",
+            "step": "The source gives the equation of motion in a uniformly turning frame; with no force, U = 0. At the moment of the throw v′ is the throw, square to Ω, and r′ is the seat, on the line of the throw: across it only 2Ωu is left."
+          },
+          "ball_turn": {
+            "title": "The rolled ball turns at 2/7",
+            "setting": "6 rpm, radius 2 m; the rolling ball at 3 m/s straight at the other seat, seen from outside.",
+            "reads": "Rolling, the ball must keep up with the plate under it. The friction that makes it do so turns its velocity steadily, at Ω/(1 + m r²/I), for a solid ball 2/7 of the platform's rate: seen from outside it runs on a circle.",
+            "why": "Checks the rolling's factor: 10.29° a second, not the carousel's 36°. Read off the heading of the first and the last piece of the path drawn; on a circle every chord points exactly where the ball heads at the middle of its arc."
+          },
+          "spiral": {
+            "title": "The spiral: a throw that cancels its own speed",
+            "setting": "20 turns a minute, radius 2 m; the puck at 4.2 m/s, aimed 83° ahead of the other seat, seen riding along.",
+            "reads": "The throw points almost against the thrower's own ride: across, u·sin α all but cancels the speed ΩR, leaving u·cos α, with which the puck creeps slowly through the middle, seen from outside. Its chord is 2R·u·cos α/|v₀| long, and at |v₀| the flight takes t.",
+            "why": "Checks the time of flight when the throw all but cancels its own seat's speed: 7.8 s, in which the carousel turns 2.6 times. A rider sees a spiral that crosses the line between the seats six times.",
+            "step": "From outside the puck flies straight (second source) with v₀ = u + Ω × r (first source). Towards the middle it moves at u·cos α; its chord leans β off the diameter, cos β = u·cos α/|v₀|, and by Euclid is 2R·cos β long, the angle in a semicircle being right. Divided by |v₀| that gives the time of flight t."
+          }
+        }
+      },
+      "symbols": {
+        "miss": "how far beside the other seat the throw arrives, anticlockwise positive",
+        "aim": "how far beside the other seat it is aimed",
+        "lean": "the path's lean off the diameter, seen from outside",
+        "platform_rate": "the carousel's rate of turning",
+        "platform_radius": "the carousel's radius",
+        "throw": "the throw's speed, measured on the carousel",
+        "flight": "time of flight to the rim",
+        "primed": "acceleration, velocity and place as a rider measures them",
+        "a_across": "acceleration across the throw, as a rider measures it",
+        "n_up": "the plate's normal, pointing up",
+        "heading_rate": "how fast the ball's heading turns, seen from outside",
+        "speed_outside": "the puck's speed seen from outside",
+        "platform_turns": "the carousel's turns during the flight"
+      }
+    }
+  }
+}

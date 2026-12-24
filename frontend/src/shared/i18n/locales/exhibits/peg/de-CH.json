@@ -1,0 +1,114 @@
+{
+  "experiments": {
+    "peg": {
+      "at": {
+        "peg": "Ein Pendel schwingt vor einer Wand. Unter dem Aufhängepunkt steckt ein Stift: Jedes Mal, wenn der Faden durch die Senkrechte schwingt, fängt der Stift ihn ab, und die Kugel schwingt auf einem kleineren Kreis um den Stift weiter.",
+        "height": "Der Weg ist ein anderer, die Höhe nicht: Die Kugel steigt genau bis zur Linie, von der sie losgelassen wurde. Steckt der Stift tief genug, kann sie das nicht mehr – sie überschlägt sich, oder der Faden wird schlaff."
+      },
+      "refused": "Der Stift muss zwischen Aufhängung und Kugel stecken.",
+      "view": "Das Pendel, der Stift und gestrichelt die Höhe, von der die Kugel losgelassen wurde; der Stift lässt sich mit dem Finger verschieben",
+      "play": {
+        "title": "Das Pendel loslassen",
+        "hint": "Ziehen Sie den Stift nach oben oder unten, oder wählen Sie unten einen der drei Fälle.",
+        "drag_hint": "Oder fassen Sie die Kugel mit der Maus oder dem Finger, lenken Sie sie aus und lassen Sie los.",
+        "let_go": "Loslassen",
+        "outcome_same_height": "Die Kugel steigt am Stift genau so hoch wie auf der anderen Seite.",
+        "outcome_slack": "Zu viel Schwung für den kleinen Kreis, zu wenig für den Überschlag: Der Faden wird schlaff.",
+        "outcome_over_the_top": "Genug Schwung: Die Kugel überschlägt sich um den Stift.",
+        "events": {
+          "caught": "Der Stift fängt den Faden ab.",
+          "released": "Der Faden löst sich vom Stift.",
+          "slack": "Der Faden wird schlaff: Die Kugel fliegt frei.",
+          "taut": "Der Faden spannt sich mit einem Ruck.",
+          "over_the_top": "Überschlag: Der Faden wickelt sich um den Stift.",
+          "wound": "Der Faden hat sich im Flug über den Stift gelegt: Er bleibt um ihn gewickelt."
+        }
+      },
+      "figures": {
+        "height": "Starthöhe",
+        "radius": "Kleiner Kreis",
+        "loop": "Für den Überschlag nötig",
+        "slack": "Schlaff ab Höhe",
+        "reached": "Erreicht am Stift, gerechnet"
+      },
+      "change": {
+        "title": "Das Exponat verändern",
+        "hint": "Jede Änderung lässt die Kugel neu los.",
+        "start": "Ausschlag beim Loslassen",
+        "peg": "Tiefe des Stifts",
+        "peg_hint": "Wie weit unter der Aufhängung der Stift steckt.",
+        "length": "Länge des Fadens"
+      },
+      "model": {
+        "intro": "Der Faden zieht immer quer zur Bewegung der Kugel. Er lenkt sie um, aber er leistet keine Arbeit: Was die Kugel an Bewegung hat, hat sie allein aus ihrem Fall.",
+        "energy": "Darum hängt ihr Tempo nur davon ab, wie tief sie unter ihrer Starthöhe ist – egal, auf welchem Kreis. Oben, wo sie umkehrt, ist sie wieder auf der Starthöhe.",
+        "pull": "Ein Faden kann nur ziehen. Oberhalb des Stifts muss er die Kugel auf ihrem Kreis halten, und die Schwerkraft hilft dabei; ist die Kugel dort zu langsam, würde er stossen müssen – er wird schlaff, und die Kugel fliegt frei, bis er sich wieder spannt."
+      },
+      "symbols": {
+        "v": "das Tempo der Kugel",
+        "z": "ihre Höhe über dem tiefsten Punkt",
+        "h": "die Höhe, von der sie losgelassen wurde",
+        "g": "Fallbeschleunigung, 9.81 m/s²",
+        "f": "der Zug des Fadens",
+        "r": "der Radius des kleinen Kreises: Fadenlänge weniger Tiefe des Stifts",
+        "phi": "der Winkel um den Stift, von unten gemessen",
+        "z_slack": "die Höhe, auf der der Faden schlaff wird"
+      },
+      "sweet": {
+        "height": "Der Weg ändert sich, die Höhe nicht: Die Energie merkt sich, woher die Kugel kam. So hat Galilei gezeigt, dass eine Kugel, die eine Rampe hinunterrollt, auf jeder Gegenrampe wieder gleich hoch steigt.",
+        "loop": "Über den Stift schlägt sie, wenn sie von mindestens zweieinhalb Radien des kleinen Kreises losgelassen wurde: Oben muss sie noch so schnell sein, dass der Faden zieht.",
+        "slack": "Dazwischen wird der Faden auf dieser Höhe schlaff.",
+        "now": "Hier wurde die Kugel {{h}} cm über dem tiefsten Punkt losgelassen; für den Überschlag bräuchte es {{loop}} cm.",
+        "cases": {
+          "same_height": "Gleiche Höhe",
+          "slack": "Schlaffer Faden",
+          "over_the_top": "Überschlag"
+        }
+      },
+      "computed": {
+        "system": "Drei Bewegungen, je eine Gleichung: das Pendel um die Aufhängung, das kürzere um den Stift, und der freie Flug, solange der Faden schlaff ist. Der Rechenkern schreitet mit dem Runge-Kutta-Verfahren in Schritten von einer Millisekunde voran und sucht jeden Wechsel – Stift fängt, Faden löst sich, wird schlaff, spannt sich – innerhalb seines Schritts durch Halbieren, damit er genau dort geschieht, wo er hingehört.",
+        "gravity": "die Schwerkraft, die im freien Flug allein wirkt"
+      }
+    },
+    "checks": {
+      "cases": {
+        "peg": {
+          "same_height": {
+            "title": "Gleich hoch auf beiden Seiten",
+            "setting": "Faden 1 m, Stift 50 cm unter der Aufhängung, bei 30° losgelassen; sechs Sekunden lang.",
+            "reads": "Der Faden zieht quer zur Bewegung und leistet keine Arbeit: Am Stift steigt die Kugel wieder auf die Höhe L(1 − cos θ₀), von der sie losgelassen wurde.",
+            "why": "Prüft, dass der Stift beim Abfangen das Tempo der Kugel erhält und nicht ihre Winkelgeschwindigkeit: 13.3975 cm hoch. Die Seite liest die Kugel jede Millisekunde, und der Umkehrpunkt liegt zwischen zwei Lesungen: daher 2 · 10⁻⁷ Abweichung."
+          },
+          "period": {
+            "title": "Die Periode auf zwei Kreisen",
+            "setting": "Wie oben: Faden 1 m, Stift 50 cm tief, bei 30° losgelassen; gemessen vom ersten bis zum vierten Mal, da der Stift den Faden abfängt.",
+            "reads": "Hin schwingt die Kugel eine halbe Periode am ganzen Faden, zurück eine halbe um den Stift, jede mit ihrem eigenen Ausschlag.",
+            "why": "Prüft die beiden Bewegungsgleichungen und die Wechsel zwischen ihnen, die die Seite innerhalb ihres Schritts sucht: 1.755778 s, auf 10⁻⁹ genau. K ist hier als Integral summiert, nicht wie in der Engine über das arithmetisch-geometrische Mittel.",
+            "step": "Die erste Quelle gibt ω = √(g/L), die zweite die Pendelgleichung in der Zeit ω·t und ihre Periode 4K, die dritte K. Eine halbe Periode in Sekunden ist also 2√(ℓ/g)·K(sin(α/2)): einmal mit ℓ = L und α = θ₀, einmal mit ℓ = r und dem Ausschlag φ₀, der um den Stift dieselbe Höhe erreicht."
+          },
+          "loop": {
+            "title": "Ab welcher Tiefe die Kugel überschlägt",
+            "setting": "Faden 1 m, aus der Waagrechten losgelassen, der Stift 60 cm tief: an der Grenze. Gesucht ist die Grenze durch Halbieren zwischen 55 und 65 cm.",
+            "reads": "Oben am kleinen Kreis muss der Faden noch ziehen. Mit dem Tempo aus der Starthöhe heisst das h ≥ 5r/2; aus der Waagrechten, h = 1 m, also r ≤ 40 cm, der Stift mindestens 60 cm tief.",
+            "why": "Prüft den Überschlag in der Zeitschleife selbst, nicht die Formel der Seite: ab 59.99999 cm. Steckt der Stift knapp höher, wäre der Faden oben nur einen Augenblick schlaff, kürzer als ein Schritt; das sieht die Seite nicht, daher 2 · 10⁻⁷ Abweichung.",
+            "step": "Die Quelle gibt den Zug des Fadens, mg(3cos θ − 2cos θ_m), für ein Pendel, das bei θ_m umkehrt. Um den Stift ist der Radius r, und für cos θ_m steht die Starthöhe: 1 − h/r. Oben, bei cos θ = −1, ist der Zug mg(2h/r − 5)."
+          },
+          "slack": {
+            "title": "Wo der Faden schlaff wird",
+            "setting": "Faden 1 m, Stift 55 cm tief, aus der Waagrechten losgelassen: der Fall «Schlaffer Faden».",
+            "reads": "Der Faden wird schlaff, wo sein Zug null wird: v²/r + g·cos φ = 0. Mit dem Tempo aus der Starthöhe liegt das auf der Höhe (r + 2h)/3.",
+            "why": "Prüft, wo die Seite den freien Flug beginnen lässt: 81.6667 cm über dem tiefsten Punkt, auf 10⁻⁹ genau, denn die Seite sucht den Moment innerhalb ihres Schritts.",
+            "step": "Die Quelle gibt den Zug mg(3cos θ − 2cos θ_m) für ein Pendel, das bei θ_m umkehrt. Um den Stift steht für cos θ_m die Starthöhe: 1 − h/r. Null gesetzt gibt das cos φ = 2(1 − h/r)/3, und die Höhe r(1 − cos φ) = (r + 2h)/3."
+          }
+        }
+      },
+      "symbols": {
+        "r_small": "Radius des kleinen Kreises: Fadenlänge weniger Tiefe des Stifts",
+        "phi_peg": "Winkel um den Stift, von unten gemessen",
+        "phi0_peg": "Ausschlag um den Stift",
+        "pull": "Zug des Fadens",
+        "depth": "Tiefe des Stifts unter der Aufhängung"
+      }
+    }
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "experiments": {
+    "voltaic": {
+      "at": {
+        "lemon": "En un limón hay clavados un clavo galvanizado y una moneda de cobre que no se tocan. Un voltímetro entre los dos marca unos 0,9 V.",
+        "row": "Un diodo luminoso conectado a ellos se queda apagado. Pero si se unen varios limones en fila, el cobre de uno con el zinc del siguiente, brilla débilmente.",
+        "volta": "El 20 de marzo de 1800, Alessandro Volta describió a la Royal Society de Londres la primera pila: muchos pares de metales apilados, con cartón o tela empapados en agua salada entre ellos. Creía que la corriente venía del contacto entre los metales y daba poca importancia al agua salada."
+      },
+      "view_scene": "Limones cortados en fila, cada uno con dos placas de metal, y una lámpara en el cable",
+      "view_chart": "La corriente con uno a doce limones",
+      "view_trick": "La tensión cuando se añade sal de zinc o sal de cobre",
+      "metals": {
+        "zinc": "Zinc",
+        "iron": "Hierro",
+        "nickel": "Níquel",
+        "copper": "Cobre"
+      },
+      "metals_the": {
+        "zinc": "el zinc",
+        "iron": "el hierro",
+        "nickel": "el níquel",
+        "copper": "el cobre"
+      },
+      "lamps": {
+        "red": "LED rojo",
+        "white": "LED blanco",
+        "bulb": "bombilla",
+        "resistor": "1000 Ω"
+      },
+      "chart": {
+        "axis_current": "Corriente (mA)",
+        "axis_lemons": "Limones en la fila",
+        "most": "como mucho {{most}} mA",
+        "caption": "La corriente según el número de limones. Por un diodo no pasa nada hasta que la tensión de la fila le basta. Cada limón más añade menos corriente que el anterior; ninguna fila alcanza el límite de trazos."
+      },
+      "trick": {
+        "zinc": "sal de zinc: la tensión baja",
+        "copper": "sal de cobre: sin efecto",
+        "daniell": "a trazos: si el cobre participara",
+        "axis_shift": "Cambio de la tensión (mV)",
+        "axis_salt": "sal disuelta, veces",
+        "caption": "Qué hace la tensión entre zinc y cobre en ácido cuando hay más sal disuelta. Línea que baja: sal de zinc según la ecuación de Nernst; la banda detrás es la pendiente medida en ácido clorhídrico diluido con su error, dibujada como recta. Horizontal: sal de cobre, medida sin efecto. A trazos: lo que haría la sal de cobre si los iones de cobre tomaran los electrones."
+      },
+      "play": {
+        "title": "Limones en fila",
+        "hint": "Elija dos placas y una lámpara y ponga limones en fila. «Hasta que brille» toma tantos como necesita el diodo. El reloj corre mientras pasa corriente: un cuarto de hora por segundo, un día como mucho.",
+        "until": "Hasta que brille",
+        "left": "Placa izquierda",
+        "right": "Placa derecha",
+        "lamp": "En el cable",
+        "lemons": "Limones en la fila",
+        "lemons_hint": "Cada limón más aporta su tensión y también su resistencia interna.",
+        "resistance": "Resistencia interna por limón",
+        "resistance_hint": "Cuánto le cuesta a la corriente atravesar el limón. Unas placas más grandes y más juntas la bajan. La marca: 1727 Ω, de una medición en un limón.",
+        "caption": "Los limones cortados. Puntos en el cable: electrones de camino de la placa negativa a la positiva. En el jugo: iones del metal que se disuelve, iones de hidrógeno (H⁺) del ácido y, en la placa positiva, burbujas de hidrógeno (H₂). El ritmo y el número de puntos están dibujados, no calculados.",
+        "current_tile": "Corriente",
+        "electrons_tile": "Electrones por segundo",
+        "trillion": "billones",
+        "cell_tile": "Un limón, medido",
+        "table_tile": "Según la tabla",
+        "open_tile": "Fila sin lámpara",
+        "lamp_tile": "En la lámpara",
+        "dissolved_tile": "Disuelto por limón",
+        "gas_tile": "Hidrógeno por limón",
+        "status": {
+          "same": "Dos placas del mismo metal: ninguna cede sus electrones más fácilmente que la otra, y no hay tensión.",
+          "dark": "{{open}} V son pocos: el diodo necesita unos {{volts}} V y sigue apagado. En este modelo brilla a partir de {{needed}} limones.",
+          "lit": "El diodo brilla: {{current}} mA pasan por él y por cada limón. En cada uno se disuelve {{metal}}.",
+          "bulb": "La bombilla sigue apagada: pasan {{current}} mA y necesita {{needs}} mA. Ninguna fila supera {{most}} mA, por larga que sea. Harían falta {{lemons}} limones como estos para dar su potencia.",
+          "resistor": "En la resistencia hay {{across}} V y pasan {{current}} mA. Sin ella serían {{open}} V: el resto se pierde dentro de los limones."
+        }
+      },
+      "model": {
+        "intro": "En cada placa ocurre algo distinto. En el zinc, los átomos pasan al jugo como iones y dejan electrones en el metal. En el cobre, iones de hidrógeno del ácido toman electrones y se vuelven gas. Para que ambas cosas sigan, los electrones tienen que ir del zinc al cobre, y para eso solo está el cable.",
+        "reaction": "Un átomo de zinc cede dos electrones y dos iones de hidrógeno los toman. Mientras tanto, en el jugo se mueven iones y cierran el circuito.",
+        "table_intro": "Cuál de dos metales cede más fácilmente sus electrones lo dice la tabla de potenciales estándar: cada metal en una disolución de su propia sal, comparado con el hidrógeno. Cuanto más bajo el valor, más fácilmente cede electrones el metal. El zinc está en −0,76 V, el cobre en +0,34 V.",
+        "table": "Si cada metal está en su propia sal, la tensión es la diferencia de los dos valores. Para zinc y cobre son 1,10 V, la tensión de la pila de Daniell de 1836.",
+        "table_numbers": "En el limón esto no vale, porque en el jugo apenas hay cobre disuelto. Jerry Goodisman sumergió pares de metales en ácido cítrico al cuatro por ciento y leyó 0,91 V para zinc y cobre. Zinc y níquel dieron incluso 0,93 V, cuando la tabla solo hace esperar 0,50 V. Por eso la página toma para cada par la tensión medida. El hidrógeno ocupa el lugar del cobre, y para él vale la ecuación de Nernst:",
+        "nernst": "Cuanto más zinc hay ya disuelto, menor es la tensión; cuanto más ácida la disolución, mayor. El cobre disuelto no aparece.",
+        "nernst_numbers": "Diez veces más zinc disuelto cuesta, según esta ecuación, 29 mV a 21 °C. Goodisman midió 30 ± 2 mV en ácido clorhídrico diluido. Por debajo de un pH de unos 3,8 la tensión ya no seguía a la acidez como dice la ecuación: probablemente porque ahí el zinc se disuelve de forma apreciable también sin corriente. También por eso la página toma valores medidos.",
+        "current_intro": "Un limón es una pila débil, pues su interior frena la corriente como una resistencia. En una fila se suman las tensiones, pero también las resistencias internas.",
+        "current": "La tensión que la fila tiene de más sobre la que el diodo necesita para sí empuja la corriente por todas las resistencias del circuito. Si la tensión no basta, no pasa nada. Un diodo cuenta aquí como una tensión fija (R = 0); la bombilla y la resistencia, como resistencia sin tensión propia.",
+        "current_numbers": "La resistencia interna viene de una medición en el Inter-University Accelerator Centre de Nueva Delhi: un limón dio casi 0,9 V sin carga y 0,33 V con 1000 Ω, así que r = 1727 Ω. Con este valor, dos limones hacen pasar 0,04 mA por el diodo rojo y tres 0,20 mA. Los diodos usuales están hechos para 1 mA hasta más de 20 mA, por eso brilla solo débilmente.",
+        "limit": "Cada limón más aporta la misma tensión y la misma resistencia. Por eso la corriente queda por debajo de la que daría un solo limón en cortocircuito. Y ningún limón entrega más potencia que E²/(4r).",
+        "limit_numbers": "Para el limón de esta página con zinc y cobre son 0,53 mA y 0,12 mW. Una bombilla de linterna (tipo PR2) necesita 500 mA y 1,19 W: al menos 9841 limones así, y en muchas filas una al lado de otra.",
+        "faraday": "A cada átomo de zinc disuelto le corresponden dos electrones. Por eso la masa disuelta crece con la carga I·t que ha pasado y es igual en cada limón de la fila (ley de Faraday).",
+        "faraday_numbers": "Con el diodo rojo encendido por tres limones, la corriente disuelve 0,25 mg de zinc por limón en una hora y 5,9 mg en un día. En cada cobre se forman mientras tanto 2,2 mL de hidrógeno."
+      },
+      "computed": {
+        "system": "Mientras no se cambie nada, la corriente es siempre la misma en este modelo. Con el tiempo crecen dos magnitudes, igual de rápido en cada limón: la masa disuelta m y el volumen V del hidrógeno.",
+        "rates": "Ambas crecen al compás de la corriente: por cada dos electrones hay un átomo disuelto y una molécula de gas. Con corriente constante son dos rectas.",
+        "solved": "Por eso la página no calcula pasos de tiempo, sino que pone el tiempo en las fórmulas. El volumen de gas vale para 25 °C y 1013 hPa. El reloj se para a las 24 horas.",
+        "left_out": "Un limón de verdad se debilita con el tiempo, y eso se deja aquí de lado: el zinc se disuelve en el jugo ácido también sin corriente, burbujas de hidrógeno se posan en el cobre y el jugo junto a las placas se gasta. Un diodo de verdad no arranca de golpe, sino que brilla un poco ya por debajo de su tensión. Las tensiones están medidas en ácido cítrico, no en frutas, y la resistencia interna de un solo limón vale aquí para todos los metales. Que el hierro y el níquel cedan dos electrones por átomo, como el zinc, es una suposición."
+      },
+      "sweet": {
+        "trick": "En el limón no hay electricidad guardada. Los electrones vienen del zinc, que se disuelve: cada átomo de zinc que pasa al jugo deja dos de ellos en el clavo. Corren por el cable y la lámpara hasta el cobre, y allí los toman iones de hidrógeno del ácido. Esta reacción del zinc con el ácido libera la energía que luce en la lámpara. El limón pone el ácido y deja moverse a los iones; el cobre solo pasa los electrones.",
+        "proof": "¿En qué se nota? El químico Jerry Goodisman pesó las placas antes y después de hacer funcionar la pila: el zinc pesaba menos, el cobre no. Y disolvió sales en ácido clorhídrico diluido, con zinc y cobre sumergidos. Más zinc disuelto bajó la tensión, más cobre disuelto no la cambió. Si los iones de cobre tomaran los electrones, tendría que subir."
+      },
+      "symbols": {
+        "Zn": "átomo de zinc en el clavo",
+        "Zn2": "ion de zinc en el jugo, al que le faltan dos electrones",
+        "e": "electrón",
+        "H": "ion de hidrógeno del ácido",
+        "H2": "molécula de hidrógeno, un gas",
+        "Etab": "tensión según la tabla",
+        "E0": "potencial estándar del metal en el polo positivo y en el negativo",
+        "E": "tensión de un limón sin carga",
+        "Estd": "tensión con todo lo disuelto a 1 mol/L y el gas a 1 atm",
+        "Rg": "constante de los gases, 8,314",
+        "T": "temperatura",
+        "F": "constante de Faraday, 96 485",
+        "conc": "concentración de los iones de zinc y de hidrógeno",
+        "pH2": "presión del hidrógeno",
+        "I": "corriente",
+        "n": "número de limones en la fila",
+        "UD": "tensión que necesita el diodo: 1,7 V rojo, 3,4 V blanco",
+        "r": "resistencia interna de un limón",
+        "R": "resistencia en el cable",
+        "P1": "potencia que entrega un limón",
+        "m": "masa disuelta en un limón",
+        "t": "tiempo que ha pasado la corriente",
+        "M": "masa molar: 65,38 para el zinc",
+        "V": "volumen del hidrógeno en una placa",
+        "Tgas": "temperatura del gas, 298",
+        "p": "presión del aire"
+      }
+    },
+    "checks": {
+      "cases": {
+        "voltaic": {
+          "daniell": {
+            "title": "Zinc y cobre según la tabla: 1,10 V",
+            "setting": "Zinc a la izquierda, cobre a la derecha.",
+            "reads": "Wikipedia, «Daniell cell»: potencial estándar del zinc −0,7618 V, del cobre +0,340 V, tensión sin carga 1,1018 V. Goodisman tiene en su tabla 1,103 V y, al lado, los 0,914 V que midió en ácido cítrico.",
+            "why": "Comprueba la tensión según la tabla que la página pone junto a la medida."
+          },
+          "loaded": {
+            "title": "Un limón con 1000 Ω: 0,33 V",
+            "setting": "Un limón con zinc y cobre, una resistencia de 1000 Ω.",
+            "reads": "Inter-University Accelerator Centre, Nueva Delhi: la tensión entre cobre y zinc es de casi 0,9 V; con la resistencia baja a 0,33 V. Wikipedia: la resistencia interna se obtiene de las dos tensiones y la resistencia.",
+            "why": "Comprueba que el limón de la página cede con 1000 Ω tanto como el medido. Su resistencia interna sale de esta misma medición; la página tiene 0,335 V porque cuenta con 0,914 V sin carga en vez de 0,9 V. Se permite un 2 %."
+          },
+          "slope": {
+            "title": "Más zinc disuelto baja la tensión",
+            "setting": "Un limón con zinc y cobre; el diagrama del truco.",
+            "reads": "Goodisman: la recta por sus mediciones con sulfato de zinc en ácido clorhídrico diluido, no en un limón, tiene la pendiente −0,0130 ± 0,0008 V por unidad de ln[Zn²⁺]; los iones de cobre no tienen efecto.",
+            "why": "Compara la ecuación de Nernst con dos electrones por átomo de zinc, −0,0127 V a 21 °C, con la medición. Se permite su error, un 6 %."
+          },
+          "three": {
+            "title": "Tres limones con el diodo rojo: 0,20 mA",
+            "setting": "Tres limones con zinc y cobre, de 1727 Ω cada uno, y el diodo rojo.",
+            "reads": "Wikipedia: en un diodo rojo caen unos 1,7 V; esta tensión se resta de la de la fuente y el resto se divide según la ley de Ohm.",
+            "why": "Comprueba la corriente que muestra la página: (3 · 0,914 V − 1,7 V)/(3 · 1727 Ω) = 0,2011 mA.",
+            "step": "Ninguna fuente lo calcula para limones. En una fila se suman las tensiones y las resistencias internas de los tres limones; de la suma de las tensiones se quita la del diodo."
+          },
+          "zinc": {
+            "title": "5,9 mg de zinc en un día",
+            "setting": "Tres limones con el diodo rojo durante 24 horas.",
+            "reads": "Wikipedia: con corriente constante, la masa es m = I·t·M/(F·v), con v la valencia del ion. IUPAC: el zinc tiene la masa atómica 65,38.",
+            "why": "Comprueba cuánto zinc se disuelve en cada limón: 0,2011 mA · 86 400 s · 65,38 g/mol/(2 · 96 485 C/mol) = 5,887 mg."
+          },
+          "bulb": {
+            "title": "Limones para una bombilla: 9841",
+            "setting": "Doce limones con zinc y cobre y la bombilla.",
+            "reads": "Wikipedia: una fuente entrega la mayor potencia cuando la resistencia de fuera es igual a la de dentro. Hoja de datos de la bombilla PR2: 2,38 V, 0,50 A, 1,19 W.",
+            "why": "Comprueba el número que está bajo los controles: 1,19 W entre 0,1209 mW, redondeado hacia arriba.",
+            "step": "Si la resistencia de fuera es r, en ella está la mitad de la tensión, y la potencia es (E/2)²/r = E²/(4r). Ningún limón da más, se unan como se unan; así que la potencia de la bombilla dividida por este valor es el menor número posible."
+          }
+        }
+      },
+      "symbols": {
+        "voltaic_Etab": "tensión según la tabla",
+        "voltaic_E0": "potenciales estándar del cobre y del zinc",
+        "voltaic_U": "tensión en la resistencia",
+        "voltaic_E": "tensión de un limón sin carga, 0,914 V",
+        "voltaic_R": "resistencia, 1000 Ω",
+        "voltaic_r": "resistencia interna de un limón, 1727 Ω",
+        "voltaic_Zn": "concentración de los iones de zinc",
+        "voltaic_Rg": "constante de los gases",
+        "voltaic_T": "temperatura, 294,15 K",
+        "voltaic_F": "constante de Faraday",
+        "voltaic_I": "corriente",
+        "voltaic_UD": "tensión del diodo rojo",
+        "voltaic_m": "zinc disuelto por limón",
+        "voltaic_t": "tiempo",
+        "voltaic_M": "masa molar del zinc",
+        "voltaic_N": "menor número de limones",
+        "voltaic_P": "potencia de la bombilla"
+      }
+    }
+  }
+}

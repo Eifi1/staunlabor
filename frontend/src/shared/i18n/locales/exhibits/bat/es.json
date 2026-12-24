@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "bat": {
+      "at": {
+        "home": "Una noche de verano sin luna. Un murciélago vuela hacia una polilla que no puede ver y la atrapa en el aire. Mientras tanto no deja de gritar, solo que tan agudo que las personas no lo oyen.",
+        "code": "Cada grito llega hasta la polilla, y un poco de él vuelve. Cuanto más tarda el eco, más lejos está la polilla: casi seis milésimas de segundo por cada metro. Si no vuelve ningún eco lo bastante fuerte, el murciélago no sabe nada de ella.",
+        "play": "Aquí vuela tan despacio que usted puede ver el sonido. Elija con qué tono y con qué fuerza grita y qué tamaño tiene el insecto. Si quiere oír los gritos, active el sonido: va igual de lento que la imagen."
+      },
+      "view_hunt": "Un murciélago vuela hacia la derecha en busca de una polilla. Los arcos muestran sus gritos, los círculos los ecos y una barra debajo el tiempo desde el último grito",
+      "view_rate": "Cuántos gritos por segundo da el murciélago según la distancia al insecto, y cuántos permitiría el eco",
+      "view_pitch": "Desde qué distancia se oye un insecto según el tono del grito, para tres tamaños",
+      "scene": {
+        "since": "desde el último grito: {{ms}} ms",
+        "echo": "Eco"
+      },
+      "chart": {
+        "axis_rate": "Gritos por segundo",
+        "axis_distance": "Distancia (m)",
+        "limit": "límite del eco",
+        "bat": "murciélago"
+      },
+      "pitch": {
+        "axis_range": "audible hasta (m)",
+        "axis_pitch": "Tono del grito (kHz)",
+        "band": "cazan insectos"
+      },
+      "play": {
+        "title": "La caza a cámara lenta",
+        "hint": "La barra bajo la imagen crece hasta que llega el eco. Entonces mide más o menos lo mismo que la distancia en la imagen: así el murciélago mide el camino con el tiempo. Elija la cámara más lenta para ver el sonido y la más rápida para oír toda la caza.",
+        "speed": "Cámara lenta",
+        "speed_of": "{{n}} veces más lento",
+        "sound_hint": "Los gritos y sus ecos, tan lentos como la imagen y por eso bastante graves para nuestros oídos. Los ecos suenan mucho más fuertes de lo que serían.",
+        "distance": "Distancia al empezar",
+        "approach": "Acercamiento",
+        "approach_hint": "Con qué rapidez se acercan los dos.",
+        "pitch": "Tono del grito",
+        "pitch_hint": "Una onda mide entonces {{wave}} mm. Las personas oyen hasta unos 20 kHz.",
+        "prey": "Tamaño del insecto",
+        "prey_hint": "Aquí el insecto es una bola dura de este diámetro.",
+        "level": "Volumen del grito",
+        "level_hint": "Nivel de presión sonora a 10 cm de la boca.",
+        "caption_hunt": "Amarillo el grito, azul el eco; a trazos si es demasiado débil. Las distancias y el sonido están a escala, los animales no.",
+        "caption_rate": "Grueso: con qué frecuencia grita aquí el murciélago. Fino: con qué frecuencia podría gritar como mucho si cada eco ha de volver antes del grito siguiente. El punto es la distancia de ahora.",
+        "delay_tile": "Tiempo hasta el eco",
+        "echo_tile": "Nivel del eco (audible desde {{least}} dB)",
+        "range_tile": "El insecto se oye hasta",
+        "rate_tile": "Gritos por segundo",
+        "clear_tile": "Ecos de vuelta antes del grito siguiente hasta",
+        "shift_tile": "El eco es más agudo en",
+        "status": {
+          "quiet": "{{distance}} m: el eco es demasiado débil. El murciélago solo oye el insecto a menos de {{range}} m; hasta entonces grita diez veces por segundo.",
+          "close": "{{distance}} m: el eco vuelve a los {{delay}} ms. El murciélago grita {{rate}} veces por segundo.",
+          "buzz": "{{distance}} m: ahora el murciélago grita tan rápido como puede, {{rate}} veces por segundo.",
+          "caught": "Atrapada, tras {{calls}} gritos en {{time}} s.",
+          "missed": "Pasó de largo: ningún grito trajo un eco lo bastante fuerte."
+        }
+      },
+      "model": {
+        "intro": "Los murciélagos no son ciegos. Pero donde no hay luz, tampoco ellos ven nada. Por eso muchos se fabrican su propia señal: gritan y descifran el eco. Aquí les dice cuatro cosas: si hay algo, a qué distancia, con qué rapidez se acerca y si aletea.",
+        "delay": "¿A qué distancia? En el aire de la noche el sonido recorre 340 m por segundo; para ir y volver necesita 5,9 ms por cada metro. Mientras tanto el murciélago vuela un poco al encuentro del eco, y por eso v también está bajo la raya.",
+        "fine": "Oye los tiempos con mucha exactitud. En experimentos, los murciélagos distinguieron dos blancos cuyas distancias diferían en menos de medio milímetro. Son tres millonésimas de segundo.",
+        "level": "¿Hay algo? Solo si el eco es lo bastante fuerte. Del nivel del grito se resta dos veces lo que cuesta el camino: el sonido se reparte por una superficie cada vez mayor y el aire se traga una parte.",
+        "fourth": "De uno a dos metros el eco pierde 12 dB, porque se diluye a la ida y a la vuelta, y otros 2,8 dB en el aire. Por eso gritar más ayuda poco: un grito con diez veces más presión sonora, 140 en vez de 120 dB, llega en este modelo solo al doble, 6,0 en vez de 3,1 m. En murciélagos que cazan se han medido de media entre 114 y 134 dB, a diez centímetros de la boca. En un concierto de rock ruidoso son entre 115 y 120 dB.",
+        "strength": "Cuánto devuelve un insecto depende de la longitud de onda. Aquí una bola dura hace de insecto. Si es mucho menor que la onda, el sonido la rodea casi sin alterarse; con un tono el doble de agudo vuelven entonces 12 dB más. Si es mucho mayor, solo cuenta su tamaño. A 45 kHz una onda mide 7,6 mm.",
+        "shift": "¿Con qué rapidez? Quien vuela hacia una pared oye el eco más agudo que su grito. A 5 m/s y 45 kHz son 1,3 kHz, un tres por ciento.",
+        "horseshoe": "El murciélago grande de herradura hace de ello un arte. Su oído percibe con especial finura los tonos en torno a 83 kHz, y en vuelo grita justo tanto más grave que los ecos llegan ahí; a 5 m/s son 2,4 kHz. Unos experimentos con su pariente japonés mostraron en 2026 que se guía por las paredes y no por la polilla. Más agudo que los ecos de estas ya no vuelve nada, salvo cuando baten las alas de una polilla: hacen el eco más agudo por un instante. Así se delata.",
+        "moth": "Muchas polillas oyen el grito. Para llegar a ellas solo tiene que hacer un camino; el eco, dos. Con un oído que oye desde 54 dB, una polilla de 10 mm advierte a este murciélago a unos 16 m, y él a ella solo a 3,1 m. En este modelo no le sirve de nada: se queda donde está.",
+        "real": "Las cacerías reales son más enredadas. El grito de la mayoría de los cazadores de insectos no es un solo tono: su altura cae deprisa. De cerca gritan más bajo, y justo después de su propio grito oyen peor. La dirección la oyen con dos oídos, entre las hojas hay ecos de todas partes, y un ala que aletea devuelve ora más, ora menos que una bola. Se vio a murciélagos enanos en plena caza reaccionar solo a uno o dos metros, más tarde de lo que este modelo les deja oír."
+      },
+      "computed": {
+        "order": "Para una distancia, todos los números salen directamente de fórmulas; no hay ninguna ecuación diferencial. La caza es una lista de gritos: de la distancia en un grito sale la pausa, y de la pausa, la distancia en el siguiente, hasta que el insecto está al alcance, a 10 cm de la boca.",
+        "pause": "Mientras el murciélago no oye nada, grita cada 100 ms. Después espera tres veces lo que tarda el eco, pero nunca menos de 1/170 s.",
+        "rule": "El factor tres es un supuesto nuestro. Está elegido para que los números cuadren con las mediciones: de 20 a 80 gritos por segundo al acercarse y unos 170 al final. Los investigadores llaman a ese final «buzz», zumbido.",
+        "air": "Cuánto se traga el aire lo dice la norma ISO 9613-1, aquí para 15 °C y un 80 % de humedad. Para una voz de 1 kHz es menos de una centésima de decibelio por metro; a 45 kHz son 1,4 dB y a 100 kHz 3,3 dB. Un eco se oye desde 20 dB, con cierto margen para el ruido del propio vuelo.",
+        "left_out": "Quedan fuera la dirección, el tiempo para pensar, los ecos de las hojas y del suelo, la huida de la polilla y que los insectos reales no son bolas. El paso de la bola pequeña a la grande es una curva suave; en una bola real oscila algunos decibelios."
+      },
+      "sweet": {
+        "time": "El truco del murciélago: mide el tiempo en vez del camino. Y cuanto más se acerca, antes vuelve el eco y más a menudo puede preguntar, justo cuando importa. En este modelo, tras cada grito espera tres veces lo que tarda el eco. A menos de unos 34 cm tendría que gritar para ello más de 170 veces por segundo, y su laringe no es tan rápida.",
+        "pitch": "Para eso necesita el tono adecuado. Los tonos graves rodean un mosquito como si no estuviera. Los muy agudos rebotan bien, pero el aire se los traga por el camino. Entre unos y otros hay, para cada tamaño, un tono mejor.",
+        "caption": "Desde esta distancia se oye un insecto con un grito de 120 dB, en este modelo. La banda: ahí grita la mayoría de los murciélagos que cazan insectos en el aire, de 20 a 60 kHz.",
+        "best": "Para un insecto de 3 mm el mejor tono está en unos 33 kHz, e incluso entonces solo se oye hasta 2,0 m. A 4 kHz, todavía al alcance de nuestros oídos, no llegaría ni a medio metro; a 150 kHz, a 1,3 m.",
+        "large": "Para un insecto de 10 mm serían aún mejores de 12 a 13 kHz; el grito llega entonces a 4,3 m. Aun así, la mayoría grita más agudo. El modelo solo cuenta el alcance; los tonos agudos muestran además detalles más finos y llaman menos la atención de los insectos."
+      },
+      "symbols": {
+        "t": "tiempo desde el grito hasta el eco, en segundos",
+        "d": "distancia al insecto en el momento del grito, en metros",
+        "c": "velocidad del sonido, 340 m/s a 15 °C",
+        "v": "velocidad de acercamiento, en m/s",
+        "L": "nivel del eco en el murciélago, en dB",
+        "L0": "nivel del grito a 10 cm de la boca, en dB",
+        "S": "fuerza del blanco: cuánto más fuerte o más débil que el sonido que llega es el eco a 10 cm del insecto, en dB",
+        "d0": "distancia de referencia, 0,1 m",
+        "alpha": "lo que se traga el aire por metro, en dB/m",
+        "a": "radio de la bola, en metros",
+        "x": "5/3·(2πa/λ)², pequeño para bolas pequeñas, grande para las grandes",
+        "lambda": "longitud de onda del grito, en metros",
+        "fe": "tono del eco, en kHz",
+        "f": "tono del grito, en kHz",
+        "T": "tiempo de un grito al siguiente, en segundos"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bat": {
+          "near": {
+            "title": "85 cm, 5 ms",
+            "setting": "Insecto a 0,85 m, acercamiento de 1 m/s.",
+            "reads": "Quien grita cada 5 ms solo oye a tiempo ecos de 85 cm como mucho. Al revés, un eco desde 85 cm tarda 5 ms.",
+            "why": "Comprueba el tiempo de ida y vuelta. El murciélago de la fuente está quieto, el nuestro vuela a 1 m/s; eso supone un 0,3 %."
+          },
+          "pause": {
+            "title": "La pausa al buscar",
+            "setting": "Insecto a 6 m, demasiado lejos. El murciélago grita cada 100 ms.",
+            "reads": "En 100 ms el sonido recorre unos 34 m, así que el murciélago oye ecos de 17 m como mucho antes de volver a gritar.",
+            "why": "Comprueba la pausa entre dos gritos al buscar y hasta dónde alcanza. Se admite medio metro de los 34."
+          },
+          "range": {
+            "title": "Una polilla pequeña en Panamá",
+            "setting": "Grito de 32 kHz y 123,4 dB; bola de 40 mm, que devuelve −20 dB.",
+            "reads": "Surlykke y Kalko calculan en 2008, a partir de gritos medidos, a qué distancia nueve especies oyen a su presa. Para Lasiurus ega y una polilla pequeña: 7 m.",
+            "why": "Comprueba a la vez volumen, propagación y aire. Allí hacía 28 °C y había humedad, y ese aire se traga con este tono un tercio menos que el de aquí; por eso aquí son 6,3 m. Se admite un metro."
+          },
+          "shift": {
+            "title": "El de herradura grita más grave",
+            "setting": "Grito de 28,5 kHz, acercamiento de 3,8 m/s.",
+            "reads": "Schoeppler y otros, 2023: para que los ecos lleguen a su mejor tono, un murciélago de herradura que vuela a 3,8 m/s grita 625 Hz más grave.",
+            "why": "Comprueba el efecto Doppler en un animal vivo. Aquí el eco vuelve 644 Hz más agudo. Se admite un 5 %."
+          },
+          "ball": {
+            "title": "Una bola mucho mayor que la onda",
+            "setting": "Grito de 100 kHz, la onda mide 3,4 mm; bola de 40 mm.",
+            "reads": "Una bola de radio a, grande frente a la longitud de onda, tiene a un metro de distancia una fuerza del blanco de 10·log₁₀(a²/4).",
+            "step": "Aquí el eco se cuenta a 10 cm en vez de a 1 m. Tan cerca, la presión sonora es diez veces mayor, es decir, 20 dB más: −40 + 20 = −20 dB.",
+            "why": "Comprueba lo que devuelve el insecto allí donde la onda ya no importa."
+          },
+          "echo": {
+            "title": "El nivel del eco, a mano",
+            "setting": "Grito de 100 kHz y 130 dB, bola de 40 mm a 2,5 m.",
+            "reads": "Surlykke y Kalko nombran los términos de la ecuación del sonar; la norma ISO 9613-1, lo que se traga el aire.",
+            "step": "130 dB − 20 dB por la bola − 2·28,0 dB porque el sonido se reparte de 0,1 a 2,5 m − 2·8,0 dB por 2,4 m de aire a 3,35 dB por metro. Quedan 38,0 dB.",
+            "why": "Comprueba la ecuación entera con un tono del que el aire se traga mucho."
+          }
+        }
+      },
+      "symbols": {
+        "bat_t": "tiempo desde el grito hasta el eco",
+        "bat_d": "distancia al insecto",
+        "bat_c": "velocidad del sonido, 340 m/s",
+        "bat_dP": "distancia desde la que un eco vuelve antes del grito siguiente",
+        "bat_T": "tiempo de un grito al siguiente",
+        "bat_L": "nivel del eco",
+        "bat_L0": "nivel del grito, a 10 cm de la boca",
+        "bat_S": "fuerza del blanco, a 10 cm del insecto",
+        "bat_V": "pérdida en un camino de longitud d",
+        "bat_Lmin": "eco más débil que se oye, 20 dB",
+        "bat_df": "cuánto más agudo es el eco que el grito",
+        "bat_a": "radio de la bola, 0,02 m",
+        "bat_d0": "distancia de referencia, 0,1 m",
+        "bat_alpha": "lo que se traga el aire por metro"
+      }
+    }
+  }
+}

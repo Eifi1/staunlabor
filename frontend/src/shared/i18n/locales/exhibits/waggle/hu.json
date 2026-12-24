@@ -1,0 +1,169 @@
+{
+  "experiments": {
+    "waggle": {
+      "at": {
+        "home": "Egy méh jó virágos mezőt talált. A sötét kaptárba visszatérve a függőleges lépen fut egy rövid darabot egyenesen, és közben rázza a potrohát. Aztán ívben visszatér a kiindulóponthoz, egyszer jobbra, egyszer balra kanyarodva, és újra lefutja ugyanazt a szakaszt. Más méhek szorosan követik, majd kirepülnek.",
+        "code": "Karl von Frisch fejtette meg a táncot; 1973-ban Nobel-díjat kapott. A lépen a „fel” a Napot jelenti. Ha a virágok 40°-kal balra vannak a Naptól, az egyenes futás 40°-kal balra mutat a felfelé iránytól. És minél messzebb vannak, annál tovább rázza magát a méh.",
+        "play": "Itt a lép és a térkép egymás mellett áll. Tegyen virágokat a térképre, és nézze meg, hogyan táncol értük a méh. Vagy olvasson le egy táncot, és keresse meg Ön a virágokat."
+      },
+      "view_dance": "Balra a lép a táncoló méhvel, jobbra a térkép a kaptárral, a Nappal és a virágokkal",
+      "view_run": "Mennyi ideig tart egy rezgőfutás a virágok távolsága szerint",
+      "view_turn": "Mennyit fordul egy óra alatt az ugyanarra a helyre szóló tánc egy júniusi és egy szeptemberi napon",
+      "scene": {
+        "comb": "bent: fel = Nap",
+        "map": "kint: a térkép",
+        "north": "É",
+        "east": "K",
+        "south": "D",
+        "west": "Ny",
+        "no_dance": "nincs tánc"
+      },
+      "chart": {
+        "axis_run": "rezgőfutás (s)",
+        "axis_distance": "távolság (km)"
+      },
+      "turn": {
+        "axis_turn": "elfordulás egy óra alatt (°)",
+        "axis_clock": "időpont (óra)",
+        "even": "egyenletesen: 15°",
+        "june": "június 21.",
+        "autumn": "szeptember 23."
+      },
+      "play": {
+        "title": "A lép és a térkép",
+        "hint": "Húzza a virágokat a térképen, vagy koppintson egy pontra. A „+1 óra” továbbviszi a Napot, a virágok maradnak. A „Tánc olvasása” alatt csak a méh ismeri a helyet: olvassa le a szöget a gyűrűről, 10°-onként egy vonás, és az időt balra lent. A görbe megmondja, milyen messze van az.",
+        "mode": "Mit szeretne tenni?",
+        "mode_set": "Virágok kitűzése",
+        "mode_read": "Tánc olvasása",
+        "hour": "+1 óra",
+        "another": "Új tánc",
+        "check": "Ellenőrzés",
+        "distance_set": "A virágok távolsága",
+        "distance_read": "A zászlója távolsága",
+        "bearing_set": "A virágok iránya",
+        "bearing_read": "A zászlója iránya",
+        "bearing_hint": "A kaptártól, az óramutató járása szerint: 0° észak, 90° kelet, 180° dél, 270° nyugat.",
+        "clock": "Időpont",
+        "clock_hint": "A winterthuri óra, nyáron nyári időszámítás szerint. Ettől függ, hol áll a Nap.",
+        "day": "Nap",
+        "sun_up": "Térkép elforgatása, amíg a Nap felül nem lesz",
+        "sun_up_hint": "Ekkor a lépen a futás és a térképen az út ugyanabba az irányba mutat.",
+        "patch": "Mutassa, mennyire szórnak a táncok",
+        "patch_hint": "Az a folt, ahová ebben a modellben az erre a helyre szóló táncok csaknem fele mutat. Olvasáskor csak az „Ellenőrzés” után.",
+        "caption_dance": "Sárga szaggatott vonal: balra a „fel”, jobbra a Nap. Rózsaszín: balra a rezgőfutás, jobbra a virágokhoz vezető út. A kettő közti szög mindkét oldalon ugyanakkora.",
+        "caption_run": "Méheken mért görbe: ennyi ideig tart a rezgőfutás, ha a virágok ilyen messze vannak. Szaggatottan a fenti idő; a sáv a táncok közti szórás.",
+        "sun_tile": "A Nap iránya északtól mérve",
+        "angle_tile": "A futás szöge, a felfelétől jobbra pozitív",
+        "run_tile": "Egy rezgőfutás ideje",
+        "turn_tile": "A tánc elfordulása a következő órában, balra",
+        "stale_tile": "Eltérés egy óra múlva a mostani szöggel",
+        "aside_tile": "A táncok szórása a célnál, mindkét oldalra",
+        "status": {
+          "night": "{{clock}}: a Nap a horizont alatt van, ebben a modellben most egy méh sem táncol.",
+          "up": "A virágok {{distance}} m-re vannak, szinte pontosan a Nap irányában. A méh szinte egyenesen felfelé fut, és közben {{run}} s-ig rázza magát.",
+          "down": "A virágok {{distance}} m-re vannak, szinte pontosan a Nappal ellentétes irányban. A méh szinte egyenesen lefelé fut, és közben {{run}} s-ig rázza magát.",
+          "right": "A virágok {{distance}} m-re vannak, a Naptól {{angle}}°-kal jobbra. A méh futása {{angle}}°-kal jobbra mutat a felfelé iránytól, és {{run}} s-ig rázza magát.",
+          "left": "A virágok {{distance}} m-re vannak, a Naptól {{angle}}°-kal balra. A méh futása {{angle}}°-kal balra mutat a felfelé iránytól, és {{run}} s-ig rázza magát.",
+          "reading": "Hol vannak a virágok? Tűzze a zászlóját a térképre, és nyomja meg az „Ellenőrzés” gombot.",
+          "inside": "Jól olvasta: a zászlója {{apart}} m-re áll a virágoktól. Ebben a modellben maguknak a táncoknak is csaknem a fele ilyen pontos.",
+          "outside": "A zászlója {{apart}} m-re áll a virágoktól: az irányban {{aside}}°, a távolságban {{beyond}} m az eltérés."
+        }
+      },
+      "model": {
+        "intro": "Egy tánc két adatot tartalmaz, egy irányt és egy távolságot. Mindkettő az egyenes szakaszban van, a rezgőfutásban. Az íves visszaút csak a kezdőpontra viszi vissza a méhet.",
+        "angle": "A futás felfelé iránytól mért szöge a virágok iránya mínusz a Nap iránya. A pozitív jobbra, a negatív balra van. A méh így egy égi irányt a nehézségi erőhöz viszonyított irányra fordít le, hiszen a sötét kaptárban a Nap nem látszik, de fel irány van.",
+        "sun": "A Napnak kint sem kell látszania. Elég egy darab kék ég: a fénye polarizált, a Nap állásától függő irányban, és ezt a méhek érzékelik.",
+        "time": "Ennyi ideig tart a rezgőfutás, kerekített számokkal: két egyenes, amelyek körülbelül egy kilométernél találkoznak. Egy másodperc körülbelül 500 m-t jelent, 1,7 s egy kilométert; azon túl minden további másodperc nagyjából 1,5 km-t ad hozzá.",
+        "measured": "Patrick Kohl és Benjamin Rutschmann 2021-ben krajnai méhek 56 táncából határozta meg ezeket az egyeneseket, 100 m és 1,7 km közötti etetőkkel. Azon túl a második egyenes csak meghosszabbítás. Ez összhangban van von Frischsel, aki 4,5 km-re körülbelül 4 s-ot adott meg; itt 4,1 s. Más méhek más tájon más ideig rázzák magukat: egy másik kalibráció négy másodpercből csak 2,8 km-t olvas ki 4,4 km helyett.",
+        "aside": "Az ugyanarra a helyre szóló táncok nem mind pontosan egyformán mutatnak. Jellemzően a σ szöggel térnek el oldalra. A célnál ez annál többet számít, minél messzebb van.",
+        "numbers": "Itt σ = 11,6°, ezzel az értékkel viszi térképre egy kutatócsoport a leolvasott táncokat. Egy kilométernél ez 200 m mindkét oldalra, 4,5 km-nél több mint 900 m. Távolságban a tánc pontosabb: egy kilométerre lévő virágoknál a szórás körülbelül 890-től 1190 m-ig ér.",
+        "arrive": "A tánc tehát a közelbe viszi a többieket, nem a célhoz. Egy kísérletben 47, táncot követő méh repülését kísérték radarral: először egy egyenes szakasz nagyjából a mutatott irányba, aztán kanyargós keresés. Csak 3 találta meg az etetőt, amelynek nem volt illata. Virágoknál az utolsó szakaszon a táncosra tapadt illat segít. A méhek ráadásul szűkebb körben keresnek a cél körül, mint ahogy az egyes futások mutatják; ez összefér azzal, hogy körülbelül nyolc futást átlagolnak.",
+        "proof": "Valóban olvassák a méhek a táncot, vagy csak az illatot követik? Erről sokáig vitatkoztak. Von Frisch az oldalára fektetett egy kaptárt, és eltakarta az eget: fel irány és Nap nélkül a méhek zavarosan táncoltak, a kirepülők pedig mind a négy irányban kerestek. Visszaállította a kaptárt, és néhány perc múlva az élelem irányába repültek. Az illatban semmi sem változott.",
+        "real": "Az igazi méhek nem métereket mérnek. Abból becsülik meg az utat, hogy mennyi táj vonul el a szemük előtt. A kaptárhoz közeli virágokért csak körben táncolnak, bizonyos szögeknél a táncaik rendszeresen kissé mellé mutatnak, és az, hogy milyen élénken táncolnak, elárulja a többinek, mennyire jó az élelem. Ebből semmi sincs benne ebben a modellben."
+      },
+      "computed": {
+        "order": "Itt semmit sem követünk lépésről lépésre, differenciálegyenlet nincs. A napból és az időből adódik a Nap állása Winterthur fölött, ugyanazzal a számítással, mint „A napóra, amelybe beleállunk” című kiállítási tárgynál. Ezt kivonjuk a virágok irányából, a távolságot pedig másodpercekre fordítjuk le. Húzás közben ez minden képhez újra megtörténik.",
+        "azimuth": "A Nap iránya, északtól kelet felé számolva. A H óraszög óránként 15°-kal nő, az A viszont nem: ez a trükk lényege.",
+        "spread": "Az irány szórása σ = 1/√κ, ahol κ = 24,5, egy szám az irányok statisztikájából. Az idő szórása itt egyenes vonalban nő a 100 m-nél mért 0,10 s-ról az 1,7 km-nél mért 0,19 s-ra. Ezt a két végpontot mérték; a köztük és azon túl húzott egyenes a mi feltevésünk. A térképen a folt minden oldalra egy szórásnyira ér; a táncok 47 %-a esik bele.",
+        "left_out": "Kimaradt a szél, a dombok és a kerülők, a futások közti szórás egy táncon belül, a körtánc, és mindaz, amit a méhek a környékükről már tudnak. A futás hossza a képen nem méretarányos, az ideje helyes."
+      },
+      "sweet": {
+        "up": "A méh egy szöggel és egy időtartammal mondja el: ennyivel a Nap mellett, ennyi ideig repülni. A trükk az, hogy a Napot a „fel” iránnyal helyettesíti. Forgassa el a térképet, amíg a Nap felül nem lesz, és a két kép ugyanazt mutatja.",
+        "turn": "Csakhogy a Nap nem áll meg. A virágok igen, ezért a nekik szóló tánc a nap folyamán elfordul, ugyanakkora szöggel, mint a Nap, de az ellenkező irányba. És nem egyenletesen.",
+        "caption": "Ennyit fordul balra egy óra alatt az ugyanarra a helyre szóló tánc, az óra közepénél ábrázolva. Szaggatottan: 15°, mintha a Nap egyenletesen járná körbe a horizontot.",
+        "speed": "Június 21-én Winterthurban kora reggel óránként körülbelül 10°, dél körül 33°. A Nap ekkor magasan áll, és pályájának egy rövid darabja sok irányt söpör végig. Aki 13 és 14 óra között a régi szögnél maradna, egy kilométerre lévő virágoknál 570 m-rel tévesztene. Szeptemberben legfeljebb 20°.",
+        "clock": "A méhek ezt kiegyenlítik. Ismerik a Nap járását, és van belső órájuk: aki sokáig táncol tovább a kaptárban, elfordítja vele a táncát."
+      },
+      "symbols": {
+        "alpha": "a rezgőfutás szöge a felfelé iránytól, jobbra pozitív, fokban",
+        "beta": "a virágok iránya a kaptártól, fokban",
+        "A": "a Nap iránya, az azimutja, fokban",
+        "t": "egy rezgőfutás ideje, másodpercben",
+        "d": "a virágok távolsága, kilométerben",
+        "s": "oldalirányú eltérés a célnál, méterben",
+        "D": "a virágok távolsága, méterben",
+        "sigma": "a táncok jellemző eltérése az irányban, 11,6°",
+        "H": "a Nap óraszöge, a valódi déltől óránként 15°",
+        "delta": "a Nap deklinációja, szöge az égi egyenlítő fölött, fokban",
+        "phi": "földrajzi szélesség, Winterthurban 47,5°"
+      }
+    },
+    "checks": {
+      "cases": {
+        "waggle": {
+          "left": {
+            "title": "40°-kal balra a Naptól",
+            "setting": "Virágok 1000 m-re, irány 50°; június 21., 9:00. A Nap 90°-nál áll.",
+            "reads": "Von Frisch 1973: ha a cél 40°-kal balra van a Naptól, a táncos az egyenes futást 40°-kal balra fordítja a függőlegestől.",
+            "why": "Ellenőrzi a fordítást a Napról a „fel” irányra és az előjelet: a bal az bal marad. Kilenckor a Nap 89,9°-nál áll; fél fok megengedett."
+          },
+          "west": {
+            "title": "Délben, élelem nyugaton",
+            "setting": "Virágok 1000 m-re, irány 270°; június 21., 13:27. A Nap délen áll, 180°-nál.",
+            "reads": "Schürch és Couvillon 2013: élelem a kaptártól nyugatra, a Nap délen, tehát 90°-kal jobbra a Naptól. A méh ugyanúgy 90°-nál táncol.",
+            "why": "Egyszerre ellenőrzi a másik oldalt és a Nap állását. Winterthurban ezen a napon a valódi dél nyári idő szerint 13:27-kor van."
+          },
+          "run": {
+            "title": "Virágok 1,7 km-re",
+            "setting": "Virágok 1700 m-re, irány 165°; június 21., 11:00.",
+            "reads": "Kohl és Rutschmann 2021: 1,7 km-nél a rezgőfutás átlagosan 2,20 s-ig tartott, 0,19 s szórással.",
+            "why": "Az egyenest a legtávolabbi mért pontban ellenőrzi. Ehhez a méréshez illesztették, tehát ez nem előrejelzés. Maga a szórás megengedett, 8,6 %."
+          },
+          "far": {
+            "title": "Messze a mérésen túl",
+            "setting": "Virágok 4500 m-re, irány 165°; június 21., 11:00.",
+            "reads": "Von Frisch 1973: 200 és 4500 m közötti távolságoknál a rázás ideje körülbelül 0,5-ről körülbelül 4 másodpercre nő.",
+            "why": "A meghosszabbított egyenest olyan mérésen ellenőrzi, amelyhez nem illesztették. A forrás egész másodperceket ad meg; fél megengedett, 12,5 %."
+          },
+          "noon": {
+            "title": "A gyors dél",
+            "setting": "Virágok 1000 m-re délen; június 21., 13:00. A 14:00-ig tartó elfordulás számít.",
+            "reads": "Az Egyesült Államok Haditengerészeti Obszervatóriuma megadja a Nap irányának képletét. Von Frisch 1973: a tánc ugyanakkora szöggel fordul, mint a Nap, de az ellenkező irányba.",
+            "step": "A valódi dél körül H kicsi. Ekkor A cos δ/sin(φ − δ)-szor annyit változik, mint H, és H óránként 15°-kal nő. Ha φ = 47,5° és δ = 23,44°, ez 33,8°.",
+            "why": "Ellenőrzi, milyen gyorsan fordul a tánc. Egy teljes óra alatt 33,2°, kicsit kevesebb, mint a dél pillanatában; 3 % megengedett."
+          },
+          "aside": {
+            "title": "Kétszáz méterrel mellette",
+            "setting": "Virágok 1000 m-re, irány 165°; június 21., 11:00.",
+            "reads": "Ohlinger és mások 2025: egy tánc irányát κ = 24,5 értékű von Mises-eloszlással számolják, mert a táncok pontatlanok.",
+            "step": "Ilyen keskeny eloszlásnál a szórás 1/√κ = 0,202 radián, vagyis 11,6°. Két hely D távolságban, egymáshoz képest σ szöggel elfordítva, 2D·sin(σ/2) távolságra van egymástól.",
+            "why": "Az oldalirányú szórást ellenőrzi. Egy kilométernél 202 m."
+          }
+        }
+      },
+      "symbols": {
+        "waggle_alpha": "a rezgőfutás szöge a felfelé iránytól, jobbra pozitív",
+        "waggle_beta": "a virágok iránya",
+        "waggle_A": "a Nap iránya",
+        "waggle_t": "egy rezgőfutás ideje",
+        "waggle_da": "a tánc elfordulása egy óra alatt, balra negatív",
+        "waggle_delta": "a Nap deklinációja, június 21-én 23,44°",
+        "waggle_phi": "földrajzi szélesség, 47,5°",
+        "waggle_s": "oldalirányú eltérés a célnál",
+        "waggle_D": "a virágok távolsága, 1000 m",
+        "waggle_sigma": "az irány szórása",
+        "waggle_kappa": "az irány élességének mértéke, 24,5; minél nagyobb, annál szűkebb"
+      }
+    }
+  }
+}

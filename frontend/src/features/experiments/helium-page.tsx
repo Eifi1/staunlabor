@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/helium";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeliumComputed, HeliumModel, HeliumTrick } from "./helium-sections";
 import { CupView, LevelChart, hourDigits, shareDigits } from "./helium-views";
@@ -66,6 +67,7 @@ export function HeliumPage() {
   return (
     <ExhibitFrame
       exhibit="helium"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.helium.at.cup")}</p>

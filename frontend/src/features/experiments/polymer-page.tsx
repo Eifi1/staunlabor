@@ -9,6 +9,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard, type Tile } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/polymer";
 import { ExhibitFrame } from "./exhibit-frame";
 import { startsRunning, useRunning } from "./play";
 import { IconAction, RestartButton, RunPauseButton } from "./play-controls";
@@ -62,6 +63,7 @@ export function PolymerPage() {
   return (
     <ExhibitFrame
       exhibit="polymer"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.polymer.at.hands")}</p>

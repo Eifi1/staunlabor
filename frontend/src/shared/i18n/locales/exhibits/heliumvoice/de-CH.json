@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "heliumvoice": {
+      "at": {
+        "voice": "Jemand atmet Helium ein, spricht, und die Stimme klingt nach Zeichentrickfilm. Es scheint, als spräche er viel höher. Doch wer im Chor singt, trifft mit Helium denselben Ton wie zuvor.",
+        "page": "Hier mischen Sie das Gas in einen gerechneten Atemzug, Helium oder das schwere Schwefelhexafluorid, und hören und sehen, was sich an der Stimme ändert und was nicht.",
+        "danger": "Bitte nicht nachmachen. Helium absichtlich einzuatmen ist schädlich: Es verdrängt den Sauerstoff, und das führt rasch zu Bewusstlosigkeit und, wenn es andauert, zum Tod, schreibt die australische Wettbewerbs- und Verbraucherbehörde ACCC. Der europäische Industriegaseverband EIGA warnt ebenso vor Schwefelhexafluorid."
+      },
+      "view_tract": "Zwei gleiche Stimmtrakte, oben mit Luft, unten mit dem gemischten Atem",
+      "view_spectrum": "Das Spektrum der Stimme an den Lippen",
+      "view_trick": "Wie viel höher der Raum antwortet, gegen den Anteil des Gases",
+      "gases": {
+        "helium": "Helium",
+        "sf6": "Schwefelhexafluorid"
+      },
+      "tract": {
+        "air": "Luft, {{speed}} m/s",
+        "breath": "{{share}} % {{gas}}, {{speed}} m/s",
+        "folds": "Stimmlippen",
+        "lips": "Lippen"
+      },
+      "play": {
+        "title": "Mischen Sie den Atem",
+        "hint": "Wählen Sie das Gas und seinen Anteil, den Vokal und die Tonhöhe. Schalten Sie den Ton ein und wechseln Sie zwischen Luft und Gemisch.",
+        "gas": "Gas im Atem",
+        "share": "Anteil des Gases",
+        "share_hint": "Der Rest ist Luft. Bei 0 % sprechen Sie wie immer.",
+        "vowel": "Vokal",
+        "pitch": "Tonhöhe",
+        "pitch_hint": "So oft schlagen die Stimmlippen in der Sekunde. Das Gas ändert daran in diesem Modell nichts.",
+        "status": {
+          "air": "Nur Luft: Die Stimmlippen schlagen {{pitch}}-mal in der Sekunde, am lautesten ist der Teilton Nr. {{n}}.",
+          "moved": "Die Stimmlippen schlagen wie in Luft {{pitch}}-mal in der Sekunde. Der Raum darüber antwortet bei der {{ratio}}-fachen Frequenz: Am lautesten ist jetzt der Teilton Nr. {{n}} statt Nr. {{before}}.",
+          "same": "Die Stimmlippen schlagen wie in Luft {{pitch}}-mal in der Sekunde. Der Raum darüber antwortet bei der {{ratio}}-fachen Frequenz; am lautesten bleibt der Teilton Nr. {{n}}."
+        },
+        "speed": "Schall im Atem",
+        "ratio": "Tempo gegenüber Luft",
+        "f1": "Erster Formant F1",
+        "f2": "Zweiter Formant F2",
+        "walls": "F1 mit weichen Wänden",
+        "acts": "Klingt wie ein Trakt von",
+        "sound_hint": "Der gerechnete Vokal, alle Teiltöne bis 8 kHz.",
+        "heard": "Zu hören",
+        "heard_air": "mit Luft",
+        "heard_breath": "mit dem Gemisch",
+        "caption": "Derselbe Mund zweimal, 1000-mal verlangsamt: Beide Stimmlippenpaare schlagen gemeinsam. Nach jedem Schlag läuft ein Druckberg zu den Lippen und zurück, im leichten Gas schneller, im schweren langsamer. Punkte: Luft und beigemischtes Gas."
+      },
+      "spectrum": {
+        "caption": "Was die Lippen verlässt: jeder Strich ein Teilton der Stimme, die Linie ihre Hüllkurve, gestrichelt dieselbe in Luft. F1 bis F3 sind die drei tiefsten Resonanzen. Mehr Gas verschiebt die Hüllkurve, nicht die Striche."
+      },
+      "trick": {
+        "axis": "Anteil des Gases, %",
+        "caption": "Um wie viel sich alle Resonanzen verschieben, gegen den Anteil des Gases. Gestrichelt: wie in Luft. Der Punkt: halb Helium, halb Luft."
+      },
+      "sweet": {
+        "trick": "Der Trick: Die Stimme besteht aus zwei Teilen, und das Gas ändert nur einen. Die Stimmlippen geben die Teiltöne vor, und ihr Schlag hängt an Muskeln und Gewebe. Mund und Rachen wählen aus, welche Teiltöne laut werden. In Helium verstärken sie höhere: Der Ton bleibt derselbe, aber er klingt dünn und piepsig.",
+        "child": "Bei halb Helium, halb Luft liegen die Resonanzen 1.37-mal so hoch, als wäre der 17.1 cm lange Stimmtrakt nur 12.5 cm lang. Kinder haben kürzere Stimmtrakte: In einer amerikanischen Messung lagen die beiden tiefsten Formanten ihres a 1.31- und 1.29-mal so hoch wie bei Männern. So klingt Helium ein wenig nach einem Kindermund mit der Tonhöhe eines Erwachsenen.",
+        "share": "Wenig Helium wirkt wenig: Ein Zehntel hebt die Resonanzen um 5 %, erst 83 % verdoppeln sie. Solange Luft dabei ist, machen ihre schweren Teilchen das Gemisch träge. Bei Schwefelhexafluorid ist es umgekehrt: Schon ein Zehntel senkt sie um 19 %.",
+        "vowels": "Wie die Form des Rohrs aus einem Summen die Vokale macht:",
+        "bottles": "Auch eine Flasche hat ihren eigenen Ton:"
+      },
+      "model": {
+        "intro": "Die Stimmlippen schlagen und geben einen Ton mit vielen Teiltönen ab, alle ganzzahlige Vielfache der Tonhöhe. Der Raum von dort bis zu den Lippen, der Stimmtrakt, hat eigene Resonanzen, die Formanten: Teiltöne in ihrer Nähe kommen laut heraus. Dieses Bild heisst Quelle und Filter.",
+        "gas_intro": "Zuerst das Gas. Schall ist weitergegebenes Gedränge der Teilchen, und leichte Teilchen sind bei gleicher Temperatur schneller.",
+        "speed": "So schnell läuft Schall in einem idealen Gas, hier überall bei 37 °C, der Körpertemperatur.",
+        "speeds": "Das gibt 353 m/s in Luft, 1036 m/s in reinem Helium und 139 m/s in reinem Schwefelhexafluorid, dem 2.94- und dem 0.39-Fachen.",
+        "mixture": "Im Gemisch zählen Masse und Wärmekapazität nach Anteilen. Halb Helium, halb Luft wiegt 16.5 g pro Mol statt 29 g; der Schall läuft mit 484 m/s.",
+        "room_intro": "Dann der Raum. Der Stimmtrakt ist hier der eines Mannes, im MRT vermessen (Story), eine Kette aus 44 Stücken. In welcher Resonanz er schwingt, hängt nur davon ab, wie viele Wellen hineinpassen, also von Frequenz durch Schallgeschwindigkeit.",
+        "shift": "Darum verschiebt das Gas alle Resonanzen um denselben Faktor, als wäre der Trakt im gleichen Verhältnis kürzer oder länger. Beim a steigt F1 mit halb Helium von 677 auf 929 Hz. Bei 120 Hz Tonhöhe ist dann der achte Teilton der lauteste statt der sechste.",
+        "walls_intro": "Wirklich ist die Wand nicht hart. Rachen und Wangen geben nach, und das hebt vor allem die tiefste Resonanz. Fant und Lindqvist haben dafür 1968 eine Formel angegeben, hier so geschrieben, dass F1 der Wert mit harten Wänden ist.",
+        "walls": "Beim i macht das viel aus: In Luft wird aus 265 Hz 320 Hz, mit halb Helium aus 363 Hz 408 Hz. F1 steigt also nur auf das 1.28-Fache statt auf das 1.37-Fache. Spektrum und Ton dieser Seite rechnen mit harten Wänden.",
+        "measured": "Gemessen wurde vor allem an Tauchern, die unter Druck ein Gemisch aus viel Helium und wenig Sauerstoff atmen. Ihre Formanten stiegen, aber nicht alle gleich stark. Auch die Tonhöhe stieg in einer Studie; die Autoren schrieben das eher dem Bemühen zu, verständlich zu sprechen, als der Physik."
+      },
+      "computed": {
+        "search": "Die Resonanzen sucht der Rechner einmal je Vokal in Luft, in Schritten von 10 Hz und dann durch Halbieren. Jedes andere Gas multipliziert sie nur. Eine Zeitschleife braucht es nicht; die Druckberge in der Zeichnung sind ein Bild, kein Teil der Rechnung.",
+        "sound": "So stark ist jeder Teilton an den Lippen: Quelle mal Trakt mal Abstrahlung, wie in Klatts Sprachsynthese von 1980. Vom Gas hängt nur T ab.",
+        "private": "Den Ton erzeugt Ihr Browser aus diesen Stärken, bis 8 kHz. Es wird nichts aufgenommen, gespeichert oder gesendet.",
+        "left_out": "Weggelassen: Wasserdampf und Kohlendioxid im Atem; dass der Anteil beim Sprechen sinkt; dass man den Mund anders formt, wenn man sich so hört; dass die Resonanzen im Gas breiter oder schmaler werden; die Nase; Wellen quer zum Trakt, die bei hohen Frequenzen zählen. Dass die Stimmlippen gleich schlagen, ist eine Annahme: Das leichtere Gas belastet sie etwas weniger und könnte ihren Schlag ein wenig ändern."
+      },
+      "symbols": {
+        "c": "Schallgeschwindigkeit im Atem",
+        "gamma": "Verhältnis der Wärmekapazitäten, bei konstantem Druck durch bei konstantem Volumen",
+        "R": "Gaskonstante, 8.314",
+        "T": "Temperatur, 310.15 K",
+        "M": "Masse eines Mols des Gemischs",
+        "x": "Anteil des Gases, 0 bis 1",
+        "masses": "Molmasse von Luft und Gas",
+        "C": "Wärmekapazität des Gemischs bei konstantem Druck",
+        "heats": "dieselbe für Luft und Gas",
+        "Fn": "n-te Resonanz im Gemisch",
+        "FnL": "n-te Resonanz in Luft",
+        "cL": "Schallgeschwindigkeit in Luft",
+        "L": "Länge des Stimmtrakts",
+        "Lp": "Länge, nach der er klingt",
+        "F1w": "tiefste Resonanz mit nachgiebigen Wänden",
+        "F1": "tiefste Resonanz mit harten Wänden",
+        "Fw": "Resonanz des geschlossenen Trakts mit seinen Wänden in Luft",
+        "gammaL": "γ von Luft",
+        "ah": "Stärke des Teiltons h",
+        "h": "Nummer des Teiltons",
+        "f0": "Tonhöhe, Schläge der Stimmlippen pro Sekunde",
+        "S": "Quelle, die Stimmlippen",
+        "Tract": "Wirkung des Stimmtrakts",
+        "Rad": "Abstrahlung von den Lippen"
+      }
+    },
+    "checks": {
+      "cases": {
+        "heliumvoice": {
+          "helium": {
+            "title": "Schall in reinem Helium: 1036 m/s",
+            "setting": "Helium, 100 %.",
+            "reads": "In einem idealen Gas ist c = √(γRT/M); γ ist 5/3 für ein einatomiges Gas. Helium: 4.002602 g/mol.",
+            "why": "Prüft die Geschwindigkeit, an der alles hängt. Von Hand bei 310.15 K: √(5/3 · 8.314 · 310.15 / 0.004002602) = 1036.2 m/s."
+          },
+          "sf6": {
+            "title": "Schall in Schwefelhexafluorid: 138 m/s",
+            "setting": "Schwefelhexafluorid, 100 %.",
+            "reads": "Der Schall läuft in diesem Gas bei Raumtemperatur mit etwa 134 m/s.",
+            "why": "Prüft das schwere Gas, dessen Wärmekapazität die Seite dem NIST entnimmt. Sie rechnet 138.8 m/s, 0.7 % mehr; erlaubt sind 1.5 %, weil die Quelle rundet und die Raumtemperatur offen lässt.",
+            "step": "Die Schallgeschwindigkeit wächst mit der Wurzel der Temperatur: 134 m/s · √(310.15/293.15) = 137.8 m/s, mit 20 °C als Raumtemperatur."
+          },
+          "diver": {
+            "title": "Der Atem eines Tauchers: 2.7-mal so schnell",
+            "setting": "Helium, 97.5 %.",
+            "reads": "In einem Gemisch aus 97.5 % Helium und 2.5 % Sauerstoff läuft der Schall 2.7-mal so schnell wie in Luft.",
+            "why": "Prüft ein Gemisch gegen eine Veröffentlichung über Taucherstimmen. Die Seite gibt 2.72, denn ihr Rest ist Luft statt Sauerstoff. Erlaubt sind 2 %, so genau ist die gerundete 2.7."
+          },
+          "half": {
+            "title": "Halb Helium, halb Luft: 484 m/s",
+            "setting": "Helium, 50 %.",
+            "reads": "Die Molmasse eines Gemischs ist M = Σ xᵢMᵢ; trockene Luft hat 28.9647 g/mol. Weiter ist γ = C/(C − R) und c = √(γRT/M).",
+            "why": "Prüft das Mischen. Wer die Geschwindigkeiten statt der Massen mittelte, bekäme 695 m/s.",
+            "step": "Je zur Hälfte: M = 16.48 g/mol. Die Wärmekapazitäten 5/2 R und 7/2 R mitteln sich zu 3 R, also γ = 3/2. Das gibt √(1.5 · 8.314 · 310.15 / 0.01648) = 484.4 m/s."
+          },
+          "walls": {
+            "title": "Weiche Wände beim i: 325 Hz",
+            "setting": "Helium, 0 %, also Luft; Vokal i.",
+            "reads": "Story berechnete für das i dieses Mannes F1 = 325 Hz, mit Verlusten, auch durch nachgiebige Wände. Die Resonanz des geschlossenen Trakts liegt in Luft bei etwa 180 Hz.",
+            "why": "Prüft die Wandformel an einem Vokal, bei dem sie viel ausmacht. Mit harten Wänden gibt die Seite 265 Hz, mit weichen 320 Hz, 1.5 % unter Story. Erlaubt sind 5 %, da er weitere Verluste mitrechnet.",
+            "step": "In Luft wird Fants Formel, nach dem Wert mit harten Wänden aufgelöst, zu √(F1² + 180²): √(265² + 180²) = 320 Hz, zu vergleichen mit Storys 325 Hz."
+          },
+          "shift": {
+            "title": "Das i mit halb Helium: 415 Hz",
+            "setting": "Helium, 50 %; Vokal i.",
+            "reads": "Fants und Lindqvists Formel gibt einen Formanten im Heliumgemisch aus dem in Luft, den Schallgeschwindigkeiten, γ, dem Druck und der Wandresonanz von etwa 180 Hz.",
+            "why": "Prüft, dass die tiefste Resonanz weniger steigt als das 1.37-Fache. Die Seite gibt 408 Hz, 1.8 % tiefer, weil sie von ihrem eigenen Wert in Luft ausgeht. Erlaubt sind 5 %.",
+            "step": "Mit Storys 325 Hz in Luft, beide Male gleichem Druck, c/c_L = 1.372 und γ = 1.5 statt 1.4: 1.372 · √(325² + (1.5/(1.4 · 1.372²) − 1) · 180²) = 415 Hz."
+          }
+        }
+      },
+      "symbols": {
+        "heliumvoice_c": "Schallgeschwindigkeit im Atem",
+        "heliumvoice_gamma": "Verhältnis der Wärmekapazitäten",
+        "heliumvoice_R": "Gaskonstante",
+        "heliumvoice_T": "Temperatur",
+        "heliumvoice_M": "Masse eines Mols",
+        "heliumvoice_c0": "Schallgeschwindigkeit bei Raumtemperatur",
+        "heliumvoice_T0": "Raumtemperatur, 293.15 K",
+        "heliumvoice_cL": "Schallgeschwindigkeit in Luft",
+        "heliumvoice_ML": "Molmasse von Luft",
+        "heliumvoice_MH": "Molmasse von Helium",
+        "heliumvoice_fa": "tiefste Resonanz in Luft",
+        "heliumvoice_fh": "tiefste Resonanz im Gemisch",
+        "heliumvoice_F1": "tiefste Resonanz mit harten Wänden",
+        "heliumvoice_Fw": "Resonanz des geschlossenen Trakts, etwa 180 Hz",
+        "heliumvoice_gammaL": "γ von Luft"
+      }
+    }
+  }
+}

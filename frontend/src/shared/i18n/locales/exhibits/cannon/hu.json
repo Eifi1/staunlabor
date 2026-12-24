@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "cannon": {
+      "view": "A labdaoszlop közelről, a labdák méretarányában: a huzal, a padló és a labdák ott, ahol az esésben éppen járnak, egymásba nyomódva, amíg érintkeznek",
+      "climb_view": "A teljes emelkedés: minden labda egy pontként, és egy jel ott, ahol a legfelső labda visszafordult",
+      "at": {
+        "balls": "Három gumiszerű, nagyjából 10, 7 és 5 cm átmérőjű labda van felfűzve egy acélhuzalra, amely függőlegesen áll ki a padlóból; a legnagyobb van alul.",
+        "drop": "Emelje fel őket együtt, egymásra rakva, és engedje el. A nagy labda a padlónak ütközik, a tetején lévő kicsi pedig felrepül a huzalon, sokkal magasabbra, mint ahonnan Ön leejtette."
+      },
+      "play": {
+        "title": "A huzalnál",
+        "hint": "Húzza fel az oszlopot a rajzon, és engedje el, vagy állítsa be a magasságot, és nyomja meg az „Ejtés” gombot: a kis labda emelkedése jobbra van jelölve, alatta pedig megjelennek a becsapódás erői.",
+        "hint_auto": "Egy labda, aztán kettő, aztán három, és így tovább az egész oszlopig, mindig ugyanabból a magasságból: figyelje, hogyan nő a legfelső labda emelkedése.",
+        "height": "Az alsó labda magassága",
+        "drop": "Ejtés",
+        "drag": "Vagy húzza fel az oszlopot a rajzon, és engedje el.",
+        "slow": "Lassítás a becsapódásnál",
+        "slow_hint": "A labdák nagyjából tíz ezredmásodpercig érintkeznek; százszorosan lassítva látszik, ahogy egymásba nyomódnak.",
+        "auto": "Automatikus: egy labda, aztán több",
+        "auto_hint": "Leejti az alsó labdát egyedül, aztán az alsó kettőt, és így tovább az egész oszlopig, újra meg újra.",
+        "launch": "A legfelső labda indulási sebessége",
+        "apex": "A legfelső labda legmagasabb pontja",
+        "times": "Emelkedés az ejtési magassághoz képest",
+        "of_one": "Utolsó ejtés: egy labda {{height}} m magasról.",
+        "of_other": "Utolsó ejtés: {{count}} labda {{height}} m magasról."
+      },
+      "forces": {
+        "title": "A becsapódás erői",
+        "contact": "Érintkezés",
+        "peak": "Legnagyobb erő",
+        "squash": "Benyomódás",
+        "duration": "Időtartam",
+        "impulse": "Erőlökés",
+        "force": "Erő",
+        "time": "Idő az első érintkezés óta",
+        "floor_contact": "Padló – {{ball}}",
+        "ball_contact": "{{lower}} – {{upper}}"
+      },
+      "change": {
+        "title": "Változtasson az oszlopon",
+        "hint": "A kiállítási tárgy labdái nagyjából 10, 7 és 5 cm átmérőjűek, és elasztomerből készültek; itt legfeljebb öt rakható egymásra, a negyedik és az ötödik kezdetben 3,5 és 2,5 cm-es. Hogy mennyire rugalmasak és mennyire merevek, az becslés, és itt megváltoztathatja.",
+        "count": "Hány labda",
+        "balls_one": "{{count}} labda",
+        "balls_other": "{{count}} labda",
+        "flip": "Az oszlop megfordítása",
+        "ball_bottom": "Alsó labda",
+        "ball_middle": "Középső labda",
+        "ball_top": "Felső labda",
+        "ball_n": "{{n}}. labda alulról",
+        "gap": "Távolság a labdák között",
+        "gap_hint": "Ha a labdák összeérnek, az érintkezéseik átfedik egymást, és az ágyú gyenge; néhány milliméter távolságból az ütközések egymás után következnek.",
+        "youngs": "Az elasztomer merevsége (Young-modulus)",
+        "youngs_hint": "Becsült érték: a puha gumié 1 és 10 MPa között van. Ez szabja meg, milyen erősen és milyen röviden nyomják egymást a labdák, az emelkedést pedig csak kevéssé változtatja meg.",
+        "floor_e": "Visszapattanás a padlón",
+        "e_hint": "A közeledési sebességnek az a hányada, amelyet egy érintkezés visszaad: 1 semmit sem veszít, egy elasztomer labda nagyjából 0.85. A csillapítás képlete 0,85-től felfelé 2 %-on belül tartja; alatta kevesebbet ad vissza: 0,3-nál egyötödével kevesebbet.",
+        "ball_e": "Visszapattanás két labda között"
+      },
+      "model": {
+        "intro": "Minden labda Newton második törvénye szerint mozog, mind egyszerre: a nehézségi erő és a levegő húzza, az alatta lévő érintkezés felfelé, a fölötte lévő lefelé nyomja. A labdák csak ott érnek össze, ahol egymásba nyomódnak.",
+        "motion": "Az i-edik labda tömegének és gyorsulásának szorzata egyenlő a súlya, a levegő közegellenállása és a két érintkezési erő összegével — labdánként egy egyenlet, együtt megoldva.",
+        "hertz": "Két labda, amely δ átfedéssel nyomódik egymásba, a Hertz-féle erővel taszítja egymást, amely δ másfeledik hatványával nő. A zárójelben lévő csillapítás energiát von el, miközben közelednek és szétválnak, így egy érintkezés a közeledési sebességének e-szeresét adja vissza.",
+        "stiffness": "Hogy egy érintkezés mennyire merev, az az elasztomer Young-modulusából és Poisson-számából, valamint a két sugárból következik; a padló merevnek számít.",
+        "textbook": "A tankönyv egyszerűsítése: minden ütközés pillanatszerű, és véget ér a következő előtt, nincs veszteség, és minden labda sokkal könnyebb az alatta lévőnél. Ekkor minden labda ezzel a sebességgel indul, ami két labdára 3v-t, háromra 7v-t, ötre 31v-t ad — és egy 7v sebességgel induló labda 49-szer olyan magasra emelkedik, mint amilyen magasról leesett, egy 31v-vel induló 961-szer.",
+        "real": "A valódi labdák elmaradnak ettől: a tömegük nem különbözik nagyon, minden érintkezés elveszít némi energiát, és az összenyomódó labdák ezredmásodpercekig érintkeznek, így az egymáson fekvő labdák mind egyszerre nyomják egymást, nem egymás után."
+      },
+      "computed": {
+        "system": "Az összes labda egyenletei egyetlen rendszerként — minden labda magassága és sebessége —, Runge–Kutta-módszerrel léptetve: fél ezredmásodpercenként, amíg a labdák szabadon repülnek, és 10 mikroszekundumonként, amíg egy érintkezés zárva van, vagy éppen záródni készül."
+      },
+      "symbols": {
+        "y": "az i-edik labda magassága",
+        "m": "a tömege",
+        "g": "a nehézségi gyorsulás",
+        "rho": "a levegő sűrűsége",
+        "cd": "egy gömb közegellenállási tényezője",
+        "a": "a keresztmetszete",
+        "f": "az i-edik labda alatti érintkezésben ható erő",
+        "delta": "mennyire nyomódik egymásba a kettő",
+        "ddelta": "milyen gyorsan, most és az első érintkezéskor",
+        "e": "a közeledési sebesség mekkora részét adja vissza egy érintkezés",
+        "k": "az érintkezés merevsége",
+        "young": "az elasztomer Young-modulusa",
+        "nu": "a Poisson-száma, gumira 0.5",
+        "r": "a két labda sugara",
+        "v": "a labdaoszlop sebessége a padlónál",
+        "uk": "a k-adik labda indulási sebessége",
+        "n": "a labdák száma",
+        "hh": "a legfelső labda emelkedése, illetve az oszlop ejtési magassága",
+        "u": "az i-edik labda sebessége",
+        "kdrag": "a közegellenállás erőssége egy ilyen méretű és súlyú labdára",
+        "dt": "a lépésköz"
+      },
+      "sweet": {
+        "climb_one": "Ha egy labdát egyedül ejtenek le {{height}} m magasról, {{times}}× ilyen magasra pattan vissza.",
+        "climb_other": "Ha {{count}} labdát egymásra rakva ejtenek le {{height}} m magasról, a legfelső {{times}}× ilyen magasra emelkedik: {{apex}} m magasra.",
+        "level_one": "{{count}} labda",
+        "level_other": "{{count}} labda",
+        "speeds": "A labdaoszlop {{impact}} m/s sebességgel ér a padlóra, és a legfelső labda {{launch}} m/s sebességgel indul. Egymás után következő, pillanatszerű ütközésekkel {{sequential}} m/s sebességgel indulna; ha ráadásul veszteségek sem volnának, {{ideal}} m/s sebességgel; ha minden labda sokkal könnyebb volna az alatta lévőnél, {{textbook}} m/s sebességgel.",
+        "overlap": "Az első két érték közti különbséget a benyomódás okozza. Az egymáson fekvő labdák nem egymás után ütköznek: a középső már az alsóba nyomódik, miközben az még a padlóba nyomódik, a legfelső pedig mindkettőre nyom. Mivel felülről lenyomják, miközben vissza akarna rugózni, az alsó labda kevesebbet ad tovább.",
+        "forces": "A padló legfeljebb {{force}} kN erővel nyom vissza — nagyjából {{weight}}× akkorával, mint az alsó labda súlya —, miközben a labda {{squash}} mm mélyen benyomódik, nagyjából {{duration}} ezredmásodpercig.",
+        "gap": "Tartsa a labdákat néhány milliméterre egymástól, és az érintkezések egymás után következnek: az emelkedés majdnem eléri azt, amit pillanatszerű ütközések adnának. Próbálja ki a távolságot.",
+        "masses": "A tankönyvi {{factor}}v-hez minden labdának sokkal könnyebbnek kell lennie az alatta lévőnél. Ezek tömege {{masses}} g.",
+        "five": "Öt labdával – a kiállítási tárgy hármával és felül még kettővel, 3,5 és 2,5 cm-essel – a tankönyvi 31v a legfelsőt 961-szer olyan magasra küldené, mint amilyen magasról az oszlop leesett: egy méterről majdnem egy kilométerre. Kiszámítva egy méterről 9,5 m-re emelkedik, ahol három labda 4,0 m-ig jut, 3 m-ről pedig 36,8 m-re (három: 13,5 m); veszteség nélküli érintkezésekkel (e = 1) egy méterről 19,7 m-re. Az alattuk lévőnek egyenként mintegy harmadát kitevő tömegek, az egymásra boruló és veszteséges érintkezések, valamint a könnyű felső labdát fékező levegő szinte mindent elvesznek.",
+        "energy": "Mégis annak az energiának, amellyel az egész oszlop a padlónak ütközött, {{share}} %-a a legkisebb labdában távozik.",
+        "flip": "Fordítsa meg az oszlopot, és már nem ágyú: a felül lévő nagy labda kevésbé emelkedik vissza, mint amennyit esett; az alatta lévő könnyű labdák csak felfogják.",
+        "name": "Miért ágyú: a fizikakönyvek Galilei-ágyúnak nevezik, mert a kis labdát az oszlop függőlegesen felfelé lövi ki, mintha egy ágyúcsőből. Oldalra semmit sem lő ki.",
+        "assumed": "Amit feltételezünk: tömör, 1100 kg/m³ sűrűségű labdák, az elasztomer merevsége és rugalmassága, Hertz törvényét követő érintkezések olyan csillapítással, amely a közeledési sebesség rögzített hányadát adja vissza, valamint merev padló. Hertz törvénye kis benyomódásokra érvényes; az alsó labda a sugara egyötödével nyomódik be. A huzalon fellépő súrlódást és a labdák pörgését kihagytuk."
+      }
+    },
+    "checks": {
+      "cases": {
+        "cannon": {
+          "impact": {
+            "title": "Milyen gyorsan ér a padlóra a labdaoszlop",
+            "setting": "A kiállítási tárgy: három labda, 10, 7 és 5 cm-es, 1 m magasról leejtve; az alsó sebessége a padlónál.",
+            "reads": "A levegő a sebesség négyzetével fékez. Ezért az alsó labda a közegellenállással járó esés képletei szerint esik, nem egészen olyan gyorsan, mint légüres térben.",
+            "why": "Azt az esést ellenőrzi, amellyel minden kezdődik: 4,4202 m/s. Az oldal lépésenként számolja az esést, és ismételt felezéssel keresi meg a padlót; a kettő 10⁻¹⁴ pontossággal egyezik."
+          },
+          "floor_peak": {
+            "title": "Egy labda a padlónak ütközik: a legnagyobb erő",
+            "setting": "Csak az alsó labda, 10 cm, 3 MPa, 1 m magasról; a padló mindent visszaad (e = 1).",
+            "reads": "A benyomódás akkor a legmélyebb, amikor a labda mozgási energiája és súlyának a benyomódás útján végzett munkája teljes egészében benne van. Ott nyom a padló a legerősebben: K·δ^(3/2).",
+            "why": "A Hertz-féle merevséget ellenőrzi labdára és padlóra: 1325 N 10,7 mm-es benyomódásnál, ahogy az erők táblázata mutatja.",
+            "step": "Az első forrás egy gömb síkra ható erejét adja meg, merev padlóval (E₂ végtelen). A második a benyomódásban tárolt energiát adja meg, (2/5)·K·δ^(5/2), és az energiamérleget, amelyhez itt hozzá van adva a súly munkája, m·g·δ."
+          },
+          "floor_time": {
+            "title": "Mennyi ideig marad a labda a padlón",
+            "setting": "Mint fent: csak az alsó labda, veszteség nélkül, 1 m magasról.",
+            "reads": "Az ütközés addig tart, amíg a labda benyomódik, majd visszanyeri alakját. Mivel a Hertz-féle érintkezés a mélységgel merevebbé válik, az időtartam csak gyengén függ a sebességtől, v^(−1/5) szerint.",
+            "why": "Az erők táblázatában szereplő időtartamot ellenőrzi: kézzel 7,113 ms, az oldalon 7,12 ms, amely 10 µs-os lépésekben számol.",
+            "step": "Az első forrás két gömb ütközésének időtartamát adja meg a µ redukált tömeggel. A padló végtelenül nehéz és végtelenül nagy: µ = m, és e·r^½ helyére a második forrásból vett K kerül, a síkon fekvő gömbé."
+          },
+          "floor_impulse": {
+            "title": "A padló megfordítja a lendületet",
+            "setting": "Mint fent: csak az alsó labda, veszteség nélkül, 1 m magasról.",
+            "reads": "A labda m·v lendülettel érkezik, és m·v lendülettel távozik. A padló mindkettőt adja, 2·m·v-t, és ráadásul azt, amit a súly az ütközés alatt elvesz: m·g·τ-t.",
+            "why": "Azt ellenőrzi, hogyan összegzi az oldal az erőt az ütközés alatt: 5,1319 N·s; ebből a súly része 0,8 %.",
+            "step": "Az első forrás szerint az erőlökés a lendület megváltozása. A labdára a padló és a súly hat; veszteség nélkül olyan gyorsan távozik, ahogy érkezett, tehát a padló erőlökése 2mv plusz m·g szorozva a második forrásból vett időtartammal."
+          },
+          "five_ideal": {
+            "title": "Öt labda, egyik ütközés a másik után, veszteség nélkül",
+            "setting": "Öt labda, 10, 7, 5, 3,5 és 2,5 cm-es, 1 m-ről leejtve; az a sebesség, amelyet az oldal egymás utáni, veszteség nélküli ütközésekre ad.",
+            "reads": "Az alsó labda olyan gyorsan pattan vissza a padlóról, ahogy érkezett. Ezután minden fölötte lévő labda szemből, egyedül és rugalmasan ütközik az alatta lévővel, és úgy indul, ahogy az egydimenziós rugalmas ütközés képlete mondja.",
+            "why": "Ellenőrzi a tankönyvi modellt, amelyet az oldal a kiszámított indulással vet össze: 37,704 m/s, a padlónál mért sebesség 8,5-szerese. A tankönyvi 31-szereshez minden labdának sokkal könnyebbnek kell lennie az alatta lévőnél; ezek egyenként nagyjából annak harmadát nyomják.",
+            "step": "A forrás két test rugalmas ütközése utáni sebességeket adja meg. A végtelenül nehéz padló v sebességgel küldi vissza az alsó labdát. Minden fölötte lévő labda még v sebességgel esik, amikor az alatta lévő, u_{k−1} sebességgel indulva, eléri; u_k = (2m_{k−1}u_{k−1} + (m_{k−1} − m_k)v)/(m_{k−1} + m_k) sebességgel indul, négyszer egymás után, alulról felfelé."
+          }
+        }
+      },
+      "symbols": {
+        "v_impact": "a labda sebessége a padlónál",
+        "K_floor": "a labda és a padló merevsége Hertz szerint",
+        "F_floor": "a padló legnagyobb ereje",
+        "youngs": "a gumi Young-modulusa",
+        "nu_poisson": "Poisson-szám, gumira 0,5",
+        "J_impulse": "az erőlökés, amelyet a padló átad",
+        "cannon_A_cross": "a labda keresztmetszete",
+        "cannon_c_drag": "egy sima gömb közegellenállási tényezője, 0,47",
+        "cannon_h_drop": "a magasság, ahonnan a labda esik",
+        "cannon_rho_air": "a levegő sűrűsége",
+        "cannon_v_inf": "határsebesség: ahol a levegő ugyanolyan erősen fékez, mint amilyen erősen a súly húz",
+        "cannon_u_k": "a k-adik labda felfelé induló sebessége, ütközésről ütközésre",
+        "cannon_m_k": "a k-adik labda tömege, alulról számolva"
+      }
+    }
+  }
+}

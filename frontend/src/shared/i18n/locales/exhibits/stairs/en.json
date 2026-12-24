@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "stairs": {
+      "at": {
+        "clap": "Ten metres in front of the foot of a long, steep stone staircase, you clap your hands once. What comes back is not a plain echo but a short chirp: a tone that falls from high to low in less than a fifth of a second.",
+        "steps": "Every step sends the clap back, each a little later than the one below it. So many echoes so close together are not heard one by one, but as a tone.",
+        "pyramid": "The famous one is the staircase of the pyramid at Chichén Itzá in Mexico, 92 steps, each about 26 cm deep and high: its echo recalls the call of the quetzal. As early as 1693 Christiaan Huygens heard a tone in the rush of a fountain at a staircase in the garden of Chantilly."
+      },
+      "view_scene": "The staircase from the side, the clapper, the clap on its way and the steps' echoes",
+      "view_chart": "The echo over time: the clap, the steps' echoes and their tone",
+      "view_trick": "The tone of two steps over the angle they are seen at",
+      "scene": {
+        "steps": "{{steps}} steps, {{tread}} cm deep, {{riser}} cm high"
+      },
+      "chart": {
+        "caption": "Above, the clap and the echoes, one per step; below, the tone of every two neighbouring echoes, one over their spacing, with twice its frequency lighter above it. Dashed: steps seen at the ear's height and along the stairs.",
+        "axis_time": "time after the clap, up to",
+        "axis_hz": "tone (Hz)",
+        "clap": "clap",
+        "level_line": "at ear height",
+        "slope_line": "along the stairs"
+      },
+      "trick": {
+        "caption": "Each dot is a pair of neighbouring steps of the staircase above, the curve the rule: the step laid on the line of sight. The higher the steps are seen, the longer the detour and the lower the tone. In the corner one step drawn large, the line of sight dashed, the detour bold.",
+        "projected": "detour T·cos θ + H·sin θ",
+        "level": "at ear height",
+        "slope": "along the stairs",
+        "axis_angle": "angle above ear height",
+        "axis_hz": "tone (Hz)"
+      },
+      "play": {
+        "title": "Clap and listen",
+        "hint": "“Clap” sends the bang to the stairs; in slow motion the echoes come back step by step. With “Sound” on you hear it in real time.",
+        "clap": "Clap",
+        "caption": "The large circle is the clap on its way, the small arcs the steps' echoes on their way back. Coloured are the steps whose echo is already back.",
+        "sound_hint": "The clap and its echoes, at the page's times.",
+        "steps": "Steps",
+        "steps_hint": "Chichén Itzá: 92",
+        "tread_m": "Tread, a step's depth",
+        "tread_m_hint": "Chichén Itzá 26.2 cm, Chantilly 45.9 cm",
+        "riser_m": "Riser, a step's height",
+        "riser_m_hint": "Chichén Itzá 26.4 cm",
+        "distance_m": "Distance to the foot of the stairs",
+        "distance_m_hint": "Bilsen: 10 m",
+        "ear_m": "Height of hands and ear",
+        "ear_m_hint": "Bilsen: 1.8 m",
+        "first": "First echo",
+        "span": "The chirp lasts",
+        "from": "Tone at the start",
+        "to": "Tone at the end",
+        "gap": "An echo on average every",
+        "level": "Steps at ear height, c/2T",
+        "slope": "Along the stairs",
+        "status": {
+          "ready": "One clap: the first echo comes after {{first}} ms from the foot of the stairs, the last after {{last}} ms from step {{steps}}.",
+          "out": "The clap is on its way to the stairs.",
+          "foot": "Step 1, at the foot of the stairs, answers after {{t}} ms.",
+          "step": "Step {{k}} answers after {{t}} ms, {{gap}} ms after the one below: {{hz}} Hz.",
+          "done": "All {{steps}} steps have answered: the tone fell from {{from}} to {{to}} Hz, in {{span}} ms."
+        }
+      },
+      "model": {
+        "intro": "The clap is a short bang. Every step sends it back; this is how Bilsen (2006) reckons the pyramid, as a sequence of reflections, each step a point one step further back and higher than the one before.",
+        "path": "The way from the ear to the point of step k + 1: k treads further back, k risers higher, by Pythagoras; k = 0 is the foot of the stairs on the ground.",
+        "arrival": "The echo is back when the sound has run the way there and back, at 343 m/s as in Bilsen, air at 20 °C.",
+        "pitch": "Two echoes τ apart are heard as a tone of frequency 1/τ, the repetition pitch (Bilsen 1966); the train also carries the multiples m/τ.",
+        "numbers": "At the pyramid from 10 m, the ear 1.8 m up: the first echo comes after 59.2 ms, the last after 236.1 ms. In between the tone falls from 795 to 471 Hz, in 176.8 ms, an echo every 1.94 ms on average. Bilsen, with steps of 26.3 cm, reckons 796 to 471 Hz in 177 ms.",
+        "far_intro": "Why it falls: seen from afar, two neighbouring steps lie almost in the same direction. The way to the upper one is longer by the step laid on the line of sight (derived).",
+        "far": "Seeing the steps at the angle θ above the ear's height, the detour is T·cos θ + H·sin θ, twice that there and back; the tone is the speed of sound over this double detour.",
+        "limits": "At ear height only the tread counts, along the stairs the whole slope; in between the tone falls.",
+        "limits_numbers": "At the pyramid 26.2 cm of tread, 52.4 cm there and back, give 654.6 Hz; along the 45° steep stairs the slope of 37.2 cm gives 461.1 Hz. The steps below the ear are seen from above, their detour is shorter than the tread: that is why the chirp starts at 795 Hz, above c/2T.",
+        "harmonics": "Lubman (1998) reckoned with c/T and c/√(T² + H²), 1310 and 922 Hz: the way once, not there and back. That is twice the frequency, the second harmonic, which a train of equal echoes carries too. In the recording's sonogram Bilsen found the second to fourth harmonics and nothing of the fundamental itself; by his account it is the fundamental one hears all the same."
+      },
+      "computed": {
+        "system": "No time step: every echo has its time in closed form. The page reckons the way and the time anew for every step as soon as a slider moves, and the tones from them.",
+        "sum": "What reaches the ear, as a sum: the clap and the N echoes, each an equally strong bang.",
+        "solved": "With “Sound” on, the page plays exactly this sum: a short crack of noise for the clap and a weaker copy of it at every arrival, in real time. The tone one hears is made only by the copies' spacing.",
+        "left_out": "Left out: how loud each echo is, since each step scatters differently with frequency and angle (Declercq and colleagues compute this as diffraction); the sound of the clap; the ground's echo in front of the stairs; temperature and wind; hands and ear as one point; worn steps, their width, the balustrades."
+      },
+      "sweet": {
+        "trick": "Every step is further away than the one below, but only by the part of the step that lies along the line of sight. Low down, at ear height, that is the tread; higher up the riser lies along the line of sight too, and the detour grows up to the whole slope. More detour means more time between two echoes, so a lower tone: the echo falls.",
+        "numbers": "At the pyramid 26.2 cm there and back take 1.53 ms, so 655 Hz; the slope of 37.2 cm 2.17 ms, so 461 Hz. At Chantilly Huygens heard a steady tone, 370 Hz by Bilsen, from steps 17 inches deep."
+      },
+      "symbols": {
+        "r": "way from the ear to step k's point",
+        "x": "the ear's distance from the foot of the stairs",
+        "y": "the ear's height above the ground",
+        "T": "tread, a step's depth",
+        "H": "riser, a step's height",
+        "k": "number of the step, counted from 0 at the foot",
+        "N": "number of steps",
+        "t": "time after which step k's echo is back",
+        "c": "speed of sound",
+        "f": "tone of two neighbouring echoes",
+        "m": "number of the harmonic",
+        "theta": "angle at which the steps are seen above the ear's height",
+        "f_far": "tone of two steps seen from afar",
+        "phi": "the stairs' angle of slope",
+        "s": "sound pressure at the ear over time",
+        "delta": "a short bang (a Dirac pulse)",
+        "a": "an echo's strength against the clap",
+        "t_now": "time after the clap"
+      }
+    },
+    "checks": {
+      "cases": {
+        "stairs": {
+          "bilsen": {
+            "title": "Bilsen's pyramid, first tone: 796.38 Hz",
+            "setting": "92 steps, 26.3 cm deep and high; the foot 9.959 m in front of the ear, the ear 1.841 m up: Bilsen's step 0 at ear height, 11.8 m away, is the page's eighth.",
+            "reads": "Bilsen: the steps are numbered −7 to 84, 0 at ear height. The way to step n is S(n) = √((11.8 + n·0.263)² + (n·0.263)²); at 343 m/s the echo is back after T(n) = 2·S(n)/343; two echoes are τ(n) = T(n + 1) − T(n) apart, the fundamental is 1/τ(n), its harmonics m/τ(n). It falls from 796 to 471 Hz within 177 ms. The ear is 1.8 m up, 10 m in front of the foot. Wikipedia: the repetition pitch is the reciprocal of the delay, RP = 1/T.",
+            "why": "Checks the tone of the first two echoes, from the ground and the step above it, against Bilsen's equations by hand: 796.38 Hz, his 796. Allowed: 10⁻⁹."
+          },
+          "bilsen_end": {
+            "title": "Bilsen's pyramid, last tone: 471.32 Hz",
+            "setting": "Bilsen's pyramid as above: 92 steps of 26.3 cm, the ear 1.841 m up, 9.959 m in front of the foot.",
+            "reads": "Bilsen: the way to step n is S(n) = √((11.8 + n·0.263)² + (n·0.263)²), n from −7 to 84; the echo is back after T(n) = 2·S(n)/343, the fundamental is 1/(T(n + 1) − T(n)). It falls from 796 to 471 Hz within 177 ms.",
+            "why": "Checks the tone of the top two steps, n = 83 and 84, against Bilsen's equations by hand: 471.32 Hz, his 471. Allowed: 10⁻⁹."
+          },
+          "span": {
+            "title": "Bilsen's pyramid: a chirp of 176.84 ms",
+            "setting": "Bilsen's pyramid as above: 92 steps of 26.3 cm, the ear 1.841 m up, 9.959 m in front of the foot.",
+            "reads": "Bilsen: step n's echo is back after T(n) = 2·S(n)/343. The fundamental falls from 796 to 471 Hz within a time span of 177 ms, which is the sum of all the single delays.",
+            "why": "Checks how long the chirp lasts, from the foot to the top step: T(84) − T(−7), the sum of all 91 delays, 176.84 ms, Bilsen's 177 ms. Allowed: 10⁻⁹."
+          },
+          "lubman": {
+            "title": "Lubman's end: 922.19 Hz, twice the frequency",
+            "setting": "The page's staircase: Lubman's steps, 26.2 cm deep and 26.4 cm high.",
+            "reads": "Lubman: the time between echoes is proportional to the tread T, the frequency roughly f = c/T, c about 343 m/s; in the limit it is proportional to the hypotenuse of tread and riser. Measured: a tread of 26.2 cm, giving about 1310 Hz at the start; a riser of 26.4 cm, a hypotenuse of 37.3 cm and 922 Hz at the end. Bilsen: the sonogram shows energy at the second, third and fourth harmonic of a gliding, absent fundamental.",
+            "why": "Checks the page's second harmonic along the stairs, 2·c/(2·√(T² + H²)), against Lubman's c/√(T² + H²) by hand: 922.19 Hz. Lubman counts the way once, the echo runs it there and back: his frequencies are twice the fundamental. His hypotenuse is 37.19 cm, not 37.3 cm; with it his 922 Hz follow. Allowed: 10⁻¹²."
+          },
+          "chantilly": {
+            "title": "Chantilly: 373.6 Hz against a measured 369.8 Hz",
+            "setting": "Huygens' steps, 17 inches of 27 mm, 45.9 cm deep; ten steps, the rest as on the page.",
+            "reads": "Huygens (1693): every noise of the fountain comes back to the ear from each step the later, the further off it is, by the time the air takes to run a step's width there and back; he measured it as 17 inches. Bilsen: in his recording of 1993 the first 9 step echoes come within 24.337 ms, 2.704 ms apart on average; with 459 mm and 340 m/s he reckons 2.7 ms and 370 Hz. Wikipedia: at 20 °C sound runs at about 343 m/s.",
+            "why": "Checks the tone of steps seen level, c/(2T), against the recording: 1/2.704 ms is 369.8 Hz, the page gives 373.6 Hz, 1.0 % more. Allowed: 2 %, since Bilsen reckons with 340 m/s and the page with 343 m/s, 0.9 % more, and Huygens' inch with 27 mm."
+          },
+          "far_field": {
+            "title": "From afar: 524.84 Hz from the step on the line of sight",
+            "setting": "The page's staircase from 50 m: the top two steps 77 m away.",
+            "reads": "Bilsen: the way to a step by Pythagoras, the echo back after twice the way at 343 m/s, the tone the reciprocal of two echoes' spacing. Lubman: in the limit the time between echoes is proportional to the hypotenuse of tread and riser.",
+            "why": "Checks the page's last tone against the trick's rule, the step laid on the line of sight to the point halfway between the two steps: 524.84 Hz. Allowed: 3·10⁻⁵, since the rule leaves out terms of the order (L/r)², here (0.37 m/77 m)² = 2·10⁻⁵.",
+            "step": "No source states the rule so. Where two points a step (T, H) apart lie far off in the direction θ above the ear's height, the way to the upper one is longer by the step projected on that direction: T·cos θ + H·sin θ. There and back that is doubled, so f = c/(2·(T·cos θ + H·sin θ)); for θ = 0 Lubman's tread, along the stairs his hypotenuse."
+          }
+        }
+      },
+      "symbols": {
+        "stairs_S": "way from the ear to step n",
+        "stairs_n": "Bilsen's number of the step, 0 at ear height",
+        "stairs_Tn": "time after which step n's echo is back",
+        "stairs_tau": "spacing of two echoes",
+        "stairs_fm": "the tone's m-th harmonic",
+        "stairs_m": "number of the harmonic",
+        "stairs_dt": "how long the chirp lasts",
+        "stairs_c": "speed of sound",
+        "stairs_T": "tread, a step's depth",
+        "stairs_H": "riser, a step's height",
+        "stairs_f": "tone",
+        "stairs_flevel": "tone of steps seen level",
+        "stairs_theta": "angle above the ear's height"
+      }
+    }
+  }
+}

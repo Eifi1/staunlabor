@@ -27,7 +27,7 @@ from staunlabor.domain.experiments import voltaic_figures
 pytestmark = pytest.mark.unit
 
 PAGE = cell.Battery()
-CASES = Path(__file__).parents[3] / "frontend/src/features/experiments/simulate/engine-cases.json"
+CASES = Path(__file__).parents[3] / "frontend/src/features/experiments/simulate/cases/voltaic.json"
 
 
 def test_one_lemon_with_zinc_and_copper_shows_0_91_v_not_the_table_s_1_10_v():
@@ -184,8 +184,8 @@ def test_it_refuses_what_no_row_of_lemons_can_be():
 
 
 def test_the_browser_s_cases_reach_every_answer_of_the_page():
-    shown = [b["figures"] for b in json.loads(CASES.read_text())["voltaic"]["batteries"]]
-    lamps = {b["battery"]["lamp"] for b in json.loads(CASES.read_text())["voltaic"]["batteries"]}
+    shown = [b["figures"] for b in json.loads(CASES.read_text())["batteries"]]
+    lamps = {b["battery"]["lamp"] for b in json.loads(CASES.read_text())["batteries"]}
     assert lamps == set(cell.LAMPS)
     assert {f["lit"] for f in shown} == {True, False}
     assert None in {f["negative"] for f in shown} and "zinc" in {f["negative"] for f in shown}

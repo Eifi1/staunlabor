@@ -1,0 +1,145 @@
+{
+  "experiments": {
+    "oloid": {
+      "at": {
+        "body": "Deux cercles de même taille se croisent, chacun passant par le centre de l’autre, et une peau lisse est tendue autour d’eux : l’oloïde. Posé sur une pente douce, il descend en roulant, en titubant et en tanguant – et pourtant, en moyenne, tout droit.",
+        "skin": "Regardez où il touche la pente : toujours le long d’une ligne droite, qui parcourt toute sa peau pendant qu’il roule. Une boule, elle, roule toujours sur le même cercle autour d’elle."
+      },
+      "view": "L’oloïde sur le sol, vu de face et d’en haut",
+      "play": {
+        "title": "L’oloïde sur le sol",
+        "hint": "Faites glisser le corps sur le sol avec la souris ou le doigt, ou laissez-le rouler. Choisissez l’oloïde ou le rouleau à deux cercles.",
+        "body": "Corps",
+        "shapes": {
+          "oloid": "Oloïde",
+          "two_circle": "Rouleau à deux cercles"
+        },
+        "trace": "Traces",
+        "trace_hint": "Dessine sur le sol où les deux cercles l’ont touché et, entre eux, les segments sur lesquels le corps a reposé : sa peau, mise à plat. En tirets : le chemin du centre de masse.",
+        "caption": "En clair : le segment sur lequel le corps repose. Le point est son centre de masse, en tirets dessous la verticale jusqu’au sol. Les arcs en tirets sont derrière le corps.",
+        "whole": "Après un tour complet, chaque point de la peau a touché le sol : la trace est sa peau mise à plat, {{area}} cm² – exactement autant que la peau d’une boule de {{radius}} cm de rayon. Son centre de masse est monté et descendu de {{bob}} mm.",
+        "level": "Le rouleau à deux cercles, lui aussi, pose toute sa peau sur le sol en un tour, {{area}} cm². Mais son centre de masse reste à {{height}} cm.",
+        "laid": "Peau ayant déjà touché le sol",
+        "way": "Chemin du centre de masse",
+        "centre": "Hauteur du centre de masse",
+        "line": "Longueur de la ligne de contact",
+        "bob": "Montée et descente du centre de masse"
+      },
+      "change": {
+        "title": "Changer le corps",
+        "hint": "Agrandissez ou rapetissez les cercles. Tout croît avec le rayon : la peau avec son carré, le volume avec son cube.",
+        "radius": "Rayon des cercles",
+        "radius_hint": "Les deux cercles sont égaux, r ; sur l’oloïde leurs centres sont à r l’un de l’autre, sur le rouleau à deux cercles à √2·r."
+      },
+      "figures": {
+        "area": "Peau",
+        "sphere_area": "Peau d’une boule de même rayon",
+        "volume": "Volume",
+        "line": "Ligne de contact",
+        "line_low": "Ligne de contact, la plus courte",
+        "line_high": "Ligne de contact, la plus longue",
+        "low": "Centre de masse, le plus bas",
+        "high": "Centre de masse, le plus haut",
+        "advance": "Avance par tour"
+      },
+      "model": {
+        "intro": "L’oloïde est l’enveloppe convexe de deux cercles égaux de rayon r, perpendiculaires l’un à l’autre, chacun passant par le centre de l’autre (Paul Schatz, 1929) : la peau qu’on peut tendre autour des deux. Elle est faite de segments droits, chacun d’un point d’un cercle à un point de l’autre. De chaque cercle, un arc de 120° de part et d’autre en fait partie, compté depuis son point le plus éloigné de l’autre cercle ; le reste est à l’intérieur.",
+        "pairs": "Quels points un segment relie, c’est un plan touchant les deux cercles qui le dit : là, leurs tangentes sont dans un même plan, et c’est ce que dit cette équation. t et u se comptent sur chaque cercle depuis son point le plus extérieur ; sur l’oloïde, d = r.",
+        "line": "Tous les segments de la peau ont la même longueur, √3·r (Dirnböck et Stachel, 1997). Sur le sol, l’oloïde repose toujours sur l’un d’eux.",
+        "area": "En roulant, il pose un segment après l’autre sur le sol, et après un tour chacun : la peau est développable et devient plane sans s’étirer. Son aire est aussi grande que celle d’une sphère de même rayon.",
+        "volume": "Le volume s’écrit avec des intégrales elliptiques complètes, K de première et E de seconde espèce ; calculé, 3,0524·r³, moins que les 4,19·r³ de la sphère.",
+        "height": "Le centre de masse est à mi-chemin entre les centres des deux cercles. Sa hauteur au-dessus du sol dépend de l’endroit où le segment touche l’un des cercles : la plus grande, 3r/4, quand un cercle est debout, la plus petite, r/√2, entre les deux.",
+        "two": "Le rouleau à deux cercles (A. T. Stewart, 1966) a les deux mêmes cercles, mais leurs centres à √2·r l’un de l’autre. Son centre de masse reste alors toujours à r/√2. Ses arcs vont jusqu’à 114,5° de part et d’autre, et ses segments n’ont plus tous la même longueur.",
+        "roll": "Il roule sans glisser : à chaque instant le corps tourne autour du segment sur lequel il repose. Le sol reçoit ainsi chaque bande de la peau telle qu’elle est, avec les mêmes longueurs et les mêmes angles ; ce que montre la trace sur le sol, c’est la peau développée."
+      },
+      "symbols": {
+        "t": "où le segment touche le cercle A, depuis son point le plus extérieur",
+        "u": "où il touche le cercle B, compté de même",
+        "d": "distance entre les centres des deux cercles",
+        "r": "rayon des cercles",
+        "l": "longueur d’un segment de la peau",
+        "A": "aire de la peau",
+        "V": "volume de l’oloïde",
+        "KE": "intégrales elliptiques complètes de première et de seconde espèce, de paramètre 3/4",
+        "h": "hauteur du centre de masse au-dessus du sol"
+      },
+      "sweet": {
+        "skin": "La peau de l’oloïde est faite de segments droits, et sur le sol il repose toujours sur l’un d’eux, long de {{line}} cm. En roulant, il les pose l’un après l’autre ; après un tour, chacun a reposé une fois. La trace sur le sol est sa peau, mise à plat : {{area}} cm², exactement autant que la peau d’une boule de {{radius}} cm de rayon.",
+        "sphere": "Une boule qui roule tout droit, elle, roule toujours sur le même cercle autour d’elle ; le reste de sa peau ne touche jamais le sol. Pour cela, l’oloïde a besoin de son tangage : chaque segment est posé autrement, et il tourne ainsi tantôt d’un côté, tantôt de l’autre.",
+        "volume": "À l’intérieur, l’oloïde contient {{volume}} cm³, seulement {{share}} % des {{sphere}} cm³ de la même boule : il a la peau d’une boule, mais pas son ventre.",
+        "centre": "Il ne roule pas tout à fait sans à-coups : son centre de masse est à {{high}} cm quand un cercle est debout, et à {{low}} cm entre les deux. Il monte et descend de {{bob}} mm, quatre fois par tour.",
+        "two": "Le rouleau à deux cercles, ses cercles à √2 fois le rayon l’un de l’autre au lieu d’une fois, garde son centre de masse toujours à {{level}} cm – aussi bas que celui de l’oloïde à son plus bas. Il roule plus doucement, mais ses segments n’ont plus la même longueur, de {{low}} à {{high}} cm, et sa peau est plus grande que celle de la boule : {{area}} au lieu de {{sphere}} cm².",
+        "way": "En un tour, l’oloïde avance de {{advance}} cm, tandis que son centre de masse oscille de {{meander}} cm d’un côté à l’autre : il titube, mais en moyenne il roule droit."
+      },
+      "chart": {
+        "hint": "La hauteur du centre de masse sur un tour entier, l’oloïde et le rouleau à deux cercles avec des cercles de votre rayon. En tirets : le rouleau à deux cercles.",
+        "oloid": "Oloïde",
+        "two": "Rouleau à deux cercles",
+        "height": "Hauteur du centre de masse",
+        "progress": "Part du tour"
+      },
+      "computed": {
+        "system": "Il n’y a ici aucune équation différentielle en temps à résoudre, mais il y en a une de la géométrie. Où le corps repose découle de deux taux : la vitesse à laquelle le segment tourne sur le sol et celle à laquelle son extrémité avance sur le cercle A. Tous deux ne dépendent que de l’endroit où le segment touche les deux cercles. La page les intègre par la méthode de Runge-Kutta sur un tour, en 512 pas, et avec eux l’aire de la peau et le volume, bande après bande.",
+        "drawing": "Pour chaque image, la page avance d’un seul pas de Runge-Kutta depuis le point calculé le plus proche, tourne le corps pour que le segment repose sur le sol avec la peau tournée vers le bas à cet endroit, et dessine ses deux arcs, les segments de sa peau que l’on voit, et son contour. S’il roule seul, il avance en moyenne à allure régulière ; à la fin du tour, il recommence.",
+        "check": "Les tests de la page tiennent le calcul aux formules de Dirnböck et Stachel, que la page elle-même n’utilise pas : la trace du cercle A est à moins de 10⁻⁸ de leur courbe développée, l’aire vaut 4π·r² à 10⁻⁸ près, le centre de masse est aussi haut que le dit leur formule, et le corps roule sans glisser et n’est nulle part sous le sol. Le calcul se fait dans votre navigateur, avec les mêmes formules que dans le noyau de calcul de la page.",
+        "left_out": "Omis : tout sauf la géométrie. La piste est plane au lieu d’être inclinée ; il n’y a ni forces, ni glissement, ni allure tirée du mouvement lui-même, et le corps roule régulièrement ou comme votre main le tire. Il est idéal et rigide, sa peau une fine enveloppe autour de deux cercles."
+      }
+    },
+    "checks": {
+      "cases": {
+        "oloid": {
+          "area": {
+            "title": "La peau d’une sphère",
+            "setting": "L’oloïde de la page, cercles de 10 cm de rayon, roulé sur un tour entier.",
+            "reads": "L’aire de la surface d’un oloïde est A = 4πr², exactement celle d’une sphère de même rayon ; Dirnböck et Stachel l’ont démontré (théorème 5). En roulant, il développe toute sa surface : chaque point de la surface touche à un moment le plan sur lequel il roule.",
+            "why": "Vérifie les traces que la page dessine sur le sol : on mesure l’aire entre elles par la formule du lacet de Gauss, à partir de 8192 points de chaque trace, sans formule pour les bandes. Elle vaut 4π · (10 cm)² = 1256,64 cm², à 10⁻⁶ près ; les cordes entre les points rognent un peu les courbes des traces."
+          },
+          "volume": {
+            "title": "Le volume par les intégrales elliptiques",
+            "setting": "L’oloïde de la page, cercles de 10 cm de rayon.",
+            "reads": "Le volume est V = (2/3)(2E(3/4) + K(3/4))·r³, K et E étant les intégrales elliptiques complètes de première et de seconde espèce ; numériquement environ 3,0524184684·r³. Dirnböck et Stachel le composent de pyramides : chaque élément de la peau est la base d’une pyramide de sommet au centre, dont la hauteur est la distance du centre au plan qui touche la peau à cet endroit.",
+            "why": "Vérifie comment la page additionne le volume bande après bande en roulant : 3052,42 cm³, à 10⁻⁸ près. Rien n’est roulé à la main ; K et E viennent de la moyenne arithmético-géométrique."
+          },
+          "line": {
+            "title": "La ligne de contact garde sa longueur",
+            "setting": "L’oloïde de la page, cercles de 10 cm de rayon, roulé sur un tour entier.",
+            "reads": "À chaque instant du roulement, l’oloïde touche le plan le long d’un segment. Sa longueur reste la même pendant tout le mouvement, ℓ = √3·r ; tous les segments de la peau ont la même longueur (Dirnböck et Stachel, théorème 1).",
+            "why": "Vérifie la distance entre les deux traces aux extrémités du segment, en 513 endroits d’un tour : même le segment le plus écarté mesure √3 · 10 cm = 17,32 cm, à 10⁻¹² près."
+          },
+          "bob": {
+            "title": "Le centre de masse monte et descend",
+            "setting": "L’oloïde de la page, cercles de 10 cm de rayon, roulé sur un tour entier.",
+            "reads": "La distance h entre le centre de masse et le plan est h = r(2 + cos t)/(2√(2(1 + cos t))), t étant la longueur d’arc sur l’un des cercles, entre −2π/3 et 2π/3. Elle a deux minima et deux maxima à chaque cycle de roulement, séparés de Δh = r(3/4 − √2/2) ≈ 0,0429·r.",
+            "why": "Vérifie la hauteur du centre de masse telle que la page pose le corps sur le sol, en 513 endroits d’un tour, dont le début et le milieu de chaque quart : la plus haute moins la plus basse, (3/4 − √2/2) · 100 mm = 4,29 mm, à 10⁻¹² près."
+          },
+          "advance": {
+            "title": "Un tour, quatre fois jusqu’à la pointe de la trace",
+            "setting": "L’oloïde de la page, cercles de 10 cm de rayon, roulé sur un tour entier.",
+            "reads": "Développé, le cercle A devient une courbe du plan. Depuis le point U^d, le rayon pris pour unité, son premier quart se termine à la pointe (I, II) = (2π√3/9, 2√3/9·(3 + ln 2)) ≈ (1,2092 ; 1,4215). La direction du segment développé est donnée par l’angle e_AB avec l’axe I, sin e_AB = (7 + 7 cos t + 4 cos²t)/(9(1 + cos t)).",
+            "why": "Vérifie de combien la page fait avancer le centre de masse en un tour : 8π√3/9 · 10 cm = 48,37 cm, à 10⁻⁸ près. Pour cela, tout le développement doit être juste, sur les quatre quarts.",
+            "step": "Au début et à la fin d’un quart, un cercle est debout, le segment dans son plan et le centre de masse avec lui : il est juste au-dessus du segment. Les deux segments sont en travers de l’axe I, car sin e_AB = 1 en t = 2π/3 comme en t = 0 ; le premier passe par la pointe, le second par U^d. En un quart, le centre avance donc de I = 2π√3/9·r, en quatre quarts de 8π√3/9·r : les quarts sont superposables, ou symétriques par rapport à l’axe I."
+          },
+          "level": {
+            "title": "Le rouleau à deux cercles garde sa hauteur",
+            "setting": "Le rouleau à deux cercles, cercles de 10 cm de rayon, leurs centres à √2 · 10 cm, roulé sur un tour entier.",
+            "reads": "Le rouleau à deux cercles, décrit en 1966, est fait de deux disques circulaires joints à angle droit. Si leurs centres sont à √2 fois le rayon l’un de l’autre, son centre de gravité reste à distance constante du sol, et il roule plus doucement que l’oloïde. Pour l’enveloppe convexe de deux cercles de rayon r, cela vaut quand leurs centres sont à √2·r.",
+            "why": "Vérifie la même chose que sur l’oloïde, sur le rouleau à deux cercles : la hauteur la plus haute moins la plus basse du centre de masse sur un tour, 0 mm, à 10⁻¹² mm près. Si la distance des cercles ou leur appariement étaient mal calculés, il monterait et descendrait."
+          }
+        }
+      },
+      "symbols": {
+        "oloid_A": "aire de la peau de l’oloïde",
+        "oloid_r": "rayon des cercles",
+        "oloid_V": "volume de l’oloïde",
+        "oloid_KE": "intégrales elliptiques complètes de première et de seconde espèce, de paramètre 3/4",
+        "oloid_l": "longueur du segment sur lequel repose l’oloïde",
+        "oloid_h": "hauteur du centre de masse au-dessus du sol",
+        "oloid_t": "longueur d’arc sur l’un des cercles, depuis son point le plus extérieur",
+        "oloid_dh": "de combien le centre de masse monte et descend en roulant",
+        "oloid_dx": "de combien le centre de masse avance en un tour",
+        "oloid_I": "première coordonnée de la pointe de la courbe développée du cercle A, en rayons",
+        "oloid_d": "distance entre les centres des deux cercles"
+      }
+    }
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "raindrop": {
+      "at": {
+        "drops": "Vier Wassertropfen fallen gleichzeitig los: Ihrer, ein grosser von 5 mm, ein Nieseltropfen von 0.5 mm und einer, der wie Ihrer ist, aber ohne Luft fällt.",
+        "try": "Sie wählen, wie gross Ihr Tropfen ist und aus welcher Höhe er kommt, und lassen los. Daneben sehen Sie ihn vergrössert, mit den beiden Kräften, die an ihm ziehen: seinem Gewicht und dem Widerstand der Luft.",
+        "shape": "Gross und klein kommen verschieden schnell an. Aber ob ein Tropfen vom Dach fällt oder aus der Wolke, macht kaum einen Unterschied."
+      },
+      "view_scene": "Vier fallende Tropfen nebeneinander und der eigene vergrössert, mit Gewicht und Luftwiderstand",
+      "view_chart": "Die Geschwindigkeit der Tropfen über der Strecke, die sie gefallen sind",
+      "view_trick": "Die Endgeschwindigkeit über der Tropfengrösse, mit den Messungen von 1949",
+      "play": {
+        "title": "Tropfen fallen lassen",
+        "hint": "Wählen Sie Grösse und Höhe und lassen Sie die Tropfen los. Vergleichen Sie Dach und Wolke.",
+        "eaves": "Vom Dach, 10 m",
+        "cloud": "Aus der Wolke, 2 km",
+        "size": "Durchmesser",
+        "size_hint": "Der einer Kugel aus gleich viel Wasser. Ganz links ein Wolkentröpfchen von 0.02 mm; die Marken sind Niesel, ein gewöhnlicher und ein grosser Regentropfen. Bei 6 mm hört die Seite auf: Noch grössere zerreissen leicht.",
+        "height": "Fallhöhe",
+        "height_hint": "Die Marken sind eine Dachkante, 10 m, und eine Wolke, 2000 m.",
+        "caption": "Links die Tropfen auf ihrem Weg, grösser gezeichnet, als sie sind. Rechts Ihr Tropfen vergrössert: Die Pfeile sind sein Gewicht und der Luftwiderstand; je schneller er fällt, desto flacher drückt ihn die Luft.",
+        "ground_tile": "Am Boden",
+        "bare_tile": "Am Boden ohne Luft",
+        "end_tile": "Endgeschwindigkeit",
+        "nearly_tile": "Bis 95 % davon gefallen",
+        "time_tile": "Fallzeit",
+        "shape_tile": "Höhe zu Breite",
+        "droplets_tile": "Wolkentröpfchen darin",
+        "mass_tile": "Masse",
+        "status": {
+          "ready": "Ein Tropfen von {{d}} mm, {{h}} m über dem Boden. Lassen Sie ihn los.",
+          "gaining": "{{v}} km/h, und er wird noch schneller: Sein Gewicht ist grösser als der Luftwiderstand.",
+          "carried": "{{v}} km/h: Der Luftwiderstand hält seinem Gewicht so gut wie die Waage. Schneller wird er kaum mehr.",
+          "landed": "Nach {{t}} am Boden, mit {{v}} km/h. Ohne Luft wären es {{bare}} km/h, nach {{bare_t}}.",
+          "landed_short": "Nach {{t}} am Boden, mit {{v}} km/h. Für seine Endgeschwindigkeit von {{end}} km/h war der Weg zu kurz. Ohne Luft wären es {{bare}} km/h, nach {{bare_t}}."
+        }
+      },
+      "scene": {
+        "bare": "ohne Luft",
+        "drag": "Luftwiderstand",
+        "share": "{{share}} % des Gewichts",
+        "weight": "Gewicht"
+      },
+      "film": {
+        "faster": "Zeitraffer: {{k}}-mal schneller",
+        "slower": "Zeitlupe: {{k}}-mal langsamer",
+        "real": "in Echtzeit"
+      },
+      "chart": {
+        "axis_depth": "gefallen, in m",
+        "axis_speed": "Geschwindigkeit in m/s",
+        "caption": "Wie schnell ein Tropfen nach welcher Strecke ist; von Zahl zu Zahl zehnmal so weit. Ohne Luft (gestrichelt) wird er immer schneller, mit Luft nach wenigen Metern kaum mehr. Der Punkt ist Ihr Tropfen jetzt, die gepunktete Linie seine Fallhöhe."
+      },
+      "trick": {
+        "axis_size": "Durchmesser in mm",
+        "axis_speed": "Endgeschwindigkeit in m/s",
+        "measured": "gemessen 1949",
+        "caption": "Die Endgeschwindigkeit nach dem Modell (Linie) und wie Gunn und Kinzer sie 1949 massen (Punkte). Gestrichelt: das Modell ohne seinen zweiten Faktor; grosse Kugeln fielen in Wirklichkeit langsamer. Der Ring ist Ihr Tropfen.",
+        "one_factor": "ohne zweiten Faktor"
+      },
+      "model": {
+        "intro": "Am Tropfen ziehen zwei Kräfte: sein Gewicht nach unten, der Widerstand der Luft nach oben. Das Gewicht bleibt gleich, der Widerstand wächst mit der Geschwindigkeit. Sind beide gleich gross, wird der Tropfen nicht mehr schneller. Die Seite rechnet mit dem Modell von John van Boxel (1997).",
+        "forces": "Das Gewicht des Wassers und der Widerstand der Luft. Der Widerstand beginnt mit dem Gesetz von Stokes, 3π·d·μ·V, das für winzige Tropfen genügt; zwei Faktoren machen ihn für grössere stärker.",
+        "stirring": "Hinter einem grösseren oder schnelleren Tropfen schliesst sich die Luft nicht mehr glatt, sie wirbelt. Wie stark, sagt die Reynolds-Zahl.",
+        "flattening": "Der Staudruck der Luft drückt den Tropfen flach, die Oberflächenspannung hält ihn rund. Ihr Verhältnis ist die Weber-Zahl. Van Boxel hat die drei Zahlen a, b und c so gewählt, dass die Geschwindigkeiten zu den Messungen passen: Hier ist das Modell angepasst, nicht vorhergesagt.",
+        "numbers": "Beim Tropfen von 2 mm ist die Reynolds-Zahl am Ende 895: Der Widerstand ist 15.9-mal so gross wie nach Stokes, und der zweite Faktor vergrössert ihn noch auf das 1.14-Fache, bei 5 mm auf das 2.37-Fache. Darin steckt mehr als die Abflachung: Für grosse Tropfen ist der erste Faktor schon bei einer Kugel zu klein, und der angepasste zweite gleicht das aus.",
+        "small_intro": "Bei Nebel und Wolken bleibt nur das Gesetz von Stokes übrig, und die Geschwindigkeit lässt sich hinschreiben:",
+        "stokes": "Die Endgeschwindigkeit eines winzigen Tröpfchens: doppelt so gross, viermal so schnell.",
+        "small_numbers": "Ein Wolkentröpfchen von 0.02 mm sinkt so mit 1.2 cm/s; für 2 km brauchte es in ruhiger Luft 46 Stunden. Ein schwacher Aufwind hält es oben. Erst eine Million solcher Tröpfchen geben zusammen einen Regentropfen von 2 mm.",
+        "bare": "Ohne Luft würde der Tropfen auf dem ganzen Weg schneller: Aus 2000 m wären es 198 m/s, 713 km/h, bei jeder Grösse.",
+        "shape_intro": "Ein Regentropfen hat nie die Form einer Träne. Kleine sind Kugeln, grosse sind unten flach wie ein Brötchen. Die Seite zeichnet sie als abgeflachte Kugel, oben und unten gleich:",
+        "shape": "Wie flach ein Tropfen bei seiner Endgeschwindigkeit ist: Seine Oberflächenspannung hält dem Druck der Luft und des Wassers die Waage (nach Green, 1975). Diese Form wird nur gezeichnet; im Widerstand steckt die Abflachung schon im zweiten Faktor.",
+        "shape_numbers": "Ein Tropfen von 2 mm ist 92 % so hoch wie breit, einer von 5 mm 71 %. Tropfen von mehr als etwa 6 mm sind selten; die Luft bläht sie leicht auf und zerreisst sie."
+      },
+      "computed": {
+        "system": "Das Modell ist eine Differentialgleichung erster Ordnung für die Geschwindigkeit; die gefallene Strecke ist ihre Summe über die Zeit.",
+        "motion": "Der Tropfen wird schneller um die Fallbeschleunigung, vermindert um den Luftwiderstand pro Kilogramm Wasser. Er beginnt in Ruhe.",
+        "solved": "Der Browser rechnet den Anfang mit dem Verfahren von Runge und Kutta, tausend Schritte, zwanzigmal so lang, wie der freie Fall bis zur Endgeschwindigkeit dauern würde; danach fällt der Tropfen gleichmässig weiter. Die Endgeschwindigkeit selbst findet er durch Halbieren: Er sucht, wo der Widerstand gleich dem Gewicht ist. Je kleiner der Tropfen, desto kürzer die Schritte.",
+        "left_out": "Weggelassen: Wind und Aufwind; die dünnere Luft weiter oben, denn die Luft ist überall so dicht wie am Boden; dass Tropfen unterwegs verdunsten, zusammenstossen und zerreissen; dass grosse Tropfen beim Fallen zittern; der Auftrieb in der Luft. In einem echten Schauer fallen Tropfen vieler Grössen durcheinander."
+      },
+      "sweet": {
+        "trick": "Der Luftwiderstand wächst mit der Geschwindigkeit, das Gewicht nicht. Nach wenigen Metern sind beide gleich gross, und der Tropfen fällt gleichmässig weiter. Darum spielt die Höhe der Wolke fast keine Rolle.",
+        "numbers": "Ein Tropfen von 2 mm hat nach 5.6 m schon 95 % seiner Endgeschwindigkeit. Vom Dach, aus 10 m, kommt er mit 23.9 km/h an, aus 2 km Höhe mit 24.1 km/h. Ohne Luft wären es dort 713 km/h, und er träfe mit 876-mal so viel Energie auf. In diesem Modell braucht kein Tropfen bis 6 mm mehr als 7.4 m bis zu den 95 %.",
+        "size": "Auf die Grösse kommt es dagegen an: Niesel von 0.5 mm kommt mit 7.4 km/h an, ein Tropfen von 5 mm mit 33 km/h. Doch auch das hat eine Grenze: Die Luft drückt grosse Tropfen flach, sie stehen ihr breiter im Weg, und schneller als etwa 9 m/s fällt kaum einer. Eine gleich schwere starre Kugel von 5 mm käme nach Faith Morrisons Formel für Kugeln (2013) auf gut 40 km/h."
+      },
+      "symbols": {
+        "Fg": "Gewicht des Tropfens",
+        "Fd": "Widerstand der Luft",
+        "d": "Durchmesser einer Kugel aus gleich viel Wasser",
+        "V": "Fallgeschwindigkeit",
+        "rhow": "Dichte des Wassers, 1000 kg/m³",
+        "mu": "Zähigkeit der Luft, 18·10⁻⁶ Pa·s",
+        "g": "Fallbeschleunigung, 9.81 m/s²",
+        "Ct": "Faktor für die verwirbelte Luft",
+        "Cd": "Faktor für den flach gedrückten Tropfen",
+        "Re": "Reynolds-Zahl: Trägheit gegen Zähigkeit der Luft",
+        "rhoa": "Dichte der Luft, 1.2041 kg/m³ bei 20 °C",
+        "We": "Weber-Zahl: Druck der Luft gegen Oberflächenspannung",
+        "sigma": "Oberflächenspannung des Wassers, 0.073 N/m",
+        "abc": "angepasste Zahlen: 0.013, 2.28 und 2.12",
+        "Vend": "Endgeschwindigkeit",
+        "v": "Geschwindigkeit am Boden ohne Luft",
+        "h": "Fallhöhe",
+        "q": "Höhe des Tropfens durch seine Breite",
+        "rhos": "Dichte des Wassers und der Luft",
+        "z": "gefallene Strecke",
+        "t": "Zeit",
+        "factors": "Faktoren für die verwirbelte Luft und den flachen Tropfen"
+      }
+    },
+    "checks": {
+      "cases": {
+        "raindrop": {
+          "droplet": {
+            "title": "Ein Wolkentröpfchen: 1.21 cm/s",
+            "setting": "Ein Tröpfchen von 0.02 mm, seine Endgeschwindigkeit.",
+            "reads": "Tröpfchen unter 0.05 mm sind rund, und die Luft strömt glatt um sie. Setzt man das Gewicht g·ρw·π·d³/6 der Reibung 3π·d·μ·V gleich, erhält man das Gesetz von Stokes, Vt = ρw·g·d²/(18·μ), mit μ = 18·10⁻⁶ Pa·s bei 20 °C.",
+            "why": "Prüft die kleinsten Tropfen gegen das Gesetz von Stokes. Von Hand: 1000 · 9.81 · (20·10⁻⁶)²/(18 · 18·10⁻⁶) = 0.0121 m/s. Die Seite liegt 1 % darunter, weil ihr Widerstand auch hier schon ein wenig Wirbel mitrechnet."
+          },
+          "drizzle": {
+            "title": "Niesel von 0.5 mm: 2.06 m/s",
+            "setting": "Ein Tropfen von 0.5 mm, seine Endgeschwindigkeit.",
+            "reads": "Gunn und Kinzer massen 1949 für 0.5 mm 206 cm/s. Ihre Messungen gelten als die vollständigsten und werden von Meteorologen fast überall verwendet. Unter 1 mm passt das Modell sehr gut dazu.",
+            "why": "Prüft das Modell gegen eine Messung an einem Tropfen, der noch rund bleibt: Seine Abflachung macht hier nur 0.2 % aus."
+          },
+          "two_mm": {
+            "title": "Ein Regentropfen von 2 mm: 6.49 m/s",
+            "setting": "Der Tropfen der Seite, seine Endgeschwindigkeit.",
+            "reads": "Gunn und Kinzer massen für 2.0 mm 649 cm/s. Am weitesten liegen Modell und Messung bei etwa 2 mm auseinander; das Modell ist dort rund 4 % zu schnell.",
+            "why": "Prüft die Stelle, an der das Modell am schlechtesten passt. Die Seite ist 3.1 % zu schnell, weniger als die 4 %, die ihr Autor nennt."
+          },
+          "largest": {
+            "title": "Der grösste gemessene Tropfen, 5.8 mm: 9.17 m/s",
+            "setting": "Ein Tropfen von 5.8 mm, seine Endgeschwindigkeit.",
+            "reads": "Gunn und Kinzer massen für 5.8 mm 917 cm/s, den letzten Wert ihrer Reihe. An ihre Messungen sind die Zahlen a = 0.013, b = 2.28 und c = 2.12 der Abflachung angepasst.",
+            "why": "Prüft das obere Ende: Von 5.0 auf 5.8 mm wurden die gemessenen Tropfen nur noch 0.08 m/s schneller. Da das Modell an diese Messungen angepasst ist, zeigt der Vergleich, wie gut die Anpassung sitzt."
+          },
+          "run_up": {
+            "title": "Bis 95 % der Endgeschwindigkeit: 5.6 m",
+            "setting": "Ein Tropfen von 2 mm, aus 10 m losgelassen.",
+            "reads": "Ein Tropfen von 1.0 mm braucht etwa 2.2 m bis zu 95 % seiner Endgeschwindigkeit, einer von 2.0 mm etwa 5.6 m.",
+            "why": "Prüft den Weg der Seite, Schritt für Schritt gerechnet, gegen van Boxels eigene Rechnung mit demselben Modell. Auch die 2.2 m bei 1 mm trifft sie."
+          },
+          "no_air": {
+            "title": "Aus 2 km ohne Luft: 198 m/s",
+            "setting": "Der Tropfen der Seite aus 2000 m, ohne Luft.",
+            "reads": "Fällt ein Körper aus der Ruhe und lässt man den Luftwiderstand weg, ist er nach der Strecke d so schnell: v = √(2·g·d).",
+            "why": "Prüft die Zahl, um die es in der Frage geht. Von Hand: √(2 · 9.81 · 2000) = 198.1 m/s, 713 km/h."
+          }
+        }
+      },
+      "symbols": {
+        "raindrop_V": "Endgeschwindigkeit des Tropfens",
+        "raindrop_d": "Durchmesser einer Kugel aus gleich viel Wasser",
+        "raindrop_mu": "Zähigkeit der Luft",
+        "raindrop_rhow": "Dichte des Wassers",
+        "raindrop_Ct": "Faktor für die verwirbelte Luft, 1 + 0.16·Re^(2/3)",
+        "raindrop_Cd": "Faktor für den flach gedrückten Tropfen",
+        "raindrop_zstar": "Strecke bis 95 % der Endgeschwindigkeit",
+        "raindrop_z": "gefallene Strecke",
+        "raindrop_Vend": "Endgeschwindigkeit",
+        "raindrop_v": "Geschwindigkeit am Boden ohne Luft",
+        "raindrop_h": "Fallhöhe"
+      }
+    }
+  }
+}

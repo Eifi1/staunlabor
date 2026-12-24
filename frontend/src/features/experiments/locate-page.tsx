@@ -9,6 +9,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/locate";
 import { ExhibitFrame } from "./exhibit-frame";
 import { LocateComputed, LocateModel, LocateTrick } from "./locate-sections";
 import { useBothEars } from "./locate-sound";
@@ -83,6 +84,7 @@ export function LocatePage() {
   return (
     <ExhibitFrame
       exhibit="locate"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.locate.at.eyes")}</p>

@@ -14,7 +14,7 @@ may have changed their unit on the way. The page therefore holds itself to the
 equation and the station's measured lap, not to that figure.
 
 The page draws the browser port (``simulate/weightless.ts``), held to this
-engine by ``engine-cases.json``; the expected values are the sources' numbers
+engine by ``simulate/cases``; the expected values are the sources' numbers
 worked by hand, never the engine's functions.
 """
 

@@ -10,6 +10,7 @@ import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
 import { CountersteerComputed, CountersteerModel, CountersteerTrick } from "./countersteer-sections";
 import { CHART_S, MOST_PUSH, RideChart, RideView } from "./countersteer-views";
+import { CHECKS } from "./checks/countersteer";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RestartButton, RunPauseButton, SpeedToggle } from "./play-controls";
@@ -133,6 +134,7 @@ export function CountersteerPage() {
   return (
     <ExhibitFrame
       exhibit="countersteer"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.countersteer.at.ride")}</p>

@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/photonkey";
 import { ExhibitFrame } from "./exhibit-frame";
 import { PhotonkeyComputed, PhotonkeyModel, PhotonkeyTrick } from "./photonkey-sections";
 import { SceneView, TableView } from "./photonkey-views";
@@ -82,6 +83,7 @@ export function PhotonkeyPage() {
   return (
     <ExhibitFrame
       exhibit="photonkey"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.photonkey.at.photons")}</p>

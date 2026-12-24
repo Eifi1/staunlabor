@@ -1,0 +1,151 @@
+{
+  "experiments": {
+    "strobe": {
+      "at": {
+        "wheel": "Une roue à rayons tourne dans le noir, éclairée seulement par une lampe qui émet de brefs éclats. Avec un bouton, vous réglez la fréquence des éclats.",
+        "still": "À certaines fréquences d’éclats la roue s’arrête, à d’autres elle recule ou avance lentement – alors qu’elle tourne tout le temps en avant, à la même vitesse.",
+        "film": "On voit la même chose au cinéma, quand les roues d’une diligence semblent tourner à l’envers : une caméra, elle aussi, ne prend que des images isolées."
+      },
+      "view": "La roue dans le noir, telle qu’elle était au dernier éclat",
+      "play": {
+        "title": "La roue sous la lampe à éclats",
+        "hint": "Changez la fréquence des éclats et observez dans quel sens la roue semble tourner. Elle tourne tout le temps en avant, dans le sens des aiguilles d’une montre.",
+        "flash": "Fréquence des éclats",
+        "flash_hint": "Combien de fois par seconde la lampe flashe. Les traits sous l’échelle montrent où les rayons s’arrêtent.",
+        "mark": "Marquer un rayon",
+        "mark_hint": "Colore un rayon. La roue ne paraît alors identique qu’après un tour entier.",
+        "caption": "La roue dans le noir, telle qu’elle était au dernier éclat. L’image reste jusqu’à l’éclat suivant : le dessin ne clignote pas.",
+        "view_label": "{{flash}} éclats/s · {{rpm}} tr/min",
+        "still_at": "Les rayons s’arrêtent à",
+        "mark_still_at": "Le rayon marqué s’arrête à"
+      },
+      "status": {
+        "spokes_still": "Les rayons sont immobiles.",
+        "spokes_forwards": "Les rayons semblent tourner en avant, à {{rpm}} tours par minute.",
+        "spokes_backwards": "Les rayons semblent tourner en arrière, à {{rpm}} tours par minute.",
+        "spokes_undecided": "Un demi-rayon par éclat : en avant ou en arrière – l’œil ne peut pas trancher.",
+        "mark_still": "Le rayon marqué est immobile.",
+        "mark_forwards": "Le rayon marqué semble tourner en avant, à {{rpm}} tours par minute.",
+        "mark_backwards": "Le rayon marqué semble tourner en arrière, à {{rpm}} tours par minute.",
+        "mark_undecided": "Le rayon marqué avance d’un demi-tour par éclat : son sens reste indécis."
+      },
+      "figures": {
+        "step": "Rotation d’un éclat à l’autre",
+        "seen_step": "Pas apparent par éclat",
+        "seen": "Vitesse apparente",
+        "seen_turn": "Un tour apparent en",
+        "mark": "Rayon marqué, apparent"
+      },
+      "units": {
+        "rpm": "tr/min"
+      },
+      "change": {
+        "title": "Changer la roue",
+        "hint": "Faites tourner la roue plus vite ou plus lentement et donnez-lui plus ou moins de rayons.",
+        "rpm": "Vitesse de la roue",
+        "rpm_hint": "Tours par minute, en avant, dans le sens des aiguilles d’une montre.",
+        "spokes": "Rayons",
+        "spokes_hint": "Combien de rayons identiques la roue a."
+      },
+      "model": {
+        "intro": "Dans le noir, l’œil ne voit la roue qu’à l’instant d’un éclat. Entre deux, elle continue de tourner régulièrement, sans être vue.",
+        "step": "D’un éclat au suivant, la roue tourne de cet angle : la part d’un tour qui tombe dans le temps entre deux éclats.",
+        "seen": "Les k rayons se ressemblent, la roue paraît donc identique après un k-ième de tour. L’œil prend chaque rayon pour le plus proche de l’éclat précédent : il ne voit que le pas qui reste une fois les rayons entiers retirés, entre un demi-rayon en arrière et un demi-rayon en avant. Si f′ est négative, la roue semble tourner en arrière.",
+        "still": "La roue s’arrête quand elle avance d’exactement un, deux, trois … rayons entre deux éclats, c’est-à-dire quand k·f = n·f_s.",
+        "mark": "Un rayon marqué, il n’y en a qu’un : son image ne se répète qu’après un tour entier, et la même formule vaut avec k = 1."
+      },
+      "symbols": {
+        "dphi": "Rotation de la roue d’un éclat à l’autre",
+        "f": "Vitesse de la roue, tours par seconde",
+        "fs": "Fréquence des éclats, éclats par seconde",
+        "fseen": "Vitesse apparente des rayons ; négative : en arrière",
+        "k": "Nombre de rayons identiques",
+        "n": "l’entier le plus proche de k·f/f_s : rayons entiers par éclat",
+        "kf": "Rayons passant en un point chaque seconde",
+        "fmark": "Vitesse apparente du rayon marqué",
+        "m": "l’entier le plus proche de f/f_s : tours entiers par éclat"
+      },
+      "sweet": {
+        "behind": "L’astuce : à 30,5 éclats par seconde, la roue tourne de 59,0° d’un éclat à l’autre – presque un rayon, car les rayons sont à 60° les uns des autres. À l’éclat suivant, chaque rayon se trouve 0,98° derrière l’endroit où était son voisin. Comme ils se ressemblent tous, l’œil voit le même rayon un peu reculé : la roue recule à 5 tours par minute, un tour en 12 s, alors qu’elle tourne en avant 300 fois par minute.",
+        "still": "À 30 éclats par seconde, la roue avance d’exactement un rayon et s’arrête, de même à 15, 10 et 7,5 Hz, où elle avance de deux, trois et quatre rayons. Le rayon marqué la trahit : à 30 Hz, il saute d’un rayon à chaque éclat et tourne aux vrais 300 tours par minute. Il ne s’arrête qu’à 5 Hz, un éclat par tour.",
+        "fast": "Au-delà de 60 éclats par seconde, deux fois plus que de rayons passant en un point chaque seconde (30), chaque rayon a avancé de moins d’un demi-rayon à l’éclat suivant : l’œil voit la vraie rotation, 300 tours par minute. À 60 Hz exactement, c’est un demi-rayon – en avant ou en arrière, l’œil ne peut pas trancher. Juste en dessous, à 59,9 Hz, la roue semble tourner vite en arrière.",
+        "strip": "La roue à cinq éclats successifs, un rayon marqué en couleur",
+        "flash": "Éclat {{n}}",
+        "strip_caption": "Cinq éclats successifs, avec vos réglages. Le rayon coloré montre de combien la roue tourne vraiment : {{step}}° par éclat. Les autres semblent avoir tourné de {{seen}}°.",
+        "strip_undecided": "Cinq éclats successifs, avec vos réglages. Le rayon coloré montre de combien la roue tourne vraiment : {{step}}° par éclat. C’est un demi-rayon : les autres pourraient aussi bien avoir avancé que reculé."
+      },
+      "chart": {
+        "hint": "La vitesse apparente de votre roue en fonction de la fréquence des éclats : en trait plein les rayons, en tirets le rayon marqué. Là où une courbe croise zéro, l’image est immobile ; la ligne verticale est votre fréquence d’éclats.",
+        "spokes": "Rayons",
+        "mark": "Rayon marqué",
+        "seen": "Vitesse apparente",
+        "flash": "Fréquence des éclats",
+        "now": "maintenant"
+      },
+      "computed": {
+        "system": "Il n’y a ici aucune équation différentielle à résoudre : la roue tourne régulièrement, et la rotation apparente est une formule fermée. C’est le repliement de spectre (aliasing) du traitement du signal : les éclats échantillonnent la rotation, et ce qui se passe entre deux échantillons reste invisible.",
+        "drawing": "Le dessin fait tourner la roue régulièrement dans votre navigateur et ne la montre que là où elle était à un éclat. Il ne clignote pas : l’image reste jusqu’à ce que l’éclat suivant la déplace, pour que l’écran ne scintille pas. Si la lampe flashe plus souvent que l’écran ne peut afficher de nouvelles images, l’écran montre chaque fois le dernier éclat.",
+        "check": "Les tests de la page cherchent directement le rayon le plus proche, rayon par rayon, pour des roues de 1 à 12 rayons à de nombreuses vitesses et fréquences d’éclats, et le comparent à la formule ; ils vérifient que la rotation apparente de l’image diffère de la vraie d’un nombre entier de fréquences d’éclats. Le calcul se fait dans votre navigateur, avec les mêmes formules que le moteur de calcul du site.",
+        "left_out": "Laissé de côté : l’œil au-delà du rayon le plus proche. À exactement un demi-rayon par éclat, il n’y a pas de rayon le plus proche, et le sens reste indécis. Si une image ne revient qu’après deux éclats ou plus et que la lampe flashe vite, l’œil voit les images superposées – deux fois plus de rayons, immobiles – au lieu du mouvement que donne la formule. En outre : qu’un vrai éclat dure quelques microsecondes et que la roue s’y floute un peu ; une roue qui accélère ou ralentit."
+      }
+    },
+    "checks": {
+      "cases": {
+        "strobe": {
+          "still": {
+            "title": "Un éclat par tour : immobile",
+            "setting": "Une roue à un seul rayon, 60 tours par seconde (3600 tr/min), 60 éclats par seconde.",
+            "reads": "Un objet qui tourne 60 fois par seconde, éclairé par 60 éclats par seconde, se trouve à chaque éclat au même point de sa rotation et semble immobile.",
+            "why": "Vérifie que la page ne voit pas les tours entiers entre deux éclats : 0 au lieu de 60 tours par seconde."
+          },
+          "backwards": {
+            "title": "61 éclats : en arrière une fois par seconde",
+            "setting": "Comme ci-dessus, mais 61 éclats par seconde.",
+            "reads": "À 61 éclats par seconde, l’objet est éclairé chaque fois un peu plus tôt dans sa rotation ; ce n’est qu’après 61 éclats qu’on le revoit au même endroit. Il semble tourner en arrière une fois par seconde.",
+            "why": "Vérifie le sens et la vitesse de la rotation apparente : −1 tour par seconde, en arrière, alors qu’il tourne en avant."
+          },
+          "twelve_spokes": {
+            "title": "Douze rayons au cinéma",
+            "setting": "Une roue à douze rayons identiques, deux tours par seconde (120 tr/min), 24 éclats par seconde comme les images d’un film.",
+            "reads": "Une roue à 12 rayons tourne deux fois par seconde et est filmée à 24 images par seconde : les rayons sont au même endroit sur chaque image, et la roue semble immobile.",
+            "why": "Vérifie que la page ne distingue pas des rayons identiques : la roue ne tourne que d’un douzième de tour par éclat, mais c’est là que se trouve alors le rayon suivant."
+          },
+          "four_spokes": {
+            "title": "Quatre rayons : de 9 h à 11 h 30",
+            "setting": "Une roue à quatre rayons, 300 tr/min, 24 éclats par seconde : 75° d’un éclat à l’autre.",
+            "reads": "Si au premier éclat un rayon est à 12 h et qu’au second le rayon de 9 h est passé à 11 h 30, la roue semble tourner en arrière. L’œil relie des rayons qui se ressemblent et sont proches.",
+            "why": "Vérifie quel rayon l’œil prend pour le même : le plus proche, 15° avant 12 h, et non le vrai, 75° plus loin. Le pas apparent est de −15° par éclat.",
+            "step": "La première source donne le chemin du rayon sur le cadran, de 9 h à 11 h 30 : deux heures et demie, 2,5 · 30° = 75°. La seconde dit que l’œil prend le rayon identique le plus proche. Les rayons sont à 90° les uns des autres, le plus proche est donc à 75° − 90° = −15°."
+          },
+          "marked": {
+            "title": "Le rayon marqué",
+            "setting": "La roue à douze rayons du film, l’un d’eux marqué.",
+            "reads": "Chaque rayon qui se trouve à un endroit sur une image est un autre rayon sur l’image suivante ; c’est seulement parce que les rayons se ressemblent qu’on ne le remarque pas.",
+            "why": "Vérifie que la page ne compte le rayon marqué comme le même qu’après un tour entier, et non après un douzième : pendant que les rayons restent immobiles, il tourne aux vrais 2 tours par seconde.",
+            "step": "La seconde source dit que sur l’image suivante un autre rayon se trouve au même endroit : le suivant, un douzième de tour plus loin. Le rayon marqué avance donc d’un douzième par image ; à 24 images par seconde, 24/12 = 2 tours par seconde."
+          },
+          "alias": {
+            "title": "L’alias de la rotation",
+            "setting": "La roue telle que la page commence : six rayons, 300 tr/min, 30,5 éclats par seconde.",
+            "reads": "Une oscillation complexe, comme une rotation, échantillonnée a pour fréquences alias f + N·f_s ; une inversion du sens est une fréquence négative. L’œil prend le rayon le plus proche, donc l’alias le plus proche de zéro.",
+            "why": "Vérifie la formule de la page à son point de départ : de toutes les fréquences alias 30 + N·30,5 Hz, c’est −0,5 Hz qui est la plus proche de zéro ; divisée par les six rayons : −0,0833 tour par seconde, 5 par minute en arrière. Ici l’alias est trouvé par essais, la page arrondit.",
+            "step": "La première source donne les fréquences alias d’une oscillation complexe, f + N·f_s ; la deuxième lit une fréquence négative comme une rotation en arrière ; la troisième dit que l’œil prend le rayon le plus proche. L’image des six rayons identiques se répète 6 · 5 = 30 fois par seconde ; de ses fréquences alias on prend la plus petite et on la divise par les six rayons."
+          }
+        }
+      },
+      "symbols": {
+        "strobe_f": "Vitesse, tours par seconde",
+        "strobe_fs": "Fréquence des éclats, ou images par seconde",
+        "strobe_fseen": "Vitesse apparente ; négative : en arrière",
+        "strobe_n": "l’entier le plus proche de k·f/f_s",
+        "strobe_k": "Nombre de rayons identiques",
+        "strobe_dphi": "Rotation de la roue d’un éclat à l’autre",
+        "strobe_dphi_seen": "Pas apparent d’un éclat à l’autre",
+        "strobe_fmark": "Vitesse apparente du rayon marqué",
+        "strobe_falias": "Fréquences alias de l’image des rayons",
+        "strobe_kf": "Fréquence de l’image : rayons passant en un point chaque seconde",
+        "strobe_N": "entier qui choisit l’alias"
+      }
+    }
+  }
+}

@@ -13,7 +13,7 @@ latter. Moreland's paper itself is sold and was not read; the patent US 3,966,42
 table 2 it comes from, was read as text, which leaves the table out.
 
 There is no time loop: the page asks the port (``simulate/inductionhob.ts``), held to
-this engine by ``engine-cases.json``; what is measured here is the engine's
+this engine by ``simulate/cases``; what is measured here is the engine's
 :func:`figures`. The expected values are the sources' formulas by another hand: the
 integral by the midpoint rule at other places, with Bessel's function over a whole turn.
 """

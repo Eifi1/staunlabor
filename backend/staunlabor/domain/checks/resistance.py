@@ -14,7 +14,7 @@ scan at Zenodo, whose formulas its text layer garbles; they are written out here
 plain signs, and the moments were worked out again by hand from the model.
 
 There is no time loop: the page draws the browser port (``simulate/resistance.ts``),
-held to this engine by ``engine-cases.json``.
+held to this engine by ``simulate/cases``.
 """
 
 from __future__ import annotations

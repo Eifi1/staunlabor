@@ -1,0 +1,185 @@
+{
+  "experiments": {
+    "billiards": {
+      "at": {
+        "table": "Auf dem Tuch eines Billardtischs liegen zwei gleich grosse, gleich schwere Kugeln. Das Queue stösst die weisse Spielkugel gegen die farbige Zielkugel und trifft sie seitlich.",
+        "rules": "Wohin die Spielkugel läuft, dafür kennen Spieler zwei Regeln. In der Mitte gestossen, sodass sie ohne Drall gleitet, läuft sie im rechten Winkel zur Zielkugel weg. Höher gestossen, sodass sie rollt, läuft sie zuerst auf dieser Linie weiter und biegt dann nach vorn ab: Nach einem halbvollen Treffer verlässt sie ihre eigene Linie um etwa 30°.",
+        "coriolis": "Warum sie abbiegt, hat Gaspard-Gustave Coriolis 1835 ausgerechnet, in einem eigenen Buch über das Billardspiel."
+      },
+      "table_view": "Der Tisch von oben: Die weisse Spielkugel kommt von links und trifft die farbige Zielkugel. Gestrichelt: die Linie der Spielkugel und die Linien unter 90° und 30°.",
+      "cue_view": "Die Spielkugel von hinten: Der Punkt zeigt, wo das Queue sie trifft",
+      "trick_view": "Die Geschwindigkeiten nach dem Stoss: die der Spielkugel selbst entlang der Tangente, v₀, die, die ihr Drall ihr gäbe, w₀, und wohin fünf Siebtel der einen und zwei Siebtel der anderen führen, v_f",
+      "play": {
+        "title": "Der Tisch",
+        "hint": "Ziehen Sie am Griff auf der Linie der Zielkugel, um den Schnitt einzustellen, wählen Sie, wo das Queue trifft, und stossen Sie. Tempo und Tuch stellen Sie darunter ein.",
+        "shoot": "Stossen",
+        "caption": "Der Weg der Spielkugel ist dick, solange sie gleitet, und dünn, sobald sie rollt; der Punkt zeigt, wo sie zu rollen beginnt. Gestrichelt vom Treffpunkt aus: die Tangente, unter 90° zum Weg der Zielkugel, und die Linie unter 30° zur eigenen.",
+        "stroke": "Wo das Queue trifft",
+        "strokes": {
+          "draw": "Rückläufer",
+          "stun": "Stoppstoss",
+          "follow": "Nachläufer"
+        },
+        "tip": "Höhe der Queuespitze über der Mitte",
+        "tip_hint": "In Kugelradien. Über der Mitte gibt Vorwärtsdrall, darunter Rückwärtsdrall. Bei 0.4, zwei Fünfteln des Radius, rollt die Kugel von Anfang an. Die Seite nimmt diesen Drall als den Drall beim Treffen.",
+        "cut": "Schnittwinkel",
+        "cut_hint": "Zwischen der Linie der Spielkugel und der Linie durch beide Mittelpunkte beim Treffen. 0° ist ein voller Treffer, 30° ein halbvoller.",
+        "phase": {
+          "ready": "Bereit, bei einem Schnitt von {{cut}}°. Stossen Sie.",
+          "coming": "Die Spielkugel läuft zur Zielkugel.",
+          "sliding": "Getroffen. Die Spielkugel gleitet auf dem Tuch.",
+          "rolling": "Beide Kugeln rollen geradeaus weiter.",
+          "done": "Fertig: Die Kugeln liegen still oder sind aus dem Bild gerollt."
+        },
+        "verdict": {
+          "stop": "Die Spielkugel bleibt stehen: Sie traf voll und ohne Drall, gab der Zielkugel ihr ganzes Tempo und behielt nichts.",
+          "full": "Voll getroffen, behält die Spielkugel kein eigenes Tempo, nur ihren Drall. Das Tuch macht daraus Rollen: Sie läuft mit {{speed}} m/s geradeaus vor oder zurück, zwei Siebteln dessen, was ihr Drall trug.",
+          "stun": "Ein rechter Winkel: Ohne Drall bleibt die Spielkugel auf der Tangente und läuft unter {{between}}° von der Zielkugel weg. Auf dem Tuch wird sie nur langsamer.",
+          "follow": "Spitzer: Die Spielkugel gleitet zuerst entlang der Tangente, im rechten Winkel zur Zielkugel, dann biegt ihr Drall sie um {{bend}}° nach vorn. Sie läuft unter {{between}}° von der Zielkugel weg und verlässt ihre eigene Linie um {{cue}}°.",
+          "draw": "Stumpfer: Die Spielkugel gleitet zuerst entlang der Tangente, dann biegt ihr Rückwärtsdrall sie um {{bend}}° zurück. Sie läuft unter {{between}}° von der Zielkugel weg und verlässt ihre eigene Linie um {{cue}}°."
+        }
+      },
+      "figures": {
+        "cut": "Schnittwinkel φ",
+        "fraction": "Treffanteil",
+        "spin": "Drall beim Treffen, R·ω/v",
+        "cue": "Spielkugel zu ihrer Linie, θ",
+        "between": "Zwischen den beiden Kugeln",
+        "bend": "Gebogen, während sie gleitet",
+        "stopped": "Sie bleibt stehen.",
+        "slide": "Spielkugel gleitet",
+        "roll": "Spielkugel rollt ab",
+        "speed": "Spielkugel rollt weiter mit",
+        "target_roll": "Zielkugel rollt ab",
+        "stun_roll": "In der Mitte gestossen, rollt ab"
+      },
+      "chart": {
+        "hint": "Wohin die Spielkugel bei jedem Schnitt läuft: ohne Drall, rollend und mit dem Queue dort, wo Sie es eingestellt haben. Ohne Drall bleibt sie auf der Tangente, 90° − φ; rollend bleibt sie über einen weiten Bereich nahe bei 30°.",
+        "stun": "Ohne Drall",
+        "rolling": "Rollend",
+        "yours": "Ihr Stoss",
+        "angle": "Spielkugel zu ihrer Linie θ",
+        "cut": "Schnittwinkel φ",
+        "now": "Ihr Schnitt"
+      },
+      "change": {
+        "title": "Den Stoss ändern",
+        "hint": "Tempo und Tuch ändern, wie lange und wie weit die Spielkugel gleitet, aber nicht, wohin sie am Ende läuft.",
+        "speed": "Tempo der Spielkugel beim Treffen",
+        "speed_hint": "Wie hart die Spielkugel gestossen wird. Doppelt so schnell, ist die Kurve viermal so lang.",
+        "friction": "Gleitreibung auf dem Tuch, μ",
+        "friction_hint": "Zwischen Kugel und Tuch, 0.15 bis 0.4, typisch {{typical}}. Doppelte Reibung, halbe Kurve."
+      },
+      "model": {
+        "intro": "Gerechnet werden zwei gleiche Kugeln auf einem ebenen Tuch, in zwei Schritten: der Stoss, dann der Lauf auf dem Tuch. Beide lassen sich geschlossen lösen; nichts wird schrittweise gerechnet.",
+        "hit": "Beim Stoss drücken die Kugeln nur entlang der Linie durch beide Mittelpunkte aufeinander: Sie gelten als glatt und vollkommen elastisch. So übernimmt die Zielkugel das Tempo der Spielkugel entlang dieser Linie, und die Spielkugel behält den Teil quer dazu, entlang der Tangente. Ihren Drall behält sie ganz: Glatte Kugeln können keinen weitergeben.",
+        "tip": "Der Drall kommt vom Queue. Um die Höhe h über der Mitte getroffen, dreht sich die Kugel, während sie losläuft. Bei h = 2R/5 passt ihr Drall zu ihrem Tempo, und sie rollt von Anfang an; unter der Mitte dreht sie sich rückwärts.",
+        "slip": "Auf dem Tuch rutscht der Berührpunkt der Kugel, solange ihr Drall nicht zu ihrem Tempo passt. Die Reibung wirkt gegen das Rutschen: Sie bremst die Mitte der Kugel und ändert ihren Drall, beides in der Richtung des Rutschens selbst, sodass das Rutschen schrumpft, ohne sich zu drehen.",
+        "parabola": "Eine Kraft von gleicher Grösse und Richtung, wie bei einem geworfenen Stein: Der Weg ist eine Parabel, wie Coriolis 1835 zeigte. Sie dauert Δt; dann rollt die Kugel geradeaus weiter.",
+        "final": "Wohin sie weiterrollt: fünf Siebtel der Geschwindigkeit, die sie nach dem Stoss hatte, und zwei Siebtel der Geschwindigkeit, die ihr Drall ihr gäbe. Die Reibung μ fällt heraus.",
+        "rolling": "Für eine Spielkugel, die beim Treffen rollt, folgt daraus ihr Winkel θ zur eigenen Linie (Wallace und Schroeder). Er ist höchstens 33.7°, bei einem Schnitt von 28.1°, und bleibt von einem Viertel bis zu drei Vierteln Treffanteil zwischen 27.3° und 33.7°: die 30°-Regel der Spieler.",
+        "stun": "Eine Kugel, die ohne Drall gleitet – die Zielkugel nach dem Stoss oder eine in der Mitte gestossene Kugel –, rollt nach der Strecke d und behält fünf Siebtel ihres Tempos."
+      },
+      "symbols": {
+        "vO": "Tempo der Zielkugel nach dem Stoss",
+        "vC": "Tempo der Spielkugel nach dem Stoss, entlang der Tangente",
+        "v": "Tempo der Spielkugel beim Treffen",
+        "phi": "Schnittwinkel, zwischen der Linie der Spielkugel und der Linie der Mittelpunkte",
+        "R": "Radius der Kugel",
+        "omega": "Drall der Kugel",
+        "h": "Höhe der Queuespitze über der Mitte der Kugel",
+        "u": "Rutschen des Berührpunkts auf dem Tuch",
+        "w": "Geschwindigkeit, die der Drall allein der rollenden Kugel gäbe",
+        "mu": "Gleitreibung zwischen Kugel und Tuch",
+        "g": "Erdbeschleunigung",
+        "dt": "wie lange die Kugel gleitet",
+        "u0": "Rutschen gleich nach dem Stoss",
+        "vf": "Geschwindigkeit, sobald sie rollt",
+        "v0": "Geschwindigkeit gleich nach dem Stoss",
+        "w0": "Geschwindigkeit, die der Drall ihr gleich nach dem Stoss gäbe",
+        "theta": "Winkel der rollenden Spielkugel zu ihrer eigenen Linie",
+        "d": "Strecke, bis sie rollt",
+        "p": "Ort der Kugelmitte",
+        "p0": "Ort beim Stoss",
+        "t": "Zeit seit dem Stoss",
+        "u0hat": "Richtung des Rutschens, die ganze Zeit dieselbe"
+      },
+      "sweet": {
+        "intro": "Der Trick ist das Rutschen am Berührpunkt. Die Reibung zieht in einer festen Richtung dagegen, bis es verschwunden ist, und womit die Spielkugel endet, steht schon beim Stoss fest: fünf Siebtel ihrer Geschwindigkeit und zwei Siebtel dessen, was ihr Drall ihr gäbe.",
+        "view_hint": "Gestrichelt: die Geschwindigkeit der Spielkugel nach dem Stoss, v₀, und die ihres Dralls, w₀, beide in Einheiten ihres Tempos beim Treffen. Durchgezogen: fünf Siebtel der einen und zwei Siebtel der anderen, aneinandergesetzt. Der Pfeil v_f zeigt, wohin sie weiterrollt.",
+        "now": "Hier verlässt die Spielkugel den Stoss entlang der Tangente mit {{v0}} m/s, und ihr Drall trüge sie mit {{w0}} m/s entlang ihrer alten Linie, ein Minus heisst rückwärts. Fünf Siebtel des einen und zwei Siebtel des anderen: Sie rollt mit {{vf}} m/s weiter, {{cue}}° zu ihrer Linie.",
+        "stun": "Ohne Drall gibt es nichts hinzuzufügen: Die Spielkugel bleibt auf der Tangente, im rechten Winkel zur Zielkugel, und wird auf fünf Siebtel langsamer. Rollend zeigen die zwei Siebtel des Dralls entlang der alten Linie und ziehen den Weg nach vorn; mit Rückwärtsdrall zeigen sie zurück.",
+        "speed": "Weder das Tempo noch das Tuch kommen in den fünf und zwei Siebteln vor. Ein härterer Stoss oder ein glatteres Tuch strecken nur die Kurve: Hier gleitet die Spielkugel {{slide}} s lang und rollt ab {{roll}} cm. Eine in der Mitte gestossene Kugel gleitet bei {{speed}} m/s {{stun}} cm, bevor sie rollt.",
+        "approach": "Auf dem Weg vom Queue zur Zielkugel macht das Tuch ebenfalls aus jedem Drall allmählich Rollen. Darum stossen Spieler für einen Stoppstoss aus der Ferne etwas tiefer. Die Seite lässt diesen Weg weg und nimmt den Drall vom Queue als den Drall beim Treffen."
+      },
+      "computed": {
+        "system": "Hier wird nichts Schritt für Schritt gelöst. Der Lauf jeder Kugel lässt sich geschlossen schreiben: Solange sie gleitet, bewegt sich ihre Mitte mit gleichbleibender Beschleunigung, danach geradeaus mit gleichbleibendem Tempo.",
+        "position": "Wo die Mitte zur Zeit t nach dem Stoss ist, solange die Kugel gleitet; ab Δt läuft sie mit v_f geradeaus.",
+        "drawing": "So rechnet die Seite für jedes Bild den Ort beider Kugeln. Den Lauf der Spielkugel zur Zielkugel zeichnet sie mit dem Tempo beim Treffen; was das Tuch dort mit ihr macht, ist weggelassen.",
+        "data": "Die Kugeln sind Poolkugeln mit 57.15 mm (2.25 Zoll) Durchmesser. Die Gleitreibung des Tuchs ist 0.2, der typische Wert, den Alciatore angibt (0.15 bis 0.4).",
+        "check": "Die Tests der Seite halten die Rechnung an die Quellen: den rechten Winkel des Stoppstosses und die 33.67° nach einem halbvollen Treffer an Alciatores technische Beweise, den weitesten Winkel, 33.75°, durch Halbieren gefunden; den Winkel einer Kugel mit Rückwärtsdrall an seine Formel für jeden Drall; die Strecke bis zum Rollen an seine und Coriolis' 12/49; und wie lange sich der Weg biegt, allein aus den gerechneten Orten abgelesen. Gerechnet wird in Ihrem Browser, mit denselben Formeln wie im Rechenkern der Seite.",
+        "left_out": "Weggelassen: die Reibung zwischen den Kugeln, die die Zielkugel ein wenig von der Linie der Mittelpunkte abdrängt; die kleinen Verluste der Kugeln beim Stoss; seitlicher Effet; die Neigung des Queues und das Tempo, das es behält; der Rollwiderstand, sodass die Kugeln weiterrollen, bis sie das Bild verlassen; die Banden; und der Weg vom Queue zur Zielkugel."
+      }
+    },
+    "checks": {
+      "cases": {
+        "billiards": {
+          "stun": {
+            "title": "Der rechte Winkel: 90°",
+            "setting": "Ein Schnitt von 40°, das Queue in der Mitte: kein Drall beim Treffen; 2 m/s, Tuch 0.2.",
+            "reads": "Zwei glatte Kugeln gleicher Masse, eine in Ruhe: Nach dem Stoss bewegt sich die eine nur entlang der Tangente, die andere nur entlang der Linie der Mittelpunkte. Ihre Wege stehen senkrecht aufeinander (Alciatore, TP 3.1; die Tangente im Glossar der Wikipedia).",
+            "why": "Prüft den Winkel zwischen den Wegen der beiden Kugeln, sobald beide rollen: 90°, obwohl die Spielkugel zuerst gleitet."
+          },
+          "half_ball": {
+            "title": "Die 30°-Regel: 33.67°",
+            "setting": "Ein halbvoller Treffer, ein Schnitt von 30°; das Queue zwei Fünftel des Radius über der Mitte, sodass die Spielkugel beim Treffen rollt.",
+            "reads": "Eine rollende Spielkugel verlässt ihre Linie unter θ mit tan θ = sin φ·cos φ/(sin² φ + 2/5), wobei φ = arcsin(1 − f) für den Treffanteil f (Wallace und Schroeder; Alciatore, TP 3.3).",
+            "why": "Prüft, wohin die rollende Spielkugel der Seite nach einem halbvollen Treffer läuft: 33.67° zu ihrer Linie."
+          },
+          "widest": {
+            "title": "Der weiteste Winkel: 33.75°",
+            "setting": "Rollend, ein Schnitt von 28.13°.",
+            "reads": "Der Winkel der rollenden Spielkugel ist am weitesten, wo sin φ = √2/3, bei einem Schnitt von 28.126°: 33.749° (Alciatore, TP 3.3).",
+            "why": "Prüft den weitesten Winkel, den die Spielkugel der Seite über alle Schnitte erreicht, durch Halbieren zwischen 10° und 50° gefunden: 33.749°."
+          },
+          "draw": {
+            "title": "Fünf Siebtel und zwei Siebtel",
+            "setting": "Ein halbvoller Treffer, das Queue zwei Fünftel des Radius unter der Mitte: Rückläufer.",
+            "reads": "Die Spielkugel endet mit fünf Siebteln ihrer Geschwindigkeit nach dem Stoss und zwei Siebteln dessen, was ihr Drall ihr gäbe, gleich auf welchem Tuch (Alciatore, TP A.4; Coriolis 1835): tan θ = 5v·sin φ·cos φ/(5v·sin² φ − 2Rω).",
+            "why": "Prüft eine Spielkugel mit Rückwärtsdrall, die zurückläuft: 109.11° zu ihrer Linie."
+          },
+          "roll": {
+            "title": "Bis sie rollt: 49.95 cm",
+            "setting": "Ein voller Treffer mit 2 m/s, Tuch 0.2: Die Zielkugel läuft mit 2 m/s ohne Drall los, wie eine in der Mitte gestossene Kugel.",
+            "reads": "Eine Kugel, die ohne Drall gleitet, rollt nach d = 12·v²/(49·μ·g) (Alciatore, TP 4.1; bei Coriolis 24/49·W₀²/(2fg)).",
+            "why": "Prüft, wie weit die Zielkugel der Seite gleitet, bevor sie rollt: 49.95 cm."
+          },
+          "bend": {
+            "title": "Das Ende der Parabel: 0.2523 s",
+            "setting": "Der Start der Seite: ein halbvoller Treffer, rollend, 2 m/s, Tuch 0.2.",
+            "reads": "Das Rutschen behält seine Richtung, also ist der Weg eine Parabel (Coriolis 1835), für Δt = 2u₀/(7μg); für eine rollende Spielkugel Δt = (2v·sin φ/(7μg))·√(cos² φ + (sin φ − 1/sin φ)²) (Alciatore, TP A.4).",
+            "why": "Prüft, wo der gerechnete Weg aufhört, sich zu biegen, allein aus seinen Orten abgelesen: 0.2523 s nach dem Stoss."
+          }
+        }
+      },
+      "symbols": {
+        "billiards_phi": "Schnittwinkel",
+        "billiards_theta": "Winkel der Spielkugel zu ihrer Linie, sobald sie rollt",
+        "billiards_f": "Treffanteil",
+        "billiards_v": "Tempo der Spielkugel beim Treffen",
+        "billiards_vC": "Geschwindigkeit der Spielkugel nach dem Stoss",
+        "billiards_vO": "Geschwindigkeit der Zielkugel nach dem Stoss",
+        "billiards_R": "Radius der Kugel",
+        "billiards_omega": "Drall der Spielkugel, um die Achse quer zu ihrer Linie",
+        "billiards_omega0": "Drall gleich nach dem Stoss",
+        "billiards_r": "vom Berührpunkt hinauf zur Mitte",
+        "billiards_mu": "Gleitreibung zwischen Kugel und Tuch",
+        "billiards_d": "Strecke, bis sie rollt",
+        "billiards_dt": "wie lange sich der Weg biegt",
+        "billiards_u0": "Rutschen des Berührpunkts nach dem Stoss",
+        "billiards_vf": "Geschwindigkeit, sobald sie rollt",
+        "billiards_v0": "Geschwindigkeit nach dem Stoss"
+      }
+    }
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "experiments": {
+    "wander": {
+      "at": {
+        "walker": "Un passante sta davanti alla porta di casa. A ogni incrocio sceglie a caso una direzione, ognuna probabile quanto le altre, e percorre un isolato. Non ricorda dove è già stato.",
+        "three": "Tre passanti così: uno su una lunga strada, avanti o indietro; uno nella rete di strade di una città, in quattro direzioni; e un uccello in un reticolo nello spazio, in sei direzioni, anche su e giù.",
+        "home": "Tornano a casa? Li lasci camminare, o ne mandi mille in una volta."
+      },
+      "view": {
+        "line": "Il passante sulla strada: in alto la strada con la casa in mezzo e lui sopra; sotto il suo cammino, passo dopo passo verso il basso, con un punto dove era di nuovo a casa",
+        "grid": "Il passante in città, visto dall’alto: le strade, la casa in mezzo, il suo cammino finora e dove si trova",
+        "space": "L’uccello nello spazio: un cubo del reticolo in prospettiva attorno al nido al suo centro, il suo cammino finora e dove vola"
+      },
+      "play": {
+        "title": "Tre passanti",
+        "hint": "Tutti e tre fanno gli stessi passi, con gli stessi numeri casuali, ognuno leggendoli a modo suo: come una di 2, 4 o 6 direzioni. «Nuovo cammino» prende il seme successivo; i {{walkers}} passanti partono da quel seme e dai seguenti. Lo stesso seme dà ogni volta lo stesso cammino. Schematico.",
+        "walk": "Partire",
+        "end": "Fino alla fine",
+        "new": "Nuovo cammino",
+        "crowd": "{{walkers}} passanti",
+        "steps": "Passi",
+        "line": "Sulla strada",
+        "grid": "In città",
+        "space": "Nello spazio",
+        "home": "A {{distance}} isolati da casa; di nuovo a casa per la prima volta dopo {{first}} passi.",
+        "out": "A {{distance}} isolati da casa; non ancora tornato."
+      },
+      "figures": {
+        "title": "Dopo {{steps}} passi",
+        "step": "Passo mostrato",
+        "now_line": "A casa al passo N, strada (%)",
+        "now_grid": "A casa al passo N, città (%)",
+        "now_space": "A casa al passo N, spazio (%)",
+        "typical": "Distanza quadratica media √N (isolati)"
+      },
+      "crowd": {
+        "title": "{{walkers}} passanti: chi è tornato a casa, e quanto lontano finiscono (radice della media dei quadrati)",
+        "home_line": "Tornati, strada (%)",
+        "home_grid": "Tornati, città (%)",
+        "home_space": "Tornati, spazio (%)",
+        "rms_line": "Distanza, strada (isolati)",
+        "rms_grid": "Distanza, città (isolati)",
+        "rms_space": "Distanza, spazio (isolati)"
+      },
+      "chance": {
+        "title": "Chi torna a casa?",
+        "hint": "La probabilità di essere tornati a casa almeno una volta entro il passo N, calcolata esattamente per i tre passanti; tratteggiata, la quota dei {{walkers}} non appena hanno camminato. Le linee orizzontali: dove tendono le curve alla lunga. Verticale tratteggiata: i passi impostati.",
+        "value": "Tornati a casa (%)",
+        "steps": "Passi N",
+        "certain": "certo",
+        "crowd_line": "Strada, i passanti",
+        "crowd_grid": "Città, i passanti",
+        "crowd_space": "Spazio, i passanti",
+        "sum": "Entro il passo {{steps}} è tornato a casa il {{line}} % dei passanti sulla strada, il {{grid}} % in città e il {{space}} % nello spazio. Alla lunga tornano tutti sulla strada e in città, nello spazio solo il {{limit}} %."
+      },
+      "model": {
+        "intro": "Ogni passo percorre un isolato in una di 2d direzioni, ognuna con probabilità 1/(2d): due sulla strada, quattro in città, sei nello spazio. Per essere a casa dopo n passi, il passante deve essere tornato indietro lungo ogni asse di tanti isolati quanti ne ha fatti avanti; perciò n è pari.",
+        "line": "Sulla strada è a casa dopo 2n passi quando n di essi sono andati avanti e n indietro.",
+        "line_reads": "La probabilità di essere a casa dopo 2n passi sulla strada: C(2n, n) dei 4ⁿ cammini. Dopo 2 passi la metà, dopo 10 passi 252 su 1024, il 24,6 %; per molti passi vicina a 1/√(πn).",
+        "grid": "In città, vista ruotata di 45°, ogni passo lo sposta di un isolato lungo due assi obliqui insieme: due cammini indipendenti su rette, ed è a casa quando lo sono entrambi.",
+        "grid_reads": "Il quadrato della probabilità sulla strada: dopo 10 passi il 6,06 %; per molti passi vicina a 1/(πn).",
+        "space": "Nello spazio i 2n passi si ripartiscono fra i tre assi: j avanti e j indietro lungo il primo, k e k lungo il secondo, il resto lungo il terzo (Durrett).",
+        "space_reads": "I cammini di ritorno, ognuno contato una volta, su tutti i 6²ⁿ cammini: dopo 10 passi l’1,94 %.",
+        "renewal": "Chi è a casa al passo n è tornato per la prima volta a un passo k ed era di nuovo a casa n − k passi dopo. Così la probabilità di essere a casa si scompone secondo il primo ritorno (la scomposizione dei cappi di Novak), e i primi ritorni seguono uno dopo l’altro.",
+        "renewal_reads": "f(k), la probabilità di tornare a casa per la prima volta al passo k; F(N), la loro somma, la probabilità di essere tornati entro il passo N. Dopo 2 passi vale la metà sulla strada, un quarto in città, un sesto nello spazio: il passo che disfa il primo.",
+        "visits": "Ogni ritorno è un nuovo inizio: chi torna a casa ci torna ancora con la stessa probabilità p. Le visite a casa si contano quindi come lanci di moneta fino al primo errore, e la loro media, la somma di tutte le probabilità di essere a casa, fissa p (Durrett).",
+        "visits_reads": "U, quante volte il passante è a casa in media, contando la partenza. Se U è infinito, p = 1: torna di sicuro.",
+        "polya": "Sulla strada e in città U è infinito: il passante torna di sicuro (Pólya, 1921). Nello spazio U è finito, 1,516: l’uccello torna con la probabilità 1 − 1/1,516 = 34,05 % e si perde per sempre con il 65,95 %.",
+        "distance": "E fin dove arriva? Ogni passo è un isolato in una direzione che non ha nulla a che vedere con le precedenti, quindi i quadrati delle distanze si sommano: dopo N passi il quadrato medio è N, in ogni dimensione.",
+        "distance_reads": "La radice della distanza quadratica media dopo N passi: dopo 1000 passi 31,6 isolati, dopo 4000 il doppio.",
+        "history": "Pólya, si racconta, arrivò alla domanda in un parco vicino a Zurigo, dove nelle sue passeggiate incontrava sempre la stessa giovane coppia. Kakutani fece della risposta una battuta: «Un ubriaco finisce per trovare la strada di casa, ma un uccello ubriaco può perdersi per sempre». (Entrambe le cose dal manuale di Durrett.)"
+      },
+      "symbols": {
+        "n": "la metà dei passi: 2n passi in tutto",
+        "q1": "probabilità di essere a casa dopo 2n passi sulla strada",
+        "q2": "probabilità di essere a casa dopo 2n passi in città",
+        "q3": "probabilità di essere a casa dopo 2n passi nello spazio",
+        "jk": "passi avanti (e altrettanti indietro) lungo il primo e il secondo asse",
+        "q": "probabilità di essere a casa dopo n passi",
+        "f": "probabilità di tornare a casa per la prima volta al passo k",
+        "F": "probabilità di essere tornati a casa almeno una volta entro il passo N",
+        "N": "passi",
+        "U": "quante volte il passante è a casa in media, contando la partenza",
+        "p": "probabilità di tornare mai a casa",
+        "X": "il luogo del passante dopo N passi, visto da casa",
+        "blocks": "isolati",
+        "qd": "probabilità di essere a casa dopo 2n passi in d dimensioni"
+      },
+      "computed": {
+        "system": "Qui nulla si muove secondo un’equazione differenziale. I passanti sono estratti da un generatore casuale con seme; le probabilità sono contate esattamente.",
+        "draw_reads": "Il passo i prende l’i-esimo numero del generatore e lo legge come una delle 2d direzioni: lungo l’asse ⌊k/2⌋, avanti per k pari, indietro per k dispari. I tre passanti leggono gli stessi numeri, ognuno a modo suo.",
+        "ui": "i-esimo numero del generatore casuale, da 0 a meno di 1",
+        "d": "dimensioni: 1 sulla strada, 2 in città, 3 nello spazio",
+        "k": "la direzione estratta, da 0 a 2d − 1",
+        "exact": "Le probabilità di essere a casa sono calcolate per ogni passo fino a 4000 senza numeri grandi: sulla strada ciascuna dalla precedente, moltiplicata per (2n − 1)/(2n); in città come il suo quadrato; nello spazio con i numeri a(n) dei modi in cui i passi si ripartiscono fra gli assi:",
+        "recursion_reads": "a(n) = Σ C(n, j)²·C(2j, j), 1, 3, 15, 93, …, con una ricorsione che procede in avanti senza perdere cifre; la pagina tiene a(n)/9ⁿ.",
+        "a": "modi in cui i 2n passi di un cammino di ritorno nello spazio si ripartiscono fra gli assi, divisi per C(2n, n)",
+        "n": "la metà dei passi",
+        "first": "I primi ritorni seguono dalla scomposizione passo dopo passo, e la probabilità di essere tornati entro il passo N è la loro somma. Solo addizioni, sottrazioni, moltiplicazioni e divisioni, nel Suo browser nello stesso ordine che nel motore della pagina, così che entrambi danno gli stessi numeri fino all’ultima cifra.",
+        "tail": "La probabilità di tornare mai nello spazio: U sommato esattamente sui primi 100 000 passi, il resto con il suo termine principale, poi 1 − 1/U. Coincide con il valore di Watson su otto cifre.",
+        "random": "I passanti vengono da un generatore casuale con seme (Mulberry32, su interi a 32 bit); il passante j del gruppo dal seme più j, così che il passante mostrato è il primo del gruppo. Lo stesso seme dà lo stesso cammino nel Suo browser, nel motore della pagina e nei suoi test.",
+        "check": "I test della pagina contano i cammini di ritorno in numeri interi, risolvono anche la scomposizione in interi e confrontano con quel conteggio le probabilità esatte; confrontano i passanti con il generatore. Il calcolo avviene nel Suo browser, con le stesse formule del motore della pagina.",
+        "left_out": "Tralasciato: un passante che ricorda dove è stato, preferisce una direzione o si ferma; strade che finiscono o non sono ad angolo retto; il tempo che richiede un passo. Un cammino è seguito al massimo per 4000 passi: in città più di un quarto non è ancora tornato a quel punto, anche se alla fine tornano tutti."
+      },
+      "sweet": {
+        "places": "Il trucco: dopo n passi il passante è tipicamente a √n isolati da casa, in ogni dimensione. Sulla strada ciò lo lascia fra circa √n luoghi, in città fra circa n, nello spazio fra circa n^(3/2). Perciò la probabilità di essere proprio a casa cala come 1/√n, 1/n e 1/n^(3/2).",
+        "local_reads": "Per molti passi, la probabilità di essere a casa dopo 2n passi in d dimensioni; per d = 1 e 2 vale 1/√(πn) e 1/(πn). Dopo 4000 passi tutte e tre coincidono con essa al millesimo.",
+        "sum": "Sommando queste probabilità si ottiene quante volte è a casa in media. Sulla strada la somma cresce senza fine, come √N: 25 volte in 1000 passi, 50 in 4000. In città cresce anch’essa, ma solo come il logaritmo: 3,0 e 3,5 volte. Nello spazio si ferma: 1,516 volte, contando la partenza, per quanto a lungo voli l’uccello.",
+        "chart_hint": "Quante volte a casa in media, contando la partenza, in funzione dei passi, entrambi gli assi logaritmici. Tratteggiato: l’1,516 dell’uccello.",
+        "visits": "Volte a casa",
+        "fresh": "E ogni ritorno è un nuovo inizio. Chi in media è a casa infinite volte torna di sicuro. L’uccello torna in media 0,516 volte, senza contare la partenza; ciò è possibile solo se torna, in assoluto, con la probabilità del 34 %, perché 1/(1 − 0,3405) = 1,516. Due uccelli su tre non tornano mai."
+      }
+    },
+    "checks": {
+      "cases": {
+        "wander": {
+          "line": {
+            "title": "A casa dopo dieci passi sulla strada",
+            "setting": "Dieci passi sulla strada.",
+            "reads": "Dei 2ⁿ cammini di n passi, quelli che finiscono a k isolati da casa sono tanti quanti i modi di scegliere i loro (n + k)/2 passi avanti: a casa, k = 0, dopo dieci passi 252 su 1024.",
+            "why": "Verifica la probabilità di essere a casa sulla strada: 24,609375 %, a mano e sulla pagina fino all’ultima cifra. Un cammino che potesse anche restare fermo sarebbe più spesso a casa.",
+            "step": "Cinque passi avanti e cinque indietro, in qualsiasi ordine: C(10, 5) = 252 modi su 2¹⁰ = 1024."
+          },
+          "grid": {
+            "title": "A casa dopo dieci passi in città",
+            "setting": "Dieci passi in città.",
+            "reads": "Durrett conta i cammini di ritorno di 2n passi in città: m su e m giù, n − m a sinistra e n − m a destra, sommati su m; la somma è il quadrato della probabilità sulla strada.",
+            "why": "Verifica la città rispetto alla strada: 6,0562 % dopo dieci passi, 63 504 su 1 048 576 cammini, lo stesso sulla pagina fino all’ultima cifra. La pagina prende il quadrato; la verifica conta i modi uno per uno.",
+            "step": "Con n = 5: la somma su m di 10!/(m!·m!·(5 − m)!·(5 − m)!) è 63 504; su 4¹⁰ = 1 048 576 cammini."
+          },
+          "space": {
+            "title": "La probabilità di tornare mai nello spazio",
+            "setting": "L’uccello nello spazio, in volo per sempre.",
+            "reads": "La costante di Pólya per tre dimensioni: p(3) = 1 − 1/u(3) = 0,3405373295…, con u(3) = 1,5163860592… dall’integrale di Watson, scritto come prodotto di quattro funzioni gamma.",
+            "why": "Verifica il limite della pagina, dalla somma esatta su 100 000 passi e dal resto con il suo termine principale: 0,34053733, scostato di 7 miliardesimi. Ammesso: 10⁻⁷, ciò che il termine principale può mancare.",
+            "step": "u(3) è quante volte l’uccello è a casa in media, contando la partenza (EV = 1/(1 − P(τ₁ < ∞)) di Durrett). La pagina somma esattamente le probabilità di essere a casa su 100 000 passi e aggiunge il resto come 2·(3/(4π))^(3/2)·2/√(M + ½), la somma del termine principale da n = M + 1 in poi."
+          },
+          "town": {
+            "title": "Di nuovo a casa entro il millesimo passo in città",
+            "setting": "1000 passi in città.",
+            "reads": "Novak divide ogni cammino di ritorno nel suo primo ritorno e in un cammino di ritorno successivo: ℓₙ = Σ rₖ·ℓₙ₋ₖ, diviso per tutti i (2d)ⁿ cammini. I cammini di ritorno sono quelli di Durrett.",
+            "why": "Verifica i primi ritorni e la loro somma: il 67,82 % dei passanti in città è tornato a casa entro il passo 1000, lo stesso a mano in interi su nove cifre. Un cammino di ritorno contato due volte la spingerebbe molto più in alto.",
+            "step": "La verifica conta in interi i cammini di ritorno di ogni lunghezza pari fino a 1000, risolve anche in interi la divisione nei primi ritorni rₙ e divide per 4ⁿ solo alla fine. La pagina calcola in virgola mobile, passo dopo passo."
+          },
+          "walkers": {
+            "title": "Mille uccelli nello spazio",
+            "setting": "1000 uccelli, 1000 passi ciascuno, con i semi da 1921 a 2920.",
+            "reads": "Ogni uccello torna entro 1000 passi oppure no, con la probabilità esatta F = 33,15 %; la quota di W uccelli si disperde attorno a essa con l’errore standard √(F(1 − F)/W).",
+            "why": "Verifica insieme il generatore, le sei direzioni e i primi ritorni: tornano 370 dei 1000 uccelli, l’11,6 % sopra il 33,15 % esatto. Ammessi tre errori standard, il 13,5 %.",
+            "step": "La probabilità esatta: i cammini di ritorno nello spazio contati come le mescolanze di Novak di un cammino di ritorno sulla strada con uno in città, i primi ritorni separati in interi. Una quota di W = 1000 ha l’errore standard √(F(1 − F)/W) = 1,5 punti."
+          },
+          "distance": {
+            "title": "Quanto lontano dopo mille passi in città",
+            "setting": "1000 passanti in città, 1000 passi ciascuno, con i semi da 1921 a 2920.",
+            "reads": "Il quadrato medio della distanza cresce di uno a ogni passo: E(Sₙ²) = n, e la radice del quadrato medio è √n, qui √1000 = 31,62 isolati.",
+            "why": "Verifica che i passi siano indipendenti e lunghi un isolato: i 1000 passanti finiscono a una distanza quadratica media di 31,94 isolati, lo 0,99 % sopra √1000. Ammessi tre errori standard, il 4,7 %.",
+            "step": "In d dimensioni la distanza al quadrato dopo N passi si disperde di √((2/d)·N·(N − 1)) attorno alla sua media N; la media di W passanti di questo diviso per √W, e la sua radice della metà di questa quota: 1,6 % per W = 1000."
+          }
+        }
+      },
+      "symbols": {
+        "wander_S": "luogo sulla strada dopo n passi, in isolati da casa",
+        "wander_n": "passi",
+        "wander_k": "isolati da casa",
+        "wander_q1": "probabilità di essere a casa sulla strada",
+        "wander_rho": "probabilità di essere a casa dopo 2n passi in città e sulla strada",
+        "wander_m": "passi in su, e altrettanti in giù",
+        "wander_p3": "probabilità di tornare mai a casa nello spazio",
+        "wander_u3": "quante volte a casa in media nello spazio, contando la partenza",
+        "wander_gamma": "funzione gamma",
+        "wander_loops": "cammini di n passi che finiscono a casa",
+        "wander_first_loops": "cammini di k passi che finiscono a casa per la prima volta",
+        "wander_F": "probabilità di essere tornati a casa entro il passo N",
+        "wander_N": "passi",
+        "wander_d": "dimensioni",
+        "wander_share": "quota dei passanti tornati a casa entro il passo N",
+        "wander_home": "passanti tornati a casa entro il passo N",
+        "wander_walkers": "passanti",
+        "wander_error": "errore standard della quota",
+        "wander_X": "luogo dopo N passi, visto da casa, in isolati",
+        "wander_scatter": "dispersione della distanza al quadrato dopo N passi"
+      }
+    }
+  }
+}

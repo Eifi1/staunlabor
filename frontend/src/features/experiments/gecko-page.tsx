@@ -7,6 +7,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/gecko";
 import { ExhibitFrame } from "./exhibit-frame";
 import { GeckoComputed, GeckoModel, GeckoTrick } from "./gecko-sections";
 import { ForceChart, lengthUnit, PaneView, writeForce } from "./gecko-views";
@@ -41,6 +42,7 @@ export function GeckoPage() {
   return (
     <ExhibitFrame
       exhibit="gecko"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.gecko.at.foot")}</p>

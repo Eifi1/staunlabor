@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "towershape": {
+      "at": {
+        "tower": "La tour Eiffel est large au pied et de plus en plus fine vers le haut. Ses arêtes ne sont pas droites : elles s’incurvent vers l’intérieur.",
+        "wind": "En 1885, Gustave Eiffel expliqua cette forme par le vent. Le vent pousse sur toute la tour, et en bas se rassemble tout ce qui a poussé plus haut.",
+        "page": "Ici, vous courbez vous-même les pieds d’une tour. Elle mesure 10 m de large en haut et 107 m en bas, comme la vraie, mais ses pieds sont encore droits. Cherchez la forme qui laisse le moins possible à porter aux diagonales entre eux."
+      },
+      "view_tower": "Une tour dans le vent, coupée à une hauteur, avec la force du vent en flèche et les pieds prolongés",
+      "view_profile": "À gauche le contour de la tour et la courbe couchée du moment de flexion, à droite la part du vent que portent les pieds",
+      "view_trick": "Deux charpentes dans le vent : l’une aux pieds verticaux, l’autre aux pieds qui visent la flèche du vent",
+      "scene": {
+        "wind": "Vent {{force}} MN",
+        "meeting": "Rencontre",
+        "cut": "Coupe {{level}} m",
+        "caption": "La grosse flèche réunit tout le vent au-dessus de la coupe. Les tirets prolongent les pieds. Plus la croix à la coupe est épaisse, plus les diagonales portent."
+      },
+      "chart": {
+        "tower": "Tour",
+        "moment": "Moment de flexion",
+        "share": "Part des pieds",
+        "caption": "À gauche, le moment de flexion du vent est couché sur le côté et tracé en bas aussi large que la tour. À droite, pour chaque hauteur, la part du vent que porte l’inclinaison des pieds."
+      },
+      "trick": {
+        "trellis": "Diagonales {{share}} %",
+        "caption": "À gauche, les pieds sont verticaux et les diagonales retiennent tout le vent. À droite, les pieds prolongés se rencontrent sur la flèche du vent et les diagonales n’ont rien à faire."
+      },
+      "play": {
+        "title": "Courbez la tour",
+        "hint": "Changez la courbure et observez ce qui reste aux diagonales. Déplacez ensuite la coupe.",
+        "straight": "Pieds droits",
+        "drawn": "Courbe du vent",
+        "shape": "Tour",
+        "shape_own": "La vôtre",
+        "shape_eiffel": "Tour Eiffel",
+        "level": "Hauteur de la coupe",
+        "level_hint": "Mesurée depuis le pied de la tour. Tout le vent au-dessus compte.",
+        "bow": "Courbure des pieds",
+        "bow_hint": "À 0, les pieds sont droits ; au-dessus, ils s’incurvent vers l’intérieur, au-dessous vers l’extérieur.",
+        "top": "Largeur en haut",
+        "base": "Largeur en bas",
+        "tip": "Au-dessus du sommet",
+        "tip_off": "rien",
+        "tip_on": "reste de la courbe",
+        "wind": "Vent",
+        "wind_even": "partout égal",
+        "wind_growing": "plus fort en haut",
+        "mean": "Diagonales, toute la tour",
+        "lean": "Pieds à la coupe",
+        "force": "Vent au-dessus de la coupe",
+        "trellis": "Diagonales à la coupe",
+        "centre": "Le vent agit, au-dessus de la coupe",
+        "apex": "Les pieds se rencontreraient, au-dessus de la coupe",
+        "never": "Ici, les pieds sont verticaux.",
+        "leg": "Force verticale par pied",
+        "status": {
+          "upright": "À {{level}} m, les pieds sont presque verticaux. Là, ce sont les diagonales qui retiennent le vent.",
+          "free": "À {{level}} m, l’inclinaison des pieds porte tout le vent. Les diagonales n’y ont rien à faire.",
+          "less": "À {{level}} m, l’inclinaison des pieds porte {{share}} % du vent. Les {{rest}} % restants sont retenus par les diagonales.",
+          "more": "À {{level}} m, les pieds penchent trop : ils repoussent avec {{share}} % de la force du vent. Les diagonales retiennent les {{rest}} % en trop."
+        }
+      },
+      "model": {
+        "intro": "Dans ce modèle, le vent pousse sur la tour comme sur un mur plein. On coupe la tour à une hauteur et l’on demande ce qu’y produit le vent au-dessus de la coupe. Il pousse la partie haute de côté, et il veut la renverser. La force de ce basculement s’appelle le moment de flexion : force fois distance.",
+        "wind": "La force F additionne la pression du vent sur toute la largeur au-dessus de la coupe. Dans le moment M, un morceau compte d’autant plus qu’il est haut au-dessus de la coupe. C’est pourquoi M croît de plus en plus vite vers le bas.",
+        "legs": "Les deux pieds reprennent le basculement : l’un est comprimé, l’autre tiré. S’ils sont inclinés, ils poussent aussi de côté, contre le vent. Ce qui manque encore, les diagonales entre les pieds doivent le retenir.",
+        "trellis": "D est ce qui reste aux diagonales si elles se croisent juste à la coupe. Il est nul quand les pieds prolongés se rencontrent à la hauteur où agit la force du vent.",
+        "straight": "Avec des pieds droits, les prolongements se rencontrent bien trop haut. À 60 m de hauteur, le vent agit 77 m au-dessus de la coupe, mais les pieds ne se rencontreraient qu’après 238 m. Ils portent ainsi 33 % du vent. Sur toute la tour, il reste 68 % aux diagonales.",
+        "curve": "Une seule forme satisfait la règle à toutes les hauteurs : la courbe exponentielle. À chaque mètre vers le bas, elle s’élargit de la même proportion, ici du double tous les 79 m. Le moment de flexion du vent est alors la même courbe, à une autre échelle. Le vent agit 114 m au-dessus de chaque coupe, et la part verticale de la force dans chaque pied est la même à toutes les hauteurs, 38,1 MN. Un méganewton (MN) équivaut au poids d’environ 100 tonnes.",
+        "tip": "Cette courbe n’a pas de fin en haut. Si on la coupe, le vent sur le reste manque : il reste alors en moyenne 38 % aux diagonales. Avec « reste de la courbe », ce vent manquant pousse sur le sommet, et le calcul tombe juste. Sans lui, une courbure plus forte de 3,8 aide, mais il reste 20 %.",
+        "real": "La vraie tour suit bien le vent en bas, mais pas en haut. Si le vent est plus fort en haut, les pieds en portent environ 80 à 115 % sur les 109 m les plus bas, selon la coupe. À 200 m, ce n’est plus que 20 %. Là-haut, dix panneaux superposés ont la même inclinaison, l’arête est donc droite.",
+        "truss": "Comment barres et diagonales se partagent une charge :"
+      },
+      "computed": {
+        "sums": "La page calcule de haut en bas : pour chaque morceau, son vent s’ajoute à la force, et sa force fois la distance au moment. Votre tour compte 60 morceaux, la vraie ses 29 panneaux. La pression du vent est celle d’Eiffel : 300 kg sur chaque mètre carré, ou 200 kg au pied et 400 kg au sommet.",
+        "own": "La forme de votre tour entre ses deux largeurs. Pour b = 0, elle est droite. Pour b = 2,37, elle est, avec 10 et 107 m, exactement la courbe exponentielle, et les pieds penchent en bas 10,7 fois plus qu’en haut.",
+        "table": "La vraie tour figure en tableau dans l’article de Weidman et Pinelis : hauteur et inclinaison des 29 panneaux, fournies par la société qui exploite la tour. Du point le plus bas au plus haut, il y a 270 m.",
+        "left_out": "Le modèle ne compte ni le poids de la tour, qui comprime en plus tous les pieds, ni les vides du treillis, ni les plateformes, ni les arcs, ni les rafales. Une partie du vent passe à travers le treillis, les forces sont donc trop grandes ici. Eiffel traita la moitié supérieure et la zone de la première plateforme comme des murs pleins, le reste avec des surfaces comptées plusieurs fois. La tour est aussi plate ici, avec deux pieds au lieu de quatre."
+      },
+      "sweet": {
+        "answer": "Pourquoi la tour Eiffel s’incurve-t-elle vers l’intérieur ? Eiffel l’expliquait par le vent, qui fléchit la tour bien plus en bas qu’en haut. Les pieds peuvent porter cette charge par leur inclinaison si la tour s’élargit vers le bas comme croît le moment de flexion : lentement en haut, de plus en plus vite en bas.",
+        "aim": "L’astuce d’Eiffel est une règle de dessin. À partir de la coupe, on prolonge les pieds tout droit vers le haut. S’ils se rencontrent sur la ligne de la force du vent, ils n’ont pas besoin de diagonales entre eux contre le vent. Cela épargne du fer et offre moins de surface au vent.",
+        "real": "Si l’on couche le moment de flexion de la vraie tour, il s’ajuste assez bien en bas : à 60 m de hauteur, la tour mesure 56 m de large, la courbe couchée 50 m. À 200 m, c’est 16 et 4 m. Tout en haut, aucun vent n’a encore poussé, la courbe part donc de zéro. La tour, elle, finit par une plateforme et y mesure 10 m de large.",
+        "history": "Eiffel présenta la règle à Paris le 30 mars 1885, quatre ans avant l’achèvement de la tour. La tour n’est pas née d’une formule : les ingénieurs travaillaient avec des dessins et leur expérience. Que la règle mène à la courbe exponentielle, Patrick Weidman et Iosif Pinelis l’ont montré en 2004. Tous deux lisent la vraie tour autrement que cette page : ils font passer une courbe par la moitié haute et une autre par la moitié basse. Selon eux, le haut suit à peu près la règle, et le bas fut construit plus large par sécurité. Cette page mesure toute la tour à un seul vent.",
+        "arch": "Un arc aussi tire sa forme de la charge qu’il porte :"
+      },
+      "symbols": {
+        "F": "force du vent au-dessus de la coupe",
+        "M": "moment de flexion du vent à la coupe",
+        "p": "pression du vent",
+        "f": "demi-largeur de la tour",
+        "x": "profondeur de la coupe sous le sommet",
+        "t": "profondeur d’un morceau au-dessus de la coupe",
+        "D": "force qui reste aux diagonales, en travers de la tour",
+        "slope": "inclinaison des pieds : mètres vers l’extérieur par mètre vers le bas",
+        "A": "demi-largeur au sommet",
+        "gamma": "accroissement de la largeur sur un mètre, en proportion",
+        "f0": "demi-largeur en haut",
+        "f1": "demi-largeur en bas",
+        "b": "courbure des pieds",
+        "H": "hauteur de la tour"
+      }
+    },
+    "checks": {
+      "cases": {
+        "towershape": {
+          "scale": {
+            "title": "Moment de flexion au pied : 4,078 · 10⁹ N·m",
+            "setting": "10 m de large en haut, 107 m en bas, courbe du vent avec le reste au-dessus du sommet, coupe au pied.",
+            "reads": "Le moment de flexion à la coupe.",
+            "why": "Vérifie la somme de haut en bas avec la formule fermée de la source. Celle-ci dit aussi que tour et moment sont la même courbe."
+          },
+          "meeting": {
+            "title": "Le vent agit 113,8 m au-dessus de la coupe",
+            "setting": "La même tour, coupée à 100 m de hauteur.",
+            "reads": "La hauteur au-dessus de la coupe où agit la force du vent.",
+            "why": "Vérifie la règle d’Eiffel : les pieds prolongés doivent aussi se rencontrer à cette hauteur."
+          },
+          "fit": {
+            "title": "0,89 % plus large à chaque mètre",
+            "setting": "Votre tour avec la courbe du vent.",
+            "reads": "L’accroissement γ de la largeur sur un mètre.",
+            "why": "Vérifie si la courbe de cette page est proche de la vraie tour. La source ajuste sa courbe à tous les sommets, la page relie seulement les deux bouts. L’écart est de 1,5 %."
+          },
+          "panels": {
+            "title": "La vraie tour : 106,92 m de large en bas",
+            "setting": "Tour Eiffel, coupe au pied.",
+            "reads": "La largeur à la coupe.",
+            "why": "Vérifie le tableau recopié : la largeur se déduit aussi de la hauteur et de l’inclinaison des 29 panneaux."
+          },
+          "straight": {
+            "title": "Des pieds droits portent 32,8 %",
+            "setting": "Pieds droits, rien au-dessus du sommet, coupe au pied.",
+            "reads": "La part du vent que porte l’inclinaison des pieds.",
+            "why": "Vérifie cette part sur une forme que l’on peut calculer à la main.",
+            "step": "Le contour est un trapèze. Son centre est à 97,6 m au-dessus du pied, c’est là qu’agit le vent. Les pieds se rencontreraient à 297,6 m au-dessus du pied. L’un divisé par l’autre donne 0,328."
+          },
+          "growing": {
+            "title": "Vent croissant sur des pieds droits : 42,2 MN",
+            "setting": "Pieds droits, rien au-dessus du sommet, vent plus fort en haut, coupe au pied.",
+            "reads": "La force du vent au-dessus de la coupe.",
+            "why": "Vérifie le vent qui augmente avec la hauteur.",
+            "step": "La pression baisse régulièrement de 400 kg par mètre carré au sommet à 200 kg au pied. Multipliée par la largeur et additionnée morceau par morceau de haut en bas, elle donne 42,2 MN."
+          }
+        }
+      },
+      "symbols": {
+        "towershape_F": "force du vent au-dessus de la coupe",
+        "towershape_M": "moment de flexion du vent à la coupe",
+        "towershape_p": "pression du vent",
+        "towershape_f": "demi-largeur de la tour",
+        "towershape_x": "profondeur de la coupe sous le sommet",
+        "towershape_slope": "inclinaison des pieds : mètres vers l’extérieur par mètre vers le bas",
+        "towershape_gamma": "accroissement de la largeur sur un mètre, en proportion",
+        "towershape_f0": "demi-largeur en haut",
+        "towershape_f1": "demi-largeur en bas",
+        "towershape_H": "hauteur de la tour",
+        "towershape_centre": "hauteur au-dessus de la coupe où agit le vent",
+        "towershape_hi": "hauteur du panneau i",
+        "towershape_alphai": "inclinaison du panneau i par rapport au sol",
+        "towershape_g": "accélération de la pesanteur, 9,81"
+      }
+    }
+  }
+}

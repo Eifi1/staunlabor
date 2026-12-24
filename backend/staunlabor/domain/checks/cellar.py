@@ -14,7 +14,7 @@ account of 1846 and Tamura's of 1905.
 Edinburgh's diffusivity comes from the swings of the thermometers at 3 and 24
 French feet and nothing else, so the delay between the two, and the swing at 12
 feet, are the model's to get right. The page draws the browser port
-(``simulate/cellar.ts``), held to this engine by ``engine-cases.json``. The
+(``simulate/cellar.ts``), held to this engine by ``simulate/cases``. The
 expected values are the sources' printed numbers, or their formula worked by
 hand, never the engine's.
 """

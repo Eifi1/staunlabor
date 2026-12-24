@@ -1,0 +1,138 @@
+{
+  "experiments": {
+    "spring": {
+      "at": {
+        "weight": "A weight hangs on a long coil spring. Pull it down a little and let go: it bobs up and down.",
+        "trade": "Slowly the bobbing fades, and the weight starts to twist back and forth – until it only twists and no longer bobs at all. Then the bobbing comes back, over and over. With this page’s spring, over and back takes 27.3 s.",
+        "nuts": "Four nuts on arms at the weight’s sides can be screwed in and out. Only in one place does the bobbing turn wholly into twisting."
+      },
+      "view": "The weight on its spring from the front, with the four arms and their nuts",
+      "play": {
+        "title": "Pull and twist the weight",
+        "hint": "Pull the weight down or up, and push it sideways to twist it; let go and it swings. Or choose a start. The bars show how much of the energy is in the bobbing and in the twisting.",
+        "let_go": "Let go:",
+        "starts": {
+          "down": "Pulled down",
+          "twisted": "Twisted",
+          "fast": "Faster mode",
+          "slow": "Slower mode"
+        },
+        "energy": "Energy in the bobbing and in the twisting",
+        "bobbing": "Bobbing",
+        "twisting": "Twisting"
+      },
+      "figures": {
+        "bobbing": "Period of bobbing alone",
+        "twisting": "Period of twisting alone",
+        "tuned": "Tuned at",
+        "beat": "Over and back",
+        "share": "Of it goes into twisting"
+      },
+      "change": {
+        "title": "Change the exhibit",
+        "hint": "The nuts set how sluggishly the weight turns: further out it twists more slowly, further in faster. Only when it twists as fast as it bobs does the bobbing turn wholly into twisting.",
+        "nuts": "Distance of the nuts from the axis",
+        "nuts_hint": "At 20.0 mm the spring is tuned.",
+        "damping": "Damping"
+      },
+      "model": {
+        "intro": "The spring acts twice: stretched, it pulls the weight back; twisted, it turns it back. But a coil spring also twists a little when it is stretched, and the other way round – this coupling joins the two oscillations.",
+        "equation": "The two equations of motion as Berg and Marshall write them: each oscillation on its own, and the coupling ε by which the stretch turns the weight and the twist pulls it. Here z counts downwards.",
+        "inertia": "The weight’s moment of inertia: the body’s and the four nuts’, each a point at its distance from the axis. This is where the exhibit is adjusted.",
+        "modes": "Two motions in which bobbing and twisting keep one beat: the normal modes. Their angular frequencies are the roots of this equation; every other motion is a sum of the two.",
+        "beat": "Pulled down, the weight is about half in each normal mode. They slowly drift apart and together again; in that time the energy goes once into twisting and back into bobbing."
+      },
+      "symbols": {
+        "z": "how far the weight stands below where it hangs at rest",
+        "theta": "how far it is twisted",
+        "m": "the weight’s mass, with a third of the spring’s",
+        "I": "its moment of inertia about the vertical axis",
+        "k": "the spring constant against stretching",
+        "delta": "the spring constant against twisting",
+        "epsilon": "the coupling between stretching and twisting",
+        "I0": "the body’s moment of inertia without the nuts",
+        "mn": "the mass of one nut, 10 g",
+        "r": "the nuts’ distance from the axis",
+        "omega": "the two normal modes’ angular frequencies, the faster first",
+        "alone": "the angular frequencies of bobbing alone and of twisting alone",
+        "beat": "the time in which the energy goes once into twisting and back",
+        "c": "the coupling, per mass and moment of inertia"
+      },
+      "sweet": {
+        "modes": "Tuned, the weight twists on its own exactly as fast as it bobs on its own. Only then does all of it go over – after half a beat the weight no longer bobs and only twists.",
+        "beat": "With the nuts at {{r}} mm the energy goes once into twisting and back in {{beat}} s, and about {{share}} % of it arrives in the twisting.",
+        "detuned": "Detuned, never all of it goes over, only this share: the less, the further apart the two beats lie compared with the coupling.",
+        "tuned": "All of it goes over with the nuts at {{tuned}} mm. At 35 mm only about half arrives in the twisting, 48 %, and the bobbing returns after only 19.9 s."
+      },
+      "chart": {
+        "energy": "Share of the energy",
+        "time": "Time",
+        "share": "Share that goes into twisting",
+        "nuts": "Distance of the nuts"
+      },
+      "computed": {
+        "system": "Four first-order equations: the displacement, the twist and their speeds, written here without the damping. The engine solves them with the Runge–Kutta method in steps of a millisecond; the page does the same with the same steps, a few dozen a frame."
+      }
+    },
+    "checks": {
+      "cases": {
+        "spring": {
+          "fast_mode": {
+            "title": "The faster mode",
+            "setting": "The page’s spring, nuts at 20 mm, no damping; “Faster mode”: twisted 1 rad and pulled as far as Eq. (28) asks.",
+            "reads": "In a normal mode the weight bobs and twists to one beat, and nothing wanders over. Its angular frequency ω₁ is the larger root of Eq. (7), its period 2π/ω₁.",
+            "why": "Checks the page’s time loop, the coupling ε/2 in both equations and the start by Eq. (28): 2.574328 s. Were the coupling wrong, the mode would come apart and the period would not hold.",
+            "step": "The first source gives the equations of motion, the second ω₁ and ω₂, the third a normal mode’s ratio z₀/θ₀. An angular frequency ω belongs to the period 2π/ω."
+          },
+          "slow_mode": {
+            "title": "The slower mode",
+            "setting": "The same spring, “Slower mode”: twisted 1 rad and pushed up as far as Eq. (29) asks.",
+            "reads": "The second normal mode: bobbing and twisting to one beat, coupled the other way round. Its angular frequency ω₂ is the smaller root of Eq. (7), its period 2π/ω₂.",
+            "why": "Checks the same on the slower mode: 2.842581 s. With the faster it fixes both roots, and so the beat too.",
+            "step": "As for the faster mode, with ω₂ and Eq. (29)."
+          },
+          "beat": {
+            "title": "Over and back",
+            "setting": "The same spring, “Pulled down”; the tile “Over and back”.",
+            "reads": "The energy wanders at the beat of the two normal modes, ω_B = ω₁ − ω₂: once into twisting and back in 2π/ω_B.",
+            "why": "Checks the page’s formula for the two rates against Eq. (7) as printed, with ε²/mI under the root: 27.27920 s.",
+            "step": "The first source gives ω₁ and ω₂, the second ω_B = ω₁ − ω₂ as the beat frequency; to it belongs the time 2π/ω_B."
+          },
+          "measured": {
+            "title": "As fast as measured",
+            "setting": "The same spring: Berg and Marshall’s own pendulum, m, k, δ and I as measured, ε from their measurement; “Pulled down”.",
+            "reads": "Berg and Marshall measured ω_B = 0.232 rad/s on their pendulum: the energy wanders into twisting and back in 2π/ω_B = 27.08 s.",
+            "why": "Checks the model against a real pendulum: 27.28 s computed, 0.7 % off the measurement. Their ε was worked out with ω = 2.31 rad/s from the measurement, where k/m gives 2.33 rad/s; both lie within their ±0.02 rad/s. 2 % are allowed."
+          },
+          "energy": {
+            "title": "The energy is kept",
+            "setting": "The same spring, “Pulled down”, 2 cm; after 60 s, 60,000 steps.",
+            "reads": "Without damping the energy stays the same, motion and strain together. At the start it is the stretch alone, ½k·z₀² = 0.56 mJ.",
+            "why": "Checks the time loop and that the coupling in both equations fits its energy ½εzθ: 0.560000 mJ at the start and after 60 s, equal to 10⁻¹⁰.",
+            "step": "The source gives the Lagrangian L = T − V with V = ½kz² + ½δθ² + ½εzθ; the energy is T + V."
+          }
+        }
+      },
+      "symbols": {
+        "spring_T1": "period of the faster mode",
+        "spring_T2": "period of the slower mode",
+        "spring_omega12": "angular frequencies of the two normal modes",
+        "spring_omega2": "angular frequency of the slower mode",
+        "spring_omega_z": "angular frequency of bobbing alone, squared",
+        "spring_omega_theta": "angular frequency of twisting alone, squared",
+        "spring_epsilon": "coupling between stretching and twisting",
+        "spring_z0": "displacement at the start, downwards",
+        "spring_theta0": "twist at the start",
+        "spring_T_beat": "time for once into twisting and back",
+        "spring_omega_B": "beat frequency",
+        "spring_omega_B_measured": "measured beat frequency",
+        "spring_E": "energy of the weight and the spring",
+        "spring_z": "displacement downwards",
+        "spring_theta": "twist",
+        "spring_k": "spring constant against stretching",
+        "spring_delta": "spring constant against twisting",
+        "spring_pull": "how far the weight is pulled down at the start"
+      }
+    }
+  }
+}

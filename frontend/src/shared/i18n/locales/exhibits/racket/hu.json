@@ -1,0 +1,199 @@
+{
+  "experiments": {
+    "racket": {
+      "at": {
+        "throw": "Egy teniszütőt, egy telefont vagy egy könyvet pörgetve feldobnak, majd elkapnak. A hossza mentén vagy laposan, tányérként pörögve úgy esik le, ahogy felment.",
+        "over": "Ha viszont fejjel lefelé pörög, a lapján keresztben futó tengely körül, akkor elkapáskor szinte mindig a másik oldala van felül, pedig a kéz nem így fordította.",
+        "space": "Súlytalanságban, ahol senki sem kapja el, újra és újra átfordul: 1985-ben Vlagyimir Dzsanyibekov űrhajós egy szárnyas anyán látta ezt, a Szaljut–7 űrállomást megmentő küldetésen."
+      },
+      "view_body": "A feldobott test, ahogy forog",
+      "view_chart": "A három szögsebesség az idő függvényében",
+      "view_trick": "Az impulzusmomentum pályái a gömbjén, a testből nézve",
+      "drawing": {
+        "momentum": "L: impulzusmomentum (szaggatott)",
+        "omega": "ω: szögsebesség"
+      },
+      "play": {
+        "title": "Feldobni és nézni",
+        "hint": "Válassza ki a testet és a tengelyt, amely körül pörög; minden változtatás újra feldobja. A pont ennek a tengelynek az egyik végén ül: amíg a test nyugodtan pörög, azon az oldalon marad, amerre az impulzusmomentum mutat; ha átkerül a másik oldalra, a test átfordult.",
+        "shape": "Test",
+        "shapes": {
+          "racket": "Ütő",
+          "phone": "Telefon",
+          "book": "Könyv",
+          "box": "Doboz"
+        },
+        "axis": "Forgástengely",
+        "axes": {
+          "1": "Hossz",
+          "2": "Szélesség",
+          "3": "Vastagság"
+        },
+        "spin": "Pörgés",
+        "spin_hint": "Hány fordulatot ad a dobás másodpercenként. Gyorsabban pörgetve minden gyorsabban történik, más nem változik. A jel: 2 ford./s, mint ezen az oldalon.",
+        "turns_unit": "ford./s",
+        "wobble": "A dobás billegése",
+        "wobble_hint": "Mennyire tér el a szögsebesség a tengelytől a dobáskor, a hossz felé dőlve (a hossz menti pörgésnél a szélesség felé). A jelek: 3°, mint ezen az oldalon, és 0,001°, egy majdnem tökéletes dobás.",
+        "length_m": "A doboz hossza",
+        "length_m_hint": "A leghosszabb él; a szélesség legalább 0,5 cm-rel rövidebb marad. A jel: 20 cm.",
+        "width_m": "A doboz szélessége",
+        "width_m_hint": "A középső él, rövidebb a hossznál és hosszabb a vastagságnál. A jel: 10 cm.",
+        "thickness_m": "A doboz vastagsága",
+        "thickness_m_hint": "A legrövidebb él. A jel: 4 cm.",
+        "caption": "A test elölről, ferdén nézve. Szaggatottan az impulzusmomentum, amely a térben áll; színesen a szögsebesség, amely a testben vándorol; a dobás tengelyének végén ülő pont színe a grafikonon látható vonaláé. A lap két oldala más színű.",
+        "status": {
+          "steady": "Stabil: a tengely billeg az impulzusmomentum körül, amely {{tilt}}°-ra van tőle, de sosem borul át.",
+          "waiting": "Még nyugodtan pörög, de a billegés nő: átfordulás ennyi idő után: {{first}} s.",
+          "over": "Átfordulások eddig: {{n}}, az utolsó ennyi idő után: {{last}} s. A következő ennyi időnként jön: {{between}} s."
+        }
+      },
+      "figures": {
+        "i1": "I₁ a hossz körül",
+        "i2": "I₂ a szélesség körül",
+        "i3": "I₃ a vastagság körül",
+        "growth": "A billegés nő",
+        "swing": "A billegés periódusa",
+        "first": "Első átfordulás",
+        "between": "Utána mindig",
+        "turns": "Fordulatok közben",
+        "catch": "Lap egy fordulat után",
+        "ideal": "Legjobb esetben egy fordulat után",
+        "tilt": "Impulzusmomentum a tengely mellett",
+        "flips": "Átfordulások eddig",
+        "none": "nincs",
+        "middle_only": "csak a szélesség körül",
+        "drift": "Energia, számítási hiba"
+      },
+      "chart": {
+        "hint": "A három szögsebesség a testben, az utolsó hat másodperc. Minden átforduláskor a dobás tengelye körüli forgás átmegy a nullán és előjelet vált.",
+        "w1": "ω₁ a hossz körül",
+        "w2": "ω₂ a szélesség körül",
+        "w3": "ω₃ a vastagság körül",
+        "omega": "Szögsebesség",
+        "time": "Idő"
+      },
+      "trick": {
+        "caption": "Az impulzusmomentum gömbje az ütőből nézve: vékonyan az 1. és a 3. tengely körüli pályák; színesen a szeparátrix a 2. tengelyen át; vastagon az oldal dobása a kezdőpontjával; elöl folytonos, hátul szaggatott."
+      },
+      "model": {
+        "intro": "Egy merev testnek három főtengelye van, amelyek körül billegés nélkül foroghat. Mindegyik körül más a tehetetlensége: a hossza körül a legkisebb, ütőnél a nyél körül (1. tengely), a lapján átmenő tengely körül a legnagyobb (3. tengely), a lapján keresztben futó tengely körül pedig a kettő között van (2. tengely).",
+        "moments": "Egy hasáb tehetetlenségét egy él menti tengely körül a másik két él szabja meg. A telefon Wheatland és munkatársai iPhone 8 Plusa, 202 g és 158,4 × 78,1 × 7,5 mm: 1,04, 4,23 és 5,25 · 10⁻⁴ kg·m², mint a táblázatukban. A könyv, 24 × 17 × 3 cm, és a doboz itt 1 kg; a tömeg a mozgáson semmit sem változtat. Az ütő Van Damme és munkatársai Wilson T-2000-e: 0,121, 1,638 és 1,748 · 10⁻² kg·m².",
+        "euler": "Az Euler-egyenletek: a tömegközéppont körül nem hat forgatónyomaték, a három tengely körüli szögsebesség mégis változik, mindegyiket a másik kettő hajtja.",
+        "kept": "Két mennyiség megmarad: a forgás energiája és az impulzusmomentum nagysága; maga az impulzusmomentum a térben áll.",
+        "axes": "Ha a test szinte csak egy tengely körül forog, a többi körüli kis billegés ide-oda leng, ha az a legkisebb vagy a legnagyobb tengely. A középső tengely körül viszont nő.",
+        "linear": "A középső tengely körül: mindkét zárójel pozitív, így a billegés exponenciálisan nő, akármilyen kicsi is kezdetben.",
+        "linear_numbers": "Az oldal ütője, Van Damme és munkatársai szerint a = 12,54 és b = 0,063, másodpercenként 2 fordulattal fejjel lefelé pörgetve: λ = 11,2 másodpercenként, a billegés 0,21 s-onként tízszeresére nő.",
+        "elliptic": "Teljesen megoldva a szögsebességek Jacobi elliptikus függvényei; a T periódus után ismétlődnek. Így van ez a nyél felőli oldalon induló dobásnál, L² < 2I₂E; a másik oldalon I₁ és I₃ szerepet cserél.",
+        "elliptic_numbers": "Az oldal dobása, 3°-ra a tengelytől: k = 0,9985 és T = 1,54 s. Ott kezdődik, ahol ω₂ a legnagyobb; T/4 = 0,38 s után ω₂ átmegy a nullán, az ütő átfordul, utána pedig 0,77 s-onként újra.",
+        "turns": "Két átfordulás között a nyél Δφ szöggel fordul az impulzusmomentum körül (Mardešić és munkatársai). Minél kisebb a billegés, annál kisebb c, de Δφ csak 1/c logaritmusával nő.",
+        "turns_numbers": "Az oldal dobásánál két átfordulás között 1,51 fordulat van. Csak 0,0001°-ra a tengelytől feldobva 5,2, és minden tízszer kisebb billegés 0,83 fordulatot ad hozzá: egy majdnem tökéletes dobás sokáig nyugodtan pörög, aztán hirtelen átfordul, mint Dzsanyibekov szárnyas anyája. A könyv ugyanígy dobva: 8,2 fordulat.",
+        "ideal": "Mennyit fordult a lap, amikor a nyél egyszer körbeért? A szeparátrixon ε₀-tól π − ε₀-ig, π − 2ε₀-t (Van Damme és munkatársai); ε₀ az egyenletükből adódik, és annál kisebb, minél nagyobb a·b.",
+        "ideal_numbers": "Az ütőnél ez 166,8°, majdnem fél fordulat, a telefonnál 163,8°, a könyvnél 154,2°. Az oldal dobása másként kezdődik: nála a lap 153°-ot fordult, amikor a nyél egyszer körbeért."
+      },
+      "computed": {
+        "system": "Az egész modell nyolc elsőrendű egyenletből álló rendszer: az Euler-egyenletek, a test térbeli elfordulása q kvaternióként, és a φ szög, amellyel a nyél az impulzusmomentum körül fordult.",
+        "system_reads": "ω Euler szerint változik, q ω-val fordul, φ pedig olyan gyorsan nő, ahogy az 1. tengely az impulzusmomentum körül fordul (a hossz menti pörgésnél a 2. tengely).",
+        "solved": "A klasszikus Runge–Kutta-módszerrel oldjuk meg, egy ezredmásodperces lépésekben, a böngészőben ugyanúgy, mint a motorban; minden lépés után q hosszát visszaállítjuk 1-re. Az energia és az impulzusmomentum megmarad: 10 s és 13 átfordulás után az energia eltérése kisebb, mint 10⁻¹⁰. Az egy tengely körül linearizált egyenletek sajátérték-feladatot adnak: a ±λ vagy ±iΩ sajátértékek döntik el, hogy egy billegés nő vagy leng.",
+        "left_out": "Kimaradt a levegő (Wheatland és munkatársai egy feldobott telefonon azt mérték, hogy az impulzusmomentum és az energia repülés közben mintegy 3 és 7 %-kal csökken, főként a levegő miatt), a tömegközéppont pályája, amely a forgáson semmit sem változtat, és minden alakváltozás: egy rugalmas test addig veszít energiát, amíg a legnagyobb tehetetlenségű tengelye körül nem forog, ahogy az Explorer–1 műhold is."
+      },
+      "sweet": {
+        "trick": "A testből nézve az impulzusmomentum megtartja hosszát, és az energiával egy második mennyiség is állandó marad. A csúcsa ezért egy gömbön fut, olyan pályán, amelyen az energia is stimmel. Az 1. és a 3. tengely körül ezek a pályák kis gyűrűk: a test billeg, de nem borul át. A 2. tengelyen át fut a szeparátrix, és minden pálya, amely a 2. tengely közelében indul, megkerüli a testet a másik oldalig, ahol a 2. tengely az ellenkező irányba mutat. Ez az átfordulás.",
+        "numbers": "Az oldal dobása (vastagon) 0,22°-ra a 2. tengelytől indul, és a nyél felőli oldalon kerüli meg a gömböt; 0,77 s-onként a másik 2. tengelynél jár."
+      },
+      "symbols": {
+        "I": "főtehetetlenségi nyomatékok a hossz, a szélesség és a vastagság körül",
+        "m": "tömeg",
+        "lwd": "a hasáb hossza, szélessége és vastagsága",
+        "omega": "szögsebességek a három tengely körül, a testben mérve",
+        "omega_dot": "változásuk másodpercenként",
+        "E": "a forgás energiája",
+        "L": "az impulzusmomentum nagysága",
+        "lambda": "a billegés növekedési üteme",
+        "Omega": "a dobás szögsebessége, 2π-szer a másodpercenkénti fordulatszám",
+        "t": "a dobás óta eltelt idő",
+        "T": "a szögsebességek periódusa",
+        "K": "teljes elsőfajú elliptikus integrál",
+        "k": "elliptikus modulus, kis billegésnél közel 1",
+        "a_rate": "az elliptikus megoldás frekvenciája",
+        "phi": "a szög, amellyel az 1. tengely az impulzusmomentum körül fordul",
+        "psi": "a szög, amellyel a lap az 1. tengely körül elfordult",
+        "ab": "alakszámok Van Damme és munkatársai szerint",
+        "c": "távolság a szeparátrixtól, kis billegésnél kicsi",
+        "dpsi": "a lap elfordulása, amíg a nyél egyszer körbeér",
+        "eps": "eltérés a pontos fél fordulattól, az elején és a végén",
+        "I_matrix": "tehetetlenségi mátrix a test tengelyeiben",
+        "q": "kvaternió: az elfordulás a testből a térbe"
+      }
+    },
+    "checks": {
+      "cases": {
+        "racket": {
+          "moments": {
+            "title": "Telefon, középső tehetetlenségi nyomaték: 4,23 · 10⁻⁴ kg·m²",
+            "setting": "A telefon, egy iPhone 8 Plus: 202 g, 158,4 × 78,1 × 7,5 mm, hasábként.",
+            "reads": "Wheatland és munkatársai: a telefon nagyjából hasáb, a középső tengely körül Ix = m·(h² + d²)/12; táblázatuk az iPhone 8 Plusra 4,23 · 10⁻⁴ kg·m²-t ad.",
+            "why": "Az oldal által használt tehetetlenségi nyomatékokat veti össze a forrás táblázatával. Kézzel: 0,202 kg · (0,1584² + 0,0075²) m² / 12 = 4,233 · 10⁻⁴ kg·m²; megengedett a táblázat utolsó jegyének fele, 0,12 %."
+          },
+          "growth": {
+            "title": "A billegés nő: 11,16 másodpercenként",
+            "setting": "Az ütő, másodpercenként 2 fordulattal fejjel lefelé pörgetve, csak 0,0001°-ra a tengelytől.",
+            "reads": "Wheatland és munkatársai: a középső tengely körül a kis zavarok e^(λt) szerint nőnek, λ² = (Iz − Ix)(Ix − Iy)/(Iy·Iz)·ω₁², x a középső, y a legkisebb és z a legnagyobb tengely.",
+            "why": "Az oldal időhurkát veti össze a lineáris közelítéssel: az ütemét ω₁ 0,4 és 0,8 s utáni értékéből, ln(ω₁(0,8 s)/ω₁(0,4 s))/0,4 s. Kézzel: 4π · √((1,748 − 1,638)(1,638 − 0,121)/(0,121 · 1,748)) = 11,16 másodpercenként. A hurok cosh λt szerint nő, nem egészen e^(λt) szerint; a billegéssel együtt ez 3 · 10⁻⁵, megengedett 10⁻⁴."
+          },
+          "swing": {
+            "title": "Laposan pörögve: a billegés periódusa 0,506 s",
+            "setting": "A telefon, laposan pörögve a lapján átmenő tengely körül, másodpercenként 2 fordulattal, 0,0001°-ra mellette.",
+            "reads": "Wikipédia (Euler-Kreisel): ha a pörgettyű főként a 3. tengelye körül forog, egy kis billegésre ω̈₁ + k·ω₁ = 0 érvényes, k = (Θ₁ − Θ₃)/Θ₂ · (Θ₂ − Θ₃)/Θ₁ · ω₃²; ha k pozitív, a mozgások periodikusak.",
+            "why": "Az oldal által a laposan pörgő telefonra mutatott teljes periódust veti össze a linearizált billegés lengésével, 2π/√k = 0,506 s, egy lépésben levezetve. Ilyen kis billegésnél a kettő 2 · 10⁻¹²-nel tér el.",
+            "step": "A forrás csak az ω̈₁ + k·ω₁ = 0 egyenletet adja meg. Megoldásai cos(√k·t) és sin(√k·t); akkor ismétlődnek, amikor √k·t 2π-vel továbblép, vagyis T = 2π/√k után."
+          },
+          "period": {
+            "title": "A dobás periódusa: 1,539 s",
+            "setting": "Az oldal dobása: az ütő fejjel lefelé, másodpercenként 2 fordulattal, 3°-ra a tengelytől.",
+            "reads": "Wikipédia (Euler-Kreisel): Θ₁ > Θ₂ > Θ₃ és L² < 2Θ₂E esetén a szögsebességek Jacobi elliptikus függvényei, a = √((Θ₂ − Θ₃)(2Θ₁E − L²)/(Θ₁Θ₂Θ₃)) frekvenciával és k modulussal; periodikusak, T = 4K/a, K a teljes elsőfajú elliptikus integrál.",
+            "why": "Az oldal időhurkát ellenőrzi: az első és a harmadik átfordulása között pontosan egy periódus telik el. Kézzel: a = 11,16 másodpercenként, k = 0,9985, K = 4,295 összegként, 4K/a = 1,539 s. A hurok átfordulásai, az ezredmásodperces lépésen belül lineárisan elhelyezve, 1,5 · 10⁻⁹-nel térnek el."
+          },
+          "turns": {
+            "title": "Majdnem tökéletes dobás: 8,17 fordulat",
+            "setting": "A könyv, fejjel lefelé pörgetve, másodpercenként 2 fordulattal, csak 0,0001°-ra a tengelytől.",
+            "reads": "Mardešić és munkatársai: a szárnyas anyára, amely nagyon sok fordulat után hirtelen átbillen, a = Iy/Iz − 1, b = 1 − Iy/Ix és c = 2Iy·H/J² − 1 mellett a nyél szöge két átbillenés között Δφ = ∫ (1 − b·cos²ψ)/√((a + b·cos²ψ)(c + b·cos²ψ)) dψ, −π/2-től π/2-ig.",
+            "why": "Az oldal által mutatott, két átfordulás közötti fordulatszámot veti össze a forrás integráljával, kézzel Simpson-szabállyal számolva: c = 7,6 · 10⁻¹³, Δφ/2π = 8,17. Ugyanennek a forrásnak az (1/√(ab))·[ln(4b/c) + 2 ln 2] közelítése 8,42-t adna, mert a könyvnél a·b csak 0,31."
+          },
+          "ideal": {
+            "title": "Az ütő legjobb átfordulása: 166,8°",
+            "setting": "Az oldal ütője, a Wilson T-2000.",
+            "reads": "Van Damme és munkatársai: a Wilson T-2000-nél, 0,121, 1,638 és 1,748 · 10⁻² kg·m², a lap a szeparátrixon π − 2ε₀ = π(1 − 0,0732) szöggel fordul, amíg a nyél egyszer körbeér; ε₀ közelítés nélkül a 19. egyenletükből adódik.",
+            "why": "Az oldal által az ütőre mutatott legjobb lapfordulást veti össze a forrás táblázatával: 180° · (1 − 0,0732) = 166,824°, az oldal 166,828°; megengedett a táblázat utolsó jegyének fele, 5,4 · 10⁻⁵."
+          }
+        }
+      },
+      "symbols": {
+        "racket_Ix": "tehetetlenségi nyomaték a középső tengely körül",
+        "racket_m": "a telefon tömege",
+        "racket_hd": "a telefon magassága és vastagsága",
+        "racket_lambda": "a billegés növekedési üteme",
+        "racket_Ixyz": "tehetetlenségi nyomatékok: x a középső, y a legkisebb, z a legnagyobb tengely",
+        "racket_omega1": "forgás a középső tengely körül",
+        "racket_epsy": "kis billegés egy másik tengely körül",
+        "racket_t": "idő",
+        "racket_k_linear": "a billegés körfrekvenciájának négyzete",
+        "racket_theta_spun": "tehetetlenségi nyomatékok, Θ₃ a forgástengely körül",
+        "racket_omega3": "forgás a forgástengely körül",
+        "racket_T_swing": "a billegés periódusa",
+        "racket_T": "a szögsebességek periódusa",
+        "racket_a_rate": "az elliptikus megoldás frekvenciája",
+        "racket_kK": "elliptikus modulus és teljes elsőfajú elliptikus integrál",
+        "racket_theta": "főtehetetlenségi nyomatékok, a legnagyobbtól a legkisebbig",
+        "racket_EL": "a forgás energiája (J) és az impulzusmomentum nagysága (kg·m²/s)",
+        "racket_dphi": "a nyél szöge az impulzusmomentum körül két átbillenés között",
+        "racket_psi": "a lap szöge a nyél körül",
+        "racket_Izyx": "tehetetlenségi nyomatékok: z a nyél körül, y a lapon keresztben, x a lapon át",
+        "racket_HJ": "a forgás energiája és az impulzusmomentum nagysága",
+        "racket_abc": "az a, b alakszámok és a c távolság a szeparátrixtól",
+        "racket_dpsi": "a lap elfordulása a nyél egy fordulata alatt",
+        "racket_eps0": "eltérés a pontos fél fordulattól",
+        "racket_ab": "alakszámok: a = I₂/I₁ − 1, b = 1 − I₂/I₃"
+      }
+    }
+  }
+}

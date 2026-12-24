@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "padlock": {
+      "at": {
+        "lock": "Anna reparte candados abiertos. Quien quiera enviarle algo lo mete en una caja y cierra el candado de Anna. Para eso nadie necesita llave, y quien lo ha cerrado ya no puede abrirlo. La llave la tiene solo Anna.",
+        "play": "Aquí el candado es una cuenta y lo que guarda es un número. Todos conocen la cuenta. Cierre el candado y pruebe luego con la llave secreta y con la pública. Más abajo, un ladrón intenta abrir el candado a fuerza de cálculo.",
+        "small": "Los candados de verdad de este tipo tienen números de cientos de cifras y más precauciones. Los números de aquí son lo bastante pequeños para seguir la cuenta: una demostración, no para secretos de verdad."
+      },
+      "view_lock": "Un candado con un número dentro; a la izquierda lo que todos ven, a la derecha lo que solo sabe Anna",
+      "view_burglar": "El ladrón divide el número n entre un número tras otro, hasta la raíz de n",
+      "view_round": "Las potencias de 2 módulo 143: un revoltijo que vuelve a empezar después de 60 pasos",
+      "scene": {
+        "everyone": "lo ven todos",
+        "owner": "solo lo sabe Anna",
+        "rest": "n ÷ {{divisor}}: resto {{rest}}",
+        "exponent": "exponente k de 2ᵏ mod 143"
+      },
+      "play": {
+        "title": "Cerrar y volver a abrir",
+        "hint": "Elija un número, cierre el candado y gire después la llave elegida. Con otros dos primos resulta otro candado.",
+        "shut": "Cerrar",
+        "turn": "Abrir",
+        "key": "Llave",
+        "keys": {
+          "secret": "secreta: d",
+          "public": "pública: e"
+        },
+        "caption": "El número en el candado: primero m y, una vez cerrado, c. A la izquierda está lo que todos pueden ver, a la derecha lo que solo sabe Anna.",
+        "steps_shut": "Cerrar, paso a paso: elevado a {{e}}, siempre solo el resto al dividir entre {{n}}",
+        "steps_open": "Abrir: elevado a {{d}}, otra vez solo el resto al dividir entre {{n}}",
+        "m": "Número en el candado, m",
+        "m_hint": "Lo que se guarda: un número entero menor que n. También un texto se convierte antes en números.",
+        "p": "Número primo p",
+        "q": "Número primo q",
+        "prime_hint": "Secreto. El control salta de primo en primo; los dos tienen que ser distintos.",
+        "status": {
+          "open": "El candado está abierto, con el {{m}} dentro.",
+          "locked": "Cerrado: el {{m}} se ha convertido en {{c}}. El {{c}} lo puede ver cualquiera.",
+          "same": "Cerrado, y sin embargo pone otra vez {{m}}: algunos números este candado los deja como están.",
+          "opened": "La llave {{d}} de Anna convierte el {{c}} de nuevo en {{result}}: el candado está abierto.",
+          "wrong": "La llave pública {{e}} convierte el {{c}} en {{result}}, no en {{m}}. Lo que cierra no abre.",
+          "lucky": "Casualidad: con el {{m}}, aquí también la llave pública {{e}} devuelve al principio. Con la mayoría de los números no lo hace.",
+          "alike": "Primos mal elegidos: aquí la llave secreta es {{d}}, o sea la pública. Este candado lo puede abrir cualquiera."
+        },
+        "n_tile": "n, público",
+        "c_tile": "c, el número cerrado",
+        "period_tile": "λ, secreto",
+        "d_tile": "d, la llave secreta"
+      },
+      "race": {
+        "title": "El ladrón divide",
+        "hint": "Solo conoce n y quiere encontrar p y q. Divide entre 2, entre 3, entre 5 y así hasta que la división sea exacta. Déjelo trabajar y dé luego más cifras al candado.",
+        "caption": "El recorrido llega hasta la raíz de n: antes tiene que aparecer el primo menor. Aquí los dos son casi iguales, así que no aparece hasta el final.",
+        "digits": "Cifras de n",
+        "digits_hint": "Con dos cifras más, dividir tarda unas diez veces más.",
+        "ready": "Un candado de {{digits}} cifras. El ladrón aún no ha empezado.",
+        "busy": "{{divisions}} divisiones, y ninguna ha sido exacta todavía.",
+        "found": "Tras {{divisions}} divisiones, {{seconds}} s a un millón por segundo, tiene {{p}} y {{q}}. Con ellos calcula, como Anna, la llave {{d}}. A ella le bastan con esa llave {{steps}} pasos.",
+        "divisions": "Divisiones hasta ahora",
+        "steps": "Pasos de Anna"
+      },
+      "long": {
+        "title": "¿Y con cientos de cifras?",
+        "hint": "Candados tan largos ya no se pueden abrir aquí por cálculo, solo estimar. Alargue el número n y compare el trabajo de Anna con el del ladrón.",
+        "caption": "Cada marca más arriba supone muchos ceros más. La línea de Anna se queda casi en el suelo; la de dividir sube con cada cifra.",
+        "length": "Longitud de n en cifras",
+        "length_hint": "Un número de 2048 bits, una longitud habitual, tiene 617 cifras.",
+        "by_dividing": "ladrón, dividiendo",
+        "by_1978": "ladrón, mejor método de 1978",
+        "by_owner": "Anna, como mucho",
+        "axis_steps": "pasos",
+        "axis_digits": "cifras de n",
+        "status": "Con el mejor método que los inventores conocían en 1978, el ladrón necesitaría {{time}}, a un paso por microsegundo.",
+        "years": "{{value}} años",
+        "days": "{{value}} días",
+        "hours": "{{value}} horas",
+        "broken": "Resultó de otra manera: un número de {{digits}} cifras del concurso público se descompuso en {{year}}, con mejores métodos y muchos ordenadores.",
+        "whole": "Números tan largos del concurso público no los había descompuesto nadie hasta diciembre de 2026.",
+        "owner_most": "Pasos de Anna, como mucho",
+        "paper_steps": "Pasos, método de 1978",
+        "divisions": "Divisiones"
+      },
+      "model": {
+        "intro": "Este candado lo presentaron Ronald Rivest, Adi Shamir y Leonard Adleman en 1977; por ellos se llama RSA. En el servicio de inteligencia británico GCHQ, Clifford Cocks había descrito algo parecido en 1973, lo que no se supo hasta 1997. Se calcula con restos: después de cada paso solo cuenta lo que sobra al dividir entre n.",
+        "lock": "Anna elige dos primos p y q y solo dice a todos su producto n y el número e, aquí siempre 17. Cerrar significa: calcular m elevado a e y tomar el resto al dividir entre n. Con 61 · 53 = 3233, el 65 se convierte así en 2790.",
+        "key": "Quien conoce p y q conoce también λ, el mínimo común múltiplo de p − 1 y q − 1. Anna busca el d para el que e · d es uno más que un múltiplo de λ. Con 61 y 53, λ = 780 y d = 413, pues 17 · 413 = 7021 = 9 · 780 + 1.",
+        "open": "Un teorema de Euler y Fermat dice: cada λ pasos, los restos de las potencias vuelven a ser los mismos. Elevar a e y luego a d es elevar en total a e · d, y eso es un paso más allá de vueltas completas: sale m.",
+        "safe": "Todos conocen n, y dentro están p y q. Quien descompone n tiene la llave. Que descomponer números grandes sea difícil no lo ha demostrado nadie; solo que no se ha publicado ningún camino rápido para ordenadores corrientes. También está abierto si hay un camino que evite descomponer.",
+        "quantum": "Un ordenador cuántico lo bastante grande y fiable podría descomponer n deprisa, con el método de Peter Shor de 1994; hasta 2026 eso solo se ha logrado con números pequeños.",
+        "to_caesar": "Un candado en el que la misma llave cierra y abre:",
+        "to_keys": "Cómo acuerdan dos personas la misma clave mientras todos escuchan:",
+        "to_primes": "De dónde salen los números primos:"
+      },
+      "computed": {
+        "steps": "Elevar un número a 413 no exige 412 multiplicaciones. Basta con elevar al cuadrado una y otra vez y multiplicar una vez más en algunos sitios: como mucho dos pasos por cada cifra binaria del exponente. Con el candado 3233 son 5 pasos para cerrar y 13 para abrir.",
+        "squares": "17 es 10001 en binario: cuatro veces al cuadrado y luego una vez por m. Después de cada paso se divide entre n y se guarda solo el resto, por eso los números nunca se hacen largos. La llave d la encuentra el algoritmo de Euclides.",
+        "divide": "Estas son las divisiones que necesita el ladrón de esta página: entre 2 y luego entre cada número impar hasta p. Si p y q son casi iguales, es más o menos la mitad de la raíz de n. Con 12 cifras son 499 990; con 15 cifras, 15,8 millones.",
+        "paper": "Estos son los pasos que Rivest, Shamir y Adleman estimaron en 1978 para el mejor método que conocían, el de Richard Schroeppel. Para 100 cifras dieron 74 años, para 200 cifras 3,8 miles de millones de años. En 2005 se descompuso un número de 200 cifras, en 2026 uno de 270: mejoraron los métodos y los ordenadores. Por eso los candados son cada vez más largos.",
+        "bad": "Los candados pequeños tienen puntos débiles. Con el candado 3233, 25 de los 3233 números se quedan como están al cerrar, por ejemplo 0 y 1. Y en 15 de las 210 parejas de primos de esta página, como 13 y 37, la llave secreta también es 17. Dos primos casi iguales solo resisten más tiempo a la simple división: otro método antiguo, el de Fermat, los encuentra enseguida. Por eso, en los candados reales p y q no deben estar demasiado cerca.",
+        "left_out": "No está incluido: rellenar el mensaje con azar, sin lo cual la cuenta desnuda no es segura; las firmas, para las que Anna usa primero su llave; cómo se encuentran primos grandes; y los mejores métodos para descomponer. El candado es una imagen, la cuenta es lo real."
+      },
+      "sweet": {
+        "easy": "El truco es una cuenta fácil en un sentido y difícil en el otro. Multiplicar dos primos es rápido. Volver a encontrarlos a partir del resultado lleva mucho tiempo si son grandes.",
+        "round": "Pero ¿por qué encaja la llave? Si se multiplica un número por sí mismo una y otra vez y se guarda solo el resto, los restos parecen saltar sin orden. Sin embargo, tras un número fijo de pasos todo vuelve a empezar. Con el pequeño candado 11 · 13 = 143 son 60.",
+        "rest": "Cerrar avanza 17 pasos y se detiene en medio del revoltijo, en el 84. La llave de Anna es 53, pues 17 · 53 = 901 = 15 · 60 + 1: quince vueltas completas y un paso, y ese es el 2 del principio.",
+        "secret": "Para calcular d hay que saber lo larga que es una vuelta. p y q lo revelan enseguida; n solo, únicamente cuando alguien lo descompone. Por eso n, e y el número cerrado pueden estar en la pizarra."
+      },
+      "trick": {
+        "caption": "El resto de 2ᵏ al dividir entre 143. Con círculo y línea discontinua: el 2 en k = 1, 61 y 121. Con círculo en k = 17: el número cerrado, 84."
+      },
+      "symbols": {
+        "pq": "dos números primos distintos, secretos",
+        "n": "su producto, público",
+        "m": "el número que se guarda, menor que n",
+        "e": "el exponente público, aquí 17",
+        "c": "el número cerrado, público",
+        "mod": "el resto al dividir entre el número que sigue",
+        "lambda": "tras tantos pasos los restos de las potencias vuelven a empezar, secreto",
+        "lcm": "mínimo común múltiplo",
+        "d": "la llave secreta",
+        "k": "un número entero: las vueltas completas",
+        "T": "divisiones hasta que una es exacta",
+        "p_small": "el menor de los dos primos",
+        "S": "pasos de cálculo",
+        "ln": "logaritmo natural"
+      }
+    },
+    "checks": {
+      "cases": {
+        "padlock": {
+          "locked": {
+            "title": "El 65 se convierte en 2790",
+            "setting": "p = 61, q = 53, en el candado el 65.",
+            "reads": "El número cerrado en el ejemplo de la Wikipedia en inglés.",
+            "why": "Comprueba el cierre: 65 elevado a 17, el resto al dividir entre 3233."
+          },
+          "secret": {
+            "title": "La llave secreta 413",
+            "setting": "p = 61, q = 53, en el candado el 65.",
+            "reads": "La llave d del mismo ejemplo.",
+            "why": "Comprueba λ = 780 y el algoritmo de Euclides. 17 · 413 deja el resto 1 al dividir entre 780."
+          },
+          "greek": {
+            "title": "El ejemplo de 1978: 948",
+            "setting": "p = 47, q = 59, en el candado el 920.",
+            "reads": "El primer bloque de «ITS ALL GREEK TO ME» en el artículo de Rivest, Shamir y Adleman.",
+            "why": "Compara el candado con el ejemplo de sus inventores. 09 es la I, 20 la T."
+          },
+          "burglar": {
+            "title": "499 990 divisiones",
+            "setting": "El ladrón ante un candado de 12 cifras.",
+            "reads": "Cuántas veces divide hasta que una división es exacta.",
+            "why": "Comprueba la fórmula de la página haciendo y contando de verdad cada división.",
+            "step": "n = 999 962 000 357 se divide entre 2, luego entre 3, 5, 7 y cada impar siguiente. Con 999 979 la división es exacta. Son 1 + (999 979 − 1)/2 = 499 990 divisiones."
+          },
+          "owner": {
+            "title": "El trabajo de Anna: como mucho 1328 pasos",
+            "setting": "Un candado de 200 cifras.",
+            "reads": "Cuántos pasos necesita Anna como mucho para abrir.",
+            "why": "Comprueba el límite del artículo de 1978: dos veces el logaritmo binario del exponente.",
+            "step": "La llave d es menor que n, o sea menor que 10²⁰⁰. Su logaritmo binario es 200 · 3,3219 = 664,4, el doble 1328,8; pasos enteros son como mucho 1328."
+          },
+          "table": {
+            "title": "74 años para 100 cifras",
+            "setting": "Un candado de 100 cifras.",
+            "reads": "El tiempo de la tabla del artículo de 1978, a un paso por microsegundo.",
+            "why": "Comprueba la fórmula del mejor método de entonces. La tabla está redondeada a dos cifras; la fórmula da 74,2 años."
+          }
+        }
+      },
+      "symbols": {
+        "padlock_c": "el número cerrado",
+        "padlock_d": "la llave secreta",
+        "padlock_T": "divisiones hasta que una es exacta",
+        "padlock_p": "el menor de los dos primos",
+        "padlock_N": "pasos de Anna, como mucho",
+        "padlock_t": "tiempo en años",
+        "padlock_n": "el candado, aquí 10¹⁰⁰",
+        "padlock_a": "microsegundos en un año: 3,156 · 10¹³"
+      }
+    }
+  }
+}

@@ -11,6 +11,7 @@ import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
 import { DiscComputed, DiscModel, DiscTrick } from "./disc-sections";
 import { CourseChart, SceneView, type Mark } from "./disc-views";
+import { CHECKS } from "./checks/disc";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { IconAction, RestartButton, RunPauseButton } from "./play-controls";
@@ -96,6 +97,7 @@ export function DiscPage() {
   return (
     <ExhibitFrame
       exhibit="disc"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.disc.at.planets")}</p>

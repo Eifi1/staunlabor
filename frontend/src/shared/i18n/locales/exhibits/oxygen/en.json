@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "oxygen": {
+      "at": {
+        "blood": "Nearly all the oxygen in blood travels on a red pigment, haemoglobin. Each of its molecules has four seats for oxygen. In the lung nearly all of them fill; in the resting body only just under one in four empties.",
+        "play": "Here twenty such molecules circle between the lung and the tissue. Set how high you stand, how much you breathe and how little oxygen is left in the tissue. Or swap the carrier.",
+        "end": "The blood does not know where it is. Why does it still leave most where most is missing?"
+      },
+      "view_blood": "Twenty haemoglobin molecules on their way between the lung and the tissue",
+      "view_curve": "How many seats are taken, over the oxygen pressure",
+      "view_climb": "Oxygen pressure in the lung and the blood’s load over the height",
+      "view_trick": "How much oxygen a litre gives, over the pressure in the tissue, for three carriers",
+      "blood": {
+        "lung": "Lung: {{p}} mmHg",
+        "tissue": "Tissue: {{p}} mmHg",
+        "loaded": "loaded: {{share}} %",
+        "left": "left: {{share}} %",
+        "given": "gives {{ml}} ml/l"
+      },
+      "curve": {
+        "axis_p": "oxygen pressure (mmHg)",
+        "axis_s": "seats taken (%)",
+        "lung": "lung",
+        "tissue": "tissue",
+        "caption": "The thick line is the chosen carrier in the lung, dashed the same in acid tissue, the thin one a carrier whose seats are each on their own. Small dots: the standard curve of human blood. The shaded band is what is handed over."
+      },
+      "climb": {
+        "axis_km": "height (km)",
+        "axis_share": "share (%)",
+        "caption": "Dashed: the oxygen pressure in the lung, compared with that at sea level at a calm breath. Solid: how full the blood gets there. Both for the breathing and the carrier you have set."
+      },
+      "trick": {
+        "axis_p": "pressure in the tissue (mmHg)",
+        "axis_ml": "handed over (ml a litre of blood)",
+        "blood": "the chosen carrier",
+        "lone": "the same, seats on their own",
+        "myoglobin": "muscle’s myoglobin",
+        "caption": "How much a litre of blood hands over as the pressure in the tissue falls (to the left). All three carriers load in the same lung, yours; the dot is your tissue."
+      },
+      "play": {
+        "title": "Load and unload",
+        "hint": "“Work” sets a muscle that needs a lot of oxygen, “Everest” the summit with hard breathing, “Rest” puts everything back to the start. Then search for yourself: where does the blood give most?",
+        "at_rest": "Rest",
+        "at_work": "Work",
+        "everest": "Everest",
+        "carrier": "Carrier",
+        "carriers": {
+          "blood": "Blood",
+          "lone": "Single seats",
+          "foetus": "Foetal blood",
+          "myoglobin": "Myoglobin"
+        },
+        "height": "Height",
+        "height_hint": "Higher up the air is thinner. The marks: 3454 m, the station on the Jungfraujoch, and 8848 m, Everest.",
+        "breathing": "Breathing",
+        "breathing_hint": "So much air reaches the lung’s air sacs, compared with calm breathing. More air thins out the carbon dioxide and leaves more room for oxygen.",
+        "tissue": "Pressure in the tissue",
+        "tissue_hint": "The oxygen pressure where the blood unloads. The more the tissue uses, the lower. The marks: 40, the mean over the resting body, and 20, a muscle at hard work.",
+        "ph": "pH in the tissue",
+        "ph_hint": "Working tissue gives off carbon dioxide and acid, and the pH falls. Acid blood holds its oxygen less tightly. For single seats the model does not reckon this.",
+        "p50": "Half full at (p₅₀)",
+        "p50_hint": "At this pressure half the seats are taken. The smaller, the tighter the carrier holds. The mark: 26.6, adults’ blood.",
+        "hill": "Teamwork (n)",
+        "hill_hint": "How much taken seats help the empty ones: 1 means not at all, 4 would be all or nothing. The mark: 2.7, blood.",
+        "caption": "Twenty molecules of four seats each, white: with oxygen. Each dot in the lung and the tissue stands for 2 mmHg of oxygen pressure. How many seats are taken is the model’s; which ones empty is the picture’s choice.",
+        "air_tile": "Air pressure",
+        "lung_tile": "Oxygen in the lung",
+        "loaded_tile": "Loaded in the lung",
+        "left_tile": "Left after the tissue",
+        "given_tile": "Given per litre",
+        "lone_tile": "The same with single seats",
+        "rest_tile": "As much as at rest at",
+        "status": {
+          "gives": "In the lung {{lung}} mmHg: {{loaded}} % of the seats taken. In the tissue {{tissue}} mmHg: {{left}} % still. Each litre of blood hands over {{ml}} ml of oxygen, {{share}} % of its load.",
+          "gives_less": "In the lung {{lung}} mmHg: {{loaded}} % of the seats taken. In the tissue {{tissue}} mmHg: {{left}} % still. Each litre of blood hands over {{ml}} ml of oxygen, {{share}} % of its load. That is less than at rest at sea level.",
+          "level": "In the tissue the oxygen pressure is as high as in the lung, {{p}} mmHg: the blood hands nothing over. Lower the pressure in the tissue.",
+          "breathless": "At this breath no oxygen would be left in the lung. So high up calm breathing is not enough: set the breathing higher."
+        }
+      },
+      "model": {
+        "intro": "Oxygen goes where its pressure is lower: from the lung into the blood, from the blood into the tissue. This pressure is measured in millimetres of mercury, mmHg; all of the air together presses with 760 at sea level. The model only works out how many seats are taken at which pressure.",
+        "hill": "Hill’s equation of 1910. At the pressure p₅₀ half the seats are taken. On the right the same as the ratio of taken to empty seats: it grows as the n-th power of the pressure. With n = 1 each seat is on its own; in haemoglobin every taken seat makes the next one easier.",
+        "hill_numbers": "For adults’ blood p₅₀ is about 26.6 mmHg and n about 2.7. If the pressure doubles, the ratio of taken to empty seats becomes 6.5 times as large; with single seats only 2 times. That is why the curve is so steep in the middle. In the lung, at 104 mmHg, 97.5 % of the seats are taken, at 40 mmHg still 75.1 %.",
+        "acid": "Acid blood holds less tightly: as the pH falls p₅₀ grows, and the whole curve moves to the right. This is the Bohr effect, described by Christian Bohr in 1904. In the lung the model reckons with pH 7.4.",
+        "acid_numbers": "At pH 7.2, p₅₀ rises from 26.6 to 33.8 mmHg. At 20 mmHg in the muscle 19.5 % of the seats then stay taken instead of 31.6 %.",
+        "lung": "How much oxygen there is in the lung: 21 % of the air, once water vapour has taken its part, less what the blood swaps for carbon dioxide. Breathing a times as much thins this carbon dioxide out to 40/a. The air’s pressure over the height is John West’s formula for high mountains.",
+        "lung_numbers": "At sea level it is 104 mmHg. On the Jungfraujoch, 3454 m, it is 51 with calm breathing, half as much; the blood still loads to 85 %. On Everest nothing would be left with calm breathing. Breathing 5.3 times as much gives 35 mmHg, as measured at the summit in 1981, and a load of 67 %.",
+        "given": "What a litre of blood hands over: 150 g of haemoglobin bind 1.34 ml of oxygen a gram, 201 ml in all. Of that the difference between the two loads stays in the tissue.",
+        "given_numbers": "At rest that is 45.2 ml a litre, 23 % of the load. In a muscle at 20 mmHg and pH 7.2 it is 156.9 ml, 80 %: 3.5 times as much from the same blood.",
+        "best": "Which carrier would hand over most between two pressures? At the same pH, the one whose p₅₀ lies at their geometric mean.",
+        "best_numbers": "At rest that would be p₅₀ = 64.5 mmHg, and a litre would hand over 114.3 ml, 2.5 times as much as our blood. But on Everest, with a muscle at 20 mmHg, such a carrier would load only to 16 % and hand over 23 ml, our blood 71. Up there 26.3 would be best, almost exactly our 26.6. Whether that is chance the sum does not say.",
+        "others": "Two other carriers: a foetus’s blood is half full already at 19 mmHg. At 30 mmHg it is loaded to 77 %, the mother’s to 58 %. In the placenta the pressure is lower on the foetus’s side, so oxygen passes to it; and because its blood grips harder, it still loads well at so little pressure. Muscles’ myoglobin has a single seat and is half full at 2.39 mmHg, as measured in horses. At 20 mmHg it still holds on to 89 %: no carrier but a store."
+      },
+      "computed": {
+        "system": "No differential equation runs here: all the numbers follow directly from formulas, first the air’s pressure, then the oxygen in the lung, then the two loads and their difference. To compare with there is a curve that John Severinghaus fitted to measurements of human blood in 1979:",
+        "standard": "The standard curve. Severinghaus states that it meets the measurements to within 0.55 percentage points everywhere.",
+        "standard_numbers": "Hill’s simpler curve strays from it by 3.1 points at most, at 9 mmHg; from 20 mmHg on by less than 0.7. The page reckons with Hill all the same, because there n and p₅₀ can be changed.",
+        "inverse": "The same curve backwards: at which pressure is the share S still taken? So the page finds how far the pressure in the tissue must fall for a litre to hand over as much as at rest at sea level.",
+        "inverse_numbers": "At sea level that is 40 mmHg, on the Jungfraujoch with calm breathing 32.4, on Everest with 5.3 times the breath 24.6.",
+        "source": "Hill’s paper of 1910 and Severinghaus’ were not read here in full: of the latter only the abstract, which holds the formula, of the former only Wikipedia’s account. West’s formula for the pressure is for mountains nearer the equator; for the Alps it is about 2 % too high.",
+        "left_out": "Left out: the little oxygen dissolved freely in the blood; that the blood does not quite reach the lung’s pressure; warmth, which acts as acid does; how much blood flows. A body is more than this curve: it governs breath and heart, and at height it changes its blood too with time. The page is no medical advice, nor any for climbing."
+      },
+      "sweet": {
+        "trick": "The blood need not know a thing; the pressure tells it. At the top the curve is flat: whether there is a little more or less oxygen in the lung, the blood gets almost full. Lower down it is steep, and just where the pressure in the tissue lies. The more a muscle uses, the lower its pressure falls, and the more the blood lets go.",
+        "numbers": "If the pressure in the lung falls by 40 mmHg, from 104 to 64, the blood loses 6 percentage points of its load. If it falls in the tissue by half as much, from 40 to 20, the blood hands over 43 points more. With single seats it would be 17 there. Single seats with the same p₅₀ would hand over almost as much as blood at rest, 39 instead of 45 ml a litre, but at 20 mmHg only 74 instead of 132."
+      },
+      "symbols": {
+        "S": "share of the seats that are taken",
+        "p": "oxygen pressure",
+        "p50": "oxygen pressure at which half are taken",
+        "n": "Hill coefficient: how much the seats help one another",
+        "p50s": "the same in the tissue",
+        "pH": "acidity in the tissue: the smaller, the more acid",
+        "pL": "oxygen pressure in the lung",
+        "p0": "air pressure",
+        "a": "breathing, compared with rest",
+        "h": "height above the sea",
+        "dC": "oxygen a litre of blood hands over",
+        "pG": "oxygen pressure in the tissue",
+        "dCmax": "the most a litre could hand over",
+        "S79": "share of taken seats after Severinghaus, 1979",
+        "prest": "the pressure sought in the tissue",
+        "Srest": "share that may still be taken afterwards"
+      }
+    },
+    "checks": {
+      "cases": {
+        "oxygen": {
+          "venous": {
+            "title": "At rest 75 % stay taken",
+            "setting": "Blood at sea level, calm breathing; in the tissue 40 mmHg and pH 7.4.",
+            "reads": "Severinghaus, 1979: the standard curve is S = 1/(23,400/(p³ + 150p) + 1), to within 0.0055 everywhere. Collins and others, 2015: in the blood that comes back to the heart at rest typically about 75 % of the seats are taken.",
+            "why": "Checks how much is left after the tissue against a curve fitted to measurements. By hand: 70,000/93,400 = 74.95 %; the page reckons with Hill and finds 75.05 %. Allowed is what Severinghaus himself states."
+          },
+          "muscle": {
+            "title": "In a working muscle 32 % are left",
+            "setting": "Blood at sea level, calm breathing; in the tissue 20 mmHg and pH 7.4.",
+            "reads": "Severinghaus, 1979: the standard curve is S = 1/(23,400/(p³ + 150p) + 1), to within 0.0055 everywhere. Burchert and others, 2025: in cyclists’ leg blood the pressure fell to about 21 mmHg at hard work.",
+            "why": "Checks the steep part of the curve, where the muscle lies. By hand: 11,000/34,400 = 31.98 %; the page finds 31.65 %, 1.0 % less. Allowed again are ±0.0055, here 1.7 %."
+          },
+          "given": {
+            "title": "At rest a litre hands over about 46 ml",
+            "setting": "Blood at sea level, calm breathing; in the tissue 40 mmHg and pH 7.4.",
+            "reads": "Severinghaus, 1979: the standard curve is S = 1/(23,400/(p³ + 150p) + 1), to within 0.0055 everywhere. Wikipedia: a gram of haemoglobin binds 1.34 ml of oxygen. Collins and others: 15 g in 100 ml of blood are normal; fully loaded it carries about 20 ml.",
+            "why": "Checks the number the page is about: 201·(0.9799 − 0.7495) = 46.3 ml. With Hill the page finds 45.2 ml, 2.4 % less. Allowed are ±0.0055 at both ends, 4.8 % together.",
+            "step": "No source states the difference. It is a litre’s load, 150 g times 1.34 ml, times the difference of the two shares: in the lung at 104.05 mmHg, in the tissue at 40."
+          },
+          "summit": {
+            "title": "35 mmHg in the lung on Everest",
+            "setting": "Blood at 8848 m, 5.3 times as much breath as at rest, so that 7.5 mmHg of carbon dioxide are left; in the tissue 20 mmHg.",
+            "reads": "West and others, 1983: on the summit they measured 7.5 mmHg of carbon dioxide in the lung’s air; with an exchange ratio of 0.85 this gave 35 mmHg of oxygen. The air’s pressure is from West’s formula of 1996.",
+            "why": "Checks the air’s pressure and the breathing together where people can only just live. The page finds 34.6 mmHg, 1.0 % less; 35 is printed, so half a last digit is allowed."
+          },
+          "acid": {
+            "title": "Acid blood: half full only at 33 mmHg",
+            "setting": "Blood at sea level, calm breathing; in the tissue 20 mmHg and pH 7.2.",
+            "reads": "Böning and others, 2023: the decimal logarithm of the pressure changes by −0.48 for each unit of pH. Severinghaus, 1979: at 26.6 mmHg the natural one changes by 1 − 2.2 = −1.2.",
+            "why": "Checks the shift by acid with a value the page does not use: 26.6·10^(0.48·0.2) = 33.2 mmHg. The page reckons with −1.2 and finds 33.8, 1.9 % more. Allowed are 2 %, which is how far apart the two statements lie."
+          },
+          "best": {
+            "title": "The best carrier for rest: 114 ml",
+            "setting": "A carrier with n = 2.7, half full at 64.5 mmHg, at sea level with calm breathing; in the tissue 40 mmHg and pH 7.4.",
+            "reads": "Wikipedia: Hill’s equation describes how much oxygen haemoglobin binds at which pressure; a gram binds 1.34 ml at most.",
+            "why": "Checks what the page hands over against the maximum worked by hand: 201·tanh(0.675·ln(104.05/40)) = 114.3 ml. Change p₅₀ a little and it becomes less. Exact but for rounding.",
+            "step": "The source does not state the maximum. S(p_L) − S(p_G) is largest when both pressures lie equally far from p₅₀ on a logarithmic axis, that is at p₅₀ = √(p_L·p_G). Then S(p_G) = 1 − S(p_L), and the difference becomes tanh(n/4·ln(p_L/p_G))."
+          }
+        }
+      },
+      "symbols": {
+        "oxygen_S": "share of the seats that are taken",
+        "oxygen_p": "oxygen pressure",
+        "oxygen_p50": "oxygen pressure at which half are taken",
+        "oxygen_n": "Hill coefficient: how much the seats help one another",
+        "oxygen_p50s": "the same in the tissue",
+        "oxygen_pH": "acidity in the tissue: the smaller, the more acid",
+        "oxygen_pL": "oxygen pressure in the lung",
+        "oxygen_p0": "air pressure",
+        "oxygen_dC": "oxygen a litre of blood hands over",
+        "oxygen_pG": "oxygen pressure in the tissue",
+        "oxygen_dCmax": "the most a litre could hand over",
+        "oxygen_pCO2": "carbon dioxide pressure in the lung",
+        "oxygen_R": "carbon dioxide breathed out for each oxygen taken in, 0.85"
+      }
+    }
+  }
+}

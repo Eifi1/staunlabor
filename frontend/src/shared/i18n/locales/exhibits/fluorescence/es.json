@@ -1,0 +1,199 @@
+{
+  "experiments": {
+    "fluorescence": {
+      "at": {
+        "room": "En una sala oscura cuelga una camisa blanca; a su lado hay un vaso de agua tónica y un billete impreso. Encima cuelga una lámpara de luz negra: su luz es ultravioleta y ningún ojo la ve. Aun así brillan la camisa, la bebida y la impresión.",
+        "play": "Cambie el color de la lámpara y observe qué se ilumina y qué queda oscuro. Cada cosa tiene su propio color, sea cual sea la lámpara que la hace brillar.",
+        "dyes": "La camisa lleva un blanqueador óptico; el agua tónica, quinina. El billete es inventado; está impreso con dos colorantes que pueden encontrarse en rotuladores fluorescentes amarillos y rosas."
+      },
+      "view_scene": "Una sala oscura con una lámpara y, debajo, una camisa, un vaso de agua tónica y un billete con impresión amarilla y rosa",
+      "view_spectrum": "Dos curvas según la longitud de onda: qué luz absorbe el colorante y cuál emite, y además la lámpara",
+      "view_levels": "La energía de un cuanto de la lámpara como flecha hacia arriba, los escalones del calor y la luz emitida como flecha hacia abajo",
+      "view_shirt": "Cuánta luz devuelve la camisa de día según la longitud de onda, sin blanqueador, con poco y con más",
+      "scene": {
+        "lamp": "Lámpara: {{nm}} nm",
+        "unseen": "ultravioleta, invisible",
+        "shirt": "Camisa",
+        "tonic": "Tónica",
+        "yellow": "Amarillo",
+        "pink": "Rosa"
+      },
+      "chart": {
+        "lamp": "Lámpara",
+        "axis": "Longitud de onda en nm",
+        "takes": "absorbe esta luz",
+        "sends": "emite esta luz",
+        "caption": "Dos mediciones del mismo colorante, cada una llevada a la misma altura. Si la lámpara cae en la zona gris, el colorante brilla. Su propio color queda a la derecha, más hacia el rojo. El gris de la franja inferior es el ultravioleta."
+      },
+      "levels": {
+        "axis": "Energía en eV",
+        "lamp": "lámpara",
+        "own": "luz propia",
+        "warmth": "calor {{ev}}",
+        "passes": "apenas se absorbe",
+        "caption": "El camino de un cuanto: sube con la energía de la lámpara, baja un poco en pequeños escalones, que se vuelven calor, y sale como luz con el resto. Los escalones son solo una indicación; una parte corresponde en realidad al extremo inferior."
+      },
+      "play": {
+        "title": "Una lámpara, cuatro colorantes",
+        "hint": "Elija una cosa y una lámpara, mueva el control o deje que la lámpara recorra todos los colores. ¿Puede la luz verde hacer brillar la camisa?",
+        "thing": "Se observa",
+        "things": {
+          "shirt": "Camisa",
+          "tonic": "Agua tónica",
+          "yellow": "Amarillo del billete",
+          "pink": "Rosa del billete"
+        },
+        "lamp": "Lámpara",
+        "lamps": {
+          "nm365": "Luz negra",
+          "nm450": "Azul",
+          "nm532": "Verde",
+          "nm630": "Roja"
+        },
+        "wavelength": "Longitud de onda de la lámpara",
+        "wavelength_hint": "Por debajo de unos 380 nm el ojo ya no ve casi nada. Las marcas son las cuatro lámparas de arriba.",
+        "caption": "Dibujado como a través de un filtro que retiene la luz de la lámpara: solo se ve claro lo que brilla por sí mismo. Cuánto brilla sigue el cálculo; los colores en la pantalla son aproximados. Lo que ha elegido está subrayado.",
+        "taken": "Absorbido de la luz de la lámpara",
+        "back": "De 100 cuantos de luz vuelven",
+        "lamp_quantum": "Un cuanto de la lámpara",
+        "own_quantum": "Un cuanto de la luz propia, en promedio",
+        "peak": "Su brillo es máximo en",
+        "heat": "De la energía absorbida se vuelve calor",
+        "dark_note": "aquí no brilla",
+        "colours": {
+          "shirt": "azul",
+          "tonic": "azul",
+          "yellow": "verde amarillenta",
+          "pink": "amarilla"
+        },
+        "status": {
+          "dark": "{{name}}: la luz de {{nm}} nm apenas se absorbe, solo un {{taken}} %. Queda a oscuras.",
+          "glows": "{{name}}: de 100 cuantos de la lámpara vuelven {{back}} como luz {{colour}}.",
+          "poorer": "Cada uno tiene en promedio {{loss}} eV menos de energía que uno de la lámpara; el resto calienta el colorante.",
+          "even": "En promedio tienen casi tanta energía como los de la lámpara.",
+          "bluer": "De cada 100 emitidos, {{share}} son más azules que la lámpara: lo que les faltaba lo puso el calor del colorante."
+        }
+      },
+      "model": {
+        "intro": "La luz llega en porciones sueltas, los cuantos. Cuánta energía tiene una porción depende solo del color. Energías tan pequeñas se cuentan en electronvoltios (eV): lo que gana un electrón al atravesar un voltio.",
+        "quantum": "Cuanto más corta es la longitud de onda, más energía tiene un cuanto. Uno azul tiene más que uno rojo, y uno ultravioleta aún más.",
+        "way": "Cuando una molécula del colorante absorbe un cuanto, su energía eleva un electrón. La molécula queda temblando y cede enseguida ese temblor a su entorno en forma de calor. Solo entonces vuelve a caer el electrón, y lo que queda sale como un nuevo cuanto de luz. Esto se llama fluorescencia, y la distancia entre los dos colores, desplazamiento de Stokes.",
+        "loss": "A la izquierda, lo que pierde un cuanto en promedio. A la derecha, la parte de la energía absorbida que queda como calor: cuentan también los cuantos absorbidos por los que no vuelve ninguno.",
+        "numbers": "El agua tónica bajo la luz negra de 365 nm: un cuanto de la lámpara tiene 3,40 eV; uno del brillo azul, 2,66 eV en promedio. Entre ambos hay 0,73 eV. Como además solo vuelven 55 de cada 100 cuantos absorbidos, el 57 % de la energía se vuelve calor.",
+        "taken": "Cuánta luz se absorbe sigue la ley de Beer y Lambert. Por cada cuanto absorbido vuelve uno como máximo: 0,546 en el agua tónica, 0,97 en el amarillo.",
+        "same": "Casi siempre la luz sale solo cuando la molécula ha llegado al escalón excitado más bajo. Cómo llegó hasta allí ya no importa: la lámpara decide si una cosa brilla y cuánto, pero no de qué color. Es la regla de Michael Kasha, de 1950. Tiene excepciones, por ejemplo el azuleno.",
+        "bluer": "La luz es más roja solo en promedio. Una molécula que ya temblaba antes puede añadir ese calor. Se nota cuando la lámpara toca el borde de lo que absorbe un colorante: bajo 575 nm, el rosa del billete emite en este modelo 53 de cada 100 cuantos más azules que la lámpara, y en promedio ambos son casi iguales. Hay pigmentos especiales que incluso convierten el infrarrojo invisible en luz visible; aquí no se calculan.",
+        "lasts": "Cuando la lámpara se apaga, el brillo termina al instante. Los colorantes habituales tardan de 0,5 a 20 milmillonésimas de segundo; en ese tiempo la luz recorre de 15 cm a 6 m. En cambio, las estrellas luminosas del techo de un dormitorio siguen brillando minutos u horas: allí la energía queda atrapada en defectos de un cristal. Eso se llama fosforescencia.",
+        "banknote": "Los billetes de verdad aprovechan tanto el brillo como la oscuridad. Su papel no lleva blanqueador y queda oscuro bajo la luz negra, mientras que el papel corriente a menudo se ilumina de azul. En muchos países llevan impresos signos que solo aparecen bajo la luz negra.",
+        "history": "En 1852 George Gabriel Stokes describió cómo la fluorita y muchas otras sustancias convierten la luz invisible en visible. Por la fluorita, en inglés fluor-spar, lo llamó fluorescencia.",
+        "photoeffect": "Que lo que cuenta es el color y no la intensidad de la luz lo muestra también esta página:",
+        "quantumdot": "Aquí no decide la sustancia el color del brillo, sino el tamaño de sus granos:",
+        "glowstick": "Y aquí la energía no viene de una lámpara, sino de la química:"
+      },
+      "computed": {
+        "spectra": "Lo que cada colorante absorbe y emite está medido, no calculado: los espectros proceden de la colección PhotochemCAD, se tomaron en 1995 y aquí se promedian cada 5 nm. La camisa representa la cumarina 1, que se usa como blanqueador de tejidos y en detergentes; el agua tónica, el sulfato de quinina en ácido sulfúrico diluido; el amarillo, la fluoresceína, y el rosa, la rodamina B, ambas en alcohol.",
+        "mean": "La energía media de un cuanto emitido: el promedio de todos los colores del brillo, contando cada uno tantas veces como aparece.",
+        "day": "Para la camisa de día, la página toma la luz normalizada D65 de la Comisión Internacional de la Iluminación (CIE), de 300 a 700 nm.",
+        "shirt": "A la izquierda, la luz que la tela devuelve, en la medida en que el blanqueador no la absorbe. A la derecha, su brillo propio: todos los cuantos absorbidos juntos, repartidos según los colores del brillo y comparados con la luz del día que llega allí.",
+        "assumed": "Dos valores son elegidos. En la sala oscura cada cosa lleva tanto colorante que, en su mejor color, solo pasa una milésima de la luz. Y «brilla» quiere decir que se absorbe al menos el 5 % de la luz de la lámpara.",
+        "left_out": "No se calcula que un colorante vuelve a absorber parte de su propia luz y así brilla aún algo más rojo, que en la tela, en la tinta o en la bebida brilla de forma algo distinta que en estas soluciones, ni que se decolora con el tiempo. En la camisa, además, no se pierde brillo dentro de la tela: el valor queda más bien alto."
+      },
+      "sweet": {
+        "trick": "Algunas cosas brillan bajo la luz negra porque un colorante que contienen absorbe la luz invisible y devuelve parte de la energía como luz visible. Otra parte se queda como calor, y por eso la luz nueva es en promedio más roja: el ultravioleta se vuelve azul; el azul, verde; el verde, amarillo. Con estos colorantes no funciona al revés: la luz verde no hace brillar ni la camisa ni el agua tónica.",
+        "shirt": "También en la luz del día hay ultravioleta. En el modelo, una camisa blanca sin blanqueador devuelve el 89 % de la luz, en todos los colores. Si el blanqueador absorbe la mitad de la luz en su mejor color, en el azul de 435 nm vuelve ya el 101 %, y con nueve décimas partes, el 115 %: más azul del que cae allí sobre la camisa.",
+        "caption": "Cuántos cuantos salen de la camisa, en comparación con los que caen sobre ella a la misma longitud de onda, en este modelo. «Poco» absorbe en su mejor color la mitad de la luz; «más», nueve décimas partes. A la izquierda falta el violeta que absorbe el blanqueador.",
+        "real": "Un estudio de 2026 midió también más del 100 % entre unos 400 y 450 nm, en algodón blanqueado con otros dos blanqueadores ópticos. El azul añadido compensa el tono amarillento que de otro modo tiene la tela lavada.",
+        "limits": "No es luz salida de la nada. Si se cuenta el ultravioleta, salen de la camisa menos cuantos de los que caen sobre ella. Y solo supera al blanco en el azul: la claridad que el ojo percibe en el conjunto de los colores sube en el modelo apenas del 89 al 91 %."
+      },
+      "symbols": {
+        "E": "energía de un cuanto de luz",
+        "h": "constante de Planck, 6,626·10⁻³⁴ J·s",
+        "c": "velocidad de la luz, 299 792 458 m/s",
+        "lambda": "longitud de onda de la luz",
+        "dE": "energía que pierde un cuanto en promedio",
+        "EL": "energía de un cuanto de la lámpara",
+        "Ebar": "energía media de un cuanto emitido",
+        "W": "parte de la energía absorbida que se vuelve calor",
+        "Phi": "rendimiento cuántico: cuantos emitidos por cuanto absorbido",
+        "S": "parte de la luz que se absorbe",
+        "A": "absorbancia: con qué fuerza absorbe el colorante este color",
+        "n": "cuantos emitidos por cuanto de la lámpara",
+        "ek": "frecuencia con que aparece el color número k en la luz propia",
+        "lambdak": "longitud de onda del color número k",
+        "Fk": "luz del color k que sale de la camisa, en relación con la que cae",
+        "R": "parte que devuelve la tela blanca, 0,888",
+        "Sk": "parte que absorbe el blanqueador en el color k",
+        "Nk": "cuantos de la luz del día en el color k"
+      },
+      "shirt": {
+        "up": "Luz que vuelve en %",
+        "along": "Longitud de onda en nm",
+        "falls": "tanta como cae sobre ella",
+        "none": "sin: {{peak}} %",
+        "some": "poco: {{peak}} %",
+        "more": "más: {{peak}} %"
+      }
+    },
+    "checks": {
+      "cases": {
+        "fluorescence": {
+          "black_light": {
+            "title": "Un cuanto de luz negra: 3,397 eV",
+            "setting": "El agua tónica bajo 365 nm.",
+            "reads": "Wikipedia: el máximo que suele citarse para las lámparas de luz negra es 365 nm.",
+            "why": "Comprueba la energía de la que parte la página. Exacto salvo redondeos.",
+            "step": "6,62607·10⁻³⁴ J·s · 299 792 458 m/s / 365·10⁻⁹ m = 5,442·10⁻¹⁹ J, dividido por 1,602177·10⁻¹⁹ J por eV."
+          },
+          "tonic_blue": {
+            "title": "El agua tónica brilla en azul, hacia 460 nm",
+            "setting": "El agua tónica bajo 350 nm.",
+            "reads": "Wikipedia: la quinina absorbe más hacia 350 nm y brilla más hacia 460 nm.",
+            "why": "Comprueba el color con otra fuente que el espectro de la página. Este tiene su máximo en 450 nm, un 2 % menos; se admite un 3 %, porque «hacia 460» está redondeado."
+          },
+          "shirt_blue": {
+            "title": "Los blanqueadores brillan entre 420 y 470 nm",
+            "setting": "La camisa bajo 355 nm.",
+            "reads": "Wikipedia: los blanqueadores ópticos suelen absorber luz de 340 a 370 nm y emiten típicamente luz de 420 a 470 nm.",
+            "why": "Comprueba si el colorante de la camisa es un blanqueador típico. Se compara con el centro del intervalo, 445 nm; se admite la mitad de su anchura."
+          },
+          "pink_quantum": {
+            "title": "El cuanto medio del rosa: 2,136 eV",
+            "setting": "El rosa del billete bajo 532 nm.",
+            "reads": "PhotochemCAD: el brillo de la rodamina B en alcohol, 561 lecturas de 520 a 800 nm.",
+            "why": "Comprueba si promediar cada 5 nm falsea algo. La página obtiene 2,139 eV; se admite un 0,5 %, porque deja fuera el rojo más extremo.",
+            "step": "Cada una de las 561 lecturas por h·c/λ en su longitud de onda, todo sumado y dividido por la suma de las lecturas: 2,1357 eV."
+          },
+          "yellow_best": {
+            "title": "El amarillo en su mejor color: 97 de 100",
+            "setting": "El amarillo del billete bajo 500 nm.",
+            "reads": "PhotochemCAD: la fluoresceína absorbe más a 500 nm, y por cada cuanto absorbido vuelven 0,97. Wikipedia: la absorbancia es el logaritmo negativo de la parte que no se absorbe.",
+            "why": "Comprueba cómo une la página la absorción y el brillo. Exacto salvo redondeos.",
+            "step": "En el mejor color la página toma una absorbancia de 3: 1 − 10⁻³ = 0,999, por 0,97 da 0,969."
+          },
+          "cotton": {
+            "title": "Más azul del que cae: de 400 a 450 nm",
+            "setting": "La camisa; se comprueba la curva con más blanqueador del apartado «El truco».",
+            "reads": "Un estudio de 2026 en Scientific Reports: el algodón con dos blanqueadores devolvió más del 100 % entre unos 400 y 450 nm.",
+            "why": "Comprueba dónde devuelve más la camisa: en la página, a 435 nm. Se compara con el centro del intervalo medido, 425 nm; se admite la mitad de su anchura."
+          }
+        }
+      },
+      "symbols": {
+        "fluorescence_E": "energía de un cuanto de luz",
+        "fluorescence_h": "constante de Planck, 6,626·10⁻³⁴ J·s",
+        "fluorescence_c": "velocidad de la luz, 299 792 458 m/s",
+        "fluorescence_lambda": "longitud de onda de la luz",
+        "fluorescence_top": "longitud de onda en la que el brillo es máximo",
+        "fluorescence_e": "cuántos cuantos se emiten en la longitud de onda λ",
+        "fluorescence_Ebar": "energía media de un cuanto emitido",
+        "fluorescence_Nk": "lectura número k: cuantos contados",
+        "fluorescence_lambdak": "longitud de onda de la lectura número k",
+        "fluorescence_n": "cuantos emitidos por cuanto de la lámpara",
+        "fluorescence_Phi": "rendimiento cuántico: cuantos emitidos por cuanto absorbido",
+        "fluorescence_A": "absorbancia: con qué fuerza absorbe el colorante este color",
+        "fluorescence_topF": "longitud de onda en la que la camisa devuelve más",
+        "fluorescence_F": "luz que sale de la camisa, en relación con la que cae"
+      }
+    }
+  }
+}

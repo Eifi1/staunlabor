@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "samegrey": {
+      "at": {
+        "patches": "Dos cuadros grises, uno sobre fondo oscuro y otro sobre fondo claro. Sobre el fondo claro el cuadro suele parecer más oscuro. Tape todo lo que los rodea: los dos tienen exactamente el mismo gris.",
+        "match": "¿Cuánta diferencia hay para usted? Ajuste el cuadro derecho hasta que los dos parezcan iguales. Solo entonces dice la página qué había a la izquierda. Su ajuste se queda en la página; no se guarda ni se envía nada.",
+        "history": "Goethe escribió en 1810 que el gris parece mucho más claro sobre negro que sobre blanco. En 1979 Michael White describió trozos grises en franjas blancas y negras. También se ven distintos, pero no como quisiera la explicación sencilla."
+      },
+      "view_grounds": "Dos cuadros grises, el izquierdo sobre fondo oscuro, el derecho sobre fondo claro",
+      "view_stripes": "Dos cuadros grises entre franjas, el izquierdo en una oscura, el derecho en una clara",
+      "view_covered": "Una hoja lo tapa todo menos los dos cuadros y una tira que los une",
+      "view_ramp": "Todos los grises del negro al blanco, con los dos cuadros y el gris que el filtro pide a la derecha",
+      "ramp": {
+        "left": "izquierda {{n}}",
+        "right": "derecha {{n}}",
+        "filter": "el filtro pide {{n}} a la derecha",
+        "caption": "De 0, negro, a 255, blanco. La línea discontinua: así de claro tendría que ser el cuadro derecho para que el filtro sencillo juzgue iguales los dos."
+      },
+      "chart": {
+        "grounds": "dos fondos",
+        "stripes": "franjas",
+        "shift": "pide a la derecha, grados de claridad de más",
+        "spread": "anchura del entorno en anchos de cuadro",
+        "caption": "Lo que pide a la derecha el filtro de los valores iniciales, según la anchura de su entorno. Por encima de cero: más claro a la derecha, como lo ve la mayoría. Por debajo: más oscuro, es decir, al revés."
+      },
+      "play": {
+        "title": "¿Iguales o no?",
+        "hint": "Ve dos veces el mismo gris. En una nueva ronda hay a la izquierda un gris desconocido: iguale el derecho y pulse «Listo».",
+        "round": "Nueva ronda",
+        "match": "Listo",
+        "cover": "Tapar",
+        "uncover": "Destapar",
+        "equal": "Igualar",
+        "scene": "Los cuadros están",
+        "scene_grounds": "sobre dos fondos",
+        "scene_stripes": "entre franjas",
+        "caption_grounds": "Detrás de los cuadros solo está el fondo, oscuro y claro. Nada se mueve, y en los cuadros mismos no hay nada distinto mientras los números sean iguales.",
+        "caption_stripes": "El cuadro izquierdo es un trozo de franja oscura, el derecho un trozo de franja clara. A ambos lados de cada uno hay franjas de la otra clase.",
+        "right": "Cuadro derecho",
+        "right_hint": "El valor de gris tal como la página lo envía a la pantalla: 0 es negro, 255 blanco.",
+        "dark": "Fondo oscuro",
+        "light": "Fondo claro",
+        "height": "Altura de los cuadros",
+        "height_hint": "En anchos de franja. Solo cuenta entre las franjas.",
+        "weight": "Peso del entorno",
+        "weight_hint": "Cuánto cuenta el entorno en el filtro, comparado con el centro. Un 9,2 % da la diferencia que Gilchrist midió con papel gris en 1988.",
+        "spread": "Anchura del entorno",
+        "spread_hint": "En anchos de cuadro: hasta dónde mira aún el filtro alrededor del centro. El valor inicial 1 es un supuesto.",
+        "left_tile": "Izquierda",
+        "right_tile": "Derecha",
+        "difference_tile": "Diferencia",
+        "difference_note": "grados de claridad, derecha menos izquierda; 0 es negro, 100 blanco",
+        "filter_tile": "El filtro pide a la derecha",
+        "filter_lighter": "{{d}} grados más claro que el izquierdo",
+        "filter_darker": "{{d}} grados más oscuro que el izquierdo",
+        "filter_none": "lo mismo que a la izquierda",
+        "beyond": "no existe, más allá del negro o del blanco",
+        "later": "solo después de la ronda",
+        "status": {
+          "matching": "A la izquierda hay un gris que aún no conoce. Mueva el derecho hasta que los dos parezcan iguales y pulse «Listo».",
+          "open_same": "Los dos cuadros tienen el valor de gris {{left}}. A la mayoría le parece más claro el izquierdo.",
+          "open_lighter": "Izquierda {{left}}, derecha {{right}}: el derecho es {{d}} grados más claro.",
+          "open_darker": "Izquierda {{left}}, derecha {{right}}: el derecho es {{d}} grados más oscuro.",
+          "covered_same": "Todo alrededor está tapado. Los dos cuadros tienen el valor de gris {{left}}, y la tira entre ellos no tiene costura.",
+          "covered_lighter": "Todo alrededor está tapado: izquierda {{left}}, derecha {{right}}, {{d}} grados más claro. En medio de la tira hay un borde.",
+          "covered_darker": "Todo alrededor está tapado: izquierda {{left}}, derecha {{right}}, {{d}} grados más oscuro. En medio de la tira hay un borde.",
+          "judged_same": "Exacto: los dos {{left}}. Esta vez el entorno no le ha engañado.",
+          "judged_lighter": "A la izquierda había {{left}}, usted puso {{right}} a la derecha. Hicieron falta {{d}} grados más de claridad para que le parecieran iguales.",
+          "judged_darker": "A la izquierda había {{left}}, usted puso {{right}} a la derecha. Hicieron falta {{d}} grados menos de claridad para que le parecieran iguales.",
+          "weight": "El filtro sencillo llegaría a eso con un entorno que cuenta un {{w}} % del centro.",
+          "no_weight": "El filtro sencillo no llega a esta diferencia con ningún peso de su entorno."
+        }
+      },
+      "model": {
+        "intro": "La explicación sencilla: el ojo no comunica la luz misma, sino cómo se compara con lo que la rodea. Una célula cuenta la luz en un centro pequeño y le resta una parte de lo que hay alrededor. Sobre fondo claro se resta más, y el mismo gris llega más oscuro. La página hace de ello un modelo con un único filtro redondo.",
+        "filter": "La respuesta de la célula: la claridad en el centro del cuadro menos una parte de la claridad media del entorno. Lo que está más lejos cuenta menos en la media, según una curva de campana.",
+        "grounds": "El entorno sobre un fondo: una parte es todavía el propio cuadro, el resto es el fondo. Cuanto más ancho el entorno, menos pesa el cuadro.",
+        "match": "Así de más claro tiene que ser el cuadro derecho para que la célula responda igual a los dos. El signo está en k: I para los dos fondos, II para las franjas.",
+        "numbers": "Con los valores iniciales el filtro pide sobre los dos fondos 6,4 grados más a la derecha, 144 en vez de 128. Entre las franjas pide 1,9 grados menos, 123 en vez de 128.",
+        "flanks": "Por qué se invierte entre las franjas: arriba y abajo el cuadro toca su propia clase de franja, a los lados la otra. Si el cuadro es al menos tan alto como ancho, en el modelo siempre cuentan más los lados. El cuadro izquierdo queda entonces sobre todo junto a lo claro, y el filtro lo toma por el más oscuro.",
+        "weight": "El peso del 9,2 % no se midió en una célula: se eligió para que los valores iniciales den una diferencia medida. En 1988 Alan Gilchrist mostró a 39 estudiantes cuadrados grises iguales sobre negro y sobre blanco. De media sus juicios distaban 0,64 unidades Munsell, es decir, 6,4 grados. Sus fondos y cuadros no eran los de aquí.",
+        "fails": "Dónde falla el modelo: la gente suele ver más claro el cuadro de la franja oscura, el filtro lo toma por más oscuro. Y cuando los dos cuadros eran más claros que los dos fondos, los observadores de Gilchrist no hallaron de media ninguna diferencia; el filtro la tiene también ahí. Los modelos con muchos filtros de distintos tamaños y direcciones, equilibrados entre sí, pueden con las franjas de White."
+      },
+      "symbols": {
+        "E": "respuesta de la célula",
+        "g": "claridad del cuadro, de 0 a 100",
+        "w": "peso del entorno, de 0 a 1",
+        "M": "claridad media en el entorno",
+        "P": "parte del entorno que es el propio cuadro",
+        "U": "claridad del fondo",
+        "s": "anchura de la curva de campana",
+        "widths": "anchos de cuadro",
+        "erf": "función error: parte de una curva de campana hasta un límite",
+        "D": "cuánto más claro tiene que ser el cuadro derecho",
+        "ULD": "claridad del fondo o de la franja clara y de la oscura",
+        "k": "hacia dónde y con qué fuerza empuja lo que rodea, sobre fondos y entre franjas",
+        "A": "parte de las franjas de la propia clase en el entorno, con el cuadro incluido",
+        "ends": "franjas propias, sin el cuadro",
+        "sides": "franjas de la otra clase",
+        "Y": "luz comparada con la del blanco",
+        "n": "valor de gris, de 0 a 255"
+      },
+      "computed": {
+        "system": "Aquí no se mueve nada, así que no hay ecuación en el tiempo que resolver. Primero cada valor de gris se convierte en una claridad, que para el ojo sube de forma más o menos uniforme.",
+        "lightness": "Del valor de gris a la luz lleva la curva acordada para las pantallas (sRGB); de la luz a la claridad, la fórmula de la Comisión Internacional de Iluminación. Cerca del negro, tramos rectos sustituyen a las potencias. 128 da solo el 22 % de la luz del blanco, pero la claridad 53,6.",
+        "solved": "Cuadros, fondos y franjas son rectángulos. La parte de una curva de campana sobre un rectángulo es el producto de dos funciones error, por eso hay una fórmula cerrada para todo. En el cálculo los fondos y las franjas siguen sin fin.",
+        "left_out": "No se incluye: que el ojo tiene muchos filtros de distintos tamaños; lo que el cerebro hace con sombras, capas y cosas que van juntas; adónde mira usted en ese momento. Números iguales significan luz igual solo si la pantalla es igual de clara en todas partes. Vistas de lado, algunas no lo son."
+      },
+      "sweet": {
+        "trick": "El truco: el ojo no es un fotómetro, compara. Si en el modelo el entorno contara tanto como el centro, solo quedaría la diferencia con el fondo: un cuadro sobre el fondo claro tendría que ser más claro en toda la distancia entre los fondos, 80 grados. Medidos, son unos 6. Según este modelo vemos, pues, mucho de la luz misma y un poco de la comparación.",
+        "stripes": "Entre las franjas eso no basta. Allí el cuadro izquierdo está entre franjas claras y, según esta explicación, debería parecer más oscuro. La mayoría lo ve más claro. Mientras el cuadro sea al menos tan alto como ancho, el filtro redondo apunta aquí en la dirección equivocada con cualquier anchura de su entorno. Qué falta se discute: filtros con dirección, o un cerebro que ordena qué franja va con qué cuadro."
+      }
+    },
+    "checks": {
+      "cases": {
+        "samegrey": {
+          "middle": {
+            "title": "Gris medio: claridad 50",
+            "setting": "Los dos cuadros en 119, lo demás con los valores iniciales.",
+            "reads": "Una cartulina que devuelve (33/58)³ de la luz, un 18 % aproximadamente, tiene la claridad 50. El valor de gris más cercano es 119.",
+            "why": "Comprueba el camino del valor de gris por la luz hasta la claridad. La página da 50,03, porque los valores de gris son números enteros."
+          },
+          "gilchrist": {
+            "title": "Gilchrist 1988: 6,4 grados",
+            "setting": "Los valores iniciales de la página.",
+            "reads": "0,64 unidades Munsell entre cuadrados grises iguales sobre negro y sobre blanco; una unidad son diez grados.",
+            "why": "Comprueba que el peso del entorno da de verdad esta medida. El peso se eligió para ello; no es una prueba del filtro."
+          },
+          "grounds": {
+            "title": "Dos fondos, entorno estrecho: 4,12 grados",
+            "setting": "Anchura del entorno 0,5, lo demás con los valores iniciales.",
+            "reads": "El cuadro llega exactamente a una desviación típica a cada lado. Hasta ahí está el 68,27 % de una curva de campana.",
+            "why": "Comprueba con la regla conocida la parte del cuadro en su propio entorno.",
+            "step": "P = 0,6827² = 0,466. Los dos cuadros deben recibir la misma respuesta: g + D − w(P(g + D) + (1 − P)·95,5) = g − w(P·g + (1 − P)·15,2), y se despeja D."
+          },
+          "stripes": {
+            "title": "Franjas: 2,2 grados en sentido contrario",
+            "setting": "Entre franjas, anchura del entorno 0,5, lo demás con los valores iniciales.",
+            "reads": "Las siguientes franjas de la propia clase empiezan solo a tres desviaciones típicas. Casi todo lo que cuenta son el cuadro y sus lados.",
+            "why": "Comprueba que el filtro sencillo juzga al revés las franjas de White, como hallaron Yu, Yamauchi y Choe.",
+            "step": "A lo ancho, el cuadro queda dentro de una desviación típica; a lo alto, dentro de dos: P = 0,6827 · 0,9545. Franjas propias: A = 0,6827 + (1 − 0,9973). Así, 2A − 1 − P = −0,281."
+          },
+          "whole": {
+            "title": "Peso completo: solo cuenta la diferencia",
+            "setting": "Peso del entorno 100 %, fondos 110 y 150, lo demás con los valores iniciales.",
+            "reads": "Si el entorno cuenta tanto como el centro, un gris uniforme da cero. La respuesta es entonces un múltiplo de cuadro menos fondo.",
+            "why": "Comprueba el caso límite en que el ojo solo compara. El cuadro derecho tiene que ser entonces más claro en toda la distancia entre los fondos, con cualquier anchura del entorno.",
+            "step": "Con w = 1 queda E = (1 − P)(g − U). La misma respuesta significa el mismo g − U, así que D es la distancia entre los dos fondos."
+          }
+        }
+      },
+      "symbols": {
+        "samegrey_L": "claridad",
+        "samegrey_V": "diferencia en unidades Munsell",
+        "samegrey_D": "cuánto más claro tiene que ser el cuadro derecho",
+        "samegrey_w": "peso del entorno",
+        "samegrey_P": "parte del cuadro en el entorno",
+        "samegrey_dU": "distancia entre los fondos, 80,3 grados",
+        "samegrey_A": "parte de las franjas propias, con el cuadro incluido",
+        "samegrey_UL": "claridad del fondo claro",
+        "samegrey_UD": "claridad del fondo oscuro"
+      }
+    }
+  }
+}

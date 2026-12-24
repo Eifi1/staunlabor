@@ -1,0 +1,142 @@
+{
+  "experiments": {
+    "moire": {
+      "at": {
+        "sheets": "Deux feuilles transparentes, chacune imprimée de fines lignes noires espacées d’un millimètre, sont posées l’une sur l’autre sur une table lumineuse.",
+        "turn": "Tournez celle du dessus de quelques degrés : de larges bandes sombres apparaissent, larges de nombreuses lignes, presque en travers des lignes. Tournez un peu plus : elles se resserrent et pivotent.",
+        "slide": "Faites glisser la feuille du dessus d’un cheveu : les bandes la traversent, bien plus loin que la feuille ne s’est déplacée."
+      },
+      "view": "Les deux feuilles lignées sur la table lumineuse : celle du dessous carrée, celle du dessus un disque avec un bouton et une poignée",
+      "play": {
+        "title": "Deux feuilles lignées",
+        "hint": "Tournez la feuille du dessus par son bouton orange, faites-la glisser par la poignée en son milieu, ou utilisez les curseurs. Un interrupteur marque où les bandes sombres devraient se trouver.",
+        "angle": "Rotation de la feuille du dessus",
+        "angle_hint": "Dans le sens inverse des aiguilles d’une montre, par rapport aux lignes de la feuille du dessous.",
+        "slide": "Glissement en travers de ses lignes",
+        "slide_hint": "À quelle distance le milieu de la feuille du dessus se trouve de celui de la feuille du dessous, en travers de ses propres lignes.",
+        "caption": "La feuille du dessous remplit le carré, celle du dessus est le disque. Seules les lignes sont dessinées ; les larges bandes, c’est votre œil qui les en tire. Les lignes fines peuvent scintiller un peu : les pixels de votre écran forment eux aussi une grille.",
+        "predicted": "Marquer les bandes sombres calculées",
+        "predicted_hint": "Des tirets là où la formule place le milieu de chaque bande sombre.",
+        "back": "Feuille du dessus au milieu",
+        "status_bands": "Bandes sombres, espacées de {{spacing}} mm.",
+        "status_none": "Pas de bandes : les lignes se superposent partout de la même façon.",
+        "narrow": "Ces bandes sont à peine plus larges que les lignes, moins de trois espacements de lignes : l’œil ne voit pas de larges bandes, et l’image vue de loin ne vaut plus.",
+        "speedup": "Faites glisser la feuille du dessus d’une de ses lignes, {{line}} mm, et chaque bande avance d’une bande entière, {{spacing}} mm : {{speedup}} fois plus loin."
+      },
+      "figures": {
+        "spacing": "Espacement des bandes",
+        "angle": "Bandes par rapport aux lignes",
+        "speedup": "Les bandes vont plus loin, d’un facteur"
+      },
+      "change": {
+        "title": "Changer les feuilles",
+        "hint": "Imprimez les lignes de l’une ou de l’autre feuille plus serrées ou plus espacées.",
+        "bottom": "Espacement des lignes, feuille du dessous",
+        "bottom_hint": "Du milieu d’une ligne au milieu de la suivante.",
+        "top": "Espacement des lignes, feuille du dessus",
+        "top_hint": "Des espacements inégaux donnent des bandes même avec les feuilles parallèles."
+      },
+      "model": {
+        "intro": "En chaque endroit, l’œil voit comment les lignes des deux feuilles se superposent : ligne sur ligne, et les interstices laissent passer la lumière ; ligne sur interstice, et c’est sombre.",
+        "shift": "L’écart entre les lignes des deux feuilles en un endroit, compté en lignes. Là où δ est un nombre entier, les lignes sont sur les lignes : une bande claire. Là où c’est un demi, les lignes de chaque feuille couvrent les interstices de l’autre : une bande sombre.",
+        "light": "La lumière vue de loin, moyennée sur quelques lignes : la part d’un interstice qui se trouve sur un interstice. Les lignes de chaque feuille sont aussi larges que ses interstices : c’est donc la moitié de la lumière de la table dans une bande claire, et rien dans une sombre.",
+        "spacing": "D’une bande sombre à la suivante, δ change de un. Là où les feuilles sont presque pareilles, il change lentement, et les bandes sont très espacées.",
+        "special": "Deux cas particuliers : des feuilles pareilles, tournées de θ ; et des feuilles parallèles de deux espacements. Les bandes reviennent alors aussi souvent que diffèrent les lignes par mètre des deux feuilles : le battement des deux, comme deux diapasons battent |f₁ − f₂| fois par seconde.",
+        "speedup": "Faites glisser la feuille du dessus d’une de ses lignes, et δ augmente de un partout : chaque bande avance d’une bande entière. Les bandes vont D/a₂ fois plus loin que la feuille."
+      },
+      "symbols": {
+        "delta": "écart entre les lignes des deux feuilles, en lignes",
+        "x": "en travers des lignes de la feuille du dessous, depuis son milieu",
+        "xp": "en travers des lignes de la feuille du dessus, depuis son milieu",
+        "a1": "espacement des lignes de la feuille du dessous",
+        "a2": "espacement des lignes de la feuille du dessus",
+        "t": "lumière vue de loin, en part de celle de la table lumineuse",
+        "n": "le nombre entier le plus proche de δ",
+        "d": "d’une bande sombre à la suivante",
+        "theta": "rotation de la feuille du dessus",
+        "a": "espacement des lignes des deux feuilles",
+        "per_m": "lignes par mètre des deux feuilles",
+        "vb": "vitesse des bandes, en travers d’elles",
+        "vf": "vitesse de la feuille du dessus, en travers de ses lignes"
+      },
+      "sweet": {
+        "bands": "L’astuce : les bandes ne sont imprimées nulle part. Avec la feuille du dessus tournée de 5°, ses lignes ne s’écartent de celles du dessous d’une ligne entière que tous les 11,5 mm. C’est là que sont les bandes : 11,5 fois plus espacées que les lignes, à 87,5° d’elles, presque en travers.",
+        "beats": "Posez deux feuilles parallèles, l’une avec des lignes espacées de 1 mm, 1000 par mètre, l’autre de 1,25 mm, 800 par mètre. Les bandes reviennent 200 fois par mètre, tous les 5 mm : la différence. C’est le calcul de deux diapasons un peu désaccordés, qui battent |f₁ − f₂| fois par seconde – des battements dans l’espace.",
+        "speedup": "Et les bandes filent : faites glisser la feuille du dessus d’une ligne, 1 mm, et chaque bande avance d’une bande entière, 11,5 mm. Tournez-la de 5° à 6°, et les bandes se resserrent de 11,5 à 9,6 mm ; à 1°, elles sont espacées de 57,3 mm. Plus la différence entre les feuilles est petite, plus les bandes sont larges et plus elles filent vite – c’est ainsi que le moiré rend visibles les plus petites déformations."
+      },
+      "chart": {
+        "hint": "L’espacement des bandes en fonction de la rotation, pour vos deux feuilles ; votre rotation est marquée.",
+        "spacing": "Espacement des bandes",
+        "angle": "Rotation de la feuille du dessus",
+        "now": "maintenant"
+      },
+      "computed": {
+        "system": "Il n’y a ici aucune équation à résoudre, et rien ne se déroule dans le temps : la lumière en chaque endroit est une formule fermée de la position des deux feuilles. Où sont les bandes sombres, à quel espacement, sous quel angle et de combien elles se déplacent, la page le calcule dans votre navigateur, avec les mêmes formules que le moteur de calcul du site.",
+        "drawing": "Le dessin montre les lignes elles-mêmes, chacune aussi large que l’interstice à côté, celles de la feuille du dessus tournées et glissées comme vous les réglez. Aucune bande n’est dessinée : ce que vous voyez comme des bandes, c’est la moyenne que fait votre œil, comme à l’exposition. Les tirets sont ceux de la formule, posés par-dessus pour comparer.",
+        "check": "Les tests de la page estompent la lumière à travers les lignes des deux feuilles sur un millimètre, comme un œil à un pas de distance, et la trouvent à un millième près de la lumière vue de loin que donne la formule. Ils cherchent les endroits les plus sombres le long de lignes en travers des bandes et comparent leur espacement à la formule – pour des feuilles tournées, parallèles, pareilles et glissées.",
+        "left_out": "Laissé de côté : la moyenne de l’œil est supposée idéale. Là où les bandes ne sont pas beaucoup plus larges que les lignes, moins de trois espacements de lignes, il n’y a pas de larges bandes, et la page le dit. Les moirés d’ordre supérieur, où une ligne sur deux ou sur trois en rencontre une (espacements proches de 2:1 ou 3:2), ne sont pas dans la formule ; les curseurs gardent les espacements entre 0,8 et 1,25 mm, où ils restent faibles. Laissé de côté aussi : l’espace entre les feuilles, qui décale l’une par rapport à l’autre quand on regarde de biais ; une encre pas tout à fait noire et des feuilles pas tout à fait claires ; et la grille de pixels de votre écran, sur laquelle repose le dessin."
+      }
+    },
+    "checks": {
+      "cases": {
+        "moire": {
+          "rotated": {
+            "title": "Tournées : espacement et direction des bandes",
+            "setting": "L’exposition : deux feuilles à lignes espacées de 1 mm, celle du dessus tournée de 5° ; les bandes sombres le long d’une ligne en travers d’elles.",
+            "reads": "Deux motifs de même pas p, le second tourné de α : les lignes claires font α/2 avec la perpendiculaire aux lignes de chaque motif et sont espacées de D = (p/2)/sin(α/2).",
+            "why": "Vérifie à la fois l’espacement et la direction : les bandes sombres de la page sont cherchées le long de la ligne que la source trace en travers d’elles, et sont espacées de 11,463 mm. Des bandes tournées dans le mauvais sens paraîtraient plus larges le long d’elle."
+          },
+          "parallel": {
+            "title": "Feuilles parallèles de deux espacements",
+            "setting": "Deux feuilles parallèles, lignes espacées de 1 mm et de 1,05 mm ; les bandes sombres le long d’une ligne en travers des lignes.",
+            "reads": "Avec des pas p et p + δp, les lignes s’écartent de δp d’une ligne à la suivante ; d’une zone sombre à la suivante, il y a 2d = p²/δp + p.",
+            "why": "Vérifie que la page compte l’écart entre les lignes, non les lignes : 20 + 1 = 21 mm, là où la 21e ligne de la première feuille rencontre la 20e de la seconde."
+          },
+          "speedup": {
+            "title": "Glissée : les bandes filent",
+            "setting": "Comme ci-dessus ; la feuille du dessus glissée de 0,01 mm en travers de ses lignes, la bande sombre près du milieu avant et après.",
+            "reads": "Glissée d’une de ses lignes, la feuille du dessus redonne la même image : les bandes ont donc avancé d’une bande. Elles vont p_b/(p_b − p_r) fois plus vite, dans l’autre sens quand les lignes de la feuille du dessus sont les plus espacées.",
+            "why": "Vérifie la vitesse et le sens : la bande se déplace de 0,2 mm pendant que la feuille se déplace de 0,01 mm, 20 fois plus loin et dans l’autre sens : −20."
+          },
+          "inclined": {
+            "title": "Deux espacements, tournées",
+            "setting": "Des lignes espacées de 1 mm sous des lignes espacées de 1,1 mm, la feuille du dessus tournée de 10° ; les bandes sombres le long d’une ligne en travers d’elles.",
+            "reads": "Pour des lignes espacées de T_b et T_r aux inclinaisons α_b et α_r, les bandes vont sous α_m et sont espacées de T_m : la formule générale d’où viennent les deux cas ci-dessus.",
+            "why": "Vérifie le cas que les curseurs atteignent le plus souvent, deux espacements et une rotation à la fois : les bandes sont espacées de 5,279 mm, à 56,4° des lignes de la feuille du dessous."
+          },
+          "beat": {
+            "title": "Battements dans l’espace",
+            "setting": "Deux feuilles parallèles, lignes espacées de 1 mm et de 1,25 mm : 1000 et 800 lignes par mètre ; les bandes sombres comptées sur 10 cm.",
+            "reads": "Deux motifs sin(k₁x) et sin(k₂x) imprimés l’un sur l’autre donnent sin(Ax)·cos(Bx) avec B = (k₁ − k₂)/2. Deux sons de f₁ et f₂ battent f₁ − f₂ fois par seconde.",
+            "why": "Vérifie que les bandes sont les battements des lignes : 200 bandes sombres par mètre, une tous les 5 mm, la différence entre 1000 et 800.",
+            "step": "Dans la première source, la somme des deux motifs est sin(Ax) sous l’enveloppe cos(Bx). Comme le dit la seconde source des battements, l’enveloppe est perçue à deux fois sa fréquence : une bande tous les π/B = 2π/|k₁ − k₂| le long de x. Avec k = 2π/a, cela fait |1/a₁ − 1/a₂| bandes par mètre – le f₁ − f₂ de deux sons, avec des lignes par mètre au lieu de vibrations par seconde. Les lignes de la page sont noires et claires, non des ondes de gris ; leurs bandes sombres reviennent aussi souvent."
+          }
+        }
+      },
+      "symbols": {
+        "moire_D": "espacement des bandes",
+        "moire_p": "espacement des lignes d’un motif",
+        "moire_alpha": "angle dont le second motif est tourné",
+        "moire_2d": "d’une zone sombre à la suivante",
+        "moire_dp": "de combien les lignes du second motif sont plus espacées",
+        "moire_vm": "vitesse des bandes de moiré",
+        "moire_vr": "vitesse de la feuille révélatrice, celle du dessus",
+        "moire_pm": "espacement des bandes de moiré",
+        "moire_pb": "espacement des lignes de la feuille du dessous",
+        "moire_pr": "espacement des lignes de la feuille du dessus",
+        "moire_Tm": "espacement des bandes, en travers d’elles",
+        "moire_Tb": "espacement des lignes de la feuille du dessous, en travers de ses lignes",
+        "moire_Tr": "espacement des lignes de la feuille du dessus, en travers de ses lignes",
+        "moire_ab": "inclinaison des lignes de la feuille du dessous",
+        "moire_ar": "inclinaison des lignes de la feuille du dessus",
+        "moire_am": "inclinaison des bandes",
+        "moire_f3": "gris des deux motifs imprimés l’un sur l’autre",
+        "moire_k12": "la vitesse à laquelle le gris de chaque motif change (nombres d’onde)",
+        "moire_AB": "moyenne et demi-différence de k₁ et k₂",
+        "moire_x": "position le long des motifs",
+        "moire_f12": "fréquences des deux sons",
+        "moire_a12": "espacements des lignes des deux feuilles"
+      }
+    }
+  }
+}

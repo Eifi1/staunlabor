@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "spark": {
+      "at": {
+        "tube": "In un tubo di vetro due dischi di metallo si fronteggiano, a un centimetro l’uno dall’altro. Sono collegati a un alimentatore ad alta tensione, e il tubo a una pompa.",
+        "pump": "A pressione normale non succede nulla finché l’alimentatore non dà decine di migliaia di volt; allora una scintilla scocca con uno schiocco. Pompate via l’aria, e bastano alcune centinaia di volt: lo spazio si riempie di un tenue bagliore. Continuate a pompare, e la tensione necessaria risale, ripida; in un vuoto quasi perfetto lo spazio non si scarica più affatto.",
+        "question": "L’aria più sottile rende tutto più facile, quella ancora più sottile di nuovo più difficile. Perché?"
+      },
+      "view_scene": "Il tubo con i due dischi, l’alimentatore e la pompa",
+      "view_curve": "La tensione a cui lo spazio si scarica, in funzione della pressione",
+      "view_trick": "Liberi cammini e ionizzazioni attraverso lo spazio, in funzione di pressione per distanza",
+      "play": {
+        "title": "Pompare via l’aria",
+        "hint": "Avviate la pompa e guardate quando il gas si scarica alla tensione impostata. «Minimo» imposta la pressione a cui lo spazio si scarica più facilmente; «Far entrare l’aria» riempie di nuovo il tubo.",
+        "minimum": "Minimo",
+        "vent": "Far entrare l’aria",
+        "gas": "Gas nel tubo",
+        "gases": {
+          "air": "Aria",
+          "nitrogen": "Azoto",
+          "argon": "Argon",
+          "helium": "Elio",
+          "hydrogen": "Idrogeno",
+          "co2": "Anidride carbonica"
+        },
+        "supply": "Tensione dell’alimentatore",
+        "supply_hint": "La tensione ai capi dello spazio. I segni: 1 kV come in questa pagina, e 30 kV, 3 kV al millimetro su un centimetro.",
+        "pressure": "Pressione nel tubo",
+        "pressure_hint": "La pressione del gas, dall’aria esterna, 101,3 kPa, fino al limite della pompa, 0,1 Pa. Il segno: dove questo spazio si scarica più facilmente.",
+        "gap": "Distanza tra i dischi",
+        "gap_hint": "Quanto distano i due dischi. Il segno: 1 cm come in questa pagina. Conta solo pressione per distanza: il doppio della distanza a metà pressione si scarica alla stessa tensione.",
+        "gamma": "Resa del catodo γ",
+        "gamma_hint": "Quanti elettroni uno ione del gas strappa al disco negativo quando lo colpisce: fino a uno su cento per nichel o rame. Più sono, più facilmente la scarica si mantiene da sé. Il segno: 0,01 come in questa pagina.",
+        "caption": "Il tubo di lato: i due dischi (la loro distanza disegnata in scala logaritmica), sopra l’alimentatore, sotto la pompa. Quando il gas si scarica, lo spazio si illumina: nel gas denso come una scintilla sottile, nel gas rarefatto come un bagliore che riempie il tubo.",
+        "status": {
+          "lit": "Il gas si scarica: a {{p}} lo spazio richiede {{vb}}, e l’alimentatore dà {{supply}}.",
+          "dense": "Troppo denso: a {{p}} lo spazio richiede {{vb}}, ma l’alimentatore dà solo {{supply}}. Continuate a pompare: sotto {{high}} si scarica.",
+          "thin": "Troppo rarefatto: a {{p}} lo spazio richiede di nuovo {{vb}}, più dei {{supply}} dell’alimentatore. Sopra {{low}} si scaricherebbe.",
+          "weak": "L’alimentatore dà solo {{supply}}, e questo spazio richiede almeno {{least}}, a {{at}}. A {{p}} richiede {{vb}}.",
+          "wall": "Troppo rarefatto per qualsiasi tensione: sotto {{wall}} un elettrone trova nello spazio meno di {{k}} liberi cammini. Anche se ognuno ionizzasse, i suoi ioni non strapperebbero un nuovo elettrone al catodo."
+        },
+        "tiles": {
+          "breakdown": "Si scarica a",
+          "never": "a nessuna tensione",
+          "field": "Campo allora",
+          "e_over_p": "E/p allora",
+          "outside_fit": "fuori dall’intervallo delle costanti",
+          "least": "Tensione minima",
+          "measured": "Minima, misurata",
+          "lights": "Si accende sotto",
+          "out": "Si spegne sotto",
+          "too_weak": "alimentatore troppo debole",
+          "paths": "Liberi cammini nello spazio",
+          "per_path": "Volt per libero cammino"
+        }
+      },
+      "scene": {
+        "supply": "Alimentatore",
+        "pump": "Pompa",
+        "breakdown": "Si scarica a",
+        "never": "mai"
+      },
+      "chart": {
+        "caption": "La tensione a cui questo spazio si scarica, in funzione della pressione, entrambe in scala logaritmica: la legge di Paschen, tratteggiata dove le costanti del gas sono usate oltre il campo per cui sono state adattate; punteggiata, la parete sotto cui nessuna tensione basta. L’anello è la tensione minima misurata; per l’aria i punti sono le scintille dello stesso Paschen del 1889 e la croce 3 kV al millimetro a pressione normale. Dove la curva sta sotto la linea dell’alimentatore, il gas si scarica.",
+        "axis_p": "pressione (Pa)",
+        "wall": "parete",
+        "supply": "alimentatore"
+      },
+      "trick": {
+        "caption": "Attraverso lo spazio, in funzione di pressione per distanza: i liberi cammini di un elettrone (tratteggiati) e le ionizzazioni che produce con l’1 kV di questa pagina (continue). Dove raggiungono la linea del necessario, in ombra, lo spazio si scarica; punteggiato, il minimo.",
+        "axis_pd": "p·d (Pa·m)",
+        "needed": "necessario: {{k}}",
+        "paths": "liberi cammini",
+        "ions": "ionizzazioni a {{v}}"
+      },
+      "model": {
+        "intro": "Un gas contiene sempre qualche elettrone libero, strappato dalla radioattività naturale o dai raggi cosmici. Il campo tra i dischi spinge ciascuno verso il disco positivo, e tra due urti guadagna energia. Che un urto ionizzi una molecola dipende da quanto l’elettrone ha volato dall’urto precedente.",
+        "townsend": "Il primo coefficiente di Townsend: le ionizzazioni di un elettrone per metro. A·p conta i suoi liberi cammini per metro, tanto più numerosi quanto più denso è il gas, ed e^(−B·p/E) è la parte di essi abbastanza lunga da guadagnare l’energia necessaria. A e B sono adattati a misure per ogni gas.",
+        "condition": "Ogni elettrone che attraversa lo spazio lascia dietro di sé e^(αd) − 1 ioni. Questi derivano verso il disco negativo, e ognuno che lo colpisce ne strappa γ elettroni. Appena questi sostituiscono l’elettrone da cui provengono, la scarica si mantiene da sé: il gas si scarica.",
+        "condition_numbers": "Con γ = 0,01, un elettrone ogni cento ioni, un elettrone deve produrre ln 101 = 4,6 ionizzazioni nell’attraversare.",
+        "law": "La legge di Paschen: la condizione con E = V/d, risolta per la tensione. Pressione e distanza compaiono solo come prodotto p·d.",
+        "law_numbers": "Per l’aria, A = 10,95 per Pa·m e B = 273,8 V/(Pa·m), un centimetro a pressione normale, 101,3 kPa, richiede 35,6 kV, un campo di 3,56 MV/m. Misurato è meno, circa 3 MV/m (Wikipedia): lì E/p vale 35 V/(Pa·m), e le costanti sono adattate da 75 in su; la formula è disegnata oltre il suo intervallo. A pressione normale dà 5,1 kV/mm su un millimetro e 2,75 kV/mm su 10 cm; il temporale di Kelvin prende 3 kV/mm per ogni distanza.",
+        "least": "Dove la curva è più bassa la sua pendenza è nulla: il prodotto a cui lo spazio si scarica più facilmente, e lì la tensione è semplicemente B per esso. e è il numero di Eulero.",
+        "least_numbers": "Per l’aria con γ = 0,01 la tensione minima è 313,7 V a p·d = 1,146 Pa·m, 115 Pa su un centimetro. Lì un elettrone ha 12,5 liberi cammini attraverso lo spazio e guadagna 25,0 V su ciascuno. Misurati sono 327 V a 0,756 Pa·m (Naidu, nel manuale di Lux; Wikipedia: 327 V su 7,5 µm a un’atmosfera): il minimo della formula sta il 4 % più in basso, a 1,5 volte il prodotto.",
+        "wall": "A sinistra del minimo la curva sale sempre più ripida, e a questo prodotto il suo denominatore è nullo: lo spazio contiene appena ln(1 + 1/γ) liberi cammini. Anche se ognuno ionizzasse, gli ioni di un elettrone non ne strapperebbero uno nuovo al catodo; al di sotto nessuna tensione scarica lo spazio.",
+        "wall_numbers": "Per l’aria con γ = 0,01: 4,6 liberi cammini, 0,42 Pa·m, 42 Pa su un centimetro. Un tubo vero offre lì alla scarica una via più lunga attorno ai dischi, che la legge non conosce.",
+        "gases": "A e B, e l’intervallo di E/p in cui valgono, sono quelli di Wikipedia in tedesco per sei gas (secondo Lehr e Ron, 2017); le tensioni minime misurate sono di Naidu. Il minimo della formula si avvicina per l’aria e l’elio, 314 contro 327 V e 142 contro 156 V, ma non per l’argon, 217 contro 137 V: le costanti sono adattate dove la curva sale verso destra, e γ dipende dal catodo e dal gas. Spostate γ e guardate.",
+        "paschen": "Paschen (1889) misurò aria, idrogeno e anidride carbonica tra due sfere di 1 cm di raggio, a prodotti da 0,2 a 45 centimetri di mercurio per centimetri, e trovò che per uno stesso gas il prodotto di pressione e distanza decide la tensione. La sua aria sono i punti sulla curva: da P·δ = 5 a 10 la formula resta entro il 4 % da essi, al suo prodotto più piccolo il 41 % sotto, al più grande il 14 % sopra. Non raggiunse mai il minimo; fu trovato più tardi."
+      },
+      "computed": {
+        "system": "La legge di Paschen è una formula chiusa: la pagina calcola direttamente la tensione per ogni pressione, e la curva punto per punto. Dove un alimentatore scarica lo spazio è la formula invertita: le ionizzazioni α·d a quella tensione salgono e scendono con p·d, massime a p·d = V/B, e i loro due incroci con ln(1 + 1/γ) si trovano dimezzando l’intervallo 64 volte, una volta per lato del picco.",
+        "pump": "La pompa aspira ogni secondo lo stesso volume S dal volume Vᵣ del tubo: la pressione cala in proporzione a sé stessa, un’equazione differenziale lineare del primo ordine, e la sua soluzione è un’esponenziale.",
+        "pump_numbers": "La pompa della pagina ha Vᵣ/S = 1 s, accelerata: da 101,3 kPa fino al suo limite di 0,1 Pa, che una pompa rotativa a palette a due stadi raggiunge (Wikipedia), impiega 13,8 s. A ogni fotogramma la pressione viene moltiplicata per e^(−Δt·S/Vᵣ).",
+        "window": "Con 1 kV su un centimetro d’aria il gas si scarica da 1,23 kPa fino a 48 Pa; sotto 314 V non si scarica a nessuna pressione.",
+        "left_out": "Lasciato fuori: perché le costanti della formula variano, il campo per cui sono adattate e come γ dipende dal metallo e dalla superficie del catodo; l’emissione di campo dal catodo in spazi di micrometri; gli streamer che portano la scintilla su lunghe distanze; gli elettroni catturati dall’ossigeno; la temperatura del gas; e ciò che segue la scarica, quando la corrente produce un bagliore o un arco."
+      },
+      "sweet": {
+        "trick": "Un elettrone deve produrre circa 4,6 ionizzazioni attraversando lo spazio. Nel gas denso ha moltissimi liberi cammini, ma su ciascuno guadagna troppa poca energia, e solo uno raro e lungo ionizza. Nel gas rarefatto ogni libero cammino è lungo e rende molto, ma nello spazio ce ne sono troppo pochi. In mezzo i due si bilanciano, e lì basta la tensione minima.",
+        "numbers": "In un centimetro d’aria a pressione normale un elettrone ha 11 095 liberi cammini e guadagna 3,2 V su ciascuno alla tensione di scarica, 35,6 kV. Nel minimo, a 115 Pa, ha 12,5 liberi cammini e guadagna 25,0 V su ciascuno, a 314 V. Sotto 42 Pa sono meno di 4,6: nessuna tensione basta."
+      },
+      "symbols": {
+        "alpha": "ionizzazioni di un elettrone per metro (primo coefficiente di Townsend)",
+        "A": "costante del gas: liberi cammini per metro e pascal",
+        "B": "costante del gas per l’energia che richiede una ionizzazione",
+        "p": "pressione del gas",
+        "E": "campo tra i dischi",
+        "V": "tensione ai capi dello spazio",
+        "d": "distanza tra i dischi",
+        "gamma": "elettroni che uno ione strappa al catodo",
+        "Vb": "tensione di scarica",
+        "pd_min": "pressione per distanza nel minimo",
+        "Vmin": "tensione di scarica minima",
+        "e": "numero di Eulero, 2,718",
+        "pd_wall": "pressione per distanza alla parete",
+        "S": "portata della pompa, il volume aspirato al secondo",
+        "Vr": "volume del tubo",
+        "p0": "pressione all’avvio della pompa",
+        "t": "tempo dall’avvio della pompa"
+      }
+    },
+    "checks": {
+      "cases": {
+        "spark": {
+          "least": {
+            "title": "Tensione minima nell’aria: 313,69 V",
+            "setting": "Aria con γ = 0,01, un centimetro tra i dischi, nel minimo della formula, 114,6 Pa.",
+            "reads": "Wikipedia: Paschen trovò la tensione di scarica V_B = Bpd/(ln(Apd) − ln[ln(1 + 1/γ_se)]), p in pascal e d in metri; annullando la derivata si ottiene il minimo a pd = e·ln(1 + 1/γ_se)/A. Wikipedia in tedesco: per l’aria A = 10,95 per Pa·m e B = 273,8 V/(Pa·m), valide per E/p da 75 a 600 V/(Pa·m). Manuale di Lux: per l’aria γ = 10⁻².",
+            "why": "Verifica la tensione minima mostrata dalla pagina con il minimo della fonte calcolato a mano: pd = 2,71828 · ln 101 / 10,95 = 1,1457 Pa·m, e lì V = 273,8 · 1,1457 = 313,69 V."
+          },
+          "measured_least": {
+            "title": "Tensione minima misurata: 327 V",
+            "setting": "Aria con γ = 0,01, un centimetro tra i dischi, a 75,6 Pa: i 0,567 torr·cm del minimo misurato.",
+            "reads": "Manuale di Lux, da Naidu: il potenziale di scintilla minimo dell’aria è 327 V a pd = 0,567 torr·cm. Wikipedia: 327 V in aria a pressione atmosferica normale su 7,5 µm. Wikipedia in tedesco: 340 V a circa 7,3 bar·µm. Un torr è esattamente 1/760 di 101 325 Pa.",
+            "why": "Verifica la formula con il minimo misurato: a 0,756 Pa·m dà 354,3 V, l’8,3 % in più dei 327 V misurati. La tensione minima dipende dal γ e dalla superficie del catodo, che la misura non indica, e le fonti differiscono del 4 % (327 e 340 V): è ammesso un decimo. Il minimo proprio della formula, 313,7 V, sta a 1,5 volte il prodotto."
+          },
+          "paschen": {
+            "title": "Paschen 1889, P·δ = 7,5: 4991,5 V",
+            "setting": "Aria con γ = 0,01, 0,75 cm tra i dischi, a 10 cm di mercurio, 13,33 kPa: la prima scintilla di Paschen a P·δ = 7,5.",
+            "reads": "Paschen, 1889: per uno stesso mezzo il prodotto P·δ di pressione e distanza esplosiva determina il potenziale di scarica; P è la pressione in centimetri di mercurio a 0°, il gas in media a 20 °C, i potenziali in unità elettrostatiche CGS assolute. Le sue otto scintille in aria a P·δ = 7,5: da 16,23 a 17,00, media 16,65. Wikipedia: uno statvolt vale 299,792458 volt.",
+            "why": "Verifica la formula con la misura dello stesso Paschen: 16,65 · 299,792458 V = 4991,5 V, dove la pagina dà 5005,9 V a 99,99 Pa·m, lo 0,29 % in più. È ammesso quanto le sue otto scintille si discostano dalla loro media: 16,23 sta il 2,5 % sotto."
+          },
+          "centimetre": {
+            "title": "Un centimetro a pressione normale: 35,637 kV",
+            "setting": "Aria con γ = 0,01, un centimetro tra i dischi, a 101 325 Pa: l’inizio della pagina.",
+            "reads": "Wikipedia: Paschen trovò la tensione di scarica V_B = Bpd/(ln(Apd) − ln[ln(1 + 1/γ_se)]). Wikipedia in tedesco: per l’aria A = 10,95 per Pa·m e B = 273,8 V/(Pa·m), valide per E/p da 75 a 600 V/(Pa·m). Manuale di Lux: γ = 10⁻². Wikipedia: l’aria comincia a scaricarsi a circa 3 MV/m, 3 kV/mm.",
+            "why": "Verifica l’inizio della pagina con la formula a mano: 273,8 · 1013,25 / (ln(10,95 · 1013,25) − ln ln 101) = 35 637 V, 3,56 MV/m. Misurati sono circa 3 MV/m: qui E/p = 35 V/(Pa·m), sotto i 75 da cui valgono le costanti, e la formula è alta del 19 %."
+          },
+          "wall": {
+            "title": "Nessuna tensione sotto 42,15 Pa",
+            "setting": "Aria con γ = 0,01, un centimetro tra i dischi, a 40 Pa, appena sotto la parete.",
+            "reads": "Wikipedia: Paschen trovò la tensione di scarica V_B = Bpd/(ln(Apd) − ln[ln(1 + 1/γ_se)]); in aria a un’atmosfera l’equazione prevede a torto una tensione infinita per uno spazio di circa 2,7 µm. Wikipedia in tedesco: per l’aria A = 10,95 per Pa·m. Manuale di Lux: γ = 10⁻².",
+            "why": "Verifica la pressione sotto cui la pagina non lascia scaricare lo spazio da nessuna tensione: ln 101 / 10,95 = 0,4215 Pa·m, 42,15 Pa su un centimetro. A un’atmosfera è uno spazio di 4,2 µm; i 2,7 µm di Wikipedia vengono da altre costanti.",
+            "step": "Nessuna fonte dà la parete. Il denominatore della formula, ln(A·pd) − ln[ln(1 + 1/γ)], è nullo ad A·pd = ln(1 + 1/γ) e negativo al di sotto: lì nessuna tensione soddisfa la condizione."
+          },
+          "glow": {
+            "title": "1 kV accende lo spazio sotto 1233 Pa",
+            "setting": "Aria con γ = 0,01, un centimetro tra i dischi, un alimentatore da 1 kV, a 1200 Pa: appena dentro.",
+            "reads": "Wikipedia: Paschen trovò la tensione di scarica V_B = Bpd/(ln(Apd) − ln[ln(1 + 1/γ_se)]). Wikipedia in tedesco: per l’aria A = 10,95 per Pa·m e B = 273,8 V/(Pa·m). Manuale di Lux: γ = 10⁻².",
+            "why": "Verifica dove si accende il bagliore della pagina mentre la pompa aspira l’aria: la formula invertita per 1000 V e iterata a mano dà 12,33 Pa·m, 1233 Pa su un centimetro; la pagina invece dimezza l’intervallo.",
+            "step": "Nessuna fonte inverte la formula. V = B·pd/(ln(A·pd) − ln[ln(1 + 1/γ)]) è risolta per pd come pd = V·(ln(A·pd) − ln[ln(1 + 1/γ)])/B e iterata da pd = V/B; a destra del minimo ogni passo riduce l’errore a circa un terzo."
+          }
+        }
+      },
+      "symbols": {
+        "spark_VB": "tensione di scarica",
+        "spark_p": "pressione del gas",
+        "spark_d": "distanza tra gli elettrodi",
+        "spark_pd": "pressione per distanza",
+        "spark_A": "costante A del gas",
+        "spark_B": "costante B del gas",
+        "spark_gamma": "elettroni che uno ione strappa al catodo",
+        "spark_e": "numero di Eulero",
+        "spark_torr": "un torr, 1/760 di atmosfera",
+        "spark_V": "potenziale di Paschen",
+        "spark_P": "pressione in centimetri di mercurio",
+        "spark_delta": "distanza esplosiva",
+        "spark_E": "campo di scarica",
+        "spark_pdn": "il prodotto dopo n passi",
+        "spark_Vs": "tensione dell’alimentatore"
+      }
+    }
+  }
+}

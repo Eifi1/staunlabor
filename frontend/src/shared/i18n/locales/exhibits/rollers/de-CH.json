@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "rollers": {
+      "at": {
+        "board": "Ein Brett liegt auf zwei Rollen, die nicht rund sind: Ihr Querschnitt ist ein Dreieck mit gewölbten Seiten. Sie schieben das Brett, die Rollen drehen sich darunter – und das Brett gleitet flach und ruhig dahin, als lägen runde Rollen darunter.",
+        "axle": "Als Rad an einer Achse taugt dieselbe Form aber nicht. Schauen Sie auf die Mitte einer Rolle: Sie geht beim Rollen auf und ab."
+      },
+      "view": "Das Brett auf zwei Rollen, von der Seite",
+      "play": {
+        "title": "Das Brett auf den Rollen",
+        "hint": "Schieben Sie das Brett mit der Maus oder dem Finger, oder lassen Sie es gleiten. Wählen Sie die Form der Rollen, und schalten Sie die Spuren ein.",
+        "roller": "Rollen",
+        "shapes": {
+          "circle": "Kreis",
+          "triangle": "Reuleaux-Dreieck",
+          "pentagon": "Reuleaux-Fünfeck",
+          "oval": "Oval"
+        },
+        "trace": "Spuren",
+        "trace_hint": "Zeichnet den Weg der Mitte der vorderen Rolle und die Höhe des Bretts an seinem vorderen Ende; gestrichelt die Breite der Rollen.",
+        "caption": "Beide Rollen rollen, ohne zu rutschen, auf dem Boden und unter dem Brett. Die gestrichelte Linie verbindet die beiden Punkte, an denen eine Rolle Boden und Brett berührt.",
+        "turned": "Die hintere Rolle liegt anders gedreht als die vordere – dem Brett macht das nichts.",
+        "in_step": "Die beiden Ovale liegen gleich gedreht: Verdreht gelegt, würde das Brett kippen, und Kippen kennt das Modell nicht.",
+        "level": "Das Brett bleibt auf {{board}} cm, genau der Breite der Rollen – und doch geht die Mitte jeder Rolle um {{bob}} cm auf und ab.",
+        "round": "Das Brett bleibt auf {{board}} cm und die Mitte der Rolle auf {{centre}} cm: Beim Kreis bleibt beides ruhig.",
+        "heaves": "Das Brett geht um {{bob}} cm auf und ab: Das Oval ist nicht in jeder Richtung gleich breit.",
+        "push": "Brett geschoben",
+        "board": "Höhe des Bretts",
+        "centre": "Höhe der vorderen Rollenmitte",
+        "turn": "Drehung der vorderen Rolle",
+        "bob": "Auf und ab der Rollenmitten",
+        "heave": "Auf und ab des Bretts auf ihnen"
+      },
+      "change": {
+        "title": "Die Rollen ändern",
+        "hint": "Machen Sie die Rollen dicker oder dünner. Auf gleichdicken Rollen liegt das Brett immer so hoch, wie sie breit sind.",
+        "width": "Breite der Rollen",
+        "width_hint": "Der Abstand zweier paralleler Geraden, die eine Rolle von beiden Seiten berühren, w; beim Oval seine mittlere Breite."
+      },
+      "figures": {
+        "perimeter": "Umfang",
+        "area": "Querschnittsfläche",
+        "corner": "Mitte bis Ecke",
+        "centre_bob": "Auf und ab der Mitte",
+        "board_bob": "Auf und ab des Bretts",
+        "per_turn": "Weg des Bretts pro Umdrehung"
+      },
+      "model": {
+        "intro": "Unter dem Brett hält jede Rolle zwei parallele Geraden auseinander: den Boden unten und das Brett oben. Beide berühren die Rolle, ohne sie zu schneiden. Ihr Abstand ist die Breite der Rolle in dieser Richtung – und für das Brett zählt nur sie.",
+        "width": "Die Breite in einer Richtung ist die Summe zweier Abstände: von der Mitte zur berührenden Geraden auf der einen Seite und zu der auf der anderen. Gleich dick heisst: Diese Summe ist in jeder Richtung dieselbe, w. Dann liegt das Brett immer w über dem Boden, wie sich die Rolle auch dreht.",
+        "reuleaux": "Ein Reuleaux-Vieleck entsteht aus einem regelmässigen Vieleck mit ungerader Eckenzahl n: Je zwei benachbarte Ecken verbindet ein Kreisbogen mit dem Radius w um die gegenüberliegende Ecke. Seine Ecken liegen R von der Mitte entfernt, beim Dreieck w/√3.",
+        "centre": "Die Mitte steht so hoch über dem Boden, wie die Rolle senkrecht unter sie reicht. Zeigt eine Ecke senkrecht nach unten, sind das R; liegt die Mitte eines Bogens auf dem Boden, nur w − R, denn der Bogen hat seinen Mittelpunkt in der gegenüberliegenden Ecke, w über dem Boden und R über der Mitte. Die Mitte geht also um 2R − w auf und ab: beim Dreieck um 15.5 % der Breite, beim Fünfeck um 5.1 %.",
+        "barbier": "Der Satz von Barbier: Jede Kurve der Breite w ist π·w lang, gleich welche Form sie hat. Beim Reuleaux-Dreieck sind es drei Bögen vom Radius w über je 60°, zusammen ein halber Kreis vom Radius w.",
+        "area": "Die Fläche aber ist verschieden: Das Reuleaux-Dreieck hat die kleinste, die eine Form der Breite w haben kann (Satz von Blaschke und Lebesgue), der Kreis mit πw²/4 die grösste.",
+        "roll": "Ohne Rutschen dreht sich die Rolle in jedem Augenblick um den Punkt, an dem sie den Boden berührt. Bei gleicher Breite liegt der Punkt, an dem sie das Brett berührt, genau senkrecht darüber, w höher; er bewegt sich w-mal so schnell, wie die Rolle sich dreht, und mit ihm das Brett. Dreht sich die Rolle um ψ, kommt das Brett um w·ψ voran: nach einer Umdrehung um 2π·w, doppelt so weit wie die Rolle, die dabei ihren Umfang π·w auf dem Boden abrollt.",
+        "oval": "Zum Vergleich ein Oval, das nicht gleich dick ist: Sein Abstand von der Mitte zur berührenden Geraden schwankt mit cos 2θ, so dass sich gegenüberliegende Seiten nicht ausgleichen. Mit d = 0.075·w ist es flach liegend 0.85·w breit, aufgestellt 1.15·w, und das Brett darauf hebt und senkt sich um 4d."
+      },
+      "symbols": {
+        "b": "Breite der Rolle in der Richtung θ: Abstand der beiden parallelen Geraden, die sie berühren",
+        "h": "Abstand von der Mitte der Rolle zur Geraden, die sie in der Richtung θ berührt",
+        "theta": "Richtung, in der die berührende Gerade von der Mitte aus liegt",
+        "w": "Breite der Rolle (beim Oval: mittlere Breite)",
+        "R": "Abstand von der Mitte zu einer Ecke",
+        "n": "Anzahl der Ecken, ungerade: 3 beim Dreieck, 5 beim Fünfeck",
+        "yM": "Höhe der Mitte der Rolle über dem Boden",
+        "dyM": "wie weit die Mitte beim Rollen auf und ab geht",
+        "U": "Umfang der Rolle",
+        "A3": "Querschnittsfläche des Reuleaux-Dreiecks",
+        "X": "wie weit das Brett geschoben ist",
+        "psi": "wie weit sich die Rolle gedreht hat",
+        "d": "wie stark der Abstand von der Mitte zur berührenden Geraden beim Oval schwankt"
+      },
+      "sweet": {
+        "width": "Das Brett liegt oben auf den Rollen, der Boden trägt sie unten: zwei parallele Geraden, die jede Rolle berühren. Ihr Abstand ist die Breite der Rolle in dieser Richtung – und die ist bei Ihrer Rolle in jeder Richtung gleich, {{width}} cm. Wie die Rolle sich auch dreht, das Brett bleibt auf dieser Höhe.",
+        "width_oval": "Das Brett liegt oben auf den Rollen, der Boden trägt sie unten: zwei parallele Geraden, die jede Rolle berühren. Ihr Abstand ist die Breite der Rolle in dieser Richtung – und beim Oval schwankt sie, zwischen {{low}} cm flach liegend und {{high}} cm aufgestellt. So hebt und senkt sich das Brett beim Rollen.",
+        "centre": "Die Mitte der Rolle aber liegt nicht in der Mitte zwischen Boden und Brett. Zeigt eine Ecke nach unten, steht sie {{high}} cm hoch; liegt ein Bogen auf dem Boden, nur {{low}} cm. Sie geht um {{bob}} cm auf und ab, {{share}} % der Breite. Eine Achse durch diese Mitte würde ebenso hüpfen: Als Rad taugt die Form nicht.",
+        "centre_circle": "Nur beim Kreis bleibt auch die Mitte ruhig, {{centre}} cm über dem Boden, genau zwischen Boden und Brett: Darum taugt er als Rad an einer Achse.",
+        "centre_oval": "Seine Mitte bleibt stets in der Mitte zwischen Boden und Brett und geht mit dem Brett auf und ab, zwischen {{low}} und {{high}} cm.",
+        "barbier": "Gleich dick heisst auch gleich lang ringsum: Jede Kurve der Breite {{width}} cm misst π-mal so viel, {{perimeter}} cm (Satz von Barbier), ob Kreis, Reuleaux-Dreieck oder Reuleaux-Fünfeck. So viel rollt eine Rolle bei einer Umdrehung auf dem Boden ab, und ebenso viel unter dem Brett: Das Brett kommt {{board}} cm voran, doppelt so weit wie die Rolle.",
+        "area": "Die Fläche aber ist verschieden: das Reuleaux-Dreieck {{triangle}} cm², so wenig, wie eine gleich dicke Form haben kann, das Reuleaux-Fünfeck {{pentagon}} cm², der Kreis {{circle}} cm², so viel, wie eine haben kann.",
+        "oval": "Auch das Oval misst ringsum {{perimeter}} cm, π-mal seine mittlere Breite – und ist doch nicht gleich dick. Der Satz von Barbier lässt sich nicht umkehren: Vom Umfang allein bleibt kein Brett eben."
+      },
+      "chart": {
+        "hint": "Ihre Rolle über eine ganze Umdrehung: die Höhe des Bretts und die Höhe ihrer Mitte, über dem Weg des Bretts. Gestrichelt: die Mitte einer runden Rolle derselben Breite.",
+        "board": "Brett",
+        "centre": "Mitte der Rolle",
+        "round": "Mitte einer runden Rolle",
+        "height": "Höhe über dem Boden",
+        "push": "Weg des Bretts"
+      },
+      "computed": {
+        "system": "Hier ist keine Differentialgleichung zu lösen: Alles ist Geometrie, in geschlossenen Formeln. Für jede Stelle, an die Sie das Brett schieben, rechnet die Seite aus, wie weit sich jede Rolle gedreht hat (bei gleicher Breite der Weg des Bretts geteilt durch w, beim Oval mit dem Newton-Verfahren), welcher Punkt ihres Umrisses unten liegt, wie viel vom Umriss schon auf dem Boden abgerollt ist und wo damit ihre Mitte steht. Dass das Brett auf gleicher Höhe bleibt, ist dabei ein Ergebnis, keine Annahme: Die Höhe kommt aus den beiden berührenden Geraden, und nur bei gleicher Breite ist ihr Abstand überall derselbe.",
+        "drawing": "Die Zeichnung setzt beide Rollen einzeln unter das Brett, jede an ihrer Stelle, und legt das Brett auf sie. Gleitet das Brett, rückt es gleichmässig vor, wie wenn eine Hand gleichmässig schiebt, und am Ende beginnt es von vorn.",
+        "check": "Die Tests der Seite prüfen für Kreis, Reuleaux-Dreieck und Reuleaux-Fünfeck in drei Grössen und fünf Lagen, dass das Brett auf 10⁻¹⁴ genau auf der Breite bleibt; dass die Rolle ohne Rutschen rollt, auf dem Boden wie unter dem Brett; dass eine Umdrehung π·w auf dem Boden abrollt; und dass der gezeichnete Umriss π·w lang ist und die Fläche hat, die die Formel sagt. Gerechnet wird in Ihrem Browser, mit denselben Formeln wie im Rechenkern der Seite.",
+        "left_out": "Weggelassen: alles ausser der Geometrie. Die Rollen rutschen nie, Rollen, Brett und Boden geben nicht nach, und das Tempo ist ein gleichmässiges Schieben, keine Rechnung mit Kräften. Die Rollen liegen parallel; gleichdicke Rollen dürfen beliebig gedreht liegen, die beiden Ovale legt die Seite gleich, weil ein verdreht gelegtes das Brett kippen würde, und Kippen kennt das Modell nicht."
+      }
+    },
+    "checks": {
+      "cases": {
+        "rollers": {
+          "perimeter": {
+            "title": "Der Umfang: π mal die Breite",
+            "setting": "Das Reuleaux-Dreieck der Seite, 20 cm breit.",
+            "reads": "Der Satz von Barbier: Jede Kurve gleicher Breite hat den Umfang π mal ihre Breite, gleich welche Form sie hat. Ein Reuleaux-Dreieck der Breite w besteht aus drei Kreisbögen vom Radius w mit je dem Mittelpunktswinkel π/3; sein Umfang ist der halbe Umfang eines Kreises vom Radius w, also π·w. Die Rechnung für andere Reuleaux-Vielecke gibt dieselbe Antwort.",
+            "why": "Prüft den Umriss, den die Seite zeichnet: Gemessen wird seine Länge als Summe von 30 000 kurzen Sehnen, ohne Formel für die Bögen, nur aus den Punkten. Sie ist π · 20 cm = 62.83 cm, auf 10⁻⁹ genau; jede Sehne ist ein wenig kürzer als ihr Bogen."
+          },
+          "area": {
+            "title": "Die kleinste Fläche",
+            "setting": "Das Reuleaux-Dreieck der Seite, 20 cm breit.",
+            "reads": "Nach dem Satz von Blaschke und Lebesgue hat das Reuleaux-Dreieck die kleinste Fläche aller Kurven gleicher Breite; sie ist ½(π − √3)·s², etwa 0.705·s², s die Breite. Sie setzt sich zusammen aus dem gleichseitigen Dreieck in der Mitte und drei Kreisabschnitten mit dem Öffnungswinkel π/3: A = 3A_s + A_t = ½(π − √3)·r², r der Radius der Bögen.",
+            "why": "Prüft die Fläche des gezeichneten Umrisses, mit der Trapezformel von Gauss aus 30 000 Punkten berechnet: (π − √3)/2 · (20 cm)² = 281.91 cm², auf 10⁻⁸ genau; zwischen jeder Sehne und ihrem Bogen fehlt ein schmaler Streifen."
+          },
+          "level": {
+            "title": "Das Brett bleibt auf der Breite",
+            "setting": "Das Reuleaux-Dreieck der Seite, 20 cm breit, unter dem Brett.",
+            "reads": "Das Reuleaux-Dreieck hat konstante Breite: Je zwei parallele Stützgeraden, die es berühren, ohne es zu schneiden, haben denselben Abstand, wie sie auch liegen. Jeder Zylinder mit einer solchen Kurve als Querschnitt kann als Rolle dienen, die eine ebene Fläche trägt und eben hält, während sie rollt; die Mitte der Rolle aber geht dabei auf und ab, so dass die Form als Rad an einer festen Achse nicht taugt.",
+            "why": "Prüft die Höhe des Bretts über eine ganze Umdrehung der Rolle, an 6001 Stellen, so wie die Seite die Rolle unter das Brett setzt: Auch die Stelle, die am weitesten abweicht, liegt bei 20 cm, auf 10⁻¹² genau. Boden und Brett sind die beiden parallelen Stützgeraden."
+          },
+          "turn": {
+            "title": "Eine Umdrehung legt π·w auf den Boden",
+            "setting": "Das Reuleaux-Fünfeck, 20 cm breit, unter dem Brett.",
+            "reads": "Jede Kurve gleicher Breite hat den Umfang π mal ihre Breite; die Rechnung für Reuleaux-Vielecke gibt dieselbe Antwort. Rollt ein Rad ohne Rutschen, sind die Bögen von Rad und Bahn zwischen entsprechenden Berührpunkten gleich lang.",
+            "why": "Prüft, wie die Seite das Fünfeck abrollen lässt: Das Brett wird um 2π · 20 cm geschoben, die Rolle dreht sich einmal, und ihre Mitte kommt um π · 20 cm = 62.83 cm voran, auf 10⁻¹² genau. Dafür muss das Abrollen über alle fünf Ecken und fünf Bögen stimmen.",
+            "step": "Ohne Rutschen legt die Rolle in einer Umdrehung ihren ganzen Umfang auf den Boden, jeden Bogen mit seiner Länge, die Ecken mit keiner. Danach steht sie wieder gleich da wie am Anfang, und ihre Mitte ist so weit gekommen wie der Berührpunkt: um den Umfang, π·w."
+          },
+          "centre": {
+            "title": "Die Mitte geht auf und ab",
+            "setting": "Das Reuleaux-Dreieck der Seite, 20 cm breit, unter dem Brett.",
+            "reads": "Für ein Reuleaux-Vieleck mit ungerader Eckenzahl n, dessen Ecken auf dem Einheitskreis liegen, ist der Radius der Bögen w = 2·cos(π/(2n)), die längste Sehne zwischen zwei Ecken. Sein Rand liegt in Polarkoordinaten bei r(θ) = √(w² − sin²δ) − cos δ, mit δ dem Winkel zur nächsten Eckrichtung gegenüber. Die Mitte einer gleichdicken Rolle geht beim Rollen auf und ab.",
+            "why": "Prüft, wie weit die Mitte des Dreiecks auf und ab geht, über eine ganze Umdrehung an 6001 Stellen gemessen: 3.09 cm, (2/√3 − 1) · 20 cm, auf 10⁻¹² genau. Von Hand wird nicht gerollt, nur der Rand abgetastet, in 60 000 Richtungen.",
+            "step": "Beim Rollen steht die Mitte so hoch, wie der Rand senkrecht unter ihr reicht, und in einer Umdrehung zeigt jede Richtung einmal nach unten. Die Mitte geht also um den grössten Abstand r des Randes weniger den kleinsten auf und ab: beim Dreieck, w = √3, von 1 an einer Ecke bis √3 − 1 in der Mitte eines Bogens, um 2 − √3. Auf die Breite 20 cm umgerechnet: 20 cm · (2 − √3)/√3 = 3.09 cm."
+          },
+          "pentagon": {
+            "title": "Beim Fünfeck weniger",
+            "setting": "Das Reuleaux-Fünfeck, 20 cm breit, unter dem Brett.",
+            "reads": "Für ein Reuleaux-Vieleck mit ungerader Eckenzahl n, dessen Ecken auf dem Einheitskreis liegen, ist der Radius der Bögen w = 2·cos(π/(2n)), die längste Sehne zwischen zwei Ecken. Sein Rand liegt in Polarkoordinaten bei r(θ) = √(w² − sin²δ) − cos δ, mit δ dem Winkel zur nächsten Eckrichtung gegenüber. Die Mitte einer gleichdicken Rolle geht beim Rollen auf und ab.",
+            "why": "Prüft dasselbe für das Fünfeck: Seine Mitte geht nur um 1.03 cm auf und ab, (1/cos 18° − 1) · 20 cm, auf 10⁻¹² genau.",
+            "step": "Mit w = 2·cos 18° liegt der Rand zwischen 1 an einer Ecke und w − 1 in der Mitte eines Bogens; die Mitte geht um 2 − w auf und ab. Auf die Breite 20 cm umgerechnet: 20 cm · (2 − w)/w = 20 cm · (1/cos 18° − 1) = 1.03 cm."
+          }
+        }
+      },
+      "symbols": {
+        "rollers_U": "Umfang der Rolle",
+        "rollers_w": "Breite der Rolle",
+        "rollers_A": "Querschnittsfläche des Reuleaux-Dreiecks",
+        "rollers_b": "Abstand von Boden und Brett, den beiden parallelen Geraden, die die Rolle berühren",
+        "rollers_h": "Abstand von der Mitte zur Geraden, die die Rolle in der Richtung θ berührt",
+        "rollers_theta": "Richtung, in der die berührende Gerade liegt",
+        "rollers_xM": "Lage der Mitte der Rolle, dem Boden entlang",
+        "rollers_X": "wie weit das Brett geschoben ist",
+        "rollers_bob": "wie weit die Mitte beim Rollen auf und ab geht",
+        "rollers_r": "Abstand des Randes von der Mitte, in Einheiten des Umkreisradius",
+        "rollers_delta": "Winkel zur nächsten Eckrichtung gegenüber",
+        "rollers_w1": "Radius der Bögen, wenn die Ecken auf dem Einheitskreis liegen",
+        "rollers_n": "Anzahl der Ecken"
+      }
+    }
+  }
+}

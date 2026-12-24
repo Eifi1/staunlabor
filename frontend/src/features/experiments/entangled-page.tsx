@@ -10,6 +10,7 @@ import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
 import { EntangledComputed, EntangledModel, EntangledTrick } from "./entangled-sections";
 import { CardsView, SceneView, ShareChart } from "./entangled-views";
+import { CHECKS } from "./checks/entangled";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RestartButton, RunPauseButton } from "./play-controls";
@@ -109,6 +110,7 @@ export function EntangledPage() {
   return (
     <ExhibitFrame
       exhibit="entangled"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.entangled.at.booths")}</p>

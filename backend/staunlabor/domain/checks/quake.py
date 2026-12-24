@@ -14,7 +14,7 @@ Hutton and Boore's form of it; the crust's speeds are the IASPEI 1991 model's
 upper crust (Kennett & Engdahl 1991), read from ObsPy's copy of the model.
 
 There is no time loop: the page draws the browser port (``simulate/quake.ts``),
-held to this engine by ``engine-cases.json``; what is measured here is the
+held to this engine by ``simulate/cases``; what is measured here is the
 engine's :func:`figures`, the numbers the page shows. The expected values are
 the sources' numbers and formulas worked by hand, never the engine's.
 """

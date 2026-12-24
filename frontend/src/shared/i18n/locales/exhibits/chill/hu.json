@@ -1,0 +1,189 @@
+{
+  "experiments": {
+    "chill": {
+      "at": {
+        "report": "Téli időjárás-jelentés: −5 °C, 30 km/h-s szél, hőérzet −13 °C. Ez a szám minden időjárás-alkalmazásban megjelenik, amint hideg van és fúj a szél – és a szélben a hideg tényleg jobban csípi az arcot, mint szélcsendben.",
+        "question": "Mit jelent ez a szám? Hidegebb lesz a szélben? Akasszon egy hőmérőt az arc mellé, ugyanabba a szélbe: mit mutat?"
+      },
+      "play": {
+        "title": "Arc a szélben",
+        "hint": "Állítsa be a levegő hőmérsékletét és a szelet. A nyilak mutatják, mennyi hőt ad le a bőr, az arc színe pedig, hogy milyen meleg a bőr.",
+        "air": "Léghőmérséklet",
+        "air_hint": "Ahogy a meteorológiai állomás méri, árnyékban. A képlet 10 °C-ig érvényes.",
+        "wind": "Szél",
+        "wind_hint": "10 m magasan, ahogy a meteorológiai állomás méri; a sáv alatti jelek a Beaufort-skála fokozatai. A képlet 4,8 km/h-tól érvényes.",
+        "face_view": "Egy arc profilból a szélben, {{air}} °C-on és {{wind}} km/h-nál; a bőr {{skin}} °C-os, és négyzetméterenként {{loss}} W-ot veszít. Mellette egy hőmérő lóg ugyanabban a szélben.",
+        "path_view": "A hő útja: belül 38 °C, a szöveteken át a {{skin}} °C-os bőrig, majd a légrétegen át a {{air}} °C-os levegőig; szaggatottan ugyanaz a bőr séta közben {{felt}} °C-os szélcsendes levegőben.",
+        "air_at": "Levegő {{air}} °C",
+        "wind_at": "Szél {{wind}} km/h · {{force}}. fokozat",
+        "skin_at": "Bőr {{skin}} °C",
+        "still_at": "szélcsend {{felt}} °C",
+        "tissue": "Szövetek",
+        "air_layer": "Légréteg",
+        "caption_face": "A levegő megkerüli a fejet; a mögötte lévő vonalak oldalt haladnak el. A nyilak olyan hosszúak, amekkora a bőr hővesztesége a modellben.",
+        "caption_path": "Belül 38 °C; a szövetek fékezik a hőt, a bőr előtti levegő elviszi. A szélben (folytonos vonal) a meleg légréteg vékony; szaggatottan ugyanaz a bőr séta közben olyan szélcsendes levegőben, amely ugyanannyi hőt visz el: ennek a modellnek a hőérzete.",
+        "status": "{{air}} °C-on és {{wind}} km/h-nál ({{force}}) az arc annyi hőt veszít, mint séta közben {{felt}} °C-os szélcsendes levegőben.",
+        "risk": {
+          "none": "Nincs fagyási sérülés veszélye: a levegő 0 °C fölött van, és a bőr csak az alatt fagyhat meg.",
+          "low": "Alacsony kockázat: kissé kellemetlenebb.",
+          "moderate": "Mérsékelt kockázat: aki sokáig van kint védelem nélkül, kihűlést és fagyási sérülést kockáztat.",
+          "high": "Magas kockázat:",
+          "very_high": "Nagyon magas kockázat:",
+          "severe": "Súlyos kockázat:",
+          "extreme": "Rendkívüli kockázat:"
+        },
+        "freeze": "A fedetlen bőr {{low}}–{{high}} perc alatt megfagyhat.",
+        "freeze_under": "A fedetlen bőr {{high}} percnél rövidebb idő alatt megfagyhat.",
+        "gusts": "50 km/h feletti tartós szélben gyorsabban is bekövetkezhet.",
+        "thermometer": "A hőmérő {{air}} °C-ot mutat, a levegő hőmérsékletét – szélben ugyanúgy, mint szélcsendben. Nincs saját hője, amelyet a szél elvihetne; a szél csak gyorsabban hozza a levegő hőmérsékletére."
+      },
+      "beaufort": {
+        "1": "gyenge szellő",
+        "2": "enyhe szél",
+        "3": "gyenge szél",
+        "4": "mérsékelt szél",
+        "5": "élénk szél",
+        "6": "erős szél",
+        "7": "igen erős szél",
+        "8": "viharos szél",
+        "9": "erősen viharos szél",
+        "10": "vihar"
+      },
+      "figures": {
+        "felt": "Hőérzet",
+        "force": "Szélerősség (Beaufort)",
+        "skin": "Bőr (modell)",
+        "loss": "Hőveszteség (modell)",
+        "thermometer": "Hőmérő a szélben"
+      },
+      "chart": {
+        "title": "Hőérzet és szél",
+        "hint": "A hőérzet a képlet szerint a szél függvényében, 10 és −50 °C közötti levegőre. A piros vonalak jelölik, hol kezdődnek az Environment Canada sávjai: onnantól a fedetlen bőr ennyi perc alatt megfagyhat.",
+        "felt": "Hőérzet",
+        "wind": "Szél",
+        "air": "Levegő {{t}} °C",
+        "here": "Itt ({{air}} °C)",
+        "zone": {
+          "high": "−28: 10–30 perc",
+          "very_high": "−40: 5–10 perc",
+          "severe": "−48: 2–5 perc",
+          "extreme": "−55: < 2 perc"
+        }
+      },
+      "model": {
+        "intro": "Egy hőmérő a szélben egy idő után pontosan a levegő hőmérsékletét mutatja. Egy arc nem: belül meleg, és folyamatosan hőt ad le. A bőr előtt vékony, felmelegedett légréteg van; a szél elviszi, a bőr lehűl, és az arc több hőt veszít.",
+        "index": "Kanada, az Egyesült Államok és az Egyesült Királyság meteorológiai szolgálatai 2001 novembere óta ezzel a képlettel számolnak, T °C-ban, V km/h-ban 10 m magasan. Legfeljebb 10 °C-on és 4,8 km/h-tól érvényes. −5 °C-on és 30 km/h-nál −13,0 °C-ot ad, −20 °C-on és 30 km/h-nál −32,6 °C-ot, amit −33-nak jelentenek: a meteorológiai szolgálatok egész fokra kerekítenek. 30 km/h-nál a levegő minden foka 1,30 fok hőérzetet jelent.",
+        "path": "A képlet mögött egy arc modellje áll (Bluestein és Osczevski): egy 18 cm átmérőjű henger szél felőli oldala. A hő belülről, 38 °C-ról a szöveteken át a bőrig áramlik, onnan pedig hőáramlással és sugárzással, egymás mellett a levegőbe. A szövetek R = 0,091 m²·K/W-tal fékezik: ez egy tizenkét önkéntessel végzett kísérlet 95. percentilise, a kevésbé edzettekhez illő érték.",
+        "convection": "Az arcnál az állomás szelének kétharmada fúj, ehhez jön a sétáló saját, 1,34 m/s-os tempója a széllel szemben. Hogy a levegő mennyi hőt visz el, azt Churchill és Bernstein korrelációja mondja meg a szélre merőleges hengerre, 0 °C-os levegővel (Pr = 0,711): puszta sétánál h_c = 10,1 W/(m²·K), 30 km/h-nál 27,6.",
+        "radiation": "Emellett a bőr (ε = 0,98) a levegővel azonos hőmérsékletű környezet felé sugároz, nap nélkül: −5 °C-on és 30 km/h-nál h_r = 4,6 W/(m²·K).",
+        "felt": "A T_f hőérzet annak a szélcsendes levegőnek a hőmérséklete – csak a séta tempójával –, amelyben ugyanaz a bőr ugyanannyi hőt veszít. −5 °C-on és 30 km/h-nál a modell bőre 6,0 °C-os, és négyzetméterenként 352 W-ot veszít; ugyanennyit veszítene séta közben −18,7 °C-os szélcsendes levegőben. Szél nélkül a modell pontosan a levegő hőmérsékletét érzi.",
+        "differ": "Ez a modell tehát 5,7 °C-kal hidegebb a képletnél. Bluestein és Osczevski a hőáramlást az orcán számolta, a szél irányától 50°-ra, ahol nagyjából akkora, mint a henger elülső 160°-ának átlaga. Az itteni korreláció az egész hengerre átlagol, és gyorsabban nő a széllel. Ezért egyezik az alak, de nem a nagyság: mindkettő hidegebb lesz a széllel, előbb meredeken, aztán laposabban; 5 km/h-nál a modell 1,8 °C-kal a képlet alatt van, 30 km/h-nál 5,7 °C-kal."
+      },
+      "symbols": {
+        "t_wc": "hőérzet (szél-hűtési index)",
+        "t": "a levegő hőmérséklete",
+        "v": "szél 10 m magasan",
+        "q": "a bőr hővesztesége egységnyi felületen",
+        "t_i": "belső hőmérséklet, 38 °C",
+        "r": "a szövetek hőellenállása, 0,091 m²·K/W",
+        "h_c": "hőátadási tényező hőáramlással",
+        "h_r": "hőátadási tényező sugárzással",
+        "t_s": "a bőr hőmérséklete",
+        "nu": "Nusselt-szám: a hőátadás mértékegység nélkül",
+        "re": "Reynolds-szám",
+        "pr": "a levegő Prandtl-száma, 0,711",
+        "k": "a levegő hővezetési tényezője",
+        "d": "a henger átmérője, 0,18 m",
+        "v_face": "levegő az arcnál",
+        "nu_air": "a levegő kinematikai viszkozitása",
+        "epsilon": "a bőr emissziós tényezője, 0,98",
+        "sigma": "Stefan–Boltzmann-állandó",
+        "t_kelvin": "bőr és levegő kelvinben",
+        "h_0": "hőátadási tényezők séta közben szélcsendes levegőben",
+        "t_f": "a modell hőérzete"
+      },
+      "sweet": {
+        "thermometer": "A trükk: a hőérzet nem valaminek a hőmérséklete. Hőveszteség, fokokban kifejezve. Egy hőmérő a szélben a levegő hőmérsékletéig hűl, nem tovább, csak gyorsabban; egy arc belül 38 °C-os, és a bőre mindig melegebb marad a levegőnél. Ezért a bőr csak akkor fagyhat meg, ha maga a levegő 0 °C alatt van.",
+        "limit": "És a több szél egyre kevésbé hűt tovább: −5 °C-on az 5-ről 10 km/h-ra lépés 2,0 °C-ot jelent, a 30-ról 60 km/h-ra lépés csak 2,7 °C-ot. A bőr alatti szövetek fékeznek: a legerősebb szélben is legfeljebb (38 − T)/R = 473 W-ot veszít négyzetméterenként az arc −5 °C-on.",
+        "chart_hint": "A hőérzet {{air}} °C-on a szél függvényében, a képlet és az arc modellje szerint. Szél nélkül a modell a levegőt érzi; a képlet 4,8 km/h-nál kezdődik. Mindkettő előbb meredeken, aztán laposabban esik, a modell mélyebbre. Szaggatott: a modell határa végtelen szélben, {{limit}} °C."
+      },
+      "trick": {
+        "index": "A meteorológiai szolgálatok képlete",
+        "model": "Az arc modellje",
+        "limit": "végtelen szél",
+        "here": "Itt",
+        "felt": "Hőérzet",
+        "wind": "Szél"
+      },
+      "computed": {
+        "system": "Itt semmit nem számolunk lépésről lépésre az időben. A hőérzet a meteorológiai szolgálatok képlete, zárt alakú kifejezés. Az arc modellje két egyensúlyt keres: azt a bőrt, amelyhez a szöveteken át annyi hő érkezik, amennyit a levegő és a sugárzás elvisz, és azt a szélcsendes levegőt, amelyben ugyanaz a bőr ugyanannyit veszít. Az oldal mindkettőt úgy találja meg, mint Bluestein és Osczevski: az utolsó választ visszahelyettesíti, 40-szer, amíg már semmi sem változik.",
+        "data": "Az arc számai Bluesteintől és Osczevskitől valók: 18 cm, belül 38 °C, 0,091 m²·K/W, 1,34 m/s és a szél kétharmada. A levegő értékei 0 °C-on és 1 baron az Engineering ToolBoxból származnak (ν = 13,49 mm²/s, k = 24,35 mW/(m·K), Pr = 0,711), a bőr ε = 0,98 értéke a Wikipédia táblázatából (0,97–0,999). A kockázati sávok és a fagyásig eltelő percek az Environment Canadától, a szélerősségek a Beaufort-skálából valók.",
+        "check": "A tesztek összevetik a képletet Bluestein és Osczevski, valamint az Environment Canada táblázataival, és az amerikai meteorológiai szolgálat °F-ban és mérföld/órában felírt képletével; az oldal teljes tartományában a kettő legfeljebb 0,11 °F-kal tér el. Az Environment Canada táblázata egy helyen eltér: −30 °C-on és 30 km/h-nál −45-öt ad, ahol a képlet −45,6-ot, kerekítve −46-ot. A tesztek felezéssel másodszor is megoldják az arc egyensúlyait, és ellenőrzik, hogy szél nélkül a modell a levegőt érzi. A számolás az Ön böngészőjében történik, ugyanazokkal a képletekkel, mint az oldal számítómagjában.",
+        "left_out": "Kimaradt: a nap – a képlet tiszta éjszakai eget feltételez, és az amerikai meteorológiai szolgálat szerint az erős napsütés 10–18 °F-kal (5,6–10 K-nel) emelheti a hőérzetet; hogy milyen gyorsan hűl a bőr az egyensúly felé, ami a fagyásig eltelő perceket meghatározza – ezek itt az Environment Canada sávjaiból származnak, nem számításból, és Bluestein és Osczevski szerint azonos hőérzet mellett erős szélben és mérsékelt hidegben hamarabb fenyeget fagyás, mint gyenge szélben és nagy hidegben; a nedves bőr; hogy a levegő tulajdonságai változnak a hőmérséklettel; a házak, fák, egy kapucni vagy más emberek nyújtotta védelem."
+      }
+    },
+    "checks": {
+      "cases": {
+        "chill": {
+          "chart": {
+            "title": "A táblázat −5 °C-on és 30 km/h-nál",
+            "setting": "Levegő −5 °C, szél 30 km/h 10 m magasan.",
+            "reads": "Bluestein és Osczevski, 2. táblázat: WCT = 13,12 + 0,6215T − 11,37V^0,16 + 0,3965TV^0,16; 30 km/h-nál és −5 °C-on −13,0. Az Environment Canada táblázata −13-at ad.",
+            "why": "Ellenőrzi az oldal képletét az oldal időjárásánál, ahogy a táblázat nyomtatja: −12,997 °C a −13,0-val szemben."
+          },
+          "edge": {
+            "title": "A táblázat meleg, szélcsendes széle",
+            "setting": "Levegő 10 °C, szél 10 km/h.",
+            "reads": "Bluestein és Osczevski 2. táblázata: 10 km/h-nál és 10 °C-on 8,6. Wikipédia: a hőérzet csak legfeljebb 10 °C-on és 4,8 km/h feletti szélnél értelmezett.",
+            "why": "Ellenőrzi a képletet tartománya meleg szélén: 8,632 °C a 8,6-tal szemben, alig hidegebb a levegőnél."
+          },
+          "canada": {
+            "title": "Egy példa az Environment Canadától",
+            "setting": "Levegő −20 °C, szél 30 km/h.",
+            "reads": "Environment Canada: −20 °C és 30 km/h −33-at ad; −28 és −39 között a fedetlen bőr 10–30 perc alatt megfagyhat. A Wikipédia ugyanezt a példát hozza.",
+            "why": "Ellenőrzi azt a hőérzetet, amely alapján az oldal a fagyás veszélyét jelzi: −32,57 °C, jelentve −33, a „magas kockázat” sávban."
+          },
+          "nws": {
+            "title": "Ugyanaz a képlet Fahrenheitben",
+            "setting": "0 °F (−17,8 °C) és 15 mph (24,1 km/h).",
+            "reads": "Amerikai meteorológiai szolgálat: hőérzet (°F) = 35,74 + 0,6215T − 35,75V^0,16 + 0,4275TV^0,16, T °F-ban, V mph-ban; 0 °F és 15 mph −19 °F-ot ad, és a fedetlen bőr 30 perc alatt megfagyhat.",
+            "why": "Ellenőrzi a metrikus képletet az amerikaival szemben, amely ugyanazt a modellt saját kerekített számokkal követi: −19,45 °F a −19,40 °F-tal szemben. Az oldal teljes tartományában a kettő legfeljebb 0,11 °F-kal tér el."
+          },
+          "cylinder": {
+            "title": "A henger korrelációja",
+            "setting": "30 km/h-s szél: az arcnál 6,90 m/s, Re = 92 010.",
+            "reads": "Churchill és Bernstein: Nu = 0,3 + 0,62·Re^(1/2)·Pr^(1/3)/[1 + (0,4/Pr)^(2/3)]^(1/4)·[1 + (Re/282 000)^(5/8)]^(4/5), Re·Pr ≥ 0,2 esetén, nagyjából 20%-os pontossággal. Bluestein és Osczevski: 18 cm-es henger, 1,34 m/s-os séta, az arcnál a 10 m-es szél kétharmada. A levegő 0 °C-on: ν = 13,49 mm²/s, μ = 17,22 µPa·s, c_p = 1,006 kJ/(kg·K), k = 24,35 mW/(m·K).",
+            "why": "Ellenőrzi a Nusselt-számot, amelyből az oldal a hőáramlást számolja: Nu = 203,9, h_c = 27,6 W/(m²·K)."
+          },
+          "face": {
+            "title": "Az arc −5 °C-on és 30 km/h-nál",
+            "setting": "Levegő −5 °C, szél 30 km/h.",
+            "reads": "Bluestein és Osczevski: Q = (38 − T_a)·[0,091 + (h_c + h_r)⁻¹]⁻¹ és Q = (38 − T_s)/0,091 a bőrre a szélben; aztán Q = (h_c + h_r)·(T_s − WCT) szélcsendes levegőben, 1,34 m/s, az együtthatókat mindig újraszámolva. Bőr: ε = 0,97–0,999 (Wikipédia), itt 0,98.",
+            "why": "Ellenőrzi a modell hőérzetét: −18,67 °C, 5,7 °C-kal hidegebb a képletnél, mert a korreláció az egész hengerre átlagol, ahelyett hogy az orcán számolna.",
+            "step": "Azt a bőrt, amelyhez a szöveteken át annyi hő érkezik, amennyit a hőáramlás és a sugárzás elvisz, 60-szori felezéssel találjuk meg; ugyanígy azt a szélcsendes levegőt, amelyben ugyanaz a bőr ugyanannyit veszít. A hőáramlás Churchill és Bernstein szerint, a sugárzás εσ(T_s⁴ − T⁴) osztva T_s − T-vel."
+          }
+        }
+      },
+      "symbols": {
+        "chill_Twc": "hőérzet (szél-hűtési index)",
+        "chill_T": "a levegő hőmérséklete",
+        "chill_V": "szél 10 m magasan",
+        "chill_TwcF": "hőérzet Fahrenheitben",
+        "chill_TF": "a levegő hőmérséklete Fahrenheitben",
+        "chill_Vm": "szél mérföld/órában",
+        "chill_Nu": "Nusselt-szám, a hengerre átlagolva",
+        "chill_Re": "a henger Reynolds-száma",
+        "chill_Pr": "a levegő Prandtl-száma",
+        "chill_vface": "levegő az arcnál",
+        "chill_D": "a henger átmérője, 0,18 m",
+        "chill_nu": "a levegő kinematikai viszkozitása",
+        "chill_air": "a levegő dinamikai viszkozitása, hőkapacitása és hővezetési tényezője",
+        "chill_Q": "a bőr hővesztesége egységnyi felületen",
+        "chill_Ts": "a bőr hőmérséklete",
+        "chill_h": "hőátadási tényezők hőáramlással és sugárzással a szélben",
+        "chill_h0": "ugyanezek séta közben szélcsendes levegőben",
+        "chill_Tf": "a modell hőérzete"
+      }
+    }
+  }
+}

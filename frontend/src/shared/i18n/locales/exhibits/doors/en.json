@@ -1,0 +1,182 @@
+{
+  "experiments": {
+    "doors": {
+      "at": {
+        "doors": "Three closed doors. Behind one of them stands a car, behind each of the other two a goat. You pick a door; it stays closed for now.",
+        "host": "The host knows where the car is. He opens one of the two other doors, always one with a goat behind it, and asks: do you want to switch to the other closed door?",
+        "question": "Two doors are left. Stay or switch – or is it fifty-fifty?"
+      },
+      "view": "The doors in a row, numbered from 1: closed, or open with a goat or the car behind them; your first pick marked under its door",
+      "door_closed": "Door {{door}}, closed",
+      "door_mine": "Door {{door}}, your pick, closed",
+      "door_goat": "Door {{door}}: a goat",
+      "door_car": "Door {{door}}: the car",
+      "mine": "Your pick",
+      "play": {
+        "title": "Pick a door",
+        "hint": "Click a door. The host opens another one. Then click your door again to stay, or another closed door to switch – or use the buttons: “Switch” goes to the other closed door, and where several are left, to one of them at random. Choose how many doors there are, how many the host opens, and whether he knows where the car is.",
+        "stay": "Stay",
+        "switch": "Switch",
+        "new": "New game",
+        "caption": "Game {{game}}. Schematic.",
+        "pick": "Pick a door.",
+        "shown_door": "You picked door {{pick}}. The host opens door {{opened}}: a goat. Stay with door {{pick}}, or switch?",
+        "shown_doors": "You picked door {{pick}}. The host opens doors {{opened}}: goats. Stay with door {{pick}}, or switch?",
+        "void_door": "You picked door {{pick}}. The host opens door {{opened}} at random – and shows the car. This game does not count.",
+        "void_doors": "You picked door {{pick}}. The host opens doors {{opened}} at random – and shows the car. This game does not count.",
+        "won_stay": "You stayed with door {{door}}: the car!",
+        "lost_stay": "You stayed with door {{door}}: a goat. The car was behind door {{car}}.",
+        "won_switch": "You switched to door {{door}}: the car!",
+        "lost_switch": "You switched to door {{door}}: a goat. The car was behind door {{car}}."
+      },
+      "setting": {
+        "doors": "Doors",
+        "opened": "The host opens",
+        "one": "One door",
+        "all": "All but one",
+        "host": "The host",
+        "knows": "Knows",
+        "random": "Opens at random"
+      },
+      "tally": {
+        "stayed": "Stayed",
+        "stay_won": "Won staying",
+        "switched": "Switched",
+        "switch_won": "Won switching",
+        "void": "Car shown, not counted"
+      },
+      "many": {
+        "title": "Many games",
+        "hint": "Play a hundred or a thousand games at a press. Each game is scored both ways: staying wins if the car is behind the first pick, switching if it is behind the door the switch goes to. “New games” starts over with other random numbers; the same games fall the same way every time.",
+        "play": "Play {{batch}} games, each scored for both strategies",
+        "new": "New games",
+        "expected": "Dashed in the chart: the chances that staying and switching win, counted exactly over every game.",
+        "expected_random": "Dashed in the chart: the chances that staying and switching win, counted exactly over the games in which the host shows only goats. The games in which he shows the car are not counted."
+      },
+      "figures": {
+        "games": "Games N",
+        "counted": "Counted, goats only",
+        "stay": "Staying won (%)",
+        "switch": "Switching won (%)",
+        "p_stay": "Chance staying (%)",
+        "p_switch": "Chance switching (%)",
+        "error": "Standard error, switching (points)"
+      },
+      "chart": {
+        "hint": "Run {{run}}: the share of the games staying and switching have won, after each game, against the number of games (logarithmic). Once the answer is out: their chances, dashed.",
+        "stay": "Staying",
+        "switch": "Switching",
+        "p_stay": "p staying",
+        "p_switch": "p switching",
+        "games": "Games N",
+        "value": "Won (%)"
+      },
+      "model": {
+        "intro": "A game: the car stands behind each door equally often, and your first pick is as likely to be any door. The host knows where the car is; he always opens a door you did not pick with a goat behind it, and always offers the switch. Your first pick is right one time in three – and nothing the host does afterwards changes that, since he can always open a goat’s door.",
+        "three": "Staying wins when your first pick was right: 1/3. The other 2/3, the chance that the car is behind one of the doors you did not pick, all rest on the one door the host leaves closed.",
+        "n_doors": "With n doors, of which the host opens k with goats, staying still wins 1/n; the remaining (n − 1)/n spread over the n − k − 1 doors still closed besides yours, and switching goes to one of them (D. L. Ferguson, 1975). With ten doors and one opened, switching wins 9/80 = 11.25 %, staying 10 %; with all but one opened (k = 8), switching wins nine times in ten.",
+        "fall": "A host who does not know where the car is opens a door at random. With three doors he shows the car in one game in three. Those games do not count: the question comes only after a goat. When he happens to show a goat, that is luck, not knowledge.",
+        "proportion": "J. S. Rosenthal’s rule of proportion: after what was seen, B, each door’s chance is in proportion to how likely B was with the car behind that door. Say you picked door 1, and door 3 was opened with a goat. A host who knows opens door 3 half of the time when the car is behind your door, always when it is behind door 2, never when it is behind door 3 (second line). A host who opens at random opens door 3 half of the time, and it shows a goat unless the car is behind it (third line). Each line names doors 1, 2 and 3 in turn: before the arrow how likely B was, after it the car’s chances.",
+        "random": "In general: a host who opens k of the doors you did not pick at random shows the car in a share k/n of the games. When he shows only goats, the car is behind each closed door equally often, yours too: staying and switching win alike.",
+        "tally": "After N games, the share won scatters about its chance p by the binomial distribution’s standard error σ: for switching with three doors by 4.7 percentage points after 100 games, by 1.49 after 1000. A few games say little; a thousand say a lot."
+      },
+      "symbols": {
+        "stay": "chance that staying with the first pick wins",
+        "switch": "chance that switching wins, to one of the other closed doors at random",
+        "n": "number of doors",
+        "k": "doors the host opens",
+        "a_d": "the car is behind door d",
+        "b": "what was seen: you picked door 1, door 3 was opened, a goat",
+        "likelihood": "how likely B was with the car behind door d",
+        "proportional": "in proportion to",
+        "car": "share of the games in which the host shows the car",
+        "share": "share of the N games won",
+        "wins": "games won",
+        "games": "games played and counted",
+        "p": "chance to win a game",
+        "sigma": "standard error of that share"
+      },
+      "computed": {
+        "system": "Nothing here moves by a differential equation: the page counts. Every door the car may be behind and every first pick make n·n pairs, all equally likely, and each is split into the same number L of equally likely cases. Each set of doors the host may open there takes its share of them, and each door a switch may go to its share of that. So every chance is a ratio of whole numbers, exact.",
+        "cases": "L is chosen so that every share comes out whole: the host chooses among the sets of k doors he may open, the switch among the n − 1 − k doors still closed besides yours.",
+        "L": "equally likely cases for each pair of the car’s door and the first pick",
+        "n": "number of doors",
+        "k": "doors the host opens",
+        "random": "The games come from a seeded random generator (Mulberry32, on 32-bit whole numbers). Game i takes k + 3 numbers from place (k + 3)·i on: the car’s door, the first pick, the host’s k doors, each among those left to him, and the door a switch goes to among the closed ones. In your own games your click takes the place of the first pick’s number. The same seed gives the same games in your browser, in the page’s engine and in its tests; “New games” takes the next seed.",
+        "door": "A number u chooses among m doors, in their order, the one at place ⌊m·u⌋ + 1.",
+        "d": "place of the door chosen among the m",
+        "m": "doors to choose among",
+        "u": "number from the random generator, from 0 to below 1",
+        "check": "The page’s tests list every game a second time, every order in which the host may open his doors, in exact fractions, for every setting up to seven doors, and hold the count to the formulas above for every setting up to ten. On 2000 games of five settings from ten seeds, they check that every share lies within three standard errors of its chance. It is computed in your browser, with the same formulas as in the page’s engine.",
+        "left_out": "Left out: a host who, given a choice, prefers one door – then the door he opens tells more; a host who offers the switch only when it suits him. And the television show itself: its host did open a wrong door, but offered a smaller prize in cash rather than a switch."
+      },
+      "sweet": {
+        "knows": "The trick is the host’s knowledge. He never opens the car’s door. So whenever your first pick is a goat – two times in three – the one door he leaves closed must hide the car. Switching wins exactly the games your first pick loses.",
+        "ten": "More doors make it plain. Of ten doors you pick one; the host, who knows, opens eight, all with goats. Your door still wins one time in ten, the last closed door nine times in ten.",
+        "chart_hint": "The chance to win against the number of doors: staying, and switching when the host opens one door or all but one; and either, when he opens one door or all but one at random and happens to show only goats.",
+        "stay": "Staying",
+        "switch_one": "Switching, one opened",
+        "switch_all": "Switching, all but one opened",
+        "random_one": "Either, one opened at random",
+        "random_all": "Either, all but one opened at random",
+        "value": "Chance to win (%)",
+        "doors": "Doors n",
+        "figures": "{{doors}} doors, {{opened}} opened",
+        "p_stay": "Staying (%)",
+        "p_switch": "Switching (%)",
+        "p_car": "Car shown (%)",
+        "fall": "A host who opens at random may show the very same goat – and yet it means less. His goat is luck: it tells as much about your door as about the other, so both stay equally likely, a half each with three doors (Rosenthal’s “Monty Fall”). What counts is not only what you see, but how it came to be shown."
+      }
+    },
+    "checks": {
+      "cases": {
+        "doors": {
+          "three_doors": {
+            "title": "Three doors, a host who knows",
+            "setting": "Three doors; the host knows where the car is and opens one.",
+            "reads": "The car is behind one of the two doors you did not choose with 2/3, and the host’s goat does not change that: it all rests on the door he leaves closed. Switching wins 1 − 1/3 = 2/3.",
+            "why": "Checks the page’s count against the classic answer: of the 18 equally likely cases the page splits the game into, switching wins 12."
+          },
+          "ten_one": {
+            "title": "Ten doors, one opened",
+            "setting": "Ten doors; the host knows and opens one.",
+            "reads": "D. L. Ferguson’s generalisation: with N doors, of which the host opens p, switching wins (1/N)·(N − 1)/(N − p − 1). For N = 10 and p = 1: 1/10·9/8 = 9/80.",
+            "why": "Checks the count where switching gains least: 11.25 % against staying’s 10 %. The nine tenths not on your door spread over eight closed doors."
+          },
+          "ten_all_but_one": {
+            "title": "Ten doors, all but one opened",
+            "setting": "Ten doors; the host knows and opens eight.",
+            "reads": "With p = N − 2 doors opened, Ferguson’s chance becomes (N − 1)/N: 9/10 for ten doors. Marilyn vos Savant’s million doors are the same idea: the host opens all but yours and one other.",
+            "why": "Checks the other end: the host’s eight goats put nine tenths on the one door he leaves closed."
+          },
+          "monty_fall": {
+            "title": "A host who opens at random",
+            "setting": "Three doors; the host opens one at random.",
+            "reads": "Rosenthal’s rule of proportion: the door the host falls against shows no car with 1, 1 and 0 if the car is behind door 1, 2 or 3. The car’s chances are in the same proportion, 1/2, 1/2 and 0: switching wins 1/2.",
+            "why": "Checks that the page counts only the games in which the host happens to show a goat. Counting the games that show the car as lost would give switching 1/3, counting them as won 2/3."
+          },
+          "seeded_run": {
+            "title": "A thousand games",
+            "setting": "Three doors, a host who knows, a thousand games, seed 1975.",
+            "reads": "Switching wins each game with p = 2/3. So the share of N games scatters about p with the standard error √(p·(1 − p)/N), 1.49 percentage points for a thousand games.",
+            "why": "Checks the games the page plays: switching wins 670 of the thousand, 67.0 %, 0.2 standard errors above 2/3. Three are allowed, 6.71 % of 2/3. A random generator that favoured one door would fail here.",
+            "step": "The sources give the binomial distribution’s mean n·p and variance n·p·(1 − p), and the standard error σ/√N of a mean of N values. A game counts 1 when switching wins, else 0: mean p, spread σ = √(p·(1 − p)). The share of games won is the mean of N such values. It lies more than three standard errors off in only about three runs in a thousand; that is the deviation allowed, 3·√(2/9)/√1000 divided by 2/3 = 6.71 %."
+          }
+        }
+      },
+      "symbols": {
+        "doors_stay": "chance that staying with the first pick wins",
+        "doors_switch": "chance that switching wins",
+        "doors_N": "number of doors",
+        "doors_p": "doors the host opens",
+        "doors_a_d": "the car is behind door d",
+        "doors_b": "the door the host falls against shows no car",
+        "doors_share": "share of the N games switching has won",
+        "doors_wins": "games switching has won",
+        "doors_games": "games played",
+        "doors_chance": "chance that switching wins a game",
+        "doors_error": "standard error of the share"
+      }
+    }
+  }
+}

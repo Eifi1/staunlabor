@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "laser": {
+      "at": {
+        "box": "Entre dos espejos hay átomos. El espejo izquierdo devuelve toda la luz, el derecho deja salir una parte. Una bomba da energía a los átomos: los excita. Un átomo excitado devuelve esa energía como un destello de luz, un fotón.",
+        "play": "Empiece con un bombeo débil: un resplandor hacia todos los lados. Después bombee fuerte y espere unos segundos. Al final, cambie el espejo derecho por simple vidrio.",
+        "real": "Theodore Maiman encendió el primer láser el 16 de mayo de 1960, con un rubí. Los punteros láser cuya radiación supera cierta intensidad pueden causar graves daños en los ojos, escribe la Oficina Federal de Salud Pública de Suiza. Allí solo se permiten los de clase 1, y solo en interiores."
+      },
+      "scene": {
+        "full": "100 %",
+        "part": "{{r}} %",
+        "pump": "Bomba",
+        "beam": "Haz"
+      },
+      "chart": {
+        "axis_pump": "Bombeo p, por vida media",
+        "beam": "fotones en el haz, por vida media",
+        "excited": "átomos excitados",
+        "threshold": "umbral",
+        "none": "sin umbral: faltan átomos",
+        "caption": "Ambas líneas según las ecuaciones de balance, para el espejo elegido. Punto lleno: su ajuste. Punto hueco: contado en la caja durante las últimas cinco vidas medias. A trazos: los átomos excitados que exige el espejo."
+      },
+      "modes": {
+        "axis_photons": "fotones n en el haz entre los espejos",
+        "axis_times": "bombeo, en múltiplos del umbral",
+        "usual": "láser corriente",
+        "box": "nuestra caja",
+        "lamp": "bombilla, 2800 K",
+        "half": "n = 1: la mitad, llamados"
+      },
+      "play": {
+        "title": "Átomos entre dos espejos",
+        "hint": "Elija con cuánta fuerza se bombea y cuánta luz devuelve el espejo derecho. La caja tira los dados para cada átomo y cada fotón.",
+        "weak": "Bombeo débil",
+        "strong": "Bombeo fuerte",
+        "mirror_pick": "Espejo derecho",
+        "mirrors": {
+          "glass": "Simple vidrio, 4 %",
+          "half": "50 %",
+          "good": "80 %"
+        },
+        "pump": "Bombeo p",
+        "pump_hint": "Cuántas veces, en promedio, la bomba excita un átomo en reposo en el tiempo que uno excitado seguiría así sin otra luz (su vida media, tres segundos en la imagen). La marca es el umbral.",
+        "mirror": "El espejo derecho devuelve",
+        "mirror_hint": "El resto sale: es el haz. Ya el simple vidrio devuelve un 4 %.",
+        "caption": "Los puntos llenos son átomos excitados, los vacíos están en reposo. Un trazo rojo es un fotón: horizontal en el haz, inclinado si escapa por un lado. Los llamados vuelan junto al que los llamó, de ahí los grupos. A cámara lenta, sin escala.",
+        "excited_tile": "Átomos excitados, ahora",
+        "excited_note": "harían falta {{need}}",
+        "inside_tile": "Fotones en el haz entre los espejos, ahora",
+        "called_tile": "De ellos llamados, en promedio",
+        "beam_tile": "Salen por vida media, calculado",
+        "counted_tile": "Salen por vida media, contado",
+        "threshold_tile": "Umbral: bombeo p*",
+        "status": {
+          "off": "La bomba está parada: no entra más energía. Lo que aún brilla se apaga.",
+          "never": "Este espejo deja salir demasiado: exige {{need}} átomos excitados y en la caja hay {{all}}. Por mucho que bombee, no será un láser.",
+          "below": "Por debajo del umbral: en el espejo se pierde más luz de la que añaden los fotones llamados. De la luz del haz, en promedio, el {{share}} % es llamada.",
+          "above": "Por encima del umbral: de la luz del haz, en promedio, el {{share}} % es llamada. Lo que bombee de más va en su mayor parte al haz."
+        }
+      },
+      "model": {
+        "intro": "Un átomo excitado tiene dos caminos. Destella por sí solo, en algún momento y en alguna dirección. O lo llama un fotón que pasa: entonces el átomo emite un segundo fotón, del mismo color, en la misma dirección y al compás del primero. En física se llama emisión estimulada; Einstein la predijo en 1916.",
+        "called": "Cuantos más fotones de una clase hay ya, antes se suma el siguiente. Uno solo llama, en promedio, a tantos como vienen por sí solos: la mitad son llamados. Con cien, son 99 de cada 100.",
+        "axis": "Los espejos seleccionan. Solo la luz que va y viene exactamente vuelve a pasar junto a los mismos átomos. La luz inclinada se va tras un solo paso. Por eso surge un haz y no un resplandor hacia todos los lados.",
+        "rates": "El balance de la caja, por vida media. Arriba, los átomos: la bomba excita a los que reposan; los excitados destellan por sí solos o son llamados. Abajo, la luz del haz: fotones llamados, un hilillo de los que vienen solos y lo que el espejo deja salir.",
+        "mirror": "El umbral: en la ida y la vuelta debe sumarse tanta luz como deja salir el espejo. Si devuelve la mitad, en nuestra caja hacen falta 34,7 átomos excitados; con el 80 %, solo 11,2. El simple vidrio exige 161, y solo hay 120.",
+        "pump": "Con esta fuerza debe trabajar la bomba para mantener excitados tantos átomos aunque destellen por sí solos. Con el espejo del 50 %, p* = 0,41.",
+        "clamped": "Por encima del umbral, el número de átomos excitados casi se detiene. Si siguiera subiendo, la luz crecería cada vez más deprisa, y eso vuelve a llamar enseguida a los átomos. De p = 0,5 a 1,5, con el espejo del 50 %, solo crece de 31 a 34, pero el haz, de 16 a 97 fotones por vida media.",
+        "picture": "Los trazos que vuelan son una imagen. Lo que da la teoría son frecuencias: cuántas veces destella un átomo, cuántos fotones llegan a un detector. Dónde está un fotón concreto por el camino, no lo dice."
+      },
+      "computed": {
+        "system": "La caja tiene 24 columnas de 5 átomos. En cada paso, cada fotón avanza una columna y cada átomo tira los dados. Las líneas del diagrama salen de las dos ecuaciones de balance; la caja, solo de los dados.",
+        "steady": "Cuando ya nada cambia, los dos lados del balance son cero. De ahí sale una ecuación cuadrática para el número de fotones; esta es su solución positiva.",
+        "dice": "Muy por encima del umbral, dados y ecuación coinciden: con p = 1 y el espejo del 50 %, la ecuación da 55 fotones por vida media, y la caja dio 53 en nuestra prueba. Cerca del umbral se aparta más, porque sus fotones llegan a ráfagas: con p = 0,6 dio en una prueba una quinta parte menos.",
+        "lamp": "Tantos fotones de una clase contiene la luz de un cuerpo incandescente. Para un filamento a 2800 K y luz roja de 632,8 nm son 0,0003: solo uno de cada 3400 fotones, más o menos, es llamado.",
+        "tube": "Tantos hay en un láser de verdad. Uno de helio-neón de 1 mW, con 30 cm entre los espejos, uno de los cuales deja salir el 1 %, contiene más de 600 millones, repartidos entre unas pocas clases.",
+        "assumed": "Los números de la caja son supuestos: un fotón llama a uno de cada cien átomos excitados junto a los que pasa, una vida media dura tres idas y vueltas de la luz, y 6 de cada 100 destellos van por sí solos al haz. En los láseres corrientes son muchos menos: más o menos de uno de cada cien mil a uno de cada cien millones.",
+        "left_out": "No se calculan las pérdidas dentro de la caja, la luz que absorben los átomos en reposo, varias clases de luz a la vez, la onda misma ni cómo se ensancha el haz. Tampoco que muchos láseres de estado sólido parpadean al encenderse. Y el rubí de Maiman funciona de otro modo que nuestra caja: sus átomos vuelven al estado fundamental y allí pueden absorber de nuevo la luz."
+      },
+      "sweet": {
+        "trick": "En una lámpara, cada átomo destella por su cuenta, cuando y hacia donde sea. En el láser, casi todos los fotones fueron llamados por uno que ya estaba allí: el mismo color, la misma dirección, el mismo compás. Esa es la diferencia.",
+        "jump": "Para que ocurra, cada fotón debe tener en promedio al menos un sucesor antes de perderse por el espejo. Por debajo queda en un resplandor; por encima, la luz crece hasta que la bomba ya no da abasto.",
+        "caption": "Ambos ejes en pasos de diez, calculados para láseres a los que no se les acaban los átomos. Láser corriente: uno de cada diez millones de destellos va por sí solo al haz. Entre la mitad y el doble del umbral, n salta allí de 1 a 10 millones. Nuestra pequeña caja solo tiene un codo suave."
+      },
+      "symbols": {
+        "s": "parte de la luz del haz que es llamada",
+        "n": "fotones en el haz entre los espejos",
+        "N": "átomos excitados",
+        "M": "todos los átomos de la caja, 120",
+        "p": "cuántas veces se excita un átomo en reposo por vida media",
+        "b": "parte de los destellos que van por sí solos al haz, 0,06",
+        "k": "cuánta luz deja salir el espejo por vida media",
+        "t": "tiempo, contado en vidas medias de un átomo excitado",
+        "R": "parte que devuelve el espejo derecho",
+        "q": "probabilidad de que un fotón que pasa llame a un átomo excitado, 0,01",
+        "Nth": "átomos excitados en el umbral",
+        "pth": "bombeo en el umbral",
+        "A": "abreviatura: la mitad de k·(p + 1) − b·p·M",
+        "h": "constante de Planck, 6,626·10⁻³⁴ J·s",
+        "c": "velocidad de la luz",
+        "lambda": "longitud de onda de la luz",
+        "kB": "constante de Boltzmann, 1,381·10⁻²³ J/K",
+        "T": "temperatura del filamento",
+        "P": "potencia del haz",
+        "L": "distancia entre los espejos",
+        "n_mode": "fotones de una clase, es decir, del mismo color y la misma dirección"
+      },
+      "view_scene": "La caja: átomos entre dos espejos, fotones que van y vienen, el haz que sale por la derecha",
+      "view_chart": "Fotones en el haz y átomos excitados, según la fuerza del bombeo",
+      "view_modes": "Fotones en el haz según el bombeo, para un láser corriente y nuestra caja, junto a una bombilla"
+    },
+    "checks": {
+      "cases": {
+        "laser": {
+          "mirror": {
+            "title": "Medio espejo: 34,7 átomos excitados",
+            "setting": "Espejo derecho 50 %, bombeo 0,4, justo por debajo del umbral.",
+            "reads": "Wikipedia: en el umbral, la ganancia de una ida y vuelta compensa todas las pérdidas, R₁·R₂·exp(2gl)·exp(−2αl) = 1.",
+            "why": "Comprueba qué exige el espejo de los átomos. Exacto salvo redondeo.",
+            "step": "En la caja, R₁ = 1 y α = 0. La ganancia de una ida, g·l, es el número de átomos excitados por una centésima. De 0,5·exp(0,02·N) = 1 resulta N = ln 2/0,02."
+          },
+          "balance": {
+            "title": "26,5 fotones mantienen el equilibrio",
+            "setting": "Espejo derecho 50 %, bombeo 1.",
+            "reads": "Saldutti, Yu y Mørk: las ecuaciones de balance para emisores excitados y fotones. Wikipedia: en el láser de cuatro niveles, el nivel inferior está prácticamente vacío.",
+            "why": "Comprueba el número de fotones cuando ya nada cambia. Exacto salvo redondeo.",
+            "step": "El nivel inferior está vacío, así que no se absorbe nada. Ambas ecuaciones igualadas a cero y despejada N: a la izquierda, lo que exige la luz; a la derecha, lo que deja la bomba. Se busca por bisección dónde coinciden."
+          },
+          "clamped": {
+            "title": "Más bombeo, apenas más átomos excitados",
+            "setting": "Espejo derecho 80 %, bombeo 1,5, unas quince veces el umbral.",
+            "reads": "Saldutti, Yu y Mørk: cuando el láser funciona, el número de emisores excitados queda fijo en su valor umbral. Aquí es ln(1/0,8)/0,02 = 11,16.",
+            "why": "Comprueba que los átomos ya no aumentan por encima del umbral. Se admite un 1 %: la regla solo es exacta para muchísimos fotones."
+          },
+          "dice": {
+            "title": "La caja de dados frente a la ecuación",
+            "setting": "Espejo derecho 50 %, bombeo 1; 30 vidas medias contadas, tras 8 para estabilizarse.",
+            "reads": "Las mismas ecuaciones de balance: lo que el espejo deja salir por vida media es k·n.",
+            "why": "Comprueba los dados que ve en la imagen con el cálculo a mano. Se admite un 10 %, porque los números al azar se dispersan.",
+            "step": "En cada ida y vuelta queda la parte R, y una vida media son tres: k = 3·ln 2 = 2,08. Por 26,5 fotones son 55,2 por vida media."
+          },
+          "lamp": {
+            "title": "Una bombilla: 0,0003 fotones",
+            "setting": "No es la caja: un filamento a 2800 K, luz roja de 632,8 nm.",
+            "reads": "Wikipedia, ley de Planck: la energía media de un modo de luz es, sin la energía del punto cero, ε/(exp(ε/kT) − 1), con ε para un fotón.",
+            "why": "Comprueba el número con el que la página compara lámpara y láser. Exacto salvo redondeo."
+          },
+          "tube": {
+            "title": "Un láser de verdad: 634 millones de fotones",
+            "setting": "No es la caja: láser de helio-neón, 1 mW, 632,8 nm, 30 cm entre los espejos, uno deja salir el 1 %.",
+            "reads": "Wikipedia: los láseres comerciales de helio-neón suelen medir de 15 a 50 cm y dan de 0,5 a 50 mW; el espejo de salida deja pasar alrededor del 1 %.",
+            "why": "Comprueba el orden de magnitud en un láser de verdad. Se admite un 1 %: a mano, el 1 % se pierde de golpe en cada ida y vuelta; la página lo calcula de forma continua.",
+            "step": "Un fotón se queda en promedio 100 idas y vueltas de 0,6 m, es decir, 0,2 microsegundos. En ese tiempo el láser emite 2·10⁻¹⁰ J, divididos por 3,14·10⁻¹⁹ J por fotón."
+          }
+        }
+      },
+      "symbols": {
+        "laser_Nth": "átomos excitados en el umbral",
+        "laser_N": "átomos excitados",
+        "laser_R": "parte que devuelve el espejo derecho",
+        "laser_q": "probabilidad de que un fotón que pasa llame a un átomo excitado, 0,01",
+        "laser_n": "fotones en el haz entre los espejos",
+        "laser_k": "cuánta luz deja salir el espejo por vida media",
+        "laser_b": "parte de los destellos que van por sí solos al haz, 0,06",
+        "laser_p": "cuántas veces se excita un átomo en reposo por vida media",
+        "laser_M": "todos los átomos de la caja, 120",
+        "laser_B": "fotones en el haz por vida media",
+        "laser_h": "constante de Planck",
+        "laser_c": "velocidad de la luz",
+        "laser_lambda": "longitud de onda de la luz",
+        "laser_kB": "constante de Boltzmann",
+        "laser_T": "temperatura del filamento",
+        "laser_P": "potencia del haz",
+        "laser_L": "distancia entre los espejos",
+        "laser_n_mode": "fotones de una clase, es decir, del mismo color y la misma dirección"
+      }
+    }
+  }
+}

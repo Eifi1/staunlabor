@@ -8,15 +8,14 @@ a gram of noise; the data sheets' figures; the bridge against Kirchhoff's laws; 
 
 from __future__ import annotations
 
-import json
 import math
-from pathlib import Path
 
 import pytest
 
 from staunlabor.domain.checks import results
 from staunlabor.domain.experiments import wheatstone_strain as engine
 from staunlabor.domain.experiments.wheatstone_strain import Scale, balance, figures
+from tests.unit.written_files import words_of
 
 pytestmark = pytest.mark.unit
 
@@ -147,8 +146,7 @@ def test_two_and_four_gauges_have_no_curve_and_warmth_only_changes_what_a_kilogr
 
 
 def test_the_years_of_the_bridge_and_of_the_gauge():
-    locale = Path(__file__).parents[3] / "frontend/src/shared/i18n/locales/en.json"
-    words = json.loads(locale.read_text(encoding="utf-8"))["experiments"]["straingauge"]["sweet"]["history"]
+    words = words_of("en")["experiments"]["straingauge"]["sweet"]["history"]
     assert f"in {CHRISTIE}" in words and f"in {WHEATSTONE}" in words
     assert "in the 1930s" in words and all(1930 <= year < 1940 for year in GAUGE_INVENTED)
 

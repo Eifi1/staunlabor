@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "loop": {
+      "at": {
+        "track": "Una pista per biglie con un giro della morte: la pallina scende rotolando lungo una rampa ripida, passa un breve tratto piano e poi fa un giro all’interno di un cerchio verticale, prima di uscire rotolando dall’altra parte.",
+        "try": "Lasciate andare la pallina da altezze diverse. Se parte troppo in basso, perde l’appoggio poco prima della cima e cade attraverso il giro. Da che altezza deve partire almeno? E una pallina che rotola ha bisogno di più rincorsa di un blocco che scivola senza attrito?"
+      },
+      "view_scene": "La pista vista di lato con la rampa, il giro della morte e l’uscita, la pallina e la spinta della pista",
+      "view_push": "La spinta della pista lungo il giro",
+      "view_trick": "L’altezza di partenza minima in funzione della distanza delle rotaie",
+      "play": {
+        "title": "Lasciar andare la pallina",
+        "hint": "Regolate l’altezza di partenza, il corpo e la pista; ogni cambiamento fa ripartire la pallina. «Quanto basta» imposta l’altezza minima da cui resta sulla pista in cima.",
+        "just_enough": "Quanto basta",
+        "body": "Corpo",
+        "solid": "Pallina piena",
+        "hollow": "Pallina cava",
+        "block": "Blocco",
+        "start": "Altezza di partenza",
+        "start_hint": "A che altezza parte il centro della pallina sopra il suo punto più basso nel giro.",
+        "gap": "Distanza delle rotaie",
+        "gap_hint": "A che distanza due rotaie toccano la pallina; 0 è una pista piatta. Più la pallina sta in basso tra le rotaie, più gira veloce. Il segno: come le pareti di una canalina ad angolo retto. Un blocco ci scivola sopra; per lui la distanza non conta.",
+        "ball": "Diametro della pallina",
+        "ball_hint": "Quanto è grande la pallina, per il blocco la sua altezza. Il suo centro percorre un cerchio più piccolo del giro del suo raggio di rotolamento. Il segno: 2 cm come in questa pagina.",
+        "radius": "Raggio del giro",
+        "radius_hint": "Il raggio della pista su cui corre la pallina nel giro. Il segno: 15 cm come in questa pagina.",
+        "caption": "La pista di lato, in scala: a sinistra la rampa, il giro, a destra l’uscita. Tratteggiata, l’altezza di partenza minima. La freccia colorata sulla pallina è la spinta della pista, quella grigia il suo peso; dopo la caduta, tratteggiato il volo.",
+        "push_caption": "La spinta della pista lungo il giro, in multipli del peso, dal punto più basso (0°) alla cima (180°). Continua dove la pallina è sulla pista; dove la curva scenderebbe sotto zero la pista dovrebbe tirare, e la pallina cade.",
+        "least_tile": "Altezza minima",
+        "ratio_tile": "Minima, in raggi",
+        "path_tile": "Raggio di percorso ρ",
+        "spin_tile": "Energia nella rotazione",
+        "foot_tile": "Spinta in basso",
+        "top_tile": "Spinta in cima",
+        "not_reached": "non raggiunta",
+        "speed_tile": "Velocità in basso",
+        "leave_tile": "Cade a",
+        "status": {
+          "through": "Ce la fa: in cima ancora {{v}} m/s, e lì la pista spinge con {{g}} volte il peso. Servono almeno {{least}} cm.",
+          "falls": "Troppo in basso: a {{phi}}°, a {{h}} cm di altezza, la pista smette di spingere. Da lì volo libero attraverso il giro, impatto a {{land}}°. Servirebbero {{least}} cm.",
+          "back": "Non oltre la metà: a {{phi}}° la velocità è finita, e si torna indietro alla partenza. Servirebbero {{least}} cm."
+        }
+      },
+      "scene": {
+        "least": "necessaria: {{h}} cm"
+      },
+      "chart": {
+        "axis_phi": "Angolo φ dal punto più basso",
+        "axis_push": "Spinta (× peso)"
+      },
+      "trick": {
+        "caption": "L’altezza di partenza minima in raggi ρ in funzione della distanza delle rotaie divisa per il diametro: per la pallina piena, quella cava e il blocco, che non rotola. Il punto è l’impostazione qui sopra.",
+        "axis_gap": "Distanza rotaie / diametro",
+        "axis_least": "altezza minima / ρ",
+        "dot": "{{r}} ρ"
+      },
+      "model": {
+        "intro": "In cima al giro la pallina sta a testa in giù. Lì la pista può solo spingerla verso il basso, non trattenerla: la gravità da sola deve almeno tenerla sul suo cerchio. Per questo la pallina ha bisogno di abbastanza velocità in cima, e deve portarsela dalla partenza.",
+        "top": "In cima la gravità deve fornire almeno la forza che tiene la pallina sul cerchio: v² ≥ g·ρ. ρ è il raggio del cerchio percorso dal suo centro, più piccolo del giro del suo raggio di rotolamento.",
+        "spin": "Una pallina che rotola gira attorno alla linea su cui poggia, ω = v/r_c, e oltre all’energia di moto ½mv² porta l’energia di rotazione ½Iω². Insieme fanno ½(1 + κ)mv²: dell’energia dell’altezza che perde, la quota κ/(1 + κ) va nella rotazione.",
+        "spin_numbers": "Su una pista piatta (r_c = r) sono 2/7, cioè il 28,6 %, per la pallina piena, k = 2/5, e il 40 % per quella cava, k = 2/3. Un blocco che scivola senza attrito non gira: κ = 0.",
+        "rails": "Su due rotaie che toccano la pallina a distanza w, essa poggia su una linea più vicina al suo centro. Rotola sul raggio più corto r_c e a parità di velocità gira più in fretta.",
+        "rails_numbers": "Se le rotaie toccano la pallina di 2 cm a 14,1 mm l’una dall’altra, come le pareti di una canalina ad angolo retto, r_c = r/√2 e κ raddoppia: il 44,4 % dell’energia di moto va nella rotazione.",
+        "least": "Energia dalla partenza alla cima, 2ρ sopra il punto più basso, con la velocità minima che lì basta: almeno a questa altezza deve partire il centro della pallina, misurata dal suo punto più basso.",
+        "least_numbers": "Nel giro di questa pagina, di 15 cm di raggio, ρ vale 14 cm per la pallina di 2 cm: il blocco ha bisogno di 35,0 cm (2,5 ρ), la pallina piena di 37,8 cm (2,7 ρ), quella cava di 39,7 cm, la pallina piena nella canalina ad angolo retto di 41,4 cm (2,9 ρ).",
+        "push": "Con che forza la pista spinge la pallina, in multipli del suo peso, all’angolo φ dal punto più basso: più forte in basso, più debole in cima.",
+        "push_numbers": "Dalla sua altezza minima il blocco è spinto in basso con sei volte il suo peso, sul lato con tre volte, in cima per niente. La pallina piena lì è più lenta: in basso 4,86 volte, sul lato 2,43 volte.",
+        "leave": "Se parte più in basso, ma sopra la metà del giro, la spinta arriva a zero prima della cima, all’angolo φ_a. Da lì la pallina vola come una pietra lanciata, conservando la sua rotazione, e ritocca il cerchio dopo il tempo τ (derivato: solo allora il volo torna a distanza ρ dal centro del cerchio).",
+        "leave_numbers": "Da 36 cm, la partenza di questa pagina, la pallina piena perde l’appoggio a 157,6°, 26,9 cm sopra il suo punto più basso, vola 0,18 s e ritocca la pista a 247,3°. Sotto la metà del giro, sotto 14 cm, non perde mai l’appoggio: si ferma e torna indietro, da 10 cm a 73,4°.",
+        "coaster_intro": "Le montagne russe non hanno giri circolari. Un cerchio spinge i passeggeri in basso con sei volte il loro peso già dall’altezza d’ingresso minima, e all’entrata la spinta salta di colpo da uno a sei. Per questo i giri sono stretti in cima e larghi in basso, come una goccia capovolta; Werner Stengel li costruì con clotoidi, la cui curvatura cresce in modo uniforme lungo il percorso.",
+        "coaster": "Pendrill (2005): se il raggio di curvatura di una pista cresce con la profondità sotto la partenza, l’accelerazione centripeta resta ovunque la stessa, e il passeggero sente al massimo quella e il suo peso."
+      },
+      "computed": {
+        "system": "Sulla pista la pallina ha una sola coordinata, il percorso s del suo centro lungo la pista. La gravità lungo la pista la accelera, divisa con la rotazione: un’equazione differenziale del secondo ordine. La rampa, la curva, il tratto piano, il cerchio e l’uscita danno in ogni punto la pendenza θ e la curvatura c.",
+        "motion": "Il moto lungo la pista e la spinta della pista: dove arriverebbe a zero, la pallina lascia la pista.",
+        "solved": "La pagina risolve l’equazione con il metodo classico di Runge-Kutta in passi di un millisecondo, e divide un passo dove due pezzi della pista si incontrano, perché nessun passo scavalchi un salto della curvatura. L’energia si conserva così fino a pochi miliardesimi. Dove la pallina cade, la pagina lo prende dalla formula sopra; il volo e l’impatto li calcola come la parabola di una pietra lanciata.",
+        "left_out": "Tralasciato: ogni perdita. Mamola e Dittrich dovettero lasciar andare la loro pallina da 91 cm invece dei 58 cm di questo calcolo; perdeva di più all’ingresso nel cerchio, con uno strattone quando la spinta salta di colpo. Inoltre: che una pallina vera scivola poco prima di cadere, perché la debole spinta non la trattiene più; l’impatto dopo il volo; l’aria; che su una pista vera l’entrata e l’uscita del giro stanno una accanto all’altra."
+      },
+      "sweet": {
+        "trick": "In cima al giro conta solo la velocità: v² ≥ g·ρ vale per il blocco come per la pallina. Ma la pallina deve portare più energia, perché gira anche. Più sta in basso tra due rotaie, più corto è il suo raggio di rotolamento, più in fretta gira e più in alto deve partire.",
+        "numbers": "Su una pista piatta la pallina piena ha bisogno di 2,7 raggi di percorso invece di 2,5, quella cava di 2,83. Con rotaie che toccano la pallina a 0,8 della sua larghezza, la piena ha bisogno di 3,06, la cava di 3,43."
+      },
+      "symbols": {
+        "v": "velocità del centro",
+        "g": "accelerazione di gravità",
+        "rho": "raggio del cerchio percorso dal centro",
+        "R": "raggio del giro dove poggia la pallina",
+        "rc": "raggio di rotolamento: distanza del centro dalla linea su cui poggia la pallina",
+        "m": "massa della pallina",
+        "h": "altezza di partenza del centro sopra il suo punto più basso",
+        "I": "momento d’inerzia della pallina rispetto al suo centro",
+        "omega": "velocità angolare della pallina",
+        "k": "fattore della pallina: 2/5 piena, 2/3 cava",
+        "r": "raggio della pallina",
+        "kappa": "energia di rotazione diviso ½mv²",
+        "w": "distanza a cui le rotaie toccano la pallina",
+        "hmin": "altezza di partenza minima",
+        "N": "spinta della pista sulla pallina",
+        "phi": "angolo dal punto più basso del giro",
+        "phia": "angolo a cui la pallina cade",
+        "va": "velocità al momento della caduta",
+        "tau": "tempo di volo fino all’impatto",
+        "theta": "pendenza della pista",
+        "s": "percorso del centro lungo la pista",
+        "rk": "raggio di curvatura della pista",
+        "ht": "profondità sotto la partenza",
+        "top0": "raggio di curvatura e profondità in cima al giro",
+        "c": "curvatura della pista"
+      }
+    },
+    "checks": {
+      "cases": {
+        "loop": {
+          "block": {
+            "title": "Blocco: 35,0 cm, 2,5 ρ",
+            "setting": "Il blocco nel giro di questa pagina: 15 cm di raggio, 2 cm di altezza, il suo centro su un cerchio di 14 cm; partenza da 35 cm.",
+            "reads": "UCSB, dimostrazione 16.33: in cima v²/R deve eguagliare o superare g, R il raggio su cui viaggia la pallina. Senza il rotolamento deve partire almeno R/2 sopra la cima, (5/2)R sopra il punto più basso, tutto misurato al centro.",
+            "why": "Verifica l’altezza minima della pagina per un corpo che non rotola con il calcolo della fonte: 2 · 14 cm + 14 cm / 2 = 35,0 cm."
+          },
+          "solid": {
+            "title": "Pallina piena: 37,8 cm, 2,7 ρ",
+            "setting": "La pallina piena della pagina, 2 cm, su una pista piatta nello stesso giro; partenza da 37,8 cm.",
+            "reads": "UCSB 16.33: la pallina rotola anche, mgh = (1/2)mv² + (1/2)Iω² con I = 2mr²/5 e ω = v/r; dal punto più basso h = 2,5R senza e h = 2,7R con la rotazione. Wikipedia: I = 2/5·m·r² per una sfera piena.",
+            "why": "Verifica come la pagina conta la rotazione nell’energia: 2 · 14 cm + (7/10) · 14 cm = 37,8 cm."
+          },
+          "ucsb": {
+            "title": "La pallina della UCSB: 45,51 cm",
+            "setting": "La dimostrazione della UCSB: una pallina di 2 pollici, r = 25 mm, che rotola nella sua canalina con r_c = 22 mm, il suo centro su un cerchio di 16,5 cm; partenza dal segno della fonte, 50,5 cm.",
+            "reads": "UCSB 16.33: con il raggio di rotolamento più corto r_c, ω = v/r_c e h = R·[(1/2) + (1/5)(r²/r_c²)] sopra la cima; dal punto più basso 2R + 0,76R = 2,76R, 0,455 m per R = 0,165 m.",
+            "why": "Verifica il raggio di rotolamento sulle rotaie: la pagina le pone a 23,7 mm, così che r_c = 22 mm. A mano: 2 · 16,5 cm + 16,5 cm · (1/2 + (1/5) · 25²/22²) = 45,51 cm. Il segno della fonte sta l’11 % più in alto, a 50,5 cm: le perdite."
+          },
+          "vee": {
+            "title": "Canalina ad angolo retto: 2,9 ρ",
+            "setting": "La pallina piena della pagina in una canalina ad angolo retto le cui pareti la toccano a 14,1 mm l’una dall’altra, in un giro di 20 cm; partenza da 58 cm.",
+            "reads": "Physics Today su Mamola e Dittrich (2021): la loro pista era una striscia di alluminio piegata ad angolo retto, il raggio di rotolamento efficace minore del raggio della pallina; senza perdite la pallina dovrebbe partire da 2,9 volte il raggio del giro, sulla loro pista da 58 cm.",
+            "why": "Verifica le rotaie con una seconda fonte: in un angolo retto le pareti toccano la pallina a 45°, r_c = r/√2 e r²/r_c² = 2, quindi 2 + 1/2 + 2/5 = 2,9."
+          },
+          "six_g": {
+            "title": "Blocco in basso: sei volte",
+            "setting": "Il blocco della pagina dalla sua altezza minima, 35 cm.",
+            "reads": "Pendrill (2005): se in cima il viaggio è appena senza peso, a₀ = g, l’accelerazione centripeta sul lato è a₀ + 2g = 3g e in basso a₀ + 4g = 5g; le forze g sono 3g e 6g.",
+            "why": "Verifica la spinta della pista nel punto più basso: 5g per il cerchio e 1g contro il peso, in tutto sei volte il peso."
+          },
+          "leaves": {
+            "title": "Blocco da 28 cm: cade a 131,81°",
+            "setting": "Il blocco della pagina, lasciato andare da 28 cm, il doppio del raggio del cerchio percorso dal suo centro.",
+            "reads": "UCSB 16.33: in cima v²/R deve eguagliare o superare g. In generale la pista spinge con N = m·v²/ρ + m·g·cos φ, e l’energia dà v² = 2g·(h − ρ(1 − cos φ)).",
+            "why": "Verifica dove il percorso della pagina, calcolato passo per passo, lascia la pista, rispetto al punto in cui N arriva a zero, cercato a mano per bisezione: cos φ = −2/3, 131,81°, a 23,3 cm di altezza. Derivato: le fonti nominano solo la cima.",
+            "step": "Nessuna fonte dà il punto in cui il blocco cade, solo la cima. Lungo il percorso la pista spinge con N = m·v²/ρ + m·g·cos φ, e l’energia dà v² = 2g·(h − ρ(1 − cos φ)); N = 0 dà cos φ = −2(h − ρ)/(3ρ), quindi −2/3 per h = 2ρ."
+          }
+        }
+      },
+      "symbols": {
+        "loop_v": "velocità del centro della pallina",
+        "loop_R": "raggio del cerchio percorso dal centro",
+        "loop_h": "altezza di partenza del centro sopra il suo punto più basso",
+        "loop_m": "massa della pallina",
+        "loop_I": "momento d’inerzia della pallina",
+        "loop_omega": "velocità angolare della pallina",
+        "loop_r": "raggio della pallina",
+        "loop_rc": "raggio di rotolamento della pallina",
+        "loop_a0": "accelerazione centripeta in cima",
+        "loop_ab": "accelerazione centripeta in basso",
+        "loop_N": "spinta della pista",
+        "loop_phi": "angolo dal punto più basso",
+        "loop_rho": "raggio del cerchio percorso dal centro"
+      }
+    }
+  }
+}

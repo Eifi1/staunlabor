@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "beam": {
+      "at": {
+        "bulb": "A glass bulb, 16 cm across, holds a little gas. At its foot an electron gun shoots a fine beam of electrons sideways. Where the electrons strike the gas, it glows: the beam can be seen. With nothing near, it runs straight to the glass.",
+        "magnet": "Hold a magnet to the glass and the beam bends. Which way? Turn the magnet round and hold it there again.",
+        "coils": "Either side of the bulb stands a large coil. With a current in them the beam curls into a closed circle: more current, a smaller circle; more voltage at the gun, a larger one. Turn the bulb, and the circle becomes a helix."
+      },
+      "view": "The glass bulb between its two coils, with the electron gun, the scale and the glowing beam",
+      "play": {
+        "title": "Bend the beam",
+        "hint": "Turn up the voltage and the coils' current, turn the bulb, and hold the magnet to the glass: drag it over the bulb or tap where it should go.",
+        "voltage": "Voltage at the gun",
+        "voltage_hint": "Accelerates the electrons. Four times the voltage, twice the speed.",
+        "current": "Current in the coils",
+        "current_hint": "The same current flows round both coils, the same way. No current, no field.",
+        "tilt": "Bulb turned",
+        "tilt_hint": "Turns the bulb about its upright axis, so that the gun shoots partly along the coils' field. Seen at a slant, the helix shows.",
+        "view": "View",
+        "view_front": "From the front",
+        "view_side": "At a slant",
+        "magnet": "Magnet at the glass",
+        "magnet_hint": "A bar magnet held in front of the bulb, one pole towards the glass. Drag it over the bulb, or tap where it should go.",
+        "flip": "Turn the magnet round",
+        "gap": "Magnet from the glass",
+        "gap_hint": "From the glass to the magnet's near pole. Far off, it hardly bends the beam.",
+        "grip": "Magnet",
+        "grip_at": "from the bulb's middle x = {{x}} cm, y = {{y}} cm",
+        "north_in": "North pole to the glass",
+        "south_in": "South pole to the glass",
+        "caption": "The bulb in a dark room, the beam glowing. The white dots are electrons, slowed down very much, leaving the gun at equal steps of time. The scale up from the gun reads a circle's diameter in centimetres; the magnet's letter is the pole facing you.",
+        "status_circle": "A closed circle, {{d}} cm across.",
+        "status_open": "The circle would be {{d}} cm across: the beam strikes the glass first.",
+        "status_straight": "No field: the beam runs straight to the glass.",
+        "status_helix": "A helix: turns {{d}} cm across, each {{p}} cm further along the field.",
+        "status_magnet": "{{pole}}, {{gap}} cm in front of it. Under the magnet, in the beam's plane, its field is {{mt}} mT.",
+        "speed": "Speed",
+        "field": "Coils' field",
+        "radius": "Radius",
+        "pitch": "Pitch",
+        "magnet_field": "Magnet under it",
+        "period": "Once round",
+        "verdict": "No longer: at {{low}} V as at {{high}} V an electron goes round once in {{time}} ns. The faster one runs the larger circle in the same time."
+      },
+      "model": {
+        "intro": "At the foot of the bulb the gun heats a cathode. The electrons that leave it are drawn through a hole in the anode by the voltage U and fly on with its energy.",
+        "energy": "The voltage's energy becomes motion. At 200 V the electrons fly 8388 km a second, 2.8 % of the speed of light. Relativity can be left out: it would make the circle 0.01 % larger, 0.015 % at 300 V.",
+        "force": "The magnetic force stands at right angles to the motion: it turns the electron, but never speeds it up. In an even field across the beam it therefore goes round a circle, the larger the faster it is, the smaller the stronger the field.",
+        "coils": "Two coils as far apart as their radius, with the same current round both, make an even field between them (Helmholtz). The page's coils, 130 turns each, 15 cm in radius, give 0.779 mT per ampere, 1.169 mT at 1.5 A.",
+        "uneven": "Even, but not quite: along the coils' axis the field is 2.5 % weaker 6 cm from the middle, 5.4 % in the coils' planes. The page takes the field in the middle for the whole bulb.",
+        "radius": "Both together give the circle. At 200 V and 1.5 A it is 4.08 cm in radius, 8.2 cm across. Four times the voltage makes it twice as large, twice the current half as large. Inside the bulb it closes up to 13 cm across; at 1 A, from 230 V on, the beam strikes the glass first.",
+        "helix": "Turned, the gun shoots partly along the field. That part of the speed the field leaves alone; the rest goes round. The circle becomes a helix: with the bulb turned 10°, its turns are 4.02 cm in radius, each 4.45 cm further on.",
+        "magnet": "The magnet is taken as two poles at its ends, 6 cm apart, with a moment of 6 A·m² (assumed: a strong bar of neodymium). A north pole's field points away from it, a south pole's towards it, each weakening with the square of the distance. Held 1 cm from the glass over the beam, the magnet makes 1.49 mT there, more than the coils. The near pole has the most say: turned round, the magnet bends the beam the other way."
+      },
+      "symbols": {
+        "e": "Elementary charge",
+        "u": "Voltage at the gun",
+        "m": "Mass of the electron",
+        "v": "Speed of the electrons",
+        "f": "Force on an electron",
+        "b": "Magnetic field",
+        "r": "Radius of the circle",
+        "mu0": "Magnetic constant",
+        "n": "Turns of each coil",
+        "i": "Current in the coils",
+        "r_coil": "Radius of the coils, and their distance apart",
+        "em": "Charge of the electron over its mass",
+        "r_h": "Radius of the helix's turns",
+        "p": "Pitch: how far the helix advances in one turn",
+        "beta": "Angle the gun is turned out of the coils' plane",
+        "b_m": "The magnet's field",
+        "q": "Pole strength",
+        "x": "Position of the electron",
+        "x_poles": "Positions of the north and the south pole",
+        "moment": "Magnetic moment of the magnet",
+        "ell": "Distance between the poles",
+        "v_vec": "Velocity of the electron",
+        "t": "Time",
+        "b_coils": "The coils' field, the middle's",
+        "h": "Time step",
+        "omega": "How fast the field turns the electron",
+        "period": "Time once round"
+      },
+      "computed": {
+        "system": "The page steps the beam: the electron's position and velocity, six numbers, through the coils' field and the magnet's together – in your browser, by the same rules as the page's engine.",
+        "motion": "Only the magnetic force changes the velocity, and the velocity the position. Classical Runge–Kutta, each step a 240th of a turn in the field where it starts, at most 2 mm.",
+        "step": "In the coils' field alone every step is the same, and a circle's top is its 120th step. The beam ends where it meets the glass, where it runs into the back of the gun after a closed turn (at the page's setting after 220 steps), or after 6000 steps if a magnet has caught it.",
+        "check": "The magnetic force does no work, so the electron must stay as fast as the gun made it. In every beam the page draws it does, to 10⁻⁸.",
+        "left_out": "Left out: the gas, in which the electrons that make it glow lose a little energy, and the beam's spreading; the field's unevenness across the bulb and the Earth's field; the magnet's true shape, whose poles lie a little inside its ends; relativity."
+      },
+      "sweet": {
+        "trick": "The trick: every circle takes the same time. A faster electron runs a larger circle, larger in the same proportion as it is faster, so it is back at the gun just as soon.",
+        "period": "Once round: the circumference over the speed. The speed cancels; only the field remains.",
+        "numbers": "At 1.5 A an electron goes round in 30.6 ns: at 100 V on a circle 5.8 cm across, at 300 V on one 10.0 cm across. The dots show it: whatever the voltage, the same number of them lie on the circle.",
+        "weigh": "And the circle weighs the electron. From the voltage, the field and the circle's radius follows its charge over its mass. Read off the page's circle: 1.75882001·10¹¹ C/kg; CODATA gives 1.75882000838·10¹¹ C/kg.",
+        "em": "The energy from the voltage and the circle from the field, solved for e/m."
+      },
+      "chart": {
+        "radius": "Radius of the circle",
+        "period": "Once round",
+        "voltage": "Voltage at the gun",
+        "caption": "At 1.5 A: the circle's radius grows with the square root of the voltage; the time once round stays the same."
+      }
+    },
+    "checks": {
+      "cases": {
+        "beam": {
+          "charge_to_mass": {
+            "title": "The circle gives back e/m",
+            "setting": "200 V and 1.5 A, the bulb not turned; the circle's diameter read off the traced beam, from the gun's hole to its top.",
+            "reads": "A fine-beam tube's measurement: the energy e·U = ½·m·v² and the circle e·v·B = m·v²/r give e/m = 2U/(r²B²). CODATA 2022 gives 1.758 820 008 38·10¹¹ C/kg.",
+            "why": "Checks the whole beam at once: the speed from the voltage, the turning in the field and the steps. The traced circle gives e/m to 2.7·10⁻¹⁰."
+          },
+          "helmholtz": {
+            "title": "The field between the coils",
+            "setting": "2 A in both coils, each of 130 turns and 15 cm radius, 15 cm apart.",
+            "reads": "Two coils of n turns and radius R, as far apart as their radius, the current I: between them, in the middle, B = (4/5)^(3/2)·μ₀·n·I/R.",
+            "why": "Checks the field the page computes as the sum of the two coils' fields on their axis: 1.5586 mT. The source takes μ₀ as 4π·10⁻⁷, the page CODATA 2022's value: 1.3·10⁻¹⁰ apart."
+          },
+          "radius": {
+            "title": "The circle at 100 V and 1 A",
+            "setting": "100 V at the gun, 1 A in the coils: a field of 0.779 mT.",
+            "reads": "A charge moving across an even magnetic field goes round a circle of radius r = m·v/(|q|·B).",
+            "why": "Checks the radius the page states: 4.33 cm.",
+            "step": "The speed comes from the voltage: e·U = ½·m·v², so v = √(2·(e/m)·U). The field comes from the coils, as in the case before."
+          },
+          "pitch": {
+            "title": "One turn of the helix",
+            "setting": "The bulb turned 10°, 200 V and 1.5 A; how far the traced beam has come along the field after one turn.",
+            "reads": "Along the field the motion is even, across it a circle: together a helix. Once round takes T = 2π·r/v⊥.",
+            "why": "Checks the helix the page draws: 4.45 cm a turn.",
+            "step": "Across the field the speed v·cos β goes round in T = 2π·m/(e·B), whatever its size. In that time the speed along the field, v·sin β, carries the beam p = v·sin β·T further."
+          },
+          "dipole": {
+            "title": "Far off, the magnet is a dipole",
+            "setting": "The magnet, its north pole to the glass, 30 cm in front of it, the coils off; its field at the gun's hole.",
+            "reads": "Far enough away, every magnet is a magnetic dipole: two poles moved together, their strength raised so that their product stays the same. Its field is B = (μ₀/4π)·(3r(m·r)/r⁵ − m/r³).",
+            "why": "Checks the page's magnet, two poles 6 cm apart: from 39 cm away its field is the dipole's to 1.2 %, which a magnet of finite length keeps."
+          },
+          "no_work": {
+            "title": "The magnet does no work",
+            "setting": "200 V and 1.5 A, the magnet's south pole 1 cm from the glass: the beam curls tightly and runs out to the glass.",
+            "reads": "The magnetic force changes the direction of a charge's motion, but does no work on it: v·(v × B) is zero.",
+            "why": "Checks the steps: at the glass the electron is still as fast as it left the gun, to 1.5·10⁻⁹."
+          }
+        }
+      },
+      "symbols": {
+        "beam_em": "charge of the electron over its mass",
+        "beam_U": "voltage at the gun",
+        "beam_r": "radius of the circle",
+        "beam_B": "magnetic field",
+        "beam_n": "turns of each coil",
+        "beam_I": "current in the coils",
+        "beam_R": "radius of the coils",
+        "beam_mu0": "magnetic constant",
+        "beam_m": "mass of the electron",
+        "beam_v": "speed of the electron",
+        "beam_e": "elementary charge",
+        "beam_p": "pitch of the helix",
+        "beam_beta": "angle the bulb is turned",
+        "beam_T": "time once round",
+        "beam_moment": "magnetic moment",
+        "beam_rvec": "position from the magnet's middle",
+        "beam_F": "magnetic force",
+        "beam_vvec": "velocity of the electron"
+      }
+    }
+  }
+}

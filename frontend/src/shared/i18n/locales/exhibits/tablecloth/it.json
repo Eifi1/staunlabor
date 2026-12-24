@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "tablecloth": {
+      "at": {
+        "setup": "Su un tavolo apparecchiato c’è un piatto, a 40 cm dal bordo posteriore della tovaglia e a 40 cm dal bordo del tavolo, da cui la tovaglia pende. Al posto del piatto può esserci un bicchiere d’acqua o una bottiglia piena.",
+        "pull": "Afferrate il lembo che pende e date uno strappo: la tovaglia sfreccia via da sotto il piatto, che si muove appena. Se invece tirate piano, il piatto viene con la tovaglia, oltre il bordo e sul pavimento.",
+        "classic": "Un classico dei prestigiatori e delle lezioni di fisica. Spesso lo si spiega con la sola inerzia; a decidere è l’attrito tra piatto e tovaglia."
+      },
+      "view_scene": "Il tavolo di lato: la tovaglia, le stoviglie, la mano che tira",
+      "view_chart": "La velocità delle stoviglie e quella della tovaglia nel tempo",
+      "view_trick": "Quanto scivolano le stoviglie a seconda di quanto in fretta si tira la tovaglia",
+      "play": {
+        "title": "Tirare la tovaglia",
+        "hint": "Impostate la velocità e premete «Tira», oppure strisciate sul lembo della tovaglia nel disegno: la velocità del vostro gesto è quella dello strappo. Lo strappo è mostrato al rallentatore.",
+        "pull": "Tira",
+        "just": "Veloce quanto basta",
+        "dish": "Stoviglie",
+        "dish_plate": "Piatto",
+        "dish_glass": "Bicchiere d’acqua",
+        "dish_bottle": "Bottiglia",
+        "slow": "Rallentatore",
+        "speed": "Strappo",
+        "speed_hint": "Quanto in fretta la mano porta via la tovaglia, fin dal primo istante (lo strappo stesso è preso come improvviso). Il segno: appena abbastanza veloce per meno di 2 cm.",
+        "cloth": "Attrito sulla tovaglia μ_D",
+        "cloth_hint": "Attrito radente tra stoviglie e tovaglia: 0,16 misurato dalla UCSB per un piatto su una tovaglia, 0,2 nel problema dell’olimpiade. La seta è più liscia, il lino e la lana più ruvidi.",
+        "table": "Attrito sul tavolo μ_T",
+        "table_hint": "Attrito radente tra stoviglie e tavolo nudo (ipotizzato: 0,4, come nel problema dell’olimpiade). Frena le stoviglie appena la tovaglia non c’è più.",
+        "behind": "Tovaglia dietro le stoviglie L",
+        "behind_hint": "Fin dove arriva la tovaglia dietro le stoviglie: tanta tovaglia deve scivolare sotto di loro.",
+        "edge": "Stoviglie fino al bordo del tavolo D",
+        "edge_hint": "A che distanza stanno le stoviglie dal bordo da cui si tira la tovaglia; oltre, cadono.",
+        "caption": "Il tavolo di lato, la caduta fino al pavimento disegnata più corta. Tratteggiato: dove stavano le stoviglie; la tacca: 2 cm più in là.",
+        "two_cm": "2 cm",
+        "swipe": "strisciate sul lembo",
+        "slip": "Sotto la tovaglia",
+        "off": "Velocità all’uscita",
+        "impulse": "Impulso dell’attrito",
+        "moved": "Scivolato",
+        "rides_note": "va con lei",
+        "falls_note": "cade",
+        "leave": "Lascia la tovaglia da",
+        "stay": "Resta sul tavolo da",
+        "target": "Meno di 2 cm da",
+        "lift": "Il bordo si alza da μ",
+        "status": {
+          "ready": "Apparecchiato. La mano tirerà a {{v}} m/s.",
+          "pulling": "Si tira la tovaglia …",
+          "stays": "{{dish}}: lascia la tovaglia dopo {{t}} s a {{u}} m/s e si ferma {{moved}} cm più in là – {{cloth}} cm sulla tovaglia, {{table}} cm sul tavolo.",
+          "under": "Meno di 2 cm: il trucco è riuscito.",
+          "falls": "{{dish}}: lascia la tovaglia dopo {{t}} s a {{u}} m/s, ma scivola oltre il bordo del tavolo e cade.",
+          "rides": "{{dish}}: troppo lento – dopo {{t}} s veloce quanto la tovaglia, va con lei e cade dal tavolo.",
+          "edge_on_cloth": "{{dish}}: ancora sulla tovaglia al bordo del tavolo – cade.",
+          "lifts_cloth": "Sulla tovaglia si alza il suo bordo posteriore: {{mu}} · {{h}} cm è più di {{r}} cm – comincia a ribaltarsi.",
+          "lifts_table": "Frenando sul tavolo si alza il suo bordo anteriore: {{mu}} · {{h}} cm è più di {{r}} cm – comincia a ribaltarsi."
+        }
+      },
+      "chart": {
+        "caption": "La velocità delle stoviglie (l’area sotto è il loro percorso) e quella della tovaglia; il punto: dove lasciano la tovaglia.",
+        "cloth": "Tovaglia",
+        "axis_time": "tempo in s, fino a",
+        "axis_speed": "velocità in m/s"
+      },
+      "trick": {
+        "caption": "Quanto scivolano le stoviglie a ogni strappo, su assi logaritmici; tratteggiato: il limite dello strappo rapido, un quarto a ogni raddoppio. Ombreggiato: così lento che vanno con la tovaglia.",
+        "rides": "va con lei",
+        "edge": "bordo del tavolo",
+        "two_cm": "2 cm",
+        "axis_speed": "strappo in m/s",
+        "axis_slide": "scivolamento in cm"
+      },
+      "model": {
+        "intro": "Finché la tovaglia scivola sotto le stoviglie, l’attrito radente le trascina; appena è passato il bordo posteriore della tovaglia, il tavolo nudo le frena. Entrambe le forze sono uguali a ogni velocità (la legge dell’attrito di Coulomb), e il modello prende lo strappo della mano come improvviso e poi costante, come fa il problema «Zaubertrick» della selezione tedesca per le Olimpiadi internazionali di fisica 2024.",
+        "friction": "La tovaglia tira le stoviglie con il loro peso per il coefficiente d’attrito; diviso per la massa, dà la loro accelerazione: la stessa per ogni stoviglia, pesante o leggera.",
+        "leave_intro": "La tovaglia prosegue a v, le stoviglie accelerano da ferme. Il bordo posteriore della tovaglia, L dietro le stoviglie, è passato sotto di loro quando la tovaglia ha percorso L più delle stoviglie.",
+        "leave": "Il tempo in cui la tovaglia scivola sotto le stoviglie: la radice minore dell’equazione di secondo grado. Sotto la velocità √(2μ_D·g·L) non c’è radice: le stoviglie raggiungono prima la velocità della tovaglia e vanno con lei.",
+        "leave_numbers": "All’inizio della pagina, 1,5 m/s con lo 0,16 della UCSB e 40 cm di tovaglia dietro il piatto, la tovaglia scivola sotto di esso per 0,32 s. Sotto 1,12 m/s il piatto va con la tovaglia e cade dal tavolo.",
+        "impulse": "L’impulso dell’attrito è la sua forza per il tempo in cui agisce; è la quantità di moto con cui le stoviglie lasciano la tovaglia.",
+        "impulse_numbers": "Sul piatto di 0,6 kg l’attrito tira con 0,94 N per 0,32 s: 0,30 N·s, così lascia la tovaglia a 0,50 m/s. Uno strappo più rapido non riduce la forza, solo il tempo.",
+        "slide": "Fin dove arrivano le stoviglie: accelerando sulla tovaglia, poi frenando sul tavolo, entrambe le cose con la velocità u con cui lasciano la tovaglia.",
+        "slide_numbers": "Il piatto scivola 8,1 cm sulla tovaglia e 3,2 cm sul tavolo: 11,3 cm in tutto. Il bicchiere e la bottiglia scivolano altrettanto – la massa si semplifica; solo il loro impulso cresce con essa, 0,23 e 0,63 N·s.",
+        "least": "Lo strappo più lento che lascia le stoviglie al massimo a s dal loro posto: la formula dello scivolamento rovesciata, t* il tempo in cui la tovaglia può scivolare sotto di loro.",
+        "least_numbers": "Per meno di 2 cm servono 3,07 m/s; per restare almeno sul tavolo, 1,14 m/s. Sul tavolo del problema dell’olimpiade, un vaso al centro di un tavolo rotondo di 30 cm di raggio, con 0,2 e 0,4, sono 1,1 m/s, e il vaso si ferma allora esattamente sul bordo.",
+        "fast": "Con uno strappo rapido, il bordo della tovaglia passa in circa L/v, e lo scivolamento cala con il quadrato della velocità.",
+        "fast_numbers": "Il doppio di 3,07, 6,14 m/s, fa scivolare il piatto di 4,7 mm: circa un quarto. A 10 m/s sono 1,8 mm.",
+        "tip_intro": "Una stoviglia alta può ribaltarsi: l’attrito tira al suo piede, la sua inerzia agisce nel suo baricentro, h più in alto. La pressione sotto il piede si sposta di μ·h per tenerla dritta, e non può andare oltre il bordo r del piede.",
+        "tip": "La stoviglia comincia a ribaltarsi quando il coefficiente d’attrito per l’altezza del suo baricentro supera la metà della larghezza del piede – sulla tovaglia all’indietro, frenando sul tavolo in avanti. Ricavato (Mechanics Map, «Slipping vs. Tipping»); se poi cade, la pagina non lo calcola.",
+        "tip_numbers": "La bottiglia piena, con il baricentro a 11 cm d’altezza su un piede di 3,7 cm di raggio, alza il bordo anteriore frenando sul tavolo: 0,4 · 11 cm = 4,4 cm. Il bicchiere d’acqua solo oltre 0,64, il piatto mai (7,5)."
+      },
+      "computed": {
+        "system": "Tutto il modello è un’equazione del moto delle stoviglie il cui secondo membro passa tra tre costanti: finché la tovaglia scivola sotto di loro, finché vanno con lei, e sul tavolo nudo; oltre il bordo del tavolo cadono liberamente fino al pavimento, 0,75 m più in basso.",
+        "phases": "L’accelerazione delle stoviglie, fase per fase: quella dell’attrito, μ_D·g, finché la tovaglia è ancora sotto e più veloce; nessuna finché vanno alla velocità della tovaglia; quella del tavolo, −μ_T·g, appena la tovaglia non c’è più, fino all’arresto.",
+        "solved": "Ogni fase è un moto ad accelerazione costante, risolto esattamente; ogni cambio – il bordo della tovaglia che passa, le velocità che si uguagliano, il bordo del tavolo, l’arresto, il pavimento – è la radice di un’equazione di secondo grado. Nessun passo temporale: il browser calcola da queste forme chiuse, fotogramma per fotogramma, dove si trovano le stoviglie (verificato sul motore).",
+        "left_out": "Tralasciato: come la mano porta la tovaglia alla sua velocità (uno strappo vero dura millisecondi, in cui l’attrito agisce più a lungo); l’attrito statico, che lo strappo improvviso rompe subito (la UCSB ha misurato 0,19); la massa, l’allungamento e le pieghe della tovaglia – una piega spinge contro il fianco delle stoviglie; l’angolo dello strappo oltre il bordo; le stoviglie che si rovesciano; l’acqua che sciaborda; rotolamento, rimbalzi e l’aria."
+      },
+      "sweet": {
+        "trick": "Il trucco non è che le stoviglie siano troppo pesanti per muoversi: l’attrito tira ogni stoviglia con la stessa frazione del suo peso, a ogni velocità. È il tempo. Con uno strappo rapido la tovaglia è già via prima che l’attrito abbia dato molta velocità alle stoviglie – e lo scivolamento cresce con il quadrato di quella velocità.",
+        "numbers": "A 1,5 m/s la tovaglia scivola sotto il piatto per 0,32 s, a 3,07 m/s per 0,135 s, a 6,14 m/s per 0,066 s; il piatto scivola 11,3 cm, 2 cm e 4,7 mm."
+      },
+      "symbols": {
+        "F": "forza dell’attrito sulle stoviglie",
+        "muD": "coefficiente d’attrito radente tra stoviglie e tovaglia",
+        "m": "massa delle stoviglie",
+        "g": "accelerazione di gravità, 9,80665 m/s²",
+        "a": "accelerazione delle stoviglie sulla tovaglia",
+        "v": "velocità della tovaglia",
+        "t1": "tempo in cui la tovaglia scivola sotto le stoviglie",
+        "L": "fin dove arriva la tovaglia dietro le stoviglie",
+        "J": "impulso dell’attrito",
+        "u": "velocità delle stoviglie quando lasciano la tovaglia",
+        "s": "scivolamento totale delle stoviglie",
+        "muT": "coefficiente d’attrito radente tra stoviglie e tavolo",
+        "vs": "lo strappo più lento per uno scivolamento di al massimo s",
+        "tstar": "tempo in cui la tovaglia può scivolare sotto le stoviglie per questo",
+        "mu": "coefficiente d’attrito sotto il piede delle stoviglie",
+        "h": "altezza del baricentro delle stoviglie",
+        "r": "dal centro del piede al suo bordo",
+        "x": "posizione delle stoviglie, dal loro posto",
+        "t": "tempo dall’inizio dello strappo",
+        "mus": "coefficienti d’attrito sulla tovaglia e sul tavolo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "tablecloth": {
+          "least_speed": {
+            "title": "Il tavolo del problema dell’olimpiade: 1,1072 m/s",
+            "setting": "Un vaso al centro di un tavolo rotondo di 30 cm di raggio, grande quanto la sua tovaglia, μ_D = 0,2, μ_T = 0,4: lo strappo più lento con cui resta sul tavolo.",
+            "reads": "La tovaglia è tirata a velocità costante; le forze d’attrito su tovaglia e tavolo non dipendono dalla velocità di scivolamento, F_D = μ_D·m·g e F_T = −μ_T·m·g. La velocità minima è v_min = (√(1 + μ_D/μ_T) + 1/√(1 + μ_D/μ_T))·√(R·μ_D·g/2) = 1,1 m/s per R = 30 cm, μ_D = 0,2, μ_T = 0,4.",
+            "why": "Confronta lo strappo più lento che tiene le stoviglie sul tavolo con la forma chiusa della fonte. A mano: (√1,5 + 1/√1,5)·√(0,3 · 0,2 · 9,80665/2) = 2,04124 · 0,54240 = 1,1072 m/s; la fonte, con g = 9,81, arrotonda a 1,1."
+          },
+          "at_edge": {
+            "title": "A quella velocità si ferma sul bordo: 30 cm",
+            "setting": "Il tavolo del problema dell’olimpiade, tirato alla sua velocità minima, 1,1072 m/s.",
+            "reads": "Lo scivolamento totale del vaso è d = v²_Vase/(2g)·(1/μ_D + 1/μ_T); alla velocità minima risulta d = R: il vaso si ferma esattamente sul bordo del tavolo.",
+            "why": "Confronta il percorso delle stoviglie nella pagina, fase per fase – sulla tovaglia, poi frenando sul tavolo –, con l’affermazione della fonte che alla velocità minima il vaso si ferma sul bordo."
+          },
+          "off_speed": {
+            "title": "Fuori dalla tovaglia a 2 m/s: 0,3198 m/s",
+            "setting": "Il tavolo del problema dell’olimpiade, la tovaglia tirata a 2 m/s.",
+            "reads": "La velocità massima del vaso è la sua velocità nell’istante in cui scivola fuori dalla tovaglia: v_Vase = μ_D·g·t = v·(1 − √(1 − 2μ_D·g·R/v²)). La tovaglia ha percorso (1 + x)·R a v mentre il vaso percorreva x·R accelerando a μ_D·g.",
+            "why": "Confronta quando il bordo della tovaglia della pagina passa sotto le stoviglie e quanto sono veloci allora. A mano: 2 · (1 − √(1 − 2 · 0,2 · 9,80665 · 0,3/4)) = 0,3198 m/s, dopo 0,163 s."
+          },
+          "slide": {
+            "title": "L’inizio della pagina: 11,27 cm",
+            "setting": "Il piatto della pagina, a 40 cm dal bordo posteriore della tovaglia e dal bordo del tavolo, μ_D = 0,16 (misurato dalla UCSB), μ_T = 0,4, tirato a 1,5 m/s.",
+            "reads": "Lo scivolamento totale è d = v²_Vase/(2g)·(1/μ_D + 1/μ_T), con v_Vase = v·(1 − √(1 − 2μ_D·g·R/v²)). La UCSB ha misurato un piatto sulla sua tovaglia: μ_s = 0,19, μ_k = 0,16 (11,85 N per farlo scivolare sotto 73,2 N); bicchieri e posate probabilmente non molto diversi.",
+            "why": "Confronta l’inizio della pagina con la formula della fonte, con la tovaglia dietro il piatto e lo spazio fino al bordo entrambi di 40 cm. A mano: u = 0,5026 m/s, d = 0,5026²/(2 · 9,80665) · (1/0,16 + 1/0,4) = 11,27 cm."
+          },
+          "leave_speed": {
+            "title": "Più lento di 1,0848 m/s, va con la tovaglia",
+            "setting": "Il tavolo del problema dell’olimpiade tirato a 1,09 m/s, appena sopra: il vaso lascia la tovaglia, ma troppo veloce per fermarsi sul tavolo.",
+            "reads": "κ è la velocità della tovaglia divisa per la velocità che il vaso raggiungerebbe accelerando a μ_D·g lungo tutto il raggio, √(2μ_D·g·R). Un tempo reale per lasciare la tovaglia esiste solo se κ ≥ 1; sotto, il vaso raggiunge la velocità della tovaglia e viene tirato giù dal tavolo con lei.",
+            "why": "Confronta lo strappo più lento con cui le stoviglie lasciano la tovaglia con il κ = 1 della fonte. A mano: √(2 · 0,2 · 9,80665 · 0,3) = 1,0848 m/s."
+          },
+          "impulse": {
+            "title": "L’impulso dell’attrito all’inizio: 0,3016 N·s",
+            "setting": "L’inizio della pagina: il piatto di 0,6 kg, μ_D = 0,16, il bordo della tovaglia 40 cm dietro di esso, tirato a 1,5 m/s.",
+            "reads": "La forza d’attrito, una volta iniziato lo scivolamento, è μ_k per la forza normale, e l’attrito radente non dipende dalla velocità. Un impulso è la variazione della quantità di moto, J = ∫F dt = m·v₂ − m·v₁. La tovaglia percorre v·t mentre il piatto, accelerando a μ_D·g, percorre ½·μ_D·g·t².",
+            "why": "Confronta l’impulso della pagina e la quantità di moto del piatto. A mano: t da 1,5·t − ½ · 0,16 · 9,80665 · t² = 0,4 con la formula risolutiva, 0,3203 s; J = 0,16 · 0,6 kg · 9,80665 m/s² · 0,3203 s = 0,9414 N · 0,3203 s = 0,3016 N·s.",
+            "step": "Nessuna fonte dà l’impulso dell’attrito della tovaglia. L’attrito μ_D·m·g è costante finché la tovaglia scivola, quindi il suo impulso ∫F dt è la forza per il tempo t che la tovaglia impiega a passare, e questo è la quantità di moto m·u con cui il piatto lascia la tovaglia."
+          }
+        }
+      },
+      "symbols": {
+        "tablecloth_vmin": "lo strappo più lento con cui il vaso resta sul tavolo",
+        "tablecloth_muD": "attrito radente tra vaso e tovaglia",
+        "tablecloth_muT": "attrito radente tra vaso e tavolo",
+        "tablecloth_R": "raggio del tavolo: tovaglia dietro il vaso e spazio fino al bordo",
+        "tablecloth_d": "scivolamento totale del vaso",
+        "tablecloth_vV": "velocità del vaso quando scivola fuori dalla tovaglia",
+        "tablecloth_v": "velocità della tovaglia",
+        "tablecloth_kappa": "velocità della tovaglia divisa per quella che il vaso raggiungerebbe lungo il raggio",
+        "tablecloth_v1": "lo strappo più lento con cui il vaso lascia la tovaglia",
+        "tablecloth_J": "impulso dell’attrito",
+        "tablecloth_m": "massa del piatto",
+        "tablecloth_t": "tempo in cui la tovaglia scivola sotto il piatto"
+      }
+    }
+  }
+}

@@ -10,7 +10,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { act, fireEvent, screen, waitFor } from "@testing-library/react";
 import { E, legends, mockExperiments, setSlider, sliderText } from "@/test/experiments";
 import { renderWithProviders } from "@/test/render";
-import { checkCases } from "./checks";
+import { CHECKS } from "./checks/feel";
 import { FeelPage, FeelPreview } from "./feel-page";
 import { useTried } from "./tried";
 
@@ -37,7 +37,7 @@ describe("feeling a current", () => {
     expect(screen.getByRole("img", { name: F.view_chart })).toBeInTheDocument();
     expect(screen.getByRole("img", { name: F.view_trick })).toBeInTheDocument();
     // Three in the model, one in how it is computed, and each check case's.
-    expect(checkCases("feel")).toHaveLength(6);
+    expect(CHECKS.cases).toHaveLength(6);
     expect(legends()).toHaveLength(4 + 6);
     expect(status()).toBe(`${band("0.0", "0.000", "0.000")} ${fill(F.play.status.none, { first: "16.06" })}`);
     expect(screen.getByText(F.sweet.numbers)).toBeInTheDocument();

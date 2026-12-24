@@ -4,6 +4,7 @@ import { Hand, RotateCcw } from "lucide-react";
 import { Button, LoadingState, useFrameLoop } from "@eifi1/ui-kit";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
+import { CHECKS } from "./checks/ship";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, useTakeCheckRequest } from "./check-setting";
@@ -71,6 +72,7 @@ export function ShipPage() {
   return (
     <ExhibitFrame
       exhibit="ship"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.ship.at.basin")}</p>

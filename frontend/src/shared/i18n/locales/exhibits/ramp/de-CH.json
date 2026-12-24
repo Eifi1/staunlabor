@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "ramp": {
+      "at": {
+        "track": "Eine Holzbahn, sanft geneigt, darüber kleine Glocken, die sich entlang der Bahn verschieben lassen. Lassen Sie oben eine Kugel los: Sie rollt hinunter und schlägt jede Glocke an, an der sie vorbeikommt. Stehen die Glocken gleich weit auseinander, läuten sie schneller und schneller.",
+        "question": "Schieben Sie die Glocken, bis sie im gleichen Takt läuten. Stossen Sie die Kugel dann von unten hinauf: Welchen Takt hören Sie?"
+      },
+      "view_track": "Die Bahn von der Seite mit {{count}} Glocken und der Kugel",
+      "view_odd": "Die Geschwindigkeit gegen die Zeit in gleichen Takten; darunter der Weg jedes Takts in gleich grossen Dreiecken: 1, 3, 5, 7 …",
+      "play": {
+        "title": "Die Kugel rollen lassen",
+        "hint": "Lassen Sie die Kugel oben los oder stossen Sie sie unten hinauf. Fassen Sie eine Glocke und schieben Sie sie entlang der Bahn. Wie müssen die Abstände wachsen, damit die Glocken im gleichen Takt läuten?",
+        "caption": "Die Bahn massstäblich von der Seite, so steil, wie sie ist; Kugel und Glocken grösser gezeichnet. Eine Glocke leuchtet auf, wenn die Kugel sie anschlägt.",
+        "release": "Loslassen",
+        "push": "Hinaufstossen",
+        "count": "Glocken",
+        "equal": "Gleich weit verteilen",
+        "even": "Für gleichen Takt verteilen",
+        "angle": "Neigung der Bahn",
+        "angle_hint": "Die Seite beginnt bei 2°. Steiler rollt die Kugel schneller, aber die Orte für den gleichen Takt bleiben dieselben.",
+        "sound_hint": "Jede Glocke ein reiner Ton, von C6 bis D7 (pentatonisch), der in 0.3 s abklingt (angenommen). Lassen Sie die Kugel rollen, um zu hören.",
+        "volume": "Lautstärke",
+        "run": "Lauf bis zum Fuss",
+        "uneven": "Abweichung vom gleichen Takt",
+        "momentum": "Impuls der Kugel",
+        "status": {
+          "even": "Gleicher Takt: alle {{beat}} s eine Glocke.",
+          "uneven": "Ungleicher Takt: zwischen zwei Schlägen {{shortest}} s bis {{longest}} s."
+        },
+        "verdict": "Wie die ungeraden Zahlen: 1 : 3 : 5 : 7 … Die Kugel wird in jedem Takt um gleich viel schneller; darum legt sie in jedem Takt ein gleiches Stück mehr zurück als im Takt davor. Hinaufgestossen, wird sie in jedem Takt um gleich viel langsamer und läutet denselben Takt rückwärts.",
+        "beat": "Der Takt, für gleichen Takt verteilt",
+        "last_gap": "Letzter Abstand, mal der erste"
+      },
+      "chart": {
+        "place": "Weg ab Start",
+        "time": "Zeit",
+        "caption": "Der Weg der Kugel gegen die Zeit, ab dem Loslassen oder dem Stoss: eine Parabel. Jeder Punkt ist ein Glockenschlag, in der Farbe seiner Glocke."
+      },
+      "table": {
+        "bell": "Glocke",
+        "place": "Ort (cm)",
+        "gap": "Abstand (cm)",
+        "ratio": "÷ erster",
+        "interval": "Intervall (s)"
+      },
+      "change": {
+        "title": "Die Bahn ändern",
+        "hint": "Die Länge der Bahn, eine Rille statt einer flachen Bahn, eine schwerere Kugel.",
+        "length": "Länge der Bahn",
+        "length_hint": "Die Seite beginnt bei 2 m. Die Glocken behalten ihren Anteil an der Länge.",
+        "groove": "Breite der Rille",
+        "groove_hint": "0 ist eine flache Bahn. In einer Rille rollt die Kugel auf deren zwei Kanten, auf einem kleineren Radius: Sie dreht sich schneller und wird langsamer schneller. Die Kugel ist 40 mm dick; markiert die Hälfte, 20 mm.",
+        "mass": "Masse der Kugel",
+        "mass_hint": "Die Seite beginnt bei 260 g. Eine schwerere Kugel rollt genau gleich; nur ihr Impuls wächst.",
+        "share": "Anteil von g·sin α",
+        "acceleration": "Beschleunigung",
+        "run": "Lauf bis zum Fuss",
+        "foot": "Geschwindigkeit am Fuss",
+        "force": "Kraft entlang der Bahn",
+        "momentum": "Impuls am Fuss"
+      },
+      "model": {
+        "intro": "Die Bahn der Seite ist 2 m lang und um 2° geneigt; die Kugel ist 4 cm dick und wiegt 260 g. Oben losgelassen, wird sie in jeder Sekunde um gleich viel schneller: Sie beschleunigt gleichmässig, mit 0.2445 m/s², und ist nach 4.05 s unten.",
+        "motion": "Aus der Ruhe, mit fester Beschleunigung a: Die Geschwindigkeit wächst mit der Zeit, der Weg mit ihrem Quadrat.",
+        "odd": "In gleichen Zeiten legt die Kugel darum Wege zurück, die sich wie die ungeraden Zahlen verhalten, 1 : 3 : 5 : 7. Nach einem Takt ist sie ein Stück weit gekommen, nach zwei vier, nach drei neun: Die Quadrate wachsen um die ungeraden Zahlen. Galilei schrieb es 1638 in seinen «Discorsi».",
+        "odd_reads": "Der Weg im k-ten von gleich langen Zeitabschnitten ist (2k − 1)-mal der Weg im ersten.",
+        "bells": "Eine Glocke s_k unterhalb des Starts schlägt die Kugel zur Zeit t_k an. Sechs Glocken, gleich weit auseinander, alle 33.3 cm, läuten nach 1.65, 2.34, 2.86, 3.30, 3.69 und 4.05 s: Die Intervalle schrumpfen von 1.65 s auf 0.35 s. Für den gleichen Takt müssen sie bei 5.6, 22.2, 50, 88.9, 138.9 und 200 cm stehen: Dann läuten sie alle 0.674 s, und ihre Abstände wachsen wie 1 : 3 : 5 : 7 : 9 : 11.",
+        "beat": "Wann die Kugel die Glocke bei s_k anschlägt. N Glocken bei L·(k/N)² läuten im gleichen Takt, T/N; T ist der ganze Lauf.",
+        "rolling": "Eine rollende Kugel muss sich auch drehen. Ein Teil des Zugs der Neigung geht in ihre Drehung, und sie wird langsamer schneller als ein Klotz, der ohne Reibung gleitet. Eine volle Kugel auf einer flachen Bahn beschleunigt mit fünf Siebteln von g·sin α.",
+        "rolling_reads": "Die Beschleunigung der rollenden Kugel: der Zug der Neigung, geteilt auf die Masse der Kugel und ihre Drehung. r_c ist der Radius, auf dem sie rollt, von ihrer Achse bis zur Bahn; auf einer flachen Bahn ihr Radius r.",
+        "groove": "In einer Rille, schmaler als die Kugel, rollt sie auf deren zwei Kanten. Sie berühren die Kugel w/2 links und rechts ihrer Mitte, näher an ihrer Achse als eine flache Bahn: r_c ist kleiner als r, die Kugel dreht sich schneller und wird langsamer schneller. In einer Rille von 20 mm, der halben Dicke der Kugel, sind es 15/23 = 0.652 statt 5/7 von g·sin α, und der Lauf dauert 4.23 s; in der breitesten Rille der Seite, 36 mm, nur noch 0.32. Diesen Schritt geben die Quellen nicht; er ist hier hergeleitet.",
+        "groove_reads": "Der Radius, auf dem die Kugel in der Rille rollt: von ihrer Achse zu den beiden Kanten der Rille.",
+        "push": "Unten hinaufgestossen, gerade so stark, dass sie oben am Start zur Ruhe kommt, mit 0.99 m/s, wird sie mit demselben a langsamer. Sie läuft dieselbe Parabel rückwärts: Nach 4.05 s steht sie oben, nach 8.09 s ist sie wieder unten. Hinauf läutet sie den Takt rückwärts, hinunter wieder vorwärts.",
+        "push_reads": "Der Stoss, der die Kugel gerade bis zum Start trägt, ist die Geschwindigkeit, die sie oben losgelassen unten hätte. Der Weg ab Start ist dieselbe Parabel, um T verschoben.",
+        "momentum": "Als Impuls gesagt: Die Kraft entlang der Bahn, die nach der Drehung bleibt, F = m·a, ist überall dieselbe, 0.064 N. Sie gibt der Kugel in jedem Takt gleich viel Impuls, im gleichen Takt von 0.674 s je 0.043 kg·m/s; unten hat sie 0.26 kg·m/s. Eine schwerere Kugel bekommt mehr Impuls, rollt aber genau gleich.",
+        "momentum_reads": "Der Impuls, den die Kraft F in der Zeit Δt dazugibt. Bleibt F gleich, wächst der Impuls in gleichen Zeiten um gleich viel."
+      },
+      "symbols": {
+        "s": "Weg ab Start, die Bahn hinunter",
+        "a": "Beschleunigung der Kugel entlang der Bahn",
+        "t": "Zeit seit dem Loslassen",
+        "v": "Geschwindigkeit der Kugel",
+        "dt": "Dauer eines Takts",
+        "k": "Nummer des Takts oder der Glocke",
+        "tk": "Zeit, zu der die Kugel die k-te Glocke anschlägt",
+        "sk": "Ort der k-ten Glocke ab Start",
+        "L": "Länge der Bahn",
+        "N": "Anzahl der Glocken",
+        "T": "Lauf vom Start bis zum Fuss",
+        "g": "Fallbeschleunigung, 9.80665",
+        "alpha": "Neigung der Bahn",
+        "I": "Trägheitsmoment der Kugel um ihre Mitte",
+        "m": "Masse der Kugel",
+        "r": "Radius der Kugel",
+        "rc": "Radius, auf dem die Kugel rollt",
+        "w": "Abstand der beiden Kanten der Rille",
+        "v0": "Geschwindigkeit des Stosses am Fuss",
+        "dp": "Impuls, der in Δt dazukommt",
+        "F": "Kraft entlang der Bahn, die die Kugel schneller macht",
+        "Ak": "Stärke des Tons der k-ten Glocke",
+        "tau": "wie schnell ein Glockenton abklingt, angenommen",
+        "fk": "Ton der k-ten Glocke",
+        "nk": "Nummer des Tons, ab C0 gezählt (A4 = 69)"
+      },
+      "computed": {
+        "system": "Die Seite braucht keine Zeitschleife: Ort und Geschwindigkeit der Kugel sind geschlossene Formeln, gerechnet in Ihrem Browser mit denselben Formeln wie im Rechenkern der Seite. Bei jedem Bild fragt die Seite, wo die Kugel gerade ist; wann sie jede Glocke anschlägt, ist vorher ausgerechnet, t_k = √(2s_k/a), hinaufgestossen T − t_k und T + t_k.",
+        "sound": "Was der Lautsprecher spielt: jede Glocke als reinen Ton, eine pentatonische Leiter von C6 (1046.5 Hz) bis D7 (2349.3 Hz), angeschlagen, wenn die Mitte der Kugel an ihr vorbeirollt, und abklingend mit τ = {{tau}} s. Beides ist angenommen, nicht aus den Glocken gerechnet.",
+        "left_out": "Weggelassen: der Rollwiderstand und die Luft, die die Kugel auf jedem Meter ein wenig mehr bremsten; die Geschwindigkeit, die jede Glocke beim Anschlagen nimmt; ein Rutschen: Die Seite nimmt an, dass die Kugel rollt, ohne zu rutschen; die Grösse der Kugel neben den Glocken (eine Glocke schlägt, wenn die Mitte der Kugel vorbeikommt); der Puffer am Fuss, an dem die Kugel einfach stehen bleibt; ein Stoss, stärker oder schwächer als der, der gerade bis zum Start reicht."
+      },
+      "sweet": {
+        "trick": "Der Trick: In jedem gleich langen Takt wird die Kugel um gleich viel schneller. Der Weg eines Takts ist die Fläche unter der Geschwindigkeit: im ersten ein Dreieck, im zweiten drei gleich grosse, im dritten fünf. Jeder Takt hat zwei Dreiecke mehr als der davor.",
+        "momentum": "Als Impuls gesagt: Die Neigung gibt in jedem Takt denselben Impuls dazu, darum die gleichen Stufen der Geschwindigkeit. Hinauf nimmt sie in jedem Takt denselben Impuls weg: dieselben Stufen, rückwärts.",
+        "galileo": "In seinen «Discorsi» von 1638 liess Galilei eine Bronzekugel in einer Rinne eines Holzbalkens hinunterrollen und mass die Zeit mit Wasser, das aus einem Gefäss lief: Ein Viertel der Rinne brauchte genau die halbe Zeit. Auf der Seite, mit sechs Glocken für den gleichen Takt, hängt die dritte bei 50 cm, einem Viertel der Bahn, und läutet nach 2.02 s, der Hälfte von 4.05 s. Thomas Settle wiederholte den Versuch 1961 mit Galileis Mitteln, so genau, wie Galilei berichtet hatte."
+      },
+      "odd": {
+        "time": "Zeit",
+        "speed": "Geschwindigkeit",
+        "caption": "Die Geschwindigkeit gegen die Zeit, eine Gerade; die Fläche darunter ist der Weg. Jeder Takt zwei gleich grosse Dreiecke mehr: 1, 3, 5, 7 …"
+      }
+    },
+    "checks": {
+      "cases": {
+        "ramp": {
+          "quarter": {
+            "title": "Ein Viertel der Bahn in der halben Zeit",
+            "setting": "Die Bahn der Seite, 2 m bei 2°, sechs Glocken für den gleichen Takt; die Kugel oben losgelassen.",
+            "reads": "Galilei liess die Kugel nur ein Viertel der Rinne hinunterrollen und fand die Zeit genau halb so lang; in hundert Versuchen verhielten sich die Wege wie die Quadrate der Zeiten, bei jeder Neigung. Sein Versuch wurde mit seinen Mitteln wiederholt, und die Genauigkeit passte zu seinem Bericht.",
+            "why": "Prüft, wann die Kugel eine Glocke anschlägt: Die dritte von sechs steht bei 50 cm, einem Viertel der Bahn, und läutet nach der Hälfte des ganzen Laufs, 2.02 s von 4.05 s."
+          },
+          "odd": {
+            "title": "Die ungeraden Zahlen: im vierten Takt siebenmal so weit",
+            "setting": "Die Bahn der Seite, die Kugel oben losgelassen; der Lauf in sechs gleiche Takte geteilt.",
+            "reads": "In gleichen Zeitabschnitten vom Beginn an legt ein gleichmässig beschleunigter Körper Wege zurück, die sich wie die ungeraden Zahlen 1, 3, 5, 7 verhalten: aus der Ruhe fallend, in jedem folgenden gleich langen Abschnitt 3-, 5-, 7-mal so weit wie im ersten.",
+            "why": "Prüft den Ort der Kugel, den die Seite bei jedem Bild zeichnet: Der Weg im vierten Takt, s(4Δt) − s(3Δt), ist 7-mal der im ersten."
+          },
+          "rolling": {
+            "title": "Die rollende volle Kugel: fünf Siebtel",
+            "setting": "Die Bahn der Seite ohne Rille: 2°, eine volle Kugel von 4 cm.",
+            "reads": "Ein Körper, der eine schiefe Ebene hinunterrollt, nur von Haftreibung, Normalkraft und Gewicht bewegt, beschleunigt mit g·sin θ/(1 + (r_g/r)²); r_g = √(I/m) ist sein Trägheitsradius. Die volle Kugel hat I = 2/5·m·r².",
+            "why": "Prüft die Beschleunigung, aus der die Seite alles rechnet: 5/7 · 9.80665 m/s² · sin 2° = 0.24446 m/s²."
+          },
+          "groove": {
+            "title": "In der Rille: ein kleinerer Radius",
+            "setting": "Die Bahn der Seite mit einer Rille von 20 mm, der halben Dicke der Kugel.",
+            "reads": "r_g/r hängt von Form und Massenverteilung ab, nicht von Grösse oder Dichte. Es ändert sich aber, wenn der Körper auf einem anderen Radius rollt, etwa ein Radsatz auf seinen Rädern oder auf seiner Achse.",
+            "why": "Prüft die Rille: Die Kugel rollt auf r_c = √3/2·r und beschleunigt mit 15/23 von g·sin α, 0.22320 m/s² statt 0.24446.",
+            "step": "Die Kanten der Rille berühren die Kugel w/2 links und rechts ihrer Mitte, in der Ebene quer zur Bahn; dort liegen sie √(r² − (w/2)²) unter ihrer Achse. Rollt sie, ohne zu rutschen, stehen diese Punkte still: v = ω·r_c. Der Radius, auf dem sie rollt, ist also r_c, und in die Formel der ersten Quelle kommt (r_g/r_c)² = 2/5·r²/r_c²; mit w = r ist r_c² = 3/4·r², und der Nenner wird 1 + 8/15 = 23/15."
+          },
+          "beat": {
+            "title": "Der gleiche Takt: alle 0.6742 s",
+            "setting": "Die Bahn der Seite, sechs Glocken für den gleichen Takt; die Kugel oben losgelassen.",
+            "reads": "Mit fester Beschleunigung a aus der Ruhe (Anfangsgeschwindigkeit u = 0) ist der Weg s = ut + ½·a·t². Bis zum Fuss, s = L, braucht die Kugel T = √(2L/a).",
+            "why": "Prüft das Intervall zwischen der dritten und der vierten Glocke: T/6 = 0.6742 s, wie alle anderen."
+          },
+          "push": {
+            "title": "Hinaufgestossen: die oberste Glocke nach fünf Sechsteln",
+            "setting": "Die Bahn der Seite, sechs Glocken für den gleichen Takt; die Kugel unten hinaufgestossen, gerade bis zum Start.",
+            "reads": "Auf einer Ebene, die abwärts geneigt ist, wird ein Körper schneller; auf einer, die aufwärts geneigt ist, langsamer. Mit fester Beschleunigung gelten v = u + at, s = ut + ½at² und v² = u² + 2as, die Beschleunigung hier gegen die Bewegung.",
+            "why": "Prüft die Kugel auf dem Weg hinauf: Der Stoss u = √(2aL) lässt oben nichts übrig, und die oberste Glocke, L/36 unter dem Start, schlägt die Kugel nach 3.3709 s an, nach fünf Sechsteln des Laufs, einen Takt vor dem Halt."
+          }
+        }
+      },
+      "symbols": {
+        "ramp_s": "Weg ab Start",
+        "ramp_a": "Beschleunigung der Kugel",
+        "ramp_t": "Zeit seit dem Loslassen oder dem Stoss",
+        "ramp_L": "Länge der Bahn",
+        "ramp_dt": "Dauer eines Takts",
+        "ramp_theta": "Neigung der Bahn",
+        "ramp_rg": "Trägheitsradius der Kugel",
+        "ramp_r": "Radius der Kugel",
+        "ramp_I": "Trägheitsmoment der Kugel",
+        "ramp_m": "Masse der Kugel",
+        "ramp_rc": "Radius, auf dem die Kugel rollt",
+        "ramp_w": "Breite der Rille",
+        "ramp_u": "Anfangsgeschwindigkeit",
+        "ramp_T": "Lauf vom Start bis zum Fuss"
+      }
+    }
+  }
+}

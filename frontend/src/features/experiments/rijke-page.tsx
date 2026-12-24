@@ -10,6 +10,7 @@ import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
 import { useGlidingTones } from "./doppler-sound";
+import { CHECKS } from "./checks/rijke";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeldAnswer, useHeld } from "./held";
 import { useRunning } from "./play";
@@ -64,6 +65,7 @@ export function RijkePage() {
   return (
     <ExhibitFrame
       exhibit="rijke"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.rijke.at.tubes")}</p>

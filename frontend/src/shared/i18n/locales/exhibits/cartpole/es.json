@@ -1,0 +1,199 @@
+{
+  "experiments": {
+    "cartpole": {
+      "view": "Un carro sobre un riel, visto de lado: sobre él se alzan uno, dos o tres eslabones articulados uno sobre otro, con un peso en cada extremo.",
+      "at": {
+        "cart": "Sobre un carro que corre por un riel se alzan uno, dos o tres eslabones articulados uno sobre otro. Solos, se caen al instante. Un controlador mide sus ángulos y mueve el carro debajo de ellos, como una mano equilibra una escoba sobre la punta de un dedo.",
+        "push": "Recoge un empujón. Cuando los eslabones cuelgan, los sube balanceándolos y los atrapa arriba. Si el controlador es demasiado lento o llega tarde, caen: cuantos más eslabones, más rápido y antes debe actuar.",
+        "here": "Un clásico de la ingeniería de control. Aquí los eslabones miden 20 cm y llevan 100 g cada uno. El accionamiento acelera el carro como mucho a 20 m/s², unos 2 g, hasta como mucho 2 m/s, y el riel mide 1 m. Las cifras son elegidas, no medidas."
+      },
+      "play": {
+        "title": "El carro y sus eslabones",
+        "hint": "Elija los eslabones, la frecuencia de muestreo y el retraso del controlador. Empuje, apague el controlador, déjelo subirlos – o tire del peso de arriba.",
+        "swing": "Subir",
+        "nudge": "Empujar",
+        "on": "Controlador encendido",
+        "off": "Controlador apagado",
+        "upright": "Enderezar",
+        "links": "Eslabones",
+        "caption": "En trazos, la vertical sobre el carro; en los extremos del riel, los topes. El peso de arriba se puede arrastrar con el ratón o el dedo.",
+        "rate": "Frecuencia de muestreo del controlador",
+        "rate_hint": "Cuántas veces por segundo el controlador mide y da una orden nueva; entretanto el accionamiento mantiene la última.",
+        "latency": "Retraso",
+        "latency_hint": "Lo que tarda una orden desde la medida hasta el accionamiento, redondeado a pasos enteros. El controlador lo sabe y cuenta con ello."
+      },
+      "links": {
+        "1": "Un eslabón",
+        "2": "Dos eslabones",
+        "3": "Tres eslabones"
+      },
+      "status": {
+        "holding": "El controlador mantiene los eslabones arriba.",
+        "swinging": "El controlador sube los eslabones.",
+        "off": "El controlador está apagado: el accionamiento frena el carro y los eslabones caen libres.",
+        "fell": "Caído: un eslabón ha pasado de la horizontal y el controlador se ha rendido.",
+        "lost": "Perdido: los eslabones se han alejado demasiado de su trayectoria y el controlador se ha rendido.",
+        "rail": "Al final del riel: el carro ha chocado con el tope y se ha parado; el controlador se ha rendido."
+      },
+      "verdict": {
+        "holds": "Con esta frecuencia y este retraso, el controlador recoge el empujón.",
+        "falls": "Con esta frecuencia y este retraso, los eslabones caen tras el empujón."
+      },
+      "figures": {
+        "angle": "Eslabón {{n}}, desde la vertical",
+        "cart": "Carro, desde el centro",
+        "samples": "Retraso en pasos de muestreo",
+        "eigen": "Mayor valor propio del lazo cerrado, módulo",
+        "least": "Menor frecuencia sin retraso",
+        "most": "Mayor retraso a esta frecuencia"
+      },
+      "motion": {
+        "angle": "Eslabón {{n}}",
+        "angles": "Ángulo desde la vertical",
+        "cart": "Carro",
+        "time": "Tiempo",
+        "caption": "Los últimos diez segundos: los ángulos de los eslabones en el eje izquierdo, la posición del carro en trazos en el derecho."
+      },
+      "map": {
+        "latency": "Retraso",
+        "rate": "Frecuencia de muestreo",
+        "here": "aquí",
+        "caption": "Bajo el borde de cada superficie el controlador recoge el empujón; por encima, los eslabones caen. Calculado en 15 frecuencias de 2 a 200 Hz; entre ellas el borde se traza recto."
+      },
+      "model": {
+        "intro": "Cada eslabón es una varilla ligera con un peso en su extremo; θₖ es su ángulo desde la vertical, positivo hacia la derecha. El accionamiento es rígido: el controlador fija la aceleración a del carro, y los eslabones no lo empujan de vuelta.",
+        "lagrange": "Las ecuaciones de Lagrange de los eslabones sobre el carro acelerado. μₖ es la masa en y sobre el eslabón k, μₖⱼ la que está sobre el más alto de los dos; C contiene las fuerzas centrífugas. Mientras el carro no acelera, la energía de los eslabones se conserva.",
+        "top": "Cerca de la vertical las ecuaciones se vuelven lineales, y sus soluciones crecen como e^(λt):",
+        "poles": "Para un eslabón λ = √(g/l) = 7,00 por segundo, para dos iguales 12,94 y 5,36, para tres 17,56, 10,61 y 4.52. La tasa más rápida crece con cada eslabón: una pequeña inclinación se multiplica por e en 143 ms con un eslabón, en 77 ms con dos, en 57 ms con tres.",
+        "sample": "El controlador solo mide en sus instantes de muestreo y mantiene su orden hasta el siguiente. En un paso T el estado z, la posición del carro, los ángulos y sus velocidades, pasa entonces exactamente al siguiente:",
+        "hold": "Φ y Γ salen de una sola exponencial de matriz; A y B son las ecuaciones lineales cerca de la vertical.",
+        "lqr_intro": "El controlador es lineal-cuadrático: elige sus órdenes para que una suma de desviaciones y aceleraciones sea lo más pequeña posible. Los pesos según la regla de Bryson: el carro debe quedar dentro de 50 cm y 2 m/s, cada eslabón dentro de 0,2 rad y 2 rad/s, la orden dentro de 20 m/s².",
+        "lqr": "La ecuación de Riccati discreta para P y de ella la ganancia K; la orden es u = −K·z.",
+        "late_intro": "Si una orden llega al accionamiento d pasos después de la medida, las d órdenes en camino forman parte del estado, y el controlador planifica con ellas. El resultado es la misma ganancia, aplicada al estado que espera d pasos después:",
+        "late": "Los valores propios del lazo cerrado son entonces los de sin retraso, más d veces cero: el retraso no saca ninguno del círculo unidad. Lo que hace fracasar a un controlador tardío es el accionamiento. Debe recoger un empujón que ha crecido más tiempo, y para ello necesita más aceleración y más riel de los que tiene.",
+        "swing_intro": "Un eslabón lo sube el controlador por su energía, según Åström y Furuta: el carro bombea energía hasta igualar la de arriba.",
+        "energy": "Mientras E es menor que E₀, el carro se mueve de modo que la energía crece; cambia a razón de −m·a·l·θ̇·cos θ. La aceleración se limita a 8 m/s². Un tirón hacia el centro (kₓ = 10/s², kᵥ = 5/s) mantiene el carro en su riel; Åström y Furuta no lo necesitaban, su carro no tenía final de riel. A menos de 0,35 rad (20°) de la vertical toma el relevo el controlador de arriba. A 100 Hz y 10 ms atrapa el eslabón tras 1,62 s, y el carro queda dentro de 31 cm.",
+        "path_intro": "Dos y tres eslabones no se dejan bombear así. Como en Graichen, Treuer y Zeitz (dos eslabones) y en Glück, Eder y Kugi (tres), el carro sigue una trayectoria calculada de antemano: su aceleración es una corta serie de senos cuyos coeficientes se eligen para que los eslabones empiecen colgando en reposo y lleguen erguidos en reposo, con el carro de vuelta en el centro.",
+        "path": "Un problema de contorno para los coeficientes pᵢ. Para dos eslabones la trayectoria dura 2,0 s y pide como mucho 12,6 m/s², 1,76 m/s y 42 cm de riel; para tres 2,5 s, 12,2 m/s², 1,70 m/s y 30 cm. Glück y sus colegas suben su péndulo triple de 1,23 m de alto en 3,5 s; el tiempo de un péndulo crece con la raíz de su longitud.",
+        "track": "Una trayectoria sola no acierta: cerca de la vertical crece cada pequeño error. Un segundo controlador mantiene los eslabones en la trayectoria. Calcula la ecuación de Riccati hacia atrás a lo largo de ella, partiendo del controlador de arriba, y suma su corrección a la aceleración prevista; al final de la trayectoria toma el relevo el controlador de arriba.",
+        "left_out": "Fuera del modelo: el rozamiento en las articulaciones y el aire, la masa de las varillas y del carro (el accionamiento lo mueve lleve lo que lleve), un accionamiento que cede o resbala, y el ruido en las medidas. El controlador ve el estado exacto, solo que tarde. Las trayectorias de subida valen solo para los eslabones de esta página."
+      },
+      "symbols": {
+        "theta": "Ángulo del eslabón k desde la vertical, positivo hacia la derecha",
+        "a": "Aceleración del carro, fijada por el accionamiento",
+        "mu": "Masa en y sobre un eslabón",
+        "l": "Longitud de un eslabón",
+        "g": "Aceleración de la gravedad, 9,80665",
+        "c": "Matriz de las fuerzas centrífugas",
+        "upright": "Las ecuaciones cerca de la vertical: inercia, gravedad, accionamiento",
+        "lambda": "Tasa de crecimiento de una inclinación",
+        "z": "Estado: posición del carro, ángulos, sus velocidades",
+        "u": "Orden del controlador, una aceleración",
+        "T": "Paso de muestreo, 1/f",
+        "ab": "Las ecuaciones lineales z′ = A·z + B·a",
+        "qr": "Pesos de las desviaciones y de la orden",
+        "p": "Solución de la ecuación de Riccati",
+        "k": "Ganancia del controlador",
+        "d": "Retraso en pasos de muestreo",
+        "e": "Energía del eslabón y energía arriba",
+        "k_e": "Ganancia de la ley de energía",
+        "centre": "Tirón del carro hacia el centro",
+        "xv": "Posición y velocidad del carro",
+        "m": "Masa de un peso",
+        "p_i": "Coeficientes de la trayectoria",
+        "h_i": "Órdenes de los términos en seno",
+        "T_s": "Duración de la subida",
+        "phi_j": "Las ecuaciones a lo largo de la trayectoria, en un paso",
+        "star": "Estado y aceleración en la trayectoria",
+        "omega": "Velocidades angulares de los eslabones",
+        "held": "Aceleración que el accionamiento mantiene durante el paso",
+        "f": "Matriz del lazo cerrado, con las órdenes en camino",
+        "rho": "Módulo del mayor valor propio"
+      },
+      "computed": {
+        "system": "El estado completo: posición y velocidad del carro, ángulos y velocidades angulares. Entre dos muestras el accionamiento mantiene la aceleración ordenada d pasos antes, limitada a sus 2 m/s.",
+        "stepped": "Calculado con el método clásico de Runge-Kutta en pasos iguales de como mucho 1 ms. Cuando el carro llega a un tope se para en seco; eso hace girar los eslabones en M⁻¹·b·v.",
+        "riccati": "La ecuación de Riccati se resuelve por duplicación: cada paso duplica el horizonte, y tras unas pocas decenas P queda fijo. Si el lazo cerrado es estable lo dice el módulo de su mayor valor propio:",
+        "gelfand": "La fórmula de Gelfand: la matriz se eleva al cuadrado treinta veces y se devuelve cada vez a norma uno. Si ρ es menor que uno, todo pequeño empujón se apaga en el modelo lineal.",
+        "paths": "Las trayectorias de subida se calculan una vez de antemano. Los 2,0 o 2,5 s se cortan en 16 trozos, y el comienzo de cada trozo pasa a ser otra incógnita (disparo múltiple). El método de Gauss-Newton con la amortiguación de Levenberg y Marquardt resuelve para los coeficientes y los trozos, primero con un pequeño peso sobre los coeficientes que elige una trayectoria suave. Empieza con ángulos que van en línea recta de colgando a erguido y sin aceleración.",
+        "map": "El mapa igual: en 15 frecuencias se divide el retraso a la mitad hasta que el empujón apenas se recoge; cada veredicto es una carrera de 5 s. El veredicto para su ajuste lo calcula el propio navegador."
+      },
+      "trick": {
+        "intro": "El mismo empujón le cuesta al carro más con cada eslabón. La aceleración que ordena el controlador tras el empujón, a 100 Hz y 10 ms de retraso:",
+        "accel": "Aceleración del carro",
+        "time": "Tiempo tras el empujón",
+        "caption": "Un golpe de 0,005 N·s en el peso de arriba: un peso libre de 100 g saldría a 5 cm/s.",
+        "why": "Un eslabón lo recoge el carro con 4,1 m/s² y 1,9 cm de riel, dos con 14,7 m/s² y 5,2 cm, tres solo con los 20 m/s² completos del accionamiento y 15,8 cm. El accionamiento no da más. Por eso un eslabón aguanta un quinto de segundo de retraso a 100 Hz, dos aguantan 120 ms, tres solo 10 ms. Sin retraso le bastan 2 medidas por segundo a un eslabón, 5,1 a dos, 22,5 a tres."
+      }
+    },
+    "checks": {
+      "cases": {
+        "cartpole": {
+          "pole": {
+            "title": "Un eslabón cae con √(g/l)",
+            "setting": "Un eslabón de 20 cm, erguido sobre el carro.",
+            "reads": "Cerca de la vertical θ̈ = (g/l)·sin θ se convierte en θ̈ = (g/l)·θ. La solución crece como e^(λt) con λ = √(9,80665/0,2) = 7,0024 por segundo.",
+            "why": "Comprueba la ecuación de un eslabón y los valores propios del cálculo: la página da con la fórmula hasta el último bit.",
+            "step": "Wikipedia escribe el péndulo erguido como θ̈ = (g/ℓ)·sin θ. Para ángulos pequeños sin θ ≈ θ, y θ = e^(λt) da λ² = g/ℓ."
+          },
+          "double": {
+            "title": "Dos eslabones caen más rápido",
+            "setting": "Dos eslabones iguales de 20 cm y 100 g, erguidos sobre el carro.",
+            "reads": "El péndulo doble colgante con masas y longitudes iguales oscila a ω = ω₀·√(2 ∓ √2), ω₀² = g/L. Boca abajo resulta λ = ω₀·√(2 + √2) = 12,9387 por segundo para el movimiento más rápido.",
+            "why": "Comprueba las ecuaciones acopladas de dos eslabones y su matriz de masas: la página da con la fórmula hasta el último bit.",
+            "step": "La fuente trata el péndulo doble colgante. Boca abajo, la gravedad aleja los ángulos en lugar de devolverlos: g pasa a −g, y ω² a −λ²."
+          },
+          "hold": {
+            "title": "Un paso de muestreo, mantenido",
+            "setting": "Un eslabón; el controlador mide 10 veces por segundo, sin retraso.",
+            "reads": "En un paso T = 0,1 s una inclinación θ se multiplica por Φ_θθ = cosh(√(g/l)·T) = cosh(0,70024) = 1.2553.",
+            "why": "Comprueba la exponencial de matriz de la que salen Φ y Γ: la página da con la forma cerrada a 3 · 10⁻¹⁵.",
+            "step": "Para un eslabón θ̇ = ω y ω̇ = (g/l)·θ. La serie de e^(AT) de esta parte suma cosh(λT), sinh(λT)/λ, λ·sinh(λT) y cosh(λT) con λ = √(g/l)."
+          },
+          "riccati": {
+            "title": "La ganancia, repetida a mano",
+            "setting": "Un eslabón; el controlador mide 100 veces por segundo, sin retraso.",
+            "reads": "La ecuación de Riccati, repetida 2000 veces desde P = Q, con A y B de una serie propia de la exponencial, da para la inclinación F_θ = −118,68 m/s² por rad. Si el eslabón se inclina 0,01 rad, el carro corre debajo a 1,19 m/s².",
+            "why": "Comprueba la duplicación con la que la página resuelve la ecuación: página y cálculo a mano coinciden a 10⁻¹⁴.",
+            "step": "La fuente escribe la ecuación como una diferencia. Repetida así, el cálculo pierde por redondeo la parte del carro en P tras unos 600 pasos y acaba en una solución que no sujeta el carro. Por eso se repite con F insertada, P ← (A − BF)ᵀP(A − BF) + FᵀRF + Q, la misma ecuación. El ángulo de Wikipedia cuenta al revés, de ahí el signo de ẍ."
+          },
+          "energy": {
+            "title": "La energía crece como la calculan Åström y Furuta",
+            "setting": "Un eslabón subiendo, a 2,5 rad de la vertical y girando a 4 rad/s; el carro en reposo en el centro.",
+            "reads": "E − E₀ = m·g·l·(½·(θ̇/ω₀)² + cos θ − 1) = −0,3213 J. La ley limita a 8 m/s² y, con el signo de θ̇·cos θ, ordena u = 8 m/s². La energía cambia entonces a −m·u·l·θ̇·cos θ = 0,5127 W.",
+            "why": "Comprueba la ley de subida y que las ecuaciones de la página cambian la energía como dice la fuente: a 2 · 10⁻⁹, tan cerca como permite una diferencia sobre ±10 µs."
+          },
+          "swing": {
+            "title": "Las trayectorias llegan arriba",
+            "setting": "Tres eslabones cuelgan en el centro; el controlador los sube.",
+            "reads": "Las trayectorias guardadas, recalculadas desde el reposo colgante en pasos de 1 ms, dejan dos y tres eslabones erguidos: el mayor ángulo desde la vertical al final es menor que 10⁻⁵°.",
+            "why": "Comprueba que las condiciones de contorno se cumplen de verdad y que las trayectorias encajan con las ecuaciones de la página: colgando en reposo al inicio, erguidos en reposo al final, el carro de nuevo en reposo en el centro.",
+            "step": "Glück, Eder y Kugi escriben las condiciones de contorno para tres eslabones: η(0) = [π π π], η̇(0) = 0, η(T) = [0 0 0], η̇(T) = 0, el carro en reposo en cero al inicio y al final. Para dos eslabones valen las mismas con dos ángulos; el artículo de Graichen y sus colegas (2007) no pudo leerse, Käpernick y Graichen lo describen."
+          }
+        }
+      },
+      "symbols": {
+        "cp_theta": "Inclinación desde la vertical",
+        "cp_l": "Longitud de un eslabón, 0.2",
+        "cp_lambda": "Tasa de crecimiento de la inclinación",
+        "cp_omega": "Frecuencias del péndulo doble colgante",
+        "cp_omega0": "Frecuencia de un eslabón, √(g/L)",
+        "cp_ad": "Las ecuaciones en un paso mantenido",
+        "cp_a": "Las ecuaciones lineales cerca de la vertical",
+        "cp_t": "Paso de muestreo, 0.1",
+        "cp_ab": "Las ecuaciones en un paso de muestreo",
+        "cp_qr": "Pesos según Bryson",
+        "cp_p": "Solución de la ecuación de Riccati",
+        "cp_f": "Ganancia; su término para la inclinación",
+        "cp_e": "Energía del eslabón, energía arriba",
+        "cp_u": "Aceleración del carro",
+        "cp_m": "Masa del peso, 0.1",
+        "cp_theta_rate": "Ángulo desde la vertical y su velocidad",
+        "cp_k": "Ganancia de la ley de energía",
+        "cp_eta": "Ángulos de los tres eslabones",
+        "cp_y": "Posición del carro",
+        "cp_transition": "Duración de la subida"
+      }
+    }
+  }
+}

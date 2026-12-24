@@ -5,9 +5,8 @@ import { Button, Card, CardHeader, CardTitle, Chip, Collapse, TextLink } from "@
 import { useLocale } from "@/shared/i18n/index";
 import { splitPowerOfTen, superscriptNumber } from "@eifi1/ui-kit";
 import { formatSig } from "@/shared/lib/format";
-import { CHECK_FORMULAS } from "./check-formulas";
 import { askCheckSetting } from "./check-setting";
-import { checkCases, type CheckCase } from "./checks";
+import type { CheckCase, CheckFormula, ExhibitChecks } from "./check-types";
 import type { Exhibit } from "./exhibits";
 import { Equation } from "@eifi1/ui-kit/math";
 import { PART_TARGET } from "./exhibit-bar";
@@ -165,11 +164,20 @@ function CaseHead({
   );
 }
 
-function CaseCard({ exhibit, item, index }: { exhibit: Exhibit; item: CheckCase; index: number }) {
+function CaseCard({
+  exhibit,
+  item,
+  formula,
+  index,
+}: {
+  exhibit: Exhibit;
+  item: CheckCase;
+  formula: CheckFormula | undefined;
+  index: number;
+}) {
   const { t } = useTranslation();
   const locale = useLocale();
   const words = `experiments.checks.cases.${exhibit}.${item.key}`;
-  const formula = CHECK_FORMULAS[exhibit]?.[item.key];
   // Where the expected value is zero the deviation is absolute, in the unit.
   const absolute = item.expected === 0;
   const off = absolute ? withUnit(checkValue(item.deviation, locale), item.unit) : checkShare(item.deviation, locale);
@@ -269,9 +277,9 @@ function CaseSources({ item }: { item: CheckCase }) {
  * the checking should also teach, so others can follow it). Only for the
  * exhibits that have cases.
  */
-export function CheckSection({ exhibit }: { exhibit: Exhibit }) {
+export function CheckSection({ exhibit, checks }: { exhibit: Exhibit; checks: ExhibitChecks }) {
   const { t } = useTranslation();
-  const cases = checkCases(exhibit);
+  const { cases, formulas } = checks;
   if (cases.length === 0) return null;
   return (
     // Inside the play on a phone: none of its drawings docks beside the stuck view.
@@ -287,7 +295,7 @@ export function CheckSection({ exhibit }: { exhibit: Exhibit }) {
       <p className="max-w-[75ch] text-sm text-secondary">{t("experiments.checks.intro")}</p>
       <ol className="grid grid-cols-1 items-start gap-3 md:grid-cols-2">
         {cases.map((item, index) => (
-          <CaseCard key={item.key} exhibit={exhibit} item={item} index={index} />
+          <CaseCard key={item.key} exhibit={exhibit} item={item} formula={formulas[item.key]} index={index} />
         ))}
       </ol>
     </Card>

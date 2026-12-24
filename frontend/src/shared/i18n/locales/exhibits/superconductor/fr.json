@@ -1,0 +1,195 @@
+{
+  "experiments": {
+    "superconductor": {
+      "at": {
+        "disc": "Un disque noir en céramique, du YBCO, repose sur une cale au-dessus d’un aimant. L’azote liquide le refroidit à 77 K, −196 °C : il devient supraconducteur.",
+        "float": "Retirez la cale : le disque reste en l’air. Poussez-le : il oscille ; et l’on peut retourner l’aimant avec lui.",
+        "warm": "Une fois l’azote évaporé et le disque plus chaud que 93 K, il tombe."
+      },
+      "play": {
+        "title": "Disque et aimant",
+        "hint": "Choisissez à quelle distance de l’aimant le disque est refroidi et combien il pèse, puis retournez les deux. Poussez le disque, ou réchauffez-le.",
+        "side": "Position du disque",
+        "sides": {
+          "above": "au-dessus de l’aimant",
+          "below": "sous l’aimant"
+        },
+        "push": "Pousser",
+        "cooling": "Écart au refroidissement",
+        "cooling_hint": "L’épaisseur de la cale : le disque a été refroidi à cette distance de l’aimant. La page commence à 10 mm.",
+        "mass": "Masse du disque",
+        "mass_hint": "La page commence à 20 g.",
+        "temperature": "Température du disque",
+        "temperature_hint": "Dans l’azote liquide, 77 K. À partir de 93 K, le YBCO n’est plus supraconducteur.",
+        "caption": "L’aimant et le disque de côté, les distances à l’échelle ; en pointillé, la hauteur où le disque a été refroidi. En pâle, les deux images de l’aimant avec lesquelles le modèle calcule, dessinées côte à côte : toutes deux se trouvent sur son axe. La page tourne d’abord dix fois plus lentement.",
+        "status": {
+          "floats": "Le disque flotte à {{gap}} mm au-dessus de l’aimant, {{sag}} mm plus bas que là où il a été refroidi.",
+          "hangs": "Le disque pend à {{gap}} mm sous l’aimant, {{sag}} mm plus bas que là où il a été refroidi.",
+          "too_heavy": "Trop lourd : refroidi ainsi, l’aimant retient au plus {{most}} g tête en bas. Le disque tombe.",
+          "warm_above": "À partir de {{tc}} K, le disque n’est plus supraconducteur : il tombe sur l’aimant.",
+          "warm_below": "À partir de {{tc}} K, le disque n’est plus supraconducteur : il tombe."
+        }
+      },
+      "view": {
+        "magnet": "Aimant",
+        "disc": "Supraconducteur",
+        "cooled": "refroidi à {{mm}} mm",
+        "mirror": "image miroir",
+        "frozen": "image figée",
+        "label_above": "Le disque à {{gap}} mm au-dessus de l’aimant, refroidi à {{cooled}} mm",
+        "label_below": "Le disque à {{gap}} mm sous l’aimant, refroidi à {{cooled}} mm"
+      },
+      "figures": {
+        "gap": "Écart à l’aimant",
+        "sag": "Plus bas qu’au refroidissement",
+        "push": "L’image miroir repousse",
+        "pull": "L’image figée attire",
+        "net": "Ensemble",
+        "weight": "Poids",
+        "frequency": "Oscillation",
+        "heaviest": "Retient tête en bas au plus",
+        "margin": "Marge jusqu’à 93 K"
+      },
+      "forces": {
+        "title": "Les forces selon l’écart",
+        "hint": "Positives, elles repoussent le disque loin de l’aimant ; négatives, elles l’attirent vers lui. Là où la somme atteint le poids, le disque repose.",
+        "sum": "Somme",
+        "push": "Image miroir",
+        "pull": "Image figée",
+        "sum_axis": "Somme",
+        "images_axis": "Images",
+        "gap": "Écart à l’aimant",
+        "weight": "Poids",
+        "cooled": "refroidi",
+        "balance": "Repos"
+      },
+      "model": {
+        "cold": "Le YBCO, un oxyde de cuivre avec de l’yttrium et du baryum, conduit sans résistance en dessous d’environ 93 K. Ce fut le premier matériau à le faire au-dessus de 77 K, où bout l’azote liquide : l’azote le refroidit assez.",
+        "pinning": "Le YBCO est un supraconducteur de type II : les lignes de champ qui traversent le disque pendant son refroidissement y restent accrochées. Ensuite le disque s’oppose à toute variation du champ qui le traverse.",
+        "magnet": "L’aimant est un cylindre d’aimant au néodyme, de 15 mm de large et 10 mm de haut, avec une rémanence supposée de 1,3 T. Vu de loin, il agit comme un dipôle en son milieu, un point de moment magnétique",
+        "moment": "Le moment magnétique d’un cylindre aimanté selon son axe : la rémanence fois le volume, divisée par la constante magnétique.",
+        "dipoles": "Deux tels dipôles sur un même axe s’attirent s’ils pointent dans le même sens et se repoussent s’ils se font face, les deux fois avec la même force :",
+        "coaxial": "La force entre deux dipôles sur un même axe décroît avec la quatrième puissance de leur distance.",
+        "images": "Alexander Kordyuk l’a montré en 1998 : pour l’aimant, un disque qui retient le champ dans lequel il a été refroidi agit comme deux images de lui derrière sa surface. L’image miroir se tient aussi loin derrière la surface que l’aimant devant elle, inversée, et se déplace avec lui ; seule celle-ci existerait pour un supraconducteur qui expulse entièrement le champ (l’effet Meissner). L’image figée se tient là où était l’image miroir au refroidissement, orientée comme l’aimant, et y reste.",
+        "kordyuk": "L’image miroir, à 2z de l’aimant, repousse ; l’image figée, à z + z₀, attire. Positive, la somme repousse le disque.",
+        "spring": "En z = z₀ les deux s’annulent. Plus près, la somme repousse ; plus loin, elle ramène : un ressort autour de la hauteur du refroidissement, que le disque flotte au-dessus ou pende en dessous.",
+        "balance": "En flottant, le disque repose là où la somme porte son poids ; en pendant, là où elle le retient. Elle attire le plus fort à 1,35 fois z₀ ; un disque plus lourd tombe quand il est retourné.",
+        "rests": "Avec 20 g, refroidi à 10 mm de l’aimant, le disque flotte à 9,48 mm au-dessus, 0,52 mm plus bas qu’au refroidissement ; retourné, il pend à 10,71 mm en dessous, 0,71 mm plus bas. En flottant, l’image miroir repousse avec 2,85 N et l’image figée attire avec 2,66 N : deux grandes forces dont la différence de 0,196 N porte le poids du disque. Tête en bas, l’aimant retient ainsi au plus 56 g.",
+        "bounce_intro": "Poussé, le disque oscille autour de sa position de repos comme sur un ressort.",
+        "bounce": "La raideur du ressort est la pente de la force, d’où la fréquence de l’oscillation. En z = z₀, c’est la formule de Kordyuk pour les petites oscillations.",
+        "frequencies": "En flottant, le disque oscille 23,3 fois par seconde ; en pendant, 17,1 fois. L’aimant de Kordyuk lui-même, de 0,021 g et refroidi à 2,5 mm au-dessus du supraconducteur, oscille selon cette formule 36,5 fois.",
+        "warm": "Au-dessus de 93 K, le YBCO n’est plus supraconducteur : les images disparaissent et le disque tombe."
+      },
+      "computed": {
+        "system": "La page calcule le long de l’axe de l’aimant. Elle trouve le repos par 64 dichotomies : en flottant, entre la surface de l’aimant et z₀ ; en pendant, entre z₀ et z*, où la force ne fait que décroître avec la distance. Si aucune position ne tient, le disque tombe.",
+        "push": "Poussé, le disque oscille autour de son repos, une oscillation amortie :",
+        "oscillator": "La réponse d’un ressort amorti à une poussée depuis le repos : il oscille presque à ω et s’éteint avec ζ·ω.",
+        "drawn": "La page pousse de A = 1 mm et amortit avec ζ = 0,02 : dessiné, non calculé. L’amortissement d’un vrai disque dépend de sa densité de courant critique, que le modèle ne connaît pas. Au-dessus de 93 K, le disque tombe librement :",
+        "fall": "La distance parcourue en chute libre après le temps t.",
+        "slow": "En temps réel, les deux seraient trop rapides pour être vus : le disque oscille 23 fois par seconde, et une chute de 9,5 mm dure 44 ms. C’est pourquoi la page tourne d’abord dix fois plus lentement.",
+        "left_out": "Laissé de côté : que le disque n’est pas infiniment large ni l’aimant un point (près de l’aimant, le champ d’un vrai cylindre diffère) ; que le disque est aussi retenu latéralement ; la profondeur atteinte par les courants dans le disque et les pertes qui amortissent une vraie oscillation ; le lent fléchissement d’un vrai supraconducteur ; que la tenue faiblit à mesure que le disque approche de 93 K (ici elle reste la même jusqu’à 93 K) ; qu’une plus grande oscillation est plus lente. Supposé, car le montage n’est pas publié : l’aimant, 15 mm de large, 10 mm de haut, 1,3 T."
+      },
+      "sweet": {
+        "trick": "L’astuce : le disque se souvient de l’endroit où il a été refroidi. Le champ figé l’y ramène, par en dessus comme par en dessous ; c’est pourquoi il tient aussi tête en bas.",
+        "numbers": "Ce qu’il porte tête en bas dépend fortement de la proximité de l’aimant au refroidissement : l’attraction la plus forte décroît avec la quatrième puissance de la distance au milieu de l’aimant. Refroidi à 2 mm de l’aimant, il retient 1,19 kg ; à 5 mm, 286 g ; à 10 mm, 56 g ; à 15 mm, 18 g, et à 20 mm seulement 7,3 g.",
+        "chart_hint": "Le disque le plus lourd qui reste suspendu tête en bas, selon l’écart au refroidissement ; à l’horizontale votre disque, à la verticale votre écart.",
+        "heaviest": "Disque le plus lourd qui pend",
+        "cooling": "Écart au refroidissement",
+        "yours": "Votre disque",
+        "cooled": "Votre écart"
+      },
+      "symbols": {
+        "mu": "moment magnétique de l’aimant",
+        "Br": "rémanence de l’aimant",
+        "V": "volume de l’aimant",
+        "mu0": "constante magnétique",
+        "F": "force entre les dipôles",
+        "mu12": "moments magnétiques des deux dipôles",
+        "d": "distance des dipôles",
+        "Fz": "force entre l’aimant et le disque, positive en répulsion",
+        "z": "distance du milieu de l’aimant à la surface du disque",
+        "z0": "la même distance au refroidissement",
+        "m": "masse du disque",
+        "g": "accélération de la pesanteur",
+        "zstar": "distance de l’attraction la plus forte",
+        "k": "raideur",
+        "f": "fréquence de l’oscillation",
+        "x": "déplacement vers l’aimant",
+        "t": "temps",
+        "c": "amortissement",
+        "A": "amplitude de la poussée",
+        "omega": "pulsation sans amortissement",
+        "zeta": "taux d’amortissement",
+        "s": "distance de chute"
+      }
+    },
+    "checks": {
+      "cases": {
+        "superconductor": {
+          "dipoles": {
+            "title": "La poussée de l’image miroir : 2,8513 N",
+            "setting": "La page comme au départ : refroidi à 10 mm au-dessus de l’aimant, 20 g, flottant.",
+            "reads": "Si deux aimants sont assez petits ou assez éloignés pour que leur forme ne compte pas, on peut les traiter comme des dipôles magnétiques. Deux aimants, tous deux selon z, sur l’axe z à une distance z : F = −3μ₀m₁m₂/(2πz⁴) selon z. Kordyuk : le champ normal à la surface est celui de l’image inversée, reflétée dans la surface.",
+            "why": "Vérifie la poussée que la page affiche pour l’image miroir. À la main : le disque repose à 14,479 mm du milieu de l’aimant (par dichotomie), l’image miroir se trouve à 2z = 28,959 mm, face à l’aimant ; avec μ = 1,83 A·m², F = 3μ₀μ²/(2π(2z)⁴) = 2,8513 N."
+          },
+          "hold": {
+            "title": "Le disque le plus lourd qui pend : 56,43 g",
+            "setting": "La page comme au départ, retournée : refroidi à 10 mm sous l’aimant.",
+            "reads": "Kordyuk donne la force sur un dipôle ponctuel au-dessus d’un supraconducteur idéalement dur : F_z(z₁) = 6μ²[(2z₁)⁻⁴ − (z₁ + z₀)⁻⁴], en unités gaussiennes, z₀ la distance au refroidissement. Le champ extérieur est celui de deux images : la figée et celle qui se déplace avec l’aimant.",
+            "why": "Vérifie le disque le plus lourd que la page indique tête en bas face à la formule de Kordyuk, calculée dans ses unités (μ = 1828 G·cm³, z₀ = 1,5 cm, la force en dynes) et convertie en grammes seulement à la fin. En unités gaussiennes, μ₀/4π vaut exactement 10⁻⁷ ; CODATA 2022 le donne 1,3 · 10⁻¹⁰ plus petit, d’où 10⁻⁹ admis.",
+            "step": "Tête en bas, l’aimant retient le disque tant que son poids est inférieur à l’attraction la plus forte, le F_z le plus bas pour z₁ > z₀. Cherché à la main par la section dorée entre z₀ et 3z₀ : 55 343 dynes à 2,024 cm, 0,5534 N, divisés par g, 56,43 g. La source ne nomme pas cette attraction ; sa figure 2 la montre comme le creux des courbes."
+          },
+          "frequency": {
+            "title": "L’aimant de Kordyuk lui-même oscille à 36,52 Hz",
+            "setting": "L’aimant de Kordyuk, 0,021 g et 1,2 G·cm³, refroidi à 2,5 mm au-dessus du supraconducteur ; ce n’est pas l’aimant de la page, d’où l’absence de réglage.",
+            "reads": "Le développement de la force autour de la position de refroidissement donne la fréquence des petites oscillations, ω₀ = μ·√(k₀/(m·z₀⁵)), m la masse de l’aimant ; pour un moment selon z oscillant selon z, k₀ = 3/4. Les fréquences mesurées (m = 0,021 g, μ = 1,2 G·cm³, z₀ = 2,5 mm) concordent avec la théorie.",
+            "why": "Vérifie la raideur de la page là où vaut la formule de la source, avec les nombres de la source. À la main en unités gaussiennes : ω₀ = 1,2 · √(0,75/(0,021 · 0,25⁵)) = 229,5 par seconde, f = ω₀/(2π) = 36,52 Hz. 10⁻⁹ admis, pour μ₀ comme en pendant."
+          },
+          "cold": {
+            "title": "Combien plus chaud que l’azote : 16 K",
+            "setting": "La page comme au départ : le disque dans l’azote liquide, 77 K.",
+            "reads": "Le YBCO fut le premier matériau à devenir supraconducteur au-dessus du point d’ébullition de l’azote liquide, 77 K, à environ 93 K. L’azote liquide bout à environ −196 °C (77 K).",
+            "why": "Vérifie la température critique et le bain de la page : le disque peut se réchauffer de 93 K − 77 K = 16 K avant de tomber."
+          },
+          "floating": {
+            "title": "La hauteur en flottant : 9,479 mm",
+            "setting": "La page comme au départ.",
+            "reads": "Kordyuk : F_z(z₁) = 6μ²[(2z₁)⁻⁴ − (z₁ + z₀)⁻⁴] en unités gaussiennes. En unités SI, la force entre deux dipôles porte le facteur μ₀/(4π) : F = −3μ₀m₁m₂/(2πz⁴).",
+            "why": "Vérifie la hauteur à laquelle la page fait flotter le disque.",
+            "step": "En flottant, le disque repose là où la force de Kordyuk porte son poids : F_z(z) = m·g = 0,196 N, avec z₀ = 15 mm et μ = 1,83 A·m². À la main, 200 dichotomies entre la surface de l’aimant, à 5 mm de son milieu, et z₀ : z = 14,479 mm, soit 9,479 mm au-dessus de l’aimant. La source donne la force, pas cette position."
+          },
+          "bounce": {
+            "title": "L’oscillation en pendant : 17,09 Hz",
+            "setting": "La page comme au départ, retournée.",
+            "reads": "Kordyuk : la force F_z(z₁) = 6μ²[(2z₁)⁻⁴ − (z₁ + z₀)⁻⁴] ; petites oscillations autour de la position de refroidissement avec ω₀ = μ·√(k₀/(m·z₀⁵)).",
+            "why": "Vérifie la fréquence à laquelle la page fait osciller le disque suspendu. 10⁻⁷ admis, l’erreur d’une différence sur ±1 µm.",
+            "step": "En pendant, le disque ne repose pas en z₀ mais plus bas, là où F_z = −m·g : par dichotomie à la main, z = 15,706 mm. Là, la raideur est la pente de la force, k = −dF/dz, à la main comme différence sur ±1 µm : 230,66 N/m, et f = √(k/m)/(2π) = 17,09 Hz. En z₀, ce serait le ω₀ de Kordyuk ; la source calcule sans le poids."
+          }
+        }
+      },
+      "symbols": {
+        "superconductor_F": "force entre l’aimant et l’image miroir",
+        "superconductor_Fz": "force entre l’aimant et le supraconducteur, positive en répulsion",
+        "superconductor_mu": "moment magnétique de l’aimant",
+        "superconductor_z": "distance du milieu de l’aimant à la surface du supraconducteur",
+        "superconductor_z0": "la même distance au refroidissement",
+        "superconductor_mu0": "constante magnétique",
+        "superconductor_Br": "rémanence de l’aimant",
+        "superconductor_V": "volume de l’aimant",
+        "superconductor_mmax": "disque le plus lourd qui pend",
+        "superconductor_g": "accélération de la pesanteur",
+        "superconductor_omega0": "pulsation des petites oscillations",
+        "superconductor_k0": "coefficient de Kordyuk pour l’oscillation selon l’axe",
+        "superconductor_m": "masse du corps qui oscille",
+        "superconductor_f": "fréquence",
+        "superconductor_dT": "réchauffement jusqu’à la chute",
+        "superconductor_Tc": "température critique du YBCO",
+        "superconductor_TN2": "point d’ébullition de l’azote liquide",
+        "superconductor_h": "écart entre l’aimant et le disque",
+        "superconductor_H": "hauteur de l’aimant",
+        "superconductor_k": "raideur",
+        "superconductor_delta": "demi-largeur de la différence"
+      }
+    }
+  }
+}

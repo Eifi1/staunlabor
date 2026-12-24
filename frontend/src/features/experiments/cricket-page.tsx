@@ -12,6 +12,7 @@ import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setti
 import { CricketComputed, CricketModel, CricketTrick } from "./cricket-sections";
 import { useCricketSound } from "./cricket-sound";
 import { CricketView, RateChart } from "./cricket-views";
+import { CHECKS } from "./checks/cricket";
 import { ExhibitFrame } from "./exhibit-frame";
 import { startsRunning, useRunning } from "./play";
 import { IconAction, RestartButton, RunPauseButton, SoundSwitch } from "./play-controls";
@@ -77,6 +78,7 @@ export function CricketPage() {
   return (
     <ExhibitFrame
       exhibit="cricket"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.cricket.at.sings")}</p>

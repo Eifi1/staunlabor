@@ -7,15 +7,14 @@ sawtooth leaves in the bridge.
 from __future__ import annotations
 
 import itertools
-import json
 import math
 from dataclasses import replace
-from pathlib import Path
 
 import pytest
 
 from staunlabor.domain.checks import results
 from staunlabor.domain.experiments import bowed_string, bowed_string_figures
+from tests.unit.written_files import words_of
 
 PAGE = bowed_string.Bowing()
 #: The page's years: "In 1862 Helmholtz wrote a book" (Woodhouse, *Euphonics*, 9.1); Schelleng's "The bowed string and the
@@ -103,8 +102,7 @@ def test_a_hard_pressed_bow_too_can_let_the_string_slip_several_times_a_round() 
 
 
 def test_the_years_of_the_corner_the_limits_and_the_machine() -> None:
-    locale = Path(__file__).parents[3] / "frontend/src/shared/i18n/locales/en.json"
-    words = json.loads(locale.read_text(encoding="utf-8"))["experiments"]["bowedstring"]
+    words = words_of("en")["experiments"]["bowedstring"]
     assert str(HELMHOLTZ) in words["at"]["lens"]
     assert str(SCHELLENG) in words["model"]["limits"] and str(MACHINE) in words["model"]["measured"]
 

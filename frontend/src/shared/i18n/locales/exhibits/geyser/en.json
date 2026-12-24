@@ -1,0 +1,188 @@
+{
+  "experiments": {
+    "geyser": {
+      "at": {
+        "shaft": "A narrow shaft in the ground, modelled on the geyser Old Faithful in Yellowstone National Park: it fills with hot water and is heated from below. For an hour and a half almost nothing happens at the top. Then a jet rises 40 m, and everything begins again.",
+        "try": "You look into the shaft, and beside it you see how hot the water is at each depth and where it would boil there. You choose how deep the water stands, how strongly it is heated and how much water flows in.",
+        "weak": "If you heat it only weakly, there is no eruption. Then it does boil all the time, but only at the top."
+      },
+      "view_shaft": "The geyser's shaft cut open, beside it the water's temperature and its boiling point at each depth",
+      "view_wait": "The temperatures at the bottom, in the middle and at the top of the shaft from one eruption to the next",
+      "view_trick": "The boiling point at each depth before and after the first splash, with the water's temperature",
+      "play": {
+        "title": "Look into the shaft",
+        "hint": "Let the shaft fill up and wait for the eruption. Then heat it more weakly.",
+        "jump": "To the eruption",
+        "faithful": "Like Old Faithful",
+        "weak": "Heated too weakly",
+        "depth": "Depth of the water",
+        "depth_hint": "How deep the water stands when the shaft is full. The mark is Old Faithful's 15 m.",
+        "power": "Heat from below",
+        "power_hint": "Hot water and steam from the depths bring this heat. The mark is chosen so that the breaks are as long as at Old Faithful.",
+        "inflow": "Inflow",
+        "inflow_hint": "Water at 80 °C. At 5 litres a second Old Faithful's shaft is full after 75 minutes.",
+        "eruption": "The eruptions are",
+        "long": "long: shaft empty",
+        "short": "short: a third stays",
+        "caption": "On the left the shaft, on the right at the same height the temperature of its water (bars) and its boiling point (line). Where a bar touches the line, it boils; filled in is what is hotter than its boiling point. The minutes count from the start of the last eruption. The jet is drawn to a smaller scale than the shaft.",
+        "since": "after {{min}} min",
+        "interval_tile": "From eruption to eruption",
+        "bottom_tile": "Bottom, in the end",
+        "floor_tile": "Boiling point at the floor",
+        "height_tile": "Height of the jet",
+        "speed_tile": "Speed at the ground",
+        "thrown_tile": "Water per eruption",
+        "lasts_tile": "Length of the eruption",
+        "steam_tile": "Turned to steam",
+        "status": {
+          "filling": "The shaft is filling: {{level}} of {{depth}} m.",
+          "heating": "The shaft is full and heating up. The topmost water still lacks {{k}} °C to boil.",
+          "simmering": "The top boils and splashes. The middle still lacks {{k}} °C before a splash sets everything off.",
+          "spring": "The top boils and splashes, and it stays at that: for an eruption the heat would have to be more than {{kw}} kW.",
+          "splash": "The first splash is out, 2 m less water press down. The middle is at {{hot}} °C, and now it boils there at only {{boils}} °C.",
+          "erupting": "Eruption: at every depth part of the water turns to steam and hurls the rest out, up to {{h}} m high."
+        }
+      },
+      "scene": {
+        "heat": "heat from below",
+        "water": "Bars: how hot the water is",
+        "curve": "Line: where it boils"
+      },
+      "film": {
+        "faster": "Time lapse: {{k}} times faster",
+        "still": "Time stands still"
+      },
+      "wait": {
+        "axis_temp": "temperature in °C",
+        "axis_time": "minutes since the end of the last eruption",
+        "full": "full",
+        "bottom": "bottom",
+        "middle": "middle",
+        "top": "top",
+        "caption": "One break from beginning to end: how hot the water gets at the bottom, in the middle and at the top, as soon as it is there. Dashed, the boiling point at the surface, 92 °C. When the topmost water of the full shaft reaches it, it boils over."
+      },
+      "trick": {
+        "axis_depth": "depth below the full water level",
+        "axis_temp": "temperature in °C",
+        "caption": "Your shaft at the end of the break, right after the first splash. Dashed the boiling point before, solid after. Where a bar reaches beyond the solid line (filled in), the water is now too hot."
+      },
+      "model": {
+        "intro": "The shaft is the one with which Kieran O'Hara and E. K. Esawi modelled Old Faithful in 2013: 1.5 m² wide, the water 15 m deep, in three parcels one above the other, each well mixed within itself. That simplifies a real shaft, narrow and crooked, a great deal.",
+        "pressure": "At the depth z the air presses, and with it the water above. In Yellowstone, 2,240 m above sea level, that is 772 hPa at the surface and nearly three times as much 15 m down.",
+        "boiling": "The higher the pressure, the hotter water must get before it boils (the Clausius–Clapeyron equation).",
+        "curve": "So the water boils at only 92 °C at the surface, at 106 °C in 5 m of depth and at 116 °C in 10 m. Each parcel boils first at its top, where the least lies on it.",
+        "splash": "When the topmost parcel of the full shaft boils, a splash throws two metres of water out. By that much, 0.2 bar, the pressure in Old Faithful fell just before it erupted. If the middle parcel now boils too, the shaft empties. If not, the splash runs back and the heating goes on.",
+        "threshold": "For it ever to get that far, enough heat must keep coming from below. For a depth of 15 m it is 157 kW in this model. With less, the middle stays too cold, and only the top boils.",
+        "steam": "When the pressure goes, the water is hotter than it can be. The surplus heat turns part of it into steam.",
+        "steam_numbers": "At 116 °C, 4.3% of the lowest water turns to steam; over the whole shaft it is 2.1%. That sounds like little, but a kilogram of water gives 47 litres of steam that way.",
+        "jet": "What the steam could do at best, and the height and speed of the jet, which gets a share η of it.",
+        "jet_numbers": "Used to the full, this work would throw the water 126 m high. Old Faithful reaches 40 m on average; η = 0.32 is set to match that. The rest is lost, probably mostly because the jet rubs, swirls and drags air along. Here the water leaves the ground at 101 km/h."
+      },
+      "computed": {
+        "system": "In the full shaft there are three first-order differential equations, one for each parcel of water. Each passes heat to the next one above, the more, the greater the difference.",
+        "balance": "The heat comes in at the bottom, and at the top it stays until the water boils.",
+        "solved": "The browser computes in steps of two seconds: it mixes in the inflow, passes the heat upwards and checks whether a parcel has reached its boiling point. If it boils, the surplus rises as steam into the next one and warms it. If there is no eruption for a day, the shaft counts as a boiling spring.",
+        "set": "Set and not predicted are the 470 kW of heat, so that 92 minutes pass, the share η, and how fast the shaft empties. That it is 66 minutes after a short eruption follows from that. Why some eruptions are short the model does not explain.",
+        "left_out": "Left out: a side chamber where steam gathers, as is suspected under several geysers; narrow places in the shaft; gases in the water; heat lost to the rock and the air; the inflow once the shaft is full. Real geysers are also less regular: Old Faithful often splashes for minutes before it erupts, and its breaks vary a lot."
+      },
+      "sweet": {
+        "trick": "Water does not always boil at the same temperature: the harder it is pressed, the hotter it can get. At the very top of the shaft it boils at 92 °C here, 15 m further down only at 123 °C. That is why the water at the bottom gets to 116 °C and stays calm. The water above keeps it shut like a lid.",
+        "numbers": "In the end the topmost water boils and spills over. Once two metres are out, the middle boils at only 101 °C, but the water there is at 104 °C. Part of it turns to steam and throws out what lies on it. With that the lowest water has lost its lid too.",
+        "wait": "After that the shaft is empty, hence the break: it fills in 75 minutes and needs another 14 until the top boils again. In this model it boils all the time only if too little heat follows: then it loses it at the top, and the middle never gets hot enough.",
+        "rangers": "If a short eruption leaves the lowest third in the shaft, it is full again sooner, and the next one comes after 66 instead of 92 minutes in this model. That is how the rangers at Old Faithful predicted it in 2004: 65 minutes after a short eruption, 92 after a long one. Its breaks have grown longer since; at the beginning of 2025 their median was 102 minutes."
+      },
+      "symbols": {
+        "p": "pressure at the depth z",
+        "p0": "pressure of the air at the surface, 77,200 Pa",
+        "rho": "density of the hot water, 960 kg/m³",
+        "g": "acceleration of gravity, 9.81 m/s²",
+        "z": "depth below the water's surface",
+        "Ts": "boiling point at the pressure p",
+        "hundred": "boiling point of 100 °C (373.15 K) at 101,325 Pa",
+        "R": "gas constant, 8.314 J/(mol K)",
+        "M": "mass of one mole of water, 0.018 kg",
+        "L": "heat that turns a kilogram of water to steam, 2.257 MJ",
+        "P": "heating power from below",
+        "K": "heat that flows from one parcel to the next for each degree of difference, 18,000 W/K",
+        "d": "depth of the water in the full shaft",
+        "Tsz": "boiling point under that much water",
+        "x": "share of the water that turns to steam",
+        "c": "heat that warms a kilogram of water by 1 K, 4,190 J",
+        "T": "temperature of the water before the eruption",
+        "T0": "boiling point at the surface, 365.5 K",
+        "w": "work a kilogram of water does at best",
+        "wmean": "the same, averaged over the shaft, 1,235 J/kg",
+        "eta": "share of it that the jet gets, 0.32",
+        "h": "height of the jet",
+        "v": "speed of the water at the ground",
+        "T123": "temperature at the bottom, in the middle and at the top",
+        "m": "mass of one parcel, 7,200 kg at 15 m",
+        "t": "time"
+      }
+    },
+    "checks": {
+      "cases": {
+        "geyser": {
+          "thin_air": {
+            "title": "Boiling point at Old Faithful: 93 °C",
+            "setting": "The water's surface, 2,240 m above sea level.",
+            "reads": "The national park's leaflet says that water boils at 93 °C at this altitude, 2,245 m.",
+            "why": "Checks the upper end of the boiling curve. The page uses the standard atmosphere, 772 hPa, and lies 0.6 °C below; the leaflet rounds to whole degrees."
+          },
+          "weight": {
+            "title": "Under four metres of water: 105 °C",
+            "setting": "The page's shaft, 11 m below the ground.",
+            "reads": "O'Hara and Esawi give a boiling point of 105 °C at a depth of 11 m in the shaft. The water there never stands higher than about 7 m below the ground.",
+            "why": "Checks how much the weight of the water raises the boiling point. By hand: 11 − 7 = 4 m of water. The page gets 103.6 °C; half a metre more or less makes a good 1 °C."
+          },
+          "long_wait": {
+            "title": "After a long eruption: 92 minutes",
+            "setting": "The page's shaft, from one long eruption to the next.",
+            "reads": "The leaflet of 2004 gives 92 minutes until the next eruption if the last one took longer than 2.5 minutes. Inflow, width and depth of the shaft are O'Hara and Esawi's.",
+            "why": "Here the model is set, not tested: the heating power was chosen so that the page hits this number. Only the next case tests something."
+          },
+          "short_wait": {
+            "title": "After a short eruption: 65 minutes",
+            "setting": "The page's shaft; each eruption leaves the lowest third in it.",
+            "reads": "The leaflet of 2004 gives 65 minutes if the last eruption took less than 2.5 minutes. For the years 2000 to 2011 O'Hara and Esawi found a second peak at about 60 to 65 minutes.",
+            "why": "Tests the model on a number that was not used to set it. It gets 66 minutes: a third less to fill saves 25 minutes. That a short eruption leaves just a third is an assumption of O'Hara and Esawi's."
+          },
+          "steam": {
+            "title": "Steam from water at 118 °C: 4.5%",
+            "setting": "Water at 118 °C, the highest value from a depth of 21.7 m, short spikes aside.",
+            "reads": "Hurwitz and others compute that water at 118 °C, expanding without friction down to 93 °C, gives 4.5% steam. Without exact tables X = c·(T − T₀)/L will do.",
+            "why": "Checks the share of steam. The page gets 4.8%, a little more, since it does not take off the heat the steam uses up in throwing the water out."
+          },
+          "jet": {
+            "title": "A jet of 40 m: 28 m/s",
+            "setting": "The page's eruption.",
+            "reads": "Without air resistance a jet's height and speed are linked by v² = 2·g·h. Old Faithful throws 40 m high on average.",
+            "why": "Checks the speed against the average height. By hand: √(2 · 9.81 · 40) = 28.0 m/s, 101 km/h. The height itself is set in the model, not predicted."
+          }
+        }
+      },
+      "symbols": {
+        "geyser_Ts": "boiling point",
+        "geyser_hundred": "boiling point of 100 °C (373.15 K) at 101,325 Pa",
+        "geyser_R": "gas constant",
+        "geyser_M": "mass of one mole of water",
+        "geyser_L": "heat that turns a kilogram of water to steam",
+        "geyser_p": "pressure at the depth z",
+        "geyser_p0": "pressure of the air 2,240 m above sea level",
+        "geyser_rho": "density of the hot water, 960 kg/m³",
+        "geyser_z": "water above",
+        "geyser_dt": "time from eruption to eruption",
+        "geyser_V": "water that one eruption throws out",
+        "geyser_q": "inflow, 0.005 m³/s",
+        "geyser_th": "heating until it boils, once the shaft is full",
+        "geyser_Q": "outflow in the eruption, 0.11 m³/s",
+        "geyser_x": "share of the water that turns to steam",
+        "geyser_c": "heat that warms a kilogram of water by 1 K",
+        "geyser_T": "temperature of the water",
+        "geyser_T0": "boiling point at the surface",
+        "geyser_v": "speed at the ground",
+        "geyser_h": "height of the jet"
+      }
+    }
+  }
+}

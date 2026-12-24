@@ -1,0 +1,151 @@
+{
+  "experiments": {
+    "window": {
+      "at": {
+        "dive": "Sie tauchen in ruhigem Wasser und schauen nach oben. Den Himmel sehen Sie nur in einem hellen, runden Fenster über sich – aber darin liegt der ganze Himmel, von einem Horizont bis zum anderen.",
+        "mirror": "Rund um das Fenster ist die Wasseroberfläche ein Spiegel: Sie zeigt den Boden des Beckens. Tauchen Sie tiefer, wird das Fenster an der Oberfläche breiter; der Winkel, unter dem Sie es sehen, bleibt gleich.",
+        "name": "Es heisst nach dem Brechungsgesetz von Willebrord Snellius das snelliussche Fenster. Ein Fisch, der nach oben schaut, sieht die Welt über dem Wasser immer so."
+      },
+      "section_view": "Das Becken im Schnitt: Lichtstrahlen vom Himmel, an der Oberfläche zum Auge hin gebrochen, und jenseits des Fensters die Sichtlinien, die die Oberfläche zum Boden spiegelt",
+      "up_view": "Der Blick nach oben: der ganze Himmel in einem runden Fenster, rundherum der gespiegelte Boden",
+      "strip_view": "Der Rand des Fensters, stark gestreckt: innen der Himmel, aussen der Spiegel, dazwischen ein schmaler Farbsaum",
+      "play": {
+        "title": "Tiefer tauchen, nach oben schauen",
+        "hint": "Ziehen Sie das Auge nach oben oder unten und wählen Sie Wasser, Glas oder Diamant: Sehen Sie, wie gross das Fenster ist und wie weit es offen ist.",
+        "depth": "Tiefe des Auges",
+        "depth_hint": "Wie tief das Auge unter der Oberfläche ist. Das Becken ist 4 m tief.",
+        "material": "Stoff",
+        "materials": {
+          "water": "Wasser",
+          "glass": "Glas",
+          "diamond": "Diamant"
+        },
+        "index": "Brechzahl",
+        "index_hint": "Für gelbes Licht. Wasser hat 1.333, Fensterglas 1.52, Diamant 2.417. Je grösser die Brechzahl, desto enger das Fenster.",
+        "section_caption": "Das Becken im Schnitt, die Striche am Boden alle 1 m. Hell die Lichtstrahlen des Himmels im Wasser, umso heller, je mehr Licht durch die Oberfläche kommt, golden der der Sonne; gestrichelt der vom Horizont, der nur streift. Türkis gestrichelt die Sichtlinien jenseits des Fensters, die die Oberfläche ganz zum Boden spiegelt. Ziehen Sie das Auge nach oben oder unten.",
+        "up_caption": "Der Blick nach oben, so gezeichnet, dass gleiche Winkel vom Lot gleich weit von der Mitte liegen. Die gestrichelten Ringe stehen alle 15° über dem Horizont und rücken zum Rand hin zusammen. Die Sonne steht 30° hoch. Rundherum der Spiegel mit den Linien des Bodens, alle 1 m.",
+        "strip_caption": "Der Rand des Fensters, stark gestreckt: links der Himmel, rechts der Spiegel. Die Striche oben zeigen, wo das Fenster für Blau ({{blue}} nm) und für Rot ({{red}} nm) endet.",
+        "status": "In {{depth}} m Tiefe liegt der ganze Himmel in einem Kreis von {{diameter}} m Durchmesser über Ihnen. Sie sehen ihn unter {{across}}° statt unter 180°.",
+        "mirror_line": "Rundherum spiegelt die Oberfläche den Boden, ab {{from}} m vom Punkt unter Ihnen."
+      },
+      "figures": {
+        "diameter": "Fenster an der Oberfläche, Durchmesser",
+        "across": "Fenster, ganzer Winkel",
+        "critical": "Grenzwinkel, vom Lot",
+        "low_sky": "Unterste 10° des Himmels, am Rand",
+        "straight_up": "Senkrecht gespiegelt",
+        "fringe": "Farbsaum, Rot bis Blau"
+      },
+      "chart": {
+        "hint": "Wo ein Punkt des Himmels unter Wasser erscheint, gemessen vom Lot, über seiner Höhe über dem Horizont, bei der Brechzahl {{index}}; gestrichelt ohne Wasser. Dazu der Anteil seines Lichts, der ins Wasser gelangt.",
+        "seen": "Unter Wasser",
+        "straight": "Ohne Wasser",
+        "light": "Licht im Wasser",
+        "angle": "Winkel vom Lot",
+        "elevation": "Höhe über dem Horizont"
+      },
+      "model": {
+        "intro": "Licht vom Himmel trifft unter jedem Winkel bis 90° gegen das Lot auf das Wasser. Beim Eintritt wird es zum Lot hin gebrochen, umso stärker, je flacher es kommt.",
+        "snell": "Das Brechungsgesetz (Snellius): Licht von einem Punkt ε über dem Horizont trifft unter α gegen das Lot auf und läuft im Wasser unter θ weiter.",
+        "critical": "Selbst das Licht vom Horizont, α = 90°, kommt nicht steiler als unter dem Grenzwinkel θc ins Wasser: für Wasser 48.6°. Der ganze Himmel liegt also in einem Kegel von 2θc, rund 97°.",
+        "radius": "Dieser Kegel schneidet die Oberfläche in einem Kreis. Ist das Auge d tief, hat er den Radius r, für Wasser das 1.13-Fache der Tiefe.",
+        "squeeze": "Der Himmel wird dabei zum Rand hin zusammengedrückt, wie in einem Fischauge: Die obere Hälfte, 45° bis 90° über dem Horizont, nimmt nur die mittleren 32° ein; die untersten 10° liegen innerhalb von 1° am Rand, die untersten 20° innerhalb von 3.8°.",
+        "fresnel": "Wie viel Licht durch die Oberfläche kommt, sagen Fresnels Formeln, für unpolarisiertes Licht über beide Polarisationen gemittelt. Je flacher das Licht kommt, desto mehr wird gespiegelt: Von 10° über dem Horizont gelangen etwa zwei Drittel ins Wasser, von 5° zwei Fünftel, vom Horizont nichts. Darum ist der Rand des Fensters dunkel.",
+        "normal": "Senkrecht von oben spiegelt die Oberfläche nur diesen Anteil: bei Wasser 2 %.",
+        "mirror": "Schaut das Auge weiter als θc vom Lot nach oben, trifft seine Sichtlinie die Oberfläche jenseits des Grenzwinkels und wird ganz gespiegelt (Totalreflexion). Dort zeigt die Oberfläche den Boden, x vom Punkt unter dem Auge, H die Tiefe des Beckens: das Auge 2 m tief in einem 4 m tiefen Becken, ab 6.8 m.",
+        "cauchy": "Blaues Licht wird etwas stärker gebrochen als rotes. Die Seite nimmt die Brechzahl nach Cauchy, durch die Brechzahl bei der gelben Natriumlinie; für Wasser ist B = 3140 nm².",
+        "colours": "Für Blau ist das Fenster darum etwas enger als für Rot: Bei Wasser endet es für Blau (486 nm) bei 48.4°, für Rot (656 nm) bei 48.7°. Am äussersten Rand, 0.29° breit, kommt nur noch rotes Licht durch: ein schmaler Farbsaum. In Glas (1.52) ist das Fenster 82.3° weit, in Diamant (2.417) nur 48.9°."
+      },
+      "symbols": {
+        "alpha": "Winkel des Lichts in der Luft, gegen das Lot",
+        "epsilon": "Höhe des Punkts über dem Horizont",
+        "n": "Brechzahl (Luft: 1)",
+        "theta": "Winkel im Wasser, gegen das Lot",
+        "theta_c": "Grenzwinkel",
+        "r": "Radius des Fensters an der Oberfläche",
+        "d": "Tiefe des Auges",
+        "t": "Anteil des Lichts, der ins Wasser gelangt",
+        "r_sp": "gespiegelter Anteil, für jede der beiden Polarisationen",
+        "r0": "gespiegelter Anteil, senkrecht",
+        "x": "Abstand des gespiegelten Bodens vom Punkt unter dem Auge",
+        "h": "Tiefe des Beckens",
+        "n_lambda": "Brechzahl bei der Wellenlänge λ",
+        "n_d": "Brechzahl bei der Natriumlinie",
+        "b": "wie stark die Brechzahl zum Blau hin steigt",
+        "lambda": "Wellenlänge",
+        "lambda_d": "Wellenlänge der Natriumlinie, 589.3 nm"
+      },
+      "sweet": {
+        "trick": "Der Trick: Das Wasser bricht alles Licht zum Lot hin, das flache am stärksten. So passt der halbe Himmel, 180° weit, in einen Kegel von 97°. In der Tiefe bleibt der Kegel gleich weit offen; er trifft die Oberfläche nur weiter aussen. Darum wächst das Fenster mit der Tiefe: In 1 m Tiefe ist es 2.27 m breit, in 2 m doppelt so breit.",
+        "rim": "Am Rand drängt sich der Himmel nahe am Horizont zusammen, und dort kommt am wenigsten Licht durch. Gleich daneben beginnt der Spiegel, der alles Licht zurückwirft."
+      },
+      "computed": {
+        "system": "Hier wird nichts Schritt für Schritt gerechnet: Jede Zahl folgt direkt aus dem Brechungsgesetz, aus Fresnels Formeln und aus der Spiegelung. Gerechnet wird in Ihrem Browser, mit denselben Formeln wie im Rechenkern der Seite.",
+        "colour": "Die Farben im Blick nach oben: Für jede Wellenlänge des sichtbaren Lichts nimmt die Seite so viel Tageslicht, wie die Oberfläche bei dieser Farbe durchlässt, und dazu so viel vom Boden, wie sie spiegelt. Daraus wird über die Normspektralwerte der CIE die Farbe auf dem Bildschirm.",
+        "left_out": "Weggelassen: Wellen – eine gekräuselte Oberfläche zerreisst das Fenster, hier ist sie ganz glatt; die Farbe und Helligkeit des Himmels selbst, hier überall gleich hell und weiss; das Blau des Wassers und das Licht, das es streut und das in trübem Wasser das Fenster verschleiert; die Taucherbrille, die Luft vor das Auge bringt; das Glitzern der Sonne."
+      }
+    },
+    "checks": {
+      "cases": {
+        "window": {
+          "critical": {
+            "title": "Der Grenzwinkel von Wasser",
+            "setting": "Das Exponat: Wasser mit der Brechzahl 1.333, das Auge 2 m tief; der Winkel vom Lot, ab dem die Seite statt des Himmels den Spiegel zeigt.",
+            "reads": "Ab dem Grenzwinkel arcsin(n₂/n₁) gibt es kein gebrochenes Licht mehr. Von Wasser (1.333) in Luft (1) sind das 48.6°.",
+            "why": "Prüft, wo die Seite vom Himmel auf den Spiegel umschaltet: bei 48.6066°, gefunden durch Halbieren zwischen 30° und 70°."
+          },
+          "span": {
+            "title": "Das Fenster ist 97° weit",
+            "setting": "Wie oben.",
+            "reads": "Unter Wasser liegt der ganze Himmel in einem Kegel, der doppelt so weit offen ist wie der Grenzwinkel: Das Fenster drückt die 180° über dem Wasser auf 97° zusammen.",
+            "why": "Prüft den ganzen Winkel des Fensters, den die Seite angibt: 97.21°."
+          },
+          "squeeze": {
+            "title": "Der Himmel rückt zum Rand hin zusammen",
+            "setting": "Wie oben; ein Punkt des Himmels 20° über dem Horizont.",
+            "reads": "Licht, das 70° gegen das Lot auf das Wasser trifft, läuft darin unter 44.8° weiter. Ein Punkt 20° über dem Horizont erscheint darum 3.8° vom Rand des Fensters, einer 10° darüber nur 1°.",
+            "why": "Prüft das Fischauge: wie nah die Seite den niedrigen Himmel an den Rand rückt, 3.78° vor die Stelle, an der sie auf den Spiegel umschaltet."
+          },
+          "radius": {
+            "title": "Das Fenster an der Oberfläche",
+            "setting": "Wie oben: das Auge 2 m unter der Oberfläche.",
+            "reads": "Das Fenster ist ein Kegel um das Lot, der doppelt so weit offen ist wie der Grenzwinkel.",
+            "why": "Prüft, wo die Seite den Lichtstrahl vom Horizont auf die Oberfläche treffen lässt: 2.27 m vom Punkt über dem Auge.",
+            "step": "Die Quelle gibt den Kegel mit dem halben Öffnungswinkel θc. Er schneidet die Oberfläche d über dem Auge in einem Kreis; im rechtwinkligen Dreieck aus Tiefe und Radius ist tan θc = r/d, also r = d·tan θc."
+          },
+          "straight_up": {
+            "title": "Senkrecht spiegelt Wasser 2 %",
+            "setting": "Wie oben; das Licht senkrecht von oben, in der Mitte des Fensters.",
+            "reads": "Senkrecht gibt es keinen Unterschied zwischen den Polarisationen, und der gespiegelte Anteil ist ((n₁ − n₂)/(n₁ + n₂))². Je flacher das Licht kommt, desto mehr wird gespiegelt, und am Horizont fällt die Helligkeit des Fensters auf null.",
+            "why": "Prüft Fresnels Formeln, wie die Seite sie überall anwendet, an ihrer einfachsten Stelle: 2.04 % werden gespiegelt, 98 % gelangen ins Wasser."
+          },
+          "fringe": {
+            "title": "Der Farbsaum am Rand",
+            "setting": "Wie oben: Wasser, Rot bei der Fraunhofer-Linie C (656.3 nm), Blau bei F (486.1 nm).",
+            "reads": "Die Brechzahl von destilliertem Wasser bei 20 °C, von Daimon und Masumura gemessen, als Formel über die Wellenlänge. Mit ihr ändert sich der Grenzwinkel und damit der Rand des Fensters von Farbe zu Farbe.",
+            "why": "Prüft den Farbsaum, wie die Seite ihn mit Cauchys zwei Gliedern rechnet: 0.2916° zwischen dem roten und dem blauen Rand; im gemessenen Wasser sind es 0.2906°, ein Drittelprozent weniger.",
+            "step": "Aus der Formel der Quelle die Brechzahlen bei C und bei F (die Wellenlänge in µm), für jede den Grenzwinkel arcsin(1/n); der Farbsaum ist ihr Unterschied, δ = arcsin(1/n_C) − arcsin(1/n_F)."
+          }
+        }
+      },
+      "symbols": {
+        "window_critical": "Grenzwinkel, vom Lot",
+        "window_n1": "Brechzahl des Wassers",
+        "window_n2": "Brechzahl der Luft",
+        "window_across": "ganzer Winkel des Fensters",
+        "window_from_edge": "Abstand vom Rand des Fensters",
+        "window_refraction": "Winkel im Wasser, gegen das Lot",
+        "window_incidence": "Winkel in der Luft, gegen das Lot",
+        "window_elevation": "Höhe über dem Horizont",
+        "window_radius": "Radius des Fensters an der Oberfläche",
+        "window_depth": "Tiefe des Auges",
+        "window_straight_up": "senkrecht gespiegelter Anteil",
+        "window_air": "Brechzahl der Luft",
+        "window_fringe": "Breite des Farbsaums",
+        "window_nCF": "Brechzahl bei C (656.3 nm) und bei F (486.1 nm)",
+        "window_lambda": "Wellenlänge",
+        "window_sellmeier": "Koeffizienten der Quelle: Bᵢ ohne Einheit, Cᵢ in µm²"
+      }
+    }
+  }
+}

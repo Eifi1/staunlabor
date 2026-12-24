@@ -1,0 +1,193 @@
+{
+  "experiments": {
+    "curie": {
+      "at": {
+        "wheel": "Una rueda ligera con un aro de níquel o de gadolinio gira libremente sobre su eje. Junto al trozo más bajo del aro hay un imán; tira del aro por igual desde ambos lados, y la rueda está quieta.",
+        "heat": "Ahora una llama calienta el aro justo después del imán; para el gadolinio basta agua tibia. Al cabo de un momento la rueda empieza a girar, sola y siempre en el mismo sentido: llega aro frío al imán, el caliente sigue y se enfría en su vuelta.",
+        "metals": "El níquel pierde su magnetismo a 354 °C; el gadolinio ya a 20 °C. Por eso uno necesita una llama y el otro solo una olla de agua tibia."
+      },
+      "view_scene": "La rueda de lado con el imán y la fuente de calor; al lado, la imanación del aro según su temperatura",
+      "view_trick": "El par del imán según la velocidad, y la resistencia del cojinete",
+      "scene": {
+        "magnet": "imán",
+        "flame": "llama",
+        "water": "agua",
+        "speed": "{{n}} rpm"
+      },
+      "chart": {
+        "curie": "punto de Curie",
+        "axis_t": "temperatura (°C)",
+        "axis_m": "M en el campo (kA/m)",
+        "mark_in": "● vuelta al imán",
+        "mark_out": "● sale del calor"
+      },
+      "trick": {
+        "caption": "El par del imán según la velocidad, ambas escalas logarítmicas: arriba el aro de gadolinio en agua a 40 °C, debajo el aro de níquel en una llama de 700 °C, ambos a 0,22 T. A trazos, la resistencia, que crece con la velocidad. Donde una curva la corta, la rueda gira de forma uniforme.",
+        "axis_w": "velocidad angular (rad/s)",
+        "axis_tau": "par (µN·m)",
+        "drag": "resistencia b·ω",
+        "gadolinium": "gadolinio, agua 40 °C: {{n}} rpm",
+        "nickel": "níquel, llama 700 °C: {{n}} rpm"
+      },
+      "play": {
+        "title": "Calentar y dejar girar",
+        "hint": "La rueda gira tan rápido como lo hace de forma uniforme al cabo de un rato. Elija el metal y ajuste el calor, el imán y la sala.",
+        "metal": "Aro de",
+        "metal_gadolinium": "gadolinio",
+        "metal_nickel": "níquel",
+        "water": "Agua tibia",
+        "water_hint": "Lo caliente que está el agua en la que el aro se sumerge junto al imán. La marca: 40 °C, como Kishore y colaboradores.",
+        "flame": "Llama",
+        "flame_hint": "Lo caliente que se pone un aro quieto en la llama. Por debajo de unos 600 °C el aro de níquel solo se arrastra. Las marcas: 600 °C y 700 °C.",
+        "field": "Imán",
+        "field_hint": "El campo más fuerte del imán en el aro. La marca: 0,22 T, lo máximo que Kishore y colaboradores hallaron en su aro.",
+        "room": "Sala",
+        "room_hint": "Lo caliente que está el aire que enfría el aro. El gadolinio pierde su magnetismo a 20 °C: en una sala más fresca su aro vuelve al imán más imanado. La marca: 20 °C.",
+        "caption": "A la izquierda, la rueda de lado, el aro azul donde está más frío hasta rojo donde está más caliente; los colores quedan quietos mientras el aro pasa por ellos. Las flechas muestran el tirón del imán sobre el aro. A la derecha, la imanación del aro en el campo pleno del imán según su temperatura, a trazos el punto de Curie; en azul el aro donde vuelve al imán, en rojo donde sale del calor.",
+        "speed_tile": "Velocidad",
+        "per_minute": "rpm",
+        "rest_tile": "Par en reposo",
+        "in_tile": "Aro de vuelta en el imán",
+        "out_tile": "Aro al salir del calor",
+        "power_tile": "Potencia contra la resistencia",
+        "heat_tile": "Calor hacia el aro",
+        "eta_tile": "Rendimiento",
+        "carnot_tile": "Límite de Carnot",
+        "status": {
+          "still": "La rueda está quieta: sin diferencia de temperatura, el imán tira del aro por igual desde ambos lados.",
+          "creeps": "La rueda se arrastra, una vuelta en {{min}} min: la llama solo lleva el aro junto al imán a {{out}} °C, apenas lo bastante para que el imán tire menos de él.",
+          "gadolinium": "La rueda gira a {{rpm}} rpm. El aro llega al imán a {{in}} °C y sale del agua a {{out}} °C: esa pequeña diferencia basta.",
+          "nickel": "La rueda gira a {{rpm}} rpm. El aro llega al imán a {{in}} °C y sale de la llama a {{out}} °C: esa pequeña diferencia basta."
+        }
+      },
+      "model": {
+        "intro": "En el níquel y el gadolinio los momentos magnéticos de los átomos se alinean entre sí. El calor los perturba, y en el punto de Curie ese orden mutuo ya no se sostiene: por encima solo un campo exterior imana el metal, y débilmente. Pierre Weiss lo describió en 1907 con un campo medio: cada momento está en el campo del imán y en un campo tan fuerte como la propia imanación.",
+        "mean_field": "La fracción m de la imanación plena sale de la función de Brillouin B_J de lo que el momento μ gana en energía frente al calor k_B·T: del campo B y del campo medio, que crece con m. m está a ambos lados; la página la halla con el método de Newton.",
+        "mean_field_numbers": "El níquel (J = 1/2, 0,61 magnetones de Bohr por átomo, 517 kA/m en pleno) pierde su propia imanación a 627 K, 354 °C; frío tiene el 97 % de ella. El gadolinio (J = 7/2, 7,55 magnetones de Bohr, 2118 kA/m en pleno) la pierde a 293,2 K, 20 °C: a temperatura ambiente apenas tiene propia, y solo el campo del imán lo imana.",
+        "soft": "Un metal blando en un campo no se imana del todo: sus dominios giran solo hasta que dentro no queda campo, B − μ₀·N·M = 0. Solo cuando el calor empuja su propia imanación por debajo de eso, el campo medio fija M. El aro cuenta como una barra larga atravesada por el campo, N = 1/2.",
+        "soft_numbers": "El níquel frío toma 350 kA/m en un campo de 0,22 T, justo lo que pide el campo; a 200 °C sigue igual. Solo más caliente el calor empuja su imanación por debajo. El aro de gadolinio tiene 227 kA/m a 20 °C, y en el agua a 40 °C todavía 44 kA/m.",
+        "pull": "El imán atrae un trozo imanado hacia donde su campo es más fuerte, con la fuerza M·dB/ds por metro cúbico a lo largo del aro (Thompson y colaboradores). Sumada sobre todo el aro da el par. Si el aro tiene la misma temperatura en todas partes, los lados se anulan. Si está más imanado donde el campo sube que donde baja, queda un par: el área del lazo que recorre el aro en la figura de campo e imanación. El campo del imán se supone aquí, una campana de σ = 5 mm.",
+        "pull_numbers": "En el aro de esta página, el fino aro de gadolinio de Kishore y colaboradores (4,5 mm² de sección, a 23,75 mm del eje), el imán tira con 2,56 mN·m en reposo: del aro frío hacia el campo, mientras el aro en el agua apenas se resiste.",
+        "heat": "El aro es delgado y tiene una sola temperatura en toda su sección. En la fuente de calor se acerca a su temperatura, en el aire a la de la sala, ambas veces según la ley de Newton. La constante de tiempo crece con el calor que el metal guarda por metro cúbico y con su grosor, y baja con el coeficiente de transferencia h: 10 en el aire, 100 en una llama, 500 W/(m²·K) en el agua, supuestos.",
+        "heat_numbers": "El aro de gadolinio toma la temperatura del agua con τ_h = 1,86 s y cede su calor al aire con τ_a = 93 s; el aro de níquel en la llama con 19,8 s y en el aire con 198 s.",
+        "speed": "Una resistencia que crece con la velocidad (supuesta, b = 1,5 µN·m·s, cojinete y aire juntos) frena la rueda. Gira de forma uniforme donde el par del imán la iguala. Como máquina térmica da a la resistencia τ·ω; la fuente de calor da al aro lo que este toma entre la entrada y la salida. Ninguna máquina entre esas dos temperaturas puede más que el límite de Carnot.",
+        "speed_numbers": "La rueda de esta página gira a 29,5 rpm, 3,09 rad/s. Su aro llega al imán a 35,5 °C y sale del agua a 35,8 °C: está caliente de punta a punta y oscila solo un tercio de grado, y eso basta. Da a la resistencia 14,3 µW de los 0,196 W que le da el agua: 0,0073 %, donde Carnot permite 6,4 %."
+      },
+      "computed": {
+        "system": "Girando de forma uniforme, el aro tiene siempre la misma temperatura en cada lugar. Como un trozo avanza v·dt en un tiempo dt, la ley de Newton se vuelve una ecuación diferencial de primer orden a lo largo del aro: hacia T_h en el calor, hacia T_a en el aire.",
+        "loop": "En cada tramo la solución es una exponencial; e_h y e_a son los factores en que se reduce la distancia a T_h sobre el calor y a T_a en el aire. Como el aro debe tener la misma temperatura tras una vuelta, el lazo se cierra, y la temperatura al salir del calor es T_out.",
+        "solved": "El par es la integral de M·dB/ds sobre el aro, con la regla de Simpson en los tramos antes de la fuente de calor, sobre ella y después. La página busca la velocidad bisecando desde rápido hasta que el par supera la resistencia, y luego bisecando entre medias: así se asienta una rueda que se pone en marcha fría y se frena mientras su aro se calienta. El navegador calcula las mismas fórmulas.",
+        "left_out": "Omitido: el calor que fluye a lo largo del aro, y que a gran velocidad solo su superficie se calienta y se enfría; el calor que el propio campo genera en el gadolinio; la histéresis; una pérdida de calor que crece con la velocidad; la forma exacta del campo, los radios y el eje. La página muestra la rueda en marcha uniforme: calculado paso a paso, el aro de este modelo guarda sus manchas calientes más de una vuelta, vuelven al imán por el lado frío y tiran en contra, y la rueda nunca se asienta. En un aro real, la conducción del calor lo iguala."
+      },
+      "sweet": {
+        "trick": "El imán solo tira del metal imanado. El calor quita el magnetismo al aro junto al imán; el aro frío del otro lado lo conserva: es atraído hacia el campo, el caliente no se resiste, y la rueda gira. Al hacerlo trae ella misma aro frío y se lleva el caliente. La rueda es una máquina térmica con el aro como sustancia de trabajo: imanado cuando entra frío en el campo, desimanado cuando sale caliente.",
+        "numbers": "Cuanto más rápido gira, menos tiempo pasa cada trozo en el calor, menor es su diferencia y más débil el tirón: desde 2,56 mN·m en reposo el par cae hasta igualar la resistencia. Así el aro de gadolinio gira a 29,5 rpm y el de níquel en una llama de 700 °C a 45,4 rpm. A 600 °C el aro de níquel gira a 11,4 rpm, a 580 °C solo se arrastra: solo una llama que lleva el aro muy por encima de 250 °C le quita bastante imanación."
+      },
+      "symbols": {
+        "m": "fracción de la imanación plena",
+        "BJ": "función de Brillouin",
+        "J": "número cuántico de momento angular del momento",
+        "mu": "momento magnético pleno de un átomo",
+        "B": "campo del imán",
+        "kB": "constante de Boltzmann",
+        "T": "temperatura y punto de Curie",
+        "M": "imanación del aro",
+        "M0": "imanación plena, todos los momentos alineados",
+        "N": "factor de desimanación, 1/2",
+        "mu0": "constante magnética",
+        "tau": "par",
+        "A": "sección del aro",
+        "R": "radio hasta el centro del aro",
+        "s": "camino a lo largo del aro desde el centro del imán",
+        "V": "volumen del aro",
+        "B0": "campo más fuerte en el aro",
+        "sigma": "anchura del campo",
+        "Tha": "temperatura de la fuente de calor y de la sala",
+        "tauha": "constantes de tiempo en el calor y en el aire",
+        "rhoc": "calor que el metal toma por metro cúbico y kelvin",
+        "VS": "metal bajo cada metro cuadrado de superficie",
+        "h": "coeficiente de transferencia de calor",
+        "t": "tiempo",
+        "omega": "velocidad angular",
+        "b": "resistencia por velocidad angular",
+        "v": "velocidad del aro",
+        "Tinout": "temperatura del aro al entrar en el calor y al salir",
+        "eta": "rendimiento y límite de Carnot",
+        "L": "longitud del aro en el calor, 10 mm",
+        "e": "factores exp(−L/(v·τ_h)) y exp(−(2πR − L)/(v·τ_a))"
+      }
+    },
+    "checks": {
+      "cases": {
+        "curie": {
+          "exponent": {
+            "title": "El níquel en su punto de Curie: exponente 0,51",
+            "setting": "El aro de níquel de la página; leído sin campo, 0,1 % y 0,01 % por debajo de 627 K.",
+            "reads": "Wikipedia: cerca de la temperatura de Curie la imanación espontánea cae como (T_C − T)^β; medido, el exponente es 0,34 para el hierro y 0,51 para el níquel. En el modelo de campo medio β = 1/2.",
+            "why": "Contrasta el campo medio de la página con la medida en níquel: 0,4998 frente a 0,51, un 2,0 % de diferencia, se permite un 5 %. El campo medio omite las fluctuaciones de los vecinos; en el níquel eso importa poco."
+          },
+          "paramagnet": {
+            "title": "El gadolinio sobre su punto de Curie: 7,98 magnetones de Bohr",
+            "setting": "El gadolinio de la página a 600 K en 0,01 T, sin desimanación.",
+            "reads": "Nigh, Legvold y Spedding (1963) midieron en monocristales un momento pleno de 7,55 magnetones de Bohr por átomo y en la zona paramagnética uno efectivo de 7,98. Kishore y colaboradores: J = 7/2.",
+            "why": "Prueba la página donde solo el campo imana el gadolinio: el campo medio hace de 7,55 y J = 7/2 un momento efectivo de 8,56, un 7,3 % sobre la medida, se permite un 10 %. Por eso, en la página, el imán tira del gadolinio caliente algo de más."
+          },
+          "work": {
+            "title": "Trabajo por vuelta entre 22 y 40 °C: 3,5 J/kg",
+            "setting": "El aro de gadolinio en agua a 40 °C, 0,22 T, sala a 22 °C.",
+            "reads": "Kishore y colaboradores (2019) integraron curvas medidas del gadolinio a lo largo del ciclo entre 0 y 0,22 T y entre 22 y 40 °C: unos 3,5 J/kg. Tantillo y colaboradores: el trabajo es el área entre las dos isotermas, W = μ₀∮M dH.",
+            "why": "Contrasta el metal de la página con gadolinio medido: 3,73 J/kg, un 6,5 % más, se permite un 10 %. Justo por encima de 22 °C el campo medio hace el gadolinio algo más magnético de lo medido."
+          },
+          "carnot": {
+            "title": "Carnot entre 22 y 40 °C: 5,8 %",
+            "setting": "El aro de gadolinio en agua a 40 °C, 0,22 T, sala a 22 °C.",
+            "reads": "Kishore y colaboradores: el rendimiento de Carnot de una máquina térmica entre 22 °C y 40 °C es del 5,8 %. Tantillo y colaboradores: η_Carnot = 1 − T_frío/T_caliente.",
+            "why": "Comprueba que la página calcula en kelvin: 1 − 295,15/313,15 = 5,75 %, con dos cifras 5,8 %; un 0,9 % de diferencia, se permite un 1 %."
+          },
+          "torque": {
+            "title": "Par en reposo: 2,56 mN·m",
+            "setting": "La rueda de la página, quieta: gadolinio, agua a 40 °C, 0,22 T, sala a 20 °C.",
+            "reads": "Thompson y colaboradores: la densidad de fuerza sobre un trozo imanado es (M·∇)B, el par su integral; dentro queda el campo H − N·M. Wikipedia: a través de un cilindro largo, N = 1/2.",
+            "why": "Contrasta la suma de la página a lo largo del aro con una suma sobre el campo: en reposo cada tramo del aro es ∫M dB, y juntos queda A·R·∫(M frío − M caliente) dB de B(L) a B₀.",
+            "step": "Ninguna fuente calcula una rueda así. A lo largo del aro la imanación apunta según el campo, y donde no fluye corriente (M·∇)B a lo largo del aro es M·dB/ds; con el brazo R y la sección A da el par."
+          },
+          "cooling": {
+            "title": "De vuelta en el imán: 35,48 °C",
+            "setting": "La rueda de la página girando uniforme a 29,5 rpm.",
+            "reads": "Wikipedia: según la ley de enfriamiento de Newton la temperatura cambia como dT/dt = −(T − T_entorno)/τ, τ = m·c/(h·A); el coeficiente de transferencia es de 10 a 100 en el aire y de 500 a 10 000 W/(m²·K) en el agua.",
+            "why": "Contrasta la solución cerrada de la página con pasos de Runge-Kutta, vuelta tras vuelta por el aro, hasta que nada cambia.",
+            "step": "Ninguna fuente calcula el aro. Cada trozo sigue la ley de Newton, hacia 40 °C en el agua con τ_h, hacia 20 °C en el aire con τ_a; girando uniforme tiene tras una vuelta otra vez la misma temperatura."
+          }
+        }
+      },
+      "symbols": {
+        "curie_M": "imanación",
+        "curie_T": "temperatura y punto de Curie",
+        "curie_beta": "exponente crítico",
+        "curie_m": "fracción de la imanación plena en ε₁ y ε₂",
+        "curie_eps": "distancia bajo el punto de Curie, como fracción",
+        "curie_chi": "susceptibilidad μ₀M/B",
+        "curie_n": "átomos por metro cúbico",
+        "curie_mu": "momento efectivo y pleno de un átomo",
+        "curie_constants": "constante magnética, magnetón de Bohr, constante de Boltzmann",
+        "curie_J": "número cuántico de momento angular, 7/2",
+        "curie_W": "trabajo por kilogramo y vuelta",
+        "curie_B": "campo y campo más fuerte del imán",
+        "curie_Tah": "temperatura de la sala y de la fuente de calor",
+        "curie_rho": "densidad",
+        "curie_etaC": "rendimiento de Carnot",
+        "curie_Tah_k": "sala y fuente de calor en kelvin",
+        "curie_tau": "par",
+        "curie_A": "sección del aro",
+        "curie_R": "radio hasta el centro del aro",
+        "curie_s": "camino a lo largo del aro",
+        "curie_L": "longitud del aro en el agua",
+        "curie_Trim": "temperatura de un trozo del aro",
+        "curie_tauh": "constantes de tiempo en el agua y en el aire",
+        "curie_rhoc": "calor por metro cúbico y kelvin",
+        "curie_VS": "metal bajo cada metro cuadrado de superficie",
+        "curie_h": "coeficiente de transferencia de calor"
+      }
+    }
+  }
+}

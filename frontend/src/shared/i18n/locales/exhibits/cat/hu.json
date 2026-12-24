@@ -1,0 +1,187 @@
+{
+  "experiments": {
+    "cat": {
+      "at": {
+        "cat": "Egy macskát hanyatt, hassal felfelé tartanak, majd elengedik. Kezdetben nem forog, és a levegőben nincs mihez elrugaszkodnia. Mégis talpra esik, már nagyjából 51 cm magasról is.",
+        "model": "Itt két egyforma henger alkotja, az elülső és a hátsó fél, középen összekötve: az ízület hajlik, de nem csavarodik. A macska meghajlik, és a hajlítást egyszer körbevezeti a teste körül, a hasától az oldalán át a hátáig, majd vissza a hasáig.",
+        "question": "Válassza meg, mennyire hajlik meg, milyen karcsúak a felei, milyen gyorsan megy körbe a hajlítás és milyen magasról esik, majd engedje el: talpra esik? És mi az, ami forog, ha összességében semmi sem foroghat?"
+      },
+      "view_scene": "A zuhanó macska oldalról és szemből, a két fele perdületével",
+      "view_trick": "Egy kör elfordulása a hajlítás függvényében",
+      "scene": {
+        "side": "oldalról",
+        "front": "szemből, a vonala mentén",
+        "weightless": "súlytalanul",
+        "height": "magasság, cm",
+        "front_half": "elöl",
+        "back_half": "hátul",
+        "sum": "teljes perdület: 0",
+        "turn": "elfordulás: {{turn}}°"
+      },
+      "trick": {
+        "axis_b": "hajlítás, °",
+        "axis_t": "egy kör elfordulása, °",
+        "cat": "macska, 2 : 1",
+        "astronaut": "űrhajós, 3 : 1",
+        "sphere": "α = 1",
+        "half": "félfordulat",
+        "now": "most: {{turn}}°",
+        "caption": "Mennyit fordít a testen a hajlítás egy köre, a hajlítás függvényében: kétszer olyan hosszú, mint vastag felekre (a macska), háromszor olyan hosszúakra (az űrhajós) és α = 1 esetén, ahol az elfordulás a kúpjuk térszöge. Szaggatottan a félfordulat, a pont a mostani beállítás."
+      },
+      "play": {
+        "title": "Elengedni",
+        "hint": "Engedje el a macskát, legjobb lassítva. A hajlítást a kör közben is megváltoztathatja; minden más változtatás visszaállítja a macskát a kezdetre.",
+        "body": "Ki fordul",
+        "body_cat": "Macska",
+        "body_astronaut": "Űrhajós",
+        "flip": "Hajlítás 180°-hoz",
+        "bend": "Hajlítás",
+        "bend_hint": "Mennyire hajlik meg a macska középen; 0° az egyenes. A macskánál egy kör 60° hajlítással 157,8°-ot fordít, 67,3°-kal pontosan félfordulatot, 90°-kal már 237,8°-ot. A jel: 60°.",
+        "slender": "A felek karcsúsága",
+        "slender_hint": "Hányszor hosszabb az egyes fél, mint amilyen vastag. Egy karcsú fél könnyen forog a saját tengelye körül, és egy kör jobban elfordítja a testet: a macskának (2 : 1) egy félfordulathoz 67,3° hajlítás kell, az űrhajósnak (3 : 1) csak 46,0°. A jelek: 2 és 3.",
+        "round": "Egy kör ideje",
+        "round_hint": "Mennyi idő alatt megy körbe a hajlítás egyszer a test körül. Ez nem változtat azon, mennyit fordul a macska, csak azon, mennyi ideig tart, és mennyit esik közben: 0,3 s alatt 44,1 cm, 0,5 s alatt már 1,23 m. A jel: 0,3 s.",
+        "drop": "Esési magasság",
+        "drop_hint": "A kéztől a padlóig. Gerathewohl és Stallings mintegy 20 hüvelyk, azaz 50,8 cm magasról ejtették le a macskáikat: 0,322 s után érnek földet, és az idősebbek minden alkalommal talpra fordultak. A jel: 50,8 cm.",
+        "caption": "Balra a macska oldalról zuhanás közben, a padló feletti magassággal centiméterben; elöl a fej, hátul a farok. Jobbra szemből, a vonala mentén: a lábak mutatják, merre néz a has, az ív, mennyit fordult az elengedés óta, a két nyíl pedig az elülső és a hátsó fél perdületét, egyforma nagyokat és ellentéteseket.",
+        "turn_tile": "Egy kör elfordulása",
+        "flip_tile": "Hajlítás 180°-hoz",
+        "space_tile": "A hajlítás köre a térben",
+        "landed_tile": "Elfordulás földet éréskor",
+        "round_tile": "Elfordulás a kör után",
+        "land_tile": "Földet ér",
+        "drop_tile": "Esés egy kör alatt",
+        "rounds_tile": "Körök 180°-hoz",
+        "alpha_tile": "A felek α értéke",
+        "momentum_tile": "Egy fél legnagyobb perdülete",
+        "status": {
+          "ready": "Hanyatt, hassal felfelé, a padló felett {{height}} cm magasan, hajlítás: {{bend}}°. Engedje el.",
+          "ready_float": "Súlytalanul, hassal felfelé, hajlítás: {{bend}}°. Vezesse körbe a hajlítást.",
+          "turning": "A hajlítás körbejár a test körül, {{round}}° / 360°: elfordulás eddig {{turn}}°, a perdület nulla marad.",
+          "falling": "A kör kész, elfordulás: {{turn}}°; még {{height}} cm a padlóig.",
+          "feet": "Földet ért {{time}} s után, elfordulás: {{turn}}°. Talpra esett.",
+          "short": "Földet ért {{time}} s után, elfordulás csak {{turn}}°: nem esett talpra. Nagyobb hajlítás vagy gyorsabb kör kell.",
+          "over": "Földet ért {{time}} s után, elfordulás {{turn}}°, túl sok: nem esett talpra. Kisebb hajlítás kell.",
+          "floated": "A kör kész: elfordulás összesen {{turn}}°. Indítson még egy kört, és tovább fordul."
+        }
+      },
+      "model": {
+        "intro": "Kane és Scher macskája (1969), ahogy Montgomery végigszámolja: két egyforma henger, ott összekötve, ahol a tengelyeik találkoznak. Az ízület δ szöggel hajlik, olyan irányba, amely körbejárhat a test körül, de nem csavarodik. A perdület nulla, és az is marad.",
+        "halves": "Mindkét fél tömör henger a tömeg és a hossz felével. A saját tengelye körül sokkal könnyebben forog, mint keresztben; az α arány csak attól függ, hányszor hosszabb, mint amilyen vastag.",
+        "halves_numbers": "Az oldal macskája: 4 kg és 46 cm a fejtől a farok tövéig, mindkét fél 2 kg, 23 cm hosszú és 11,5 cm vastag. Így α = 6/19 = 0,316, mint Iwai hengereinél: A = 0,00331 kg·m² és C = 0,0105 kg·m².",
+        "twist": "Nincs csavarodás: mindkét fél ugyanolyan gyorsan forog a saját tengelye körül, a saját végéről nézve ellentétes irányba, mint két konzervdoboz, amelyek a fedelükkel gördülnek egymáson.",
+        "connection": "A két fél közepe a macska vonalán marad, csak az ízület kerül körbe; ezért a macska csak e vonal körül fordulhat el. Ha a hajlítás dρ-val halad a test körül, a térben Γ·dρ-val hátrál, a test pedig a maradékkal fordul el: (1 − Γ)·dρ. Egyenesen Γ = 1, és semmi sem fordul; minél jobban hajlik, annál kisebb Γ. Egy teljes kör Δ-val fordítja el a testet.",
+        "connection_numbers": "60°-nál Γ = 0,562: amíg a hajlítás egyszer körbejár a test körül, a térben az egyik irányba 202,2°-ot tesz meg, a macska pedig a másik irányba 157,8°-ot fordul. 10°-nál ez 7,2°, 30°-nál 56,3°, 90°-nál már 237,8°.",
+        "flip": "Egyetlen körrel félfordulat Γ = ½ esetén jön ki. Montgomery zárt alakban adja meg a hozzá tartozó hajlítást; az oldal felezéssel keresi meg.",
+        "flip_numbers": "A macskánál ψ₀ = 112,7°, a tengelyek szöge, vagyis 67,3° hajlítás; 60°-kal 1,14 kör kell neki. Az űrhajósnak, akinek a felei háromszor olyan hosszúak, mint vastagok (α = 0,154), csak 46,0° kell, és 60°-nál már 228,7°-ot fordul; 20°-kal körönként 55,9°-ot fordul, és 3,2 kör kell neki.",
+        "spheres": "Ha a felek 0,866-szor olyan hosszúak, mint vastagok, α = 1, és egy kör pontosan annyit fordít a testen, amennyi annak a kúpnak az Ω térszöge, amelyet mindkét fél a vonal körül leír: ez geometriai fázis. 60°-nál ez 48,2°, félfordulathoz 120° kell.",
+        "momentum": "Mindkét fél egy kúpon jár körbe a vonal körül, és közben a saját tengelye körül is forog. A vonal mentén ez a két rész mindkét félnél kioltja egymást; ami marad, a hajlítás irányába mutat, az elülső félé felé, a hátsóé tőle el.",
+        "momentum_numbers": "Az oldal macskájánál 0,3 s-os körben felenként legfeljebb 0,142 kg·m²/s, a kör közepén; együtt minden pillanatban nulla.",
+        "fall": "Nyugalomból a macska t_H idő alatt esik H magasságot; egy kör alatt H_T-t. A kör az elengedéskor kezdődik; ha földet éréskor nincs kész, a macska félig elfordulva ér földet.",
+        "fall_numbers": "50,8 cm-ről 0,322 s után ér földet. Egy 0,3 s-os kör 44,1 cm-t igényel, és időben elkészül: 157,8° az elfordulás, 22,2° hiányzik a félfordulathoz, talpra esik (az oldal 30°-ot enged meg). Egy 0,5 s-os kör földet éréskor csak 121,3°-nál tart; egészében 1,23 m kellene hozzá. 1 m-ről 0,452 s marad."
+      },
+      "symbols": {
+        "A": "egy fél tehetetlenségi nyomatéka a saját tengelye körül",
+        "C": "egy fél tehetetlenségi nyomatéka keresztben, a közepén át",
+        "m": "egy fél tömege",
+        "r": "egy fél sugara",
+        "h": "egy fél hossza",
+        "alpha": "a két nyomaték aránya",
+        "lambda": "hányszor hosszabb egy fél, mint amilyen vastag",
+        "omega3": "az elülső és a hátsó fél forgása a saját tengelye körül, mindkettő az ízülettől kifelé számolva",
+        "delta": "hajlítás középen, 0° egyenes",
+        "rho": "mennyit haladt a hajlítás a test körül",
+        "beta": "hol áll a hajlítás a térben, a vonal körül",
+        "chi": "mennyit fordult el a test",
+        "Gamma": "az a hányad, amennyivel a hajlítás a térben hátrál (Montgomery szerint)",
+        "Delta": "a test elfordulása egy teljes kör után",
+        "delta180": "az a hajlítás, amelynél egy kör pontosan félfordulatot ad",
+        "Omega": "a fél által leírt kúp térszöge",
+        "L": "az elülső és a hátsó fél perdülete, mindkettő a saját közepére",
+        "rhodot": "milyen gyorsan halad a hajlítás a test körül",
+        "n": "a hajlítás iránya, a vonalra merőlegesen",
+        "tH": "idő a földet érésig",
+        "H": "esési magasság",
+        "g": "szabadesési gyorsulás, 9,80665 m/s²",
+        "HT": "mennyit esik a macska egy kör alatt",
+        "T": "egy kör ideje",
+        "u": "a kör eltelt része, 0-tól 1-ig"
+      },
+      "computed": {
+        "system": "Az egész modell egyetlen elsőrendű egyenlet a χ elfordulásra, amelyet az alak hajt: azt, hogy mennyire hajlik a macska, δ, és mennyit haladt a hajlítás a test körül, ρ, az oldal adja meg; az elfordulás ebből következik.",
+        "equation": "Az oldal T másodperc alatt egyszer körbevezeti a hajlítást, nyugalomból nyugalomba. A gyorsaság nem változtat azon, mennyit fordul a macska: az idő kiesik.",
+        "solved": "A megoldás Runge–Kutta-módszerrel történik, 1 ms-os lépésekben; ahol a kör véget ér, a lépést kettéosztja. Ha a kör közepén megváltoztatja a hajlítást, minden lépés a saját pillanatának hajlításával számol, és az elfordulás követi az alak által bejárt utat. A böngésző ugyanezeket a lépéseket számolja.",
+        "left_out": "Kimarad: a lábak, a fej és a farok. Az igazi macskák behúzzák a mellső lábukat és kinyújtják a hátsót, előbb az elülső felüket fordítják, aztán a hátsót, és közben elcsavarják a gerincüket (Marey 1894; Essén és Nordmark ezt a „lábak be, lábak ki” mozgást számolja végig). Itt a felek egyformák, merevek, és nem csavarodhatnak. Kimarad a levegő is, és az, hogyan vezetik körbe az izmok a hajlítást."
+      },
+      "sweet": {
+        "trick": "Mi forog, ha semmi sem foroghat: mindkét fél egy kúpon jár körbe a vonal körül, mint egy hulahopkarika a csípő körül, és ez önmagában perdületet adna a vonal körül. Hogy nulla maradjon, mindkét fél közben ellenkező irányba forog a saját tengelye körül, és e tengely körül egy karcsú fél könnyen, ezért sokat forog. A lábak vele fordulnak. Egy kör után a macska alakja újra ugyanaz, de másképp fekszik.",
+        "numbers": "Minél karcsúbbak a felek, annál kisebb hajlítás kell a félfordulathoz: a macskának 67,3°, az űrhajósnak 46,0°, α = 1 esetén egészen 120°."
+      }
+    },
+    "checks": {
+      "cases": {
+        "cat": {
+          "alpha": {
+            "title": "Iwai hengerei: α = 6/19",
+            "setting": "Az oldal macskájának felei, kétszer olyan hosszúak, mint vastagok, mint Iwai 1 sugarú és 4 hosszú hengerei.",
+            "reads": "Iwai: két egyforma, tengelyszimmetrikus henger, I₃ = α·I₁, és ő I₁ = 19/12-t és α = 6/19-et választ. Wikipedia: egy tömör henger esetén I_z = ½·m·r² és I_x = (1/12)·m·(3r² + h²).",
+            "why": "Ellenőrzi az α-t, amellyel az oldal számol, a két nyomatékkal kézzel számolva: ½ osztva 19/12 = 1,5833-dal 0,3158."
+          },
+          "flip": {
+            "title": "Egy kör, félfordulat: 67,29°",
+            "setting": "Az oldal macskája annyira meghajlítva, hogy egy kör pontosan 180°-kal fordítsa el.",
+            "reads": "Montgomery: a ψ = állandó meridiánok mentén a macska χ = 2π·α·s/(c² + α·s²) szöggel fordul; χ = π esetén ψ₀ = 2·sin⁻¹((α ± √(1 − α + α²))/(α − 1)).",
+            "why": "Ellenőrzi a hajlítást, amelyet az oldal felezéssel talál, Montgomery zárt alakjával szemben: ψ₀ = 112,71°, vagyis 67,29° hajlítás."
+          },
+          "round": {
+            "title": "A hajlítás köre a térben: 202,23°",
+            "setting": "Az oldal macskája, 60°-os hajlítással, egy kör 0,3 s alatt.",
+            "reads": "Montgomery: amíg a hajlítás egyszer körbejár a test körül, az elfordulás χ = 2π·α·s/(c² + α·s²), ahol s = sin(ψ/2), c = cos(ψ/2), ψ pedig a tengelyek szöge.",
+            "why": "Ellenőrzi, mennyit haladt körbe a hajlítás a térben az oldal futásában (Runge–Kutta, 1 ms-os lépések), Montgomery kézzel számolt meridiánjával szemben: 202,23°; maga a macska a hiányzó 157,77°-ot fordul az ellenkező irányba."
+          },
+          "spheres": {
+            "title": "α = 1: a térszög, 48,23°",
+            "setting": "0,866-szor olyan hosszú, mint vastag felek, vagyis α = 1, 60°-os hajlítással.",
+            "reads": "Montgomery: α = 1 esetén Γ = sin(ψ/2)·dθ, a gömb Levi-Civita-konnexiója.",
+            "why": "Ellenőrzi az elfordulást, amelyet az oldal futása egy kör után mutat, a 360°·(1 − cos 30°) = 48,23° értékkel szemben, ami a 30°-os félnyílásszögű kúp térszöge.",
+            "step": "Montgomery ellenkező irányba számolja az elfordulást, 2π·sin(ψ/2) = 311,77°-nak; ez ugyanaz a helyzet, egy teljes fordulattal kevesebb. sin(ψ/2) = cos(δ/2) révén marad 2π·(1 − cos(δ/2)), a δ/2 félnyílásszögű kúp térszöge."
+          },
+          "zero": {
+            "title": "A két fél együtt: nincs perdület",
+            "setting": "Az oldal macskája a köre közben, öt időpontban.",
+            "reads": "Montgomery: a teljes perdület állandó, ha a test szabadon esik és a levegő nem számít, és nullának vesszük. Guyou (1894): a területek összege végig nulla marad, noha az elfordulások algebrai összege pozitív.",
+            "why": "Ellenőrzi a mozgást, amelyet az oldal rajzol: ebből számolva, felenként a henger nyomatékaival és 1 µs-os különbségekből vett szögsebességekkel a két fél együttes perdülete nulla, egy fél perdületének kevesebb mint tízmilliomod részéig."
+          },
+          "drop": {
+            "title": "20 hüvelykről: 0,3219 s",
+            "setting": "Az oldal macskája, 20 hüvelyk (50,8 cm) magasról elengedve.",
+            "reads": "Gerathewohl és Stallings mintegy 20 hüvelykről ejtették le hanyatt a macskáikat; az idősebbek kivétel nélkül azonnal talpra fordultak. Wikipedia: a d úton való esés ideje √(2d/g).",
+            "why": "Ellenőrzi az esés idejét, amelyet az oldal mutat, a kézzel számolt √(2d/g)-vel szemben: 0,3219 s; az oldal 0,3 s-os köre 22 ms-mal előbb kész."
+          }
+        }
+      },
+      "symbols": {
+        "cat_alpha": "egy fél tehetetlenségi nyomatékainak aránya, a saját tengely körül és keresztben",
+        "cat_Iz": "tehetetlenségi nyomaték a henger tengelye körül",
+        "cat_Ix": "tehetetlenségi nyomaték a tengelyre merőlegesen, a közepén át",
+        "cat_m": "a henger tömege",
+        "cat_r": "a henger sugara",
+        "cat_h": "a henger hossza",
+        "cat_delta": "hajlítás középen, 0° egyenes",
+        "cat_psi0": "a tengelyek szöge félfordulathoz",
+        "cat_chi": "elfordulás egy kör után, Montgomery számolása szerint",
+        "cat_psi": "a két tengely szöge, mindkettő az ízülettől kifelé",
+        "cat_turn": "a macska elfordulása egy kör után",
+        "cat_L": "a két fél perdülete a tömegközéppontra",
+        "cat_R": "az i-edik fél helyzete, forgatási mátrixként",
+        "cat_I": "az i-edik fél tehetetlenségi nyomatékai a saját tengelyeiben",
+        "cat_omega": "az i-edik fél szögsebessége",
+        "cat_mi": "az i-edik fél tömege",
+        "cat_ri": "az i-edik fél közepének helye",
+        "cat_vi": "az i-edik fél közepének sebessége",
+        "cat_t": "esési idő",
+        "cat_d": "esési magasság"
+      }
+    }
+  }
+}

@@ -23,7 +23,7 @@ two ways, each the other's check:
   closed form does. ``tests/unit/test_experiments.py`` holds the two together.
 
 Both are ported to ``frontend/src/features/experiments/simulate/pendulum.ts``
-line for line and held to this module by ``engine-cases.json``.
+line for line and held to this module by ``simulate/cases``.
 
 What it is not: a pendulum with a heavy rod, a stretching string or air drag
 that grows with the square of the speed. Damping here is linear, one number,

@@ -4,7 +4,7 @@ a tone written with 16 bits against Wikipedia's 98.09 dB; the digital telephone'
 tone written with a single bit, where the rule for the rounding noise no longer holds.
 
 The expected values are the sources' own numbers or worked by hand, never the engine's functions; what is measured is
-the engine's :func:`figures`, the numbers the page shows, and for the whistle the tone it rebuilds (its port is held to them by ``engine-cases.json``).
+the engine's :func:`figures`, the numbers the page shows, and for the whistle the tone it rebuilds (its port is held to them by ``simulate/cases``).
 
 The 16-bit tone is one of 997 Hz: 997 and 44,100 have no common factor, so none of a second's 44,100 samples falls on
 the same place of the wave as another, as the source's evenly spread error asks. A tone that fits the rate, as

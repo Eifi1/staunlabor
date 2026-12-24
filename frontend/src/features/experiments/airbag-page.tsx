@@ -10,6 +10,7 @@ import { AirbagComputed, AirbagModel, AirbagTrick } from "./airbag-sections";
 import { SceneView, TimeChart } from "./airbag-views";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/airbag";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RestartButton, RunPauseButton } from "./play-controls";
@@ -59,6 +60,7 @@ export function AirbagPage() {
   return (
     <ExhibitFrame
       exhibit="airbag"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.airbag.at.crash")}</p>

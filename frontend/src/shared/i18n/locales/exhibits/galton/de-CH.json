@@ -1,0 +1,143 @@
+{
+  "experiments": {
+    "galton": {
+      "at": {
+        "funnel": "Oben ein Trichter voller Kugeln, darunter zwölf Reihen von Stiften, unten dreizehn Fächer. Die Kugeln rollen einzeln los und prallen an jedem Stift nach links oder nach rechts.",
+        "heap": "Welchen Weg eine Kugel nimmt, sagt niemand voraus. Und doch wächst unten jedes Mal derselbe Haufen: hoch in der Mitte, flach zu den Rändern, eine Glocke.",
+        "tilt": "Steht das Brett schräg, rutscht die Glocke zur Seite. Aber sie bleibt eine Glocke."
+      },
+      "view": "Das Galton-Brett: oben der Trichter, darunter die Stifte, unten die Fächer mit den gefallenen Kugeln",
+      "play": {
+        "title": "Kugeln fallen lassen",
+        "hint": "Lassen Sie die Kugeln fallen: Sie rollen nacheinander durch die Stifte, jede an jedem Stift nach links oder rechts. «Neue Kugeln» nimmt einen neuen Lauf mit anderen Zufallszahlen; derselbe Lauf fällt jedes Mal gleich.",
+        "drop": "Fallen lassen",
+        "all": "Alle auf einmal",
+        "new": "Neue Kugeln",
+        "again": "Zurück in den Trichter",
+        "caption": "{{rows}} Reihen, {{bins}} Fächer, Lauf {{run}} mit {{balls}} Kugeln, schematisch. Die Balken sind die Kugeln in jedem Fach.",
+        "waiting": "Die Kugeln liegen im Trichter bereit.",
+        "falling": "Die Kugeln fallen.",
+        "done": "Alle {{balls}} Kugeln sind gefallen. Die Mitte des Haufens liegt bei Fach {{mean}}.",
+        "expected": "Gestrichelt: der Haufen, den die Wege erwarten lassen."
+      },
+      "figures": {
+        "landed": "Gefallen",
+        "mean": "Mitte des Laufs (Fach)",
+        "spread": "Streuung des Laufs (Fächer)",
+        "expected_mean": "Erwartete Mitte n·p",
+        "expected_spread": "Erwartete Streuung σ"
+      },
+      "change": {
+        "title": "Das Brett umbauen",
+        "hint": "Mehr oder weniger Reihen, ein schräges Brett, mehr Kugeln. Jede Änderung legt die Kugeln zurück in den Trichter.",
+        "rows": "Reihen",
+        "rows_hint": "Wie viele Reihen von Stiften das Brett hat; es hat ein Fach mehr als Reihen.",
+        "p": "Anteil nach rechts",
+        "p_hint": "Wie oft eine Kugel an einem Stift nach rechts geht: 0.5 auf einem waagrechten Brett, mehr auf einem nach rechts geneigten.",
+        "balls": "Kugeln",
+        "balls_hint": "Wie viele Kugeln ein Lauf hat.",
+        "status": "{{rows}} Reihen, {{bins}} Fächer, {{paths}} Wege durch das Brett."
+      },
+      "model": {
+        "intro": "Eine Kugel, die in n Reihen k-mal nach rechts geht, landet im Fach k, gleich in welcher Reihenfolge. Die Fächer sind von links gezählt, von 0 bis n.",
+        "paths": "So viele Wege führen ins Fach k: bei zwölf Reihen einer an jeden Rand und 924 der 4096 in die Mitte.",
+        "binomial": "Jeder Weg mit k Schritten nach rechts hat dieselbe Wahrscheinlichkeit, pᵏ·(1 − p)ⁿ⁻ᵏ. Mal die Zahl der Wege ist das der Anteil des Fachs: die Binomialverteilung.",
+        "moments": "Die Mitte des Haufens und seine Breite, in Fächern: bei zwölf Reihen auf dem waagrechten Brett Fach 6 und 1.73 Fächer.",
+        "normal": "Bei vielen Reihen kommt die Binomialverteilung der Normalkurve mit derselben Mitte und Breite beliebig nahe (de Moivre und Laplace): die Glocke."
+      },
+      "symbols": {
+        "paths": "Zahl der Wege ins Fach k",
+        "n": "Zahl der Reihen",
+        "k": "Fach, von links gezählt ab 0; so oft ging die Kugel nach rechts",
+        "share": "Anteil der Kugeln im Fach k",
+        "p": "Anteil nach rechts an jedem Stift",
+        "mu": "Mitte des Haufens",
+        "sigma": "Streuung des Haufens",
+        "e": "eulersche Zahl, 2.718…"
+      },
+      "computed": {
+        "system": "Hier bewegt sich nichts nach einer Differentialgleichung: Der Zufall entscheidet, und die Seite rechnet, was er im Mittel tut. Die Anteile rechnet sie Reihe um Reihe, so wie die Kugeln fallen.",
+        "rows": "Was an einem Stift ankommt, geht zum Anteil p nach rechts und 1 − p nach links: Jedes Fach der nächsten Reihe bekommt p vom Fach links darüber und 1 − p vom Fach darüber. Das ist die Regel des Pascal'schen Dreiecks mit Gewichten; mit beiden Gewichten eins zählt sie die Wege.",
+        "pj": "Anteil der Kugeln, der nach j Reihen an der Stelle k ankommt",
+        "j": "Reihen, durch die die Kugeln schon gefallen sind",
+        "random": "Die Kugeln selbst zieht ein Zufallsgenerator mit Startwert (Mulberry32, aus ganzen Zahlen mit 32 Bit): Kugel i nimmt die Zahlen i·n bis i·n + n − 1, eine pro Reihe, und geht rechts, wo ihre Zahl unter p liegt. Derselbe Startwert gibt in Ihrem Browser, im Rechenkern der Seite und in ihren Tests dieselben Kugeln; «Neue Kugeln» nimmt den nächsten. Wie die Kugeln fliegen, ist nur gezeichnet.",
+        "check": "Die Tests der Seite rechnen die Anteile jedes Bretts bis 24 Reihen mit genauen Brüchen nach und prüfen Mitte und Streuung. In einem Lauf von 5000 Kugeln liegt jedes Fach innerhalb von vier Standardabweichungen seiner erwarteten Zahl. Gerechnet wird in Ihrem Browser, mit denselben Formeln wie im Rechenkern der Seite.",
+        "left_out": "Weggelassen: wie die Neigung oder die Form der Stifte p bestimmt, denn die Seite nimmt p als gegeben, an jedem Stift gleich; Kugeln, die über zwei Stifte springen oder einander anstossen, was auf einem echten Brett den Haufen breiter macht; volle Fächer."
+      },
+      "sweet": {
+        "paths": "Der Trick: Jede einzelne Kugel ist reiner Zufall, der Haufen aber nicht. Ihn entscheidet die Zahl der Wege. Durch zwölf Reihen führen 4096 Wege, alle gleich wahrscheinlich: nur einer in jedes Randfach, 924 ins mittlere. Darum fällt fast ein Viertel der Kugeln in die Mitte, 22.6 %, und nur eine von 4096 in ein Randfach.",
+        "middle": "In die drei mittleren Fächer fallen 61 % der Kugeln, in die je drei Fächer an den Rändern zusammen nur 3.9 %. Die Mitte liegt bei Fach 6, die Streuung bei 1.73 Fächern.",
+        "all": "Wege durch {{rows}} Reihen",
+        "peak": "Wege ins Fach {{bin}}",
+        "edge": "Wege an den Rand",
+        "normal": "Mit mehr Reihen wird die Glocke breiter, aber langsamer als das Brett: Die Streuung wächst mit der Wurzel der Reihen, bei doppelt so vielen nur auf das 1.41-Fache, von 1.73 auf 2.45 Fächer. Und sie kommt der Normalkurve immer näher; bei 24 Reihen liegt das mittlere Fach nur noch 1.0 % unter ihr."
+      },
+      "chart": {
+        "hint": "Der Anteil jedes Fachs auf dem Brett, das Sie gebaut haben, und die Normalkurve mit derselben Mitte und Streuung.",
+        "binomial": "Anteil des Fachs",
+        "normal": "Normalkurve",
+        "share": "Anteil",
+        "bin": "Fach"
+      }
+    },
+    "checks": {
+      "cases": {
+        "galton": {
+          "eight_rows": {
+            "title": "Acht Reihen, das mittlere Fach",
+            "setting": "Acht Reihen, waagrecht (p = 0.5).",
+            "reads": "Ins mittlere Fach von acht Reihen führen C(8, 4) = 70 der 2⁸ = 256 Wege, jeder mit der Wahrscheinlichkeit 1/256.",
+            "why": "Prüft die Anteile, die die Seite Reihe um Reihe rechnet, gegen die geschlossene Formel: 70/256 = 0,2734375, genau."
+          },
+          "paths": {
+            "title": "Die Wege in die Mitte",
+            "setting": "Zwölf Reihen, wie das Brett der Ausstellung.",
+            "reads": "Die Zahl der Wege ins Fach k ist der Binomialkoeffizient n!/(k!·(n − k)!).",
+            "why": "Prüft die Zahl, die der Trick nennt: 924 Wege ins mittlere Fach, hier mit Fakultäten gerechnet, auf der Seite mit Additionen im Pascal'schen Dreieck."
+          },
+          "tilted_mean": {
+            "title": "Ein schräges Brett: die Mitte",
+            "setting": "Zwölf Reihen, sieben von zehn Stössen nach rechts (p = 0.7).",
+            "reads": "Die Mitte der Binomialverteilung ist n·p = 12 · 0.7 = 8.4.",
+            "why": "Prüft, dass die Anteile der Seite auch auf einem schrägen Brett die richtige Mitte haben: Σ k·P(k) = 8.4 Fächer."
+          },
+          "tilted_spread": {
+            "title": "Ein schräges Brett: die Streuung",
+            "setting": "Zwölf Reihen, p = 0.7.",
+            "reads": "Die Varianz ist n·p·(1 − p) = 12 · 0.7 · 0.3 = 2.52; die Streuung ist ihre Wurzel, 1.59 Fächer.",
+            "why": "Prüft die Breite des Haufens: Σ (k − μ)²·P(k) = 2,52, auf 10⁻¹² genau."
+          },
+          "seeded_run": {
+            "title": "Der Lauf der Ausstellung",
+            "setting": "Zwölf Reihen, waagrecht, 500 Kugeln, Startwert 1874.",
+            "reads": "Erwartet ist die Mitte n·p = 6. Die Mitte von N Kugeln streut um sie mit dem Standardfehler σ/√N, hier √3/√500 = 0.077 Fächer.",
+            "why": "Prüft die Kugeln, die die Seite fallen lässt: Ihre Mitte, 5,876, liegt 1.6 Standardfehler neben 6. Erlaubt sind drei, 3.87 % von 6. Ein Zufallsgenerator, der eine Seite bevorzugt, fiele hier durch.",
+            "step": "Die Quellen geben die Mitte n·p und die Streuung σ = √(n·p·(1 − p)) einer Kugel und den Standardfehler σ/√N der Mitte von N Kugeln. Weiter als drei Standardfehler liegt die Mitte eines Laufs nur in etwa drei von tausend Läufen daneben; das ist die erlaubte Abweichung, 3·√3/(√500·6) = 3.87 %."
+          },
+          "de_moivre": {
+            "title": "24 Reihen und die Normalkurve",
+            "setting": "24 Reihen, waagrecht, das mittlere Fach.",
+            "reads": "Die Normalkurve mit der Mitte n·p = 12 und der Varianz n·p·q = 6 ist in der Mitte 1/√(2π·6) = 0.16287 hoch.",
+            "why": "Prüft, wie nahe die Glocke der Seite der Normalkurve kommt: Das mittlere Fach hat 0,16118, 1.036 % weniger.",
+            "step": "De Moivre und Laplace sagen nur, dass das Verhältnis gegen 1 geht. Wie schnell, sagt die Reihe des mittleren Binomialkoeffizienten: Bei n = 2m Reihen ist das mittlere Fach C(2m, m)/4ᵐ = (1 − 1/(8m) + 1/(128m²) + …)/√(πm), und 1/√(πm) ist genau die Höhe der Normalkurve. Es liegt also um 1/(8m) − 1/(128m²) − … darunter; erlaubt ist das erste Glied, 1/(8m) = 1.042 % bei m = 12."
+          }
+        }
+      },
+      "symbols": {
+        "galton_share": "Anteil der Kugeln im Fach k",
+        "galton_rows": "Zahl der Reihen",
+        "galton_bin": "Fach, von links gezählt ab 0",
+        "galton_p": "Anteil nach rechts an jedem Stift",
+        "galton_mean": "Mitte der Verteilung",
+        "galton_paths": "Zahl der Wege ins Fach k",
+        "galton_variance": "Varianz der Verteilung, in Fächern zum Quadrat",
+        "galton_run_mean": "Mitte eines Laufs",
+        "galton_balls": "Zahl der Kugeln eines Laufs",
+        "galton_ball_bin": "Fach der Kugel i",
+        "galton_standard_error": "Standardfehler der Mitte eines Laufs",
+        "galton_q": "Anteil nach links, 1 − p",
+        "galton_half": "halbe Zahl der Reihen, n/2"
+      }
+    }
+  }
+}

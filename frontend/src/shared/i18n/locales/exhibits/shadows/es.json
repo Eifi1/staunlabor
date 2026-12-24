@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "shadows": {
+      "at": {
+        "lamps": "Tres lámparas están una junto a otra, una roja, una verde y una azul. Juntas iluminan de blanco una pared blanca.",
+        "hand": "Ponga la mano delante: proyecta tres sombras, una por cada lámpara. Ninguna es negra: son amarilla, magenta y cian, y donde dos se superponen, roja, verde o azul. Solo donde las tres coinciden es negro."
+      },
+      "wall_view": "La pared vista de frente con las sombras de las tres lámparas; el anillo marca el punto que usted lee",
+      "plan_view": "Las tres lámparas, la mano y la pared vistas desde arriba, con la sombra de cada lámpara",
+      "chart_view": "El diagrama de cromaticidad: el borde de los colores espectrales, el triángulo de las tres lámparas, los colores de la pared y el punto elegido",
+      "play": {
+        "title": "Tres lámparas y una mano",
+        "hint": "Arrastre una lámpara o la mano en la vista desde arriba, atenúe una lámpara con su control deslizante y toque la pared para leer un punto.",
+        "caption": "A la izquierda, la pared de frente, de 70 cm de ancho; a la derecha, desde arriba: cada lámpara, sus rayos que pasan junto a la mano hasta la pared, arriba los colores de la pared a la altura de las lámparas, el corchete marca la parte mostrada a la izquierda. Las lámparas son los tres colores de la propia pantalla, así que esta muestra cada mezcla tal como se calcula.",
+        "chart_caption": "El diagrama de cromaticidad (CIE 1931): toda mezcla de las tres lámparas está en el triángulo discontinuo, rojo, verde y azul en sus vértices, amarillo, cian y magenta en sus lados, blanco dentro. El anillo es el punto elegido.",
+        "red": "Lámpara roja",
+        "green": "Lámpara verde",
+        "blue": "Lámpara azul",
+        "brightness_hint": "Su luz en porcentaje de la plena; 0 % es apagada.",
+        "ten_cm": "10 cm",
+        "labels": {
+          "wall": "Pared",
+          "lamps": "Lámparas, desde arriba"
+        },
+        "shapes": {
+          "hand": "Mano",
+          "rod": "Barra"
+        },
+        "lamp_names": {
+          "red": "rojo",
+          "green": "verde",
+          "blue": "azul"
+        },
+        "reach_some": "Luz que llega aquí: {{lamps}}.",
+        "reach_none": "Aquí no llega ninguna lámpara.",
+        "partly": "En la penumbra, en parte: {{lamps}}.",
+        "together": "Juntas: {{colour}}.",
+        "colours": {
+          "white": "blanco",
+          "cyan": "cian (azul verdoso)",
+          "magenta": "magenta (púrpura)",
+          "yellow": "amarillo",
+          "red": "rojo",
+          "green": "verde",
+          "blue": "azul",
+          "black": "negro"
+        },
+        "screen": "En la pantalla: rojo {{r}}, verde {{g}}, azul {{b}} de 255."
+      },
+      "figures": {
+        "red": "Luz roja",
+        "green": "Luz verde",
+        "blue": "Luz azul",
+        "luminance": "Luminosidad",
+        "scale": "Sombra, ampliada",
+        "apart": "De la sombra roja a la azul",
+        "penumbra": "Penumbra",
+        "x": "Cromaticidad x",
+        "y": "Cromaticidad y"
+      },
+      "change": {
+        "title": "Mano o barra, lámparas y distancia",
+        "hint": "Ponga una barra delante de la pared en lugar de la mano, haga las lámparas más grandes o más pequeñas y acerque la mano a la pared.",
+        "shape": "Delante de la pared",
+        "lamp": "Diámetro de las lámparas",
+        "lamp_hint": "Una lámpara puntual (0 cm) da sombras nítidas; una grande, una penumbra ancha.",
+        "distance": "Distancia de la mano a la pared",
+        "distance_hint": "Al menos 20 cm delante de cada lámpara. Cuanto más cerca de la pared, más pequeñas y más juntas las sombras."
+      },
+      "chart": {
+        "red": "Lámpara roja",
+        "green": "Lámpara verde",
+        "blue": "Lámpara azul",
+        "light": "Luz",
+        "along": "A lo largo de la pared",
+        "strip": "Los colores de la pared a lo largo de la misma línea"
+      },
+      "model": {
+        "intro": "Una sombra es la parte de la pared a la que no llega la luz de una lámpara. Vista desde una lámpara puntual, la mano cubre en la pared su propia forma, ampliada: el teorema de Tales.",
+        "cast": "Un punto de la mano a la distancia d de la pared proyecta su sombra donde el rayo que sale de la lámpara y pasa por él toca la pared. La sombra es L/(L − d) veces mayor que la mano: aquí 1,21 veces, con las lámparas a 2 m y la mano a 35 cm de la pared; las sombras de la lámpara roja y de la azul están a 8,5 cm una de otra.",
+        "penumbra": "Una lámpara de diámetro D solo queda tapada en parte en cada borde de la sombra: allí hay una penumbra de anchura p. La página calcula para cada punto qué parte de la lámpara redonda queda detrás de la mano; con lámparas de 2 cm la penumbra mide 4,2 mm de ancho.",
+        "adds": "La luz se suma (Grassmann): lo que el ojo hace de dos luces en el mismo punto es la suma de lo que hace de cada una. Donde la mano detiene la luz azul quedan el rojo y el verde – juntos, amarillo. La sombra de la lámpara roja recibe verde y azul, cian; la de la verde, rojo y azul, magenta.",
+        "sum": "Aquí las lámparas son los tres colores primarios de la pantalla (sRGB); cada una ilumina uno de sus tres canales. Un punto recibe de cada lámpara su luminosidad b por la parte s que la mano deja libre.",
+        "chart": "Luminosidad y cromaticidad: la matriz del estándar sRGB convierte los tres canales en los valores triestímulo X, Y, Z de la CIE. Y es la luminosidad; la pared plenamente iluminada tiene Y = 1. La cromaticidad x, y da el tono sin la luminosidad; una mezcla está en la recta entre sus componentes.",
+        "curve": "La pantalla no recibe la luz C misma, sino el valor V según la curva del estándar sRGB: la mitad de la luz se muestra como 188 de 255, no 128."
+      },
+      "symbols": {
+        "xs": "dónde cae la sombra de un punto en la pared",
+        "xl": "dónde está la lámpara, a lo largo de la pared",
+        "xo": "dónde está el punto de la mano, a lo largo de la pared",
+        "l": "distancia de la lámpara a la pared",
+        "d": "distancia de la mano a la pared",
+        "p": "anchura de la penumbra",
+        "lamp": "diámetro de la lámpara",
+        "rgb": "luz en los tres canales de la pantalla, 1 la plena",
+        "b": "luminosidad de la lámpara, parte de su luz plena",
+        "s": "parte de la lámpara que la mano deja libre",
+        "xyz": "valores triestímulo de la CIE; Y la luminosidad, 1 la pared blanca",
+        "xy": "cromaticidad, el tono sin la luminosidad",
+        "c": "luz de un canal, lineal, de 0 a 1",
+        "v": "valor que recibe la pantalla, de 0 a 1 (por 255)"
+      },
+      "sweet": {
+        "missing": "El truco: aquí una sombra no es oscura. Solo le falta la luz de una lámpara; las otras dos siguen iluminándola. Por eso cada sombra tiene el color de las otras dos lámparas juntas, y donde dos sombras se cubren, el color de la única lámpara que queda.",
+        "bright": "Tampoco son igual de claras las sombras. El ojo ve el verde mucho más claro que el rojo y el azul: la sombra amarilla tiene el 93 % de la luminosidad de la pared, la cian el 79 %, la magenta solo el 28 %. Donde dos sombras se cubren, el verde deja el 72 %, el rojo el 21 % y el azul el 7 %.",
+        "dim": "Atenúe la lámpara verde a un cuarto y la sombra amarilla se vuelve naranja: rojo 255, verde 137, azul 0 en la pantalla, y su cromaticidad pasa de x = 0,419 a 0,533, hacia el rojo, sobre la recta entre el rojo y el verde.",
+        "chart_hint": "La luz de cada lámpara a lo largo de la pared a la altura de las lámparas, en porcentaje de su luz plena, sobre la parte de la pared vista de frente; debajo, los colores de la pared a lo largo de la misma línea. Donde una curva cae a cero está la sombra de esa lámpara."
+      },
+      "computed": {
+        "system": "La página calcula cada punto de la pared por separado. Para cada lámpara busca dónde el rayo del punto al centro de la lámpara corta el plano de la mano. Vista desde el punto, la lámpara redonda es allí un disco de radio D/2 · d/L; la parte de ese disco que cae dentro del contorno de la mano es exactamente la parte de la lámpara que la mano tapa. La página calcula exactamente el área de un disco dentro de un polígono, arista por arista.",
+        "colours": "Las lámparas son los colores primarios del estándar sRGB (IEC 61966-2-1), en el que también calcula su pantalla. La luz se suma linealmente, luego se traduce a los valores de la pantalla con la curva del estándar, y a luminosidad y cromaticidad con su matriz.",
+        "check": "Las pruebas de la página comprueban el área del disco con segmentos circulares, la penumbra con su anchura D·d/(L − d), cada mezcla con la fórmula de mezcla de la CIE y la curva con sus constantes. El cálculo se hace en su navegador, con las mismas fórmulas que el motor de cálculo del sitio.",
+        "left_out": "Se deja de lado: los colores reales de las lámparas (una lámpara roja, verde o azul es más saturada que los colores de una pantalla – el verde espectral a 530 nm queda fuera de su triángulo – y da blanco solo si las tres están equilibradas); el debilitamiento de la luz con la distancia a la lámpara y con el ángulo (aquí cada lámpara ilumina la pared de forma uniforme); la luz que devuelven la sala y la mano, que aclara un poco las sombras; la profundidad de la mano (su contorno es plano y paralelo a la pared); y lo que el ojo hace de un color junto a otro – el contraste hace que una sombra parezca más coloreada de lo que mide."
+      }
+    },
+    "checks": {
+      "cases": {
+        "shadows": {
+          "curve": {
+            "title": "La curva de la pantalla",
+            "setting": "La mano como al principio, la lámpara verde al 50 %; el punto en la pared clara, arriba a la derecha.",
+            "reads": "El estándar sRGB traduce la luz C al valor V: 12,92·C hasta 0,0031308; por encima, 1,055·C^(1/2,4) − 0,055.",
+            "why": "Comprueba que la página pasa la luz por la curva y no de forma lineal: la mitad de la luz verde se convierte en 0,7354 – 188 de 255 –, no en 0,5."
+          },
+          "white": {
+            "title": "Las tres juntas: blanco",
+            "setting": "La mano como al principio, todas las lámparas al máximo; el punto en la pared clara.",
+            "reads": "El rojo, el verde y el azul juntos dan blanco; el punto blanco del estándar sRGB (D65) está en x = 0,3127 e y = 0,3290.",
+            "why": "Comprueba que las tres lámparas juntas dan el blanco de la pantalla: x = 0,31272 según la matriz del estándar, con las cuatro cifras que este da."
+          },
+          "luminance": {
+            "title": "La sombra amarilla: clara al 93 %",
+            "setting": "La barra a 1 m delante de la pared, todas las lámparas al máximo; el punto en medio de la sombra de la lámpara azul, que aquí está aparte.",
+            "reads": "Donde se encuentran el rojo y el verde es amarillo; la luminosidad de una mezcla es la suma de las luminosidades de sus componentes: Y = 0,2126 + 0,7152.",
+            "why": "Comprueba que la luz de las lámparas se suma y que la página pondera bien la luminosidad: 0,9278 de la pared clara, donde una media de los tres canales daría dos tercios."
+          },
+          "orange": {
+            "title": "El verde a un cuarto: naranja",
+            "setting": "La barra a 1 m delante de la pared, la lámpara verde al 25 %; el punto en la sombra de la lámpara azul.",
+            "reads": "La cromaticidad de una mezcla a partir de las cromaticidades x, y y las luminancias L de sus componentes: x_mix = (x₁/y₁·L₁ + x₂/y₂·L₂)/(L₁/y₁ + L₂/y₂).",
+            "why": "Comprueba la mezcla con una lámpara atenuada: x = 0,5325, del amarillo (0,419) hacia el rojo. La tabla del estándar tiene cuatro cifras, de ahí una tolerancia de 5·10⁻⁴."
+          },
+          "position": {
+            "title": "Dónde empieza la sombra",
+            "setting": "La barra (4 cm de ancho) a 1 m delante de la pared, la lámpara azul a 2 m de la pared y 20 cm a la derecha del centro; el punto en el borde izquierdo de su sombra.",
+            "reads": "Proyección central desde la lámpara: un punto a la distancia x₃ de la lámpara llega a un plano a la distancia f en f/x₃ veces su posición lateral.",
+            "why": "Comprueba dónde proyecta la página la sombra: el borde de la barra en −2 cm, visto desde la lámpara en +20 cm, llega a −24 cm, donde queda tapada la mitad de la lámpara.",
+            "step": "Desde la lámpara, el borde de la barra está 22 cm a la izquierda y a 1 m, la pared a 2 m: f/x₃ = 2, así que 44 cm a la izquierda de la lámpara, en −24 cm. En una lámpara redonda queda tapada allí exactamente la mitad, por simetría."
+          },
+          "penumbra": {
+            "title": "La penumbra",
+            "setting": "La barra a 1 m delante de la pared, las lámparas de 5 cm; el punto en el borde izquierdo de la sombra de la lámpara azul.",
+            "reads": "Una lámpara extensa proyecta una penumbra en la que solo una parte de ella queda tapada; cuanto más ancha la lámpara, más borrosa la sombra.",
+            "why": "Comprueba la anchura de la penumbra que calcula la página: 5 cm desde plenamente iluminado hasta plenamente en sombra.",
+            "step": "El borde de la barra proyecta su propia sombra desde cada punto de la lámpara; desde los dos bordes de la lámpara, estas distan D·d/(L − d) (la misma proyección, f/x₃): 5 cm · 1 m/1 m = 5 cm."
+          }
+        }
+      },
+      "symbols": {
+        "shd_v": "valor que recibe la pantalla",
+        "shd_c": "luz de un canal, lineal",
+        "shd_x": "cromaticidad x",
+        "shd_xyz": "valores triestímulo de la CIE",
+        "shd_y": "luminosidad de la mezcla, la pared clara 1",
+        "shd_yrg": "luminosidad de la lámpara roja y de la verde",
+        "shd_xmix": "cromaticidad de la mezcla",
+        "shd_xy12": "cromaticidades de las dos luces",
+        "shd_l12": "luminancias de las dos luces",
+        "shd_image": "borde de la sombra, lateralmente desde la lámpara",
+        "shd_point": "borde de la barra, lateralmente desde la lámpara",
+        "shd_f": "distancia de la pared a la lámpara",
+        "shd_x3": "distancia de la barra a la lámpara",
+        "shd_p": "anchura de la penumbra",
+        "shd_lamp": "diámetro de la lámpara",
+        "shd_d": "distancia de la barra a la pared",
+        "shd_l": "distancia de la lámpara a la pared"
+      }
+    }
+  }
+}

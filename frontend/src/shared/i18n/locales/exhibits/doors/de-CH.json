@@ -1,0 +1,182 @@
+{
+  "experiments": {
+    "doors": {
+      "at": {
+        "doors": "Drei geschlossene Türen. Hinter einer steht ein Auto, hinter den beiden anderen je eine Ziege. Sie wählen eine Tür; sie bleibt vorerst zu.",
+        "host": "Der Moderator weiss, wo das Auto steht. Er öffnet eine der beiden anderen Türen, immer eine mit einer Ziege dahinter, und fragt: Wollen Sie zur anderen geschlossenen Tür wechseln?",
+        "question": "Zwei Türen sind übrig. Bleiben oder wechseln – oder steht es fünfzig zu fünfzig?"
+      },
+      "view": "Die Türen in einer Reihe, von 1 an nummeriert: geschlossen, oder offen mit einer Ziege oder dem Auto dahinter; unter Ihrer ersten Wahl eine Marke",
+      "door_closed": "Tür {{door}}, geschlossen",
+      "door_mine": "Tür {{door}}, Ihre Wahl, geschlossen",
+      "door_goat": "Tür {{door}}: eine Ziege",
+      "door_car": "Tür {{door}}: das Auto",
+      "mine": "Ihre Wahl",
+      "play": {
+        "title": "Wählen Sie eine Tür",
+        "hint": "Klicken Sie auf eine Tür. Der Moderator öffnet eine andere. Klicken Sie dann nochmals auf Ihre Tür, um zu bleiben, oder auf eine andere geschlossene, um zu wechseln – oder nehmen Sie die Knöpfe: «Wechseln» geht zur anderen geschlossenen Tür, und wo mehrere übrig sind, zufällig zu einer von ihnen. Wählen Sie, wie viele Türen es gibt, wie viele der Moderator öffnet und ob er weiss, wo das Auto steht.",
+        "stay": "Bleiben",
+        "switch": "Wechseln",
+        "new": "Neues Spiel",
+        "caption": "Spiel {{game}}. Schematisch.",
+        "pick": "Wählen Sie eine Tür.",
+        "shown_door": "Sie haben Tür {{pick}} gewählt. Der Moderator öffnet Tür {{opened}}: eine Ziege. Bleiben Sie bei Tür {{pick}}, oder wechseln Sie?",
+        "shown_doors": "Sie haben Tür {{pick}} gewählt. Der Moderator öffnet die Türen {{opened}}: Ziegen. Bleiben Sie bei Tür {{pick}}, oder wechseln Sie?",
+        "void_door": "Sie haben Tür {{pick}} gewählt. Der Moderator öffnet zufällig Tür {{opened}} – und zeigt das Auto. Dieses Spiel zählt nicht.",
+        "void_doors": "Sie haben Tür {{pick}} gewählt. Der Moderator öffnet zufällig die Türen {{opened}} – und zeigt das Auto. Dieses Spiel zählt nicht.",
+        "won_stay": "Sie sind bei Tür {{door}} geblieben: das Auto!",
+        "lost_stay": "Sie sind bei Tür {{door}} geblieben: eine Ziege. Das Auto stand hinter Tür {{car}}.",
+        "won_switch": "Sie haben zu Tür {{door}} gewechselt: das Auto!",
+        "lost_switch": "Sie haben zu Tür {{door}} gewechselt: eine Ziege. Das Auto stand hinter Tür {{car}}."
+      },
+      "setting": {
+        "doors": "Türen",
+        "opened": "Der Moderator öffnet",
+        "one": "Eine Tür",
+        "all": "Alle bis auf eine",
+        "host": "Der Moderator",
+        "knows": "Weiss Bescheid",
+        "random": "Öffnet zufällig"
+      },
+      "tally": {
+        "stayed": "Geblieben",
+        "stay_won": "Gewonnen beim Bleiben",
+        "switched": "Gewechselt",
+        "switch_won": "Gewonnen beim Wechseln",
+        "void": "Auto gezeigt, nicht gezählt"
+      },
+      "many": {
+        "title": "Viele Spiele",
+        "hint": "Spielen Sie hundert oder tausend Spiele auf einen Klick. Jedes Spiel wird für beide gezählt: Bleiben gewinnt, wenn das Auto hinter der ersten Wahl steht, Wechseln, wenn es hinter der Tür steht, zu der gewechselt wird. «Neue Spiele» beginnt mit anderen Zufallszahlen von vorn; dieselben Spiele fallen jedes Mal gleich.",
+        "play": "{{batch}} Spiele spielen, jedes für beide Strategien gezählt",
+        "new": "Neue Spiele",
+        "expected": "Gestrichelt in der Grafik: die Wahrscheinlichkeiten, dass Bleiben und Wechseln gewinnen, über alle Spiele genau gezählt.",
+        "expected_random": "Gestrichelt in der Grafik: die Wahrscheinlichkeiten, dass Bleiben und Wechseln gewinnen, genau gezählt über die Spiele, in denen der Moderator nur Ziegen zeigt. Die Spiele, in denen er das Auto zeigt, zählen nicht."
+      },
+      "figures": {
+        "games": "Spiele N",
+        "counted": "Gezählt, nur Ziegen",
+        "stay": "Bleiben gewann (%)",
+        "switch": "Wechseln gewann (%)",
+        "p_stay": "Wahrscheinlichkeit Bleiben (%)",
+        "p_switch": "Wahrscheinlichkeit Wechseln (%)",
+        "error": "Standardfehler Wechseln (Punkte)"
+      },
+      "chart": {
+        "hint": "Lauf {{run}}: der Anteil der Spiele, den Bleiben und Wechseln gewonnen haben, nach jedem Spiel, gegen die Zahl der Spiele (logarithmisch). Sobald die Antwort heraus ist: ihre Wahrscheinlichkeiten, gestrichelt.",
+        "stay": "Bleiben",
+        "switch": "Wechseln",
+        "p_stay": "p Bleiben",
+        "p_switch": "p Wechseln",
+        "games": "Spiele N",
+        "value": "Gewonnen (%)"
+      },
+      "model": {
+        "intro": "Ein Spiel: Das Auto steht hinter jeder Tür gleich oft, und Ihre erste Wahl trifft jede Tür gleich wahrscheinlich. Der Moderator weiss, wo das Auto steht; er öffnet immer eine Tür, die Sie nicht gewählt haben, mit einer Ziege dahinter, und bietet immer den Wechsel an. Ihre erste Wahl ist ein Mal von drei richtig – und nichts, was der Moderator danach tut, ändert das, denn eine Tür mit einer Ziege kann er immer öffnen.",
+        "three": "Bleiben gewinnt, wenn Ihre erste Wahl richtig war: 1/3. Die übrigen 2/3, die Wahrscheinlichkeit, dass das Auto hinter einer der Türen steht, die Sie nicht gewählt haben, liegen ganz auf der einen Tür, die der Moderator geschlossen lässt.",
+        "n_doors": "Bei n Türen, von denen der Moderator k mit Ziegen öffnet, gewinnt Bleiben weiterhin 1/n; die übrigen (n − 1)/n verteilen sich auf die n − k − 1 Türen, die neben Ihrer noch zu sind, und Wechseln geht zu einer von ihnen (D. L. Ferguson, 1975). Bei zehn Türen und einer geöffneten gewinnt Wechseln 9/80 = 11.25 %, Bleiben 10 %; sind alle bis auf eine geöffnet (k = 8), gewinnt Wechseln neun von zehn Malen.",
+        "fall": "Ein Moderator, der nicht weiss, wo das Auto steht, öffnet eine Tür zufällig. Bei drei Türen zeigt er in einem von drei Spielen das Auto. Diese Spiele zählen nicht: Die Frage kommt erst nach einer Ziege. Zeigt er zufällig eine Ziege, ist das Glück, nicht Wissen.",
+        "proportion": "Die Proportionalitätsregel von J. S. Rosenthal: Nach dem, was man gesehen hat, B, ist die Wahrscheinlichkeit jeder Tür proportional dazu, wie wahrscheinlich B war, wenn das Auto hinter dieser Tür steht. Sie haben Tür 1 gewählt, und Tür 3 wurde mit einer Ziege geöffnet. Ein Moderator, der Bescheid weiss, öffnet Tür 3 in der Hälfte der Fälle, wenn das Auto hinter Ihrer Tür steht, immer, wenn es hinter Tür 2 steht, und nie, wenn es hinter Tür 3 steht (zweite Zeile). Ein Moderator, der zufällig öffnet, öffnet Tür 3 in der Hälfte der Fälle, und sie zeigt eine Ziege, ausser das Auto steht dahinter (dritte Zeile). Jede Zeile nennt die Türen 1, 2 und 3 der Reihe nach: vor dem Pfeil, wie wahrscheinlich B war, nach ihm die Wahrscheinlichkeiten des Autos.",
+        "random": "Allgemein: Ein Moderator, der k der Türen, die Sie nicht gewählt haben, zufällig öffnet, zeigt in einem Anteil k/n der Spiele das Auto. Zeigt er nur Ziegen, steht das Auto hinter jeder geschlossenen Tür gleich oft, auch hinter Ihrer: Bleiben und Wechseln gewinnen gleich oft.",
+        "tally": "Nach N Spielen streut der gewonnene Anteil um seine Wahrscheinlichkeit p, mit dem Standardfehler σ der Binomialverteilung: beim Wechseln mit drei Türen nach 100 Spielen um 4.7 Prozentpunkte, nach 1000 um 1.49. Wenige Spiele sagen wenig, tausend sagen viel."
+      },
+      "symbols": {
+        "stay": "Wahrscheinlichkeit, dass Bleiben bei der ersten Wahl gewinnt",
+        "switch": "Wahrscheinlichkeit, dass Wechseln gewinnt, zufällig zu einer der anderen geschlossenen Türen",
+        "n": "Zahl der Türen",
+        "k": "Türen, die der Moderator öffnet",
+        "a_d": "das Auto steht hinter Tür d",
+        "b": "was man gesehen hat: Sie wählten Tür 1, Tür 3 wurde geöffnet, eine Ziege",
+        "likelihood": "wie wahrscheinlich B war, wenn das Auto hinter Tür d steht",
+        "proportional": "proportional zu",
+        "car": "Anteil der Spiele, in denen der Moderator das Auto zeigt",
+        "share": "gewonnener Anteil der N Spiele",
+        "wins": "gewonnene Spiele",
+        "games": "gespielte und gezählte Spiele",
+        "p": "Wahrscheinlichkeit, ein Spiel zu gewinnen",
+        "sigma": "Standardfehler dieses Anteils"
+      },
+      "computed": {
+        "system": "Hier bewegt sich nichts nach einer Differentialgleichung: Die Seite zählt. Jede Tür, hinter der das Auto stehen kann, und jede erste Wahl ergeben n·n Paare, alle gleich wahrscheinlich, und jedes wird in dieselbe Zahl L gleich wahrscheinlicher Fälle geteilt. Jede Auswahl von Türen, die der Moderator dort öffnen darf, bekommt ihren Teil davon, und jede Tür, zu der ein Wechsel gehen kann, ihren Teil davon. So ist jede Wahrscheinlichkeit ein Verhältnis ganzer Zahlen, exakt.",
+        "cases": "L ist so gewählt, dass jeder Teil ganz aufgeht: Der Moderator wählt unter den Auswahlen von k Türen, die er öffnen darf, der Wechsel unter den n − 1 − k Türen, die neben Ihrer noch zu sind.",
+        "L": "gleich wahrscheinliche Fälle je Paar aus der Tür des Autos und der ersten Wahl",
+        "n": "Zahl der Türen",
+        "k": "Türen, die der Moderator öffnet",
+        "random": "Die Spiele kommen aus einem Zufallsgenerator mit Startwert (Mulberry32, mit ganzen 32-Bit-Zahlen). Spiel i nimmt k + 3 Zahlen ab Stelle (k + 3)·i: die Tür des Autos, die erste Wahl, die k Türen des Moderators, jede unter den ihm verbliebenen, und die Tür, zu der ein Wechsel geht, unter den geschlossenen. In Ihren eigenen Spielen tritt Ihr Klick an die Stelle der Zahl für die erste Wahl. Derselbe Startwert gibt in Ihrem Browser, im Rechenkern der Seite und in ihren Tests dieselben Spiele; «Neue Spiele» nimmt den nächsten.",
+        "door": "Eine Zahl u wählt unter m Türen, in ihrer Reihenfolge, die an Stelle ⌊m·u⌋ + 1.",
+        "d": "Stelle der gewählten Tür unter den m",
+        "m": "Türen, unter denen gewählt wird",
+        "u": "Zahl aus dem Zufallsgenerator, von 0 bis unter 1",
+        "check": "Die Tests der Seite zählen jedes Spiel ein zweites Mal auf, jede Reihenfolge, in der der Moderator seine Türen öffnen kann, in exakten Brüchen, für jede Einstellung bis sieben Türen, und halten die Zählung für jede Einstellung bis zehn Türen an die Formeln oben. An 2000 Spielen von fünf Einstellungen aus zehn Startwerten prüfen sie, dass jeder Anteil innerhalb von drei Standardfehlern um seine Wahrscheinlichkeit liegt. Gerechnet wird in Ihrem Browser, mit denselben Formeln wie im Rechenkern der Seite.",
+        "left_out": "Weggelassen: ein Moderator, der bei freier Wahl eine Tür bevorzugt – dann verrät die Tür, die er öffnet, mehr; ein Moderator, der den Wechsel nur anbietet, wenn es ihm passt. Und die Fernsehshow selbst: Ihr Moderator öffnete zwar eine falsche Tür, bot aber statt eines Wechsels einen kleineren Preis in bar an."
+      },
+      "sweet": {
+        "knows": "Der Trick ist das Wissen des Moderators. Er öffnet nie die Tür des Autos. Darum muss die eine Tür, die er geschlossen lässt, das Auto verbergen, wann immer Ihre erste Wahl eine Ziege ist – zwei von drei Malen. Wechseln gewinnt genau die Spiele, die Ihre erste Wahl verliert.",
+        "ten": "Mehr Türen machen es deutlich. Von zehn Türen wählen Sie eine; der Moderator, der Bescheid weiss, öffnet acht, alle mit Ziegen. Ihre Tür gewinnt weiterhin ein Mal von zehn, die letzte geschlossene Tür neun von zehn Malen.",
+        "chart_hint": "Die Gewinnwahrscheinlichkeit gegen die Zahl der Türen: Bleiben, und Wechseln, wenn der Moderator eine Tür oder alle bis auf eine öffnet; und beides, wenn er eine Tür oder alle bis auf eine zufällig öffnet und dabei nur Ziegen zeigt.",
+        "stay": "Bleiben",
+        "switch_one": "Wechseln, eine geöffnet",
+        "switch_all": "Wechseln, alle bis auf eine geöffnet",
+        "random_one": "Beides, eine zufällig geöffnet",
+        "random_all": "Beides, alle bis auf eine zufällig geöffnet",
+        "value": "Gewinnwahrscheinlichkeit (%)",
+        "doors": "Türen n",
+        "figures": "{{doors}} Türen, {{opened}} geöffnet",
+        "p_stay": "Bleiben (%)",
+        "p_switch": "Wechseln (%)",
+        "p_car": "Auto gezeigt (%)",
+        "fall": "Ein Moderator, der zufällig öffnet, kann genau dieselbe Ziege zeigen – und doch bedeutet sie weniger. Seine Ziege ist Glück: Sie sagt über Ihre Tür so viel wie über die andere, also bleiben beide gleich wahrscheinlich, bei drei Türen je die Hälfte (Rosenthals «Monty Fall»). Es zählt nicht nur, was man sieht, sondern auch, wie es zustande kam."
+      }
+    },
+    "checks": {
+      "cases": {
+        "doors": {
+          "three_doors": {
+            "title": "Drei Türen, ein Moderator, der Bescheid weiss",
+            "setting": "Drei Türen; der Moderator weiss, wo das Auto steht, und öffnet eine.",
+            "reads": "Das Auto steht mit 2/3 hinter einer der beiden Türen, die Sie nicht gewählt haben, und die Ziege des Moderators ändert daran nichts: Es liegt ganz auf der Tür, die er geschlossen lässt. Wechseln gewinnt 1 − 1/3 = 2/3.",
+            "why": "Prüft die Zählung der Seite an der klassischen Antwort: Von den 18 gleich wahrscheinlichen Fällen, in die die Seite das Spiel teilt, gewinnt Wechseln 12."
+          },
+          "ten_one": {
+            "title": "Zehn Türen, eine geöffnet",
+            "setting": "Zehn Türen; der Moderator weiss Bescheid und öffnet eine.",
+            "reads": "Die Verallgemeinerung von D. L. Ferguson: Bei N Türen, von denen der Moderator p öffnet, gewinnt Wechseln (1/N)·(N − 1)/(N − p − 1). Für N = 10 und p = 1: 1/10·9/8 = 9/80.",
+            "why": "Prüft die Zählung dort, wo Wechseln am wenigsten bringt: 11.25 % gegen 10 % beim Bleiben. Die neun Zehntel, die nicht auf Ihrer Tür liegen, verteilen sich auf acht geschlossene Türen."
+          },
+          "ten_all_but_one": {
+            "title": "Zehn Türen, alle bis auf eine geöffnet",
+            "setting": "Zehn Türen; der Moderator weiss Bescheid und öffnet acht.",
+            "reads": "Mit p = N − 2 geöffneten Türen wird Fergusons Wahrscheinlichkeit zu (N − 1)/N: 9/10 bei zehn Türen. Marilyn vos Savants Million Türen sind dieselbe Idee: Der Moderator öffnet alle ausser Ihrer und einer anderen.",
+            "why": "Prüft das andere Ende: Die acht Ziegen des Moderators legen neun Zehntel auf die eine Tür, die er geschlossen lässt."
+          },
+          "monty_fall": {
+            "title": "Ein Moderator, der zufällig öffnet",
+            "setting": "Drei Türen; der Moderator öffnet eine zufällig.",
+            "reads": "Rosenthals Proportionalitätsregel: Die Tür, gegen die der Moderator fällt, zeigt mit 1, 1 und 0 kein Auto, wenn das Auto hinter Tür 1, 2 oder 3 steht. Die Wahrscheinlichkeiten des Autos stehen im selben Verhältnis, 1/2, 1/2 und 0: Wechseln gewinnt 1/2.",
+            "why": "Prüft, dass die Seite nur die Spiele zählt, in denen der Moderator zufällig eine Ziege zeigt. Zählte man die Spiele, die das Auto zeigen, als verloren, gewänne Wechseln 1/3, als gewonnen 2/3."
+          },
+          "seeded_run": {
+            "title": "Tausend Spiele",
+            "setting": "Drei Türen, ein Moderator, der Bescheid weiss, tausend Spiele, Startwert 1975.",
+            "reads": "Wechseln gewinnt jedes Spiel mit p = 2/3. Der Anteil von N Spielen streut darum mit dem Standardfehler √(p·(1 − p)/N) um p, bei tausend Spielen 1.49 Prozentpunkte.",
+            "why": "Prüft die Spiele, die die Seite spielt: Wechseln gewinnt 670 der tausend, 67.0 %, 0.2 Standardfehler über 2/3. Erlaubt sind drei, 6.71 % von 2/3. Ein Zufallsgenerator, der eine Tür bevorzugte, fiele hier durch.",
+            "step": "Die Quellen geben das Mittel n·p und die Varianz n·p·(1 − p) der Binomialverteilung und den Standardfehler σ/√N eines Mittels aus N Werten. Ein Spiel zählt 1, wenn Wechseln gewinnt, sonst 0: Mittel p, Streuung σ = √(p·(1 − p)). Der Anteil gewonnener Spiele ist das Mittel von N solchen Werten. Weiter als drei Standardfehler liegt er nur in etwa drei von tausend Läufen daneben; das ist die erlaubte Abweichung, 3·√(2/9)/√1000 geteilt durch 2/3 = 6.71 %."
+          }
+        }
+      },
+      "symbols": {
+        "doors_stay": "Wahrscheinlichkeit, dass Bleiben bei der ersten Wahl gewinnt",
+        "doors_switch": "Wahrscheinlichkeit, dass Wechseln gewinnt",
+        "doors_N": "Zahl der Türen",
+        "doors_p": "Türen, die der Moderator öffnet",
+        "doors_a_d": "das Auto steht hinter Tür d",
+        "doors_b": "die Tür, gegen die der Moderator fällt, zeigt kein Auto",
+        "doors_share": "Anteil der N Spiele, den Wechseln gewonnen hat",
+        "doors_wins": "Spiele, die Wechseln gewonnen hat",
+        "doors_games": "gespielte Spiele",
+        "doors_chance": "Wahrscheinlichkeit, dass Wechseln ein Spiel gewinnt",
+        "doors_error": "Standardfehler des Anteils"
+      }
+    }
+  }
+}

@@ -9,6 +9,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/inductor";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeldAnswer, useHeld, type Held } from "./held";
 import {
@@ -95,6 +96,7 @@ export function InductorPage() {
   return (
     <ExhibitFrame
       exhibit="inductor"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.inductor.at.build")}</p>

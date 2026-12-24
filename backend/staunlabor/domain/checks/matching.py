@@ -8,7 +8,7 @@ rounds: Gale and Shapley have ``n² − 2n + 2`` rounds (read on 2026-12-23 in a
 of the paper). Their men and women are the page's apprentices and firms.
 
 The page runs the browser port (``simulate/matching.ts``), held to this engine by
-``engine-cases.json``.
+``simulate/cases``.
 """
 
 from __future__ import annotations

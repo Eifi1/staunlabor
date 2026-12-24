@@ -15,7 +15,7 @@ correction"; Rienstra and Hirschberg give the end correction as 0.6127, not
 0.6133. The cut-off ``1.841·c/(π·d)`` holds (``j′₁₁ = 1.84118``).
 
 There is no time loop: the page draws the browser port (``simulate/echo.ts``),
-held to this engine by ``engine-cases.json``; what is measured here is the
+held to this engine by ``simulate/cases``; what is measured here is the
 engine the port copies: :func:`delay_s`, :func:`wall_np_m`,
 :func:`end_reflection`, :func:`end_correction_m`, :func:`cutoff_hz` and
 :func:`figures`. The expected values are the sources' formulas and numbers

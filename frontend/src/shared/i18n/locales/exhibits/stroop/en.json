@@ -1,0 +1,195 @@
+{
+  "experiments": {
+    "stroop": {
+      "at": {
+        "card": "A card shows the name of a colour, printed in a colour. Sometimes the two agree, sometimes not: it says “Red”, and the print is blue.",
+        "do": "Name the colour of the print, not the word. Answer with the four buttons on the page or with the digits 1 to 4. Four practice cards do not count. Afterwards you see your times in two heaps.",
+        "private": "Every card waits until you answer. Your times stay on this page: nothing is stored, nothing is sent. If you find the four colours hard to tell apart, take shapes. A run is an experiment, not a test of you."
+      },
+      "view_run": "A card with the name of a colour and under it the answer times in two heaps: word and colour agree, or they clash",
+      "view_walk": "The model: the evidence wanders between two barriers until an answer is given",
+      "view_times": "The model’s answer times for words that fit and words that clash",
+      "view_trick": "Stroop’s result as two bars: 2.3 seconds more for reading, 47 for naming colours",
+      "kinds": {
+        "fits": "fits",
+        "clash": "clashes"
+      },
+      "names": {
+        "red": "Red",
+        "blue": "Blue",
+        "green": "Green",
+        "yellow": "Yellow",
+        "circle": "Circle",
+        "square": "Square",
+        "triangle": "Triangle",
+        "diamond": "Diamond"
+      },
+      "chart": {
+        "time": "answer time, seconds",
+        "right": "right answer",
+        "wrong": "wrong answer"
+      },
+      "trick": {
+        "reading": "Reading 100 words in clashing print",
+        "naming": "Naming 100 colours on clashing words",
+        "caption": "Stroop 1935: how many seconds more 100 items took once word and colour did not agree. Compared with words printed in black, and with coloured squares."
+      },
+      "run": {
+        "title": "Which colour is it?",
+        "hint": "Choose the colour of the print, as quickly as you can without guessing. With shapes, the shape counts, not the word in it. Beside the start you can let the model below answer in your place.",
+        "start": "Start",
+        "stop": "Stop",
+        "model": "Let the model answer",
+        "answers": "Your answer",
+        "look": "To be named",
+        "look_colour": "the colour",
+        "look_shape": "the shape",
+        "count": "Cards",
+        "practice": "Practice card {{n}} of {{all}}",
+        "progress": "Card {{n}} of {{all}}",
+        "caption": "Each dot is an answer, an open ring a wrong one, the line the middle time of the right ones. Anything longer than 5 seconds stands at the far right.",
+        "fits_tile": "Words that fit",
+        "clash_tile": "Words that clash",
+        "difference_tile": "Difference",
+        "wrong": "middle time; wrong: {{wrong}} of {{all}}",
+        "span": "uncertain between {{low}} and {{high}} ms",
+        "status": {
+          "idle": "The card says red, and blue would be right. With shapes it says circle, and square would be right.",
+          "running": "The run is on. Every card waits for your answer.",
+          "you": "Your run:",
+          "model": "A run of the model:",
+          "few": "Too few right answers for a comparison. It takes three in each heap.",
+          "slower": "Words that clash took {{ms}} ms longer. So few cards fix this only roughly: anything between {{low}} and {{high}} ms is quite possible.",
+          "faster": "Here the words that clash went {{ms}} ms quicker. That is rare; a second run shows whether it stays so.",
+          "unsure": "The measured difference is {{ms}} ms, but anything between {{low}} and {{high}} ms is quite possible. Even none at all: there were too few cards to be sure."
+        }
+      },
+      "play": {
+        "title": "Two pulls on one answer",
+        "hint": "A model, not a picture of the brain: evidence wanders between two barriers. The colour always pulls up, the word only when it fits. Shuffling draws new examples.",
+        "again": "New examples",
+        "word": "Pull of the word",
+        "word_hint": "0 means the word says nothing. At 1 every step would go where the word pulls. The more practised the reading, the stronger.",
+        "colour": "Pull of the colour",
+        "colour_hint": "How clearly the colour speaks for the right answer.",
+        "first": "Attention on the word at first",
+        "first_hint": "The rest is on the colour.",
+        "shift": "Time until it lets go of the word",
+        "shift_hint": "After this time a good third of the first share is still on the word.",
+        "barrier": "Caution",
+        "barrier_hint": "An answer needs a lead of so many steps. Few steps: quick and often wrong.",
+        "caption_walk": "Thin: four drawn examples of each kind. Thick: the average way without barriers. The first 0.3 seconds are set aside for seeing and pressing.",
+        "caption_times": "How the model’s times are spread: right answers upwards, wrong ones downwards, the line at the middle time of the right ones.",
+        "wrong": "wrong: {{pct}} %",
+        "fits_tile": "Mean, fitting",
+        "clash_tile": "Mean, clashing",
+        "delay_tile": "Delay",
+        "rule_note": "rule of thumb: {{ms}} ms",
+        "turn_tile": "The word leads for",
+        "turn_note": "when it clashes",
+        "status": {
+          "none": "The word gets no say here: both heaps are the same.",
+          "lost": "The word wins: when it clashes, the model gives the wrong answer in {{wrong}} % of cases.",
+          "delay": "When the word clashes, the model takes {{ms}} ms longer on average and is wrong in {{wrong}} % of cases."
+        }
+      },
+      "model": {
+        "intro": "The model takes an answer for a walk. Every 5 milliseconds a small piece of evidence comes in, and the walk goes one step up, towards the right answer, or down, towards the wrong one. Once it reaches one of the two barriers, the answer is given. Two things steer the steps: the word and the colour. At first the attention belongs mostly to the word, then it passes to the colour.",
+        "share": "The word’s share of the attention fades: in every span T it falls to a good third. What the word loses, the colour gains.",
+        "lean": "The two pulls together give the lean of the walk. The plus is for a word that fits, the minus for one that clashes. The lean says how likely the next step is to go up.",
+        "turn": "A clashing word at first pulls harder than the colour, and the walk heads for the wrong answer. At this moment the two balance; from then on the colour leads.",
+        "delay": "A word that fits pushes the walk ahead, one that clashes pushes it back as far. The colour has to make up this gap at its own pace. The rule of thumb holds when the barriers are far away and the word has long been let go by the time of the answer.",
+        "numbers": "With the page’s numbers a clashing word leads for 55 ms. The model then takes 826 instead of 643 ms on average, 183 ms longer; the rule of thumb says 192. If the word pulls twice as hard, it is 351 ms.",
+        "wrong": "How often the walk ends at the wrong barrier when only the colour pulls. It is the old sum of the gambler who plays with an unfair coin until one of the two is ruined. More caution cuts mistakes quickly and costs time. With 5 steps instead of 15 the model is wrong on 47 % of the clashing words.",
+        "tail": "In the model the gap grows for the slow answers: 110 ms at the quickest tenth, 250 ms at the slowest. It does not say whether people do the same. A study of 1991 found the long tail of the times equally long for words that fit and words that clash, but longer for both than for neutral words (Heathcote, Popiel and Mewhort, as reported by Roelofs and Piai 2017).",
+        "assumed": "The model’s form is Ping-Shien Lee and David Sewell’s (2024), who tested it on two related tasks with two keys, not on this one. The sliders’ numbers are assumed here, so that times of six to nine tenths of a second come out. The model shows the direction and what it hangs on, not the size of the effect in people."
+      },
+      "computed": {
+        "recursion": "For the model’s heaps the computer draws no lots. It keeps for every position how likely it is, and moves these shares on step by step. What reaches a barrier is an answer at that time and is taken out.",
+        "sure": "For your heaps the middle time of the right answers counts; a single very late one hardly changes it. How sure the difference is, the computer tests like this: it draws from your own times anew a thousand times, putting each back, and takes the difference every time. The middle 95 % of them are the span given. With so few cards that span, too, is only an estimate.",
+        "few": "How much this matters the model shows, where the difference is certain: in 100 drawn runs of 24 cards the span took in “no difference” 48 times, with 48 cards still 27 times.",
+        "left_out": "Left out are speech, the four keys (the model knows only right and wrong), practice and tiredness, and hesitation after a mistake. Your times also contain the lag of screen and key; it is in both heaps and largely drops out of the difference."
+      },
+      "sweet": {
+        "trick": "Reading is so practised that it can hardly be switched off. In our model the word has already spoken for its answer by the time the attention is on the colour. The colour must first win back what the word has pushed the wrong way. That costs time, and whoever does not wait says the word. The effect is not fully explained: a review of the research in 1991 found that the head start of practised reading alone does not account for it.",
+        "numbers": "John Ridley Stroop measured it in 1935. To name 100 coloured squares, 100 students took 63.3 seconds on average, the same colours on clashing words 110.3 seconds, 74 % longer. In a separate experiment with 70 students the colour hardly disturbed the reading: 2.3 seconds more for 100 words, a difference he did not consider reliable. He explained both by training: we read words far more often than we name colours."
+      },
+      "symbols": {
+        "w": "share of the attention on the word",
+        "w0": "that share at the start",
+        "t": "time since the word was seen",
+        "T": "time in which the share falls to 37 %",
+        "v": "lean of the walk",
+        "vW": "pull of the word",
+        "vF": "pull of the colour",
+        "p": "chance of a step up",
+        "turn": "how long a clashing word pulls harder than the colour",
+        "D": "delay from a clashing word instead of a fitting one",
+        "F": "share of wrong answers",
+        "q": "chance of a step down",
+        "M": "steps to a barrier",
+        "P": "chance of being at position i after k steps",
+        "pk": "chance of a step up at that time",
+        "k": "number of steps, 5 ms each",
+        "i": "position of the evidence, in steps from the start"
+      }
+    },
+    "checks": {
+      "cases": {
+        "stroop": {
+          "stroop": {
+            "title": "Stroop 1935: 74.3 % longer",
+            "setting": "The page’s starting values.",
+            "reads": "The increase from Stroop’s own means, 63.3 and 110.3 seconds for 100 colours.",
+            "why": "Checks that the bars of the trick show his numbers. It has nothing to do with the model."
+          },
+          "wrong": {
+            "title": "Only the colour, weak: 11.85 % wrong",
+            "setting": "No pull and no attention on the word, the colour’s pull 0.1, 10 steps to each barrier.",
+            "reads": "Two players with 10 coins each and a coin that falls for one of them 55 % of the time: this is how often he is ruined first all the same.",
+            "why": "Checks the walk, step by step, against a formula far older than the model."
+          },
+          "time": {
+            "title": "Only the colour: 673 ms on average",
+            "setting": "No pull and no attention on the word, otherwise the page’s starting values.",
+            "reads": "The way covered divided by the average way per step, plus 300 ms for seeing and pressing.",
+            "why": "Checks the model’s times, not only its mistakes.",
+            "step": "At the end the walk stands at +15 or −15, on average at 15·(1 − 2F). A step brings 0.2 on average. Wald’s equation: the average end is the average number of steps times this value. Right and wrong answers take equally long on average here."
+          },
+          "turn": {
+            "title": "The word leads for 55 ms",
+            "setting": "The page’s starting values.",
+            "reads": "The moment at which the two pulls cancel when the word clashes.",
+            "why": "Checks the lowest point of the average way. The model goes in steps of 5 ms, so it finds it at 60 ms.",
+            "step": "From the source’s equations 3 and 4: w·0.3 = (1 − w)·0.2, so w = 0.4. The share falls from 0.8 to 0.4 in 80 ms times ln 2."
+          },
+          "delay": {
+            "title": "The rule of thumb: 192 ms late",
+            "setting": "The page’s starting values, but with the greatest caution, 25 steps.",
+            "reads": "Twice the word’s push, divided by the colour’s pace.",
+            "why": "Checks what the delay hangs on. The model gives 197 ms; the rest comes from the steps of 5 ms and the few mistakes.",
+            "step": "Summed over all times the share w gives the area w₀·T. The word pushes ahead or back by v_W times this area, the difference is twice that. The colour makes it up at v_F."
+          }
+        }
+      },
+      "symbols": {
+        "stroop_w0": "that share at the start",
+        "stroop_T": "time in which the share falls to 37 %",
+        "stroop_vW": "pull of the word",
+        "stroop_vF": "pull of the colour",
+        "stroop_p": "chance of a step up",
+        "stroop_turn": "how long a clashing word pulls harder than the colour",
+        "stroop_D": "delay from a clashing word instead of a fitting one",
+        "stroop_F": "share of wrong answers",
+        "stroop_q": "chance of a step down",
+        "stroop_M": "steps to a barrier",
+        "stroop_Z": "increase of the time",
+        "stroop_tW": "100 colours on clashing words",
+        "stroop_tQ": "100 colours on squares",
+        "stroop_tbar": "mean answer time",
+        "stroop_t0": "time for seeing and pressing",
+        "stroop_dt": "length of a step"
+      }
+    }
+  }
+}

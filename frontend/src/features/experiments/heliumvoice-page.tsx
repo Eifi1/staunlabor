@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/heliumvoice";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeliumvoiceComputed, HeliumvoiceModel, HeliumvoiceTrick } from "./heliumvoice-sections";
 import { SpectrumView, TractView } from "./heliumvoice-views";
@@ -49,6 +50,7 @@ export function HeliumvoicePage() {
   return (
     <ExhibitFrame
       exhibit="heliumvoice"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.heliumvoice.at.voice")}</p>

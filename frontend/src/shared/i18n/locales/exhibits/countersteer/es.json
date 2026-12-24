@@ -1,0 +1,190 @@
+{
+  "experiments": {
+    "countersteer": {
+      "at": {
+        "ride": "Una moto rueda en línea recta y debe entrar en una curva a la derecha. Para ello tiene que inclinarse a la derecha; erguida, volcaría hacia fuera en la curva. Pero ¿qué la inclina? El suelo solo la toca en los neumáticos.",
+        "play": "Aquí empuja usted el manillar, a la izquierda o a la derecha, y mira qué hacen la inclinación y el manillar. Pruebe también el camino directo y fuerce el manillar enseguida hacia la curva. Es un modelo de cálculo, no una lección de conducción."
+      },
+      "view_scene": "La máquina vista desde atrás con su inclinación y, al lado, desde arriba con el ángulo del manillar y el empuje de las manos",
+      "view_chart": "Inclinación, ángulo del manillar y empuje de las manos durante los últimos segundos",
+      "view_aside": "Cuánto se desplazan a un lado las ruedas y el centro de masas tras un empujón a la izquierda",
+      "scene": {
+        "lean": "Inclinación",
+        "bars": "Manillar",
+        "hands": "Manos",
+        "right": "derecha",
+        "left": "izquierda",
+        "behind": "desde atrás",
+        "above": "desde arriba, ángulo × {{times}}"
+      },
+      "chart": {
+        "lean": "Inclinación hasta ±{{most}}°, arriba es la derecha",
+        "bars": "Manillar hasta ±{{most}}°, a trazos las manos, arriba es la derecha",
+        "caption": "Ocho segundos del recorrido. Tras un empujón a la izquierda, el manillar va primero a la izquierda. Luego gira a la derecha mientras las manos aún empujan a la izquierda."
+      },
+      "aside": {
+        "weight": "Centro de masas",
+        "wheels": "Ruedas",
+        "up": "cm junto a la línea antigua, sobre cero es la derecha",
+        "along": "segundos desde el inicio del empujón",
+        "caption": "Moto a 72 km/h, empujón a la izquierda con 12,7 N·m. Las ruedas se van 2,3 cm a la izquierda. El centro de masas no las sigue y se va a la derecha."
+      },
+      "play": {
+        "title": "Empujar el manillar",
+        "hint": "Empuje el manillar a la izquierda. Un empujón dura un segundo y medio; después las manos solo amortiguan. Un empujón al otro lado vuelve a enderezar la máquina. Si es demasiado fuerte, se inclina hacia el otro lado.",
+        "caption": "A la izquierda, desde atrás, con la inclinación verdadera; el punto es el centro de masas común de la máquina y el conductor. A la derecha, desde arriba: el ángulo del manillar está ampliado, si no, no se vería. El manillar dibujado se detiene a los 65°; la cifra de encima sigue valiendo. Las flechas son el empuje de las manos.",
+        "push_left": "A la izquierda",
+        "push_right": "A la derecha",
+        "upright": "Poner en vertical",
+        "machine": "Máquina",
+        "machines": {
+          "motorbike": "Moto",
+          "bicycle": "Bicicleta"
+        },
+        "force": "Girar enseguida a la derecha",
+        "push": "Empuje en el manillar",
+        "push_hint": "Con qué fuerza giran las manos el manillar, como par. Con los puños a medio metro de distancia, 12,7 N·m significa 25 N en cada puño. Empujar a la izquierda significa aquí: el puño derecho va hacia delante y el izquierdo hacia atrás. La marca: el empuje de la fuente.",
+        "speed": "Velocidad",
+        "speed_hint": "{{kmh}} km/h. La marca: la velocidad de la fuente.",
+        "status": {
+          "ready": "La máquina rueda erguida o casi erguida. Empuje el manillar a un lado.",
+          "pushed_left": "Las manos empujan el manillar a la izquierda.",
+          "pushed_right": "Las manos empujan el manillar a la derecha.",
+          "leans_right": "La máquina se inclina a la derecha; el manillar apunta a la izquierda o casi recto.",
+          "leans_left": "La máquina se inclina a la izquierda; el manillar apunta a la derecha o casi recto.",
+          "bend_right": "Curva a la derecha: inclinación y manillar apuntan a la derecha, el radio es de unos {{m}} m.",
+          "bend_left": "Curva a la izquierda: inclinación y manillar apuntan a la izquierda, el radio es de unos {{m}} m.",
+          "falling": "El manillar está fijo a la derecha. Las ruedas van a la derecha y la máquina vuelca a la izquierda.",
+          "fallen": "Al cabo de {{s}} s la máquina ha volcado 30° a la izquierda. Así no entra en la curva a la derecha. Aquí acaba el modelo.",
+          "limit": "30° de inclinación: el modelo no llega más allá. Un nuevo empujón empieza otra vez erguido."
+        }
+      },
+      "figures": {
+        "first": "Manillar: primero, hacia el empujón",
+        "back": "Manillar recto otra vez tras",
+        "aside": "Las ruedas se apartan",
+        "most": "Mayor inclinación, lado opuesto",
+        "past": "más de 30°",
+        "bend_lean": "Inclinación para {{m}} m de radio",
+        "bend_bars": "Manillar para {{m}} m de radio",
+        "hold": "Empuje que mantiene {{m}} m",
+        "fall": "Girado enseguida: 30° tras",
+        "spin": "Fuerzas giroscópicas, de la centrífuga"
+      },
+      "model": {
+        "intro": "Quien va en la curva siente la fuerza centrífuga, que tira hacia fuera. Para no volcar, la máquina tiene que inclinarse hacia dentro hasta que su peso la contrarreste.",
+        "bend": "La tangente de la inclinación es el cuadrado de la velocidad dividido por la aceleración de la gravedad por el radio de la curva. La masa y la altura no aparecen.",
+        "bend_numbers": "A 20 m/s, que son 72 km/h, y con 200 m de radio salen 11,5°. El modelo de esta página llega a 12,0°: cuenta las fuerzas giroscópicas de las ruedas y calcula con ángulos pequeños. Los neumáticos anchos piden algo más de inclinación; aquí faltan.",
+        "lean": "Tres cosas vuelcan la máquina. Cuando está inclinada, su peso tira de ella hacia abajo. Si el manillar apunta a la derecha, las ruedas se le van por debajo a la derecha y ella vuelca a la izquierda. Y ya el giro del manillar le da un golpe hacia el lado contrario. Un punto sobre una letra indica lo rápido que cambia; dos puntos, lo rápido que cambia eso.",
+        "lean_numbers": "A la derecha cuenta como positivo, a la izquierda como negativo. Mientras la máquina rueda erguida y el manillar está recto, las tres partes son cero: nada empieza por sí solo. Aquí empieza el manillar y, por los signos menos, solo un manillar a la izquierda vuelca la máquina a la derecha.",
+        "bars_intro": "No solo las manos giran el manillar:",
+        "bars": "Las manos empujan con T. Cuando la máquina vuelca, la fuerza giroscópica de la rueda delantera y el avance giran el manillar hacia ese mismo lado. Avance significa que el neumático toca el suelo un poco por detrás del eje de dirección. Ese mismo avance también endereza una rueda girada, y los brazos amortiguan.",
+        "course": "Un empujón a la izquierda con 12,7 N·m transcurre así: el manillar va solo 0,05° a la izquierda. A los 0,5 s está otra vez recto, aunque las manos siguen empujando a la izquierda, y gira a la derecha. A los 1,8 s la inclinación es máxima, 11,3° a la derecha, y la moto toma una curva a la derecha.",
+        "hold": "Para seguir en la curva de 200 m de radio, en el modelo las manos tienen que seguir empujando suavemente a la izquierda, con 1,0 N·m. Si las manos dejan de empujar y solo descansan en el manillar, amortiguándolo, la moto se endereza despacio: 10 s después del inicio del empujón quedan 5,8°.",
+        "spin": "¿Inclinan las ruedas la moto porque son giróscopos? H es el momento angular de una rueda. Si se divide la fuerza giroscópica por la centrífuga, la velocidad desaparece.",
+        "spin_numbers": "En la moto son el 3 %, en la bicicleta el 0,5 %. Los giróscopos aportan, pues, poco a la inclinación. Pero ayudan a devolver el manillar.",
+        "selfsteer": "Aunque nadie la dirija, el manillar de una bicicleta gira hacia el lado al que vuelca. Cuándo se recupera así:"
+      },
+      "computed": {
+        "system": "Las dos ecuaciones avanzan en pasos de una milésima de segundo, con el método de Runge y Kutta. El empuje de las manos sube durante medio segundo, se mantiene otro medio y baja en otro medio.",
+        "path": "El manillar gira el rumbo, y el rumbo lleva la rueda trasera a un lado. De ahí se sigue por dónde van las ruedas bajo el centro de masas y dónde está el propio centro de masas.",
+        "source": "Las ecuaciones y los números son de J. Fajans (Universidad de California en Berkeley, 2000). Su moto es una Harley-Davidson, de 300 kg con el conductor. Sus valores los dedujo de datos técnicos, imágenes y conversaciones con vendedores. Para la curva de 200 m de radio dibuja una inclinación de 12°, tanta como aquí.",
+        "left_out": "Se deja fuera el golpe de cadera, que también lleva una máquina a la curva. Faltan la anchura de los neumáticos y su deslizamiento, la elasticidad del cuadro y la resistencia del aire. Las ecuaciones valen para ángulos pequeños, por eso cada recorrido acaba a los 30°. Y aquí nadie mira la carretera ni corrige, como hace una persona todo el tiempo."
+      },
+      "sweet": {
+        "trick": "Para que la moto vuelque a la derecha, su centro de masas tiene que quedar a la derecha de las ruedas. El centro de masas apenas se puede empujar hacia allí, pero las ruedas sí: se sacan de debajo de él, hacia la izquierda. El resto lo hace el peso. La moto vuelca a la derecha, el manillar gira detrás y del vuelco sale una curva.",
+        "numbers": "No hace falta mucho. Con los empujes de la fuente, 12,7 y 0,44 N·m, en el modelo son 2,3 cm en la moto a 20 m/s, 5,8 cm en la bicicleta a 7 m/s, que después se inclina 11,2°. También en los ejemplos del propio Fajans son menos de 6 cm. La mayoría de los ciclistas lo hace, escribe, sin darse cuenta.",
+        "direct": "¿Y el camino directo? Para 200 m de radio el manillar solo tiene que apuntar 0,44° a la derecha. Si se fuerza enseguida hasta ahí, en el modelo la moto ha volcado 30° a la izquierda al cabo de 0,47 s."
+      },
+      "symbols": {
+        "phi": "inclinación, positiva a la derecha",
+        "v": "velocidad",
+        "g": "aceleración de la gravedad",
+        "rho": "radio de la curva",
+        "I": "momento de inercia de la máquina al inclinarse",
+        "h": "altura del centro de masas",
+        "M": "masa con conductor",
+        "delta": "ángulo del manillar, positivo a la derecha",
+        "L": "distancia entre las dos ruedas en el suelo",
+        "b": "cuánto está el centro de masas por delante de la rueda trasera",
+        "H": "momento angular de una rueda",
+        "Is": "momento de inercia del manillar y la rueda delantera al girar la dirección",
+        "T": "par de las manos en el manillar",
+        "Delta": "avance",
+        "Gamma": "amortiguación de los brazos",
+        "I0": "momento de inercia de una rueda en torno a su eje",
+        "r": "radio de una rueda",
+        "psi": "rumbo, girado respecto al antiguo",
+        "y": "rueda trasera: distancia a la línea antigua",
+        "yW": "ruedas bajo el centro de masas: distancia a la línea antigua",
+        "yS": "centro de masas: distancia a la línea antigua"
+      }
+    },
+    "checks": {
+      "cases": {
+        "countersteer": {
+          "spin_motorbike": {
+            "title": "Moto: los giróscopos son el 3 %",
+            "setting": "Moto, 20 m/s, empujón a la izquierda.",
+            "reads": "Fajans, ecuación 4: dos veces la masa de la rueda por su radio, dividido por la masa total por la altura del centro de masas, 0,029.",
+            "why": "Comprueba la parte de las fuerzas giroscópicas: 0,0295 frente a 0,029. La fuente redondea la masa de la rueda a 9,0 kg; de su momento de inercia salen 9,16 kg."
+          },
+          "spin_bicycle": {
+            "title": "Bicicleta: medio por ciento",
+            "setting": "Bicicleta, 7 m/s, empujón a la izquierda.",
+            "reads": "Fajans, ecuación 4, con una masa de rueda de 0,87 kg: 0,0046.",
+            "why": "Comprueba la misma parte en la bicicleta: 0,00461 frente a 0,00459. También aquí la masa de la rueda está redondeada."
+          },
+          "lean": {
+            "title": "La inclinación para 200 m de radio",
+            "setting": "Moto, 20 m/s, empujón a la izquierda.",
+            "reads": "Wikipedia, «Bicycle and motorcycle dynamics»: la inclinación es el arco tangente de v²/(gr), aquí 11,5°.",
+            "why": "Comprueba la inclinación con la que el modelo está en equilibrio: 12,0°. Es un 4,4 % más, porque la fórmula omite las fuerzas giroscópicas y el modelo supone ángulos pequeños."
+          },
+          "bars": {
+            "title": "Un manillar que apenas gira",
+            "setting": "Moto, 20 m/s, empujón a la izquierda.",
+            "reads": "Wikipedia, el mismo artículo: con ángulos pequeños, el radio es la distancia entre ruedas dividida por el ángulo del manillar.",
+            "why": "Comprueba el ángulo del manillar en la curva: 1,54 m entre 200 m son 0,44°."
+          },
+          "forced": {
+            "title": "Enseguida a la derecha: 30° en 0,47 s",
+            "setting": "Moto, 20 m/s, manillar enseguida y fijo a la derecha.",
+            "reads": "Fajans: a quien gira hacia la curva sin inclinarse antes, la fuerza centrífuga lo tira de lado. Su ecuación 3 nombra las partes.",
+            "why": "Comprueba los pasos del ordenador en un recorrido que también se resuelve a mano.",
+            "step": "Con el manillar fijo solo queda la ecuación de la inclinación. Su solución se compone de un coseno y un seno hiperbólicos; el tiempo hasta los 30° sale por bisección."
+          },
+          "hold": {
+            "title": "La mano que empuja contra la curva",
+            "setting": "Moto, 20 m/s, empujón a la izquierda.",
+            "reads": "Fajans sobre su ejemplo con una bicicleta: hasta el final de la curva nunca se empuja el manillar hacia ella. En moto, escribe, ocurre algo parecido.",
+            "why": "Comprueba el tamaño y el sentido del empuje que mantiene la curva: 1,04 N·m, a la izquierda en una curva a la derecha.",
+            "step": "En equilibrio ya nada cambia. Si se pone la inclinación de la ecuación 3 en la ecuación 1, las dos partes del avance casi se anulan; queda el resto que aportan las fuerzas giroscópicas."
+          }
+        }
+      },
+      "symbols": {
+        "countersteer_m": "masa de una rueda, referida a su borde",
+        "countersteer_r": "radio de una rueda",
+        "countersteer_M": "masa con conductor",
+        "countersteer_h": "altura del centro de masas",
+        "countersteer_phi": "inclinación",
+        "countersteer_v": "velocidad",
+        "countersteer_g": "aceleración de la gravedad",
+        "countersteer_rho": "radio de la curva",
+        "countersteer_delta": "ángulo del manillar",
+        "countersteer_L": "distancia entre las dos ruedas en el suelo",
+        "countersteer_t": "tiempo desde que se giró el manillar",
+        "countersteer_A": "lo que vuelca el ángulo del manillar, por radián",
+        "countersteer_B": "lo que vuelca el giro del manillar",
+        "countersteer_G": "lo que vuelca el peso, por radián de inclinación",
+        "countersteer_I": "momento de inercia al inclinarse",
+        "countersteer_T": "empuje de las manos",
+        "countersteer_I0": "momento de inercia de una rueda en torno a su eje",
+        "countersteer_b": "cuánto está el centro de masas por delante de la rueda trasera",
+        "countersteer_Delta": "avance",
+        "countersteer_k": "con qué rapidez crece la inclinación"
+      }
+    }
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "igloo": {
+      "at": {
+        "house": "Les Inuits de l’Arctique central canadien construisaient pour l’hiver des maisons de neige : des blocs de neige dure, tassée par le vent, posés en coupole. On les chauffait avec une lampe qui brûlait de la graisse de phoque. Comment peut-il faire chaud dans une maison de neige sans qu’elle fonde ?",
+        "page": "Voici une telle maison, coupée en deux ; dehors, il fait −40 °C. Vous choisissez qui s’y trouve, avec quelle force brûle la lampe et quelle est l’épaisseur du mur."
+      },
+      "view_scene": "Une maison de neige coupée en deux : des personnes et une lampe sous la coupole, un mur de neige plus froid vers l’extérieur, à droite l’entrée creusée",
+      "view_chart": "Température de la pièce et de la face intérieure du mur, selon l’épaisseur du mur",
+      "play": {
+        "title": "Chauffer la maison de neige",
+        "hint": "Éteignez d’abord la lampe. Allumez ensuite le grand feu et regardez fondre le mur. Essayez aussi un mur très épais : fait-il plus chaud dedans ?",
+        "lamp_off": "Lampe éteinte",
+        "big_fire": "Grand feu",
+        "lamp": "Chaleur de la lampe",
+        "lamp_hint": "600 W correspondent à 1,3 kg de graisse de phoque par jour. Le grand feu donne 1500 W.",
+        "people": "Personnes dans la maison",
+        "wall": "Épaisseur du mur",
+        "outside": "Air dehors",
+        "density": "Densité de la neige",
+        "density_hint": "Plus la neige est dense, moins elle contient d’air. Sont marquées la neige dure tassée par le vent, 400 kg/m³, et la glace massive, 917 kg/m³.",
+        "floor": "Diamètre intérieur",
+        "caption": "Coupe de la maison. Le bleu est au-dessous de zéro degré, l’orange au-dessus ; plus la teinte est forte, plus on en est loin. Le pointillé montre où commençait le mur avant de fondre. L’entrée est plus basse que le sol, et il y a une aération en haut ; les deux sont seulement dessinées, pas calculées.",
+        "heat_tile": "Chaleur des personnes et de la lampe",
+        "heat_note": "la lampe brûle {{fat}} kg de graisse de phoque par jour",
+        "loss_tile": "Perte à travers le mur",
+        "loss_note": "pour chaque degré d’écart",
+        "holds_tile": "Mur le plus épais qui tient",
+        "holds_note": "un mur plus épais fond à l’intérieur",
+        "holds_all": "Avec cette chaleur, tout mur reste gelé",
+        "melt_tile": "Fond en un jour",
+        "melt_note": "au rythme de cet instant",
+        "status": {
+          "nobody": "Personne ne chauffe : dans ce modèle, il fait aussi froid dedans que dehors.",
+          "cold": "Dedans, il fait {{air}} °C. C’est {{warmer}} degrés de plus que dehors, mais il gèle encore. Le mur reste gelé.",
+          "warm": "Dedans, il fait {{air}} °C, {{warmer}} degrés de plus que dehors. Le mur reste gelé.",
+          "melting": "Le mur fond : sa face intérieure est à 0 °C, la pièce à {{air}} °C. Avec ce chauffage, elle ne deviendra pas plus chaude.",
+          "settled": "Il reste {{left}} cm du mur. Il sort maintenant autant de chaleur qu’il en entre, et dans le modèle presque plus rien ne fond."
+        }
+      },
+      "scene": {
+        "outside": "dehors {{value}} °C",
+        "wall": "mur, dedans {{value}} °C",
+        "left": "Mur {{value}} cm",
+        "day": "jour {{value}}"
+      },
+      "chart": {
+        "air": "Air de la pièce",
+        "wall": "Face intérieure du mur",
+        "across": "épaisseur du mur en cm",
+        "caption": "La température atteinte avec votre chauffage derrière des murs d’épaisseurs différentes. Les points sont votre maison. À droite de la ligne pointillée, le mur fond : sa face intérieure reste à 0 °C, et la pièce ne se réchauffe plus non plus."
+      },
+      "sweet": {
+        "trick": "L’astuce : la neige ne peut pas dépasser 0 °C. Un mur plus épais n’aide donc que jusqu’à ce que sa face intérieure atteigne cette limite. Ensuite, toute la chaleur en trop sert à fondre la neige et non à chauffer la pièce.",
+        "numbers": "En chiffres, par −40 °C dehors, avec deux personnes et une lampe de 600 W : derrière 10 cm de neige, il fait −6,1 °C dans le modèle, derrière 15 cm 4,5 °C. Derrière 20 cm, il fait 8,2 °C, et derrière 60 cm, toujours 8,2 °C.",
+        "stop": "Et pourquoi la maison ne fond-elle pas entièrement ? Un mur plus mince laisse sortir plus de chaleur. Avec le grand feu, le mur de 15 cm passe dans le modèle à 7,4 cm en une semaine. Alors tout ce que donnent les personnes et la lampe s’échappe, et la fonte s’arrête."
+      },
+      "model": {
+        "air": "La neige ne produit pas de chaleur. Elle la laisse seulement sortir lentement. La neige dure tassée par le vent, à 400 kg/m³, contient 56 % d’air, et les grains de glace le tiennent en place. L’air immobile conduit mal la chaleur.",
+        "conductivity": "La façon dont la neige conduit la chaleur, selon sa densité. La formule est ajustée à 488 mesures ; certains échantillons s’en écartent de 0,1. Pour 400 kg/m³, elle donne 0,25, pour la glace environ huit fois plus. Une maison identique en glace massive perdrait trois fois plus de chaleur : par −40 °C dehors, il y ferait environ −25 °C.",
+        "balance": "La maison se réchauffe jusqu’à ce qu’il sorte par le mur autant de chaleur qu’en donnent les personnes et la lampe.",
+        "flow": "Le flux de chaleur est l’écart de température divisé par tout ce qui le freine : l’air contre le mur à l’intérieur, la neige et l’air contre le mur à l’extérieur. C’est la neige qui freine le plus.",
+        "people": "Une personne donne ici 145 W, ce que dépense quelqu’un qui vit avec 3000 kcal par jour. Deux personnes seules ne chauffent la maison que de 14,5 degrés de plus que dehors : par −40 °C, il reste environ −25 °C. Dans le modèle, il faut la lampe pour dépasser zéro. Lors d’un essai avec deux maisons de neige à Resolute, dans le nord du Canada, les chercheurs ont estimé la part d’une personne à 8 à 14 % de la chaleur nécessaire.",
+        "melting": "S’il entre plus de chaleur qu’il n’en sort avec la face intérieure à 0 °C, celle-ci reste à 0 °C et le reste fait fondre de la neige.",
+        "most": "Voici la température que la pièce atteint alors au plus. L’épaisseur du mur n’apparaît plus dans la formule.",
+        "glaze": "En réalité, l’eau ne s’égoutte pas simplement. Elle pénètre dans la neige et y gèle en glace. Le mur en devient plus solide, mais il isole moins bien. C’est aussi pourquoi l’on suspendait des peaux : entre la peau et le mur, il fait plus froid. D’après les récits, la pièce passait ainsi de 1 à 3 °C à 10 à 20 °C.",
+        "entrance": "L’air chaud monte, l’air froid descend. C’est pourquoi l’entrée est plus basse que le sol et que l’on dort sur une plateforme surélevée. Le modèle ne connaît qu’une seule température de la pièce. On a mesuré de grands écarts : 54 degrés entre l’entrée et le toit dans la première maison du tableau.",
+        "vent": "Une flamme a besoin d’air frais et peut dégager du monoxyde de carbone, un gaz toxique. Le manuel de terrain du programme antarctique des États-Unis demande donc une aération du diamètre d’une balle de tennis dans le plafond avant d’allumer un réchaud dans un abri de neige. En 1959, des chercheurs ont qualifié de sérieux le danger d’intoxication dans les maisons de neige mal aérées, surtout quand les murs sont glacés à l’intérieur. Les maisons de Resolute avaient un trou de 8 cm.",
+        "thermos": "Mieux encore que l’air, presque rien ne retient la chaleur :",
+        "cellar": "Le sol aussi garde longtemps la chaleur :"
+      },
+      "measured": {
+        "caption": "Mesuré dans quatre maisons de neige habitées, publié en 1928 et en 1944. Un tiret signifie : non mesuré.",
+        "house": "Maison",
+        "outside": "dehors",
+        "door": "entrée",
+        "platform": "plateforme",
+        "middle": "milieu",
+        "roof": "sous le toit",
+        "stefansson": "chauffée",
+        "bare": "sans peaux",
+        "rooms": "plusieurs pièces, quatre lampes",
+        "skins": "petite, avec peaux, deux lampes"
+      },
+      "computed": {
+        "shell": "Ce que freine la neige. La maison est calculée comme une demi-sphère, et son mur s’agrandit vers l’extérieur. Chaque centimètre de plus apporte donc un peu moins que le précédent.",
+        "films": "L’air contre le mur freine aussi un peu. Les valeurs sont celles de murs de bâtiments ordinaires : 0,13 m²·K/W à l’intérieur et 0,04 m²·K/W à l’extérieur, divisées par la surface.",
+        "melt": "La vitesse à laquelle le mur s’amincit. Ce qui est en trop fait fondre de la neige, et il faut 334 kJ pour en fondre 1 kg. Plus le mur approche de l’épaisseur qui tient, plus cela ralentit, comme une tasse de thé qui refroidit. On suppose que l’eau disparaît et que la pièce garde sa taille.",
+        "real": "Comparé à la réalité : les mesures de Resolute donnent pour la plus petite maison environ 30 W pour chaque degré d’écart, le modèle arrive à 23 W. Les vraies maisons de neige ont donc besoin de plus de chauffage qu’indiqué ici, celle-ci d’environ un tiers de plus. Avec une telle perte en plus, la pièce du début resterait elle aussi sous zéro.",
+        "left_out": "Sont laissés de côté l’aération, la porte et les joints mal fermés, le vent et les couches d’air. Le sol manque aussi : il gardait une maison de neige vide à Resolute 5 degrés plus chaude que l’air dehors. Et le modèle ne sait pas si un mur aussi mince tient encore debout.",
+        "myth": "On lit souvent que la chaleur du corps suffit à chauffer un igloo jusqu’à 16 °C, par −45 °C dehors. Ce chiffre vient d’un travail d’étudiants de 2003. Mais il y faisait −12 °C dehors, et la peau d’une personne nue était maintenue à 37 °C."
+      },
+      "symbols": {
+        "k": "conductivité thermique de la neige",
+        "rho": "densité de la neige",
+        "Q": "chaleur des personnes et de la lampe par seconde",
+        "Ti": "température de l’air de la pièce",
+        "Ta": "température de l’air dehors",
+        "Ria": "résistance de l’air contre le mur, dedans et dehors",
+        "Ri": "résistance de l’air contre le mur, dedans",
+        "Rs": "résistance de la neige",
+        "Tmax": "température la plus haute de la pièce quand le mur fond",
+        "r1": "rayon intérieur",
+        "r2": "rayon extérieur",
+        "d": "épaisseur du mur",
+        "t": "temps",
+        "Q0": "chaleur qui traverse le mur quand sa face intérieure est à 0 °C",
+        "rho_kg": "densité de la neige",
+        "L": "chaleur nécessaire pour fondre la glace",
+        "A": "surface intérieure du mur"
+      }
+    },
+    "checks": {
+      "cases": {
+        "igloo": {
+          "snow": {
+            "title": "La neige tassée conduit 0,25 W/(m·K)",
+            "setting": "Neige de 400 kg/m³.",
+            "reads": "La formule tirée de 488 mesures donne la conductivité thermique à partir de la densité.",
+            "why": "Vérifie comment le mur isole. Toutes les températures de la page en dépendent.",
+            "step": "0,138 − 1,01 · 0,4 + 3,233 · 0,16 = 0,2513."
+          },
+          "ice": {
+            "title": "Glace massive : 2,2 W/(m·K)",
+            "setting": "Un mur de glace, 917 kg/m³.",
+            "reads": "Les auteurs de la formule donnent environ 2,2 W/(m·K) pour la glace et écrivent que la formule s’en approche.",
+            "why": "Vérifie le bout du curseur. La formule est faite pour la neige et donne 1,93 pour la glace, soit 12 % de moins."
+          },
+          "resolute": {
+            "title": "La maison de Resolute : 30 W pour chaque degré",
+            "setting": "3,05 m de diamètre, 14,7 cm de neige de 416 kg/m³, −30 °C dehors.",
+            "reads": "Les mesures de Resolute ont donné 2,24 W par mètre carré de mur et par degré d’écart ; la plus petite maison avait 13,41 m² de mur.",
+            "why": "Vérifie le modèle sur une vraie maison. Il perd moins que la vraie, car il ne connaît ni joints ni neige humide, et la conductivité d’une neige de même densité varie beaucoup. De plus, des peaux pendaient devant le mur de cette maison une partie du temps.",
+            "step": "2,24 · 13,41 = 30,0 W pour chaque degré."
+          },
+          "alone": {
+            "title": "Deux personnes seules : 14,5 degrés de plus",
+            "setting": "Pas de lampe, 15 cm de neige, 3 m de diamètre, −40 °C dehors.",
+            "reads": "Une personne dépense 3000 kcal par jour. Les sources disent aussi combien la neige et l’air contre un mur freinent la chaleur.",
+            "why": "Vérifie tout le calcul, de la chaleur à la température de la pièce.",
+            "step": "Deux personnes donnent 291 W. La neige freine de 38,4 millièmes de K/W, l’air intérieur de 9,2 et l’air extérieur de 2,3, ensemble 49,9. 291 · 0,0499 = 14,5 degrés."
+          },
+          "most": {
+            "title": "Au plus 16,5 °C derrière un mur qui fond",
+            "setting": "Deux personnes, le grand feu de 1500 W, 40 cm de neige.",
+            "reads": "Pour l’air contre la face intérieure d’un mur, on compte 0,13 m²·K/W.",
+            "why": "Vérifie la limite supérieure : elle ne dépend que de la chaleur et de la surface, pas de l’épaisseur.",
+            "step": "Les personnes et le feu donnent 1791 W, le mur a 14,14 m² à l’intérieur. 0,13 · 1791 / 14,14 = 16,5 °C au-dessus du mur, qui est à 0 °C."
+          },
+          "holds": {
+            "title": "Le mur le plus épais qui tient : 16,8 cm",
+            "setting": "Deux personnes, une lampe de 600 W, −40 °C dehors.",
+            "reads": "Les mêmes sources que pour les deux personnes seules.",
+            "why": "Vérifie où la fonte s’arrête. La page cherche l’épaisseur pas à pas, ici l’équation est résolue.",
+            "step": "Avec 0 °C à l’intérieur, 891 W doivent sortir par 40 degrés d’écart. La neige et l’air extérieur ne peuvent donc freiner ensemble que de 44,9 millièmes de K/W. C’est ce que fait un mur de 16,8 cm."
+          }
+        }
+      },
+      "symbols": {
+        "igloo_k": "conductivité thermique",
+        "igloo_rho": "densité de la neige",
+        "igloo_G": "chaleur perdue pour chaque degré d’écart",
+        "igloo_q": "chaleur perdue par mètre carré et par degré",
+        "igloo_A": "surface intérieure du mur",
+        "igloo_DT": "combien il fait plus chaud dedans",
+        "igloo_Q": "chaleur des personnes et de la lampe",
+        "igloo_Ri": "résistance de l’air dedans",
+        "igloo_Rs": "résistance de la neige",
+        "igloo_Ra": "résistance de l’air dehors",
+        "igloo_T": "température de la pièce",
+        "igloo_d": "épaisseur du mur",
+        "igloo_Ta": "température dehors"
+      }
+    }
+  }
+}

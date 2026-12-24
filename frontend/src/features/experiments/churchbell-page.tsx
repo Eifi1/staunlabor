@@ -11,6 +11,7 @@ import { settingNumber, useCheckSetting } from "./check-setting";
 import { ChurchbellComputed, ChurchbellModel, ChurchbellTrick } from "./churchbell-sections";
 import { useBell } from "./churchbell-sound";
 import { NoteChart, SceneView } from "./churchbell-views";
+import { CHECKS } from "./checks/churchbell";
 import { ExhibitFrame } from "./exhibit-frame";
 import { startsRunning, useRunning } from "./play";
 import { SoundSwitch } from "./play-controls";
@@ -50,6 +51,7 @@ export function ChurchbellPage() {
   return (
     <ExhibitFrame
       exhibit="churchbell"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.churchbell.at.bell")}</p>

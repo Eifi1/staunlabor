@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "scale": {
+      "at": {
+        "hang": "A chain hangs from a holder over a scale, its lower end just touching the pan. The scale reads naught, for the holder carries the whole chain.",
+        "fall": "The holder lets go. The chain falls in on itself and piles up on the pan; the reading climbs until the last link lands, then drops back to the chain's weight.",
+        "question": "Let the chain fall, in slow motion if you like: how much does the scale read, against what already lies on it? And does the top fall as fast as the ball let go with it?"
+      },
+      "view_scene": "The chain over the scale with its pile, a ball and the display, beside it the reading over time",
+      "view_trick": "The reading split into the pile's weight and the braking of the arriving links, over the share of the chain on the pan",
+      "scene": {
+        "ball": "Ball"
+      },
+      "chart": {
+        "axis_t": "Time (s)",
+        "axis_w": "Chain weights",
+        "reading": "Reading",
+        "three": "3 × pile",
+        "pile": "Pile",
+        "beyond": "up to {{n}} times"
+      },
+      "trick": {
+        "axis_x": "Share of the chain on the pan",
+        "axis_w": "Chain weights",
+        "pile": "Weight of the pile",
+        "push": "Braking",
+        "three": "3 × pile",
+        "caption": "What the scale reads, in weights of the whole chain, over the share of the chain already on the pan: below the weight of the pile, above it the push that stops the arriving links; dotted three times the pile. For the ideal chain the push is exactly twice the pile."
+      },
+      "play": {
+        "title": "Let go",
+        "hint": "Let the chain fall, best in slow motion. Any change hangs the chain up again.",
+        "length": "Length of the chain",
+        "length_hint": "From the holder to the pan. A longer chain falls for longer, and the reading stays at three times what lies there. The marks: 1 m and Hamm and Géminard's 1.898 m.",
+        "mass": "Mass of the chain",
+        "mass_hint": "It changes the grams, not the ratio: 100 g read 300 g at the end. The marks: 100 g and Hamm and Géminard's 29.6 g.",
+        "chain": "Chain",
+        "ideal": "ideal",
+        "ball": "Ball chain",
+        "caption": "On the left the chain on its holder over the pan, its pile on the pan, a ball let go with the chain's top, and the scale's display in grams. On the right the reading in weights of the whole chain over time, the pile dashed, three times the pile dotted.",
+        "fall_tile": "Last link after",
+        "early_tile": "Before the ball",
+        "end_tile": "Reading at the last link",
+        "weights_tile": "In chain weights",
+        "speed_tile": "Speed of the last link",
+        "half_tile": "Half landed: reading over pile",
+        "rest_tile": "Afterwards",
+        "status": {
+          "ready": "Ready: {{length}} m of chain, {{mass}} g; its foot touches the pan, the scale reads 0 g.",
+          "falling": "{{pile}} g lie on the pan, the scale reads {{reading}} g: {{ratio}} times as much.",
+          "landed": "The last link has landed: the scale read {{end}} g and now stands at {{rest}} g, the chain's weight."
+        }
+      },
+      "model": {
+        "intro": "First the ideal chain, as the textbooks have it: perfectly flexible, unstretchable, μ kilograms a metre. Then a real chain, as Hamm and Géminard (2010) measured it.",
+        "free": "The hanging part falls freely: once its top has fallen x, the whole hanging chain moves at v, and x of chain lies on the pan.",
+        "push": "In a time Δt a piece μ·v·Δt arrives at the speed v and stays. The pan takes its momentum μ·v·Δt·v and must push with f = μ·v² for it, on top of the pile's weight.",
+        "three": "Together the scale reads W, the pile's weight and the push (Hamm and Géminard, eqs. 1 and 2). Since v² = 2·g·x, the push is exactly twice the pile and W three times it, at every moment. The last link lands after T with W = 3·M·g; then the reading drops to M·g.",
+        "three_numbers": "For this page's chain, 1 m and 100 g: after 0.226 s, half the fall's time, 25 g lie on the pan and the scale reads 75 g. The last link lands after 0.452 s at 4.43 m/s; the scale reads 300 g, then drops to 100 g.",
+        "real": "A real chain cannot bend as sharply as it likes. On the pan it curls up, and that curl pulls on the hanging part: Hamm and Géminard saw their ball chain fall faster than a steel ball let go with it.",
+        "curl": "Of the push μ·ẏ² that stops the links the pan gives only the share γ; the rest the curl gives as a pull Γ on the hanging part (eq. 11), speeding it beyond g (eq. 5). y is what still hangs; γ = 1 is the ideal chain.",
+        "reading": "The scale reads the pile's weight and the share γ of the push (eq. 7).",
+        "ball_numbers": "For their ball chain, 1.898 m and 29.6 g with links of 4.46 mm, they found γ = 0.83. It lands after 0.585 s, 37.1 ms before the ball (measured: 38 ms); the ball is then still 21.9 cm above the pan, 11.6 % of the chain (measured: 12 %).",
+        "ball_reading": "The reading starts at 2.66 times the pile, is at 2.90 times when half has landed, and passes three times once 60.5 % lies on the pan. The 5.5 chain weights Hamm and Géminard measured at most the model reaches 3.5 ms before the last link, 4.0 cm above the pan; at the last link itself it gives 14.8 m/s and 12.7 times, finer than anyone has measured.",
+        "bound": "The chain cannot push, so γ ≤ 1. Nor can it gain energy as it falls: its energy E changes by (γ − ½)·μ·ẏ³ (eq. 13), so γ ≥ ½.",
+        "bound_numbers": "At γ = ½ the energy would be kept, and the last link would land after only 0.847 of the fall's time T. The page does not offer that bound: all the energy would go into the last links."
+      },
+      "symbols": {
+        "v": "speed of the hanging chain, downwards",
+        "g": "gravitational acceleration",
+        "x": "how far the top has fallen; that much chain lies on the pan",
+        "f": "the pan's push that stops the arriving links",
+        "mu": "mass of the chain per metre",
+        "dt": "a short time",
+        "M": "mass of the chain",
+        "L": "length of the chain",
+        "W": "the scale's reading, as a force",
+        "T": "fall time of the ideal chain, a ball's",
+        "Gamma": "the curl's pull on the hanging part",
+        "gamma": "share of the push the pan gives",
+        "y": "length still hanging",
+        "ydot": "speed and acceleration of the top, counted upwards",
+        "E": "energy of the chain",
+        "ell": "a link's length, over which the curl's pull fades at last",
+        "a": "exponent, 2·(1 − γ)",
+        "t": "time from the release until y still hangs"
+      },
+      "computed": {
+        "system": "The whole model is one second-order equation for what still hangs, y. At the top the pull is naught, and at the curl it vanishes too once hardly more than a link is left above it (Pantaleone 2019); the page lets it fade over one link ℓ, in the form Pantaleone derives for a chain of rods (derived).",
+        "equation": "Taken with y as the variable, the equation is linear in ẏ², a linear first-order equation, and its solution is closed: Hamm and Géminard's chain, ℓ longer, stopped when its top is ℓ above the pan. At the last link the pull is naught, and the pan stops it alone.",
+        "time": "The time follows from the speed as an integral.",
+        "solved": "The page sums the integral by Simpson's rule on two pieces of 128 strips each: from the top in a variable that smooths the start's square root, below in one that smooths the spike at the pan. The height at a moment it finds by halving. For the ideal chain all is closed, y = L − g·t²/2. Without the fade the ball chain would land after 0.9397 of the fall's time, 37.5 ms early (Pantaleone's closed form).",
+        "left_out": "Left out: the links one by one (the pan feels a hail of blows; Hamm and Géminard damped it with cotton wool); the pile's shape and height; the curl's own momentum; the scale's spring and inertia, which make a kitchen scale smooth; the air; the chain's stretch before it is let go; the delay before the curl pulls (Corbin and colleagues); a chain dropped from a height."
+      },
+      "sweet": {
+        "trick": "The scale does not only carry, it brakes. Each link arrives at the speed it gained in free fall, v² = 2·g·x, and stays on the pan. Every second μ·v kilograms arrive, each at the speed v: that is the push μ·v² = 2·μ·g·x, exactly twice the weight already lying there. Pile and push together: three times the pile.",
+        "numbers": "This page's chain: half landed, 25 g on the pan and 50 g of push, 75 g together; at the end 100 g and 200 g, 300 g together. Hamm and Géminard's ball chain falls faster, and towards the end its push grows beyond twice."
+      }
+    },
+    "checks": {
+      "cases": {
+        "scale": {
+          "three_times": {
+            "title": "Half fallen: three times the pile, 0.7355 N",
+            "setting": "This page's ideal chain, 1 m and 100 g, after half its fall's time, 0.2258 s.",
+            "reads": "Hamm and Géminard: the scale reads the weight of the deposited part and the push that stops the arriving links, W = μ·g·x + μ·v²; in free fall x = g·t²/2 and v = g·t, so W = 3/2·μ·g²·t² = 3·w(t), at each instant three times the weight of what already lies on the pan.",
+            "why": "Checks the reading the page shows at that moment against 3/2·μ·g²·t² by hand: 0.7355 N, 75 g for the 25 g on the pan."
+          },
+          "last_link": {
+            "title": "The last link: 3·M·g, 88.8 g",
+            "setting": "Hamm and Géminard's chain, 1.898 m and 29.6 g, as an ideal chain.",
+            "reads": "Hamm and Géminard: after T = √(2L/g) the last link touches the pan, the reading reaches 3·M·g and then drops at once to M·g. A demonstration at Wesleyan University: as the end of the chain hits the scale, it shows three times the force of the stationary chain.",
+            "why": "Checks the reading the page shows at the last link against 3·M·g by hand: 0.8708 N, 88.8 g for 29.6 g of chain."
+          },
+          "ball_time": {
+            "title": "Their ball chain: 0.940 of the fall's time",
+            "setting": "Hamm and Géminard's ball chain: 1.898 m, 29.6 g, links of 4.46 mm, γ = 0.83.",
+            "reads": "Hamm and Géminard: ÿ = −g + (γ − 1)·ẏ²/y; with γ = 0.83 the fall takes τ ≈ 0.94 of the free fall's time, 36 ms less. Pantaleone gives that time in closed form (his eq. 9, with α = 1 − γ): 0.93973.",
+            "why": "Checks the page's fall time against Pantaleone's formula by hand: 0.94042 against 0.93973, 0.07 % off. Half a percent is allowed, Hamm and Géminard's two digits; the page lets the pull fade over the last link, eq. 9 does not."
+          },
+          "measured_early": {
+            "title": "Measured: 38 ms before the ball",
+            "setting": "Hamm and Géminard's ball chain, as before.",
+            "reads": "Hamm and Géminard: whatever the bottom, the free end fell faster than expected, by about 38 ms, 12 % of the chain's length. Their force sensor resolves about 2 ms.",
+            "why": "Checks how much earlier the page's ball chain lands than the ball against the measurement: 37.1 ms against 38 ms, 2.4 % off; 5.3 % allowed, the sensor's 2 ms."
+          },
+          "momentum": {
+            "title": "Newton for the whole chain: 0.6160 N after 0.5 s",
+            "setting": "Hamm and Géminard's ball chain, 0.5 s after the release.",
+            "reads": "Hamm and Géminard: the momentum μ·y·ẏ of the falling part changes by its weight and the force at the curl, d/dt(μ·y·ẏ) = −μ·y·g + f; pan and curl together stop the arriving links with μ·ẏ². Pantaleone: the tension at the free end is always naught, and it vanishes once hardly more chain than a sphere is above the pivot.",
+            "why": "Checks the page's reading against Newton's second law for the whole chain: the hanging part stepped by Runge–Kutta every 10 µs with ÿ = −g − (1 − γ)·ẏ²/(y + ℓ); after 0.5 s 0.601 m still hangs at 5.68 m/s, and M·g + μ·(ẏ² + y·ÿ) = 0.6160 N, 2.12 chain weights. Derived: the fade over one link is the page's assumption.",
+            "step": "No source lets the pull fade over the last link. Pantaleone says that it vanishes at the free end, and gives for a chain of rods the form F = α·λ·V²/(1 + γ′·m/M) with m/M = s/z; with a link ℓ for s this becomes Γ = (1 − γ)·μ·ẏ²·y/(y + ℓ), and put into Hamm and Géminard's eq. 3, ÿ = −g − (1 − γ)·ẏ²/(y + ℓ)."
+          }
+        }
+      },
+      "symbols": {
+        "scale_W": "the scale's reading, as a force",
+        "scale_mu": "mass of the chain per metre",
+        "scale_x": "chain on the pan",
+        "scale_v": "speed of the hanging chain",
+        "scale_t": "time since the release",
+        "scale_w": "weight of the chain on the pan",
+        "scale_T": "free fall's time over the chain's length",
+        "scale_L": "length of the chain",
+        "scale_M": "mass of the chain",
+        "scale_tf": "time until the last link lands",
+        "scale_alpha": "share of the push the curl gives as a pull",
+        "scale_gamma": "share of the push the pan gives",
+        "scale_gammafn": "gamma function",
+        "scale_dt": "how much earlier the last link lands than a ball",
+        "scale_y": "length still hanging",
+        "scale_ydot": "speed and acceleration of the top, counted upwards",
+        "scale_ell": "a link's length, 4.46 mm"
+      }
+    }
+  }
+}

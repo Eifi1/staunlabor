@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "siren": {
+      "notes": "do,do♯,re,re♯,mi,fa,fa♯,sol,sol♯,la,la♯,si",
+      "at": {
+        "disc": "Davanti a voi gira un disco con anelli di fori. Avvicinate l’ugello a un anello: un getto d’aria soffia attraverso i fori che passano, e il disco fischia. Se gira più veloce, il suono sale.",
+        "chord": "Quattro anelli hanno 24, 30, 36 e 48 fori. Soffiate su tutti e quattro insieme e sentite un accordo maggiore. Resta un accordo maggiore quando il disco gira due volte più veloce?"
+      },
+      "view_disc": "Il disco visto di fronte con i suoi anelli di fori; soffiato: {{holes}} fori",
+      "view_spectrum": "In alto, quanto è aperto l’ugello nel tempo; in basso, le righe del suono secondo la frequenza",
+      "view_trick": "I suoni dei quattro anelli secondo la velocità, entrambi gli assi logaritmici: quattro rette parallele",
+      "play": {
+        "title": "Soffiare sulla sirena",
+        "hint": "Scegliete un anello o trascinate l’ugello da un anello all’altro, e fate girare il disco più veloce o più lento. Che cosa diventa l’accordo?",
+        "caption": "Il disco visto di fronte, disegnato {{slow}} volte più lento di come gira. In alto l’ugello sul suo anello; si illumina quanto un foro lo apre. All’interno, l’anello di Seebeck con intervalli disuguali.",
+        "blow": "Ugello su",
+        "ring": "{{holes}} fori",
+        "seebeck_ring": "{{holes}} (Seebeck)",
+        "chord": "Accordo: tutti e quattro",
+        "speed": "Velocità",
+        "speed_hint": "Giri al minuto. I dischi di Seebeck giravano da 6 a 12 volte al secondo, da 360 a 720 al minuto; la pagina parte da 660.",
+        "sound_hint": "Suona le righe degli anelli soffiati come toni sinusoidali puri, ognuna forte quanto la sua frazione della più forte, da {{low}} a {{high}} Hz.",
+        "volume": "Volume",
+        "tone": "Suono",
+        "turns": "Giri al secondo",
+        "lower": "Riga del suono grave, frazione di quella dell’acuto",
+        "status": {
+          "one": "{{hz}} Hz: {{note}}, {{cents}} cent",
+          "seebeck": "{{hz}} Hz ({{note}}) e, un’ottava sotto, la ripetizione del motivo, {{low}} Hz ({{below}})",
+          "chord": "{{notes}}: da {{low}} a {{high}} Hz"
+        },
+        "verdict": "Un accordo maggiore a ogni velocità. Ogni anello fischia fori per giri, e i quattro stanno sempre nel rapporto 24 : 30 : 36 : 48, cioè 4 : 5 : 6 : 8. Se il disco gira più veloce, tutti e quattro i suoni salgono dello stesso fattore; a velocità doppia ognuno sale di un’ottava.",
+        "third": "Terza maggiore, 30 : 24",
+        "fifth": "Quinta, 36 : 24",
+        "ratio": "Ottava, 48 : 24"
+      },
+      "spectrum": {
+        "time": "In alto, gli sbuffi su {{ms}} ms",
+        "axis": "Frequenza (Hz)",
+        "caption": "In alto, quanto è aperto l’ugello, su due ripetizioni del motivo; in basso, le righe del suono, ognuna alta quanto la sua frazione della più forte, nel colore del suo anello. Tratteggiato, lo spettro di un solo sbuffo: le righe stanno sotto di esso."
+      },
+      "change": {
+        "title": "Cambiare il disco",
+        "hint": "Quanto sono larghi foro e ugello, e quanto disuguali gli intervalli sull’anello di Seebeck.",
+        "hole": "Larghezza del foro, frazione del passo",
+        "hole_hint": "La pagina prende un quinto, come i fori di Seebeck di circa 2° ogni 10°. A metà, foro e pieno sono larghi uguali.",
+        "nozzle": "Larghezza dell’ugello, frazione del passo",
+        "nozzle_hint": "Un decimo sulla pagina. A 0 ogni sbuffo è un rettangolo; con foro e ugello di mezzo passo ciascuno, un triangolo.",
+        "shift": "Anello di Seebeck: un intervallo su due più corto di",
+        "shift_hint": "Come frazione del passo. In Seebeck: 9½° e 10½° fanno il 5 %, 9° e 11° il 10 %, 5° e 7° un sesto.",
+        "open": "Sbuffo, frazione del tempo",
+        "lower": "Anello di Seebeck: riga del suono grave"
+      },
+      "model": {
+        "intro": "Ogni foro che passa davanti all’ugello lascia passare un breve sbuffo d’aria. Un anello di N fori su un disco che fa n giri al secondo lascia passare N · n sbuffi al secondo: è la frequenza del suono. L’anello di 24 fori a 11 giri al secondo dà 264 sbuffi, un suono di 264 Hz.",
+        "tone": "La frequenza del suono: fori per giri al secondo. La sirena E 57, con 9 aperture, ulula a 420 Hz a 2800 giri al minuto, e così l’anello di 36 fori a 700.",
+        "rings": "Gli anelli stanno a raggi nel rapporto dei loro fori: su ogni anello i fori sono ugualmente distanti. A 11 giri al secondo i quattro anelli danno 264, 330, 396 e 528 Hz.",
+        "chord": "Due anelli insieme suonano nel rapporto dei loro fori, a ogni velocità. 4 : 5 : 6 è una triade maggiore nell’intonazione naturale, e con l’ottava: do, mi, sol e il do successivo. La terza maggiore naturale 5 : 4 misura 386,3 cent, la quinta naturale 3 : 2 702,0 cent; sul pianoforte sono 400 e 700.",
+        "puff": "Com’è fatto uno sbuffo lo decidono foro e ugello. La pagina li prende entrambi come fessure a bordi dritti: il foro largo a volte il passo tra due fori, l’ugello b. Quando il foro scorre sull’ugello, questo si apre in modo uniforme, resta aperto e si richiude. Sul disco della pagina il foro è largo un quinto del passo e l’ugello un decimo, come da Seebeck: i suoi fori di circa 2° ogni 10°, il suo tubicino di vetro «un po’ più stretto dei fori».",
+        "lines": "Gli sbuffi si ripetono a ogni foro; per questo il suono contiene solo multipli di f, le armoniche. Quanto è forte la k-esima lo dice la forma dello sbuffo: sul disco della pagina 0,37, 0,28, 0,17 e 0,07 per le prime quattro, e la quinta manca del tutto, perché cinque larghezze di foro stanno esattamente in un passo. Con un ugello stretto quanto si vuole ogni sbuffo diventa un rettangolo; con foro e ugello di mezzo passo ciascuno, un triangolo con sole armoniche dispari.",
+        "seebeck": "L’anello più interno è quello di Seebeck: 18 fori, ma un intervallo su due più corto del 10 % e il successivo più lungo del 10 %, come nel suo anello con intervalli di 9° e 11°. Il motivo si ripete solo dopo due fori: a 11 giri, accanto alle righe a 198 Hz e ai loro multipli compaiono righe a 99 Hz e ai loro multipli dispari.",
+        "pairs": "Le righe dell’anello di Seebeck, ai multipli di metà della frequenza. Con foro e ugello della pagina la riga a 99 Hz ha solo il 17,5 % dell’intensità della riga a 198 Hz; con intervalli disuguali del 5 % (i 9½° e 10½° di Seebeck) è l’8,5 %, con un sesto (5° e 7°) il 31,8 %.",
+        "ear": "Che cosa sentiva Seebeck? Sugli anelli con intervalli disuguali entrambi i suoni insieme, a un’ottava: con 9½° e 10½° l’acuto più forte, con 9° e 11° il grave un po’ più forte, con 5° e 7° il grave molto più forte – benché la sua riga sia molto più debole di quella dell’acuto. La ripetizione sta anche nelle righe dispari sopra di essa: quella a 297 Hz è più del doppio più forte di quella a 99 Hz. Ohm sosteneva invece che un suono si sente solo dove c’è una riga. Che cosa l’orecchio faccia delle righe, la pagina non lo calcola."
+      },
+      "symbols": {
+        "f": "frequenza del suono, sbuffi al secondo",
+        "N": "numero di fori dell’anello",
+        "n": "giri del disco al secondo",
+        "f_N": "suono dell’anello di N fori",
+        "A_k": "intensità della k-esima riga, come frazione dello sbuffo tutto aperto",
+        "k": "numero della riga: 1 la fondamentale, 2 il primo armonico superiore …",
+        "a": "larghezza del foro, come frazione del passo tra due fori",
+        "b": "larghezza dell’ugello, allo stesso modo",
+        "f_k": "frequenza della k-esima riga",
+        "A_m": "intensità della m-esima riga dell’anello di Seebeck",
+        "m": "numero della riga, in metà della frequenza",
+        "G": "spettro di un solo sbuffo: max(a, b) · sinc(πνa) · sinc(πνb), ν in cicli per passo",
+        "eps": "un intervallo su due più corto di questa frazione del passo, il successivo più lungo",
+        "f_m": "frequenza della m-esima riga",
+        "q": "numero del suono in semitoni, contato da do0; la4 è 69",
+        "c": "scarto dalla nota più vicina",
+        "rpm_unit": "giri/min"
+      },
+      "computed": {
+        "system": "La pagina non ha bisogno di un ciclo nel tempo: suono, righe e nomi sono formule chiuse, calcolate nel vostro browser con le stesse formule del motore di calcolo della pagina. Le righe sono la serie di Fourier di quanto è aperto l’ugello: un trapezio per ogni foro.",
+        "note": "Il nome di un suono: q conta i semitoni da do0; la4, a 440 Hz, è 69. L’intero più vicino dà la nota, il resto in centesimi i cent. 264 Hz è do4 e 15,6 cent più alto, 330 Hz mi4 e 2,0 cent più alto.",
+        "sound": "Il suono: una sinusoide per ogni riga, forte quanto la sua frazione della più forte; di un anello le prime otto righe, dell’anello di Seebeck sedici. L’altoparlante le suona da 20 a 4000 Hz.",
+        "drawing": "Il disegno gira 40 volte più lento del disco: altrimenti in ogni immagine passerebbero più fori davanti all’ugello, e l’occhio vedrebbe solo un velo. L’ugello si illumina quanto è aperto.",
+        "left_out": "Tralasciato: la forma rotonda di foro e ugello, che si aprono e si chiudono più dolcemente di bordi dritti; come uno sbuffo diventa suono nella sala, la sala stessa e quanto forte l’orecchio sente ogni riga; quanta aria porta uno sbuffo; l’avvio e l’arresto del disco."
+      },
+      "sweet": {
+        "trick": "Il trucco: qui un suono è un conteggio, sbuffi al secondo. Se il disco gira più veloce, tutti e quattro i conteggi crescono dello stesso fattore, e i loro rapporti restano 24 : 30 : 36 : 48. L’orecchio sente i rapporti come intervalli: l’accordo resta maggiore, solo più acuto.",
+        "numbers": "A 5 giri al secondo l’accordo suona a 120, 150, 180 e 240 Hz, a 22 a 528, 660, 792 e 1056 Hz, un’ottava sopra l’accordo a 11: ogni volta 4 : 5 : 6 : 8.",
+        "sources": "Nel 1841 August Seebeck, a Dresda, praticò da 12 a 120 fori in dischi di cartone, li fece girare da 6 a 12 volte al secondo e vi soffiò con un tubicino di vetro. La sirena deve il nome a Charles Cagniard de la Tour, che ne costruì una migliorata nel 1819."
+      },
+      "trick": {
+        "turns": "Giri al secondo, logaritmico",
+        "caption": "I suoni dei quattro anelli secondo la velocità, entrambi gli assi logaritmici: quattro rette parallele. La loro distanza è l’intervallo, uguale a ogni velocità."
+      }
+    },
+    "checks": {
+      "cases": {
+        "siren": {
+          "ports": {
+            "title": "La E 57: 420 Hz",
+            "setting": "L’anello di 36 fori a 700 giri al minuto: quattro volte più fori di quante aperture abbia la E 57, a un quarto della sua velocità.",
+            "reads": "L’altezza di una sirena in hertz è il numero di giri al secondo per il numero delle sue aperture. La sirena E 57, con 9 aperture, ulula a 420 Hz a 2800 giri al minuto.",
+            "why": "Verifica la formula di base su una sirena vera: 9 × 2800/60 = 420 Hz. L’anello di 36 fori della pagina dà lo stesso suono a 700 giri al minuto: contano solo gli sbuffi al secondo."
+          },
+          "tone": {
+            "title": "Il suono della pagina: 264 Hz",
+            "setting": "L’anello di 24 fori a 11 giri al secondo, la partenza della pagina.",
+            "reads": "L’altezza di una sirena è la frequenza degli sbuffi d’aria attraverso le aperture di un disco che gira. I dischi di Seebeck facevano di solito da 6 a 12 giri al secondo, soffiati con un tubicino di vetro un po’ più stretto dei fori.",
+            "why": "A mano: 24 fori per 11 giri fanno 264 sbuffi al secondo, un suono di 264 Hz."
+          },
+          "chord": {
+            "title": "La terza maggiore: 5 : 4",
+            "setting": "Tutti e quattro gli anelli insieme, a 22 giri al secondo, due volte più veloce che alla partenza.",
+            "reads": "Nell’intonazione naturale un accordo maggiore sta nel rapporto 4 : 5 : 6. Un disco da sirena con anelli di 24, 27, 30, 32, 36, 40, 45 e 48 fori suona una scala maggiore: divisi per 24, 1, 9/8, 5/4, 4/3, 3/2, 5/3, 15/8, 2.",
+            "why": "Verifica che l’intervallo non dipende dalla velocità: anche a 22 giri l’anello di 30 fori suona esattamente 5/4 volte più alto di quello di 24, 660 Hz contro 528 Hz."
+          },
+          "pulse": {
+            "title": "Un ugello stretto: sbuffi rettangolari",
+            "setting": "L’anello di 24 fori, i fori larghi un quinto del passo, l’ugello stretto quanto si vuole.",
+            "reads": "Un’onda di impulsi rettangolari con ciclo di lavoro d e altezza A ha la serie di Fourier A·d + (2A/π) · Σ (1/n) · sin(πnd) · cos(nωt).",
+            "why": "Verifica le righe: con un ugello stretto quanto si vuole ogni sbuffo è un rettangolo con d = 0,2, e la terza riga vale (2/π) · sin(0,6π)/3 = 0,2018."
+          },
+          "triangle": {
+            "title": "Larghi la metà: sbuffi triangolari",
+            "setting": "L’anello di 24 fori, foro e ugello larghi ciascuno mezzo passo.",
+            "reads": "Il suono di una sirena meccanica è un’onda triangolare: le aperture si aprono e si chiudono in modo uniforme, e il suono ha armoniche ai multipli dispari della fondamentale. Un’onda triangolare ha solo armoniche dispari; le loro ampiezze calano con il quadrato del loro numero.",
+            "why": "Verifica la forma dello sbuffo: foro e ugello larghi ciascuno mezzo passo aprono l’ugello in triangoli senza pausa. Manca la seconda riga; la terza ha 1/9 dell’intensità della prima."
+          },
+          "seebeck": {
+            "title": "L’anello di Seebeck: la riga del suono grave è debole",
+            "setting": "L’anello di Seebeck di 18 fori, un intervallo su due più corto del 10 % e il successivo più lungo del 10 %, come i suoi 9° e 11°; foro e ugello della pagina.",
+            "reads": "Seebeck mise quattro anelli su un disco: 18 fori ogni 20°, 36 ogni 10°, 36 distanti alternativamente 9½° e 10½° e 36 alternativamente 9° e 11°. Gli ultimi due davano entrambi i suoni insieme, a un’ottava di distanza. Su quello di 9° e 11° giudicò il grave un po’ più forte dell’acuto; i suoi fori misuravano circa 2°.",
+            "why": "Verifica le righe di un motivo che si ripete solo dopo due fori: la riga del suono grave ha solo il 17,5 % dell’intensità di quella dell’acuto – eppure Seebeck sentì il grave un po’ più forte.",
+            "step": "La pagina calcola le righe dallo spettro di un solo sbuffo e dal fattore |cos(πm(1 − ε)/2)| per i due fori di un motivo. Il caso le calcola senza né l’uno né l’altro: posa gli sbuffi come trapezi sui due passi del motivo e somma i loro coefficienti di Fourier su 100 000 punti. Seebeck dice ciò che sentì, non le righe."
+          }
+        }
+      },
+      "symbols": {
+        "siren_f": "frequenza del suono, sbuffi al secondo",
+        "siren_N": "numero di fori dell’anello; per la E 57, le sue aperture",
+        "siren_n": "giri al secondo",
+        "siren_f30": "suono dell’anello di 30 fori",
+        "siren_f24": "suono dell’anello di 24 fori",
+        "siren_An": "intensità della n-esima riga, come frazione dello sbuffo tutto aperto",
+        "siren_line": "numero della riga: 1 la fondamentale, 2 il primo armonico superiore …",
+        "siren_d": "ciclo di lavoro: frazione del tempo che dura uno sbuffo, qui la larghezza del foro",
+        "siren_Am": "intensità della m-esima riga dell’anello di Seebeck",
+        "siren_m": "numero della riga, in metà della frequenza del suono acuto",
+        "siren_g": "quanto è aperto l’ugello, x passi dopo il primo foro del motivo",
+        "siren_x": "cammino del disco davanti all’ugello, in passi tra due fori"
+      }
+    }
+  }
+}

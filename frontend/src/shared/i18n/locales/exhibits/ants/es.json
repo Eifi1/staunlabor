@@ -1,0 +1,185 @@
+{
+  "experiments": {
+    "ants": {
+      "at": {
+        "bridge": "Entre el nido de una colonia de hormigas y su comida, un puente se bifurca en dos brazos: uno mide 12,5 cm, el otro el doble. Al principio las hormigas pasan por los dos.",
+        "play": "Aquí caminan como modelo, una tras otra. Ponga en marcha los minutos y mire qué brazo eligen. Ajuste la longitud del segundo brazo y cuántas hormigas llegan por minuto, o ponga el brazo corto solo después de 30 minutos.",
+        "end": "Ninguna hormiga mide los caminos. Aun así, en pocos minutos casi todas pasan por el más corto, por lo menos casi siempre."
+      },
+      "view_bridge": "El puente doble visto desde arriba, con las hormigas y sus rastros",
+      "view_minutes": "La parte del brazo corto en cada minuto",
+      "view_runs": "Cien ensayos según la parte del brazo corto, junto a los de Goss y sus colegas",
+      "view_trick": "La probabilidad del brazo corto según su parte de las marcas, para n = 1, 2 y 4",
+      "bridge": {
+        "clock": "{{t}} min",
+        "nest": "Nido",
+        "food": "Comida",
+        "later": "desde el minuto 30",
+        "chance_short": "corto: {{p}} %",
+        "chance_left": "izquierdo: {{p}} %"
+      },
+      "minutes": {
+        "axis": "Minuto"
+      },
+      "runs": {
+        "bin": "{{from}}–{{to}} %",
+        "yours": "Su ensayo",
+        "axis": "Parte del brazo corto, últimos 10 minutos",
+        "model": "Modelo: {{n}} ensayos",
+        "goss": "Con contorno: Goss y sus colegas, {{n}} ensayos"
+      },
+      "trick": {
+        "caption": "Con qué probabilidad la próxima hormiga toma el brazo corto, según su parte de 200 marcas detrás de la bifurcación. A trazos: tan probable como grande es su parte. Con n = 1 una ventaja se queda como está; desde n = 2 la curva queda por encima de la línea a la derecha del centro, y una ventaja crece. En negrita: su n.",
+        "axis_share": "Parte del brazo corto en las marcas",
+        "axis_chance": "Probabilidad del brazo corto"
+      },
+      "play": {
+        "title": "Caminar y marcar",
+        "hint": "«Empezar» hace correr los minutos, «Nuevo ensayo» la misma colonia otra vez con nuevo azar, «Al final» salta al final del ensayo. Arriba elige si el brazo corto está desde el principio y con qué fuerza siguen las hormigas el rastro.",
+        "again": "Nuevo ensayo",
+        "to_end": "Al final",
+        "late": "El brazo corto",
+        "late_off": "desde el principio",
+        "late_on": "tras 30 minutos",
+        "exponent": "Seguir el rastro",
+        "speeds": {
+          "10": "Diez veces",
+          "30": "Treinta veces",
+          "120": "2 min por segundo"
+        },
+        "long": "Brazo largo",
+        "long_hint": "El brazo corto mide 12,5 cm, como en el puente de Goss y sus colegas. Las marcas: igual de largo, y el doble, 25 cm, como en el suyo.",
+        "rate": "Hormigas",
+        "rate_unit": "por min",
+        "rate_hint": "Tantas hormigas salen del nido por minuto. La marca: una por segundo, más o menos las que Goss y sus colegas dibujan sobre el puente.",
+        "share_tile": "Corto, últimos 10 min",
+        "decided_tile": "Decidido desde",
+        "minute_unit": "min",
+        "lead_tile": "Ventaja del corto",
+        "ratio_tile": "Razón de longitudes r",
+        "won_tile": "Corto de 100",
+        "goss_tile": "Goss: 13 de 14",
+        "caption": "Ensayo {{n}}. Abajo el nido, arriba la comida; a la izquierda el brazo corto, a la derecha el largo. Cuantas más hormigas han marcado un brazo detrás de una bifurcación, más intenso es allí su color; los números son esas marcas. En las bifurcaciones: con qué probabilidad la próxima hormiga toma el brazo corto.",
+        "caption_minutes": "En cada minuto: qué parte de las hormigas pasó por el brazo corto, a la ida y a la vuelta. A trazos: la mitad.",
+        "caption_runs": "La misma colonia cien veces, cada vez con nuevo azar, ordenada según la parte del brazo corto en los últimos diez minutos. Con contorno, donde el brazo largo mide 25 cm como el suyo: los ensayos de Goss y sus colegas (1989) con hormigas de verdad. Si los dos brazos son iguales, cuenta el izquierdo.",
+        "status": {
+          "arm_short": "el brazo corto",
+          "arm_left": "el brazo izquierdo",
+          "start": "El puente está vacío. La primera hormiga toma {{arm}} con un 50 %: todavía nadie ha marcado.",
+          "waiting": "Minuto {{m}}: de momento solo existe el brazo largo, y todas las hormigas lo marcan. A los 30 minutos llega el corto.",
+          "walking": "Minuto {{m}}: el {{share}} % de las hormigas de este minuto pasó por {{arm}}. En el nido la siguiente lo toma con un {{p}} %.",
+          "won": "Decidido desde el minuto {{d}}: en los últimos diez minutos el {{share}} % pasó por {{arm}}.",
+          "lost": "Esta vez ganó el azar: desde el minuto {{d}} la colonia se quedó en el otro brazo, y al final solo el {{share}} % pasó por {{arm}}.",
+          "undecided": "Tras el ensayo: el {{share}} % por {{arm}} en los últimos diez minutos. La colonia no se ha decidido por un brazo.",
+          "trapped": "Tras una hora: al final solo el {{share}} % pasó por {{arm}}. El rastro del brazo largo retiene a la colonia."
+        }
+      },
+      "model": {
+        "intro": "El modelo sigue a cada hormiga por separado. Sale del nido, elige un brazo en la bifurcación, lo marca con un rastro de olor, cruza a 2 cm/s, marca la bifurcación junto a la comida, da la vuelta, elige otra vez allí y vuelve a casa. Ninguna hormiga conoce las longitudes; cada una solo atiende a cuántas han marcado antes que ella detrás de la bifurcación. Una hormiga de verdad es más que eso: se equivoca, da la vuelta y busca; de todo ello el modelo solo conserva el azar de su elección.",
+        "choice": "En una bifurcación una hormiga toma el brazo corto con la probabilidad P. A y B cuentan las marcas detrás de la bifurcación en el brazo corto y en el largo; k es un umbral por debajo del cual el rastro cuenta poco, y n dice con qué fuerza sigue una hormiga el rastro más fuerte.",
+        "choice_numbers": "Para las hormigas argentinas, k = 20 y n = 2 se ajustan a los experimentos (Deneubourg y sus colegas, según Dorigo y sus colegas). Con tantas marcas en ambos, P = 50 %. Tras el primer minuto de esta página, en el nido el brazo corto tiene 77 marcas y el largo 30: la siguiente hormiga toma el corto con un 79,0 %.",
+        "marks": "Las marcas detrás de la bifurcación j en el brazo corto: las hormigas que allí giraron hacia él y las que llegaron allí por él. En el modelo una marca nunca se desvanece.",
+        "marks_numbers": "Si un rastro se desvanece de forma notable en la hora que dura un ensayo es una cuestión abierta en las hormigas reales; Dorigo y sus colegas lo desprecian. En los 30 minutos de esta página las hormigas cruzan el puente 3594 veces.",
+        "lead": "Quien pasa por el brazo corto llega a la comida tras Tₛ, por el largo solo Δt más tarde. Hasta entonces solo las hormigas del brazo corto marcan su extremo junto a la comida, y las primeras en dar la vuelta encuentran allí su rastro.",
+        "lead_numbers": "A 2 cm/s una hormiga tarda 6,25 s por el brazo corto y 12,5 s por el largo: Δt = 6,25 s. Antes de que la primera hormiga del brazo largo llegue a la comida, allí el corto tiene 10 marcas y el largo 2, de hormigas que volvieron por él; la siguiente toma el corto con un 65 %, en el nido solo con un 57 %.",
+        "many": "Con muchas más marcas que k solo cuenta la parte x del brazo corto. Con n = 1, P = x: una ventaja se queda como está. Con n = 2, P es mayor que x en cuanto x pasa de la mitad: una ventaja crece hasta que casi todas toman un brazo.",
+        "many_numbers": "Con x = 0,6 y n = 2 la siguiente hormiga toma el brazo con un 69 %. Con n = 1 la colonia nunca se decide: de 100 ensayos con brazos iguales, 80 terminan entre el 40 y el 60 %, ninguno con cuatro quintos en un brazo. Con n = 2 cada uno de los brazos iguales gana 50 veces, 48 de ellas con cuatro quintos o más.",
+        "late": "Si el brazo corto llega más tarde, el largo ya tiene M marcas y el corto ninguna. La primera hormiga que tiene abierto el brazo corto lo toma con P₃₀.",
+        "late_numbers": "Tras 30 minutos el brazo largo tiene 3576 marcas en el nido: 1800 hormigas han salido y 1776 ya han vuelto. La primera toma el brazo corto con 3,09·10⁻⁵, una de cada 32 300, y en los 100 ensayos al final pasa por él menos de un quinto. Goss y sus colegas también lo vieron: en 14 de 18 ensayos pasó por el brazo corto menos del 40 %, en ninguno más del 80 %.",
+        "goss": "Goss y sus colegas (1989) hicieron cruzar a una colonia de hormigas argentinas un puente con brazos de 12,5 cm y de 25 cm: en 13 de 14 ensayos, después, entre el 80 y el 100 % tomó el corto, en el otro entre el 60 y el 80 %. Con una hormiga por segundo el modelo lo logra en 67 de 100 ensayos, un 28 % menos a menudo; en 30 termina en el brazo largo. Las hormigas de verdad encuentran el camino corto con más seguridad de lo que explica el rastro por sí solo."
+      },
+      "computed": {
+        "system": "El tiempo corre en cuartos de segundo; en cada cuarto una hormiga avanza medio centímetro. Primero marcan todas las hormigas que llegan a una bifurcación; luego eligen las que están junto a la comida, en el orden en que llegaron, y después las que salen del nido.",
+        "ticks": "La i-ésima hormiga sale del nido en el cuarto tᵢ; por un brazo tarda zₐ cuartos enteros. Todas las de un brazo van igual de rápido, así que llegan en el orden en que salieron.",
+        "solved": "El azar viene de un generador fijo de números aleatorios (Mulberry32) que empieza en 1989, el año de Goss y sus colegas; «Nuevo ensayo» empieza en el número siguiente. El generador trabaja con números enteros de 32 bits y la elección solo con sumas, productos y un cociente: por eso el navegador da, hormiga a hormiga, los mismos caminos que el motor en Python.",
+        "share": "Lo que cuenta es la parte S del brazo corto en todos los cruces de los últimos diez minutos; según ella un ensayo cae en un quinto b, como Goss y sus colegas ordenaron sus ensayos.",
+        "runs": "Los cien ensayos empiezan en 1989, 1990 y así sucesivamente; el ensayo 2 de esta página termina en el brazo largo. Con 10 hormigas por minuto, 46 de 100 terminan con cuatro quintos en el corto, con 120 son 72, con un brazo de 37,5 cm 74; con n = 4 son 66.",
+        "left_out": "Se deja fuera: hormigas que se equivocan, dan la vuelta o pierden el rastro; una corriente que empieza con unas pocas exploradoras y crece; el camino más allá de las bifurcaciones y el tiempo junto a la comida; cómo salen los brazos de la bifurcación; rastros que se desvanecen o son distintos a la ida y a la vuelta; las aglomeraciones en el puente.",
+        "living": "Una colonia de verdad es más que esta regla: sus hormigas se equivocan, dan la vuelta y buscan caminos nuevos, y la corriente empieza con pocas. Que las hormigas de Goss y sus colegas encontraran el camino corto con más seguridad que el modelo muestra que el rastro por sí solo no lo explica todo."
+      },
+      "sweet": {
+        "trick": "El truco está en el tiempo, no en la longitud: quien pasa por el brazo corto llega antes a la comida y vuelve antes. Por eso el extremo del brazo corto junto a la comida se marca primero, y las primeras hormigas que dan la vuelta lo toman con más probabilidad. Cada marca atrae a la siguiente hormiga un poco más de lo que es más fuerte: con n = 2 una pequeña ventaja crece hasta que casi todas toman un brazo.",
+        "numbers": "El brazo corto queda marcado junto a la comida 6,25 s antes. Pero el azar de las primeras elecciones en el nido crece igual: en 30 de 100 ensayos gana el brazo largo. Si el corto llega más tarde, el rastro del largo ya es demasiado fuerte."
+      },
+      "symbols": {
+        "P": "probabilidad de que la próxima hormiga tome el brazo corto",
+        "AB": "marcas detrás de la bifurcación en el brazo corto y en el largo",
+        "k": "umbral: k = 20 marcas",
+        "n": "con qué fuerza siguen las hormigas el rastro más fuerte; 2 en las hormigas argentinas",
+        "Aj": "marcas en el brazo corto detrás de la bifurcación j hasta el tiempo t",
+        "Nout": "hormigas que hasta t giraron hacia el brazo corto en la bifurcación j",
+        "Nin": "hormigas que hasta t llegaron a la bifurcación j por el brazo corto",
+        "j": "la bifurcación: junto al nido o junto a la comida",
+        "t": "tiempo desde el comienzo",
+        "Ta": "tiempo por el brazo a",
+        "a": "el brazo: s el corto, ℓ el largo",
+        "L": "longitud del brazo corto y del largo",
+        "v": "ritmo de una hormiga, 2 cm/s",
+        "dt": "ventaja de las hormigas del brazo corto en la comida",
+        "x": "parte del brazo corto en las marcas detrás de la bifurcación",
+        "P30": "probabilidad del brazo corto cuando llega a los 30 minutos",
+        "M": "marcas en el brazo largo junto al nido tras 30 minutos",
+        "ti": "cuarto de segundo en que la i-ésima hormiga sale del nido",
+        "i": "número de la hormiga, desde 0",
+        "f": "hormigas por minuto",
+        "za": "cuartos de segundo por el brazo a",
+        "La": "longitud del brazo a",
+        "tau": "un paso de tiempo",
+        "S": "parte del brazo corto en los cruces de los últimos diez minutos",
+        "KN": "cruces por el brazo corto y todos los cruces en el minuto m",
+        "b": "quinto en que cae el ensayo: 0 para 0–20 % hasta 4 para 80–100 %"
+      }
+    },
+    "checks": {
+      "cases": {
+        "ants": {
+          "choice": {
+            "title": "Tras un minuto: 79,0 % para el brazo corto",
+            "setting": "El puente de esta página, ensayo 1, tras el primer minuto.",
+            "reads": "Dorigo y sus colegas (1999): la hormiga (m + 1) toma el brazo superior con P = (U + k)^h/((U + k)^h + (L + k)^h); con k ≈ 20 y h ≈ 2 las simulaciones coincidían con los experimentos. Perna y sus colegas: la misma función según Deneubourg, con un exponente de alrededor de 2.",
+            "why": "Comprueba la elección en el nido tal como la muestra la página: tras un minuto el brazo corto tiene allí 77 marcas y el largo 30, y a mano 97²/(97² + 50²) = 0,790. La misma cuenta, así que es exacta."
+          },
+          "equal": {
+            "title": "Brazos iguales: cada uno en la mitad de los ensayos",
+            "setting": "Los dos brazos de 12,5 cm, lo demás como en esta página; los cien ensayos.",
+            "reads": "Dorigo, Birattari y Stützle (2006): por fluctuaciones aleatorias, al cabo de un tiempo uno de los puentes tiene más feromona y atrae a más hormigas. Deneubourg y sus colaboradores repitieron el experimento y vieron que cada uno de los dos puentes se usaba en un 50 % de los casos.",
+            "why": "Comprueba cuántas veces gana el brazo izquierdo en los cien ensayos: 50 de 100. Cien ensayos se dispersan en unos 5; se admite un 20 %, el doble de esa dispersión."
+          },
+          "goss": {
+            "title": "13 de 14 con Goss, 67 de 100 en el modelo",
+            "setting": "El puente de esta página: 12,5 y 25 cm, una hormiga por segundo; los cien ensayos.",
+            "reads": "Dorigo, Bonabeau y Theraulaz (2000) según Goss y sus colegas (1989): la distribución de la parte de hormigas que eligieron el brazo más corto en 14 ensayos con un brazo el doble de largo; hay barras en el 60–80 % y el 80–100 %. Wikipedia alemana: al principio las hormigas toman los dos caminos más o menos igual, pero las del más corto vuelven antes.",
+            "why": "Comprueba cuántas veces gana el brazo corto con cuatro quintos o más: en el modelo en 67 de 100 ensayos, con Goss en 13 de 14, un 92,9 %; el modelo queda un 27,8 % por debajo. Con un 95 % de seguridad, 14 ensayos admiten una parte verdadera desde el 66 %, por eso se admite un 28,8 %. Las hormigas de verdad encuentran el camino corto con más seguridad."
+          },
+          "linear": {
+            "title": "Con n = 1 ninguna colonia se decide",
+            "setting": "Los dos brazos de 12,5 cm, n = 1; los cien ensayos.",
+            "reads": "Perna y sus colegas: con a = 1 las hormigas reaccionan de forma lineal, en proporción al rastro. Al principio las hormigas tomaban las dos ramas en número parecido y al final una; elegir una sola rama solo es posible si la elección tiene forma de s, es decir con a > 1.",
+            "why": "Comprueba cuántos de los cien ensayos terminan con cuatro quintos o más en un brazo: ninguno; 80 terminan entre el 40 y el 60 %. Se admitirían 5 de los 100."
+          },
+          "trapped": {
+            "title": "El brazo corto tardío: una hormiga de cada 32 300",
+            "setting": "El puente de esta página, el brazo corto solo después de 30 minutos.",
+            "reads": "Dorigo, Bonabeau y Theraulaz (2000) según Goss y sus colegas: si el brazo corto se pone 30 minutos después del largo, no se elige, y la colonia queda atrapada en el largo. Dorigo y sus colegas (1999): el rastro es proporcional a las hormigas que usaron el brazo; en la hora que dura un experimento apenas se evapora.",
+            "why": "Comprueba con qué probabilidad toma la primera hormiga el brazo nuevo: hasta el minuto 30, 1800 hormigas han salido y 1776 han vuelto por el brazo largo, M = 3576, y a mano 20²/(20² + 3596²) = 3,09·10⁻⁵. La misma cuenta, así que es exacta.",
+            "step": "Ninguna fuente calcula esta probabilidad. Es la fórmula de la elección con A = 0 para el brazo nuevo y B = M para el viejo; M cuenta cada hormiga que ha dejado o alcanzado la bifurcación del nido por el brazo largo."
+          }
+        }
+      },
+      "symbols": {
+        "ants_P": "probabilidad del brazo corto",
+        "ants_AB": "marcas detrás de la bifurcación en el brazo corto y en el largo",
+        "ants_k": "umbral, 20 marcas",
+        "ants_n": "exponente de la elección, 2",
+        "ants_WA": "ensayos en que gana el brazo izquierdo",
+        "ants_W": "ensayos, 100",
+        "ants_q": "parte de los ensayos con un 80–100 % en el brazo corto",
+        "ants_G80": "ensayos de Goss con un 80–100 % en el brazo corto, 13",
+        "ants_G": "ensayos de Goss, 14",
+        "ants_W04": "ensayos que terminan con cuatro quintos o más en un brazo",
+        "ants_P30": "probabilidad del brazo corto cuando llega a los 30 minutos",
+        "ants_M": "marcas en el brazo largo junto al nido tras 30 minutos"
+      }
+    }
+  }
+}

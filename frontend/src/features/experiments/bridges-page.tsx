@@ -22,6 +22,7 @@ import {
 } from "./bridges-state";
 import { BuildPending } from "./build-pending";
 import { useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/bridges";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { IconAction, RestartButton, RunPauseButton } from "./play-controls";
@@ -50,6 +51,7 @@ export function BridgesPage() {
   return (
     <ExhibitFrame
       exhibit="bridges"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.bridges.at.town")}</p>

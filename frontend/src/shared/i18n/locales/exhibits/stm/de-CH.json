@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "stm": {
+      "at": {
+        "needle": "Eine feine Nadel fährt Zeile für Zeile über eine Kupferfläche. Sie berührt das Kupfer nicht, und doch fliesst ein winziger Strom: Elektronen tunneln durch die Lücke. Liegt ein Atom darunter, ist die Lücke etwas schmaler, und es fliesst mehr.",
+        "page": "Hier fahren Sie die Nadel über ein Stück Kupfer von 3.2 mal 2.4 nm. Links liegt eine Atomschicht, in der ein Atom fehlt, rechts liegt eine Schicht mehr. Das Kupfer und die Nadel sind gerechnet, nicht gemessen."
+      },
+      "scene": {
+        "contact": "Berührung",
+        "current": "Strom: {{value}}",
+        "gap": "Abstand: {{value}}",
+        "set": "Sollwert"
+      },
+      "control": {
+        "axis": "übriger Höhenunterschied, %",
+        "steps": "Korrekturen",
+        "caption": "Ein Höhenunterschied von 100 % und was nach jeder Korrektur davon übrig ist. Unter null hat die Nadel über das Ziel hinaus korrigiert; was über das Bild hinausgeht, liegt an seinem Rand."
+      },
+      "fall": {
+        "axis": "Strom, %",
+        "gap": "zusätzlicher Abstand, nm",
+        "caption": "Für eine Wand von 5 eV. Der erste Punkt ist die Höhe, um die ein Atom vorsteht: Sie halbiert den Strom."
+      },
+      "sweet": {
+        "trick": "Mit dem Strom. Er fällt mit dem Abstand so steil, dass ein Zehntel Nanometer mehr nur etwa ein Zehntel davon übrig lässt. Schon ein Pikometer, ein Tausendstel eines Nanometers, ändert ihn um 2.3 %.",
+        "atom": "Ein Kupferatom steht für die Nadel nur 0.03 nm aus seiner Umgebung vor. Bei gleicher Höhe fliesst darüber trotzdem doppelt so viel Strom wie über der Mulde daneben. Eine Regelung, die den Strom gleich hält, muss die Nadel also über jedes Atom heben, und dieser Weg ist das Bild.",
+        "tip": "Darum braucht die Nadel auch keine vollkommene Spitze: Fast der ganze Strom geht durch das Atom, das am weitesten vorsteht.",
+        "tunnel": "Wie ein Elektron durch eine Wand kommt, zeigt",
+        "governor": "Eine Regelung aus Kugeln und Dampf zeigt"
+      },
+      "model": {
+        "intro": "Drei Bausteine: der Strom durch die Lücke, die Kupferfläche, wie die Nadel sie spürt, und die Regelung, die ihr folgt.",
+        "kappa": "In der Lücke fehlt den Elektronen die Energie φ. Ihre Welle klingt dort ab, umso schneller, je höher diese Wand ist.",
+        "current": "Der Strom fällt mit dem Abstand exponentiell. Der Faktor davor ist eine Schätzung dieser Seite: ein einziger Weg für die Elektronen, der bei Abstand null alles durchlässt.",
+        "current_numbers": "Mit 0.5 V und einer Wand von 5 eV fliesst 1 nA bei 0.46 nm Abstand, das sind keine zwei Atomabstände. Mit jedem Zehntel Nanometer sinkt der Strom auf den 9.9ten Teil. Wie er sich ändert, hängt nicht an der Schätzung; der Abstand selbst schon.",
+        "copper": "Kupferatome liegen in ihrer dichtesten Fläche 0.256 nm auseinander, die Schichten 0.209 nm übereinander. Beides folgt aus der Kante a des Kristallwürfels.",
+        "swell": "Die Nadel spürt keine Kugeln, sondern sanfte Wellen. Ihre Höhe, 0.03 nm, ist der Mittelwert einer Messung an Kupfer, Silber und Gold in Luft. Die einfachste Theorie ergab weniger als ein Pikometer, viel weniger als gemessen. In Wirklichkeit hängt die Höhe auch vom Abstand und von der Nadel ab; hier ist sie überall gleich. Wie tief das fehlende Atom und wie rund die Stufe erscheinen, ist angenommen.",
+        "control": "Die Regelung nimmt den Logarithmus des Stroms, denn der ändert sich gleichmässig mit dem Abstand. An jedem Bildpunkt hebt oder senkt sie die Nadel um den Anteil g des Fehlers.",
+        "real": "Ein echtes Bild zeigt, wo Elektronen zu haben sind, und das ist nicht immer dort, wo ein Atom sitzt. Auch die Wand ist nicht genau die des Metalls: Über Kupfer wurden mit einem solchen Mikroskop 4.4 eV gemessen."
+      },
+      "computed": {
+        "points": "Das Bild hat 96 mal 72 Punkte. In jedem rechnet die Seite den Strom aus dem Abstand und daraus die nächste Höhe der Nadel. Jede Zeile beginnt mit der Nadel 0.1 nm zu hoch, damit man das Einschwingen sieht.",
+        "left": "Hergeleitet: Nach jeder Korrektur ist vom Höhenunterschied der Anteil 1 − g übrig. Ist g grösser als 1, wechselt er das Vorzeichen; ist g grösser als 2, wächst er.",
+        "limit": "Bei g = 0.5 sind es vier Korrekturen bis auf ein Zehntel, bei 0.05 fünfundvierzig. Die Grenze bei 2 ist dieselbe wie bei Eulers Verfahren mit zu grossen Schritten. In einem echten Gerät liegt sie anderswo, weil die Mechanik mitschwingt und die Regelung Zeit braucht. Auch dort kann eine zu starke Regelung die Nadel ins Material stossen.",
+        "left_out": "Weggelassen: die Form der Nadel, Wärme, Erschütterungen und Rauschen. Bei Berührung gilt die Formel für den Strom nicht mehr. Ohne Rauschen folgt die Nadel hier auch mit Anteilen über 1 noch gut."
+      },
+      "view_scene": "Oben eine Nadel über Kupfer von der Seite und der Weg ihrer Spitze, unten links das Bild, das Zeile für Zeile entsteht, daneben eine Skala für den Strom",
+      "view_control": "Was nach jeder Korrektur von einem Höhenunterschied übrig ist, für zwölf Korrekturen",
+      "view_fall": "Der Strom über dem zusätzlichen Abstand: Er fällt steil, nach 0.1 nm ist noch ein Zehntel übrig",
+      "play": {
+        "title": "Fahren Sie über die Atome",
+        "hint": "Lassen Sie das Bild entstehen und schieben Sie danach die Nadel selbst über ein Atom, das Loch und die Stufe. Dann korrigieren Sie einmal viel zu wenig und einmal mehr als das Doppelte.",
+        "caption": "Oben die Zeile, auf der die Nadel steht, in Höhe und Breite im gleichen Massstab; die Form der Nadel ist nur angedeutet. Das Bild ist getönt, als käme Licht von links.",
+        "mode": "Was gleich bleibt",
+        "finish": "Ganzes Bild",
+        "column": "Stelle in der Zeile",
+        "column_hint": "Schieben Sie die Nadel von Hand. Ein Atom folgt auf das nächste nach 0.256 nm, wenn die Zeile genau einer Atomreihe folgt.",
+        "line": "Zeile",
+        "gain": "Korrigierter Anteil",
+        "gain_hint": "Wie viel vom gemessenen Fehler die Regelung an jedem Bildpunkt ausgleicht. 1 ist der ganze Fehler, 2 das Doppelte.",
+        "set": "Strom, der eingestellt ist",
+        "set_hint": "Je kleiner der Strom, desto weiter weg fährt die Nadel. Bei gleicher Höhe ist es der Strom über einem Atom der unteren Schicht.",
+        "wall": "Höhe der Wand",
+        "wall_hint": "Die Energie, die den Elektronen für den Weg durch die Lücke fehlt. Die meisten Metalle liegen zwischen 4 und 6 eV, Kupfer bei 4.5 bis 5.1.",
+        "modes": {
+          "current": "Der Strom",
+          "height": "Die Höhe"
+        },
+        "tiles": {
+          "set_gap": "Abstand beim eingestellten Strom",
+          "tenfold": "Je 0.1 nm mehr Abstand: Strom geteilt durch",
+          "atom": "Strom über Atom durch Strom über Mulde, gleiche Höhe",
+          "layer": "Strom eine Schicht höher, Vielfaches",
+          "settle": "Korrekturen bis auf ein Zehntel",
+          "off": "Abstand im Mittel daneben",
+          "never": "wird nie ruhig"
+        },
+        "status": {
+          "height": "Die Nadel bleibt auf ihrer Höhe. Über einem Atom fliesst {{atom}}-mal so viel Strom wie über einer Mulde, über der oberen Schicht {{times}}-mal so viel wie über der unteren.",
+          "hits": "Jede Korrektur schiesst weiter über das Ziel als die letzte, bis die Nadel ins Kupfer stösst. Punkte mit Berührung auf dieser Zeile: {{touches}}.",
+          "grows": "Jede Korrektur schiesst etwas weiter über das Ziel als die letzte: Das Schwingen wächst.",
+          "endless": "Jede Korrektur schiesst genau so weit über das Ziel, wie die Nadel daneben war: Sie schwingt und kommt nicht zur Ruhe.",
+          "overshoots": "Die Regelung korrigiert zu viel, die Nadel schiesst über das Ziel und schwingt sich ein. Korrekturen, bis höchstens ein Zehntel übrig ist: {{n}}.",
+          "at_once": "Die Regelung gleicht den ganzen Fehler auf einmal aus. Die Nadel folgt dem Kupfer im Abstand von rund {{gap}} nm, nur um einen Bildpunkt verspätet.",
+          "follows": "Die Nadel folgt dem Kupfer im Abstand von rund {{gap}} nm. Korrekturen, bis höchstens ein Zehntel eines Höhenunterschieds übrig ist: {{n}}.",
+          "lags": "Die Regelung korrigiert zu zaghaft: Die Nadel hinkt hinterher, das Bild verschmiert. Korrekturen, bis höchstens ein Zehntel übrig ist: {{n}}."
+        }
+      },
+      "symbols": {
+        "kappa": "wie schnell die Welle in der Lücke abklingt",
+        "current": "Strom durch die Lücke",
+        "gap": "Abstand der Nadel vom Kupfer",
+        "mass": "Masse des Elektrons",
+        "wall": "Höhe der Wand: Energie, die den Elektronen fehlt",
+        "hbar": "Plancksche Konstante durch 2π",
+        "charge": "Ladung des Elektrons",
+        "planck": "Plancksche Konstante",
+        "voltage": "Spannung zwischen Nadel und Kupfer, 0.5 V",
+        "spacing": "Abstand benachbarter Atome",
+        "layer": "Höhe einer Schicht",
+        "cell": "Kante des Kristallwürfels von Kupfer, 0.3615 nm",
+        "height": "Höhe der Nadel beim n-ten Bildpunkt",
+        "gain": "korrigierter Anteil des Fehlers",
+        "current_n": "Strom beim n-ten Bildpunkt",
+        "set": "eingestellter Strom",
+        "off_n": "Höhenunterschied nach n Korrekturen",
+        "off_0": "Höhenunterschied am Anfang",
+        "steps": "Zahl der Korrekturen"
+      }
+    },
+    "checks": {
+      "cases": {
+        "stm": {
+          "tenfold": {
+            "title": "Ein Zehntel Nanometer: rund zehnmal weniger",
+            "setting": "Wand 5 eV, eingestellt 1 nA.",
+            "reads": "Wikipedia: Der Strom sinkt typischerweise um eine Grössenordnung, wenn der Abstand um 0.1 nm wächst.",
+            "why": "Prüft, wie steil der Strom fällt. Die Seite kommt auf 9.9; «eine Grössenordnung» ist ein gerundetes Wort."
+          },
+          "wall": {
+            "title": "Niedrigere Wand: nur noch 7.8-mal weniger",
+            "setting": "Wand 4 eV.",
+            "reads": "Eine Arbeit über die Regelung solcher Mikroskope schreibt den Exponenten als 1.025 mal Abstand in Ångström mal Wurzel der Wand in eV.",
+            "why": "Prüft den Einfluss der Wand mit der Formel der Quelle. Die Abweichung kommt von deren gerundeter Zahl 1.025."
+          },
+          "gap": {
+            "title": "1 nA fliesst bei 0.46 nm",
+            "setting": "Wand 5 eV, eingestellt 1 nA.",
+            "reads": "Die Quellen geben Landauers Formel für den Leitwert und das Abklingen in der Lücke.",
+            "why": "Prüft den Abstand mit den eingesetzten Zahlen, von Hand gerechnet. Bis auf Rundung genau.",
+            "step": "Ohne Lücke flössen 77.5 µS mal 0.5 V, also 38 700 nA. Bis 1 nA muss der Strom um den Logarithmus davon fallen, 10.56. Geteilt durch 22.9 je Nanometer ergibt das 0.461 nm."
+          },
+          "atom": {
+            "title": "Über einem Atom fliesst doppelt so viel",
+            "setting": "Gleiche Höhe, Wand 5 eV, Nadel über einem Atom.",
+            "reads": "Gemessen wurden im Mittel 0.3 Å zwischen Atom und Mulde, auf Kupfer, Silber und Gold in Luft.",
+            "why": "Prüft, was der gemessene Höhenunterschied für den Strom ausmacht. Bis auf Rundung genau.",
+            "step": "0.03 nm mal 22.9 je Nanometer sind 0.687. e hoch 0.687 ist 1.99."
+          },
+          "layer": {
+            "title": "Eine Schicht höher: 119-mal so viel Strom",
+            "setting": "Gleiche Höhe, Wand 5 eV, Nadel über der oberen Schicht.",
+            "reads": "Die Quellen geben die Würfelkante von Kupfer und den Schichtabstand dicht gepackter Kugeln.",
+            "why": "Prüft die Stufe auf einem zweiten Weg, über dicht gepackte Kugeln. Bis auf Rundung genau.",
+            "step": "Die Atome liegen 0.3615 / √2 = 0.2556 nm auseinander, die Schichten 0.8165-mal so weit, 0.2087 nm. Mal 22.9 je Nanometer sind das 4.78, und e hoch 4.78 ist 119."
+          },
+          "settle": {
+            "title": "Mit Anteil 0.3 braucht es sieben Korrekturen",
+            "setting": "Gleicher Strom, korrigierter Anteil 0.3.",
+            "reads": "Die Quelle beschreibt die Regelung: Der Fehler ist der Unterschied der Logarithmen, die Korrektur macht ihn kleiner.",
+            "why": "Prüft die Regelung, Korrektur für Korrektur abgezogen. Genau.",
+            "step": "Von 1 bleiben 0.7, 0.49, 0.343, 0.240, 0.168, 0.118 und 0.082. Der siebte Wert liegt zum ersten Mal unter einem Zehntel."
+          }
+        }
+      },
+      "symbols": {
+        "stm_kappa": "wie schnell die Welle in der Lücke abklingt",
+        "stm_current": "Strom durch die Lücke",
+        "stm_gap": "Abstand der Nadel vom Kupfer",
+        "stm_wall": "Höhe der Wand: Energie, die den Elektronen fehlt",
+        "stm_voltage": "Spannung zwischen Nadel und Kupfer, 0.5 V",
+        "stm_spacing": "Abstand benachbarter Atome",
+        "stm_layer": "Höhe einer Schicht",
+        "stm_cell": "Kante des Kristallwürfels von Kupfer, 0.3615 nm",
+        "stm_steps": "Zahl der Korrekturen",
+        "stm_quantum": "Leitwert eines vollkommen durchlässigen Weges, 2e²/h",
+        "stm_over_atom": "Strom über einem Atom",
+        "stm_over_hollow": "Strom über einer Mulde",
+        "stm_swell": "Höhe, um die ein Atom vorsteht",
+        "stm_lower": "Strom über der unteren Schicht",
+        "stm_upper": "Strom über der oberen Schicht, gleiche Höhe",
+        "stm_off": "Höhenunterschied nach n Korrekturen"
+      }
+    }
+  }
+}

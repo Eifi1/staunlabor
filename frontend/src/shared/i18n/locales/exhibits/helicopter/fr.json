@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "helicopter": {
+      "at": {
+        "hover": "Un petit hélicoptère se tient en l’air, vu d’en haut. Son moteur fait tourner le grand rotor vers la gauche. Au bout d’une longue poutre, un deuxième rotor, petit, pousse la queue de côté.",
+        "play": "Arrêtez le petit rotor et regardez ce que fait la cabine. Remettez-le en marche, chargez davantage, et cherchez la poussée qui garde le nez immobile. Que se passe-t-il si le moteur tombe en panne ?"
+      },
+      "view_scene": "Un hélicoptère vu d’en haut : le grand rotor, la cabine et le petit rotor au bout de la poutre",
+      "view_balance": "Deux barres : les couples sur la cabine et la puissance des deux rotors",
+      "view_chart": "La poussée nécessaire à la queue selon la masse de l’hélicoptère, avec quatre mesures",
+      "view_ways": "Trois hélicoptères vus d’en haut : avec rotor de queue, avec deux rotors sur un mât, avec deux rotors l’un derrière l’autre",
+      "scene": {
+        "engine": "Moteur en marche",
+        "no_engine": "Moteur arrêté",
+        "still": "Cabine immobile",
+        "right": "à droite : {{rate}} °/s",
+        "left": "à gauche : {{rate}} °/s",
+        "push": "Poussée arrière : {{push}} N",
+        "turns": "{{turns}} tours"
+      },
+      "balance": {
+        "torque": "Couple sur la cabine",
+        "power": "Puissance du moteur",
+        "back": "queue, à gauche : {{nm}} N·m",
+        "turns": "rotor, à droite : {{nm}} N·m",
+        "lift": "rotor du haut : {{kw}} kW",
+        "tail": "rotor de queue : {{kw}} kW",
+        "caption": "Si les barres du haut ont la même longueur, la cabine reste immobile. Quand le rotor de queue tourne sans moteur, il tire sa puissance de l’élan du grand rotor."
+      },
+      "chart": {
+        "up": "Poussée à la queue en N",
+        "along": "Masse en kg",
+        "read": "mesuré en vol stationnaire",
+        "caption": "La poussée qui retient la cabine. La ligne est calculée ; les cercles ont été relevés par le constructeur sur le vrai hélicoptère, à 2 m du sol (publié en 1973)."
+      },
+      "ways": {
+        "tail": "rotor de queue",
+        "mast": "deux sur un mât",
+        "tandem": "l’un derrière l’autre",
+        "caption": "Trois façons de se débarrasser du couple : pousser à l’arrière en sens contraire, ou faire tourner deux rotors en sens opposés."
+      },
+      "play": {
+        "title": "Retenir la cabine",
+        "hint": "Arrêtez le rotor de queue : la cabine tourne en sens inverse du rotor. Remettez-le en marche et tenez le nez avec la poussée, comme le pilote avec les pédales.",
+        "caption": "La flèche extérieure montre comment tourne la cabine, en temps réel. Le grand rotor fait en réalité huit tours par seconde ; ici, il est 16 fois plus lent.",
+        "hold": "Compenser",
+        "layout": "Qu’est-ce qui retient la cabine ?",
+        "layouts": {
+          "tail": "rotor de queue en marche",
+          "stopped": "rotor de queue arrêté",
+          "pair": "deux rotors en haut"
+        },
+        "engine": "Le moteur entraîne le rotor",
+        "engine_hint": "Si le moteur tombe en panne, l’hélicoptère descend, et l’air venant d’en bas fait tourner le rotor. La descente n’est pas dessinée ici.",
+        "push": "Poussée à la queue",
+        "push_hint": "La force avec laquelle le petit rotor pousse la queue de côté. Le pilote la règle avec les pédales.",
+        "mass": "Masse de l’hélicoptère",
+        "mass_hint": "Plus de charge demande plus de puissance en haut, donc plus de poussée à l’arrière. Le repère : 1089 kg.",
+        "arm": "Bras de levier",
+        "arm_hint": "La distance entre le mât et le petit rotor. Le repère : 4,62 m, comme construit.",
+        "torque_tile": "Couple du rotor",
+        "hold_tile": "Poussée nécessaire à la queue",
+        "rate_tile": "Rotation à droite",
+        "main_tile": "Rotor du haut",
+        "tail_tile": "Rotor de queue",
+        "share_tile": "Part du rotor de queue",
+        "status": {
+          "held": "La poussée arrière annule le couple : la cabine reste immobile.",
+          "braking": "La poussée est maintenant la bonne. La cabine tourne encore, et le rotor de queue en marche la freine.",
+          "right": "Il manque de la poussée à l’arrière : le nez tourne à droite, à la fin à {{rate}} °/s. Il faudrait {{hold}} N.",
+          "left": "Il y a trop de poussée à l’arrière : le nez tourne à gauche, à la fin à {{rate}} °/s. {{hold}} N suffiraient.",
+          "stopped": "Le rotor de queue est arrêté, et rien ne retient la cabine. Partie de l’arrêt, elle a fait un tour après {{first}} s, et elle va de plus en plus vite.",
+          "pair": "Deux rotors tournent en sens opposés et leurs couples s’annulent : la cabine reste immobile, sans rotor de queue.",
+          "off": "Sans moteur, pas de couple : l’air entraîne le rotor, et la cabine reste immobile, même sans poussée à la queue.",
+          "off_push": "Sans moteur, pas de couple : la poussée à la queue est maintenant de trop et tourne le nez à gauche. Supprimez-la.",
+          "off_turning": "Sans moteur, plus aucun couple n’entraîne la cabine. Elle ne tourne plus que sur son élan.",
+          "over": "Après trois tours, l’image s’arrête."
+        }
+      },
+      "model": {
+        "intro": "Qui fait tourner quelque chose est lui-même tourné en sens inverse. Le moteur est dans la cabine et fait tourner le rotor à gauche ; tout aussi fort, le rotor fait tourner la cabine à droite. Au sol, les patins la retiennent ; en l’air, rien.",
+        "torque": "La force avec laquelle le rotor fait tourner la cabine découle de sa puissance et de sa vitesse. À 142 kW et 483 tours par minute, cela fait environ 2810 N·m.",
+        "power": "Cette puissance a deux parts. La première tient l’hélicoptère en l’air : le rotor projette de l’air vers le bas. La seconde tire les pales à travers l’air.",
+        "numbers": "À 1089 kg, un rotor parfait demanderait 99 kW ; celui-ci en demande 142 dans le modèle. Les coefficients viennent d’un rapport de la NASA de 1979 sur un autre hélicoptère, plus grand ; rien n’est ajusté.",
+        "hold": "Le petit rotor pousse en sens contraire, au bout d’un long levier. À 4,62 m derrière le mât, 608 N suffisent, autant que le poids de 62 kg. Il lui faut pour cela 14 kW, 9 % de la puissance des deux rotors.",
+        "arm": "Une poutre plus longue économise de la puissance : à 7 m, 401 N et 5,7 % de la puissance suffisent ; à 4 m, il faudrait 702 N et 10,6 %. Qu’une longue poutre soit plus lourde et plus dure à tourner n’est pas compté ici.",
+        "no_engine": "Si le moteur tombe en panne, l’air entraîne le rotor pendant que l’hélicoptère descend. Plus rien dans la cabine ne fait alors tourner le rotor, et le couple disparaît. Le manuel de l’autorité américaine de l’aviation, la FAA, écrit qu’il ne s’en produit pratiquement plus.",
+        "blade": "Chaque pale est une aile qui vole en rond. Ce qui porte une aile :"
+      },
+      "computed": {
+        "turn": "Ce qui reste du couple du rotor après la poussée contraire accélère la cabine. Un rotor de queue en marche freine en outre toute rotation : quand la queue balaie, l’air l’aborde autrement. S’il est arrêté, le dernier terme disparaît.",
+        "step": "Pour chaque image, la page calcule la rotation suivante à partir de la précédente. Tant que rien n’est modifié, le pas est exact, quelle que soit sa durée. S’il manque un dixième de la poussée, la rotation finit à 19 °/s.",
+        "sources": "Le calcul porte sur le Hughes OH-6A, un hélicoptère léger de l’armée américaine, car ses données sont publiques. Le moment d’inertie et le frein figurent dans un rapport de la NASA de 1979 ; le frein est une estimation du constructeur et vaut pour de petites rotations. Le modèle retrouve la poussée mesurée à 6 % près et la puissance du moteur à 7 % près. La puissance du rotor de queue ressort de 8 à 13 % trop faible.",
+        "left_out": "Sont laissés de côté le vent du grand rotor sur la cabine et la queue, le sol, les pertes dans les engrenages et la résistance de l’air à la cabine qui tourne. Un vrai hélicoptère ne tournerait donc pas de plus en plus vite sans fin."
+      },
+      "sweet": {
+        "trick": "En l’air, il n’y a pas de sol sur lequel s’appuyer. Il faut donc autre chose pour ramener la cabine : le petit rotor s’appuie sur l’air, au bout d’un long levier. Sans lui, dans le modèle, la cabine aurait fait un tour après 2,1 s.",
+        "pair": "On peut aussi s’en passer : deux rotors qui tournent en sens opposés annulent leurs couples, et toute la puissance sert à porter. Dans le modèle, le même moteur soulèverait 88 kg de plus. Que deux rotors superposés se gênent n’est pas compté, et la mécanique devient plus complexe.",
+        "chair": "Une expérience apparentée se fait sur une chaise pivotante : qui y retourne une roue en rotation se met à tourner lui-même :"
+      },
+      "symbols": {
+        "Q": "couple du rotor sur la cabine",
+        "P": "puissance du rotor",
+        "Omega": "vitesse de rotation du rotor, 50,6 rad/s",
+        "T": "force avec laquelle le rotor porte ou pousse",
+        "rho": "masse volumique de l’air, 1,225 kg/m³",
+        "A": "surface balayée par le rotor",
+        "kappa": "combien de fois plus demande un vrai rotor : 1,15 en haut, 1,4 à l’arrière",
+        "sigma": "part de la surface couverte par les pales : 0,054 en haut, 0,118 à l’arrière",
+        "c": "coefficient de traînée des pales : 0,008 en haut, 0,0107 à l’arrière",
+        "u": "vitesse des bouts de pale, 203 m/s en haut, 211 m/s à l’arrière",
+        "F": "poussée du rotor de queue",
+        "l": "bras de levier, du mât au rotor de queue",
+        "omega": "rotation de la cabine, positive à droite",
+        "I": "moment d’inertie de la cabine, 960 kg·m²",
+        "b": "frein dû au rotor de queue en marche, 0,8645 par seconde",
+        "omega_end": "rotation finale",
+        "dt": "temps jusqu’à l’image suivante"
+      }
+    },
+    "checks": {
+      "cases": {
+        "helicopter": {
+          "hold": {
+            "title": "La poussée en vol stationnaire : 130 livres",
+            "setting": "1089 kg, bras de 4,62 m, la poussée retient juste.",
+            "reads": "Hughes Helicopters pour la NASA (1973) : en vol stationnaire libre à 2400 livres (1089 kg), le rotor de queue de l’OH-6A poussait avec 130 livres, soit 578 N.",
+            "why": "Vérifie le couple et le levier sur le réel : 608 N. Le modèle ignore le sol qui, 2 m plus bas, aidait à porter. On admet 6 %."
+          },
+          "light": {
+            "title": "Moins chargé : 93 livres",
+            "setting": "771 kg, bras de 4,62 m, la poussée retient juste.",
+            "reads": "Le même tableau : à 1700 livres (771 kg), c’étaient 93 livres, 414 N.",
+            "why": "Vérifie comment la poussée croît avec la charge : 411 N."
+          },
+          "share": {
+            "title": "Presque un dixième pour le petit rotor",
+            "setting": "1089 kg, bras de 4,62 m, la poussée retient juste.",
+            "reads": "Le même tableau : sur les 215 hp du moteur, le rotor de queue en prenait 20,9, soit 0,097.",
+            "why": "Vérifie la part du rotor de queue : 0,090. Son coefficient est une moyenne pour un autre hélicoptère ; on admet donc 10 %."
+          },
+          "momentum": {
+            "title": "Ce qu’il faut à un rotor parfait : 99,1 kW",
+            "setting": "1089 kg ; le grand rotor a un rayon de 4,013 m.",
+            "reads": "Wikipédia, « Momentum theory » : pour tenir une poussée T, un rotor en vol stationnaire demande au moins la racine de T³/(2ρA).",
+            "why": "Vérifie la plus grande part de la puissance : 99,1 kW des deux façons."
+          },
+          "first_turn": {
+            "title": "Un tour en 2,12 s",
+            "setting": "1089 kg, le rotor de queue arrêté, la cabine part de l’arrêt.",
+            "reads": "Les sources donnent la poussée mesurée, le bras de levier et le moment d’inertie pour deux chargements.",
+            "why": "Vérifie à quelle vitesse la cabine part sans rotor de queue : 2,07 s. À la main, c’est le couple tiré de la poussée mesurée ; sur la page, le couple calculé, 5 % plus grand. On admet 3 %.",
+            "step": "130 livres font 578 N ; fois 4,62 m, cela donne 2673 N·m. Le moment d’inertie à 1089 kg se trouve entre 934 et 979 : 960 kg·m². La cabine gagne donc 2,79 rad/s chaque seconde. Un tour, 2π, vaut la moitié de cela fois le temps au carré."
+          },
+          "settled": {
+            "title": "Un dixième de poussée en moins : 19,4 °/s",
+            "setting": "1089 kg, 547 N au lieu de 608 N à la queue.",
+            "reads": "NASA CR-3144 (1979) : en vol stationnaire, l’OH-6A freine une rotation autour de l’axe vertical de 0,8645 par seconde ; et aussi masse, pales et moment d’inertie.",
+            "why": "Vérifie le calcul de la page après une minute contre celui à la main : 19,4 °/s des deux façons.",
+            "step": "Il reste un dixième de 2810 N·m, soit 281 N·m. La rotation croît jusqu’à ce que le frein soit aussi fort : 281 divisé par 960 et par 0,8645 donne 0,339 rad/s."
+          }
+        }
+      },
+      "symbols": {
+        "helicopter_Q": "couple du rotor sur la cabine",
+        "helicopter_P": "puissance du rotor",
+        "helicopter_F": "poussée du rotor de queue",
+        "helicopter_I": "moment d’inertie de la cabine, 960 kg·m²",
+        "helicopter_arm": "bras de levier, du mât au rotor de queue",
+        "helicopter_Omega": "vitesse de rotation du rotor, 50,6 rad/s",
+        "helicopter_b": "frein dû au rotor de queue en marche, 0,8645 par seconde",
+        "helicopter_omega_end": "rotation finale",
+        "helicopter_rho": "masse volumique de l’air, 1,225 kg/m³",
+        "helicopter_A": "surface balayée par le rotor",
+        "helicopter_T": "force avec laquelle le rotor porte",
+        "helicopter_Pt": "puissance du rotor de queue",
+        "helicopter_eta": "part du rotor de queue",
+        "helicopter_time": "durée du premier tour",
+        "helicopter_Fh": "poussée qui retient la cabine"
+      }
+    }
+  }
+}

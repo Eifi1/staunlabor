@@ -14,7 +14,7 @@ of its two pages; the French scans at Gallica sit behind a bot challenge and
 were not read.
 
 There is no time loop: the page plays the browser port (``simulate/hanoi.ts``),
-held to this engine by ``engine-cases.json``; what is measured here is what the
+held to this engine by ``simulate/cases``; what is measured here is what the
 page shows, the engine's :func:`figures`, :func:`best_move`, :func:`pegs_after`
 and :func:`count`. The expected values are the sources' rules worked by hand,
 never the engine's closed forms.

@@ -1,0 +1,194 @@
+{
+  "experiments": {
+    "fuelcell": {
+      "at": {
+        "cell": "Links strömt Wasserstoff ein, rechts Luft. Dazwischen liegt eine dünne Haut aus Kunststoff, auf beiden Seiten mit etwas Platin belegt. Ein Draht führt aussen herum von einer Seite zur anderen, und daran hängt eine Lampe. Sie leuchtet, und rechts tropft Wasser heraus. Eine Flamme gibt es nicht.",
+        "play": "Stellen Sie ein, wie viel Strom die Zelle liefern soll, und schauen Sie, was aus der Energie des Wasserstoffs wird. Gerechnet ist mit einer Zelle von 25 cm², die 2012 in Ankara vermessen wurde. Bei welchem Strom gibt sie am meisten Leistung, und wie viel wird dann zu Wärme?"
+      },
+      "view_scene": "Eine Brennstoffzelle im Schnitt: links Wasserstoff, rechts Luft, dazwischen die Haut; darüber der Draht mit der Lampe",
+      "view_chart": "Spannung und Leistung einer Zelle über dem Strom, dazu ein Balken, der die Energie des Wasserstoffs aufteilt",
+      "view_split": "Dieselbe Menge Wasserstoff in einer Flamme, in einer verlustfreien Zelle und in dieser Zelle: elektrische Energie und Wärme",
+      "view_ways": "Was vom Strom des Kraftwerks nach jedem Schritt bis zum Rad übrig ist, über Wasserstoff und über einen Akku",
+      "scene": {
+        "hydrogen": "Wasserstoff",
+        "air": "Luft",
+        "skin": "Haut",
+        "water": "Wasser",
+        "stack": "1 von {{cells}} Zellen"
+      },
+      "chart": {
+        "lamp": "Spannung: geht in die Lampe",
+        "reaction": "Reaktion am Platin: Wärme",
+        "skin": "Weg durch die Haut: Wärme",
+        "supply": "Nachschub der Gase: Wärme",
+        "always": "Wärme, auch im besten Fall",
+        "power": "Leistung (eigene Höhe)",
+        "measured": "gemessen, wie im Labor",
+        "up": "Spannung einer Zelle in V",
+        "along": "Strom in A",
+        "ideal": "höchstens {{v}} V",
+        "whole": "alle Energie: {{v}} V",
+        "caption": "Eine Zelle. Der Balken steht beim eingestellten Strom und teilt die ganze Energie des Wasserstoffs auf. Die Ringe sind Messungen an der wirklichen Zelle; sie passen, solange Platin, Haut und Nachschub wie gemessen stehen."
+      },
+      "split": {
+        "flame": "In einer Flamme",
+        "best": "Zelle ohne Verluste",
+        "cell": "Diese Zelle bei 6 A",
+        "parts": "{{work}} kJ elektrische Energie, {{heat}} kJ Wärme",
+        "work": "elektrische Energie",
+        "heat": "Wärme",
+        "caption": "Ein Mol Wasserstoff, das sind 2 g, gibt immer 286 kJ ab. Der Weg entscheidet, wie viel davon elektrische Energie wird."
+      },
+      "ways": {
+        "by_hydrogen": "Über Wasserstoff",
+        "by_battery": "Über einen Akku",
+        "start": "Strom vom Kraftwerk",
+        "electrolysis": "Elektrolyse",
+        "transport": "Verdichten, Transport",
+        "cell": "Brennstoffzelle",
+        "inverter": "Wechselrichter",
+        "motor": "Motor",
+        "grid": "Stromnetz",
+        "charger": "Ladegerät",
+        "battery": "Akku",
+        "caption": "Was nach jedem Schritt vom Strom des Kraftwerks übrig ist. Die Anteile je Schritt hat der Verband Transport & Environment 2020 für das Jahr 2030 angenommen."
+      },
+      "play": {
+        "title": "Strom ziehen",
+        "hint": "Ziehen Sie mehr Strom, und die Spannung sinkt. Suchen Sie den Strom mit der grössten Leistung und schauen Sie, wie viel vom Wasserstoff dabei zu Wärme wird. Ändern Sie dann Platin, Haut oder Nachschub.",
+        "caption": "Die Wasserstoffkerne gehen durch die Haut, die Elektronen aussen herum durch die Lampe. Rechts werden beide mit Sauerstoff zu Wasser. Das Tempo ist nicht das wirkliche.",
+        "to_peak": "Grösste Leistung",
+        "to_measured": "Wie gemessen",
+        "catalyst": "Platin: Wie leicht läuft die Reaktion?",
+        "catalysts": {
+          "poorer": "100-mal schlechter",
+          "measured": "wie gemessen",
+          "better": "100-mal besser"
+        },
+        "current": "Strom",
+        "current_hint": "So viel Ladung fliesst je Sekunde durch die Lampe. Die Marke steht bei der grössten Leistung, der Regler endet beim grössten Strom, den die Zelle hergibt.",
+        "skin": "Widerstand der Haut",
+        "skin_hint": "So schwer kommen die Wasserstoffkerne hindurch. Trocknet die Haut aus, steigt der Widerstand. Die Marke: 19.8 mΩ, aus den Messungen bestimmt.",
+        "supply": "Nachschub reicht für",
+        "supply_hint": "Mehr Strom geben die Gase nicht her, die am Platin ankommen. Die Marke: 18 A, aus den Messungen bestimmt.",
+        "cells": "Zellen hintereinander",
+        "cells_hint": "Durch alle fliesst derselbe Strom, ihre Spannungen zählen sich zusammen. Die Marke: 20 Zellen, bei 6 A gut 12 V.",
+        "power_tile": "Leistung an der Lampe",
+        "heat_tile": "Wärme",
+        "share_tile": "Vom Wasserstoff wird Strom",
+        "volts_tile": "Spannung je Zelle",
+        "hydrogen_tile": "Wasserstoff",
+        "water_tile": "Wasser",
+        "kilogram_tile": "Strom aus 1 kg Wasserstoff",
+        "most_tile": "Grösste Leistung",
+        "status": {
+          "short": "Bei {{a}} A bleibt keine Spannung für die Lampe übrig: Die ganze Energie des Wasserstoffs wird in der Zelle zu Wärme.",
+          "runs": "{{a}} A bei {{v}} V je Zelle: Die Lampe bekommt {{w}} W, das sind {{share}} % der Energie des Wasserstoffs.",
+          "peak": "Mehr Leistung gibt diese Zelle nicht her.",
+          "under": "Mehr Strom gäbe mehr Leistung, bis {{peak}} A, aber weniger Energie aus jedem Gramm Wasserstoff.",
+          "over": "Das ist zu viel: Bei {{peak}} A gäbe es mehr Leistung, und jedes Gramm Wasserstoff brächte mehr elektrische Energie."
+        }
+      },
+      "model": {
+        "intro": "In einer Flamme treffen Wasserstoff und Sauerstoff direkt aufeinander, und alles wird Wärme. Die Brennstoffzelle macht aus denselben Stoffen dasselbe Wasser, trennt die Reaktion aber in zwei Hälften.",
+        "halves": "Links gibt der Wasserstoff am Platin seine Elektronen ab (obere Zeile). Rechts nimmt der Sauerstoff sie auf und wird mit den Wasserstoffkernen zu Wasser (untere Zeile). Die Haut lässt die Kerne durch, die Elektronen nicht. Diese müssen aussen herum, und das ist der Strom.",
+        "ideal": "Ein Mol Wasserstoff gibt 286 kJ ab, wenn flüssiges Wasser entsteht. Davon können bei 25 °C höchstens 237 kJ elektrische Energie werden, 83 %. Verteilt auf zwei Elektronen je Molekül sind das 1.23 V. Bei 60 °C, der Temperatur der vermessenen Zelle, sind es noch 1.20 V.",
+        "backwards": "Rückwärts läuft dieselbe Reaktion, wenn Strom Wasser zerlegt. Dort sind 1.23 V das Mindeste, hier sind sie das Höchste:",
+        "losses": "Sobald Strom fliesst, fehlt Spannung, aus drei Gründen: Die Reaktion am Platin braucht einen Antrieb, die Haut hat einen Widerstand, und bei grossem Strom kommen die Gase nicht mehr schnell genug nach.",
+        "curve": "Von der höchsten Spannung gehen drei Verluste ab. Der erste wächst mit dem Logarithmus des Stroms: Er ist schon bei wenig Strom gross und steigt dann nur noch langsam. Der zweite wächst gleichmässig. Der dritte bleibt klein, bis der Strom fast den Nachschub aufbraucht.",
+        "numbers": "Die vier Zahlen der Zelle, α, I₀, Rₛ und der Strom, für den der Nachschub reicht, stammen aus einer Masterarbeit der METU in Ankara (2012), angepasst an eine wirkliche Zelle. Die Kurve trifft deren zwölf Messungen mit Strom auf 24 mV genau. Bei 6 A verliert sie im Modell 0.46 V an die Reaktion, 0.12 V an die Haut und 0.01 V an den Nachschub. Ohne Strom gilt die Formel nicht: Gemessen wurden da 0.97 V, nicht 1.20 V.",
+        "share": "Die Spannung verrät, welcher Teil der Energie elektrisch wird. 1.48 V wäre alles. Bei 6 A bleiben 0.61 V, also 41 %; bei 1 A sind es 53 %, dafür nur 0.8 W.",
+        "stack": "Eine Zelle gibt weniger als ein Volt. Für mehr stellt man viele hintereinander: 20 von ihnen geben bei 6 A 12.3 V und 74 W.",
+        "round_trip": "Wasserstoff ist hier ein Speicher, keine Quelle: Reinen Wasserstoff muss man erst herstellen. Zerlegt man dafür Wasser bei 1.9 V, kostet ein Kilogramm 50.5 kWh. Diese Zelle gibt daraus bei 6 A 16.3 kWh zurück, 32 %.",
+        "ways": "Und ein Auto? Jeder Schritt lässt einen Teil übrig, und die Anteile multiplizieren sich. Von 100 kWh des Kraftwerks kommen so 36 über Wasserstoff ans Rad und 78 über einen Akku, 2.2-mal so viel.",
+        "ways_real": "Das sind Annahmen für 2030, und ihre Brennstoffzelle ist mit 56 % besser als unsere kleine. Das Paul Scherrer Institut kommt 2025 auf einen ähnlichen Abstand: Ein Auto mit Wasserstoff brauche zweieinhalbmal so viel Strom wie eines mit Akku. Über Gewicht, Tankzeit und Kosten sagt diese Rechnung nichts.",
+        "battery": "Wie der Akku seinen Strom speichert:"
+      },
+      "computed": {
+        "system": "Es läuft keine Zeit: Zu jedem Strom gehört eine Spannung, und die Formel gibt sie direkt. Nur zwei Ströme muss der Rechner suchen, den mit der grössten Leistung und den grössten überhaupt.",
+        "peak": "Die Leistung ist Spannung mal Strom. Am grössten ist sie dort, wo etwas mehr Strom gerade so viel Spannung kostet, dass sich beides aufhebt.",
+        "solved": "Nach dem Strom auflösen lässt sich das nicht. Darum wird ein Bereich, in dem die Lösung liegt, sechzigmal halbiert. Für die vermessene Zelle ergibt das 5.7 W bei 14.7 A und 0.39 V; nur 26 % der Energie des Wasserstoffs werden dann elektrisch.",
+        "left_out": "Weggelassen ist, was sich mit der Zeit ändert: wie die Zelle warm wird, wie die Haut feucht bleibt oder austrocknet, wie das Platin altert. Auch der Strom für Pumpen und Lüfter fehlt, und der Wasserstoff, der ungenutzt durch die Haut oder wieder hinaus geht. Eine wirkliche Anlage gibt darum weniger ab. Verstellen Sie Platin, Haut oder Nachschub, so rechnet das Modell weiter; gemessen ist nur die eine Zelle."
+      },
+      "sweet": {
+        "trick": "Man lässt Wasserstoff und Sauerstoff nicht zusammenkommen. Sie dürfen Wasser werden, aber nur, wenn die Elektronen einen Umweg nehmen, und in den Umweg hängt man die Lampe. Was in der Flamme nur wärmt, treibt hier zum Teil einen Strom an.",
+        "numbers": "Ohne Verluste würden von 286 kJ 237 zu elektrischer Energie, und 49 blieben auch dann Wärme. Unsere Zelle macht bei 6 A 118 kJ elektrische Energie und 168 kJ Wärme. Dabei braucht sie in einer Stunde 0.23 g Wasserstoff und macht daraus 2.0 g Wasser, rund neunmal so viel, denn der Sauerstoff wiegt mit.",
+        "lemons": "Auch die Zitronenbatterie schickt Elektronen aussen herum. Dort löst sich ein Zinknagel auf; hier strömt der Brennstoff einfach nach:"
+      },
+      "symbols": {
+        "H2": "Wasserstoff, zwei Atome je Molekül",
+        "O2": "Sauerstoff, zwei Atome je Molekül",
+        "Hplus": "Wasserstoffkern, positiv geladen",
+        "e": "Elektron",
+        "H2O": "Wasser",
+        "E": "höchste Spannung, ohne Verluste",
+        "dG": "Energie, die höchstens elektrisch wird, je Mol Wasserstoff",
+        "dH": "ganze Energie je Mol Wasserstoff",
+        "F": "Faraday-Konstante, die Ladung eines Mols Elektronen",
+        "U": "Spannung einer Zelle",
+        "I": "Strom",
+        "alpha": "wie gut ein Mehr an Spannung die Reaktion antreibt, 0.778",
+        "I0": "Austauschstrom: so rege ist das Platin ohne Antrieb, 0.022 mA",
+        "Rs": "Widerstand der Haut und der Kontakte",
+        "IL": "Strom, für den der Nachschub gerade reicht",
+        "R": "Gaskonstante",
+        "T": "Temperatur, vom absoluten Nullpunkt gezählt",
+        "eta": "Anteil der Energie, der elektrisch wird",
+        "etaH": "Anteil am Rad über Wasserstoff",
+        "etaB": "Anteil am Rad über einen Akku",
+        "P": "Leistung"
+      }
+    },
+    "checks": {
+      "cases": {
+        "fuelcell": {
+          "ideal": {
+            "title": "Höchstens 83 % werden elektrische Energie",
+            "setting": "6 A, wie gemessen; der Anteil hängt nicht davon ab.",
+            "reads": "US-Energieministerium, Fuel Cell Handbook (2004): Von 285.8 kJ je Mol sind bei 25 °C 237.1 kJ als Arbeit nutzbar, 0.83.",
+            "why": "Prüft die Grenze der Seite: 0.8300 gegen 0.8296. Die Seite rechnet mit anderen Tabellenwerten."
+          },
+          "rule": {
+            "title": "Die Faustregel: 0.675 mal die Spannung",
+            "setting": "6 A, wie gemessen.",
+            "reads": "Fuel Cell Handbook: Der Wirkungsgrad einer Zelle ist 0.675 mal ihre Spannung. Die Spannung selbst rechnen wir mit den Zahlen der Masterarbeit nach.",
+            "why": "Prüft den Anteil, den die Seite angibt: 0.414 auf beiden Wegen."
+          },
+          "six_tenths": {
+            "title": "Gemessen bei 0.60 V: 6.04 A",
+            "setting": "6.04 A, wie gemessen.",
+            "reads": "Masterarbeit von B. Özsan (METU, Ankara 2012), Tabelle A.1: Bei 0.60 V flossen 6.04 A.",
+            "why": "Prüft die Kurve an der wirklichen Zelle: 0.612 V. An dieselbe Zelle sind die vier Zahlen angepasst; geprüft ist also die Anpassung, nicht eine Vorhersage. Erlaubt sind 4 %."
+          },
+          "four_tenths": {
+            "title": "Gemessen bei 0.40 V: 14.78 A",
+            "setting": "14.78 A, wie gemessen.",
+            "reads": "Dieselbe Tabelle: Bei 0.40 V flossen 14.78 A.",
+            "why": "Prüft das andere Ende der Kurve, nahe der grössten Leistung: 0.387 V. Erlaubt sind 6 %."
+          },
+          "peak": {
+            "title": "Die grösste Leistung: 0.23 W je cm²",
+            "setting": "14.67 A, wie gemessen.",
+            "reads": "Dieselbe Arbeit: Die grösste Leistung war 0.23 W je cm², bei 25 cm² Fläche also 5.75 W.",
+            "why": "Prüft die Spitze, die der Rechner sucht: 5.73 W. Die Quelle gibt zwei Stellen, darum sind 2.2 % erlaubt."
+          },
+          "wheel": {
+            "title": "Zweieinhalbmal so viel Strom",
+            "setting": "6 A, wie gemessen; die Kette bis zum Rad hängt nicht davon ab.",
+            "reads": "Paul Scherrer Institut (2025): Ein Auto mit Wasserstoff braucht zweieinhalbmal so viel Strom wie eines mit Akku. Die Anteile je Schritt: Transport & Environment (2020), für 2030.",
+            "why": "Prüft den Vergleich der beiden Wege: 2.2. Zwei Quellen mit eigenen Annahmen, darum sind 15 % erlaubt."
+          }
+        }
+      },
+      "symbols": {
+        "fuelcell_dG": "Energie, die höchstens elektrisch wird",
+        "fuelcell_dH": "ganze Energie des Wasserstoffs",
+        "fuelcell_eta": "Anteil der Energie, der elektrisch wird",
+        "fuelcell_U": "Spannung einer Zelle",
+        "fuelcell_P": "grösste Leistung der Zelle",
+        "fuelcell_etaB": "Anteil am Rad über einen Akku",
+        "fuelcell_etaH": "Anteil am Rad über Wasserstoff"
+      }
+    }
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "spark": {
+      "at": {
+        "tube": "En un tubo de vidrio, dos discos metálicos se miran de frente, a un centímetro uno del otro. Están conectados a una fuente de alta tensión, y el tubo a una bomba.",
+        "pump": "A presión normal no pasa nada hasta que la fuente da decenas de miles de voltios; entonces salta una chispa con un chasquido. Bombee el aire hacia fuera, y bastan unos cientos de voltios: el hueco se llena de un brillo suave. Siga bombeando, y la tensión necesaria vuelve a subir, abruptamente; en un vacío casi perfecto el hueco ya no se perfora en absoluto.",
+        "question": "Un aire más fino lo facilita, y uno aún más fino lo vuelve a dificultar. ¿Por qué?"
+      },
+      "view_scene": "El tubo con sus dos discos, la fuente y la bomba",
+      "view_curve": "La tensión a la que se perfora el hueco, frente a la presión",
+      "view_trick": "Recorridos libres e ionizaciones a través del hueco, frente a presión por distancia",
+      "play": {
+        "title": "Bombear el aire",
+        "hint": "Ponga en marcha la bomba y observe cuándo se perfora el gas con la tensión ajustada. «Mínimo» ajusta la presión a la que el hueco se perfora con más facilidad; «Dejar entrar aire» vuelve a llenar el tubo.",
+        "minimum": "Mínimo",
+        "vent": "Dejar entrar aire",
+        "gas": "Gas en el tubo",
+        "gases": {
+          "air": "Aire",
+          "nitrogen": "Nitrógeno",
+          "argon": "Argón",
+          "helium": "Helio",
+          "hydrogen": "Hidrógeno",
+          "co2": "Dióxido de carbono"
+        },
+        "supply": "Tensión de la fuente",
+        "supply_hint": "La tensión entre los discos. Las marcas: 1 kV como en esta página, y 30 kV, 3 kV por milímetro a lo largo de un centímetro.",
+        "pressure": "Presión en el tubo",
+        "pressure_hint": "La presión del gas, desde el aire de fuera, 101,3 kPa, hasta el límite de la bomba, 0,1 Pa. La marca: donde este hueco se perfora con más facilidad.",
+        "gap": "Distancia entre los discos",
+        "gap_hint": "Qué separación hay entre los dos discos. La marca: 1 cm como en esta página. Solo cuenta presión por distancia: el doble de distancia a la mitad de presión se perfora a la misma tensión.",
+        "gamma": "Rendimiento del cátodo γ",
+        "gamma_hint": "Cuántos electrones arranca un ion del gas del disco negativo al golpearlo: hasta uno de cada cien en níquel o cobre. Cuantos más, más fácilmente se mantiene sola la descarga. La marca: 0,01 como en esta página.",
+        "caption": "El tubo de lado: los dos discos (su separación dibujada a escala logarítmica), arriba la fuente, abajo la bomba. Cuando el gas se perfora, el hueco se ilumina: en gas denso como una chispa fina, en gas fino como un brillo que llena el tubo.",
+        "status": {
+          "lit": "El gas se perfora: a {{p}} el hueco necesita {{vb}}, y la fuente da {{supply}}.",
+          "dense": "Demasiado denso: a {{p}} el hueco necesita {{vb}}, pero la fuente solo da {{supply}}. Siga bombeando: por debajo de {{high}} se perfora.",
+          "thin": "Demasiado fino: a {{p}} el hueco vuelve a necesitar {{vb}}, más que los {{supply}} de la fuente. Por encima de {{low}} se perforaría.",
+          "weak": "La fuente solo da {{supply}}, y este hueco necesita al menos {{least}}, a {{at}}. A {{p}} necesita {{vb}}.",
+          "wall": "Demasiado fino para cualquier tensión: por debajo de {{wall}} un electrón encuentra menos de {{k}} recorridos libres en el hueco. Aunque cada uno ionizara, sus iones no arrancarían un electrón nuevo del cátodo."
+        },
+        "tiles": {
+          "breakdown": "Se perfora a",
+          "never": "a ninguna tensión",
+          "field": "Campo entonces",
+          "e_over_p": "E/p entonces",
+          "outside_fit": "fuera del rango de las constantes",
+          "least": "Tensión mínima",
+          "measured": "Mínima, medida",
+          "lights": "Se enciende bajo",
+          "out": "Se apaga bajo",
+          "too_weak": "fuente demasiado débil",
+          "paths": "Recorridos libres en el hueco",
+          "per_path": "Voltios por recorrido libre"
+        }
+      },
+      "scene": {
+        "supply": "Fuente",
+        "pump": "Bomba",
+        "breakdown": "Se perfora a",
+        "never": "nunca"
+      },
+      "chart": {
+        "caption": "La tensión a la que se perfora este hueco, frente a la presión, ambas en escala logarítmica: la ley de Paschen, a trazos donde las constantes del gas se usan más allá del campo para el que se ajustaron; punteada, la pared por debajo de la cual ninguna tensión basta. El anillo es la tensión mínima medida; para el aire, los puntos son las propias chispas de Paschen de 1889 y la cruz 3 kV por milímetro a presión normal. Donde la curva queda bajo la línea de la fuente, el gas se perfora.",
+        "axis_p": "presión (Pa)",
+        "wall": "pared",
+        "supply": "fuente"
+      },
+      "trick": {
+        "caption": "A través del hueco, frente a presión por distancia: los recorridos libres de un electrón (a trazos) y las ionizaciones que produce con el 1 kV de esta página (continua). Donde alcanzan la línea de lo necesario, sombreado, el hueco se perfora; punteado, el mínimo.",
+        "axis_pd": "p·d (Pa·m)",
+        "needed": "necesario: {{k}}",
+        "paths": "recorridos libres",
+        "ions": "ionizaciones a {{v}}"
+      },
+      "model": {
+        "intro": "Un gas siempre contiene unos pocos electrones libres, arrancados por la radiactividad natural o los rayos cósmicos. El campo entre los discos empuja cada uno hacia el disco positivo, y entre dos choques gana energía. Que un choque ionice una molécula depende de cuánto voló el electrón desde el anterior.",
+        "townsend": "El primer coeficiente de Townsend: las ionizaciones de un electrón por metro. A·p cuenta sus recorridos libres por metro, tantos más cuanto más denso es el gas, y e^(−B·p/E) es la parte de ellos lo bastante larga para ganar la energía necesaria. A y B se ajustan a mediciones para cada gas.",
+        "condition": "Cada electrón que cruza el hueco deja tras de sí e^(αd) − 1 iones. Derivan hacia el disco negativo, y cada uno que lo golpea arranca γ electrones. En cuanto estos sustituyen al electrón del que provienen, la descarga se mantiene sola: el gas se perfora.",
+        "condition_numbers": "Con γ = 0,01, un electrón por cada cien iones, un electrón debe producir ln 101 = 4,6 ionizaciones en su camino.",
+        "law": "La ley de Paschen: la condición con E = V/d, despejada para la tensión. Presión y distancia solo aparecen como su producto p·d.",
+        "law_numbers": "Para el aire, A = 10,95 por Pa·m y B = 273,8 V/(Pa·m), un centímetro a presión normal, 101,3 kPa, necesita 35,6 kV, un campo de 3,56 MV/m. Lo medido es menos, unos 3 MV/m (Wikipedia): allí E/p vale 35 V/(Pa·m), y las constantes se ajustaron a partir de 75; la fórmula se dibuja más allá de su rango. A presión normal da 5,1 kV/mm a lo largo de un milímetro y 2,75 kV/mm a lo largo de 10 cm; la tormenta de Kelvin toma 3 kV/mm para cualquier distancia.",
+        "least": "Donde la curva es más baja, su pendiente es nula: el producto al que el hueco se perfora con más facilidad, y allí la tensión es simplemente B por él. e es el número de Euler.",
+        "least_numbers": "Para el aire con γ = 0,01 la tensión mínima es 313,7 V a p·d = 1,146 Pa·m, 115 Pa a lo largo de un centímetro. Allí un electrón tiene 12,5 recorridos libres a través del hueco y gana 25,0 V en cada uno. Lo medido son 327 V a 0,756 Pa·m (Naidu, en el manual de Lux; Wikipedia: 327 V a lo largo de 7,5 µm a una atmósfera): el mínimo de la fórmula queda un 4 % más bajo, a 1,5 veces el producto.",
+        "wall": "A la izquierda del mínimo la curva sube cada vez más empinada, y en este producto su denominador es nulo: el hueco contiene justo ln(1 + 1/γ) recorridos libres. Aunque cada uno ionizara, los iones de un electrón no arrancarían uno nuevo del cátodo; por debajo, ninguna tensión perfora el hueco.",
+        "wall_numbers": "Para el aire con γ = 0,01: 4,6 recorridos libres, 0,42 Pa·m, 42 Pa a lo largo de un centímetro. Un tubo real ofrece allí a la descarga un camino más largo alrededor de los discos, que la ley no conoce.",
+        "gases": "A y B, y el rango de E/p en que valen, son los de la Wikipedia en alemán para seis gases (según Lehr y Ron, 2017); las tensiones mínimas medidas son las de Naidu. El mínimo de la fórmula se acerca para el aire y el helio, 314 frente a 327 V y 142 frente a 156 V, pero no para el argón, 217 frente a 137 V: las constantes se ajustaron donde la curva sube hacia la derecha, y γ depende del cátodo y del gas. Mueva γ y compruébelo.",
+        "paschen": "Paschen (1889) midió aire, hidrógeno y dióxido de carbono entre dos esferas de 1 cm de radio, con productos de 0,2 a 45 centímetros de mercurio por centímetros, y halló que, para un mismo gas, el producto de la presión por la distancia decide la tensión. Su aire son los puntos sobre la curva: de P·δ = 5 a 10 la fórmula queda a menos del 4 % de ellos, en su producto más pequeño un 41 % por debajo, en el mayor un 14 % por encima. Nunca alcanzó el mínimo; se encontró más tarde."
+      },
+      "computed": {
+        "system": "La ley de Paschen es una fórmula cerrada: la página calcula directamente la tensión para cada presión, y la curva punto a punto. Dónde una fuente perfora el hueco es la fórmula invertida: las ionizaciones α·d a esa tensión suben y bajan con p·d, máximas en p·d = V/B, y sus dos cruces con ln(1 + 1/γ) se hallan partiendo el intervalo por la mitad 64 veces, una vez a cada lado del pico.",
+        "pump": "La bomba extrae cada segundo el mismo volumen S del volumen Vᵣ del tubo: la presión baja en proporción a sí misma, una ecuación diferencial lineal de primer orden, y su solución es una exponencial.",
+        "pump_numbers": "La bomba de la página tiene Vᵣ/S = 1 s, acelerada: de 101,3 kPa hasta su límite de 0,1 Pa, que alcanza una bomba rotativa de paletas de dos etapas (Wikipedia), tarda 13,8 s. En cada fotograma la presión se multiplica por e^(−Δt·S/Vᵣ).",
+        "window": "Con 1 kV a lo largo de un centímetro de aire el gas se perfora desde 1,23 kPa hasta 48 Pa; por debajo de 314 V no se perfora a ninguna presión.",
+        "left_out": "Se deja fuera: por qué varían las constantes de la fórmula, el campo para el que se ajustaron y cómo γ depende del metal y la superficie del cátodo; la emisión de campo del cátodo en huecos de micrómetros; los streamers que llevan la chispa a través de distancias largas; los electrones capturados por el oxígeno; la temperatura del gas; y lo que sigue a la perforación, cuando la corriente produce un brillo o un arco."
+      },
+      "sweet": {
+        "trick": "Un electrón debe producir unas 4,6 ionizaciones en su camino a través del hueco. En un gas denso tiene muchísimos recorridos libres, pero en cada uno gana muy poca energía, y solo uno largo y poco frecuente ioniza. En un gas fino cada recorrido libre es largo y da mucho, pero hay demasiado pocos en el hueco. Entre ambos se equilibran, y allí basta la tensión mínima.",
+        "numbers": "En un centímetro de aire a presión normal un electrón tiene 11 095 recorridos libres y gana 3,2 V en cada uno a la tensión de perforación, 35,6 kV. En el mínimo, a 115 Pa, tiene 12,5 recorridos libres y gana 25,0 V en cada uno, a 314 V. Por debajo de 42 Pa hay menos de 4,6: ninguna tensión basta."
+      },
+      "symbols": {
+        "alpha": "ionizaciones de un electrón por metro (primer coeficiente de Townsend)",
+        "A": "constante del gas: recorridos libres por metro y pascal",
+        "B": "constante del gas para la energía que requiere una ionización",
+        "p": "presión del gas",
+        "E": "campo entre los discos",
+        "V": "tensión entre los discos",
+        "d": "distancia entre los discos",
+        "gamma": "electrones que un ion arranca del cátodo",
+        "Vb": "tensión de perforación",
+        "pd_min": "presión por distancia en el mínimo",
+        "Vmin": "tensión de perforación mínima",
+        "e": "número de Euler, 2,718",
+        "pd_wall": "presión por distancia en la pared",
+        "S": "caudal de la bomba, el volumen que extrae por segundo",
+        "Vr": "volumen del tubo",
+        "p0": "presión al arrancar la bomba",
+        "t": "tiempo desde que arrancó la bomba"
+      }
+    },
+    "checks": {
+      "cases": {
+        "spark": {
+          "least": {
+            "title": "Tensión mínima en el aire: 313,69 V",
+            "setting": "Aire con γ = 0,01, un centímetro entre los discos, en el mínimo de la fórmula, 114,6 Pa.",
+            "reads": "Wikipedia: Paschen halló la tensión de perforación V_B = Bpd/(ln(Apd) − ln[ln(1 + 1/γ_se)]), p en pascales y d en metros; anulando su derivada se obtiene el mínimo en pd = e·ln(1 + 1/γ_se)/A. Wikipedia en alemán: para el aire A = 10,95 por Pa·m y B = 273,8 V/(Pa·m), válidas para E/p de 75 a 600 V/(Pa·m). Manual de Lux: para el aire γ = 10⁻².",
+            "why": "Comprueba la tensión mínima que muestra la página con el mínimo de la fuente calculado a mano: pd = 2,71828 · ln 101 / 10,95 = 1,1457 Pa·m, y allí V = 273,8 · 1,1457 = 313,69 V."
+          },
+          "measured_least": {
+            "title": "Tensión mínima medida: 327 V",
+            "setting": "Aire con γ = 0,01, un centímetro entre los discos, a 75,6 Pa: los 0,567 torr·cm del mínimo medido.",
+            "reads": "Manual de Lux, según Naidu: el potencial de chispa mínimo del aire es 327 V a pd = 0,567 torr·cm. Wikipedia: 327 V en aire a presión atmosférica normal a lo largo de 7,5 µm. Wikipedia en alemán: 340 V a unos 7,3 bar·µm. Un torr es exactamente 1/760 de 101 325 Pa.",
+            "why": "Comprueba la fórmula con el mínimo medido: a 0,756 Pa·m da 354,3 V, un 8,3 % más que los 327 V medidos. La tensión mínima depende del γ y de la superficie del cátodo, que la medición no indica, y las fuentes difieren un 4 % (327 y 340 V): se admite una décima parte. El mínimo propio de la fórmula, 313,7 V, está a 1,5 veces el producto."
+          },
+          "paschen": {
+            "title": "Paschen 1889, P·δ = 7,5: 4991,5 V",
+            "setting": "Aire con γ = 0,01, 0,75 cm entre los discos, a 10 cm de mercurio, 13,33 kPa: la primera chispa de Paschen a P·δ = 7,5.",
+            "reads": "Paschen, 1889: para un mismo medio, el producto P·δ de la presión y la distancia de chispa determina el potencial de descarga; P es la presión en centímetros de mercurio a 0°, el gas a 20 °C de media, los potenciales en unidades electrostáticas CGS absolutas. Sus ocho chispas en aire a P·δ = 7,5: de 16,23 a 17,00, media 16,65. Wikipedia: un statvoltio son 299,792458 voltios.",
+            "why": "Comprueba la fórmula con la propia medición de Paschen: 16,65 · 299,792458 V = 4991,5 V, donde la página da 5005,9 V a 99,99 Pa·m, un 0,29 % más. Se admite lo que sus ocho chispas se apartan de su media: 16,23 queda un 2,5 % por debajo."
+          },
+          "centimetre": {
+            "title": "Un centímetro a presión normal: 35,637 kV",
+            "setting": "Aire con γ = 0,01, un centímetro entre los discos, a 101 325 Pa: el inicio de la página.",
+            "reads": "Wikipedia: Paschen halló la tensión de perforación V_B = Bpd/(ln(Apd) − ln[ln(1 + 1/γ_se)]). Wikipedia en alemán: para el aire A = 10,95 por Pa·m y B = 273,8 V/(Pa·m), válidas para E/p de 75 a 600 V/(Pa·m). Manual de Lux: γ = 10⁻². Wikipedia: el aire empieza a perforarse a unos 3 MV/m, 3 kV/mm.",
+            "why": "Comprueba el inicio de la página con la fórmula a mano: 273,8 · 1013,25 / (ln(10,95 · 1013,25) − ln ln 101) = 35 637 V, 3,56 MV/m. Lo medido son unos 3 MV/m: aquí E/p = 35 V/(Pa·m), por debajo de los 75 desde los que valen las constantes, y la fórmula queda un 19 % alta."
+          },
+          "wall": {
+            "title": "Ninguna tensión por debajo de 42,15 Pa",
+            "setting": "Aire con γ = 0,01, un centímetro entre los discos, a 40 Pa, justo bajo la pared.",
+            "reads": "Wikipedia: Paschen halló la tensión de perforación V_B = Bpd/(ln(Apd) − ln[ln(1 + 1/γ_se)]); en aire a una atmósfera la ecuación predice erróneamente una tensión infinita para un hueco de unos 2,7 µm. Wikipedia en alemán: para el aire A = 10,95 por Pa·m. Manual de Lux: γ = 10⁻².",
+            "why": "Comprueba la presión por debajo de la cual la página no deja que ninguna tensión perfore el hueco: ln 101 / 10,95 = 0,4215 Pa·m, 42,15 Pa a lo largo de un centímetro. A una atmósfera es un hueco de 4,2 µm; los 2,7 µm de Wikipedia salen de otras constantes.",
+            "step": "Ninguna fuente da la pared. El denominador de la fórmula, ln(A·pd) − ln[ln(1 + 1/γ)], es nulo en A·pd = ln(1 + 1/γ) y negativo por debajo: allí ninguna tensión cumple la condición."
+          },
+          "glow": {
+            "title": "1 kV enciende el hueco por debajo de 1233 Pa",
+            "setting": "Aire con γ = 0,01, un centímetro entre los discos, una fuente de 1 kV, a 1200 Pa: justo dentro.",
+            "reads": "Wikipedia: Paschen halló la tensión de perforación V_B = Bpd/(ln(Apd) − ln[ln(1 + 1/γ_se)]). Wikipedia en alemán: para el aire A = 10,95 por Pa·m y B = 273,8 V/(Pa·m). Manual de Lux: γ = 10⁻².",
+            "why": "Comprueba dónde se enciende el brillo de la página mientras la bomba extrae el aire: la fórmula invertida para 1000 V, iterada a mano, da 12,33 Pa·m, 1233 Pa a lo largo de un centímetro; la página parte el intervalo por la mitad en su lugar.",
+            "step": "Ninguna fuente invierte la fórmula. V = B·pd/(ln(A·pd) − ln[ln(1 + 1/γ)]) se despeja para pd como pd = V·(ln(A·pd) − ln[ln(1 + 1/γ)])/B y se itera desde pd = V/B; a la derecha del mínimo cada paso reduce el error a un tercio aproximadamente."
+          }
+        }
+      },
+      "symbols": {
+        "spark_VB": "tensión de perforación",
+        "spark_p": "presión del gas",
+        "spark_d": "distancia entre los electrodos",
+        "spark_pd": "presión por distancia",
+        "spark_A": "constante A del gas",
+        "spark_B": "constante B del gas",
+        "spark_gamma": "electrones que un ion arranca del cátodo",
+        "spark_e": "número de Euler",
+        "spark_torr": "un torr, 1/760 de atmósfera",
+        "spark_V": "potencial de Paschen",
+        "spark_P": "presión en centímetros de mercurio",
+        "spark_delta": "distancia de chispa",
+        "spark_E": "campo de perforación",
+        "spark_pdn": "el producto tras n pasos",
+        "spark_Vs": "tensión de la fuente"
+      }
+    }
+  }
+}

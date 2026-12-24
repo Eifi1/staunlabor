@@ -1,0 +1,191 @@
+{
+  "experiments": {
+    "vacuum": {
+      "at": {
+        "jar": "Egy üvegbura alatt elektromos csengő szól, jól hallhatóan. Egy szivattyú kiszívja a levegőt, és a csengés egyre halkabb lesz, míg végül alig hallani – közben látni, hogy a kalapács tovább üti a harangot. Ha visszaáramlik a levegő, újra hangos.",
+        "boyle": "Robert Boyle 1660 körül egy zsebórát akasztott fonálon az üvegedényébe. Kiszivattyúzva senki sem hallotta többé a ketyegését, még az üveghez tapasztott füllel sem, pedig a másodpercmutató tovább járt. Egy harang viszont, amelyet egy pálca szorított az üveghez, alig szólt halkabban.",
+        "here": "Itt Ön maga szivattyúz, kiválasztja, min áll a csengő, és látja, milyen messziről hallani még."
+      },
+      "view_scene": "Az üvegbura metszetben, a csengővel a tartóján, a levegővel és a hanggal",
+      "view_chart": "Milyen hangos a csengő kint, a burában lévő nyomás függvényében",
+      "view_trick": "Amit a csengő a levegőnek átad, amit az üveg átenged, és a levegő csillapítása, a nyomás függvényében",
+      "scene": {
+        "pressure": "Nyomás",
+        "heard": "hallható eddig:",
+        "pump": "Szivattyú"
+      },
+      "play": {
+        "title": "Kiszivattyúzni és figyelni",
+        "hint": "Indítsa el a szivattyút: a csengő halkul, a kalapács tovább üt. Válassza ki, min áll, vagy állítsa be közvetlenül a nyomást. Ha visszaengedi a levegőt, újra hangos.",
+        "vent": "Levegő be",
+        "mount": "A csengő áll",
+        "mount_foam": "habszivacson",
+        "mount_stick": "az üveghez feszülő pálcán",
+        "pressure": "Levegő a burában",
+        "pressure_hint": "A burában maradt nyomás, a teljes levegőtől (101 325 Pa) 0,1 Pa-ig. A jelölések: a teljes levegő tizede és századrésze.",
+        "sound_hint": "Egy 2 kHz-es hang, olyan hangosan, ahogy a csengőt kint még hallani.",
+        "caption": "Az üvegbura metszetben, erősen egyszerűsítve: a csengő a kalapácsával a tartón, a megmaradt levegő pontokként (a teljes levegő minden kilencvenedrészére egy), a hang bent és kint olyan erősnek rajzolva, amilyen.",
+        "level": "A teljes levegőhöz képest",
+        "heard": "Hallható eddig",
+        "air": "A levegőn át",
+        "mount_tile": "A tartón át",
+        "impedance": "A levegő impedanciája",
+        "speed": "Hangsebesség",
+        "glass": "Az üveg visszatart",
+        "loss": "Csillapítás a levegőben",
+        "free_path": "Közepes szabad úthossz",
+        "crossing": "A tartó többet visz ez alatt",
+        "status": {
+          "full": "Teljes levegő: a csengő {{r}} távolságig hallható.",
+          "pumped": "Még {{p}}: {{db}} dB-lel halkabb, mint teljes levegőnél, {{r}} távolságig hallható.",
+          "floor": "Még {{p}}: most a tartó több hangot visz ki, mint a levegő – a csengő már nem lesz sokkal halkabb {{db}} dB-nél. {{r}} távolságig hallható.",
+          "rarefied": "{{pc}} alatt a levegő ennek a hangnak már nem folytonos gáz; ott az oldal szaggatottan rajzolja a levegőn át vezető utat."
+        }
+      },
+      "chart": {
+        "caption": "Milyen hangos a csengő kint a teljes levegőhöz képest, a burában lévő nyomás függvényében, balról jobbra kiszivattyúzva: csak a levegőn át (vékony), csak a tartón át (szaggatott) és a kettő együtt (vastag); szürke, ahol a levegő már nem folytonos gáz. A pont a mostani nyomás.",
+        "axis_pressure": "Nyomás, Pa",
+        "axis_level": "Szint, dB",
+        "air_line": "Levegő",
+        "mount_line": "Tartó",
+        "rarefied": "nem kontinuum"
+      },
+      "trick": {
+        "caption": "Mibe kerül a kiszivattyúzás: amit a csengő a levegőnek átad (tizedenként 10 dB), amit az üveg ebből kienged (további 10 dB), a levegő saját csillapítása és mindez együtt; szürke, ahol a levegő már nem folytonos gáz.",
+        "bell": "csengő → levegő",
+        "glass": "levegő → üveg → kint",
+        "loss": "csillapítás",
+        "both": "együtt"
+      },
+      "model": {
+        "intro": "Szivattyúzáskor a levegő ritkább lesz, de nem lassabb: a nyomás és a sűrűség együtt csökken, a hangsebesség pedig csak a hányadosuktól függ. Ami csökken, az a levegő impedanciája: hogy milyen erősen nyom vissza, ha meglökik.",
+        "air": "A levegő sűrűsége a nyomással csökken, a hangsebesség nem. A szorzatuk, az impedancia, ezért úgy csökken, mint a nyomás.",
+        "air_numbers": "Teljes levegőnél, 20 °C-on ez 1,204 kg/m³ és 343,2 m/s, 413 Pa·s/m impedancia; a levegő tizedénél 41,3 Pa·s/m, ugyanannyi, 343,2 m/s mellett.",
+        "bell": "A csengő: a fémje úgy rezeg, ahogy a kalapács megüti, akármilyen levegő veszi körül. Ha v sebességgel mozog, z·v nyomással tolja a levegőt, és A·z·v² teljesítményt ad át neki: annak z/z₀ részét, amit teljes levegőnek adna.",
+        "glass": "Az üveg, vékony fal a bent lévő ritka és a kint lévő teljes levegő között, a rá eső hang τ részét engedi át (Tiwari három közegen való áthaladásából levezetve, vékony falra). Mivel ω·M sokkal nagyobb z₀-nál, τ is úgy csökken, mint z.",
+        "glass_numbers": "6 mm üveg 15,1 kg/m²; a csengő 2 kHz-énél ω·M 230-szorosa 2·z₀-nak. Merőlegesen érve az üveg teljes levegőnél 47,2 dB-t tart vissza, a levegő tizedénél 57,2 dB-t. Hauksbee már 1705-ben úgy találta, hogy a harang és a fül közti üveg nagy akadály a hangnak.",
+        "together": "A kettő együtt: ami kint megérkezik, a nyomás négyzetével csökken, tizedenként 20 dB; ehhez jön a levegő saját csillapítása.",
+        "together_numbers": "A levegő tizede: 20,0 dB-lel halkabb; százada: 40,0 dB-lel. Egy csengő, amelyet teljes levegőnél 27,4 m-ig hallani, a levegő tizedénél már csak 2,7 m-ig hallható.",
+        "hauksbee": "Francis Hauksbee 1705-ben fordítva járt el, és levegőt préselt egy harangot tartalmazó sárgarézedénybe: hozzáadott levegő nélkül a szabad mezőn 30 yardról hallották, kétszeres levegővel 60, háromszorossal 90 yardról. A kinti hangnyomás úgy nő, mint a benti levegő, és a távolsággal 1/r szerint csökken: ugyanaz a törvény, a másik oldalról olvasva.",
+        "loss": "A levegő maga is csillapítja a hangot, belső súrlódással és hővezetéssel, annál jobban, minél ritkább. Az ISO 9613-1 szabvány erre egy f²-tel növő és a nyomással csökkenő részt ad; az oldal ezt a csengő és az üveg közti 10 cm-re számolja.",
+        "loss_numbers": "Teljes levegőnél ez 0,00006 dB, 100 Pa-nál 0,06 dB, 10 Pa-nál 0,65 dB. A szabvány 10 Hz/Pa-ig szavatolja a képletét, a csengőre tehát 200 Pa-ig; alatta egy folytonos gáz csillapítása, továbbszámolva.",
+        "rarefied": "Mikor nem folytonos gáz többé a levegő? Amikor a molekulák két ütközés között olyan messzire repülnek, hogy a hang alig viszi őket magával. Fischer és Marques ezt az R ritkasági paraméterrel méri: nagy R-nél a folytonos gáz számítása egyezik Greenspan méréseivel, R = 1 és 10 között mintegy 23 %-kal túl erősen csillapít, alatta már csak megközelítőleg érvényes.",
+        "rarefied_numbers": "A csengő 2 kHz-es hangjára R = 10 2,3 Pa-nál. A közepes szabad úthossz ekkor 2,9 mm, a hullámhossz 17,2 cm, 59-szer hosszabb; teljes levegőnél 65 nm, a levegő tízezred részénél 0,65 mm. Ez alatt az oldal szaggatottan rajzolja a levegőn át vezető utat.",
+        "mount": "A tartó: amit a csengő rajta át az üvegnek és a talapzatnak továbbad, nem függ a benti levegőtől. Egy merev pálca mindent továbbad. Puha habszivacson a csengő egy rugón ülő tömeg: jóval a sajátfrekvenciája fölött rázkódásának csak α₄ részét adja tovább.",
+        "mount_numbers": "A pálcáról az oldal azt feltételezi, hogy annyit visz ki, mint a teljes levegő, ahogy Boyle harangja is alig lett halkabb kiszivattyúzva: a csengő csak 3,0 dB-lel halkul, és 19,4 m-ig hallható. A habszivacs, feltételezett 25 Hz-es sajátfrekvenciával és 0,1-es csillapítással, 2 kHz-en 0,0025-öt ad tovább, 52,0 dB-lel a teljes levegő alatt: 255 Pa alatt többet visz, mint a levegő, és a csengő 6,9 cm-ig hallható marad."
+      },
+      "computed": {
+        "system": "Az egész arányok láncolata, nem mozgás: ami kint megérkezik, két út összege, a levegőn és a tartón át, mindkettő a teljes levegőhöz viszonyítva és teljesítményként összeadva.",
+        "whole": "A kinti szint a teljes levegőhöz képest: a levegőn és a tartón át vezető út teljesítményként összeadva, P_m = 1 a pálcára és α₄² a habszivacsra. Hogy milyen messziről hallani a csengőt, az a hangnyomással csökken, Hauksbee teljes levegőnél mért 30 yardjától kezdve.",
+        "solved": "Semmit sem szimulál lépésről lépésre: minden nyomás zárt képletekből adja a számait; hogy hol visz a tartó többet a levegőnél, azt az oldal a nyomás logaritmusában felezéssel keresi meg. Az oldal szivattyúja egyenletesen, tízes lépésekben csökkenti a nyomást; ez csak az ábrázolás, nem kiszámolt szivattyú.",
+        "left_out": "Kimaradt: a burában fellépő utózengés (itt a hang egyszer éri el az üveget, és hogy a falak a ritkuló levegőben többet nyelnek el belőle, azt az oldal nem számolja); az üveg mint merőlegesen ért sík fal, saját rezgések nélkül és a talapzat mint külön út nélkül; a hang mint egyetlen frekvencia, felhangok és a kalapács zörgése nélkül; a lehűlés szivattyúzáskor. Feltételezett a csengő 2 kHz-e, 10 cm-e az üvegig, a 6 mm üveg, a habszivacs és a pálca. Hauksbee utolsó maradékként leírt „kicsi, éles hangját” ez a modell nem magyarázza."
+      },
+      "sweet": {
+        "trick": "A ritka levegő még jól viszi a hangot, a hangsebesség egyáltalán nem függ a nyomástól. De a csengő alig tudja meglökni a ritka levegőt, és a ritka levegő alig tudja meglökni az üveget. Ezért a levegő minden tizede kétszer 10 dB-be kerül: egyszer a csengőnél, egyszer az üvegnél.",
+        "numbers": "A levegő tizedénél a csengő 20 dB-lel halkabb, századánál 40 dB-lel. A levegő saját csillapítása csak néhány Pa-nál számít: 2,3 Pa-nál, ahol a levegő a csengő hangjának már nem folytonos gáz, az üvegig tartó 10 cm-en 2,8 dB-t vesz el – a két átmenet ott 93 dB-be kerül."
+      },
+      "symbols": {
+        "rho": "a burában lévő levegő sűrűsége",
+        "p": "nyomás a burában",
+        "Rs": "a száraz levegő fajlagos gázállandója",
+        "T": "hőmérséklet, 20 °C",
+        "c": "hangsebesség",
+        "gamma": "a levegő hőkapacitásainak hányadosa, 7/5",
+        "z": "a burában lévő levegő impedanciája",
+        "pb": "hangnyomás a rezgő fém előtt",
+        "v": "a rezgő fém sebessége",
+        "P": "a csengő által a levegőnek átadott teljesítmény",
+        "A": "a csengő rezgő felülete",
+        "full": "ugyanez teljes levegőnél",
+        "tau": "a hangnak az a része, amelyet az üveg kienged",
+        "omega": "a hang körfrekvenciája, 2π·f",
+        "M": "az üveg tömege négyzetméterenként",
+        "Lair": "szint a levegőn át vezető úton, a teljes levegőhöz képest",
+        "tau0": "az üveg része teljes levegőnél",
+        "alpha": "csillapítás a levegőben, neper per méterben; α₀ teljes levegőnél",
+        "d": "út a csengőtől az üvegig, 10 cm",
+        "p0": "a teljes levegő nyomása, 101 325 Pa",
+        "reference": "a szabvány vonatkoztatási nyomása és hőmérséklete, 101 325 Pa és 293,15 K",
+        "f": "a hang frekvenciája, 2 kHz",
+        "R": "ritkasági paraméter",
+        "mu": "a levegő viszkozitása",
+        "ell": "a molekulák közepes szabad úthossza",
+        "alpha4": "a rázkódásnak az a része, amelyet a tartó továbbad",
+        "D": "a tartó csillapítási foka",
+        "eta": "a hang frekvenciájának és a sajátfrekvenciának a hányadosa",
+        "fn": "a csengő sajátfrekvenciája a tartón",
+        "L": "kinti szint a teljes levegőhöz képest",
+        "Pm": "a tartó része, teljesítményként a teljes levegőhöz képest",
+        "r": "milyen messziről hallani a csengőt",
+        "r0": "milyen messziről teljes levegőnél: 30 yard, 27,4 m"
+      }
+    },
+    "checks": {
+      "cases": {
+        "vacuum": {
+          "twenty_db": {
+            "title": "A levegő tizede: −20 dB",
+            "setting": "Az oldal csengője, a bura a levegő tizedére kiszivattyúzva, 10,13 kPa: a levegőn át vezető út.",
+            "reads": "UCLA: a csengő azért halkul, mert az impedancia nem illeszkedik többé a levegő és a csengő, valamint a levegő és az üveg között; a levegő impedanciája a nyomás és a sűrűség szorzatának gyökével arányos. Wikipédia: állandó hőmérsékleten a nyomás nem hat a hangsebességre; egy felületen át haladó hangteljesítmény P = A·p²/(ρc), az impedancia z₀ = ρc. Tiwari: áthaladás három közegen.",
+            "why": "Azt ellenőrzi, hogyan számolja az oldal a levegőn át vezető utat: a nyomás tizede az impedancia tizede, a csengőnél 10·lg 0,1 = −10 dB, az üvegnél újabb −10 dB, együtt −20 dB. Az oldal −20,0005 dB-t mutat; maga az üveg és a 10 cm-es csillapítás 0,0005 dB, a megengedett egy ezred.",
+            "step": "Egyik forrás sem mondja ki a tizedenkénti 20 dB-t. Ha a fém v sebességgel rezeg, p = z·v nyomással tol, és P = A·p²/z = A·z·v² teljesítményt ad le, vagyis a teljes levegő z/z₀ részét. Tiwari három közege szerint vékony falra az üveg τ = 4·z·z₀/((z + z₀)² + (ω·M)²) részt enged át, ω·M ≫ z₀ esetén szintén z-vel arányosan. Együtt (z/z₀)², és z úgy csökken, mint a nyomás."
+          },
+          "hauksbee": {
+            "title": "Hauksbee harangja: a levegő harmada, 10 yard",
+            "setting": "Az oldal csengője habszivacson, a bura a levegő harmadára kiszivattyúzva, 33,8 kPa: milyen messziről hallani.",
+            "reads": "Hauksbee 1705: hozzáadott levegő nélkül a harang 30 yardról épp hallható volt; egy további atmoszférával 60 yardról olyan jól, mint előtte 30-ról, egy másodikkal 90 yardról. Wikipédia: egy gömbhullám hangnyomása 1/r szerint csökken.",
+            "why": "Az oldal törvényét egy mérésen ellenőrzi: háromszoros levegővel Hauksbee háromszor olyan messziről hallotta a harangját, a levegő harmadával tehát harmadakkora távolságból: 30 yard · 30/90 = 10 yard = 9,144 m. Az oldal 9,144 m-ig hallja a csengőt; a habszivacs 0,0016 %-ot tesz hozzá. Távolságai 30 yardos lépésekben vannak megadva; megengedett egy fél lépés 90 yardnál, 17 %."
+          },
+          "glass": {
+            "title": "Az üveg teljes levegőnél: 47,23 dB",
+            "setting": "Az oldal burája teljes levegőnél: amit 6 mm üveg visszatart a csengő hangjából, merőlegesen érve.",
+            "reads": "Tiwari, 35. előadás: egyforma közegek közti vékony falra az áthaladási veszteség TL = 10·lg(1 + (M·ω/(2ρ₁c₁))²), M = ρ₂·l, a hajlékony fal tömegtörvénye. Hauksbee 1705: a harang és a fül közti üveg nagy akadály volt a hangjának. Levegő 20 °C-on: 1,2041 kg/m³ és 343,2 m/s; nátron-mész üveg tárolóedényekhez: 2,52 g/cm³.",
+            "why": "Kézzel ellenőrzi az oldal üvegét a tömegtörvénnyel: M = 2520 kg/m³ · 6 mm = 15,12 kg/m², ω = 2π · 2000 Hz, M·ω/(2ρc) = 229,9, 10·lg(1 + 229,9²) = 47,23 dB. A levegő kerekített értékei 0,002 %-ot tesznek ki, a megengedett 0,01 %."
+          },
+          "free_path": {
+            "title": "Közepes szabad úthossz teljes levegőnél: 65,3 nm",
+            "setting": "Az oldal burája teljes levegőnél, 101,325 kPa és 20 °C: milyen messzire repül egy molekula két ütközés között.",
+            "reads": "Wikipédia: légköri nyomású levegőben 64–68 nm; a viszkozitásból ℓ = (μ/p)·√(π·R_s·T/2), levegőre R_s = 287 J/(kg·K). A levegő viszkozitása μ = 2,791·10⁻⁷·T^0,7355 Pa·s.",
+            "why": "Az oldal közepes szabad úthosszát a forrás táblázatával ellenőrzi: az oldal 65,3 nm-t számol, a táblázat 64–68 nm-t ad. A középértékükkel, 66 nm-rel veti össze; megengedett a tartományuk, mindkét irányban 2 nm, 3,0 %."
+          },
+          "transition": {
+            "title": "Ahol a levegő már nem kontinuum: 2,83 dB",
+            "setting": "Az oldal burája 2,288 Pa-nál, ahol R = p/(μ·ω) a 2 kHz-es hangra 10-re csökken: a csillapítás a levegőben a csengő és az üveg közti 10 cm-en.",
+            "reads": "ISO 9613-1: α = 8,686·f²·[1,84·10⁻¹¹·(p_a/p_r)⁻¹·(T/T₀)^½ + …] dB/m, p_r = 101,325 kPa és T₀ = 293,15 K; pontossága 10 Hz/Pa-ig érvényes. Fischer és Marques: R = p₀/(μ₀·ω) a ritkasági paraméter; R = 1 és 10 között a folytonos gáz számítása mintegy 23 %-kal túl erősen csillapít.",
+            "why": "Kézzel ellenőrzi az oldal csillapítását a határán: μ = 18,21 µPa·s, p = 10·μ·2π·2000 Hz = 2,288 Pa, α = 1,84·10⁻¹¹ · (101 325/2,288) · 2000² = 3,26 Np/m, 10 cm-en 8,686 · 0,326 = 2,83 dB. A szabvány 8,686-tal, az oldal 20/ln 10-zel számol; ez 0,0013 %, a megengedett 0,002 %. 2000 Hz-nél és 2,3 Pa-nál az oldal messze túl van a szabvány 10 Hz/Pa-ján; Fischer és Marques szerint a számítás ott még nagyjából egynegyednyi pontossággal érvényes."
+          },
+          "pad": {
+            "title": "Habszivacs: −52,02 dB",
+            "setting": "Az oldal csengője habszivacson, a bura 1 Pa-ra kiszivattyúzva: ami már csak a tartón át jut ki.",
+            "reads": "Német Wikipédia: egy alapgerjesztésű egytömegű lengő nagyítási függvénye α₄ = √((1 + 4D²η²)/((1 − η²)² + 4D²η²)), D csillapítással és a gerjesztő- és sajátfrekvencia η hányadosával. Angol Wikipédia: az elasztomer- és parafalapok sajátfrekvenciája 3–40 Hz.",
+            "why": "Kézzel ellenőrzi az oldal alsó szintjét: η = 2000/25 = 80, D = 0,1, α₄ = √(257/(6399² + 256)) = 0,002505, 20·lg α₄ = −52,02 dB. 1 Pa-nál a levegő 55 dB-lel kevesebbet visz, mint a habszivacs; az eltérés 0,00002 %, a megengedett 0,001 %."
+          }
+        }
+      },
+      "symbols": {
+        "vacuum_L": "kinti szint a teljes levegőhöz képest",
+        "vacuum_z": "a burában lévő levegő impedanciája; z₀ teljes levegőnél",
+        "vacuum_tau": "amennyit az üveg átenged; τ₀ teljes levegőnél",
+        "vacuum_p": "nyomás a burában",
+        "vacuum_p0": "a teljes levegő nyomása",
+        "vacuum_r": "milyen messziről hallani a csengőt",
+        "vacuum_r0": "milyen messziről teljes levegőnél: Hauksbee 30 yardja",
+        "vacuum_TL": "amit az üveg visszatart (áthaladási veszteség)",
+        "vacuum_M": "az üveg tömege négyzetméterenként",
+        "vacuum_omega": "a hang körfrekvenciája",
+        "vacuum_rhoc": "a teljes levegő impedanciája",
+        "vacuum_ell": "közepes szabad úthossz",
+        "vacuum_mu": "a levegő viszkozitása",
+        "vacuum_Rs": "a levegő fajlagos gázállandója",
+        "vacuum_T": "hőmérséklet",
+        "vacuum_dL": "csillapítás a csengőtől az üvegig vezető úton",
+        "vacuum_pr": "a szabvány vonatkoztatási nyomása, 101 325 Pa",
+        "vacuum_f": "a hang frekvenciája",
+        "vacuum_d": "út a csengőtől az üvegig",
+        "vacuum_alpha4": "a rázkódásnak az a része, amelyet a habszivacs továbbad",
+        "vacuum_eta": "a hang frekvenciájának és a sajátfrekvenciának a hányadosa",
+        "vacuum_D": "a habszivacs csillapítási foka"
+      }
+    }
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "flywheel": {
+      "at": {
+        "train": "Un treno entra in fermata e frena. Nei freni comuni tutta la sua energia diventa calore. Mezzo minuto dopo riparte e ha bisogno quasi della stessa energia un’altra volta.",
+        "wheel": "Qui il treno frena con i suoi motori. Così producono corrente, che accelera un anello accanto al binario. L’anello gira in un involucro senz’aria, perché l’aria non lo freni. Quando il treno riparte, l’anello aziona un generatore e alimenta i motori.",
+        "you": "Scelga di che cosa è fatto l’anello, quanto pesa, quanto è grande e quale treno arriva. Trovi una ruota che raccolga tutta la frenata."
+      },
+      "view_scene": "In alto il treno sul binario; sotto, una barra che mostra dov’è ora la sua energia; a destra l’anello nel suo involucro",
+      "view_limit": "L’energia per chilogrammo di anello secondo la velocità del bordo, con lo stato attuale, il limite permesso e il punto in cui si rompe",
+      "view_materials": "Una sola curva per quattro materiali, con una croce dove si rompe un anello di ciascuno: prima l’acciaio inox, per ultima la fibra di carbonio",
+      "scene": {
+        "energy": "Energia del treno: {{n}} MJ",
+        "moving": "nella corsa: {{n}} MJ",
+        "wheel": "nella ruota: {{n}} MJ",
+        "brakes": "calore dei freni: {{n}} MJ",
+        "lost": "perso per strada: {{n}} MJ",
+        "train": "{{v}} km/h, {{m}} t",
+        "turns": "{{n}} giri/min"
+      },
+      "chart": {
+        "axis_rim": "Velocità del bordo in m/s",
+        "tears": "si rompe a {{v}} m/s",
+        "limit_caption": "Quanto contiene un chilogrammo di anello, secondo la velocità del bordo. Il punto è adesso, il cerchio il limite permesso; alla croce l’anello si rompe."
+      },
+      "play": {
+        "title": "Raccogliere il treno",
+        "hint": "Lasci frenare il treno e guardi quando la ruota è piena. Poi sostituisca l’acciaio inox con la stessa massa di fibra di carbonio.",
+        "fit": "Adattare la massa",
+        "material": "L’anello è di",
+        "materials": {
+          "steel": "Acciaio inox",
+          "aluminium": "Alluminio",
+          "maraging": "Acciaio ultraresistente",
+          "carbon": "Fibra di carbonio"
+        },
+        "caption": "Il treno frena, aspetta un momento e riparte solo con ciò che c’è nella ruota; poi arriva il prossimo. Nel disegno la ruota gira 200 volte più lentamente del calcolato, e la sosta è accorciata.",
+        "ring": "Massa dell’anello",
+        "ring_hint": "Con il doppio della massa contiene il doppio.",
+        "radius": "Raggio dell’anello",
+        "radius_hint": "A parità di massa, un anello più grande non contiene di più. Gira solo più lentamente.",
+        "tension": "Tensione ammessa",
+        "tension_hint": "In percento della resistenza. Al 100 % l’anello si rompe; la distanza che resta è la riserva prima della rottura.",
+        "train": "Massa del treno",
+        "train_hint": "Con tutti i passeggeri.",
+        "speed": "Velocità prima della frenata",
+        "speed_hint": "A velocità doppia il treno porta quattro volte l’energia.",
+        "train_energy": "Energia del treno",
+        "stored": "Di cui al massimo nella ruota",
+        "rpm": "Giri allora",
+        "burst": "L’anello si rompe a",
+        "per_kg": "Per kg fino alla rottura",
+        "needed": "Necessario per tutta la fermata",
+        "length": "Lunghezza dell’anello",
+        "length_note": "lungo l’asse, parete 1/10 del raggio",
+        "status": {
+          "fits": "La ruota raccoglie tutta la frenata: fa allora {{rpm}} giri al minuto, al {{strain}} % della sua resistenza. Solo con questo il treno torna a {{back}} km/h.",
+          "full": "La ruota è piena dopo aver raccolto il {{taken}} % della frenata. I freni trasformano il resto in calore. Con la sola ruota il treno arriva solo a {{back}} km/h.",
+          "edge": "Senza riserva: pieno, l’anello sta per rompersi."
+        }
+      },
+      "model": {
+        "intro": "Si calcola un anello sottile: tutta la sua massa sta sul bordo. Mozzo e raggi in questo modello non hanno massa.",
+        "energy": "Un anello che gira contiene tanta energia quanta la stessa massa che vola diritta alla velocità del bordo.",
+        "tension": "Ogni pezzo dell’anello vuole andare diritto. Solo i suoi due vicini lo tengono sul cerchio, e così tutto l’anello è in trazione. Questa tensione cresce con il quadrato della velocità.",
+        "tension_numbers": "Il raggio non vi compare. Un anello sottile di acciaio inox si rompe quando il bordo raggiunge 251 m/s, piccolo o grande che sia. Quello piccolo fa solo più giri.",
+        "per_kg": "Mettendo insieme le due, la velocità scompare. Per chilogrammo l’anello contiene metà della tensione divisa per la densità. Quando la tensione è uguale alla resistenza, è pieno quanto può esserlo.",
+        "per_kg_numbers": "L’acciaio inox regge 505 MPa e pesa 8000 kg al metro cubo: fanno 32 kJ al chilogrammo. Un composito di fibra di carbonio e resina regge 1240 MPa con 1580 kg al metro cubo: 392 kJ. È così resistente solo lungo le fibre, e per questo le si avvolge tutt’intorno.",
+        "shape": "Per altre forme vale lo stesso, con un altro numero davanti.",
+        "shape_numbers": "Per l’anello sottile K = 0,5, per un disco di spessore uniforme 0,606. Un disco dello stesso acciaio contiene quindi il 21 % in più al chilogrammo. Nessuna forma supera K = 1.",
+        "standing": "Anche una ruota che aspetta soltanto perde energia nei cuscinetti: in tempi uguali sempre la stessa quota, supponiamo.",
+        "standing_numbers": "Le ruote su cuscinetti meccanici possono perdere dal 20 al 50 % in due ore. Con il 50 %, il mezzo minuto di una fermata costa meno dello 0,3 %, ma dopo otto ore resta solo il 6 %. Gli impianti migliori possono scendere al 5 % al giorno. Queste ruote vanno bene per minuti, difficilmente per settimane.",
+        "bus": "In Svizzera, dal 1953 al 1960, due autobus con un volano a bordo viaggiarono tra Yverdon e Grandson. Alle fermate lo si riaccelerava con la corrente. Un disco di 1,6 m di diametro, a 3000 giri al minuto, ha un bordo che va a circa 900 km/h. Un anello sottile dell’acciaio inox di questa pagina sarebbe sul punto di rompersi; un disco dello stesso acciaio sarebbe solo al 41 % del limite.",
+        "lake": "Per l’elettricità di un’intera città si usa altro:"
+      },
+      "symbols": {
+        "E": "energia nell’anello",
+        "I": "momento d’inerzia dell’anello",
+        "omega": "velocità angolare",
+        "m": "massa dell’anello",
+        "r": "raggio dell’anello",
+        "v": "velocità del bordo",
+        "sigma": "tensione nell’anello, al massimo la sua resistenza",
+        "rho": "densità del materiale",
+        "K": "fattore di forma: 0,5 per l’anello sottile",
+        "Et": "energia dopo il tempo t",
+        "E0": "energia all’inizio",
+        "q": "quota persa nel tempo T",
+        "T": "tempo a cui si riferisce q",
+        "t": "tempo di attesa",
+        "ER": "energia nell’anello durante la frenata",
+        "ERfull": "energia nell’anello alla fermata",
+        "eta": "quota che arriva in un passaggio: 0,922",
+        "M": "massa del treno",
+        "u0": "velocità del treno prima della frenata",
+        "u": "velocità del treno adesso",
+        "a": "quota ammessa della resistenza",
+        "u1": "velocità del treno quando la ruota è vuota"
+      },
+      "computed": {
+        "system": "Qui non serve alcuna equazione differenziale: è una contabilità dell’energia. Il treno frena uniformemente a 1 m/s² e riparte allo stesso modo. In ogni istante la sua energia è nella corsa, nella ruota, nei freni oppure è andata persa per strada.",
+        "in": "In frenata, la quota η di ciò che il treno cede arriva nell’anello, fino alla tensione ammessa.",
+        "out": "Alla ripartenza si perde ancora una volta la stessa quota. Da ciò che resta segue la velocità.",
+        "numbers": "Per andata e ritorno contiamo l’85 %, il valore che Wikipedia dà per ruote con cuscinetti magnetici in alto vuoto. Che i due passaggi costino lo stesso è una nostra ipotesi. Un treno di 200 t porta 11,1 MJ da 38 km/h. Un anello di 100 kg di fibra di carbonio contiene tutta la frenata, e la ruota riporta il treno a 35 km/h. Lo stesso anello di acciaio inox, caricato a metà, è pieno dopo il 15 %; ne servirebbero 651 kg.",
+        "left_out": "Sono tralasciati mozzo, raggi, cuscinetti e involucro, lo spessore della parete dell’anello, la fatica dopo molte fermate, le forze giroscopiche e la resistenza al moto del treno. La nostra ruota parte da ferma e cede tutto. A metà velocità contiene ancora un quarto dell’energia, e per estrarre quel resto altrettanto in fretta servirebbe una coppia sempre maggiore. Si calcola fino alla rottura. L’acciaio inox dolce però si allunga in modo permanente già da 207 MPa, a meno di metà della sua resistenza; una ruota reale dovrebbe restare al di sotto."
+      },
+      "sweet": {
+        "answer": "In un chilogrammo sta metà della resistenza divisa per la densità. Non di più, per quanto grande sia l’anello e per quanto veloce giri. Tutti gli anelli stanno sulla stessa curva: stessa velocità al bordo significa stessa energia per chilogrammo. Il materiale decide solo fin dove si sale prima che l’anello si rompa.",
+        "caption": "Energia per chilogrammo in kJ secondo la velocità del bordo. Alla croce si rompe un anello sottile di quel materiale.",
+        "light": "Essere pesanti non aiuta. Un anello della stessa grandezza, di un materiale di densità doppia, contiene sì il doppio dell’energia alla stessa velocità, ma tira anche su sé stesso con forza doppia. L’alluminio qui è appena più resistente dell’acciaio inox, però pesa poco più di un terzo e contiene oltre tre volte tanto al chilogrammo. La fibra di carbonio contiene dodici volte tanto.",
+        "real": "Gli impianti costruiti restano molto sotto: Wikipedia cita come esempio 40 kJ al chilogrammo, circa un decimo del massimo del nostro anello di fibra di carbonio. La loro ruota ha bisogno di una riserva prima della rottura, e pesano anche mozzo, motore e involucro."
+      }
+    },
+    "checks": {
+      "cases": {
+        "flywheel": {
+          "train": {
+            "title": "Un treno di 200 t porta 11 MJ",
+            "setting": "100 kg di acciaio inox, 200 t da 38 km/h: come inizia la pagina.",
+            "reads": "L’energia di moto del treno. La fonte la dà al contrario: tanto immagazzina una ruota accanto al binario, e basta a portare questo treno a questa velocità.",
+            "why": "Verifica quanto porta il treno. A mano: 11,14 MJ; la fonte arrotonda a 11 e scrive «approximately»."
+          },
+          "steel": {
+            "title": "L’acciaio inox si rompe a 31,6 kJ al chilogrammo",
+            "setting": "100 kg di acciaio inox, ammesso fino al 100 % della resistenza.",
+            "reads": "Fattore di forma per resistenza diviso densità: il limite di un anello sottile.",
+            "why": "Verifica il massimo che ci sta. A mano: 0,5 · 505/8 = 31,56 kJ/kg."
+          },
+          "carbon": {
+            "title": "La fibra di carbonio si rompe solo a 392 kJ al chilogrammo",
+            "setting": "100 kg di fibra di carbonio, ammesso fino al 100 % della resistenza.",
+            "reads": "La stessa formula con i valori del composito di fibra di carbonio e resina.",
+            "why": "Verifica che decide la resistenza divisa per la densità. A mano: 0,5 · 1240/1,58 = 392,4 kJ/kg."
+          },
+          "bus": {
+            "title": "La ruota dell’autobus: 900 km/h al bordo",
+            "setting": "Raggio 0,8 m, acciaio inox fino al 100 %: pieno, questo anello fa 2999 giri al minuto, quasi come la ruota dell’autobus.",
+            "reads": "A ogni giro il bordo percorre l’intera circonferenza.",
+            "why": "Verifica il legame tra giri e velocità del bordo. A mano: 251,3 m/s, cioè 905 km/h; la fonte scrive «etwa 900» (circa 900)."
+          },
+          "whole": {
+            "title": "Acciaio inox per tutta la fermata: 651 kg",
+            "setting": "Un anello di 651 kg, ammesso fino al 50 %; il treno iniziale.",
+            "reads": "Ciò che arriva nell’anello, diviso per quanto contiene un chilogrammo alla tensione ammessa.",
+            "why": "Verifica il pulsante «Adattare la massa». A mano: 10,27 MJ/15,78 kJ/kg = 651 kg.",
+            "step": "Le fonti danno il fattore di forma, la resistenza e l’85 % per andata e ritorno. Qui ogni passaggio costa lo stesso, quindi all’andata arriva √0,85. Metà tensione significa metà energia."
+          },
+          "back": {
+            "title": "Dalla ruota, di nuovo a 35 km/h",
+            "setting": "100 kg di fibra di carbonio, il resto come all’inizio: ci sta tutta la frenata.",
+            "reads": "Torna l’85 % dell’energia. La velocità cresce con la radice quadrata dell’energia.",
+            "why": "Verifica tutta la corsa, dalla frenata alla ripresa. A mano: 38 · 0,922 = 35,03 km/h.",
+            "step": "La fonte dà solo la quota dell’energia. Da ½·M·u₁² = 0,85 · ½·M·u₀² la massa scompare."
+          }
+        }
+      },
+      "symbols": {
+        "flywheel_E": "energia di moto del treno",
+        "flywheel_Em": "energia per chilogrammo di anello",
+        "flywheel_sigma": "resistenza del materiale",
+        "flywheel_n": "giri al secondo",
+        "flywheel_M": "massa del treno",
+        "flywheel_u0": "velocità del treno prima della frenata",
+        "flywheel_K": "fattore di forma: 0,5 per l’anello sottile",
+        "flywheel_rho": "densità del materiale",
+        "flywheel_v": "velocità del bordo",
+        "flywheel_r": "raggio dell’anello",
+        "flywheel_m": "massa dell’anello",
+        "flywheel_eta": "quota che arriva in un passaggio: 0,922",
+        "flywheel_a": "quota ammessa della resistenza",
+        "flywheel_u1": "velocità del treno quando la ruota è vuota"
+      }
+    }
+  }
+}

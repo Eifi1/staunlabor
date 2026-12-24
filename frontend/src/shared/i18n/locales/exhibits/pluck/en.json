@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "pluck": {
+      "at": {
+        "string": "A steel string is stretched over a long box, from the nut to the bridge. A fret slides along under it and presses it down; then only the part between the fret and the bridge sounds. Shortened to two thirds, it sounds a fifth higher; to half, an octave.",
+        "pluck": "Pull the string aside with a finger and let go: once in the middle, once near the bridge. Both times the note is the same. Does the string sound the same too?"
+      },
+      "view_string": "The string between nut and bridge, the fret under it; the string itself drawn slowed down",
+      "view_harmonics": "The strength of the first twelve harmonics; missing: {{missing}}",
+      "view_trick": "The string's first six modes and the pluck point",
+      "play": {
+        "title": "Pluck the string",
+        "hint": "Take the string anywhere between the fret and the bridge, pull it aside and let go. Slide the fret. What changes when you pluck in the middle instead of near the bridge?",
+        "caption": "The bridge on the right, the nut on the left, the fret between. The string drawn {{slow}} times slower than it swings and {{taller}} times higher than it moves. Dashed, the parallelogram its two kinks run round.",
+        "pluck": "Pluck",
+        "at": "Pluck point, share of the length from the bridge",
+        "at_hint": "50 % is the middle. The page starts at a fifth (20 %). The point snaps to hundred-and-twentieths of the length, so a half, a third and a fifth are hit exactly.",
+        "height": "Pulled aside at the pluck point",
+        "height_hint": "At most 1 cm, less near an end: the string never rises steeper than 1 in 10, or the pluck would stretch it noticeably.",
+        "fret": "Fret: share of the string sounding",
+        "fret_hint": "100 % is the open string. Two thirds give the fifth, three quarters the fourth, half the octave, a quarter two octaves.",
+        "sound_hint": "Plays the first {{count}} harmonics as sine tones, each as strong as it pulls on the bridge; the higher ones die away faster (assumed). Pluck to hear it.",
+        "volume": "Volume",
+        "tone": "Fundamental",
+        "ratio": "Times the open string's",
+        "interval": "Above the open string",
+        "swing": "Swing of the 1st harmonic",
+        "bridge": "bridge",
+        "nut": "nut",
+        "fret_label": "fret",
+        "status": {
+          "held": "Held at {{at}} of the length from the bridge, {{h}} mm aside. Letting go plucks.",
+          "missing": "Plucked at {{at}}: fundamental {{hz}} Hz. Missing: harmonics {{list}}.",
+          "none": "Plucked at {{at}}: fundamental {{hz}} Hz. None of the first twelve harmonics is missing."
+        },
+        "verdict": "The same note, a different sound. Where you pluck does not change the fundamental: length, tension and mass set that. It changes how strongly each harmonic sounds with it. In the middle every even one is missing, the octave first; near the bridge many high ones sound almost as strong as the fundamental, and the sound turns bright and sharp.",
+        "second": "Pull of the 2nd harmonic, share of the 1st",
+        "third": "Pull of the 3rd harmonic, share of the 1st"
+      },
+      "harmonics": {
+        "axis": "Number of the harmonic",
+        "caption": "The first twelve harmonics. Filled: their swing; outlined: their pull on the bridge, which the speaker plays; both as a share of the first's. A cross: this harmonic has a node at the pluck point and is missing."
+      },
+      "change": {
+        "title": "Change the string",
+        "hint": "Tension and mass per metre, as in tuning and changing the string. The fret sets the length.",
+        "tension": "Tension",
+        "tension_hint": "The page starts at 121 N. Four times as much gives the octave above, a quarter the octave below.",
+        "density": "Mass per metre",
+        "density_hint": "The page starts at 2.5 g a metre. A string four times as heavy sounds an octave lower.",
+        "speed": "Wave speed",
+        "open": "Fundamental of the open string",
+        "period": "One swing of the open string"
+      },
+      "model": {
+        "intro": "The page's string is 1 m long, weighs 2.5 g a metre and is pulled with 121 N. Waves run along it at 220 m/s. In its lowest note half a wave fits between the ends: 110 Hz, the A two octaves below 440 Hz. With it sound its whole multiples, the harmonics.",
+        "tone": "The fundamental from length, tension and mass per metre, Mersenne's laws; the n-th harmonic swings n times as fast. Four times the tension or a quarter of the mass raises the note by an octave.",
+        "fret": "The fret leaves the share s of the string sounding, and the fundamental rises as 1/s. Shortened to two thirds, it sounds at 165 Hz, a fifth above the open string (3 : 2, 702.0 cents); to three quarters at 146.7 Hz, a fourth (4 : 3, 498.0 cents); to half at 220 Hz, an octave; to a quarter at 440 Hz.",
+        "interval": "How far the stopped note lies above the open string's: as a ratio and in cents, 1200 cents to the octave.",
+        "pluck": "To pluck it, the string is pulled aside by h at p = β·L from the bridge and let go from rest. At first it is a triangle. Written as a sum of its modes sin(nπx/L), each harmonic gets its own swing aₙ and swings at its own frequency.",
+        "series": "The string as the sum of its harmonics. Each gets as much as its own shape swings at the pluck point, divided by n². At a fifth and 5 mm, the first swings 3.72 mm, the second 1.51 mm, the third 0.67 mm.",
+        "young": "Where a harmonic has a node at the pluck point, sin(nπβ) = 0: it is missing altogether. Plucked in the middle, every even one is missing; the first swings 8h/π² = 4.05 mm, the third a ninth of that. At a fifth the fifth and the tenth are missing, at a third the third, sixth, ninth and twelfth. Thomas Young found this around 1800.",
+        "motion": "The drawing does not need the sum. Let go, the triangle splits into two halves that run left and right and come back turned over from the ends. Between two kinks that run apart from the pluck point, the string stays straight. The kinks run round a parallelogram: the triangle and its mirror image turned upside down.",
+        "dalembert": "The string as the mean of two waves running both ways at v (d'Alembert). y₀* is the triangle continued turned over at each end, so that it repeats every 2L.",
+        "mirrored": "After half a swing, at 110 Hz after 4.5 ms, the string is the triangle turned upside down and mirrored end to end. Plucked at a fifth, its peak now stands 0.8 m from the bridge, 5 mm below the line at rest."
+      },
+      "symbols": {
+        "f1": "fundamental",
+        "fn": "frequency of the n-th harmonic",
+        "n": "number of the harmonic",
+        "L": "sounding length, fret to bridge",
+        "T": "tension of the string",
+        "mu": "mass of the string per metre",
+        "s": "share of the string sounding",
+        "L0": "length of the open string, nut to bridge",
+        "f10": "fundamental of the open string",
+        "delta": "interval above the open string",
+        "y": "displacement of the string",
+        "x": "place on the string, from the bridge",
+        "t": "time since letting go",
+        "an": "swing of the n-th harmonic",
+        "h": "displacement at the pluck point",
+        "beta": "pluck point: distance p from the bridge, as a share of the length",
+        "y0s": "the triangle, continued turned over at the ends",
+        "v": "wave speed",
+        "y0": "the string when let go, the triangle",
+        "Fn": "pull of the n-th harmonic on the bridge",
+        "An": "strength of the n-th harmonic in the speaker",
+        "hmax": "the highest displacement, 1 cm",
+        "tau": "decay time of the first harmonic, assumed"
+      },
+      "computed": {
+        "system": "The page needs no time loop: shape, swings and notes are closed forms, computed in your browser with the same formulas as in the page's engine. The string is drawn as straight lines through its ends and its kinks; that is the string, exactly, without a series.",
+        "pull": "What the box hears is the string's pull on the bridge: the tension times its slope there. Each harmonic pulls n times harder than its swing alone says; its pull falls as 1/n, its swing as 1/n². Plucked in the middle, the first, third and fifth pull as 1 : 1/3 : 1/5; at a tenth, the second pulls with 95 %, the third with 87 % of the first.",
+        "decay": "What the speaker plays: the first 16 harmonics as sine tones, each as strong as its pull on the bridge relative to the strongest, as loud as the pluck is high. That the n-th dies away n times faster than the first, with τ = 2 s, so the tenth in 0.2 s, is assumed, not computed.",
+        "drawing": "The drawing runs 250 times slower than the string and shows it 15 times higher than it moves. It loses nothing: in this slow motion a real string would take minutes to die away.",
+        "left_out": "Left out: the string's stiffness, which lifts its high harmonics a little above whole multiples; that a pluck stretches the string and raises its tension (so the page keeps its slope under 1 in 10); fingers and plectra, which leave no sharp corner; the bridge's give and the box's resonances; the losses, which the drawing leaves out altogether and the sound only assumes; the swing out of the drawing's plane."
+      },
+      "sweet": {
+        "trick": "The trick: each harmonic is a shape of its own in which the string swings, with n loops and nodes between them. The finger pulls the string aside at one place, and each shape gets as much as it swings there. Where it has a node there, it gets nothing.",
+        "numbers": "In the middle stand the nodes of every even shape: without them the string sounds hollow. Near the bridge almost every shape swings, the high ones too: the sound turns bright. The fundamental stays 110 Hz wherever you pluck.",
+        "sources": "Thomas Young described in 1800 that a pluck leaves out the harmonics with a node at the pluck point; Hermann Helmholtz confirmed it with resonators and called the sound of a string plucked in the middle hollow. Jean le Rond d'Alembert had solved the vibrating string as two waves running opposite ways in 1747."
+      },
+      "trick": {
+        "caption": "The first six modes, the bridge on the right as above, the pluck point dashed. The dot shows how far each mode swings there; on the right, its swing after the pluck, as a share of the first's."
+      }
+    },
+    "checks": {
+      "cases": {
+        "pluck": {
+          "open": {
+            "title": "The open string: 110 Hz",
+            "setting": "The page's string, open: 1 m, pulled with 121 N, 2.5 g a metre.",
+            "reads": "A wave runs along the string at the square root of the tension over the mass per metre, v = √(T/μ). In the fundamental both ends are nodes, and the length is half a wavelength; hence Mersenne's laws: f = v/(2L) = (1/(2L))·√(T/μ).",
+            "why": "By hand: √(121/0.0025) = 220 m/s, divided by 2 m: 110 Hz."
+          },
+          "fifth": {
+            "title": "Two thirds: a fifth, 3 : 2",
+            "setting": "The fret at two thirds of the length; the string as at the start.",
+            "reads": "The frequency is inversely proportional to the string's length; for an octave higher one halves the length. A perfect fifth is a frequency ratio of 3 : 2.",
+            "why": "Checks the fret: two thirds of the length give 3/2 of the frequency, 165 Hz instead of 110 Hz."
+          },
+          "swing": {
+            "title": "The octave's swing: 1.51 mm",
+            "setting": "Plucked a fifth of the length from the bridge, 5 mm aside, as at the start.",
+            "reads": "To pluck it, the string is pulled aside by h at a distance d from one end and released from rest; its first shape is a triangle of two straight lines. Its Fourier coefficients are Aₙ = (2h/(n²π²)) · L²/(d(L − d)) · sin(dnπ/L); they vanish where n is a whole multiple of L/d.",
+            "why": "By hand with L = 1 m, d = 0.2 m, h = 5 mm and n = 2: 2 · 5 mm/(4π²) · 1/0.16 · sin(0.4π) = 1.51 mm."
+          },
+          "young": {
+            "title": "Plucked in the middle: no even harmonic",
+            "setting": "Plucked in the middle, 5 mm aside.",
+            "reads": "Thomas Young first showed: when a string is plucked, struck or bowed at a node of one of its harmonics, every mode with a node there is absent. Excited in the middle, every even partial is missing and the sound turns peculiarly hollow; at a third, the third, sixth and ninth are missing.",
+            "why": "Checks the nodes: the largest swing of the 2nd, 4th, 6th, 8th, 10th and 12th harmonics is nought, not merely small."
+          },
+          "mirror": {
+            "title": "After half a swing: the triangle mirrored",
+            "setting": "Plucked as at the start, stopped after half a swing.",
+            "reads": "The plucked string stays within an envelope, the parallelogram of its first shape and that shape flipped and mirrored. D'Alembert solves the wave equation with two waves running at the same speed in opposite directions: released from rest, u(x, t) = ½·[g(x − ct) + g(x + ct)].",
+            "why": "Checks the drawing: where the pluck point's mirror image stands, 0.8 m from the bridge, the string is 5 mm below its line at rest after half a swing.",
+            "step": "After half a swing each of the two waves has run the length L. The triangle continued turned over, moved by L, is at every place x the turned-over triangle at L − x, to the left as to the right; their mean is therefore −y₀(L − x), and at x = L − d that is −h."
+          },
+          "series": {
+            "title": "The drawing is the sum of the harmonics",
+            "setting": "Plucked as at the start, stopped after 0.3 swings; read 35 cm from the bridge.",
+            "reads": "The plucked string's whole Fourier series: y(x, t) = Σ Aₙ · sin(nπx/L) · cos(2π · nc/(2L) · t). It works without Fourier coefficients and series too: two triangle waves, one running right and one left, add up to the same motion of the string.",
+            "why": "Checks the drawing against the series: 10,000 terms summed by hand meet the page's closed form, −2.1875 mm, to 6 · 10⁻¹¹."
+          }
+        }
+      },
+      "symbols": {
+        "pluck_f": "fundamental of the string",
+        "pluck_v": "wave speed",
+        "pluck_L": "sounding length",
+        "pluck_T": "tension of the string",
+        "pluck_mu": "mass of the string per metre",
+        "pluck_f1": "fundamental at the sounding length L",
+        "pluck_An": "swing of the n-th harmonic",
+        "pluck_n": "number of the harmonic",
+        "pluck_h": "displacement at the pluck point",
+        "pluck_d": "distance of the pluck point from the bridge",
+        "pluck_y": "displacement of the string",
+        "pluck_y0": "the string when let go, the triangle",
+        "pluck_x": "place on the string, from the bridge",
+        "pluck_T1": "time of one swing, 1/f₁",
+        "pluck_t": "time since letting go",
+        "pluck_c": "wave speed"
+      }
+    }
+  }
+}

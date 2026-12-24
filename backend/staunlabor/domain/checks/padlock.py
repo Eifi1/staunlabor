@@ -8,7 +8,7 @@ The paper was read from Rivest's own copy. Its table is an estimate for the best
 bound: RSA-200 fell in 2005, for which it gives 3.8 billion years at a step a microsecond.
 
 There is no time loop: the page draws the browser port (``simulate/padlock.ts``), held to this engine by
-``engine-cases.json``. The expected values are the sources' numbers, or their rules worked here by hand.
+``simulate/cases``. The expected values are the sources' numbers, or their rules worked here by hand.
 """
 
 from __future__ import annotations

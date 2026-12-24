@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "roche": {
+      "at": {
+        "rings": "Gli anelli di Saturno sono fatti di innumerevoli pezzi, quasi tutti di ghiaccio d’acqua. Le sue lune grandi girano tutte più all’esterno. Negli anelli stessi ci sono solo lune piccole come Pan, di circa 30 km.",
+        "page": "Qui avvicina Lei stesso una luna al pianeta: una volta come mucchio sciolto, tenuto insieme solo dalla sua gravità, una volta come corpo saldo. Vede dove si rompe e come i pezzi diventano un anello."
+      },
+      "view_scene": "A sinistra il pianeta dall’alto con anelli, limiti e luna, a destra la luna ingrandita, sotto la sua gravità e la marea come barre",
+      "view_chart": "La densità che serve a una luna sciolta a ogni distanza, con le lune interne di Saturno",
+      "view_shape": "Quanto una luna sciolta è più lunga che spessa, secondo la distanza",
+      "play": {
+        "title": "Una luna si avvicina",
+        "hint": "Avvii: la luna si sposta verso l’interno e, quando si rompe, i pezzi si allontanano, mostrati prima lentamente, poi sempre più in fretta. Oppure regoli Lei la distanza. Nel 1992 la cometa passò soltanto accanto a Giove; qui gli gira intorno.",
+        "body": "La luna è un",
+        "loose": "mucchio sciolto",
+        "firm": "corpo saldo",
+        "planet": "Pianeta",
+        "planets": {
+          "saturn": "Saturno",
+          "jupiter": "Giove",
+          "earth": "Terra"
+        },
+        "examples": {
+          "pan": "Pan",
+          "mimas": "Mimas",
+          "comet": "Cometa del 1992"
+        },
+        "distance": "Distanza dal centro del pianeta",
+        "distance_unit": "raggi",
+        "distance_hint": "In raggi del pianeta: a 1 la luna sarebbe alla sua superficie. Gli anelli principali di Saturno vanno da 1,28 a 2,35.",
+        "density": "Densità della luna",
+        "density_hint": "Segnati: 917 per ghiaccio senza vuoti e 3344 per la nostra Luna.",
+        "radius": "Raggio della luna",
+        "radius_hint": "Non cambia i limiti. Determina quanto presto si chiude l’anello e quanto deve sopportare una luna salda.",
+        "caption": "A sinistra dall’alto, distanze in scala, la luna troppo grande. Tratteggiato in rosso il limite del mucchio sciolto, punteggiato quello dei sassi sciolti su una luna salda, sottile l’orbita. Il segno sulla barra rossa: la marea che regge la luna scelta.",
+        "away_tile": "Distanza della luna",
+        "loose_tile": "Il mucchio sciolto si rompe sotto",
+        "locked_tile": "I sassi sciolti si staccano sotto",
+        "inside": "sarebbe dentro il pianeta",
+        "needed_tile": "Densità che serve qui a un mucchio sciolto",
+        "round_tile": "Un giro",
+        "strength_tile": "Il materiale deve reggere in media",
+        "close_tile": "Una volta rotta, l’anello si chiuderebbe in",
+        "days": "giorni",
+        "status": {
+          "whole": "A {{km}} km il mucchio sciolto regge, lungo {{long}} volte il suo spessore. Si romperebbe solo a meno di {{limit}} km.",
+          "torn": "A {{km}} km il mucchio sciolto si rompe: il suo limite è a {{limit}} km.",
+          "flying": "Rotta. Dopo {{rounds}} giri, cioè {{days}} giorni, i pezzi occupano il {{share}} % dell’orbita.",
+          "ring": "Dopo {{rounds}} giri, cioè {{days}} giorni, in questo calcolo l’anello è chiuso.",
+          "firm": "A {{km}} km la luna salda resta intera e i sassi sciolti le restano sopra. Qui reggerebbe anche un mucchio sciolto.",
+          "firm_within": "A {{km}} km la luna salda resta intera e i sassi sciolti le restano sopra. Un mucchio sciolto della stessa densità si sarebbe già rotto sotto {{limit}} km.",
+          "lifting": "A {{km}} km i sassi sciolti si staccano dalla luna salda. Lei resta intera solo se il suo materiale regge in media {{strength}}."
+        }
+      },
+      "scene": {
+        "close": "La luna, ingrandita",
+        "planet": "verso il pianeta",
+        "own": "La sua gravità: {{share}} %",
+        "tide": "Marea, verso l’esterno: {{share}} %"
+      },
+      "chart": {
+        "torn": "il mucchio si rompe",
+        "whole": "il mucchio regge",
+        "caption": "Verso destra la distanza in raggi del pianeta, verso l’alto la densità in kg/m³. In rosso la densità minima di un mucchio sciolto. Per Saturno, in basso gli anelli principali e come punti le sue lune interne. Il cerchio è la luna impostata."
+      },
+      "sweet": {
+        "trick": "Il trucco: il mucchio rafforza da sé la marea. Il pianeta attira di più il lato vicino che quello lontano, quindi si allunga. Così le estremità sono più distanti, la differenza cresce e la gravità le trattiene meno. A lungo si assesta in una nuova forma. Al limite non ce n’è più nessuna.",
+        "numbers": "In numeri: al doppio della distanza limite il mucchio è solo il 4 % più lungo che spesso, il 10 % prima del limite già il 40 %, e al limite un po’ più del doppio. Una sfera rigida lascerebbe andare i sassi solo quando la marea eguaglia la sua gravità. Al mucchio, al suo limite, basta un quinto."
+      },
+      "trick": {
+        "loose": "sciolta: a {{at}} nessuna forma",
+        "firm": "salda: {{at}}",
+        "caption": "In viola: quante volte un mucchio sciolto è più lungo che spesso. Verso destra la distanza in raggi del pianeta per una luna densa come il pianeta. Più vicino di 1,44 i sassi sciolti si staccano anche da una luna salda."
+      },
+      "model": {
+        "intro": "Una luna vicina al pianeta ruota una volta a ogni giro, quindi gli mostra sempre la stessa faccia. Due cose la tirano in due: il pianeta attira più il lato vicino che quello lontano, e la rotazione spinge entrambi verso l’esterno. Se la luna è un mucchio sciolto, si oppone solo la sua gravità.",
+        "pulls": "Con che forza un sasso alla distanza x dal centro è tirato verso l’esterno e verso l’interno, in direzione del pianeta. Due parti su tre vengono dal pianeta, una dalla rotazione. Entrambe crescono con x, perciò la grandezza della luna non conta.",
+        "limit": "La distanza alla quale la luna cede. Dipende solo dal raggio del pianeta e dalle due densità; il numero k dice di quale luna si tratta.",
+        "limit_numbers": "k è 1,26 per sassi sciolti su una sfera rigida che non ruota, 1,44 se ruota una volta per giro, e 2,455 per una luna senza alcuna saldezza. Verso il 1850 Édouard Roche arrivò a 2,44. Con l’attrito tra i blocchi un mucchio regge un po’ di più: nelle simulazioni di Leinhardt e altri (2012) cedeva solo a circa 2,2.",
+        "strength": "Quanto il materiale di una luna salda deve reggere in media sul taglio per il centro, oltre alla sua gravità. Se la parentesi è negativa, basta la gravità.",
+        "strength_numbers": "La saldezza necessaria cresce con il quadrato del raggio. A 1,1 raggi di Saturno un corpo di ghiaccio ha bisogno di 40 pascal con 1 km di raggio e di 1,6 megapascal con 200 km. Per questo sonde e massi possono girare dove una luna grande si sfascerebbe. Nel luglio 1992 la cometa Shoemaker-Levy 9 passò a poco più di 40 000 km sopra le nubi di Giove, ben entro il limite, e si pensa che si sia rotta allora; nel 1994 i pezzi caddero nel pianeta. Su un’orbita circolare a quella distanza le sarebbero bastati 17 pascal con 1 km di raggio e 500 kg/m³. Probabilmente era così poco compatta.",
+        "rings": "Veniamo a Saturno. Il ghiaccio compatto ha 917 kg/m³; per un suo mucchio sciolto il limite senza attrito è a 129 800 km. Il bordo esterno dell’anello A è a 136 780 km. Lì un mucchio così deve essere più denso di 785 kg/m³, uno con attrito (k = 2,2) più denso di circa 560, e più all’interno entrambi ancora di più. Gli ammassi più leggeri, con molti vuoti, vengono di nuovo strappati: così, secondo questo calcolo, lì non può nascere una luna grande. Il bordo netto, però, è tenuto dalla gravità di Giano ed Epimeteo.",
+        "origin": "Quattro piccole lune girano più vicine di quanto potrebbe un mucchio sciolto della loro densità: Pan, Atlante, Prometeo e Pandora. Pan ha 420 kg/m³ e lì gliene servirebbero 842. In questo calcolo regge solo perché mantiene la forma, per attrito o un po’ di saldezza. Se gli anelli siano una luna strappata o materia che non lo è mai diventata non è chiarito; anche quando si formarono è discusso.",
+        "tides": "Perché un corpo celeste ne allunga un altro da due lati lo mostra un altro oggetto:"
+      },
+      "computed": {
+        "system": "Prima la forma. La luna sciolta è calcolata come un ellissoide con tre assi diversi, il più lungo verso il pianeta. La superficie deve essere ovunque in piano come quella di un lago, altrimenti la materia scivola.",
+        "shape": "La condizione: su ciascuno dei tre assi l’attrazione verso l’interno alla superficie, moltiplicata per l’asse, è uguale. I numeri A dicono con che forza l’ellissoide attira sé stesso; per una sfera sono tutti e tre 2/3.",
+        "search": "La pagina trova gli assi per dimezzamenti. Più l’ellissoide è sottile, più μ cresce, ma solo fino a 0,0901, con assi 1, 0,51 e 0,48. Oltre non c’è soluzione: è il limite, da cui segue k = 2,455.",
+        "flight": "Poi l’anello. Ogni pezzo vola per conto suo, lasciato dall’ultima forma; così lo vede chi gira con la luna, x verso l’esterno e y in avanti. Ciò che stava più fuori resta indietro di 12π·x₀ a ogni giro, ciò che stava più dentro va avanti di altrettanto.",
+        "close": "Tanti giri passano finché il primo e l’ultimo pezzo si incontrano dall’altra parte del pianeta. Con 200 km di raggio a 2,2 raggi di Saturno sono circa 33,5 giri, cioè 18 giorni.",
+        "left_out": "È tralasciato che la gravità della luna svanisce solo a poco a poco, che i pezzi si urtano e che un mucchio ha attrito; qui la coesione sparisce di colpo, quindi l’anello si chiude troppo presto. Mancano anche lo schiacciamento del pianeta, un nucleo più denso e le orbite allungate. Perché la luna si avvicini la pagina non lo dice: la sposta e basta."
+      },
+      "symbols": {
+        "out": "trazione verso l’esterno, dal pianeta e dalla rotazione",
+        "in": "trazione verso l’interno, dalla gravità di una luna sferica",
+        "x": "distanza dal centro della luna, verso il pianeta",
+        "d": "distanza della luna dal centro del pianeta",
+        "G": "costante di gravitazione",
+        "M": "massa del pianeta",
+        "rhom": "densità media della luna",
+        "dlimit": "distanza alla quale la luna cede",
+        "k": "numero secondo il tipo di luna: rigida senza rotazione, rigida in rotazione, senza saldezza",
+        "R": "raggio del pianeta",
+        "rhoM": "densità media del pianeta",
+        "sigma": "tensione media sul taglio per il centro",
+        "r": "raggio della luna",
+        "axes": "semiassi della luna: verso il pianeta, lungo l’orbita, perpendicolare a essa",
+        "index": "intensità della sua attrazione lungo i tre assi",
+        "mu": "marea in rapporto alla sua gravità",
+        "xy": "posto di un pezzo visto dalla luna: verso l’esterno, in avanti",
+        "xy0": "lo stesso posto al rilascio",
+        "n": "velocità angolare del giro",
+        "t": "tempo dal rilascio",
+        "N": "giri finché l’anello è chiuso",
+        "a1": "metà della lunghezza della luna poco prima di rompersi"
+      }
+    },
+    "checks": {
+      "cases": {
+        "roche": {
+          "still": {
+            "title": "Sfera rigida senza rotazione: 9483 km",
+            "setting": "Terra, luna salda di 3344 kg/m³, 1,6 raggi terrestri.",
+            "reads": "Fin qui arriverebbe la nostra Luna prima che i sassi sciolti si stacchino, se fosse rigida e non ruotasse.",
+            "why": "Verifica l’attrazione del pianeta contro la gravità della luna. La Wikipedia tedesca, con valori un po’ più vecchi, ha 9496 km. La pagina non mostra questo numero, sta qui solo per confronto: le lune vicine ruotano insieme."
+          },
+          "earth": {
+            "title": "Il limite della Terra: 18 470 km",
+            "setting": "Terra, mucchio sciolto con la densità della nostra Luna, 3344 kg/m³, 3 raggi terrestri.",
+            "reads": "Se la nostra Luna si avvicinasse alla Terra a meno di 18 470 km, verrebbe fatta a pezzi, scrive la NASA.",
+            "why": "Verifica il numero 2,455 su una distanza pubblicata. La pagina ottiene 18 478 km. Oggi la Luna è circa venti volte più lontana."
+          },
+          "torn": {
+            "title": "Più marea di così no: 0,090068",
+            "setting": "Saturno, mucchio sciolto di ghiaccio, 2,23 raggi di Saturno: appena fuori dal limite.",
+            "reads": "Nel 1963 Chandrasekhar calcolò fino a quale rapporto tra marea e gravità propria esiste una forma.",
+            "why": "Verifica la ricerca dell’ultima forma. La pagina trova 0,090093, lo 0,03 % in più."
+          },
+          "stones": {
+            "title": "Sassi sciolti su ghiaccio saldo: 76 278 km",
+            "setting": "Saturno, luna salda di ghiaccio, 917 kg/m³, 1,3 raggi di Saturno.",
+            "reads": "La sfera di Hill è lo spazio in cui la gravità di una luna prevale sul pianeta. Qui è grande proprio quanto la luna stessa.",
+            "why": "Verifica il limite con rotazione, 1,44, per una seconda via, quella della sfera di Hill. Tiscareno e altri (2013) danno lo stesso numero per una sfera senza resistenza interna."
+          },
+          "pan": {
+            "title": "Un giro di Pan: 13,8 ore",
+            "setting": "Saturno, luna salda di 420 kg/m³ e 14 km di raggio, a 133 583 km.",
+            "reads": "Pan gira in una lacuna dell’anello A e impiega 0,5750 giorni per un giro.",
+            "why": "Verifica massa e distanza con la legge di Keplero. La pagina ottiene 13,84 ore, lo 0,3 % in più, perché prende Saturno come una sfera; è schiacciato."
+          },
+          "ring": {
+            "title": "L’anello si chiude: 33,5 giri",
+            "setting": "Saturno, mucchio sciolto di ghiaccio di 200 km di raggio, 2,2 raggi di Saturno.",
+            "reads": "Il pezzo più interno gira sulla sua ellisse più in fretta del più esterno. L’anello è chiuso quando ha un giro intero di vantaggio.",
+            "why": "Verifica il volo semplificato della pagina con le leggi di Keplero complete. Dedotto; nelle loro simulazioni Leinhardt e altri videro che dopo la rottura i pezzi volano quasi liberi.",
+            "step": "I due pezzi partono con la velocità angolare della luna. A s volte la distanza della luna dal pianeta, l’energia e la terza legge di Keplero danno: il pezzo fa (2/s − s²)^(3/2) giri mentre la luna ne fa uno. Uno diviso per la differenza tra interno ed esterno è il numero cercato."
+          }
+        }
+      },
+      "symbols": {
+        "roche_d": "distanza del limite dal centro del pianeta",
+        "roche_R": "raggio del pianeta",
+        "roche_rhoM": "densità media del pianeta",
+        "roche_rhom": "densità media della luna",
+        "roche_mu": "massimo rapporto tra marea e gravità propria per cui esiste una forma",
+        "roche_r": "raggio della luna",
+        "roche_masses": "masse della luna e del pianeta",
+        "roche_T": "durata di un giro",
+        "roche_away": "distanza della luna dal centro del pianeta",
+        "roche_planet": "massa del pianeta",
+        "roche_G": "costante di gravitazione",
+        "roche_N": "giri finché l’anello è chiuso",
+        "roche_q": "giri del pezzo più interno e del più esterno per ogni giro della luna",
+        "roche_eps": "metà della lunghezza della luna alla rottura, divisa per la sua distanza"
+      }
+    }
+  }
+}

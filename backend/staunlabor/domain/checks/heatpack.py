@@ -14,7 +14,7 @@ source read states; the measured surface's 56.2 °C stands in for it. Kong et
 al. were read from the authors' postprint at DTU Orbit.
 
 There is no time loop: the page draws the browser port (``simulate/heatpack.ts``),
-held to this engine by ``engine-cases.json``; what is measured here is the
+held to this engine by ``simulate/cases``; what is measured here is the
 engine's :func:`~staunlabor.domain.experiments.heat_pack.moment` and
 :func:`~staunlabor.domain.experiments.heat_pack.figures`, the numbers the page
 shows. The expected values are the sources' formulas worked by hand.

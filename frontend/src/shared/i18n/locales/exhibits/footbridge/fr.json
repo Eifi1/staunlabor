@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "footbridge": {
+      "at": {
+        "bridge": "Une passerelle vue d’en haut. Elle peut osciller de côté, et celui qui la traverse la pousse un peu à gauche ou à droite à chaque pas. Le modèle est le Millennium Bridge de Londres : quand une foule traversa le pont tout neuf le 10 juin 2000, il tangua tellement qu’on le ferma deux jours plus tard.",
+        "page": "Faites passer plus ou moins de monde. Jusqu’à un certain nombre, il ne se passe presque rien. Que quelques-uns s’ajoutent, et une oscillation grandit que personne ne cherche."
+      },
+      "view_bridge": "Le pont vu d’en haut avec ses passants, dévié de côté, et à côté un cadran avec les pas de chacun",
+      "view_chart": "Évolution dans le temps : en haut le nombre de personnes, en bas l’oscillation du pont",
+      "view_steady": "L’oscillation qui reste selon le nombre de personnes pour deux amortissements : nulle jusqu’au nombre critique, puis vite plus grande",
+      "scene": {
+        "now": "{{n}} personnes, oscillation {{mm}} mm de chaque côté",
+        "push": "pousse de ce côté",
+        "along": "avec l’oscillation",
+        "against": "contre elle"
+      },
+      "chart": {
+        "people": "personnes",
+        "sway": "oscillation (mm)",
+        "time": "temps (min)",
+        "caption": "En haut, le nombre de personnes ; en tirets, le nombre critique du modèle s’il tient dans l’image. En bas, de combien le pont oscille de chaque côté.",
+        "remains": "oscillation qui reste (mm)",
+        "remains_caption": "De combien le pont oscille à la fin dans le modèle sous une grande foule : avec 0,75 % d’amortissement (trait plein) dès 149 personnes, avec 1 % (tirets) seulement dès 198."
+      },
+      "play": {
+        "title": "Combien de personnes porte-t-il sans broncher ?",
+        "hint": "Réglez le nombre de personnes. Une oscillation met des minutes à devenir grande ; « +1 minute » en avance une. L’essai commence avec 100 personnes sur le pont au repos et en ajoute dix chaque minute, jusqu’à 200.",
+        "caption": "La travée nord du pont vue d’en haut, très raccourcie ; l’oscillation est agrandie dix fois. En tirets : jusqu’où il oscille à présent. Sur le cadran, chaque point est une personne ; en haut se trouve qui pousse exactement avec l’oscillation. La barre montre leur moyenne et atteint le bord si tous poussent en même temps.",
+        "people": "Personnes sur le pont",
+        "people_hint": "Toutes sur la travée nord, longue de 81 m.",
+        "test": "Essai : 10 de plus par minute",
+        "minute": "+1 minute",
+        "others": "D’autres gens",
+        "damping": "Amortissement",
+        "damping_hint": "En pour cent de l’amortissement pour lequel le pont n’oscillerait plus du tout. En 2000, on mesura 0,6 à 0,8 %.",
+        "spread": "Dispersion des rythmes de marche",
+        "spread_hint": "De combien les rythmes des gens s’écartent de celui du pont (écart type).",
+        "sway": "Oscillation actuelle, de chaque côté",
+        "shake": "Accélération maximale, en millièmes de la pesanteur",
+        "together": "Au pas (100 % : tous ensemble)",
+        "carried": "Personnes qu’une telle oscillation entraîne",
+        "least": "Dans le modèle, l’oscillation croît dès … personnes",
+        "steady": "Oscillation qui reste, grande foule",
+        "arup": "Limite selon la formule des ingénieurs",
+        "status": {
+          "quiet": "{{n}} personnes. Sous une grande foule, l’oscillation ne croît d’elle-même dans ce modèle qu’à partir de {{least}}. Le hasard pousse un peu le pont ; il n’en sort pas grand-chose.",
+          "calming": "{{n}} personnes, moins que les {{least}} dès lesquelles l’oscillation croît d’elle-même dans ce modèle. Sous une grande foule, elle s’éteint à présent.",
+          "growing": "{{n}} personnes : dès {{least}}, l’oscillation croît d’elle-même dans ce modèle. Sous une grande foule, une petite devient 2,7 fois plus grande toutes les {{min}} minutes, et il reste à la fin {{mm}} mm de chaque côté."
+        }
+      },
+      "sweet": {
+        "trick": "Ce n’est pas une forte poussée qui est en cause, mais un compte qui bascule. L’amortissement prend à toute oscillation une part fixe de son énergie. En même temps, l’oscillation amène les gens à pousser un peu avec elle, d’autant plus qu’elle est forte. Le gain est donc lui aussi une part fixe, mais il croît avec le nombre de personnes. Tant que la perte l’emporte, le pont se calme. Quand le gain l’emporte, le moindre hasard devient une grande oscillation.",
+        "cause": "Pourquoi les gens poussent-ils avec le pont ? On a longtemps répondu : parce qu’ils se mettent au pas, et c’est ainsi que calcule le modèle de cette page. Des travaux plus récents sont d’un autre avis. Qui garde l’équilibre sur un sol qui tangue pousse déjà, en moyenne, avec lui, même si chacun marche à son propre rythme. Le pas commun serait alors une conséquence et non la cause. Le compte des pertes et des gains reste le même dans les deux cas.",
+        "cure": "On ne voulait pas limiter le nombre de personnes, on augmenta donc l’amortissement ; dans le modèle, un amortissement double porte deux fois plus de monde. On conçut des amortisseurs pour plus de 20 % de l’amortissement critique. Une vingtaine de mois après sa fermeture, le pont rouvrit. On peut calmer ainsi une tour aussi :"
+      },
+      "model": {
+        "intro": "On calcule la travée nord du pont telle qu’elle était en 2000, selon un modèle que Steven Strogatz et quatre collègues publièrent en 2005. Il a deux parties : un pont qui peut osciller, et des gens dont l’oscillation peut décaler le pas. Les auteurs disent eux-mêmes la seconde partie bien plus provisoire que la première.",
+        "bridge": "Le pont oscille comme une seule masse : à gauche l’inertie, l’amortissement et la force qui le ramène, à droite la somme de toutes les poussées latérales. Si les gens marchent dans le désordre, les poussées s’annulent presque.",
+        "numbers": "La travée nord agit comme 113 tonnes qui oscillent 1,03 fois par seconde, avec 0,75 % de l’amortissement critique. Chacun pousse tour à tour à gauche et à droite avec 30 N au plus, le poids d’environ 3 kg.",
+        "walker": "Chacun a son propre rythme. L’oscillation accélère ou freine son pas de sorte que sa poussée se cale sur le pont, d’autant plus fortement qu’il oscille loin. Les gens ne font pas attention les uns aux autres ; seul le pont les relie.",
+        "fitted": "Personne n’a mesuré la valeur C = 16. Les auteurs l’ont choisie pour que leur modèle s’accorde avec un essai sur le pont. Que le nombre critique soit proche du nombre observé ne prouve donc rien.",
+        "critical": "Au-delà de ce nombre critique, une grande foule fait tanguer le pont. Avec un amortissement double, le nombre est double, et de même si les rythmes des gens se dispersent deux fois plus.",
+        "critical_numbers": "Pour la travée nord, cela fait 148 ; dès 149 personnes, l’oscillation croît. Lors d’un essai sur le pont, cela se produisit vers 165. On y ajoutait des gens plus vite que l’oscillation ne pouvait suivre ; cela, écrivent les auteurs, fait paraître le nombre critique trop grand.",
+        "balance": "Les ingénieurs d’Arup se passèrent des pas. Ils déterminèrent avec quelle force une personne pousse en mesure avec le pont : environ 300 N pour chaque mètre par seconde auquel il se déplace. Cela agit comme un amortissement de signe contraire.",
+        "arup": "Autant de personnes, réparties également sur la travée, annulent tout juste l’amortissement.",
+        "arup_numbers": "Avec les valeurs de la travée nord, cela fait 73, moitié moins que dans le modèle des pas. Les ingénieurs disent leur approche prudente : lors des essais, le nombre réel était plus élevé.",
+        "seen": "On n’a guère vu les gens marcher au pas. Dans le modèle, le pont entraîne à la fin neuf personnes sur dix parmi 200 ; sur un autre pont, au Japon, on estima d’après des vidéos un cinquième au plus. Un travail de 2021 (Belykh et d’autres) passe en revue les observations sur près de 30 ponts et conclut : d’abord le pont tangue, et ensuite seulement, le cas échéant, les gens marchent en mesure.",
+        "metronomes": "Des mécanismes qu’un support mobile amène à la même cadence, voir"
+      },
+      "computed": {
+        "loop": "Le pont et les gens sont calculés ensemble, par pas de 0,04 seconde au plus (Runge-Kutta, quatrième ordre). Le rythme et le premier pas de chacun sont tirés au sort, les rythmes selon une courbe en cloche autour de celui du pont.",
+        "steady": "L’oscillation qui reste à la fin sous une grande foule satisfait cette équation. À droite figure l’efficacité avec laquelle les gens entraînent encore le pont quand il oscille déjà de A, comparée à une oscillation minuscule : elle baisse à mesure qu’il oscille plus loin. Avec 160 personnes il reste 31 mm, avec 200, 66 mm.",
+        "growth": "Une petite oscillation devient 2,7 fois plus grande dans le temps 1/λ. Juste au-dessus du nombre critique, c’est long : 4,6 minutes avec 160 personnes, 1,1 minute avec 200.",
+        "chance": "Une foule tirée au sort ne s’y tient pas exactement. Dans l’essai, la première de cette page reste sous 7 mm jusqu’à 150 personnes et oscille à la fin, à 200, de 5 cm ; une autre ne dépasse pas 5 mm dans le même temps. Tout dépend de qui s’ajoute et quand.",
+        "left_out": "On a laissé de côté que, sur un sol qui tangue, les gens écartent les pieds et poussent plus fort ; l’oscillation en croîtrait plus vite. On a aussi laissé de côté qu’ils s’arrêtent quand c’en est trop. Avec énormément de monde, le modèle va trop loin : avec 300 personnes il reste 119 mm, alors que le jour de l’ouverture on vit au plus 70 mm environ, sur la travée centrale et avec bien plus de monde. Manquent aussi les autres oscillations et travées du pont, et l’endroit où chacun marche."
+      },
+      "symbols": {
+        "X": "déplacement latéral du pont",
+        "M": "masse avec laquelle le pont oscille",
+        "B": "amortissement du pont",
+        "K": "raideur du pont",
+        "G": "plus forte poussée latérale d’une personne",
+        "N": "nombre de personnes",
+        "Theta": "point du pas de la i-ième personne",
+        "Omegai": "rythme propre de la i-ième personne",
+        "C": "combien l’oscillation décale un pas, 16/(m·s)",
+        "A": "oscillation de chaque côté",
+        "Psi": "point de l’oscillation du pont",
+        "Nc": "nombre critique de personnes",
+        "zeta": "amortissement en part de l’amortissement critique",
+        "P0": "part des gens par largeur de rythme, à celui du pont",
+        "sigma": "dispersion des rythmes (écart type)",
+        "NL": "limite pour des personnes réparties également",
+        "f": "oscillations du pont par seconde",
+        "k": "poussée d’une personne avec le pont par vitesse du pont, 300 N·s/m",
+        "Omega0": "cadence propre du pont, 6,47 rad/s",
+        "Asteady": "oscillation qui reste, de chaque côté",
+        "theta": "point du pas sur lequel on somme",
+        "lambda": "croissance d’une petite oscillation",
+        "erfc": "aire sous la queue de la courbe en cloche (fonction d’erreur complémentaire)"
+      }
+    },
+    "checks": {
+      "cases": {
+        "footbridge": {
+          "beat": {
+            "setting": "100 personnes, 0,75 % d’amortissement, rythmes dispersés de 0,1 Hz.",
+            "title": "La cadence du pont",
+            "reads": "La raideur sur la masse, puis la racine : 6,47 rad/s font 1,03 oscillation par seconde.",
+            "why": "Vérifie la masse et la raideur de la travée nord. Un millième est admis, car la source donne trois chiffres."
+          },
+          "critical": {
+            "setting": "149 personnes, 0,75 % d’amortissement, rythmes dispersés de 0,1 Hz.",
+            "title": "Le nombre critique : 148",
+            "reads": "Jusqu’à ce nombre de personnes, le pont reste calme sous une grande foule.",
+            "why": "Vérifie la formule du nombre critique sur la valeur que donnent les auteurs eux-mêmes. Un demi pour cent est admis, car ils l’arrondissent à un entier ; ici, c’est 148,2."
+          },
+          "onset": {
+            "setting": "164 personnes, 0,75 % d’amortissement, rythmes dispersés de 0,1 Hz.",
+            "title": "Seize de trop : 200 secondes",
+            "reads": "C’est le temps qu’il faut, avec 164 personnes, pour qu’une petite oscillation devienne 2,7 fois plus grande.",
+            "why": "Vérifie combien l’oscillation croît lentement juste au-dessus du nombre critique. 5 % sont admis : la règle de la source vaut exactement au nombre critique et elle est arrondie ; la page calcule 206 secondes."
+          },
+          "steady": {
+            "setting": "200 personnes, 0,75 % d’amortissement, rythmes dispersés de 0,1 Hz.",
+            "title": "Ce qui reste avec 200 personnes : 66 mm",
+            "reads": "L’oscillation qui reste de chaque côté, calculée autrement à partir de la même équation.",
+            "why": "Vérifie de combien le pont oscille à la fin dans le modèle. Un millionième est admis ; les deux voies somment un nombre fini de termes.",
+            "step": "On introduit la courbe en cloche dans l’équation de la source. Avec cos²θ = (1 + cos 2θ)/2 et sin²θ = (1 − cos 2θ)/2, l’intégrale devient deux fonctions de Bessel, et s découle de N_c/N = 0,741."
+          },
+          "arup": {
+            "setting": "100 personnes, 0,75 % d’amortissement, rythmes dispersés de 0,1 Hz.",
+            "title": "La limite des ingénieurs : 73",
+            "reads": "Autant de personnes réparties également annulent l’amortissement de la travée nord.",
+            "why": "Vérifie la seconde formule, indépendante, qui ne suppose rien sur les pas.",
+            "step": "La formule et k = 300 N·s/m se trouvent chez Dallard et d’autres ; la masse, la cadence et l’amortissement de la travée nord viennent des données de Strogatz et d’autres."
+          },
+          "swing": {
+            "setting": "160 personnes, 0,75 % d’amortissement, rythmes dispersés de 0,1 Hz.",
+            "title": "Une oscillation de 20 mm : environ 80 milli-g",
+            "reads": "L’accélération maximale d’un pont qui oscille de 20 mm de chaque côté, en millièmes de la pesanteur.",
+            "why": "Vérifie la conversion de l’oscillation en accélération sur la plus grande valeur de l’essai avant qu’on l’arrête. 10 % sont admis, car la source arrondit à 20 mm : 80 milli-g feraient 18,7 mm."
+          }
+        }
+      },
+      "symbols": {
+        "footbridge_Omega0": "cadence propre du pont, 6,47 rad/s",
+        "footbridge_K": "raideur du pont",
+        "footbridge_M": "masse avec laquelle le pont oscille",
+        "footbridge_Nc": "nombre critique de personnes",
+        "footbridge_zeta": "amortissement en part de l’amortissement critique",
+        "footbridge_sigma": "dispersion des rythmes (écart type)",
+        "footbridge_G": "plus forte poussée latérale d’une personne",
+        "footbridge_C": "combien l’oscillation décale un pas, 16/(m·s)",
+        "footbridge_N": "nombre de personnes",
+        "footbridge_A": "oscillation de chaque côté",
+        "footbridge_NL": "limite pour des personnes réparties également",
+        "footbridge_f": "oscillations du pont par seconde",
+        "footbridge_k": "poussée d’une personne avec le pont par vitesse du pont, 300 N·s/m",
+        "footbridge_T": "temps en lequel l’oscillation devient 2,7 fois plus grande",
+        "footbridge_s": "mesure de l’oscillation, (C·A/2σ)²",
+        "footbridge_I": "fonctions de Bessel modifiées, sommées en série",
+        "footbridge_a": "accélération maximale du pont"
+      }
+    }
+  }
+}

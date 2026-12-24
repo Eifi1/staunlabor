@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "runs": {
+      "view_rows": "Votre suite et une suite lancée, case par case : face et pile en deux couleurs, la plus longue série de chaque suite encadrée dès que la réponse est affichée",
+      "face": {
+        "heads": "F",
+        "tails": "P"
+      },
+      "at": {
+        "rows": "Sur un tableau figurent deux suites de cent lancers de pièce chacune, F pour face et P pour pile. L’une a été lancée avec une pièce, l’autre inventée par quelqu’un qui voulait imiter une suite lancée.",
+        "guess": "Laquelle a été lancée ? Quand on demande quelle suite paraît aléatoire, la plupart choisissent celle qui change le plus souvent. Pourtant, un regard au bon endroit suffit.",
+        "class": "L’expérience vient d’une salle de classe : l’enseignant T. Varga faisait lancer une pièce 200 fois à une moitié de la classe et inventer 200 lancers à l’autre, puis triait de nouveau les feuilles, le plus souvent correctement, comme le raconte Pál Révész en 1978."
+      },
+      "play": {
+        "title": "Deux suites",
+        "hint": "Écrivez avec face et pile une suite telle qu’elle pourrait sortir de lancers. La page en lance une vraie à côté. Vous pouvez annuler le dernier lancer, effacer votre suite et faire relancer la page.",
+        "heads": "Face",
+        "tails": "Pile",
+        "undo": "Annuler le dernier lancer",
+        "clear": "Effacer la suite",
+        "new_throw": "Relancer",
+        "mine": "Votre suite",
+        "thrown": "Lancée",
+        "caption": "En haut votre suite, en bas une suite lancée avec la pièce de la page ; la case en pointillé est votre prochain lancer. Encadrée, la plus longue série de chaque suite dès que la réponse est affichée.",
+        "left": "Encore {{left}} lancers sur {{tosses}}.",
+        "full": "Votre suite est complète.",
+        "tosses": "Lancers par suite",
+        "tosses_hint": "La page commence avec 100 ; la classe de Varga lançait 200 fois.",
+        "figures": {
+          "mine_longest": "Votre plus longue série",
+          "mine_switches": "Vos changements",
+          "thrown_longest": "Lancée : plus longue série",
+          "thrown_switches": "Lancée : changements",
+          "longer": "Suites lancées à série plus longue",
+          "as_many": "Suites lancées avec autant de changements"
+        },
+        "verdict": {
+          "empty": "Votre suite est encore vide.",
+          "mine_thrown": "Votre plus longue série compte {{run}} lancers : la règle de Varga, une série de six ou plus, tiendrait votre suite pour lancée.",
+          "mine_made": "Votre plus longue série ne compte que {{run}} lancers : la règle de Varga, une série de six ou plus, tiendrait votre suite pour inventée.",
+          "thrown_thrown": "La suite lancée a une série de {{run}} : la règle la reconnaît.",
+          "thrown_made": "La suite lancée n’a qu’une série de {{run}} : ici la règle se trompe, comme pour {{chance}} % de toutes les suites lancées de {{tosses}} lancers.",
+          "switches": "Votre suite change {{switches}} fois en {{pairs}} paires, soit {{share}} %. Les suites lancées changent environ 50 % du temps ; qui invente des lancers, le plus souvent environ {{person}} %."
+        }
+      },
+      "stand": {
+        "title": "Où se placent les suites",
+        "hint": "Les probabilités des suites lancées de cette longueur, calculées exactement : à gauche la plus longue série, à droite les changements. Faites lancer et compter mille suites d’un coup par la page.",
+        "run": "Lancer 1000 suites",
+        "series_thrown": "Lancée, exacte",
+        "series_person": "Qui change à 60 %",
+        "series_rows": "Lancées par la page",
+        "mark_mine": "La vôtre",
+        "mark_thrown": "Lancée",
+        "axis_share": "Part des suites (%)",
+        "axis_longest": "Plus longue série (lancers)",
+        "axis_switches": "Changements",
+        "six": "Lancée : série de 6 ou plus",
+        "six_person": "Qui change à 60 % : série de 6 ou plus",
+        "mean": "Plus longue série en moyenne",
+        "count": "Suites lancées",
+        "six_rows": "Dont avec série de 6 ou plus",
+        "mean_rows": "Leur plus longue série en moyenne"
+      },
+      "model": {
+        "intro": "Schilling (1990) ne compte pas la plus longue série en parcourant les 2ⁿ suites, mais par une partition : une suite où jamais plus de x faces ne se suivent commence par P, FP, FFP … ou x faces et un P, puis vient de nouveau une telle suite, seulement plus courte.",
+        "recursion": "A_n(x) compte les suites de n lancers où jamais plus de x faces ne se suivent. Jusqu’à n = x ce sont les 2ⁿ, au-delà la somme sur les débuts possibles. Des 256 suites de huit lancers, 208 n’ont pas de série de faces de plus de trois : 0,8125.",
+        "either": "Pour face ou pile, seul compte que deux voisins soient égaux ou différents : n lancers donnent n − 1 paires, et une série de x lancers, ce sont x − 1 paires égales à la suite. Que le premier lancer soit face ou pile ne joue aucun rôle.",
+        "shift": "La plus longue série de face ou de pile en n lancers est donc distribuée comme la plus longue série de faces en un lancer de moins, décalée d’un (équation 2 de Schilling). En 100 lancers elle mesure 6,98 en moyenne, le plus souvent 6 (26,4 %) ; une suite lancée a une série de 6 ou plus avec 80,7 %.",
+        "typical": "La longueur typique ne croît qu’avec le logarithme des lancers, et sa dispersion σ dépend à peine de n. Pour face ou pile en 200 lancers, l’approximation de Schilling donne 7,97 ; calculé exactement, c’est 7,98 : « environ huit », comme il l’écrit.",
+        "switches": "Avec une vraie pièce, chaque paire est égale avec une moitié et différente avec l’autre, indépendamment des autres paires. Le nombre de changements suit donc une loi binomiale (déduit des paires de Schilling).",
+        "binomial": "En 100 lancers, une suite lancée change en moyenne 49,5 fois, avec une dispersion de 4,97. Qui change à 60 % arrive en moyenne à 59,4.",
+        "alternation": "Falk et Konold (1997) mesurent une suite par sa part de changements, P(A), à partir du nombre r de ses séries. Pour les suites lancées elle est d’environ 0,5 ; qui doit écrire une suite aléatoire arrive dans de nombreuses études à environ 0,6, dans leur tableau 1 à 0,56 à 0,61.",
+        "person": "Une personne qui change seulement plus souvent et écrit sinon au hasard est comme une pièce dont les paires diffèrent avec a = 0,6. La même partition vaut pour elle, pondérée par les probabilités au lieu d’être comptée (déduit).",
+        "weighted": "En 100 lancers, une telle personne écrit encore une série de six ou plus dans 45,6 % des suites, et sa plus longue série mesure 5,60 en moyenne. Les enfants de la classe de Varga craignaient les séries de plus de quatre, les étudiants de Schilling n’en écrivaient guère de plus de cinq : on évite les longues séries plus encore que le seul fait de changer souvent ne l’explique."
+      },
+      "computed": {
+        "system": "La page calcule les probabilités exactement, pas en lançant : pour chaque longueur x de la plus longue série, la partition, jusqu’à ce qu’il reste moins de 10⁻¹⁵. Les changements, elle les compte selon la loi binomiale, depuis le nombre le plus fréquent vers les deux côtés.",
+        "recursion": "Si l’on retranche de la somme de Schilling p fois la même somme une paire plus tôt, il reste un seul terme (déduit) : une soustraction par paire au lieu de x + 1 termes. Face aux nombres entiers de Schilling, l’écart est inférieur à 10⁻¹³.",
+        "draw": "Les lancers viennent de Mulberry32, un générateur aléatoire sur des entiers de 32 bits qui donne dans le navigateur, bit pour bit, la même chose qu’en Python : le lancer i est face si le nombre u_i est inférieur à un demi. La première suite de la page vient de la graine 1990, l’année de l’article de Schilling ; chaque nouveau lancer prend la suivante, et les mille suites commencent à cette graine.",
+        "left_out": "Pas calculé : une vraie pièce ne tombe pas exactement moitié-moitié, et qui lance apporte ses propres habitudes. Qui invente des lancers équilibre aussi face et pile et évite les motifs, pas seulement les longues séries. Ce que vous écrivez n’est pas enregistré : la page le mesure là où il se trouve."
+      },
+      "sweet": {
+        "trick": "Qui invente le hasard change trop souvent et interrompt les séries trop tôt. Une pièce n’a pas de mémoire : après cinq faces, la sixième est exactement aussi probable que n’importe quel autre lancer, et comme une cinquantaine de séries commencent en cent lancers, l’une d’elles atteint facilement six.",
+        "numbers": "En 100 lancers, une suite lancée a une série de six ou plus avec 80,7 %, en 200 avec 96,5 % : c’est pourquoi un regard suffisait à Varga pour 200 lancers. Qui change à 60 % au lieu de la moitié arrive à 45,6 % en 100 lancers et à 71,2 % en 200."
+      },
+      "trick": {
+        "thrown": "Lancée",
+        "person": "Qui change à 60 %",
+        "axis_chance": "Probabilité d’une série de 6 ou plus (%)",
+        "axis_tosses": "Lancers dans la suite",
+        "caption": "Plus la suite est longue, plus il est sûr qu’elle contient une série de six : dans quatre suites lancées de 100 sur cinq, dans presque toutes celles de 200."
+      },
+      "symbols": {
+        "A": "nombre de suites de n lancers sans série de faces de plus de x",
+        "F": "probabilité que la plus longue série de faces en n lancers mesure au plus x",
+        "n": "lancers de la suite",
+        "x": "longueur d’une série, en lancers",
+        "j": "faces avant le premier P",
+        "Fprime": "probabilité que la plus longue série de face ou de pile mesure au plus x",
+        "L": "plus longue série de face ou de pile en n lancers",
+        "ER": "longueur moyenne de la plus longue série de faces en n lancers",
+        "gamma": "constante d’Euler, 0,5772",
+        "sigma": "dispersion de la plus longue série, en lancers",
+        "S": "nombre de changements entre face et pile",
+        "s": "un nombre donné de changements",
+        "a": "probabilité qu’un lancer diffère du précédent",
+        "Sbar": "nombre moyen de changements",
+        "sigmaS": "dispersion des changements",
+        "PA": "part des changements parmi les paires",
+        "r": "nombre de séries de la suite",
+        "Q": "probabilité que m paires n’aient jamais plus de x paires égales à la suite",
+        "m": "nombre de paires",
+        "p": "probabilité qu’une paire soit égale",
+        "Qk": "la même probabilité pour les k premières paires",
+        "k": "paires jusqu’ici",
+        "w": "lancer i : 1 pour face, 0 pour pile",
+        "u": "nombre i du générateur aléatoire"
+      }
+    },
+    "checks": {
+      "cases": {
+        "runs": {
+          "eight": {
+            "title": "Huit lancers : 208 sur 256",
+            "setting": "Suites de neuf lancers : la plus longue série de face ou de pile en neuf lancers est distribuée comme la plus longue série de faces en huit.",
+            "reads": "Schilling : chaque suite favorable commence par P, FP, FFP ou FFFP et continue par une suite sans plus de trois faces à la suite, donc A_n(3) = A_{n−1}(3) + A_{n−2}(3) + A_{n−3}(3) + A_{n−4}(3). Pour huit lancers, la probabilité que la plus longue série de faces mesure au plus trois est 208/2⁸ = 0,8125. Pour face ou pile, F′_n(x) = F_{n−1}(x − 1).",
+            "why": "Vérifie le calcul de la page sur l’exemple même de Schilling, que l’on peut compter à la main : 1, 2, 4, 8, 15, 29, 56, 108, 208."
+          },
+          "no_six": {
+            "title": "100 lancers sans série de six : 19,3 %",
+            "setting": "Suites de 100 lancers, la première suite lancée de la page.",
+            "reads": "La récurrence (1) de Schilling en nombres entiers, A_99(4), divisée par 2⁹⁹, avec son équation (2) pour face ou pile. Révész raconte la règle de Varga : les feuilles avec des séries de plus de cinq viennent des lancers.",
+            "why": "Vérifie la probabilité avec laquelle la règle de Varga tiendrait pour inventée une suite lancée de 100 : A_99(4)/2⁹⁹ = 0,193179, identique sur 15 chiffres."
+          },
+          "typical": {
+            "title": "200 lancers : la plus longue série, 7,98 en moyenne",
+            "setting": "Suites de 200 lancers.",
+            "reads": "Schilling : E R_n = log₂(n/2) + γ/ln 2 − 1/2 + r₁(n) + ε₁(n), r₁ inférieur à 0,000016, ε₁ tendant vers zéro pour n grand. Pour 200 lancers, la plus longue série de faces mesure environ sept en moyenne, celle de face ou de pile, par (2), environ huit.",
+            "why": "Vérifie la moyenne de la page face à l’approximation de Schilling pour 199 lancers plus un : 7,969 contre exactement 7,977. L’approximation ne connaît pas ε₁(200) ; l’écart est d’un millième."
+          },
+          "schilling": {
+            "title": "La suite lancée de Schilling : plus longue série 8",
+            "setting": "Les deux suites de 200 lancers de Schilling : en haut l’inventée, en bas la lancée.",
+            "reads": "Schilling imprime deux suites de 200 lancers, l’une vraiment lancée, l’autre inventée. La vraie est la numéro 1, sa plus longue série est de huit faces, deux fois ; la plus longue de la numéro 2 n’est que de cinq faces.",
+            "why": "Vérifie comment la page mesure une suite, sur la suite de la source : un lancer mal lu ferait du huit un sept ou un neuf. L’inventée n’a que cinq."
+          },
+          "person": {
+            "title": "Qui change à 60 % : série de six dans 45,6 %",
+            "setting": "Suites de 100 lancers.",
+            "reads": "Falk et Konold : n − 1 transitions, r − 1 changements, P(A) = (r − 1)/(n − 1) ; la valeur préférée d’environ 0,6 est stable à travers de nombreuses études (tableau 1 : Bakan 0,59, Rapoport et Budescu 0,59). Avec la partition de Schilling, pondérée par les probabilités.",
+            "why": "Vérifie la courbe de la personne dans les diagrammes : comptée lancer par lancer sur la série en cours, en fractions, et non avec la partition de la page, elle donne 0,455621.",
+            "step": "Aucune source ne calcule une personne qui change seulement plus souvent. L’étape : chaque paire diffère avec 3/5, indépendamment des autres ; la série en cours retombe à un à chaque changement et sinon croît d’un, et la probabilité d’une série de six est ce qui, après 99 paires, n’est plus en dessous de six."
+          },
+          "thousand": {
+            "title": "1000 suites lancées : 807 avec série de six",
+            "setting": "Suites de 100 lancers, 1000 suites à partir de la première graine de la page.",
+            "reads": "La récurrence (1) et l’équation (2) de Schilling : la probabilité d’une série de six ou plus en 100 lancers est 1 − A_99(4)/2⁹⁹ = 0,80682.",
+            "why": "Vérifie le générateur aléatoire de la page : sur 1000 suites, 807 ont une série de six ou plus. La part se disperse de 0,0125 ; trois dispersions font 4,6 %, et 5 % sont admis."
+          }
+        }
+      },
+      "symbols": {
+        "runs_Fprime": "probabilité que la plus longue série de face ou de pile en n lancers mesure au plus x",
+        "runs_F": "probabilité que la plus longue série de faces en n lancers mesure au plus x",
+        "runs_A": "nombre de suites de n lancers sans série de faces de plus de x",
+        "runs_L": "plus longue série de face ou de pile en n lancers",
+        "runs_EL": "plus longue série moyenne de face ou de pile en n lancers",
+        "runs_ER": "plus longue série moyenne de faces en n lancers",
+        "runs_gamma": "constante d’Euler, 0,5772",
+        "runs_L1": "plus longue série de la suite n° 1 de Schilling, la lancée",
+        "runs_L2": "plus longue série de la suite n° 2 de Schilling, l’inventée",
+        "runs_pi": "probabilité qu’après i paires une série de longueur r soit en cours",
+        "runs_r": "longueur de la série en cours, en lancers",
+        "runs_a": "probabilité qu’un lancer diffère du précédent",
+        "runs_Phat": "part des suites lancées avec une série de six ou plus",
+        "runs_N6": "nombre de ces suites parmi 1000"
+      }
+    }
+  }
+}

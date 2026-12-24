@@ -1,0 +1,142 @@
+{
+  "experiments": {
+    "parabola": {
+      "at": {
+        "vessel": "Egy kerek, vízzel teli edény áll egy forgótányéron. Ha forog, a víz középen süllyed, a falon felkúszik, annál jobban, minél gyorsabban forog.",
+        "dry": "Az alapedénynél – 30 cm széles, 10 cm-ig töltve – a közepe 126 fordulat/percnél szárad ki."
+      },
+      "refused": "A víznek az edényben kell állnia: a töltési magasság legyen kisebb, mint az edény magassága.",
+      "play": {
+        "title": "A forgótányér forgatása",
+        "hint": "Állítsa be a fordulatszámot. Az edény azonnal követi, a víznek idő kell – gyorsítva látszik, ahogy utoléri.",
+        "stop": "A forgótányér leállítása",
+        "to_dry": "Pontosan a száraz aljig: {{rpm}} ford./perc",
+        "frame": "Nézet felülről",
+        "frames": {
+          "outside": "Kívülről",
+          "turning": "Együtt forogva"
+        },
+        "rate": "A tányér fordulatszáma",
+        "rpm": "ford./perc",
+        "rate_hint": "Fordulat percenként.",
+        "spills": "Ilyen gyorsan a víz a peremen túl emelkedik: kifolyik.",
+        "water": "A víz fordulatszáma",
+        "centre": "Magasság középen",
+        "rim": "Magasság a peremen",
+        "tau": "Felpörgési idő"
+      },
+      "views": {
+        "side": "Az edény metszetben: a víz a mélyülő felszíne alatt, szaggatottan a nyugalmi szint, és a teknő mint tükör fókusza",
+        "top": "Az edény felülről: a peremen lévő jelek az edénnyel forognak, a vízben lévő részecskék a vízzel",
+        "side_caption": "Metszetben, oldalról",
+        "top_caption_outside": "Felülről, kívülről nézve",
+        "top_caption_turning": "Felülről, az edénnyel együtt forogva: a részecskék mutatják, mennyit késik még a víz"
+      },
+      "change": {
+        "title": "A kiállítási tárgy módosítása",
+        "hint": "A szélesebb edény vagy a kevesebb víz hamarabb kiszárad; az alacsony edény hamarabb kifolyik.",
+        "radius": "Az edény sugara",
+        "fill": "Nyugalmi magasság",
+        "height": "Az edény magassága"
+      },
+      "model": {
+        "intro": "Ha a víz merev testként forog az edénnyel, felszíne mindenütt merőleges a nehézségi erő és a centrifugális erő összegére. A centrifugális erő a tengelytől mért távolsággal nő, ezért a felszín kifelé egyre meredekebb.",
+        "surface": "Ebből paraboloid adódik: a magasság a tengelytől mért távolság négyzetével nő.",
+        "volume": "A víz ugyanannyi marad. Ezért a közepe pontosan annyit süllyed, amennyit a széle emelkedik: ω²R²/(4g)-vel.",
+        "dry": "Ettől a fordulatszámtól a közepe eléri az aljat. Gyorsabban ott száraz folt nyílik, amely a fordulatszámmal nő."
+      },
+      "symbols": {
+        "z": "a felszín magassága az alj fölött",
+        "r": "a tengelytől mért távolság",
+        "z0": "a magasság középen",
+        "omega": "a szögsebesség: 2π szorozva a másodpercenkénti fordulatokkal",
+        "g": "nehézségi gyorsulás, 9,81 m/s²",
+        "h": "a nyugalmi töltési magasság",
+        "radius": "az edény sugara",
+        "dry": "a szögsebesség, amelynél a közepe kiszárad",
+        "f": "a teknő mint tükör fókusztávolsága"
+      },
+      "sweet": {
+        "equal": "{{rpm}} fordulat/percnél a közepe {{drop}} cm-t süllyed – és a széle pontosan ugyanennyit emelkedik. A két vonal szimmetrikusan távolodik, amíg a közepe el nem éri az aljat.",
+        "dry": "A közepe száraz: {{rpm}} fordulat/perctől a víz már csak gyűrűben áll.",
+        "mirror": "A forgó, tükröző folyadékkal teli teknő távcsőtükör: a függőlegesen beeső fény a fókuszban találkozik. A fordulatszám állítja a fókusztávolságot – egy fordulat 8,5 s alatt 9 m magasra teszi.",
+        "spin_up": "Ha a forgótányért álló helyzetből erre a fordulatszámra kapcsolják, a víznek nagyjából {{tau}} s kell, hogy ennek kétharmadát elérje:"
+      },
+      "chart": {
+        "rim": "Magasság a peremen",
+        "centre": "Magasság középen",
+        "height": "Magasság",
+        "rate": "Fordulatszám",
+        "you": "Most",
+        "vessel": "Forgótányér",
+        "time": "Idő"
+      },
+      "figures": {
+        "dry": "Kiszárad ettől",
+        "spill": "Kifolyik ettől",
+        "focus": "Fókusztávolság"
+      },
+      "computed": {
+        "system": "Mennyi idő kell, hogy a víz kövesse az edényt: az alj egy vékony határrétegen át húzza magával (Greenspan és Howard szerint, egy Ekman-réteg az alján). Az oldal a víz fordulatszámát ezzel az idővel követteti az edényével – az alapedénynél nagyjából fél perc –, és úgy rajzolja a felszínt, mintha a víz egy tömbként forogna. Ez annak modellje, mennyi ideig tart, nem a közbeni áramlásé.",
+        "omega_v": "az edény szögsebessége",
+        "tau": "a felpörgési idő",
+        "nu": "a víz viszkozitása, 10⁻⁶ m²/s",
+        "big_omega": "a két szögsebesség közül a nagyobb"
+      }
+    },
+    "checks": {
+      "cases": {
+        "parabola": {
+          "centre": {
+            "title": "A közepe süllyed",
+            "setting": "Edény Ø 30 cm, 30 cm magas, 10 cm-ig töltve; forgótányér 90 fordulat/percre állítva.",
+            "reads": "Ha a víz egy tömbként forog, felszíne paraboloid. Mivel a víz nem lesz több, a közepe ω²R²/(4g)-vel a töltési magasság alá süllyed.",
+            "why": "Egyszerre ellenőrzi az alakot és a térfogatot: középen a 10 cm vízből még 4,91 cm áll."
+          },
+          "dry_rate": {
+            "title": "Mikortól szárad ki a közepe",
+            "setting": "Ugyanez az edény; forgótányér 126 fordulat/percre állítva, éppen a határ alatt.",
+            "reads": "A közepe akkor éri el az aljat, amikor a teljes töltési magassággal lesüllyedt: ω₁ = (2/R)·√(h·g)-nél.",
+            "why": "Azt a határt ellenőrzi, ahol az oldal a teknőről a gyűrűre vált: ω₁ = 13,20 per másodperc, 126,1 fordulat/perc."
+          },
+          "dry_rim": {
+            "title": "Középen száraz: a perem",
+            "setting": "Ugyanez az edény; forgótányér 160 fordulat/percre állítva, a 126-os határ fölött.",
+            "reads": "Ha a közepe száraz, a víz gyűrűben áll egy δ sugarú száraz folt körül. A felszín ugyanaz a paraboloid, lejjebb tolva; a peremen α·(R² − δ²) magasan áll.",
+            "why": "Az oldal második esetét ellenőrzi, amelyben a középső mélység helyett a száraz folt tartja a térfogatot: 25,38 cm a peremen. Az oldal R·ω·√(h/g)-t számol, itt az út δ-n át vezet; a kettő a kerekítéstől eltekintve egyezik.",
+            "step": "A forrás megadja a száraz folt δ sugarát és a z = α·(r² − δ²) felszínt; a peremen r = R."
+          },
+          "mirror": {
+            "title": "A teknő mint tükör",
+            "setting": "Ugyanez az edény; forgótányér 7 fordulat/percre állítva, egy fordulat 8,6 s alatt.",
+            "reads": "Az a teknő, amely r távolságig D mély, a függőlegesen beeső fényt f = r²/(4D) magasságban gyűjti össze. A víznél D = α·r², tehát f = 1/(4α) = g/(2ω²), bármekkora is az edény.",
+            "why": "Az oldal által mutatott fókusztávolságot ellenőrzi: 9,13 m a teknő legalsó pontja fölött."
+          },
+          "spin_up": {
+            "title": "A víz késve követi",
+            "setting": "Ugyanez az edény; a forgótányért álló helyzetből 90 fordulat/percre kapcsolják, a víz nyugalomban van. Egy felpörgési idő után leolvasva, az oldal 10 ms-os számítási lépésével.",
+            "reads": "Az alj egy vékony határrétegen át húzza magával a vizet. A τ = h/√(ν·ω_v) felpörgési idő után még az edény fordulatszámának 1/e része hiányzik neki.",
+            "why": "Az oldal időléptető ciklusát és felpörgési idejét ellenőrzi: 32,58 s után a víz az edény fordulatszámának 63,2 %-ával forog, a 90 fordulat/percből 56,9-cel.",
+            "step": "A forrás egy 2L magasságú zárt hengert számol, alul és felül egy-egy Ekman-réteggel. Középsíkja a szimmetria miatt nem visel nyírófeszültséget, ahogy egy sík szabad felszín sem: a h mélységű víz az alsó fele, L = h. A forrás kis változásokat számol; az oldal a nagyokat is így követteti, ahol Ω a két fordulatszám közül a nagyobb."
+          }
+        }
+      },
+      "symbols": {
+        "surface_height": "a felszín magassága az alj fölött",
+        "axis_distance": "a tengelytől mért távolság",
+        "steepness": "a paraboloid meredeksége",
+        "centre_depth": "a víz mélysége a tengelyen",
+        "vessel_rate": "az edény szögsebessége",
+        "fill_depth": "a nyugalmi töltési magasság",
+        "vessel_radius": "az edény sugara",
+        "dry_rate": "a szögsebesség, amelynél a közepe kiszárad",
+        "rim_height": "a felszín magassága a peremen",
+        "dry_radius": "a száraz folt sugara",
+        "focus": "a teknő mint tükör fókusztávolsága",
+        "dish_depth": "a teknő mélysége r távolságig",
+        "water_rate": "a víz szögsebessége",
+        "nu": "a víz viszkozitása, 10⁻⁶ m²/s"
+      }
+    }
+  }
+}

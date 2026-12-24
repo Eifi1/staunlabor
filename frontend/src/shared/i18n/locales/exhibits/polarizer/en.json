@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "polarizer": {
+      "at": {
+        "lamp": "A lamp shines through two polarising filters. Turn the back one and the light dims until it is quite dark: the two filters are crossed.",
+        "third": "Now slide a third filter between the two, slanted – and it gets bright again. Yet each filter can only swallow light, never add any."
+      },
+      "stack_view": "The lamp, the three filters and the window you look through",
+      "play": {
+        "title": "Three filters before a lamp",
+        "hint": "Slide the middle filter in and turn it or the back one – with the slider, or with the mouse or a finger on the filter.",
+        "middle": "Middle filter in between",
+        "middle_hint": "Slide the third filter between the two.",
+        "middle_deg": "Angle of the middle filter",
+        "middle_deg_hint": "Measured from the front filter; at 180° it stands as at 0°.",
+        "last_deg": "Angle of the back filter",
+        "last_deg_hint": "At 90° it is crossed with the front one.",
+        "real": "Real filters",
+        "real_hint": "Instead of ideal filters, ones like Polaroid: along their axis they do not pass everything, across it not quite nothing.",
+        "caption": "Each filter as you see it looking through; its lines show its axis. Above the beam, the direction the light swings in, as long as its amplitude; before the first filter it swings every way. White is the light behind the first filter, half the lamp's.",
+        "status_dark": "Practically dark: less than 0.2 % of the lamp's light comes through.",
+        "status_light": "{{share}} % of the lamp's light comes through.",
+        "labels": {
+          "lamp": "lamp",
+          "front": "front",
+          "middle": "middle",
+          "slot": "(empty)",
+          "back": "back",
+          "window": "window"
+        }
+      },
+      "figures": {
+        "front": "Behind the front filter",
+        "middle": "Behind the middle filter",
+        "out": "Comes through",
+        "between_ideal": "{{n}} between, ideal",
+        "between_real": "{{n}} between, real",
+        "best_between": "Best number of real filters between",
+        "one": "One real filter passes"
+      },
+      "change": {
+        "title": "More filters, real filters",
+        "hint": "Put more filters between the crossed pair, turned evenly, and change how good a real filter is.",
+        "between": "Filters between the crossed pair",
+        "between_hint": "Each turned as far again past the one before it, from 0° to 90°.",
+        "transmission": "Transmission along the axis",
+        "transmission_hint": "What share of the light swinging along its axis a real filter passes; ideally 100 %.",
+        "extinction": "Extinction ratio 1 to …",
+        "extinction_hint": "How much less a real filter passes across its axis than along it; Polaroid about 1 to 500."
+      },
+      "chart": {
+        "hint": "How much light comes through the crossed pair, against the number of filters between, ideal and real; in per cent of the lamp's light.",
+        "ideal": "Ideal filters",
+        "real": "Real filters",
+        "light": "Light",
+        "between": "Filters between",
+        "middle": "Angle of the middle filter"
+      },
+      "model": {
+        "intro": "Light is a wave that swings across its direction. A polarising filter lets through only the part that swings along its axis – and what comes through swings along that axis afterwards.",
+        "malus": "Malus's law: light swinging at the angle θ to a filter's axis comes through with the share cos²θ – all of it at 0°, none at 90°.",
+        "half": "The lamp's light swings equally in every direction; on average cos²θ is a half. The first filter lets half through.",
+        "three": "Three filters, the middle at φ, the back one crossed: Malus twice. Most comes through at φ = 45°, an eighth of the lamp's light – a quarter of what the first lets through.",
+        "many": "n filters evenly between the crossed pair: n + 1 small turns, each losing little. With ten, 40 % comes through, with sixty 48 % – the more, the nearer the half the first filter lets through."
+      },
+      "symbols": {
+        "i": "Light behind the filter (intensity)",
+        "i0": "Light before the filter, already polarised",
+        "theta": "Angle between the light's swing and the filter's axis",
+        "i1": "Light behind the first filter",
+        "il": "The lamp's light, unpolarised",
+        "i3": "Light behind the third filter",
+        "phi": "Angle of the middle filter from the front one",
+        "n": "Number of filters between the crossed pair"
+      },
+      "sweet": {
+        "turns": "The trick: a filter does not just block, it polarises afresh. What comes through the middle one swings along its axis, turned by 45° – half as much as the first let through. Against this new direction the back filter no longer stands across, only 45° aslant: it lets half through again. So a quarter of what the first let through comes out, an eighth of the lamp's light, where without the middle one nothing came. With the middle at 30° it is 9.4 %.",
+        "real": "Real filters (assumed here: 76 % passed along the axis, 1 to 500 across, like Polaroid) pass 38 % each, 0.12 % crossed. With the third at 45°, 5.0 % comes through, 44 times as much. More filters help only up to two: with them 6.6 % comes through, and each further one swallows more than its smaller turn saves. With ten it is down to 1.5 %; ideal filters would pass 40 %.",
+        "chart_hint": "The light through the crossed pair against the middle filter's angle, in per cent of the lamp's light. Your middle filter is at {{deg}}°: {{share}} % with ideal filters."
+      },
+      "computed": {
+        "system": "The page takes each filter as a matrix that passes the swing along its axis and not across it (a Jones matrix), and multiplies the filters in turn. The lamp's light is an even mix of two crossed swings; behind the stack its intensity is half the sum of the squares of the four entries. For ideal filters that is exactly Malus's law, filter by filter.",
+        "real": "A real filter passes the share k₁ along its axis and k₂ across it; k₂/k₁ is its extinction ratio. For Polaroid the literature gives about 38 % for unpolarised light and 1 to 500; hence k₁ = 76 %.",
+        "check": "The page's tests compute every stack a second time with Mueller matrices on the Stokes vector and compare, check Malus's law filter by filter and the curve ⅛ sin² 2φ at every whole degree. It is computed in your browser, with the same formulas as the site's engine.",
+        "left_out": "Left out: colour (real filters pass red and blue differently, crossed Polaroid looks slightly blue; here one value holds for all light); light reflected back and forth between the filters; filters that also shift the swing's phase (retarders)."
+      }
+    },
+    "checks": {
+      "cases": {
+        "polarizer": {
+          "half": {
+            "title": "Unpolarised light: half",
+            "setting": "Ideal filters; the light behind the front filter.",
+            "reads": "The lamp's light swings equally in every direction. On average cos²θ is a half: an ideal filter lets half through.",
+            "why": "Checks that the page takes the lamp's light as unpolarised: 0.5, not 1 and not cos² of some angle."
+          },
+          "malus": {
+            "title": "Malus's law",
+            "setting": "Ideal filters, the back one turned 30° from the front one, no middle one; the light behind the back one against that behind the front one.",
+            "reads": "Polarised light swinging at the angle θ to a filter's axis comes through with the share cos²θ.",
+            "why": "Checks that the page takes the cosine squared, not the cosine: 0.75 at 30°, where the cosine would give 0.87."
+          },
+          "crossed": {
+            "title": "Crossed: dark",
+            "setting": "Ideal filters, the back one at 90°, no middle one.",
+            "reads": "When the axes are perpendicular, the second filter lets no light through.",
+            "why": "Checks that the two filters really cancel: 10⁻³³, the rounding of cos 90° in the computer."
+          },
+          "third": {
+            "title": "The third filter: an eighth",
+            "setting": "Ideal filters, the back one at 90°, the middle one at 45°; the light behind the back one.",
+            "reads": "Each of the three filters lets through half of what falls on it: an eighth of the lamp's light, a quarter of what the first lets through.",
+            "why": "Checks the exhibit's trick itself: the middle filter sets the light's direction afresh instead of only dimming it. If it only dimmed it, it would stay dark."
+          },
+          "slanted": {
+            "title": "The middle filter at 30°",
+            "setting": "Ideal filters, the back one at 90°, the middle one at 30°.",
+            "reads": "Malus twice: cos² 30° at the middle one, cos² 60° at the back one, after the half at the front one.",
+            "why": "Checks that the page measures each turn from the filter before it, not from the front one: 3/32 = 0.09375.",
+            "step": "The first source gives the half for unpolarised light, the second cos²θ for polarised light, the third says Malus is applied twice: at the middle one with 30°, at the back one with 90° − 30° = 60°."
+          },
+          "many": {
+            "title": "Ten filters between",
+            "setting": "Ideal filters: ten between the crossed pair, each turned 90°/11 further than the one before.",
+            "reads": "Eleven small turns of 8.18° each, each passing its cos², after the half at the front filter.",
+            "why": "Checks the stack the page computes for more filters: 0.3992, already near the half.",
+            "step": "The first source gives the half at the front filter, the second cos²θ at each further one; each stands 90°/11 from the one before it, eleven times."
+          },
+          "polaroid_one": {
+            "title": "One Polaroid filter: about 38 %",
+            "setting": "Real filters like Polaroid (76 % along the axis, 1 to 500 across); the light behind the front filter.",
+            "reads": "A Polaroid-type filter passes about 38 % of unpolarised light; its extinction ratio is about 1 to 500.",
+            "why": "Checks that the assumed real filter matches the literature: 38.08 %. The source says “around”, hence a per cent of leeway."
+          },
+          "polaroid_crossed": {
+            "title": "Two crossed Polaroid filters",
+            "setting": "Real filters like Polaroid, the back one at 90°, no middle one.",
+            "reads": "The front one passes one half of the light with k₁, the other with k₂; the crossed back one takes the first with k₂, the second with k₁.",
+            "why": "Checks how the page computes a real filter: 0.1155 %, not zero – which is why a real crossed pair is not quite black.",
+            "step": "The first source gives unpolarised light as an even mix of all directions, so of two crossed halves; the second the extinction ratio as the passing across against along, k₂/k₁. Behind the pair: ½(k₁k₂ + k₂k₁)."
+          }
+        }
+      },
+      "symbols": {
+        "pol_I": "Light that comes through (intensity)",
+        "pol_I0": "Light before the filter, polarised",
+        "pol_I1": "Light behind the front filter",
+        "pol_I3": "Light behind the third filter",
+        "pol_IL": "The lamp's light, unpolarised",
+        "pol_theta": "Angle between the light's swing and the axis",
+        "pol_k1": "Transmission along the axis",
+        "pol_k2": "Transmission across the axis",
+        "pol_n": "Filters between the crossed pair",
+        "pol_eps": "Extinction ratio"
+      }
+    }
+  }
+}

@@ -9,6 +9,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/fuelcell";
 import { ExhibitFrame } from "./exhibit-frame";
 import { FuelcellComputed, FuelcellModel, FuelcellTrick } from "./fuelcell-sections";
 import { CellView, CurveChart } from "./fuelcell-views";
@@ -79,6 +80,7 @@ export function FuelcellPage() {
   return (
     <ExhibitFrame
       exhibit="fuelcell"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.fuelcell.at.cell")}</p>

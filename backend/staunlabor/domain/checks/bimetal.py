@@ -14,7 +14,7 @@ Holmes quote it (arXiv:1504.03010, Appendix B). The metals' numbers are
 Wikipedia's tables, invar's modulus German Wikipedia's.
 
 There is no time loop: the page draws the browser port (``simulate/bimetal.ts``),
-held to this engine by ``engine-cases.json``; what is measured here is the
+held to this engine by ``simulate/cases``; what is measured here is the
 engine's :func:`figures`, the numbers the page shows. The expected values are
 the sources' formulas worked by hand, never the engine's balance of forces.
 """

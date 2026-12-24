@@ -1,0 +1,189 @@
+{
+  "experiments": {
+    "whirl": {
+      "at": {
+        "motor": "Une corde portant trois boules légères pend du plafond, son haut fixé à un moteur. Avec un levier, vous réglez la vitesse à laquelle il tourne.",
+        "shapes": "Tournée lentement, la corde pend presque immobile. À une certaine vitesse, les boules s’envolent soudain et tournent, toutes du même côté. Plus vite, elles retombent – jusqu’à ce qu’à une deuxième vitesse la corde tourne en deux parties, et à une troisième en trois.",
+        "question": "Où se trouvent ces vitesses, et pourquoi justement là ?"
+      },
+      "view_side": "La corde et ses boules vues de côté, tournant avec le moteur",
+      "view_chart": "Toutes les rotations selon la vitesse : à quelle distance tourne la boule la plus éloignée",
+      "view_modes": "Les trois oscillations propres de la corde suspendue",
+      "parts_1": "une partie",
+      "parts_2": "deux parties",
+      "parts_3": "trois parties",
+      "play": {
+        "title": "Faire tourner le moteur",
+        "hint": "Démarrez le moteur : il accélère lentement jusqu’à 150 tours par minute, puis redescend. Ou réglez vous-même la vitesse.",
+        "count": "Boules sur la corde",
+        "count_1": "une",
+        "count_2": "deux",
+        "count_3": "trois",
+        "rate": "Allure de la montée",
+        "rate_2": "lente",
+        "rate_5": "moyenne",
+        "rate_10": "rapide",
+        "speed": "Vitesse du moteur",
+        "speed_hint": "Les repères : les vitesses critiques. Une forme tient aussi longtemps qu’elle peut – plus longtemps en montant qu’en descendant.",
+        "link": "Longueur de chaque tronçon de corde",
+        "link_hint": "Du moteur à la première boule et de boule en boule. Quatre fois plus long, deux fois moins vite : les vitesses critiques vont comme 1/√ℓ.",
+        "caption": "La corde de côté et un peu d’en haut, tournant avec le moteur. En tirets, les cercles des boules ; ce qui est derrière l’axe est plus pâle. La manivelle du haut est dessinée plus grande qu’elle n’est (2 cm).",
+        "rpm_unit": "tr/min",
+        "rpm_now": "{{rpm}} tr/min",
+        "critical": "Vitesse critique {{k}}",
+        "chain": "Chaîne de même longueur",
+        "radius": "Cercle de la boule {{k}}",
+        "tension": "Traction sur le moteur",
+        "power": "Puissance cédée à l’air",
+        "status": {
+          "still": "La corde pend presque droite : les boules tournent au plus à {{r}} cm.",
+          "parts_1": "La corde s’envole en pendule d’une partie : toutes les boules du même côté, la plus éloignée à {{r}} cm.",
+          "parts_2": "La corde s’envole en pendule de deux parties : elle croise l’axe une fois, la boule la plus éloignée tourne à {{r}} cm.",
+          "parts_3": "La corde s’envole en pendule de trois parties : elle croise l’axe deux fois, la boule du bas bouge à peine, la plus éloignée tourne à {{r}} cm."
+        }
+      },
+      "chart": {
+        "caption": "Toutes les rotations selon la vitesse : à quelle distance tourne la boule la plus éloignée, chaque rotation un point de la couleur de l’oscillation propre à laquelle elle ressemble le plus (comme dans l’astuce ci-dessous). En tirets, les vitesses critiques ; en pointillé, la limite à partir de laquelle la corde s’envole (5 % de sa longueur) ; cerclée, la rotation où elle est maintenant.",
+        "axis_x": "vitesse (tr/min)",
+        "axis_y": "boule la plus éloignée (cm)"
+      },
+      "trick": {
+        "caption": "Les oscillations propres de la corde suspendue à trois boules, telles que les donnent les polynômes de Laguerre, et sous chacune la vitesse à laquelle la corde s’envole sous cette forme.",
+        "speed": "{{rpm}} tr/min"
+      },
+      "model": {
+        "intro": "Dans le repère qui tourne avec le moteur, une corde qui tourne régulièrement est immobile. Chaque tronçon est droit, et sa traction équilibre deux choses : verticalement, le poids des boules du dessous ; horizontalement, la force qui maintient ces boules sur leurs cercles, et la résistance de l’air. La position d’une boule dans le plan s’écrit comme un nombre complexe z : la partie réelle le long de la manivelle, la partie imaginaire en travers.",
+        "balance": "La part verticale de la traction dans le i-ème tronçon porte les boules du dessous ; sa pente w, horizontal sur vertical, est la somme de ce qui doit tirer ces boules vers l’intérieur, divisée par leur poids.",
+        "drag": "L’air freine chaque boule en travers de son rayon, au carré de sa vitesse ω·|z| : d’où le i, un quart de tour.",
+        "drag_numbers": "Les boules de cette page mesurent 15 cm et pèsent 50 g ; avec un air de 1,2041 kg/m³ et c_w = 0,47, k = 0,0050 kg/m : à 1 m/s, l’air freine une boule de 5,0 mN, un centième de son poids.",
+        "pass": "Depuis la boule du bas, tronçon après tronçon, on trouve la boule suivante vers le haut : chaque tronçon aussi incliné que sa pente l’indique, et long de ℓ. Une rotation est celle où l’on arrive en haut exactement sur le cercle de la manivelle.",
+        "pass_numbers": "Le moteur déplace l’extrémité supérieure sur un petit cercle, une manivelle de 2 cm : une corde qu’on ferait seulement tourner sur elle-même ne ferait que se tordre, car une corde ne transmet pas de couple. Chaque tronçon mesure 0,8 m, la corde entière 2,4 m.",
+        "linear_intro": "Les petits cercles obéissent aux équations linéaires de la chaîne suspendue. Un cercle n’est rien d’autre que deux oscillations décalées d’un quart de période ; c’est pourquoi la corde droite sans manivelle se met à tourner exactement aux fréquences propres de la corde.",
+        "linear": "Pour des boules égales sur des tronçons égaux, les vitesses critiques sont les zéros du polynôme de Laguerre L_n (Müller 2007, d’après Braun 2003).",
+        "linear_numbers": "Pour trois boules sur des tronçons de 0,8 m : x = 0,416, 2,294 et 6,290, soit 21,6, 50,6 et 83,9 tours par minute. Une boule seule tourne à 33,4 ; deux, à 25,6 et 61,8.",
+        "modes": "La forme de la k-ième oscillation : de combien s’écarte la j-ième boule, celle du bas mise à 1.",
+        "modes_numbers": "Dans la première forme, toutes les boules sont du même côté (0,25 : 0,58 : 1) ; dans la deuxième, les deux du haut d’un côté et celle du bas de l’autre (−0,96 : −1,29 : 1) ; dans la troisième, celle du milieu en face des deux autres (8,20 : −5,29 : 1) : celle du bas ne bouge qu’un huitième de celle du haut (0,122).",
+        "chain": "Kolodner (1955) a montré, pour une corde pesante uniforme tournant autour de la verticale, qu’elle quitte la verticale là où J₀ s’annule. Avec n boules, nx₁ est au-dessus de la borne de la DLMF, qui tend vers la valeur de Kolodner quand n croît.",
+        "chain_numbers": "Une chaîne uniforme de 2,4 m quitterait la verticale à 23,2, 53,3 et 83,5 tours par minute. Les trois boules sont 7 % et 5 % en dessous et 0,4 % au-dessus ; cent boules sur la même longueur, seulement 0,25 % en dessous. Sans manivelle ni air, la corde à trois boules a exactement une forme en plus de la droite entre la première et la deuxième vitesse critique, deux entre la deuxième et la troisième, trois au-delà, comme la chaîne de Kolodner ; mais dès 131 tours par minute, cinq.",
+        "follow": "Près d’une vitesse critique, il y a trois rotations : une grande, une petite et une intermédiaire qui ne tient jamais. Tournée lentement, la corde garde sa rotation tant qu’elle existe, et ne tombe qu’alors sur la plus proche qui reste. Les grandes rotations vont au-delà de leur vitesse critique, car un pendule très écarté demande plus de vitesse – jusqu’à ce que l’air freine trop les boules et que la rotation cesse.",
+        "follow_numbers": "En montant lentement, la corde de cette page s’envole en une partie de 19,5 à 23,5 tours par minute, la boule du bas jusqu’à 54 cm ; en deux parties de 50 à 56, jusqu’à 28 cm ; en trois parties de 83 à 89,5, jusqu’à 26 cm. En descendant, la rotation en trois parties n’arrive qu’à 87, celle en deux à 53.",
+        "power": "La traction sur le moteur est le poids des boules, le long du tronçon du haut ; la puissance que le moteur fournit par la manivelle, l’air la reprend.",
+        "power_numbers": "Au repos, la corde tire sur le moteur avec 1,47 N, le poids des trois boules. En deux parties à 56 tours par minute, c’est 1,54 N, et le moteur cède 53 mW à l’air ; en trois parties à 89,5, 95 mW."
+      },
+      "computed": {
+        "system": "On cherche les rotations qui tournent avec le moteur. Au lieu de chercher toutes les boules à la fois, on fixe le cercle ρ de celle du bas et l’on calcule tronçon par tronçon jusqu’au moteur – la méthode du tir. Une rotation est un ρ qui arrive sur le cercle de la manivelle.",
+        "scan": "De combien on manque le cercle de la manivelle est évalué sur 600 cellules, plus fines près de l’axe ; chaque changement de signe est divisé par deux 52 fois. La boule du bas ne peut pas être plus loin que a + L.",
+        "cost": "Ainsi une vitesse coûte au plus 601 + 12 · 53 = 1237 passages le long de la corde, de trois tronçons chacun, même dans le pire cas – 52 dichotomies par rotation et un passage pour la noter : l’ordinateur ne cherche pas plus de douze rotations, et en manque deux plus proches qu’une cellule. Les vitesses critiques sont les valeurs propres de la matrice de la chaîne, trouvées par 60 dichotomies sur le compte de signes de Sturm.",
+        "follow": "Quand la vitesse change, l’ordinateur suit la rotation où se trouve la corde : par pas de 0,02 rad/s vers la rotation la plus proche, d’abord parmi les 20 cellules autour de l’ancienne, et seulement si elle s’y termine, parmi toutes. Le navigateur calcule les mêmes lignes que le serveur.",
+        "checked": "On a aussi calculé si la corde garde une rotation : depuis chaque rotation que parcourent une montée et une descente lentes, le mouvement a été calculé pendant 20 s après une petite poussée. Avec une à trois boules sur des tronçons de 0,5 à 1,2 m, elle a tenu chaque fois ; l’intermédiaire des trois, jamais. Avec des balles de tennis ou une manivelle plus longue, non : de grandes rotations continuent au-delà de là où elles tiennent. C’est pourquoi la page ne propose que celles-ci.",
+        "left_out": "Omis : le poids et la raideur de la corde ; la taille des boules sauf dans la résistance de l’air, et leur rotation propre ; un coefficient qui change avec la vitesse, et l’air que les boules entraînent ; un moteur qui ralentit sous la charge ; les transitions elles-mêmes, les « boucles irrégulières » entre deux rotations, et tout mouvement qui ne tourne pas au rythme du moteur."
+      },
+      "sweet": {
+        "trick": "Une corde suspendue portant des boules peut osciller librement d’autant de façons qu’elle a de boules, chacune à sa fréquence : toutes ensemble, celle du bas contre celles du haut, celle du milieu contre les deux autres. Quand le moteur tourne juste aussi vite qu’oscille l’une d’elles, la petite manivelle l’amplifie, et la corde s’envole exactement sous cette forme. Entre-temps, l’air la freine à nouveau.",
+        "numbers": "Pour la corde de cette page, les trois fréquences propres sont à 21,6, 50,6 et 83,9 tours par minute – exactement là où les boules s’envolent."
+      },
+      "symbols": {
+        "V": "part verticale de la traction dans le i-ème tronçon",
+        "g": "accélération de la pesanteur",
+        "m": "masse d’une boule",
+        "w": "pente du i-ème tronçon, complexe : horizontal sur vertical",
+        "omega": "vitesse angulaire du moteur",
+        "z": "position de la j-ième boule dans le plan tournant, complexe",
+        "F": "résistance de l’air sur la j-ième boule, complexe",
+        "k": "résistance d’une boule divisée par le carré de sa vitesse",
+        "rho": "masse volumique de l’air",
+        "cw": "coefficient de traînée d’une boule",
+        "d": "diamètre d’une boule",
+        "h": "hauteur du i-ème tronçon",
+        "ell": "longueur d’un tronçon de corde",
+        "z0": "extrémité supérieure de la corde",
+        "a": "rayon de la manivelle",
+        "omega_k": "k-ième vitesse angulaire critique",
+        "x": "k-ième zéro de Lₙ",
+        "L": "polynôme de Laguerre",
+        "n": "nombre de boules",
+        "q": "écart de la j-ième boule, celle du bas 1",
+        "Lc": "longueur de la corde entière",
+        "sigma": "k-ième zéro de la fonction de Bessel J₀",
+        "J0": "fonction de Bessel d’ordre zéro",
+        "T": "traction sur le moteur",
+        "P": "puissance que le moteur cède à l’air",
+        "r": "cercle de la j-ième boule",
+        "rho_j": "j-ième point où l’on calcule",
+        "f": "de combien on manque le cercle de la manivelle"
+      }
+    },
+    "checks": {
+      "cases": {
+        "whirl": {
+          "laguerre": {
+            "title": "Laguerre : 2,2576 rad/s",
+            "setting": "La corde de cette page : trois boules sur des tronçons de 0,8 m, à 21,6 tr/min.",
+            "reads": "Müller : N masses égales espacées de a = L/N ; les fréquences propres, avec Ω² = (a/g)ω², sont les racines de L_N (équation 19).",
+            "why": "Vérifie la première vitesse critique de la page contre le plus petit zéro de L₃, à la main : x³ − 9x² + 18x − 6 = 0 devient t³ − 9t − 6 = 0 avec x = t + 3 ; par Viète, x₁ = 0,415775 ; √(0,415775 · 9,80665/0,8) = 2,2576 rad/s, 21,56 tr/min."
+          },
+          "third_mode": {
+            "title": "La troisième forme : 0,1219",
+            "setting": "La corde de cette page à 83,9 tr/min, la troisième vitesse critique.",
+            "reads": "Müller : la forme est q_j = L_{N−j}(ω²) (équation 18). Phaeno : « Sometimes one of the balls is moving not at all. »",
+            "why": "Vérifie la troisième forme : L₂(6,28995) = 1 − 12,580 + 19,781 = 8,2018, la boule du bas est donc à 1/8,2018 = 0,1219 de la distance de celle du haut – la boule qui bouge à peine."
+          },
+          "bound": {
+            "title": "La borne de la DLMF : 0,33 % en dessous",
+            "setting": "La corde de cette page à 21,5 tr/min, la borne.",
+            "reads": "DLMF 18.16.10 : x_{n,1} > j²_{0,1}/ν avec ν = 4n + 2 ; le rapport des deux membres tend vers 1 pour n grand. MathWorld : j_{0,1} = 2,4048.",
+            "why": "Vérifie la première vitesse critique contre une borne indépendante : x₁ > 2,4048²/14 = 0,41308, donc ω₁ > 2,2502 rad/s ; la page est 0,33 % au-dessus, 0,5 % admis. Avec beaucoup de boules, cela devient la chaîne de Kolodner."
+          },
+          "kolodner": {
+            "title": "Cent boules : la chaîne de Kolodner",
+            "setting": "Cent boules espacées de 2,4 cm, 2,4 m en tout (la page montre ses trois), à 23,2 tr/min.",
+            "reads": "Kolodner, tel que le citent Amore, Boyd et Márquez : la corde uniforme quitte la verticale à ω²l/g = σₙ²/4, σₙ les zéros de J₀ ; ce sont les valeurs propres du problème linéarisé.",
+            "why": "Vérifie que beaucoup de boules deviennent la chaîne uniforme : σ₁/2 · √(g/L) = 1,2024 · √(9,80665/2,4) = 2,4305 rad/s ; cent boules sont 0,25 % en dessous, 1 % admis."
+          },
+          "conical": {
+            "title": "Une boule : le pendule conique, 0,7746 m",
+            "setting": "Une boule sur 0,8 m, sans manivelle ni air, à 2·√(g/ℓ), 66,9 tr/min (la page la montre avec manivelle et air).",
+            "reads": "T sin θ = mv²/r, T cos θ = mg ; la période t = 2π√(L cos θ/g).",
+            "why": "Vérifie le calcul de bas en haut sur le cas le plus simple : à ω = 2√(g/L), cos θ = 1/4, le cercle r = 0,8 m · √(15/16) = 0,7746 m."
+          },
+          "power": {
+            "title": "Manivelle et air : 6,75 mW",
+            "setting": "La corde de cette page à 50,6 tr/min, la deuxième vitesse critique.",
+            "reads": "F = ½ρu²c_dA, pour une sphère A = πr² ; une sphère lisse a c_d = 0,47 en écoulement turbulent.",
+            "why": "Dérivé : en rotation régulière, l’air reprend exactement ce que fournit la manivelle. Son extrémité court à a·ω en travers de la manivelle, et le tronçon du haut la retient en travers avec n·m·g·(y₀ − y₁)/h₁ ; les boules perdent k·ω³·r³. Les deux donnent 6,75 mW.",
+            "step": "Aucune source ne donne ce bilan. En rotation régulière, le moment cinétique autour de l’axe ne change pas : le couple avec lequel le tronçon du haut tire sur la manivelle, a·n·m·g·(y₀ − y₁)/h₁, compense les couples de l’air sur les boules, k·ω²·r³ ; multipliés par ω, les deux donnent la puissance."
+          }
+        }
+      },
+      "symbols": {
+        "whirl_omega1": "première vitesse angulaire critique",
+        "whirl_x1": "plus petit zéro de L₃",
+        "whirl_L3": "polynôme de Laguerre de degré trois",
+        "whirl_ell": "longueur d’un tronçon de corde (le a de Müller)",
+        "whirl_q13": "écart de la boule du haut et de celle du bas",
+        "whirl_x3": "plus grand zéro de L₃",
+        "whirl_Ln": "polynômes de Laguerre",
+        "whirl_xn1": "plus petit zéro de Lₙ",
+        "whirl_j01": "premier zéro de J₀",
+        "whirl_nu": "nombre auxiliaire de la DLMF",
+        "whirl_n": "nombre de boules",
+        "whirl_L": "longueur de la chaîne",
+        "whirl_sigma1": "premier zéro de J₀",
+        "whirl_t": "période d’un tour",
+        "whirl_Lpend": "longueur du pendule",
+        "whirl_theta": "angle de la corde avec la verticale",
+        "whirl_omega": "vitesse angulaire",
+        "whirl_r": "cercle de la boule",
+        "whirl_rho": "masse volumique de l’air",
+        "whirl_cd": "coefficient de traînée",
+        "whirl_A": "section d’une boule",
+        "whirl_d": "diamètre d’une boule",
+        "whirl_rj": "cercle de la j-ième boule",
+        "whirl_a": "rayon de la manivelle",
+        "whirl_nm": "nombre et masse des boules",
+        "whirl_y": "retard de la première boule sur la manivelle",
+        "whirl_h1": "hauteur du tronçon du haut"
+      }
+    }
+  }
+}

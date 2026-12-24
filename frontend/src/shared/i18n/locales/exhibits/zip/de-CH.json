@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "zip": {
+      "at": {
+        "slips": "Ein Vers liegt auf dem Tisch, in dem vieles zweimal steht. Sie schneiden jede Wiederholung heraus und legen dafür einen Zettel hin: so weit zurück, so viele Zeichen abschreiben.",
+        "back": "Wer die Zettel von vorn nach hinten befolgt, bekommt den Vers zurück, Zeichen für Zeichen. Es fehlt nichts; es steht nur nichts mehr doppelt da.",
+        "history": "Solche Verweise beschrieben Abraham Lempel und Jacob Ziv 1977, die kürzesten Wörter für Häufiges David Huffman 1952. Phil Katz verband beides für sein Programm PKZIP. Das Verfahren heisst Deflate und steckt in Zip-Dateien und in PNG-Bildern."
+      },
+      "view_text": "Der Text, Zeichen für Zeichen: was ein Verweis kopiert, ist getönt, die Stelle, von der er kopiert, gestrichelt umrahmt",
+      "view_sizes": "Der Text und seine Datei: so viele Byte wie er dasteht, nur mit kurzen Wörtern, nur mit Verweisen, mit beidem",
+      "view_again": "Die Datei, ein- bis fünfmal gepackt",
+      "view_course": "Die Byte der Datei gegen die gelesenen Byte des Textes",
+      "text": {
+        "caption": "Getönt: von einem Verweis kopiert, ein Strich zeigt den Anfang jeder Kopie. Kräftig: der gewählte Verweis. Gestrichelt: die Stelle, von der er kopiert. «␣» ist der Leerschlag."
+      },
+      "file": {
+        "title": "Was in der Datei steht:",
+        "pointer": "Verweis: {{back}} Byte zurück, {{length}} Byte abschreiben",
+        "caption": "«←5 ×18» heisst: 5 Byte zurück, von dort 18 Byte abschreiben. Ein Druck darauf zeigt die Stelle im Text. Buchstaben wie ä haben zwei Byte; schneidet ein Verweis sie entzwei, steht das einzelne Byte als Hexadezimalzahl in ‹ ›.",
+        "back": "Aus den Bits der Datei wieder ausgepackt:"
+      },
+      "sizes": {
+        "raw": "wie er dasteht: {{n}} Byte",
+        "words": "nur kurze Wörter: {{n}} Byte",
+        "pointers": "nur Verweise: {{n}} Byte",
+        "packed": "gepackt: {{n}} Byte",
+        "caption": "Jeder Balken so lang wie seine Byte. «Nur kurze Wörter» schliesst die Tabelle der Wörter ein. Kräftig im untersten Balken: die Tabelle, wenn die Datei eine eigene braucht. Die Hülle einer Zip-Datei mit Name und Datum käme überall dazu."
+      },
+      "course": {
+        "axis_file": "Byte in der Datei",
+        "axis_text": "gelesene Byte des Textes",
+        "caption": "Durchgezogen: die Datei des Textes oben. Sie beginnt mit ihrer Tabelle, falls sie eine hat. Gestrichelt: der Text, wie er dasteht, ein Byte je Byte."
+      },
+      "play": {
+        "title": "Ein Text und seine Datei",
+        "hint": "Schreiben Sie einen Text mit Wiederholungen oder wählen Sie einen fertigen. Start setzt ihn aus der Datei wieder zusammen, «+1» liest ein Stück.",
+        "empty_again": "Leeren",
+        "step": "Ein Stück lesen",
+        "source": "Was gepackt wird",
+        "text": "Text",
+        "sample": "Der Bach springt über den ersten Stein, der Bach springt über den zweiten Stein, der Bach springt über den dritten Stein, und unter dem letzten Stein schläft ein Fisch.",
+        "text_hint": "Höchstens {{most}} Zeichen. Was Sie schreiben, bleibt in Ihrem Browser und wird weder gespeichert noch gesendet.",
+        "back": "So weit reicht ein Verweis zurück",
+        "back_hint": "Ganz links gibt es keine Verweise. Deflate erlaubt bis zu 32 768 Byte.",
+        "bytes": "Byte",
+        "packed_tile": "Gepackt",
+        "bits_note": "{{bits}} Bit",
+        "share_tile": "Anteil am Text",
+        "pointers_tile": "Verweise",
+        "copied_note": "kopieren {{n}} Byte",
+        "plain_tile": "Ausgeschrieben",
+        "status": {
+          "empty": "Schreiben Sie einen Text, der gepackt werden soll.",
+          "start": "Noch steht nichts da, nur die Datei mit {{n}} Byte. Jetzt wird sie gelesen.",
+          "pointer": "Stück {{i}} von {{all}}: {{back}} Byte zurückgehen und von dort {{length}} Byte abschreiben.",
+          "letter": "Stück {{i}} von {{all}}: «{{a}}» steht in der Datei selbst.",
+          "shorter": "{{raw}} Byte passen in {{packed}}. Ausgepackt ist der Text wieder derselbe.",
+          "longer": "Dieser Text wird länger: {{packed}} statt {{raw}} Byte. Es gibt zu wenig zu sparen.",
+          "same": "Hier ist nichts gewonnen: {{packed}} Byte vorher wie nachher."
+        }
+      },
+      "sources": {
+        "text": "Ihr eigener Text",
+        "blah": "Blah blah blah",
+        "run": "300-mal der Buchstabe a",
+        "letters": "120 geloste Buchstaben"
+      },
+      "credits": {
+        "blah": "Das Beispiel aus Antaeus Feldspars Erklärung von Deflate (1997).",
+        "run": "Ein a, dann zwei Verweise auf das Zeichen davor: Ein Verweis kopiert höchstens 258 Byte.",
+        "letters": "Jeder der 26 Buchstaben gleich wahrscheinlich, einmal ausgelost. Es wiederholt sich nichts; gespart wird nur, weil 26 Buchstaben keine 8 Bit brauchen."
+      },
+      "again": {
+        "title": "Und noch einmal?",
+        "hint": "Die gepackte Datei wird wieder gepackt, fünfmal hintereinander.",
+        "raw": "der Text: {{n}} Byte",
+        "once": "einmal gepackt: {{n}} Byte",
+        "times": "{{k}}-mal gepackt: {{n}} Byte",
+        "caption": "Jeder Balken ist die Datei aus dem Balken darüber, noch einmal gepackt.",
+        "first": "Das erste Packen macht aus {{raw}} Byte {{once}}. Danach wird es nicht mehr kürzer; nach dem fünften Mal sind es {{last}}.",
+        "later": "Hier hilft auch ein weiteres Mal: einmal gepackt sind es {{once}} Byte, {{k}}-mal gepackt {{least}}. Weniger wird es in fünf Malen nicht. Das ist die Ausnahme.",
+        "never": "Diesen Text macht kein Packen kürzer: {{raw}} Byte, nach dem fünften Mal {{last}}.",
+        "rare": "Von allen Dateien mit {{raw}} Byte kann ein Verfahren weniger als eine in 10{{power}} um {{saved}} Byte kürzen, egal welches. Ein Text mit Wiederholungen ist eine dieser wenigen.",
+        "rare_none": "Von allen Dateien einer Länge kann ein Verfahren weniger als eine in 255 um ein Byte kürzen, egal welches. Diese hier gehört bei Deflate nicht dazu."
+      },
+      "model": {
+        "intro": "Die Datei ist eine Reihe von Bits. Darin stehen Zeichen, die ausgeschrieben sind, und Verweise. Beide sind Codewörter, und keines ist der Anfang eines anderen; so braucht es keine Lücken.",
+        "pointer": "Ein Verweis kostet die Bits von zwei Codewörtern, eines für die Länge und eines für den Abstand, und dazu ein paar Bits, die innerhalb einer Gruppe von Längen oder Abständen die genaue nennen.",
+        "pointer_numbers": "Bei «Blah blah blah blah blah!» kostet der Verweis 7 + 1 + 5 + 1 = 14 Bit. Er ersetzt 18 Zeichen, die 144 Bit brauchten. Und er greift in sich selbst hinein: 5 zurück, 18 lang. Beim Abschreiben steht immer schon da, was als Nächstes gebraucht wird.",
+        "words": "Der zweite Trick: Häufiges bekommt kurze Wörter. Deflate hat dafür eine feste Tabelle oder baut für den Text eine eigene, nach Huffman. Wie sein Baum entsteht, zeigt das Exponat «Wie viel steckt in einer Nachricht?». Die eigene Tabelle muss mit in die Datei; bei kurzen Texten kostet sie oft mehr, als sie spart.",
+        "file": "Die ganze Datei: 3 Bit sagen, wie sie geschrieben ist, dann kommen die Tabelle, falls sie eine eigene hat, alle Stücke und ein Wort für das Ende.",
+        "file_numbers": "Mit der festen Tabelle kostet ein häufiges Zeichen 8 Bit und das Ende 7. «Blah blah blah blah blah!» braucht 3 + 7 · 8 + 14 + 7 = 80 Bit, also 10 Byte statt 25.",
+        "counting": "Kein Verfahren kürzt alles. Es gibt 256ⁿ Dateien mit n Byte, aber viel weniger, die k Byte kürzer sind. Aus einer kurzen Datei lässt sich nur eine lange auspacken; also muss fast jede leer ausgehen.",
+        "counting_numbers": "Um ein Byte kürzen lässt sich weniger als eine Datei in 255, um zwei weniger als eine in 65 280. Texte, Tabellen und Zeichnungen gehören zu den wenigen, weil sich in ihnen vieles wiederholt."
+      },
+      "symbols": {
+        "byte": "Byte",
+        "b": "Bits eines Verweises",
+        "cL": "Codewort für die Länge",
+        "eL": "zusätzliche Bits für die Länge",
+        "cD": "Codewort für den Abstand",
+        "eD": "zusätzliche Bits für den Abstand",
+        "B": "Bits der ganzen Datei",
+        "T": "Bits der eigenen Tabelle, sonst 0",
+        "bi": "Bits des Stücks i, Zeichen oder Verweis",
+        "m": "Anzahl Stücke",
+        "E": "Bits des Wortes für das Ende",
+        "n": "Länge der Datei",
+        "k": "so viel kürzer mindestens",
+        "L": "Länge des Verweises",
+        "D": "Abstand, so weit zurück",
+        "F": "so weit reicht ein Verweis höchstens zurück",
+        "x": "das Byte an der Stelle i des Textes",
+        "l": "mögliche Länge",
+        "j": "zählt die kopierten Byte"
+      },
+      "computed": {
+        "system": "Es ist keine Bewegungsgleichung zu lösen, nur zu suchen und zu zählen. An jeder Stelle sucht die Seite das längste Stück, das weiter vorn schon steht.",
+        "longest": "An der Stelle i wird für jeden Abstand gezählt, wie viele Byte übereinstimmen. Das längste Stück gewinnt, bei gleich langen das nähere; ab 3 Byte wird es ein Verweis.",
+        "text": "Dann schreibt die Seite die Datei auf mehrere Arten: mit fester und mit eigener Tabelle, mit und ohne Verweise, und unverändert hinter einem Kopf von 40 Bit. Die kürzeste gilt. Die Bits sind echte: Die Bibliothek zlib packt sie in unseren Prüfungen fehlerfrei aus.",
+        "left_out": "Weggelassen: die Hülle der Zip-Datei mit Name, Datum und Prüfsumme; die geschicktere Suche echter Programme, deren Dateien darum etwas kürzer sein können; und Verfahren, die bei Bildern und Tönen absichtlich etwas weglassen."
+      },
+      "sweet": {
+        "trick": "Der Trick: Die Datei wächst nur, wo etwas Neues kommt. Wo der Text sich wiederholt, läuft ihre Linie fast waagrecht: In der festen Tabelle kostet ein Verweis aus gleicher Entfernung für 10 Zeichen nicht mehr als für 3.",
+        "again": "Darum hilft ein zweites Mal meist nicht. In der Datei steht kaum noch etwas doppelt, sie sieht fast aus wie gewürfelt. Packt man sie wieder, kommt nur ein neuer Kopf dazu."
+      }
+    },
+    "checks": {
+      "cases": {
+        "zip": {
+          "blah": {
+            "title": "Blah blah: 18 Zeichen aus 5",
+            "setting": "Der Text «Blah blah blah blah blah!».",
+            "reads": "Sechs Zeichen stehen da, dann ein Verweis: 5 zurück, 18 lang (Feldspar).",
+            "why": "Prüft die Suche nach dem längsten Stück, auch wo es in sich selbst hineinreicht."
+          },
+          "file": {
+            "title": "Dieselbe Datei: 80 Bit",
+            "setting": "Der Text «Blah blah blah blah blah!».",
+            "reads": "Kopf 3 Bit, sieben Zeichen zu 8, Verweis 14, Ende 7.",
+            "why": "Prüft, dass jedes Stück so viele Bits kostet, wie die Norm sagt.",
+            "step": "Aus den Tabellen der RFC 1951: Die Länge 18 hat den Code 268 mit 7 Bit und 1 zusätzlichen, der Abstand 5 den Code 4 mit 5 Bit und 1 zusätzlichen."
+          },
+          "run": {
+            "title": "300-mal a: 46 Bit",
+            "setting": "Der Text aus 300 Buchstaben a.",
+            "reads": "Kopf 3, ein a 8, Verweis über 258 Byte 13, Verweis über 41 Byte 15, Ende 7.",
+            "why": "Prüft die grösste Länge, die ein Verweis haben darf, und was danach übrig bleibt.",
+            "step": "Die Länge 258 hat einen eigenen Code mit 8 Bit, die Länge 41 den Code 273 mit 7 Bit und 3 zusätzlichen; der Abstand 1 kostet beide Male 5 Bit."
+          },
+          "longer": {
+            "title": "Drei Buchstaben: 34 Bit statt 24",
+            "setting": "Der Text «xyz».",
+            "reads": "Kopf 3, drei Zeichen zu 8, Ende 7: Die Datei hat 5 Byte, der Text 3.",
+            "why": "Prüft, dass die Seite es zeigt, wenn Packen nichts nützt.",
+            "step": "Ohne Wiederholung bleiben nur Zeichen. Kopf und Ende kommen immer dazu."
+          },
+          "rarity": {
+            "title": "15 Byte kürzer: eine Datei in 10³⁶",
+            "setting": "Der Text «Blah blah blah blah blah!», 25 Byte, gepackt 10.",
+            "reads": "Alle Dateien mit 25 Byte, geteilt durch alle mit höchstens 10, als Zehnerpotenz.",
+            "why": "Prüft, was unter den Balken der zweiten Karte steht. Die Seite rechnet mit einer Formel, von Hand sind es elf Summanden.",
+            "step": "Das Schubfachprinzip: Zwei lange Dateien dürfen nicht dieselbe kurze ergeben. Es kann also höchstens so viele kürzbare geben, wie es kurze Dateien gibt."
+          }
+        }
+      },
+      "symbols": {
+        "zip_L": "Länge des Verweises",
+        "zip_D": "Abstand, so weit zurück",
+        "zip_x": "das Byte an der Stelle i",
+        "zip_B": "Bits der ganzen Datei",
+        "zip_p": "Zehnerpotenz: höchstens eine Datei in 10 hoch x",
+        "zip_n": "Byte des Textes",
+        "zip_k": "so viele Byte kürzer",
+        "zip_j": "zählt die Längen der kurzen Dateien"
+      }
+    }
+  }
+}

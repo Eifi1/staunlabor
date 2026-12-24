@@ -1,0 +1,182 @@
+{
+  "experiments": {
+    "bicycle": {
+      "view": "Una bicicletta vista da dietro e di lato su un pavimento a griglia: si inclina e sterza, dietro di lei la traccia della ruota posteriore.",
+      "at": {
+        "push": "Su una bicicletta siede rigido un ciclista, le mani lontane dal manubrio; viene spinta e prosegue, e nessuno la guida. Una spinta di lato la fa inclinare. Ma il manubrio gira da sé dalla parte in cui cade: le ruote tornano sotto la bicicletta, e lei si raddrizza.",
+        "speed": "Funziona solo in una fascia di velocità. Troppo piano, la bicicletta serpeggia sempre di più e cade. Molto più veloce, dapprima si riprende, ma poi si corica lentissimamente su un fianco.",
+        "here": "Qui rotola la bicicletta di riferimento della letteratura. Porta la massa di un ciclista seduto rigido che non tocca il manubrio: anche qui nessuno guida."
+      },
+      "play": {
+        "title": "La bicicletta, da dietro e di lato",
+        "hint": "Scelga la velocità e dia una spinta alla bicicletta. Si inclina, il manubrio gira con lei – si riprende?",
+        "push": "Spingere",
+        "upright": "Raddrizzare",
+        "bike": "Bicicletta",
+        "caption": "Tratteggiata la verticale; a terra la traccia della ruota posteriore. Le sfere sono i baricentri del telaio posteriore e del manubrio, grandi secondo la loro massa; nella bicicletta di riferimento il ciclista è nella sfera grande.",
+        "speed": "Velocità della bicicletta",
+        "speed_hint": "{{kmh}} km/h",
+        "ready": "Rotola dritta e in piedi. Le dia una spinta.",
+        "rolling": "Spinta: si inclina, e il manubrio gira con lei.",
+        "fallen": "Caduta: l'inclinazione ha raggiunto 30° o lo sterzo 45°. Il calcolo per piccoli angoli non arriva fin lì."
+      },
+      "bikes": {
+        "benchmark": "Bicicletta di riferimento, ciclista rigido",
+        "skate": "Bicicletta su pattini senza momento angolare né avancorsa"
+      },
+      "verdict": {
+        "steers": "A {{speed}} m/s la bicicletta si riprende da sola: ogni piccola inclinazione si spegne.",
+        "falls": "A {{speed}} m/s la bicicletta cade: serpeggia sempre di più o si ribalta subito.",
+        "topples": "A {{speed}} m/s dapprima si riprende, poi si corica lentamente su un fianco."
+      },
+      "figures": {
+        "lean": "Inclinazione",
+        "steer": "Angolo di sterzo",
+        "time": "Tempo del moto più lento",
+        "from": "Si riprende da",
+        "to": "Si riprende fino a"
+      },
+      "chart": {
+        "hint": "Ogni piccolo moto della bicicletta cresce o si riduce come e^(λt). Le parti reali dei quattro λ in funzione della velocità: dove tutte stanno sotto lo zero, nella fascia ombreggiata, la bicicletta si riprende da sola.",
+        "weave": "Serpeggiamento",
+        "capsize": "Ribaltamento",
+        "castering": "Ritorno della ruota anteriore",
+        "band": "si riprende da sola",
+        "rate": "Parte reale di λ",
+        "speed": "Velocità",
+        "here": "qui",
+        "caption": "Mostrato da −10 a 10 al secondo, come nella letteratura; ad alta velocità il ritorno della ruota anteriore sta più in basso."
+      },
+      "model": {
+        "intro": "Qui la bicicletta è fatta di quattro parti rigide: ruota posteriore, telaio posteriore con il ciclista rigido, manubrio con forcella e ruota anteriore, unite da tre cerniere senza attrito. Le ruote rotolano senza strisciare. Rotolare dritta e in piedi a velocità fissa è uno dei suoi moti; si calcolano piccoli scostamenti da esso: l'inclinazione φ e l'angolo di sterzo δ.",
+        "motion": "Due equazioni accoppiate per inclinazione e sterzo. M contiene l'inerzia, K₀ la gravità, K₂ la forza centrifuga in curva e le forze giroscopiche delle ruote, C₁ le forze che dipendono dalle velocità di rotazione. Tutte e quattro le matrici derivano da 25 masse, lunghezze e momenti d'inerzia della bicicletta.",
+        "eigen": "Equazioni di questo tipo hanno soluzioni che crescono o si riducono come e^(λt). Inserite, lasciano un'equazione di quarto grado in λ.",
+        "characteristic": "Le sue quattro radici λ sono i tassi dei quattro moti della bicicletta. Se una parte reale è positiva, un moto cresce; se sono tutte negative, ogni piccola inclinazione si spegne.",
+        "modes": "I moti hanno un nome. Il serpeggiamento, uno sterzare avanti e indietro attorno alla direzione di marcia, è smorzato nella bicicletta di riferimento da 4,29 m/s (15,5 km/h). Il ribaltamento, un lento coricarsi in una curva sempre più stretta, cresce da 6,02 m/s (21,7 km/h). In mezzo, la bicicletta si riprende da sola. Il terzo moto, il ritorno della ruota anteriore dietro il suo asse di sterzo, è rapido e sempre smorzato. Sotto 0,68 m/s non serpeggia neppure: cade come un bastone.",
+        "time": "Il tempo del moto più lento: in esso il moto si riduce a 1/e o cresce di un fattore e. A 5 m/s è il ribaltamento, smorzato in 3,1 s; a 7 m/s cresce di un fattore e in 9,7 s. A 5 m/s il serpeggiamento va avanti e indietro in 1,41 s.",
+        "spin_intro": "Le ruote girano e fanno da giroscopi. Entrano nelle equazioni solo attraverso due numeri:",
+        "spin": "Il momento angolare di una ruota attorno al suo asse, diviso per la velocità. Nella bicicletta di riferimento 0,4 kg·m dietro e 0,8 kg·m davanti.",
+        "skate": "A lungo si è creduto che l'effetto giroscopico delle ruote o l'avancorsa fossero il motivo per cui una bicicletta si riprende. Kooijman e colleghi hanno mostrato nel 2011 che nessuno dei due è necessario. Tolga alla bicicletta di riferimento solo il momento angolare delle ruote, e non si riprende più a nessuna velocità. Ma una bicicletta costruita diversamente, su pattini, senza momento angolare e senza avancorsa, con la massa leggera del manubrio più in basso di quella del telaio e davanti all'asse di sterzo, si riprende da 2,84 m/s. Ne hanno costruita una così, e dopo una spinta è tornata a rotolare dritta.",
+        "left_out": "Non nel modello: pneumatici che slittano o cedono, un telaio che si flette, gioco e attrito nel tubo sterzo, resistenza dell'aria e al rotolamento (la velocità resta fissa), un ciclista che si muove, il rapido sfarfallio della ruota anteriore e i grandi angoli. Una bicicletta del tutto senza ciclista ha altre masse e quindi un'altra fascia; le equazioni sono le stesse."
+      },
+      "symbols": {
+        "phi": "inclinazione del telaio posteriore, positiva verso destra",
+        "delta": "angolo di sterzo, positivo verso destra",
+        "v": "velocità",
+        "g": "accelerazione di gravità, 9,81 nella bicicletta di riferimento",
+        "m": "matrice di massa",
+        "c1": "matrice delle forze che dipendono dalle velocità di rotazione, per v",
+        "k0": "rigidezza dovuta alla gravità, per g",
+        "k2": "rigidezza dovuta alla forza centrifuga e ai giroscopi, per v²",
+        "q0": "inclinazione e sterzo di un moto all'inizio",
+        "lambda": "tasso di un moto: la parte reale dice crescita o riduzione, la parte immaginaria la pulsazione",
+        "t": "tempo",
+        "tau": "tempo del moto più lento",
+        "s": "momento angolare della ruota posteriore e di quella anteriore, diviso per la velocità",
+        "i_axle": "momento d'inerzia di una ruota attorno al suo asse",
+        "r": "raggio della ruota",
+        "psi": "direzione di marcia",
+        "c": "avancorsa",
+        "w": "passo",
+        "lambda_s": "inclinazione dell'asse di sterzo rispetto alla verticale",
+        "xy": "punto in cui la ruota posteriore tocca il suolo",
+        "a": "coefficienti dell'equazione di quarto grado"
+      },
+      "computed": {
+        "system": "Il calcolo lavora con inclinazione, sterzo e le loro velocità, insieme alla direzione di marcia ψ e al punto in cui la ruota posteriore tocca il suolo. Una spinta porta la velocità d'inclinazione a 0,5 rad/s. Il metodo classico di Runge-Kutta avanza di un millisecondo alla volta, nel browser come sul server. A 30° d'inclinazione o 45° di sterzo il calcolo si ferma: lì la bicicletta è caduta.",
+        "track": "La direzione di marcia gira con l'angolo di sterzo e la sua variazione, e la ruota posteriore rotola in quella direzione: così nasce la traccia a terra.",
+        "roots": "La pagina trova le quattro radici con il metodo di Durand e Kerner, che le migliora tutte insieme. Se una velocità è autostabile lo decidono le condizioni di Routh e Hurwitz sui cinque coefficienti, senza calcolare una radice; i bordi della fascia la pagina li trova dimezzando cinquanta volte un intervallo di 0,01 m/s.",
+        "routh": "Tutte e quattro le radici hanno parte reale negativa esattamente quando valgono queste disuguaglianze, con a₄ > 0."
+      },
+      "trick": {
+        "intro": "La bicicletta sterza dentro la caduta. Spinta verso destra a 5 m/s, si inclina di 6,0° verso destra in 0,36 s, e il manubrio gira con lei fin dall'inizio, anch'esso verso destra, fino a 6,6° dopo 0,40 s. Le ruote percorrono una curva che le riporta sotto il baricentro, la forza centrifuga raddrizza la bicicletta, e l'inclinazione si spegne. Poi rotola dritta in una nuova direzione, 17° accanto alla vecchia dopo 20 s.",
+        "lean": "Inclinazione",
+        "steer": "Angolo di sterzo",
+        "angle": "Angolo",
+        "time": "Tempo",
+        "caption": "Dopo una spinta a {{speed}} m/s, positivo verso destra; il calcolo si ferma quando la bicicletta cade.",
+        "gyro": "Il manubrio gira con l'inclinazione per più ragioni insieme: il peso sulla ruota anteriore, che tocca il suolo dietro l'asse di sterzo, la massa di manubrio e ruota anteriore davanti all'asse, e il giroscopio della ruota anteriore. Come interagiscono dipende dalla costruzione. Spenga qui sotto il momento angolare delle ruote o sposti l'avancorsa: senza momento angolare la fascia della bicicletta di riferimento scompare del tutto; senza avancorsa ne resta una stretta, da 2,93 a 3,13 m/s."
+      },
+      "change": {
+        "title": "Modificare la bicicletta",
+        "hint": "Tolga alle ruote il momento angolare, o sposti l'asse di sterzo in modo che la ruota anteriore tocchi il suolo più dietro o davanti a esso. La fascia nel grafico cambia di conseguenza.",
+        "spin": "Ruote con momento angolare",
+        "spin_hint": "Spento, le ruote non hanno momento angolare attorno al proprio asse, come se una ruota uguale girasse in senso opposto con ciascuna; il resto della loro inerzia rimane.",
+        "trail": "Avancorsa",
+        "trail_hint": "Quanto dietro il punto in cui l'asse di sterzo incontra il suolo appoggia la ruota anteriore; negativa davanti.",
+        "band": "Si riprende da sola: {{band}}.",
+        "s_r": "Momento angolare posteriore per velocità, S_R",
+        "s_f": "Momento angolare anteriore per velocità, S_F"
+      },
+      "band": {
+        "none": "a nessuna velocità fino a 10 m/s",
+        "from": "da {{from}} m/s, veloce quanto arriva il cursore",
+        "between": "da {{from}} a {{to}} m/s"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bicycle": {
+          "weave": {
+            "title": "Il limite del serpeggiamento",
+            "setting": "La bicicletta di riferimento della letteratura, con tutte le 25 grandezze della sua tabella 1; la velocità a 4,4 m/s, appena sopra, e una spinta.",
+            "reads": "Sotto questa velocità il serpeggiamento cresce, sopra si spegne. La fonte dà il limite con 14 cifre: 4,29238253634111 m/s.",
+            "why": "Verifica le matrici ricavate dalle 25 grandezze, l'equazione di quarto grado e la ricerca del bordo della fascia: la pagina coincide con la fonte a 2 · 10⁻¹⁵."
+          },
+          "capsize": {
+            "title": "Il limite del ribaltamento",
+            "setting": "La bicicletta di riferimento; la velocità a 6,5 m/s, sopra il limite, e una spinta.",
+            "reads": "Sopra questa velocità il ribaltamento cresce lentamente: la sua radice passa per lo zero a 6,02426201538837 m/s, secondo la tabella della fonte.",
+            "why": "Verifica il bordo superiore della fascia, dove le condizioni di Routh e Hurwitz cadono sull'ultimo coefficiente: la pagina coincide con la fonte a 3 · 10⁻¹⁶."
+          },
+          "slowest": {
+            "title": "Il ribaltamento a 5 m/s",
+            "setting": "La bicicletta di riferimento a 5 m/s, e una spinta.",
+            "reads": "A 5 m/s il ribaltamento è il moto più lento: la sua radice vale −0,32286642900409 al secondo, secondo la tabella della fonte. Un'inclinazione si riduce a 1/e in 3,1 s.",
+            "why": "Verifica una singola radice, non solo il suo segno: il metodo di Durand e Kerner la trova a 10⁻¹⁵."
+          },
+          "matrix": {
+            "title": "Un elemento di K₂, a mano",
+            "setting": "La bicicletta di riferimento a 5 m/s.",
+            "reads": "K₂φδ = ((S_T − m_T·z_T)/w)·cos λ, con S_T = 0,12/0,3 + 0,28/0,35 = 1,2 kg·m, m_T·z_T = −80,95 kg·m, w = 1,02 m e λ = π/10. Ne risulta 76,597345895732 kg; la fonte stampa 76,59734589573222.",
+            "why": "Verifica le formule dell'appendice attraverso cui il momento angolare delle ruote entra nelle equazioni: la pagina e il calcolo a mano coincidono fino all'ultimo bit."
+          },
+          "no_spin": {
+            "title": "Senza momento angolare, nessuna fascia",
+            "setting": "La bicicletta di riferimento, le ruote senza momento angolare proprio (I_Ryy = I_Fyy = 0), a 5 m/s, e una spinta.",
+            "reads": "Kooijman e colleghi annullano i termini giroscopici della bicicletta di riferimento e trovano che non si riprende a nessuna velocità. La pagina cerca da 0 a 10 m/s e trova 0 m/s in cui si riprende.",
+            "why": "Verifica che il momento angolare delle ruote entri nelle equazioni solo tramite S_R e S_F, e che la sua assenza cancelli lì l'intera fascia da 4,29 a 6,02 m/s."
+          },
+          "skate": {
+            "title": "La bicicletta su pattini senza momento angolare né avancorsa",
+            "setting": "La bicicletta su pattini del supplemento all'articolo: passo 1 m, asse di sterzo inclinato di 5°, nessuna avancorsa; il telaio posteriore 10 kg, 1,2 m davanti al punto di contatto del pattino posteriore e a 40 cm di altezza, il manubrio 1 kg a 1,02 m e 20 cm; l'accelerazione di gravità della bicicletta di riferimento, 9,81 m/s², che la tabella non indica. A 3,5 m/s, e una spinta.",
+            "reads": "Da 2,8 m/s in su tutte e quattro le radici hanno parte reale negativa, e così resta a ogni velocità più alta.",
+            "why": "Verifica le stesse formule su una bicicletta del tutto diversa, senza ruote che girano e senza avancorsa: la pagina trova 2,841 m/s; la fonte arrotonda al decimo, il che ammette l'1,8 %."
+          }
+        }
+      },
+      "symbols": {
+        "bike_matrices": "matrici di massa, smorzamento e rigidezza della bicicletta, dalle sue 25 grandezze",
+        "bike_lambda": "radice: il tasso di un moto",
+        "bike_v": "velocità",
+        "bike_g": "accelerazione di gravità della bicicletta di riferimento, 9,81",
+        "bike_lw": "radice del serpeggiamento",
+        "bike_vw": "velocità da cui il serpeggiamento si spegne",
+        "bike_lc": "radice del ribaltamento",
+        "bike_vc": "velocità da cui il ribaltamento cresce",
+        "bike_tau": "tempo in cui il ribaltamento si riduce a 1/e",
+        "bike_k2": "elemento di K₂: momento di inclinazione per angolo di sterzo, per v²",
+        "bike_st": "momento angolare di entrambe le ruote per velocità",
+        "bike_mz": "massa totale per l'altezza del suo baricentro, positiva verso il basso",
+        "bike_w": "passo",
+        "bike_tilt": "inclinazione dell'asse di sterzo rispetto alla verticale",
+        "bike_iyy": "momenti d'inerzia delle ruote attorno al proprio asse",
+        "bike_r": "raggi delle ruote",
+        "bike_m": "masse di ruota posteriore, telaio posteriore, manubrio e ruota anteriore",
+        "bike_z": "altezze dei baricentri di telaio posteriore e manubrio, positive verso il basso",
+        "bike_s": "momento angolare della ruota posteriore e di quella anteriore per velocità",
+        "bike_vmin": "velocità minima da cui la bicicletta si riprende"
+      }
+    }
+  }
+}

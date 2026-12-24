@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "straingauge": {
+      "at": {
+        "step": "Muchas básculas de baño se apoyan en cuatro pequeñas barras de metal. Quien se sube las dobla tan poco que no se ve. En cada barra hay galgas extensométricas pegadas: finas pistas de metal que van y vienen como un hilo largo.",
+        "wire": "Cuando la barra se dobla, su cara superior se estira, y con ella la pista. Con 75 kg, su resistencia eléctrica sube en este modelo de 350 a 350,26 ohmios. Esa diferencia diminuta es lo que mide la báscula.",
+        "page": "Aquí ve una de las cuatro barras y el circuito de cuatro resistencias llamado puente. Todavía no hay nadie encima, y aun así la báscula marca 25 kg. Póngala a cero y haga subir después a alguien."
+      },
+      "view_bar": "Una barra de la báscula vista de lado con sus galgas, encima el indicador",
+      "view_bridge": "El puente de cuatro resistencias con el voltímetro en el centro",
+      "view_trick": "Las tensiones de los dos puntos medios en una escala de 0 a 5 voltios, debajo la zona alrededor de 2,5 voltios",
+      "scene": {
+        "load": "¼ × {{mass}} kg",
+        "strain": "Deformación {{strain}} · 10⁻⁶",
+        "stretched": "estirada",
+        "squeezed": "comprimida",
+        "caption": "Una barra vista de lado, sujeta a la izquierda. La curvatura está muy exagerada. Las galgas que en realidad van una al lado de otra se dibujan una tras otra."
+      },
+      "bridge": {
+        "caption": "El puente: a la izquierda y a la derecha, dos resistencias en la misma batería; en medio, el voltímetro. Las galgas están en color, la flecha de R₂ es el ajuste."
+      },
+      "play": {
+        "title": "Ponga la báscula a cero",
+        "hint": "Mueva el ajuste hasta que la báscula vacía marque cero y cárguela después. Caliente el puente una vez con una galga y otra vez con cuatro.",
+        "step_on": "Subir 75 kg",
+        "step_off": "Bajar",
+        "zero": "Cero en vacío",
+        "gauges": "Galgas en el puente",
+        "mass": "Peso sobre la báscula",
+        "temp": "Temperatura",
+        "trim": "Ajuste de R₂",
+        "trim_hint": "Cambia R₂ en milésimas.",
+        "thick": "Grosor de la barra",
+        "thick_hint": "La báscula conoce su barra y tiene en cuenta su grosor.",
+        "shown": "Indicación",
+        "strain": "Deformación",
+        "change": "Cambio de R₃",
+        "bridge": "Tensión del puente",
+        "per_kg": "Tensión por kg",
+        "noise": "Ruido del convertidor",
+        "status": {
+          "empty_zero": "No hay nadie encima y el puente está equilibrado: la báscula marca cero.",
+          "empty_off": "No hay nadie encima y, sin embargo, la báscula marca {{shown}} kg: el puente no está equilibrado.",
+          "right": "{{mass}} kg estiran la pista {{strain}} millonésimas. El puente da {{mv}} mV, la báscula marca {{shown}} kg.",
+          "offset": "Sobre la báscula hay {{mass}} kg y marca {{shown}} kg. Incluso vacía marcaría {{empty}} kg.",
+          "curve": "Sobre la báscula hay {{mass}} kg y marca {{shown}} kg. La tensión del puente sigue a la carga casi, pero no del todo.",
+          "scale": "Sobre la báscula hay {{mass}} kg y marca {{shown}} kg. Vacía marca cero, pero la temperatura cambia un poco cuánta tensión da un kilogramo."
+        }
+      },
+      "model": {
+        "intro": "En este modelo cada una de las cuatro barras lleva un cuarto del peso. Está sujeta por un extremo y la carga empuja en el otro. Así su cara superior se estira y la inferior se comprime en la misma medida.",
+        "strain": "En qué proporción se alarga la cara superior junto a la galga. Con 75 kg, cada barra recibe 184 N, lo que da 376 millonésimas. Un hilo de un metro se alargaría así 0,38 mm. Para una milésima entera hacen falta 200 kg.",
+        "girder": "Cómo se dobla una tabla entera:",
+        "wire": "Un hilo estirado se vuelve más largo y más fino, y ambas cosas aumentan su resistencia. Si su volumen no cambiara, la resistencia subiría el doble que la longitud. En el constantán, la aleación habitual de las galgas, el total también es más o menos el doble.",
+        "gauge": "En proporción, la resistencia cambia k veces lo que cambia la longitud. Con 75 kg son 0,26 de 350 Ω, es decir, 0,075 %. Otros 100 g añaden una millonésima más.",
+        "between": "Leer diferencias tan finas directamente en la resistencia es difícil. Por eso el puente mide solo la diferencia: dos pares de resistencias comparten una batería y se mide la tensión entre sus puntos medios.",
+        "bridge": "Cada par reparte los 5 V de la batería. Si las proporciones a la izquierda y a la derecha son iguales, la tensión entre ambos es cero, sin importar lo grandes que sean las resistencias.",
+        "count": "Vale para deformaciones pequeñas y un puente equilibrado. Las cuatro galgas se colocan de modo que dos se estiran, dos se comprimen y todas actúan en el mismo sentido. Con 75 kg, una da 0,94 mV y cuatro dan 3,76 mV.",
+        "warm": "Si la temperatura sube 10 grados, la resistencia aumenta un poco y la barra se dilata más que la galga que lleva pegada. Una sola galga lo interpreta como 24,6 kg, aunque no haya nadie encima. Dos galgas del mismo par se calientan igual: su proporción se mantiene y la báscula vacía sigue marcando cero. Con 75 kg solo faltan 12 g.",
+        "real": "Las galgas reales están además adaptadas al metal en el que se pegan. Eso anula ya en la propia galga la mayor parte de este efecto y aquí no está incluido."
+      },
+      "computed": {
+        "start": "Todo sale de fórmulas, sin pasos de tiempo. Primero vienen las cuatro resistencias:",
+        "ohms": "El más vale para las galgas estiradas (R₁ y R₃), el menos para las comprimidas (R₂ y R₄). El primer paréntesis incluye también cuánto más se dilata la barra que la galga; el segundo, la resistencia del metal más caliente. Además, R₁ es una milésima demasiado grande y R₂ se puede ajustar. Las resistencias que no son galgas no cambian.",
+        "display": "Así convierte el indicador la tensión en un peso: la divide por lo que da un kilogramo. Con cuatro galgas son 50 millonésimas de voltio.",
+        "values": "Son supuestos la barra (24 mm de ancho, 9 mm de grosor, la carga a 45 mm de la galga) y la milésima que le sobra a R₁. La barra se ha elegido para que 50 kg sobre ella estiren la galga una milésima. Con dos galgas, eso encaja con la hoja de datos de una célula de carga de básculas de baño: 1,0 mV por voltio de la batería.",
+        "noise": "El HX711, un convertidor para básculas, tiene según su hoja de datos un ruido de 50 milmillonésimas de voltio. Con cuatro galgas equivale a 1 g, con una a 4 g. La célula de carga es menos estable: según su hoja de datos, su cero se desplaza un 1 % de su rango por cada 10 grados.",
+        "left_out": "No están en el modelo: que la barra se ablanda con el calor y cede un poco bajo una carga larga, los cables, una carga fuera del centro y cómo une una báscula real sus cuatro barras en un solo puente."
+      },
+      "sweet": {
+        "answer": "¿Cómo pesa una báscula digital? Mide cuánto se dobla una pieza de metal. Al doblarse estira una galga, y su resistencia cambia, con 75 kg menos de un uno por mil. Un puente de cuatro resistencias lo convierte en una tensión que es cero con la báscula vacía.",
+        "difference": "El cero es el truco. La tensión de un solo punto medio sube de 2,5000 a 2,5019 V. Quien la amplifica, amplifica también los 2,5 V. La diferencia entre los dos puntos medios empieza en cero, y así 3,76 mV se pueden ampliar mucho.",
+        "zero": "Cuatro galgas nunca son del todo iguales. Aquí una es una milésima demasiado grande, y la báscula vacía ya marca 25 kg. En lugar de ajustar una resistencia, una báscula también puede restar simplemente el valor que mide en vacío.",
+        "history": "Samuel Hunter Christie publicó el circuito en 1833. Charles Wheatstone lo dio a conocer en 1843, y por él se llama puente de Wheatstone. Edward Simmons y Arthur Ruge inventaron la galga extensométrica de forma independiente en la década de 1930.",
+        "scale": "Qué marca una báscula mientras la carga aún está cayendo:"
+      },
+      "trick": {
+        "left": "izq.",
+        "right": "der.",
+        "caption": "Arriba, los 5 V completos: los dos puntos medios coinciden. Abajo, la misma zona ampliada 500 veces, con 75 kg sobre la báscula y cuatro galgas."
+      },
+      "symbols": {
+        "eps": "deformación: en qué proporción se alarga la galga",
+        "F": "fuerza sobre una barra",
+        "m": "peso sobre la báscula (masa)",
+        "g": "aceleración de la gravedad, 9,81",
+        "L": "distancia de la fuerza a la galga",
+        "E": "rigidez del metal (módulo de Young)",
+        "b": "ancho de la barra",
+        "h": "grosor de la barra",
+        "dR": "cambio de la resistencia",
+        "R0": "resistencia de la galga sin carga",
+        "k": "factor de galga, alrededor de 2",
+        "U": "tensión entre los dos puntos medios",
+        "U0": "tensión de la batería",
+        "R1": "resistencia de arriba a la izquierda",
+        "R2": "resistencia de abajo a la izquierda",
+        "R3": "resistencia de abajo a la derecha",
+        "R4": "resistencia de arriba a la derecha",
+        "n": "número de galgas en el puente",
+        "Ri": "resistencia de una galga",
+        "betaA": "dilatación térmica de la barra (aluminio)",
+        "betaK": "dilatación térmica de la galga (constantán)",
+        "alpha": "aumento de la resistencia por grado",
+        "dT": "calentamiento por encima de 20 °C",
+        "mshown": "peso indicado",
+        "eps1": "deformación por 1 kg sobre la báscula"
+      }
+    },
+    "checks": {
+      "cases": {
+        "straingauge": {
+          "quarter": {
+            "title": "Una galga: 1,13 mV",
+            "setting": "90,3 kg, una galga, equilibrado: una deformación de 452 millonésimas.",
+            "reads": "La tensión del puente.",
+            "why": "Comprueba el puente con el ejemplo calculado de un curso universitario. La fuente usa una recta; el puente mismo da un 0,05 % menos."
+          },
+          "full": {
+            "title": "Cuatro galgas: 10 mV",
+            "setting": "199,7 kg, cuatro galgas, equilibrado: una deformación de una milésima.",
+            "reads": "La tensión del puente.",
+            "why": "Comprueba que cuatro galgas dan cuatro veces lo que una. Para eso los signos tienen que ser correctos."
+          },
+          "balance": {
+            "title": "Equilibrio: R₂ en 350,44 Ω",
+            "setting": "Nadie en la báscula, una galga, 30 °C, R₂ aumentada en 1,25 milésimas.",
+            "reads": "La resistencia R₂ con la que el puente vacío da cero.",
+            "why": "Comprueba la regla del equilibrio. R₁ es demasiado grande, 350,35 Ω, y el calor ha llevado R₃ a 350,09 Ω.",
+            "step": "10 grados cambian la galga en el factor q = 1,000246; por eso R₃ = 350 Ω · q = 350,09 Ω. R₄ tiene 350 Ω. De la regla resulta R₂ = 350,35 Ω · 350,09 / 350 = 350,44 Ω."
+          },
+          "cell": {
+            "title": "Célula de una báscula de baño: 1,0 mV/V",
+            "setting": "200 kg, es decir, 50 kg en cada barra, dos galgas.",
+            "reads": "La tensión del puente por voltio de la batería.",
+            "why": "Comprueba la barra supuesta con una pieza real. La hoja de datos admite 0,1 mV/V arriba y abajo."
+          },
+          "bar": {
+            "title": "75 kg estiran 376 millonésimas",
+            "setting": "75 kg sobre la báscula, barra de 9 mm de grosor.",
+            "reads": "La deformación en la galga.",
+            "why": "Comprueba la fórmula de la deformación pasando por la tensión mecánica del metal.",
+            "step": "183,9 N a 45 mm de distancia doblan con 8,27 N·m. Divididos por el módulo resistente de 0,324 cm³ son 25,5 MPa; divididos por 68 GPa, 376 millonésimas."
+          },
+          "warm": {
+            "title": "10 grados más: 24,6 kg",
+            "setting": "Nadie en la báscula, una galga, equilibrada a 20 °C, ahora 30 °C.",
+            "reads": "Lo que marca la báscula vacía.",
+            "why": "Comprueba qué hace del calor una sola galga.",
+            "step": "Por grado, la resistencia sube 8 millonésimas, y además dos veces las 8,3 millonésimas que el aluminio se dilata más que el constantán. Con este factor q se calcula la tensión del puente y se divide por lo que da 1 kg."
+          }
+        }
+      },
+      "symbols": {
+        "straingauge_eps": "deformación: en qué proporción se alarga la galga",
+        "straingauge_F": "fuerza sobre una barra",
+        "straingauge_L": "distancia de la fuerza a la galga",
+        "straingauge_E": "rigidez del metal (módulo de Young)",
+        "straingauge_b": "ancho de la barra",
+        "straingauge_h": "grosor de la barra",
+        "straingauge_k": "factor de galga, alrededor de 2",
+        "straingauge_U": "tensión entre los dos puntos medios",
+        "straingauge_U0": "tensión de la batería",
+        "straingauge_R1": "resistencia de arriba a la izquierda",
+        "straingauge_R2": "resistencia de abajo a la izquierda",
+        "straingauge_R3": "resistencia de abajo a la derecha",
+        "straingauge_R4": "resistencia de arriba a la derecha",
+        "straingauge_betaA": "dilatación térmica de la barra (aluminio)",
+        "straingauge_betaK": "dilatación térmica de la galga (constantán)",
+        "straingauge_alpha": "aumento de la resistencia por grado",
+        "straingauge_dT": "calentamiento por encima de 20 °C",
+        "straingauge_mshown": "peso indicado",
+        "straingauge_eps1": "deformación por 1 kg sobre la báscula",
+        "straingauge_S": "módulo resistente de la barra a la flexión",
+        "straingauge_q": "factor en que sube la resistencia de la galga caliente"
+      }
+    }
+  }
+}

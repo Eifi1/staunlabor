@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/magdeburg";
 import { ExhibitFrame } from "./exhibit-frame";
 import { MagdeburgComputed, MagdeburgModel, MagdeburgTrick } from "./magdeburg-sections";
 import { ForceChart, SceneView, STILL, type Motion } from "./magdeburg-views";
@@ -115,6 +116,7 @@ export function MagdeburgPage() {
   return (
     <ExhibitFrame
       exhibit="magdeburg"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.magdeburg.at.halves")}</p>

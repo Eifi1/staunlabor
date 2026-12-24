@@ -3,28 +3,26 @@ and every figure the page's texts state."""
 
 from __future__ import annotations
 
-import json
 import math
 from dataclasses import replace
-from pathlib import Path
 from typing import Any
 
 import pytest
 
 from staunlabor.domain.checks.dam import CASES
 from staunlabor.domain.experiments.dam_pressure import G0, Dam, figures, needed_m
+from tests.unit.written_files import words_of
 
 PAGE = Dam()
 #: What drains take away of the pressure, per cent, and the usual slope of such walls (EM 1110-2-2200, 3-3 d and 4-3 a).
 DRAINED, SLOPE = (25, 50), (0.7, 0.8)
 #: An arch dam is "thin, for b/h less than 0.2" (Wikipedia, "Arch dam", §Classification).
 THIN_ARCH = 0.2
-_LOCALES = Path(__file__).parents[3] / "frontend/src/shared/i18n/locales"
 VALAIS = Dam(height_m=285.0, depth_m=284.0, base_m=200.0, crest_m=15.0)
 
 
 def _words(language: str) -> dict[str, Any]:
-    return json.loads((_LOCALES / f"{language}.json").read_text(encoding="utf-8"))["experiments"]["dam"]
+    return words_of(language)["experiments"]["dam"]
 
 
 def tonnes(newtons: float) -> float:

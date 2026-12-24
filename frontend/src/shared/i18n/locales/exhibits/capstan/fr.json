@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "capstan": {
+      "at": {
+        "post": "Sur le quai se dresse une bitte d’amarrage en acier. Un bateau tire sur son amarre, l’amarre fait le tour de la bitte, et vous tenez l’autre bout dans la main.",
+        "turns": "Sans tour, vous devriez tirer aussi fort que le bateau. Passez tour après tour autour de la bitte : à chaque tour il vous en faut la même fraction de moins, et après trois tours votre main retient ce qui tire plus de cent fois plus fort.",
+        "ease": "Relâchez un peu, et la corde glisse ; la même traction ne suffit alors plus à l’arrêter. Ramener le bateau autour de la bitte fixe, en revanche, vous n’y arrivez guère."
+      },
+      "view_scene": "La bitte vue d’en haut avec la corde, le bateau et la main",
+      "view_along": "La tension le long de la corde",
+      "view_trick": "La part de la traction du bateau qu’il faut à la main, selon les tours",
+      "play": {
+        "title": "Enrouler, retenir, relâcher",
+        "hint": "Enroulez la corde autour de la bitte quart de tour par quart de tour (−¼ et +¼), choisissez la corde et la bitte, et réglez la force avec laquelle le bateau tire et votre main retient. « Juste assez » pose autant de quarts de tour qu’il en faut pour retenir ; si la corde glisse déjà, il en faut plus. « Recommencer » repose la corde avec un tour.",
+        "less": "Un quart de tour de moins",
+        "more": "Un quart de tour de plus",
+        "enough": "Juste assez",
+        "pair": "Corde et bitte",
+        "pairs": {
+          "euler": "μ = 1/3 d’Euler",
+          "climbing": "Corde d’escalade sur acier",
+          "wire": "Câble d’acier sur bitte en acier",
+          "hmpe": "Amarre en HMPE sur acier",
+          "custom": "Coefficient choisi"
+        },
+        "turns": "Tours",
+        "turns_hint": "Combien de fois la corde fait le tour de la bitte. À un demi-tour, elle revient vers le bateau. Les repères : un tour comme au départ, et trois.",
+        "mu": "Coefficient de frottement statique μ",
+        "mu_hint": "Avec quelle force la corde adhère à la bitte. Déplacer ce curseur choisit un coefficient à soi ; le coefficient de glissement vaut alors 93 % de celui-ci. Les repères : 0,10 l’amarre, 0,15 le câble d’acier, 0,25 la corde d’escalade sur acier.",
+        "load": "Traction du bateau",
+        "load_hint": "Avec quelle force le bateau tire sur son amarre. Le repère : 20 kN comme sur cette page, autant que le poids de 2 tonnes.",
+        "hand": "Traction de votre main",
+        "hand_hint": "Avec quelle force votre main tient le bout de la corde. Le repère : 200 N comme sur cette page, autant que le poids de 20 kg.",
+        "radius": "Rayon de la bitte",
+        "radius_hint": "L’épaisseur de la bitte. Elle ne change rien à ce qui est retenu, seulement à la force avec laquelle la corde appuie sur elle. Le repère : 15 cm comme sur cette page.",
+        "caption": "Vu d’en haut : à gauche l’eau avec le bateau, à droite le quai avec la bitte. Chaque tour est dessiné un peu plus à l’extérieur pour qu’on puisse les compter ; la corde est aussi épaisse et aussi sombre qu’elle est tendue. Quand la corde file, des traits filent avec elle.",
+        "moving": {
+          "rest": "tient",
+          "out": "glisse",
+          "in": "rentre"
+        },
+        "boat_short": "Bateau",
+        "hand_short": "Main",
+        "turns_short": "Tours : {{n}}",
+        "status": {
+          "holds": "La corde tient : avec {{turns}} tours, {{hold}} suffiraient, votre main donne {{hand}}. Le reste, {{friction}}, est pris par le frottement sur la bitte.",
+          "holds_alone": "La corde tient : votre main tire aussi fort que le bateau, ou plus. Elle ne pourrait le ramener qu’avec {{haul}}.",
+          "out": "La corde glisse vers le bateau : votre main ne l’arrête qu’avec {{catch}}, ou avec {{turns}} tours.",
+          "out_never": "La corde glisse vers le bateau : votre main ne l’arrête qu’avec {{catch}} ; dix tours n’y suffisent pas.",
+          "in": "Votre main ramène le bateau : avec {{hand}}, elle tire plus fort que le bateau et le frottement ne retiennent ensemble."
+        },
+        "per_turn": "Par tour",
+        "factor": "Démultiplication",
+        "hold": "Retenir demande",
+        "catch": "Arrêter demande",
+        "haul": "Ramener demande",
+        "turns_hold": "Tours pour retenir",
+        "friction": "Frottement sur la bitte",
+        "press": "Pression sur la bitte"
+      },
+      "chart": {
+        "caption": "La tension le long de la corde, en échelle logarithmique : à gauche où elle part vers le bateau, à droite où elle part vers la main, en tours. Là où le frottement agit, c’est une droite ; là où la corde repose, c’est plat. En tirets : le plus bas que la tension pourrait descendre. La ligne : votre main.",
+        "axis_turns": "tours",
+        "axis_tension": "tension",
+        "hand_line": "main"
+      },
+      "trick": {
+        "caption": "Quelle part de la traction du bateau reste à la main, selon les tours, en échelle logarithmique : une droite pour chaque corde, car chaque tour divise par le même facteur. Les points : les demi-tours et tours entiers de la table d’Euler. En gras : la corde choisie.",
+        "axis_share": "part pour la main"
+      },
+      "sweet": {
+        "trick": "Chaque tour divise la traction qu’il faut à la main par le même facteur. Elle ne diminue donc pas de la même quantité à chaque tour, mais du même nombre de fois : ce qu’un tour rend 4,81 fois plus léger, trois tours le rendent 111 fois plus léger.",
+        "numbers": "Avec la corde d’escalade sur acier, après trois tours, 200 N retiennent les 20 kN du bateau. Avec le 1/3 d’Euler, un tour divise par 8,12 et trois par 535 ; avec le câble d’acier sur la bitte en acier par 2,57 et 16,9, avec l’amarre glissante par 1,87 et 6,6."
+      },
+      "model": {
+        "intro": "Là où la corde entoure la bitte, elle appuie sur elle : un court morceau, courbé du petit angle dθ, est pressé contre la bitte avec T·dθ par les tensions à ses deux bouts. Le long de la corde, le frottement peut retenir au plus μ fois cela.",
+        "piece": "D’un morceau à l’autre, la tension change donc au plus de la fraction μ·dθ (Euler 1769, §§ 7–9) : une équation du premier ordre, dont la solution est une exponentielle.",
+        "capstan": "L’équation du cabestan, d’après Euler et Eytelwein : sur tout l’angle φ, 2π par tour, la tension croît du facteur e^(μφ). Le rayon de la bitte n’y figure pas.",
+        "capstan_numbers": "Par tour, c’est e^(2πμ) : avec la corde d’escalade sur acier (μ = 0,25) 4,81, avec le 1/3 d’Euler 8,12, avec le câble d’acier sur la bitte en acier (0,15) 2,57, avec l’amarre en HMPE (0,10) 1,87. Trois tours en font 111, 535, 16,9 et 6,6.",
+        "range_intro": "Tant que la corde repose, le frottement peut agir dans les deux sens. La main retient le bateau tant que sa traction reste entre deux limites :",
+        "range": "En dessous, le bateau tire la corde autour de la bitte vers lui ; au-dessus, la main ramène le bateau ; entre les deux, la bitte retient ce qu’il faut (Euler, § 9).",
+        "range_numbers": "Pour un demi-tour avec son 1/3, Euler a calculé 0,35092 et 2,84965 fois la charge : retenir demande un bon tiers, soulever presque le triple. Sur cette page, un tour de corde d’escalade demande 4158 N pour retenir les 20 kN du bateau et 96,2 kN pour le ramener.",
+        "turns": "Combien de tours il faut pour que la main retienne avec T_H la charge T_L : le logarithme de leur rapport, divisé par ce qu’apporte un tour.",
+        "turns_numbers": "Pour 20 kN avec 200 N, un rapport de 100, la corde d’escalade demande 2,93 tours. À trois tours, 180 N suffisent déjà.",
+        "sliding_intro": "Dès que la corde file, elle glisse, et le coefficient de glissement μ_k est plus petit que le coefficient statique μ_s : Kane (2007) a mesuré douze cordes d’escalade sur des anneaux d’acier avec 0,23 à 0,29 en statique et 0,22 à 0,27 en glissement ; en moyenne, le frottement de glissement valait 93 % du frottement statique.",
+        "sliding": "Pour arrêter une corde qui file, la main a donc besoin de plus qu’il ne lui fallait pour la retenir, et la différence croît avec l’angle.",
+        "sliding_numbers": "Trois tours de corde d’escalade (0,25 en statique, 0,23 en glissement) retiennent les 20 kN avec 180 N. Si la corde glisse, elle ne s’arrête qu’à 262 N, 46 % de plus ; avec 200 N, il faut alors 3,25 tours.",
+        "press": "Avec quelle force la corde appuie sur un mètre de bitte : la tension divisée par le rayon. Une bitte épaisse ne retient pas mieux ; elle répartit seulement la même pression sur plus de corde.",
+        "press_numbers": "Là où arrivent les 20 kN du bateau, la corde appuie sur une bitte de 15 cm de rayon avec 1333 N par centimètre, sur une de 30 cm avec 667 N."
+      },
+      "computed": {
+        "system": "Le long de la corde, c’est une seule équation du premier ordre, dT/dθ = −μ·T depuis le bout côté bateau, où T = T_L. Coupez la corde en K morceaux égaux et laissez chacun ôter la fraction μ·Δθ de la tension à son début : c’est la méthode d’Euler.",
+        "steps": "Plus il y a de morceaux, plus le produit s’approche de l’exponentielle, la solution exacte.",
+        "steps_numbers": "Trois tours de corde d’escalade : en 12 morceaux, d’un quart de tour chacun, il resterait à la main 0,25 % de la traction du bateau, en 100 morceaux 0,80 %, en 1000 morceaux 0,888 % ; exactement, c’est 0,898 %.",
+        "solved": "La page calcule avec la solution exacte, sans pas. Que la corde tienne, glisse ou rentre dépend de ce qu’elle faisait avant : une corde au repos ne commence à glisser que sous la traction de retenue, une corde qui file ne s’arrête qu’au-dessus de la traction d’arrêt. Le navigateur calcule la même chose que le serveur.",
+        "left_out": "Laissés de côté : le poids de la corde (Euler montre aux §§ 15–24 qu’une corde lourde retient seule la charge après assez de tours) ; son allongement et sa raideur, qui changent le rapport pour une corde raide sur une bitte mince (Grandgeorge, Sano et Reis, 2022) ; des tours qui se chevauchent ; un coefficient qui change avec la charge et la vitesse ; la vitesse à laquelle file une corde qui glisse."
+      },
+      "symbols": {
+        "T": "tension dans la corde",
+        "theta": "angle le long de la corde ; dθ un court morceau",
+        "N": "force avec laquelle un morceau de corde appuie sur la bitte",
+        "mu": "coefficient de frottement statique de la corde sur la bitte",
+        "TL": "traction au bout côté bateau",
+        "TH": "traction au bout côté main",
+        "phi": "angle total dont la corde entoure la bitte",
+        "n": "nombre de tours",
+        "TLH": "traction côté bateau et côté main",
+        "TS": "traction qui arrête une corde qui file",
+        "mus": "coefficient de frottement statique",
+        "muk": "coefficient de frottement de glissement",
+        "q": "pression de la corde sur la bitte par mètre",
+        "r": "rayon de la bitte",
+        "Tk": "tension après le k-ième morceau",
+        "dtheta": "angle d’un morceau",
+        "K": "nombre de morceaux"
+      }
+    },
+    "checks": {
+      "cases": {
+        "capstan": {
+          "euler_table": {
+            "title": "La table d’Euler, 4½ tours : 80,7 N retiennent 1000 kN",
+            "setting": "L’hypothèse d’Euler μ = 1/3, quatre tours et demi ; le bateau tire avec 1000 kN, la main avec un douze-millième de cela, 83,3 N.",
+            "reads": "La tension à l’autre bout est P·e^(−λγ), γ l’angle total ; une force plus grande maintient le poids P en repos jusqu’à ce qu’elle dépasse P·e^(λγ). Euler suppose, comme il arrive ordinairement, λ = 1/3, et calcule une table : à quatre tours et demi, 0,000081 P suffit. Si P était de 1000 livres, 81/1000 de livre, la douzième partie d’une livre, suffirait pour empêcher sa descente.",
+            "why": "Vérifie la traction de retenue de la page par la formule et la table d’Euler. À la main : 1 000 000 N · e^(−9π/3) = 80,7 N ; Euler : 0,000081 · 1 000 000 N = 81 N."
+          },
+          "euler_half": {
+            "title": "Un demi-tour : soulever demande 2,84965 fois la charge",
+            "setting": "Le μ = 1/3 d’Euler, un demi-tour, 1000 N sur la corde ; la main tire avec 2850 N et la ramène de justesse.",
+            "reads": "Pour un demi-tour et λ = 1/3, avec π = 3,14159, les deux limites du contrepoids Q sont 0,35092 P et 2,84965 P : plus léger, P descend ; plus lourd, P monte.",
+            "why": "Vérifie la limite supérieure, la traction pour ramener. À la main : 1000 N · e^(π/3) = 2849,65 N, les 2,84965 P d’Euler."
+          },
+          "bollard": {
+            "title": "Câble d’acier sur bitte en acier, trois tours : 5,9 %",
+            "setting": "Un câble d’acier sur une bitte en acier (μ = 0,15), trois tours ; le bateau tire avec 20 kN, la main avec 1200 N.",
+            "reads": "Un câble d’acier posé sur une bitte de navire elle aussi en acier (μ_H ≈ 0,15) n’a plus besoin, pour retenir à trois tours complets (α = 6π = 1080°), au mieux que d’environ 5,9 % de la force F_z ; le frottement statique fait le reste.",
+            "why": "Vérifie la part que la main doit retenir. À la main : e^(−0,15 · 6π) = 0,0592, les 5,9 % de la source."
+          },
+          "samson": {
+            "title": "Amarre, huitième tour : de 100 t à 0,66 t",
+            "setting": "Une amarre en HMPE sur acier (μ = 0,10), huit tours ; la charge est le poids de 100 t, la main au bout tire avec 6500 N.",
+            "reads": "Les cordages de Samson sur un tambour d’acier : l’AmSteel-Blue a μ = 0,10 ; au huitième tour, T1 = 100 tonnes devient T2 = 0,7 tonne. Une corde au coefficient plus élevé ôte plus de charge sur le même nombre de tours.",
+            "why": "Vérifie la traction de retenue pour une charge lourde. À la main : 980 665 N · e^(−0,10 · 16π) = 6435 N, le poids de 0,656 t, arrondi les 0,7 tonne de la source."
+          },
+          "nimitz": {
+            "title": "Cinq tours à μ = 0,6 : un facteur de 153 552 935",
+            "setting": "Un coefficient choisi μ = 0,6, cinq tours ; la charge est le poids de deux porte-avions de 97 000 t chacun, la main tire avec le poids de 1,3 kg.",
+            "reads": "Le facteur de 153 552 935 pour cinq tours autour d’un cabestan au coefficient de frottement de 0,6 signifie, en théorie, qu’un petit enfant pourrait retenir (mais pas déplacer) le poids de deux superporte-avions de la classe Nimitz, de 97 000 tonnes chacun ; pour l’enfant, ce ne serait qu’un peu plus de 1 kg.",
+            "why": "Vérifie le facteur e^(μφ) pour de grands nombres. À la main : e^(0,6 · 10π) = 153 552 935 ; 194 000 000 kg divisés par lui font 1,26 kg."
+          },
+          "catch": {
+            "title": "Statique et glissement, trois tours : 1,458 fois plus",
+            "setting": "La corde d’escalade sur acier (0,25 en statique, 0,23 en glissement), trois tours ; le bateau tire avec 20 kN, la main avec 200 N.",
+            "reads": "L’équation du cabestan vaut avec le coefficient statique ou dynamique ; si le rapport des tensions sort de l’intervalle e^(−μφ) à e^(μφ), la corde glisse. Kane a mesuré des cordes d’escalade sur des anneaux d’acier à environ 0,25 en statique et 0,23 en glissement ; en moyenne, le frottement de glissement valait 93 % du statique, proche des 90 % rapportés pour les câbles d’acier.",
+            "why": "Vérifie combien il faut de plus pour arrêter une corde qui file que pour en retenir une au repos. À la main : e^((0,25 − 0,23) · 6π) = 1,458 ; 180 N retiennent, 262 N arrêtent.",
+            "step": "Aucune source ne donne le rapport. Retenir demande T_L·e^(−μ_s·φ) (frottement statique), arrêter T_L·e^(−μ_k·φ) (frottement de glissement) ; le quotient laisse e^((μ_s − μ_k)·φ)."
+          }
+        }
+      },
+      "symbols": {
+        "capstan_Q": "force à l’autre bout de la corde (le contrepoids d’Euler)",
+        "capstan_P": "poids de la charge",
+        "capstan_lambda": "coefficient de frottement (le λ d’Euler)",
+        "capstan_gamma": "angle total de la corde autour du poteau",
+        "capstan_Qmax": "plus grande force qui ne soulève pas encore la charge",
+        "capstan_Fhz": "force qui retient et force qui tire",
+        "capstan_muH": "coefficient de frottement statique",
+        "capstan_alpha": "angle d’enroulement",
+        "capstan_T12": "tension avant et après les tours",
+        "capstan_mu": "coefficient de frottement",
+        "capstan_theta": "angle des tours",
+        "capstan_Tlh": "traction à laquelle la corde glisse, et traction de retenue",
+        "capstan_phi": "angle total de la corde",
+        "capstan_musk": "coefficients de frottement statique et de glissement"
+      }
+    }
+  }
+}

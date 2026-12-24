@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/laser";
 import { ExhibitFrame } from "./exhibit-frame";
 import { LaserComputed, LaserModel, LaserTrick } from "./laser-sections";
 import { countedBeam, MOST_P, opened, played, PumpChart, SceneView, type Play } from "./laser-views";
@@ -44,6 +45,7 @@ export function LaserPage() {
   return (
     <ExhibitFrame
       exhibit="laser"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.laser.at.box")}</p>

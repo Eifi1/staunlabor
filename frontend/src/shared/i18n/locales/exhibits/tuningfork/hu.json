@@ -1,0 +1,191 @@
+{
+  "experiments": {
+    "tuningfork": {
+      "at": {
+        "fork": "Egy nagy acél hangvilla áll a nyelén; ágai fél méter hosszúak és négy centiméter vastagok. Másodpercenként mintegy 130-szor rezeg.",
+        "strike": "Kemény ütővel megütve csörömpöl: az alaphanghoz magas felhangok társulnak, amelyek nem illenek hozzá. Gyorsan elhalnak, és tiszta hang marad.",
+        "turn": "Aki a szóló villát a füle mellett a nyele körül forgatja, egyes irányokban hangosnak, másokban szinte némának hallja."
+      },
+      "view_fork": "A villa oldalról, minden rezgési módus hajlásával",
+      "view_field": "A villa felülről, a hangterével",
+      "view_spectrum": "A három hang a fülnél",
+      "view_trick": "Hogyan halnak el a három hang egy kemény ütés után",
+      "play": {
+        "title": "A hangvilla a fülnél",
+        "hint": "Koppintson egy ágra, hogy ott megüsse, vagy válasszon ütőt. Aztán forgassa a villát a fül felé, és keresse a halk irányokat.",
+        "mallet": "Ütő",
+        "mallets": {
+          "soft": "Gumi (puha)",
+          "hard": "Fém (kemény)"
+        },
+        "strike": "Megütés",
+        "quiet": "A leghalkabb irányba",
+        "at": "Az ütés helye, az ág hányada a villatőtől",
+        "at_hint": "Az oldal a hegyénél kezd. A 78,3 %-os jel a csörömpölő hang csomópontja: ott megütve hiányzik.",
+        "length": "Az ágak hossza",
+        "length_hint": "Az oldal 50 cm-rel és 4 cm vastagsággal kezd: 130,0 Hz. Kétszer olyan hosszú ág négyszer mélyebben szól; 128 Hz-hez 50,4 cm kell.",
+        "distance": "A fül távolsága",
+        "distance_hint": "Az ágak közötti középtől mérve. A jelek: 5 cm, közel a fülhöz, és 70 cm, egy karnyújtásnyi.",
+        "turn": "A villa elfordítása a fülhöz képest",
+        "turn_hint": "0°: a fül a két ágon átmenő egyenesen van; 90°: arra merőlegesen. A 45°-os jel pontosan középen van.",
+        "fundamental": "Alaphang",
+        "clang": "Csörömpölő hang",
+        "times": "arány az alaphanghoz: {{ratio}}",
+        "decay": "Lecsengési idő, alaphang",
+        "decay_clang": "Lecsengési idő, csörömpölő hang",
+        "pure": "Tiszta ennyi után",
+        "kr": "Az alaphang k·r értéke",
+        "at_ear": "Alaphang a fülnél",
+        "quietest": "Leghalkabb irány",
+        "caption": "Balra a villa oldalról, méretarányosan: minden ágon minden módus hajlása, olyan szélesen, ahogy éppen rezeg, erősen nagyítva (az alaphang vastag); körök: a csörömpölő hang és a harmadik módus csomópontjai. Jobbra a villa felülről, a fül jobbra: milyen hangos az alaphang (kitöltve) és a csörömpölő hang (szaggatott) minden irányban a fül távolságában, az ágak irányához képest; a pont: az alaphang a fülnél.",
+        "sound_hint": "Lejátssza a három hangot olyan hangosan, ahogy most a fülnél szólnak; a 4 kHz fölötti hang néma marad.",
+        "status": {
+          "ringing": "Az ütés óta eltelt {{t}} s: a csörömpölő hang {{clang}} dB, a harmadik módus {{third}} dB az alaphanghoz képest. Tiszta ettől: {{pure}} s.",
+          "pure": "Az ütés óta eltelt {{t}} s: tiszta. Már csak az alaphang hallható, {{hz}} Hz; a felhangok több mint 40 dB-lel alatta vannak.",
+          "ear": "A fül távolsága {{r}}, a villa elfordítása {{turn}}°: az alaphang {{db}} dB az ágak irányához képest."
+        }
+      },
+      "spectrum": {
+        "axis_db": "dB",
+        "caption": "Minden oszlop olyan magas, amilyen hangos a módus most a fülnél, az ütéskori, ágak irányában mért alaphanghoz képest; alatta a frekvenciája Hz-ben. Szaggatott: 40 dB-lel az alaphang alatt. Ha mindkét felhang alatta van, a hang tisztának számít."
+      },
+      "trick": {
+        "axis_db": "dB",
+        "pure": "tiszta {{s}} s után",
+        "caption": "Erősen a hegyén megütve, 5 cm-ről az ágak irányában hallgatva: milyen hangos az egyes módusok az első három másodpercben. Decibelben mindegyik egyenes vonalban esik, annál meredekebben, minél magasabban rezeg. Szaggatott: innentől mindkét felhang több mint 40 dB-lel az alaphang alatt van."
+      },
+      "model": {
+        "intro": "Az oldal villája acélból van (200 GPa, 7900 kg/m³), ágai 50 cm hosszúak és 4 cm vastagok. Minden ág egy rúd, a villatőnél befogva, a hegyén szabadon; a hallható rezgésekben a két ág mindig egymással szemben mozog.",
+        "beam": "Euler és Bernoulli rúdegyenlete: a hajlítómerevség visszahúzza az ágat, a tömege mozgásban tartja. A villatőnél sem kitérése, sem hajlása nincs, a hegyén sem hajlítónyomatéka, sem nyíróereje.",
+        "tones": "Csak bizonyos β_n·L értékeknél teljesíti egy rezgés mind a négy feltételt, és mindegyik a saját frekvenciáján rezeg. Egy rezgésirányban b vastag, téglalap keresztmetszetű ágra I/A = b²/12.",
+        "roots": "Az első megoldások β₁L = 1,8751, β₂L = 4,6941 és β₃L = 7,8548. Ezért a felhangok az alaphang 6,267- és 17,547-szeresénél vannak, nem a kétszeresénél és háromszorosánál, mint egy húron; a régi ökölszabály, 25/4 = 6¼, 0,27 %-kal alatta van. Az oldal villáján ez 130,0 Hz, 815,0 Hz és 2282 Hz. A kétszer olyan hosszú ágak négyszer mélyebben szólnak; 128 Hz-hez 50,4 cm kell.",
+        "shape": "Minden módus hajlása az ág mentén, ξ a villatőtől a hegyig. A négyzete az ágra átlagolva 1, a hegye ±2-vel leng.",
+        "nodes": "A második módusnak, a csörömpölő hangnak, egy csomópontja van az ág 0,783-ánál, 0,217-tel a hegy előtt; a harmadiknak kettő, 0,504-nél és 0,868-nál.",
+        "strike_intro": "Egy ütés egy ξ₀ pontban löki meg az ágat. Minden módus annyit kap belőle, amennyit ott maga kitér, szorozva az erőlökés saját frekvenciájára eső részével. Az ütő ereje egy T ideig tartó félszinuszként emelkedik és csökken (feltételezés: fémnél 0,05 ms, guminál 2 ms).",
+        "strike": "Minden módus energiája az ütés után. S a félszinusz Fourier-transzformáltjának abszolút értéke osztva az erőlökéssel (levezetett). Rövid ütésnél S minden módusra majdnem 1; hosszúnál az ütés elkerüli a magasakat.",
+        "decay_intro": "Erősen a hegyén megütve minden módus majdnem ugyanannyi energiát kap. Puhán megütve a csörömpölő hang 27,1 dB-lel, a harmadik módus 51,7 dB-lel marad az alaphang alatt. A csomóponton megütve a csörömpölő hang hiányzik; az ág közepén megütve 6,4 dB-lel többet kap az alaphangnál.",
+        "decay": "Minden módus minden lengésben energiájának ugyanakkora részét veszíti el; a Q jósági tényező mondja meg, milyen keveset. A hangvillák jósági tényezője 1000 körül van; hogy minden módusuké ugyanannyi, az feltételezés. A τ idő alatt a kitérés 1/e-re esik: az alaphangnál 2,45 s, a csörömpölő hangnál 0,39 s, a harmadik módusnál 0,14 s. Másodpercenként 3,5, 22,2 és 62,3 dB-t veszítenek.",
+        "field_intro": "Alaphangján a villa lineáris kvadrupól: minden ág dipólként tolja maga előtt a levegőt, és a két dipól egymással szemben rezeg ugyanazon az egyenesen (Russell 2000).",
+        "field": "A hangnyomás r távolságban és a két ágon átmenő egyeneshez képest θ szögben, Russell alakjában. Az oldal elosztja az ágak irányában vett értékével. Hogy minden felhang, amelynek ágai szintén egymással szemben rezegnek, ugyanígy sugároz a saját k-jával, az levezetett.",
+        "limits": "A villa közelében (kis k·r) a nyomás 3cos²θ − 1 szerint változik: 54,7°-nál eltűnik, és az ágakra merőlegesen fele akkora, mint az irányukban, 6,0 dB-lel kevesebb. Messze (nagy k·r) cos²θ szerint változik: az ágakra merőlegesen csend. A gyakran olvasott 45°-os magyarázat oldalsó kvadrupólra érvényes, nem a villára.",
+        "quiet": "A leghalkabb irány, levezetve: u = 1 − 3cos²θ mellett Russell zárójele r²-tel szorozva u·(g + i·kr) − h; abszolút értéke u*-nál a legkisebb. Minden k·r-re u* −2 és 1 között van.",
+        "numbers": "Az oldal villája, a fül 5 cm-re: k·r = 0,119, csend 54,6°-nál, ott 71 dB-lel halkabb, mint az ágak irányában. 70 cm-nél, egy karnyújtásnyira, k·r = 1,67, a leghalkabb irány 54,2° és 11,4 dB-lel halkabb, merőlegesen 4,9 dB-lel halkabb: ennél a mély villánál egy karnyújtás még közel van. 2 m-nél, k·r = 4,76, 73,4°-nál van és 14,2 dB-lel lejjebb; minél messzebb, annál közelebb a 90°-hoz."
+      },
+      "computed": {
+        "system": "Az oldalnak nincs szüksége időbeli ciklusra: az ág hajlása rezgési alakjainak összege, mindegyik egy csillapított rezgő, amelyet az ütés indít el.",
+        "modal": "Minden rezgési alak a saját másodrendű rezgésegyenletének engedelmeskedik, amelyet a Q jósági tényező csillapít és az ütő ereje hajt az ütés helyén. Mivel minden alak négyzete az ágra átlagolva 1, jobb oldalon csak a ξ₀-beli értéke áll.",
+        "solved": "Az alakok a rúdegyenlet sajátfüggvényei, sajátértékeik a β_n·L gyökök. Az oldal 0,25-ös lépésekben keresi őket a cos x + 1/cosh x előjelváltásánál, majd felezi az intervallumot, amíg már nem felezhető; az alakok csomópontjait ugyanígy, az ág 0,01-es lépéseiben. Az ütés után minden alak a saját frekvenciáján rezeg és e^(−t/τ) szerint cseng le, zárt alakban.",
+        "drawing": "Minden az Ön böngészőjében számolódik, ugyanazokkal a képletekkel, mint az oldal számítómotorjában. Az ágakon a hajlások erősen nagyítottak. A hang minden módust szinuszként játszik le, olyan hangosan, ahogy most a fülnél szól; a hangerő minden távolságban ugyanúgy van beállítva, hogy csak az irány és a lecsengés számítson.",
+        "left_out": "Kihagyva: milyen jól adja át az egyes módusok energiáját a levegőnek, és hogyan súlyozza a fül (az oldal az energiát mutatja, és a hang úgy játssza le, ahogy van); a villatő és a nyél engedése, és a kéz; a harmadiknál magasabb módusok, a villa síkjára merőlegesek és azok, amelyekben a két ág egy irányban rezeg; akkora kitérések, hogy az ágak merevebbek lesznek, és az oktáv, amelyet a nyél egy asztalon ad; a villa mérete a hangtérben, amelyet pontként számol, holott egy nagy villánál az ágak a felhangokhoz képest már nincsenek közel egymáshoz; és a levegő az ágak között, ahol egy fej lehetne."
+      },
+      "sweet": {
+        "trick": "A trükk: minden módus minden oda-vissza lengésben energiájának ugyanakkora részét veszíti el. Egy felhang, amely 6,27-szer gyakrabban leng, ezért 6,27-szer gyorsabban veszíti el az energiáját. Decibelben mind egyenes vonalban esik, a magasak meredeken; marad az alaphang.",
+        "numbers": "Erősen a hegyén megütve mindhárom majdnem egyformán erősen indul. Egy másodperc után az alaphang 3,5 dB-t veszített, a csörömpölő hang 22,2 dB-t, a harmadik módus 62,3 dB-t. 2,14 s után mindkét felhang több mint 40 dB-lel az alaphang alatt van: a hang tiszta. Puhán megütve már 0,69 s után."
+      },
+      "symbols": {
+        "E": "az acél rugalmassági modulusa",
+        "I": "az ág keresztmetszetének másodrendű nyomatéka",
+        "w": "az ág kitérése",
+        "x": "hely az ág mentén, a villatőtől",
+        "mu": "az ág hosszegységnyi tömege, ρ szorozva a keresztmetszettel",
+        "t": "idő",
+        "L": "az ág hossza",
+        "betaL": "a feltétel n-edik megoldása, mértékegység nélkül",
+        "fn": "az n-edik módus frekvenciája",
+        "b": "az ág vastagsága a rezgés irányában",
+        "rho": "az acél sűrűsége",
+        "phi": "az n-edik módus alakja",
+        "xi": "hely az ág mentén, a hossza hányadában",
+        "sigma": "szám, amely szabadon hagyja a hegyet",
+        "En": "az n-edik módus energiája az ütés után",
+        "xi0": "az ütés helye az ág hányadában a villatőtől",
+        "S": "az erőlökés f frekvenciára eső része",
+        "f": "frekvencia",
+        "T": "az ütő érintkezésének ideje",
+        "an": "az n-edik módus kitérése",
+        "tau": "idő, amely alatt a kitérés 1/e-re esik",
+        "Q": "jósági tényező",
+        "omega": "az n-edik módus körfrekvenciája, 2π·f_n",
+        "p": "hangnyomás",
+        "Aq": "a forrás erőssége",
+        "r": "távolság az ágak közötti középtől",
+        "theta": "szög a két ágon átmenő egyeneshez képest",
+        "k": "hullámszám",
+        "i": "képzetes egység",
+        "c": "hangsebesség, 343 m/s",
+        "thetaq": "leghalkabb irány, 0° és 90° között",
+        "uq": "1 − 3cos²θ értéke, ahol a nyomás a legkisebb",
+        "gh": "k·r-ből képzett segédmennyiségek",
+        "q": "az n-edik alak kitérése az időben",
+        "F": "az ütő ereje"
+      }
+    },
+    "checks": {
+      "cases": {
+        "tuningfork": {
+          "fundamental": {
+            "title": "A villa alaphangja: 130,047 Hz",
+            "setting": "Az oldal villája: acél, 50 cm hosszú és 4 cm vastag ágak, erősen a hegyén megütve.",
+            "reads": "Az Euler–Bernoulli-rúdmodell szerint egy hangvilla alapfrekvenciája f = α²/(2πL²)·√(EI/(ρA)), ahol α ≈ 1,875 a cos α · cosh α = −1 legkisebb pozitív megoldása; I/A = b²/12 a mozgás irányában b széles, téglalap keresztmetszetű ágakra. Az első gyökök β₁L = 0,596864π, β₂L = 1,49418π … Az A36-os acél rugalmassági modulusa 200 GPa; az acél sűrűsége többnyire 7750 és 8050 kg/m³ között van.",
+            "why": "Az oldal alaphangját ellenőrzi a forrás képletével, a táblázatbeli gyökkel és a sűrűségtartomány közepével, 7900 kg/m³-rel. Kézzel: (0,596864π)²/(2π · 0,5²) · 0,04 · √(200·10⁹/(12 · 7900)) = 130,047 Hz."
+          },
+          "clang": {
+            "title": "A csörömpölő hang: az alaphang 6,267-szerese",
+            "setting": "Az oldal villája, erősen a hegyén megütve: alaphang és csörömpölő hang majdnem egyformán erős.",
+            "reads": "A gyökök β₁L = 0,596864π és β₂L = 1,49418π. Russell: egy szabad-szabad rúd második módusa az alaphang 2,78-szorosa, egy egyik végén befogotté a 6,26-szorosa. Rossing, Russell és Brown: a szimmetrikus módusok két befogott rúd mozgásaként modellezhetők.",
+            "why": "Azt ellenőrzi, hogy a csörömpölő hang nem egész számú többszöröse az alaphangnak: a frekvenciák a gyökök négyzetei szerint aránylanak. Kézzel: (1,49418/0,596864)² = 6,26693; Russell 6,26-ra vágja le."
+          },
+          "node": {
+            "title": "A csörömpölő hang csomópontja: az ág 0,783-a",
+            "setting": "Erősen, pontosan a csörömpölő hang csomópontján megütve: a csörömpölő hang hiányzik.",
+            "reads": "Egy módus alakja ŵ_n = A₁[(cosh β_n x − cos β_n x) + (cos β_n L + cosh β_n L)/(sin β_n L + sinh β_n L) · (sin β_n x − sinh β_n x)]. Russell: a második módus csomópontja nagyjából az ághossz negyedénél van a szabad végtől; az ott leadott ütés az alaphangot gerjeszti, a második módust nem.",
+            "why": "Azt ellenőrzi, hol rajzolja az oldal a csörömpölő hang csomópontját, és hol hagyja ki egy ütés: az ág 0,78344-énél a villatőtől, 0,217-tel a hegy előtt; Russell szerint „nagyjából a negyedénél”.",
+            "step": "A forrás alakja β₂L = 1,49418π-vel az ág közepén pozitív, a hegyén negatív; közöttük nulla, 60-szori felezéssel megtalálva. Egyik forrás sem adja meg a helyet számmal; Russell közelítőleg adja meg."
+          },
+          "decay": {
+            "title": "Milyen gyorsan hal el az alaphang: 2,448 s",
+            "setting": "Az oldal villája, erősen a hegyén megütve.",
+            "reads": "A rezgés burkolója e^(−t/τ) szerint csökken, τ = 2Q/ω_N. A hangvillák jósági tényezője 1000 körül van. Ha megütik a hangvillát, kevés energia jut a felhangokba; azok ráadásul arányosan gyorsabban halnak el, és tiszta szinusz marad az alapfrekvencián.",
+            "why": "Azt ellenőrzi, hogy az oldal a kitérés idejét veszi, nem az energiáét, amely fele olyan hosszú. Kézzel: 2 · 1000/(2π · 130,047 Hz) = 2,4476 s."
+          },
+          "quiet_near": {
+            "title": "A villa közelében: csend kb. 54°-nál",
+            "setting": "27,63 cm-es ágak, vagyis 426 Hz, mint Russell villája, a fül 5 cm-re: k·r = 0,390; a villa 54°-kal elfordítva.",
+            "reads": "Russell (4) egyenlete egy lineáris kvadrupól, két egy egyenesen ellentétesen rezgő dipól nyomására: p(r,θ) = (A/r)[(1 − 3cos²θ)(ik/r − 1/r² + k²/3) − k²/3]. Egy 426 Hz-es forrástól r = 0,05 m-re, k·r = 0,39-nél a minimumok nem 45°-nál vannak, ahogy egy oldalsó kvadrupólnál lennének; az első körülbelül 54°-nál van.",
+            "why": "Az oldal leghalkabb irányát ellenőrzi Russell számával: az oldal 53,81°-ot talál, Russell szerint „körülbelül 54°”; fél fok megengedett."
+          },
+          "across": {
+            "title": "Az ágakra merőlegesen: kb. 5 dB-lel halkabb",
+            "setting": "Mint fent, a villa 90°-kal elfordítva: a fül merőleges az ágakra.",
+            "reads": "Russell: k·r = 0,39-nél négy maximum van, kettő a villa síkjában és kettő arra merőlegesen; a síkra merőlegesek, 90°-nál és 270°-nál, körülbelül 5 dB-lel gyengébbek, mint a 0°-nál és 180°-nál levők.",
+            "why": "Azt ellenőrzi, mennyivel halkabb a villa az ágaira merőlegesen, mint az irányukban: az oldal 5,43 dB-t talál, Russell szerint „körülbelül 5 dB”; fél decibel, 10 % megengedett."
+          }
+        }
+      },
+      "symbols": {
+        "tuningfork_f1": "a villa alaphangja",
+        "tuningfork_betaL": "a cosh βL · cos βL + 1 = 0 megoldása",
+        "tuningfork_L": "az ág hossza",
+        "tuningfork_E": "rugalmassági modulus",
+        "tuningfork_I": "az ág keresztmetszetének másodrendű nyomatéka",
+        "tuningfork_rho": "sűrűség",
+        "tuningfork_A": "az ág keresztmetszete",
+        "tuningfork_b": "az ág vastagsága a rezgés irányában",
+        "tuningfork_fn": "az n-edik módus frekvenciája",
+        "tuningfork_w2": "a második módus alakja",
+        "tuningfork_beta2": "a második módus hullámszáma, β₂L osztva L-lel",
+        "tuningfork_x": "hely az ág mentén, a villatőtől",
+        "tuningfork_tau": "idő, amely alatt a kitérés 1/e-re esik",
+        "tuningfork_Q": "jósági tényező",
+        "tuningfork_omega": "az alaphang körfrekvenciája",
+        "tuningfork_p": "hangnyomás",
+        "tuningfork_Aq": "a forrás erőssége",
+        "tuningfork_r": "távolság a villa közepétől",
+        "tuningfork_theta": "szög a két ágon átmenő egyeneshez képest",
+        "tuningfork_k": "hullámszám",
+        "tuningfork_thetaq": "leghalkabb irány",
+        "tuningfork_dL": "szintkülönbség"
+      }
+    }
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "electrolysis": {
+      "at": {
+        "tubes": "Dans un verre d’eau se dressent deux petits tubes à l’envers, tous deux pleins d’eau à ras bord. Sous chacun se termine un fil métallique. Un peu de sulfate de sodium, un sel, est dissous dans l’eau pour qu’elle conduise bien le courant.",
+        "bubbles": "Dès qu’une pile est reliée aux fils, des bulles montent des deux et chassent l’eau des tubes. Au-dessus du fil du pôle moins se rassemble de l’hydrogène, au-dessus de celui du pôle plus, de l’oxygène.",
+        "play": "Réglez le courant et regardez les tubes se remplir. Le rapport des deux gaz change-t-il quand le courant est plus fort, la tension plus haute ou la pièce plus chaude ?"
+      },
+      "view_scene": "Deux tubes au-dessus de deux fils dans un verre d’eau, la pile entre eux",
+      "view_energy": "L’énergie électrique pour un kilogramme d’hydrogène et ce qu’il en garde",
+      "view_trick": "Quatre électrons à chaque fil et les molécules de gaz qu’ils donnent",
+      "hydrogen": "Hydrogène",
+      "oxygen": "Oxygène",
+      "energy": {
+        "stored": "reste dans l’hydrogène",
+        "heat": "chauffe l’eau",
+        "drawn": "vient de l’environnement sous forme de chaleur",
+        "axis": "kWh par kilogramme d’hydrogène",
+        "caption": "L’énergie électrique que demande un kilogramme d’hydrogène à la tension réglée. Le trait vertical : le minimum, 32,7 kWh. L’hydrogène contient 39,4 kWh ; c’est ce qui se libère quand il brûle et que l’eau formée redevient liquide."
+      },
+      "trick": {
+        "minus": "Fil du pôle moins",
+        "plus": "Fil du pôle plus",
+        "minus_gas": "2 molécules de H₂",
+        "plus_gas": "1 molécule de O₂",
+        "caption": "Quatre électrons à chaque fil : à gauche, ils donnent deux molécules d’hydrogène ; à droite, une seule molécule d’oxygène les laisse derrière elle. Chaque molécule de gaz occupe la même place, ici une case."
+      },
+      "play": {
+        "title": "Remplir deux tubes",
+        "hint": "Le temps défile en accéléré jusqu’à ce que 50 mL d’hydrogène soient réunis. Changez en route le courant, la tension ou la température de la pièce : on continue avec le gaz déjà là.",
+        "current": "Courant",
+        "current_hint": "La charge qui passe dans les deux fils chaque seconde. Deux fois plus de courant, deux fois plus de gaz dans le même temps. Le repère : 0,5 A.",
+        "volts": "Tension",
+        "volts_hint": "La tension qu’il faut à la cellule pour ce courant. En réalité, cela dépend des fils, de leur distance et de ce qui est dissous ; ici, vous choisissez librement. Les repères : 1,23 V, le minimum ; 1,48 V, à partir de là le courant chauffe l’eau ; 1,9 V, comme dans une cellule industrielle.",
+        "room": "Température de la pièce",
+        "room_hint": "Un gaz chaud demande plus de place : à 40 °C, 15 % de plus qu’à 0 °C, l’hydrogène comme l’oxygène.",
+        "fill": "Jusqu’à 50 mL",
+        "caption": "Chaque bulle représente 1 mL de gaz, chaque point sur les fils le même nombre d’électrons : deux points correspondent à une bulle d’hydrogène, quatre à une bulle d’oxygène.",
+        "clock_tile": "Temps",
+        "charge_tile": "Charge par fil",
+        "electrons_tile": "Électrons par fil",
+        "water_tile": "Eau séparée",
+        "work_tile": "Énergie par kg d’hydrogène",
+        "stored_tile": "dont dans l’hydrogène",
+        "speeds": {
+          "10": "10 s par seconde",
+          "60": "1 min par seconde",
+          "300": "5 min par seconde"
+        },
+        "status": {
+          "idle": "À {{volts}} V, aucun gaz ne se forme : pour séparer l’eau, il faut au moins {{least}} V.",
+          "fresh": "Les deux tubes sont encore pleins d’eau.",
+          "first": "Les premières bulles montent, deux fois plus à gauche qu’à droite.",
+          "going": "{{hydrogen}} mL d’hydrogène, {{oxygen}} mL d’oxygène : deux fois plus d’hydrogène, pour la même charge dans les deux fils.",
+          "full": "Le tube de l’hydrogène est plein : {{hydrogen}} mL en {{minutes}} min ; à côté, {{oxygen}} mL d’oxygène, moitié moins.",
+          "cool": "À {{volts}} V, le courant apporte moins d’énergie que l’hydrogène n’en contient ; la cellule prend le reste à l’environnement sous forme de chaleur.",
+          "even": "À {{volts}} V, pratiquement toute l’énergie du courant reste dans l’hydrogène.",
+          "warm": "À {{volts}} V, {{share}} % de l’énergie électrique reste dans l’hydrogène ; le reste chauffe l’eau."
+        }
+      },
+      "model": {
+        "intro": "Le courant sépare l’eau, H₂O, en ses deux composants, l’hydrogène et l’oxygène. Le modèle ne compte que des électrons : plus il en passe dans les fils, plus il se forme de gaz, et chacun sert à l’un des deux gaz.",
+        "halves": "Au pôle moins (ligne du haut), l’eau prend des électrons et libère de l’hydrogène. Au pôle plus (ligne du bas), l’eau cède des électrons et libère de l’oxygène. Quatre électrons donnent ainsi deux molécules d’hydrogène, mais une seule d’oxygène.",
+        "whole": "Si l’on additionne les deux lignes, les électrons s’annulent, et H⁺ et OH⁻ redeviennent de l’eau. Il reste : deux molécules d’eau donnent deux molécules d’hydrogène et une d’oxygène.",
+        "salt": "L’eau pure conduit environ un million de fois moins bien que l’eau de mer. C’est pourquoi elle contient un sel : ses ions, des particules chargées, portent le courant d’un fil à l’autre. Le sulfate de sodium reste tel quel. Avec du sel de table, le compte n’y serait pas : au pôle plus se formerait aussi, à côté de l’oxygène, du chlore, qui est toxique.",
+        "faraday": "La loi de Faraday : la quantité de gaz croît avec la charge I·t. Plus une molécule demande d’électrons, moins la même charge donne de molécules. Une mole d’électrons porte 96 485 C.",
+        "volume": "Une mole de n’importe quel gaz occupe la même place, 24,06 L à 20 °C et sous une atmosphère. Les volumes sont donc dans le rapport inverse des électrons : quatre à deux.",
+        "volume_numbers": "Un demi-ampère remplit le tube de l’hydrogène en 13,4 min : 50 mL pour 401 C, soit 2,5 · 10²¹ électrons. À côté se trouvent 25 mL d’oxygène. Il faut pour cela séparer 37 mg d’eau ; devenus gaz, ils demandent environ 2000 fois plus de place.",
+        "history": "En 1800, William Nicholson et Anthony Carlisle ont séparé l’eau avec une pile de Volta, la première pile, et recueilli les deux gaz à part. Après treize heures, ceux-ci avaient chassé 142 et 72 grains d’eau, un rapport de 1,97 à 1 (Philosophical Magazine, 1800). Cela fait 9,2 mL d’hydrogène. S’ils ont recueilli tout le gaz, à 20 °C, le courant n’était en moyenne que de 1,6 mA.",
+        "least": "Séparer une mole d’eau coûte au moins le travail ΔG. Les deux moles d’électrons qui passent pour cela apportent l’énergie 2·F·U. En dessous de 1,23 V, elle ne suffit pas.",
+        "least_real": "En réalité, il en faut plus. Max Le Blanc a trouvé environ 1,65 V pour la plupart des acides et des bases. L’oxygène surtout se forme avec peine, et les fils, l’eau et les bulles coûtent aussi de la tension. Quel courant produit une tension, ce modèle ne le dit pas ; c’est pourquoi vous réglez les deux.",
+        "work": "L’énergie électrique pour un kilogramme d’hydrogène croît avec la tension. L’hydrogène contient l’énergie ΔH par mole. À 1,48 V, le courant apporte exactement cela ; ce qui dépasse chauffe l’eau, et ce qui manque en dessous, la cellule le prend sous forme de chaleur.",
+        "work_numbers": "Un kilogramme d’hydrogène demande au moins 32,7 kWh d’électricité et en contient 39,4. À 1,9 V, il faut 50,5 kWh, dont 78 % restent dans l’hydrogène. Le ministère de l’Énergie des États-Unis donne 51 kWh pour les cellules industrielles à 1,9 V et 55 kWh pour l’installation entière (état 2022). À 12 V, comme peut l’avoir un appareil scolaire, seuls 12 % restent dans l’hydrogène.",
+        "safety": "L’hydrogène brûle : selon le ministère de l’Énergie des États-Unis, il s’enflamme plus facilement que l’essence ou le gaz naturel, et cela dans une large plage de mélanges avec l’air. Cette page explique le principe et n’est pas un mode d’emploi."
+      },
+      "computed": {
+        "system": "Tout le modèle tient en une seule équation : la charge croît avec le courant. Les deux gaz en découlent.",
+        "charge": "Q compte la charge passée dans chacun des deux fils. Une mole d’hydrogène en demande 2·F, une mole d’oxygène 4·F.",
+        "solved": "À courant constant, la solution est une droite, Q = I·t. La page la calcule sans approximation et repart sur une nouvelle droite à chaque changement du courant, jusqu’à ce que le tube de l’hydrogène soit plein. En dessous de 1,23 V, aucun courant ne passe dans ce modèle.",
+        "left_out": "Laissé de côté : qu’au début, l’eau fraîche dissout plus d’oxygène que d’hydrogène, si bien que de vraies mesures peuvent commencer un peu au-dessus de deux à un ; les réactions secondaires ; la vapeur d’eau dans les tubes, environ 2 % de volume en plus à 20 °C des deux côtés ; la pression de la colonne d’eau ; et que 1,23 V et 1,48 V valent à 25 °C. Les vraies bulles n’ont pas non plus la même taille aux deux fils."
+      },
+      "sweet": {
+        "trick": "Le même courant passe dans les deux fils : pour chaque électron qui entre dans l’eau au pôle moins, il en sort un au pôle plus. Une molécule d’hydrogène (H₂) demande deux électrons, une molécule d’oxygène (O₂) en laisse quatre. Pour deux molécules d’hydrogène, il n’y en a donc qu’une d’oxygène.",
+        "numbers": "Des nombres égaux de molécules de gaz remplissent la même place à pression et température égales, qu’il s’agisse du léger hydrogène ou de l’oxygène, environ seize fois plus lourd (loi d’Avogadro). C’est pourquoi il y a deux fois plus de gaz à gauche qu’à droite, à tout courant et à tout moment. La formule de l’eau dit la même chose : dans H₂O, il y a deux atomes d’hydrogène pour un d’oxygène, et les deux gaz sont faits de molécules de deux atomes."
+      },
+      "symbols": {
+        "H2O": "eau",
+        "e": "électron",
+        "H2": "hydrogène, deux atomes par molécule",
+        "O2": "oxygène, deux atomes par molécule",
+        "OH": "ion hydroxyde, chargé négativement",
+        "Hplus": "ion hydrogène, chargé positivement ; dans l’eau, lié à une molécule d’eau",
+        "n": "quantité de gaz",
+        "I": "courant",
+        "t": "temps",
+        "z": "électrons par molécule : 2 pour H₂, 4 pour O₂",
+        "F": "constante de Faraday, la charge d’une mole d’électrons",
+        "V": "volume du gaz",
+        "R": "constante des gaz",
+        "T": "température, comptée depuis le zéro absolu",
+        "p": "pression de l’air, une atmosphère",
+        "Umin": "plus petite tension qui sépare l’eau",
+        "G": "travail que coûte au moins une mole d’eau (à 25 °C)",
+        "w": "énergie électrique par kilogramme d’hydrogène",
+        "U": "tension de la cellule",
+        "M": "masse d’une mole d’hydrogène",
+        "eta": "part de l’énergie électrique qui reste dans l’hydrogène",
+        "UH": "tension à laquelle le courant apporte exactement ΔH",
+        "dH": "énergie totale que gagne une mole d’eau en se séparant (à 25 °C)",
+        "Q": "charge passée dans chaque fil"
+      }
+    },
+    "checks": {
+      "cases": {
+        "electrolysis": {
+          "faraday": {
+            "title": "Un demi-ampère, dix minutes : 38 mL",
+            "setting": "0,5 A, 1,9 V, 25 °C ; 300 C sont passés.",
+            "reads": "Wikipédia : n = I·t/(F·v), et une molécule de H₂ demande deux électrons. Une mole de gaz occupe 24,465 L à 25 °C et sous une atmosphère.",
+            "why": "Vérifie combien d’hydrogène donne une charge : 38,03 mL. Exact aux arrondis près."
+          },
+          "grains": {
+            "title": "Mesuré en 1800 : 142 à 72",
+            "setting": "0,5 A, 1,9 V, 20 °C ; jusqu’à ce que 9,20 mL d’hydrogène soient réunis.",
+            "reads": "Philosophical Magazine (1800) : les deux gaz de Nicholson et Carlisle ont chassé 142 et 72 grains d’eau. Wikipédia : sans réactions secondaires, il se forme deux fois plus d’hydrogène que d’oxygène.",
+            "why": "Vérifie le rapport de deux à un sur une mesure : 1,972. Est admis ce que fait un grain de plus ou de moins aux deux lectures, 2,1 %."
+          },
+          "least": {
+            "title": "En dessous de 1,23 V, pas de gaz",
+            "setting": "Réglé sur 0,5 A, 1,22 V, 20 °C ; après dix minutes.",
+            "reads": "OpenStax : il faut à la cellule une tension supérieure à 1,229 V. Wikipédia : ΔG = 237,24 kJ par mole d’eau, pour laquelle passent deux moles d’électrons.",
+            "why": "Vérifie la plus petite tension de la page, 1,2294 V tirée de l’énergie, sur la valeur de la table des potentiels d’électrode. Celle-ci a trois décimales."
+          },
+          "whole": {
+            "title": "Un kilogramme contient 39,4 kWh",
+            "setting": "0,5 A, 1,48 V, 20 °C.",
+            "reads": "Wikipédia : une cellule de rendement 100 % consommerait 39,4 kWh par kilogramme d’hydrogène. À 1,48 V, le courant apporte tout juste l’énergie entière que demande la séparation de l’eau.",
+            "why": "Vérifie l’énergie par kilogramme : 39,35 kWh. Les deux nombres de la source sont arrondis à trois chiffres."
+          },
+          "industry": {
+            "title": "Une cellule industrielle : 51 kWh",
+            "setting": "0,5 A, 1,9 V, 20 °C.",
+            "reads": "Ministère de l’Énergie des États-Unis, état 2022 : les cellules d’électrolyse alcaline demandent 51 kWh par kilogramme à 1,9 V, dont jusqu’à 2,5 % pour l’hydrogène perdu à travers la cellule.",
+            "why": "Vérifie le même calcul sur une cellule industrielle à 1,9 V : 50,5 kWh. La page laisse de côté l’hydrogène perdu, d’où les 2,5 % admis."
+          },
+          "share": {
+            "title": "À 1,9 V, 77,9 % restent dans l’hydrogène",
+            "setting": "0,5 A, 1,9 V, 20 °C.",
+            "reads": "Wikipédia (en allemand) : le rendement en tension est 1,48 V divisé par la tension de la cellule, 77,9 % à 1,9 V.",
+            "why": "Vérifie la part que donne la page : 78,0 %. La source arrondit 1,4812 V à 1,48 V."
+          }
+        }
+      },
+      "symbols": {
+        "electrolysis_V": "volume de l’hydrogène",
+        "electrolysis_Q": "charge, 0,5 A fois 600 s",
+        "electrolysis_F": "constante de Faraday",
+        "electrolysis_Vm": "volume d’une mole de gaz à 25 °C",
+        "electrolysis_r": "volume de l’hydrogène divisé par celui de l’oxygène",
+        "electrolysis_Umin": "plus petite tension qui sépare l’eau",
+        "electrolysis_G": "travail que coûte au moins une mole d’eau",
+        "electrolysis_w": "énergie électrique par kilogramme d’hydrogène",
+        "electrolysis_U": "tension de la cellule",
+        "electrolysis_M": "masse d’une mole d’hydrogène",
+        "electrolysis_eta": "part qui reste dans l’hydrogène",
+        "electrolysis_UH": "tension à laquelle le courant apporte exactement l’énergie de l’hydrogène"
+      }
+    }
+  }
+}

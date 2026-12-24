@@ -1,0 +1,182 @@
+{
+  "experiments": {
+    "copier": {
+      "at": {
+        "drum": "Una fotocopiadora no tiene plancha de imprenta. En la máquina clásica, analógica, que se muestra aquí gira un tambor con una capa fina que retiene la carga eléctrica en la oscuridad y la suelta con la luz. La hoja sobre el cristal se ilumina, su imagen cae en el tambor, y después este se espolvorea con tóner, un polvo negro muy fino.",
+        "page": "Aquí usted copia con un tambor calculado. Decide cuánta carga recibe y cuánto brilla la lámpara, y ve por qué una copia sale pálida, gris o negra."
+      },
+      "view_scene": "Tres imágenes una al lado de otra: el original, el tambor, en el que solo queda carga bajo las partes oscuras, y la copia hecha de granos negros",
+      "view_chart": "La tensión del tambor según la luz: una curva cae a cero, con cuatro puntos para negro, gris oscuro, gris claro y blanco, y la polarización como línea discontinua",
+      "view_trick": "Corte del tambor: a la izquierda, a oscuras, hay carga sobre la capa y retiene granos; a la derecha entra luz y la capa está vacía",
+      "scene": {
+        "original": "Original",
+        "drum": "Carga del tambor",
+        "copy": "Copia"
+      },
+      "chart": {
+        "axis": "tensión del tambor, V",
+        "foot": "luz hasta",
+        "dust": "aquí se pega el polvo",
+        "bias": "polarización",
+        "black": "negro",
+        "dark": "gris oscuro",
+        "pale": "gris claro",
+        "white": "blanco",
+        "caption": "La luz hace bajar la tensión por la curva. Cada tono del original se detiene donde se acaba su luz; por encima de la polarización (sombreado) atrae polvo."
+      },
+      "play": {
+        "title": "Haga una copia",
+        "hint": "Cambie la luz y la carga hasta que el blanco sea blanco y el negro, negro. Pruebe después con los grises.",
+        "caption": "La barra de luz borra tras de sí la carga del tambor; luego llega el polvo. Los granos están dibujados mucho más grandes de lo que son. En un tambor real la imagen está invertida como en un espejo.",
+        "picture": "Original",
+        "picture_house": "Casa",
+        "picture_steps": "Grises",
+        "picture_ball": "Bola",
+        "light": "Luz",
+        "light_hint": "La que cae en el tambor donde el original es blanco. El negro devuelve una vigésima parte; los dos grises, el 40 y el 70 % (supuesto).",
+        "charge": "Carga del tambor",
+        "charge_hint": "Dada como tensión a oscuras. Más carga necesita más luz para borrarse.",
+        "bias": "Polarización",
+        "bias_hint": "Una tensión en el rodillo que trae el tóner. Solo lo que el tambor tiene por encima atrae polvo. Así, un resto de carga no vuelve gris el papel.",
+        "layer": "Grosor de la capa",
+        "layer_hint": "La capa sensible a la luz del tambor. Una más gruesa alcanza la misma tensión con menos carga, y por eso basta menos luz.",
+        "black_v": "Tambor bajo el negro",
+        "white_v": "Tambor bajo el blanco",
+        "grains": "Granos por mm² en el negro",
+        "covered": "Papel cubierto en el negro",
+        "clean": "Luz para un blanco limpio",
+        "clean_never": "limpio incluso sin luz",
+        "yield": "Cargas por cada 100 fotones, al inicio",
+        "status": {
+          "light": "La luz recorre la hoja. Donde es blanca, la carga abandona el tambor.",
+          "dust": "El polvo se posa donde queda carga, y el papel lo recoge.",
+          "clean": "El negro conservó {{black}} V y está cubierto de polvo en un {{covered}} %; el blanco está limpio. El gris claro ha desaparecido.",
+          "greys": "El negro conservó {{black}} V y está cubierto de polvo en un {{covered}} %; el blanco está limpio. También los dos grises atraen polvo.",
+          "bright": "El negro está cubierto en un {{covered}} % y el blanco está limpio, pero los dos grises han desaparecido: la luz les dejó muy poca carga.",
+          "weak": "El blanco está limpio, pero el negro solo conservó {{black}} V, muy poco para una capa completa de polvo. La copia es pálida, cubierta en un {{covered}} %.",
+          "veil": "El blanco conservó {{white}} V, más que la polarización: un velo gris cubre la hoja.",
+          "same": "El blanco atrae tanto polvo como el negro: de la imagen no queda nada.",
+          "blank": "El negro conservó {{black}} V, no más que la polarización: no se pega polvo, la hoja queda vacía."
+        }
+      },
+      "model": {
+        "intro": "A oscuras, la capa del tambor es un aislante: la carga depositada se queda. Un fotón que la capa absorbe puede liberar una carga, y esta anula una de la superficie.",
+        "light": "Así de rápido cae la tensión V con la luz X. Cuanto más intenso es el campo V/d en la capa, más fotones quitan una carga. El exponente 0,4 se midió en una patente con una capa orgánica.",
+        "measured": "La patente da también la luz que reduce 700 V a la mitad, para cinco grosores: 4,5, 3,6, 2,6, 2,3 y 2,0 mJ/m² con 10, 17, 25, 30 y 40 µm. El modelo está ajustado al valor central y da para los demás 4,5, 3,3, 2,3 y 2,0, en el peor caso con un 9 % de error.",
+        "dust": "El tóner se acumula hasta que su propia carga compensa la tensión que excede la polarización. La primera parte viene de la altura del tóner; la segunda, de la capa que hay debajo.",
+        "full": "Al inicio bastan 147 V para una capa completa de 8 g/m². El modelo no pone más, porque una máquina solo puede dar cierta cantidad de tóner; la cifra es la capa más gruesa de una segunda patente. El negro tiene 490 V, más que suficiente.",
+        "black": "Los granos caen al azar, algunos unos sobre otros. Esta es la parte del papel que cubren: con 40 000 granos por mm² es el 79 %. En una máquina real, el calor funde después los granos y se cierran huecos.",
+        "pull": "Lo que retiene un grano cargado en el tambor: atrae bajo sí la carga contraria, como si allí estuviera su imagen en un espejo. La fórmula vale para una superficie conductora.",
+        "weight": "Son {{pull}} nN, y el grano pesa {{weight}} nN. Sobre la capa aislante del tambor la fuerza es más o menos la mitad, pero aún unas quinientas veces el peso: el tambor puede llevar el grano cabeza abajo. Los granos reales pueden estar aún más sujetos, donde su carga está en los puntos de contacto.",
+        "photoeffect": "Cómo la luz saca cargas de un metal por completo:",
+        "dance": "Lo que hace la carga con bolitas ligeras:"
+      },
+      "computed": {
+        "start": "El tambor empieza a oscuras con V₀. La ecuación de la luz se resuelve entonces de una vez, sin pasos pequeños:",
+        "solved": "La tensión tras la luz X. Con X₀ el tambor está vacío; con los ajustes iniciales, a 7,6 mJ/m².",
+        "toner": "El tóner sale de una ecuación de segundo grado, porque su altura h crece con su masa m. Cada tono de la imagen se calcula por separado, y cada punto de la imagen recibe un grano si el número aleatorio que le toca es menor que la parte cubierta.",
+        "assumed": "Supuesto y no medido: cuánta luz devuelven el negro y los grises del original, que el tóner queda siempre igual de denso, y el límite brusco de la reserva.",
+        "left_out": "Se omiten los pocos voltios que quedan incluso con mucha luz, la carga que se pierde a oscuras, el campo más intenso en los bordes de las líneas, los granos con la carga equivocada y el polvo que se queda en el tambor en vez de pasar al papel."
+      },
+      "sweet": {
+        "answer": "El tambor recuerda la imagen en forma de carga. Bajo el papel blanco la luz la borra, bajo las líneas negras se queda, y allí se pega el tóner, que tiene la carga contraria. El papel recoge el polvo, y el calor lo funde. Las impresoras láser y las fotocopiadoras digitales lo hacen al revés: su luz dibuja las letras, y un tóner con la misma carga que el tambor va adonde la carga ya no está.",
+        "greys": "¿Por qué las fotos salen tan duras? Con los ajustes iniciales, en el modelo todo lo que devuelve menos del 38 % de la luz recibe la capa completa, y todo lo que pasa del 58 % no recibe nada. Solo entre ambos hay grises. Por eso las impresoras digitales mezclan el gris con puntitos blancos y negros.",
+        "first": "La primera imagen de este tipo la hicieron Chester Carlson y su ayudante Otto Kornei el 22 de octubre de 1938 en Astoria, Nueva York: con una placa de cinc cubierta de azufre y cargada frotándola con un pañuelo, un vidrio iluminado escrito con tinta china y esporas de licopodio como polvo.",
+        "kelvin": "La carga también puede acumularse sola, con agua que cae:"
+      },
+      "trick": {
+        "dark": "bajo el negro",
+        "lit": "bajo el blanco",
+        "layer": "capa sensible a la luz",
+        "metal": "metal, a tierra",
+        "caption": "Un corte del tambor. Los signos también pueden ser los contrarios: los tambores de selenio se cargan positivamente."
+      },
+      "symbols": {
+        "V": "tensión del tambor",
+        "X": "luz por superficie",
+        "d": "grosor de la capa sensible a la luz",
+        "n": "exponente del campo, medido",
+        "k": "sensibilidad de la capa",
+        "U": "polarización",
+        "q": "carga del tóner por masa",
+        "m": "masa del tóner por superficie",
+        "h": "altura de la capa de tóner",
+        "eps0": "constante eléctrica",
+        "epst": "permitividad relativa del tóner, 2,5",
+        "epsd": "permitividad relativa de la capa, 3,3",
+        "B": "parte cubierta del papel",
+        "N": "granos por superficie",
+        "r": "radio de un grano, 3,5 µm",
+        "F": "fuerza que retiene un grano",
+        "Q": "carga de un grano",
+        "V0": "tensión a oscuras",
+        "X0": "luz que vacía el tambor"
+      }
+    },
+    "checks": {
+      "cases": {
+        "copier": {
+          "thin": {
+            "title": "Capa fina: 4,5 mJ/m² reducen 700 V a la mitad",
+            "setting": "700 V, una capa de 10 µm, luz de 4,5 mJ/m².",
+            "reads": "La tensión del tambor bajo el blanco.",
+            "why": "Compara el modelo con una medición a la que no está ajustado. La patente da dos cifras, lo que aquí supone hasta un 3 %."
+          },
+          "thick": {
+            "title": "Capa gruesa: bastan 2,0 mJ/m²",
+            "setting": "700 V, una capa de 40 µm, luz de 2,0 mJ/m².",
+            "reads": "La tensión del tambor bajo el blanco.",
+            "why": "Comprueba que una capa más gruesa necesita menos luz. También esta medida tiene solo dos cifras; se admite un 4 %."
+          },
+          "yield": {
+            "title": "De 100 fotones, 40 surten efecto",
+            "setting": "700 V en 25 µm, al empezar la luz.",
+            "reads": "Cargas que desaparecen de la superficie por cada fotón.",
+            "why": "Comprueba el paso de voltios a cargas y de energía a fotones. Por encima de 1, la capa sería demasiado buena para ser verdad.",
+            "step": "De la reducción a la mitad con 2,6 mJ/m² y del exponente 0,4 se sigue lo rápido que cae la tensión al inicio: 152 700 V por J/m². Por la capacidad de 1,17 µF/m² da la carga borrada; entre los fotones de 2,25 eV cada uno resulta 0,40."
+          },
+          "full": {
+            "title": "147 V para una capa completa de polvo",
+            "setting": "Capa de 25 µm, 8 g/m² de tóner con 16 µC/g.",
+            "reads": "La tensión que compensa una capa completa de tóner.",
+            "why": "Comprueba las dos partes de la fórmula: 37 V del propio tóner y 110 V de la capa de debajo."
+          },
+          "covered": {
+            "title": "El negro está cubierto en un 79 %",
+            "setting": "Ajustes iniciales: capa completa en el negro.",
+            "reads": "La parte del papel bajo los granos.",
+            "why": "Los granos esparcidos al azar dejan huecos, aunque sus superficies juntas cubrirían el papel una vez y media.",
+            "step": "8 g/m² son 40 000 granos por mm². Cada uno cubre 38,5 µm², así que sobre cada punto hay 1,54 de media. Que no haya ninguno tiene la probabilidad e^(−1,54) = 0,21."
+          },
+          "pull": {
+            "title": "Un grano se pega con 1,9 nN",
+            "setting": "Un grano de 7 µm con 20 000 cargas elementales sobre una superficie conductora.",
+            "reads": "La fuerza de los fundamentos matemáticos.",
+            "why": "No depende de los controles. Comprueba la distancia a la imagen: dos radios, no uno."
+          }
+        }
+      },
+      "symbols": {
+        "copier_V": "tensión del tambor tras esta luz",
+        "copier_eta": "cargas borradas por fotón",
+        "copier_C": "capacidad de la capa por superficie",
+        "copier_E": "energía de un fotón",
+        "copier_slope": "caída de la tensión con la luz, al inicio",
+        "copier_e": "carga elemental",
+        "copier_dV": "tensión que compensa el tóner",
+        "copier_q": "carga del tóner por masa",
+        "copier_m": "masa del tóner por superficie",
+        "copier_h": "altura de la capa de tóner",
+        "copier_d": "grosor de la capa sensible a la luz",
+        "copier_eps0": "constante eléctrica",
+        "copier_epst": "permitividad relativa del tóner",
+        "copier_epsd": "permitividad relativa de la capa",
+        "copier_B": "parte cubierta del papel",
+        "copier_N": "granos por superficie",
+        "copier_r": "radio de un grano",
+        "copier_F": "fuerza que retiene un grano",
+        "copier_Q": "carga de un grano"
+      }
+    }
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "worldmap": {
+      "at": {
+        "wall": "Davanti a Lei è appesa una carta del mondo. In alto a sinistra c’è la Groenlandia, e sembra grande quanto l’Africa. Entrambe sono disegnate bene, le coste sono giuste. Eppure qualcosa non torna: in realtà l’Africa è 14 volte più grande.",
+        "you": "Prenda la Groenlandia e la sposti sulla carta. Resta sempre lo stesso pezzo di terra, è solo la carta a farne qualcos’altro. Poi cambi carta. Ne ha tre a scelta, e ognuna fa un errore diverso."
+      },
+      "view_map": "Una carta del mondo con le coste della Terra; sopra, un pezzo di terra colorato che si può spostare e, tratteggiato, il suo posto vero",
+      "view_trick": "A sinistra una sfera con un triangolo di tre angoli retti, a destra un triangolo piano con lati altrettanto lunghi e tre volte 60 gradi",
+      "scene": {
+        "zurich": "Zurigo",
+        "los_angeles": "Los Angeles",
+        "ball": "Sulla sfera: {{sum}}",
+        "flat": "In piano: {{sum}}"
+      },
+      "play": {
+        "title": "Spostare un pezzo di terra",
+        "hint": "Il pezzo colorato si può trascinare. Sul globo resta esattamente uguale; cambia solo la sua immagine sulla carta. Le tre carte appartengono a un globo della stessa grandezza.",
+        "map": "Carta",
+        "maps": {
+          "mercator": "Mercatore",
+          "equal_earth": "Equal Earth",
+          "winkel": "Winkel"
+        },
+        "piece": "Pezzo di terra",
+        "pieces": {
+          "greenland": "Groenlandia",
+          "africa": "Africa",
+          "south_america": "Sudamerica",
+          "australia": "Australia"
+        },
+        "show": "Mostrare anche",
+        "shows": {
+          "none": "Niente",
+          "circles": "Cerchi",
+          "flight": "Volo"
+        },
+        "equator": "All’equatore",
+        "home": "Al suo posto",
+        "captions": {
+          "none": "Tratteggiato: dove si trova davvero il pezzo. La carta di Mercatore è tagliata a 84° nord e 60° sud.",
+          "circles": "Sulla sfera tutte queste macchie sono cerchi uguali di 500 km di raggio. La carta ne fa cerchi di grandezza diversa o ellissi.",
+          "flight": "A colori la via più corta da Zurigo a Los Angeles, tratteggiata quella che tiene sempre la stessa rotta."
+        },
+        "lat": "Latitudine del centro",
+        "lat_hint": "Quanto a nord (più) o a sud (meno) dell’equatore sta il centro del pezzo. Si arriva fin dove il pezzo intero entra nella carta di Mercatore.",
+        "lon": "Longitudine del centro",
+        "lon_hint": "Quanto a est (più) o a ovest (meno) di Greenwich sta il centro. Sulla carta di Mercatore questo non cambia né la grandezza né la forma.",
+        "million_km2": "mln km²",
+        "true_area": "Superficie vera",
+        "drawn_area": "Superficie disegnata",
+        "growth": "Disegnata su vera",
+        "stretch": "Deformazione al centro",
+        "africa_drawn": "Volte nell’Africa, su questa carta",
+        "africa_true": "Volte nell’Africa, in realtà",
+        "status": {
+          "size": "{{piece}}: qui la superficie disegnata è {{times}} volte quella vera.",
+          "size_true": "{{piece}}: qui la superficie disegnata è giusta.",
+          "shape_true": "Al suo centro la forma è giusta.",
+          "shape": "Al suo centro la carta tira {{times}} volte di più in un verso che di traverso.",
+          "fits": "Nell’Africa di questa carta ci sta {{here}} volte, in realtà {{real}}.",
+          "flight": "Il volo più corto è di {{great}} km, quello a rotta fissa di {{rhumb}} km."
+        }
+      },
+      "sweet": {
+        "trick": "Cammini col pensiero dal Polo Nord dritto fino all’equatore. Lì giri ad angolo retto, percorra un quarto del giro della Terra e giri di nuovo ad angolo retto, per tornare al polo. I tre tratti sono ugualmente lunghi, circa 10 000 km, e i tre angoli sono retti. Insieme fa 270°. Su un foglio, però, tre tratti uguali danno sempre tre volte 60°. Una carta con tutte le lunghezze giuste dovrebbe quindi mostrare insieme 60° e 90°. Non può.",
+        "caption": "A sinistra il triangolo sulla sfera con tre angoli retti, a destra l’unico triangolo piano con tre lati uguali di quella lunghezza.",
+        "why": "Non è colpa dei disegnatori. Carl Friedrich Gauss ha dimostrato che una superficie curva come la sfera non si può spianare senza tirarla da qualche parte. Perciò ogni carta deve scegliere. Quella di Mercatore tiene giusti gli angoli e in cambio gonfia le superfici. La carta Equal Earth tiene giuste le superfici e deforma le forme. Quella di Winkel sbaglia un po’ in entrambe le cose e in nulla di grave. Tutto insieme è giusto solo sul globo."
+      },
+      "model": {
+        "intro": "Una carta del mondo è una regola: a ogni luogo della sfera dà un posto sul foglio. Quella di Mercatore mette tutti i meridiani verticali e alla stessa distanza. Sulla sfera però si incontrano al polo. A nord le terre vengono così tirate in larghezza. Perché le forme siano comunque giuste, Mercatore le tira altrettanto in altezza.",
+        "mercator": "Così si legge la carta di Mercatore: verso destra conta la longitudine, verso l’alto un’altezza che cresce sempre più in fretta verso il polo. Al polo stesso diventa infinita, perciò ogni carta così è tagliata da qualche parte.",
+        "scale": "Di quanto ingrandisce la carta di Mercatore in un luogo: le lunghezze di k, uguale in ogni direzione, quindi le superfici di k per k. Conta solo la latitudine.",
+        "scale_numbers": "A 60° nord le lunghezze sono raddoppiate e le superfici quadruplicate. La Groenlandia sta ancora più in alto e risulta con 16,6 volte la sua superficie. L’Africa sta all’equatore e risulta con solo 1,1 volte la sua. Così un 14 a 1 diventa quasi un pareggio; sulla carta la Groenlandia è perfino un po’ più grande. Spinta all’equatore, è solo dell’1 % troppo grande.",
+        "equal": "Questa condizione tiene giusta ogni superficie, se i paralleli sono orizzontali sulla carta: ciò che la carta tira in un verso deve schiacciarlo nell’altro. La carta di Mercatore non la rispetta, la carta Equal Earth la rispetta ovunque.",
+        "equal_numbers": "Lo paga con la forma. All’equatore tira tutto 1,35 volte di più in altezza che in larghezza, e nel mezzo della Groenlandia tira 3,8 volte di più in un verso che di traverso. Solo sul meridiano centrale, a 40,4°, sono giuste entrambe le cose.",
+        "winkel": "Oswald Winkel cercò una via di mezzo e prese la media di altre due carte. Voleva tenere piccoli gli errori di superficie, direzione e distanza. Sulla sua carta la Groenlandia ha 1,9 volte la superficie vera, l’Africa solo 0,85 volte la sua. Lì dunque ci sta 6,3 volte.",
+        "flight": "La carta piega anche le vie. Chi vola da Zurigo a Los Angeles vede sullo schermo un grande arco verso nord. Sulla sfera proprio quell’arco è la via più corta.",
+        "great": "Questa è la lunghezza della via più corta tra due luoghi della sfera. Sta sul cerchio attorno al centro della Terra che passa per entrambi.",
+        "rhumb": "Questa è la lunghezza della via su cui la bussola segna sempre lo stesso. Sulla carta di Mercatore è una linea retta, e la sua direzione dà la rotta.",
+        "flight_numbers": "La via più corta è di 9534 km e sale fino a 63° nord, sopra il sud della Groenlandia. La linea retta sulla carta di Mercatore è di 10 746 km, cioè 1212 km in più.",
+        "which": "Qual è allora la carta migliore? Dipende dalla domanda. Quella di Mercatore è fatta per navigare con la bussola; per confrontare superfici non serve. Per regioni piccole l’errore è minimo: anche la carta nazionale svizzera conserva gli angoli come quella di Mercatore, ma il suo cilindro è inclinato e parte da Berna invece che dall’equatore."
+      },
+      "computed": {
+        "land": "Le coste vengono dai dati di pubblico dominio di Natural Earth, molto sfoltiti. Ogni pezzo ricorda la sua costa vista dal centro: quanto è lontano ogni punto e in quale direzione rispetto al nord.",
+        "moved": "Con il centro in un luogo nuovo, ogni punto viene riportato alla stessa distanza e nella stessa direzione da lì. Questa è la sua nuova latitudine; la longitudine segue allo stesso modo. Sulla sfera il pezzo resta così rigido.",
+        "ellipse": "Ciò che la carta fa di un piccolo cerchio sta nelle sue quattro pendenze. Il cerchio diventa un’ellisse i cui semiassi sono l’allungamento più grande e il più piccolo. Il loro prodotto dice quante volte cresce la superficie. L’ellisse porta il nome di Nicolas Auguste Tissot.",
+        "area": "La pagina misura la superficie disegnata dai punti disegnati, nella scala del globo a cui la carta appartiene. La superficie vera la somma sulla sfera, con triangoli tra il centro e la costa.",
+        "left_out": "Qui la Terra è una sfera di 6371 km di raggio; manca lo schiacciamento. Le coste sono grossolane e mancano molte isole piccole. Perciò qui la Groenlandia sta 13,9 volte nell’Africa; secondo le superfici consuete sono 14,0. Il volo non conosce né vento né rotte aeree."
+      },
+      "symbols": {
+        "xy": "posto sul foglio, verso destra e verso l’alto, in raggi del globo a cui appartiene la carta",
+        "lam": "longitudine",
+        "phi": "latitudine",
+        "k": "ingrandimento delle lunghezze",
+        "s": "ingrandimento delle superfici",
+        "d": "lunghezza della via più corta",
+        "c": "angolo tra i due luoghi, visto dal centro della Terra",
+        "phi12": "latitudini di Zurigo e Los Angeles",
+        "lam12": "longitudini di Zurigo e Los Angeles",
+        "R": "raggio della Terra, 6371 km",
+        "l": "lunghezza della via a rotta fissa",
+        "beta": "rotta, l’angolo rispetto al nord",
+        "y12": "altezze dei due luoghi sulla carta di Mercatore",
+        "phi_new": "nuova latitudine di un punto della costa",
+        "phi0": "latitudine del centro del pezzo",
+        "delta": "distanza del punto dal centro, come angolo visto dal centro della Terra",
+        "alpha": "direzione del punto dal centro, misurata dal nord",
+        "M": "allungamento della carta in quel luogo, verso est e verso nord",
+        "ab": "allungamento massimo e minimo, i semiassi dell’ellisse"
+      }
+    },
+    "checks": {
+      "cases": {
+        "worldmap": {
+          "scale": {
+            "title": "La scala a 35°",
+            "setting": "Carta di Mercatore, il centro della Groenlandia a 35° nord.",
+            "reads": "1 / cos 35° = 1 / 0,8191520 = 1,2207746.",
+            "why": "Verifica di quanto la carta di Mercatore ingrandisce le lunghezze, con l’esempio svolto nel manuale di Snyder."
+          },
+          "area": {
+            "title": "Il centro della Groenlandia, 11,7 volte",
+            "setting": "Carta di Mercatore, la Groenlandia al suo posto, il centro a 73° nord.",
+            "reads": "1 / cos² 73° = 1 / 0,2924² = 11,70.",
+            "why": "Verifica l’ingrandimento della superficie in un luogo. La Groenlandia intera arriva a 16,6, perché il nord dell’isola cresce molto più del centro."
+          },
+          "africa": {
+            "title": "Quattordici volte la Groenlandia",
+            "setting": "La carta Equal Earth, la Groenlandia al suo posto.",
+            "reads": "30 370 000 km² / 2 166 086 km² = 14,02. La pagina dà 13,9.",
+            "why": "Verifica le coste e la superficie sulla sfera con le superfici consuete. È ammesso il 2 %, perché le coste sono grossolane e mancano isole piccole."
+          },
+          "stretch": {
+            "title": "Il prezzo della superficie giusta",
+            "setting": "La carta Equal Earth, il centro della Groenlandia sull’equatore, a 0° di longitudine.",
+            "reads": "a / b = 1,161 / 0,862 = 1,347, arrotondato 1,35.",
+            "why": "Verifica la deformazione della carta equivalente nel punto per cui la fonte la indica."
+          },
+          "great": {
+            "title": "La via più corta per Los Angeles",
+            "setting": "La carta di Winkel con il volo.",
+            "reads": "cos c = 0,0742, c = 85,74°; 6371 km · 85,74° · π / 180° = 9534 km.",
+            "why": "Verifica la via più corta con una seconda formula, il teorema del coseno sulla sfera."
+          },
+          "rhumb": {
+            "title": "Sempre la stessa rotta",
+            "setting": "La carta di Mercatore con il volo.",
+            "reads": "13,52° verso sud, la rotta a 81,96° dal sud: 6371 km · 13,52° · π / 180° / cos 81,96° = 10 746 km.",
+            "why": "Verifica la via che è retta sulla carta di Mercatore. Si calcola con angoli non arrotondati."
+          }
+        }
+      },
+      "symbols": {
+        "worldmap_k": "ingrandimento delle lunghezze",
+        "worldmap_phi": "latitudine",
+        "worldmap_s": "ingrandimento delle superfici",
+        "worldmap_d": "lunghezza della via più corta",
+        "worldmap_c": "angolo tra i due luoghi, visto dal centro della Terra",
+        "worldmap_phi12": "latitudini di Zurigo e Los Angeles",
+        "worldmap_R": "raggio della Terra, 6371 km",
+        "worldmap_l": "lunghezza della via a rotta fissa",
+        "worldmap_a": "allungamento massimo",
+        "worldmap_b": "allungamento minimo",
+        "worldmap_v": "deformazione, l’allungamento massimo diviso per il minimo",
+        "worldmap_n": "quante volte la Groenlandia sta nell’Africa",
+        "worldmap_AA": "superficie dell’Africa",
+        "worldmap_AG": "superficie della Groenlandia",
+        "worldmap_dlam": "differenza delle due longitudini",
+        "worldmap_dphi": "differenza delle due latitudini",
+        "worldmap_beta": "angolo della rotta rispetto a nord o sud"
+      }
+    }
+  }
+}

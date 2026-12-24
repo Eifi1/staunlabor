@@ -1,0 +1,111 @@
+{
+  "experiments": {
+    "overhang": {
+      "at": {
+        "blocks": "Neun gleiche Holzklötze liegen bereit, dazu eine Tischkante. Ohne Leim und ohne Nägel: Wie weit ragt der oberste Klotz über die Kante hinaus?",
+        "most": "Die meisten bauen eine Treppe in gleichen Stufen und kommen nicht ganz eine Klotzlänge weit.",
+        "further": "Dabei ragen schon vier Klötze, richtig verschoben, mehr als eine ganze Länge hinaus, neun eine Länge und zwei Fünftel."
+      },
+      "view": "Die Tischkante mit dem Stapel; die Klötze lassen sich ziehen oder mit den Pfeiltasten verschieben",
+      "play": {
+        "title": "Stapeln",
+        "hint": "Ziehen Sie die Klötze nach rechts oder links, oder wählen Sie einen mit der Tabulatortaste und verschieben Sie ihn mit den Pfeiltasten, mit der Umschalttaste in grossen Schritten. Die Punkte sind Schwerpunkte: grün, wo der Stapel hält, rot, wo er kippt.",
+        "flush": "Bündig",
+        "even": "Gleiche Stufen",
+        "furthest": "Am weitesten",
+        "block": "Klotz {{n}} von oben",
+        "count": "Klötze",
+        "count_hint": "Wie viele Klötze der Stapel hat.",
+        "caption": "Klötze von {{length}} × {{height}} cm, schematisch von vorn, gestrichelt die Tischkante. Jeder Punkt ist der gemeinsame Schwerpunkt eines Klotzes und aller darüber, dort, wo er auf dem Klotz darunter aufliegt.",
+        "holds": "Der Stapel hält. Er ragt {{cm}} cm über die Kante hinaus, {{lengths}} Klotzlängen.",
+        "tips_one": "Der Stapel kippt: Der Schwerpunkt des obersten Klotzes liegt neben dem Klotz darunter.",
+        "tips_other": "Der Stapel kippt: Der gemeinsame Schwerpunkt der obersten {{count}} Klötze liegt neben ihrer Auflage."
+      },
+      "figures": {
+        "reach": "Überhang",
+        "best": "Am weitesten möglich",
+        "even": "In gleichen Stufen"
+      },
+      "model": {
+        "intro": "Ein Klotz bleibt liegen, solange sein Schwerpunkt über dem Klotz darunter liegt – und zwar der gemeinsame Schwerpunkt von ihm und allem, was auf ihm liegt. Alle Längen sind in Klotzlängen L gemessen.",
+        "holds": "Der Stapel hält, wenn in jeder Lage der Schwerpunkt aller Klötze von ihr an aufwärts über ihrer Auflage liegt: über dem Stück, auf dem sie den Klotz darunter berührt, bei der untersten über dem Tisch.",
+        "step": "Von oben gebaut, jeder Klotz so weit hinaus, wie die darüber es erlauben: Der k-te Klotz von oben ragt um 1/(2k) über den nächsten.",
+        "harmonic": "Zusammen ist das die Hälfte der harmonischen Reihe.",
+        "even": "In gleichen Stufen, auch der unterste Klotz so weit über den Tisch wie jeder über den darunter, erreicht der Schwerpunkt des ganzen Stapels zuerst die Kante: n Klötze ragen n/(n + 1) hinaus, nie eine ganze Länge."
+      },
+      "symbols": {
+        "centre": "Schwerpunkt der Klötze ab Lage k aufwärts",
+        "footing": "Enden der Auflage von Lage k",
+        "x": "linkes Ende des Klotzes j",
+        "n": "Zahl der Klötze",
+        "d": "Überstand des k-ten Klotzes von oben über den nächsten",
+        "k": "Platz von oben",
+        "reach": "Überhang des ganzen Stapels",
+        "h": "harmonische Zahl",
+        "even": "Überhang in gleichen Stufen"
+      },
+      "sweet": {
+        "steps": "Der Trick: Man baut nicht von unten, sondern von oben. Der oberste Klotz darf eine halbe Länge überstehen, die obersten zwei zusammen eine Viertellänge über dem dritten, die obersten drei ein Sechstel: Die Stufen werden nach unten immer kleiner. Neun Klötze ragen so 1.41 Längen hinaus, bei Klötzen von 20 cm 28 cm; in gleichen Stufen nur 0,9, mit etwas zurückgesetztem untersten Klotz 0.94: nie eine ganze Länge.",
+        "endless": "Die harmonische Reihe hat kein Ende: Mit genug Klötzen ragt der Stapel so weit hinaus, wie man will. Aber langsam, wie ein Logarithmus. So viele Klötze braucht es:",
+        "reach_one": "für {{count}} Länge",
+        "reach_other": "für {{count}} Längen",
+        "knife": "Ein so gebauter Stapel steht auf Messers Schneide: Jede Lage liegt genau an der Kante ihrer Auflage. Ein Klotz nur einen Hauch weiter hinaus, und der ganze Stapel kippt über die Tischkante. Ein echter Stapel wird darum ein wenig kürzer gebaut."
+      },
+      "chart": {
+        "hint": "Wie weit ein Stapel höchstens hinausragt, je nach Zahl der Klötze: am weitesten verschoben und in gleichen Stufen.",
+        "furthest": "am weitesten",
+        "even": "in gleichen Stufen",
+        "reach": "Überhang",
+        "lengths": "Klotzlängen",
+        "blocks": "Klötze"
+      },
+      "computed": {
+        "system": "Die Seite prüft für jede Lage, ob der gemeinsame Schwerpunkt der Klötze von ihr an aufwärts über ihrer Auflage liegt; mehr braucht es für einen Stapel mit einem Klotz pro Lage nicht. Der weiteste Stapel ist von oben her gebaut, jeder Klotz um 1/(2k) hinaus.",
+        "check": "Die Tests der Seite rechnen den Überhang mit exakten Brüchen nach und suchen blind unter je zwanzigtausend zufälligen Stapeln aus drei und aus vier Klötzen: Keiner, der hält, ragt weiter hinaus als der harmonische. Gerechnet wird in Ihrem Browser, mit denselben Formeln wie im Rechenkern der Seite.",
+        "left_out": "Weggelassen: Stapel mit mehreren Klötzen in einer Lage, bei denen einige als Gegengewicht dienen – damit kommt man noch weiter (Paterson und Zwick); die Reibung, denn die Klötze rutschen hier nie, sie kippen nur; dass Holz nachgibt; das Zittern der Hand. Die Klötze sind 20 cm lang und 4 cm hoch."
+      },
+      "goal": "Ziel: 1 Klotzlänge"
+    },
+    "checks": {
+      "cases": {
+        "overhang": {
+          "nine": {
+            "title": "Neun Klötze, so weit es geht",
+            "setting": "Neun Klötze von 20 cm, der Stapel «Am weitesten».",
+            "reads": "Von oben gebaut ragt der k-te Klotz 1/(2k) Länge über den nächsten hinaus; zusammen sind es ∑1/(2i) Längen, die halbe harmonische Summe.",
+            "why": "Prüft den weitesten Stapel der Seite, und dass er hält: 28.2897 cm, 1.41448 Längen, mehr als eine ganze."
+          },
+          "knife_edge": {
+            "title": "Jede Lage auf ihrer Kante",
+            "setting": "Der weiteste Stapel aus neun Klötzen.",
+            "reads": "Der Schwerpunkt der obersten k Klötze liegt genau über der Kante des Klotzes darunter, der Schwerpunkt aller neun genau über der Tischkante.",
+            "why": "Prüft, dass der weiteste Stapel auf jeder Kante zugleich steht: Kein Schwerpunkt liegt weiter als 10⁻¹² Länge neben seiner Kante. Darum kippt er beim kleinsten Schub nach aussen."
+          },
+          "even": {
+            "title": "In gleichen Stufen",
+            "setting": "Neun Klötze, «Gleiche Stufen».",
+            "reads": "Gleiche Stufen s, der unterste Klotz s über der Kante: Der Schwerpunkt aller Klötze darf nicht über die Tischkante hinaus. Daraus folgt s = 1/(n + 1), und der oberste reicht n/(n + 1) Länge hinaus.",
+            "why": "Prüft den Stapel, den die meisten bauen, und dass er hält: 18 cm, 9/10 einer Länge, nie eine ganze.",
+            "step": "Die Quelle verlangt, dass der Schwerpunkt aller Klötze über der Tischkante liegt. Die Mitten der Klötze liegen bei i·s − ½ Länge; ihr Mittel, (n + 1)·s/2 − ½, liegt bei s = 1/(n + 1) genau auf der Kante. Die oberen Lagen halten dann von selbst: Ihr Schwerpunkt liegt innerhalb der Kante darunter."
+          },
+          "four_lengths": {
+            "title": "Vier Längen weit",
+            "setting": "So viele Klötze, bis der weiteste Stapel vier Längen über die Kante reicht; die Zahl steht beim Trick.",
+            "reads": "Der weiteste Stapel aus n Klötzen reicht ∑1/(2i) Längen hinaus. Die Summe wächst ohne Ende, aber nur wie ein Logarithmus.",
+            "why": "Prüft die Zahl, die die Seite beim Trick nennt: 1674 Klötze für vier Längen, hier mit genauen Brüchen gezählt; 1673 reichen nicht ganz."
+          }
+        }
+      },
+      "symbols": {
+        "d_over": "wie weit der oberste Klotz über die Tischkante reicht",
+        "n_blocks": "Zahl der Klötze",
+        "l_block": "Länge eines Klotzes",
+        "H_n": "harmonische Zahl 1 + 1/2 + … + 1/n",
+        "xbar_k": "Schwerpunkt der obersten k Klötze",
+        "r_edge": "Kante des Klotzes darunter; für den untersten die Tischkante",
+        "s_step": "Stufe, in Längen",
+        "N_blocks": "nötige Zahl der Klötze"
+      }
+    }
+  }
+}

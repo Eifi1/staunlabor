@@ -9,6 +9,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/fovea";
 import { ExhibitFrame } from "./exhibit-frame";
 import { FoveaComputed, FoveaModel, FoveaTrick } from "./fovea-sections";
 import { FoveaTrial } from "./fovea-trial";
@@ -75,6 +76,7 @@ export function FoveaPage() {
   return (
     <ExhibitFrame
       exhibit="fovea"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.fovea.at.cross")}</p>

@@ -1,0 +1,111 @@
+{
+  "experiments": {
+    "overhang": {
+      "at": {
+        "blocks": "Kilenc egyforma fahasáb van előkészítve, és egy asztal éle. Ragasztó és szög nélkül: milyen messze nyúlik túl a legfelső hasáb az élen?",
+        "most": "A legtöbben egyenlő lépcsőket építenek, és nem érik el egészen egy hasáb hosszát.",
+        "further": "Pedig négy jól eltolt hasáb már több mint egy teljes hosszal kinyúlik, kilenc pedig egy és kétötöd hosszal."
+      },
+      "view": "Az asztal éle a toronnyal; a hasábok húzhatók vagy a nyílbillentyűkkel mozgathatók",
+      "play": {
+        "title": "Egymásra rakni",
+        "hint": "Húzza a hasábokat jobbra vagy balra, vagy válasszon egyet a Tab billentyűvel, és mozgassa a nyilakkal, Shifttel nagy lépésekben. A pontok tömegközéppontok: zöldek, ahol a torony megáll, pirosak, ahol felborul.",
+        "flush": "Egymás felett",
+        "even": "Egyenlő lépcsők",
+        "furthest": "A legmesszebb",
+        "block": "{{n}}. hasáb felülről",
+        "count": "Hasábok",
+        "count_hint": "Hány hasábból áll a torony.",
+        "caption": "{{length}} × {{height}} cm-es hasábok, vázlatosan elölről; szaggatottan az asztal éle. Minden pont egy hasáb és a rajta lévők közös tömegközéppontja, ott, ahol az alatta lévő hasábon fekszik.",
+        "holds": "A torony megáll. {{cm}} cm-rel nyúlik túl az élen, {{lengths}} hasábhosszal.",
+        "tips_one": "A torony felborul: a legfelső hasáb tömegközéppontja az alatta lévő hasábon kívül esik.",
+        "tips_other": "A torony felborul: a legfelső {{count}} hasáb közös tömegközéppontja az alátámasztásukon kívül esik."
+      },
+      "figures": {
+        "reach": "Kinyúlás",
+        "best": "A lehető legmesszebb",
+        "even": "Egyenlő lépcsőkben"
+      },
+      "model": {
+        "intro": "Egy hasáb addig marad a helyén, amíg a tömegközéppontja az alatta lévő hasáb fölött van – a saját és a rajta lévők közös tömegközéppontja. Minden hosszt L hasábhosszban mérünk.",
+        "holds": "A torony megáll, ha minden rétegben az attól felfelé lévő összes hasáb tömegközéppontja az alátámasztása fölött van: azon a szakaszon, ahol az alatta lévő hasábot érinti, a legalsónál az asztal fölött.",
+        "step": "Felülről építve, minden hasáb annyira kint, amennyire a fölötte lévők engedik: a felülről k-adik hasáb 1/(2k)-val nyúlik túl a következőn.",
+        "harmonic": "Együtt ez a harmonikus sor fele.",
+        "even": "Egyenlő lépcsőkben, ha a legalsó hasáb is annyival nyúlik túl az asztalon, mint mindegyik az alatta lévőn, az egész torony tömegközéppontja éri el először az élt: n hasáb n/(n + 1)-gyel nyúlik ki, soha egy teljes hosszal."
+      },
+      "symbols": {
+        "centre": "a k-adik rétegtől felfelé lévő hasábok tömegközéppontja",
+        "footing": "a k-adik réteg alátámasztásának végei",
+        "x": "a j-edik hasáb bal vége",
+        "n": "a hasábok száma",
+        "d": "a felülről k-adik hasáb túlnyúlása a következőn",
+        "k": "hely felülről",
+        "reach": "az egész torony kinyúlása",
+        "h": "harmonikus szám",
+        "even": "kinyúlás egyenlő lépcsőkben"
+      },
+      "sweet": {
+        "steps": "A trükk: nem alulról, hanem felülről építünk. A legfelső hasáb fél hosszal nyúlhat ki, a felső kettő együtt negyed hosszal a harmadik fölött, a felső három egyhatoddal: a lépcsők lefelé egyre kisebbek. Kilenc hasáb így 1,41 hosszal nyúlik ki, 20 cm-es hasáboknál 28 cm-rel; egyenlő lépcsőkben csak 0,9-del, kissé visszahúzott legalsó hasábbal 0,94-dal: soha egy teljes hosszal.",
+        "endless": "A harmonikus sornak nincs vége: elég hasábbal a torony olyan messzire nyúlik ki, amennyire csak akarjuk. De lassan, mint egy logaritmus. Ennyi hasáb kell:",
+        "reach_one": "{{count}} hosszhoz",
+        "reach_other": "{{count}} hosszhoz",
+        "knife": "Egy így épített torony borotvaélen áll: minden réteg pontosan az alátámasztása szélén fekszik. Egyetlen hasáb egy hajszállal kijjebb, és az egész torony átbillen az asztal élén. Egy valódi tornyot ezért kicsit rövidebbre építenek."
+      },
+      "chart": {
+        "hint": "Legfeljebb milyen messzire nyúlik ki egy torony a hasábok száma szerint: a legmesszebbre tolva és egyenlő lépcsőkben.",
+        "furthest": "a legmesszebb",
+        "even": "egyenlő lépcsőkben",
+        "reach": "Kinyúlás",
+        "lengths": "hasábhossz",
+        "blocks": "Hasábok"
+      },
+      "computed": {
+        "system": "Az oldal minden rétegnél ellenőrzi, hogy az attól felfelé lévő hasábok közös tömegközéppontja az alátámasztása fölött van-e; rétegenként egy hasábos toronyhoz ennél több nem kell. A legmesszebb nyúló tornyot felülről építjük, minden hasábot 1/(2k)-val kijjebb.",
+        "check": "Az oldal tesztjei pontos törtekkel számolják újra a kinyúlást, és vakon keresnek húszezer-húszezer véletlen három- és négyhasábos torony között: egyik sem nyúlik ki messzebb a harmonikusnál, amely megáll. A számítás az Ön böngészőjében fut, ugyanazokkal a képletekkel, mint az oldal számítómagja.",
+        "left_out": "Kimaradt: a rétegenként több hasábos tornyok, ahol némelyik ellensúlyként szolgál – azokkal még messzebb lehet jutni (Paterson és Zwick); a súrlódás, mert a hasábok itt sosem csúsznak meg, csak felborulnak; a fa engedése; a kéz remegése. A hasábok 20 cm hosszúak és 4 cm magasak."
+      },
+      "goal": "Cél: 1 hasábhossz"
+    },
+    "checks": {
+      "cases": {
+        "overhang": {
+          "nine": {
+            "title": "Kilenc hasáb, ameddig csak lehet",
+            "setting": "Kilenc 20 cm-es hasáb, „A legmesszebb” torony.",
+            "reads": "Felülről építve a k-adik hasáb 1/(2k) hosszal nyúlik túl a következőn; együtt ez ∑1/(2i) hossz, a harmonikus összeg fele.",
+            "why": "Az oldal legmesszebb nyúló tornyát ellenőrzi, és azt, hogy megáll: 28,2897 cm, 1,41448 hossz, több mint egy egész."
+          },
+          "knife_edge": {
+            "title": "Minden réteg a saját élén",
+            "setting": "A legmesszebb nyúló, kilenc hasábból álló torony.",
+            "reads": "A felső k hasáb tömegközéppontja pontosan az alatta lévő hasáb éle fölött van, mind a kilencé pontosan az asztal éle fölött.",
+            "why": "Azt ellenőrzi, hogy a legmesszebb nyúló torony egyszerre minden élen áll: egyetlen tömegközéppont sincs 10⁻¹² hossznál messzebb a saját élétől. Ezért a legkisebb kifelé irányuló lökéstől is felborul."
+          },
+          "even": {
+            "title": "Egyenlő lépcsőkben",
+            "setting": "Kilenc hasáb, „Egyenlő lépcsők”.",
+            "reads": "Egyenlő s lépcsők, a legalsó hasáb s-sel nyúlik túl az élen: az összes hasáb tömegközéppontja nem kerülhet túl az asztal élén. Ebből s = 1/(n + 1) következik, és a legfelső n/(n + 1) hosszal nyúlik ki.",
+            "why": "A legtöbbek által épített tornyot ellenőrzi, és azt, hogy megáll: 18 cm, egy hossz 9/10 része, soha nem egy egész.",
+            "step": "A forrás azt követeli, hogy az összes hasáb tömegközéppontja az asztal éle fölött legyen. A hasábok közepe i·s − ½ hossznál van; ezek átlaga, (n + 1)·s/2 − ½, s = 1/(n + 1)-nél pontosan az élre esik. A felső rétegek ekkor maguktól megállnak: tömegközéppontjuk az alattuk lévő élen belül van."
+          },
+          "four_lengths": {
+            "title": "Négy hossznyira",
+            "setting": "Annyi hasáb, hogy a legmesszebb nyúló torony négy hosszal nyúljon túl az élen; a szám „A trükk” résznél áll.",
+            "reads": "Az n hasábból álló, legmesszebb nyúló torony ∑1/(2i) hosszal nyúlik ki. Az összeg vég nélkül nő, de csak úgy, mint egy logaritmus.",
+            "why": "Azt a számot ellenőrzi, amelyet az oldal „A trükk” résznél megad: 1674 hasáb négy hosszhoz, itt pontos törtekkel számolva; 1673 nem egészen elég."
+          }
+        }
+      },
+      "symbols": {
+        "d_over": "milyen messzire nyúlik túl a legfelső hasáb az asztal élén",
+        "n_blocks": "a hasábok száma",
+        "l_block": "egy hasáb hossza",
+        "H_n": "harmonikus szám, 1 + 1/2 + … + 1/n",
+        "xbar_k": "a felső k hasáb tömegközéppontja",
+        "r_edge": "az alatta lévő hasáb éle; a legalsónál az asztal éle",
+        "s_step": "lépcső, hosszban mérve",
+        "N_blocks": "a szükséges hasábok száma"
+      }
+    }
+  }
+}

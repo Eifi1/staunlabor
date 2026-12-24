@@ -1,0 +1,197 @@
+{
+  "experiments": {
+    "tensegrity": {
+      "at": {
+        "prism": "Auf dem Tisch steht ein kleiner Turm: drei Holzstäbe, 17.8 cm lang, die sich nirgends berühren. Zwei Dreiecke aus Angelschnur verbinden ihre Enden, und drei weitere Schnüre führen vom Fuss jedes Stabs zum Kopf des nächsten.",
+        "turn": "Drehen Sie den oberen Teil, und er federt zurück; lassen Sie los, und er steht wie zuvor. Werden die drei Seitenschnüre einen Millimeter länger geknüpft, fallen dieselben Stäbe zu einem losen Durcheinander zusammen.",
+        "question": "Warum steht das obere Dreieck um 150° verdreht, und woher kommt die Steifigkeit, wenn nur Schnüre die Stäbe halten?"
+      },
+      "view_scene": "Das Prisma: drei Stäbe, zwei Dreiecke aus Endschnüren, drei Seitenschnüre",
+      "view_chart": "Das Drehmoment der Hand über der Verdrehung",
+      "view_trick": "Die Länge der Seitenschnur über der Verdrehung",
+      "view_modes": "Die 18 Eigenwerte der Steifigkeitsmatrix",
+      "scene": {
+        "hand": "Hand {{torque}} mN·m",
+        "twist": "Verdrehung {{deg}}°"
+      },
+      "chart": {
+        "axis_twist": "Verdrehung oben",
+        "axis_torque": "Drehmoment der Hand (mN·m)",
+        "caption": "Das Drehmoment, mit dem eine Hand das obere Dreieck bei jeder Verdrehung hält: null bei 150°, zu beiden Seiten dorthin zurück, umso steiler, je straffer die Schnüre. Grau hinterlegt: wo jede Schnur schlaff hängt. Die Skala reicht bis zu den Drehmomenten bei 135° und 165°; weiter weg verlässt die Kurve den Rahmen."
+      },
+      "trick": {
+        "tied": "geknüpft auf",
+        "axis_twist": "Verdrehung oben",
+        "axis_length": "Seitenschnur (mm)",
+        "caption": "Die Länge der Seitenschnur über der Verdrehung, die Stablänge fest, die Endschnüre gerade gespannt: am kürzesten bei 150°. Gestrichelt die Länge, auf die sie geknüpft ist; wo die Kurve darunter liegt, hängt die Schnur schlaff, und das obere Dreieck dreht sich frei."
+      },
+      "modes": {
+        "loose": "1 mm zu lang",
+        "fits": "passt genau",
+        "tight": "1 mm kürzer",
+        "axis": "Eigenwert (N/m)",
+        "caption": "Die 18 Eigenwerte der Steifigkeitsmatrix für Ihre Stäbe, die Seitenschnüre einen Millimeter zu lang, genau passend und einen Millimeter kürzer geknüpft; die Nullen links gezählt, der siebte, jener der Verdrehung, grösser gezeichnet. Erst der Zug hebt ihn von null ab."
+      },
+      "play": {
+        "title": "Drehen, spannen, loslassen",
+        "hint": "Ziehen Sie das obere Dreieck seitwärts oder verschieben Sie die Verdrehung, um es von Hand zu drehen; «Loslassen» lässt es von selbst zurückdrehen. Kürzer geknüpfte Seitenschnüre ziehen stärker; länger geknüpft, erschlafft das Prisma.",
+        "caption": "Das Prisma leicht von oben oder senkrecht von oben: Die Stäbe drücken (rot), die Schnüre ziehen (blau, je dicker, desto stärker), eine schlaffe Schnur hängt gestrichelt. Der grüne Bogen ist der Druck der Hand auf das obere Dreieck.",
+        "let_go": "Loslassen",
+        "view": "Ansicht",
+        "view_side": "Von der Seite",
+        "view_top": "Von oben",
+        "twist": "Verdrehung oben",
+        "twist_hint": "Gemessen entlang eines Stabs, von seinem Fuss zu seinem Kopf. Vom aufrechten Prisma aus gezählt, dessen Seitenschnüre senkrecht stehen, sind es 120° weniger.",
+        "tighten": "Seitenschnüre kürzer geknüpft",
+        "tighten_hint": "Als die Länge, die genau passt: mehr ist straffer, unter null lockerer. Die Endschnüre bleiben 76.2 mm.",
+        "strut": "Stablänge",
+        "strut_hint": "Burkhardts Modell hat 7 Zoll, 177.8 mm. Bei 111.9 mm werden die Seitenschnüre so lang wie die Endschnüre: neun gleiche Schnüre.",
+        "status": {
+          "rest": "Steht bei 150°: Die Seitenschnüre ziehen mit {{side}} N, die Stäbe drücken mit {{strut}} N.",
+          "fits": "Passt genau: Es steht bei 150°, doch ohne Zug in den Schnüren kostet eine kleine Drehung nichts, und es wackelt.",
+          "loose": "Locker: Von {{lo}}° bis {{hi}}° hängt jede Schnur schlaff, und das obere Dreieck dreht sich dort frei.",
+          "held": "Bei {{twist}}° gehalten: Die Hand braucht {{torque}} mN·m, das Prisma drückt zurück gegen 150°.",
+          "held_free": "Bei {{twist}}° gehalten: Jede Schnur hängt schlaff, die Hand spürt nichts.",
+          "touch": "Hier würden sich die Stäbe kreuzen: Ein echtes Prisma klemmt."
+        },
+        "twist_tile": "Verdrehung",
+        "height_tile": "Höhe",
+        "side_tile": "Seitenschnur zieht",
+        "end_tile": "Endschnur zieht",
+        "strut_tile": "Stab drückt",
+        "torque_tile": "Drehmoment der Hand",
+        "stiffness_tile": "Steifigkeit gegen Drehen",
+        "mode_tile": "Eigenwert der Verdrehung",
+        "mode_note": "{{n}} von 18 Eigenwerten null",
+        "gap_tile": "Abstand der Stäbe",
+        "free_tile": "Dreht frei, je Seite",
+        "free_note": "von {{lo}}° bis {{hi}}°"
+      },
+      "model": {
+        "intro": "Burkhardt beschreibt das Prisma auf einem Zylinder: die Ecken des unteren Dreiecks bei 0°, 120° und 240° auf einem Kreis mit Radius r, die des oberen um θ gedreht und h höher. Jeder Stab führt von einem Fuss zur gleichnamigen oberen Ecke, jede Seitenschnur von ihm zur nächsten oberen Ecke zurück.",
+        "chord": "Die Länge einer Sehne zwischen zwei Punkten auf einem Zylinder mit Radius r, aus ihrem Unterschied in Höhe und Winkel.",
+        "side_intro": "Bei fester Stablänge s gibt die Sehne des Stabs die Höhe, und die Seitenschnur, 120° zurück, folgt daraus:",
+        "side": "Die Seitenschnur bei der Verdrehung θ: am kürzesten, wo sin(θ − π/3) = 1 ist, bei θ = 150°.",
+        "side_numbers": "Burkhardts Stäbe von 7 Zoll und Endschnüre von 3 Zoll (r = 43.99 mm) ergeben 157.82 mm, 6.2135 Zoll. Auf diese Länge geknüpft, hält die Seitenschnur das Prisma bei 150°: Jede Drehung müsste sie dehnen.",
+        "force_intro": "Welche Kräfte es dort halten, schreiben Tibert und Pellegrino in Kraftdichten, der Kraft jedes Glieds geteilt durch seine Länge: An jeder Ecke heben sie sich auf.",
+        "balance": "An jeder Ecke ergeben die Kraftdichten mal die Richtungen der Glieder null; senkrecht teilen sich ein Stab und eine Seitenschnur die Höhe, also sind ihre Kraftdichten gleich und entgegengesetzt; quer verlangt ein stabiles Prisma q_l² = 3·q_b·q_t.",
+        "force_numbers": "Bei gleichen Dreiecken tragen die Seitenschnüre die √3-fache Kraftdichte der Endschnüre, die Stäbe −√3: der eine Eigenspannungszustand, den Aloui et al. angeben. Einen Millimeter kürzer geknüpft, ziehen die Seitenschnüre mit 3.41 N, die Endschnüre mit 0.95 N, und die Stäbe drücken mit 3.84 N: 21.6, 12.5 und −21.6 N/m.",
+        "stretch_intro": "Woher der Zug kommt: Die Seitenschnüre sind kürzer geknüpft, als sie genau passen; das Nylon dehnt sich, und das Prisma stellt sich auf den Radius ein, bei dem die Energie der Schnüre am kleinsten ist.",
+        "stretch": "Eine Schnur zieht proportional zu ihrer Dehnung, eine schlaffe gar nicht; das Prisma nimmt den Radius an, bei dem die Energie der Schnüre nicht mehr sinkt.",
+        "stretch_numbers": "Eine Nylonschnur von 0.5 mm (2.93 GPa) hat EA = 575 N. Die Schnüre dehnen sich um 0.6 %, der Radius wächst von 43.99 auf 44.07 mm, und das Prisma steht 156.1 mm hoch.",
+        "hand_intro": "Eine Hand, die das obere Dreieck dreht, spürt, wie schnell die Energie der Schnüre mit der Verdrehung steigt:",
+        "hand": "Das Drehmoment, gegen das die Hand hält: null bei 150° und zu beiden Seiten dorthin zurück; seine Steigung dort, die Steifigkeit gegen Drehen, wächst mit dem Zug T.",
+        "hand_numbers": "Auf 140° zurückgedreht, braucht die Hand 50.2 mN·m, und das obere Dreieck hebt sich um 1.2 mm; auf 160° weitergedreht, 50.2 mN·m in die andere Richtung, und es senkt sich um 0.9 mm. Bei 120° sind es 0.42 N·m, die Seitenschnüre ziehen mit 13.3 N. Die Steifigkeit beträgt 0.218 N·m pro Radiant, 3.8 mN·m pro Grad. Bei 165° laufen die Stäbe 1.6 mm aneinander vorbei.",
+        "loose": "Zu lang geknüpft, hängen über einen Bereich der Verdrehung alle Schnüre schlaff: einen Millimeter zu lang von 132.3° bis 167.7°, und das obere Dreieck schlackert 17.7° nach jeder Seite."
+      },
+      "computed": {
+        "system": "Das Prisma als ein System: sechs Ecken mit je drei Koordinaten, 18 Unbekannte, und zwölf Glieder. Seine Steifigkeit ist die Tangentensteifigkeitsmatrix nach Guest:",
+        "matrix": "Jedes Glied trägt seine Axialsteifigkeit, vermindert um seine Kraftdichte, entlang seiner Richtung bei und seine Kraftdichte in jeder Richtung (seine Spannungsmatrix). Die Eigenwerte λ der Matrix sind die Steifigkeiten des Prismas, ihre Eigenvektoren die Arten, wie es sich bewegt.",
+        "maxwell_intro": "Wie viele Eigenwerte null zu erwarten sind, sagt Maxwells Regel in Calladines Erweiterung (in Tiberts Dissertation):",
+        "maxwell": "Dreimal die Ecken, weniger die Glieder und die sechs Bewegungen als Ganzes, ergibt die Mechanismen weniger die Eigenspannungszustände. Für das Prisma null: ein Eigenspannungszustand, also ein Mechanismus: Das obere Dreieck dreht und senkt sich zugleich, ohne zunächst ein Glied zu dehnen.",
+        "solved": "Im Browser gerechnet: der Radius durch hundertfaches Halbieren von ∂E/∂r zwischen gerade gespannten Endschnüren und flach liegenden Stäben; wo das obere Dreieck zur Ruhe kommt, durch Halbieren nach dem Vorzeichen des Drehmoments; die 18 Eigenwerte mit Jacobis Rotationen, die Durchlauf um Durchlauf je einen Eintrag neben der Diagonale null setzen.",
+        "modes_numbers": "Burkhardts Prisma 1 mm kürzer geknüpft: sechs Eigenwerte null (das Prisma als Ganzes bewegt), jener der Verdrehung 73.4 N/m, die der Schnüre ab 5.08 kN/m, die der Stäbe 5.66 MN/m. Ohne Zug ist auch jener der Verdrehung null, sieben insgesamt; einen Millimeter zu lang, neun.",
+        "left_out": "Weggelassen: die Schwerkraft (ein paar Gramm gegen Newton an Zug); die Verkürzung der Stäbe selbst in der Form; Knoten und Ösen; die Form eines lockeren Prismas, die seine Schnüre nicht festlegen (die Seite zeichnet seine Dreiecke in der Länge ihrer Schnüre); Drehungen, welche die dreizählige Symmetrie brechen; wie schnell das obere Dreieck zurückfedert."
+      },
+      "sweet": {
+        "trick": "Burkhardts «Trick»: Bei fester Stablänge kommen sich die Enden jeder Seitenschnur beim Drehen erst näher, dann entfernen sie sich wieder. Auf die kürzeste Länge geknüpft, bei 150°, kann sich das obere Dreieck nicht drehen, ohne eine Schnur zu dehnen: So halten die Schnüre die Stäbe, wo sie sind.",
+        "numbers": "Um 150° ändert sich die Länge der Schnur kaum: Einen Millimeter zu lang, und das obere Dreieck dreht sich 17.7° nach jeder Seite. Darum muss sie kürzer geknüpft sein: Der Zug versteift die eine Bewegung, die die Längen allein nicht verhindern, mit 0.218 N·m pro Radiant bei 3.41 N."
+      },
+      "symbols": {
+        "l": "Länge einer Sehne",
+        "dz": "Höhenunterschied",
+        "r": "Radius des Kreises durch die Dreiecksecken",
+        "dtheta": "Winkelunterschied",
+        "t": "Länge einer Seitenschnur",
+        "s": "Länge eines Stabs",
+        "theta": "Verdrehung oben, entlang eines Stabs",
+        "q": "Kraftdichte, Kraft durch Länge (Zug positiv)",
+        "x": "Ort einer Ecke",
+        "qsl": "Kraftdichte eines Stabs und einer Seitenschnur",
+        "qbt": "Kraftdichte der unteren und der oberen Endschnüre",
+        "T": "Zug einer Schnur",
+        "EA": "Axialsteifigkeit der Schnur, Modul mal Querschnitt",
+        "l0": "ungedehnte Länge einer Schnur",
+        "E": "Energie der Schnüre",
+        "M": "Drehmoment der Hand",
+        "k": "Steifigkeit gegen Drehen bei 150°",
+        "K": "Steifigkeitsmatrix, 18 mal 18",
+        "a": "Richtung eines Glieds an seinen zwei Ecken",
+        "g": "Axialsteifigkeit eines Glieds, und diese vermindert um seine Kraftdichte",
+        "S": "Spannungsmatrix eines Glieds",
+        "lambda": "ein Eigenwert, eine Steifigkeit",
+        "v": "ein Eigenvektor, eine Art der Bewegung",
+        "j": "Ecken, 6",
+        "b": "Glieder, 12",
+        "m": "Mechanismen",
+        "ss": "Eigenspannungszustände"
+      }
+    },
+    "checks": {
+      "cases": {
+        "tensegrity": {
+          "burkhardt": {
+            "title": "Burkhardts Modell: die Seitenschnur 6.2135 Zoll",
+            "setting": "Stäbe 7 Zoll, Endschnüre 3 Zoll, die Seitenschnüre genau passend geknüpft.",
+            "reads": "Burkhardt: Minimiere s² + 2r² cos θ − 2r² cos(2π/3 − θ); die Lösung ist θ = 5π/6 = 150°. In seinem Versuch ist s = 7 und u = 3, also r² = 3 und t² = 49 − 6√3 = 38.6077: t = 6.2135 Zoll (158 mm). Auf dieses Minimum geknüpft, ist der Bau stabil: der «Trick».",
+            "why": "Prüft die Seitenschnur der Seite gegen die Zahl der Quelle: √(49 − 6√3) = 6.2135 Zoll = 157.82 mm. Dieselbe Formel von anderer Hand: exakt."
+          },
+          "twist": {
+            "title": "Bei 120° losgelassen, zurück bei 150°",
+            "setting": "Burkhardts Modell 1 mm kürzer geknüpft, das obere Dreieck bei 120° gehalten, dann losgelassen.",
+            "reads": "Burkhardt: θ = 5π/6 = 150°. Wikipedia: Die Dreiecke der Stabköpfe und der Stabfüsse sind um 5π/6 Radiant (150 Grad) gegeneinander verdreht. Tibert und Pellegrino: Von der senkrechten Seitenschnur aus gezählt, ist der Stab bei θ = π(1/2 − j/v) am längsten, 30° für v = 3, j = 1.",
+            "why": "Prüft, wo das Prisma der Seite zur Ruhe kommt: Es halbiert nach dem Drehmoment der Hand von 120° aus und landet bei 150.000°, wo die Seitenschnur am kürzesten ist. Die 30° der Übersicht vom aufrechten Prisma aus und die 120°, die ein Stab dort überspannt, ergeben dieselben 150°."
+          },
+          "equal": {
+            "title": "Neun gleiche Schnüre: Stäbe 1.468-mal so lang",
+            "setting": "Stäbe 1.468-mal die Endschnüre, 111.86 mm, die Seitenschnüre genau passend geknüpft.",
+            "reads": "Tibert und Pellegrino: ein dreieckiges Prisma mit neun Seilen der Länge 1; Pellegrinos Optimierung ergibt Stäbe von 1.468, gegenüber dem theoretischen √(1 + 2/√3) ≈ 1.4679; Motros dynamische Relaxation konvergierte gegen 1.468.",
+            "why": "Prüft die Geometrie der Seite gegen zwei numerische Formfindungen: Mit Stäben von 1.468 werden die Seitenschnüre der Seite 1.00016-mal so lang wie die Endschnüre, alle neun gleich. 1.468 ist in der letzten Stelle gerundet, was 7.3·10⁻⁴ erlaubt; die Abweichung von 1.6·10⁻⁴ ist diese Rundung."
+          },
+          "self_stress": {
+            "title": "Der Eigenspannungszustand: √3 zu 1",
+            "setting": "Burkhardts Modell 1 mm kürzer geknüpft, losgelassen.",
+            "reads": "Aloui et al.: Das Triplex hat einen Eigenspannungszustand, w₁[−√3, −√3, −√3, √3, √3, √3, 1, 1, 1, 1, 1, 1]: drei Stäbe, drei Seitenseile, sechs waagrechte Seile. Tibert und Pellegrino: Das senkrechte Gleichgewicht ergibt q_s = −q_l, und ein stabiles Prisma verlangt q_l² − 3q_b q_t = 0.",
+            "why": "Prüft die Kräfte, mit denen sich das Prisma der Seite einstellt: die Kraftdichte der Seitenschnüre durch jene der Endschnüre, 21.6/12.5 N/m = 1.7321 = √3. Die Rechnung setzt sie nie: Sie folgt aus der Dehnung der Schnüre und dem Radius kleinster Energie."
+          },
+          "no_prestress": {
+            "title": "Ohne Zug kostet die Verdrehung nichts",
+            "setting": "Burkhardts Modell, die Seitenschnüre genau passend geknüpft, losgelassen.",
+            "reads": "Tibert nach Calladine: 3j − b − c = m − s. Aloui et al.: Das Prisma hat einen Eigenspannungszustand. Tibert: Ohne Vorspannung hat das Tragwerk in dieser Richtung keine Steifigkeit. Guest: Für jeden Mechanismus liefert die Materialsteifigkeitsmatrix keine Steifigkeit.",
+            "why": "Mit 6 Ecken, 12 Gliedern und 6 Bewegungen als Ganzes ist m − s = 0: ein Eigenspannungszustand, also ein Mechanismus. Ohne Zug muss der siebte Eigenwert der Steifigkeitsmatrix null sein; jener der Seite ist 1.2·10⁻¹⁰ N/m, Rundung in einer Matrix, deren grösster 5.7 MN/m beträgt. Hergeleitet: Keine Quelle zählt die Eigenwerte des Prismas.",
+            "step": "Keine Quelle zählt die Eigenwerte des Prismas. Maxwells Regel in Calladines Erweiterung ergibt m − s = 18 − 12 − 6 = 0, Aloui et al. einen Eigenspannungszustand, also einen Mechanismus; entlang eines Mechanismus liefert Guests Materialteil nichts, und ohne Zug ist auch die Spannungsmatrix null: Der siebte Eigenwert ist null."
+          },
+          "prestress": {
+            "title": "1 mm kürzer geknüpft: die Verdrehung mit 73.42 N/m",
+            "setting": "Burkhardts Modell 1 mm kürzer geknüpft, losgelassen.",
+            "reads": "Guest: K = AĜAᵀ + S, ĝ = g − t̂; entlang eines Mechanismus liefert der Materialteil nichts, und die Kraft ist allein S·m; ist Q = DᵀSD positiv definit, hat jeder Mechanismus eine positive Steifigkeit. Tibert: Mit Vorspannung ist die Steifigkeit proportional zu ihr.",
+            "why": "Prüft den siebten Eigenwert gegen die Spannungsmatrix entlang des Mechanismus, von Hand: das obere Dreieck dreht sich, die Höhe folgt den Stäben, abzüglich Drehen und Heben des Ganzen; 3·3.41 N·√3·(44.07 mm)²/157.75 mm = 0.2181 N·m durch 2.971·10⁻³ m²: 73.42 N/m. Der Mechanismus mischt sich ein wenig mit der Dehnung der Schnüre: 1.7·10⁻⁵. Hergeleitet.",
+            "step": "Keine Quelle gibt den Eigenwert der Verdrehung des Prismas an. Entlang des Mechanismus m (das obere Dreieck dreht sich um einen Radiant, die Höhe folgt den Stäben) wirkt nur Guests Spannungsmatrix: mᵀSm ist der Zug der Schnüre mal die zweite Ableitung ihrer Längen, 3·T·√3·r²/t, die Steifigkeit gegen Drehen. Geteilt durch mᵀm, abzüglich Drehen und Heben des Ganzen, ist es der Eigenwert: (3√3·T·r²/t)/((3/2)(r² + (dh/dθ)²))."
+          }
+        }
+      },
+      "symbols": {
+        "tensegrity_t": "Länge der Seitenschnur",
+        "tensegrity_s": "Länge eines Stabs",
+        "tensegrity_r": "Radius des Kreises durch die Dreiecksecken",
+        "tensegrity_u": "Länge einer Endschnur",
+        "tensegrity_theta": "Verdrehung oben, entlang eines Stabs",
+        "tensegrity_v": "Ecken jedes Endvielecks, 3",
+        "tensegrity_jj": "um wie viele Ecken die Enden eines Stabs versetzt sind, 1",
+        "tensegrity_ql": "Kraftdichte der Seitenschnüre",
+        "tensegrity_qb": "Kraftdichte der unteren Endschnüre",
+        "tensegrity_qt": "Kraftdichte der oberen Endschnüre",
+        "tensegrity_qs": "Kraftdichte der Stäbe",
+        "tensegrity_j": "Ecken, 6",
+        "tensegrity_b": "Glieder, 12",
+        "tensegrity_m": "Mechanismen",
+        "tensegrity_ss": "Eigenspannungszustände",
+        "tensegrity_lambda7": "siebter Eigenwert der Steifigkeitsmatrix",
+        "tensegrity_T": "Zug der Seitenschnüre",
+        "tensegrity_h": "Höhe des Prismas",
+        "tensegrity_mvec": "der Mechanismus: die Bewegung der Ecken je Radiant Drehung",
+        "tensegrity_S": "Spannungsmatrix"
+      }
+    }
+  }
+}

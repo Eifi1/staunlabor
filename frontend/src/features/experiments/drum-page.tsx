@@ -9,6 +9,7 @@ import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
 import { DrumComputed, DrumModel, DrumTrick } from "./drum-sections";
 import { LadderView, MeshView, TopView, type Picture } from "./drum-views";
+import { CHECKS } from "./checks/drum";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
@@ -120,6 +121,7 @@ export function DrumPage() {
   return (
     <ExhibitFrame
       exhibit="drum"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.drum.at.membrane")}</p>

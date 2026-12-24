@@ -1,0 +1,108 @@
+{
+  "experiments": {
+    "well": {
+      "at": {
+        "funnel": "A wide funnel, almost flat at the edge and ever steeper towards the middle. A ball pushed off at the rim circles the hole in the middle for a long time.",
+        "faster": "With every lap it circles lower and faster, at last in a whirl, until it drops in."
+      },
+      "view_top": "The funnel from above: contour lines every 2 cm, the hole, the ball and its track",
+      "view_side": "The funnel cut through from the side, with the ball at its height",
+      "play": {
+        "title": "Push off and let it circle",
+        "hint": "“Circle” pushes the ball off exactly as fast as keeps it on a circle without friction. With friction it sinks lap by lap; the chart holds every lap against Kepler.",
+        "launch": "Push off",
+        "circle": "Circle",
+        "push": "Speed of the push",
+        "aim": "Direction",
+        "aim_hint": "Against the rim's direction, positive towards the hole.",
+        "resistance": "Rolling resistance",
+        "resistance_hint": "The share of the wall's push that brakes the ball. 0 means: no friction.",
+        "laps": "Laps",
+        "last_lap": "Last lap",
+        "distance": "Distance from the middle",
+        "speed_now": "Speed",
+        "dropped": "Dropped into the hole after {{t}} s and {{laps}} laps.",
+        "out": "Rolled out over the rim: pushed too fast, or too steeply outward."
+      },
+      "chart": {
+        "lap": "The ball's lap",
+        "kepler": "Circle by Kepler",
+        "period": "Lap time",
+        "radius": "The lap's mean distance",
+        "caption": "Every lap of the ball beside the lap time of a circle at that distance"
+      },
+      "model": {
+        "intro": "The ball rolls on the funnel's wall. As for a planet, what counts is how hard it is pulled towards the middle – here, by the wall's slope.",
+        "wall": "The funnel's wall: the nearer the middle, the deeper, and its slope falls off outward as 1/r².",
+        "circle": "On a circle the slope supplies the pull to the middle – as 1/r², like the Sun's gravity. The 5/7 comes from rolling: part of every push sets the ball spinning.",
+        "kepler": "Kepler's third law follows: the square of the lap time grows as the cube of the distance.",
+        "resistance": "Rolling resistance brakes the ball with a small part of the force with which the wall pushes on it."
+      },
+      "symbols": {
+        "z": "the wall's height, measured from the height it nears far outward",
+        "r": "the distance from the middle",
+        "k": "the funnel's shape",
+        "v": "the ball's speed",
+        "g": "the acceleration of gravity",
+        "t": "the lap time",
+        "f": "the braking force",
+        "c": "the rolling resistance",
+        "n": "the force with which the wall pushes on the ball"
+      },
+      "sweet": {
+        "kepler": "The lower, the faster – like Mercury against Neptune. At the start, twelve times as far from the middle as the hole's edge, a lap takes 5.1 s; at the hole only 0.12 s, 42 times less. That is Kepler's third law, and the funnel keeps it because its slope falls off outward as the Sun's gravity does: every lap of the ball meets the lap time of its circle to 3 %.",
+        "faster": "Friction brakes the ball – and yet it gets faster. It loses energy, sinks to a lower circle, and there the circle's speed is higher. From the circle at the start it drops in after 46 s and 75 laps, 42 of them in the last 10 seconds, at last more than three times as fast as at the start. A satellite braked by thin air also sinks and speeds up.",
+        "rosette": "Here the likeness ends. Without friction and not pushed exactly on a circle – at 0.30 m/s instead of 0.44 m/s – the path does not close into an ellipse as a planet's does: its point nearest the middle moves on by 40° every lap. The steep wall and its curvature have their say."
+      },
+      "computed": {
+        "system": "The ball rolls without slipping; its spin counts as 2/5 more inertia, so every push along the wall moves it at 5/7. The equations of motion on the surface, in distance and angle, are solved by Runge–Kutta in steps of a millisecond. Rolling resistance acts against the wall's whole push, including the part that holds the ball on its curved path. The test checks energy and angular momentum without friction, the circle, and the time to the hole against an independent count from the circles' energy.",
+        "left_out": "Left out: the ball's spin about the wall's normal, its size beside the wall's curvature, air. A coin, which rolls on its edge and leans, is another problem."
+      }
+    },
+    "checks": {
+      "cases": {
+        "well": {
+          "kepler_period": {
+            "title": "Kepler’s third law in the funnel",
+            "setting": "No rolling resistance, pushed at 36 cm at the circle’s speed, 0.4411 m/s (“Circle”); timing the first lap.",
+            "reads": "On the circle the wall’s slope holds the ball towards the middle with (5/7)·g·k/r²: an inverse square like a star’s gravity. So Kepler’s T² = 4π²r³/(GM) holds, with (5/7)·g·k in place of GM.",
+            "why": "Checks the motion towards the middle and the rolling ball’s share of 5/7: 5.127873 s for the lap. Sliding, without the 5/7, it would be quicker.",
+            "step": "The first source gives Kepler’s law for a pull of GM/r² per kilogram. The second gives that a solid ball rolling on a slope feels only g·sin α/(1 + 2/5), 5/7 of sliding, with the solid ball’s moment of inertia 2/5·m·r² from the third. On the circle that share holds the ball: (v²/r)·cos α = (5/7)·g·sin α, and with tan α = k/r² that is v²/r = (5/7)·g·k/r²."
+          },
+          "equal_areas": {
+            "title": "Equal areas in equal times",
+            "setting": "No rolling resistance, pushed at 36 cm along the rim at 0.30 m/s, slower than the circle; read after 20 s.",
+            "reads": "The wall pushes in the plane through the axis, gravity pulls straight down: nothing turns the ball about the axis. So r²·φ̇ stays the same, twice the area the line to the middle sweeps in a second.",
+            "why": "Checks the equation for going round, on a rosette that reaches far in and out again: after 20 s it is 0.108 m²/s, to 10⁻¹⁰, as at the push, 0.36 m times 0.30 m/s.",
+            "step": "The source derives Kepler’s second law from the angular momentum being kept. Here it is the angular momentum about the axis, with the rolling ball’s spin (7/5)·r²·φ̇ per kilogram; the factor 7/5 is fixed, so r²·φ̇ stays."
+          },
+          "energy": {
+            "title": "The energy is kept",
+            "setting": "As above: no rolling resistance, pushed at 36 cm at 0.30 m/s; after 20 s, 20,000 steps.",
+            "reads": "Without losses the sum of motion, spin and height stays the same; the solid ball’s spin carries 2/5 of what the motion carries.",
+            "why": "Checks the time loop over a rosette that turns a little further every lap: −0.209407 J/kg at the push and after 20 s, the same to 10⁻¹⁰."
+          },
+          "brake": {
+            "title": "What the rolling resistance costs",
+            "setting": "Rolling resistance 0.002 as on the page, pushed at 36 cm on the circle; read over the first step.",
+            "reads": "The rolling resistance brakes with C·N against the motion; that costs C·N·v a second. N, the wall’s push, is the weight’s share across the wall and what holds the ball on its circle.",
+            "why": "Checks the brake and the wall’s push it comes from: 8.6625 mW per kilogram. Within the first millisecond the ball already slows a little and the brake with it, and below 1 mm/s the page fades the resistance out: together a deviation of 2 · 10⁻⁵.",
+            "step": "The first source gives the rolling resistance C·N. The second works the banked curve: N·sin θ = mv²/r and N·cos θ = mg. Added up across the wall they give N = mg·cos α + (mv²/r)·sin α; the grip of the rolling ball lies in the wall and adds nothing across it."
+          }
+        }
+      },
+      "symbols": {
+        "T_lap": "time for one lap",
+        "r_well": "distance of the ball from the middle",
+        "GM": "strength of a star’s pull: the gravitational constant times its mass",
+        "k_funnel": "shape of the funnel: the wall lies at z = −k/r",
+        "phidot": "angular velocity about the middle",
+        "r0_well": "distance at the push",
+        "v0_push": "speed of the push",
+        "P_loss": "loss per second",
+        "C_rr": "rolling resistance: the share of the wall’s push that brakes",
+        "alpha_wall": "slope of the wall"
+      }
+    }
+  }
+}

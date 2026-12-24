@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "twoways": {
+      "at": {
+        "mirrors": "Egy fényrészecske, egy foton, féligáteresztő tükörre érkezik. Mögötte két út van: egyenesen tovább vagy fölfelé. Két közönséges tükör a két utat egy második féligáteresztő tükörnél újra egyesíti.",
+        "exits": "Mögötte két kijárat van, mindegyiknél egy érzékelő. Ha mindkét út szabad és pontosan egyforma hosszú, mindig az 1. kijáratnál kattan. A 2. kijárat sötét marad, pedig a fotonok egyesével járnak.",
+        "you": "Tegyen valamit az egyik útba: most a sötét kijáratnál is kattan. Vagy válassza a letakart dobozt. Ki tudja deríteni, van-e benne valami, anélkül hogy foton találná el?"
+      },
+      "view_scene": "Két út két féligáteresztő tükör között, két kijárattal, érzékelőikkel és a kattanások számával",
+      "view_chart": "A 2. kijárat fotonjainak aránya a 2. út késése szerint: ha mindkettő szabad, hullámzik, ha az egyik el van zárva, állandó",
+      "view_trick": "Nyilak arról, amit a két út az egyes kijáratokhoz visz: a sötétnél kioltják egymást, amíg az egyik út el nincs zárva",
+      "scene": {
+        "source": "Egyes fotonok",
+        "way_one": "1. út",
+        "way_two": "2. út",
+        "exit_one": "1. kijárat",
+        "exit_two": "2. kijárat",
+        "hit": "Eltalálva:"
+      },
+      "chart": {
+        "free": "mindkét út szabad",
+        "blocked": "a 2. út elzárva",
+        "axis": "A 2. út késése",
+        "caption": "Hány foton ér a 2. kijárathoz aszerint, mennyit késik a 2. út. 360° egy teljes fényhullám. Szaggatva: az Ön beállítása."
+      },
+      "trick": {
+        "free": "mindkettő szabad",
+        "blocked": "a 2. út elzárva",
+        "caption": "Felül az 1. út nyila, alatta annak hegyétől a 2. úté. Ami megmarad, annak négyzete a fotonok aránya az adott kijáratnál."
+      },
+      "play": {
+        "title": "Tegyen valamit az útba",
+        "hint": "Küldjön fotonokat, egyet vagy sokat. Aztán zárja el az egyik utat, vagy vizsgálja meg a letakart dobozt.",
+        "send_one": "{{photons}} foton küldése",
+        "send_many": "{{photons}} foton elküldése",
+        "caption": "A szaggatott ferde vonalak féligáteresztő tükrök, a vastagok közönségesek. A két úton lévő foltok a számítás két lehetősége, nem két foton. Minden alkalommal legfeljebb egy helyen kattan.",
+        "place": "Mi áll az útban?",
+        "places": {
+          "none": "semmi",
+          "two": "valami a 2. úton",
+          "one": "valami az 1. úton",
+          "box": "letakart doboz"
+        },
+        "open": "A doboz felfedése",
+        "through": "Az első tükör átenged",
+        "through_hint": "A valószínűség ekkora része jut az 1. útra. A második tükör ennek párja, és ugyanennyit ver vissza; így marad sötét a 2. kijárat.",
+        "phase": "A 2. út késése",
+        "phase_hint": "360° egy teljes fényhullám. Féligáteresztő tükrökkel 180°-nál a kijáratok szerepet cserélnek; 60°-nál annyi jut a 2. kijárathoz, mint ha az egyik út el volna zárva.",
+        "theory": "Az elmélet szerint",
+        "theory_box": "Az elmélet szerint, ha van valami a dobozban",
+        "exit_one": "Az 1. kijáratnál",
+        "exit_two": "A 2. kijáratnál",
+        "hit": "Eltalálja, ami az útban van",
+        "found": "Találat nélkül megtalálva",
+        "photons": "Ennyi foton kell átlagosan a döntésig",
+        "status": {
+          "none": "Még egy foton sem érkezett meg.",
+          "all_one": "Elküldve: {{sent}}, mind az 1. kijáratnál. A 2. kijárat sötét marad.",
+          "free": "Elküldve: {{sent}}. 1. kijárat: {{one}}, 2. kijárat: {{two}}. Az utak már nem egyforma hosszúak, ezért a 2. kijárat már nem sötét.",
+          "bright": "Elküldve: {{sent}}. Eltalálva: {{hit}}, 1. kijárat: {{one}}, 2. kijárat: {{two}}. Ekkora késésnél akadály nélkül is jutna foton a 2. kijárathoz. Az ottani kattanás itt semmit sem bizonyít.",
+          "blocked": "Elküldve: {{sent}}. Eltalálva: {{hit}}, 1. kijárat: {{one}}. A 2. kijáratnál még nem kattant.",
+          "found": "Elküldve: {{sent}}. Eltalálva: {{hit}}, 1. kijárat: {{one}}, 2. kijárat: {{two}}. A 2. kijárat minden kattanása azt mondja: valami áll az útban, és ez a foton nem találta el.",
+          "box_none": "A 2. úton egy doboz áll. Talán üres, talán van benne valami.",
+          "box_open": "Elküldve: {{sent}}, mind az 1. kijáratnál. Üres doboznál ez mindig így van; ha van benne valami, {{odds}} esetből egyszer.",
+          "box_found": "Elküldve: {{sent}}. Kattanás a 2. kijáratnál: van valami a dobozban, és egyetlen foton sem találta el!",
+          "box_hit": "Elküldve: {{sent}}. Ezúttal egyik kijáratnál sem kattan: van valami a dobozban, és az utolsó foton eltalálta.",
+          "box_empty": "Felfedve, elküldött fotonok: {{sent}}. A doboz üres.",
+          "box_full": "Felfedve, elküldött fotonok: {{sent}}. Van valami a dobozban. A fotonok nem árulták el."
+        }
+      },
+      "model": {
+        "intro": "A számításban minden úthoz egy szám tartozik, az amplitúdó. Nyílnak képzelhető el, hosszal és iránnyal. Minden kijáratnál egymás végéhez illesztjük a két út nyilát. Az így kapott hossz négyzete annak a valószínűsége, hogy ott kattan.",
+        "amplitudes": "Amit a két út az 1. és a 2. kijárathoz visz. Az első tükör a T részt engedi át és R-t veri vissza, a második fordítva. Minden visszaverődés negyed fordulattal fordítja el a nyilat. Ezért egyforma hosszú utaknál a nyilak az 1. kijáratnál egy irányba, a 2.-nál egymással szembe mutatnak. A két út közös elfordulását elhagytuk.",
+        "free": "Mindkét út szabad. Ha egyforma hosszúak, φ = 0, a 2. kijáratnál sosem kattan, bármilyenek is a tükrök. Ha a tükrök pontosan a felét engedik át, 180°-nál minden foton oda érkezik.",
+        "wave": "180° fél fényhullám. 500 nm hullámhosszú zöld fénynél ez egy négyezred milliméter. A két út ilyen kicsi eltérése is számít.",
+        "blocked": "Ha valami áll a 2. úton, annak nyila kiesik. Féligáteresztő tükrökkel 100 fotonból 50 eltalálja, és 25-25 jut a két kijárathoz. Az utak hossza ekkor már nem számít.",
+        "again": "Ha az 1. kijáratnál kattan, még semmit sem tudunk; ekkor jön a következő foton. Vagy kattan egyszer a 2. kijáratnál, vagy az akadályt találja el egy foton.",
+        "found": "Ilyen gyakran nyer a 2. kijárat, ha valami áll a 2. úton, és az utak egyforma hosszúak. Féligáteresztő tükrökkel ez egyharmad. Ha az első tükör 95%-ot enged át, 100 esetből 49, ehhez viszont átlagosan 10 foton kell. A felét ezzel az elrendezéssel sosem érjük el.",
+        "history": "Az elrendezés Ludwig Zehnder és Ludwig Mach nevét viseli, akik 1891-ben és 1892-ben írták le. 1986-ban Philippe Grangier, Gérard Roger és Alain Aspect egyes fotonokat küldött át rajta, és azt látta, hogy a két kijárat felváltva világos és sötét.",
+        "later": "1993-ban Avshalom Elitzur és Lev Vaidman javasolta, hogy így keressünk meg valamit. Példájuk egy képzelt bomba volt, amelyet egyetlen foton is felrobbant. A kísérletet azóta egyes fotonokkal elvégezték, bomba nélkül. Egy másik eljárással, amely minden alkalommal csak gyengén kérdez, Paul Kwiat csoportja 1999-ben túljutott a felén, egészen 73%-ig."
+      },
+      "computed": {
+        "draws": "Időlépésekre nincs szükség. Minden fotonhoz egy véletlen szám kell; ez dönti el a három valószínűség szerint, hol végzi. Egy további azt, hogy van-e valami a dobozban. A véletlengenerátor kezdőszámmal indul (Mulberry32), ezért minden foton külön is kiszámolható. Az első kezdőszámot úgy választottuk, hogy elzárt 2. útnál az első 100 fotonból pontosan 50, 25 és 25 legyen; más százasok szórnak.",
+        "rounds": "Ennyire valószínű, hogy n egymást követő foton mind az 1. kijáratnál kattan, pedig valami áll a 2. úton, és átlagosan ennyi foton kell a döntésig. Mindkettő egyforma hosszú utakra igaz. Féligáteresztő tükrökkel öt foton után 1024 esetből egyben marad nyitott a kérdés, és átlagosan 4/3 foton kell.",
+        "spots": "A rajz foltjai csak szemléltetésül mozognak. A számítás ismeri annak a három helynek a valószínűségét, ahol egy foton végezheti, de köztük semmilyen pályát.",
+        "left_out": "Itt minden foton megérkezik, és minden érzékelő meghallja. A sötét kijárat teljesen sötét, az akadály pedig mindent elnyel, ami eltalálja. A valódi készülékek nem ilyen jók. 1986-ban a világos és a sötét közti kontraszt 98% fölött volt. Pontosan 98%-nál 100 fotonból egy még a sötét kijárathoz jutna, és egyetlen kattanás már nem bizonyítana egészen ennyit."
+      },
+      "sweet": {
+        "trick": "Itt több út kevesebbet hoz. A sötét kijáratnál két lehetőség oltja ki egymást, ½ az 1. útról és −½ a 2.-ról. Aki elzárja a 2. utat, az egyiket elveszi, a másik megmarad: ½ négyzete ¼. Most minden negyedik foton ott kattan, ahová máskülönben egy sem érkezik.",
+        "found": "Így meg lehet találni valamit anélkül, hogy foton találná el, csak nem biztosan. Ha a 2. kijáratnál kattan, valami áll az útban. Csak egy foton volt úton, és az a kijárathoz érkezett. 100 fotonból átlagosan 25-nek sikerül. További 25 az 1. kijáratnál kattan és nem árul el semmit, 50 pedig mégis eltalálja.",
+        "laser": "Sok fénnyel egyszerre nem volna ebben semmi rejtélyes. A fele az akadályt találná el, és ugyanakkor egynegyede a 2. kijárathoz jutna. Egyetlen foton azonban csak egy helyen kattan. Ettől lesz a kattanás találat nélküli felfedezés.",
+        "touch": "Az „érintés nélkül” itt azt jelenti: egyetlen foton sem nyelődött el vagy térült el. Nem azt, hogy a fénynek és az akadálynak semmi köze egymáshoz. Kwiat és kollégái hangsúlyozzák, hogy az akadálynak képesnek kell lennie megállítani a fotont, különben nem volna mit megtalálni.",
+        "argued": "Amit mérnek, azok a kattanások, és az elmélet helyesen jósolja meg a gyakoriságukat. Vitatott, hogy a tükrök között mi történik. Egyesek szerint mérés nélkül nincs értelme az út után kérdezni. De Broglie és Bohm szerint minden részecske az egyik úton megy, és egy hullám vezeti, amely mindkettőn halad. A sokvilág-értelmezésben az akadályt is eltalálja, csak a világ egy másik ágában. A kattanások számára mind ugyanazt jósolják.",
+        "more": "Rokon kísérletek:"
+      },
+      "symbols": {
+        "A1": "amplitúdó az 1. kijáratnál",
+        "A2": "amplitúdó a 2. kijáratnál",
+        "T": "az első tükör által átengedett rész",
+        "R": "az általa visszavert rész, 1 − T",
+        "phi": "a 2. út késése; 360° egy fényhullám",
+        "i": "képzetes egység: a nyíl negyed fordulata",
+        "P1": "az 1. kijárat valószínűsége",
+        "P2": "a 2. kijárat valószínűsége",
+        "PH": "az akadály eltalálásának valószínűsége",
+        "G": "a találat nélküli megtalálás valószínűsége",
+        "W": "annak valószínűsége, hogy mind az n az 1. kijáratnál kattan",
+        "n": "a fotonok száma",
+        "m": "a döntésig szükséges fotonok átlagos száma"
+      }
+    },
+    "checks": {
+      "cases": {
+        "twoways": {
+          "dark": {
+            "title": "Mindkét út szabad: a 2. kijárat sötét marad",
+            "setting": "Féligáteresztő tükrök, egyforma utak, semmi az útban.",
+            "reads": "A tükrök beállíthatók úgy, hogy az egyik érzékelőhöz egy részecske se jusson, a másikhoz pedig mind.",
+            "why": "A kioltást 40 000 sorsolt fotonon ellenőrzi. Mind az 1. kijáratnál kattan, egy sem a 2.-nál."
+          },
+          "quarter": {
+            "title": "A 2. út elzárva: egynegyed a 2. kijáratnál",
+            "setting": "Féligáteresztő tükrök, egyforma utak, valami a 2. úton.",
+            "reads": "1/4 valószínűséggel kattan a sötét érzékelő. Ekkor tudjuk, hogy valami áll az útban, anélkül hogy „hozzáértünk” volna.",
+            "why": "A fotonokat egyenként ellenőrzi. 40 000 sorsoltból 24,8% kattan a 2. kijáratnál, a véletlen határain belül egynegyed."
+          },
+          "third": {
+            "title": "Küldés a döntésig: egyharmad megtalálva",
+            "setting": "Féligáteresztő tükrök, egyforma utak, valami az 1. úton.",
+            "reads": "Ha az 1. kijárat minden kattanása után újabb fotont küldünk, az összes 1/4ⁿ összege adja az esélyt, hogy találat nélkül meglegyen az akadály: 1/3.",
+            "why": "Az oldal zárt képletét ellenőrzi a kézzel vett összeggel: 1/4 + 1/16 + 1/64 + … = 1/3."
+          },
+          "almost": {
+            "title": "95% átengedve: 95 felfedezés 100 találatra",
+            "setting": "Az első tükör 95%-ot enged át, valami a 2. úton.",
+            "reads": "A 2. kijárat kattanásai úgy aránylanak a találatokhoz, mint az első tükör által átengedett rész az egyhez. Ha ez majdnem egy, körülbelül a fele találat nélkül megvan.",
+            "why": "Az egyenlőtlen tükröket ellenőrzi. Kézzel: 0,95 · 0,05 a 2. kijáratnál, 0,05 találat, tehát 0,95."
+          },
+          "turn": {
+            "title": "A 2. út 60°-kal késik: szintén egynegyed",
+            "setting": "Féligáteresztő tükrök, semmi az útban, a 2. út 60°-kal késik.",
+            "reads": "A két kijárat valószínűsége a fél késés cos²-e és sin²-e.",
+            "why": "Az átmenetet ellenőrzi sötétből világosba. Kézzel: sin² 30° = 0,25. Ezért a 2. kijárat kattanása csak akkor bizonyít valamit, ha az utak pontosan egyforma hosszúak."
+          },
+          "photons": {
+            "title": "Átlagosan 4/3 foton a döntésig",
+            "setting": "Féligáteresztő tükrök, egyforma utak, valami a 2. úton.",
+            "reads": "Minden foton 1/4 + 1/2 = 3/4 valószínűséggel dönt; 1/4-del nyitva marad, és a következőnek ugyanazok az esélyei.",
+            "why": "A fotonok átlagos számát ellenőrzi, kézzel sorként: 1 · 3/4 + 2 · 3/16 + 3 · 3/64 + … = 4/3.",
+            "step": "Az n-edik foton akkor dönt, ha az előtte lévő n − 1 semmit sem árult el, (1/4)ⁿ⁻¹, és ő maga dönt, 3/4. Az n-nel súlyozott összeg adja az átlagot."
+          }
+        }
+      },
+      "symbols": {
+        "twoways_T": "az első tükör által átengedett rész",
+        "twoways_R": "az általa visszavert rész, 1 − T",
+        "twoways_phi": "a 2. út késése; 360° egy fényhullám",
+        "twoways_P1": "az 1. kijárat valószínűsége",
+        "twoways_P2": "a 2. kijárat valószínűsége",
+        "twoways_PH": "az akadály eltalálásának valószínűsége",
+        "twoways_G": "a találat nélküli megtalálás valószínűsége",
+        "twoways_n": "a fotonok száma",
+        "twoways_m": "a döntésig szükséges fotonok átlagos száma"
+      }
+    }
+  }
+}

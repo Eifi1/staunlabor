@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "grover": {
+      "at": {
+        "boxes": "Muchas cajas iguales, una está llena y ningún orden revela cuál. Quien las abre una tras otra necesita de media la mitad de intentos que cajas hay. Con un millón de cajas es medio millón.",
+        "machine": "Un ordenador cuántico puede preguntar por todas las cajas a la vez. Pero al final solo se puede leer una, y al principio saldría a ciegas. En 1996 Lov Grover halló un modo de destacar antes la caja llena: invertir, reflejar, repetir.",
+        "you": "Aquí recorre usted mismo las rondas, con entre 4 y algo más de un millón de cajas. ¿Cuándo mide? Demasiado pronto es malo; demasiado tarde, también."
+      },
+      "view_scene": "Una barra hacia arriba o abajo por caja, la media como línea a trazos y debajo las cajas",
+      "view_chart": "Probabilidad de una caja llena según las rondas: sube, baja y vuelve a subir; a mano crece despacio",
+      "view_turn": "Una flecha que cada ronda gira el mismo ángulo: casi vertical tras 6 rondas, casi tumbada tras 12",
+      "scene": {
+        "mean": "media",
+        "chance": "Probabilidad",
+        "opened": "Medido:",
+        "full": "¡llena!",
+        "empty": "vacía",
+        "drawn": "Dibujadas: {{drawn}} de {{boxes}} cajas"
+      },
+      "chart": {
+        "quantum": "con las rondas de Grover",
+        "by_hand": "a mano, las mismas preguntas",
+        "axis": "Rondas",
+        "caption": "La probabilidad de que una medición tras tantas rondas dé con una caja llena. A mano significa: abrir otras tantas cajas y, si todas estaban vacías, señalar una más a ciegas."
+      },
+      "turn": {
+        "full": "caja llena",
+        "empty": "todas las vacías juntas",
+        "caption": "64 cajas, una llena. El número junto a cada flecha dice tras cuántas rondas está así."
+      },
+      "play": {
+        "title": "Buscar ronda a ronda",
+        "hint": "Cada ronda consta de invertir y reflejar. Mida cuando quiera; después todo empieza de nuevo.",
+        "flip": "Invertir",
+        "mirror": "Reflejar",
+        "measure": "Medir",
+        "to_best": "A la mejor ronda",
+        "caption": "Una barra por caja: su amplitud. Su cuadrado es la probabilidad de que una medición dé esa caja. Invertir da la vuelta a las barras de las cajas llenas; reflejar las refleja todas en la línea a trazos. Solo usted ve dónde está la caja llena.",
+        "qubits": "Cúbits",
+        "qubits_hint": "Cada cúbit más duplica el número de cajas. Ahora: {{boxes}}.",
+        "hits": "Cajas llenas",
+        "hits_hint": "Si hay varias llenas, el mejor momento llega antes. Hay que saber, pues, cuántas son.",
+        "box": "La caja llena es la número",
+        "box_hint": "Esconda el contenido en otro sitio: el método necesita las mismas rondas. Las demás cajas llenas están a distancias iguales.",
+        "boxes": "Cajas",
+        "asked": "Preguntas hasta ahora",
+        "chance": "Probabilidad si mide ahora",
+        "classical": "Probabilidad a mano, mismas preguntas",
+        "best": "Mejor ronda",
+        "best_chance": "Probabilidad entonces",
+        "classical_mean": "Cajas a mano, de media",
+        "status": {
+          "start": "Todas las barras son iguales. Medir ahora es sacar a ciegas: probabilidad {{chance}} %.",
+          "flipped": "Ronda {{under_way}}, invertida. Eso aún no cambia las probabilidades: {{chance}} %. Ahora, reflejar.",
+          "climb": "Rondas hasta ahora: {{rounds}}. Probabilidad: {{chance}} %. Aún sube.",
+          "best": "Rondas hasta ahora: {{rounds}}. Probabilidad: {{chance}} %. Es el primer máximo: ¡mida ahora!",
+          "past": "Rondas hasta ahora: {{rounds}}. Probabilidad: {{chance}} %. En la ronda {{best}} era del {{top}} %, con menos preguntas.",
+          "spoiled": "Rondas hasta ahora: {{rounds}}. Probabilidad: solo {{chance}} %. Se buscó demasiado: en la ronda {{best}} era del {{top}} %.",
+          "again": "Rondas hasta ahora: {{rounds}}. Probabilidad: {{chance}} %. Vuelve a ser al menos tan alta como en la ronda {{best}}, pero ha costado más preguntas.",
+          "useless": "Rondas hasta ahora: {{rounds}}. Probabilidad: {{chance}} %. Cajas llenas: {{hits}} de {{boxes}}. Con tantas, ninguna ronda ayuda: sacar a ciegas es insuperable.",
+          "fast": "Ronda tras ronda; hasta el primer máximo son {{best}} …",
+          "found": "Preguntas hechas: {{under_way}}. La medición da la caja {{box}}, ¡y está llena! La probabilidad era del {{chance}} %.",
+          "missed": "Preguntas hechas: {{under_way}}. La medición da la caja {{box}}, y está vacía. La probabilidad de una llena era del {{chance}} %. Las demás barras han desaparecido; se empieza de nuevo."
+        }
+      },
+      "sweet": {
+        "answer": "Un ordenador cuántico no es más rápido en todo, sino en ciertas tareas para las que alguien ha hallado un cálculo adecuado. Una de ellas es buscar sin ningún orden: el número de cajas se convierte más o menos en su raíz. Al descomponer números grandes en factores, la ventaja sobre los métodos conocidos es mucho mayor aún; lo mostró Peter Shor en 1994. Y si una lista está ordenada, a un ordenador corriente también le bastan veinte preguntas para un millón de nombres.",
+        "trick": "A cada caja le corresponde una barra. Su cuadrado es la probabilidad de que la medición dé esa caja. La pregunta «¿Estás llena?» invierte solo la barra de la caja llena. Su cuadrado no cambia, así que una medición no nota nada. Solo al reflejar en la media se aprovecha la diferencia: la barra invertida queda muy por debajo de la media y después sobresale otro tanto por encima.",
+        "root": "¿Por qué la raíz? A mano, con 64 cajas, cada caja abierta suma una probabilidad de 1/64. Una ronda, en cambio, alarga la barra, al principio casi 2/√64 = 1/4, y solo su cuadrado es la probabilidad. Por eso bastan 6 rondas para llevar la barra de 1/8 a casi 1.",
+        "turn": "Dibujada como flecha, cada ronda es un giro del mismo ángulo, algo más de 14° con 64 cajas. La altura de la flecha es la barra de la caja llena. Tras 6 rondas está casi vertical y la probabilidad es del 99,7 %. Tras 12 rondas está casi tumbada, y ha bajado al 0,01 %. Quien busca demasiado vuelve, pues, a perder el hallazgo.",
+        "cannot": "Probarlo todo a la vez y luego leer todas las respuestas: eso tampoco lo puede un ordenador cuántico. Una medición da una sola caja y después las demás barras han desaparecido. Mida justo al principio y será sacar a ciegas. También está demostrado que para esta búsqueda no hay método cuántico que llegue con la misma seguridad con menos preguntas (Christof Zalka, 1997).",
+        "real": "Hasta aquí el cálculo con cúbits sin fallos. En 2017 Caroline Figgatt y sus colegas hicieron una ronda con tres cúbits de iones atrapados, es decir, con ocho cajas. La correcta salió de media en el 39 o el 44 % de los casos, según cómo estaba construida la pregunta. El cálculo dice 78 %; a mano, con una pregunta, es 25 %. Para búsquedas grandes, la ventaja de la raíz se considera hasta ahora demasiado pequeña para compensar el coste de los ordenadores cuánticos actuales.",
+        "more": "Módulos relacionados:"
+      },
+      "model": {
+        "intro": "n cúbits llevan un número para cada una de las 2ⁿ cajas, la amplitud; en el dibujo es la barra. Al medir sale exactamente una caja, cada una con el cuadrado de su amplitud como probabilidad.",
+        "start": "Al principio todas las cajas tienen la misma amplitud. La probabilidad de una llena es la suma de los cuadrados de las t cajas llenas, es decir, primero t/N.",
+        "round": "Una ronda: la pregunta cambia el signo de las cajas llenas. Después todas las amplitudes se reflejan en la media m. Lo que quedaba cierta distancia por debajo queda la misma distancia por encima.",
+        "four": "Con cuatro cajas se calcula de cabeza. Todas las amplitudes son ½. Invertida: una vez −½, tres veces ½, media ¼. Reflejadas: 2 · ¼ + ½ = 1 para la llena, 2 · ¼ − ½ = 0 para las vacías. Una sola pregunta y la medición acierta seguro.",
+        "closed": "La probabilidad tras r rondas en una línea. El ángulo crece 2θ con cada ronda; por eso la probabilidad sube y baja como una onda. La fórmula la hallaron Michel Boyer, Gilles Brassard, Peter Høyer y Alain Tapp en 1996.",
+        "best": "Son más o menos las rondas hasta el primer máximo si solo hay pocas cajas llenas. Para 2²⁰ cajas, algo más de un millón, son 804, y después la medición acierta casi seguro. Con cien veces más cajas son solo diez veces más rondas.",
+        "unknown": "Para ello hay que saber cuántas cajas están llenas. Tras 804 rondas, una única caja llena estaría prácticamente hallada. Pero si fueran cuatro, la probabilidad tras las mismas 804 rondas sería menor de una entre un millón. Para un número desconocido hay métodos modificados."
+      },
+      "computed": {
+        "two": "Todas las cajas llenas tienen siempre la misma amplitud, y las vacías también entre sí. Por eso bastan dos números en vez de 2ⁿ, y la página los invierte y refleja de verdad ronda a ronda, también con un millón de cajas. Eso no sustituye a un ordenador cuántico: la página sabe desde el principio qué caja está llena.",
+        "by_hand": "A mano, para comparar. A la izquierda, cuántas cajas se abren de media hasta dar con una llena. A la derecha, la probabilidad con una caja llena si se han abierto q cajas y luego se señala otra a ciegas; así lo cuenta también el grupo de Figgatt.",
+        "draw": "La medición es un número aleatorio de un generador con semilla (Mulberry32). Según los cuadrados de las amplitudes, recae en una de las cajas.",
+        "left_out": "Aquí cada paso es perfecto. Una pregunta cuenta como una, aunque la máquina puede mirar dos veces por ronda: una para la respuesta y otra para borrar sus resultados intermedios. Contado así, serían 1608 miradas en vez de 804 con un millón de cajas. Cuánto dura una pregunta no lo dice el modelo.",
+        "list": "Tampoco se dice cómo entran las cajas en la máquina. Leer primero una lista larga puede durar mucho más que buscar en ella. Por eso el método se presta más a preguntas cuya respuesta se puede calcular, por ejemplo si una solución cumple todas las condiciones de un rompecabezas."
+      },
+      "symbols": {
+        "N": "número de cajas",
+        "n": "número de cúbits",
+        "v": "amplitud de cada caja llena",
+        "l": "amplitud de cada caja vacía",
+        "P": "probabilidad de que una medición dé una caja llena",
+        "t": "número de cajas llenas",
+        "m": "media de todas las amplitudes tras invertir",
+        "Pr": "probabilidad tras r rondas",
+        "r": "número de rondas",
+        "theta": "la mitad del ángulo de una ronda",
+        "r1": "rondas hasta el primer máximo",
+        "qmean": "cajas abiertas de media",
+        "K": "probabilidad a mano tras abrir q cajas",
+        "q": "cajas abiertas"
+      }
+    },
+    "checks": {
+      "cases": {
+        "grover": {
+          "four": {
+            "title": "Cuatro cajas: seguro tras una ronda",
+            "setting": "2 cúbits, una caja llena, una ronda.",
+            "reads": "Si exactamente un cuarto de las cajas está lleno, una sola ronda halla seguro una llena.",
+            "why": "Comprueba invertir y reflejar con números de cálculo mental. A mano: sen θ = ½, θ = 30°, y sen² 90° = 1."
+          },
+          "eight": {
+            "title": "Ocho cajas: 78 % tras una pregunta",
+            "setting": "3 cúbits, una caja llena, una ronda.",
+            "reads": "Tras una ronda, la amplitud de la caja llena es 5/(4√2) y su cuadrado, 78,125 %.",
+            "why": "Comprueba una ronda que no llega del todo. A mano: 25/32 = 0,78125. Es el experimento que se hizo en 2017 con tres cúbits reales; solo alcanzó del 39 al 44 %."
+          },
+          "blind": {
+            "title": "A mano: 13 de 28",
+            "setting": "3 cúbits, dos cajas llenas, una ronda; se comprueba la probabilidad a mano con una pregunta.",
+            "reads": "A mano se acierta en 13 de 28 casos, 46,4 %; con una ronda del método es el 100 %.",
+            "why": "Comprueba la comparación con la que se mide la página. A mano: fallar dos veces es 6/8 · 5/7 = 15/28, así que quedan 13/28."
+          },
+          "million": {
+            "title": "Un millón de cajas: 804 rondas",
+            "setting": "20 cúbits, una caja llena, 804 rondas.",
+            "reads": "Con 2²⁰ cajas, una de ellas llena, el éxito es casi seguro tras 804 rondas.",
+            "why": "Comprueba la mejor ronda, el número tras las «unas 800 preguntas». A mano: π/4 · 1024 = 804,2."
+          },
+          "early": {
+            "title": "Parar antes: 84 % tras 596 rondas",
+            "setting": "20 cúbits, una caja llena, 596 rondas.",
+            "reads": "Si se para tras solo 596 rondas, la probabilidad de éxito es 0,8442.",
+            "why": "Comprueba la subida mucho antes del máximo. Quien vuelve a empezar tras un fallo necesita así de media 596/0,8442 ≈ 706 rondas, aún menos que 804."
+          },
+          "late": {
+            "title": "Buscar demasiado: 9,5 % tras 1448 rondas",
+            "setting": "20 cúbits, una caja llena, 1448 rondas, es decir, √(2N).",
+            "reads": "Tras r rondas la probabilidad es sen²((r + ½) · 2θ). Tras √(2N) rondas ha bajado a menos del 9,5 %.",
+            "why": "Comprueba que más rondas vuelven a perjudicar y si en 1448 rondas se acumulan errores de redondeo. A mano: 0,0945."
+          }
+        }
+      },
+      "symbols": {
+        "grover_P": "probabilidad de una caja llena tras esas rondas",
+        "grover_theta": "la mitad del ángulo de una ronda",
+        "grover_K": "probabilidad a mano tras abrir una caja",
+        "grover_r": "rondas hasta el primer máximo"
+      }
+    }
+  }
+}

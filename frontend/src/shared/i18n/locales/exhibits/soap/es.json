@@ -1,0 +1,151 @@
+{
+  "experiments": {
+    "soap": {
+      "at": {
+        "water": "En una sartén hay grasa pegada, y el agua sola resbala sobre ella. Una gota de lavavajillas lo cambia.",
+        "soap": "Una molécula de jabón es dos cosas a la vez: a su cabeza le gusta el agua; su larga cola de carbono la evita y prefiere la grasa. Deje entrar jabón en el agua y fíjese en adónde van las colas.",
+        "window": "Se ve un trocito diminuto de agua, de 40 millonésimas de milímetro de ancho, con una gota de grasa en el borde izquierdo. El jabón es aquí dodecilsulfato sódico, abreviado SDS, que también está en el champú y la pasta de dientes: de él hay buenas mediciones. Todo está calculado, no filmado."
+      },
+      "view_scene": "Un trozo de agua con moléculas de jabón sueltas y bolas de jabón; en el borde izquierdo, una gota de grasa",
+      "view_split": "Cuánto jabón nada suelto y cuánto está en bolas, según todo el jabón en el agua",
+      "view_tail": "El límite a partir del cual se forman bolas según la longitud de la cola, con seis valores medidos",
+      "scene": {
+        "grease": "grasa"
+      },
+      "split": {
+        "axis": "jabón en el agua, mmol/L",
+        "singles": "sueltas",
+        "balls": "en bolas",
+        "limit": "límite",
+        "caption": "Hacia la derecha, todo el jabón; hacia arriba, dónde está. Los dos puntos son su mezcla; la línea discontinua es el límite."
+      },
+      "tail": {
+        "axis": "átomos de carbono en la cola",
+        "limit": "límite, mmol/L",
+        "caption": "Cuanto más larga es la cola, menos jabón hace falta para formar bolas. La línea es la regla de la página, trazada por los tres puntos llenos; los tres anillos no los conocía. El eje de la izquierda avanza de diez en diez veces."
+      },
+      "play": {
+        "title": "Jabón al agua",
+        "hint": "Deje entrar jabón o mueva el control. Primero solo hay más moléculas; luego algo cambia. Después, alargue la cola.",
+        "to_limit": "Hasta el límite",
+        "total": "Jabón en el agua",
+        "total_hint": "3,5 mmol/L de SDS son alrededor de 1 gramo en un litro de agua. La marca es el límite.",
+        "tail": "Átomos de carbono en la cola",
+        "tail_hint": "El SDS tiene 12. Con cada uno más, a la cola le gusta aún menos el agua.",
+        "caption": "Un trozo de agua de 40 nm de ancho, 24 nm de alto y 8 nm de fondo, a escala; las bolas están cortadas por la mitad. Se dibuja tanto jabón como hay ahí de media, redondeado a moléculas y bolas enteras. Cuánto se posa en la gota de grasa es solo una indicación.",
+        "singles_tile": "Moléculas sueltas",
+        "inside_tile": "Jabón en bolas",
+        "limit_tile": "Límite",
+        "ball_tile": "Moléculas en una bola",
+        "soap_tile": "Jabón en el agua",
+        "grease_tile": "Grasa en las bolas, como mucho unos",
+        "grease_note": "con dos moléculas de grasa por bola",
+        "grease_note_other": "con dos moléculas de grasa por bola, medido solo para 12",
+        "status": {
+          "water": "Agua sola: la grasa sigue siendo una gota en el borde, nada la recoge.",
+          "below": "Los {{total}} mmol/L nadan sueltos. Solo hay bolas a partir de unos {{limit}} mmol/L.",
+          "limit": "Aquí, a {{limit}} mmol/L, está el límite: solo el {{share}} % del jabón está ya en bolas. Si añade más, pronto casi todo irá a las bolas.",
+          "forming": "Se están formando bolas: contienen el {{share}} % del jabón; {{singles}} mmol/L nadan sueltos.",
+          "balls": "Solo {{singles}} mmol/L nadan aún sueltos; {{inside}} están en bolas. Más jabón significa ahora casi solo más bolas.",
+          "unseen": "En el trozo de agua dibujado aún no hay de media ni media bola."
+        }
+      },
+      "model": {
+        "intro": "Las moléculas de agua se sujetan unas a otras. La grasa no puede competir con eso y queda expulsada; por eso la grasa y el agua siguen separadas. A la cola del jabón le pasa lo mismo que a la grasa. Pero su cabeza lleva una carga, y el agua la retiene. Así el jabón se queda en el agua y las colas buscan un lugar sin agua: en la grasa, en la superficie o unas con otras, dentro de una bola. Una bola así se llama micela.",
+        "balance": "Todo el jabón es el suelto más el que está en bolas. Las bolas se forman y se deshacen sin cesar. Como para una bola tienen que encontrarse n moléculas, el número de bolas crece con la n-ésima potencia de las moléculas sueltas.",
+        "constant": "Así se relaciona K con el límite, la concentración micelar crítica. Como límite se toma el punto donde la curva se dobla con más fuerza.",
+        "balance_numbers": "Con 50 mmol/L de SDS, en este modelo 9,1 nadan sueltos y 40,9 están en bolas. Con el doble de jabón son 9,2 y 90,8.",
+        "rule": "Con cada átomo de carbono de la cola, el límite baja por el mismo factor. En un gráfico que avanza de diez en diez veces, eso es una recta.",
+        "rule_numbers": "A 25 °C se midieron 32,7, 8,16 y 2,05 mmol/L para 10, 12 y 14 átomos de carbono. La recta está trazada por estos tres, y dice: con un átomo de carbono más basta la mitad de jabón. Otros tres valores de la misma recopilación, 9 y 11 a 21 °C y 8 a 30 °C, los acierta con un margen del 3 %.",
+        "size": "Tantas colas llenan una bola cuyo centro alcanza justo una cola estirada. l es su longitud y v su volumen.",
+        "size_numbers": "Para el SDS resultan 56 moléculas. La cifra habitual es de unas 62. Una micela real no es, pues, una bola tan ordenada como la del dibujo.",
+        "sheets": "Si una cabeza tiene dos colas, estas resultan demasiado gruesas para una bola. Si la cabeza no necesita más sitio, esas moléculas se colocan juntas en una doble capa, con las colas hacia dentro. De una capa así está hecha la piel de cada célula.",
+        "grease": "Tanta grasa cabe en las bolas: h moléculas en cada una.",
+        "grease_numbers": "Se midió con hexadecano, un aceite de cadenas de 16 átomos de carbono. Como media aproximada se toman dos moléculas por bola. Convertidas a las bolas de esta página, cuatro mezclas medidas dan de 0,7 a 2,1. Con dos moléculas, un litro con 50 mmol/L de SDS, es decir 14,4 g, lleva como mucho 0,33 g de aceite, y cada gramo más de aceite necesita 36 g de SDS.",
+        "washing": "Así que en las bolas desaparece poco. Al lavar la ropa, la mayor parte de la suciedad tampoco sale disuelta, sino como partículas sólidas o como gotitas. También ahí ayuda el jabón: se posa en la grasa con las colas por delante, como a la izquierda del dibujo, y las cabezas apuntan al agua. Eso empieza ya por debajo del límite y por encima apenas aumenta.",
+        "proper": "El jabón propiamente dicho tiene otra cabeza. Con 12 átomos de carbono su límite está en 24,4 mmol/L, tres veces el del SDS. En agua dura se une al calcio y forma un jabón de cal blanco. A los detergentes sintéticos el agua dura les afecta menos."
+      },
+      "computed": {
+        "system": "Aquí nada avanza en pequeños pasos de tiempo. A cada cantidad de jabón le corresponde una ecuación con una incógnita: cuánto nada suelto.",
+        "root": "A la izquierda del último signo menos está el logaritmo del jabón en bolas; a la derecha, el logaritmo de lo que queda aparte del suelto. Ambos deben ser iguales. Los logaritmos hacen falta porque, si no, las potencias 56 resultan demasiado grandes o demasiado pequeñas para el ordenador.",
+        "solved": "F crece con s, así que hay exactamente una solución. Se halla dividiendo por la mitad: el ordenador toma el punto medio entre cero y todo el jabón, ve por el signo de qué lado está la solución y vuelve a dividir, 60 veces.",
+        "drawn": "Del resultado se deduce cuántas moléculas y bolas hay en el trozo de agua dibujado: 1 mmol/L son ahí 4,6 moléculas. Dónde nadan se ha elegido libremente.",
+        "left_out": "Se omite la carga de las cabezas, y con ella la sal: la sal de cocina en el agua baja el límite. Se omite también que no todas las bolas son iguales, que las colas largas pueden formar bastones, que una bola con grasa dentro se hincha y que la temperatura influye. Y el tiempo: en la medición con el aceite se le dieron 700 horas para entrar en las bolas."
+      },
+      "sweet": {
+        "trick": "El agua se sujeta al agua y no deja entrar a la grasa. Por eso el agua sola no quita la grasa. El jabón pertenece a los dos lados, pero una cola sola no tiene dónde esconderse, y unas pocas juntas todavía dejan acercarse demasiada agua. Solo docenas de ellas forman una bola en la que las colas están entre sí, y con ellas la grasa. Al lavar, eso sí, en las bolas desaparece poco. La mayor parte de la suciedad sale como partículas o gotitas, y también ahí ayuda el jabón.",
+        "power": "Por eso hay un límite. Para una bola de 56 moléculas cuenta la potencia 56: si hubiera una décima parte más de moléculas sueltas, habría unas 200 veces más bolas. Por debajo del límite no hay, pues, casi ninguna. Por encima, casi todo lo que se añade va a las bolas, y el número de moléculas sueltas casi se detiene.",
+        "tail": "Cuánto evita el agua una cola se ve en su longitud: cada átomo de carbono más reduce a la mitad el jabón necesario para las primeras bolas. De 10 a 14, el límite baja a una dieciseisava parte."
+      },
+      "symbols": {
+        "C": "todo el jabón en el agua",
+        "s": "jabón que nada suelto",
+        "m": "bolas",
+        "n": "moléculas en una bola",
+        "K": "constante de equilibrio de las bolas",
+        "cmc": "límite a partir del cual se forman bolas",
+        "N": "átomos de carbono en la cola",
+        "l": "longitud de la cola estirada",
+        "v": "volumen de una cola",
+        "G": "grasa en las bolas",
+        "h": "moléculas de grasa en una bola, unas 2",
+        "MF": "masa molar de la grasa, 226,4 para el hexadecano",
+        "F": "función cuyo cero se busca"
+      }
+    },
+    "checks": {
+      "cases": {
+        "soap": {
+          "eleven": {
+            "title": "Once átomos de carbono, que la regla no conocía",
+            "setting": "Cola de 11 átomos de carbono, 16 mmol/L de jabón.",
+            "reads": "Mukerjee y Mysels, recopilación de la Oficina de Normas de EE. UU. de 1971: 0,0160 mol/L a 21 °C, medido por la turbidez.",
+            "why": "Comprueba la regla donde no fue ajustada. La lista tiene también 14,2, por la tensión superficial. 16,0 está un 13 % por encima, y eso puede desviarse la página."
+          },
+          "sds": {
+            "title": "SDS: el límite en 8,2",
+            "setting": "Cola de 12 átomos de carbono, 8,2 mmol/L de jabón.",
+            "reads": "Mukerjee y Mysels: 0,0082 mol/L a 25 °C, su medición mejor valorada para el SDS.",
+            "why": "Comprueba el límite del SDS. La regla está ajustada a otro valor de la misma lista, 8,16. Los valores seleccionados de la lista van de 8,06 a 8,4."
+          },
+          "singles": {
+            "title": "Seis veces más jabón, apenas más sueltas",
+            "setting": "SDS, 50 mmol/L.",
+            "reads": "Wikipedia: todo el jabón es el suelto más n veces las bolas, y las bolas crecen con la n-ésima potencia del suelto. K se deduce del límite.",
+            "why": "Comprueba el equilibrio: de 50 mmol/L, 9,1 nadan sueltos. A mano se mete la fórmula en sí misma una y otra vez; la página divide por la mitad."
+          },
+          "ball": {
+            "title": "56 en una bola, según la cifra habitual unas 62",
+            "setting": "SDS, 20 mmol/L.",
+            "reads": "Wikipedia: para el SDS se suponen unas 62 moléculas por micela. Nagarajan: en una bola llena caben como mucho 4πl³/3v colas.",
+            "why": "Comprueba el tamaño de la bola con la cifra habitual. La página cuenta con la bola llena y queda un 10 % por debajo; se admite un 12 %."
+          },
+          "grease": {
+            "title": "Aceite en SDS al tres por ciento",
+            "setting": "SDS, 104 mmol/L, es decir 30 g en un litro.",
+            "reads": "Rahn-Chique y colegas, según Ariyaprakai y Dungan: SDS al 3 % en peso recoge un 0,067 % de hexadecano en 700 horas, es decir 0,67 g/L.",
+            "why": "Comprueba las dos moléculas de grasa por bola. Aquí la página queda un 14 % por encima. En mezclas más diluidas es peor: al 1 % calcula el triple de lo medido. Dos es una media aproximada."
+          },
+          "price": {
+            "title": "36 gramos de jabón por un gramo de aceite",
+            "setting": "SDS, 100 mmol/L, comparado con 50.",
+            "reads": "Rahn-Chique y colegas: de media unas dos moléculas de hexadecano por micela. Nagarajan: como mucho 4πl³/3v colas en una bola, 56 para el SDS.",
+            "why": "Comprueba cuánto jabón necesita cada gramo más de aceite. Exacto salvo redondeo.",
+            "step": "A una molécula de aceite le tocan 56/2 = 28 moléculas de SDS. El SDS pesa 288,38 g/mol; el hexadecano, 226,448 g/mol. La razón de las masas es 28·288,38/226,448."
+          }
+        }
+      },
+      "symbols": {
+        "soap_cmc": "límite a partir del cual se forman bolas",
+        "soap_s": "jabón que nada suelto",
+        "soap_C": "todo el jabón en el agua, 50 mmol/L",
+        "soap_n": "moléculas en una bola, 56",
+        "soap_K": "constante de equilibrio de las bolas, a partir del límite",
+        "soap_nm": "moléculas en una micela, medidas",
+        "soap_G": "aceite en el agua",
+        "soap_mS": "masa del jabón",
+        "soap_mF": "masa del aceite"
+      }
+    }
+  }
+}

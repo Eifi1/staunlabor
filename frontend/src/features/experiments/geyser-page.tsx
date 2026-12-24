@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard, type Tile } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/geyser";
 import { ExhibitFrame } from "./exhibit-frame";
 import { FILM_S, JUMP_S, momentAt, type Moment } from "./geyser-film";
 import { GeyserComputed, GeyserModel, GeyserTrick } from "./geyser-sections";
@@ -60,6 +61,7 @@ export function GeyserPage() {
   return (
     <ExhibitFrame
       exhibit="geyser"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.geyser.at.shaft")}</p>

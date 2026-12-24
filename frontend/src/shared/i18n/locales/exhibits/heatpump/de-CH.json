@@ -1,0 +1,174 @@
+{
+  "experiments": {
+    "heatpump": {
+      "at": {
+        "house": "Draussen ist es −7 °C kalt, und trotzdem kommt die Wärme für die Stube von dort. Ein Gerät vor dem Haus bläst Luft über kalte Rohre und schickt warmes Wasser in die Heizung. Dafür braucht es Strom, aber weniger, als es Wärme liefert.",
+        "ring": "In den Rohren läuft ein Kältemittel im Kreis. Draussen ist es noch kälter als die Luft und siedet; dabei nimmt es Wärme auf. Der Verdichter drückt den Dampf zusammen, bis er heisser ist als das Heizungswasser. Drinnen wird er flüssig und gibt die Wärme ab. Ein Ventil lässt ihn zurück.",
+        "fridge": "Sie haben wohl auch so ein Gerät: Der Kühlschrank holt Wärme aus seinem Inneren und gibt sie hinten an die Küche ab. Stellen Sie um und sehen Sie nach, was der Küche davon bleibt."
+      },
+      "view_scene": "Die Wärmepumpe zwischen kalter und warmer Seite: die Wärme aus der Kälte, der Strom und die abgegebene Wärme als Bänder, dazwischen der Kreislauf des Kältemittels",
+      "view_chart": "Wärme pro Kilowattstunde Strom bei −20 bis 15 °C auf der kalten Seite, mit Messwerten",
+      "view_trick": "Zehn Kilowattstunden Wärme und der Strom dafür: mit Fussbodenheizung, mit Heizkörpern, mit einem Heizstab",
+      "scene": {
+        "electricity": "Strom",
+        "squeeze": "verdichten",
+        "let_go": "entspannen",
+        "boils": "siedet",
+        "condenses": "wird flüssig",
+        "house": {
+          "cold": "Luft draussen",
+          "warm": "Heizungswasser",
+          "drawn": "aus der Luft",
+          "out": "ins Haus",
+          "back": "{{n}} kWh gehen durch die Wände wieder hinaus"
+        },
+        "fridge": {
+          "cold": "im Kühlschrank",
+          "warm": "Gitter hinten",
+          "drawn": "von innen",
+          "out": "in die Küche",
+          "back": "{{n}} kWh dringen durch Wände und Tür wieder ein"
+        }
+      },
+      "play": {
+        "title": "Wärme heben",
+        "hint": "Stellen Sie ein, wie kalt es draussen ist und wie warm das Wasser für die Heizung sein muss. Oder machen Sie aus der Wärmepumpe einen Kühlschrank.",
+        "caption": "Die Bänder: was mit einer Kilowattstunde Strom fliesst, alle im selben Massstab. Im Kreislauf sind volle Tropfen flüssig, Ringe sind Dampf. Gestrichelt: was zurückfliesst, wenn es auf beiden Seiten gleich warm bleibt.",
+        "place": "Das Gerät",
+        "house": {
+          "name": "Heizt das Haus",
+          "cold": "Luft draussen",
+          "cold_hint": "−7 °C und 7 °C sind Prüfpunkte der Norm für Wärmepumpen.",
+          "warm": "Heizungswasser",
+          "warm_hint": "So warm fliesst das Wasser zur Heizung. 35 °C genügen vielen Fussbodenheizungen, 55 °C stehen hier für Heizkörper.",
+          "gain_tile": "Wärme fürs Haus",
+          "status": "1 kWh Strom hebt {{drawn}} kWh Wärme aus Luft von {{cold}} °C. Ins Haus kommen {{heat}} kWh."
+        },
+        "fridge": {
+          "name": "Kühlt im Kühlschrank",
+          "cold": "Im Kühlschrank",
+          "cold_hint": "Um 4 °C im Kühlschrank, um −18 °C im Gefrierfach.",
+          "warm": "Gitter hinten",
+          "warm_hint": "So warm wird es hinten am Kühlschrank; 35 °C sind angenommen.",
+          "gain_tile": "Bleibt der Küche",
+          "status": "1 kWh Strom holt {{drawn}} kWh Wärme heraus und gibt hinten {{heat}} kWh ab. Der Küche bleibt 1 kWh, denn {{drawn}} kWh dringen wieder ein, ob die Tür zu ist oder offen."
+        },
+        "share": "Anteil am Möglichen",
+        "share_hint": "Wie nahe das Gerät an die Grenze der Physik kommt. 38 % passen zu 26 gemessenen Wärmepumpen, 100 % erreicht keine.",
+        "cop_tile": "Wärme pro kWh Strom",
+        "limit_tile": "Mehr geht nicht als",
+        "lift_tile": "Temperaturunterschied",
+        "ten_tile": "Strom für 10 kWh Wärme",
+        "low_tile": "Druck, wo es siedet",
+        "high_tile": "Druck, wo es flüssig wird",
+        "squeeze_tile": "Druckverhältnis"
+      },
+      "chart": {
+        "caption": "Die Linie: das Wasser, das Sie gewählt haben, der Ring Ihre Einstellung. Gestrichelt: Wasser von 35 und 55 °C. Punkte: die Mediane der Messwerte von 19 bis 26 Wärmepumpen am Schweizer Testzentrum WPZ, gefüllt bei 35 °C, hohl bei 55 °C.",
+        "axis_heat": "kWh Wärme pro kWh Strom",
+        "axis_cold": "kalte Seite (°C)"
+      },
+      "trick": {
+        "caption": "Dreimal 10 kWh Wärme bei −7 °C draussen, gerechnet mit 38 % des Möglichen. Links der Teil aus der Steckdose, rechts der Teil aus der Luft.",
+        "floor": "Fussbodenheizung, 35 °C: {{n}} kWh Strom",
+        "radiators": "Heizkörper, 55 °C: {{n}} kWh Strom",
+        "rod": "Heizstab: {{n}} kWh Strom"
+      },
+      "sweet": {
+        "trick": "Bezahlt wird nicht die Wärme, sondern die Höhe. Wärme ist auch in kalter Luft genug: Luft von −7 °C ist 266 Grad über dem absoluten Nullpunkt. Von selbst fliesst sie aber nur bergab, vom Warmen ins Kalte. Hinauf muss man sie heben, und je grösser der Temperaturunterschied, desto mehr Arbeit kostet jede Kilowattstunde.",
+        "numbers": "Darum passt eine Fussbodenheizung so gut zur Wärmepumpe: Ihre grosse Fläche wärmt schon mit Wasser von 35 °C. Heizkörper mit 55 °C verlangen bei −7 °C draussen 62 statt 42 Grad Unterschied, und in diesem Modell kostet dieselbe Wärme 39 % mehr Strom: 5.0 statt 3.6 kWh für 10 kWh Wärme.",
+        "kitchen": "Beim Kühlschrank hilft das Heben der Küche nichts. Was er hinten abgibt, hat er zum grössten Teil vorher der Küche genommen, denn durch Wände und Tür dringt immer Wärme ein. Übrig bleibt, was aus der Steckdose kam. Auch ein offener Kühlschrank kühlt die Küche darum auf Dauer nicht, er wärmt sie."
+      },
+      "model": {
+        "intro": "Wir verfolgen eine Kilowattstunde Strom. Q steht für Wärme, W für Arbeit, der Index w für die warme Seite und c für die kalte.",
+        "balance": "Energie geht nicht verloren: Warm heraus kommt, was aus der Kälte kam, und die Arbeit dazu. Wie viele Male mehr Wärme als Strom es ist, heisst Leistungszahl.",
+        "limit_intro": "Wie viel Wärme lässt sich mit einer Kilowattstunde heben? Der zweite Hauptsatz der Wärmelehre setzt die Grenze. Die Temperaturen zählen dabei in Kelvin, vom absoluten Nullpunkt aus.",
+        "limit": "Teilt man die Wärme durch ihre Temperatur, darf auf der warmen Seite nicht weniger herauskommen, als auf der kalten hineinging. Daraus folgt die grösste mögliche Leistungszahl, nach Sadi Carnot benannt.",
+        "limit_numbers": "Von −7 °C auf 35 °C sind es 308.15 K durch 42 K: höchstens 7.34 kWh Wärme pro Kilowattstunde.",
+        "share": "Kein Gerät erreicht das: Der Verdichter reibt, am Ventil geht Arbeit verloren, und an beiden Rohren braucht es ein Temperaturgefälle, damit die Wärme überhaupt fliesst. Alles zusammen steckt hier in einer einzigen Zahl g.",
+        "share_numbers": "g = 0.38 ist den Messungen des Testzentrums WPZ angepasst: An acht Prüfpunkten erreichten die mittleren Geräte 0.36 bis 0.41 der Grenze. Mit −7 °C und 35 °C ergibt das 2.79 kWh Wärme, davon 1.79 kWh aus der Luft. Einzelne Geräte lagen dort zwischen 2.2 und 3.6.",
+        "refrigerant": "Damit Wärme aus der Luft von selbst ins Kältemittel fliesst, muss dieses kälter sein als die Luft, und drinnen heisser als das Wasser. Beides macht der Druck: Unter kleinem Druck siedet eine Flüssigkeit schon bei tiefer Temperatur, unter grossem wird der Dampf erst bei hoher wieder flüssig. Gerechnet ist hier mit Propan und mit angenommenen 5 Grad Abstand auf beiden Seiten.",
+        "refrigerant_numbers": "Bei −7 °C draussen siedet das Propan also bei −12 °C unter 3.2 bar und wird bei 40 °C unter 13.7 bar wieder flüssig. Der Verdichter hebt den Druck auf das 4.2-Fache. Für Heizkörper mit 55 °C braucht es 21.2 bar, das 6.6-Fache.",
+        "fridge_intro": "Der Kühlschrank ist dasselbe Gerät, nur steht es mit beiden Seiten in der Küche. Bleibt es innen gleich kalt, dringt so viel Wärme wieder ein, wie er herausholt.",
+        "fridge": "Der Küche bleibt der Unterschied: genau der Strom. Das gilt für jede Leistungszahl, für eine geschlossene Tür und für eine offene; mit offener Tür läuft das Gerät nur länger."
+      },
+      "computed": {
+        "intro": "Es gibt nichts zu simulieren: Jede Zahl folgt aus einer Formel. Für eine gewünschte Wärme fragt man, wie viel Strom sie kostet.",
+        "work": "Der Strom für eine Wärme Q wächst mit dem Temperaturunterschied. Für 10 kWh von −7 °C auf 35 °C sind es 3.6 kWh.",
+        "measured": "Die Messwerte stammen aus der Tabelle des Testzentrums WPZ vom 29. Mai 2026, aus dem Teil nach der Norm EN 14511 von 2011 und 2013: 26 Luft/Wasser-Wärmepumpen, davon je Punkt der Median. Mit einem einzigen g trifft die Seite alle acht Punkte auf 8 % genau. Rechnet man zwischen den Temperaturen des Kältemittels statt zwischen Luft und Wasser, wird der Anteil grösser, 0.43 bis 0.52.",
+        "pressure": "Den Druck des Propans gibt eine Tabelle des amerikanischen Instituts NIST alle 5 Grad an. Dazwischen verläuft sein Logarithmus fast gerade über 1/T, und so wird abgelesen.",
+        "left_out": "Weggelassen: der Reif am Gerät draussen, soweit er nicht in den Messungen steckt; Geräte, die gedrosselt laufen; die Pumpen der Heizung und das warme Wasser zum Duschen; wie viel Wärme das Gerät überhaupt liefern kann; und das Jahr mit seinen milden und kalten Tagen. Dass auch der Kühlschrank 38 % des Möglichen erreicht, ist angenommen; was der Küche bleibt, hängt davon nicht ab."
+      },
+      "symbols": {
+        "Qw": "Wärme, die warm herauskommt",
+        "Qc": "Wärme aus der kalten Seite",
+        "W": "Arbeit, hier der Strom",
+        "cop": "Leistungszahl: Wärme pro Strom",
+        "Tw": "Temperatur der warmen Seite, absolut",
+        "Tc": "Temperatur der kalten Seite, absolut",
+        "max": "grösste mögliche Leistungszahl",
+        "g": "Anteil des Möglichen, den das Gerät erreicht",
+        "Qw_fridge": "Wärme, die der Kühlschrank hinten abgibt",
+        "Qc_fridge": "Wärme, die er innen holt und die aus der Küche wieder eindringt",
+        "ps": "Druck, bei dem Propan siedet und wieder flüssig wird",
+        "T": "Temperatur des Propans, absolut",
+        "T12": "die beiden Temperaturen der Tabelle darunter und darüber",
+        "p12": "die Drücke dazu"
+      }
+    },
+    "checks": {
+      "cases": {
+        "heatpump": {
+          "textbook": {
+            "title": "Von 0 auf 35 °C: höchstens 8.8",
+            "setting": "0 °C auf der kalten Seite, Wasser von 35 °C.",
+            "reads": "Die grösste mögliche Leistungszahl ist die warme Temperatur durch den Unterschied, beides in Kelvin. Die Quelle rechnet mit 308 K und 273 K.",
+            "why": "Prüft die Grenze nach Carnot. Von Hand: 308/(308 − 273) = 8.8. Die Seite rechnet mit 308.15 K und kommt auf 8.804."
+          },
+          "frost": {
+            "title": "Gemessen bei −7 °C, Wasser 35 °C: 2.85",
+            "setting": "Luft von −7 °C, Wasser von 35 °C, 38 % des Möglichen.",
+            "reads": "Der Median von 26 Wärmepumpen in der Tabelle des Testzentrums WPZ. Den Median haben wir gebildet; die Tabelle nennt jedes Gerät einzeln.",
+            "why": "Prüft das Modell an einem Frosttag. Der Anteil 0.38 ist allen acht Prüfpunkten der Tabelle angepasst, darum ist das keine Vorhersage. Die Seite rechnet 2.79, 2.2 % daneben."
+          },
+          "radiators": {
+            "title": "Gemessen bei 7 °C, Wasser 55 °C: 2.80",
+            "setting": "Luft von 7 °C, Wasser von 55 °C, 38 % des Möglichen.",
+            "reads": "Der Median der 24 Wärmepumpen, die an diesem Punkt gemessen sind.",
+            "why": "Prüft das Modell dort, wo es am schlechtesten passt. Die Seite rechnet 2.60, 7.2 % zu wenig: Ein einziger Anteil für alle Punkte ist eine Vereinfachung."
+          },
+          "boils": {
+            "title": "Propan bei −12 °C: 3.23 bar",
+            "setting": "Luft von −7 °C; das Propan siedet 5 Grad tiefer.",
+            "reads": "Der Dampfdruck von Propan bei −12 °C aus dem Chemistry WebBook des NIST.",
+            "why": "Prüft das Ablesen zwischen zwei Punkten der Tabelle, −15 und −10 °C. Die Seite rechnet 3.2297 bar."
+          },
+          "condenses": {
+            "title": "Propan bei 43 °C: 14.67 bar",
+            "setting": "Wasser von 38 °C; das Propan wird 5 Grad höher flüssig.",
+            "reads": "Der Dampfdruck von Propan bei 43 °C aus dem Chemistry WebBook des NIST.",
+            "why": "Prüft das Ablesen am warmen Ende, zwischen 40 und 45 °C."
+          },
+          "kitchen": {
+            "title": "Was der Küche bleibt: 1 kWh",
+            "setting": "Der Kühlschrank mit 4 °C innen und 35 °C hinten, ohne alle Verluste.",
+            "reads": "Beim Heizen zählt die Wärme, die warm herauskommt, beim Kühlen die, die kalt herausgeholt wird. Die beiden Leistungszahlen unterscheiden sich genau um 1: den Strom.",
+            "why": "Prüft die Bilanz der Küche. Der Schritt: Die geholte Wärme dringt aus der Küche wieder ein, also bleibt der Unterschied. Von Hand: 308.15/31 − 277.15/31 = 1.",
+            "step": "Hinten kommt je kWh Strom T_w/(T_w − T_k) heraus, innen verschwindet T_k/(T_w − T_k). Die entzogene Wärme dringt aus der Küche wieder ein; es bleibt die Differenz, genau 1."
+          }
+        }
+      },
+      "symbols": {
+        "heatpump_max": "grösste mögliche Leistungszahl",
+        "heatpump_cop": "Leistungszahl",
+        "heatpump_g": "Anteil des Möglichen",
+        "heatpump_Tw": "Temperatur der warmen Seite",
+        "heatpump_Tc": "Temperatur der kalten Seite",
+        "heatpump_ps": "Dampfdruck von Propan",
+        "heatpump_Qw": "Wärme, die hinten herauskommt",
+        "heatpump_Qc": "Wärme, die innen geholt wird",
+        "heatpump_W": "Strom"
+      }
+    }
+  }
+}

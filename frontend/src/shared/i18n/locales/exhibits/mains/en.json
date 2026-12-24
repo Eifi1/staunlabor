@@ -1,0 +1,184 @@
+{
+  "experiments": {
+    "mains": {
+      "at": {
+        "wheels": "Heavy generators turn in the power stations. On one grid they all keep step: the current swings to and fro 50 times a second, jointly in more than twenty countries of continental Europe.",
+        "balance": "A grid stores almost no electricity. What is used has to be generated at the same instant. If some is missing, the turning masses give it in the first moment, and slow down as they do.",
+        "you": "Here you switch power stations off and watch who steps in, one after the other."
+      },
+      "view_scene": "On the left a spoked wheel standing for all generators, with frequency and speed; on the right four bars: who is giving the missing power now",
+      "view_frequency": "The frequency after the loss",
+      "view_shares": "Who gives the missing power as time goes on",
+      "view_masses": "The same loss with all of the turning mass and with half of it: with half, the frequency falls more steeply and deeper",
+      "helpers": {
+        "wheels": "Turning masses",
+        "loads": "Consumers",
+        "primary": "Reserve (seconds)",
+        "secondary": "2nd reserve (minutes)"
+      },
+      "scene": {
+        "missing": "{{n}} GW missing. Who gives it?",
+        "nothing": "Nothing is missing.",
+        "turns": "{{n}} turns/min",
+        "after": "after {{s}} s"
+      },
+      "chart": {
+        "axis_seconds": "Seconds after the loss",
+        "axis_minutes": "Minutes after the loss",
+        "cut_off": "thick line: 49 Hz, cut-off",
+        "steady": "dashed: without 2nd reserve",
+        "frequency_caption": "The mains frequency. Dashed: where it would stay without the second reserve. If it falls to 49 Hz, consumers are cut off automatically, stage by stage.",
+        "shares_caption": "The same four as above, as time goes on. Together they always make the missing power. Below zero the masses take power in: they are speeding up again.",
+        "mass": "Starting time {{s}} s",
+        "masses_caption": "The same loss of 3 GW, with the turning mass of the start and with half of it (dashed)."
+      },
+      "play": {
+        "title": "A power station drops out",
+        "hint": "First look at the four bars: who delivers at once, who only later? Then switch more off, or shorten the starting time.",
+        "more": "1 GW more off",
+        "window": "Time after the loss",
+        "window_minute": "1 minute",
+        "window_quarter": "15 minutes",
+        "second": "Second reserve",
+        "second_on": "On",
+        "second_off": "Off",
+        "caption": "All generators as one wheel, four times as fast as in reality. A lamp lights it exactly 50 times a second: at 50 Hz it seems to stand still, below that the coloured spoke falls behind.",
+        "caption_quarter": "All generators as one wheel, sixty times as fast as in reality. Shown that fast, the spokes can no longer be seen.",
+        "missing": "Missing power",
+        "missing_hint": "The mark, 3 GW, is the largest loss the European grid is designed for. If instead 1.5 million people each switch on a 2 kW kettle, just as much is missing.",
+        "start": "Turning mass: starting time",
+        "start_hint": "This is how long the power of the whole grid would take to bring all generators from rest to speed. More mass, longer time. The European grid was reckoned at 10 to 12 s.",
+        "reserve": "Reserve",
+        "reserve_hint": "Power stations that are not running flat out and give more by themselves as the frequency falls; all of it at 0.2 Hz too little. In Europe 3 GW stand ready.",
+        "ramp": "Whole reserve there after",
+        "ramp_hint": "All of it has to be there after 30 s at the latest. Faster plants, batteries for one, manage it sooner.",
+        "load": "Consumption of the whole grid",
+        "load_hint": "The marks are what the old handbook assumed for Europe: about 150 GW in slack hours and 300 GW in busy ones.",
+        "rate": "Falls at first by",
+        "lowest": "Lowest value",
+        "lowest_note": "after {{s}} s",
+        "steady": "Stays without 2nd reserve",
+        "steady_none": "would fall to 49 Hz",
+        "clock": "Mains clock is behind by",
+        "clock_note": "after 15 minutes",
+        "clock_shed": "until the cut-off",
+        "store": "Store in the masses",
+        "store_note": "of the whole consumption",
+        "lamp": "One lamp more",
+        "lamp_note": "10 W; billionths of a hertz",
+        "status": {
+          "none": "Generation and consumption are equal: the grid stays at 50 Hz.",
+          "back": "The frequency falls to {{low}} Hz. Reserve and consumers alone would hold it at {{steady}} Hz; the second one brings it back to 50 Hz.",
+          "stays": "The frequency falls to {{low}} Hz. Reserve and consumers then hold it at {{steady}} Hz; this way it does not get back to 50 Hz.",
+          "loads": "Without a reserve the frequency falls to {{low}} Hz and stays at {{steady}} Hz: slower motors need less, and that alone stops it.",
+          "late": "The frequency falls to {{low}} Hz. Only with the second reserve does it turn round and come back to 50 Hz.",
+          "shed": "After {{s}} s it has reached 49 Hz. Now consumers are cut off automatically, stage by stage, and this page’s calculation ends."
+        }
+      },
+      "model": {
+        "intro": "The page reckons with a single wheel for all generators. If the grid is given less power than it gives out, it takes the rest from this wheel’s momentum, and the wheel slows down. The frequency is its speed.",
+        "balance": "The swing equation of a generator, here for all of them together: what the reserves give and what the slower consumers take less, minus what is missing, changes the frequency. The more turning mass, the more slowly.",
+        "balance_numbers": "With 3 of 300 GW missing and a starting time of 10 s, the frequency falls at first by 0.05 Hz a second. The masses hold as much energy as the whole grid uses in 5 s. That is not enough for a lasting loss, but it buys time.",
+        "reserve_intro": "The first reserve only measures the frequency where it stands and gives in proportion to the deviation: all of it at 0.2 Hz. The consumers help too, since slower motors need less, reckoned at 1 % for every hertz.",
+        "stays": "The deviation at which reserve and consumers exactly cover what is missing. It stays, for without a deviation this reserve would give nothing. The formula holds as long as the reserve is not used up.",
+        "stays_numbers": "At the start it is 18 GW for every hertz, so 0.167 Hz stay: the grid stands at 49.83 Hz. Before that it falls to 49.61 Hz, as the reserve takes up to 30 s. Only the second reserve brings it back to 50 Hz: it goes on raising its power as long as anything is missing.",
+        "second": "The second reserve adds the deviation up over time. It begins after 30 s and stops changing only once 50 Hz is reached again.",
+        "clock_intro": "Some clocks, on ovens and clock radios for instance, count the swings of the current. If the grid runs slow, they fall behind.",
+        "clock": "This is how far such a clock falls behind if the frequency lies below 50 Hz on average over the time t.",
+        "clock_numbers": "Early in 2018 a little too little was fed in in Europe for weeks. From mid-January to 6 March the mean was 49.996 Hz. Over some 50 days that makes 5.8 minutes; the association of grid operators reported close to six. At 50.01 Hz a clock makes up 17 s a day, so six minutes take three weeks.",
+        "real": "The figures for Europe come from the grid operators’ handbook of 2004 and 2009. Newer rules hold today; the 3 GW of reserve have stayed. A more detailed calculation by the association in 2020 comes out milder after a loss of 3 GW: at 49.92 instead of 49.83 Hz at high consumption. At low consumption it has consumers set aside for this, 1.5 GW of them, cut off at 49.82 Hz.",
+        "governor": "Such a lasting deviation was already there in the steam engine’s governor:"
+      },
+      "computed": {
+        "steps": "The equations are stepped forward 0.05 s at a time, for a quarter of an hour. Move a slider and a new loss begins.",
+        "first": "The first reserve follows what the deviation asks for, one second behind, but never faster than would bring all of it within the time T_R, and never with more than R.",
+        "chosen": "Our choice are this one second and the 100 s with which the second reserve adds up; 50 to 200 s were usual. The second reserve has no upper limit here.",
+        "left_out": "Left out: that in the first seconds the frequency differs a little from place to place and whole regions swing against each other; that controllers may ignore deviations of up to 0.01 Hz; how turbines, boilers and water pipes answer in detail; that consumers set aside for this may be cut off from 49.82 Hz on; plants that drop out in their turn; and everything below 49 Hz."
+      },
+      "sweet": {
+        "trick": "In the first moment the power station need not know anything. As soon as you switch on, the electricity comes from the momentum of all the turning generators. They slow down a little as they give it, and that is the message: every station of the reserve measures the frequency and gives more when it falls.",
+        "lamp": "Your one lamp of 10 W is lost in this: in this reckoning it changes the frequency by a good half of a billionth of a hertz. It takes 18 million such lamps at once, 180 MW, to make a hundredth of a hertz.",
+        "masses": "How much time the reserve has depends on the turning mass. With half of it the frequency falls twice as fast and deeper, to 49.46 instead of 49.61 Hz. Solar plants and many wind turbines feed in through electronics and bring no such mass by themselves; but their electronics can be set to answer to the frequency."
+      },
+      "symbols": {
+        "x": "deviation of the frequency from 50 Hz, negative downwards",
+        "t": "time",
+        "Ta": "starting time of the turning masses",
+        "P": "consumption of the whole grid",
+        "f0": "nominal frequency, 50 Hz",
+        "dP": "missing power",
+        "k": "share by which consumption falls for every hertz, 0.01",
+        "R1": "power of the first reserve",
+        "R2": "power of the second reserve",
+        "lambda": "power a lasting deviation of one hertz would call up",
+        "R": "whole of the first reserve",
+        "TN": "time with which the second reserve adds up, 100 s",
+        "TR": "time until the whole reserve is there",
+        "tau": "how far the clock is behind",
+        "fbar": "mean frequency"
+      }
+    },
+    "checks": {
+      "cases": {
+        "mains": {
+          "falls": {
+            "title": "The first moment: 0.1 Hz a second",
+            "setting": "A slack hour: 3 GW missing at 150 GW, 10 s starting time, 3 GW of reserve in 30 s, no second reserve.",
+            "reads": "The missing power divided by the grid’s power is the starting time times the change of the frequency, taken as a share of 50 Hz.",
+            "why": "Checks how much momentum is in the wheel. By hand: 50 · 3/(10 · 150) = 0.1. Compared is the tile “Falls at first by”, without its sign and in hertz."
+          },
+          "table": {
+            "title": "The handbook’s table: 16.5 GW for every hertz",
+            "setting": "A slack hour: 3 GW missing at 150 GW, 10 s starting time, 3 GW of reserve in 30 s, no second reserve.",
+            "reads": "For a grid of 150 GW whose consumption falls by 1 % for every hertz, the handbook gives 16,500 MW for every hertz.",
+            "why": "Checks how reserve and consumers answer together. By hand: 3/0.2 + 0.01 · 150 = 16.5."
+          },
+          "stays": {
+            "title": "What stays: 0.18 Hz",
+            "setting": "A slack hour: 3 GW missing at 150 GW, 10 s starting time, 3 GW of reserve in 30 s, no second reserve.",
+            "reads": "After the largest loss provided for, the frequency may be off by at most 180 thousandths of a hertz if the consumers help.",
+            "why": "Checks where the running calculation stands after a quarter of an hour: 0.1818 Hz below 50. The handbook rounds."
+          },
+          "lowest": {
+            "title": "The lowest point: 0.78 Hz below 50",
+            "setting": "A slack hour: 3 GW missing at 150 GW, 10 s starting time, 3 GW of reserve in 30 s, no second reserve.",
+            "reads": "The handbook gives the reserve at most 30 s until all of it is there. For a short time it allows 0.8 Hz too little.",
+            "why": "Checks the running calculation at its hardest spot. By hand 0.778 Hz; here 0.780, because the reserve trails by a second.",
+            "step": "If the reserve grows evenly, the wheel’s equation can be solved by hand. At the lowest point the frequency does not change for a moment: there e^(−a·t) = b/(a·c), after 18.3 s."
+          },
+          "used_up": {
+            "title": "The reserve is used up: 0.33 Hz",
+            "setting": "4 GW missing at 300 GW, 10 s starting time, 3 GW of reserve in 30 s, no second reserve.",
+            "reads": "At a deviation of 0.2 Hz all of the reserve is called up. It has no more.",
+            "why": "Checks that the reserve gives no more than it has. By hand: (4 − 3)/(0.01 · 300) = 0.333.",
+            "step": "Of the 4 GW the reserve gives 3. The fourth has to be saved by the consumers, and for that the frequency has to fall until 1 % of 300 GW for every hertz makes one gigawatt."
+          },
+          "clocks": {
+            "title": "The clocks of 2018: close to six minutes",
+            "setting": "Reckoned with the reported mean of 49.996 Hz and 50 days, from 15 January to 6 March. “Set it up” shows a clock falling behind during a loss.",
+            "reads": "On 6 March 2018 the association of European grid operators reported the mean since mid-January and clocks around six minutes behind.",
+            "why": "Checks how missing swings become lost time. By hand 346 s, 4 % under six minutes. The mean is rounded to a thousandth of a hertz, which alone leaves an eighth of leeway."
+          }
+        }
+      },
+      "symbols": {
+        "mains_t": "time",
+        "mains_Ta": "starting time of the turning masses",
+        "mains_P": "consumption of the whole grid",
+        "mains_f0": "nominal frequency, 50 Hz",
+        "mains_dP": "missing power",
+        "mains_k": "share by which consumption falls for every hertz, 0.01",
+        "mains_lambda": "power a lasting deviation of one hertz would call up",
+        "mains_R": "whole of the first reserve",
+        "mains_TR": "time until the whole reserve is there",
+        "mains_tau": "how far the clock is behind",
+        "mains_fbar": "mean frequency",
+        "mains_f": "mains frequency",
+        "mains_df": "how far the frequency lies below 50 Hz",
+        "mains_a": "how fast the consumers alone slow the fall",
+        "mains_b": "how fast the growing reserve raises the frequency",
+        "mains_c": "auxiliary value from loss and reserve"
+      }
+    }
+  }
+}

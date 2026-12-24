@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "zebra": {
+      "at": {
+        "skin": "Un guépard a des taches et des anneaux au bout de la queue, un zèbre des rayures. Personne ne les peint : le motif se forme dans l’embryon, au bout de quelques semaines, puis grandit avec l’animal.",
+        "play": "Ici, la peau est une grille de cellules, un corps et une queue qui s’amincit. Dans chaque cellule réagissent deux substances, et toutes deux passent aux voisines, l’inhibiteur plus vite. Laissez courir le temps : d’un souffle de bruit naissent des taches ou des rayures.",
+        "life": "Alan Turing a proposé en 1952 que de telles substances dessinent les motifs du vivant. Personne ne sait si le zèbre obtient ainsi ses rayures ; le modèle montre que c’est possible."
+      },
+      "view_skin": "La peau vue d’en haut, cellule par cellule : sombre là où il y a beaucoup d’activateur",
+      "view_ring": "L’anneau de cellules de Turing, chacune avec son activateur",
+      "view_trick": "La vitesse de croissance d’une onde selon sa longueur",
+      "play": {
+        "title": "Laisser pousser des motifs",
+        "hint": "Laissez courir le temps. En haut, choisissez le pelage d’un zèbre ou d’un guépard ; les curseurs changent la vitesse de diffusion des deux substances et l’apport que reçoit l’inhibiteur. « Nouveau bruit » repart d’un autre hasard.",
+        "coat": "Pelage",
+        "coats": {
+          "zebra": "Zèbre",
+          "cheetah": "Guépard"
+        },
+        "noise": "Nouveau bruit",
+        "speeds": {
+          "slow": "lent",
+          "medium": "moyen",
+          "fast": "rapide"
+        },
+        "d_u": "Diffusion de l’activateur, D_u",
+        "d_u_hint": "Cette part de la différence avec la cellule voisine passe par unité de temps. Le repère est 0,25.",
+        "d_v": "Diffusion de l’inhibiteur, D_v",
+        "d_v_hint": "Logarithmique. Un motif ne pousse que si l’inhibiteur diffuse plus vite que l’activateur, de plus que le seuil. Le repère est 5, vingt fois 0,25.",
+        "supply": "Apport B",
+        "supply_hint": "Autant d’inhibiteur arrive dans chaque cellule ; activateur 0,05. Les repères sont le guépard, 1,0, et le zèbre, 1,55.",
+        "ring_cells": "Cellules de l’anneau",
+        "ring_cells_hint": "Autant de cellules compte l’anneau de Turing ; le repère est ses 20.",
+        "caption": "La peau vue d’en haut, chaque cellule un pixel : à gauche le corps, à droite la queue, qui s’amincit par paliers jusqu’à deux cellules. Sombre là où l’activateur dépasse sa valeur uniforme.",
+        "time_tile": "Temps",
+        "lambda_tile": "Écart λ* en cellules",
+        "rate_tile": "Croissance p*",
+        "critical_tile": "Seuil D_v/D_u",
+        "rings_tile": "Anneaux à la queue",
+        "peaks_tile": "Pics dans l’anneau",
+        "status": {
+          "none": "D_v/D_u = {{r}} est sous le seuil {{c}} : toute onde meurt, et la peau reste uniforme.",
+          "start": "Uniforme, avec un souffle de bruit. D_v/D_u = {{r}} dépasse le seuil {{c}} : un motif espacé de {{l}} cellules va pousser.",
+          "growing": "{{t}} unités de temps : le motif sort du bruit.",
+          "spots": "{{t}} unités de temps : {{n}} taches sur le corps.",
+          "stripes": "{{t}} unités de temps : des rayures sur le corps.",
+          "mixed": "{{t}} unités de temps : taches et rayures mêlées.",
+          "holes": "{{t}} unités de temps : des taches claires sur fond sombre.",
+          "rings": "Anneaux au bout de la queue : {{n}}.",
+          "no_rings": "Pas encore d’anneaux au bout de la queue."
+        }
+      },
+      "ring": {
+        "peaks": "{{n}} pics",
+        "rule": "N/λ* = {{x}}",
+        "none": "pas de motif",
+        "caption": "L’anneau de cellules de Turing, chacune avec deux voisines, des mêmes substances : un trait vers l’extérieur là où l’activateur dépasse sa valeur uniforme. Au centre, les pics et la règle de Turing, les cellules divisées par la longueur d’onde chimique.",
+        "even": "encore uniforme"
+      },
+      "trick": {
+        "axis_lambda": "Longueur d’onde λ en cellules",
+        "axis_rate": "Croissance p par unité de temps, échelle en racine",
+        "yours": "Votre réglage, D_v/D_u = {{r}}",
+        "even": "aussi rapides : toute onde meurt",
+        "caption": "La vitesse de croissance d’une onde selon sa longueur : avec votre réglage (trait plein) et avec un inhibiteur pas plus rapide que l’activateur (tirets). Là où la courbe est au-dessus de zéro, les ondes croissent (zone grisée) ; le gros point est la plus rapide, la longueur d’onde chimique. Les petits points sont les ondes qui tiennent exactement dans l’anneau de Turing. L’axe vertical croît comme la racine de p, vers le haut comme vers le bas, pour que la petite croissance reste visible à côté de l’extinction rapide."
+      },
+      "model": {
+        "intro": "Un motif surgi de rien demande deux choses : une substance qui se multiplie elle-même, et un adversaire qui diffuse plus vite. Le modèle est la réaction de Schnakenberg, que Maini et d’autres prennent pour exemple de l’idée de Turing, dans une peau de cellules telle que Turing l’imaginait.",
+        "reaction": "L’activateur u arrive au taux A et se décompose ; deux u et un v forment un troisième u. L’activateur se multiplie donc lui-même et consomme l’inhibiteur v, qui arrive au taux B. Le temps se compte en durée de vie de l’activateur.",
+        "reaction_numbers": "La page prend A = 0,05, pour le zèbre B = 1,55, pour le guépard 1,0. Uniformes, ils restent à u* = A + B et v* = B/(A + B)², pour le zèbre 1,6 et 0,605. Sans diffusion, c’est stable : toute petite perturbation s’éteint.",
+        "cells": "Chaque cellule échange les deux substances avec ses quatre voisines, par unité de temps la part de la différence que disent D_u et D_v : l’anneau de cellules de Turing, mis à plat. Au bord de la peau, rien ne se perd.",
+        "cells_numbers": "La peau compte 1610 cellules, 1404 dans le corps et 206 dans la queue, qui s’amincit par paliers de 8 à 2 cellules. La page prend D_u = 0,25 et D_v = 5 : l’inhibiteur diffuse vingt fois plus vite.",
+        "wave": "Un faible motif d’ondes de longueur λ croît ou s’efface au taux p, la plus grande racine de cette équation (la 6.8 de Turing). Les nombres f_u à g_v disent comment la réaction répond à un petit changement de u et v.",
+        "wave_numbers": "Pour le zèbre, f_u = 0,9375, f_v = 2,56, g_u = −1,9375 et g_v = −2,56. L’onde de 4,83 cellules croît le plus vite, à 0,073 par unité de temps ; toutes celles entre 3,57 et 6,51 cellules croissent.",
+        "turing": "La condition de Turing : un motif ne pousse que si l’inhibiteur diffuse assez plus vite que l’activateur. Là où l’activateur augmente, il consomme l’inhibiteur ; celui-ci afflue vite des alentours et y manque ensuite, si bien qu’aucun activateur ne peut croître autour.",
+        "turing_numbers": "Pour le zèbre, D_v doit valoir plus de 16,66 fois D_u, pour le guépard 7,63 fois. À vingt fois, il y a un motif jusqu’à B = 1,71, au-delà aucun. Si les deux diffusent aussi vite, toute onde meurt, la plus lente à −0,81 par unité de temps.",
+        "ring": "Sur un anneau, les ondes doivent tenir entières. Turing : le nombre de pics est à peu près la circonférence divisée par la longueur d’onde chimique λ*, et toujours l’un des deux entiers les plus proches.",
+        "ring_numbers": "Les 20 cellules de Turing donnent pour le zèbre 20/4,83 = 4,14, et 4 pics poussent ; 40 cellules donnent 8,28 et 8 pics.",
+        "tail": "Une bande large de w cellules aux bords fermés ne porte en travers que des ondes de q au moins 4 sin²(π/(2w)). Si cela dépasse le plus grand q qui croît encore, rien ne peut croître en travers, et le motif ne peut que traverser la bande : des anneaux. Woolley, Baker et Maini : quand le domaine rétrécit, les taches deviennent des rayures ; la queue du guépard le montre.",
+        "tail_numbers": "Pour le zèbre, les ondes croissent jusqu’à q₊ = 2,38 : en dessous de 1,79 cellule de large, rien ne croît en travers, pour le guépard en dessous de 1,45. Là où la queue a 2 cellules de large, l’onde transversale a q = 2 et croît plus lentement que la plus rapide dans la longueur. Après 150 unités de temps, le zèbre porte 6 anneaux, déjà là où sa queue a 4 cellules de large ; le guépard, après 40 unités, 45 taches et 3 anneaux à sa pointe de 2 cellules."
+      },
+      "computed": {
+        "system": "La peau est un système de 3220 équations différentielles du premier ordre, deux pour chacune de ses 1610 cellules ; l’anneau de Turing en a deux pour chacune de ses cellules. Tout part uniforme, chaque cellule perturbée d’au plus un centième.",
+        "step": "Un pas d’Euler : la nouvelle valeur est l’ancienne plus Δt fois la variation. Une voisine manquante au bord est la cellule elle-même et n’ajoute rien. Δt est un cinquième de ce que permet la diffusion, au plus 0,05 ; pour le zèbre et le guépard 0,04.",
+        "noise": "Le bruit est tiré de Mulberry32, un générateur aléatoire en entiers de 32 bits que le navigateur calcule exactement de même : le même hasard donne le même motif. Les pas n’utilisent que des sommes et des produits, de sorte que les nombres de la page s’accordent avec ceux du serveur jusqu’au dernier bit.",
+        "pattern": "Ce que montre la peau : une cellule est sombre là où u dépasse u*. Une tache est un morceau sombre pas plus grand que λ*². Si les trois quarts du sombre du corps sont dans des taches, il porte des taches ; si ni du sombre ni du clair plus d’un quart ne l’est, des rayures. Un anneau est une suite de colonnes de la queue sombres d’un bord à l’autre, comptées depuis la pointe jusqu’à la première colonne mêlée. Uniforme veut dire : nulle part à plus de 5 % de u*.",
+        "cost": "Le zèbre demande 3750 pas jusqu’à 150 unités de temps, le guépard 1000 jusqu’à 40 : son onde la plus rapide croît quatre fois et demie plus vite. Le serveur calcule au plus deux millions de pas de cellule d’un coup.",
+        "left_out": "Laissé de côté : la croissance de la peau ; que le corps et la queue sont des tubes, pas des surfaces ; la grille carrée privilégie un peu ses deux axes.",
+        "living": "Là où un être vivant est plus que le modèle : pour le zèbre, on ne connaît pas les deux substances. Chez le poisson-zèbre, Nakamasu et d’autres ont trouvé des cellules pigmentaires qui se chassent de près et se soutiennent de loin, comme l’exige la condition de Turing. Chez les mammifères, le pelage se forme dans l’embryon et ne fait ensuite que grandir avec l’animal (Kondo et Asai). Et le lémur a le corps uni et la queue annelée, le contraire de ce qu’attend le modèle."
+      },
+      "sweet": {
+        "trick": "L’astuce est l’avance de l’inhibiteur. Là où l’activateur croît un peu, il y consomme de l’inhibiteur ; comme celui-ci diffuse vite, il afflue des alentours et y manque ensuite. Ainsi le pic croît, et aucun ne peut croître à côté. La diffusion lisse les ondes courtes, les longues sont comme la peau uniforme, qui est stable : entre les deux, une longueur croît le plus vite, et elle fixe l’écart des taches et des rayures.",
+        "numbers": "Pour le zèbre, les ondes entre 3,57 et 6,51 cellules croissent, la plus rapide à 4,83 cellules. Si l’inhibiteur ne diffuse pas plus vite que l’activateur, toute la courbe reste sous zéro."
+      },
+      "symbols": {
+        "u": "activateur, quantité dans une cellule",
+        "v": "inhibiteur, quantité dans une cellule",
+        "AB": "apport d’activateur et d’inhibiteur",
+        "t": "temps, en durée de vie de l’activateur",
+        "uk": "activateur et inhibiteur dans la cellule k",
+        "j": "les quatre cellules voisines de k",
+        "D": "diffusion de l’activateur et de l’inhibiteur : part de la différence par unité de temps",
+        "p": "taux de croissance de l’onde, par unité de temps",
+        "q": "à quel point l’onde change d’une cellule à l’autre",
+        "lambda": "longueur de l’onde, en cellules",
+        "rates": "réponse de la réaction de u et v à de petits changements de u et v, par unité de temps",
+        "n": "pics dans l’anneau",
+        "N": "cellules de l’anneau",
+        "lambda_star": "longueur d’onde chimique, la plus rapide, en cellules",
+        "w": "largeur de la bande, en cellules",
+        "q_top": "le plus grand q qui croît encore",
+        "u_new": "activateur dans la cellule k après le pas",
+        "neighbours": "activateur dans les quatre cellules voisines",
+        "dt": "pas, en unités de temps"
+      }
+    },
+    "checks": {
+      "cases": {
+        "zebra": {
+          "still": {
+            "title": "Aussi rapides : la peau reste unie",
+            "setting": "Le zèbre, mais l’inhibiteur diffuse aussi lentement que l’activateur : D_u = D_v = 0,25 ; l’anneau de Turing de 20 cellules, 40 unités de temps.",
+            "reads": "Khudhair, Zhang et Fukawa : l’état uniforme est u = b = A + B ; il est stable si tr J < 0 et det J > 0. Pour qu’un motif pousse, l’inhibiteur doit diffuser plus vite.",
+            "why": "Vérifie que sans l’avance de l’inhibiteur aucun motif ne pousse. Toute onde meurt, la plus lente à −0,81 par unité de temps ; après 40 unités, chaque cellule de l’anneau est à u = 1,6, à l’arrondi près."
+          },
+          "critical": {
+            "title": "Le seuil du zèbre : 16,665",
+            "setting": "Le zèbre : A = 0,05 et B = 1,55, chez Khudhair et al. a = 1,5 et b = 1,6.",
+            "reads": "Khudhair, Zhang et Fukawa : un motif pousse à partir de a_cr = b²r(br + 2), avec r = √(D_u/D_v).",
+            "why": "Vérifie le seuil que montre la page par la formule de la source. b³r² + 2b²r = a donne r = 0,245 et D_v/D_u = 1/r² = 16,665, comme sur la page."
+          },
+          "fastest": {
+            "title": "La longueur d’onde chimique du guépard : 5,967 cellules",
+            "setting": "Le guépard : B = 1,0, D_u = 0,25, D_v = 5.",
+            "reads": "Turing : la longueur d’onde chimique est celle où l’instabilité est la plus grande, l’onde dont la plus grande racine de (6.8) est la plus grande.",
+            "why": "Vérifie l’écart que montre la page par un calcul propre. L’équation de Turing, parcourue onde par onde à un millième puis à un dix-millionième de cellule près, a sa plus grande racine à 5,9671 cellules."
+          },
+          "growth": {
+            "title": "Une onde dans l’anneau croît comme le dit Turing",
+            "setting": "Le zèbre ; l’anneau de Turing de 20 cellules avec exactement une onde de 4 crêtes, 60 unités de temps.",
+            "reads": "Turing (6.8) : l’onde s sur un anneau de N cellules croît à la plus grande racine p de (p − a + 4μ sin²(πs/N))(p − d + 4ν sin²(πs/N)) = bc.",
+            "why": "Vérifie les pas de la page par la théorie. Pour s = 4 et N = 20, l’équation donne 0,07220 par unité de temps, les pas 0,07210 : Euler croît de 1 + 0,04·p par pas au lieu de e^(0,04·p), 0,14 % trop lent. 0,5 % sont admis."
+          },
+          "ring": {
+            "title": "La règle de Turing : 40 cellules, 8 pics",
+            "setting": "Le zèbre ; l’anneau de Turing de 40 cellules, 200 unités de temps.",
+            "reads": "Turing : le nombre de pics est à peu près la circonférence divisée par la longueur d’onde chimique, et toujours l’un des deux entiers les plus proches.",
+            "why": "Vérifie le motif de l’anneau par la règle de Turing. 40 cellules divisées par 4,833 font 8,28 ; l’anneau de la page a 8 pics, 3,3 % de moins. Est admis l’un des deux entiers les plus proches : au plus 1 sur 8,28, 12 %."
+          },
+          "tail": {
+            "title": "Quelle finesse de queue pour des anneaux : 1,785 cellule",
+            "setting": "Le zèbre : A = 0,05, B = 1,55, D_u = 0,25, D_v = 5.",
+            "reads": "Woolley, Baker et Maini, (16) et (20) : les ondes croissent entre k₋ et k₊ ; dans un domaine de longueur L, seules les ondes m avec Lk₋/π < m < Lk₊/π. Quand le domaine rétrécit, les taches deviennent des rayures.",
+            "why": "Dérivé pour des cellules. En travers d’une bande de w cellules, l’onde la plus longue a q = 4 sin²(π/(2w)), comme sur l’anneau de Turing 4 sin²(πs/N) ; si cela dépasse k₊² = 2,38, rien ne croît en travers. Cela donne 1,785 cellule, comme sur la page.",
+            "step": "Aucune source ne donne la formule pour des cellules. Les ondes de Woolley en travers d’un domaine de largeur w aux bords fermés sont cos(mπx/w) ; sur w cellules la plus longue est cos(π(j + ½)/w), et les cellules la ressentent comme l’anneau de Turing ses ondes, avec 4 sin²(π/(2w)) au lieu de (π/w)². Si cela dépasse k₊², aucune onde ne croît en travers."
+          }
+        }
+      },
+      "symbols": {
+        "zebra_ur": "activateur dans la cellule r de l’anneau",
+        "zebra_ueven": "valeur uniforme de l’activateur",
+        "zebra_AB": "apport d’activateur et d’inhibiteur",
+        "zebra_D": "diffusion de l’activateur et de l’inhibiteur, par unité de temps",
+        "zebra_ab": "a = B − A et b = B + A, comme les écrivent Khudhair et al.",
+        "zebra_r": "racine de D_u/D_v",
+        "zebra_p": "taux de croissance de l’onde, par unité de temps",
+        "zebra_lambda": "longueur de l’onde en cellules ; λ* la plus rapide",
+        "zebra_rates": "réponse de la réaction à de petits changements, les a, b, c et d de Turing",
+        "zebra_s": "crêtes de l’onde autour de l’anneau",
+        "zebra_N": "cellules de l’anneau",
+        "zebra_n": "pics dans l’anneau",
+        "zebra_w": "largeur de la bande, en cellules",
+        "zebra_k": "limites des ondes qui croissent ; k² équivaut à q"
+      }
+    }
+  }
+}

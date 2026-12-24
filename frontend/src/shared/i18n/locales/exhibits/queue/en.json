@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "queue": {
+      "at": {
+        "shop": "A shop with one till. Paying takes a minute on average, and 54 people come in an hour on average. That works out well: the till has six minutes an hour to spare. Even so, a queue soon forms.",
+        "play": "You decide how many people come, how many tills are open, and whether there is one line for all of them or a line at each. And you can switch chance off: then everybody comes by the clock, and every person takes exactly one minute.",
+        "real": "The shop is a model. People come one by one, at any minute alike, and nobody turns back at the sight of the queue. A real shop has rush hours, and people in it look for the shortest line."
+      },
+      "view_shop": "The tills of the shop and everybody waiting or being served there",
+      "view_day": "How many people stand at the tills over the day",
+      "view_trick": "People at one till on average, by how busy it is",
+      "play": {
+        "title": "A day at the till",
+        "hint": "The shop is open for ten hours. Switch chance off and on again.",
+        "another": "New day",
+        "close": "To closing time",
+        "chance": "When people come and how long they take",
+        "by_chance": "By chance",
+        "by_clock": "By the clock",
+        "lines": "Queueing",
+        "one_line": "One line for all",
+        "each_line": "A line at each till",
+        "speeds": {
+          "2": "2 min a second",
+          "10": "10 min a second"
+        },
+        "arrivals": "People an hour",
+        "arrivals_hint": "At all the tills together. One till manages 60 on average; at the mark every till is busy 90 % of the time.",
+        "tills": "Open tills",
+        "tills_hint": "With two tills or more you can choose how people queue.",
+        "caption": "Those who wait are drawn in one colour, those who pay in the other. A long line folds back on itself; those who no longer fit are a number at its end.",
+        "busy_tile": "Till busy",
+        "people_tile": "People, in the long run",
+        "wait_tile": "Wait, in the long run",
+        "must_tile": "Have to wait",
+        "other_each_tile": "People with a line at each till",
+        "other_one_tile": "People with one line for all",
+        "today_tile": "People, today so far",
+        "today_wait_tile": "Wait, today so far",
+        "came_tile": "Came today",
+        "endless": "grows without end",
+        "status": {
+          "spare": "In the long run each till has nothing to do for {{spare}} min an hour. Even so, {{must}} of 100 people have to wait.",
+          "easy": "In the long run each till has nothing to do for {{spare}} min an hour, and hardly anybody has to wait.",
+          "closed": "Closing time. Today {{today}} people stood at the tills on average; in the long run it would be {{people}}. Every day turns out differently.",
+          "clock": "Everything goes by the clock: nobody waits, even with each till busy {{busy}} % of the time.",
+          "full": "On average as many come as the tills can manage. Even that is too many: on average the queue keeps getting longer.",
+          "over": "More come than the tills can manage. The queue grows as long as the shop is open."
+        }
+      },
+      "scene": {
+        "clock": "Open for {{clock}} h",
+        "count": "At the tills: {{n}}, waiting: {{waiting}}",
+        "idle": "free"
+      },
+      "chart": {
+        "axis_hours": "hours since opening",
+        "axis_people": "people at the tills",
+        "this_day": "this day",
+        "all_days": "mean of all days",
+        "long_run": "long run",
+        "caption": "A single day jumps far about the mean. In the morning the shop is empty; the busier the tills, the longer the mean of all days takes to reach its long-run value.",
+        "caption_clock": "By the clock every day runs the same. Where the number changes quickly to and fro, the line becomes a band."
+      },
+      "trick": {
+        "axis_busy": "busy, % of the time",
+        "axis_people": "people at the till, on average",
+        "chance": "all by chance",
+        "even": "all take equally long",
+        "clock": "all by the clock",
+        "caption": "One till. The dotted line is how busy the till is that you set above."
+      },
+      "sweet": {
+        "lost": "A free minute cannot be saved up. If nobody comes just then, it is lost. If five people come at once afterwards, the till has to serve them one after the other, and the free minute from before helps nobody. Chance bunches arrivals and long purchases together; the clock would spread them evenly.",
+        "climb": "The less room a till has, the longer it takes to clear such a bunch. Busy half the time, it has one person there on average; at 80 % there are 4, at 90 % 9 and at 95 % 19. Between 90 and 95 % it has only three minutes an hour less to spare, and more than twice as many people are there.",
+        "help": "There are three ways to a shorter queue. If everybody takes equally long, half as many wait. If the shop opens a second till for its 54 people an hour, 1.1 people are there on average instead of 9. And if 108 people an hour stand in one line for two tills, they wait 4.3 minutes instead of 9: no till is idle while somebody is still waiting."
+      },
+      "model": {
+        "intro": "The model is known as M/M/c: arrivals and service times are purely random, c tills are open. An arrival is equally likely at every moment, no matter when the last one was. The service times are exponentially distributed: many short ones, a few long ones.",
+        "busy": "How busy a till is: the work that comes in per minute, divided by the number of tills. Below 1 the tills keep up in the long run.",
+        "balance": "One till. In the long run the number of people rises from n − 1 to n as often as it falls from n to n − 1. From this follows how often n people are there. The shop is empty for the share 1 − ϱ of the time.",
+        "mean": "The mean number of people, the one paying included. As ϱ approaches 1 it grows beyond every bound.",
+        "numbers": "At ϱ = 0.9 it is 9 people: 0.9 paying, 8.1 waiting. Nine in ten who come find the till busy.",
+        "little": "Little's law: in the long run as many people are there as arrive in the time one person stays. It holds for any kind of chance and any order in the queue.",
+        "little_numbers": "With 0.9 arrivals a minute and 9 people, each stays for 10 minutes on average: 9 minutes of waiting for one minute of paying.",
+        "erlang": "Several tills, one line for all. C is the chance that all tills are busy (Erlang's C formula). From it follows the mean wait.",
+        "together": "Two tills, both busy 90 % of the time: with one line for both, 9.5 people are there on average and wait 4.3 minutes. With a line at each till it is two separate shops, 18 people together, and each waits 9 minutes. The difference is this large because in the model everybody picks a line blindly and stays in it. People who look and change over make it smaller.",
+        "even": "One till, arrivals by chance, service times with any spread (the Pollaczek–Khinchine formula). For exponentially distributed times the spread σ is as large as the mean s. If everybody takes equally long, σ = 0 and exactly half as many wait.",
+        "history": "The first paper on queues was published by Agner Krarup Erlang in Copenhagen in 1909. It was about the telephone: an operator connects calls that come in by chance and cannot get help from her neighbours. For an operator busy 0.9 of the time his table has the number 0.100: only one call in ten is answered at once."
+      },
+      "computed": {
+        "system": "The page computes two things: a single day, person by person, and the mean of all the days there could be.",
+        "day": "The single day. A random number u becomes the time z to the next arrival, and likewise every service time, with s in place of 1/λ. At one till service begins on arrival, or when the previous person has finished. With one line for all, one goes to the till that is free first.",
+        "course": "The mean of all days. For every number n of people a first-order differential equation says how its probability changes, here for one till and n from 1 on; for n = 0 the terms with p₋₁ and with −p₀/s drop out.",
+        "solved": "These equations are solved with a random beat: at each beat somebody comes, somebody leaves, or nothing happens. The browser works out the probabilities beat by beat and then averages over how many beats have fallen by a given time. In the morning the shop is empty. With the till busy 90 % of the time, the mean of all days is 8.8 people after ten hours instead of 9; only after some fourteen hours is it within 1 % (Abate and Whitt, 1987). A single day strays much further: on about one day in five the day's mean is below 4.5 people, on about one in four above 9.",
+        "left_out": "Left out: rush hours; groups; people who turn back, look for the shorter line or change over; cashiers who hurry when many are waiting. That service takes a minute on average is an assumption, and real service times are distributed differently from these."
+      },
+      "symbols": {
+        "rho": "share of the time a till is busy",
+        "lambda": "people who come per minute on average",
+        "s": "mean service time, here 1 minute",
+        "c": "number of open tills",
+        "pn": "share of the time in which n people are there",
+        "L": "mean number of people at the till",
+        "W": "mean time a person stays at the till",
+        "C": "probability that all tills are busy",
+        "a": "λ·s, the work measured in tills",
+        "Wq": "mean wait until service",
+        "Lq": "mean number of people waiting",
+        "sigma": "spread (standard deviation) of the service time",
+        "z": "time to the next arrival",
+        "u": "random number from 0 to 1",
+        "ak": "arrival of the k-th person",
+        "bk": "start of their service",
+        "sk": "their service time",
+        "pnt": "probability that n people are there at time t",
+        "t": "time since opening"
+      }
+    },
+    "checks": {
+      "cases": {
+        "queue": {
+          "nine": {
+            "title": "Busy nine tenths: 9 people",
+            "setting": "One till, 54 people an hour.",
+            "reads": "At ϱ = 0.9 there are 0.9 divided by 0.1 people on average.",
+            "why": "Checks the page’s main number, the people at one till in the long run."
+          },
+          "telephone": {
+            "title": "Erlang’s table of 1909",
+            "setting": "One till, 54 people an hour.",
+            "reads": "Erlang tabulates the probability of waiting for at most a time z. At z = 0 and 0.9 busy it says 0.100, so 90 % wait.",
+            "why": "Checks how many have to wait. Erlang let every call take equally long; that makes no difference to this number."
+          },
+          "together": {
+            "title": "Two tills, one line",
+            "setting": "Two tills, 108 people an hour, one line for all.",
+            "reads": "For two tills and ϱ = 0.9 Adan and Resing give a wait of 4.26, in mean service times.",
+            "why": "Checks Erlang’s C formula and the wait that follows from it."
+          },
+          "spare": {
+            "title": "Two tills with as little to spare",
+            "setting": "Two tills, 114 people an hour, one line for all.",
+            "reads": "Two tills at 95 % have as much to spare together as one at 90 %: a tenth of a till. Adan and Resing give 9.26 minutes.",
+            "why": "Checks the formula closer to the limit, where small errors grow large."
+          },
+          "even": {
+            "title": "Everybody takes equally long",
+            "setting": "One till, 40 people an hour; the number belongs to the middle curve of the trick.",
+            "reads": "At ϱ = 2/3 and with equal service times 0.6667 people wait on average.",
+            "why": "Checks the curve for equal service times; by chance it would be twice as many."
+          },
+          "morning": {
+            "title": "After 3 hours 20 minutes",
+            "setting": "One till, 54 people an hour, the shop opens empty.",
+            "reads": "After 200 service times, by Abate and Whitt’s table, 15.0 % of the 9 people are still missing.",
+            "why": "Checks the mean of all days in the chart while it is still rising."
+          }
+        }
+      },
+      "symbols": {
+        "queue_L": "mean number of people at the till",
+        "queue_rho": "share of the time a till is busy",
+        "queue_P": "probability of having to wait",
+        "queue_f": "probability of not waiting, after Erlang",
+        "queue_Wq": "mean wait",
+        "queue_C": "probability that all tills are busy",
+        "queue_c": "number of tills",
+        "queue_s": "mean service time",
+        "queue_Lq": "mean number of people waiting",
+        "queue_Lt": "mean number of people at time t after opening"
+      }
+    }
+  }
+}

@@ -10,7 +10,7 @@ prints just above (−3Ω² and 7M₂/8M₁·Ω²) give √(21M₂/8M₁) in his
 Baldomá, Giralt and Guardia (2021), with whom the case is held.
 
 What is measured is the engine's :func:`figures`, the numbers the page shows; the page draws the
-port (``simulate/lagrange.ts``), held to this engine by ``engine-cases.json``.
+port (``simulate/lagrange.ts``), held to this engine by ``simulate/cases``.
 """
 
 from __future__ import annotations

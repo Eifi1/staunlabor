@@ -1,0 +1,194 @@
+{
+  "experiments": {
+    "inductionhob": {
+      "at": {
+        "hob": "Under a glass plate lies a flat coil of copper wire. Nothing glows here, and no flame burns. With a steel pan above it, the water in the pan boils after a few minutes. No heat arises in the glass itself; it gets warm mainly from the hot pan standing on it.",
+        "play": "Swap the pan for one of aluminium, lift it, or make its bottom as thin as household foil. When does the water still get hot?"
+      },
+      "view_scene": "The hob cut open: the coil under the glass, its field, and the pan of water above",
+      "view_chart": "The strength of the current in the bottom of the pan, from its lower face upwards",
+      "view_trick": "The resistance a bottom of steel or aluminium adds to the coil, over its thickness",
+      "scene": {
+        "pan": "Pan: {{w}} W",
+        "coil": "Coil: {{w}} W",
+        "glass": "Glass: 0 W",
+        "time": "after {{min}} min"
+      },
+      "chart": {
+        "up": "Current in the bottom, compared with its lower face",
+        "along": "Height within the bottom in mm, from below",
+        "skin": "skin depth {{mm}} mm",
+        "beyond": "skin depth {{mm}} mm: the bottom is thinner",
+        "caption": "On the left the lower face, on the right the side towards the water. Dashed: up to here the current in a thick bottom has fallen to a good third."
+      },
+      "trick": {
+        "up": "Resistance the bottom adds, in Ω",
+        "along": "Thickness of the bottom in mm",
+        "steel": "steel",
+        "aluminium": "aluminium",
+        "foil": "household foil, {{mm}} mm",
+        "coil": "the coil itself: {{ohm}} Ω",
+        "caption": "The higher the curve, the more heat arises in the pan for the same current. The dots: a bottom of 3 mm in each metal, and the foil. Each mark to the right means ten times as thick."
+      },
+      "play": {
+        "title": "Try the pans",
+        "hint": "A litre of water at 20 °C, thirty times faster than in reality. Every change starts with fresh water.",
+        "caption": "The stronger the colour, the more heat arises there. The rings are the magnetic field; it changes direction many thousand times a second. The bottom is not drawn to scale.",
+        "metal": "Bottom of the pan made of",
+        "metals": {
+          "steel": "Steel",
+          "magnetic": "Stainless steel, magnetic",
+          "stainless": "Stainless steel, not magnetic",
+          "aluminium": "Aluminium",
+          "copper": "Copper"
+        },
+        "foil": "Bottom of household foil",
+        "thickness": "Thickness of the bottom",
+        "thickness_hint": "The marks: household foil at 0.016 mm and the bottom at the start, 3 mm.",
+        "gap": "Distance to the coil",
+        "gap_hint": "At 5 mm the pan stands on the glass. Beyond that you lift it.",
+        "asked": "Power asked for",
+        "asked_hint": "This much heat is to arise in the pan. The hob sets its current for it, 30 A at most.",
+        "khz": "Frequency",
+        "khz_hint": "How many thousand times a second the current in the coil goes to and fro. About 25 to 50 kHz are usual.",
+        "pan_tile": "Heat in the pan",
+        "coil_tile": "Heat in the coil",
+        "share_tile": "Share of the pan",
+        "amps_tile": "Current in the coil",
+        "skin_tile": "Skin depth",
+        "sheet_tile": "Resistance of a square",
+        "ohm_tile": "Added to the coil",
+        "boil_tile": "Time to boiling",
+        "boil_note": "1 litre, no losses to the air",
+        "most": "the most the hob gives",
+        "status": {
+          "reached": "With {{amps}} A in the coil the pan gets the {{pan}} W asked for. The coil itself warms with {{coil}} W.",
+          "limited": "The hob gives its full {{amps}} A, and yet the pan gets only {{pan}} W. In the coil it is {{coil}} W.",
+          "losing": "The hob gives its full {{amps}} A, but the coil heats itself with {{coil}} W, more than the pan with {{pan}} W. A real hob notices and switches off.",
+          "boils": "The water is boiling."
+        }
+      },
+      "model": {
+        "intro": "Through the coil runs a current that goes to and fro some 24,000 times a second. The magnetic field changes with it. A changing field drives currents round in circles in any metal, so-called eddy currents. They heat the metal they run through. Glass conducts no current, so no heat arises in it.",
+        "second_coil": "The bottom of the pan acts like a second coil with a single turn. Two coils with no wire between them are also shown in:",
+        "skin": "A changing current does not fill the whole metal but crowds towards the side of the coil. The skin depth δ says about how thick this layer is: there the current has fallen to a good third. Magnetic metal makes the layer thin, so does metal that conducts well, and so does a higher frequency.",
+        "skin_numbers": "At 24 kHz this is 0.11 mm in the steel here and 0.55 mm in aluminium, five times as much. The steel is magnetic, the aluminium is not.",
+        "sheet": "Current gets through a thin layer less easily than through a thick one. This is measured on a square of the bottom; its size does not matter. In a thick bottom the skin depth counts, in a very thin one the thickness of the bottom itself.",
+        "sheet_numbers": "The steel has 2.09 mΩ, a thick bottom of aluminium 0.052 mΩ, a fortieth of that. Aluminium conducts about eight times as well as this steel, and the current has five times as much room.",
+        "heat": "The coil feels the pan as an extra resistance. Times the current squared, it gives the heat in the pan. The same current also heats the copper wire of the coil. The larger the part of the pan beside that of the wire, the more of the heat ends up in the pan.",
+        "heat_numbers": "The steel adds 2.28 Ω, the aluminium 0.118 Ω, and the wire of the coil has 0.144 Ω. So with steel 28.1 A are enough for 1800 W, and 94 per cent of the heat arises in the pan. With aluminium even 30 A give only 106 W, and the coil gets more, 129 W.",
+        "others": "Eddy currents not only heat, they also brake:",
+        "kitchen": "Is this thriftier than an ordinary ring? In measurements by an American institute in 2014, 75 to 78 per cent of the energy reached the water with two induction units. With an open heating coil it was 83 per cent under a large pot and 42 under a small one. Gas reached 35 and 30 per cent, though measured in cooler air."
+      },
+      "computed": {
+        "system": "The page works out the resistance the pan adds to the coil from the magnetic field. It then sets the current so that the power asked for arises, but never above 30 A. With this power the water gets warmer frame by frame.",
+        "integral": "The formula is by Acero and others (2020). It takes the field of the coil apart into waves of every width. Narrow waves die away quickly above the coil, so a small distance helps. S sums up the 25 turns, φ says what the bottom makes of each wave. The page works the sum out in 200 steps.",
+        "layer": "This is how a bottom of thickness d answers a wave. φ₁ holds for a bottom of any great thickness, the fraction after it for what leaves again at the upper face.",
+        "between": "Between thick and thin, this formula holds for the resistance of a square and for the curve of the current. It is derived here, for a field that comes only from below.",
+        "chosen": "The coil is the one from the calculation by Acero: 25 turns between 25 and 75 mm radius, 5 mm under the pan. Chosen for this page are the limit of 30 A, the litre of water and the 1800 W. The values of the metals are in a table on Wikipedia; the one for copper is misprinted there by a factor of ten.",
+        "left_out": "Missing are the magnetic core under the coil, which strengthens its field, and the heat from magnetising the steel over and over; Wikipedia puts it at less than a tenth. Real steel is harder to magnetise further in strong fields, here it always stays the same. At high frequency the wires of the coil heat up in addition; this is missing too, as are the losses of the electronics and of the water to the air."
+      },
+      "sweet": {
+        "trick": "Why does aluminium hardly get warm? Because it is not magnetic, one often hears. That is only half the answer. It simply conducts too well: the current finds so much room that it hardly meets any resistance. For the same current in the coil the steel pan gets 19 times as much heat.",
+        "foil": "Take the room away from the current, and aluminium heats too. In this model a bottom of household foil, 0.016 mm, adds 2.73 Ω, more than the steel. Thinner still is not always better: below 0.009 mm too little current flows. This is no experiment for home: makers prohibit aluminium foil on the hob, it can melt.",
+        "steel": "Steel makes its own thin layer, because it is magnetic. That is why its bottom may be thick. A higher frequency helps aluminium as well: at 100 kHz it gets 219 instead of 106 W in this model. There are hobs that heat aluminium and copper in this way too."
+      },
+      "symbols": {
+        "delta": "skin depth: up to there the current falls to a good third",
+        "rho": "resistivity of the metal: how badly it conducts",
+        "mur": "how much stronger the magnetic field gets in the metal than in empty space: 200 in steel, 1 in aluminium",
+        "mu0": "magnetic constant, 4π · 10⁻⁷",
+        "omega": "angular frequency: 2π times the frequency",
+        "f": "frequency of the current in the coil",
+        "Rs": "resistance of a square of the bottom, from edge to edge",
+        "d": "thickness of the bottom",
+        "P": "heat that arises in the pan every second",
+        "I": "current in the coil (root mean square)",
+        "Rpan": "resistance the pan adds to the coil",
+        "Rcoil": "resistance of the copper wire in the coil",
+        "eta": "share of the heat that arises in the pan",
+        "z": "distance from the coil to the bottom of the pan",
+        "ai": "radius of the i-th turn",
+        "beta": "how narrow the waves are into which the field is taken apart",
+        "J1": "Bessel function: the wave pattern of a ring",
+        "phi": "answer of the bottom to a wave",
+        "j": "the imaginary unit: shifts an oscillation by a quarter of its period",
+        "phi1": "answer of a bottom of any great thickness",
+        "kappa": "how quickly a wave dies away in the metal",
+        "gamma": "how quickly the field dies away and shifts in the metal",
+        "x": "height within the bottom, from the lower face",
+        "J": "current density: current through every square metre of cross-section"
+      }
+    },
+    "checks": {
+      "cases": {
+        "inductionhob": {
+          "skin": {
+            "title": "How deep the current reaches in aluminium",
+            "setting": "Bottom of aluminium, 24 kHz.",
+            "reads": "The table on Wikipedia, after Moreland (1973): 0.022 inch, so 0.559 mm.",
+            "why": "Checks the formula for the skin depth: 0.548 mm. The table rounds to a thousandth of an inch; that much deviation is allowed."
+          },
+          "square": {
+            "title": "A square of magnetic stainless steel",
+            "setting": "Bottom of magnetic stainless steel, 3 mm thick, 24 kHz.",
+            "reads": "The same table: 3.5 mΩ for stainless steel 432.",
+            "why": "Checks the resistance of a thick bottom: 3.43 mΩ. The table rounds; three per cent are allowed."
+          },
+          "foil": {
+            "title": "A bottom of household foil",
+            "setting": "Bottom of aluminium, 0.016 mm thick, 24 kHz.",
+            "reads": "Wikipedia: where the metal is thinner than the skin depth, its thickness counts. Household foil is typically 0.016 mm thick.",
+            "why": "Checks the thin bottom: 1.78 mΩ, 34 times as much as at 3 mm."
+          },
+          "coil": {
+            "title": "How much the coil heats",
+            "setting": "Pan of aluminium; the hob gives its full 30 A.",
+            "reads": "Acero and others (2020): the resistance of a coil of 25 turns with 30 fine strands.",
+            "why": "Checks the heat the hob itself loses: 129.3 W."
+          },
+          "pan": {
+            "title": "What the steel pan adds",
+            "setting": "Bottom of steel, 3 mm thick, 5 mm above the coil, 24 kHz.",
+            "reads": "Acero and others (2020), equations 2 to 5.",
+            "why": "Works the integral out a second time, at other places and in other steps: 2.277 Ω."
+          },
+          "boil": {
+            "title": "A litre to the boil",
+            "setting": "Pan of steel, 1800 W, a litre of water at 20 °C.",
+            "reads": "Wikipedia: a kilogram of water takes about 4184 J for one degree.",
+            "why": "Checks the time to boiling, with no losses to the air: 186 s.",
+            "step": "For 80 degrees a litre takes 334,720 J. At 1800 J a second this lasts 186 s."
+          }
+        }
+      },
+      "symbols": {
+        "inductionhob_delta": "skin depth: up to there the current falls to a good third",
+        "inductionhob_rho": "resistivity of the metal: how badly it conducts",
+        "inductionhob_omega": "angular frequency: 2π times the frequency",
+        "inductionhob_mu0": "magnetic constant, 4π · 10⁻⁷",
+        "inductionhob_mur": "how much stronger the magnetic field gets in the metal than in empty space: 200 in steel, 1 in aluminium",
+        "inductionhob_Rs": "resistance of a square of the bottom, from edge to edge",
+        "inductionhob_d": "thickness of the bottom",
+        "inductionhob_I": "current in the coil (root mean square)",
+        "inductionhob_Rpan": "resistance the pan adds to the coil",
+        "inductionhob_phi": "answer of the bottom to a wave",
+        "inductionhob_z": "distance from the coil to the bottom of the pan",
+        "inductionhob_ai": "radius of the i-th turn",
+        "inductionhob_J1": "Bessel function: the wave pattern of a ring",
+        "inductionhob_beta": "how narrow the waves are into which the field is taken apart",
+        "inductionhob_P": "heat that arises in the pan every second",
+        "inductionhob_Pcoil": "heat that arises in the coil every second",
+        "inductionhob_n": "number of turns: 25",
+        "inductionhob_l": "mean length of a turn",
+        "inductionhob_ns": "number of fine strands in the cable of the coil: 30",
+        "inductionhob_sigma": "conductivity of the copper",
+        "inductionhob_rs": "radius of a fine strand: 0.1 mm",
+        "inductionhob_t": "time to boiling",
+        "inductionhob_m": "mass of the water: 1 kg",
+        "inductionhob_c": "heat that warms a kilogram of water by one degree",
+        "inductionhob_dT": "warming, from 20 to 100 °C"
+      }
+    }
+  }
+}

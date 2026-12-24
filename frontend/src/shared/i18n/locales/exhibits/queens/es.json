@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "queens": {
+      "at": {
+        "board": "Un tablero de ajedrez y ocho damas. Una dama se mueve en horizontal, en vertical y en diagonal, tan lejos como quiera. Coloque las ocho de modo que ninguna esté en la línea de otra.",
+        "page": "Aquí coloca usted las damas, o busca la página. Pone una dama en cada fila, de arriba abajo. Si en una fila no queda ninguna casilla libre, retira la última dama y prueba la casilla siguiente. Un árbol muestra dónde ha estado ya y qué le queda por delante.",
+        "history": "El ajedrecista Max Bezzel planteó el problema en 1848. Franz Nauck dio las 92 soluciones en 1850. Carl Friedrich Gauss, a quien se le suele atribuir, había encontrado 72 hasta entonces. Que no hay más de 92 lo demostraron en 1874 James Glaisher y Emil Pauls."
+      },
+      "view_board": "Tablero de ajedrez en el que usted coloca damas",
+      "view_tree": "Árbol de todas las posiciones sin conflicto, una fila debajo de otra",
+      "view_ways": "Barras para cuatro maneras de buscar: cuántas posiciones hay que mirar en cada una",
+      "view_levels": "Dos barras por fila: todas las posiciones y las que no tienen conflicto",
+      "square": {
+        "queen": "Fila {{row}}, casilla {{column}}: dama",
+        "free": "Fila {{row}}, casilla {{column}}: libre",
+        "threatened": "Fila {{row}}, casilla {{column}}: amenazada"
+      },
+      "play": {
+        "title": "El tablero",
+        "hint": "Toque una casilla para poner o quitar una dama. «Buscar» avanza paso a paso, «Otra solución» salta hasta la siguiente.",
+        "search": "Buscar",
+        "clear": "Vaciar el tablero",
+        "next": "Otra solución",
+        "pace": "Ritmo de la búsqueda",
+        "paces": {
+          "slow": "Para mirar",
+          "fast": "Rápido",
+          "full": "Muy rápido"
+        },
+        "board_caption": "Puntos rojos: casillas amenazadas. Líneas rojas: damas que se amenazan.",
+        "tree_caption": "Cada trazo pone una dama en la fila siguiente; los puntos de abajo son las soluciones. En color: ya mirado. Grueso: las damas del tablero, si están seguidas desde arriba y sin conflicto.",
+        "side": "Filas y damas",
+        "boards": "Posiciones miradas",
+        "boards_note": "de {{all}}, con el tablero vacío",
+        "tests": "Casillas probadas",
+        "tests_note": "si allí una dama estaría amenazada",
+        "found": "Soluciones halladas",
+        "found_note": "de {{all}}",
+        "free": "Casillas libres",
+        "free_note": "ni ocupadas ni amenazadas",
+        "possible": "Soluciones posibles",
+        "possible_note": "con las damas tal como están",
+        "count": "{{n}} × {{n}} casillas, {{n}} damas: hay {{ways}} maneras de colocarlas. Correctas entre ellas: {{all}}.",
+        "families": "Contando una sola vez las giradas y reflejadas: {{families}}.",
+        "status": {
+          "start": "Un tablero vacío para {{n}} damas.",
+          "clash": "Dos damas se amenazan.",
+          "clashes": "Parejas de damas que se amenazan: {{pairs}}.",
+          "going": "Por ahora ninguna dama amenaza a otra. Faltan todavía: {{missing}}.",
+          "lost": "Ninguna amenaza aún a otra y quedan casillas libres. Aun así, desde aquí ningún camino lleva a una solución.",
+          "stuck": "Ya no queda ninguna casilla libre. Faltan todavía: {{missing}}. Hay que quitar una dama.",
+          "hopeless": "Este tablero no tiene solución, se empiece como se empiece.",
+          "solved": "¡Conseguido! La búsqueda encuentra esta solución como n.º {{i}} de {{all}}.",
+          "begin": "La búsqueda empieza en la fila 1.",
+          "set": "Fila {{row}}: dama puesta en la siguiente casilla libre.",
+          "back": "Fila {{row}}: dama retirada. Debajo de ella todo está probado.",
+          "found": "Solución n.º {{i}} de {{all}}.",
+          "done": "Terminado, todo probado. Soluciones: {{all}}. Posiciones miradas: {{boards}}.",
+          "none": "Terminado, todo probado: este tablero no tiene solución. Posiciones miradas: {{boards}}."
+        }
+      },
+      "ways": {
+        "anywhere": "Ocho casillas cualesquiera",
+        "row": "Una dama en cada fila",
+        "column": "Una en cada fila y columna",
+        "back": "Volver atrás al primer conflicto",
+        "time_anywhere": "140 años",
+        "time_row": "194 días",
+        "time_column": "11 horas",
+        "time_back": "34 minutos"
+      },
+      "levels_axis": "Filas con una dama",
+      "sweet": {
+        "early": "Mirar una por una todas las posiciones completas, a una por segundo, llevaría 140 años. Pero basta con una dama en cada fila, pues dos en la misma se amenazan de todos modos. Así quedan 194 días. El verdadero truco es comprobar después de cada dama. Si ya las dos primeras se amenazan, nadie tiene que mirar las 262 144 maneras de ocupar las otras seis filas.",
+        "ways_caption": "Posiciones que hay que mirar y el tiempo a una por segundo. Cada tramo de una barra significa diez veces más. Al volver atrás cuentan también las posiciones con menos de ocho damas.",
+        "rows": "Fila por fila se ve lo que se ahorra. Eligiendo libremente habría con cada fila ocho veces más posiciones. Sin conflicto, el máximo se da con cinco damas, 568, y luego vuelven a ser menos. En total, con el tablero vacío, la búsqueda mira 2057 posiciones, y no se le escapa ninguna solución.",
+        "levels_caption": "A la izquierda, todas las posiciones con una dama en cada fila hasta ahí; a la derecha, con su número, las que no tienen conflicto. De línea a línea son mil veces más.",
+        "lost": "La búsqueda no sabe mirar hacia delante. Con la primera dama en la esquina y la segunda en la tercera casilla de la segunda fila, ninguna amenaza a la otra. Sin embargo, así ya no hay solución. La búsqueda solo lo nota cuando ha recorrido las 38 posiciones con estas dos."
+      },
+      "model": {
+        "intro": "Ocho damas tienen ocho filas, y dos en la misma fila se amenazan. Por eso hay exactamente una en cada fila. Una posición no es entonces más que una lista de ocho números: para cada fila, la columna de su dama.",
+        "rule": "La regla para dos damas: ni en la misma columna ni en la misma diagonal. Están en una diagonal si las separan tantas columnas como filas. Que haya una tercera entre ellas no cuenta aquí.",
+        "ways": "Hay este número de maneras de elegir ocho de 64 casillas. Por cada solución hay 48 millones de posiciones.",
+        "fewer": "Con una dama en cada fila quedan 8⁸ = 16 777 216 posiciones. Si además hay solo una en cada columna, son 8! = 40 320.",
+        "cut": "Este número de posiciones completas se descarta con solo comprobar las dos primeras filas. De las 64 maneras de poner allí una dama por fila, 22 son erróneas, y cada una tendría 8⁶ continuaciones.",
+        "families": "Si se gira o se refleja una solución, resulta otra solución. De once soluciones salen así ocho de cada una. Una duodécima queda igual tras media vuelta y da solo cuatro.",
+        "sizes": "En otros tableros es distinto. Con dos y con tres damas es imposible, con cinco hay diez maneras, con seis solo cuatro, con diez 724. Nadie conoce una fórmula exacta: hay que contar. Para 27 damas el cálculo duró algo más de un año, hasta 2016, en chips configurados para ello: 234 907 967 154 122 528 soluciones. La Enciclopedia en línea de sucesiones de números enteros (OEIS) recoge ya valores hasta 30 damas."
+      },
+      "computed": {
+        "search": "La búsqueda va fila por fila de arriba abajo y, en cada fila, de izquierda a derecha. Pone la dama en la primera casilla que no amenaza ninguna de arriba. Si no la hay, retira la dama de encima y sigue allí por la casilla siguiente. En informática se llama «backtracking» o vuelta atrás. Así no se salta nada: cuando termina, es seguro que no hay más de 92 soluciones.",
+        "boards": "Todas las posiciones que mira la búsqueda, ordenadas por el número de damas: del tablero vacío a las 92 soluciones.",
+        "tests": "Este número de veces comprueba si una casilla está amenazada: en cada posición aún incompleta, las ocho casillas de la fila siguiente. Hasta la primera solución son 876 pruebas.",
+        "page": "Si coloca usted las damas, la página busca de nuevo tras cada toque, y sus damas se quedan donde están. Por eso sabe cuántas soluciones son todavía posibles.",
+        "left_out": "Se dejan de lado los atajos. Quien aprovecha las imágenes reflejadas solo tiene que probar la mitad de la primera fila. Quien quiere una sola solución no necesita buscar, pues hay recetas para todos los tableros a partir de cuatro filas. También se pueden poner todas las damas y mover una y otra vez una amenazada a una casilla mejor. Un informe de 1992 coloca así un millón de damas en menos de cuatro minutos."
+      },
+      "symbols": {
+        "c": "columnas de las damas en las filas i y j",
+        "ij": "números de dos filas, contadas desde arriba",
+        "A": "número de maneras de poner ocho damas en 64 casillas",
+        "W": "posiciones completas con una dama en cada fila que ya nadie tiene que mirar",
+        "all": "número de todas las soluciones",
+        "eleven": "soluciones que no coinciden con ninguno de sus giros",
+        "alike": "tantas soluciones distintas salen al girar y reflejar",
+        "B": "número de posiciones que mira la búsqueda",
+        "bk": "de ellas, las que tienen k damas",
+        "k": "número de damas en el tablero",
+        "T": "número de veces que se comprueba si una casilla está amenazada",
+        "b8": "posiciones completas, es decir, las soluciones"
+      }
+    },
+    "checks": {
+      "cases": {
+        "queens": {
+          "ways": {
+            "title": "Más de cuatro mil millones de maneras",
+            "setting": "Ocho filas, tablero vacío.",
+            "reads": "Ocho de 64 casillas: 64 · 63 · … · 57 dividido por 8 · 7 · … · 1 da 4 426 165 368 (Wikipedia).",
+            "why": "Comprueba cuántas maneras de colocar las damas indica la página."
+          },
+          "families": {
+            "title": "Once veces ocho y una vez cuatro",
+            "setting": "Ocho filas, la búsqueda terminada.",
+            "reads": "Once soluciones básicas dan ocho cada una al girar y reflejar, la duodécima da cuatro: 88 + 4 = 92 (Wikipedia).",
+            "why": "Comprueba el número de soluciones por otro camino: se giran y reflejan las doce básicas y se cuenta lo que sale."
+          },
+          "four": {
+            "title": "Cuatro damas, todo a mano",
+            "setting": "Cuatro filas, la búsqueda terminada.",
+            "reads": "Con cero a cuatro damas hay 1, 4, 6, 4 y 2 posiciones sin conflicto, en total 17 (OEIS A319283).",
+            "why": "Comprueba toda la búsqueda en un tablero que se puede recorrer sobre el papel."
+          },
+          "nodes": {
+            "title": "2057 posiciones en vez de miles de millones",
+            "setting": "Ocho filas, la búsqueda terminada.",
+            "reads": "Con cero a ocho damas hay 1, 8, 42, 140, 344, 568, 550, 312 y 92 posiciones sin conflicto (OEIS A319235), en total 2057.",
+            "why": "Comprueba que la búsqueda mira cada una exactamente una vez."
+          },
+          "tests": {
+            "title": "15 720 casillas probadas",
+            "setting": "Ocho filas, la búsqueda terminada.",
+            "reads": "En cada posición aún incompleta se prueban las ocho casillas de la fila siguiente: 8 · (2057 − 92) = 15 720 (Wikipedia).",
+            "why": "Comprueba que la búsqueda no se salta ninguna casilla ni prueba ninguna dos veces.",
+            "step": "La fuente solo da el resultado y habla de posiciones comprobadas. La cuenta con ocho casillas por cada posición incompleta da exactamente ese número."
+          },
+          "first": {
+            "title": "La primera solución tras 876 pruebas",
+            "setting": "Ocho filas, una vez «Otra solución».",
+            "reads": "El programa del libro de texto de Niklaus Wirth prueba 876 casillas hasta la primera solución (tabla 3.2).",
+            "why": "Comprueba también el orden de la búsqueda, no solo su final."
+          }
+        }
+      },
+      "symbols": {
+        "queens_A": "número de maneras de colocar ocho damas",
+        "queens_L": "número de soluciones",
+        "queens_B": "número de posiciones que mira la búsqueda",
+        "queens_T": "número de casillas probadas",
+        "queens_T1": "casillas probadas hasta la primera solución"
+      }
+    }
+  }
+}

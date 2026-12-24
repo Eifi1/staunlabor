@@ -1,0 +1,188 @@
+{
+  "experiments": {
+    "geyser": {
+      "at": {
+        "shaft": "Un puits étroit dans le sol, sur le modèle du geyser Old Faithful, au parc national de Yellowstone : il se remplit d’eau chaude et il est chauffé par le bas. Pendant une heure et demie, il ne se passe presque rien en haut. Puis un jet monte à 40 m, et tout recommence.",
+        "try": "Vous regardez dans le puits et voyez à côté quelle température a l’eau à chaque profondeur et à laquelle elle y bouillirait. Vous choisissez la profondeur de l’eau, la force du chauffage et l’eau qui arrive.",
+        "weak": "Si vous chauffez peu, il n’y a pas d’éruption. L’eau bout alors bel et bien sans arrêt, mais seulement en haut."
+      },
+      "view_shaft": "Le puits du geyser en coupe et, à côté, la température de l’eau et son point d’ébullition à chaque profondeur",
+      "view_wait": "Les températures en bas, au milieu et en haut du puits d’une éruption à la suivante",
+      "view_trick": "Le point d’ébullition à chaque profondeur avant et après le premier débordement, avec la température de l’eau",
+      "play": {
+        "title": "Regarder dans le puits",
+        "hint": "Laissez le puits se remplir et attendez l’éruption. Chauffez ensuite moins fort.",
+        "jump": "À l’éruption",
+        "faithful": "Comme Old Faithful",
+        "weak": "Trop peu chauffé",
+        "depth": "Profondeur de l’eau",
+        "depth_hint": "Celle de l’eau quand le puits est plein. Le repère marque les 15 m d’Old Faithful.",
+        "power": "Chaleur d’en bas",
+        "power_hint": "De l’eau chaude et de la vapeur venues des profondeurs l’apportent. Le repère est choisi pour que les pauses durent comme à Old Faithful.",
+        "inflow": "Arrivée d’eau",
+        "inflow_hint": "De l’eau à 80 °C. À 5 litres par seconde, le puits d’Old Faithful est plein après 75 minutes.",
+        "eruption": "Les éruptions sont",
+        "long": "longues : puits vide",
+        "short": "courtes : un tiers reste",
+        "caption": "À gauche le puits, à droite, à la même hauteur, la température de son eau (barres) et son point d’ébullition (ligne). Là où une barre touche la ligne, l’eau bout ; en plein, ce qui est plus chaud que son point d’ébullition. Les minutes comptent depuis le début de la dernière éruption. Le jet est dessiné à plus petite échelle que le puits.",
+        "since": "après {{min}} min",
+        "interval_tile": "D’une éruption à l’autre",
+        "bottom_tile": "En bas, à la fin",
+        "floor_tile": "Ébullition au fond",
+        "height_tile": "Hauteur du jet",
+        "speed_tile": "Vitesse au sol",
+        "thrown_tile": "Eau par éruption",
+        "lasts_tile": "Durée de l’éruption",
+        "steam_tile": "Devient vapeur",
+        "status": {
+          "filling": "Le puits se remplit : {{level}} m sur {{depth}}.",
+          "heating": "Le puits est plein et se réchauffe. Il manque encore {{k}} °C à l’eau du haut pour bouillir.",
+          "simmering": "En haut, l’eau bout et éclabousse. Au milieu, il manque encore {{k}} °C pour qu’un débordement déclenche tout.",
+          "spring": "En haut, l’eau bout et éclabousse, et cela en reste là : pour une éruption, il faudrait plus de {{kw}} kW de chaleur.",
+          "splash": "Le premier débordement est sorti : 2 m d’eau en moins pressent vers le bas. Au milieu, l’eau est à {{hot}} °C, et elle y bout maintenant dès {{boils}} °C.",
+          "erupting": "Éruption : à toute profondeur, une partie de l’eau devient vapeur et projette le reste dehors, jusqu’à {{h}} m de haut."
+        }
+      },
+      "scene": {
+        "heat": "chaleur d’en bas",
+        "water": "Barres : température de l’eau",
+        "curve": "Ligne : là, elle bout"
+      },
+      "film": {
+        "faster": "Accéléré : {{k}} fois plus vite",
+        "still": "Temps arrêté"
+      },
+      "wait": {
+        "axis_temp": "température en °C",
+        "axis_time": "minutes depuis la fin de la dernière éruption",
+        "full": "plein",
+        "bottom": "bas",
+        "middle": "milieu",
+        "top": "haut",
+        "caption": "Une pause du début à la fin : la température que prend l’eau en bas, au milieu et en haut, dès qu’elle y est. En tirets, le point d’ébullition à la surface, 92 °C. Quand l’eau du haut l’atteint dans le puits plein, elle déborde."
+      },
+      "trick": {
+        "axis_depth": "profondeur sous le niveau plein",
+        "axis_temp": "température en °C",
+        "caption": "Votre puits à la fin de la pause, juste après le premier débordement. En tirets, le point d’ébullition avant ; en trait plein, après. Là où une barre dépasse le trait plein (en couleur pleine), l’eau est maintenant trop chaude."
+      },
+      "model": {
+        "intro": "Le puits est celui avec lequel Kieran O’Hara et E. K. Esawi ont calculé Old Faithful en 2013 : 1,5 m² de section, 15 m d’eau, en trois portions l’une sur l’autre, chacune bien mélangée. C’est une forte simplification d’un vrai puits, étroit et tortueux.",
+        "pressure": "À la profondeur z pressent l’air et, en plus, l’eau du dessus. À Yellowstone, à 2240 m d’altitude, cela fait 772 hPa à la surface et près de trois fois plus à 15 m de profondeur.",
+        "boiling": "Plus la pression est forte, plus l’eau doit chauffer avant de bouillir (équation de Clausius et Clapeyron).",
+        "curve": "Ainsi l’eau bout dès 92 °C à la surface, à 106 °C à 5 m de profondeur et à 116 °C à 10 m. Chaque portion bout d’abord en haut, là où le moins d’eau pèse sur elle.",
+        "splash": "Quand la portion du haut du puits plein bout, un débordement jette dehors deux mètres d’eau. C’est de cela, 0,2 bar, que la pression a baissé dans Old Faithful juste avant une éruption. Si la portion du milieu bout alors aussi, le puits se vide. Sinon, l’eau retombe et le chauffage continue.",
+        "threshold": "Pour en arriver là, il faut qu’assez de chaleur vienne d’en bas. Pour 15 m de profondeur, ce sont 157 kW dans ce modèle. Avec moins, le milieu reste trop froid et seul le haut bout.",
+        "steam": "Quand la pression disparaît, l’eau est plus chaude qu’elle ne peut l’être. La chaleur en trop en change une partie en vapeur.",
+        "steam_numbers": "À 116 °C, 4,3 % de l’eau du bas devient vapeur ; sur tout le puits, c’est 2,1 %. Cela paraît peu, mais un kilogramme d’eau donne ainsi 47 litres de vapeur.",
+        "jet": "Ce que la vapeur pourrait fournir au mieux, puis la hauteur et la vitesse du jet, qui en reçoit une part η.",
+        "jet_numbers": "Employé en entier, ce travail lancerait l’eau à 126 m de haut. Old Faithful atteint 40 m en moyenne ; η = 0,32 est réglé pour cela. Le reste se perd, sans doute surtout parce que le jet frotte, tourbillonne et entraîne de l’air. Ici, l’eau quitte le sol à 101 km/h."
+      },
+      "computed": {
+        "system": "Dans le puits plein, ce sont trois équations différentielles du premier ordre, une par portion d’eau. Chacune cède de la chaleur à celle du dessus, d’autant plus que l’écart est grand.",
+        "balance": "La chaleur entre par le bas ; en haut, elle reste jusqu’à ce que l’eau bouille.",
+        "solved": "Le navigateur calcule par pas de deux secondes : il mélange l’eau qui arrive, transmet la chaleur vers le haut et vérifie si une portion a atteint son point d’ébullition. Si elle bout, le surplus monte en vapeur dans la suivante et la réchauffe. Sans éruption pendant un jour, le puits compte comme source bouillante.",
+        "set": "Sont réglés, et non prédits, les 470 kW de chaleur, pour que 92 minutes passent, la part η et la vitesse à laquelle le puits se vide. Les 66 minutes après une éruption courte en découlent. Pourquoi certaines éruptions sont courtes, le modèle ne l’explique pas.",
+        "left_out": "Laissés de côté : une chambre latérale où s’amasse de la vapeur, comme on en soupçonne sous plusieurs geysers ; les étranglements du puits ; les gaz dans l’eau ; la chaleur perdue dans la roche et l’air ; l’eau qui arrive une fois le puits plein. Les vrais geysers sont aussi moins réguliers : Old Faithful éclabousse souvent pendant des minutes avant son éruption, et ses pauses varient beaucoup."
+      },
+      "sweet": {
+        "trick": "L’eau ne bout pas toujours à la même température : plus on la presse, plus elle peut devenir chaude. Tout en haut du puits, elle bout ici à 92 °C, et 15 m plus bas à 123 °C seulement. C’est pourquoi l’eau du bas monte à 116 °C et reste calme. L’eau du dessus la tient fermée comme un couvercle.",
+        "numbers": "À la fin, l’eau du haut bout et déborde. Une fois deux mètres dehors, l’eau du milieu bout dès 101 °C, or elle est à 104 °C. Une partie devient vapeur et jette dehors ce qui pèse sur elle. L’eau du bas perd alors son couvercle elle aussi.",
+        "wait": "Après cela, le puits est vide, d’où la pause : il se remplit en 75 minutes et il lui en faut encore 14 pour que le haut bouille de nouveau. Dans ce modèle, il ne bout sans arrêt que s’il vient trop peu de chaleur : il la perd alors en haut, et le milieu n’est jamais assez chaud.",
+        "rangers": "Si une éruption courte laisse le tiers du bas dans le puits, il est plus vite plein, et la suivante vient dans ce modèle après 66 minutes au lieu de 92. C’est aussi ce que prédisaient les gardes d’Old Faithful en 2004 : 65 minutes après une éruption courte, 92 après une longue. Ses pauses se sont allongées depuis ; début 2025, leur médiane était de 102 minutes."
+      },
+      "symbols": {
+        "p": "pression à la profondeur z",
+        "p0": "pression de l’air à la surface, 77 200 Pa",
+        "rho": "masse volumique de l’eau chaude, 960 kg/m³",
+        "g": "accélération de la pesanteur, 9,81 m/s²",
+        "z": "profondeur sous la surface de l’eau",
+        "Ts": "point d’ébullition à la pression p",
+        "hundred": "point d’ébullition de 100 °C (373,15 K) à 101 325 Pa",
+        "R": "constante des gaz, 8,314 J/(mol K)",
+        "M": "masse d’une mole d’eau, 0,018 kg",
+        "L": "chaleur qui change un kilogramme d’eau en vapeur, 2,257 MJ",
+        "P": "puissance de chauffe d’en bas",
+        "K": "chaleur qui passe d’une portion à la suivante par degré d’écart, 18 000 W/K",
+        "d": "profondeur de l’eau dans le puits plein",
+        "Tsz": "point d’ébullition sous autant d’eau",
+        "x": "part de l’eau qui devient vapeur",
+        "c": "chaleur qui réchauffe un kilogramme d’eau de 1 K, 4190 J",
+        "T": "température de l’eau avant l’éruption",
+        "T0": "point d’ébullition à la surface, 365,5 K",
+        "w": "travail que fournit au mieux un kilogramme d’eau",
+        "wmean": "le même, en moyenne sur le puits, 1235 J/kg",
+        "eta": "part que le jet en reçoit, 0,32",
+        "h": "hauteur du jet",
+        "v": "vitesse de l’eau au sol",
+        "T123": "température en bas, au milieu et en haut",
+        "m": "masse d’une portion, 7200 kg pour 15 m",
+        "t": "temps"
+      }
+    },
+    "checks": {
+      "cases": {
+        "geyser": {
+          "thin_air": {
+            "title": "Point d’ébullition à Old Faithful : 93 °C",
+            "setting": "La surface de l’eau, à 2240 m d’altitude.",
+            "reads": "La feuille d’information du parc national dit qu’à cette altitude, 2245 m, l’eau bout à 93 °C.",
+            "why": "Vérifie l’extrémité haute de la courbe d’ébullition. La page calcule avec l’atmosphère standard, 772 hPa, et se trouve 0,6 °C plus bas ; la feuille arrondit au degré."
+          },
+          "weight": {
+            "title": "Sous quatre mètres d’eau : 105 °C",
+            "setting": "Le puits de la page, à 11 m sous le sol.",
+            "reads": "O’Hara et Esawi donnent un point d’ébullition de 105 °C à 11 m de profondeur dans le puits. L’eau n’y monte jamais à moins d’environ 7 m sous le sol.",
+            "why": "Vérifie de combien le poids de l’eau élève le point d’ébullition. À la main : 11 − 7 = 4 m d’eau. La page trouve 103,6 °C ; un demi-mètre de plus ou de moins fait un peu plus de 1 °C."
+          },
+          "long_wait": {
+            "title": "Après une éruption longue : 92 minutes",
+            "setting": "Le puits de la page, d’une éruption longue à la suivante.",
+            "reads": "La feuille de 2004 donne 92 minutes jusqu’à la prochaine éruption si la dernière a duré plus de 2,5 minutes. L’arrivée d’eau, la section et la profondeur du puits sont celles d’O’Hara et Esawi.",
+            "why": "Ici, le modèle est réglé, non mis à l’épreuve : la puissance de chauffe a été choisie pour que la page tombe sur ce nombre. Seul le cas suivant vérifie quelque chose."
+          },
+          "short_wait": {
+            "title": "Après une éruption courte : 65 minutes",
+            "setting": "Le puits de la page ; après chaque éruption, le tiers du bas y reste.",
+            "reads": "La feuille de 2004 donne 65 minutes si la dernière éruption a duré moins de 2,5 minutes. Pour les années 2000 à 2011, O’Hara et Esawi ont trouvé un second pic vers 60 à 65 minutes.",
+            "why": "Met le modèle à l’épreuve d’un nombre qui n’a pas servi à le régler. Il donne 66 minutes : un tiers de moins à remplir épargne 25 minutes. Qu’une éruption courte laisse justement un tiers est une hypothèse d’O’Hara et Esawi."
+          },
+          "steam": {
+            "title": "Vapeur d’une eau à 118 °C : 4,5 %",
+            "setting": "De l’eau à 118 °C, la plus haute valeur à 21,7 m de profondeur, brèves pointes mises à part.",
+            "reads": "Hurwitz et d’autres calculent qu’une eau à 118 °C qui se détend sans frottement jusqu’à 93 °C donne 4,5 % de vapeur. Sans tables exactes, on prend X = c·(T − T₀)/L.",
+            "why": "Vérifie la part de vapeur. La page trouve 4,8 %, un peu plus, car elle ne retire pas la chaleur que la vapeur dépense à projeter l’eau."
+          },
+          "jet": {
+            "title": "Un jet de 40 m : 28 m/s",
+            "setting": "L’éruption de la page.",
+            "reads": "Sans résistance de l’air, la hauteur et la vitesse d’un jet sont liées par v² = 2·g·h. Old Faithful lance l’eau à 40 m en moyenne.",
+            "why": "Vérifie la vitesse d’après la hauteur moyenne. À la main : √(2 · 9,81 · 40) = 28,0 m/s, 101 km/h. La hauteur elle-même est réglée dans le modèle, non prédite."
+          }
+        }
+      },
+      "symbols": {
+        "geyser_Ts": "point d’ébullition",
+        "geyser_hundred": "point d’ébullition de 100 °C (373,15 K) à 101 325 Pa",
+        "geyser_R": "constante des gaz",
+        "geyser_M": "masse d’une mole d’eau",
+        "geyser_L": "chaleur qui change un kilogramme d’eau en vapeur",
+        "geyser_p": "pression à la profondeur z",
+        "geyser_p0": "pression de l’air à 2240 m d’altitude",
+        "geyser_rho": "masse volumique de l’eau chaude, 960 kg/m³",
+        "geyser_z": "eau au-dessus",
+        "geyser_dt": "temps d’une éruption à l’autre",
+        "geyser_V": "eau que jette une éruption",
+        "geyser_q": "arrivée d’eau, 0,005 m³/s",
+        "geyser_th": "chauffage jusqu’à l’ébullition, une fois le puits plein",
+        "geyser_Q": "débit pendant l’éruption, 0,11 m³/s",
+        "geyser_x": "part de l’eau qui devient vapeur",
+        "geyser_c": "chaleur qui réchauffe un kilogramme d’eau de 1 K",
+        "geyser_T": "température de l’eau",
+        "geyser_T0": "point d’ébullition à la surface",
+        "geyser_v": "vitesse au sol",
+        "geyser_h": "hauteur du jet"
+      }
+    }
+  }
+}

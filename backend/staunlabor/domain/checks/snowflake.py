@@ -7,7 +7,7 @@ Reiter's paper was read in his own preprint; the published version, behind the p
 was not. Gravner and Griffeath's two-dimensional paper (2008) was not read; the page does not use it.
 
 There is no route: the page draws the browser port (``simulate/snowflake.ts``), held to this
-engine by ``engine-cases.json``.
+engine by ``simulate/cases``.
 """
 
 from __future__ import annotations

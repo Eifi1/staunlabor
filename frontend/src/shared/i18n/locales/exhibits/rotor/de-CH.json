@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "rotor": {
+      "at": {
+        "motor": "In Pumpen, Lüftern und Werkzeugmaschinen steckt oft ein Motor ohne Schleifkontakte. In seiner Mitte sitzt ein Rad aus Metallstäben, die an beiden Enden miteinander verbunden sind. Es berührt nur seine Lager: Kein Draht führt hinein.",
+        "coils": "Rund um das Rad stehen Spulen, fest angeschraubt. Durch jede fliesst Wechselstrom, durch jede ein wenig später als durch die vorige.",
+        "you": "Hier sehen Sie das Feld, das daraus entsteht. Sie belasten das Rad, tauschen zwei Drähte und nehmen Spulen weg."
+      },
+      "view_scene": "Links der Motor von vorn: Spulen auf einem Ring, in der Mitte ein Pfeil für das Feld und das Rad mit einem farbigen Stab; rechts die Ströme in den Spulen und die Drehzahlen",
+      "view_torque": "Das Drehmoment des Motors bei jeder Drehzahl, die Last und der jetzige Punkt",
+      "view_kinds": "Das Drehmoment mit drei, zwei und einer Spule: Nur mit einer ist es im Stand null",
+      "scene": {
+        "currents": "Ströme in den Spulen",
+        "field": "Feld: {{n}}/min",
+        "swings": "Feld: nur hin und her",
+        "wheel": "Rad: {{n}}/min",
+        "pulls": "Motor zieht: {{n}} Nm",
+        "brakes": "Last bremst: {{n}} Nm",
+        "slowed": "25-mal verlangsamt"
+      },
+      "chart": {
+        "axis_speed": "Drehzahl des Rads, Umdrehungen/min",
+        "load": "gestrichelt: Last",
+        "torque_caption": "Wie stark der Motor bei jeder Drehzahl zieht, links rückwärts, rechts vorwärts. Der Punkt ist das Rad jetzt. Zur Ruhe kommt er dort, wo die Kurve steil fällt und die Last kreuzt.",
+        "kind_3": "3 Spulen",
+        "kind_2": "2 Spulen",
+        "kind_1": "1 Spule",
+        "kinds_caption": "Dieselben Spulen mit gleich starkem Strom, einmal alle drei, einmal zwei im rechten Winkel, einmal nur eine. Mit einer allein ist das Drehmoment im Stand null."
+      },
+      "play": {
+        "title": "Spulen, Feld und Rad",
+        "hint": "Vergleichen Sie den Pfeil des Feldes mit dem farbigen Stab des Rads. Erhöhen Sie dann die Last, tauschen Sie zwei Drähte, oder lassen Sie nur eine Spule übrig.",
+        "push": "Anschubsen",
+        "coils": "Spulen mit Strom",
+        "three": "Drei",
+        "two": "Zwei",
+        "one": "Eine",
+        "wires": "Drähte",
+        "wires_right": "Der Reihe nach",
+        "wires_swapped": "Zwei getauscht",
+        "caption": "Dünn das Feld jeder Spule, dick ihre Summe; die gestrichelte Linie ist der Weg der Pfeilspitze. Der grosse farbige Punkt ist ein Stab des Rads: Er bleibt hinter dem Pfeil zurück, unter Last schneller.",
+        "load": "Last",
+        "load_hint": "Eine Bremse, die immer gleich stark hält. Die rechte Marke, 65.9 Nm, ist die Nennlast: So viel soll der Motor aus unserer Übungsaufgabe auf Dauer ziehen.",
+        "most": "Stärke des Motors: Kippmoment",
+        "most_hint": "Das grösste Drehmoment, das er mit drei Spulen schafft. Mit weniger Spulen ist es kleiner, weil das Feld schwächer ist.",
+        "slip": "Rückstand beim stärksten Zug: Kippschlupf",
+        "slip_hint": "So weit bleibt das Rad zurück, wenn der Motor am stärksten zieht. Leiten die Stäbe schlechter, ist der Wert grösser: Der Motor läuft kräftiger an und hinkt dafür unter Last weiter nach.",
+        "field": "Feld dreht",
+        "field_swings": "schwingt nur",
+        "wheel": "Rad im Lauf",
+        "too_heavy": "Last zu gross",
+        "lag": "Rückstand (Schlupf)",
+        "start": "Zug im Stand",
+        "strongest": "Stärkster Zug",
+        "run_up": "Anlauf dauert",
+        "run_up_note": "aus dem Stand bis 95 % der Drehzahl, nicht verlangsamt",
+        "run_up_none": "läuft nicht von selbst an",
+        "status": {
+          "against": "Das Feld läuft jetzt gegen das Rad und bremst es.",
+          "hums": "Das Feld schwingt nur hin und her, das Rad steht. Schubsen Sie es an, unter Last mehrmals.",
+          "one_heavy": "Mehr als {{most}} Nm schafft eine Spule allein nicht. Mit dieser Last hilft auch Anschubsen nicht.",
+          "starts": "Im Stand zieht der Motor stärker, als die Last bremst: Das Rad läuft an.",
+          "stays": "Das Rad steht: Aus dem Stand zieht der Motor nur mit {{start}} Nm, die Last hält stärker. Einmal in Fahrt, trüge er sie.",
+          "heavy": "Das Rad steht. Mehr als {{most}} Nm schafft dieser Motor bei keiner Drehzahl.",
+          "free": "Ohne Last holt das Rad das Feld in dieser Rechnung ganz ein. Ein wirkliches Rad hat immer etwas Reibung und bleibt ein wenig zurück.",
+          "run": "Das Rad macht {{n}} Umdrehungen pro Minute, {{less}} weniger als das Feld. Bei diesem Rückstand zieht der Motor genau so stark, wie die Last bremst.",
+          "run_only": "Das Rad macht {{n}} Umdrehungen pro Minute, {{less}} unter den 3000 des Netzes, und trägt die Last. Aus dem Stand käme es damit nicht in Gang.",
+          "faster": "Der Motor zieht stärker, als die Last bremst: Das Rad wird schneller.",
+          "slower": "Die Last bremst stärker, als der Motor zieht: Das Rad wird langsamer."
+        }
+      },
+      "model": {
+        "sum_intro": "Das Feld einer Spule zeigt immer längs ihrer Achse. Mit dem Wechselstrom wird es stärker, schwächer und kehrt sich um, aber es dreht sich nicht. Stehen drei Spulen um je ein Drittel des Kreises versetzt und kommt ihr Strom je ein Drittel einer Periode später, ergibt die Summe etwas Neues.",
+        "sum": "Jede Spule trägt ihr Feld längs ihrer eigenen Achse bei, jede zu ihrer Zeit. Die Summe ist in jedem Augenblick gleich stark, anderthalbmal so stark wie eine Spule allein, und dreht sich einmal pro Periode.",
+        "sum_numbers": "Bei 50 Perioden pro Sekunde sind das 3000 Umdrehungen pro Minute. Tauscht man zwei Drähte, kommen die Ströme in umgekehrter Reihenfolge, und das Feld läuft andersherum. Auch zwei Spulen im rechten Winkel genügen, wenn der zweite Strom eine Viertelperiode später kommt; ihr Feld ist so stark wie das einer einzelnen Spule.",
+        "halves_intro": "Eine Spule allein macht kein Drehfeld. Man kann ihr Schwingen aber genau so gut als zwei Drehfelder schreiben, die gegeneinander laufen.",
+        "halves": "Zwei Pfeile von halber Länge drehen sich gleich schnell in entgegengesetzter Richtung. Quer zur Spule heben sie sich auf, längs der Spule bleibt genau ihr Hin und Her. Auf ein stehendes Rad wirken beide gleich stark, in beide Richtungen: Es bleibt stehen.",
+        "slip_intro": "Läuft das Feld am Rad vorbei, treibt es in dessen Stäben einen Strom an, wie in einem Generator. Auf Strom in einem Magnetfeld wirkt eine Kraft, und sie zieht das Rad dem Feld nach. Wäre das Rad gleich schnell, liefe nichts mehr vorbei: kein Strom, keine Kraft. Darum muss es zurückbleiben.",
+        "slip": "Der Schlupf sagt, welcher Teil der Felddrehzahl dem Rad fehlt: 0 heisst gleich schnell, 1 heisst Stillstand. Mehr Polpaare, also mehr Spulensätze am Umfang, machen das Feld langsamer.",
+        "slip_numbers": "Mit einem, zwei und drei Polpaaren dreht das Feld bei 50 Hz 3000, 1500 und 1000 Mal pro Minute. Unter Nennlast macht das Rad hier 2900 Umdrehungen, ein Schlupf von 3.3 %. Bei wirklichen Motoren sind es laut Wikipedia meist 1 bis 8 %.",
+        "kloss": "Die Formel von Max Kloss. Erst wächst das Drehmoment mit dem Rückstand, beim Kippschlupf ist es am grössten, danach fällt es wieder: Der Strom in den Stäben wird zwar noch stärker, kommt aber immer mehr zu spät.",
+        "kloss_numbers": "Mit den Zahlen vom Start zieht der Motor höchstens mit 132 Nm, im Stand nur mit 32 Nm. Eine Last dazwischen trägt er, wenn er schon läuft, kann sie aber nicht anfahren. Wird die Last grösser als das Kippmoment, bleibt das Rad stehen. Mit einem Kippschlupf von 40 % zöge er im Stand mit 91 Nm, hätte dafür unter Nennlast 11 % Schlupf statt 3.3 %.",
+        "real": "Wirkliche Käfigmotoren laufen kräftiger an als diese Formel. Im Modell ist es im Stand etwa die Hälfte der Nennlast; für eine verbreitete amerikanische Bauart nennt Wikipedia 75 bis 275 %. Ihre Stäbe sind so geformt, dass der schnelle Wechselstrom beim Anlauf nur den Rand benutzt und dort mehr Widerstand findet.",
+        "homopolar": "Die Kraft auf einen Strom im Magnetfeld, ohne jedes Drehfeld, zeigt",
+        "coins": "Auch dort reisst ein bewegtes Magnetfeld Metall mit, das es nicht berührt:"
+      },
+      "computed": {
+        "steps": "Die Ströme und das Feld werden für jeden Augenblick direkt ausgerechnet. Die Drehzahl des Rads folgt Schritt für Schritt aus seinem Schwung, in Schritten von höchstens einer halben Tausendstelsekunde.",
+        "motion": "Was der Motor stärker zieht, als die Last bremst, macht das Rad schneller. Je träger das Rad, desto langsamer geschieht es. Ein stehendes Rad hält die Last fest, bis der Motor stärker ist als sie.",
+        "chosen": "Kippmoment und Kippschlupf stammen aus einer gelösten Übungsaufgabe der Universität Rostock. Deren Motor hat zwei Polpaare und 1450 Umdrehungen pro Minute; hier hat er eines, damit Feld und Zeichnung im selben Takt laufen. Unsere Wahl ist das Trägheitsmoment von 0.05 kg·m²: Von ihm hängt ab, dass der Anlauf bis 95 % der Drehzahl mit den Werten vom Anfang 0.33 s dauert.",
+        "left_out": "Weggelassen: dass Eisen nur begrenzt magnetisch wird; die Verluste in den Spulen; die ruckartigen Ströme beim Einschalten; und das Zittern eines Motors mit nur einer Spule. Bei ihm schwächen in Wirklichkeit die Ströme im laufenden Rad das rückwärts drehende Halbfeld; hier bleibt es gleich stark."
+      },
+      "sweet": {
+        "trick": "Nichts am Motor schiebt das Rad an. Was sich dreht, ist nur das Magnetfeld: Die Spulen sind der Reihe nach stark, und so wandert das Maximum im Kreis, wie eine Welle durch ein Stadion läuft, obwohl jeder an seinem Platz bleibt. Das Feld weckt im Rad selbst einen Strom und zieht es daran hinter sich her. Das geht nur, solange das Rad langsamer ist als das Feld: Es muss immer ein wenig zurückbleiben, und unter Last mehr.",
+        "wires": "Drei Spulen haben noch einen Vorteil: Ihre Ströme ergeben zusammen in jedem Augenblick null. Was durch einen Draht hineinfliesst, kommt durch die anderen zurück. Darum genügen drei Drähte, ein vierter für den Rückweg ist nicht nötig.",
+        "one": "Mit einer Spule allein hebt sich im Stand alles auf. Dreht sich das Rad aber schon, zieht das Halbfeld, mit dem es läuft, stärker als das andere: Es wird weiter beschleunigt, gleich in welche Richtung man es angeschubst hat. Motoren dieser Bauart brauchen an der gewöhnlichen Steckdose darum eine Starthilfe, oft eine zweite Wicklung mit einem Kondensator.",
+        "history": "Galileo Ferraris führte 1885 ein Modell mit zwei Spulen im rechten Winkel vor und veröffentlichte es 1888. Unabhängig von ihm hatte Nikola Tesla 1887 einen solchen Motor und erhielt 1888 Patente darauf. Das Rad aus verbundenen Stäben, den Käfigläufer, erfand 1889 Michail Doliwo-Dobrowolski."
+      },
+      "symbols": {
+        "B": "Feld aller Spulen zusammen",
+        "Bhat": "grösstes Feld einer einzelnen Spule",
+        "t": "Zeit",
+        "s": "Schlupf: Anteil, um den das Rad langsamer ist als das Feld",
+        "sk": "Kippschlupf: der Schlupf beim stärksten Zug",
+        "Mk": "Kippmoment: das grösste Drehmoment",
+        "M": "Drehmoment des Motors",
+        "J": "Trägheitsmoment des Rads, 0.05",
+        "f": "Frequenz des Wechselstroms, 50 Hz",
+        "k": "Nummer der Spule: 0, 1, 2",
+        "ek": "Pfeil der Länge 1 längs der Achse der Spule k",
+        "phi": "Winkel, den der Strom seit seinem Höchstwert durchlaufen hat, 2πft",
+        "ephi": "Pfeil der Länge 1, um den Winkel φ von der Spulenachse weggedreht",
+        "n0": "Drehzahl des Feldes",
+        "n": "Drehzahl des Rads",
+        "p": "Zahl der Polpaare, hier 1",
+        "omega": "Winkelgeschwindigkeit des Rads",
+        "ML": "Drehmoment der Last"
+      }
+    },
+    "checks": {
+      "cases": {
+        "rotor": {
+          "field": {
+            "title": "Drei Spulen: ein Feld von 1.5",
+            "setting": "Drei Spulen, die Drähte der Reihe nach, 10 Nm Last, der Motor vom Start; gerechnet eine Zehntelperiode nach dem Höchstwert der ersten Spule.",
+            "reads": "Zusammen ist das Feld anderthalbmal so stark wie das grösste einer einzelnen Spule.",
+            "why": "Prüft, dass die drei Felder richtig zusammengezählt werden. Der Wert ist in jedem Augenblick derselbe."
+          },
+          "rated": {
+            "title": "Unter Nennlast fehlen 3.3 %",
+            "setting": "Drei Spulen, 65.9 Nm Last, Kippmoment 131.8 Nm, Kippschlupf 12.4 %, das Rad läuft schon.",
+            "reads": "Die Rostocker Aufgabe nennt für den Motor mit 1450 Umdrehungen pro Minute 3.3 % Nennschlupf und 12.4 % Kippschlupf.",
+            "why": "Prüft, wo sich das Rad unter Last einpendelt. Von Hand: 0.124 · (2 − √3) = 3.32 %. Die Aufgabe rundet auf eine Stelle."
+          },
+          "start": {
+            "title": "Im Stand: 32.29 Nm",
+            "setting": "Drei Spulen, 33 Nm Last, Kippmoment 131.8 Nm, Kippschlupf 12.4 %, aus dem Stand. Diese Last ist gerade zu gross: Das Rad bleibt stehen.",
+            "reads": "Im Stand ist der Schlupf 1. Die Rostocker Aufgabe nennt dafür 32.29 Nm Anlaufmoment.",
+            "why": "Prüft die Kurve am Anfang. Von Hand 32.19 Nm, weil der Kippschlupf hier auf 12.4 % gerundet ist."
+          },
+          "curve": {
+            "title": "Ein Punkt der Kurve: 146.4 Nm",
+            "setting": "Drei Spulen, Kippmoment 182.6 Nm, Kippschlupf 10 %; gerechnet bei 20 % Schlupf, 2400 Umdrehungen pro Minute. «Einstellen» setzt den Motor und 60 Nm Last.",
+            "reads": "Die Darmstädter Lösung gibt für diesen Motor eine Tabelle der Kurve; bei 20 % Schlupf stehen dort 146.4 Nm.",
+            "why": "Prüft die Kurve jenseits ihres Gipfels. Von Hand 2 · 182.6/2.5 = 146.1 Nm; die Lösung rechnete mit gerundeten 183 Nm."
+          },
+          "one": {
+            "title": "Eine Spule allein: höchstens 12.7 Nm",
+            "setting": "Eine Spule, 12 Nm Last, Kippmoment mit drei Spulen 131.8 Nm, Kippschlupf 12.4 %, das Rad läuft schon.",
+            "reads": "Von zwei Halbfeldern zieht eines mit, das andere bremst. Übrig bleibt der Unterschied.",
+            "why": "Prüft die Rechnung mit zwei gegenläufigen Feldern. Von Hand 14.64 · (1 − 0.132) = 12.72 Nm.",
+            "step": "Jedes Halbfeld hat ein Drittel der Stärke, die drei Spulen zusammen schaffen, und das Drehmoment wächst mit dem Quadrat des Feldes: ein Neuntel. Hat das Rad zum einen Halbfeld den Schlupf s, hat es zum anderen 2 − s."
+          },
+          "run_up": {
+            "title": "Der Anlauf ohne Last: 0.262 s",
+            "setting": "Drei Spulen, keine Last, Kippmoment 131.8 Nm, Kippschlupf 12.4 %, aus dem Stand bis 5 % Schlupf.",
+            "reads": "Ohne Last beschleunigt das ganze Drehmoment das Rad. Die Zeit bis 95 % der Felddrehzahl lässt sich dann von Hand ausrechnen.",
+            "why": "Prüft die laufende Rechnung über den ganzen Anlauf. Mit unserem Trägheitsmoment sind es 0.262 s.",
+            "step": "Ohne Last ist J·ω₀ mal die Abnahme des Schlupfs pro Sekunde gleich dem Drehmoment. Teilt man durch die Formel von Kloss und zählt vom Schlupf 1 bis 0.05 zusammen, ergibt der eine Teil ein Quadrat und der andere einen Logarithmus."
+          }
+        }
+      },
+      "symbols": {
+        "rotor_B": "Feld aller Spulen zusammen",
+        "rotor_Bhat": "grösstes Feld einer einzelnen Spule",
+        "rotor_s": "Schlupf: Anteil, um den das Rad langsamer ist als das Feld",
+        "rotor_sk": "Kippschlupf: der Schlupf beim stärksten Zug",
+        "rotor_Mk": "Kippmoment: das grösste Drehmoment",
+        "rotor_M": "Drehmoment des Motors",
+        "rotor_J": "Trägheitsmoment des Rads, 0.05",
+        "rotor_MN": "Nennlast als Drehmoment, halb so gross wie das Kippmoment",
+        "rotor_MA": "Drehmoment im Stand",
+        "rotor_t": "Zeit für den Anlauf",
+        "rotor_omega0": "Winkelgeschwindigkeit des Feldes",
+        "rotor_s1": "Schlupf am Ende des Anlaufs, 0.05"
+      }
+    }
+  }
+}

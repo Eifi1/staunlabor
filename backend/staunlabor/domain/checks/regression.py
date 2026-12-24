@@ -8,7 +8,7 @@ Read on 2026-12-24: Wikipedia's "Regression toward the mean" and "Truncated norm
 Bland and Altman's notes in the BMJ (1994) were not to be had and are not quoted.
 
 There is no time loop: the page draws the browser port (``simulate/regression.ts``), held to this engine by
-``engine-cases.json``. The expected values are worked from the sources' sentences, never by the engine's
+``simulate/cases``. The expected values are worked from the sources' sentences, never by the engine's
 closed forms; the normal distribution comes from Python's ``statistics``.
 """
 

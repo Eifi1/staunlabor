@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "chain": {
+      "at": {
+        "beaker": "Un bécher plein de chaînette à billes se trouve bien au-dessus du sol. Vous tirez le bout de la chaîne par-dessus le bord jusqu’au sol et la lâchez.",
+        "rise": "La chaîne sort toute seule du bécher, comme l’eau par un siphon, jusqu’à ce que le bécher soit vide. Et elle ne glisse pas sur le bord : elle monte en arc au-dessus du bécher avant de tomber.",
+        "mould": "Steve Mould l’a filmé en 2013, et des millions de gens l’ont vu. John Biggins et Mark Warner en ont trouvé la raison en 2014 : c’est le bécher lui-même qui pousse la chaîne."
+      },
+      "view_scene": "Le bécher sur une table, la chaîne qui en monte et tombe au sol",
+      "view_chart": "La hauteur et les vitesses de la chaîne depuis le départ, en part de leur valeur finale",
+      "view_trick": "Un maillon de la chaîne sur le tas, tiré vers le haut à un bout et poussé à l’autre",
+      "play": {
+        "title": "Lâcher la chaîne",
+        "hint": "Démarrez, et la chaîne sort du bécher. Choisissez une chaîne, ou réglez vous-même la poussée du bécher et la traction du sol.",
+        "chains": "Chaîne",
+        "chain_ball": "Chaînette à billes",
+        "chain_beads": "Trois billes par maillon",
+        "chain_threads": "Perles sur fils",
+        "drop": "Hauteur du bécher",
+        "drop_hint": "De la chaîne dans le bécher jusqu’au sol. Les repères : 1 m et les 1,8 m de Biggins.",
+        "alpha": "Poussée du bécher α",
+        "alpha_hint": "La force avec laquelle le tas de chaîne pousse chaque maillon qui se met en mouvement, en part de λv². Biggins a trouvé 0,12 pour sa chaînette ; trois billes par maillon rigide donnent 1/6. Sans poussée, pas de fontaine.",
+        "beta": "Traction du sol β",
+        "beta_hint": "La force avec laquelle le sol tire en plus vers le bas la chaîne qui arrive, en part de λv² ; Biggins : 0,11. Poussée et traction ensemble au plus ½, sinon la chaîne gagnerait de l’énergie.",
+        "length": "Longueur de la chaîne",
+        "length_hint": "Biggins et Warner prenaient 50 m. Quand le bécher est vide, la course est finie ; le bout de la chaîne est au sol dès le départ.",
+        "caption": "Le bécher sur une table, plein de chaîne jusqu’au bord : elle monte du milieu, tourne en arc et tombe à côté du bécher jusqu’au sol. Hauteurs à l’échelle, le bécher agrandi au besoin ; dans le modèle, les deux brins sont sur une même verticale.",
+        "height_now": "Hauteur au-dessus du bécher",
+        "height_end": "Hauteur finale",
+        "rise_now": "Vitesse en montée",
+        "fall_now": "Vitesse en descente",
+        "speed_end": "Vitesse finale",
+        "kept": "Énergie de chute gardée",
+        "push": "Poussée du bécher",
+        "empty": "Bécher vide après",
+        "answer": "À {{drop}} m, cette chaîne monte finalement de {{h}} cm au-dessus du bécher.",
+        "status": {
+          "ready": "La chaîne est dans le bécher, son bout pend sur {{drop}} m jusqu’au sol. Démarrez, et elle part.",
+          "running": "Après {{t}} s, la chaîne est à {{h}} cm au-dessus du bécher. Elle monte à {{up}} m/s et descend à {{down}} m/s.",
+          "flat": "Après {{t}} s, la chaîne file à {{down}} m/s. Sans la poussée du bécher, elle ne monte pas : elle glisse sur le bord.",
+          "empty": "Après {{t}} s, le bécher est vide. À la fin, la chaîne était à {{h}} cm au-dessus du bécher et filait à {{down}} m/s."
+        }
+      },
+      "chart": {
+        "caption": "À côté, depuis le départ : la hauteur au-dessus du bécher et les vitesses du brin montant et du brin descendant, chacune en part de sa valeur finale (en tirets) ; le trait est maintenant.",
+        "axis_time": "Temps en s jusqu’à",
+        "axis_share": "Part de la valeur finale",
+        "height": "hauteur",
+        "rise": "montée",
+        "fall": "descente"
+      },
+      "trick": {
+        "caption": "Un maillon rigide de trois billes sur le tas. La chaîne au-dessus tire un bout vers le haut (traction) ; le maillon tourne, et son autre bout s’enfoncerait dans le tas (en tirets). Le tas résiste et pousse (poussée). Les forces de la chaîne de la page à 1 m.",
+        "pull": "Traction",
+        "push": "Poussée"
+      },
+      "model": {
+        "intro": "La chaîne file à la vitesse v le long d’elle-même ; λ est sa masse par mètre, 34 g pour la chaînette de la page (supposée comme celle de Pantaleone, aux billes de 4,4 mm), ce qui ne fixe que les forces. Le modèle de Biggins et Warner : un brin vertical qui monte, un arc court en haut, un brin vertical qui descend jusqu’au sol, le tout en mouvement uniforme.",
+        "apex": "En haut, la chaîne fait demi-tour. La tension seule fournit la force centripète, et le rayon se simplifie : une chaîne qui file à v le long d’elle-même passe n’importe quel virage, si serré soit-il, avec la tension λv².",
+        "legs": "En mouvement uniforme, chaque brin porte son poids : la tension croît vers le haut du poids de la chaîne en dessous, dans le brin montant depuis la tension au-dessus du tas, dans le brin descendant depuis celle au sol, jusqu’à la tension en haut.",
+        "pickup_intro": "Dans le bécher, une longueur v de chaîne se met en mouvement chaque seconde et demande la quantité de mouvement λv² par seconde. Classiquement, la tension au-dessus la fournit seule : elle est alors aussi grande au-dessus du tas qu’en haut, le brin montant a une longueur nulle, et il n’y a pas de fontaine.",
+        "pickup": "La quantité de mouvement du morceau mis en mouvement vient ensemble de la tension au-dessus et de la poussée R du tas. Les deux forces supplémentaires sont proportionnelles à λv² : la poussée du tas avec le facteur α, la traction supplémentaire du sol avec β.",
+        "result": "Hauteur et vitesse, tirées des équations ci-dessus : la fontaine croît proportionnellement à la hauteur de chute, et sans poussée, α = 0, il n’y en a pas.",
+        "numbers": "Avec les α = 0,12 et β = 0,11 de Biggins, pour 1 m de chute la chaîne monte de 15,6 cm au-dessus du bécher et file à 3,57 m/s, quatre cinquièmes des 4,43 m/s de la chute libre. Sans poussée ni traction, elle file à 3,13 m/s et ne monte pas d’un millimètre.",
+        "energy": "Un morceau de chaîne cède en tombant l’énergie potentielle λgh₁ et en garde l’énergie cinétique ½λv² ; il ne peut garder plus que le tout.",
+        "energy_numbers": "Classiquement, sans poussée ni traction, il en garde exactement la moitié ; le reste se perd quand la chaîne est soulevée, en rotations et en chocs des maillons. Avec les valeurs de Biggins, il en garde 64,9 %.",
+        "link_intro": "D’où vient la poussée : un maillon est à plat sur le tas, et la chaîne tire l’un de ses bouts vers le haut. Il monte et tourne à la fois ; libre, son autre bout descendrait. Le tas ne le laisse pas faire, et pousse.",
+        "link": "La poussée au premier instant du soulèvement, en part de λv², pour un maillon rigide de masse m et de longueur b, de moment d’inertie I autour de son milieu.",
+        "link_numbers": "La chaînette de Biggins et Warner ne se replie entièrement que sur environ six billes ; un maillon rigide compte donc trois billes, I = mb²/6. Cela donne α = 1/6, et avec β = 0 la fontaine monte d’un cinquième de la hauteur de chute, 20 cm pour 1 m. Ils ont mesuré 0,14 de la hauteur de chute, Pantaleone en 2017, avec une chaîne de même taille, 0,12. Des perles sur de longs fils sont soulevées une à une et ne poussent pas : elles ne font pas de fontaine (Biggins 2014)."
+      },
+      "computed": {
+        "system": "Comment la fontaine grandit, Biggins l’a écrit en 2014 pour un bécher posé à plat. Tant qu’elle grandit, les deux brins filent à des vitesses différentes, v₁ en montée et v₂ en descente : trois équations du premier ordre pour h₂, v₁ et v₂.",
+        "equations": "Le sommet monte à la moitié de la différence des deux vitesses. Chaque brin est accéléré par son poids, par la tension dans l’arc, ¼λ(v₁ + v₂)², et par la force à son bout inférieur.",
+        "start_intro": "Au départ, tout est au repos, et le bout de la chaîne est déjà au sol. En h₂ = 0, la deuxième équation est singulière ; le premier pas est donné par son ordre principal (déduit des termes d’ordre t² de la deuxième équation).",
+        "start": "Au début, les deux vitesses croissent comme t et la hauteur comme t² ; le brin montant est plus rapide que le brin descendant du facteur K, de 9 % pour α = 0,12.",
+        "solved": "Ensuite, la page calcule avec la méthode classique de Runge-Kutta, par pas de 1 ms. Tant que le brin montant est court, son équation est raide : un pas est alors découpé en autant de parts égales que son taux le demande, 78 juste après le départ. Tout tend vers les formules ci-dessus, en des temps de l’ordre de √(h₁/g), 0,32 s pour 1 m : neuf dixièmes de la hauteur sont atteints après 2,2 s, et avec 50 m de chaîne le bécher est vide après 14,0 s.",
+        "compare": "La chaîne de 50 m de Biggins a filé 12 s depuis 1,8 m ; la page calcule 10,4 s. Pantaleone aussi a mesuré des chaînes plus lentes que le modèle, 0,69 au lieu de 0,748 de la vitesse de chute libre, et soupçonne la résistance de l’air.",
+        "left_out": "Laissé de côté : un bécher incliné – la fontaine devient alors un arc plus bas et plus large, une chaînette renversée (Biggins 2014) ; la largeur du bécher, les deux brins n’étant que dessinés côte à côte ; le tas qui baisse quand le bécher se vide ; les ondes et les nœuds qui font onduler une vraie fontaine ; la résistance de l’air ; comment α et β découlent des maillons d’une chaîne au-delà du premier instant du soulèvement."
+      },
+      "sweet": {
+        "trick": "Ce n’est pas l’élan qui porte la chaîne par-dessus le bord : en haut, elle passe n’importe quel virage avec la tension λv², même juste au-dessus du bécher. C’est le bécher. Le tas pousse chaque maillon qui se met en mouvement ; au-dessus du tas, il faut donc moins de traction qu’en haut, et la différence porte exactement le poids du brin montant.",
+        "numbers": "Pour 1 m de chute, le bécher pousse avec 52 mN, le poids de 5,3 g : celui des 15,6 cm de chaîne au-dessus de lui."
+      },
+      "symbols": {
+        "TC": "tension dans l’arc en haut",
+        "lambda": "masse de la chaîne par mètre",
+        "v": "vitesse de la chaîne",
+        "r": "rayon de courbure de l’arc",
+        "TT": "tension juste au-dessus du tas dans le bécher",
+        "TF": "tension juste au-dessus du sol",
+        "g": "accélération de la pesanteur, 9,80665",
+        "h1": "hauteur de chute : de la chaîne dans le bécher jusqu’au sol",
+        "h2": "hauteur de la fontaine au-dessus du bécher",
+        "R": "poussée du tas sur le maillon qui se met en mouvement",
+        "alpha": "poussée du bécher, en part de λv²",
+        "beta": "traction supplémentaire du sol, en part de λv²",
+        "alphabeta": "poussée du bécher et traction du sol, en parts de λv²",
+        "kinetic": "énergie cinétique d’un mètre de chaîne",
+        "potential": "énergie potentielle qu’un mètre de chaîne cède en tombant",
+        "I": "moment d’inertie d’un maillon rigide autour de son milieu",
+        "m": "masse d’un maillon rigide",
+        "b": "longueur d’un maillon rigide",
+        "v1": "vitesse du brin montant",
+        "v2": "vitesse du brin descendant",
+        "t": "temps depuis le lâcher",
+        "K": "de combien le brin montant est d’abord plus rapide"
+      }
+    },
+    "checks": {
+      "cases": {
+        "chain": {
+          "steady": {
+            "title": "1 m de chute, la chaîne de Biggins : 15,58 cm",
+            "setting": "La chaîne de la page, α = 0,12 et β = 0,11, le bécher à 1 m du sol ; 200 m de chaîne, pour que le démarrage se soit éteint.",
+            "reads": "Biggins et Warner : la quantité de mouvement de la chaîne qui se met en mouvement vient ensemble de la tension et de la poussée R = αλv² du tas ; avec la traction du sol βλv², h₂/h₁ = α/(1 − α − β). Biggins a trouvé α = 0,12 et β = 0,11 pour sa chaînette ; avec le bécher à plat, la fontaine est verticale et la plus haute.",
+            "why": "Vérifie la hauteur vers laquelle tend la course de la page avec le résultat principal de la source. À la main : 1 m · 0,12/(1 − 0,12 − 0,11) = 0,12/0,77 m = 0,155844 m."
+          },
+          "speed": {
+            "title": "1,8 m de chute : 4,788 m/s",
+            "setting": "La chaîne de Biggins à sa hauteur de 1,8 m, 200 m de chaîne.",
+            "reads": "v² = h₁g/(1 − α − β), avec les α = 0,12 et β = 0,11 de Biggins. Avec 1,8 m de chute et 50 m de chaîne, Biggins a mesuré comment la fontaine grandit ; elle a duré 12 s.",
+            "why": "Vérifie la vitesse du brin descendant à la fin de la course avec la formule de la source. À la main : √(1,8 m · 9,80665 m/s² / 0,77) = 4,78797 m/s."
+          },
+          "classical": {
+            "title": "Sans poussée ni traction : la moitié de l’énergie",
+            "setting": "La page avec α = 0 et β = 0, le bécher à 1 m du sol.",
+            "reads": "Classiquement, la tension seule donne à la chaîne sa quantité de mouvement : alors h₂ = 0, pas de fontaine. Le rapport de l’énergie cinétique à l’énergie potentielle est 1/(2(1 − α − β)), classiquement ½ : la moitié se perd au soulèvement.",
+            "why": "Vérifie le cas limite classique : la course de la page sans poussée ne monte pas et finit à v = √(gh₁) = 3,13 m/s, donc ½v²/(gh₁) = ½."
+          },
+          "three_beads": {
+            "title": "Trois billes par maillon : un cinquième de la chute",
+            "setting": "α = 1/6 du maillon de trois billes, β = 0, le bécher à 1 m du sol, 200 m de chaîne.",
+            "reads": "Biggins et Warner : un maillon à plat, tiré à un bout, est poussé par le tas avec α = ½(1 − I/(¼mb²)). Leur chaîne ne se replie entièrement que sur environ six billes, un maillon rigide compte donc trois billes, I = mb²/6 : α = 1/6, et avec β petit la fontaine monte de h₁/5.",
+            "why": "Vérifie la poussée tirée de la forme du maillon et la hauteur vers laquelle tend la course. À la main : I/(¼mb²) = 2/3, α = ½ · 1/3 = 1/6, h₂ = 1 m · (1/6)/(5/6) = 0,2 m."
+          },
+          "linear_fit": {
+            "title": "Mesuré : 0,14 de la chute",
+            "setting": "La chaîne de la page, 1 m de chute, 200 m de chaîne.",
+            "reads": "Biggins et Warner ont mesuré avec une chaînette en laiton de 50 m, aux billes de 4,5 mm : la droite passant par leurs mesures est h₂ = 0,14 h₁. Pantaleone a trouvé 0,12 pour une chaîne de taille semblable et juge les deux compatibles.",
+            "why": "Compare la hauteur de la page à la mesure : 15,6 cm au lieu de 14 cm, 11 % de plus. On admet 15 %, l’écart entre les mesures des deux chaînes de même taille, 0,12 et 0,14 ; les α et β de Biggins sont ajustés à la forme et au démarrage de ses fontaines, pas à ces hauteurs."
+          },
+          "measured_speed": {
+            "title": "La chaîne de Pantaleone : 0,69 de la chute libre",
+            "setting": "La grande chaînette de Pantaleone : 2,35 m de chute, 30 m de long, pas de traction du sol, la poussée telle qu’elle monte de 0,12 de la chute, α = 0,12/1,12.",
+            "reads": "Pour des hauteurs de chute de 1,29, 2,35 et 3,57 m, Pantaleone a mesuré pour sa grande chaînette une montée de 0,12 ± 0,01 de la chute et une vitesse de 0,69 ± 0,03 de la vitesse de chute libre, √(2gh) ; son modèle donne 0,748. Il attribue peut-être l’écart à la résistance de l’air et exclut une traction du sol.",
+            "why": "Compare la vitesse de la page à la mesure : à la fin de sa course, elle donne 0,747, 8 % de plus que mesuré. On admet 13 %, trois écarts-types de la mesure (0,09) ; la page calcule sans résistance de l’air."
+          }
+        }
+      },
+      "symbols": {
+        "chain_h1": "hauteur de chute : de la chaîne dans le bécher jusqu’au sol",
+        "chain_h2": "hauteur de la fontaine au-dessus du bécher",
+        "chain_alpha": "poussée du bécher, en part de λv²",
+        "chain_beta": "traction du sol, en part de λv²",
+        "chain_v": "vitesse de la chaîne",
+        "chain_energy": "énergie cinétique sur énergie potentielle d’un morceau de chaîne",
+        "chain_I": "moment d’inertie d’un maillon rigide autour de son milieu",
+        "chain_mass": "masse d’un maillon rigide",
+        "chain_b": "longueur d’un maillon rigide",
+        "chain_V": "vitesse mesurée de la chaîne",
+        "chain_free_fall": "vitesse de chute libre depuis la hauteur de chute"
+      }
+    }
+  }
+}

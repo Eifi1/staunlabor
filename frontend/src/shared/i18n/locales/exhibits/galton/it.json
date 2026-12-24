@@ -1,0 +1,143 @@
+{
+  "experiments": {
+    "galton": {
+      "at": {
+        "funnel": "In alto un imbuto pieno di palline, sotto dodici file di chiodi, in basso tredici scomparti. Le palline partono una a una e rimbalzano a sinistra o a destra su ogni chiodo.",
+        "heap": "Nessuno sa prevedere la strada di una pallina. Eppure in basso cresce ogni volta lo stesso mucchio: alto al centro, piatto verso i bordi, una campana.",
+        "tilt": "Se la tavola è inclinata, la campana scivola di lato. Ma resta una campana."
+      },
+      "view": "La tavola di Galton: in alto l’imbuto, sotto i chiodi, in basso gli scomparti con le palline cadute",
+      "play": {
+        "title": "Lasciar cadere le palline",
+        "hint": "Lasci cadere le palline: attraversano i chiodi una dopo l’altra, ognuna a sinistra o a destra su ogni chiodo. «Nuove palline» avvia una nuova serie con altri numeri casuali; la stessa serie cade ogni volta allo stesso modo.",
+        "drop": "Lasciar cadere",
+        "all": "Tutte insieme",
+        "new": "Nuove palline",
+        "again": "Di nuovo nell’imbuto",
+        "caption": "{{rows}} file, {{bins}} scomparti, serie {{run}} di {{balls}} palline, schematico. Le barre sono le palline in ogni scomparto.",
+        "waiting": "Le palline sono pronte nell’imbuto.",
+        "falling": "Le palline cadono.",
+        "done": "Tutte le {{balls}} palline sono cadute. Il centro del mucchio è allo scomparto {{mean}}.",
+        "expected": "Tratteggiato: il mucchio che i percorsi fanno attendere."
+      },
+      "figures": {
+        "landed": "Cadute",
+        "mean": "Centro della serie (scomparto)",
+        "spread": "Dispersione della serie (scomparti)",
+        "expected_mean": "Centro atteso n·p",
+        "expected_spread": "Dispersione attesa σ"
+      },
+      "change": {
+        "title": "Modificare la tavola",
+        "hint": "Più o meno file, una tavola inclinata, più palline. Ogni modifica riporta le palline nell’imbuto.",
+        "rows": "File",
+        "rows_hint": "Quante file di chiodi ha la tavola; ha uno scomparto in più delle file.",
+        "p": "Quota a destra",
+        "p_hint": "Quanto spesso una pallina va a destra su un chiodo: 0,5 su una tavola orizzontale, di più su una inclinata verso destra.",
+        "balls": "Palline",
+        "balls_hint": "Quante palline ha una serie.",
+        "status": "{{rows}} file, {{bins}} scomparti, {{paths}} percorsi attraverso la tavola."
+      },
+      "model": {
+        "intro": "Una pallina che in n file va k volte a destra finisce nello scomparto k, in qualunque ordine. Gli scomparti si contano da sinistra, da 0 a n.",
+        "paths": "Tanti percorsi portano allo scomparto k: con dodici file uno per ciascun bordo e 924 dei 4096 al centro.",
+        "binomial": "Ogni percorso con k passi a destra ha la stessa probabilità, pᵏ·(1 − p)ⁿ⁻ᵏ. Moltiplicata per il numero di percorsi, è la quota dello scomparto: la distribuzione binomiale.",
+        "moments": "Il centro del mucchio e la sua larghezza, in scomparti: con dodici file su una tavola orizzontale lo scomparto 6 e 1,73 scomparti.",
+        "normal": "Con molte file la distribuzione binomiale si avvicina quanto si vuole alla curva normale con lo stesso centro e la stessa larghezza (de Moivre e Laplace): la campana."
+      },
+      "symbols": {
+        "paths": "numero di percorsi verso lo scomparto k",
+        "n": "numero di file",
+        "k": "scomparto, contato da sinistra a partire da 0; quante volte la pallina è andata a destra",
+        "share": "quota delle palline nello scomparto k",
+        "p": "quota a destra su ogni chiodo",
+        "mu": "centro del mucchio",
+        "sigma": "dispersione del mucchio",
+        "e": "numero di Eulero, 2,718…"
+      },
+      "computed": {
+        "system": "Qui nulla si muove secondo un’equazione differenziale: decide il caso, e la pagina calcola che cosa fa in media. Calcola le quote fila per fila, così come cadono le palline.",
+        "rows": "Ciò che arriva a un chiodo prosegue per la quota p a destra e 1 − p a sinistra: ogni scomparto della fila successiva riceve p da quello in alto a sinistra e 1 − p da quello sopra. È la regola del triangolo di Tartaglia con dei pesi; con entrambi i pesi uguali a uno conta i percorsi.",
+        "pj": "quota delle palline che arriva al posto k dopo j file",
+        "j": "file già attraversate dalle palline",
+        "random": "Le palline stesse le estrae un generatore casuale con seme (Mulberry32, da numeri interi a 32 bit): la pallina i prende i numeri da i·n a i·n + n − 1, uno per fila, e va a destra dove il suo numero è minore di p. Lo stesso seme dà le stesse palline nel suo browser, nel motore di calcolo della pagina e nei suoi test; «Nuove palline» prende il successivo. Il volo delle palline è solo disegnato.",
+        "check": "I test della pagina ricalcolano le quote di ogni tavola fino a 24 file con frazioni esatte e verificano centro e dispersione. In una serie di 5000 palline ogni scomparto resta entro quattro deviazioni standard dal suo numero atteso. Tutto è calcolato nel suo browser, con le stesse formule del motore di calcolo della pagina.",
+        "left_out": "Tralasciato: come l’inclinazione o la forma dei chiodi fissa p, perché la pagina prende p come dato, uguale su ogni chiodo; palline che saltano due chiodi o si urtano, cosa che su una tavola vera allarga il mucchio; scomparti che si riempiono."
+      },
+      "sweet": {
+        "paths": "Il trucco: ogni singola pallina è puro caso, il mucchio invece no. Lo decide il numero di percorsi. Attraverso dodici file passano 4096 percorsi, tutti ugualmente probabili: uno solo verso ciascuno scomparto del bordo, 924 verso quello centrale. Per questo quasi un quarto delle palline cade al centro, il 22,6 %, e solo una su 4096 in uno scomparto del bordo.",
+        "middle": "I tre scomparti centrali ricevono il 61 % delle palline, i tre di ciascun bordo insieme solo il 3,9 %. Il centro è allo scomparto 6, la dispersione è di 1,73 scomparti.",
+        "all": "Percorsi attraverso {{rows}} file",
+        "peak": "Percorsi verso lo scomparto {{bin}}",
+        "edge": "Percorsi verso il bordo",
+        "normal": "Con più file la campana si allarga, ma più lentamente della tavola: la dispersione cresce con la radice del numero di file, con il doppio solo 1,41 volte più larga, da 1,73 a 2,45 scomparti. E si avvicina sempre più alla curva normale; con 24 file lo scomparto centrale resta solo l’1,0 % sotto."
+      },
+      "chart": {
+        "hint": "La quota di ogni scomparto sulla tavola che ha costruito, e la curva normale con lo stesso centro e la stessa dispersione.",
+        "binomial": "quota dello scomparto",
+        "normal": "curva normale",
+        "share": "Quota",
+        "bin": "Scomparto"
+      }
+    },
+    "checks": {
+      "cases": {
+        "galton": {
+          "eight_rows": {
+            "title": "Otto file, lo scomparto centrale",
+            "setting": "Otto file, orizzontale (p = 0,5).",
+            "reads": "C(8, 4) = 70 dei 2⁸ = 256 percorsi portano allo scomparto centrale di otto file, ciascuno con probabilità 1/256.",
+            "why": "Verifica le quote che la pagina calcola fila per fila contro la formula chiusa: 70/256 = 0,2734375, esattamente."
+          },
+          "paths": {
+            "title": "I percorsi verso il centro",
+            "setting": "Dodici file, come la tavola della mostra.",
+            "reads": "Il numero di percorsi verso lo scomparto k è il coefficiente binomiale n!/(k!·(n − k)!).",
+            "why": "Verifica il numero citato dal trucco: 924 percorsi verso lo scomparto centrale, calcolati qui con i fattoriali, nella pagina con addizioni nel triangolo di Tartaglia."
+          },
+          "tilted_mean": {
+            "title": "Una tavola inclinata: il centro",
+            "setting": "Dodici file, sette rimbalzi su dieci a destra (p = 0,7).",
+            "reads": "Il centro della distribuzione binomiale è n·p = 12 · 0,7 = 8,4.",
+            "why": "Verifica che le quote della pagina abbiano il centro giusto anche su una tavola inclinata: Σ k·P(k) = 8,4 scomparti."
+          },
+          "tilted_spread": {
+            "title": "Una tavola inclinata: la dispersione",
+            "setting": "Dodici file, p = 0,7.",
+            "reads": "La varianza è n·p·(1 − p) = 12 · 0,7 · 0,3 = 2,52; la dispersione è la sua radice, 1,59 scomparti.",
+            "why": "Verifica la larghezza del mucchio: Σ (k − μ)²·P(k) = 2,52, con precisione di 10⁻¹²."
+          },
+          "seeded_run": {
+            "title": "La serie della mostra",
+            "setting": "Dodici file, orizzontale, 500 palline, seme 1874.",
+            "reads": "Il centro atteso è n·p = 6. Il centro di N palline si disperde attorno a esso con l’errore standard σ/√N, qui √3/√500 = 0,077 scomparti.",
+            "why": "Verifica le palline che la pagina lascia cadere: il loro centro, 5,876, è a 1,6 errori standard da 6. Ne sono ammessi tre, il 3,87 % di 6. Un generatore casuale che favorisse un lato qui fallirebbe.",
+            "step": "Le fonti danno il centro n·p e la dispersione σ = √(n·p·(1 − p)) di una pallina, e l’errore standard σ/√N del centro di N palline. Il centro di una serie si scosta di più di tre errori standard solo in circa tre serie su mille; questo è lo scarto ammesso, 3·√3/(√500·6) = 3,87 %."
+          },
+          "de_moivre": {
+            "title": "24 file e la curva normale",
+            "setting": "24 file, orizzontale, lo scomparto centrale.",
+            "reads": "La curva normale con centro n·p = 12 e varianza n·p·q = 6 ha al centro l’altezza 1/√(2π·6) = 0,16287.",
+            "why": "Verifica quanto la campana della pagina si avvicina alla curva normale: lo scomparto centrale ha 0,16118, l’1,036 % in meno.",
+            "step": "De Moivre e Laplace dicono solo che il rapporto tende a 1. Con che rapidità lo dice la serie del coefficiente binomiale centrale: con n = 2m file lo scomparto centrale vale C(2m, m)/4ᵐ = (1 − 1/(8m) + 1/(128m²) + …)/√(πm), e 1/√(πm) è esattamente l’altezza della curva normale. Resta quindi 1/(8m) − 1/(128m²) − … sotto di essa; è ammesso il primo termine, 1/(8m) = 1,042 % per m = 12."
+          }
+        }
+      },
+      "symbols": {
+        "galton_share": "quota delle palline nello scomparto k",
+        "galton_rows": "numero di file",
+        "galton_bin": "scomparto, contato da sinistra a partire da 0",
+        "galton_p": "quota a destra su ogni chiodo",
+        "galton_mean": "centro della distribuzione",
+        "galton_paths": "numero di percorsi verso lo scomparto k",
+        "galton_variance": "varianza della distribuzione, in scomparti al quadrato",
+        "galton_run_mean": "centro di una serie",
+        "galton_balls": "numero di palline di una serie",
+        "galton_ball_bin": "scomparto della pallina i",
+        "galton_standard_error": "errore standard del centro di una serie",
+        "galton_q": "quota a sinistra, 1 − p",
+        "galton_half": "metà del numero di file, n/2"
+      }
+    }
+  }
+}

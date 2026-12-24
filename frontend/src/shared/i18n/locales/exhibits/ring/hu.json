@@ -1,0 +1,203 @@
+{
+  "experiments": {
+    "ring": {
+      "at": {
+        "build": "Egy tekercs, amelyből hosszú vasmag áll ki függőlegesen felfelé. A magra gyűrűket lehet húzni: egy alumíniumot, egy rezet, egy hasítottat, és egyet, amelyik épp most jött ki a folyékony nitrogénből.",
+        "press": "Egy gombnyomás, és az alumíniumgyűrű több mint egy métert ugrik, a lehűtött még magasabbra. A hasított meg sem mozdul.",
+        "float": "Ha lassan feltekerjük az áramot, és bekapcsolva hagyjuk, egy gyűrű néhány centiméterrel a tekercs fölött lebeg."
+      },
+      "view": "A tekercs a vasmaggal és a gyűrű, három méterig a tekercs fölött",
+      "closeup": "A tekercs és a gyűrű közelről, a gyűrű lebegési magasságával",
+      "kinds": {
+        "aluminium": "Alumínium",
+        "copper": "Réz",
+        "slit": "Hasított",
+        "cold": "Lehűtött"
+      },
+      "play": {
+        "title": "Megnyomni a gombot",
+        "hint": "Válasszon egy gyűrűt, és nyomja meg a gombot: az áram egyötöd másodpercig folyik. Vagy hagyja bekapcsolva az áramot: két másodperc alatt feltekeredik, és a gyűrű lebeg. Lassítva a közeli kép mutatja, hogyan vált irányt az áram a tekercsben és a gyűrűben: • kifelé a képből, × befelé.",
+        "ring": "Gyűrű",
+        "press": "Megnyomni",
+        "reset": "Gyűrű vissza",
+        "hold": "Áram bekapcsolva hagyása",
+        "hold_hint": "Az áram két másodperc alatt feltekeredik, és bekapcsolva marad, amíg ki nem kapcsolja.",
+        "waiting": "A gyűrű a tekercsen fekszik.",
+        "flew": "Legmagasabb pont: {{m}} m a tekercs fölött.",
+        "ramping": "Az áram feltekeredik …",
+        "floating": "A gyűrű lebeg; átlagosan a tolóerő {{cm}} cm-rel a tekercs fölött tartja meg a súlyát.",
+        "too_heavy": "A tolóerő nem elég: a gyűrű a tekercsen marad.",
+        "released": "Áram ki: a gyűrű visszaesik a tekercsre.",
+        "still": "A hasított gyűrű nem mozdul: körülötte nem folyhat áram.",
+        "flight_caption": "Három méterig; szaggatottan a legmagasabb pont az utolsó gombnyomás óta.",
+        "close_caption": "Szaggatottan e gyűrű lebegési magassága: {{cm}} cm.",
+        "close_none": "Ez a gyűrű nem lebeg: a tolóerő sehol sem tartja meg.",
+        "best": "Az Ön ugrásai, gyűrűnként"
+      },
+      "scope": {
+        "coil": "Tekercs",
+        "ring": "Gyűrű",
+        "coil_axis": "Áram a tekercsben",
+        "ring_axis": "Áram a gyűrűben",
+        "time": "Idő",
+        "caption": "Két periódus, a tekercsáram egyik nullátmenetétől. A gyűrű árama {{lag}}°-kal késik a tekercsé mögött, több mint negyed periódussal.",
+        "none": "A hasított gyűrűben nem folyik áram; csak a tekercs mutat egyet."
+      },
+      "figures": {
+        "z": "Magasság most",
+        "peak": "Legmagasabb pont",
+        "coil": "Tekercsáram (eff.)",
+        "ring": "Gyűrűáram (eff.)",
+        "mass": "Tömeg",
+        "resistance": "Ellenállás",
+        "inductance": "Induktivitás",
+        "lag": "Késés φ",
+        "push": "Tolóerő a tekercsen, súlyban",
+        "float": "Lebegési magasság",
+        "launch": "Ugrásmagasság",
+        "tau": "Időállandó L₂/R"
+      },
+      "change": {
+        "title": "A feszültség módosítása",
+        "hint": "Kisebb feszültségnél kevesebb áram folyik, és a tolóerő a négyzetével csökken. Az értékek a fent kiválasztott gyűrűre vonatkoznak.",
+        "voltage": "Feszültség",
+        "voltage_hint": "A hálózati feszültség effektív értéke a tekercsen, 50 Hz. Feltételezve 230 V.",
+        "status": "{{ring}}: {{m}} m-t ugrik, és {{cm}} cm-nél lebeg.",
+        "heavy": "{{ring}}: a tolóerő nem tartja meg a gyűrűt, az a tekercsen marad.",
+        "slit": "{{ring}}: nincs áram a gyűrű körül, nincs tolóerő."
+      },
+      "model": {
+        "intro": "A tekercs és a gyűrű két áramkör, a vasmagon át csatolva. A tekercs váltakozó árama fluxust küld a magba, és így a gyűrűn át, másodpercenként ötvenszer oda-vissza. Ez áramot hajt körbe a gyűrűben, az alumíniumban 4,4 kA-t.",
+        "ring": "A gyűrű feszültsége a tekercs változó fluxusából, M·I₁-ből ered. Vele szemben áll a gyűrű ellenállása és saját induktivitása: az árama nem akar gyorsan változni.",
+        "lag": "Ezért a gyűrű árama φ-vel késik a feszültsége mögött: az alumíniumgyűrűben 58,9°-kal, a rézgyűrűben 69,1°-kal, a lehűtöttben 86,8°-kal. Maga a feszültség már negyed periódussal, 90°-kal késik a tekercsáram mögött.",
+        "force": "Két áramkör közötti erő. Ha áramaik egyirányúak, arra mutat, amerre az M csatolás nő; ha ellentétesek, el onnan. Felfelé M csökken: az ellentétes áramok felfelé lökik a gyűrűt.",
+        "mean": "Egy periódusra átlagolva. A gyűrű induktivitása nélkül, L₂ = 0 esetén, a tolóerő nulla volna: a gyűrűt negyed periódusig taszítaná, a következőben vonzaná. Ha az alumíniumgyűrű a tekercsen ül, a tekercs 57 N-nal tolja, súlyának 98-szorosával; a tekercsáram ekkor 14,4 A.",
+        "float": "A fluxus a magban felfelé csökken, itt exponenciálisnak feltételezve: 4 cm-enként e-ed részére. A tolóerő több mint kétszer olyan gyorsan csökken, mert M kétszer szerepel benne, és a távolabbi gyűrűvel a tekercs is kevesebb áramot vesz fel. Ahol épp megtartja a súlyt, ott lebeg a gyűrű: az alumínium 8,5 cm-rel a tekercs fölött.",
+        "cold": "A hűtés csökkenti az ellenállást: az alumínium 80 K-en, −193 °C-on 10,8-szer jobban vezet, mint 20 °C-on. Az áram ekkor majdnem negyed periódussal késik, és a tolóerő a súly 164-szeresére nő. Egy hasíték viszont végtelenné teszi R-t: nincs áram, nincs tolóerő."
+      },
+      "symbols": {
+        "i1": "az áram a tekercsben",
+        "i2": "az áram a gyűrűben",
+        "l2": "a gyűrű induktivitása a magon",
+        "r": "a gyűrű ellenállása",
+        "m_mutual": "a tekercs és a gyűrű kölcsönös induktivitása",
+        "t": "az idő",
+        "phi": "a gyűrű áramának késése a feszültsége mögött",
+        "omega": "a hálózat körfrekvenciája, 2π · 50 Hz",
+        "f": "a gyűrűre ható erő, felfelé",
+        "z": "a gyűrű magassága a tekercs fölött",
+        "mean": "az erő, egy periódusra átlagolva",
+        "i1_rms": "a tekercsáram effektív értéke",
+        "k": "a csatolás a tekercs tetején",
+        "l1": "a tekercs induktivitása",
+        "ell": "milyen messzire ér fel a fluxus a magon",
+        "zs": "a lebegési magasság",
+        "m": "a gyűrű tömege",
+        "g": "a nehézségi gyorsulás",
+        "rho": "a fém fajlagos ellenállása",
+        "a": "a gyűrű közepes sugara",
+        "w": "a gyűrű falvastagsága",
+        "h": "a gyűrű magassága",
+        "u": "a hálózati feszültség a tekercsen",
+        "r1": "a tekercs ellenállása",
+        "m_prime": "milyen gyorsan csökken M a magassággal, dM/dz",
+        "v": "a gyűrű sebessége",
+        "mu": "a súrlódás a magon, a súly arányában (feltételezve 2 %)"
+      },
+      "computed": {
+        "intro": "Tekercs, gyűrű és repülés egyetlen rendszerként: két egyenlet az áramokra, kettő a gyűrűre. A Runge–Kutta-módszer 0,1 ms-os lépésekben oldja meg, hálózati periódusonként 200 lépésben, a böngészőben ugyanezekkel a lépésekkel.",
+        "circuits": "Minden áramkör feszültsége a fluxusa változása; M is változik, mert a gyűrű repül.",
+        "motion": "A gyűrű addig emelkedik, amíg az erő legyőzi a súlyát és a magon való súrlódását; a tekercsen addig fekszik, amíg ez meg nem történik.",
+        "switch": "Egy gombnyomás a hálózati feszültség csúcsán zárja a kapcsolót, ahol a tekercsáram lökés nélkül indul, és 0,2 s után a tekercsáram következő nullátmeneténél nyitja. 30 ms után az alumíniumgyűrű már 12 cm magasan van, 5,0 m/s-mal. Ha a kapcsoló a feszültség nullátmeneténél zárna, egy egyenáramú lökés is jönne, amely L₁/R₁ = 30 ms alatt cseng le: az alumíniumgyűrű 2,20 m-re repülne, a lehűtött 7,48 m-re. Az energiamérleg – a hálózat szemben a tekercs és a gyűrű hőjével, a mezővel, a repüléssel, a landolásokkal és a kapcsolóval – 10⁻⁷ alatt zárul.",
+        "build": "A kiállítás méretei nem nyilvánosak, itt feltételezettek: 230 V és 50 Hz egy 60 mH-s, 2 Ω-os tekercsen át, 0,5-ös csatolás a tekercs tetején, 52 mm külső, 36 mm belső átmérőjű és 20 mm magas gyűrűk, tiszta fémekből. A gyűrű induktivitása, 0,121 µH, egy ilyen levegőben lévő gyűrű háromszorosa, ahogy Ladera és Donoso a saját magjukon a tekercs tetején mérték. A gyűrű a súlya 2 %-ával súrlódik a magon, ez is feltételezés.",
+        "left_out": "Kimaradt: a vas lineáris, telítés és veszteség nélkül – éppen egy bekapcsolási lökést csillapítana egy valódi mag. A gyűrű induktivitása minden magasságban ugyanaz, és a magnak nincs felső vége: a modellben a gyűrű tetszőleges magasra repül a mag mentén. Továbbá az áramkiszorítás a hideg gyűrűben, a gyűrű melegedése, amely lebegés közben növeli R-t, és a levegő. A magon való súrlódás nélkül a lebegő gyűrű sosem nyugodna meg: a billegése lassan nőne, mert az áramok egy pillanatnyi késéssel követik a magasságát. Vele a gyűrű megáll, amint az áram feljött; egy ugrásnak a magasság 2 %-ába kerül."
+      },
+      "sweet": {
+        "lag": "A trükk a késés. A gyűrű feszültsége a tekercsáram változását követi, negyed periódussal mögötte. Ha a gyűrű csak ellenállás volna, az árama pontosan így követné: negyed periódusig taszítaná, a következőben vonzaná, átlagban semmi. Az induktivitása tovább tartja vissza az áramot, az alumíniumgyűrűben 58,9°-kal: most a két áram többnyire ellentétes irányú, és a taszítás győz.",
+        "copper": "A réz 1,6-szor jobban vezet, mint az alumínium. Az árama többet késik, 69,1°-ot, és a tekercs 75 N-nal tolja a rézgyűrűt 57 N helyett. A réz viszont 3,3-szor nehezebb; a gyűrű 198 g 60 g helyett. Ez csak a súlyának 39-szerese 98-szoros helyett: a rézgyűrű 0,61 m-t ugrik, az alumínium 1,38 m-t.",
+        "cold": "Lehűtve az alumíniumgyűrű árama 86,8°-kal késik, majdnem negyed periódussal: a tolóerő a súlyának 164-szerese, és a gyűrű 2,53 m-t ugrik. Csak kicsit lebeg magasabban, 9,1 cm-nél 8,5 cm helyett: a tolóerő felfelé olyan meredeken csökken, hogy több belőle alig emeli feljebb."
+      },
+      "chart": {
+        "push": "Átlagos tolóerő, súlyban",
+        "height": "Magasság a tekercs fölött",
+        "weight": "Súly",
+        "caption": "A gyűrű minden magasságban rögzítve, {{v}} V. Ahol egy görbe metszi az 1-et, ott a tolóerő megtartja a súlyt: ott lebeg a gyűrű. A hasított nem érez tolóerőt."
+      }
+    },
+    "checks": {
+      "cases": {
+        "ring": {
+          "lag": {
+            "title": "A gyűrű árama késik",
+            "setting": "Az alumíniumgyűrű a tekercsen rögzítve, 230 V; az áramok tíz perióduson át 0,4 s-tól.",
+            "reads": "A gyűrű feszültsége negyed periódussal késik a tekercsáram mögött; a gyűrűben, R ellenállással és L₂ induktivitással, az áram tan⁻¹(ωL₂/R)-rel késik a feszültsége mögött.",
+            "why": "Az oldal lépésével ellenőrzi a két áramkört: kézzel 148,877°, a számolt áramokból ugyanez 10⁻⁹-re. A gyűrű induktivitása nélkül 90° volna, és a gyűrű a helyén maradna.",
+            "step": "Az első forrás szerint egy tekercsen a feszültség negyed periódussal siet az áram előtt, így a tekercs által a gyűrűben keltett M·dI₁/dt feszültség is; az indukciótörvény mínuszjelével a hajtó −M·dI₁/dt feszültség negyed periódussal késik. A második megadja kondenzátor nélkül, X_L = ωL₂-vel, az áram késését mögötte: tan⁻¹(ωL₂/R). L₂ a harmadik szerint: a gyűrű mint a keresztmetszetének megfelelő kerek huzal, Y = 1, a magon háromszorosan."
+          },
+          "push": {
+            "title": "Az átlagos tolóerő",
+            "setting": "Az alumíniumgyűrű a tekercsen rögzítve, 230 V; az erő tíz periódusra átlagolva 0,4 s-tól.",
+            "reads": "Egy periódusra átlagolva a tekercs ⟨F⟩ = I₁²·ω²L₂·M·(−M′)/(R² + ω²L₂²) erővel tolja a gyűrűt; az I₁ tekercsáramot a két áramkör egyenletei adják.",
+            "why": "Az oldal lépésével ellenőrzi az erőt és a csatolást: kézzel 57,296 N, számolva ugyanez 10⁻⁷-re. A tekercsáram ekkor 14,44 A, gyűrű nélkül 12,13 A: a gyűrű több áramot enged át a tekercsen.",
+            "step": "Az első forrás adja két áramkör között az erőt, F = I_p·I_s·∂M/∂g. A második minden áramkör feszültségét a fluxusa változásaként, λ = Σ L·i, és M = k·√(L₁L₂). Váltakozó áramra ez U = Z₁·I₁ + jωM·I₂ és 0 = jωM·I₁ + Z₂·I₂, Z = R + jωL-lel, mint a harmadikban. i₁·i₂ átlaga I₁·I₂* valós része, és ebből következik a képlet."
+          },
+          "float": {
+            "title": "Hol lebeg a gyűrű",
+            "setting": "Az alumíniumgyűrű, az áram bekapcsolva hagyva és 2 s alatt 230 V-ra feltekerve; az átlagos magassága 3 s és 4 s között.",
+            "reads": "A gyűrű ott lebeg, ahol az átlagos tolóerő megtartja a súlyát: ⟨F⟩(z) = m·g, M(z) = k·√(L₁L₂)·e^(−z/ℓ)-vel.",
+            "why": "A repülést veti össze a képlettel: kézzel a gyűrű 8,481 cm-nél lebeg, az oldalon átlagosan 8,482 cm-nél, 10⁻⁴-nel magasabban. 100 Hz-cel remeg, néhány század millimétert, és a lebegési magasság alatt a tolóerő gyorsabban nő, mint fölötte csökken.",
+            "step": "Az előző eset átlagos tolóerejével, minden magasságban a két áramkörből adódó tekercsárammal, a 0–40 cm-es intervallumot felezzük, amíg ⟨F⟩ = m·g."
+          },
+          "cold": {
+            "title": "Hideg alumínium",
+            "setting": "A lehűtött gyűrű: alumínium 80 K-en 20 °C helyett.",
+            "reads": "Egy tiszta fém fajlagos ellenállása hűtéskor erősen csökken: a táblázat az alumíniumra 293 K-en 26,50 nΩ·m-t, 80 K-en 2,45 nΩ·m-t ad. A gyűrű ellenállása ugyanebben az arányban csökken.",
+            "why": "Az oldal által használt értékeket ellenőrzi: a lehűtött gyűrű ellenállása 10,82-szer kisebb. A bemutató megerősíti a következményt: a lehűtött gyűrű magasabbra ugrik."
+          },
+          "slit": {
+            "title": "A hasított gyűrű",
+            "setting": "A hasított alumíniumgyűrű, egy gombnyomás, 230 V.",
+            "reads": "Egy hasított gyűrű körül nem folyhat áram: I₂ = 0, így erő sincs.",
+            "why": "Ellenőrzi, hogy gyűrűáram nélkül semmi sem tol: a gyűrű 0 m-en marad, mint a bemutató hasított gyűrűje. Csak a tekercs vesz fel áramot, 12,13 A-t."
+          },
+          "energy": {
+            "title": "Az energiamérleg",
+            "setting": "Az alumíniumgyűrű, egy gombnyomás, egy másodperc számolva.",
+            "reads": "Amit a hálózat ad, az hővé válik a tekercsben és a gyűrűben, a két áramkör mezejévé, a gyűrű magasságává és sebességévé, súrlódássá a magon, és egy kis maradék a kapcsolóban.",
+            "why": "Az oldal lépését ellenőrzi: a hálózat 65,50 J-t ad; 62,27 J a tekercset fűti, 2,41 J a gyűrűt, 0,79 J 1,38 m-re emeli a gyűrűt, 28 mJ a súrlódásra megy el, 1,2 mJ a kapcsolóban marad. A mérleg 2 · 10⁻⁸-ra zárul.",
+            "step": "Az első forrás adja a csatolt áramkörök mezőenergiáját, W = ½ Σ iₘ·Lₘₙ·iₙ, két áramkörre ½L₁I₁² + M·I₁I₂ + ½L₂I₂². A második erejével a gyűrűn végzett munka F·v = I₁I₂·M′·v, épp az a rész, amennyivel a mező másként változik, ha a gyűrű repül."
+          }
+        }
+      },
+      "symbols": {
+        "ring_lag": "a gyűrű áramának késése a tekercsáram mögött",
+        "ring_omega": "a körfrekvencia, 2π · 50 Hz",
+        "ring_L2": "a gyűrű induktivitása",
+        "ring_R": "a gyűrű ellenállása",
+        "ring_F": "a gyűrűre ható átlagos tolóerő",
+        "ring_I1": "a tekercsáram effektív értéke",
+        "ring_M": "a tekercs és a gyűrű kölcsönös induktivitása",
+        "ring_Mp": "M változása a magassággal, dM/dz",
+        "ring_U": "a hálózati feszültség effektív értéke",
+        "ring_Z1": "a tekercs impedanciája, R₁ + jωL₁",
+        "ring_Z2": "a gyűrű impedanciája, R + jωL₂",
+        "ring_zs": "a lebegési magasság",
+        "ring_m": "a gyűrű tömege",
+        "ring_k": "a csatolás a tekercs tetején",
+        "ring_L1": "a tekercs induktivitása",
+        "ring_ell": "milyen messzire ér fel a fluxus a magon",
+        "ring_rho": "a fajlagos ellenállás",
+        "ring_I2": "az áram a gyűrűben",
+        "ring_Fi": "a gyűrűre ható erő",
+        "ring_mains": "a hálózati feszültség a tekercsen",
+        "ring_I12": "az áramok a tekercsben és a gyűrűben",
+        "ring_t": "az idő",
+        "ring_R1": "a tekercs ellenállása",
+        "ring_L12": "a tekercs és a gyűrű induktivitása",
+        "ring_v": "a gyűrű sebessége",
+        "ring_z": "a gyűrű magassága a tekercs fölött",
+        "ring_W": "ami a súrlódásban, a landolásoknál és a kapcsolóban elvész"
+      }
+    }
+  }
+}

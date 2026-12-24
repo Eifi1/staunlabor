@@ -1,0 +1,190 @@
+{
+  "experiments": {
+    "countersteer": {
+      "at": {
+        "ride": "Egy motorkerékpár egyenesen gurul, és egy jobbkanyarba kell jutnia. Ehhez jobbra kell dőlnie; egyenesen állva a kanyarban kifelé borulna. De mi dönti meg? Az út csak a gumiknál ér hozzá.",
+        "play": "Itt Ön nyomja a kormányt, balra vagy jobbra, és figyeli, mit tesz a dőlés és a kormány. Próbálja ki az egyenes utat is, és kényszerítse a kormányt rögtön a kanyar felé. Ez számítási modell, nem vezetési útmutató."
+      },
+      "view_scene": "A jármű hátulról, a dőlésével, mellette felülről a kormány szögével és a kezek nyomásával",
+      "view_chart": "Dőlés, kormányszög és a kezek nyomása az utolsó másodpercekben",
+      "view_aside": "Mennyire megy oldalra a kerék és a tömegközéppont egy balra nyomás után",
+      "scene": {
+        "lean": "Dőlés",
+        "bars": "Kormány",
+        "hands": "Kezek",
+        "right": "jobbra",
+        "left": "balra",
+        "behind": "hátulról",
+        "above": "felülről, a szög × {{times}}"
+      },
+      "chart": {
+        "lean": "Dőlés ±{{most}}°-ig, felfelé van a jobb",
+        "bars": "Kormány ±{{most}}°-ig, szaggatva a kezek, felfelé van a jobb",
+        "caption": "Az út nyolc másodperce. Balra nyomás után a kormány először balra tér ki. Aztán jobbra fordul, miközben a kezek még balra nyomnak."
+      },
+      "aside": {
+        "weight": "Tömegközéppont",
+        "wheels": "Kerekek",
+        "up": "cm a régi vonal mellett, a nulla fölött van a jobb",
+        "along": "másodperc a nyomás kezdete óta",
+        "caption": "Motor 72 km/h-val, 12,7 N·m nyomás balra. A kerekek 2,3 cm-t mennek balra. A tömegközéppont nem követi őket, hanem jobbra tart."
+      },
+      "play": {
+        "title": "A kormány nyomása",
+        "hint": "Nyomja a kormányt balra. Egy nyomás másfél másodpercig tart; utána a kezek már csak csillapítanak. A másik oldalra nyomva a jármű újra felegyenesedik. Ha a nyomás túl erős, a másik oldalra dől.",
+        "caption": "Balra hátulról, a valódi dőléssel; a pont a jármű és a vezető közös tömegközéppontja. Jobbra felülről: a kormány szöge nagyítva van, különben nem látszana. A rajzolt kormány 65°-nál megáll; a fölötte lévő szám továbbra is érvényes. A nyilak a kezek nyomását mutatják.",
+        "push_left": "Balra",
+        "push_right": "Jobbra",
+        "upright": "Felállítás",
+        "machine": "Jármű",
+        "machines": {
+          "motorbike": "Motor",
+          "bicycle": "Kerékpár"
+        },
+        "force": "Rögtön jobbra fordítani",
+        "push": "Nyomás a kormányon",
+        "push_hint": "Milyen erősen forgatják a kezek a kormányt, forgatónyomatékként. Fél méterre lévő markolatoknál a 12,7 N·m markolatonként 25 N-t jelent. Balra nyomni itt azt jelenti: a jobb markolat előre megy, a bal hátra. A jel: a forrás nyomása.",
+        "speed": "Sebesség",
+        "speed_hint": "{{kmh}} km/h. A jel: a forrás sebessége.",
+        "status": {
+          "ready": "A jármű egyenesen vagy majdnem egyenesen állva gurul. Nyomja a kormányt az egyik oldalra.",
+          "pushed_left": "A kezek balra nyomják a kormányt.",
+          "pushed_right": "A kezek jobbra nyomják a kormányt.",
+          "leans_right": "A jármű jobbra dől; a kormány balra vagy majdnem egyenesen áll.",
+          "leans_left": "A jármű balra dől; a kormány jobbra vagy majdnem egyenesen áll.",
+          "bend_right": "Jobbkanyar: a dőlés és a kormány is jobbra mutat, a sugár körülbelül {{m}} m.",
+          "bend_left": "Balkanyar: a dőlés és a kormány is balra mutat, a sugár körülbelül {{m}} m.",
+          "falling": "A kormány rögzítve jobbra áll. A kerekek jobbra mennek, a jármű balra borul.",
+          "fallen": "{{s}} s után a jármű 30°-ot borult balra. Így nem jut be a jobbkanyarba. Itt véget ér a modell.",
+          "limit": "30° dőlés: a modell nem megy tovább. Egy új nyomás ismét egyenesen állva indul."
+        }
+      },
+      "figures": {
+        "first": "Kormány: először a nyomás felé",
+        "back": "A kormány újra egyenes",
+        "aside": "A kerekek kitérése",
+        "most": "Legnagyobb dőlés, másik oldal",
+        "past": "30° fölött",
+        "bend_lean": "Dőlés {{m}} m sugárhoz",
+        "bend_bars": "Kormány {{m}} m sugárhoz",
+        "hold": "A {{m}} m-t tartó nyomás",
+        "fall": "Rögtön elfordítva: 30° ennyi után",
+        "spin": "Pörgettyűerő a centrifugálishoz képest"
+      },
+      "model": {
+        "intro": "Aki a kanyarban utazik, érzi a centrifugális erőt: kifelé húz. Hogy a jármű ne boruljon fel, befelé kell dőlnie, amíg a súlya ellen nem tart.",
+        "bend": "A dőlés tangense a sebesség négyzete, osztva a nehézségi gyorsulás és a kanyar sugarának szorzatával. A tömeg és a magasság nem számít.",
+        "bend_numbers": "20 m/s-nál, ami 72 km/h, és 200 m sugárnál ez 11,5°. Ennek az oldalnak a modellje 12,0°-ot ad: számol a kerekek pörgettyűerőivel, és kis szögekkel dolgozik. A széles gumik valamivel nagyobb dőlést kívánnak; itt hiányoznak.",
+        "lean": "Három dolog billenti a járművet. Ha már dől, a súlya tovább húzza lefelé. Ha a kormány jobbra áll, a kerekek kifutnak alóla jobbra, és balra billen. És már a kormány elfordulása is lök rajta egyet az ellenkező oldalra. Egy pont a betű fölött azt jelenti, milyen gyorsan változik; két pont azt, hogy ez milyen gyorsan változik.",
+        "lean_numbers": "A jobb pozitív, a bal negatív. Amíg a jármű egyenesen gurul és a kormány egyenesen áll, mindhárom rész nulla: magától semmi sem kezdődik el. Itt a kormány kezdi, és a mínuszjelek miatt csak a balra álló kormány billenti jobbra a járművet.",
+        "bars_intro": "A kormányt nemcsak a kezek forgatják:",
+        "bars": "A kezek T-vel nyomnak. Ha a jármű billen, az első kerék pörgettyűereje és az utánfutás ugyanarra az oldalra fordítja a kormányt. Utánfutás: a gumi kissé a kormánytengely mögött éri az utat. Ugyanez az utánfutás az elfordított kereket vissza is egyenesíti, a karok pedig csillapítanak.",
+        "course": "Egy 12,7 N·m-es balra nyomás így zajlik: a kormány csak 0,05°-ot megy balra. 0,5 s múlva újra egyenes, bár a kezek még balra nyomnak, és jobbra fordul. 1,8 s múlva a legnagyobb a dőlés, 11,3° jobbra, és a motor jobbkanyart vesz.",
+        "hold": "Hogy a 200 m sugarú kanyarban maradjon, a modellben a kezeknek tovább kell gyengén balra nyomniuk, 1,0 N·m-rel. Ha a kezek már nem nyomnak, csak a kormányon nyugszanak és csillapítják, a motor lassan felegyenesedik: a nyomás kezdete után 10 s-mal még 5,8° marad.",
+        "spin": "Azért döntik meg a kerekek a motort, mert pörgettyűk? H egy kerék perdülete. Ha a pörgettyűerőt elosztjuk a centrifugális erővel, a sebesség kiesik.",
+        "spin_numbers": "A motornál ez 3 %, a kerékpárnál 0,5 %. A pörgettyűk tehát kevéssel járulnak hozzá a dőléshez. A kormány visszafordításában viszont segítenek.",
+        "selfsteer": "Ha senki sem kormányozza, a kerékpár kormánya akkor is arra fordul, amerre billen. Mikor talál így magára:"
+      },
+      "computed": {
+        "system": "A két egyenlet ezredmásodperces lépésekben halad, Runge és Kutta módszerével. A kezek nyomása fél másodpercig nő, fél másodpercig tart, és fél alatt lecseng.",
+        "path": "A kormány elfordítja a haladási irányt, az irány pedig oldalra viszi a hátsó kereket. Ebből adódik, hol futnak a kerekek a tömegközéppont alatt, és hol van maga a tömegközéppont.",
+        "source": "Az egyenletek és a számok J. Fajanstól valók (Kaliforniai Egyetem, Berkeley, 2000). Az ő motorja egy Harley-Davidson, vezetővel 300 kg. Az értékeit műszaki adatokból, képekből és kereskedőkkel folytatott beszélgetésekből következtette ki. A 200 m sugarú kanyarhoz 12° dőlést rajzol, annyit, mint itt.",
+        "left_out": "Kimarad a csípő lendítése, amely szintén kanyarba viszi a járművet. Hiányzik a gumik szélessége és csúszása, a váz engedése és a légellenállás. Az egyenletek kis szögekre érvényesek, ezért minden út 30°-nál véget ér. És itt senki sem nézi az utat és igazít, ahogy egy ember folyton teszi."
+      },
+      "sweet": {
+        "trick": "Ahhoz, hogy a motor jobbra billenjen, a tömegközéppontjának a kerekektől jobbra kell lennie. A tömegközéppontot alig lehet áttolni, a kerekeket viszont igen: kivezetjük őket alóla, balra. A többit elvégzi a súly. A motor jobbra billen, a kormány utánafordul, és a billenésből kanyar lesz.",
+        "numbers": "Nem kell sok. A forrás nyomásaival, 12,7 és 0,44 N·m-rel, a modellben 2,3 cm a 20 m/s-mal guruló motornál, 5,8 cm a 7 m/s-mal guruló kerékpárnál, amely utána 11,2°-ot dől. Fajans saját példáiban is kevesebb 6 cm-nél. A legtöbb kerékpáros, írja, észrevétlenül teszi.",
+        "direct": "És az egyenes út? 200 m sugárhoz a kormánynak csak 0,44°-ot kell jobbra állnia. Ha rögtön odakényszerítjük, a modellben a motor 0,47 s múlva már 30°-ot borult balra."
+      },
+      "symbols": {
+        "phi": "dőlés, jobbra pozitív",
+        "v": "sebesség",
+        "g": "nehézségi gyorsulás",
+        "rho": "a kanyar sugara",
+        "I": "a jármű tehetetlenségi nyomatéka dőléskor",
+        "h": "a tömegközéppont magassága",
+        "M": "tömeg vezetővel",
+        "delta": "kormányszög, jobbra pozitív",
+        "L": "a két kerék távolsága a talajon",
+        "b": "mennyivel van a tömegközéppont a hátsó kerék előtt",
+        "H": "egy kerék perdülete",
+        "Is": "a kormány és az első kerék tehetetlenségi nyomatéka kormányzáskor",
+        "T": "a kezek forgatónyomatéka a kormányon",
+        "Delta": "utánfutás",
+        "Gamma": "a karok csillapítása",
+        "I0": "egy kerék tehetetlenségi nyomatéka a tengelye körül",
+        "r": "egy kerék sugara",
+        "psi": "haladási irány, a régihez képest elfordulva",
+        "y": "hátsó kerék: távolság a régi vonaltól",
+        "yW": "kerekek a tömegközéppont alatt: távolság a régi vonaltól",
+        "yS": "tömegközéppont: távolság a régi vonaltól"
+      }
+    },
+    "checks": {
+      "cases": {
+        "countersteer": {
+          "spin_motorbike": {
+            "title": "Motor: a pörgettyűk 3 %-ot adnak",
+            "setting": "Motor, 20 m/s, nyomás balra.",
+            "reads": "Fajans, 4. egyenlet: a kerék tömegének és sugarának kétszerese, osztva az össztömeg és a tömegközéppont magasságának szorzatával, 0,029.",
+            "why": "A pörgettyűerők részét ellenőrzi: 0,0295 a 0,029-cel szemben. A forrás a kerék tömegét 9,0 kg-ra kerekíti; a tehetetlenségi nyomatékából 9,16 kg adódik."
+          },
+          "spin_bicycle": {
+            "title": "Kerékpár: fél százalék",
+            "setting": "Kerékpár, 7 m/s, nyomás balra.",
+            "reads": "Fajans, 4. egyenlet, 0,87 kg-os keréktömeggel: 0,0046.",
+            "why": "Ugyanezt a részt ellenőrzi a kerékpáron: 0,00461 a 0,00459-cel szemben. A kerék tömege itt is kerekített."
+          },
+          "lean": {
+            "title": "A dőlés 200 m sugárhoz",
+            "setting": "Motor, 20 m/s, nyomás balra.",
+            "reads": "Wikipédia, „Bicycle and motorcycle dynamics”: a dőlés v²/(gr) arkusz tangense, itt 11,5°.",
+            "why": "Azt a dőlést ellenőrzi, amelynél a modell egyensúlyban van: 12,0°. Ez 4,4 %-kal több, mert a képlet kihagyja a pörgettyűerőket, a modell pedig kis szögeket feltételez."
+          },
+          "bars": {
+            "title": "Egy kormány, amely alig fordul",
+            "setting": "Motor, 20 m/s, nyomás balra.",
+            "reads": "Wikipédia, ugyanaz a cikk: kis szögeknél a sugár a tengelytáv osztva a kormányszöggel.",
+            "why": "A kormányszöget ellenőrzi a kanyarban: 1,54 m osztva 200 m-rel 0,44°."
+          },
+          "forced": {
+            "title": "Rögtön jobbra: 30° 0,47 s alatt",
+            "setting": "Motor, 20 m/s, a kormány rögtön és rögzítve jobbra.",
+            "reads": "Fajans: aki dőlés nélkül kormányoz a kanyarba, azt a centrifugális erő az oldalára dobja. A 3. egyenlete megnevezi a részeket.",
+            "why": "A számítógép lépéseit ellenőrzi egy olyan úton, amely kézzel is megoldható.",
+            "step": "Rögzített kormánynál csak a dőlés egyenlete marad. A megoldása egy koszinusz és egy szinusz hiperbolikusz összege; a 30°-ig eltelt idő felezéssel adódik."
+          },
+          "hold": {
+            "title": "A kéz, amely a kanyartól elfelé nyom",
+            "setting": "Motor, 20 m/s, nyomás balra.",
+            "reads": "Fajans a kerékpáros példájáról: a kanyar végéig a kormányt sosem nyomjuk a kanyar felé. Motoron, írja, hasonlóan zajlik.",
+            "why": "A kanyart tartó nyomás nagyságát és irányát ellenőrzi: 1,04 N·m, jobbkanyarban balra.",
+            "step": "Egyensúlyban már semmi sem változik. Ha a 3. egyenletből vett dőlést az 1. egyenletbe írjuk, az utánfutás két része majdnem kioltja egymást; az marad, amit a pörgettyűerők adnak."
+          }
+        }
+      },
+      "symbols": {
+        "countersteer_m": "egy kerék tömege, a peremére számítva",
+        "countersteer_r": "egy kerék sugara",
+        "countersteer_M": "tömeg vezetővel",
+        "countersteer_h": "a tömegközéppont magassága",
+        "countersteer_phi": "dőlés",
+        "countersteer_v": "sebesség",
+        "countersteer_g": "nehézségi gyorsulás",
+        "countersteer_rho": "a kanyar sugara",
+        "countersteer_delta": "kormányszög",
+        "countersteer_L": "a két kerék távolsága a talajon",
+        "countersteer_t": "a kormány elfordítása óta eltelt idő",
+        "countersteer_A": "amennyit a kormányszög billent, radiánonként",
+        "countersteer_B": "amennyit a kormány elfordulása billent",
+        "countersteer_G": "amennyit a súly billent, a dőlés radiánjaként",
+        "countersteer_I": "tehetetlenségi nyomaték dőléskor",
+        "countersteer_T": "a kezek nyomása",
+        "countersteer_I0": "egy kerék tehetetlenségi nyomatéka a tengelye körül",
+        "countersteer_b": "mennyivel van a tömegközéppont a hátsó kerék előtt",
+        "countersteer_Delta": "utánfutás",
+        "countersteer_k": "milyen gyorsan nő a dőlés"
+      }
+    }
+  }
+}

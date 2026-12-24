@@ -4,7 +4,7 @@ shape and the continuity of the flow, and the ring's speed against Kelvin's.
 The page's figures (the air out per hand speed, the slug in hole diameters, the
 window) are the route's, from :func:`figures`; the ring a press makes is the
 browser port's (``simulate/smoke.ts``, held to this engine by
-``engine-cases.json``) from the press as the page samples it. What is measured
+``simulate/cases``) from the press as the page samples it. What is measured
 here is the engine: the effective area :func:`figures` divides by the hole, and
 the ring :func:`ring_from_push` makes from a full press of half a second.
 """

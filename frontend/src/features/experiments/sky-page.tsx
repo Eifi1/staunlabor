@@ -7,6 +7,7 @@ import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
+import { CHECKS } from "./checks/sky";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
@@ -106,6 +107,7 @@ export function SkyPage() {
   return (
     <ExhibitFrame
       exhibit="sky"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.sky.at.tube")}</p>

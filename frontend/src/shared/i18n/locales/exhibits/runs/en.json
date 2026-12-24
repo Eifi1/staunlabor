@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "runs": {
+      "view_rows": "Your row and a thrown one, field by field: heads and tails in two colours, each row's longest run framed once the answer is out",
+      "face": {
+        "heads": "H",
+        "tails": "T"
+      },
+      "at": {
+        "rows": "A board shows two rows of a hundred coin tosses each, H for heads and T for tails. One was thrown with a coin; the other was made up by someone trying to imitate a thrown one.",
+        "guess": "Which one was thrown? Asked which row looks random, most people pick the one that switches more often. Yet one look in the right place is enough.",
+        "class": "The experiment comes from a classroom: the teacher T. Varga had half of a class toss a coin 200 times and the other half make up 200 tosses, and then mostly sorted the slips back correctly, as Pál Révész told it in 1978."
+      },
+      "play": {
+        "title": "Two rows",
+        "hint": "Write a row with heads and tails as it might come out of throwing. The page throws a real one beside it. You can take back the last toss, clear your row and let the page throw anew.",
+        "heads": "Heads",
+        "tails": "Tails",
+        "undo": "Take back the last toss",
+        "clear": "Clear the row",
+        "new_throw": "Throw anew",
+        "mine": "Your row",
+        "thrown": "Thrown",
+        "caption": "Your row above, one thrown with the page's coin below; the dashed field is your next toss. Each row's longest run is framed once the answer is out.",
+        "left": "{{left}} of {{tosses}} tosses to go.",
+        "full": "Your row is full.",
+        "tosses": "Tosses a row",
+        "tosses_hint": "The page starts with 100; Varga's class tossed 200 times.",
+        "figures": {
+          "mine_longest": "Your longest run",
+          "mine_switches": "Your switches",
+          "thrown_longest": "Thrown: longest run",
+          "thrown_switches": "Thrown: switches",
+          "longer": "Thrown rows with a longer run",
+          "as_many": "Thrown rows with as many switches"
+        },
+        "verdict": {
+          "empty": "Your row is still empty.",
+          "mine_thrown": "Your longest run is {{run}} tosses long: Varga's rule, a run of six or more, would call your row thrown.",
+          "mine_made": "Your longest run is only {{run}} tosses long: Varga's rule, a run of six or more, would call your row made up.",
+          "thrown_thrown": "The thrown one has a run of {{run}}: the rule recognises it.",
+          "thrown_made": "The thrown one has a run of only {{run}}: here the rule is wrong, as for {{chance}} % of all thrown rows of {{tosses}} tosses.",
+          "switches": "Your row switches {{switches}} times in {{pairs}} pairs, that is {{share}} %. Thrown rows switch about 50 % of the time; people making up tosses mostly about {{person}} %."
+        }
+      },
+      "stand": {
+        "title": "Where the rows stand",
+        "hint": "The chances of thrown rows of this length, computed exactly: the longest run on the left, the switches on the right. Let the page throw and count a thousand rows at once.",
+        "run": "Throw 1000 rows",
+        "series_thrown": "Thrown, exact",
+        "series_person": "Switching 60 % of the time",
+        "series_rows": "Thrown by the page",
+        "mark_mine": "Yours",
+        "mark_thrown": "Thrown",
+        "axis_share": "Share of rows (%)",
+        "axis_longest": "Longest run (tosses)",
+        "axis_switches": "Switches",
+        "six": "Thrown: a run of 6 or more",
+        "six_person": "Switching 60 %: a run of 6 or more",
+        "mean": "Longest run on average",
+        "count": "Rows thrown",
+        "six_rows": "Of them with a run of 6 or more",
+        "mean_rows": "Their longest run on average"
+      },
+      "model": {
+        "intro": "Schilling (1990) does not count the longest run by going through all 2ⁿ rows but by a partition: a row in which no more than x heads follow one another begins with T, HT, HHT … or x heads and a T, and is followed by such a row again, only shorter.",
+        "recursion": "A_n(x) counts the rows of n tosses in which no more than x heads follow one another. Up to n = x they are all 2ⁿ; above, the sum over the possible beginnings. Of the 256 rows of eight tosses, 208 have no head run longer than three: 0.8125.",
+        "either": "For heads or tails all that counts is whether two neighbours are the same or different: n tosses make n − 1 pairs, and a run of x tosses is x − 1 equal pairs in a row. Whether the first toss is heads or tails does not matter.",
+        "shift": "The longest run of heads or tails in n tosses is therefore distributed like the longest head run in one toss fewer, shifted by one (Schilling's equation 2). In 100 tosses it is 6.98 long on average, most often 6 (26.4 %); a thrown row has a run of 6 or more with 80.7 %.",
+        "typical": "The typical length grows only with the logarithm of the tosses, and its spread σ hardly depends on n. For heads or tails in 200 tosses Schilling's approximation gives 7.97; computed exactly it is 7.98: \"about eight\", as he writes.",
+        "switches": "With a real coin each pair is the same with one half and different with one half, independently of the other pairs. The number of switches is therefore binomial (derived from Schilling's pairs).",
+        "binomial": "In 100 tosses a thrown row switches 49.5 times on average, with a spread of 4.97. Someone who switches 60 % of the time comes to 59.4 on average.",
+        "alternation": "Falk and Konold (1997) measure a row by its share of switches, P(A), from the number r of its runs. For thrown rows it is about 0.5; people asked to write down a random row come to about 0.6 in many studies, 0.56 to 0.61 in their Table 1.",
+        "person": "A person who only switches more often and otherwise writes at random is like a coin whose pairs differ with a = 0.6. The same partition holds for them, weighted by the chances instead of counted (derived).",
+        "weighted": "In 100 tosses such a person still writes a run of six or more in 45.6 % of rows, and their longest run is 5.60 long on average. The children in Varga's class shied away from runs longer than four, and Schilling's students hardly wrote any longer than five: people avoid long runs even more than their frequent switching alone explains."
+      },
+      "computed": {
+        "system": "The page computes the chances exactly, not by tossing: for each length x of the longest run the partition, until less than 10⁻¹⁵ is left. It counts the switches binomially, from the most likely number outwards on both sides.",
+        "recursion": "Subtracting p times the same sum one pair earlier from Schilling's sum leaves a single term (derived): one subtraction a pair instead of x + 1 terms. Against Schilling's whole numbers it is off by less than 10⁻¹³.",
+        "draw": "The tosses come from Mulberry32, a random generator on whole 32-bit numbers that gives the same in the browser as in Python, bit for bit: toss i is heads when the number u_i is below one half. The page's first row comes from the seed 1990, the year of Schilling's paper; each new throw takes the next one, and the thousand rows begin at this seed.",
+        "left_out": "Not computed: a real coin does not land exactly half and half, and whoever throws brings habits of their own. People making up tosses also keep heads and tails balanced and avoid patterns, not only long runs. What you write is not stored: the page measures it where it stands."
+      },
+      "sweet": {
+        "trick": "Whoever makes up chance switches too often and breaks off runs too early. A coin has no memory: after five heads the sixth is exactly as likely as any other toss, and since some fifty runs begin in a hundred tosses, one of them easily grows to six.",
+        "numbers": "In 100 tosses a thrown row has a run of six or more with 80.7 %, in 200 with 96.5 %: that is why one look was enough for Varga at 200 tosses. Someone who switches 60 % of the time instead of half comes to 45.6 % in 100 tosses and 71.2 % in 200."
+      },
+      "trick": {
+        "thrown": "Thrown",
+        "person": "Switching 60 % of the time",
+        "axis_chance": "Chance of a run of 6 or more (%)",
+        "axis_tosses": "Tosses in the row",
+        "caption": "The longer the row, the surer a run of six is in it: in four of five thrown rows of 100 tosses, in nearly all of 200."
+      },
+      "symbols": {
+        "A": "number of rows of n tosses without a head run longer than x",
+        "F": "chance that the longest head run in n tosses is at most x long",
+        "n": "tosses in the row",
+        "x": "length of a run, in tosses",
+        "j": "heads before the first T",
+        "Fprime": "chance that the longest run of heads or tails is at most x long",
+        "L": "longest run of heads or tails in n tosses",
+        "ER": "mean length of the longest head run in n tosses",
+        "gamma": "Euler's constant, 0.5772",
+        "sigma": "spread of the longest run, in tosses",
+        "S": "number of switches between heads and tails",
+        "s": "a given number of switches",
+        "a": "chance that a toss differs from the one before",
+        "Sbar": "mean number of switches",
+        "sigmaS": "spread of the switches",
+        "PA": "share of switches among the pairs",
+        "r": "number of runs in the row",
+        "Q": "chance that m pairs never have more than x equal ones in a row",
+        "m": "number of pairs",
+        "p": "chance that a pair is equal",
+        "Qk": "the same chance for the first k pairs",
+        "k": "pairs so far",
+        "w": "toss i: 1 for heads, 0 for tails",
+        "u": "number i of the random generator"
+      }
+    },
+    "checks": {
+      "cases": {
+        "runs": {
+          "eight": {
+            "title": "Eight tosses: 208 of 256",
+            "setting": "Rows of nine tosses: the longest run of heads or tails in nine tosses is distributed like the longest head run in eight.",
+            "reads": "Schilling: each favourable row begins with T, HT, HHT or HHHT and goes on with a row with no more than three heads in a row, so A_n(3) = A_{n−1}(3) + A_{n−2}(3) + A_{n−3}(3) + A_{n−4}(3). For eight tosses the chance is 208/2⁸ = 0.8125 that the longest head run is at most three. For heads or tails F′_n(x) = F_{n−1}(x − 1).",
+            "why": "Checks the page's computation against Schilling's own example, which can be counted by hand: 1, 2, 4, 8, 15, 29, 56, 108, 208."
+          },
+          "no_six": {
+            "title": "100 tosses without a run of six: 19.3 %",
+            "setting": "Rows of 100 tosses, the page's first thrown row.",
+            "reads": "Schilling's recursion (1) in whole numbers, A_99(4), divided by 2⁹⁹, with his equation (2) for heads or tails. Révész tells Varga's rule: the slips with runs longer than five come from tossing.",
+            "why": "Checks the chance with which Varga's rule would call a thrown row of 100 tosses made up: A_99(4)/2⁹⁹ = 0.193179, the same to 15 places."
+          },
+          "typical": {
+            "title": "200 tosses: the longest run 7.98 on average",
+            "setting": "Rows of 200 tosses.",
+            "reads": "Schilling: E R_n = log₂(n/2) + γ/ln 2 − 1/2 + r₁(n) + ε₁(n), r₁ less than 0.000016, ε₁ going to zero for large n. For 200 tosses the longest head run is about seven on average, that of heads or tails by (2) about eight.",
+            "why": "Checks the page's mean against Schilling's approximation for 199 tosses plus one: 7.969 against exactly 7.977. The approximation does not know ε₁(200); the deviation is a thousandth."
+          },
+          "schilling": {
+            "title": "Schilling's thrown row: longest run 8",
+            "setting": "Schilling's two rows of 200 tosses: the made-up one above, the thrown one below.",
+            "reads": "Schilling prints two rows of 200 tosses, one really thrown, one made up. The real one is number 1, its longest run eight heads, twice; the longest in number 2 is only five heads.",
+            "why": "Checks how the page measures a row against the row from the source: one toss misread would turn the eight into a seven or a nine. The made-up one has only five."
+          },
+          "person": {
+            "title": "Switching 60 % of the time: a run of six in 45.6 %",
+            "setting": "Rows of 100 tosses.",
+            "reads": "Falk and Konold: n − 1 transitions, r − 1 changes, P(A) = (r − 1)/(n − 1); the preferred value of about 0.6 is stable over many studies (Table 1: Bakan 0.59, Rapoport and Budescu 0.59). With Schilling's partition, weighted by the chances.",
+            "why": "Checks the person's curve in the charts: counted toss by toss over the current run in fractions, not with the page's partition, it comes to 0.455621.",
+            "step": "No source computes a person who only switches more often. The step: each pair differs with 3/5, independently of the others; the current run falls back to one at each switch and otherwise grows by one, and the chance of a run of six is what after 99 pairs is no longer below six."
+          },
+          "thousand": {
+            "title": "1000 thrown rows: 807 with a run of six",
+            "setting": "Rows of 100 tosses, 1000 rows from the page's first seed.",
+            "reads": "Schilling's recursion (1) and equation (2): the chance of a run of six or more in 100 tosses is 1 − A_99(4)/2⁹⁹ = 0.80682.",
+            "why": "Checks the page's random generator: of 1000 rows, 807 have a run of six or more. The share spreads by 0.0125; three spreads are 4.6 %, and 5 % is allowed."
+          }
+        }
+      },
+      "symbols": {
+        "runs_Fprime": "chance that the longest run of heads or tails in n tosses is at most x long",
+        "runs_F": "chance that the longest head run in n tosses is at most x long",
+        "runs_A": "number of rows of n tosses without a head run longer than x",
+        "runs_L": "longest run of heads or tails in n tosses",
+        "runs_EL": "mean longest run of heads or tails in n tosses",
+        "runs_ER": "mean longest head run in n tosses",
+        "runs_gamma": "Euler's constant, 0.5772",
+        "runs_L1": "longest run in Schilling's row no. 1, the thrown one",
+        "runs_L2": "longest run in Schilling's row no. 2, the made-up one",
+        "runs_pi": "chance that after i pairs a run of length r is going",
+        "runs_r": "length of the current run, in tosses",
+        "runs_a": "chance that a toss differs from the one before",
+        "runs_Phat": "share of thrown rows with a run of six or more",
+        "runs_N6": "number of such rows among 1000"
+      }
+    }
+  }
+}

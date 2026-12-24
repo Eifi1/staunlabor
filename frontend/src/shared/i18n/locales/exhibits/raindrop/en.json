@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "raindrop": {
+      "at": {
+        "drops": "Four drops of water start falling at the same moment: yours, a big one of 5 mm, a drizzle drop of 0.5 mm, and one just like yours that falls without any air.",
+        "try": "You choose how big your drop is and from what height it comes, and let go. Beside them you see it magnified, with the two forces that pull at it: its weight and the drag of the air.",
+        "shape": "Big and small arrive at different speeds. But whether a drop falls from a roof or from a cloud makes hardly any difference."
+      },
+      "view_scene": "Four falling drops side by side and your own magnified, with its weight and the air's drag",
+      "view_chart": "The drops' speed over the distance they have fallen",
+      "view_trick": "The end speed over the drop's size, with the measurements of 1949",
+      "play": {
+        "title": "Let drops fall",
+        "hint": "Choose a size and a height and let the drops go. Compare the roof with the cloud.",
+        "eaves": "From a roof, 10 m",
+        "cloud": "From a cloud, 2 km",
+        "size": "Diameter",
+        "size_hint": "That of a ball of as much water. At the far left a cloud droplet of 0.02 mm; the marks are drizzle, an ordinary raindrop and a big one. The page stops at 6 mm: bigger ones break up easily.",
+        "height": "Height",
+        "height_hint": "The marks are the edge of a roof, 10 m, and a cloud, 2,000 m.",
+        "caption": "On the left the drops on their way, drawn bigger than they are. On the right your drop magnified: the arrows are its weight and the air's drag; the faster it falls, the flatter the air presses it.",
+        "ground_tile": "At the ground",
+        "bare_tile": "At the ground without air",
+        "end_tile": "End speed",
+        "nearly_tile": "Fallen until 95% of it",
+        "time_tile": "Time to fall",
+        "shape_tile": "Height to width",
+        "droplets_tile": "Cloud droplets in it",
+        "mass_tile": "Mass",
+        "status": {
+          "ready": "A drop of {{d}} mm, {{h}} m above the ground. Let it go.",
+          "gaining": "{{v}} km/h, and it is still speeding up: its weight is greater than the drag.",
+          "carried": "{{v}} km/h: the drag all but balances its weight. It will hardly get any faster.",
+          "landed": "On the ground after {{t}}, at {{v}} km/h. Without air it would be {{bare}} km/h, after {{bare_t}}.",
+          "landed_short": "On the ground after {{t}}, at {{v}} km/h. The way was too short for its end speed of {{end}} km/h. Without air it would be {{bare}} km/h, after {{bare_t}}."
+        }
+      },
+      "scene": {
+        "bare": "no air",
+        "drag": "Drag of the air",
+        "share": "{{share}}% of the weight",
+        "weight": "Weight"
+      },
+      "film": {
+        "faster": "Time lapse: {{k}} times faster",
+        "slower": "Slow motion: {{k}} times slower",
+        "real": "in real time"
+      },
+      "chart": {
+        "axis_depth": "fallen, in m",
+        "axis_speed": "speed in m/s",
+        "caption": "How fast a drop is after what distance; from one number to the next it is ten times as far. Without air (dashed) it gets faster and faster, with air hardly any more after a few metres. The dot is your drop now, the dotted line the height it falls from."
+      },
+      "trick": {
+        "axis_size": "diameter in mm",
+        "axis_speed": "end speed in m/s",
+        "measured": "measured in 1949",
+        "caption": "The end speed in the model (line) and as Gunn and Kinzer measured it in 1949 (dots). Dashed: the model without its second factor; large balls would really fall more slowly. The ring is your drop.",
+        "one_factor": "without the second factor"
+      },
+      "model": {
+        "intro": "Two forces pull at the drop: its weight downwards, the drag of the air upwards. The weight stays the same, the drag grows with the speed. Once the two are equal, the drop gets no faster. The page uses John van Boxel's model (1997).",
+        "forces": "The weight of the water and the drag of the air. The drag begins with Stokes's law, 3π·d·μ·V, which is enough for tiny drops; two factors make it stronger for bigger ones.",
+        "stirring": "Behind a bigger or faster drop the air no longer closes smoothly, it swirls. How strongly, the Reynolds number tells.",
+        "flattening": "The pressure of the oncoming air presses the drop flat, surface tension keeps it round. Their ratio is the Weber number. Van Boxel chose the three numbers a, b and c so that the speeds match the measurements: here the model is fitted, it does not predict.",
+        "numbers": "For the 2 mm drop the Reynolds number at the end is 895: the drag is 15.9 times as large as by Stokes, and the second factor multiplies it by another 1.14, at 5 mm by 2.37. That holds more than the flattening: for large drops the first factor is too small even for a ball, and the fitted second one makes up for it.",
+        "small_intro": "For fog and clouds only Stokes's law is left, and the speed can be written down:",
+        "stokes": "The end speed of a tiny droplet: twice as big, four times as fast.",
+        "small_numbers": "A cloud droplet of 0.02 mm sinks at 1.2 cm/s this way; in still air it would need 46 hours for 2 km. A weak updraught keeps it up. It takes a million such droplets to make one raindrop of 2 mm.",
+        "bare": "Without air the drop would speed up all the way: from 2,000 m it would reach 198 m/s, 713 km/h, whatever its size.",
+        "shape_intro": "A raindrop is never shaped like a tear. Small ones are balls, big ones are flat underneath like a bun. The page draws them as a flattened ball, alike above and below:",
+        "shape": "How flat a drop is at its end speed: its surface tension balances the pressure of the air and of the water (after Green, 1975). This shape is only drawn; in the drag the flattening is already part of the second factor.",
+        "shape_numbers": "A drop of 2 mm is 92% as high as it is wide, one of 5 mm 71%. Drops of more than about 6 mm are rare; the air easily blows them up like a bag and tears them apart."
+      },
+      "computed": {
+        "system": "The model is a first-order differential equation for the speed; the distance fallen is its sum over time.",
+        "motion": "The drop speeds up by the acceleration of gravity, less the drag for each kilogram of water. It starts at rest.",
+        "solved": "The browser computes the beginning by the method of Runge and Kutta, a thousand steps, twenty times as long as a free fall up to the end speed would take; after that the drop falls on evenly. The end speed itself it finds by halving: it looks for where the drag equals the weight. The smaller the drop, the shorter the steps.",
+        "left_out": "Left out: wind and updraughts; the thinner air higher up, for the air is as dense everywhere as at the ground; that drops evaporate, collide and break up on the way; that big drops wobble as they fall; the drop's buoyancy in the air. In a real shower drops of many sizes fall together."
+      },
+      "sweet": {
+        "trick": "The drag of the air grows with the speed, the weight does not. After a few metres the two are equal, and the drop falls on evenly. That is why the height of the cloud hardly matters.",
+        "numbers": "A drop of 2 mm has 95% of its end speed after only 5.6 m. From a roof, 10 m up, it arrives at 23.9 km/h, from 2 km up at 24.1 km/h. Without air it would be 713 km/h there, and it would hit with 876 times as much energy. In this model no drop up to 6 mm needs more than 7.4 m to reach the 95%.",
+        "size": "The size does matter: drizzle of 0.5 mm arrives at 7.4 km/h, a drop of 5 mm at 33 km/h. But that has a limit too: the air presses big drops flat, they stand more broadly in its way, and hardly any falls faster than about 9 m/s. A rigid ball of 5 mm and the same weight would reach a good 40 km/h by Faith Morrison’s formula for spheres (2013)."
+      },
+      "symbols": {
+        "Fg": "weight of the drop",
+        "Fd": "drag of the air",
+        "d": "diameter of a ball of as much water",
+        "V": "falling speed",
+        "rhow": "density of water, 1,000 kg/m³",
+        "mu": "viscosity of air, 18·10⁻⁶ Pa·s",
+        "g": "acceleration of gravity, 9.81 m/s²",
+        "Ct": "factor for the swirling air",
+        "Cd": "factor for the flattened drop",
+        "Re": "Reynolds number: the air's inertia against its viscosity",
+        "rhoa": "density of air, 1.2041 kg/m³ at 20 °C",
+        "We": "Weber number: the air's pressure against surface tension",
+        "sigma": "surface tension of water, 0.073 N/m",
+        "abc": "fitted numbers: 0.013, 2.28 and 2.12",
+        "Vend": "end speed",
+        "v": "speed at the ground without air",
+        "h": "height it falls from",
+        "q": "the drop's height divided by its width",
+        "rhos": "density of water and of air",
+        "z": "distance fallen",
+        "t": "time",
+        "factors": "factors for the swirling air and the flat drop"
+      }
+    },
+    "checks": {
+      "cases": {
+        "raindrop": {
+          "droplet": {
+            "title": "A cloud droplet: 1.21 cm/s",
+            "setting": "A droplet of 0.02 mm, its end speed.",
+            "reads": "Droplets under 0.05 mm are round, and the air flows smoothly about them. Setting the weight g·ρw·π·d³/6 equal to the friction 3π·d·μ·V gives Stokes's law, Vt = ρw·g·d²/(18·μ), with μ = 18·10⁻⁶ Pa·s at 20 °C.",
+            "why": "Checks the smallest drops against Stokes's law. By hand: 1000 · 9.81 · (20·10⁻⁶)²/(18 · 18·10⁻⁶) = 0.0121 m/s. The page is 1% below, since its drag counts a little swirling even here."
+          },
+          "drizzle": {
+            "title": "Drizzle of 0.5 mm: 2.06 m/s",
+            "setting": "A drop of 0.5 mm, its end speed.",
+            "reads": "Gunn and Kinzer measured 206 cm/s for 0.5 mm in 1949. Their measurements are regarded as the most complete, and meteorologists use them almost everywhere. Below 1 mm the model fits them very well.",
+            "why": "Checks the model against a measurement of a drop that still stays round: its flattening makes only 0.2% here."
+          },
+          "two_mm": {
+            "title": "A raindrop of 2 mm: 6.49 m/s",
+            "setting": "The page's drop, its end speed.",
+            "reads": "Gunn and Kinzer measured 649 cm/s for 2.0 mm. Model and measurement are furthest apart near 2 mm; there the model is about 4% too fast.",
+            "why": "Checks the place where the model fits worst. The page is 3.1% too fast, less than the 4% its author names."
+          },
+          "largest": {
+            "title": "The largest drop measured, 5.8 mm: 9.17 m/s",
+            "setting": "A drop of 5.8 mm, its end speed.",
+            "reads": "Gunn and Kinzer measured 917 cm/s for 5.8 mm, the last value of their series. The flattening's numbers a = 0.013, b = 2.28 and c = 2.12 are fitted to their measurements.",
+            "why": "Checks the upper end: from 5.0 to 5.8 mm the measured drops got only 0.08 m/s faster. As the model is fitted to these measurements, the comparison shows how well the fit sits."
+          },
+          "run_up": {
+            "title": "Until 95% of the end speed: 5.6 m",
+            "setting": "A drop of 2 mm, let go from 10 m.",
+            "reads": "A drop of 1.0 mm needs about 2.2 m to reach 95% of its end speed, one of 2.0 mm about 5.6 m.",
+            "why": "Checks the page's way, computed step by step, against van Boxel's own run of the same model. It meets his 2.2 m for 1 mm too."
+          },
+          "no_air": {
+            "title": "From 2 km without air: 198 m/s",
+            "setting": "The page's drop from 2,000 m, without air.",
+            "reads": "If a body falls from rest and air resistance is left out, its speed after the distance d is v = √(2·g·d).",
+            "why": "Checks the number the question is about. By hand: √(2 · 9.81 · 2000) = 198.1 m/s, 713 km/h."
+          }
+        }
+      },
+      "symbols": {
+        "raindrop_V": "the drop's end speed",
+        "raindrop_d": "diameter of a ball of as much water",
+        "raindrop_mu": "viscosity of air",
+        "raindrop_rhow": "density of water",
+        "raindrop_Ct": "factor for the swirling air, 1 + 0.16·Re^(2/3)",
+        "raindrop_Cd": "factor for the flattened drop",
+        "raindrop_zstar": "distance until 95% of the end speed",
+        "raindrop_z": "distance fallen",
+        "raindrop_Vend": "end speed",
+        "raindrop_v": "speed at the ground without air",
+        "raindrop_h": "height it falls from"
+      }
+    }
+  }
+}

@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/homopolar";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HomopolarComputed, HomopolarModel, HomopolarTrick } from "./homopolar-sections";
 import { SceneView } from "./homopolar-views";
@@ -71,6 +72,7 @@ export function HomopolarPage() {
   return (
     <ExhibitFrame
       exhibit="homopolar"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.homopolar.at.setup")}</p>

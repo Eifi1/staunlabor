@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "helicopter": {
+      "at": {
+        "hover": "Un piccolo elicottero sta fermo in aria, visto dall’alto. Il motore gira il rotore grande verso sinistra. In fondo a una lunga trave c’è un secondo rotore, piccolo, che spinge la coda di lato.",
+        "play": "Fermi il rotore piccolo e guardi che cosa fa la cabina. Lo rimetta in moto, carichi di più e cerchi la spinta con cui il muso resta fermo. Che cosa succede se il motore si ferma?"
+      },
+      "view_scene": "Un elicottero dall’alto: il rotore grande, la cabina e il rotore piccolo in fondo alla trave",
+      "view_balance": "Due barre: i momenti sulla cabina e la potenza dei due rotori",
+      "view_chart": "La spinta necessaria in coda secondo la massa dell’elicottero, con quattro misure",
+      "view_ways": "Tre elicotteri dall’alto: con rotore di coda, con due rotori su un albero, con due rotori in fila",
+      "scene": {
+        "engine": "Motore acceso",
+        "no_engine": "Motore spento",
+        "still": "Cabina ferma",
+        "right": "a destra: {{rate}} °/s",
+        "left": "a sinistra: {{rate}} °/s",
+        "push": "Spinta in coda: {{push}} N",
+        "turns": "{{turns}} giri"
+      },
+      "balance": {
+        "torque": "Momento sulla cabina",
+        "power": "Potenza del motore",
+        "back": "coda, sinistra: {{nm}} N·m",
+        "turns": "rotore, destra: {{nm}} N·m",
+        "lift": "rotore in alto: {{kw}} kW",
+        "tail": "rotore di coda: {{kw}} kW",
+        "caption": "Se le barre in alto sono lunghe uguali, la cabina resta ferma. Se il rotore di coda gira senza motore, prende la potenza dallo slancio del rotore grande."
+      },
+      "chart": {
+        "up": "Spinta in coda in N",
+        "along": "Massa in kg",
+        "read": "misurato in volo stazionario",
+        "caption": "La spinta che tiene ferma la cabina. La linea è calcolata; i cerchi li ha letti il costruttore sull’elicottero vero, a 2 m da terra (pubblicato nel 1973)."
+      },
+      "ways": {
+        "tail": "rotore di coda",
+        "mast": "due su un albero",
+        "tandem": "due in fila",
+        "caption": "Tre modi per liberarsi del momento: spingere contro da dietro o far girare due rotori in versi opposti."
+      },
+      "play": {
+        "title": "Tenere ferma la cabina",
+        "hint": "Fermi il rotore di coda: la cabina gira contro il rotore. Lo rimetta in moto e tenga fermo il muso con la spinta, come fa il pilota con i pedali.",
+        "caption": "La freccia esterna mostra come gira la cabina, in tempo reale. Il rotore grande fa in realtà otto giri al secondo; qui è 16 volte più lento.",
+        "hold": "Compensare",
+        "layout": "Che cosa tiene la cabina?",
+        "layouts": {
+          "tail": "rotore di coda in moto",
+          "stopped": "rotore di coda fermo",
+          "pair": "due rotori in alto"
+        },
+        "engine": "Il motore muove il rotore",
+        "engine_hint": "Se il motore si ferma, l’elicottero scende e l’aria dal basso tiene in rotazione il rotore. La discesa qui non è disegnata.",
+        "push": "Spinta in coda",
+        "push_hint": "Con quanta forza il rotore piccolo spinge la coda di lato. Il pilota la regola con i pedali.",
+        "mass": "Massa dell’elicottero",
+        "mass_hint": "Più carico chiede più potenza in alto e quindi più spinta dietro. Il segno: 1089 kg.",
+        "arm": "Braccio di leva",
+        "arm_hint": "A che distanza dall’albero sta il rotore piccolo. Il segno: 4,62 m, come costruito.",
+        "torque_tile": "Momento del rotore",
+        "hold_tile": "Spinta necessaria in coda",
+        "rate_tile": "Rotazione a destra",
+        "main_tile": "Rotore in alto",
+        "tail_tile": "Rotore di coda",
+        "share_tile": "Quota del rotore di coda",
+        "status": {
+          "held": "La spinta dietro annulla il momento: la cabina resta ferma.",
+          "braking": "La spinta ora è giusta. La cabina gira ancora, e il rotore di coda in moto la frena.",
+          "right": "Dietro manca spinta: il muso gira a destra, alla fine a {{rate}} °/s. Servirebbero {{hold}} N.",
+          "left": "Dietro c’è troppa spinta: il muso gira a sinistra, alla fine a {{rate}} °/s. Basterebbero {{hold}} N.",
+          "stopped": "Il rotore di coda è fermo e niente tiene la cabina. Da ferma compie un giro in {{first}} s, e va sempre più veloce.",
+          "pair": "Due rotori girano in versi opposti e i loro momenti si annullano: la cabina resta ferma senza rotore di coda.",
+          "off": "Senza motore niente momento: l’aria muove il rotore e la cabina resta ferma, anche senza spinta in coda.",
+          "off_push": "Senza motore niente momento: la spinta in coda ora è di troppo e gira il muso a sinistra. La tolga.",
+          "off_turning": "Senza motore nessun momento spinge più la cabina. Gira ancora solo per inerzia.",
+          "over": "Dopo tre giri l’immagine si ferma."
+        }
+      },
+      "model": {
+        "intro": "Chi fa girare qualcosa viene girato a sua volta nel verso opposto. Il motore sta nella cabina e gira il rotore a sinistra; con la stessa forza il rotore gira la cabina a destra. A terra la tengono i pattini, in aria non la tiene niente.",
+        "torque": "Quanto forte il rotore gira la cabina segue dalla sua potenza e dalla sua velocità. Con 142 kW e 483 giri al minuto sono circa 2810 N·m.",
+        "power": "Questa potenza ha due parti. La prima tiene su l’elicottero: il rotore spinge aria verso il basso. La seconda trascina le pale nell’aria.",
+        "numbers": "Con 1089 kg un rotore perfetto richiederebbe 99 kW; questo nel modello ne richiede 142. I coefficienti vengono da un rapporto della NASA del 1979 su un altro elicottero, più grande; niente è stato adattato.",
+        "hold": "Il rotore piccolo spinge contro con una leva lunga. A 4,62 m dietro l’albero bastano 608 N, quanto il peso di 62 kg. Per questo gli servono 14 kW, il 9 % della potenza dei due rotori.",
+        "arm": "Una trave più lunga fa risparmiare potenza: a 7 m bastano 401 N e il 5,7 % della potenza, a 4 m sarebbero 702 N e il 10,6 %. Che una trave lunga pesi di più e sia più dura da girare qui non è contato.",
+        "no_engine": "Se il motore si ferma, l’aria muove il rotore mentre l’elicottero scende. Allora niente nella cabina fa più girare il rotore, e il momento sparisce. Il manuale dell’autorità aeronautica statunitense FAA scrive che praticamente non se ne produce.",
+        "blade": "Ogni pala è un’ala che vola in cerchio. Che cosa sostiene un’ala:"
+      },
+      "computed": {
+        "turn": "Ciò che resta del momento del rotore dopo la spinta contraria accelera la cabina. Un rotore di coda in moto frena inoltre ogni rotazione: quando la coda si sposta, l’aria lo investe in modo diverso. Se è fermo, l’ultimo termine sparisce.",
+        "step": "Per ogni immagine la pagina calcola la rotazione successiva da quella precedente. Finché non si cambia nulla, il passo è esatto, per quanto lungo. Se manca un decimo della spinta, la rotazione finisce a 19 °/s.",
+        "sources": "Il calcolo riguarda l’Hughes OH-6A, un elicottero leggero dell’esercito statunitense, perché i suoi dati sono pubblici. Il momento d’inerzia e il freno sono in un rapporto della NASA del 1979; il freno è una stima del costruttore e vale per piccole rotazioni. Il modello ritrova la spinta misurata entro il 6 % e la potenza del motore entro il 7 %. La potenza del rotore di coda risulta dall’8 al 13 % troppo piccola.",
+        "left_out": "Sono trascurati il vento del rotore grande su cabina e coda, il suolo, le perdite negli ingranaggi e la resistenza dell’aria alla cabina che gira. Un elicottero vero, perciò, non girerebbe sempre più veloce senza limite."
+      },
+      "sweet": {
+        "trick": "In aria non c’è un suolo a cui appoggiarsi. All’elicottero serve quindi qualcos’altro che riporti indietro la cabina: il rotore piccolo si appoggia all’aria, con una leva lunga. Senza di lui, nel modello, la cabina farebbe un giro in 2,1 s.",
+        "pair": "Si può anche farne a meno: due rotori che girano in versi opposti annullano i loro momenti, e tutta la potenza serve a sostenere. Nel modello lo stesso motore solleverebbe 88 kg in più. Che due rotori sovrapposti si disturbino non è contato, e la meccanica diventa più complessa.",
+        "chair": "Un esperimento affine si fa su una sedia girevole: chi lì capovolge una ruota in moto si mette a girare a sua volta:"
+      },
+      "symbols": {
+        "Q": "momento del rotore sulla cabina",
+        "P": "potenza del rotore",
+        "Omega": "velocità di rotazione del rotore, 50,6 rad/s",
+        "T": "forza con cui il rotore sostiene o spinge",
+        "rho": "densità dell’aria, 1,225 kg/m³",
+        "A": "area spazzata dal rotore",
+        "kappa": "quante volte di più serve a un rotore vero: 1,15 in alto, 1,4 dietro",
+        "sigma": "parte dell’area coperta dalle pale: 0,054 in alto, 0,118 dietro",
+        "c": "coefficiente di resistenza delle pale: 0,008 in alto, 0,0107 dietro",
+        "u": "velocità delle punte delle pale, 203 m/s in alto, 211 m/s dietro",
+        "F": "spinta del rotore di coda",
+        "l": "braccio di leva, dall’albero al rotore di coda",
+        "omega": "rotazione della cabina, positiva a destra",
+        "I": "momento d’inerzia della cabina, 960 kg·m²",
+        "b": "freno del rotore di coda in moto, 0,8645 al secondo",
+        "omega_end": "rotazione a cui si assesta",
+        "dt": "tempo fino all’immagine successiva"
+      }
+    },
+    "checks": {
+      "cases": {
+        "helicopter": {
+          "hold": {
+            "title": "La spinta in volo stazionario: 130 libbre",
+            "setting": "1089 kg, braccio di 4,62 m, la spinta tiene giusto.",
+            "reads": "Hughes Helicopters per la NASA (1973): in volo stazionario libero con 2400 libbre (1089 kg) il rotore di coda dell’OH-6A spingeva con 130 libbre, cioè 578 N.",
+            "why": "Verifica momento e leva sulla realtà: 608 N. Il modello non conosce il suolo che, 2 m più in basso, aiutava a sostenere. È ammesso il 6 %."
+          },
+          "light": {
+            "title": "Con meno carico: 93 libbre",
+            "setting": "771 kg, braccio di 4,62 m, la spinta tiene giusto.",
+            "reads": "La stessa tabella: con 1700 libbre (771 kg) erano 93 libbre, 414 N.",
+            "why": "Verifica come la spinta cresce con il carico: 411 N."
+          },
+          "share": {
+            "title": "Quasi un decimo per il rotore piccolo",
+            "setting": "1089 kg, braccio di 4,62 m, la spinta tiene giusto.",
+            "reads": "La stessa tabella: dei 215 hp del motore il rotore di coda ne prendeva 20,9, cioè 0,097.",
+            "why": "Verifica la quota del rotore di coda: 0,090. Il suo coefficiente è una media per un altro elicottero, perciò è ammesso il 10 %."
+          },
+          "momentum": {
+            "title": "Che cosa serve a un rotore perfetto: 99,1 kW",
+            "setting": "1089 kg; il rotore grande ha un raggio di 4,013 m.",
+            "reads": "Wikipedia, «Momentum theory»: per tenere una spinta T un rotore in volo stazionario richiede almeno la radice di T³/(2ρA).",
+            "why": "Verifica la parte maggiore della potenza: 99,1 kW per entrambe le vie."
+          },
+          "first_turn": {
+            "title": "Un giro in 2,12 s",
+            "setting": "1089 kg, il rotore di coda fermo, la cabina parte da ferma.",
+            "reads": "Le fonti danno la spinta misurata, il braccio di leva e il momento d’inerzia con due carichi.",
+            "why": "Verifica quanto in fretta parte la cabina senza rotore di coda: 2,07 s. A mano c’è il momento ricavato dalla spinta misurata, sulla pagina quello calcolato, maggiore del 5 %. È ammesso il 3 %.",
+            "step": "130 libbre sono 578 N; per 4,62 m fanno 2673 N·m. Il momento d’inerzia a 1089 kg sta tra 934 e 979: 960 kg·m². La cabina guadagna quindi 2,79 rad/s ogni secondo. Un giro, 2π, è la metà di questo per il tempo al quadrato."
+          },
+          "settled": {
+            "title": "Un decimo di spinta in meno: 19,4 °/s",
+            "setting": "1089 kg, 547 N invece di 608 N in coda.",
+            "reads": "NASA CR-3144 (1979): in volo stazionario l’OH-6A frena una rotazione attorno all’asse verticale con 0,8645 al secondo; inoltre massa, pale e momento d’inerzia.",
+            "why": "Verifica il calcolo della pagina dopo un minuto con quello a mano: 19,4 °/s per entrambe le vie.",
+            "step": "Resta un decimo di 2810 N·m, 281 N·m. La rotazione cresce finché il freno è altrettanto forte: 281 diviso 960 e diviso 0,8645 fa 0,339 rad/s."
+          }
+        }
+      },
+      "symbols": {
+        "helicopter_Q": "momento del rotore sulla cabina",
+        "helicopter_P": "potenza del rotore",
+        "helicopter_F": "spinta del rotore di coda",
+        "helicopter_I": "momento d’inerzia della cabina, 960 kg·m²",
+        "helicopter_arm": "braccio di leva, dall’albero al rotore di coda",
+        "helicopter_Omega": "velocità di rotazione del rotore, 50,6 rad/s",
+        "helicopter_b": "freno del rotore di coda in moto, 0,8645 al secondo",
+        "helicopter_omega_end": "rotazione a cui si assesta",
+        "helicopter_rho": "densità dell’aria, 1,225 kg/m³",
+        "helicopter_A": "area spazzata dal rotore",
+        "helicopter_T": "forza con cui il rotore sostiene",
+        "helicopter_Pt": "potenza del rotore di coda",
+        "helicopter_eta": "quota del rotore di coda",
+        "helicopter_time": "tempo del primo giro",
+        "helicopter_Fh": "spinta che tiene la cabina"
+      }
+    }
+  }
+}

@@ -5,6 +5,7 @@ import { Button, useFrameLoop } from "@eifi1/ui-kit";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
+import { CHECKS } from "./checks/galton";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -67,6 +68,7 @@ export function GaltonPage() {
   return (
     <ExhibitFrame
       exhibit="galton"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.galton.at.funnel")}</p>

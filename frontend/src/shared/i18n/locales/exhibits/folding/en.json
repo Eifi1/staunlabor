@@ -1,0 +1,169 @@
+{
+  "experiments": {
+    "folding": {
+      "at": {
+        "thread": "On a square grid lies a thread with 20 beads, never more than one bead to a crossing. The filled beads shun water, the open ones do not. When two filled beads lie side by side that are not neighbours along the thread, they have a contact and hold on to each other. Fold the thread so that it gets as many contacts as possible.",
+        "protein": "The thread is the simplest picture of a protein: a chain of amino acids that folds up into a particular shape inside a cell. Only in that shape can an enzyme split something or a muscle pull. Nobody folds it. But a protein cannot try out every shape either, there are far too many. So how does it find the right one?"
+      },
+      "view_fold": "The thread with its beads on the grid, the contacts dashed",
+      "view_funnel": "How many shapes there are for each number of contacts, drawn as a funnel",
+      "view_years": "How many years it would take to try every shape of a protein, by its length",
+      "view_warmth": "How often three threads are in their best shape, by the temperature",
+      "scene": {
+        "contacts": "Contacts: {{now}} of {{goal}}"
+      },
+      "funnel": {
+        "contacts": "Contacts",
+        "shapes": "Shapes",
+        "caption": "All shapes of the thread, sorted by contacts. The width counts powers of ten, or the lower bars would be invisible. Coloured: where the thread is now."
+      },
+      "years": {
+        "up": "Years",
+        "across": "Amino acids",
+        "universe": "Age of the universe",
+        "caption": "Time to try every shape, one in every trillionth of a second. Each mark further up is not twice as much but 10⁵⁰ times as much."
+      },
+      "warmth": {
+        "up": "Time in a best shape",
+        "across": "Temperature",
+        "beads": "{{n}} beads",
+        "caption": "In the long run, worked out from the number of all shapes. The upright line is your temperature."
+      },
+      "play": {
+        "title": "Fold the thread",
+        "hint": "Try 8 beads by hand first: choose a bead and turn everything behind it. Then let the thread of 20 beads run by itself, once at 0.45, once very cold and once hot.",
+        "caption": "Filled beads shun water, open ones do not. A dashed bar is a contact. The 1 is the start of the thread, the ring the chosen bead.",
+        "straight": "Stretch out",
+        "again": "Another run",
+        "best": "Best shape",
+        "beads": "Beads",
+        "speed": "Steps per second",
+        "bead": "Chosen bead",
+        "bead_hint": "You can also tap it in the drawing. What turns is everything behind it, towards the thread's end.",
+        "left": "Turn left",
+        "right": "Turn right",
+        "flip": "Flip the corner",
+        "temperature": "Temperature",
+        "temperature_hint": "How hard the warmth shakes the thread, measured by the energy of one contact. At 1 a jolt still opens a single contact in 37 % of cases, at 0.45 in 11 %. These are not degrees.",
+        "steps": "Steps so far",
+        "blind": "Searched blindly, on average",
+        "total": "Possible shapes",
+        "most": "Best ones among them",
+        "so_far": "In a best shape, so far",
+        "share": "In a best shape, long run",
+        "status": {
+          "none": "No contact yet. {{goal}} are possible.",
+          "some": "{{now}} of {{goal}} possible contacts.",
+          "best": "A best shape: {{now}} of {{goal}} contacts. There is no better one.",
+          "found": "A best shape: {{now}} of {{goal}} contacts, for the first time after {{steps}} steps.",
+          "lost": "The thread had already been in a best shape and has opened again: {{now}} of {{goal}} contacts.",
+          "refused": "That cannot be done: the thread would get in its own way, or the bead does not lie at a corner. It stays at {{now}} of {{goal}} contacts."
+        }
+      },
+      "all": {
+        "title": "And if a protein tried everything?",
+        "hint": "With how many amino acids would the age of the universe run short? Move the length until the sentence below tips over.",
+        "residues": "Amino acids in the protein",
+        "residues_hint": "Two angles are counted for each amino acid, each with three possible positions. Side chains are not counted, nor is the fact that the chain cannot pass through itself.",
+        "longer": "{{n}} amino acids have about {{shapes}} shapes. One in every trillionth of a second, and all would be tried after {{years}} years. The universe is only {{age}} years old.",
+        "shorter": "{{n}} amino acids have about {{shapes}} shapes. One in every trillionth of a second, and all would be tried after {{years}} years. The universe has had that long: it is {{age}} years old."
+      },
+      "sweet": {
+        "pull": "The thread does not search blindly. What holds stays; what does not hold comes loose again. A single contact is soon found, the next one joins it, and each of them narrows down what is left to be tried. No step knows the goal. It is enough that every contact holds the thread a little.",
+        "numbers": "With the thread of 20 beads this can be counted. It has 41,889,578 shapes: 18 million without a contact, 48 with eight and only 2 with nine. Looking at them in random order would take 14 million tries on average. In eleven runs of this model at temperature 0.45 the thread found one of the two after 16,000 to 180,000 steps, in half of the runs after at most 81,000.",
+        "warm": "For that the temperature has to be right. Too cold, and the thread gets stuck in the first halfway good shape because it no longer gives up a contact. Too hot, and it hardly finds anything and does not keep it: at 0.45 the long thread is in a best shape 6 % of the time in the long run, at 1 only 0.01 %. Real proteins lose their shape in the heat too. That is why an egg sets when it is boiled: the unfolded chains tangle and stick together.",
+        "real": "For real proteins much speaks for the same picture. Researchers call it the folding funnel: at the top very many loose shapes, at the bottom one, and almost everywhere the way leads down. The order of the amino acids, shaped by evolution, makes the funnel smooth. In the cell other proteins, the chaperones, also help so that nothing sticks together the wrong way."
+      },
+      "model": {
+        "intro": "The thread is a well-known toy model, proposed by Ken Dill in 1985. It knows only two kinds of beads: those that shun water (H, hydrophobic) and those that do not (P, polar). In reality it is the water that drives the water-shunning parts together; here a contact stands for that.",
+        "energy": "The more contacts, the lower the energy. It is counted in contacts: one of them is one unit.",
+        "metropolis": "In every step a small change is drawn at random. If it brings contacts or costs none, it is kept. If it costs some, it is kept only sometimes: the more seldom, the more would be lost and the colder it is.",
+        "warm": "This “sometimes” matters. Without it the thread would never get out of a dead end.",
+        "boltzmann": "In the long run two things decide how often the thread is in a best shape: every contact speaks for it, the huge number of other shapes against it. The warmer it is, the more the number counts. Mirror images are counted separately here.",
+        "levinthal": "The real protein: two angles for each amino acid, three positions for each angle. With 100 amino acids that is 3²⁰⁰, about 2.7 · 10⁹⁵ shapes. If it tried one in every trillionth of a second, it would take 8.4 · 10⁷⁵ years. From 32 amino acids on the age of the universe is not enough.",
+        "history": "Cyrus Levinthal pointed out this contradiction in 1969; it has been called Levinthal's paradox ever since. He himself saw no riddle in it but a proof: proteins simply do not try everything. He supposed that short stretches fold up first and guide the rest. Our own assumption, one shape every trillionth of a second, would allow only a billion tries in a thousandth of a second.",
+        "to_codon": "Where the order of the amino acids comes from:",
+        "to_polymer": "How long chains come about at all:",
+        "to_salesman": "Another task where trying everything is not enough:",
+        "to_descent": "Going downhill without seeing the valley:"
+      },
+      "computed": {
+        "steps": "Three changes are drawn at random: everything behind a bead turns by a quarter; one bead flips over its corner; or two beads swing over to the other side together. If the thread would get in its own way it stays as it is, and the step counts all the same. There is no differential equation: the browser throws dice, up to 20,000 times a second.",
+        "count": "The shapes are really counted, not estimated: bead after bead is laid on every free crossing. For 4, 8 and 13 beads your browser does it. For 20 beads it was worked out once in advance, and the table is stored.",
+        "walks": "The sum agrees with a known sequence of numbers: the walks on a square grid that never cross themselves. Turned and mirrored walks are the same shape here; only the straight thread has no mirror image of its own.",
+        "left_out": "Nearly everything that makes a protein is left out: the third dimension, the twenty kinds of amino acids with their side chains, the hydrogen bonds with their helices and sheets, the water itself and the helpers in the cell. A step is no particular time, and that the thread is so many times faster than a blind search holds for this model. It does not predict which shape a real protein takes."
+      },
+      "symbols": {
+        "E": "energy of the thread, in contacts",
+        "K": "number of contacts",
+        "p": "probability that the change is kept",
+        "dK": "contacts after minus contacts before",
+        "T": "temperature, measured by the energy of one contact",
+        "P": "share of the time in a best shape",
+        "W": "number of shapes with K contacts, mirror images separately",
+        "m": "greatest possible number of contacts",
+        "N": "number of shapes of the protein",
+        "n": "number of amino acids",
+        "t": "time to try them all",
+        "tau": "time for one shape, a trillionth of a second",
+        "NF": "number of shapes of the thread",
+        "c": "number of walks that never cross themselves, with one step fewer than there are beads"
+      }
+    },
+    "checks": {
+      "cases": {
+        "folding": {
+          "count": {
+            "title": "40,617 shapes for 13 beads",
+            "setting": "Thread with 13 beads.",
+            "reads": "From the published number of walks of 12 steps that never cross themselves: 324,932.",
+            "why": "Checks that the count misses no shape and counts none twice.",
+            "step": "The source counts walks in every direction. Four of them are straight, which is a single shape. Of the others eight each are the same shape: four turns times two mirror images. So (324,932 − 4)/8 + 1 = 40,617."
+          },
+          "eight": {
+            "title": "8 beads: at most 3 contacts",
+            "setting": "Thread with 8 beads.",
+            "reads": "A paper of 2022 gives 3 contacts as the best score for exactly this thread.",
+            "why": "Checks what counts as a contact, and the search for the highest number."
+          },
+          "twenty": {
+            "title": "20 beads: 9 contacts",
+            "setting": "Thread with 20 beads, temperature 0.45, up to the first best shape.",
+            "reads": "The same paper gives 9 contacts as the best known score of this test thread.",
+            "why": "Checks the run itself: it finds the best score without knowing it. That there cannot be more is shown by the complete count."
+          },
+          "share": {
+            "title": "4 beads: folded 44 % of the time",
+            "setting": "Thread with 4 beads, temperature 1, after 200,000 steps.",
+            "reads": "The share of the time in the only shape with a contact, by Boltzmann: 43.7 %.",
+            "why": "Checks that the steps imitate warmth correctly. The page finds 43.4 %, since the run is random; a deviation of up to 3 % is allowed.",
+            "step": "Of the 36 walks of three steps 8 form a U and have the contact, 28 have none. At temperature 1 a contact weighs a factor of e = 2.718. So 8e/(8e + 28)."
+          },
+          "hundred": {
+            "title": "100 amino acids: a number with 96 digits",
+            "setting": "Protein with 100 amino acids.",
+            "reads": "Two hundred angles with three positions each give 3²⁰⁰ shapes. What is compared is the power of ten, 95.4.",
+            "why": "Checks the count the paradox rests on."
+          },
+          "universe": {
+            "title": "From 32 amino acids on time runs short",
+            "setting": "Protein with 32 amino acids.",
+            "reads": "The smallest length at which trying everything takes longer than the universe is old.",
+            "why": "Checks how shapes are turned into years.",
+            "step": "13.8 billion years are 4.35 · 10²⁹ trillionths of a second. For 31 amino acids there are 3⁶² = 3.8 · 10²⁹ shapes, which just fits. For 32 there are nine times as many."
+          }
+        }
+      },
+      "symbols": {
+        "folding_N": "number of shapes",
+        "folding_c12": "number of walks of 12 steps that never cross themselves",
+        "folding_K": "greatest number of contacts",
+        "folding_P": "share of the time in the shape with the contact",
+        "folding_T": "temperature, measured by the energy of one contact",
+        "folding_n": "number of amino acids",
+        "folding_tau": "time for one shape, 10⁻¹² s",
+        "folding_t0": "age of the universe"
+      }
+    }
+  }
+}

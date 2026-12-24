@@ -1,0 +1,204 @@
+{
+  "experiments": {
+    "ticking": {
+      "at": {
+        "flasher": "Egy irányjelző, mint az autón. Egy elem lassan tölt egy tárolót. Ha elég tele van, a lámpa kigyullad és kiüríti; ha elég üres, a lámpa kialszik, és minden elölről kezdődik.",
+        "play": "Senki sem diktálja az ütemet. Változtassa az elemet, az ellenállást és a küszöböket, amíg a ketyegés megáll: ez kétféleképpen történhet. Aztán küldjön kívülről impulzusokat, ahogyan a szívben a szinuszcsomó teszi."
+      },
+      "view_scene": "Balra egy tároló, amely megtelik és kiürül, fölötte egy villogó lámpa, jobbra a feszültség időbeli menete két küszöb között",
+      "view_swing": "Balra a sebesség a kitérés függvényében, jobbra a kitérés az időben, mindkettő van der Pol egyenletére",
+      "view_goals": "Merre tart a feszültség, ha a lámpa sötét, és ha világít, különböző ellenállásoknál",
+      "scene": {
+        "on": "kigyullad: {{v}} V",
+        "off": "kialszik: {{v}} V",
+        "lamp": "fény",
+        "pulse": "impulzusok",
+        "battery": "elem {{v}} V",
+        "last": "az utolsó {{s}} s"
+      },
+      "play": {
+        "title": "Az irányjelző",
+        "hint": "Egy kondenzátor mint tároló, egy elem, két ellenállás, egy kapcsoló két küszöbbel. Az értékek kitaláltak, nem autóból valók.",
+        "caption": "A tároló feszültsége a felső küszöbig emelkedik és az alsóig csökken. Ha a lámpa másodpercenként háromnál többször villan, itt egyenletes fényűnek rajzoljuk.",
+        "supply": "Elem",
+        "supply_hint": "Az a feszültség, ameddig a tároló töltődni akar.",
+        "fill": "Töltő ellenállás",
+        "fill_hint": "Minél nagyobb, annál lassabban telik meg a tároló.",
+        "store": "A tároló mérete",
+        "store_hint": "Kétszer akkora: minden kétszer annyi ideig tart.",
+        "upper": "Felső küszöb",
+        "upper_hint": "Itt gyullad ki a lámpa.",
+        "lower": "Alsó küszöb",
+        "lower_hint": "Itt alszik ki a lámpa.",
+        "pulses": "Impulzusok kívülről",
+        "pulses_hint": "Egy rövid lökés azonnal bekapcsolja a sötét lámpát, ha a tároló az alsó küszöb fölött van.",
+        "pulse_rate": "Impulzus percenként",
+        "pulse_rate_hint": "A jel az irányjelző saját ütemét mutatja.",
+        "tile_rate": "Saját ütem",
+        "tile_rate_note": "Irányjelzők előírása: {{a}}–{{b}}. Szív nyugalomban: {{c}}–{{d}}.",
+        "tile_paced": "Impulzusokkal",
+        "tile_dark": "Sötét",
+        "tile_lit": "Világos",
+        "never": "sosem ér véget",
+        "tile_goal": "Cél világosban",
+        "tile_goal_note": "{{v}} V alatt kell lennie",
+        "tile_least": "Legkisebb ellenállás",
+        "tile_least_note": "alatta világos marad",
+        "status": {
+          "ticks": "Magától ketyeg: percenként {{n}} ütem, mindegyikben {{dark}} s sötét és {{lit}} s világos.",
+          "fast": "Percenként {{n}} ütemet ketyeg. Ez túl gyors a számoláshoz.",
+          "dark": "Nincs ketyegés: a tároló legfeljebb {{v}} V-ig telik meg, és nem jut át a felső küszöbön. Sötét marad.",
+          "lit": "Nincs ketyegés: az elem olyan gyorsan tölt utána, hogy a tároló nem süllyed {{v}} V alá. Világos marad.",
+          "both": "Nincs ketyegés: mindkét állapot megmaradhat. Ami sötét, sötét marad, ami világos, világos marad.",
+          "both_pulses": "Nincs ketyegés: egy impulzus bekapcsolja a lámpát, és aztán világos marad.",
+          "led": "Az impulzusok vezetnek: a lámpa minden impulzusra kigyullad, percenként {{n}} alkalommal.",
+          "mixed": "Az impulzusok nem vezetnek: a lámpa percenként mintegy {{n}} alkalommal gyullad ki, ebből mintegy {{own}} alkalommal magától.",
+          "missed": "A lámpa percenként {{all}} impulzusból csak mintegy {{n}} impulzusra felel. A többi akkor jön, amikor még világít, vagy a tároló még túl üres."
+        }
+      },
+      "swing": {
+        "title": "A kerektől a rángatóig",
+        "hint": "Egy egyenlet, amely mindkettőre képes: leng, mint az inga, és billen, mint az irányjelző.",
+        "caption": "A világos sávon belül a lengés hajtást kap, kívül fékezést. A vastag vonal az a pálya, amelynél minden véget ér, a vékony az Ön indítása.",
+        "mu": "Erősség, μ",
+        "mu_hint": "Milyen erős a hajtás és a fékezés. 0-nál egyik sincs.",
+        "start": "Indulás innen",
+        "start_hint": "Ekkora kitérésből engedjük el.",
+        "round": "Kerek",
+        "jerky": "Rángató",
+        "phase": "Sebesség és kitérés",
+        "time": "Kitérés az időben",
+        "tile_period": "Egy lengés ideje",
+        "tile_size": "Kitérés a célnál",
+        "tile_own": "minden indítás megtartja a magáét",
+        "tile_between": "Idő −1 és 1 között",
+        "tile_between_note": "kerek lengésnél egyharmad",
+        "status": {
+          "free": "Hajtás és fék nélkül minden lengés megtartja a méretét, itt ez {{last}}.",
+          "arrived": "A {{start}} kitérésből indítva {{last}} kitérésnél állapodik meg. Bárhonnan indítva ugyanígy tesz.",
+          "growing": "Még nő: a kitérés most {{last}}, a cél {{goal}}.",
+          "shrinking": "Még csökken: a kitérés most {{last}}, a cél {{goal}}."
+        }
+      },
+      "goals": {
+        "dark": "cél sötétben",
+        "lit": "cél világosban",
+        "on": "kigyullad",
+        "off": "kialszik",
+        "stays": "világos marad",
+        "ticks": "ketyeg",
+        "axis": "töltő ellenállás, kΩ",
+        "caption": "A fenti irányjelző 12 V-tal. Addig ketyeg, amíg mindkét cél a színes sávon kívül van, az egyik fölötte, a másik alatta."
+      },
+      "model": {
+        "intro": "A tárolóban feszültség van. Mindig egy cél felé tart, eleinte gyorsan, aztán egyre lassabban.",
+        "filling": "Minél messzebb a cél, annál gyorsabban változik a feszültség. A τ idő azt mondja meg, milyen lomha a tároló.",
+        "goals": "Sötétben a cél az elem. Ha a lámpa világít, rajta keresztül elfolyik valamennyi, miközben az elem tovább tölt. A cél ekkor lejjebb van, és a tároló fürgébb.",
+        "numbers": "A fenti irányjelzőnél a célok 12 V és 3 V, a küszöbök 8 V és 4 V. 0,52 s-ig sötét és 0,30 s-ig világos, együtt 0,82 s: percenként 73 ütem.",
+        "period": "Egy ütem addig tart, amíg a feszültség az alsó küszöbtől a felsőig és vissza ér. Mindkét rész a tárolóval nő: kétszeres tároló, feleakkora ütem.",
+        "condition": "A világos cél az alsó küszöb alatt legyen, a sötét cél a felső fölött. Különben a feszültség előbb megáll, és semmi sem ketyeg.",
+        "heart": "A szív szinuszcsomójában is lassan emelkedik a sejtek feszültsége egy küszöbig, akkor kisülnek, és elölről kezdik. A szív más sejtjei is képesek erre, de lassabban. A szinuszcsomó impulzusa előbb eléri őket, mint hogy maguktól elkészülnének, ezért ez adja az ütemet.",
+        "pulses": "A modellben ugyanígy van: a percenkénti 90 impulzus vezeti az irányjelzőt, amely egyedül 73-ig jutna. A percenkénti 60 impulzus nem vezeti. Ekkor percenként 90 alkalommal gyullad ki, ebből 60 alkalommal magától, és az ütem egyenetlen lesz.",
+        "pol_intro": "Az 1920-as években Balthasar van der Pol talált egy egyenletet, amely a kerek lengéstől a billegésig vezet. Az utóbbit relaxációs rezgésnek nevezte. 1928-ban J. van der Markkal együtt megépítette a szív elektromos modelljét három ilyen rezgőből.",
+        "pol": "A középső rész nélkül ez egy inga. A középső rész hajt, amíg x −1 és 1 között van, és fékez azon kívül. A kis lengések ezért nőnek, a nagyok csökkennek, és mind ugyanannál ér véget. A matematikában ezt határciklusnak hívják.",
+        "limits": "Ha μ kicsi, egy lengés annyi ideig tart, mint az ingáé. Ha μ nagy, az idő μ-vel együtt nő: lassú kúszás váltakozik hirtelen ugrásokkal.",
+        "pol_numbers": "A kitérés a célnál mindig majdnem 2. μ = 0,1-nél egy lengés 6,29 ideig tart, μ = 10-nél már 19,1 ideig; ott az egyszerű 1,61·μ érték még 2,9-del kevesebb a kelleténél. A kerek lengés idejének harmadát tölti −1 és 1 között, a rángató μ = 10-nél már csak 7%-át.",
+        "real": "A modell csak a közöset mutatja. A régi autókban egy melegedő és hűlő ikerfém szalag szakította meg az áramot; ma ezt a vezérlőegység relaxációs rezgőköre végzi, és a kattogás gyakran a hangszóróból jön. A szívsejt nem kondenzátor kapcsolóval: hártyájában többféle csatorna van, és idegek gyorsítják vagy lassítják.",
+        "more": "Rokon tárgyak:"
+      },
+      "computed": {
+        "system": "Az irányjelzőnek két állapota van, sötét és világos. Mindkettőben egy elsőrendű lineáris egyenlet érvényes, és ez pontosan megoldható.",
+        "exact": "A céltól mért távolság egyenlő idők alatt ugyanakkora hányadával csökken. Így kiszámítható, mikor éri el a feszültség a következő küszöböt, és a számítógép eseményről eseményre ugrik: küszöb vagy impulzus.",
+        "solved": "Azt, hogy az irányjelző hogyan felel az impulzusokra, 240 impulzuson számoljuk meg. Van der Pol egyenletének nincs ilyen megoldása; a klasszikus Runge–Kutta-módszerrel számoljuk, 0,005-ös lépésekben. Az idők egyeznek J. A. Zonneveld táblázatával (1966).",
+        "left_out": "Kimaradt az idő, amelyre magának a kapcsolónak van szüksége, a lámpa saját áramköre, és mindaz, amitől az alkatrészek öregszenek és ingadoznak. Az igazi ütemadók sosem ketyegnek egészen egyenletesen."
+      },
+      "sweet": {
+        "trick": "Nem kell, hogy bárki diktálja az ütemet. Egyenletes utánpótlás kell, egy tároló és két küszöb. A trükk: egyik állapot sem érhet oda, ahová tart. A sötét 12 V-ra tart, és 8 V-nál megszakad, a világos 3 V-ra tart, és 4 V-nál szakad meg.",
+        "numbers": "Ha egy állapot célba ér, vége a ketyegésnek. 8 V-os elemmel a tároló sosem jut át a felső küszöbön: sötét marad. 50 kΩ-mal vagy kevesebbel az elem olyan gyorsan tölt utána, hogy a feszültség már nem jut 4 V alá: világos marad.",
+        "slower": "A gyorsabb töltés ezért csak egy pontig jelent gyorsabb ketyegést. Leggyorsabb mintegy 65 kΩ-nál, percenként 75 ütemmel. 52 kΩ-nál már csak 61, mert a lámpának 0,62 s kell a tároló kiürítéséhez."
+      },
+      "symbols": {
+        "tau": "idő, amely alatt a céltól mért távolság 37%-ára csökken",
+        "v": "a tároló feszültsége",
+        "g": "a feszültség célja",
+        "t": "idő",
+        "Vs": "az elem feszültsége",
+        "R": "töltő ellenállás",
+        "r": "ellenállás, amelyen át a tároló világosban kiürül",
+        "C": "a tároló kapacitása",
+        "gd": "cél sötétben",
+        "gl": "cél világosban",
+        "taud": "τ sötétben",
+        "taul": "τ világosban",
+        "T": "egy ütem ideje",
+        "hi": "felső küszöb",
+        "lo": "alsó küszöb",
+        "x": "kitérés",
+        "mu": "a hajtás és a fék erőssége",
+        "Tp": "egy lengés ideje, az egyenlet időegységében",
+        "h": "idő a következő eseményig",
+        "tpol": "idő, az egyenlet egységében"
+      }
+    },
+    "checks": {
+      "cases": {
+        "ticking": {
+          "dark": {
+            "title": "0,520 s sötét",
+            "setting": "12 V, 75 kΩ, 10 µF, küszöbök 4 és 8 V-nál, impulzusok nélkül.",
+            "reads": "Wikipédia: az alsó küszöbtől a felsőig tartó idő RC szorozva az elem feszültségétől mért távolságok hányadosának logaritmusával.",
+            "why": "Azt ellenőrzi, meddig sötét az irányjelző: 0,75 s szorozva ln 2-vel."
+          },
+          "period": {
+            "title": "0,822 s egy ütem",
+            "setting": "Mint fent: 12 V, 75 kΩ, 10 µF, küszöbök 4 és 8 V-nál.",
+            "reads": "A sötét és a világos idő, mindkettő a maga küszöbéig.",
+            "why": "Az egész ütemet ellenőrzi, a világos idővel együtt.",
+            "step": "A forrás csak a töltést számolja ki. Világosban mindkét ellenállás a tárolóra van kötve: a cél 12 V · 25/100 = 3 V, τ = 18,75 kΩ · 10 µF = 0,1875 s. Ugyanez a megoldás 0,1875 s · ln 5 = 0,302 s-ot ad."
+          },
+          "stuck": {
+            "title": "50 kΩ-tól lefelé világos marad",
+            "setting": "12 V, töltéshez 50 kΩ, világosban 25 kΩ, alsó küszöb 4 V.",
+            "reads": "A világos cél pontosan az alsó küszöbön van.",
+            "why": "A legkisebb ellenállást ellenőrzi, amely alatt már nem ketyeg.",
+            "step": "A forrás szavakkal mondja, hogy túl kicsi R esetén a lámpa sosem alszik ki. A határ ott van, ahol V_s·r/(R + r) eléri az alsó küszöböt: 12 · 25/(R + 25) = 4, ebből R = 50 kΩ."
+          },
+          "led": {
+            "title": "90 impulzus vezeti a 73-as ütemet",
+            "setting": "Az irányjelző percenként 73 ütemmel, mellé percenként 90 impulzus.",
+            "reads": "Ha minden impulzus a saját küszöb előtt érkezik, az ütem az impulzusoké.",
+            "why": "Azt ellenőrzi, hogy a gyorsabb ütemadó vezet, mint a szívben a szinuszcsomó.",
+            "step": "A forrás a szívnél írja le: a gyorsabb kiváltja a lassabbakat, mielőtt maguktól elkészülnének. Itt 0,667 s-onként jön egy impulzus, az irányjelzőnek egyedül 0,822 s kellene. Ezért percenként 90 alkalommal gyullad ki."
+          },
+          "jerky": {
+            "title": "μ = 10: egy lengés ideje 19,078",
+            "setting": "Van der Pol egyenlete μ = 10-zel.",
+            "reads": "Zonneveld táblázata 10-hez 19,07837-et ad.",
+            "why": "A rángató lengés idejét ellenőrzi egy 1966-os számításon."
+          },
+          "round": {
+            "title": "μ = 0,5: egy lengés ideje 6,381",
+            "setting": "Van der Pol egyenlete μ = 0,5-del.",
+            "reads": "A kis μ-re érvényes sor, itt a negyedik hatványig.",
+            "why": "A majdnem kerek lengés idejét ellenőrzi: alig több, mint 2π."
+          }
+        }
+      },
+      "symbols": {
+        "ticking_Td": "sötét idő",
+        "ticking_R": "töltő ellenállás",
+        "ticking_C": "a tároló kapacitása",
+        "ticking_Vs": "az elem feszültsége",
+        "ticking_hi": "felső küszöb",
+        "ticking_lo": "alsó küszöb",
+        "ticking_T": "egy ütem vagy egy lengés ideje",
+        "ticking_taud": "lomhaság sötétben, RC",
+        "ticking_taul": "lomhaság világosban",
+        "ticking_gl": "cél világosban",
+        "ticking_r": "ellenállás, amelyen át a tároló világosban kiürül",
+        "ticking_n": "ütem percenként",
+        "ticking_mu": "a hajtás és a fék erőssége"
+      }
+    }
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "experiments": {
+    "parabola": {
+      "at": {
+        "vessel": "Ein rundes Gefäss mit Wasser steht auf einem Drehteller. Dreht er sich, sinkt das Wasser in der Mitte und steigt am Rand hoch, umso mehr, je schneller er dreht.",
+        "dry": "Beim Standard-Gefäss – 30 cm weit, 10 cm hoch gefüllt – fällt die Mitte bei 126 Umdrehungen pro Minute trocken."
+      },
+      "refused": "Das Wasser muss im Gefäss stehen: Die Füllhöhe muss kleiner sein als das Gefäss hoch ist.",
+      "play": {
+        "title": "Den Drehteller drehen",
+        "hint": "Stellen Sie die Drehzahl ein. Das Gefäss folgt sofort, das Wasser braucht seine Zeit – im Zeitraffer sehen Sie es nachziehen.",
+        "stop": "Drehteller abstellen",
+        "to_dry": "Genau bis zum trockenen Boden: {{rpm}} U/min",
+        "frame": "Ansicht von oben",
+        "frames": {
+          "outside": "Von aussen",
+          "turning": "Mitdrehend"
+        },
+        "rate": "Drehzahl des Tellers",
+        "rpm": "U/min",
+        "rate_hint": "Umdrehungen pro Minute.",
+        "spills": "So schnell steigt das Wasser über den Rand: Es läuft über.",
+        "water": "Drehzahl des Wassers",
+        "centre": "Höhe in der Mitte",
+        "rim": "Höhe am Rand",
+        "tau": "Anlaufzeit"
+      },
+      "views": {
+        "side": "Das Gefäss im Schnitt: das Wasser unter seiner gewölbten Oberfläche, gestrichelt der Stand in Ruhe, und der Brennpunkt der Mulde als Spiegel",
+        "top": "Das Gefäss von oben: Marken am Rand drehen mit dem Gefäss, Teilchen im Wasser mit dem Wasser",
+        "side_caption": "Im Schnitt, von der Seite",
+        "top_caption_outside": "Von oben, von aussen gesehen",
+        "top_caption_turning": "Von oben, mit dem Gefäss mitgedreht: Die Teilchen zeigen, wie weit das Wasser noch nachhinkt"
+      },
+      "change": {
+        "title": "Das Exponat verändern",
+        "hint": "Ein weiteres Gefäss oder weniger Wasser fällt früher trocken; ein flaches läuft früher über.",
+        "radius": "Radius des Gefässes",
+        "fill": "Füllhöhe in Ruhe",
+        "height": "Höhe des Gefässes"
+      },
+      "model": {
+        "intro": "Dreht sich das Wasser mit dem Gefäss wie ein fester Körper, steht seine Oberfläche überall senkrecht zur Summe aus Schwerkraft und Fliehkraft. Die Fliehkraft wächst mit dem Abstand von der Achse, also wird die Oberfläche nach aussen immer steiler.",
+        "surface": "Daraus folgt ein Paraboloid: Die Höhe wächst mit dem Quadrat des Abstands von der Achse.",
+        "volume": "Das Wasser bleibt dasselbe. Darum sinkt die Mitte genau um so viel, wie der Rand steigt: um ω²R²/(4g).",
+        "dry": "Ab dieser Drehzahl berührt die Mitte den Boden. Schneller öffnet sich dort ein trockener Fleck, der mit der Drehzahl wächst."
+      },
+      "symbols": {
+        "z": "die Höhe der Oberfläche über dem Boden",
+        "r": "der Abstand von der Achse",
+        "z0": "die Höhe in der Mitte",
+        "omega": "die Winkelgeschwindigkeit: 2π mal die Umdrehungen pro Sekunde",
+        "g": "Fallbeschleunigung, 9.81 m/s²",
+        "h": "die Füllhöhe in Ruhe",
+        "radius": "der Radius des Gefässes",
+        "dry": "die Winkelgeschwindigkeit, bei der die Mitte trocken fällt",
+        "f": "die Brennweite der Mulde als Spiegel"
+      },
+      "sweet": {
+        "equal": "Bei {{rpm}} Umdrehungen pro Minute sinkt die Mitte um {{drop}} cm – und der Rand steigt um genau gleich viel. Die beiden Linien laufen symmetrisch auseinander, bis die Mitte den Boden erreicht.",
+        "dry": "Die Mitte ist trocken: Ab {{rpm}} Umdrehungen pro Minute steht das Wasser nur noch in einem Ring.",
+        "mirror": "Eine gedrehte Mulde aus spiegelnder Flüssigkeit ist ein Teleskopspiegel: Senkrecht einfallendes Licht trifft sich im Brennpunkt. Die Drehzahl stellt die Brennweite ein – eine Umdrehung in 8.5 s legt ihn 9 m hoch.",
+        "spin_up": "Schaltet man den Drehteller aus dem Stand auf diese Drehzahl, braucht das Wasser rund {{tau}} s, bis es zwei Drittel davon erreicht hat:"
+      },
+      "chart": {
+        "rim": "Höhe am Rand",
+        "centre": "Höhe in der Mitte",
+        "height": "Höhe",
+        "rate": "Drehzahl",
+        "you": "Jetzt",
+        "vessel": "Drehteller",
+        "time": "Zeit"
+      },
+      "figures": {
+        "dry": "Trocken ab",
+        "spill": "Läuft über ab",
+        "focus": "Brennweite"
+      },
+      "computed": {
+        "system": "Wie lange das Wasser braucht, um dem Gefäss zu folgen: Der Boden zieht es über eine dünne Grenzschicht mit (nach Greenspan und Howard, eine Ekman-Schicht am Boden). Die Seite lässt die Drehzahl des Wassers mit dieser Zeit der des Gefässes nachlaufen, beim Standard-Gefäss rund eine halbe Minute, und zeichnet die Oberfläche, als drehte sich das Wasser als Ganzes. Das ist ein Modell dafür, wie lange es dauert, nicht für die Strömung währenddessen.",
+        "omega_v": "die Winkelgeschwindigkeit des Gefässes",
+        "tau": "die Anlaufzeit",
+        "nu": "die Zähigkeit des Wassers, 10⁻⁶ m²/s",
+        "big_omega": "die grössere der beiden Winkelgeschwindigkeiten"
+      }
+    },
+    "checks": {
+      "cases": {
+        "parabola": {
+          "centre": {
+            "title": "Die Mitte sinkt",
+            "setting": "Gefäss Ø 30 cm, 30 cm hoch, 10 cm hoch gefüllt; Drehteller auf 90 Umdrehungen pro Minute.",
+            "reads": "Dreht sich das Wasser als Ganzes, ist seine Oberfläche ein Paraboloid. Weil das Wasser nicht mehr wird, sinkt die Mitte um ω²R²/(4g) unter die Füllhöhe.",
+            "why": "Prüft die Form und das Volumen zusammen: In der Mitte stehen noch 4.91 cm der 10 cm Wasser."
+          },
+          "dry_rate": {
+            "title": "Ab wann die Mitte trocken fällt",
+            "setting": "Dasselbe Gefäss; Drehteller auf 126 Umdrehungen pro Minute, knapp unter der Grenze.",
+            "reads": "Die Mitte erreicht den Boden, wenn sie um die ganze Füllhöhe gesunken ist: bei ω₁ = (2/R)·√(h·g).",
+            "why": "Prüft die Grenze, an der die Seite von der Mulde zum Ring wechselt: ω₁ = 13.20 pro Sekunde, 126.1 Umdrehungen pro Minute."
+          },
+          "dry_rim": {
+            "title": "Trocken in der Mitte: der Rand",
+            "setting": "Dasselbe Gefäss; Drehteller auf 160 Umdrehungen pro Minute, über der Grenze von 126.",
+            "reads": "Ist die Mitte trocken, steht das Wasser in einem Ring um einen trockenen Fleck vom Radius δ. Die Oberfläche ist dasselbe Paraboloid, tiefer gelegt; am Rand steht sie α·(R² − δ²) hoch.",
+            "why": "Prüft den zweiten Fall der Seite, in dem der trockene Fleck statt der Tiefe in der Mitte das Volumen hält: 25.38 cm am Rand. Die Seite rechnet R·ω·√(h/g), hier geht der Weg über δ; beide treffen sich bis auf die Rundung.",
+            "step": "Die Quelle gibt den Radius δ des trockenen Flecks und die Oberfläche z = α·(r² − δ²); am Rand ist r = R."
+          },
+          "mirror": {
+            "title": "Die Mulde als Spiegel",
+            "setting": "Dasselbe Gefäss; Drehteller auf 7 Umdrehungen pro Minute, eine Umdrehung in 8.6 s.",
+            "reads": "Eine Mulde, die bis zum Abstand r um D tief ist, sammelt senkrecht einfallendes Licht in f = r²/(4D). Das Wasser hat D = α·r², also f = 1/(4α) = g/(2ω²), gleich wie gross das Gefäss ist.",
+            "why": "Prüft die Brennweite, die die Seite zeigt: 9.13 m über dem tiefsten Punkt der Mulde."
+          },
+          "spin_up": {
+            "title": "Das Wasser zieht nach",
+            "setting": "Dasselbe Gefäss; Drehteller aus dem Stand auf 90 Umdrehungen pro Minute, das Wasser in Ruhe. Gelesen nach einer Anlaufzeit, im Rechenschritt der Seite von 10 ms.",
+            "reads": "Der Boden zieht das Wasser über eine dünne Grenzschicht mit. Nach der Anlaufzeit τ = h/√(ν·ω_v) fehlt ihm noch der Anteil 1/e an der Drehzahl des Gefässes.",
+            "why": "Prüft die Zeitschleife und die Anlaufzeit der Seite: Nach 32.58 s dreht das Wasser mit 63.2 % der Drehzahl des Gefässes, mit 56.9 von 90 Umdrehungen pro Minute.",
+            "step": "Die Quelle rechnet einen geschlossenen Zylinder der Höhe 2L, mit einer Ekman-Schicht unten und einer oben. Seine Mittelebene trägt aus Symmetrie keine Schubspannung, wie eine flache freie Oberfläche: Das Wasser der Tiefe h ist die untere Hälfte, L = h. Die Quelle rechnet kleine Änderungen; die Seite lässt auch grosse so nachlaufen, mit Ω der grösseren der beiden Drehzahlen."
+          }
+        }
+      },
+      "symbols": {
+        "surface_height": "Höhe der Oberfläche über dem Boden",
+        "axis_distance": "Abstand von der Achse",
+        "steepness": "Steilheit des Paraboloids",
+        "centre_depth": "Wassertiefe auf der Achse",
+        "vessel_rate": "Winkelgeschwindigkeit des Gefässes",
+        "fill_depth": "Füllhöhe in Ruhe",
+        "vessel_radius": "Radius des Gefässes",
+        "dry_rate": "Winkelgeschwindigkeit, bei der die Mitte trocken fällt",
+        "rim_height": "Höhe der Oberfläche am Rand",
+        "dry_radius": "Radius des trockenen Flecks",
+        "focus": "Brennweite der Mulde als Spiegel",
+        "dish_depth": "Tiefe der Mulde bis zum Abstand r",
+        "water_rate": "Winkelgeschwindigkeit des Wassers",
+        "nu": "Zähigkeit des Wassers, 10⁻⁶ m²/s"
+      }
+    }
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "experiments": {
+    "stack": {
+      "at": {
+        "rod": "Several ring magnets sit on an upright rod, every other one turned over: neighbours face each other with like poles and push apart. Only the lowest rests on the base; the others float one above another – close together at the bottom, far apart at the top.",
+        "push": "Press on the top ring and they all move closer, springing back as soon as you let go. Pressing them right together takes a great deal of force.",
+        "here": "Here you add rings or take some off, press on the top one, and choose the magnets' size and strength. The gaps stand beside the stack; the page counts the forces between all the rings, not only between neighbours."
+      },
+      "view_scene": "The stack of ring magnets cut along the rod, with its gaps",
+      "view_chart": "The push between two rings over the gap between them, exact and as point dipoles",
+      "view_trick": "The page's stack, computed and as point dipoles, side by side",
+      "play": {
+        "title": "Add rings and press",
+        "hint": "“Add a ring” sets a ring on top, “Remove a ring” takes the top one off, “Start again” brings back the start. With the slider “Push on the top ring” you press from above. The gaps stand beside the stack, the largest in colour.",
+        "add": "Add a ring",
+        "remove": "Remove a ring",
+        "again": "Start again",
+        "material": "Magnets",
+        "ferrite": "Ferrite",
+        "neodymium": "Neodymium",
+        "push": "Push on the top ring",
+        "push_hint": "By hand from above, in newtons. The mark is at one ring's weight.",
+        "outer": "Diameter",
+        "inner": "Hole",
+        "inner_hint": "Without a hole (0 mm) the magnets sit in a tube instead of on a rod. At most four fifths of the diameter, leaving a wall of 1 mm.",
+        "thickness": "Thickness",
+        "remanence": "Remanence",
+        "remanence_hint": "How strong the magnet is: ferrite of grade Y30BH 0.38 to 0.39 T, neodymium N42 1.29 to 1.32 T (supermagnete). The marks are at their middles.",
+        "largest": "Largest gap",
+        "smallest": "Smallest gap",
+        "ratio": "Largest over smallest",
+        "dipole_ratio": "As point dipoles",
+        "height": "Height of the stack",
+        "mass": "Mass of a ring",
+        "contact": "Push at contact",
+        "scale": "Load on the lowest ring",
+        "scale_note": "the floating rings' weight and the push",
+        "caption": "The stack cut along the rod, to scale: each ring's walls, north poles red; beside it the gaps in mm, the largest in colour.",
+        "status": {
+          "two": "The upper ring floats {{gap}} mm above the lower one.",
+          "spread": "The largest is {{large}}: {{large_mm}} mm, {{ratio}} times {{small}} at {{small_mm}} mm.",
+          "shut": "The largest is {{large}} at {{large_mm}} mm; where 0.0 mm stands, the rings rest on each other.",
+          "all_shut": "All the rings rest on each other: the push is stronger than the magnets' repulsion.",
+          "places": {
+            "top": "the top gap",
+            "bottom": "the bottom gap",
+            "n": "gap {{n}} from the bottom"
+          }
+        }
+      },
+      "chart": {
+        "caption": "The push between two rings over the gap between them, the force on a log scale: computed exactly (line) and as point dipoles (dashed). The dots are the stack's gaps at the load they carry, filled as computed, open as dipoles. The filled ones sit beside the line because the further rings push and pull too.",
+        "exact": "exact",
+        "dipole": "dipoles",
+        "axis_gap": "gap in mm",
+        "axis_force": "force in N"
+      },
+      "trick": {
+        "caption": "The page's stack, computed (left) and as point dipoles (right), to one scale; between them the load on each gap in ring weights m·g.",
+        "exact": "computed",
+        "dipole": "as point dipoles"
+      },
+      "sweet": {
+        "trick": "Each gap carries the rings above it: the top one carries one, the bottom one all the others. Were the rings point dipoles, their force would fall as the fourth power of the distance between their middles, and four times the load would bring the middles only to 1/√2 as far apart. But the rings are as wide as the gaps: close up their force grows more slowly, and at contact it stays finite.",
+        "numbers": "For the page's five ferrite rings the force falls between the bottom and the top gap only as the 2.5th power. That is why the top gap measures 27.4 mm and the bottom one 13.4 mm: 2.04 times as much instead of 1.50 times as for point dipoles."
+      },
+      "model": {
+        "intro": "Each ring is magnetised evenly along its axis and keeps its magnetisation, whatever the others do. Its field is then that of two sheets of current on its walls, M amperes per metre of height, the one on the hole's wall running the other way (Ampère's model; Wikipedia, “Force between magnets”).",
+        "ring": "The magnetisation is the remanence divided by μ₀; the dipole moment is that times the volume, the mass the density times the volume.",
+        "force_intro": "Two rings facing each other with like poles push apart. Two loops of current attract or repel each other depending on how their currents run; summed over the height of both walls, an integral over the angle between two points of the walls remains. For magnets without a hole this is exactly the force Vokoun, Beleggia, Heller and Šittner (2009) give with elliptic integrals.",
+        "force": "The force between two rings a gap h apart: for every pair of walls the second difference of the function P over the thickness t, weighted with cos φ and summed over the angle. Positive means they push apart.",
+        "dipole_intro": "From afar every magnet looks like a point dipole with its moment m.",
+        "dipole": "Two point dipoles on one axis push apart as the fourth power of their distance x, measured between their middles.",
+        "numbers": "The page's ring is 32 mm across with a 17 mm hole and 6 mm thick, of ferrite with 0.385 T and 5 g/cm³: it weighs 17.3 g and has a moment of 1.06 A·m². Two of them push apart at contact with 17.45 N, 103 times one ring's weight. At the stack's gaps the exact force is only a sixth (at the bottom) to just under three eighths (at the top) of the dipoles'; only a metre apart do the two agree to two parts in a thousand.",
+        "balance_intro": "Ring k, counted from 0 at the bottom, is turned (−1)^k: neighbours push apart, the next but one pull together, the next but two push apart again. Adding up the balances of all rings above a gap leaves:",
+        "balance": "All forces between a ring below gap c and a ring above it together carry the weight of the N − 1 − c rings above it and the push P on the top one.",
+        "stack": "Five rings float 13.4, 14.5, 18.8 and 27.4 mm apart, the stack 104.2 mm high. The top gap is 2.04 times the bottom one. As point dipoles they would stand 25.2 to 37.8 mm apart, only 1.50 times.",
+        "more": "With every ring more the bottom gap closes up, the top one stays nearly the same: two rings float 29.6 mm apart, and from then on the top gap measures 27.1 to 29.6 mm. With three rings it is 1.35 times the bottom one, with eight 2.88 times. With eight rings the second gap from the bottom is the smallest, by a hair: 9.57 against 9.58 mm. Across it two pairs of next-but-one rings pull together, across the bottom one only one.",
+        "neodymium": "Neodymium rings of the same size, with 1.305 T and 7.5 g/cm³, float further apart, 37.6 to 60.8 mm, and more evenly, 1.62 times; there the dipole holds better (1.46 times). At contact they push apart with 200 N.",
+        "push": "A push of 1 N on the top ring squeezes every gap to 7.5 to 9.5 mm, and the stack is only 62.8 mm high. From 12.97 N the second gap from the bottom closes first; at 20 N all the rings rest on each other.",
+        "scale": "A balance under the stack shows the weight of all the rings, the floating ones too: the four upper ones press on the lowest with 0.679 N, their weight. Purdue University's demonstration “Weighing a Suspended Magnet” shows it with two rings."
+      },
+      "computed": {
+        "system": "What is sought are the N − 1 gaps. The balances above are the slope of an energy, the magnets' and that of the weight and the push: the stack comes to rest where it is least.",
+        "energy": "The stack's energy: every pair of rings with its energy W, with the sign turned over for rings facing each other with like poles, and every load times its gap.",
+        "newton_intro": "First the page computes each gap as if only its two neighbours carried it: Newton's method for one equation, kept inside a bracket. From there all of them together:",
+        "newton": "A Newton step for all the gaps at once: the Hessian H, the stiffnesses between the gaps, times the step gives the energy's slope downhill. The step is halved until the energy falls; a gap that would go below zero closes, and the ring rests on the one below.",
+        "quadrature": "The page sums the integral over the angle with twelve Gauss–Legendre points on each of a run of pieces that shrink fourfold towards φ = 0, down to below a sixteenth of the gap over the radius: there the integrand changes fastest, at contact like a logarithm. For magnets without a hole this agrees with Vokoun's elliptic integrals to nine digits.",
+        "cost": "For the page's stack five Newton steps suffice, each with every pair of rings; at most there are 40. The browser computes it as soon as you change something.",
+        "left_out": "Not computed: the friction on the rod and the rings' play on it (a real ring tilts and leans on it); magnetisation that is not even, which matters most at contact (Vokoun and colleagues measured 4.9 % less there than they computed); the magnets' own permeability; rings that are not alike; and how the stack bobs before it comes to rest. The motion as a ring is set on is drawn, not computed."
+      },
+      "symbols": {
+        "M": "magnetisation",
+        "Br": "remanence",
+        "mu0": "magnetic constant",
+        "Dd": "diameter of the ring and of its hole",
+        "t": "thickness of a ring",
+        "V": "volume of a ring",
+        "m": "magnetic dipole moment of a ring",
+        "mR": "mass of a ring",
+        "rho": "density",
+        "F": "push between two rings facing with like poles",
+        "h": "gap between the faces of two rings",
+        "ab": "radii of the walls: outside and at the hole",
+        "eps": "+1 for the outer wall, −1 for the hole's wall",
+        "phi": "angle between two points of the two walls",
+        "sc": "helpers: a distance along the rod and the square of a distance across it",
+        "FD": "push between two point dipoles",
+        "x": "distance between the middles",
+        "N": "number of rings",
+        "ijc": "numbers of rings and gaps, from 0 at the bottom",
+        "hij": "gap between ring i and ring j: the gaps and rings between them",
+        "g": "acceleration of gravity",
+        "P": "the hand's push on the top ring",
+        "U": "energy of the stack",
+        "W": "energy of two rings turned the same way",
+        "L": "load on gap c",
+        "hc": "gap above ring c",
+        "H": "Hessian of the energy",
+        "dh": "Newton step of the gaps",
+        "lambda": "share of the step"
+      }
+    },
+    "checks": {
+      "cases": {
+        "stack": {
+          "contact": {
+            "title": "Vokoun's magnets at contact: 2.758 N",
+            "setting": "Two neodymium cylinders, 3 mm across and 3 mm high, 0.859 MA/m (1.079 T), like poles together.",
+            "reads": "Vokoun, Beleggia, Heller and Šittner give the force between two equal cylindrical magnets at contact in closed form, with elliptic integrals (their eq. 10); for their magnets 2.76 ± 0.04 N.",
+            "why": "Checks the page's force where it is hardest to compute: at contact the integrand over the angle changes like a logarithm. By hand with the arithmetic–geometric mean: 2.758 N."
+          },
+          "measured": {
+            "title": "Measured: 2.63 N",
+            "setting": "Two neodymium cylinders, 3 mm across and 3 mm high, 0.859 MA/m (1.079 T), like poles together.",
+            "reads": "Vokoun and colleagues pulled two such magnets apart in a tensile testing machine and measured 2.63 ± 0.03 N at contact. At small gaps their measurements differed from the calculation by up to 5 %; the calculation itself is uncertain by 1.4 %.",
+            "why": "Checks the model against a measurement: the page gives 2.758 N, 4.9 % more than measured. Allowed is 6.5 %: the authors' 5 % at contact and their 1.4 % on the calculation. A real magnet is only roughly evenly magnetised."
+          },
+          "disc": {
+            "title": "A ferrite disc over another: 36.22 mm",
+            "setting": "Two ferrite discs without a hole, 32 mm across and 6 mm thick, 0.385 T, 5 g/cm³.",
+            "reads": "Vokoun's formula (eqs. 6 and 7) gives the force between two cylindrical magnets at any gap. In Purdue's demonstration the balance shows the floating ring's weight: the repulsion carries it.",
+            "why": "Checks the page's force and balance at a gap larger than the radius. By hand: Vokoun's force equal to the weight of 24.1 g, the gap halved until it holds: 36.22 mm.",
+            "step": "No source gives the gap itself: it gives the force, and the upper disc floats where that carries its weight."
+          },
+          "dipole": {
+            "title": "As dipoles 15.90 mm, the page 15.95 mm",
+            "setting": "Two of Vokoun's neodymium cylinders, 3 mm across and high, 0.859 MA/m, 7.5 g/cm³, one above the other.",
+            "reads": "Far apart the force between two magnets is that between two dipoles, 3μ₀m₁m₂/(2πx⁴), with the moment m = MV (Wikipedia, “Force between magnets”).",
+            "why": "Checks that the page turns into the dipoles' force where the magnets are far enough apart: the upper one floats a good five diameters above the lower. By hand: the dipole force equal to the weight, x = (3μ₀m²/(2π·m_R·g))^(1/4), less one height: 15.90 mm; the page 15.95 mm, 0.3 % more. Allowed is 1 %.",
+            "step": "No source gives the gap itself: the dipole force carries the weight, and the gap is the distance between the middles less one height."
+          },
+          "balance": {
+            "title": "The balance under five rings: 0.6793 N",
+            "setting": "The page's stack: five ferrite rings, 32 mm across with a 17 mm hole, 6 mm thick, no push.",
+            "reads": "Purdue University, demonstration 6A-02: a ring magnet lies on a balance, a second floats above it. The balance shows the floating ring's weight, although it touches nothing.",
+            "why": "Checks how exactly the page solves the balance: the forces of the four floating rings on the lowest must add up to their weight. By hand: 4 · 5 g/cm³ · π/4 · (32² − 17²) mm² · 6 mm · g = 0.6793 N."
+          }
+        }
+      },
+      "symbols": {
+        "stack_F0": "force between two magnets at contact",
+        "stack_Kd": "magnetostatic energy constant μ₀M²/2",
+        "stack_M": "magnetisation",
+        "stack_R": "radius of the magnets",
+        "stack_t": "height of one magnet",
+        "stack_tau": "aspect ratio t/(2R)",
+        "stack_l": "the formula's helpers",
+        "stack_KE": "complete elliptic integrals of the first and second kind",
+        "stack_Fm": "measured force at contact",
+        "stack_h": "gap between the two magnets",
+        "stack_tauzeta": "aspect ratio and distance between the middles, in radii",
+        "stack_omega": "helpers of Vokoun's function A",
+        "stack_mR": "mass of one magnet",
+        "stack_m": "magnetic dipole moment",
+        "stack_x": "distance between the middles",
+        "stack_FW": "load on the lowest ring, which the balance shows",
+        "stack_N": "number of rings",
+        "stack_rho": "density of ferrite",
+        "stack_Dd": "diameter of the ring and of its hole"
+      }
+    }
+  }
+}

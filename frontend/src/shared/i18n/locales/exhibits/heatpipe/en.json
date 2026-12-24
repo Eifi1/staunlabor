@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "heatpipe": {
+      "at": {
+        "pipe": "Before you lies a copper pipe, 30 cm long and cut open lengthwise. On the left a computer chip heats it, on the right fins cool it, thin sheets of metal in the air. There is no air in the pipe, only a sip of water and its vapour. On the inside of the wall sits the wick, a felt of fine copper fibres.",
+        "play": "Raise the hot end. The water then has to climb back to the chip. From what tilt on can the wick no longer manage?"
+      },
+      "view_scene": "A pipe cut open between chip and fins: vapour streams through the middle to the cool end, water creeps back in the wick",
+      "view_drop": "Two bars: the temperature difference along the heat pipe and along the copper rod",
+      "view_limit": "The most heat the pipe carries, over the tilt",
+      "view_measured": "Six limits: the model’s over the measured ones",
+      "scene": {
+        "chip": "chip",
+        "vapour": "vapour",
+        "water": "water in the wick",
+        "fins": "cooling fins"
+      },
+      "drop": {
+        "pipe": "Heat pipe: {{k}} K",
+        "dry": "Heat pipe: dry, the hot end gets hotter and hotter",
+        "rod": "Copper rod, as thick: {{k}} K",
+        "caption": "So large a temperature difference does the chip’s heat need for the way along the pipe or the rod. A difference of one kelvin (K) is the same as one degree Celsius. For the heat pipe the value measured on its middle part, lying level, is used throughout; the wick at both ends costs something more."
+      },
+      "limit": {
+        "up": "Heat in W",
+        "along": "Tilt in degrees (positive: chip on top)",
+        "most": "the most it manages",
+        "now": "the chip’s heat",
+        "caption": "If the point lies above the line, the wick runs dry."
+      },
+      "measured": {
+        "up": "Limit in the model, W",
+        "along": "Measured limit, W",
+        "equal": "both equal",
+        "fitted": "used for fitting",
+        "tested": "for testing",
+        "caption": "The limits of two pipes, lying level and upright, measured at Auburn University. Four of them the model did not know."
+      },
+      "play": {
+        "title": "Water going round",
+        "hint": "Tilt the pipe, or turn up the heat. All numbers hold for this model of two measured pipes.",
+        "caption": "The dots show only the path: in reality vapour and water move at other speeds. The pipe is drawn four times as thick as it is for its length.",
+        "pipes": {
+          "wide": "9.5 mm pipe",
+          "thin": "6.35 mm pipe"
+        },
+        "positions": {
+          "level": "level",
+          "above": "chip on top",
+          "below": "chip below"
+        },
+        "heat": "Heat of the chip",
+        "heat_hint": "How much heat the chip gives off each second. 1 watt (W) is 1 joule a second.",
+        "tilt": "Tilt",
+        "tilt_hint": "At 90° the pipe stands upright with the chip on top, at −90° with the chip below.",
+        "temp": "Temperature of the pipe",
+        "temp_hint": "Warm water is runnier and gets through the wick more easily.",
+        "limit_tile": "At most",
+        "pipe_tile": "Difference along the heat pipe",
+        "rod_tile": "Difference in the copper rod",
+        "flow_tile": "Water that evaporates",
+        "round_tile": "All the water once round",
+        "dry_tile": "Runs dry from",
+        "no_drop": "dry: no steady value",
+        "never_dry": "at no tilt",
+        "always_dry": "dry at every tilt",
+        "status": {
+          "wet": "The pipe carries {{heat}} W and the temperature falls only about {{pipe}} K along its length. A copper rod as thick would need {{rod}} K. In this position the wick could keep up with {{limit}} W.",
+          "dry": "Too much: the chip gives off {{heat}} W, but the wick brings back water for only {{limit}} W. The hot end runs dry, and the chip gets hotter and hotter."
+        }
+      },
+      "model": {
+        "intro": "Water needs much heat to evaporate. That heat then sits in the vapour and comes free again where it turns back into water. As there is no air in the pipe, the water evaporates far below 100 °C too, and the vapour streams to the cool end by itself.",
+        "carry": "The heat is the water that evaporates each second times the heat a kilogram needs for it. For 40 W, 17 milligrams a second are enough at 60 °C.",
+        "pull": "The wick fetches the water back. Its fine pores suck like a sponge, the narrower the harder. If the chip lies higher, the water’s weight is taken off that. If it lies lower, the weight helps.",
+        "darcy": "The pressure left over pushes the water through the pores. The longer the way and the thicker the water, the less arrives. If more evaporates at the chip than arrives, the wick runs dry.",
+        "warm": "Warm, the pipe manages more: lying level at most 34 W at 20 °C, 63 W at 60 °C and 88 W at 100 °C. That is mostly because water at 100 °C is 3.6 times as runny as at 20 °C.",
+        "bird": "In this exhibit too a liquid evaporates and condenses in a closed vessel, and with it keeps a bird moving:"
+      },
+      "computed": {
+        "limit": "All together gives the most heat the wick keeps up with. It is a closed formula; the page works it out anew at every change.",
+        "fitted": "The pipes exist: they were measured in 2020 for a master’s thesis at Auburn University. How fine the wick is was not known there. So two numbers are fitted, to the thick pipe lying level and upright with the hot end on top: pores 36 micrometres in radius, and how easily water gets through them. Four more measurements the model meets within 13 %.",
+        "rough": "The temperature difference in the pipe is not worked out by the model. It takes the measured conductivity of the thick pipe, lying level at its limit: 80 000 W/(m·K), 205 times as much as copper. Only 1.5 °C were measured there, as the difference between two sensors, each good to 0.5 °C; so the value can be off by about half. The author puts his calibrated sensors at about 0.1 °C. Upright it was 142 times with the hot end below and 56 times with the hot end on top.",
+        "left_out": "Left out is the way from the chip into the pipe and from the pipe into the air; there too the heat needs a temperature difference. So is the difference it needs through the wet wick at both ends: the measurement covered only the middle part. Missing are the vapour’s friction, at most 4 % of the pressure, and other limits, such as when the water in the wick begins to boil."
+      },
+      "sweet": {
+        "answer": "This is how the heat gets out of the computer: at the chip water evaporates and takes it along. At the pipe’s other end the vapour turns back into water and gives it to the fins, and there the air carries it off. No pump is needed, the wick sucks the water back.",
+        "trick": "The trick is evaporation. A gram of water takes along as much heat as some 560 grams that warm by one degree, and does not get hotter itself. That is why 2.7 grams of water and hardly any temperature difference along the way are enough in the thick pipe.",
+        "rod": "In copper, though, no water flows, the heat is only passed on. The more is to flow, the larger the temperature difference must be: 334 K for 40 W through a rod 9.5 mm thick, some 1.6 K along the pipe. With 1.6 K the rod would carry only 0.2 W.",
+        "price": "The price is the position. In the model at 60 °C the thick pipe manages 63 W lying level, 113 W with the chip below, only 14 W with the chip on top. For 40 W it is over at 28 degrees. Higher than 38 cm this wick could not lift water at all.",
+        "wire": "That copper conducts very well all the same, for a metal, is shown by this exhibit:"
+      },
+      "symbols": {
+        "Q": "heat that flows each second",
+        "Qmax": "most heat the wick keeps up with",
+        "flow": "water that evaporates each second",
+        "mmax": "most water the wick brings each second",
+        "h": "water’s heat of evaporation, 2.36 MJ/kg at 60 °C",
+        "dp": "pressure that pushes the water through the wick",
+        "sigma": "water’s surface tension",
+        "r": "radius of the wick’s pores, 36 µm",
+        "rho": "water’s density",
+        "g": "acceleration of free fall, 9.81 m/s²",
+        "L": "length of the pipe",
+        "phi": "tilt, positive with the hot end on top",
+        "kappa": "the wick’s permeability, for the section of its pores",
+        "a": "section of the wick’s pores",
+        "mu": "water’s viscosity",
+        "way": "mean way from the hot to the cool end",
+        "lambda": "thermal conductivity, 390 W/(m·K) for copper",
+        "A": "section of the rod",
+        "dT": "temperature difference along that way"
+      }
+    },
+    "checks": {
+      "cases": {
+        "heatpipe": {
+          "wide_below": {
+            "title": "Thick pipe, chip below: 141.6 W",
+            "setting": "9.5 mm pipe, upright with the hot end below, 88.2 °C.",
+            "reads": "Master’s thesis by C. Gomes, Auburn University 2020, table 6-2: at 141.6 W this pipe began to run dry. The thesis states an uncertainty of 8 %.",
+            "why": "Tests what gravity helps. The model is fitted only to this pipe’s two other positions; here it reckons 147.7 W, 4 % more. Allowed are 8 %."
+          },
+          "thin_level": {
+            "title": "Thin pipe, level: 16.4 W",
+            "setting": "6.35 mm pipe, lying level, 28.1 °C.",
+            "reads": "The same table: lying level, the thin pipe got to 16.4 W.",
+            "why": "Shows where the model is coarsest: 18.5 W, 13 % too much. The limit was read by eye while heating in steps. Allowed are 15 %."
+          },
+          "thin_below": {
+            "title": "Thin pipe, chip below: 38.4 W",
+            "setting": "6.35 mm pipe, upright with the hot end below, 38.3 °C.",
+            "reads": "The same table: with gravity helping, the thin pipe got to 38.4 W.",
+            "why": "Tests the model on a pipe to which nothing is fitted: 38.2 W. Allowed are the measurement’s 8 %."
+          },
+          "thin_above": {
+            "title": "Thin pipe, chip on top: 5.6 W",
+            "setting": "6.35 mm pipe, upright with the hot end on top, 26.4 °C.",
+            "reads": "The same table: against gravity the thin pipe was finished at 5.6 W already.",
+            "why": "Tests how much of the suction is left when the water has to climb the whole length: 5.4 W. Allowed are 8 %."
+          },
+          "rod": {
+            "title": "The copper rod would need 334 K",
+            "setting": "40 W, 9.5 mm thick, level, 60 °C.",
+            "reads": "Wikipedia, “Thermal conduction”: the heat through a rod is conductivity times section times temperature difference, divided by the length.",
+            "why": "Tests the comparison the page lives on.",
+            "step": "The way is the middle part and half of each end, 23.2 cm. The rod’s section is 71.3 mm². 40 W times 0.232 m, divided by 390 W/(m·K) and the section, is 334 K."
+          },
+          "flow": {
+            "title": "17 milligrams of water a second",
+            "setting": "40 W, 9.5 mm pipe, level, 60 °C.",
+            "reads": "Wikipedia, “Latent heat”: the heat is the mass times the substance’s latent heat. And the thesis, table 3-1: 2359 kJ/kg for water at 60 °C.",
+            "why": "Tests how little water is enough to carry a chip’s heat.",
+            "step": "40 W are 40 joules a second. Divided by 2359 joules a gram that is 0.017 grams."
+          }
+        }
+      },
+      "symbols": {
+        "heatpipe_Q": "heat that flows each second",
+        "heatpipe_Qmax": "most heat the wick keeps up with",
+        "heatpipe_flow": "water that evaporates each second",
+        "heatpipe_h": "water’s heat of evaporation, 2.36 MJ/kg at 60 °C",
+        "heatpipe_sigma": "water’s surface tension",
+        "heatpipe_r": "radius of the wick’s pores, 36 µm",
+        "heatpipe_rho": "water’s density",
+        "heatpipe_g": "acceleration of free fall, 9.81 m/s²",
+        "heatpipe_L": "length of the pipe",
+        "heatpipe_phi": "tilt, positive with the hot end on top",
+        "heatpipe_kappa": "the wick’s permeability, for the section of its pores",
+        "heatpipe_a": "section of the wick’s pores",
+        "heatpipe_mu": "water’s viscosity",
+        "heatpipe_way": "mean way from the hot to the cool end",
+        "heatpipe_lambda": "thermal conductivity, 390 W/(m·K) for copper",
+        "heatpipe_A": "section of the rod",
+        "heatpipe_dT": "temperature difference between the ends"
+      }
+    }
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "experiments": {
+    "inductionhob": {
+      "at": {
+        "hob": "Sous une plaque de verre se trouve une bobine plate en fil de cuivre. Rien ne rougeoie ici, et aucune flamme ne brûle. Avec une poêle en acier au-dessus, l’eau bout au bout de quelques minutes. Dans le verre lui-même, il ne naît pas de chaleur ; c’est surtout la poêle chaude posée dessus qui le chauffe.",
+        "play": "Remplacez la poêle par une en aluminium, soulevez-la, ou rendez son fond aussi mince que du papier d’aluminium. Quand l’eau chauffe-t-elle encore ?"
+      },
+      "view_scene": "La plaque en coupe : la bobine sous le verre, son champ et la poêle remplie d’eau au-dessus",
+      "view_chart": "L’intensité du courant dans le fond de la poêle, de la face inférieure vers le haut",
+      "view_trick": "La résistance qu’un fond en acier ou en aluminium ajoute à la bobine, selon son épaisseur",
+      "scene": {
+        "pan": "Poêle : {{w}} W",
+        "coil": "Bobine : {{w}} W",
+        "glass": "Verre : 0 W",
+        "time": "après {{min}} min"
+      },
+      "chart": {
+        "up": "Courant dans le fond, comparé à la face inférieure",
+        "along": "Hauteur dans le fond en mm, depuis le bas",
+        "skin": "profondeur de peau {{mm}} mm",
+        "beyond": "profondeur de peau {{mm}} mm : le fond est plus mince",
+        "caption": "À gauche, la face inférieure ; à droite, le côté de l’eau. En tirets : jusqu’ici, dans un fond épais, le courant est tombé à un peu plus d’un tiers."
+      },
+      "trick": {
+        "up": "Résistance ajoutée par le fond, en Ω",
+        "along": "Épaisseur du fond en mm",
+        "steel": "acier",
+        "aluminium": "aluminium",
+        "foil": "papier d’aluminium, {{mm}} mm",
+        "coil": "la bobine elle-même : {{ohm}} Ω",
+        "caption": "Plus la courbe est haute, plus il naît de chaleur dans la poêle pour un même courant. Les points : un fond de 3 mm dans chaque métal, et le papier d’aluminium. Chaque repère vers la droite signifie dix fois plus épais."
+      },
+      "play": {
+        "title": "Essayer les poêles",
+        "hint": "Un litre d’eau à 20 °C, trente fois plus vite qu’en réalité. Chaque changement repart avec de l’eau fraîche.",
+        "caption": "Plus la couleur est forte, plus il naît de chaleur à cet endroit. Les anneaux sont le champ magnétique ; il change de sens plusieurs milliers de fois par seconde. Le fond n’est pas dessiné à l’échelle.",
+        "metal": "Fond de la poêle en",
+        "metals": {
+          "steel": "Acier",
+          "magnetic": "Inox magnétique",
+          "stainless": "Inox non magnétique",
+          "aluminium": "Aluminium",
+          "copper": "Cuivre"
+        },
+        "foil": "Fond en papier d’aluminium",
+        "thickness": "Épaisseur du fond",
+        "thickness_hint": "Les repères : le papier d’aluminium, 0,016 mm, et le fond du départ, 3 mm.",
+        "gap": "Distance à la bobine",
+        "gap_hint": "À 5 mm, la poêle est posée sur le verre. Au-delà, vous la soulevez.",
+        "asked": "Puissance demandée",
+        "asked_hint": "C’est la chaleur qui doit naître dans la poêle. La plaque règle pour cela son courant, 30 A au plus.",
+        "khz": "Fréquence",
+        "khz_hint": "Combien de milliers de fois par seconde le courant va et vient dans la bobine. L’usage est d’environ 25 à 50 kHz.",
+        "pan_tile": "Chaleur dans la poêle",
+        "coil_tile": "Chaleur dans la bobine",
+        "share_tile": "Part de la poêle",
+        "amps_tile": "Courant dans la bobine",
+        "skin_tile": "Profondeur de peau",
+        "sheet_tile": "Résistance d’un carré",
+        "ohm_tile": "Apport à la bobine",
+        "boil_tile": "Temps jusqu’à ébullition",
+        "boil_note": "1 litre, sans pertes vers l’air",
+        "most": "le maximum de la plaque",
+        "status": {
+          "reached": "Avec {{amps}} A dans la bobine, la poêle reçoit les {{pan}} W demandés. La bobine elle-même chauffe avec {{coil}} W.",
+          "limited": "La plaque donne ses {{amps}} A au complet, et pourtant la poêle ne reçoit que {{pan}} W. Dans la bobine, ce sont {{coil}} W.",
+          "losing": "La plaque donne ses {{amps}} A au complet, mais la bobine se chauffe elle-même avec {{coil}} W, plus que la poêle avec {{pan}} W. Une vraie plaque le détecte et s’arrête.",
+          "boils": "L’eau bout."
+        }
+      },
+      "model": {
+        "intro": "Dans la bobine passe un courant qui va et vient environ 24 000 fois par seconde. Le champ magnétique change avec lui. Un champ qui change fait tourner en rond des courants dans tout métal, les courants de Foucault. Ils chauffent le métal qu’ils traversent. Le verre ne conduit pas le courant, il n’y naît donc pas de chaleur.",
+        "second_coil": "Le fond de la poêle agit comme une seconde bobine d’une seule spire. Deux bobines sans fil entre elles, c’est aussi :",
+        "skin": "Un courant qui change ne remplit pas tout le métal, il se presse du côté de la bobine. La profondeur de peau δ dit à peu près l’épaisseur de cette couche : là, le courant est tombé à un peu plus d’un tiers. Un métal magnétique amincit la couche, un bon conducteur aussi, et une fréquence plus élevée également.",
+        "skin_numbers": "À 24 kHz, c’est 0,11 mm dans l’acier d’ici et 0,55 mm dans l’aluminium, cinq fois plus. L’acier est magnétique, l’aluminium ne l’est pas.",
+        "sheet": "Le courant passe moins bien dans une couche mince que dans une épaisse. Cela se mesure sur un carré du fond ; sa taille ne compte pas. Dans un fond épais, c’est la profondeur de peau qui compte ; dans un fond très mince, l’épaisseur du fond lui-même.",
+        "sheet_numbers": "L’acier a 2,09 mΩ, un fond épais en aluminium 0,052 mΩ, un quarantième. L’aluminium conduit environ huit fois mieux que cet acier, et le courant a cinq fois plus de place.",
+        "heat": "La bobine ressent la poêle comme une résistance supplémentaire. Multipliée par le carré du courant, elle donne la chaleur dans la poêle. Le même courant chauffe aussi le fil de cuivre de la bobine. Plus l’apport de la poêle est grand à côté de celui du fil, plus la chaleur finit dans la poêle.",
+        "heat_numbers": "L’acier apporte 2,28 Ω, l’aluminium 0,118 Ω, et le fil de la bobine a 0,144 Ω. Avec l’acier, 28,1 A suffisent donc pour 1800 W, et 94 pour cent de la chaleur naît dans la poêle. Avec l’aluminium, même 30 A ne donnent que 106 W, et la bobine en reçoit davantage, 129 W.",
+        "others": "Les courants de Foucault ne font pas que chauffer, ils freinent aussi :",
+        "kitchen": "Est-ce plus économe qu’une plaque ordinaire ? Dans des mesures d’un institut américain de 2014, avec deux appareils à induction, 75 à 78 pour cent de l’énergie arrivaient dans l’eau. Avec une résistance en spirale à nu, c’était 83 pour cent sous une grande casserole et 42 sous une petite. Le gaz atteignait 35 et 30 pour cent, mais mesuré dans un air plus frais."
+      },
+      "computed": {
+        "system": "La page calcule à partir du champ magnétique la résistance que la poêle ajoute à la bobine. Elle règle ensuite le courant pour obtenir la puissance demandée, mais jamais au-delà de 30 A. Avec cette puissance, l’eau se réchauffe image par image.",
+        "integral": "La formule est d’Acero et d’autres (2020). Elle décompose le champ de la bobine en ondes de toutes les largeurs. Les ondes étroites s’éteignent vite au-dessus de la bobine, une petite distance aide donc. S réunit les 25 spires, φ dit ce que le fond fait de chaque onde. La page calcule la somme en 200 pas.",
+        "layer": "C’est ainsi qu’un fond d’épaisseur d répond à une onde. φ₁ vaut pour un fond aussi épais qu’on veut, la fraction qui suit pour ce qui ressort par la face supérieure.",
+        "between": "Entre épais et mince, cette formule vaut pour la résistance d’un carré et pour la courbe du courant. Elle est établie ici, pour un champ qui ne vient que d’en bas.",
+        "chosen": "La bobine est celle du calcul d’Acero : 25 spires entre 25 et 75 mm de rayon, 5 mm sous la poêle. Choisis pour cette page : la limite de 30 A, le litre d’eau et les 1800 W. Les valeurs des métaux sont dans un tableau de Wikipédia ; celle du cuivre y est fausse d’un facteur dix.",
+        "left_out": "Il manque le noyau magnétique sous la bobine, qui renforce son champ, et la chaleur due à l’aimantation sans cesse renversée de l’acier ; selon Wikipédia, c’est moins d’un dixième. Le vrai acier s’aimante plus difficilement dans des champs forts, ici il reste toujours le même. À haute fréquence, les fils de la bobine chauffent en plus ; cela manque aussi, comme les pertes de l’électronique et de l’eau vers l’air."
+      },
+      "sweet": {
+        "trick": "Pourquoi l’aluminium chauffe-t-il à peine ? Parce qu’il n’est pas magnétique, dit-on souvent. Ce n’est que la moitié de la réponse. Il conduit tout simplement trop bien : le courant trouve tant de place qu’il ne rencontre presque pas de résistance. Pour un même courant dans la bobine, la poêle en acier reçoit 19 fois plus de chaleur.",
+        "foil": "Si l’on retire au courant sa place, l’aluminium chauffe aussi. Dans ce modèle, un fond en papier d’aluminium de 0,016 mm apporte 2,73 Ω, plus que l’acier. Encore plus mince n’est pas toujours mieux : au-dessous de 0,009 mm, il passe trop peu de courant. Ce n’est pas une expérience à faire chez soi : les fabricants interdisent le papier d’aluminium sur la plaque, il peut fondre.",
+        "steel": "L’acier se fait lui-même sa couche mince, parce qu’il est magnétique. C’est pourquoi son fond peut être épais. Une fréquence plus élevée aide aussi l’aluminium : à 100 kHz, il reçoit dans ce modèle 219 W au lieu de 106. Il existe des plaques qui chauffent ainsi même l’aluminium et le cuivre."
+      },
+      "symbols": {
+        "delta": "profondeur de peau : jusque-là, le courant tombe à un peu plus d’un tiers",
+        "rho": "résistivité du métal : à quel point il conduit mal",
+        "mur": "combien de fois plus fort devient le champ magnétique dans le métal que dans le vide : 200 dans l’acier, 1 dans l’aluminium",
+        "mu0": "constante magnétique, 4π · 10⁻⁷",
+        "omega": "pulsation : 2π fois la fréquence",
+        "f": "fréquence du courant dans la bobine",
+        "Rs": "résistance d’un carré du fond, d’un bord à l’autre",
+        "d": "épaisseur du fond",
+        "P": "chaleur qui naît dans la poêle à chaque seconde",
+        "I": "courant dans la bobine (valeur efficace)",
+        "Rpan": "résistance que la poêle ajoute à la bobine",
+        "Rcoil": "résistance du fil de cuivre de la bobine",
+        "eta": "part de la chaleur qui naît dans la poêle",
+        "z": "distance de la bobine au fond de la poêle",
+        "ai": "rayon de la i-ième spire",
+        "beta": "à quel point sont serrées les ondes en lesquelles le champ est décomposé",
+        "J1": "fonction de Bessel : le motif d’ondes d’un anneau",
+        "phi": "réponse du fond à une onde",
+        "j": "l’unité imaginaire : décale une oscillation d’un quart de sa période",
+        "phi1": "réponse d’un fond aussi épais qu’on veut",
+        "kappa": "la vitesse à laquelle une onde s’éteint dans le métal",
+        "gamma": "la vitesse à laquelle le champ s’éteint et se décale dans le métal",
+        "x": "hauteur dans le fond, depuis la face inférieure",
+        "J": "densité de courant : courant par mètre carré de section"
+      }
+    },
+    "checks": {
+      "cases": {
+        "inductionhob": {
+          "skin": {
+            "title": "Jusqu’où le courant pénètre dans l’aluminium",
+            "setting": "Fond en aluminium, 24 kHz.",
+            "reads": "Le tableau de Wikipédia, d’après Moreland (1973) : 0,022 pouce, soit 0,559 mm.",
+            "why": "Vérifie la formule de la profondeur de peau : 0,548 mm. Le tableau arrondit au millième de pouce ; cet écart est admis."
+          },
+          "square": {
+            "title": "Un carré d’inox magnétique",
+            "setting": "Fond en inox magnétique de 3 mm, 24 kHz.",
+            "reads": "Le même tableau : 3,5 mΩ pour l’inox 432.",
+            "why": "Vérifie la résistance d’un fond épais : 3,43 mΩ. Le tableau arrondit ; trois pour cent sont admis."
+          },
+          "foil": {
+            "title": "Un fond en papier d’aluminium",
+            "setting": "Fond en aluminium de 0,016 mm, 24 kHz.",
+            "reads": "Wikipédia : si le métal est plus mince que la profondeur de peau, c’est son épaisseur qui compte. Le papier d’aluminium a en général 0,016 mm.",
+            "why": "Vérifie le fond mince : 1,78 mΩ, 34 fois plus qu’à 3 mm."
+          },
+          "coil": {
+            "title": "Combien la bobine chauffe",
+            "setting": "Poêle en aluminium ; la plaque donne ses 30 A au complet.",
+            "reads": "Acero et d’autres (2020) : la résistance d’une bobine de 25 spires à 30 brins fins.",
+            "why": "Vérifie la chaleur que la plaque elle-même perd : 129,3 W."
+          },
+          "pan": {
+            "title": "Ce qu’apporte la poêle en acier",
+            "setting": "Fond en acier de 3 mm, à 5 mm de la bobine, 24 kHz.",
+            "reads": "Acero et d’autres (2020), équations 2 à 5.",
+            "why": "Calcule l’intégrale une seconde fois, en d’autres points et avec d’autres pas : 2,277 Ω."
+          },
+          "boil": {
+            "title": "Un litre jusqu’à ébullition",
+            "setting": "Poêle en acier, 1800 W, un litre d’eau à 20 °C.",
+            "reads": "Wikipédia : un kilogramme d’eau demande environ 4184 J pour un degré.",
+            "why": "Vérifie le temps jusqu’à ébullition, sans pertes vers l’air : 186 s.",
+            "step": "Pour 80 degrés, un litre demande 334 720 J. À 1800 J par seconde, cela dure 186 s."
+          }
+        }
+      },
+      "symbols": {
+        "inductionhob_delta": "profondeur de peau : jusque-là, le courant tombe à un peu plus d’un tiers",
+        "inductionhob_rho": "résistivité du métal : à quel point il conduit mal",
+        "inductionhob_omega": "pulsation : 2π fois la fréquence",
+        "inductionhob_mu0": "constante magnétique, 4π · 10⁻⁷",
+        "inductionhob_mur": "combien de fois plus fort devient le champ magnétique dans le métal que dans le vide : 200 dans l’acier, 1 dans l’aluminium",
+        "inductionhob_Rs": "résistance d’un carré du fond, d’un bord à l’autre",
+        "inductionhob_d": "épaisseur du fond",
+        "inductionhob_I": "courant dans la bobine (valeur efficace)",
+        "inductionhob_Rpan": "résistance que la poêle ajoute à la bobine",
+        "inductionhob_phi": "réponse du fond à une onde",
+        "inductionhob_z": "distance de la bobine au fond de la poêle",
+        "inductionhob_ai": "rayon de la i-ième spire",
+        "inductionhob_J1": "fonction de Bessel : le motif d’ondes d’un anneau",
+        "inductionhob_beta": "à quel point sont serrées les ondes en lesquelles le champ est décomposé",
+        "inductionhob_P": "chaleur qui naît dans la poêle à chaque seconde",
+        "inductionhob_Pcoil": "chaleur qui naît dans la bobine à chaque seconde",
+        "inductionhob_n": "nombre de spires : 25",
+        "inductionhob_l": "longueur moyenne d’une spire",
+        "inductionhob_ns": "nombre de brins fins dans le câble de la bobine : 30",
+        "inductionhob_sigma": "conductivité du cuivre",
+        "inductionhob_rs": "rayon d’un brin fin : 0,1 mm",
+        "inductionhob_t": "temps jusqu’à ébullition",
+        "inductionhob_m": "masse de l’eau : 1 kg",
+        "inductionhob_c": "chaleur qui réchauffe un kilogramme d’eau d’un degré",
+        "inductionhob_dT": "échauffement, de 20 à 100 °C"
+      }
+    }
+  }
+}

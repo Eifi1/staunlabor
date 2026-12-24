@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "thermos": {
+      "at": {
+        "flask": "A glass bottle inside a glass bottle, melted together at the neck. Inside is tea, poured in at 95 °C; at the start the clock stands at six hours after that. Outside is the room.",
+        "gap": "Between the glasses is a gap of 5 mm. You can pump it empty, and you can silver its walls.",
+        "you": "Is one of the two enough? Try them one at a time, then together. Then pour in cold water."
+      },
+      "view_scene": "The flask cut open with the heat’s three ways, beside it the drink’s temperature over a day",
+      "view_trick": "The tea’s temperature after six hours over the pressure of the air in the gap, for bare and for silvered glass",
+      "scene": {
+        "radiation": "Radiation: {{n}} W",
+        "gas": "Air in the gap: {{n}} W",
+        "neck": "Neck and stopper: {{n}} W",
+        "total": "Together: {{n}} W"
+      },
+      "chart": {
+        "axis_t": "Hours after pouring in",
+        "bare": "Air and bare glass",
+        "empty": "only pumped empty",
+        "silver": "only silvered",
+        "both": "pumped empty and silvered",
+        "yours": "your flask"
+      },
+      "trick": {
+        "axis_temp": "Tea after 6 hours (°C)",
+        "axis_p": "Air pressure in the gap (Pa), ever emptier to the right",
+        "silver": "silvered",
+        "glass": "bare glass",
+        "caption": "On the left the gap is full of air, at the far right a hundred-millionth of it is left. From one tick to the next, 99 % of what remains goes out."
+      },
+      "play": {
+        "title": "Close three ways",
+        "hint": "Let air into the gap or take the silver away. The curve always shows the whole day from the pouring on, the dot the hour.",
+        "caption": "The arrows show where the heat flows; the wider, the more. The dots in the gap are air, the grey coating is silver. On the right, the same filling in four flasks; the pale level line is the room.",
+        "empty": "Gap pumped empty",
+        "silvered": "Walls silvered",
+        "pour_cold": "Cold water",
+        "pour_hot": "Hot tea",
+        "drink": "Drink as poured in",
+        "drink_hint": "The marks: 4 °C from the fridge and 95 °C, just off the boil.",
+        "room": "Room",
+        "pressure": "Air pressure in the gap",
+        "pressure_hint": "On the right the pressure of the air around us, at the far left a hundred-millionth of it.",
+        "neck": "Neck and stopper",
+        "neck_hint": "How much heat gets past the gap for each degree of difference. The mark, 35 mW/K, suits a good flask from the shop.",
+        "six": "After 6 hours",
+        "day": "After 24 hours",
+        "flow": "Heat flow at the filling",
+        "wall": "Outer wall at the filling",
+        "status": {
+          "same": "Drink and room are equally warm: no heat flows.",
+          "out": {
+            "radiation": "Most heat leaves across the gap as radiation: {{share}} %.",
+            "gas": "Most heat is carried out by the air in the gap: {{share}} %.",
+            "neck": "Most heat leaves past the gap, through neck and stopper: {{share}} %."
+          },
+          "in": {
+            "radiation": "Most heat comes in across the gap as radiation: {{share}} %.",
+            "gas": "Most heat is carried in by the air in the gap: {{share}} %.",
+            "neck": "Most heat comes in past the gap, through neck and stopper: {{share}} %."
+          }
+        }
+      },
+      "model": {
+        "intro": "Heat flows from warm to cold. Out of this flask it has three ways: through the air in the gap, as radiation across the gap, and past the gap through neck and stopper.",
+        "gas": "The air conducts heat from wall to wall. The denominator takes in how thin it is: it only grows large once hardly any air is left. This is an approximation by Lasance.",
+        "gas_numbers": "Fewer molecules carry less heat, but they fly further before they collide. The two cancel. With 99 % of the air gone, the rest still conducts more than 99 % as well. Only when a molecule reaches the other wall without a collision does every missing one count. At a hundred-thousandth of the air, 1 Pa, it flies 6.5 mm on average, further than the gap: then the air conducts 18 % as well.",
+        "convection": "The air can hardly turn over in this gap; it is too narrow for that. We reckon without any flow.",
+        "radiation": "Every wall gives off heat as radiation, even through empty nothing. Two like walls exchange the less, the smaller their emissivity ε.",
+        "radiation_numbers": "Glass radiates nearly as strongly as anything can: ε = 0.91. Polished silver has 0.02. At equal temperatures, silvered walls let 83 times less through.",
+        "camera": "How weakly bare metal radiates can be seen here too:",
+        "neck": "The third way leads past the gap. Here we reckon with a single number G for neck and stopper.",
+        "neck_numbers": "Freshly filled, the fully equipped flask loses 2.9 W. Of that, 2.6 W go through neck and stopper, nine tenths. With G twice as large, the tea is at 69 °C after six hours instead of 80. If nothing at all left that way, it would be 93 °C.",
+        "cold": "The flask does not know whether to keep warm or cold. It only slows heat down, in both directions. Water at 4 °C is at 7 °C after six hours and at 13 °C after a day. By then tea and water have covered nearly the same part of the way to the room’s temperature: 59 and 58 %.",
+        "dewar": "The chemist and physicist James Dewar built such vessels for liquid oxygen. In 1893 he reported: in a high vacuum only a fifth evaporates of what does in air. With silver on the glass, clearly less again.",
+        "mug": "And this is how coffee cools in an open mug:"
+      },
+      "symbols": {
+        "PL": "heat flow through the air in the gap",
+        "A": "area of the inner wall: 0.0500 m²",
+        "k0": "thermal conductivity of dense air: 0.0262",
+        "d": "width of the gap: 5 mm",
+        "T": "temperature of the drink, absolute",
+        "Tw": "temperature of the outer wall, absolute",
+        "C": "constant of the approximation: 7.6 · 10⁻⁵",
+        "TL": "temperature of the air, taken as 300 K",
+        "p": "pressure of the air in the gap",
+        "PS": "heat flow by radiation",
+        "sigma": "Stefan–Boltzmann constant: 5.67 · 10⁻⁸",
+        "eps": "emissivity of both walls: 1 radiates as strongly as possible",
+        "PH": "heat flow through neck and stopper",
+        "G": "what neck and stopper let through: 0.035",
+        "Ta": "temperature of the room, absolute",
+        "m": "mass of the drink: 0.9 kg",
+        "c": "heat capacity of water: 4184",
+        "t": "time since the filling",
+        "h": "passage from the outer wall to the room’s air: 10, assumed"
+      },
+      "computed": {
+        "wall": "What crosses the gap, the outer wall has to pass on to the room. It gets just warm enough for the two to be equal. Without vacuum and silver that is 63 °C at the start, with both 21 °C.",
+        "cooling": "All three flows together cool the drink, or warm it up. We work this out in steps of five minutes by Runge and Kutta’s method.",
+        "fitted": "The number G for neck and stopper is not computed but fitted. The maker Thermos promises for a steel bottle of 0.9 l: water at 95 °C is still at 80 °C or more after six hours in a room of 20 °C. With 35 mW/K our flask just gets there. So this number holds everything else that bottle loses. For water at 4 °C they promise 9 °C at most; with the same number we get 7 °C.",
+        "left_out": "Left out are the thickness and the heat of the walls, the curve of the gap, layers in the drink, opening and pouring, and the steam. Tea is reckoned as water."
+      },
+      "sweet": {
+        "answer": "In this model, with a gap of 5 mm, a vacuum alone lifts the tea after six hours from 33 to 40 °C, silver alone to 43 °C. Both together: 80 °C, and still 51 °C after a day. Which helps more alone depends on the gap: at 3 mm silver alone would reach only 36 °C, a vacuum alone would stay at 40 °C. The ways lie side by side. Close only one, and the heat goes through the other, more of it than before. Only when both are shut is there hardly anything left but the neck.",
+        "pump": "And half empty will not do. Pump 99 % of the air out of the silvered flask, and it stays at 43 °C. The gap has to be so empty that the molecules hardly meet each other any more, only the walls. At a hundred-thousandth of the air it is 67 °C, at a millionth 78 °C."
+      }
+    },
+    "checks": {
+      "cases": {
+        "thermos": {
+          "silver": {
+            "title": "Between silvered walls: 0.31 W",
+            "setting": "95 °C in a room of 20 °C, the gap pumped empty and silvered: the page’s start.",
+            "reads": "Two large walls facing each other exchange radiation. The smaller ε, the less.",
+            "why": "Checks the silver. By hand 0.313 W at the filling, with the outer wall’s 20.6 °C as the page works it out."
+          },
+          "glass": {
+            "title": "Between bare glass walls: 16.6 W",
+            "setting": "Pumped empty but without silver; otherwise as at the start.",
+            "reads": "The same formula with the emissivity of glass, 0.91.",
+            "why": "Checks that a vacuum alone does not stop the radiation. By hand 16.6 W at the filling, with the outer wall’s 53.2 °C as the page works it out."
+          },
+          "thin": {
+            "title": "Thin air still conducts 31 %",
+            "setting": "2 Pa of air in the silvered gap.",
+            "reads": "Only pressure times width of the gap matters. The list gives 0.00800 instead of 0.0260 W/(m·K) for 1 mm at 10.1 Pa; that is the same as 5 mm at 2.03 Pa.",
+            "why": "The list was worked out with the same approximation: this checks that the page applies it correctly, not the air itself. By hand: 0.00800/0.0260 = 30.8 %."
+          },
+          "promise": {
+            "title": "Still 80 °C after six hours",
+            "setting": "95 °C in a room of 20 °C, the gap pumped empty and silvered: the page’s start.",
+            "reads": "The maker promises at least 80 °C for a steel bottle of 0.9 l.",
+            "why": "No independent test: the value for neck and stopper was chosen so that this comes out. Rounded to 35 mW/K it is 79.9 °C."
+          },
+          "cold": {
+            "title": "Cold water: 7 °C after six hours",
+            "setting": "Water at 4 °C, otherwise as at the start.",
+            "reads": "Newton’s law of cooling, here for warming up. The maker promises 9 °C at most.",
+            "why": "Checks the other direction with the same number for neck and stopper. By hand 7.1 °C.",
+            "step": "No source gives this value. For small differences radiation too grows with the difference: 4·σ·T³ per degree. So a single rate K will do."
+          },
+          "day": {
+            "title": "Still 51 °C after a day",
+            "setting": "95 °C in a room of 20 °C, the gap pumped empty and silvered: the page’s start.",
+            "reads": "The same way with a single rate, over 24 hours.",
+            "why": "Checks the whole day in steps of five minutes. By hand 50.9 °C, on the page 50.8 °C.",
+            "step": "T̄ is the middle between the room and the tea about half way through, 68 °C. Radiation matters so little here that this hardly counts."
+          }
+        }
+      },
+      "symbols": {
+        "thermos_PS": "heat flow by radiation",
+        "thermos_A": "area of the inner wall: 0.0500 m²",
+        "thermos_sigma": "Stefan–Boltzmann constant: 5.67 · 10⁻⁸",
+        "thermos_T": "temperature of the drink, absolute",
+        "thermos_Tw": "temperature of the outer wall, absolute",
+        "thermos_eps": "emissivity of both walls: 1 radiates as strongly as possible",
+        "thermos_k0": "thermal conductivity of dense air: 0.0262",
+        "thermos_C": "constant of the approximation: 7.6 · 10⁻⁵",
+        "thermos_TL": "temperature of the air, taken as 300 K",
+        "thermos_p": "pressure of the air in the gap",
+        "thermos_d": "width of the gap: 5 mm",
+        "thermos_m": "mass of the drink: 0.9 kg",
+        "thermos_c": "heat capacity of water: 4184",
+        "thermos_t": "time since the filling",
+        "thermos_PL": "heat flow through the air in the gap",
+        "thermos_PH": "heat flow through neck and stopper",
+        "thermos_Ta": "temperature of the room, absolute",
+        "thermos_G": "what neck and stopper let through: 0.035",
+        "thermos_k": "thermal conductivity of the thin air",
+        "thermos_T0": "temperature at the filling, absolute",
+        "thermos_K": "what all the ways together let through",
+        "thermos_Tm": "mean temperature of drink and room, absolute"
+      }
+    }
+  }
+}

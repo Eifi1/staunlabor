@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "eggcatch": {
+      "at": {
+        "egg": "A raw egg that flies into a wall breaks. If two helpers hold a sheet loosely in its way, it stays whole, even though it arrives just as fast.",
+        "page": "Here you choose what stops the egg: a wall, a sheet or two hands that move back with it. You set how fast it flies and how far the sheet or the hands give."
+      },
+      "view_scene": "An egg flies from the left into a wall, a sheet or two hands; a bar shows the force on the shell, a line the way it takes to stop",
+      "view_chart": "The highest force on the egg over the way it has to stop: the longer the way, the smaller the force",
+      "view_trick": "The force over time for three catches: high and short, or low and long, the areas are equal",
+      "scene": {
+        "force": "force {{n}} N",
+        "limit": "breaks at {{n}} N",
+        "way": "way: {{n}} cm"
+      },
+      "chart": {
+        "axis": "highest force in N",
+        "foot": "way to stop in cm",
+        "limit": "here the egg breaks: {{n}} N",
+        "caption": "The highest force in this throw, depending on how far the sheet or the hands give. The dot shows your catch. An arrow at the top edge means that the force lies beyond the chart."
+      },
+      "trick": {
+        "axis": "force in N",
+        "foot": "time since the first touch in milliseconds",
+        "short": "sheet, {{cm}} cm: {{n}} N",
+        "sheet": "sheet, {{cm}} cm: {{n}} N",
+        "hands": "hands, {{cm}} cm: {{n}} N",
+        "caption": "The same throw, stopped three times. The three areas are equal: they are the egg's momentum. For the wall the area would be only 0.8 ms wide and 1119 N high."
+      },
+      "play": {
+        "title": "Catch the egg",
+        "hint": "First throw at the wall, then into the sheet. How short can the way become before the egg breaks there too?",
+        "caption": "Seen from the side. The flight always takes one second on the screen, and the stop runs at the same pace. The way is to scale, the egg is drawn larger.",
+        "enough": "Shortest way",
+        "catcher": "What stops the egg",
+        "wall": "Wall",
+        "sheet": "Sheet",
+        "hands": "Hands",
+        "give": "Way to stop",
+        "give_hint": "This far the sheet or the hands give in this throw.",
+        "give_wall": "The wall does not give.",
+        "speed": "Speed of the egg",
+        "speed_hint": "This fast it arrives. 10 m/s is 36 km/h, as after a fall of 5.1 m.",
+        "mass": "Mass of the egg",
+        "mass_hint": "In the experiment the eggs weighed 59 g on average.",
+        "break": "Force that breaks the egg",
+        "break_hint": "In the experiment it was 45.2 N on average, sometimes more, sometimes less.",
+        "force": "Highest force to stop it whole",
+        "stop": "Time to stop it whole",
+        "decel": "Highest deceleration",
+        "least_sheet": "Shortest way in the sheet",
+        "least_hands": "Shortest way with the hands",
+        "most": "Highest speed this catch bears",
+        "momentum": "Momentum of the egg",
+        "energy": "Energy of the egg",
+        "shell": "Energy the shell can take up",
+        "drop": "Fall on to a hard floor that just breaks it",
+        "status": {
+          "flies": "The egg flies at {{v}} m/s, that is {{kmh}} km/h.",
+          "slows": "The egg is being stopped.",
+          "whole": "Whole! The force rose to {{force}} N at most. This egg bears up to {{limit}} N.",
+          "broken": "Broken. This egg bears up to {{limit}} N. Stopping it whole would have taken {{force}} N."
+        }
+      },
+      "sweet": {
+        "answer": "How does one catch a raw egg? By giving it way. Wall or sheet, both have to take the same energy from the egg. Over twice the way, half the force will do. At 10 m/s the egg needs 13 cm in this model's sheet for the force to stay below 45.2 N. The wall gives it only what the egg itself can be flattened by, a fraction of a millimetre.",
+        "hands": "Best of all, the hands move back with the egg and brake equally hard from start to finish. A sheet pulls weakly at first and hardest at the end, so it needs twice the way. For the hands 6.5 cm is enough. Anyone who bends the knees on landing from a jump uses the same thing: less force over more way.",
+        "record": "The Guinness book once listed a toss from 1978: 98.51 m to a catcher, and it succeeded. Reckoned without air, it arrived at 31 m/s or more, that is 112 km/h. If he caught it with his hands, by this model they had to go along for 63 cm. The air slows the egg on its way, so it may also have been less."
+      },
+      "model": {
+        "intro": "A flying egg carries kinetic energy. To stop it, something has to take up that energy: a force, along a way.",
+        "energy": "On the left the egg's energy, on the right what the sheet or the hands take up. In the sheet the force grows evenly to its highest value F, on average only half of it acts, hence n = 1. If the hands brake equally hard all the time, n = 2. At 10 m/s and 40 cm that is 14.7 N in the sheet and 7.4 N in the hands.",
+        "speed": "Speed counts by its square: twice as fast needs four times the way. At 20 m/s it is 52 cm in the sheet.",
+        "momentum": "The same, seen from the side of time. Every catch takes the same momentum from the egg, here 0.59 N s. If it lasts longer, the force is smaller: 63 ms in the sheet, 80 ms in the hands, 0.8 ms at the wall.",
+        "shell_intro": "How much does an egg bear? Researchers at MIT pressed thirty eggs lying on their side between two plates (published 2025). They broke at 45.2 N, with a spread of 5.5 N, and were 0.213 mm flatter by then.",
+        "shell": "This much energy the shell takes up before it breaks: 4.8 mJ. The throw at 10 m/s brings 2.95 J, a good 600 times as much. At the wall 1119 N would be needed, 25 times what the egg bears. On a hard floor it breaks in this model after a fall of only 8.3 mm. The researchers found 8.9 mm in their simulation. Real eggs vary: of twenty at each height that they dropped lying on their side, one broke from 8 mm and nine from 10 mm.",
+        "spread": "Eggs differ in strength. One that bears 5.5 N more manages with 12 cm in the sheet, one that bears 5.5 N less needs 15 cm.",
+        "brakes": "That twice the speed needs four times the way holds on the road as well:",
+        "bungee": "A person, stopped by a long rubber rope:"
+      },
+      "computed": {
+        "system": "The egg gives too, like a very stiff spring. This spring and whatever stops the egg share the energy.",
+        "force": "The highest force on the shell. If s = 0, only the egg's own spring is left, and that is the wall. With a few centimetres of way it hardly matters any more.",
+        "motion": "The motion during the stop. At the wall and in the sheet it is a quarter of a sine oscillation. With the hands the egg is first flattened until it presses on them with F, then it slows down evenly. The page computes this with ready formulas, without time steps.",
+        "assumed": "Assumed are the 40 cm of way at the start, the evenly growing force of the sheet and the unchanging force of the hands. The researchers pressed on the egg with flat plates. A cloth and a hand nestle against it and spread the force over more of the shell, which this model does not count.",
+        "left_out": "Left out are the egg's weight, 0.6 N, and the mass of the sheet and the hands, which the egg first has to set moving. Real hands must therefore already be moving back when the egg arrives. What happens after the stop is missing too: a sheet that acts entirely like a spring would throw the egg back."
+      },
+      "symbols": {
+        "m": "mass of the egg",
+        "v": "speed at which it arrives",
+        "F": "highest force on the egg",
+        "s": "way the sheet or the hands give",
+        "n": "1 for the sheet, 2 for the hands",
+        "Ft": "force on the egg at time t",
+        "t": "time since the first touch",
+        "T": "how long the stop lasts",
+        "E": "energy the shell takes up before it breaks",
+        "FB": "force that breaks the egg",
+        "k": "stiffness of the egg, 212 N/mm",
+        "D": "how much flatter the egg is when it breaks",
+        "x": "way of the egg since the first touch",
+        "Fx": "force after the way x"
+      }
+    },
+    "checks": {
+      "cases": {
+        "eggcatch": {
+          "drop": {
+            "title": "Fall on to a hard floor: 8.9 mm",
+            "setting": "Egg of the start against the wall, 0.4 m/s.",
+            "reads": "From this height the egg breaks when it falls on to a hard floor: its energy E divided by its weight.",
+            "why": "Tests the egg itself against the simulation by the researchers who also measured the force. The model gives 8.3 mm, as it takes the whole egg as one single spring. Real eggs vary: from 9 mm most of them held."
+          },
+          "shell": {
+            "title": "What the shell takes up: 4.8 mJ",
+            "setting": "Egg of the start.",
+            "reads": "The area under the straight line of force and flattening.",
+            "why": "Everything hangs on this small number: the rest of the energy has to be taken up by what stops the egg."
+          },
+          "shock": {
+            "title": "Fall of 1 m, stopped over 10 cm: 10 g",
+            "setting": "Hands, 4.43 m/s as after a fall of 1 m, 10 cm of way.",
+            "reads": "Height of the fall over the way to stop gives the deceleration in g.",
+            "why": "A rule of thumb without mass or speed. It holds for even braking, that is for the hands."
+          },
+          "impulse": {
+            "title": "The hands' catch lasts 80 ms",
+            "setting": "Hands, 10 m/s, 40 cm of way.",
+            "reads": "Momentum over force gives the time.",
+            "why": "Tests the time against the force: together they have to make up the momentum.",
+            "step": "An unchanging force needs the time t = m v/F for the momentum m v. From the energy F = m v²/(2 s), so t = 2 s/v = 2 · 0.4 m/(10 m/s) = 80 ms."
+          },
+          "sheet": {
+            "title": "In the sheet: 14.75 N",
+            "setting": "Sheet, 10 m/s, 40 cm of way.",
+            "reads": "Mass times the square of the speed, over the way.",
+            "why": "This is the force the page is about. That the egg itself gives a little hardly changes it.",
+            "step": "If the force grows evenly with the way, the sheet takes up F s/2. That is the energy ½ m v². So F = m v²/s = 0.059 kg · 100 m²/s² / 0.4 m = 14.75 N."
+          },
+          "record": {
+            "title": "The toss of 98.51 m: 63 cm",
+            "setting": "Hands, 31.1 m/s, 64 cm of way.",
+            "reads": "This far at least the hands have to move back.",
+            "why": "A catch that succeeded must be possible in the model too. 63 cm can be done with outstretched arms.",
+            "step": "Without air a throw goes farthest at 45°, d = v²/g. So the energy is ½ m v² = ½ m g d = 28.5 J. Of this the shell takes up 4.8 mJ. The hands take up the rest with 45.2 N: 28.5 J / 45.2 N = 63 cm."
+          }
+        }
+      },
+      "symbols": {
+        "eggcatch_h": "height of the fall",
+        "eggcatch_FB": "force that breaks the egg",
+        "eggcatch_k": "stiffness of the egg",
+        "eggcatch_m": "mass of the egg",
+        "eggcatch_g": "acceleration of free fall",
+        "eggcatch_E": "energy the shell takes up",
+        "eggcatch_D": "flattening at which the egg breaks",
+        "eggcatch_a": "deceleration",
+        "eggcatch_s": "way to stop",
+        "eggcatch_t": "how long the stop lasts",
+        "eggcatch_v": "speed at which the egg arrives",
+        "eggcatch_F": "highest force on the egg",
+        "eggcatch_d": "length of the throw"
+      }
+    }
+  }
+}

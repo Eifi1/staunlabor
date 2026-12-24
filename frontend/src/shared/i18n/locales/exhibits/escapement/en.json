@@ -1,0 +1,203 @@
+{
+  "experiments": {
+    "escapement": {
+      "at": {
+        "movement": "A longcase clock's movement, open from the front: the seconds pendulum, just under a metre long; above it the anchor with its two pallets over the escape wheel of 30 teeth, whose arbor carries the second hand. Beside it a weight of 12 lb hangs on its cord.",
+        "push": "Started by hand, the pendulum swings. At every swing the anchor lets the wheel on by half a tooth, and the tooth gives the pendulum a small push as it goes. Without the weight the swing dies away; with it the clock runs for eight days.",
+        "question": "The push comes from the weight, yet it must not change the beat. Where in the swing does it have to come?"
+      },
+      "view_scene": "The movement from the front: pendulum, anchor, escape wheel with the second hand, and the weight",
+      "view_chart": "The pendulum's swing over time",
+      "view_phase": "The swing as a point on a circle, and three pushes",
+      "view_places": "What the escapement does to the rate, against where the push comes",
+      "scene": {
+        "unhooked": "unhooked",
+        "beats": "beats: {{n}}"
+      },
+      "chart": {
+        "axis_h": "hours",
+        "axis_min": "minutes",
+        "axis_swing": "swing (°)"
+      },
+      "trick": {
+        "before": "before: earlier",
+        "middle": "middle: only wider",
+        "after": "after: later",
+        "round": "runs clockwise",
+        "anchor": "anchor",
+        "axis_place": "where the push comes (°, − before the middle)",
+        "axis_rate": "s a day",
+        "caption": "Left, the swing as a point running round a circle: across, the angle; up, the speed. A push raises the speed alone. At the middle it points straight outwards: the circle grows, the point stays where it was. Before the middle it lands further on, after it further back. Right, what the escapement makes of a day, by where the push comes, for the weight and the Q above: the dots stepped, dashed Hoyng's averaging, dotted the anchor."
+      },
+      "play": {
+        "title": "Start it and let it run",
+        "hint": "The pendulum starts by hand at 5°. «Graham» pushes it once a beat at the place set, the «anchor» pushes the whole swing. Unhook the weight and watch the swing die. The speed runs one or ten minutes in a second.",
+        "caption": "Left, the movement: the pendulum hangs behind the wheel from the anchor's pivot, drawn at its true angle, its last swing dashed; the wheel goes on half a tooth a beat, and the hand on its arbor is the second hand. Right, the swing over time, dashed Hoyng's averaging from the last change, level the steady swing.",
+        "kind": "Escapement",
+        "kind_deadbeat": "Graham",
+        "kind_anchor": "Anchor",
+        "hook": "Weight",
+        "hooked": "hooked on",
+        "unhooked": "unhooked",
+        "speeds": {
+          "1": "Real time",
+          "60": "1 min a second",
+          "600": "10 min a second"
+        },
+        "weight": "Weight on the cord",
+        "weight_hint": "It falls 1.52 m in eight days. A quarter of its work reaches the pendulum; the rest is lost in the wheels and the escapement. The mark: 12 lb, 5.44 kg.",
+        "place": "Where the push comes",
+        "place_hint": "Where Graham's escapement pushes the pendulum, measured along its way: negative before the middle, positive after it. The anchor pushes the whole swing; the slider does not apply to it.",
+        "q": "The pendulum's Q",
+        "q_hint": "How little the pendulum loses to the air and its suspension: Q/π swings until the swing has fallen to 1/e. A good home clock has some 10,000. The marks: Hoyng's example, 2000, and the Shortt clock in its vacuum, 110,000.",
+        "status": {
+          "free": "Without the weight: the swing dies, to 1/e in {{h}} h.",
+          "stops": "Too weak: the push would hold the swing at only {{deg}}° and no longer reaches the place of the push. The clock stops.",
+          "stops_anchor": "Too weak: the anchor would hold the swing at only {{deg}}°, below the 1.72° at which its pallets change. The clock stops.",
+          "settling": "Settling: now {{now}}°, steady at {{steady}}°.",
+          "steady_gains": "Steady at {{deg}}°: the clock gains {{s}} s a day.",
+          "steady_loses": "Steady at {{deg}}°: the clock loses {{s}} s a day."
+        },
+        "amplitude_tile": "Swing, steady",
+        "gain_tile": "Rate a day",
+        "gain_note": "against a small free pendulum; + gains, − loses",
+        "circular_tile": "of it, circular error",
+        "escapement_tile": "of it, escapement",
+        "escapement_note": "Hoyng's averaging: {{s}} s",
+        "heavier_tile": "10 % more weight",
+        "power_tile": "Weight's power",
+        "beat_tile": "Push a beat",
+        "decay_tile": "Unhooked, to 1/e",
+        "decay_note": "{{n}} swings",
+        "settle_tile": "Steady after"
+      },
+      "model": {
+        "intro": "The pendulum on this page is a seconds pendulum: a small swing takes 2 s there and back, each beat a second. The bob is a point of 15 lb at the end of a massless rod. It is computed with the equation of motion Hoyng (2014) starts from in his study of clock pendulums.",
+        "motion": "The angular acceleration: gravity back towards the middle, friction against the motion, and the escapement's torque τ.",
+        "motion_numbers": "For 2 s, L = 0.994 m. The bob weighs 6.80 kg, its moment of inertia is I = M·L² = 6.72 kg·m².",
+        "q_intro": "The friction is summed up in one number, the quality factor Q. Wikipedia: it is 2π times the energy stored over the energy lost in one swing, and it is measured by counting the swings until the swing has fallen to 1/e and multiplying by π.",
+        "q": "The quality factor: 2π times the energy over the loss in a swing, or π times the swings to 1/e.",
+        "q_numbers": "A good home clock has a Q of some 10,000: without the weight its swing falls to 1/e in 3183 swings, 1 h 46 min. At Q = 1000 this page's computation counts the swings and finds π · 318.2 = 999.6.",
+        "power_intro": "The work comes from the weight. An eight-day longcase clock, says the Antiquarian Horological Society, typically runs on 12 lb falling about 5 feet in the eight days: about 1/8500 W.",
+        "power": "The falling weight's power, and the work a beat brings the pendulum: the share η of what the weight falls in one of the N_b beats.",
+        "power_numbers": "That is 117.7 µW. The wheels let the weight fall the same way at every beat, 2.2 µm, giving 118 µJ. A quarter of it reaches the pendulum, 29.4 µJ; the rest goes to the wheels' friction and the escapement's drops (assumed; the usual escapements alone pass less than half, Headrick finds). Wikipedia's 3° at Q 10,000 with a 15 lb bob would need 24 %.",
+        "balance_intro": "The clock keeps going when every beat makes up what the pendulum loses in it. For a small swing that is Hoyng's steady swing λ = (e/2πε)^½, here in the page's quantities.",
+        "balance": "Two pushes a swing replace the loss 2πE/Q; with the energy of a small swing, the steady swing follows.",
+        "balance_numbers": "With 12 lb and Q = 10,000 that is 3.05°, and the pendulum carries 93.6 mJ: each push replaces 3.1 ten-thousandths of it. Started by hand at 5°, it is within a hundredth of its steady swing after 3.9 h. More weight gives a wider swing, by the square root: twice as heavy, 1.41 times as wide.",
+        "circular_intro": "The beat is not quite the same, though: a wider swing takes a little longer, the circular error. Wikipedia gives the series for it.",
+        "circular": "The period at a swing λ, as a multiple of the period T₀ of a small swing.",
+        "circular_numbers": "At Wikipedia's 3° of a longcase clock it loses 14.80 s a day, “about 15”. This page's pendulum at 3.05° loses 15.26 s, and 10 % more weight costs another 1.53 s. That is why pendulum clocks swing small: at 0.4 rad, 23°, it would be a whole percent, 14 minutes a day.",
+        "airy_intro": "What the push itself does to the beat, Airy showed in 1826: a push at the lowest point leaves the period untouched; before it the push shortens the period, after it lengthens it. Hoyng writes it for a push at the place a.",
+        "airy": "How much longer the pushes make the swing: half the friction, ε, times the tangent of the phase ψ₁ at which the push comes.",
+        "airy_numbers": "At the middle ψ₁ = 0, and the push changes nothing: the clock loses exactly its circular error, and the stepped computation finds less than a thousandth of a second a day for the escapement. A degree before the middle the clock gains 1.50 s a day, each beat coming 17 µs early; a degree after it it loses 1.50 s. At Q = 2000 the friction is five times larger and the swing only 1.36°: there a degree before the middle brings 23.4 s a day.",
+        "anchor_intro": "The anchor pushes the pendulum the whole swing. Hoyng takes it as a torque of fixed size that turns over where the pendulum passes ϕ₀ = 0.03 rad going out: after that the pendulum pushes the wheel back until it turns, then the tooth pushes it through the middle. By Airy, the first part keeps nothing going and only shortens the swing.",
+        "anchor": "By this much the anchor shortens the swing: half the friction times a root that grows with the swing. Its torque gives the same work a beat as Graham's push.",
+        "anchor_numbers": "With this page's weight and Q the anchor gains 6.32 s a day, and the clock loses 8.94 s in all. With 2 kg it swings 1.85°, and 10 % more weight changes the anchor's rate by only 0.01 s a day, Graham's by 0.56 s: the anchor almost makes up for the circular error, as Wikipedia writes after Rawlings. At Q = 2000 it no longer reaches its 1.72° and stops."
+      },
+      "computed": {
+        "system": "The whole model is a first-order system: the angle and the angular velocity. Between them the escapement steps in: Graham's push makes the speed jump, the anchor's torque turns over.",
+        "equations": "The equation of motion as two first-order equations; where the pendulum passes the place of the push, the angular velocity jumps so that the energy grows by E_b.",
+        "events": "Solved by the classical Runge–Kutta method every 5 ms, 400 steps a swing. Where the pendulum passes the place of the push or of the turn-over within a step, the computation finds the moment by halving the step 40 times and acts exactly there; it finds the turning points the same way. A beat thus leads from the speed after one push to the speed after the next: B(ω).",
+        "secant": "The clock is steady when a beat gives back the speed it started with. The secant method finds this fixed point, starting from Hoyng's averaged swing.",
+        "solved": "The beat's length gives the rate, 86,400·(T₀/T − 1) s a day; the circular error from the exact period at this swing (by the arithmetic-geometric mean), the escapement's part as the rest. The settling curve is Hoyng's averaged one: λ² approaches its steady value with e^(−ω₀t/Q). The browser computes the same lines as the server.",
+        "left_out": "Left out: the bob's size and the rod's mass; an air drag growing with the square of the speed, and the suspension spring; the pallets' real shape (a real anchor's curved faces hold the swing almost fixed as the weight changes; here it grows with the weight's square root); the friction of the locking faces and the teeth's drop; the wheel's inertia; temperature and air pressure."
+      },
+      "sweet": {
+        "trick": "A push changes only the pendulum's speed, not where it is. At the lowest point the speed is at its greatest anyway: there the push only makes the swing wider, and the pendulum runs the wider arc faster, in the same time. Before the middle the push gets it there earlier, after it the pendulum comes back later. That is why Graham's escapement pushes at the middle: how hard the weight pulls then changes only the swing. And the pendulum swings small, so that a different swing hardly changes the beat.",
+        "numbers": "With this page's weight and Q: at the middle nothing, a degree earlier 1.50 s a day gained, a degree later 1.50 s lost, the anchor 6.32 s gained. What remains is the circular error: 10 % more weight makes the swing wider and costs 1.53 s a day."
+      },
+      "symbols": {
+        "theta": "the pendulum's angle",
+        "omega0": "angular frequency of small swings",
+        "Q": "the pendulum's quality factor",
+        "tau": "the escapement's torque",
+        "I": "moment of inertia, M·L²",
+        "g": "gravity's acceleration",
+        "L": "the pendulum's length",
+        "E": "the pendulum's energy",
+        "dE": "the loss in one swing",
+        "N": "swings until the swing has fallen to 1/e",
+        "P": "the weight's power",
+        "m": "the weight's mass",
+        "h": "its fall in eight days",
+        "t": "running time, eight days",
+        "Eb": "work a beat at the pendulum",
+        "eta": "share that reaches the pendulum",
+        "Nb": "beats in eight days",
+        "lambda": "the swing",
+        "M": "the bob's mass",
+        "T": "the period",
+        "T0": "the period of a small swing",
+        "dT": "the escapement's change of the period",
+        "eps": "half the friction, 1/(2Q)",
+        "psi1": "the phase at which the push comes",
+        "a": "where the push comes, along the swing",
+        "phi0": "the angle at which the anchor's torque turns over",
+        "omega": "angular velocity",
+        "omegak": "speed after the push, k-th guess",
+        "B": "a beat: from the speed after one push to the speed after the next",
+        "F": "what a beat changes of the speed"
+      }
+    },
+    "checks": {
+      "cases": {
+        "escapement": {
+          "power": {
+            "title": "The weight's power: 117.7 µW",
+            "setting": "The page's clock: 12 lb falling 5 feet in eight days.",
+            "reads": "Antiquarian Horological Society: a 17th-century eight-day longcase clock typically runs on a 12 lb weight (5.44 kg) which drops about 5 feet in the eight days; such a clock must use about 1/8500 of a watt.",
+            "why": "Checks the power the page gives the weight against the source's figure: 5.443 kg · 9.807 m/s² · 1.524 m / 691,200 s = 117.7 µW, against 1/8500 W = 117.6 µW. The source says “about”."
+          },
+          "decay": {
+            "title": "Unhooked, Q = 1000: π · 318.2 swings = 999.6",
+            "setting": "A pendulum with Q = 1000, the weight unhooked, started by hand at 5°.",
+            "reads": "Wikipedia: the Q of a pendulum can be measured by counting the swings it takes for the swing to decay to 1/e = 36.8 % and multiplying by π. Hoyng: ϕ̈ + 2εϕ̇ + sin ϕ = m(ϕ), time scaled so that a small swing takes 2π.",
+            "why": "Checks the page's friction: it counts the turning points of the stepped pendulum until the swing falls below 5°/e, 318.2 swings, times π 999.6. A swing of 5° is not quite small, hence 4·10⁻⁴."
+          },
+          "circular": {
+            "title": "Circular error at 3°: −14.80 s a day",
+            "setting": "A clock whose pendulum swings 3° when steady: 5.28 kg, Q = 10,000.",
+            "reads": "Wikipedia: T = 2π√(L/g)·(1 + θ₀²/16 + 11θ₀⁴/3072 + …). For a typical grandfather clock whose pendulum has a swing of 6°, an amplitude of 3°, the difference from the period of small swings amounts to about 15 seconds a day.",
+            "why": "Checks the page's circular error, from the exact period, against the source's series: 3° = 0.05236 rad, T/T₀ = 1 + 1.7135·10⁻⁴ + …; the clock loses 86,400·(1 − T₀/T) = 14.80 s a day."
+          },
+          "airy": {
+            "title": "The push at the middle: the circular error alone, −15.26 s a day",
+            "setting": "The page's clock: 12 lb, Graham, the push at the middle, Q = 10,000.",
+            "reads": "Airy: if an impulse is given when the pendulum is at its lowest point, c is 0 and the time of vibration is unaffected; a force before the lowest point diminishes the time, after it increases it. Wikipedia: an impulse symmetrical about the bottom leaves the period unaffected by changes in the drive force. Hoyng: when steady, λ = (e/2πε)^½.",
+            "why": "Checks that the escapement adds nothing at the middle: the rate the page steps against the circular error alone at Hoyng's swing of 3.045°, by Wikipedia's series 15.26 s a day. The averaged swing is 7·10⁻⁵ smaller than the stepped one, hence 1.6·10⁻⁴."
+          },
+          "before": {
+            "title": "A degree before the middle, Q = 2000: +20.3 s a day",
+            "setting": "12 lb, Graham, the push 1° before the middle, Q = 2000.",
+            "reads": "Hoyng, appendix C: an escapement that gives a single impulse in each period at a fixed pendulum angle ϕ₁; when steady λ = (e/2πε)^½ and the rate ψ̇ − 1 = −e/(32πε) − ε·tan ψ₁. The last term is the escapement error, which increases the rate for an impulse before a zero and reduces it for one after. Airy and Wikipedia: a push before the lowest point shortens the period.",
+            "why": "Checks the rate the page steps against Hoyng's averaging: λ = 1.362°, sin ψ₁ = −1°/1.362°, ε = 1/4000; −3.05 s + 23.4 s = +20.3 s a day. Averaging over a swing leaves out terms of the order ε², here 1.3·10⁻⁴."
+          },
+          "anchor": {
+            "title": "The anchor at Hoyng's working point: +9.79 s a day",
+            "setting": "The anchor with 14.72 kg and Q = 2000, so that ε = 2.5·10⁻⁴ and μ = 2·10⁻⁵ as Hoyng's.",
+            "reads": "Hoyng: a constant torque μ switching to −μ after half a period, at a fixed pendulum angle ϕ₀; when steady λ = ϕ₀·(2μ/(πεϕ₀))^½ and ψ̇ − 1 = −μϕ₀/(8πε) + ε·(2μ/(πεϕ₀) − 1)^½, for this model escapement and comparable ones such as the recoil escapement. With ε = 2.5·10⁻⁴, ϕ₀ = 0.03 and μ = 2·10⁻⁵ the pendulum gains about 1.1·10⁻⁴, about 10 s a day. Airy: in the recoil escapement the part of the force that retards the ascent and accelerates the descent always diminishes the time.",
+            "why": "Checks the page's anchor against Hoyng's formula at his own example: −8.25 s + 18.04 s = +9.79 s a day, 1.13·10⁻⁴. The weight is chosen so that the anchor's torque is Hoyng's μ = 2·10⁻⁵ of M·g·L."
+          }
+        }
+      },
+      "symbols": {
+        "escapement_P": "the weight's power",
+        "escapement_m": "the weight's mass",
+        "escapement_h": "its fall in the running time",
+        "escapement_t": "running time, eight days",
+        "escapement_Q": "the pendulum's quality factor",
+        "escapement_N": "swings until the swing has fallen to 1/e",
+        "escapement_D": "the clock's rate a day (+ gains, − loses)",
+        "escapement_T": "the period, T₀ for a small swing",
+        "escapement_lambda": "the swing",
+        "escapement_e": "the pushes' work a period, in units of M·g·L",
+        "escapement_eps": "friction coefficient, 1/(2Q)",
+        "escapement_rate": "the pendulum's rate, 1 for a small free swing",
+        "escapement_psi1": "the push's phase",
+        "escapement_phi1": "the push's angle",
+        "escapement_mu": "the anchor's torque, in units of M·g·L",
+        "escapement_phi0": "the angle at which the torque turns over"
+      }
+    }
+  }
+}

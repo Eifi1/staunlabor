@@ -12,6 +12,7 @@ import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
 import { type Build, DecayComputed, DecayModel, DecayTrick, EXPECT_HUE, PER_THROW } from "./decay-sections";
 import { BoxView } from "./decay-views";
+import { CHECKS } from "./checks/decay";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeldAnswer, useHeld, type Held } from "./held";
 import { useRunning } from "./play";
@@ -92,6 +93,7 @@ export function DecayPage() {
   return (
     <ExhibitFrame
       exhibit="decay"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.decay.at.box")}</p>

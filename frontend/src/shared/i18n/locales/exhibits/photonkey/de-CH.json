@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "photonkey": {
+      "at": {
+        "photons": "Anna schickt Ben einen geheimen Schlüssel, eine zufällige Reihe aus Nullen und Einsen. Jede Ziffer steckt in einem einzigen Lichtteilchen, einem Photon: in der Richtung, in der es schwingt.",
+        "crosses": "Anna hat dafür zwei Filterkreuze, + für waagrecht und senkrecht, × für die beiden Schrägen. Ben weiss nicht, welches sie nimmt, und wählt seines auf gut Glück. Danach sagen sich beide offen, welches Kreuz sie hatten, aber nicht, welche Ziffer. War es dasselbe, behalten sie die Ziffer.",
+        "you": "Sie sitzen in der Mitte und lauschen. Lesen Sie ein Photon und schicken Sie es weiter. Am Ende vergleichen Anna und Ben laut einen Teil ihrer Ziffern, und dann zeigt sich, ob Sie Spuren hinterlassen haben."
+      },
+      "view_scene": "Ein Photon auf dem Weg von Anna über die Lauscherin zu Ben, mit den Filtern und Ziffern; darunter die verglichenen Bits",
+      "view_table": "Tabelle der letzten Photonen: Filter und Bit von Anna, Lauscherin und Ben, und was daraus wurde",
+      "view_errors": "Anteil falscher Bits über dem Winkel des Lauschfilters: für + steigend, für × fallend, im Mittel immer 25 %",
+      "view_left": "Was vom Schlüssel bleibt, über dem Anteil falscher Bits: von 100 % fallend auf null bei 11 %",
+      "scene": {
+        "anna": "Anna",
+        "listener": "Lauscherin",
+        "ben": "Ben",
+        "bit": "Bit {{bit}}",
+        "passes": "lässt vorbei",
+        "dropped": "Verschiedene Kreuze: Das Bit fällt weg.",
+        "same": "Gleiches Kreuz, gleiches Bit.",
+        "wrong": "Gleiches Kreuz, und doch verschiedene Bits!"
+      },
+      "table": {
+        "anna_filter": "Anna: Kreuz",
+        "anna_bit": "Anna: Bit",
+        "listener_filter": "Lauscherin: Filter",
+        "listener_bit": "Lauscherin: Bit",
+        "ben_filter": "Ben: Kreuz",
+        "ben_bit": "Ben: Bit",
+        "result": "Vergleich",
+        "caption": "Die letzten acht Photonen, das neueste rechts. Grau hinterlegt sind die mit gleichem Kreuz bei Anna und Ben. ✓: gleiches Bit, ✗: verschiedenes, Punkt: fällt weg."
+      },
+      "errors": {
+        "upright": "Bits mit +",
+        "slanted": "Bits mit ×",
+        "mean": "alle zusammen",
+        "axis": "Winkel des Lauschfilters gegen +",
+        "caption": "Wie viele der behaltenen Bits falsch sind, wenn die Lauscherin jedes Photon liest, je nach Winkel ihres Filters. 0° ist +, 45° ist ×."
+      },
+      "left": {
+        "axis": "Anteil falscher Bits",
+        "limit": "11 %: Schluss",
+        "all": "alles belauscht",
+        "caption": "Welcher Anteil der Bits als geheimer Schlüssel bleibt, nach dem Beweis von Shor und Preskill. Bei 5 % Fehlern sind es noch 43 %, ab 11 % nichts mehr."
+      },
+      "play": {
+        "title": "In der Leitung lauschen",
+        "hint": "Lesen Sie das nächste Photon mit + oder mit ×, oder lassen Sie es vorbei. Oder schicken Sie viele und lassen Sie die Lauscherin nach Ihren Einstellungen arbeiten.",
+        "burst": "{{photons}} auf einmal",
+        "caption": "Der Doppelpfeil zeigt, wie das Photon schwingt: waagrecht oder schräg nach rechts oben heisst 0, senkrecht oder schräg nach links oben heisst 1. Die Kästchen sind die laut verglichenen Bits: ein Haken für gleich, ein Kreuz auf Rot für verschieden.",
+        "hand": "Das nächste Photon",
+        "hands": {
+          "upright": "mit + lesen",
+          "slanted": "mit × lesen",
+          "pass": "vorbeilassen"
+        },
+        "filter": "Filter der Lauscherin",
+        "filters": {
+          "coin": "+ oder × per Münze",
+          "fixed": "fester Winkel"
+        },
+        "filter_deg": "Winkel ihres Filters",
+        "filter_deg_hint": "0° ist das Kreuz +, 45° das Kreuz ×. Die Marke, 22.5°, liegt genau dazwischen.",
+        "read_pct": "Belauschte Photonen",
+        "read_pct_hint": "Welchen Anteil der Photonen die Lauscherin liest. Die übrigen lässt sie unberührt.",
+        "compared": "Laut verglichene Bits",
+        "compared_hint": "So viele behaltene Bits sagen sich Anna und Ben offen. Geheim sind diese danach nicht mehr; der Schlüssel entsteht aus den übrigen.",
+        "noise_pct": "Fehler der Leitung",
+        "noise_pct_hint": "So viele von hundert Bits verdreht die Leitung selbst. Die Marke, 11 %, ist die Grenze für einen geheimen Schlüssel.",
+        "theory": "Nach der Theorie",
+        "error": "Falsche unter den behaltenen Bits",
+        "once": "Alle verglichenen gleich: einmal in",
+        "tries": "Fällen",
+        "learned": "Was sie über jedes behaltene Bit weiss",
+        "bit": "Bit",
+        "key_left": "Bleibt als Schlüssel",
+        "status": {
+          "none": "Noch ist kein Photon unterwegs.",
+          "waiting": "Verschickt: {{sent}}. Noch hatten Anna und Ben nie dasselbe Kreuz.",
+          "clean": "Verglichen: {{compared}}, kein Unterschied. Liest jemand jedes Photon, kommt das höchstens in einem von {{odds}} Fällen vor.",
+          "caught": "Verglichen: {{compared}}, davon verschieden: {{wrong}}. Diese Leitung macht keine eigenen Fehler, also hat jemand gelauscht. Der Schlüssel wird verworfen.",
+          "high": "Verglichen: {{compared}}, davon verschieden: {{wrong}}, also {{rate}} %. Das ist mehr als 11 %: Der Schlüssel wird verworfen, ob nun die Leitung schuld ist oder die Lauscherin.",
+          "low": "Verglichen: {{compared}}, davon verschieden: {{wrong}}, also {{rate}} %. Ob das die Leitung war oder die Lauscherin, ist nicht zu sehen. Anna und Ben nehmen das Schlimmere an und kürzen den Schlüssel."
+        }
+      },
+      "model": {
+        "intro": "Ein Filter stellt einem Photon eine Frage mit zwei möglichen Antworten: längs oder quer? Danach schwingt es so, wie es geantwortet hat; was vorher war, ist verloren.",
+        "pass": "Die Wahrscheinlichkeit, dass ein Photon längs aus dem Filter kommt. Steht das Kreuz richtig, ist die Antwort sicher. Steht es um 45° daneben, ist sie ein Münzwurf.",
+        "sift": "Anna und Ben wählen ihre Kreuze unabhängig, also haben sie im Mittel bei jedem zweiten Photon dasselbe. Ohne Lauscherin und ohne Fehler der Leitung stimmen diese Bits alle überein.",
+        "quarter": "Der Anteil falscher unter den behaltenen Bits, wenn die Lauscherin jedes Photon liest. Der erste Summand gilt für Bits mit +, der zweite für Bits mit ×; zusammen ergeben sie bei jedem Winkel dasselbe (hergeleitet). Entscheidet eine Münze zwischen + und ×, ist es ebenfalls ein Viertel.",
+        "unseen": "Die Wahrscheinlichkeit, dass n verglichene Bits alle übereinstimmen, obwohl jedes Photon gelesen wurde.",
+        "unseen_numbers": "Bei 20 Bits sind es 3 von 1000 Fällen, bei 72 Bits noch einer von einer Milliarde. Ganz ausgeschlossen ist es nie.",
+        "noise": "Eine echte Leitung macht auch selbst Fehler, und einem falschen Bit sieht niemand an, woher es kommt. Anna und Ben nehmen das Schlimmste an: Alle Fehler stammen von der Lauscherin. Sie bessern die Fehler aus und kürzen den Schlüssel so weit, dass sie so gut wie nichts mehr darüber weiss.",
+        "left": "Dieser Anteil der Bits bleibt nach dem Beweis von Peter Shor und John Preskill (2000) als geheimer Schlüssel. Bei 11 % Fehlern ist er null.",
+        "fibre": "Im Glas gehen die meisten Photonen verloren. 2018 meldete eine Gruppe um die Universität Genf einen solchen Schlüssel durch 421 km aufgerollte Glasfaser, mit einem verwandten Verfahren. Bei 71.9 Dezibel Verlust kommt eines von gut 15 Millionen Photonen an; übrig blieb etwa ein geheimes Bit in vier Sekunden. Ein Verstärker hilft nicht: Er müsste ein unbekanntes Photon kopieren, und das schliesst die Quantenmechanik aus.",
+        "history": "Charles Bennett und Gilles Brassard schlugen das Verfahren 1984 vor; nach ihnen heisst es BB84. In der Fachliteratur heissen Anna, Ben und die Lauscherin Alice, Bob und Eve. Im Oktober 2007 schützte der Kanton Genf mit einem Gerät der Firma ID Quantique die Leitung, die beim Auszählen der eidgenössischen Wahlen gebraucht wurde."
+      },
+      "computed": {
+        "draws": "Zeitschritte braucht es nicht. Für jedes Photon werden acht Zufallszahlen gezogen: Annas Bit, ihr Kreuz, ob die Lauscherin liest, ihre Münze, ihre Antwort, Bens Kreuz, seine Antwort und ob die Leitung das Bit verdreht. Der Zufallsgenerator hat einen Startwert (Mulberry32), darum lässt sich jedes Photon einzeln nachrechnen.",
+        "both": "Lauscherin und Leitung zusammen: Falsch ist ein Bit, wenn genau eine der beiden es verdreht hat.",
+        "first": "Verglichen werden hier die ersten behaltenen Bits. In Wirklichkeit lost man sie erst aus, wenn alle Photonen angekommen sind, sonst liesse die Lauscherin genau diese in Ruhe. Aus 20 Bits lässt sich der Anteil der Fehler zudem nur grob schätzen; ein echter Schlüssel braucht viel längere Reihen.",
+        "left_out": "Weggelassen ist, dass echte Lichtquellen manchmal zwei Photonen auf einmal senden; dann kann die Lauscherin eines behalten. Diese hier misst ausserdem jedes Photon sofort. Der Beweis von Shor und Preskill erlaubt ihr alles, was die Quantenmechanik zulässt, setzt aber eine vollkommene Quelle voraus. Was beim Messen geschieht, sagt das Modell nicht, nur, wie oft welche Antwort kommt.",
+        "genuine": "Das Gespräch danach darf jeder mithören, aber niemand fälschen. Sonst gäbe sich die Lauscherin bei beiden als der andere aus, wie die Betrügerin bei «Ein Geheimnis, vor aller Ohren vereinbart». Dort schützt eine schwere Rechnung den Schlüssel, hier die Messung."
+      },
+      "sweet": {
+        "trick": "Die Lauscherin muss raten. Einem Photon sieht man nicht an, ob es mit + oder mit × verschickt wurde, und lesen kann sie es nur einmal. Bei jedem zweiten nimmt sie das falsche Kreuz; dann schwingt es danach in ihrer Richtung statt in Annas. Fragt Ben nun mit Annas Kreuz, bekommt er in der Hälfte dieser Fälle das falsche Bit. Zusammen ist das im Mittel ein Viertel.",
+        "between": "Und wenn sie den Filter dazwischen hält? Bei 22.5° liest sie sogar 85 von 100 Bits richtig, mit einem der Kreuze nur 75. Es nützt ihr nichts: Bens Antwort auf ihre Photonen ist ebenso unsicher, und wieder ist ein Viertel falsch. Dreht sie den Filter gegen +, schont sie die Bits mit + und verdirbt umso mehr mit ×.",
+        "price": "Lesen kostet also. Ein gelesenes Photon verrät ihr im Mittel höchstens ein halbes Bit und macht jedes vierte behaltene Bit falsch. Liest sie nur jedes zehnte, ist bloss jedes vierzigste falsch; bei 20 verglichenen Bits fällt das in sechs von zehn Fällen nicht auf. Dafür weiss sie auch fast nichts."
+      },
+      "symbols": {
+        "P": "Wahrscheinlichkeit, längs aus dem Filter zu kommen",
+        "alpha": "Richtung, in der das Photon schwingt",
+        "beta": "Winkel des Filters",
+        "e": "Anteil falscher unter den behaltenen Bits",
+        "phi": "Winkel ihres Filters gegen +",
+        "U": "Wahrscheinlichkeit, dass kein Unterschied auftritt",
+        "n": "Zahl der verglichenen Bits",
+        "r": "Anteil der Bits, der als Schlüssel bleibt",
+        "h": "Entropie: wie ungewiss ein Bit ist, das mit dem Anteil e falsch ist",
+        "q": "Anteil, den die Lauscherin verdreht",
+        "f": "Anteil, den die Leitung verdreht",
+        "p": "Anteil der Photonen, die sie liest"
+      }
+    },
+    "checks": {
+      "cases": {
+        "photonkey": {
+          "half": {
+            "title": "Gleiches Kreuz: jedes zweite Photon",
+            "setting": "Niemand lauscht, eine Leitung ohne Fehler.",
+            "reads": "Ben erhält nur aus der Hälfte der Photonen brauchbare Bits, aus denen, bei denen er das richtige Kreuz erraten hat.",
+            "why": "Prüft die Wahl der Kreuze an gezogenen Photonen. Von 40 000 werden 50.0 % behalten."
+          },
+          "quarter": {
+            "title": "Jedes Photon mit + gelesen: ein Viertel falsch",
+            "setting": "Die Lauscherin liest jedes Photon, ihr Filter steht fest bei 0°.",
+            "reads": "Liest und ersetzt jemand alle Photonen mit demselben Kreuz, sind von den Bits, die Ben mit Annas Kreuz liest, ein Viertel falsch.",
+            "why": "Prüft das Lauschen Photon für Photon. Von rund 20 000 behaltenen Bits sind 24.6 % falsch, im Rahmen des Zufalls ein Viertel."
+          },
+          "learned": {
+            "title": "Was sie erfährt: höchstens ein halbes Bit",
+            "setting": "Die Lauscherin liest jedes Photon, + oder × per Münze.",
+            "reads": "Keine Messung, die vor der Bekanntgabe des Kreuzes geschieht, bringt im Mittel mehr als ein halbes Bit pro Photon.",
+            "why": "Prüft, was das Lauschen einbringt. Von Hand: Mit dem richtigen Kreuz erfährt sie ein ganzes Bit, mit dem falschen nichts; beides kommt gleich oft vor."
+          },
+          "seventytwo": {
+            "title": "72 Bits: einmal in einer Milliarde",
+            "setting": "Die Lauscherin liest jedes Photon, 72 Bits werden verglichen.",
+            "reads": "Um eine Lauscherin mit der Wahrscheinlichkeit 0.999999999 zu entdecken, müssen 72 Bits verglichen werden.",
+            "why": "Prüft die Aussicht, unbemerkt zu bleiben. Von Hand: (3/4)⁷² = 1.01·10⁻⁹. Erlaubt sind 2 %, weil die Quelle auf ganze Bits rundet."
+          },
+          "limit": {
+            "title": "Ab 11 % Fehlern kein Schlüssel mehr",
+            "setting": "Niemand lauscht, die Leitung verdreht 11 % der Bits.",
+            "reads": "Das Verfahren funktioniert, solange weniger als 11 % der Bits falsch sind; dort erreicht 1 − 2h(e) die Null.",
+            "why": "Prüft die Formel für den Rest des Schlüssels. Die Seite sucht ihre Nullstelle und findet 0.1100."
+          },
+          "between": {
+            "title": "Filter genau dazwischen: wieder ein Viertel",
+            "setting": "Die Lauscherin liest jedes Photon, ihr Filter steht fest bei 22.5°.",
+            "reads": "Ein einzelnes Photon kommt mit der Wahrscheinlichkeit cos²(α − β) durch ein Filter und wird sonst verschluckt.",
+            "why": "Prüft, dass kein Winkel sie rettet. Von Hand: c = cos² 22.5° = 0.8536, also 1 − 0.7286 − 0.0214 = 0.25.",
+            "step": "Bei 22.5° steht ihr Filter gegen jedes der beiden Kreuze gleich schräg. Bens Bit stimmt, wenn beide Filter richtig antworten, c², oder beide falsch, (1 − c)². Was übrig bleibt, ist falsch."
+          }
+        }
+      },
+      "symbols": {
+        "photonkey_k": "Anteil der Photonen, die behalten werden",
+        "photonkey_e": "Anteil falscher unter den behaltenen Bits",
+        "photonkey_I": "was sie über ein behaltenes Bit erfährt, in Bit",
+        "photonkey_U": "Wahrscheinlichkeit, dass kein Unterschied auftritt",
+        "photonkey_n": "Zahl der verglichenen Bits",
+        "photonkey_h": "Entropie: wie ungewiss ein Bit ist, das mit dem Anteil e falsch ist",
+        "photonkey_c": "Wahrscheinlichkeit, dass ein Filter richtig antwortet",
+        "photonkey_phi": "Winkel des Filters gegen das Kreuz"
+      }
+    }
+  }
+}

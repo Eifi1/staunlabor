@@ -11,7 +11,7 @@ read from the page's picture. Ahmed, Natarajan and Rao's paper of 1974 stands be
 was not read; the transform is quoted from the standard.
 
 The page runs the browser port (``simulate/pixels.ts``), held to this engine by
-``engine-cases.json``.
+``simulate/cases``.
 """
 
 from __future__ import annotations

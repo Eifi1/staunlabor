@@ -1,0 +1,111 @@
+{
+  "experiments": {
+    "chaos": {
+      "at": {
+        "pendulum": "All'estremità di un pendolo ne pende un secondo. Spinti piano, entrambi oscillano tranquilli; spinti forte, il braccio inferiore si agita, fa giri completi, si ferma di colpo e riparte – mai due volte uguale.",
+        "twice": "Chi lo spinge due volte «uguale» vede due danze diverse. Qui lo si fa con più precisione che a mano: due pendoli le cui partenze differiscono di un millesimo di grado."
+      },
+      "view": "Il pendolo doppio e il suo gemello, partito con un angolo minimamente diverso, con la traccia del peso inferiore",
+      "play": {
+        "title": "Lasciare andare due pendoli",
+        "hint": "Il pendolo deciso e il suo gemello più pallido partono quasi uguali. Osservi quando si separano.",
+        "let_go": "Lasciare",
+        "presets_label": "Partenza:",
+        "presets": {
+          "gentle": "Dolce",
+          "wild": "Selvaggio",
+          "headstand": "Quasi a testa in giù"
+        },
+        "upper": "Braccio superiore alla partenza",
+        "lower": "Braccio inferiore alla partenza",
+        "nudge": "Differenza del gemello",
+        "time": "Tempo",
+        "gap": "Distanza tra i due: {{gap}}"
+      },
+      "change": {
+        "title": "Modificare l'oggetto esposto",
+        "hint": "Ogni modifica lascia andare di nuovo entrambi.",
+        "length1": "Lunghezza del braccio superiore",
+        "length2": "Lunghezza del braccio inferiore",
+        "mass1": "Massa sul braccio superiore",
+        "mass2": "Massa sul braccio inferiore",
+        "damping": "Smorzamento"
+      },
+      "model": {
+        "intro": "Due masse su due aste leggere, l'inferiore appesa all'estremità della superiore. Le equazioni del moto seguono dall'energia con il metodo di Lagrange; sono lunghe ma senza misteri – e non hanno una soluzione chiusa.",
+        "energy": "L'energia del pendolo doppio: il moto delle due masse, il loro accoppiamento tramite l'angolo tra i bracci, e la loro altezza. Senza smorzamento resta la stessa – è il controllo del calcolo.",
+        "modes": "Per piccole oscillazioni tutto è ordinato: due modi propri, lento all'unisono e veloce in opposizione (qui per bracci e masse uguali).",
+        "lyapunov": "Per grandi oscillazioni una differenza minima cresce ogni secondo dello stesso fattore finché è grande quanto il moto stesso. Il tasso di questa crescita è l'esponente di Ljapunov."
+      },
+      "symbols": {
+        "theta": "gli angoli dei due bracci rispetto alla verticale",
+        "lengths": "le lunghezze dei bracci",
+        "masses": "le due masse",
+        "g": "accelerazione di gravità, 9,81 m/s²",
+        "omega": "le pulsazioni dei due modi propri",
+        "d": "la distanza tra i due pendoli, in angoli e velocità angolari",
+        "lambda": "l'esponente di Ljapunov"
+      },
+      "sweet": {
+        "gap": "La distanza tra i due pendoli nel tempo, in scala logaritmica: una retta significa che cresce dello stesso fattore ogni secondo.",
+        "chaotic": "Misurato per questa partenza in mezzo minuto: λ ≈ {{lambda}} al secondo – un solo tratto di traiettoria, quindi qualche decimo in più o in meno. Una differenza raddoppia quindi circa ogni {{doubling}} s. Renderla mille volte più piccola fa guadagnare solo il tempo di dieci raddoppi – per questo il pendolo è imprevedibile, anche se ogni calcolo è esatto.",
+        "regular": "Misurato per questa partenza: λ = {{lambda}} al secondo, praticamente zero. Con oscillazioni così dolci la differenza resta piccola: il pendolo è prevedibile."
+      },
+      "chart": {
+        "gap": "Distanza tra i due",
+        "time": "Tempo"
+      },
+      "figures": {
+        "lambda": "Esponente di Ljapunov",
+        "slow": "Modo lento"
+      },
+      "computed": {
+        "system": "Quattro equazioni del primo ordine, i due angoli e le loro velocità, con il metodo di Runge-Kutta a passi di un millisecondo, per il pendolo e il suo gemello; dove un braccio superiore leggero sotto uno inferiore pesante frusta attorno, in parti uguali di esso, così che nessun braccio ruoti di più di 0,035 rad in un passo. Il motore misura l'esponente alla maniera di Benettin: un gemello parte a un centomilionesimo, ogni decimo di secondo si annota quanto è cresciuta la distanza e il gemello viene riportato alla piccola distanza. La media dei logaritmi è l'esponente – qualunque sia la piccola distanza scelta.",
+        "d0": "la piccola distanza a cui il gemello viene riportato ogni volta",
+        "dk": "la distanza dopo il k-esimo decimo di secondo",
+        "t": "tutto il tempo misurato"
+      }
+    },
+    "checks": {
+      "cases": {
+        "chaos": {
+          "slow_mode": {
+            "title": "Il modo proprio lento",
+            "setting": "Due aste da 30 cm, due pesi da 500 g, senza smorzamento; sopra 1°, sotto √2° = 1,41°, lasciate andare da ferme.",
+            "reads": "Per piccole oscillazioni il pendolo doppio ha due modi propri. In quello lento entrambe le aste oscillano all'unisono, l'inferiore √2 volte più ampia, con ω₀·√(2 − √2).",
+            "why": "Verifica le equazioni del moto e il ciclo dei passi temporali della pagina per piccole oscillazioni: un'oscillazione in 1,43585 s. Poiché 1° non è infinitamente piccolo, il pendolo oscilla 2,5 · 10⁻⁵ più lentamente."
+          },
+          "energy": {
+            "title": "L'energia si conserva, anche quando si scatena",
+            "setting": "Senza smorzamento; entrambe le aste lasciate andare da ferme a 120° («Selvaggio»), per 20 s.",
+            "reads": "Senza attrito la somma dell'energia cinetica e potenziale dei due pesi resta la stessa. All'inizio è tutta energia potenziale: 2,2065 J, contati dall'altezza del punto di sospensione.",
+            "why": "Verifica il ciclo dei passi temporali dove ha più lavoro: dopo 20.000 passi da 1 ms l'energia è la stessa a meno di 1,0 · 10⁻⁷. Calcolata qui da posizioni e velocità dei pesi, non con la formula dell'energia della pagina.",
+            "step": "La seconda fonte dà posizioni e velocità dei due pesi a partire dagli angoli; con ½mv² e mgy ciò dà l'energia che, secondo la prima, si conserva finché nulla frena."
+          },
+          "damping": {
+            "title": "Lo smorzamento fa spegnere l'oscillazione",
+            "setting": "Come per il modo proprio lento, ma con uno smorzamento di 0,1 al secondo; letto alla settima inversione dell'asta superiore.",
+            "reads": "Un'oscillazione smorzata si spegne con e^(−bt/2m). La pagina sottrae da ogni accelerazione angolare c volte la velocità angolare; perciò l'ampiezza cala con e^(−ct/2).",
+            "why": "Verifica lo smorzamento della pagina: l'ampiezza cala con un tasso di 0,05 al secondo, metà dello smorzamento impostato. Lo scarto di 5 · 10⁻⁵ viene dall'ampiezza di 1°.",
+            "step": "La prima fonte dà la soluzione di m·x″ + b·x′ + k·x = 0, qui con b/m = c. Ciò vale per il modo proprio lento della seconda fonte, la cui forma lo smorzamento non cambia, perché frena allo stesso modo entrambe le aste."
+          }
+        }
+      },
+      "symbols": {
+        "omega_slow": "la pulsazione del modo proprio lento",
+        "omega0_pend": "la pulsazione di un pendolo semplice di lunghezza L",
+        "length_rod": "la lunghezza di ciascuna delle due aste",
+        "theta12": "gli angoli dell'asta superiore e di quella inferiore rispetto alla verticale",
+        "E_pend": "l'energia dei due pesi insieme",
+        "m12": "le masse del peso superiore e di quello inferiore",
+        "v12": "le velocità dei due pesi",
+        "y12": "le altezze dei due pesi, verso l'alto dal punto di sospensione",
+        "L12": "le lunghezze dell'asta superiore e di quella inferiore",
+        "theta_mode": "l'ampiezza dell'asta superiore nel modo proprio lento",
+        "c_damp": "lo smorzamento della pagina, al secondo",
+        "omega_d": "la pulsazione dell'oscillazione smorzata",
+        "alpha_decay": "quanto rapidamente si spegne l'ampiezza"
+      }
+    }
+  }
+}

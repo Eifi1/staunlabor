@@ -11,6 +11,7 @@ import { LevelChart, SceneView } from "./bucket-views";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
 import { HIGHEST_PLAYED_HZ, useGlidingTones } from "./doppler-sound";
+import { CHECKS } from "./checks/bucket";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RunPauseButton, SoundSwitch } from "./play-controls";
@@ -86,6 +87,7 @@ export function BucketPage() {
   return (
     <ExhibitFrame
       exhibit="bucket"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.bucket.at.pin")}</p>

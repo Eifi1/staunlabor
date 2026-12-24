@@ -1,0 +1,148 @@
+{
+  "experiments": {
+    "sampling": {
+      "at": {
+        "numbers": "Un suono è una vibrazione dell’aria. Un computer può conservarla solo in numeri: a intervalli uguali misura fin dove arriva la vibrazione e scrive ogni valore. Questo si chiama campionare. Più tardi, dai numeri rifà un suono.",
+        "page": "Qui si scelgono il suono, quante volte viene misurato e con quale finezza. All’inizio un fischio di 7000 hertz, cioè 7000 oscillazioni al secondo, è misurato 8000 volte al secondo. Quello che torna è tutt’altro suono."
+      },
+      "view_scene": "In alto il suono emesso con gli istanti in cui viene misurato, in mezzo i numeri, in basso il suono che ne nasce",
+      "view_chart": "Quale suono torna per ogni suono emesso",
+      "view_trick": "Tre suoni diversi che passano per gli stessi nove punti",
+      "play": {
+        "title": "Mettere un suono in numeri",
+        "hint": "Faccia salire il suono con ▶ e guardi che cosa torna. Con l’audio acceso si sentono entrambi.",
+        "hear_tone": "Originale",
+        "hear_back": "Dai numeri",
+        "sound_hint": "«Originale» suona quello scelto, «Dai numeri» quello tornato, con il suo errore di arrotondamento. Mentre il suono sale si sente quello che torna, senza errore di arrotondamento. Non si registra nulla.",
+        "tone": "Suono",
+        "tone_hint": "Oscillazioni al secondo. È segnata la metà della frequenza di campionamento, se cade sulla scala.",
+        "rate": "Frequenza di campionamento",
+        "rate_hint": "Quante volte al secondo il suono viene misurato. Sono segnate 8000, come nel telefono digitale, e 44 100, come sul CD.",
+        "bits": "Precisione",
+        "bits_hint": "Ogni valore si scrive con tanti zeri e uni. Un bit in più raddoppia il numero dei gradini. Sono segnati 8 bit.",
+        "filter": "Filtro prima della misura",
+        "filter_hint": "Toglie tutto ciò che sta alla metà della frequenza di campionamento o sopra. Qui è ideale.",
+        "caption": "Due millesimi di secondo. In alto il suono emesso, i punti sono le misure. Sotto i primi numeri, e in basso il suono che nasce da tutti i numeri. Con 4 bit o meno i gradini sono disegnati come linee.",
+        "back": "Torna",
+        "limit": "Metà della frequenza di campionamento",
+        "per_cycle": "Misure per oscillazione",
+        "levels": "Gradini",
+        "error": "Errore di arrotondamento più basso di",
+        "bits_s": "Bit al secondo",
+        "status": {
+          "same": "{{tone}} Hz tornano come {{back}} Hz: in ogni oscillazione cadono più di due misure.",
+          "edge": "Esattamente due misure per oscillazione: è il limite. Qui cadono su cresta e ventre, e {{tone}} Hz tornano. Misurati un quarto di oscillazione più tardi, tutti i valori sarebbero zero.",
+          "alias": "{{tone}} Hz diventano {{back}} Hz: in ogni oscillazione cadono meno di due misure, e agli stessi numeri si adatta anche il suono più grave.",
+          "still": "Ogni misura cade nello stesso punto dell’oscillazione. Esce sempre lo stesso numero e non si sente nulla.",
+          "removed": "Il filtro toglie i {{tone}} Hz prima della misura. Non si sente nulla, ma nemmeno un suono falso.",
+          "rounding": "L’errore di arrotondamento sta {{db}} dB più in basso.",
+          "quarter": "Qui le misure cadono su cresta e ventre. Misurati un quarto di oscillazione più tardi, tutti i valori sarebbero zero."
+        }
+      },
+      "scene": {
+        "played": "Emesso: {{hz}} Hz",
+        "filtered": "Tolto dal filtro: {{hz}} Hz",
+        "numbers": "Numeri: {{list}}",
+        "back": "Torna: {{hz}} Hz",
+        "silent": "Torna: nulla di udibile",
+        "time": "{{ms}} millesimi di secondo"
+      },
+      "chart": {
+        "back": "suono che torna, kHz",
+        "played": "suono emesso, kHz",
+        "limit": "limite: {{khz}} kHz",
+        "caption": "Tratteggiato: come sarebbe se ogni suono tornasse giusto. La linea spessa mostra che cosa esce. Alla metà della frequenza di campionamento si piega in giù, a zero di nuovo in su, come una striscia di carta piegata."
+      },
+      "sweet": {
+        "trick": "I numeri dicono solo dov’era la vibrazione negli istanti della misura, nulla del tempo in mezzo. Per gli stessi punti passano molti suoni, e quando li si ritrasforma vince il più grave. Misurati 8000 volte al secondo, 1000, 7000 e 9000 Hz danno esattamente gli stessi numeri.",
+        "answer": "Quante volte, allora? Più di due per ogni oscillazione del suono più acuto che si vuole conservare. Così il suono giusto è anche il più grave che si adatta, e torna invariato, a parte l’arrotondamento."
+      },
+      "trick": {
+        "caption": "Un millesimo di secondo, misurato 8000 volte al secondo. Tutti e tre i suoni passano per gli stessi punti. Quello che torna è il più in alto nel disegno."
+      },
+      "model": {
+        "intro": "Le misure sono a intervalli uguali. Di un suono puro ognuna conserva un solo valore della curva.",
+        "same": "Se dalla frequenza si tolgono multipli interi della frequenza di campionamento, non cambia nemmeno un valore misurato: tra due misure ci sono allora solo oscillazioni intere in più o in meno.",
+        "fold": "Torna il più grave di tutti i suoni con questi valori: la distanza della frequenza dal multiplo più vicino della frequenza di campionamento. Se sottraendo viene un numero negativo, conta solo il suo valore assoluto, perché un coseno ha gli stessi valori in avanti e all’indietro. Con 8000 misure, 7000 Hz diventano 1000 Hz, quasi tre ottave più in basso.",
+        "limit": "Resta invariato un suono che sta sotto la metà della frequenza di campionamento. È il teorema del campionamento di Nyquist e Shannon per un suono puro.",
+        "music": "La musica è fatta di molti suoni puri insieme. Se stanno tutti sotto il limite, tutti tornano giusti. Un suono sopra il limite compare come suono falso, e dai numeri non si vede più che è falso. Per questo il filtro sta prima della misura e non dopo.",
+        "disc": "L’essere umano sente all’incirca da 20 a 20 000 Hz. Servono quindi più di 40 000 misure al secondo. Il CD ne fa 44 100, e il suo limite è a 22 050 Hz. I 2050 Hz in mezzo servono al filtro, perché nessun filtro reale taglia di colpo. Il telefono digitale della norma G.711 misura 8000 volte e trasmette da 300 a 3400 Hz.",
+        "bits": "Ogni valore è arrotondato a uno di 2 alla Q gradini. Un bit in più dimezza il gradino e abbassa l’errore di arrotondamento di circa 6 dB. La regola vale per un suono che sfrutta tutta la scala e i cui errori si distribuiscono in modo uniforme sul gradino.",
+        "rounding": "Un suono di 997 Hz, misurato 44 100 volte al secondo, sta con 8 bit 50 dB sopra il suo errore di arrotondamento, con i 16 bit del CD 98 dB. Se il suono entra esattamente nella frequenza di campionamento, come 1000 Hz in 8000, si ripetono pochi numeri e l’errore si scosta dalla regola.",
+        "links": "Esperimenti affini:"
+      },
+      "computed": {
+        "intro": "Qui non si risolve alcun movimento. I valori misurati sono punti di una curva coseno, e la prima misura cade su una cresta. Questo conta solo se il suono sta esattamente alla metà della frequenza di campionamento o a un suo multiplo.",
+        "sinc": "Al posto di ogni misura si mette un’onda che lì è alta quanto il valore misurato e in tutte le altre misure vale zero. Sommate, danno una curva liscia per tutti i punti.",
+        "solved": "Per un suono puro questa somma è il suono più grave con questi valori. La pagina lo disegna direttamente. Si somma solo ciò che aggiunge l’arrotondamento, sulle 16 misure più vicine da ogni lato e sfumando dolcemente. Per la distanza in decibel somma gli errori di tutte le misure finché i numeri si ripetono.",
+        "left_out": "Resta fuori tutto ciò che non è un suono puro e costante, e il debole rumore che i tecnici del suono aggiungono prima di arrotondare, perché l’errore non si senta come distorsione. Qui il filtro è ideale. E il telefono ha gradini più fini per i suoni deboli che per quelli forti; qui sono tutti uguali."
+      },
+      "symbols": {
+        "f": "frequenza del suono emesso",
+        "fs": "frequenza di campionamento: misure al secondo",
+        "n": "numero della misura: 0, 1, 2 …",
+        "N": "un numero intero",
+        "fr": "frequenza del suono che torna",
+        "step": "altezza di un gradino, se la vibrazione va da −1 a 1",
+        "Q": "bit per valore",
+        "L": "quanto l’errore di arrotondamento sta sotto il suono",
+        "x": "il suono che nasce dai numeri",
+        "t": "tempo dalla prima misura",
+        "xn": "l’n-esimo valore misurato"
+      }
+    },
+    "checks": {
+      "cases": {
+        "sampling": {
+          "fold": {
+            "title": "Sei decimi diventano quattro",
+            "setting": "6000 Hz, 10 000 misure al secondo.",
+            "reads": "Un suono a 0,6 della frequenza di campionamento ha gli stessi valori di uno a 0,4: 4000 Hz.",
+            "why": "Controlla la piega alla metà della frequenza di campionamento. Un errore di verso darebbe 6000 Hz."
+          },
+          "whistle": {
+            "title": "Il fischio dell’inizio",
+            "setting": "7000 Hz, 8000 misure al secondo.",
+            "reads": "Tutti i suoni |f + N · fₛ| hanno gli stessi valori, e torna il più piccolo: |7000 − 8000| = 1000 Hz.",
+            "why": "Controlla l’impostazione con cui la pagina comincia."
+          },
+          "disc": {
+            "title": "Il limite del CD",
+            "setting": "44 100 misure al secondo.",
+            "reads": "Un CD può conservare suoni fino a 22 050 Hz, la metà della sua frequenza di campionamento.",
+            "why": "Controlla il limite sotto il quale un suono torna giusto."
+          },
+          "sixteen": {
+            "title": "16 bit: 98 decibel",
+            "setting": "997 Hz, 44 100 misure al secondo, 16 bit.",
+            "reads": "Con un suono pieno l’errore di arrotondamento sta, secondo la regola, 98,09 dB più in basso.",
+            "why": "Controlla l’arrotondamento su numeri veri: la pagina somma 44 100 errori e arriva a 98,15 dB. A 997 Hz nessuna misura di un secondo cade nello stesso punto dell’oscillazione di un’altra."
+          },
+          "phone": {
+            "title": "Il telefono in bit",
+            "setting": "3400 Hz, 8000 misure al secondo, 8 bit.",
+            "reads": "8000 misure da 8 bit sono 64 000 bit al secondo.",
+            "why": "Controlla quanti bit servono per il suono. Il telefono distribuisce i gradini dei suoi 8 bit in modo diverso da questa pagina; la quantità è la stessa."
+          },
+          "one_bit": {
+            "title": "Un solo bit",
+            "setting": "997 Hz, 44 100 misure al secondo, 1 bit.",
+            "reads": "Con pochi gradini l’errore non si distribuisce più in modo uniforme e la regola non vale più: darebbe 7,78 dB, in realtà sono 6,44 dB.",
+            "why": "Controlla l’arrotondamento dove la regola pratica fallisce.",
+            "step": "Ogni valore diventa +½ o −½. L’errore al quadrato è in media ½ − 2/π + ¼ = 0,1134, il suono al quadrato ½. Il rapporto di 4,41 sono 6,44 dB."
+          }
+        }
+      },
+      "symbols": {
+        "sampling_fr": "suono che torna",
+        "sampling_f": "suono emesso",
+        "sampling_fs": "frequenza di campionamento",
+        "sampling_N": "un numero intero",
+        "sampling_fg": "metà della frequenza di campionamento",
+        "sampling_L": "quanto l’errore di arrotondamento sta sotto il suono",
+        "sampling_Q": "bit per valore",
+        "sampling_R": "bit al secondo"
+      }
+    }
+  }
+}

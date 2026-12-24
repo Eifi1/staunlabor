@@ -10,6 +10,7 @@ import { BufferComputed, BufferModel, BufferTrick } from "./buffer-sections";
 import { SceneView } from "./buffer-views";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/buffer";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RestartButton, RunPauseButton } from "./play-controls";
@@ -52,6 +53,7 @@ export function BufferPage() {
   return (
     <ExhibitFrame
       exhibit="buffer"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.buffer.at.glasses")}</p>

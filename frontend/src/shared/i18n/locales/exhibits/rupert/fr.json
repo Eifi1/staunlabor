@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "rupert": {
+      "at": {
+        "cubes": "Deux cubes de même taille. Un tunnel carré traverse l’un d’eux en biais, et l’autre y glisse sans que le cube percé ne tombe en morceaux.",
+        "wager": "Le prince Rupert du Rhin aurait parié là-dessus ; John Wallis raconta l’histoire en 1693 et montra que c’est possible. Une centaine d’années plus tard, Pieter Nieuwland trouva le plus grand cube qui passe à travers un cube : plus grand que lui de 6 %.",
+        "here": "Ici, vous tournez le cube, regardez le long du tunnel et voyez si l’ombre de la copie entre avec une marge dans la sienne. Il en va de même pour les cinq solides réguliers."
+      },
+      "view_passage": "Le solide vu de côté, avec les arêtes de son tunnel et la copie qui le traverse en glissant",
+      "view_shadow": "Les ombres du solide et de la copie, vues le long du tunnel",
+      "view_map": "La plus grande copie qui passe à travers un cube, pour chaque direction du tunnel",
+      "scene": {
+        "through": "passe",
+        "blocked": "ne passe pas"
+      },
+      "play": {
+        "title": "Tourner, regarder à travers, pousser",
+        "hint": "Inclinez le tunnel et tournez la copie jusqu’à ce que son ombre entre avec une marge dans celle du solide ; puis laissez-la glisser à travers. « Meilleure rotation » tourne la copie pour que la plus grande passe ; les boutons à côté posent les chemins célèbres.",
+        "caption": "À gauche, le solide de côté avec les arêtes de son tunnel (en tirets) et la copie qui le traverse ; à droite, les deux ombres le long du tunnel : celle du solide en gris, celle de la copie en vert là où elle passe et en rouge sinon, en tirets la plus grande copie à cette rotation.",
+        "wallis": "Wallis",
+        "nieuwland": "Nieuwland",
+        "known": "Chemin connu",
+        "best_turn": "Meilleure rotation",
+        "solid": "Solide",
+        "solids": {
+          "cube": "Cube",
+          "tetrahedron": "Tétraèdre",
+          "octahedron": "Octaèdre",
+          "dodecahedron": "Dodécaèdre",
+          "icosahedron": "Icosaèdre"
+        },
+        "theta_deg": "Tunnel : direction",
+        "theta_deg_hint": "Où pointe le tunnel, autour de l’axe vertical du solide. Le repère : 45°, le plan qui contient deux grandes diagonales du cube.",
+        "phi_deg": "Tunnel : inclinaison",
+        "phi_deg_hint": "De combien le tunnel s’écarte de l’axe vertical ; à 0°, il regarde une face de face. Les repères : la grande diagonale de Wallis, 54,7°, et la direction de Nieuwland, 70,5°.",
+        "copy_theta_deg": "Copie : direction",
+        "copy_theta_deg_hint": "D’où la copie est poussée dans le tunnel, autour de son axe vertical.",
+        "copy_phi_deg": "Copie : inclinaison",
+        "copy_phi_deg_hint": "De combien la copie est inclinée en traversant le tunnel. Le cube passe face en avant à 0°.",
+        "turn_deg": "Copie : rotation",
+        "turn_deg_hint": "La copie tournée autour du tunnel. Le repère est la meilleure rotation pour ces deux directions.",
+        "scale": "Plus grande copie, ainsi tournée",
+        "best": "Plus grande copie, meilleure rotation",
+        "best_note": "à {{turn}}°",
+        "rim": "Marge la plus étroite",
+        "omega": "Copie tournée dans l’espace de",
+        "status": {
+          "through": "La copie passe : il reste tout autour au moins {{rim}} % de l’arête comme marge. Ainsi tournée, même une copie {{scale}} fois plus grande passerait.",
+          "exact": "La copie entre exactement, mais il ne reste aucune marge : le solide tomberait en morceaux.",
+          "blocked": "La copie dépasse de l’ombre de jusqu’à {{rim}} % de l’arête : ainsi tournée, elle ne passe pas.",
+          "better": "Tournée à {{turn}}°, elle passerait.",
+          "shifted": "La copie est en outre décalée sur le côté, comme dans le chemin publié."
+        }
+      },
+      "map": {
+        "theta": "Tunnel : direction θ",
+        "phi": "Tunnel : inclinaison φ",
+        "wallis": "Wallis",
+        "nieuwland": "Nieuwland"
+      },
+      "trick": {
+        "caption": "La plus grande copie qui passe face en avant à travers un cube, pour chaque direction du tunnel dans un huitième de toutes les directions (les symétries du cube donnent le reste), tous les 3° : pâle sur les bords, où le tunnel est parallèle à une face et où seul un cube de même taille entre tout juste, la plus forte aux trois directions de Nieuwland. À l’intérieur au moins {{least}}, au plus {{most}} ; le cercle « Wallis » est la grande diagonale, la croix votre tunnel."
+      },
+      "sweet": {
+        "trick": "Dans presque toutes les directions, un tunnel à travers un cube laisse passer un cube de même taille. Ce n’est que lorsque le tunnel est parallèle à une face que l’ombre est un rectangle pas plus large que le cube, et il ne reste aucune marge. Dans toute autre direction, l’ombre est un hexagone, et un carré de la taille d’une face y tient (Bezdek, Guan, Hujter et Joós, 2021).",
+        "numbers": "La plus grande place n’est pas le long de la grande diagonale, où Wallis chercha (1,0353), mais à 15,8° de celle-ci : là passe le cube de Nieuwland, 1,0607 fois plus grand."
+      },
+      "model": {
+        "intro": "Un tunnel droit à travers un solide : en regardant le long du tunnel, on voit l’ombre du solide. La copie passe si son ombre entre tout entière dans celle-ci, avec une marge tout autour. Le tunnel est alors son ombre prolongée à travers le solide dans cette direction, et ce qui reste du solide tient ensemble. Steininger et Yurkevich (2023) écrivent la direction du regard avec deux angles :",
+        "view": "La direction X dans laquelle on regarde, et la projection M qui amène un point là où on le voit. Les deux lignes de M et X sont perpendiculaires entre elles.",
+        "fit_intro": "L’ombre du solide est un polygone. Chaque côté a une normale vers l’extérieur et une distance au centre, et chaque sommet de la copie, tourné et décalé, doit rester à l’intérieur de tous les côtés. Cela donne la plus grande copie pour une rotation α :",
+        "fit": "Pour chaque côté de l’ombre, la place jusqu’à lui divisée par le sommet de la copie qui va le plus loin dans sa direction : le côté le plus serré décide.",
+        "rupert": "Un solide a la propriété de Rupert s’il existe deux directions, une rotation et un décalage pour lesquels une copie plus grande que le solide lui-même tient tout entière à l’intérieur de son ombre. Le plus grand tel μ s’appelle le nombre de Nieuwland ν.",
+        "wallis_intro": "Wallis perça le long de la grande diagonale. Vu de là, le cube est un hexagone régulier, et le plus grand carré qu’il contient est un peu plus grand qu’une face :",
+        "wallis": "Le côté de l’hexagone et celui du plus grand carré qu’il contient, tous deux en arêtes k du cube.",
+        "nieuwland": "Le carré de Nieuwland : deux sommets chacun à trois quarts d’arête d’un sommet du cube, deux en face sur l’autre côté. D’après Pythagore, son côté vaut 3√2/4 d’arête ; le tunnel lui est perpendiculaire, dans la direction (2, 2, 1)/3.",
+        "numbers": "En regardant une face de face, l’ombre du cube est elle-même un carré : tournée de 45°, la copie n’y entre qu’à 0,707, retournée exactement, mais sans marge. Le long de la grande diagonale, inclinée de 54,7°, les côtés de l’hexagone mesurent 0,816 arête et le carré de Wallis 1,0353 arête, 3,5 % de plus ; un cube de même taille garde tout autour une marge de 2,4 % de l’arête. Le tunnel de Nieuwland, incliné de 70,5°, laisse passer un cube 1,0607 fois plus grand, 6 % de plus ; un cube de même taille garde une marge de 3,8 %. La copie est alors tournée dans l’espace de 45°, 69,7° et 82,1°.",
+        "solids": "Les cinq solides réguliers ont la propriété (Jerrard, Wetzel et Yuan, 2017). Les chemins publiés par Steininger et Yurkevich laissent passer des copies de 1,0145 (tétraèdre), 1,0606 (octaèdre), 1,0108 (dodécaèdre et icosaèdre) et 1,0607 (cube) ; le tétraèdre n’a pas de centre de symétrie, et sa copie doit en outre être décalée sur le côté. En 2025, les deux trouvèrent un solide convexe à travers lequel aucune copie ne passe, le « noperthèdre »."
+      },
+      "computed": {
+        "system": "Seule la copie bouge ; ce qui est calculé, c’est de la géométrie. Les sommets des deux solides sont projetés, et l’ombre est leur enveloppe convexe (méthode d’Andrew), les sommets posés sur une grille de 2⁻⁴⁰ pour qu’un arrondi dans un sinus ne simule pas un sommet. Chaque paire d’un côté de l’ombre et d’un sommet de la copie limite sa taille à h/(A cos α + B sin α) ; la meilleure rotation se trouve là où deux de ces bornes se croisent :",
+        "turn": "Là où deux bornes sont égales, il reste une équation P cos α + Q sin α = 0, résolue avec l’arc tangente. Chaque croisement est essayé, et la plus grande copie l’emporte.",
+        "cost": "C’est exact et borné : pour le cube, 24 bornes et au plus 552 croisements ; pour le dodécaèdre, aux ombres jusqu’à douze sommets, au plus 144 bornes et 20 592 croisements. Les bornes égales ne comptent qu’une fois, et un croisement n’est vérifié que là où sa propre borne permet plus que le meilleur jusque-là : quelques millisecondes dans le navigateur.",
+        "space": "La copie est le même solide tourné dans l’espace : G amène le solide à la place de la copie. Une rotation dans l’espace a la valeur propre 1, dont le vecteur propre est l’axe ; les deux autres valeurs propres sont e^(±iω), d’où sa trace 1 + 2 cos ω.",
+        "left_out": "Omis : les tunnels qui ne sont pas droits et les copies qui tournent en chemin ; la solidité d’un vrai bloc (à la taille de Nieuwland, il ne reste rien aux sommets, « mathématiquement possible, mais pratiquement impossible ») ; la recherche du meilleur chemin sur toutes les directions : la page mesure les chemins publiés, elle ne les cherche pas."
+      },
+      "symbols": {
+        "X": "la direction le long du tunnel, un vecteur unitaire",
+        "M": "la projection : où apparaît un point du solide",
+        "angles": "direction et inclinaison du tunnel",
+        "mu": "la taille de la copie, en tailles du solide",
+        "alpha": "la rotation de la copie autour du tunnel",
+        "nh": "un côté de l’ombre : sa normale extérieure et sa distance au centre",
+        "w": "les sommets de l’ombre de la copie",
+        "t": "le décalage de la copie en travers du tunnel",
+        "nu": "le nombre de Nieuwland : la plus grande copie qui passe tout court",
+        "P": "le solide, l’ensemble de ses sommets",
+        "copy_angles": "direction et inclinaison d’où la copie est vue",
+        "interior": "l’intérieur, sans le bord",
+        "a": "le côté de l’hexagone",
+        "sW": "le côté du carré de Wallis",
+        "k": "l’arête du cube",
+        "sN": "le côté du carré de Nieuwland",
+        "XN": "la direction du tunnel de Nieuwland",
+        "AB": "n·w et n_y·w_x − n_x·w_y : comment un sommet de la copie se déplace de côté en tournant",
+        "PQ": "les coefficients de l’équation du croisement",
+        "hab": "les distances des deux côtés au centre",
+        "G": "la rotation dans l’espace du solide vers la copie",
+        "E": "les deux lignes de M et X en matrice",
+        "Rt": "la rotation α autour du tunnel, dans l’espace",
+        "v": "l’axe de rotation",
+        "omega": "l’angle de rotation de la copie dans l’espace"
+      }
+    },
+    "checks": {
+      "cases": {
+        "rupert": {
+          "hexagon": {
+            "title": "Le long de la diagonale : un hexagone de côté 0,81650",
+            "setting": "Le cube, regardé le long de sa grande diagonale (1, 1, 1)/√3 : direction 45°, inclinaison 54,7° ; la copie face en avant.",
+            "reads": "La projection du cube unité dans la direction d’une grande diagonale est un hexagone régulier de côté √(2/3), et le carré unité y tient.",
+            "why": "Vérifie la projection et l’enveloppe de l’ombre sur un nombre que l’on a à la main. À la main : √(2/3) = 0,81650 arête."
+          },
+          "wallis": {
+            "title": "Le carré de Wallis : √6 − √2 = 1,03528",
+            "setting": "Comme dans le premier cas ; la copie à sa meilleure rotation.",
+            "reads": "Wallis perça parallèlement à une grande diagonale ; le meilleur tunnel dans cette direction est le plus grand carré inscrit dans l’hexagone. Son côté vaut au plus √6 − √2 ≈ 1,0353.",
+            "why": "Vérifie la recherche de la meilleure rotation : elle doit trouver le plus grand carré dans l’hexagone. À la main : √6 − √2 = 2,44949 − 1,41421 = 1,03528."
+          },
+          "nieuwland": {
+            "title": "Le carré de Nieuwland : 3√2/4 = 1,06066",
+            "setting": "Le cube, le tunnel dans la direction (2, 2, 1)/3 : direction 45°, inclinaison 70,5° ; la copie face en avant, à sa meilleure rotation.",
+            "reads": "Deux points sur deux arêtes, chacun à 3/4 du sommet commun, et deux autres placés symétriquement sur la face opposée forment un carré de côté 3√2/4 ≈ 1,0606601 ; percé perpendiculairement, le tunnel laisse passer un cube jusqu’à cette arête.",
+            "why": "Vérifie que la page trouve la plus grande copie de Nieuwland. À la main : √((3/4)² + (3/4)²) = 1,06066 ; le tunnel est perpendiculaire au carré, dont les côtés donnent au produit vectoriel (2, 2, −1), réfléchi dans le cube (2, 2, 1)."
+          },
+          "tetrahedron": {
+            "title": "Le tétraèdre : 1,0144731, comme la table",
+            "setting": "Le tétraèdre sur le chemin publié : les deux directions, la rotation et le décalage (0,1788244 ; −0,0976062) de la table.",
+            "reads": "Le nombre de Nieuwland est le plus grand μ pour lequel la projection décalée et tournée de la copie agrandie μ fois se trouve à l’intérieur de la projection du solide. Pour le tétraèdre, la table donne x, y, α, θ₁, φ₁, θ₂, φ₂ et μ = 1,014473.",
+            "why": "Vérifie projection, enveloppe, rotation et décalage sur le calcul de quelqu’un d’autre. À la main : les sommets projetés selon la définition, l’ombre emballée comme un cadeau, μ coupé en deux jusqu’à ce que chaque sommet soit tout juste dedans : 1,0144731 ; la table donne 1,014473, tronqué."
+          },
+          "octahedron": {
+            "title": "L’octaèdre : 1,0606409",
+            "setting": "L’octaèdre sur le chemin publié, sans décalage.",
+            "reads": "Comme pour le tétraèdre ; pour l’octaèdre, la table donne μ = 1,060640. Jerrard, Wetzel et Yuan avaient 1,060660.",
+            "why": "Vérifie la même chose sur un solide à centre de symétrie. À la main : 1,0606409 ; la table donne 1,060640."
+          },
+          "dodecahedron": {
+            "title": "Le dodécaèdre : 1,0108181",
+            "setting": "Le dodécaèdre sur le chemin publié, sans décalage.",
+            "reads": "Comme pour le tétraèdre ; pour le dodécaèdre, la table donne μ = 1,010818. La borne antérieure de Jerrard, Wetzel et Yuan était 1,005882.",
+            "why": "Vérifie les plus grandes ombres des cinq solides, à dix et douze sommets. À la main : 1,0108181 ; la table donne 1,010818."
+          }
+        }
+      },
+      "symbols": {
+        "rup_hex_side": "le côté de l’hexagone",
+        "rup_edge": "l’arête du cube",
+        "rup_sW": "le côté du carré de Wallis",
+        "rup_sN": "le côté du carré de Nieuwland",
+        "rup_mu": "le nombre de Nieuwland du chemin",
+        "rup_P": "le solide, ses sommets selon la table",
+        "rup_shift": "le décalage de la copie",
+        "rup_alpha": "la rotation de la copie",
+        "rup_copy": "direction et inclinaison de la copie",
+        "rup_tunnel": "direction et inclinaison du tunnel",
+        "rup_interior": "l’intérieur, sans le bord"
+      }
+    }
+  }
+}

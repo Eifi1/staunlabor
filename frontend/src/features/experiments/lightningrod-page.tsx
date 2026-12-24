@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/lightningrod";
 import { ExhibitFrame } from "./exhibit-frame";
 import { LightningrodComputed, LightningrodModel, LightningrodTrick } from "./lightningrod-sections";
 import { SceneView, ShareChart } from "./lightningrod-views";
@@ -50,6 +51,7 @@ export function LightningrodPage() {
   return (
     <ExhibitFrame
       exhibit="lightningrod"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.lightningrod.at.storm")}</p>

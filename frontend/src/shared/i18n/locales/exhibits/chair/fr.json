@@ -1,0 +1,108 @@
+{
+  "experiments": {
+    "chair": {
+      "kinds": {
+        "chair": "La chaise",
+        "skewed": "La chaise déformée",
+        "scattered": "Les tiges"
+      },
+      "at": {
+        "boxes": "Une longue boîte est posée sur une table, avec trois judas côte à côte à l’avant. Par chacun d’eux, on voit une chaise.",
+        "round": "Regardez ensuite dans la boîte par le côté : derrière le premier trou se trouve une chaise ; derrière le deuxième, une chaise déformée — des pieds de longueurs différentes, une assise qui n’est pas carrée ; derrière le troisième, des tiges suspendues en l’air qui ne se touchent nulle part."
+      },
+      "model": {
+        "directions": "Un œil derrière un trou voit des directions, pas des distances. Chaque point P peut glisser le long de sa ligne de visée depuis l’œil E, plus près ou plus loin, sans que l’image change :",
+        "skewed": "La chaise déformée fait glisser chaque point d’un facteur qui varie continûment sur la chaise. Cette transformation conserve chaque droite passant par l’œil : les tiges droites restent droites et les jonctions restent jointes — c’est une chaise, mais pas celle que vous croyez :",
+        "scattered": "Les tiges glissent chacune d’un facteur qui lui est propre. Chacune reste une tige orientée de la même façon, mais deux tiges qui se rejoignaient à une jonction ne se rencontrent plus que sur la ligne de visée, à deux profondeurs différentes.",
+        "cave": "Platon raconte des prisonniers dans une caverne qui ne voient que des ombres sur la paroi et les prennent pour les choses elles-mêmes. Le judas est cette paroi : une image, et une infinité d’objets qui pourraient la projeter. La vue autour de la boîte, c’est sortir de la caverne."
+      },
+      "sweet": {
+        "question": "Quelle précision faut-il au trou ? Si l’œil se décale latéralement de δ, deux points alignés aux distances d₁ et d₂ s’écartent d’environ",
+        "tolerance": "Pour ces boîtes, une jonction des tiges s’ouvre jusqu’à une minute d’arc — ce que distingue un œil exercé — après seulement {{tolerance}} mm. Un second œil, à {{baseline}} mm sur le côté, voit les écarts larges de {{binocular}}° : d’où un trou, et un œil.",
+        "brain": "Que les tiges paraissent encore une chaise à travers un trou plus large, c’est l’œuvre du cerveau : la pupille brouille un peu chaque point, et un écart flou à la mauvaise profondeur est lu comme une chaise, parce que les chaises existent. La chaise déformée ne se défait jamais — bouger l’œil ne fait que plier sa forme."
+      },
+      "figures": {
+        "tolerance": "L’œil peut bouger",
+        "binocular": "Écart, second œil",
+        "acuity": "L’œil distingue",
+        "joints": "Jonctions"
+      },
+      "equations": {
+        "slide": "Où un point peut aller sans que l’image change : n’importe où sur la droite qui va de l’œil à travers lui, plus près ou plus loin.",
+        "skew": "Une seule règle pour toute la chaise : chaque point glisse d’un facteur qui dépend de l’endroit où il se trouve, si bien que les tiges droites restent droites.",
+        "gap": "À quelle distance l’un de l’autre paraissent deux points alignés une fois que l’œil a bougé : plus leurs distances diffèrent, plus vite ils s’écartent."
+      },
+      "symbols": {
+        "p": "un point de la chaise",
+        "p_moved": "l’endroit où ce point est déplacé",
+        "eye": "l’œil, au trou",
+        "lambda": "jusqu’où le long de sa ligne de visée : au-dessus de 1 plus loin, en dessous de 1 plus près",
+        "w": "une direction fixe qui détermine comment le facteur varie sur la chaise",
+        "dot": "le produit scalaire : jusqu’où le point s’étend dans cette direction",
+        "gap": "l’angle entre les deux points, tels que l’œil les voit",
+        "delta": "de combien l’œil s’est déplacé latéralement",
+        "distances": "les distances des deux points à l’œil"
+      },
+      "auto": "Automatique : un tour complet",
+      "auto_hint": "La vue reste deux secondes aux trous, puis fait une fois le tour de la chambre et revient. Touchez un curseur pour reprendre la main.",
+      "views": {
+        "title": "Dans la chambre",
+        "hint": "Tournez et inclinez la vue : les trois bougent ensemble. À 0° et 0°, vous regardez depuis l’emplacement exact des trous — et les trois deviennent une seule chaise.",
+        "view": "{{name}}, vue depuis le point d’observation tourné",
+        "align": "Regarder par les trous",
+        "aligned": "Par les trous : une chaise, trois fois",
+        "apart": "D’ici : trois choses différentes",
+        "turn": "Tourner",
+        "tilt": "Incliner",
+        "eye": "Œil décalé de côté",
+        "eye_hint": "À 65 mm, c’est l’autre œil qui regarde."
+      }
+    },
+    "checks": {
+      "cases": {
+        "chair": {
+          "one_picture": {
+            "title": "Par le trou : une image",
+            "setting": "Regard exactement par le judas, sans rotation ni inclinaison.",
+            "reads": "Un point (X, Y, Z) arrive dans l’image en (f·X/Z, f·Y/Z) ; tous les points d’une même ligne de visée arrivent au même endroit.",
+            "why": "Vérifie que la chaise déformée et les tiges dispersées donnent, coin par coin, l’image de la chaise : les images sont à 10⁻¹⁶ l’une de l’autre, c’est-à-dire pas du tout."
+          },
+          "straight_rods": {
+            "title": "Déformée, mais droite",
+            "setting": "La chaise déformée : un point à ¼, ½ et ¾ de chaque tige.",
+            "reads": "Une transformation projective conserve les droites : la chaise déformée a des tiges droites qui se rejoignent aux coins.",
+            "why": "Vérifie la déformation de la page : les points sont à 10⁻¹⁶ m de la tige, c’est-à-dire dessus."
+          },
+          "parallax": {
+            "title": "Jusqu’où l’œil peut bouger",
+            "setting": "Les tiges dispersées ; l’œil déplacé latéralement ou vers le haut jusqu’à ce que le premier coin s’ouvre d’une minute d’arc.",
+            "reads": "Deux points d’une même ligne de visée, à d₁ et d₂, s’écartent de δ·sin φ·|1/d₁ − 1/d₂| quand l’œil se déplace de δ.",
+            "why": "Vérifie les 0,16 mm qu’indique la page : moins que le judas. La page les trouve par dichotomie, ici c’est la formule ; les deux concordent à 4 · 10⁻⁵ près.",
+            "step": "La source donne la vitesse à laquelle un point se déplace perpendiculairement à la ligne de visée, V·sin φ/d. Pour deux points, la différence ; pour un petit déplacement, δ au lieu de V·t."
+          },
+          "second_eye": {
+            "title": "Ce que voit le second œil",
+            "setting": "Les tiges dispersées, le second œil à 65 mm à côté du premier.",
+            "reads": "Pour de petits angles, les coins s’écartent de b·sin φ·|1/d₁ − 1/d₂|.",
+            "why": "Vérifie les 6,6° de la page, la raison du judas unique. La formule donne 1,7 % de trop, car 65 mm ne sont pas un petit pas pour des tiges à un demi-mètre ; la page calcule l’angle exactement.",
+            "step": "La source donne la disparité pour de petits angles ; les 65 mm sont l’écart entre les yeux d’un adulte, d’après la seconde (environ 63 mm en moyenne)."
+          }
+        }
+      },
+      "symbols": {
+        "xy": "position dans l’image",
+        "XYZ": "la position du point vue de l’œil, Z vers l’avant",
+        "focal": "la distance de l’écran à l’œil",
+        "P": "un point de la chaise",
+        "eye": "l’œil au judas",
+        "w": "la déformation",
+        "delta": "le déplacement de l’œil",
+        "alpha": "acuité visuelle, une minute d’arc",
+        "phi": "angle entre le déplacement et la ligne de visée",
+        "d12": "les distances des deux extrémités à l’œil",
+        "eta": "angle entre les deux extrémités",
+        "b": "écart entre les yeux"
+      }
+    }
+  }
+}

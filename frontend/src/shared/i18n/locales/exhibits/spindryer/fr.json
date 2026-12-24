@@ -1,0 +1,190 @@
+{
+  "experiments": {
+    "spindryer": {
+      "at": {
+        "machine": "Un lave-linge essore. Presque tout le linge est réparti le long de la paroi du tambour. Seule une serviette mouillée colle d’un côté, sans rien en face pour l’équilibrer. À chaque tour, elle tire le tambour dans toutes les directions.",
+        "play": "Réglez le poids de la serviette, la vitesse du tambour, et s’il est vissé à la carrosserie ou suspendu à des ressorts. Quand la machine reste-t-elle en place, et quand part-elle ?"
+      },
+      "view_scene": "Le lave-linge de face sur le sol : le tambour avec la serviette mouillée, en tirets sa place de départ",
+      "view_chart": "La force sur la carrosserie selon la vitesse, vissé et sur ressorts, avec la limite que tiennent les pieds",
+      "view_trick": "Trois tambours, lent, à son propre rythme et rapide : où est le tambour, où est le centre de masse commun",
+      "scene": {
+        "rpm": "{{rpm}} tr/min",
+        "place": "à sa place",
+        "left": "{{cm}} cm vers la gauche",
+        "right": "{{cm}} cm vers la droite"
+      },
+      "chart": {
+        "up": "force sur la carrosserie en N",
+        "along": "tours par minute",
+        "bolted": "vissé",
+        "springs": "sur ressorts",
+        "hold": "les pieds tiennent {{n}} N",
+        "caption": "Ce qui arrive à la carrosserie quand le tambour tourne régulièrement. Au-dessus de la ligne en tirets, les pieds glissent. Le point, c’est la machine maintenant."
+      },
+      "trick": {
+        "rpm": "{{rpm}} tr/min",
+        "centre": "centre : {{mm}} mm",
+        "caption": "La serviette est toujours à droite, le tambour tourne dans le sens antihoraire. Croix : l’axe au repos. Point coloré : le centre de masse commun ; dessous, le rayon de son cercle. Les distances sont très agrandies."
+      },
+      "play": {
+        "title": "Essorer",
+        "hint": "Laissez le tambour prendre de la vitesse, une fois sur ressorts et une fois vissé. Au ralenti, on voit la serviette entraîner le tambour.",
+        "caption": "En tirets : la place de départ. L’écart du tambour est dessiné quatre fois plus grand, au plus jusqu’au bord. Quand il tourne vite, la serviette se fond en un anneau.",
+        "mount": "Comment le tambour est-il fixé ?",
+        "mounts": {
+          "springs": "sur ressorts",
+          "bolted": "vissé"
+        },
+        "rpm": "Vitesse d’essorage",
+        "rpm_unit": "tr/min",
+        "rpm_hint": "La vitesse du tambour une fois lancé par le moteur, 100 tr/min de plus chaque seconde. Le repère : le rythme propre du tambour sur ses ressorts.",
+        "lump": "Serviette d’un côté",
+        "lump_hint": "Le linge mouillé que rien n’équilibre en face. Le repère : 0,5 kg, comme dans une étude sur les lave-linge.",
+        "friction": "Adhérence des pieds",
+        "friction_hint": "Quelle part du poids les pieds peuvent tenir de côté : à 0,3, trois dixièmes. Le repère est une hypothèse.",
+        "damping": "Amortissement",
+        "damping_hint": "À quel point les amortisseurs freinent le tambour. À 1, il n’oscille plus après un choc. Comparez les repères 0,1 et 0,7.",
+        "stiffness": "Raideur des ressorts",
+        "stiffness_hint": "Tous les ressorts ensemble : la force qu’il faut pour déplacer le tambour. Des ressorts plus souples ralentissent son rythme propre.",
+        "figures": "À {{rpm}} tr/min constants",
+        "pull_tile": "Traction de la serviette",
+        "kg_tile": "Autant que pèsent",
+        "force_tile": "Force sur la carrosserie",
+        "hold_tile": "Les pieds tiennent",
+        "slips_tile": "Glisse d’abord à",
+        "never": "ne glisse pas jusqu’à 1600 tr/min",
+        "swing_tile": "Écart du tambour",
+        "own_tile": "Rythme propre du tambour",
+        "no_springs": "aucun sans ressorts",
+        "dry_tile": "Poussée sur l’eau, fois son poids",
+        "moisture_tile": "Eau restant dans le linge",
+        "not_listed": "La source donne 1000 à 1600 tr/min",
+        "status": {
+          "still": "La machine est à l’arrêt. Lancez-la.",
+          "even": "Rien n’est d’un seul côté : le tambour tourne tranquillement.",
+          "faster": "Le tambour accélère. La machine tient en place.",
+          "slower": "Le tambour ralentit. La machine tient en place.",
+          "own": "Le tambour tourne près de son rythme propre et s’écarte plus que lors d’un essorage rapide. La machine tient en place.",
+          "walks": "Les pieds glissent : par moments, la serviette pousse plus fort qu’ils ne tiennent.",
+          "jumps": "La serviette tire plus fort que ne pèse la machine. Une vraie sauterait ; dans le modèle, elle glisse seulement.",
+          "stands": "La machine tient en place : {{force}} N arrivent à la carrosserie, les pieds tiennent {{hold}} N.",
+          "wall": "La machine a parcouru {{wall}} cm et touche le mur."
+        }
+      },
+      "model": {
+        "intro": "Dans le modèle, la machine a deux parties : la carrosserie, 26,8 kg, et le tambour avec sa cuve, le linge et les poids, 40 kg en tout. Une serviette de 0,5 kg colle à la paroi, à 25 cm de l’axe ; le reste du linge est bien réparti.",
+        "pull": "Pour que la serviette reste sur son cercle, le tambour doit sans cesse la tirer vers l’intérieur. La serviette tire le tambour vers l’extérieur tout aussi fort. Deux fois plus vite, c’est quatre fois plus fort.",
+        "pull_numbers": "À 1400 tr/min, cela fait 2687 N, autant que le poids de 274 kg. La machine entière pèse 66,8 kg.",
+        "slip": "La force sur la carrosserie tourne elle aussi. Elle pousse la machine de côté et, quand elle pointe vers le haut, elle la soulève, si bien que les pieds tiennent moins. Au pire moment d’un tour, les pieds tiennent tout juste tant que cette inégalité est vraie.",
+        "slip_numbers": "Avec un frottement de 0,3, les pieds tiennent 188 N. Si le tambour est vissé, la limite est dépassée à partir de 371 tr/min. Les premières machines n’avaient pas de suspension. Selon Wikipédia, elles essoraient à 300 tr/min et tremblaient quand même souvent. Notre serviette tire avec 123 N à 300 tr/min.",
+        "way": "La direction que prend la machine dépend du sens de rotation. Avec le tambour vissé, elle va dans le modèle là où roulerait une roue tournant dans ce sens, de 2,8 cm par seconde à 600 tr/min. Sur ressorts, ce peut être l’inverse : avec 2 kg d’un côté, elle va dans le sens de la roue à 140 tr/min et dans l’autre à 160.",
+        "springs": "Aujourd’hui, le tambour est suspendu à des ressorts, et des amortisseurs freinent son mouvement. Il peut donc céder et décrit lui-même un petit cercle. Seul ce que transmettent ressorts et amortisseurs arrive à la carrosserie.",
+        "swing": "Voilà jusqu’où le tambour s’écarte. Ce qui compte, c’est la proximité entre la vitesse et le rythme propre du tambour. Quand les deux coïncident, r vaut 1 et l’écart est grand. S’il tourne bien plus vite, il ne reste que la première fraction, qui ne dépend plus de la vitesse.",
+        "swing_numbers": "Des ressorts de 10 kN/m et 40 kg donnent un rythme propre de 151 oscillations par minute. À 151 tr/min constants, le tambour s’écarte de 15,6 mm, à 1400 tr/min de 3,2 mm seulement. La machine passe donc vite ce cap ; dans le modèle, l’écart atteint alors 13 mm au plus. On trouve aussi de telles vitesses critiques ici :",
+        "share": "Voilà ce qui, de la traction de la serviette, arrive à la carrosserie. Quand le tambour tourne bien plus vite que son rythme propre, ce n’est plus qu’une petite part.",
+        "share_numbers": "Les amortisseurs aident et nuisent à la fois. Avec un amortissement de 0,1, il arrive 159 N à 151 tr/min et 67 N à 1400 tr/min. Avec 0,7, ce n’est que 38 N à 151 tr/min, mais 407 N à 1400 tr/min, et la machine glisse dès 641 tr/min. Un poids qui oscille avec l’ensemble calme autrement :",
+        "centre": "Le tambour et la serviette ont un centre de masse commun. Seule la force des ressorts et des amortisseurs le fait tourner. Si peu de force arrive à la carrosserie, son cercle est donc petit lui aussi.",
+        "concrete": "Selon Wikipédia, beaucoup de lave-linge à hublot portent un bloc de béton de 25 kg. Il rend le tambour plus difficile à ébranler. Sans lui, il y aurait ici 15 kg au lieu de 40, et à 1400 tr/min le tambour s’écarterait de 8,6 mm au lieu de 3,2 mm.",
+        "dry": "C’est pour cela qu’on essore : l’eau pousse vers l’extérieur, à travers les trous du tambour, autant de fois plus fort qu’avec son propre poids.",
+        "dry_numbers": "À 1400 tr/min, c’est 548 fois. Selon Wikipédia, il reste 60 % d’eau dans le linge à 1000 tr/min, environ 50 % à 1400 et 45 % à 1600, par rapport au poids du linge sec. Entre ces valeurs, cette page trace des lignes droites.",
+        "sorting": "La machine se défend aussi elle-même. À partir de 60 tr/min, le linge reste collé à la paroi pendant tout le tour. Selon Wikipédia, certaines machines tournent d’abord à 100, puis à 75 tr/min avant d’essorer, et lisent sur le moteur à quel point le linge est mal réparti. Puis elles l’aèrent et réessaient. Si le balourd est trop grand, elles essorent plus lentement ou renoncent."
+      },
+      "computed": {
+        "system": "La machine est calculée pas à pas, 2000 pas pour chaque seconde. x et y disent où est le tambour dans la carrosserie, V à quelle vitesse la carrosserie glisse.",
+        "equations": "Les deux premières lignes : la serviette entraîne le tambour, les ressorts le rappellent, les amortisseurs le freinent. La troisième : ces mêmes ressorts et amortisseurs poussent la carrosserie, et les pieds résistent. La quatrième : les pieds ne donnent pas plus de frottement que cela. Tant que la vitesse monte, un petit terme s’ajoute aux deux premières lignes.",
+        "solved": "L’oscillation du tambour est calculée par la méthode de Runge-Kutta. Le frottement est retiré à chaque pas ; il peut arrêter la carrosserie, mais pas la pousser dans l’autre sens. Le moteur ajoute 100 tr/min chaque seconde. Les courbes et les chiffres à côté du dessin valent pour une rotation constante et une machine immobile ; ils viennent directement des formules.",
+        "left_out": "L’amortissement de 0,1, le frottement de 0,3 et l’allure du moteur sont des hypothèses. Ici, la carrosserie ne peut que glisser de côté. Une vraie machine pivote aussi sur ses pieds, et une vitesse plus faible suffit pour cela ; elle peut donc partir plus tôt. Si la serviette tire plus fort que ne pèse la machine, une vraie sauterait, ici avec le tambour vissé dès 692 tr/min. Le modèle la laisse au sol. Le tambour ne cogne jamais la carrosserie, la serviette garde son poids, et les vrais amortisseurs frottent plutôt."
+      },
+      "sweet": {
+        "trick": "Le tambour et la serviette n’ont pas leur centre de masse sur l’axe, mais un peu à côté, vers la serviette. Si l’axe est fixe, la carrosserie doit sans cesse entraîner ce centre en cercle. Si le tambour est suspendu souplement, l’axe peut céder. Quand il tourne vite, le centre de masse reste presque immobile, et le tambour tourne autour de lui.",
+        "numbers": "À 1400 tr/min, le centre de masse décrit un cercle de 3,1 mm de rayon si le tambour est vissé, et de 0,08 mm seulement sur ressorts. Au lieu de 2687 N, 67 N arrivent à la carrosserie, et les pieds tiennent 188 N. Mais en chemin, il y a un endroit où les ressorts nuisent : à 151 tr/min, ce sont 159 N au lieu de 31 N. Avec plus de linge d’un côté, cela ne suffit pas : avec 2 kg, la machine du modèle glisse même sur ressorts pendant l’accélération et finit à un peu plus de 4 cm de sa place.",
+        "resonance": "Ce qui se passe quand le rythme tombe juste, on le voit aussi ici :"
+      },
+      "symbols": {
+        "F": "traction de la serviette sur le tambour",
+        "mu": "masse de la serviette",
+        "R": "rayon du tambour",
+        "omega": "vitesse de rotation : 1400 tr/min font 147 rad/s",
+        "FT": "force qui arrive à la carrosserie",
+        "friction": "frottement des pieds sur le sol",
+        "W": "poids de la machine entière",
+        "M": "masse de la carrosserie",
+        "m": "masse du tambour avec cuve, linge et poids",
+        "g": "accélération de la chute libre",
+        "X": "écart du tambour",
+        "r": "vitesse divisée par le rythme propre",
+        "omega_n": "rythme propre du tambour sur les ressorts",
+        "k": "raideur de tous les ressorts ensemble",
+        "zeta": "amortissement ; à partir de 1, le tambour n’oscille plus",
+        "s": "rayon du cercle que décrit le centre de masse commun",
+        "z": "poussée sur l’eau, en multiples de son poids",
+        "xy": "position du tambour dans la carrosserie, vers la droite et vers le haut",
+        "V": "vitesse de la carrosserie sur le sol",
+        "theta": "angle où se trouve la serviette à cet instant",
+        "c": "force des amortisseurs",
+        "Rf": "frottement par lequel les pieds résistent"
+      }
+    },
+    "checks": {
+      "cases": {
+        "spindryer": {
+          "pull": {
+            "title": "La traction de la serviette à 1400 tr/min",
+            "setting": "0,5 kg de serviette, tambour vissé, frottement 0,3, 1400 tr/min.",
+            "reads": "Wikipédia : la force est le balourd fois le carré de la vitesse de rotation, le balourd est la masse fois la distance à l’axe.",
+            "why": "Vérifie la force dont tout dépend : 2687 N. Avec le tambour vissé, elle arrive tout entière à la carrosserie."
+          },
+          "dry": {
+            "title": "715 fois plus lourde",
+            "setting": "0,5 kg de serviette, sur ressorts de 10 kN/m, amortissement 0,1, frottement 0,3, 1600 tr/min.",
+            "reads": "Wikipédia (de) : dans un tambour de 50 cm, l’eau est pressée hors du linge à 1600 tr/min avec 715 fois son poids.",
+            "why": "Vérifie la poussée sur l’eau : 715,7. La source arrondit à 715 ; 0,2 % est admis."
+          },
+          "own": {
+            "title": "Le rythme propre : 151 par minute",
+            "setting": "0,5 kg de serviette, sur ressorts de 10 kN/m, amortissement 0,1, frottement 0,3, 151 tr/min.",
+            "reads": "Nguyen, Nguyen et Choi (2014) comptent avec 10 kN/m et 40 kg. Ils écrivent que les lave-linge ont leur première résonance vers 100 à 200 tr/min.",
+            "why": "Vérifie où l’oscillation du tambour s’amplifie : à 151 tr/min, au milieu de la plage citée."
+          },
+          "swing": {
+            "title": "L’écart du tambour à 300 tr/min",
+            "setting": "0,5 kg de serviette, sur ressorts de 10 kN/m, amortissement 0,1, frottement 0,3, 300 tr/min.",
+            "reads": "Le même article, équation 13 : l’écart à partir de la masse, de la distance, du rythme propre et de l’amortissement.",
+            "why": "Vérifie la marche calculée pas à pas : après 20 secondes à 300 tr/min constants, le tambour s’écarte de 4,15 mm, comme le dit la formule."
+          },
+          "share": {
+            "title": "De forts amortisseurs transmettent beaucoup de force",
+            "setting": "0,5 kg de serviette, sur ressorts de 10 kN/m, amortissement 0,7, 1000 tr/min. Frottement 0,8, pour que la machine tienne en place.",
+            "reads": "Le même article, équation 10 : la part de la force qui arrive à la carrosserie ; avec elle, la traction de la serviette selon Wikipédia.",
+            "why": "Vérifie le revers de l’amortissement à grande vitesse : il arrive 291 N."
+          },
+          "slip": {
+            "title": "Dès 371 tr/min, elle glisse",
+            "setting": "0,5 kg de serviette, tambour vissé, frottement 0,3, 400 tr/min.",
+            "reads": "COMSOL : un lave-linge commence à se déplacer quand le frottement maximal que donne le sol est tout juste épuisé.",
+            "why": "Vérifie la marche calculée pas à pas : par moitiés, on cherche la plus petite vitesse à laquelle la carrosserie bouge, 370,6. La marche ne tombe sur le pire angle qu’à un pas près ; 0,1 % est admis.",
+            "step": "La force F pointe à l’angle θ au-dessus de l’horizontale. Les pieds tiennent tant que F cos θ ≤ μ(W + F sin θ), donc F(cos θ − μ sin θ) ≤ μW. La parenthèse vaut au plus √(1 + μ²). Cela donne F = μW/√(1 + μ²) = 188 N, et F = m_u R ω² donne la vitesse."
+          }
+        }
+      },
+      "symbols": {
+        "spindryer_F": "traction de la serviette sur le tambour",
+        "spindryer_mu": "masse de la serviette",
+        "spindryer_R": "rayon du tambour",
+        "spindryer_omega": "vitesse de rotation : 1400 tr/min font 147 rad/s",
+        "spindryer_FT": "force qui arrive à la carrosserie",
+        "spindryer_friction": "frottement des pieds sur le sol",
+        "spindryer_W": "poids de la machine entière",
+        "spindryer_m": "masse du tambour avec cuve, linge et poids",
+        "spindryer_g": "accélération de la chute libre",
+        "spindryer_X": "écart du tambour",
+        "spindryer_r": "vitesse divisée par le rythme propre",
+        "spindryer_k": "raideur de tous les ressorts ensemble",
+        "spindryer_zeta": "amortissement ; à partir de 1, le tambour n’oscille plus",
+        "spindryer_z": "poussée sur l’eau, en multiples de son poids",
+        "spindryer_n": "vitesse du tambour"
+      }
+    }
+  }
+}

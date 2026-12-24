@@ -1,0 +1,148 @@
+{
+  "experiments": {
+    "caustic": {
+      "at": {
+        "cup": "A cup of coffee stands in the sun, or a ring lies on a table under a lamp. Inside, on the coffee or on the table, a bright curve appears: two arcs that meet in a sharp point.",
+        "heart": "The point always points away from the light. Turn the cup, and the curve stays where it is; walk round it with a lamp, and the curve turns with the lamp.",
+        "lamp": "Hold the lamp right at the rim, and the curve grows rounder and its point moves closer to the middle: a true heart shape, the cardioid."
+      },
+      "cup_view": "The cup from above: the light falling in and the bright curve on the coffee",
+      "play": {
+        "title": "Light into the cup",
+        "hint": "Drag the sun or the lamp round the cup, and give the light more rays until the bright curve stands out.",
+        "light": "Light",
+        "lights": {
+          "sun": "Sun",
+          "lamp": "Lamp"
+        },
+        "reflections": "Reflections at the wall",
+        "reflections_value": {
+          "1": "One",
+          "2": "Two"
+        },
+        "rays": "Rays",
+        "rays_hint": "How many rays the light is drawn with, each carrying the same share of it: with few you see each one, with many only where they pile up.",
+        "direction": "Light comes from",
+        "direction_hint": "The light's direction, seen from the cup's middle: 0° from the right, 90° from the top of the picture.",
+        "curve": "Show the curve",
+        "curve_hint": "Draws the computed curve the rays touch, dashed, and marks where the middle rays meet.",
+        "sun": "Sun",
+        "lamp": "Lamp",
+        "far": "{{distance}} R away",
+        "caption": "The cup from above, its radius R. Bright where many rays cross. Drag the sun or the lamp.",
+        "status": "The middle rays meet {{meet}} R from the middle, on the side away from the light: the heart's point.",
+        "status_second": "After the second reflection they meet again, {{meet}} R from the middle, on the light's side."
+      },
+      "figures": {
+        "meet": "Point from the middle",
+        "length": "Length of the curve",
+        "meet_second": "Second point from the middle",
+        "length_second": "Length of the second curve"
+      },
+      "change": {
+        "title": "Move the lamp away",
+        "hint": "Move the lamp from the rim further and further away: its light becomes more and more like the sun's.",
+        "distance": "Lamp's distance from the middle",
+        "distance_hint": "In the cup's radius R: 1 is on the rim. Moving it switches the light to the lamp.",
+        "chart_hint": "Where the middle rays meet, against the lamp's distance: from R/3 with the lamp on the rim towards the sun's R/2.",
+        "chart": {
+          "lamp": "Lamp",
+          "sun": "Sun",
+          "meet": "Point, from the middle",
+          "distance": "Lamp's distance"
+        }
+      },
+      "model": {
+        "intro": "Seen from above, the cup's wall is a round mirror. A ray of light meeting it is thrown back at the angle it came in.",
+        "reflect": "The ray's direction before and after the wall: mirrored at the wall's normal, so the angle out equals the angle in.",
+        "cross": "Rays that meet the wall a little apart are thrown back a little differently and cross. Where neighbouring rays cross, the light piles up: on the curve that every reflected ray touches, the caustic.",
+        "touch": "How far from the wall a ray touches the curve: from the angle at which it meets the wall and how far back its light comes from (Coddington's equation for a round mirror).",
+        "sun": "The sun is so far away that 1/s is nought: each ray touches the curve a quarter of the way across the cup. For the middle ray, θ = 0, that is R/2: the heart's point lies halfway between the wall and the middle, at the focus of a round mirror.",
+        "nephroid": "Together the sun's rays draw half a nephroid, the 'kidney curve': the ray meeting the wall at the angle φ round the cup touches it at this point (the sun on the left, the middle at nought).",
+        "lamp": "A lamp on the rim sends its light from s = 2R·cos θ back: each ray touches the curve a third of the way across. The rays draw the cardioid, the 'heart curve': its point lies R/3 from the middle, and from there, at the angle ψ from the lamp's direction, the curve lies r away.",
+        "twice": "Followed through a second reflection, the rays touch a second curve. Its point lies on the light's side: a quarter of the radius from the middle for the sun, a fifth for a lamp on the rim."
+      },
+      "symbols": {
+        "d": "Direction of the ray before the wall",
+        "r_out": "Direction of the ray after the wall",
+        "n": "The wall's normal, pointing out of the cup",
+        "s": "Distance back along the ray to where its light comes from",
+        "s_touch": "Distance from the wall to where the ray touches the curve",
+        "R": "The cup's radius",
+        "theta": "Angle at which the ray meets the wall, from its normal",
+        "xy": "Point of the curve, from the cup's middle",
+        "phi": "Where the ray meets the wall, as an angle round the cup",
+        "r": "Distance of the curve from its point",
+        "psi": "Angle from the direction towards the lamp"
+      },
+      "sweet": {
+        "near": "The trick: rays near the middle all cross the middle line at almost the same point. A ray a fifth of the radius off the middle crosses it only 0.01 R further out than the middle ray. There the light of many rays lands together: the heart's point.",
+        "arcs": "Rays further out cross ever further from the middle: half the radius off, at 0.58 R; seven tenths off, at 0.70 R. Each of them touches the curve before it crosses, and together they draw its two arcs – bright, because there every ray has its neighbours on top of it.",
+        "lamp": "A lamp on the rim is close: its rays come back more steeply and cross nearer the middle, R/3 from it. The further away the lamp, the closer its point comes to the sun's, R/2.",
+        "chart_hint": "Where each once reflected ray crosses the line from the light through the middle, against how far off the middle it runs. Where the curve is flat, many rays land at almost the same place.",
+        "chart": {
+          "sun": "Sun",
+          "lamp": "Lamp on the rim",
+          "crossing": "Crossing, from the middle",
+          "offset": "Ray's distance from the middle"
+        }
+      },
+      "computed": {
+        "system": "The page follows each ray with vectors: from where it crosses the rim to the wall, reflected there, across to the wall again, and once more for two reflections; there the light stops. The picture is every ray's length in each of 240 × 240 cells, softened over each cell's neighbours on the screen, each ray carrying an equal share of the light: the sun's rays evenly across the cup, the lamp's evenly over its angles.",
+        "curve": "The dashed curve is each ray's point by Coddington's equation, for 2001 rays from one edge to the other. The tests hold it to where two rays a hair apart cross, the sun's to the nephroid and the lamp's to the cardioid. The sun's curve is 3 R long, one and a half times the cup's width; the cardioid 16/3 R, about 5.33 R.",
+        "check": "In the sun's picture the brightest cell lies at the heart's point. The computing happens in your browser, with the same formulas as the site's engine.",
+        "left_out": "Left out: the third dimension. In a cup the light comes in from above, over the rim; the wall stands upright, so it turns the light's way across the cup as here and leaves its slant alone, and the curve seen from above is this one. But the near wall shades part of the coffee, and with the sun high, light reflected low on the wall reaches the coffee before the curve. The wall here reflects all the light, at every angle; glaze reflects only part of it, a polished ring most. The light is followed through one or two reflections, no more. The sun's size, which blurs the point a little, and the light's colours are left out too."
+      }
+    },
+    "checks": {
+      "cases": {
+        "caustic": {
+          "nephroid": {
+            "title": "The sun's curve is the nephroid",
+            "setting": "Sun from below; the ray meeting the wall at φ = 60°, half the radius off the middle.",
+            "reads": "Parallel rays reflected by half a circle of radius 4 touch a nephroid: the ray from the circle's point 4(cos φ, sin φ) touches it at (3 cos φ + cos 3φ, 3 sin φ + sin 3φ). Divided by 4 for the cup.",
+            "why": "Checks the drawn curve point by point: the page puts the point by Coddington's equation along the traced ray, the source by the nephroid's formula. Both find it √7/4 = 0.661 R from the middle."
+          },
+          "cusp": {
+            "title": "The point: half the radius",
+            "setting": "Sun from the left; the middle ray.",
+            "reads": "A round mirror's focal length is half its radius: the middle rays meet R/2 before the wall, so R/2 from the middle.",
+            "why": "Checks the heart's point, the figure the page states: 0.5 R from the middle, on the side away from the sun."
+          },
+          "length": {
+            "title": "The length of the sun's curve",
+            "setting": "Sun from the left, one reflection.",
+            "reads": "The nephroid is 24a long; on the source's circle of radius 4 it has a = 1, so a = R/4 in the cup.",
+            "why": "Checks the curve as a whole, not one point: 3 R. The page measures it as 2000 straight pieces, which cut its bends 4 · 10⁻⁷ of it short.",
+            "step": "The sun lights one half of the wall, so its rays draw one half of the nephroid, from wall to wall through the point: 24a/2 = 12a = 3R."
+          },
+          "cardioid": {
+            "title": "A lamp on the rim: the cardioid",
+            "setting": "Lamp on the rim, on the right; the middle ray.",
+            "reads": "A light source on the rim of a circle: the reflected rays touch the cardioid r = 2(1 + cos φ), the circle having radius 3 and its middle at (1, 0), the lamp on the right. Its point, where r = 0, is the origin: 1 from the circle's middle, a third of its radius.",
+            "why": "Checks the lamp's curve: its point R/3 from the middle, on the side away from the lamp, nearer the middle than the sun's R/2."
+          },
+          "twice": {
+            "title": "After a second reflection",
+            "setting": "Sun from the left, two reflections; the middle ray.",
+            "reads": "1/d_o + 1/d_i = 1/f with f = R/2: the middle rays, gathered R/2 before the far wall, are 3R/2 before the near wall, which gathers them again 3R/4 before it.",
+            "why": "Checks the second curve's point: R/4 from the middle, on the side of the sun.",
+            "step": "The source's mirror equation, used twice: the first reflection's point is the near wall's object, d_o = 2R − R/2 = 3R/2; then 1/d_i = 2/R − 2/(3R) gives d_i = 3R/4, and R − 3R/4 = R/4."
+          }
+        }
+      },
+      "symbols": {
+        "caustic_point": "point of the curve the ray touches, on a circle of radius 4",
+        "caustic_phi": "the circle's point the ray is reflected at, as an angle",
+        "caustic_f": "focal length",
+        "caustic_R": "the cup's radius",
+        "caustic_meet": "where the middle rays meet, from the middle",
+        "caustic_L": "length of the curve",
+        "caustic_a": "the nephroid's size, the radius of its rolling circle",
+        "caustic_r": "distance of the cardioid from its point",
+        "caustic_do": "object distance",
+        "caustic_di": "image distance"
+      }
+    }
+  }
+}

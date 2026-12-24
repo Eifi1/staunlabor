@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "bucket": {
+      "view_scene": "Der Stift im Kasten von der Seite, darauf das Gefäss im Schnitt, und der Schall als Ringe",
+      "view_chart": "Der Pegel in 1 m über dem Ton, für den Stift allein und das Gefäss offen und mit Deckel",
+      "view_trick": "Wie gut eine Fläche ihre Bewegung als Schall abgibt, über ka",
+      "at": {
+        "pin": "Aus einem Kasten ragt ein Metallstift. Ein Antrieb lässt ihn im Takt der Musik auf und ab zittern, bei 440 Hz um weniger als einen Tausendstelmillimeter. Wer das Ohr daneben hält, hört fast nichts.",
+        "vessel": "Stellt man einen Becher, ein Glas oder einen Eimer mit dem Boden auf die Spitze, klingt die Musik laut und deutlich aus dem Gefäss. Sein Boden schwingt mit dem Stift und wird zur Membran eines Lautsprechers.",
+        "question": "Warum macht der grössere Boden so viel aus? Und warum klingt ein offener Eimer in den Bässen dünner als einer mit Deckel?"
+      },
+      "play": {
+        "title": "Aufsetzen und hören",
+        "hint": "Setzen Sie ein Gefäss auf den Stift und wählen Sie den Ton. Die Pegel gelten in 1 m Abstand, über alle Richtungen gemittelt; der Stift bewegt sich mit und ohne Gefäss gleich schnell.",
+        "put_on": "Aufsetzen",
+        "take_off": "Abnehmen",
+        "vessel": "Gefäss",
+        "vessels": {
+          "cup": "Becher",
+          "jar": "Glas",
+          "bucket": "Eimer"
+        },
+        "top": "Oben",
+        "open": "offen",
+        "lid": "Deckel",
+        "hz": "Ton",
+        "hz_hint": "Die Frequenz, die der Stift spielt, von 50 Hz bis 10 kHz. Die Marke: 440 Hz, das A, bei dem die Seite beginnt.",
+        "across": "Durchmesser des Bodens",
+        "across_hint": "Je breiter der Boden, desto mehr Luft schiebt er. Die Marken: Becher 6 cm, Glas 8 cm, Eimer 24 cm.",
+        "depth": "Tiefe",
+        "depth_hint": "Wie weit der Schall von der Innenseite des Bodens bis zur Öffnung läuft. Die Marken: Becher 9 cm, Glas 12 cm, Eimer 25 cm; 0 ist eine flache Platte.",
+        "speed": "Geschwindigkeit des Stifts",
+        "speed_hint": "Wie schnell der Stift höchstens auf und ab geht: die Lautstärke am Verstärker. Die Marke: 2 mm/s wie zu Beginn.",
+        "caption": "Der Kasten mit dem Antrieb, der Stift und, aufgesetzt, das Gefäss im Schnitt mit dem Boden auf der Spitze. Die Ringe zeigen den Schall, umso kräftiger, je lauter es in 1 m ist; das Zittern ist stark übertrieben.",
+        "pin_short": "Stift",
+        "level_short": "In 1 m: {{db}} dB",
+        "status": {
+          "alone": "Der Stift allein bei {{hz}} Hz: {{pin}} dB in 1 m.",
+          "on": "Mit dem Gefäss: {{vessel}} dB statt {{pin}} dB, {{gain}} dB lauter."
+        },
+        "pin_tile": "Stift allein",
+        "vessel_tile": "Mit Gefäss",
+        "gain_tile": "Lauter um",
+        "closed_tile": "Mit Deckel",
+        "open_tile": "Offen",
+        "low_tile": "Lauter, tief unten",
+        "corner_tile": "Offen so laut wie zu",
+        "swing_tile": "Ausschlag des Stifts",
+        "area_tile": "Boden zu Spitze",
+        "ka_tile": "ka des Bodens",
+        "sound_hint": "Ein Sinuston beim gewählten Ton, so laut, wie es in 1 m klingt: 70 dB in voller Lautstärke, der Stift allein bleibt stumm. Über 4 kHz still."
+      },
+      "chart": {
+        "caption": "Der Pegel in 1 m über dem Ton, von 50 Hz bis 10 kHz: der Stift allein und, aufgesetzt, das Gefäss offen und mit Deckel (das nicht Gewählte gestrichelt); der Punkt beim gewählten Ton, die gepunktete Linie bei 0 dB.",
+        "axis_db": "dB in 1 m",
+        "axis_hz": "Hz",
+        "pin_line": "Stift",
+        "open_line": "offen",
+        "closed_line": "Deckel"
+      },
+      "trick": {
+        "caption": "Wie gut eine Fläche ihre Bewegung als Schall abgibt, r über ka, beide logarithmisch: ein Kolben in einer Wand (gestrichelt), eine freie Fläche mit geschlossener Rückseite (halb so viel) und der offene Eimer. Die Punkte: die Spitze des Stifts und der Boden des offenen Eimers bei 440 Hz.",
+        "pin_dot": "Stift",
+        "bottom_dot": "Eimer",
+        "wall_line": "in einer Wand"
+      },
+      "model": {
+        "intro": "Ein Lautsprecher schiebt Luft hin und her. Ob daraus Schall wird, hängt davon ab, wie gross die schiebende Fläche gegen die Wellenlänge ist: Eine kleine Fläche drückt die Luft vor allem zur Seite, statt sie als Welle fortzuschicken.",
+        "power": "Die Leistung, die eine Fläche S an die Luft abgibt, wenn sie mit der Geschwindigkeit U hin und her geht. r ist ihr Strahlungswiderstand über ρcS (Aarts 2026): welcher Teil der Bewegung als Schall fortgeht.",
+        "wall": "Für einen runden Kolben vom Radius a in einer Wand (Aarts 2026, Gl. 15): r wächst bei kleinem ka mit (ka)² und erreicht oberhalb von ka ≈ 1 den Wert 1, mit einem Überschwingen bei ka ≈ 2.5. k ist die Wellenzahl, 2π durch die Wellenlänge.",
+        "wall_numbers": "Bei 440 Hz hat die Spitze des Stifts, 3 mm breit, ka = 0.012, der Boden des Eimers, 24 cm breit, ka = 0.97: In einer Wand gäbe er seine Bewegung mit r = 0.40 als Schall ab.",
+        "open_intro": "Weder der Stift noch das Gefäss steht in einer Wand. Eine Fläche mit geschlossener Rückseite, die Spitze auf ihrem Stift oder der Boden eines Gefässes mit Deckel, strahlt in den ganzen Raum und hat bei tiefen Tönen halb so viel Widerstand wie in einer Wand (Aarts: das Rohr gegen den Kolben).",
+        "half": "Frei, mit geschlossener Rückseite: die Hälfte. Bei tiefen Tönen genau; bei ka = 1 liegt das 11 % unter Aarts' Rohr, und wo eine Fläche ihren Schall nach vorne bündelt, bis zu 3 dB zu tief.",
+        "short": "Ein offenes Gefäss: Die Innenseite des Bodens schiebt die Luft im Gefäss gegenläufig, und sie tritt an der Öffnung aus, den Weg d weiter. Zwei gegenläufige Quellen löschen sich bei tiefen Tönen fast aus, der akustische Kurzschluss. d ist die Tiefe h und der eigene Rand der Platte, 8a/(3π) (Soares und Debut 2023).",
+        "short_numbers": "Beim Eimer ist d = 35.2 cm. Offen und mit Deckel ist er bei 294 Hz gleich laut; darüber ist er offen lauter, darunter leiser: bei 100 Hz um 8.7 dB, bei 50 Hz um 14.6 dB. Eine flache Platte ohne Tiefe ist die frei schwingende Scheibe von Mellow und Kärkkäinen.",
+        "level": "Der Pegel in 1 m: die Schallleistung über 1 pW in Dezibel, verteilt auf eine Kugel von 1 m Radius (Wikipedia, «Sound power»: L_W = L_p + 10·log₁₀(A_S/A₀)).",
+        "level_numbers": "Bei 440 Hz und 2 mm/s kommt der Stift allein auf −17.7 dB, unter den 0 dB der Hörschwelle bei 1 kHz. Mit dem offenen Eimer sind es 60.3 dB, 78.0 dB mehr: 63 Millionen Mal die Leistung.",
+        "gain": "Bei tiefen Tönen und mit Deckel bleibt vom Gewinn nur das Verhältnis der Durchmesser: Die Fläche wächst mit ihrem Quadrat, r mit dem Quadrat von ka, die Leistung also mit der vierten Potenz.",
+        "gain_numbers": "Der Eimer, 80-mal so breit wie die Spitze, gewinnt so 76.1 dB, das Glas 57.0 dB, der Becher 52.0 dB. Doppelt so breit heisst 12.0 dB lauter."
+      },
+      "computed": {
+        "system": "Alles sind geschlossene Formeln: keine Zeitschleife, keine Differentialgleichung. Die einzige Funktion, die kein Taschenrechner kennt, ist die Besselfunktion J₁ im Widerstand des Kolbens.",
+        "bessel": "Besselsches Integral, mit der Mittelpunktsregel in N Punkten gerechnet. Für diesen periodischen Integranden ist sie mit N = ⌊x⌋ + 40 bis auf die letzten Stellen genau.",
+        "solved": "Unter ka = 1 nimmt die Seite stattdessen die Reihe von r, Σ (−1)^(m+1)·(ka)^(2m)/(m!·(m+1)!), damit 1 − J₁(2ka)/(ka) keine Stellen verliert; ebenso die Reihe von 1 − sin(kd)/(kd) unter kd = 0.1. Die Kurven im Diagramm rechnet der Browser bei jeder Änderung neu.",
+        "left_out": "Weggelassen: der Antrieb. Der Stift bewegt den Boden mit seiner eigenen Geschwindigkeit, als wöge das Gefäss nichts; ein echter Antrieb wird unter der Masse des Gefässes langsamer, und der Gewinn ist kleiner. Ebenso das Biegen des Bodens, die Wände und die Hand, die Luft im Gefäss als Rohr mit eigenen Resonanzen, der Kasten unter dem Stift, die Echos im Raum und wie das Ohr die Töne gewichtet."
+      },
+      "sweet": {
+        "trick": "Die Fläche zählt doppelt. Ein Boden, 80-mal so breit wie die Spitze, schiebt bei gleicher Geschwindigkeit 6400-mal so viel Luft. Und er gibt sie besser weiter: Unter einer kleinen Fläche weicht die Luft einfach zur Seite aus, eine grosse muss sie wegschieben. So wächst auch r mit der Fläche, und die Leistung mit der vierten Potenz der Breite.",
+        "numbers": "Bei 440 Hz hat die Spitze r = 3.7·10⁻⁵, der offene Eimer 0.36: 9800-mal so viel. Mal 6400 für die Fläche ergibt 63 Millionen, 78.0 dB."
+      },
+      "symbols": {
+        "Pi": "abgestrahlte Schallleistung",
+        "rho": "Dichte der Luft, 1.2041 kg/m³ bei 20 °C",
+        "c": "Schallgeschwindigkeit, 343 m/s bei 20 °C",
+        "S": "Fläche, die schwingt",
+        "U": "Geschwindigkeit der Fläche (Amplitude)",
+        "r": "Strahlungswiderstand über ρcS",
+        "rwall": "r eines runden Kolbens in einer Wand",
+        "J1": "Besselfunktion erster Art, erster Ordnung",
+        "k": "Wellenzahl, 2π durch die Wellenlänge",
+        "a": "Radius der Fläche",
+        "f": "Ton, die Frequenz",
+        "rclosed": "r einer freien Fläche mit geschlossener Rückseite",
+        "ropen": "r des Bodens eines offenen Gefässes",
+        "d": "Weg von der Rückseite des Bodens zur Vorderseite",
+        "h": "Tiefe des Gefässes",
+        "L": "Pegel in 1 m, über alle Richtungen",
+        "P0": "Bezugsleistung, 1 pW",
+        "DL": "Gewinn durch das Gefäss bei tiefen Tönen",
+        "D": "Durchmesser des Bodens",
+        "ds": "Durchmesser der Spitze des Stifts",
+        "x": "Argument der Besselfunktion, 2ka",
+        "tau": "Integrationsvariable",
+        "N": "Zahl der Punkte"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bucket": {
+          "pin": {
+            "title": "Der Stift allein als Monopol: −17.70 dB",
+            "setting": "Der Stift allein bei 440 Hz und 2 mm/s, seine Spitze 3 mm breit.",
+            "reads": "Ein Monopol der Quellstärke Q erzeugt das Druckfeld p = Q/(4πr)·e^(i(ωt − kr)) und strahlt die Leistung Π = |Q|²/(8πρc) ab; ein Kolben der Fläche S, der mit der Geschwindigkeit U schwingt, hat Q = iωρSU, in einer Wand mit dem Faktor 2. Das Rohr hat halb so viel Widerstand wie der Kolben, weil es in den ganzen Raum strahlt und der Kolben nur in einen Halbraum. Die Bezugsleistung ist 1 pW, und L_W = L_p + 10·log₁₀(A_S/A₀). Luft bei 20 °C: etwa 343 m/s und 1.2041 kg/m³.",
+            "why": "Prüft den Pegel des Stifts allein gegen einen Monopol, der in den ganzen Raum strahlt. Von Hand: Π = (2π·440 Hz · 1.2041 kg/m³ · 7.07 mm² · 2 mm/s)²/(8π · 1.2041 kg/m³ · 343 m/s) = 2.13·10⁻¹³ W, und 10·log₁₀(0.213) − 10·log₁₀(4π) = −6.71 − 10.99 = −17.70 dB."
+          },
+          "ka_one": {
+            "title": "Der Boden in einer Wand bei ka = 1: 0.4233",
+            "setting": "Der Eimer mit Deckel bei 454.9 Hz, wo sein Boden ka = 1 hat.",
+            "reads": "Der starre runde Kolben mit gleichem Radius in einer unendlichen Wand strahlt in einen Halbraum; für ihn ist Zp/ρc = 1 − J₁(2ka)/(ka) − i·H₁(2ka)/(ka), H₁ die Struve-Funktion. Bei ka = 1 ist Z/ρc = 0.238 − 0.558 i für das Rohr, 0.316 − 0.575 i für die Kalotte und 0.423 − 0.647 i für den Kolben. J_α(x) = Σ (−1)^m/(m!·Γ(m + α + 1))·(x/2)^(2m+α), Γ die Gammafunktion.",
+            "why": "Prüft das Besselsche Integral der Seite gegen die Reihe. Von Hand: J₁(2) = 1 − 1/2 + 1/12 − 1/144 + 1/2880 − … = 0.5767248, also r = 0.4232752; Aarts rundet auf 0.423."
+          },
+          "closed_face": {
+            "title": "Mit Deckel gegen Aarts' Rohr: 11 % darunter",
+            "setting": "Der Eimer mit Deckel bei 454.9 Hz, ka = 1.",
+            "reads": "Die Widerstände nähern sich alle drei der 1, aber Rohr und Kalotte folgen einander eng; bei ka = 1 ist Z/ρc = 0.238 − 0.558 i für das Rohr, 0.316 − 0.575 i für die Kalotte und 0.423 − 0.647 i für den Kolben. Bei tiefen Tönen ist Z/ρc ≈ ¼·(ka)² für das Rohr und ½·(ka)² für den Kolben: Das Rohr hat halb so viel Widerstand, weil es in den ganzen Raum strahlt und der Kolben nur in einen Halbraum; die Kalotte strahlt ebenfalls in den ganzen Raum und hat bei tiefen Tönen bis auf 4 % denselben Widerstand wie das Rohr.",
+            "why": "Prüft, wie weit die Hälfte des Kolbens, die die Seite für eine freie Fläche mit geschlossener Rückseite nimmt, bei ka = 1 von einem Strahler in den ganzen Raum abliegt. Die Seite: 0.4233/2 = 0.2116, 11 % unter dem Rohr; erlaubt ist, wie weit Kalotte und Rohr dort auseinanderliegen: 0.316/0.238 − 1 = 33 %."
+          },
+          "free_disc": {
+            "title": "Die frei schwingende Scheibe: 6.76·10⁻⁹",
+            "setting": "Eine flache Platte ohne Tiefe, 4 cm breit, offen, bei 50 Hz.",
+            "reads": "Bei tiefen Frequenzen ist die Strahlungsimpedanz einer starren Scheibe im freien Raum Z_R = 2ρcS·((8/27π²)·(ka)⁴ + i·(4/3π)·ka), und die abgestrahlte Leistung Π = ½·Re(Z)·U² = (ka)⁴·ρcS·(8/27π²)·U². Ein Dipol lässt sich auch als Paar nahe beieinander liegender, gegenphasiger Monopole im kleinen Abstand d beschreiben, solange d ≪ λ.",
+            "why": "Prüft den Kurzschluss der Seite an der Grenze, die eine Quelle kennt: Ohne Tiefe ist d = 8a/(3π), und ½·(ka)²·(kd)²/6 ist genau (16/27π²)·(ka)⁴. Von Hand bei ka = 0.01832: 6.76·10⁻⁹; erlaubt ist 10⁻³ für die nächsten Glieder, von der Grössenordnung (ka)² = 3.4·10⁻⁴."
+          },
+          "two_sources": {
+            "title": "Der offene Eimer bei 100 Hz: −8.68 dB",
+            "setting": "Der Eimer offen bei 100 Hz, gegen denselben mit Deckel.",
+            "reads": "Ein Monopol der Quellstärke Q erzeugt das Druckfeld p = Q/(4πr)·e^(i(ωt − kr)) und strahlt Π = |Q|²/(8πρc) ab; ein Kolben der Fläche S mit der Geschwindigkeit U hat Q = iωρSU. Ein Dipol lässt sich auch als Paar nahe beieinander liegender, gegenphasiger Monopole im kleinen Abstand d beschreiben, solange d ≪ λ. Bei tiefen Frequenzen strahlt eine starre Scheibe im freien Raum Π = (ka)⁴·ρcS·(8/27π²)·U².",
+            "why": "Prüft den Kurzschluss gegen zwei gegenläufige Monopole, über alle Richtungen gemittelt. Von Hand: ½·∫₀^π |1 − e^(i·kd·cos θ)|² sin θ dθ in 20 000 Ringen, mit d = 25 cm + 8·12 cm/(3π) = 35.2 cm und kd = 0.6445, ergibt 0.1356 eines Monopols allein, −8.68 dB.",
+            "step": "Keine Quelle nennt die Leistung des Paars für jedes kd. Die Felder Q/(4πr) der beiden, d auseinander, addiert und im Quadrat über die Kugel gemittelt, geben das 2·(1 − sin(kd)/(kd))-Fache eines allein; das ist das Verhältnis von offen zu Deckel, wenn der Deckel einen Monopol übrig lässt."
+          },
+          "low_gain": {
+            "title": "Tief unten, 80-mal so breit: 76.12 dB",
+            "setting": "Der Eimer mit Deckel gegen den Stift allein, bei 50 Hz.",
+            "reads": "Das erste Glied ist die Strahlungsmasse M₀ = 8/3π, das zweite gibt den Strahlungswiderstand ½·(ka)². Bei tiefen Tönen ist Z/ρc ≈ ¼·(ka)² für das Rohr und ½·(ka)² für den Kolben; das Rohr hat halb so viel Widerstand, weil es in den ganzen Raum strahlt. Ein Monopol strahlt Π = |Q|²/(8πρc), ein Kolben der Fläche S mit der Geschwindigkeit U hat Q = iωρSU.",
+            "why": "Prüft den Gewinn des Eimers bei tiefen Tönen gegen das Verhältnis der Durchmesser. Von Hand: 40·log₁₀(240 mm/3 mm) = 76.12 dB; beim ka = 0.11 des Bodens nimmt das nächste Glied der Reihe (ka)²/6 = 0.2 % seiner Leistung, 0.009 dB.",
+            "step": "Keine Quelle nennt den Gewinn. Mit r = ¼·(ka)² für beide Flächen ist Π = ½·ρcSU²·r proportional zu S·a², also zur vierten Potenz des Durchmessers; bei gleicher Geschwindigkeit ist das Verhältnis (D/d_s)⁴, in Dezibel 40·log₁₀(D/d_s)."
+          }
+        }
+      },
+      "symbols": {
+        "bucket_Pi": "abgestrahlte Schallleistung",
+        "bucket_Q": "Quellstärke des Monopols",
+        "bucket_omega": "Kreisfrequenz, 2π·440 Hz",
+        "bucket_rho": "Dichte der Luft",
+        "bucket_c": "Schallgeschwindigkeit",
+        "bucket_S": "Fläche, die schwingt",
+        "bucket_U": "Geschwindigkeit der Fläche (Amplitude)",
+        "bucket_L": "Pegel in 1 m",
+        "bucket_r": "Strahlungswiderstand über ρcS",
+        "bucket_ka": "Wellenzahl mal Radius",
+        "bucket_J1": "Besselfunktion erster Art, erster Ordnung",
+        "bucket_x": "Argument von J₁",
+        "bucket_m": "Index der Reihe",
+        "bucket_rpipe": "Widerstand von Aarts' Rohr bei ka = 1",
+        "bucket_rcap": "Widerstand von Aarts' Kalotte bei ka = 1",
+        "bucket_ratio": "Leistung des Paars über die eines Monopols allein",
+        "bucket_kd": "Wellenzahl mal Abstand der beiden Quellen",
+        "bucket_d": "Abstand der beiden Quellen",
+        "bucket_theta": "Winkel zur Achse der beiden Quellen",
+        "bucket_DL": "Gewinn durch den Eimer",
+        "bucket_D": "Durchmesser des Bodens",
+        "bucket_ds": "Durchmesser der Spitze"
+      }
+    }
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "experiments": {
+    "ropewalk": {
+      "at": {
+        "rope": "Ein Seiltänzer hält eine lange Stange quer vor sich. Auf dem Boden fängt man ein Schwanken zur Seite mit den Füssen auf. Auf dem Seil geht das kaum, denn seitlich steht er nur auf der Breite des Seils.",
+        "page": "Hier sehen Sie ihn von vorn. Lassen Sie ihn kippen, einmal mit und einmal ohne Stange. Danach hält er sich selbst, mit einer Reaktionszeit, die Sie wählen. Oder Sie halten ihn mit der eigenen Hand."
+      },
+      "view_walker": "Seiltänzer von vorn auf dem Seil, mit seiner Neigung; gestrichelt derselbe Seiltänzer ohne Stange",
+      "view_chart": "Verlauf der Neigung über die Zeit, von 30° links bis 30° rechts; gestrichelt ohne Stange",
+      "view_lengths": "Falldauer über die Länge der Stange: Von 1 bis 14 m steigt sie von 1.4 auf etwa 2.5 s, mit durchhängender Stange kaum mehr; ohne Stange bleibt sie bei 1.4 s",
+      "scene": {
+        "tilt": "Neigung {{tilt}}°",
+        "time": "{{t}} s"
+      },
+      "chart": {
+        "axis_tilt": "Neigung: oben nach rechts, unten nach links",
+        "axis_time": "Zeit in s",
+        "with": "mit Stange",
+        "without": "ohne Stange",
+        "caption": "Bei 30°, an den gestrichelten Rändern, gilt er als gefallen."
+      },
+      "lengths": {
+        "axis_fall": "Falldauer in s, von 1° bis 30°",
+        "axis_length": "Länge der Stange in m",
+        "straight": "Stange von 13 kg, gerade",
+        "droops": "Stange von 13 kg, hängt um 1/6 ihrer Länge durch",
+        "none": "ohne Stange",
+        "caption": "Wie lange er ungehalten fällt, je nach Länge der Stange. Die Kurve wird mit der Länge immer steiler."
+      },
+      "play": {
+        "title": "Halten Sie ihn auf dem Seil",
+        "hint": "Er steht 1° schief. Lassen Sie die Zeit laufen und wählen Sie, wer ihn hält. Ihre Hand drücken Sie mit den beiden Pfeilen, so lange Sie wollen. Nichts davon wird gespeichert oder gesendet.",
+        "caption": "Gestrichelt: derselbe Seiltänzer ohne Stange, im gleichen Moment losgelassen und gleich gehalten. Solange Ihre Hand ihn hält, fehlt er.",
+        "carries": "Er trägt",
+        "carries_with": "eine Stange",
+        "carries_without": "nichts",
+        "holder": "Wer hält ihn?",
+        "holder_none": "Niemand",
+        "holder_reflex": "Er selbst",
+        "holder_own": "Ihre Hand",
+        "left": "Nach links drücken",
+        "right": "Nach rechts drücken",
+        "push": "Stoss",
+        "length": "Länge der Stange",
+        "length_hint": "Die Marke steht bei 12 m, der Länge in der Quelle, die sich nach bekannten Hochseilartisten richtet.",
+        "mass": "Gewicht der Stange",
+        "mass_hint": "Die Marke steht bei 13 kg, dem Wert der Quelle.",
+        "droop": "Durchhang der Enden",
+        "droop_hint": "So viel tiefer als die Hände hängen die Enden, höchstens ein Sechstel der Länge.",
+        "delay": "Reaktionszeit",
+        "delay_hint": "So spät antwortet er auf seine Neigung. 0.27 s brauchten 27 Ungeübte im Mittel in einem Versuch. Der Regler gilt nur, wenn er sich selbst hält.",
+        "fall": "Falldauer von 1° bis 30°",
+        "inertia": "Trägheitsmoment um das Seil",
+        "times": "{{n}}-mal so viel wie ohne Stange",
+        "slowness": "Zeit, in der die Neigung auf das 2.7-Fache wächst",
+        "latest": "Späteste Reaktion, die ihn bei kleinster Neigung noch halten kann",
+        "tolerance": "So sehr darf er sich verschätzen",
+        "too_late": "zu spät für jede Korrektur",
+        "centre": "Schwerpunkt über dem Seil",
+        "hang": "Tiefe der Stangenmitte unter den Händen, ab der er von selbst stünde",
+        "no_pole": "keine Stange",
+        "status": {
+          "start": "Er steht 1° schief auf dem Seil.",
+          "fallen": "Gefallen nach {{t}} s.",
+          "let_go": "Niemand hält ihn: Bis 30° dauert es {{fall}} s, ohne Stange {{alone}} s.",
+          "let_go_alone": "Niemand hält ihn: Ohne Stange dauert es bis 30° {{fall}} s.",
+          "room_none": "Mit {{delay}} s Reaktionszeit kommt in diesem Modell jede Korrektur zu spät; selbst bei kleinster Neigung läge die Grenze bei {{latest}} s.",
+          "room_narrow": "Mit {{delay}} s Reaktionszeit ist es knapp: Er darf sich höchstens um {{share}} % verschätzen, und dicht an der spätesten Reaktion fällt er sogar ohne Fehler. Ungeübten blieben in einem Versuch im Mittel {{novices}} %.",
+          "room_wide": "Mit {{delay}} s Reaktionszeit hat er Spielraum: Er darf sich um bis zu {{share}} % verschätzen.",
+          "own": "Ihre Hand hält ihn.",
+          "own_limit": "Wer immer voll drückt, muss hier innert {{limit}} s die Seite wechseln, sobald er auf die andere Seite kippt."
+        }
+      },
+      "sweet": {
+        "trick": "Die Stange hält ihn nicht oben, sie verschafft ihm Zeit. Losgelassen fällt er ohne Stange in 1.4 s von 1° auf 30°, mit Stange in 2.2 s. Das sind 0.8 s mehr. Seine Korrektur kommt gleich spät wie vorher, aber inzwischen ist er weniger weit gekippt.",
+        "length": "Dabei zählt vor allem die Länge: Gewicht nahe bei den Händen bringt nichts. Mit denselben 13 kg als Stange von 1 m fällt er wieder in 1.4 s. Mit 6 m, der halben Länge, gewinnt er erst 0.2 s. Denn jedes Stück der Stange bremst das Kippen mit seiner Masse und dem Quadrat seines Abstands vom Seil. An einer langen Stange hilft also auch mehr Gewicht: Bei 12 m dauert der Fall mit 1 kg 1.5 s, mit 25 kg 2.6 s.",
+        "droop": "Dass die Enden durchhängen, hilft auch, aber wenig. Hängen sie 2 m tief, liegt der gemeinsame Schwerpunkt 10 cm tiefer, und der Fall dauert nicht einmal 0.1 s länger. Von selbst stünde er erst, wenn die Mitte der Stange 7 m unter seinen Händen hinge."
+      },
+      "model": {
+        "intro": "Körper und Stange gelten hier als ein starres Stück. Es kippt um das Seil wie ein Stab, der auf seinem Ende steht.",
+        "tip": "Je schiefer er steht, desto stärker zieht ihn das Gewicht weiter. Dagegen wirkt nur die Trägheit: Je grösser das Trägheitsmoment, desto langsamer kommt das Kippen in Gang. Die Summe zählt Körper und Stange.",
+        "inertia": "Jedes Stück Masse zählt mit dem Quadrat seines Abstands vom Seil. Deshalb steht die Länge der Stange im Quadrat. Die durchhängende Stange ist als Parabel gerechnet.",
+        "slowness": "Kippt er einmal, so wächst eine kleine Neigung in der Zeit T auf das 2.7-Fache, in der nächsten Zeit T noch einmal, und so fort. Aus der Ruhe bringt die erste Zeit T nur das 1.5-Fache. T sagt also, wie langsam er kippt.",
+        "numbers": "Die Zahlen stammen von einem Forscher, der das Gehen auf dem Hochseil nachgerechnet hat: 78 kg Körper, der Schwerpunkt 1 m über dem Seil, eine Stange von 12 m und 13 kg. Die Stange macht nur ein Siebtel des ganzen Gewichts aus. Trotzdem wächst das Trägheitsmoment von 92 auf 261 kg·m², also auf das 2.8-Fache, und T von 0.35 auf 0.54 s, auf das 1.56-Fache. Auch derselbe Stoss dreht ihn 2.8-mal langsamer.",
+        "late_intro": "Wer balanciert, reagiert immer auf das, was vor einem Moment war. Bis das Auge oder der Gleichgewichtssinn etwas meldet und die Muskeln folgen, kippt er weiter.",
+        "feedback": "Er steuert gegen, und zwar umso stärker, je schiefer er eine Reaktionszeit zuvor stand und je schneller er kippte.",
+        "latest": "Ist die Reaktionszeit länger, hilft keine Stärke der Antwort mehr: Mit dieser Art zu steuern fällt er. Ohne Stange liegt die Grenze bei 0.49 s, mit Stange bei 0.77 s. Das gilt für sehr kleine Neigungen: Von 1° aus fällt er hier schon ab etwa 0.45 s, mit Stange ab 0.70 s.",
+        "novices": "Darunter muss er die Stärke auch noch treffen. Bei 0.27 s darf seine Antwort auf die Neigung ohne Stange um 19 % falsch sein, mit Stange um 46 %. Zum Vergleich ein Versuch, in dem 27 Ungeübte einen Stab auf dem Bildschirm balancierten: Beim kürzesten Stab, den sie noch hielten, lässt dieselbe Rechnung im Mittel 14.1 % zu. Ohne Stange liegt das Seil also nahe an dem, was Ungeübte schaffen; mit Stange bleibt viel Luft.",
+        "stick": "Dasselbe gilt für einen Stab auf der Hand: Ein langer kippt langsamer als ein kurzer. Bei 0.27 s ist in diesem Modell unter 54 cm Schluss.",
+        "hand": "Für Ihre Hand gilt eine strengere Grenze, wenn Sie immer voll drücken, einmal hierhin und einmal dorthin: Nach jedem Kippen müssen Sie innert dieser Zeit umkehren, sonst reicht die volle Kraft nicht mehr. Ohne Stange sind das 0.24 s, mit Stange 0.38 s. Mit kurzen Stössen geht es auch später.",
+        "forks": "Auf einem Seil oder einer Spitze steht von selbst nur, wessen Schwerpunkt unter dem Stützpunkt liegt. Das zeigen",
+        "cartpole": "Statt die Last zu drehen, kann man auch den Fusspunkt unter ihr nachführen:",
+        "bicycle": "Ein Velo macht das beim Fahren ganz ohne Fahrer:"
+      },
+      "computed": {
+        "steps": "Die Bewegung wird 200-mal in der Sekunde gerechnet, mit dem Runge-Kutta-Verfahren. Dabei merkt sich die Seite jede Neigung so lange, wie die Reaktionszeit dauert. Am Anfang steht er 1° schief und ruhig; bis er das spürt, geschieht nichts.",
+        "fall": "Die Falldauer ohne Halt folgt aus der Energie: Was der Schwerpunkt an Höhe verliert, steckt in der Drehung. Das Integral summiert die Seite in 400 Teilen. Weil T nur davor steht, dauert jeder Fall gleich viele T.",
+        "region": "Die Stärke p muss zwischen 1/T² und dem höchsten Punkt dieser Kurve liegen. Der gerechnete Seiltänzer nimmt die Mitte. δ sagt, um welchen Anteil er danebenliegen darf; bei τ = √2·T wird δ null. Zu schwach darf die Antwort um genau diesen Anteil sein, zu stark um etwas weniger, mit Stange um 43 statt 46 %.",
+        "left_out": "Weggelassen ist, wie er gegensteuert: In Wirklichkeit verschiebt oder dreht er die Stange, knickt in der Hüfte ein und bewegt das Seil unter den Füssen. Hier wirkt einfach ein Drehmoment, so gross wie nötig; Ihre Hand gibt 80 N·m, ein Stoss 10 N·m·s, beides sind Annahmen. Das Seil schwingt nicht, die Stange federt nicht, und es weht kein Wind. Ein geübter Seiltänzer sieht zudem voraus und muss nicht warten, bis er kippt."
+      },
+      "symbols": {
+        "I": "Trägheitsmoment von Körper und Stange um das Seil",
+        "theta": "Neigung gegen die Senkrechte",
+        "G": "Kippmoment des Gewichts pro Radiant Neigung",
+        "g": "Fallbeschleunigung, 9.81 m/s²",
+        "m": "Masse von Körper oder Stange",
+        "h": "Höhe ihres Schwerpunkts über dem Seil",
+        "IK": "Trägheitsmoment des Körpers um das Seil, 92 kg·m²",
+        "mS": "Masse der Stange",
+        "L": "Länge der Stange",
+        "hands": "Höhe der Hände über dem Seil, 0.997 m",
+        "s": "Durchhang der Enden unter die Hände",
+        "T": "Zeit, in der eine kleine Neigung auf das 2.7-Fache wächst",
+        "t": "Zeit",
+        "tau": "Reaktionszeit",
+        "p": "Stärke der Antwort auf die Neigung",
+        "d": "Stärke der Antwort auf die Kippgeschwindigkeit",
+        "tauH": "Zeit, bis Ihre Hand die Seite wechselt",
+        "tF": "Falldauer",
+        "u": "Hilfsgrösse, die statt der Neigung läuft, und ihr Endwert",
+        "k": "Sinus der halben Anfangsneigung",
+        "ends": "Neigung am Anfang, 1°, und am Ende, 30°",
+        "pedge": "Stärke, bei der ein Schwanken gerade nicht mehr abklingt",
+        "omega": "Kreisfrequenz dieses Schwankens",
+        "pmax": "grösste solche Stärke",
+        "delta": "erlaubter Fehler der Stärke"
+      }
+    },
+    "checks": {
+      "cases": {
+        "ropewalk": {
+          "alone": {
+            "title": "Ohne Stange: 0.3477 s",
+            "setting": "Keine Stange; niemand hält ihn.",
+            "reads": "Die Wurzel aus Trägheitsmoment durch Kippmoment, für den Körper allein.",
+            "why": "Prüft den Körper am Wert der Quelle. Sie nennt vier Stellen; daher die Toleranz."
+          },
+          "pole": {
+            "title": "Mit Stange: 0.5417 s",
+            "setting": "Gerade Stange von 12 m und 13 kg; niemand hält ihn.",
+            "reads": "Dieselbe Wurzel, die Stange im Trägheitsmoment und im Gewicht mitgezählt.",
+            "why": "Prüft, was die Stange bewirkt, am Wert der Quelle. Sie nennt vier Stellen; daher die Toleranz."
+          },
+          "latest": {
+            "title": "Späteste Reaktion: 0.766 s",
+            "setting": "Gerade Stange von 12 m und 13 kg; er hält sich selbst, mit 0.27 s.",
+            "reads": "Hinge er kopfüber am Seil, schwänge er in 3.40 s hin und her. Diese Dauer, geteilt durch π√2, ist die Grenze.",
+            "why": "Prüft die Grenze der Reaktionszeit an der Formel der Quelle."
+          },
+          "misjudge": {
+            "title": "Zehn Prozent Fehler erlaubt",
+            "setting": "Keine Stange; er hält sich selbst, mit 0.32 s.",
+            "reads": "Ein Stab von 1.665 m verträgt bei 0.31 s einen Fehler von 10 %. Ohne Stange ist 0.32 s im Verhältnis gleich spät.",
+            "why": "Prüft den erlaubten Fehler an der Zahl der Quelle. Sie schreibt 0.3 s, ihre eigenen Längen gehören aber zu 0.31 s; daher die Toleranz."
+          },
+          "fall": {
+            "title": "Der Fall mit Stange: 2.221 s",
+            "setting": "Gerade Stange von 12 m und 13 kg; niemand hält ihn.",
+            "reads": "Aus der Ruhe bei 1° bis 30°, Schritt für Schritt gerechnet.",
+            "why": "Prüft das Integral der Seite an einer Rechnung in Schritten von 20 Mikrosekunden.",
+            "step": "Die Quelle sagt, dass das Drehmoment gleich Trägheitsmoment mal Winkelbeschleunigung ist. Setzt man das Kippmoment des Gewichts ein, folgt die Gleichung, und man rechnet sie vorwärts."
+          },
+          "droop": {
+            "title": "Durchhängende Stange: 254.3 kg·m²",
+            "setting": "Stange von 12 m und 13 kg, die Enden 2 m tiefer; niemand hält ihn.",
+            "reads": "Die Stange in 20 000 Stücke zerlegt, jedes mit seiner Masse mal dem Quadrat seines Abstands vom Seil.",
+            "why": "Prüft die Formel für die durchhängende Stange, die in keiner Quelle steht.",
+            "step": "Die Quelle sagt, dass das Trägheitsmoment die Summe aller Massenstücke mal Abstand im Quadrat ist. Die Höhe jedes Stücks folgt aus der Parabel; der Körper kommt dazu."
+          }
+        }
+      },
+      "symbols": {
+        "ropewalk_T": "Zeit, in der eine kleine Neigung auf das 2.7-Fache wächst",
+        "ropewalk_I": "Trägheitsmoment um das Seil",
+        "ropewalk_G": "Kippmoment des Gewichts pro Radiant Neigung",
+        "ropewalk_IK": "Trägheitsmoment des Körpers um das Seil",
+        "ropewalk_M": "Masse des Körpers",
+        "ropewalk_m": "Masse der Stange",
+        "ropewalk_L": "Länge der Stange",
+        "ropewalk_h": "Höhe des Schwerpunkts und der Hände über dem Seil",
+        "ropewalk_g": "Fallbeschleunigung",
+        "ropewalk_taumax": "späteste Reaktion, die ihn noch halten kann",
+        "ropewalk_tau": "Reaktionszeit",
+        "ropewalk_ell": "Länge des Stabs in der Quelle",
+        "ropewalk_theta": "Neigung gegen die Senkrechte",
+        "ropewalk_dm": "Masse eines Stücks der Stange",
+        "ropewalk_xy": "Lage eines Stücks: Abstand zur Seite und Höhe über dem Seil",
+        "ropewalk_s": "Durchhang der Enden"
+      }
+    }
+  }
+}

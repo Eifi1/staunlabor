@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "convection": {
+      "at": {
+        "dish": "Una vaschetta piatta di vetro contiene cinque millimetri d’olio di silicone su una piastra riscaldante, con un coperchio di vetro sopra. Pagliuzze lucenti nell’olio mostrano come si muove. Alzi lentamente il riscaldamento.",
+        "cells": "A lungo non succede nulla: il calore sale quieto attraverso l’olio. Poi le pagliuzze disegnano strisce: l’olio gira in rulli, sale lungo una linea e scende lungo la successiva. Arriva a poco a poco, o tutto d’un colpo?"
+      },
+      "view_side": "Lo strato d’olio di lato, largo due coppie di rulli, con i percorsi dell’olio",
+      "view_top": "La vaschetta dall’alto, con le strisce dei rulli",
+      "play": {
+        "title": "Scaldare lo strato",
+        "hint": "Alzi il riscaldamento e guardi. Quando comincia a girare l’olio, e quanto in fretta?",
+        "heating": "Riscaldamento",
+        "heating_hint": "Di quanto il fondo è più caldo della parte superiore, in scala logaritmica. Il segno è la soglia a cui lo strato si ribalta.",
+        "threshold": "Soglia",
+        "meter": "Numero di Rayleigh rispetto alla soglia",
+        "meter_value": "Ra = {{ra}}, soglia {{critical}}",
+        "out_of_reach": "Per quest’olio a questa profondità la soglia è a {{onset}} K, più dei {{most}} K della piastra: lo strato resta fermo.",
+        "far": "{{times}} volte la soglia. Il modello è la legge dei rulli vicino alla soglia; così al di sopra, i rulli veri vacillano, si spezzano e diventano turbolenti. La pagina non lo calcola.",
+        "minute": "Un minuto al secondo",
+        "still": "Di nuovo fermo",
+        "rayleigh": "Numero di Rayleigh",
+        "onset": "Soglia a",
+        "amplitude": "Ampiezza A",
+        "time": "Tempo nell’olio",
+        "caption": "A sinistra, un taglio dello strato visto di lato, in scala: sotto la piastra riscaldante, sopra il coperchio, l’olio caldo in basso e fresco in alto. Appena i rulli girano, linee tratteggiate mostrano i percorsi dell’olio e i colori i pennacchi caldi che salgono e quelli freddi che scendono, tanto più netti quanto più forti sono i rulli. A destra, tutta la vaschetta dall’alto con le strisce dei rulli.",
+        "verdict": "Non a poco a poco: fino alla soglia, Ra = {{critical}}, qui {{onset}} K, l’olio resta fermo e ogni disturbo si spegne. Solo al di sopra girano dei rulli, e crescono finché si assestano a √ε."
+      },
+      "chart": {
+        "final": "Ampiezza, assestata",
+        "ra": "Numero di Rayleigh",
+        "here": "Adesso",
+        "caption": "Dove si assestano i rulli, in funzione del numero di Rayleigh: nulla fino alla soglia, √ε al di sopra. Il punto è lo strato adesso; finché i rulli crescono, resta indietro rispetto alla curva."
+      },
+      "change": {
+        "title": "Cambiare la vaschetta",
+        "hint": "Un’altra profondità, un altro olio, con o senza coperchio. Una vaschetta cambiata parte ferma.",
+        "depth": "Profondità dell’olio",
+        "depth_hint": "Il numero di Rayleigh cresce con il cubo della profondità: profondo il doppio, otto volte tanto.",
+        "oil": "Olio",
+        "oils": {
+          "thin": "Fluido, 10 mm²/s",
+          "medium": "Medio, 100 mm²/s",
+          "thick": "Denso, 1000 mm²/s"
+        },
+        "lid": "Coperchio",
+        "lid_hint": "Senza coperchio l’olio è libero in alto e scivola: si ribalta già a Ra = 1100,65 invece di 1707,76, con rulli più larghi.",
+        "open": "Aperta, tira anche la superficie: l’olio più caldo ha una tensione superficiale minore, e la superficie più fredda intorno lo trascina via (convezione di Bénard-Marangoni). In uno strato sottile aperto può essere la spinta più forte; le celle di Bénard stesso nel 1900 erano di questo tipo. Il modello lo tralascia.",
+        "onset": "Soglia a",
+        "pair": "Coppia di rulli",
+        "settle": "Scala dei tempi τ₀",
+        "prandtl": "Numero di Prandtl"
+      },
+      "model": {
+        "intro": "In basso l’olio è più caldo e quindi più leggero che in alto: vorrebbe salire. La sua viscosità lo trattiene, e una macchia calda che sale cede il suo calore alle vicine. Il numero di Rayleigh soppesa la spinta contro entrambe le cose.",
+        "rayleigh": "Il numero di Rayleigh: spinta contro viscosità e conduzione del calore. Per i 5 mm di olio medio della pagina vale 107,1 per kelvin di riscaldamento, quindi 1071 a 10 K.",
+        "threshold": "Un piccolo disturbo dello strato fermo, rulli di una certa larghezza, cresce o si spegne. Sul confine fra i due resta appena fermo, e la sua velocità di salita W(z) risolve un problema agli autovalori.",
+        "neutral": "A ogni numero d’onda a corrisponde esattamente un numero di Rayleigh a cui rulli di quella larghezza né crescono né si spengono: la curva neutra. Fra il fondo e un coperchio il suo punto più basso è a Ra_c = 1707,76 e a_c = 3,116; una coppia di rulli è larga 2π/a_c = 2,016 spessori, 10,08 mm nell’olio della pagina. Senza coperchio la superficie è libera: 1100,65 a a_c = 2,682, una coppia larga 2,342 spessori.",
+        "growth": "Sopra la soglia il disturbo cresce, ma non senza fine: i rulli portano calore verso l’alto, questo indebolisce la loro spinta, e si assestano.",
+        "amplitude": "L’equazione di ampiezza, senza la sua parte spaziale: sotto la soglia, ε < 0, A si spegne; sopra cresce e si assesta a √ε. A è contata nella forza dei rulli al doppio della soglia, ε = 1.",
+        "time": "La scala dei tempi τ₀ viene dalla conduzione del calore attraverso lo strato, d²/κ: 11,96 s nello strato della pagina, quattro volte tanto se profondo il doppio. Con la soglia sale il riscaldamento necessario: 15,94 K sotto il coperchio, 10,27 K aperta.",
+        "left_out": "Tralasciato: dove stanno i rulli e come si curvano; i rulli del modello sono diritti e infiniti, mentre in una vaschetta rotonda si curvano verso la parete. La parte spaziale dell’equazione di ampiezza, perciò i rulli arrivano ovunque insieme. Ciò che accade molto sopra la soglia, dove i rulli vacillano, si spezzano e diventano turbolenti. Con la vaschetta aperta, la trazione della superficie (Marangoni) e il calore che cede all’aria. Che l’olio diventa più fluido scaldandosi: il modello prende i suoi valori a una sola temperatura e fa contare la densità solo nella spinta (Boussinesq). Quanto in fretta si scalda la piastra."
+      },
+      "symbols": {
+        "ra": "numero di Rayleigh",
+        "g": "accelerazione di gravità",
+        "alpha": "dilatazione termica dell’olio, in volume",
+        "dt": "di quanto il fondo è più caldo della parte superiore",
+        "d": "profondità dell’olio",
+        "nu": "viscosità cinematica",
+        "kappa": "diffusività termica, k/(ρ·c_p)",
+        "w": "velocità di salita dei rulli lungo l’altezza, la loro forma",
+        "dz": "derivata rispetto all’altezza",
+        "z": "altezza nello strato, in spessori",
+        "a": "numero d’onda dei rulli, in 1/d",
+        "k": "2π diviso la larghezza di una coppia di rulli",
+        "amp": "ampiezza dei rulli, contata nella loro forza a ε = 1",
+        "t": "tempo",
+        "tau": "scala dei tempi dell’equazione di ampiezza",
+        "eps": "di quanto sopra la soglia (negativo sotto)",
+        "ra_c": "numero di Rayleigh alla soglia",
+        "q": "radici di (q² − a²)³ = −a²·Ra",
+        "b": "numero complesso che annulla W alla parete, senza pendenza",
+        "lambda": "grandezza ausiliaria: Ra = λ³a⁴",
+        "theta": "calore dei rulli lungo l’altezza, la loro forma",
+        "mean": "media sull’altezza dello strato",
+        "pr": "numero di Prandtl: viscosità contro diffusività termica",
+        "frame": "tempo nell’olio per fotogramma"
+      },
+      "computed": {
+        "system": "La pagina calcola nel Suo browser, con le stesse formule del motore di calcolo della pagina. Prima la soglia: la soluzione del problema agli autovalori è una somma di un coseno e di coseni iperbolici, aperta di un seno e di seni iperbolici.",
+        "modes": "Le pareti chiedono W = W′ = 0 e nessun disturbo del calore. Resta un’equazione in λ, che la pagina risolve per bisezione per ogni numero d’onda; il punto più basso della curva lo cerca con la sezione aurea e due parabole. Aperta, prende la metà superiore di uno strato profondo il doppio con due file di rulli, come negli appunti di Ghorai.",
+        "time": "Dalla forma dei rulli alla soglia segue la loro scala dei tempi. Fra il fondo e un coperchio dà 1/19,649 e 0,5116: i numeri che Cross trovò nel 1980, 19,65 e 0,5117.",
+        "step": "La soluzione generale dell’equazione di ampiezza, l’equazione di Stuart-Landau. La pagina la applica fotogramma per fotogramma, esatta, per quanto lungo sia il fotogramma: nessun passo commette un errore. Un piccolo disturbo c’è sempre: A non scende mai sotto un millesimo, e da esso crescono i rulli.",
+        "drawing": "I rulli sono disegnati dalla loro forma alla soglia, tanto più netti quanto più grande è A. Quanto in fretta corrono i trattini lungo i percorsi è disegnato, non calcolato."
+      },
+      "sweet": {
+        "trick": "Il trucco: lo strato fermo si ribalta. Ogni larghezza di rulli ha la sua soglia, la curva neutra; i rulli stretti sfregano troppo, quelli larghi portano il loro calore troppo lontano di lato. Decide il punto più basso: sotto, ogni disturbo si spegne; sopra cresce per prima la larghezza del punto più basso, una coppia di rulli di poco più di due spessori.",
+        "numbers": "Sopra, il moto non arriva gradualmente ma come √ε: al 10 % sopra la soglia i rulli girano già con 0,32 della loro forza al doppio della soglia, all’1 % sopra con 0,1. Solo che lì arrivano lentamente: nello strato della pagina impiegano 12,9 minuti al 10 % sopra la soglia, 106 minuti all’1 % sopra. Il disturbo cresce con ε/τ₀, l’autovalore, che alla soglia tende a zero.",
+        "sources": "Le soglie sono quelle di Chandrasekhar (1961) e di Reid e Harris; la scala dei tempi e la curvatura della curva quelle di M. C. Cross (1980). Henri Bénard vide celle simili nel 1900; Lord Rayleigh calcolò nel 1916 quando uno strato scaldato si ribalta. Gli oli sono oli di silicone secondo la tabella di Gelest."
+      },
+      "trick": {
+        "lid": "Con coperchio",
+        "open": "Aperta",
+        "ra": "Numero di Rayleigh",
+        "width": "Larghezza di una coppia di rulli, in spessori",
+        "caption": "La curva neutra: il numero di Rayleigh a cui rulli di una larghezza né crescono né si spengono, con coperchio e aperta. I punti sono i loro minimi, le soglie."
+      }
+    },
+    "checks": {
+      "cases": {
+        "convection": {
+          "onset": {
+            "title": "La soglia sotto il coperchio",
+            "setting": "Lo strato della pagina con coperchio, scaldato fino alla soglia: 15,94 K.",
+            "reads": "Reid e Harris risolsero il problema agli autovalori per uno strato fra due pareti rigide: a_c = 3,117 e R_c = 1707,762. Wikipedia arrotonda a 1708.",
+            "why": "Verifica il risolutore del problema agli autovalori con cui la pagina trova la soglia: 1707,7618, a 1,3·10⁻⁷ dal valore della fonte."
+          },
+          "width": {
+            "title": "Una coppia di rulli, due spessori",
+            "setting": "Lo strato della pagina, 5 mm, con coperchio, scaldato del 20 % sopra la soglia.",
+            "reads": "I rulli si formano con il numero d’onda critico q_c = 3,117 e la lunghezza d’onda λ_c = 2π/q_c = 2,016, entrambi misurati nello spessore d dello strato (Chandrasekhar 1961).",
+            "why": "Verifica la larghezza dei rulli che la pagina disegna: 10,081 mm per una coppia in 5 mm d’olio, contro 2,016 × 5 mm = 10,08 mm."
+          },
+          "open": {
+            "title": "Aperta: una soglia più bassa",
+            "setting": "Lo strato della pagina senza coperchio, scaldato fino alla sua soglia: 10,27 K.",
+            "reads": "Fondo rigido e superficie libera, come una pentola senza coperchio: Ra = 1100,65. È la soluzione dispari di uno strato profondo il doppio fra due pareti: 17610,39/2⁴ a a_c = 5,365/2 ≈ 2,682.",
+            "why": "Verifica la vaschetta aperta: 1100,6496, con lo stesso calcolo che sotto il coperchio, lo strato come metà superiore."
+          },
+          "settle": {
+            "title": "La scala dei tempi dei rulli",
+            "setting": "Lo strato della pagina: 5 mm di olio di silicone da 100 mm²/s sotto il coperchio.",
+            "reads": "Cross derivò l’equazione di ampiezza per pareti rigide: τ₀⁻¹ = 19,65·Pr/(Pr + 0,5117), in κ/d². Secondo la tabella di Gelest, 0,966 g/cm³, 3,7·10⁻⁴ cal/(cm·s·°C) e 0,36 cal/(g·°C), κ = k/(ρ·c_p) = 1,064·10⁻⁷ m²/s e Pr = 940.",
+            "why": "Verifica quanto in fretta crescono i rulli sulla pagina: τ₀ = 11,965 s dalla forma dei rulli, contro 11,964 s secondo Cross. Un errore nella forma dei rulli o nella condizione da cui segue τ₀ si vedrebbe qui."
+          },
+          "curve": {
+            "title": "La curvatura della curva",
+            "setting": "Lo strato della pagina con coperchio, il 5 % sopra la soglia.",
+            "reads": "L’equazione di ampiezza τ₀ ∂A/∂t = εA + ξ₀² ∂²A/∂x² − g|A|²A; per pareti rigide ξ₀² = 0,148 (Cross 1980).",
+            "why": "Verifica la curva neutra attorno al suo punto più basso, che la pagina disegna nel trucco: 0,1480 dalla sua derivata seconda.",
+            "step": "Rulli più larghi o più stretti di k − k_c compaiono nell’equazione come A ∝ e^{i(k − k_c)x}: crescono con (ε − ξ₀²(k − k_c)²)/τ₀ e restano fermi dove ε = ξ₀²(k − k_c)². La curva neutra è quindi Ra(k)/Ra_c − 1 = ξ₀²(k − k_c)², k in 1/d, e ξ₀² è metà della sua derivata seconda divisa per Ra_c."
+          },
+          "root": {
+            "title": "I rulli crescono come √ε",
+            "setting": "Lo strato della pagina con coperchio, il 40 % sopra la soglia: 22,31 K.",
+            "reads": "L’equazione di Landau d|A|/dt = σ|A| − (l/2)|A|³ si assesta a |A| = (2σ/l)^½; se σ è proporzionale alla distanza dalla soglia, l’ampiezza cresce come la sua radice.",
+            "why": "Verifica il passo della pagina, fotogramma per fotogramma con un secondo di tempo dell’olio, per 6000 s, una volta il 10 % e una volta il 40 % sopra la soglia: i rulli si assestano nel rapporto √0,4/√0,1 = 2, a meno di 10⁻¹⁴."
+          }
+        }
+      },
+      "symbols": {
+        "convection_W": "velocità di salita dei rulli lungo l’altezza, la loro forma",
+        "convection_D": "derivata rispetto all’altezza z",
+        "convection_a": "numero d’onda dei rulli, in 1/d",
+        "convection_Ra": "numero di Rayleigh",
+        "convection_z": "altezza, in spessori, il centro a 0",
+        "convection_Rc": "numero di Rayleigh alla soglia",
+        "convection_lambda": "larghezza di una coppia di rulli, in spessori",
+        "convection_qc": "numero d’onda critico, in 1/d",
+        "convection_d": "profondità dell’olio",
+        "convection_pair": "larghezza di una coppia di rulli",
+        "convection_tau0": "scala dei tempi dell’equazione di ampiezza",
+        "convection_Pr": "numero di Prandtl",
+        "convection_kappa": "diffusività termica",
+        "convection_k": "conducibilità termica",
+        "convection_rho": "densità",
+        "convection_cp": "capacità termica specifica",
+        "convection_nu": "viscosità cinematica",
+        "convection_A": "ampiezza dei rulli",
+        "convection_eps": "di quanto sopra la soglia, Ra/Ra_c − 1",
+        "convection_xi": "lunghezza di coerenza dell’equazione di ampiezza, al quadrato, in d²",
+        "convection_g": "coefficiente di Landau",
+        "convection_kk": "numero d’onda dei rulli, in 1/d, k_c alla soglia",
+        "convection_x": "posizione di traverso ai rulli, in d",
+        "convection_sigma": "tasso di crescita di un piccolo disturbo",
+        "convection_l": "costante di Landau"
+      }
+    }
+  }
+}

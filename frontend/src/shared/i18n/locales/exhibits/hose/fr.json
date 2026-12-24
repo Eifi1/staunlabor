@@ -1,0 +1,188 @@
+{
+  "experiments": {
+    "hose": {
+      "view": "Un tuyau pend d’un bras au-dessus d’un bassin ; il se courbe sur le côté, et de son extrémité un jet d’eau tombe dans le bassin.",
+      "at": {
+        "hangs": "Au-dessus d’un bassin, un tuyau pend d’un bras, et l’eau jaillit de son extrémité inférieure. Avec peu d’eau, l’extrémité oscille lentement, presque comme un pendule.",
+        "flow": "Si l’on ouvre l’eau en grand, il ne se calme pas : le tuyau se met à serpenter et finit par fouetter en tous sens, le jet aspergeant dans toutes les directions.",
+        "here": "Ici pend, sur 1 m, un tuyau d’arrosage de 16 mm de diamètre intérieur. Le curseur règle l’eau en litres par minute."
+      },
+      "play": {
+        "title": "Le tuyau au-dessus du bassin",
+        "hint": "Choisissez le débit et donnez une poussée au tuyau. Se calme-t-il – ou se met-il à fouetter ?",
+        "nudge": "Pousser",
+        "still": "Immobiliser",
+        "caption": "En tirets, la verticale sous la pince. Le jet quitte l’extrémité dans sa direction et tombe dans le bassin.",
+        "caption_flat": "Sans pesanteur, le tuyau oscille comme sur une surface lisse et horizontale, vu ici d’en haut ; le jet file tout droit.",
+        "flow": "Débit",
+        "flow_hint": "L’eau traverse le tuyau à {{speed}} m/s.",
+        "hangs": "Le tuyau pend immobile. Donnez-lui une poussée.",
+        "sways": "Sans eau, il oscille sans fin : dans le modèle, rien ne le freine.",
+        "settles": "L’eau le calme : chaque oscillation s’éteint.",
+        "whips": "Il fouette : une oscillation croît d’elle-même jusqu’à ce que le dessin la limite."
+      },
+      "verdict": {
+        "sways": "Sans eau, le tuyau oscille sans amortissement : dans le modèle, rien ne le freine.",
+        "settles": "À {{flow}} L/min, chaque oscillation s’éteint : l’eau calme le tuyau.",
+        "whips": "À {{flow}} L/min, une oscillation croît d’elle-même : le tuyau fouette."
+      },
+      "figures": {
+        "speed": "Vitesse de l’eau",
+        "push": "Poussée à l’extrémité",
+        "critical": "Fouette dès",
+        "hz": "Oscille alors à"
+      },
+      "argand": {
+        "label": "Les fréquences du tuyau dans le plan complexe pendant que le débit augmente : chaque mode un chemin, le débit choisi un point.",
+        "hint": "Chaque mode du tuyau oscille comme e^(iωτ) : Re ω est sa fréquence, Im ω son amortissement. Avec plus d’eau, les ω se déplacent ; là où Im ω d’un mode passe sous zéro, il croît.",
+        "re": "Re ω (fréquence)",
+        "im": "Im ω (amortissement)",
+        "grows": "croît",
+        "crossing": "u_cr",
+        "mode": "Mode {{n}}",
+        "caption": "Du tuyau sans eau jusqu’à un tiers au-delà de sa limite, en pâle ; en fort jusqu’au débit choisi. Dans les unités sans dimension de Païdoussis. Sous l’axe, un mode croît ; l’anneau marque l’endroit où le premier le traverse."
+      },
+      "model": {
+        "intro": "Le tuyau est calculé comme une poutre élastique, encastrée en haut et libre en bas, que l’eau traverse (Gregory et Païdoussis, 1966). Il oscille dans un plan et ne se courbe que peu. Son déplacement latéral, divisé par sa longueur, obéit à cette équation :",
+        "motion": "Le premier terme est la rigidité en flexion. u²η″ est l’eau déviée avec le tuyau ; à l’extrémité libre, elle pousse dans la direction du tuyau lui-même, une force suiveuse. 2√β·u·η̇′ est la force de Coriolis de l’eau dans un tuyau qui tourne. Les termes en γ sont le poids sous chaque point, qui redresse le tuyau suspendu.",
+        "numbers_intro": "Trois nombres décident de tout : la vitesse de l’eau, son poids face au tuyau et la force avec laquelle son poids tire contre la rigidité.",
+        "numbers": "u est la vitesse de l’eau en unités du tuyau, β la part de l’eau dans la masse, γ le poids face à la rigidité en flexion, τ le temps en unités du tuyau.",
+        "hose": "Le tuyau ici est un tuyau d’arrosage mesuré : 16 mm à l’intérieur, 20 mm à l’extérieur, sa rigidité en flexion EI = 0,0634 N·m² (Guo et collègues, 2021). Sa propre masse, 0,147 kg/m, découle de sa paroi avec 1300 kg/m³ supposés pour du PVC souple ; l’eau qu’il contient pèse 0,201 kg/m. Ainsi β = 0,58, pour 1 m γ = 53,8, et u vaut 1,78 fois la vitesse en m/s.",
+        "push_intro": "L’eau quitte l’extrémité avec sa quantité de mouvement et repousse le tuyau, comme les gaz d’une fusée :",
+        "push": "La poussée à l’extrémité est toujours dirigée le long du tuyau. À 95 L/min, elle vaut 12,5 N, le poids de 1,27 kg.",
+        "omega_intro": "Tout petit mouvement du tuyau est une somme de modes, chacun avec une fréquence complexe ω :",
+        "omega": "Re ω est la fréquence d’un mode, Im ω son amortissement. Si Im ω est positive, le mode s’éteint. Si, à la vitesse u_cr, elle devient négative pour un mode, ce mode croît de lui-même : le tuyau flotte comme un drapeau.",
+        "found": "Sans eau, le tuyau suspendu oscille lentement comme un pendule, 0,66 fois par seconde (toutes les 1,51 s ; un pendule de 1 m met 2,01 s). Un peu d’eau l’amortit : à 40 L/min, une oscillation tombe à 1/e en 0,30 s, et le plus vite à 74 L/min. Juste au-dessus de 95 L/min, l’eau allant à 7,89 m/s (u_cr = 14,04), le troisième mode croît, 3,66 fois par seconde. Sans pesanteur, le tuyau fouetterait dès 67 L/min. Un plus court demande plus d’eau, 139 L/min pour 50 cm, un plus long moins, 87 L/min pour 1,20 m.",
+        "left_out": "Hors du modèle : le vent qui pousse le tuyau, l’amortissement dans la paroi et par l’air (c’est pourquoi, sans eau, le tuyau oscille sans fin), les grandes courbures (le calcul vaut pour de petites pentes ; quand le tuyau fouette, le dessin fixe son amplitude au lieu de la laisser croître sans fin), l’oscillation dans toutes les directions au lieu d’un plan, une buse, les tourbillons de l’eau et la pression qui étire un vrai tuyau. Huit modes sont calculés ; douze abaissent u_cr de 0,14 %."
+      },
+      "computed": {
+        "galerkin_intro": "Le mouvement est composé des modes d’une poutre encastrée sans eau :",
+        "modes": "Les modes de la poutre : λ₁ = 1,8751, λ₂ = 4,6941 … sont les racines de l’équation des fréquences, trouvées par dichotomie ; σⱼ découle de λⱼ.",
+        "galerkin": "Huit de ces modes, insérés et projetés sur chacun, donnent huit équations couplées. B, C et D sont des intégrales des modes et de leurs dérivées, par la règle de Gauss et Legendre.",
+        "roots_intro": "Avec des solutions comme e^(sτ), il reste une équation de degré 16 en s :",
+        "roots": "Ses 16 racines sont cherchées par la méthode de Durand et Kerner, le déterminant évalué à chaque estimation. Depuis le tuyau sans eau, chaque racine suit son mode par pas de 0,25 en u au plus ; là où une racine traverse l’axe, le pas est divisé par deux 41 fois : u_cr.",
+        "loop": "Le mouvement à l’image : les 16 équations du premier ordre, pas à pas par Runge-Kutta, 0,002 en τ à chaque fois. Au-delà de u_cr, les équations linéaires croîtraient sans fin ; le dessin fixe donc la pente moyenne du tuyau à 0,5 rad en réduisant tout l’état : la forme et le rythme restent. Une poussée donne à l’extrémité 0,5 m/s sur le côté."
+      },
+      "symbols": {
+        "eta": "déplacement latéral, divisé par la longueur",
+        "xi": "position le long du tuyau depuis la pince, divisée par la longueur",
+        "primes": "dérivées par rapport à ξ et à τ",
+        "u": "vitesse de l’eau en unités du tuyau",
+        "beta": "part de l’eau dans la masse",
+        "gamma": "poids face à la rigidité en flexion",
+        "U": "vitesse de l’eau dans le tuyau",
+        "L": "longueur du tuyau sous la pince",
+        "M": "masse de l’eau par mètre",
+        "m": "masse du tuyau vide par mètre",
+        "EI": "rigidité en flexion du tuyau",
+        "g": "accélération de la pesanteur",
+        "t": "temps",
+        "tau": "temps en unités du tuyau",
+        "F": "poussée à l’extrémité",
+        "rho": "masse volumique de l’eau, 1000",
+        "A": "section intérieure",
+        "Q": "débit d’eau",
+        "eta_hat": "forme d’un mode",
+        "omega": "fréquence complexe en unités du tuyau",
+        "u_cr": "u à partir duquel un mode croît",
+        "phi": "j-ième mode de la poutre encastrée",
+        "lambda": "racine de l’équation des fréquences",
+        "sigma": "mesure du mode, tirée de λⱼ",
+        "q": "part du j-ième mode dans le mouvement",
+        "bcd": "intégrales des modes avec leurs dérivées",
+        "Lambda": "diagonale des λⱼ⁴, la rigidité des modes",
+        "s": "taux d’une solution comme e^(sτ)",
+        "K": "la matrice devant q",
+        "I": "matrice identité"
+      },
+      "trick": {
+        "intro": "La vitesse à laquelle une oscillation s’éteint (sous zéro) ou croît (au-dessus), face au débit : d’abord, plus d’eau calme le tuyau, puis tout bascule.",
+        "rate": "Taux",
+        "flow": "Débit",
+        "here": "ici",
+        "crossing": "fouette dès",
+        "caption": "Le mouvement qui s’éteint le plus lentement, ou qui croît le plus vite, du tuyau de la page, par seconde.",
+        "coriolis": "Pourquoi d’abord plus calme ? L’eau qui traverse un tuyau en rotation subit une force de Coriolis opposée à la rotation, et à l’extrémité l’eau emporte de l’élan. Cela freine tout mouvement, d’autant plus que l’eau va vite.",
+        "follower": "Pourquoi ensuite si sauvage ? La poussée à l’extrémité est toujours dirigée le long du tuyau, même quand l’extrémité penche : une force suiveuse, comme sur la colonne de Beck. Elle fournit du travail au tuyau, et au-delà de u_cr elle l’emporte sur l’amortissement. La littérature appelle cela l’instabilité du tuyau d’arrosage."
+      },
+      "change": {
+        "title": "Modifier le tuyau",
+        "hint": "Plus long, plus de poids pend sous chaque point ; sans pesanteur, il oscille comme sur une surface lisse et horizontale.",
+        "length": "Longueur sous la pince",
+        "length_hint": "Deux fois plus long, huit fois plus de γ.",
+        "gravity": "Pesanteur",
+        "gravity_hint": "Désactivée : le tuyau oscille dans un plan horizontal, comme chez Gregory et Païdoussis.",
+        "never": "Ce tuyau ne fouette à aucun des débits que le calcul explore.",
+        "whips_from": "Ce tuyau fouette dès {{flow}} L/min.",
+        "u_per": "u par m/s",
+        "water": "Eau par mètre",
+        "wall": "Tuyau par mètre"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hose": {
+          "root": {
+            "title": "La première racine de la poutre : 1,8751",
+            "setting": "Le tuyau de la page, sans eau.",
+            "reads": "Une poutre encastrée ne vibre que là où cosh(βL) · cos(βL) + 1 = 0. La première racine se trouve à β₁L = 0,596864π.",
+            "why": "Vérifie la racine dont part le premier mode : la page rejoint la source à 3 · 10⁻⁷."
+          },
+          "second": {
+            "title": "La deuxième racine : 4,6941",
+            "setting": "Le tuyau de la page, sans eau.",
+            "reads": "La deuxième racine de la même équation se trouve à β₂L = 1,49418π.",
+            "why": "Vérifie le deuxième mode, qui prend part au flottement : à 3 · 10⁻⁶, dans les six chiffres de la source."
+          },
+          "frequency": {
+            "title": "Sans eau ni pesanteur : 3,5160",
+            "setting": "Le tuyau sans eau, la pesanteur désactivée.",
+            "reads": "La plus basse fréquence propre d’une poutre encastrée est ω₁ = 3,5160/L² · √(EI/μ) ; en unités du tuyau, 3,5160.",
+            "why": "Vérifie ensemble les huit modes, leurs intégrales et la recherche des racines : sans eau ni pesanteur, la racine la plus lente doit être λ₁². La page rejoint la source à 4 · 10⁻⁶."
+          },
+          "beck": {
+            "title": "De l’eau sans masse : la colonne de Beck, 20,05",
+            "setting": "La pesanteur désactivée, 70 L/min, juste au-dessus de la limite de ce tuyau. Le cas lui-même calcule avec de l’eau sans masse, β = 0.",
+            "reads": "Avec β = 0, le tuyau est une colonne encastrée portant une force suiveuse à son extrémité, la colonne de Beck. Elle reste stable tant que p = PL²/EI reste sous environ 20,05.",
+            "why": "Vérifie la force suiveuse seule, sans la force de Coriolis qui amortit : u_cr² rejoint 20,05 à 1 · 10⁻⁵ (u_cr = 4,478)."
+          },
+          "hanging": {
+            "title": "Le tube suspendu de la littérature : u_cr = 6,109",
+            "setting": "Le tuyau long de 71 cm : il a alors presque le γ = 18,9 de la source (19,3 ; son β vaut 0,58, non 0,142) ; 110 L/min, juste au-dessus de sa limite.",
+            "reads": "Pour un tube suspendu avec β = 0,142 et γ = 18,9, un calcul avec trois, quatre et cinq fonctions donne u_cr = 6,175, 6,1425 et 6,1225.",
+            "why": "Vérifie ensemble la pesanteur, la force de Coriolis et la force suiveuse : la page trouve 6,109, 0,22 % sous la valeur à cinq fonctions, moins que le dernier pas de cette valeur, 0,33 %."
+          },
+          "thrust": {
+            "title": "La poussée à l’extrémité : 12,5 N",
+            "setting": "95 L/min dans le tuyau de 16 mm.",
+            "reads": "Une fusée est propulsée par la quantité de mouvement de ses gaz : poussée = vitesse des gaz fois masse éjectée par unité de temps.",
+            "why": "Vérifie les unités entre litres par minute, section et vitesse.",
+            "step": "Q = 95 L/min = 1,583 · 10⁻³ m³/s et A = π · (8 mm)² = 2,011 · 10⁻⁴ m², donc U = Q/A = 7,875 m/s. Sont éjectés ρQ = 1,583 kg/s, et F = U · ρQ = ρAU² = 12,47 N."
+          }
+        }
+      },
+      "symbols": {
+        "hose_lambda": "racine de l’équation des fréquences de la poutre encastrée, fois la longueur",
+        "hose_omega1": "plus basse fréquence propre de la poutre",
+        "hose_L": "longueur du tuyau",
+        "hose_EI": "rigidité en flexion",
+        "hose_mu": "masse par mètre",
+        "hose_beta": "part de l’eau dans la masse par mètre",
+        "hose_gamma": "poids face à la rigidité en flexion",
+        "hose_eta": "déplacement latéral divisé par la longueur",
+        "hose_xi": "position le long du tuyau depuis la pince, divisée par la longueur",
+        "hose_u": "vitesse de l’eau en unités du tuyau",
+        "hose_ucr": "u à partir duquel un mode croît",
+        "hose_p": "force suiveuse en unités de la colonne",
+        "hose_P": "force suiveuse à l’extrémité",
+        "hose_T": "poussée",
+        "hose_v": "vitesse de l’eau qui sort",
+        "hose_dmdt": "masse éjectée par unité de temps",
+        "hose_U": "vitesse de l’eau dans le tuyau",
+        "hose_Q": "débit d’eau",
+        "hose_A": "section intérieure",
+        "hose_rho": "masse volumique de l’eau"
+      }
+    }
+  }
+}

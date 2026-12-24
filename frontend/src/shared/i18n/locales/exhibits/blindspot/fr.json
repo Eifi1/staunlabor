@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "blindspot": {
+      "at": {
+        "cross": "Sur une carte se trouvent une croix et, à côté, un point. Fermez l’œil gauche et fixez la croix avec l’œil droit.",
+        "vanish": "Approchez lentement la carte de votre visage. À une certaine distance, le point disparaît soudain ; plus près ou plus loin, il réapparaît.",
+        "fill": "Si une ligne passe par cet endroit, elle n’y paraît pas interrompue : le cerveau complète le morceau manquant avec ce qui l’entoure. Avec l’autre œil, la tache est de l’autre côté."
+      },
+      "view_top": "L’œil et l’écran vus d’en haut : la croix droit devant, les rayons du point à travers l’œil jusqu’à la rétine et, là, la tache aveugle, où sort le nerf optique",
+      "top": {
+        "screen": "écran",
+        "spot": "tache aveugle",
+        "away": "{{distance}} cm",
+        "nerve": "nerf optique",
+        "nose": "nez",
+        "temple": "tempe"
+      },
+      "calibrate": {
+        "title": "D’abord mesurer l’écran",
+        "hint": "Tenez une carte bancaire, ou une autre carte de ce format, contre l’écran et changez le rectangle jusqu’à ce qu’il ait exactement sa taille. Ne zoomez plus ensuite : la page dessine alors le test à sa vraie taille.",
+        "label": "Un rectangle de la taille d’une carte bancaire",
+        "inside": "Posez la carte ici",
+        "size": "Longueur du rectangle",
+        "size_hint": "Le grand côté, en pixels du navigateur. Une carte bancaire mesure 85,60 mm de long et 53,98 mm de haut (ISO/IEC 7810).",
+        "orientation": "Carte",
+        "lying": "couchée",
+        "upright": "debout",
+        "guess": "Pas encore mesuré : la page suppose que 96 pixels font un pouce, comme le fixe CSS. Sur la plupart des écrans, ce n’est pas le cas, et les distances ci-dessous sont alors fausses.",
+        "measured": "Mesuré : la page dessine le test à la taille que donne votre carte.",
+        "wide": "Le rectangle est plus large que l’écran : tenez la carte debout."
+      },
+      "test": {
+        "title": "Le test",
+        "hint_right": "Fermez l’œil gauche et regardez la croix avec l’œil droit, pas le point. Approchez-vous lentement de l’écran jusqu’à ce que le point disparaisse.",
+        "hint_left": "Fermez l’œil droit et regardez la croix avec l’œil gauche, pas le point. Approchez-vous lentement de l’écran jusqu’à ce que le point disparaisse.",
+        "label_dot": "La carte de test à sa vraie taille : une croix et, à côté, un point",
+        "label_gap": "La carte de test à sa vraie taille : une croix et, à côté, une ligne interrompue",
+        "eye": "Œil ouvert",
+        "eyes": {
+          "right": "droit",
+          "left": "gauche"
+        },
+        "target": "À côté de la croix",
+        "targets": {
+          "dot": "un point",
+          "gap": "une interruption dans une ligne"
+        },
+        "separation": "Croix–point",
+        "separation_hint": "Mesuré sur l’écran, de la croix au centre du point. Plus le point est loin de la croix, plus il disparaît loin.",
+        "dot": "Diamètre du point",
+        "dot_hint": "Aussi la largeur de l’interruption. Un point trop grand ne tient plus entièrement dans la tache aveugle.",
+        "clamped": "Pour que la carte tienne sur l’écran, le point est à {{cm}} cm de la croix. Un téléphone tenu en largeur a plus de place.",
+        "too_wide": "Ce point est plus large que la tache aveugle : il ne disparaît jamais entièrement. À cet écart, les points disparaissent jusqu’à {{cm}} cm de diamètre."
+      },
+      "figures": {
+        "per_mm": "Pixels par millimètre",
+        "per_px": "Un pixel mesure",
+        "vanish": "Point au milieu de la tache",
+        "near": "Entièrement caché dès",
+        "far": "Entièrement caché jusqu’à",
+        "angle": "Point vu sous"
+      },
+      "eye": {
+        "title": "Dans l’œil, vu d’en haut",
+        "hint": "Approchez l’œil de l’écran. Là où les rayons du point touchent la rétine près du nerf optique, l’œil ne le voit pas.",
+        "distance": "Distance de l’œil",
+        "distance_hint": "De l’œil à la croix sur l’écran, l’œil juste en face de la croix.",
+        "caption": "Vu d’en haut, l’œil agrandi, les angles vrais. Les rayons se croisent au milieu de l’œil. En couleur, la tache aveugle : sur la rétine, où sort le nerf optique, et dans le champ visuel comme un coin jusqu’à l’écran."
+      },
+      "status": {
+        "gone": "Le point est à {{angle}}° de la croix, entièrement dans la tache aveugle : l’œil ne le voit pas.",
+        "partly": "Le point est à {{angle}}° de la croix, en partie dans la tache aveugle : un de ses bords manque.",
+        "seen": "Le point est à {{angle}}° de la croix, hors de la tache aveugle : l’œil le voit."
+      },
+      "model": {
+        "intro": "Là où le nerf optique quitte l’œil, à la papille, la rétine n’a pas de récepteurs. Son image dans le champ visuel est la tache aveugle ; Edme Mariotte l’a découverte vers 1660. La page calcule où elle se trouve et quand le point y tombe.",
+        "angle": "Un point à s de la croix, vu de la distance d, se trouve à l’angle θ sur le côté. Le milieu de la tache est à θ₀ = 15,5° du point que l’œil regarde, mesuré sur 104 yeux (Rohrschneider 2004). Le point y est à la distance d₀, 3,6 fois son écart à la croix.",
+        "ellipse": "La tache mesure environ 5,5° de large et 7,5° de haut, son milieu 1,5° sous la hauteur de la croix. Le modèle la prend pour une ellipse de demi-axes a = 2,75° et b = 3,75°. À la hauteur de la croix, elle ne s’étend que de c = 2,52° de chaque côté : elle y mesure 5,0° de large et non 5,5°.",
+        "range": "Un point de rayon r est entièrement caché tant que ses deux bords sont dans la tache. Au plus près, son bord extérieur est sur le bord extérieur de la tache ; au plus loin, son bord intérieur sur l’intérieur. Le point de la page, de 6 mm et à 8 cm de la croix, disparaît de 25,5 à 33,4 cm.",
+        "largest": "Plus le point est large, plus ce tronçon est court ; à D_max, il se ferme. Un point plus large ne disparaît jamais entièrement : à 8 cm de la croix, c’est 2,7 cm.",
+        "card": "Une page ne connaît ses tailles qu’en pixels du navigateur, et selon CSS 96 d’entre eux font un pouce sur papier, pas sur l’écran. D’où le rectangle : quand il mesure w pixels, autant que la carte avec ses 85,60 mm, un pixel mesure m millimètres."
+      },
+      "symbols": {
+        "theta": "angle sous lequel l’œil voit le point à côté de la croix",
+        "s": "distance de la croix au centre du point sur l’écran",
+        "d": "distance de l’œil à l’écran",
+        "d0": "distance à laquelle le point est au milieu de la tache",
+        "theta0": "milieu de la tache aveugle à côté du point que l’œil regarde, 15,5°",
+        "c": "demi-largeur de la tache à la hauteur de la croix",
+        "a": "demi-largeur de la tache, 2,75°",
+        "b": "demi-hauteur de la tache, 3,75°",
+        "phi0": "milieu de la tache sous la hauteur de la croix, 1,5°",
+        "near": "plus petite distance à laquelle le point entier est caché",
+        "far": "plus grande distance à laquelle le point entier est caché",
+        "r": "rayon du point",
+        "largest": "diamètre du point le plus large qui disparaît encore entièrement",
+        "tangents": "tangentes des deux bords de la tache",
+        "m": "millimètres par pixel",
+        "w": "longueur du rectangle en pixels quand il est aussi long que la carte"
+      },
+      "sweet": {
+        "trick": "L’astuce : la tache aveugle est à 15,5° du point que vous regardez, et tan 15,5° vaut 0,28. Le point doit donc être 3,6 fois plus loin de votre œil qu’il n’est loin de la croix : à 8 cm, cela fait 28,8 cm.",
+        "range": "Là, la tache couvre 2,7 cm de l’écran. Un point de 6 mm y tient largement et reste caché tandis que vous allez de 25,5 à 33,4 cm. Un point de plus de 2,7 cm n’y tient jamais entièrement.",
+        "spread": "Les 15,5° sont une moyenne : sur les 104 yeux, la position de la tache variait de 1,1° (un écart type), et avec elle la distance pour 8 cm, entre 26,8 et 31,2 cm. Essayez : votre tache peut être un peu plus près ou plus loin.",
+        "chart_hint": "À quelle distance le point est au milieu de la tache (trait plein) et d’où à où il est entièrement caché (tirets), en fonction de l’écart croix–point, pour votre point. La ligne verticale est votre carte ; là où les tirets manquent, le point est trop large.",
+        "vanish": "milieu de la tache",
+        "near": "caché dès",
+        "far": "caché jusqu’à",
+        "distance": "Distance de l’œil",
+        "separation": "Croix–point",
+        "now": "maintenant"
+      },
+      "computed": {
+        "system": "Il n’y a ici aucune équation différentielle à résoudre : où le point apparaît est un arc tangente, et où la tache finit à la hauteur de la croix, une corde d’ellipse. Tout est en formules fermées.",
+        "card": "Votre navigateur dessine la carte de test en pixels, convertis avec l’échelle que vous avez réglée avec la carte bancaire. Cette échelle reste sur la page : elle n’est ni enregistrée ni envoyée, et à votre prochaine visite elle est de nouveau estimée.",
+        "check": "Les tests vérifient qu’à la distance indiquée le point est exactement à 15,5° de la croix, qu’aux bouts de l’intervalle il touche juste le bord de la tache et qu’un point plus large que celui indiqué ne disparaît jamais entièrement. Le calcul se fait dans votre navigateur, avec les mêmes formules que le moteur de calcul de la page.",
+        "left_out": "Laissé de côté : combien les yeux diffèrent – la seule position de la tache varie de 1,1° ; sa vraie forme, qui n’est pas une ellipse, et les vaisseaux sanguins qui en partent et font de petites zones aveugles à eux. La hauteur du point : le modèle demande seulement si sa largeur tient dans la tache à sa propre hauteur. Que l’œil tourne et a une taille propre : les angles sont mesurés depuis la place de l’œil juste en face de la croix. Et ce que fait le cerveau : il remplit la tache avec ce qui l’entoure ; la page calcule seulement où elle se trouve."
+      }
+    },
+    "checks": {
+      "cases": {
+        "blindspot": {
+          "position": {
+            "title": "À la distance de la page : 15,5° à côté de la croix",
+            "setting": "La carte de la page, le point à 8 cm de la croix, l’œil à la distance où, selon la page, il disparaît.",
+            "reads": "La distance entre la papille et la fovéa différait davantage verticalement qu’horizontalement : −1,5 ± 0,9° contre 15,5 ± 1,1°.",
+            "why": "Vérifie le nombre sur lequel tout repose : depuis la distance que donne la page, le point est aussi loin de la croix que le milieu de la tache l’est de la fovéa."
+          },
+          "distance": {
+            "title": "À 8 cm de la croix : 28,8 cm devant l’écran",
+            "setting": "La carte de la page, le point à 8 cm de la croix.",
+            "reads": "La distance entre la papille et la fovéa différait davantage verticalement qu’horizontalement : −1,5 ± 0,9° contre 15,5 ± 1,1°.",
+            "why": "Vérifie la distance que la page donne pour la disparition, calculée à la main : 288,5 mm.",
+            "step": "Avec le point à s = 80 mm de la croix et l’œil à d devant, l’œil le voit sous tan θ = s/d. Pour θ = 15,5°, d = s · cos 15,5° / sin 15,5° = 80 mm · 3,606 = 288,5 mm."
+          },
+          "width": {
+            "title": "À la hauteur de la croix : 5,0° de large",
+            "setting": "La carte de la page, un point de 6 mm à 8 cm de la croix.",
+            "reads": "Chez l’humain, la tache aveugle se trouve à environ 12–15° côté tempe et 1,5° sous l’horizontale, et mesure environ 7,5° de haut et 5,5° de large.",
+            "why": "Vérifie la largeur que le point de la page trouve à la tache : au plus près, son bord extérieur est sur le bord extérieur de la tache, au plus loin son bord intérieur sur l’intérieur. Entre les deux, 5,04°.",
+            "step": "Comme ellipse de 5,5° de large et 7,5° de haut, son milieu 1,5° sous la hauteur de la croix, la tache mesure à cette hauteur 2 · 2,75° · √(1 − (1,5/3,75)²) = 5,04°. Le milieu à 15,5° vient de la deuxième source ; la première donne plus grossièrement 12–15°."
+          },
+          "near": {
+            "title": "Entièrement caché dès 25,5 cm",
+            "setting": "La carte de la page, l’œil à 25,5 cm de l’écran.",
+            "reads": "Chez l’humain, la tache aveugle se trouve à environ 12–15° côté tempe et 1,5° sous l’horizontale, et mesure environ 7,5° de haut et 5,5° de large.",
+            "why": "Vérifie la plus petite distance où le point entier est caché, trouvée en coupant en deux le propre verdict de la page (« caché ») jusqu’à ce qu’il bascule : 255,1 mm.",
+            "step": "Au plus près, le bord extérieur du point, à s + r = 83 mm de la croix, est sur le bord extérieur de la tache, 15,5° + 2,52° = 18,02° : d = 83 mm / tan 18,02° = 255,1 mm."
+          },
+          "far": {
+            "title": "Entièrement caché jusqu’à 33,4 cm",
+            "setting": "La carte de la page, l’œil à 33,4 cm de l’écran.",
+            "reads": "Chez l’humain, la tache aveugle se trouve à environ 12–15° côté tempe et 1,5° sous l’horizontale, et mesure environ 7,5° de haut et 5,5° de large.",
+            "why": "Vérifie de même la plus grande distance, le verdict de la page coupé en deux : 334,1 mm.",
+            "step": "Au plus loin, le bord intérieur du point, à s − r = 77 mm de la croix, est sur le bord intérieur de la tache, 15,5° − 2,52° = 12,98° : d = 77 mm / tan 12,98° = 334,1 mm."
+          },
+          "card": {
+            "title": "La carte bancaire selon le pouce de CSS : 204,0 pixels de haut",
+            "setting": "Le rectangle aussi long que CSS dessine la carte : 323,5 pixels.",
+            "reads": "Une carte au format ID-1 mesure 85,60 sur 53,98 millimètres. Selon CSS, 2,54 cm font 96 pixels ; si le pixel est l’unité d’ancrage, les longueurs à l’écran peuvent ne pas correspondre.",
+            "why": "Vérifie la taille de la carte et le pouce avec lequel la page estime avant que vous mesuriez : si l’un était faux, le rectangle ne correspondrait pas à la carte.",
+            "step": "Selon CSS, un pouce, 25,4 mm, fait 96 pixels. La carte mesure alors 85,60 / 25,4 · 96 = 323,5 pixels de long et 53,98 / 25,4 · 96 = 204,0 pixels de haut."
+          }
+        }
+      },
+      "symbols": {
+        "blindspot_theta": "angle sous lequel l’œil voit le point à côté de la croix",
+        "blindspot_theta0": "milieu de la tache aveugle à côté du point que l’œil regarde",
+        "blindspot_s": "distance de la croix au centre du point sur l’écran",
+        "blindspot_d0": "distance de l’œil à laquelle le point est au milieu de la tache",
+        "blindspot_c": "demi-largeur de la tache à la hauteur de la croix",
+        "blindspot_a": "demi-largeur de la tache",
+        "blindspot_b": "demi-hauteur de la tache",
+        "blindspot_phi0": "milieu de la tache sous la hauteur de la croix",
+        "blindspot_r": "rayon du point",
+        "blindspot_near": "plus petite distance de l’œil à laquelle le point entier est caché",
+        "blindspot_far": "plus grande distance de l’œil à laquelle le point entier est caché",
+        "blindspot_w": "grand côté de la carte bancaire en pixels, selon le pouce de CSS",
+        "blindspot_h": "petit côté de la carte bancaire en pixels, selon le pouce de CSS"
+      }
+    }
+  }
+}

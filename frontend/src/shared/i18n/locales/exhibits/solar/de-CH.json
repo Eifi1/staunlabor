@@ -1,0 +1,199 @@
+{
+  "experiments": {
+    "solar": {
+      "at": {
+        "row": "Ein Element eines Mobiles trägt vier Solarzellen nebeneinander und einen kleinen Elektromotor, der es dreht. Die Zellen sind in Reihe geschaltet: Ihre Spannungen addieren sich, und durch alle fliesst derselbe Strom.",
+        "shade": "Richtet man eine Lampe auf die Zellen, dreht sich das Element. Hält man eine Karte über eine einzige Zelle, wird es langsamer und bleibt stehen, obwohl drei Zellen noch im vollen Licht liegen.",
+        "question": "Warum legt eine einzige beschattete Zelle die ganze Reihe lahm? Und was hilft dagegen?"
+      },
+      "view_scene": "Die Lampe über der Reihe von vier Solarzellen, die Karten über den Zellen, ihre Spannungen und der Motor mit dem Arm des Mobiles",
+      "view_curve": "Die Strom-Spannungs-Kurve der Reihe, die Kennlinie des Motors und ihr Schnittpunkt",
+      "view_trick": "Die Drehzahl des Motors gegen den abgedeckten Anteil einer Zelle, ohne und mit Bypass-Dioden",
+      "play": {
+        "title": "Lampe, Zellen und Motor",
+        "hint": "Die Lampe näher oder weiter weg, Zellen abdecken, Bypass-Dioden einschalten: Der Motor läuft dort, wo sich die Kurve der Reihe und seine Kennlinie schneiden.",
+        "caption": "Die Reihe mit dem Licht darüber: Unter jeder Zelle steht ihre Spannung, rot, wenn sie rückwärts betrieben wird. Antippen legt eine Karte auf eine Zelle oder nimmt sie weg. Der Arm dreht sich zwanzigmal langsamer als der Motor.",
+        "light": "Licht",
+        "lamp": "Lampe",
+        "sun": "Sonne",
+        "distance": "Abstand der Lampe",
+        "distance_hint": "Von 25 cm bis 1 m. Die Bestrahlung fällt mit dem Quadrat des Abstands; die Marke zeigt, bis wohin der Motor noch anläuft.",
+        "cells": "Abdecken",
+        "cell": "Zelle {{n}}",
+        "cells_hint": "Eine Karte auf die Zelle legen oder wegnehmen; wie viel sie abdeckt, stellt der Regler darunter ein.",
+        "cover": "Abgedeckter Anteil",
+        "cover_hint": "Wie viel jede Karte von ihrer Zelle abdeckt. Unter der Karte erzeugt die Zelle keinen Strom.",
+        "bypass": "Bypass-Dioden",
+        "bypass_hint": "Eine Schottky-Diode an jeder Zelle, entgegengesetzt gepolt: Sie leitet, sobald die Zelle mehr als 0.4 V rückwärts bekäme.",
+        "uncover": "Alle aufdecken",
+        "motor_rpm": "{{rpm}} U/min",
+        "rpm_unit": "U/min",
+        "irradiance": "Bestrahlung",
+        "current": "Strom",
+        "volts": "Spannung",
+        "speed": "Drehzahl",
+        "power": "Leistung in den Motor",
+        "best": "Beste Leistung der Reihe",
+        "efficiency": "Wirkungsgrad einer Zelle",
+        "fill": "Füllfaktor",
+        "heat": "Wärme in einer Zelle",
+        "start": "Motor läuft an bis",
+        "status": {
+          "turns": "Der Motor dreht mit {{rpm}} U/min: Die Reihe gibt ihm {{ma}} mA bei {{volts}} V.",
+          "stands": "Der Motor steht: Die Reihe gibt nur {{ma}} mA, zum Anlaufen braucht er {{need}} mA.",
+          "reverse": "Zelle {{n}} erzeugt aus ihrem Licht nur {{light}} mA; den Strom der Reihe treiben die anderen mit {{volts}} V rückwärts durch sie hindurch, und sie heizt sich mit {{mw}} mW.",
+          "diode": "Zelle {{n}} erzeugt aus ihrem Licht nur {{light}} mA; ihre Bypass-Diode trägt {{ma}} mA an ihr vorbei.",
+          "enough": "Zelle {{n}} erzeugt aus ihrem Licht {{light}} mA, noch genug für den Strom des Motors."
+        }
+      },
+      "curve": {
+        "caption": "Die Kurve der Reihe, gestrichelt dieselbe Reihe ohne Karten, und die Kennlinie des Motors: Wo sie sich schneiden, läuft er (Punkt). Der Ring ist die beste Leistung, die die Reihe geben könnte.",
+        "axis_v": "Spannung (V)",
+        "axis_i": "Strom (mA)",
+        "motor": "Motor"
+      },
+      "trick": {
+        "caption": "Die Drehzahl des Motors, wenn eine Zelle zu 0 bis 100 % abgedeckt ist, die Lampe in 30 cm: ohne Bypass-Dioden und mit.",
+        "axis_cover": "abgedeckt (%)",
+        "axis_rpm": "U/min",
+        "without": "ohne Dioden",
+        "with": "mit Dioden"
+      },
+      "sweet": {
+        "trick": "In Reihe fliesst durch jede Zelle derselbe Strom. Eine Zelle erzeugt aber nur so viel Strom, wie ihr Licht hergibt. Verlangt die Reihe mehr, wird die beschattete Zelle rückwärts betrieben: Die anderen schieben den Strom durch ihren Nebenschluss, und was sie dafür aufwenden, wird in ihr zu Wärme statt im Motor zu Arbeit. Die schwächste Zelle bestimmt den Strom der ganzen Reihe.",
+        "numbers": "Mit der Lampe in 30 cm dreht der Motor mit 1301 U/min. Ist ein Viertel einer Zelle abgedeckt, sind es noch 942, bei der Hälfte 530, bei neun Zehnteln steht er. Eine Bypass-Diode führt den Strom an der beschatteten Zelle vorbei: Dann fehlt nur deren Spannung, und der Motor dreht nie langsamer als mit 1152 U/min."
+      },
+      "model": {
+        "intro": "Jede Zelle ist eine Stromquelle, deren Strom mit dem Licht wächst, parallel zu einer Diode, mit einem Widerstand in Reihe und einem parallel dazu. Vier solche Zellen in Reihe treiben einen Gleichstrommotor.",
+        "cell": "Die Zelle gibt den Strom ab, den das Licht erzeugt, abzüglich dessen, was durch ihre Diode und ihren Nebenschluss zurückfliesst; an der Diode liegt die Spannung der Zelle plus der Abfall am Serienwiderstand.",
+        "cell_numbers": "Eine handelsübliche Siliziumzelle (PVEducation): 35 mA/cm² Kurzschlussstrom in der Sonne, I₀ = 10⁻¹² A/cm², 1.3 Ω·cm² in Reihe und 1000 Ω·cm² parallel, n = 1, kT/q = 25.85 mV bei 300 K. Jede Zelle misst 10 cm² (angenommen): 350 mA Lichtstrom in der Sonne, R_s = 0.13 Ω, R_sh = 100 Ω.",
+        "light": "Der Lichtstrom wächst im gleichen Verhältnis wie die Bestrahlung und fällt mit dem abgedeckten Anteil; die Leerlaufspannung wächst nur mit seinem Logarithmus.",
+        "quality": "Der Füllfaktor sagt, welchen Teil des Produkts aus Leerlaufspannung und Kurzschlussstrom die Zelle im besten Punkt wirklich abgibt, der Wirkungsgrad, welchen Teil des Lichts auf ihrer Fläche.",
+        "quality_numbers": "In der Sonne gibt eine Zelle 0.627 V im Leerlauf und 350 mA im Kurzschluss, mit einem Füllfaktor von 0.757: 16.6 % Wirkungsgrad. Silizium erreicht nach Shockley und Queisser höchstens etwa 32 %; eine Zelle aus dem Handel kommt auf gut die Hälfte davon.",
+        "row": "In Reihe fliesst durch alle Zellen derselbe Strom, und ihre Spannungen addieren sich. Eine Bypass-Diode lässt die Spannung ihrer Zelle nicht unter −0.4 V fallen: Von dort an leitet die Diode den Rest des Stroms an der Zelle vorbei.",
+        "row_numbers": "Eine abgedeckte Zelle kann den Strom der Reihe nicht erzeugen: Sie wird rückwärts betrieben und nimmt Leistung auf, statt sie abzugeben, der «Hot Spot». Ganz abgedeckt, die Lampe in 30 cm, treiben die drei anderen nur noch 17.5 mA durch sie, bei −1.75 V. Halb abgedeckt heizt sie sich mit 114 mW.",
+        "lamp": "Die Lampe, ein Halogenstrahler von 50 W, wirft ihr Licht in einen Kegel von 36°; 30 % ihrer Leistung kommen als Licht an, das die Zellen nutzen wie Sonnenlicht (beides angenommen). Die Bestrahlung fällt mit dem Quadrat des Abstands.",
+        "motor": "Der Motor braucht seine Gegenspannung k·ω und den Spannungsabfall an seiner Wicklung. Er dreht gleichmässig, wo sein Drehmoment k·I die Reibung und den Widerstand der Last b·ω gerade trägt.",
+        "motor_numbers": "Angenommen: k = 4 mV·s, R = 4 Ω, τ_f = 0.2 mN·m, b = 4 µN·m·s. Steht der Motor, ist er ein Widerstand von 4 Ω; er läuft an, sobald der Strom 50 mA übersteigt, und dreht er, steigt seine Kennlinie mit R + k²/b = 8 Ω. Die Reihe gibt 50 mA ab 144 W/m², die Lampe darf also bis 58.1 cm entfernt sein; in 22.1 cm gibt sie so viel Licht wie die Sonne."
+      },
+      "computed": {
+        "system": "Das Modell ist eine einzige Gleichung für den Strom I: Die Spannungen der vier Zellen bei diesem Strom sind zusammen so gross wie die Spannung, die der Motor bei diesem Strom braucht.",
+        "equation": "Links fällt die Summe mit dem Strom, rechts steigt die Kennlinie des Motors: Es gibt genau einen Schnittpunkt.",
+        "lambert": "Die Spannung einer Zelle bei gegebenem Strom in geschlossener Form, mit Lamberts W-Funktion (Wikipedia, «Theory of solar cells»). Ihr Argument ist hier viel zu gross für eine Gleitkommazahl; darum wird W aus dessen Logarithmus L gesucht, mit dem Newton-Verfahren.",
+        "solved": "Den Schnittpunkt findet das Halbieren: Das Intervall für I wird halbiert, bis es nicht mehr kleiner wird. Ebenso der Kurzschlussstrom der Reihe; den besten Punkt suchen 200 Stützstellen und danach die Nullstelle der Ableitung der Leistung. Die Grundlagen dazu stehen in der Lektion zur Numerik.",
+        "left_out": "Weggelassen: die Temperatur der Zellen (die Leerlaufspannung fällt, wenn sie warm werden), das Spektrum der Lampe über den angenommenen Anteil hinaus, ungleiches Licht auf einer Zelle, der Durchbruch einer Zelle in Sperrrichtung (weit jenseits der wenigen Volt dieser Reihe), das Knie einer echten Diode, die Induktivität und die Trägheit des Motors (gezeichnet wird seine gleichmässige Drehzahl) und eine Haftreibung, die grösser wäre als die Gleitreibung."
+      },
+      "symbols": {
+        "I": "Strom durch die Zelle (und die Reihe)",
+        "IL": "Lichtstrom: der Strom, den das Licht in der Zelle erzeugt",
+        "I0": "Sättigungsstrom der Diode im Dunkeln",
+        "V": "Spannung an der Zelle",
+        "Rs": "Serienwiderstand der Zelle",
+        "Rsh": "Parallelwiderstand (Nebenschluss) der Zelle",
+        "n": "Idealitätsfaktor der Diode",
+        "VT": "Temperaturspannung kT/q, bei 300 K 25.85 mV",
+        "Jsc": "Kurzschlussstromdichte in der Sonne",
+        "A": "Fläche einer Zelle",
+        "E": "Bestrahlung der Zellen",
+        "c": "abgedeckter Anteil der Zelle",
+        "Voc": "Leerlaufspannung einer Zelle",
+        "FF": "Füllfaktor",
+        "Pmax": "grösste Leistung der Zelle, im besten Punkt",
+        "Isc": "Kurzschlussstrom einer Zelle",
+        "eta": "Wirkungsgrad",
+        "Vi": "Spannung der i-ten Zelle samt ihrer Diode",
+        "VF": "Durchlassspannung der Bypass-Diode, 0.4 V",
+        "etaL": "nutzbarer Anteil der Lampenleistung, 0.3",
+        "PL": "elektrische Leistung der Lampe, 50 W",
+        "Omega": "Raumwinkel des Lichtkegels",
+        "d": "Abstand der Lampe von den Zellen",
+        "theta": "halber Öffnungswinkel des Kegels, 18°",
+        "k": "Motorkonstante: Gegenspannung pro Winkelgeschwindigkeit, Drehmoment pro Ampere",
+        "omega": "Winkelgeschwindigkeit des Motors",
+        "R": "Widerstand der Motorwicklung",
+        "tau_f": "Reibungsmoment des Motors",
+        "b": "Lastbeiwert: Drehmoment der Last pro Winkelgeschwindigkeit",
+        "ViI": "Spannung der i-ten Zelle beim Strom I",
+        "W": "Lamberts W-Funktion: die Lösung w von w·e^w = x",
+        "w": "der Wert von W",
+        "L": "Logarithmus des Arguments von W"
+      }
+    },
+    "checks": {
+      "cases": {
+        "solar": {
+          "open_circuit": {
+            "title": "Leerlaufspannung in der Sonne: 0.62760 V",
+            "setting": "Die Sonne, keine Zelle abgedeckt: Eine Zelle erzeugt 350 mA Lichtstrom.",
+            "reads": "Die Leerlaufspannung folgt, wenn man den Strom in der Gleichung der Solarzelle null setzt: V_OC = (nkT/q)·ln(I_L/I_0 + 1). Bei 300 K ist kT/q = 25.85 mV. Zellen aus dem Handel liefern etwa 28 bis 35 mA/cm²; der Sättigungsstrom von 10⁻¹² A/cm² ist das Beispiel der Quelle, 1000 Ω·cm² ihr Parallelwiderstand für Zellen aus dem Handel.",
+            "why": "Prüft die Diode der Zelle. Von Hand: 25.85 mV · ln(0.35 A / 10⁻¹¹ A + 1) = 0.62760 V. Die Seite gibt 0.62713 V: Der Nebenschluss nimmt 6.3 mA der 350 mA, 0.47 mV weniger; erlaubt sind 0.1 %."
+          },
+          "doubling": {
+            "title": "Doppelt so viel Licht: 17.92 mV mehr",
+            "setting": "Die Lampe in 25 cm statt 35.36 cm Abstand, keine Zelle abgedeckt: doppelt so viel Licht.",
+            "reads": "Die Leerlaufspannung wächst mit dem Logarithmus der Lichtstärke: V'_OC = V_OC + (nkT/q)·ln X; eine Verdoppelung (X = 2) hebt sie um 18 mV. Bei wenig Licht wird der Nebenschluss immer wichtiger. Der Kurzschlussstrom wächst linear mit der Lichtstärke. Um die Beleuchtung zu verdoppeln, verkürzt man den Abstand auf das 0.7-Fache (√½). Ein Kegel mit dem Öffnungswinkel 2θ umfasst den Raumwinkel Ω = 2π(1 − cos θ).",
+            "why": "Prüft, wie die Zelle auf das Licht antwortet. Von Hand: 25.85 mV · ln 2 = 17.92 mV. Die Seite gibt 18.49 mV, 3.2 % mehr: Bei weniger Licht nimmt der Nebenschluss einen grösseren Teil des Stroms; erlaubt sind 5 %."
+          },
+          "fill_factor": {
+            "title": "Füllfaktor in der Sonne: 0.7568",
+            "setting": "Die Sonne, keine Zelle abgedeckt.",
+            "reads": "Greens empirische Formeln: FF_0 = (v_oc − ln(v_oc + 0.72))/(v_oc + 1) mit der normierten Leerlaufspannung v_oc = V_OC/(nkT/q); mit dem Serienwiderstand FF_s = FF_0·(1 − 1.1·r_s) + r_s²/5.4, gültig für r_s < 0.4 und v_oc > 10; mit beiden Widerständen FF = FF_s·(1 − (v_oc + 0.7)/v_oc · FF_s/r_sh), die Widerstände bezogen auf R_CH = V_OC/I_SC.",
+            "why": "Prüft die Leistung im besten Punkt. Von Hand: v_oc = 24.279, FF_0 = 0.8331, r_s = 0.0725, FF_s = 0.7676, r_sh = 55.77, FF = 0.7568. Die Seite sucht den besten Punkt auf ihrer Kurve und findet 0.7573; Greens Formeln sind Näherungen, erlaubt ist 1 %."
+          },
+          "weakest": {
+            "title": "Eine Zelle halb abgedeckt: 111.86 mA im Kurzschluss",
+            "setting": "Die Lampe in 30 cm, Zelle 4 zur Hälfte abgedeckt: drei Zellen mit 189.7 mA Lichtstrom, eine mit 94.8 mA.",
+            "reads": "In Reihe fliesst durch die Zellen derselbe Strom, und ihre Spannungen addieren sich; der Strom der Reihe ist der der schwächsten Zelle. Den Kurzschlussstrom der Reihe gibt der Schnittpunkt, an dem die Spannungen zusammen null ergeben (V1 + V2 = 0). Jede Zelle folgt I = I_L − I_0·(e^((V + I·R_s)/(nkT/q)) − 1) − (V + I·R_s)/R_sh.",
+            "why": "Prüft, wie die Seite die Spannungen der Reihe addiert. Von Hand: die Spannung jeder Zelle durch Halbieren aus ihrer Gleichung, dann den Strom, bei dem 3·V_hell + V_halb = 0 wird, wieder durch Halbieren: 111.86 mA. Die Seite rechnet mit Lamberts W-Funktion und findet denselben Wert. Das sind 17.0 mA mehr als die 94.8 mA der halben Zelle: So viel treiben die anderen durch ihren Nebenschluss."
+          },
+          "motor_point": {
+            "title": "In der Sonne: 2334.4 U/min",
+            "setting": "Die Sonne, keine Zelle abgedeckt.",
+            "reads": "Der Strom durch einen Motor ist I = (V_angelegt − V_Gegen)/R_Anker. Seine Gegenspannung wächst im gleichen Verhältnis wie die Drehzahl, K_e = V/ω; sein Drehmoment pro Ankerstrom ist K_T = τ/I, beide in V·s. In Reihe fliesst durch die Zellen derselbe Strom, und ihre Spannungen addieren sich.",
+            "why": "Prüft den Betriebspunkt, den die Seite zeigt. Von Hand vom anderen Ende her: die Spannung V halbiert, bis der Strom, den eine Zelle bei V/4 gibt, gleich dem ist, den der Motor bei V zieht: 2.156 V, 294.5 mA, 2334.4 U/min. Die Seite halbiert über den Strom und findet dasselbe.",
+            "step": "Keine Quelle verbindet die Zellen mit dem Motor. Dreht der Motor gleichmässig, trägt sein Drehmoment k·I die Reibung und die Last, k·I − τ_f = b·ω; mit I = (V − k·ω)/R folgt I = (V + k·τ_f/b)/(R + k²/b). Wo dieser Strom gleich dem der Reihe ist, läuft der Motor."
+          },
+          "start": {
+            "title": "Der Motor läuft an bis 58.11 cm",
+            "setting": "Die Lampe in 58 cm, keine Zelle abgedeckt: Der Motor dreht gerade eben.",
+            "reads": "Der Strom durch einen Motor ist I = (V_angelegt − V_Gegen)/R_Anker; sein Drehmoment pro Ankerstrom ist K_T = τ/I. Jede Zelle folgt ihrer Gleichung, und ihr Lichtstrom wächst linear mit der Lichtstärke. Die Beleuchtung fällt mit dem Quadrat des Abstands, und ein Kegel mit dem Öffnungswinkel 2θ umfasst den Raumwinkel Ω = 2π(1 − cos θ).",
+            "why": "Prüft, bis wohin der Motor anläuft. Von Hand: 50 mA durch den stehenden Motor von 4 Ω geben 0.2 V, an jeder Zelle 0.05 V; dafür braucht eine Zelle 50.6 mA Lichtstrom, also 144.5 W/m², und die Lampe steht dafür in 58.11 cm.",
+            "step": "Keine Quelle sagt, wann ein Motor an Solarzellen anläuft. Steht er, hat er keine Gegenspannung und ist ein Widerstand R; er läuft an, sobald sein Drehmoment k·I die Reibung τ_f übersteigt, also ab I = τ_f/k. Die Reihe muss diesen Strom bei V = I·R liefern."
+          }
+        }
+      },
+      "symbols": {
+        "solar_Voc": "Leerlaufspannung einer Zelle",
+        "solar_kTq": "Temperaturspannung bei 300 K",
+        "solar_n": "Idealitätsfaktor",
+        "solar_IL": "Lichtstrom einer Zelle",
+        "solar_I0": "Sättigungsstrom einer Zelle",
+        "solar_Voc2": "Leerlaufspannung bei X-fachem Licht",
+        "solar_nkTq": "Idealitätsfaktor mal Temperaturspannung",
+        "solar_X": "Faktor der Lichtstärke",
+        "solar_E": "Bestrahlung der Zellen",
+        "solar_d": "Abstand der Lampe",
+        "solar_FF": "Füllfaktor: mit beiden Widerständen, ohne sie, mit dem Serienwiderstand",
+        "solar_voc_norm": "normierte Leerlaufspannung",
+        "solar_r": "Serien- und Parallelwiderstand, bezogen auf V_OC/I_SC",
+        "solar_R_cell": "der Serien- oder der Parallelwiderstand der Zelle",
+        "solar_Isc": "Kurzschlussstrom einer Zelle",
+        "solar_Vcells": "Spannung einer hellen und der halb abgedeckten Zelle",
+        "solar_V": "Spannung an einer Zelle",
+        "solar_I": "Strom durch die Reihe",
+        "solar_R": "Serien- und Parallelwiderstand einer Zelle",
+        "solar_Irow": "Strom, den eine Zelle bei einem Viertel der Spannung gibt",
+        "solar_Vmotor": "Spannung am Motor",
+        "solar_k": "Motorkonstante",
+        "solar_omega": "Winkelgeschwindigkeit des Motors",
+        "solar_Rm": "Widerstand der Motorwicklung",
+        "solar_tau_f": "Reibungsmoment des Motors",
+        "solar_b": "Lastbeiwert",
+        "solar_U": "Spannung an der Diode einer Zelle",
+        "solar_IL_sun": "Lichtstrom einer Zelle in der Sonne, 350 mA",
+        "solar_lamp": "nutzbare Leistung der Lampe, 15 W",
+        "solar_Omega": "Raumwinkel des Lichtkegels"
+      }
+    }
+  }
+}

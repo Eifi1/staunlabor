@@ -1,0 +1,210 @@
+{
+  "experiments": {
+    "shares": {
+      "at": {
+        "sheets": "Dos láminas transparentes, cada una impresa con puntos negros que parecen esparcidos al azar: de lejos cada una es un gris uniforme. Ponga una exactamente sobre la otra, y aparece una imagen.",
+        "shift": "Desplace la lámina de arriba unos pocos puntos, y la imagen vuelve a desaparecer.",
+        "naor": "El método se llama criptografía visual (Moni Naor y Adi Shamir, 1994): se descifra con los ojos, sin calcular. Cada píxel de la imagen se convierte en cada lámina en cuatro puntos, dos de ellos negros."
+      },
+      "view_sheets": "Lámina 1 y lámina 2 sobre una mesa de luz, la lámina 2 desplazable",
+      "view_counts": "Cuántas veces cada uno de los seis patrones cae en píxeles claros y en píxeles oscuros",
+      "view_trick": "Los seis patrones: lámina 1, lámina 2 sobre píxeles claros y oscuros, y lo que da la superposición",
+      "play": {
+        "title": "Superponer las láminas",
+        "hint": "«Superponer» desliza la lámina 2 exactamente sobre la lámina 1; los controles la desplazan punto a punto, y con el ratón la arrastra directamente (en el móvil por su pestaña azul). «Láminas nuevas» saca un par nuevo. «En promedio» significa: sobre todas las láminas que el azar puede sacar.",
+        "lay": "Superponer",
+        "apart": "Al lado",
+        "new": "Láminas nuevas",
+        "sheet1": "Lámina 1",
+        "sheet2": "Lámina 2",
+        "picture": "Imagen",
+        "pictures": {
+          "heart": "Corazón",
+          "key": "Llave",
+          "star": "Estrella",
+          "eye": "Ojo"
+        },
+        "scheme": "Patrones de la lámina 1",
+        "schemes": {
+          "six": "Al azar entre 6",
+          "two": "Al azar entre 2",
+          "one": "Siempre el mismo"
+        },
+        "dx": "Lámina 2 a la derecha (puntos)",
+        "dx_hint": "Cuánto a la derecha de la lámina 1 está la lámina 2, en puntos: 0 exactamente encima, 44 al lado. A partir de 2 puntos la imagen ha desaparecido.",
+        "dy": "Lámina 2 hacia abajo (puntos)",
+        "dy_hint": "Cuánto más abajo que la lámina 1 está la lámina 2, en puntos; negativo, más arriba.",
+        "subpixel": "Tamaño de un punto",
+        "subpixel_hint": "Lo ancho que es un punto en la lámina. La marca: 1,75 mm, la separación entre bordes que un ojo normal aún distingue justo a 6 m.",
+        "distance": "Su distancia",
+        "distance_hint": "Desde cuántos metros mira las láminas. En cuanto un punto parece menor que un minuto de arco, los puntos se funden en gris.",
+        "caption": "Las dos láminas sobre una mesa de luz, la lámina 2 con borde azul. Cada píxel de la imagen es en cada lámina un cuadrado de 2 × 2 puntos, dos de ellos negros. De lejos el dibujo muestra cada cuadrado como su gris.",
+        "status": {
+          "beside": "Una al lado de la otra: cada lámina sola es ruido uniforme, dos de cuatro puntos negros en cada píxel.",
+          "exact": "Exactamente superpuestas: los píxeles claros son negros en un {{light}} %, los oscuros en un {{dark}} %.",
+          "shifted": "Desplazamiento a la derecha {{dx}}, hacia abajo {{dy}}: píxeles claros negros en un {{light}} %, oscuros en un {{dark}} %.",
+          "seen": {
+            "clear": "La imagen se ve con claridad.",
+            "faint": "La imagen aún se ve débilmente.",
+            "negative": "Se ve un débil negativo: en promedio los píxeles claros son más oscuros que los oscuros.",
+            "gone": "La imagen ha desaparecido: en promedio píxeles claros y oscuros son igual de oscuros."
+          },
+          "far": "Desde {{distance}} m los puntos se funden en gris (a partir de {{merge}} m)."
+        },
+        "light": "Claro: negro",
+        "dark": "Oscuro: negro",
+        "expected_light": "Claro, en promedio",
+        "expected_dark": "Oscuro, en promedio",
+        "merge": "Los puntos se funden desde"
+      },
+      "test": {
+        "title": "Examinar una lámina sola",
+        "hint": "Quien tiene una lámina y una sospecha sobre la imagen puede contar: cuántas veces cae cada patrón en los píxeles claros y cuántas en los oscuros. Si los patrones dependen de la imagen, lo muestra la prueba χ² de Pearson. «Contar patrones» cuenta la lámina de arriba y prueba otros 1000 pares.",
+        "count": "Contar patrones",
+        "sheet": "Lámina",
+        "first": "Lámina 1",
+        "second": "Lámina 2",
+        "waiting": "Aún sin contar. ¿Qué opina: la lámina 2, que al fin y al cabo se hace a partir de la imagen, revela algo de ella?",
+        "caption": "Cuántas veces cae cada uno de los seis patrones en los píxeles claros de la imagen y cuántas en los oscuros, cada vez como proporción; a trazos, la proporción que da un azar uniforme.",
+        "light_bars": "en píxeles claros",
+        "dark_bars": "en píxeles oscuros",
+        "verdict": {
+          "same": "Esta lámina tiene el mismo patrón en todas partes: no hay nada que contar, y no revela nada.",
+          "leaks": "p ≤ {{p}}: el azar casi nunca se reparte de forma tan desigual. Esta lámina revela la imagen.",
+          "flagged": "p = {{p}}: llamativo – pero el puro azar también lo hace con una lámina de cada veinte. Con qué frecuencia, lo muestran los 1000 pares.",
+          "quiet": "p = {{p}}: los patrones se reparten sobre píxeles claros y oscuros como lo hace el azar. Ningún indicio de la imagen."
+        },
+        "chi": "χ² de esta lámina",
+        "dof": "Grados de libertad",
+        "p": "Valor p",
+        "flagged": "Llamativas de 1000 (p ≤ 5 %)",
+        "mean": "χ² medio de 1000",
+        "mean_note": "puro azar: {{dof}}"
+      },
+      "trick": {
+        "sheet1": "Lámina 1, 1/6 cada uno",
+        "white2": "Lámina 2, claro",
+        "white_stack": "superpuestas",
+        "black2": "Lámina 2, oscuro",
+        "black_stack": "superpuestas",
+        "caption": "Los seis patrones, cada uno con probabilidad 1/6 en la lámina 1. Sobre un píxel claro la lámina 2 lleva el mismo patrón, superpuesto negro a medias; sobre uno oscuro el complementario, superpuesto negro del todo. Las dos filas de la lámina 2 contienen los seis patrones una vez cada uno."
+      },
+      "sweet": {
+        "trick": "La lámina 1 es un dado de seis caras, lanzado antes de que nadie mire la imagen. La lámina 2 muestra la misma cara o la opuesta, según si el píxel es claro u oscuro. Como cada uno de los seis patrones tiene su complementario entre los seis, también la lámina 2 es un dado justo – en los píxeles claros igual que en los oscuros. La imagen solo está en el par: igual da gris, opuesto da negro.",
+        "numbers": "Contado en 1000 pares de láminas del corazón: la prueba señala el 5,9 % de las láminas 2, donde el puro azar señalaría el 5 %; su χ² medio es 5,01, el azar da 5. Sin azar, siempre el mismo patrón en la lámina 1, la lámina 2 revela el corazón con χ² = 400."
+      },
+      "model": {
+        "intro": "La imagen tiene 20 × 20 píxeles, claros u oscuros. En cada lámina cada píxel se convierte en 2 × 2 puntos, dos negros y dos transparentes: uno de los seis patrones de Naor y Shamir, dos horizontales, dos verticales, dos diagonales. La lámina 1 toma uno al azar para cada píxel, sin mirar la imagen; la lámina 2 el mismo en los píxeles claros y el complementario en los oscuros.",
+        "share": "La regla: el patrón de la lámina 1 es uno de los seis, cada uno con 1/6. Sobre un píxel claro la lámina 2 lleva el mismo patrón, sobre uno oscuro su complementario, con negro y transparente intercambiados.",
+        "stack": "Superpuesto, un punto negro sigue negro tenga lo que tenga encima (una «o»). Patrones iguales dan dos puntos negros de cuatro, complementarios los cuatro. La diferencia, dividida entre los cuatro puntos, es el contraste α de Naor y Shamir.",
+        "stack_numbers": "Así un píxel claro superpuesto es negro a medias, un gris medio, y uno oscuro negro del todo: el contraste es 1/2. El corazón de la página tiene 178 píxeles oscuros de 400.",
+        "alone_intro": "Una lámina sola: la lámina 1 se hace antes de que la imagen esté fijada, así que no puede saber nada de ella. La lámina 2 es su patrón o el complementario de este. Como los seis patrones tienen sus complementarios entre ellos, el complementario de un patrón sacado de modo uniforme vuelve a estar sacado de modo uniforme.",
+        "alone": "En los píxeles claros igual que en los oscuros, la lámina 2 lleva cada patrón con la misma probabilidad 1/6. Quien solo tiene esta lámina no puede distinguir los píxeles claros de los oscuros, con cualquier potencia de cálculo.",
+        "test_intro": "Se puede comprobar con la imagen en la mano: se cuenta cuántas veces cae cada patrón en los píxeles claros y en los oscuros, una tabla de 2 filas y 6 columnas, y se prueba según Pearson si los patrones dependen del color.",
+        "test": "El χ² de Pearson mide cuánto se apartan los píxeles contados O de los esperados si patrón y color fueran independientes, E. Una tabla de 2 filas y 6 columnas tiene 5 grados de libertad; el valor p es la probabilidad de que el puro azar dé un χ² tan grande o mayor.",
+        "test_numbers": "Con 5 grados de libertad, χ² = 11,07 es el límite para p = 5 %: el puro azar lo supera con una lámina de cada veinte. Las láminas de la página dan χ² = 9,11 para la lámina 1 y 4,25 para la lámina 2 (p = 0,10 y 0,51). En 1000 pares la prueba señala el 5,7 % de las láminas 1 y el 5,9 % de las láminas 2, tan a menudo como con puro ruido. Con solo los dos patrones horizontales sigue así; con siempre el mismo patrón la lámina 2 lleva la imagen misma, χ² = 400, tanto como el número de píxeles.",
+        "shift_intro": "Desplazada: si la lámina 2 queda al lado, un punto de la lámina 1 se encuentra con un punto de la lámina 2 que pertenece a otro píxel o al mismo. Los patrones de dos píxeles se sacan de modo independiente, cada punto negro con 1/2.",
+        "shift": "Dos puntos de píxeles distintos superpuestos son negros salvo que ambos sean transparentes: con 3/4. Desplazada un píxel entero, eso vale para cada punto, sea el píxel claro u oscuro.",
+        "shift_numbers": "Desplazada dos puntos, cada píxel es pues negro en un 75 % en promedio, y la imagen ha desaparecido. Desplazada un punto, dos puntos de cada píxel aún se encuentran con puntos del mismo píxel: los píxeles claros son entonces negros en un 79,2 % en promedio, los oscuros en un 70,8 %, un débil negativo; un punto en diagonal, 77,1 % y 72,9 %.",
+        "eye_intro": "El ojo: Naor y Shamir imprimen los puntos tan juntos que el ojo los promedia. Un ojo normal (agudeza 1,0) separa dos puntos de luz a un minuto de arco uno de otro.",
+        "eye": "Un punto de anchura S visto desde la distancia D aparece bajo el ángulo visual V. A partir de la distancia a la que aparece bajo un minuto de arco, los puntos se funden; la página lo toma como un límite neto.",
+        "eye_numbers": "Puntos de 2 mm se funden desde 6,9 m, de 1 mm desde 3,4 m. De lejos cada lámina sola muestra en todas partes el mismo gris: dos de cuatro puntos negros."
+      },
+      "computed": {
+        "system": "Aquí nada se mueve según una ecuación: la página saca números al azar, pone patrones y cuenta. Las láminas salen de un generador aleatorio con semilla (Mulberry32): el píxel i, fila por fila, recibe el i-ésimo número u_i y con él su patrón. Una semilla es pues un par de láminas; «Láminas nuevas» toma la siguiente.",
+        "draw": "El patrón de la lámina 1 para el píxel i: el i-ésimo número aleatorio por seis, redondeado hacia abajo.",
+        "pvalue": "El valor p, la cola superior de la distribución χ² con k grados de libertad, en forma cerrada para k impar: la función de error complementaria y una suma corta.",
+        "solved": "Lo que muestran las láminas superpuestas se cuenta punto a punto. Lo que muestran en promedio se suma exactamente para cada píxel sobre todos los patrones de la lámina 1: dentro de un píxel sobre los patrones mismos, entre píxeles distintos como producto de dos probabilidades independientes. Los 1000 pares de la prueba tienen las semillas a partir de la de la página.",
+        "left_out": "Se deja fuera: el desenfoque gradual del ojo (la página traza un límite neto); láminas no del todo transparentes y puntos no del todo negros; láminas puestas torcidas o giradas; los métodos para tres láminas o más y para tonos de gris. Y una lámina 1 usada dos veces: las dos láminas 2 de dos imágenes muestran, superpuestas, dónde difieren las imágenes (negro del todo) y dónde no (a medias). Como una libreta de un solo uso, la lámina 1 sirve una sola vez."
+      },
+      "symbols": {
+        "a": "patrón de la lámina 1 para el píxel i, uno de los seis",
+        "b": "patrón de la lámina 2 para el píxel i",
+        "abar": "complementario del patrón: negro y transparente intercambiados",
+        "x": "color del píxel i: 0 claro, 1 oscuro",
+        "j": "uno de los seis patrones",
+        "H": "número de puntos negros de un píxel, superpuesto",
+        "or": "superpuesto: negro donde una de las dos láminas es negra",
+        "alpha": "contraste según Naor y Shamir",
+        "m": "puntos por píxel",
+        "chi": "estadístico de Pearson",
+        "O": "píxeles contados del color r con el patrón c",
+        "E": "número esperado bajo independencia",
+        "N": "número de píxeles",
+        "k": "grados de libertad",
+        "Ps": "probabilidad de que un punto superpuesto sea negro, si los dos puntos vienen de píxeles distintos",
+        "V": "ángulo visual",
+        "S": "anchura de un punto",
+        "D": "distancia del ojo",
+        "u": "número aleatorio del generador para el píxel i",
+        "p": "valor p",
+        "y": "mitad de χ²",
+        "Gamma": "función gamma"
+      }
+    },
+    "checks": {
+      "cases": {
+        "shares": {
+          "contrast": {
+            "title": "Superpuestas: contraste 1/2",
+            "setting": "Las láminas de la página para el corazón, exactamente superpuestas.",
+            "reads": "Cada lámina sola es una elección al azar de dos puntos negros y dos blancos y parece gris medio. Superpuestas, el resultado es o gris medio (para el blanco) o negro del todo (para el negro). El contraste α es la diferencia relativa de puntos negros entre ambos.",
+            "why": "Comprueba que la página haga las láminas según la regla y las superponga bien. A mano: (4 − 2)/4 = 1/2, como 1/2^(k−1) para k = 2 láminas."
+          },
+          "critical": {
+            "title": "χ² = 11,07 con 5 grados de libertad: p = 0,05",
+            "setting": "La prueba con la que la página examina una lámina: 2 × 6 casillas, o sea 5 grados de libertad.",
+            "reads": "La tabla de la fuente da χ² = 11,07 para el valor p 0,05 con 5 grados de libertad. El valor p es la probabilidad de un valor al menos tan extremo: 1 menos la función de distribución.",
+            "why": "Comprueba el valor p de la página allí donde llama «llamativa» a una lámina. A mano: la tabla; la página da 0,05001, y la tabla redondea a centésimas, lo que mueve p en 0,0001."
+          },
+          "mean_chi": {
+            "title": "1000 láminas 2: χ² medio = 5",
+            "setting": "1000 pares de láminas para el corazón desde la semilla de la página, cada lámina 2 probada sola.",
+            "reads": "Una variable con distribución χ² de k grados de libertad tiene esperanza k y varianza 2k; la media de n de ellas tiene varianza 2k/n. Una tabla de r filas y c columnas tiene (r − 1)(c − 1) grados de libertad.",
+            "why": "Comprueba que la lámina 2 se comporte como puro ruido: si dependiera de la imagen, su χ² sería mayor en promedio. A mano: (2 − 1)(6 − 1) = 5; la página da 5,01, se admiten tres errores estándar, 3·√(10/1000)/5 = 6 %."
+          },
+          "one_subpixel": {
+            "title": "Desplazada un punto: un débil negativo",
+            "setting": "Las láminas de la página para el corazón, la lámina 2 un punto a la derecha.",
+            "reads": "Cada píxel se convierte en cada lámina en 2 × 2 puntos de una de seis formas: horizontal, vertical, diagonal. Superpuestas rige la «o»: un punto es negro si es negro en una de las láminas.",
+            "why": "Comprueba lo que la página muestra en promedio cuando las láminas no encajan. A mano: los seis patrones repasados uno a uno dan a los píxeles oscuros 17/24 y a los claros 19/24, una diferencia de −1/12.",
+            "step": "Ninguna fuente calcula el desplazamiento. Un punto a la derecha, la columna derecha de un píxel de la lámina 1 queda bajo la columna izquierda del mismo píxel de la lámina 2 (el mismo patrón sobre píxeles claros, el complementario sobre oscuros); su columna izquierda bajo otro píxel, cuyos puntos son negros de modo independiente con 1/2 cada uno, juntos negros con 3/4. En promedio sobre los seis patrones: claro 19/24, oscuro 17/24."
+          },
+          "no_chance": {
+            "title": "Sin azar: la lámina 2 revela la imagen, χ² = 400",
+            "setting": "La lámina 1 lleva en todas partes el mismo patrón; la lámina 2 probada sola.",
+            "reads": "El coeficiente phi, llamado MCC en aprendizaje automático, mide la asociación de dos rasgos de dos valores cada uno: +1 es una predicción perfecta. Para una tabla 2 × 2 vale |MCC| = √(χ²/n).",
+            "why": "Comprueba que la prueba de la página encuentre una fuga donde la hay: sin azar el patrón de la lámina 2 predice el color de cada píxel, |φ| = 1. A mano: χ² = n = 400 píxeles."
+          },
+          "acuity": {
+            "title": "Puntos de 1,75 mm se funden desde 6 m",
+            "setting": "Puntos de 1,75 mm, mirados desde 6 m.",
+            "reads": "Una visión de 6/6 (20/20) significa separar dos puntos de luz a un minuto de arco uno de otro; desde 6 m tal ojo separa contornos a unos 1,75 mm uno de otro. El ángulo visual es V = 2·arctan(S/2D).",
+            "why": "Comprueba la distancia desde la que la página funde los puntos en gris. A mano: los 6 m de la fuente; la página da 6,016 m, un 0,27 % más, y los 1,75 mm de la fuente están redondeados con un 0,29 % de margen."
+          }
+        }
+      },
+      "symbols": {
+        "shares_alpha": "contraste según Naor y Shamir",
+        "shares_H1": "puntos negros de un píxel oscuro, superpuesto",
+        "shares_H0": "puntos negros de un píxel claro, superpuesto",
+        "shares_m": "puntos por píxel",
+        "shares_k": "número de láminas",
+        "shares_p": "valor p",
+        "shares_F": "función de distribución de la distribución χ²",
+        "shares_chi": "χ² de Pearson",
+        "shares_dof": "grados de libertad",
+        "shares_rc": "filas y columnas de la tabla",
+        "shares_sigma": "varianza de la media",
+        "shares_sheets": "número de láminas probadas",
+        "shares_d1": "proporción de negro en los píxeles oscuros, en promedio",
+        "shares_d0": "proporción de negro en los píxeles claros, en promedio",
+        "shares_phi": "coeficiente phi",
+        "shares_pixels": "número de píxeles",
+        "shares_D": "distancia desde la que se funden los puntos",
+        "shares_S": "anchura de un punto",
+        "shares_V": "ángulo visual, un minuto de arco"
+      }
+    }
+  }
+}

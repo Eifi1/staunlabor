@@ -1,0 +1,152 @@
+{
+  "experiments": {
+    "matching": {
+      "at": {
+        "table": "Une table couverte de listes de vœux. Des apprentis cherchent une place, et chaque entreprise en a exactement une. Chacun a classé tout l’autre côté, du premier vœu au dernier. Distribuez les places de sorte que nulle part deux ne se préfèrent l’un l’autre à ce qu’ils ont reçu.",
+        "page": "Ici, vous distribuez les places vous-même, ou la page les fait demander. À chaque tour, tous ceux qui n’ont pas de place s’adressent à l’entreprise suivante de leur liste. L’entreprise garde le meilleur nom, mais dit seulement « peut-être ». Elle refuse tous les autres. On continue jusqu’à ce que plus personne ne soit refusé.",
+        "history": "David Gale et Lloyd Shapley ont décrit la méthode en 1962, pour des places d’université et des mariages. En 1984, Alvin Roth a montré que les hôpitaux des États-Unis attribuaient les postes des nouveaux médecins pratiquement de la même façon depuis les années 1950. Shapley et Roth ont reçu le prix Nobel d’économie en 2012."
+      },
+      "view_people": "Apprentis en haut, entreprises en bas, chacun avec sa liste de vœux",
+      "view_placings": "Points pour toutes les répartitions : comment s’en tirent les apprentis et les entreprises",
+      "view_crowd": "Barres : à quel rang de leur propre liste ceux qui demandent et ceux qui sont sollicités trouvent leur partenaire, pour cinq à cent de chaque côté",
+      "person": {
+        "apprentices_free": "{{name}}, cherche une place, encore sans entreprise. Vœux : {{list}}",
+        "apprentices_placed": "{{name}}, a la place dans l’entreprise {{other}}. Vœux : {{list}}",
+        "firms_free": "Entreprise {{name}}, place encore libre. Vœux : {{list}}",
+        "firms_placed": "Entreprise {{name}}, place donnée à {{other}}. Vœux : {{list}}"
+      },
+      "axis_apprentices": "Apprentis : rang sur la liste, en moyenne",
+      "axis_firms": "Entreprises : rang moyen",
+      "play": {
+        "title": "Les places",
+        "hint": "Touchez quelqu’un, puis quelqu’un de l’autre côté : les deux vont ensemble. « Faire demander » avance tour par tour.",
+        "run": "Faire demander",
+        "clear": "Libérer toutes les places",
+        "redraw": "Nouveaux vœux",
+        "round": "Un tour",
+        "ask": "Qui demande",
+        "sides": {
+          "apprentices": "Apprentis",
+          "firms": "Entreprises"
+        },
+        "people_caption": "Le meilleur vœu de chacun est tout en haut. Trait épais : les deux vont ensemble. Tirets : une demande. Points rouges : deux qui se préféreraient l’un l’autre. Barré : refusé.",
+        "placings_caption": "Chaque point représente une répartition ou plusieurs aussi bonnes, les gros points les stables. Plus à gauche, c’est mieux pour les apprentis, plus bas, mieux pour les entreprises. L’anneau marque la répartition du dessin, en rouge si deux se préféreraient l’un l’autre.",
+        "choose": "Vous voulez changer une liste ? Touchez la personne ou l’entreprise dans le dessin.",
+        "chosen_apprentices": "{{name}} est choisi. Touchez une entreprise dans le dessin pour donner la place, ou une ici pour la mettre en tête de liste.",
+        "chosen_firms": "L’entreprise {{name}} est choisie. Touchez une personne dans le dessin pour lui donner la place, ou une ici pour la mettre en tête de liste.",
+        "first_apprentices": "Mettre {{name}} en premier",
+        "first_firms": "Mettre l’entreprise {{name}} en premier",
+        "size": "Apprentis, et autant d’entreprises",
+        "place_apprentices": "Apprentis : rang sur la liste",
+        "place_firms": "Entreprises : rang sur la liste",
+        "place_note": "moyenne, 1 = premier vœu",
+        "rounds": "Tours",
+        "asked": "Demandes",
+        "placed": "Places données",
+        "placed_note": "sur {{n}}",
+        "rather": "Se préféreraient l’un l’autre",
+        "rather_note": "paires parmi ceux qui ont une place",
+        "count": "Pour {{n}} apprentis et {{n}} entreprises, il y a {{all}} façons de placer tout le monde. Stables parmi elles : {{stable}}.",
+        "status": {
+          "start": "Personne n’a encore de place.",
+          "rather": "{{apprentice}} et l’entreprise {{firm}} se préféreraient l’un l’autre.",
+          "rathers": "Paires qui se préféreraient l’un l’autre : {{pairs}}.",
+          "going": "Jusqu’ici, aucun duo ne se préférerait l’un l’autre. Encore sans place : {{missing}}.",
+          "solved": "Réussi ! Tout le monde est placé, et aucun duo ne se préférerait l’un l’autre.",
+          "asking": "Tour {{round}}. Demandent : {{who}}.",
+          "answered": "Tour {{round}}, les réponses sont là. Doivent redemander : {{who}}.",
+          "done": "Terminé. Tours : {{rounds}}, demandes : {{asked}}. Aucun duo ne se préférerait l’un l’autre."
+        }
+      },
+      "crowd": {
+        "askers": "Ceux qui demandent",
+        "asked": "Ceux qui sont sollicités",
+        "axis": "Tant de chaque côté"
+      },
+      "sweet": {
+        "no": "Oui, c’est toujours possible, quelles que soient les listes. Supposons qu’à la fin A préfère l’entreprise 2 à la sienne. Alors A y a déjà demandé, car on demande de haut en bas. L’entreprise 2 a refusé A parce qu’elle avait quelqu’un qui lui plaisait davantage. Depuis, elle n’a pu que trouver mieux encore. Elle ne veut donc pas reprendre A. Le non reste juste parce que le oui n’était qu’un « peut-être ».",
+        "asker": "Ce n’est pas aussi bon pour tout le monde. Ceux qui demandent obtiennent le mieux de ce qu’ils pourraient avoir dans une répartition stable. Ceux qui sont sollicités obtiennent le pire. Avec cent de chaque côté et des listes au hasard, ceux qui demandent finissent en moyenne vers leur cinquième vœu, ceux qui sont sollicités vers leur vingtième.",
+        "crowd_caption": "Rang sur sa propre liste, en moyenne sur soixante tirages avec des listes au hasard. Plus bas, c’est mieux.",
+        "real": "Souvent, il n’y a qu’une répartition stable, et peu importe alors qui demande. Avec cinq de chaque côté et des listes au hasard, cela arrive environ une fois sur deux. Aux États-Unis, ce sont longtemps les hôpitaux qui ont demandé. En 1997, après des critiques, la méthode a été refaite ; depuis, ce sont ceux qui cherchent un poste qui demandent. Les calculs ont montré que la marge y était faible, notamment parce que chacun ne passe d’entretien que dans quelques hôpitaux."
+      },
+      "model": {
+        "intro": "Dans le modèle, il y a autant d’entreprises que d’apprentis, et chaque entreprise a une place. Chacun classe tout l’autre côté, sans ex æquo. Une répartition est dite stable si l’on n’y trouve pas deux qui se préféreraient l’un l’autre.",
+        "rather": "Deux se préféreraient l’un l’autre si les deux conditions sont remplies : f est mieux placée sur la liste de a que l’entreprise que a a obtenue, et a est mieux placé sur la liste de f que la personne que f a obtenue. Un petit nombre est un bon rang.",
+        "all": "Voilà le nombre de façons de placer tout le monde : 120 pour cinq de chaque côté, 720 pour six.",
+        "ends": "Les demandes s’arrêtent à coup sûr. Qui a été sollicité une fois a toujours quelqu’un ensuite. Quand tous ont été sollicités, tous ont quelqu’un, et c’est fini.",
+        "asks": "Au moins un de ceux qu’on sollicite ne l’est qu’au dernier tour, et une seule fois. Les n − 1 autres de ce côté le sont au plus une fois par chacun. Il n’y a jamais plus de demandes que cela.",
+        "rounds": "Au premier tour, tous les n demandent, à chaque tour suivant, au moins un. Avec quatre de chaque côté, il faut donc au plus dix tours, avec cinq au plus 17.",
+        "limits": "L’important est qu’il y ait deux côtés séparés. Si quatre personnes d’un seul groupe doivent se partager deux chambres doubles, il n’y a parfois aucune solution stable. Elle n’est plus certaine non plus si des couples cherchent deux postes proches l’un de l’autre."
+      },
+      "computed": {
+        "page": "La page exécute les tours exactement comme décrit plus haut. À côté, elle essaie toutes les répartitions et garde les stables. Deux chemins vers le même but : les demandes finissent toujours par l’une d’elles.",
+        "mean": "Qui finit avec son troisième vœu a demandé trois fois. Le rang moyen de ceux qui demandent est donc le nombre de demandes divisé par n. Avec les listes du début, les cinq apprentis font huit demandes, ce qui donne 1,6.",
+        "bound": "Si les listes de ceux qui demandent sont au hasard, leur rang, en moyenne sur toutes les listes possibles, vaut au plus ceci. Wilson l’a démontré en 1972. Pour cent de chaque côté, la formule donne 5,19 ; les soixante tirages de cette page donnent 4,96.",
+        "left_out": "En réalité, il y a des entreprises avec plusieurs places, des côtés de tailles différentes et des listes incomplètes. La méthode s’en accommode, la page ne le montre simplement pas. Manquent aussi ici les salaires, les ex æquo et les listes peu sincères."
+      },
+      "symbols": {
+        "af": "un apprenti et une entreprise qui ne vont pas ensemble",
+        "fa": "l’entreprise que a a obtenue",
+        "af_has": "la personne que f a obtenue",
+        "pa": "rang de f sur la liste de a, 1 est le meilleur",
+        "pf": "rang de a sur la liste de f, 1 est le meilleur",
+        "Z": "nombre de façons de placer tout le monde",
+        "n": "nombre d’apprentis, et aussi d’entreprises",
+        "A": "nombre de demandes jusqu’à ce que tous aient quelqu’un",
+        "R": "nombre de tours",
+        "p": "rang moyen de leur propre liste où ceux qui demandent trouvent leur partenaire",
+        "p_many": "le même rang, en moyenne sur toutes les listes possibles de ceux qui demandent"
+      }
+    },
+    "checks": {
+      "cases": {
+        "matching": {
+          "three": {
+            "title": "Trois répartitions stables sur six",
+            "setting": "Trois de chaque côté, le premier exemple de Gale et Shapley, les apprentis demandent.",
+            "reads": "Des six répartitions possibles, trois sont stables : tous les apprentis à leur premier vœu, tous au deuxième, tous au troisième (Gale et Shapley 1962).",
+            "why": "Vérifie que la page, en les essayant toutes, trouve chaque répartition stable et aucune fausse."
+          },
+          "turned": {
+            "title": "Les entreprises demandent, les apprentis perdent",
+            "setting": "Les mêmes listes, les entreprises demandent.",
+            "reads": "Si toutes les entreprises ont leur premier vœu, il reste à tous les apprentis leur dernier, le troisième (Gale et Shapley 1962).",
+            "why": "Vérifie qu’il importe de savoir qui demande : ceux qui sont sollicités ont le pire des répartitions stables."
+          },
+          "four": {
+            "title": "Personne n’a son premier vœu",
+            "setting": "Quatre de chaque côté, le deuxième exemple de Gale et Shapley, les apprentis demandent.",
+            "reads": "Dans la seule répartition stable, les quatre apprentis ont leur troisième, deuxième, deuxième et deuxième vœu. Cela fait neuf demandes en tout (Gale et Shapley 1962).",
+            "why": "Vérifie des listes qui n’ont qu’une répartition stable, laquelle demande un effort à chacun.",
+            "step": "La source donne les rangs. Le pas à partir de là : qui finit avec son troisième vœu a demandé trois fois, la somme des rangs est donc le nombre de demandes."
+          },
+          "doctors": {
+            "title": "Trois médecins, deux tours",
+            "setting": "Trois de chaque côté, les apprentis tiennent lieu de médecins.",
+            "reads": "D’abord, tous trois s’adressent au même hôpital, qui n’en garde qu’un. Au deuxième tour, les deux autres demandent encore une fois chacun : 3 + 2 = 5 (Académie royale des sciences de Suède 2012).",
+            "why": "Vérifie un tour où tous veulent la même chose."
+          },
+          "ten": {
+            "title": "Dix tours pour quatre",
+            "setting": "Quatre de chaque côté, le dernier exemple de Gale et Shapley, les apprentis demandent.",
+            "reads": "Il ne faut jamais plus de n² − 2n + 2 tours, donc 10 pour quatre. Pour cet exemple, l’article en donne exactement dix (Gale et Shapley 1962).",
+            "why": "Vérifie le compte des tours sur un cas qui atteint la limite."
+          },
+          "slowest": {
+            "title": "21 demandes pour cinq",
+            "setting": "Cinq de chaque côté, les listes les plus défavorables, les apprentis demandent.",
+            "reads": "Il n’y a jamais plus de n(n − 1) + 1 demandes, donc 21 pour cinq. Ces listes les exigent toutes (Wayne, diapositives sur Kleinberg et Tardos).",
+            "why": "Vérifie le compte des demandes dans le pire des cas."
+          }
+        }
+      },
+      "symbols": {
+        "matching_S": "nombre de répartitions stables",
+        "matching_p": "rang moyen sur les listes des apprentis",
+        "matching_A": "nombre de demandes",
+        "matching_R": "nombre de tours",
+        "matching_n": "nombre d’apprentis, et aussi d’entreprises"
+      }
+    }
+  }
+}

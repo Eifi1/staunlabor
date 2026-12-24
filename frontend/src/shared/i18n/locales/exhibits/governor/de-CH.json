@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "governor": {
+      "at": {
+        "engine": "Eine Dampfmaschine treibt eine Fabrik an. Kommt ein Webstuhl dazu, wird sie langsamer; hängt man einen ab, rennt sie davon. Jemand müsste ständig am Dampfhahn stehen.",
+        "balls": "Diese Arbeit übernehmen zwei Kugeln. Sie hängen an Armen und kreisen mit der Maschine. Je schneller sie läuft, desto weiter schwingen sie hinaus. Dabei ziehen sie eine Hülse hoch, und diese schliesst über einen Hebel die Klappe im Dampfrohr.",
+        "you": "Hier geben Sie der Maschine mehr oder weniger Last und sehen zu, wie sie sich fängt. Danach machen Sie den Regler eifriger, bis er selbst zur Unruhe wird."
+      },
+      "view_scene": "Links das Dampfrohr mit der Klappe, in der Mitte die Spindel mit den zwei kreisenden Kugeln und der Hülse, rechts das Schwungrad",
+      "view_trace": "Die Drehzahl in der letzten halben Minute",
+      "view_funnel": "Die Drehzahl, bei der sich die Maschine einpendelt, je eifriger der Regler, desto weniger hängt sie von der Last ab; schattiert, wo die Maschine jagt",
+      "view_runs": "Zwei Kurven der Drehzahl nach derselben Änderung der Last: die eine kommt zur Ruhe, die andere schwankt weiter",
+      "scene": {
+        "steam": "Dampf {{n}} %",
+        "speed": "{{n}} U/min",
+        "load": "Last {{n}} %"
+      },
+      "chart": {
+        "target": "gestrichelt: Ziel",
+        "ago": "vor {{s}} s",
+        "now": "jetzt",
+        "at_load": "{{n}} % Last",
+        "hunting": "schattiert: jagt",
+        "axis_gain": "Klappe schliesst je cm Hub um … %",
+        "axis_time": "Sekunden nach der Laständerung",
+        "gentle": "gemächlich: 3 % je cm",
+        "eager": "eifrig: 12 % je cm",
+        "trace_caption": "Die Drehzahl in Umdrehungen je Minute. Gestrichelt: die Drehzahl, bei der Dampf und Last im Gleichgewicht wären.",
+        "funnel_caption": "Wo sich die Maschine einpendelt, bei 10 %, bei 90 % und (farbig) bei Ihrer Last. Rechts ist die Drehzahl genauer, aber dort liegt der schattierte Bereich, in dem sie bei Ihrer Last nicht zur Ruhe kommt."
+      },
+      "play": {
+        "title": "Die Drehzahl halten",
+        "hint": "Geben Sie der Maschine mehr Last und warten Sie, bis sie ruhig läuft. Stellen Sie dann den Eifer von 3 auf 12 % und ändern Sie die Last wieder.",
+        "more": "Last +20 %",
+        "less": "Last −20 %",
+        "governor": "Regler",
+        "governor_on": "Bewegt die Klappe",
+        "governor_off": "Abgehängt",
+        "caption": "Steigen die Kugeln, hebt sich die Hülse, und die Klappe im Rohr schliesst. Kugeln und Schwungrad drehen gleich schnell, in echter Zeit. Der Hebel ist vereinfacht gezeichnet.",
+        "load": "Last",
+        "load_hint": "In Prozent dessen, was die Maschine bei voll offener Klappe schafft: so viele Webstühle hängen daran.",
+        "gain": "Eifer: Klappe je cm Hub",
+        "gain_hint": "So weit schliesst die Klappe, wenn die Hülse um 1 cm steigt. Die Marken, 3 und 12 %, sind der gemächliche und der eifrige Regler aus dem Bild weiter unten.",
+        "brake": "Bremse an den Armen",
+        "brake_hint": "Reibung, etwa durch einen Kolben in Öl. Bei 2 pro Sekunde verlöre ein sich frei bewegender Arm in einer halben Sekunde knapp zwei Drittel seines Tempos.",
+        "wheel": "Schwungrad: Anlaufzeit",
+        "wheel_hint": "So lange braucht voller Dampf ohne Last vom Stillstand bis zu 50 Umdrehungen je Minute. Ein schwereres Rad braucht länger.",
+        "now": "Drehzahl jetzt",
+        "angle": "Winkel der Arme",
+        "light": "Ziel bei 10 % Last",
+        "heavy": "Ziel bei 90 % Last",
+        "edge": "Jagt ab einem Eifer von",
+        "edge_never": "hier bis 20 % nie",
+        "edge_always": "hier schon ab 2 %",
+        "fade": "Eine Störung klingt ab in",
+        "fade_never": "sie wächst",
+        "status": {
+          "calm": "Bei {{load}} % Last pendelt sich die Maschine auf {{rpm}} Umdrehungen je Minute ein.",
+          "hunts": "Zu eifrig für diese Bremse und dieses Schwungrad: Bei {{load}} % Last jagt die Maschine um {{rpm}} Umdrehungen je Minute auf und ab.",
+          "free_even": "Ohne Regler: Dampf und Last sind gerade gleich, die Drehzahl bleibt, wie sie ist. Ändern Sie die Last.",
+          "free_up": "Ohne Regler: {{valve}} % Dampf für {{load}} % Last. Die Maschine geht durch; bei 100 Umdrehungen je Minute hält die Seite sie fest.",
+          "free_down": "Ohne Regler: nur {{valve}} % Dampf für {{load}} % Last. Die Maschine wird langsamer, bis sie steht."
+        },
+        "fade_note": "bis auf gut ein Drittel"
+      },
+      "model": {
+        "intro": "Gerechnet wird eine Runde im Kreis: Die Drehzahl stellt die Kugeln, die Kugeln stellen den Dampf, und der Dampf ändert die Drehzahl. Die Arme sind bei uns 0.5 m lang, und die Spindel dreht so schnell wie die Maschine. Diese Masse sind unsere Wahl.",
+        "angle": "Kreisen die Kugeln ruhig, gehört zu jeder Drehzahl genau ein Winkel: Der Zug der Arme muss das Gewicht tragen und die Kugeln zugleich auf ihrem Kreis halten.",
+        "angle_numbers": "Bei 50 Umdrehungen je Minute stehen die Arme um 44° ab. Wie schwer die Kugeln sind, spielt dafür keine Rolle. Unter 42.3 Umdrehungen je Minute hängen sie einfach herunter.",
+        "valve": "Steigt die Hülse um h, schliesst die Klappe um k mal h. Bei 50 Umdrehungen je Minute steht sie halb offen. Weiter als ganz auf oder ganz zu geht sie nicht.",
+        "engine": "Mehr Dampf als Last macht das Schwungrad schneller, weniger macht es langsamer.",
+        "engine_numbers": "Ohne Regler gibt es kein Halten: Sinkt die Last von 50 auf 30 % und bleibt die Klappe stehen, kommen bei 4 s Anlaufzeit jede Sekunde 2.5 Umdrehungen je Minute dazu. Nach 20 s läuft die Maschine doppelt so schnell. Mit dem Regler vom Start pendelt sie sich bei 52.5 ein.",
+        "offset_intro": "Mehr Last braucht mehr Dampf. Dafür muss die Klappe weiter offen bleiben, die Hülse tiefer stehen, und das tun die Kugeln nur, wenn sie langsamer kreisen. Eine kleine Abweichung bleibt also für immer.",
+        "offset": "So stark hängt die Drehzahl an der Last. Ein eifrigerer Regler, also ein grösseres k, macht die Abweichung kleiner.",
+        "offset_numbers": "Bei 3 % je Zentimeter läuft die Maschine mit 80 % Last noch mit 46.8 statt 50 Umdrehungen je Minute. Zwischen 10 und 90 % Last sind es 55.4 und 45.9. Bei 12 % je Zentimeter wären es 49.1, und 51.2 und 48.9, wenn sie denn zur Ruhe käme.",
+        "calm": "Nur dann klingt eine kleine Störung ab: Bremse mal Schwungrad mal Abweichung muss grösser als eins sein. Ohne Reibung geht es nie, und ohne Abweichung auch nicht. Diese Bedingung geht auf Iwan Wyschnegradski zurück.",
+        "calm_numbers": "Beim Start ist das Produkt 1.86. Bei 12 % je Zentimeter wäre es 0.47, und die Maschine jagt. Die Grenze liegt bei 50 % Last bei 5.6 % je Zentimeter; doppelte Bremse oder doppeltes Schwungrad schiebt sie auf 11.2 %.",
+        "history": "Kreisende Gewichte regelten schon im 17. Jahrhundert Windmühlen; James Watt setzte sie ab 1788 an die Dampfmaschine. 1868 liefen allein in England schätzungsweise 75 000 davon. Im selben Jahr beschrieb James Clerk Maxwell einen Regler, den man immer schärfer stellte, bis er zu tanzen begann. Er rechnete aus, wann das geschieht, für andere Bauarten als die hier. Wyschnegradski löste 1876 den Fall mit Watts Kugeln.",
+        "today": "Heutige Regler zählen die Abweichung zusätzlich über die Zeit zusammen und stellen nach, bis sie verschwindet. In Kraftwerken lässt man sie dagegen mit Absicht stehen: So teilen sich viele Generatoren an einem Netz die Last."
+      },
+      "symbols": {
+        "phi": "Winkel der Arme zur Spindel",
+        "g": "Fallbeschleunigung",
+        "l": "Länge der Arme",
+        "omega": "Drehgeschwindigkeit der Maschine",
+        "u": "Öffnung der Klappe, von 0 bis 1",
+        "k": "Eifer: Anteil der Klappe je Meter Hub",
+        "h": "Hub der Hülse über ihre Stellung bei 50 Umdrehungen je Minute",
+        "phin": "Winkel bei 50 Umdrehungen je Minute",
+        "omegan": "Drehgeschwindigkeit bei 50 Umdrehungen je Minute",
+        "S": "Anlaufzeit des Schwungrads",
+        "L": "Last, als Teil der vollen Kraft der Maschine",
+        "delta": "bleibende Abweichung der Drehzahl, hochgerechnet auf die volle Last",
+        "c": "Reibung an den Armen, geteilt durch die Masse der Kugeln",
+        "lambda": "Wachstum einer kleinen Störung, eine komplexe Zahl",
+        "p": "wie stark es die Arme an ihren Platz zurückzieht",
+        "q": "wie stark die Runde über Dampf und Schwungrad zurückwirkt"
+      },
+      "computed": {
+        "system": "Drei Grössen beschreiben die Maschine: der Winkel der Arme, wie schnell er sich ändert, und die Drehzahl. Dazu gehören drei Gleichungen erster Ordnung.",
+        "motion": "Links die Arme: Das Kreisen treibt sie hinaus, das Gewicht zieht sie herein, die Reibung bremst. Rechts das Schwungrad, das Dampf und Last verrechnet.",
+        "small": "Ob die Maschine zur Ruhe kommt, entscheidet sich an kleinen Störungen. Für sie werden die Gleichungen linear, und ihre Eigenwerte λ lösen eine Gleichung dritten Grades.",
+        "cubic": "Alle Störungen klingen genau dann ab, wenn c·p grösser ist als q. Kürzt man, bleibt die Bedingung aus Bremse, Schwungrad und Abweichung.",
+        "solved": "Die laufende Maschine rechnet die Seite mit dem klassischen Runge-Kutta-Verfahren in Schritten von höchstens 0.005 s. Jede Änderung stösst die Arme ein klein wenig an, sonst bliebe auch ein zu eifriger Regler lange auf der Kippe stehen. Status, Ziele und Grenze kommen aus den Formeln.",
+        "left_out": "Weggelassen sind die einzelnen Stösse des Kolbens, der Dampf, der zwischen Klappe und Zylinder wartet, das Gewicht von Hülse und Gestänge und das Haften der Gelenke. Eine wirkliche Maschine zieht zudem schwächer, je schneller sie läuft, und das beruhigt sie. Anschläge halten die Arme bei uns zwischen 10° und 75°."
+      },
+      "sweet": {
+        "trick": "Die Maschine misst ihre eigene Drehzahl und dreht sich selbst den Dampf zu oder auf. Niemand sagt den Kugeln, wie viele Webstühle laufen: Sie reagieren nur auf die Abweichung. Darum müssen sie nichts vorauswissen, und darum bleibt auch immer ein kleiner Rest davon stehen.",
+        "late": "Warum also nicht einfach eifriger? Weil die Kugeln träge sind und zu spät kommen. Ist die Drehzahl endlich richtig, steht die Klappe noch zu weit offen. Die Maschine schiesst darüber hinaus, die Kugeln schliessen, wieder zu spät. Nach demselben Sprung der Last von 50 auf 80 % beruhigt sich die gemächliche Maschine bei 46.8 Umdrehungen je Minute. Die eifrige jagt am Ende zwischen 46.7 und 49.8 hin und her, einmal in 2.0 s, und die Klappe schlägt dabei jedes Mal bis ganz auf.",
+        "runs_caption": "Zweimal dieselbe Maschine, zweimal derselbe Sprung der Last von 50 auf 80 %, in Umdrehungen je Minute. Der eifrige Regler hält die Drehzahl nur auf dem Papier genauer.",
+        "price": "Genauigkeit kostet also Ruhe. Wer die Abweichung halbieren will, braucht in diesem Modell doppelt so viel Bremse an den Armen oder ein Schwungrad mit doppelter Anlaufzeit. Reibung, sonst der Feind jeder Maschine, macht diese hier erst brauchbar."
+      }
+    },
+    "checks": {
+      "cases": {
+        "governor": {
+          "angle": {
+            "title": "Bei 50 Umdrehungen je Minute: 44.3°",
+            "setting": "50 % Last, der Regler vom Start, ein Umlauf in 1.2 s.",
+            "reads": "Eine Kugel, die an einem Arm im Kreis läuft, ist ein Kegelpendel. Aus der Zeit für einen Umlauf folgt der Winkel.",
+            "why": "Prüft, wo die Kugeln kreisen. Von Hand: cos φ = 0.7154, also 44.32°."
+          },
+          "slower": {
+            "title": "Mehr Last, weniger Tempo: 46.8 statt 50",
+            "setting": "80 % Last, die Klappe schliesst 3 % je Zentimeter.",
+            "reads": "Im Gleichgewicht ist der Dampf gleich der Last. Das legt den Winkel der Arme fest und der Winkel die Drehzahl.",
+            "why": "Prüft die bleibende Abweichung. Von Hand: cos φ = 0.8154, also 46.83 Umdrehungen je Minute.",
+            "step": "Die Quelle lässt den Dampf mit cos φ wachsen. Hier wächst er ebenso, nur steiler: um 2lk je Einheit, von der Hälfte bei 50 Umdrehungen aus. Aus Dampf gleich Last folgt cos φ, aus g/(l·ω²) = cos φ die Drehzahl."
+          },
+          "droop": {
+            "title": "Von leicht zu schwer: 17.2 % langsamer",
+            "setting": "90 % Last, verglichen mit 10 % Last; die Klappe schliesst 3 % je Zentimeter.",
+            "reads": "Der Unterschied der beiden Drehzahlen, geteilt durch die höhere. In Kraftwerken heisst dieses Mass Statik.",
+            "why": "Prüft die beiden Ziele, die neben den Reglern stehen. Von Hand: (55.43 − 45.90)/55.43 = 17.2 %."
+          },
+          "edge": {
+            "title": "So viel Bremse braucht es: 1.79 pro Sekunde",
+            "setting": "50 % Last, 5 % je Zentimeter, 4 s Anlaufzeit, die Bremse genau an der Grenze.",
+            "reads": "Reibung mal Trägheit mal Abweichung, geteilt durch die Masse, muss grösser als eins sein. Mit dem Dampf dieser Seite bleibt diese kurze Formel.",
+            "why": "Prüft, ab wann die Maschine jagt. Von Hand: 5 · 0.7154/2 = 1.789. Mit etwas mehr Bremse beruhigt sie sich, mit etwas weniger nicht."
+          },
+          "beat": {
+            "title": "An der Grenze: hin und her in 1.717 s",
+            "setting": "Wie zuvor: 5 % je Zentimeter, die Bremse genau an der Grenze.",
+            "reads": "Genau an der Grenze klingt eine kleine Schwankung weder ab, noch wächst sie. Ihre Zeit ist die eines Umlaufs, geteilt durch den Sinus des Winkels.",
+            "why": "Prüft die laufende Maschine: Zehn Schwankungen nach einem kleinen Stoss werden gestoppt. Von Hand: 1.2 s/sin 44.32° = 1.717 s.",
+            "step": "Das Polynom der Quelle ist λ³ + cλ² + pλ + q. An der Grenze ist q = c·p, und es zerfällt in (λ + c)(λ² + p). Übrig bleibt eine Schwingung mit der Kreisfrequenz √p = ω·sin φ."
+          },
+          "runaway": {
+            "title": "Ohne Regler: nach 4 s schon 65",
+            "setting": "Regler abgehängt, Klappe auf 80 %, Last 50 %.",
+            "reads": "Der Überschuss an Dampf macht das Schwungrad jede Sekunde um gleich viel schneller.",
+            "why": "Prüft das Schwungrad der laufenden Maschine. Von Hand: 50 + 0.3 · 50 · 4/4 = 65 Umdrehungen je Minute nach 4 s."
+          }
+        }
+      },
+      "symbols": {
+        "governor_phi": "Winkel der Arme zur Spindel",
+        "governor_g": "Fallbeschleunigung",
+        "governor_l": "Länge der Arme",
+        "governor_omega": "Drehgeschwindigkeit der Maschine",
+        "governor_k": "Eifer: Anteil der Klappe je Meter Hub",
+        "governor_c": "Reibung an den Armen, geteilt durch die Masse der Kugeln",
+        "governor_S": "Anlaufzeit des Schwungrads",
+        "governor_u": "Öffnung der Klappe, von 0 bis 1",
+        "governor_L": "Last, als Teil der vollen Kraft der Maschine",
+        "governor_t": "Zeit für einen Umlauf",
+        "governor_d": "Abfall der Drehzahl",
+        "governor_n": "Drehzahl bei 10 und bei 90 % Last",
+        "governor_T": "Zeit für einmal hin und her",
+        "governor_n0": "Drehzahl nachher und vorher",
+        "governor_time": "vergangene Zeit"
+      }
+    }
+  }
+}

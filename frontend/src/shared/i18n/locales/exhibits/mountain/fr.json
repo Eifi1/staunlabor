@@ -1,0 +1,202 @@
+{
+  "experiments": {
+    "mountain": {
+      "at": {
+        "board": "Sur un écran se dresse une montagne en coupe, une vallée de chaque côté. Le vent pousse une parcelle d’air de la vallée vers le haut de la pente, par-dessus le sommet et de nouveau vers le bas de l’autre côté ; un thermomètre voyage avec elle.",
+        "climb": "En montant, l’air se refroidit : parti de Zurich et de sa moyenne annuelle de 9,8 °C, il arrive au Säntis à −3,8 °C. À partir de 1058 m il est saturé, un nuage se forme, il pleut, et l’air se refroidit plus lentement.",
+        "foehn": "De l’autre côté, il redescend sec et se réchauffe plus vite qu’il ne s’est refroidi : dans la vallée, il a 15,3 °C, 5,5 K de plus qu’avant, et il est plus sec. C’est le fœhn."
+      },
+      "view_scene": "Une montagne en coupe : la parcelle d’air sur son chemin par-dessus le sommet, le nuage et la pluie du côté du vent ; à côté, sa température selon l’altitude.",
+      "view_trick": "À quelle vitesse l’air saturé se refroidit en montant, selon sa température.",
+      "scene": {
+        "wind": "Vent →",
+        "lee": "Sous le vent",
+        "base": "Base du nuage {{z}} m"
+      },
+      "chart": {
+        "axis_temp": "Température (°C)",
+        "axis_height": "Altitude"
+      },
+      "trick": {
+        "caption": "À quelle vitesse l’air saturé se refroidit en montant, selon sa température : à la pression de la vallée (première couleur) et à celle du sommet (deuxième) ; en tirets l’air sec, en pointillés l’atmosphère standard ; l’anneau à la base du nuage de cette page.",
+        "axis_temp": "Température (°C)",
+        "axis_rate": "Refroidissement (K/km)",
+        "dry": "sec {{rate}}",
+        "standard": "atmosphère standard {{rate}}"
+      },
+      "play": {
+        "title": "L’air par-dessus la montagne",
+        "hint": "Au départ, la parcelle d’air est dans la vallée. « Lancer » l’envoie vers le haut de la pente, par-dessus le sommet et vers le bas de l’autre côté. Réglez l’air de la vallée et la montagne : la parcelle recalcule son chemin.",
+        "temp": "Température dans la vallée",
+        "temp_hint": "Le repère : 9,8 °C, la moyenne annuelle à Zurich-Fluntern, 1991–2020.",
+        "humidity": "Humidité dans la vallée",
+        "humidity_hint": "Combien de vapeur d’eau l’air porte, rapporté au maximum qu’il peut porter à sa température. Le repère : 76 %, la moyenne annuelle de Zurich. À 100 %, le nuage commence déjà dans la vallée.",
+        "crest": "Sommet",
+        "crest_hint": "Le repère : le Säntis, 2502 m.",
+        "valley": "Vallée",
+        "valley_hint": "La vallée des deux côtés de la montagne. Le repère : Zurich-Fluntern, 556 m.",
+        "caption": "À gauche, la parcelle d’air sur son chemin, son thermomètre au-dessus ; en gris le nuage, en bleu la pluie, en tirets la base du nuage. À droite, à la même altitude, sa température : à la montée dans la première couleur, à la descente dans la deuxième, en pointillés le point de rosée jusqu’au nuage, en tirets les 6,5 °C par kilomètre de l’atmosphère standard.",
+        "clear": "L’air ne serait saturé qu’à {{z}} m, au-dessus du sommet : aucun nuage ne se forme, et il revient aussi chaud qu’il est monté.",
+        "base_tile": "Base du nuage",
+        "crest_tile": "Au sommet",
+        "standard_tile": "Atmosphère standard au sommet",
+        "climb_tile": "Refroidissement en montant",
+        "lee_tile": "De retour dans la vallée",
+        "foehn_tile": "Plus chaud qu’avant",
+        "rain_tile": "Tombé en pluie",
+        "lee_rh_tile": "Humidité après",
+        "pressure_tile": "Pression au sommet",
+        "status": {
+          "ready": "La parcelle d’air est dans la vallée : {{t}} °C, {{rh}} % d’humidité. Lancez-la par-dessus la montagne.",
+          "rising": "À {{z}} m : {{t}} °C. L’air monte, se détend et se refroidit de {{rate}} K par kilomètre.",
+          "cloud": "À {{z}} m : {{t}} °C, dans le nuage. L’eau tombe en pluie, et l’air ne se refroidit plus que de {{rate}} K par kilomètre.",
+          "sinking": "À {{z}} m : {{t}} °C, {{rh}} % d’humidité. L’air descend, est comprimé et se réchauffe de {{rate}} K par kilomètre.",
+          "foehn": "De retour dans la vallée : {{t}} °C, {{warmer}} K de plus qu’avant et seulement {{rh}} % d’humidité. C’est le fœhn.",
+          "same": "De retour dans la vallée : {{t}} °C, aussi chaud qu’avant, {{rh}} % d’humidité. Sans nuage, l’air n’a gagné aucune chaleur."
+        }
+      },
+      "model": {
+        "intro": "Le modèle suit une parcelle d’air, comme le fait la météorologie : elle n’échange pas de chaleur avec l’air qui l’entoure, car l’air conduit mal la chaleur et la parcelle est grande. Elle a toujours la pression de l’air à son altitude.",
+        "dry": "En montant, la parcelle arrive dans un air plus ténu, se détend et fournit un travail sur l’air qui l’entoure. L’énergie pour cela, elle la tire de sa propre chaleur : elle se refroidit, régulièrement avec l’altitude. En descendant, elle est comprimée et se réchauffe tout aussi vite.",
+        "dry_numbers": "Avec la pesanteur normale et les 1003,5 J/(kg·K) de l’air sec, cela fait 9,77 K par kilomètre ; Wikipédia donne 9,8 °C par kilomètre, la Wikipédia allemande 1,0 °C par 100 m.",
+        "pressure": "La pression est celle de l’atmosphère standard : sa température baisse de 6,5 K par kilomètre, et avec l’altitude le poids de l’air au-dessus diminue de plus en plus lentement.",
+        "pressure_numbers": "Au niveau de la mer 1013,25 hPa, un kilomètre plus haut 11,3 % de moins, aux 2501 m de la station météorologique du Säntis 746,7 hPa.",
+        "cloud": "L’air porte de la vapeur d’eau, mais seulement autant que sa température le permet ; l’air froid moins que l’air chaud. En montant, la parcelle garde sa vapeur, et sa température baisse jusqu’à ce qu’elle soit saturée : là commence le nuage.",
+        "vapour": "La pression de vapeur saturante croît presque exponentiellement avec la température (la formule d’August, Roche et Magnus, telle qu’ajustée par Alduchov et Eskridge) ; l’humidité relative dit quelle part en est dans l’air, et le rapport de mélange combien de kilogrammes de vapeur reviennent à un kilogramme d’air sec.",
+        "base": "La base du nuage se trouve là où la vapeur que la parcelle apporte de la vallée est tout ce qu’elle peut contenir. La règle empirique d’Espy : 125 m pour chaque kelvin entre la température et le point de rosée dans la vallée.",
+        "base_numbers": "Avec la moyenne annuelle de Zurich, 9,8 °C et 76 %, le point de rosée est à 5,8 °C, 4,0 K plus bas. La page trouve la base du nuage 502 m au-dessus de la vallée, à 1058 m ; la règle d’Espy donne 504 m.",
+        "moist": "Dans le nuage, la vapeur que l’air plus froid ne peut plus contenir se condense et cède sa chaleur de vaporisation à l’air. C’est pourquoi l’air saturé se refroidit plus lentement, d’autant plus lentement qu’il est chaud, car l’air chaud perd plus d’eau à chaque degré.",
+        "moist_numbers": "L’air saturé à 20 °C au niveau de la mer se refroidit de 4,2 K par kilomètre, à 0 °C et 1000 hPa de 6,5 K, à −40 °C et 500 hPa de 9,3 K, presque aussi vite que l’air sec. Wikipédia donne comme valeur typique environ 5 °C par kilomètre, la Wikipédia allemande environ 0,6 °C par 100 m.",
+        "foehn": "Toute l’eau qui se condense tombe aussitôt en pluie. De l’autre côté, l’air redescend sec et se réchauffe de 9,8 K par kilomètre jusque dans la vallée. Il est alors plus chaud qu’avant de la chaleur de l’eau qu’il a perdue en pluie : c’est le fœhn.",
+        "foehn_numbers": "Au-dessus du Säntis, 2,21 g d’eau tombent de chaque kilogramme d’air. En bas, l’air a 15,3 °C, 5,5 K de plus qu’à Zurich, avec 34 % d’humidité ; MétéoSuisse indique pour le fœhn classique le plus souvent 30 à 40 %.",
+        "earth": "Là où la Terre est plus que le modèle : l’air autour de la montagne n’est pas l’atmosphère standard. Entre Zurich-Fluntern (9,8 °C) et le Säntis (−0,7 °C), on mesure en moyenne annuelle 5,4 K par kilomètre, dans les Alpes en général 5,4 à 5,8 K (Rolland). La parcelle soulevée est au Säntis plus froide que l’air qui s’y trouve : l’atmosphère est stable, et l’air soulevé redescend si le vent ne le pousse pas par-dessus la montagne. La plupart du fœhn des Alpes vient aussi sans pluie : de l’air d’altitude est aspiré vers la vallée et comprimé en chemin (Steinacker). La page ne montre que la part de la pluie."
+      },
+      "computed": {
+        "system": "La température de la parcelle selon l’altitude est une équation du premier ordre. Sous la base du nuage, le taux est fixe et la solution une droite ; dans le nuage, le taux dépend de la température et de la pression.",
+        "equations": "À la montée (↑, au vent), la parcelle se refroidit à sec jusqu’à la base du nuage, saturée au-dessus jusqu’au sommet ; à la descente (↓, sous le vent), elle se réchauffe à sec.",
+        "solved": "La page trouve la base du nuage par 60 dichotomies entre la vallée et 11 km. Au-dessus, elle calcule avec la méthode classique de Runge-Kutta en pas égaux d’au plus 10 m jusqu’au sommet ; des pas dix fois plus fins changent la température au sommet de moins d’un milliardième de kelvin. Le navigateur calcule les mêmes pas.",
+        "left_out": "Laissé de côté : que la pression dépend de la température de l’air (la page prend toujours celle de l’atmosphère standard, tandis que les taux supposent une parcelle aussi chaude que l’air qui l’entoure ; avec l’air de cette page, son énergie est ainsi conservée à 1 % près) ; que la parcelle se mélange à l’air qui l’entoure ; la glace, qui en gelant cède encore de la chaleur ; l’eau qui reste dans l’air en nuage au lieu de tomber en pluie ; des vallées d’altitudes différentes ; le vent, le soleil, le jour et la nuit."
+      },
+      "sweet": {
+        "trick": "Une parcelle d’air qui monte doit se détendre et paie ce travail avec sa chaleur. Si elle se refroidit ainsi sous son point de rosée, l’eau qui se condense lui rend de la chaleur, et elle se refroidit plus lentement. En redescendant, elle se réchauffe partout aussi vite, et la différence demeure : autant de chaleur que l’eau en avait apporté et laissé en pluie.",
+        "numbers": "Sur son chemin de Zurich au Säntis, la parcelle se refroidit de 9,8 K par kilomètre jusqu’au nuage, de seulement 5,6 K à la base du nuage et de 6,4 K au sommet : en moyenne 7,0 K par kilomètre, −3,8 °C au sommet. En descendant, elle se réchauffe de 9,8 K par kilomètre sur tout le chemin et arrive à 15,3 °C."
+      },
+      "symbols": {
+        "Gd": "gradient adiabatique sec : la vitesse à laquelle l’air clair se refroidit en montant",
+        "T": "température de la parcelle d’air",
+        "z": "altitude au-dessus de la mer",
+        "g": "accélération de la pesanteur",
+        "cpd": "capacité thermique de l’air sec à pression constante",
+        "p": "pression de l’air",
+        "p0": "pression au niveau de la mer, 101 325 Pa",
+        "L": "gradient de température de l’atmosphère standard, 0,0065 K/m",
+        "T0": "température au niveau de la mer, 288,15 K",
+        "M": "masse molaire de l’air",
+        "Rstar": "constante universelle des gaz",
+        "es": "pression de vapeur saturante : la plus grande pression de vapeur que l’air admet",
+        "theta": "température en degrés Celsius",
+        "abc": "les constantes de la formule : 610,94 Pa, 17,625 et 243,04 °C",
+        "e": "pression de la vapeur dans l’air",
+        "phi": "humidité relative",
+        "r": "rapport de mélange : kilogrammes de vapeur d’eau par kilogramme d’air sec",
+        "eps": "rapport des constantes des gaz de l’air sec et de la vapeur d’eau, 0,622",
+        "zB": "base du nuage",
+        "z0": "altitude de la vallée",
+        "rs": "rapport de mélange de l’air saturé",
+        "Td": "point de rosée dans la vallée",
+        "Gw": "gradient adiabatique saturé : la vitesse à laquelle l’air saturé se refroidit en montant",
+        "Lv": "chaleur de vaporisation de l’eau, 2501 kJ/kg",
+        "Rsd": "constante des gaz de l’air sec, 287 J/(kg·K)",
+        "Rsw": "constante des gaz de la vapeur d’eau, 461,5 J/(kg·K)",
+        "dT": "de combien l’air arrive plus chaud dans la vallée",
+        "dr": "eau tombée en pluie par kilogramme d’air sec",
+        "zK": "altitude du sommet"
+      }
+    },
+    "checks": {
+      "cases": {
+        "mountain": {
+          "dry": {
+            "title": "Air clair : 9,77 K par kilomètre",
+            "setting": "20 °C et 30 % au niveau de la mer, une montagne de 1000 m : l’air ne serait saturé qu’à 2237 m.",
+            "reads": "Wikipédia : de l’adiabatique et de l’équilibre hydrostatique découle le gradient adiabatique sec Γd = g/cp = 9,8 °C/km, pour un air à moins de 100 % d’humidité ; g = 9,8067 m/s², cpd = 1003,5 J/(kg·K). Wikipédia allemande : adiabatique sec 1,0 °C par 100 m, adiabatique humide environ 0,6 °C/100 m.",
+            "why": "Vérifie le chemin sec : à la main g/cpd donne 9,7725 K/km, la page 9,7724 K/km ; l’écart n’est que le g de Wikipédia arrondi à cinq chiffres."
+          },
+          "moist": {
+            "title": "Saturé à 20 °C : 4,25 K par kilomètre",
+            "setting": "20 °C et 100 % au niveau de la mer : le nuage commence au sol.",
+            "reads": "Wikipédia : le gradient adiabatique humide varie fortement avec la température, typiquement environ 5 °C/km ; sa formule est Γw = g(1 + Hv r/(Rsd T))/(cpd + Hv² r/(Rsw T²)) avec r = εe/(p − e). La pression de vapeur saturante selon August, Roche et Magnus : es = 6,1094 exp(17,625 T/(T + 243,04)) hPa, T en °C.",
+            "why": "Vérifie le taux dans le nuage : à la main la formule donne à 20 °C et 1013,25 hPa, avec r = 14,66 g/kg, 4,2465 K/km, la page 4,2464 K/km ; là encore seul le g arrondi diffère."
+          },
+          "cloud_base": {
+            "title": "Base du nuage 502 m au-dessus de Zurich",
+            "setting": "La moyenne annuelle de Zurich, 9,8 °C et 76 %, à 556 m, et le Säntis.",
+            "reads": "Wikipédia : l’air sec se refroidit d’environ 9,8 K/km, son point de rosée baisse d’environ 1,8 K/km ; selon Espy, la base du nuage est à hLCL = 125 (T − Td) m, à environ 1 % près. Le point de rosée selon Magnus : γ = ln(RH/100) + bT/(c + T), Td = cγ/(b − γ), b = 17,625, c = 243,04 °C.",
+            "why": "Vérifie la base du nuage : le point de rosée est de 5,770 °C, 4,030 K sous la température, selon Espy 503,8 m plus haut ; la page trouve 501,7 m, 0,4 % plus bas. Le un pour cent de la source est permis."
+          },
+          "foehn": {
+            "title": "Fœhn : 5,455 K de plus, la chaleur de la pluie",
+            "setting": "La moyenne annuelle de Zurich par-dessus le Säntis : le chemin de cette page.",
+            "reads": "Wikipédia allemande : l’air qui descend se réchauffe de manière adiabatique sèche de 1 °C/100 m, plus vite qu’il ne s’est refroidi dans la phase adiabatique humide ; il lui manque l’eau tombée en pluie, mais il garde l’enthalpie de condensation. Wikipédia : c’est pourquoi le fœhn est, à une altitude donnée, plus chaud que la même altitude du côté du vent.",
+            "why": "Vérifie tout le chemin par l’énergie : si c_pd·T + g·z + L·r reste le même, l’air arrive dans la vallée 5,483 K plus chaud, la chaleur de 2,20 g de pluie par kilogramme ; la page calcule 5,455 K, 0,5 % de moins. 2 % sont permis : la formule du taux prend la pente de Clausius et Clapeyron au lieu de celle de Magnus, et une parcelle aussi chaude que l’air qui l’entoure.",
+            "step": "Aucune source n’écrit le calcul ainsi. À sec, c_pd·T + g·z reste le même, car Γd = g/c_pd ; dans le nuage, chaque kilogramme de vapeur qui se condense cède L à l’air. Ainsi c_pd·T + g·z + L·r est le même dans la vallée et au sommet ; au sommet, l’air est saturé, r = r_s(T, p), ce qui par dichotomie donne sa température. Descente à sec : ΔT = L·Δr/c_pd."
+          },
+          "pressure": {
+            "title": "Säntis : 746,7 au lieu de 750,9 hPa",
+            "setting": "De Zurich-Fluntern (556 m) à la station météorologique du Säntis, 2501 m.",
+            "reads": "Normales climatiques de l’OMM 1991–2020 : Säntis, 2501 m, pression moyenne au niveau de la station 750,9 hPa ; Zurich/Fluntern, pression moyenne au niveau de la mer 1017,7 hPa. Wikipédia : la formule du nivellement barométrique de l’atmosphère standard, 101 325 Pa et 288,15 K au niveau de la mer, −6,5 K/km.",
+            "why": "Vérifie la pression de la page par une mesure : l’atmosphère standard donne 746,7 hPa à 2501 m, 0,56 % de moins que la mesure. Un centième est permis : déjà au niveau de la mer, l’air près de Zurich est en moyenne 0,44 % plus lourd que la norme."
+          },
+          "alps": {
+            "title": "Zurich–Säntis : 5,4 au lieu de 6,5 K par kilomètre",
+            "setting": "De Zurich-Fluntern (556 m) à la station météorologique du Säntis (2501 m), avec la moyenne annuelle de Zurich.",
+            "reads": "Normales climatiques de l’OMM 1991–2020, température moyenne journalière sur l’année : Zurich/Fluntern 9,8 °C, Säntis −0,7 °C. Wikipédia : l’atmosphère standard de l’OACI prend 6,50 °C/km jusqu’à 11 km. Rolland : dans les Alpes, sur au moins 30 ans, 0,54 à 0,58 °C par 100 m.",
+            "why": "Vérifie l’air autour de la montagne par l’air réel : on mesure 10,5 K sur 1945 m, 5,40 K par kilomètre ; l’atmosphère standard donne 12,64 K, 20 % de plus. Un quart est permis : la norme est de 12 à 20 % au-dessus des Alpes de Rolland, Zurich–Säntis à leur extrémité basse."
+          }
+        }
+      },
+      "symbols": {
+        "mountain_Gd": "gradient adiabatique sec",
+        "mountain_T": "température de l’air",
+        "mountain_z": "altitude",
+        "mountain_cpd": "capacité thermique de l’air sec à pression constante",
+        "mountain_Gw": "gradient adiabatique saturé",
+        "mountain_Hv": "chaleur de vaporisation de l’eau",
+        "mountain_r": "rapport de mélange de l’air saturé",
+        "mountain_Rsd": "constante des gaz de l’air sec",
+        "mountain_Rsw": "constante des gaz de la vapeur d’eau",
+        "mountain_eps": "rapport des deux constantes, 0,622",
+        "mountain_es": "pression de vapeur saturante",
+        "mountain_p": "pression de l’air",
+        "mountain_theta": "température en degrés Celsius",
+        "mountain_h": "hauteur de la base du nuage au-dessus du sol",
+        "mountain_Tg": "température au sol",
+        "mountain_Td": "point de rosée au sol",
+        "mountain_RH": "humidité relative",
+        "mountain_gamma": "grandeur auxiliaire de la formule de Magnus",
+        "mountain_bc": "constantes de la formule de Magnus, 17,625 et 243,04 °C",
+        "mountain_T0": "température dans la vallée",
+        "mountain_z0": "altitude de la vallée",
+        "mountain_r0": "rapport de mélange dans la vallée",
+        "mountain_TK": "température au sommet",
+        "mountain_zK": "altitude du sommet",
+        "mountain_pK": "pression de l’air au sommet",
+        "mountain_rs": "rapport de mélange de l’air saturé au sommet",
+        "mountain_dT": "de combien l’air arrive plus chaud dans la vallée",
+        "mountain_P": "pression de l’air à l’altitude H",
+        "mountain_Pb": "pression au niveau de la mer, 101 325 Pa",
+        "mountain_Tb": "température au niveau de la mer, 288,15 K",
+        "mountain_Lb": "gradient de température, −0,0065 K/m",
+        "mountain_H": "altitude au-dessus de la mer",
+        "mountain_g0": "accélération de la pesanteur, 9,80665 m/s²",
+        "mountain_M0": "masse molaire de l’air, 28,9644 kg/kmol",
+        "mountain_Rstar": "constante universelle des gaz, 8314,32 J/(kmol·K)",
+        "mountain_dTm": "écart de température mesuré entre Zurich et le Säntis",
+        "mountain_Tz": "moyenne annuelle à Zurich-Fluntern",
+        "mountain_Ts": "moyenne annuelle au Säntis",
+        "mountain_dTisa": "écart de température de l’atmosphère standard",
+        "mountain_dh": "différence d’altitude des stations, 1,945 km"
+      }
+    }
+  }
+}

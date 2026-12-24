@@ -7,7 +7,7 @@ the upper half, as Rijke and every reproduction since found; and Rijke's own
 tube, his gauze a quarter of the way up and about 1 kW, sounding.
 
 The page draws the browser port (``simulate/rijke.ts``), held to this engine by
-``engine-cases.json``. What is measured here is the engine the port copies.
+``simulate/cases``. What is measured here is the engine the port copies.
 """
 
 from __future__ import annotations

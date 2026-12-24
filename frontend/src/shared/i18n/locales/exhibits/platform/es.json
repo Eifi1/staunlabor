@@ -1,0 +1,135 @@
+{
+  "experiments": {
+    "platform": {
+      "view": "La plataforma vista desde arriba, con el visitante de pie encima",
+      "at": {
+        "stand": "Una plataforma redonda gira sobre un cojinete a ras de suelo, con una barra de agarre fijada de lado a lado sobre su centro. Un visitante se sube a ella, con ambas manos en la barra, y recibe un empujón. Los pies se quedan donde están.",
+        "pull": "Inclinado hacia atrás con todo el cuerpo y los brazos estirados, gira despacio; erguido, cada vez más deprisa. Si vuelve a inclinarse hacia fuera, el giro se frena. Nadie empuja más fuerte — la velocidad sale de dónde está el cuerpo."
+      },
+      "play": {
+        "title": "En la plataforma",
+        "hint": "Dé un empujón para ponerla a girar; después inclínese hacia fuera o enderécese. La plataforma gira tanto más deprisa cuanto más erguido esté usted.",
+        "hint_auto": "El visitante se inclina hacia fuera, se endereza, se mantiene así y vuelve a inclinarse, una y otra vez — observe cómo le sigue la velocidad.",
+        "push": "Empujar",
+        "auto": "Automático: inclinarse y enderezarse",
+        "auto_hint": "Tres segundos inclinado hacia fuera, dos y medio erguido, y otra vez inclinado — con un empujón si la plataforma está parada.",
+        "lean": "Inclinación hacia fuera",
+        "rate": "Vueltas",
+        "rate_unit": "por s",
+        "inertia": "Momento de inercia",
+        "momentum": "Momento angular",
+        "energy": "Energía del giro",
+        "pull": "Tracción hacia dentro en la barra",
+        "times": "Más rápido que inclinado hacia fuera",
+        "reading": "Cada empujón aporta {{push}} kg·m²/s de momento angular. Entre empujones solo el cojinete quita algo — se incline como se incline, el momento angular se mantiene.",
+        "lean_hint": "Cuánto se inclina el tronco hacia atrás, alejándose del eje, con las manos en la barra y los pies donde están."
+      },
+      "change": {
+        "title": "Modifique la exposición",
+        "hint": "Los valores reales de la exposición no están publicados; se suponen una plataforma ligera y un visitante de 70 kg. Cada cambio vuelve a empezar desde el principio.",
+        "mass": "Masa del visitante",
+        "platform_mass": "Masa de la plataforma",
+        "diameter": "Diámetro de la plataforma",
+        "friction": "Rozamiento del cojinete",
+        "friction_hint": "Un par constante contra el giro: quita momento angular a un ritmo constante hasta que la plataforma se para."
+      },
+      "model": {
+        "intro": "Aparte del cojinete, nada externo al visitante actúa sobre su giro. Así que lo que decide la velocidad es cómo se reparte la masa del visitante alrededor del eje.",
+        "momentum": "El momento angular: el momento de inercia por la velocidad angular. Sin empujón, solo el rozamiento del cojinete lo cambia, despacio y de forma constante.",
+        "rate": "Así que la velocidad angular es el momento angular repartido sobre el momento de inercia: la mitad de inercia, el doble de velocidad.",
+        "sum": "El momento de inercia suma cada trozo de masa, cada uno contado por el cuadrado de su distancia al eje: la masa alejada del eje cuenta mucho; la masa cerca del eje, casi nada.",
+        "disc": "La propia plataforma, un disco.",
+        "arm": "Un brazo, una varilla desde la mano en la barra hasta el hombro: con el cuerpo erguido, queda a lo largo de la barra; con el cuerpo inclinado hacia fuera, se aleja con el hombro y cuenta más.",
+        "lean": "Inclinarse hacia fuera aleja el tronco del eje: su propia parte más su masa por la distancia al cuadrado (el teorema de Steiner). Las piernas se quedan en el eje."
+      },
+      "symbols": {
+        "momentum": "momento angular",
+        "inertia": "momento de inercia",
+        "omega": "velocidad angular (2π veces las vueltas por segundo)",
+        "friction": "el par de rozamiento del cojinete",
+        "piece": "un trozo de masa",
+        "r": "su distancia al eje",
+        "platform_mass": "la masa de la plataforma",
+        "platform_radius": "el radio de la plataforma",
+        "arm_mass": "la masa de un brazo",
+        "shoulder": "a qué distancia del eje, de lado, están cada mano y cada hombro",
+        "lean": "cuánto se inclina el tronco hacia fuera",
+        "own": "el momento de inercia propio de la parte",
+        "energy": "la energía del giro",
+        "pull": "la tracción hacia dentro que dan las manos a través de la barra para mantener el cuerpo inclinado en su círculo; sostenerlo contra su peso se suma",
+        "trunk_mass": "la masa del tronco, con la cabeza"
+      },
+      "sweet": {
+        "faster": "Erguido, el visitante gira {{ratio}} veces más rápido que inclinado hacia fuera — con el mismo momento angular.",
+        "energy": "La energía del giro, con el mismo momento angular: menos inercia, más energía. Recogerse no solo hace el giro más rápido, sino también más energético.",
+        "pull": "Esa energía tiene que salir de algún sitio: de los brazos. Inclinado hacia fuera, el cuerpo necesita esta tracción hacia dentro para mantenerse en su círculo, y las manos la dan a través de la barra — crece con el cuadrado de la velocidad angular, y el visitante la nota como si la barra le tirara de las manos. Además, los brazos sostienen el cuerpo inclinado contra su propio peso; esa parte no crece con el giro.",
+        "paid": "Al enderezarse desde la postura inclinada hacia fuera, los brazos realizan {{work}} J de trabajo contra esa tracción, y la energía del giro sube exactamente eso, de {{from}} J a {{to}} J. El motor de cálculo lo comprueba sumando la tracción a lo largo del recorrido hacia dentro.",
+        "replay": "Aquí el modo automático durante dieciséis segundos, tras un empujón de {{push}} kg·m²/s: la velocidad salta cada vez que el visitante se endereza y cae cuando se inclina hacia fuera, mientras el momento angular solo disminuye, lenta y uniformemente, por el cojinete."
+      },
+      "chart": {
+        "rate": "Vueltas",
+        "lean": "Inclinación hacia fuera",
+        "time": "Tiempo"
+      },
+      "figures": {
+        "work": "Trabajo para enderezarse",
+        "stops": "Se para tras",
+        "leaning": "Inclinado hacia fuera",
+        "upright": "Erguido",
+        "pull_leaning": "Tracción, inclinado hacia fuera"
+      },
+      "computed": {
+        "system": "Aquí hay una sola ecuación diferencial, y tiene solución exacta: el momento angular cae en línea recta hasta llegar a cero — el cojinete nunca hace girar la plataforma hacia atrás. Así que no hace falta avanzar paso a paso: la velocidad angular es L/I en cada instante, álgebra pura. Es la ecuación de primer orden más sencilla que existe.",
+        "l0": "el momento angular justo después del último empujón",
+        "t": "el tiempo transcurrido desde entonces"
+      }
+    },
+    "checks": {
+      "cases": {
+        "platform": {
+          "leaning_inertia": {
+            "title": "El momento de inercia, pieza a pieza",
+            "setting": "El visitante de la página, 70 kg, inclinado 30 cm hacia fuera, con las manos en la barra; la plataforma, 15 kg, 60 cm.",
+            "reads": "Cada pieza según su forma: la plataforma, ½MR²; las piernas, en el eje; el tronco, d hacia fuera; cada brazo, una varilla de la barra al hombro, d²/12 alrededor de su centro y desplazada hasta allí.",
+            "why": "Comprueba el momento de inercia que muestra la página: 5,34 kg·m² inclinado hacia fuera. Aquí los brazos se calculan con el teorema de Steiner, no como s² + d²/3, como hace el motor de cálculo.",
+            "step": "La primera fuente da el teorema de Steiner y la varilla alrededor de su centro, mL²/12; la segunda, el disco y que las piezas se suman para dar el total."
+          },
+          "faster_upright": {
+            "title": "Erguido gira más deprisa",
+            "setting": "Sin rozamiento en el cojinete: un empujón, inclinado hacia fuera, y tras 2 s erguido en 1,5 s.",
+            "reads": "Sin par externo, el momento angular I·ω se mantiene igual: la velocidad de giro sube en la misma medida en que baja el momento de inercia.",
+            "why": "Comprueba la marcha de la página frente a la conservación del momento angular: 3,21 veces más rápido, con el momento de inercia bajado de 5,34 a 1,67 kg·m²."
+          },
+          "pull": {
+            "title": "Lo que sostienen las manos en la barra",
+            "setting": "Inclinado hacia fuera, media vuelta por segundo.",
+            "reads": "Lo que recorre un círculo necesita la fuerza m·r·ω² hacia el centro; para el tronco y los brazos, en sus centros de masas: el tronco, d hacia fuera; cada brazo, d/2.",
+            "why": "Comprueba la tracción en la barra que la página indica para media vuelta por segundo: 124,4 N.",
+            "step": "La fuente da la fuerza para una masa en un círculo. Sumada sobre un cuerpo, cuenta la distancia de su centro de masas; un brazo va de la barra al hombro, así que su centro de masas queda d/2 hacia fuera."
+          },
+          "bearing_stops": {
+            "title": "El cojinete la frena",
+            "setting": "Un empujón, 17 kg·m²/s, inclinado hacia fuera, con 0,2 N·m de rozamiento en el cojinete.",
+            "reads": "Un par constante quita al momento angular lo mismo cada segundo: se agota al cabo de L/τ.",
+            "why": "Comprueba el cojinete de la página: tras 85 s, la plataforma se para."
+          }
+        }
+      },
+      "symbols": {
+        "spin_M": "la masa de la plataforma",
+        "spin_R": "el radio de la plataforma",
+        "spin_ml": "la masa de las piernas",
+        "spin_kl": "el radio de giro de las piernas",
+        "spin_mt": "la masa del tronco y la cabeza",
+        "spin_kt": "el radio de giro del tronco",
+        "spin_d": "cuánto se inclina el tronco hacia fuera",
+        "spin_ma": "la masa de un brazo",
+        "spin_s": "la distancia de cada mano al eje",
+        "spin_omega": "velocidad angular",
+        "spin_F": "la tracción de las manos en la barra",
+        "spin_L": "momento angular",
+        "spin_tau": "el rozamiento del cojinete, como par"
+      }
+    }
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "engine": {
+      "at": {
+        "cylinder": "Un cylindre de moteur à essence, ouvert : un piston, deux soupapes, une bougie. Une bielle relie le piston au vilebrequin, qui transforme le va-et-vient en rotation.",
+        "strokes": "Deux tours, quatre temps. Le piston aspire de l’air et de l’essence, les comprime, l’étincelle les allume, le gaz brûlant pousse le piston vers le bas, et à la course suivante il sort par l’échappement.",
+        "wheel": "On ne pousse donc que pendant un temps sur quatre. Pour comprimer, le vilebrequin doit même céder quelque chose. Il le prend au volant, un disque lourd sur son axe."
+      },
+      "view_scene": "Cylindre, piston, vilebrequin et volant, à côté le temps en cours et la boucle de pression et de volume",
+      "view_chart": "Le couple sur le vilebrequin pendant deux tours",
+      "view_trick": "La part de la chaleur qui devient du travail : dans le modèle et dans les voitures de route",
+      "play": {
+        "title": "Tourner le vilebrequin",
+        "hint": "Laissez tourner le moteur ou tournez le vilebrequin à la main. Puis allégez le volant de plus en plus.",
+        "cylinders": "Cylindres",
+        "caption": "À gauche, un cylindre, très ralenti, le volant dessiné plus petit. À droite, la pression selon le volume : l’aire de la boucle est le travail d’un cycle, le cercle montre le gaz à cet instant. Avec plusieurs cylindres, tous font la même chose, l’un après l’autre.",
+        "crank": "Vilebrequin",
+        "crank_hint": "À tourner à la main : 720° font deux tours, chaque 180° un temps. Le moteur s’arrête pour cela.",
+        "ratio": "Compression",
+        "ratio_hint": "Combien de fois le piston réduit l’espace. Les voitures à essence se situent le plus souvent entre les repères, de 8 à 12.",
+        "wheel": "Volant",
+        "wheel_hint": "Sa masse, un disque de 30 cm de diamètre. À 1 kg et avec une compression de dix, le moteur cale jusqu’à quatre cylindres.",
+        "share_tile": "Chaleur devenue travail",
+        "spent_tile": "Gaz à l’ouverture de la soupape",
+        "push_tile": "La poussée donne",
+        "take_tile": "La compression prend",
+        "mean_tile": "Couple moyen",
+        "most_tile": "Couple maximal",
+        "swing_tile": "Le volant prend et rend",
+        "stored_tile": "Dans le volant à 1000 tr/min",
+        "status": {
+          "heat": "Sur {{heat}} J de chaleur par cylindre et par cycle, {{work}} J deviennent du travail dans le modèle, {{lost}} J partent avec les gaz d’échappement.",
+          "turns": "À 1000 tours par minute, la vitesse oscille entre {{slowest}} et {{fastest}}.",
+          "stops": "Le moteur cale : le volant est trop léger pour porter le vilebrequin jusqu’à la prochaine poussée. S’il tournait :"
+        }
+      },
+      "scene": {
+        "draw": "Admission",
+        "squeeze": "Compression",
+        "push": "Poussée",
+        "blow": "Échappement",
+        "axis_pressure": "Pression en bar",
+        "axis_volume": "Volume en L"
+      },
+      "chart": {
+        "caption": "Le couple de tous les cylindres ensemble, sur deux tours. Au-dessus de la ligne zéro ils poussent, au-dessous la compression freine. En tirets : la moyenne, que le moteur fournit. Ce qui dépasse, le volant le prend ; ce qui manque, il le rend.",
+        "axis_torque": "Couple en N·m",
+        "axis_angle": "Angle du vilebrequin"
+      },
+      "trick": {
+        "five": "Modèle, compression 5 : {{least}} % de travail",
+        "ten": "Modèle, compression 10 : {{least}} % de travail",
+        "burnt": "Compression 10, γ = 1,3 (gaz brûlé) : {{least}} % de travail",
+        "road": "La plupart des voitures : {{least}} à {{most}} % de travail",
+        "caption": "Chaque barre est toute la chaleur de l’essence. Vif : ce qui fait tourner le vilebrequin. Pâle : ce qui reste de la chaleur."
+      },
+      "sweet": {
+        "trick": "Parce que le gaz n’a pas assez de place pour refroidir. Il pousse le piston et refroidit ainsi, mais seulement autant que le cylindre le laisse se détendre. Avec une compression de dix, sa température passe dans le modèle de 1596 à 471 °C. Le piston est alors en bas, la soupape s’ouvre, et ce qui est encore chaud s’en va : 205 J sur 516.",
+        "squeeze": "Plus on comprime, plus le gaz a ensuite de chemin pour refroidir : avec 5, 47 % de la chaleur devient du travail, avec 10, 60 %. Dans le modèle, la quantité d’essence brûlée ne change rien à cette part.",
+        "real": "Un vrai moteur reste en dessous. Le gaz brûlé refroidit moins en se détendant que l’air du modèle ; avec sa valeur, il resterait 50 %. De plus il chauffe les parois, la combustion prend du temps, et pistons et paliers frottent. La plupart des voitures atteignent 20 à 40 % : la plus grande partie de l’essence chauffe donc l’échappement et le radiateur."
+      },
+      "model": {
+        "intro": "Le modèle est le cycle d’Otto idéal : dans le cylindre, de l’air remplace le mélange avec l’essence. Pendant la compression et la détente, il n’échange pas de chaleur ; celle de l’essence arrive d’un coup, le piston en haut, et quand il est en bas la soupape s’ouvre.",
+        "gas": "Comprimé, l’air chauffe (T₂), l’essence le chauffe encore (T₃), et en se détendant il refroidit du même facteur dont il s’était échauffé (T₄).",
+        "gas_numbers": "Avec une compression de dix : aspiré à 27 °C, comprimé 480 °C, brûlé 1596 °C et 62 bar, 471 °C à la fin de la poussée. En kelvins, il reste 40 % de la température la plus haute. Un cylindre rempli de mélange d’essence deviendrait bien plus chaud.",
+        "share": "Le rendement : ce qui devient du travail, divisé par la chaleur. Est perdu ce que le gaz a encore de plus que l’air extérieur quand la soupape s’ouvre. La chaleur elle-même se simplifie, il ne reste que la compression.",
+        "share_numbers": "Avec une compression de dix, 516 J de chaleur donnent 311 J de travail, soit 60 %, et 205 J s’en vont.",
+        "carnot": "Entre 1596 et 27 °C, une machine pourrait atteindre au plus 84 % selon Carnot. Le cycle d’Otto reste en dessous : il reçoit la chaleur pendant que le gaz s’échauffe, pas toute à 1596 °C, et la cède pendant qu’il est encore chaud, pas toute à 27 °C.",
+        "crank_intro": "De la pression à la rotation : le piston tient à la bielle et au vilebrequin. Après un quart de tour, il est déjà descendu de 49,5 mm sur 86, plus de la moitié, car la bielle est alors oblique.",
+        "crank": "De combien le piston est descendu sous son point le plus haut quand le vilebrequin a tourné de l’angle θ.",
+        "torque": "Le couple d’un cylindre : la pression du gaz au-dessus de celle de l’air sous le piston, fois l’aire du piston, fois son chemin par angle du vilebrequin. Pendant la compression, ce chemin est négatif et le couple freine.",
+        "torque_numbers": "La poussée donne au vilebrequin 470 J, et la compression lui en reprend un bon tiers, 160 J. En moyenne il reste 25 N·m. Entre-temps, le couple d’un cylindre varie de 444 à −172 N·m.",
+        "wheel_intro": "Ce que le moteur entraîne prend dans le modèle toujours autant, la moyenne. La différence entre dans le volant et en ressort : avec un cylindre, 403 J par cycle. Six cylindres s’allument tous les 120° au lieu de tous les 720°, et il n’en faut plus que 175 J.",
+        "wheel": "De combien la vitesse oscille : l’énergie que le volant prend et rend, divisée par son moment d’inertie et la vitesse angulaire moyenne. Un volant lourd oscille moins.",
+        "wheel_numbers": "Avec un cylindre, un volant de 10 kg et 1000 tours par minute, la vitesse oscille entre 837 et 1163, avec six cylindres entre 929 et 1071. Ici le volant porte tout, seul ; vilebrequin, pistons et voiture en marche aideraient.",
+        "knock": "Pourquoi alors ne pas comprimer 16 fois ? Le mélange devient si chaud en étant comprimé qu’après l’étincelle, la part que la flamme n’a pas encore atteinte peut exploser d’elle-même : le moteur cliquette, ce qui peut l’endommager. Le modèle n’en sait rien. Le moteur diesel en fait sa méthode : il ne comprime que de l’air, plus fort, et injecte le carburant dans la chaleur. « Le feu tiré de l’air » montre comment l’air allume par la seule pression."
+      },
+      "computed": {
+        "intro": "Pression, température et travail sont donnés par des formules exactes pour chaque angle du vilebrequin ; rien n’est calculé ici par petits pas de temps. Le travail qu’un cylindre a fourni depuis le début du cycle suit aussi directement de la pression et du volume.",
+        "speed": "La vitesse suit de l’énergie : ce que les cylindres donnent de plus que la moyenne accélère le volant, ce qui manque le ralentit.",
+        "steps": "La réserve du volant est relevée à chaque degré du vilebrequin. Le milieu entre la vitesse la plus grande et la plus petite est toujours 1000. S’il fallait pour cela que la plus petite soit nulle ou moins, le moteur cale.",
+        "assumed": "Les dimensions sont supposées : alésage et course 86 mm, soit un demi-litre par cylindre, une bielle de 145 mm, un volant de 30 cm. L’air à 1 bar et 27 °C et les 800 kJ de chaleur par kilogramme d’air viennent d’un exercice de manuel, auquel les exemples comparent. Un cylindre entièrement rempli de mélange d’essence recevrait trois à quatre fois plus de chaleur, et la pression et le couple seraient bien plus élevés ; la part qui devient travail dans le modèle n’en change pas.",
+        "left_out": "Laissés de côté : le frottement, la chaleur aux parois, une flamme qui prend du temps, des soupapes qui s’ouvrent plus tôt, le papillon, l’inertie des pistons et le cliquetis. C’est pourquoi le moteur du modèle gaspille moins qu’un vrai du même genre."
+      },
+      "symbols": {
+        "T1": "température de l’air aspiré",
+        "T2": "température après la compression",
+        "T3": "température après la combustion",
+        "T4": "température à l’ouverture de la soupape",
+        "r": "compression : plus grand volume sur plus petit",
+        "gamma": "indice adiabatique, 1,4 pour l’air",
+        "q": "chaleur par kilogramme d’air",
+        "cv": "capacité thermique de l’air à volume constant",
+        "eta": "rendement : part de la chaleur devenue travail",
+        "Tall": "les quatre températures ci-dessus",
+        "x": "chemin du piston depuis le haut",
+        "R": "rayon de la manivelle, la demi-course",
+        "l": "longueur de la bielle",
+        "theta": "angle du vilebrequin, zéro en haut",
+        "M": "couple d’un cylindre",
+        "p": "pression du gaz",
+        "p0": "pression de l’air sous le piston, 1 bar",
+        "A": "aire du piston",
+        "ends": "vitesse angulaire la plus grande et la plus petite",
+        "mean": "leur milieu, à 1000 tours par minute",
+        "dE": "énergie que le volant prend et rend",
+        "J": "moment d’inertie du volant",
+        "omega": "vitesse angulaire du vilebrequin",
+        "slowest": "plus petite vitesse angulaire du cycle",
+        "E": "ce que le volant a gagné depuis le début du cycle",
+        "Emin": "sa plus petite valeur dans le cycle",
+        "Mn": "couple de tous les cylindres ensemble",
+        "Mmean": "sa moyenne sur le cycle"
+      }
+    },
+    "checks": {
+      "cases": {
+        "engine": {
+          "six": {
+            "title": "Compression de six : 51 %",
+            "setting": "Un moteur qui comprime le gaz au sixième.",
+            "reads": "Montrez que pour r = 6 et γ = 1,4, la valeur de l’air, le rendement est de 51 %.",
+            "why": "Vérifie le rendement sur l’exercice d’un manuel. À la main : 6 puissance −0,4 vaut 0,488, reste 0,512."
+          },
+          "spent": {
+            "title": "Le gaz sort encore à 786 K",
+            "setting": "Compression de huit, le vilebrequin à la fin de la poussée.",
+            "reads": "Un moteur d’Otto idéal comprime huit fois, aspire de l’air à 300 K et reçoit 800 kJ par kilogramme. À quelle température est l’air quand la soupape s’ouvre ?",
+            "why": "Vérifie la température qui fait la perte sur un exemple résolu. À la main : 689 K après la compression, 1805 K après la combustion, divisé par 2,30."
+          },
+          "net": {
+            "title": "Un kilogramme d’air fournit 451,5 kJ",
+            "setting": "Compression de huit, 800 kJ de chaleur par kilogramme d’air.",
+            "reads": "Quel travail le moteur d’Otto idéal fournit-il en un cycle par kilogramme d’air ?",
+            "why": "Vérifie le travail sur le même exercice. À la main : 56,47 % de 800 kJ font 451,8 kJ ; la source calcule avec des températures arrondies."
+          },
+          "rod": {
+            "title": "Un quart de tour : 49,52 mm",
+            "setting": "Le vilebrequin 90° après le point le plus haut.",
+            "reads": "Manivelle, bielle et axe du cylindre forment un triangle. Où est le piston quand la manivelle est en travers ?",
+            "why": "Vérifie le mouvement du piston. À la main, par Pythagore : 188 mm moins la racine de 145² − 43², soit moins 138,48 mm."
+          },
+          "torque": {
+            "title": "Quatre cylindres : 98,9 N·m en moyenne",
+            "setting": "Quatre cylindres d’un demi-litre, compression de dix.",
+            "reads": "Le travail d’un cycle et la cylindrée donnent une pression moyenne, et celle-ci le couple. La courbe de la page, moyennée degré par degré, donne-t-elle la même chose ?",
+            "why": "Vérifie la courbe du couple avec une formule qui ne connaît que travail et cylindrée. À la main : 6,22 bar sur 1,998 litre, un tour sur deux."
+          },
+          "wheel": {
+            "title": "Le volant contient 617 J",
+            "setting": "Un disque de 10 kg et 30 cm de diamètre à 1000 tours par minute.",
+            "reads": "Combien d’énergie y a-t-il dans un disque plein qui tourne ?",
+            "why": "Vérifie la réserve du volant. À la main : un demi fois 0,1125 kg·m² fois 104,72² par seconde carrée."
+          }
+        }
+      },
+      "symbols": {
+        "engine_eta": "rendement : part de la chaleur devenue travail",
+        "engine_r": "compression : plus grand volume sur plus petit",
+        "engine_gamma": "indice adiabatique, 1,4 pour l’air",
+        "engine_T1": "température de l’air aspiré",
+        "engine_T4": "température à l’ouverture de la soupape",
+        "engine_q": "chaleur par kilogramme d’air",
+        "engine_cv": "capacité thermique de l’air à volume constant",
+        "engine_x": "chemin du piston depuis le haut",
+        "engine_R": "rayon de la manivelle, la demi-course",
+        "engine_l": "longueur de la bielle",
+        "engine_J": "moment d’inertie du volant",
+        "engine_w": "travail par kilogramme d’air",
+        "engine_M": "couple moyen",
+        "engine_pm": "pression moyenne : travail d’un cycle sur la cylindrée",
+        "engine_Vd": "cylindrée de tous les cylindres",
+        "engine_i": "poussées par tour et par cylindre : une demie",
+        "engine_E": "énergie du volant",
+        "engine_omega": "vitesse angulaire à 1000 tours par minute",
+        "engine_m": "masse du volant",
+        "engine_Rw": "son rayon, 0,15 m"
+      }
+    }
+  }
+}

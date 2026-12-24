@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "atomclock": {
+      "at": {
+        "count": "A pendulum clock counts the swings of a pendulum, and no pendulum is quite like the next. An atomic clock counts the swings of a microwave. After 9,192,631,770 of them a second is over; that is how the second is defined.",
+        "fountain": "But how does one know that the microwave swings correctly? One asks caesium atoms, because they are all alike. A cold cloud of them is tossed up through a box with the microwave in it and falls back through the same box. If the microwave matches the atoms' rhythm, they change to another state. That can be counted.",
+        "you": "Here you tune the microwave yourself, ask the atoms once or twice, and then let the clock regulate on its own."
+      },
+      "view_scene": "The fountain of atoms: the shaft with the cloud, the box and the counting beam; beside it the two hands and the share counted",
+      "view_fringes": "What share of the atoms changes when the microwave is up to 5 Hz off",
+      "view_both": "One flash: a flat line at the very top; two flashes: a comb of narrow fringes",
+      "view_error": "The clock's error over the number of tosses, without the first {{settling}}",
+      "scene": {
+        "box": "Microwave",
+        "count": "Counting beam",
+        "lead": "Lead: {{turns}} turns",
+        "changed": "Changed: {{share}} %",
+        "nothing": "Nothing counted yet"
+      },
+      "fringes": {
+        "axis": "Microwave off the atoms' rhythm, in Hz",
+        "caption": "The line is the theory, each dot a toss. Dashed: where the microwave stands now.",
+        "caption_clock": "The line is the theory. Dashed: where the clock is asking, left and right of a peak in turn. An arrow at the edge: it is asking outside the picture."
+      },
+      "error": {
+        "axis": "Number of tosses averaged",
+        "caption": "How far the mean is off the atoms' rhythm, as a share of it. Dashed: what chance alone leads one to expect."
+      },
+      "play": {
+        "title": "Ask the atoms",
+        "hint": "Tune the microwave and see how many atoms change. Compare one flash with two. Then let the clock regulate itself, once starting close to the rhythm and once more than 1 Hz off.",
+        "sweep": "Ask everywhere",
+        "leap": "+{{tosses}} tosses",
+        "caption_two": "The heights are to scale, time runs at half speed. Two colours, two states; between the flashes every atom is in both at once. On the right, the microwave's lead over the atoms since the first flash: the thick hand is the atoms, the thin one the microwave.",
+        "caption_one": "The heights are to scale, time runs at half speed. Two colours, two states. The only flash comes on the way up; after it there is no waiting.",
+        "flashes": "Microwave flashes",
+        "once": "one",
+        "twice": "two",
+        "hand": "Who regulates?",
+        "hand_you": "you",
+        "hand_clock": "the clock",
+        "atoms": "Atoms in the cloud",
+        "offset": "Microwave off by",
+        "offset_hint": "By how much it swings faster (plus) or slower (minus) than the atoms, at a good 9 billion swings a second.",
+        "offset_start": "Microwave off by, at the start",
+        "offset_start_hint": "The clock searches from here. If the start is clearly closer than one fringe width, it finds the middle.",
+        "height": "Toss above the box",
+        "height_hint": "Higher means a longer wait and narrower fringes. The mark, 36.5 cm, is a fountain in Braunschweig.",
+        "waiting": "Time between the flashes",
+        "width": "Width of the middle fringe",
+        "toss_error": "Chance after one toss",
+        "day_error": "Chance after a day",
+        "status": {
+          "none": "No cloud has been counted yet.",
+          "answer": "Microwave {{offset}} Hz off the atoms' rhythm: {{share}} % changed.",
+          "answer_one": "Microwave {{offset}} Hz off the atoms' rhythm: {{share}} % changed. With only one flash that hardly varies across the whole window.",
+          "settling": "The clock is still searching: {{tosses}} tosses. The first {{settling}} do not count towards the mean.",
+          "locked": "After {{tosses}} tosses the mean is {{error}} · 10⁻¹⁵ off the atoms' rhythm. Chance alone would leave about {{chance}} · 10⁻¹⁵.",
+          "neighbour": "The clock has settled on a wrong fringe, {{hz}} Hz off the atoms' rhythm. It would be wrong by {{micros}} µs a day, and does not notice."
+        },
+        "neighbour": "Distance to the next fringe"
+      },
+      "sweet": {
+        "trick": "The trick is the waiting. The first flash takes every atom half-way across, the second asks again. In between, atoms and microwave swing on separately for a good half second. If the microwave is only slightly wrong, its lead builds up in that time, and the second flash meets the atoms at the wrong moment.",
+        "caption": "The same window, asked in two ways: one flash makes almost all atoms change everywhere, two flashes draw a comb.",
+        "numbers": "With one flash of 10 ms, as we assume it, half as many still change at 40 Hz off. Two such flashes 0.55 s apart make the peak 88 times narrower, 0.91 Hz instead of 80 Hz. A single flash that lasted the whole time would still give a peak 1.6 times wider.",
+        "neighbour": "The comb has a catch: its peaks look much alike. If the clock starts more than one fringe width off, it regulates neatly onto the neighbouring peak, 1.8 Hz away for a toss of 36.5 cm. That would be 17 millionths of a second a day. The broad hump of the single flash helps to find the right peak; the two flashes then say exactly where it is."
+      },
+      "model": {
+        "intro": "A caesium atom has two states a tiny energy apart: its nucleus and its outermost electron are small magnets and stand differently to each other. A frequency belongs to that gap, the atoms' rhythm. For an undisturbed atom it is exactly 9,192,631,770 Hz, by the definition of the second. How a pendulum clock counts its swings is shown by the exhibit about the escapement.",
+        "toss": "How long the cloud is away from the box: as long going up as coming down. In the model all atoms fly equally high.",
+        "toss_numbers": "The fountain CSF2 at Germany's metrology institute (PTB) in Braunschweig tosses its atoms 36.5 cm above the box. That gives 0.546 s; the institute states 0.545 s. Four times as high would take only twice as long.",
+        "fringe": "The share of the atoms that have changed after two short flashes, and the width of the fringes at half their height. The microwave's lead is δ·T turns: after whole turns all atoms change, after half a turn none.",
+        "fringe_numbers": "At 0.546 s the formula makes the peak 0.92 Hz wide, which is what the institute states too. With flashes of 10 ms the page gets 0.91 Hz. The next peak is 1.8 Hz away. Against a good 9 billion hertz, the fringe is a ten-billionth wide.",
+        "chance": "A clock does not ask at the peak, where almost nothing changes, but on the flanks: once on the left, once on the right. If more atoms change on the left than on the right, the microwave swings too fast and is slowed down. There every atom changes with a chance of one half. Which ones do is up to chance, so the number scatters.",
+        "error": "What chance leaves open after n tosses, as a share of the rhythm. Four times as many atoms or four times as many tosses halve the error.",
+        "error_numbers": "With 10,000 atoms, 3.2·10⁻¹³ is left open after one toss, and 1.4·10⁻¹⁵ after a day with a toss every 1.6 s. With a single flash it would be 91 times as much. An error of 10⁻¹⁵ would have added up to a good seven minutes since the Big Bang, in 13.8 billion years.",
+        "real": "Chance is only one part. The second is defined by an undisturbed atom, and no laboratory has one: magnetic field, heat radiation and height shift the rhythm, and so do smaller influences. For all of them together the Swiss fountain FoCS-2 at the Federal Institute of Metrology (METAS) took off 68.72·10⁻¹⁵ in all in November 2020. That year it helped four times to calibrate International Atomic Time, on which world time is based, with an uncertainty of about 1.4·10⁻¹⁵. It does not toss clouds but a beam that never breaks off.",
+        "height": "According to Einstein, a clock that stands higher by H runs faster by this share.",
+        "height_numbers": "That is 1.09·10⁻¹⁶ for each metre. The Swiss list had 59.72·10⁻¹⁵ for the height; by the formula that fits 547 m above sea level. Clocks that ask with light instead of microwaves are finer still: in 2022 a group in Boulder, USA, reported seeing the difference within a single millimetre of a cloud of strontium.",
+        "history": "Isidor Rabi asked atoms with one flash, Norman Ramsey proposed two in 1949. Jerrold Zacharias tried a fountain of atoms in the 1950s, with a hot beam; the slow atoms that mattered were knocked away. Only clouds cooled with lasers made it possible. The first fountain for measuring time was built at the Paris Observatory."
+      },
+      "computed": {
+        "closed": "Formulas, no time steps: an atom with two states, and a microwave that is equally strong throughout a flash.",
+        "one": "The share after a single flash (Rabi). It is just strong enough that all atoms change when the rhythm is right.",
+        "two": "The share after two flashes, each half as strong (Ramsey), with the flashes' length taken into account. For very short flashes it becomes the cosine above.",
+        "flashes": "We assume that a flash lasts 10 ms, about the time the cloud takes to fly through the box. T is counted from the middle of one flash to the middle of the other.",
+        "clock": "The clock tosses with the microwave half a fringe width too low and too high in turn. The difference, divided by twice the steepness of the flank, tells it how far to retune the microwave. The first 20 tosses do not count towards the mean.",
+        "random": "How many atoms change is drawn by a random generator with a start value (Mulberry32): up to 1000 atoms each by itself, above that their number from the bell curve.",
+        "left_out": "Left out are the microwave's own flutter, the spreading of the cloud, errors in the counting, and everything that shifts the atoms' rhythm itself. Also, every toss here takes 1.6 s, as in Paris, however high it goes. A real clock is therefore more than this model."
+      },
+      "symbols": {
+        "T": "time between the two flashes",
+        "h": "toss above the box",
+        "g": "acceleration of free fall",
+        "P": "share of the atoms that have changed",
+        "delta": "how far the microwave is off the atoms' rhythm",
+        "width": "width of the middle fringe at half its height",
+        "sigma": "error by chance, as a share of the rhythm",
+        "nu0": "the atoms' rhythm, 9,192,631,770 Hz",
+        "N": "atoms in the cloud",
+        "n": "number of tosses",
+        "shift": "by how much the rhythm appears higher",
+        "H": "difference in height",
+        "c": "speed of light",
+        "P1": "share after one flash",
+        "P2": "share after two flashes",
+        "b": "strength of the flash",
+        "b_half": "strength of the flashes, π/(2τ), half that of the single one",
+        "Omega": "rate at which the microwave turns the atom to and fro",
+        "tau": "length of a flash, 0.010 s",
+        "F": "time without microwave, T − τ"
+      }
+    },
+    "checks": {
+      "cases": {
+        "atomclock": {
+          "toss": {
+            "title": "Half a second in the air",
+            "setting": "Two flashes, a toss of 36.5 cm above the box.",
+            "reads": "The box is 63.5 cm above the start, the highest point at 1.00 m. From flash to flash 0.545 s pass.",
+            "why": "Checks the time everything depends on. By hand: 2·√(2·0.365/9.81) = 0.546 s. 0.5% is allowed because the heights are rounded."
+          },
+          "width": {
+            "title": "The fringe in Braunschweig: 0.92 Hz",
+            "setting": "Two flashes, a toss of 36.5 cm.",
+            "reads": "The middle fringe is 0.92 Hz wide at half its height.",
+            "why": "Checks how sharply two flashes ask. By hand: 1/(2·0.545) = 0.917 Hz. 2% is allowed because the length of the flashes, 10 ms, is assumed."
+          },
+          "one": {
+            "title": "One flash, 5 Hz off",
+            "setting": "One flash of 10 ms, the microwave 5 Hz off the rhythm.",
+            "reads": "With 2·5·0.010 = 0.1, sin²(π/2·√1.01)/1.01 = 99.0% of the atoms change.",
+            "why": "Checks Rabi's formula for one flash: it hardly notices 5 Hz."
+          },
+          "two": {
+            "title": "Two flashes, 0.5 Hz off",
+            "setting": "Two flashes, a toss of 36.5 cm, the microwave 0.5 Hz off the rhythm.",
+            "reads": "cos²(π·0.5·0.545) = 43.0% of the atoms change.",
+            "why": "Checks Ramsey's fringes: a tenth of the deviation above, and more than half are missing. 2% is allowed: the formula holds for infinitely short flashes, the page takes 10 ms."
+          },
+          "chance": {
+            "title": "Chance in Paris: 1.6·10⁻¹⁴",
+            "setting": "Two flashes, 5,000,000 atoms, a toss every 1.6 s.",
+            "reads": "Converted to one second of measuring, 1.6·10⁻¹⁴ is left open.",
+            "why": "Checks chance against a clock that was measured. By hand: (1/π)·0.917/9,192,631,770·√(1.6/5,000,000) = 1.8·10⁻¹⁴. 20% is allowed: the toss in Paris is not stated; the one in Braunschweig was used."
+          },
+          "height": {
+            "title": "A millimetre higher",
+            "setting": "One clock a millimetre above the other; nothing changes at the fountain.",
+            "reads": "The upper one runs faster by 1.09·10⁻¹⁹.",
+            "why": "Checks the formula for the height. By hand: 9.807·0.001/(299,792,458)² = 1.09·10⁻¹⁹."
+          }
+        }
+      },
+      "symbols": {
+        "atomclock_T": "time between the two flashes",
+        "atomclock_h": "toss above the box",
+        "atomclock_g": "acceleration of free fall",
+        "atomclock_width": "width of the middle fringe at half its height",
+        "atomclock_P": "share of the atoms that have changed",
+        "atomclock_delta": "how far the microwave is off the atoms' rhythm",
+        "atomclock_tau": "length of a flash, 0.010 s",
+        "atomclock_sigma": "error by chance, as a share of the rhythm",
+        "atomclock_nu0": "the atoms' rhythm, 9,192,631,770 Hz",
+        "atomclock_N": "atoms in the cloud",
+        "atomclock_shift": "by how much the rhythm appears higher",
+        "atomclock_H": "difference in height",
+        "atomclock_c": "speed of light",
+        "atomclock_Tc": "time from toss to toss",
+        "atomclock_t": "measuring time"
+      }
+    }
+  }
+}

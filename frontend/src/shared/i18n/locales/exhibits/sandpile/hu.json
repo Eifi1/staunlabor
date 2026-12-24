@@ -1,0 +1,205 @@
+{
+  "experiments": {
+    "sandpile": {
+      "at": {
+        "heap": "Homok pereg egy kupacra. A kupac magasabb és szélesebb lesz, de nem meredekebb: ahol az oldala túl meredek, valamennyi lecsúszik, egyszer kevés, egyszer sok.",
+        "play": "Itt Ön önti a homokot. Legyen a kupac kicsi és nagy, száraz és nedves, és hasonlítsa össze a meredekségét. A második kép egy egyszerű, cellákból álló modell. Ott egyik szem hullik a másik után, és mindegyik elindít egy csúszást, vagy egyet sem."
+      },
+      "view_heap": "Homokkupac metszetben, a lábánál a szöggel",
+      "view_slope": "A kupac legnagyobb meredeksége a magassága szerint, szárazon és a beállítás szerint",
+      "view_trick": "Egy kis és egy nagy tömb ugyanazon a lejtőn, mindegyiken a lefelé húzó erő és a súrlódás",
+      "view_grid": "Cellákból álló rács felülről, mindegyikben nulla–három szem",
+      "view_level": "Átlagosan hány szem van egy cellában, miközben hullanak",
+      "view_sizes": "Milyen gyakoriak az egyes méretű csúszások, logaritmikus tengelyeken",
+      "scene": {
+        "high": "Magasság: {{height}}",
+        "in_cell": "szemek a cellában",
+        "last_slide": "utolsó csúszás"
+      },
+      "chart": {
+        "axis_slope": "meredekség",
+        "axis_height": "a kupac magassága",
+        "dry": "szárazon",
+        "caption_slope": "A legnagyobb meredekség, amelynél a kupac még megáll, a magassága szerint. Folytonos vonal: az Ön homokja; szaggatott: ugyanaz a homok szárazon. A 90° azt jelenti, hogy falként áll.",
+        "axis_level": "szem cellánként",
+        "axis_grains": "lehullott szemek",
+        "endless": "végtelen rács",
+        "caption_level": "Mennyire van tele a rács, szemről szemre. Árnyékolva: innentől számoljuk a csúszásokat.",
+        "axis_share": "a csúszások aránya",
+        "axis_size": "méret: hányszor billen cella",
+        "not_yet": "Még egy csúszást sem számoltunk.",
+        "caption_sizes": "Milyen gyakoriak az egyes méretű csúszások; mindkét tengely logaritmikus. A számolás akkor kezdődik, amikor a rács megtelt. Az egyenes 1000 csúszás után jelenik meg; a cellák negyedéig követi a pontokat."
+      },
+      "trick": {
+        "pull": "lefelé húzó erő",
+        "grip": "legnagyobb súrlódás",
+        "caption": "Két homoktömb egy 34°-os lejtőn, a nagy négyszer olyan nehéz. Mindkettőn egyforma hosszú a húzás és a legnagyobb súrlódás: mindkettő éppen megáll."
+      },
+      "play": {
+        "title": "Önteni, amíg meg nem csúszik",
+        "hint_heap": "Hagyja peregni a homokot, vagy állítsa be maga a magasságot. Aztán nedvesítse meg.",
+        "hint_grid": "Töltse fel a rácsot, aztán adjon hozzá egyenként szemeket.",
+        "view": "Amit lát",
+        "view_heap": "Kupac",
+        "view_grid": "Rács",
+        "wet_it": "Nedvesítés",
+        "dry_it": "Szárítás",
+        "one": "+1 szem",
+        "thousand": "+1000 szem",
+        "fill": "Feltöltés",
+        "height": "A kupac magassága",
+        "grip": "A víz tartása",
+        "grip_hint": "Milyen erősen tartja össze a víz a szemeket, függetlenül attól, mennyire nyomja őket a fölöttük lévő homok. A 0 száraz; a jel: 600 Pa, egy nedves homokban mérve.",
+        "repose": "Rézsűszög, szárazon",
+        "repose_hint": "Ilyen meredeken áll meg az anyag szárazon. A jel: 34°, száraz homok. A búza 27°-nál, a zúzott kő 45°-nál áll meg.",
+        "caption_heap": "A kupac metszetben. Szaggatva: ugyanaz a homok fele és negyede ekkora magasságban, 2 cm-től. A lépték a magassággal változik; a jobb alsó sáv mutatja, hogyan. Az öntés egyre gyorsabb.",
+        "caption_grid": "A rács felülről: minél erősebb a szín, annál több a szem. Más színűek azok a cellák, amelyek az utolsó szemnél átbillentek.",
+        "slope": "Meredekség",
+        "friction": "Súrlódási együttható, µ",
+        "width": "Szélesség a lábánál",
+        "width_note": "falnál tetszőleges",
+        "sand": "Homokmennyiség",
+        "upright": "Falként áll eddig",
+        "side": "Cellák",
+        "since_full": "Számolva, mióta a rács megtelt",
+        "level": "Szem cellánként",
+        "level_note": "végtelen rács: {{endless}}",
+        "mean": "Billenés szemenként",
+        "mean_note": "számítva: {{mean}}",
+        "largest": "Legnagyobb csúszás",
+        "none": "Szemek csúszás nélkül",
+        "tau": "Az egyenes esése, τ",
+        "tau_note": "végtelen rács: {{endless}}",
+        "status": {
+          "growing_dry": "A kupac nő. Az oldala közben {{slope}}° marad.",
+          "growing_wet": "A kupac nő, és az oldala közben laposodik.",
+          "growing_wall": "A víz még falként tartja a homokot.",
+          "dry": "Száraz: magassága {{height}}, szélessége {{width}}, meredeksége {{slope}}°. Kétszer ilyen magasan sem lenne meredekebb.",
+          "wet": "Nedves: magassága {{height}}, meredeksége {{slope}}°; szárazon {{dry}}° lenne. Minél magasabb, annál laposabb.",
+          "hardly": "Nedves, de ekkora magasságnál ({{height}}) ez már alig segít: {{slope}}°, mint szárazon.",
+          "wall": "Nedves: ez a homok a modellben {{upright}} magasságig falként áll. Az Öné most {{height}} magas.",
+          "raining": "Hullanak a szemek, mindegyik egy véletlen cellára.",
+          "empty": "A rács üres. Hullasson rá szemeket.",
+          "still": "Az utolsó szem semmit sem indított el.",
+          "slide": "Az utolsó csúszás: billenések: {{size}}, érintett cellák: {{cells}}, körök: {{sweeps}}, a peremen túlra: {{lost}}.",
+          "example": "Dhar példája: 4 × 4 cella, egy szem a második sor harmadik oszlopába.",
+          "fallen": "Lehullott szemek: {{grains}}, cellánként átlagosan {{level}}.",
+          "full": "Megtelt: átlagosan annyi hull ki a peremen, amennyi érkezik."
+        }
+      },
+      "model": {
+        "intro": "A lejtőn a homok súlya két dolgot tesz: húzza lefelé, és rá is szorítja az alatta lévőre. A súrlódás csak azért tartja, mert rá van szorítva. Mindkettő egyformán nő a súllyal. Ezért nem az számít, mennyi homok van ott, hanem csak az, milyen meredeken.",
+        "friction": "Balra a lefelé húzó erő, jobbra a legnagyobb súrlódás. Az m tömeg mindkét oldalon ott van, és kiesik. A réteg a φ szögig áll meg, ez a rézsűszög; a tangense a µ súrlódási együttható.",
+        "friction_numbers": "Egy táblázat száraz homokra 34°-ot ad, tehát µ = 0,67. A búza laposabban áll meg, 27°-nál, a zúzott kő meredekebben, 45°-nál. A szemeken múlik, nem a mennyiségükön.",
+        "cone": "Annak a kupacnak a szélessége és homokja, amely körös-körül olyan meredek, amilyen a modellben lehet: egy kúp.",
+        "cone_numbers": "Fél méter magas száraz homok a lábánál 1,48 m széles, egy méter magas 2,97 m. A meredekség ugyanaz, de nyolcszor annyi homok kell hozzá.",
+        "wet_intro": "Egy kevés víz a szemek között úgy tartja össze őket, mintha apró hidak lennének. Ez a tartás nem nő a súllyal. Kis kupacban sokat számít, nagyban keveset.",
+        "wet": "A nedves homok legnagyobb meredeksége Halsey és Levine (1998) szerint. A súrlódáshoz jön κ, a víz c tartása a kupac nyomásához képest. A mélységet, ahol a homok enged, ez az oldal választotta: h·cos θ, a láb közepétől merőlegesen az oldalra.",
+        "wall": "E magasság alatt az egyenletnek nincs megoldása, és a homok a modellben falként áll. Ugyanez a magasság adódik egy szabad oszlop lábánál a nyomásból.",
+        "wet_numbers": "Egy kísérletben a tartás nedves homokban nagyjából 600 Pa-ig jutott. Ezzel az értékkel és 34°-kal a homok itt 14 cm-ig falként áll. 20 cm magasan még 48°, fél méternél 39°, egy méternél 36°, tíz méternél 34,2°, majdnem mint szárazon. A homokvárhoz ledöngölik a homokot; ezzel ez a modell nem számol.",
+        "grid_intro": "És miért csúszik egyszer kevés, egyszer sok? Per Bak, Chao Tang és Kurt Wiesenfeld 1987-ben olyan modellt javasolt erre, amely csak számol. A szemek egyenként hullanak egy rács véletlen celláira.",
+        "rule": "Az egyetlen szabály: ha egy i cellában négy szem van, átbillen, és mind a négy j szomszédjának ad egyet. Ettől azok is átbillenhetnek, és így tovább, amíg minden meg nem nyugszik. A peremen a szemek kihullanak. A sorrend mindegy: a végén minden ugyanúgy áll.",
+        "grid_numbers": "Egy 30 × 30 cellás rács addig telik, amíg egy cellában átlagosan 2,08 szem lesz. Tartósan nem lesz telebb, ahogy a kupac sem lesz meredekebb. Onnantól a szemek több mint fele semmit sem indít el, átlagosan mégis 35,9 billenés jut egy szemre, és egyes csúszások 1800 fölé jutnak. Jellemző méret nincs: az 1, a 2–3, a 4–7 és így tovább 127-ig terjedő billenésű csúszások nagyjából egyformán gyakoriak.",
+        "real": "A valódi homok nem tartja magát ehhez. Deepak Dhar gondos kísérletekről számol be, amelyekben ez az eloszlás nem jelent meg. Ott a kupac csak akkor kezd csúszni, amikor néhány fokkal meredekebb annál, ahogy utána megáll; ekkor egy nagy csúszás indul, és ez majdnem szabályosan ismétlődik. A hosszú szemű rizsből rakott kupacokban viszont mindenféle méretű csúszás előfordult, jellemző méret nélkül. A cellák nem is egy valódi kupac magasságai.",
+        "others": "A hónál egy gyenge réteg is van, amely eltörik:"
+      },
+      "computed": {
+        "system": "Itt nem fut differenciálegyenlet. A nedves kupac meredeksége egy tan θ-ra felírt másodfokú egyenlet kisebb megoldása. A rácsot az Ön böngészője számolja egész számokkal. A cellákat egy rögzített kezdőértékű véletlengenerátor húzza, így minden újrakezdés után ugyanaz a sorozat hullik.",
+        "mean": "Hogy átlagosan hány billenés jut egy szemre, próba nélkül is tudható (Dhar): a megtelt rácsban minden cella átlagosan annyi szemet ad le, amennyit kap. Ebből az egyenletrendszerből 10, 30 és 60 cellás oldalra 5,0, 35,9 és 135 adódik.",
+        "fit": "Az egyenes a csúszások képén. Logaritmikus tengelyeken a hatványtörvény egyenes, és τ mondja meg, milyen gyorsan esik.",
+        "fit_numbers": "30 × 30 cellán 20 000 megszámolt szem után nagyjából 1 adódik. Lübeck és Usadel 1997-ben nagyobb rácsokról következtetett egy végtelenre, és 1,293-at kapott. Egy ilyen kis rács csak durva számot ad.",
+        "sources": "Bak, Tang és Wiesenfeld cikkét és a homokkal meg rizzsel végzett kísérleteket itt nem olvastuk végig: a modell és a kísérletek leírása Dhar 1999-es előadásaiból való. A víz tartását Richefeu, El Youssoufi és Radjaï mérte meg (2006).",
+        "left_out": "Kimaradt: a szemek alakja és mérete; a különbség aközött a szög között, amelynél a kupac csúszni kezd, és aközött, amelynél megáll; a döngölés; az elfolyó vagy elpárolgó víz és a túl sok víz. A sűrűség, 1600 kg/m³, ennek az oldalnak a kerek feltevése."
+      },
+      "sweet": {
+        "trick": "A húzás és a súrlódás egyaránt a súllyal nő. A négyszer olyan nehéz homokot négyszer akkora erő húzza lefelé, és négyszer akkora tartja. Hogy megcsúszik-e, azt egyedül a szög dönti el, és a legnagyobb, amelynél még megáll, ugyanabból a száraz homokból bármekkora mennyiségre ugyanaz. Ami ezen túl van, lecsúszik: a kupac szélesebb lesz, nem meredekebb.",
+        "grid": "A rács hasonlóan tesz. Senki sem állítja be, mennyire legyen tele; ami sok, celláról cellára utat talál a peremen túlra. Így mindig a határon marad, és egyetlen szem megmozdíthat semmit vagy nagyon sokat."
+      },
+      "symbols": {
+        "m": "a réteg tömege",
+        "g": "nehézségi gyorsulás",
+        "theta": "az oldal meredeksége",
+        "mu": "súrlódási együttható",
+        "phi": "a száraz homok rézsűszöge",
+        "w": "szélesség a lábánál",
+        "h": "a kupac magassága",
+        "V": "homokmennyiség",
+        "kappa": "a víz tartása a kupac nyomásához képest",
+        "c": "a víz tartása (kohézió)",
+        "rho": "a homok sűrűsége, 1600",
+        "hw": "magasság, ameddig falként áll",
+        "zi": "szemek az átbillenő cellában",
+        "zj": "szemek mind a négy szomszédjában",
+        "smean": "billenés szemenként, átlagosan",
+        "N": "cellák egy oldalon",
+        "Delta": "a szabály mátrixa: 4 magának a cellának, −1 minden szomszédnak",
+        "ij": "két cella: ahová a szem hullik, és amelyik billen",
+        "s": "egy csúszás mérete: hányszor billen cella",
+        "p": "az s méretű csúszások aránya",
+        "a": "arány az 1-es méretnél",
+        "tau": "milyen gyorsan esik az egyenes"
+      }
+    },
+    "checks": {
+      "cases": {
+        "sandpile": {
+          "funnel": {
+            "title": "Egy méter homok 2,97 m széles",
+            "setting": "Száraz homok, 34°, 1 m magas.",
+            "reads": "Wikipédia, rézsűszög: ha a kúp magasságát elosztjuk az alapja szélességének felével, az eredmény arkusz tangense a szög. Száraz homokra az ottani táblázat 34°-ot ad.",
+            "why": "A kúp szélességét ellenőrzi. Kézzel: 2 m osztva tan 34°-kal, azaz 2 osztva 0,6745-tel, 2,965 m. Kerekítési hibáktól eltekintve pontos."
+          },
+          "wet": {
+            "title": "Nedvesen, fél méter: 37,6°",
+            "setting": "Nedves homok, 33° és 600 Pa, 0,5 m magas.",
+            "reads": "Halsey és Levine, 1998: egy D mélységű kupacban a nyirkos homok legkésőbb ebben a mélységben enged; a határszög D növekedésével csökken. Richefeu és mások, 2006: az ő nedves homokjukban 33° és legfeljebb nagyjából 600 Pa volt.",
+            "why": "A másodfokú egyenlet megoldását ellenőrzi: itt a forrás egyenletét ismételt felezéssel oldjuk meg. Kerekítési hibáktól eltekintve ugyanaz.",
+            "step": "A forrás nyitva hagyja a D mélységet. Ez az oldal h·cos θ értéket vesz, az utat a láb közepétől merőlegesen az oldalra."
+          },
+          "upright": {
+            "title": "14,1 cm-ig falként áll",
+            "setting": "Nedves homok, 33° és 600 Pa, 0,14 m magas.",
+            "reads": "Wikipédia, Mohr–Coulomb-feltétel: a homok akkor enged, amikor a főfeszültségek különbségének fele egyenlő az összegük felének sin φ-szeresével plusz c·cos φ-vel. Richefeu és mások, 2006: 33° és legfeljebb nagyjából 600 Pa.",
+            "why": "Azt a magasságot, amely alatt az oldal egyenletének nincs megoldása, egy szabad oszlop lábánál lévő nyomással veti össze: mindkettő 14,1 cm. Kerekítési hibáktól eltekintve pontos.",
+            "step": "Egy szabad oszlopot oldalról semmi sem nyom, így a kisebb főfeszültség nulla; a nagyobb a lábnál a fölötte lévő súly, ρ·g·h."
+          },
+          "example": {
+            "title": "Egy szem, négy billenés",
+            "setting": "Dhar 4 × 4 cellás rácsa, és az ő szeme a második sor harmadik oszlopában.",
+            "reads": "Dhar, 1999: a szem instabillá teszi a cellát, az átbillen, és így tovább, amíg minden cella stabil nem lesz. Négy billenés történik.",
+            "why": "A rács szabályát lépésről lépésre ellenőrzi. Dhar 1-től 4-ig számolja a szemeket egy cellában, az oldal 0-tól 3-ig. Pontos."
+          },
+          "level": {
+            "title": "Tele: 2,08 szem cellánként",
+            "setting": "30 × 30 cella, 12 700 szem.",
+            "reads": "Levine és Peres, 2011: egy végtelen négyzetrácson egy cellában átlagosan 17/8 szem van.",
+            "why": "Azt ellenőrzi, mennyire marad tele a rács. 17/8 az 2,125; az oldal 2,08-at számol, 2 %-kal kevesebbet, mert a peremen szemek vesznek el. 3 % megengedett."
+          },
+          "mean": {
+            "title": "35,9 billenés szemenként",
+            "setting": "30 × 30 cella; az érték „számítva” jelzéssel a „Billenés szemenként” alatt áll.",
+            "reads": "Dhar, 1999: mivel a szemek átlagos száma minden cellában változatlan, ki kell egyenlítődnie annak, ami a szomszédoktól jön, és annak, amit a cella lead.",
+            "why": "Az oldal összegét ezzel az egyensúllyal veti össze, mind a 900 cellára megoldva: 35,94. Kerekítési hibáktól eltekintve pontos."
+          }
+        }
+      },
+      "symbols": {
+        "sandpile_w": "szélesség a lábánál",
+        "sandpile_h": "a kupac magassága",
+        "sandpile_phi": "a száraz homok rézsűszöge",
+        "sandpile_theta": "a nedves kupac legnagyobb meredeksége",
+        "sandpile_mu": "súrlódási együttható, tan φ",
+        "sandpile_c": "a víz tartása (kohézió)",
+        "sandpile_rho": "a homok sűrűsége",
+        "sandpile_g": "nehézségi gyorsulás",
+        "sandpile_sigma": "nyomás az oszlop lábánál",
+        "sandpile_hw": "a fal magassága",
+        "sandpile_s": "billenések",
+        "sandpile_level": "szem cellánként, átlagosan",
+        "sandpile_gi": "billenések átlagos száma az i cellában egy szemre",
+        "sandpile_smean": "billenés szemenként, átlagosan",
+        "sandpile_N": "cellák egy oldalon"
+      }
+    }
+  }
+}

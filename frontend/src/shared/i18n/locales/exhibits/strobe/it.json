@@ -1,0 +1,151 @@
+{
+  "experiments": {
+    "strobe": {
+      "at": {
+        "wheel": "Una ruota a raggi gira al buio, illuminata solo da una lampada che emette brevi lampi. Con una manopola si regola quanto spesso lampeggia.",
+        "still": "A certe frequenze dei lampi la ruota sta ferma, ad altre arretra o avanza lentamente – eppure gira tutto il tempo in avanti, alla stessa velocità.",
+        "film": "Lo stesso si vede nei film, quando le ruote di una diligenza sembrano girare all’indietro: anche una cinepresa riprende solo singole immagini."
+      },
+      "view": "La ruota al buio, com’era all’ultimo lampo",
+      "play": {
+        "title": "La ruota sotto la lampada a lampi",
+        "hint": "Cambi la frequenza dei lampi e osservi in che verso sembra girare la ruota. Gira tutto il tempo in avanti, in senso orario.",
+        "flash": "Frequenza dei lampi",
+        "flash_hint": "Quante volte al secondo lampeggia la lampada. I trattini sotto la scala mostrano dove i raggi stanno fermi.",
+        "mark": "Segnare un raggio",
+        "mark_hint": "Colora un raggio. Così la ruota torna uguale solo dopo un giro intero.",
+        "caption": "La ruota al buio, com’era all’ultimo lampo. L’immagine resta fino al lampo successivo: il disegno non lampeggia.",
+        "view_label": "{{flash}} lampi/s · {{rpm}} giri/min",
+        "still_at": "I raggi stanno fermi a",
+        "mark_still_at": "Il raggio segnato sta fermo a"
+      },
+      "status": {
+        "spokes_still": "I raggi stanno fermi.",
+        "spokes_forwards": "I raggi sembrano girare in avanti, a {{rpm}} giri al minuto.",
+        "spokes_backwards": "I raggi sembrano girare all’indietro, a {{rpm}} giri al minuto.",
+        "spokes_undecided": "Mezzo raggio per lampo: in avanti o all’indietro – l’occhio non sa decidere.",
+        "mark_still": "Il raggio segnato sta fermo.",
+        "mark_forwards": "Il raggio segnato sembra girare in avanti, a {{rpm}} giri al minuto.",
+        "mark_backwards": "Il raggio segnato sembra girare all’indietro, a {{rpm}} giri al minuto.",
+        "mark_undecided": "Il raggio segnato avanza di mezzo giro per lampo: il suo verso resta indeciso."
+      },
+      "figures": {
+        "step": "Rotazione da lampo a lampo",
+        "seen_step": "Passo apparente per lampo",
+        "seen": "Velocità apparente",
+        "seen_turn": "Un giro apparente in",
+        "mark": "Raggio segnato, apparente"
+      },
+      "units": {
+        "rpm": "giri/min"
+      },
+      "change": {
+        "title": "Cambiare la ruota",
+        "hint": "Faccia girare la ruota più veloce o più lenta e le dia più o meno raggi.",
+        "rpm": "Velocità della ruota",
+        "rpm_hint": "Giri al minuto, in avanti, in senso orario.",
+        "spokes": "Raggi",
+        "spokes_hint": "Quanti raggi uguali ha la ruota."
+      },
+      "model": {
+        "intro": "Al buio l’occhio vede la ruota solo nell’istante di un lampo. Nel frattempo essa continua a girare in modo uniforme, senza essere vista.",
+        "step": "Da un lampo al successivo la ruota gira di questo angolo: la parte di giro che cade nel tempo tra due lampi.",
+        "seen": "I k raggi sono uguali, quindi la ruota torna uguale dopo un k-esimo di giro. L’occhio prende ogni raggio per il più vicino del lampo precedente: vede solo il passo che resta togliendo i raggi interi, tra mezzo raggio indietro e mezzo avanti. Se f′ è negativa, la ruota sembra girare all’indietro.",
+        "still": "La ruota sta ferma quando tra due lampi avanza esattamente di uno, due, tre … raggi, cioè quando k·f = n·f_s.",
+        "mark": "Un raggio segnato c’è una volta sola: la sua immagine si ripete solo dopo un giro intero, e vale la stessa formula con k = 1."
+      },
+      "symbols": {
+        "dphi": "Rotazione della ruota da lampo a lampo",
+        "f": "Velocità della ruota, giri al secondo",
+        "fs": "Frequenza dei lampi, lampi al secondo",
+        "fseen": "Velocità apparente dei raggi; negativa: all’indietro",
+        "k": "Numero di raggi uguali",
+        "n": "l’intero più vicino a k·f/f_s: raggi interi per lampo",
+        "kf": "Raggi che passano per un punto ogni secondo",
+        "fmark": "Velocità apparente del raggio segnato",
+        "m": "l’intero più vicino a f/f_s: giri interi per lampo"
+      },
+      "sweet": {
+        "behind": "Il trucco: a 30,5 lampi al secondo la ruota gira di 59,0° da lampo a lampo – quasi un raggio, perché i raggi distano 60° l’uno dall’altro. Al lampo successivo ogni raggio sta 0,98° dietro il punto dov’era il suo vicino. Poiché sono tutti uguali, l’occhio vede lo stesso raggio un po’ arretrato: la ruota arretra a 5 giri al minuto, un giro in 12 s, benché giri in avanti 300 volte al minuto.",
+        "still": "A 30 lampi al secondo la ruota avanza esattamente di un raggio e sta ferma, così anche a 15, 10 e 7,5 Hz, dove avanza di due, tre e quattro raggi. Il raggio segnato la tradisce: a 30 Hz salta di un raggio a ogni lampo e gira ai veri 300 giri al minuto. Sta fermo solo a 5 Hz, un lampo per giro.",
+        "fast": "Sopra i 60 lampi al secondo, il doppio dei raggi che passano per un punto ogni secondo (30), al lampo successivo ogni raggio è avanzato di meno di mezzo raggio: l’occhio vede la vera rotazione, 300 giri al minuto. A 60 Hz esatti è mezzo raggio – in avanti o all’indietro, l’occhio non sa decidere. Appena sotto, a 59,9 Hz, la ruota sembra girare veloce all’indietro.",
+        "strip": "La ruota a cinque lampi di fila, con un raggio segnato a colori",
+        "flash": "Lampo {{n}}",
+        "strip_caption": "Cinque lampi di fila, con le sue impostazioni. Il raggio colorato mostra quanto gira davvero la ruota: {{step}}° per lampo. Gli altri sembrano aver girato di {{seen}}°.",
+        "strip_undecided": "Cinque lampi di fila, con le sue impostazioni. Il raggio colorato mostra quanto gira davvero la ruota: {{step}}° per lampo. È mezzo raggio: gli altri potrebbero essere avanzati come arretrati."
+      },
+      "chart": {
+        "hint": "La velocità apparente della sua ruota in funzione della frequenza dei lampi: a tratto continuo i raggi, tratteggiato il raggio segnato. Dove una curva attraversa lo zero l’immagine sta ferma; la linea verticale è la sua frequenza dei lampi.",
+        "spokes": "Raggi",
+        "mark": "Raggio segnato",
+        "seen": "Velocità apparente",
+        "flash": "Frequenza dei lampi",
+        "now": "ora"
+      },
+      "computed": {
+        "system": "Qui non c’è nessuna equazione differenziale da risolvere: la ruota gira in modo uniforme e la rotazione apparente è una formula chiusa. È l’aliasing dell’elaborazione dei segnali: i lampi campionano la rotazione, e ciò che accade tra due campioni resta invisibile.",
+        "drawing": "Il disegno fa girare la ruota in modo uniforme nel suo browser e la mostra solo dove stava a un lampo. Non lampeggia: l’immagine resta finché il lampo successivo non la sposta, così lo schermo non sfarfalla. Se la lampada lampeggia più spesso di quanto lo schermo possa mostrare immagini nuove, lo schermo mostra ogni volta l’ultimo lampo.",
+        "check": "I test della pagina cercano direttamente il raggio più vicino, raggio per raggio, per ruote da 1 a 12 raggi a molte velocità e frequenze dei lampi, e lo confrontano con la formula; verificano che la rotazione apparente dell’immagine differisca da quella vera di frequenze dei lampi intere. Il calcolo avviene nel suo browser, con le stesse formule del motore di calcolo del sito.",
+        "left_out": "Tralasciato: l’occhio oltre il raggio più vicino. Con esattamente mezzo raggio per lampo non c’è un raggio più vicino, e il verso resta indeciso. Se un’immagine torna solo dopo due o più lampi e la lampada lampeggia in fretta, l’occhio vede le immagini sovrapposte – il doppio dei raggi, fermi – invece del moto che dà la formula. Inoltre: che un lampo vero dura alcuni microsecondi e la ruota vi si sfoca un poco; una ruota che accelera o rallenta."
+      }
+    },
+    "checks": {
+      "cases": {
+        "strobe": {
+          "still": {
+            "title": "Un lampo per giro: ferma",
+            "setting": "Una ruota con un solo raggio, 60 giri al secondo (3600 giri/min), 60 lampi al secondo.",
+            "reads": "Un oggetto che gira 60 volte al secondo, illuminato da 60 lampi al secondo, a ogni lampo si trova nello stesso punto della sua rotazione e sembra fermo.",
+            "why": "Verifica che la pagina non veda i giri interi tra due lampi: 0 invece di 60 giri al secondo."
+          },
+          "backwards": {
+            "title": "61 lampi: all’indietro una volta al secondo",
+            "setting": "Come sopra, ma 61 lampi al secondo.",
+            "reads": "A 61 lampi al secondo l’oggetto viene illuminato ogni volta un po’ prima nella sua rotazione; solo dopo 61 lampi lo si rivede nello stesso punto. Sembra girare all’indietro una volta al secondo.",
+            "why": "Verifica verso e velocità della rotazione apparente: −1 giro al secondo, all’indietro, benché giri in avanti."
+          },
+          "twelve_spokes": {
+            "title": "Dodici raggi al cinema",
+            "setting": "Una ruota con dodici raggi uguali, due giri al secondo (120 giri/min), 24 lampi al secondo come i fotogrammi di un film.",
+            "reads": "Una ruota a 12 raggi gira due volte al secondo ed è ripresa a 24 fotogrammi al secondo: i raggi stanno nello stesso punto in ogni fotogramma, e la ruota sembra ferma.",
+            "why": "Verifica che la pagina non distingua raggi uguali: la ruota gira solo di un dodicesimo di giro per lampo, ma lì sta allora il raggio successivo."
+          },
+          "four_spokes": {
+            "title": "Quattro raggi: dalle 9 alle 11:30",
+            "setting": "Una ruota a quattro raggi, 300 giri/min, 24 lampi al secondo: 75° da lampo a lampo.",
+            "reads": "Se al primo lampo un raggio è sulle 12 e al secondo il raggio delle 9 è passato alle 11:30, la ruota sembra girare all’indietro. L’occhio collega raggi che si somigliano e sono vicini.",
+            "why": "Verifica quale raggio l’occhio prende per lo stesso: il più vicino, 15° prima delle 12, non quello vero, 75° più avanti. Il passo apparente è −15° per lampo.",
+            "step": "La prima fonte dà il percorso del raggio sul quadrante, dalle 9 alle 11:30: due ore e mezza, 2,5 · 30° = 75°. La seconda dice che l’occhio prende il raggio uguale più vicino. I raggi distano 90°, quindi il più vicino sta a 75° − 90° = −15°."
+          },
+          "marked": {
+            "title": "Il raggio segnato",
+            "setting": "La ruota a dodici raggi del film, uno dei quali segnato.",
+            "reads": "Ogni raggio che in un fotogramma sta in un punto è un altro nel fotogramma successivo; solo perché i raggi si somigliano non lo si nota.",
+            "why": "Verifica che la pagina conti il raggio segnato come lo stesso solo dopo un giro intero, non dopo un dodicesimo: mentre i raggi stanno fermi, esso gira ai veri 2 giri al secondo.",
+            "step": "La seconda fonte dice che nel fotogramma successivo un altro raggio sta nello stesso punto: il successivo, un dodicesimo di giro più avanti. Il raggio segnato avanza quindi di un dodicesimo per fotogramma; a 24 fotogrammi al secondo, 24/12 = 2 giri al secondo."
+          },
+          "alias": {
+            "title": "L’alias della rotazione",
+            "setting": "La ruota come inizia la pagina: sei raggi, 300 giri/min, 30,5 lampi al secondo.",
+            "reads": "Un’oscillazione complessa, come una rotazione, campionata ha le frequenze alias f + N·f_s; un’inversione del verso è una frequenza negativa. L’occhio prende il raggio più vicino, cioè l’alias più vicino allo zero.",
+            "why": "Verifica la formula della pagina al suo inizio: di tutte le frequenze alias 30 + N·30,5 Hz, −0,5 Hz è la più vicina allo zero; divisa per i sei raggi: −0,0833 giri al secondo, 5 al minuto all’indietro. Qui l’alias si trova per tentativi, la pagina arrotonda.",
+            "step": "La prima fonte dà le frequenze alias di un’oscillazione complessa, f + N·f_s; la seconda legge una frequenza negativa come una rotazione all’indietro; la terza dice che l’occhio prende il raggio più vicino. L’immagine dei sei raggi uguali si ripete 6 · 5 = 30 volte al secondo; delle sue frequenze alias si prende la più piccola e la si divide per i sei raggi."
+          }
+        }
+      },
+      "symbols": {
+        "strobe_f": "Velocità, giri al secondo",
+        "strobe_fs": "Frequenza dei lampi, o fotogrammi al secondo",
+        "strobe_fseen": "Velocità apparente; negativa: all’indietro",
+        "strobe_n": "l’intero più vicino a k·f/f_s",
+        "strobe_k": "Numero di raggi uguali",
+        "strobe_dphi": "Rotazione della ruota da lampo a lampo",
+        "strobe_dphi_seen": "Passo apparente da lampo a lampo",
+        "strobe_fmark": "Velocità apparente del raggio segnato",
+        "strobe_falias": "Frequenze alias dell’immagine dei raggi",
+        "strobe_kf": "Frequenza dell’immagine: raggi che passano per un punto ogni secondo",
+        "strobe_N": "intero che sceglie l’alias"
+      }
+    }
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "codon": {
+      "at": {
+        "strand": "Tiene delante una tira con 60 letras, y solo hay cuatro distintas: U, C, A y G. Es el comienzo de un plano real, el de una parte de la hemoglobina, el rojo de la sangre. La célula la lee en palabras de tres letras, sin huecos, y por cada palabra añade una pieza a una cadena, un aminoácido.",
+        "typo": "Cambie una letra: más o menos en uno de cada cuatro casos la cadena sigue igual, sobre todo en la última letra de una palabra. Quite una: todas las palabras siguientes son otras. Quite tres, y el resto vuelve a estar bien.",
+        "history": "Así descubrieron Francis Crick, Leslie Barnett, Sydney Brenner y Richard Watts-Tobin en 1961 los grupos de tres. Metían letras en un gen de un virus o las sacaban. Con una, el gen quedaba a menudo inservible; con tres volvía a funcionar."
+      },
+      "view_strand": "La tira, palabra por palabra, y debajo de cada palabra leída su pieza",
+      "view_table": "La tabla de las 64 palabras con sus piezas",
+      "view_heap": "Códigos sorteados, amontonados según lo que cuesta en ellos una letra equivocada, y el lugar del verdadero",
+      "view_lengths": "Cuántas palabras hay de una, dos y tres letras, frente a las 21 que hacen falta",
+      "view_places": "Qué causan las letras equivocadas en el primer, segundo y tercer lugar de una palabra",
+      "strand": {
+        "caption": "Sobre cada palabra, su número; debajo, su pieza con la abreviatura habitual. Color intenso: a la pieza le gusta el agua. Borde grueso: es nueva en la cadena. ■: fin. Lo pálido la célula ya no lo lee."
+      },
+      "table": {
+        "word": "{{word}} significa {{block}}. De nueve erratas: {{same}} sin efecto, {{other}} con otra pieza, {{stop}} con corte.",
+        "caption": "A la izquierda la primera letra, arriba la segunda. Marco grueso: la palabra elegida. Fino: las nueve palabras que resultan de una errata; = el mismo significado, ≠ otra pieza, ■ corte."
+      },
+      "heap": {
+        "title": "¿Y si la tabla se sorteara?",
+        "hint": "Qué palabras significan lo mismo no cambia. Qué pieza corresponde a cada grupo lo decide la suerte.",
+        "more": "Sortear {{n}} más",
+        "real": "el código real: {{cost}}",
+        "axis": "lo que cuesta de media una letra equivocada",
+        "caption": "Cada barra: códigos sorteados de coste parecido. A trazos: el verdadero. Más a la izquierda significa que una errata trae de media una pieza más parecida.",
+        "some": "De {{drawn}} códigos sorteados, mejores que el verdadero: {{better}}.",
+        "none": "De {{drawn}} códigos sorteados ninguno es mejor que el verdadero.",
+        "real_tile": "Coste en el código real",
+        "mean_tile": "media de los sorteados"
+      },
+      "play": {
+        "title": "Un plano y su cadena",
+        "hint": "Elija una letra, en la tira o con el regulador, y cámbiela. Puesta en marcha, la tira se lee palabra por palabra; «+1» lee una.",
+        "original": "Tira original",
+        "step": "Leer una palabra",
+        "place": "La letra elegida",
+        "place_hint": "Contada desde el principio. La palabra inicial AUG se queda como está.",
+        "letter": "Aquí pone",
+        "lose": "Quitar",
+        "double": "Duplicar",
+        "chain_tile": "Piezas en la cadena",
+        "kept_tile": "de ellas, como antes",
+        "kept_note": "de las {{n}} originales, contadas desde delante y desde atrás",
+        "silent_tile": "Erratas sin efecto",
+        "silent_note": "de nueve, en la palabra de la letra elegida",
+        "status": {
+          "start": "La tira se lee en cuanto usted la ponga en marcha.",
+          "reading": "Palabra {{i}}: {{word}} significa {{block}}.",
+          "original": "La tira original: {{n}} palabras, {{n}} piezas. Cambie una letra.",
+          "same": "La tira es otra, la cadena la misma: las {{n}} piezas, como antes.",
+          "one": "La palabra {{i}} es otra: {{new}} en lugar de {{old}}. Todas las demás piezas están como antes.",
+          "stop": "La palabra {{i}}, {{word}}, significa ahora fin. La cadena se corta tras {{n}} piezas.",
+          "shift_stop": "Los grupos de tres se han desplazado, y la palabra {{i}}, {{word}}, significa por azar fin: la cadena acaba tras {{n}} piezas.",
+          "shift": "Los grupos de tres se han desplazado. Como antes solo están las primeras {{n}} piezas.",
+          "several": "Delante hay {{front}} y detrás {{back}} piezas como antes. En medio: nuevas {{fresh}}, antes {{gone}}."
+        }
+      },
+      "blocks": {
+        "A": "alanina",
+        "R": "arginina",
+        "N": "asparagina",
+        "D": "ácido aspártico",
+        "C": "cisteína",
+        "Q": "glutamina",
+        "E": "ácido glutámico",
+        "G": "glicina",
+        "H": "histidina",
+        "I": "isoleucina",
+        "L": "leucina",
+        "K": "lisina",
+        "M": "metionina",
+        "F": "fenilalanina",
+        "P": "prolina",
+        "S": "serina",
+        "T": "treonina",
+        "W": "triptófano",
+        "Y": "tirosina",
+        "V": "valina",
+        "stop": "el fin de la cadena"
+      },
+      "model": {
+        "intro": "La tira es ARN mensajero, una copia sacada del material genético; en el ADN hay una T en lugar de la U. Una palabra de tres letras se llama codón. Qué palabra significa qué aminoácido lo dice la tabla de arriba, y vale, con pocas excepciones, para todo lo que vive.",
+        "length": "Con cuatro letras se forman 4ⁿ palabras de n letras. Hacen falta 21: para veinte piezas y para el fin.",
+        "length_numbers": "Con dos letras hay 16 palabras, demasiado pocas. Con tres son 64: suficientes, y 43 más de las necesarias. Eso dice por qué dos no bastan, no cómo se llegó a tres.",
+        "frame": "La célula no pone los huecos, solo cuenta hasta tres. Si delante faltan v letras, la palabra k empieza v letras más adelante en la tira antigua.",
+        "frame_numbers": "Si falta una, cada palabra posterior empieza con la segunda letra de una antigua. Si faltan tres, vuelve a empezar con una primera: es simplemente la siguiente palabra antigua. En esta tira, la lectura desplazada en uno topa con una palabra de fin a más tardar en la palabra 19, salvo que la letra falte al final del todo.",
+        "count": "61 palabras significan una pieza. En cada una puede haber, en tres lugares, una de tres letras equivocadas. Todos estos casos se pueden repasar.",
+        "count_numbers": "134 de los 549 errores, 24 de cada cien, no cambian nada. 392 traen otra pieza, 23 cortan la cadena. En la tira de arriba, 44 de 171 no tienen efecto. Aquí todos los errores cuentan igual; en la naturaleza algunos son más frecuentes.",
+        "cost": "Otra pieza puede ser parecida o extraña. David Haig y Laurence Hurst lo midieron en 1991 por cuánto le gusta el agua: el coste es el cuadrado de la diferencia, en la media de todos los errores que no cortan. Los errores sin efecto cuentan como 0.",
+        "cost_numbers": "En el código verdadero un error cuesta así 5,19 de media; en los sorteados, 9,41. Haig y Hurst hallaron dos mejores entre 10 000 sorteados. Stephen Freeland y Hurst ponderaron en 1998 los errores según su frecuencia: entonces era uno en un millón. Si la selección dio esta forma al código, y hasta qué punto, no está decidido.",
+        "limits": "Lo grave que es un error no lo dice el número de piezas. En la letra 20, una U en lugar de la A convierte el ácido glutámico en valina, la sexta pieza si no se cuenta la palabra inicial. Este único cambio da la hemoglobina S de la enfermedad de células falciformes."
+      },
+      "symbols": {
+        "n": "letras de una palabra",
+        "p": "lugar de la tira antigua donde empieza la palabra k",
+        "k": "número de la palabra",
+        "v": "letras que faltan delante",
+        "same": "errores sin efecto",
+        "other": "errores que traen otra pieza",
+        "stop": "errores que cortan la cadena",
+        "cost": "coste medio de una letra equivocada",
+        "x": "requerimiento polar del aminoácido i: cuánto le gusta el agua, un número puro",
+        "Nij": "errores que llevan del aminoácido i al j",
+        "mean": "el mismo coste, en la media de todos los códigos que pueden salir",
+        "xa": "requerimiento polar del aminoácido a"
+      },
+      "computed": {
+        "system": "No hay nada que integrar, solo consultar y contar. La página lee la tira desde la palabra inicial hasta la primera palabra de fin y compara la cadena con la original desde delante y desde atrás. Para la tabla repasa los 549 errores.",
+        "lottery": "Para un código sorteado mezcla los veinte aminoácidos y los reparte entre los veinte grupos de palabras de igual significado; las tres palabras de fin se quedan. Luego calcula el coste. El sorteo parte de una semilla fija, por eso todos ven los mismos primeros 10 000: uno de ellos es mejor. Entre 300 000 son 34, más o menos uno de cada 9000.",
+        "mean": "La media se puede dar sin sortear: en un código sorteado, en cada frontera entre dos grupos cada par de aminoácidos distintos se encuentra igual de a menudo.",
+        "left_out": "Se ha dejado fuera: cómo encuentra la célula la palabra inicial y recorta antes la copia; cómo se pliega la cadena y qué hace después; que las palabras de igual significado no se leen en todas partes con la misma facilidad; y las tablas distintas, por ejemplo la de las mitocondrias."
+      },
+      "sweet": {
+        "three": "El truco tiene dos partes. La primera: tres es el menor número con el que alcanzan las palabras.",
+        "length": "letras: {{length}}, palabras: {{n}}",
+        "lengths_caption": "A trazos: los 21 significados que hacen falta.",
+        "spare": "La segunda: las palabras sobrantes no están vacías. Significan lo mismo que otras, y las de igual significado suelen estar juntas y diferenciarse en la última letra. Allí 69 de cada cien erratas no tienen efecto; en el centro, ninguna; en total, más o menos una de cada cuatro.",
+        "place": "lugar {{i}}: sin efecto {{same}}, otra {{other}}, corte {{stop}}",
+        "places_caption": "183 erratas en cada uno. Desde la izquierda: sin efecto, otra pieza, corte.",
+        "near": "Y donde la pieza sí cambia, a menudo es una parecida: todas las palabras con U en el centro significan piezas que evitan el agua. En la página «Un error que se delata solo» se encuentra un error y se corrige; aquí no se encuentra nada, el error solo cuesta menos."
+      }
+    },
+    "checks": {
+      "cases": {
+        "codon": {
+          "chain": {
+            "title": "Veinte palabras, veinte piezas",
+            "setting": "La tira original.",
+            "reads": "Las 20 piezas coinciden con las que da el NCBI para este ARN mensajero.",
+            "why": "Comprueba la tabla y la lectura de tres en tres con un plano real."
+          },
+          "sickle": {
+            "title": "Una letra: la sexta pieza",
+            "setting": "La letra 20 es una U en lugar de una A.",
+            "reads": "La letra 20 pertenece a la séptima palabra. Sin la palabra inicial, es la sexta.",
+            "why": "Comprueba que un cambio da justo en la pieza que nombra MedlinePlus: valina en lugar de ácido glutámico en el sexto lugar."
+          },
+          "third": {
+            "title": "Tercera letra: 69 % sin efecto",
+            "setting": "Las 61 palabras, con tres letras equivocadas cada una en el tercer lugar.",
+            "reads": "Las erratas sin efecto, divididas entre todas las de este lugar.",
+            "why": "Comprueba el recuento según el lugar en la palabra. La fuente da porcentajes enteros."
+          },
+          "silent": {
+            "title": "134 erratas sin efecto",
+            "setting": "Las 549 erratas en las 61 palabras.",
+            "reads": "Ocho grupos de cuatro, doce parejas, las tres palabras de la isoleucina y, en el primer lugar, leucina y arginina.",
+            "why": "Comprueba el recuento sin repasar todos los casos.",
+            "step": "En un grupo de cuatro, cada uno de los 4 · 3 errores en el tercer lugar no tiene efecto; en una pareja son 2; en la isoleucina, 3 · 2. En el primer lugar, 4 errores unen las palabras de la leucina y 4 las de la arginina."
+          },
+          "cost": {
+            "title": "El código verdadero: 5,19",
+            "setting": "La tabla verdadera.",
+            "reads": "El cuadrado medio de la diferencia en todos los errores que no cortan.",
+            "why": "Comprueba el coste con el valor que da la literatura para el código verdadero."
+          },
+          "dealt": {
+            "title": "Códigos sorteados: 9,41 de media",
+            "setting": "Los primeros 10 000 códigos sorteados.",
+            "reads": "392 de 526 errores llevan a otra pieza; allí vale el cuadrado medio de la diferencia entre dos aminoácidos.",
+            "why": "Comprueba el sorteo: si favoreciera algunos aminoácidos, la media se apartaría.",
+            "step": "En un código sorteado cada par está en cada frontera igual de a menudo. El cuadrado medio de todos los pares es 12,63; por 392/526 da 9,41. Se admite medio por ciento, la dispersión de 10 000 sorteos."
+          }
+        }
+      },
+      "symbols": {
+        "codon_m": "piezas que coinciden",
+        "codon_a": "pieza k de la cadena",
+        "codon_b": "pieza k según el NCBI",
+        "codon_k": "número de la pieza sin la palabra inicial",
+        "codon_q": "proporción sin efecto en el tercer lugar",
+        "codon_N": "erratas sin efecto",
+        "codon_D": "coste medio de una letra equivocada",
+        "codon_x": "requerimiento polar del aminoácido",
+        "codon_Nij": "errores que llevan del aminoácido i al j"
+      }
+    }
+  }
+}

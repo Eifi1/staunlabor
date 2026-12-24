@@ -1,0 +1,143 @@
+{
+  "experiments": {
+    "tornado": {
+      "at": {
+        "ring": "Dans une couronne de lamelles verticales, de 30 cm de large et 90 cm de haut, une petite flamme brûle sur un brûleur de 4 cm. Les lamelles sont inclinées : l’air n’entre que par le côté, et il entre de biais.",
+        "whirl": "Le feu aspire de l’air. Les lamelles lui donnent une rotation, l’air tourne autour de la flamme, et la flamme devient une colonne mince qui tourbillonne, bien plus haute que la flamme seule."
+      },
+      "play": {
+        "title": "La tour de lamelles",
+        "hint": "Tournez les lamelles et réglez le feu : la tour de côté, et vue de dessus avec le chemin de l’air.",
+        "caption_side": "De côté : la flamme dans la tour ; en tirets, sa hauteur sans rotation.",
+        "caption_top": "De dessus : les lamelles tournées de {{angle}}° par rapport au rayon, l’air sur ses spirales vers l’intérieur, le noyau en tirets.",
+        "side_view": "La tour de côté, les lamelles tournées de {{angle}}° ; sans rotation, la flamme ferait {{plain}} de haut.",
+        "top_view": "La couronne vue de dessus, les lamelles tournées de {{angle}}°, l’air sur des spirales vers le centre.",
+        "plain_label": "sans rotation",
+        "core_label": "noyau",
+        "angle": "Angle des lamelles",
+        "angle_hint": "À 0°, l’air va droit au centre, sans rotation. Les mesures se situent entre les deux repères.",
+        "power": "Puissance du feu",
+        "power_hint": "Mesuré jusqu’à 1,9 kW.",
+        "whirling": "L’air tourne avec une circulation de {{circulation}} m²/s : la flamme devient un tourbillon.",
+        "weak": "La rotation est trop faible pour un tourbillon : la flamme reste à {{plain}}, comme sans rotation.",
+        "outside": "Hors des mesures : ici la loi est prolongée, pas mesurée.",
+        "answer": "Le tourbillon fait {{flame}} de haut, la flamme sans rotation {{plain}} : {{ratio}} fois plus haut."
+      },
+      "figures": {
+        "circulation": "Circulation",
+        "swirl": "Rotation au noyau",
+        "pull": "Traction au noyau",
+        "plain": "Flamme sans rotation",
+        "flame": "Flamme avec rotation",
+        "ratio": "Combien plus haute"
+      },
+      "symbols": {
+        "Gamma": "circulation de l’air autour de l’axe",
+        "R": "rayon de la couronne, 0,15 m",
+        "u": "vitesse de l’air entre les lamelles, supposée de 0,25 m/s",
+        "alpha": "angle des lamelles par rapport au rayon",
+        "v": "vitesse à laquelle l’air tourne autour de l’axe",
+        "r": "distance à l’axe",
+        "a": "rayon du noyau, aussi large que le brûleur : 2 cm",
+        "phi": "de combien l’air a tourné autour de l’axe depuis les lamelles",
+        "Phi": "discriminant de Rayleigh",
+        "Omega": "vitesse angulaire du noyau, Γ/(2πa²)",
+        "a_z": "traction vers l’extérieur au bord du noyau",
+        "v_a": "rotation au bord du noyau",
+        "L": "hauteur moyenne de la flamme sans rotation",
+        "Q": "puissance du feu",
+        "D": "diamètre du brûleur, 4 cm",
+        "H": "hauteur du tourbillon",
+        "Gamma_star": "circulation sans dimension",
+        "g": "accélération de la pesanteur"
+      },
+      "model": {
+        "intro": "Le modèle ne calcule pas comment naît un tourbillon de feu : à partir des principes, ce n’est pas résolu. Il assemble ce qui est connu et mesuré : la rotation que les lamelles donnent à l’air, le tourbillon dans lequel elle se resserre vers l’intérieur, la flamme sans rotation et la hauteur mesurée sur un tourbillon de feu de cette taille.",
+        "circulation": "Les lamelles dévient l’air entrant d’un angle α : en plus de sa vitesse u vers l’intérieur, il a la rotation u·tan α. Autour de la couronne, cela donne la circulation Γ. Le modèle ne calcule pas à quelle vitesse le feu aspire l’air ; il suppose 0,25 m/s. À 55°, Γ = 0,34 m²/s.",
+        "vortex": "Vers l’intérieur, l’air garde son moment cinétique, r·v = Γ/2π : il tourne de plus en plus vite, à 0,36 m/s aux lamelles, à 2,68 m/s au bord du noyau, 7,5 fois plus près de l’axe. Dans le noyau, il tourne comme un corps solide (un tourbillon de Rankine). Le modèle suppose le noyau aussi large que le brûleur.",
+        "spiral": "La vitesse vers l’intérieur et la rotation croissent toutes deux comme 1/r. L’air va donc au centre sur une spirale logarithmique, partout à l’angle des lamelles. À 55°, il tourne de 165° des lamelles jusqu’au noyau.",
+        "rayleigh": "Critère de Rayleigh : une rotation est stable contre le renversement là où le moment cinétique par unité de masse ne diminue pas vers l’extérieur. Dans le noyau il augmente, au-dehors il reste le même : rien n’y entretient les remous qui, sinon, mêleraient l’air au combustible.",
+        "pull": "Au bord du noyau, la rotation tire vers l’extérieur, à 55° avec 37 fois la pesanteur. Le gaz chaud et léger reste à l’intérieur, l’air froid et lourd à l’extérieur, en couches comme l’huile sur l’eau. Une telle stratification amortit le mélange.",
+        "plain": "La flamme sans rotation selon la corrélation de Heskestad, telle que l’autorité de sûreté nucléaire américaine (NRC) la calcule pour les incendies : L en mètres, Q en kilowatts, D en mètres. À 1,5 kW sur le brûleur de 4 cm, elle fait 24 cm.",
+        "whirl": "La hauteur du tourbillon telle que Hartl, Blackburn et Smits l’ont mesurée sur un brûleur de 4 cm entre deux demi-cylindres de 30 cm, jusqu’à 1,9 kW : elle dépend de la circulation, à peine de la puissance. Ils ont mesuré pour Γ* de 6,6 à 20,3 ; avec ces lamelles, entre 35° et 65°. Là où la loi donne moins que la flamme sans rotation, la rotation est trop faible pour un tourbillon, et la page montre la flamme sans rotation."
+      },
+      "sweet": {
+        "mixing": "La rotation freine le mélange. Une flamme est aussi haute que ce que le combustible doit monter avant d’avoir trouvé assez d’air. Sans rotation, l’air s’engouffre en remous dans la flamme ; dans le tourbillon de feu, il n’atteint presque plus le combustible, et celui-ci monte plus haut.",
+        "layered": "Au bord du noyau, l’air tourne à {{swirl}} m/s et tire vers l’extérieur avec {{pull}} fois la pesanteur. Le gaz chaud et léger est à l’intérieur, l’air froid et lourd à l’extérieur, en couches comme l’huile sur l’eau.",
+        "fit": "Mesuré sur un tourbillon de cette taille : la hauteur dépend de la circulation, à peine de la puissance du feu. Quatre fois plus de circulation rend la flamme deux fois plus haute.",
+        "chart_hint": "La hauteur de la flamme en fonction de la circulation, à {{power}} kW. Les mesures se situent entre les lignes verticales ; en tirets, la loi seule, aussi là où elle passe sous la flamme sans rotation."
+      },
+      "chart": {
+        "flame": "Flamme",
+        "law": "Loi du tourbillon",
+        "height": "Hauteur",
+        "circulation": "Circulation",
+        "measured": "mesuré",
+        "plain": "sans rotation",
+        "here": "{{angle}}°"
+      },
+      "computed": {
+        "system": "Pas d’équation du mouvement : tout est calculé sous forme fermée. De l’angle des lamelles découlent la circulation, la rotation au noyau et la hauteur du tourbillon ; de la puissance, la flamme sans rotation. La page montre la plus haute des deux.",
+        "data": "Le navigateur calcule avec une transposition des formules Python, vérifiée par rapport au calcul en Python.",
+        "drawn": "Le vacillement de la flamme, ses torsions et les points sur les spirales sont dessinés, pas calculés ; les hauteurs et les spirales sont celles du modèle.",
+        "left_out": "Laissé de côté : à quelle vitesse le feu aspire l’air (supposé, pas calculé), et qu’un feu plus fort aspire plus vite ; la couche limite au sol, par laquelle l’air entre en réalité (la spirale vaut pour l’air au-dessus) ; qu’une coupelle de combustible liquide brûle plus vite dans un tourbillon, ce qui rend les tourbillons au-dessus de flaques de combustible 10 à 30 fois plus hauts que la flamme seule, alors que le brûleur reçoit ici toujours le même gaz ; l’éclatement du tourbillon plus haut ; et que le même groupe a ajusté plus tard une loi un peu différente. Un tourbillon de feu de plusieurs mètres est bien hors des mesures."
+      }
+    },
+    "checks": {
+      "cases": {
+        "tornado": {
+          "heskestad": {
+            "title": "La flamme de Heskestad dans l’exemple de la NRC",
+            "setting": "Un feu de 250 kW sur 0,28 m², le cercle de 0,597 m de diamètre : bien plus grand que le feu de la page ; il ne peut pas être réglé.",
+            "reads": "NUREG-1805, exemple 19,11-6 : L = −1,02·D + 0,235·Q^(2/5), L en m, Q en kW, D en m, d’après le manuel de la SFPE ; on obtient 1,53 m. La formule est la corrélation de Heskestad de 1983.",
+            "why": "Vérifie la flamme sans rotation sur un exemple que la source calcule elle-même : la page donne 1,5301 m."
+          },
+          "rankine": {
+            "title": "La rotation au bord du noyau",
+            "setting": "Les lamelles à 55°, le feu à 1,5 kW.",
+            "reads": "Tourbillon de Rankine (Wikipédia) : hors du noyau v = Γ/(2πr), dans le noyau v = Γ·r/(2πa²), a le rayon du noyau. La circulation des lamelles est Γ = 2πR·u·tan α.",
+            "why": "Vérifie que l’air emporte son moment cinétique vers l’intérieur : aux lamelles il a 0,36 m/s de rotation, au bord du noyau, 7,5 fois plus près de l’axe, 2,68 m/s."
+          },
+          "hartl": {
+            "title": "La hauteur du tourbillon selon Hartl, Blackburn et Smits",
+            "setting": "Les lamelles à 55°, le feu à 1,5 kW.",
+            "reads": "Hartl, Blackburn et Smits (2014), brûleur de 4 cm, jusqu’à 1,9 kW : ajustés à leurs mesures, Γ* = 6,6·x^−0,65 et H* = 8,7·x^−0,32, avec x = S*/√q* ; l’un substitué dans l’autre, H* = 3,4·√Γ*, avec H* = H/D et Γ* = Γ/(D·√(gD)). La hauteur ne dépendrait donc guère de la puissance.",
+            "why": "Vérifie la loi de la page par rapport aux deux ajustements dont elle provient : 0,498 m contre 0,494 m, 0,95 % d’écart. La source arrondit à 3,4 et à la racine carrée ; 1,5 % est admis."
+          },
+          "rayleigh": {
+            "title": "Le critère de Rayleigh dans le noyau",
+            "setting": "Les lamelles à 55°, à mi-chemin dans le noyau, à 1 cm de l’axe.",
+            "reads": "Rayleigh (Wikipédia) : une rotation sans viscosité est stable exactement si Φ = r⁻³·d(r·v)²/dr ≥ 0 partout, c’est-à-dire si le moment cinétique par unité de masse croît vers l’extérieur. Dans le tourbillon de Rankine, le noyau tourne comme un corps solide, avec Ω = Γ/(2πa²).",
+            "why": "Vérifie la stabilité qui freine le mélange : calculé à la main comme une différence, Φ vaut 7,17·10⁴ 1/s² dans le noyau, exactement 4Ω² avec Ω = 134 1/s ; hors du noyau, Φ = 0."
+          },
+          "ratio": {
+            "title": "De combien la flamme grandit",
+            "setting": "Les lamelles à 55°, le feu à 1,5 kW.",
+            "reads": "Hartl, Blackburn et Smits : H = 3,4·D·√Γ*. NUREG-1805 : L = 0,235·Q^(2/5) − 1,02·D. Tohidi, Gollner et Xiao : au-dessus de flaques de combustible, les tourbillons de feu deviennent 10 à 30 fois plus hauts que la flamme sans rotation, aussi parce qu’ils brûlent plus vite.",
+            "why": "Vérifie la réponse de la page : 0,498 m contre 0,236 m, 2,12 fois plus haut. Le brûleur de la page reçoit toujours le même gaz ; c’est pourquoi la flamme grandit moins ici qu’au-dessus d’une flaque.",
+            "step": "Une étape depuis les sources : la page divise la hauteur du tourbillon par celle de la flamme sans rotation, les deux pour le feu et les lamelles de la page."
+          }
+        }
+      },
+      "symbols": {
+        "tornado_L": "hauteur moyenne de la flamme sans rotation",
+        "tornado_Q": "puissance du feu",
+        "tornado_D": "diamètre du feu ou du brûleur",
+        "tornado_A": "surface du combustible",
+        "tornado_v": "vitesse de la rotation",
+        "tornado_r": "distance à l’axe",
+        "tornado_a": "rayon du noyau, 2 cm",
+        "tornado_Gamma": "circulation",
+        "tornado_R": "rayon de la couronne, 0,15 m",
+        "tornado_u": "vitesse de l’air entre les lamelles, 0,25 m/s",
+        "tornado_alpha": "angle des lamelles par rapport au rayon",
+        "tornado_Hstar": "hauteur du tourbillon sans dimension",
+        "tornado_Gstar": "circulation sans dimension",
+        "tornado_x": "fente divisée par la racine de la puissance, sans dimension (Hartl, Blackburn et Smits)",
+        "tornado_H": "hauteur du tourbillon",
+        "tornado_Phi": "discriminant de Rayleigh",
+        "tornado_Omega": "vitesse angulaire du noyau"
+      }
+    }
+  }
+}

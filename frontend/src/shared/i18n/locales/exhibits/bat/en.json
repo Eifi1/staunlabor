@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "bat": {
+      "at": {
+        "home": "A summer night without a moon. A bat flies at a moth it cannot see and snaps it out of the air. It calls all the while, only so high that people cannot hear it.",
+        "code": "Each call runs to the moth, and a little of it comes back. The longer the echo takes, the farther the moth: almost six thousandths of a second for every metre. If no echo comes back loud enough, the bat knows nothing of the moth.",
+        "play": "Here it flies so slowly that you can watch the sound. Set how high and how loud it calls and how large the insect is. To hear the calls, switch on the sound: it is slowed as much as the picture."
+      },
+      "view_hunt": "A bat flies to the right towards a moth. Arcs show its calls, circles the echoes, a bar below the time since the last call",
+      "view_rate": "How many calls a second the bat makes, over the distance to the insect, and how many the echo would allow",
+      "view_pitch": "From how far away an insect can be heard, over the pitch of the call, for three sizes",
+      "scene": {
+        "since": "since the last call: {{ms}} ms",
+        "echo": "Echo"
+      },
+      "chart": {
+        "axis_rate": "Calls per second",
+        "axis_distance": "Distance (m)",
+        "limit": "the echo's limit",
+        "bat": "bat"
+      },
+      "pitch": {
+        "axis_range": "heard up to (m)",
+        "axis_pitch": "Pitch of the call (kHz)",
+        "band": "insect hunters"
+      },
+      "play": {
+        "title": "The hunt in slow motion",
+        "hint": "The bar under the picture grows until the echo is back. It is then about as long as the distance in the picture: this is how the bat measures the way by the time. Choose the slower motion to see the sound, and the faster one to hear the whole hunt.",
+        "speed": "Slow motion",
+        "speed_of": "{{n}} times slower",
+        "sound_hint": "The calls and their echoes, slowed as the picture is and so low enough for our ears. The echoes are made much louder than they would be.",
+        "distance": "Distance at the start",
+        "approach": "Closing speed",
+        "approach_hint": "How fast the two get nearer to each other.",
+        "pitch": "Pitch of the call",
+        "pitch_hint": "One wave is then {{wave}} mm long. People hear up to about 20 kHz.",
+        "prey": "Size of the insect",
+        "prey_hint": "Here the insect is a hard ball of this diameter.",
+        "level": "Loudness of the call",
+        "level_hint": "Sound pressure level 10 cm in front of the mouth.",
+        "caption_hunt": "Yellow the call, blue the echo; dashed if it is too faint. Distances and sound are to scale, the animals are not.",
+        "caption_rate": "Thick: how often the bat calls here. Thin: how often it could call at most if every echo is to be back before the next call. The dot is the distance now.",
+        "delay_tile": "Time until the echo",
+        "echo_tile": "Level of the echo (heard from {{least}} dB)",
+        "range_tile": "The insect can be heard up to",
+        "rate_tile": "Calls per second",
+        "clear_tile": "Echoes back before the next call up to",
+        "shift_tile": "The echo is higher by",
+        "status": {
+          "quiet": "{{distance}} m: the echo is too faint. Only within {{range}} m does the bat hear the insect; until then it calls ten times a second.",
+          "close": "{{distance}} m: the echo is back after {{delay}} ms. The bat calls {{rate}} times a second.",
+          "buzz": "{{distance}} m: now the bat calls as fast as it can, {{rate}} times a second.",
+          "caught": "Caught, after {{calls}} calls in {{time}} s.",
+          "missed": "Flown past: no call brought back an echo that was loud enough."
+        }
+      },
+      "model": {
+        "intro": "Bats are not blind. But where there is no light, they see nothing either. So many of them make a signal of their own: they call and read the echo. Here it tells them four things: whether something is there, how far, how fast it gets nearer, and whether it flutters.",
+        "delay": "How far? In the night air sound covers 340 m a second; there and back it needs 5.9 ms for every metre. Meanwhile the bat flies a little way towards the echo, which is why v stands below the line too.",
+        "fine": "It hears times very exactly. In experiments bats told two targets apart whose distances differed by less than half a millimetre. That is three millionths of a second.",
+        "level": "Is something there? Only if the echo is loud enough. From the level of the call comes off, twice, what the way costs: the sound spreads over an ever larger area, and the air swallows a part of it.",
+        "fourth": "From one metre to two the echo loses 12 dB because it thins out on the way there and on the way back, and another 2.8 dB to the air. So shouting helps only a little: a call with ten times the sound pressure, 140 instead of 120 dB, carries only twice as far in this model, 6.0 instead of 3.1 m. Hunting bats have been measured at 114 to 134 dB on average, ten centimetres in front of the mouth. At a loud rock concert it is 115 to 120 dB.",
+        "strength": "How much an insect throws back depends on the wavelength. Here a hard ball stands for the insect. If it is much smaller than the wave, the sound runs round it almost undisturbed; a tone twice as high then brings back 12 dB more. If it is much larger, only its size counts. At 45 kHz a wave is 7.6 mm long.",
+        "shift": "How fast? Whoever flies at a wall hears the echo higher than the call. At 5 m/s and 45 kHz it is 1.3 kHz, three per cent.",
+        "horseshoe": "The greater horseshoe bat makes an art of it. Its ear hears tones around 83 kHz especially finely, and in flight it calls just so much lower that the echoes arrive there; at 5 m/s that is 2.4 kHz. Experiments with its Japanese relative showed in 2026 that it goes by the walls and not by the moth. Nothing then comes back higher than their echoes, except when a moth's wings beat: they make the echo higher for a moment. That gives the moth away.",
+        "moth": "Many moths hear the call. It has only one way to go to reach them, the echo has two. With an ear that hears from 54 dB, a moth of 10 mm notices this bat from about 16 m, the bat notices it only from 3.1 m. In this model that does not help it: it stays where it is.",
+        "real": "Real hunts are more tangled. The call of most insect hunters is not a single tone, its pitch falls fast. Near by they call more softly, and right after its own call their ear hears less well. They hear the direction with two ears, among leaves there are echoes from everywhere, and a fluttering wing throws back now more, now less than a ball. Hunting pipistrelles were seen to react only at one to two metres, later than this model lets them hear."
+      },
+      "computed": {
+        "order": "For one distance all the numbers follow directly from formulas; there is no differential equation. The hunt is a list of calls: the distance at one call gives the pause, the pause gives the distance at the next, until the insect is within reach, 10 cm in front of the mouth.",
+        "pause": "As long as the bat hears nothing, it calls every 100 ms. After that it waits three times as long as the echo takes, but never less than 1/170 s.",
+        "rule": "The factor of three is our assumption. It is chosen so that the numbers match measurements: 20 to 80 calls a second on the approach and about 170 at the end. Researchers call this end the “buzz”.",
+        "air": "How much the air swallows is given by the standard ISO 9613-1, here for 15 °C and 80 % humidity. For a voice of 1 kHz it is less than a hundredth of a decibel a metre, at 45 kHz it is 1.4 dB, at 100 kHz 3.3 dB. An echo is heard from 20 dB, with some reserve for the noise of the bat's own flight.",
+        "left_out": "Left out are the direction, the time to think, echoes from leaves and the ground, the moth's escape, and that real insects are not balls. The passage between a small and a large ball is a smooth curve; for a real ball it wavers by some decibels."
+      },
+      "sweet": {
+        "time": "The bat's trick: it measures time instead of distance. And the nearer it comes, the sooner the echo is back, so the more often it can ask, just when it matters. In this model it waits three echo delays after every call. Nearer than about 34 cm it would have to call more than 170 times a second for that, and its larynx is not that fast.",
+        "pitch": "For this it needs the right tone. Low tones run round a gnat as if it were not there. Very high tones bounce off well, but the air swallows them on the way. In between, for every size, lies a best tone.",
+        "caption": "From this far away an insect can be heard with a call of 120 dB, in this model. The band: this is where most bats that hunt insects in the air call, 20 to 60 kHz.",
+        "best": "For an insect of 3 mm the best tone is at about 33 kHz, and even then it can be heard only up to 2.0 m. At 4 kHz, still within the range of our ears, it would not even be half a metre, at 150 kHz 1.3 m.",
+        "large": "For an insect of 10 mm, 12 to 13 kHz would be better still; the call then carries 4.3 m. Even so, most bats call higher. The model counts only the range; high tones also show finer detail and are less noticeable to insects."
+      },
+      "symbols": {
+        "t": "time from the call to the echo, in seconds",
+        "d": "distance to the insect at the call, in metres",
+        "c": "speed of sound, 340 m/s at 15 °C",
+        "v": "closing speed, in m/s",
+        "L": "level of the echo at the bat, in dB",
+        "L0": "level of the call 10 cm in front of the mouth, in dB",
+        "S": "target strength: by so much the echo, 10 cm in front of the insect, is louder or fainter than the sound arriving there, in dB",
+        "d0": "reference distance, 0.1 m",
+        "alpha": "what the air swallows for every metre, in dB/m",
+        "a": "radius of the ball, in metres",
+        "x": "5/3·(2πa/λ)², small for small balls, large for large ones",
+        "lambda": "wavelength of the call, in metres",
+        "fe": "pitch of the echo, in kHz",
+        "f": "pitch of the call, in kHz",
+        "T": "time from one call to the next, in seconds"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bat": {
+          "near": {
+            "title": "85 cm, 5 ms",
+            "setting": "Insect at 0.85 m, closing speed 1 m/s.",
+            "reads": "Whoever calls every 5 ms hears in time only echoes from 85 cm at most. The other way round, an echo from 85 cm takes 5 ms.",
+            "why": "Tests the time there and back. The source's bat stands still, ours flies at 1 m/s; that makes 0.3 %."
+          },
+          "pause": {
+            "title": "The pause while searching",
+            "setting": "Insect at 6 m, too far away. The bat calls every 100 ms.",
+            "reads": "In 100 ms sound covers about 34 m, so the bat hears echoes from 17 m at most before it calls again.",
+            "why": "Tests the pause between two calls while searching and how far it reaches. Half a metre in the 34 is allowed."
+          },
+          "range": {
+            "title": "A small moth in Panama",
+            "setting": "Call at 32 kHz and 123.4 dB; a ball of 40 mm, which throws back −20 dB.",
+            "reads": "From measured calls Surlykke and Kalko (2008) work out how far nine species hear prey. For Lasiurus ega and a small moth: 7 m.",
+            "why": "Tests loudness, spreading and air together. It was 28 °C there and humid, and that air swallows a third less at this pitch than here; so here it is 6.3 m. One metre is allowed."
+          },
+          "shift": {
+            "title": "The horseshoe bat calls lower",
+            "setting": "Call at 28.5 kHz, closing speed 3.8 m/s.",
+            "reads": "Schoeppler and others (2023): so that the echoes arrive at its best tone, a horseshoe bat flying at 3.8 m/s calls 625 Hz lower.",
+            "why": "Tests the Doppler effect on a living animal. Here the echo comes back 644 Hz higher. 5 % is allowed."
+          },
+          "ball": {
+            "title": "A ball much larger than the wave",
+            "setting": "Call at 100 kHz, the wave is 3.4 mm long; a ball of 40 mm.",
+            "reads": "A ball of radius a, large against the wavelength, has a target strength of 10·log₁₀(a²/4) at a distance of one metre.",
+            "step": "Here the echo is counted at 10 cm instead of 1 m. So near, the sound pressure is ten times as large, which is 20 dB more: −40 + 20 = −20 dB.",
+            "why": "Tests what the insect throws back where the wave no longer matters."
+          },
+          "echo": {
+            "title": "The level of the echo, by hand",
+            "setting": "Call at 100 kHz and 130 dB, a ball of 40 mm at 2.5 m.",
+            "reads": "Surlykke and Kalko name the terms of the sonar equation, the standard ISO 9613-1 what the air swallows.",
+            "step": "130 dB − 20 dB for the ball − 2·28.0 dB because the sound spreads from 0.1 to 2.5 m − 2·8.0 dB for 2.4 m of air at 3.35 dB a metre. That leaves 38.0 dB.",
+            "why": "Tests the whole equation at a pitch the air swallows strongly."
+          }
+        }
+      },
+      "symbols": {
+        "bat_t": "time from the call to the echo",
+        "bat_d": "distance to the insect",
+        "bat_c": "speed of sound, 340 m/s",
+        "bat_dP": "distance from which an echo is back before the next call",
+        "bat_T": "time from one call to the next",
+        "bat_L": "level of the echo",
+        "bat_L0": "level of the call, 10 cm in front of the mouth",
+        "bat_S": "target strength, 10 cm in front of the insect",
+        "bat_V": "loss over a way of length d",
+        "bat_Lmin": "faintest echo heard, 20 dB",
+        "bat_df": "by how much the echo is higher than the call",
+        "bat_a": "radius of the ball, 0.02 m",
+        "bat_d0": "reference distance, 0.1 m",
+        "bat_alpha": "what the air swallows for every metre"
+      }
+    }
+  }
+}

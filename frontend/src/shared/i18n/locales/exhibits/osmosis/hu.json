@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "osmosis": {
+      "at": {
+        "egg": "Az ecet leoldotta egy tojás héját. Ami maradt, egy vékony hártya, amelyen nem látni lyukat. Egy ilyen, 75,5 grammos tojás egy iskolai kísérletben egy napig vízben állt, és utána 110 grammot nyomott.",
+        "syrup": "Egy másik tojás kukoricaszirupban állt. Vizet veszített, 83,5 helyett 66,5 grammot nyomott, és ráncos lett.",
+        "cells": "Válassza a tojást, egy vörösvértestet vagy egy levél sejtjét, és oldjon sót vagy cukrot a vízben. Az itteni pohár számított, híg oldatokra: a szirup túl erős a modellnek."
+      },
+      "view_scene": "Egy sejt egy pohárban; mellette a hártyája egy darabja, erősen nagyítva, vízzel és oldott részecskékkel",
+      "view_course": "A sejt térfogata az idő függvényében",
+      "view_trick": "A nyomás az oldott grammok függvényében konyhasóra, szőlőcukorra és cukorra",
+      "scene": {
+        "inside": "belül",
+        "outside": "kívül",
+        "in": "víz áramlik be",
+        "out": "víz áramlik ki",
+        "even": "annyi megy be, mint ki",
+        "open": "a hártya nyitva van",
+        "burst": "kipukkadt",
+        "after_h": "{{t}} óra után",
+        "after_s": "{{t}} másodperc után"
+      },
+      "chart": {
+        "axis_h": "óra",
+        "axis_s": "másodperc",
+        "rest": "nyugalom",
+        "burst": "kipukkad",
+        "caption": "A térfogat az idő függvényében; a 100 % a sejt saját mérete, a levélnél a falra gyakorolt nyomás nélküli. Vízszintes szaggatott vonal: ahol a víz nyugalomba jut, vagy a sejt kipukkad."
+      },
+      "trick": {
+        "axis": "gramm egy literben",
+        "egg": "nyomás a tojásfehérjében",
+        "caption": "Az ozmózisnyomás 20 °C-on. Vízszintesen a tojásfehérje nyomása: literenként 7 g só, 44 g szőlőcukor vagy 83 g cukor éri el."
+      },
+      "play": {
+        "title": "A víz átmegy, az oldott anyag nem",
+        "hint": "Oldjon fel valamit a vízben, és figyelje. Minden változtatás friss sejttel kezdődik; az egész futás tizenkét másodperc.",
+        "water": "Víz",
+        "sea": "Tenger",
+        "cell": "A pohárban",
+        "cells": {
+          "egg": "Tojás héj nélkül",
+          "red": "Vörösvértest",
+          "leaf": "Egy levél sejtje"
+        },
+        "solute": "Oldott anyag",
+        "solutes": {
+          "salt": "Konyhasó",
+          "sugar": "Cukor",
+          "glucose": "Szőlőcukor"
+        },
+        "grams": "Egy literben oldva",
+        "grams_hint": "Az infúziós sóoldatban 9 g konyhasó van, a tengerben 35 g. Mintegy 35 g só fölött a törvény már csak közelítő.",
+        "celsius": "Hőmérséklet",
+        "celsius_hint": "0-ról 40 °C-ra a nyomás 15 %-kal nő. Hogy a víz milyen gyorsan jut át a hártyán, az itt nem változik.",
+        "caption": "Balra a sejt, szaggatottan a kezdeti mérete. Jobbra a hártyája, erősen nagyítva: a víz átmegy, az oldott anyag a maga oldalán marad. Nem méretarányos.",
+        "outside_tile": "Ozmózisnyomás kívül",
+        "inside_tile": "Ozmózisnyomás belül, kezdetben",
+        "now_tile": "Térfogat most",
+        "end_tile": "Térfogat nyugalomban",
+        "no_end": "nincs nyugalom",
+        "half_tile": "Felezési idő a nyugalomig",
+        "same_tile": "Olyan erős, mint belül",
+        "mass_tile": "Egy 75,5 g-os tojás tömege",
+        "turgor_tile": "Nyomás a falra",
+        "burst_tile": "Kipukkad ez alatt",
+        "status": {
+          "endless": "Tiszta vízben mindig több áramlik be, mint ki; ebben a modellben a tojás sosem jut nyugalomba. Most a térfogata {{now}} %.",
+          "swells": "Kívül kevesebb az oldott anyag, mint belül: víz áramlik be, amíg a sejt térfogata {{end}} % nem lesz. Most {{now}} %.",
+          "keeps": "Kívül és belül majdnem ugyanannyi az oldott anyag: a sejt megtartja a méretét, a végén {{end}} %. Most {{now}} %.",
+          "shrinks": "Kívül több az oldott anyag, mint belül: víz áramlik ki, amíg a térfogatból {{end}} % marad. Most {{now}} %.",
+          "bursts": "Kívül túl kevés az oldott anyag: a vörösvértest gömbbé duzzad, aztán kipukkad. Most a térfogata {{now}} %.",
+          "burst": "{{t}} s után a vörösvértest gömb volt. A hártyája nem nő vele, ezért kipukkadt.",
+          "crisp": "A sejt a falának feszül, most {{now}} bar, a végén {{end}} bar nyomással. Ez tartja mereven a levelet.",
+          "soft": "A végén a sejt már csak {{end}} bar nyomással feszül a falának: a levél majdnem fonnyadt. Most {{now}} bar.",
+          "limp": "Kívül több az oldott anyag, mint a sejtben, amely olyan erős, mint literenként {{same}} g. Vizet veszít, és a végén már nem feszül a falának: a levél megfonnyad. Most {{now}} bar."
+        }
+      },
+      "model": {
+        "intro": "A vízmolekulák átjutnak a hártyán, az oldott részecskék nem. Nekiütődnek, és nem tudnak átmenni. Ebből nyomáskülönbség lesz, amely a vizet arra az oldalra viszi, ahol több az oldott anyag. Ez az ozmózis. Az a nyomás, amely a vizet éppen megállítja, az ozmózisnyomás.",
+        "pressure": "Az ozmózisnyomás az oldott részecskék számát követi, bármilyenek is, és a hőmérsékletet, mint egy gáz nyomása. Jacobus van ’t Hoff az 1880-as években találta meg ezt. Egy mól 6,02·10²³ részecske.",
+        "pressure_numbers": "A tojásfehérje −0,45 °C-on fagy meg. Ebből literenként 0,24 mol oldott részecske következik, 20 °C-on 5,9 bar: annyi, mint egy 60 m magas vízoszlop lábánál.",
+        "flow": "A v térfogat addig nő, amíg belül több az oldott anyag, mint kívül. A visszanyomó fal ez ellen számít. Ahogy a sejt duzzad, a tartalma hígul, és a befelé húzás gyengül.",
+        "why": "Gyakran mondják, hogy a víz egyszerűen onnan, ahol több a víz, oda vándorol, ahol kevesebb. Gerald Manning és Alan Kay 2023-ban kifejtette, miért nem elég ez magyarázatnak: a hártya visszataszítja az oldott részecskéket, és ez okozza a nyomáskülönbséget. A képletek ugyanazok.",
+        "rest": "Fal nélkül a víz akkor nyugszik meg, ha belül és kívül ugyanannyi az oldott anyag. Tiszta vízben nincs nyugalom.",
+        "egg_numbers": "Ezért duzzad a tojás a vízben egyre tovább: a modellben két nap alatt a térfogata 178 %-ára. Egy valódi tojás megfeszíti a hártyáját, és egyszer elszakad; ezt itt nem számítjuk.",
+        "red_numbers": "Literenként 9 g sóban a vörösvértest megtartja térfogatának 97 %-át. Ezért ilyen erős az infúziós sóoldat. Tiszta vízben gömbbé duzzad, térfogatának 1,45-szörösére, és a modellben 0,5 s után kipukkad. A határ literenként 4,6 g sónál van. Egy 71 fős vizsgálatban a 45 nő közül egy 25 fős csoportnál a vörösvértestek fele 4,2 és 4,7 g között pukkadt ki, ez a középső tartomány; másoknál az érték alacsonyabb vagy magasabb volt.",
+        "wall": "A növény sejtjének fala van. Kissé enged, és visszanyom. A víz akkor nyugszik meg, ha ez a nyomás, a turgor, kiegyenlíti a különbséget.",
+        "leaf_numbers": "Tiszta vízben a sejt itt 4,3 bar nyomással feszül a falának. Nem pukkad ki, hanem feszes lesz. Literenként 5,8 g sótól már egyáltalán nem feszül. Ez a határ egy itt feltételezett értékből következik: 0,2 mol/L a sejtben. Ezzel a vízbeli nyomás a vörös libatopnál mért 3 és 5 bar közé esik. Fejes salátára nem akadt ilyen mérés.",
+        "reverse": "Ha az ozmózisnyomásnál erősebben nyomják, a víz visszafelé folyik. Így lesz a tengervízből ivóvíz."
+      },
+      "computed": {
+        "system": "Egy egyenlet a térfogatra, 4000 kis lépésben, Runge és Kutta szabálya szerint számolva. Amikor a vörösvértest gömb lesz, a számítás véget ér.",
+        "half": "A nyugalom közelében a távolság mindig ugyanannyi idő alatt feleződik, mint a bomlásnál. Fal nélkül a második tört elmarad.",
+        "pace": "Literenként 9 g sóban a vörösvértest felezési ideje 0,24 s, a hártyája mért áteresztőképességéből számolva. A levél sejtjénél a mért 20 s szerepel. A tojás tempója az iskolai kísérlet egyetlen tojásához van illesztve, amely 75,5-ről 110 g-ra nőtt; ezért semmit sem ellenőriz. Egy másik kísérletben a tojások körülbelül háromszor ilyen gyorsan ittak.",
+        "left_out": "A törvény híg oldatokra érvényes. Literenként 35 g sóra 29,2 bar adódik; a tengervízé körülbelül 27,4. Kimaradt, hogy a tojás hártyája a kis részecskéket csak egy ideig tartja vissza, hogy az ecetben már víz és sav jutott a tojásba, hogy a levél sejtjében sem minden víz, hogy a víz a hártyánál csak lassan keveredik, és az, amit egy élő sejt maga tesz."
+      },
+      "sweet": {
+        "salad": "A salátalevél azért merev, mert a sejtjei tele vannak vízzel, és a falaiknak feszülnek. Ha az öntetben több az oldott anyag, mint a sejtekben, például só, akkor víz áramlik ki. A falakra nehezedő nyomás eltűnik, és a levél megfonnyad. A megfonnyadt répa vízben újra ropogós lesz: ott a víz visszaáramlik.",
+        "count": "A részecskék számítanak, nem a grammok. A konyhasó a vízben két ionra válik, és a részecskéi könnyűek: literenként 9 g 7,5 bar nyomást ad. 9 g cukor csak 0,6 bart. Ezért már egy kevés só is vizet von el egy levéltől.",
+        "dressing": "Az igazi salátánál van még valami. Egy viaszréteg távol tartja az öntetet a levéltől, az olaj viszont átjut rajta. Az America’s Test Kitchen próbájában az a saláta volt 15 perc után a legfonnyadtabb, amely először olajat kapott."
+      },
+      "symbols": {
+        "Pi": "ozmózisnyomás",
+        "c": "oldott részecskék egy literben",
+        "R": "gázállandó, 0,08314",
+        "T": "hőmérséklet az abszolút nullától",
+        "i": "részecskék molekulánként: konyhasónál 2, cukornál 1",
+        "m": "az egy literben oldott anyag",
+        "M": "egy mól tömege: konyhasó 58,44, cukor 342,3, szőlőcukor 180,16",
+        "v": "a sejt térfogata, 1 a saját mérete",
+        "t": "idő",
+        "kappa": "milyen könnyen jut át a víz a hártyán",
+        "ci": "oldott részecskék belül",
+        "ca": "oldott részecskék kívül",
+        "P": "a fal nyomása, a turgor; fal nélkül 0",
+        "n": "részecskék a sejtben, osztva a saját térfogatával",
+        "b": "a sejt azon része, amely nem vesz részt a duzzadásban és a zsugorodásban",
+        "vend": "térfogat nyugalomban",
+        "eps": "milyen merev a fal, itt 30 bar; fal nélkül 0",
+        "half": "felezési idő"
+      }
+    },
+    "checks": {
+      "cases": {
+        "osmosis": {
+          "glucose": {
+            "title": "Szőlőcukor 37 °C-on: 7,6 atm",
+            "setting": "Literenként 54,05 g szőlőcukor, 0,30 mol/L, 37 °C-on.",
+            "reads": "OpenStax: 0,30 mol/L szorozva 0,08206 L·atm/(mol·K)-nel és 310 K-nel 7,6 atm.",
+            "why": "Az ozmózisnyomást egy tankönyv kidolgozott példáján ellenőrzi. A könyv a 310,15 K-t 310-re kerekíti."
+          },
+          "pfeffer": {
+            "title": "Pfeffer cukra: kétharmad atmoszféra",
+            "setting": "Literenként 10 g cukor, 15 °C.",
+            "reads": "Van ’t Hoff a Nobel-előadásában: az egyszázalékos cukoroldat nyomása nem kevesebb, mint 2/3 atm.",
+            "why": "A nyomást az első pontos mérésen ellenőrzi, amelyet Wilhelm Pfeffer végzett 1877-ben. Az előadás nem ad meg hőmérsékletet; 15 °C-kal az oldal 3,6 %-kal magasabb."
+          },
+          "saline": {
+            "title": "Sóoldat: 308 mmol részecske",
+            "setting": "Literenként 9 g konyhasó.",
+            "reads": "Wikipédia: 0,90 % konyhasó 308 mOsm/L, vagyis literenként 308 mmol oldott részecske.",
+            "why": "Azt ellenőrzi, hogy a konyhasó kétszer számít: minden molekulája két ionra válik."
+          },
+          "burst": {
+            "title": "Ahol a vörösvértestek kipukkadnak",
+            "setting": "Egy vörösvértest literenként 4,6 g konyhasóban.",
+            "reads": "Egy 71 fős vizsgálatban a 45 nő közül egy 25 fős csoportnál literenként 4,2 és 4,7 g só között pukkadt ki a vörösvértestek fele, ez a középső tartomány; másoknál az érték alacsonyabb vagy magasabb volt. Az összevetés a középpel, 4,45-dal történik.",
+            "why": "A modell határát mért vörösvértesteken nagyjából ellenőrzi: a tartomány egy kiválasztott csoporté, nem mindenki átlaga. A határ nincs illesztve. 104 µm³ körüli 137 µm² hártyából és a térfogat azon 46 %-ából következik, amely nem vesz részt az ozmózisban (csak 39 % nem víz). Az oldal 3,9 %-kal a közép fölött van."
+          },
+          "sea": {
+            "title": "Tengervíz: körülbelül 27 atm",
+            "setting": "Literenként 35 g konyhasó, 20 °C.",
+            "reads": "Wikipédia: a tengervíz ozmózisnyomása körülbelül 27 atm, literenként mintegy 35 g sóval.",
+            "why": "Megmutatja, hol lesz pontatlan a híg oldatok törvénye: az oldal 6,7 %-kal magas. A tengerben a konyhasón kívül más sók is vannak, és az ionjai zavarják egymást."
+          },
+          "halfday": {
+            "title": "A tojás tizenkét óra után: 94,7 g",
+            "setting": "Egy héj nélküli tojás, 75,5 g, 12 óra tiszta vízben.",
+            "reads": "A mért adat 75,5 g az elején és 110,0 g a kísérlet után. Közben a tojásban lévő víz négyzete egyenletesen nő: az idő felénél pontosan középen van.",
+            "why": "A kis lépésekben végzett számítást egy lépések nélküli képleten ellenőrzi. Maga a tempó ehhez a tojáshoz van illesztve.",
+            "step": "Ha w a tojásban lévő víz, az egyenlet tiszta vízben dw/dt = κ·n/w. Így w² minden órában ugyanannyival nő."
+          }
+        }
+      },
+      "symbols": {
+        "osmosis_Pi": "ozmózisnyomás",
+        "osmosis_c": "oldott részecskék egy literben",
+        "osmosis_b": "a duzzadásban részt nem vevő rész, 0,46",
+        "osmosis_ci": "részecskék a sejt egy liter vizében, 0,29",
+        "osmosis_cb": "kinti részecskék, amelyeknél a vörösvértest kipukkad",
+        "osmosis_A": "a hártya felülete, 137",
+        "osmosis_V": "a vörösvértest térfogata, 104",
+        "osmosis_w": "víz a tojásban, osztva a kezdeti térfogattal",
+        "osmosis_vb": "térfogat gömbként, a sajátjának többszöröseként"
+      }
+    }
+  }
+}

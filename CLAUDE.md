@@ -121,7 +121,7 @@ frontend/src/
 * **The engine stays pure** and is the authority. A number on a page is the
   engine's: the time loops that must answer a hand at 60 frames a second are
   ported to `simulate/` and **held to the engine** by
-  `scripts/write-experiments-cases.py` → `engine-cases.json`, checked from
+  `scripts/write-experiments-cases.py` → `simulate/cases/`, checked from
   both sides (`tests/unit/test_experiments_browser.py`, `simulate.test.ts`).
   Change both sides and rewrite the cases in one commit.
 * **A checked exhibit's engine is changed only on purpose**: an admin's check
@@ -139,7 +139,9 @@ frontend/src/
   routes go under the budget in `security.py`.
 * **Seven languages** (`de-CH` formal, Swiss spelling, the fallback; `en`,
   `es`, `fr`, `it`, `hu`, `zh`): every visible string is a key in all seven;
-  a new wording gets a line in `docs/translations.md`.
+  a new wording gets a line in `docs/translations.md`. An exhibit's own words stand in
+  `locales/exhibits/<exhibit>/<code>.json` and load with its page, as its checks do
+  (`features/experiments/checks/`): nothing of one exhibit goes into the entry chunk.
 * **Every key the browser stores** is spelt once in
   `shared/lib/storage-keys.ts` and listed on the privacy page.
 * **Reuse the kits before writing anything**: `@eifi1/ui-kit` (npm) for every

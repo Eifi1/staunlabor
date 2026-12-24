@@ -1,0 +1,204 @@
+{
+  "experiments": {
+    "rocket": {
+      "at": {
+        "build": "Una botella de plástico vacía de 1,5 litros, con aletas y una nariz, está boca abajo sobre una rampa de lanzamiento. Por el cuello entra algo de agua; después una bomba de bicicleta añade aire hasta que el manómetro marca 4 bar por encima de la presión exterior.",
+        "launch": "Un tirón del disparador suelta la botella: el agua sale disparada por el cuello y el cohete sube silbando decenas de metros. Sin agua solo sale aire y no llega lejos; casi llena, apenas despega.",
+        "question": "Un clásico de las clases de física y de los campamentos: ¿cuánta agua da el vuelo más alto?"
+      },
+      "view": "El cohete de agua: la botella de cerca con {{water}} ml de agua y, al lado, su vuelo, ahora a {{height}} m de altura.",
+      "play": {
+        "title": "Llenar, bombear, lanzar",
+        "hint": "Ajuste el agua y la presión y pulse «Lanzar». A cámara lenta verá salir el agua y, después, el golpe de aire.",
+        "launch": "Lanzar",
+        "again": "De vuelta a la rampa",
+        "fill": "Agua",
+        "fill_hint": "La parte de la botella llena de agua: ahora {{ml}} ml. El resto es aire, que empuja el agua hacia fuera.",
+        "pressure": "Presión",
+        "pressure_hint": "Cuánto sube la bomba la presión del aire en la botella por encima de la exterior, como la muestra el manómetro.",
+        "ready": "En la rampa: {{ml}} ml de agua a {{bar}} bar.",
+        "phase": {
+          "water": "El agua sale disparada.",
+          "air": "El agua ya ha salido; el aire que queda escapa de golpe.",
+          "rise": "Ya nada empuja: el cohete sube solo con su impulso.",
+          "fall": "Arriba del todo, vuelve a caer."
+        },
+        "landed": "Aterrizó a los {{time}} s; su punto más alto estuvo a {{height}} m.",
+        "time": "Tiempo",
+        "height": "Altura",
+        "speed": "Velocidad",
+        "peak": "Punto más alto",
+        "water": "Agua a bordo",
+        "gauge": "Presión en la botella",
+        "caption": "A la izquierda, la botella de cerca; a la derecha, su vuelo en una escala de hasta {{top}} m."
+      },
+      "chart": {
+        "height": "Punto más alto",
+        "fill": "Agua en la botella",
+        "pulse": "con el golpe de aire",
+        "bare": "sin el golpe de aire",
+        "best": "lo más alto: {{fill}} %",
+        "here": "su llenado",
+        "caption": "Cada llenado volado una vez, a su presión. El cohete sube más alto con un {{best}} % de agua, {{height}} m. Sin el golpe de aire tras el agua serían un {{bare}} %, {{bare_height}} m.",
+        "dv": "Velocidad",
+        "ideal": "Solo el agua, sin gravedad ni aire",
+        "first": "Tsiolkovski con el primer chorro",
+        "last": "Tsiolkovski con el último chorro",
+        "most": "hasta el {{fill}} % el aire lo expulsa todo",
+        "trick_caption": "Lo que el agua sola da al cohete, sin gravedad ni resistencia del aire, y los dos límites de la ecuación de Tsiolkovski: calculados con el primer chorro, rápido, y con el último, lento."
+      },
+      "change": {
+        "title": "Modificar el cohete",
+        "hint": "Otra botella, otro cuello, un cohete más pesado, otra forma, y cómo se comporta el aire al expandirse.",
+        "volume": "Botella",
+        "volume_hint": "Cuánto cabe en la botella.",
+        "nozzle": "Cuello",
+        "nozzle_hint": "La abertura del cuello por la que sale el agua: como mucho un tercio del ancho de la botella.",
+        "dry": "Peso en vacío",
+        "dry_hint": "El cohete vacío: botella, aletas y nariz.",
+        "diameter": "Diámetro",
+        "diameter_hint": "Lo ancha que es la botella: de ello depende la resistencia del aire.",
+        "drag": "Coeficiente de resistencia C_d",
+        "drag_hint": "Lo aerodinámico que es el cohete: alrededor de 0,5 para un cohete de botella con nariz y aletas.",
+        "exponent": "Exponente n",
+        "exponent_hint": "Cómo se expande el aire: 1,4 sin calor del exterior (adiabático), 1 si la botella lo mantiene caliente (isotermo). El aire húmedo queda en medio.",
+        "spent": "Tan llena, el aire llega a la presión exterior antes de que salga el agua: {{left}} g de agua vuelan como lastre."
+      },
+      "figures": {
+        "jet": "Primer chorro",
+        "thrust": "Empuje al lanzar",
+        "burn": "Agua fuera tras",
+        "burnout": "Velocidad, agua fuera",
+        "top": "Velocidad tras el golpe de aire",
+        "apogee": "Punto más alto",
+        "flight": "Tiempo de vuelo",
+        "most": "Llenado máximo que se vacía"
+      },
+      "model": {
+        "intro": "El aire bombeado es el resorte; el agua, la masa que el cohete lanza hacia abajo. Tres ecuaciones describen el agua en el cuello de la botella.",
+        "jet": "Bernoulli entre la superficie del agua en la botella y el chorro: la sobrepresión se convierte por completo en movimiento del agua. Se deja fuera el lento movimiento del agua dentro de la botella.",
+        "adiabatic": "El aire se expande mientras sale el agua, demasiado deprisa para tomar calor de la botella: su presión cae, y con ella el chorro. Para aire seco, n = 1,4.",
+        "thrust": "Cada segundo el chorro se lleva ρAu kilogramos a la velocidad u: ese es el empuje, el doble de la sobrepresión sobre el área del cuello.",
+        "numbers": "A 4 bar el agua sale del cuello de 22 mm a 28,3 m/s, y el empuje es de 304 N: el cohete medio lleno acelera a 346 m/s², 35 veces la gravedad. A los 0,105 s el agua ya ha salido; el cohete va entonces a 35,2 m/s y solo está a 1,7 m de altura. El aire que queda empuja 16 ms más y añade 2,3 m/s. Después el cohete sube solo con su impulso hasta 37,3 m, llega arriba a los 2,5 s y aterriza a los 5,6 s.",
+        "rocket": "La ecuación del cohete de Tsiolkovski: sin gravedad ni resistencia del aire, cada gramo de agua que sale a u da al cohete u·dm/m. Con u fija, la suma es el logaritmo de la razón de masas; aquí u cae mientras el aire se expande, y la suma recorre cada gramo.",
+        "limit": "Para la botella medio llena, el agua sola da así 36,6 m/s. Calculado con el primer chorro, rápido, serían 59,4 m/s; con el último, lento, 28,0 m/s: la ecuación de Tsiolkovski es el límite, y la verdad queda entre sus dos versiones. La gravedad y la resistencia del aire le quitan 1,4 m/s en esa décima de segundo."
+      },
+      "symbols": {
+        "u": "Velocidad del chorro de agua",
+        "p": "Presión del aire en la botella",
+        "pa": "Presión del aire exterior",
+        "rho": "Densidad del agua",
+        "V": "Volumen del aire en la botella",
+        "start": "Presión y volumen de aire al lanzar",
+        "n": "Exponente de la expansión: 1,4 adiabático, 1 isotermo",
+        "F": "Empuje",
+        "A": "Área del cuello",
+        "dv": "Ganancia de velocidad",
+        "masses": "Masa del cohete con y sin agua",
+        "y": "Altura",
+        "v": "Velocidad del cohete",
+        "m": "Masa del cohete con agua y aire",
+        "g": "Aceleración de la gravedad",
+        "rho_air": "Densidad del aire exterior",
+        "cd": "Coeficiente de resistencia",
+        "AR": "Sección de la botella",
+        "mdot": "Aire que sale cada segundo",
+        "star": "Presión, densidad y velocidad del sonido en el cuello",
+        "gamma": "Cociente de las capacidades caloríficas del aire, 1,4",
+        "hc": "Altura que el cohete aún gana tras el empuje",
+        "vb": "Velocidad al final del empuje",
+        "M": "Masa del cohete vacío con el aire que queda",
+        "psi": "Resistencia del aire por unidad de masa",
+        "fmax": "Mayor parte de agua que el aire expulsa del todo"
+      },
+      "computed": {
+        "system": "Tres tramos, cada uno un sistema de ecuaciones diferenciales ordinarias, resuelto paso a paso con el método clásico de Runge-Kutta: cada 0,1 ms mientras el cohete empuja, cada 5 ms después. Donde termina un tramo, el paso se corta ahí, partiéndolo por la mitad 60 veces.",
+        "water": "El agua: el volumen del aire crece en lo que sale por el cuello; el empuje tira del cohete hacia arriba, el peso y la resistencia del aire hacia abajo, y su masa disminuye con el agua. Hasta que el empuje supera al peso, se queda en la rampa.",
+        "air": "El golpe de aire: el aire que queda sale por el cuello mientras su presión supere la exterior. Por encima de 1,89 veces alcanza en el cuello la velocidad del sonido y no va más rápido (flujo bloqueado); por debajo, se expande hasta la presión exterior.",
+        "coast": "Después el cohete sube solo con su impulso, contra su peso y la resistencia del aire. Para este tramo hay una solución cerrada: la altura que aún gana.",
+        "check": "Los pasos están comprobados: el tiempo hasta que sale el agua, contra la integral sobre el volumen de aire, hasta una milmillonésima; el empuje del agua sin gravedad ni aire, contra la suma de Tsiolkovski; la subida, contra la solución cerrada de arriba.",
+        "left_out": "Se deja fuera: el lento movimiento del agua dentro de la botella; la inercia del agua y la gravedad aparente en la botella acelerada, que en gran parte se anulan; que al final salen aire y agua mezclados, lo que cuesta empuje, mientras que otras cosas dejadas fuera añaden algo: con el golpe de aire el modelo queda a menos de un 4 % de tres de los cuatro vuelos medidos por Fischer y sus colegas y un 11 % por debajo del cuarto, sin él entre un 10 y un 24 % por debajo de los cuatro; la niebla de vapor que se condensa; la rampa, la botella que se dilata con la presión, el viento y la inclinación. El cohete sube en vertical y cae en vertical, sin paracaídas."
+      },
+      "sweet": {
+        "why": "¿Por qué no tanta agua como sea posible? El agua es la masa que el cohete expulsa, y más agua da más empuje mientras el aire apriete. Pero cada mililitro de agua le quita sitio al aire: con poco aire su presión cae deprisa, el chorro se frena y la última agua vuela con el cohete en lugar de empujarlo.",
+        "water": "A partir de cierto llenado, el aire llega a la presión exterior antes de que salga el agua. A 4 bar es un 68 %; lo que se llene por encima vuela como lastre.",
+        "most": "El aire expulsa toda el agua mientras pueda expandirse, de la presión inicial a la exterior, más de lo que ocupa el agua.",
+        "pulse": "El agua sola, sin gravedad ni aire, da lo máximo con un 38 % de agua, 38,8 m/s. El aire que aún sale después ayuda más donde había poca agua: con él, a 4 bar, el cohete sube más alto con un 28 % de agua, 43,8 m; sin él serían un 38 % y 36,4 m. Un tercio, la regla práctica, sube 43,4 m, menos de un 1 % por debajo del mejor: el máximo es ancho. Sin agua, el cohete sube 13,6 m solo con el aire; con un 80 %, apenas 3,1 m."
+      }
+    },
+    "checks": {
+      "cases": {
+        "rocket": {
+          "flight": {
+            "title": "Un vuelo medido",
+            "setting": "El lanzamiento 1 de Fischer y sus colegas: 1 l, 350 ml de agua, 3,5 bar absolutos frente a su presión exterior de 1 bar (2,5 bar por encima), 143 g en vacío, 8 cm de ancho. Tomado del resto de su artículo: su tobera de 9 mm, C_d = 0,6 y n = 1,35.",
+            "reads": "Medido, leído en el vídeo con una regla junto a la rampa: 17,5 ± 0,5 m.",
+            "why": "Mide todo el modelo con un vuelo real: la página da 17,4 m, un 0,3 % menos. Se permite un 5 %: la medición misma es precisa al 3 %, y la tobera, C_d y n están supuestos. Sin el golpe de aire el modelo daría 15,5 m, un 11 % de menos, así que el caso comprueba también el golpe de aire."
+          },
+          "burn": {
+            "title": "Hasta que sale el agua",
+            "setting": "Como arriba; se calcula paso a paso hasta que el aire llena toda la botella.",
+            "reads": "Con p·Vⁿ = p₀·V₀ⁿ y el chorro de Bernoulli, el tiempo de combustión es la integral t_b = (1/A)·√(ρ/2)·∫ dV/√(p₀V₀ⁿV⁻ⁿ − p_a) de V₀ al volumen de la botella.",
+            "why": "Comprueba los pasos de la página en el tiempo contra una integral sobre el volumen de aire: 0,105 s, hasta una milmillonésima. Un aire que se expandiera mal (isotermo en lugar de adiabático) daría otro tiempo."
+          },
+          "reference": {
+            "title": "Un cálculo publicado",
+            "setting": "El cohete de Fischer y sus colegas: 1 l, 0,35 l de agua, 3 bar absolutos (2 bar por encima de la exterior), una tobera de 9 mm, 125 g en vacío, 8 cm de ancho, C_d = 1, aire húmedo con n = 1,35.",
+            "reads": "Su solución de Runge-Kutta de las mismas ecuaciones: v_b ≈ 15,32 m/s cuando sale el agua, a 2,71 m de altura.",
+            "why": "Comprueba toda la fase del agua contra el cálculo de otros: la página da 15,27 m/s a 2,70 m, un 0,34 % más lento. La fuente toma 1 bar de presión exterior en lugar de 1,013 bar, g = 9,81 y 1,8 g de aire en lugar de 2,3 g a 20 °C; por eso se permite un uno por ciento."
+          },
+          "tsiolkovsky": {
+            "title": "La ecuación del cohete de Tsiolkovski",
+            "setting": "La botella de la página, calculada sin gravedad ni resistencia del aire, solo con el agua.",
+            "reads": "Sin fuerzas exteriores, −m·dv = v_e·dm; con v_e fija, de ahí sale Δv = v_e·ln(m₀/m_f).",
+            "why": "Comprueba los pasos de la página en el tiempo contra una suma sobre el agua: 36,60 m/s, hasta una milmillonésima. Como el chorro se frena, queda entre Tsiolkovski con el primer chorro (59,4 m/s) y con el último (28,0 m/s).",
+            "step": "La fuente toma v_e como fija. Aquí v_e cae con la presión: cada gramo de agua da dv = u·dm/m con la u con que sale, así que Δv = ∫ u·dm/m sobre el agua, con dm = ρ·dV, u de Bernoulli y la presión de p·Vⁿ."
+          },
+          "coast": {
+            "title": "La subida sin empuje",
+            "setting": "La botella de la página, del final del golpe de aire al punto más alto.",
+            "reads": "Con la resistencia del aire ψv², ψ = ρ_L·C_d·A_R/(2M), el cohete aún gana h_c = (1/(2ψ))·ln(1 + ψ·v²/g) tras el empuje.",
+            "why": "Comprueba los pasos de 5 ms contra la solución cerrada: 37,29 m, hasta una milmillonésima. M es el cohete vacío con el aire que queda. Una resistencia con el signo equivocado o sin el factor ½ se notaría."
+          },
+          "best": {
+            "title": "El mejor llenado",
+            "setting": "La botella de la página a 4 bar; se busca el llenado con el que sube más alto.",
+            "reads": "Como regla práctica, un tercio de la botella, dentro de un máximo ancho; el valor exacto se encuentra mejor probando.",
+            "why": "Mide el modelo con la regla práctica: lo más alto con un 28,5 % en lugar de un 33,3 %, un 15 % de diferencia. Sin el golpe de aire sería un 38 %; un tercio queda en medio y sube solo un 0,8 % menos que el mejor. Una regla práctica para cualquier botella y presión: se permite un quinto de diferencia."
+          }
+        }
+      },
+      "symbols": {
+        "rocket_hmes": "Punto más alto medido",
+        "rocket_hmax": "Punto más alto del modelo",
+        "rocket_Pa": "Presión del aire exterior",
+        "rocket_rho": "Densidad del agua",
+        "rocket_ve": "Velocidad del chorro",
+        "rocket_y": "Altura del cohete",
+        "rocket_Ae": "Área de la tobera",
+        "rocket_tb": "Tiempo de combustión, hasta que sale el agua",
+        "rocket_V": "Volumen de aire en la botella",
+        "rocket_V0": "Volumen de aire al lanzar",
+        "rocket_Vb": "Volumen de la botella",
+        "rocket_p0": "Presión al lanzar",
+        "rocket_n": "Exponente de la expansión",
+        "rocket_v": "Velocidad del cohete",
+        "rocket_D": "Factor de resistencia ½·ρ_L·C_d·A_R",
+        "rocket_M": "Masa del cohete vacío",
+        "rocket_mair": "Masa del aire en la botella",
+        "rocket_dv": "Ganancia de velocidad",
+        "rocket_m0": "Masa con el agua",
+        "rocket_mf": "Masa sin el agua",
+        "rocket_u": "Velocidad del chorro cuando sale la masa dm",
+        "rocket_m": "Masa del cohete",
+        "rocket_hc": "Altura que aún se gana tras el empuje",
+        "rocket_psi": "Resistencia del aire por unidad de masa",
+        "rocket_vmax": "Velocidad al final del empuje",
+        "rocket_rhoair": "Densidad del aire exterior",
+        "rocket_cd": "Coeficiente de resistencia",
+        "rocket_AR": "Sección del cohete",
+        "rocket_fill": "Parte de la botella llena de agua"
+      }
+    }
+  }
+}

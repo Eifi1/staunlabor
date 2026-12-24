@@ -1,0 +1,148 @@
+{
+  "experiments": {
+    "caustic": {
+      "at": {
+        "cup": "Eine Tasse Kaffee steht in der Sonne, oder ein Ring liegt unter einer Lampe auf dem Tisch. Innen, auf dem Kaffee oder auf dem Tisch, erscheint eine helle Kurve: zwei Bögen, die sich in einer scharfen Spitze treffen.",
+        "heart": "Die Spitze zeigt immer vom Licht weg. Dreht man die Tasse, bleibt die Kurve, wo sie ist; geht man mit einer Lampe um sie herum, dreht sich die Kurve mit.",
+        "lamp": "Hält man die Lampe direkt an den Rand, wird die Kurve runder, und ihre Spitze rückt näher zur Mitte: eine echte Herzform, die Kardioide."
+      },
+      "cup_view": "Die Tasse von oben: das Licht, das hineinfällt, und die helle Kurve auf dem Kaffee",
+      "play": {
+        "title": "Licht in die Tasse",
+        "hint": "Ziehen Sie die Sonne oder die Lampe um die Tasse, und geben Sie dem Licht mehr Strahlen, bis die helle Kurve hervortritt.",
+        "light": "Licht",
+        "lights": {
+          "sun": "Sonne",
+          "lamp": "Lampe"
+        },
+        "reflections": "Reflexionen an der Wand",
+        "reflections_value": {
+          "1": "Eine",
+          "2": "Zwei"
+        },
+        "rays": "Strahlen",
+        "rays_hint": "Mit wie vielen Strahlen das Licht gezeichnet wird, jeder mit gleich viel Licht: Bei wenigen sieht man jeden einzeln, bei vielen nur noch, wo sie sich häufen.",
+        "direction": "Licht kommt von",
+        "direction_hint": "Die Richtung des Lichts, von der Mitte der Tasse aus gesehen: 0° von rechts, 90° vom oberen Bildrand.",
+        "curve": "Kurve zeigen",
+        "curve_hint": "Zeichnet die berechnete Kurve, die die Strahlen berühren, gestrichelt, und markiert, wo sich die mittleren Strahlen treffen.",
+        "sun": "Sonne",
+        "lamp": "Lampe",
+        "far": "{{distance}} R entfernt",
+        "caption": "Die Tasse von oben, ihr Radius R. Hell, wo sich viele Strahlen kreuzen. Ziehen Sie die Sonne oder die Lampe.",
+        "status": "Die mittleren Strahlen treffen sich {{meet}} R von der Mitte, auf der vom Licht abgewandten Seite: die Spitze des Herzens.",
+        "status_second": "Nach der zweiten Reflexion treffen sie sich wieder, {{meet}} R von der Mitte, auf der Seite des Lichts."
+      },
+      "figures": {
+        "meet": "Spitze ab Mitte",
+        "length": "Länge der Kurve",
+        "meet_second": "Zweite Spitze ab Mitte",
+        "length_second": "Länge der zweiten Kurve"
+      },
+      "change": {
+        "title": "Die Lampe wegrücken",
+        "hint": "Rücken Sie die Lampe vom Rand immer weiter weg: Ihr Licht wird dem der Sonne immer ähnlicher.",
+        "distance": "Abstand der Lampe von der Mitte",
+        "distance_hint": "In Radien R der Tasse: 1 ist auf dem Rand. Wer den Regler bewegt, schaltet auf die Lampe.",
+        "chart_hint": "Wo sich die mittleren Strahlen treffen, über dem Abstand der Lampe: von R/3 mit der Lampe am Rand gegen R/2, den Wert der Sonne.",
+        "chart": {
+          "lamp": "Lampe",
+          "sun": "Sonne",
+          "meet": "Spitze ab Mitte",
+          "distance": "Abstand der Lampe"
+        }
+      },
+      "model": {
+        "intro": "Von oben gesehen ist die Wand der Tasse ein runder Spiegel. Ein Lichtstrahl, der auf sie trifft, wird im selben Winkel zurückgeworfen, in dem er kam.",
+        "reflect": "Die Richtung des Strahls vor und nach der Wand: an der Normalen der Wand gespiegelt, also Ausfallswinkel gleich Einfallswinkel.",
+        "cross": "Strahlen, die die Wand ein wenig voneinander entfernt treffen, werden ein wenig verschieden zurückgeworfen und kreuzen sich. Wo sich benachbarte Strahlen kreuzen, häuft sich das Licht: auf der Kurve, die jeder zurückgeworfene Strahl berührt, der Kaustik.",
+        "touch": "Wie weit von der Wand ein Strahl die Kurve berührt: aus dem Winkel, in dem er auf die Wand trifft, und daraus, wie weit zurück sein Licht herkommt (Coddingtons Gleichung für einen runden Spiegel).",
+        "sun": "Die Sonne ist so weit weg, dass 1/s null ist: Jeder Strahl berührt die Kurve nach einem Viertel seines Wegs quer durch die Tasse. Für den mittleren Strahl, θ = 0, ist das R/2: Die Spitze des Herzens liegt halbwegs zwischen Wand und Mitte, im Brennpunkt eines runden Spiegels.",
+        "nephroid": "Zusammen zeichnen die Sonnenstrahlen eine halbe Nephroide, die «Nierenkurve»: Der Strahl, der die Wand beim Winkel φ trifft, berührt sie in diesem Punkt (die Sonne links, die Mitte bei null).",
+        "lamp": "Eine Lampe am Rand schickt ihr Licht aus s = 2R·cos θ: Jeder Strahl berührt die Kurve nach einem Drittel seines Wegs. Die Strahlen zeichnen die Kardioide, die «Herzkurve»: Ihre Spitze liegt R/3 von der Mitte, und von dort aus, beim Winkel ψ zur Richtung der Lampe, liegt die Kurve r entfernt.",
+        "twice": "Folgt man den Strahlen durch eine zweite Reflexion, berühren sie eine zweite Kurve. Ihre Spitze liegt auf der Seite des Lichts: ein Viertel des Radius von der Mitte bei der Sonne, ein Fünftel bei einer Lampe am Rand."
+      },
+      "symbols": {
+        "d": "Richtung des Strahls vor der Wand",
+        "r_out": "Richtung des Strahls nach der Wand",
+        "n": "Normale der Wand, aus der Tasse hinaus",
+        "s": "Abstand zurück entlang des Strahls bis dorthin, woher sein Licht kommt",
+        "s_touch": "Abstand von der Wand bis zum Punkt, wo der Strahl die Kurve berührt",
+        "R": "Radius der Tasse",
+        "theta": "Winkel, in dem der Strahl auf die Wand trifft, gegen ihre Normale",
+        "xy": "Punkt der Kurve, von der Mitte der Tasse aus",
+        "phi": "Wo der Strahl die Wand trifft, als Winkel rund um die Tasse",
+        "r": "Abstand der Kurve von ihrer Spitze",
+        "psi": "Winkel zur Richtung der Lampe"
+      },
+      "sweet": {
+        "near": "Der Trick: Strahlen nahe der Mitte kreuzen die Mittellinie fast alle am selben Punkt. Ein Strahl, ein Fünftel des Radius neben der Mitte, kreuzt sie nur 0.01 R weiter aussen als der mittlere Strahl. Dort landet das Licht vieler Strahlen zusammen: die Spitze des Herzens.",
+        "arcs": "Strahlen weiter aussen kreuzen immer weiter von der Mitte: einen halben Radius daneben bei 0.58 R, sieben Zehntel daneben bei 0.70 R. Jeder berührt die Kurve, bevor er kreuzt, und zusammen zeichnen sie ihre zwei Bögen – hell, weil dort jeder Strahl seine Nachbarn auf sich hat.",
+        "lamp": "Eine Lampe am Rand ist nah: Ihre Strahlen kommen steiler zurück und kreuzen näher an der Mitte, R/3 von ihr. Je weiter weg die Lampe, desto näher kommt ihre Spitze der der Sonne, R/2.",
+        "chart_hint": "Wo jeder einmal zurückgeworfene Strahl die Linie vom Licht durch die Mitte kreuzt, über seinem Abstand von der Mitte. Wo die Kurve flach ist, landen viele Strahlen fast am selben Ort.",
+        "chart": {
+          "sun": "Sonne",
+          "lamp": "Lampe am Rand",
+          "crossing": "Kreuzung, ab Mitte",
+          "offset": "Abstand des Strahls von der Mitte"
+        }
+      },
+      "computed": {
+        "system": "Die Seite verfolgt jeden Strahl mit Vektoren: von dort, wo er den Rand überquert, bis zur Wand, dort zurückgeworfen, quer hinüber zur Wand und bei zwei Reflexionen noch einmal; dort endet das Licht. Das Bild ist die Länge jedes Strahls in jeder von 240 × 240 Zellen, auf dem Bildschirm mit den Nachbarzellen geglättet, jeder Strahl mit gleich viel Licht: die der Sonne gleichmässig über die Breite der Tasse, die der Lampe gleichmässig über ihre Winkel.",
+        "curve": "Die gestrichelte Kurve ist der Punkt jedes Strahls nach Coddingtons Gleichung, für 2001 Strahlen von einem Rand zum andern. Die Tests halten sie dorthin, wo sich zwei haarscharf benachbarte Strahlen kreuzen, die der Sonne an die Nephroide und die der Lampe an die Kardioide. Die Kurve der Sonne ist 3 R lang, anderthalbmal so lang, wie die Tasse breit ist; die Kardioide 16/3 R, etwa 5.33 R.",
+        "check": "Im Bild der Sonne liegt die hellste Zelle an der Spitze des Herzens. Gerechnet wird in Ihrem Browser, mit denselben Formeln wie im Rechenkern der Seite.",
+        "left_out": "Weggelassen: die dritte Dimension. In einer Tasse kommt das Licht von oben über den Rand; die Wand steht senkrecht, also lenkt sie den Weg des Lichts quer durch die Tasse wie hier und lässt seine Neigung, wie sie ist, und die Kurve von oben gesehen ist diese. Aber die nahe Wand beschattet einen Teil des Kaffees, und bei hoher Sonne erreicht Licht, das tief an der Wand zurückgeworfen wird, den Kaffee vor der Kurve. Die Wand wirft hier alles Licht zurück, unter jedem Winkel; Glasur wirft nur einen Teil zurück, ein polierter Ring das meiste. Das Licht wird durch eine oder zwei Reflexionen verfolgt, nicht mehr. Die Grösse der Sonne, die die Spitze etwas verwischt, und die Farben des Lichts sind ebenfalls weggelassen."
+      }
+    },
+    "checks": {
+      "cases": {
+        "caustic": {
+          "nephroid": {
+            "title": "Die Kurve der Sonne ist die Nephroide",
+            "setting": "Sonne von unten; der Strahl, der die Wand bei φ = 60° trifft, einen halben Radius neben der Mitte.",
+            "reads": "Parallele Strahlen, von einem Halbkreis mit Radius 4 zurückgeworfen, berühren eine Nephroide: der Strahl vom Kreispunkt 4(cos φ, sin φ) im Punkt (3 cos φ + cos 3φ, 3 sin φ + sin 3φ). Für die Tasse durch 4 geteilt.",
+            "why": "Prüft die gezeichnete Kurve Punkt für Punkt: Die Seite setzt den Punkt mit Coddingtons Gleichung auf den verfolgten Strahl, die Quelle mit der Formel der Nephroide. Beide finden ihn √7/4 = 0.661 R von der Mitte."
+          },
+          "cusp": {
+            "title": "Die Spitze: der halbe Radius",
+            "setting": "Sonne von links; der mittlere Strahl.",
+            "reads": "Die Brennweite eines runden Spiegels ist sein halber Radius: Die mittleren Strahlen treffen sich R/2 vor der Wand, also R/2 von der Mitte.",
+            "why": "Prüft die Spitze des Herzens, die Zahl, die die Seite nennt: 0.5 R von der Mitte, auf der von der Sonne abgewandten Seite."
+          },
+          "length": {
+            "title": "Die Länge der Kurve der Sonne",
+            "setting": "Sonne von links, eine Reflexion.",
+            "reads": "Die Nephroide ist 24a lang; auf dem Kreis der Quelle mit Radius 4 hat sie a = 1, in der Tasse also a = R/4.",
+            "why": "Prüft die Kurve als Ganzes, nicht einen Punkt: 3 R. Die Seite misst sie als 2000 gerade Stücke, die ihre Bögen um 4 · 10⁻⁷ ihrer Länge abkürzen.",
+            "step": "Die Sonne beleuchtet eine Hälfte der Wand, also zeichnen ihre Strahlen eine Hälfte der Nephroide, von Wand zu Wand durch die Spitze: 24a/2 = 12a = 3R."
+          },
+          "cardioid": {
+            "title": "Eine Lampe am Rand: die Kardioide",
+            "setting": "Lampe am Rand, rechts; der mittlere Strahl.",
+            "reads": "Eine Lichtquelle auf dem Rand eines Kreises: Die zurückgeworfenen Strahlen berühren die Kardioide r = 2(1 + cos φ), der Kreis mit Radius 3 und Mitte (1, 0), die Lampe rechts. Ihre Spitze, wo r = 0, ist der Ursprung: 1 von der Kreismitte, ein Drittel des Radius.",
+            "why": "Prüft die Kurve der Lampe: ihre Spitze R/3 von der Mitte, auf der von der Lampe abgewandten Seite, näher an der Mitte als die der Sonne bei R/2."
+          },
+          "twice": {
+            "title": "Nach einer zweiten Reflexion",
+            "setting": "Sonne von links, zwei Reflexionen; der mittlere Strahl.",
+            "reads": "1/d_o + 1/d_i = 1/f mit f = R/2: Die mittleren Strahlen, R/2 vor der fernen Wand gesammelt, sind 3R/2 vor der nahen Wand, die sie 3R/4 vor sich wieder sammelt.",
+            "why": "Prüft die Spitze der zweiten Kurve: R/4 von der Mitte, auf der Seite der Sonne.",
+            "step": "Die Spiegelgleichung der Quelle, zweimal angewandt: Der Punkt der ersten Reflexion ist der Gegenstand der nahen Wand, d_o = 2R − R/2 = 3R/2; dann gibt 1/d_i = 2/R − 2/(3R) den Abstand d_i = 3R/4, und R − 3R/4 = R/4."
+          }
+        }
+      },
+      "symbols": {
+        "caustic_point": "Punkt der Kurve, den der Strahl berührt, auf einem Kreis mit Radius 4",
+        "caustic_phi": "Punkt des Kreises, an dem der Strahl zurückgeworfen wird, als Winkel",
+        "caustic_f": "Brennweite",
+        "caustic_R": "Radius der Tasse",
+        "caustic_meet": "wo sich die mittleren Strahlen treffen, ab Mitte",
+        "caustic_L": "Länge der Kurve",
+        "caustic_a": "Grösse der Nephroide, der Radius ihres Rollkreises",
+        "caustic_r": "Abstand der Kardioide von ihrer Spitze",
+        "caustic_do": "Gegenstandsweite",
+        "caustic_di": "Bildweite"
+      }
+    }
+  }
+}

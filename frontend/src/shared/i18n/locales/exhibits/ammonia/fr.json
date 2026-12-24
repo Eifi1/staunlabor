@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "ammonia": {
+      "at": {
+        "air": "L’air est surtout fait d’azote, et les plantes ont besoin d’azote pour pousser. Mais la plupart ne peuvent pas le prendre directement dans l’air. Il doit d’abord s’unir à l’hydrogène et devenir de l’ammoniac, la matière première des engrais azotés.",
+        "play": "Ici, un mélange des deux gaz passe sur du fer chaud. Réglez la température, la pression et le temps, et cherchez la température qui laisse le plus d’ammoniac à la fin.",
+        "real": "Fritz Haber montra en 1909 que cela marche. Dès 1913, une usine à Oppau, en Allemagne, produisit ainsi de l’ammoniac en grand. Le procédé sert encore aujourd’hui, à environ 400 à 500 °C."
+      },
+      "view_gas": "32 portions de gaz sur le fer, certaines déjà de l’ammoniac ; en dessous, à quelle vitesse il se forme et se défait",
+      "view_warmth": "La part d’ammoniac selon la température : le maximum possible et après le fer",
+      "view_times": "La part d’ammoniac selon la température à 200 atm, après trois durées différentes",
+      "view_measured": "La part maximale d’ammoniac selon la pression à quatre températures, calculée et mesurée",
+      "scene": {
+        "time": "{{s}} s sur {{all}} s sur le fer",
+        "share": "ammoniac : {{share}} %",
+        "made": "se forme",
+        "apart": "se défait"
+      },
+      "chart": {
+        "axis_share": "ammoniac (%)",
+        "axis_warmth": "température (°C)",
+        "axis_pressure": "pression (atm)",
+        "most": "maximum possible",
+        "after": "après {{s}} s",
+        "hill": "{{s}} s : mieux à {{c}} °C",
+        "caption": "Avec votre pression et votre temps. En tirets : le maximum d’ammoniac possible. En couleur : ce qu’il y a après le fer. Le point est votre température."
+      },
+      "play": {
+        "title": "Chaud, comprimé et sur du fer",
+        "hint": "Changez la température et observez combien d’ammoniac il y a à la fin. Dans l’image, chaque passage dure huit secondes, quelle que soit sa vraie durée.",
+        "best": "Meilleure température",
+        "celsius": "Température T",
+        "celsius_hint": "Du fer et du gaz. La chaleur accélère tout : la formation et la décomposition.",
+        "atm": "Pression P",
+        "atm_hint": "1 atm est la pression de l’air au bord de la mer. Le second repère : 200 atm, à peu près celle des usines de 1920, selon Haber.",
+        "contact": "Temps sur le fer τ",
+        "contact_hint": "À 1 s, chaque litre de fer reçoit un litre de gaz par seconde, mesuré à 0 °C et 1 atm. Deux fois plus de fer donne deux fois plus de temps.",
+        "caption": "Chaque case est 1/32 du gaz : un N₂ et trois H₂ ou, sur fond coloré, deux NH₃. Le modèle calcule combien de cases sont de l’ammoniac ; l’image choisit lesquelles et à quel rythme elles changent. Barres : ce qui se défait pendant que la longueur entière se forme.",
+        "share_tile": "Ammoniac à la fin",
+        "most_tile": "Maximum possible",
+        "turned_tile": "Gaz transformé",
+        "rounds_tile": "Tours",
+        "rounds_note": "jusqu’à 98 % transformés",
+        "status": {
+          "cold": "Trop froid : le temps ne suffit que pour {{share}} % d’ammoniac, alors que {{most}} % seraient possibles. Plus chaud, il y en aurait plus à la fin.",
+          "best": "Difficile de faire mieux : {{share}} % d’ammoniac, sur {{most}} % au maximum. À cette pression et avec ce temps, aucune autre température n’en donne plus, ou à peine.",
+          "hot": "Trop chaud : il ne peut pas y avoir ici plus de {{most}} % d’ammoniac, et il y en a {{share}} %. Moins chaud, il y en aurait plus à la fin."
+        }
+      },
+      "model": {
+        "intro": "Dans le modèle, une part d’azote et trois parts d’hydrogène passent sur du fer chaud. Deux choses se produisent en même temps : de l’ammoniac se forme, et de l’ammoniac se défait.",
+        "scheme": "Un azote et trois hydrogènes donnent deux ammoniacs, et deux ammoniacs redonnent les quatre molécules du début.",
+        "balance": "À un moment, il s’en défait autant qu’il s’en forme : c’est l’équilibre. Les trois pressions partielles y sont dans un rapport fixe K. Pour un mélange d’un pour trois, on en tire la part z d’ammoniac.",
+        "pressure": "À droite se trouve la pression P : plus elle est forte, plus il y a d’ammoniac. Car quatre molécules en donnent deux, et deux prennent moins de place. À 450 °C, le modèle donne au maximum 2,1 % à 10 atm, 16,4 % à 100 atm et 69,7 % à 1000 atm.",
+        "heat": "C’est l’équation de van ’t Hoff. Quand l’ammoniac se forme, de la chaleur se dégage ; ΔH est donc négative, et K baisse quand il fait plus chaud. C’est le prix de la chaleur.",
+        "heat_numbers": "À 450 °C, le modèle dégage 52 kJ par mole d’ammoniac, soit 17 g. À 200 atm, il peut y avoir au maximum 66,7 % d’ammoniac à 300 °C, 18,8 % à 500 °C et 4,4 % à 700 °C.",
+        "rate": "Voici la vitesse, d’après Temkin et Pyzhev (1939). La première partie est la formation, la seconde la décomposition ; toutes deux augmentent avec la chaleur. Plus il y a déjà d’ammoniac, plus la suite est lente.",
+        "iron": "Le fer accélère les deux. Il change le moment où l’équilibre est atteint, pas sa place.",
+        "rounds": "Le gaz qui n’a pas encore réagi repasse sur le fer. Si chaque passage transforme la part X, il reste (1 − X)ⁿ après n tours. La page compte jusqu’à ce qu’il reste au plus 2 %.",
+        "rounds_numbers": "À 493 °C, 200 atm et 0,2 s, un passage transforme 29 % du gaz, ce qui fait 12 tours. Pour de vraies installations, le professeur de chimie Jim Clark donne environ 15 % par passage et 98 % au total. Selon cette formule, cela ferait 25 tours."
+      },
+      "computed": {
+        "constant": "Voici comment la page calcule K : avec l’équation de Gillespie et Beattie (1930), telle que l’impriment Månsson et Andresen. La dernière partie augmente avec la pression, car des gaz très comprimés ne se comportent plus comme des gaz parfaits.",
+        "measured_caption": "Points : mesures de Larson et Dodge, publiées en 1923 et 1924. Lignes : calculées. Pour la pression, chaque pas égal vers la droite la multiplie par le même nombre.",
+        "measured": "Les 20 mesures de l’image s’écartent des lignes de 0,2 point de pourcentage en moyenne (moyenne quadratique), de 0,5 au plus. La comparaison n’est pas tout à fait indépendante : l’équation vient d’un travail sur de telles mesures. À 427 °C et 1 atm, elle donne 0,285 % d’ammoniac ; des tables actuelles du NIST, on tire 0,306 %.",
+        "haber": "Dans sa conférence Nobel de 1920, Fritz Haber donna 36,3 % pour 400 °C et 200 atm ; la page donne 38,8 %. Les nombres de son tableau suivent, à chaque température, un seul K pour toutes les pressions, comme pour des gaz parfaits.",
+        "time": "Le temps τ jusqu’à ce que la part X soit transformée : chaque petit pas dure d’autant plus que la réaction y est lente. La page additionne les pas, puis lit où en est le gaz après votre temps.",
+        "iron": "Ce qui est incertain, c’est surtout la vitesse, car chaque fer est différent. La page prend le premier de trois jeux de constantes imprimés par Månsson et Andresen ; avec les deux autres, la meilleure température à 200 atm et 0,2 s ne serait pas 493 °C, mais 476 ou 459 °C. Un livre de 1928 donne, à 475 °C et 300 atm, environ 25 % d’ammoniac après 0,36 s et 10 % après 0,036 s. La page donne 26 et 13 %. Selon Månsson et Andresen, l’équation a été testée de 100 à 1000 atm ; en dessous, la page la prolonge sans vérification.",
+        "left_out": "Laissés de côté : la chaleur dégagée (dans le modèle, le gaz est partout à la même température) ; d’autres gaz comme l’argon et le méthane ; l’ammoniac qui reste dans le gaz en circulation ; et le fer qui s’use avec le temps. La page ne calcule pas non plus sans fer : selon Jim Clark, il ne se passe alors pratiquement rien."
+      },
+      "sweet": {
+        "trick": "La chaleur aide et nuit à la fois. Elle accélère la formation, mais plus encore la décomposition. S’il fait trop froid, le temps ne suffit pas. S’il fait trop chaud, la plus grande partie se défait aussitôt. La meilleure température est entre les deux.",
+        "numbers": "Un exemple dans le modèle, à 200 atm et 0,2 seconde. À 350 °C, 52,5 % d’ammoniac seraient possibles, mais on n’arrive qu’à 6,3 %. À 600 °C, tout ce qui est possible est là, mais ce n’est que 8,8 %. Le maximum est à 493 °C : 17,1 % ; la place exacte de la meilleure température dépend du fer. Plus de pression, au contraire, donne plus d’ammoniac à toute température. C’est pourquoi on comprime et on chauffe le gaz.",
+        "caption": "Tout à 200 atm. En tirets : le maximum possible. En couleur : après 1, 0,2 et 0,05 seconde sur le fer ; le point est la meilleure température.",
+        "iron": "Le fer aide aussi. Cinq fois plus de fer donne au gaz cinq fois plus de temps : 454 °C suffisent alors, et on arrive à 23,5 %. Un fer qui travaille cinq fois plus vite ferait de même. Ensuite, on retire l’ammoniac, et le reste du gaz repasse sur le fer, tour après tour.",
+        "world": "Haber dit en 1920 que le paysan, dans la bonne terre, change des pierres en pain, et que l’industrie chimique lui vient en aide. Aujourd’hui, selon une estimation incertaine d’Our World in Data, les engrais azotés nourrissent environ la moitié de l’humanité. Le procédé consomme, selon Wikipédia, 1 à 2 % de l’énergie mondiale. Le même Fritz Haber fit du chlore une arme pendant la Première Guerre mondiale."
+      },
+      "symbols": {
+        "N2": "une molécule d’azote",
+        "H2": "une molécule d’hydrogène",
+        "NH3": "une molécule d’ammoniac",
+        "K": "constante d’équilibre ; elle dépend de la température et, à haute pression, un peu aussi de la pression",
+        "p": "pressions partielles de l’azote, de l’hydrogène et de l’ammoniac : leur part de la pression totale",
+        "z": "part de l’ammoniac parmi toutes les molécules",
+        "P": "pression du gaz",
+        "T": "température au-dessus du zéro absolu",
+        "dH": "chaleur de réaction par mole d’ammoniac, négative car elle se dégage",
+        "R": "constante des gaz, 8,314",
+        "r": "vitesse de la réaction : azote transformé par seconde et par mètre cube de fer",
+        "k": "facilité avec laquelle l’ammoniac se forme et se défait ; toutes deux augmentent avec la température",
+        "alpha": "un exposant fixe, ici 0,75",
+        "X": "part transformée de l’azote et de l’hydrogène",
+        "n": "nombre de tours",
+        "abc": "cinq nombres fixes tirés du travail de 1930",
+        "g": "correction pour les gaz très comprimés ; elle dépend de la température et du mélange",
+        "tau": "temps sur le fer : volume de fer divisé par le volume de gaz par seconde, mesuré à 0 °C et 1 atm",
+        "n0": "molécules dans un mètre cube du gaz à 0 °C et 1 atm : 44,6 mol"
+      }
+    },
+    "checks": {
+      "cases": {
+        "ammonia": {
+          "haber": {
+            "title": "Le tableau de Haber de 1920 : 17,6 % à 500 °C et 200 atm",
+            "setting": "500 °C et 200 atm ; on compare le maximum d’ammoniac possible.",
+            "reads": "Haber, conférence Nobel, tableau des équilibres : à 500 °C, 0,129, 3,62, 10,4 et 17,6 % d’ammoniac à 1, 30, 100 et 200 atm. En 1920, les usines travaillaient vers 200 atm.",
+            "why": "Vérifie ensemble la pression et la chaleur, là où travaillaient les premières usines. La page donne 18,8 %, soit 7 % de plus que Haber : ses colonnes suivent un seul K pour toutes les pressions, comme pour des gaz parfaits. 8 % sont admis."
+          },
+          "hundred": {
+            "title": "Mesuré : 16,36 % à 450 °C et 100 atm",
+            "setting": "450 °C et 100 atm ; on compare le maximum d’ammoniac possible.",
+            "reads": "Le manuel de Glasstone reproduit les mesures de Larson et Dodge : 16,36 % d’ammoniac à l’équilibre à 723 K et 100 atm.",
+            "why": "Vérifie l’équation de K avec une mesure. La page donne 16,40 %. Les 20 mesures de l’image de cette page restent à moins de 2 %, ce qui est aussi admis ici."
+          },
+          "thousand": {
+            "title": "Mesuré : 69,4 % à 1000 atm",
+            "setting": "450 °C et 1000 atm ; on compare le maximum d’ammoniac possible.",
+            "reads": "Le même tableau chez Glasstone : 69,4 % d’ammoniac à l’équilibre à 723 K et 1000 atm.",
+            "why": "Vérifie que la pression aide, même avec des gaz très comprimés qui ne sont plus parfaits. La page donne 69,7 %. 2 % sont admis."
+          },
+          "tables": {
+            "title": "À la pression de l’air, presque rien : 0,306 %",
+            "setting": "427 °C (700 K) et 1 atm ; on compare le maximum d’ammoniac possible.",
+            "reads": "NIST-JANAF, table de l’ammoniac : log K = −2,029 à 700 K, pour des pressions en bar. Pour un gaz parfait d’un pour trois, on en tire la part z.",
+            "why": "Vérifie l’équation de 1930 avec des tables actuelles indépendantes. La page donne 0,285 %, soit 7 % de moins. 8 % sont admis."
+          },
+          "heat": {
+            "title": "52,6 kJ dégagés à la formation",
+            "setting": "427 °C (700 K) et 1 atm ; on compare la chaleur par mole d’ammoniac.",
+            "reads": "NIST-JANAF, table de l’ammoniac : chaleur de formation −52,618 kJ par mole à 700 K. Le signe moins veut dire qu’elle se dégage.",
+            "why": "Vérifie à quel point K baisse avec la chaleur : de cette pente, selon van ’t Hoff, on tire la chaleur de réaction. La page donne 52,1 kJ. 2 % sont admis."
+          },
+          "flow": {
+            "title": "Du fer de 1928 : environ 25 % après 0,36 seconde",
+            "setting": "475 °C, 300 atm et 0,36 seconde sur le fer ; on compare l’ammoniac à la fin.",
+            "reads": "Ernst, « Fixation of Atmospheric Nitrogen » : à 300 atm et 10 000 litres de gaz par heure et par litre de catalyseur, le gaz contenait ensuite environ 25 % d’ammoniac.",
+            "why": "Vérifie la vitesse. La page donne 26,4 % ; 10 % sont admis, car la source dit « environ ». Avec un passage dix fois plus rapide, elle donne 10 %, et la page 13,0 % : là, le modèle est 30 % trop haut."
+          }
+        }
+      },
+      "symbols": {
+        "ammonia_z": "part d’ammoniac à l’équilibre",
+        "ammonia_K": "constante d’équilibre pour une mole d’ammoniac",
+        "ammonia_P": "pression",
+        "ammonia_q": "grandeur auxiliaire : K fois la pression, avec le facteur du mélange",
+        "ammonia_dH": "chaleur par mole d’ammoniac",
+        "ammonia_T": "température, 700 K",
+        "ammonia_R": "constante des gaz, 8,314",
+        "ammonia_tau": "temps sur le fer"
+      }
+    }
+  }
+}

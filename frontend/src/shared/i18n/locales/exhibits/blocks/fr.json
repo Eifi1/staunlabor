@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "blocks": {
+      "at": {
+        "blocks": "Deux blocs sur une piste lisse devant un mur : le léger est immobile, le lourd glisse vers lui. Il le heurte, le léger rebondit sur le mur, revient et heurte de nouveau, de plus en plus vite, jusqu’à ce que le lourd fasse demi-tour, s’éloigne et que le léger ne le rattrape plus. Chaque choc est compté, entre les blocs et contre le mur.",
+        "try": "S’ils sont aussi lourds l’un que l’autre, il y a 3 chocs. Rendez le lourd 100 fois plus lourd, puis 10 000 fois, puis un million de fois, et comptez. Une expérience de pensée de Gregory Galperin (2003) : construite, elle échouerait à cause du frottement et du temps que dure chaque choc."
+      },
+      "view_scene": "Le mur, le bloc léger et le bloc lourd vus de côté, avec le compteur de chocs",
+      "view_circle": "Les deux vitesses comme un point sur le cercle de l’énergie, chaque choc un pas",
+      "view_trick": "Le nombre de chocs en fonction du rapport des masses",
+      "play": {
+        "title": "Pousser les blocs",
+        "hint": "Réglez combien le grand bloc est plus lourd ; chaque changement le relance. Le compteur compte chaque choc, entre les blocs et contre le mur. La vitesse ne change que la rapidité de l’ensemble. Avec e inférieur à 1, chaque choc ne rend que cette part de la vitesse.",
+        "ratio": "Rapport des masses M/m",
+        "ratio_hint": "Combien de fois le grand bloc est plus lourd que le petit. Les repères : 1, 100, 10 000 et ainsi de suite, les puissances de 100.",
+        "speed": "Vitesse du bloc lourd",
+        "speed_hint": "La vitesse à laquelle le bloc lourd arrive sur le léger. Elle ne change pas le nombre de chocs, seulement leurs instants.",
+        "restitution": "Restitution e",
+        "restitution_hint": "La part de la vitesse à laquelle deux corps se rapprochent qu’un choc rend comme vitesse de séparation, entre les blocs et contre le mur. 1 est un choc sans perte.",
+        "caption": "À gauche le mur, sur le sol le bloc léger m et le lourd M ; en haut à droite le compteur. La taille des blocs ne montre qu’à peu près leur masse.",
+        "circle_caption": "Les vitesses après chaque choc comme un point (√M·V, √m·u), mises à l’échelle pour que le départ soit en (−1, 0). Sans perte il reste sur le cercle en tirets : le mur le réfléchit par rapport à l’axe horizontal, un choc des blocs le déplace le long d’une droite de quantité de mouvement constante. Dans le coin ombré, large de θ, plus aucun choc ne suit.",
+        "hits_tile": "Chocs",
+        "formula_tile": "⌈π/θ⌉ − 1",
+        "estimate_tile": "π·√(M/m)",
+        "angle_tile": "Angle θ",
+        "nearest_tile": "Bloc lourd au plus près du mur",
+        "fastest_tile": "Bloc léger au plus vite",
+        "shortest_tile": "Pause la plus courte",
+        "collapse_tile": "Sans fin pour e ≤",
+        "kept_tile": "Énergie restante",
+        "endless": "sans fin",
+        "too_many": "plus de 400 000",
+        "status": {
+          "coming": "Le bloc lourd arrive à {{v}} m/s.",
+          "hits": "{{n}} chocs jusqu’ici.",
+          "apart": "{{n}} chocs. Le bloc lourd s’éloigne à {{v}} m/s, le léger le suit à {{u}} m/s et ne le rattrape plus jamais.",
+          "apart_rest": "{{n}} chocs. Le bloc lourd s’éloigne à {{v}} m/s, le léger reste sur place.",
+          "pinched": "Le bloc léger est piégé : les chocs arrivent de plus en plus vite et ne s’arrêtent jamais. Après {{t}} s les deux sont contre le mur ; {{n}} ont été comptés, il y en aurait une infinité.",
+          "beyond": "Plus de {{n}} chocs : la page ne compte pas aussi loin."
+        }
+      },
+      "scene": {
+        "heavy": "M = {{ratio}} m",
+        "counter": "chocs"
+      },
+      "trick": {
+        "caption": "Le nombre de chocs en fonction du rapport des masses, les deux en puissances de dix : en trait plein ⌈π/θ⌉ − 1, en tirets π·√(M/m). À chaque puissance de 100 est inscrit le nombre de chocs : les chiffres de π. Le point est le réglage ci-dessus.",
+        "axis_ratio": "rapport des masses M/m",
+        "axis_hits": "chocs",
+        "dot": "{{hits}} chocs"
+      },
+      "model": {
+        "intro": "Entre deux chocs les blocs glissent à vitesse constante. À chaque choc entre eux la quantité de mouvement est conservée ; contre le mur le léger ne fait que changer de sens. Sans perte l’énergie est conservée aussi, et cela suffit pour compter les chocs.",
+        "hit": "Un choc entre les blocs : la quantité de mouvement reste, et la vitesse à laquelle ils se rapprochent revient, multipliée par e, comme vitesse à laquelle ils se séparent. Contre le mur le bloc léger fait demi-tour avec e fois sa vitesse. Sans perte e = 1.",
+        "hit_numbers": "Si le bloc lourd a 100 fois la masse et arrive à 0,5 m/s, le léger quitte le premier choc vers le mur à 0,990 m/s, presque deux fois plus vite ; le lourd ralentit à peine.",
+        "circle": "Sans perte l’énergie ne change pas. Mises à l’échelle par √M et √m, les deux vitesses sont donc toujours sur un cercle (Galperin).",
+        "count": "Un choc entre les blocs maintient la quantité de mouvement et réfléchit le point par rapport à une droite passant par le centre ; le mur le réfléchit par rapport à l’axe horizontal ; deux réflexions le tournent de 2θ. Plus aucun choc ne suit dès qu’il a fait presque un demi-tour et que le bloc léger s’éloigne du mur plus lentement que le lourd : le nombre de chocs est le plus grand entier N avec N·θ < π.",
+        "count_numbers": "À 100 fois la masse θ = 5,71° et π/θ = 31,52 : 31 chocs, et deux réflexions tournent de 11,42°. À 10 000 fois il y en a 314, à un million 3141, à 10¹⁰ 314 159. Des blocs égaux donnent exactement π/θ = 4 et 3 chocs, trois fois la masse exactement π/θ = 6 et 5 : là, la rotation s’arrête exactement sur la limite.",
+        "digits": "Pour M/m = 100ⁿ, θ = arctan 10⁻ⁿ, presque exactement 10⁻ⁿ, et le nombre de chocs est π·10ⁿ sans ses décimales : les n + 1 premiers chiffres de π. Galperin montre qu’il ne pourrait être plus grand d’une unité que si n − 1 neufs suivaient les n premiers chiffres.",
+        "times": "L’instant du k-ième choc, déduit de l’image de Galperin : mises à l’échelle par √m et √M puis dépliées, les deux positions parcourent une seule droite, et chaque choc se trouve là où elle croise le rayon d’angle kθ. a est la distance initiale du bloc léger au mur, b celle du lourd au léger.",
+        "times_numbers": "Les chocs se pressent au milieu : à 100 fois la masse la pause la plus courte, 9,98 ms, vient quand le bloc lourd fait demi-tour après 1,99 s, juste avant qu’il n’ait atteint le mur tout seul (après 2 s). Il s’en approche jusqu’à 4,99 cm, le léger atteint 5,00 m/s, et le dernier choc vient après 3,93 s. À 10¹⁰ le lourd s’approche jusqu’à 5,0 µm, le léger atteint 50 km/s, et la pause la plus courte dure 0,10 ns.",
+        "loss": "Avec une perte le cercle rétrécit à chaque choc, et un tour, mur et bloc, ne tourne le point que de ψ, moins que 2θ (déduit : la matrice d’un tour a les valeurs propres e·e^(±iψ)). À partir de ρ(1 − e)² ≥ 4e, ρ = M/m, il ne le tourne plus du tout : le bloc léger est piégé entre le mur et le lourd, et les chocs ne s’arrêtent jamais.",
+        "loss_numbers": "Un peu de perte amène plus de chocs, pas moins : à 100 fois la masse il y en a encore 31 avec e = 0,99, déjà 32 avec 0,95, 37 avec 0,9, et il ne reste que 2,0 % de l’énergie ; un tour tourne de 9,70° au lieu de 11,42°. Pour e = 0,819 et moins, les chocs ne finissent jamais ; à 10 000 fois dès 0,980, à un million dès 0,998, à 10¹⁰ dès 0,99998."
+      },
+      "computed": {
+        "system": "Il n’y a pas ici d’équation différentielle à résoudre : entre deux chocs les blocs glissent à vitesse constante. La page va de choc en choc et calcule, à partir de l’écart et de la vitesse à laquelle il se referme, quand vient le suivant : le bloc léger contre le mur tant qu’il va vers lui, sinon les deux blocs tant que le léger est le plus rapide.",
+        "step": "Le temps jusqu’au choc suivant : contre le mur à partir de la distance x du bloc léger, entre les blocs à partir de leur écart y − x.",
+        "solved": "La page calcule ainsi jusqu’à 400 000 chocs. Un dernier choc qui viendrait moins d’un milliardième de radian avant le demi-tour ne compte pas : ainsi la formule et les pas tombent exactement sur la limite pour des blocs égaux et pour trois fois la masse, et partout sur le même nombre. Là où les chocs ne finissent jamais, elle calcule jusqu’à ce que le bloc lourd soit à un nanomètre du mur. Qu’un tour tourne le point ou non, ce sont les valeurs propres de sa matrice qui le décident : un sujet des bases.",
+        "machin": "π selon Machin, et l’arc tangente en série : les deux calculés en nombres entiers, chaque terme arrondi vers le bas.",
+        "exact_text": "La page calcule le nombre de chocs pour 100ⁿ en nombres entiers : π et arctan 10⁻ⁿ à 2n + 20 chiffres, avec une borne de l’erreur due à l’arrondi, et avec deux fois plus de chiffres jusqu’à ce que les deux bouts de la borne donnent le même entier. Jusqu’à n = 50 cela concorde avec les 51 chiffres qu’imprime Galperin, à 10²⁰ avec les 31415926535 de Brown. En virgule flottante (doubles, près de 16 chiffres) ⌈π/θ⌉ − 1 est juste jusqu’à n = 14 ; à n = 15 le quotient s’arrondit à un entier et il en manque un, à 16 aussi ; à partir de 17 les derniers chiffres sont du bruit.",
+        "exact": "exact",
+        "doubles": "en doubles",
+        "table_caption": "Le nombre de chocs pour M/m = 100ⁿ, exact en nombres entiers et comme ⌈π/θ⌉ − 1 en virgule flottante ; ✗ marque où il diffère.",
+        "left_out": "Laissé de côté : le frottement sur le sol ; des blocs qui basculent ou tournent ; le temps que dure un choc, et un choc où trois corps se touchent à la fois (là où les chocs ne finissent jamais, le calcul s’arrête là) ; la relativité, bien que le bloc léger atteigne 50 km/s à 10¹⁰ et que Galperin demande des blocs toujours plus lourds pour plus de chiffres."
+      },
+      "sweet": {
+        "trick": "Les blocs calculent avec un cercle. Mises à l’échelle par √m et √M, leurs deux vitesses sont sur un cercle tant qu’aucune énergie n’est perdue. Chaque choc réfléchit le point, chaque paire le tourne de l’angle 2θ, tan θ = √(m/M). Quand il a fait presque un demi-tour, le bloc léger ne rattrape plus le lourd : le nombre de chocs est le nombre de fois que θ tient dans π. Et comme θ vaut presque exactement √(m/M) pour un bloc lourd, cela fait presque exactement π·√(M/m) chocs.",
+        "numbers": "À 100 fois la masse θ = 5,71° tient 31,52 fois dans 180° : 31 chocs, et π·√100 = 31,42. À 100ⁿ, √(M/m) = 10ⁿ, et les chocs écrivent π·10ⁿ sans virgule : 3, 31, 314, 3141, 31 415, 314 159."
+      },
+      "symbols": {
+        "masses": "masse du bloc léger et du bloc lourd",
+        "speeds": "vitesse du bloc léger et du bloc lourd, comptée en s’éloignant du mur",
+        "after": "les vitesses après le choc",
+        "e": "restitution : la part de la vitesse de rapprochement qui revient comme vitesse de séparation",
+        "v0": "vitesse initiale du bloc lourd",
+        "theta": "angle du coin, la moitié de la rotation d’un tour",
+        "N": "nombre de chocs",
+        "n": "nombre de chiffres après le 3",
+        "tk": "instant du k-ième choc après la poussée",
+        "a": "distance initiale du bloc léger au mur",
+        "b": "distance initiale du bloc lourd au léger",
+        "k": "numéro du choc",
+        "psi": "rotation du point en un tour avec perte",
+        "rho": "rapport des masses M/m",
+        "x": "distance du bloc léger au mur",
+        "y": "distance du bloc lourd au mur, moins la largeur du léger",
+        "dt": "temps jusqu’au choc suivant",
+        "xm": "entier au dénominateur : 5, 239 ou 10ⁿ",
+        "j": "numéro du terme de la série"
+      }
+    },
+    "checks": {
+      "cases": {
+        "blocks": {
+          "equal": {
+            "title": "Blocs égaux : 3 chocs",
+            "setting": "Deux blocs aussi lourds l’un que l’autre, l’un arrivant à 0,5 m/s sur celui au repos, sans perte.",
+            "reads": "Galperin (2003) : des billes égales échangent leurs vitesses lors du choc ; celle qui bouge rebondit sur le mur et rend sa vitesse, deux collisions et une réflexion, Π(0) = 3. Son lemme 2 : si π/α est entier, il y en a π/α − 1.",
+            "why": "Vérifie le cas où π/θ est entier : θ = π/4, π/θ = 4, et le dernier choc ne vient pas : 3 chocs, pas 4."
+          },
+          "hundred": {
+            "title": "100 fois la masse : 31 chocs",
+            "setting": "Le bloc lourd 100 fois plus lourd que le léger, à 0,5 m/s, sans perte.",
+            "reads": "Galperin (2003) : Π(1) = 31 pour M = 100m. MathWorld : il y a N = ⌈π/θ⌉ − 1 chocs, θ = tan⁻¹√(m/M).",
+            "why": "Vérifie les chocs que la page compte pas à pas par rapport à la formule : θ = arctan(1/10), π/θ = 31,52, donc 31."
+          },
+          "million": {
+            "title": "Un million de fois la masse : 3141",
+            "setting": "Le bloc lourd un million de fois plus lourd que le léger, à 0,5 m/s, sans perte.",
+            "reads": "MathWorld : pour M/m = 10⁶ il y en a exactement 3141. Brown (2020) : M = 10⁶ → 3141 collisions.",
+            "why": "Vérifie que 3141 pas à la suite ne dérivent pas : π/θ = 3141,59, et la page compte exactement 3141."
+          },
+          "first_push": {
+            "title": "Premier choc : 0,990 m/s",
+            "setting": "Le bloc lourd de la page, 100 fois plus lourd, à 0,5 m/s sur le léger au repos.",
+            "reads": "Wikipédia, collision élastique à une dimension : v_B2 = 2m_A/(m_A + m_B)·v_A1 + (m_B − m_A)/(m_A + m_B)·v_B1.",
+            "why": "Vérifie un seul choc : avec v_B1 = 0 le bloc léger part vers le mur à 2·100/101·0,5 m/s = 0,990 m/s."
+          },
+          "last_hit": {
+            "title": "Dernier choc après 3,926 s",
+            "setting": "Le bloc lourd de la page, 100 fois plus lourd, à 0,5 m/s ; le léger à 0,5 m du mur, le lourd 0,5 m derrière.",
+            "reads": "Galperin (2003) : comme la petite bille est au repos au départ, le premier segment de la trajectoire est parallèle à l’axe Y, et la trajectoire dépliée est une droite parallèle à l’axe Y. Le coin a tan α = √(m/M).",
+            "why": "Vérifie les instants que la page additionne choc après choc par rapport à une seule fraction : le 31e choc est sur le rayon à 31θ = 177,0°, après 3,926 s. Déduit : Galperin donne la droite, pas les instants.",
+            "step": "Avec X = √m·x et Y = √M·y le point déplié descend la droite X = √m·a à la vitesse √M·V₀. Il croise le rayon d’angle kθ avec l’axe Y en Y = √m·a·cot(kθ) ; depuis le départ en Y = √M·(a + b), cela prend (√M·(a + b) − √m·a·cot(kθ))/(√M·V₀)."
+          },
+          "lossy": {
+            "title": "e = 0,9 : 37 chocs",
+            "setting": "Le bloc lourd de la page, 100 fois plus lourd, à 0,5 m/s ; chaque choc rend 0,9 de la vitesse.",
+            "reads": "Wikipédia, collision inélastique : dans le référentiel du centre de masse v_a = −C_R·u_a et v_b = −C_R·u_b. Coefficient de restitution : pour un objet qui rebondit sur un obstacle immobile, e est le rapport de sa vitesse après l’impact à celle d’avant.",
+            "why": "Vérifie les chocs avec perte, calculés à la main choc après choc dans le référentiel du centre de masse : 37, six de plus que sans perte. Déduit : aucune source ne compte les chocs avec perte.",
+            "step": "Entre les blocs : la vitesse du centre de masse v* = (m·u + M·V)/(m + M), chaque vitesse relative à elle inversée et multipliée par e. Contre le mur : u′ = −e·u. On répète jusqu’à ce que le bloc léger n’atteigne plus le mur ou ne rattrape plus le lourd."
+          }
+        }
+      },
+      "symbols": {
+        "blocks_masses": "masse du bloc léger et du bloc lourd",
+        "blocks_theta": "angle du coin",
+        "blocks_N": "nombre de chocs",
+        "blocks_mA": "masse du corps qui heurte, le bloc lourd",
+        "blocks_mB": "masse du corps heurté, le bloc léger",
+        "blocks_vA1": "vitesse du corps qui heurte, avant",
+        "blocks_vB": "vitesse du corps heurté, avant et après",
+        "blocks_XY": "les positions, mises à l’échelle par √m et √M",
+        "blocks_a": "distance initiale du bloc léger au mur",
+        "blocks_b": "distance initiale du bloc lourd au léger",
+        "blocks_k": "numéro du choc",
+        "blocks_V0": "vitesse initiale du bloc lourd",
+        "blocks_tk": "instant du k-ième choc",
+        "blocks_vstar": "vitesse du centre de masse",
+        "blocks_speeds": "vitesse du bloc léger et du bloc lourd",
+        "blocks_CR": "coefficient de restitution"
+      }
+    }
+  }
+}

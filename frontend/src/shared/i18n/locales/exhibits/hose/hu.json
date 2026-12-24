@@ -1,0 +1,188 @@
+{
+  "experiments": {
+    "hose": {
+      "view": "Egy tömlő lóg egy karról egy medence fölött; oldalra hajlik, és a végéből vízsugár hullik a medencébe.",
+      "at": {
+        "hangs": "Egy medence fölött egy tömlő lóg le egy karról, alsó végéből víz spriccel. Kevés vízzel a vége lassan leng ide-oda, majdnem mint egy inga.",
+        "flow": "Ha teljesen megnyitjuk a vizet, nem nyugszik meg: a tömlő kígyózni kezd, végül vadul csapkod, a sugár minden irányba fröcsköl.",
+        "here": "Itt egy 16 mm belső átmérőjű kerti tömlő lóg 1 m mélyre. A csúszka a vizet liter per percben adja meg."
+      },
+      "play": {
+        "title": "A tömlő a medence fölött",
+        "hint": "Válassza meg a víz mennyiségét, és lökje meg a tömlőt. Megnyugszik – vagy csapkodni kezd?",
+        "nudge": "Meglökni",
+        "still": "Megállítani",
+        "caption": "Szaggatottan a függőleges a bilincs alatt. A sugár a vég irányában hagyja el a tömlőt, és a medencébe hullik.",
+        "caption_flat": "Gravitáció nélkül a tömlő úgy leng, mint egy sima, vízszintes felületen, itt felülről nézve; a sugár egyenesen halad.",
+        "flow": "Víz",
+        "flow_hint": "A víz {{speed}} m/s-mal folyik át a tömlőn.",
+        "hangs": "A tömlő mozdulatlanul lóg. Lökje meg.",
+        "sways": "Víz nélkül tovább leng: a modellben semmi sem fékezi.",
+        "settles": "A víz megnyugtatja: minden lengés lecseng.",
+        "whips": "Csapkod: egy lengés magától nő, amíg a rajz meg nem állítja."
+      },
+      "verdict": {
+        "sways": "Víz nélkül a tömlő csillapítatlanul leng: a modellben semmi sem fékezi.",
+        "settles": "{{flow}} L/min-nél minden lengés lecseng: a víz megnyugtatja a tömlőt.",
+        "whips": "{{flow}} L/min-nél egy lengés magától nő: a tömlő csapkod."
+      },
+      "figures": {
+        "speed": "A víz sebessége",
+        "push": "Tolóerő a végén",
+        "critical": "Csapkod ettől",
+        "hz": "Ekkor leng"
+      },
+      "argand": {
+        "label": "A tömlő frekvenciái a komplex síkon, miközben nő a víz: minden rezgésforma egy pálya, a választott mennyiség egy pont.",
+        "hint": "A tömlő minden rezgésformája e^(iωτ) szerint leng: Re ω a frekvenciája, Im ω a csillapítása. Több vízzel az ω-k elvándorolnak; ahol egy forma Im ω-ja nulla alá süllyed, ott a forma nő.",
+        "re": "Re ω (frekvencia)",
+        "im": "Im ω (csillapítás)",
+        "grows": "nő",
+        "crossing": "u_cr",
+        "mode": "{{n}}. forma",
+        "caption": "A víz nélküli tömlőtől a határa fölötti egyharmadig halványan; a választott mennyiségig erősen. Païdoussis dimenziótlan egységeiben. A tengely alatt egy forma nő; a gyűrű jelzi, hol keresztezi először egy forma."
+      },
+      "model": {
+        "intro": "A tömlőt rugalmas rúdként számoljuk, felül befogva, alul szabadon, amelyen víz folyik át (Gregory és Païdoussis, 1966). Egy síkban leng, és csak kicsit hajlik meg. Oldalirányú kitérése, a hosszal osztva, ezt az egyenletet követi:",
+        "motion": "Az első tag a hajlítási merevség. u²η″ a tömlővel együtt elterelt víz; a szabad végen a tömlő saját irányában nyom, követő erőként. 2√β·u·η̇′ a víz Coriolis-ereje egy forduló tömlőben. A γ-s tagok az egyes pontok alatti súly, amely egyenesre húzza a lógó tömlőt.",
+        "numbers_intro": "Három szám dönt el mindent: milyen gyorsan folyik a víz, milyen nehéz a tömlőhöz képest, és mennyire húz a súlya a merevség ellen.",
+        "numbers": "u a víz sebessége a tömlő egységeiben, β a víz részaránya a tömegben, γ a súly a hajlítási merevséghez képest, τ az idő a tömlő egységeiben.",
+        "hose": "Az itteni tömlő egy megmért kerti tömlő: belül 16 mm, kívül 20 mm, hajlítási merevsége EI = 0,0634 N·m² (Guo és munkatársai, 2021). Saját tömege, 0,147 kg/m, a falából következik, lágy PVC-re feltételezett 1300 kg/m³-rel; a benne lévő víz 0,201 kg/m. Így β = 0,58, 1 m-nél γ = 53,8, és u a m/s-ban mért sebesség 1,78-szorosa.",
+        "push_intro": "A víz lendületével hagyja el a véget, és visszalöki a tömlőt, mint a rakétát a kiáramló gáz:",
+        "push": "A tolóerő a végén mindig a tömlő mentén mutat. 95 L/min-nél 12,5 N, 1,27 kg súlya.",
+        "omega_intro": "A tömlő minden kis mozgása rezgésformák összege, mindegyik egy ω komplex frekvenciával:",
+        "omega": "Re ω egy forma frekvenciája, Im ω a csillapítása. Ha Im ω pozitív, a forma lecseng. Ha az u_cr sebességnél egy formánál negatív lesz, az a forma magától nő: a tömlő lebeg, mint egy zászló.",
+        "found": "Víz nélkül a lógó tömlő lassan leng, mint egy inga, másodpercenként 0,66-szor (1,51 s-onként; egy 1 m-es ingának 2,01 s kell). Kevés víz csillapítja: 40 L/min-nél egy lengés 0,30 s alatt csökken 1/e-re, a leggyorsabban 74 L/min-nél. Valamivel 95 L/min fölött, 7,89 m/s-os víznél (u_cr = 14,04), a harmadik forma nő, másodpercenként 3,66-szor. Gravitáció nélkül a tömlő már 67 L/min-től csapkodna. Egy rövidebbnek több víz kell, 50 cm-nél 139 L/min, egy hosszabbnak kevesebb, 1,20 m-nél 87 L/min.",
+        "left_out": "Nincs a modellben: a tömlőt meglökő szél, a fal és a levegő csillapítása (ezért víz nélkül a tömlő örökké leng), a nagy hajlások (a számítás kis meredekségekre érvényes; ha a tömlő csapkod, a rajz rögzíti a kitérést, ahelyett hogy vég nélkül nőni hagyná), a lengés minden irányban egy sík helyett, egy fúvóka, a víz örvényei és a nyomás, amely egy valódi tömlőt megnyújt. Nyolc rezgésformával számolunk; tizenkettő 0,14 %-kal lejjebb teszi u_cr-t."
+      },
+      "computed": {
+        "galerkin_intro": "A mozgást egy befogott, víz nélküli rúd rezgésformáiból rakjuk össze:",
+        "modes": "A rúd formái: λ₁ = 1,8751, λ₂ = 4,6941 … a frekvenciaegyenlet gyökei, felezéssel keresve; σⱼ λⱼ-ből következik.",
+        "galerkin": "Nyolc ilyen forma, behelyettesítve és mindegyikre vetítve, nyolc csatolt egyenletet ad. B, C és D a formák és deriváltjaik integráljai, Gauss–Legendre-szabállyal számolva.",
+        "roots_intro": "e^(sτ)-hez hasonló megoldásokat behelyettesítve egy 16-odfokú egyenlet marad s-re:",
+        "roots": "16 gyökét Durand és Kerner módszere keresi, minden becslésnél kiértékelve a determinánst. A víz nélküli tömlőtől indulva minden gyök a saját formáját követi, legfeljebb 0,25-ös u-lépésekben; ahol egy gyök átlépi a tengelyt, a lépést 41-szer felezzük: u_cr.",
+        "loop": "A mozgás a képen: a 16 elsőrendű egyenlet, lépésenként Runge–Kutta-módszerrel, egyszerre 0,002 τ-ban. u_cr fölött a lineáris egyenletek vég nélkül nőnének; ezért a rajz a tömlő átlagos meredekségét 0,5 rad-nál rögzíti, az egész állapotot kicsinyítve: a forma és a ritmus megmarad. Egy lökés a végnek 0,5 m/s-ot ad oldalra."
+      },
+      "symbols": {
+        "eta": "oldalirányú kitérés, a hosszal osztva",
+        "xi": "hely a tömlő mentén a bilincstől, a hosszal osztva",
+        "primes": "deriváltak ξ és τ szerint",
+        "u": "a víz sebessége a tömlő egységeiben",
+        "beta": "a víz részaránya a tömegben",
+        "gamma": "súly a hajlítási merevséghez képest",
+        "U": "a víz sebessége a tömlőben",
+        "L": "a tömlő hossza a bilincs alatt",
+        "M": "a víz tömege méterenként",
+        "m": "az üres tömlő tömege méterenként",
+        "EI": "a tömlő hajlítási merevsége",
+        "g": "nehézségi gyorsulás",
+        "t": "idő",
+        "tau": "idő a tömlő egységeiben",
+        "F": "tolóerő a végén",
+        "rho": "a víz sűrűsége, 1000",
+        "A": "belső keresztmetszet",
+        "Q": "víz időegységenként",
+        "eta_hat": "egy rezgésforma alakja",
+        "omega": "komplex frekvencia a tömlő egységeiben",
+        "u_cr": "u, amelytől egy forma nő",
+        "phi": "a befogott rúd j-edik rezgésformája",
+        "lambda": "a frekvenciaegyenlet gyöke",
+        "sigma": "a forma mértéke, λⱼ-ből",
+        "q": "a j-edik forma része a mozgásban",
+        "bcd": "a formák integráljai deriváltjaikkal",
+        "Lambda": "a λⱼ⁴ átlója, a formák merevsége",
+        "s": "egy e^(sτ)-hez hasonló megoldás rátája",
+        "K": "a q előtti mátrix",
+        "I": "egységmátrix"
+      },
+      "trick": {
+        "intro": "Milyen gyorsan cseng le (nulla alatt) vagy nő (fölötte) egy lengés, a víz függvényében: előbb a több víz megnyugtatja a tömlőt, aztán minden átbillen.",
+        "rate": "Ráta",
+        "flow": "Víz",
+        "here": "itt",
+        "crossing": "csapkod ettől",
+        "caption": "Az oldal tömlőjének leglassabban lecsengő vagy leggyorsabban növő mozgása, másodpercenként.",
+        "coriolis": "Miért előbb nyugodtabb? Egy forduló tömlőben áramló vízre a fordulással szemben Coriolis-erő hat, és a végén a víz lendületet visz ki. Ez minden mozgást fékez, annál jobban, minél gyorsabban folyik a víz.",
+        "follower": "Miért aztán vad? A tolóerő a végén mindig a tömlő mentén mutat, akkor is, ha a vég ferde: követő erő, mint Beck oszlopán. Munkát visz a tömlőbe, és u_cr fölött legyőzi a csillapítást. A szakirodalom ezt kertitömlő-instabilitásnak nevezi."
+      },
+      "change": {
+        "title": "A tömlő megváltoztatása",
+        "hint": "Hosszabban több súly lóg minden pont alatt; gravitáció nélkül úgy leng, mint egy sima, vízszintes felületen.",
+        "length": "Hossz a bilincs alatt",
+        "length_hint": "Kétszer olyan hosszan nyolcszoros γ.",
+        "gravity": "Gravitáció",
+        "gravity_hint": "Ki: a tömlő vízszintes síkban leng, mint Gregory és Païdoussis kísérleteiben.",
+        "never": "Ez a tömlő a számítás által vizsgált egyetlen vízmennyiségnél sem csapkod.",
+        "whips_from": "Ez a tömlő {{flow}} L/min-től csapkod.",
+        "u_per": "u per m/s",
+        "water": "Víz méterenként",
+        "wall": "Tömlő méterenként"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hose": {
+          "root": {
+            "title": "A rúd első gyöke: 1,8751",
+            "setting": "Az oldal tömlője, víz nélkül.",
+            "reads": "Egy befogott rúd csak ott rezeg, ahol cosh(βL) · cos(βL) + 1 = 0. Az első gyök β₁L = 0,596864π.",
+            "why": "Az első rezgésforma kiinduló gyökét ellenőrzi: az oldal 3 · 10⁻⁷ pontossággal egyezik a forrással."
+          },
+          "second": {
+            "title": "A második gyök: 4,6941",
+            "setting": "Az oldal tömlője, víz nélkül.",
+            "reads": "Ugyanennek az egyenletnek a második gyöke β₂L = 1,49418π.",
+            "why": "A lebegésben részt vevő második formát ellenőrzi: 3 · 10⁻⁶ pontossággal, a forrás hat jegyén belül."
+          },
+          "frequency": {
+            "title": "Víz és gravitáció nélkül: 3,5160",
+            "setting": "A tömlő víz nélkül, a gravitáció kikapcsolva.",
+            "reads": "Egy befogott rúd legkisebb sajátfrekvenciája ω₁ = 3,5160/L² · √(EI/μ); a tömlő egységeiben 3,5160.",
+            "why": "A nyolc formát, integráljaikat és a gyökkeresést együtt ellenőrzi: víz és gravitáció nélkül a leglassabb gyöknek λ₁²-nek kell lennie. Az oldal 4 · 10⁻⁶ pontossággal egyezik a forrással."
+          },
+          "beck": {
+            "title": "Tömeg nélküli víz: Beck oszlopa, 20,05",
+            "setting": "A gravitáció kikapcsolva, 70 L/min, épp e tömlő határa fölött. Maga az eset tömeg nélküli vízzel számol, β = 0.",
+            "reads": "β = 0 mellett a tömlő egy befogott oszlop, végén követő erővel: Beck oszlopa. Stabil marad, amíg p = PL²/EI nagyjából 20,05 alatt van.",
+            "why": "A követő erőt önmagában ellenőrzi, a csillapító Coriolis-erő nélkül: u_cr² 1 · 10⁻⁵ pontossággal adja a 20,05-öt (u_cr = 4,478)."
+          },
+          "hanging": {
+            "title": "A szakirodalom lógó csöve: u_cr = 6,109",
+            "setting": "A tömlő 71 cm hosszú: így majdnem megvan a forrás γ = 18,9-e (19,3; β-ja 0,58, nem 0,142); 110 L/min, épp a határa fölött.",
+            "reads": "Egy β = 0,142 és γ = 18,9 paraméterű lógó csőre egy három, négy és öt függvénnyel végzett számítás u_cr = 6,175, 6,1425 és 6,1225 értéket ad.",
+            "why": "A gravitációt, a Coriolis-erőt és a követő erőt együtt ellenőrzi: az oldal 6,109-et talál, 0,22 %-kal az öt függvényes érték alatt, kevesebbet, mint annak saját utolsó lépése, 0,33 %."
+          },
+          "thrust": {
+            "title": "A tolóerő a végén: 12,5 N",
+            "setting": "95 L/min a 16 mm-es tömlőn át.",
+            "reads": "Egy rakétát kiáramló gázának lendülete hajt: tolóerő = a gáz sebessége szorozva az időegységenként kilökött tömeggel.",
+            "why": "Az egységeket ellenőrzi liter per perc, keresztmetszet és sebesség között.",
+            "step": "Q = 95 L/min = 1,583 · 10⁻³ m³/s és A = π · (8 mm)² = 2,011 · 10⁻⁴ m², tehát U = Q/A = 7,875 m/s. Kilökődik ρQ = 1,583 kg/s, és F = U · ρQ = ρAU² = 12,47 N."
+          }
+        }
+      },
+      "symbols": {
+        "hose_lambda": "a befogott rúd frekvenciaegyenletének gyöke, szorozva a hosszal",
+        "hose_omega1": "a rúd legkisebb sajátfrekvenciája",
+        "hose_L": "a tömlő hossza",
+        "hose_EI": "hajlítási merevség",
+        "hose_mu": "tömeg méterenként",
+        "hose_beta": "a víz részaránya a méterenkénti tömegben",
+        "hose_gamma": "súly a hajlítási merevséghez képest",
+        "hose_eta": "oldalirányú kitérés a hosszal osztva",
+        "hose_xi": "hely a tömlő mentén a bilincstől, a hosszal osztva",
+        "hose_u": "a víz sebessége a tömlő egységeiben",
+        "hose_ucr": "u, amelytől egy forma nő",
+        "hose_p": "követő erő az oszlop egységeiben",
+        "hose_P": "követő erő a végén",
+        "hose_T": "tolóerő",
+        "hose_v": "a kilépő víz sebessége",
+        "hose_dmdt": "időegységenként kilökött tömeg",
+        "hose_U": "a víz sebessége a tömlőben",
+        "hose_Q": "víz időegységenként",
+        "hose_A": "belső keresztmetszet",
+        "hose_rho": "a víz sűrűsége"
+      }
+    }
+  }
+}

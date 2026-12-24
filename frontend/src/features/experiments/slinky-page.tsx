@@ -8,6 +8,7 @@ import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
+import { CHECKS } from "./checks/slinky";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { sameBuild, settingNumber, useCheckSetting, useTakeCheckRequest, type CheckSetting } from "./check-setting";
@@ -115,6 +116,7 @@ export function SlinkyPage() {
   return (
     <ExhibitFrame
       exhibit="slinky"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.slinky.at.hang")}</p>

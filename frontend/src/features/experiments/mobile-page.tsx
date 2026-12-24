@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/mobile";
 import { ExhibitFrame } from "./exhibit-frame";
 import { MobileComputed, MobileModel, MobileTrick } from "./mobile-sections";
 import { LEAF_NAMES, MobileView, type Pose } from "./mobile-views";
@@ -101,6 +102,7 @@ export function MobilePage() {
   return (
     <ExhibitFrame
       exhibit="mobile"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.mobile.at.rods")}</p>

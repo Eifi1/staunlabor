@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "igloo": {
+      "at": {
+        "house": "Inuit in Canada's Central Arctic built houses of snow for the winter: blocks of hard, wind-packed snow set into a dome. They were heated with a lamp that burnt seal fat. How can it be warm in a house of snow without the house melting?",
+        "page": "Here such a house stands cut open before you, and outside it is −40 °C. You decide who sits in it, how strongly the lamp burns and how thick the wall is."
+      },
+      "view_scene": "A snow house cut open: people and a lamp under the dome, a wall of snow that gets colder towards the outside, the sunken entrance on the right",
+      "view_chart": "Temperature of the room and of the wall's inner side, by the wall's thickness",
+      "play": {
+        "title": "Heat the snow house",
+        "hint": "Put out the lamp first. Then light the big fire and watch the wall melt. Try a very thick wall too: does it get warmer inside?",
+        "lamp_off": "Lamp out",
+        "big_fire": "Big fire",
+        "lamp": "Heat of the lamp",
+        "lamp_hint": "600 W are 1.3 kg of seal fat a day. The big fire gives 1500 W.",
+        "people": "People in the house",
+        "wall": "Thickness of the wall",
+        "outside": "Air outside",
+        "density": "Density of the snow",
+        "density_hint": "The denser the snow, the less air it holds. Marked are hard, wind-packed snow at 400 kg/m³ and solid ice at 917 kg/m³.",
+        "floor": "Diameter inside",
+        "caption": "Section through the house. Blue is colder than freezing, orange warmer, the stronger the farther from it. The dashed line is where the wall began before it melted. The entrance lies lower than the floor, and there is a vent on top; both are only drawn, not computed.",
+        "heat_tile": "Heat from people and lamp",
+        "heat_note": "the lamp burns {{fat}} kg of seal fat a day",
+        "loss_tile": "Loss through the wall",
+        "loss_note": "for each degree of difference",
+        "holds_tile": "Thickest wall that holds",
+        "holds_note": "a thicker one melts inside",
+        "holds_all": "With this heat every wall stays frozen",
+        "melt_tile": "Melts in a day",
+        "melt_note": "as fast as right now",
+        "status": {
+          "nobody": "Nobody gives any heat: in this model it is as cold inside as outside.",
+          "cold": "Inside it is {{air}} °C. That is {{warmer}} degrees more than outside, but still freezing. The wall stays frozen.",
+          "warm": "Inside it is {{air}} °C, {{warmer}} degrees more than outside. The wall stays frozen.",
+          "melting": "The wall is melting: its inner side stands at 0 °C, the room at {{air}} °C. With this heating it gets no warmer.",
+          "settled": "Of the wall {{left}} cm are left. Now as much heat goes out as comes in, and in the model hardly anything melts any more."
+        }
+      },
+      "scene": {
+        "outside": "outside {{value}} °C",
+        "wall": "wall inside {{value}} °C",
+        "left": "Wall {{value}} cm",
+        "day": "day {{value}}"
+      },
+      "chart": {
+        "air": "Air in the room",
+        "wall": "Inner side of the wall",
+        "across": "thickness of the wall in cm",
+        "caption": "How warm it gets with your heating behind walls of different thickness. The dots are your house. To the right of the dotted line the wall melts: its inner side stays at 0 °C, and the room gets no warmer either."
+      },
+      "sweet": {
+        "trick": "The trick: snow cannot get warmer than 0 °C. So a thicker wall helps only until its inner side reaches that limit. After that all the heat that is too much goes into melting and not into the room.",
+        "numbers": "In numbers, at −40 °C outside, with two people and a lamp of 600 W: behind 10 cm of snow it is −6.1 °C in the model, behind 15 cm 4.5 °C. Behind 20 cm it is 8.2 °C, and behind 60 cm it is still 8.2 °C.",
+        "stop": "And why does the house not melt away? A thinner wall lets more heat out. With the big fire the wall of 15 cm shrinks to 7.4 cm within a week in the model. Then everything that people and lamp give escapes, and the melting stops."
+      },
+      "model": {
+        "air": "Snow makes no heat. It only lets it out slowly. Hard, wind-packed snow of 400 kg/m³ is 56 % air, and the grains of ice hold that air in place. Still air conducts heat badly.",
+        "conductivity": "How well snow conducts heat, by its density. The formula is fitted to 488 measurements; single samples lie 0.1 off it. For 400 kg/m³ it gives 0.25, for ice about eight times as much. A house of solid ice built the same way would lose three times as much heat: at −40 °C outside it would be about −25 °C inside.",
+        "balance": "The house gets warmer until as much heat goes out through the wall as people and lamp give off.",
+        "flow": "The flow of heat is the difference in temperature, divided by all that slows it: the air at the wall inside, the snow, and the air at the wall outside. The snow slows it most.",
+        "people": "A person here gives off 145 W, what someone uses who lives on 3000 kcal a day. Two people alone make the house only 14.5 degrees warmer than outside: at −40 °C, about −25 °C remain. In the model the room gets above freezing only with the lamp. In an experiment with two snow houses at Resolute in the north of Canada, the researchers reckoned one person's share at 8 to 14 % of the heat needed.",
+        "melting": "If more heat comes in than goes out with the inner side at 0 °C, the inner side stays at 0 °C and the rest melts snow.",
+        "most": "This is how warm the room gets at most then. The thickness of the wall no longer appears in the formula.",
+        "glaze": "In reality the water does not simply drip away. It soaks into the snow and freezes there to ice. That makes the wall stronger, but a worse insulator. This is one reason for hanging up skins: between skin and wall it stays colder. By the reports, the room rose from 1 to 3 °C to 10 to 20 °C with them.",
+        "entrance": "Warm air rises, cold air sinks. That is why the entrance lies lower than the floor and people sleep on a raised platform. The model knows only a single room temperature. Large differences were measured: 54 degrees between entrance and roof in the first house of the table.",
+        "vent": "A flame needs fresh air and can give off poisonous carbon monoxide. So the field manual of the US Antarctic Program asks for a vent hole the diameter of a tennis ball in the ceiling before a stove burns in a snow shelter. Researchers in 1959 called the danger of poisoning in badly ventilated snow houses serious, above all when the walls are iced over inside. The houses at Resolute had a hole of 8 cm.",
+        "thermos": "Even better than air, almost nothing at all holds heat back:",
+        "cellar": "The ground holds on to heat for a long time too:"
+      },
+      "measured": {
+        "caption": "Measured in four snow houses with people in them, published in 1928 and 1944. A dash means: not measured.",
+        "house": "House",
+        "outside": "outside",
+        "door": "entrance",
+        "platform": "platform",
+        "middle": "middle",
+        "roof": "under the roof",
+        "stefansson": "heated",
+        "bare": "without skins",
+        "rooms": "several rooms, four lamps",
+        "skins": "small, with skins, two lamps"
+      },
+      "computed": {
+        "shell": "How much the snow slows the heat. The house is reckoned as half a ball, and its wall gets larger towards the outside. So each further centimetre adds a little less than the one before.",
+        "films": "The air at the wall slows the heat a little too. The values are those for ordinary house walls: 0.13 m²·K/W inside and 0.04 m²·K/W outside, each divided by the area.",
+        "melt": "How fast the wall gets thinner. What is too much melts snow, and melting 1 kg takes 334 kJ. The closer the wall comes to the thickness that holds, the slower it goes, like a cup of tea that cools. It is assumed that the water vanishes and the room keeps its size.",
+        "real": "Compared with reality: the measurements at Resolute give about 30 W for each degree of difference for the smaller house, the model comes to 23 W. So real snow houses need more heating than it says here, this one about a third more. With that much more loss the room of the start, too, would stay below freezing.",
+        "left_out": "Left out are the vent, the door and leaky joints, the wind and the layers of the air. The ground is missing too: it kept an empty snow house at Resolute 5 degrees warmer than the air outside. And the model does not know whether so thin a wall still stands.",
+        "myth": "One often reads that body heat alone warms an igloo to as much as 16 °C while it is −45 °C outside. The figure comes from a student project of 2003. But there it was −12 °C outside, and the skin of an unclothed person was held fixed at 37 °C."
+      },
+      "symbols": {
+        "k": "thermal conductivity of the snow",
+        "rho": "density of the snow",
+        "Q": "heat from people and lamp in each second",
+        "Ti": "temperature of the air in the room",
+        "Ta": "temperature of the air outside",
+        "Ria": "resistance of the air at the wall, inside and outside",
+        "Ri": "resistance of the air at the wall inside",
+        "Rs": "resistance of the snow",
+        "Tmax": "highest temperature of the room when the wall melts",
+        "r1": "inner radius",
+        "r2": "outer radius",
+        "d": "thickness of the wall",
+        "t": "time",
+        "Q0": "heat that goes through the wall with its inner side at 0 °C",
+        "rho_kg": "density of the snow",
+        "L": "heat needed to melt ice",
+        "A": "area of the wall inside"
+      }
+    },
+    "checks": {
+      "cases": {
+        "igloo": {
+          "snow": {
+            "title": "Wind-packed snow conducts 0.25 W/(m·K)",
+            "setting": "Snow of 400 kg/m³.",
+            "reads": "The formula from 488 measurements gives the thermal conductivity from the density.",
+            "why": "Checks how well the wall insulates. All the page's temperatures hang on it.",
+            "step": "0.138 − 1.01 · 0.4 + 3.233 · 0.16 = 0.2513."
+          },
+          "ice": {
+            "title": "Solid ice: 2.2 W/(m·K)",
+            "setting": "A wall of ice, 917 kg/m³.",
+            "reads": "The formula's authors give about 2.2 W/(m·K) for ice and write that the formula comes close to it.",
+            "why": "Checks the end of the slider. The formula was made for snow and gives 1.93 for ice, 12 % less."
+          },
+          "resolute": {
+            "title": "The house at Resolute: 30 W for each degree",
+            "setting": "3.05 m across, 14.7 cm of snow of 416 kg/m³, −30 °C outside.",
+            "reads": "The measurements at Resolute gave 2.24 W through each square metre of wall and for each degree of difference; the smaller house had 13.41 m² of wall.",
+            "why": "Checks the model against a real house. It loses less than the real one, since it knows neither joints nor damp snow, and snow of one density varies a lot in how well it conducts. In this house skins also hung in front of the wall for part of the time.",
+            "step": "2.24 · 13.41 = 30.0 W for each degree."
+          },
+          "alone": {
+            "title": "Two people alone: 14.5 degrees warmer",
+            "setting": "No lamp, 15 cm of snow, 3 m across, −40 °C outside.",
+            "reads": "A person uses 3000 kcal a day. The sources also give how much snow, and the air at a wall, slow the heat.",
+            "why": "Checks the whole calculation from the heat to the temperature of the room.",
+            "step": "Two people give 291 W. The snow slows it with 38.4 thousandths of a K/W, the air inside with 9.2 and the air outside with 2.3, together 49.9. 291 · 0.0499 = 14.5 degrees."
+          },
+          "most": {
+            "title": "At most 16.5 °C behind a melting wall",
+            "setting": "Two people, the big fire of 1500 W, 40 cm of snow.",
+            "reads": "For the air at the inner side of a wall, 0.13 m²·K/W is reckoned.",
+            "why": "Checks the upper limit: it depends only on the heat and the area, not on the thickness.",
+            "step": "People and fire give 1791 W, the wall has 14.14 m² inside. 0.13 · 1791 / 14.14 = 16.5 °C above the wall, which stands at 0 °C."
+          },
+          "holds": {
+            "title": "The thickest wall that holds: 16.8 cm",
+            "setting": "Two people, a lamp of 600 W, −40 °C outside.",
+            "reads": "The same sources as for the two people alone.",
+            "why": "Checks where the melting stops. The page searches for the thickness step by step, here the equation is solved.",
+            "step": "With 0 °C inside, 891 W have to go out through 40 degrees of difference. So snow and outside air together may slow it by only 44.9 thousandths of a K/W. A wall of 16.8 cm does that."
+          }
+        }
+      },
+      "symbols": {
+        "igloo_k": "thermal conductivity",
+        "igloo_rho": "density of the snow",
+        "igloo_G": "heat lost for each degree of difference",
+        "igloo_q": "heat lost for each square metre and each degree",
+        "igloo_A": "area of the wall inside",
+        "igloo_DT": "how much warmer it is inside",
+        "igloo_Q": "heat from people and lamp",
+        "igloo_Ri": "resistance of the air inside",
+        "igloo_Rs": "resistance of the snow",
+        "igloo_Ra": "resistance of the air outside",
+        "igloo_T": "temperature of the room",
+        "igloo_d": "thickness of the wall",
+        "igloo_Ta": "temperature outside"
+      }
+    }
+  }
+}

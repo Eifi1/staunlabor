@@ -1,0 +1,130 @@
+{
+  "experiments": {
+    "kapitza": {
+      "at": {
+        "rod": "Egy merev rúd, a végén súllyal, egy forgáspontról lóg. Ha felállítják és elengedik, eldől – mint minden ceruza, amelyet a hegyére állítanak.",
+        "motor": "Ekkor bekapcsolják a motort: fel-le rázza a forgáspontot, egy centiméterrel, másodpercenként mintegy 40-szer. A rúd most fejjel lefelé állva marad. Ha meglökik, inog, majd újra felegyenesedik."
+      },
+      "view": "A rúd a rázott forgásponton, a végén a súly; szaggatottan a felfelé mutató függőleges",
+      "play": {
+        "title": "Felállítani és rázni",
+        "hint": "Állítsa fel a rudat, először motor nélkül, aztán motorral. Lökje meg, vagy húzza oldalra a súlyt.",
+        "upright": "Felállítás",
+        "nudge": "Meglökés",
+        "motor": "Motor",
+        "motor_hint": "Fel-le rázza a forgáspontot",
+        "drag_hint": "A súlyt egérrel vagy ujjal meg lehet fogni és el lehet engedni.",
+        "frequency": "A motor frekvenciája",
+        "amplitude": "A forgáspont lökete (fel és le)",
+        "presets_label": "Beállítások:",
+        "presets": {
+          "fast": "Gyors és finom",
+          "slow": "Lassú és széles",
+          "swing": "Belengetés"
+        },
+        "holds": "Ilyen gyorsan rázva a rúd fent állva marad.",
+        "falls": "Így rázva a rúd fentről eldől.",
+        "swings": "Így rázva még a lógó rúd is egyre jobban belendül.",
+        "off": "Motor nélkül a rúd fentről eldől."
+      },
+      "figures": {
+        "angle": "Szög a felfelé mutató függőlegeshez",
+        "least": "Legkisebb frekvencia, pontosan",
+        "kapitza": "Legkisebb frekvencia Kapica szerint",
+        "gap": "Eltérés",
+        "wobble": "Inogás fent, periódus",
+        "multiplier": "Legnagyobb Floquet-multiplikátor (abszolút érték)"
+      },
+      "change": {
+        "title": "A kiállítási tárgy módosítása",
+        "hint": "A rúd onnan folytatja, ahol éppen van.",
+        "length": "A rúd hossza",
+        "damping": "Csillapítás"
+      },
+      "model": {
+        "intro": "A forgásponttal együtt mozogva a súly a nehézségi erő mellett a forgáspont gyorsulását is érzi: hol nehezebb, hol könnyebb, másodpercenként 40-szer. A gyors rázásra átlagolva ezek az erők nem oltják ki egymást.",
+        "motion": "A rúd mozgásegyenlete: a nehézségi erő és a rázás lefelé fordítja, a csillapítás fékezi. A forgáspont a·cos ωt-vel a középhelyzete alatt van.",
+        "potential": "Kapica átlagolt potenciálja: a helyzeti energiához a rázás egy része adódik, amely akkor a legnagyobb, ha a rúd vízszintes, és akkor a legkisebb, ha függőleges – lent is, fent is.",
+        "bound": "Fent ez a potenciál völgy, amint a²ω² nagyobb 2gl-nél: a 20 cm-es, 1 cm-rel rázott rúdnál 31,5 Hz-től. A csúcs körül a rúd ekkor lassan inog Ω körfrekvenciával."
+      },
+      "symbols": {
+        "theta": "a rúd szöge a lefelé mutató függőlegestől (π: fejjel lefelé)",
+        "g": "nehézségi gyorsulás, 9,81 m/s²",
+        "a": "a forgáspont lökete",
+        "omega": "a motor körfrekvenciája, frekvenciájának 2π-szerese",
+        "l": "a rúd hossza a súlyig",
+        "c": "a csillapítás",
+        "u": "a lassú mozgás átlagolt potenciálja",
+        "m": "a súly tömege",
+        "big_omega": "a csúcs körüli lassú inogás körfrekvenciája"
+      },
+      "computed": {
+        "system": "Két elsőrendű egyenlet, szög és szögsebesség, Runge–Kutta-módszerrel, a motorperiódus századrészének megfelelő lépésekben, soha nem 1 ms-nál hosszabban. Hogy a rúd fent marad-e, azt egy második számítás mondja meg, várakozás nélkül: a csúcs közelében az egyenlet lineáris, periodikus együtthatóval (Mathieu-egyenlet). Floquet szerint ekkor minden periódus ugyanazt teszi minden kis eltéréssel: egy rögzített M mátrixszal szorozza. A számítómag M-et két eltérés egy perióduson át történő követésével találja meg, 1000 lépésben; sajátértékei, a Floquet-multiplikátorok döntenek. A legkisebb frekvenciát 40 felezéssel keresi meg.",
+        "floquet": "Egy motorperiódus az M mátrixszal képezi le a csúcstól való eltérést. Ha M mindkét sajátértéke az egységkörön belül van, minden kis eltérés kicsi marad: ez pontosan akkor teljesül, ha a nyom abszolút értéke kisebb, mint 1 plusz a determináns. A determináns e^(−cT), csillapítással 1-nél kisebb.",
+        "phi": "a kis eltérés a felfelé mutató függőlegestől",
+        "t": "a motor egy periódusa, 1/f",
+        "m": "a monodrómia-mátrix: mit tesz egy periódus az eltéréssel"
+      },
+      "chart": {
+        "gravity": "Nehézségi erő",
+        "shaking": "Rázás",
+        "sum": "Együtt",
+        "potential": "Potenciál tömegegységre",
+        "angle": "Szög alulról"
+      },
+      "sweet": {
+        "potential": "A trükk: a gyors rázás egy olyan járulékos potenciállá átlagolódik, amelynek minimuma fent van. A nehézségi erőnek egymagában ott dombja van; elég erős rázásnál az összeg ebből mélyedést csinál, amelyben a rúd megmarad (180°-nál, középen).",
+        "approach": "Kapica határa egy a/l szerinti közelítés első tagja. A Floquet-multiplikátorok a pontos határt adják: csillapítás nélkül a/l = 0,01-nél 0,002 %-kal, 0,05-nél 0,055 %-kal, 0,2-nél 0,86 %-kal magasabb – minél kisebb a löket a rúdhoz képest, annál pontosabb Kapica.",
+        "band": "És lógva? A rúd magától {{own}} Hz-cel leng. Ha a motor körülbelül kétszer olyan gyorsan ráz, {{low}} és {{high}} Hz között, egyre jobban belendül (parametrikus rezonancia) – próbálja ki a „Belengetés” gombot.",
+        "no_band": "És lógva? A rúd magától {{own}} Hz-cel leng. Ezzel a lökettel és csillapítással még a kétszeres frekvencia sem lendíti be."
+      }
+    },
+    "checks": {
+      "cases": {
+        "kapitza": {
+          "bound": {
+            "title": "Kapica határa kis löketnél",
+            "setting": "20 cm-es rúd, 2 mm löket (a/l = 0,01), csillapítás nélkül; a motor 160 Hz-en, épp a határ fölött, a rúd 2°-kal a csúcs mellett.",
+            "reads": "Fent a rúd stabil, ha a forgáspont legnagyobb sebessége, aω, nagyobb √(2gl)-nél, a rúd hosszán át tartó szabadesés utáni sebességnél. A frekvenciára megoldva: 157,61 Hz.",
+            "why": "Az oldal Floquet-számítását és felezését ellenőrzi ott, ahol Kapica közelítése majdnem pontos: a pontos határ 2,2 · 10⁻⁵-nel magasabb, (7/32)(a/l)²-tel, a közelítés következő tagjával."
+          },
+          "mathieu": {
+            "title": "A pontos határ nagy löketnél",
+            "setting": "20 cm-es rúd, 4 cm löket (a/l = 0,2), csillapítás nélkül; a motor 8,5 Hz-en, a rúd 2°-kal a csúcs mellett.",
+            "reads": "A csúcs közelében a mozgás a Mathieu-egyenletet követi. Stabil tartománya az a₀(q) görbénél kezdődik, amelynek sorát a forrás q⁸-ig adja meg. Ebből: 7,9478 Hz, ahol Kapica közelítése 7,88 Hz-et mond.",
+            "why": "A monodrómia-mátrixot ellenőrzi ott, ahol Kapica közelítése 0,86 %-ot téved: az oldal 7,5 · 10⁻⁷-re egyezik a sorral, amilyen pontos maga a q⁸ után levágott sor.",
+            "step": "ωt = 2z helyettesítéssel a csúcstól való kis φ eltérés egyenlete, φ″ = (g + aω²·cos ωt)/l · φ, Mathieu-egyenletté válik λ = −4g/(lω²) és q = 2a/l mellett. A stabil tartomány határa λ = a₀(q); ω-ra megoldva ω² = 4g/(l·|a₀(q)|)."
+          },
+          "wobble": {
+            "title": "A lassú inogás a csúcs körül",
+            "setting": "Az oldal rúdja, 20 cm, 1 cm löket, 40 Hz, csillapítás nélkül; 2°-kal a csúcs mellől elengedve, 10 s-ig.",
+            "reads": "A csúcs körül a rúd lassan inog, Ω² = a²ω²/(2l²) − g/l szerint: 1,1486 s-os periódussal, amely alatt a motor 46-szor ráz.",
+            "why": "Az oldal időhurkát ellenőrzi: motorperiódusonként egyszer leolvasva, mint egy stroboszkóppal, a rúd 1,1483 s alatt inog, 3,0 · 10⁻⁴-nel Kapica mellett. Átlagolása elhagyja az (a/l)²-es és (Ω/ω)²-es tagokat, mindkettő néhány tízezred."
+          },
+          "swing_up": {
+            "title": "Belendülés lógó helyzetben",
+            "setting": "20 cm-es rúd, 1 cm löket (q = 0,1), csillapítás nélkül; a motor 2,23 Hz-en, a rúd lóg, 5°-kal kitérítve.",
+            "reads": "Lógva a kis mozgás ismét a Mathieu-egyenletet követi. A b₁(q) és a₁(q) görbék között van első instabil tartománya: a rúd egyre jobban belendül, ha a motor 2,1264 és 2,3511 Hz között ráz, ami egy 0,22469 Hz-es sáv a sajátfrekvencia kétszerese körül.",
+            "why": "A Floquet-számítást ellenőrzi alul, egyszerre mindkét szélen: az oldal 3 · 10⁻¹²-re egyezik a sáv szélességével.",
+            "step": "ωt = 2z helyettesítéssel az alsó helyzettől való kis φ kitérés egyenlete, φ″ = −(g + aω²·cos ωt)/l · φ, Mathieu-egyenletté válik λ = 4g/(lω²) és q = −2a/l mellett. Mivel a₁(−q) = b₁(q), a szélek λ = a₁(|q|) és λ = b₁(|q|); ω-ra megoldva ω² = 4g/(l·λ)."
+          }
+        }
+      },
+      "symbols": {
+        "kap_a": "a forgáspont lökete",
+        "kap_omega": "a motor körfrekvenciája",
+        "kap_l": "a rúd hossza",
+        "kap_f": "a motor legkisebb frekvenciája",
+        "kap_lambda": "Mathieu a paramétere (a forrásban a, itt λ, hogy elkülönüljön a lökettől)",
+        "kap_q": "Mathieu q paramétere",
+        "kap_z": "az idő Mathieu mértékében, ωt/2",
+        "kap_w": "a kis eltérés a csúcstól vagy az alsó helyzettől",
+        "kap_period": "a csúcs körüli inogás periódusa",
+        "kap_Omega": "a csúcs körüli inogás körfrekvenciája",
+        "kap_band": "annak a sávnak a szélessége, amelyben a lógó rúd belendül",
+        "kap_a0": "Mathieu karakterisztikus értéke, ahol a stabil tartomány kezdődik",
+        "kap_a1b1": "Mathieu karakterisztikus értékei, amelyek között az első instabil tartomány van"
+      }
+    }
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "cellar": {
+      "at": {
+        "ground": "Un jardin coupé jusqu’à 15 m de profondeur, et une année qui passe en 18 secondes. En haut vient l’été, puis de nouveau l’hiver. Dans le sol, des couches chaudes et froides descendent lentement et s’effacent en chemin.",
+        "try": "Descendez le thermomètre. À 2,5 m, à peu près au niveau du sol d’une cave, la température dans la roche varie encore de 41 % de ce qu’elle varie dehors. À 8,8 m, il fait le plus chaud quand c’est dehors le jour le plus froid.",
+        "real": "Une vraie cave a aussi une porte, de l’air et souvent une maison chauffée au-dessus d’elle. Le modèle ne connaît que le sol intact."
+      },
+      "view_ground": "Le sol en coupe avec un thermomètre, et à côté la température à chaque profondeur",
+      "view_year": "La température dehors et au thermomètre au cours d’une année",
+      "view_trick": "Ce qui reste du changement des saisons selon le nombre de jours de retard avec lequel il arrive, avec des mesures d’Édimbourg et du Japon",
+      "play": {
+        "title": "Descendre le thermomètre",
+        "hint": "Tirez sur la boule du thermomètre. Arrêtez l’année en janvier ou en juillet et comparez le haut et le bas.",
+        "january": "Janvier",
+        "july": "Juillet",
+        "cellar": "Comme une cave",
+        "half_year": "Six mois de retard",
+        "depth": "Profondeur du thermomètre",
+        "depth_hint": "Jusqu’à 15 m. « Comme une cave » le suspend à 2,5 m.",
+        "ground": "Sol",
+        "grounds": {
+          "dry_sand": "sable sec",
+          "japan": "terre (Japon)",
+          "edinburgh": "roche (Édimbourg)",
+          "wet_sand": "sable mouillé",
+          "rock": "roche bonne conductrice"
+        },
+        "place": "Air comme à",
+        "places": {
+          "bern": "Berne",
+          "davos": "Davos"
+        },
+        "mean": "Moyenne annuelle de l’air",
+        "mean_hint": "L’année varie autour de cette température. Au fond du sol, il ne reste qu’elle. Berne : 9,5 °C, Davos : 4 °C.",
+        "swing": "Variation dans l’année",
+        "swing_hint": "L’été est d’autant plus chaud que la moyenne, et l’hiver d’autant plus froid. Berne : 9,4 K, Davos : 9 K.",
+        "caption": "À gauche, le sol : rouge là où il fait plus chaud que la moyenne annuelle, bleu là où il fait plus froid. La couleur exagère les petits écarts. À droite, à la même hauteur, la température (trait) et les limites entre lesquelles elle reste toute l’année (tirets).",
+        "warmest_tile": "Là-bas, au plus chaud",
+        "coldest_tile": "Là-bas, au plus froid",
+        "left_tile": "Reste de la variation",
+        "half_depth_tile": "Six mois de retard à",
+        "hundredth_tile": "Plus que 1 % à",
+        "frost_tile": "Gèle au plus jusqu’à",
+        "status": {
+          "surface": "À la surface, dans ce modèle, il fait aussi chaud que dans l’air.",
+          "still": "À {{depth}} m, on ne remarque plus rien de l’année : le thermomètre reste presque exactement à {{mean}} °C.",
+          "half": "Le monde à l’envers à {{depth}} m : il y fait le plus chaud vers le {{warm}}, à peu près quand il fait le plus froid dehors. Mais l’année n’y compte plus que pour ±{{swing}} K.",
+          "late": "À {{depth}} m, il fait le plus chaud vers le {{warm}}, {{late}} plus tard que dehors. L’année y compte encore pour ±{{swing}} K."
+        }
+      },
+      "scene": {
+        "air": "Air : {{t}}",
+        "depth_temp": "Température à chaque profondeur, °C"
+      },
+      "year": {
+        "air": "Dehors",
+        "here": "À {{depth}} m de profondeur",
+        "caption": "Une année dehors et au thermomètre, en tirets le jour le plus chaud. À droite, jusqu’où la température monte et descend. La courbe du bas a sa propre échelle, sinon elle aurait l’air d’une ligne droite en profondeur."
+      },
+      "trick": {
+        "axis_left": "Reste de la variation",
+        "axis_late": "Jours plus tard qu’en haut",
+        "half": "après six mois : {{left}} %",
+        "edinburgh": "Édimbourg, 1837–1854",
+        "japan": "Japon, jusqu’à 7 m",
+        "yours": "Votre thermomètre",
+        "caption": "Trait : ce qui reste de la variation quand elle arrive avec tant de jours de retard, dans n’importe quel sol. Points : mesurés avec quatre thermomètres à Édimbourg, comparés au plus haut, à un peu moins de 1 m. Carrés : mesurés au Japon, comparés à la surface. Près de la surface, il y restait moins que ne le dit le trait."
+      },
+      "model": {
+        "intro": "Le modèle ne connaît qu’un chemin pour la chaleur dans le sol : de couche en couche, du chaud vers le froid. En haut, une année lisse donne la cadence, avec le jour le plus chaud le 18 juillet ; la surface est à la température de l’air. La température varie alors à chaque profondeur à la même cadence.",
+        "wave": "La température à la profondeur z au moment t. À chaque mètre, la variation s’affaiblit dans la même proportion et arrive avec le même nombre de jours de retard en plus.",
+        "cellar": "À Berne, l’air était en moyenne à 9,5 °C de 1991 à 2020, et l’année lissée s’en écartait de 9,4 K vers le haut et vers le bas. À 2,5 m, dans la roche d’Édimbourg, il en reste 3,9 K : la température y reste toute l’année entre 5,6 et 13,4 °C, et il fait le plus chaud vers le 7 septembre.",
+        "skin": "Après la profondeur d, il reste 37 % de la variation, et elle arrive 58 jours plus tard. Plus la chaleur se répand vite dans le sol, plus d est grand.",
+        "grounds": "Dans le sable sec, d vaut 1,0 m, dans la terre du Japon 1,6 m, dans la roche d’Édimbourg 2,8 m et dans une roche bonne conductrice 4,5 m. La variation arrive avec six mois de retard à la profondeur π·d, donc entre 3 et 14 m selon le sol. Pour le changement du jour et de la nuit, d est 19 fois plus petit, 15 cm dans la roche d’Édimbourg : à un mètre, on n’en sent pratiquement plus rien.",
+        "frost": "C’est jusque-là que le sol gèle au plus dans ce modèle. Il ne gèle que si la variation A est plus grande que la moyenne annuelle en °C.",
+        "davos": "Avec l’air de Davos, 4,0 °C en moyenne et 9,0 K de variation, ce serait 2,3 m dans la roche d’Édimbourg. Les mesures disent autre chose : à Davos, le sol à 20 cm est en moyenne à 0,7 °C même au mois le plus froid, alors que l’air est à −4,6 °C. C’est surtout la neige qui le garde au chaud. À Berne en revanche, le sol ne gèle jamais dans ce modèle, car il ne connaît pas de semaines froides. Qui construit en Europe centrale compte avec 60 à 120 cm de gel et pose les conduites d’eau plus bas."
+      },
+      "computed": {
+        "system": "Derrière l’onde, il y a une seule équation, l’équation de la chaleur dans une direction : vers le bas.",
+        "balance": "Un point du sol se réchauffe s’il entre plus de chaleur du côté chaud qu’il n’en sort du côté froid. κ dit à quelle vitesse cela s’égalise.",
+        "solved": "Il n’y a rien ici à calculer à petits pas : si la surface a toujours varié en années lisses, l’onde est la solution exacte. Le navigateur ne fait qu’y mettre la profondeur et le jour.",
+        "measured": "κ vient de mesures : pour la roche d’Édimbourg, du tableau de Kelvin ; pour le Japon, d’un manuel de 1913 ; pour le sable et la roche bonne conductrice, d’une fiche technique canadienne de 1976, qui dit ses valeurs approximatives.",
+        "left_out": "Sont laissés de côté la cave elle-même, la neige, le soleil et l’ombre et les semaines froides, et aussi le gel : l’eau du sol cède de la chaleur en gelant et freine le froid. Il manque encore la chaleur de l’intérieur de la Terre, 25 à 30 °C par kilomètre, donc moins d’un demi-degré sur les 15 m d’ici.",
+        "water": "Aucun sol réel n’est aussi uniforme. Sur le plateau de Saclay, près de Paris, on a mesuré pour d 2,52 m pour l’année et 0,17 m pour le jour, 15 fois plus ; ici, ce serait 19 fois. La pluie s’y infiltre aussi et emporte de la chaleur, ce que la page laisse de côté."
+      },
+      "sweet": {
+        "trick": "Aucun froid secret ne se cache dans une cave. Le sol est seulement lent : chaque couche doit d’abord se réchauffer elle-même avant de passer de la chaleur à la suivante. L’été arrive donc en bas en retard et affaibli, et l’hiver aussi. À 2,5 m, il ne fait que 11,9 °C à la mi-juillet, avec 18,9 °C dehors, et encore 7,1 °C à la mi-janvier, avec 0,1 °C dehors.",
+        "half": "Plus tard et plus faible vont toujours ensemble. Si l’été a 58 jours de retard, il en reste 37 %, après six mois 4 %. C’est pourquoi, à 8,8 m, il fait bien le plus chaud en janvier, mais seulement 0,4 K de plus que la moyenne annuelle. Beaucoup plus bas, le thermomètre ne bouge plus.",
+        "one": "Ce qui reste de la variation ne dépend que de son retard. Le sol décide seulement jusqu’où il faut creuser pour cela.",
+        "edinburgh": "James Forbes fit placer quatre thermomètres dans la roche de Calton Hill, à Édimbourg, le plus profond à 7,8 m. William Thomson, le futur lord Kelvin, analysa les années 1837 à 1854 : tout en bas, il faisait le plus chaud vers le 3 janvier, 141 jours après le thermomètre le plus haut, à un peu moins de 1 m. Si l’on détermine la roche uniquement d’après l’affaiblissement de la variation, la formule prédit elle aussi 141 jours."
+      },
+      "symbols": {
+        "T": "température à la profondeur z",
+        "z": "profondeur sous la surface",
+        "t": "temps",
+        "Tm": "moyenne annuelle de la température",
+        "A": "variation à la surface, de la moyenne au jour le plus chaud",
+        "d": "profondeur après laquelle il reste 37 % de la variation",
+        "omega": "cadence de l’année, 2π par an",
+        "t0": "moment où la surface est la plus chaude",
+        "kappa": "diffusivité thermique : à quelle vitesse la chaleur se répand dans le sol",
+        "P": "durée d’une variation, ici un an",
+        "z0": "plus grande profondeur qui atteint 0 °C",
+        "Az": "variation à la profondeur z",
+        "dt": "retard sur la surface"
+      }
+    },
+    "checks": {
+      "cases": {
+        "cellar": {
+          "late": {
+            "title": "Du thermomètre le plus haut au plus profond : 140,9 jours",
+            "setting": "La roche d’Édimbourg, le thermomètre à 7,8 m (24 pieds français).",
+            "reads": "Le tableau de Kelvin donne le moment le plus chaud comme un angle de l’année : 223°54′ à 3 pieds français et 362°47′ à 24. L’écart est de 138°53′, soit 140,9 jours.",
+            "why": "Vérifie si le retard et l’affaiblissement vont ensemble. La roche n’est déterminée que par l’affaiblissement ; le retard de 141,4 jours en découle."
+          },
+          "middle": {
+            "title": "Le thermomètre entre les deux : ±1,34 K",
+            "setting": "La roche d’Édimbourg, le thermomètre à 3,9 m (12 pieds français).",
+            "reads": "À 3 pieds français, la température variait de 7,1949 °F autour de sa moyenne, à 12 pieds de 2,4094 °F, soit 1,34 K.",
+            "why": "Vérifie si la variation diminue dans la même proportion à chaque mètre. La page trouve 1,41 K, un peu plus de 5 % en trop. Kelvin remarqua de tels écarts et les jugea plus grands que les erreurs d’observation."
+          },
+          "japan": {
+            "title": "Japon, à 5 m : 177,5 jours plus tard",
+            "setting": "La terre du Japon, le thermomètre à 5 m.",
+            "reads": "Au Japon, il faisait le plus chaud à 5 m 177,5 jours plus tard qu’à la surface. Ingersoll et Zobel calculèrent en 1913 avec κ = 2,7·10⁻⁷ m²/s et trouvèrent 176,5 jours.",
+            "why": "Vérifie le retard dans un second sol, presque six mois. Près de la surface, l’accord est moins bon : à 30 cm, c’étaient 2,5 jours, le calcul en donne 10,6."
+          },
+          "year_reach": {
+            "title": "Jusqu’où descend l’année : 14,5 m",
+            "setting": "Le sable mouillé, le thermomètre à 14,5 m.",
+            "reads": "La fiche canadienne donne la profondeur où il reste un centième de la variation : 14,5 m dans le sable mouillé.",
+            "why": "Vérifie la profondeur d pour l’année. À la main : 3,17 m · ln 100 = 14,6 m ; la fiche arrondit au demi-mètre."
+          },
+          "day_reach": {
+            "title": "Jusqu’où descend le jour : 0,8 m",
+            "setting": "Le sable mouillé, le thermomètre à 0,8 m. La page montre l’année ; le jour est seulement calculé.",
+            "reads": "La même fiche donne 0,80 m pour le changement du jour et de la nuit.",
+            "why": "Vérifie comment la profondeur dépend de la durée de la variation. Une année dure 365,25 fois plus qu’un jour et descend √365,25 = 19,1 fois plus bas. La page trouve 0,76 m, la fiche arrondit."
+          },
+          "frost": {
+            "title": "Gel avec l’air de Davos : 2,27 m",
+            "setting": "La roche d’Édimbourg sous l’air de Davos, sans neige.",
+            "reads": "La formule de l’onde, et l’air de Davos : 4,0 °C en moyenne de 1991 à 2020, une variation de 9,0 K.",
+            "why": "Vérifie la profondeur du gel. À Davos même il y a de la neige, et il n’y gèle pas si bas.",
+            "step": "Aucune source ne la donne ainsi, mais le pas est petit : le jour le plus froid, T_m − A·e^(−z/d) = 0, donc z = d·ln(A/T_m), à la main 2,80 m · ln(9/4) = 2,27 m."
+          }
+        }
+      },
+      "symbols": {
+        "cellar_d": "profondeur après laquelle il reste 37 % de la variation",
+        "cellar_kappa": "diffusivité thermique du sol",
+        "cellar_P": "durée d’une variation",
+        "cellar_dt": "retard du jour le plus chaud",
+        "cellar_z12": "profondeur du thermomètre du haut et de celui du bas",
+        "cellar_A12": "variation au thermomètre du haut et à celui du bas",
+        "cellar_z": "profondeur du thermomètre",
+        "cellar_z1": "profondeur où il reste 1 % de la variation",
+        "cellar_z0": "plus grande profondeur qui atteint 0 °C",
+        "cellar_Tm": "moyenne annuelle de l’air",
+        "cellar_A": "variation de l’air dans l’année"
+      }
+    }
+  }
+}

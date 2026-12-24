@@ -10,6 +10,7 @@ import { ArcsComputed, ArcsModel, ArcsTrick } from "./arcs-sections";
 import { BreakupChart, SceneView, type Valve } from "./arcs-views";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/arcs";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RestartButton, RunPauseButton, SpeedToggle } from "./play-controls";
@@ -65,6 +66,7 @@ export function ArcsPage() {
   return (
     <ExhibitFrame
       exhibit="arcs"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.arcs.at.nozzles")}</p>

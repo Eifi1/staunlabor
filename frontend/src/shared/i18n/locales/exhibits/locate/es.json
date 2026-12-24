@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "locate": {
+      "at": {
+        "eyes": "Cierre los ojos al aire libre y espere a que cante un pájaro. Enseguida puede señalar dónde está. Y eso que cada oído solo ha notado cuándo llegó el canto y con qué fuerza.",
+        "puzzle": "Si el pájaro está a la derecha, el sonido tiene que rodear la cabeza hasta el oído izquierdo. Un clic tarda como mucho unos dos tercios de milésima de segundo más. Ese tiempo tan corto basta para oír el lado.",
+        "you": "Aquí ve la cabeza desde arriba. Ponga el pájaro en un lugar, lea cuánto más tarde lo oye el oído lejano y luego gire la cabeza."
+      },
+      "view_scene": "La cabeza desde arriba con sus dos oídos, el pájaro, la onda que llega y el camino más largo al oído lejano",
+      "view_ears": "Lo que oyen el oído izquierdo y el derecho a lo largo del tiempo, y cuánto más tarde le toca al lejano",
+      "view_pitch": "Cuánto más fuerte oye el oído cercano un tono continuo, según su altura",
+      "view_place": "La ventaja del oído derecho para cada lugar a la derecha de la cabeza, con la cabeza recta y girada",
+      "scene": {
+        "front": "delante",
+        "behind": "detrás",
+        "left": "izquierdo",
+        "right": "derecho"
+      },
+      "chart": {
+        "both": "ayudan tiempo e intensidad",
+        "loudness": "solo la intensidad",
+        "just": "1 dB: apenas se oye",
+        "caption": "Cuántos decibelios más fuerte oye el oído cercano un tono continuo desde el lugar de arriba, según su altura. A la derecha de la línea vertical, a partir de 1450 Hz, nadie oía ya en los experimentos la diferencia de tiempo de un tono puro."
+      },
+      "trick": {
+        "straight": "cabeza recta",
+        "turned": "girada {{deg}}°"
+      },
+      "sweet": {
+        "answer": "La ventaja dice el lado: el oído que oye primero el canto está más cerca del pájaro, y cuanto mayor es la ventaja, más hacia el lado está. Si está delante o detrás, la ventaja no lo dice. Desde 40° a la derecha y desde 140° a la derecha el sonido llega igual de tarde al oído izquierdo, 342 µs después que al derecho.",
+        "turn": "Gire la cabeza 20° a la derecha, hacia el lugar de delante. Si el pájaro está delante, la ventaja se reduce a 176 µs, porque ahora queda casi frente a la nariz. Si estuviera detrás, crecería a 488 µs. Basta un giro, y solo encaja ya un lugar.",
+        "caption": "La ventaja del oído derecho para cada lugar del lado derecho. Cada curva alcanza dos veces el valor oído: círculo lleno en el pájaro, vacío en el otro lugar que también encaja. Solo el lugar del pájaro encaja con las dos curvas.",
+        "people": "Así lo calcula el modelo. Las personas necesitan algo más: en un experimento de 2014, los participantes confundían menos delante y detrás ya con un giro de 4°, pero solo con 32° casi nunca."
+      },
+      "play": {
+        "title": "¿Dónde está el pájaro?",
+        "hint": "Arrastre el pájaro alrededor de la cabeza y lea la ventaja. Luego gire la cabeza. El dado pone el pájaro, escondido, en otro lugar.",
+        "caption": "La cabeza desde arriba, con el pájaro dibujado demasiado cerca. En grueso: lo que el camino al oído lejano tiene de más. El anillo con el signo de interrogación es el otro lugar que encaja con lo oído.",
+        "ears_caption": "Lo que oye cada oído, muy ralentizado; un µs es una millonésima de segundo. Con el clic la imagen muestra solo el tiempo; con el tono continuo, también la intensidad.",
+        "turn_button": "Girar la cabeza",
+        "hide": "Otro pájaro, escondido",
+        "kind": "Qué suena",
+        "kinds": {
+          "click": "clic",
+          "tone": "tono continuo"
+        },
+        "source": "Lugar del pájaro",
+        "source_hint": "0° es delante, 90° a la derecha, −90° a la izquierda, 180° detrás. Se cuenta desde la sala, no desde la nariz.",
+        "turn": "Giro de la cabeza",
+        "turn_hint": "Por encima de cero, a la derecha; por debajo, a la izquierda. La primera impresión es la de la postura que tenía la cabeza cuando el pájaro se posó.",
+        "radius": "Radio de la cabeza",
+        "radius_hint": "8,75 cm se toma como típico de un adulto. Una cabeza más pequeña reduce todas las ventajas.",
+        "pitch": "Altura del tono continuo",
+        "pitch_hint": "Oscilaciones por segundo. Con los tonos graves ayuda el tiempo; con los agudos, la intensidad.",
+        "late_tile": "Ventaja del oído cercano",
+        "extra_tile": "Camino de un clic al oído lejano, más largo en",
+        "most_tile": "Mayor ventaja con esta cabeza, clic",
+        "step_tile": "Menor paso al lado que se oye",
+        "level_tile": "Más fuerte en el oído cercano",
+        "phase_tile": "Ventaja como parte de una oscilación",
+        "tone_note": "solo con el tono continuo",
+        "sound_hint": "Con auriculares, una vez con cada onda. El sonido se va hacia un lado, pero se queda dentro de la cabeza. Con altavoces, los dos oídos oyen ambos.",
+        "place": {
+          "ahead": "justo delante",
+          "behind": "justo detrás",
+          "right": "{{deg}}° a la derecha",
+          "left": "{{deg}}° a la izquierda"
+        },
+        "status": {
+          "even": "Los dos oídos lo oyen a la vez.",
+          "right_first": "El oído derecho lo oye {{late}} µs antes.",
+          "left_first": "El oído izquierdo lo oye {{late}} µs antes.",
+          "right_louder": "A la derecha suena {{db}} dB más fuerte.",
+          "left_louder": "A la izquierda suena {{db}} dB más fuerte.",
+          "too_high": "A esta altura nadie oía en los experimentos la diferencia de tiempo de un tono puro; queda la intensidad.",
+          "misleads": "Las ondas distan más de media oscilación: por la onda sola ya no se puede leer el lado.",
+          "one": "Eso encaja con un solo lugar: {{place}}.",
+          "told": "Con las dos posturas de la cabeza encaja un solo lugar: {{place}}, no {{mirror}}.",
+          "two": "Eso encaja con dos lugares: {{one}} o {{other}}.",
+          "unsure": "Solo con un tono puro de esta altura no se puede leer el lugar con seguridad."
+        }
+      },
+      "model": {
+        "intro": "El modelo convierte la cabeza en una bola dura con dos oídos exactamente opuestos. El pájaro está tan lejos que sus ondas llegan rectas.",
+        "click": "Esto tarda de más un clic en llegar al oído lejano. El sonido sigue recto hasta rozar la cabeza, que es la parte con el seno, y luego continúa por la curva hasta el oído.",
+        "click_numbers": "Con 8,75 cm de radio y 343 m/s son 656 µs desde la derecha exacta, porque el camino es 22,5 cm más largo. El pájaro del principio de la página está 40° a la derecha: 11,7 cm más de camino, 342 µs.",
+        "mirror": "Un lugar y su imagen reflejada tras los oídos dan la misma ventaja. En la bola, también la diferencia de intensidad es la misma.",
+        "cone": "En el espacio son aún más lugares: todos los puntos de un cono alrededor de la línea que une los oídos encajan igual de bien, también arriba y abajo. Se le llama cono de confusión.",
+        "smallest": "Este ángulo tiene que desplazarse el pájaro para que la ventaja cambie en 10 µs. Es la menor diferencia que las personas oyen en el mejor caso.",
+        "smallest_numbers": "Justo frente a la nariz resulta 1,1°. En el mejor caso se ha medido alrededor de 1°. Del todo al lado son 2,2° en el modelo; allí también en los experimentos se oye peor la dirección.",
+        "tone_intro": "Un clic tiene un comienzo. Un tono continuo no lo tiene, solo oscilaciones, todas iguales. Los oídos solo pueden comparar entonces por dónde va la oscilación a la izquierda y a la derecha y con qué fuerza suena.",
+        "phase": "La ventaja como ángulo, 360° para una oscilación entera. Con 180° hay a la izquierda una cresta donde a la derecha hay un valle, y cualquiera de los dos oídos podría haber sido el primero.",
+        "phase_numbers": "Al principio de la página, con 500 Hz y 40°, son 507 µs o 91°. Así que los tonos graves llegan al oído lejano aún más tarde que un clic. En el modelo se alcanzan los 180° a 690 Hz desde el lado y a 1220 Hz desde 40°.",
+        "level": "Cuánto más fuerte suena el tono en el oído cercano, a partir de la presión sonora en ambos oídos. Alrededor de 1 dB se oye apenas.",
+        "level_numbers": "Los tonos graves suenan detrás de la cabeza casi tan fuerte como delante. Los agudos los devuelve, y detrás suena más flojo. Desde 40° son 1,7 dB a 500 Hz y 8,2 dB a 4000 Hz; 1 dB se alcanza a 410 Hz. Justo desde el lado son solo 4,7 dB a 4000 Hz, porque detrás de la bola las ondas vuelven a encontrarse justo en el oído lejano.",
+        "measured": "El tiempo para los tonos graves, la intensidad para los agudos: lo propuso Lord Rayleigh hace más de cien años. Entre ambos, ninguna de las dos ayuda mucho. En los experimentos, el menor ángulo audible era mayor con tonos de unos 2000 Hz, alrededor de 3°.",
+        "ear": "El pabellón de la oreja puede más que el modelo. Sus pliegues colorean los tonos agudos de otro modo según la dirección. Por eso se oye a menudo, incluso sin girar, si un pájaro está delante, detrás o arriba.",
+        "owl": "La lechuza común resuelve de otra manera lo de arriba y abajo: sus oídos están a distinta altura. Lo que cruje debajo de ella suena más fuerte a la izquierda; lo que está encima, a la derecha."
+      },
+      "computed": {
+        "system": "Para el clic basta esa única fórmula. El tono continuo lo calcula la página con la ecuación de ondas alrededor de una bola dura, cuya solución se conoce como una suma.",
+        "sum": "La presión sonora sobre la bola, comparada con la onda sin cabeza. Cada oído tiene su ángulo respecto al pájaro. De los dos resultados salen la diferencia de tiempo y la de intensidad.",
+        "deep": "Para tonos muy graves la suma se convierte en esta fórmula sencilla, 765 µs desde la derecha exacta. Para los agudos la ventaja se acerca a la del clic.",
+        "solved": "Como mucho unos cincuenta términos bastan con todos los ajustes de la página. Una prueba construye la misma solución por otro camino, con la onda que llega y la dispersada, y halla los mismos valores.",
+        "left_out": "Se han dejado fuera los pabellones, la nariz, los hombros y el eco de una sala. Los oídos reales están algo más atrás, y ninguna cabeza es una bola. La página tampoco calcula cómo sopesa el cerebro las señales. Todo ocurre en su navegador; no se guarda ni se envía nada."
+      },
+      "symbols": {
+        "dt": "ventaja del oído cercano",
+        "a": "radio de la cabeza",
+        "c": "velocidad del sonido, 343 m/s a 20 °C",
+        "theta": "ángulo del pájaro respecto al centro, de 0 a π/2, contado igual delante y detrás",
+        "phi": "ángulo del pájaro respecto a la nariz",
+        "delta": "menor paso al lado que se oye",
+        "dtmin": "menor diferencia de la ventaja que se oye",
+        "psi": "ventaja como parte de una oscilación",
+        "f": "altura del tono: oscilaciones por segundo",
+        "dL": "diferencia de intensidad",
+        "p1": "presión sonora en el oído cercano",
+        "p2": "presión sonora en el oído lejano",
+        "p": "presión sonora sobre la bola",
+        "p0": "presión sonora de la onda sin cabeza",
+        "k": "número de onda",
+        "gamma": "ángulo entre el oído y la dirección del pájaro",
+        "Pm": "polinomio de Legendre de orden m",
+        "hm": "derivada de la función esférica de Hankel de orden m"
+      }
+    },
+    "checks": {
+      "cases": {
+        "locate": {
+          "side": {
+            "title": "Desde la derecha exacta",
+            "setting": "Un clic desde 90°, radio de la cabeza 8,75 cm.",
+            "reads": "0,0875 m / 343 m/s · (π/2 + 1) = 655,8 µs.",
+            "why": "Comprueba el camino alrededor de la cabeza. Se miden unos 660 µs."
+          },
+          "deep": {
+            "title": "Un tono muy grave",
+            "setting": "Un tono continuo de 50 Hz desde 90°.",
+            "reads": "3 · 0,0875 m / 343 m/s = 765,3 µs; la suma de la página da 766,4.",
+            "why": "Comprueba la suma del tono continuo en su caso límite. 50 Hz aún no es del todo el límite, por eso se admite un 0,5 %."
+          },
+          "one_degree": {
+            "title": "Un grado justo delante",
+            "setting": "El pájaro justo frente a la nariz.",
+            "reads": "10 µs · 343 m/s / (2 · 0,0875 m) = 1,12°; se midió alrededor de 1°.",
+            "why": "Comprueba si dos medidas redondeadas, la menor diferencia de tiempo y el menor ángulo que se oyen, encajan entre sí mediante la fórmula."
+          },
+          "half_swing": {
+            "title": "Media oscilación de más",
+            "setting": "Un tono continuo de 1000 Hz desde 45°.",
+            "reads": "Según Hartmann y Macaulay, un tono de 1000 Hz lleva al lado equivocado a partir de 45°, es decir, a partir de 180°; la página da 174,7°.",
+            "why": "Comprueba la diferencia de tiempo del tono continuo en plena zona difícil. La fuente supone también oídos situados más atrás, por eso se admite un 5 %."
+          },
+          "doubled": {
+            "title": "El doble de presión",
+            "setting": "Un tono continuo de 8000 Hz desde 90°, con el oído cercano hacia el pájaro.",
+            "reads": "La onda que llega y la devuelta: 1 + 1 = 2; la página da 1,98.",
+            "why": "Comprueba la presión sonora de los tonos agudos. Deducido: para ondas cortas la cabeza es como una pared, y ante ella la presión es el doble. Se admite un 2 %.",
+            "step": "En una pared dura, la onda devuelta oscila al compás de la que llega y con la misma fuerza: p₀ + p₀ = 2 p₀. El oído apunta justo al pájaro. La onda mide 4,3 cm y la cabeza 17,5 cm: es casi una pared, de ahí 1,98."
+          },
+          "turned": {
+            "title": "Lo que cambia el giro",
+            "setting": "El pájaro 40° a la derecha, la cabeza girada 20° a la derecha.",
+            "reads": "Delante son 20° respecto al centro; detrás serían 60°: 488,1 − 176,3 = 311,8 µs.",
+            "why": "Comprueba el truco de la página. Deducido: la fórmula del clic aplicada a los dos lugares después del giro.",
+            "step": "Un clic que llega con el ángulo θ respecto al centro alcanza el oído lejano r/c · (θ + sen θ) más tarde, con r/c = 255,1 µs. Para 20° son 176,3 µs; para 60°, 488,1 µs."
+          }
+        }
+      },
+      "symbols": {
+        "locate_dt": "ventaja del oído cercano",
+        "locate_a": "radio de la cabeza, 0,0875 m",
+        "locate_c": "velocidad del sonido, 343 m/s",
+        "locate_delta": "menor paso al lado que se oye",
+        "locate_dtmin": "menor diferencia de tiempo que se oye, 10 µs",
+        "locate_psi": "ventaja como parte de una oscilación",
+        "locate_f": "altura del tono",
+        "locate_p": "presión sonora en el oído cercano",
+        "locate_p0": "presión sonora de la onda sin cabeza",
+        "locate_dts": "ventaja después del giro, pájaro delante y pájaro detrás",
+        "locate_thetas": "ángulo respecto al centro después del giro, delante y detrás"
+      }
+    }
+  }
+}

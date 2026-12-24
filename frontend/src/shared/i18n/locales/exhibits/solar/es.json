@@ -1,0 +1,199 @@
+{
+  "experiments": {
+    "solar": {
+      "at": {
+        "row": "Un elemento de un móvil lleva cuatro células solares una junto a otra y un pequeño motor eléctrico que lo hace girar. Las células están conectadas en serie: sus tensiones se suman, y por todas circula la misma corriente.",
+        "shade": "Si se dirige una lámpara a las células, el elemento gira. Si se pone una tarjeta sobre una sola célula, gira más despacio y se detiene, aunque tres células siguen a plena luz.",
+        "question": "¿Por qué una sola célula a la sombra paraliza toda la fila? ¿Y qué ayuda contra ello?"
+      },
+      "view_scene": "La lámpara sobre la fila de cuatro células solares, las tarjetas sobre las células, sus tensiones y el motor con el brazo del móvil",
+      "view_curve": "La curva corriente-tensión de la fila, la característica del motor y su punto de corte",
+      "view_trick": "La velocidad del motor frente a la parte tapada de una célula, sin y con diodos de derivación",
+      "play": {
+        "title": "Lámpara, células y motor",
+        "hint": "Acerque o aleje la lámpara, tape células, conecte los diodos de derivación: el motor funciona donde se cortan la curva de la fila y su característica.",
+        "caption": "La fila con la luz encima: bajo cada célula, su tensión, en rojo cuando trabaja en sentido inverso. Un toque pone una tarjeta sobre una célula o la quita. El brazo gira veinte veces más despacio que el motor.",
+        "light": "Luz",
+        "lamp": "Lámpara",
+        "sun": "Sol",
+        "distance": "Distancia de la lámpara",
+        "distance_hint": "De 25 cm a 1 m. La irradiancia cae con el cuadrado de la distancia; la marca indica hasta dónde arranca todavía el motor.",
+        "cells": "Tapar",
+        "cell": "Célula {{n}}",
+        "cells_hint": "Poner o quitar una tarjeta sobre la célula; cuánto tapa lo ajusta el control de abajo.",
+        "cover": "Parte tapada",
+        "cover_hint": "Cuánto tapa cada tarjeta de su célula. Bajo la tarjeta la célula no produce corriente.",
+        "bypass": "Diodos de derivación",
+        "bypass_hint": "Un diodo Schottky en cada célula, con la polaridad opuesta: conduce en cuanto la célula recibiría más de 0,4 V en sentido inverso.",
+        "uncover": "Destapar todas",
+        "motor_rpm": "{{rpm}} rpm",
+        "rpm_unit": "rpm",
+        "irradiance": "Irradiancia",
+        "current": "Corriente",
+        "volts": "Tensión",
+        "speed": "Velocidad",
+        "power": "Potencia al motor",
+        "best": "Mejor potencia de la fila",
+        "efficiency": "Rendimiento de una célula",
+        "fill": "Factor de forma",
+        "heat": "Calor en una célula",
+        "start": "El motor arranca hasta",
+        "status": {
+          "turns": "El motor gira a {{rpm}} rpm: la fila le da {{ma}} mA a {{volts}} V.",
+          "stands": "El motor está parado: la fila solo da {{ma}} mA, y para arrancar necesita {{need}} mA.",
+          "reverse": "La célula {{n}} solo produce {{light}} mA con su luz; las demás empujan la corriente de la fila a través de ella en sentido inverso, a {{volts}} V, y se calienta con {{mw}} mW.",
+          "diode": "La célula {{n}} solo produce {{light}} mA con su luz; su diodo de derivación lleva {{ma}} mA por delante de ella.",
+          "enough": "La célula {{n}} produce {{light}} mA con su luz, todavía suficiente para la corriente del motor."
+        }
+      },
+      "curve": {
+        "caption": "La curva de la fila, en trazos la misma fila sin tarjetas, y la característica del motor: donde se cortan, funciona (el punto). El anillo es la mejor potencia que la fila podría dar.",
+        "axis_v": "Tensión (V)",
+        "axis_i": "Corriente (mA)",
+        "motor": "Motor"
+      },
+      "trick": {
+        "caption": "La velocidad del motor con una célula tapada del 0 al 100 %, la lámpara a 30 cm: sin diodos de derivación y con ellos.",
+        "axis_cover": "tapado (%)",
+        "axis_rpm": "rpm",
+        "without": "sin diodos",
+        "with": "con diodos"
+      },
+      "sweet": {
+        "trick": "En serie circula la misma corriente por cada célula. Pero una célula solo produce tanta corriente como le da su luz. Si la fila pide más, la célula sombreada trabaja en sentido inverso: las demás empujan la corriente a través de su derivación, y lo que gastan en ello se convierte en calor en la célula en lugar de trabajo en el motor. La célula más débil fija la corriente de toda la fila.",
+        "numbers": "Con la lámpara a 30 cm el motor gira a 1301 rpm. Con un cuarto de una célula tapado quedan 942, con la mitad 530, con nueve décimas se para. Un diodo de derivación lleva la corriente por delante de la célula sombreada: entonces solo falta la tensión de esa célula, y el motor nunca gira más despacio que 1152 rpm."
+      },
+      "model": {
+        "intro": "Cada célula es una fuente de corriente cuya corriente crece con la luz, en paralelo con un diodo, con una resistencia en serie y otra en paralelo. Cuatro células así en serie mueven un motor de corriente continua.",
+        "cell": "La célula da la corriente que produce la luz, menos lo que vuelve por su diodo y por su derivación; el diodo ve la tensión de la célula más la caída en la resistencia en serie.",
+        "cell_numbers": "Una célula de silicio comercial (PVEducation): 35 mA/cm² de corriente de cortocircuito al sol, I₀ = 10⁻¹² A/cm², 1,3 Ω·cm² en serie y 1000 Ω·cm² en paralelo, n = 1, kT/q = 25,85 mV a 300 K. Cada célula mide 10 cm² (supuesto): 350 mA de fotocorriente al sol, R_s = 0,13 Ω, R_sh = 100 Ω.",
+        "light": "La fotocorriente crece en proporción a la irradiancia y baja con la parte tapada; la tensión de circuito abierto solo crece con su logaritmo.",
+        "quality": "El factor de forma dice qué parte del producto de la tensión de circuito abierto y la corriente de cortocircuito da de verdad la célula en su mejor punto; el rendimiento, qué parte de la luz sobre su superficie.",
+        "quality_numbers": "Al sol una célula da 0,627 V en circuito abierto y 350 mA en cortocircuito, con un factor de forma de 0,757: un rendimiento del 16,6 %. Según Shockley y Queisser, el silicio alcanza como mucho alrededor del 32 %; una célula comercial llega a algo más de la mitad.",
+        "row": "En serie circula la misma corriente por todas las células, y sus tensiones se suman. Un diodo de derivación no deja que la tensión de su célula baje de −0,4 V: a partir de ahí el diodo lleva el resto de la corriente por delante de la célula.",
+        "row_numbers": "Una célula tapada no puede producir la corriente de la fila: trabaja en sentido inverso y absorbe potencia en lugar de darla, el punto caliente. Tapada del todo, con la lámpara a 30 cm, las otras tres solo empujan 17,5 mA a través de ella, a −1,75 V. Tapada a medias se calienta con 114 mW.",
+        "lamp": "La lámpara, un foco halógeno de 50 W, lanza su luz en un cono de 36°; el 30 % de su potencia llega como luz que las células aprovechan como la luz del sol (ambas cosas supuestas). La irradiancia cae con el cuadrado de la distancia.",
+        "motor": "El motor necesita su fuerza contraelectromotriz k·ω y la caída en su bobinado. Gira de forma uniforme donde su par k·I sostiene justo el rozamiento y la resistencia de la carga b·ω.",
+        "motor_numbers": "Supuesto: k = 4 mV·s, R = 4 Ω, τ_f = 0,2 mN·m, b = 4 µN·m·s. Parado, el motor es una resistencia de 4 Ω; arranca en cuanto la corriente supera 50 mA, y girando su característica sube con R + k²/b = 8 Ω. La fila da 50 mA a partir de 144 W/m², así que la lámpara puede estar hasta a 58,1 cm; a 22,1 cm da tanta luz como el sol."
+      },
+      "computed": {
+        "system": "El modelo es una sola ecuación para la corriente I: las tensiones de las cuatro células a esa corriente suman la tensión que el motor necesita a esa corriente.",
+        "equation": "A la izquierda la suma baja con la corriente, a la derecha sube la característica del motor: hay exactamente un punto de corte.",
+        "lambert": "La tensión de una célula a una corriente dada en forma cerrada, con la función W de Lambert (Wikipedia, «Theory of solar cells»). Su argumento es aquí demasiado grande para un número de coma flotante; por eso W se busca a partir de su logaritmo L, con el método de Newton.",
+        "solved": "El punto de corte lo encuentra la bisección: el intervalo para I se divide por la mitad hasta que no se hace más pequeño. Igual la corriente de cortocircuito de la fila; el mejor punto lo buscan 200 puntos de muestra y después el cero de la derivada de la potencia. Lo básico está en la lección de métodos numéricos.",
+        "left_out": "Se omiten: la temperatura de las células (la tensión de circuito abierto baja cuando se calientan), el espectro de la lámpara más allá de la parte supuesta, la luz desigual sobre una célula, la ruptura de una célula en inversa (muy por encima de los pocos voltios de esta fila), el codo de un diodo real, la inductancia y la inercia del motor (se dibuja su velocidad uniforme) y un rozamiento de arranque mayor que el de marcha."
+      },
+      "symbols": {
+        "I": "corriente por la célula (y por la fila)",
+        "IL": "fotocorriente: la corriente que produce la luz en la célula",
+        "I0": "corriente de saturación del diodo en la oscuridad",
+        "V": "tensión en la célula",
+        "Rs": "resistencia en serie de la célula",
+        "Rsh": "resistencia en paralelo (derivación) de la célula",
+        "n": "factor de idealidad del diodo",
+        "VT": "tensión térmica kT/q, 25,85 mV a 300 K",
+        "Jsc": "densidad de corriente de cortocircuito al sol",
+        "A": "superficie de una célula",
+        "E": "irradiancia sobre las células",
+        "c": "parte tapada de la célula",
+        "Voc": "tensión de circuito abierto de una célula",
+        "FF": "factor de forma",
+        "Pmax": "potencia máxima de la célula, en su mejor punto",
+        "Isc": "corriente de cortocircuito de una célula",
+        "eta": "rendimiento",
+        "Vi": "tensión de la i-ésima célula con su diodo",
+        "VF": "tensión directa del diodo de derivación, 0,4 V",
+        "etaL": "parte aprovechable de la potencia de la lámpara, 0,3",
+        "PL": "potencia eléctrica de la lámpara, 50 W",
+        "Omega": "ángulo sólido del cono de luz",
+        "d": "distancia de la lámpara a las células",
+        "theta": "mitad del ángulo de apertura del cono, 18°",
+        "k": "constante del motor: fuerza contraelectromotriz por velocidad angular, par por amperio",
+        "omega": "velocidad angular del motor",
+        "R": "resistencia del bobinado del motor",
+        "tau_f": "par de rozamiento del motor",
+        "b": "coeficiente de carga: par de la carga por velocidad angular",
+        "ViI": "tensión de la i-ésima célula a la corriente I",
+        "W": "función W de Lambert: la solución w de w·e^w = x",
+        "w": "el valor de W",
+        "L": "logaritmo del argumento de W"
+      }
+    },
+    "checks": {
+      "cases": {
+        "solar": {
+          "open_circuit": {
+            "title": "Tensión de circuito abierto al sol: 0,62760 V",
+            "setting": "El sol, ninguna célula tapada: una célula produce 350 mA de fotocorriente.",
+            "reads": "La tensión de circuito abierto se obtiene poniendo a cero la corriente en la ecuación de la célula solar: V_OC = (nkT/q)·ln(I_L/I_0 + 1). A 300 K, kT/q = 25,85 mV. Las células comerciales tienen corrientes de cortocircuito de entre unos 28 y 35 mA/cm²; la corriente de saturación de 10⁻¹² A/cm² es el ejemplo de la fuente, 1000 Ω·cm² su resistencia en paralelo para células comerciales.",
+            "why": "Comprueba el diodo de la célula. A mano: 25,85 mV · ln(0,35 A / 10⁻¹¹ A + 1) = 0,62760 V. La página da 0,62713 V: la derivación se lleva 6,3 mA de los 350 mA, 0,47 mV menos; se permite un 0,1 %."
+          },
+          "doubling": {
+            "title": "El doble de luz: 17,92 mV más",
+            "setting": "La lámpara a 25 cm en lugar de 35,36 cm, ninguna célula tapada: el doble de luz.",
+            "reads": "La tensión de circuito abierto crece con el logaritmo de la intensidad de la luz: V'_OC = V_OC + (nkT/q)·ln X; duplicar la intensidad (X = 2) la sube 18 mV. Con poca luz, el efecto de la resistencia en paralelo se vuelve cada vez más importante. La corriente de cortocircuito depende linealmente de la intensidad de la luz. Para duplicar la iluminación, se reduce la distancia a 0,7 (√½). Un cono con ángulo de vértice 2θ abarca el ángulo sólido Ω = 2π(1 − cos θ).",
+            "why": "Comprueba cómo responde la célula a la luz. A mano: 25,85 mV · ln 2 = 17,92 mV. La página da 18,49 mV, un 3,2 % más: con menos luz la derivación se lleva una parte mayor de la corriente; se permite un 5 %."
+          },
+          "fill_factor": {
+            "title": "Factor de forma al sol: 0,7568",
+            "setting": "El sol, ninguna célula tapada.",
+            "reads": "Las expresiones empíricas de Green: FF_0 = (v_oc − ln(v_oc + 0,72))/(v_oc + 1), con la tensión de circuito abierto normalizada v_oc = V_OC/(nkT/q); con la resistencia en serie FF_s = FF_0·(1 − 1,1·r_s) + r_s²/5,4, válida para r_s < 0,4 y v_oc > 10; con ambas resistencias FF = FF_s·(1 − (v_oc + 0,7)/v_oc · FF_s/r_sh), las resistencias referidas a R_CH = V_OC/I_SC.",
+            "why": "Comprueba la potencia en el mejor punto. A mano: v_oc = 24,279, FF_0 = 0,8331, r_s = 0,0725, FF_s = 0,7676, r_sh = 55,77, FF = 0,7568. La página busca el mejor punto en su curva y encuentra 0,7573; las expresiones de Green son aproximaciones, se permite un 1 %."
+          },
+          "weakest": {
+            "title": "Una célula medio tapada: 111,86 mA en cortocircuito",
+            "setting": "La lámpara a 30 cm, la célula 4 tapada a medias: tres células con 189,7 mA de fotocorriente, una con 94,8 mA.",
+            "reads": "En serie la corriente es la misma en las células y la tensión total es la suma de las tensiones de cada una; la corriente del conjunto es la más baja. El punto de corte donde las tensiones suman cero (V1 + V2 = 0) es la corriente de cortocircuito de la combinación en serie. Cada célula sigue I = I_L − I_0·(e^((V + I·R_s)/(nkT/q)) − 1) − (V + I·R_s)/R_sh.",
+            "why": "Comprueba cómo suma la página las tensiones de la fila. A mano: la tensión de cada célula por bisección a partir de su ecuación, después la corriente a la que 3·V_luz + V_media = 0, de nuevo por bisección: 111,86 mA. La página calcula con la función W de Lambert y obtiene lo mismo. Son 17,0 mA más que los 94,8 mA de la célula medio tapada: eso empujan las demás a través de su derivación."
+          },
+          "motor_point": {
+            "title": "Al sol: 2334,4 rpm",
+            "setting": "El sol, ninguna célula tapada.",
+            "reads": "La corriente a través de un motor es I = (V_aplicada − V_fcem)/R_inducido. Un motor en marcha genera una fuerza contraelectromotriz proporcional a su velocidad, K_e = V/ω; K_T es el par dividido por la corriente del inducido, ambas en V·s. En serie circula la misma corriente por las células, y sus tensiones se suman.",
+            "why": "Comprueba el punto de trabajo que muestra la página. A mano desde el otro extremo: la tensión V por bisección hasta que la corriente que da una célula a V/4 es igual a la que toma el motor a V: 2,156 V, 294,5 mA, 2334,4 rpm. La página hace la bisección sobre la corriente y obtiene lo mismo.",
+            "step": "Ninguna fuente une las células con el motor. Girando de forma uniforme, el par del motor k·I sostiene el rozamiento y la carga, k·I − τ_f = b·ω; con I = (V − k·ω)/R resulta I = (V + k·τ_f/b)/(R + k²/b). Donde esta corriente es igual a la de la fila, el motor funciona."
+          },
+          "start": {
+            "title": "El motor arranca hasta 58,11 cm",
+            "setting": "La lámpara a 58 cm, ninguna célula tapada: el motor apenas gira.",
+            "reads": "La corriente a través de un motor es I = (V_aplicada − V_fcem)/R_inducido; K_T es el par dividido por la corriente del inducido. Cada célula sigue su ecuación, y su fotocorriente depende linealmente de la intensidad de la luz. La iluminación cae con el cuadrado de la distancia, y un cono con ángulo de vértice 2θ abarca el ángulo sólido Ω = 2π(1 − cos θ).",
+            "why": "Comprueba hasta dónde arranca el motor. A mano: 50 mA a través del motor parado de 4 Ω dan 0,2 V, 0,05 V en cada célula; para ello una célula necesita 50,6 mA de fotocorriente, es decir 144,5 W/m², y la lámpara está a 58,11 cm.",
+            "step": "Ninguna fuente dice cuándo arranca un motor conectado a células solares. Parado no tiene fuerza contraelectromotriz y es una resistencia R; arranca en cuanto su par k·I supera el rozamiento τ_f, es decir a partir de I = τ_f/k. La fila debe dar esa corriente a V = I·R."
+          }
+        }
+      },
+      "symbols": {
+        "solar_Voc": "tensión de circuito abierto de una célula",
+        "solar_kTq": "tensión térmica a 300 K",
+        "solar_n": "factor de idealidad",
+        "solar_IL": "fotocorriente de una célula",
+        "solar_I0": "corriente de saturación de una célula",
+        "solar_Voc2": "tensión de circuito abierto con X veces la luz",
+        "solar_nkTq": "factor de idealidad por tensión térmica",
+        "solar_X": "factor de la intensidad de la luz",
+        "solar_E": "irradiancia sobre las células",
+        "solar_d": "distancia de la lámpara",
+        "solar_FF": "factor de forma: con ambas resistencias, sin ellas, con la resistencia en serie",
+        "solar_voc_norm": "tensión de circuito abierto normalizada",
+        "solar_r": "resistencia en serie y en paralelo referidas a V_OC/I_SC",
+        "solar_R_cell": "la resistencia en serie o en paralelo de la célula",
+        "solar_Isc": "corriente de cortocircuito de una célula",
+        "solar_Vcells": "tensión de una célula iluminada y de la medio tapada",
+        "solar_V": "tensión en una célula",
+        "solar_I": "corriente por la fila",
+        "solar_R": "resistencia en serie y en paralelo de una célula",
+        "solar_Irow": "corriente que da una célula a un cuarto de la tensión",
+        "solar_Vmotor": "tensión en el motor",
+        "solar_k": "constante del motor",
+        "solar_omega": "velocidad angular del motor",
+        "solar_Rm": "resistencia del bobinado del motor",
+        "solar_tau_f": "par de rozamiento del motor",
+        "solar_b": "coeficiente de carga",
+        "solar_U": "tensión en el diodo de una célula",
+        "solar_IL_sun": "fotocorriente de una célula al sol, 350 mA",
+        "solar_lamp": "potencia aprovechable de la lámpara, 15 W",
+        "solar_Omega": "ángulo sólido del cono de luz"
+      }
+    }
+  }
+}

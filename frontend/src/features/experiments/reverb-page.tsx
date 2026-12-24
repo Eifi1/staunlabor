@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { sameBuild, settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/reverb";
 import { ExhibitFrame } from "./exhibit-frame";
 import { startsRunning } from "./play";
 import { RunPauseButton, SoundSwitch, SpeedToggle } from "./play-controls";
@@ -104,6 +105,7 @@ export function ReverbPage() {
   return (
     <ExhibitFrame
       exhibit="reverb"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.reverb.at.clap")}</p>

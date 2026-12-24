@@ -1,0 +1,190 @@
+{
+  "experiments": {
+    "spindryer": {
+      "at": {
+        "machine": "Una lavatrice sta centrifugando. Quasi tutto il bucato è distribuito lungo la parete del cestello. Solo un asciugamano bagnato è attaccato da un lato, e di fronte non c’è nulla che lo bilanci. A ogni giro tira il cestello in tutte le direzioni.",
+        "play": "Scelga quanto pesa l’asciugamano, a che velocità gira il cestello e se è avvitato alla carcassa o appeso a molle. Quando la macchina resta ferma, e quando parte?"
+      },
+      "view_scene": "La lavatrice di fronte sul pavimento: il cestello con l’asciugamano bagnato, tratteggiato il posto iniziale",
+      "view_chart": "La forza sulla carcassa secondo la velocità, avvitato e su molle, con il limite che i piedini reggono",
+      "view_trick": "Tre cestelli, lento, al proprio ritmo e veloce: dov’è il cestello e dov’è il baricentro comune",
+      "scene": {
+        "rpm": "{{rpm}} giri/min",
+        "place": "al suo posto",
+        "left": "{{cm}} cm a sinistra",
+        "right": "{{cm}} cm a destra"
+      },
+      "chart": {
+        "up": "forza sulla carcassa in N",
+        "along": "giri al minuto",
+        "bolted": "avvitato",
+        "springs": "su molle",
+        "hold": "i piedini reggono {{n}} N",
+        "caption": "Quanto arriva alla carcassa quando il cestello gira in modo uniforme. Sopra la linea tratteggiata i piedini scivolano. Il punto è la macchina adesso."
+      },
+      "trick": {
+        "rpm": "{{rpm}} giri/min",
+        "centre": "baricentro: {{mm}} mm",
+        "caption": "L’asciugamano è sempre a destra, il cestello gira in senso antiorario. Croce: l’asse a riposo. Punto colorato: il baricentro comune; sotto, il raggio del suo cerchio. Le distanze sono molto ingrandite."
+      },
+      "play": {
+        "title": "Centrifugare",
+        "hint": "Lasci che il cestello prenda velocità, una volta su molle e una volta avvitato. Al rallentatore si vede l’asciugamano trascinare il cestello.",
+        "caption": "Tratteggiato: il posto iniziale. L’oscillazione del cestello è disegnata quattro volte più grande, al massimo fino al bordo. Quando gira veloce, l’asciugamano sfuma in un anello.",
+        "mount": "Com’è fissato il cestello?",
+        "mounts": {
+          "springs": "su molle",
+          "bolted": "avvitato"
+        },
+        "rpm": "Velocità di centrifuga",
+        "rpm_unit": "giri/min",
+        "rpm_hint": "La velocità del cestello una volta lanciato dal motore, 100 giri/min in più ogni secondo. Il segno: il ritmo proprio del cestello sulle sue molle.",
+        "lump": "Asciugamano da un lato",
+        "lump_hint": "Il bucato bagnato che nulla bilancia di fronte. Il segno: 0,5 kg, come in uno studio sulle lavatrici.",
+        "friction": "Presa dei piedini",
+        "friction_hint": "Quanta parte del peso i piedini reggono di lato: con 0,3, tre decimi. Il segno è un’ipotesi.",
+        "damping": "Smorzamento",
+        "damping_hint": "Quanto gli ammortizzatori frenano il cestello. Con 1 non oscilla più dopo un colpo. Confronti i segni 0,1 e 0,7.",
+        "stiffness": "Rigidità delle molle",
+        "stiffness_hint": "Tutte le molle insieme: la forza che serve per spostare il cestello. Molle più morbide rallentano il suo ritmo proprio.",
+        "figures": "A {{rpm}} giri/min costanti",
+        "pull_tile": "Trazione dell’asciugamano",
+        "kg_tile": "Quanto pesano",
+        "force_tile": "Forza sulla carcassa",
+        "hold_tile": "I piedini reggono",
+        "slips_tile": "Scivola per la prima volta a",
+        "never": "non scivola fino a 1600 giri/min",
+        "swing_tile": "Oscillazione del cestello",
+        "own_tile": "Ritmo proprio del cestello",
+        "no_springs": "nessuno senza molle",
+        "dry_tile": "Spinta sull’acqua, volte il suo peso",
+        "moisture_tile": "Acqua rimasta nel bucato",
+        "not_listed": "La fonte dà valori da 1000 a 1600 giri/min",
+        "status": {
+          "still": "La macchina è ferma. La avvii.",
+          "even": "Nulla pende da un lato: il cestello gira tranquillo.",
+          "faster": "Il cestello accelera. La macchina sta ferma.",
+          "slower": "Il cestello rallenta. La macchina sta ferma.",
+          "own": "Il cestello gira vicino al suo ritmo proprio e oscilla più che in una centrifuga veloce. La macchina sta ferma.",
+          "walks": "I piedini scivolano: a tratti l’asciugamano spinge più di quanto reggano.",
+          "jumps": "L’asciugamano tira più di quanto pesi la macchina. Una vera salterebbe; nel modello scivola soltanto.",
+          "stands": "La macchina sta ferma: alla carcassa arrivano {{force}} N, i piedini reggono {{hold}} N.",
+          "wall": "La macchina ha camminato per {{wall}} cm ed è arrivata alla parete."
+        }
+      },
+      "model": {
+        "intro": "Nel modello la macchina ha due parti: la carcassa, 26,8 kg, e il cestello con la vasca, il bucato e i pesi, 40 kg in tutto. Un asciugamano di 0,5 kg è attaccato alla parete, a 25 cm dall’asse; il resto del bucato è ben distribuito.",
+        "pull": "Perché l’asciugamano resti sul suo cerchio, il cestello deve tirarlo di continuo verso l’interno. L’asciugamano tira il cestello verso l’esterno con la stessa forza. Il doppio della velocità significa quattro volte la forza.",
+        "pull_numbers": "A 1400 giri/min sono 2687 N, quanto il peso di 274 kg. L’intera macchina pesa 66,8 kg.",
+        "slip": "Anche la forza sulla carcassa gira. Spinge la macchina di lato e, quando punta verso l’alto, la solleva, così i piedini fanno meno presa. Nel momento peggiore di un giro i piedini reggono finché vale questa disuguaglianza.",
+        "slip_numbers": "Con un attrito di 0,3 i piedini reggono 188 N. Se il cestello è avvitato, il limite è superato a partire da 371 giri/min. Le prime macchine non avevano sospensioni. Secondo Wikipedia centrifugavano a 300 giri/min e spesso traballavano lo stesso. Il nostro asciugamano tira con 123 N a 300 giri/min.",
+        "way": "La direzione della macchina dipende dal verso di rotazione. Con il cestello avvitato, nel modello va dove rotolerebbe una ruota che gira in quel verso, 2,8 cm al secondo a 600 giri/min. Su molle può essere il contrario: con 2 kg da un lato, a 140 giri/min va dove andrebbe la ruota, a 160 dalla parte opposta.",
+        "springs": "Oggi il cestello è appeso a molle e degli ammortizzatori ne frenano il moto. Può quindi cedere, e descrive lui stesso un piccolo cerchio. Alla carcassa arriva solo ciò che molle e ammortizzatori trasmettono.",
+        "swing": "Fin qui oscilla il cestello. Conta quanto la velocità è vicina al ritmo proprio del cestello. Se coincidono, r vale 1 e l’oscillazione è grande. Se gira molto più veloce, resta solo la prima frazione, che non dipende più dalla velocità.",
+        "swing_numbers": "Molle da 10 kN/m e 40 kg danno un ritmo proprio di 151 oscillazioni al minuto. A 151 giri/min costanti il cestello oscilla di 15,6 mm, a 1400 giri/min solo di 3,2 mm. Perciò la macchina supera in fretta questo punto; nel modello arriva così al massimo a 13 mm. Velocità critiche come questa si trovano anche qui:",
+        "share": "Questa parte della trazione dell’asciugamano arriva alla carcassa. Se il cestello gira molto più veloce del suo ritmo proprio, è solo una piccola parte.",
+        "share_numbers": "Gli ammortizzatori aiutano e nuocciono insieme. Con uno smorzamento di 0,1 arrivano 159 N a 151 giri/min e 67 N a 1400 giri/min. Con 0,7 sono solo 38 N a 151 giri/min, ma 407 N a 1400 giri/min, e la macchina scivola già da 641 giri/min. In altro modo calma un peso che oscilla insieme:",
+        "centre": "Cestello e asciugamano hanno un baricentro comune. Solo la forza di molle e ammortizzatori lo porta in cerchio. Se alla carcassa arriva poca forza, anche il suo cerchio è piccolo.",
+        "concrete": "Secondo Wikipedia molte lavatrici a carica frontale portano un blocco di cemento di 25 kg. Rende il cestello più difficile da smuovere. Senza, qui ci sarebbero 15 kg invece di 40, e a 1400 giri/min il cestello oscillerebbe di 8,6 mm invece di 3,2 mm.",
+        "dry": "Per questo si centrifuga: l’acqua spinge verso l’esterno, attraverso i fori del cestello, tante volte più forte che con il suo peso.",
+        "dry_numbers": "A 1400 giri/min sono 548 volte. Secondo Wikipedia a 1000 giri/min resta nel bucato il 60 % d’acqua, a 1400 circa il 50 % e a 1600 ancora il 45 %, rispetto al peso del bucato asciutto. Tra questi valori la pagina traccia linee rette.",
+        "sorting": "Anche la macchina si difende da sola. Da 60 giri/min in su il bucato resta attaccato alla parete per tutto il giro. Secondo Wikipedia alcune macchine, prima di centrifugare, girano a 100 e poi a 75 giri/min e leggono dal motore quanto il bucato è mal distribuito. Poi lo smuovono e riprovano. Se lo squilibrio è troppo grande, centrifugano più piano o rinunciano."
+      },
+      "computed": {
+        "system": "La macchina è calcolata passo per passo, 2000 passi per ogni secondo. x e y dicono dov’è il cestello nella carcassa, V a che velocità scivola la carcassa.",
+        "equations": "Le prime due righe: l’asciugamano muove il cestello, le molle lo richiamano, gli ammortizzatori lo frenano. La terza: le stesse molle e gli stessi ammortizzatori spingono la carcassa, e i piedini si oppongono. La quarta: i piedini non danno più attrito di così. Mentre la velocità sale, alle prime due righe si aggiunge un piccolo termine.",
+        "solved": "L’oscillazione del cestello è calcolata con il metodo di Runge-Kutta. L’attrito viene sottratto a ogni passo; può fermare la carcassa, ma non spingerla nell’altro verso. Il motore aggiunge 100 giri/min ogni secondo. Le curve e le cifre accanto al disegno valgono per una rotazione uniforme e una macchina ferma; vengono direttamente dalle formule.",
+        "left_out": "Lo smorzamento di 0,1, l’attrito di 0,3 e il ritmo del motore sono ipotesi. Qui la carcassa può solo scivolare di lato. Una macchina vera ruota anche sui piedini, e per questo basta una velocità minore; può quindi partire prima. Se l’asciugamano tira più di quanto pesi la macchina, una vera salterebbe, qui con il cestello avvitato da 692 giri/min. Il modello la lascia a terra. Il cestello non urta mai la carcassa, l’asciugamano non perde peso, e gli ammortizzatori veri lavorano piuttosto per attrito."
+      },
+      "sweet": {
+        "trick": "Cestello e asciugamano insieme non hanno il baricentro sull’asse, ma un po’ di lato, verso l’asciugamano. Se l’asse è fisso, la carcassa deve trascinare di continuo questo punto in cerchio. Se il cestello è appeso in modo morbido, l’asse può cedere. Quando gira veloce, il baricentro resta quasi fermo e il cestello gli gira intorno.",
+        "numbers": "A 1400 giri/min, con il cestello avvitato il baricentro percorre un cerchio di 3,1 mm di raggio, su molle di soli 0,08 mm. Alla carcassa arrivano 67 N invece di 2687 N, e i piedini reggono 188 N. Ma lungo la strada c’è un punto in cui le molle nuocciono: a 151 giri/min sono 159 N invece di 31 N. Con più bucato da un lato non basta: con 2 kg, nel modello la macchina scivola anche su molle mentre accelera e finisce a poco più di 4 cm dal suo posto.",
+        "resonance": "Che cosa succede quando il ritmo coincide lo mostra anche:"
+      },
+      "symbols": {
+        "F": "trazione dell’asciugamano sul cestello",
+        "mu": "massa dell’asciugamano",
+        "R": "raggio del cestello",
+        "omega": "velocità di rotazione: 1400 giri/min sono 147 rad/s",
+        "FT": "forza che arriva alla carcassa",
+        "friction": "attrito dei piedini sul pavimento",
+        "W": "peso dell’intera macchina",
+        "M": "massa della carcassa",
+        "m": "massa del cestello con vasca, bucato e pesi",
+        "g": "accelerazione di caduta libera",
+        "X": "oscillazione del cestello",
+        "r": "velocità divisa per il ritmo proprio",
+        "omega_n": "ritmo proprio del cestello sulle molle",
+        "k": "rigidità di tutte le molle insieme",
+        "zeta": "smorzamento; da 1 in su il cestello non oscilla più",
+        "s": "raggio del cerchio percorso dal baricentro comune",
+        "z": "spinta sull’acqua, in multipli del suo peso",
+        "xy": "posizione del cestello nella carcassa, verso destra e verso l’alto",
+        "V": "velocità della carcassa sul pavimento",
+        "theta": "angolo in cui si trova l’asciugamano in quel momento",
+        "c": "forza degli ammortizzatori",
+        "Rf": "attrito con cui i piedini si oppongono"
+      }
+    },
+    "checks": {
+      "cases": {
+        "spindryer": {
+          "pull": {
+            "title": "La trazione dell’asciugamano a 1400 giri/min",
+            "setting": "0,5 kg di asciugamano, cestello avvitato, attrito 0,3, 1400 giri/min.",
+            "reads": "Wikipedia: la forza è lo squilibrio per il quadrato della velocità di rotazione, lo squilibrio è la massa per la distanza dall’asse.",
+            "why": "Verifica la forza di cui si tratta: 2687 N. Con il cestello avvitato arriva tutta alla carcassa."
+          },
+          "dry": {
+            "title": "715 volte più pesante",
+            "setting": "0,5 kg di asciugamano, su molle da 10 kN/m, smorzamento 0,1, attrito 0,3, 1600 giri/min.",
+            "reads": "Wikipedia (de): in un cestello di 50 cm, a 1600 giri/min l’acqua è spinta fuori dal bucato con 715 volte il suo peso.",
+            "why": "Verifica la spinta sull’acqua: 715,7. La fonte arrotonda a 715; è ammesso lo 0,2 %."
+          },
+          "own": {
+            "title": "Il ritmo proprio: 151 al minuto",
+            "setting": "0,5 kg di asciugamano, su molle da 10 kN/m, smorzamento 0,1, attrito 0,3, 151 giri/min.",
+            "reads": "Nguyen, Nguyen e Choi (2014) calcolano con 10 kN/m e 40 kg. Scrivono che le lavatrici hanno la prima risonanza intorno a 100–200 giri/min.",
+            "why": "Verifica dove l’oscillazione del cestello cresce: a 151 giri/min, nel mezzo dell’intervallo indicato."
+          },
+          "swing": {
+            "title": "Quanto oscilla il cestello a 300 giri/min",
+            "setting": "0,5 kg di asciugamano, su molle da 10 kN/m, smorzamento 0,1, attrito 0,3, 300 giri/min.",
+            "reads": "Lo stesso articolo, equazione 13: l’oscillazione da massa, distanza, ritmo proprio e smorzamento.",
+            "why": "Verifica la corsa calcolata passo per passo: dopo 20 secondi a 300 giri/min costanti il cestello oscilla di 4,15 mm, come dice la formula."
+          },
+          "share": {
+            "title": "Ammortizzatori forti trasmettono molta forza",
+            "setting": "0,5 kg di asciugamano, su molle da 10 kN/m, smorzamento 0,7, 1000 giri/min. Attrito 0,8, perché la macchina stia ferma.",
+            "reads": "Lo stesso articolo, equazione 10: la parte della forza che arriva alla carcassa; con essa la trazione dell’asciugamano secondo Wikipedia.",
+            "why": "Verifica il rovescio dello smorzamento ad alta velocità: arrivano 291 N."
+          },
+          "slip": {
+            "title": "Da 371 giri/min scivola",
+            "setting": "0,5 kg di asciugamano, cestello avvitato, attrito 0,3, 400 giri/min.",
+            "reads": "COMSOL: una lavatrice comincia a camminare quando l’attrito massimo che il pavimento può dare è appena esaurito.",
+            "why": "Verifica la corsa calcolata passo per passo: per dimezzamenti si cerca la velocità minima a cui la carcassa si muove, 370,6. La corsa coglie l’angolo peggiore solo entro un passo; è ammesso lo 0,1 %.",
+            "step": "La forza F punta all’angolo θ sopra l’orizzontale. I piedini reggono finché F cos θ ≤ μ(W + F sin θ), cioè F(cos θ − μ sin θ) ≤ μW. La parentesi vale al massimo √(1 + μ²). Ne segue F = μW/√(1 + μ²) = 188 N, e da F = m_u R ω² la velocità."
+          }
+        }
+      },
+      "symbols": {
+        "spindryer_F": "trazione dell’asciugamano sul cestello",
+        "spindryer_mu": "massa dell’asciugamano",
+        "spindryer_R": "raggio del cestello",
+        "spindryer_omega": "velocità di rotazione: 1400 giri/min sono 147 rad/s",
+        "spindryer_FT": "forza che arriva alla carcassa",
+        "spindryer_friction": "attrito dei piedini sul pavimento",
+        "spindryer_W": "peso dell’intera macchina",
+        "spindryer_m": "massa del cestello con vasca, bucato e pesi",
+        "spindryer_g": "accelerazione di caduta libera",
+        "spindryer_X": "oscillazione del cestello",
+        "spindryer_r": "velocità divisa per il ritmo proprio",
+        "spindryer_k": "rigidità di tutte le molle insieme",
+        "spindryer_zeta": "smorzamento; da 1 in su il cestello non oscilla più",
+        "spindryer_z": "spinta sull’acqua, in multipli del suo peso",
+        "spindryer_n": "velocità del cestello"
+      }
+    }
+  }
+}

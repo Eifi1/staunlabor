@@ -1,0 +1,137 @@
+{
+  "experiments": {
+    "slits": {
+      "at": {
+        "laser": "Un laser éclaire une plaque percée de deux fentes étroites, larges et espacées de quelques fractions de millimètre.",
+        "stripes": "Sur le mur derrière apparaît une rangée de franges claires et sombres – et non deux traits lumineux.",
+        "cover": "Si l’on cache une fente, les franges disparaissent : il reste une large tache claire, même là où il faisait sombre l’instant d’avant."
+      },
+      "setup_view": "Le laser, la plaque avec les deux fentes et le mur",
+      "wall_view": "Le mur derrière les fentes avec sa figure",
+      "play": {
+        "title": "La lumière à travers deux fentes",
+        "hint": "Choisissez le laser ou la lumière blanche, changez la couleur du laser et cachez une fente.",
+        "light": "Lumière",
+        "lights": {
+          "laser": "Laser",
+          "white": "Lumière blanche"
+        },
+        "wavelength": "Longueur d’onde du laser",
+        "wavelength_hint": "Du violet (400 nm) au rouge (700 nm).",
+        "cover": "Cacher une fente",
+        "cover_hint": "Une seule fente laisse passer la lumière.",
+        "caption": "En haut, le dispositif ; en dessous, le mur tel que vous le voyez : toute la bande centrale d’une fente et un peu au-delà. Les couleurs à l’écran ne sont qu’approchées.",
+        "plate": "Fentes",
+        "wall": "Mur",
+        "status_both": "Deux fentes : des franges espacées de {{spacing}} mm.",
+        "status_one": "Une fente : une large tache claire, sans franges – et au milieu quatre fois moins claire.",
+        "near": "Le mur est plus près que la formule ne le permet : avec des fentes aussi larges, elle n’est juste à un pour cent près qu’à partir de {{near}} m."
+      },
+      "figures": {
+        "spacing": "Espacement des franges",
+        "first_dark": "Première frange sombre à",
+        "stripes": "Franges claires dans la bande centrale",
+        "one_slit_there": "Une seule fente sur la première frange sombre"
+      },
+      "change": {
+        "title": "Changer les fentes",
+        "hint": "Rapprochez les fentes, élargissez-les ou éloignez le mur.",
+        "spacing": "Espacement des fentes",
+        "spacing_hint": "Du milieu de l’une au milieu de l’autre.",
+        "width": "Largeur d’une fente",
+        "width_hint": "Plus elle est étroite, plus la bande centrale est large.",
+        "distance": "Distance au mur",
+        "distance_hint": "À quelle distance derrière les fentes se trouve le mur."
+      },
+      "chart": {
+        "hint": "La clarté sur le mur à {{nm}} nm, avec deux fentes et avec une ; 1 est le milieu avec deux fentes.",
+        "both": "Deux fentes",
+        "one": "Une fente",
+        "light": "Clarté",
+        "along": "Position sur le mur"
+      },
+      "model": {
+        "intro": "La lumière est une onde. De chaque fente part une onde vers chaque point du mur ; là, les deux s’additionnent.",
+        "path": "La différence de chemin des deux ondes. Si c’est un nombre entier de longueurs d’onde, elles arrivent en phase : clair. Si c’est une demi-longueur d’onde de plus, elles s’annulent : sombre.",
+        "intensity": "La clarté sur le mur (Fraunhofer) : chaque fente seule donne la large bande centrale (sin β/β)², les deux ensemble les franges à l’intérieur (cos² α).",
+        "stripes": "L’espacement des franges sur le mur : plus la longueur d’onde est grande et le mur loin, plus il est grand ; plus les fentes sont écartées, plus il est petit."
+      },
+      "symbols": {
+        "ds": "Différence de chemin",
+        "d": "Espacement des fentes",
+        "theta": "Angle par rapport à la direction tout droit",
+        "i": "Clarté",
+        "i0": "Clarté au milieu, avec deux fentes",
+        "a": "Largeur d’une fente",
+        "lambda": "Longueur d’onde",
+        "dy": "Espacement des franges sur le mur",
+        "l": "Distance au mur"
+      },
+      "sweet": {
+        "dark": "L’astuce : sur la première frange sombre, une seule fente donne 97 % de la clarté de son milieu. Ouvrez la seconde fente : il arrive plus de lumière – et c’est justement là qu’il fait sombre. Les deux ondes arrivent décalées d’une demi-longueur d’onde et s’annulent. Lumière plus lumière donne de l’obscurité.",
+        "colours": "En lumière blanche, chaque couleur a ses propres franges, les rouges plus espacées que les bleues. Seul le milieu est clair pour toutes : il reste blanc, à côté les franges se colorent. Là où le rouge s’annule, le bleu brille encore.",
+        "one_label": "Une fente ouverte",
+        "two_label": "Deux fentes ouvertes, dessinées avec la même clarté"
+      },
+      "computed": {
+        "system": "La page calcule la clarté en chaque point du mur avec la formule pour un mur éloigné (Fraunhofer). Le laser est rouge, 650 nm ; les fentes sont espacées de 0,25 mm et larges de 0,05 mm chacune, le mur est à 2 m derrière. Les franges sont alors espacées de 5,2 mm, la première sombre à 2,6 mm du milieu, et 9 franges claires tiennent dans la bande centrale d’une fente, qui s’étend sur 26 mm de part et d’autre du milieu.",
+        "colours": "La couleur du laser est celle de sa longueur d’onde, aussi saturée que l’écran peut la montrer et aussi claire que la lumière l’est à cet endroit. Lumière blanche : pour 81 longueurs d’onde, chacune sa propre figure, pondérée par la sensibilité de l’œil aux couleurs (CIE 1931) et convertie dans les couleurs de l’écran (sRGB).",
+        "check": "Les tests de la page découpent chaque fente en 400 bandes étroites, additionnent les ondes de toutes les bandes en chaque point du mur (Huygens) et comparent le résultat à la formule. Ils vérifient que les franges sombres sont exactement sombres là où une seule fente donne de la lumière, et que la lumière blanche est bleue là où le rouge s’annule. Le calcul se fait dans votre navigateur, avec les mêmes formules que le moteur de calcul de la page.",
+        "left_out": "Laissé de côté : que le mur n’est pas infiniment loin (la formule est juste à un pour cent près dès qu’il est à plus de trente-cinq fois a²/λ, a la largeur d’une fente : ici 13 cm ; plus près, la page le dit) ; la largeur et l’ouverture du faisceau laser, qui font s’estomper les franges vers le haut et le bas ; les bords et l’épaisseur des fentes ; la polarisation de la lumière."
+      }
+    },
+    "checks": {
+      "cases": {
+        "slits": {
+          "spacing": {
+            "title": "L’espacement des franges",
+            "setting": "L’exposition : laser rouge, 650 nm, fentes espacées de 0,25 mm et larges de 0,05 mm, le mur 2 m derrière ; de la première frange sombre à la deuxième.",
+            "reads": "Il fait sombre là où les chemins depuis les deux fentes diffèrent d’une demi-longueur d’onde, d’une et demie, de deux et demie… Pour de petits angles, les franges sont espacées de λ·D/d.",
+            "why": "Vérifie l’espacement des fentes dans la figure : 5,2 mm, mesurés sur la figure que dessine la page. La formule suppose de petits angles ; c’est pourquoi la figure est 1,1 · 10⁻⁵ plus large.",
+            "step": "La source donne les franges sombres en d·sin θ = (m + ½)λ et, pour de petits angles, les claires en y = mλD/d. Les sombres se trouvent à mi-chemin entre les claires, donc tout aussi espacées."
+          },
+          "one_slit_dark": {
+            "title": "Une fente seule : la première obscurité",
+            "setting": "Comme ci-dessus, une fente cachée ; la première obscurité à côté du milieu.",
+            "reads": "Une fente seule est sombre là où les chemins depuis ses deux bords diffèrent d’une longueur d’onde entière : chaque bande de la fente en a alors une autre qui l’annule.",
+            "why": "Vérifie la largeur de la fente dans la figure : 26,002 mm à côté du milieu, comme le dessine la page."
+          },
+          "quarter": {
+            "title": "Une fente donne un quart, pas la moitié",
+            "setting": "Comme ci-dessus, une fente cachée ; la clarté au milieu.",
+            "reads": "Au milieu, les deux ondes arrivent en phase : leurs amplitudes s’additionnent au double, et la clarté en est le carré, quatre fois celle d’une fente.",
+            "why": "Vérifie que la page additionne les ondes et n’élève au carré qu’ensuite, au lieu d’additionner les clartés : une fente donne 0,25 du milieu avec deux.",
+            "step": "La première source donne que les amplitudes d’ondes égales en phase s’additionnent, la deuxième que la clarté en est le carré : E² contre (2E)²."
+          },
+          "first_bright": {
+            "title": "La première frange claire est plus faible",
+            "setting": "Comme ci-dessus, les deux fentes ouvertes ; la clarté de la première frange claire à côté du milieu.",
+            "reads": "Chaque fente seule devient plus sombre vers les côtés. La première frange claire de la paire se trouve en d·sin θ = λ, et là chaque fente ne donne que (sin β/β)² de son milieu.",
+            "why": "Vérifie comment la largeur des fentes atténue les franges : 0,8751 du milieu pour des fentes cinq fois plus espacées que larges."
+          },
+          "missing": {
+            "title": "La cinquième frange manque",
+            "setting": "Comme ci-dessus, les deux fentes ouvertes ; la clarté là où se trouverait la cinquième frange claire.",
+            "reads": "Les fentes sont cinq fois plus espacées que larges. Là où les deux se renforcent pour la cinquième fois, chacune seule est sombre, et il n’y a rien à renforcer.",
+            "why": "Vérifie que les franges et l’atténuation sont calculées avec le même angle : 10⁻³³ à cet endroit, c’est-à-dire sombre.",
+            "step": "La première source donne les franges claires en d·sin θ = mλ, la deuxième l’obscurité d’une fente en a·sin θ = λ. Avec d = 5a, la cinquième frange claire et la première obscurité coïncident ; la troisième appelle cela un ordre manquant."
+          }
+        }
+      },
+      "symbols": {
+        "D_wall": "distance du mur aux fentes",
+        "d_slits": "espacement des milieux des fentes",
+        "a_slit": "largeur d’une fente",
+        "theta_beam": "angle par rapport à la direction du faisceau",
+        "m_order": "ordre : le numéro de la frange",
+        "dy_stripes": "espacement des franges sur le mur",
+        "y_wall": "position sur le mur, depuis le milieu",
+        "I_one": "clarté au milieu avec une fente",
+        "I_two": "clarté au milieu avec les deux",
+        "E_amp": "amplitude de l’onde d’une fente",
+        "I_rel": "clarté, rapportée au milieu",
+        "beta_slit": "demi-différence de chemin à travers une fente, en angle"
+      }
+    }
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "pulleys": {
+      "at": {
+        "blocks": "A block with pulley wheels hangs from the ceiling, below it on a single rope a second one, and on that a hundred kilos. The rope runs to and fro between the blocks; you hold its free end in your hand.",
+        "rope": "Every strand between the blocks carries a part of the load. If the hand pulls with 250 N, the load still stays down on four strands; on six it rises, slowly: for every metre up you pull six metres of rope.",
+        "hand": "Then ease off a little. The load does not sink at once: the friction in the wheels, which was in the way when lifting, now helps to hold."
+      },
+      "view_scene": "The tackle under the ceiling with the tension in every strand, the load and the rope pulled",
+      "view_chart": "The pull needed on one to twenty strands",
+      "view_trick": "Force times distance as an area: the load one metre up, and the hand with six metres of rope",
+      "play": {
+        "title": "Thread the rope and pull",
+        "hint": "Set how many strands carry the load and how hard the hand pulls. If the pull is enough, the load rises by one metre.",
+        "caption": "The numbers on the strands: their tension in newtons while the load rises (or sinks, if the hand cannot hold it). The wheels are drawn side by side; in a real block they mostly share one axle. A loop on the floor is one metre of rope.",
+        "needed": "As many as it takes",
+        "parts": "Strands carrying the load",
+        "parts_hint": "This many lengths of rope carry the lower block. It takes as many wheels, half of them above and half below; if the number is odd, there is one more above.",
+        "hand": "Pull of the hand",
+        "hand_hint": "250 N are assumed, as much as a good 25 kg weigh.",
+        "load": "Load",
+        "load_hint": "What hangs on the lower block, without the block itself.",
+        "friction": "Friction per wheel",
+        "friction_hint": "The rope is this much tauter on the side it runs towards. The marks: 4% for roller bearings and 9% for plain ones, typical values for wire rope.",
+        "sheave": "Weight of a wheel",
+        "sheave_hint": "One wheel with its share of the block; 0.5 kg is assumed. The wheels below are lifted with the load.",
+        "hand_word": "Hand",
+        "rope_word": "in the rope",
+        "lifted": "{{m}} m up",
+        "drawn": "{{m}} m of rope",
+        "status": {
+          "lifts": "{{hand}} N are enough, lifting takes {{pull}} N. For every metre up you pull {{n}} m of rope.",
+          "top": "At the top. {{hand}} N were enough, {{pull}} N were needed, and {{n}} m of rope ran through the hand.",
+          "hangs": "The load hangs still: {{hand}} N are too little to lift it, that would take {{pull}} N. It would sink only below {{hold}} N, because friction helps to hold it.",
+          "sinks": "{{hand}} N are too little: the load sinks. Holding takes {{hold}} N, lifting {{pull}} N.",
+          "down": "The load stays on the floor: {{hand}} N are too little, it would take {{pull}} N."
+        },
+        "pull_tile": "Pull that lifts",
+        "ideal_tile": "Load divided by strands",
+        "hold_tile": "Pull that just holds",
+        "rope_tile": "Rope per metre up",
+        "work_tile": "Work per metre up",
+        "work_note": "{{share}}% of it goes into the load",
+        "ceiling_tile": "Pull on the ceiling",
+        "most_tile": "Never more times lighter than",
+        "no_limit": "no limit without friction",
+        "best_tile": "Best number of strands",
+        "no_best": "none: with ever more strands the pull keeps falling"
+      },
+      "chart": {
+        "caption": "Dots: the pull that lifts the load on this many strands, with friction and the wheels' weight; the ring: your number. Dashed: the load divided by the strands. The line: your hand.",
+        "axis_parts": "strands carrying the load",
+        "axis_force": "Pull (N)",
+        "hand_line": "Hand"
+      },
+      "trick": {
+        "caption": "Force times distance is work, here an area. On the left the load one metre up, on the right the hand with six strands: lower, but six times as wide. The upper strip is what friction and the wheels' weight cost on top.",
+        "direct": "without wheels",
+        "tackle": "with six strands"
+      },
+      "sweet": {
+        "trick": "A tackle has no force of its own. The one rope pulls on the lower block with each of its strands, so on six strands, as long as nothing rubs, it pulls six times with the force of your hand. The ceiling provides the counterforce. You pay in distance: for the load to rise by one metre, every strand has to get a metre shorter, and all six metres go through your hand.",
+        "numbers": "On six strands with plain bearings, a pull of 222 N lifts the hundred kilos in this model, which weigh 981 N. Your hand does 1331 J of work per metre instead of 981 J: the tackle saves force, but no work.",
+        "limit": "The load does not get as light as you like. Behind every wheel the rope is a little slacker, so each further strand carries less than the one before. With 9% friction per wheel it gets at most 11.1 times lighter, however many weightless wheels you add. If each wheel weighs half a kilo, the pull is least on 43 strands, 100 N; after that it grows again.",
+        "archimedes": "Plutarch tells that Archimedes showed King Hiero that a given force can move any load: with his hand at the end of a system of pulleys he is said to have drawn a loaded three-masted ship over land towards him without effort. How the pulleys were arranged he does not say. With a single tackle like this one, friction sets a limit; hook one onto another and their effects multiply."
+      },
+      "model": {
+        "intro": "First without friction and with weightless wheels. Then the rope is equally taut everywhere, and n strands share the load equally.",
+        "ideal": "The hand pulls the nth part of the load, and n times as far as the load rises.",
+        "work": "Force times distance stays the same: the work of the hand is the work done on the load, however many strands there are.",
+        "hook": "The ceiling carries the load and the pull of the hand as well, because the hand pulls down too. On a single strand without friction that is twice the load.",
+        "friction_intro": "Now with friction. Where the rope runs over a wheel, it is tauter by the factor K on the side it runs towards: the bearing and the bending of the rope cost force.",
+        "lifted": "While the load rises, the rope gets slacker from wheel to wheel, starting at the hand. Together the strands carry the load W, which here includes the lower wheels.",
+        "lifted_numbers": "With 100 kg, K = 1.09 and wheels of 0.5 kg it takes 306 N instead of 245 N on four strands, and 222 N on six. Along the rope the tension then falls from 222 N at the hand to 132 N in the last strand.",
+        "lowered": "While the load sinks, the rope runs the other way and friction helps the hand. Now the rope is slackest at the hand.",
+        "lowered_numbers": "On six strands the load therefore sinks only when the hand pulls with less than 121 N. Between 121 and 222 N it hangs still."
+      },
+      "computed": {
+        "sum_intro": "Each strand adds a term, smaller than the last by the factor K: a geometric series. Its sum never grows past a fixed limit.",
+        "sum": "How many times lighter the load gets. With ever more strands the ratio approaches 1/(K − 1) without reaching it.",
+        "sum_numbers": "At K = 1.09 the limit is 11.1, at K = 1.04 it is 25. As long as the wheels weigh nothing, every further strand still helps a little in this model.",
+        "weight": "What the strands carry: the load and the lower wheels, one for every two strands. This weight grows with every wheel, the sum hardly any more: that is why there is a best number. The page finds it by working through every number up to 2000 strands.",
+        "weight_numbers": "For 100 kg, K = 1.09 and wheels of 0.5 kg it is 43 strands, for wheels of 5 kg it is 21.",
+        "sources": "The formula for the efficiency comes from a recommendation of the oil industry (API RP 9B), here as Wikipedia quotes it; it gives K = 1.04 for roller bearings and 1.09 for plain ones. One manufacturer, the Crosby Group, gives tables for lifting with its wheels that fit 1.045 (bronze bushings) and 1.02 (roller bearings): K depends on the wheel and the rope.",
+        "left_out": "Left out: the rope's weight and stretch; strands that do not hang plumb; a K that changes with the load and the rope; the jerk at the start (the rope runs at an assumed 0.6 m/s); and that nobody can pull down harder than they weigh."
+      },
+      "symbols": {
+        "T": "pull of the hand",
+        "W": "weight of the load",
+        "n": "number of strands carrying the load",
+        "s": "rope pulled",
+        "h": "height the load rises",
+        "work": "work of the hand",
+        "lift": "work done on the load",
+        "FD": "pull on the ceiling, without the upper block",
+        "K": "friction factor of a wheel: tension on the side the rope runs towards over tension on the other",
+        "Tdown": "pull of the hand at which the load just sinks",
+        "gain": "how many times lighter the load gets",
+        "m": "mass of the load",
+        "mR": "mass of a wheel",
+        "g": "gravitational acceleration"
+      }
+    },
+    "checks": {
+      "cases": {
+        "pulleys": {
+          "golden_rule": {
+            "title": "Twelve strands, the same work: 980.7 J",
+            "setting": "100 kg on twelve strands, without friction and with weightless wheels, one metre up.",
+            "reads": "The hand pulls the nth part of the load n times as far. So the work does not depend on n: E = m·g·h.",
+            "why": "Checks the golden rule of mechanics. By hand: 100 kg · 9.80665 m/s² · 1 m = 980.7 J."
+          },
+          "six_hundred": {
+            "title": "600 pounds on six strands: 444.8 N",
+            "setting": "600 pounds, 272.2 kg, on six strands without friction.",
+            "reads": "The source's example: with six strands and a load of 600 pounds one pulls with 100 pounds-force, and six feet of rope for one foot of lift.",
+            "why": "Checks the pull needed. By hand: 100 pounds-force are 444.8 N."
+          },
+          "hook": {
+            "title": "The hook in the ceiling: 1226 N",
+            "setting": "100 kg on four strands, without friction and with weightless wheels.",
+            "reads": "The hook in the ceiling carries the sum of the load and the pull.",
+            "why": "Checks the pull on the ceiling. By hand: 980.7 N + 245.2 N = 1226 N."
+          },
+          "plain": {
+            "title": "Six plain bearings: 74.8% gets through",
+            "setting": "Six strands over six weightless wheels with K = 1.09.",
+            "reads": "The oil industry's formula for the efficiency; K = 1.09 is its typical value for wheels with plain bearings and wire rope.",
+            "why": "Checks the sum over the strands against the closed formula. By hand: (1.09⁶ − 1)/(1.09⁶ · 6 · 0.09) = 0.7477."
+          },
+          "lifting": {
+            "title": "A manufacturer's table, lifting: 7.91",
+            "setting": "Ten strands over wheels with bronze bushings, K = 1.045, weightless wheels.",
+            "reads": "For ten strands the table gives the ratio of load to pull as 7.91. It names no friction factor; K = 1.045 is chosen to fit its twenty entries.",
+            "why": "Checks lifting with friction against values from practice. The page computes 7.913."
+          },
+          "lowering": {
+            "title": "A manufacturer's table, lowering: 12.80",
+            "setting": "The same ten strands, but the load sinks.",
+            "reads": "The table says how many times heavier than the resistance in the rope an empty block must be to sink by itself: 12.80 for ten strands.",
+            "why": "Checks lowering with friction and the K that comes from the table for lifting. The page computes 12.84, 0.3% off."
+          }
+        }
+      },
+      "symbols": {
+        "pulleys_E": "work per metre of lift",
+        "pulleys_m": "mass of the load",
+        "pulleys_g": "gravitational acceleration",
+        "pulleys_h": "lift",
+        "pulleys_n": "number of strands",
+        "pulleys_T": "pull of the hand",
+        "pulleys_W": "weight of the load",
+        "pulleys_FD": "pull on the ceiling",
+        "pulleys_eta": "efficiency",
+        "pulleys_K": "friction factor of a wheel",
+        "pulleys_Tdown": "pull at which the load sinks"
+      }
+    }
+  }
+}

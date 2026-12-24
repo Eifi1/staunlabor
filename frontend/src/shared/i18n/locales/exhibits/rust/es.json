@@ -1,0 +1,197 @@
+{
+  "experiments": {
+    "rust": {
+      "at": {
+        "bucket": "Un cubo galvanizado tiene una raya fina que llega hasta el hierro. Pasa años bajo la lluvia y en la raya apenas hay óxido. El zinc ya no cubre el hierro ahí y, aun así, lo protege.",
+        "tin": "Una lata de conservas lleva una capa de estaño, que apenas se ataca. Si se raya por fuera y se deja mojada, en la raya se oxida más deprisa de lo que lo haría el hierro desnudo. Dos capas, dos rayas: ¿qué hace el zinc de otro modo?"
+      },
+      "view_scene": "Una chapa de acero rayada bajo una gota de agua, en corte",
+      "view_chart": "Lo que pierden el hierro y el zinc a lo largo de la gota",
+      "view_trick": "Cuántos electrones dan el hierro y el zinc a cada potencial",
+      "coats": {
+        "none": "sin capa",
+        "zinc": "zinc",
+        "tin": "estaño"
+      },
+      "waters": {
+        "rain": "lluvia",
+        "tap": "agua del grifo",
+        "sea": "agua de mar"
+      },
+      "chart": {
+        "axis_loss": "pérdida (mm al año)",
+        "axis_along": "distancia al centro (mm)",
+        "iron": "hierro",
+        "zinc": "zinc",
+        "caption": "Lo que pierde el metal bajo la gota mientras esta sigue encima. Discontinua: hierro desnudo. Del estaño no se calcula pérdida propia."
+      },
+      "trick": {
+        "axis_potential": "potencial (V)",
+        "axis_current": "electrones cedidos (A/m²)",
+        "oxygen": "lo que toma el oxígeno",
+        "alone": "hierro solo",
+        "beside": "el mismo hierro junto al zinc",
+        "zinc": "zinc",
+        "caption": "Cuanto más alto el potencial, más electrones cede un metal; cada número hacia la derecha significa cien veces más. Solo, cada metal queda en reposo donde su línea corta la discontinua. Unidos, el zinc mantiene a los dos en su potencial bajo, y ahí el hierro casi no cede nada."
+      },
+      "play": {
+        "title": "Rayar la chapa",
+        "hint": "Elija la capa y el agua, y ensanche la raya. Cada cambio empieza con una chapa nueva. El reloj corre ocho días por segundo mientras la gota sigue ahí: hasta que algo quede perforado, un año como máximo.",
+        "coat": "Capa",
+        "water": "Gota de",
+        "scratch": "Anchura de la raya",
+        "scratch_hint": "Esta anchura de hierro queda desnuda en el centro de la gota. La gota mide 20 mm de ancho y 1 mm de fondo.",
+        "scratch_none": "Sin capa, el hierro queda desnudo bajo toda la gota.",
+        "sheet": "chapa de acero",
+        "days": "tras {{days}} días",
+        "caption": "La chapa en corte, con las profundidades dibujadas cinco veces mayores que las anchuras: el zinc de 0,085 mm, la chapa de 0,5 mm. En el agua: oxígeno (O₂) camino del metal e iones del metal que se disuelve (con estaño, el hierro). Debajo de la chapa: el camino de los electrones (e⁻) en el metal. El número y el ritmo de los puntos son del dibujo, no del cálculo.",
+        "mm_year": "mm al año",
+        "years": "años",
+        "iron_tile": "El hierro de la raya pierde",
+        "times_tile": "Comparado con hierro desnudo",
+        "zinc_tile": "El zinc del borde de la raya pierde",
+        "widest_tile": "Protegida hasta una anchura de",
+        "widest_over_tile": "Aún protegida con una anchura de",
+        "air_tile": "El zinc al aire libre dura unos",
+        "middle_tile": "Potencial en el centro",
+        "status": {
+          "bare": "En este modelo el hierro desnudo pierde {{rate}} mm al año, lo mismo en toda la gota y en cada una de las tres aguas.",
+          "protected": "En este modelo el hierro de la raya no pierde casi nada, aunque está desnudo: el zinc da los electrones. En el borde de la raya eso le cuesta al zinc {{zinc}} mm al año.",
+          "too_wide": "En este modelo la raya es demasiado ancha para esta agua: conduce demasiado mal y el zinc no alcanza el centro. Allí el hierro pierde el {{share}} % de lo que perdería desnudo.",
+          "tin": "En este modelo, en su peor punto, el hierro de la raya pierde {{rate}} mm al año, {{times}} veces lo que el hierro desnudo: el estaño pasa electrones al oxígeno, y es el hierro quien tiene que darlos.",
+          "zinc_through": "Según este cálculo, tras {{days}} días bajo agua estancada el zinc del borde se ha consumido y la raya se ensancha. En realidad, el óxido y la piel del zinc lo frenan.",
+          "hole": "Según este cálculo, tras {{days}} días bajo agua estancada la chapa tiene un agujero. En realidad, el óxido lo frena."
+        }
+      },
+      "model": {
+        "intro": "Oxidarse es un comercio de electrones. El oxígeno del agua los toma y un metal tiene que darlos: sus átomos pasan al agua como iones y el metal se disuelve. De los iones de hierro, el agua y el oxígeno sale después el óxido. Como la chapa conduce los electrones, el metal que los da no tiene que estar donde el oxígeno los recoge. Con dos metales y un cable entre ellos se obtiene una pila:",
+        "reactions": "El hierro y el zinc dan dos electrones por átomo; una molécula de oxígeno toma cuatro. La suma cuadra: los metales tienen que dar tantos electrones como toma el oxígeno.",
+        "limit_intro": "Aquí el ritmo lo marca el oxígeno. Tiene que llegar desde el aire, a través del agua quieta, hasta el metal.",
+        "limit": "Cuanto más profunda la gota, más largo el camino y menos oxígeno llega. No se recogen más electrones de los que él puede tomar.",
+        "faraday": "A cada átomo disuelto le corresponden dos electrones. Así, la corriente por superficie se convierte en la profundidad que el metal pierde con el tiempo (ley de Faraday).",
+        "limit_numbers": "A través de una gota de 1 mm de profundidad llega, a 25 °C, oxígeno para 0,20 A/m². El hierro desnudo perdería debajo 0,23 mm al año si la gota estuviera siempre ahí. La profundidad de la gota es una elección: la mitad significaría el doble de rápido.",
+        "tafel_intro": "Qué metal da los electrones lo decide el potencial: la tensión de la chapa respecto al agua. El zinc y el hierro están unidos por metal, así que, muy cerca uno de otro, tienen casi el mismo.",
+        "tafel": "Un pequeño paso en el potencial multiplica lo que cede un metal (ecuación de Tafel). Cada metal tiene su propio E₀, en el que queda en reposo solo en agua de mar.",
+        "tafel_numbers": "En agua de mar el zinc está a −1,00 V y el hierro a −0,65 V, medidos frente a un electrodo de referencia. Para el estaño la página toma −0,32 V; su fuente no nombra el electrodo, así que ese valor es menos seguro. Con los valores que un fabricante de acero halló en agua salada al cinco por ciento, el hierro, al potencial del zinc, cede unas 37 000 veces menos que solo. La página usa esos valores también para la lluvia y el agua del grifo: es una suposición.",
+        "water_intro": "La corriente vuelve por el agua, llevada por iones. El agua conduce mucho peor que el metal. Por eso, cuanto más lejos del zinc, más sube el potencial y más tiene que dar el propio hierro.",
+        "water": "A lo largo de la gota, el potencial se curva donde el metal da más o menos electrones de los que el oxígeno toma en ese punto.",
+        "reach": "A esta distancia del zinc el potencial sube hasta el valor en que el hierro solo queda en reposo: el alcance de la protección desde un borde. Un agua que conduce mejor o es más profunda la lleva más lejos.",
+        "reach_numbers": "Bajo 1 mm de lluvia son 1,7 mm; bajo agua del grifo, 13 mm; bajo agua de mar, 132 mm. Bien protegida, con menos de una centésima de la pérdida, está bajo lluvia una raya de hasta 2,4 mm. Los ensayos hallaron protección completa hasta 2 mm en aire urbano y hasta 5 mm en aire industrial junto al mar. Que la página se acerque tanto depende de la profundidad elegida: capas de agua más finas protegen menos lejos.",
+        "areas": "Con el estaño ocurre al revés. También sobre el estaño toma electrones el oxígeno, pero el estaño apenas se disuelve. Todos tienen que salir de la estrecha raya, mientras el agua conduzca lo bastante bien.",
+        "areas_numbers": "Por eso, una raya de 2 mm bajo una gota de 20 mm se oxida en agua de mar diez veces más deprisa que el hierro desnudo, y con lluvia, en el borde, 2,3 veces: ahí la raya solo alcanza el estaño más cercano. En este modelo la sal acelera únicamente de este modo. En la realidad ataca también las capas protectoras.",
+        "air": "Al aire libre todo va mucho más despacio, pues allí el metal solo está mojado a ratos y sobre el zinc crece una piel protectora de carbonato de zinc. Según datos de la Empa, el zinc pierde hoy unos 7 g por metro cuadrado al año en los puntos de medida de una red internacional, medido en muestras normalizadas, por ejemplo de zinc-titanio, no en acero galvanizado. Una capa de 85 µm, habitual en acero grueso, duraría así 87 años. El acero pierde en el aire limpio del Chaumont, cerca de Neuchâtel, 30 g por metro cuadrado, es decir, 4 µm al año; en zonas industriales, de 100 a 150 g."
+      },
+      "computed": {
+        "system": "Se busca un potencial para cada punto de la gota. La página la divide en 200 franjas, desde el centro de la raya hasta el borde, y exige en cada una el mismo balance.",
+        "cells": "Lo que llega por el agua desde las dos franjas vecinas compensa la diferencia entre lo que da el metal y lo que toma el oxígeno. En el centro y en el borde falta una vecina: ahí no fluye nada.",
+        "solved": "Como la corriente crece tan deprisa con el potencial, la página se acerca a la solución con pasos de Newton hasta que ya nada cambia. La corriente no varía con el tiempo; la profundidad crece simplemente con los días. Lo que el gráfico y las cifras muestran como pérdida está promediado sobre 1 mm a cada lado, pues el modelo no vale con más detalle que la profundidad de la gota.",
+        "left_out": "Se omiten varias cosas: el óxido y la piel del zinc, que frenan ambos; los iones disueltos, que con el tiempo hacen que la lluvia y el agua del grifo conduzcan mejor, de modo que allí la protección debería llegar más lejos de lo calculado; que al borde de una gota llega más oxígeno que al centro; y la forma que el ataque da a la chapa. Se supone que el estaño no se disuelve en absoluto. Dentro de una lata, con alimentos ácidos y sin aire, el modelo no vale."
+      },
+      "sweet": {
+        "trick": "El zinc no protege solo como tapa, sino como donante. Cede sus electrones con más facilidad que el hierro, y por el metal llegan hasta la raya. Allí el oxígeno toma ahora los electrones del zinc, y el hierro conserva los suyos. A cambio el zinc se disuelve, sobre todo en el borde. Mientras quede algo a su alcance, el hierro se salva. Así trabajan también los bloques de zinc en el casco de un barco.",
+        "tin": "El estaño está al otro lado del hierro: cede sus electrones con más dificultad. Intacto, es una buena tapa. Con una raya se convierte en una superficie colectora en la que mucho más oxígeno recoge electrones, y los paga el poco hierro que queda al descubierto."
+      },
+      "symbols": {
+        "Fe": "átomo de hierro en la chapa, ion de hierro en el agua",
+        "Zn": "átomo de zinc en la capa, ion de zinc en el agua",
+        "e": "electrón",
+        "O2": "oxígeno disuelto en el agua",
+        "OH": "ion hidróxido",
+        "iO": "corriente por superficie que el oxígeno puede tomar",
+        "F": "constante de Faraday, 96 485",
+        "D": "rapidez con que el oxígeno se difunde en el agua, 1,9·10⁻⁹",
+        "c": "oxígeno disuelto en la superficie, 0,267",
+        "d": "profundidad de la gota, 0,001",
+        "s": "profundidad que ha perdido el metal",
+        "i": "corriente por superficie que da el metal",
+        "t": "tiempo",
+        "M": "masa molar: 0,0558 para el hierro, 0,0654 para el zinc",
+        "rho": "densidad: 7874 para el hierro, 7140 para el zinc",
+        "iE": "corriente por superficie que da el metal al potencial E",
+        "i0": "corriente por superficie en E₀: 0,18 para el hierro, 0,25 para el zinc",
+        "alpha": "pendiente medida: 0,38 para el hierro, 1,2 para el zinc",
+        "E": "potencial del metal respecto al agua",
+        "E0": "potencial del metal solo en agua de mar",
+        "Rg": "constante de los gases, 8,314",
+        "T": "temperatura, 298",
+        "kappa": "conductividad: 0,0008 para la lluvia, 0,05 para el agua del grifo, 4,8 para el agua de mar",
+        "x": "lugar a lo largo de la gota",
+        "L": "alcance de la protección desde el borde del zinc",
+        "dE": "distancia entre los potenciales de reposo del hierro y del zinc solos, 0,36",
+        "iFe": "corriente por superficie que da el hierro de la raya",
+        "B": "anchura de la gota, 0,020",
+        "b": "anchura de la raya",
+        "a": "anchura de una franja, 0,00005",
+        "Ek": "potencial en la franja número k"
+      }
+    },
+    "checks": {
+      "cases": {
+        "rust": {
+          "faraday": {
+            "title": "1 µA/cm² se come 11,6 µm de hierro al año",
+            "setting": "Una chapa sin capa.",
+            "reads": "King Fahd University of Petroleum & Minerals: en el hierro, 1 µA/cm² equivale a 0,457 milésimas de pulgada al año. Una milésima de pulgada son 25,4 µm.",
+            "why": "Comprueba cómo la página convierte una corriente en una profundidad. La fuente usa una densidad de 7,86 g/cm³; la página, 7,874. Se admite un 0,3 %."
+          },
+          "bare": {
+            "title": "Hierro desnudo bajo la gota: 0,23 mm al año",
+            "setting": "Una chapa sin capa bajo agua de mar.",
+            "reads": "Okada, Nishihara y Matsumoto (Nippon Steel): la corriente en el cátodo la fija el oxígeno que llega, cuatro electrones por molécula; con su fórmula del oxígeno disuelto y su valor de difusión. DoITPoMS, Cambridge: el metal no puede perder más que eso.",
+            "why": "Comprueba la pérdida con la que la página compara todo lo demás.",
+            "step": "Ninguna fuente lo calcula para 1 mm de agua. El camino del oxígeno es aquí la profundidad elegida de la gota; el resto es la ley de Faraday."
+          },
+          "beside_zinc": {
+            "title": "Junto al zinc quedan 28 millonésimas de la pérdida",
+            "setting": "Zinc con una raya de 2 mm bajo agua de mar.",
+            "reads": "Okada, Nishihara y Matsumoto: α = 1,2 y 0,25 A/m² para el zinc, α = 0,38 y 0,18 A/m² para el acero, hallados en agua salada al cinco por ciento. Hoja en asti.com.au: en agua de mar el zinc está a −1,0 V y el acero dulce a −0,65 V.",
+            "why": "Comprueba la solución a lo largo de la gota en un caso que se puede calcular a mano. Se admite un 3 %, pues también el agua de mar tiene resistencia.",
+            "step": "Si el agua conduce muy bien, toda la gota tiene un solo potencial. Entonces 18 mm de zinc dan los electrones para 20 mm de gota; de ahí sale el potencial y de él la corriente del hierro."
+          },
+          "tin": {
+            "title": "Con estaño la raya se oxida diez veces más deprisa",
+            "setting": "Estaño con una raya de 2 mm bajo agua de mar.",
+            "reads": "DoITPoMS, Cambridge: el estaño no reacciona en la mayoría de las disoluciones acuosas; si la barrera falla, se corroe el acero de la lata. Hoja en asti.com.au: cuanto mayor el área del cátodo frente a la del ánodo, más rápida la corrosión.",
+            "why": "Comprueba que en agua que conduce bien solo cuentan las áreas. Se admite un 0,5 %.",
+            "step": "Ninguna fuente da el factor. El oxígeno toma los mismos electrones en todos los puntos de los 20 mm, y solo 2 mm de ellos son hierro que puede darlos."
+          },
+          "width": {
+            "title": "Lluvia: el zinc protege rayas de unos 2 mm",
+            "setting": "Zinc con una raya de 2 mm bajo la lluvia.",
+            "reads": "American Galvanizers Association: en aire urbano, las zonas desnudas de hasta 2 mm de ancho quedan completamente protegidas; en otro estudio, hasta 5 mm en aire industrial junto al mar. Cantón del Tesino: la lluvia conduce de 5 a 12 µS/cm de media anual; la página toma 8.",
+            "why": "Compara el alcance de la página, 2,4 mm, con ensayos al aire libre. Depende de la profundidad elegida de la gota; la coincidencia solo muestra el orden de magnitud. Se admite un 25 %."
+          },
+          "air": {
+            "title": "85 µm de zinc al aire libre: 87 años",
+            "setting": "Una chapa galvanizada.",
+            "reads": "Empa, en la página del Gobierno suizo: hoy el zinc pierde en todos los puntos solo unos 7 g por metro cuadrado. Galvanizers Association: se exigen 85 µm para acero de 7 mm y en el Reino Unido e Irlanda suelen proteger de 60 a 100 años. Wikipedia: densidad 7,14 g/cm³.",
+            "why": "Comprueba cuánto dura la capa con una pérdida constante. La medida vale para un año; en lugares húmedos o salinos va más deprisa."
+          }
+        }
+      },
+      "symbols": {
+        "rust_s": "profundidad que ha perdido el metal",
+        "rust_i": "corriente por superficie que da el metal",
+        "rust_t": "tiempo",
+        "rust_M": "masa molar: 0,0558 para el hierro, 0,0654 para el zinc",
+        "rust_F": "constante de Faraday, 96 485",
+        "rust_rho": "densidad: 7874 para el hierro, 7140 para el zinc",
+        "rust_iO": "corriente por superficie que el oxígeno puede tomar",
+        "rust_D": "rapidez con que el oxígeno se difunde en el agua, 1,9·10⁻⁹",
+        "rust_c": "oxígeno disuelto en la superficie, 0,267",
+        "rust_d": "profundidad de la gota, 0,001",
+        "rust_E": "potencial del metal respecto al agua",
+        "rust_iFe": "corriente por superficie que da el hierro de la raya",
+        "rust_iM": "corriente por superficie que dan el zinc y el hierro al potencial E",
+        "rust_q": "pérdida del hierro comparada con la del hierro desnudo",
+        "rust_B": "anchura de la gota",
+        "rust_b": "anchura de la raya",
+        "rust_iMid": "corriente por superficie del hierro en el centro de la raya",
+        "rust_ta": "años hasta que se agota la capa",
+        "rust_sZn": "espesor del zinc",
+        "rust_rhoZn": "densidad del zinc",
+        "rust_v": "zinc perdido al año al aire libre"
+      }
+    }
+  }
+}

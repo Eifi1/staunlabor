@@ -6,7 +6,7 @@ All six are the sources' own figures or formulas, so none is derived. Boyer, Bra
 arXiv:quant-ph/9605034, Figgatt and others as arXiv:1703.10535; their text layers lose the roots and set fractions over
 several lines, which the quotes write out again.
 
-The page draws the browser port (``simulate/grover.ts``), held to this engine by ``engine-cases.json``.
+The page draws the browser port (``simulate/grover.ts``), held to this engine by ``simulate/cases``.
 """
 
 from __future__ import annotations

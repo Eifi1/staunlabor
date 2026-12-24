@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "rolling": {
+      "at": {
+        "ship": "In heavy seas a container ship steers straight into the waves. Nothing pushes it sideways. Then it heels a little, perhaps because the rudder moved, and swings out further with every second wave.",
+        "storm": "In October 1998 a ship of the C11 class rolled violently in the North Pacific. A later investigation showed that exactly this was to be expected in that storm. Heels of 35° to 40° were reported. Of almost 1300 containers on deck, a third went overboard. The ship did not capsize.",
+        "page": "Here you stand on the bridge of a model ship of that size and set its speed and course. Time runs eight times as fast as in reality."
+      },
+      "view_scene": "On the left the ship from the side on the waves, below it a bar showing how strongly it rights itself at this moment. On the right the same ship from behind, heeled to one side",
+      "view_trace": "The ship’s heel over the last 200 seconds, with a line for every wave crest that has passed amidships",
+      "view_map": "Map of speed and wave height: coloured where a small heel grows, a dot for the ship",
+      "view_beat": "One roll: above the heel, below how strongly the ship rights itself. While it falls back the force is large, while it swings out it is small",
+      "scene": {
+        "side": "from the side, bow on the right",
+        "behind": "from behind",
+        "stiff": "How strongly it rights itself",
+        "calm": "as in calm water",
+        "wave": "a crest every {{s}} s",
+        "own": "rolls to and fro in {{s}} s",
+        "time": "time: {{s}} s",
+        "heel": "heel {{deg}}°",
+        "over": "capsized"
+      },
+      "trace": {
+        "axis_heel": "heel in degrees",
+        "axis_time": "seconds",
+        "caption": "The heel to the right and to the left. Every upright line is a wave crest under the middle of the ship."
+      },
+      "map": {
+        "axis_height": "wave height in metres",
+        "axis_speed": "speed in knots",
+        "grows": "a small heel grows",
+        "now": "your ship",
+        "caption": "At which speed and wave height the rolling grows by itself in this model. Course, wave period, roll period and damping are the ones you set."
+      },
+      "beat": {
+        "heel": "heel",
+        "stiff": "how strongly it rights itself; line: calm water",
+        "back": "falls back",
+        "out": "swings out",
+        "caption": "One roll of the ship as it starts here, after a good minute. Two waves pass in that time."
+      },
+      "play": {
+        "title": "Take the ship through the sea",
+        "hint": "Let it run first. Then use the speed to find a way out of the coloured region of the map. Faster or slower?",
+        "caption": "On the left all heights are drawn three times too large, waves and ship alike. Bow, stern and containers are a sketch.",
+        "nudge": "Nudge",
+        "speed": "Speed",
+        "knots": "kn",
+        "speed_hint": "1 knot is 1.852 km/h.",
+        "heading": "Waves off the bow",
+        "heading_hint": "0° means from dead ahead.",
+        "height": "Wave height",
+        "period": "Wave period",
+        "period_hint": "How often a crest would come if the ship lay still.",
+        "own": "The ship’s roll period",
+        "own_hint": "Once to and fro in calm water. It depends on the loading.",
+        "damping": "Damping",
+        "damping_hint": "In per cent of the critical one, at which a heeled ship would come back without swinging.",
+        "encounter": "From crest to crest",
+        "beats": "Crests in one roll period",
+        "growth": "Two waves change a small heel by",
+        "needed": "A small heel grows in waves from",
+        "needed_none": "not even at 15 m",
+        "swing": "Swing of the stability",
+        "largest": "Largest heel so far",
+        "status": {
+          "grows": "A small heel grows here: two waves make it {{n}} times as large.",
+          "fades": "A small heel fades here: after two waves {{percent}} % are left. For a large one that is not always so.",
+          "even": "A small heel stays almost the same here.",
+          "largest": "The largest so far was {{deg}}°.",
+          "over": "The model ship capsized after {{s}} seconds. A restart puts it upright again."
+        }
+      },
+      "sweet": {
+        "trick": "The wave does not push the ship, it changes how strongly it rights itself. Bow and stern flare out wide at the top. With the middle of the ship in a trough these wide ends dip in, and the ship stands stiffly. With the middle on a crest the ends come out, the waterline becomes narrow, and the ship stands softly.",
+        "twice": "In the right beat rolling goes like this: the ship falls back upright with much force and gathers speed. Then it swings out on the other side, and only a little force slows it. So it gets further than before. This happens on both sides, twice in every roll. That is why two waves have to come in every roll.",
+        "speed": "The beat depends on the speed, because a fast ship meets the waves more often. With the values at the start, waves of 2.2 m are enough at 8 knots for a small heel to grow. At 2 knots they would have to be 8.2 m high, at 16 knots 11.4 m, and at 20 knots not even 15 m are enough in this model. That is why the International Maritime Organization, IMO, advises masters to choose course and speed so that the time from wave to wave is close neither to the roll period nor to half of it.",
+        "over": "Can the ship capsize? In this model it can: at 5 knots in waves of 13 m it does so after 108 seconds. The ship of 1998 did not capsize, but lost a third of its containers on deck."
+      },
+      "model": {
+        "intro": "Two beats decide: the one in which the ship meets the waves, and the one in which it rolls by itself.",
+        "encounter": "How often the waves meet the ship, as an angular frequency: that of the waves themselves, and on top a part that grows with the speed against them. How much the speed counts depends, in deep water, on the wave period alone.",
+        "encounter_numbers": "Waves with a period of 15.1 s are 356 m long. At 8 knots straight into them a crest comes every 12.9 s, half the time the ship takes for one roll: 25.7 s. With the waves 60° off the bow it takes 16 knots to meet the same beat.",
+        "stability": "The metacentric height GM measures how strongly a slightly heeled ship rights itself. The waves make it swing about its mean.",
+        "stability_numbers": "How much, we take from a worked example by the classification society ABS for a container ship of the same length and beam: in waves of 15.06 m, GM swings by 3.77 m up and down about a mean of 4.52 m. That is 83 %. We assume that the swing grows with the wave height; at 8 m it is 44 %.",
+        "growth": "If the beat fits exactly, one roll makes a small heel larger by this factor. C drives, the damping ζ brakes. The formula holds as long as C is small.",
+        "growth_numbers": "With waves of 8 m and a damping of 0.03 that is 1.66, and the exact computation gives the same. In five rolls 2.9° become 33° here. In a model test on the accident of 1998, also with waves of 8 m, the rolling grew from a few degrees to over 30° in five rolls. The damping, though, is not from that test: 0.03 is what ABS assumes where there is no measurement.",
+        "threshold": "So the rolling grows only if the stability swings strongly enough. This sets it apart from ordinary resonance, where even the smallest force has some effect.",
+        "threshold_numbers": "With a damping of 0.03, C has to be above 0.12, which means waves of 2.2 m. In waves of 8 m the growth ends once the damping exceeds 0.11.",
+        "limit": "The heel does not grow for ever. Heeled far over, the model ship rights itself less strongly than its heel would call for. It then rolls more slowly and falls out of the beat. With the values at the start it gets to 38° and then settles at 31°.",
+        "held": "That is why slowing down helps little here once the ship rolls heavily: at 2 knots a small heel fades, but a roll of more than 40° keeps going, because the ship, heeled far over, rolls more slowly and fits the slower waves again. At 16 knots the rolling dies out. This is a result of this model, not advice for the bridge.",
+        "ship": "Why a ship rights itself at all, and where GM comes from, is shown by",
+        "pumping": "The same trick, twice in every swing, is used by whoever pulls on the rope:",
+        "kapitza": "A fast beat can also do the opposite and hold something wobbly in place:"
+      },
+      "computed": {
+        "roll": "The whole motion in one equation: the damping, and the righting force that swings with the waves. For small heels it is Mathieu’s equation with damping. The last bracket makes the force vanish at the heel φᵥ; beyond it the ship capsizes.",
+        "steps": "It is computed in steps of 0.05 s by the Runge–Kutta method. For φᵥ we take 65°. ABS’s tables for the sample ship lie between about 59° and 70°, depending on where the wave is. At the start the ship is heeled by 2°; perfectly upright it would stay upright.",
+        "matrix": "Whether a small heel grows can be told from a single wave: it turns heel and turning rate into new values, always by the same matrix. If one of its two eigenvalues is larger than 1 in magnitude, the heel grows from wave to wave (Floquet’s theorem).",
+        "needed": "The page finds the lowest wave at which this happens by halving: 14 times between 0 and 15 m. That is how the map is made, knot by knot.",
+        "left_out": "Much that counts at sea is left out: waves of different heights and lengths at once; pitching and heaving, which can make the swing larger still in waves from ahead; the sideways push of oblique waves; a damping that grows with speed and heel; cargo that shifts. We also assume that the swing is the same for every wavelength and up to 60° off the bow, and that the mean of GM stays as in calm water."
+      },
+      "symbols": {
+        "omega_e": "beat in which the ship meets the waves, as an angular frequency",
+        "omega": "angular frequency of the waves for a ship at rest",
+        "V": "the ship’s speed",
+        "alpha": "angle between waves and bow, 0 from ahead",
+        "g": "acceleration of free fall",
+        "GM": "metacentric height at one moment",
+        "GM0": "its mean",
+        "C": "share by which the stability swings",
+        "t": "time, from a wave trough amidships on",
+        "phi_n": "heel at the end of the n-th roll",
+        "zeta": "damping, as a share of the critical one",
+        "phi": "the ship’s heel",
+        "omega_0": "angular frequency of the roll in calm water",
+        "phi_v": "heel at which the righting force vanishes",
+        "M": "what one wave makes of heel and turning rate",
+        "rate": "turning rate of the roll",
+        "Te": "time from crest to crest, seen from the ship"
+      }
+    },
+    "checks": {
+      "cases": {
+        "rolling": {
+          "oblique": {
+            "title": "Obliquely into the waves: 12.83 s",
+            "setting": "16 knots, waves of 15.1 s from 60° off the bow.",
+            "reads": "IMO’s formula for masters: wave period in seconds, speed in knots.",
+            "why": "Checks the beat with speed and course at once. IMO rounds a number to 3 that would be 3.03, hence the tolerance."
+          },
+          "sample": {
+            "title": "ABS’s sample ship: 8.29 s",
+            "setting": "22.14 knots straight into waves of 12.95 s, 15 m high.",
+            "reads": "For this speed ABS gives an angular frequency of 0.758 per second and a period of 8.29 s.",
+            "why": "Checks the same beat against an example already worked out."
+          },
+          "storm": {
+            "title": "The storm of 1998: two waves a roll",
+            "setting": "7.5 knots into waves of 15.4 s, 13.4 m high; the ship rolls in 25.7 s.",
+            "reads": "The investigation found a ratio “close to 0.5” between wave beat and roll period for 5 to 10 knots.",
+            "why": "Checks whether the storm met the ship in the dangerous beat. 7.5 knots is the middle of the range, and “close” is vague, hence 5 % tolerance."
+          },
+          "edge": {
+            "title": "Undamped at 16 knots: from 11.15 m",
+            "setting": "16 knots into waves of 15.1 s, without damping.",
+            "reads": "The edge of the region in which solutions of Mathieu’s equation grow, as a series in the rules of ABS.",
+            "why": "Checks the edge of the map. The page computes it from the matrix, by hand it comes from the series."
+          },
+          "growth": {
+            "title": "Two waves: 1.66 times as far",
+            "setting": "8 knots into waves of 15.1 s, 8 m high, damping 3 %.",
+            "reads": "An oscillation whose stiffness swings by the share f₀ in twice its beat grows at the rate ¼·f₀·ω.",
+            "why": "Checks how fast the rolling grows. The formula is exact only for small swings, hence 1 % tolerance.",
+            "step": "From the source: the damping ζ·ω₀ is taken off the rate ¼·C·ω₀. Over one roll period 2π/ω₀ this gives the factor e to the power 2π·(C/4 − ζ). With C = 0.443 and ζ = 0.03 that is 1.66."
+          }
+        }
+      },
+      "symbols": {
+        "rolling_Te": "time from crest to crest, seen from the ship",
+        "rolling_T": "wave period for a ship at rest",
+        "rolling_V": "speed",
+        "rolling_alpha": "angle between waves and bow",
+        "rolling_omega_e": "beat of the waves, as an angular frequency",
+        "rolling_Tr": "the ship’s roll period",
+        "rolling_p": "square of the ratio of roll to wave beat",
+        "rolling_q": "strength of the swing in the same measure",
+        "rolling_omega_0": "angular frequency of the roll",
+        "rolling_C": "share by which the stability swings",
+        "rolling_H": "wave height",
+        "rolling_x": "factor by which the heel grows",
+        "rolling_zeta": "damping, as a share of the critical one"
+      }
+    }
+  }
+}

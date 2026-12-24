@@ -1,0 +1,141 @@
+{
+  "experiments": {
+    "wave": {
+      "refused": "Este ajuste pide péndulos de menos de 2 cm, y la página no calcula péndulos tan cortos. Ayudan menos péndulos, un ciclo más largo o menos oscilaciones del más largo.",
+      "at": {
+        "row": "Una fila de péndulos cuelga de una barra, el más largo en un extremo y cada uno de los siguientes un poco más corto. Una tabla los aparta a todos por igual y los suelta a la vez.",
+        "pattern": "Primero oscilan juntos; luego la fila se abre en una onda, en serpientes, en un aparente caos, en dos, tres, cuatro grupos – y al cabo de un minuto todos vuelven a oscilar al unísono, como si nada hubiera pasado."
+      },
+      "play": {
+        "title": "Deje oscilar la fila",
+        "hint": "El reloj corre. Salte a una fracción del ciclo o cambie desde dónde se sueltan los péndulos.",
+        "jump": "Saltar a:",
+        "jumps": {
+          "2": "½ ciclo",
+          "3": "⅓ ciclo",
+          "4": "¼ ciclo",
+          "1": "Ciclo entero"
+        },
+        "amplitude": "Amplitud al soltar",
+        "amplitude_hint": "Las longitudes están afinadas para {{tuned}}°. Si se sueltan más o menos lejos, los péndulos ya no vuelven a coincidir del todo tras un ciclo.",
+        "pull_hint": "O tome una bola en la vista desde el extremo de la fila con el ratón o con el dedo y aparte toda la fila. Al soltar, todas empiezan a oscilar.",
+        "time": "Tiempo",
+        "cycles": "Ciclos",
+        "spread": "Desfase tras un ciclo"
+      },
+      "views": {
+        "top": "La fila de péndulos vista desde arriba: cada bola tan apartada como oscila en este momento",
+        "side": "La fila de péndulos vista desde un extremo: todos cuelgan uno detrás de otro de la misma barra",
+        "top_caption": "Desde arriba",
+        "side_caption": "Desde el extremo de la fila"
+      },
+      "change": {
+        "title": "Cambiar el objeto expuesto",
+        "hint": "Las longitudes resultan del ciclo, de las oscilaciones del péndulo más largo y de la amplitud para la que se afinan. Cada cambio empieza de nuevo.",
+        "count": "Número de péndulos",
+        "cycle": "Ciclo Γ",
+        "cycle_hint": "Tras este tiempo todos vuelven a oscilar al unísono.",
+        "swings": "Oscilaciones del péndulo más largo en Γ",
+        "swings_hint": "Cada péndulo siguiente oscila una vez más en el mismo tiempo.",
+        "tuned": "Afinado para",
+        "tuned_hint": "La amplitud para la que se calculan las longitudes. 0° es la fórmula de los libros para oscilaciones pequeñas."
+      },
+      "figures": {
+        "longest": "Péndulo más largo",
+        "shortest": "Péndulo más corto",
+        "period": "Periodo del más largo",
+        "spread": "Desfase tras un ciclo",
+        "textbook": "Desfase con la fórmula de los libros"
+      },
+      "model": {
+        "intro": "Ningún péndulo sabe de los demás. Cada uno oscila por su cuenta, y todo el patrón está en las longitudes.",
+        "period": "El periodo de un péndulo que oscila poco depende solo de su longitud: cuatro veces más largo, la mitad de rápido.",
+        "tuning": "Las longitudes se eligen de modo que en el ciclo Γ el péndulo más largo oscile exactamente N veces, el siguiente N + 1, el n-ésimo N + n. Tras Γ cada uno lleva un número entero de oscilaciones, y todos están donde se soltaron.",
+        "groups": "Tras una k-ésima parte del ciclo, el n-ésimo péndulo ha hecho (N + n)/k oscilaciones. Con k = 2 es un número entero para una mitad y media oscilación más para la otra: dos grupos, uno frente al otro. Con k = 3 tres grupos, con k = 4 cuatro. Las ondas y serpientes de en medio son lo mismo en momentos que dividen Γ de forma menos limpia.",
+        "wider": "Lo que omite la fórmula de los libros: una oscilación más amplia dura más, un 1,7 % a 30°. Por eso aquí la fila se afina para una amplitud con el periodo exacto."
+      },
+      "symbols": {
+        "t0": "periodo de una oscilación pequeña",
+        "length": "longitud del péndulo, del punto de suspensión al centro de la bola",
+        "g": "aceleración de la gravedad, 9,81 m/s²",
+        "tn": "periodo del n-ésimo péndulo",
+        "cycle": "el ciclo: el tiempo hasta que todos vuelven a oscilar al unísono",
+        "swings": "oscilaciones del péndulo más largo en Γ",
+        "index": "el número del péndulo, contado desde el más largo: 0, 1, 2, …",
+        "k": "la fracción del ciclo: Γ/k",
+        "theta0": "la amplitud al soltar",
+        "k_integral": "la integral elíptica completa de primera especie"
+      },
+      "sweet": {
+        "alone": "El truco es que no lo hay: ningún muelle, ningún hilo, ningún compás une los péndulos. El patrón es solo lo que hacen unas longitudes afinadas – y por eso es exactamente tan bueno como esa afinación.",
+        "tuned": "Esta fila está afinada para {{tuned}}°. Si la suelta más o menos lejos, cada péndulo va lento o rápido casi en la misma proporción. Tras un ciclo eso suma más grados en los cortos, que llevan más oscilaciones: la fila vuelve torcida. El desfase se mide en grados de una oscilación; 360° son una entera. Afinada con la fórmula de los libros para oscilaciones pequeñas, la fila volvería a {{amplitude}}° con un desfase de {{textbook}}°."
+      },
+      "chart": {
+        "spread": "Desfase tras un ciclo",
+        "amplitude": "Amplitud al soltar",
+        "you": "Usted"
+      },
+      "computed": {
+        "system": "Cada péndulo es una única ecuación de segundo orden, la del péndulo plano sin rozamiento, soltado desde el reposo.",
+        "theta": "el ángulo de la oscilación",
+        "theta_dd": "su aceleración angular",
+        "exact": "Tiene una solución exacta con las funciones elípticas de Jacobi. En cada imagen la página calcula cada péndulo directamente a partir del tiempo, sin ir paso a paso – por eso puede saltar a cualquier momento del ciclo. Como control, el motor resuelve la misma ecuación paso a paso con el método de Runge-Kutta; ambos coinciden hasta una diezmillonésima de grado.",
+        "k": "el módulo, fijado por la amplitud al soltar",
+        "cd": "la función elíptica de Jacobi cn/dn",
+        "omega0": "la frecuencia angular de las oscilaciones pequeñas",
+        "t": "el tiempo desde que se soltó",
+        "check": "Como control, calculado aquí y ahora: el péndulo más largo de esta fila, calculado paso a paso durante diez segundos, se aparta como mucho {{apart}} grados de la solución exacta."
+      }
+    },
+    "checks": {
+      "cases": {
+        "wave": {
+          "textbook_lengths": {
+            "title": "Las longitudes según la fórmula de los libros",
+            "setting": "Quince péndulos, ciclo de 60 s, el más largo oscila 51 veces en él; afinados para 0°, es decir, con la fórmula para oscilaciones pequeñas.",
+            "reads": "Un péndulo que oscila exactamente N + n veces en el ciclo Γ tiene el periodo Γ/(N + n); de T = 2π√(L/g) se obtiene su longitud.",
+            "why": "Comprueba la afinación de la fila: el péndulo más corto oscila 65 veces en 60 s y mide 21,1659 cm. Un número mal contado u otra g se notaría aquí."
+          },
+          "tuned_lengths": {
+            "title": "Afinados para 15°",
+            "setting": "La fila de la página: quince péndulos, 60 s, el más largo 51 veces, afinados para 15°.",
+            "reads": "Una oscilación de 15° dura más que una pequeña, en el factor 2K/π. Para que aun así dure Γ/(N + n), el péndulo es más corto en el cuadrado de ese factor.",
+            "why": "Comprueba que la página afina con el periodo exacto y no con la fórmula de los libros: el péndulo más largo mide 34,0875 cm. Aquí K se suma como integral, no mediante la media aritmético-geométrica que usa el motor de cálculo.",
+            "step": "La primera fuente da la longitud a partir del periodo de las oscilaciones pequeñas; la segunda, el periodo para cualquier amplitud: 4K, en unidades de √(L/g); la tercera define K como integral. Por eso, como periodo de las oscilaciones pequeñas hay que introducir Γ/(N + n)·π/(2K)."
+          },
+          "together": {
+            "title": "Juntos de nuevo tras un ciclo",
+            "setting": "La fila de la página, soltada a 15°; el reloj en 60 s, un ciclo entero.",
+            "reads": "En el ciclo, cada péndulo lleva un número entero de oscilaciones y vuelve a estar donde se soltó.",
+            "why": "Comprueba el reloj de la página durante un minuto entero: los quince vuelven a estar a 15°, ninguno a más de 10⁻¹²° de distancia. La página calcula cada instante directamente, sin pasos; por eso el segundo sesenta es tan exacto como el primero."
+          },
+          "third": {
+            "title": "Tras un tercio del ciclo",
+            "setting": "La fila de la página, soltada a 15°; el reloj en 20 s, un tercio del ciclo. Leído en el segundo péndulo, que oscila 52 veces en el ciclo.",
+            "reads": "El segundo péndulo lleva 17⅓ oscilaciones. La solución exacta de la ecuación del péndulo, con la función sn de Jacobi, dice dónde está un tercio de oscilación después de soltarlo.",
+            "why": "Comprueba la forma de la oscilación entre los puntos de retorno, no solo su duración: −7,50807°, algo más afuera que la mitad de 15° que daría una curva coseno. Aquí sn se busca a partir de su integral, no mediante la media aritmético-geométrica que usa el motor de cálculo.",
+            "step": "La primera fuente da la solución en un tiempo medido en unidades de √(L/g); allí una oscilación dura 4K. Tras 17⅓ oscilaciones el argumento es 17⅓·4K + K = 35·2K + K/3; según la segunda fuente, por tanto, sn = −sin φ con F(φ) = K/3; la tercera da F como integral."
+          },
+          "textbook_skew": {
+            "title": "Afinados con la fórmula de los libros",
+            "setting": "Quince péndulos, 60 s, el más largo 51 veces, afinados para 0° con la fórmula de los libros, pero soltados a 15°.",
+            "reads": "A 15°, cada oscilación dura más, en el factor 2K/π. El n-ésimo péndulo solo completa (N + n)·π/(2K) oscilaciones en el ciclo; el más corto, que hace más, es el que más se retrasa.",
+            "why": "Comprueba el desfase que la página muestra como truco: la fila vuelve torcida en 21,5821°; eso es lo que el péndulo más corto va por detrás del más largo, en grados de una oscilación.",
+            "step": "La primera fuente da la afinación; la segunda, el periodo a 15°; la tercera, K. En el ciclo, al n-ésimo péndulo le faltan (N + n)(1 − π/(2K)) oscilaciones de 360° cada una; el más corto hace c − 1 = 14 oscilaciones más que el más largo."
+          }
+        }
+      },
+      "symbols": {
+        "cycle": "el ciclo: el tiempo hasta que todos vuelven a oscilar al unísono",
+        "swings": "oscilaciones del péndulo más largo en el ciclo",
+        "index": "el número del péndulo, contado desde el más largo: 0, 1, 2, …",
+        "T0": "periodo de la oscilación más pequeña",
+        "theta_n": "ángulo del n-ésimo péndulo",
+        "sn": "la función elíptica sn de Jacobi",
+        "omega0": "frecuencia angular de la oscilación más pequeña, √(g/L)",
+        "skew": "desfase tras un ciclo, en grados de una oscilación",
+        "count": "número de péndulos"
+      }
+    }
+  }
+}

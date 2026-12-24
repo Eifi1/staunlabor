@@ -1,0 +1,197 @@
+{
+  "experiments": {
+    "hanoi": {
+      "at": {
+        "tower": "Auf einem Brett stehen drei Stäbe. Auf dem linken liegen fünf gelochte Scheiben, der Grösse nach, die grösste zuunterst: ein Turm.",
+        "least": "Der ganze Turm soll auf einen anderen Stab umziehen, immer nur eine Scheibe aufs Mal, und nie darf eine grössere auf einer kleineren liegen. Mit 31 Zügen geht es, mit weniger nicht.",
+        "legend": "Édouard Lucas brachte das Spiel 1883 mit acht Scheiben heraus und dachte sich eine Legende dazu aus: In einem Tempel in Benares versetzten Brahmanen einen Turm aus 64 goldenen Scheiben, und wären sie fertig, ginge die Welt unter."
+      },
+      "view_scene": "Die drei Stäbe mit den Scheiben",
+      "view_counter": "Der kürzeste Weg als Zähler, binär und im Gray-Code",
+      "view_chart": "Die Zeit für den kürzesten Weg über der Zahl der Scheiben",
+      "view_trick": "Der kürzeste Weg in drei Teilen",
+      "peg": "Stab {{peg}}, {{discs}} Scheiben",
+      "play": {
+        "title": "Den Turm versetzen",
+        "hint": "Tippen Sie einen Stab an, und seine oberste Scheibe hebt sich; dann den Stab, auf den sie soll. Oder ziehen Sie die Scheibe hinüber. Abspielen zeigt den kürzesten Weg von der Stellung aus, in der der Turm gerade steht.",
+        "step": "Ein Zug",
+        "caption": "Das Brett von vorn, die Stäbe A, B und C; die kleinste Scheibe ist die Nummer 1. Oben links die gemachten Züge und wie viele es vom Start aus mindestens braucht.",
+        "counter": "Züge {{made}} · mindestens {{least}}",
+        "discs": "Scheiben",
+        "discs_hint": "Am Exponat sind es 5, in Lucas’ Spiel von 1883 waren es 8. Eine neue Zahl stellt den Turm neu auf Stab A.",
+        "tempo": "Tempo beim Abspielen",
+        "tempo_unit": "Züge/s",
+        "tempo_hint": "Wie viele Züge des kürzesten Wegs pro Sekunde ablaufen.",
+        "made_tile": "Züge gemacht",
+        "least_tile": "Mindestens, vom Start",
+        "left_tile": "Noch mindestens",
+        "left_note": "bis Stab {{peg}}",
+        "positions_tile": "Stellungen",
+        "status": {
+          "start": "Tippen Sie einen Stab an, um seine oberste Scheibe zu heben.",
+          "empty": "Auf Stab {{peg}} liegt keine Scheibe.",
+          "larger": "Scheibe {{disc}} darf nicht auf Scheibe {{under}}: Nie liegt eine grössere auf einer kleineren.",
+          "lifted": "Scheibe {{disc}} ist gehoben. Auf welchen Stab soll sie?",
+          "watching": "Der kürzeste Weg läuft: noch {{left}} Züge bis Stab {{peg}}.",
+          "on_way": "Auf dem kürzesten Weg: Zug {{step}} von {{least}}, noch {{left}} bis Stab {{peg}}.",
+          "off_way": "Neben dem kürzesten Weg: noch mindestens {{left}} Züge bis Stab {{peg}}.",
+          "solved_least": "Geschafft in {{made}} Zügen: auf dem kürzesten Weg, und es gibt nur diesen einen.",
+          "solved_more": "Der Turm steht auf Stab {{peg}}, nach {{made}} Zügen; der kürzeste Weg vom Start braucht {{least}}.",
+          "solved": "Der Turm steht auf Stab {{peg}}, nach {{made}} Zügen."
+        }
+      },
+      "counter": {
+        "binary": "binär",
+        "gray": "Gray",
+        "step": "Schritt {{step}} von {{least}} des kürzesten Wegs",
+        "off": "Neben dem kürzesten Weg: kein Schritt",
+        "caption": "Der kürzeste Weg als Zähler: der Schritt, bei dem der Turm steht, binär und im Gray-Code, ein Kästchen je Scheibe, die grösste links. Umrandet ist die Scheibe, die der nächste Zug bewegt: Binär wird ihre 0 zur 1 und jede 1 rechts davon zur 0, im Gray-Code ändert sich nur ihr Bit."
+      },
+      "count": {
+        "title": "Wie lange dauert ein höherer Turm?",
+        "hint": "Ein Zug pro Sekunde, ohne Fehler und ohne Pause.",
+        "discs": "Scheiben",
+        "discs_hint": "5 am Exponat, 8 bei Lucas, 64 in der Legende.",
+        "status": "Scheiben: {{n}}. Züge: {{moves}}. Bei einem Zug pro Sekunde: {{time}}.",
+        "units": {
+          "seconds": "s",
+          "minutes": "min",
+          "hours": "h",
+          "days": "Tage",
+          "years": "Jahre",
+          "billion_years": "Milliarden Jahre"
+        },
+        "beyond": {
+          "minute": "Länger als eine Minute.",
+          "hour": "Länger als eine Stunde.",
+          "day": "Länger als ein Tag.",
+          "year": "Länger als ein Jahr.",
+          "universe": "Das ist {{times}}-mal so lang, wie es das Universum gibt."
+        }
+      },
+      "chart": {
+        "caption": "Die Zeit für den kürzesten Weg, ein Zug pro Sekunde, auf einer Skala in Zehnerpotenzen: eine Gerade, denn jede Scheibe verdoppelt sie. Gestrichelt eine Minute, eine Stunde, ein Tag, ein Jahr und das Alter des Universums, jede mit dem ersten Turm, der länger braucht; der Punkt ist der eingestellte Turm.",
+        "minute": "1 Minute: ab {{discs}} Scheiben",
+        "hour": "1 Stunde: ab {{discs}}",
+        "day": "1 Tag: ab {{discs}}",
+        "year": "1 Jahr: ab {{discs}}",
+        "universe": "Alter des Universums: ab {{discs}}",
+        "axis_discs": "Scheiben",
+        "axis_time": "Zeit"
+      },
+      "trick": {
+        "away": "{{n}} Scheiben nach B: {{moves}} Züge",
+        "largest": "die grösste nach C: 1 Zug",
+        "back": "{{n}} Scheiben auf sie: {{moves}} Züge",
+        "sum": "{{below}} + 1 + {{below}} = {{least}} Züge für {{n}} Scheiben",
+        "caption": "Der kürzeste Weg in drei Teilen, für den Turm, der oben gespielt wird: Der Turm über der grössten Scheibe zieht zweimal um, die grösste einmal."
+      },
+      "sweet": {
+        "trick": "Der Trick: Die grösste Scheibe kann erst ziehen, wenn alle anderen auf dem dritten Stab liegen; nur dann liegt sie oben, und ihr Ziel ist frei. Der Turm darüber muss also ganz weg und danach ganz zurück, auf sie. So verdoppelt jede Scheibe unten die Züge, und einer kommt dazu.",
+        "numbers": "Für fünf Scheiben: 15 Züge weg, einer für die grösste, 15 zurück, zusammen 31. Für 64 Scheiben sind es 18 446 744 073 709 551 615 Züge."
+      },
+      "model": {
+        "intro": "Eine Stellung ist, auf welchem Stab jede Scheibe liegt; auf jedem Stab liegen sie ohnehin der Grösse nach. Mit n Scheiben gibt es so 3ⁿ Stellungen, für fünf 243.",
+        "least": "Um die grösste Scheibe zu bewegen, muss der Turm aus den n − 1 kleineren auf dem dritten Stab stehen: Er zieht weg, die grösste zieht einmal, er zieht zurück. Mit weniger Zügen geht es nicht, und so wenige macht nur dieser eine Weg.",
+        "least_numbers": "Drei Scheiben brauchen so 7 Züge, vier 15, fünf 31, Lucas’ acht 255, zehn 1023.",
+        "disc_intro": "Welche Scheibe wann zieht, sagt die Nummer des Zugs allein, binär geschrieben.",
+        "disc": "Beim Zug m zieht die Scheibe, deren Nummer eins mehr ist, als sich m halbieren lässt: die Stelle der untersten 1 in m. Scheibe k zieht 2ⁿ⁻ᵏ-mal, zum ersten Mal beim Zug 2ᵏ⁻¹, dann alle 2ᵏ Züge.",
+        "pegs": "Von welchem Stab auf welchen, mit Bit-Operationen auf m und m − 1: so für eine ungerade Zahl von Scheiben; für eine gerade tauschen die Stäbe 1 und 2.",
+        "position": "Wo Scheibe k nach m Zügen liegt: So oft ist sie gezogen, jedes Mal einen Stab weiter im Kreis, die grösste rückwärts (von A nach C), jede kleinere andersherum als die darunter.",
+        "disc_numbers": "Bei fünf Scheiben zieht die kleinste jeden zweiten Zug, 16 von 31, die grösste ein einziges Mal, beim Zug 16. Beim Zug 216 von acht Scheiben, binär 11011000, zieht Scheibe 4 von C nach B.",
+        "gray": "Im Gray-Code ändert sich von einer Zahl zur nächsten nur ein Bit, genau das der Scheibe, die zieht.",
+        "anywhere_intro": "Aus jeder Stellung gibt es genau einen kürzesten Weg zu einem ganzen Turm auf einem gewählten Stab. Wie lang er ist, ergibt sich von der grössten Scheibe nach unten:",
+        "anywhere": "Liegt Scheibe k schon auf ihrem Ziel z, braucht sie nichts. Sonst zieht sie einmal, und die kleineren ziehen vorher auf den dritten Stab und nachher auf sie: 2ᵏ⁻¹ Züge, und das Ziel der kleineren ist der dritte Stab. Die Seite nimmt das nähere der beiden Ziele B und C.",
+        "anywhere_numbers": "Liegt die kleinste Scheibe auf C, die zweite und die grösste auf B, die dritte und die vierte auf A, sind es noch 13 Züge bis zum Turm auf B und 18 bis C.",
+        "time": "Bei einem Zug pro Sekunde dauert der kürzeste Weg 2ⁿ − 1 Sekunden; ein Jahr hat 365.25 Tage, das Universum ist 13.787 Milliarden Jahre alt.",
+        "time_numbers": "Acht Scheiben brauchen 4.25 Minuten, «mehr als vier», wie Lucas schrieb. 64 Scheiben brauchen 584.5 Milliarden Jahre, 42.4-mal so lang, wie es das Universum gibt. Schon mit 59 Scheiben dauerte es länger."
+      },
+      "computed": {
+        "system": "Hier wird nichts integriert und nichts gewürfelt: Die Seite merkt sich für jede Scheibe ihren Stab und zählt ganze Züge. Ein Zug ist erlaubt, wenn die gehobene Scheibe auf einen leeren Stab oder auf eine grössere kommt.",
+        "step": "Eine Stellung liegt auf dem kürzesten Weg vom Start, wenn die Züge zurück zum Start und die Züge weiter zum Ziel Z zusammen 2ⁿ − 1 ergeben; dann ist der Weg so weit, wie es zurück zum Start ist. Bei fünf Scheiben liegen 32 der 243 Stellungen auf ihm.",
+        "solved": "Abspielen nimmt in jedem Takt den ersten Zug des kürzesten Wegs von der Stellung aus, in der der Turm gerade steht, auch mitten in einem eigenen Versuch. 2⁶⁴ − 1 hat mehr Stellen, als eine Gleitkommazahl hält: Die Seite zählt die Züge mit ganzen Zahlen beliebiger Länge.",
+        "left_out": "Weggelassen sind die Hände: Ein Zug dauert hier eine Sekunde. Auch Varianten mit mehr Stäben oder mit Zügen nur zwischen Nachbarn rechnet die Seite nicht."
+      },
+      "symbols": {
+        "T": "kleinste Zahl der Züge für n Scheiben",
+        "n": "Zahl der Scheiben",
+        "m": "Nummer des Zugs auf dem kürzesten Weg",
+        "k": "Scheibe, 1 die kleinste",
+        "nu": "wie oft sich m halbieren lässt",
+        "Nk": "wie oft Scheibe k zieht",
+        "x": "Stab, den die Scheibe verlässt: 0 = A, 1 = B, 2 = C",
+        "y": "Stab, auf den sie kommt",
+        "bits": "bitweises Und, bitweises Oder",
+        "pk": "Stab der Scheibe k nach m Zügen; minus, wenn n − k gerade ist",
+        "floor": "abgerundet auf eine ganze Zahl",
+        "g": "Gray-Code von m",
+        "xor": "bitweises exklusives Oder",
+        "L": "kleinste Zahl der Züge, die die Scheiben 1 bis k auf den Stab z bringen",
+        "pk_now": "Stab, auf dem Scheibe k liegt",
+        "z": "Ziel der Scheiben 1 bis k",
+        "tn": "Zeit für den kürzesten Weg, ein Zug pro Sekunde",
+        "a": "ein julianisches Jahr",
+        "AU": "Alter des Universums",
+        "p": "Stellung: der Stab jeder Scheibe",
+        "s": "Schritt auf dem kürzesten Weg",
+        "Lp": "kleinste Zahl der Züge von p zum ganzen Turm auf Stab X",
+        "Z": "Ziel: der nähere der Stäbe B und C"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hanoi": {
+          "five": {
+            "title": "Fünf Scheiben: 31 Züge",
+            "setting": "Der Turm der Seite: fünf Scheiben auf Stab A.",
+            "reads": "Mit jeder Scheibe mehr verdoppelt sich die Zahl der Züge, und einer kommt dazu: Zwei Scheiben brauchen 3, drei 7, vier 15, fünf 31. Für n Scheiben sind es mindestens 2ⁿ − 1.",
+            "why": "Prüft die kleinste Zahl der Züge, die die Seite nennt. Von Hand, mit Lucas’ Regel: 1, 2 · 1 + 1 = 3, 7, 15, 31."
+          },
+          "four_discs": {
+            "title": "Vier Scheiben, Zug für Zug: 15 von 15",
+            "setting": "Vier Scheiben auf Stab A.",
+            "reads": "Vier Scheiben brauchen 15 Züge: Scheibe 1 von A nach B, Scheibe 2 von A nach C, Scheibe 1 von B nach C, Scheibe 3 von A nach B und so weiter bis Scheibe 1 von B nach C.",
+            "why": "Prüft den Weg, den das Abspielen zeigt: Jeder der 15 Züge, die die Seite vom Start aus macht, ist der aufgelistete."
+          },
+          "move_216": {
+            "title": "Zug 216 von acht Scheiben: alle acht am Ort",
+            "setting": "Acht Scheiben, 216 Züge des kürzesten Wegs gemacht.",
+            "reads": "216 ist binär 11011000, und Bit für Bit sagt das, wo jede Scheibe liegt: 8 und 7 auf dem Zielstab, 6, 3, 2 und 1 auf dem Startstab, 5 und 4 auf dem mittleren.",
+            "why": "Prüft, wie die Seite eine Stellung allein aus der Nummer des Zugs findet: Alle acht Scheiben liegen, wo das durchgerechnete Beispiel sie hinlegt. Der Zug 216 selbst bewegt Scheibe 4 vom Ziel- auf den mittleren Stab."
+          },
+          "lucas_eight": {
+            "title": "Lucas’ acht Scheiben: mehr als vier Minuten",
+            "setting": "Acht Scheiben, ein Zug pro Sekunde.",
+            "reads": "Bei einem Zug pro Sekunde braucht ein Turm aus acht Scheiben mehr als vier Minuten.",
+            "why": "Prüft die Zeit, die die Seite nennt. Von Hand: 255 Züge, 255 s, 4.25 Minuten."
+          },
+          "brahma": {
+            "title": "64 Scheiben: 585 Milliarden Jahre",
+            "setting": "64 Scheiben, ein Zug pro Sekunde.",
+            "reads": "Bei einem Zug pro Sekunde brauchen die 64 Scheiben mindestens 2⁶⁴ − 1 Sekunden oder 585 Milliarden Jahre, rund 42-mal das Alter des Universums.",
+            "why": "Prüft die Zeit der Legende. Von Hand: 18 446 744 073 709 551 615 s geteilt durch 365.25 · 86 400 s sind 584.5 Milliarden Jahre. Lucas schrieb 1883 «mehr als fünf Milliarden Jahrhunderte»."
+          },
+          "anywhere": {
+            "title": "Aus einer gemischten Stellung: noch 13 Züge",
+            "setting": "Scheibe 1 auf C, die Scheiben 2 und 5 auf B, 3 und 4 auf A.",
+            "reads": "Aus jeder Stellung gibt es genau einen kürzesten Weg, alle Scheiben auf einen der drei Stäbe zu bringen. Bevor die unterste Scheibe eines Turms ziehen kann, müssen alle darüber auf dem Zwischenziel liegen.",
+            "why": "Prüft die Züge, die die Seite «noch mindestens» nennt, gegen eine Suche, die von dieser Stellung aus Zug um Zug alle 243 Stellungen abgeht: 13 Züge bis zum Turm auf B, 18 bis C.",
+            "step": "Keine Quelle gibt die Zahl als Formel. Von der grössten Scheibe nach unten: Liegt sie schon auf dem Ziel, braucht sie nichts. Sonst zieht sie einmal, und die kleineren müssen vorher auf den dritten Stab und nachher auf sie: 2ᵏ⁻¹ Züge für Scheibe k, und ihr Ziel ist dann der dritte Stab."
+          }
+        }
+      },
+      "symbols": {
+        "hanoi_T": "kleinste Zahl der Züge für n Scheiben",
+        "hanoi_n": "Zahl der Scheiben",
+        "hanoi_m": "Nummer des Zugs auf dem kürzesten Weg",
+        "hanoi_k": "Scheibe, die beim Zug m zieht, 1 die kleinste",
+        "hanoi_nu": "wie oft sich m halbieren lässt",
+        "hanoi_t": "Zeit, ein Zug pro Sekunde",
+        "hanoi_a": "ein julianisches Jahr, 365.25 Tage",
+        "hanoi_L": "kleinste Zahl der Züge, die die Scheiben 1 bis k auf den Stab z bringen",
+        "hanoi_pk": "Stab, auf dem Scheibe k liegt: 0 = A, 1 = B, 2 = C",
+        "hanoi_z": "Ziel der Scheiben 1 bis k"
+      }
+    }
+  }
+}

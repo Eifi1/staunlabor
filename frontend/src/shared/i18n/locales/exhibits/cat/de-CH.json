@@ -1,0 +1,187 @@
+{
+  "experiments": {
+    "cat": {
+      "at": {
+        "cat": "Eine Katze wird kopfüber gehalten, den Bauch nach oben, und losgelassen. Sie dreht sich anfangs nicht, und in der Luft hat sie nichts, woran sie sich abstossen könnte. Trotzdem landet sie auf den Füssen, schon aus rund 51 cm Höhe.",
+        "model": "Hier besteht sie aus zwei gleichen Zylindern, der vorderen und der hinteren Hälfte, in der Mitte verbunden: Das Gelenk lässt sich beugen, aber nicht verdrehen. Die Katze beugt sich und lässt die Beugung einmal um ihren Körper wandern, vom Bauch über die Seite zum Rücken und zurück zum Bauch.",
+        "question": "Wählen Sie, wie stark sie sich beugt, wie schlank ihre Hälften sind, wie schnell die Beugung herumwandert und aus welcher Höhe sie fällt, und lassen Sie sie los: Landet sie auf den Füssen? Und was dreht sich da eigentlich, wenn sich insgesamt nichts drehen darf?"
+      },
+      "view_scene": "Die fallende Katze von der Seite und von vorne, mit dem Drehimpuls ihrer beiden Hälften",
+      "view_trick": "Die Drehung einer Runde über der Beugung",
+      "scene": {
+        "side": "von der Seite",
+        "front": "von vorne, längs der Mittellinie",
+        "weightless": "schwerelos",
+        "height": "Höhe in cm",
+        "front_half": "vorne",
+        "back_half": "hinten",
+        "sum": "Drehimpuls zusammen: 0",
+        "turn": "gedreht um {{turn}}°"
+      },
+      "trick": {
+        "axis_b": "Beugung in °",
+        "axis_t": "Drehung einer Runde in °",
+        "cat": "Katze, 2 : 1",
+        "astronaut": "Astronaut, 3 : 1",
+        "sphere": "α = 1",
+        "half": "halbe Drehung",
+        "now": "jetzt {{turn}}°",
+        "caption": "Wie weit eine Runde der Beugung den Körper dreht, über der Beugung: für Hälften doppelt so lang wie dick (die Katze), dreimal so lang (der Astronaut) und mit α = 1, deren Drehung der Raumwinkel ihres Kegels ist. Gestrichelt die halbe Drehung, der Punkt die Einstellung jetzt."
+      },
+      "play": {
+        "title": "Fallen lassen",
+        "hint": "Lassen Sie die Katze los, am besten in Zeitlupe. Die Beugung können Sie auch während der Runde ändern; alles andere stellt die Katze zurück an den Anfang.",
+        "body": "Wer sich dreht",
+        "body_cat": "Katze",
+        "body_astronaut": "Astronaut",
+        "flip": "Beugung für 180°",
+        "bend": "Beugung",
+        "bend_hint": "Wie stark sich die Katze in der Mitte beugt; 0° ist gestreckt. Bei der Katze dreht eine Runde mit 60° um 157.8°, mit 67.3° genau um eine halbe Drehung, mit 90° schon um 237.8°. Die Marke: 60°.",
+        "slender": "Schlankheit der Hälften",
+        "slender_hint": "Wie viel länger als dick jede Hälfte ist. Um ihre eigene Achse dreht sich eine schlanke Hälfte leicht, und eine Runde dreht den Körper weiter: Die Katze (2 : 1) braucht für eine halbe Drehung 67.3° Beugung, der Astronaut (3 : 1) nur 46.0°. Die Marken: 2 und 3.",
+        "round": "Dauer einer Runde",
+        "round_hint": "Wie lange die Beugung braucht, um einmal um den Körper zu wandern. Das ändert nichts daran, wie weit sich die Katze dreht, nur wie lange es dauert und wie tief sie dabei fällt: 0.3 s brauchen 44.1 cm, 0.5 s schon 1.23 m. Die Marke: 0.3 s.",
+        "drop": "Fallhöhe",
+        "drop_hint": "Von der Hand bis zum Boden. Gerathewohl und Stallings liessen ihre Katzen aus etwa 20 Zoll fallen, 50.8 cm: Sie landen nach 0.322 s, und die älteren drehten sich jedes Mal auf die Füsse. Die Marke: 50.8 cm.",
+        "caption": "Links die Katze von der Seite, wie sie fällt, mit der Höhe über dem Boden in Zentimetern; vorne der Kopf, hinten der Schwanz. Rechts von vorne, längs ihrer Mittellinie: Die Beine zeigen, wohin der Bauch schaut, der Bogen, wie weit sie sich seit dem Loslassen gedreht hat, und die beiden Pfeile den Drehimpuls der vorderen und der hinteren Hälfte, gleich gross und entgegengesetzt.",
+        "turn_tile": "Drehung einer Runde",
+        "flip_tile": "Beugung für 180°",
+        "space_tile": "Beugung im Raum herum",
+        "landed_tile": "Gedreht bei der Landung",
+        "round_tile": "Gedreht nach der Runde",
+        "land_tile": "Landet nach",
+        "drop_tile": "Fall während einer Runde",
+        "rounds_tile": "Runden für 180°",
+        "alpha_tile": "α der Hälften",
+        "momentum_tile": "Grösster Drehimpuls einer Hälfte",
+        "status": {
+          "ready": "Kopfüber, den Bauch oben, {{height}} cm über dem Boden und um {{bend}}° gebeugt. Lassen Sie sie los.",
+          "ready_float": "Schwerelos, den Bauch oben und um {{bend}}° gebeugt. Lassen Sie die Beugung herumwandern.",
+          "turning": "Die Beugung wandert um den Körper, {{round}}° von 360°: gedreht um {{turn}}°, und der Drehimpuls bleibt null.",
+          "falling": "Die Runde ist fertig, gedreht um {{turn}}°; noch {{height}} cm bis zum Boden.",
+          "feet": "Gelandet nach {{time}} s, gedreht um {{turn}}°: auf den Füssen.",
+          "short": "Gelandet nach {{time}} s, erst um {{turn}}° gedreht: nicht auf den Füssen. Mehr Beugung oder eine schnellere Runde.",
+          "over": "Gelandet nach {{time}} s, um {{turn}}° gedreht, zu weit: nicht auf den Füssen. Weniger Beugung.",
+          "floated": "Die Runde ist fertig: insgesamt um {{turn}}° gedreht. Starten Sie noch eine Runde, und er dreht sich weiter."
+        }
+      },
+      "model": {
+        "intro": "Die Katze von Kane und Scher (1969), wie Montgomery sie durchrechnet: zwei gleiche Zylinder, verbunden dort, wo sich ihre Achsen treffen. Das Gelenk beugt sich um den Winkel δ, in eine Richtung, die um den Körper wandern kann, aber es verdreht sich nicht. Der Drehimpuls ist null und bleibt es.",
+        "halves": "Jede Hälfte ist ein voller Zylinder mit der halben Masse und der halben Länge. Um ihre eigene Achse dreht sie sich viel leichter als quer dazu; das Verhältnis α hängt nur davon ab, wie viel länger als dick sie ist.",
+        "halves_numbers": "Die Katze der Seite: 4 kg und 46 cm vom Kopf bis zum Schwanzansatz, jede Hälfte 2 kg, 23 cm lang und 11.5 cm dick. Damit ist α = 6/19 = 0.316, wie bei Iwais Zylindern: A = 0.00331 kg·m² und C = 0.0105 kg·m².",
+        "twist": "Kein Verdrehen: Jede Hälfte dreht sich so schnell um ihre eigene Achse wie die andere, von ihrem Ende her gesehen gegenläufig, wie zwei Dosen, die mit den Deckeln aufeinander abrollen.",
+        "connection": "Die Mitten beider Hälften bleiben auf der Mittellinie, nur das Gelenk wandert um sie herum; darum kann sich die Katze nur um diese Linie drehen. Wandert die Beugung um dρ um den Körper, wandert sie im Raum um Γ·dρ zurück, und der Körper dreht sich um den Rest, (1 − Γ)·dρ. Gestreckt ist Γ = 1, und nichts dreht sich; je stärker gebeugt, desto kleiner ist Γ. Eine ganze Runde dreht den Körper um Δ.",
+        "connection_numbers": "Bei 60° ist Γ = 0.562: Während die Beugung einmal um den Körper wandert, wandert sie im Raum um 202.2° in der einen Richtung herum, und die Katze dreht sich um 157.8° in der anderen. Bei 10° sind es 7.2°, bei 30° 56.3°, bei 90° schon 237.8°.",
+        "flip": "Eine halbe Drehung mit einer einzigen Runde verlangt Γ = ½. Montgomery gibt die Beugung dafür geschlossen an; die Seite findet sie durch Halbieren.",
+        "flip_numbers": "Für die Katze ist ψ₀ = 112.7°, der Winkel zwischen den Achsen, also 67.3° Beugung; mit 60° braucht sie 1.14 Runden. Der Astronaut, die Hälften dreimal so lang wie dick (α = 0.154), braucht nur 46.0° und dreht sich bei 60° schon um 228.7°; mit 20° dreht er sich um 55.9° pro Runde und braucht 3.2 Runden.",
+        "spheres": "Sind die Hälften 0.866-mal so lang wie dick, ist α = 1, und eine Runde dreht den Körper genau um den Raumwinkel Ω des Kegels, den jede Hälfte um die Mittellinie beschreibt: eine geometrische Phase. Bei 60° sind das 48.2°, eine halbe Drehung erst bei 120°.",
+        "momentum": "Jede Hälfte schwingt auf einem Kegel um die Mittellinie und dreht sich dabei um ihre eigene Achse. Längs der Mittellinie heben sich diese beiden Teile bei jeder Hälfte auf; was bleibt, zeigt in die Richtung der Beugung, bei der vorderen Hälfte hin, bei der hinteren weg.",
+        "momentum_numbers": "Bei der Katze der Seite in einer Runde von 0.3 s höchstens 0.142 kg·m²/s pro Hälfte, mitten in der Runde; zusammen jederzeit null.",
+        "fall": "Aus der Ruhe fällt die Katze die Höhe H in der Zeit t_H; während einer Runde fällt sie H_T. Die Runde beginnt beim Loslassen; ist sie bei der Landung nicht fertig, landet die Katze halb gedreht.",
+        "fall_numbers": "Aus 50.8 cm landet sie nach 0.322 s. Eine Runde von 0.3 s braucht 44.1 cm und ist rechtzeitig fertig: um 157.8° gedreht, 22.2° vor der halben Drehung, auf den Füssen (die Seite lässt 30° gelten). Eine Runde von 0.5 s steht bei der Landung erst bei 121.3°; ganz bräuchte sie 1.23 m. Aus 1 m bleiben 0.452 s."
+      },
+      "symbols": {
+        "A": "Trägheitsmoment einer Hälfte um ihre eigene Achse",
+        "C": "Trägheitsmoment einer Hälfte quer dazu, durch ihre Mitte",
+        "m": "Masse einer Hälfte",
+        "r": "Radius einer Hälfte",
+        "h": "Länge einer Hälfte",
+        "alpha": "Verhältnis der beiden Trägheitsmomente",
+        "lambda": "wie viel länger als dick eine Hälfte ist",
+        "omega3": "Drehgeschwindigkeit der vorderen und der hinteren Hälfte um ihre eigene Achse, je vom Gelenk weg gezählt",
+        "delta": "Beugung in der Mitte, 0° gestreckt",
+        "rho": "wie weit die Beugung um den Körper gewandert ist",
+        "beta": "wo die Beugung im Raum steht, rund um die Mittellinie",
+        "chi": "wie weit sich der Körper gedreht hat",
+        "Gamma": "Anteil, um den die Beugung im Raum zurückwandert (nach Montgomery)",
+        "Delta": "Drehung des Körpers nach einer ganzen Runde",
+        "delta180": "Beugung, bei der eine Runde genau eine halbe Drehung gibt",
+        "Omega": "Raumwinkel des Kegels, den eine Hälfte beschreibt",
+        "L": "Drehimpuls der vorderen und der hinteren Hälfte, je um ihre Mitte",
+        "rhodot": "wie schnell die Beugung um den Körper wandert",
+        "n": "Richtung der Beugung, quer zur Mittellinie",
+        "tH": "Zeit bis zur Landung",
+        "H": "Fallhöhe",
+        "g": "Fallbeschleunigung, 9.80665 m/s²",
+        "HT": "wie tief die Katze während einer Runde fällt",
+        "T": "Dauer einer Runde",
+        "u": "wie viel der Runde vorbei ist, 0 bis 1"
+      },
+      "computed": {
+        "system": "Das ganze Modell ist eine Gleichung erster Ordnung für die Drehung χ, angetrieben von der Form: Wie stark die Katze gebeugt ist, δ, und wie weit die Beugung um den Körper gewandert ist, ρ, gibt die Seite vor; die Drehung folgt daraus.",
+        "equation": "Die Seite lässt die Beugung in T Sekunden einmal herumwandern, aus der Ruhe in die Ruhe. Wie schnell, ändert nichts daran, wie weit sich die Katze dreht: Die Zeit kürzt sich heraus.",
+        "solved": "Gelöst wird sie mit dem Runge-Kutta-Verfahren in Schritten von 1 ms; wo die Runde endet, wird der Schritt geteilt. Ändern Sie die Beugung mitten in der Runde, rechnet jeder Schritt mit der Beugung seines Augenblicks, und die Drehung folgt dem Weg, den die Form genommen hat. Dieselben Schritte rechnet der Browser.",
+        "left_out": "Weggelassen: die Beine, der Kopf und der Schwanz. Echte Katzen ziehen die Vorderbeine an und strecken die Hinterbeine, drehen erst die vordere Hälfte, dann die hintere, und verdrehen dabei ihre Wirbelsäule (Marey 1894; Essén und Nordmark rechnen dieses «Beine an, Beine weg» durch). Hier sind die Hälften gleich, starr und lassen sich nicht verdrehen. Weggelassen auch die Luft und wie die Muskeln die Beugung herumführen."
+      },
+      "sweet": {
+        "trick": "Was sich dreht, wenn sich nichts drehen darf: Jede Hälfte schwingt auf einem Kegel um die Mittellinie, wie ein Hula-Hoop-Reifen um die Hüfte, und das allein gäbe einen Drehimpuls um diese Linie. Damit er null bleibt, dreht sich jede Hälfte zugleich um ihre eigene Achse in die Gegenrichtung, und um diese Achse dreht sich eine schlanke Hälfte leicht und darum weit. Die Beine drehen mit. Nach einer Runde hat die Katze wieder dieselbe Form, aber sie liegt anders.",
+        "numbers": "Je schlanker die Hälften, desto weniger Beugung braucht die halbe Drehung: die Katze 67.3°, der Astronaut 46.0°, Hälften mit α = 1 erst 120°."
+      }
+    },
+    "checks": {
+      "cases": {
+        "cat": {
+          "alpha": {
+            "title": "Iwais Zylinder: α = 6/19",
+            "setting": "Die Hälften der Katze der Seite, doppelt so lang wie dick, wie Iwais Zylinder mit Radius 1 und Länge 4.",
+            "reads": "Iwai: zwei gleiche achsensymmetrische Zylinder mit I₃ = α·I₁, und er wählt I₁ = 19/12 und α = 6/19. Wikipedia: Ein voller Zylinder hat I_z = ½·m·r² und I_x = (1/12)·m·(3r² + h²).",
+            "why": "Prüft das α, mit dem die Seite rechnet, gegen die beiden Trägheitsmomente von Hand: ½ durch 19/12 = 1.5833 ergibt 0.3158."
+          },
+          "flip": {
+            "title": "Eine Runde, eine halbe Drehung: 67.29°",
+            "setting": "Die Katze der Seite, so stark gebeugt, dass eine Runde sie genau um 180° dreht.",
+            "reads": "Montgomery: Auf den Meridianen ψ = konstant dreht sich die Katze um χ = 2π·α·s/(c² + α·s²); für χ = π ist ψ₀ = 2·sin⁻¹((α ± √(1 − α + α²))/(α − 1)).",
+            "why": "Prüft die Beugung, die die Seite durch Halbieren findet, gegen Montgomerys geschlossene Formel: ψ₀ = 112.71°, also 67.29° Beugung."
+          },
+          "round": {
+            "title": "Die Beugung im Raum herum: 202.23°",
+            "setting": "Die Katze der Seite, um 60° gebeugt, eine Runde in 0.3 s.",
+            "reads": "Montgomery: Während die Beugung einmal um den Körper wandert, ist die Drehung χ = 2π·α·s/(c² + α·s²), mit s = sin(ψ/2), c = cos(ψ/2) und ψ dem Winkel zwischen den Achsen.",
+            "why": "Prüft, wie weit die Beugung im Lauf der Seite im Raum herumgewandert ist, Runge-Kutta in Schritten von 1 ms, gegen Montgomerys Meridian von Hand: 202.23°; die Katze selbst dreht sich um die fehlenden 157.77° in die Gegenrichtung."
+          },
+          "spheres": {
+            "title": "α = 1: der Raumwinkel, 48.23°",
+            "setting": "Hälften 0.866-mal so lang wie dick, also α = 1, um 60° gebeugt.",
+            "reads": "Montgomery: Für α = 1 ist Γ = sin(ψ/2)·dθ, die Verbindung von Levi-Civita auf der Kugel.",
+            "why": "Prüft die Drehung, die der Lauf der Seite nach einer Runde zeigt, gegen 360°·(1 − cos 30°) = 48.23°, den Raumwinkel des Kegels mit dem halben Öffnungswinkel 30°.",
+            "step": "Montgomery zählt die Drehung in der Gegenrichtung, als 2π·sin(ψ/2) = 311.77°; das ist dieselbe Lage, eine ganze Drehung weniger. Mit sin(ψ/2) = cos(δ/2) bleibt 2π·(1 − cos(δ/2)), der Raumwinkel eines Kegels mit dem halben Öffnungswinkel δ/2."
+          },
+          "zero": {
+            "title": "Beide Hälften zusammen: kein Drehimpuls",
+            "setting": "Die Katze der Seite in ihrer Runde, zu fünf Zeitpunkten.",
+            "reads": "Montgomery: Der Gesamtdrehimpuls ist konstant, wenn der Körper frei fällt und die Luft nicht zählt, und wird null angenommen. Guyou (1894): Die Summe der Flächen bleibt ständig null, obwohl die algebraische Summe der Drehungen positiv ist.",
+            "why": "Prüft die Bewegung, die die Seite zeichnet: aus ihr berechnet, Hälfte für Hälfte mit den Trägheitsmomenten des Zylinders und den Winkelgeschwindigkeiten aus Differenzen von 1 µs, ist der Drehimpuls beider Hälften zusammen null, bis auf weniger als ein Zehnmillionstel dessen einer Hälfte."
+          },
+          "drop": {
+            "title": "Aus 20 Zoll: 0.3219 s",
+            "setting": "Die Katze der Seite, aus 20 Zoll (50.8 cm) fallen gelassen.",
+            "reads": "Gerathewohl und Stallings liessen ihre Katzen kopfüber aus etwa 20 Zoll fallen; die älteren drehten sich ausnahmslos sofort auf die Füsse. Wikipedia: Die Fallzeit über die Strecke d ist √(2d/g).",
+            "why": "Prüft die Fallzeit, die die Seite zeigt, gegen √(2d/g) von Hand: 0.3219 s; die Runde der Seite von 0.3 s ist 22 ms vorher fertig."
+          }
+        }
+      },
+      "symbols": {
+        "cat_alpha": "Verhältnis der Trägheitsmomente einer Hälfte, um die eigene Achse zu quer dazu",
+        "cat_Iz": "Trägheitsmoment um die Achse des Zylinders",
+        "cat_Ix": "Trägheitsmoment quer zur Achse, durch die Mitte",
+        "cat_m": "Masse des Zylinders",
+        "cat_r": "Radius des Zylinders",
+        "cat_h": "Länge des Zylinders",
+        "cat_delta": "Beugung in der Mitte, 0° gestreckt",
+        "cat_psi0": "Winkel zwischen den Achsen für eine halbe Drehung",
+        "cat_chi": "Drehung nach einer Runde, nach Montgomery gezählt",
+        "cat_psi": "Winkel zwischen den beiden Achsen, je vom Gelenk weg",
+        "cat_turn": "Drehung der Katze nach einer Runde",
+        "cat_L": "Drehimpuls beider Hälften um den Schwerpunkt",
+        "cat_R": "Lage der Hälfte i, als Drehmatrix",
+        "cat_I": "Trägheitsmomente der Hälfte i in ihren eigenen Achsen",
+        "cat_omega": "Winkelgeschwindigkeit der Hälfte i",
+        "cat_mi": "Masse der Hälfte i",
+        "cat_ri": "Ort der Mitte der Hälfte i",
+        "cat_vi": "Geschwindigkeit der Mitte der Hälfte i",
+        "cat_t": "Fallzeit",
+        "cat_d": "Fallhöhe"
+      }
+    }
+  }
+}

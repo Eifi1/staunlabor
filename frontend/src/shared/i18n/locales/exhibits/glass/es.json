@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "glass": {
+      "at": {
+        "table": "Sobre una mesa hay copas de vino, unas vacías, otras con agua a distintas alturas. Mójese un dedo y páselo despacio y de forma regular en círculo por el borde: la copa empieza a cantar.",
+        "rub": "¿Cuál canta más agudo, la vacía o la llena? Mire el agua mientras tanto: en cuatro sitios se riza, en cuatro sitios entre ellos se queda quieta, y el patrón gira con su dedo."
+      },
+      "view_side": "La copa de vino de lado, con el agua dentro; la superficie del agua se puede arrastrar",
+      "view_top": "El borde de la copa visto desde arriba en su vibración con cuatro nodos, y las ondas en el agua",
+      "play": {
+        "title": "Frotar la copa",
+        "hint": "Frote el borde y eche agua: arrastre la superficie del agua en el dibujo o con el control. ¿Cómo suena la copa vacía, cómo la llena?",
+        "fill": "Nivel del agua",
+        "fill_hint": "A qué altura está el agua en el cáliz, en proporción a su altura. También puede arrastrar la superficie del agua en el dibujo.",
+        "rub": "Frotar el borde",
+        "rub_hint": "Un dedo mojado da vueltas sobre el borde, y la copa canta.",
+        "sound_hint": "Toca el tono de la copa como una sinusoide pura mientras frota.",
+        "volume": "Volumen",
+        "caption": "A la izquierda, la copa de lado, a escala, con el agua dentro. A la derecha, el borde visto desde arriba, no a escala: discontinuo en reposo, en color en su vibración, muy ampliada y ralentizada; las rayas son los cuatro nodos, el punto es el dedo. En el agua, las ondas donde oscila el borde.",
+        "tone": "Tono ahora",
+        "empty": "Tono vacía",
+        "level": "Nivel del agua",
+        "verdict": "La copa llena canta más grave: {{full}} Hz en lugar de {{empty}} Hz, {{cents}} cents más grave que vacía. Una octava son 1200 cents.",
+        "cents": "Más grave que vacía",
+        "half": "Medio llena",
+        "full": "Llena"
+      },
+      "chart": {
+        "tone": "Tono",
+        "fill": "Nivel del agua",
+        "here": "Usted está aquí",
+        "caption": "El tono de la copa según el nivel del agua: al principio apenas baja, luego cada vez más deprisa. La línea marca su nivel del agua."
+      },
+      "change": {
+        "title": "Cambiar la copa",
+        "hint": "Otra copa, otro líquido.",
+        "radius": "Radio del borde",
+        "radius_hint": "Una copa más ancha canta más grave, aproximadamente como 1/R². La pared mide como mucho un octavo del radio, y el cáliz es al menos tan alto como el radio.",
+        "wall": "Grosor de la pared",
+        "wall_hint": "Una pared más gruesa canta más agudo, en proporción a su grosor, y con agua su tono baja menos.",
+        "height": "Altura del cáliz",
+        "height_hint": "Desde el fondo hasta el borde. Un cáliz bajo es más rígido abajo y canta más agudo.",
+        "liquid": "Densidad del líquido",
+        "liquid_hint": "El agua tiene 1000 kg/m³, el isopropanol 790 kg/m³. Cuanto más denso el líquido, más grave canta la copa llena.",
+        "ring": "Anillo libre",
+        "empty": "Vacía",
+        "full": "Llena",
+        "full_cents": "Llena, más grave que vacía"
+      },
+      "model": {
+        "intro": "El dedo no se desliza de forma regular: se adhiere, resbala, vuelve a adherirse, y cada vez da al borde un pequeño empujón. El borde responde con su vibración de flexión más grave: vista desde arriba, la circunferencia se vuelve una elipse, primero en un sentido y luego atravesada. Cuatro sitios oscilan hacia dentro y hacia fuera, cuatro entre ellos se quedan quietos, los nodos; uno está junto al dedo, y el patrón gira con él alrededor de la copa.",
+        "ring": "Un anillo delgado de radio R y grosor de pared a, en su n-ésima vibración de flexión. Con n = 2, con cuatro nodos, el factor es 6/√5 = 2,683. Un anillo como el borde de la copa de la página – 3,5 cm de radio, pared de 1,2 mm, vidrio sodocálcico de 72 GPa y 2520 kg/m³ – oscila 645,5 veces por segundo.",
+        "shell": "Pero una copa no es un anillo libre: es una cáscara, sujeta abajo por el tallo. French tomó el cáliz como un cilindro empotrado en su base, lo que lo hace un poco más rígido.",
+        "empty": "El tono del cáliz vacío, un cilindro de altura H, según French. Para la copa de la página, de 9 cm de alto, la fórmula da 655,3 Hz, un 1,5 % más que el anillo libre. Es una estimación a partir de las medidas de la copa, no una copa medida.",
+        "water": "¿Y con agua? El agua no hace el borde más rígido. Pero tiene que oscilar con él donde la pared la empuja de un lado a otro: el mismo resorte lleva más masa, y el tono baja. La pared oscila más en el borde y casi nada en el fondo.",
+        "loaded": "Así baja el tono con el nivel del agua h (French). Llena hasta el borde, la copa de la página canta a 332,1 Hz en lugar de 655,3 Hz, 1177 cents más grave: 23 cents menos que una octava. Medio llena son 603,0 Hz, solo 144 cents más grave, porque (1/2)⁴ es un dieciseisavo.",
+        "finger": "Lo rápido y lo fuerte que frote el dedo hace la copa más o menos sonora, pero no más aguda ni más grave: la altura es la del borde, el dedo solo lo empuja. La página no calcula nada más sobre el dedo."
+      },
+      "symbols": {
+        "omega": "Frecuencia angular de la n-ésima vibración de flexión",
+        "n": "Número de ondas alrededor del borde",
+        "e": "Módulo de Young del vidrio",
+        "i": "Momento de inercia de la sección de la pared",
+        "a_cross": "Área de la sección de la pared",
+        "rho_g": "Densidad del vidrio",
+        "r": "Radio del borde",
+        "a": "Grosor de la pared en el borde",
+        "f0": "Tono de la copa vacía",
+        "h_bowl": "Altura del cáliz, del fondo al borde",
+        "f": "Tono de la copa llena hasta h",
+        "alpha": "Acoplamiento entre borde y líquido, según French",
+        "rho_l": "Densidad del líquido",
+        "h": "Nivel del agua en el cáliz, desde el fondo",
+        "omega_f": "Frecuencia angular del tono",
+        "u": "Energía de flexión del borde con una oscilación dada",
+        "k": "Energía de movimiento de la pared, dividida por ω²",
+        "w_h": "Energía de movimiento del agua que oscila con ella, dividida por ω²",
+        "w": "Desplazamiento del borde hacia dentro y hacia fuera",
+        "theta": "Ángulo alrededor del borde",
+        "phi": "Ángulo del dedo",
+        "amp": "Desplazamiento máximo",
+        "t": "Tiempo"
+      },
+      "computed": {
+        "system": "La página no necesita un bucle de tiempo: el tono es una fórmula cerrada. Se calcula en su navegador con las mismas fórmulas que el motor de la página. Detrás hay un oscilador como un peso en un resorte.",
+        "oscillator": "En cada oscilación la energía pasa de la flexión al movimiento y vuelta (Jundt y otros, 2006). La energía de flexión U depende solo de la copa; el agua se mueve con ella y aumenta la masa que se mueve. Como con un peso en un resorte, ω² = k/m: más masa, tono más grave. French estima la parte del agua con la cuarta potencia del nivel del agua.",
+        "swing": "La vibración del borde con n = 2: cuatro sitios oscilan al máximo, alternando hacia dentro y hacia fuera; entre ellos hay cuatro nodos, a π/2 uno de otro, uno junto al dedo. Con el dedo, todo el patrón gira alrededor de la copa.",
+        "drawing": "Un borde que oscila cientos de veces por segundo y solo unos micrómetros no se puede mostrar tal cual. Por eso el dibujo visto desde arriba muestra la vibración muy ampliada y ralentizada, como la muestra una lámpara estroboscópica un poco desviada del tono; lo rápido que crece y se apaga está dibujado, no calculado. Las ondas en el agua se dibujan tanto más fuertes cuanto más alta está el agua, donde la pared oscila más. El dibujo de lado está a escala.",
+        "left_out": "Se deja fuera: la forma real del cáliz y su pared, más gruesa abajo (French calcula con un cilindro de un solo grosor); Jundt y otros hallaron que una potencia mayor que 4 se ajustaba mejor a su copa, y depende de la forma; la acción del líquido sobre la forma de la vibración, que cuenta con líquidos muy densos; el tallo; el dedo, salvo que empuja el borde; una copa no del todo redonda, que por eso tiene dos tonos muy próximos; el aire."
+      },
+      "sweet": {
+        "trick": "El truco: casi solo cuenta el agua cerca del borde. La pared oscila mucho arriba y apenas abajo, y el agua del fondo apenas tiene que oscilar. Por eso la parte del agua crece con la cuarta potencia del nivel del agua.",
+        "numbers": "Medio llena, la copa tiene solo un dieciseisavo del término añadido, un 6,25 %, y canta solo 144 cents más grave, casi un semitono y medio; con un cuarto, 10 cents, apenas audibles. La copa de la página canta una cuarta más grave solo al 72 %: el último cuarto hace casi todo.",
+        "sources": "Las fórmulas son las de A. P. French (1983), tal como las dan Terwagne y Bush (2011). Jundt y otros (2006) midieron una copa con tres líquidos: cuanto más denso el líquido, más grave el tono, en la proporción de sus densidades. Las copas de un arpa de cristal se afinan con agua una cuarta o más hacia abajo."
+      },
+      "trick": {
+        "share": "Parte del término añadido de la copa llena",
+        "fill": "Nivel del agua, en proporción a la altura del cáliz",
+        "caption": "Cuánto del término añadido de la copa llena aporta ya el agua, según el nivel: (h/H)⁴. Discontinuo: medio llena, un dieciseisavo."
+      }
+    },
+    "checks": {
+      "cases": {
+        "glass": {
+          "ring": {
+            "title": "El anillo libre",
+            "setting": "La copa de la página, vacía: borde de 3,5 cm de radio, pared de 1,2 mm, vidrio sodocálcico.",
+            "reads": "La fórmula de las vibraciones de flexión de un cilindro delgado con n ondas alrededor del borde y m círculos nodales. Sin círculo nodal, m = 0, es la fórmula del anillo delgado; con n = 2 contiene el factor 3/√(5/4) = 6/√5.",
+            "why": "Comprueba la vibración de flexión más grave del borde, con la que calcula la página: 645,52 Hz, exactamente como la fórmula de la fuente. El factor 6/√5 corresponde a los cuatro nodos."
+          },
+          "empty": {
+            "title": "La copa vacía",
+            "setting": "La copa de la página, vacía: 3,5 cm de radio, pared de 1,2 mm, un cáliz de 9 cm de alto.",
+            "reads": "French toma el cáliz como un cilindro, empotrado abajo, que oscila más en el borde; de la energía de movimiento y de flexión se sigue su tono.",
+            "why": "Comprueba el tono de la copa vacía, del que parte todo: 655,28 Hz, un 1,5 % por encima del anillo libre. Las copas medidas cantan parecido: en el trabajo de Arane y otros, las copas vacías cantaban a 700 Hz."
+          },
+          "full": {
+            "title": "Llena hasta el borde",
+            "setting": "La copa de la página con agua hasta el borde.",
+            "reads": "La fórmula de French para el cáliz lleno: el agua cerca del borde tiene que oscilar con él, con la cuarta potencia del nivel del agua; α ≈ 1,25.",
+            "why": "Comprueba el paso más grande hacia abajo: 332,09 Hz en lugar de 655,28 Hz, casi una octava más grave."
+          },
+          "half": {
+            "title": "Medio llena",
+            "setting": "La copa de la página, medio llena de agua.",
+            "reads": "La misma fórmula con H = H₀/2: (1/2)⁴ = 1/16 del término añadido que tiene la copa llena.",
+            "why": "Comprueba la cuarta potencia: medio llena, la copa canta a 603,02 Hz, solo 144 cents más grave que vacía, con un dieciseisavo del término añadido completo."
+          },
+          "nodes": {
+            "title": "Cuatro nodos",
+            "setting": "La copa de la página, medio llena, el dedo en el borde.",
+            "reads": "El modo fundamental (2,0) del recipiente tiene 4 nodos y 4 vientres: dos ondas enteras alrededor del borde. El patrón gira con el dedo.",
+            "why": "Comprueba el dibujo visto desde arriba: la página lee la oscilación del borde en 3600 puntos alrededor y encuentra cuatro cambios de signo, cuatro nodos. Donde el borde oscila, el agua se riza."
+          },
+          "liquids": {
+            "title": "Isopropanol en lugar de agua",
+            "setting": "La copa de la página, llena de isopropanol, 790 kg/m³.",
+            "reads": "Jundt y otros midieron una copa con tres líquidos y hallaron el acoplamiento α para diclorometano, agua e isopropanol en la proporción 1 : 0,80 : 0,59, cerca de sus densidades, 1 : 0,75 : 0,60.",
+            "why": "Comprueba frente a una medición que el líquido cuenta con su densidad: medidos, isopropanol y agua están en la proporción 0,7375; en el modelo, como sus densidades, 0,79: un 7,1 % de diferencia. Es una medición, no una fórmula: por eso el caso admite un 10 %."
+          }
+        }
+      },
+      "symbols": {
+        "glass_fnm": "Tono con n ondas alrededor del borde y m círculos nodales",
+        "glass_n": "Número de ondas alrededor del borde",
+        "glass_m": "Número de círculos nodales",
+        "glass_Y": "Módulo de Young del vidrio",
+        "glass_rho_s": "Densidad del vidrio",
+        "glass_a": "Grosor de la pared en el borde",
+        "glass_R": "Radio del borde",
+        "glass_H0": "Altura del cáliz",
+        "glass_f0": "Tono de la copa vacía",
+        "glass_fH": "Tono de la copa con el agua a la altura H",
+        "glass_alpha": "Acoplamiento entre borde y líquido",
+        "glass_rho_l": "Densidad del líquido",
+        "glass_H": "Nivel del agua en el cáliz",
+        "glass_nodes": "Número de nodos",
+        "glass_antinodes": "Número de vientres",
+        "glass_alpha_fit": "Acoplamiento medido para isopropanol y para agua",
+        "glass_f0_fH": "Tono vacía y llena",
+        "glass_rho_liquids": "Densidad del isopropanol y del agua"
+      }
+    }
+  }
+}

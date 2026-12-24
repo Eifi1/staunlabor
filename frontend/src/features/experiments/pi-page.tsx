@@ -18,6 +18,7 @@ import type { PiDateAnswer, PiDateRequest, PiFind } from "@/shared/types";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/pi";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeldAnswer, useHeld, type Held } from "./held";
 import { PiComputed, PiModel, PiTrick } from "./pi-sections";
@@ -118,6 +119,7 @@ export function PiPage() {
   return (
     <ExhibitFrame
       exhibit="pi"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.pi.at.station")}</p>

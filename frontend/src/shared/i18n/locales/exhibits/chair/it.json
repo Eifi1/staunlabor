@@ -1,0 +1,108 @@
+{
+  "experiments": {
+    "chair": {
+      "kinds": {
+        "chair": "La sedia",
+        "skewed": "La sedia deformata",
+        "scattered": "Le aste"
+      },
+      "at": {
+        "boxes": "Su un tavolo c'è una lunga scatola, con tre spioncini uno accanto all'altro sul davanti. Da ognuno si vede una sedia.",
+        "round": "Poi guardi dentro la scatola di lato: dietro il primo foro c'è una sedia; dietro il secondo, una sedia deformata — gambe di lunghezze diverse, una seduta che non è quadrata; dietro il terzo, aste sospese nell'aria che non si toccano da nessuna parte."
+      },
+      "model": {
+        "directions": "Un occhio a un foro vede direzioni, non distanze. Ogni punto P può scorrere lungo la sua linea di vista dall'occhio E, più vicino o più lontano, senza che l'immagine cambi:",
+        "skewed": "La sedia deformata sposta ogni punto di un fattore che varia con continuità sulla sedia. Questa trasformazione conserva ogni retta che passa per l'occhio, così le aste diritte restano diritte e i giunti restano uniti — è una sedia, solo non quella che pensa:",
+        "scattered": "Le aste scorrono ciascuna di un fattore proprio. Ognuna resta un'asta con la stessa direzione, ma due aste che si univano in un giunto ora si incontrano solo sulla linea di vista, a due profondità diverse.",
+        "cave": "Platone racconta di prigionieri in una caverna che vedono solo ombre sulla parete e le scambiano per le cose stesse. Lo spioncino è quella parete: un'immagine e infiniti oggetti che potrebbero proiettarla. La vista attorno alla scatola è uscire dalla caverna."
+      },
+      "sweet": {
+        "question": "Quanto preciso deve essere il foro? Se l'occhio si sposta di lato di δ, due punti allineati alle distanze d₁ e d₂ si separano di circa",
+        "tolerance": "In queste scatole un giunto delle aste si apre fino a un minuto d'arco — ciò che distingue un occhio acuto — dopo soli {{tolerance}} mm. Un secondo occhio, a {{baseline}} mm di lato, vede gli spazi larghi {{binocular}}°: per questo un foro e un occhio.",
+        "brain": "Che le aste sembrino ancora una sedia attraverso un foro più grande è opera del cervello: la pupilla sfuma un poco ogni punto, e uno spazio sfumato alla profondità sbagliata viene letto come una sedia, perché le sedie esistono. La sedia deformata non si scompone mai — muovendo l'occhio se ne piega solo la forma."
+      },
+      "figures": {
+        "tolerance": "L'occhio può spostarsi",
+        "binocular": "Spazio, secondo occhio",
+        "acuity": "L'occhio distingue",
+        "joints": "Giunti"
+      },
+      "equations": {
+        "slide": "Dove può andare un punto senza che l'immagine cambi: ovunque sulla retta che va dall'occhio attraverso di esso, più vicino o più lontano.",
+        "skew": "Una sola regola per tutta la sedia: ogni punto scorre di un fattore che dipende da dove si trova, così le aste diritte restano diritte.",
+        "gap": "Quanto appaiono distanti due punti che erano allineati, una volta che l'occhio si è mosso: più differiscono le loro distanze, più in fretta si separano."
+      },
+      "symbols": {
+        "p": "un punto della sedia",
+        "p_moved": "dove viene spostato quel punto",
+        "eye": "l'occhio, al foro",
+        "lambda": "quanto lungo la sua linea di vista: sopra 1 più lontano, sotto 1 più vicino",
+        "w": "una direzione fissa che stabilisce come varia il fattore sulla sedia",
+        "dot": "il prodotto scalare: quanto si trova il punto lungo quella direzione",
+        "gap": "l'angolo tra i due punti, come li vede l'occhio",
+        "delta": "di quanto l'occhio si è spostato di lato",
+        "distances": "le distanze dei due punti dall'occhio"
+      },
+      "auto": "Automatico: un giro",
+      "auto_hint": "La vista resta per due secondi ai fori, poi fa un giro attorno alla camera e torna indietro. Tocchi un cursore per prendere il controllo.",
+      "views": {
+        "title": "Dentro la camera",
+        "hint": "Ruoti e inclini la vista: tutti e tre si muovono insieme. A 0° e 0° Lei guarda esattamente dal punto dei fori — e i tre diventano una sola sedia.",
+        "view": "{{name}}, vista dal punto di osservazione ruotato",
+        "align": "Guardare attraverso i fori",
+        "aligned": "Attraverso i fori: una sedia, tre volte",
+        "apart": "Da qui: tre cose diverse",
+        "turn": "Ruotare",
+        "tilt": "Inclinare",
+        "eye": "Occhio spostato di lato",
+        "eye_hint": "A 65 mm guarda l'altro occhio."
+      }
+    },
+    "checks": {
+      "cases": {
+        "chair": {
+          "one_picture": {
+            "title": "Attraverso il foro: un'immagine",
+            "setting": "Guardando esattamente attraverso lo spioncino, senza rotazione né inclinazione.",
+            "reads": "Un punto (X, Y, Z) finisce nell'immagine in (f·X/Z, f·Y/Z); tutti i punti di una stessa linea di vista finiscono nello stesso posto.",
+            "why": "Verifica che la sedia deformata e le aste sparse diano, vertice per vertice, l'immagine della sedia: le immagini distano 10⁻¹⁶, cioè per niente."
+          },
+          "straight_rods": {
+            "title": "Deformata, ma diritta",
+            "setting": "La sedia deformata: un punto a ¼, ½ e ¾ di ogni asta.",
+            "reads": "Una trasformazione proiettiva conserva le rette: la sedia deformata ha aste diritte che si incontrano nei vertici.",
+            "why": "Verifica la deformazione della pagina: i punti stanno a 10⁻¹⁶ m dall'asta, cioè sopra di essa."
+          },
+          "parallax": {
+            "title": "Quanto può spostarsi l'occhio",
+            "setting": "Le aste sparse; l'occhio spostato di lato o verso l'alto finché il primo vertice si apre di un minuto d'arco.",
+            "reads": "Due punti su una stessa linea di vista, a d₁ e d₂, si separano di δ·sin φ·|1/d₁ − 1/d₂| quando l'occhio si sposta di δ.",
+            "why": "Verifica gli 0,16 mm che indica la pagina: meno dello spioncino. La pagina li trova per bisezione, qui c'è la formula; i due valori coincidono a meno di 4 · 10⁻⁵.",
+            "step": "La fonte dà quanto velocemente un punto si muove trasversalmente alla linea di vista, V·sin φ/d. Per due punti la differenza, per un piccolo spostamento δ al posto di V·t."
+          },
+          "second_eye": {
+            "title": "Che cosa vede il secondo occhio",
+            "setting": "Le aste sparse, il secondo occhio 65 mm accanto al primo.",
+            "reads": "Per piccoli angoli i vertici si separano di b·sin φ·|1/d₁ − 1/d₂|.",
+            "why": "Verifica i 6,6° della pagina, il motivo dell'unico spioncino. La formula dà l'1,7 % in più, perché 65 mm non sono un piccolo passo per aste a mezzo metro; la pagina calcola l'angolo esattamente.",
+            "step": "La fonte dà la disparità per piccoli angoli; i 65 mm sono la distanza tra gli occhi di un adulto, secondo la seconda (in media circa 63 mm)."
+          }
+        }
+      },
+      "symbols": {
+        "xy": "posizione nell'immagine",
+        "XYZ": "la posizione del punto rispetto all'occhio, Z in avanti",
+        "focal": "la distanza dello schermo dall'occhio",
+        "P": "un punto della sedia",
+        "eye": "l'occhio allo spioncino",
+        "w": "la deformazione",
+        "delta": "lo spostamento dell'occhio",
+        "alpha": "acuità visiva, un minuto d'arco",
+        "phi": "angolo tra lo spostamento e la linea di vista",
+        "d12": "le distanze delle due estremità dall'occhio",
+        "eta": "angolo tra le due estremità",
+        "b": "distanza tra gli occhi"
+      }
+    }
+  }
+}

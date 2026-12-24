@@ -1,0 +1,152 @@
+{
+  "experiments": {
+    "suspension": {
+      "at": {
+        "rope": "A rope hangs between two posts of the same height. At first it carries only itself, like a necklace between two fingers.",
+        "road": "You hang a level road on it, light at first, then heavy. The rope changes its curve. Two broken lines show the two curves it moves between."
+      },
+      "view_scene": "A rope between two posts with a road on it, and in broken lines the chain line and the parabola",
+      "view_gap": "The gap between the rope and the parabola, greatly magnified",
+      "view_chart": "The widest gap between the two curves against the sag",
+      "play": {
+        "title": "Hang the road on",
+        "hint": "Move the first slider from 0 to 100% and watch the ring on the rope. Then hang the rope flatter.",
+        "chain": "Chain",
+        "gate": "Golden Gate",
+        "caption": "To scale, except for the road and the rope's thickness. The ring sits halfway from the middle to the post. All three curves have the same span and the same sag.",
+        "gap_caption": "Here the parabola is pulled straight, and only the vertical gap to it is magnified. In the middle and at the posts it is zero.",
+        "road": "The road's share of the weight",
+        "road_hint": "Per metre, measured in the middle. 0%: a bare rope. 100%: a rope with no weight of its own. Golden Gate: 77%.",
+        "sag": "Sag, share of the span",
+        "sag_hint": "How far the middle hangs below the tops of the posts. The rope is made longer or shorter for it.",
+        "span": "Span",
+        "span_hint": "The distance between the posts. It changes the size, not the shape.",
+        "load": "Weight per metre",
+        "load_hint": "Rope and road together, in the middle. 0.01 kN/m is about one kilogram per metre. It changes the pull, not the shape.",
+        "halfway": "Height at the ring, share of the sag",
+        "gap": "Widest gap to the parabola",
+        "middle": "Pull in the middle",
+        "tower": "Pull at the post",
+        "weight": "Weight hanging between",
+        "times": "Pull at the post over the weight",
+        "length": "Length of the rope",
+        "status": {
+          "tiny": "under 0.1 mm",
+          "chain": "The bare rope hangs in the chain line. At the ring it is {{half}}% of the sag above its lowest point; a parabola would be at {{quarter}}% there.",
+          "parabola": "The rope itself weighs nothing, only the road does: it hangs in the parabola, at the ring at exactly {{half}}% of the sag. A bare rope would hang up to {{chain}} lower.",
+          "between": "Rope and road both weigh: the rope hangs between the two curves, at the ring at {{half}}% of the sag. Its greatest distance from the parabola: {{gap}}; for a bare rope, {{chain}}.",
+          "flat": "Stretched this flat, both curves are almost the same, with a road or without. Greatest distance of a bare rope from the parabola: {{chain}}. But the pull is large."
+        }
+      },
+      "scene": {
+        "sizes": "{{span}} wide, {{sag}} deep",
+        "chain": "Chain line",
+        "parabola": "Parabola",
+        "magnified": "Gap to the parabola, magnified {{times}} times",
+        "under": "Bare rope: {{chain}} · this rope: {{rope}}"
+      },
+      "chart": {
+        "gap": "gap in % of the sag",
+        "sag": "sag in % of the span",
+        "caption": "How far the rope hangs below the parabola at most: broken line the bare rope, broad line the rope above with its road, the dot your setting. The upright line marks the sag of the Golden Gate Bridge."
+      },
+      "model": {
+        "intro": "A rope can only pull along itself. In the middle it pulls horizontally, and this horizontal pull H is the same everywhere in the rope. Further out there is more and more weight to be held up. So the rope gets steeper and steeper towards the ends.",
+        "slope": "The rope's slope at a point is the weight hanging between it and the middle, divided by the horizontal pull.",
+        "chain_intro": "A bare rope carries only itself. Its weight is spread evenly along the rope. Where it hangs steeply, one metre of width holds more rope and so more weight. This gives the chain line, or catenary:",
+        "chain": "The height above the lowest point follows the hyperbolic cosine. The length a says how tightly the rope is stretched: a piece of rope that long weighs as much as the pull in the middle.",
+        "road_intro": "A level road weighs the same on every metre of width, however steep the rope above it is. If only its weight counts, the slope grows evenly, and the result is a parabola:",
+        "parabola": "The height grows with the square of the distance from the middle. So halfway to the post it is a quarter of the sag.",
+        "history": "Galileo wrote in 1638 that a hanging cord is only approximately a parabola, and the better the flatter it hangs. Joachim Jungius proved that it is not one; this was printed in 1669, after his death. Leibniz, Huygens and Johann Bernoulli found the equation in 1691.",
+        "arch": "Turned upside down, the chain line shows a stone arch its right shape:"
+      },
+      "computed": {
+        "both": "Rope and road together: each metre of width carries the road's weight and that of as much rope as lies slanting there. Both together, divided by the horizontal pull, are how fast the slope grows.",
+        "solved": "This line is derived from the balance of forces; the source only says that the curve lies between chain line and parabola. The page works out width, height and rope length as sums from the lowest point outwards and, by halving, seeks the slope at the post for which span and sag are right. There is no step in time: the rope is at rest.",
+        "bridge": "The figures for the Golden Gate Bridge are in a textbook chapter the bridge district publishes: 1280 m span, 144 m sag, 330 kN of road per metre, shared by two cables, and 48.7 kN of cable per metre. The page takes the last figure as the weight of one of the two cables; the 22,200 tonnes the district gives for both with their hangers and accessories come to nearly the same.",
+        "left_out": "Left out: that the rope stretches and that it is stiff, the weight of the hangers, the stiffness of the road, wind, and posts of different heights. On this page the sag stays the same when the road is added. A chain of fixed length would give way: in this model the chain from the start would sink from 1.60 to 1.64 m if only the road counted."
+      },
+      "sweet": {
+        "answer": "It depends on where the weight is. If it is spread evenly along the rope, the rope hangs in the chain line. If it is spread evenly along the road, the rope hangs in the parabola. If both weigh, the curve lies between.",
+        "halfway": "A ruler tells them apart. Measure the height halfway between the middle and the post: the parabola is always at exactly a quarter of the sag there, the chain lower. For the chain from the start it is 19%. When it hangs flat, the difference gets small: if it leaves the post at 45 degrees, it is in this model at most 1.6% of the sag away from the parabola.",
+        "gate": "On the Golden Gate Bridge the road weighs a good three times as much as the cables. So in this model a cable hangs at most 13 cm below the parabola, over a span of 1280 m; for a bare cable it would be 58 cm. The real bridge moves far more: its middle may sink by 3.3 m when it is fully loaded and hot.",
+        "straight": "A rope never gets quite straight, however hard one pulls. Its weight is held up only by the slant at its ends; a straight rope would have none. At a sag of 1% of the span the pull is already 12.5 times the whole weight, and at half that sag it doubles again. For the road alone:",
+        "pull": "The pull in the middle grows with the square of the span and inversely with the sag. That is why the towers of a long suspension bridge are so tall: they leave the rope room to sag.",
+        "capstan": "Here, too, it is about the pull in a rope, but with friction:"
+      },
+      "symbols": {
+        "slope": "the rope's slope",
+        "hanging": "the weight hanging between the middle and the point x",
+        "H": "the horizontal pull, which is also the pull in the middle",
+        "y": "the height above the lowest point",
+        "x": "the horizontal distance from the middle",
+        "cosh": "the hyperbolic cosine: the mean of e^u and e^(−u)",
+        "a": "the length of rope that weighs as much as the pull in the middle",
+        "rope": "the rope's weight per metre of rope",
+        "p": "the road's weight per metre of width",
+        "f": "the sag",
+        "L": "the span",
+        "bend": "how much the slope grows per metre of width"
+      }
+    },
+    "checks": {
+      "cases": {
+        "suspension": {
+          "length": {
+            "title": "A chain with a = 1 m: 2.35 m long",
+            "setting": "Posts 2 m apart, a sag of 0.543 m, no road.",
+            "reads": "The length of the chain between the posts.",
+            "why": "Checks the chain line: the page knows only span and sag and must find the same length as the source's formula."
+          },
+          "hook": {
+            "title": "The pull at a chain's hook: 18.8 N",
+            "setting": "Posts 2 m apart, a sag of 1.38 m, 10 N per metre of chain, no road.",
+            "reads": "The pull of the chain at the post.",
+            "why": "Checks the pull at the steepest place, where it is largest."
+          },
+          "halfway": {
+            "title": "Golden Gate, halfway to the tower: a quarter",
+            "setting": "A span of 1280 m, a sag of 143 m as in the source's table, only the road's weight.",
+            "reads": "The cable's height 320 m from the middle, as a share of the sag: 35.8 of 143 m.",
+            "why": "Checks the quarter by which a parabola is known. The table's heights are rounded to 0.1 m; hence the tolerance."
+          },
+          "gate": {
+            "title": "Golden Gate, pull in the middle: 237 MN",
+            "setting": "A span of 1280 m, a sag of 144 m, 165 kN of road per metre and cable, the cable weightless.",
+            "reads": "The horizontal pull in the middle of one cable.",
+            "why": "Checks the pull on a real bridge. The source reckons with straight pieces of 160 m instead of a smooth cable, so the page is 0.8% below it."
+          },
+          "heavy": {
+            "title": "Golden Gate with the cable's weight: 305 MN",
+            "setting": "As before, plus 48.7 kN of cable per metre: 77% road, 213.7 kN per metre together.",
+            "reads": "The pull in the middle of one cable when the cable weighs too.",
+            "why": "Checks the curve between chain line and parabola, for which there is no simple formula, by a second way.",
+            "step": "The source only says that the curve lies between. The hand calculation goes outwards from the middle in 400 steps. On each step the slope grows by the weight of rope and road, divided by the pull. The pull is narrowed down by halving until the cable arrives exactly 144 m higher after 640 m."
+          },
+          "flat": {
+            "title": "Stretched almost straight: 12.5 times the weight",
+            "setting": "Posts 2 m apart, a sag of 2 cm, only the road's weight.",
+            "reads": "The pull at the post divided by the whole weight.",
+            "why": "Checks why a rope never gets straight: the less it sags, the harder it must pull.",
+            "step": "The source's parabola gives the pull in the middle: the weight times L/(8f), here times 2 m over 16 cm, so 12.5. At the post half the weight is added upright. By Pythagoras both together give 12.51."
+          }
+        }
+      },
+      "symbols": {
+        "suspension_a": "the length of rope that weighs as much as the pull in the middle",
+        "suspension_L": "the span",
+        "suspension_f": "the sag",
+        "suspension_H": "the horizontal pull, which is also the pull in the middle",
+        "suspension_p": "the road's weight per metre of width",
+        "suspension_slope": "the rope's slope",
+        "suspension_bend": "how much the slope grows per metre of width",
+        "suspension_rope": "the rope's weight per metre of rope",
+        "suspension_s": "the length of the rope",
+        "suspension_T": "the pull at the post",
+        "suspension_q_rope": "the weight per metre of rope, 10 N/m",
+        "suspension_y_half": "the height halfway to the tower, above the lowest point",
+        "suspension_W": "the whole weight between the posts"
+      }
+    }
+  }
+}

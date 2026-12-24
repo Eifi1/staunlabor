@@ -21,6 +21,7 @@ import {
   TraceView,
   rates,
 } from "./dance-views";
+import { CHECKS } from "./checks/dance";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeldAnswer, useHeld, type Held } from "./held";
 import { useRunning } from "./play";
@@ -109,6 +110,7 @@ export function DancePage() {
   return (
     <ExhibitFrame
       exhibit="dance"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.dance.at.build")}</p>

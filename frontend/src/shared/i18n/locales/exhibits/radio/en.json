@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "radio": {
+      "at": {
+        "waves": "The air is full of radio waves. Every station sends its own, and all of them reach the aerial at once. In the wire the charges swing with all of them, in a jumble.",
+        "circuit": "The simplest radio is called a crystal set. It has a coil, a capacitor that a knob adjusts, a diode and an earphone. It needs no battery: the wave itself brings the energy for the sound.",
+        "page": "Here five invented stations arrive equally strong. Turn the knob and hear which one remains. Two lie close together: can you part them?"
+      },
+      "view_scene": "Above, the radio: aerial, coil, capacitor with a sliding plate, diode and earphone between two wires. Below, the dial with five stations, a needle and the curve that shows how far the circuit swings.",
+      "view_near": "The dial around the needle: the circuit’s curve with its bandwidth, and the stations nearby.",
+      "view_envelope": "The swing of the strongest station as a band over time. The upper half is dark, the lower pale, and the upper edge is the sound.",
+      "view_trick": "Three curves of a circuit on 972 kHz, for the qualities 30, 100 and 300. The higher the quality, the narrower the curve. Beside it the station on 981 kHz.",
+      "scene": {
+        "aerial": "Aerial",
+        "coil": "Coil",
+        "capacitor": "Capacitor",
+        "diode": "Diode",
+        "earphone": "Earphone"
+      },
+      "play": {
+        "title": "Turn the knob",
+        "hint": "Let the knob run or turn it yourself. Then raise the quality and mind the treble.",
+        "next": "Next station",
+        "caption": "Above the radio, below the dial. Pale lines: how strongly the stations arrive. Bold lines: how far the circuit swings with them.",
+        "sound_hint": "Each station plays a note of its own and a bright one three octaves above. The further the circuit swings, the louder.",
+        "dial": "The circuit’s frequency",
+        "dial_hint": "The knob adjusts the capacitor and with it the circuit’s own beat. The marks are the five stations.",
+        "quality": "Quality Q",
+        "quality_hint": "A high quality means the circuit loses little energy and goes on swinging for long. The range is assumed.",
+        "first_tile": "Strongest station",
+        "beside_tile": "Second strongest",
+        "beside_note": "of the strongest",
+        "treble_tile": "Treble at 4.5 kHz",
+        "treble_note": "of the strongest station",
+        "width_tile": "Bandwidth",
+        "capacitor_tile": "Capacitor",
+        "losses_tile": "Loss resistance",
+        "ring_tile": "Dying away",
+        "swings_tile": "Swings meanwhile",
+        "status": {
+          "none": "On {{dial}} kHz no station stands out. The circuit swings furthest with {{first}} kHz: {{share}} % of the full swing.",
+          "one": "One station stands out: {{first}} kHz with {{share}} % of the full swing. The next, {{second}} kHz, gets to {{other}} %.",
+          "two": "Two stations at once: {{first}} kHz with {{share}} % and {{second}} kHz with {{other}} % of the full swing."
+        }
+      },
+      "near": {
+        "caption": "The dial close up: how far the circuit swings at each frequency. Shaded is the room a station’s sound takes. The dashed line is the bandwidth."
+      },
+      "envelope": {
+        "caption": "The strongest station at the diode, for five thousandths of a second. The swing is so fast that it looks like a solid band. The diode lets the dark half through; its edge is the sound. Dashed: the edge as the station sends it."
+      },
+      "trick": {
+        "caption": "A circuit on 972 kHz with three qualities. Shaded is the room each station’s sound takes: 4.5 kHz to either side."
+      },
+      "model": {
+        "intro": "Coil and capacitor pass a charge to and fro between them. Their sizes set how fast. So the circuit has a beat of its own, like a swing.",
+        "beat": "The circuit’s own frequency. Four times the capacitance makes it half as fast.",
+        "beat_numbers": "The coil here has 200 µH, which is an assumption. In Europe, Africa and Asia the medium wave runs from 531 to 1602 kHz: 120 channels, 9 kHz apart. For that the capacitor has to go from 449 to 49 pF.",
+        "swing": "How far the circuit swings under a wave of frequency f, compared with one just as strong at its own beat. Derived from coil, capacitor and losses side by side.",
+        "swing_numbers": "On 972 kHz and with Q = 100, 2 % are left of the station on 765 kHz, but 48 % of the neighbour on 981 kHz.",
+        "width": "Within this range the circuit swings with at least 71 % of its full swing, which is half the power. Everything that costs energy is in the resistance R. It lies beside the circuit: the larger it is, the smaller the losses. On 972 kHz and with Q = 100 it is 122 kΩ, and the bandwidth 9.7 kHz.",
+        "sound_intro": "The sound is in the strength of the wave: the station makes it stronger and weaker in time with the sound. This is called amplitude modulation, AM for short.",
+        "sidebands": "Worked out, these are three waves: the carrier on the station’s frequency, and a side wave above and one below. The higher the tone, the further out they lie.",
+        "diode": "Without the diode the earphone would stay silent: the two halves of the fast swing cancel on average. The diode lets only one through. The earphone then follows its edge, the so-called envelope.",
+        "kept": "So much is left of a tone of frequency F. With the circuit tuned to the station, it weakens the side waves more than the carrier. That is why the treble goes first. Derived; it is exact for weak modulation.",
+        "history": "Early on it turned out that a single circuit does not part close stations well enough. So researchers used two coupled ones, in the transmitter as in the receiver. Later almost all radios first shifted the chosen station to a fixed frequency, and only there parted it cleanly from its neighbours.",
+        "links": "Related exhibits:"
+      },
+      "computed": {
+        "system": "The current from the aerial pushes the circuit. The voltage on the capacitor obeys the equation of a damped oscillation that is driven.",
+        "equation": "On the left the circuit by itself, on the right the drive. Without a drive the swing dies to 1/e, that is 37 %, in the time τ.",
+        "solved": "The page does without time steps. For each wave it takes the finished solution, once the swing has settled. The envelope is the sum of the carrier and four side waves, two for each of a station’s two tones.",
+        "left_out": "Left out are the aerial with a capacitance of its own, the diode’s threshold and the current it draws. In a real circuit the quality changes along the dial. And here every station is worked out by itself. In a real diode two neighbours mix: a whistle of 9 kHz, the distance between their carriers, comes on top."
+      },
+      "sweet": {
+        "step": "A simple radio like this one does not search. All the waves push the circuit at once, like many hands pushing a swing. Only the pushes at its own beat come right every time and add up. The others come now too early, now too late, and cancel. The knob sets the beat.",
+        "sharp": "A higher quality keeps the neighbour out better. On 972 kHz, 88 % of the station on 981 kHz are left at Q = 30, 48 % at 100 and 18 % at 300. But the station itself loses too: of its highest tones, at 4.5 kHz, 96, 73 and 34 % are left. It sounds dull.",
+        "slow": "Both have the same reason: a circuit of high quality goes on swinging for long, and so it follows only slowly. At Q = 300 it dies to 37 % in 98 millionths of a second. A tone of 4.5 kHz wants to get from the loud moment to the quiet one in 111. And since the neighbour is only twice as far off as the station’s own treble, no more than twice as much is ever left of the treble as of the neighbour in this model."
+      },
+      "symbols": {
+        "f0": "the circuit’s own frequency",
+        "L": "inductance of the coil",
+        "C": "capacitance of the capacitor",
+        "H": "swing of the circuit, against the full swing",
+        "Q": "quality: how little energy the circuit loses",
+        "f": "frequency of the wave",
+        "df": "bandwidth",
+        "R": "resistance that stands for all the losses",
+        "m": "depth of modulation",
+        "F": "frequency of the tone",
+        "t": "time",
+        "aF": "what is left of a tone, 1 means all of it",
+        "Hf": "swing under the carrier and the side waves, as a complex number",
+        "star": "complex conjugate",
+        "u": "voltage on the capacitor",
+        "i": "current from the aerial",
+        "w0": "the circuit’s own angular frequency",
+        "tau": "time in which the swing dies to 1/e"
+      }
+    },
+    "checks": {
+      "cases": {
+        "radio": {
+          "capacitor": {
+            "title": "Lowest station: 449 pF",
+            "setting": "The circuit on 531 kHz, quality 100.",
+            "reads": "For the crystal set Wikipedia gives the frequency from coil and capacitor. In Europe the medium wave begins at 531 kHz.",
+            "why": "Checks how the knob sets the beat. The coil has 200 µH."
+          },
+          "bandwidth": {
+            "title": "Quality 108: exactly one channel",
+            "setting": "The circuit on 972 kHz, quality 108.",
+            "reads": "Wikipedia: the bandwidth is the frequency divided by the quality. 972 over 108 is 9 kHz.",
+            "why": "Checks the width of the curve. The page finds the two edges where half the power is left, and takes the distance between them."
+          },
+          "losses": {
+            "title": "Quality 100: 122 kΩ beside the circuit",
+            "setting": "The circuit on 972 kHz, quality 100.",
+            "reads": "Wikipedia: with the three parts side by side, the quality is the resistance divided by ω₀L.",
+            "why": "Checks the resistance that holds all the losses."
+          },
+          "dying": {
+            "title": "Dying away: 33 millionths of a second",
+            "setting": "The circuit on 972 kHz, quality 100.",
+            "reads": "Wikipedia: the bandwidth, as an angular frequency, is twice the attenuation α at which the swing dies.",
+            "why": "Checks that narrow and slow are the same thing: from a bandwidth of 9.72 kHz follow 32.7 µs."
+          },
+          "neighbour": {
+            "title": "The neighbour 9 kHz off: 48 %",
+            "setting": "The circuit on 972 kHz, quality 100.",
+            "reads": "Wikipedia: the admittances of coil, capacitor and resistance add up, the first two with opposite signs.",
+            "why": "Checks how well the circuit keeps out the neighbour on 981 kHz.",
+            "step": "At 981 kHz the coil has 811.2 µS, the capacitor 826.3 µS. That leaves 15.1 µS. The resistance has 8.19 µS. 8.19 over √(8.19² + 15.1²) is 47.7 %."
+          },
+          "treble": {
+            "title": "Sharp circuit: 34 % of the treble",
+            "setting": "The circuit on 972 kHz, quality 300.",
+            "reads": "Wikipedia: a tone sits in two side waves beside the carrier. A channel of 9 kHz has room for tones up to 4.5 kHz.",
+            "why": "Checks what a sharp circuit takes from its own station.",
+            "step": "The side waves lie at 967.5 and 976.5 kHz. From the three admittances follows: with each the circuit still swings 34 %. One leads by as much as the other lags, so the tone keeps their mean: 33.9 %."
+          }
+        }
+      },
+      "symbols": {
+        "radio_f0": "the circuit’s own frequency",
+        "radio_L": "inductance of the coil",
+        "radio_C": "capacitance of the capacitor",
+        "radio_Q": "quality of the circuit",
+        "radio_df": "bandwidth",
+        "radio_R": "resistance of the losses",
+        "radio_tau": "time of dying to 1/e",
+        "radio_H": "swing, against the full swing",
+        "radio_w": "angular frequency of the wave",
+        "radio_a": "what is left of the tone",
+        "radio_Hpm": "swing under the upper and the lower side wave",
+        "radio_star": "complex conjugate"
+      }
+    }
+  }
+}

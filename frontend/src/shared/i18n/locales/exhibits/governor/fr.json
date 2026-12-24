@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "governor": {
+      "at": {
+        "engine": "Une machine à vapeur entraîne une usine. Ajoutez un métier à tisser, elle ralentit ; retirez-en un, elle s’emballe. Il faudrait quelqu’un en permanence au robinet de vapeur.",
+        "balls": "Deux boules se chargent de ce travail. Suspendues à des bras, elles tournent avec la machine. Plus elle va vite, plus elles s’écartent. Elles soulèvent alors un manchon qui, par un levier, ferme le papillon du tuyau de vapeur.",
+        "you": "Ici, vous donnez à la machine plus ou moins de charge et la regardez se reprendre. Puis vous rendez le régulateur plus zélé, jusqu’à ce qu’il devienne lui-même la source d’agitation."
+      },
+      "view_scene": "À gauche le tuyau de vapeur et son papillon, au milieu l’axe avec les deux boules tournantes et le manchon, à droite le volant",
+      "view_trace": "La vitesse pendant la dernière demi-minute",
+      "view_funnel": "La vitesse à laquelle la machine se stabilise : plus le régulateur est zélé, moins elle dépend de la charge ; ombré, là où la machine pompe",
+      "view_runs": "Deux courbes de vitesse après le même changement de charge : l’une se calme, l’autre continue d’osciller",
+      "scene": {
+        "steam": "Vapeur {{n}} %",
+        "speed": "{{n}} tr/min",
+        "load": "Charge {{n}} %"
+      },
+      "chart": {
+        "target": "tirets : cible",
+        "ago": "il y a {{s}} s",
+        "now": "maintenant",
+        "at_load": "{{n}} % de charge",
+        "hunting": "ombré : pompe",
+        "axis_gain": "le papillon se ferme par cm de … %",
+        "axis_time": "secondes après le changement",
+        "gentle": "calme : 3 % par cm",
+        "eager": "zélé : 12 % par cm",
+        "trace_caption": "La vitesse en tours par minute. En tirets : la vitesse à laquelle vapeur et charge s’équilibreraient.",
+        "funnel_caption": "Où la machine se stabilise, à 10 %, à 90 % et (en couleur) à votre charge. À droite, la vitesse est mieux tenue, mais là se trouve la zone ombrée où, à votre charge, elle ne se calme pas."
+      },
+      "play": {
+        "title": "Tenir la vitesse",
+        "hint": "Donnez plus de charge à la machine et attendez qu’elle tourne calmement. Réglez ensuite le zèle de 3 à 12 % et changez de nouveau la charge.",
+        "more": "Charge +20 %",
+        "less": "Charge −20 %",
+        "governor": "Régulateur",
+        "governor_on": "Commande le papillon",
+        "governor_off": "Décroché",
+        "caption": "Quand les boules montent, le manchon se lève et le papillon du tuyau se ferme. Boules et volant tournent à la même vitesse, en temps réel. Le levier est simplifié.",
+        "load": "Charge",
+        "load_hint": "En pour cent de ce que la machine fournit papillon grand ouvert : c’est le nombre de métiers à tisser qu’elle entraîne.",
+        "gain": "Zèle : papillon par cm",
+        "gain_hint": "De combien se ferme le papillon quand le manchon monte de 1 cm. Les repères, 3 et 12 %, sont le régulateur calme et le zélé de l’image plus bas.",
+        "brake": "Frein sur les bras",
+        "brake_hint": "Du frottement, par exemple un piston dans l’huile. À 2 par seconde, un bras en mouvement libre perdrait en une demi-seconde près des deux tiers de sa vitesse.",
+        "wheel": "Volant : temps de lancement",
+        "wheel_hint": "C’est le temps qu’il faut à la pleine vapeur, sans charge, pour passer de l’arrêt à 50 tours par minute. Un volant plus lourd met plus longtemps.",
+        "now": "Vitesse actuelle",
+        "angle": "Angle des bras",
+        "light": "Cible à 10 % de charge",
+        "heavy": "Cible à 90 % de charge",
+        "edge": "Pompe à partir d’un zèle de",
+        "edge_never": "ici jamais, jusqu’à 20 %",
+        "edge_always": "ici déjà dès 2 %",
+        "fade": "Une perturbation s’éteint en",
+        "fade_never": "elle grandit",
+        "status": {
+          "calm": "À {{load}} % de charge, la machine se stabilise à {{rpm}} tours par minute.",
+          "hunts": "Trop de zèle pour ce frein et ce volant : à {{load}} % de charge, la machine pompe autour de {{rpm}} tours par minute.",
+          "free_even": "Sans régulateur : vapeur et charge sont juste égales, la vitesse reste comme elle est. Changez la charge.",
+          "free_up": "Sans régulateur : {{valve}} % de vapeur pour {{load}} % de charge. La machine s’emballe ; à 100 tours par minute, la page la retient.",
+          "free_down": "Sans régulateur : seulement {{valve}} % de vapeur pour {{load}} % de charge. La machine ralentit jusqu’à l’arrêt."
+        },
+        "fade_note": "jusqu’à un bon tiers"
+      },
+      "model": {
+        "intro": "Le calcul tourne en boucle : la vitesse place les boules, les boules règlent la vapeur, et la vapeur change la vitesse. Ici, les bras mesurent 0,5 m et l’axe tourne aussi vite que la machine. Ces dimensions sont notre choix.",
+        "angle": "Quand les boules tournent régulièrement, à chaque vitesse correspond un seul angle : la traction des bras doit porter le poids et maintenir en même temps les boules sur leur cercle.",
+        "angle_numbers": "À 50 tours par minute, les bras s’écartent de 44°. Le poids des boules n’y change rien. Au-dessous de 42,3 tours par minute, elles pendent simplement.",
+        "valve": "Quand le manchon monte de h, le papillon se ferme de k fois h. À 50 tours par minute, il est à moitié ouvert. Il ne va pas au-delà de tout ouvert ou tout fermé.",
+        "engine": "Plus de vapeur que de charge accélère le volant, moins le ralentit.",
+        "engine_numbers": "Sans régulateur, rien ne la retient : si la charge passe de 50 à 30 % et que le papillon ne bouge pas, avec 4 s de lancement, la machine gagne chaque seconde 2,5 tours par minute. Au bout de 20 s, elle tourne deux fois plus vite. Avec le régulateur du départ, elle se stabilise à 52,5.",
+        "offset_intro": "Plus de charge demande plus de vapeur. Il faut pour cela que le papillon reste plus ouvert et le manchon plus bas, ce que les boules ne font qu’en tournant plus lentement. Il reste donc pour toujours un petit écart.",
+        "offset": "Voilà à quel point la vitesse dépend de la charge. Un régulateur plus zélé, donc un k plus grand, réduit l’écart.",
+        "offset_numbers": "À 3 % par centimètre, la machine tourne avec 80 % de charge à 46,8 au lieu de 50 tours par minute. Entre 10 et 90 % de charge, c’est 55,4 et 45,9. À 12 % par centimètre, ce serait 49,1, et 51,2 et 48,9, si seulement elle se calmait.",
+        "calm": "C’est seulement alors qu’une petite perturbation s’éteint : frein fois volant fois écart doit dépasser un. Sans frottement, cela ne marche jamais, sans écart non plus. Cette condition remonte à Ivan Vychnegradski.",
+        "calm_numbers": "Au départ, le produit vaut 1,86. À 12 % par centimètre, il serait de 0,47, et la machine pompe. À 50 % de charge, la limite est à 5,6 % par centimètre ; deux fois plus de frein ou de volant la repousse à 11,2 %.",
+        "history": "Des poids tournants réglaient déjà des moulins à vent au XVIIe siècle ; James Watt les plaça sur la machine à vapeur à partir de 1788. En 1868, on en estimait le nombre à 75 000 rien qu’en Angleterre. La même année, James Clerk Maxwell décrivit un régulateur que l’on réglait de plus en plus vif, jusqu’à ce qu’il se mette à danser. Il calcula quand cela arrive, pour d’autres modèles que celui d’ici. En 1876, Vychnegradski résolut le cas des boules de Watt.",
+        "today": "Les régulateurs d’aujourd’hui additionnent en plus l’écart au fil du temps et corrigent jusqu’à ce qu’il disparaisse. Dans les centrales électriques, au contraire, on le laisse exprès : c’est ainsi que de nombreux générateurs d’un réseau se partagent la charge."
+      },
+      "symbols": {
+        "phi": "angle des bras avec l’axe",
+        "g": "accélération de la chute libre",
+        "l": "longueur des bras",
+        "omega": "vitesse de rotation de la machine",
+        "u": "ouverture du papillon, de 0 à 1",
+        "k": "zèle : part du papillon par mètre de levée",
+        "h": "levée du manchon au-dessus de sa place à 50 tours par minute",
+        "phin": "angle à 50 tours par minute",
+        "omegan": "vitesse de rotation à 50 tours par minute",
+        "S": "temps de lancement du volant",
+        "L": "charge, en part de la pleine force de la machine",
+        "delta": "écart permanent de vitesse, rapporté à la pleine charge",
+        "c": "frottement sur les bras divisé par la masse des boules",
+        "lambda": "croissance d’une petite perturbation, un nombre complexe",
+        "p": "force avec laquelle les bras reviennent à leur place",
+        "q": "force du retour par la vapeur et le volant"
+      },
+      "computed": {
+        "system": "Trois grandeurs décrivent la machine : l’angle des bras, la rapidité de son changement et la vitesse. Elles obéissent à trois équations du premier ordre.",
+        "motion": "À gauche les bras : la rotation les pousse dehors, le poids les ramène, le frottement freine. À droite le volant, qui met en balance vapeur et charge.",
+        "small": "Ce sont les petites perturbations qui décident si la machine se calme. Pour elles, les équations deviennent linéaires, et leurs valeurs propres λ résolvent une équation du troisième degré.",
+        "cubic": "Toutes les perturbations s’éteignent exactement quand c·p est plus grand que q. Après simplification, il reste la condition sur le frein, le volant et l’écart.",
+        "solved": "La page calcule la machine en marche par la méthode classique de Runge-Kutta, en pas de 0,005 s au plus. Chaque changement donne aux bras une toute petite poussée ; sinon, même un régulateur trop zélé resterait longtemps en équilibre. L’état, les cibles et la limite viennent des formules.",
+        "left_out": "On a laissé de côté les poussées successives du piston, la vapeur qui attend entre le papillon et le cylindre, le poids du manchon et des biellettes, et l’adhérence des articulations. De plus, une vraie machine tire moins fort quand elle va plus vite, ce qui la calme. Ici, des butées maintiennent les bras entre 10° et 75°."
+      },
+      "sweet": {
+        "trick": "La machine mesure sa propre vitesse et se coupe ou s’ouvre elle-même la vapeur. Personne ne dit aux boules combien de métiers tournent : elles ne réagissent qu’à l’écart. Elles n’ont donc rien à savoir d’avance, et c’est aussi pourquoi il en reste toujours un peu.",
+        "late": "Alors pourquoi ne pas simplement les rendre plus zélées ? Parce que les boules sont lentes à réagir et arrivent trop tard. Quand la vitesse est enfin bonne, le papillon est encore trop ouvert. La machine dépasse le but, les boules ferment, de nouveau trop tard. Après le même saut de charge de 50 à 80 %, la machine calme s’apaise à 46,8 tours par minute. La zélée finit par pomper entre 46,7 et 49,8, une fois toutes les 2,0 s, et chaque fois le papillon s’ouvre en grand.",
+        "runs_caption": "Deux fois la même machine, deux fois le même saut de charge de 50 à 80 %, en tours par minute. Le régulateur zélé ne tient mieux la vitesse que sur le papier.",
+        "price": "La précision se paie donc en tranquillité. Pour réduire l’écart de moitié, il faut dans ce modèle deux fois plus de frein sur les bras, ou un volant au temps de lancement deux fois plus long. Le frottement, ennemi habituel des machines, est ce qui rend celle-ci utilisable."
+      }
+    },
+    "checks": {
+      "cases": {
+        "governor": {
+          "angle": {
+            "title": "À 50 tours par minute : 44,3°",
+            "setting": "50 % de charge, le régulateur du départ, un tour en 1,2 s.",
+            "reads": "Une boule qui tourne au bout d’un bras est un pendule conique. La durée d’un tour donne l’angle.",
+            "why": "Vérifie où tournent les boules. À la main : cos φ = 0,7154, donc 44,32°."
+          },
+          "slower": {
+            "title": "Plus de charge, moins de vitesse : 46,8 au lieu de 50",
+            "setting": "80 % de charge, le papillon se ferme de 3 % par centimètre.",
+            "reads": "À l’équilibre, la vapeur égale la charge. Cela fixe l’angle des bras, et l’angle fixe la vitesse.",
+            "why": "Vérifie l’écart permanent. À la main : cos φ = 0,8154, donc 46,83 tours par minute.",
+            "step": "Dans la source, la vapeur croît avec cos φ. Ici aussi, mais plus vite : de 2lk par unité, à partir de la moitié à 50 tours. Vapeur égale à charge donne cos φ, et g/(l·ω²) = cos φ donne la vitesse."
+          },
+          "droop": {
+            "title": "De légère à lourde : 17,2 % plus lente",
+            "setting": "90 % de charge comparés à 10 % ; le papillon se ferme de 3 % par centimètre.",
+            "reads": "La différence des deux vitesses divisée par la plus grande. Dans les centrales, cette mesure s’appelle le statisme.",
+            "why": "Vérifie les deux cibles affichées près des curseurs. À la main : (55,43 − 45,90)/55,43 = 17,2 %."
+          },
+          "edge": {
+            "title": "Le frein qu’il faut : 1,79 par seconde",
+            "setting": "50 % de charge, 5 % par centimètre, 4 s de lancement, le frein exactement à la limite.",
+            "reads": "Frottement fois inertie fois écart, divisé par la masse, doit dépasser un. Avec la vapeur de cette page, il reste cette courte formule.",
+            "why": "Vérifie quand la machine se met à pomper. À la main : 5 · 0,7154/2 = 1,789. Avec un peu plus de frein elle se calme, avec un peu moins non."
+          },
+          "beat": {
+            "title": "À la limite : un va-et-vient en 1,717 s",
+            "setting": "Comme avant : 5 % par centimètre, le frein exactement à la limite.",
+            "reads": "Exactement à la limite, une petite oscillation ne s’éteint ni ne grandit. Sa durée est celle d’un tour divisée par le sinus de l’angle.",
+            "why": "Vérifie la machine en marche : on chronomètre dix oscillations après une petite poussée. À la main : 1,2 s/sin 44,32° = 1,717 s.",
+            "step": "Le polynôme de la source est λ³ + cλ² + pλ + q. À la limite, q = c·p, et il se décompose en (λ + c)(λ² + p). Il reste une oscillation de pulsation √p = ω·sin φ."
+          },
+          "runaway": {
+            "title": "Sans régulateur : déjà 65 au bout de 4 s",
+            "setting": "Régulateur décroché, papillon à 80 %, charge 50 %.",
+            "reads": "Le surplus de vapeur accélère le volant d’autant chaque seconde.",
+            "why": "Vérifie le volant de la machine en marche. À la main : 50 + 0,3 · 50 · 4/4 = 65 tours par minute au bout de 4 s."
+          }
+        }
+      },
+      "symbols": {
+        "governor_phi": "angle des bras avec l’axe",
+        "governor_g": "accélération de la chute libre",
+        "governor_l": "longueur des bras",
+        "governor_omega": "vitesse de rotation de la machine",
+        "governor_k": "zèle : part du papillon par mètre de levée",
+        "governor_c": "frottement sur les bras divisé par la masse des boules",
+        "governor_S": "temps de lancement du volant",
+        "governor_u": "ouverture du papillon, de 0 à 1",
+        "governor_L": "charge, en part de la pleine force de la machine",
+        "governor_t": "durée d’un tour",
+        "governor_d": "chute de vitesse",
+        "governor_n": "vitesse à 10 et à 90 % de charge",
+        "governor_T": "durée d’un va-et-vient",
+        "governor_n0": "vitesse après et avant",
+        "governor_time": "temps écoulé"
+      }
+    }
+  }
+}

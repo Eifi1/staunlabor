@@ -1,0 +1,182 @@
+{
+  "experiments": {
+    "meander": {
+      "at": {
+        "river": "Vue d’en haut, une rivière de plaine trace boucle après boucle. À côté se trouvent souvent des lacs courbes : des bras morts qu’elle a coupés elle-même.",
+        "page": "Ici, vous donnez une petite courbe à une rivière presque droite et laissez passer jusqu’à 300 ans dans un modèle de calcul."
+      },
+      "view_river": "La rivière vue d’en haut, plus pâles les boucles coupées",
+      "view_chart": "De combien la rivière devient plus longue que la vallée au fil des ans",
+      "view_growth": "À quelle vitesse les courbes légères grandissent ou s’effacent selon leur longueur",
+      "scene": {
+        "year": "Année {{year}}",
+        "downstream": "vers l’aval"
+      },
+      "play": {
+        "title": "Laissez la rivière divaguer",
+        "hint": "Laissez passer les années ou sautez 50 ans en avant ; après {{most}} ans, c’est fini. Chaque nouveau réglage repart de l’année 0.",
+        "leap": "+{{years}} ans",
+        "start": "Au début, la rivière a",
+        "start_one": "une courbe",
+        "start_crooked": "un tracé irrégulier",
+        "start_even": "des courbes égales",
+        "size": "Hauteur des premières courbes",
+        "size_hint": "L’écart initial de la rivière à la ligne droite ; avec « un tracé irrégulier », à peu près seulement. Les petites courbes mettent plus de temps, mais dans la rivière de la page même 5 m suffisent.",
+        "bends": "Courbes dans la vallée",
+        "bends_hint": "Sur 12 km de vallée, une courbe à gauche et une à droite comptées ensemble. À 5, elles grandissent presque au plus vite dans la rivière de la page ; avec 100 m de hauteur, dès 10, elles s’y aplatissent d’abord.",
+        "width": "Largeur de la rivière",
+        "width_hint": "Dans ce modèle, une rivière large se déplace plus vite et coupe ses boucles plus tôt. La largeur seule ne change pas la longueur des courbes qui grandissent le plus vite.",
+        "depth": "Profondeur de la rivière",
+        "depth_hint": "En eau plus profonde, le fond freine moins : une courbe se fait sentir plus loin vers l’aval, et, dans le modèle, les courbes s’allongent.",
+        "caption": "Une seconde vaut {{years}} ans. La rivière est dessinée à sa largeur à l’échelle ; plus pâles, les boucles qu’elle a coupées. Le tronçon de vallée calculé, 12 km, se répète à gauche et à droite.",
+        "status": {
+          "straight": "Année {{years}} : la rivière paraît presque droite.",
+          "curved": "Année {{years}} : la rivière ondule et fait {{times}} fois la longueur de la vallée.",
+          "meandering": "Année {{years}} : la rivière fait des méandres et {{times}} fois la longueur de la vallée.",
+          "cut_one": "Elle a déjà coupé une boucle.",
+          "cut_many": "Elle a déjà coupé {{count}} boucles.",
+          "even_grow": "Des courbes de {{length}} m grandissent ici de {{percent}} % par an tant qu’elles sont légères.",
+          "even_fade": "Des courbes de {{length}} m s’effacent ici de {{percent}} % par an tant qu’elles sont légères."
+        },
+        "sinuosity": "Longueur rivière / vallée",
+        "length": "Longueur de la rivière",
+        "belt": "Largeur de la ceinture de méandres",
+        "cut_offs": "Boucles coupées",
+        "fastest": "Longueur des courbes les plus rapides",
+        "widths": "En largeurs de rivière",
+        "growth": "Leur croissance tant qu’elles sont légères",
+        "percent": "% par an",
+        "drift": "Leur marche vers l’aval",
+        "per_year": "m/an",
+        "shortest": "Les courbes plus courtes s’effacent",
+        "memory": "Portée d’une courbe"
+      },
+      "chart": {
+        "caption": "Combien de fois la rivière est aussi longue que la vallée. La courbe monte avec les méandres et tombe à chaque boucle coupée. En tirets : dès 1,5, on parle de rivière à méandres.",
+        "axis_times": "Longueur de la rivière / de la vallée",
+        "axis_years": "années"
+      },
+      "trick": {
+        "caption": "La rivière de la page : la croissance des courbes légères selon la longueur d’une courbe à gauche et d’une à droite réunies. En tirets, la longueur gagnante.",
+        "axis_growth": "Croissance, % par an",
+        "axis_length": "Longueur des courbes, km",
+        "fastest": "Au plus vite ",
+        "grow": "au-dessus : elles grandissent",
+        "fade": "au-dessous : elles s’effacent"
+      },
+      "model": {
+        "water": "Dans une courbe, l’eau coule plus vite à l’extérieur et y ronge la rive. En même temps, elle glisse sur le fond vers l’intérieur, où sable et gravier se déposent. Ainsi toute la rivière avance vers l’extérieur, sa largeur restant à peu près la même.",
+        "rate": "La vitesse à laquelle la rivière se déplace de côté. Plus la courbe est serrée, plus sa courbure est grande. Dans le modèle, la courbe sur place compte pour moins un et la moyenne des courbes en amont pour 2,5, les proches plus que les lointaines. Dans une longue courbe régulière, il reste 1,5 et la rivière avance vers l’extérieur.",
+        "memory": "Voilà jusqu’où une courbe se fait sentir en aval, jusqu’à un bon tiers. Ce n’est que sur cette distance que le fond freine le courant déséquilibré. Dans la rivière de la page, profonde de 6 m, c’est 273 m.",
+        "growth": "Pour des courbes légères et égales, la règle se calcule : elles grandissent chaque année de la même proportion. Si σ est négatif, elles s’effacent.",
+        "fastest": "La longueur des courbes qui grandissent le plus vite, et la limite sous laquelle toutes s’effacent. Dans la rivière de la page, ce sont 2248 m et 1399 m. Dans le modèle, les deux ne dépendent que de la portée d’une courbe, donc de la profondeur et du frottement.",
+        "widths": "2248 m font 11,2 largeurs de cette rivière. Sur de vraies rivières, Leopold et Langbein ont trouvé 10 à 14 largeurs, 11 en moyenne. Sur les vraies rivières, la longueur croît avec la largeur ; dans le modèle, elle ne dépend que de la profondeur et du frottement. Ce bon accord tient donc à la rivière choisie : à largeur égale et 10 m de profondeur, le modèle donnerait 18,7.",
+        "sinuosity": "Combien une rivière serpente : sa longueur divisée par celle de la vallée. Droite, elle a 1 ; dès 1,5, on la dit à méandres.",
+        "oxbow": "Quand le cou d’une boucle devient trop étroit, la rivière le perce, souvent lors d’une crue, et prend le chemin le plus court. Les bouts de l’ancienne boucle s’envasent, et il reste un lac courbe, un bras mort.",
+        "to_teacup": "Le courant de fond vers l’intérieur, en petit :",
+        "to_washboard": "Ici aussi, une petite irrégularité devient d’elle-même un motif :"
+      },
+      "computed": {
+        "points": "La rivière est une chaîne de points, un tous les 50 m environ, à mi-chemin des rives. En chaque point, le cercle passant par lui et ses deux voisins donne la courbure.",
+        "chain": "La moyenne des courbes en amont n’exige pas de somme sur toute la rivière : chaque point la reprend du précédent, un peu affaiblie, et y ajoute sa propre courbure.",
+        "step": "Puis chaque point se déplace en travers de la rivière, 25 fois pour une année. Plus la rivière est longue, plus sa pente est douce et plus tout ralentit ; le programme que suit la page calcule de même.",
+        "neck": "Quand deux endroits de la rivière se rapprochent à moins de deux largeurs, de milieu à milieu, la boucle entre eux est coupée.",
+        "chosen": "Le modèle est d’Alan Howard et Thomas Knutson (1984) ; il est calculé comme dans le programme libre meanderpy de Zoltan Sylvester, avec sa rivière d’exemple : 200 m de large, 6 m de profondeur, coefficient de frottement 0,011, k = 60 m par an. Les années de la page tiennent à ce k ; là où les rives sont plus fermes, tout dure plus longtemps.",
+        "left_out": "Laissés de côté : l’eau elle-même, que la règle remplace ; les crues et les raccourcis qu’elles creusent à travers les larges boucles ; les rives fermes ou tendres ; le bord de la vallée ; l’envasement des bras morts. Avec les réglages de départ, les boucles du modèle s’étalent en 300 ans sur 31 largeurs de rivière ; les vraies ceintures de méandres en ont en général 15 à 18. Howard et Knutson faisaient ralentir de nouveau les courbes très serrées ; des mesures plus récentes dans le bassin de l’Amazone ne l’ont pas trouvé, et la page les suit. Ce qui sort à droite rentre à gauche."
+      },
+      "sweet": {
+        "push": "Une rivière droite est comme un crayon sur sa pointe : possible, mais pas pour longtemps. La moindre courbe dirige l’eau rapide contre sa rive extérieure. La terre y est rongée, la courbe grandit et dévie l’eau encore plus fort. Dans ce modèle, une seule courbe de 100 m, la moitié de la largeur de la rivière, est devenue méandres après 76 ans, et après un peu plus de 100 ans la première boucle est coupée.",
+        "memory": "Pourquoi les boucles ont-elles toutes à peu près la même taille ? Dans le modèle, parce que l’eau n’oublie pas aussitôt une courbe. Si gauche et droite se suivent de trop près, leur effet s’annule, et les petites courbes s’effacent. Les très longues sont si douces qu’elles n’agissent presque pas. Entre les deux, une longueur grandit le plus vite. Sans cet effet qui dure, ce seraient les plus petits plis qui grandiraient le plus vite.",
+        "never": "Essayez 12 courbes égales de 100 m de hauteur : elles s’effacent, et après 50 ans la rivière paraît droite. Pourtant, après 300 ans elle serpente quand même, car d’infimes imprécisions du calcul suffisent. Dans la nature, il suffit d’un obstacle quelconque que le hasard met sur le chemin de la rivière."
+      },
+      "symbols": {
+        "v": "vitesse de déplacement latéral de la rivière, positive vers la droite",
+        "k": "facilité avec laquelle la rive cède",
+        "W": "largeur de la rivière",
+        "C": "courbure, un sur le rayon de la courbe ; positive dans les courbes à gauche, négative à droite",
+        "Cbar": "courbure moyennée vers l’amont",
+        "s": "position le long de la rivière, vers l’aval",
+        "xi": "distance vers l’amont",
+        "ell": "distance où une courbe se fait sentir",
+        "D": "profondeur de la rivière",
+        "Cf": "coefficient de frottement du fond",
+        "sigma": "croissance des courbes légères",
+        "q": "nombre d’onde des courbes",
+        "lambda": "longueur d’une courbe à gauche et d’une à droite réunies",
+        "lmax": "longueur des courbes qui grandissent le plus vite",
+        "l0": "longueur sous laquelle les courbes s’effacent",
+        "S": "sinuosité",
+        "L": "longueur de la rivière",
+        "Lv": "longueur de la vallée",
+        "Cbari": "courbure moyennée au point i",
+        "Ci": "courbure au point i, positive dans les courbes à gauche, négative à droite",
+        "di": "distance au point précédent",
+        "xi_point": "position du point i sur la carte",
+        "ni": "direction en travers de la rivière, vers la droite en regardant vers l’aval",
+        "vi": "vitesse au point i",
+        "dt": "pas de temps, 1/25 d’année"
+      }
+    },
+    "checks": {
+      "cases": {
+        "meander": {
+          "memory": {
+            "title": "Portée d’une courbe : 273 m",
+            "setting": "Une courbe de 100 m, rivière large de 200 m et profonde de 6 m, année 0.",
+            "reads": "La profondeur divisée par le double du coefficient de frottement.",
+            "why": "Vérifie la longueur dont dépendent toutes les autres du modèle. 6 m divisés par 0,022 font 273 m."
+          },
+          "widths": {
+            "title": "Des courbes d’environ onze largeurs",
+            "setting": "Une courbe de 100 m, rivière large de 200 m et profonde de 6 m, année 0.",
+            "reads": "La longueur des courbes qui grandissent le plus vite, divisée par la largeur de la rivière.",
+            "why": "Compare le modèle à de vraies rivières : 10 à 14 largeurs, 11 en moyenne. Il donne 11,2, mais seulement à cette profondeur et avec ce frottement ; ce n’est pas une preuve du modèle."
+          },
+          "sine": {
+            "title": "Une sinusoïde : 1,216 fois plus longue",
+            "setting": "5 courbes égales de 382 m de haut, rivière large de 200 m et profonde de 6 m, année 0.",
+            "reads": "La longueur de la courbe sin x divisée par la distance droite.",
+            "why": "Vérifie comment la page mesure la longueur de la rivière. Ses points sont à 50 m l’un de l’autre, elle est donc trop courte de 0,02 %."
+          },
+          "grows": {
+            "title": "Des courbes de 2400 m grandissent : 10 m en deviennent 29",
+            "setting": "5 courbes égales de 5 m de haut, rivière large de 200 m et profonde de 6 m, après 20 ans.",
+            "reads": "Du point le plus à gauche au plus à droite, avec une croissance de 5,5 % par an depuis le début.",
+            "why": "Compare le calcul pas à pas à la règle résolue. On admet 1 %, car les points sont à 50 m l’un de l’autre.",
+            "step": "Aucune source lue ne donne cette formule. Elle découle de la règle du programme pour une légère sinusoïde : la courbure vaut q² fois la hauteur, et la moyenne vers l’amont en laisse la part 1/(1 + q²ℓ²) en phase avec la courbe."
+          },
+          "fades": {
+            "title": "Des courbes de 1000 m s’effacent : 40 m en deviennent 7",
+            "setting": "12 courbes égales de 20 m de haut, rivière large de 200 m et profonde de 6 m, après 10 ans.",
+            "reads": "Du point le plus à gauche au plus à droite, avec une baisse de 15,9 % par an depuis le début.",
+            "why": "Vérifie que les courbes trop courtes disparaissent. Il n’y a que 20 points pour une courbe à gauche et une à droite, d’où les 3 % admis.",
+            "step": "Aucune source lue ne donne cette formule. Elle découle de la règle du programme pour une légère sinusoïde : la courbure vaut q² fois la hauteur, et la moyenne vers l’amont en laisse la part 1/(1 + q²ℓ²) en phase avec la courbe."
+          },
+          "drift": {
+            "title": "Les courbes avancent : 40 m par an",
+            "setting": "Une courbe de 100 m, rivière large de 200 m et profonde de 6 m, année 0.",
+            "reads": "La vitesse vers l’aval des courbes légères qui grandissent le plus vite.",
+            "why": "Vérifie l’autre effet de ce qui dure : la poussée n’est la plus forte qu’après le sommet, et la courbe glisse ainsi vers l’aval.",
+            "step": "Aucune source lue ne donne cette formule. Elle découle de la même règle : la part de la moyenne en retard d’un quart d’onde sur la courbe la déplace au lieu de l’agrandir. Pour contrôle, la moyenne est calculée ici comme intégrale, non par la formule."
+          }
+        }
+      },
+      "symbols": {
+        "meander_k": "facilité avec laquelle la rive cède",
+        "meander_W": "largeur de la rivière",
+        "meander_ell": "distance où une courbe se fait sentir",
+        "meander_D": "profondeur de la rivière",
+        "meander_Cf": "coefficient de frottement du fond",
+        "meander_sigma": "croissance des courbes légères",
+        "meander_q": "nombre d’onde des courbes",
+        "meander_lmax": "longueur des courbes qui grandissent le plus vite",
+        "meander_S": "sinuosité",
+        "meander_x": "angle dans la sinusoïde",
+        "meander_B": "largeur de la ceinture de méandres",
+        "meander_a": "hauteur des courbes au début",
+        "meander_t": "temps",
+        "meander_c": "vitesse des courbes vers l’aval"
+      }
+    }
+  }
+}

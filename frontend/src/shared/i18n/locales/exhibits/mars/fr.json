@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "mars": {
+      "at": {
+        "sun": "Le Soleil est au milieu. Autour de lui tournent la Terre et, plus loin et plus lentement, Mars. Une sonde part de la Terre : une brève poussée, puis seul le Soleil l’attire.",
+        "miss": "Au début, le jour réglé est celui où la Terre dépasse Mars. Dans ce modèle, elle n’est jamais plus proche : 78 millions de kilomètres. La sonde la manque pourtant. Elle croise son orbite, et Mars n’y passe que 85 jours plus tard.",
+        "you": "Déplacez le jour de départ jusqu’à ce que les deux se rencontrent. Changez ensuite la poussée : avec plus de force, y arrive-t-on aussi d’autres jours ?"
+      },
+      "view_scene": "Le Soleil, les orbites de la Terre et de Mars et le trajet de la sonde",
+      "view_chart": "Distance entre la sonde et Mars à l’arrivée, selon le jour de départ",
+      "view_trick": "Horaire : trois poussées de force différente et un aller-retour",
+      "play": {
+        "title": "Partir pour Mars",
+        "hint": "Réglez le jour de départ et la poussée. « Prochain bus » saute au prochain jour où la sonde rencontre Mars.",
+        "bus": "Prochain bus",
+        "nearest": "Mars au plus près",
+        "sparing": "Poussée la plus économe",
+        "day": "Jour de départ",
+        "day_unit": "jours",
+        "day_hint": "Compté depuis le jour où la Terre dépasse Mars et où elle est au plus près ; avant, avec un moins. Les repères marquent ce jour et le dépassement suivant, 780 jours plus tard.",
+        "push": "Poussée",
+        "push_hint": "De combien la sonde est plus rapide que la Terre une fois son attraction quittée, droit devant dans le sens de marche de la Terre. Le repère est la plus petite poussée qui atteint l’orbite de Mars : 2,95 km/s.",
+        "caption": "L’image est tournée pour que la Terre parte toujours à droite. Les orbites sont à l’échelle ; le Soleil, les planètes et la sonde sont bien trop grands. Ici, la rencontre compte si la sonde arrive à un jour au plus de Mars, environ deux millions de kilomètres.",
+        "status_short": "Poussée trop faible : la sonde fait demi-tour à {{far}} millions de kilomètres du Soleil. L’orbite de Mars est à 228,0 millions.",
+        "status_met": "Rencontre : après {{days}} jours, la sonde croise l’orbite de Mars, et Mars y est. Le prochain bus ne part que dans {{next}} jours.",
+        "status_late": "Manqué : après {{days}} jours, la sonde croise l’orbite de Mars, mais Mars n’y passe que {{gap}} jours plus tard. {{km}} millions de km les séparent. Le prochain bus part dans {{next}} jours.",
+        "status_early": "Manqué : après {{days}} jours, la sonde croise l’orbite de Mars, mais Mars y était déjà {{gap}} jours plus tôt. {{km}} millions de km les séparent. Le prochain bus part dans {{next}} jours.",
+        "flight_tile": "Vol jusqu’à l’orbite de Mars",
+        "ahead_tile": "Avance de Mars au départ",
+        "ahead_note": "Il faut {{lead}}°.",
+        "window_tile": "D’un bus à l’autre",
+        "orbit_tile": "Poussée depuis 300 km d’altitude",
+        "differs_tile": "Écart avec Mars à l’arrivée",
+        "wait_tile": "Attente du retour",
+        "trip_tile": "Voyage entier"
+      },
+      "scene": {
+        "earth": "Terre",
+        "mars": "Mars",
+        "probe": "Sonde",
+        "then": "Mars à l’arrivée",
+        "day": "Jour de vol {{n}}",
+        "met": "Rencontre",
+        "apart": "À {{km}} mio de km"
+      },
+      "chart": {
+        "caption": "À quelle distance sont la sonde et Mars quand la sonde croise son orbite. La ligne ne descend à zéro que les jours du bus ; le point est votre jour de départ.",
+        "axis_gap": "Distance, millions de km",
+        "axis_day": "Jour de départ, compté depuis le dépassement",
+        "bus": "Bus : {{day}}",
+        "none": "Avec cette poussée, aucun bus."
+      },
+      "trick": {
+        "caption": "Un horaire sur trois ans : plus de poussée raccourcit le vol, mais tous partent presque le même jour. En bas, un aller-retour ; la barre claire est l’attente sur Mars.",
+        "days": "{{n}} jours",
+        "nearest": "Mars au plus près",
+        "both": "Aller-retour",
+        "wait": "{{n}} jours d’attente"
+      },
+      "model": {
+        "intro": "Une sonde partie de la Terre ne vole pas tout droit. Elle tourne déjà avec la Terre autour du Soleil, à environ 30 km/s, et une poussée vers l’avant change le cercle en une ellipse qui va plus loin. Le trajet le plus économe touche tout juste l’orbite de Mars, exactement de l’autre côté du Soleil. Walter Hohmann l’a décrit en 1925. Le calcul prend des orbites circulaires dans un même plan.",
+        "flight": "La durée du vol est un demi-tour de l’ellipse. Elle se déduit de l’année de la Terre par la troisième loi de Kepler : plus on est loin du Soleil en moyenne, plus c’est long.",
+        "flight_numbers": "Avec 150 et 228 millions de kilomètres, cela fait 259 jours.",
+        "lead": "Voici l’avance que Mars doit avoir sur la Terre au départ : le demi-tour de la sonde, moins le chemin qu’elle parcourt elle-même pendant ce temps.",
+        "lead_numbers": "En 259 jours, Mars avance de 136° ; il lui faut donc 44° d’avance. La Terre, plus rapide, rattrape cette avance en 96 jours : le bus part autant de temps avant le dépassement.",
+        "window": "Le temps d’un dépassement au suivant : chaque jour, la Terre gagne un peu sur Mars, jusqu’à lui prendre un tour entier.",
+        "window_numbers": "Mars met 687 jours pour un tour. Il s’écoule donc 780 jours d’un bus à l’autre, 25,6 mois. En arrondissant, ce sont les 26 mois du titre.",
+        "push": "La plus petite poussée avec laquelle l’ellipse atteint l’orbite de Mars : la sonde doit être plus rapide que la Terre d’autant.",
+        "orbit": "Ce qu’une fusée doit fournir pour cela depuis une orbite basse. Ce sont les carrés des vitesses qui s’ajoutent, car il s’agit d’énergies.",
+        "push_numbers": "Ce sont 2,95 km/s, un dixième de la vitesse de la Terre. Depuis 300 km d’altitude, il faut pour cela 3,6 km/s, seulement 0,4 km/s de plus que pour quitter la Terre.",
+        "wait": "Il y a aussi un bus de retour, l’image en miroir de l’aller. À l’atterrissage, la Terre a pris de l’avance sur Mars ; il faut attendre qu’elle la suive d’autant. La formule vaut pour le vol le plus économe.",
+        "wait_numbers": "Ce sont 454 jours. Aller, attente et retour prennent 972 jours, 2,7 ans. Qui ne veut pas attendre doit prendre un trajet qui demande plus de carburant.",
+        "real": "En réalité, les orbites sont légèrement ovales et inclinées l’une par rapport à l’autre. Mars est à une distance de 207 à 249 millions de kilomètres du Soleil, et 764 à 812 jours séparent deux dépassements. Chaque vol est donc calculé à part. On adapte la poussée et la direction au jour, si bien qu’une vraie période de lancement dure quelques semaines. En 2018, la sonde InSight a mis 205 jours ; ici, un vol à 3,15 km/s dure aussi longtemps.",
+        "cannon": "Une autre expérience montre pourquoi un corps tourne autour de la Terre ou du Soleil au lieu d’y tomber :",
+        "staging": "D’où une fusée tire sa poussée :",
+        "slingshot": "Comment accélérer en route sans carburant :"
+      },
+      "computed": {
+        "system": "Tout tient en formules closes ; rien n’est suivi pas à pas. Les planètes tournent régulièrement sur des cercles, leurs périodes découlent des distances. La poussée donne l’ellipse, et celle-ci le lieu où elle croise l’orbite de Mars.",
+        "ellipse": "Plus la poussée est forte, plus l’ellipse est allongée. La seconde ligne dit à quel angle elle est aussi loin du Soleil que Mars.",
+        "time": "L’équation de Kepler : par l’angle auxiliaire E, la position sur l’ellipse devient le temps écoulé depuis le départ.",
+        "meeting": "Pendant ce temps, Mars avance sur son cercle. L’angle entre elle et la sonde donne la distance et les jours d’avance ou de retard.",
+        "left_out": "Sont laissés de côté les orbites ovales et inclinées, l’attraction des planètes en route, les poussées qui ne vont pas droit devant, les rencontres après le point le plus éloigné de l’ellipse et le freinage près de Mars."
+      },
+      "sweet": {
+        "trick": "On ne vise pas Mars, mais l’endroit où elle sera à l’arrivée. Pour le vol le plus économe, cet endroit est au départ exactement derrière le Soleil. L’horaire est donc dans le ciel et non dans la fusée : ce n’est qu’après 780 jours que la Terre et Mars se retrouvent dans la même position.",
+        "push": "Plus de force aide peu : avec 5 km/s au lieu de 2,95, le vol dure 129 jours, moitié moins. Mais le jour de départ ne bouge que de 11 jours. Pour toute poussée droit devant jusqu’à 6 km/s, il se situe, dans ce modèle, entre 98 et 82 jours avant le dépassement. Et qui vole plus vite doit freiner davantage à l’arrivée : l’écart avec Mars est alors de 9,0 km/s au lieu de 2,6.",
+        "back": "Le voyage entier n’est guère plus court non plus : 950 jours au lieu de 972, si le retour est le miroir de l’aller. Ce que l’on gagne en route, on le passe à attendre sur Mars."
+      },
+      "symbols": {
+        "TE": "période de la Terre, 365,256 jours",
+        "TM": "période de Mars",
+        "t": "durée du vol jusqu’à l’orbite de Mars",
+        "r1": "distance de la Terre au Soleil",
+        "r2": "distance de Mars au Soleil",
+        "alpha": "avance de Mars sur la Terre au départ",
+        "S": "temps d’un dépassement au suivant",
+        "dv": "poussée : de combien la sonde est plus rapide que la Terre",
+        "vE": "vitesse de la Terre autour du Soleil, 29,8 km/s",
+        "dv0": "poussée depuis l’orbite à 300 km d’altitude",
+        "vf": "vitesse de libération à 300 km d’altitude, 10,93 km/s",
+        "v0": "vitesse sur cette orbite, 7,73 km/s",
+        "w": "attente sur Mars",
+        "theta": "angle autour du Soleil du départ à l’orbite de Mars",
+        "e": "excentricité : à quel point l’ellipse est allongée",
+        "E": "angle auxiliaire (anomalie excentrique)"
+      }
+    },
+    "checks": {
+      "cases": {
+        "mars": {
+          "flight": {
+            "title": "Un demi-tour jusqu’à Mars : 258,9 jours",
+            "setting": "La sonde part avec la poussée la plus économe le jour du bus.",
+            "reads": "La NASA compte en années et en distances terrestres : l’ellipse est en moyenne à 1,261845 distance terrestre du Soleil, un tour dure 1,417454 an, l’aller la moitié, 0,70873 an.",
+            "why": "Vérifie la durée du vol. À la main : 0,70873 · 365,25 = 258,86 jours ; la page donne 258,88. La source prend une distance de Mars plus petite de moins d’un dix-millième."
+          },
+          "lead": {
+            "title": "Avance de Mars : 44,35°",
+            "setting": "La sonde part avec la poussée la plus économe le jour du bus.",
+            "reads": "L’angle entre les deux corps au départ ne dépend que du rapport des rayons de leurs orbites.",
+            "why": "Vérifie l’avance nécessaire avec les distances de la NASA : 149,598 et 227,956 millions de km donnent 44,35°."
+          },
+          "push": {
+            "title": "La poussée la plus économe : 2,945 km/s",
+            "setting": "La sonde part avec la poussée la plus économe le jour du bus.",
+            "reads": "La Terre va à 29,785 km/s ; au début de l’ellipse, la sonde a besoin de 32,730 km/s. Il manque donc 2,945 km/s, environ 10 % de la vitesse orbitale. Wikipédia donne 2,9 km/s, arrondi.",
+            "why": "Vérifie la poussée à laquelle l’ellipse touche tout juste l’orbite de Mars."
+          },
+          "window": {
+            "title": "D’un bus à l’autre : 779,9 jours",
+            "setting": "La sonde prend le deuxième bus, 780 jours après le premier.",
+            "reads": "La fiche de la NASA donne pour Mars une période synodique de 779,94 jours : le temps qu’il lui faut pour se retrouver dans la même position vue de la Terre.",
+            "why": "Vérifie l’intervalle entre les bus. La page donne 779,85 jours, car elle calcule la période de Mars à partir des distances au lieu de prendre la valeur mesurée."
+          },
+          "wait": {
+            "title": "Attente du retour : 454 jours",
+            "setting": "La sonde part avec la poussée la plus économe le jour du bus.",
+            "reads": "À l’arrivée, la Terre a 75,14° d’avance sur Mars ; pour le retour, elle doit en avoir 75,14 de retard. Il lui faut donc gagner 209,72° ; 360° lui prennent 2,13353 ans. Cela fait 1,2429 an, soit 454 jours. Un calcul plus précis donne 459, écrit la source.",
+            "why": "Vérifie l’attente. À la main : 1,2429 · 365,25 = 453,97 jours ; la page donne 454,23, tous deux sur des orbites circulaires."
+          },
+          "fast": {
+            "title": "Avec 4 km/s : 154,97 jours",
+            "setting": "La sonde part avec 4 km/s, 90 jours avant le dépassement.",
+            "reads": "Deuxième loi de Kepler : la ligne du Soleil au corps balaie des aires égales en des temps égaux.",
+            "why": "Vérifie la durée du vol pour une poussée qui croise l’orbite de Mars en biais, sans utiliser l’équation de Kepler.",
+            "step": "L’aire entre le Soleil et le trajet est additionnée en 2000 bandes, du départ au croisement de l’orbite de Mars. Au départ, le trajet est perpendiculaire à la ligne vers le Soleil, qui y balaie r₁ · v / 2 en un jour. L’aire divisée par l’aire par jour donne les jours."
+          }
+        }
+      },
+      "symbols": {
+        "mars_t": "durée du vol jusqu’à l’orbite de Mars",
+        "mars_alpha": "avance de Mars sur la Terre au départ",
+        "mars_r1": "distance de la Terre au Soleil",
+        "mars_r2": "distance de Mars au Soleil",
+        "mars_dv": "poussée : de combien la sonde est plus rapide que la Terre",
+        "mars_S": "temps d’un dépassement au suivant",
+        "mars_TE": "période de la Terre, 365,256 jours",
+        "mars_TM": "période de Mars",
+        "mars_w": "attente sur Mars",
+        "mars_theta": "angle autour du Soleil du départ à l’orbite de Mars",
+        "mars_e": "excentricité : à quel point l’ellipse est allongée",
+        "mars_a": "distance moyenne de l’ellipse au Soleil, en distances terrestres",
+        "mars_V1": "vitesse de la sonde après la poussée",
+        "mars_V0": "vitesse de la Terre autour du Soleil",
+        "mars_beta": "avance de la Terre sur Mars à l’arrivée",
+        "mars_r": "distance de la sonde au Soleil",
+        "mars_phi": "angle autour du Soleil, compté depuis le départ"
+      }
+    }
+  }
+}

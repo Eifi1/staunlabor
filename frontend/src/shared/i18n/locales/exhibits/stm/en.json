@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "stm": {
+      "at": {
+        "needle": "A fine needle runs line by line over a copper surface. It does not touch the copper, and yet a tiny current flows: electrons tunnel through the gap. Where an atom lies below, the gap is a little narrower and more flows.",
+        "page": "Here you run the needle over a piece of copper of 3.2 by 2.4 nm. On the left lies a layer of atoms with one atom missing, on the right one more layer. Copper and needle are computed, not measured."
+      },
+      "scene": {
+        "contact": "Contact",
+        "current": "Current: {{value}}",
+        "gap": "Gap: {{value}}",
+        "set": "set value"
+      },
+      "control": {
+        "axis": "difference in height left, %",
+        "steps": "corrections",
+        "caption": "A difference in height of 100% and what is left of it after each correction. Below zero the needle was corrected past its goal; what goes beyond the picture lies at its edge."
+      },
+      "fall": {
+        "axis": "current, %",
+        "gap": "added gap, nm",
+        "caption": "For a wall of 5 eV. The first dot is the height by which an atom stands out: it halves the current."
+      },
+      "sweet": {
+        "trick": "By the current. It falls so steeply with the gap that a tenth of a nanometre more leaves only about a tenth of it. Even a picometre, a thousandth of a nanometre, changes it by 2.3%.",
+        "atom": "For the needle, a copper atom stands out from its surroundings by only 0.03 nm. At the same height twice as much current still flows over it as over the hollow beside it. So a control that keeps the current the same has to lift the needle over every atom, and that path is the picture.",
+        "tip": "This is also why the needle needs no perfect tip: almost all the current goes through the atom that stands out furthest.",
+        "tunnel": "How an electron gets through a wall is shown by",
+        "governor": "A control made of balls and steam is shown by"
+      },
+      "model": {
+        "intro": "Three parts: the current through the gap, the copper surface as the needle feels it, and the control that follows it.",
+        "kappa": "In the gap the electrons lack the energy φ. Their wave dies away there, the faster the higher this wall is.",
+        "current": "The current falls exponentially with the gap. The factor in front is this page's estimate: a single way for the electrons that lets everything through at a gap of zero.",
+        "current_numbers": "With 0.5 V and a wall of 5 eV, 1 nA flows at a gap of 0.46 nm, less than two atoms' spacings. With each tenth of a nanometre the current is divided by 9.9. How it changes does not depend on the estimate; the gap itself does.",
+        "copper": "In their densest face copper atoms lie 0.256 nm apart, the layers 0.209 nm above one another. Both follow from the edge a of the crystal's cube.",
+        "swell": "The needle feels no balls but gentle waves. Their height, 0.03 nm, is the average of a measurement on copper, silver and gold in air. The simplest theory gave less than a picometre, much less than measured. Really the height also depends on the gap and the needle; here it is the same everywhere. How deep the missing atom and how rounded the step appear is assumed.",
+        "control": "The control takes the logarithm of the current, because that changes evenly with the gap. At each point of the picture it lifts or lowers the needle by the share g of the error.",
+        "real": "A real picture shows where electrons are to be had, and that is not always where an atom sits. Nor is the wall exactly the metal's: over copper, such a microscope measured 4.4 eV."
+      },
+      "computed": {
+        "points": "The picture has 96 by 72 points. At each one the page works out the current from the gap, and from it the needle's next height. Each line starts with the needle 0.1 nm too high, so that the settling can be seen.",
+        "left": "Derived: after each correction the share 1 − g of the difference in height is left. If g is greater than 1 it changes its sign; if g is greater than 2 it grows.",
+        "limit": "At g = 0.5 it takes four corrections down to a tenth, at 0.05 forty-five. The limit at 2 is the same as in Euler's method with steps that are too large. In a real instrument it lies elsewhere, because the mechanics swing along and the control takes time. There too, a control that is too strong can drive the needle into the material.",
+        "left_out": "Left out: the needle's shape, heat, shaking and noise. At contact the formula for the current no longer holds. Without noise the needle here still follows well with shares above 1."
+      },
+      "view_scene": "Above, a needle over copper from the side and the way of its tip; below on the left the picture that grows line by line, beside it a scale for the current",
+      "view_control": "What is left of a difference in height after each correction, for twelve corrections",
+      "view_fall": "The current over the added gap: it falls steeply, after 0.1 nm a tenth is left",
+      "play": {
+        "title": "Run over the atoms",
+        "hint": "Let the picture grow, then move the needle yourself over an atom, the hole and the step. After that, correct far too little once, and once more than double.",
+        "caption": "Above, the line the needle is on, height and width to the same scale; the needle's shape is only hinted at. The picture is shaded as if light came from the left.",
+        "mode": "What stays the same",
+        "finish": "Whole picture",
+        "column": "Place in the line",
+        "column_hint": "Move the needle by hand. One atom follows the next after 0.256 nm if the line runs exactly along a row of atoms.",
+        "line": "Line",
+        "gain": "Share corrected",
+        "gain_hint": "How much of the measured error the control makes good at each point of the picture. 1 is the whole error, 2 is twice the error.",
+        "set": "Current it is set to",
+        "set_hint": "The smaller the current, the further away the needle runs. At constant height it is the current over an atom of the lower layer.",
+        "wall": "Height of the wall",
+        "wall_hint": "The energy the electrons lack for the way through the gap. Most metals lie between 4 and 6 eV, copper at 4.5 to 5.1.",
+        "modes": {
+          "current": "The current",
+          "height": "The height"
+        },
+        "tiles": {
+          "set_gap": "Gap at the set current",
+          "tenfold": "Current divided for each 0.1 nm by",
+          "atom": "Current over atom by current over hollow, same height",
+          "layer": "Current one layer higher, times",
+          "settle": "Corrections down to a tenth",
+          "off": "Gap off by, on average",
+          "never": "never settles"
+        },
+        "status": {
+          "height": "The needle stays at its height. Over an atom {{atom}} times as much current flows as over a hollow, over the upper layer {{times}} times as much as over the lower one.",
+          "hits": "Each correction overshoots further than the last, until the needle hits the copper. Points of contact on this line: {{touches}}.",
+          "grows": "Each correction overshoots a little further than the last: the swinging grows.",
+          "endless": "Each correction overshoots by exactly as much as the needle was off: it swings and does not come to rest.",
+          "overshoots": "The control corrects too much; the needle overshoots and settles. Corrections until a tenth at most is left: {{n}}.",
+          "at_once": "The control makes the whole error good at once. The needle follows the copper about {{gap}} nm above it, only one point late.",
+          "follows": "The needle follows the copper about {{gap}} nm above it. Corrections until a tenth at most of a difference in height is left: {{n}}.",
+          "lags": "The control corrects too timidly: the needle lags behind and the picture smears. Corrections until a tenth at most is left: {{n}}."
+        }
+      },
+      "symbols": {
+        "kappa": "how fast the wave dies away in the gap",
+        "current": "current through the gap",
+        "gap": "gap between needle and copper",
+        "mass": "mass of the electron",
+        "wall": "height of the wall: energy the electrons lack",
+        "hbar": "Planck constant divided by 2π",
+        "charge": "charge of the electron",
+        "planck": "Planck constant",
+        "voltage": "voltage between needle and copper, 0.5 V",
+        "spacing": "distance between neighbouring atoms",
+        "layer": "height of a layer",
+        "cell": "edge of copper's crystal cube, 0.3615 nm",
+        "height": "height of the needle at the nth point",
+        "gain": "share of the error corrected",
+        "current_n": "current at the nth point",
+        "set": "current it is set to",
+        "off_n": "difference in height after n corrections",
+        "off_0": "difference in height at the start",
+        "steps": "number of corrections"
+      }
+    },
+    "checks": {
+      "cases": {
+        "stm": {
+          "tenfold": {
+            "title": "A tenth of a nanometre: about ten times less",
+            "setting": "Wall 5 eV, set to 1 nA.",
+            "reads": "Wikipedia: the current typically falls by an order of magnitude when the gap grows by 0.1 nm.",
+            "why": "Checks how steeply the current falls. The page comes to 9.9; “an order of magnitude” is a round word."
+          },
+          "wall": {
+            "title": "A lower wall: only 7.8 times less",
+            "setting": "Wall 4 eV.",
+            "reads": "A paper on the control of such microscopes writes the exponent as 1.025 times the gap in ångströms times the root of the wall in eV.",
+            "why": "Checks the wall's influence by the source's formula. The difference comes from its rounded number 1.025."
+          },
+          "gap": {
+            "title": "1 nA flows at 0.46 nm",
+            "setting": "Wall 5 eV, set to 1 nA.",
+            "reads": "The sources give Landauer's formula for the conductance and the decay in the gap.",
+            "why": "Checks the gap with the numbers put in, reckoned by hand. Exact but for rounding.",
+            "step": "Without a gap 77.5 µS times 0.5 V would flow, 38,700 nA. Down to 1 nA the current has to fall by the logarithm of that, 10.56. Divided by 22.9 per nanometre this gives 0.461 nm."
+          },
+          "atom": {
+            "title": "Twice as much flows over an atom",
+            "setting": "Constant height, wall 5 eV, needle over an atom.",
+            "reads": "On average 0.3 Å was measured between atom and hollow, on copper, silver and gold in air.",
+            "why": "Checks what the measured difference in height does to the current. Exact but for rounding.",
+            "step": "0.03 nm times 22.9 per nanometre is 0.687. e to the power 0.687 is 1.99."
+          },
+          "layer": {
+            "title": "One layer higher: 119 times the current",
+            "setting": "Constant height, wall 5 eV, needle over the upper layer.",
+            "reads": "The sources give the edge of copper's cube and the spacing of layers of close-packed spheres.",
+            "why": "Checks the step in a second way, by close-packed spheres. Exact but for rounding.",
+            "step": "The atoms lie 0.3615 / √2 = 0.2556 nm apart, the layers 0.8165 times as far, 0.2087 nm. Times 22.9 per nanometre that is 4.78, and e to the power 4.78 is 119."
+          },
+          "settle": {
+            "title": "With a share of 0.3 it takes seven corrections",
+            "setting": "Constant current, share corrected 0.3.",
+            "reads": "The source describes the control: the error is the difference of the logarithms, the correction makes it smaller.",
+            "why": "Checks the control, taken off correction by correction. Exact.",
+            "step": "Of 1 there remain 0.7, 0.49, 0.343, 0.240, 0.168, 0.118 and 0.082. The seventh value is the first below a tenth."
+          }
+        }
+      },
+      "symbols": {
+        "stm_kappa": "how fast the wave dies away in the gap",
+        "stm_current": "current through the gap",
+        "stm_gap": "gap between needle and copper",
+        "stm_wall": "height of the wall: energy the electrons lack",
+        "stm_voltage": "voltage between needle and copper, 0.5 V",
+        "stm_spacing": "distance between neighbouring atoms",
+        "stm_layer": "height of a layer",
+        "stm_cell": "edge of copper's crystal cube, 0.3615 nm",
+        "stm_steps": "number of corrections",
+        "stm_quantum": "conductance of a way that lets everything through, 2e²/h",
+        "stm_over_atom": "current over an atom",
+        "stm_over_hollow": "current over a hollow",
+        "stm_swell": "height by which an atom stands out",
+        "stm_lower": "current over the lower layer",
+        "stm_upper": "current over the upper layer, same height",
+        "stm_off": "difference in height after n corrections"
+      }
+    }
+  }
+}

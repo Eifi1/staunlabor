@@ -1,0 +1,187 @@
+{
+  "experiments": {
+    "homopolar": {
+      "at": {
+        "setup": "Egy elem áll egy neodímium korongmágnesen. Egy keretté hajlított csupasz rézdrót fekszik a pozitív pólusán; két lába lenyúlik, és oldalt érinti a mágnest.",
+        "spin": "Amint a drót összeköti a két pólust, néhány amper folyik, és a keret forogni kezd az elem körül, egyre gyorsabban, míg végül csak egy fátyol látszik.",
+        "faraday": "Így mutatta be Michael Faraday 1821-ben az első villanymotort: egy drótot, amely egy mágnes körül kering. Az elem és a drót közben felmelegszik."
+      },
+      "view_scene": "Az elem a mágnesen oldalról, a forgó drótkerettel, mellette a fordulatszám az idő függvényében",
+      "view_trick": "Az álló helyzetbeli tolóerő és a súrlódás a mágnes körüli rézgyűrű falának függvényében",
+      "scene": {
+        "cell": "1,5 V",
+        "speed": "{{n}} ford./perc"
+      },
+      "chart": {
+        "axis_t": "Idő a zárás óta (s)",
+        "axis_n": "Fordulatszám (ford./perc)",
+        "steady": "egyenletesen {{n}} ford./perc",
+        "stands": "áll"
+      },
+      "trick": {
+        "caption": "A mágnes tolóereje az álló drótra (folytonos vonal) és a súrlódás, amelyet le kell győznie (szaggatott), a mágnes körüli rézgyűrű falának függvényében; a lábak a gyűrű külsején csúsznak. A pont az Ön beállítása. Ahol a tolóerő a súrlódás alá esik, a drót már nem indul el.",
+        "axis_ring": "A gyűrű fala (mm)",
+        "axis_tau": "Forgatónyomaték (µN·m)",
+        "friction": "Súrlódás",
+        "push": "Tolóerő álló helyzetben"
+      },
+      "play": {
+        "title": "Zárja az áramkört, és hagyja forogni",
+        "hint": "A drót álló helyzetből indul, amint az áramkör zárul. Állítsa be a mágnest, egy gyűrűt körülötte, a lábak nyomását és az elemet; minden változtatás újraindítja a drótot.",
+        "diameter": "Mágnes: átmérő",
+        "diameter_hint": "A jel: 15 mm, kicsit szélesebb, mint az elem.",
+        "thickness": "Mágnes: vastagság",
+        "thickness_hint": "Egy vastagabb mágnesnek, vagy több egymásra rakottnak, belül erősebb a tere. A jel: 6 mm.",
+        "ring": "Rézgyűrű a mágnes körül",
+        "ring_hint": "A lábak a külsején csúsznak, távolabb a tengelytől. A jelek: 1 mm és 5 mm, mint Härtel kísérletében.",
+        "press": "Egy-egy láb nyomása",
+        "press_hint": "Ennyire nyomja oldalt a mágnest egy-egy láb; ebből ered a súrlódás. A jel: 5 mN, könnyű érintés (feltételezve).",
+        "cell": "Az elem belső ellenállása",
+        "cell_hint": "Egy új alkáli AA elemnek kb. 0,15 Ω (a jel); egy lemerültnek több.",
+        "caption": "Balra az elem a mágnesen oldalról, a drót körülötte forog; szaggatottan a kör, amelyen a lábai futnak. Jobbra a fordulatszám az áramkör zárása óta, szaggatottan az egyenletes.",
+        "current_tile": "Áram induláskor",
+        "push_tile": "Tolóerő álló helyzetben",
+        "friction_tile": "Súrlódás",
+        "steady_tile": "Egyenletes fordulatszám",
+        "per_minute": "ford./perc",
+        "rise_tile": "90 % elérve ennyi idő alatt",
+        "emf_tile": "Ellenfeszültség",
+        "cell_tile": "Az elem teljesítménye",
+        "work_tile": "A tolóerő teljesítménye",
+        "status": {
+          "spins": "A drót percenként {{rpm}} fordulattal forog. Egyenletesen percenként {{steady}} fordulattal jár, ennek 90 %-át ennyi másodperc alatt éri el: {{rise}}.",
+          "stands": "A drót áll: a tolóerő ({{push}} µN·m) nem győzi le a súrlódást ({{friction}} µN·m)."
+        }
+      },
+      "model": {
+        "intro": "Az áram az elem pozitív pólusától lefelé folyik a drótban, oldalt belép a mágnesbe, és rajta át jut a negatív pólushoz. Ahol keresztezi a mágnes terét, a Lorentz-erő oldalra tolja a drótot, a tengely körül, minden helyzetben ugyanúgy: ezért nincs szüksége ennek a motornak kommutátorra.",
+        "push": "A drót minden darabjára az I·dl × B erő hat. Az egész drót mentén összegezve a tengely körüli forgatónyomatéka az áram szorozva azzal a mágneses fluxussal, amely átmegy azon a körön, ahol a drót a mágnest érinti, osztva 2π-vel (levezetve: a drót egy olyan felületet söpör, amelynek pereme ez a kör, és közben fluxus nem vész el). A drót alakja nem számít, csak az, hogy hol érint. Egy r sugarú korongon egyenletes B térnél ez Stewart T = iBr²/2 képlete.",
+        "push_numbers": "Ennek az oldalnak az elemével induláskor 3,33 A folyik; a tolóerő ekkor 62,8 µN·m.",
+        "flux": "A mágnes egyenletesen mágnesezett a tengelye mentén, a neodímium B_r = 1,3 T remanenciájával. A tere egy oldala körüli áramréteg, egy rövid tekercs tere; ennek A_φ vektorpotenciálját a Wikipédia zárt alakban adja meg teljes elliptikus integrálokkal, és egy tengely körüli körön átmenő fluxus 2πρ·A_φ. Középen, a tengelyen ez Do és Nguyen B₀ terét adja.",
+        "flux_numbers": "Ennek az oldalnak a 15 mm széles, 6 mm vastag mágnese a közepén 0,483 T. A peremén 118,5 µWb megy át, 39 %-kal több, mint amennyit egy egyenletes B₀ adna: oldal felé a belső tér erősödik. Ha a drót a mágnes felső élén érint, ennek 69 %-át kapja, kétszer olyan messze már csak 42 %-át: ott a mágnes tere már visszafordul.",
+        "circuit": "Az elem egy V feszültség a belső ellenállása mögött. Forgás közben a drót fordulatonként egyszer söpri végig a Φ fluxust, és ε = Φω/2π ellenfeszültséget kelt (Stewartnál ½Br²ω). Az áram az, ami megmarad, osztva a teljes ellenállással: az elem, a mágnesen át vezető út az érintkezőivel és a drót két, egymás melletti karja.",
+        "circuit_numbers": "Egy új AA elem 1,5 V és 0,15 Ω; a mágnes az érintkezőivel 0,3 Ω, ahogy Stewart mérte; a drót 0,7 mΩ. Ez majdnem rövidzár: induláskor az elem kapcsain a feszültség 1,00 V-ra esik.",
+        "drag": "Két dolog fékezi a drótot. A súrlódás, ahol a lábak a mágnesen csúsznak, és ahol a keret a pozitív póluson fekszik, μ = 0,36 értékkel (réz acélon). És a levegő: a drót minden darabja, amely oldalvást ωr sebességgel halad, méterenként ½ρ_L(ωr)²C_d·d ellenállásba ütközik, drótokra C_d = 1,2; a keretre összegezve ez a fordulatszám négyzetével nő.",
+        "drag_numbers": "Ennek az oldalnak az 1 mm-es rézből készült kerete 0,94 g; lábai 10,5 mm-re vannak a tengelytől, és egyenként 5 mN-nal nyomnak (feltételezve): 28,7 µN·m súrlódás. Egyenletesen percenként 5620 fordulattal forog, a levegő ekkor 33,6 µN·m-t vesz el. Az ellenfeszültség ekkor csak 11,1 mV, az elem 0,74 %-a, és az áram csak 3,30 A-re esik; csak percenként kb. 760 000 fordulatnál szüntetné meg teljesen."
+      },
+      "computed": {
+        "system": "Az egész modell egyetlen elsőrendű egyenlet az ω szögsebességre: a tolóerő, amelyet az ellenfeszültség kissé csökkent, a súrlódás és a levegő ellen, osztva a keret J tehetetlenségi nyomatékával.",
+        "equation": "A jobb oldal ω-ban másodfokú, állandó együtthatókkal: Riccati-egyenlet. Álló helyzetből megoldva ω az egyenletes ω∞ sebességig emelkedik, amely a jobb oldal pozitív gyöke; λ és q az együtthatókból adódik.",
+        "solved": "A megoldás zárt alakú, és a szög, az integrálja is az: az oldal mindkettőt minden képkockánál lépések nélkül számolja. Levegő nélkül Stewart exponenciális függvénye lenne. Ahol az álló helyzetbeli tolóerő nem nagyobb a súrlódásnál, a drót áll. A fluxust Bulirsch algoritmusa adja az elliptikus integrálokra, az utolsó jegyig iterálva. Ennek az oldalnak a motorjánál: az 5620-as percenkénti fordulat 90 %-a 2,34 s után; egy másodperccel a zárás után percenként 3138 fordulat, és már 27,8 fordulat megtéve.",
+        "left_out": "Kimaradt: hogy az érintkezők ellenállása a nyomással változik, és a szikrák; hogy az elem felmelegszik és lemerül; hogy pontosan merre folyik az áram a mágnesben (csak a be- és kilépés helye számít); a drót billegése, és hogy a lábai forgás közben kifelé hajlanak; a csúszásinál nagyobb tapadási súrlódás; a sebességgel változó C_d; Härtel vitája arról, hol hat az ellenerő."
+      },
+      "sweet": {
+        "trick": "Csak az számít, hol érinti a drót a mágnest: a tolóerő az áram szorozva a fluxussal azon a körön át, amelyen a lábak futnak. A mágnes peremén ez a kör a teljes belső terét körülzárja. Kijjebb a tér visszatér, és a tolóerőből ismét elvesz valamennyit. Már Faraday is látta, hogy a drótja annál lassabban kering, minél messzebb vitte a mágnestől.",
+        "numbers": "Ennek az oldalnak a motorján a mágnes gyűrű nélkül 62,8 µN·m-rel tol. 1 mm-es gyűrűvel a drót még percenként 3870 fordulattal forog, 3,1 mm-től már nem indul el. Härtel 5 mm-ével 32,6 µN·m marad 46,8 µN·m súrlódással szemben: a drót áll, ahogy Härtel mágnese is a gyűrűjével."
+      },
+      "symbols": {
+        "F": "erő a drót egy darabjára",
+        "I": "áram",
+        "dl": "a drót egy darabja az áram irányában",
+        "B": "a mágnes tere",
+        "tau": "forgatónyomaték a tengely körül",
+        "Phi": "fluxus azon a körön át, ahol a drót érint",
+        "rho_z": "távolság a tengelytől és magasság a mágnes közepe fölött",
+        "A": "az áramréteg vektorpotenciálja",
+        "Br": "a mágnes remanenciája, 1,3 T",
+        "B0": "tér a mágnes közepén",
+        "l_r": "a mágnes vastagsága és sugara",
+        "V": "az elem feszültsége, 1,5 V",
+        "emf": "ellenfeszültség",
+        "omega": "szögsebesség",
+        "R": "teljes ellenállás",
+        "Rparts": "elem, út a mágnesen át, drót",
+        "taufl": "súrlódás és légellenállás forgatónyomatékként",
+        "mu": "súrlódási együttható, 0,36",
+        "N": "egy láb nyomása",
+        "rc_rp": "az érintkezés és a felső csapágy sugara",
+        "mg": "a keret súlya",
+        "rhoL": "a levegő sűrűsége",
+        "Cd": "egy drót ellenállás-tényezője, 1,2",
+        "d": "a drót vastagsága",
+        "r_s": "a drót egy darabjának távolsága a tengelytől, út a drót mentén",
+        "c": "légellenállás a szögsebesség négyzetére vetítve",
+        "J": "a keret tehetetlenségi nyomatéka",
+        "t": "idő a zárás óta",
+        "omega_inf": "egyenletes szögsebesség",
+        "lambda": "a felfutás üteme",
+        "q": "a felfutás alakja a tolóerőből, az ellenfeszültségből és a levegőből"
+      }
+    },
+    "checks": {
+      "cases": {
+        "homopolar": {
+          "axis": {
+            "title": "Tér a mágnes közepén: 0,4828 T",
+            "setting": "Az oldal mágnese, 15 mm széles és 6 mm vastag; egy sugarának ezredrészével megegyező sugarú kör a tengely körül, a közepén.",
+            "reads": "Do és Nguyen: egy r sugarú, l hosszú, egyenletesen mágnesezett hengeres mágnes belsejében a tér B₀ = μ₀M·l/(2√((l/2)² + r²)). Wikipédia: a neodímium mágnesek remanenciája jellemzően 1,3 T.",
+            "why": "Az oldal fluxusát ellenőrzi a tengely közelében: egy kis körön át, a területével osztva, az ottani teret adja, 0,4828 T, 3·10⁻⁷ eltéréssel, megengedett 10⁻⁵; a kis kör szélességén a tér nagyjából ennyit változik."
+          },
+          "current": {
+            "title": "Áram induláskor: 3,328 A",
+            "setting": "Az oldal motorja, álló helyzetben.",
+            "reads": "Wikipédia: egy elem leírható feszültségforrásként egy vele sorba kötött ellenállással; egy új Energizer E91 elem szobahőmérsékleten kb. 0,15 Ω. Stewart: az áram a feszültség osztva a teljes ellenállással; mágnese közepe és pereme között kb. 0,3 Ω-ot mért, V = 1,5 V. A réz 1,68·10⁻⁸ Ω·m, egy AA elem 50,5 mm hosszú.",
+            "why": "Kézzel ellenőrzi az oldal áramkörét: 1,5 V osztva 0,15 Ω-mal, 0,3 Ω-mal és a drót két, egyenként 67 mm-es, egymás melletti karjával, 0,7 mΩ: 3,328 A."
+          },
+          "long_magnet": {
+            "title": "Egy hosszú, vékony mágnes: T = iBr²/2",
+            "setting": "Egy 5 mm átmérőjű, 40 mm hosszú mágnes az elem alatt, egyébként mint az oldalon.",
+            "reads": "Stewart: ha a tér a mágnes korongján egyenletes, a forgatónyomaték T = iBr²/2. Wikipédia: egy tekercsben, a végeitől messze, a tér egyenletessé válik, B = μ₀NI/l; a mágnesnél ez az 1,3 T-s remanenciája.",
+            "why": "Az oldal tolóerejét ott ellenőrzi, ahol Stewart képlete érvényes: 3,326 A · 1,3 T · (2,5 mm)²/2 = 13,51 µN·m; az oldal 13,41 µN·m-t ad, 0,76 %-kal kevesebbet, megengedett 1 %. Nyolc sugárnyi hosszúságnál a tér a közepén még nem egészen az egyenletes."
+          },
+          "flux": {
+            "title": "Fluxus a peremen át: 1,1849·10⁻⁴ Wb",
+            "setting": "Az oldal mágnese; a kör, amelyen a lábak futnak, a peremén, a közepén.",
+            "reads": "Derby és Olbert egy hengeres áramréteg B_z terét egyetlen általánosított teljes elliptikus integrállal, C-vel adja meg (4. egyenlet), egy hurkon átmenő fluxust pedig B_z területi integráljaként (19. egyenlet).",
+            "why": "Az oldal vektorpotenciálját ellenőrzi a korongon összegzett térrel szemben, 2000 sugáron a középpont-szabállyal és Derby és Olbert C-re adott algoritmusával: 1,1849·10⁻⁴ Wb, 1,1·10⁻⁷ eltéréssel, megengedett 10⁻⁶."
+          },
+          "air": {
+            "title": "Légellenállás percenként 5000 fordulatnál: 26,6 µN·m",
+            "setting": "Az oldal kerete, percenként 5000 fordulattal forogva.",
+            "reads": "Wikipédia: a közegellenállási erő F = ½ρu²c_dA; drótokra és kábelekre c_d 1,0–1,3; a száraz levegő 20 °C-on 1,2041 kg/m³.",
+            "why": "Az oldal légellenállását ellenőrzi: a lábak 10,5 mm-re a tengelytől 5,50 m/s-mal haladnak; a karok mentén darabonként, Simpson-szabállyal összegezve ez 26,6 µN·m.",
+            "step": "Egyik forrás sem számol forgó drótkeretet. A drót minden r távolságú darabjára a közegellenállási erő hat u = ωr-rel és méterenként d felülettel, r erőkarral: a felső kar a tengelytől kifelé, a láb teljes egészében a távolságban, a láb vége a mágnestől kifelé."
+          },
+          "spin_up": {
+            "title": "Egy másodperccel a zárás után: 328,6 rad/s",
+            "setting": "Az oldal motorja, egy másodperccel az áramkör zárása után.",
+            "reads": "Stewart: egy forgó korong ellenfeszültsége |ε| = ½Br²ω, és a görgője álló helyzetből v(t) = v_t(1 − e^{−t/τ}) szerint gyorsul fel. Wikipédia: a klasszikus Runge–Kutta-módszer.",
+            "why": "Az oldal zárt alakú megoldását ellenőrzi 20 000 Runge–Kutta-lépéssel szemben: 328,6 rad/s, percenként 3138 fordulat; a kettő 10⁻¹³-ig egyezik.",
+            "step": "Stewart egyenletében nincs levegő; vele a jobb oldal ω-ban másodfokú. A lépések ugyanazt az egyenletet oldják meg az oldal J, Φ/2π, R, súrlódás és c értékeivel, a zárt megoldás ismerete nélkül."
+          }
+        }
+      },
+      "symbols": {
+        "homopolar_B0": "tér a mágnes közepén",
+        "homopolar_Br": "mágnesezettség remanenciaként, 1,3 T",
+        "homopolar_lr": "a mágnes hossza és sugara",
+        "homopolar_I": "áram",
+        "homopolar_V": "az elem feszültsége, 1,5 V",
+        "homopolar_R": "belső ellenállás, út a mágnesen át, drót",
+        "homopolar_rhoe": "a réz fajlagos ellenállása",
+        "homopolar_ell": "egy drótkar hossza",
+        "homopolar_A": "a drót keresztmetszete",
+        "homopolar_T": "forgatónyomaték",
+        "homopolar_B": "tér a mágnesben, a remanenciája",
+        "homopolar_r": "a mágnes sugara",
+        "homopolar_Phi": "fluxus a körön át",
+        "homopolar_Bz": "tér a tengely mentén",
+        "homopolar_rho": "távolság a tengelytől",
+        "homopolar_tau": "a levegő forgatónyomatéka",
+        "homopolar_f": "közegellenállási erő drótméterenként",
+        "homopolar_radii": "távolság a tengelytől, a lábé és az érintkezésé",
+        "homopolar_h": "egy láb hossza",
+        "homopolar_rhoL": "a levegő sűrűsége",
+        "homopolar_omega": "szögsebesség",
+        "homopolar_Cd": "ellenállás-tényező, 1,2",
+        "homopolar_d": "a drót vastagsága",
+        "homopolar_J": "a keret tehetetlenségi nyomatéka",
+        "homopolar_t": "idő",
+        "homopolar_k": "tolóerő amperenként, Φ/2π",
+        "homopolar_Rsum": "teljes ellenállás",
+        "homopolar_tauf": "súrlódás",
+        "homopolar_c": "légellenállás a szögsebesség négyzetére vetítve"
+      }
+    }
+  }
+}

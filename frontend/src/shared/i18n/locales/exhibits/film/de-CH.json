@@ -1,0 +1,122 @@
+{
+  "experiments": {
+    "film": {
+      "at": {
+        "rings": "Zwei Drahtringe werden zusammen in Seifenlauge getaucht und langsam auseinandergezogen. Zwischen ihnen spannt sich eine Seifenhaut, in der Mitte eingeschnürt wie eine Taille.",
+        "waist": "Je weiter die Ringe auseinander sind, desto schmaler wird die Taille. Bei etwa zwei Dritteln des Ringdurchmessers springt die Haut plötzlich um: In jedem Ring bleibt eine flache Scheibe zurück."
+      },
+      "view": "Zwei Ringe von der Seite, dazwischen die Seifenhaut; der rechte Ring lässt sich ziehen oder mit den Pfeiltasten verschieben",
+      "play": {
+        "title": "Auseinanderziehen",
+        "hint": "Ziehen Sie den rechten Ring nach rechts oder links, oder wählen Sie ihn mit der Tabulatortaste und verschieben Sie ihn mit den Pfeiltasten, mit der Umschalttaste zentimeterweise. Gestrichelt quer durch die Haut: ihre Taille.",
+        "dip": "Neu eintauchen",
+        "ring": "Rechter Ring",
+        "distance": "Abstand der Ringe",
+        "distance_hint": "Von Ringmitte zu Ringmitte.",
+        "radius": "Radius der Ringe",
+        "radius_hint": "Beide Ringe sind gleich gross.",
+        "thin": "Die schmale Form zeigen",
+        "thin_hint": "Zu jedem Abstand passt noch eine zweite, schmalere Haut. Sie ist instabil: Die Seifenhaut nimmt sie nie an.",
+        "caption": "Von der Seite, im Massstab: Ringe von {{diameter}} cm Durchmesser. «Neu eintauchen» setzt die Ringe wieder nahe zusammen.",
+        "least": "Die Haut hat die kleinste mögliche Fläche: {{area}} cm²; zwei flache Scheiben hätten {{discs}} cm².",
+        "held": "Zwei flache Scheiben hätten jetzt weniger Fläche, {{discs}} cm² statt {{area}} cm². Die Haut bleibt trotzdem – noch.",
+        "torn": "Gerissen: In jedem Ring ist eine flache Scheibe zurückgeblieben. Zusammengeschoben bleiben es Scheiben; tauchen Sie die Ringe neu ein."
+      },
+      "figures": {
+        "neck": "Taille (Radius)",
+        "area": "Fläche der Haut",
+        "discs": "Zwei Scheiben",
+        "tear": "Reisst bei"
+      },
+      "model": {
+        "intro": "Eine Seifenhaut zieht sich auf die kleinste Fläche zusammen, die ihr Rand erlaubt: Ihre Energie ist die Oberflächenspannung mal die Fläche. Zwischen zwei gleichen Ringen auf einer Achse ist das ein Katenoid, eine um die Achse gedrehte Kettenlinie – dieselbe Kurve wie die der hängenden Kette beim Bogen.",
+        "catenoid": "Der Radius der Haut im Abstand z von ihrer Taille; c ist der Radius der Taille.",
+        "rings": "Die Haut muss an beiden Ringen ankommen: Das legt die Taille c fest – sofern es eine gibt.",
+        "ratio": "Mit t = h/(2c) bleibt eine Gleichung für t allein. Ihre rechte Seite steigt zuerst und fällt dann wieder.",
+        "peak": "Am höchsten ist sie, wo t·tanh t = 1, bei t ≈ 1.1997: Dort ist h/R ≈ 1.3255. Darunter passen zwei Häute zwischen die Ringe, eine breite und eine schmale, darüber keine.",
+        "area": "Die Fläche der Haut und die der zwei Scheiben, die eine gerissene Haut zurücklässt.",
+        "two": "Die breite Haut ist stabil, die schmale nicht: Angestossen fällt sie zur breiten zurück oder reisst. Beim Reissabstand laufen beide zusammen; die Taille ist dann auf 55 % des Ringradius geschrumpft."
+      },
+      "symbols": {
+        "r": "Radius der Haut",
+        "z": "Abstand von der Taille, längs der Achse",
+        "c": "Radius der Taille",
+        "R": "Radius der Ringe",
+        "h": "Abstand der Ringe",
+        "t": "halber Abstand der Ringe, in Radien der Taille",
+        "hmax": "grösster Abstand, bei dem eine Haut mit Taille die Ringe erreicht",
+        "A": "Fläche der Haut",
+        "discs": "Fläche der zwei Scheiben"
+      },
+      "sweet": {
+        "least": "Der Trick: Die Haut zieht sich immer auf die kleinste Fläche zusammen, die sie erreichen kann. Ab 1.055 Ringradien, bei Ringen von 5 cm ab 5.28 cm, hätten zwei flache Scheiben zwar weniger Fläche. Doch um dorthin zu kommen, müsste die Haut zuerst grösser werden: Darum bleibt sie.",
+        "tear": "Ab 1.3255 Ringradien, bei Ringen von 5 cm ab 6.63 cm, erreicht keine Haut mit Taille mehr beide Ringe. Die Taille schnürt sich zu, und die Haut springt in die zwei Scheiben. Kurz davor hat sie ein Fünftel mehr Fläche als die beiden.",
+        "equal_tile": "Scheiben kleiner ab h/R",
+        "tear_tile": "Reisst ab h/R",
+        "t_tile": "t mit t·tanh t = 1",
+        "seen": "So ist es auch an echten Seifenhäuten: Ito und Sato (2010) haben gefilmt, wie der Sprung zu den Scheiben dort ausbleibt, wo sie weniger Fläche hätten. Die Haut hält bis kurz vor dem Reissabstand und schnürt sich dann in einem Augenblick zu."
+      },
+      "chart": {
+        "hint": "Die Fläche der Haut im Vergleich zu den zwei Scheiben, je nach Abstand der Ringe: die breite, stabile Haut, die schmale, instabile, und die Scheiben. Wo die beiden Häute zusammenlaufen, enden die Kurven: Dort reisst die Haut.",
+        "wide": "breite Haut (stabil)",
+        "thin": "schmale Haut (instabil)",
+        "discs": "zwei Scheiben",
+        "area": "Fläche / zwei Scheiben",
+        "distance": "Abstand / Ringradius"
+      },
+      "computed": {
+        "system": "Die Seite sucht zu jedem Abstand das t, indem sie ein Intervall immer wieder halbiert, einmal links und einmal rechts vom Gipfel bei t·tanh t = 1, und rechnet daraus die Taille und die Fläche. Nichts läuft hier in der Zeit: Die Hand gibt den Abstand vor. Gerechnet wird in Ihrem Browser, mit denselben Formeln wie im Rechenkern der Seite.",
+        "left_out": "Weggelassen: die Schwerkraft, die eine echte Haut ein wenig durchhängen lässt; die Dicke der Haut, ihr Abfliessen und dass sie auch einmal vorzeitig platzt; der Draht der Ringe, hier eine Linie; und wie sich die Taille zuschnürt, wenn sie keinen Halt mehr hat."
+      }
+    },
+    "checks": {
+      "cases": {
+        "film": {
+          "tear": {
+            "title": "Der Reissabstand",
+            "setting": "Ringe von 5 cm Radius, 6.5 cm auseinander: Ziehen Sie den rechten Ring weiter.",
+            "reads": "Der grösste Abstand, bei dem y₀ = a·cosh(x₀/a) noch eine Lösung hat, liegt bei u = coth u; dort ist h/R = 2x₀/y₀ = 2·csch u.",
+            "why": "Prüft, wo die Seite die Haut reissen lässt: bei 1.32549 Radien, an Ringen von 5 cm bei 6.6274 cm – an der Antwort der Seite selbst halbiert, nicht an ihrer Konstante."
+          },
+          "critical_area": {
+            "title": "Die Fläche kurz vor dem Reissen",
+            "setting": "Ringe von 5 cm Radius, 6.6 cm auseinander, nahe am Reissabstand.",
+            "reads": "Beim Reissabstand liegt die Taille bei a = R/cosh u; Ito und Satos Flächenformel gibt dort die Fläche, verglichen mit den zwei Scheiben, 2πR².",
+            "why": "Prüft die Fläche, die die Seite der Haut gibt, wo es am meisten darauf ankommt: 1.19968-mal die zwei Scheiben, gleich der Zahl u selbst."
+          },
+          "flat": {
+            "title": "Einen Radius auseinander: die breite Haut",
+            "setting": "Ringe von 5 cm Radius, 5 cm auseinander.",
+            "reads": "Bei x₀ = ½ und y₀ = 1 hat 1 = a·cosh(1/(2a)) zwei Lösungen. Die flache, a = 0.8483…, hat die Fläche A = 5.9917…; an Ringen von 5 cm ist jede Fläche 25 cm² mal so gross.",
+            "why": "Prüft die Fläche der Haut, die die Seite zeigt: 149.795 cm², an MathWorlds Beispiel nachgerechnet."
+          },
+          "deep": {
+            "title": "Einen Radius auseinander: die schmale Haut",
+            "setting": "Ringe von 5 cm Radius, 5 cm auseinander; schalten Sie die schmale Form ein.",
+            "reads": "Die tiefe Lösung, a = 0.2350…, ist die schmale Haut mit der grösseren Fläche, A = 6.8456…: kein Minimum.",
+            "why": "Prüft die gestrichelte schmale Form der Seite: ihre Taille von 1.1755 cm an Ringen von 5 cm."
+          },
+          "equal": {
+            "title": "Ab wann zwei Scheiben weniger Fläche hätten",
+            "setting": "Ringe von 5 cm Radius, 5.4 cm auseinander, knapp dahinter.",
+            "reads": "Die Fläche der Haut gleich der zweier Scheiben: u·√(u² − 1) + cosh⁻¹u − u² = 0 mit u = y₀/a; dann ist h/R = 2·cosh⁻¹(u)/u.",
+            "why": "Prüft, wo die Seite von «kleinste mögliche Fläche» zu «Zwei flache Scheiben hätten jetzt weniger Fläche» wechselt: bei 1.05539 Radien, an Ringen von 5 cm bei 5.2770 cm."
+          }
+        }
+      },
+      "symbols": {
+        "film_u_tear": "u = x₀/a beim grössten Abstand",
+        "film_u_equal": "u = y₀/a, Ringradius in Radien der Taille",
+        "film_x0": "halber Abstand der Ringe",
+        "film_y0": "Radius der Ringe",
+        "film_R": "Radius der Ringe",
+        "film_hmax": "grösster Abstand mit Haut",
+        "film_h0": "Abstand, bei dem Haut und Scheiben gleich viel Fläche haben",
+        "film_a": "Radius der Taille",
+        "film_A": "Fläche der Haut",
+        "film_S": "Fläche der Haut",
+        "film_Abar": "Fläche der Haut über die der zwei Scheiben"
+      }
+    }
+  }
+}

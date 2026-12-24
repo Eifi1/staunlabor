@@ -1,0 +1,185 @@
+{
+  "experiments": {
+    "yeast": {
+      "at": {
+        "flask": "En 1913, T. Carlson publia comment la levure croît dans le moût, mesurée heure par heure : 9,6 unités au début, 661,8 après 18 heures. D’abord, chaque heure en ajoutait plus que la précédente, puis moins, et à la fin presque rien.",
+        "play": "Voici une fiole de cette levure, un point pour deux unités. Réglez sa vitesse de croissance, ce que la fiole peut contenir et ce qu’il y a au début, et comparez votre courbe avec les mesures de Carlson.",
+        "end": "Puis récoltez : chaque heure la même quantité. Combien pouvez-vous en prendre sans vider la fiole ?"
+      },
+      "view_flask": "La fiole avec la levure en points",
+      "view_course": "La levure dans la fiole au fil des heures, avec les mesures de Carlson",
+      "view_pace": "Ce qui repousse par heure selon la quantité dans la fiole, avec la récolte",
+      "view_trick": "À quelle vitesse croît une unité de levure selon la quantité dans la fiole",
+      "flask": {
+        "hour": "Heure {{hour}}",
+        "amount": "{{n}} unités",
+        "grows": "croît de {{n}} / h",
+        "taken": "récolte {{n}} / h"
+      },
+      "course": {
+        "axis_hours": "heures",
+        "axis_amount": "levure (unités)",
+        "harvest": "récolte {{n}} par heure",
+        "watershed": "en dessous, elle se vide : {{n}}",
+        "caption": "La ligne est le modèle, le gros point l’heure actuelle ; les petits points ont été mesurés par Carlson. En tirets raides : la même levure sans limite ; en tirets horizontaux : ce que la fiole contient."
+      },
+      "pace": {
+        "axis_amount": "levure dans la fiole (unités)",
+        "axis_growth": "croissance par heure",
+        "caption": "Ce qui repousse par heure selon la quantité dans la fiole : le plus quand elle est à moitié pleine. Les petits points sont les heures de Carlson. Avec récolte : là où la colline dépasse sa ligne, il y en a de plus en plus, ailleurs de moins en moins ; si la ligne passe au-dessus du sommet, la fiole se vide."
+      },
+      "trick": {
+        "axis_amount": "levure dans la fiole (unités)",
+        "axis_growth": "croissance par unité et par heure",
+        "free": "sans limite : toujours r = {{r}}",
+        "caption": "À quelle vitesse croît une unité de levure selon la quantité dans la fiole : la droite du modèle, et les 18 heures de Carlson en points, chacune ln(N₂/N₁) au-dessus de la moyenne de ses deux quantités. En tirets : la même levure sans limite."
+      },
+      "play": {
+        "title": "Croître et récolter",
+        "hint": "« Lancer » fait défiler les heures, « À la fin » saute là où plus rien ne change ou bien où la fiole est vide. « Comme en 1913 » remet la levure de Carlson, sans récolte. Cherchez la plus grande récolte qui dure.",
+        "as_1913": "Comme en 1913",
+        "to_end": "À la fin",
+        "per_hour": "par h",
+        "rate": "Croissance r",
+        "rate_hint": "À quelle vitesse la levure croît tant que la fiole est presque vide : de cette part d’elle-même par heure. Le repère : 0,5355, la levure de Carlson selon Pearl.",
+        "capacity": "La fiole contient K",
+        "capacity_hint": "Le plus de levure qu’il puisse y avoir, dans les unités de Carlson. Les repères : 665 selon Pearl, et 432, 65 % de cela, comme avec 1,2 % d’alcool ajouté chez Richards.",
+        "start": "Au début",
+        "start_hint": "Combien de levure entre dans la fiole à l’heure 0. On peut aussi dépasser K : alors elle diminue. Le repère : 9,9, la courbe de Pearl ; Carlson a mesuré 9,6.",
+        "harvest": "Récolte H",
+        "harvest_hint": "Ce que vous retirez chaque heure, en continu et toujours autant, tant qu’il en reste.",
+        "from": "Récolte dès l’heure",
+        "from_hint": "La récolte commence à cette heure. Le repère : 18, la dernière mesure de Carlson, la fiole presque pleine. Essayez aussi de commencer tôt.",
+        "caption": "La fiole, un point pour deux unités de levure. Leur nombre vient du modèle ; l’endroit où ils flottent, du dessin.",
+        "doubled_tile": "Premier doublement",
+        "turn_tile": "À moitié pleine après",
+        "most_tile": "Croissance maximale",
+        "settles_tile": "Se stabilise à",
+        "empty_tile": "Vide à l’heure",
+        "misses_tile": "Écart aux mesures",
+        "free_tile": "Fioles pleines sans limite après 18 h",
+        "speeds": {
+          "1": "1 s = 1 h",
+          "3": "1 s = 3 h",
+          "10": "1 s = 10 h"
+        },
+        "status": {
+          "start": "{{n}} unités de levure dans la fiole. Après {{doubled}} heures, il y en a le double.",
+          "growing": "Heure {{hour}} : {{n}} unités ; il en pousse {{grown}} par heure, et de plus en plus.",
+          "slowing": "Heure {{hour}} : {{n}} unités, plus qu’à moitié pleine. Il en pousse encore {{grown}} par heure, et de moins en moins.",
+          "full": "Heure {{hour}} : {{n}} unités, {{share}} % de ce que contient la fiole. Il ne pousse presque plus rien.",
+          "above": "Heure {{hour}} : {{n}} unités, plus que les {{k}} que contient la fiole. Elles diminuent jusqu’à tenir.",
+          "lasting": "Heure {{hour}} : {{n}} unités. On en récolte {{taken}} par heure, il en repousse {{grown}}. Cela dure : à la fin, il en reste {{settles}}.",
+          "emptying": "Heure {{hour}} : {{n}} unités. On en récolte {{taken}} par heure, il n’en repousse que {{grown}}. Cela ne dure pas : à l’heure {{empty}}, la fiole est vide.",
+          "empty": "La fiole est vide depuis l’heure {{empty}}. Là où il n’y a plus de levure, il n’en repousse pas."
+        }
+      },
+      "model": {
+        "intro": "Le modèle ne compte pas les cellules une à une, mais la quantité N dans la fiole, dans les unités de Carlson. Il centrifugeait la levure et en mesurait le volume et la masse ; selon Raymond Pearl, qui réimprima les nombres en 1925, ils sont très exactement proportionnels au nombre de cellules. Ce que le sucre, la chaleur et l’alcool font à la levure tient en deux nombres : à quelle vitesse elle croît tant qu’il y en a peu (r), et combien la fiole en contient (K).",
+        "free": "Tant qu’il y a assez de place, la levure croît en proportion de sa quantité : deux fois plus de levure en donne deux fois plus de nouvelle. Elle double alors encore et encore dans le même temps t₂.",
+        "free_numbers": "Pour la levure de Carlson, Pearl trouva r = 0,5355 par heure, donc t₂ = 1,29 heure. Si cela continuait ainsi, il y aurait après 18 heures 229 fioles pleines au lieu d’une.",
+        "logistic": "L’équation logistique, posée en 1838 par Pierre-François Verhulst, freine cela par la part 1 − N/K, la place encore libre : 1 dans la fiole vide, ½ à moitié pleine, zéro à N = K. Alors plus rien ne s’ajoute.",
+        "alcohol": "D’où vient la limite ? Sans doute pas de ce que le sucre est épuisé. La levure transforme le sucre en alcool, et celui-ci, selon Richards (1928) et Gause (1934), tue les jeunes bourgeons alors qu’il reste du sucre ; Klem (1933) les contredit : avec si peu d’alcool, il ne vit aucun effet. Avec 1,2 % d’alcool ajouté, Richards n’obtint que 65 % de levure. Ici, ce serait K = 432.",
+        "curve": "La solution est une courbe en S : d’abord presque comme sans limite, la plus raide à la moitié de la fiole, après le temps t½, puis de plus en plus plate vers K.",
+        "curve_numbers": "Dans ce calcul, la levure de Carlson met 1,32 heure pour son premier doublement, 2,05 du quart à la moitié, et à partir de la moitié elle ne double plus jamais. La fiole est à moitié pleine après 7,8 heures ; il pousse alors 89 unités par heure. Carlson en mesura 93,4 dans la meilleure heure, la huitième, et 2,2 dans la dernière.",
+        "harvest": "Qui retire H chaque heure le retranche de la croissance. Celle-ci est la plus grande dans la fiole à moitié pleine, r·K/4. On ne peut pas récolter durablement davantage.",
+        "harvest_numbers": "Pour la levure de Carlson, c’est 89,0 par heure. En récoltant dès l’heure 18, 89 tient encore tout juste : le stock descend lentement à 338. Une unité de plus, 90, et la fiole est vide à l’heure 122,8 ; avec 100, elle l’est à l’heure 44,2.",
+        "levels": "En dessous, il y a deux quantités où il repousse exactement H. Vers la plus haute, N₊, le stock revient de lui-même. Sous la plus basse, N₋, il repousse moins que ce qu’on récolte, et il s’épuise.",
+        "levels_numbers": "Avec une récolte de 50, ce sont 552,6 et 112,4. Le moment où l’on commence compte donc aussi : à l’heure 5, il y a 120 unités, et la même récolte dure ; à l’heure 4, seulement 76, et la fiole est vide à l’heure 6,8.",
+        "stock": "Avec récolte, l’équation décrit plutôt un stock de poissons qu’une fiole ; r·K/4 s’y appelle le rendement maximal durable. Dans une vraie fiole, l’alcool resterait, et la levure ne repousserait pas ainsi. Dans la pêche aussi, ce rendement passe pour dangereux : après une mauvaise année, à récolte égale, le stock ne cesse de diminuer."
+      },
+      "computed": {
+        "system": "Tout le modèle est une équation différentielle du premier ordre pour N. Comme r, K et H sont fixes, elle se résout sous forme close, sans pas de temps : jusqu’à la récolte par la courbe en S, ensuite ainsi :",
+        "solution": "u est la quantité mesurée à partir de K/2, s le temps depuis le début de la récolte. Si H dépasse r·K/4, w² devient négatif et la tangente hyperbolique une tangente : il n’y a alors plus de quantité où le stock s’arrête.",
+        "solved": "La fiole est vide à u = −K/2 ; cette heure aussi découle de la formule. À titre d’essai, la même équation a été calculée à petits pas (Runge-Kutta) : les quantités concordent sur dix chiffres. Le navigateur calcule les mêmes formules.",
+        "misses": "L’écart moyen de la courbe aux 19 mesures de Carlson : la moyenne quadratique des distances.",
+        "fit_numbers": "Avec les nombres de Pearl, c’est 3,6 unités ; il indique 3,59. Un ajustement propre par moindres carrés, K = 663,0, r = 0,5470 et 9,1 unités au début, arrive à 3,2. Vous pouvez chercher vous-même avec les curseurs.",
+        "source": "Le travail de Carlson lui-même n’a pas été lu ici, seulement la réimpression de Pearl de 1925. L’équation y porte 66,5 au lieu de 665, et « jours » au lieu d’heures ; mais la table est calculée avec 665, et d’autres qui réimpriment les nombres de Carlson donnent des heures.",
+        "left_out": "Laissé de côté : les premières heures, où la levure fraîchement semée ne croît souvent guère ; les jours suivants, où les cellules meurent ; le sucre et l’alcool comme grandeurs propres ; les cellules isolées et le hasard. La levure vivante est plus que deux nombres : si le moût, la chaleur ou la souche changent, r et K changent."
+      },
+      "sweet": {
+        "trick": "Personne ne freine la levure ; elle se prend elle-même la place. Plus il y en a, plus chaque unité croît lentement, et cela selon une droite : de r dans la fiole vide à zéro dans la fiole pleine. Au début, le rythme est élevé et la levure rare ; à la fin, l’inverse. Le produit des deux, la croissance, est le plus grand au milieu.",
+        "numbers": "Les mesures de Carlson suivent la droite : dans la troisième heure, une unité croissait de 0,49 par heure ; dans la huitième, la fiole à moitié pleine, encore de 0,31 ; dans la dernière, de 0,003. C’est au début que les points se dispersent le plus : avec si peu de levure, une petite erreur de mesure compte beaucoup."
+      },
+      "symbols": {
+        "N": "levure dans la fiole, dans les unités de Carlson",
+        "N0": "levure au début",
+        "r": "taux de croissance tant qu’il y a peu de levure",
+        "t": "temps depuis le début",
+        "t2": "temps de doublement sans limite",
+        "K": "le plus que la fiole peut contenir",
+        "thalf": "temps jusqu’à ce que la fiole soit à moitié pleine",
+        "H": "récolte : ce qu’on retire par heure",
+        "Hmax": "plus grande récolte qui dure",
+        "Nplus": "quantité où le stock se stabilise",
+        "Nminus": "quantité sous laquelle il s’épuise",
+        "u": "quantité mesurée à partir de K/2 : N − K/2",
+        "u0": "la même au début de la récolte",
+        "s": "temps depuis le début de la récolte",
+        "w": "distance des deux quantités N₊ et N₋ à K/2",
+        "tau": "grandeur auxiliaire qui croît avec le temps",
+        "Delta": "distance moyenne de la courbe aux mesures",
+        "C": "mesure de Carlson à l’heure h",
+        "h": "heure de la mesure, de 0 à 18"
+      }
+    },
+    "checks": {
+      "cases": {
+        "yeast": {
+          "pearl": {
+            "title": "506,9 après dix heures",
+            "setting": "La levure de Carlson avec les nombres de Pearl : K = 665, r = 0,5355 par heure, 9,9 au début, sans récolte; après 10 heures.",
+            "reads": "Pearl, 1925 : la courbe lisse est y = 66,5/(1 + e^(4,1896 − 0,5355x)), y la quantité de levure, x le temps en jours. Sa table : à 10, observé 513,3, calculé 506,9 ; écart quadratique moyen 3,59. Lomen et Lovelock donnent les mêmes mesures en heures.",
+            "why": "Vérifie la courbe de la page avec la table de Pearl lui-même. Le 66,5 imprimé donnerait 50,7 : une coquille pour 665. On admet une demi-unité du dernier chiffre, 0,05 sur 506,9."
+          },
+          "steepest": {
+            "title": "La meilleure heure de Carlson : 93,4",
+            "setting": "La levure de Carlson avec les nombres de Pearl : K = 665, r = 0,5355 par heure, 9,9 au début, sans récolte; après 8 heures.",
+            "reads": "Les mesures de Carlson dans la table de Pearl : 257,3 après 7 et 350,7 après 8 heures, soit 93,4 de plus. Dans aucune autre heure il n’en a poussé autant.",
+            "why": "Vérifie le modèle avec la mesure elle-même : dans cette heure, la courbe gagne 87,8, soit 5,9 % de moins. En moyenne, elle s’écarte de 3,59 d’une mesure, de 5,1 pour une différence de deux ; on admet le double, 10,9 %."
+          },
+          "doubling": {
+            "title": "Deux fois plus après environ 1,3 heure",
+            "setting": "La levure de Carlson avec les nombres de Pearl : K = 665, r = 0,5355 par heure, 9,9 au début, sans récolte; au début.",
+            "reads": "Wikipédia : ce qui croît à taux constant double en un temps fixe : le logarithme naturel de 2 divisé par le taux. Dans l’équation logistique, c’est le début, r·P.",
+            "why": "Vérifie le premier doublement que montre la page avec ln 2/0,5355 = 1,294 heure. Il prend 1,323 heure, 2,2 % de plus, car la fiole n’est pas tout à fait vide : 1,5 % de la place est pris au début, 3,0 % à la fin. Cela ne peut freiner davantage ; on admet 3 %."
+          },
+          "fastest": {
+            "title": "Au plus 89 par heure",
+            "setting": "La levure de Carlson avec les nombres de Pearl : K = 665, r = 0,5355 par heure, 9,9 au début, sans récolte; après 7,8 heures, à moitié pleine.",
+            "reads": "Wikipédia : la récolte maximale durable est un quart de la capacité fois le taux de croissance, H = K·r/4. Elle se trouve là où la population croît le plus vite, à la moitié de la capacité.",
+            "why": "Vérifie la croissance que montre la page pour la fiole à moitié pleine : 665·0,5355/4 = 89,03 par heure. Il n’en repousse jamais davantage : c’est donc aussi la plus grande récolte qui dure. Exact aux arrondis près."
+          },
+          "settles": {
+            "title": "Récolte 50 : il reste 552,6",
+            "setting": "La levure de Carlson avec les nombres de Pearl, dès l’heure 18 une récolte de 50 par heure ; montrée à l’heure 48.",
+            "reads": "Wikipédia : avec une récolte constante H, dN/dt = rN(1 − N/K) − H ; à l’équilibre, il repousse autant qu’on récolte. Sous le rendement maximal durable, une population stable s’établit si le départ était assez grand.",
+            "why": "Vérifie où descend le stock de la page après une longue récolte avec l’équilibre à la main : 332,5·(1 + √(1 − 50/89,03)) = 552,6. Calculé 102 heures après le début.",
+            "step": "La source donne l’équilibre, pas sa solution. rN(1 − N/K) = H est une équation du second degré pour N, de solutions K/2·(1 ± √(1 − 4H/(rK))) ; à la plus grande, il repousse moins si le stock monte et plus s’il baisse : c’est la stable."
+          },
+          "emptied": {
+            "title": "Récolte 100 : vide à l’heure 44,2",
+            "setting": "La levure de Carlson avec les nombres de Pearl, dès l’heure 18 une récolte de 100 par heure ; montrée à son début.",
+            "reads": "Wikipédia : si l’on prélève constamment plus que le rendement maximal durable, la population décline jusqu’à l’extinction. L’équation est dN/dt = rN(1 − N/K) − H.",
+            "why": "Vérifie l’heure à laquelle la page montre la fiole vide avec une somme à la main : chaque unité met 1/(H − croissance) heure à partir ; des 662,2 de l’heure 18 à zéro, 26,2 heures en tout. On admet 10⁻⁹.",
+            "step": "Aucune source ne donne l’heure. De dN/dt = rN(1 − N/K) − H suit dt = dN/(rN(1 − N/K) − H) ; sommé sur N de 662,2 à zéro (règle de Simpson, 2000 pas), cela donne le temps."
+          }
+        }
+      },
+      "symbols": {
+        "yeast_N": "levure dans la fiole, dans les unités de Carlson",
+        "yeast_K": "le plus que la fiole peut contenir",
+        "yeast_r": "taux de croissance tant qu’il y a peu de levure",
+        "yeast_t2": "temps de doublement sans limite",
+        "yeast_Hmax": "plus grande récolte qui dure",
+        "yeast_H": "récolte : ce qu’on retire par heure",
+        "yeast_Nplus": "quantité où le stock se stabilise",
+        "yeast_N10": "levure après 10 heures",
+        "yeast_C78": "mesures de Carlson après 7 et 8 heures",
+        "yeast_N78": "la même chose dans le modèle",
+        "yeast_t0": "heure à laquelle la fiole est vide",
+        "yeast_N18": "levure au début de la récolte, à l’heure 18"
+      }
+    }
+  }
+}

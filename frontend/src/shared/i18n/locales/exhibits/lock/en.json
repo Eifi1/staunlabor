@@ -1,0 +1,148 @@
+{
+  "experiments": {
+    "lock": {
+      "at": {
+        "pins": "Inside a door lock sits a cylinder that is meant to turn. Five little pins stop it: springs push them down into it from above. Each pin is cut through crosswise, each at a different place.",
+        "key": "The key lifts the pins, each as far as its edge is high at that spot. When all the cuts lie exactly at the cylinder's edge, the way is free. Here the lock is cut open, and you decide how deep the key is cut at each place.",
+        "history": "The idea is old: locks with wooden pins may have existed in Egypt around 2000 BC; there it was enough to lift the pins far enough. Since a patent of 1805 too far will not do either, and in 1861 Linus Yale junior patented the flat key with a jagged edge."
+      },
+      "view_scene": "The lock cut open from the side with key and pins, and beside it from the front",
+      "view_chart": "The number of keys for four to seven pins",
+      "play": {
+        "title": "Cut the key",
+        "hint": "Set each cut so that a ✓ stands under its pin, then turn. Or try a random key.",
+        "turn": "Turn",
+        "stranger": "Random key",
+        "other_lock": "Another lock",
+        "line": "Shear line",
+        "caption": "On the left the lock cut open: the key lifts the pins, springs push them back. The number under each pin is the depth of the cut; ✓ means right, ↑ lifted too high, ↓ too low. On the right the cylinder from the front. With a master key there is a spacer in every pin: so it has two cuts.",
+        "kind": "The lock opens with",
+        "kinds": {
+          "single": "one key",
+          "master": "a master key too"
+        },
+        "cut": "Keys cut to measure",
+        "own": "Key that fits",
+        "master_key": "Master key",
+        "mixed_key": "Half and half",
+        "cut_at": "Cut {{pin}}",
+        "cut_hint": "1 is the shallowest cut and lifts the pin highest. Every step deeper lowers it by the same amount.",
+        "pins": "Pins",
+        "pins_hint": "Four to seven are usual. Every change here makes a new, random lock.",
+        "depths": "Depths per cut",
+        "depths_hint": "Makers cut in fixed steps only; four to ten are usual.",
+        "step": "Largest step to the neighbour",
+        "step_hint": "Two cuts side by side may differ by at most this many steps. At the far right everything is allowed.",
+        "keys": "Possible keys",
+        "of_all": "of {{all}} without the rule for neighbours",
+        "opening": "Of these turn this lock",
+        "one_in": "A stranger's fits: 1 in",
+        "bits": "Information in the key",
+        "bit": "bits",
+        "status": {
+          "fits": "All {{pins}} pins have a cut at the shear line at once: nothing holds the cylinder any more, it turns.",
+          "master": "The master key turns it too: every pin has a second cut, and all {{pins}} now lie at the shear line.",
+          "mixed": "It turns, though this is neither the lock's own key nor the master key: every pin has one of its cuts at the shear line, and that is all the lock checks.",
+          "blocked": "Right: {{at}} of {{pins}} pins. Too high: {{high}}, too low: {{low}}. The cylinder is blocked.",
+          "steep": "Cuts {{first}} and {{second}} are {{apart}} steps apart, {{step}} are allowed. No maker cuts such a key; here it does not count as one."
+        }
+      },
+      "chart": {
+        "all": "all rows of cuts",
+        "keys": "allowed",
+        "mastered": "with master key",
+        "pins": "Pins",
+        "caption": "How many keys there are with seven depths: every line up is ten times as many. Dashed, how many allowed keys there are to each one that fits when every pin is also cut for a master key."
+      },
+      "model": {
+        "intro": "The cylinder turns only when no pin reaches across its edge, the shear line. For that, every pin has to lie with its cut exactly there. So the key is nothing but a row of numbers: how deep it is cut under each pin.",
+        "fits": "The lock turns when every cut of the key is as deep as its pin demands, all of them at once. A single wrong one is enough to keep it shut.",
+        "all": "For each pin there are D depths, and each can go with any at the next pin. With five pins and seven depths that makes 16,807 keys.",
+        "rule": "Not every one of these rows is of use: next to a very shallow cut a very deep one has no room for the flank between them. So makers limit the step.",
+        "step": "Two cuts side by side may be at most m steps apart. The page takes an example of the computer scientist Matt Blaze: seven depths, four steps at most.",
+        "rule_numbers": "Of the 16,807 keys this leaves 10,483, some 62%. With a sixth pin it would be 65,449.",
+        "master": "If a master key is to fit too, every pin is cut through a second time: once for the lock's own key, once for the one that opens the whole house. But the pins know nothing of each other. Each is content with either of its two cuts.",
+        "chance": "With two cuts a pin, all mixtures of the two keys therefore turn the lock, with five pins 32 instead of the two that were meant. If every allowed key is equally common, a stranger's fits with the probability K over N: in the example 1 in 328, without a master key 1 in 10,483.",
+        "real": "A real lock is more than this model. Its slot has a profile that most foreign keys do not even enter. The pins have a little play, and keys wear. Nor do makers use every allowed row. Blaze gives several thousand to several million keys for typical locks."
+      },
+      "computed": {
+        "system": "All of this is whole numbers: for each pin the page compares the depth of the cut with the one demanded. It counts the allowed keys exactly, without writing them down, pin by pin.",
+        "recursion": "How many allowed rows end at pin i with depth a? At the first pin one each. For the next, add up all those whose last depth is at most m steps away. At the last pin the sum is N. This count is derived, and checked against trying out every row.",
+        "bits": "How many yes-or-no questions the lock asks the key: 13.4 bits in the example, with a master key for all five pins only 8.4. Each additional cut costs one bit here.",
+        "drawn": "New locks and strangers' keys are drawn by lot, every allowed row equally likely. The master key differs from the lock's own at every pin.",
+        "left_out": "Left out: play and wear, the slot's profile, and that makers avoid some rows. The rows of the example locks are made up. How to open a lock without its key is not a subject here."
+      },
+      "sweet": {
+        "all_at_once": "In this model the lock notices one thing only: whether all pins are right at once. It does not say which one is wrong or how close it was. That is why the possibilities multiply from pin to pin: a sixth pin turns 10,483 keys into 65,449, a good six times as many. A real lock is not quite so discreet, for its pins have some play.",
+        "master": "With a master key the same multiplying works against the lock. Each pin is now twice as easily content, five together 32 times: instead of one in 10,483, one in 328 fits. Even with six pins it is only one in 1023. Safer, but dearer, are two cylinders in every lock, one for each key."
+      },
+      "symbols": {
+        "a": "depth of the cut under pin i (1 = shallowest)",
+        "c": "depth that pin i demands",
+        "P": "number of pins",
+        "D": "number of possible depths",
+        "m": "largest step allowed to the neighbour, in steps",
+        "K": "number of keys that turn the lock",
+        "p": "probability that a random key fits",
+        "N": "number of all allowed keys",
+        "w": "number of allowed rows that end at pin i with depth a",
+        "ab": "depths of two cuts side by side",
+        "B": "information in the key"
+      }
+    },
+    "checks": {
+      "cases": {
+        "lock": {
+          "all_rows": {
+            "title": "Five pins, seven depths: 16,807",
+            "setting": "The page's lock, the rule for neighbours not applied.",
+            "reads": "Without restrictions on neighbouring cuts the number of distinct keys is D to the power P.",
+            "why": "Checks how many rows of cuts there are at all. By hand: 7 · 7 · 7 · 7 · 7 = 16,807."
+          },
+          "four_steps": {
+            "title": "At most four steps apart: 10,483",
+            "setting": "The page's lock with five pins, seven depths and at most four steps to the neighbour.",
+            "reads": "In a system with seven depths the rule might require neighbouring cuts to be no more than four steps apart; a 1 next to a 7 would be forbidden.",
+            "why": "Checks the count pin by pin against trying out: with all 16,807 rows written down and the forbidden ones struck off, 10,483 are left.",
+            "step": "The source gives the rule, not the number of keys it leaves. That comes from checking every row one by one."
+          },
+          "ten_depths": {
+            "title": "Ten depths, at most seven steps: 79,666",
+            "setting": "Five pins with ten depths and at most seven steps to the neighbour.",
+            "reads": "If two cuts differ by more than the maker's number, the key will not work properly; for the brand Schlage the dealer gives 7. The number of depths typically ranges from four to ten.",
+            "why": "Checks the same count on a larger lock: of 100,000 rows, trying them all leaves 79,666.",
+            "step": "The sources give the rule and the number of depths, not the number of keys. It is counted by checking every row one by one."
+          },
+          "stranger": {
+            "title": "A stranger's key: 1 in 1024",
+            "setting": "Five pins, four depths, everything allowed, no master key; the key is wrong at the last pin only.",
+            "reads": "The number of possible unique keys gives the probability that a randomly cut key will operate a given lock.",
+            "why": "Checks the chance of a stranger's key. By hand: 4 · 4 · 4 · 4 · 4 = 1024 keys, and only one fits."
+          },
+          "lock_a": {
+            "title": "With a master key, five pins: 32 keys",
+            "setting": "Five pins, four depths; own key 1-1-1-1-1, master key 4-4-4-4-4, in the lock a mixture: 1-1-1-1-4.",
+            "reads": "The lock can be operated not only by 11111 and 44444 but by a total of 2 to the power 5 different keys, such as 11114 or 11141.",
+            "why": "Checks how many keys turn a lock that has a master key. By hand: 2 · 2 · 2 · 2 · 2 = 32."
+          },
+          "six_pins": {
+            "title": "With a master key, six pins: 64 keys",
+            "setting": "Six pins, seven depths, at most four steps; the master key differs at every pin.",
+            "reads": "A standard cylinder with six pins, designed for only one key, can be operated by up to 2 to the power 6 = 64 keys if every pin has two cuts.",
+            "why": "Checks the same with one pin more. The rows are chosen so that all 64 mixtures keep the rule for neighbours."
+          }
+        }
+      },
+      "symbols": {
+        "lock_D": "number of depths",
+        "lock_P": "number of pins",
+        "lock_N": "number of allowed keys",
+        "lock_m": "largest step to the neighbour",
+        "lock_a": "depth of cut i",
+        "lock_p": "chance of a stranger's key",
+        "lock_K": "keys that turn the lock",
+        "lock_Z": "number of all rows of cuts"
+      }
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "experiments": {
+    "chladni": {
+      "at": {
+        "plate": "Una placa cuadrada de metal está fijada por el centro sobre un vibrador, con arena esparcida encima. El vibrador se excita con un tono que sube despacio.",
+        "sand": "Con ciertos tonos la placa suena fuerte, y la arena corre a formar líneas y se queda quieta en ellas – con cada uno de esos tonos, un dibujo distinto."
+      },
+      "view": "La placa vista desde arriba con la arena encima",
+      "play": {
+        "title": "Elegir el tono",
+        "hint": "Elija uno de los tonos de la placa o recorra despacio con el regulador. Entre los tonos la arena apenas salta y no se forma ningún dibujo.",
+        "restrew": "Esparcir arena de nuevo",
+        "tones": "Los tonos con los que suena la placa",
+        "drive": "Tono del vibrador",
+        "drive_hint": "Logarítmico: cada paso igual es un intervalo musical igual.",
+        "sound_hint": "El tono del vibrador, fuerte cuando la placa suena, suave entre medias.",
+        "nearest": "Tono más cercano de la placa",
+        "swing": "Vibración en el centro",
+        "swing_hint": "Con qué fuerza vibra el centro de la placa, comparado con su vibración en el tono más grave."
+      },
+      "model": {
+        "intro": "Una placa delgada se dobla y su rigidez se resiste. Como en una cuerda, hay tonos con los que sigue vibrando sola; a cada uno le corresponde una forma con líneas que se quedan quietas.",
+        "plate": "La ecuación de la placa delgada: su rigidez a la flexión equilibra su inercia. Los bordes están libres.",
+        "tones": "Los tonos: λ solo depende de la forma; el tamaño y el material de la placa fijan la altura del tono.",
+        "driven": "Sacudida por el centro, la placa responde con la suma de sus formas, cada una tanto más cuanto más cerca está su tono del tono del vibrador, y solo si se mueve en el centro."
+      },
+      "symbols": {
+        "w": "cuánto se dobla la placa desde el reposo",
+        "d": "la rigidez a la flexión de la placa",
+        "rho": "la densidad del acero",
+        "h": "el grosor de la placa",
+        "omega": "la frecuencia angular de un tono",
+        "e": "el módulo de Young",
+        "nu": "el coeficiente de Poisson, aquí 0,3",
+        "f": "la altura del tono",
+        "lambda": "la cifra de una forma, igual para toda placa cuadrada",
+        "a": "el lado de la placa",
+        "phi": "la k-ésima forma de la placa",
+        "big_omega": "la frecuencia angular del vibrador",
+        "zeta": "la amortiguación de cada forma"
+      },
+      "sweet": {
+        "still": "La arena se junta donde la placa no vibra en absoluto: en las líneas nodales. En cualquier otro sitio salta hasta caer sobre una, y allí se queda.",
+        "tones": "Los tonos de una placa no son armónicos. Una placa de acero de 24 cm de lado y 1 mm de grosor, sacudida por el centro, suena a 102, 269 y 517 Hz – 2,62 y 5,05 veces el más grave, no el doble y el triple como una cuerda.",
+        "middle": "Sacudida por el centro, la placa solo muestra las formas que se mueven allí. Su tono más grave de todos, en el que se retuerce, tiene un nodo en el centro y se queda mudo.",
+        "history": "Ernst Chladni mostró las figuras en 1787. Sophie Germain encontró la ecuación de la placa y por ella ganó en 1816 el premio de la Academia de París; Gustav Kirchhoff corrigió en 1850 las condiciones de los bordes libres."
+      },
+      "computed": {
+        "system": "La flexión se escribe como suma de productos de polinomios de Legendre hasta el grado 20; según Ritz, las formas son aquellas en las que la energía es estacionaria. El servidor encuentra sus valores propios con las rotaciones de Jacobi, una vez, y envía las formas; la página las suma para cada tono. La prueba contrasta los primeros valores con la tabla de Leissa (13,468 · 19,596 · 24,270 · 34,801 · 63,686). La arena es una regla de dibujo: los granos saltan donde la placa vibra y se deslizan hacia donde está quieta.",
+        "left_out": "Se deja fuera: la sujeción del vibrador en el centro (su masa y rigidez desplazan un poco los tonos), el grosor de la placa frente a su tamaño, y cómo salta de verdad la arena."
+      }
+    },
+    "checks": {
+      "cases": {
+        "chladni": {
+          "lowest_tone": {
+            "title": "El tono más grave",
+            "setting": "La placa de la página, 24 cm y 1 mm de acero; el vibrador en el tono más grave que excita en el centro.",
+            "reads": "La tabla de Leissa da para la placa cuadrada libre λ = ωa²√(ρh/D) = 24,2702 para la vibración más grave que es simétrica respecto a las dos líneas medias y las dos diagonales; en hercios, f = λ/(2πa²)·√(D/(ρh)).",
+            "why": "Comprueba el método de Ritz, con el que la página busca las vibraciones, y la conversión a hercios: 102,43 Hz. La tabla y la página coinciden con una precisión de 4 · 10⁻⁸."
+          },
+          "second_tone": {
+            "title": "El segundo tono, no un armónico",
+            "setting": "El vibrador en el segundo tono, 268,8 Hz.",
+            "reads": "Según la tabla de Leissa, el segundo tono excitado es 63,6870/24,2702 veces más alto que el más grave, sean cuales sean el tamaño y el grosor de la placa.",
+            "why": "Comprueba una vibración más alta, independiente del acero y del tamaño: 2,624 veces más alto, no un múltiplo entero como en una cuerda. La desviación de 1,4 · 10⁻⁵ es de la tabla: la serie de Iguchi está cortada tras cinco términos, y el método de Ritz nunca queda por debajo del valor exacto, pero aquí queda por debajo de la tabla."
+          },
+          "sharpness": {
+            "title": "Lo nítido que es un tono",
+            "setting": "El vibrador 0,2 Hz por encima del tono más grave, donde el centro aún vibra el 70,7 % de lo que vibra en el tono.",
+            "reads": "Un tono tiene una anchura Δf = f/Q, medida donde la energía cae a la mitad; con la amortiguación ζ, Q = 1/(2ζ).",
+            "why": "Comprueba la amortiguación en la ley con la que la página hace responder a la placa: con ζ = 0,002, Q = 250, así que el tono más grave solo tiene 0,41 Hz de anchura.",
+            "step": "La fuente da Q para un oscilador único. Cerca del tono más grave, la placa vibra casi solo en esta forma; las otras nueve aportan 1,4 · 10⁻⁵."
+          },
+          "fourth_tone": {
+            "title": "El cuarto tono, ponderado con su masa",
+            "setting": "El vibrador en el cuarto tono, 711,1 Hz; leído en el recuadro que indica cuánto vibra el centro.",
+            "reads": "En su tono, cada forma vibra como un oscilador único, en el centro con φ(0)²·F/(μ·ω²·2ζ), donde μ = ∫φ² es la masa de esa forma. Frente al tono más grave, la fuerza y la amortiguación se cancelan.",
+            "why": "Comprueba que cada forma entra con su propia masa: el 4,70 % del tono más grave. Sin μ sería el 1,98 %, el error de la primera versión. Aquí μ se integra sobre la placa, no como en la página, como suma de los cuadrados de los coeficientes.",
+            "step": "La fuente trata un sistema de dos masas: la respuesta es la suma de las formas, y cada una responde en su tono con Q₁/K₁·1/(2ζ₁), donde Q₁ es la fuerza sobre la forma y K₁ su rigidez. Para la placa, la suma sobre las masas se convierte en una integral: K = μ·ω² y Q = φ(0)·F para una fuerza en el centro. Las formas φ son las de la página."
+          }
+        }
+      },
+      "symbols": {
+        "plate_lambda": "parámetro de frecuencia ωa²√(ρh/D)",
+        "plate_side": "el lado de la placa",
+        "plate_D": "la rigidez a la flexión de la placa",
+        "plate_rho": "densidad del acero, 7850",
+        "plate_h": "el grosor de la placa",
+        "plate_E": "módulo de Young, 200 GPa",
+        "plate_nu": "coeficiente de Poisson, 0,3",
+        "plate_f12": "el tono excitado más grave y el segundo",
+        "plate_Q": "factor de calidad del tono",
+        "plate_f1": "el tono excitado más grave",
+        "plate_df": "anchura del tono, entre los puntos de media energía",
+        "plate_zeta": "grado de amortiguación de cada forma, 0,002",
+        "plate_w0": "amplitud del centro en el tono k",
+        "plate_phi0": "desplazamiento de la forma k en el centro",
+        "plate_mu": "masa de la forma k, en unidades de ρh·(a/2)²",
+        "plate_omega": "frecuencia angular del tono k",
+        "plate_xi": "lugar en la placa, de −1 a 1"
+      }
+    }
+  }
+}

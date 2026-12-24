@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "maglev": {
+      "at": {
+        "track": "Bajo un vagón de tren hay imanes potentes. La vía está hecha de bobinas de alambre cerradas, una junto a otra y sin conexión a la red. Con el vagón parado no ocurre nada, y descansa sobre sus ruedas. Cuando avanza, los imanes despiertan una corriente en las bobinas, y esa corriente repele los imanes.",
+        "play": "Haga arrancar el vagón o elija usted su velocidad. ¿A partir de cuándo lo sostienen las bobinas? ¿Y qué ocurre si pesa más?"
+      },
+      "view_scene": "El suelo del vagón visto de lado: ruedas, imanes y, debajo, las bobinas de la vía con su corriente",
+      "view_chart": "La sustentación y el frenado de los imanes y la resistencia del aire según la velocidad, comparados con el peso",
+      "view_trick": "Una onda de los imanes a tres velocidades: dónde es más fuerte la corriente y cómo sostiene y frena",
+      "scene": {
+        "speed": "{{speed}} km/h →",
+        "gap": "de imanes a hilos: {{gap}} cm",
+        "lifts": "sostiene",
+        "brakes": "frena",
+        "track": "Vía: bobinas sin conexión a la red"
+      },
+      "chart": {
+        "up": "Fuerza, comparada con el peso",
+        "along": "velocidad en km/h",
+        "lift": "imanes: sostienen",
+        "drag": "imanes: frenan",
+        "air": "aire: frena",
+        "weight": "peso",
+        "caption": "Donde la sustentación alcanza el peso, el vagón despega. Después los imanes frenan cada vez menos. De una raya a la siguiente, la velocidad se multiplica por diez."
+      },
+      "trick": {
+        "speed": "{{speed}} km/h",
+        "lifts": "sostiene {{n}} %",
+        "brakes": "frena {{n}} %",
+        "caption": "Punto: la corriente viene hacia usted; cruz: se aleja. Cuanto más intenso el color, más fuerte es. Los porcentajes se refieren a la mayor sustentación a esta altura."
+      },
+      "play": {
+        "title": "Despegar",
+        "hint": "Haga arrancar el vagón y fíjese en lo que ocurre a paso de peatón. Después elija usted la velocidad y haga el vagón más pesado.",
+        "caption": "Un trozo del suelo del vagón, de algo más de un metro, con los imanes más planos de lo que son. Las flechas de los imanes indican hacia dónde mira su polo norte. Las líneas finas son el campo de los imanes solos. A partir de 1,8 km/h la vía pasa en el dibujo más despacio que en la realidad.",
+        "speed": "Velocidad",
+        "speed_hint": "Desde parado hasta 500 km/h. La marca: aquí despega el vagón.",
+        "mass": "Masa del vagón",
+        "mass_hint": "La marca: 40 t, como en el ejemplo de Post y Ryutov.",
+        "decay": "La corriente perdura",
+        "decay_hint": "Cuánto tarda la corriente de una bobina en bajar al 37 % si nada la impulsa. Un hilo más grueso alarga ese tiempo.",
+        "wave": "Onda de los imanes",
+        "wave_hint": "El patrón de los imanes se repite tras esta distancia. Cuanto más larga es, más abajo llega su campo.",
+        "carried_tile": "Parte del peso que llevan los imanes",
+        "gap_tile": "De imanes a centro de hilos",
+        "drag_tile": "Los imanes frenan con",
+        "air_tile": "El aire frena con",
+        "liftoff_tile": "Despega a",
+        "too_heavy": "pesa demasiado",
+        "hump_tile": "Mayor frenado de los imanes",
+        "hump_note": "a {{speed}} km/h",
+        "power_tile": "Potencia contra ese frenado",
+        "bounce_tile": "Vaivenes por segundo",
+        "on_wheels": "solo cuando flota",
+        "status": {
+          "still": "El vagón está parado sobre sus ruedas. Por las bobinas no circula corriente.",
+          "rolls": "El vagón rueda. Las ruedas llevan todavía el {{wheels}} % del peso. Despega a {{liftoff}} km/h.",
+          "never": "Este vagón se queda sobre las ruedas: incluso a gran velocidad los imanes sostienen como mucho {{most}} t, y él pesa {{mass}} t.",
+          "floats": "El vagón flota, con sus imanes a {{gap}} cm sobre el centro de los hilos. Estos imanes lo frenan con {{drag}} kN."
+        }
+      },
+      "model": {
+        "intro": "El modelo sigue el Inductrack, que Richard Post y Dmitri Ryutov describieron en el Lawrence Livermore National Laboratory. Nuestro vagón pesa 40 t. Lleva 2 m² de imanes, una superficie que hemos elegido nosotros. Cuando está sobre las ruedas, los imanes quedan a 3 cm del centro de los hilos.",
+        "lift": "Cuanto más rápido va el vagón, más sostienen las bobinas, hasta un límite. A la velocidad v_t es la mitad de ese límite; al doble, ya el 80 %. Si la corriente perdura mucho en la bobina, v_t es pequeña.",
+        "lift_numbers": "Si la corriente baja al 37 % en 80 ms, v_t es de 3,6 km/h, el paso de un peatón. Nuestro vagón despega a 3,8 km/h.",
+        "drag": "La misma corriente también frena. Sobre las ruedas, el frenado es máximo a v_t. Cuando el vagón flota, F es igual a su peso. Desde ahí el frenado disminuye cuanto más rápido va.",
+        "drag_numbers": "A 3,6 km/h los imanes frenan con 374 kN, tanto como pesan 38 t. A 500 km/h quedan 2,8 kN, mientras el aire frena con 58 kN. Contra el frenado de los imanes, el vagón que flota necesita la misma potencia a cualquier velocidad, 390 kW. Donde estas corrientes solo frenan:",
+        "hump": "Este fuerte frenado antes de despegar es lo más difícil en el modelo. Se podría evitar: si al arrancar las ruedas mantuvieran los imanes a 10 cm de los hilos, frenarían como mucho con 64 kN. Si el vagón bajara solo a 36 km/h, serían 39 kN, ya flotando. Según Wikipedia, este frenado fue una de las razones por las que en Japón se abandonó la repulsión pura.",
+        "limit": "Esto sostendrían los imanes a la altura y a una velocidad muy grande. B₀ es el campo justo debajo de ellos. Hacia abajo se debilita deprisa, tanto más cuanto más corta es su onda λ.",
+        "limit_numbers": "Con 1 tesla, 2 m² y 3 cm son 76 t. Si la onda midiera 20 cm en vez de 50, quedarían 25 t, y el vagón nunca dejaría las ruedas.",
+        "height": "Si las bobinas sostienen más que el peso, el vagón sube. Entonces el campo en los hilos se debilita, hasta que las dos fuerzas son iguales.",
+        "height_numbers": "A 10 km/h son 5,1 cm, a 500 km/h 5,6 cm. A partir de ahí, ir más rápido apenas lo eleva más.",
+        "bounce": "Si se empuja hacia abajo el vagón que flota, las bobinas lo repelen con más fuerza. Si se levanta, con menos. Así vuelve por sí solo y oscila estas veces por segundo.",
+        "bounce_numbers": "Aquí son 2,5 oscilaciones por segundo, pese lo que pese el vagón. Lo que las calma no está en el modelo.",
+        "pulling": "Otros trenes se sostienen por atracción. En el Transrapid hay electroimanes debajo de un carril de acero que tiran del tren hacia él. Eso funciona incluso parado. Pero si un imán se acerca un poco al carril, tira con más fuerza y tiende a acercarse todavía más. Por eso un sistema de control debe ajustar la corriente sin cesar.",
+        "japan": "Como nuestro vagón, el SCMaglev japonés flota sobre corrientes que él mismo despierta. Sus imanes son superconductores. Según Wikipedia, rueda hasta que a 150 km/h se eleva 10 cm. Este flota sin velocidad alguna:",
+        "motor": "Lo que impulsa el tren suelen ser otras bobinas en la vía, esta vez conectadas a la red. Su campo magnético recorre la vía y arrastra los imanes del tren. Lo mismo, pero en círculo:"
+      },
+      "computed": {
+        "system": "Todo se deduce de la corriente en una bobina sobre la que pasan los imanes.",
+        "circuit": "A la derecha está el impulso: el campo en la bobina cambia al ritmo de los imanes que pasan. A la izquierda, lo que la corriente debe vencer: la bobina se opone a todo cambio (L), y el hilo tiene una resistencia (R). L dividido por R es el tiempo τ.",
+        "solution": "Así se reparte la corriente a lo largo de los imanes, comparada con la más fuerte a una velocidad muy grande. La parte con el seno sostiene, la parte con el coseno frena. Menos significa: se aleja de usted.",
+        "solved": "De ahí salen las fuerzas y la altura directamente, sin pasos de tiempo. Para cada velocidad, la página muestra lo que resulta en una marcha uniforme. Al arrancar, la velocidad se duplica cada 1,2 s para que se vea bien el paso de peatón. Ningún tren real arranca así.",
+        "left_out": "El motor es aquí tan fuerte como haga falta, y las ruedas ruedan sin rozamiento. El vagón no oscila ni se desvía hacia un lado. La fila de imanes no tiene extremos. Los hilos son finos, y su resistencia no aumenta cuando el campo cambia deprisa. Para el aire, Post y Ryutov estiman 8 MW a 500 km/h; nosotros hacemos crecer la fuerza con el cuadrado de la velocidad. Según su trabajo del año 2000, no se había construido ningún tren así a tamaño real, solo un modelo pequeño sobre 20 m de vía."
+      },
+      "sweet": {
+        "late": "La corriente llega tarde, y justo eso levanta el tren. Si el vagón va despacio, la corriente es más fuerte bajo los imanes verticales. Allí el campo atraviesa el hilo en vertical, y la fuerza actúa solo a lo largo de la vía: frena. Si va deprisa, las bobinas, perezosas, no pueden seguir el ritmo. La corriente es máxima un cuarto de onda más tarde, bajo los imanes horizontales. Allí el campo corre a lo largo de la vía, y la fuerza apunta hacia arriba.",
+        "numbers": "A 3,6 km/h las bobinas alcanzan la mitad de su mayor sustentación y frenan con la misma fuerza, el 50 % cada una. A un tercio de esa velocidad sostienen el 10 % y frenan con el 30 %. A ocho veces esa velocidad son el 98 % y el 12 %.",
+        "halbach": "También los imanes están colocados con ingenio. Cada uno está girado 90° respecto a su vecino. Así sus campos se refuerzan abajo, donde están las bobinas, y casi se anulan arriba. Se llama disposición de Halbach."
+      },
+      "symbols": {
+        "F": "sustentación de las bobinas",
+        "Finf": "límite de la sustentación a velocidad muy grande",
+        "v": "velocidad del vagón",
+        "vt": "velocidad a la que se alcanza la mitad del límite",
+        "tau": "tiempo en que una corriente sin impulso baja al 37 %",
+        "lambda": "onda de los imanes: distancia tras la que se repite su patrón",
+        "k": "2π dividido por la onda",
+        "D": "frenado de los imanes",
+        "A": "superficie de los imanes",
+        "B0": "campo justo debajo de los imanes",
+        "mu0": "constante magnética",
+        "y": "distancia de los imanes al centro de los hilos",
+        "m": "masa del vagón",
+        "g": "aceleración de caída libre",
+        "f": "oscilaciones por segundo",
+        "I": "corriente en la bobina",
+        "L": "inductancia de la bobina: cuánto se opone a los cambios",
+        "R": "resistencia de la bobina",
+        "Phi0": "mayor flujo magnético por la bobina",
+        "omega": "ritmo al que cambia el campo, como ángulo por segundo",
+        "t": "tiempo",
+        "x": "lugar a lo largo de los imanes en el sentido de la marcha, 0 bajo uno que apunta hacia abajo",
+        "Iinf": "corriente más fuerte a velocidad muy grande"
+      }
+    },
+    "checks": {
+      "cases": {
+        "maglev": {
+          "power": {
+            "title": "Flotar a 500 km/h",
+            "setting": "40 t, onda de 50 cm, la corriente decae en 115 ms, 500 km/h.",
+            "reads": "Post y Ryutov: si la sustentación es 200 veces el frenado, un vagón de 40 000 kg necesita menos de 300 kW para flotar a 500 km/h.",
+            "why": "Comprueba el frenado al flotar: el peso dividido por 200 y multiplicado por la velocidad da 272 kW. El tiempo de 115 ms se ha elegido para que la relación sea exactamente 200 según su ecuación 12."
+          },
+          "walk": {
+            "title": "Basta el paso de un peatón",
+            "setting": "40 t, onda de 50 cm, la corriente decae en 80 ms, 3,6 km/h.",
+            "reads": "Post y Ryutov: con 1 newton de sustentación por vatio, un valor típico, la velocidad de transición es de 1 m/s o 3,6 km/h.",
+            "why": "Comprueba la velocidad a la que las bobinas sostienen la mitad de su límite. Para ello, la corriente decae exactamente en 79,6 ms."
+          },
+          "eighty": {
+            "title": "El doble de rápido: 80 %",
+            "setting": "100 t, onda de 50 cm, la corriente decae en 80 ms, 7,2 km/h.",
+            "reads": "Post y Ryutov: con solo el doble de la velocidad de transición, la sustentación ya alcanza el 80 % de su límite.",
+            "why": "Comprueba cómo crece la sustentación con la velocidad. Con 100 t el vagón pesa demasiado a propósito, para que siga sobre las ruedas y la distancia no cambie."
+          },
+          "most": {
+            "title": "Lo que sostienen 2 m² de imanes",
+            "setting": "40 t, onda de 50 cm, parado.",
+            "reads": "Post y Ryutov, ecuación 16: la sustentación por superficie a partir del campo, la onda y la distancia. Con 1 tesla, B₀²/μ₀ equivale al peso de 80 t sobre cada metro cuadrado.",
+            "why": "Comprueba el límite de la sustentación a la altura de las ruedas: 76,4 t."
+          },
+          "takeoff": {
+            "title": "Despegue a 3,8 km/h",
+            "setting": "40 t, onda de 50 cm, la corriente decae en 80 ms, 3,8 km/h.",
+            "reads": "Post y Ryutov, ecuaciones 10 y 16: la sustentación a partir de la velocidad, el campo y la distancia. Para comparar: según Wikipedia, el SCMaglev japonés despega a 150 km/h.",
+            "why": "Comprueba la altura que muestra la página: dividiendo por mitades se busca la menor velocidad a la que supera 3 cm, 3,756 km/h.",
+            "step": "Despegar significa: sustentación igual al peso. De F∞/(1 + (v_t/v)²) = m g sale (v_t/v)² = F∞/(m g) − 1. F∞ equivale a 76,36 t y el vagón pesa 40 t; eso da 0,909. Así, v es 3,581 km/h dividido por √0,909."
+          },
+          "height": {
+            "title": "A qué altura flota",
+            "setting": "40 t, onda de 50 cm, la corriente decae en 80 ms, 500 km/h.",
+            "reads": "Post y Ryutov, ecuación 16: a gran velocidad la sustentación por superficie disminuye con la distancia como e^(−2ky).",
+            "why": "Comprueba la altura a toda velocidad: 5,57 cm. La fórmula a mano vale para una velocidad infinita; a 500 km/h falta aún un 0,004 %. Se admite un 0,01 %.",
+            "step": "Al flotar, la sustentación es igual al peso: A B₀²/μ₀ · e^(−2ky) = m g. Despejando y: y = ln(A B₀²/(μ₀ m g))/(2k). En el logaritmo está 162,3 t entre 40 t, es decir 4,06, y 2k es 25,13 por metro."
+          }
+        }
+      },
+      "symbols": {
+        "maglev_P": "potencia contra el frenado de los imanes",
+        "maglev_m": "masa del vagón",
+        "maglev_g": "aceleración de caída libre",
+        "maglev_v": "velocidad del vagón",
+        "maglev_q": "sustentación dividida por frenado",
+        "maglev_vt": "velocidad a la que se alcanza la mitad del límite",
+        "maglev_K": "sustentación por vatio: 1 N/W",
+        "maglev_F": "sustentación de las bobinas",
+        "maglev_Finf": "límite de la sustentación a velocidad muy grande",
+        "maglev_A": "superficie de los imanes: 2 m²",
+        "maglev_B0": "campo justo debajo de los imanes: 1 T",
+        "maglev_mu0": "constante magnética",
+        "maglev_k": "2π dividido por la onda de los imanes",
+        "maglev_y": "distancia de los imanes al centro de los hilos"
+      }
+    }
+  }
+}

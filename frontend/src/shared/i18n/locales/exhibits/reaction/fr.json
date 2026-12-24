@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "reaction": {
+      "at": {
+        "dish": "Dans un bécher, on agite un liquide clair contenant un colorant dissous. Il est rouge. Soudain il devient bleu, puis lentement rouge à nouveau – et quelques minutes plus tard bleu encore, de lui-même, encore et encore, longtemps.",
+        "layer": "Versé en couche mince dans une boîte plate, le même liquide fait plus : des anneaux bleus partent de points isolés et disparaissent là où deux se rencontrent. Là où un anneau est rompu, ses extrémités s’enroulent en spirales. Un classique du cours de chimie."
+      },
+      "play": {
+        "title": "Le bécher agité",
+        "hint": "Réglez le facteur f et observez la couleur et les deux concentrations en dessous : le bécher se calme-t-il, ou continue-t-il à changer ?",
+        "view": "Le bécher de côté, son liquide coloré selon la part du catalyseur oxydé",
+        "caption": "Rouge : le catalyseur réduit. Bleu : oxydé.",
+        "clock": "{{min}} min",
+        "speed_60": "Une minute par seconde",
+        "speed_240": "Quatre minutes par seconde",
+        "f": "Facteur f",
+        "f_hint": "Combien de bromure l’étape lente forme pour chaque ion de catalyseur qu’elle réduit à nouveau : le frein de la réaction.",
+        "regime_flashing": "Il continue à changer : rouge, un éclair bleu, lentement rouge à nouveau – le mélange au repos est instable.",
+        "regime_starting": "Le mélange au repos est instable, mais de peu : l’oscillation croît si lentement qu’elle ne s’allume pas deux fois en 25 minutes.",
+        "regime_resting_red": "Il se calme et reste rouge : le mélange au repos est stable, le catalyseur réduit.",
+        "regime_resting_blue": "Il se calme et reste bleu : le mélange au repos est stable, le catalyseur oxydé."
+      },
+      "figures": {
+        "growth": "Plus grande partie réelle des valeurs propres",
+        "low": "Change à partir de f =",
+        "high": "Change jusqu’à f =",
+        "period": "Devient bleu toutes les"
+      },
+      "chart": {
+        "x": "HBrO₂ (x)",
+        "z": "Catalyseur oxydé (z)",
+        "amount": "Quantité, mise à l’échelle",
+        "time": "Temps",
+        "growth": "Plus grande partie réelle des valeurs propres",
+        "f": "Facteur f"
+      },
+      "layer": {
+        "title": "La couche mince",
+        "hint": "Touchez la boîte pour oxyder un point. Glissez à travers une onde bleue pour en effacer une partie, et observez ses extrémités.",
+        "view": "La couche mince dans sa boîte ronde, vue d’en haut",
+        "caption": "Chaque cellule calculée : un toucher lance une onde, un glissé efface.",
+        "fresh": "Couche fraîche"
+      },
+      "model": {
+        "intro": "Le bromate oxyde l’acide malonique en milieu acide, et un catalyseur – la ferroïne, rouge réduite, bleue oxydée – transporte des électrons en chemin. Field et Noyes ont réduit le mécanisme à cinq étapes : l’Oregonator. HBrO₂ se multiplie lui-même et oxyde le catalyseur. Le catalyseur oxydé est réduit à nouveau par l’acide malonique, ce qui libère du bromure, qui détruit HBrO₂. Le frein arrive tard, et la réaction oscille.",
+        "equations": "Le bromure est rapide et fixé à sa valeur stationnaire (Tyson et Fife). Il reste deux équations : HBrO₂ croît de lui-même et est détruit en proportion du catalyseur oxydé ; le catalyseur suit HBrO₂ et est réduit à nouveau.",
+        "scales": "Les échelles viennent des constantes de vitesse et des concentrations de Field : ε = 0,00992, q = 0,0000762, et un τ vaut 50 s. Le facteur f est le bouton.",
+        "rest": "Le mélange a un état de repos : z égal à x, et x la racine positive d’une équation du second degré.",
+        "eigen": "Si le mélange peut y rester, la jacobienne à l’état de repos en décide : sa trace T et son déterminant D donnent les deux valeurs propres.",
+        "edges": "D est positif pour tout f. C’est donc T qui décide : là où il est positif, tout petit écart croît et le mélange ne peut pas rester au repos – il oscille. Avec les nombres de Field, c’est le cas entre f = 0,505 et f = 2,397, où une paire de valeurs propres complexes traverse l’axe imaginaire (Hopf). Plus l’étape organique est lente, plus l’intervalle s’élargit, vers 0,5 < f < 1 + √2. À f = 1, les deux valeurs propres sont réelles et positives : l’écart croît tout de suite, la plus grande à 96 par τ.",
+        "left": "Laissé de côté : le rythme propre du bromure. Avec les nombres de Field, il n’est pas beaucoup plus rapide que le catalyseur, et les trois équations complètes oscillent 4 % plus lentement, toutes les 7,74 τ au lieu de 7,45. Laissés de côté aussi : la quantité totale de catalyseur (z n’en est pas limité), les réactifs consommés au fil des heures et l’air au-dessus du bécher."
+      },
+      "computed": {
+        "step": "Euler implicite : chaque pas prend les vitesses à sa fin. Multipliée par x₁ + q, c’est une équation cubique en x₁ avec exactement une racine positive, que la méthode de Newton trouve par le haut.",
+        "stiff": "Les équations sont raides : sur la branche basse, x s’ajuste jusqu’à 180 000 fois plus vite que z ne change. Runge-Kutta n’y resterait stable qu’avec des pas inférieurs à 1,5·10⁻⁵ τ. Euler implicite est stable pour tout pas et prend 2,5·10⁻⁴ τ ; il n’est que du premier ordre, si bien que sa période est trop courte de 1,2·10⁻⁴.",
+        "layer": "La couche mince : la même réaction dans chacune de 100 × 100 cellules, distantes de 0,4, x et z se répandant vers les quatre voisines, tous deux aussi vite. Chaque pas de 0,03 τ répand d’abord, puis réagit, implicitement comme dans le bécher.",
+        "layer_left": "La couche a ses propres nombres : ε = 0,05, q = 0,002 et f = 2,5, au-delà de sa limite supérieure, pour qu’elle reste au repos jusqu’à ce qu’un point soit oxydé. Avec l’ε de Field, les fronts seraient encore plus raides et demanderaient une grille bien plus fine. Laissés de côté : la profondeur de la couche, l’air au-dessus, les bulles ; les ondes ne sont à l’échelle ni dans l’espace ni dans le temps."
+      },
+      "sweet": {
+        "intro": "L’astuce est dans les valeurs propres à l’état de repos. Là où la plus grande a une partie réelle positive, le mélange ne peut pas rester au repos : le moindre écart croît jusqu’à parcourir la grande boucle – un éclair bleu, un rouge lent, un éclair.",
+        "unstable": "À f = {{f}}, la plus grande partie réelle vaut {{re}} par τ : le mélange au repos est instable, et le bécher devient bleu toutes les {{period}} minutes.",
+        "slow": "À f = {{f}}, la plus grande partie réelle ne vaut que {{re}} par τ : instable, mais l’oscillation croît trop lentement pour s’allumer deux fois dans les 25 minutes montrées.",
+        "stable": "À f = {{f}}, la plus grande partie réelle vaut {{re}} par τ : tout écart s’éteint, et le bécher reste au repos.",
+        "loop": "La boucle elle-même est de la chimie : HBrO₂ se fabrique lui-même, vite ; le catalyseur suit lentement (ε est petit) ; et le bromure qui l’arrête ne vient que lorsque le catalyseur est réduit à nouveau – tard."
+      },
+      "symbols": {
+        "x": "HBrO₂, mis à l’échelle",
+        "z": "le catalyseur oxydé, mis à l’échelle",
+        "f": "le facteur : bromure par ion de catalyseur réduit",
+        "eps": "combien le catalyseur est plus lent que HBrO₂",
+        "q": "le poids de l’étape propre du bromure",
+        "tau": "temps, mis à l’échelle",
+        "t": "temps",
+        "ab": "bromate et acide malonique",
+        "XZ": "HBrO₂ et le catalyseur oxydé",
+        "k": "les constantes de vitesse des cinq étapes",
+        "rest": "l’état de repos",
+        "lambda": "une valeur propre",
+        "TD": "trace et déterminant de la jacobienne",
+        "ab_j": "à quelle vitesse x répond à un changement de x et de z",
+        "h": "le pas",
+        "x0": "l’état avant le pas",
+        "x1": "l’état après",
+        "R": "la vitesse de réaction de HBrO₂",
+        "laplace": "la diffusion entre cellules",
+        "u": "x ou z dans la cellule i, j",
+        "delta": "la distance entre cellules"
+      }
+    },
+    "checks": {
+      "cases": {
+        "reaction": {
+          "rates": {
+            "title": "Les équations de vitesse telles que publiées",
+            "setting": "Facteur f = 1, comme la page s’ouvre ; un mélange avec 0,1 mM de HBrO₂ et 1 mM de catalyseur oxydé, un pas d’Euler implicite de 10⁻⁹ τ.",
+            "reads": "Les vitesses d’action de masse de Field et Noyes : d[X]/dt = k₁AY − k₂XY + k₃AX − 2k₄X², avec le bromure Y à sa valeur stationnaire, où d[Y]/dt = 0.",
+            "why": "Vérifie à la fois la mise à l’échelle, les constantes de vitesse de Field et la réduction à deux équations : 1,436·10⁻⁴ mol/(l·s) par les deux chemins. La vitesse du pas est celle de sa fin, 5·10⁻⁸ plus loin.",
+            "step": "La première source donne les équations de vitesse, la deuxième et la troisième la mise à l’échelle et les nombres de Field, la quatrième la valeur stationnaire du bromure sous forme mise à l’échelle. Ici dY/dt = 0 est résolu à la main pour Y, Y = ½·f·k_c·B·Z/(k₁A + k₂X), et la vitesse mise à l’échelle du moteur de calcul est reconvertie avec X = x·k₃A/(2k₄) et t = τ/(k_c·B)."
+          },
+          "resting": {
+            "title": "Au-delà de la limite supérieure, le mélange reste au repos",
+            "setting": "Facteur f = 3 ; le bécher depuis son état de repos, poussé, lu à la fin des 25 minutes que montre la page.",
+            "reads": "Au repos, les deux équations s’arrêtent : z = x et x(1 − x) = f·x(x − q)/(x + q), donc x² + (f + q − 1)x − q(1 + f) = 0.",
+            "why": "Vérifie que l’état de repos de la boucle temporelle est celui des équations : x = 1,524·10⁻⁴, rouge. La poussée s’est éteinte ; les 4·10⁻¹³ sont de l’arrondi.",
+            "step": "La source donne les deux équations ; les deux vitesses mises à zéro, il reste l’équation du second degré, résolue par la formule habituelle."
+          },
+          "growth": {
+            "title": "Un petit écart croît à la valeur propre",
+            "setting": "Facteur f = 2,3, juste à l’intérieur de la limite supérieure ; l’état de repos poussé de 10⁻⁷, calculé comme sur la page, lu aux deux premiers maxima.",
+            "reads": "Près de l’état de repos, un écart croît comme e^(Re λ·τ), λ = (T ± √(T² − 4D))/2 à partir de la trace et du déterminant de la jacobienne ; ici la paire est complexe, donc Re λ = T/2.",
+            "why": "Vérifie la jacobienne contre la boucle temporelle : 2,873 par τ à la main, 2,863 dans la boucle. Les 3,5·10⁻³ sont l’amortissement propre d’Euler implicite sur un écart qui tourne, h·(Im²λ − Re²λ)/2 par τ.",
+            "step": "La première source donne les équations, la deuxième les valeurs propres d’une matrice 2×2, la troisième qu’une paire complexe qui traverse zéro est la limite. La jacobienne est calculée à la main à l’état de repos (z = x) : T = a − 1 et D = −a − b, a et b comme sur la page."
+          },
+          "edge": {
+            "title": "Où le changement s’arrête",
+            "setting": "Comme la page s’ouvre, k_c = 1/(M·s) ; lu dans l’encadré « Change jusqu’à f = ».",
+            "reads": "À la limite, la partie réelle de la paire complexe passe par zéro : la trace T s’annule. En éliminant f par l’état de repos, T = 0 devient 2x³ − (1 − ε + 2q)x² + 2q(1 − q)x + (1 − ε)q² = 0.",
+            "why": "Vérifie la limite que donne la page par un second chemin : le moteur de calcul coupe T en deux en f, cette vérification résout la cubique en x et la reconvertit en f. 2,3965 par les deux chemins.",
+            "step": "Les sources disent que les limites sont des points de Hopf, où la partie réelle d’une paire complexe traverse zéro. Avec z = x et f = (1 − x)(x + q)/(x − q) tirés de l’état de repos, T = 0 est la cubique ci-dessus ; sa plus petite racine au-dessus de q est la limite supérieure."
+          },
+          "limit": {
+            "title": "La limite d’une étape organique lente",
+            "setting": "Pas sur la page : k_c un millionième de celui de Field, donc ε vaut 10⁻⁸.",
+            "reads": "Quand k_c → 0, l’intervalle d’instabilité tend vers 0,5 < f < 1 + √2.",
+            "why": "Vérifie la limite dans son cas limite : 2,4135 contre 1 + √2 = 2,4142. La limite de la source fait aussi tendre q vers zéro ; le q de Field de 7,6·10⁻⁵ garde la limite 3,1·10⁻⁴ plus bas."
+          },
+          "period": {
+            "title": "Bleu toutes les 6,2 minutes",
+            "setting": "Facteur f = 1, comme la page s’ouvre ; le dernier intervalle entre deux éclairs dans les 25 minutes que montre la page.",
+            "reads": "Les deux équations de Field avec ses nombres, calculées par un Euler implicite propre à la vérification à 10⁻³ et 5·10⁻⁴ τ et extrapolées au pas zéro : 2·T(h/2) − T(h).",
+            "why": "Vérifie la période que donne la page, et son pas : 6,2065 minutes extrapolées, 6,2057 sur la page. Euler implicite est du premier ordre et donne une période trop courte de 1,2·10⁻⁴ au pas de la page.",
+            "step": "Les sources donnent les équations, les nombres de Field et τ = k_c·B·t, donc un τ vaut 50 s. Aucune source ne donne la période à ces nombres ; elle est calculée ici et extrapolée."
+          }
+        }
+      },
+      "symbols": {
+        "reaction_X": "HBrO₂",
+        "reaction_Y": "le bromure",
+        "reaction_Z": "le catalyseur oxydé",
+        "reaction_AB": "bromate et acide malonique",
+        "reaction_k": "les constantes de vitesse des étapes",
+        "reaction_f": "le facteur f",
+        "reaction_t": "temps",
+        "reaction_x": "HBrO₂, mis à l’échelle",
+        "reaction_z": "le catalyseur oxydé, mis à l’échelle",
+        "reaction_q": "le poids de l’étape propre du bromure",
+        "reaction_eps": "combien le catalyseur est plus lent que HBrO₂",
+        "reaction_lambda": "une valeur propre de la jacobienne au repos",
+        "reaction_TD": "sa trace et son déterminant",
+        "reaction_kc": "la constante de vitesse de l’étape organique",
+        "reaction_period": "la période",
+        "reaction_h": "le pas",
+        "reaction_tau": "temps, mis à l’échelle"
+      }
+    }
+  }
+}

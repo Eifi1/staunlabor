@@ -1,0 +1,199 @@
+{
+  "experiments": {
+    "cartpole": {
+      "view": "A cart on a rail, seen from the side: on it stand one, two or three links hinged one on the other, with a weight at each end.",
+      "at": {
+        "cart": "On a cart that runs along a rail, one, two or three links stand upright, hinged one on the other. Left alone they topple at once. A controller measures their angles and moves the cart under them, as a hand balances a broom on a fingertip.",
+        "push": "It catches a nudge. When the links hang down, it swings them up and catches them at the top. If the controller is too slow or acts too late, they fall: the more links, the faster and sooner it must act.",
+        "here": "A classic of control engineering. Here the links are 20 cm long with 100 g each. The drive accelerates the cart by at most 20 m/s², about 2 g, to at most 2 m/s, and the rail is 1 m long. The numbers are chosen, not measured."
+      },
+      "play": {
+        "title": "The cart and its links",
+        "hint": "Choose the links and the controller's sample rate and latency. Nudge, switch the controller off, let it swing them up – or pull on the top weight.",
+        "swing": "Swing up",
+        "nudge": "Nudge",
+        "on": "Controller on",
+        "off": "Controller off",
+        "upright": "Set upright",
+        "links": "Links",
+        "caption": "Dashed, the vertical above the cart; at the rail's ends, the stops. The top weight can be pulled with a mouse or a finger.",
+        "rate": "Controller's sample rate",
+        "rate_hint": "How often a second the controller measures and sets a new command; in between the drive holds the last one.",
+        "latency": "Latency",
+        "latency_hint": "How long a command takes from the measurement to the drive, rounded to whole samples. The controller knows it and plans with it."
+      },
+      "links": {
+        "1": "One link",
+        "2": "Two links",
+        "3": "Three links"
+      },
+      "status": {
+        "holding": "The controller keeps the links up.",
+        "swinging": "The controller swings the links up.",
+        "off": "The controller is off: the drive brakes the cart, and the links fall freely.",
+        "fell": "Fallen: a link has tipped past the horizontal, and the controller has given up.",
+        "lost": "Lost: the links strayed too far from their path, and the controller has given up.",
+        "rail": "At the rail's end: the cart has run into the stop and stands still; the controller has given up."
+      },
+      "verdict": {
+        "holds": "With this sample rate and latency the controller catches the nudge.",
+        "falls": "With this sample rate and latency the links fall after the nudge."
+      },
+      "figures": {
+        "angle": "Link {{n}}, from the vertical",
+        "cart": "Cart, from the middle",
+        "samples": "Latency in samples",
+        "eigen": "Largest eigenvalue of the closed loop, size",
+        "least": "Lowest sample rate without latency",
+        "most": "Most latency at this rate"
+      },
+      "motion": {
+        "angle": "Link {{n}}",
+        "angles": "Angle from the vertical",
+        "cart": "Cart",
+        "time": "Time",
+        "caption": "The last ten seconds: the links' angles on the left axis, the cart's place dashed on the right."
+      },
+      "map": {
+        "latency": "Latency",
+        "rate": "Sample rate",
+        "here": "here",
+        "caption": "Below each area's edge the controller catches the nudge, above it the links fall. Computed at 15 sample rates from 2 to 200 Hz; in between the edge is drawn straight."
+      },
+      "model": {
+        "intro": "Each link is a light rod with a weight at its end; θₖ is its angle from the vertical, positive to the right. The drive is stiff: the controller sets the cart's acceleration a, and the links do not push it back.",
+        "lagrange": "Lagrange's equations for the links on the accelerated cart. μₖ is the mass at and above link k, μₖⱼ the mass above the later of the two; C holds the centrifugal forces. While the cart does not accelerate, the links' energy is kept.",
+        "top": "Near the vertical the equations become linear, and their solutions grow like e^(λt):",
+        "poles": "For one link λ = √(g/l) = 7.00 per second, for two equal links 12.94 and 5.36, for three 17.56, 10.61 and 4.52. The fastest rate grows with every link: a small lean grows e-fold in 143 ms with one link, in 77 ms with two, in 57 ms with three.",
+        "sample": "The controller measures only at its samples and holds its command until the next one. Over one step T the state z, the cart's place, the angles and their speeds, then passes exactly into the next:",
+        "hold": "Φ and Γ come from a single matrix exponential; A and B are the linear equations near the vertical.",
+        "lqr_intro": "The controller is linear–quadratic: it chooses its commands so that a sum of deviations and accelerations is as small as it can be. The weights by Bryson's rule: the cart should stay within 50 cm and 2 m/s, each link within 0.2 rad and 2 rad/s, the command within 20 m/s².",
+        "lqr": "The discrete Riccati equation for P and from it the gain K; the command is u = −K·z.",
+        "late_intro": "When a command reaches the drive d steps after the measurement, the d commands on their way are part of the state, and the controller plans with them. The result is the same gain, applied to the state it expects d steps on:",
+        "late": "The closed loop's eigenvalues are then those without the latency and d more at naught: the latency moves none out of the unit circle. What makes a late controller fail is the drive. It has to catch a nudge that has grown for longer, and that takes more acceleration and more rail than it has.",
+        "swing_intro": "One link the controller swings up by its energy, after Åström and Furuta: the cart pumps energy in until it matches the energy at the top.",
+        "energy": "While E is below E₀, the cart moves so that the energy grows; it changes at −m·a·l·θ̇·cos θ. The acceleration is cut at 8 m/s². A pull to the middle (kₓ = 10/s², kᵥ = 5/s) keeps the cart on its rail; Åström and Furuta did not need it, their cart had no rail's end. Within 0.35 rad (20°) of the vertical the controller at the top takes over. At 100 Hz and 10 ms it catches the link after 1.62 s, and the cart stays within 31 cm.",
+        "path_intro": "Two and three links cannot be pumped up like this. As with Graichen, Treuer and Zeitz (two links) and with Glück, Eder and Kugi (three), the cart drives a path computed beforehand: its acceleration is a short sine series whose coefficients are chosen so that the links start hanging at rest and arrive upright at rest, the cart back in the middle.",
+        "path": "A boundary-value problem for the coefficients pᵢ. For two links the path takes 2.0 s and needs at most 12.6 m/s², 1.76 m/s and 42 cm of rail; for three 2.5 s, 12.2 m/s², 1.70 m/s and 30 cm. Glück and colleagues swing their 1.23 m tall triple pendulum up in 3.5 s; a pendulum's time grows with the root of its length.",
+        "track": "A path alone misses: near the vertical every small error grows. A second controller holds the links to the path. It runs the Riccati equation backwards along the path, starting from the controller at the top, and adds its correction to the path's acceleration; at the path's end the controller at the top takes over.",
+        "left_out": "Not in the model: friction in the hinges and the air, the mass of the rods and of the cart (the drive moves it whatever it carries), a drive that gives or slips, and noise in the measurements. The controller sees the state exactly, only late. The swing-up paths hold only for this page's links."
+      },
+      "symbols": {
+        "theta": "Link k's angle from the vertical, positive to the right",
+        "a": "The cart's acceleration, set by the drive",
+        "mu": "Mass at and above a link",
+        "l": "A link's length",
+        "g": "Gravity, 9.80665",
+        "c": "Matrix of the centrifugal forces",
+        "upright": "The equations near the vertical: inertia, gravity, drive",
+        "lambda": "Growth rate of a lean",
+        "z": "State: the cart's place, the angles, their speeds",
+        "u": "The controller's command, an acceleration",
+        "T": "Sample step, 1/f",
+        "ab": "The linear equations z′ = A·z + B·a",
+        "qr": "Weights of the deviations and of the command",
+        "p": "Solution of the Riccati equation",
+        "k": "The controller's gain",
+        "d": "Latency in samples",
+        "e": "The link's energy and the energy at the top",
+        "k_e": "Gain of the energy law",
+        "centre": "The cart's pull to the middle",
+        "xv": "The cart's place and speed",
+        "m": "Mass of a weight",
+        "p_i": "The path's coefficients",
+        "h_i": "Orders of the sine terms",
+        "T_s": "Duration of the swing-up",
+        "phi_j": "The equations along the path, over one step",
+        "star": "State and acceleration on the path",
+        "omega": "The links' angular speeds",
+        "held": "Acceleration the drive holds over the step",
+        "f": "Matrix of the closed loop, with the commands on their way",
+        "rho": "Size of the largest eigenvalue"
+      },
+      "computed": {
+        "system": "The whole state: the cart's place and speed, the angles and their angular speeds. Between two samples the drive holds the acceleration commanded d samples earlier, cut to its 2 m/s.",
+        "stepped": "Computed by the classical Runge–Kutta method in equal steps of at most 1 ms. When the cart reaches a stop it halts at once; that jerks the links round by M⁻¹·b·v.",
+        "riccati": "The Riccati equation is solved by doubling: each step doubles the planning horizon, and after a few dozen P is settled. Whether the closed loop is stable is told by the size of its largest eigenvalue:",
+        "gelfand": "Gelfand's formula: the matrix is squared thirty times and brought back to norm one each time. If ρ is below one, every small push dies away in the linear model.",
+        "paths": "The swing-up paths are computed once beforehand. The 2.0 or 2.5 s are cut into 16 pieces, and each piece's start becomes a further unknown (multiple shooting). Gauss–Newton with Levenberg and Marquardt's damping solves for the coefficients and the pieces, first with a small weight on the coefficients that picks a gentle path. It starts from angles running straight from hanging to upright and no acceleration.",
+        "map": "The map likewise: at 15 sample rates the latency is halved until the nudge is only just caught; each verdict is a run of 5 s. The verdict for your setting the browser computes itself."
+      },
+      "trick": {
+        "intro": "The same nudge costs the cart more with every link. The acceleration the controller commands after the nudge, at 100 Hz and 10 ms of latency:",
+        "accel": "The cart's acceleration",
+        "time": "Time after the nudge",
+        "caption": "A push of 0.005 N·s on the top weight: a free 100 g weight would move off at 5 cm/s.",
+        "why": "One link the cart catches with 4.1 m/s² and 1.9 cm of rail, two with 14.7 m/s² and 5.2 cm, three only with the drive's full 20 m/s² and 15.8 cm. The drive has no more. That is why one link takes a fifth of a second of latency at 100 Hz, two take 120 ms, three only 10 ms. Without latency one link needs 2 measurements a second, two need 5.1, three 22.5."
+      }
+    },
+    "checks": {
+      "cases": {
+        "cartpole": {
+          "pole": {
+            "title": "One link falls at √(g/l)",
+            "setting": "One link, 20 cm long, upright on the cart.",
+            "reads": "Near the vertical θ̈ = (g/l)·sin θ becomes θ̈ = (g/l)·θ. The solution grows like e^(λt) with λ = √(9.80665/0.2) = 7.0024 per second.",
+            "why": "Checks one link's equation and the computation's eigenvalues: the page meets the formula to the last bit.",
+            "step": "Wikipedia writes the standing pendulum as θ̈ = (g/ℓ)·sin θ. For small angles sin θ ≈ θ, and θ = e^(λt) put in gives λ² = g/ℓ."
+          },
+          "double": {
+            "title": "Two links fall faster",
+            "setting": "Two equal links, 20 cm and 100 g each, upright on the cart.",
+            "reads": "The hanging double pendulum with equal masses and lengths swings at ω = ω₀·√(2 ∓ √2), ω₀² = g/L. Upside down this becomes λ = ω₀·√(2 + √2) = 12.9387 per second for the faster motion.",
+            "why": "Checks two links' coupled equations and their mass matrix: the page meets the formula to the last bit.",
+            "step": "The source works out the hanging double pendulum. Upside down, gravity pulls the angles away instead of back: g becomes −g, and ω² becomes −λ²."
+          },
+          "hold": {
+            "title": "One sample, held",
+            "setting": "One link; the controller measures 10 times a second, without latency.",
+            "reads": "Over one step T = 0.1 s a lean θ becomes Φ_θθ = cosh(√(g/l)·T) = cosh(0.70024) = 1.2553 times itself.",
+            "why": "Checks the matrix exponential Φ and Γ come from: the page meets the closed form to 3 · 10⁻¹⁵.",
+            "step": "For one link θ̇ = ω and ω̇ = (g/l)·θ. The series of e^(AT) for this part sums to cosh(λT), sinh(λT)/λ, λ·sinh(λT) and cosh(λT) with λ = √(g/l)."
+          },
+          "riccati": {
+            "title": "The gain, repeated by hand",
+            "setting": "One link; the controller measures 100 times a second, without latency.",
+            "reads": "The Riccati equation, repeated 2000 times from P = Q, with A and B from a series of the exponential of its own, gives for the lean F_θ = −118.68 m/s² per rad. If the link leans by 0.01 rad, the cart moves under it at 1.19 m/s².",
+            "why": "Checks the doubling the page solves the equation with: page and hand agree to 10⁻¹⁴.",
+            "step": "The source writes the equation as a difference. Repeated so, the computation loses the cart's part of P to rounding after some 600 steps and ends at a solution that does not hold the cart. So it is repeated with F put in, P ← (A − BF)ᵀP(A − BF) + FᵀRF + Q, the same equation. Wikipedia's angle counts the other way round, hence the sign of ẍ."
+          },
+          "energy": {
+            "title": "The energy grows as Åström and Furuta work it out",
+            "setting": "One link swinging up, 2.5 rad from the vertical and turning at 4 rad/s; the cart at rest in the middle.",
+            "reads": "E − E₀ = m·g·l·(½·(θ̇/ω₀)² + cos θ − 1) = −0.3213 J. The law cuts at 8 m/s² and, with the sign of θ̇·cos θ, commands u = 8 m/s². The energy then changes at −m·u·l·θ̇·cos θ = 0.5127 W.",
+            "why": "Checks the swing-up law and that the page's equations change the energy as the source says: to 2 · 10⁻⁹, as close as a difference over ±10 µs reaches."
+          },
+          "swing": {
+            "title": "The paths arrive at the top",
+            "setting": "Three links hang in the middle; the controller swings them up.",
+            "reads": "The stored paths, stepped anew from hanging at rest in steps of 1 ms, set two and three links down upright: the largest angle from the vertical at the end is below 10⁻⁵°.",
+            "why": "Checks that the boundary conditions are really met and that the paths fit the page's equations: hanging at rest at the start, upright at rest at the end, the cart back at rest in the middle.",
+            "step": "Glück, Eder and Kugi write the boundary conditions for three links: η(0) = [π π π], η̇(0) = 0, η(T) = [0 0 0], η̇(T) = 0, the cart at rest at naught at the start and the end. For two links the same hold with two angles; Graichen and colleagues' paper of 2007 could not be read, Käpernick and Graichen describe it."
+          }
+        }
+      },
+      "symbols": {
+        "cp_theta": "Lean from the vertical",
+        "cp_l": "A link's length, 0.2",
+        "cp_lambda": "Growth rate of the lean",
+        "cp_omega": "The hanging double pendulum's frequencies",
+        "cp_omega0": "One link's frequency, √(g/L)",
+        "cp_ad": "The equations over one held step",
+        "cp_a": "The linear equations near the vertical",
+        "cp_t": "Sample step, 0.1",
+        "cp_ab": "The equations over one sample step",
+        "cp_qr": "Bryson's weights",
+        "cp_p": "Solution of the Riccati equation",
+        "cp_f": "Gain; its entry for the lean",
+        "cp_e": "The link's energy, the energy at the top",
+        "cp_u": "The cart's acceleration",
+        "cp_m": "The weight's mass, 0.1",
+        "cp_theta_rate": "Angle from the vertical and its rate",
+        "cp_k": "Gain of the energy law",
+        "cp_eta": "The three links' angles",
+        "cp_y": "The cart's place",
+        "cp_transition": "Duration of the swing-up"
+      }
+    }
+  }
+}

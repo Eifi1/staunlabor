@@ -1,0 +1,189 @@
+{
+  "experiments": {
+    "wetbulb": {
+      "at": {
+        "room": "A person in a T-shirt and shorts stands in a hot room. Beside them two thermometers hang in the same air. One is dry, the other sits in a wet sock and mostly shows less.",
+        "play": "Set how warm and how damp the air is. How much sweat evaporates, and how much only runs down?"
+      },
+      "view_scene": "A person between two thermometers and two bars: sweat rises as vapour or runs down in drops",
+      "view_chart": "Air temperature and humidity: where sweating suffices and where it does not",
+      "view_trick": "At 35 °C: the most heat sweat can take along, from dry to saturated air",
+      "scene": {
+        "dry": "dry",
+        "wet": "wet",
+        "need": "has to go",
+        "gone": "evaporates"
+      },
+      "chart": {
+        "up": "humidity in %",
+        "along": "air temperature in °C",
+        "enough": "sweating suffices",
+        "too_much": "not enough",
+        "deadly": "Here the wet thermometer shows 35 °C",
+        "measured": "limit measured in young adults (2025)",
+        "caption": "Every point of the map is one kind of air. In the coloured area the person in the model keeps their temperature. The large dot is the air you set. The measurements are for minimal activity."
+      },
+      "trick": {
+        "along": "humidity in %",
+        "most": "the most that can evaporate",
+        "need": "This has to go: {{w}} W",
+        "caption": "Air of 35 °C, from wholly dry to saturated. Left of the dot sweating suffices, right of it no longer."
+      },
+      "play": {
+        "title": "Sweating",
+        "hint": "First compare the three kinds of air on the buttons. Two of them are equally warm.",
+        "caption": "On the left the two thermometers. Wavy lines are sweat that evaporates, drops are sweat that runs down. The left bar is the heat that has to go: the body’s below, the air’s on top. The right one is what the sweat takes along.",
+        "air": "Air temperature",
+        "air_hint": "What the dry thermometer shows. The mark is the skin’s temperature: above it the air heats the body.",
+        "humidity": "Humidity",
+        "humidity_hint": "How much water vapour the air holds, compared with the most it can hold at this temperature. The mark shows how far sweating suffices in the model.",
+        "heat": "The body’s heat",
+        "heat_hint": "How much heat the body makes. The marks come from measurements: about 90 W seated (older people), 159 W at minimal activity, 260 W walking at leisure.",
+        "sweat": "The most sweat possible",
+        "sweat_hint": "The person sweats no more than this. 0.5 L an hour is assumed. It differs a lot from person to person.",
+        "skin": "Skin temperature",
+        "skin_hint": "In the model it stays where you set it. In the measurements the skin was at 36 to 39 °C at the limit.",
+        "per_hour": "L/h",
+        "degrees_per_hour": "°C/h",
+        "wet_tile": "Wet thermometer",
+        "gained_tile": "Heat from the air",
+        "most_tile": "At most by evaporation",
+        "evaporated_tile": "Sweat that evaporates",
+        "runs_tile": "Sweat that runs down",
+        "warming_tile": "The body warms by",
+        "limit_tile": "Sweating suffices up to",
+        "no_limit": "In no air of this temperature",
+        "deadly_tile": "Wet thermometer at 35 °C from",
+        "too_cool": "Possible only from 35 °C of air",
+        "status": {
+          "none": "No sweat is needed: the air already takes enough heat from the body.",
+          "enough": "Sweating suffices: {{evaporated}} L an hour evaporate, and the body gets no warmer.",
+          "damp": "The air is too damp: of {{sweat}} L of sweat an hour only {{evaporated}} L evaporate. The rest runs down, and the body gets warmer.",
+          "shut": "Nothing evaporates any more: the air holds at least as much vapour as that right above the wet skin. The body gets warmer, at first by {{warming}} °C an hour.",
+          "dry": "There is not enough sweat: all {{evaporated}} L an hour evaporate, but more would be needed. The body gets warmer."
+        }
+      },
+      "model": {
+        "intro": "A body makes heat all the time, even when one hardly does anything. If it is not to get warmer, that heat has to go. It can flow straight into the air, or the sweat takes it along. The model compares what has to go with what can go.",
+        "need": "This much heat the sweat has to take along: the body’s own, and what the air adds through the clothes. If the air is colder than the skin, it takes heat itself, and the second part is negative.",
+        "need_numbers": "The person in the model makes 159 W, as young adults did in a measurement at minimal activity. Their skin is at 35 °C. So in air of 35 °C nothing at all flows directly, and everything depends on the sweat. Air of 45 °C adds another 117 W.",
+        "most": "This is the most that can go by evaporation. Water vapour presses like any gas, and that pressure says how much of it there is. What counts is how much higher it is right above the wet skin than in the air. The air’s temperature does not appear in it.",
+        "most_numbers": "Above the wet skin of 35 °C the vapour has 5.6 kPa. Air of 35 °C and 40 % holds vapour of 2.3 kPa; so 372 W could go, more than enough. At 90 % it is 5.1 kPa, and only 62 W still go.",
+        "sweat": "This much sweat has to evaporate for it. To become vapour, water needs heat, and it takes that from the skin. Sweat that drips off has not done so and hardly cools.",
+        "sweat_numbers": "A litre takes 2418 kJ along, as much as the person makes in a good four hours. So for 159 W, 0.24 L an hour are enough. In the model they can sweat 0.5 L at most, which is assumed. In young adults at minimal activity, at their limit, 0.23 to 0.37 L were measured on average. Adults manage up to 2 to 4 L an hour, according to Wikipedia.",
+        "warm": "What does not go stays in the body and makes it warmer. The formula holds for the beginning; later the skin changes too.",
+        "warm_numbers": "At 35 °C and 90 % it is 1.6 °C an hour at first, at 100 % 2.6 °C.",
+        "wet": "The wet thermometer cools itself by evaporation too. It gets colder until the air brings it as much heat as the evaporation takes. This temperature is called the wet-bulb temperature. r says how much vapour a kilogram of dry air carries.",
+        "wet_numbers": "In air of 35 °C it shows 23.8 °C at 40 % humidity, 33.4 °C at 90 % and 35 °C at 100 %. A toy lives on this difference:",
+        "deadly": "In 2010 Steven Sherwood and Matthew Huber wrote: if the wet thermometer shows more than 35 °C for a longer time, people overheat, because they can no longer get rid of their own heat. A study of 2023 calls this limit the best case: very fit, without clothes, in wind and shade.",
+        "measured": "Measured, the limit lies lower. In young, healthy adults Daniel Vecellio and colleagues found 30.55 °C on the wet thermometer on average in 2022, in humid air of 36 to 40 °C. The model hits that with 30.0 to 30.6 °C, but partly by luck: at the limit the real skin was warmer than in the model, and less evaporated than possible, 71 and 65 % at 34 and 36 °C. The two nearly cancel.",
+        "measured_dry": "In dry heat of 44 to 49 °C it fits less well: there the model allows a quarter to two thirds more humidity than the measurement. A single number on the wet thermometer, the researchers write, does not hold for every climate.",
+        "official": "This page computes, it does not advise. Older or ill people reach their limit earlier than the model. The World Health Organization calls heatstroke a medical emergency. It recommends electric fans only below 40 °C; above that they heat the body."
+      },
+      "computed": {
+        "system": "What is computed is a state, not a course of events: every air has one answer. Only as much can evaporate as three limits allow.",
+        "least": "The smallest of the three counts: what the body has to lose, what the air takes up, and as much sweat as it has at all. If nothing has to go, it does not sweat. If the air is damper than the skin, E becomes negative: water settles on the skin and heats it.",
+        "limit": "Setting what has to go equal to what can go gives the dampest air in which sweating still suffices. That is the edge of the coloured area. Where even all the sweat is not enough, it ends.",
+        "solved": "Only the wet thermometer cannot be worked out directly. For it the browser halves the range in which the solution lies 60 times.",
+        "left_out": "Not in the model: wind, sun and hot walls; a skin that warms with the body; sweat that drips off even before the limit; age, illness, acclimatisation and thirst."
+      },
+      "sweet": {
+        "trick": "The dry thermometer only says how heat flows directly. At 35 °C in the model that is none at all, since the skin is just as warm. What remains is the sweat, and how much of it evaporates is decided by the vapour in the air. So 35 °C dry and 35 °C damp are two different things.",
+        "numbers": "In wholly dry air of 35 °C evaporation could take 619 W, in saturated air nothing. 159 W have to go, which works up to 74 % humidity. Seated with 90 W it works up to 85 %, walking with 260 W only up to 58 %. Yet at 45 °C and 10 % the person keeps their temperature: there the wet thermometer shows 21.0 °C.",
+        "chill": "In winter it is the wind that makes the same temperature a different one:"
+      },
+      "symbols": {
+        "Q": "heat the sweat has to take along",
+        "M": "heat the body makes",
+        "A": "surface of the skin, 1.9 m²",
+        "T": "temperature of the air",
+        "Ts": "temperature of the skin, 35 °C",
+        "I": "how well clothes and still air insulate, 0.163",
+        "Emax": "the most heat that can go by evaporation",
+        "ps": "pressure of the vapour right above the wet skin",
+        "p": "pressure of the vapour in the air",
+        "R": "how much clothes and air hold back the vapour, 0.0173",
+        "S": "sweat that evaporates in a second",
+        "E": "heat the sweat takes along",
+        "L": "heat a kilogram of water needs to evaporate",
+        "dT": "warming of the body",
+        "dt": "time in which it happens",
+        "m": "mass of the body, 75 kg",
+        "c": "heat that warms a kilogram of body by 1 °C, 2980",
+        "r": "vapour per kilogram of dry air",
+        "psat": "highest pressure vapour can have at a temperature",
+        "Tw": "temperature on the wet thermometer",
+        "beta": "how much vapour r gains when the air cools by 1 °C: 0.402",
+        "Smax": "the most sweat possible",
+        "phi": "highest humidity at which sweating suffices, as a share"
+      }
+    },
+    "checks": {
+      "cases": {
+        "wetbulb": {
+          "wet": {
+            "title": "The wet thermometer at 36 °C",
+            "setting": "Air of 36.0 °C with 66.5 % humidity.",
+            "reads": "Fisher and colleagues (2025) give 30.4 °C on the wet thermometer for this air.",
+            "why": "Checks the wet thermometer: 30.2 °C. The source’s value is a mean over many trials; 1 % is allowed."
+          },
+          "most": {
+            "title": "The most that damp air takes up",
+            "setting": "Air of 33.9 °C with 79.7 % humidity, skin of 36.2 °C.",
+            "reads": "Fisher and colleagues (2025), equation 5 and table 2: 101 W on every square metre of skin. On 1.9 m² that is 192 W.",
+            "why": "Checks the most heat that can go by evaporation: 197 W. The source averages over people whose skins differed; 6 % is allowed, about the width of its own range."
+          },
+          "limit": {
+            "title": "The limit in humid heat",
+            "setting": "Air of 38 °C with 58 % humidity, just under the model’s limit.",
+            "reads": "Vecellio and colleagues (2022): in humid air of 36 to 40 °C young adults’ limit is 30.55 ± 0.98 °C on the wet thermometer.",
+            "why": "Checks the whole model against a measurement: 30.3 °C. 3.2 % is allowed, the measurement’s spread. The closeness is partly luck, as explained under the background."
+          },
+          "share": {
+            "title": "At 35 °C it works up to 74 %",
+            "setting": "Air and skin of 35 °C, 74 % humidity, 159 W.",
+            "reads": "Fisher and colleagues (2025), equations 5 and 6: the most that evaporates and what has to evaporate. Cottle and colleagues (2023): 159 W at minimal activity.",
+            "why": "Checks the page’s answer: 74.3 %. From here on the sweat runs down.",
+            "step": "Air and skin are equally warm, so exactly M = 159 W have to evaporate. From A(p_s − φp_s)/R = M follows φ = 1 − MR/(A p_s) = 1 − 1.450/5.649."
+          },
+          "sweat": {
+            "title": "Sweat at 45 °C in dry air",
+            "setting": "Air of 45 °C with 10 % humidity, skin of 35 °C, 159 W.",
+            "reads": "Fisher and colleagues (2025), equations 4 and 6: what the air adds and what has to go. Wikipedia: how much heat water needs to evaporate.",
+            "why": "Checks the way from heat to sweat: 0.41 L an hour, and all of it evaporates.",
+            "step": "The air brings 1.9 · 10/0.163 = 116.6 W; with the 159 W that is 275.6 W. In an hour that is 992 kJ. Divided by 2417.6 kJ for every litre it gives 0.41 L."
+          },
+          "shut": {
+            "title": "Saturated air of 35 °C",
+            "setting": "Air and skin of 35 °C, 100 % humidity, 159 W.",
+            "reads": "Sherwood and Huber (2010): above 35 °C on the wet thermometer one’s own heat can no longer be given off. Vanos and colleagues (2023): a kilogram of body needs 2.98 kJ for 1 °C.",
+            "why": "Checks the case in which both ways are shut: at first the body warms by 2.56 °C an hour.",
+            "step": "Air and skin are equally warm and have equally much vapour, so nothing goes. 159 W are 572 kJ in an hour. Spread over 75 kg · 2.98 kJ that is 2.56 °C."
+          }
+        }
+      },
+      "symbols": {
+        "wetbulb_Q": "heat the sweat has to take along",
+        "wetbulb_M": "heat the body makes",
+        "wetbulb_A": "surface of the skin, 1.9 m²",
+        "wetbulb_T": "temperature of the air",
+        "wetbulb_I": "how well clothes and still air insulate, 0.163",
+        "wetbulb_Emax": "the most heat that can go by evaporation",
+        "wetbulb_ps": "pressure of the vapour right above the wet skin",
+        "wetbulb_p": "pressure of the vapour in the air",
+        "wetbulb_R": "how much clothes and air hold back the vapour, 0.0173",
+        "wetbulb_L": "heat a kilogram of water needs to evaporate",
+        "wetbulb_dT": "warming of the body",
+        "wetbulb_dt": "time in which it happens",
+        "wetbulb_m": "mass of the body, 75 kg",
+        "wetbulb_c": "heat that warms a kilogram of body by 1 °C, 2980",
+        "wetbulb_r": "vapour per kilogram of dry air",
+        "wetbulb_psat": "highest pressure vapour can have at a temperature",
+        "wetbulb_Tw": "temperature on the wet thermometer",
+        "wetbulb_beta": "how much vapour r gains when the air cools by 1 °C: 0.402",
+        "wetbulb_phi": "highest humidity at which sweating suffices, as a share",
+        "wetbulb_S": "sweat that evaporates in a second"
+      }
+    }
+  }
+}

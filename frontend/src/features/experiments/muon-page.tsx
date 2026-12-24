@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/muon";
 import { ExhibitFrame } from "./exhibit-frame";
 import { MuonComputed, MuonModel, MuonTrick } from "./muon-sections";
 import { FlightView, LeftChart, microDigits, wayDigits } from "./muon-views";
@@ -46,6 +47,7 @@ export function MuonPage() {
   return (
     <ExhibitFrame
       exhibit="muon"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.muon.at.sky")}</p>

@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "jam": {
+      "at": {
+        "ring": "Una strada ad anello a una sola corsia, lunga 900 m, con 20 auto. Non ci sono incidenti, cantieri né svincoli. Tutte partono a distanze uguali e a 135 km/h. Poco dopo la prima auto è ferma.",
+        "play": "Lei decide quante auto circolano, quanto spesso qualcuno indugia e quale velocità si può tenere al massimo. Indugiare qui significa che per un secondo un’auto va 27 km/h più piano di quanto potrebbe. Può anche fermare per un secondo l’auto con il bordo; le conseguenze si vedono meglio se nessun altro indugia.",
+        "real": "Queste auto sono un modello. L’esperimento è stato fatto anche con auto vere: in Giappone 22 auto hanno girato su un anello di 230 m, il più regolarmente possibile, a circa 30 km/h. Dopo un po’ parecchie si sono dovute fermare del tutto. L’ingorgo era lungo cinque auto e andava all’indietro a circa 20 km/h (Sugiyama e altri, 2008)."
+      },
+      "view_ring": "La strada ad anello vista dall’alto con tutte le auto",
+      "view_time": "Dove si trovava ogni auto negli ultimi cento secondi",
+      "view_trick": "Auto all’ora, a seconda di quante circolano sull’anello",
+      "play": {
+        "title": "Una strada ad anello senza ostacoli",
+        "hint": "Lasci scorrere il traffico finché la prima auto è ferma.",
+        "another": "Nuova prova",
+        "brake": "Una si ferma",
+        "cars": "Auto sull’anello",
+        "cars_hint": "Fino al segno tutte hanno spazio per la velocità massima, purché nessuno indugi.",
+        "dawdle": "Indugiare",
+        "dawdle_hint": "Quanto spesso un’auto va per un secondo 27 km/h più piano di quanto potrebbe.",
+        "top": "Velocità massima",
+        "top_hint": "Chi va più piano ha bisogno di meno spazio davanti a sé.",
+        "caption": "Le auto ferme hanno un colore proprio. Si circola in senso orario. Alla linea in alto a sinistra l’anello è tagliato per l’immagine sotto.",
+        "standing_tile": "Ferme ora",
+        "first_tile": "Prima fermata dopo",
+        "none_yet": "ancora nessuna",
+        "long_standing_tile": "Ferme, a lungo andare",
+        "speed_tile": "Velocità media, a lungo andare",
+        "calm_tile": "Velocità media se nessuno indugia",
+        "flow_tile": "Auto in un punto, a lungo andare",
+        "back_tile": "Un ingorgo va all’indietro a",
+        "status": {
+          "calm": "Nessuno indugia e tutte hanno spazio: a lungo andare tutte vanno a {{speed}} km/h. Se un’auto si ferma un momento, il disturbo svanisce.",
+          "tight": "Nessuno indugia, ma ci sono troppe auto per {{top}} km/h. A lungo andare vanno in media a {{speed}} km/h.",
+          "fluid": "A lungo andare non c’è quasi mai un’auto ferma. In media vanno a {{speed}} km/h.",
+          "jam": "A lungo andare in media {{standing}} auto su {{cars}} sono ferme, e niente blocca la strada. Se nessuno indugiasse, potrebbero andare in media a {{calm}} km/h."
+        }
+      },
+      "scene": {
+        "clock": "{{clock}} min",
+        "standing": "ferme: {{n}} su {{cars}}",
+        "speed": "{{speed}} km/h in media"
+      },
+      "chart": {
+        "axis_time": "tempo in s",
+        "axis_place": "posizione sull’anello, senso di marcia →",
+        "stands": "ferma",
+        "drives": "in moto",
+        "marked": "auto con il bordo",
+        "backwards": "così veloce arretra un ingorgo",
+        "caption": "Ogni riga è un secondo, la più recente è in basso. Un’auto in moto scende verso destra, un ingorgo verso sinistra: va contro il senso di marcia."
+      },
+      "trick": {
+        "axis_cars": "auto sull’anello",
+        "axis_flow": "auto all’ora in un punto",
+        "calm": "nessuno indugia",
+        "dawdling": "si indugia il {{dawdle}} % del tempo",
+        "caption": "Il punto è la Sua impostazione. A destra della cima, più auto ci sono sull’anello, meno ne passano."
+      },
+      "sweet": {
+        "hand_on": "L’ingorgo nasce da piccoli ritardi che non si compensano più. Se un’auto rallenta un momento, lo spazio dietro di lei si riduce. Se è abbastanza grande, chi segue non se ne accorge. Se è scarso, deve frenare anche lui, poi chi viene dopo, e il disturbo passa di auto in auto all’indietro. Se lungo il cammino altri indugiano, cresce finché qualcuno è fermo.",
+        "room": "Nel modello si può calcolare quanto spazio basta, perché qui ogni auto può fermarsi in un secondo. Quelle vere non possono e hanno bisogno di molto di più. A 135 km/h un’auto percorre 37,5 m in un secondo. Tanto dev’essere libero davanti a lei, più 7,5 m per l’auto stessa: 45 m in tutto. Su 900 m c’è quindi posto per 20 auto, ma senza alcun margine. Se nessuno indugia, vanno tutte a 135 km/h. Se tutte indugiano il 30 % del tempo, vanno in media a soli 73 km/h, e 4 su 20 sono ferme.",
+        "tips": "Con ancora più auto non ne passano di più. Se si indugia il 30 % del tempo, in un punto passano circa 1400 auto all’ora con 10 sull’anello, circa 1600 con 20 e di nuovo circa 1400 con 40. Il massimo è intorno a 15.",
+        "help": "Aiuta una velocità massima più bassa? Imposti 24 auto e scenda da 135 a 81 km/h. In media restano ferme 2,3 auto invece di 6,6, e la velocità media scende solo da 60 a 57 km/h. Nel modello il traffico diventa quindi più calmo, ma non più veloce. Più veloce diventa con meno auto o se si indugia meno."
+      },
+      "model": {
+        "intro": "Kai Nagel e Michael Schreckenberg hanno pubblicato il modello nel 1992. La strada è fatta di caselle e il tempo procede a passi di un secondo. A ogni passo valgono le stesse regole per tutte le auto insieme.",
+        "rules": "Primo: andare più veloci di uno, ma mai oltre il permesso e mai oltre l’auto davanti. Secondo: con la probabilità p andare più piano di uno, cioè indugiare. Terzo: avanzare.",
+        "scale": "Una casella è lunga 7,5 m, lo spazio che un’auto occupa in un ingorgo. Una casella al secondo sono 27 km/h, cinque caselle 135 km/h. L’anello ha 120 caselle. L’indugiare sta per tutto ciò che fa guidare le persone in modo irregolare.",
+        "edge": "Senza indugiare. Ogni auto ha bisogno della propria casella e, davanti, di tante caselle libere quante ne percorre in un secondo. Se è occupata una quota maggiore delle caselle, non tutte possono più andare alla velocità massima. A cinque caselle al secondo è un sesto, qui 20 caselle su 120.",
+        "flow": "Ancora senza indugiare: tante auto passano in un punto ogni secondo. Su una strada vuota conta quante auto ci sono, su una piena quante caselle sono libere.",
+        "stop": "Se, senza che nessuno indugi, una di 20 auto si ferma per un secondo, anche ognuna delle altre deve fermarsi una volta, una dopo l’altra, dalla prima all’ultima. Poi tutte vanno di nuovo a 135 km/h. Con 15 auto nessun’altra deve fermarsi. Con 24 auto da allora ce n’è sempre esattamente una ferma: la fermata gira senza fine intorno all’anello, all’indietro, a 27 km/h.",
+        "back": "Indugiando. Da un ingorgo può uscire solo la prima auto. Ogni secondo ci riesce con la probabilità 1 − p. Allora la prima è quella dopo, una casella più indietro. Così la testa dell’ingorgo va all’indietro, che sia corto o lungo.",
+        "measured": "Con p = 0,3 sono 18,9 km/h, con p = 0,5 solo 13,5 km/h. Sulle autostrade sono stati misurati circa 15 km/h (secondo Nagel e Schreckenberg) e circa 20 km/h (secondo Sugiyama e altri).",
+        "exact": "Quante auto passano quando si indugia lo si sa esattamente solo per una velocità massima di una casella al secondo, e su una strada senza fine. Per una velocità massima più alta bisogna far girare il modello."
+      },
+      "computed": {
+        "system": "Qui non c’è alcuna equazione differenziale. Posizione, tempo e velocità sono numeri interi, e il browser applica le regole a ogni auto, secondo per secondo.",
+        "means": "I valori a lungo andare sono medie su tutte le auto e su 6000 secondi; i 600 secondi precedenti non contano. Per la curva del trucco sono 1500 secondi per punto.",
+        "chance": "Se un’auto indugia lo decide un numero casuale; ogni auto ne riceve uno proprio ogni secondo. Lo stesso valore iniziale dà sempre la stessa prova, a qualunque velocità la si guardi. «Nuova prova» prende il valore successivo.",
+        "left_out": "Tralasciati: i sorpassi, altre corsie, gli svincoli, i camion e lo sguardo più avanti dell’auto davanti. Nel modello ogni auto può fermarsi in un secondo; quelle vere no. Anche il numero di auto è giusto solo all’incirca: per una corsia d’autostrada Nagel e Schreckenberg indicano al massimo circa 2000 auto all’ora; nel loro modello, indugiando il 50 % del tempo, sono al massimo circa 1150. E dove si trova la cima della curva dipende anche da quanto è lungo l’anello."
+      },
+      "symbols": {
+        "v": "velocità di un’auto in caselle al secondo",
+        "vmax": "velocità massima in caselle al secondo",
+        "d": "caselle libere fino all’auto davanti",
+        "p": "probabilità di indugiare in un secondo",
+        "x": "casella in cui si trova l’auto",
+        "rhoc": "massima quota di caselle occupate con cui tutte vanno alla velocità massima",
+        "rho": "quota delle caselle occupate",
+        "J": "auto che passano in un punto ogni secondo",
+        "w": "velocità con cui un ingorgo va all’indietro",
+        "l": "lunghezza di una casella, 7,5 m",
+        "tau": "durata di un passo, 1 s",
+        "vbar": "velocità media in caselle per passo",
+        "N": "numero di auto",
+        "T": "numero di passi contati",
+        "vk": "velocità della k-esima auto al passo t"
+      }
+    },
+    "checks": {
+      "cases": {
+        "jam": {
+          "edge": {
+            "title": "Posto per tutte: un sesto",
+            "setting": "20 auto, nessuno indugia, 135 km/h; una si ferma un momento all’inizio.",
+            "reads": "A cinque caselle al secondo può essere occupato un sesto delle caselle.",
+            "why": "Verifica fino a quante auto un disturbo svanisce del tutto. Si cerca il numero più grande con cui dopo dieci minuti tutte vanno di nuovo alla velocità massima."
+          },
+          "crowded": {
+            "title": "40 auto senza indugiare",
+            "setting": "40 auto, nessuno indugia, 135 km/h.",
+            "reads": "Un terzo delle caselle è occupato, due terzi sono liberi. Conta il valore più piccolo.",
+            "why": "Verifica quante auto passano su una strada piena."
+          },
+          "coasting": {
+            "title": "Quasi soli sulla strada",
+            "setting": "5 auto, si indugia il 50 % del tempo, 135 km/h.",
+            "reads": "Chi indugia un secondo su due avanza in media mezza casella meno del permesso. Nagel e Schreckenberg lo equiparano a circa 120 km/h.",
+            "why": "Verifica l’effetto dell’indugiare e la conversione dalle caselle ai metri."
+          },
+          "exact": {
+            "title": "L’unico numero esatto quando si indugia",
+            "setting": "60 auto, si indugia il 50 % del tempo, 27 km/h.",
+            "reads": "Metà delle caselle è occupata, e una volta su due si indugia.",
+            "why": "Verifica il caso nel modello. La formula vale per una strada senza fine, la prova è casuale e l’anello corto; perciò il valore può scostarsi del 2 %."
+          },
+          "stop": {
+            "title": "Una fermata va all’indietro",
+            "setting": "24 auto, nessuno indugia, 135 km/h; una si ferma un momento all’inizio.",
+            "reads": "Senza caso, a ogni passo il disegno si sposta di una casella all’indietro.",
+            "why": "Verifica a che velocità la fermata gira intorno all’anello, dal punto in cui si trova l’auto ferma dopo un minuto."
+          },
+          "ring": {
+            "title": "L’ingorgo sull’anello vero",
+            "setting": "20 auto, si indugia il 30 % del tempo, 135 km/h.",
+            "reads": "In sette secondi su dieci davanti riparte un’auto.",
+            "why": "Confronta la velocità dell’ingorgo con quella misurata, circa 20 km/h. Che qui le auto indugino il 30 % del tempo l’ha scelto questa pagina."
+          }
+        }
+      },
+      "symbols": {
+        "jam_rhoc": "massima quota di caselle occupate con cui tutte vanno alla velocità massima",
+        "jam_vmax": "velocità massima in caselle al secondo",
+        "jam_J": "auto che passano in un punto",
+        "jam_rho": "quota delle caselle occupate",
+        "jam_vbar": "velocità media in caselle al secondo",
+        "jam_p": "probabilità di indugiare in un secondo",
+        "jam_w": "velocità con cui un ingorgo va all’indietro",
+        "jam_l": "lunghezza di una casella",
+        "jam_tau": "durata di un passo"
+      }
+    }
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "experiments": {
+    "levitation": {
+      "at": {
+        "top": "On a plate over a base with a ring magnet in it, a small top with a magnet in its disc is spun. Lift the plate slowly, and the top leaves it and floats, spinning, a few centimetres over the base.",
+        "weight": "For that it has to weigh just right: small washers on its spindle tune it. Too heavy, and it sinks onto the plate; too light, and it slides off sideways."
+      },
+      "view": "The top over the ring magnet, cut through: the window it can float in, and where it is",
+      "play": {
+        "title": "Tune the top",
+        "hint": "Change the top's weight by hundredths of a gram until it lands or slides off. Then make the room warmer or colder.",
+        "mass": "Weight of the top",
+        "mass_hint": "On the toy: washers on the spindle. The magnet in the top is 2 cm³ of ferrite.",
+        "warming": "Warmer or colder",
+        "warming_hint": "This much warmer (or colder) than when it was tuned. Ferrite loses about 0.2 % of its magnetisation per kelvin, in the base and in the top alike.",
+        "hovers": "The top floats: its weight and the lift balance inside the window.",
+        "lands": "Too heavy: even at the window's foot, where the lift is greatest, the field cannot carry it. It lands on the plate.",
+        "slides": "Too light: it would find its balance only above the window, where the field no longer holds it sideways. It slides off.",
+        "height": "Floating height",
+        "lightest": "Lightest",
+        "heaviest": "Heaviest",
+        "bob": "Up and down",
+        "drift": "Sideways"
+      },
+      "chart": {
+        "title": "Lift and weight",
+        "hint": "The field's lift over the ring, as the mass it carries. Where the curve crosses the weight, the top balances; the balance holds only between the window's two lines.",
+        "height": "Height over the ring",
+        "lift": "Lift",
+        "weight": "Weight",
+        "window": "Window"
+      },
+      "model": {
+        "intro": "Hold one magnet over another and let go, and it flips over or slides away: no arrangement of fixed magnets holds a magnet floating stably (Earnshaw). The spinning top cannot flip. Its spin keeps its magnet pointing against the field it is in; where the field turns, the magnet slowly turns with it. Then only the field's strength counts for the top, not its direction – and a place where the field is weakest is something free space allows.",
+        "energy": "The top's energy: its height in gravity and the strength of the field its magnet points against. It is pushed towards where the field is weaker.",
+        "field": "The field on the ring's axis: a ring magnetised evenly acts as an outer solenoid minus an inner one.",
+        "solenoid": "One solenoid's share, radius a, between the ring's underside (z + t) and its top face (z), from which heights are measured.",
+        "balance": "The top floats where its weight equals the lift: the field weakens upwards, and pushes it the harder the faster it weakens.",
+        "window": "The balance holds only if the field brings the top back from above and below (left) and from the side (right; off the axis from Laplace's equation, to the square of the distance). Both hold only in a window a few millimetres high.",
+        "bob": "In the window the top bobs up and down at this frequency; sideways it swings round the axis more slowly."
+      },
+      "symbols": {
+        "u": "the top's energy",
+        "m": "its mass",
+        "g": "the acceleration of gravity",
+        "z": "the height over the ring's top face",
+        "mu": "the top's magnetic moment",
+        "b": "the field's strength",
+        "mu0": "the magnetic constant",
+        "magnetisation": "the ring's magnetisation",
+        "radii": "the ring's inner and outer radius",
+        "t": "the ring's height",
+        "a": "the solenoid's radius",
+        "slope": "how fast the field weakens upwards",
+        "bend": "how much that weakening slows upwards",
+        "fz": "the frequency of the bobbing"
+      },
+      "sweet": {
+        "window": "The window is narrow: over this ring the top floats only between 4.36 and 4.81 cm, and only if it weighs between 23.11 and 23.81 g – a margin of 3 %. At the window's foot the lift is greatest; it may not be heavier than that. The tuned top of 23.5 g floats at 4.6 cm, bobs 1.5 times a second and swings sideways 0.6 times a second.",
+        "warmth": "That is why warmth is its enemy. Ferrite weakens with every degree: two degrees warmer, and the window moves 0.8 % towards lighter tops. Three and a half degrees warmer than when it was tuned, and the top lands; four and a half colder, and it slides off. The window's heights stay where they are.",
+        "earnshaw": "Without the spin there is no floating at all: a magnet free to turn with the field finds a hold at no height – it flips and snaps onto the ring."
+      },
+      "computed": {
+        "system": "The field on the axis is computed exactly, as the difference of two solenoids, with its slope and its curvature; off the axis it follows from Laplace's equation to the square of the distance. The window is searched on a millimetre grid up to 30 cm and its edges are found by halving again and again, and the balance likewise. It is computed in your browser, with the same steps as the site's engine.",
+        "left_out": "Left out: the spin itself. It is taken to be fast enough for the magnet to follow the field, and slow enough for the axis still to follow the field's turns – that window in speed the page does not compute. Also left out are the air that slows the top, its wobble, and the sizes of any particular toy: the ring is an example in ferrite, 10 cm across with a 3 cm hole and 1.5 cm high, the top's magnet 2 cm³ of the same ferrite."
+      }
+    },
+    "checks": {
+      "cases": {
+        "levitation": {
+          "lift": {
+            "title": "The load the ring carries",
+            "setting": "The page's ring (10 cm across, a 3 cm hole, 1.5 cm high, ferrite) and the top's magnet of 0.64 A·m²; the load 4.6 cm above the ring.",
+            "reads": "The top stands against the field and is pushed towards where it is weaker: upwards, with μ times the field's slope. The ring's field is summed here loop by loop.",
+            "why": "Checks the ring's field on its axis, which everything else comes from: a load of 23.589 g at 4.6 cm. The page computes the field in closed form, here it is summed; the two agree to 10⁻¹².",
+            "step": "The second source turns the magnetisation M into a current of M per metre of height round the ring's outer wall and the opposite one round its hole. Each thin layer of it is a loop; the first source gives its field on the axis, summed here over the ring's height and differentiated in z. The third gives the energy mgz + μB, and so the force −μB′."
+          },
+          "window_foot": {
+            "title": "The window's foot",
+            "setting": "The page's ring; the lowest height a top can float at.",
+            "reads": "Up and down the top holds only where the field falls ever more slowly upwards, B″ > 0. The limit is the field's inflection point, B″ = 0.",
+            "why": "Checks the window's lower end: 4.3587 cm, as the page finds it by its grid and bisection.",
+            "step": "The first source gives the conditions and says the window begins at the inflection point. B″ comes here from the field summed loop by loop (second and third sources), its zero by bisection."
+          },
+          "window_head": {
+            "title": "The window's head",
+            "setting": "The page's ring; the highest height a top can float at.",
+            "reads": "Sideways the top holds only while B′² > 2·B·B″; above, it slides off to the side.",
+            "why": "Checks the window's upper end: 4.8052 cm. The window is thus only 4.5 mm high.",
+            "step": "The first source gives the condition for holding sideways. B, B′ and B″ come here from the field summed loop by loop, the limit by bisection."
+          },
+          "bob": {
+            "title": "Bobbing up and down",
+            "setting": "The page's top, 23.5 g, no warming; where it floats.",
+            "reads": "Where the weight meets the load, the energy mgz + μB is lowest. Its curvature μB″ acts as a spring, and the top bobs at that spring's frequency.",
+            "why": "Checks the bobbing frequency the page gives: 1.466 Hz, at the height found here in the summed field.",
+            "step": "The first source gives the energy mgz + μB. Its second derivative in height is μB″, the spring constant; the second gives ω = √(k/m)."
+          },
+          "drift": {
+            "title": "Drifting round the axis",
+            "setting": "The page's top, 23.5 g, no warming; where it floats.",
+            "reads": "Beside the axis the field is stronger, by r²(B′² − 2BB″)/(8B). The top is pushed back towards the axis and slowly circles it.",
+            "why": "Checks how the page gets the field beside the axis from the field on it: 0.636 Hz.",
+            "step": "The first source gives the field's square beside the axis from the derivatives on it. Its square root for small r is B + r²(B′² − 2BB″)/(8B); differentiated twice in r and times μ that is the spring constant sideways, and the third source gives the frequency."
+          }
+        }
+      },
+      "symbols": {
+        "m_lift": "the load the ring carries, as a mass",
+        "mu_top": "the top's magnetic moment",
+        "B_axis": "the field on the axis",
+        "B1": "the field's slope on the axis, upwards",
+        "B2": "the field's curvature on the axis",
+        "M_mag": "the ring's magnetisation",
+        "t_ring": "the ring's height",
+        "z_height": "height above the ring",
+        "s_depth": "depth in the ring, below its top face",
+        "R1_hole": "the hole's radius",
+        "R2_ring": "the ring's radius",
+        "z_foot": "the window's foot, the field's inflection point",
+        "z_head": "the window's head",
+        "r_axis": "distance from the axis"
+      }
+    }
+  }
+}

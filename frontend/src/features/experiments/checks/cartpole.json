@@ -1,0 +1,137 @@
+[
+ {
+  "key": "pole",
+  "unit": "1/s",
+  "expected": 7.00237459723,
+  "measured": 7.00237459723,
+  "deviation": 0.0,
+  "tolerance": 1e-12,
+  "derived": true,
+  "setting": {
+   "links": 1
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “Inverted pendulum”, §“Stationary pivot point”",
+    "url": "https://en.wikipedia.org/wiki/Inverted_pendulum",
+    "quote": "θ̈ = (g/ℓ) sin θ. Thus, the inverted pendulum accelerates away from the vertical unstable equilibrium in the direction initially displaced, and the acceleration is inversely proportional to the length. Tall pendulums fall more slowly than short ones."
+   }
+  ]
+ },
+ {
+  "key": "double",
+  "unit": "1/s",
+  "expected": 12.9387011387,
+  "measured": 12.9387011387,
+  "deviation": 0.0,
+  "tolerance": 1e-12,
+  "derived": true,
+  "setting": {
+   "links": 2
+  },
+  "sources": [
+   {
+    "cite": "S. Anlage, University of Maryland, Phys 410 (Fall 2015), Lecture #23 Summary, p. 3",
+    "url": "https://www.physics.umd.edu/courses/Phys410/Anlage_Fall15/Phys%20410%20F15%20Lecture%2023%20Summary.pdf",
+    "quote": "We then considered the special case of a double pendulum with equal masses (m) and equal lengths (L), and introduce the natural frequency (ω₀² ≡ g/L). The determinant yields two normal mode frequency solutions: ω₁ = ω₀√(2 − √2), and ω₂ = ω₀√(2 + √2)."
+   }
+  ]
+ },
+ {
+  "key": "hold",
+  "unit": "–",
+  "expected": 1.2553491741,
+  "measured": 1.2553491741,
+  "deviation": 2.83006015546e-15,
+  "tolerance": 1e-12,
+  "derived": true,
+  "setting": {
+   "links": 1,
+   "rate_hz": 10.0,
+   "latency_ms": 0.0
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “Discretization”, §“Discretization of linear state space models”",
+    "url": "https://en.wikipedia.org/wiki/Discretization",
+    "quote": "A_d = e^(AT) … B_d = (∫₀ᵀ e^(Aτ) dτ) B … A clever trick to compute A_d and B_d in one step is by utilizing the following property: e^([[A, B], [0, 0]]T) = [[A_d, B_d], [0, I]]"
+   }
+  ]
+ },
+ {
+  "key": "riccati",
+  "unit": "m/s²/rad",
+  "expected": -118.681903647,
+  "measured": -118.681903647,
+  "deviation": 1.08962507286e-14,
+  "tolerance": 1e-09,
+  "derived": true,
+  "setting": {
+   "links": 1,
+   "rate_hz": 100.0,
+   "latency_ms": 0.0
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “Linear–quadratic regulator”, §“Infinite-horizon, discrete-time”",
+    "url": "https://en.wikipedia.org/wiki/Linear%E2%80%93quadratic_regulator",
+    "quote": "u_k = −F x_k, where F = (R + BᵀPB)⁻¹(BᵀPA + Nᵀ), and P is the unique positive definite solution to the discrete time algebraic Riccati equation (DARE) P = AᵀPA − (AᵀPB + N)(R + BᵀPB)⁻¹(BᵀPA + Nᵀ) + Q. … The algebraic Riccati equation can be solved by iterating the dynamic Riccati equation of the finite-horizon case until it converges."
+   },
+   {
+    "cite": "Wikipedia, “Discretization”, §“Discretization of linear state space models”",
+    "url": "https://en.wikipedia.org/wiki/Discretization",
+    "quote": "A_d = e^(AT) … B_d = (∫₀ᵀ e^(Aτ) dτ) B … A clever trick to compute A_d and B_d in one step is by utilizing the following property: e^([[A, B], [0, 0]]T) = [[A_d, B_d], [0, I]]"
+   },
+   {
+    "cite": "Wikipedia, “Inverted pendulum”, §“Inverted pendulum on a cart”, Lagrange's equations",
+    "url": "https://en.wikipedia.org/wiki/Inverted_pendulum",
+    "quote": "ℓθ̈ − g sin θ = ẍ cos θ."
+   }
+  ]
+ },
+ {
+  "key": "energy",
+  "unit": "W",
+  "expected": 0.51273191395,
+  "measured": 0.512731914858,
+  "deviation": 1.7700963631e-09,
+  "tolerance": 1e-08,
+  "derived": false,
+  "setting": {
+   "links": 1,
+   "start": "swing"
+  },
+  "sources": [
+   {
+    "cite": "K. J. Åström and K. Furuta, “Swinging up a pendulum by energy control”, IFAC 13th World Congress, San Francisco, 1996, Eqs. (2)–(4) (the journal version: Automatica 36, 287–295, 2000)",
+    "url": "https://doi.org/10.1016/S1474-6670(17)57951-3",
+    "quote": "E = mgl(½(θ̇/ω₀)² + cos θ − 1) … dE/dt = J_p θ̇θ̈ − mglθ̇ sin θ = −mulθ̇ cos θ (3) … Let the desired energy be E₀. The following control law is a simple strategy for achieving the desired energy: u = sat_ng(k(E − E₀)) sign(θ̇ cos θ) (4)"
+   }
+  ]
+ },
+ {
+  "key": "swing",
+  "unit": "°",
+  "expected": 0.0,
+  "measured": 1.88031136657e-06,
+  "deviation": 1.88031136657e-06,
+  "tolerance": 0.01,
+  "derived": true,
+  "setting": {
+   "links": 3,
+   "start": "swing"
+  },
+  "sources": [
+   {
+    "cite": "T. Glück, A. Eder and A. Kugi, “Swing-up control of a triple pendulum on a cart with experimental validation”, Automatica 49, 801–808 (2013), Eqs. (10)–(11)",
+    "url": "https://doi.org/10.1016/j.automatica.2012.12.006",
+    "quote": "The swing-up maneuver performed in a finite transition time T corresponds to a point-to-point motion from the initial setpoint y(0) = s₀ = 0, ẏ(0) = 0, η(0) = η₀ᵀ = [π π π], η̇(0) = η̇₀ = 0, to the terminal setpoint y(T) = s_T = 0, ẏ(T) = 0, η(T) = η_Tᵀ = [0 0 0], η̇(T) = η̇_T = 0."
+   },
+   {
+    "cite": "B. Käpernick and K. Graichen, “Transformation of output constraints in optimal control applied to a double pendulum on a cart”, 9th IFAC Symposium on Nonlinear Control Systems, Toulouse, 2013, §3.1",
+    "url": "https://doi.org/10.3182/20130904-3-FR-2041.00199",
+    "quote": "In Graichen et al. (2007) a swing-up maneuver of the double pendulum without direct incorporation of constraints is demonstrated. Thereby, an inversion-based feedforward control design was used to compute the required trajectories."
+   }
+  ]
+ }
+]

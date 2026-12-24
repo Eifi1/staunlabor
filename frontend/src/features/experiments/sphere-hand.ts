@@ -17,6 +17,7 @@
  *
  * What it is not: a model of an arm. Nothing here pushes back.
  */
+import type { Orbit } from "@/shared/types";
 
 /** How quickly the hand follows the finger: a critically damped spring's
  *  natural frequency. At the 2.5 Hz the ball needs high up, it lags by about
@@ -162,4 +163,20 @@ export function perfectTarget(
   hand.phase += Math.max(-most, Math.min(most, turn));
   hand.tempoHz = Math.abs(hz);
   return [AUTO_RADIUS_M * Math.cos(hand.phase), AUTO_RADIUS_M * Math.sin(hand.phase)];
+}
+
+/** The tempo the backbone gives for a height, interpolated between the
+ *  engine's whole degrees; nothing above its last orbit. */
+export function tempoFor(backbone: Orbit[], angleDeg: number): number | null {
+  if (backbone.length === 0) return null;
+  if (angleDeg <= backbone[0].angle_deg) return backbone[0].rate_hz;
+  for (let j = 1; j < backbone.length; j++) {
+    const a = backbone[j - 1];
+    const b = backbone[j];
+    if (angleDeg <= b.angle_deg) {
+      const f = (angleDeg - a.angle_deg) / (b.angle_deg - a.angle_deg);
+      return a.rate_hz + f * (b.rate_hz - a.rate_hz);
+    }
+  }
+  return null;
 }

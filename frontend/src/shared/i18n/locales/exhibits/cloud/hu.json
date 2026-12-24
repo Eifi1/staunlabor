@@ -1,0 +1,205 @@
+{
+  "experiments": {
+    "cloud": {
+      "at": {
+        "chamber": "Egy üvegdoboz áll egy fekete lapon, amelyet jóval fagypont alá hűtöttek. Fent, a langyos fedél alatt alkohol párolog egy filcből, és lefelé száll.",
+        "tracks": "Közvetlenül a lap fölött finom ködcsíkok jelennek meg, egy pillanatig megmaradnak, majd lesüllyednek: többnyire hosszú, vékony, egyenes nyomok, néha rövidek és vastagok. Egyik sem jelenik meg kétszer ugyanott.",
+        "muons": "A vékony nyomok müonok. Körülbelül 15 km magasan keletkeznek, és átlagosan csak 2,2 milliomod másodpercig élnek: a relativitáselmélet idődilatációja nélkül alig érne le közülük egy is."
+      },
+      "view_top": "A lap felülről: az utolsó pillanatok nyomai",
+      "view_side": "A kamra metszetben: a langyos fedél, a hideg lap, az érzékeny réteg, mellette a túltelítettség a magasság szerint",
+      "view_trick": "A talajt elérő müonok aránya a keletkezési magasság szerint: idődilatációval és anélkül",
+      "play": {
+        "title": "A kamra",
+        "hint": "A müonok véletlenszerűen érkeznek, átlagosan egy négyzetcentiméterenként és percenként. Számoljon egy percig, vagy ugorjon előre egy percet.",
+        "minute": "1 perccel előre",
+        "new_run": "Új sorozat",
+        "dilation": "Idődilatáció",
+        "dilation_on": "van",
+        "dilation_off": "nincs",
+        "plate": "A lap hőmérséklete",
+        "plate_hint": "A fedél 20 °C-on marad. A jel −26 °C-nál: a Wikipédia szerint a lap általában legalább ilyen hideg.",
+        "made": "A müon keletkezési magassága",
+        "made_hint": "Jellemzően körülbelül 15 km (Particle Data Group).",
+        "energy": "A müon energiája a talajnál",
+        "energy_hint": "Átlagosan körülbelül 4 GeV, a 0,106 GeV nyugalmi energiával együtt.",
+        "loss": "Útközben elvesztett energia",
+        "loss_hint": "Körülbelül 2 GeV 15 km-en, egyenletesen elosztva: 133,3 MeV kilométerenként.",
+        "top_caption": "A lap felülről, 20 × 20 cm: vékonyak a müonok, vastagok az alfák.",
+        "side_caption": "Metszetben, 10 cm magas: világos a réteg, ahol nyomok keletkeznek; jobbra az S túltelítettség a magasság szerint, szaggatottan a küszöb.",
+        "status": {
+          "counting": "{{n}} müon a lapon át {{seconds}} s alatt. Várható egy perc alatt: {{mean}} ± {{spread}}.",
+          "minute": "Az utolsó percben {{n}} müon a lapon át. Várható: {{mean}} ± {{spread}}.",
+          "blind": "A lap túl meleg: a gőz sehol sem éri el a telítettség {{threshold}}-szorosát. A müonok továbbra is átrepülnek a kamrán, de nem hagynak nyomot.",
+          "without": "Idődilatáció nélkül átlagosan csak {{years}} évente haladna át egy müon ezen a lapon. Ami most még nyomot hagy, azok a radon alfái."
+        }
+      },
+      "side": {
+        "lid": "Fedél",
+        "plate": "Lap",
+        "axis": "Túltelítettség S"
+      },
+      "figures": {
+        "counted": "Megszámolt müonok",
+        "clock": "Idő",
+        "expected": "Várható percenként",
+        "alphas": "Alfák percenként",
+        "layer": "Érzékeny réteg",
+        "peak": "Legnagyobb túltelítettség",
+        "survival": "Leérnek",
+        "dilation": "A müon órája lassabb",
+        "years": "Dilatáció nélkül egy müon",
+        "years_unit": "évente",
+        "without_note": "{{share}} érne le.",
+        "decay": "Bomlási hossz a talajnál"
+      },
+      "trick": {
+        "with": "idődilatációval",
+        "without": "nélküle",
+        "axis_share": "Leérő hányad",
+        "axis_height": "Keletkezési magasság (km)",
+        "caption": "A talajt elérő müonok aránya a keletkezési magasság szerint, a fent beállított energiára és veszteségre; minden vonal egy tízes hatvány. Szaggatottan a választott magasság."
+      },
+      "model": {
+        "intro": "A müonok egymástól függetlenül, véletlen időpontokban érkeznek, mint egy radioaktív minta bomlásai: Poisson-folyamot számolunk. A Particle Data Group ökölszabálya szerint egy vízszintes felületen percenként és négyzetcentiméterenként körülbelül egy müon halad át.",
+        "poisson": "Átlagosan J·A·t müon érkezik; az egy perc alatti szám ennek négyzetgyökével szór, 20 × 20 cm-en tehát 400 ± 20. Az oldal a várakozási időket egyenletes eloszlású u véletlenszámokból sorsolja.",
+        "zenith": "Az intenzitás a zenitszöggel cos²θ szerint csökken (Particle Data Group). Egy vízszintes lapon át még egy cos θ tényező jön hozzá, mert ferdén kisebbnek látszik; így cos θ = (1 − u)^(1/4) (levezetett). Ekkor tan θ átlaga π/4: egy nyom átlagosan valamivel több mint háromnegyede a réteg vastagságának.",
+        "vapour_intro": "A fedél langyos, a lap hideg. A hő és a gőz egyaránt diffúzióval terjed, állandósult módon és áramlás nélkül: a hőmérséklet és a gőznyomás egyenesen változik alulról felfelé. A fedélnél a gőz telített, a lapon kicsapódik.",
+        "vapour": "A p_s telítési nyomás a hőmérséklettel sokkal gyorsabban csökken, mint egyenesen. Közöttük ezért a levegő több gőzt tart, mint amennyit tudna: S mindenütt nagyobb 1-nél, legjobban, 4,01-szeresen, 2,1 cm-rel a lap fölött. Ahol S eléri a 3-as küszöböt, egy nyom ionjain cseppecskék nőnek: 0,7 és 4,6 cm között a lap fölött. A küszöb feltételezett; az elolvasott források nem adnak ilyet az izopropanolra. Ezzel a kamra vak marad, amint a lap −24,9 °C-nál melegebb.",
+        "antoine": "Az izopropanol telítési nyomása Antoine szerint, a CRC Handbook három pontján átfektetve: 1 mmHg −26,1 °C-on, 10 mmHg 2,4 °C-on, 40 mmHg 23,8 °C-on. Három pont rögzíti A-t, B-t és C-t (levezetett). 20 °C-on ez 42,4 hPa, −30 °C-on 0,92 hPa.",
+        "alphas_intro": "A levegőben radon van, egy lakásban átlagosan 48 Bq köbméterenként (Wikipédia): a kamra 4 literében percenként 11,5 bomlás. Mindegyik egy alfarészecskét küld véletlen irányba.",
+        "geiger": "Az alfa a Q = 5,590 MeV bomlási energiából azt a részt kapja, amelyet a visszalökődő mag meghagy: 5,49 MeV (az impulzusmegmaradásból levezetve). Hatótávolsága Geiger szabálya szerint 15 °C-on 4,18 cm, a hideg réteg közepén, −16,7 °C-on csak 3,72 cm: a hideg levegő sűrűbb.",
+        "decay_intro": "Egy müon átlagosan τ = 2,197 µs után bomlik el, a saját óráján mérve. Ha majdnem fénysebességgel repül, ez az óra γ-szor lassabban jár.",
+        "decay": "Lent az e^(−τ'/τ) hányad érkezik, τ' az idő a müon óráján. Dilatáció nélkül τ' = t volna, a talajon lévő órák ideje, és már 456 m után a fele elbomlana (Wikipédia, „Muon”).",
+        "closed": "A müon útközben egyenletesen veszít energiát, γ γ₀-ról γ₁-re csökken; így mindkét idő zárt alakban integrálható (levezetett). 15 km magasan 6 GeV-ről a talajnál 4 GeV-ig: γ 56,8-ról 37,9-re, lent mérve t = 50,0 µs, a müon óráján τ' = 1,07 µs, 46,7-szer kevesebb. 61 % ér le; dilatáció nélkül 1,3 · 10⁻¹⁰ volna."
+      },
+      "computed": {
+        "system": "Semmi sem halad időlépésekben. A müon útja lefelé elsőrendű rendszer az út mentén: energiája méterenként k-val csökken, a talajon lévő órák és a müon órája méterenként 1/(βc), illetve 1/(βγc) értékkel haladnak. Mindkettő zárt alakban integrálható (az alapok „Elsőrendű” leckéje).",
+        "ode": "A müon útja elsőrendű egyenletekként az x út mentén: γ egyenesen csökken, a két óra a sebesség reciprokával halad.",
+        "heat": "Clausius és Clapeyron szerint a telítési görbe meredeksége a párolgáshőtől függ. A görbéből így adódik a párolgáshő, amelyet az oldal a Wikipédiával ellenőriz.",
+        "clapeyron": "Clausius–Clapeyron, a gőz ideális gáz, a folyadék térfogata elhanyagolva: 25 °C-on a görbe {{heat}} kJ/mol-t ad.",
+        "drawing": "A müonokat és az alfákat az oldal saját véletlenszám-generátora (Mulberry32) sorsolja, sorozatról sorozatra ugyanazt a motorban és a böngészőben: a müonokat a kezdőértékből, az alfákat a következőből. Egy müon egyenletesen sorsolt helyen halad át a lapon; a pályájának az érzékeny rétegbe, a falak közé eső szakasza látszik. Az első sorozatban, 1963-tól, az első percben 359 müon érkezik, valamivel több mint két szórásnyival az átlag alatt; az első 400-ból 381 hagy nyomot. Egy nyom 1,5 s-ig látható.",
+        "left_out": "Kimarad: az elektronok és görbült nyomaik, a protonok, a radon leányelemei; a konvekció, a gőz súlya és a cseppecskék leadott hője; a hőmérséklettől függő küszöb; szétterülő és lesüllyedő nyomok; a falakon át be- és kilépő müonok, amelyek nem haladnak át a lapon; a müonok energiaspektruma és hosszabb ferde útjaik; a valódi légkör, amely lent sűrűbb."
+      },
+      "sweet": {
+        "trick": "A trükk: a müonnak van ideje, mert az órája lassan jár. 15 km magasan keletkezve 50 µs kell neki a talajig, átlagos élettartamának 23-szorosa; a saját óráján alig több mint egy mikroszekundum telik el. Maga a müon ugyanilyen arányban rövidebbnek látja a légkört.",
+        "numbers": "{{km}} km-ről, {{gev}} GeV-vel a talajnál: lent mérve {{lab}} µs, a müon óráján {{proper}} µs. {{share}} % ér le, idődilatáció nélkül {{without}}.",
+        "frisch": "Frisch és Smith a Mount Washingtonon, 1917 m tengerszint feletti magasságban óránként 563 müont számoltak 0,9950–0,9954 c sebességgel, tengerszinten pedig óránként 412-t (Am. J. Phys. 1963). Dilatáció nélkül körülbelül 30 lett volna; a Wikipédia 27-et ad, mért bomlási idejükből. Az oldal az ő ereszkedésükre óránként 396-ot és 8,35-ször lassabb órát számol; a szerzők 8,4-et adtak meg."
+      },
+      "symbols": {
+        "N": "a müonok átlagos száma",
+        "J": "müonok felületenként és időnként",
+        "A": "a lap felülete",
+        "t": "idő",
+        "sigma": "a szám szórása",
+        "dt": "várakozás a következő müonig",
+        "u": "egyenletes eloszlású véletlenszám 0 és 1 között",
+        "I": "intenzitás θ zenitszögnél",
+        "Iv": "függőleges intenzitás",
+        "theta": "zenitszög",
+        "T": "hőmérséklet z magasságban",
+        "Tpd": "a lap és a fedél hőmérséklete",
+        "z": "magasság a lap fölött",
+        "H": "a kamra magassága",
+        "p": "az alkohol gőznyomása",
+        "ps": "telítési nyomás az adott hőmérsékleten",
+        "S": "telítettség, p osztva p_s-sel",
+        "theta_c": "hőmérséklet °C-ban",
+        "ABC": "a görbe állandói",
+        "Ea": "az alfarészecske energiája",
+        "Q": "a bomláskor felszabaduló energia, 5,590 MeV",
+        "An": "a bomló mag tömegszáma, 222",
+        "R": "hatótávolság levegőben",
+        "TK": "a levegő hőmérséklete",
+        "share": "leérő hányad",
+        "proper": "idő a müon óráján",
+        "tau": "átlagos élettartam nyugalomban, 2,197 µs",
+        "gamma": "Lorentz-tényező",
+        "E": "a müon energiája a nyugalmi energiával",
+        "m": "a müon nyugalmi energiája, 105,66 MeV",
+        "beta": "sebesség osztva a fénysebességgel",
+        "lab": "repülési idő a talajon lévő órákon",
+        "L": "út a keletkezéstől a talajig",
+        "g01": "Lorentz-tényező fent és lent",
+        "c": "fénysebesség",
+        "x": "távolság felülről",
+        "k": "méterenként elvesztett energia",
+        "Lv": "moláris párolgáshő",
+        "gas": "gázállandó"
+      }
+    },
+    "checks": {
+      "cases": {
+        "cloud": {
+          "flux": {
+            "title": "Egy perc 20 × 20 cm-en: 400 müon",
+            "setting": "Az oldal első sorozata (kezdőérték 1963), egy percig számolva.",
+            "reads": "Particle Data Group: az 1 GeV/c fölötti függőleges müonok integrális intenzitása tengerszinten ≈ 70 m⁻² s⁻¹ sr⁻¹; a kísérletezők I ≈ 1 cm⁻² min⁻¹ alakban ismerik vízszintes detektorokra. Wikipédia: percenként körülbelül 10 000 müon éri el a földfelszín minden négyzetméterét.",
+            "why": "Az oldal véletlen folyamát ellenőrzi az ökölszabállyal. Kézzel: 1 · 20 · 20 · 1 = 400. Az első sorozat 359-et számol; egy 400 körüli szám √400 = 20-szal, azaz 5 %-kal szór. Ennek háromszorosa megengedett, 15 %; a 359 valamivel több mint két szórásnyival alacsonyabb."
+          },
+          "decay_length": {
+            "title": "Egy 2,4 GeV-es müon: 15 km bomlási hossz",
+            "setting": "Egy 2,4 GeV-es müon, energiaveszteség nélkül.",
+            "reads": "Particle Data Group: a 2,4 GeV-es müonok bomlási hossza 15 km. A müon tömege 105,6583755 MeV/c², átlagos élettartama 2,1969811 µs (Wikipédia, a Particle Data Group nyomán).",
+            "why": "Az oldal idődilatációját ellenőrzi a forrás egy számával. Kézzel: γ = 2400/105,66 = 22,71, βγ = 22,69, c·τ = 658,6 m, λ = 14,946 km. A forrás két jegyet ad, 15 km; fél kilométer megengedett, 3,4 %."
+          },
+          "dilation": {
+            "title": "Frisch és Smith: az óra 8,4-szer lassabb",
+            "setting": "Az ő ereszkedésük: 1917 m, fent 0,9952 c, lent 0,9889 c, tartományaik közepe; az energiaveszteség egyenletes.",
+            "reads": "Frisch és Smith: müonok a Mount Washington csúcsán, 0,9950 c és 0,9954 c közötti sebességgel kiválasztva; a rájuk számolt effektív dilatációs tényező 8,4 ± 2. Wikipédia: lefelé a légkör 0,9881 c–0,9897 c-re fékezi őket; a tényező körülbelül 10,2-ről 6,8-ra csökken.",
+            "why": "Az oldal zárt alakját ellenőrzi a szerzők számításával. Kézzel: γ₀ = 10,22, γ₁ = 6,73, (βγ₀ − βγ₁)/(arcosh γ₀ − arcosh γ₁) = 3,514/0,4207 = 8,35. A sebességtartományokon a tényező 8,31 és 8,41 között van; 1,5 % megengedett.",
+            "step": "Egyik forrás sem írja le a zárt alakot. Ha a müon minden méteren ugyanannyi energiát veszít, dE = −k·dx, akkor a repülési idő t = ∫dx/(βc) = (p₀c − p₁c)/(k·c), a saját óráján eltelt idő τ' = ∫dx/(βγc) = mc²·(arcosh γ₀ − arcosh γ₁)/(k·c); hányadosuk csak γ₀-tól és γ₁-től függ."
+          },
+          "sea_level": {
+            "title": "Tengerszinten: 412 helyett 396 óránként",
+            "setting": "Mint fent: 1917 m, 0,9952 c-ről 0,9889 c-re.",
+            "reads": "Wikipédia: óránként körülbelül 563 müon a Mount Washingtonon, 1917 m tengerszint feletti magasságban; idődilatáció nélkül csak óránként 27 érne le a tengerszinten fekvő Cambridge-be, de körülbelül 412 érkezett, 8,8 ± 0,8-es dilatációs tényező.",
+            "why": "Az oldalt egy méréssel ellenőrzi. Kézzel: τ' = 6,441 µs/8,352 = 0,771 µs, 563 · e^(−0,771/2,197) = óránként 396,3, 3,8 %-kal a megszámolt 412 alatt. 10 % megengedett: a mért tényező 9 %-ra pontos, egy óra számolás 5 %-ra.",
+            "step": "A források a számolásokat és a fenti és lenti sebességeket adják. A müon óráján a kettő között eltelt idő az oldal zárt alakja egyenletes energiaveszteségre, mint az előző esetben; az e^(−τ'/τ) hányad ér le."
+          },
+          "alpha_range": {
+            "title": "Egy 5,5 MeV-es alfa: 4,12 cm helyett 4,19 cm",
+            "setting": "A kamra, mint kezdetben; a hatótávolság 15 °C-on és egy atmoszférán.",
+            "reads": "Akrawy és Poenaru: közelítőleg Rα = 0,325·Eα^(3/2), Eα MeV-ben, a levegőbeli hatótávolság (15 °C-on és egy atmoszférán) cm-ben. NIST ASTAR, száraz levegő: 5,5 MeV-nél 5,048 · 10⁻³ g/cm² hatótávolság (CSDA). Wikipédia: a levegő sűrűsége 101,325 kPa-on és 15 °C-on 1,2250 kg/m³.",
+            "why": "Geiger szabályát, ahogy az oldal az alfákra alkalmazza, a táblázattal ellenőrzi: 0,325 · 5,5^1,5 = 4,192 cm szemben 5,048 · 10⁻³/1,2250 · 10⁻³ = 4,121 cm-rel, 1,7 %-kal több. 3 % megengedett: a szabály „közelítőleg” érvényes, és a nyom menti út (CSDA) 0,76 %-kal hosszabb a repülési irányú hatótávolságnál."
+          },
+          "latent_heat": {
+            "title": "A párolgáshő a görbéből: 43,4 kJ/mol",
+            "setting": "A kamra, mint kezdetben; a telítési görbe 25 °C-on.",
+            "reads": "Wikipédia: az izopropanol párolgási entalpiája 44,0 kJ/mol. Clausius–Clapeyron: dP/dT = PL/(T²R) alacsony hőmérsékleten és nyomáson, moláris értékekkel is, L kJ/mol-ban. Az oldal görbéje átmegy az 1, 10 és 40 mmHg pontokon −26,1, 2,4 és 23,8 °C-on (CRC Handbook).",
+            "why": "A görbe alakját ellenőrzi, nem csak a három pontját: meredeksége 25 °C-on L = 8,314 · 298,15² · ln 10 · 1631,86/252,98² = 43,39 kJ/mol, 1,4 %-kal 44,0 alatt. A forrás nem ad hőmérsékletet; az oldal 25 °C-ot, a standard állapotét veszi. 3 % megengedett: a gőz nem teljesen ideális, és a görbe három, 50 °C-ra egymástól lévő ponton nyugszik."
+          }
+        }
+      },
+      "symbols": {
+        "cloud_N": "a müonok átlagos száma egy perc alatt",
+        "cloud_I": "müonok felületenként és időnként egy vízszintes felületen át",
+        "cloud_A": "a lap felülete",
+        "cloud_t": "idő",
+        "cloud_sigma": "a szám szórása",
+        "cloud_lambda": "bomlási hossz",
+        "cloud_E": "a müon energiája",
+        "cloud_m": "a müon nyugalmi energiája",
+        "cloud_tau": "átlagos élettartam nyugalomban",
+        "cloud_c": "fénysebesség",
+        "cloud_lab": "repülési idő a talajon lévő órákon",
+        "cloud_proper": "idő a müon óráján",
+        "cloud_g01": "Lorentz-tényező fent és lent",
+        "cloud_b01": "sebesség fent és lent, osztva a fénysebességgel",
+        "cloud_N01": "müonok óránként fent és lent",
+        "cloud_L": "az ereszkedés magassága",
+        "cloud_RG": "hatótávolság Geiger szabálya szerint",
+        "cloud_RA": "hatótávolság az ASTAR szerint",
+        "cloud_Ea": "az alfarészecske energiája",
+        "cloud_Rrho": "hatótávolság tömeg per felületként",
+        "cloud_rho": "a levegő sűrűsége 15 °C-on",
+        "cloud_p": "telítési nyomás",
+        "cloud_T": "hőmérséklet",
+        "cloud_Lv": "moláris párolgáshő",
+        "cloud_gas": "gázállandó",
+        "cloud_BC": "az Antoine-görbe állandói",
+        "cloud_theta": "hőmérséklet °C-ban"
+      }
+    }
+  }
+}

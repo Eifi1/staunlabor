@@ -1,0 +1,191 @@
+{
+  "experiments": {
+    "jump": {
+      "at": {
+        "tap": "D’un robinet, un jet d’eau lisse tombe sur une plaque plate et horizontale. L’eau s’étale en une couche mince et claire de tous côtés, rapide comme un ruisseau.",
+        "ring": "À quelques centimètres du jet, elle monte soudain à un anneau : au-delà, elle a quelques millimètres de profondeur et ne s’écoule plus que lentement. On voit la même chose dans l’évier sous n’importe quel robinet.",
+        "try": "Ouvrez et fermez le robinet, posez une paroi autour de la plaque, ajoutez du liquide vaisselle à l’eau. Pourquoi le ressaut se tient-il juste là ?"
+      },
+      "view_scene": "Le jet et l’eau sur la plaque, de côté et vus d’en haut",
+      "view_trick": "La quantité de mouvement du film et la poussée de l’eau profonde selon la distance au jet",
+      "scene": {
+        "side": "De côté",
+        "top": "D’en haut"
+      },
+      "play": {
+        "title": "Ouvrir le robinet",
+        "hint": "Réglez le robinet, le liquide et le bord ; les points flottent avec l’eau. « Moitié du débit » et « Double débit » ferment le robinet de moitié et l’ouvrent au double. Avec une paroi, vous fixez la profondeur de l’eau à l’extérieur.",
+        "half": "Moitié du débit",
+        "double": "Double débit",
+        "liquid": "Liquide",
+        "liquid_water": "Eau",
+        "liquid_soapy": "Eau avec liquide vaisselle",
+        "liquid_glycol": "Solution de glycol",
+        "liquid_glycerine": "Eau avec glycérine",
+        "edge": "Bord",
+        "edge_open": "Ouvert",
+        "edge_wall": "Paroi",
+        "flow": "Débit",
+        "flow_hint": "Combien sort du robinet : 3 L/min remplissent un litre en 20 s. La marque : 3 L/min, comme sur cette page.",
+        "nozzle": "Ouverture du robinet, rayon",
+        "nozzle_hint": "L’épaisseur du jet à la sortie du robinet. En tombant, il devient plus rapide et plus mince. La marque : 4 mm, comme sur cette page.",
+        "fall": "Hauteur du robinet",
+        "fall_hint": "À quelle hauteur le robinet se trouve au-dessus de la plaque. La marque : 20 cm, comme sur cette page.",
+        "depth": "Hauteur de la paroi",
+        "depth_hint": "Avec une paroi autour de la plaque, l’eau à l’extérieur est aussi profonde que la paroi est haute ; sans paroi, aussi profonde que son bord ouvert la retient, 3,83 mm pour l’eau. La marque : 6 mm.",
+        "caption": "En haut, de côté : la plaque, large de 30 cm, avec l’eau dessinée {{taller}} fois plus haute ; la hauteur du robinet n’est pas à l’échelle. En bas, vu d’en haut : le film mince à l’intérieur, l’eau profonde à l’extérieur, l’anneau entre les deux. Les points flottent avec l’eau, {{slower}} fois plus lentement.",
+        "radius": "Anneau à",
+        "before": "Film avant",
+        "after": "Profondeur après",
+        "fast": "Vitesse avant",
+        "slow": "Vitesse après",
+        "froude_before": "Nombre de Froude avant",
+        "froude_after": "Nombre de Froude après",
+        "belanger": "Bélanger : plus profond",
+        "watson": "Sans tension superficielle",
+        "inviscid": "Sans frottement",
+        "bhagat": "Selon Bhagat et al.",
+        "status": {
+          "jump": "Le jet arrive à {{u}} m/s. L’eau s’écoule épaisse de {{h1}} mm à {{v1}} cm/s et saute à {{r}} cm du jet jusqu’à {{H}} mm : {{ratio}} fois plus profonde et autant de fois plus lente.",
+          "drowned": "L’eau à l’extérieur, {{H}} mm, est trop profonde : elle atteint le jet, et aucun film mince ne se forme.",
+          "shallow": "L’eau à l’extérieur, {{H}} mm, est trop peu profonde pour arrêter le film : il court mince et rapide jusqu’au bord.",
+          "beyond": "Le ressaut ne se tiendrait qu’à {{r}} cm du jet, au-delà du bord de la plaque : le film court mince jusqu’au bord."
+        }
+      },
+      "trick": {
+        "caption": "Force par centimètre d’anneau selon la distance au jet, jusqu’au bord de la plaque : la quantité de mouvement qu’apporte le film (trait plein), la même sans frottement (tirets) et la poussée de l’eau profonde. Là où la quantité de mouvement tombe à la poussée se tient l’anneau.",
+        "axis_r": "Distance au jet (cm)",
+        "axis_f": "mN par cm d’anneau",
+        "film": "Élan du film",
+        "frictionless": "sans frottement",
+        "push": "Poussée",
+        "ring": "Anneau {{r}} cm"
+      },
+      "sweet": {
+        "trick": "Le film emporte de l’élan vers l’extérieur ; l’eau profonde au-delà pousse en sens contraire de tout son poids. Près du jet, le film est bien plus fort et repousse le ressaut au loin. Mais le frottement sur le fond le freine, et son élan chute vite. Là où il est tombé à la poussée se tient le ressaut : plus près, le film le repousserait, plus loin, l’eau profonde le ramènerait. Là, le film va encore plus vite que les vagues à sa surface, l’eau profonde plus lentement : aucune vague ne peut remonter du ressaut vers l’intérieur.",
+        "numbers": "Sur cette page, l’élan tombe à la poussée de l’eau profonde de 3,83 mm à 5,49 cm du jet. Sans frottement, il ne diminuerait qu’en 1/r et irait jusqu’à 24,4 cm, bien au-delà du bord de la plaque : c’est le frottement qui rapproche autant le ressaut."
+      },
+      "model": {
+        "intro": "Le jet tombe du robinet, devient plus rapide et plus mince, et s’étale sur la plaque en un film mince. Le frottement sur le fond freine le film par en dessous ; l’eau profonde au-delà l’arrête. Watson (1964) a calculé le film avec la théorie de la couche limite ; les équations ici sont les siennes, telles que De Cock et al. et Bush et Aristoff (2003) les reprennent.",
+        "jet": "Bush et Aristoff : Bernoulli et la conservation du débit du robinet à la plaque ; la tension superficielle presse un peu plus dans le jet plus mince. Comme a figure des deux côtés, la page recalcule a jusqu’à ce qu’il ne change plus.",
+        "jet_numbers": "Sur cette page, l’eau quitte le robinet à 0,99 m/s et arrive après 20 cm à 2,21 m/s ; le jet s’amincit de 4 à 2,68 mm de rayon.",
+        "film_intro": "Sur la plaque, une couche limite croît depuis le fond, où le frottement freine l’eau ; au-dessus, elle coule encore aussi vite que le jet. En r₀, la couche limite a atteint la surface, et plus loin le frottement freine tout le film.",
+        "layer": "Près du jet : la couche limite croît comme la racine de la distance. Le film est aussi épais que l’eau du jet l’exige sur un anneau toujours plus large, et plus épais encore du déplacement de la couche limite. c = 1,402 est la constante de Watson.",
+        "similar": "Plus loin, le film a partout la même forme, seulement étirée : la vitesse en surface décroît comme r³, et le film s’épaissit de nouveau. La page calcule r₀ et l à partir de c.",
+        "film_numbers": "Sur cette page, la couche limite remplit tout le film en r₀ = 22,4 mm. À l’anneau, à 5,49 cm du jet, le film a 0,32 mm ; l’eau s’écoule en moyenne à 45,3 cm/s et en surface à 73,6 cm/s, et met 53 ms du jet à l’anneau.",
+        "balance": "Au ressaut : l’élan qu’apporte le film par mètre d’anneau équilibre la pression de l’eau profonde, l’élan qu’elle emporte et la traction de la tension superficielle sur la marche courbe (Bush et Aristoff). Sans cette traction, c’est la condition de Watson. Elle néglige la pression du film mince lui-même, car h est bien plus petit que H.",
+        "balance_numbers": "Avec le bord ouvert, l’eau à l’extérieur a 3,83 mm de profondeur, et l’anneau se tient à 5,49 cm ; sans la traction de la tension superficielle, qui ajoute ici 7 % à la pression, à 5,60 cm. Avec une paroi de 6 mm, il rentre à 4,07 cm. Deux fois plus d’eau, 6 L/min, le pousse à 9,52 cm, deux fois moins le ramène à 3,14 cm ; la hauteur et l’ouverture du robinet ne le changent guère : sur toute la course des curseurs, il reste entre 4,90 et 5,77 cm.",
+        "froude": "Le nombre de Froude compare la vitesse de l’eau à celle des vagues à sa surface : avant le ressaut il est supérieur à 1, après inférieur. Bélanger (1841) donne le rapport des profondeurs pour un ressaut dans un canal, sans frottement et à écoulement uniforme.",
+        "froude_numbers": "Avant l’anneau Fr = 8,1, après 0,20. Bélanger donnerait pour Fr = 8,1 un écoulement 10,9 fois plus profond ; l’eau est 12,0 fois plus profonde. Le film coule plus vite en haut qu’en bas et porte donc 26 % d’élan de plus que ne le dit sa moyenne. Le film n’atteindrait le nombre de Froude 1 qu’à 10,3 cm.",
+        "dispute": "Quelle force fixe l’anneau ? Bhagat, Jha, Linden et Wilson (2018) l’ont trouvé de même taille sur un sol, contre une paroi et sous un plafond, et en ont conclu : la tension superficielle, pas la gravité. Duchesne, Andersen et Bohr (2019) ont montré que leur nouvelle équation d’énergie est fausse : la tension superficielle n’agit que par la pression d’une surface courbe. Duchesne et Limat (2022) ont réuni les deux : si la profondeur à l’extérieur est elle-même fixée par la tension superficielle, comme à un bord ouvert, le bilan de Watson donne exactement la loi de Bhagat et al. ; si l’eau profonde s’écoule loin, l’ancienne loi de Bohr, Dimon et Putkaradze (1993).",
+        "bhagat": "Bhagat, Wilson et Linden (2020) : leur rayon à partir de la tension superficielle, de la viscosité et de la gravité, et la profondeur derrière le ressaut que retient un bord ouvert.",
+        "bhagat_numbers": "Pour 3 L/min d’eau, leur formule donne 5,51 cm, le bilan de Watson au bord ouvert 5,49 cm. Avec une paroi de 6 mm, leur formule reste à 5,51 cm, car elle ne connaît aucune profondeur à l’extérieur ; l’anneau de Watson rentre à 4,07 cm.",
+        "soap": "Le liquide vaisselle divise presque par deux la tension superficielle, de 72 à 37 mN/m. Au bord ouvert, l’eau n’a alors que 2,75 mm de profondeur, et l’anneau grandit de 21 % jusqu’à 6,65 cm. Derrière une paroi de 6 mm, le liquide vaisselle ne change que la traction sur la marche : 4,11 au lieu de 4,07 cm. Bush et Aristoff ont vu un anneau grandir d’environ un cinquième même derrière leur paroi ; le ressaut y devenait aussi moins abrupt, ce que la marche soudaine de cette page néglige."
+      },
+      "computed": {
+        "system": "Dans le film valent les équations de la couche limite : l’inertie contre le frottement, sans pression, avec u vers l’extérieur et w vers le haut. Watson suppose que le film a partout le même profil, seulement étiré. Il reste alors pour le profil f une équation différentielle ordinaire du second ordre ; multipliée par f′, elle s’intègre une fois, en une équation du premier ordre à variables séparées.",
+        "profile": "Au fond, l’eau adhère, f(0) = 0 ; à la surface, rien ne la tire, f′(1) = 0, et là f = 1. La constante c fait que le film a exactement l’épaisseur h.",
+        "profile_numbers": "Ainsi le profil porte 0,615 du débit que porterait la vitesse de surface sur toute l’épaisseur, et 0,476 de son élan : la surface va 1,63 fois plus vite que la moyenne. L’intégrale donne c = 1,402.",
+        "solved": "La page cherche l’anneau où la poussée croise l’élan du film de bas en haut : en 600 pas de même rapport du jet jusqu’à 2 m, de l’extérieur vers l’intérieur, puis 100 fois par moitié. Elle calcule le jet en bas avec l’équation de Bush et Aristoff jusqu’à ce que a ne change plus. Les points sur l’eau avancent selon le temps que met l’eau pour atteindre leur place : le volume jusque-là divisé par le débit, sans pas de temps.",
+        "left_out": "Laissés de côté : l’impact à l’intérieur du jet ; un film qui devient turbulent avec beaucoup d’eau ; la montée en pente après le ressaut et le tourbillon dessous, pour lesquels Watson pose une marche soudaine ; le frottement de l’eau profonde en route vers le bord, qui fixe la profondeur chez Bohr, Dimon et Putkaradze ; l’eau qui déborde de la paroi ; un bac incliné ; un anneau qui se brise en coins."
+      },
+      "symbols": {
+        "U": "vitesse du jet en bas et au robinet",
+        "a": "rayon du jet en bas et de l’ouverture du robinet",
+        "Z": "hauteur du robinet au-dessus de la plaque",
+        "g": "accélération de la pesanteur",
+        "sigma": "tension superficielle",
+        "rho": "masse volumique du liquide",
+        "Q": "débit",
+        "B": "crochet de l’équation de Bernoulli",
+        "delta": "épaisseur de la couche limite",
+        "c": "constante de Watson",
+        "nu": "viscosité cinématique",
+        "r": "distance au jet",
+        "h": "épaisseur du film",
+        "Us": "vitesse à la surface du film",
+        "l": "longueur de la solution de Watson",
+        "r0": "là où la couche limite atteint la surface",
+        "u": "vitesse dans le film, vers l’extérieur",
+        "z": "hauteur au-dessus du fond",
+        "H": "profondeur de l’eau à l’extérieur",
+        "R": "rayon de l’anneau",
+        "Fr": "nombre de Froude, Fr₁ avant le ressaut",
+        "ubar": "vitesse moyenne du film",
+        "h12": "profondeur avant et après le ressaut",
+        "RST": "longueur tirée du débit, de la masse volumique, de la viscosité et de la tension superficielle",
+        "Qstar": "débit rapporté à celui à partir duquel la gravité compte",
+        "w": "vitesse dans le film, vers le haut",
+        "f": "profil du film : vitesse rapportée à celle de la surface",
+        "lambda": "constante de séparation"
+      }
+    },
+    "checks": {
+      "cases": {
+        "jump": {
+          "jet": {
+            "title": "Le jet en bas : 2,68 mm de rayon",
+            "setting": "Le robinet de la page : 3 L/min par une ouverture de 4 mm de rayon, à 20 cm au-dessus de la plaque ; eau.",
+            "reads": "Bush et Aristoff : Bernoulli et la conservation du débit, Q = πR_N²U₀ = πa²U, donnent U/U₀ = [1 + 2gZ/U₀² + 2σ/(ρU₀²)(1/R_N − 1/a)]^(1/2) et a/R_N le même crochet à la puissance −1/4 ; les rayons mesurés concordaient dans les limites de l’erreur de mesure. L’eau selon Bhagat et al. : 1000 kg/m³, 72 mN/m.",
+            "why": "Vérifie le jet avec lequel calcule la page : il quitte le robinet à 0,995 m/s et arrive à 2,21 m/s ; a recalculé à la main jusqu’à ce qu’il ne bouge plus : 2,68 mm."
+          },
+          "boundary": {
+            "title": "Couche limite à travers le film : 22,42 mm",
+            "setting": "Le robinet de la page, eau.",
+            "reads": "De Cock et al. : r₀ est là où la couche limite porte tout le débit entrant, r₀ = 0,3155·(QR²/ν)^(1/3). Bush et Aristoff : la couche limite atteint la surface en r_v = 0,315·a·Re^(1/3).",
+            "why": "Vérifie où la page passe du film près du jet au film plus loin : 0,3155 · (5·10⁻⁵ m³/s · (2,68 mm)² / 1,002·10⁻⁶ m²/s)^(1/3) = 22,42 mm, pour Re = 18 600. La page calcule le facteur à partir de c = 1,402, 0,31556 ; la source imprime quatre chiffres, 5·10⁻⁴ sont admis. Bush et Aristoff écrivent « Re = Qa/ν » ; c’est Q/(aν) qui est voulu : ainsi seulement 0,315·a·Re^(1/3) est une longueur égale à la formule de De Cock."
+          },
+          "watson": {
+            "title": "Watson, une paroi de 6 mm : 4,16 cm",
+            "setting": "Le robinet de la page, eau, une paroi de 6 mm autour de la plaque ; sans tension superficielle (Bo → ∞).",
+            "reads": "Bush et Aristoff : pour r > r_v, la vitesse en surface est inférieure à celle du jet, et le rayon découle de (R_j g H² a²/Q²)(1 + 2/Bo) + a²/(2π² R_j H) = 0,01676·[(R_j/a)³ Re⁻¹ + 0,1826]⁻¹ ; sans le terme en Bo, c’est l’équation de Watson. Elle suppose H/h ≫ 1 et un écoulement uniforme après le ressaut. Dans leur expérience, une paroi réglable fixe la profondeur.",
+            "why": "Vérifie l’anneau sans tension superficielle, résolu à la main à partir de l’équation de la source par dichotomie : 4,16 cm. La source imprime ses constantes à quatre chiffres, la page les calcule à partir de c = 1,402 ; 10⁻³ est admis."
+          },
+          "curvature": {
+            "title": "Avec la traction de la tension superficielle : 5,49 cm",
+            "setting": "Le robinet de la page, eau, bord ouvert : 3,83 mm de profondeur.",
+            "reads": "Bush et Aristoff : à un ressaut soudain de hauteur H, la tension superficielle tire sur l’anneau avec F_c = −2πσH ; Bo = ρgR_jH/σ est le nombre de Bond du ressaut. Bhagat et al. : derrière le ressaut, l’eau a √(2γ/(ρg)) de profondeur ; Mohajer et Li ont mesuré 3,83 mm pour l’eau.",
+            "why": "Vérifie l’anneau de la page avec l’équation de la source et son terme en Bo, résolue à la main par dichotomie : 5,49 cm au lieu de 5,60 cm sans lui, car 2/Bo ajoute 7 % à la pression."
+          },
+          "belanger": {
+            "title": "Bélanger à l’anneau : 10,94 fois plus profond",
+            "setting": "Le robinet de la page, eau, bord ouvert.",
+            "reads": "Wikipédia : le nombre de Froude de l’écoulement avant le ressaut est Fr₁ = v₁/√(gh₁) ; l’équation de Bélanger s’écrit alors h₂/h₁ = (√(1 + 8Fr₁²) − 1)/2. De Cock et al. : le film a l’épaisseur h = 2π²ν(r³ + l³)/(3√3Qr), avec l = 0,5673·(QR²/ν)^(1/3).",
+            "why": "Vérifie le rapport de Bélanger que montre la page : à l’anneau à 5,49 cm, le film a 0,320 mm et s’écoule en moyenne à 45,3 cm/s, Fr₁ = 8,08, et Bélanger donne 10,94. L’eau est 12,0 fois plus profonde : le film porte plus d’élan que ne le dit sa moyenne.",
+            "step": "Bélanger vaut pour un canal à écoulement uniforme. La page prend pour v₁ la vitesse moyenne du film à l’anneau, Q/(2πR_j h₁), avec h₁ tiré du film de Watson."
+          },
+          "puddle": {
+            "title": "Bhagat et al. : 5,51 cm",
+            "setting": "Le robinet de la page, eau, bord ouvert.",
+            "reads": "Bhagat, Wilson et Linden (2020) : R = 0,2705·R_ST·(√(Q*⁻² + 2Q*⁻¹) − Q*⁻¹)^(1/4) avec R_ST = Q^(3/4)ρ^(1/4)/(ν^(1/4)γ^(1/4)), Q* = Q/(5,78·Q_c) et Q_c = γ²/(νρ²g). Bhagat et al. (2018) : le ressaut se forme là où la tension superficielle et le frottement équilibrent l’élan du film, et la gravité ne joue aucun rôle ; leurs mesures se placent à R/R₀ ≈ 0,289 ± 0,015. Duchesne et Limat (2022) : si la profondeur à l’extérieur est fixée par la tension superficielle, la condition au ressaut mène de nouveau exactement à cette loi.",
+            "why": "Compare deux théories, non une formule deux fois : la formule de Bhagat et al. donne 5,51 cm, le bilan de Watson avec la profondeur d’un bord ouvert 5,49 cm. 5 % sont admis, la dispersion des mesures de 2018 autour de leur 0,289."
+          }
+        }
+      },
+      "symbols": {
+        "jump_U": "vitesse du jet en bas et au robinet",
+        "jump_a": "rayon du jet en bas et de l’ouverture du robinet",
+        "jump_Z": "hauteur du robinet au-dessus de la plaque",
+        "jump_sigma": "tension superficielle",
+        "jump_rho": "masse volumique du liquide",
+        "jump_Q": "débit",
+        "jump_r0": "là où la couche limite atteint la surface",
+        "jump_Rjet": "rayon du jet sur la plaque",
+        "jump_nu": "viscosité cinématique",
+        "jump_Re": "nombre de Reynolds du jet",
+        "jump_Rj": "rayon du ressaut",
+        "jump_H": "profondeur après le ressaut",
+        "jump_Bo": "nombre de Bond du ressaut",
+        "jump_h12": "profondeur avant et après le ressaut",
+        "jump_Fr": "nombre de Froude avant le ressaut",
+        "jump_v1": "vitesse moyenne avant le ressaut",
+        "jump_l": "longueur de la solution de Watson",
+        "jump_Rbhagat": "rayon du ressaut selon Bhagat et al.",
+        "jump_RST": "longueur tirée du débit, de la masse volumique, de la viscosité et de la tension superficielle",
+        "jump_Qstar": "débit rapporté à Q_c",
+        "jump_Qc": "débit à partir duquel la gravité compte",
+        "jump_gamma": "tension superficielle"
+      }
+    }
+  }
+}

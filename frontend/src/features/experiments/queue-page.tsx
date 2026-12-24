@@ -9,6 +9,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard, type Tile } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/queue";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { IconAction, RestartButton, RunPauseButton, SpeedToggle } from "./play-controls";
@@ -75,6 +76,7 @@ export function QueuePage() {
   return (
     <ExhibitFrame
       exhibit="queue"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.queue.at.shop")}</p>

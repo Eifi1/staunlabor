@@ -1,0 +1,194 @@
+{
+  "experiments": {
+    "fuelcell": {
+      "at": {
+        "cell": "Hydrogen flows in on the left, air on the right. Between them lies a thin plastic skin with a little platinum on both faces. A wire runs round the outside from one side to the other, with a lamp on it. The lamp shines, and water drips out on the right. There is no flame.",
+        "play": "Set how much current the cell should give and see what becomes of the hydrogen’s energy. The sums are for a cell of 25 cm² that was measured in Ankara in 2012. At which current does it give the most power, and how much then turns to heat?"
+      },
+      "view_scene": "A fuel cell cut open: hydrogen on the left, air on the right, the skin between them; above, the wire with the lamp",
+      "view_chart": "Voltage and power of one cell over the current, with a bar that divides up the hydrogen’s energy",
+      "view_split": "The same hydrogen in a flame, in a cell without losses and in this cell: electricity and heat",
+      "view_ways": "What is left of the power station’s electricity after each step to the wheel, by hydrogen and by battery",
+      "scene": {
+        "hydrogen": "Hydrogen",
+        "air": "Air",
+        "skin": "Skin",
+        "water": "Water",
+        "stack": "1 of {{cells}} cells"
+      },
+      "chart": {
+        "lamp": "voltage: goes to the lamp",
+        "reaction": "reaction at the platinum: heat",
+        "skin": "way through the skin: heat",
+        "supply": "supply of the gases: heat",
+        "always": "heat, even at best",
+        "power": "power (its own height)",
+        "measured": "measured, as in the lab",
+        "up": "voltage of one cell in V",
+        "along": "current in A",
+        "ideal": "at most {{v}} V",
+        "whole": "all the energy: {{v}} V",
+        "caption": "One cell. The bar stands at the current you set and divides up the hydrogen’s whole energy. The rings are readings on the real cell; they fit as long as platinum, skin and supply are as measured."
+      },
+      "split": {
+        "flame": "In a flame",
+        "best": "Cell without losses",
+        "cell": "This cell at 6 A",
+        "parts": "{{work}} kJ of electricity, {{heat}} kJ of heat",
+        "work": "electricity",
+        "heat": "heat",
+        "caption": "A mole of hydrogen, which is 2 g, always gives up 286 kJ. The way it takes decides how much of that becomes electricity."
+      },
+      "ways": {
+        "by_hydrogen": "By hydrogen",
+        "by_battery": "By battery",
+        "start": "power station’s output",
+        "electrolysis": "electrolysis",
+        "transport": "compressing, transport",
+        "cell": "fuel cell",
+        "inverter": "inverter",
+        "motor": "motor",
+        "grid": "power grid",
+        "charger": "charger",
+        "battery": "battery",
+        "caption": "What is left of the power station’s electricity after each step. The share for each step is what the group Transport & Environment assumed in 2020 for the year 2030."
+      },
+      "play": {
+        "title": "Draw a current",
+        "hint": "Draw more current and the voltage drops. Look for the current with the most power and see how much of the hydrogen turns to heat there. Then change the platinum, the skin or the supply.",
+        "caption": "The hydrogen nuclei go through the skin, the electrons round the outside through the lamp. On the right both join oxygen to make water. The pace is not the real one.",
+        "to_peak": "Most power",
+        "to_measured": "As measured",
+        "catalyst": "Platinum: how easily does the reaction run?",
+        "catalysts": {
+          "poorer": "100 times worse",
+          "measured": "as measured",
+          "better": "100 times better"
+        },
+        "current": "Current",
+        "current_hint": "How much charge flows through the lamp each second. The mark is at the most power; the slider ends at the most current the cell can give.",
+        "skin": "Resistance of the skin",
+        "skin_hint": "How hard it is for the hydrogen nuclei to get through. If the skin dries out, the resistance rises. The mark: 19.8 mΩ, worked out from the readings.",
+        "supply": "Supply is enough for",
+        "supply_hint": "The gases that reach the platinum give no more current than this. The mark: 18 A, worked out from the readings.",
+        "cells": "Cells in a row",
+        "cells_hint": "The same current flows through all of them, and their voltages add up. The mark: 20 cells, a little over 12 V at 6 A.",
+        "power_tile": "Power at the lamp",
+        "heat_tile": "Heat",
+        "share_tile": "Of the hydrogen, becomes electricity",
+        "volts_tile": "Voltage per cell",
+        "hydrogen_tile": "Hydrogen",
+        "water_tile": "Water",
+        "kilogram_tile": "Electricity from 1 kg of hydrogen",
+        "most_tile": "Most power",
+        "status": {
+          "short": "At {{a}} A no voltage is left for the lamp: all the hydrogen’s energy turns to heat in the cell.",
+          "runs": "{{a}} A at {{v}} V per cell: the lamp gets {{w}} W, which is {{share}} % of the hydrogen’s energy.",
+          "peak": "This cell can give no more power.",
+          "under": "More current would give more power, up to {{peak}} A, but less energy from each gram of hydrogen.",
+          "over": "That is too much: at {{peak}} A there would be more power, and each gram of hydrogen would give more electricity."
+        }
+      },
+      "model": {
+        "intro": "In a flame, hydrogen and oxygen meet directly, and everything becomes heat. The fuel cell makes the same water from the same substances, but splits the reaction into two halves.",
+        "halves": "On the left, at the platinum, the hydrogen gives up its electrons (upper line). On the right the oxygen takes them and, with the hydrogen nuclei, becomes water (lower line). The skin lets the nuclei through but not the electrons. They have to go round the outside, and that is the current.",
+        "ideal": "A mole of hydrogen gives up 286 kJ when liquid water forms. At 25 °C at most 237 kJ of that can become electricity, 83 %. Shared between two electrons per molecule, that is 1.23 V. At 60 °C, the temperature of the measured cell, it is 1.20 V.",
+        "backwards": "The same reaction runs backwards when a current takes water apart. There 1.23 V is the least, here it is the most:",
+        "losses": "As soon as a current flows, some voltage goes missing, for three reasons: the reaction at the platinum needs a push, the skin has a resistance, and at a large current the gases no longer arrive fast enough.",
+        "curve": "Three losses come off the highest voltage. The first grows with the logarithm of the current: it is large even at a small current and then rises only slowly. The second grows evenly. The third stays small until the current nearly uses up the supply.",
+        "numbers": "The cell’s four numbers, α, I₀, Rₛ and the current the supply is enough for, come from a master’s thesis at METU in Ankara (2012), fitted to a real cell. The curve meets its twelve readings with a current to within 24 mV. At 6 A the model loses 0.46 V to the reaction, 0.12 V to the skin and 0.01 V to the supply. Without a current the formula does not hold: the reading there was 0.97 V, not 1.20 V.",
+        "share": "The voltage tells which part of the energy becomes electricity. 1.48 V would be all of it. At 6 A, 0.61 V is left, so 41 %; at 1 A it is 53 %, but only 0.8 W.",
+        "stack": "One cell gives less than a volt. For more, many are put in a row: 20 of them give 12.3 V and 74 W at 6 A.",
+        "round_trip": "Hydrogen is a store here, not a source: pure hydrogen has to be made first. If water is taken apart for it at 1.9 V, a kilogram costs 50.5 kWh. At 6 A this cell gives back 16.3 kWh of that, 32 %.",
+        "ways": "And a car? Each step leaves a part, and the shares multiply. Of 100 kWh from the power station, 36 reach the wheel by hydrogen and 78 by battery, 2.2 times as much.",
+        "ways_real": "These are assumptions for 2030, and their fuel cell, at 56 %, is better than our small one. The Paul Scherrer Institute found a similar gap in 2025: a hydrogen car needs two and a half times as much electricity as one with a battery. This sum says nothing about weight, filling time or cost.",
+        "battery": "How the battery stores its electricity:"
+      },
+      "computed": {
+        "system": "No time runs here: each current has its voltage, and the formula gives it directly. Only two currents have to be searched for, the one with the most power and the largest there is.",
+        "peak": "Power is voltage times current. It is largest where a little more current costs just so much voltage that the two cancel.",
+        "solved": "This cannot be solved for the current. So a range that holds the answer is halved sixty times. For the measured cell that gives 5.7 W at 14.7 A and 0.39 V; only 26 % of the hydrogen’s energy then becomes electricity.",
+        "left_out": "Left out is what changes with time: how the cell warms up, how the skin stays moist or dries out, how the platinum ages. Missing too are the electricity for pumps and fans, and the hydrogen that slips through the skin or leaves unused. A real system therefore gives less. If you change platinum, skin or supply, the model goes on calculating; only the one cell was measured."
+      },
+      "sweet": {
+        "trick": "Hydrogen and oxygen are kept from meeting. They may become water, but only if the electrons take a detour, and the lamp is hung in the detour. What only warms in a flame here partly drives a current.",
+        "numbers": "Without losses, 237 of 286 kJ would become electricity, and 49 would be heat even then. At 6 A our cell makes 118 kJ of electricity and 168 kJ of heat. In an hour it uses 0.23 g of hydrogen and makes 2.0 g of water, about nine times as much, because the oxygen weighs in too.",
+        "lemons": "The lemon battery sends electrons round the outside too. There a zinc nail dissolves; here the fuel simply keeps flowing in:"
+      },
+      "symbols": {
+        "H2": "hydrogen, two atoms to a molecule",
+        "O2": "oxygen, two atoms to a molecule",
+        "Hplus": "hydrogen nucleus, positively charged",
+        "e": "electron",
+        "H2O": "water",
+        "E": "highest voltage, without losses",
+        "dG": "energy that can become electricity at most, per mole of hydrogen",
+        "dH": "whole energy per mole of hydrogen",
+        "F": "Faraday constant, the charge of a mole of electrons",
+        "U": "voltage of one cell",
+        "I": "current",
+        "alpha": "how well extra voltage drives the reaction, 0.778",
+        "I0": "exchange current: how lively the platinum is without a push, 0.022 mA",
+        "Rs": "resistance of the skin and the contacts",
+        "IL": "current for which the supply is just enough",
+        "R": "gas constant",
+        "T": "temperature, counted from absolute zero",
+        "eta": "share of the energy that becomes electricity",
+        "etaH": "share at the wheel by hydrogen",
+        "etaB": "share at the wheel by battery",
+        "P": "power"
+      }
+    },
+    "checks": {
+      "cases": {
+        "fuelcell": {
+          "ideal": {
+            "title": "At most 83 % becomes electricity",
+            "setting": "6 A, as measured; the share does not depend on it.",
+            "reads": "US Department of Energy, Fuel Cell Handbook (2004): of 285.8 kJ per mole, 237.1 kJ can be used as work at 25 °C, 0.83.",
+            "why": "Checks the page’s limit: 0.8300 against 0.8296. The page uses other table values."
+          },
+          "rule": {
+            "title": "The rule of thumb: 0.675 times the voltage",
+            "setting": "6 A, as measured.",
+            "reads": "Fuel Cell Handbook: a cell’s efficiency is 0.675 times its voltage. The voltage itself is worked out again from the thesis’s numbers.",
+            "why": "Checks the share the page gives: 0.414 both ways."
+          },
+          "six_tenths": {
+            "title": "Measured at 0.60 V: 6.04 A",
+            "setting": "6.04 A, as measured.",
+            "reads": "B. Özsan’s master’s thesis (METU, Ankara 2012), table A.1: at 0.60 V, 6.04 A flowed.",
+            "why": "Checks the curve on the real cell: 0.612 V. The four numbers were fitted to this same cell, so this checks the fit, not a prediction. 4 % is allowed."
+          },
+          "four_tenths": {
+            "title": "Measured at 0.40 V: 14.78 A",
+            "setting": "14.78 A, as measured.",
+            "reads": "The same table: at 0.40 V, 14.78 A flowed.",
+            "why": "Checks the other end of the curve, near the most power: 0.387 V. 6 % is allowed."
+          },
+          "peak": {
+            "title": "The most power: 0.23 W per cm²",
+            "setting": "14.67 A, as measured.",
+            "reads": "The same thesis: the most power was 0.23 W per cm², so 5.75 W for an area of 25 cm².",
+            "why": "Checks the peak the computer searches for: 5.73 W. The source gives two digits, so 2.2 % is allowed."
+          },
+          "wheel": {
+            "title": "Two and a half times as much electricity",
+            "setting": "6 A, as measured; the chain to the wheel does not depend on it.",
+            "reads": "Paul Scherrer Institute (2025): a hydrogen car needs two and a half times as much electricity as one with a battery. The share for each step: Transport & Environment (2020), for 2030.",
+            "why": "Checks the comparison of the two ways: 2.2. Two sources with assumptions of their own, so 15 % is allowed."
+          }
+        }
+      },
+      "symbols": {
+        "fuelcell_dG": "energy that can become electricity at most",
+        "fuelcell_dH": "whole energy of the hydrogen",
+        "fuelcell_eta": "share of the energy that becomes electricity",
+        "fuelcell_U": "voltage of one cell",
+        "fuelcell_P": "most power of the cell",
+        "fuelcell_etaB": "share at the wheel by battery",
+        "fuelcell_etaH": "share at the wheel by hydrogen"
+      }
+    }
+  }
+}

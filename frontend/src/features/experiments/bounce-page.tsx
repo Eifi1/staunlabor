@@ -9,6 +9,7 @@ import { useClicks } from "@/shared/lib/use-clicks";
 import { useChartHue } from "@/shared/state/palette-store";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
+import { CHECKS } from "./checks/bounce";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -88,6 +89,7 @@ export function BouncePage() {
   return (
     <ExhibitFrame
       exhibit="bounce"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.bounce.at.plate")}</p>

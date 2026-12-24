@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "saltice": {
+      "at": {
+        "glass": "En el vaso hay 100 gramos de hielo a 0 °C, justo en su punto de fusión. Échele sal: el hielo empieza a derretirse.",
+        "cold": "Y el termómetro baja. Con cinco gramos de sal marca −21,1 °C en este modelo, y con diez también: con sal de mesa no se enfría más.",
+        "why": "Deje entrar después calor de la habitación, o empiece con hielo más frío. El vaso está calculado: no deja pasar más calor y siempre está bien removido. En un vaso de verdad hace falta tiempo, y de fuera llega calor sin parar."
+      },
+      "view_scene": "Un vaso con cubitos de hielo, sal y salmuera, un termómetro y, en la misma escala, la curva de congelación del agua salada",
+      "view_line": "El punto de congelación según el contenido de sal: la curva medida y la recta de las soluciones diluidas",
+      "view_road": "Cuánto hielo derrite un gramo de sal, según la temperatura del suelo",
+      "scene": {
+        "ice": "Hielo: {{n}} g"
+      },
+      "chart": {
+        "brine": "salmuera",
+        "ice": "hielo y",
+        "ice_two": "salmuera",
+        "solid": "hielo y sal sólida",
+        "axis": "sal en la salmuera"
+      },
+      "line_view": {
+        "measured": "medida",
+        "straight": "recta",
+        "axis": "sal en la salmuera, %",
+        "caption": "A qué temperatura empieza a congelarse el agua salada: la curva medida y, a trazos, la recta de las soluciones diluidas."
+      },
+      "road_view": {
+        "ice": "g de hielo por g de sal",
+        "axis": "suelo, °C",
+        "slow": "demasiado frío",
+        "caption": "Cuánto hielo derrite como máximo un gramo de sal. Línea: según la curva de congelación. Puntos: tabla para el servicio invernal de la University of Wisconsin–Green Bay. Gris: por debajo de −9,4 °C, donde la misma fuente ya no da la sal de mesa por eficaz."
+      },
+      "play": {
+        "title": "Sal en el vaso",
+        "hint": "Eche sal sobre el hielo y mire el termómetro. Ponga después en marcha el calor: entra de la habitación hasta que no queda hielo.",
+        "spoon": "+5 g de sal",
+        "salt": "Sal",
+        "salt_hint": "Sobre 100 g de hielo. La sal está tan fría como el hielo.",
+        "ice": "Hielo al principio",
+        "ice_hint": "Por debajo de −21,1 °C la sal de mesa no hace nada.",
+        "heat": "Calor de la habitación",
+        "heat_hint": "Hasta que se haya derretido todo el hielo.",
+        "caption": "A la izquierda el vaso, en el centro el termómetro. A la derecha, en la misma escala, la curva de congelación; el punto es la salmuera del vaso. A la derecha de la línea fina ya no se disuelve más sal. En vertical, a trazos: lo concentrada que estaría con todo el hielo derretido y toda la sal disuelta.",
+        "celsius_tile": "Temperatura en el vaso",
+        "melted_tile": "Hielo derretido",
+        "dissolved_tile": "Sal disuelta",
+        "percent_tile": "Sal en la salmuera",
+        "melting_tile": "Calor para derretir",
+        "dissolving_tile": "Calor para disolver",
+        "status": {
+          "ice_start": "Hielo sin sal a 0 °C. Todavía no se ha derretido nada.",
+          "ice_cold": "Hielo sin sal, {{t}} °C. No se derrite hasta los 0 °C.",
+          "ice_melting": "Hielo sin sal a 0 °C: se han derretido {{melted}} g, y la temperatura no cambia.",
+          "frozen": "{{t}} °C, y la sal está sobre el hielo sin que nada se derrita. Solo hay salmuera a partir de {{least}} °C.",
+          "plateau": "{{t}} °C, con sal de mesa no se enfría más. Se han derretido {{melted}} g de hielo y aún quedan {{salt}} g de sal sin disolver.",
+          "climbing": "La sal está toda disuelta: {{t}} °C, se han derretido {{melted}} g de hielo. Con más sal se enfría más.",
+          "gone": "Ya no queda hielo, a {{t}} °C. Para ello entraron {{heat}} kJ de la habitación."
+        }
+      },
+      "model": {
+        "intro": "Entre el hielo y el agua hay moléculas que cambian de lado sin parar: unas se sueltan del hielo, otras se congelan en él. En agua pura, los dos procesos se equilibran a 0 °C. La sal disuelta diluye el agua. Se congelan menos moléculas, y el hielo se derrite. Solo cuando hace más frío vuelve a haber equilibrio.",
+        "line": "En soluciones diluidas, el punto de congelación baja al mismo ritmo que se añaden partículas. La sal de mesa se separa en dos iones en el agua y por eso cuenta doble.",
+        "line_numbers": "Según esta regla, un gramo de sal en 100 gramos de agua baja el punto de congelación 0,64 °C; según las medidas son 0,58. Hasta cerca del 18 % de sal la recta promete demasiado, un 10 % como máximo, y después demasiado poco: al 23,3 % da 19,3 en vez de 21,1 °C. Por eso la página calcula con la curva medida.",
+        "lever": "El hielo se derrite hasta que la salmuera está tan diluida que empieza justo a congelarse a la temperatura del vaso. De su concentración p en la curva se deduce cuánto hielo corresponde a un gramo de sal disuelta.",
+        "lever_numbers": "A −21,1 °C la salmuera tiene un 23,3 % de sal: cada gramo disuelto ha derretido 3,3 g de hielo. A −5 °C serían 11,7 g.",
+        "closed": "Este es el balance sin calor de la habitación, para hielo y sal a 0 °C. Derretir y disolver necesitan calor, y lo da el contenido del vaso al enfriarse. C dice cuánto da por cada grado.",
+        "closed_numbers": "Con 5 g de sal, C es de unos 237 J/K. Al enfriarse 21,1 grados, el contenido da 5,0 kJ; con eso se derriten 14,4 g de hielo y se disuelven 4,4 g de sal.",
+        "end": "A −21,1 °C se acaba: la salmuera ya no tiene más del 23,3 % de sal, y la que se añade se queda sin disolver. Por debajo se congela también la salmuera, en hielo y sal sólida uno al lado de la otra. Este punto más bajo se llama punto eutéctico. Si el hielo está más frío desde el principio, no se derrite nada."
+      },
+      "computed": {
+        "system": "Aquí no corre el tiempo. A cada cantidad de sal y de calor le corresponde un estado en el que ya nada cambia, y sale de un balance: el calor del vaso al final es el que tenía al principio más el que llegó de la habitación.",
+        "balance": "Se cuenta a partir de hielo, agua y sal a 0 °C. H es el contenido de calor del vaso, primero con todo el hielo y la sal a la temperatura inicial, después con lo derretido y lo disuelto.",
+        "solved": "Mientras quedan hielo y sal, la temperatura es de −21,1 °C y solo se busca M. Cuando toda la sal está disuelta, M depende de la temperatura por la curva de congelación; entonces el ordenador halla la temperatura dividiendo por la mitad, 60 veces.",
+        "table": "La curva procede del CRC Handbook of Chemistry and Physics: 19 filas y rectas entre ellas. Clarke y Glew, que evaluaron 2428 medidas, se apartan de ella 0,21 °C como máximo. Derretir todo el hielo a −21,1 °C necesita en este modelo 234 J por gramo de salmuera; un artículo de revisión sobre almacenes de frío da 233 y 222.",
+        "left_out": "No se tiene en cuenta cuánto tarda. Tampoco que, con el frío, la sal sólida incorpora agua a sus cristales, ni el calor del propio vaso. Los calores de fusión y de disolución están medidos para 0 °C y se han pasado a temperaturas más bajas con capacidades caloríficas fijas."
+      },
+      "sweet": {
+        "trick": "No, la sal no calienta el hielo. Baja la temperatura a la que el hielo puede durar junto al agua. Junto a la salmuera, el hielo a 0 °C está demasiado caliente y se derrite. Pero derretirse necesita calor, y en el vaso nadie más lo da: el hielo y la salmuera lo dan ellos mismos y se enfrían, hasta que la salmuera vuelve a encajar con el hielo.",
+        "numbers": "Con 5 g de sal sobre hielo a 0 °C se derriten en el modelo 14,4 g de hielo. Eso necesita 4,8 kJ; disolver la sal, solo 0,2 kJ. Justo esos 5,0 kJ da el contenido del vaso al enfriarse hasta −21,1 °C.",
+        "road": "En la carretera llega calor del suelo. Supongamos que mantiene la temperatura. Entonces cuenta cuánto hielo puede derretir un gramo de sal: a −5 °C, 11,7 g como máximo; a −10 °C, todavía 6,1 g. En el cantón suizo de los Grisones se echan cada vez de 10 a 15 g por metro cuadrado. A −5 °C, 15 g derriten en el modelo una capa de hielo de 0,19 mm.",
+        "practice": "Cuanto más frío, más tarda: la tabla para el servicio invernal da cinco minutos a −1 °C y una hora a −9 °C; a −12 °C da la sal seca por ineficaz. Para más frío existe el cloruro de calcio. El Minnesota Stormwater Manual lo da por útil hasta −29 °C."
+      },
+      "symbols": {
+        "dT": "lo que baja el punto de congelación",
+        "i": "partículas en que se separa la sal; 2 en la sal de mesa",
+        "Kf": "constante crioscópica del agua, 1,86",
+        "b": "sal disuelta por kilogramo de agua (1 mol de sal de mesa son 58,44 g)",
+        "M": "hielo derretido",
+        "S": "sal disuelta",
+        "p": "sal en la salmuera, en peso",
+        "L": "calor que necesita un gramo de hielo para derretirse, 333,55",
+        "q": "calor que necesita un gramo de sal para disolverse",
+        "C": "calor que da el contenido por cada grado",
+        "T": "temperatura en el vaso",
+        "T0": "temperatura del hielo y la sal al principio",
+        "Q": "calor de la habitación",
+        "H": "contenido de calor del vaso",
+        "m": "hielo al principio, 100 g",
+        "s": "sal que hay en el vaso",
+        "ci": "capacidad calorífica del hielo, la sal y la salmuera"
+      }
+    },
+    "checks": {
+      "cases": {
+        "saltice": {
+          "coldest": {
+            "title": "No baja de −21,1 °C",
+            "setting": "100 g de hielo a 0 °C, 30 g de sal, sin calor de fuera.",
+            "reads": "Wikipedia, según la enciclopedia de Ullmann: el punto de congelación más bajo de una mezcla de agua y sal es −21,12 °C, con un 23,31 % de sal.",
+            "why": "Comprueba dónde se para el termómetro. La curva de la página procede de otra tabla, que da −21,1 °C."
+          },
+          "twenty": {
+            "title": "Salmuera con un 20 % de sal",
+            "setting": "100 g de hielo, 25 g de sal; calor suficiente para derretir todo el hielo.",
+            "reads": "Clarke y Glew, tabla 16 B: la salmuera con un 20 % de sal se congela a −16,611 °C.",
+            "why": "Comprueba la curva de congelación con una segunda fuente. El CRC Handbook, con el que calcula la página, da −16,46 °C."
+          },
+          "line": {
+            "title": "Un gramo de sal: la recta",
+            "setting": "100 g de hielo, 1 g de sal; calor suficiente para derretir todo el hielo.",
+            "reads": "Wikipedia: ΔT = i·K_f·b, con dos iones para la sal de mesa y 1,86 K·kg/mol para el agua.",
+            "why": "Comprueba la fórmula de los manuales con la curva medida. La recta vale para soluciones diluidas; aquí promete 0,64 °C, y se miden 0,58."
+          },
+          "gram": {
+            "title": "Un gramo de sal derrite algo más de 3 g de hielo",
+            "setting": "100 g de hielo a 0 °C, 30 g de sal, sin calor de fuera.",
+            "reads": "Tabla para el servicio invernal (University of Wisconsin–Green Bay): a −6 °F, que son −21,1 °C, una libra de sal derrite 3,2 libras de hielo.",
+            "why": "Comprueba cuánto hielo corresponde a cada gramo de sal disuelta. Según la curva de congelación de la página son 3,29 g."
+          },
+          "store": {
+            "title": "Calor para todo el hielo a −21,1 °C",
+            "setting": "100 g de hielo a −21,1 °C, 31 g de sal; calor suficiente para derretir todo el hielo.",
+            "reads": "Oró y otros, artículo de revisión sobre almacenes de frío, tabla 1: el agua con un 23,3 % de sal necesita 233 kJ/kg para fundirse.",
+            "why": "Comprueba el balance de calor en el punto más bajo. La misma tabla da 222 kJ/kg para el 22,4 %, de otra fuente."
+          },
+          "closed": {
+            "title": "Cuánto hielo se derrite en el vaso cerrado",
+            "setting": "100 g de hielo a 0 °C, 5 g de sal, sin calor de fuera.",
+            "reads": "Wikipedia: derretir 1 kg de hielo necesita 333,55 kJ. Clarke y Glew: calor de disolución y capacidad calorífica de la salmuera a 0 °C. Universidad de Illinois: para llegar a unos −18 °C tiene que derretirse más o menos una sexta parte del hielo.",
+            "why": "Comprueba el balance sin la habitación. Para −18 °C la página halla cerca de una octava parte, no la sexta que los físicos de Illinois dan como cifra aproximada.",
+            "step": "A −21,1 °C, a cada gramo de hielo derretido le corresponden 0,304 g de sal. Ambos necesitan calor: L para derretirse, q para disolverse. Pero la salmuera tiene una capacidad calorífica mayor que el hielo y la sal de los que sale, y al enfriarse 21,1 grados da w de más. Z es lo que dan el hielo y la sal al enfriarse."
+          }
+        }
+      },
+      "symbols": {
+        "saltice_TE": "el punto de congelación más bajo del agua salada",
+        "saltice_p": "sal en la salmuera",
+        "saltice_T": "donde la salmuera empieza a congelarse",
+        "saltice_i": "iones por unidad de sal de mesa, 2",
+        "saltice_Kf": "constante crioscópica del agua, 1,86",
+        "saltice_b": "1 g de sal en 100 g de agua: 0,171",
+        "saltice_M": "hielo derretido",
+        "saltice_S": "sal disuelta",
+        "saltice_Q": "calor hasta que se ha derretido todo el hielo",
+        "saltice_L": "calor de fusión del hielo, 333,55",
+        "saltice_q": "calor de disolución de 0,304 g de sal, 12,9",
+        "saltice_w": "lo que la salmuera da de más al enfriarse, 40,8",
+        "saltice_Z": "lo que dan el hielo y la sal al enfriarse 21,1 grados"
+      }
+    }
+  }
+}

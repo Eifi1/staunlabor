@@ -1,5 +1,5 @@
 """Write what the engine answers for the experiments' two simulations, so the
-browser can be held to it: `frontend/src/features/experiments/simulate/engine-cases.json`.
+browser can be held to it: `frontend/src/features/experiments/simulate/cases/`, a file per exhibit.
 
 The pendulum (`pendulum.py`, the block the swinging exhibits stand on) and the
 pendulum wave's tuning (`wave.py`) are written here too: Jacobi's functions,
@@ -1064,7 +1064,9 @@ photosynthesis_light = importlib.import_module("staunlabor.domain.experiments.ph
 # Ten kilos in the hand, over a hundred in the arm: the page's name is ``forearm``, the engine's ``lever_arm_muscle``.
 lever_arm_muscle = importlib.import_module("staunlabor.domain.experiments.lever_arm_muscle")
 
-TARGET = ROOT / "frontend/src/features/experiments/simulate/engine-cases.json"
+TARGET = ROOT / "frontend/src/features/experiments/simulate/cases"
+#: The module that gathers them for `simulate.test.ts`.
+GATHERED = ROOT / "frontend/src/test/engine-cases.ts"
 #: Points kept per curve: enough to see a curve that went wrong, few enough that
 #: the file stays a test fixture rather than a data set.
 KEPT = 24
@@ -18663,7 +18665,6 @@ def _zebra_cases(out: dict[str, Any]) -> None:
 
 def cases() -> dict[str, Any]:
     out: dict[str, Any] = {
-        "written_by": "cd backend && uv run python ../scripts/write-experiments-cases.py",
         "constants": {
             "sphere": {
                 name: getattr(sphere, name)
@@ -18964,8 +18965,29 @@ def cases() -> dict[str, Any]:
     return out
 
 
-def serialised() -> str:
-    return json.dumps(cases(), indent=1, ensure_ascii=False) + "\n"
+def stored() -> dict[str, Any]:
+    """The cases as the files have them, one file per key."""
+    return {file.stem: json.loads(file.read_text(encoding="utf-8")) for file in sorted(TARGET.glob("*.json"))}
+
+
+def write(answers: dict[str, Any]) -> None:
+    """A file per key, and the module that gathers them for `simulate.test.ts`.
+    One file of all of them had reached 30 MB, and GitHub takes none over 100."""
+    TARGET.mkdir(parents=True, exist_ok=True)
+    for name, answer in answers.items():
+        text = json.dumps(answer, indent=1, ensure_ascii=False) + "\n"
+        (TARGET / f"{name}.json").write_text(text, encoding="utf-8")
+    names = sorted(file.stem for file in TARGET.glob("*.json"))
+    head = "/** The engine's answers, a file each; written by `scripts/write-experiments-cases.py`, this list too. */"
+    lines = [
+        head,
+        *(f'import {name} from "@/features/experiments/simulate/cases/{name}.json";' for name in names),
+        "",
+        "export const cases = {",
+        *(f"  {name}," for name in names),
+        "};",
+    ]
+    GATHERED.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 #: The shadow of another world: the page's five with each instrument; HD 209458 b in a
@@ -27276,20 +27298,24 @@ def _foodenergy_cases(out: dict[str, Any]) -> None:
     }
 
 
-def only(exhibit: str) -> str:
-    """The file as it stands with one exhibit's part worked out anew: seconds
-    against the five minutes of the whole, which several builders queued for. The
-    exhibit's cases are ``_<exhibit>_cases(out)``; the whole run still decides the
-    order, and the test compares the content."""
+def only(exhibit: str) -> dict[str, Any]:
+    """One exhibit's part worked out anew: seconds against the five minutes of
+    the whole. The exhibit's cases are ``_<exhibit>_cases(out)``."""
     part: dict[str, Any] = {"constants": {}}
     globals()[f"_{exhibit}_cases"](part)
-    whole = json.loads(TARGET.read_text(encoding="utf-8"))
-    whole["constants"].update(part.pop("constants"))
-    whole.update(part)
-    return json.dumps(whole, indent=1, ensure_ascii=False) + "\n"
+    constants = part.pop("constants")
+    if constants:
+        held = json.loads((TARGET / "constants.json").read_text(encoding="utf-8"))
+        part["constants"] = held | constants
+    return part
 
 
 if __name__ == "__main__":
-    TARGET.parent.mkdir(parents=True, exist_ok=True)
-    TARGET.write_text(only(sys.argv[2]) if sys.argv[1:2] == ["--only"] else serialised(), encoding="utf-8")
+    if sys.argv[1:2] == ["--only"]:
+        write(only(sys.argv[2]))
+    else:
+        answers = cases()
+        for gone in set(stored()) - set(answers):
+            (TARGET / f"{gone}.json").unlink()
+        write(answers)
     sys.stdout.write(f"wrote {TARGET}\n")

@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/sampling";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RunPauseButton, SoundSwitch } from "./play-controls";
@@ -57,6 +58,7 @@ export function SamplingPage() {
   return (
     <ExhibitFrame
       exhibit="sampling"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.sampling.at.numbers")}</p>

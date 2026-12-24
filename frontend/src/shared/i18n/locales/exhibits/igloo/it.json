@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "igloo": {
+      "at": {
+        "house": "Gli Inuit dell’Artico centrale canadese costruivano per l’inverno case di neve: blocchi di neve dura, compattata dal vento, disposti a cupola. Le scaldavano con una lampada che bruciava grasso di foca. Come può fare caldo in una casa di neve senza che fonda?",
+        "page": "Ecco una di queste case tagliata a metà; fuori ci sono −40 °C. Lei decide chi vi sta dentro, quanto forte arde la lampada e quanto è spessa la parete."
+      },
+      "view_scene": "Una casa di neve tagliata a metà: persone e una lampada sotto la cupola, una parete di neve più fredda verso l’esterno, a destra l’ingresso scavato",
+      "view_chart": "Temperatura della stanza e della faccia interna della parete, secondo lo spessore della parete",
+      "play": {
+        "title": "Scaldare la casa di neve",
+        "hint": "Spenga prima la lampada. Poi accenda il fuoco grande e guardi la parete fondere. Provi anche una parete molto spessa: dentro fa più caldo?",
+        "lamp_off": "Lampada spenta",
+        "big_fire": "Fuoco grande",
+        "lamp": "Calore della lampada",
+        "lamp_hint": "600 W corrispondono a 1,3 kg di grasso di foca al giorno. Il fuoco grande dà 1500 W.",
+        "people": "Persone nella casa",
+        "wall": "Spessore della parete",
+        "outside": "Aria fuori",
+        "density": "Densità della neve",
+        "density_hint": "Più la neve è densa, meno aria contiene. Sono segnate la neve dura compattata dal vento, 400 kg/m³, e il ghiaccio compatto, 917 kg/m³.",
+        "floor": "Diametro interno",
+        "caption": "Sezione della casa. Il blu è sotto zero gradi, l’arancione sopra; più è intenso, più ne è lontano. La linea tratteggiata mostra dove iniziava la parete prima di fondere. L’ingresso è più basso del pavimento e in alto c’è uno sfiato; entrambi sono solo disegnati, non calcolati.",
+        "heat_tile": "Calore di persone e lampada",
+        "heat_note": "la lampada brucia {{fat}} kg di grasso di foca al giorno",
+        "loss_tile": "Perdita attraverso la parete",
+        "loss_note": "per ogni grado di differenza",
+        "holds_tile": "Parete più spessa che regge",
+        "holds_note": "una più spessa fonde all’interno",
+        "holds_all": "Con questo calore ogni parete resta gelata",
+        "melt_tile": "Fonde in un giorno",
+        "melt_note": "al ritmo di questo momento",
+        "status": {
+          "nobody": "Nessuno scalda: in questo modello dentro fa freddo come fuori.",
+          "cold": "Dentro ci sono {{air}} °C. Sono {{warmer}} gradi più che fuori, ma gela ancora. La parete resta gelata.",
+          "warm": "Dentro ci sono {{air}} °C, {{warmer}} gradi più che fuori. La parete resta gelata.",
+          "melting": "La parete fonde: la sua faccia interna è a 0 °C, la stanza a {{air}} °C. Con questo riscaldamento non diventa più calda.",
+          "settled": "Della parete restano {{left}} cm. Ora esce tanto calore quanto ne entra, e nel modello non fonde quasi più nulla."
+        }
+      },
+      "scene": {
+        "outside": "fuori {{value}} °C",
+        "wall": "parete, dentro {{value}} °C",
+        "left": "Parete {{value}} cm",
+        "day": "giorno {{value}}"
+      },
+      "chart": {
+        "air": "Aria della stanza",
+        "wall": "Faccia interna della parete",
+        "across": "spessore della parete in cm",
+        "caption": "La temperatura che si raggiunge con il Suo riscaldamento dietro pareti di spessore diverso. I punti sono la Sua casa. A destra della linea punteggiata la parete fonde: la sua faccia interna resta a 0 °C, e nemmeno la stanza si scalda di più."
+      },
+      "sweet": {
+        "trick": "Il trucco: la neve non può superare 0 °C. Perciò una parete più spessa aiuta solo finché la sua faccia interna raggiunge quel limite. Da lì in poi tutto il calore di troppo serve a fondere e non a scaldare la stanza.",
+        "numbers": "In numeri, con −40 °C fuori, due persone e una lampada da 600 W: dietro 10 cm di neve nel modello ci sono −6,1 °C, dietro 15 cm 4,5 °C. Dietro 20 cm ci sono 8,2 °C, e dietro 60 cm sono ancora 8,2 °C.",
+        "stop": "E perché la casa non fonde del tutto? Una parete più sottile lascia uscire più calore. Con il fuoco grande la parete di 15 cm si riduce nel modello a 7,4 cm in una settimana. Allora sfugge tutto ciò che danno persone e lampada, e la fusione si ferma."
+      },
+      "model": {
+        "air": "La neve non produce calore. Lo lascia solo uscire lentamente. La neve dura compattata dal vento, a 400 kg/m³, è per il 56 % aria, e i granelli di ghiaccio la tengono ferma. L’aria ferma conduce male il calore.",
+        "conductivity": "Quanto bene la neve conduce il calore, secondo la densità. La formula è adattata a 488 misure; singoli campioni se ne scostano di 0,1. Per 400 kg/m³ dà 0,25, per il ghiaccio circa otto volte tanto. Una casa uguale di ghiaccio compatto perderebbe il triplo del calore: con −40 °C fuori, dentro ci sarebbero circa −25 °C.",
+        "balance": "La casa si scalda finché dalla parete esce tanto calore quanto ne danno persone e lampada.",
+        "flow": "Il flusso di calore è la differenza di temperatura divisa per tutto ciò che lo frena: l’aria a contatto con la parete all’interno, la neve e l’aria a contatto con la parete all’esterno. La neve frena più di tutto.",
+        "people": "Una persona qui dà 145 W, quanto consuma chi vive con 3000 kcal al giorno. Due persone da sole rendono la casa solo 14,5 gradi più calda dell’esterno: con −40 °C restano circa −25 °C. Nel modello solo con la lampada si supera lo zero. In un esperimento con due case di neve a Resolute, nel nord del Canada, i ricercatori stimarono il contributo di una persona nell’8 fino al 14 % del calore necessario.",
+        "melting": "Se entra più calore di quanto ne esca con la faccia interna a 0 °C, questa resta a 0 °C e il resto fonde neve.",
+        "most": "È la temperatura massima che la stanza raggiunge allora. Lo spessore della parete non compare più nella formula.",
+        "glaze": "In realtà l’acqua non gocciola semplicemente via. Penetra nella neve e lì gela in ghiaccio. Questo rende la parete più solida, ma isola peggio. Anche per questo si appendevano pelli: tra pelle e parete resta più freddo. Secondo i resoconti la stanza passava così da 1 a 3 °C a 10 a 20 °C.",
+        "entrance": "L’aria calda sale, quella fredda scende. Perciò l’ingresso è più basso del pavimento e si dorme su una piattaforma rialzata. Il modello conosce una sola temperatura della stanza. Si misurarono grandi differenze: 54 gradi tra ingresso e tetto nella prima casa della tabella.",
+        "vent": "Una fiamma ha bisogno di aria fresca e può sprigionare monossido di carbonio, che è tossico. Per questo il manuale da campo del programma antartico degli Stati Uniti chiede nel soffitto uno sfiato del diametro di una pallina da tennis prima di accendere un fornello in un riparo di neve. Nel 1959 dei ricercatori definirono serio il pericolo di intossicazione nelle case di neve mal ventilate, soprattutto se le pareti sono ghiacciate all’interno. Le case di Resolute avevano un foro di 8 cm.",
+        "thermos": "Ancora meglio dell’aria, quasi nulla trattiene il calore:",
+        "cellar": "Anche il suolo conserva a lungo il calore:"
+      },
+      "measured": {
+        "caption": "Misurato in quattro case di neve abitate, pubblicato nel 1928 e nel 1944. Un trattino significa: non misurato.",
+        "house": "Casa",
+        "outside": "fuori",
+        "door": "ingresso",
+        "platform": "piattaforma",
+        "middle": "centro",
+        "roof": "sotto il tetto",
+        "stefansson": "riscaldata",
+        "bare": "senza pelli",
+        "rooms": "più stanze, quattro lampade",
+        "skins": "piccola, con pelli, due lampade"
+      },
+      "computed": {
+        "shell": "Quanto frena la neve. La casa è calcolata come mezza sfera, e la sua parete si allarga verso l’esterno. Perciò ogni centimetro in più porta un po’ meno del precedente.",
+        "films": "Anche l’aria a contatto con la parete frena un poco. I valori sono quelli delle comuni pareti di edifici: 0,13 m²·K/W all’interno e 0,04 m²·K/W all’esterno, divisi per la superficie.",
+        "melt": "Con quale velocità la parete si assottiglia. Il calore di troppo fonde neve, e per fonderne 1 kg servono 334 kJ. Più la parete si avvicina allo spessore che regge, più rallenta, come una tazza di tè che si raffredda. Si suppone che l’acqua sparisca e che la stanza mantenga le sue dimensioni.",
+        "real": "A confronto con la realtà: dalle misure di Resolute risultano per la casa più piccola circa 30 W per ogni grado di differenza, il modello arriva a 23 W. Le vere case di neve hanno quindi bisogno di più riscaldamento di quanto indicato qui, questa di circa un terzo in più. Con una perdita così maggiore anche l’interno dell’inizio resterebbe sotto zero.",
+        "left_out": "Sono tralasciati lo sfiato, la porta e le fessure, il vento e gli strati dell’aria. Manca anche il suolo: teneva una casa di neve vuota a Resolute 5 gradi più calda dell’aria fuori. E il modello non sa se una parete così sottile sta ancora in piedi.",
+        "myth": "Si legge spesso che il solo calore del corpo scaldi un igloo fino a 16 °C, con −45 °C fuori. La cifra viene da un lavoro di studenti del 2003. Lì però fuori c’erano −12 °C, e la pelle di una persona svestita era tenuta fissa a 37 °C."
+      },
+      "symbols": {
+        "k": "conducibilità termica della neve",
+        "rho": "densità della neve",
+        "Q": "calore di persone e lampada al secondo",
+        "Ti": "temperatura dell’aria nella stanza",
+        "Ta": "temperatura dell’aria fuori",
+        "Ria": "resistenza dell’aria alla parete, dentro e fuori",
+        "Ri": "resistenza dell’aria alla parete, dentro",
+        "Rs": "resistenza della neve",
+        "Tmax": "temperatura massima della stanza quando la parete fonde",
+        "r1": "raggio interno",
+        "r2": "raggio esterno",
+        "d": "spessore della parete",
+        "t": "tempo",
+        "Q0": "calore che attraversa la parete con la faccia interna a 0 °C",
+        "rho_kg": "densità della neve",
+        "L": "calore necessario per fondere il ghiaccio",
+        "A": "superficie interna della parete"
+      }
+    },
+    "checks": {
+      "cases": {
+        "igloo": {
+          "snow": {
+            "title": "La neve compattata conduce 0,25 W/(m·K)",
+            "setting": "Neve di 400 kg/m³.",
+            "reads": "La formula ricavata da 488 misure dà la conducibilità termica dalla densità.",
+            "why": "Verifica quanto isola la parete. Ne dipendono tutte le temperature della pagina.",
+            "step": "0,138 − 1,01 · 0,4 + 3,233 · 0,16 = 0,2513."
+          },
+          "ice": {
+            "title": "Ghiaccio compatto: 2,2 W/(m·K)",
+            "setting": "Una parete di ghiaccio, 917 kg/m³.",
+            "reads": "Gli autori della formula danno per il ghiaccio circa 2,2 W/(m·K) e scrivono che la formula si avvicina a questo valore.",
+            "why": "Verifica l’estremo del cursore. La formula è fatta per la neve e per il ghiaccio dà 1,93, il 12 % in meno."
+          },
+          "resolute": {
+            "title": "La casa di Resolute: 30 W per ogni grado",
+            "setting": "3,05 m di diametro, 14,7 cm di neve di 416 kg/m³, −30 °C fuori.",
+            "reads": "Dalle misure di Resolute risultarono 2,24 W per ogni metro quadrato di parete e ogni grado di differenza; la casa più piccola aveva 13,41 m² di parete.",
+            "why": "Verifica il modello su una casa vera. Perde meno di quella vera, perché non conosce né fessure né neve umida, e la conducibilità di una neve della stessa densità varia molto. Inoltre in questa casa per una parte del tempo erano appese pelli davanti alla parete.",
+            "step": "2,24 · 13,41 = 30,0 W per ogni grado."
+          },
+          "alone": {
+            "title": "Due persone da sole: 14,5 gradi in più",
+            "setting": "Senza lampada, 15 cm di neve, 3 m di diametro, −40 °C fuori.",
+            "reads": "Una persona consuma 3000 kcal al giorno. Le fonti dicono anche quanto la neve e l’aria a contatto con una parete frenano il calore.",
+            "why": "Verifica tutto il calcolo, dal calore alla temperatura della stanza.",
+            "step": "Due persone danno 291 W. La neve frena con 38,4 millesimi di K/W, l’aria interna con 9,2 e quella esterna con 2,3, insieme 49,9. 291 · 0,0499 = 14,5 gradi."
+          },
+          "most": {
+            "title": "Al massimo 16,5 °C dietro una parete che fonde",
+            "setting": "Due persone, il fuoco grande da 1500 W, 40 cm di neve.",
+            "reads": "Per l’aria a contatto con la faccia interna di una parete si calcola 0,13 m²·K/W.",
+            "why": "Verifica il limite superiore: dipende solo dal calore e dalla superficie, non dallo spessore.",
+            "step": "Persone e fuoco danno 1791 W, la parete ha all’interno 14,14 m². 0,13 · 1791 / 14,14 = 16,5 °C sopra la parete, che è a 0 °C."
+          },
+          "holds": {
+            "title": "La parete più spessa che regge: 16,8 cm",
+            "setting": "Due persone, una lampada da 600 W, −40 °C fuori.",
+            "reads": "Le stesse fonti usate per le due persone da sole.",
+            "why": "Verifica dove la fusione si ferma. La pagina cerca lo spessore passo per passo, qui l’equazione è risolta.",
+            "step": "Con 0 °C all’interno, 891 W devono uscire con 40 gradi di differenza. Neve e aria esterna insieme possono quindi frenare solo con 44,9 millesimi di K/W. Lo fa una parete di 16,8 cm."
+          }
+        }
+      },
+      "symbols": {
+        "igloo_k": "conducibilità termica",
+        "igloo_rho": "densità della neve",
+        "igloo_G": "calore perso per ogni grado di differenza",
+        "igloo_q": "calore perso per metro quadrato e per grado",
+        "igloo_A": "superficie interna della parete",
+        "igloo_DT": "di quanto è più caldo dentro",
+        "igloo_Q": "calore di persone e lampada",
+        "igloo_Ri": "resistenza dell’aria interna",
+        "igloo_Rs": "resistenza della neve",
+        "igloo_Ra": "resistenza dell’aria esterna",
+        "igloo_T": "temperatura della stanza",
+        "igloo_d": "spessore della parete",
+        "igloo_Ta": "temperatura fuori"
+      }
+    }
+  }
+}

@@ -15,7 +15,7 @@ import { PackingPage, PackingPreview } from "./packing-page";
 const X = E.packing;
 const fill = (line: string, values: Record<string, string>) =>
   Object.entries(values).reduce((text, [key, value]) => text.replace(`{{${key}}}`, value), line);
-const said = Object.values(X.play.status).map((line) => line.split(/[{,]/)[0].trim());
+const said = Object.values<string>(X.play.status).map((line) => line.split(/[{,]/)[0].trim());
 /** The play's line: what the shaking does, or how many balls have six neighbours. */
 const status = () =>
   screen

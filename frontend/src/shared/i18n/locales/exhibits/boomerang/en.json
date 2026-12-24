@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "boomerang": {
+      "at": {
+        "wood": "A boomerang is thrown almost upright, not flat like a frisbee, and spinning fast. It curves to the left, leans over more and more on its way, and at the end floats back to the hand. For left-handers there is a mirrored one.",
+        "origin": "The word comes from an Aboriginal language of the Sydney region; the Dharawal people used it for the throwing stick that returns. Most hunting sticks of Aboriginal groups did not return. They flew straight on.",
+        "you": "Here you throw a cross of two wings, 70 g in weight and 30 cm across. You choose the speed, the spin and the lean. The path is calculated, with a simple model and without wind."
+      },
+      "view_flight": "The throw from above and from the side, and the boomerang from behind",
+      "view_lean": "How far the boomerang leans in the course of its flight",
+      "view_trick": "The spinning boomerang from the side and its circle from above",
+      "play": {
+        "title": "Your throw",
+        "hint": "Move a slider and the throw starts afresh. Find out what stops the boomerang from returning.",
+        "good": "Good throw",
+        "flat": "Flat",
+        "slack": "Little spin",
+        "stick": "No wing profile",
+        "speed": "Speed",
+        "speed_hint": "How fast the boomerang leaves the hand. For comparison: 20 m/s is 72 km/h.",
+        "spin": "Spin",
+        "spin_hint": "Turns a second as it is thrown.",
+        "lean": "Lean when thrown",
+        "lean_hint": "0° is upright, 90° is flat. The upper tip leans outwards, away from the head.",
+        "climb": "Thrown upwards",
+        "climb_hint": "How far above the horizontal it is thrown.",
+        "mass": "Mass",
+        "mass_hint": "Most sport boomerangs weigh 70 to 110 g. Heavier means a larger circle.",
+        "lift": "Lift coefficient",
+        "lift_hint": "How well the wings lift, reckoned for the whole circle they sweep. 0 is a stick without a wing profile. The 0.2 at the start is chosen, not measured.",
+        "far_tile": "Farthest away",
+        "high_tile": "Greatest height",
+        "radius_tile": "Radius of the circle",
+        "no_circle": "Without a wing profile, no circle.",
+        "circle_spin_tile": "Spin for the circle",
+        "lift_tile": "Lift when thrown",
+        "lift_note": "Weight: {{weight}} N",
+        "top_tile": "Air at the upper tip",
+        "top_note": "At the lower: {{bottom}} m/s",
+        "caption": "At the left the throw is drawn upwards, from the side it goes to the right. The dashed circle is your reach, 2 m. The boomerang is drawn larger and turns far more slowly here than in the calculation; the time is real.",
+        "status": {
+          "caught": "It comes back: after {{t}} s it is within reach, leaning by {{lean}}°. At its farthest it was {{far}} m away.",
+          "landed": "It does not come back: after {{t}} s it lies on the ground, {{miss}} m from you.",
+          "aloft": "After {{t}} s it is still flying, {{miss}} m from you. The calculation ends here."
+        }
+      },
+      "scene": {
+        "above": "From above",
+        "side": "From the side",
+        "behind": "From behind: leaning {{lean}}°",
+        "grid": "Grid: {{every}} m",
+        "lift": "Lift",
+        "weight": "Weight"
+      },
+      "chart": {
+        "caption": "The lean from the throw to the end: 0° upright, 90° flat. Below 0° the lifting side faces down.",
+        "axis": "Seconds after the throw"
+      },
+      "trick": {
+        "caption": "On the left the boomerang flies to the right: how fast the air meets the upper and the lower tip, and each half’s share of the lift. On the right its circle from above, without weight and drag."
+      },
+      "model": {
+        "intro": "The boomerang here is a cross of two wings. It spins so fast that one can average over a turn: it acts like a disc that lifts. That is how Felix Hess, who studied the flight in the 1970s, reckoned too, and Hugh Hunt in Cambridge, whose formulas these are as far as the radius.",
+        "strip": "The lift of a small piece of wing grows with the square of the speed at which the air meets it. At the top, at θ = 90°, flight and spin add up; at the bottom they work against each other.",
+        "disc": "All pieces together: a force across the disc and a torque that tries to tip the upper edge over.",
+        "disc_numbers": "At 20 m/s and 20 turns a second the air meets the upper tip at 38.8 m/s, the lower one at only 1.2 m/s. So the upper half carries 92 % of the lift. Together that is 3.3 N, against a weight of 0.7 N.",
+        "gyro": "A gyroscope’s answer: the torque does not tip it over but turns its axis sideways, the more slowly the more it spins.",
+        "circle": "If the axis turns exactly as fast as the path bends, a circle results. The torque grows with speed times spin. Both cancel out: the radius depends only on the boomerang and the air.",
+        "circle_numbers": "For this page’s boomerang that is 5.4 m, and at 20 m/s one round takes 1.7 s. Twice the mass gives twice the radius, twice the lift half of it.",
+        "flick": "For the force to bend exactly this circle, the tips must turn √2 times as fast as the boomerang flies. Hunt calls this the flick of the wrist.",
+        "flick_numbers": "At 20 m/s that would be 30 turns a second. The page throws with 20. The boomerang then drifts a little out of the bend, the air meets it more steeply, and it lifts more.",
+        "over": "Why does it lean over? Mostly because of its weight: the boomerang sinks, its path points downwards, and the axis, which follows the path, turns upwards. Besides, the wings behind fly in air that those in front have already disturbed. So the lift acts a little ahead of the middle, here by 6 mm. Without these 6 mm it would, in this calculation, lean by only 36° instead of 50° after 5.8 s."
+      },
+      "computed": {
+        "intro": "In space the boomerang does not fly exactly in its own plane. If it also moves across it, the angle at which the air meets the wings changes, and with it the lift.",
+        "incidence": "The force F from above, with an addition: if the boomerang moves towards its lifting side, it lifts less; if it is driven away from it, it lifts more. The torque M changes in the same way. This addition is derived for this page.",
+        "system": "Three equations for the whole flight: what accelerates the middle, what turns the axis and what brakes the spin.",
+        "solved": "The page calculates this with the Runge–Kutta method every 5 ms, from the throw at a height of 1.7 m. It stops when the boomerang lies on the ground, after 20 s, or when it has been at least 3 m away and is within reach again: nearer than 2 m and lower than 2.5 m.",
+        "chosen": "Three numbers are chosen, not measured: how the lift grows with the angle of the air (0.6), the drag (0.015) and how far forward the lift acts (0.04 of a wing’s length). Together with the lift coefficient of 0.2 they are chosen so that an ordinary throw comes back. The paths are therefore an example. Of these numbers the rule for the radius needs only the lift coefficient.",
+        "left_out": "Left out: wind. The usual boomerang with two arms at an angle, which lifts unevenly as it turns. That the lift breaks down when the air comes too steeply; which is why it probably spins up a weakly spun boomerang too quickly here, from 10 to 31 turns a second in a third of a second. And that the air partly meets the lower wings from behind; Hunt’s formulas count that as if from the front."
+      },
+      "sweet": {
+        "answer": "Because it is a wing and a gyroscope at once. The upper half turns forwards, into the wind of its flight, the lower half backwards. So the air is faster at the top, and the top lifts more. A board would tip over. A gyroscope gives way sideways: the push at the top takes effect only a quarter of a turn later, at the front. So the front edge turns to the left, the lift keeps pulling towards the middle, and the path closes into a circle.",
+        "circle": "The surprising part: throwing harder hardly takes it farther. What turns it grows with the speed too, and in the simplest model the circle stays exactly the same size. With weight and drag it still holds roughly: at 12 m/s the boomerang gets 10 m away here, at 24 m/s 11 m. Most real sport boomerangs fly 20 to 40 m out; this one flies a tighter circle.",
+        "needs": "If one thing is missing, it does not come back. In this model, thrown flat, it climbs to 9 m and lands 9 m away. With only 10 turns a second it is on the ground after 7 m. Without a wing profile it is just a stick that lands 16 m away after 0.9 s."
+      },
+      "symbols": {
+        "dF": "lift of a piece of wing",
+        "rho": "density of the air, 1.225",
+        "C": "lift coefficient, for the area of the circle",
+        "U": "speed of the air at this place",
+        "dA": "area of the piece",
+        "V": "speed of the flight",
+        "theta": "angle of the wing in its turn, 90° is the top",
+        "omega": "speed of turning, the spin",
+        "r": "distance from the middle",
+        "F": "lift, across the disc",
+        "M": "torque that tries to tip the upper edge over",
+        "a": "length of a wing from the middle to the tip, 0.15",
+        "J": "moment of inertia of the cross",
+        "Omega": "how fast the axis turns sideways",
+        "m": "mass",
+        "R": "radius of the circle",
+        "tip": "speed of the tips from the spin",
+        "u": "speed in the plane of the disc",
+        "w": "speed across it, towards the lifting side",
+        "S": "how much the lift coefficient grows with the angle of the air, 0.6 per radian",
+        "v": "velocity of the middle, with a dot its change",
+        "nn": "direction of the axis, towards the lifting side",
+        "e": "direction of flight in the plane of the disc",
+        "D": "drag",
+        "g": "acceleration of gravity, downwards",
+        "eps": "how far ahead of the middle the lift acts, as a share of a, 0.04",
+        "Q": "torque that brakes the spin"
+      }
+    },
+    "checks": {
+      "cases": {
+        "boomerang": {
+          "radius": {
+            "title": "The radius of the circle: 5.39 m",
+            "setting": "The throw from the start: 70 g, lift coefficient 0.2.",
+            "reads": "Hunt’s equation 7, worked by hand with the moment of inertia of a cross.",
+            "why": "Checks the rule the page rests on. Compared is the tile “Radius of the circle”."
+          },
+          "any_throw": {
+            "title": "Half as fast, the same circle",
+            "setting": "The same boomerang at 10 m/s and 30 turns a second.",
+            "reads": "Hunt: the radius depends neither on the spin nor on the speed. So it stays 5.39 m.",
+            "why": "Checks that the page does not merely show the finished formula: the speed is divided by the turning of the axis, which follows from lift and spin."
+          },
+          "lift": {
+            "title": "The lift when thrown: 3.27 N",
+            "setting": "20 m/s and 20 turns a second, 70 g.",
+            "reads": "Hunt’s equation 5, worked by hand.",
+            "why": "Checks the force that pulls the boomerang into its curve."
+          },
+          "flick": {
+            "title": "The spin for the perfect circle",
+            "setting": "15 m/s.",
+            "reads": "Hunt’s equation 8: the tips turn √2 times as fast as the boomerang flies.",
+            "why": "Checks the tile “Spin for the circle”: 22.5 turns a second."
+          },
+          "strips": {
+            "title": "A whole flight, piece of wing by piece of wing",
+            "setting": "A heavy boomerang of 120 g that does not come back.",
+            "reads": "The lift and drag of 48 pieces of wing, each calculated on its own and added up, anew at every time step, down to the ground.",
+            "why": "Checks the averaged formulas with their addition, and the calculated flight. Compared is the farthest distance, 13.1 m.",
+            "step": "Force and torque added as arrows in space, the angular momentum carried along as an arrow, a time step of 5 ms."
+          }
+        }
+      },
+      "symbols": {
+        "boomerang_R": "radius of the circle",
+        "boomerang_J": "moment of inertia of the cross",
+        "boomerang_rho": "density of the air",
+        "boomerang_C": "lift coefficient",
+        "boomerang_a": "length of a wing",
+        "boomerang_m": "mass",
+        "boomerang_V": "speed of the flight",
+        "boomerang_Omega": "how fast the axis turns sideways",
+        "boomerang_F": "lift",
+        "boomerang_omega": "speed of turning",
+        "boomerang_n": "turns a second",
+        "boomerang_dF": "lift of a piece of wing",
+        "boomerang_U": "speed of the air at this place",
+        "boomerang_dA": "area of the piece"
+      }
+    }
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "shepard": {
+      "notes": "C,Cis,D,Dis,E,F,Fis,G,Gis,A,Ais,H",
+      "at": {
+        "keys": "Vor Ihnen liegen zwölf Tasten, eine Oktave wie auf einem Klavier. Drücken Sie sie eine nach der anderen, von links nach rechts: Jeder Ton klingt einen Halbton höher als der vorige.",
+        "round": "Nach der letzten Taste fangen Sie links wieder an – und auch dieser Ton klingt höher. Spielen Sie die Reihe zwei-, dreimal durch. Welche Taste spielt den höchsten Ton?"
+      },
+      "view_keys": "Die zwölf Tasten, eine Oktave von C bis H",
+      "view_spectrum": "Die Teiltöne des Tons als Balken über einer logarithmischen Frequenzachse, gestrichelt die feste Hüllkurve, ein Dreieck bei ihrem Schwerpunkt",
+      "view_circle": "Die zwölf Töne im Kreis, {{note}} hervorgehoben",
+      "view_pole": "Jeder Teilton über 24 Schritten: steigende Linien, die unten erscheinen und oben verschwinden, und der Schwerpunkt, der bleibt",
+      "play": {
+        "title": "Die Tasten spielen",
+        "hint": "Drücken Sie die Tasten, gehen Sie Schritt für Schritt höher oder tiefer, oder lassen Sie den Ton gleiten. Wie oft können Sie höher gehen?",
+        "key": "Taste {{note}}",
+        "steps": "Einen Halbton weiter",
+        "down": "Tiefer",
+        "up": "Höher",
+        "glide": "Gleiten",
+        "glide_off": "Aus",
+        "glide_up": "Aufwärts",
+        "glide_down": "Abwärts",
+        "glide_hint": "Ohne Stufen, eine Oktave in {{seconds}} Sekunden, wie Rissets Glissando.",
+        "sound_hint": "Spielt die Teiltöne als reine Sinustöne, jeden so stark wie sein Balken. Der Lautsprecher spielt sie von {{low}} bis {{high}} Hz.",
+        "volume": "Lautstärke",
+        "caption": "Oben die zwölf Tasten. Darunter die Teiltöne des Tons, jeder ein Balken, so hoch wie seine Stärke, auf einer Frequenzachse, die jede Oktave gleich breit zeigt; gestrichelt die Hüllkurve, die stehen bleibt, das Dreieck ihr Schwerpunkt. Daneben die zwölf Töne im Kreis, der Zeiger beim klingenden.",
+        "status": {
+          "start": "Drücken Sie eine Taste.",
+          "up": "{{note}}, höher als der Ton davor: Aufwärts ist der Weg im Kreis kürzer.",
+          "down": "{{note}}, tiefer als der Ton davor: Abwärts ist der Weg im Kreis kürzer.",
+          "either": "{{note}}, eine halbe Oktave entfernt: Shepards Zuhörer hörten diesen Schritt im Mittel so oft höher wie tiefer.",
+          "same": "{{note}}, derselbe Ton wie davor.",
+          "gliding_up": "Der Ton gleitet aufwärts, ohne Ende.",
+          "gliding_down": "Der Ton gleitet abwärts, ohne Ende."
+        },
+        "climbed": "Gestiegen, in Halbtönen",
+        "centre": "Schwerpunkt des Spektrums",
+        "loudest": "Stärkster Teilton",
+        "verdict": "Keine Taste spielt den höchsten Ton. Nach zwölf Schritten aufwärts steht jeder Teilton dort, wo vorher der nächsthöhere stand: Das Spektrum ist wieder genau das erste, und doch klang jeder Schritt höher. Der Schwerpunkt des Spektrums weicht dabei nie mehr als {{wobble}} Cent von {{peak}} Hz ab.",
+        "climbed_up": "Sie sind {{steps}} Halbtöne gestiegen, und die Taste {{note}} hat dasselbe Spektrum wie beim ersten Mal.",
+        "climbed_down": "Sie sind {{steps}} Halbtöne gesunken, und die Taste {{note}} hat dasselbe Spektrum wie beim ersten Mal.",
+        "wobble": "Grösste Abweichung des Schwerpunkts",
+        "loudness": "Summe der Stärken"
+      },
+      "spectrum": {
+        "axis": "Frequenz (Hz), logarithmisch"
+      },
+      "change": {
+        "title": "Die Hüllkurve ändern",
+        "hint": "Wo die Hüllkurve ihren Gipfel hat und wie breit sie ist.",
+        "peak": "Gipfel der Hüllkurve",
+        "peak_hint": "Die Seite nimmt C5 mit 523 Hz. Die Hüllkurve zu verschieben, ändert die Lage der Töne, nicht ihre Note.",
+        "octaves": "Breite der Hüllkurve, in Oktaven",
+        "octaves_hint": "So viele Teiltöne spielt jede Taste: sechs auf dieser Seite, zehn bei Shepard.",
+        "bottom": "Unterer Rand",
+        "top": "Oberer Rand",
+        "wobble": "Grösste Abweichung des Schwerpunkts",
+        "loudness": "Summe der Stärken"
+      },
+      "model": {
+        "intro": "Jede Taste spielt nicht einen Sinuston, sondern sechs, je eine Oktave auseinander: die Taste C sechs C von 65 Hz bis 2093 Hz, die Taste A sechs A von 110 Hz bis 3520 Hz. Es sind alle Oktaven derselben Note zwischen 65 Hz und 4186 Hz, von C2 bis C8.",
+        "partials": "Die Teiltöne der Taste s: jede Oktave ihrer Note, die zwischen dem unteren und dem oberen Rand der Hüllkurve liegt. Gezählt wird von C0 mit 16.35 Hz an, gestimmt auf A4 mit 440 Hz.",
+        "bell": "Wie stark jeder Teilton klingt, bestimmt eine Hüllkurve, die immer gleich bleibt: am stärksten in der Mitte, bei C5 mit 523 Hz, nach beiden Seiten schwächer und an den Rändern null. Shepard nahm einen Kosinus; fast jede glatte Glocke, die nach beiden Seiten unter die Hörschwelle fällt, hätte es ebenso getan, schrieb er.",
+        "envelope": "Die Stärke eines Teiltons als Anteil der Stärke am Gipfel: ein angehobener Kosinus über seinem Abstand d vom Gipfel, in Oktaven. Bei w = 6 Oktaven hat die Taste C die Stärken 0, ¼, ¾, 1, ¾ und ¼.",
+        "step": "Ein Schritt höher schiebt jeden Teilton um einen Halbton hinauf, um den Faktor 1.0595, die zwölfte Wurzel aus 2. Die Hüllkurve bleibt stehen: Oben werden die Teiltöne schwächer, unten wächst ein neuer heran. Nach zwölf Schritten steht jeder Teilton genau dort, wo vorher der nächsthöhere stand – das Spektrum ist wieder das erste.",
+        "sum": "Die Stärken aller Teiltöne zusammen: bei jeder Taste und auch dazwischen gleich, die Hälfte ihrer Zahl, 3 bei sechs Teiltönen. Kein Ton ist stärker als ein anderer.",
+        "ear": "Und das Ohr? Shepard liess Zuhörer Paare solcher Töne vergleichen. Lagen die beiden im Kreis der zwölf Töne nahe beieinander, hörten sie den kürzeren Weg: von C nach D höher, von C nach A tiefer. Je weiter auseinander, desto weniger sicher waren sie; eine halbe Oktave auseinander hörten sie im Mittel so oft höher wie tiefer (Deutsch 2010, nach Shepard 1964)."
+      },
+      "symbols": {
+        "f": "Frequenz eines Teiltons",
+        "f_c0": "die Note C0, 16.35 Hz",
+        "s": "Schritt: Halbtöne von C aus, 0 bis 11 für die zwölf Tasten, beim Gleiten jede Zahl",
+        "n": "ganze Zahl: die Oktave",
+        "f_u": "unterer Rand der Hüllkurve, w/2 Oktaven unter dem Gipfel",
+        "f_o": "oberer Rand der Hüllkurve, w/2 Oktaven über dem Gipfel",
+        "w_f": "Stärke des Teiltons bei f, als Anteil der Stärke am Gipfel",
+        "d": "Abstand vom Gipfel",
+        "f_p": "Gipfel der Hüllkurve, C5 mit 523 Hz",
+        "w": "Breite der Hüllkurve",
+        "octaves_unit": "Oktaven",
+        "w_k": "Stärke des k-ten Teiltons",
+        "f_bar": "Schwerpunkt des Spektrums",
+        "f_k": "Frequenz des k-ten Teiltons",
+        "delta": "Abstand im Kreis der zwölf Töne, vorwärts gezählt",
+        "s12": "die Schritte des ersten und des zweiten Tons",
+        "arrows": "gehört als höher, als tiefer, als beides gleich oft"
+      },
+      "computed": {
+        "system": "Die Seite braucht keine Zeitschleife: Jeder Ton ist eine geschlossene Formel, gerechnet in Ihrem Browser mit denselben Formeln wie im Rechenkern der Seite. Beim Gleiten wächst nur der Schritt s mit der Zeit, eine Oktave in 16 Sekunden.",
+        "centre": "Der Schwerpunkt des Spektrums: der Mittelwert der Teiltöne auf der logarithmischen Achse, jeder mit seiner Stärke gezählt. Bei sechs Oktaven weicht er nie mehr als 10.8 Cent vom Gipfel ab, während jeder Teilton in einer Runde um 1200 Cent steigt, eine Oktave. Bei den Tasten C und Fis steht er genau auf dem Gipfel.",
+        "ear": "Shepards Befund als Regel, wie die Seite ihn anzeigt: ein bis fünf Halbtöne im Kreis vorwärts heissen höher, sieben bis elf tiefer, sechs beides. Wie sicher ein Ohr das hört, rechnet die Seite nicht.",
+        "sound": "Der Ton: ein Sinus für jeden Teilton, mit der Amplitude √W, denn die Stärke wächst mit dem Quadrat der Amplitude. Der Lautsprecher spielt die Teiltöne von 20 bis 4000 Hz; was darüber liegt, wird gezeichnet, aber nicht gespielt.",
+        "left_out": "Weggelassen: wie laut ein Teilton dem Ohr klingt – das hängt nicht nur von seiner Stärke ab, das Ohr hört tiefe und sehr hohe Töne schwächer; dass beim Tritonus-Paradox jeder Mensch je nach Note anders hört (Deutsch 1986); der Raum; die Klangfarbe eines Instruments – die Teiltöne sind reine Sinustöne."
+      },
+      "sweet": {
+        "trick": "Der Trick: Die Tonhöhe hat zwei Seiten – die Note, die im Kreis der zwölf Töne weiterläuft, und die Lage, hoch oder tief. Das Ohr folgt jedem Teilton einen Halbton nach oben und hört: höher. Die Lage aber steckt in der Hüllkurve, und die steht still. Shepards Töne haben eine Note, aber keine Lage.",
+        "numbers": "In einer Runde von zwölf Schritten steigt jeder Teilton um 1200 Cent; der Schwerpunkt des Spektrums wandert dabei höchstens 10.8 Cent und steht am Ende wieder genau am Anfang. Mit einer Hüllkurve von zwei Oktaven wandert er bis 126 Cent, mit zehn nur 3.8 Cent.",
+        "sources": "Roger Shepard baute diese Töne 1964 an den Bell Telephone Laboratories mit dem Computer, je zehn Teiltöne unter einer festen Glocke. Jean-Claude Risset machte daraus ein Gleiten, das ohne Ende steigt."
+      },
+      "pole": {
+        "steps": "Schritte",
+        "caption": "Jeder Teilton über 24 Schritten, zwei Runden: Er steigt, wird oben schwächer und verschwindet, während unten ein neuer erscheint. Gestrichelt der Schwerpunkt des Spektrums, der bleibt. Senkrecht die Frequenz, logarithmisch, von 65 Hz bis 4186 Hz."
+      }
+    },
+    "checks": {
+      "cases": {
+        "shepard": {
+          "octaves": {
+            "title": "Oktaven auseinander",
+            "setting": "Die Taste A, die Hüllkurve der Seite: sechs Oktaven um C5.",
+            "reads": "Ein Shepard-Ton ist eine Überlagerung von Sinustönen, die Oktaven auseinanderliegen; Shepards eigene hatten zehn solche Teiltöne unter einer festen, glockenförmigen Hüllkurve.",
+            "why": "Prüft, wie die Seite einen Ton baut: Die Taste A spielt 110, 220, 440, 880, 1760 und 3520 Hz, jeder Teilton genau doppelt so hoch wie der darunter."
+          },
+          "semitone": {
+            "title": "Ein Halbton pro Schritt",
+            "setting": "Von der Taste C zur Taste Cis, die Hüllkurve der Seite.",
+            "reads": "Die Frequenzen der Teiltöne werden in Schritten von einem Halbton hinaufgeschoben, etwa 6 %; die Hüllkurve bleibt stehen.",
+            "why": "Prüft den Schritt: Jeder Teilton steigt um den Faktor 1.0595, die zwölfte Wurzel aus 2, keiner mehr und keiner weniger."
+          },
+          "cycle": {
+            "title": "Nach zwölf Schritten wieder der erste Ton",
+            "setting": "Zwölf Schritte über der Taste C, eine Oktave höher, die Hüllkurve der Seite.",
+            "reads": "Der dreizehnte Ton ist wieder derselbe wie der erste, und der Kreis kann ohne Ende weitergehen.",
+            "why": "Prüft den Kern der Täuschung: Nach zwölf Schritten hat das Spektrum dieselben Teiltöne mit denselben Stärken wie das erste, ohne jeden Unterschied."
+          },
+          "weights": {
+            "title": "Die Stärke eines Teiltons",
+            "setting": "Die Taste C, die Hüllkurve der Seite: Gipfel bei C5, 36 Halbtöne nach jeder Seite.",
+            "reads": "Die Stärke jedes Teiltons ist zum Beispiel ein angehobener Kosinus seines Abstands in Halbtönen von einer Gipfelfrequenz. Shepard schrieb, fast jede glatte Verteilung, die nach beiden Seiten unter die Hörschwelle fällt, hätte es ebenso getan wie sein Kosinus.",
+            "why": "Prüft die Balken: C4 liegt 12 Halbtöne unter dem Gipfel, ein Drittel der halben Breite; seine Stärke ist ½ · (1 + cos 60°) = ¾."
+          },
+          "middle": {
+            "title": "Gleich stark in der Mitte",
+            "setting": "Die Taste Fis, eine Hüllkurve von nur zwei Oktaven um C5, wie im Beispiel der Quelle.",
+            "reads": "Im Beispiel der Quelle hat jeder Ton zwei Teiltöne: Der erste Ton ist ein fast unhörbares C4 und ein lautes C5, und in der Mitte der Oktave sind Fis4 und Fis5 gleich laut.",
+            "why": "Prüft die Symmetrie der Hüllkurve: Fis4 und Fis5 liegen eine halbe Oktave unter und über dem Gipfel und haben beide die Stärke ½. Die Quelle nennt als Gipfel B4; gleich laut sind Fis4 und Fis5 aber nur bei einem Gipfel genau zwischen ihnen, bei C5."
+          },
+          "half_octave": {
+            "title": "Eine halbe Oktave: weder höher noch tiefer",
+            "setting": "Die Tasten C und Fis, die Hüllkurve der Seite.",
+            "reads": "Shepards Zuhörer hörten nahe Paare in der Richtung des kürzeren Wegs im Kreis; eine halbe Oktave auseinander hörten sie im Mittel so oft steigend wie fallend. Shepard sah darin ein Kippbild wie den Necker-Würfel.",
+            "why": "Prüft, warum: Bei C und bei Fis liegt der Schwerpunkt des Spektrums genau auf dem Gipfel. Keiner der beiden Töne steht höher.",
+            "step": "Die Hüllkurve ist um ihren Gipfel symmetrisch. Die Teiltöne von Fis liegen genau zwischen denen von C, gespiegelt um C5, und zu jedem Teilton gibt es auf der anderen Seite des Gipfels einen gleich starken im gleichen Abstand: Der nach Stärke gewichtete Mittelwert ist der Gipfel selbst, bei C wie bei Fis. Die Quelle nennt die Urteile der Zuhörer, nicht die Schwerpunkte."
+          }
+        }
+      },
+      "symbols": {
+        "shepard_fk": "Frequenz des k-ten Teiltons, vom tiefsten an gezählt",
+        "shepard_fk1": "Frequenz des nächsthöheren Teiltons",
+        "shepard_f_c": "Frequenz eines Teiltons der Taste C",
+        "shepard_f_cs": "Frequenz desselben Teiltons einen Schritt höher, bei Cis",
+        "shepard_wk": "Stärke des k-ten Teiltons, als Anteil der Stärke am Gipfel",
+        "shepard_s": "Schritt, in Halbtönen von C aus",
+        "shepard_W": "Stärke des Teiltons, als Anteil der Stärke am Gipfel",
+        "shepard_d": "Abstand vom Gipfel, in Halbtönen",
+        "shepard_D": "halbe Breite der Hüllkurve, in Halbtönen",
+        "shepard_W_fs4": "Stärke von Fis4",
+        "shepard_W_fs5": "Stärke von Fis5",
+        "shepard_fbar": "Schwerpunkt des Spektrums",
+        "shepard_fp": "Gipfel der Hüllkurve, C5"
+      }
+    }
+  }
+}

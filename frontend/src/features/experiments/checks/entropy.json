@@ -1,0 +1,138 @@
+[
+ {
+  "key": "four_letters",
+  "unit": "bit",
+  "expected": 1.75,
+  "measured": 1.75,
+  "deviation": 0.0,
+  "tolerance": 0.0,
+  "derived": false,
+  "setting": {
+   "source": "shannon"
+  },
+  "sources": [
+   {
+    "cite": "C. E. Shannon, “A Mathematical Theory of Communication”, Bell System Technical Journal 27 (1948), 379–423 and 623–656, doi:10.1002/j.1538-7305.1948.tb01338.x (Harvard's copy, with corrections), §10",
+    "url": "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf",
+    "quote": "As a simple example of some of these results consider a source which produces a sequence of letters chosen from among A, B, C, D with probabilities 1/2, 1/4, 1/8, 1/8, successive symbols being chosen independently. … Thus we can approximate a coding system to encode messages from this source into binary digits with an average of 7/4 binary digit per symbol. In this case we can actually achieve the limiting value by the following code … A 0, B 10, C 110, D 111."
+   },
+   {
+    "cite": "C. E. Shannon, “A Mathematical Theory of Communication”, Bell System Technical Journal 27 (1948), 379–423 and 623–656, doi:10.1002/j.1538-7305.1948.tb01338.x (Harvard's copy, with corrections), §9, Theorem 9",
+    "url": "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf",
+    "quote": "Let a source have entropy H (bits per symbol) and a channel have a capacity C (bits per second). Then it is possible to encode the output of the source in such a way as to transmit at the average rate C/H − ε symbols per second over the channel where ε is arbitrarily small. It is not possible to transmit at an average rate greater than C/H."
+   }
+  ]
+ },
+ {
+  "key": "huffman_1952",
+  "unit": "bit",
+  "expected": 3.42,
+  "measured": 3.42,
+  "deviation": 0.0,
+  "tolerance": 1e-12,
+  "derived": false,
+  "setting": {
+   "source": "huffman"
+  },
+  "sources": [
+   {
+    "cite": "D. A. Huffman, “A Method for the Construction of Minimum-Redundancy Codes”, Proceedings of the IRE 40 (1952), 1098–1101, doi:10.1109/JRPROC.1952.273898, p. 1100, Tables I and II",
+    "url": "https://compression.ru/download/articles/huff/huffman_1952_minimum-redundancy-codes.pdf",
+    "quote": "Now let us examine Table I. The left-hand column contains the ordered message probabilities of the ensemble to be coded. N is equal to 13. … The lengths of all the encoded messages derived from Table I are given in Table II. … Results of Optimum Binary Coding Procedure … L_av = 3.42"
+   },
+   {
+    "cite": "D. A. Huffman, “A Method for the Construction of Minimum-Redundancy Codes”, Proceedings of the IRE 40 (1952), 1098–1101, doi:10.1109/JRPROC.1952.273898, p. 1099",
+    "url": "https://compression.ru/download/articles/huff/huffman_1952_minimum-redundancy-codes.pdf",
+    "quote": "The procedure is applied again and again until the number of members in the most recently formed auxiliary message ensemble is reduced to two. One of each of the binary digits is assigned to each of these two composite messages. These messages are then combined to form a single composite message with probability unity, and the coding is complete."
+   }
+  ]
+ },
+ {
+  "key": "sentence",
+  "unit": "bit",
+  "expected": 135.0,
+  "measured": 135.0,
+  "deviation": 0.0,
+  "tolerance": 0.0,
+  "derived": false,
+  "setting": {
+   "source": "text",
+   "text": "this is an example of a huffman tree"
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “Huffman coding”, the first figure",
+    "url": "https://en.wikipedia.org/wiki/Huffman_coding",
+    "quote": "Huffman tree generated from the exact frequencies of the text \"this is an example of a huffman tree\". Encoding the sentence with this code requires 135 (or 147) bits, as opposed to 288 (or 180) bits if 36 characters of 8 (or 5) bits were used (This assumes that the code tree structure is known to the decoder and thus does not need to be counted as part of the transmitted information)."
+   }
+  ]
+ },
+ {
+  "key": "german",
+  "unit": "bit",
+  "expected": 4.0629,
+  "measured": 4.06288763957,
+  "deviation": 3.04226863495e-06,
+  "tolerance": 1.2306480592680105e-05,
+  "derived": false,
+  "setting": {
+   "source": "german"
+  },
+  "sources": [
+   {
+    "cite": "German Wikipedia, “Entropie (Informationstheorie)”, §Alphabet",
+    "url": "https://de.wikipedia.org/wiki/Entropie_(Informationstheorie)",
+    "quote": "Für das deutsche Alphabet errechnet man anhand der Buchstabenhäufigkeit eine Entropie H von 4,0629 bit/Zeichen. Die maximale Entropie beträgt H_max = log₂|26| = 4,7004 bit/Zeichen."
+   },
+   {
+    "cite": "German Wikipedia, “Buchstabenhäufigkeit”, after A. Beutelspacher, Kryptologie, 7th ed. (Vieweg, 2005), p. 10",
+    "url": "https://de.wikipedia.org/wiki/Buchstabenh%C3%A4ufigkeit",
+    "quote": "Die Umlaute ä, ö und ü wurden wie ae, oe und ue gezählt, ß als eigenständiges Zeichen."
+   }
+  ]
+ },
+ {
+  "key": "english",
+  "unit": "bit",
+  "expected": 4.15,
+  "measured": 4.14537092581,
+  "deviation": 0.00111543956269,
+  "tolerance": 0.0012048192771084336,
+  "derived": false,
+  "setting": {
+   "source": "english"
+  },
+  "sources": [
+   {
+    "cite": "D. J. C. MacKay, Information Theory, Inference, and Learning Algorithms (Cambridge, 2003), ch. 5, example 5.17, p. 99",
+    "url": "https://www.inference.org.uk/itprnn/book.pdf",
+    "quote": "We can make a Huffman code for the probability distribution over the alphabet introduced in figure 2.1. The result is shown in figure 5.6. This code has an expected length of 4.15 bits; the entropy of the ensemble is 4.11 bits."
+   },
+   {
+    "cite": "D. J. C. MacKay, Information Theory, Inference, and Learning Algorithms (Cambridge, 2003), ch. 5, §5.4, p. 98, theorem 5.1",
+    "url": "https://www.inference.org.uk/itprnn/book.pdf",
+    "quote": "Source coding theorem for symbol codes. For an ensemble X there exists a prefix code C with expected length satisfying H(X) ≤ L(C, X) < H(X) + 1."
+   }
+  ]
+ },
+ {
+  "key": "three_tosses",
+  "unit": "bit",
+  "expected": 1.598,
+  "measured": 1.598,
+  "deviation": 1.38951567538e-16,
+  "tolerance": 1e-12,
+  "derived": false,
+  "setting": {
+   "share": 0.9,
+   "block": 3.0
+  },
+  "sources": [
+   {
+    "cite": "D. J. C. MacKay, Information Theory, Inference, and Learning Algorithms (Cambridge, 2003), ch. 5, exercise 5.21 and its solution, pp. 102 and 106",
+    "url": "https://www.inference.org.uk/itprnn/book.pdf",
+    "quote": "Make Huffman codes for X², X³ and X⁴ where A_X = {0, 1} and P_X = {0.9, 0.1}. … A Huffman code for X³ is {000, 100, 010, 001, 101, 011, 110, 111} → {1, 011, 010, 001, 00000, 00001, 00010, 00011}. This has expected length L(C, X³) = 1.598 whereas the entropy H(X³) is 1.4069."
+   }
+  ]
+ }
+]

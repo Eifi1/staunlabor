@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "vote": {
+      "names": {
+        "mountain": "Montagne",
+        "lake": "Lac",
+        "town": "Ville"
+      },
+      "at": {
+        "ballots": "Une classe de 21 voix décide où ira l’excursion : à la montagne, au lac ou en ville. Chacun classe les trois destinations sur son bulletin. La classe et les bulletins sont inventés.",
+        "do": "Trois règles courantes dépouillent les mêmes bulletins : le plus de premières places, un second tour et des points pour chaque place. À côté, chaque destination affronte chacune des autres. Déplacez les voix : quand les règles sont-elles d’accord, et quand aucune destination ne bat-elle les deux autres ?"
+      },
+      "view": {
+        "ballots": "Six bulletins avec les six ordres possibles des trois destinations, chacun avec son nombre à côté",
+        "counts": "Quatre cadres : le dépouillement au plus de voix, avec second tour et aux points, puis les trois duels"
+      },
+      "panel": {
+        "most": "Le plus de voix",
+        "runoff": "Second tour",
+        "points": "Points",
+        "duels": "Duels",
+        "tied": "Égalité : pas de vainqueur",
+        "most_note": "On compte les premières places",
+        "points_note": "1re place 2 points, 2e place 1",
+        "final": "Second tour sans : {{name}}",
+        "final_tied": "Second tour : égalité",
+        "who_meets": "Égalité : qui se qualifie ?",
+        "at_once": "Plus de la moitié d’emblée",
+        "champion": "Gagne les deux : {{name}}",
+        "nobody": "Aucune ne gagne les deux",
+        "circle": "En rond : aucune n’en gagne deux"
+      },
+      "play": {
+        "title": "Dépouiller",
+        "hint": "Chaque curseur règle combien de bulletins ont cet ordre.",
+        "circle": "En rond",
+        "year": "Condorcet 1785",
+        "counts_caption": "Les mêmes bulletins, dépouillés trois fois (✓ au vainqueur), et chaque destination contre chaque autre (vainqueur en gras).",
+        "ballots_caption": "Les six bulletins possibles et leur nombre.",
+        "ballots_tile": "Bulletins",
+        "turns_tile": "Bascule à la valeur",
+        "turns_note": "d’une 1re place : si une 2e place vaut autant, la destination au plus de voix ne mène plus seule.",
+        "turns_never": "Pas de bascule entre 0 et 1, ou aucune ne mène seule.",
+        "status": {
+          "three": "Les mêmes bulletins, trois dépouillements, trois vainqueurs.",
+          "two": "Les trois dépouillements donnent deux vainqueurs différents.",
+          "one": "Les trois dépouillements ont le même vainqueur : {{name}}.",
+          "tied": "Tous les dépouillements ne donnent pas un vainqueur : il y a égalité.",
+          "champion": "Gagne ses deux duels : {{name}}.",
+          "nobody": "Aucune destination ne gagne ses deux duels.",
+          "circle": "Les duels tournent en rond : {{a}} devant {{b}}, {{b}} devant {{c}}, {{c}} devant {{a}}."
+        }
+      },
+      "lots": {
+        "title": "Si tout le monde tire au sort",
+        "hint": "Ici, chaque votant tire au sort l’un des six ordres. À quelle fréquence les duels tournent-ils en rond ?",
+        "more": "1000 votes de plus",
+        "caption": "La part de cercles parmi les votes tirés jusqu’ici. La ligne horizontale est la part calculée.",
+        "voters": "Votants par vote",
+        "voters_hint": "Un nombre impair, pour qu’aucun duel ne finisse à égalité.",
+        "drawn_tile": "Tiré au sort",
+        "expected_tile": "Calculé",
+        "limit_tile": "Avec toujours plus de voix",
+        "status": "{{circles}} votes sur {{elections}} tournent en rond : {{share}} %. Calculé : {{expected}} %."
+      },
+      "chart": {
+        "score": "Points",
+        "worth": "Valeur d’une 2e place (1re place = 1)",
+        "points": "la moitié",
+        "share": "Cercles, %",
+        "elections": "Votes tirés au sort",
+        "expected": "calculé",
+        "caption": "L’exemple du début. Tout à gauche, seules les premières places comptent ; au milieu, une deuxième place vaut la moitié."
+      },
+      "sweet": {
+        "worth": "Que vaut une deuxième place ? Aucun bulletin ne le dit. Au plus de voix elle ne compte pas, aux points elle vaut la moitié d’une première. Dans l’exemple du début, la montagne n’est devant que tant qu’une deuxième place vaut moins d’un septième d’une première. Au-delà, la ville mène. Le lac ne mène jamais et gagne pourtant le second tour.",
+        "withdraw": "Rayez en pensée le lac de tous les bulletins. Personne ne change d’avis sur la montagne et la ville. Pourtant, au plus de voix, ce n’est plus la montagne qui gagne mais la ville, par 13 à 8. La présence d’une destination qui ne gagne pas décide entre les deux autres.",
+        "fair": "Peut-on donc dépouiller de façon juste ? Avec deux possibilités, plus de la moitié décide. Dès trois, toute règle qui ne compte que des ordres viole, avec certains bulletins, une exigence qui semblerait aller de soi. À laquelle renoncer, les mathématiques ne le disent pas. Les gens doivent s’entendre là-dessus, de préférence avant le vote.",
+        "seats": "Une fois les voix comptées, il faut souvent répartir des sièges, et cela ne tombe pas juste non plus :",
+        "dice": "Des dés aussi peuvent se battre en rond :"
+      },
+      "model": {
+        "intro": "Trois destinations peuvent être classées de six façons, il y a donc six bulletins différents. Dans les formules, les destinations s’appellent A, B et C ; sur la page, ce sont montagne, lac et ville. Si deux sont à égalité à un endroit décisif, la page ne nomme pas de vainqueur. Un vrai vote a besoin pour cela d’une règle de plus, par exemple le tirage au sort.",
+        "score": "Chaque première place donne un point, chaque deuxième g points, la dernière aucun. Avec g = 0, c’est le dépouillement au plus de voix, avec g = 1/2 celui aux points.",
+        "points": "L’usage est de donner deux points à la première place et un à la deuxième. On obtient la même chose si une destination reçoit sur chaque bulletin un point pour chaque autre placée plus bas : ses points sont les voix de ses deux duels réunis. Jean-Charles de Borda a décrit ce dépouillement dans un mémoire de 1784.",
+        "circle": "Si les trois sont vraies à la fois, A bat B, B bat C et C bat A. Quelle que soit la destination choisie, plus de la moitié en préférerait une autre bien précise. Pourtant personne ne se trompe, chaque ordre pris à part est clair. Le marquis de Condorcet a écrit là-dessus en 1785.",
+        "arrow": "En 1951, l’économiste Kenneth Arrow a démontré que cela ne tient pas à une règle particulière. Il demandait ceci : une règle tire un ordre commun de tous les bulletins possibles. Si tout le monde préfère X à Y, le résultat aussi. Que X ou Y soit plus haut ne dépend que de la façon dont les gens classent ces deux-là. Et personne ne décide seul. Dès trois possibilités, aucune règle ne remplit tout à la fois.",
+        "arrow_limits": "Le théorème ne dit pas que tout vote tourne mal. Il dit que pour chaque règle de ce genre il existe des bulletins avec lesquels une exigence est violée, non combien de fois cela arrive. Et il vaut pour les règles qui ne connaissent que des ordres. Si les gens donnent des notes, il ne s’applique pas ; d’autres questions se posent alors.",
+        "limit": "Si chaque votant tire au sort l’un des six ordres, la part de cercles s’approche de 8,77 % quand le nombre de votants croît. Avec trois votants, elle est de 5,6 %, avec 101 de 8,69 %.",
+        "real": "Les vrais votants ne tirent pas au sort ; l’hypothèse est volontairement défavorable. Dans une étude de 883 élections entre trois candidatures, formées à partir de vrais bulletins, 0,7 % tournaient en rond."
+      },
+      "symbols": {
+        "S": "score de la destination X",
+        "e": "nombre de premières places de X",
+        "z": "nombre de deuxièmes places de X",
+        "g": "valeur d’une deuxième place, de 0 à 1",
+        "P": "points de X selon la règle 2–1–0",
+        "nXY": "bulletins où X est au-dessus de Y",
+        "nXZ": "bulletins où X est au-dessus de Z, la troisième destination",
+        "nAB": "bulletins où A est au-dessus de B",
+        "nBC": "bulletins où B est au-dessus de C",
+        "nCA": "bulletins où C est au-dessus de A",
+        "N": "nombre total de bulletins",
+        "pinf": "part de cercles vers laquelle on tend avec toujours plus de votants",
+        "pn": "part des votes qui tournent en rond",
+        "qn": "probabilité que A batte B et que B batte C",
+        "n": "nombre de votants",
+        "w": "probabilité que, sur n votants, i placent A au-dessus de B et j placent B au-dessus de C",
+        "ij": "ces deux nombres, chacun de 0 à n"
+      },
+      "computed": {
+        "counts": "Les dépouillements n’additionnent que des nombres entiers. Qui a plus de la moitié des premières places gagne sans second tour. Sinon, la destination qui a le moins de premières places est éliminée, et chaque bulletin compte pour celle des deux autres qui y est placée plus haut.",
+        "step": "La part de cercles se construit votant par votant. On suit combien placent A au-dessus de B et combien B au-dessus de C. Des six ordres, un n’augmente aucun des deux nombres, deux seulement le premier, deux seulement le second et un les deux.",
+        "share": "De la probabilité que A batte B et qu’en même temps B batte C découle la part de cercles. Cela vaut pour un nombre impair de votants.",
+        "drawn": "Les votes tirés au sort viennent d’un générateur à départ fixe ; tout le monde voit les mêmes. Avec 101 votants, la part tirée s’écarte de la part calculée, dans 95 % des cas, d’au plus 1,7 point de pourcentage après 1000 votes et de 0,6 après 10 000.",
+        "left_out": "Hors du modèle : les bulletins qui omettent une destination ou en mettent deux à égalité, plus de trois possibilités, et les personnes qui écrivent un autre ordre que le leur parce qu’elles connaissent la règle. Il n’y a pas d’équation différentielle."
+      }
+    },
+    "checks": {
+      "cases": {
+        "vote": {
+          "duel": {
+            "title": "Ville contre montagne : 13 à 8",
+            "setting": "Les bulletins du début : 1, 7, 0, 7, 0 et 6.",
+            "reads": "Les bulletins où C, la ville, est au-dessus de A, la montagne.",
+            "why": "Vérifie le duel que perd le vainqueur au plus de voix. L’exemple figure ainsi dans la source."
+          },
+          "points": {
+            "title": "L’exemple de Condorcet : 109 points",
+            "setting": "81 bulletins : 30, 1, 29, 10, 10 et 1.",
+            "reads": "Deux points pour chaque première place et un pour chaque deuxième de B, le lac.",
+            "why": "Vérifie les points sur un exemple de 1785. Le lac gagne aux points mais perd son duel contre la montagne."
+          },
+          "three": {
+            "title": "Trois votants au sort : 5,556 % de cercles",
+            "setting": "3 votants par vote.",
+            "reads": "La part calculée ; la source la donne dans son tableau.",
+            "why": "Vérifie la construction votant par votant sur le plus petit cas. On peut le compter à la main : 12 possibilités sur 216."
+          },
+          "hundred": {
+            "title": "101 votants au sort : 8,690 % de cercles",
+            "setting": "101 votants par vote.",
+            "reads": "La part calculée ; la source la donne dans son tableau.",
+            "why": "Vérifie cent pas d’affilée : une erreur s’accumulerait ici."
+          },
+          "worth": {
+            "title": "Dès un septième, la montagne ne mène plus",
+            "setting": "Les bulletins du début : 1, 7, 0, 7, 0 et 6.",
+            "reads": "La valeur g d’une deuxième place pour laquelle montagne et ville ont le même score.",
+            "why": "Vérifie où la règle change de vainqueur.",
+            "step": "La montagne a 8 premières places et aucune deuxième, la ville 6 premières et 14 deuxièmes. De 8 = 6 + 14·g suit g = 1/7. Le lac a alors aussi 7 + 7/7 = 8."
+          },
+          "drawn": {
+            "title": "10 000 votes au sort : 5,75 % de cercles",
+            "setting": "3 votants par vote, 10 000 votes tirés au sort.",
+            "reads": "La part calculée, 5,556 %, figure dans le tableau de la source. La page tire 575 cercles.",
+            "why": "Vérifie le tirage au sort de la page par le calcul. Avec autant de votes, la part tirée s’écarte, dans 95 % des cas, d’au plus 0,45 point de pourcentage."
+          }
+        }
+      },
+      "symbols": {
+        "vote_nCA": "bulletins où C est au-dessus de A",
+        "vote_PB": "points de B selon la règle 2–1–0",
+        "vote_eB": "nombre de premières places de B",
+        "vote_zB": "nombre de deuxièmes places de B",
+        "vote_p": "part des votes qui tournent en rond",
+        "vote_q": "probabilité que A batte B et que B batte C",
+        "vote_g": "valeur d’une deuxième place, de 0 à 1",
+        "vote_K": "votes tirés au sort qui tournent en rond"
+      }
+    }
+  }
+}

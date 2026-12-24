@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "afterimage": {
+      "at": {
+        "stare": "Une croix colorée sur fond gris, un point en son milieu. Pendant vingt secondes, ne regardez que le point, en bougeant les yeux le moins possible.",
+        "blank": "Puis la croix disparaît et il ne reste que le gris vide. Pourtant, pendant quelques secondes, une croix est de nouveau là, pâle et d’une autre couleur. Personne ne l’a dessinée.",
+        "wall": "Un mur clair convient aussi : la croix suit le regard et, plus le mur est loin, plus elle en couvre. Ce que vous voyez, vous seul le voyez ; la page n’enregistre et n’envoie rien."
+      },
+      "view_cross": "Une croix colorée sur fond gris, au milieu le point à regarder",
+      "view_blank": "Le champ gris vide avec le point",
+      "view_preview": "À gauche la croix verte, à droite l’image rémanente rose sur gris",
+      "view_guess": "L’image rémanente selon le modèle et, à côté, la couleur opposée",
+      "view_cones": "Ce que la croix donne aux trois sortes de cônes et comment ils répondent ensuite au gris",
+      "view_hues": "De combien l’image rémanente s’écarte de la couleur opposée, pour chaque teinte : modèle et mesure",
+      "view_time": "Comment l’image rémanente se forme pendant qu’on fixe, puis pâlit",
+      "pair": {
+        "cross": "croix",
+        "after": "image rémanente",
+        "model": "selon le modèle",
+        "opposite": "couleur opposée",
+        "caption": "À gauche, l’image rémanente que le modèle attend quand la croix disparaît ; à droite, pour comparer, la couleur opposée à la croix, tout aussi pâle. Laquelle est la plus proche de la vôtre ?"
+      },
+      "cones": {
+        "long": "L (ondes longues)",
+        "middle": "M (moyennes)",
+        "short": "S (ondes courtes)",
+        "given": "lumière de la croix",
+        "answer": "réponse ensuite au gris",
+        "caption": "Pour la croix choisie plus haut. 100 % est le gris (tirets). La sorte qui a reçu le moins de lumière de la croix répond ensuite le plus fort."
+      },
+      "hues": {
+        "axis": "Écart entre l’image rémanente et la couleur opposée",
+        "cross": "croix",
+        "after": "rémanente",
+        "caption": "Horizontalement, la teinte de la croix ; dessous, en bandes de couleur, la croix et l’image rémanente. La ligne est le modèle, les points sont des moyennes de 50 à 52 personnes (Witzel 2025), l’horizontale à 0° est la couleur opposée. En tirets : votre croix. Les bandes sont plus vives que les vraies images rémanentes."
+      },
+      "time": {
+        "axis": "Force de l’image rémanente",
+        "caption": "Dans le modèle : jusqu’aux tirets la croix est là, ensuite le gris vide. Le point, c’est maintenant."
+      },
+      "play": {
+        "title": "Fixer jusqu’à ce qu’elle disparaisse",
+        "hint": "Dès que le temps court, ne regardez que le point. La croix disparaît d’elle-même ; gardez alors les yeux sur le point.",
+        "cross": "Couleur de la croix",
+        "names": {
+          "pink": "rose",
+          "orange": "orange",
+          "yellow": "jaune",
+          "green": "vert",
+          "turquoise": "turquoise",
+          "blue": "bleu",
+          "violet": "violet"
+        },
+        "hue": "Teinte",
+        "hue_hint": "L’angle sur le cercle des couleurs (CIELUV) : 0° rose, 90° jaune, 180° turquoise, 270° violet. La couleur opposée est à 180° de là. Toutes les croix sont aussi claires que le gris.",
+        "stare": "Durée de fixation",
+        "stare_hint": "Combien de temps la croix reste là. Dans le modèle, plus de 20 s n’apportent presque rien.",
+        "wall": "Distance du mur",
+        "wall_hint": "Si vous regardez ensuite un mur plutôt que le gris. On suppose que vous êtes à 50 cm de l’écran.",
+        "caption": "La croix et le fond ont la même clarté. Un écran en mode nuit ou avec un filtre coloré montre d’autres couleurs.",
+        "answer": "Croix : {{cross}}. Image rémanente dans le modèle : {{after}}, pâle. Les cônes {{cones}} ont reçu le moins de lumière de la croix ; ils répondent maintenant au gris {{percent}} % plus fort que des cônes reposés.",
+        "after_tile": "Teinte de l’image rémanente",
+        "off_tile": "Écart à la couleur opposée",
+        "chroma_tile": "Chroma de l’image rémanente",
+        "chroma_note": "la croix : {{chroma}}",
+        "built_tile": "Formée, du maximum",
+        "half_tile": "À moitié pâlie après",
+        "wall_tile": "Largeur sur le mur",
+        "status": {
+          "ready": "La croix vous attend. Dès que le temps court, ne regardez que le point pendant {{s}} s.",
+          "stare": "Regardez le point jusqu’à ce que la croix disparaisse.",
+          "blank": "La croix a disparu, le champ est partout du même gris. Regardez toujours le point : quelle couleur voyez-vous ?",
+          "done": "Dans le modèle, l’image rémanente a presque disparu. Ce que le modèle attendait est maintenant affiché : avez-vous vu la même couleur ?",
+          "paused": "En pause. Pour une bonne image rémanente, mieux vaut recommencer."
+        }
+      },
+      "model": {
+        "intro": "L’œil a trois sortes de cellules sensibles aux couleurs, les cônes : L pour les ondes longues, M pour les moyennes, S pour les courtes. Pour l’œil, une couleur n’est que la quantité de lumière reçue par chaque sorte. Le modèle ne fait qu’une hypothèse : chaque sorte s’habitue, pour elle seule, à ce qu’elle reçoit.",
+        "cones": "Les valeurs normalisées X, Y, Z d’une couleur deviennent l’excitation des trois sortes de cônes (Hunt, Pointer et Estévez). La page divise chacune par celle du gris : le gris vaut donc 1 pour les trois.",
+        "answer": "Voici comment une sorte de cônes répond au gris après la fixation ; reposée, ce serait 1. Celle qui a beaucoup reçu répond plus faiblement, celle qui a peu reçu plus fort : un facteur par sorte, d’après Johannes von Kries. Les trois réponses redonnent une couleur, l’image rémanente.",
+        "green": "Avec la croix verte de la page, les cônes S ne reçoivent que 48 % de la lumière que leur donne le gris. Après 20 s, ils répondent au gris à 127 %, L à 104 %, M à 98 % : plus de bleu, un peu plus de rouge, un peu moins de vert, donc un rose pâle.",
+        "time": "Où en est l’adaptation : elle croît pendant la fixation, puis décroît avec la même constante de temps. Elle ne dépasse pas 30/71 : dans l’expérience de Witzel, les disques avaient un chroma de 71, les images rémanentes étaient comparées à des couleurs de chroma 30, et il a supposé la même adaptation.",
+        "time_numbers": "En 1993, Kelly et Martinez-Uriegas ont mesuré des constantes de temps de 4 à 8 s ; la page prend le milieu. Après 20 s, 96 % de l’image rémanente la plus forte est ainsi formée (99 % avec 4 s, 92 % avec 8 s) ; ensuite, la moitié s’en va toutes les 4,2 s.",
+        "wall": "L’image rémanente reste au même endroit de la rétine et garde donc son angle. Sur un mur à la distance D, elle couvre ainsi D/d fois la largeur de la croix ; avec d = 50 cm et D = 2 m, quatre fois.",
+        "wall_note": "Emil Emmert l’a décrit en 1881. La taille qu’on croit voir, elle, croît nettement moins que ne le dit cette géométrie.",
+        "dispute": "On a longtemps débattu de l’endroit, dans l’œil et le cerveau, où naît l’image rémanente. En 2012, Zaidi et d’autres ont mesuré dans des rétines de primates que les cellules ganglionnaires, derrière les cônes, réagissent aussi par rebond quand le stimulus cesse. D’après les couleurs que les gens voient, Witzel conclut en 2025 que les cônes fixent la teinte et que les étages suivants transmettent le signal.",
+        "mixing": "Comment la lumière colorée se mélange, voyez"
+      },
+      "computed": {
+        "system": "Tout dépend d’une grandeur, l’adaptation s. Pendant la fixation elle tend vers 30/71 et sur le gris vide vers 0, d’autant plus vite qu’elle est loin du but : une équation différentielle linéaire du premier ordre.",
+        "rate": "L’adaptation se rapproche de son but avec la constante de temps τ. Le but est 30/71 tant que la croix est là, et 0 sur le gris.",
+        "solved": "Rien n’est simulé : la solution, ce sont les deux courbes exponentielles ci-dessus, et les couleurs viennent de formules fermées. Toutes les croix ont la clarté 70 de la mesure et son chroma 71 ; là où un écran ne peut pas le montrer, comme pour le turquoise, la page cherche par dichotomie le plus grand possible.",
+        "left_out": "Laissés de côté : vos propres cônes (le calcul prend un œil moyen normalisé ; qui voit autrement les couleurs voit aussi d’autres images rémanentes), les petits mouvements de l’œil, les bords de la croix, les parts plus rapides et plus lentes de l’adaptation, et tout ce que la rétine et le cerveau font encore du signal des cônes."
+      },
+      "sweet": {
+        "trick": "La couleur vient de vos propres yeux. Le gris vide envoie partout la même lumière, mais là où se trouvait la croix, les trois sortes de cônes se sont adaptées inégalement et répondent inégalement. C’est la sorte qui a le moins reçu de la croix qui donne le ton : elle est la plus fraîche.",
+        "opposite": "On lit souvent que l’image rémanente montre la couleur opposée : le rouge donnerait du vert, le bleu du jaune. Les mesures disent autre chose. Dans une expérience de Witzel, les gens ont appelé bleue l’image rémanente d’un rouge vif, violette celle du jaune, violette ou rose celle du vert, orange ou brune celle du bleu. Comme la sorte la moins stimulée l’emporte, les teintes se pressent en trois groupes.",
+        "numbers": "Pour l’orange, l’image rémanente mesurée est à 15° de la couleur opposée, à 12° dans le modèle. Sur les 24 teintes mesurées, le modèle se trompe typiquement de 3,9°, la couleur opposée de 6,8°. Rien n’est ajusté aux teintes ; on a seulement repris la pâleur des couleurs de comparaison. La règle de la couleur opposée n’est donc pas absurde, mais elle n’est pas exacte et n’explique rien."
+      },
+      "symbols": {
+        "LMS": "excitation des trois sortes de cônes",
+        "XYZ": "valeurs normalisées de la couleur (CIE 1931)",
+        "a": "réponse des cônes k au gris, 1 s’ils sont reposés",
+        "i": "excitation des cônes k par la croix, divisée par celle du gris",
+        "s": "adaptation, de 0 à 30/71",
+        "t": "temps passé à fixer la croix",
+        "tp": "temps depuis la disparition de la croix",
+        "tau": "constante de temps",
+        "B": "largeur de l’image rémanente sur le mur",
+        "b": "largeur de la croix",
+        "D": "distance du mur à l’œil",
+        "d": "distance de l’écran à l’œil",
+        "sinf": "but de l’adaptation : 30/71 avec la croix, 0 sur le gris"
+      }
+    },
+    "checks": {
+      "cases": {
+        "afterimage": {
+          "orange": {
+            "title": "Après l’orange : mesuré 240,3°",
+            "setting": "Une croix de teinte 45°, fixée 30 s comme dans l’expérience.",
+            "reads": "Les participants ont choisi parmi neuf couleurs de comparaison la plus proche de l’image rémanente ; en moyenne, c’était la teinte 240,3°, à 15,3° de la couleur opposée.",
+            "why": "Confronte le modèle à des personnes. La page donne 237,1°, un peu plus de 3° d’écart ; 2 % sont admis, presque 5°. La simple couleur opposée, 225°, échouerait."
+          },
+          "blue": {
+            "title": "Après le bleu : mesuré 48,6°",
+            "setting": "Une croix de teinte 240°, fixée 30 s comme dans l’expérience.",
+            "reads": "La teinte moyenne de l’image rémanente était 48,6°, à 11,4° de la couleur opposée, de l’autre côté que pour l’orange.",
+            "why": "Vérifie que le modèle s’écarte aussi de l’autre côté. La page donne 47,1° ; 10 % sont admis, presque 5°. La couleur opposée serait 60°."
+          },
+          "all_hues": {
+            "title": "Les 24 teintes : concordance 0,81",
+            "setting": "24 croix autour du cercle des couleurs, tous les 15°, avec pour chacune l’écart à la couleur opposée. La page en montre une.",
+            "reads": "Entre les écarts mesurés et ceux de son modèle de cônes, Witzel a trouvé une corrélation de 0,81, avec un intervalle de confiance de 0,61 à 0,92.",
+            "why": "Vérifie le modèle de la page sur tout le cercle : il donne 0,84. Ses courbes de cônes diffèrent un peu de celles de la source, d’où une petite différence ; on admet jusqu’au haut de son intervalle."
+          },
+          "blue_cones": {
+            "title": "Les cônes S encore frais : 1,267",
+            "setting": "La croix verte de la page, fixée 20 s.",
+            "reads": "La source met l’excitation par la croix là où se trouve d’ordinaire celle du fond : gris sur croix, pour chaque sorte de cônes séparément.",
+            "why": "Vérifie la chaîne de la couleur à la réponse. À la main : 48,3 % de la lumière, 30/71 · 0,964 = 0,407 d’adaptation, 1/(1 − 0,407 · 0,517) = 1,267.",
+            "step": "La source prend une adaptation complète à une couleur plus pâle. La page parcourt plutôt la fraction 30/71 · (1 − e^(−t/τ)) du chemin du gris à la croix, en ligne droite pour chaque sorte de cônes."
+          },
+          "build_up": {
+            "title": "Après vingt secondes : 96,4 %",
+            "setting": "Une croix fixée 20 s ; quelle part de l’image rémanente la plus forte est alors formée.",
+            "reads": "Les images rémanentes, colorées ou non, se forment et décroissent exponentiellement, avec une constante de temps de 4 à 8 s.",
+            "why": "Vérifie la formation avec le milieu, 6 s : 1 − e^(−20/6) = 96,4 %. Avec 4 s ce serait 99,3 %, avec 8 s 91,8 % ; on admet donc 5 %."
+          },
+          "wall": {
+            "title": "Sur le mur à deux mètres : quatre fois plus large",
+            "setting": "La croix fixée à 50 cm, puis un mur à 2 m.",
+            "reads": "Emmert a remarqué qu’une image rémanente paraît plus grande sur une surface plus éloignée. Mais la taille perçue augmente bien moins que ne le prédit la géométrie.",
+            "why": "Vérifie quelle part du mur l’image rémanente couvre : 2 m / 0,5 m = 4. La taille qu’elle vous semble avoir n’est pas vérifiée.",
+            "step": "La source ne donne pas le rapport sous forme de formule. L’image rémanente est fixée sur la rétine et garde son angle ; à angle égal, les largeurs croissent comme les distances, B/b = D/d."
+          }
+        }
+      },
+      "symbols": {
+        "afterimage_h": "teinte de l’image rémanente",
+        "afterimage_a": "réponses des trois sortes de cônes au gris",
+        "afterimage_r": "concordance (corrélation), au plus 1",
+        "afterimage_x": "écart mesuré à la couleur opposée pour la croix k",
+        "afterimage_y": "le même écart dans le modèle",
+        "afterimage_i": "lumière de la croix pour les cônes S, divisée par celle du gris",
+        "afterimage_aS": "réponse des cônes S au gris",
+        "afterimage_t": "temps passé à fixer la croix",
+        "afterimage_tau": "constante de temps",
+        "afterimage_B": "largeur de l’image rémanente sur le mur",
+        "afterimage_b": "largeur de la croix",
+        "afterimage_D": "distance du mur à l’œil",
+        "afterimage_d": "distance de l’écran à l’œil"
+      }
+    }
+  }
+}

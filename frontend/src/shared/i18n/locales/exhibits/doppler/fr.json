@@ -1,0 +1,149 @@
+{
+  "experiments": {
+    "doppler": {
+      "at": {
+        "road": "Vous êtes au bord d'une route droite. Une voiture passe à 100 km/h en klaxonnant tout le temps. Tant qu'elle approche, le klaxon sonne plus aigu qu'il n'est ; dès qu'elle est passée, plus grave – et plus vous êtes près de la route, plus la note tombe brusquement.",
+        "faster": "Rendez la voiture plus rapide que le son : elle dépasse alors ses propres ondes sonores. Vous n'entendez rien jusqu'à ce qu'un cône d'ondes serrées passe sur vous – le bang supersonique."
+      },
+      "view": "La route vue d'en haut, à l'échelle : la voiture, vous au bord de la route et les ondes du klaxon en cercles",
+      "pitch_view": "La hauteur du son que vous entendez, au fil du passage",
+      "play": {
+        "title": "Laisser passer la voiture",
+        "hint": "Réglez la vitesse et voyez – ou entendez – comment la note change au passage de la voiture. Faites-vous glisser plus près de la route ou plus loin.",
+        "speed": "Vitesse de la voiture",
+        "speed_hint": "Jusqu'à une fois et demie la vitesse du son, qui va à {{sound}} km/h.",
+        "tone": "Note du klaxon",
+        "tone_hint": "Le son du klaxon quand la voiture est à l'arrêt.",
+        "sound_hint": "Joue la note que vous entendez au bord de la route, en son sinusoïdal pur ; à l'envers il sonne comme à l'endroit. Au-dessus de 4000 Hz, il reste à 4000 Hz.",
+        "volume": "Volume",
+        "caption": "En haut, la route vue d'en haut, à l'échelle ; les cercles sont les ondes du klaxon, une toutes les 0,04 s. En bas, la hauteur que vous entendez : en tirets le klaxon lui-même, le trait est maintenant. Plus vite que le son, vous entendez deux notes ; celle en tirets colorés vient de l'approche, à l'envers.",
+        "you": "Vous",
+        "passes": "passe",
+        "silent": "Vous n'entendez encore rien : la voiture est plus rapide que son son.",
+        "nothing": "Vous êtes juste à la voiture ; là, le modèle ne donne pas de hauteur au son.",
+        "boom": "Maintenant le cône passe sur vous : le bang.",
+        "two": "Vous entendez deux notes à la fois : {{going}} Hz de l'éloignement et {{coming}} Hz, à l'envers, de l'approche.",
+        "same": "Vous entendez {{hz}} Hz – la note du klaxon lui-même.",
+        "higher": "Vous entendez {{hz}} Hz – plus aigu que le klaxon et ses {{tone}} Hz.",
+        "lower": "Vous entendez {{hz}} Hz – plus grave que le klaxon et ses {{tone}} Hz."
+      },
+      "figures": {
+        "mach": "Nombre de Mach",
+        "heard": "Vous entendez",
+        "car": "Position de la voiture",
+        "passing": "Note quand la voiture est devant vous",
+        "own": "La note du klaxon vous parvient après",
+        "approach": "Note à l'approche",
+        "approach_reversed": "Note de l'approche, à l'envers",
+        "recede": "Note à l'éloignement",
+        "cents": "Intervalle entre les notes",
+        "own_m": "Avance de la voiture alors",
+        "cone": "Demi-angle du cône",
+        "boom": "Bang après le passage"
+      },
+      "change": {
+        "title": "Se placer au bord de la route",
+        "hint": "Placez-vous plus près de la route ou plus loin.",
+        "distance": "Votre distance à la route",
+        "distance_hint": "À 0 m, vous êtes sur la chaussée : la note reste aiguë jusqu'à ce que la voiture soit là, puis saute vers le grave."
+      },
+      "chart": {
+        "hint": "La hauteur au fil du temps pour la voiture à 100 km/h, entendue à 5, 20 et 80 m de la route ; à 0 s, elle passe.",
+        "pitch": "Hauteur",
+        "time": "Temps"
+      },
+      "model": {
+        "intro": "À chaque instant, le klaxon émet son son depuis l'endroit où se trouve la voiture à ce moment. Chaque morceau s'étend en cercle à la vitesse du son, quoi que fasse la voiture ensuite.",
+        "pitch": "Quand la voiture vient vers vous, elle émet chaque crête un peu plus près de vous que la précédente : les crêtes arrivent plus serrées, la note est plus aiguë. Quand elle s'éloigne, c'est l'inverse. Seule compte la part de la vitesse dirigée vers vous, v·cos θ.",
+        "far": "Loin devant la voiture, toute sa vitesse est dirigée vers vous (θ = 0°), loin derrière, tout à l'opposé (θ = 180°) : la hauteur la plus haute et la plus basse.",
+        "arrival": "Ce que vous entendez à l'instant t a quitté le klaxon à l'instant antérieur τ, quand la voiture était plus loin. La page résout cette équation en τ – une équation du second degré – et met l'angle de ce moment-là dans la première.",
+        "cone": "Plus rapide que le son, la voiture dépasse ses ondes. Tous les cercles touchent alors un cône dont la voiture est la pointe ; plus elle va vite, plus il est pointu. Tant que son bord ne vous a pas atteint, vous n'entendez rien."
+      },
+      "symbols": {
+        "f": "note du klaxon quand la voiture est à l'arrêt",
+        "f_heard": "hauteur que vous entendez",
+        "c": "vitesse du son, 343 m/s",
+        "v": "vitesse de la voiture",
+        "theta": "angle entre la direction de la voiture et la ligne de la voiture à vous, quand le son a quitté la voiture",
+        "f_coming": "hauteur loin devant la voiture",
+        "f_going": "hauteur loin derrière la voiture",
+        "t": "instant où vous entendez le son ; à 0 la voiture passe devant vous",
+        "tau": "instant où ce son a quitté le klaxon",
+        "d": "votre distance à la route",
+        "alpha": "demi-angle du cône",
+        "M": "nombre de Mach : la vitesse en vitesses du son, v/c"
+      },
+      "sweet": {
+        "later": "L'astuce : la note ne tombe pas quand la voiture passe devant vous, mais quand son son du passage vous parvient. Quand la voiture à 100 km/h est juste devant vous, à 20 m, vous entendez encore 442,9 Hz ; les 440 Hz du klaxon lui-même seulement 0,058 s plus tard, quand elle est déjà 1,6 m plus loin. À sept dixièmes de la vitesse du son, vous entendez à cet instant presque le double : 1,96 fois la note du klaxon.",
+        "near": "Plus vous êtes près de la route, plus la note tombe brusquement : la moitié centrale de sa chute dure 0,21 s à 5 m de la route, 3,3 s à 80 m – seize fois plus longtemps pour seize fois la distance. De 478,8 Hz à l'approche, elle tombe à 407,0 Hz à l'éloignement, de 281 cents.",
+        "cone": "Plus vite que le son, tout s'inverse : à une fois et demie la vitesse du son, vous n'entendez rien jusqu'à ce que, 0,043 s après le passage, le cône de 41,8° de demi-angle passe sur vous. Ensuite vous entendez deux notes à la fois, celle de l'approche à l'envers."
+      },
+      "computed": {
+        "system": "Il n'y a pas ici d'équation différentielle : la page calcule chaque instant sous forme fermée – où est la voiture, quelles ondes sont dans l'air, quand ce que vous entendez a quitté le klaxon, et à quelle hauteur. On suppose 343 m/s, de l'air sec à 20 °C, un klaxon de 440 Hz et vous à 20 m de la route ; une onde est dessinée toutes les 0,04 s.",
+        "check": "Les tests de la page cherchent l'instant d'émission aussi sans l'équation du second degré, en balayant l'instant d'arrivée, et vérifient que la hauteur est l'écart avec lequel deux crêtes vous parviennent. Plus vite que le son, chaque onde dessinée touche le cône ; moins vite, chacune entoure la voiture. Le calcul se fait dans votre navigateur, avec les mêmes formules que le moteur de calcul du site.",
+        "left_out": "Laissé de côté : le vent, et que vous bougiez ; qu'une voiture qui approche devient aussi plus forte, pas seulement plus aiguë (ici le son ne faiblit qu'avec la distance, en 1/r au-delà de 10 m) ; que l'air absorbe les notes aiguës ; l'écho de la route ; la taille de la voiture. Le bang ici est l'entassement des ondes du klaxon. Un vrai bang supersonique est le saut de pression de l'onde de choc que la carrosserie du véhicule pousse devant elle ; une source sonore ponctuelle ne peut pas le produire."
+      }
+    },
+    "checks": {
+      "cases": {
+        "doppler": {
+          "approach": {
+            "title": "Droit sur vous",
+            "setting": "Vous êtes sur la chaussée ; la voiture vient droit sur vous à sept dixièmes de la vitesse du son (240,1 m/s), une demi-seconde avant d'arriver.",
+            "reads": "La source se déplace vers le récepteur au repos : sa vitesse est soustraite de celle du son au dénominateur. À 0,7 fois la vitesse du son, cela donne 3,33 fois la note de la source.",
+            "why": "Vérifie l'instant d'arrivée et l'angle par lesquels la page calcule la hauteur, là où la voiture vient droit sur vous : 1466,7 Hz pour un klaxon de 440 Hz. La note reste ainsi jusqu'à ce que la voiture soit là."
+          },
+          "recede": {
+            "title": "Droit loin de vous",
+            "setting": "Comme ci-dessus, une demi-seconde après que la voiture était à vous.",
+            "reads": "La source s'éloigne du récepteur : sa vitesse s'ajoute à celle du son. À 0,7 fois la vitesse du son, cela donne 0,59 fois la note de la source.",
+            "why": "Vérifie l'autre côté : 258,8 Hz. Sur la chaussée, la note saute de 1466,7 Hz à 258,8 Hz à l'instant où la voiture est à vous."
+          },
+          "ratio": {
+            "title": "Venir contre partir",
+            "setting": "La voiture à 100 km/h, vous à 20 m de la route, comme la page commence.",
+            "reads": "Loin devant la voiture on entend f₀·c/(c − v), loin derrière f₀·c/(c + v). Leur rapport ne dépend que de la vitesse, pas de la note du klaxon.",
+            "why": "Vérifie les chiffres que la page donne pour l'approche et l'éloignement : le rapport 1,176, 281 cents.",
+            "step": "La source donne la hauteur à l'approche (vₛ soustraite) et à l'éloignement (vₛ ajoutée), toutes deux avec le récepteur au repos. En divisant l'une par l'autre, f₀ et c se simplifient."
+          },
+          "perpendicular": {
+            "title": "La note du point le plus proche",
+            "setting": "La voiture à 100 km/h, vous à 20 m de la route ; l'horloge arrêtée d/c = 0,058 s après le passage.",
+            "reads": "Quand la voiture se déplace en travers de la ligne vers vous, la part de sa vitesse dirigée vers vous est nulle : vous entendez la note du klaxon lui-même.",
+            "why": "Vérifie que la page entend la bonne note au bon moment : la note du point le plus proche arrive d/c après le passage, à exactement 440 Hz – la voiture est alors déjà 1,6 m plus loin.",
+            "step": "La première source dit qu'on entend la note de la source quand elle arrive perpendiculairement au mouvement, émise au point le plus proche. La seconde donne la vitesse vers le récepteur comme vₛ·cos θ, nulle à 90° ; dans la formule de l'effet Doppler il reste f = f₀. Depuis le point le plus proche, à d, le son met d/c."
+          },
+          "cone": {
+            "title": "Le cône des ondes",
+            "setting": "La voiture à une fois et demie la vitesse du son (514,5 m/s), vous à 20 m de la route ; l'horloge arrêtée 0,25 s après le passage.",
+            "reads": "Le sinus du demi-angle du cône vaut 1/M : pour M = 1,5, cela fait 41,8°.",
+            "why": "Vérifie les ondes que dessine la page : le rayon de la plus ancienne divisé par la distance de son centre derrière la voiture est le sinus de l'angle sous lequel la ligne partant de la pointe la touche."
+          },
+          "boom": {
+            "title": "Quand vient le bang",
+            "setting": "La voiture à une fois et demie la vitesse du son, vous à 20 m de la route ; l'horloge arrêtée au bang.",
+            "reads": "Le bord du cône suit la voiture sous l'angle α. Il vous atteint quand la voiture est d/tan α au-delà de vous, soit après d/(v·tan α).",
+            "why": "Vérifie l'instant d'arrivée que calcule la page : avant 0,043 s aucun son ne vous a atteint, ensuite deux. Cherché par dichotomie, l'instant où un son arrive pour la première fois, comparé au cône.",
+            "step": "Les sources donnent le cône, sin α = c/v, et qu'on n'entend rien tant que son bord n'est pas passé. Le bord est une droite passant par la pointe, à l'angle α avec la route ; elle passe par l'endroit où vous êtes quand la voiture a avancé de d/tan α."
+          }
+        }
+      },
+      "symbols": {
+        "doppler_f": "hauteur qu'entend le récepteur",
+        "doppler_f0": "note de la source, le klaxon",
+        "doppler_vm": "vitesse du son dans l'air",
+        "doppler_vs": "vitesse de la source, la voiture",
+        "doppler_c": "vitesse du son, 343 m/s",
+        "doppler_v": "vitesse de la voiture",
+        "doppler_v_radial": "part de la vitesse vers le récepteur",
+        "doppler_theta": "angle entre la direction de la voiture et la ligne vers le récepteur",
+        "doppler_alpha": "demi-angle du cône",
+        "doppler_M": "nombre de Mach v/c",
+        "doppler_d": "distance de l'auditeur à la route",
+        "doppler_t": "temps après le passage de la voiture",
+        "doppler_f_coming": "hauteur loin devant la voiture",
+        "doppler_f_going": "hauteur loin derrière la voiture"
+      }
+    }
+  }
+}

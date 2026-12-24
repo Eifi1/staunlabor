@@ -1,0 +1,189 @@
+{
+  "experiments": {
+    "catalyst": {
+      "at": {
+        "honeycomb": "A benzines autó kipufogójában egy tenyérnyi hosszú kerámiatömb ül, több ezer finom csatornával. Falukat vékony réteg borítja, benne kevés platina, palládium és ródium. A gáz a másodperc törtrésze alatt átér rajta, és utána szinte minden méreg hiányzik belőle. A fémek még mindig ott vannak.",
+        "page": "Itt két mérget követ: a szén-monoxidot (CO), amelynek hiányzik egy oxigénatomja, és a nitrogén-monoxidot (NO), amely tud adni egyet. Ön dönti el, milyen meleg a méhsejt, mennyi levegőt kap a motor, és van-e bevonat a falon."
+      },
+      "view_scene": "A méhsejt öt csatornája oldalról: balról szén-monoxid és nitrogén-monoxid megy be, jobbról szén-dioxid és nitrogén jön ki, annál több, minél melegebb a bevont fal",
+      "view_heat": "Az átalakított szén-monoxid a hőmérséklet szerint: bevonattal a görbe valamivel 200 fok fölött meredeken emelkedik, nélküle csak jóval 600 fok fölött",
+      "view_mix": "A két gáz átalakított része a légviszony szerint: kevés levegőnél szén-monoxid marad, soknál nitrogén-monoxid; csak 1 közelében tűnik el mindkettő",
+      "view_hill": "Két domb azonos kezdettel és azonos véggel: a puszta gázban magas az út, a bevonaton alacsonyabb",
+      "scene": {
+        "state": "{{degrees}} °C, λ = {{air}}",
+        "out": "átalakítva: CO {{co}} %, NO {{no}} %",
+        "coated": "bevont fal",
+        "bare": "puszta kerámia",
+        "in": "a motorból",
+        "leaves": "a kipufogóba"
+      },
+      "heat": {
+        "axis": "átalakított CO, %",
+        "foot": "hőmérséklet, °C",
+        "coated": "bevonattal",
+        "bare": "puszta kerámia",
+        "caption": "A gyűrű az Ön beállítását mutatja. Mindkét görbe az Ön légviszonyára és a csatornában töltött időre érvényes."
+      },
+      "mix": {
+        "axis": "átalakítva, %",
+        "foot": "légviszony, λ",
+        "co": "szén-monoxid",
+        "no": "nitrogén-monoxid",
+        "caption": "Az 1-től balra kevés a levegő, jobbra túl sok. A pontok az Ön beállítását mutatják."
+      },
+      "hill": {
+        "bare": "puszta gáz: {{height}} kJ/mol",
+        "coated": "réteg: {{height}} kJ/mol",
+        "start": "CO és oxigén",
+        "end": "szén-dioxid",
+        "caption": "A dombok magassága méretarányos, a jobb oldali völgy mélysége nem: ott a valóságban sokkal lejjebb vezet az út."
+      },
+      "play": {
+        "title": "Tisztítsa meg a kipufogógázt",
+        "hint": "Melegítse a méhsejtet, amíg mindkét méreg eltűnik. Aztán változtasson egy kicsit a levegőn, és vegye le a bevonatot.",
+        "caption": "Körülbelül {{channels}} csatornából öt, erősen nagyítva és lassítva. Két NO-ból lesz egy N₂. A maradék oxigén, a vízgőz és a levegő nitrogénje nincs lerajzolva.",
+        "cold": "Hideg: {{degrees}} °C",
+        "warm": "Meleg: {{degrees}} °C",
+        "wall": "Fal",
+        "coated": "bevont",
+        "bare": "puszta kerámia",
+        "temperature": "Hőmérséklet",
+        "temperature_hint": "Itt a gáz és a fal egyformán melegnek számít.",
+        "air": "Légviszony, λ",
+        "air_hint": "1-nél a motor pontosan annyi levegőt kap, amennyi a benzin elégéséhez kell; 0,98-nál 2 %-kal kevesebbet.",
+        "time": "Idő a csatornában",
+        "time_hint": "Ennyi ideig marad a gáz a méhsejtben. Minél gyorsabban jár a motor, annál rövidebb ideig.",
+        "converted_co": "Átalakított CO",
+        "converted_no": "Átalakított NO",
+        "light_off": "A CO fele eltűnik innen",
+        "barrier": "A domb magassága",
+        "bare_half": "A CO fele pusztán hőtől eltűnik ennyi idő alatt",
+        "area": "Az összes csatorna falfelülete",
+        "units": {
+          "milliseconds": "ms",
+          "seconds": "s",
+          "minutes": "perc",
+          "hours": "óra",
+          "days": "nap",
+          "years": "év",
+          "aeons": "több mint egymillió év"
+        },
+        "status": {
+          "bare": "Bevonat nélkül {{degrees}} °C-on a CO {{co}} %-a ég el. Az NO változatlanul megy át.",
+          "cold": "{{degrees}} °C-on a bevonat még túl hideg: a CO-nak csak {{co}} %-át alakítja át.",
+          "lighting": "{{degrees}} °C-on a katalizátor beindul: a CO {{co}} %-a és az NO {{no}} %-a alakult át.",
+          "rich": "Túl kevés a levegő: a CO {{co_left}} %-ának nem jut oxigén. Az NO {{no}} %-a alakult át.",
+          "lean": "Túl sok a levegő: a CO a levegőből veszi az oxigént, és az NO {{no_left}} %-a megmarad.",
+          "right": "Elég meleg van, és jó a keverék: a CO {{co}} %-a és az NO {{no}} %-a alakult át."
+        }
+      },
+      "sweet": {
+        "hill": "A trükk egy alacsonyabb út. A CO és az oxigén magától is szén-dioxiddá válna, csak egy domb áll közöttük: előbb kötéseknek kell meglazulniuk. A platinán ez könnyebb. Ebben a modellben a domb ott csak 107 kJ/mol magas 167 helyett, és sokkal több részecske jut át rajta.",
+        "stays": "Ebben a modellben 220 °C-on a CO fele a másodperc harminchárom ezredrésze alatt eltűnik a bevonaton. Pusztán hőtől, ugyanezen a hőmérsékleten, körülbelül tizenegy hónapig tartana. A katalizátor azonban nem tol: csak azt gyorsítja, ami magától is végbemenne, és nem változtat azon, hol állna meg végül egy reakció. Közben nem fogy el. A fémen minden hely újra szabad lesz, és befogadja a következő részecskéket.",
+        "pair": "Az autóban van egy második fogás is. Az egyik méregnek eggyel több oxigénatomja van a kelleténél, a másiknak hiányzik egy, és a bevonaton átadják egymásnak. Ez csak akkor jön ki, ha a motor se túl sok, se túl kevés levegőt nem kap. Ezért a kipufogóban szonda méri az oxigént, és a befecskendezés ehhez igazodik."
+      },
+      "model": {
+        "intro": "A fémen részecskék tapadnak meg, meglazítják kötéseiket, oxigént cserélnek, majd újra leválnak.",
+        "reactions": "A szén-monoxid onnan veszi az oxigént, ahonnan kapja: a kipufogógáz szabad oxigénjéből vagy a nitrogén-monoxidból. Mindkét esetben szén-dioxid lesz belőle, a nitrogén-monoxidból pedig olyan nitrogén marad, amilyen a levegőben van.",
+        "arrhenius": "Ilyen gyorsan dolgozik a bevont fal, Arrhenius törvénye szerint: minél magasabb az E domb, annál többet segít a meleg. Az elöl álló tényezőt itt úgy választottuk, hogy 220 °C-on a CO fele tűnjön el, ahogy egy egyetemi tananyag az új katalizátorokról írja.",
+        "conversion": "A csatornában minden pillanatban ugyanakkora része alakul át annak, ami még megvan és párt talál.",
+        "steep": "Ezért a katalizátor beindul, és nem lassan javul: a modellben 200 °C-on 20 %, 250 °C-on 95 % alakul át. A puszta kerámia ugyanennyi idő alatt csak 749 °C-on jut el a feléig. A valódi görbék lankásabban emelkednek, mert a gáznak előbb el kell jutnia a falhoz és be a rétegbe.",
+        "window": "A levegőnek fél százalékra pontosnak kell lennie. A modellben csak λ = 0,995 és 1,0035 között alakul át mindkét gáznak legalább 80 %-a. 3 %-kal kevesebb levegőnél a CO 40 %-ának még jut oxigén, 3 %-kal többnél az NO 5 %-a még átalakul.",
+        "surface": "Mivel minden a falon történik, sok falra van szükség. Ennek a méhsejtnek körülbelül 5400 csatornája és 2,4 m² fala van. A rajta lévő érdes réteg további több ezerszeresére növeli a felületet. Így egy egész autóhoz 0,8–2 g nemesfém elég.",
+        "enzyme": "Az élő sejtek is katalizátorokkal dolgoznak, az enzimekkel:",
+        "engine": "Hogy honnan jön a kipufogógáz, itt látható:"
+      },
+      "computed": {
+        "closed": "Időlépésekre nincs szükség: az átalakulás, a hőmérséklet és a keverék zárt képletekben áll. Csak azt a hőmérsékletet keressük felezéssel, amelyen a CO fele eltűnik.",
+        "bare": "Ilyen gyorsan ég a CO a forró, nedves gázban, fal nélkül. Dryer és Glassman 1973-ban 757 és 957 °C között mérte. Ez alatt a képletet csak folytatjuk, a tizenegy hónapnál is. A bevont falnál az oldal a két utat összeadja.",
+        "shares": "Ha kevés a levegő, számolni kell: a benzin, oktánnak véve, 64 részecske kipufogógázhoz 25 oxigénatomot igényel, vagyis részecskénként 0,39-et. Ha túl sok, itt egy görbe áll, amelyet a tananyag ábrájára illesztettünk.",
+        "fitted": "A tananyaghoz tehát három számot állítottunk be: 220 °C, r és h. Ami ezekből következik, az számítás. Az ablak szélein ezért az oldal nem a saját erejéből egyezik. Hogy az NO ugyanolyan gyorsan reagál, mint a CO, feltevés. A bevonaton lévő domb is választás: platinán az anyagtól függően 49 és 172 kJ/mol közötti értékeket mértek; a 107 az alumínium-oxidon lévő platinához tartozik.",
+        "left_out": "Kimaradt a harmadik méreg, az el nem égett benzin: a fele csak körülbelül 260–270 °C-tól tűnik el, és annak is oxigén kell. Hiányzik a réteg cérium-oxidja is, amely oxigént tárol és kiegyenlíti a rövid ingadozásokat, a CO, amely eleinte eltömi a hideg platinát, a reakciók hője, az öregedés és az olyan melléktermékek, mint az ammónia."
+      },
+      "symbols": {
+        "CO": "szén-monoxid",
+        "O2": "oxigén",
+        "NO": "nitrogén-monoxid",
+        "CO2": "szén-dioxid",
+        "N2": "nitrogén",
+        "k": "sebesség: a CO egy másodperc alatt reagáló része",
+        "k0": "sebesség T₀ hőmérsékleten",
+        "E": "a domb magassága a bevonaton, itt 107 000 J/mol",
+        "R": "gázállandó, 8,314 J/(mol K)",
+        "T": "hőmérséklet",
+        "T0": "az a hőmérséklet, amelyen a CO fele eltűnik, 493 K",
+        "X": "az átalakított rész",
+        "a": "az a rész, amely párt talál",
+        "t": "idő a csatornában",
+        "kG": "sebesség a puszta gázban",
+        "EG": "a domb magassága a puszta gázban, 167 360 J/mol",
+        "water": "vízgőz térfogatonként",
+        "oxygen": "szabad oxigén térfogatonként",
+        "aCO": "a CO azon része, amelynek jut oxigén",
+        "aNO": "az NO azon része, amelynek jut CO",
+        "lambda": "légviszony",
+        "r": "oxigénatomok, amelyek λ = 1-nél párt cserélnek, a kipufogógáz egy részecskéjére, 0,0078",
+        "h": "az a légfelesleg, amelynél az NO fele megmarad, 0,007"
+      }
+    },
+    "checks": {
+      "cases": {
+        "catalyst": {
+          "reactor": {
+            "title": "Csak hő, 750 °C: 90 %",
+            "setting": "Puszta kerámia, 750 °C, λ = 1, 250 ms.",
+            "reads": "A CO azon része, amely ennyi idő alatt elég a forró gázban.",
+            "why": "A laboratórium képletét egy kipufogóba épített reaktorhoz méri. Az oldalon 99,5 %, a tananyagban 90 % áll: az oldal gáza itt több mint kétszer olyan gyorsan ég. A tananyag nem ad rá magyarázatot, ezért tág a tűrés."
+          },
+          "area": {
+            "title": "A méhsejt fala: 2,36 m²",
+            "setting": "Bevont, 400 °C, λ = 1, 33 ms.",
+            "reads": "Literenkénti felület szorozva a térfogattal, mindkettő a tananyag táblázatából.",
+            "why": "Ellenőrzi, hogy négyzethüvelykenként 400 csatorna 0,165 mm vastag falakkal a táblázat felületét adja."
+          },
+          "edge": {
+            "title": "Az ablak sovány szélén: 80 %",
+            "setting": "Bevont, 400 °C, λ = 1,003, 33 ms.",
+            "reads": "Az NO átalakított része 0,3 %-kal több levegőnél.",
+            "why": "A görbét a tananyagban megadott szélhez méri. Ott „több mint 80 %” áll, az oldalon 84 %. A görbét ugyanennek a tananyagnak az ábrájára illesztettük, ezért az egyezés nem független tőle."
+          },
+          "warm": {
+            "title": "30 fokkal melegebb: 95 %",
+            "setting": "Bevont, 250 °C, λ = 1, 33 ms.",
+            "reads": "A CO átalakított része, 30 fokkal a beindulás fölött.",
+            "why": "Ellenőrzi, milyen meredeken emelkedik a bevont fal görbéje.",
+            "step": "220 °C-on a másodperc harmincadrésze alatt eltűnik a CO fele. 107 kJ/mol mellett Arrhenius törvénye szerint 250 °C-on 4,47-szer olyan gyors; ebből adódik a 33 ms alatt eltűnt rész."
+          },
+          "glassman": {
+            "title": "Csak hő, 850 °C: 98 %",
+            "setting": "Puszta kerámia, 850 °C, λ = 1, 33 ms.",
+            "reads": "A CO azon része, amely bevonat nélkül 33 ms alatt elég.",
+            "why": "Más mértékegységekkel ellenőrzi a sebességet a puszta gázban.",
+            "step": "A mért képletbe az oktán égéséből származó 14 % vízgőz és 0,39 % szabad oxigén kerül, egy atmoszférán és 1123 K-en. A sebességből adódik az elégett rész."
+          },
+          "missing": {
+            "title": "2 %-kal kevesebb levegő: 50 %",
+            "setting": "Bevont, 400 °C, λ = 0,98, 33 ms.",
+            "reads": "A CO átalakított része, ha kevés az oxigén.",
+            "why": "Az oxigénatomok megszámlálását ellenőrzi.",
+            "step": "Az oktán 64,16 részecske kipufogógázhoz 25 oxigénatomot igényel. Ha ennek 2 %-a hiányzik, az a részecskék 0,78 %-a, annyi, ahány λ = 1-nél párt cserél. Így a CO felének nem jut oxigén."
+          }
+        }
+      },
+      "symbols": {
+        "catalyst_X": "az átalakított rész",
+        "catalyst_kG": "sebesség a puszta gázban",
+        "catalyst_t": "idő a csatornában",
+        "catalyst_A": "az összes csatorna falfelülete",
+        "catalyst_aNO": "az NO azon része, amelynek jut CO",
+        "catalyst_lambda": "légviszony",
+        "catalyst_h": "az a légfelesleg, amelynél az NO fele megmarad",
+        "catalyst_k": "sebesség a bevonaton 250 °C-on",
+        "catalyst_k0": "sebesség a bevonaton 220 °C-on",
+        "catalyst_water": "vízgőz térfogatonként",
+        "catalyst_oxygen": "szabad oxigén térfogatonként",
+        "catalyst_r": "oxigénatomok a kipufogógáz egy részecskéjére, amelyek λ = 1-nél párt cserélnek"
+      }
+    }
+  }
+}

@@ -1,0 +1,200 @@
+{
+  "experiments": {
+    "acoustic": {
+      "at": {
+        "arrays": "Zwei Felder aus kleinen Lautsprechern stehen einander gegenüber, eines oben, eines unten. Beide senden denselben Ton von 40 kHz, viel zu hoch, um ihn zu hören.",
+        "beads": "Mit einer Pinzette setzt man kleine Kügelchen aus Styropor in den Raum dazwischen. Sie bleiben in der Luft stehen, eines über dem anderen, in gleichen Abständen von 4.3 mm, einer halben Wellenlänge.",
+        "quieter": "Dreht man den Schall leiser, sinken sie ein wenig, und schliesslich fallen sie. Ein Wassertropfen braucht viel mehr Schall als ein Styroporkügelchen; wie gross ein kleines Kügelchen ist, spielt dagegen keine Rolle."
+      },
+      "view_scene": "Die Säule zwischen den beiden Lautsprecherfeldern mit der stehenden Welle und den Kügelchen, daneben die Energie eines Kügelchens",
+      "view_trick": "Der Stoss des Schalls um einen Knoten und das Gewicht der Kügelchen",
+      "play": {
+        "title": "Lauter, leiser, schwerer",
+        "hint": "Stellen Sie den Pegel, den Ton, das Kügelchen und die Luft ein. «Gerade genug» stellt den leisesten Pegel ein, der das Kügelchen noch trägt.",
+        "enough": "Gerade genug",
+        "material": "Kügelchen aus",
+        "materials": {
+          "eps": "Styropor (21.5 kg/m³)",
+          "water": "Wasser (1000 kg/m³)",
+          "sugar": "Zucker (1500 kg/m³)",
+          "silica": "Quarzglas (2200 kg/m³)",
+          "iridium": "Iridium (22 560 kg/m³)"
+        },
+        "level": "Pegel",
+        "level_hint": "Wie laut es an den lauten Stellen der Welle ist. 150 dB wie zu Beginn sind so laut wie ein Düsentriebwerk in 1 m Abstand, nur zu hoch, um es zu hören.",
+        "frequency": "Ton",
+        "frequency_hint": "Die Frequenz beider Lautsprecherfelder. TinyLev arbeitet mit 40 kHz, der Frequenz der meisten kleinen Ultraschallwandler. Je höher der Ton, desto enger liegen die Knoten.",
+        "diameter": "Durchmesser des Kügelchens",
+        "diameter_hint": "Gor'kovs Rechnung gilt bis zu einem Halbmesser von einem Zehntel der Wellenlänge, bei 40 kHz bis 1.7 mm Durchmesser. Grösser als eine halbe Wellenlänge passt ein Kügelchen zwischen keine zwei lauten Stellen.",
+        "temp": "Lufttemperatur",
+        "temp_hint": "In warmer Luft läuft der Schall schneller, und die Wellenlänge wächst: bei 40 kHz von 8.28 mm bei 0 °C auf 8.87 mm bei 40 °C.",
+        "caption": "Massstäblich von der Seite: oben und unten die Lautsprecherfelder, 40 mm auseinander; dazwischen, wie stark der Druck schwankt (Band) und wie er gerade schwankt (Linie, stark verlangsamt); gestrichelt die Knoten. Rechts die Energie eines Kügelchens auf derselben Höhe: In ihren Mulden bleibt es.",
+        "energy": "Energie des Kügelchens",
+        "energy_axis": "höher →",
+        "spacing_short": "λ/2 =",
+        "amplitude": "Druck an den lauten Stellen",
+        "threshold": "Nötig zum Schweben",
+        "threshold_note": "{{pa}} Pa",
+        "carry": "Tragkraft durch Gewicht",
+        "wavelength": "Wellenlänge",
+        "sag": "Unter dem Knoten",
+        "trap": "Schwingt mit",
+        "weight": "Gewicht ohne Auftrieb",
+        "share": "Halbmesser durch Wellenlänge",
+        "share_note": "Gor'kov gilt bis 0.1",
+        "falls_note": "fällt",
+        "status": {
+          "floats": "{{n}} Kügelchen schweben, je {{sag}} µm unter einem Knoten und {{spacing}} mm übereinander. Der Schall könnte das {{carry}}-Fache ihres Gewichts tragen.",
+          "falls": "Zu leise: Der Schall trägt höchstens {{share}} % des Gewichts, die Kügelchen fallen. Ab {{db}} dB schweben sie.",
+          "too_big": "Zu gross: Ein Kügelchen von {{d}} mm ist breiter als eine halbe Wellenlänge, {{half}} mm, und passt zwischen keine zwei lauten Stellen. Es fällt.",
+          "rough": "Sein Halbmesser ist mehr als ein Zehntel der Wellenlänge: Hier gilt Gor'kovs Rechnung nur noch grob."
+        }
+      },
+      "trick": {
+        "caption": "Der Stoss des Schalls auf das Styroporkügelchen von 1 mm bei 150 dB um einen Knoten (gestrichelt): darunter nach oben, darüber nach unten, am stärksten eine Achtelwellenlänge daneben. Wo er dem Gewicht gleich ist, hängt das Kügelchen (Punkt); das Gewicht eines Wassertropfens erreicht er nirgends.",
+        "axis_push": "Stoss nach oben",
+        "node": "Knoten",
+        "eighth": "λ/8",
+        "below": "← darunter",
+        "above": "darüber →",
+        "foam_line": "Styropor",
+        "water_line": "Wasser"
+      },
+      "model": {
+        "intro": "Zwei Felder kleiner Lautsprecher senden denselben Ton gegeneinander. Ihre Wellen laufen durcheinander hindurch und addieren sich zu einer stehenden Welle: An manchen Stellen schwankt der Druck stark, an anderen gar nicht. Ein kleines Kügelchen spürt das als Stoss zur nächsten stillen Stelle hin.",
+        "wave": "Die stehende Welle zwischen den Feldern: Der Druck schwankt mit der Frequenz des Tons, am stärksten in der Mitte und gar nicht an den Knoten, eine Viertelwellenlänge davon und dann alle halbe Wellenlänge. Die Schallgeschwindigkeit hängt nur von der Temperatur der Luft ab.",
+        "wave_numbers": "Bei 20 °C läuft der Schall mit 343.2 m/s; bei 40 kHz ist eine Wellenlänge 8.58 mm lang, und die Knoten liegen 4.29 mm auseinander. Bei 25 °C sind es 8.65 mm, wie TinyLev angibt.",
+        "level": "Der Pegel in Dezibel misst den Effektivwert des Drucks an den lauten Stellen, seine Amplitude durch √2, gegen 20 µPa, die Hörschwelle.",
+        "level_numbers": "150 dB sind 894 Pa Amplitude und 632 Pa Effektivwert: so laut wie ein Düsentriebwerk in 1 m Abstand, das Wikipedia mit 630 Pa und 150 dB angibt – nur hört man 40 kHz nicht.",
+        "potential_intro": "Wo der Druck stark schwankt, ist die Energie eines Kügelchens hoch; wo die Luft stark hin und her strömt, ist sie tief. Gor'kov (1962) fasste beides in einen Ausdruck, der nur vom Druck und von der Strömung am Ort des Kügelchens abhängt, solange es viel kleiner ist als die Wellenlänge.",
+        "potential": "Gor'kovs Energie eines kleinen Kügelchens vom Halbmesser a: Die Schwankung des Drucks hebt sie, die Strömung der Luft senkt sie. f₁ sagt, wie viel steifer das Kügelchen ist als die Luft (für ein festes Kügelchen 1), f₂, wie viel dichter.",
+        "force": "Der Stoss ist das Gefälle dieser Energie. In der stehenden Welle weist er von beiden Seiten zum nächsten Knoten, schwankt mit sin(2kz) doppelt so oft wie der Druck und ist eine Achtelwellenlänge vom Knoten am stärksten.",
+        "force_numbers": "Für das Styroporkügelchen von 1 mm bei 150 dB ist Φ = 0.79, knapp 5 % weniger als die 5/6 eines dichten Kügelchens, weil es nur 18-mal so dicht ist wie die Luft. Der Schall stösst es mit höchstens 1.29 µN; es wiegt 11.3 µg, sein Gewicht ohne den Auftrieb der Luft ist 0.104 µN.",
+        "sag": "Das Gewicht zieht das Kügelchen unter seinen Knoten, bis der Stoss gleich gross ist. Tiefer als eine Achtelwellenlänge geht das nicht: Dort ist der Stoss am grössten, und ist er dort zu schwach, fällt das Kügelchen.",
+        "sag_numbers": "Das Styroporkügelchen hängt bei 150 dB 55 µm unter seinem Knoten; der Schall könnte das 12.3-Fache seines Gewichts tragen. Bei 40 kHz liegt die Grenze 1.07 mm unter dem Knoten.",
+        "threshold": "Der leiseste Schall, der ein Kügelchen trägt: Stoss und Gewicht wachsen beide mit seinem Volumen, darum kommt sein Durchmesser nicht vor.",
+        "threshold_numbers": "Bei 40 kHz braucht Styropor 255 Pa (139.1 dB), ein Wassertropfen 1743 Pa (155.8 dB), Quarzglas 2586 Pa (159.2 dB) und Iridium 8281 Pa (169.3 dB). Je höher der Ton, desto weniger braucht es: Styropor bei 100 kHz 135.1 dB, bei 20 kHz 142.1 dB.",
+        "tremble": "Aus seiner Lage gestossen, schwingt das Kügelchen um sie wie eine Masse an einer Feder. Die Feder ist die Steigung des Stosses an dieser Stelle; je tiefer das Kügelchen hängt, desto weicher ist sie.",
+        "tremble_numbers": "Das Styroporkügelchen schwingt bei 150 dB 65-mal in der Sekunde, ein Wassertropfen bei 160 dB 30-mal, 266 µm unter seinem Knoten."
+      },
+      "computed": {
+        "system": "Kein Zeitschritt: Das Kügelchen hängt, wo Stoss und Gewicht gleich sind, F_max · sin(2kδ) = W, eine einzige Gleichung, mit dem Arkussinus gelöst. Gestossen schwingt es um diese Lage, eine Bewegung zweiter Ordnung.",
+        "motion": "Die Bewegung des Kügelchens auf und ab: Stoss des Schalls weniger Gewicht. Nahe der Gleichgewichtslage ist das eine Masse an einer Feder der Steifigkeit K, die mit Ω schwingt.",
+        "solved": "Die Seite rechnet alles geschlossen: die Wellenlänge, den grössten Stoss, die Lage unter dem Knoten, den leisesten Pegel und die Schwingung, ohne die Bewegung Schritt für Schritt zu verfolgen. Die Welle zeigt sie stark verlangsamt: 40 000 Schwingungen in der Sekunde zeigt kein Bildschirm.",
+        "left_out": "Weggelassen: dass die Welle eines echten Geräts gebündelt und in der Mitte am stärksten ist, und die Kräfte quer zur Achse, die die Kügelchen in der Reihe halten; Kügelchen mit einem Halbmesser über einem Zehntel der Wellenlänge, für die Gor'kovs Rechnung nur noch grob gilt; dass ein Kügelchen ein wenig nachgibt; die Zähigkeit der Luft und die Dämpfung der Schwingung; die Strömung, die starker Schall antreibt; die Verzerrung der Welle bei hohem Pegel; wie die Kügelchen die Welle und einander stören."
+      },
+      "sweet": {
+        "trick": "Der Schall stösst ein Kügelchen immer zur nächsten stillen Stelle hin, von unten nach oben und von oben nach unten. Solche Stellen gibt es nur alle halbe Wellenlänge, darum schweben die Kügelchen in diesem Abstand – jedes ein Stück darunter, wo der Stoss sein Gewicht trägt.",
+        "numbers": "Bei 150 dB und 40 kHz trägt der Schall ein Styroporkügelchen 12.3-fach, einen Wassertropfen gleicher Grösse nur zu 26 %: Er fällt. Damit er schwebt, braucht es 155.8 dB, fast siebenmal so viel Druck wie für Styropor."
+      },
+      "symbols": {
+        "p1": "Druckschwankung der stehenden Welle",
+        "p0": "Amplitude des Drucks an den lauten Stellen",
+        "z": "Höhe über der Mitte zwischen den Feldern",
+        "k": "Wellenzahl",
+        "omega": "Kreisfrequenz des Tons, 2π·f",
+        "lambda": "Wellenlänge",
+        "f": "Frequenz des Tons",
+        "c": "Schallgeschwindigkeit der Luft",
+        "gamma": "Verhältnis der Wärmekapazitäten der Luft, 1.4",
+        "R": "Gaskonstante",
+        "M": "Molmasse der Luft",
+        "T": "Temperatur der Luft",
+        "L": "Pegel",
+        "U": "Gor'kovs Energie des Kügelchens",
+        "a": "Halbmesser des Kügelchens",
+        "means": "Mittel des Druckquadrats und des Strömungsquadrats über eine Schwingung",
+        "rho0": "Dichte der Luft",
+        "kappa": "Kompressibilität des Kügelchens und der Luft",
+        "rhotilde": "Dichte des Kügelchens durch die der Luft",
+        "f12": "Anteile für Druck und Strömung",
+        "F": "Stoss des Schalls auf das Kügelchen, nach oben gezählt",
+        "Phi": "Kontrastfaktor",
+        "Eac": "Energiedichte der Welle",
+        "W": "Gewicht des Kügelchens ohne den Auftrieb der Luft",
+        "rhop": "Dichte des Kügelchens",
+        "V": "Volumen des Kügelchens",
+        "g": "Fallbeschleunigung",
+        "delta": "Abstand des Kügelchens unter seinem Knoten",
+        "Fmax": "grösster Stoss, eine Achtelwellenlänge vom Knoten",
+        "pmin": "kleinste Amplitude, die das Kügelchen trägt",
+        "Omega": "Kreisfrequenz, mit der das Kügelchen schwingt",
+        "K": "Steifigkeit der Feder, die der Schall bildet",
+        "m": "Masse des Kügelchens",
+        "zn": "Höhe des Knotens",
+        "epsilon": "Auslenkung aus der Gleichgewichtslage"
+      }
+    },
+    "checks": {
+      "cases": {
+        "acoustic": {
+          "spacing": {
+            "title": "TinyLev bei 25 °C: Kügelchen 4.33 mm auseinander",
+            "setting": "Der Ton von 40 kHz in Luft von 25 °C; das Styroporkügelchen von 1 mm bei 150 dB.",
+            "reads": "Die Schallgeschwindigkeit trockener Luft als ideales Gas mit γ = 1.4; die Knoten der stehenden Welle eine Viertelwellenlänge von der lauten Stelle und dann alle halbe Wellenlänge, die Kügelchen je gleich weit darunter.",
+            "why": "Prüft den Abstand der Kügelchen, die Frage der Seite. Von Hand: √(1.4 · 287.055 · 298.15 K) = 346.15 m/s, durch 2 · 40 kHz gibt 4.327 mm; TinyLevs 8.65 mm halbiert sind 4.33 mm."
+          },
+          "review": {
+            "title": "Ein Wassertropfen bei 20 kHz: 2466 Pa",
+            "setting": "Ein Wassertropfen (1000 kg/m³) von 1 mm, der Ton 20 kHz, die Luft bei 20 °C.",
+            "reads": "Der kleinste Druck, bei dem der Stoss des Schalls das Gewicht einer kleinen, dichten Kugel trägt; ihr Halbmesser kürzt sich heraus.",
+            "why": "Prüft den leisesten Schall, der einen Wassertropfen trägt. Von Hand mit der Luft der Seite: 2465.7 Pa. Die Übersichtsarbeit rechnet mit 343 m/s und 1.2 kg/m³ und erhält 2458 Pa, ihre «≈2460 Pa». Die Seite zählt dazu den Auftrieb und f₂ = 0.998; zusammen machen sie 6 Hunderttausendstel aus."
+          },
+          "push": {
+            "title": "Der grösste Stoss auf das Styroporkügelchen: 1.285 µN",
+            "setting": "Das Styroporkügelchen von 1 mm bei 150 dB und 40 kHz, die Luft bei 20 °C.",
+            "reads": "Gor'kovs Potential eines kleinen Kügelchens, hier in der ebenen stehenden Welle; der Stoss ist sein negatives Gefälle.",
+            "why": "Prüft den Stoss, der die Kügelchen hält, und den Kontrastfaktor eines leichten Kügelchens. Von Hand: Bruus' Potential mit f₁ = 1 und f₂ = 0.918, eine Achtelwellenlänge unter dem Knoten numerisch abgeleitet, gibt 1.285 µN."
+          },
+          "sag": {
+            "title": "Ein Wassertropfen bei 170 dB: 25.9 µm unter dem Knoten",
+            "setting": "Ein Wassertropfen von 1 mm bei 170 dB und 40 kHz, die Luft bei 20 °C.",
+            "reads": "Nahe beim Knoten wirkt der Schall wie eine Feder der Steifigkeit K; das Gewicht dehnt sie um mg/K.",
+            "why": "Prüft, wie tief ein Kügelchen unter seinem Knoten hängt. Von Hand: 4 · 1.204 · 1000 · 343.23² · 9.807 / (5 · 732.2² · 8944²) = 25.9 µm. Die Seite rechnet mit dem Arkussinus statt der Feder und mit Auftrieb und Kontrast; sie weicht um 1.2 Zehntausendstel ab."
+          },
+          "tremble": {
+            "title": "Quarzglas bei 170 dB schwingt mit 66 Hz",
+            "setting": "Ein Kügelchen aus Quarzglas (2200 kg/m³) von 1 mm bei 170 dB und 40 kHz, die Luft bei 20 °C.",
+            "reads": "Ohne Dämpfung schwingt eine gestossene Kugel um den Knoten wie ein harmonischer Oszillator, und ihre Frequenz wächst mit der Druckamplitude.",
+            "why": "Prüft die Schwingung des Kügelchens. Von Hand: √(5 · 732.2² · 8944² / (4 · 1.204 · 2200 · 343.23²)) / 2π = 66.0 Hz. Das Kügelchen der Seite hängt 57 µm unter dem Knoten, wo die Feder weicher ist; es schwingt mit 65.8 Hz, 0.2 % weniger."
+          },
+          "edge": {
+            "title": "Gerade noch getragen: eine Achtelwellenlänge unter dem Knoten",
+            "setting": "Das Styroporkügelchen von 1 mm bei 40 kHz, der Pegel ein Millionstel Dezibel über dem leisesten, der es trägt, 139.09 dB.",
+            "reads": "Der Stoss wächst unter dem Knoten wie sin(2kδ) und ist bei 2kδ = π/2 am grössten; ist er dort gerade gleich dem Gewicht, hängt das Kügelchen dort.",
+            "why": "Prüft die Grenze, an der die Kügelchen fallen. Von Hand: 343.23 m/s / (8 · 40 kHz) = 1.073 mm; ein Millionstel Dezibel darüber hängt das Kügelchen 0.04 % höher.",
+            "step": "Keine Quelle nennt die Achtelwellenlänge. Bruus' Stoss 4πΦka³E_ac·sin(2kz) ist am grössten, wo sin(2kδ) = 1 ist, also bei δ = π/(4k) = λ/8; leiser trägt er das Gewicht nirgends."
+          }
+        }
+      },
+      "symbols": {
+        "acoustic_lambda": "Wellenlänge",
+        "acoustic_c": "Schallgeschwindigkeit der Luft",
+        "acoustic_f": "Frequenz des Tons",
+        "acoustic_gamma": "Verhältnis der Wärmekapazitäten",
+        "acoustic_Rstar": "spezifische Gaskonstante der Luft, R/M",
+        "acoustic_T": "Temperatur der Luft",
+        "acoustic_zn": "Höhe des n-ten Knotens",
+        "acoustic_pmin": "kleinste Druckamplitude, die die Kugel trägt",
+        "acoustic_rho0": "Dichte der Luft",
+        "acoustic_rhop": "Dichte der Kugel",
+        "acoustic_g": "Fallbeschleunigung",
+        "acoustic_k": "Wellenzahl",
+        "acoustic_U": "Potential der Schallstrahlungskraft",
+        "acoustic_a": "Halbmesser der Kugel",
+        "acoustic_f12": "Monopol- und Dipolkoeffizient",
+        "acoustic_kappa0": "Kompressibilität der Luft, 1/(ρ₀c₀²)",
+        "acoustic_means": "Zeitmittel des Druck- und des Geschwindigkeitsquadrats der einfallenden Welle",
+        "acoustic_F": "Schallstrahlungskraft",
+        "acoustic_Phi": "Kontrastfaktor",
+        "acoustic_Eac": "Energiedichte der Welle",
+        "acoustic_dz": "Abstand der Kugel unter dem Knoten",
+        "acoustic_mK": "Masse der Kugel und Steifigkeit der Schallfeder",
+        "acoustic_Omega": "Kreisfrequenz der Schwingung",
+        "acoustic_pa": "Druckamplitude",
+        "acoustic_delta": "Abstand unter dem Knoten",
+        "acoustic_WF": "Gewicht durch grössten Stoss"
+      }
+    }
+  }
+}

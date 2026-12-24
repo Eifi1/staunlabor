@@ -9,7 +9,7 @@ Lempel (1977) and Huffman (1952) themselves were not read for this exhibit
 (``checks/entropy.py`` has Huffman's paper, read there).
 
 There is no time loop: the page plays the browser port (``simulate/zip.ts``),
-held to this engine by ``engine-cases.json``. The expected values are the
+held to this engine by ``simulate/cases``. The expected values are the
 source's printed ones or sums over its tables, never the engine's code. That
 the bits are Deflate's is held apart, by ``zlib``, in the unit tests.
 """

@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "bungee": {
+      "at": {
+        "bridge": "Eine Brücke über einem Fluss. Ein Seil aus Gummisträngen ist am Geländer festgebunden und an den Füssen eines Springers; bis er so tief gefallen ist, wie es lang ist, hängt es in einer Schlaufe neben ihm.",
+        "jump": "Er lässt sich fallen. Erst fällt er frei, dann wird das Seil straff, dehnt sich, bremst ihn und wirft ihn wieder hoch, jedes Mal weniger, bis er still hängt.",
+        "question": "Wählen Sie den Springer, die Länge des Seils, seine Stränge und die Höhe der Brücke, und lassen Sie ihn springen: Wie tief geht es, reicht die Brücke, wie hart zieht das Seil? Und fällt er am Anfang wirklich nur so schnell wie ein Stein?"
+      },
+      "view_scene": "Die Brücke von der Seite mit Seil und Springer, daneben Tempo und Zug des Seils über die Zeit",
+      "view_fall": "Die Beschleunigung des Springers, solange das Seil schlaff ist, über die Tiefe",
+      "view_trick": "Der Zug im tiefsten Punkt über die Länge, auf die das Seil gedehnt ist",
+      "scene": {
+        "rope": "Seillänge",
+        "lowest": "tiefster Punkt",
+        "stone": "Stein",
+        "depth": "Tiefe unter der Brücke (m)"
+      },
+      "chart": {
+        "axis_t": "Zeit (s)",
+        "speed": "Tempo (m/s), abwärts",
+        "pull": "Zug (Gewichte)"
+      },
+      "fall": {
+        "axis_y": "Tiefe, Anteil der Seillänge",
+        "axis_a": "Beschleunigung (g)",
+        "end": "{{g}} g am Seilende",
+        "heavy": "Seil so schwer wie der Springer",
+        "caption": "Die Beschleunigung des Springers in g, solange das Seil schlaff ist, über seine Tiefe bis zur Länge des Seils (Heck und Kollegen, Gleichungen 7 und 10): ausgezogen dieser Sprung, gestrichelt dieselben Stränge so lang, dass das Seil so schwer ist wie der Springer. Ohne die Masse des Seils wäre es überall 1 g, der freie Fall eines Steins."
+      },
+      "trick": {
+        "axis_s": "Seil im tiefsten Punkt, Anteil seiner Länge",
+        "axis_n": "Zug in Körpergewichten",
+        "mit": "MIT, 200 lb: {{n}}",
+        "riffi": "Rekordseil: {{n}}",
+        "now": "dieser Sprung: {{n}}",
+        "caption": "Der Zug des Seils im tiefsten Punkt in Körpergewichten über die Länge, auf die es gedehnt ist: 2·(L + x)/x für ein Seil ohne eigene Masse. Dieser Sprung liegt mit der Masse seines Seils ein wenig darüber. Dazu das Beispiel des MIT, 200 lb an vier Strängen, und das Rekordseil aus Wikipedia, 249.9 m auf 610 m gedehnt."
+      },
+      "play": {
+        "title": "Springen",
+        "hint": "Starten Sie den Sprung, wenn Sie wollen in Zeitlupe. Jede Änderung stellt den Springer zurück auf die Brücke.",
+        "jumper": "Springer",
+        "jumper_hint": "Seine Masse. Ein schwererer Springer fällt tiefer, aber weniger als im Verhältnis, und spürt einen sanfteren Ruck: 100 kg kommen bis 43.2 m und spüren das 3.79-fache Gewicht. Die Marke: 75 kg.",
+        "rope": "Länge des Seils",
+        "rope_hint": "Ungedehnt. Dieselben Stränge, länger geschnitten, fallen tiefer, ziehen aber fast gleich hart: 10 m mit dem 4.15-fachen Gewicht, 40 m mit dem 4.27-fachen. Die Marke: 20 m.",
+        "cords": "Gummistränge",
+        "cords_hint": "Stränge nach US-Militärnorm, jeder mit 800 N mal seiner Länge und 0.208 kg pro Meter: mehr Stränge, steifer und schwerer. Ein einzelner Strang hält 75 kg mit dem 2.79-fachen Gewicht, aber erst bei 71.3 m. Die Marke: 4.",
+        "height": "Höhe der Brücke",
+        "height_hint": "Über dem Wasser; das Seil muss deutlich kürzer sein. Die Marke: 50 m wie im Beispiel des MIT.",
+        "mass": "Masse des Seils",
+        "mass_on": "mitgerechnet",
+        "mass_off": "weggelassen",
+        "caption": "Links die Brücke von der Seite mit der Tiefe in Metern, das Wasser darunter, das Seil in einer Schlaufe, solange es schlaff ist, gestreckt, sobald es zieht, gestrichelt seine Länge und der tiefste Punkt; solange das Seil schlaff ist, fällt ein Stein mit. Rechts das Tempo (abwärts positiv) und der Zug des Seils in Körpergewichten über die ersten 30 s.",
+        "lowest_tile": "Tiefster Punkt",
+        "clear_tile": "Darunter bis zum Wasser",
+        "pull_tile": "Grösster Zug",
+        "weights_tile": "In Körpergewichten",
+        "end_tile": "Am Seilende",
+        "earlier_tile": "Früher als ein Stein",
+        "mass_tile": "Masse des Seils",
+        "rebound_tile": "Erster Rückprall bis",
+        "hang_tile": "Hängt zuletzt bei",
+        "status": {
+          "water": "Zu lang: Der Springer käme bis {{lowest}} m hinunter und tauchte {{depth}} m tief ins Wasser. Kürzen Sie das Seil, oder nehmen Sie mehr Stränge.",
+          "ready": "Bereit: {{kg}} kg an {{cords}} Strängen von {{rope}} m ({{mass}} kg Seil), {{height}} m über dem Wasser.",
+          "falling": "Das Seil hängt noch schlaff, und der Springer fällt mit {{g}} g: schneller als ein Stein, denn das fallende Seil zieht ihn mit.",
+          "free": "Das Seil hängt noch schlaff. Ohne seine Masse fällt der Springer frei wie ein Stein, mit 1 g.",
+          "stretching": "Das Seil ist straff und dehnt sich: Es zieht mit dem {{n}}-fachen Gewicht.",
+          "bouncing": "Es wirft ihn zurück. Der tiefste Punkt war {{lowest}} m, der Zug dort das {{pull}}-fache Gewicht; jeder Rückprall ist niedriger.",
+          "hanging": "Er hängt still bei {{hang}} m."
+        }
+      },
+      "model": {
+        "intro": "Das Modell folgt dem Springer in drei Abschnitten: Er fällt, solange das Seil schlaff ist; das gestreckte Seil dehnt sich wie eine Feder, die nur zieht; und es wirft ihn zurück, wobei der Gummi jedes Mal etwas Energie verliert.",
+        "cords": "Das Seil ist aus n Strängen von Gummiseil nach US-Militärnorm (MIL-C-5651D) gedreht. Ein Strang hat eine Federkonstante mal Länge kL von 800 bis 1500 N (das Beispiel des MIT nimmt 800 N) und wiegt 14 lb auf 100 ft. So zieht das Seil wie eine Feder k und wiegt m: Ein längeres aus denselben Strängen ist weicher und schwerer.",
+        "cords_numbers": "Vier Stränge von 20 m: k = 160 N/m, 3.2 kN dehnen das Seil auf die doppelte Länge, und es wiegt 16.7 kg, μ = 0.222 für einen Springer von 75 kg.",
+        "fall": "Solange das Seil schlaff ist, hängt es in einer Schlaufe: Die eine Seite hängt still von der Brücke bis zur Biegung, die andere fällt mit dem Springer, und ihre Glieder kommen in der Biegung zur Ruhe, die mit halbem Tempo sinkt. Heck, Uylings und Kędzierska (2010) rechnen so: Der Springer wird schneller als mit g, umso mehr, je schwerer das Seil ist und je tiefer er schon gefallen ist.",
+        "speed": "Gelöst gibt das sein Tempo in jeder Tiefe. Am Seilende hat er auch die Energie, die das Seil beim Fallen verloren hat, m·g·L/4, und fällt mit a(L).",
+        "speed_numbers": "Für den Sprung dieser Seite 1.117 g am Seilende: Er kommt dort nach 2.002 s an, 17.5 ms vor einem Stein, mit 20.3 m/s statt 19.8. Ist das Seil so schwer wie der Springer, sind es 1.625 g; der Holzklotz der Schüler an einer 5.44-mal so schweren Kette fiel am Ende mit 7.42 g.",
+        "energy": "Ist das Seil straff, dehnt es sich um x, bis der Springer stillsteht. Ohne Luft und ohne Verluste auf dem Weg nach unten steckt dann die ganze Fallhöhe in der Dehnung des Seils: die des Springers, L + x, und die des Seils selbst.",
+        "energy_numbers": "Für den Sprung dieser Seite x = 19.3 m: Der tiefste Punkt liegt 39.3 m unter der Brücke, das Seil ist auf 196 % seiner Länge gedehnt, und 10.7 m bleiben bis zum Wasser. Ohne die Masse des Seils wären es 38.9 m. Ein Springer von 100 kg kommt bis 43.2 m: ein Drittel schwerer, aber nur 1.21-mal so viel Dehnung.",
+        "pull": "Dort zieht das Seil mit k·x. Durch M·g geteilt bleibt nur, wie weit es gedehnt ist: Wie hart der Ruck ist, zeigt die Dehnung allein.",
+        "pull_numbers": "Hier 3.08 kN, das 4.19-fache Gewicht des Springers. Gemessen wurde weniger: an der Hüfte von zehn Springern im Mittel 2.7 g, höchstens 3.0 g (Fehren, Stallkamp und Nicol, 1998), auf unbekannten Seilen; das Modell kennt auf dem Weg nach unten keine Verluste.",
+        "hang": "Am Ende hängt der Springer dort, wo das Seil sein Gewicht trägt, und kleine Schwünge dort dauern T_p.",
+        "hang_numbers": "Hier 24.6 m unter der Brücke, ein kleiner Schwung 4.30 s. Der erste Rückprall wirft ihn bis 7.4 m unter die Brücke hinauf, weit über das Seilende."
+      },
+      "symbols": {
+        "k": "Federkonstante des Seils",
+        "n": "Zahl der Stränge",
+        "kL": "Federkonstante mal Länge eines Strangs",
+        "L": "ungedehnte Länge des Seils",
+        "m": "Masse des Seils",
+        "lambda": "Masse eines Strangs pro Meter",
+        "a": "Beschleunigung des Springers, abwärts",
+        "g": "Erdbeschleunigung",
+        "mu": "Masse des Seils durch Masse des Springers",
+        "v": "Tempo des Springers, abwärts",
+        "y": "Tiefe unter der Brücke",
+        "M": "Masse des Springers",
+        "aL": "Beschleunigung am Seilende",
+        "x": "Dehnung des Seils im tiefsten Punkt",
+        "T": "Zug des Seils",
+        "xh": "Dehnung, wenn der Springer still hängt",
+        "Tp": "Dauer eines kleinen Schwungs",
+        "ydot": "Tempo und Beschleunigung, abwärts",
+        "tL": "Augenblick, in dem das Seil zum ersten Mal straff ist",
+        "c": "Dämpfung des Seils beim Zusammenziehen",
+        "zeta": "Dämpfungsgrad, angenommen 0.1"
+      },
+      "computed": {
+        "system": "Das ganze Modell ist eine Gleichung zweiter Ordnung für die Tiefe y: bis das Seil zum ersten Mal straff ist, die Gleichung von Heck und Kollegen; danach zieht das Seil, solange es länger ist als L, und sonst fällt der Springer frei.",
+        "equation": "Gummi gibt weniger zurück, als er aufgenommen hat: Beim Zusammenziehen zieht das Seil um c·|v| schwächer, mit ζ = 0.1 (angenommen), beim Dehnen voll. So ist der erste Fall verlustfrei, und jeder Rückprall ist niedriger.",
+        "solved": "Gelöst wird sie mit dem Runge-Kutta-Verfahren in Schritten von 1 ms. Den Augenblick, in dem das Seil zum ersten Mal straff wird, und jeden Umkehrpunkt findet die Rechnung innerhalb ihres Schritts durch Halbieren; dort springt die Beschleunigung. Dieselben Schritte rechnet der Browser.",
+        "left_out": "Weggelassen: der Luftwiderstand, der bei 20 m/s schon merklich bremst; die Masse des Seils, sobald es gestreckt ist, und seine Schlaufe nach dem ersten Fall; die wahre Kennlinie des Gummis, die nicht gerade ist und von Tempo und Temperatur abhängt; der Absprung, die Grösse des Springers, sein Pendeln und das Geschirr."
+      },
+      "sweet": {
+        "trick": "Wie hart das Seil unten zieht, verrät allein, wie weit es gedehnt ist. Die Fallhöhe L + x steckt in der Dehnung, ½·k·x², und daraus wird der Zug k·x = 2·M·g·(L + x)/x. Auf die doppelte Länge gedehnt zieht ein Seil mit dem 4-fachen Gewicht, auf die dreifache mit dem 3-fachen. Dieselben Stränge, länger geschnitten, dehnen sich im gleichen Verhältnis: Sie fallen tiefer, rucken aber nicht härter. Härter wird es nur mit mehr Strängen oder einem leichteren Springer.",
+        "numbers": "Das Beispiel des MIT, 200 lb an vier Strängen von 20 m: 41.48 m tief, 207 % der Länge, 3436 N, das 3.86-fache Gewicht. Das Rekordseil aus Wikipedia, 249.9 m auf 610 m gedehnt, auf 244 %: das 3.39-fache, wenn man seine Masse weglässt."
+      }
+    },
+    "checks": {
+      "cases": {
+        "bungee": {
+          "mit": {
+            "title": "200 lb an vier Strängen: 41.48 m",
+            "setting": "Ein Springer von 200 lb (90.7 kg) an vier Strängen von 20 m, kL zusammen 3200 N, die Masse des Seils weggelassen; die Brücke 50 m hoch.",
+            "reads": "Das Beispiel des MIT: Gummiseile nach US-Militärnorm haben kL von etwa 800 bis 1500 N, Springer drehen drei bis fünf davon zusammen, und man soll erwarten, dass sich das Seil auf etwa 210 % seiner Länge dehnt; ohne Luftwiderstand, Verluste und die Masse des Seils. Die TU Delft: Gespannt kommt zur Lageenergie ½·k·(r − l)² dazu; schlaff trägt das Seil nichts.",
+            "why": "Prüft den tiefsten Punkt, den der Lauf der Seite findet, Runge-Kutta in Schritten von 1 ms, gegen die Energie von Hand: x = 21.48 m, 41.48 m unter der Brücke, 207 % der Länge, 8.5 m über dem Wasser."
+          },
+          "same": {
+            "title": "150 lb an drei Strängen: ebenso tief",
+            "setting": "Ein Springer von 150 lb (68.0 kg) an drei Strängen von 20 m, sonst wie im Beispiel des MIT.",
+            "reads": "Das Beispiel des MIT fragt, ob man an der Form der Lösung sieht, dass 150 lb an drei Strängen und 250 lb an fünf ebenso tief kommen wie 200 lb an vier.",
+            "why": "Prüft den Lauf der Seite für 150 lb an drei Strängen gegen den tiefsten Punkt von 200 lb an vier, von Hand: Auf jeden Strang kommen 50 lb, kL/(m·g) ist dasselbe und damit auch die Dehnung, 41.48 m."
+          },
+          "pull": {
+            "title": "Der grösste Zug: 3436 N",
+            "setting": "Wie im Beispiel des MIT: 200 lb an vier Strängen von 20 m, die Masse des Seils weggelassen.",
+            "reads": "Das Beispiel des MIT, Teil B: Wie gross ist die grösste Kraft auf die Person von 200 lb an vier Strängen? Die TU Delft: Das Seil ist eine Feder mit der Federkonstante k, die nur auf Zug trägt. Gemessen an zehn Springern: im Mittel 2.7 g, höchstens 3.0 g (Fehren und Kollegen).",
+            "why": "Prüft den Zug des Seils, den der Lauf der Seite im tiefsten Punkt findet, gegen (kL/L)·x von Hand: 160 N/m · 21.48 m = 3436 N, das 3.86-fache Gewicht. Die Kraft, die die Person insgesamt spürt, ist um ihr Gewicht kleiner; die Messungen liegen darunter, denn das Modell verliert auf dem Weg nach unten nichts."
+          },
+          "heavy": {
+            "title": "Ein Seil so schwer wie der Springer: 1.625 g",
+            "setting": "Ein Springer von 50 kg an vier Strängen von 60 m, die zusammen 50.0 kg wiegen, die Masse mitgerechnet; die Brücke 220 m hoch.",
+            "reads": "Heck und Kollegen: Die Beschleunigung im Augenblick, in dem der Klotz so tief gefallen ist, wie das Gummi lang ist, ist a = g·(1 + μ·(4 + μ)/8), μ das Verhältnis der Massen von Gummi und Klotz. Ein Gummiseil nach Militärnorm wiegt 14 lb auf 100 ft.",
+            "why": "Prüft die Beschleunigung, die der Lauf der Seite in dem Augenblick findet, in dem das Seil straff wird, gegen Gleichung 1 von Hand: μ = 1.00005, 1 + 5/8 = 1.625 g."
+          },
+          "earlier": {
+            "title": "Am Seilende nach 2.0021 s, 17.5 ms vor einem Stein",
+            "setting": "Der Sprung der Seite: 75 kg an vier Strängen von 20 m, 16.7 kg Seil.",
+            "reads": "Heck und Kollegen: Gleichung 10 gibt v² über die Tiefe y. Für die Fallzeit nennen sie nur die Grenzen: √(2L/g) ohne die Masse des Seils, 0.847·√(2L/g) für die Kette allein.",
+            "why": "Prüft die Zeit, nach der der Lauf der Seite das Seil straff findet, gegen Gleichung 10, von Hand integriert (Mittelpunktsregel, 20 000 Schritte): 2.0021 s, 17.5 ms vor den 2.0196 s eines Steins.",
+            "step": "Keine Quelle nennt die Zeit selbst. Mit v aus Gleichung 10 ist dt = dy/v; nach y = L·u², dy = 2L·u·du, ist der Integrand glatt."
+          }
+        }
+      },
+      "symbols": {
+        "bungee_x": "Dehnung im tiefsten Punkt",
+        "bungee_kL": "Federkonstante mal ungedehnte Länge",
+        "bungee_L": "ungedehnte Länge des Seils",
+        "bungee_m": "Masse des Springers",
+        "bungee_T": "Zug des Seils",
+        "bungee_aL": "Beschleunigung am Seilende",
+        "bungee_mu": "Masse des Seils durch Masse des Springers",
+        "bungee_n": "Zahl der Stränge",
+        "bungee_lambda": "Masse eines Strangs pro Meter",
+        "bungee_M": "Masse des Springers",
+        "bungee_tL": "Zeit bis zum Seilende",
+        "bungee_y": "Tiefe unter der Brücke",
+        "bungee_v": "Tempo des Springers"
+      }
+    }
+  }
+}

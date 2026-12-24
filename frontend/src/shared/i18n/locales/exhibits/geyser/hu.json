@@ -1,0 +1,188 @@
+{
+  "experiments": {
+    "geyser": {
+      "at": {
+        "shaft": "Szűk akna a földben, a Yellowstone Nemzeti Park Old Faithful gejzírjének mintájára: megtelik forró vízzel, és alulról fűtik. Másfél óráig felül szinte semmi sem történik. Aztán egy 40 m magas sugár tör fel, és minden kezdődik elölről.",
+        "try": "Ön belelát az aknába, és mellette látja, milyen meleg a víz az egyes mélységekben, és hány fokon forrna ott. Megválaszthatja, milyen mély a víz, mennyire fűtik, és mennyi víz folyik be.",
+        "weak": "Ha csak gyengén fűti, elmarad a kitörés. Akkor valóban folyton forr, de csak felül."
+      },
+      "view_shaft": "A gejzír aknája metszetben, mellette a víz hőmérséklete és forráspontja minden mélységben",
+      "view_wait": "A hőmérséklet az akna alján, közepén és tetején egyik kitöréstől a másikig",
+      "view_trick": "A forráspont minden mélységben az első kicsordulás előtt és után, a víz hőmérsékletével",
+      "play": {
+        "title": "Bepillantás az aknába",
+        "hint": "Hagyja megtelni az aknát, és várja meg a kitörést. Utána fűtsön gyengébben.",
+        "jump": "A kitöréshez",
+        "faithful": "Mint az Old Faithful",
+        "weak": "Túl gyenge fűtés",
+        "depth": "A víz mélysége",
+        "depth_hint": "Ilyen mély a víz, ha az akna tele van. A jel az Old Faithful 15 métere.",
+        "power": "Fűtés alulról",
+        "power_hint": "Ezt a hőt forró víz és gőz hozza a mélyből. A jel úgy van megválasztva, hogy a szünetek olyan hosszúak legyenek, mint az Old Faithfulnál.",
+        "inflow": "Beáramló víz",
+        "inflow_hint": "80 °C-os víz. Másodpercenként 5 literrel az Old Faithful aknája 75 perc alatt telik meg.",
+        "eruption": "A kitörések",
+        "long": "hosszúak: üres akna",
+        "short": "rövidek: harmada marad",
+        "caption": "Balra az akna, jobbra ugyanabban a magasságban a vizének hőmérséklete (sávok) és forráspontja (vonal). Ahol egy sáv eléri a vonalat, ott forr; teli színnel az, ami melegebb a forráspontjánál. A percek az utolsó kitörés kezdetétől számítanak. A sugár kisebb léptékű, mint az akna.",
+        "since": "{{min}} perc után",
+        "interval_tile": "Kitöréstől kitörésig",
+        "bottom_tile": "Alul, a végén",
+        "floor_tile": "Forráspont a fenéken",
+        "height_tile": "A sugár magassága",
+        "speed_tile": "Sebesség a talajnál",
+        "thrown_tile": "Víz kitörésenként",
+        "lasts_tile": "A kitörés hossza",
+        "steam_tile": "Gőzzé válik",
+        "status": {
+          "filling": "Az akna telik: {{level}} m a {{depth}} m-ből.",
+          "heating": "Az akna tele van, és melegszik. A legfelső víznek még {{k}} °C hiányzik a forráshoz.",
+          "simmering": "Felül forr és fröcsög. Középen még {{k}} °C hiányzik, hogy egy kicsordulás mindent elindítson.",
+          "spring": "Felül forr és fröcsög, és ennyiben marad: a kitöréshez {{kw}} kW-nál erősebb fűtés kellene.",
+          "splash": "Az első kicsordulás kint van, 2 m-rel kevesebb víz nyom lefelé. Középen {{hot}} °C van, és ott most már {{boils}} °C-on forr.",
+          "erupting": "Kitörés: a víz egy része minden mélységben gőzzé válik, és kilöki a többit, akár {{h}} m magasra."
+        }
+      },
+      "scene": {
+        "heat": "hő alulról",
+        "water": "Sávok: ilyen meleg a víz",
+        "curve": "Vonal: itt forr"
+      },
+      "film": {
+        "faster": "Gyorsítva: {{k}}×",
+        "still": "Az idő áll"
+      },
+      "wait": {
+        "axis_temp": "hőmérséklet, °C",
+        "axis_time": "percek az utolsó kitörés vége óta",
+        "full": "tele",
+        "bottom": "alul",
+        "middle": "közép",
+        "top": "felül",
+        "caption": "Egy szünet az elejétől a végéig: mennyire melegszik fel a víz alul, középen és felül, amint ott van. Szaggatva a felszín forráspontja, 92 °C. Ha a tele aknában a legfelső víz eléri, kicsordul."
+      },
+      "trick": {
+        "axis_depth": "mélység a teli vízszint alatt",
+        "axis_temp": "hőmérséklet, °C",
+        "caption": "Az Ön aknája a szünet végén, közvetlenül az első kicsordulás után. Szaggatva a korábbi forráspont, folytonos vonallal a mostani. Ahol egy sáv túlnyúlik a folytonos vonalon (teli szín), ott a víz most túl meleg."
+      },
+      "model": {
+        "intro": "Az akna az, amellyel Kieran O’Hara és E. K. Esawi 2013-ban az Old Faithfult számolta: 1,5 m² keresztmetszetű, a víz 15 m mély, három adagban egymás fölött, mindegyik jól elkeveredve. Egy valódi, szűk és zegzugos aknát ez erősen leegyszerűsít.",
+        "pressure": "A z mélységben a levegő nyom, és még a fölötte lévő víz is. A Yellowstone-ban, 2240 m tengerszint feletti magasságban ez a felszínen 772 hPa, 15 m mélyen majdnem háromszor annyi.",
+        "boiling": "Minél nagyobb a nyomás, annál melegebbre kell hevülnie a víznek, hogy forrjon (Clausius–Clapeyron-egyenlet).",
+        "curve": "Így a víz a felszínen már 92 °C-on forr, 5 m mélyen 106 °C-on, 10 m mélyen 116 °C-on. Minden adag először a tetején forr, ahol a legkevesebb víz van fölötte.",
+        "splash": "Ha a teli akna legfelső adagja forr, egy kicsordulás két méternyi vizet dob ki. Ennyivel, 0,2 barral esett a nyomás az Old Faithfulban közvetlenül egy kitörés előtt. Ha most a középső adag is forr, az akna kiürül. Ha nem, a víz visszafolyik, és a fűtés folytatódik.",
+        "threshold": "Ahhoz, hogy idáig eljusson, elég hőnek kell jönnie alulról. 15 m mélységnél ez a modellben 157 kW. Kevesebbel a közép túl hideg marad, és csak felül forr.",
+        "steam": "Ha megszűnik a nyomás, a víz melegebb, mint amilyen lehet. A fölös hő egy részét gőzzé alakítja.",
+        "steam_numbers": "116 °C-on a legalsó víz 4,3 %-a válik gőzzé, az egész aknára számolva 2,1 %. Kevésnek hangzik, de egy kilogramm vízből így 47 liter gőz lesz.",
+        "jet": "Amit a gőz a legjobb esetben végezhetne, és a sugár magassága és sebessége, amely ennek η részét kapja.",
+        "jet_numbers": "Teljesen kihasználva ez a munka 126 m magasra dobná a vizet. Az Old Faithful átlagosan 40 m-t ér el; erre van beállítva az η = 0,32. A többi elvész, valószínűleg főleg azért, mert a sugár súrlódik, örvénylik és levegőt ragad magával. Itt a víz 101 km/h-val hagyja el a talajt."
+      },
+      "computed": {
+        "system": "A teli aknában három elsőrendű differenciálegyenlet van, minden vízadagra egy. Mindegyik hőt ad át a fölötte lévőnek, annál többet, minél nagyobb a különbség.",
+        "balance": "Alul bejön a hő, felül marad, amíg a víz fel nem forr.",
+        "solved": "A böngésző két másodperces lépésekben számol: elkeveri a beáramló vizet, felfelé továbbadja a hőt, és megnézi, elérte-e valamelyik adag a forráspontját. Ha forr, a fölösleg gőzként a következőbe száll, és melegíti. Ha egy napig nincs kitörés, az akna forró forrásnak számít.",
+        "set": "Beállított, nem megjósolt érték a 470 kW fűtés, hogy 92 perc teljen el, az η rész, és hogy milyen gyorsan ürül ki az akna. Hogy egy rövid kitörés után 66 perc telik el, az ebből következik. Hogy egyes kitörések miért rövidek, azt a modell nem magyarázza meg.",
+        "left_out": "Kimaradt: egy oldalkamra, amelyben gőz gyűlik, amilyet több gejzír alatt sejtenek; az akna szűkületei; a vízben oldott gázok; a kőzetnek és a levegőnek leadott hő; a beáramló víz, ha az akna már tele van. A valódi gejzírek szabálytalanabbak is: az Old Faithful gyakran percekig fröcsög, mielőtt kitör, és a szünetei erősen ingadoznak."
+      },
+      "sweet": {
+        "trick": "A víz nem mindig ugyanazon a hőfokon forr: minél jobban nyomják, annál melegebb lehet. Az akna tetején itt 92 °C-on forr, 15 m-rel lejjebb csak 123 °C-on. Ezért alul a víz 116 °C-ra melegszik, és nyugodt marad. A fölötte lévő víz úgy tartja zárva, mint egy fedő.",
+        "numbers": "Végül a legfelső víz felforr és kicsordul. Ha két méter kint van, középen már 101 °C-on forr, a víz ott viszont 104 °C-os. Egy része gőzzé válik, és kidobja, ami fölötte van. Ezzel a legalsó víz is elveszti a fedőjét.",
+        "wait": "Ezután az akna üres, innen a szünet: 75 perc alatt telik meg, és még 14 perc kell, míg felül újra forr. Ebben a modellben csak akkor forr folyton, ha túl kevés hő jön: akkor felül elveszíti, és a közép sosem lesz elég meleg.",
+        "rangers": "Ha egy rövid kitörés az aknában hagyja a legalsó harmadot, hamarabb megtelik, és a következő ebben a modellben 92 helyett 66 perc múlva jön. Így jósolták 2004-ben az Old Faithful parkőrei is: 65 perc egy rövid kitörés után, 92 egy hosszú után. Azóta a szünetei hosszabbak lettek; 2025 elején a mediánjuk 102 perc volt."
+      },
+      "symbols": {
+        "p": "nyomás a z mélységben",
+        "p0": "a levegő nyomása a felszínen, 77 200 Pa",
+        "rho": "a forró víz sűrűsége, 960 kg/m³",
+        "g": "nehézségi gyorsulás, 9,81 m/s²",
+        "z": "mélység a vízfelszín alatt",
+        "Ts": "forráspont p nyomáson",
+        "hundred": "100 °C-os forráspont (373,15 K) 101 325 Pa nyomáson",
+        "R": "gázállandó, 8,314 J/(mol K)",
+        "M": "egy mol víz tömege, 0,018 kg",
+        "L": "egy kilogramm vizet gőzzé alakító hő, 2,257 MJ",
+        "P": "fűtőteljesítmény alulról",
+        "K": "fokonkénti különbségre az egyik adagból a következőbe áramló hő, 18 000 W/K",
+        "d": "a víz mélysége a teli aknában",
+        "Tsz": "forráspont ennyi víz alatt",
+        "x": "a víz gőzzé váló része",
+        "c": "egy kilogramm vizet 1 K-nel melegítő hő, 4190 J",
+        "T": "a víz hőmérséklete a kitörés előtt",
+        "T0": "forráspont a felszínen, 365,5 K",
+        "w": "egy kilogramm víz munkája a legjobb esetben",
+        "wmean": "ugyanez az akna átlagában, 1235 J/kg",
+        "eta": "ebből a sugárra jutó rész, 0,32",
+        "h": "a sugár magassága",
+        "v": "a víz sebessége a talajnál",
+        "T123": "hőmérséklet alul, középen és felül",
+        "m": "egy adag tömege, 15 m-nél 7200 kg",
+        "t": "idő"
+      }
+    },
+    "checks": {
+      "cases": {
+        "geyser": {
+          "thin_air": {
+            "title": "Forráspont az Old Faithfulnál: 93 °C",
+            "setting": "A víz felszíne, 2240 m-rel a tenger fölött.",
+            "reads": "A nemzeti park tájékoztatója szerint ezen a magasságon, 2245 m-en a víz 93 °C-on forr.",
+            "why": "A forrásgörbe felső végét ellenőrzi. Az oldal a normál légkörrel, 772 hPa-lal számol, és 0,6 °C-kal alacsonyabb; a tájékoztató egész fokra kerekít."
+          },
+          "weight": {
+            "title": "Négy méter víz alatt: 105 °C",
+            "setting": "Az oldal aknája, 11 m-rel a talaj alatt.",
+            "reads": "O’Hara és Esawi 11 m mélyen az aknában 105 °C-os forráspontot ad meg. A víz ott sosem áll magasabban, mint körülbelül 7 m-rel a talaj alatt.",
+            "why": "Azt ellenőrzi, mennyire emeli a víz súlya a forráspontot. Kézzel: 11 − 7 = 4 m víz. Az oldal 103,6 °C-ot kap; fél méterrel több vagy kevesebb jó 1 °C-ot jelent."
+          },
+          "long_wait": {
+            "title": "Hosszú kitörés után: 92 perc",
+            "setting": "Az oldal aknája, egyik hosszú kitöréstől a másikig.",
+            "reads": "A 2004-es tájékoztató 92 percet ad meg a következő kitörésig, ha az előző 2,5 percnél tovább tartott. A beáramlás, az akna keresztmetszete és mélysége O’Hara és Esawi adatai.",
+            "why": "Itt a modell be van állítva, nem próbára téve: a fűtőteljesítményt úgy választottuk, hogy az oldal ezt a számot adja. Csak a következő eset ellenőriz valamit."
+          },
+          "short_wait": {
+            "title": "Rövid kitörés után: 65 perc",
+            "setting": "Az oldal aknája; minden kitörés után benne marad a legalsó harmad.",
+            "reads": "A 2004-es tájékoztató 65 percet ad meg, ha az előző kitörés 2,5 percnél rövidebb volt. A 2000 és 2011 közötti évekre O’Hara és Esawi egy második csúcsot talált 60–65 perc körül.",
+            "why": "Olyan számmal teszi próbára a modellt, amelyet nem használtunk a beállításához. 66 percet kap: egyharmaddal kevesebb töltés 25 percet takarít meg. Hogy egy rövid kitörés épp egy harmadot hagy, O’Hara és Esawi feltevése."
+          },
+          "steam": {
+            "title": "Gőz 118 °C-os vízből: 4,5 %",
+            "setting": "118 °C-os víz, a 21,7 m mélyen mért legmagasabb érték, a rövid csúcsokat nem számítva.",
+            "reads": "Hurwitz és mások számítása szerint a 118 °C-os víz, ha súrlódás nélkül 93 °C-ig tágul, 4,5 % gőzt ad. Pontos táblázatok nélkül X = c·(T − T₀)/L.",
+            "why": "A gőz arányát ellenőrzi. Az oldal 4,8 %-ot kap, kicsit többet, mert nem vonja le azt a hőt, amelyet a gőz a víz kilökésére fordít."
+          },
+          "jet": {
+            "title": "40 m-es sugár: 28 m/s",
+            "setting": "Az oldal kitörése.",
+            "reads": "Légellenállás nélkül egy sugár magasságát és sebességét v² = 2·g·h köti össze. Az Old Faithful átlagosan 40 m magasra lövell.",
+            "why": "A sebességet az átlagos magassággal veti össze. Kézzel: √(2 · 9,81 · 40) = 28,0 m/s, 101 km/h. Maga a magasság a modellben beállított, nem megjósolt érték."
+          }
+        }
+      },
+      "symbols": {
+        "geyser_Ts": "forráspont",
+        "geyser_hundred": "100 °C-os forráspont (373,15 K) 101 325 Pa nyomáson",
+        "geyser_R": "gázállandó",
+        "geyser_M": "egy mol víz tömege",
+        "geyser_L": "egy kilogramm vizet gőzzé alakító hő",
+        "geyser_p": "nyomás a z mélységben",
+        "geyser_p0": "a levegő nyomása 2240 m tengerszint feletti magasságban",
+        "geyser_rho": "a forró víz sűrűsége, 960 kg/m³",
+        "geyser_z": "a fölötte lévő víz",
+        "geyser_dt": "idő kitöréstől kitörésig",
+        "geyser_V": "egy kitörés által kidobott víz",
+        "geyser_q": "beáramlás, 0,005 m³/s",
+        "geyser_th": "melegítés forrásig, ha az akna már tele van",
+        "geyser_Q": "kiáramlás a kitörésnél, 0,11 m³/s",
+        "geyser_x": "a víz gőzzé váló része",
+        "geyser_c": "egy kilogramm vizet 1 K-nel melegítő hő",
+        "geyser_T": "a víz hőmérséklete",
+        "geyser_T0": "forráspont a felszínen",
+        "geyser_v": "sebesség a talajnál",
+        "geyser_h": "a sugár magassága"
+      }
+    }
+  }
+}

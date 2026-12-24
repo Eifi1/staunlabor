@@ -1,0 +1,105 @@
+{
+  "experiments": {
+    "chladni": {
+      "at": {
+        "plate": "A square metal plate is fixed at its middle on a shaker, sand strewn on it. The shaker is driven by a slowly rising tone.",
+        "sand": "At certain tones the plate rings loudly, and the sand runs together into lines and lies still there – a different pattern at each of these tones."
+      },
+      "view": "The plate from above with the sand on it",
+      "play": {
+        "title": "Choose the tone",
+        "hint": "Choose one of the plate's tones, or sweep slowly with the slider. Between the tones the sand hardly jumps, and no pattern forms.",
+        "restrew": "Strew the sand again",
+        "tones": "The tones at which the plate rings",
+        "drive": "The shaker's tone",
+        "drive_hint": "Logarithmic: every equal step is an equal musical interval.",
+        "sound_hint": "The shaker's tone, loud when the plate rings, soft between.",
+        "nearest": "The plate's nearest tone",
+        "swing": "Swing at the middle",
+        "swing_hint": "How hard the plate's middle swings, measured against its swing at the lowest tone."
+      },
+      "model": {
+        "intro": "A thin plate bends, and its stiffness resists. As with a string there are tones at which it keeps swinging by itself; to each belongs a shape with lines that stand still.",
+        "plate": "The thin plate's equation: its bending stiffness balances its inertia. The edges are free.",
+        "tones": "The tones: λ depends only on the shape; the plate's size and material set the pitch.",
+        "driven": "Shaken at its middle, the plate answers with the sum of its shapes, each the more strongly the nearer its tone to the shaker's, and only if it moves at the middle."
+      },
+      "symbols": {
+        "w": "how far the plate bends from rest",
+        "d": "the plate's bending stiffness",
+        "rho": "the steel's density",
+        "h": "the plate's thickness",
+        "omega": "a tone's angular frequency",
+        "e": "Young's modulus",
+        "nu": "Poisson's ratio, here 0.3",
+        "f": "the pitch",
+        "lambda": "a shape's figure, the same for every square plate",
+        "a": "the plate's side",
+        "phi": "the plate's k-th shape",
+        "big_omega": "the shaker's angular frequency",
+        "zeta": "each shape's damping"
+      },
+      "sweet": {
+        "still": "The sand gathers where the plate does not swing at all: on the nodal lines. Everywhere else it is thrown up until it lands on one, and there it stays.",
+        "tones": "A plate's tones are not overtones. A steel plate 24 cm square and 1 mm thick, shaken at its middle, rings at 102, 269 and 517 Hz – 2.62 and 5.05 times the lowest, not twice and three times as a string does.",
+        "middle": "Shaken at its middle, the plate shows only the shapes that move there. Its lowest tone of all, at which it twists, has a node at the middle and stays silent.",
+        "history": "Ernst Chladni showed the figures in 1787. Sophie Germain found the plate's equation and won the Paris Academy's prize for it in 1816; Gustav Kirchhoff put the free edges' conditions right in 1850."
+      },
+      "computed": {
+        "system": "The deflection is written as a sum of products of Legendre polynomials up to degree 20; by Ritz, the shapes are those at which the energy stands still. The server finds their eigenvalues by Jacobi's rotations, once, and sends the shapes; the page sums them for every tone. The test holds the first values to Leissa's table (13.468 · 19.596 · 24.270 · 34.801 · 63.686). The sand is a drawing rule: grains are thrown up where the plate swings and slide to where it stands still.",
+        "left_out": "Left out: the shaker's hold at the middle (its mass and stiffness shift the tones a little), the plate's thickness beside its size, and how sand really jumps."
+      }
+    },
+    "checks": {
+      "cases": {
+        "chladni": {
+          "lowest_tone": {
+            "title": "The lowest tone",
+            "setting": "The page's plate, 24 cm and 1 mm of steel; the shaker on the lowest tone it drives at the middle.",
+            "reads": "Leissa's table gives the free square plate λ = ωa²√(ρh/D) = 24.2702 for the lowest mode symmetric about both middle lines and both diagonals; in hertz f = λ/(2πa²)·√(D/(ρh)).",
+            "why": "Checks the Ritz method the page finds the modes by, and the turning into hertz: 102.43 Hz. Table and page meet to 4 · 10⁻⁸."
+          },
+          "second_tone": {
+            "title": "The second tone, no overtone",
+            "setting": "The shaker on the second tone, 268.8 Hz.",
+            "reads": "By Leissa's table the second driven tone lies 63.6870/24.2702 times as high as the lowest, however large and thick the plate.",
+            "why": "Checks a higher mode, free of steel and size: 2.624 times as high, no whole multiple as on a string. The 1.4 · 10⁻⁵ off lies with the table: Iguchi's series is cut off after five terms, and the Ritz method never lies below the exact value, yet here lies below the table."
+          },
+          "sharpness": {
+            "title": "How sharp a tone is",
+            "setting": "The shaker 0.2 Hz above the lowest tone, where the middle still swings 70.7 % as far as on the tone.",
+            "reads": "A tone is Δf = f/Q wide, measured where the energy falls to half; with the damping ζ, Q = 1/(2ζ).",
+            "why": "Checks the damping in the law the page makes the plate answer by: with ζ = 0.002, Q = 250, so the lowest tone is only 0.41 Hz wide.",
+            "step": "The source gives Q for a single oscillator. Near the lowest tone the plate swings almost only in this one shape; the other nine add 1.4 · 10⁻⁵."
+          },
+          "fourth_tone": {
+            "title": "The fourth tone, weighed by its mass",
+            "setting": "The shaker on the fourth tone, 711.1 Hz; read off the tile for how far the middle swings.",
+            "reads": "On its tone each shape swings like a single oscillator, at the middle by φ(0)²·F/(μ·ω²·2ζ), with μ = ∫φ² the shape's mass. Against the lowest tone force and damping drop out.",
+            "why": "Checks that each shape enters with its own mass: 4.70 % of the lowest tone's. Without μ it would be 1.98 %, the first version's mistake. μ is integrated over the plate here, not summed as the squares of the coefficients as on the page.",
+            "step": "The source works a system of two masses: the answer is the sum of the shapes, and each answers on its tone with Q₁/K₁·1/(2ζ₁), Q₁ the force on the shape, K₁ its stiffness. For the plate the sum over the masses becomes an integral: K = μ·ω² and Q = φ(0)·F for a force at the middle. The shapes φ themselves are the page's."
+          }
+        }
+      },
+      "symbols": {
+        "plate_lambda": "frequency parameter ωa²√(ρh/D)",
+        "plate_side": "the plate's side",
+        "plate_D": "the plate's flexural rigidity",
+        "plate_rho": "the steel's density, 7850",
+        "plate_h": "the plate's thickness",
+        "plate_E": "Young's modulus, 200 GPa",
+        "plate_nu": "Poisson's ratio, 0.3",
+        "plate_f12": "lowest and second driven tone",
+        "plate_Q": "the tone's quality factor",
+        "plate_f1": "lowest driven tone",
+        "plate_df": "the tone's width, between the half-energy points",
+        "plate_zeta": "each shape's damping ratio, 0.002",
+        "plate_w0": "the middle's swing on tone k",
+        "plate_phi0": "shape k's deflection at the middle",
+        "plate_mu": "shape k's mass, in units of ρh·(a/2)²",
+        "plate_omega": "angular frequency of tone k",
+        "plate_xi": "place on the plate, from −1 to 1"
+      }
+    }
+  }
+}

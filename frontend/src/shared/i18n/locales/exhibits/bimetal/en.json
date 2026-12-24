@@ -1,0 +1,191 @@
+{
+  "experiments": {
+    "bimetal": {
+      "at": {
+        "strip": "A strip of steel and brass, half a millimetre each and rolled together, 10 cm long, is clamped at one end. At room temperature it is straight.",
+        "warm": "A flame warms it, and it bends towards the steel side: the brass is on the outside. Cooled below room temperature, it bends the other way.",
+        "contact": "Above its tip a contact stands on a screw. Once the strip is warm enough, it touches the contact and closes a circuit: that is how a thermostat switches. Here you choose the metals, their thicknesses, the length, the temperature and how far away the contact is; wound into a coil, the same strip turns a thermometer's pointer."
+      },
+      "view_scene": "The strip from the side, clamped and bent, with the contact above its tip",
+      "view_coil": "The same strip wound into a coil, with a thermometer's pointer",
+      "view_trick": "The strain across the strip: each layer on its own and both bonded",
+      "play": {
+        "title": "Warm, cool, switch",
+        "hint": "Drag the temperature, or let the strip warm and cool with ▶. “Turn over” puts the lower layer on top. “Best thicknesses” splits the same total thickness so that the strip bends most. “Start again” sets the page's strip back to 20 °C.",
+        "swap": "Turn over",
+        "best": "Best thicknesses",
+        "top": "Top",
+        "bottom": "Bottom",
+        "metals": {
+          "brass": "Brass",
+          "steel": "Steel",
+          "copper": "Copper",
+          "aluminium": "Aluminium",
+          "invar": "Invar"
+        },
+        "temp": "Temperature",
+        "temp_hint": "At 20 °C the strip is straight; that is how it was rolled. The mark: 20 °C.",
+        "top_thick": "Top thickness",
+        "bottom_thick": "Bottom thickness",
+        "thick_hint": "The thinner the strip, the more it bends. The marks: 0.5 mm as on this page.",
+        "length": "Length",
+        "length_hint": "From the clamp to the tip. Twice as long, the tip rises four times as far. The mark: 100 mm as on this page.",
+        "gap": "Contact gap",
+        "gap_hint": "How far above the straight strip's tip the contact stands; turning the screw sets the switching temperature this way. The mark: 3 mm as on this page.",
+        "caption": "From the side: the strip, clamped on the left, its upper and lower layer in their metals' colours, drawn thicker than they are; dashed, where it lies at 20 °C. The bend is drawn to true scale. When the tip touches the contact, it lifts the contact's spring and the lamp lights.",
+        "tip_short": "Tip",
+        "status": {
+          "same": "Two equal metals expand equally: the strip stays straight at any temperature.",
+          "flat": "At {{t}} the strip is straight, just as it was rolled.",
+          "up": "At {{t}} the strip bends upwards, {{outer}} on the outside; the tip stands {{tip}} higher.",
+          "down": "At {{t}} the strip bends downwards, {{outer}} on the outside; the tip stands {{tip}} lower.",
+          "closed": "The tip touches the contact: the lamp lights.",
+          "switch": "The tip touches the contact at {{t}}.",
+          "never": "The tip never reaches the contact between −100 °C and 400 °C."
+        },
+        "tip": "Height of the tip",
+        "turn": "Turned by",
+        "per_k": "Per kelvin",
+        "radius": "Radius of curvature",
+        "straight": "straight",
+        "switch": "Contact at",
+        "never": "never",
+        "misfit": "Difference in length",
+        "share": "Of the strongest bend",
+        "best_top": "Best top thickness",
+        "outer": {
+          "brass": "brass",
+          "steel": "steel",
+          "copper": "copper",
+          "aluminium": "aluminium",
+          "invar": "invar"
+        }
+      },
+      "coil": {
+        "caption": "The same strip, wound into a coil as in a dial thermometer: the outer end fixed to the case, the inner one on the pointer's axle. Every piece curls by the same amount, so the pointer turns by the curvature times the length, by the same angle the straight strip's tip has turned."
+      },
+      "trick": {
+        "caption": "Your strip, warmed from 20 to 120 °C, across its thickness: the upper layer above, the lower below, as thick as they are. The bars show how far each layer would stretch on its own; dashed, the bond. Bonded, both have only one strain, running straight through the thickness: it can follow the step only at a slant, and a slant means a bend.",
+        "line": "bonded",
+        "axis": "Strain (‰)"
+      },
+      "sweet": {
+        "trick": "Each metal wants to lengthen by its own share as it warms, brass almost twice as much as steel. Rolled together, both must keep the same length at the bond. That works only if the strip curves: on the outside of a curve a layer is longer than on the inside. So the metal that expands more goes to the outside.",
+        "numbers": "Warmed by 100 K, the brass would lengthen by 0.19 mm over 10 cm, the steel by 0.108 mm: 0.082 mm apart. For that the tip rises by 6.0 mm, 73 times as far. The leverage comes from the length against the thickness: half as thick, the strip bends twice as much (11.9 mm); twice as long, its tip rises four times as far (23.9 mm)."
+      },
+      "model": {
+        "intro": "Two thin layers are bonded along their whole length. Nothing pushes or turns the strip from outside; what bends it are only the stresses that arise because the two layers want to expand differently.",
+        "free": "On its own, each layer lengthens by the share α·ΔT: its thermal expansion times the warming since 20 °C.",
+        "free_numbers": "Brass expands by 19, steel by 10.8, copper by 17, aluminium by 23.1 and invar by 1.2 millionths a kelvin. Young's moduli: brass 106, steel 200, copper 110, aluminium 68 and invar 145 GPa.",
+        "line": "Bonded, every cross-section stays flat: the strip's strain changes in a straight line with the height z above the bond. c is the strain at the bond, κ the curvature.",
+        "balance": "Where a layer is stretched beyond its own expansion or squeezed short of it, a stress E·(ε − α·ΔT) arises. Summed over the thickness, these stresses cancel, as a force and as a moment about the bond: two equations for c and κ.",
+        "timoshenko": "Their solution is Timoshenko's formula of 1925. Index 1 is the upper layer, index 2 the lower; a positive curvature bends the strip upwards, the lower layer outside.",
+        "villarceau": "The same, as Villarceau wrote it for clocks in 1863: the factor a is at least 1, and exactly 1 when E₁·h₁² = E₂·h₂². Then the strip bends most for its total thickness.",
+        "best_numbers": "Steel is 1.9 times as stiff as brass, so it should be the thinner layer: 0.42 mm of steel on 0.58 mm of brass bend 2.6 % more than 0.5 mm each. With equal layers, this page's strip reaches 97.5 % of that: the stiffnesses matter little, the difference in expansion a lot.",
+        "tip": "The curvature is the same everywhere, so the strip lies on a circular arc that starts level at the clamp. Its tip has turned by the angle κ·L; while the slope is small, it stands about κ·L²/2 high.",
+        "tip_numbers": "This page's strip, 100 K warmer: κ = 1.20 per metre, an arc of 83 cm radius, the tip 6.0 mm higher and turned by 6.9°; at 200 °C 10.7 mm higher, at −40 °C 3.6 mm lower, 0.06 mm a kelvin. Invar on brass rises 13.2 mm, 2.2 times as far, invar on aluminium 15.7 mm, copper on brass only 1.5 mm.",
+        "contact": "The contact stands g above the straight strip's tip. The tip touches it at the curvature κₛ at which it stands g high; the page finds it by halving. The tip rises highest at κ·L = 2.33, to 0.7246 of the length; a contact above that is never reached.",
+        "contact_numbers": "3 mm above the tip, the contact closes at 70.1 °C. Turned over, brass on top, the strip bends away from the contact as it warms and reaches it as it cools, at −30.1 °C: that is how a fridge switches. Wound into a coil, 0.1 mm of invar on 0.1 mm of brass and 30 cm long, such a strip turns a pointer by 2.28° a kelvin, by 91.2° at 60 °C."
+      },
+      "computed": {
+        "system": "The whole model is two linear equations, the force and the moment over the cross-section, for the strain at the bond and the curvature. The warming stands only on the right-hand side, so the curvature grows in step with it.",
+        "matrix": "The two equations as a matrix, the strain counted from the upper layer's own expansion: two equal metals give zero on the right and a straight strip.",
+        "solved": "Solved by Cramer's rule, in closed form; the result is Timoshenko's and Villarceau's formula. The arc follows from it without steps. The temperature at which the tip touches the contact the page finds by halving the interval up to κ·L = 2.33 60 times: up to there the tip rises with the curvature.",
+        "left_out": "Left out: that expansion and stiffness change with temperature (invar's expansion grows fast above some 100 °C); the strip's own lengthening, a thousandth; the peaks of stress at its ends; the bend across the width; a metal that yields; the contact's push on the tip and the snap of a real thermostat; how the turns of a coil touch."
+      },
+      "symbols": {
+        "eps_i": "strain of layer i on its own",
+        "alpha": "coefficient of thermal expansion",
+        "dT": "warming since 20 °C",
+        "T0": "temperature at which the strip is straight",
+        "c": "strain at the bond",
+        "kappa": "curvature, positive upwards",
+        "z": "height above the bond",
+        "E": "Young's modulus of the layer at z",
+        "alpha_z": "thermal expansion of the layer at z",
+        "deps": "difference of the free strains, lower minus upper",
+        "h": "total thickness",
+        "h12": "thickness of the upper and of the lower layer",
+        "E12": "Young's modulus of the upper and of the lower layer",
+        "m": "ratio of the thicknesses",
+        "n": "ratio of Young's moduli",
+        "a": "Villarceau's factor, at least 1",
+        "xy": "tip: distance from the clamp and height",
+        "L": "length of the strip",
+        "phi": "angle the tip has turned by",
+        "g": "gap of the contact above the tip",
+        "kappa_s": "curvature at which the tip touches the contact",
+        "kappa_1": "curvature per kelvin",
+        "Ts": "switching temperature",
+        "Ehi": "Young's modulus and thickness of layer i"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bimetal": {
+          "villarceau": {
+            "title": "Steel on brass, 100 K warmer: 1.199 per metre",
+            "setting": "This page's strip: steel on brass, 0.5 mm each, 100 mm long, warmed from 20 to 120 °C; α 10.8 and 19 millionths a kelvin, E 200 and 106 GPa.",
+            "reads": "Villarceau, 1863: a bimetallic strip's curvature is 3/(2a) times the difference of the expansions times the warming, divided by the total thickness, with a = 1 + (E₁h₁² − E₂h₂²)²/(4E₁h₁E₂h₂h²).",
+            "why": "Checks the balance of force and moment the page solves against a formula from another hand. By hand: a = 1.02605, 1.5/a · 8.2·10⁻⁴/1 mm = 1.1988 per metre, a radius of 83 cm."
+          },
+          "timoshenko": {
+            "title": "Invar on copper, twice as thick: 1.767 per metre",
+            "setting": "0.6 mm of invar on 0.3 mm of copper, 100 mm long, warmed from 20 to 100 °C; α 1.2 and 17 millionths a kelvin, E 145 and 110 GPa.",
+            "reads": "Timoshenko, 1925: κh = 6Δε(1 + m)²/(3(1 + m)² + (1 + mn)(m² + 1/(mn))), m the ratio of the thicknesses, n that of Young's moduli.",
+            "why": "Checks layers of unequal thickness and stiffness. By hand: m = 2, n = 1.318, Δε = 1.264·10⁻³, κ = 6 · 1.264·10⁻³ · 9/((27 + 3.636 · 4.379) · 0.9 mm) = 1.767 per metre."
+          },
+          "best": {
+            "title": "The best thicknesses: 3Δε/(2h) = 1.845 per metre",
+            "setting": "Steel on aluminium, 1 mm together, split in the ratio √(68/200): 0.368 mm of steel on 0.632 mm of aluminium, warmed from 20 to 120 °C.",
+            "reads": "A strip of two layers is most curled when E₁t₁² = E₂t₂²; then Villarceau's a is exactly 1.",
+            "why": "Checks that at the best thicknesses the strip reaches the largest curvature of its total thickness. By hand: 3 · (23.1 − 10.8)·10⁻⁶ · 100/(2 · 1 mm) = 1.845 per metre."
+          },
+          "tip": {
+            "title": "The strip's tip: 5.987 mm",
+            "setting": "This page's strip at 120 °C.",
+            "reads": "A clamped beam is level at the clamp, and the second derivative of its deflected shape is its curvature. Where that is the same everywhere, the beam lies on a circular arc, and its tip stands R − R·cos(L/R) high.",
+            "why": "Checks the arc and its tip. Derived: with R = 1/1.1988 = 0.8342 m, R − R·cos(0.1 m/R) = 5.987 mm, 73 times the 0.082 mm by which the brass would lengthen more.",
+            "step": "No source gives a bimetallic strip's tip. The second derivative of the deflected shape is the curvature 1/R, the same everywhere; with slope and deflection zero at the clamp, that is a circular arc of radius R starting level: its end after the arc length L stands R − R·cos(L/R) high."
+          },
+          "contact": {
+            "title": "The contact 3 mm above the tip: 70.07 °C",
+            "setting": "This page's strip, the contact 3 mm above the tip; at 71 °C it has just closed.",
+            "reads": "In a thermostat the strip's free end carries a contact; where the other contact is set decides the switching temperature.",
+            "why": "Checks how the page finds the switching temperature. Derived: Newton's method gives the curvature 0.6002 per metre for R − R·cos(L/R) = 3 mm; at 0.011988 per metre and kelvin that is 50.07 K above 20 °C: 70.07 °C.",
+            "step": "The source says that the other contact decides the switching temperature, not how: the tip stands R − R·cos(L/R) high (as in the tip's case) and touches the contact at the radius Rₛ at which that is g. The curvature 1/Rₛ grows in step with the warming, by κ₁ a kelvin (Villarceau), so the strip switches at T₀ + (1/Rₛ)/κ₁."
+          },
+          "coil": {
+            "title": "A dial thermometer's coil: 91.2°",
+            "setting": "0.1 mm of invar on 0.1 mm of brass, 300 mm long, wound into a coil, warmed from 20 to 60 °C.",
+            "reads": "A dial thermometer carries a bimetallic strip wound into a coil: one end is fixed to the case, the other turns the pointer. Wound up, the strip is longer and so more sensitive.",
+            "why": "Checks the angle the end turns by: the curvature times the length. Derived: κ = 1.5/1.0062 · 17.8·10⁻⁶ · 40/0.2 mm = 5.307 per metre, times 0.3 m 1.592 rad, 91.2°.",
+            "step": "The source says that the coil turns the pointer, not by how much: a curve's direction changes by κ·ds along each piece ds. If every piece of the coil curls by the same κ more as it warms, its free end turns against the fixed one by κ·L, and the pointer with it."
+          }
+        }
+      },
+      "symbols": {
+        "bimetal_R": "radius of curvature",
+        "bimetal_alpha": "thermal expansion of the upper and of the lower layer",
+        "bimetal_T": "temperature, and that of the straight strip",
+        "bimetal_h": "total thickness",
+        "bimetal_h12": "thickness of the upper and of the lower layer",
+        "bimetal_E": "Young's modulus of the upper and of the lower layer",
+        "bimetal_a": "Villarceau's factor",
+        "bimetal_kappa": "curvature",
+        "bimetal_deps": "difference of the free strains",
+        "bimetal_m": "ratio of the thicknesses",
+        "bimetal_n": "ratio of Young's moduli",
+        "bimetal_t12": "thickness of the two layers",
+        "bimetal_y": "height of the tip",
+        "bimetal_L": "length of the strip",
+        "bimetal_w": "deflected shape",
+        "bimetal_Rs": "radius of curvature at which the tip touches the contact",
+        "bimetal_g": "gap of the contact",
+        "bimetal_Ts": "switching temperature",
+        "bimetal_kappa1": "curvature per kelvin",
+        "bimetal_phi": "angle the end turns by"
+      }
+    }
+  }
+}

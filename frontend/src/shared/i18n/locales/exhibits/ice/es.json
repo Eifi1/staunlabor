@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "ice": {
+      "at": {
+        "lake": "Un clásico del invierno: tras unas cuantas noches frías, un lago se congela. ¿Qué grosor tiene el hielo tras una semana a −10 °C, y tras dos?",
+        "question": "El hielo crece desde abajo. El agua que hay debajo se queda a 0 °C, y el calor que libera al congelarse tiene que subir a través del hielo hasta el aire frío. Cuanto más grueso el hielo, más largo el camino: por eso el doble de tiempo no da el doble de hielo."
+      },
+      "play": {
+        "title": "El lago en corte",
+        "hint": "Ajuste la helada y deje correr los días. El hielo crece por su cara inferior. Esto no es una guía de seguridad: pise solo hielo que las autoridades hayan abierto.",
+        "air": "Temperatura del aire",
+        "air_hint": "La media del día, igual durante toda la helada.",
+        "days": "Días de helada",
+        "days_hint": "Desde la primera capa fina de hielo: de 1 a 60 días.",
+        "snow": "Nieve sobre el hielo",
+        "snows": {
+          "none": "ninguna",
+          "some": "5 cm"
+        },
+        "wind": "Viento, W/(m²·K)",
+        "wind_hint": "Cuánto calor quita el aire al hielo por cada grado de diferencia: entre 10 y 25 W/(m²·K) en la literatura, según el viento.",
+        "speeds": {
+          "12": "½ día por segundo",
+          "24": "1 día por segundo",
+          "48": "2 días por segundo"
+        },
+        "ready": "El lago acaba de congelarse. Inicie la helada.",
+        "running": "Día {{day}}: el hielo tiene {{thickness}} cm de grosor.",
+        "restart": "Nueva helada",
+        "air_at": "Aire {{air}} °C",
+        "day_at": "Día {{day}}",
+        "top_at": "Cara superior del hielo {{top}} °C",
+        "top_snow_at": "Hielo bajo la nieve {{top}} °C",
+        "water_at": "Agua 0 °C",
+        "view": "El lago en corte el día {{day}}: hielo de {{thickness}} cm, su cara superior a {{top}} °C, con el aire a {{air}} °C",
+        "caption": "El hielo dibujado a escala junto a la regla, en cm desde su cara superior. Abajo está a 0 °C, donde el agua se congela; arriba está más frío, pero más caliente que el aire."
+      },
+      "figures": {
+        "day": "Día",
+        "thickness": "Hielo",
+        "top": "Cara superior del hielo"
+      },
+      "chart": {
+        "thickness": "Hielo",
+        "days": "Días de helada",
+        "lake": "Este lago",
+        "stefan": "Stefan, √t",
+        "rule": "Regla práctica",
+        "slrg": "SLRG: 10–12 cm",
+        "air": "{{air}} °C"
+      },
+      "numbers": {
+        "title": "La helada en cifras",
+        "hint": "El último día de la helada, según cada ley de la página.",
+        "ice": "El hielo",
+        "degree_days": "Grados-día",
+        "lake": "Este lago",
+        "stefan": "√t de Stefan",
+        "neumann": "Neumann, exacto",
+        "rule": "Regla práctica",
+        "why": "Por qué menos que Stefan",
+        "top": "Cara superior del hielo",
+        "cover": "Aire y nieve, como hielo",
+        "stefan_cm_day": "Coeficiente de Stefan",
+        "rule_cm_day": "Coeficiente de la regla",
+        "stefan_number": "Número de Stefan St"
+      },
+      "model": {
+        "intro": "Bajo el hielo el agua está a 0 °C, su punto de congelación. Para que el hielo crezca un centímetro, el agua que se congela libera calor, y ese calor tiene que atravesar el hielo hasta el aire. A través de hielo de grosor h fluye solo tan rápido como lo permite la diferencia entre sus caras: el hielo grueso deja pasar menos, así que crece más despacio.",
+        "balance": "El calor que el agua libera cada segundo al congelarse, a la izquierda, es el calor que sube a través del hielo, a la derecha, si la cara superior del hielo está a la temperatura del aire y su temperatura baja de manera uniforme de abajo arriba (la imagen de Stefan).",
+        "stefan": "Desde h = 0 esto da la ley de Stefan: el hielo crece con la raíz cuadrada del tiempo o, más exactamente, de los grados-día de helada θ. Con los valores del hielo (2,22 W/(m·K), 916,2 kg/m³, 333,55 kJ/kg) son 3,54 cm por cada √(°C·día): una semana a −10 °C, 70 grados-día, da 29,6 cm.",
+        "neumann": "La imagen de Stefan omite que el propio hielo tiene que enfriarse por debajo de 0 °C. La solución exacta, la de Franz Neumann, lo tiene en cuenta: el límite está en 2λ√(α_i t). A −10 °C, St = 0,061 y el hielo tiene 29,3 cm tras la semana, solo un 1,0 % menos. El calor propio del hielo apenas cuenta.",
+        "air": "Lo que frena un lago real es el aire: solo quita calor al hielo a razón de h_ia por grado de diferencia, entre 10 y 25 W/(m²·K) en la literatura, según el viento. Sobre el hielo, el aire equivale a 22,2 cm de hielo con 10 W/(m²·K), 12,7 cm con los 17,5 de la página y 8,9 cm con 25. La nieve aísla mucho más: 5 cm de nieve asentada, 0,23 W/(m·K), equivalen a 48 cm de hielo. Ambos se suman al hielo: tras la semana, 19,6 cm con los 17,5 de la página, 14,8 cm con 10, 22,1 cm con 25, y 6,8 cm bajo la nieve.",
+        "rule": "Los ingenieros estiman el hielo de un lago solo a partir de los grados-día. El Cuerpo de Ingenieros del Ejército de EE. UU. toma C = 0,8 pulgadas por √(°F·día) para un lago con viento y sin nieve, 2,73 cm por √(°C·día), y de 0,5 a 0,7 para un lago corriente con nieve; la página toma 0,6, 2,04 cm. Tras la semana, eso da 22,8 cm y 17,1 cm.",
+        "guide": "Esta página no es una guía para caminar sobre el hielo y no dice nada de lo que aguanta el hielo. La Sociedad Suiza de Salvamento SLRG recomienda esperar a un grosor de hielo de 10 a 12 cm antes de abrir una masa de agua al público (las dos líneas horizontales del gráfico) y pisar solo hielo que las autoridades hayan abierto. El hielo real no es uniforme: tiene grietas, burbujas de aire y hielo blanco, es más fino donde desembocan arroyos y cerca de la orilla, y la nieve lo oculta todo."
+      },
+      "symbols": {
+        "h": "grosor del hielo",
+        "rho": "densidad del hielo, 916,2 kg/m³",
+        "L": "calor de fusión del agua, 333,55 kJ/kg",
+        "k": "conductividad térmica del hielo, 2,22 W/(m·K)",
+        "t": "tiempo desde que el lago se congeló",
+        "TF": "punto de congelación del agua, 0 °C",
+        "TA": "temperatura del aire",
+        "theta": "los grados-día de helada, en kelvin-segundos",
+        "lambda": "número de Neumann, de la ecuación de al lado",
+        "alpha": "difusividad térmica del hielo, k_i/(ρ_i·c_i)",
+        "St": "número de Stefan",
+        "c": "capacidad calorífica específica del hielo, 2,05 kJ/(kg·K)",
+        "R": "lo que hay sobre el hielo: la resistencia del aire y de la nieve",
+        "hia": "transferencia de calor del hielo al aire, de 10 a 25 W/(m²·K)",
+        "ds": "espesor de la nieve sobre el hielo",
+        "ks": "conductividad térmica de la nieve, 0,23 W/(m·K)",
+        "C": "coeficiente de la regla: 2,73 para un lago con viento y sin nieve, 2,04 para un lago con nieve",
+        "theta_d": "grados-día de helada"
+      },
+      "sweet": {
+        "degree_days": "El truco: solo cuentan los grados-día, los grados de helada por sus días. 70 grados-día dan 19,6 cm de hielo en el lago de la página, tanto si llegan como una semana a −10 °C, como 3,5 días a −20 °C o como dos semanas a −5 °C.",
+        "root": "Y el doble de grados-día no da el doble de hielo: cada centímetro nuevo tiene que liberar su calor a través de todo el hielo que tiene encima. Tras dos semanas a −10 °C el hielo tiene 31,1 cm, no 39. El hielo de Stefan, con su cara superior a la temperatura del aire, sigue exactamente la raíz: √2 veces más grueso, 41,9 cm en lugar de 29,6. En un lago real el aire frena además el hielo, tanto más cuanto más fino es.",
+        "snow": "Por eso la nieve importa tanto: 5 cm sobre el hielo equivalen a 48 cm de hielo. Debajo, la semana da solo 6,8 cm, más o menos un tercio del lago sin nieve.",
+        "chart_hint": "El hielo frente a los días a −5, −10 y −20 °C, con su viento y su nieve. Las líneas horizontales: los 10 a 12 cm que la SLRG recomienda esperar antes de abrir un lago al público."
+      },
+      "computed": {
+        "system": "Todo el modelo es una ecuación diferencial de primer orden para el grosor: el calor que libera el agua al congelarse atraviesa el hielo y lo que haya encima, una resistencia tras otra. Se puede separar y resolver exactamente; nada se calcula paso a paso en el tiempo.",
+        "solved": "Separada e integrada desde h = 0: una ecuación cuadrática en h cuya raíz positiva es el grosor en cada momento de la helada. Leída al revés, la misma línea dice cuándo el hielo es lo bastante grueso para una carga.",
+        "neumann": "La página halla el λ de Neumann partiendo un intervalo por la mitad 64 veces; λ·e^(λ²)·erf λ se suma como su serie de potencias, cuyos términos son todos positivos.",
+        "data": "La densidad, la conductividad térmica y el calor específico del hielo a 0 °C proceden de la tabla de Engineering ToolBox; el calor de fusión, de Wikipedia. La transferencia de calor al aire, de 10 a 25 W/(m²·K), y la conductividad de la nieve proceden de la revisión de Zhaka, Bridges, Riska y Cwirzen (2022); la regla práctica, del Cuerpo de Ingenieros del Ejército de EE. UU. (2004); la recomendación de la SLRG, de SRF (7 de enero de 2026).",
+        "check": "Las pruebas de la página calculan la ecuación diferencial una segunda vez, paso a paso con Runge-Kutta, y la comparan con la solución, y comprueban el λ de Neumann con la función error. Todo se calcula en su navegador, con las mismas fórmulas que el motor del sitio.",
+        "left_out": "Se omite: el tiempo que tarda el lago en congelarse (el reloj empieza con la primera capa fina de hielo); el calor que el agua trae desde abajo, y las corrientes; el sol de día y el cielo despejado de noche, que la temperatura del aire no recoge; que el hielo más frío conduce un poco mejor; la nieve que cae a lo largo del invierno en lugar de estar desde el principio, su peso, que hunde el hielo bajo el agua, y la nieve empapada que se congela encima como hielo blanco; el hielo que no es uniforme. Para la cara superior de la nieve se toma la misma transferencia de calor que para el aire sobre el hielo."
+      }
+    },
+    "checks": {
+      "cases": {
+        "ice": {
+          "stefan": {
+            "title": "El coeficiente de Stefan",
+            "setting": "Hielo puro de la revisión: k = 2,07 W/(m·K) según la fórmula de Yen a 0 °C, 917 kg/m³, 3,88 W·d/kg. Se mide √(2k/(ρL)) de la página, en mm por √(°C·día).",
+            "reads": "Zhaka et al.: H_I = √(2k_i·θ/(ρ_i·L_i)), θ los grados-día de helada acumulados, y la constante de Stefan a = √(2k_i/(ρ_i·L_i)); para hielo puro 34,12 mm °C^(−0,5) d^(−0,5).",
+            "why": "Comprueba la ley de la raíz y sus unidades: grados-día en kelvin por días, el calor que libera la congelación en vatios-día por kilogramo (la revisión imprime W d⁻¹ kg⁻¹). El hielo de la propia página, 2,22 W/(m·K), da 35,43 mm."
+          },
+          "neumann": {
+            "title": "La solución exacta de Neumann",
+            "setting": "Una semana a −10 °C, con la cara superior del hielo a la temperatura del aire.",
+            "reads": "Wikipedia: s(t) = 2λ√(αt), βλ = e^(−λ²)/(√π·erf λ), β el calor latente entre el calor sensible específico; hielo 916,2 kg/m³, 2,22 W/(m·K), 2,050 kJ/(kg·K) (Engineering ToolBox), L = 333,55 kJ/kg (Wikipedia).",
+            "why": "Comprueba el grosor exacto que la página muestra junto al de Stefan: 29,35 cm, un 1,0 % menos que 29,64 cm. El motor suma erf como serie; el cálculo a mano usa el erf de la biblioteca.",
+            "step": "Un paso desde la fuente: Wikipedia funde hielo a 0 °C desde una pared caliente; aquí el agua a 0 °C se congela desde una fría. Es el mismo problema con las fases intercambiadas: el hielo conduce, su cara superior está a la temperatura del aire y β = L/(c·(0 °C − T_A))."
+          },
+          "windy": {
+            "title": "La regla práctica, lago con viento",
+            "setting": "Una semana a −10 °C en un lago sin nieve.",
+            "reads": "ERDC/CRREL TN 04-3: t_i = C·(AFDD)^0,5, el hielo en pulgadas, AFDD la suma sobre los días de 32 °F menos la media del día en °F; C = 0,8 para un lago con viento y sin nieve.",
+            "why": "Comprueba la conversión a las unidades de la página: −10 °C son 14 °F, 18 °F·días cada día, 126 en la semana; 0,8·√126 = 8,98 pulgadas, 22,81 cm."
+          },
+          "air": {
+            "title": "Hielo solo bajo el aire",
+            "setting": "Una semana a −10 °C sin nieve, en el extremo inferior de la transferencia de calor al aire: h_ia = 10 W/(m²·K).",
+            "reads": "Zhaka et al.: H_I = √((k_i/h_ia)² + 2k_i·θ/(ρ_i·L_i)) − k_i/h_ia, con h_ia entre 10 y 25 W m⁻² °C⁻¹, según el viento (según Ashton).",
+            "why": "Comprueba el grosor que la página muestra con la menor transferencia de calor al aire: 14,83 cm, la mitad de los 29,64 cm de Stefan. El motor escribe la raíz de modo que el hielo fino no pierda cifras."
+          },
+          "snow": {
+            "title": "Hielo bajo la nieve",
+            "setting": "La misma semana con 5 cm de nieve asentada sobre el hielo y el viento de la página, 17,5 W/(m²·K).",
+            "reads": "Zhaka et al.: H_I = √(k_i²·h_e² + 2k_i·θ/(ρ_i·L_i)) − k_i·h_e, h_e = H_S/k_s + 1/h_sa; k_s = 2,22362·ρ_s^1,885 (Yen), 0,23 W m⁻¹ °C⁻¹ a 300 kg m⁻³.",
+            "why": "Comprueba el aislamiento de la nieve: 6,82 cm tras la semana en lugar de 19,56 cm. La revisión deja abierto h_sa en la superficie de la nieve; la página toma para él el h_ia del aire."
+          }
+        }
+      },
+      "symbols": {
+        "ice_H": "grosor del hielo",
+        "ice_k": "conductividad térmica del hielo",
+        "ice_theta_d": "grados-día de helada acumulados",
+        "ice_theta_s": "los grados de helada por su duración",
+        "ice_rho": "densidad del hielo",
+        "ice_L_wd": "calor que libera la congelación, en vatios-día por kilogramo",
+        "ice_L": "calor que libera la congelación",
+        "ice_a": "coeficiente de Stefan",
+        "ice_s": "posición del límite entre hielo y agua",
+        "ice_lambda": "número de Neumann",
+        "ice_alpha": "difusividad térmica del hielo",
+        "ice_t": "tiempo",
+        "ice_beta": "número de Stefan como lo escribe Wikipedia: calor latente entre calor sensible",
+        "ice_c": "capacidad calorífica específica del hielo",
+        "ice_TA": "temperatura del aire",
+        "ice_ti": "grosor del hielo en pulgadas",
+        "ice_C": "coeficiente de la regla",
+        "ice_afdd": "grados-día de helada acumulados",
+        "ice_Ta": "temperatura media del aire del día",
+        "ice_hia": "transferencia de calor del hielo al aire",
+        "ice_he": "resistencia de la nieve y del aire sobre ella",
+        "ice_HS": "espesor de la nieve",
+        "ice_ks": "conductividad térmica de la nieve",
+        "ice_hsa": "transferencia de calor de la nieve al aire",
+        "ice_rhos": "densidad de la nieve"
+      }
+    }
+  }
+}

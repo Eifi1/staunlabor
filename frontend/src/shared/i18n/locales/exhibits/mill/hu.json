@@ -1,0 +1,151 @@
+{
+  "experiments": {
+    "mill": {
+      "top_view": "A malom felülről: középen a főtengely, két kerék a tengelyén, a hajtókar a forgatáshoz, és minden kerék perdülete nyílként",
+      "side_view": "Egy kerék oldalról, a tengelyére merőlegesen: a főtengely, a csukló, a kerék a pálya egy darabján, alatta a mérleg, az erők nyilakként",
+      "at": {
+        "wheels": "Két nehéz kerék áll függőlegesen egy kerek pályán. Mindegyik egy vízszintes tengelyen forog, és minden tengely egy csuklóval egy függőleges főtengelyre van akasztva: a kerék emelkedhet és süllyedhet. Így épülnek azok a malmok, amelyekkel diót, ércet vagy papírhulladékot zúznak.",
+        "turn": "Ha a főtengelyt forgatjuk, a kerekek körbe gördülnek a pályán. A pálya rugókon nyugszik; hogy mennyire süllyed be, mutatja, milyen erősen nyomnak a kerekek – és ez attól függ, milyen gyorsan mennek."
+      },
+      "play": {
+        "title": "A malom",
+        "hint": "Indítsa el a malmot, húzza körbe a hajtókart, vagy állítsa be a főtengely fordulatszámát. Ha a malom áll, a mérleg csak a kerék súlyát mutatja.",
+        "rpm": "A főtengely fordulatszáma",
+        "rpm_unit": "1/perc",
+        "rpm_hint": "Fordulat percenként; nulla alatt a főtengely a másik irányba forog.",
+        "radius": "A kerék sugara",
+        "radius_hint": "A tengelytől a kerék pereméig.",
+        "track": "Távolság a főtengelytől",
+        "track_hint": "A főtengelytől a kerék közepéig, ahol a pályán áll.",
+        "mass": "Egy kerék tömege",
+        "mass_hint": "Minden erőt ugyanannyiszorosára változtat, de a súlyhoz viszonyított arányukat nem.",
+        "shape": "A kerék",
+        "shapes": {
+          "disc": "Tárcsa",
+          "ring": "Gyűrű"
+        },
+        "caption": "Balra felülről, jobbra egy kerék oldalról. A lenti nyilak mutatják, mivel nyomja a kerék a pályát – szürkével a súlya, m·g, színessel a többlet, ΔN –, a csuklónál lévő nyilak pedig, mivel húzza a tengely a főtengelyt: ΔN-nel felfelé és F-fel kifelé. L az egyes kerekek perdülete.",
+        "verdict": "Percenként {{rpm}} fordulatnál a mérleg {{mass}} kg helyett {{scale}} kg-ot mutat: a kerék {{share}} %-kal erősebben nyomja a pályát, mint amennyi a súlya. Fordítva forgatva pontosan ugyanannyival.",
+        "verdict_still": "Ha a főtengely áll, a kerék a súlyával nyomja a pályát, nem többel. Forgassa a főtengelyt, az egyik vagy a másik irányba.",
+        "scale": "Mérleg"
+      },
+      "figures": {
+        "scale": "A mérleg mutatja",
+        "extra": "Több a súlynál",
+        "spin": "A kerék fordulatszáma",
+        "torque": "Giroszkopikus nyomaték",
+        "pull": "Húzás a közép felé",
+        "lift": "Húzás a főtengelyen felfelé",
+        "twice": "Kétszeres súly ettől"
+      },
+      "chart": {
+        "hint": "Milyen erősen nyomja a kerék a pályát a főtengely fordulatszámának függvényében, mindkét irányban; a szaggatott vonal a súlya, a pont a malom most.",
+        "press": "Nyomás a pályára",
+        "rpm": "A főtengely fordulatszáma",
+        "weight": "Súly",
+        "now": "most"
+      },
+      "model": {
+        "intro": "A gördülő kerék a tengelye körül forog. A főtengely körbe viszi a tengelyt, így az az irány is fordul, amely körül a kerék forog – ehhez pedig forgatónyomaték kell.",
+        "rolling": "A kerék csúszás nélkül gördül: a közepe Ω·R sebességgel fut körbe, a pályán lévő pontja áll. Így R/a-szor olyan gyorsan forog, mint a főtengely.",
+        "spin": "A kerék perdülete a tengelye mentén fekszik, és a főtengely felé mutat. Egy tömör tárcsa tehetetlenségi nyomatéka a tengelye körül ½·m·a², egy vékony gyűrűé, amelynek teljes tömege a peremén van, kétszer ennyi: k értéke ½ vagy 1.",
+        "torque": "A főtengely forgatja a tengelyt, és vele a perdületet: iránya másodpercenként Ω-val változik. Ehhez L·Ω forgatónyomaték kell a csuklón átmenő vízszintes egyenes körül, a tengelyre merőlegesen.",
+        "press": "Ezen egyenes körül a csukló szabadon billenni hagyja a tengelyt; forgatónyomatékot nem adhat. A súly lefelé fordítja a kereket, a pálya ellene nyom. A hiányzó forgatónyomatékot csak a pálya adhatja: ΔN-nel többet nyom, R erőkaron – és R kiesik.",
+        "hinge": "Hogy a kerék körbe fusson, a tengely F erővel a közép felé húzza. És mivel semmi sem emelkedik vagy süllyed, a csukló ΔN-nel lefelé tartja a tengelyt: a mérleg többet mutat, a főtengelyt ugyanennyivel megemeli, az egész malom pedig nem lesz nehezebb.",
+        "numbers": "Ebben az elrendezésben a kerék percenként {{spin}} fordulatot tesz meg. A perdülete {{momentum}} kg·m²/s, a főtengely {{torque}} N·m-rel fordítja, és {{track}} m-es erőkaron ez {{extra}} kN-nal több a pályán.",
+        "left_out": "Kimaradt: a kerék szélessége – egy széles henger nem tud körpályán gördülni anélkül, hogy keresztben ne csúszna, és éppen ez őrli az anyagot –, a tengely tömege, a gördülési ellenállás, a levegő, a pálya engedése és a tengely ebből adódó dőlése. A forgás egyenletes. Minden keréknek saját csuklója van: ha két kerék egyetlen, a főtengelyen átmenő merev tengelyen ülne, a nyomatékaik a tengelyben kioltanák egymást, és az csak meghajlana."
+      },
+      "symbols": {
+        "omega": "a kerék forgása a tengelye körül",
+        "Omega": "a főtengely forgása",
+        "R": "a kerék közepének távolsága a főtengelytől",
+        "a": "a kerék sugara",
+        "L": "a kerék perdülete",
+        "Is": "a kerék tehetetlenségi nyomatéka a tengelye körül",
+        "k": "½ a tárcsára, 1 a gyűrűre",
+        "m": "a kerék tömege",
+        "M": "a forgatónyomaték, amely a perdület irányát fordítja",
+        "dN": "a pályára jutó nyomás a súlyon felül",
+        "F": "a tengely húzása a közép felé",
+        "g": "a nehézségi gyorsulás",
+        "Omega2": "a főtengely forgása, amelynél a kerék kétszeres súlyával nyom",
+        "phi": "a főtengely szöge",
+        "psi": "a kerék szöge a tengelye körül",
+        "dt": "egy képkocka ideje"
+      },
+      "sweet": {
+        "ratio": "Ha a többletet elosztjuk a súllyal, kiesik a tömeg és a főtengelytől mért távolság. Marad a kerék sugara és a fordulatszám, négyzeten – ezért nyom a malom fordítva forgatva pontosan ugyanannyit.",
+        "formula": "A többlet a súlyhoz viszonyítva: a tárcsánál feleannyi, mint a gyűrűnél.",
+        "numbers": "Percenként {{rpm}} fordulatnál egy {{radius}} m sugarú tárcsa {{disc}} %-kal nyom többet, mint a súlya, egy ugyanakkora gyűrű {{ring}} %-kal – kétszer annyit, mert teljes tömege a peremén van.",
+        "twice_formula": "Milyen gyorsan kell forognia a főtengelynek, hogy a kerék kétszeres súlyával nyomjon.",
+        "twice": "A tárcsa percenként {{disc}} fordulattól nyom kétszeres súlyával, a gyűrű pedig {{ring}} fordulattól. A nagy kerekeknek kevesebb kell: a fordulatszám a sugár négyzetgyökével csökken.",
+        "magnus": "Egy példa Kurt Magnus pörgettyűkről szóló könyvéből (1971): egy 20 cm sugarú kerék, percenként 100-szor körbevezetve, a súlyán felül már a súlyánál nagyobb többlettel nyomja a pályát – {{share}} %-kal többel.",
+        "chart_hint": "A kétszeres súlyhoz tartozó fordulatszám a kerék sugarának függvényében, a tárcsára és a gyűrűre; a pont a kerék most."
+      },
+      "computed": {
+        "system": "Itt nincs megoldandó differenciálegyenlet: egyenletes forgásnál minden erő zárt képlet. A rajz minden képkockánál Ω·Δt-vel továbbfordítja a főtengelyt, a kereket pedig ω·Δt-vel a tengelye körül:",
+        "step": "A főtengely és a kerék szöge egy képkocka után.",
+        "hand": "Ha a hajtókart húzzuk, a főtengely szöge követi a kezet, a fordulatszám pedig az, amit a kéz nagyjából az utolsó negyed másodpercben tartott.",
+        "check": "Ugyanezek a képletek szerepelnek Pythonban (a számítómotorban) és a böngészőben; mindkettőnek ugyanazokat a számokat kell adnia."
+      }
+    },
+    "checks": {
+      "cases": {
+        "mill": {
+          "spin": {
+            "title": "Milyen gyorsan gördül a kerék",
+            "setting": "Az oldal malma: egy 50 cm sugarú, egytonnás tárcsa 80 cm-re a főtengelytől, percenként 30 fordulat.",
+            "reads": "Ha a kerék csúszás nélkül gördül, a közepe Ω·R sebességgel halad, a pályán lévő pereme pedig áll: ω = Ω·R/a.",
+            "why": "Azt a számot ellenőrzi, amelyre minden más épül: másodpercenként 5,03, percenként 48 fordulat."
+          },
+          "magnus": {
+            "title": "Magnus példája",
+            "setting": "Egy 20 cm sugarú tárcsa, percenként 100 fordulat.",
+            "reads": "Tömör tárcsára a többlet a súlyhoz viszonyítva a·Ω²/(2g), függetlenül a főtengelytől mért távolságtól és a tömegtől.",
+            "why": "A többletet egy szakirodalmi példával veti össze: a súly 1,118-szerese, tehát több a súlynál, ahogy a forrás mondja."
+          },
+          "twice": {
+            "title": "Kétszeres súllyal",
+            "setting": "Az oldal tárcsája olyan gyorsan forgatva, hogy kétszeres súlyával nyom.",
+            "reads": "Ha a pálya kétszeres súllyal nyom, a többlet az erőkaron épp m·g·R-t ad; L·Ω = ½·m·a·R·Ω²-tel ebből Ω = √(2g/a).",
+            "why": "Azt a fordulatszámot ellenőrzi, amelyet az oldal a kétszeres súlyra ad: percenként 59,81."
+          },
+          "ring": {
+            "title": "Gyűrű tárcsa helyett",
+            "setting": "Az oldal malma egy ugyanakkora tömegű és méretű vékony gyűrűvel.",
+            "reads": "A gyűrű teljes tömege a peremén van: tehetetlenségi nyomatéka m·a², kétszer annyi, mint a tárcsáé, és így a többlet is.",
+            "why": "A gyűrű többletét ellenőrzi: a súly 0,5032-szerese, kétszer annyi, mint a tárcsáé.",
+            "step": "Az első forrás N = C·ψ̇²/r-t ad egy olyan kerékre, amelynek tehetetlenségi nyomatéka a tengelye körül C; behelyettesítve a vékony gyűrű C = m·r²-ét a másodikból, osztva G = m·g-vel."
+          },
+          "couple": {
+            "title": "A csukló lefelé tartja a tengelyt",
+            "setting": "Az oldal malma.",
+            "reads": "A főtengely Ω-val fordítja az L perdületet: ehhez Ω·L forgatónyomaték kell. A pálya és a csukló erőpárként adja R erőkaron: a pálya ΔN-nel többet nyom, a csukló ΔN-nel lefelé húz.",
+            "why": "Azt ellenőrzi, hogy a pályára jutó többlet és a csukló húzása az R erőkaron át megfelel a giroszkopikus nyomatéknak: 2467 N.",
+            "step": "Tatum τ = Ω × L képlete minden olyan perdületre érvényes, amelyet egy Ω forgás magával visz; itt L = I·ω, a tárcsa I = ½·m·a²-ével (harmadik forrás) és a gördülésből adódó ω-val (negyedik). Hogy a csukló nem ad nyomatékot és lefelé húz, azt a második mondja; az R erőkaron ható erőpár az egyetlen lépés."
+          },
+          "pull": {
+            "title": "Húzás a közép felé",
+            "setting": "Az oldal malma: egy tonna, 80 cm-re a főtengelytől, percenként 30 fordulat.",
+            "reads": "A kerék közepe körpályán fut: ehhez m·R·Ω² centripetális erő kell, és ezt a tengely adja.",
+            "why": "Azt a húzóerőt ellenőrzi, amelyet az oldal megad: 7896 N."
+          }
+        }
+      },
+      "symbols": {
+        "mill_omega": "a kerék forgása a tengelye körül",
+        "mill_Omega": "a főtengely forgása",
+        "mill_R": "a kerék közepének távolsága a főtengelytől",
+        "mill_a": "a kerék sugara",
+        "mill_dN": "a pályára jutó nyomás a súlyon felül",
+        "mill_m": "a kerék tömege",
+        "mill_Omega2": "a főtengely forgása, amelynél a kerék kétszeres súlyával nyom",
+        "mill_Is_ring": "a vékony gyűrű tehetetlenségi nyomatéka a tengelye körül",
+        "mill_Is": "a tárcsa tehetetlenségi nyomatéka a tengelye körül",
+        "mill_hold": "a többlet a pályán és a csukló lefelé húzása",
+        "mill_L": "a kerék perdülete",
+        "mill_F": "a tengely húzása a közép felé"
+      }
+    }
+  }
+}

@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/mercury";
 import { ExhibitFrame } from "./exhibit-frame";
 import { MercuryComputed, MercuryModel, MercuryTrick } from "./mercury-sections";
 import { LENS_DEG, lensOffset, SkyView } from "./mercury-views";
@@ -87,6 +88,7 @@ export function MercuryPage() {
   return (
     <ExhibitFrame
       exhibit="mercury"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.mercury.at.sun")}</p>

@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "rijke": {
+      "at": {
+        "tubes": "Unos tubos verticales están uno junto a otro, abiertos arriba y abajo. En cada uno hay una rejilla de alambre que se calienta eléctricamente hasta ponerse al rojo. Según su longitud, cada tubo aúlla con un tono distinto: un órgano tocado por aire caliente.",
+        "grid": "Con la rejilla a un cuarto de la longitud sobre el extremo inferior, el tubo aúlla mientras la rejilla esté caliente. Con la rejilla en el centro o en la mitad superior, el tubo se queda en silencio, por mucho que brille la rejilla. ¿Dónde debe estar, y por qué allí?"
+      },
+      "view": "El tubo vertical con la rejilla calentada, el aire fresco debajo y el caliente encima; al lado la onda estacionaria, presión y movimiento del aire. La rejilla se puede desplazar.",
+      "play": {
+        "title": "Desplazar la rejilla",
+        "hint": "Suba o baje la rejilla caliente en el tubo, en el dibujo o con el control. ¿Dónde aúlla el tubo, dónde se queda en silencio?",
+        "grid": "Altura de la rejilla",
+        "grid_hint": "A qué altura está la rejilla sobre el extremo inferior del tubo. Las marcas señalan un cuarto y la mitad de la longitud. La página no calcula más arriba de tres cuartos.",
+        "heat": "Calentar la rejilla",
+        "heat_hint": "La rejilla brilla y calienta el aire que la atraviesa. Apagada, el tubo enmudece.",
+        "warming": "Calentamiento del aire",
+        "warming_hint": "Cuánto más caliente sale el aire de la rejilla que cuando llegó. Más calor arrastra más aire por el tubo y requiere más potencia.",
+        "sound_hint": "Toca el tono del tubo como un seno puro, tan fuerte como la oscilación dibujada.",
+        "volume": "Volumen",
+        "caption": "El tubo vertical, dibujado más ancho de lo que es. Abajo fluye aire fresco (azul) hacia la rejilla, arriba sube el caliente (naranja), dibujado diez veces más lento de lo que fluye. A la derecha la onda estacionaria, ralentizada como la mostraría una lámpara estroboscópica: la presión oscila más en el centro, el aire en los extremos. La oscilación crece y se apaga con la tasa calculada; la página no calcula cuán fuerte suena el tubo.",
+        "pressure": "Presión",
+        "motion": "Aire",
+        "tone": "Tono",
+        "growth": "Tasa de crecimiento",
+        "power": "Potencia de calefacción",
+        "draft": "Corriente ascendente",
+        "verdict": "El tubo aúlla con la rejilla entre {{lowest}} y {{highest}} cm sobre su extremo inferior, con más fuerza a {{best}} cm, algo más de un cuarto de su longitud. En el centro y más arriba se queda en silencio, por mucho que caliente.",
+        "verdict_none": "Con este calentamiento el tubo no aúlla en ninguna parte: el calor excita la oscilación más débilmente de lo que las pérdidas la amortiguan. Caliente más; en la mitad superior seguirá en silencio.",
+        "onset": "Calentamiento necesario aquí",
+        "onset_w": "Potencia para ello",
+        "tenfold": "Diez veces más fuerte en"
+      },
+      "chart": {
+        "rate": "Tasa",
+        "place": "Altura de la rejilla",
+        "drive": "Excitación por el calor",
+        "losses": "Pérdidas",
+        "sounds": "Aquí aúlla el tubo",
+        "here": "Usted está aquí",
+        "caption": "Cuánto excita el calor la oscilación, según la altura de la rejilla, con {{warming}} K de calentamiento. Donde la excitación supera las pérdidas (a trazos), el tubo aúlla: la superficie. En la mitad superior es negativa: allí el calor amortigua."
+      },
+      "change": {
+        "title": "Cambiar el tubo",
+        "hint": "Otro tubo, otra sala.",
+        "length": "Longitud del tubo",
+        "length_hint": "Un tubo más largo suena más grave. También cuesta más excitarlo: el calor llega con un retraso fijo, y este es una parte menor de su oscilación más lenta.",
+        "diameter": "Diámetro",
+        "diameter_hint": "Un tubo más ancho suena algo más grave, pues crece su corrección de extremo, y necesita más potencia para el mismo calentamiento. El tubo sigue siendo al menos cinco veces más largo que ancho.",
+        "air": "Temperatura del aire",
+        "air_hint": "El aire de la sala y del tubo. Más cálido, el tubo suena más agudo, con la raíz de la temperatura absoluta.",
+        "losses": "Pérdidas",
+        "losses_hint": "Con qué rapidez se apaga una oscilación sin calor: por rozamiento en la pared y por el sonido que emiten los extremos abiertos. La página toma 10 por segundo, una elección propia.",
+        "tone": "Tono",
+        "end": "Corrección por extremo",
+        "onset": "Calentamiento necesario a un cuarto",
+        "onset_w": "Potencia para ello"
+      },
+      "model": {
+        "intro": "Un tubo abierto arriba y abajo es un tubo de órgano. En su tono más grave oscila media onda entre los extremos. La presión oscila más en el centro y apenas en los extremos abiertos, donde está el aire exterior. El aire, en cambio, sube y baja más en los extremos y nada en el centro.",
+        "tone": "El tono de un tubo abierto: media onda sobre la longitud L′. El nodo de presión queda un poco fuera de cada extremo, 0,6133 radios (Levine y Schwinger). El propio tubo de Rijke, de 80 cm de largo y 3,5 cm de ancho, a 20 °C: 343,2 m/s, 1,07 cm más por extremo, 208,9 Hz. Sin la corrección de extremo serían 214,5 Hz: la corrección baja el tono un 2,6 %. De 0 °C a 40 °C el tono sube un 7,1 %, de 201,7 a 215,9 Hz.",
+        "rayleigh": "¿Por qué aúlla el tubo? Lord Rayleigh: el calor aportado al aire en el momento de su mayor compresión excita la oscilación; aportado en el momento de mayor enrarecimiento, la amortigua. La rejilla caliente cede más calor cuanto más rápido pasa aire fresco. La corriente lleva el aire hacia arriba de forma constante, la oscilación lo mece arriba y abajo: el calor oscila con él, con un pequeño retraso. Ese retraso pone parte del calor al compás de la presión.",
+        "drive": "Con qué rapidez excita el calor la oscilación, por segundo. El último factor es presión por movimiento del aire en la rejilla: positivo abajo, nulo en el centro, donde el aire no oscila, negativo arriba, donde el calor amortigua. Es máximo 5,4 mm por debajo de un cuarto de la longitud, a 19,5 cm; las correcciones de extremo lo bajan.",
+        "losses": "Sin calor toda oscilación se apaga: el aire roza la pared y los extremos abiertos emiten sonido. La página lo reúne en una única tasa δ, 10 por segundo, una elección propia.",
+        "growth": "Si la excitación supera las pérdidas, un soplo de sonido crece por sí solo y el tubo aúlla.",
+        "numbers": "Si la rejilla calienta el aire 500 K, el tubo de Rijke aúlla con la rejilla entre 11,3 y 30,0 cm, con más fuerza a 20,9 cm. A 20 cm el sonido crece a 3,2 por segundo y en 0,72 s es diez veces más fuerte; la calefacción da allí 1030 W, más o menos el kilovatio que necesitaba Rijke. A 800 K la zona va de 6,8 a 33,9 cm; por debajo de 353 K el tubo no aúlla en absoluto a 20 cm. En el centro el calor no excita nada, más arriba amortigua: a 60 cm toda oscilación muere a 32,8 por segundo."
+      },
+      "symbols": {
+        "f": "tono del tubo",
+        "c": "velocidad del sonido en el aire del tubo",
+        "l": "longitud del tubo",
+        "l_eff": "longitud con las correcciones de extremo",
+        "r": "radio del tubo",
+        "theta": "temperatura del aire",
+        "drive": "excitación por el calor",
+        "omega": "frecuencia angular del tono",
+        "tau": "retraso del calor respecto al movimiento del aire",
+        "warming": "calentamiento del aire en la rejilla",
+        "room": "temperatura absoluta del aire",
+        "x": "altura de la rejilla sobre el extremo inferior",
+        "end": "corrección por extremo",
+        "growth": "tasa de crecimiento: positiva, el sonido crece; negativa, se apaga",
+        "losses": "pérdidas: con qué rapidez se apaga una oscilación sin calor",
+        "draft": "velocidad del aire fresco que sube hacia la rejilla",
+        "discharge": "coeficiente de descarga, 0,65",
+        "gravity": "aceleración de la gravedad",
+        "column": "altura de la columna de aire caliente sobre la rejilla",
+        "power": "potencia de calefacción",
+        "rho": "densidad del aire de la sala",
+        "cp": "capacidad calorífica del aire a presión constante",
+        "area": "sección del tubo",
+        "heat": "calor de la rejilla: su oscilación y su media",
+        "swing": "oscilación de la velocidad del aire en la rejilla",
+        "t": "tiempo",
+        "wire": "diámetro del alambre, 0,5 mm",
+        "s": "valor propio de la oscilación: su parte real el crecimiento, su parte imaginaria la frecuencia angular",
+        "k": "intensidad del acoplamiento entre calor y oscilación",
+        "a": "oscilación dibujada, como fracción de su tamaño completo"
+      },
+      "computed": {
+        "system": "Se calcula en su navegador, con las mismas fórmulas que el motor de cálculo del sitio. El tono del tubo es una de sus oscilaciones propias; el calor desplaza su valor propio, y cuando su parte real se vuelve positiva, la oscilación crece. Lo que lleva el calor a la rejilla es la corriente ascendente.",
+        "draft": "La columna de aire caliente sobre la rejilla, de altura h, aspira aire por abajo como una chimenea (el efecto chimenea, con C = 0,65). La calefacción da a ese aire su calor. Una rejilla más baja tiene encima una columna más alta, aspira más aire y necesita más potencia para el mismo calentamiento: a 500 K, 1190 W abajo del todo, 1030 W a 20 cm, 595 W a 60 cm. A 20 cm el aire sube a 1,77 m/s.",
+        "lag": "El calor de un alambre crece con la raíz de la velocidad del aire que lo rodea (ley de King): si la velocidad oscila en una fracción, el calor oscila la mitad. Lo sigue con retraso, τ = 0,2 d/ū (Lighthill); el alambre tiene 0,5 mm, una elección propia. A 20 cm y 500 K son 4,2° de una oscilación: poco, pero suficiente.",
+        "root": "Referido al modo más grave del tubo, esto da una ecuación para s con una solución cerca de iω: su parte imaginaria es el tono, su parte real el crecimiento. En primer orden, la parte real es exactamente la excitación D de arriba; la solución exacta, buscada por el método de Newton, se aparta de ella menos de una milésima a 20 cm.",
+        "swell": "Cuán fuerte suena el tubo no lo dice el modelo, porque es lineal. Por eso la oscilación dibujada a crece con la tasa g desde un ruido de una milésima y se mantiene a su tamaño completo, la forma más sencilla de una oscilación que arranca sola; o se apaga con g. Ambas son fórmulas cerradas, así que cada fotograma es exacto, dure lo que dure.",
+        "drawing": "El dibujo muestra el tubo más ancho de lo que es y la onda estacionaria ralentizada, como la mostraría una lámpara estroboscópica junto al tono; el aire fluye diez veces más lento de lo que lo haría.",
+        "left_out": "Se omite: el aire caliente sobre la rejilla, que sube el tono de un tubo real y desplaza su mejor lugar (la página toma todo el tubo a la temperatura de la sala); la parte del calor al compás del movimiento del aire, que también desplaza el tono; la pared que enfría el aire caliente; las pérdidas como una sola tasa; la resistencia de la rejilla a la corriente y su calor por conducción y radiación; cuán fuerte suena el tubo (Heckl halló que el calor deja de responder de forma lineal en cuanto el aire oscila un tercio de la corriente); los tonos más agudos del tubo. Por encima de tres cuartos de la altura la página no calcula: allí la columna caliente es tan corta que la corriente casi se detiene."
+      },
+      "sweet": {
+        "trick": "El truco: la rejilla necesita dos cosas a la vez. El aire debe oscilar allí para que su calor oscile, sobre todo en los extremos. Y la presión debe oscilar allí para que el calor la impulse, sobre todo en el centro. El producto de ambas es máximo a un cuarto. En la mitad superior el aire oscila contra la presión: allí el calor llega en el momento equivocado y amortigua.",
+        "numbers": "Por eso el lugar de la rejilla no es delicado mientras esté en la mitad inferior: a 500 K el tubo de Rijke aúlla de 11,3 a 30,0 cm. En la página el mejor lugar está a 20,9 cm, un 4,5 % por encima del cuarto, porque más arriba la corriente es más débil y el calor llega algo más tarde.",
+        "sources": "Rijke lo descubrió en 1859 con un tubo de vidrio de unos 0,8 m de largo y 3,5 cm de diámetro, la malla a unos 20 cm del extremo; calentada eléctricamente necesitaba cerca de 1 kW. Lord Rayleigh lo explicó con su criterio. Con 1 kW a 20 cm, la rejilla de la página calienta el aire 488 K, y el sonido crece a 2,9 por segundo."
+      },
+      "trick": {
+        "pressure": "Presión",
+        "motion": "Movimiento del aire",
+        "product": "Presión × movimiento del aire",
+        "share": "Fracción del máximo",
+        "place": "Altura en el tubo",
+        "caption": "Cuánto oscilan la presión y el aire en el modo más grave, según la altura en el tubo, y su producto (a trazos): positivo abajo, máximo a un cuarto, nulo en el centro, negativo arriba."
+      }
+    },
+    "checks": {
+      "cases": {
+        "rijke": {
+          "tone": {
+            "title": "El tono del tubo de Rijke",
+            "setting": "El tubo de Rijke, de 80 cm de largo y 3,5 cm de ancho, a 20 °C.",
+            "reads": "Un tubo abierto por ambos extremos contiene media onda a lo largo; sus extremos abiertos son nodos de presión. Un tubo de anchura finita actúa como algo más largo, 0,6133 radios por extremo (Levine y Schwinger). A 20 °C el sonido viaja a 343,2 m/s.",
+            "why": "Comprueba el tono que toca la página: 208,90 Hz frente a 208,89 Hz a mano. Los 343,2 m/s de la tabla son los 343,215 m/s de la página, redondeados."
+          },
+          "warm": {
+            "title": "Una sala más cálida",
+            "setting": "El tubo de Rijke a 40 °C en lugar de 0 °C.",
+            "reads": "La velocidad del sonido en aire seco crece con la raíz cuadrada de la temperatura absoluta, c ≈ 331,32 m/s × √(1 + θ/273,15), y el tono de un tubo con ella.",
+            "why": "Comprueba cómo sube el tono con la temperatura: de 0 °C a 40 °C en el factor √(313,15/273,15) = 1,0707, igual que a mano."
+          },
+          "middle": {
+            "title": "La rejilla en el centro",
+            "setting": "El tubo de Rijke, la rejilla a 40 cm, en el centro, calentando el aire 500 K.",
+            "reads": "En el centro el modo más grave tiene su mayor presión, pero allí el aire no oscila. Una fuente de calor en el centro no nota ningún movimiento del aire, su calor no oscila, y no puede ni excitar ni amortiguar el sonido.",
+            "why": "Comprueba el cero en el centro: la excitación de la página es nula allí, salvo la última cifra de sin(π)."
+          },
+          "quarter": {
+            "title": "El mejor lugar",
+            "setting": "El tubo de Rijke, calentando el aire 500 K.",
+            "reads": "El criterio de Rayleigh: el calor aportado en el momento de mayor compresión excita la oscilación. Si el calor sigue al movimiento del aire con un poco de retraso, el producto de presión y calor es máximo hacia un cuarto de la longitud.",
+            "why": "Comprueba dónde encuentra la página el mejor lugar para la rejilla: a 20,9 cm en vez de 20,0 cm, un 4,5 % más arriba. Las fuentes dicen «aproximadamente» un cuarto. Las correcciones de extremo bajan el lugar 5,4 mm, la corriente lo sube 1,4 cm: más arriba es más débil y el calor llega más tarde. Por eso el caso admite un 5 %."
+          },
+          "upper": {
+            "title": "La mitad superior",
+            "setting": "El tubo de Rijke, la rejilla a 60 cm, calentando el aire 800 K.",
+            "reads": "Con la rejilla en la mitad superior el tubo está en silencio. Si se introduce una llama desde abajo, el sonido crece hasta más o menos un cuarto, luego disminuye y desde la mitad desaparece.",
+            "why": "Comprueba la mitad muda: la página lee el crecimiento en 60 lugares desde el centro hasta tres cuartos de la altura y con 40 calentamientos de 20 a 800 K; en ninguna parte aúlla el tubo."
+          },
+          "rijke": {
+            "title": "El propio tubo de Rijke",
+            "setting": "El tubo de Rijke, la rejilla a 20 cm, calentada con 1 kW: el aire calentado 488 K.",
+            "reads": "Rijke usó un tubo de vidrio de unos 0,8 m de largo y 3,5 cm de diámetro, con una malla de alambre a unos 20 cm de un extremo, en la mitad inferior. Calentada eléctricamente necesitaba cerca de 1 kW, y el sonido no cesaba.",
+            "why": "Comprueba que el tubo de Rijke aúlla con su calefacción: con 1 kW el sonido de la página crece a 2,9 por segundo, y aúlla desde 678 W.",
+            "step": "Las pérdidas de 10 por segundo y el alambre de 0,5 mm son una elección propia de la página; por eso el caso comprueba el orden de magnitud, no el vatio."
+          }
+        }
+      },
+      "symbols": {
+        "rijke_f": "tono del tubo",
+        "rijke_n": "número del modo, 1 para el más grave",
+        "rijke_v": "velocidad del sonido",
+        "rijke_L": "longitud del tubo",
+        "rijke_Lp": "longitud con las correcciones de extremo",
+        "rijke_r": "radio del tubo",
+        "rijke_c": "velocidad del sonido en aire seco",
+        "rijke_theta": "temperatura del aire",
+        "rijke_I": "integral de Rayleigh: presión por la oscilación del calor, promediada en una oscilación",
+        "rijke_T": "duración de una oscilación",
+        "rijke_p": "oscilación de presión",
+        "rijke_q": "oscilación del calor cedido",
+        "rijke_u": "oscilación de la velocidad del aire",
+        "rijke_tau": "retraso del calor",
+        "rijke_x": "altura de la rejilla sobre el extremo inferior",
+        "rijke_count": "número de lugares donde el tubo aúlla",
+        "rijke_P": "potencia de calefacción",
+        "rijke_g": "tasa de crecimiento del sonido"
+      }
+    }
+  }
+}

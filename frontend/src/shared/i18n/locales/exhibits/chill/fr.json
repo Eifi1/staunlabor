@@ -1,0 +1,189 @@
+{
+  "experiments": {
+    "chill": {
+      "at": {
+        "report": "Un bulletin météo d’hiver : −5 °C, vent de 30 km/h, ressenti −13 °C. Ce chiffre apparaît dans toutes les applis météo dès qu’il fait froid et venteux – et dans le vent, le froid mord vraiment plus fort au visage que dans l’air calme.",
+        "question": "Que signifie ce chiffre ? Le vent rend-il l’air plus froid ? Suspendez un thermomètre à côté du visage, dans le même vent : qu’indique-t-il ?"
+      },
+      "play": {
+        "title": "Le visage dans le vent",
+        "hint": "Réglez la température de l’air et le vent. Les flèches montrent combien de chaleur la peau cède, la couleur du visage à quel point la peau est chaude.",
+        "air": "Température de l’air",
+        "air_hint": "Telle que la mesure la station météo, à l’ombre. La formule vaut jusqu’à 10 °C.",
+        "wind": "Vent",
+        "wind_hint": "À 10 m de hauteur, tel que le mesure la station météo ; les traits sous la piste sont les forces de l’échelle de Beaufort. La formule vaut à partir de 4,8 km/h.",
+        "face_view": "Un visage de profil dans le vent à {{air}} °C et {{wind}} km/h ; la peau est à {{skin}} °C et perd {{loss}} W par mètre carré. À côté pend un thermomètre dans le même vent.",
+        "path_view": "Le chemin de la chaleur : de 38 °C à l’intérieur, à travers les tissus, jusqu’à la peau à {{skin}} °C, puis à travers la couche d’air jusqu’à l’air à {{air}} °C ; en tirets, la même peau en marchant dans l’air calme à {{felt}} °C.",
+        "air_at": "Air {{air}} °C",
+        "wind_at": "Vent {{wind}} km/h · force {{force}}",
+        "skin_at": "Peau {{skin}} °C",
+        "still_at": "air calme {{felt}} °C",
+        "tissue": "Tissus",
+        "air_layer": "Couche d’air",
+        "caption_face": "L’air contourne la tête ; les lignes derrière elle passent sur les côtés. Les flèches sont aussi longues que la perte de chaleur de la peau dans le modèle.",
+        "caption_path": "À l’intérieur, 38 °C ; les tissus freinent la chaleur, l’air devant la peau l’emporte. Dans le vent (trait plein), la couche d’air chaud est mince ; en tirets, la même peau en marchant dans un air calme qui prend autant de chaleur : la température ressentie de ce modèle.",
+        "status": "À {{air}} °C et {{wind}} km/h ({{force}}), le visage perd autant de chaleur qu’en marchant dans de l’air calme à {{felt}} °C.",
+        "risk": {
+          "none": "Aucun risque de gelure : l’air est au-dessus de 0 °C, et la peau ne peut geler qu’en dessous.",
+          "low": "Risque faible : un peu plus d’inconfort.",
+          "moderate": "Risque modéré : qui reste longtemps dehors sans protection risque l’hypothermie et les gelures.",
+          "high": "Risque élevé :",
+          "very_high": "Risque très élevé :",
+          "severe": "Risque grave :",
+          "extreme": "Risque extrême :"
+        },
+        "freeze": "La peau exposée peut geler en {{low}} à {{high}} minutes.",
+        "freeze_under": "La peau exposée peut geler en moins de {{high}} minutes.",
+        "gusts": "Par vent soutenu de plus de 50 km/h, cela peut aller plus vite.",
+        "thermometer": "Le thermomètre indique {{air}} °C, la température de l’air – dans le vent comme dans l’air calme. Il n’a pas de chaleur propre que le vent pourrait emporter ; le vent l’amène seulement plus vite à la température de l’air."
+      },
+      "beaufort": {
+        "1": "très légère brise",
+        "2": "légère brise",
+        "3": "petite brise",
+        "4": "jolie brise",
+        "5": "bonne brise",
+        "6": "vent frais",
+        "7": "grand frais",
+        "8": "coup de vent",
+        "9": "fort coup de vent",
+        "10": "tempête"
+      },
+      "figures": {
+        "felt": "Température ressentie",
+        "force": "Force (Beaufort)",
+        "skin": "Peau (modèle)",
+        "loss": "Perte de chaleur (modèle)",
+        "thermometer": "Thermomètre dans le vent"
+      },
+      "chart": {
+        "title": "Température ressentie et vent",
+        "hint": "La température ressentie selon la formule en fonction du vent, pour un air de 10 à −50 °C. Les lignes rouges marquent le début des bandes d’Environnement Canada : à partir de là, la peau exposée peut geler en autant de minutes.",
+        "felt": "Température ressentie",
+        "wind": "Vent",
+        "air": "Air {{t}} °C",
+        "here": "Ici ({{air}} °C)",
+        "zone": {
+          "high": "−28 : 10–30 min",
+          "very_high": "−40 : 5–10 min",
+          "severe": "−48 : 2–5 min",
+          "extreme": "−55 : < 2 min"
+        }
+      },
+      "model": {
+        "intro": "Un thermomètre dans le vent indique, au bout d’un moment, exactement la température de l’air. Un visage non : il est chaud à l’intérieur et cède sans cesse de la chaleur. Devant la peau se trouve une fine couche d’air réchauffé ; le vent l’emporte, la peau se refroidit et le visage perd davantage de chaleur.",
+        "index": "Les services météorologiques du Canada, des États-Unis et du Royaume-Uni calculent avec cette formule depuis novembre 2001, T en °C, V en km/h à 10 m de hauteur. Elle vaut à 10 °C ou moins et à partir de 4,8 km/h. À −5 °C et 30 km/h, elle donne −13,0 °C ; à −20 °C et 30 km/h, −32,6 °C, annoncé −33 : les services météo arrondissent au degré entier. À 30 km/h, chaque degré d’air fait 1,30 degré ressenti.",
+        "path": "Derrière la formule se trouve un modèle de visage (Bluestein et Osczevski) : le côté au vent d’un cylindre de 18 cm de diamètre. La chaleur s’écoule de l’intérieur, à 38 °C, à travers les tissus jusqu’à la peau, puis de là vers l’air par convection et par rayonnement, côte à côte. Les tissus la freinent avec R = 0,091 m²·K/W, le 95e centile d’un essai sur douze volontaires, adapté aux personnes moins entraînées.",
+        "convection": "Au visage souffle les deux tiers du vent de la station, plus la propre allure du marcheur, 1,34 m/s contre le vent. Combien de chaleur l’air emporte, la corrélation de Churchill et Bernstein pour un cylindre en travers du vent le dit, avec l’air à 0 °C (Pr = 0,711) : en marchant seulement, h_c = 10,1 W/(m²·K) ; à 30 km/h, 27,6.",
+        "radiation": "La peau (ε = 0,98) rayonne en plus vers un environnement aussi froid que l’air, sans soleil : à −5 °C et 30 km/h, h_r = 4,6 W/(m²·K).",
+        "felt": "La température ressentie T_f est la température de l’air calme – seulement l’allure de la marche – dans lequel la même peau perd autant de chaleur. À −5 °C et 30 km/h, la peau du modèle est à 6,0 °C et perd 352 W par mètre carré ; elle en perdrait autant en marchant dans de l’air calme à −18,7 °C. Sans vent, le modèle ressent exactement la température de l’air.",
+        "differ": "Ce modèle est donc 5,7 °C plus froid que la formule. Bluestein et Osczevski ont calculé la convection à la joue, à 50° de la direction du vent, où elle vaut à peu près la moyenne sur les 160° avant du cylindre. La corrélation d’ici fait la moyenne sur tout le cylindre et croît plus vite avec le vent. C’est pourquoi la forme concorde, pas la taille : toutes deux se refroidissent avec le vent, d’abord fortement, puis moins ; à 5 km/h le modèle est 1,8 °C sous la formule, à 30 km/h 5,7 °C."
+      },
+      "symbols": {
+        "t_wc": "température ressentie (indice de refroidissement éolien)",
+        "t": "température de l’air",
+        "v": "vent à 10 m de hauteur",
+        "q": "perte de chaleur de la peau par unité de surface",
+        "t_i": "température intérieure, 38 °C",
+        "r": "résistance thermique des tissus, 0,091 m²·K/W",
+        "h_c": "coefficient de transfert thermique par convection",
+        "h_r": "coefficient de transfert thermique par rayonnement",
+        "t_s": "température de la peau",
+        "nu": "nombre de Nusselt : le transfert thermique sans unité",
+        "re": "nombre de Reynolds",
+        "pr": "nombre de Prandtl de l’air, 0,711",
+        "k": "conductivité thermique de l’air",
+        "d": "diamètre du cylindre, 0,18 m",
+        "v_face": "air au visage",
+        "nu_air": "viscosité cinématique de l’air",
+        "epsilon": "émissivité de la peau, 0,98",
+        "sigma": "constante de Stefan-Boltzmann",
+        "t_kelvin": "peau et air en kelvins",
+        "h_0": "coefficients de transfert thermique en marchant dans l’air calme",
+        "t_f": "température ressentie du modèle"
+      },
+      "sweet": {
+        "thermometer": "L’astuce : la température ressentie n’est la température de rien. C’est une perte de chaleur, exprimée en degrés. Un thermomètre dans le vent se refroidit jusqu’à la température de l’air, pas plus bas, seulement plus vite ; un visage est à 38 °C à l’intérieur, et sa peau reste toujours plus chaude que l’air. La peau ne peut donc geler que si l’air lui-même est sous 0 °C.",
+        "limit": "Et plus de vent refroidit de moins en moins : à −5 °C, passer de 5 à 10 km/h fait 2,0 °C, passer de 30 à 60 km/h seulement 2,7 °C. Les tissus sous la peau freinent : même dans le vent le plus fort, le visage à −5 °C perd au plus (38 − T)/R = 473 W par mètre carré.",
+        "chart_hint": "La température ressentie à {{air}} °C en fonction du vent, selon la formule et selon le modèle du visage. Sans vent, le modèle ressent l’air ; la formule commence à 4,8 km/h. Les deux baissent d’abord fortement, puis moins, le modèle plus bas. En tirets : la limite du modèle par un vent sans fin, {{limit}} °C."
+      },
+      "trick": {
+        "index": "Formule des services météo",
+        "model": "Modèle du visage",
+        "limit": "vent sans fin",
+        "here": "Ici",
+        "felt": "Température ressentie",
+        "wind": "Vent"
+      },
+      "computed": {
+        "system": "Rien n’est calculé ici pas à pas dans le temps. La température ressentie est la formule des services météo, une formule fermée. Le modèle du visage cherche deux équilibres : la peau à laquelle il arrive par les tissus autant de chaleur que l’air et le rayonnement en emportent, et l’air calme dans lequel la même peau en perd autant. La page trouve les deux comme Bluestein et Osczevski : elle réinjecte la dernière réponse, 40 fois, jusqu’à ce que plus rien ne change.",
+        "data": "Les chiffres du visage sont ceux de Bluestein et Osczevski : 18 cm, 38 °C à l’intérieur, 0,091 m²·K/W, 1,34 m/s et les deux tiers du vent. L’air prend ses valeurs à 0 °C et 1 bar dans l’Engineering ToolBox (ν = 13,49 mm²/s, k = 24,35 mW/(m·K), Pr = 0,711), la peau ε = 0,98 dans la table de Wikipédia (0,97 à 0,999). Les bandes de risque et les minutes avant la gelure sont celles d’Environnement Canada, les forces du vent celles de l’échelle de Beaufort.",
+        "check": "Les tests comparent la formule aux tables de Bluestein et Osczevski et d’Environnement Canada, et à la formule du service météo américain en °F et en miles par heure ; sur toute la plage de la page, les deux s’écartent d’au plus 0,11 °F. La table d’Environnement Canada diffère en un point : à −30 °C et 30 km/h elle indique −45, là où la formule donne −45,6, arrondi −46. Les tests résolvent une seconde fois les équilibres du visage par dichotomie et vérifient que sans vent le modèle ressent l’air. Le calcul se fait dans votre navigateur, avec les mêmes formules que le moteur du site.",
+        "left_out": "Laissé de côté : le soleil – la formule suppose un ciel nocturne dégagé, et selon le service météo américain un soleil vif peut relever la température ressentie de 10 à 18 °F (5,6 à 10 K) ; la vitesse à laquelle la peau se refroidit en allant vers l’équilibre, qui fixe les minutes avant la gelure – elles viennent ici des bandes d’Environnement Canada, pas d’un calcul, et selon Bluestein et Osczevski la gelure menace plus tôt par vent fort et froid modéré que par vent faible et grand froid à température ressentie égale ; la peau mouillée ; le fait que l’air change avec sa température ; l’abri de maisons, d’arbres, d’une capuche ou d’autres personnes."
+      }
+    },
+    "checks": {
+      "cases": {
+        "chill": {
+          "chart": {
+            "title": "La table à −5 °C et 30 km/h",
+            "setting": "Air à −5 °C, vent de 30 km/h à 10 m.",
+            "reads": "Bluestein et Osczevski, table 2 : WCT = 13,12 + 0,6215T − 11,37V^0,16 + 0,3965TV^0,16 ; à 30 km/h et −5 °C, −13,0. La table d’Environnement Canada indique −13.",
+            "why": "Vérifie la formule de la page à sa situation météo, telle que la table l’imprime : −12,997 °C contre −13,0."
+          },
+          "edge": {
+            "title": "Le bord chaud et calme de la table",
+            "setting": "Air à 10 °C, vent de 10 km/h.",
+            "reads": "Table 2 de Bluestein et Osczevski : à 10 km/h et 10 °C, 8,6. Wikipédia : la température ressentie n’est définie qu’à 10 °C ou moins et pour un vent de plus de 4,8 km/h.",
+            "why": "Vérifie la formule au bord chaud de sa plage : 8,632 °C contre 8,6, à peine plus froid que l’air."
+          },
+          "canada": {
+            "title": "Un exemple d’Environnement Canada",
+            "setting": "Air à −20 °C, vent de 30 km/h.",
+            "reads": "Environnement Canada : −20 °C et 30 km/h donnent −33 ; de −28 à −39, la peau exposée peut geler en 10 à 30 minutes. Wikipédia donne le même exemple.",
+            "why": "Vérifie la température ressentie d’après laquelle la page indique le risque de gelure : −32,57 °C, annoncé −33, dans la bande « risque élevé »."
+          },
+          "nws": {
+            "title": "La même formule en Fahrenheit",
+            "setting": "0 °F (−17,8 °C) et 15 mph (24,1 km/h).",
+            "reads": "Service météo américain : ressenti (°F) = 35,74 + 0,6215T − 35,75V^0,16 + 0,4275TV^0,16, T en °F, V en mph ; 0 °F et 15 mph donnent −19 °F, et la peau exposée peut geler en 30 minutes.",
+            "why": "Vérifie la formule métrique contre l’américaine, qui reproduit le même modèle avec ses propres chiffres arrondis : −19,45 °F contre −19,40 °F. Sur toute la plage de la page, les deux s’écartent d’au plus 0,11 °F."
+          },
+          "cylinder": {
+            "title": "La corrélation pour le cylindre",
+            "setting": "Vent de 30 km/h : 6,90 m/s au visage, Re = 92 010.",
+            "reads": "Churchill et Bernstein : Nu = 0,3 + 0,62·Re^(1/2)·Pr^(1/3)/[1 + (0,4/Pr)^(2/3)]^(1/4)·[1 + (Re/282 000)^(5/8)]^(4/5), pour Re·Pr ≥ 0,2, précise à environ 20 %. Bluestein et Osczevski : un cylindre de 18 cm, une allure de 1,34 m/s, au visage les deux tiers du vent à 10 m. L’air à 0 °C : ν = 13,49 mm²/s, μ = 17,22 µPa·s, c_p = 1,006 kJ/(kg·K), k = 24,35 mW/(m·K).",
+            "why": "Vérifie le nombre de Nusselt à partir duquel la page calcule la convection : Nu = 203,9, h_c = 27,6 W/(m²·K)."
+          },
+          "face": {
+            "title": "Le visage à −5 °C et 30 km/h",
+            "setting": "Air à −5 °C, vent de 30 km/h.",
+            "reads": "Bluestein et Osczevski : Q = (38 − T_a)·[0,091 + (h_c + h_r)⁻¹]⁻¹ et Q = (38 − T_s)/0,091 pour la peau dans le vent ; puis Q = (h_c + h_r)·(T_s − WCT) dans l’air calme, 1,34 m/s, les coefficients recalculés. Peau : ε = 0,97 à 0,999 (Wikipédia), ici 0,98.",
+            "why": "Vérifie la température ressentie du modèle : −18,67 °C, 5,7 °C plus froid que la formule, parce que la corrélation fait la moyenne sur tout le cylindre au lieu de calculer à la joue.",
+            "step": "La peau à laquelle il arrive par les tissus autant de chaleur que la convection et le rayonnement en emportent est trouvée en coupant 60 fois un intervalle en deux ; puis, de même, l’air calme dans lequel la même peau en perd autant. La convection selon Churchill et Bernstein, le rayonnement εσ(T_s⁴ − T⁴) divisé par T_s − T."
+          }
+        }
+      },
+      "symbols": {
+        "chill_Twc": "température ressentie (indice de refroidissement éolien)",
+        "chill_T": "température de l’air",
+        "chill_V": "vent à 10 m",
+        "chill_TwcF": "température ressentie en degrés Fahrenheit",
+        "chill_TF": "température de l’air en degrés Fahrenheit",
+        "chill_Vm": "vent en miles par heure",
+        "chill_Nu": "nombre de Nusselt, moyenné sur le cylindre",
+        "chill_Re": "nombre de Reynolds du cylindre",
+        "chill_Pr": "nombre de Prandtl de l’air",
+        "chill_vface": "air au visage",
+        "chill_D": "diamètre du cylindre, 0,18 m",
+        "chill_nu": "viscosité cinématique de l’air",
+        "chill_air": "viscosité dynamique, capacité thermique et conductivité thermique de l’air",
+        "chill_Q": "perte de chaleur de la peau par unité de surface",
+        "chill_Ts": "température de la peau",
+        "chill_h": "coefficients de transfert thermique par convection et rayonnement dans le vent",
+        "chill_h0": "les mêmes en marchant dans l’air calme",
+        "chill_Tf": "température ressentie du modèle"
+      }
+    }
+  }
+}

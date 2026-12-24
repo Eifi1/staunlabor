@@ -9,6 +9,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/lock";
 import { ExhibitFrame } from "./exhibit-frame";
 import { LockComputed, LockModel, LockTrick } from "./lock-sections";
 import { SceneView, type Motion } from "./lock-views";
@@ -89,6 +90,7 @@ export function LockPage() {
   return (
     <ExhibitFrame
       exhibit="lock"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.lock.at.pins")}</p>

@@ -1,0 +1,151 @@
+{
+  "experiments": {
+    "strobe": {
+      "at": {
+        "wheel": "Egy küllős kerék forog a sötétben, csak egy röviden felvillanó lámpa világítja meg. Egy gombbal állíthatja be, milyen gyakran villanjon.",
+        "still": "Bizonyos villanási frekvenciáknál a kerék megáll, másoknál lassan hátrafelé vagy előre kúszik – pedig végig ugyanolyan gyorsan forog előre.",
+        "film": "Ugyanezt látni a filmekben, amikor egy postakocsi kerekei hátrafelé forogni látszanak: a kamera is csak egyes képeket rögzít."
+      },
+      "view": "A kerék a sötétben, ahogy az utolsó villanáskor állt",
+      "play": {
+        "title": "A kerék a villanólámpa alatt",
+        "hint": "Állítsa a villanási frekvenciát, és figyelje, merre látszik forogni a kerék. Végig előre forog, az óramutató járásával egyezően.",
+        "flash": "Villanási frekvencia",
+        "flash_hint": "Hányszor villan a lámpa másodpercenként. A skála alatti vonások mutatják, hol állnak meg a küllők.",
+        "mark": "Egy küllő megjelölése",
+        "mark_hint": "Kiszínez egy küllőt. Ekkor a kerék csak egy teljes fordulat után néz ki ugyanúgy.",
+        "caption": "A kerék a sötétben, ahogy az utolsó villanáskor állt. A kép a következő villanásig megmarad: a rajz nem villog.",
+        "view_label": "{{flash}} villanás/s · {{rpm}} 1/perc",
+        "still_at": "A küllők megállnak ennél:",
+        "mark_still_at": "A megjelölt küllő megáll ennél:"
+      },
+      "status": {
+        "spokes_still": "A küllők állnak.",
+        "spokes_forwards": "A küllők látszólag előre forognak, percenként {{rpm}} fordulattal.",
+        "spokes_backwards": "A küllők látszólag hátrafelé forognak, percenként {{rpm}} fordulattal.",
+        "spokes_undecided": "Villanásonként fél küllő: előre vagy hátra – a szem nem tudja eldönteni.",
+        "mark_still": "A megjelölt küllő áll.",
+        "mark_forwards": "A megjelölt küllő látszólag előre kering, percenként {{rpm}} fordulattal.",
+        "mark_backwards": "A megjelölt küllő látszólag hátrafelé kering, percenként {{rpm}} fordulattal.",
+        "mark_undecided": "A megjelölt küllő villanásonként fél fordulatot lép: az iránya eldöntetlen."
+      },
+      "figures": {
+        "step": "Elfordulás villanástól villanásig",
+        "seen_step": "Látszólagos lépés villanásonként",
+        "seen": "Látszólagos fordulatszám",
+        "seen_turn": "Egy látszólagos fordulat ennyi idő alatt",
+        "mark": "Megjelölt küllő, látszólag"
+      },
+      "units": {
+        "rpm": "1/perc"
+      },
+      "change": {
+        "title": "A kerék módosítása",
+        "hint": "Forgassa a kereket gyorsabban vagy lassabban, és adjon neki több vagy kevesebb küllőt.",
+        "rpm": "A kerék fordulatszáma",
+        "rpm_hint": "Fordulat percenként, előre, az óramutató járásával egyezően.",
+        "spokes": "Küllők",
+        "spokes_hint": "Hány egyforma küllője van a keréknek."
+      },
+      "model": {
+        "intro": "A sötétben a szem csak egy villanás pillanatában látja a kereket. Közben az egyenletesen forog tovább, láthatatlanul.",
+        "step": "Egyik villanástól a következőig a kerék ennyit fordul: a fordulatnak azt a részét, amely két villanás közötti időre esik.",
+        "seen": "A k küllő egyforma, ezért a kerék egy k-ad fordulat után ugyanúgy néz ki. A szem minden küllőt az előző villanás legközelebbi küllőjének tart: csak azt a lépést látja, amely az egész küllők levonása után marad, fél küllő hátra és fél küllő előre között. Ha f′ negatív, a kerék hátrafelé látszik forogni.",
+        "still": "A kerék megáll, ha két villanás között pontosan egy, két, három … küllőnyit fordul tovább, vagyis ha k·f = n·f_s.",
+        "mark": "Megjelölt küllőből csak egy van: a képe csak egy teljes fordulat után ismétlődik, és ugyanaz a képlet érvényes k = 1-gyel."
+      },
+      "symbols": {
+        "dphi": "A kerék elfordulása villanástól villanásig",
+        "f": "A kerék fordulatszáma, fordulat másodpercenként",
+        "fs": "Villanási frekvencia, villanás másodpercenként",
+        "fseen": "A küllők látszólagos fordulatszáma; negatív: hátrafelé",
+        "k": "Az egyforma küllők száma",
+        "n": "a k·f/f_s-hez legközelebbi egész szám: egész küllő villanásonként",
+        "kf": "Egy adott ponton másodpercenként elhaladó küllők",
+        "fmark": "A megjelölt küllő látszólagos fordulatszáma",
+        "m": "az f/f_s-hez legközelebbi egész szám: egész fordulat villanásonként"
+      },
+      "sweet": {
+        "behind": "A trükk: másodpercenként 30,5 villanásnál a kerék villanástól villanásig 59,0°-ot fordul – majdnem egy küllőnyit, mert a küllők 60°-ra vannak egymástól. A következő villanáskor minden küllő 0,98°-kal a szomszédja korábbi helye mögött áll. Mivel mind egyforma, a szem ugyanazt a küllőt látja kicsit visszább: a kerék percenként 5 fordulattal hátrafelé kúszik, egy fordulat 12 s alatt, pedig percenként 300-szor fordul előre.",
+        "still": "Másodpercenként 30 villanásnál a kerék pontosan egy küllőnyit lép tovább, és megáll; ugyanígy 15, 10 és 7,5 Hz-nél, ahol két, három és négy küllőnyit lép. A megjelölt küllő elárulja: 30 Hz-nél minden villanáskor egy küllőnyit ugrik, és a valódi percenkénti 300 fordulattal kering. Csak 5 Hz-nél áll meg, fordulatonként egy villanásnál.",
+        "fast": "Másodpercenként 60 villanás fölött, ami kétszer annyi, mint ahány küllő másodpercenként egy ponton elhalad (30), minden küllő a következő villanásig kevesebb mint fél küllőnyit lép: a szem a valódi forgást látja, percenként 300 fordulatot. Pontosan 60 Hz-nél ez fél küllő – előre vagy hátra, a szem nem tudja eldönteni. Közvetlenül alatta, 59,9 Hz-nél a kerék gyorsan hátrafelé látszik forogni.",
+        "strip": "A kerék öt egymást követő villanásnál, egy küllő színesen megjelölve",
+        "flash": "{{n}}. villanás",
+        "strip_caption": "Öt egymást követő villanás az Ön beállításaival. A színes küllő mutatja, mennyit fordul valójában a kerék: villanásonként {{step}}°-ot. A többi úgy néz ki, mintha {{seen}}°-ot fordult volna.",
+        "strip_undecided": "Öt egymást követő villanás az Ön beállításaival. A színes küllő mutatja, mennyit fordul valójában a kerék: villanásonként {{step}}°-ot. Ez fél küllő: a többi ugyanúgy léphetett előre, mint hátra."
+      },
+      "chart": {
+        "hint": "Kereke látszólagos fordulatszáma a villanási frekvencia függvényében: folytonos vonallal a küllők, szaggatottal a megjelölt küllő. Ahol egy görbe átmegy a nullán, ott a kép áll; a függőleges vonal az Ön villanási frekvenciája.",
+        "spokes": "Küllők",
+        "mark": "Megjelölt küllő",
+        "seen": "Látszólagos fordulatszám",
+        "flash": "Villanási frekvencia",
+        "now": "most"
+      },
+      "computed": {
+        "system": "Itt nincs megoldandó differenciálegyenlet: a kerék egyenletesen forog, a látszólagos forgás pedig zárt képlet. Ez a jelfeldolgozás aliasingja: a villanások mintavételezik a forgást, és ami két minta között történik, láthatatlan marad.",
+        "drawing": "A rajz a böngészőjében egyenletesen forgatja tovább a kereket, és csak ott mutatja, ahol egy villanáskor állt. Nem villog: a kép megmarad, amíg a következő villanás el nem mozdítja, így a képernyő nem vibrál. Ha a lámpa gyakrabban villan, mint ahány új képet a képernyő mutatni tud, a képernyő mindig a legutóbbi villanást mutatja.",
+        "check": "Az oldal tesztjei 1–12 küllős kerekekre, sok fordulatszámnál és villanási frekvenciánál közvetlenül, küllőről küllőre megkeresik a legközelebbi küllőt, és összevetik a képlettel; ellenőrzik, hogy a kép látszólagos forgása a valóditól egész számú villanási frekvenciával tér el. A számítás az Ön böngészőjében fut, ugyanazokkal a képletekkel, mint az oldal számítómotorja.",
+        "left_out": "Kimaradt: a szem a legközelebbi küllőn túl. Pontosan fél küllő villanásonként esetén nincs legközelebbi küllő, az irány eldöntetlen. Ha egy kép csak két vagy több villanás után tér vissza, és a lámpa gyorsan villan, a szem egymásra vetítve látja a képeket – kétszer annyi küllőt, állva – a képlet szerinti mozgás helyett. Továbbá: hogy egy valódi villanás néhány mikroszekundumig tart, és közben a kerék kissé elmosódik; a gyorsuló vagy lassuló kerék."
+      }
+    },
+    "checks": {
+      "cases": {
+        "strobe": {
+          "still": {
+            "title": "Fordulatonként egy villanás: áll",
+            "setting": "Egyetlen küllős kerék, másodpercenként 60 fordulat (3600 1/perc), másodpercenként 60 villanás.",
+            "reads": "Egy tárgy, amely másodpercenként 60-szor fordul, és másodpercenként 60 villanás világítja meg, minden villanáskor forgásának ugyanazon a pontján van, és állni látszik.",
+            "why": "Ellenőrzi, hogy az oldal nem látja a két villanás közötti egész fordulatokat: 0, nem másodpercenként 60 fordulat."
+          },
+          "backwards": {
+            "title": "61 villanás: másodpercenként egyszer hátra",
+            "setting": "Mint fent, de másodpercenként 61 villanás.",
+            "reads": "Másodpercenként 61 villanásnál a tárgyat minden alkalommal forgásának kicsit korábbi pontján világítja meg a fény; csak 61 villanás után látszik újra ugyanott. Másodpercenként egyszer hátrafelé látszik fordulni.",
+            "why": "Ellenőrzi a látszólagos forgás irányát és sebességét: másodpercenként −1 fordulat, hátrafelé, pedig előre forog."
+          },
+          "twelve_spokes": {
+            "title": "Tizenkét küllő a filmen",
+            "setting": "Tizenkét egyforma küllős kerék, másodpercenként két fordulat (120 1/perc), másodpercenként 24 villanás, mint egy film képkockái.",
+            "reads": "Egy 12 küllős kerék másodpercenként kétszer fordul, és másodpercenként 24 képkockával filmezik: a küllők minden kockán ugyanott állnak, a kerék állni látszik.",
+            "why": "Ellenőrzi, hogy az oldal nem különbözteti meg az egyforma küllőket: a kerék villanásonként csak tizenketted fordulatot tesz, de ott akkor a következő küllő áll."
+          },
+          "four_spokes": {
+            "title": "Négy küllő: 9 óráról fél 12-re",
+            "setting": "Négy küllős kerék, 300 1/perc, másodpercenként 24 villanás: villanástól villanásig 75°.",
+            "reads": "Ha az első villanáskor egy küllő 12 órán áll, a másodiknál pedig a 9 órás küllő fél 12-re került, a kerék hátrafelé látszik forogni. A szem az egymáshoz hasonló és közel álló küllőket köti össze.",
+            "why": "Ellenőrzi, melyik küllőt tartja a szem ugyanannak: a legközelebbit, 15°-kal 12 óra előtt, nem a valódit, 75°-kal odébb. A látszólagos lépés villanásonként −15°.",
+            "step": "Az első forrás megadja a küllő útját a számlapon, 9 órától fél 12-ig: két és fél óra, 2,5 · 30° = 75°. A második szerint a szem a legközelebbi egyforma küllőt veszi. A küllők 90°-ra vannak egymástól, így a legközelebbi 75° − 90° = −15°-nál áll."
+          },
+          "marked": {
+            "title": "A megjelölt küllő",
+            "setting": "A film tizenkét küllős kereke, egyik küllője megjelölve.",
+            "reads": "Minden küllő, amely egy kockán egy adott helyen áll, a következő kockán egy másik küllő; csak azért nem vesszük észre, mert a küllők egyformák.",
+            "why": "Ellenőrzi, hogy az oldal a megjelölt küllőt csak egy teljes fordulat után számolja ugyanannak, nem egy tizenketted után: míg a küllők állnak, ő a valódi másodpercenkénti 2 fordulattal kering.",
+            "step": "A második forrás szerint a következő kockán egy másik küllő áll ugyanott: a következő, tizenketted fordulattal odébb. A megjelölt küllő tehát kockánként tizenkettednyit lép, másodpercenként 24 kockánál 24/12 = 2 fordulat másodpercenként."
+          },
+          "alias": {
+            "title": "A forgás aliasa",
+            "setting": "A kerék, ahogy az oldal indul: hat küllő, 300 1/perc, másodpercenként 30,5 villanás.",
+            "reads": "Egy komplex rezgés, például egy forgás, mintavételezve az f + N·f_s alias frekvenciákat adja; az irány megfordulása negatív frekvencia. A szem a legközelebbi küllőt veszi, vagyis a nullához legközelebbi aliast.",
+            "why": "Ellenőrzi az oldal képletét a kiindulópontján: a 30 + N·30,5 Hz alias frekvenciák közül a −0,5 Hz van a legközelebb a nullához; a hat küllővel osztva: másodpercenként −0,0833 fordulat, percenként 5 hátrafelé. Itt az aliast próbálgatással keressük, az oldal kerekít.",
+            "step": "Az első forrás megadja egy komplex rezgés alias frekvenciáit, f + N·f_s; a második a negatív frekvenciát hátrafelé forgásként értelmezi; a harmadik szerint a szem a legközelebbi küllőt veszi. A hat egyforma küllő képe másodpercenként 6 · 5 = 30-szor ismétlődik; alias frekvenciái közül a legkisebbet vesszük, és elosztjuk a hat küllővel."
+          }
+        }
+      },
+      "symbols": {
+        "strobe_f": "Fordulatszám, fordulat másodpercenként",
+        "strobe_fs": "Villanási frekvencia, vagy képkocka másodpercenként",
+        "strobe_fseen": "Látszólagos fordulatszám; negatív: hátrafelé",
+        "strobe_n": "a k·f/f_s-hez legközelebbi egész szám",
+        "strobe_k": "Az egyforma küllők száma",
+        "strobe_dphi": "A kerék elfordulása villanástól villanásig",
+        "strobe_dphi_seen": "Látszólagos lépés villanástól villanásig",
+        "strobe_fmark": "A megjelölt küllő látszólagos fordulatszáma",
+        "strobe_falias": "A küllők képének alias frekvenciái",
+        "strobe_kf": "A kép frekvenciája: egy ponton másodpercenként elhaladó küllők",
+        "strobe_N": "az aliast kiválasztó egész szám"
+      }
+    }
+  }
+}

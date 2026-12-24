@@ -1,0 +1,184 @@
+{
+  "experiments": {
+    "guess": {
+      "at": {
+        "jar": "Egy üveg tele cukorkával. Hány darab van benne? Megszámolni nem lehet, ezért Ön becsül – aztán megkérdez másokat.",
+        "one": "Egyetlen becslés általában messze van, gyakran egyharmaddal vagy még többel, túl alacsony vagy túl magas.",
+        "middle": "Ha sok becslés közepét vesszük, a mediánt – a fele fölötte, a fele alatta van –, az közel esik. De nem pontosan: ahol mindenki ugyanabba az irányba téved, ott a közép is téved."
+      },
+      "jar_view": "Egy üveg tele cukorkával, oldalról: minden cukorka egy színes kör",
+      "histogram": "A megkérdezettek becslései nagyság szerint osztályokba számolva, logaritmikus tengelyen; függőlegesen a medián, az átlag, a mértani közép, az Ön becslése és, amint a válasz kiderült, az üvegben lévő szám",
+      "jars": {
+        "small": "Kicsi",
+        "medium": "Közepes",
+        "large": "Nagy",
+        "huge": "Óriási"
+      },
+      "play": {
+        "title": "Becsüljön",
+        "hint": "Válasszon egy üveget, és becsülje meg, hány cukorka van benne. Minden cukorka meg van rajzolva, egy sincs eltakarva. A becslése akkor számít, amikor elhagyja a mezőt vagy megnyomja az Entert; ekkor az oldal megmutatja, hány darab van az üvegben.",
+        "jar": "Üveg",
+        "guess": "Az Ön becslése",
+        "unit": "cukorka",
+        "caption": "Vázlatos: a cukorkák laposan, sorokban fekszenek, mind látható.",
+        "ask": "Hány cukorka van az üvegben? Becsüljön, mielőtt megnézi a választ.",
+        "revealed": "Az üvegben {{count}} cukorka van.",
+        "low": "Az Ön becslése: {{guess}}. Az üvegben {{count}} cukorka van – {{off}} %-kal túl alacsony.",
+        "high": "Az Ön becslése: {{guess}}. Az üvegben {{count}} cukorka van – {{off}} %-kal túl magas.",
+        "exact": "Az Ön becslése: {{guess}}. Az üvegben pontosan {{count}} cukorka van – telitalálat!",
+        "your_guess": "Az Ön becslése",
+        "count": "Az üvegben",
+        "off": "Eltérés (%)"
+      },
+      "crowd": {
+        "title": "Kérdezze meg az embereket",
+        "hint": "Kérdezzen meg még egy embert, tizet, százat vagy ezret, legfeljebb tízezret. Mindenki magában becsül, a többieket nem hallja. A becslések egy valódi üvegeken mért modellből származnak (Kao és munkatársai, 2018); az „Új emberek” egy másik csoportot kérdez meg, és ugyanaz a csoport mindig ugyanúgy becsül.",
+        "ask_one": "Még egy ember megkérdezése",
+        "ask_other": "További {{people}} ember megkérdezése",
+        "new": "Új emberek",
+        "caption": "A becslések osztályokba számolva; a tengely logaritmikus, minden osztály egy tízes hatvány huszadrésze.",
+        "chart_held": "A grafikon arról, mennyit téved a medián, az üvegben lévő számmal együtt jön: előbb becsüljön."
+      },
+      "figures": {
+        "people": "Megkérdezettek N",
+        "median": "Medián",
+        "mean": "Átlag",
+        "geometric": "Mértani közép",
+        "median_off": "A medián eltérése (%)",
+        "mean_off": "Az átlag eltérése (%)",
+        "geometric_off": "A mért. közép eltérése (%)",
+        "median_beats": "Messzebb, mint a medián (%)",
+        "you_beat": "Messzebb, mint Ön (%)"
+      },
+      "legend": {
+        "median": "Medián",
+        "mean": "Átlag",
+        "geometric": "Mértani közép",
+        "guess": "Az Ön becslése",
+        "truth": "Szám az üvegben"
+      },
+      "chart": {
+        "hint": "{{run}}. csoport: mennyit téved az első n megkérdezett mediánja, n függvényében (logaritmikusan). Szaggatottan a csoport közös torzítása és, tíz megkérdezettől kezdve, a sáv, amelybe a medián háromból kétszer esik: szűkül, a torzítás marad.",
+        "median": "Az első n mediánja",
+        "lean": "A csoport torzítása",
+        "band": "Sáv, háromból kétszer",
+        "people": "Megkérdezettek n",
+        "value": "Eltérés (%)"
+      },
+      "model": {
+        "intro": "Egy darabszám becslései nem ugyanannyival szóródnak felfelé és lefelé, hanem tényezőkkel a közepük körül: a közép kétszerese ugyanolyan gyakori, mint a fele. Logaritmusaik normálisan szóródnak egy μ közép körül, σ szórással; maguk a becslések lognormális eloszlásúak.",
+        "lognormal": "Egy G becslés e a normális eloszlású szám hatványán: μ közép, σ szórás, z standard normális szám.",
+        "kao": "Albert Kao és munkatársai Princetonban és Santa Fében 54, 139, 659, 5897 és 27 852 tárgyat tartalmazó üvegeket becsültettek meg (2018-ban jelent meg), mindenkivel csak egyetlen üveget. A logaritmusok közepe és szórása is egyenes vonalban nő ln J-vel; az oldal négy üvege az ő első négyük.",
+        "fit": "Az egyenesek, amelyeket Kao és munkatársai a méréseikre illesztettek: az üvegben lévő számmal nő a szórás, és a közép lemarad.",
+        "middles": "A b torzítás megmondja, merre téved közösen a csoport. Sok becslés mediánja és mértani közepe e^μ, átlaga e^(μ + σ²/2): a magas becslések hosszú farka felfelé húzza. A 659-es üvegnél: medián 559, 15,1 %-kal túl alacsony; átlag 735, 11,5 %-kal túl magas. A 139-esnél a medián csak 3,9 %-kal túl magas.",
+        "median": "Mennyire jut közel n becslés mediánja? Ez e a logaritmusaik mediánjának hatványán, és az sok becslésnél normálisan szóródik μ körül – azzal a standard hibával, amelyet Laplace talált egy minta mediánjára.",
+        "scatter": "A medián szórása 1/√n szerint csökken, amíg csak a mindenkiben közös b torzítás marad. Száz becslés a 659-es üvegre: s = 0,093; a medián háromból kétszer 23 % és 7 % közötti mértékben túl alacsony.",
+        "within": "Milyen gyakran téved n becslés mediánja legfeljebb 5 %-ot. 139 cukorkánál, ahol a torzítás kicsi, száz becslésnél nagyjából minden második alkalommal (49 %); 659-nél csak minden tizedik alkalommal (10 %) – ezer becslésnél pedig szinte soha, mert a torzítás marad."
+      },
+      "symbols": {
+        "G": "egy ember becslése",
+        "mu": "a becslések logaritmusainak közepe",
+        "sigma": "a becslések logaritmusainak szórása",
+        "z": "normális eloszlású szám, közép 0, szórás 1",
+        "J": "a cukorkák száma az üvegben",
+        "b": "a csoport torzítása: mennyivel téved a közepe, a logaritmusban",
+        "median": "sok becslés mediánja",
+        "mean": "sok becslés átlaga",
+        "median_n": "n becslés mediánja",
+        "n": "a megkérdezettek száma",
+        "s": "n becslés mediánjának szórása, a logaritmusban",
+        "P": "annak valószínűsége, hogy a medián legfeljebb 5 %-ot téved",
+        "Phi": "a normális eloszlás eloszlásfüggvénye"
+      },
+      "computed": {
+        "system": "Itt semmi sem mozog differenciálegyenlet szerint: az oldal becsléseket húz. Egy kezdőértékes véletlenszám-generátor (Mulberry32, egész 32 bites számokkal) 0 és 1 közötti u számokat ad; ezekből kettesével Marsaglia polármódszere két normális eloszlású z számot ad.",
+        "polar": "Egy pontot húzunk a négyzetben, amíg az 1 sugarú körbe nem esik; megnyújtva két független normális számot ad, amelyeket egymás után használunk.",
+        "u": "számok a véletlenszám-generátorból, 0-tól 1 alattig",
+        "xy": "a pont a −1-től 1-ig terjedő négyzetben",
+        "q": "távolsága a középponttól, a négyzeten",
+        "z": "a két normális szám",
+        "round": "Az i-edik becslés egész cukorkára kerekítve, legalább egy.",
+        "G_i": "az i-edik megkérdezett becslése",
+        "z_i": "az i-edik normális szám",
+        "stream": "Aki több embert kérdez meg, ugyanannak a folyamnak a következő becsléseit kapja: a tízfős csoport az első ember becslésével kezdődik. A trükk ezer százfős csoportja egyetlen folyam ezer szakasza. Ugyanaz a kezdőérték ugyanazokat a becsléseket adja az Ön böngészőjében, az oldal számítómotorjában és a tesztjeiben; az „Új emberek” a következőt veszi. A Φ-t az oldal Marsaglia sorával számolja: ½ + φ(x)·(x + x³/3 + x⁵/(3·5) + …).",
+        "check": "Az oldal tesztjei Kao és munkatársai egyeneseit tízezer húzott becsléshez, a medián standard hibáját ezer csoporthoz, a Φ-t a standard könyvtár hibafüggvényéhez mérik, és ellenőrzik, hogy minden üveg annyi cukorkát rajzol, ahány benne van. A számítás az Ön böngészőjében fut, ugyanazokkal a képletekkel, mint az oldal számítómotorjában.",
+        "left_out": "Kimaradt: miért becsülik alá az emberek a nagy darabszámokat, és hogyan becsülnek; emberek, akik összebeszélnek vagy látják mások becslését – Kao és munkatársai ezt is mérték, és ez eltolja a csoportot; az 54-nél kisebb vagy 27 852-nél nagyobb üvegek, amelyekről a mérések nem mondanak semmit. Galton ökre pedig más eset: a mészárosok és gazdák becslései sokkal szűkebben szóródtak, és hosszú farkuk az alacsony oldalon volt."
+      },
+      "sweet": {
+        "cancel": "A trükk: a véletlen hibák kioltják egymást, a közösek nem. Mindenki másként téved, az egyik túl magasan, a másik túl alacsonyan, és sok becslés közepén ezek a hibák kiegyenlítődnek – a medián szórása 1/√n szerint csökken. Ami mindenkiben közös, az marad: aki alábecsüli a nagy darabszámokat, csoportban is ezt teszi. Ezért a több kérdezés csak a torzításig segít.",
+        "chart_hint": "Milyen gyakran téved n becslés mediánja legfeljebb 5 %-ot, n függvényében (logaritmikusan, tíz megkérdezettől kezdve), mind a négy üvegre. Ahol a torzítás 5 %-nál nagyobb, ott a görbe a megkérdezettek számával nulla felé esik; csak ahol kisebb, ott emelkedik egy felé.",
+        "value": "Legfeljebb 5 % eltérés (%)",
+        "people": "Megkérdezettek n",
+        "figures": "„{{jar}}” üveg",
+        "lean": "A csoport torzítása (%)",
+        "sigma": "Szórás σ",
+        "scatter": "100 mediánja: s",
+        "spread": "1000 százas csoport: szórás",
+        "chance": "100 mediánja legfeljebb 5 % (%)",
+        "inside": "1000 százas csoport: ilyen gyakran (%)",
+        "galton": "Francis Galton 1906-ban egy plymouthi állatvásáron fedezte fel: 787 ember becsülte meg egy levágott ökör súlyát. A középső becslés 1207 font volt, az ökör 1198 fontot nyomott – a nép hangja 9 fonttal volt túl magas.",
+        "error": "Mennyivel téved egy becslés, a valódi szám arányában: pozitív, ha túl magas. Galton mediánja 0,75 %-kal volt túl magas; ő „0.8 per cent”-et írt.",
+        "e": "mennyivel téved, arányként",
+        "G_hat": "a becslés: Galton mediánja",
+        "J": "az ökör valódi súlya",
+        "archive": "Kenneth Wallis 2014-ben Galton irataiban találta meg, hogy két számot elírtak: a medián 1208 font volt, az ökör 1197 fontot nyomott – 11 font vagy 0,92 % eltérés. És mind a 787 becslés átlaga, amelyet Galton kérésre utólag közölt, 1197 font, pontosan eltalálta az ökröt."
+      }
+    },
+    "checks": {
+      "cases": {
+        "guess": {
+          "galton_ox": {
+            "title": "Galton ökre",
+            "setting": "Galton számai; az oldalon nincs mit beállítani.",
+            "reads": "787 becslés egy ökör vágott súlyára: a medián 1207 font volt, az ökör 1198 fontot nyomott. Galton: „9 lb., or 0.8 per cent.” túl sok; 9/1198 = 0,75 %.",
+            "why": "Azt ellenőrzi, hogyan méri az oldal a hibát: a valódi szám arányában, nem a becslésében. Wallis Galton irataiban 1208 és 1197 fontot talált, 11 fontot vagy 0,92 %-ot; az összes becslés átlaga, 1197 font, pontosan talált."
+          },
+          "kao_median": {
+            "title": "Tízezer mediánja",
+            "setting": "A nagy üveg, tízezer megkérdezett, kezdőérték 1906.",
+            "reads": "Kao és munkatársai: a becslések logaritmusainak közepe μ = 0,87·ln J + 0,68, és sok becslés mediánja e^μ. J = 659 esetén: 559,4, 15,1 %-kal kevesebb.",
+            "why": "A véletlenszám-generátort és a modellt együtt ellenőrzi: az oldal tízezer becslésének mediánja 556, 0,6 %-kal e^μ alatt. Megengedett a medián három standard hibája, 2,8 %.",
+            "step": "A Wikipédia megadja a medián szórásnégyzetét, 1/(4n·f(m)²), normális értékekre pedig (π/2)·σ²/n. A becslések logaritmusai normálisak, mediánjuk a medián logaritmusa: standard hibája σ·√(π/(2n)), n = 10 000 és σ = 0,739 mellett tehát 0,0093. Ennek háromszorosa, e^(3·0,0093) − 1 tényezőként, 2,8 %."
+          },
+          "kao_mean": {
+            "title": "Tízezer átlaga",
+            "setting": "A nagy üveg, tízezer megkérdezett, kezdőérték 1906.",
+            "reads": "Kao és munkatársai: sok becslés átlaga e^(μ + σ²/2), ahol σ = 0,16·ln J − 0,30. J = 659 esetén: σ = 0,739 és 734,8, 11,5 %-kal több – a magas becslések hosszú farka.",
+            "why": "A modell szórását ellenőrzi: az oldal tízezer becslésének átlaga 732,7, 0,3 %-kal a várt alatt. Megengedett egy átlag három standard hibája, SD/√n, ahol SD = E[X]·√(e^(σ²) − 1): 2,6 %."
+          },
+          "median_scatter": {
+            "title": "Száz becslés ezer mediánja",
+            "setting": "A nagy üveg, ezer százfős csoport, kezdőérték 1906.",
+            "reads": "n becslés mediánja a logaritmusban σ·√(π/(2n))-nel szóródik: n = 100 és σ = 0,739 mellett 0,0926-tal.",
+            "why": "Azt a képletet ellenőrzi, amellyel az oldal a sávot rajzolja: az ezer medián logaritmusai 0,0909-cel szóródnak, 1,8 %-kal kevesebbel. Megengedett 6,7 %: 1000 érték szórása maga is 1/√(2·999) = 2,2 %-kal ingadozik, ennek háromszorosa.",
+            "step": "A Wikipédia n normális érték mediánjára a (π/2)·σ²/n szórásnégyzetet adja. A becslések logaritmusai σ szórással normálisak, és a medián logaritmusa a logaritmusok mediánja: szórása σ·√(π/(2n)). Hogy N érték szórása σ/√(2(N − 1))-gyel ingadozik, Cochran tételéből és Fisher √(2χ²)-re vonatkozó közelítéséből következik."
+          },
+          "within_five": {
+            "title": "Legfeljebb 5 %",
+            "setting": "A közepes üveg, ezer százfős csoport, kezdőérték 1906.",
+            "reads": "A 139-es üvegre adott száz becslés mediánja Φ((ln 1,05 − b)/s) − Φ((ln 0,95 − b)/s) valószínűséggel téved legfeljebb 5 %-ot: b = 0,039 torzítással és s = 0,061-gyel 49,5 %.",
+            "why": "Azt ellenőrzi, hogy az oldal helyes várakozást ad-e: ezer százfős csoportból 472 téved legfeljebb 5 %-ot, 47,2 %, 4,6 %-kal a képlet alatt. Megengedett egy ezres arány három standard hibája, √(p·(1 − p)/1000) osztva p-vel: 9,6 %.",
+            "step": "A Wikipédia megadja a hibafüggvénnyel annak valószínűségét, hogy egy normális mennyiség a és b közé esik, valamint a medián szórásnégyzetét. Sok becslésnél a medián logaritmusa ln J + b körül normális, s = σ·√(π/(2n)) szórással; a legfeljebb 5 %-os tévedés azt jelenti, hogy ln J + ln 0,95 és ln J + ln 1,05 közé esik. Ebből a képlet. Ha megszámoljuk a sikeres csoportokat, arányuk binomiális."
+          }
+        }
+      },
+      "symbols": {
+        "guess_e": "mennyivel téved, a valódi szám arányában",
+        "guess_estimate": "a becslés: Galton mediánja",
+        "guess_ox": "az ökör súlya",
+        "guess_median": "sok becslés mediánja",
+        "guess_mu": "a becslések logaritmusainak közepe",
+        "guess_J": "a cukorkák száma az üvegben",
+        "guess_mean": "sok becslés átlaga",
+        "guess_sigma": "a becslések logaritmusainak szórása",
+        "guess_n": "a megkérdezettek száma",
+        "guess_median_n": "n becslés mediánja",
+        "guess_density": "a logaritmusok sűrűsége a közepükön",
+        "guess_P": "annak valószínűsége, hogy legfeljebb 5 %-kal téved",
+        "guess_Phi": "a normális eloszlás eloszlásfüggvénye",
+        "guess_b": "a csoport torzítása, a logaritmusban",
+        "guess_s": "n becslés mediánjának szórása, a logaritmusban"
+      }
+    }
+  }
+}

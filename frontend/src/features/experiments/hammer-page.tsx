@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/hammer";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HammerComputed, HammerModel, HammerTrick } from "./hammer-sections";
 import { ForceChart, FROM_S, SceneView, TO_S, type Pair } from "./hammer-views";
@@ -61,6 +62,7 @@ export function HammerPage() {
   return (
     <ExhibitFrame
       exhibit="hammer"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.hammer.at.heads")}</p>

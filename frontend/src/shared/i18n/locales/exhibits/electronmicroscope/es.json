@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "electronmicroscope": {
+      "at": {
+        "waves": "Un microscopio no puede dibujar tan fino como uno quiera. Cada punto se convierte en una pequeña mancha, en el mejor caso algo menos de la mitad de ancha que la onda con la que se mira. Lo que es más pequeño se difumina. Un virus de la gripe es más pequeño que cualquier onda de luz visible.",
+        "page": "Aquí el mismo objeto está bajo dos microscopios: a la izquierda luz, a la derecha electrones, partículas diminutas que también se comportan como ondas. Usted elige el objeto, desde un cabello hasta dos átomos, el color de la luz, la tensión de los electrones y la abertura de su lente."
+      },
+      "view_scenes": "El mismo objeto bajo el microscopio óptico y bajo el electrónico",
+      "view_sizes": "Siete objetos por tamaño y los límites de la luz y de los electrones",
+      "view_opening": "Detalle más fino de la lente electrónica según su abertura",
+      "by": {
+        "light": "Luz",
+        "electrons": "Electrones"
+      },
+      "things": {
+        "hair": "Cabello",
+        "blood": "Glóbulo rojo",
+        "bacterium": "Bacteria",
+        "flu": "Virus de la gripe",
+        "mosaic": "Virus del mosaico",
+        "dna": "ADN",
+        "atoms": "Átomos de grafeno"
+      },
+      "sizes": {
+        "hair": "Cabello, 80 µm de grosor",
+        "blood": "Glóbulo rojo, 7,2 µm de ancho",
+        "bacterium": "Bacteria intestinal, 2 µm de largo",
+        "flu": "Virus de la gripe, 100 nm de ancho",
+        "mosaic": "Virus del mosaico del tabaco, 18 nm de grosor",
+        "dna": "ADN, 2 nm de grosor",
+        "atoms": "Dos átomos de grafeno, a 0,142 nm"
+      },
+      "play": {
+        "title": "Ponga algo bajo los dos microscopios",
+        "hint": "Vaya del cabello a objetos cada vez más pequeños hasta que la luz se rinda. Busque después la mejor abertura de la lente electrónica e intente separar dos átomos.",
+        "scenes_caption": "El mismo objeto a la misma escala, dibujado a mano y difuminado tanto como lo haría cada microscopio en este modelo. No son imágenes reales.",
+        "sizes_caption": "Los objetos por tamaño; distancias iguales son proporciones iguales. A trazos: el detalle más fino de cada microscopio. Del color del círculo izquierdo: basta la luz. Del color del derecho: solo los electrones. Vacío: ninguno de los dos.",
+        "thing": "Objeto",
+        "colour": "Color de la luz (longitud de onda)",
+        "colour_hint": "380 nm es violeta, 550 nm verde, 750 nm rojo.",
+        "voltage": "Tensión de los electrones",
+        "opening": "Abertura de la lente electrónica",
+        "opening_hint": "La mitad del ángulo del cono de rayos. 17 mrad son más o menos un grado.",
+        "lens": "Lente electrónica",
+        "lens_round": "redonda",
+        "lens_corrected": "con corrector",
+        "set_best": "Poner la mejor abertura",
+        "wave": "Onda de los electrones",
+        "shorter": "Veces más corta que la de la luz",
+        "light_detail": "Luz: detalle más fino",
+        "electron_detail": "Electrones: detalle más fino",
+        "finer": "Veces más fino que con luz",
+        "spread": "Mancha de la onda",
+        "error": "Mancha de la lente",
+        "best": "Mejor abertura",
+        "status": {
+          "light": "La luz separa hasta {{detail}} nm: {{seen}}.",
+          "electrons": "Los electrones separan hasta {{detail}} nm: {{seen}}.",
+          "seen": {
+            "hidden": "demasiado basto, como mucho un borrón",
+            "blurred": "apenas separado, sin forma clara",
+            "shape": "se ve la forma"
+          },
+          "best": "La lente electrónica está abierta casi de forma ideal.",
+          "narrow": "La lente electrónica está demasiado cerrada: ahora limita la onda.",
+          "wide": "La lente electrónica está demasiado abierta: ahora limita su propio error."
+        }
+      },
+      "model": {
+        "intro": "Una lente convierte cada punto en una pequeña mancha, porque una onda que pasa por una abertura se ensancha detrás de ella. Dos puntos apenas se pueden separar si están a esta distancia:",
+        "limit": "La mancha es menor cuanto más corta es la onda y más ancho el cono de rayos que recoge la lente. Los microscopios ópticos muy buenos trabajan en aceite y llegan a n·sen α = 1,4. La fórmula de Ernst Abbe lleva 0,5 en lugar de 0,61.",
+        "virus": "La luz verde de 550 nm separa así 240 nm, y la violeta de 380 nm solo 166 nm. Un virus de la gripe mide unos 100 nm. Por eso no ayuda ningún color.",
+        "wave": "También los electrones tienen una longitud de onda, y es más corta cuanto mayor es la tensión: 3,7 pm a 100 kV, unas 150 000 veces más corta que la luz verde. El paréntesis tiene en cuenta que los electrones van entonces a más de la mitad de la velocidad de la luz.",
+        "lens": "Los electrones se guían con bobinas magnéticas. Una lente magnética redonda desvía demasiado los rayos exteriores. Otto Scherzer mostró en 1936 que esto es inevitable en lentes redondas con un campo constante y sin cargas en el haz. Así, cada punto se convierte en una segunda mancha:",
+        "error": "Con el doble de abertura, esta mancha es ocho veces más ancha. Para la lente redonda la página toma 1,2 mm, el valor de un aparato de 200 kV.",
+        "best": "Una abertura amplia reduce la mancha de la onda y agranda la de la lente. La imagen es más fina donde ambas son igual de anchas: a 100 kV y con la lente redonda, a 6,6 mrad, que son 0,4 grados. Entonces separa 0,34 nm.",
+        "thin": "El modelo solo calcula cuánto se difumina una imagen. Pero los electrones atraviesan un objeto solo si es delgado, en general de menos de 100 nm. Para ello una célula se corta en láminas, o se recorre su superficie con un microscopio electrónico de barrido. Las muestras suelen estar en vacío, y los electrones dañan lo que muestran: los átomos sueltos de muestras biológicas no se pueden ver directamente con ninguna tensión."
+      },
+      "computed": {
+        "larger": "De las dos manchas cuenta la mayor. Para la luz solo hay la primera, pues el modelo supone la lente de vidrio libre de error.",
+        "smear": "Para el dibujo, cada objeto se difumina con una campana de anchura σ. Entre dos puntos a la distancia d queda así un hueco que todavía tiene el 71 % de la intensidad de los propios puntos.",
+        "seen": "Si el objeto es menor que el detalle más fino, aquí cuenta como no visible; a partir del triple de ese tamaño, su forma cuenta como visible. El tres es elección nuestra. En la bacteria cuenta la longitud, en los demás objetos la anchura, en el grafeno la distancia entre dos átomos vecinos.",
+        "chosen": "Para la lente con corrector la página supone un error restante de 5 µm. También es elección nuestra: da 0,054 nm a 300 kV, cerca de los 0,047 nm que un grupo separó en 2009 en un cristal de germanio.",
+        "left_out": "Quedan fuera el error de color por electrones de distinta velocidad, las vibraciones, el ruido cuando hay pocos electrones y el débil contraste de los objetos delgados. Que solo cuente la mancha mayor es una simplificación. Para 200 kV nuestro modelo da 0,26 nm. Un trabajo de 2005 obtuvo 0,28 nm con un cálculo igual de sencillo, y 0,16 nm calculando con ondas y reajustando el enfoque."
+      },
+      "sweet": {
+        "answer": "Se toma una onda más corta. Con luz, un virus de la gripe es como mucho un borrón, porque el detalle más fino es mayor que el virus entero. Las ondas de los electrones a 100 kV son unas 150 000 veces más cortas.",
+        "lens": "En este modelo la imagen, sin embargo, solo es unas 700 veces más fina. Se debe a la lente: una lente magnética redonda tiene que quedar casi cerrada, a 0,4 grados; si no, su propio error estropea la imagen. Un objetivo óptico muy bueno en aceite recoge rayos de hasta 67 grados. Los electrones ganan pese a la mala lente porque su onda es muchísimo más corta.",
+        "corrector": "En 1998 se mostró por primera vez un corrector en un microscopio electrónico que mira a través de la muestra: lentes adicionales que no son redondas y anulan casi todo el error. La lente puede entonces abrirse más, 26 mrad a 100 kV en el modelo, y separa 0,09 nm: bastante para dos átomos vecinos del grafeno. Quien solo conecta el corrector y deja la abertura como está no gana casi nada.",
+        "history": "Ernst Ruska y Max Knoll predijeron en 1932 un límite de 0,22 nm para su microscopio electrónico. Según Ruska, se alcanzó solo 40 años después. También la luz baja hoy de su límite, hasta unos 20 nm, con artificios con moléculas luminosas.",
+        "electrons": "Que los electrones también son ondas se ve aquí:",
+        "bragg": "Átomos sin lente, solo por el dibujo que dejan detrás:",
+        "telescope": "El mismo límite en el cielo:",
+        "stm": "Palpar átomos en vez de mirarlos:"
+      },
+      "chart": {
+        "wave": "Mancha de la onda",
+        "round": "Mancha de la lente redonda",
+        "corrected": "con corrector",
+        "axis": "Abertura en mrad",
+        "caption": "Lente electrónica a 100 kV; en ambos ejes distancias iguales son proporciones iguales. Bajando: la mancha de la onda. Subiendo: la mancha de la lente, sin corrector (continua) y con él (a trazos). Círculos: el detalle más fino que permite cada lente."
+      },
+      "symbols": {
+        "d_wave": "mancha de la onda: a qué distancia deben estar dos puntos",
+        "lambda": "longitud de onda de la luz o de los electrones",
+        "n": "índice de refracción de lo que hay ante la lente, sin unidad (vacío 1, aceite 1,52)",
+        "alpha": "mitad del ángulo del cono de rayos, la abertura",
+        "h": "constante de Planck",
+        "m": "masa del electrón",
+        "e": "carga del electrón, sin signo",
+        "U": "tensión que ha recorrido el electrón",
+        "c": "velocidad de la luz",
+        "d_lens": "mancha por el error de la lente",
+        "Cs": "error de la lente (aberración esférica)",
+        "alpha_best": "mejor abertura",
+        "d_best": "detalle más fino con la mejor abertura",
+        "d": "detalle más fino de la imagen",
+        "sigma": "anchura de la campana con la que se dibuja"
+      }
+    },
+    "checks": {
+      "cases": {
+        "electronmicroscope": {
+          "wave": {
+            "title": "300 kV: una onda de 1,970 pm",
+            "setting": "300 kV, abertura 5,6 mrad.",
+            "reads": "La longitud de onda de los electrones.",
+            "why": "Comprueba la fórmula con la relatividad. Sin el paréntesis saldrían 2,24 pm."
+          },
+          "forecast": {
+            "title": "75 kV: la predicción de Ruska de 1932",
+            "setting": "75 kV, abertura 20 mrad.",
+            "reads": "La longitud de onda de los electrones.",
+            "why": "Comprueba la onda con la cifra que Ruska y Knoll dieron antes de que su microscopio fuera tan fino. No tiene en cuenta el error de la lente.",
+            "step": "Ruska da 2,2 Å para una abertura de 0,02 rad. Con d = λ/α, sin el 0,61, le corresponde una onda de 0,22 nm por 0,02, es decir, 4,4 pm."
+          },
+          "light": {
+            "title": "La luz separa unos 200 nm",
+            "setting": "Virus de la gripe con luz verde azulada de 500 nm.",
+            "reads": "El detalle más fino del microscopio óptico.",
+            "why": "Comprueba el límite de la luz. La fuente redondea y no nombra un color; el modelo da aquí 218 nm."
+          },
+          "round_lens": {
+            "title": "200 kV, lente redonda: unos 0,25 nm",
+            "setting": "200 kV, lente redonda, abertura 6,0 mrad.",
+            "reads": "El detalle más fino con la mejor abertura.",
+            "why": "Comprueba a la vez la onda y el error de la lente. La fuente no da el error de su lente; el modelo toma 1,2 mm."
+          },
+          "opening": {
+            "title": "200 kV: abierta de 6 a 7 mrad",
+            "setting": "200 kV, lente redonda, abertura 6,0 mrad.",
+            "reads": "La mejor abertura.",
+            "why": "Comprueba dónde se encuentran las dos manchas. Se compara con el centro, 6,5 mrad. La fuente suma las manchas de modo algo distinto."
+          },
+          "crossing": {
+            "title": "100 kV: el punto más estrecho, 0,343 nm",
+            "setting": "100 kV, lente redonda, abertura 6,6 mrad.",
+            "reads": "El detalle más fino con la mejor abertura.",
+            "why": "Comprueba la fórmula de la raíz cuarta sin usar esa fórmula.",
+            "step": "La fuente dice que cuenta la mayor de las dos manchas. Se calcula para muchas aberturas y se busca el valor menor acotándolo."
+          }
+        }
+      },
+      "symbols": {
+        "electronmicroscope_lambda": "longitud de onda",
+        "electronmicroscope_h": "constante de Planck",
+        "electronmicroscope_m": "masa del electrón",
+        "electronmicroscope_e": "carga del electrón, sin signo",
+        "electronmicroscope_U": "tensión",
+        "electronmicroscope_c": "velocidad de la luz",
+        "electronmicroscope_d": "detalle más fino",
+        "electronmicroscope_alpha": "abertura: mitad del ángulo del cono de rayos",
+        "electronmicroscope_n": "índice de refracción del aceite ante la lente, sin unidad",
+        "electronmicroscope_Cs": "error de la lente",
+        "electronmicroscope_dbest": "detalle más fino con la mejor abertura",
+        "electronmicroscope_abest": "mejor abertura"
+      }
+    }
+  }
+}

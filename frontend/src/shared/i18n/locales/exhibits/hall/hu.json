@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "hall": {
+      "at": {
+        "strip": "Egy vékony csíkban áram folyik, balról jobbra. A felső és az alsó szélén egy-egy huzal ül, mindkettő egy mérőműszerhez vezet. A műszer nullát mutat. Ha mágnest tart a csík lapjához, a mutató kitér: az áramra keresztben feszültség keletkezett, ez a Hall-effektus.",
+        "play": "Négy csík áll készen, kettő fémből, kettő germániumból, amely félvezető. Az áram és a mágnes iránya mindegyiknél ugyanaz, a mutató kettőnél mégis a másik oldalra tér ki. Melyek ezek, és mi halad bennük?"
+      },
+      "view_scene": "A csík felülről: a benne haladó töltések, a feltöltött szélek, a mágneses mező és a műszer a két szél között",
+      "view_chart": "A Hall-feszültség a mágneses mező függvényében ennél a csíknál és szaggatottan az ellenkező előjelűnél",
+      "view_kinds": "Két csík azonos árammal: a pozitív töltések jobbra, a negatívak balra haladnak, és mindkettőt a felső szél felé tolja a mező",
+      "scene": {
+        "away": "A mágneses mező Öntől elfelé, a képbe befelé mutat (keresztek)",
+        "towards": "A mágneses mező Ön felé, a képből kifelé mutat (pontok)",
+        "none": "Nincs mágneses mező",
+        "electrons": "Az elektronok balra haladnak, az árammal szemben",
+        "holes": "A lyukak jobbra haladnak, az árammal együtt",
+        "current": "Áram",
+        "push_field": "a mágneses mező tolása",
+        "push_edge": "a feltöltött szélek tolása"
+      },
+      "chart": {
+        "up": "a felső szél az alsóhoz képest, {{unit}}",
+        "along": "mágneses mező, mT",
+        "copper": "réz",
+        "zinc": "cink",
+        "n_germanium": "n-germánium",
+        "p_germanium": "p-germánium",
+        "caption": "Vastag: a behelyezett csík. Szaggatott: az ellenkező előjelű, azonos áramnál és vastagságnál. A gyűrű a beállított mágneses mezőnél áll."
+      },
+      "kinds": {
+        "positive": "Pozitív töltések",
+        "negative": "Negatív töltések",
+        "current": "Áram",
+        "caption": "Azonos áram, azonos mágneses mező, a képbe befelé. A színes nyíl a mező tolása: mindkétszer felfelé. Csak a szélek előjele más."
+      },
+      "play": {
+        "title": "A mágnes odatartása",
+        "hint": "Cserélje ki a csíkot, és figyelje a mutatót. Aztán fordítsa meg a mágnest, és tegye vékonyabbá a csíkot.",
+        "caption": "A műszer a felső szélt mutatja az alsóhoz képest; a skálája csíkonként és vastagságonként más. Egy töltésre mindkét tolást berajzoltuk, ezek kioltják egymást. A töltések száma és tempója nem a valóságos.",
+        "turn": "Mágnes megfordítása",
+        "strip": "Csík",
+        "strips": {
+          "copper": "Réz",
+          "zinc": "Cink",
+          "n_germanium": "Germánium, n",
+          "p_germanium": "Germánium, p"
+        },
+        "field": "Mágneses mező",
+        "field_hint": "Nulla fölött a mező Öntől elfelé mutat, nulla alatt Ön felé. Nullánál nincs ott a mágnes.",
+        "current": "Áram",
+        "current_hint": "A fémek itt 20 A-ig, a germánium 30 mA-ig terhelhető.",
+        "thickness": "A csík vastagsága",
+        "thickness_hint": "A jelölés a kapható vastagságnál áll. Vékonyabb csíkban ugyanannyi amper kevesebb töltésre jut, ezért ezek gyorsabban haladnak.",
+        "drift_tile": "A töltések sebessége",
+        "along_tile": "Egyszer végig a csíkon",
+        "carriers_tile": "Mozgó töltések",
+        "status": {
+          "none": "Mágneses mező nélkül a töltések egyenesen haladnak. A két szél egyforma: {{u}}.",
+          "electrons_up": "A mező felfelé tol, és a felső szél negatív lesz: {{u}}. Itt tehát negatív töltések haladnak, az árammal szemben.",
+          "electrons_down": "A mező lefelé tol, és a felső szél pozitív lesz: {{u}}. Lent tehát negatív töltések gyűlnek össze, ezek az árammal szemben haladnak.",
+          "holes_up": "A mező felfelé tol, és a felső szél pozitív lesz: {{u}}. Az áram tehát úgy viselkedik, mintha pozitív töltések haladnának vele.",
+          "holes_down": "A mező lefelé tol, és a felső szél negatív lesz: {{u}}. Lent tehát valami pozitív gyűlik össze, mintha pozitív töltések haladnának az árammal."
+        }
+      },
+      "model": {
+        "intro": "A mágneses mező minden mozgó töltést oldalra tol, az útjára és a mezőre is keresztben. A csíkban ezért a töltések az egyik szélen gyűlnek össze, a másikon hiányoznak. A feltöltött szélek visszatolnak.",
+        "balance": "Addig gyűlnek, amíg a két tolás egyforma erős nem lesz: bal oldalon a széleké, jobb oldalon a mágneses mezőé. Azután a töltések megint egyenesen haladnak.",
+        "beam": "Szélek nélkül, szabadon az üvegburában ugyanez a tolás körré hajlítja az elektronok útját:",
+        "current": "Az áram a másodpercenként áthaladó töltés: darabszám szorozva a töltéssel, a sebességgel és a keresztmetszettel.",
+        "voltage": "Ha az áramból kapott sebességet beírjuk, a szélesség kiesik. Marad az áram, a mágneses mező, a vastagság és az anyag egy száma, az R Hall-állandó. Előjele a töltésé.",
+        "few": "Minél kevesebb a töltés, annál gyorsabban kell haladniuk ugyanahhoz az áramhoz, és annál nagyobb a feszültség. E számítás szerint 1 mm³ rézben 1,2 · 10²⁰ elektron viszi az áramot, 1 mm³ p-germániumban csak 1,5 · 10¹² lyuk, mintegy 77 milliószor kevesebb. Ezért ad 250 mT-nál 30 mA a germániumban 31 mV-ot, és 12 A a rézfóliában csak 9 µV-ot.",
+        "holes": "Germániumot lehet úgy készíteni, hogy elektronból felesleg (n) vagy hiány (p) legyen benne. Ahol egy hiányzik, ott lyuk van. Ha egy szomszéd belép oda, a lyuk egy hellyel odébb kerül, a másik irányba. Így vándorolnak a lyukak az árammal. Azt, hogy a lyuk mágneses mezőben is pozitív töltésként viselkedik, holott csak elektronok vannak, csak a kvantummechanika magyarázza meg. Ugyanez igaz a cinkre is.",
+        "transistor": "Lyukakkal és elektronokkal kapcsolnak a számítógépek is:",
+        "both": "A modell csíkonként csak egyféle töltést ismer. A cinkben mindkettő halad, és a mérés azt mutatja, ami a kettőből megmarad. Ha a p-germániumot eléggé felmelegítik, az előjele megfordul: a meleg egyre több elektront szabadít fel, és mivel mozgékonyabbak a lyukaknál, a mérésben már azelőtt túlsúlyba kerülnek, hogy ugyanannyian lennének."
+      },
+      "computed": {
+        "system": "Nem telik az idő. A feszültség közvetlenül adódik az áramból, a mezőből, a vastagságból és a Hall-állandóból; a szélek egy pillanat alatt töltődnek fel, ezt a modell átugorja.",
+        "back": "Fordítva a feszültség elárulja, ami nem látható: milyen gyorsan haladnak a töltések, és hányan vannak. A rézfóliában 12 A-nél ez 1,4 mm másodpercenként, 24 s a 35 mm-re. A p-germániumban 30 mA-nél 12,5 m másodpercenként.",
+        "strips": "A germánium számait a gyártó, a PHYWE mérte a saját kristályain, a rézé és a cinké az EPFL egyik táblázatában áll. A fóliák gyártója 10 µV-ot ad meg a rézre (250 mT-nál) és 7 µV-ot a cinkre (300 mT-nál); a modell 9,0 és 4,8 µV-ot ad. Fémeknél az érték a forrástól és a mintától függ, az előjel nem.",
+        "left_out": "A réznél atomonként 1,4 elektron jön ki. Az egyforma, szabad elektronok képe tehát ott is csak nagyjából igaz. Kimaradt, ami a mérést zavarja: ha a huzalok nem pontosan egymással szemben ülnek, a műszer mágnes nélkül is mutat valamit, a meleg érintkezők pedig akkora feszültséget adnak, mint maguk a fémek."
+      },
+      "sweet": {
+        "trick": "Az áramon magán nem látszik, mi halad: a jobbra tartó pozitív és a balra tartó negatív töltések ugyanazt az áramot adják. A mágneses mező mindkettőt ugyanahhoz a szélhez tolja. Ez a szél annak az előjelét veszi fel, ami halad, és a műszer ezt mutatja. A rézben negatív: ott az elektronok az árammal szemben haladnak.",
+        "history": "Edwin Hall 1879-ben egy aranylemezen találta meg a feszültséget, tizennyolc évvel az elektron felfedezése előtt. Az áram iránya csak megállapodás, a pozitívtól a negatív felé. A legtöbb fémben a töltések fordítva haladnak.",
+        "sensor": "Ha a csík ismert, fordítva a mágneses mezőt méri. Az ilyen Hall-érzékelők a kerekek fordulatait számolják, például az autó blokkolásgátlójához, és a telefonokban észreveszik, hogy a kis mágnest rejtő tok be van-e csukva. Többnyire félvezetőből vannak: kevés töltés, nagy feszültség.",
+        "inductor": "A Hall-érzékelő a nyugvó mezőt is méri. Egy tekercsnek ehhez mozognia kell:"
+      },
+      "symbols": {
+        "q": "egy töltéshordozó töltése, elektronnál negatív",
+        "E": "elektromos mező a szélek között",
+        "v": "a töltések sebessége a csík mentén",
+        "B": "mágneses mező",
+        "I": "áram",
+        "n": "mozgó töltések térfogatonként",
+        "w": "a csík szélessége",
+        "d": "a csík vastagsága",
+        "U": "Hall-feszültség, széltől szélig",
+        "R": "az anyag Hall-állandója",
+        "e": "az elektron töltése előjel nélkül, 1,602 · 10⁻¹⁹ C"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hall": {
+          "copper_foil": {
+            "title": "Rézfólia: 10 µV",
+            "setting": "Réz, 18 µm vastag, 12 A, 250 mT.",
+            "reads": "A PHYWE útmutatója a rézfóliához: 10 µV-hoz körülbelül 250 mT és körülbelül 12 A kell. A vastagság ott „18 mm”-ként áll; vékony fóliánál mikrométerről van szó.",
+            "why": "A feszültséget és az előjelét ellenőrzi: −9,0 µV. A gyártó adatai kerekek, a Hall-állandó más forrásból való; 12 % eltérés megengedett."
+          },
+          "zinc_foil": {
+            "title": "Cinkfólia: 7 µV, fordítva",
+            "setting": "Cink, 25 µm vastag, 12 A, 300 mT.",
+            "reads": "A PHYWE útmutatója a cinkfóliához: 7 µV-hoz körülbelül 300 mT és 12 A kell; az előjel pozitív töltéseknek felel meg.",
+            "why": "Mindenekelőtt az előjelet ellenőrzi. Az oldal 4,8 µV-ot ad: az EPFL táblázatának Hall-állandója harmadával kisebb annál, amit a gyártó feltételez. Ezért 35 % megengedett."
+          },
+          "copper_carriers": {
+            "title": "Hány elektron van a rézben?",
+            "setting": "Réz, ahogyan kapható. A szám nem függ az áramtól és a mezőtől.",
+            "reads": "EPFL, H6 laborútmutató: az R = −0,540 · 10⁻¹⁰ m³/C értékből köbméterenként 1,1 · 10²⁹ töltéshordozó adódik.",
+            "why": "Az állandótól a darabszámig vezető utat ellenőrzi: 1,156. A táblázat csak két jegyet ad; 6 % megengedett."
+          },
+          "n_volts": {
+            "title": "n-germánium: −43,2 mV",
+            "setting": "Germánium n, 1 mm vastag, 30 mA, 300 mT.",
+            "reads": "PHYWE, P2530201 kísérlet: a feszültség teslánként 0,144 V-tal nő, elektronoknál negatív előjellel.",
+            "why": "A mértékegységeket és az előjelet ellenőrzi 0,3 T-nál. Az oldal állandója ugyanebből a mérésből való, ezért az egyezés pontos."
+          },
+          "p_holes": {
+            "title": "p-germánium: hány lyuk?",
+            "setting": "Germánium p, ahogyan kapható.",
+            "reads": "PHYWE, P2530101 kísérlet: 14,9 · 10²⁰ lyuk köbméterenként.",
+            "why": "A darabszámot ellenőrzi: 14,97. A forrás levágja a számot; 0,6 % megengedett."
+          },
+          "p_drift": {
+            "title": "p-germánium: 12,5 m/s",
+            "setting": "Germánium p, 1 mm vastag, 30 mA.",
+            "reads": "PHYWE, P2530101 kísérlet: mozgékonyság 0,238 m²/(V·s), ellenállás 35,0 Ω 0,02 m-en. Wikipédia: a sebesség a mozgékonyság szorozva az elektromos mezővel.",
+            "why": "A sebességet más úton ellenőrzi, hosszában és nem keresztben: 12,51 m/s. A mozgékonyság három jegyre van kerekítve; 0,21 % megengedett.",
+            "step": "30 mA szorozva 35,0 Ω-mal 1,05 V. 0,02 m-en ez 52,5 V/m, 0,238 m²/(V·s)-mal szorozva 12,495 m/s."
+          }
+        }
+      },
+      "symbols": {
+        "hall_U": "Hall-feszültség, a felső szél az alsóhoz képest",
+        "hall_R": "Hall-állandó",
+        "hall_I": "áram",
+        "hall_B": "mágneses mező",
+        "hall_d": "a csík vastagsága",
+        "hall_n": "mozgó töltések térfogatonként",
+        "hall_e": "az elektron töltése előjel nélkül",
+        "hall_v": "a töltések sebessége",
+        "hall_mu": "a lyukak mozgékonysága",
+        "hall_R0": "a kristály ellenállása",
+        "hall_l": "a kristály hossza"
+      }
+    }
+  }
+}

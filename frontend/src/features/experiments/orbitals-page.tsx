@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/orbitals";
 import { ExhibitFrame } from "./exhibit-frame";
 import { OrbitalsComputed, OrbitalsModel, OrbitalsTrick } from "./orbitals-sections";
 import { BARS, CloudView, countSliced, DistanceChart, halfPm, type Batches } from "./orbitals-views";
@@ -99,6 +100,7 @@ export function OrbitalsPage() {
   return (
     <ExhibitFrame
       exhibit="orbitals"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.orbitals.at.look")}</p>

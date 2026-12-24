@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/hourglass";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HourglassComputed, HourglassModel, HourglassTrick } from "./hourglass-sections";
 import { CLOCK, momentAt, ScaleChart, scaleText, SceneView } from "./hourglass-views";
@@ -63,6 +64,7 @@ export function HourglassPage() {
   return (
     <ExhibitFrame
       exhibit="hourglass"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.hourglass.at.scale")}</p>

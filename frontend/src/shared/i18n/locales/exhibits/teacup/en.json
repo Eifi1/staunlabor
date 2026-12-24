@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "teacup": {
+      "at": {
+        "cylinder": "A glass cylinder full of water, coloured flakes on its floor, a little heavier than water. The water can be set turning while the cylinder stands still, or the cylinder itself turned and stopped again.",
+        "stir": "When the water turns over the still floor, like tea after stirring, the flakes move to the middle of the floor, not to the rim, where the turning seems to fling them. When the cylinder turns and the water only follows, they move out to the wall.",
+        "einstein": "Albert Einstein used the teacup in 1926 to explain why rivers meander and wear away the bank on the outside of their bends."
+      },
+      "view": {
+        "top": "The cylinder from above: the floor with the flakes, marks on the rim that turn with the cylinder, dots on the water that turn with the water, and arrows for the flow at the floor",
+        "side": "The cylinder cut through from the side: the water, the boundary layer at the floor drawn thicker, arrows for the flow in it and above it, and the flakes on the floor"
+      },
+      "play": {
+        "title": "Stir and turn",
+        "hint": "«Stir» sets the water turning while the cylinder stands still: tea after the spoon. «Turn the cylinder» turns it, and the water only follows; «Stop the cylinder» stops it, and the water turns on. «Scatter anew» lays the flakes out again. The flakes are drawn larger than they are.",
+        "stir": "Stir",
+        "turn": "Turn the cylinder",
+        "brake": "Stop the cylinder",
+        "scatter": "Scatter anew",
+        "top": "From above. Arrows: where the water at the floor pushes the flakes.",
+        "side": "Cut through. The floor's boundary layer is drawn {{times}} times thicker; dashed, the way down at the wall, which the model does not compute.",
+        "speed": "Turns of the stir and of the cylinder",
+        "speed_hint": "Holds for the next «Stir»; a turning cylinder turns at it at once.",
+        "rpm_unit": "rpm",
+        "depth": "Depth of the water",
+        "depth_hint": "The deeper the water, the longer it turns on: the friction at the floor has more water to slow.",
+        "status": {
+          "still": "Water and cylinder stand still. Stir, or turn the cylinder.",
+          "stirred": "The water turns faster than the floor: at the floor it flows inwards, and wherever it pulls harder than friction holds, the flakes move to the middle.",
+          "spun": "The cylinder turns faster than the water: at the floor it flows outwards, and wherever it pulls harder than friction holds, the flakes move to the wall.",
+          "together": "Water and cylinder turn alike: nothing flows at the floor any more, and the flakes stay where they lie."
+        }
+      },
+      "figures": {
+        "water": "Turns of the water",
+        "cup": "Turns of the cylinder",
+        "layer": "Thickness of the boundary layer δ",
+        "spin": "Spin-down time τ at the turns set",
+        "inflow": "Flow at the floor near the rim, inwards",
+        "upflow": "Upflow out of the boundary layer",
+        "since": "Since the last press"
+      },
+      "chart": {
+        "rotation_hint": "How fast the water and the cylinder turn since the last press, from the closed formulas; upright: now and the spin-down time τ.",
+        "water": "Water",
+        "cup": "Cylinder",
+        "rate": "Turns",
+        "time": "Time since the press",
+        "now": "now",
+        "along": "with the turn",
+        "inward": "inwards",
+        "share": "Share of the speed of the water over the floor",
+        "height": "Height above the floor, in layer thicknesses z/δ",
+        "hint": "The flow in the boundary layer relative to the floor, as a share of the speed of the water above it: with the turn (rising from the floor and overshooting 1) and inwards (fastest at π/4, nought at π)."
+      },
+      "model": {
+        "intro": "Turning water needs a push towards the middle to stay on its circles. The pressure gives that push: it rises outwards, the more steeply the faster the water turns.",
+        "pressure": "The pressure rises with the distance from the axis, just steeply enough to hold the water on its circles.",
+        "floor": "At the floor the water sticks. In a thin layer above it, the boundary layer, it turns more slowly; but the pressure from above pushes just as hard. So it pushes the slower water inwards (Einstein 1926). In the linear model (after Ekman, as Greenspan and Davidson & Pothérat take it) the layer has a thickness that depends only on the viscosity and the turn:",
+        "thickness": "The boundary layer's thickness: 0.57 mm at 30 turns a minute. Ω is the turn that sets the frame: the cylinder's while it turns, otherwise the water's.",
+        "spiral": "The flow in the boundary layer relative to the floor. At the floor it runs 45° inwards of the water's turn; inwards it flows fastest at the height π/4·δ, with 0.32 of the speed of the water over the floor; at the height π·δ it runs parallel to the water above again. If the floor turns faster than the water, Δ is negative and everything runs the other way: outwards.",
+        "upflow": "What flows inwards rises: water flows up out of the boundary layer at w into the water above (1.78 mm/s at 30 turns a minute), outwards again near the top and down at the wall. Bödewadt's exact boundary layer sends about 35 % more up (1.349 instead of 1); this model leaves that out.",
+        "slows": "The rising water carries water from the inside outwards; it keeps its angular momentum and turns more slowly out there: so the boundary layer brakes all the water. With the cylinder still, the layer thickens the more slowly the water turns, and the braking eases (Davidson & Pothérat):",
+        "spin_down": "Stirred water in a still cylinder: at 30 turns a minute and 10 cm of water τ = 56 s; after 47 s it turns half as fast, after 56 s at 4/9 (13.3 rpm), after a minute at 12.8 rpm.",
+        "spin_up": "When the cylinder turns, the water catches up, with Greenspan and Howard's spin-up time at the cylinder's turn; after τ the water has made up 63 % of its lag. The depth H takes the place of half the height of their container between two disks: the free surface acts as a plane of symmetry.",
+        "flakes": "The flakes lie in the boundary layer at the floor (assumed: their middle 0.1 mm above the floor). A flake goes with the water at its height, slower by what its friction on the floor takes off (assumed: 2 mm/s); where the water there is slower, it lies still. This is a simplified model, not a measured one.",
+        "flake": "A flake's speed over the floor: in the direction of the water at its height, slower by u_s. Stirred, every flake is then less than 5 mm from the middle after 10 s; a flake 9 cm out is still 1 cm from the middle after 5.9 s. In the turned cylinder every flake lies at the wall after 20 s.",
+        "left_out": "What the model leaves out: the boundary layer at the wall, where the water flows down and which brakes too in a narrow cylinder; the eddies of a real stir; the waves and the dip of the surface, which it takes as flat; Bödewadt's exact profile, thicker and with a stronger upflow than the linear one; how the water of a cylinder turned from rest really catches up, from the wall inwards (Wedemeyer 1964), where the linear law has it catch up everywhere at once; the flakes' weight beyond their friction, their inertia, and how they come to lie on top of one another in the middle."
+      },
+      "symbols": {
+        "p": "pressure",
+        "r": "distance from the axis",
+        "rho": "density of the water",
+        "omega": "turn of the water above the boundary layer",
+        "delta": "thickness of the boundary layer",
+        "nu": "kinematic viscosity of water, 1.00 mm²/s at 20 °C",
+        "Omega": "turn that sets the frame: the cylinder's while it turns, otherwise the water's",
+        "ur": "flow in the boundary layer outwards, negative inwards",
+        "utheta": "flow in the boundary layer with the turn, relative to the floor",
+        "Delta": "how much faster the water turns than the floor",
+        "z": "height above the floor",
+        "Omegac": "turn of the cylinder",
+        "w": "upflow out of the boundary layer",
+        "omega0": "turn of the water at the press",
+        "t": "time since the press",
+        "tau": "spin-down time",
+        "H": "depth of the water",
+        "vf": "speed of a flake over the floor",
+        "uzf": "flow relative to the floor at the height of the flake's middle",
+        "zf": "height of a flake's middle, 0.1 mm",
+        "us": "what friction takes off the speed, 2 mm/s",
+        "rf": "a flake's distance from the axis",
+        "theta": "a flake's angle round the axis",
+        "vfparts": "a flake's speed outwards and with the turn"
+      },
+      "computed": {
+        "system": "The water above the boundary layer turns as a whole; what the layer sends up brakes it or drives it. One differential equation of first order for its turn:",
+        "water": "With the cylinder still, Ω = ω and the equation reads dω/dt = −ω·√(νω)/H; it separates and gives ω₀/(1 + t/2τ)². With the cylinder turning it is linear and gives the exponential.",
+        "closed": "Neither is stepped; both are closed forms: the water's turn, the boundary layer and the flow above it at every moment. Only the flakes are stepped:",
+        "flakes": "Each flake moves outwards and round the axis; the cylinder's turn is added to its slide over the floor.",
+        "steps": "The page steps the flakes by the classical Runge–Kutta method in steps of at most 1/60 s, at the fast speeds too, exactly as the server does; a flake that reaches the wall stays there.",
+        "check": "The browser computes the page's numbers with a port of the server's code, which the tests compare with it number by number."
+      },
+      "sweet": {
+        "intro": "The trick: the turning does not fling the leaves out; it holds the water on circles, and for that the pressure rises outwards. At the floor the water is slower and needs less push, but gets the full push: it is pushed inwards and takes the leaves with it.",
+        "now": "At {{rpm}} turns a minute the boundary layer is {{delta}} mm thick. Inwards it flows fastest {{peak}} mm above the floor, at the rim at first with {{inflow}} cm/s; from {{parallel}} mm up the water runs parallel to the water above again.",
+        "spin": "When the floor turns faster than the water, it is the other way round: the water at the floor is dragged along, turns faster than the water above and flies outwards. That is why the flakes move to the wall when the cylinder is turned, and back to the middle when it stops.",
+        "rivers": "In a river's bend the same happens: at the bottom the water flows to the inside of the bend, at the top to the outside. There the fast water wears the bank away, inside sand settles, and the bend grows ever stronger: that is how meanders form (Einstein 1926)."
+      }
+    },
+    "checks": {
+      "cases": {
+        "teacup": {
+          "floor": {
+            "title": "45° inwards at the floor",
+            "setting": "Stirred at 30 rpm, 10 cm of water; the flow a millionth of a layer above the floor, halfway to the rim.",
+            "reads": "The Ekman spiral at the floor: close to the floor the flow differs by 45 degrees from the flow above, towards the lower pressure (Wikipedia, “Ekman transport”; Davidson & Pothérat, eq. 19). Einstein: the tea leaves are carried to the middle of the cup.",
+            "why": "Checks which way the flow at the floor runs: 45° inwards of the water's turn, to 6·10⁻⁷. A wrong sign would send the flakes out."
+          },
+          "parallel": {
+            "title": "Parallel again: 1.78 mm above the floor",
+            "setting": "Stirred at 30 rpm; halfway to the rim.",
+            "reads": "At z/d = π the flow is in line with the flow above again (Wikipedia, “Ekman transport”), with d = δ_Ω = (ν/Ω)^½ (Davidson & Pothérat).",
+            "why": "Checks the boundary layer's thickness through its shape: the height at which the page shows no flow inwards or outwards any more, found by halving, is π·δ = 1.78 mm. A wrong factor √2 in δ would move it by 40 %."
+          },
+          "catch_up": {
+            "title": "The cylinder turned from rest: 56.32 s",
+            "setting": "The cylinder turned at 30 rpm, the water at rest, 10 cm deep.",
+            "reads": "Greenspan and Howard's spin-up time, T = (L²/νΩ)^½: the time until the water has come within 1/e of the new turn; L is half the height of their container between two disks.",
+            "why": "Checks when the page's water still lags by 1/e of the cylinder's turn: after 56.32 s, equal to 10⁻¹².",
+            "step": "Greenspan and Howard take two disks 2L apart, with an Ekman layer at each. The cylinder has only a floor; its free surface acts as a plane of symmetry (as Davidson & Pothérat take it). So the water's depth H stands for L."
+          },
+          "spin_down": {
+            "title": "Stirred, a minute later: 12.77 rpm",
+            "setting": "Stirred at 30 rpm, 10 cm of water, 60 s after.",
+            "reads": "Davidson & Pothérat: Ω/Ω₀ = (1 + t/t_E)⁻², with 1/t_E = ½·ε₀·Ω₀ and ε₀ = (ν/Ω₀W²)^½, W the depth of a pool with a free surface.",
+            "why": "Checks how the page's water slows: after 60 s 12.77 instead of 30 rpm, equal to 10⁻¹². An exponential decay would give 10.3 rpm."
+          },
+          "bodewadt": {
+            "title": "The upflow: 1.78 instead of 2.40 mm/s",
+            "setting": "Stirred at 30 rpm, at the moment of stirring.",
+            "reads": "Bödewadt's exact boundary layer sends H∞ = 1.349 times √(νΩ) up; the linear (Ekman) approximation underestimates H∞ by about 35 % (Davidson & Pothérat).",
+            "why": "Shows where the page's model simplifies: it sends 1.78 mm/s up out of the boundary layer, Bödewadt's layer 2.40 mm/s, 26 % less. Allowed are 30 %: that far off the linear approximation lies, after Davidson & Pothérat."
+          },
+          "arrival": {
+            "title": "A flake from 9 cm out: 5.86 s to 1 cm",
+            "setting": "Stirred at 30 rpm, 10 cm of water; a flake 9 cm from the middle.",
+            "reads": "The water's turn after Davidson & Pothérat, the flow at the flake's height after the Ekman spiral, less 2 mm/s of friction: dr/dt = −e^(−ζ)·sin ζ·(ωr − u_s/m(ζ)).",
+            "why": "Checks the page's steps: its flake, computed frame by frame, reaches 1 cm after 5.86 s, as the computation by hand in sixteen times smaller steps does, equal to 10⁻⁵.",
+            "step": "No source computes a flake. The computation by hand puts the sources together: ω(t) after Davidson & Pothérat, ζ = z_f·√(ω/ν) with δ = (ν/ω)^½, the inflow e^(−ζ)·sin ζ and its size m(ζ) = |1 − e^(−(1+i)ζ)| after the Ekman spiral, and takes the friction u_s off the size. It steps dr/dt by Runge–Kutta in steps of 1/960 s."
+          }
+        }
+      },
+      "symbols": {
+        "teacup_uv": "flow in the boundary layer relative to the floor, across and along",
+        "teacup_uvbar": "flow above the boundary layer",
+        "teacup_z": "height above the floor",
+        "teacup_d": "thickness of the Ekman layer",
+        "teacup_nuE": "viscosity, here the water's",
+        "teacup_f": "Coriolis parameter, 2Ω in a tank turning at Ω",
+        "teacup_nu": "kinematic viscosity of water",
+        "teacup_Omega": "turn, here the stirred water's",
+        "teacup_T": "spin-up time",
+        "teacup_L": "half the height of the container between two disks",
+        "teacup_H": "depth of the water",
+        "teacup_Omega_t": "turn of the water at the time t",
+        "teacup_Omega0": "turn of the water at the stir",
+        "teacup_t": "time since the stir",
+        "teacup_tE": "friction time of a linear Ekman layer",
+        "teacup_eps0": "root of the Ekman number at the start",
+        "teacup_W": "depth of the pool",
+        "teacup_winf": "upflow out of the boundary layer",
+        "teacup_Hinf": "upflow over √(νΩ)",
+        "teacup_r": "the flake's distance from the axis",
+        "teacup_omega": "turn of the water",
+        "teacup_zeta": "height of the flake's middle over the layer's thickness",
+        "teacup_zf": "height of the flake's middle above the floor, 0.1 mm",
+        "teacup_us": "what friction takes off the flake's speed",
+        "teacup_m": "size of the flow in the layer over the speed of the water above"
+      }
+    }
+  }
+}

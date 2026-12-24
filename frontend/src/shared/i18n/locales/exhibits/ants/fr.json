@@ -1,0 +1,185 @@
+{
+  "experiments": {
+    "ants": {
+      "at": {
+        "bridge": "Entre le nid d’une colonie de fourmis et sa nourriture, un pont se divise en deux bras : l’un mesure 12,5 cm, l’autre le double. Au début, les fourmis passent par les deux.",
+        "play": "Ici, elles marchent en modèle, l’une après l’autre. Lancez les minutes et regardez quel bras elles choisissent. Réglez la longueur du second bras et le nombre de fourmis par minute, ou n’ajoutez le bras court qu’après 30 minutes.",
+        "end": "Aucune fourmi ne mesure les chemins. Pourtant, en quelques minutes, presque toutes passent par le plus court, du moins la plupart du temps."
+      },
+      "view_bridge": "Le double pont vu d’en haut, avec les fourmis et leurs pistes",
+      "view_minutes": "La part du bras court à chaque minute",
+      "view_runs": "Cent essais selon la part du bras court, à côté de ceux de Goss et de ses collègues",
+      "view_trick": "La probabilité du bras court selon sa part des marques, pour n = 1, 2 et 4",
+      "bridge": {
+        "clock": "{{t}} min",
+        "nest": "Nid",
+        "food": "Nourriture",
+        "later": "dès la minute 30",
+        "chance_short": "court : {{p}} %",
+        "chance_left": "gauche : {{p}} %"
+      },
+      "minutes": {
+        "axis": "Minute"
+      },
+      "runs": {
+        "bin": "{{from}}–{{to}} %",
+        "yours": "Votre essai",
+        "axis": "Part du bras court, 10 dernières minutes",
+        "model": "Modèle : {{n}} essais",
+        "goss": "Contour : Goss et ses collègues, {{n}} essais"
+      },
+      "trick": {
+        "caption": "La probabilité que la prochaine fourmi prenne le bras court, selon sa part de 200 marques derrière la bifurcation. En tirets : aussi probable que sa part est grande. Avec n = 1, une avance reste telle quelle ; dès n = 2, la courbe passe au-dessus de la ligne à droite du milieu, et une avance grandit. En gras : votre n.",
+        "axis_share": "Part du bras court dans les marques",
+        "axis_chance": "Probabilité du bras court"
+      },
+      "play": {
+        "title": "Marcher et marquer",
+        "hint": "« Lancer » fait défiler les minutes, « Nouvel essai » relance la même colonie avec un nouveau hasard, « À la fin » saute à la fin de l’essai. En haut, choisissez si le bras court est là dès le début et avec quelle force les fourmis suivent la piste.",
+        "again": "Nouvel essai",
+        "to_end": "À la fin",
+        "late": "Le bras court",
+        "late_off": "dès le début",
+        "late_on": "après 30 minutes",
+        "exponent": "Suivre la piste",
+        "speeds": {
+          "10": "Dix fois",
+          "30": "Trente fois",
+          "120": "2 min par seconde"
+        },
+        "long": "Bras long",
+        "long_hint": "Le bras court mesure 12,5 cm, comme dans le pont de Goss et de ses collègues. Les marques : aussi long, et deux fois plus long, 25 cm, comme le leur.",
+        "rate": "Fourmis",
+        "rate_unit": "par min",
+        "rate_hint": "Autant de fourmis quittent le nid par minute. La marque : une par seconde, à peu près autant que Goss et ses collègues en dessinent sur le pont.",
+        "share_tile": "Court, 10 dernières min",
+        "decided_tile": "Décidé dès",
+        "minute_unit": "min",
+        "lead_tile": "Avance du court",
+        "ratio_tile": "Rapport des longueurs r",
+        "won_tile": "Court sur 100",
+        "goss_tile": "Goss : 13 sur 14",
+        "caption": "Essai {{n}}. En bas le nid, en haut la nourriture ; à gauche le bras court, à droite le long. Plus il y a de fourmis qui ont marqué un bras derrière une bifurcation, plus sa couleur y est forte ; les nombres sont ces marques. Aux bifurcations : la probabilité que la prochaine fourmi prenne le bras court.",
+        "caption_minutes": "À chaque minute : quelle part des fourmis est passée par le bras court, à l’aller et au retour. En tirets : la moitié.",
+        "caption_runs": "La même colonie cent fois, chaque fois avec un nouveau hasard, classée selon la part du bras court dans les dix dernières minutes. En contour, là où le bras long mesure 25 cm comme le leur : les essais de Goss et de ses collègues (1989) avec de vraies fourmis. Si les deux bras sont aussi longs, c’est le gauche qui compte.",
+        "status": {
+          "arm_short": "le bras court",
+          "arm_left": "le bras gauche",
+          "start": "Le pont est vide. La première fourmi prend {{arm}} avec 50 % : personne n’a encore marqué.",
+          "waiting": "Minute {{m}} : il n’y a encore que le bras long, et toutes les fourmis le marquent. Après 30 minutes, le court s’ajoute.",
+          "walking": "Minute {{m}} : {{share}} % des fourmis de cette minute sont passées par {{arm}}. Au nid, la suivante le prend avec {{p}} %.",
+          "won": "Décidé dès la minute {{d}} : dans les dix dernières minutes, {{share}} % sont passées par {{arm}}.",
+          "lost": "Cette fois, le hasard l’a emporté : dès la minute {{d}}, la colonie est restée sur l’autre bras, et à la fin seules {{share}} % sont passées par {{arm}}.",
+          "undecided": "Après l’essai : {{share}} % par {{arm}} dans les dix dernières minutes. La colonie ne s’est pas fixée sur un bras.",
+          "trapped": "Après une heure : à la fin, seules {{share}} % sont passées par {{arm}}. La piste du bras long retient la colonie."
+        }
+      },
+      "model": {
+        "intro": "Le modèle suit chaque fourmi séparément. Elle quitte le nid, choisit un bras à la bifurcation, le marque d’une piste odorante, traverse à 2 cm/s, marque la bifurcation près de la nourriture, fait demi-tour, choisit de nouveau et rentre. Aucune fourmi ne connaît les longueurs ; chacune ne regarde que combien l’ont marqué avant elle derrière la bifurcation. Une vraie fourmi est plus que cela : elle se trompe, fait demi-tour et cherche ; de tout cela, le modèle ne garde que le hasard de son choix.",
+        "choice": "À une bifurcation, une fourmi prend le bras court avec la probabilité P. A et B comptent les marques derrière la bifurcation sur le bras court et sur le long ; k est un seuil en dessous duquel la piste compte peu, et n dit avec quelle force une fourmi suit la piste la plus forte.",
+        "choice_numbers": "Pour les fourmis d’Argentine, k = 20 et n = 2 conviennent aux expériences (Deneubourg et ses collègues, d’après Dorigo et ses collègues). Avec autant de marques des deux côtés, P = 50 %. Après la première minute de cette page, au nid, le bras court porte 77 marques et le long 30 : la fourmi suivante prend le court avec 79,0 %.",
+        "marks": "Les marques derrière la bifurcation j sur le bras court : les fourmis qui s’y sont engagées et celles qui y sont arrivées par lui. Dans le modèle, une marque ne s’efface jamais.",
+        "marks_numbers": "Qu’une piste s’efface sensiblement dans l’heure d’un essai reste une question ouverte chez les vraies fourmis ; Dorigo et ses collègues le négligent. Dans les 30 minutes de cette page, les fourmis traversent le pont 3594 fois.",
+        "lead": "Qui passe par le bras court atteint la nourriture après Tₛ, par le long seulement Δt plus tard. Jusque-là, seules les fourmis du bras court marquent son extrémité près de la nourriture, et les premières qui font demi-tour y trouvent sa piste.",
+        "lead_numbers": "À 2 cm/s, une fourmi met 6,25 s par le bras court et 12,5 s par le long : Δt = 6,25 s. Avant que la première fourmi du bras long n’atteigne la nourriture, le court y porte 10 marques et le long 2, de fourmis qui y sont reparties ; la suivante prend le court avec 65 %, au nid seulement avec 57 %.",
+        "many": "Avec bien plus de marques que k, seule compte la part x du bras court. Avec n = 1, P = x : une avance reste telle quelle. Avec n = 2, P dépasse x dès que x dépasse la moitié : une avance grandit jusqu’à ce que presque toutes prennent un bras.",
+        "many_numbers": "À x = 0,6 avec n = 2, la fourmi suivante prend le bras avec 69 %. Avec n = 1, la colonie ne se fixe jamais : sur 100 essais avec des bras égaux, 80 finissent entre 40 et 60 %, aucun avec quatre cinquièmes sur un bras. Avec n = 2, chacun des bras égaux gagne 50 fois, dont 48 avec quatre cinquièmes ou plus.",
+        "late": "Si le bras court n’arrive que plus tard, le long porte déjà M marques et le court aucune. La première fourmi à qui le bras court est ouvert le prend avec P₃₀.",
+        "late_numbers": "Après 30 minutes, le bras long porte 3576 marques au nid : 1800 fourmis sont sorties, 1776 sont déjà revenues. La première prend le bras court avec 3,09·10⁻⁵, une sur 32 300, et dans les 100 essais moins d’un cinquième passe par lui à la fin. Goss et ses collègues l’ont vu aussi : dans 14 essais sur 18, moins de 40 % passaient par le bras court, dans aucun plus de 80 %.",
+        "goss": "Goss et ses collègues (1989) ont fait traverser à une colonie de fourmis d’Argentine un pont aux bras de 12,5 cm et de 25 cm : dans 13 essais sur 14, 80 à 100 % prenaient ensuite le court, dans l’autre 60 à 80 %. À une fourmi par seconde, le modèle y parvient dans 67 essais sur 100, 28 % moins souvent ; dans 30, il finit sur le bras long. Les vraies fourmis trouvent donc le chemin court plus sûrement que la piste seule ne l’explique."
+      },
+      "computed": {
+        "system": "Le temps avance par quarts de seconde ; à chaque quart, une fourmi avance d’un demi-centimètre. D’abord, toutes les fourmis qui atteignent une bifurcation la marquent ; puis celles qui sont à la nourriture choisissent dans l’ordre de leur arrivée, puis celles qui quittent le nid.",
+        "ticks": "La i-ème fourmi quitte le nid au quart tᵢ ; sur un bras, elle met zₐ quarts entiers. Toutes celles d’un même bras vont à la même vitesse, elles arrivent donc dans l’ordre de leur départ.",
+        "solved": "Le hasard vient d’un générateur fixe de nombres aléatoires (Mulberry32) qui commence à 1989, l’année de Goss et de ses collègues ; « Nouvel essai » commence au nombre suivant. Le générateur calcule avec des entiers de 32 bits et le choix seulement avec des sommes, des produits et un quotient : c’est pourquoi le navigateur donne, fourmi par fourmi, les mêmes chemins que le moteur en Python.",
+        "share": "Ce qui compte, c’est la part S du bras court dans tous les passages des dix dernières minutes ; selon elle, un essai tombe dans un cinquième b, comme Goss et ses collègues ont classé leurs essais.",
+        "runs": "Les cent essais commencent à 1989, 1990 et ainsi de suite ; l’essai 2 de cette page finit sur le bras long. Avec 10 fourmis par minute, 46 sur 100 finissent avec quatre cinquièmes sur le court, avec 120 c’est 72, avec un bras de 37,5 cm 74 ; avec n = 4 c’est 66.",
+        "left_out": "Laissé de côté : les fourmis qui se trompent, font demi-tour ou perdent la piste ; un flux qui commence avec quelques éclaireuses et grossit ; le chemin au-delà des bifurcations et le temps passé à la nourriture ; la façon dont les bras partent de la bifurcation ; les pistes qui s’effacent ou diffèrent à l’aller et au retour ; la cohue sur le pont.",
+        "living": "Une vraie colonie est plus que cette règle : ses fourmis se trompent, font demi-tour et cherchent de nouveaux chemins, et le flux commence avec peu d’entre elles. Que les fourmis de Goss et de ses collègues aient trouvé le chemin court plus sûrement que le modèle montre que la piste seule n’explique pas tout."
+      },
+      "sweet": {
+        "trick": "L’astuce est dans le temps, pas dans la longueur : qui passe par le bras court est plus tôt à la nourriture et plus tôt de retour. Ainsi l’extrémité du bras court près de la nourriture est marquée en premier, et les premières fourmis qui font demi-tour le prennent plus volontiers. Chaque marque attire la fourmi suivante un peu plus qu’elle n’est forte : avec n = 2, une petite avance grandit jusqu’à ce que presque toutes prennent un bras.",
+        "numbers": "Le bras court est marqué à la nourriture 6,25 s plus tôt. Mais le hasard des premiers choix au nid grandit tout autant : dans 30 essais sur 100, le bras long l’emporte. Si le court n’arrive que plus tard, la piste du long est déjà trop forte."
+      },
+      "symbols": {
+        "P": "probabilité que la prochaine fourmi prenne le bras court",
+        "AB": "marques derrière la bifurcation sur le bras court et sur le long",
+        "k": "seuil : k = 20 marques",
+        "n": "avec quelle force les fourmis suivent la piste la plus forte ; 2 pour les fourmis d’Argentine",
+        "Aj": "marques sur le bras court derrière la bifurcation j jusqu’au temps t",
+        "Nout": "fourmis qui, jusqu’à t, se sont engagées sur le bras court à la bifurcation j",
+        "Nin": "fourmis qui, jusqu’à t, sont arrivées à la bifurcation j par le bras court",
+        "j": "la bifurcation : au nid ou à la nourriture",
+        "t": "temps depuis le début",
+        "Ta": "temps sur le bras a",
+        "a": "le bras : s le court, ℓ le long",
+        "L": "longueur du bras court et du long",
+        "v": "allure d’une fourmi, 2 cm/s",
+        "dt": "avance des fourmis du bras court à la nourriture",
+        "x": "part du bras court dans les marques derrière la bifurcation",
+        "P30": "probabilité du bras court quand il arrive après 30 minutes",
+        "M": "marques sur le bras long au nid après 30 minutes",
+        "ti": "quart de seconde où la i-ème fourmi quitte le nid",
+        "i": "numéro de la fourmi, dès 0",
+        "f": "fourmis par minute",
+        "za": "quarts de seconde sur le bras a",
+        "La": "longueur du bras a",
+        "tau": "un pas de temps",
+        "S": "part du bras court dans les passages des dix dernières minutes",
+        "KN": "passages par le bras court et tous les passages à la minute m",
+        "b": "cinquième où tombe l’essai : 0 pour 0–20 % jusqu’à 4 pour 80–100 %"
+      }
+    },
+    "checks": {
+      "cases": {
+        "ants": {
+          "choice": {
+            "title": "Après une minute : 79,0 % pour le bras court",
+            "setting": "Le pont de cette page, essai 1, après la première minute.",
+            "reads": "Dorigo et ses collègues (1999) : la (m + 1)-ème fourmi prend le bras supérieur avec P = (U + k)^h/((U + k)^h + (L + k)^h) ; avec k ≈ 20 et h ≈ 2, les simulations concordaient avec les expériences. Perna et ses collègues : la même fonction d’après Deneubourg, avec un exposant d’environ 2.",
+            "why": "Vérifie le choix au nid tel que la page le montre : après une minute, le bras court y porte 77 marques et le long 30, et à la main 97²/(97² + 50²) = 0,790. Le même calcul, donc exact."
+          },
+          "equal": {
+            "title": "Bras égaux : chacun dans la moitié des essais",
+            "setting": "Les deux bras de 12,5 cm, le reste comme sur cette page ; les cent essais.",
+            "reads": "Dorigo, Birattari et Stützle (2006) : par des fluctuations aléatoires, au bout d’un moment l’un des ponts porte plus de phéromone et attire plus de fourmis. Deneubourg et ses collaborateurs ont répété l’expérience et vu chacun des deux ponts utilisé dans environ 50 % des cas.",
+            "why": "Vérifie combien de fois le bras gauche gagne dans les cent essais : 50 sur 100. Cent essais se dispersent d’environ 5 ; 20 % sont admis, deux fois cette dispersion."
+          },
+          "goss": {
+            "title": "13 sur 14 chez Goss, 67 sur 100 dans le modèle",
+            "setting": "Le pont de cette page : 12,5 et 25 cm, une fourmi par seconde ; les cent essais.",
+            "reads": "Dorigo, Bonabeau et Theraulaz (2000) d’après Goss et ses collègues (1989) : la distribution de la part des fourmis ayant choisi le bras le plus court sur 14 essais avec un bras deux fois plus long ; il y a des barres à 60–80 % et 80–100 %. Wikipédia en allemand : au début, les fourmis prennent les deux chemins à peu près aussi souvent, mais celles du plus court reviennent plus vite.",
+            "why": "Vérifie combien de fois le bras court gagne avec quatre cinquièmes ou plus : dans le modèle dans 67 essais sur 100, chez Goss dans 13 sur 14, 92,9 % ; le modèle est 27,8 % en dessous. Avec une certitude de 95 %, 14 essais admettent une vraie part dès 66 %, d’où les 28,8 % admis. Les vraies fourmis trouvent le chemin court plus sûrement."
+          },
+          "linear": {
+            "title": "Avec n = 1, aucune colonie ne se fixe",
+            "setting": "Les deux bras de 12,5 cm, n = 1 ; les cent essais.",
+            "reads": "Perna et ses collègues : avec a = 1, les fourmis réagissent de façon linéaire, en proportion de la piste. Au début, les fourmis prenaient les deux branches en nombres semblables, à la fin une seule ; choisir une seule branche n’est possible que si le choix est en forme de s, c’est-à-dire avec a > 1.",
+            "why": "Vérifie combien des cent essais finissent avec quatre cinquièmes ou plus sur un bras : aucun ; 80 finissent entre 40 et 60 %. 5 sur 100 seraient admis."
+          },
+          "trapped": {
+            "title": "Le bras court tardif : une fourmi sur 32 300",
+            "setting": "Le pont de cette page, le bras court seulement après 30 minutes.",
+            "reads": "Dorigo, Bonabeau et Theraulaz (2000) d’après Goss et ses collègues : si le bras court est posé 30 minutes après le long, il n’est pas choisi, et la colonie reste piégée sur le long. Dorigo et ses collègues (1999) : la piste est proportionnelle aux fourmis qui ont emprunté le bras ; dans l’heure d’une expérience, elle s’évapore à peine.",
+            "why": "Vérifie la probabilité avec laquelle la première fourmi prend le nouveau bras : jusqu’à la minute 30, 1800 fourmis sont sorties et 1776 revenues par le bras long, M = 3576, et à la main 20²/(20² + 3596²) = 3,09·10⁻⁵. Le même calcul, donc exact.",
+            "step": "Aucune source ne calcule cette probabilité. C’est la formule du choix avec A = 0 pour le nouveau bras et B = M pour l’ancien ; M compte chaque fourmi qui a quitté ou atteint la bifurcation du nid par le bras long."
+          }
+        }
+      },
+      "symbols": {
+        "ants_P": "probabilité du bras court",
+        "ants_AB": "marques derrière la bifurcation sur le bras court et sur le long",
+        "ants_k": "seuil, 20 marques",
+        "ants_n": "exposant du choix, 2",
+        "ants_WA": "essais où le bras gauche gagne",
+        "ants_W": "essais, 100",
+        "ants_q": "part des essais avec 80–100 % sur le bras court",
+        "ants_G80": "essais de Goss avec 80–100 % sur le bras court, 13",
+        "ants_G": "essais de Goss, 14",
+        "ants_W04": "essais qui finissent avec quatre cinquièmes ou plus sur un bras",
+        "ants_P30": "probabilité du bras court quand il arrive après 30 minutes",
+        "ants_M": "marques sur le bras long au nid après 30 minutes"
+      }
+    }
+  }
+}

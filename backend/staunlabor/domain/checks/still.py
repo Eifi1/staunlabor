@@ -12,7 +12,7 @@ Bank's free page for ethanol and water is gone (404), and the table on Wikipedia
 Cornell and Montonna, who are taken instead.
 
 The page draws the browser port (``simulate/still.ts``), held to this engine by
-``engine-cases.json``. The expected values are the sources' numbers, and Fenske's
+``simulate/cases``. The expected values are the sources' numbers, and Fenske's
 equation worked by hand, never the engine's.
 """
 

@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "noisewall": {
+      "view_scene": "Strada, muro e orecchio di lato: le onde di un suono passano il bordo del muro e dietro si piegano verso il basso.",
+      "view_bands": "Barre per otto ottave: ciò che il veicolo emette e ciò che ne passa sopra il muro.",
+      "view_detour": "Curve per la luce e tre suoni: quanto toglie un bordo a seconda di quanto è lungo il giro.",
+      "at": {
+        "wall": "Una strada, un muro e dietro un giardino. Da lì il camion non si vede più, ma si sente: il suono passa sopra il bordo del muro e dietro si piega verso il basso. Lo fa anche la luce, ma così poco che non ce ne si accorge.",
+        "page": "Qui costruisce Lei il muro, mette l’orecchio dietro e sceglie quale suono disegnare. Le barre mostrano quanto il muro toglie a ogni altezza di suono."
+      },
+      "play": {
+        "title": "Un muro lungo la strada",
+        "hint": "Scelga un suono grave e uno acuto e confronti quanto arriva dietro il muro. Poi alzi l’orecchio finché vede oltre il muro.",
+        "caption": "In scala, onde molto rallentate: ogni cresta del suono scelto, dietro il muro tanto più pallida quanto più è debole. Tratto spesso: la via sopra il bordo; tratteggiata: la via diritta.",
+        "caption_some": "In scala, onde molto rallentate; di questo suono è disegnata solo una cresta su {{step}}, dietro il muro tanto più pallida quanto più è debole. Tratto spesso: la via sopra il bordo; tratteggiata: la via diritta.",
+        "vehicle": "Che cosa passa",
+        "vehicles": {
+          "lorry": "Camion",
+          "car": "Auto"
+        },
+        "tone": "Suono disegnato (Hz)",
+        "wall": "Altezza del muro",
+        "wall_hint": "Dal suolo al bordo. Nel modello il muro è sottile, ermetico e infinitamente lungo.",
+        "ear": "Altezza dell’orecchio",
+        "ear_hint": "1,6 m: una persona in piedi in giardino. Oltre 2 m: alla finestra di una casa.",
+        "behind": "Orecchio dietro il muro",
+        "behind_hint": "Quanto dista l’orecchio dal muro.",
+        "road": "Strada davanti al muro",
+        "road_hint": "Quanto dista il veicolo dal muro. Più è vicino, più lungo è il giro.",
+        "speed": "Velocità",
+        "speed_hint": "Con la velocità il rumore degli pneumatici cresce più in fretta di quello del motore.",
+        "tiles": "Ecco quanto toglie il muro",
+        "whole": "a tutto il rumore",
+        "from_engine": "al solo motore",
+        "from_tyres": "ai soli pneumatici",
+        "from_road": "a un’intera strada",
+        "light": "fin qui la luce entrerebbe nell’ombra",
+        "sound_hint": "Un fruscio in cui ogni ottava è forte come calcolato. I piccoli altoparlanti rendono a malapena le due più gravi; meglio con le cuffie.",
+        "place": "Si sente",
+        "places": {
+          "behind": "con il muro",
+          "open": "senza il muro"
+        },
+        "status": {
+          "shadow": "La via sopra il bordo è più lunga di {{detour}} di quella diritta. A {{hz}} Hz il muro toglie {{loss}} dB; arriva il {{share}} % della potenza.",
+          "most": "La via sopra il bordo è più lunga di {{detour}} di quella diritta. A {{hz}} Hz il muro toglie {{loss}} dB: di più il modello non attribuisce a un solo bordo.",
+          "seen": "L’orecchio vede la strada sopra il muro. Il bordo toglie comunque ancora {{loss}} dB a {{hz}} Hz.",
+          "nothing": "L’orecchio vede la strada sopra il muro. A {{hz}} Hz il muro non toglie nulla."
+        }
+      },
+      "chart": {
+        "level": "potenza sonora, dB",
+        "octave": "ottava intorno a … Hz",
+        "caption": "Contorno: ciò che il veicolo emette. Pieno: ciò che passa sopra il muro, senza il tragitto nell’aria, che indebolisce tutti i suoni allo stesso modo. Sopra, la differenza in dB.",
+        "loss": "quanto toglie il bordo, dB",
+        "detour": "giro sopra il bordo",
+        "light": "luce",
+        "detour_caption": "La stessa curva quattro volte, per la luce e per 8000, 1000 e 63 Hz; verso destra per potenze di dieci. Tratteggiato: il giro al Suo muro, se è d’ostacolo."
+      },
+      "model": {
+        "intro": "Dove il muro sbarra la via diritta, al suono resta quella sopra il bordo. Conta solo quanto è più lunga: il giro.",
+        "detour": "Il giro è il tratto dal veicolo al bordo e da lì all’orecchio, meno il tratto diritto. Se l’orecchio vede sopra il muro, conta come negativo.",
+        "fresnel": "Se un giro è lungo lo decide la lunghezza d’onda. Nel 1968 il giapponese Maekawa misurò quanto suono si perde dietro uno schermo e lo disegnò secondo il numero di Fresnel, il giro in mezze lunghezze d’onda. Questa formula segue abbastanza bene il suo grafico:",
+        "loss": "Più lungo è il giro e più corta l’onda, più si perde. Se il bordo sfiora appena la linea di vista sono 4,8 dB. Il modello non concede a un solo bordo più di 20 dB, come la norma ISO 9613-2; sotto zero conta zero.",
+        "numbers": "All’apertura della pagina il muro è alto 3 m, la strada è 8 m davanti, l’orecchio 20 m dietro: il giro misura 53 cm. All’ottava più grave, intorno a 63 Hz, toglie 8,4 dB e resta un settimo della potenza; da 2000 Hz in su sono 20 dB e resta un centesimo. Davanti al muro l’ottava più forte del camion è quella a 1000 Hz, dietro quella a 63 Hz.",
+        "real": "I muri veri fanno meno. L’amministrazione stradale degli USA calcola 5 dB appena il muro copre la vista e circa 1,5 dB per ogni metro in più: per questo muro sarebbero 8,8 dB. Il modello dà 17,4 dB(A) per un veicolo proprio di fronte e 13,8 dB(A) per un’intera strada. La (A) significa che ogni altezza di suono conta più o meno come la sente l’orecchio.",
+        "left_out": "Il modello tralascia: il suolo, che riflette e assorbe il suono; le estremità del muro e ciò che lo attraversa; le case che riflettono il suono; e l’aria. Il vento e gli strati d’aria a temperatura diversa curvano le vie del suono.",
+        "decibel": "Che cos’è un decibel e perché i decibel non si sommano semplicemente:"
+      },
+      "computed": {
+        "source": "Il rumore di partenza viene dal metodo europeo per le mappe del rumore, CNOSSOS-EU. Per ogni ottava dice quanto sono forti gli pneumatici e quanto il motore, e come crescono con la velocità; le cifre valgono per 70 km/h. Entrambi partono da un punto 5 cm sopra la strada e le potenze si sommano.",
+        "weighting": "Poi il calcolo toglie a ogni ottava ciò che toglie il muro, la pesa come fa l’orecchio e somma le potenze.",
+        "road": "Un’intera strada sono veicoli in ogni direzione dall’orecchio. Per quelli lontani la via sopra il muro è appena più lunga di quella diritta, e il muro toglie loro meno. Si fa la media di ciò che resta su angoli uguali; questa formula è ricavata qui.",
+        "closed": "Sono tutte formule chiuse, senza passi nel tempo. Le onde nel disegno sono cerchi intorno al veicolo e, dietro il muro, archi intorno al bordo; la stessa formula dice quanto è pallido un arco."
+      },
+      "sweet": {
+        "answer": "Il trucco: ogni onda gira intorno a un bordo, ma misura il giro con la propria lunghezza. Finché in questo modello resta solo un centesimo, il giro può essere di 2,4 lunghezze d’onda. Per un suono di 63 Hz sono 13 m, per 1000 Hz 83 cm, per 8000 Hz 10 cm. Per la luce è un millesimo di millimetro.",
+        "light": "Ecco perché non si vede dietro l’angolo. Un’onda di 63 Hz è lunga 5,4 m, una di luce verde dieci milioni di volte più corta. Secondo la stessa formula, al muro iniziale la luce entrerebbe nell’ombra solo di 14 mm, misurati 20 m dietro, prima di ridursi a un centesimo. Al suono è aperto tutto il giardino.",
+        "weighted": "Che dietro il muro «il brontolio resta e il sibilo se ne va» vale per le altezze dei suoni, non per motore e pneumatici. Anche gli pneumatici sono più forti intorno a 1000 Hz. In dB(A) il muro iniziale toglie 17,2 al motore e 17,5 agli pneumatici: quasi lo stesso. Senza la pesatura dell’orecchio sono 11 e 16 dB, perché il motore emette molto suono grave.",
+        "slits": "Che anche la luce giri intorno ai bordi si vede se l’apertura è abbastanza stretta:",
+        "whisper": "Al contrario, le onde corte obbediscono a uno specchio, le lunghe gli passano accanto:"
+      },
+      "symbols": {
+        "delta": "giro sopra il bordo",
+        "a": "distanza della strada dal muro",
+        "b": "distanza dell’orecchio dal muro",
+        "H": "altezza del muro",
+        "h": "altezza dell’orecchio",
+        "s": "altezza della sorgente sopra la strada, 0,05 m",
+        "loss": "quanto il muro toglie al suono",
+        "lambda": "lunghezza d’onda: 343 m/s diviso la frequenza",
+        "LR": "potenza sonora degli pneumatici in un’ottava",
+        "LM": "potenza sonora del motore in un’ottava",
+        "tyres": "valori della tabella per gli pneumatici",
+        "engine": "valori della tabella per il motore",
+        "v": "velocità",
+        "v0": "velocità per cui vale la tabella: 70 km/h",
+        "loss_road": "quanto il muro toglie a un’intera strada in un’ottava",
+        "loss_k": "quanto toglie a un veicolo nella direzione k",
+        "n": "numero di angoli uguali, 90"
+      }
+    },
+    "checks": {
+      "cases": {
+        "noisewall": {
+          "touch": {
+            "title": "Il bordo sfiora la linea di vista: 5 dB",
+            "setting": "Un muro di 1 m, un orecchio a 3,375 m d’altezza, 20 m dietro; la strada 8 m davanti.",
+            "reads": "Quanto toglie un muro che copre appena la vista.",
+            "why": "Verifica l’inizio della curva con la regola pratica dell’amministrazione stradale. La formula dà 4,77 dB, la regola arrotonda a 5; da qui la tolleranza."
+          },
+          "chart": {
+            "title": "La curva di Maekawa, approssimata in altro modo: 14,9 dB",
+            "setting": "Il muro iniziale: alto 3 m, 8 m di strada, 20 m di giardino; l’ottava intorno a 500 Hz.",
+            "reads": "Quanto il muro toglie a questa ottava secondo la formula di Yamamoto e Takagi.",
+            "why": "Verifica la formula della pagina con una seconda approssimazione, più fine, della stessa curva misurata. Le due distano 0,4 dB."
+          },
+          "tanh": {
+            "title": "Una terza formula: 12,1 dB",
+            "setting": "Lo stesso muro; l’ottava intorno a 250 Hz.",
+            "reads": "Quanto il muro toglie a questa ottava secondo la formula usata da uno studio d’ingegneria.",
+            "why": "Verifica la formula della pagina con una di altra fattura. Distano 0,6 dB: tanto è preciso tutto ciò."
+          },
+          "lorry": {
+            "title": "Il camion a 70 km/h: 108 dB",
+            "setting": "Un camion a 70 km/h; l’ottava intorno a 1000 Hz.",
+            "reads": "La potenza sonora di pneumatici e motore insieme.",
+            "why": "Verifica il rumore di partenza con la tabella. A 70 km/h la velocità scompare da entrambe le formule."
+          },
+          "rule": {
+            "title": "Quanto fanno i muri veri: 8,8 dB",
+            "setting": "Il muro iniziale; si confronta l’intera strada, non il singolo veicolo.",
+            "reads": "5 dB alla linea di vista e 1,5 dB per ogni metro oltre.",
+            "why": "Mostra di quanto il modello supera l’esperienza: dà 13,8 dB(A), oltre la metà in più. Gli mancano il suolo, le estremità del muro e il vento; da qui l’ampia tolleranza."
+          },
+          "light": {
+            "title": "La luce dietro lo stesso muro: 14 mm",
+            "setting": "Il muro iniziale, misurato 20 m dietro; luce verde di 550 nm.",
+            "reads": "A quale profondità nell’ombra arriva ancora un centesimo della luce.",
+            "why": "Verifica la risposta alla domanda della pagina: la stessa formula, solo con la lunghezza d’onda della luce.",
+            "step": "La formula arriva a 20 dB quando 40 volte il giro diviso la lunghezza d’onda fa 97: a 1,33 millesimi di millimetro. Secondo Pitagora la via si allunga di tanto a 13,7 mm sotto il confine dell’ombra; lo si trova per bisezione, senza l’approssimazione della pagina."
+          }
+        }
+      },
+      "symbols": {
+        "noisewall_loss": "quanto toglie il muro",
+        "noisewall_delta": "giro sopra il bordo",
+        "noisewall_lambda": "lunghezza d’onda",
+        "noisewall_N": "numero di Fresnel: il giro in mezze lunghezze d’onda",
+        "noisewall_L": "potenza sonora totale",
+        "noisewall_AR": "pneumatici, dalla tabella: 105,3 dB",
+        "noisewall_AM": "motore, dalla tabella: 104,6 dB",
+        "noisewall_H": "altezza del muro, 3 m",
+        "noisewall_H0": "altezza a cui la linea di vista incontra il muro, 0,49 m",
+        "noisewall_y": "profondità nell’ombra dove resta un centesimo",
+        "noisewall_a": "dalla strada al muro, 8 m",
+        "noisewall_b": "dal muro all’orecchio, 20 m"
+      }
+    }
+  }
+}

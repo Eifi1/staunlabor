@@ -1,0 +1,119 @@
+[
+ {
+  "key": "bound",
+  "unit": "Hz",
+  "expected": 157.608802543,
+  "measured": 157.612250032,
+  "deviation": 2.18737088741e-05,
+  "tolerance": 5e-05,
+  "derived": false,
+  "setting": {
+   "length_m": 0.2,
+   "amplitude_m": 0.002,
+   "frequency_hz": 160.0,
+   "damping_per_s": 0.0,
+   "start_deg": 178.0
+  },
+  "sources": [
+   {
+    "cite": "E. I. Butikov, “On the dynamic stabilization of an inverted pendulum”, Am. J. Phys. 69, 755 (2001), Eq. (7)",
+    "url": "https://butikov.itmo.ru/Inverted.pdf",
+    "quote": "a²ω² > 2gl. (7) Thus, the inverted position of the pendulum is stable if the maximal velocity ωa of the vibrating axis is greater than the velocity √2gl attained by a body during a free fall from the height that equals the pendulum length l."
+   },
+   {
+    "cite": "M. Fowler, University of Virginia, Physics 7010, “Motion in a Rapidly Oscillating Field: the Ponderomotive Force”, §“Stability of a Pendulum with a Rapidly Oscillating Vertical Driving Force”",
+    "url": "https://galileoandeinstein.phys.virginia.edu/7010/CM_21_Ponderomotive_Force.html",
+    "quote": "(Landau has a misprint — an extra ℓ in this, p 95) … V_eff = V + f̄²/2mΩ² = mgℓ(−cos ϕ + (a²Ω²/4gℓ) sin²ϕ). … and for a²Ω² > 2gℓ, the upward position is stable!"
+   }
+  ]
+ },
+ {
+  "key": "mathieu",
+  "unit": "Hz",
+  "expected": 7.94782678893,
+  "measured": 7.94782086684,
+  "deviation": 7.45120890027e-07,
+  "tolerance": 1e-05,
+  "derived": true,
+  "setting": {
+   "length_m": 0.2,
+   "amplitude_m": 0.04,
+   "frequency_hz": 8.5,
+   "damping_per_s": 0.0,
+   "start_deg": 178.0
+  },
+  "sources": [
+   {
+    "cite": "NIST Digital Library of Mathematical Functions, §28.2(i), Eq. 28.2.1",
+    "url": "https://dlmf.nist.gov/28.2",
+    "quote": "w″+(a−2q cos(2z))w=0"
+   },
+   {
+    "cite": "NIST Digital Library of Mathematical Functions, §28.6(i), Eq. 28.6.1",
+    "url": "https://dlmf.nist.gov/28.6",
+    "quote": "a₀(q) = −½q² + (7/128)q⁴ − (29/2304)q⁶ + (68687/188 74368)q⁸ + ⋯"
+   },
+   {
+    "cite": "NIST Digital Library of Mathematical Functions, §28.17, Stability as x → ±∞",
+    "url": "https://dlmf.nist.gov/28.17",
+    "quote": "If all solutions of (28.2.1) are bounded when x→±∞ along the real axis, then the corresponding pair of parameters (a,q) is called stable. All other pairs are unstable. … The boundary of each region comprises the characteristic curves a=a_n(q) and a=b_n(q)"
+   }
+  ]
+ },
+ {
+  "key": "wobble",
+  "unit": "s",
+  "expected": 1.14861122274,
+  "measured": 1.14826264439,
+  "deviation": 0.000303478100079,
+  "tolerance": 0.003,
+  "derived": false,
+  "setting": {
+   "length_m": 0.2,
+   "amplitude_m": 0.01,
+   "frequency_hz": 40.0,
+   "damping_per_s": 0.0,
+   "start_deg": 178.0
+  },
+  "sources": [
+   {
+    "cite": "E. I. Butikov, “On the dynamic stabilization of an inverted pendulum”, Am. J. Phys. 69, 755 (2001), Eq. (10)",
+    "url": "https://butikov.itmo.ru/Inverted.pdf",
+    "quote": "The frequencies ω_up and ω_down of small slow oscillations about the inverted position and the lower vertical position are given by ω_up² = a²ω²/2l² − ω0², ω_down² = a²ω²/2l² + ω0². (10)"
+   }
+  ]
+ },
+ {
+  "key": "swing_up",
+  "unit": "Hz",
+  "expected": 0.224685886961,
+  "measured": 0.224685886961,
+  "deviation": 2.53188255618e-12,
+  "tolerance": 1e-06,
+  "derived": true,
+  "setting": {
+   "length_m": 0.2,
+   "amplitude_m": 0.01,
+   "frequency_hz": 2.23,
+   "damping_per_s": 0.0,
+   "start_deg": 5.0
+  },
+  "sources": [
+   {
+    "cite": "NIST Digital Library of Mathematical Functions, §28.2(i), Eq. 28.2.1",
+    "url": "https://dlmf.nist.gov/28.2",
+    "quote": "w″+(a−2q cos(2z))w=0"
+   },
+   {
+    "cite": "NIST Digital Library of Mathematical Functions, §28.6(i), Eqs. 28.6.2 and 28.6.3",
+    "url": "https://dlmf.nist.gov/28.6",
+    "quote": "a₁(q) = 1 + q − ⅛q² − (1/64)q³ − (1/1536)q⁴ + (11/36864)q⁵ + (49/5 89824)q⁶ + (55/94 37184)q⁷ − (83/353 89440)q⁸ + ⋯, b₁(q) = 1 − q − ⅛q² + (1/64)q³ − (1/1536)q⁴ − (11/36864)q⁵ + (49/5 89824)q⁶ − (55/94 37184)q⁷ − (83/353 89440)q⁸ + ⋯"
+   },
+   {
+    "cite": "NIST Digital Library of Mathematical Functions, §28.17, Stability as x → ±∞",
+    "url": "https://dlmf.nist.gov/28.17",
+    "quote": "If all solutions of (28.2.1) are bounded when x→±∞ along the real axis, then the corresponding pair of parameters (a,q) is called stable. All other pairs are unstable. … The boundary of each region comprises the characteristic curves a=a_n(q) and a=b_n(q)"
+   }
+  ]
+ }
+]

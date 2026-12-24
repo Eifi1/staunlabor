@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/wetbulb";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RunPauseButton } from "./play-controls";
@@ -74,6 +75,7 @@ export function WetbulbPage() {
   return (
     <ExhibitFrame
       exhibit="wetbulb"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.wetbulb.at.room")}</p>

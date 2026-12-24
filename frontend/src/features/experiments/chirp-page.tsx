@@ -11,6 +11,7 @@ import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setti
 import { ChirpComputed, ChirpModel, ChirpTrick } from "./chirp-sections";
 import { useChirpSound } from "./chirp-sound";
 import { SceneView, timeText, ToneChart } from "./chirp-views";
+import { CHECKS } from "./checks/chirp";
 import { ExhibitFrame } from "./exhibit-frame";
 import { startsRunning, useRunning } from "./play";
 import { RestartButton, RunPauseButton, SoundSwitch } from "./play-controls";
@@ -96,6 +97,7 @@ export function ChirpPage() {
   return (
     <ExhibitFrame
       exhibit="chirp"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.chirp.at.pair")}</p>

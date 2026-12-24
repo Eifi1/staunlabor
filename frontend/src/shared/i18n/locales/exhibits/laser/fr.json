@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "laser": {
+      "at": {
+        "box": "Des atomes se trouvent entre deux miroirs. Celui de gauche renvoie toute la lumière, celui de droite en laisse sortir une partie. Une pompe fournit de l’énergie aux atomes : elle les excite. Un atome excité rend cette énergie sous forme d’un éclair de lumière, un photon.",
+        "play": "Commencez par un pompage faible : une lueur de tous côtés. Pompez ensuite fort et attendez quelques secondes. Remplacez enfin le miroir de droite par du simple verre.",
+        "real": "Theodore Maiman a allumé le premier laser le 16 mai 1960, avec un rubis. Les pointeurs laser dont le rayonnement dépasse une certaine intensité peuvent causer de graves lésions oculaires, écrit l’Office fédéral de la santé publique, en Suisse. Seuls ceux de classe 1 y sont autorisés, et seulement à l’intérieur."
+      },
+      "scene": {
+        "full": "100 %",
+        "part": "{{r}} %",
+        "pump": "Pompe",
+        "beam": "Faisceau"
+      },
+      "chart": {
+        "axis_pump": "Pompage p, par durée de vie",
+        "beam": "photons du faisceau, par durée de vie",
+        "excited": "atomes excités",
+        "threshold": "seuil",
+        "none": "pas de seuil : trop peu d’atomes",
+        "caption": "Les deux lignes suivent les équations de bilan, pour le miroir choisi. Point plein : votre réglage. Point creux : compté dans la boîte sur les cinq dernières durées de vie. En tirets : les atomes excités qu’exige le miroir."
+      },
+      "modes": {
+        "axis_photons": "photons n du faisceau entre les miroirs",
+        "axis_times": "pompage, en multiples du seuil",
+        "usual": "laser ordinaire",
+        "box": "notre boîte",
+        "lamp": "ampoule, 2800 K",
+        "half": "n = 1 : la moitié appelée"
+      },
+      "play": {
+        "title": "Des atomes entre deux miroirs",
+        "hint": "Réglez la force du pompage et la part de lumière que renvoie le miroir de droite. La boîte lance les dés pour chaque atome et chaque photon.",
+        "weak": "Pomper peu",
+        "strong": "Pomper fort",
+        "mirror_pick": "Miroir de droite",
+        "mirrors": {
+          "glass": "Simple verre, 4 %",
+          "half": "50 %",
+          "good": "80 %"
+        },
+        "pump": "Pompage p",
+        "pump_hint": "Combien de fois en moyenne la pompe excite un atome au repos pendant le temps où un atome excité le resterait sans autre lumière (sa durée de vie, trois secondes à l’image). La marque est le seuil.",
+        "mirror": "Le miroir de droite renvoie",
+        "mirror_hint": "Le reste sort : c’est le faisceau. Même le simple verre renvoie 4 %.",
+        "caption": "Les points pleins sont des atomes excités, les vides sont au repos. Un trait rouge est un photon : horizontal dans le faisceau, oblique s’il s’échappe de côté. Les photons appelés volent à côté de celui qui les a appelés, d’où les paquets. Au ralenti, pas à l’échelle.",
+        "excited_tile": "Atomes excités, maintenant",
+        "excited_note": "il en faudrait {{need}}",
+        "inside_tile": "Photons du faisceau entre les miroirs, maintenant",
+        "called_tile": "Dont appelés, en moyenne",
+        "beam_tile": "Sortis par durée de vie, calculé",
+        "counted_tile": "Sortis par durée de vie, compté",
+        "threshold_tile": "Seuil : pompage p*",
+        "status": {
+          "off": "La pompe est arrêtée : il n’arrive plus d’énergie. Ce qui luit encore s’éteint.",
+          "never": "Ce miroir laisse trop sortir : il exige {{need}} atomes excités, et la boîte en compte {{all}}. Même en pompant très fort, ce ne sera pas un laser.",
+          "below": "Sous le seuil : le miroir perd plus de lumière que les photons appelés n’en ajoutent. Dans le faisceau, {{share}} % de la lumière est appelée, en moyenne.",
+          "above": "Au-dessus du seuil : dans le faisceau, {{share}} % de la lumière est appelée, en moyenne. Ce que vous pompez de plus va pour l’essentiel dans le faisceau."
+        }
+      },
+      "model": {
+        "intro": "Un atome excité a deux issues. Il lance son éclair de lui-même, à un moment et dans une direction quelconques. Ou bien un photon qui passe l’appelle : l’atome émet alors un second photon, de même couleur, dans la même direction et en cadence avec le premier. En physique, on parle d’émission stimulée ; Einstein l’a prédite en 1916.",
+        "called": "Plus il y a déjà de photons d’une sorte, plus vite le suivant s’y joint. Un seul en appelle en moyenne autant qu’il en vient spontanément : la moitié est appelée. Avec cent, ce sont 99 sur 100.",
+        "axis": "Les miroirs font le tri. Seule la lumière qui va et vient exactement repasse devant les mêmes atomes. La lumière oblique est partie après un seul passage. D’où un faisceau, et non une lueur de tous côtés.",
+        "rates": "Le bilan de la boîte, par durée de vie. En haut les atomes : la pompe excite ceux au repos, les excités lancent leur éclair d’eux-mêmes ou sont appelés. En bas la lumière du faisceau : photons appelés, un filet de photons venus spontanément, et ce que le miroir laisse sortir.",
+        "mirror": "Le seuil : à l’aller et au retour, il doit s’ajouter autant de lumière que le miroir en laisse sortir. S’il en renvoie la moitié, il faut dans notre boîte 34,7 atomes excités, à 80 % seulement 11,2. Le simple verre en exige 161, et il n’y en a que 120.",
+        "pump": "Voilà la force que doit avoir la pompe pour garder autant d’atomes excités malgré leurs éclairs spontanés. Avec le miroir à 50 %, p* = 0,41.",
+        "clamped": "Au-dessus du seuil, le nombre d’atomes excités ne bouge presque plus. S’il montait encore, la lumière croîtrait de plus en plus vite, ce qui rappellerait aussitôt les atomes. De p = 0,5 à 1,5, avec le miroir à 50 %, il ne passe que de 31 à 34, mais le faisceau de 16 à 97 photons par durée de vie.",
+        "picture": "Les traits qui volent sont une image. La théorie donne des fréquences : combien de fois un atome lance un éclair, combien de photons arrivent à un détecteur. Où se trouve un photon donné en chemin, elle ne le dit pas."
+      },
+      "computed": {
+        "system": "La boîte compte 24 colonnes de 5 atomes. À chaque pas, chaque photon avance d’une colonne et chaque atome lance les dés. Les lignes du graphique viennent des deux équations de bilan, la boîte des seuls dés.",
+        "steady": "Quand plus rien ne change, les deux côtés du bilan sont nuls. Il en résulte une équation du second degré pour le nombre de photons ; en voici la solution positive.",
+        "dice": "Loin au-dessus du seuil, dés et équation s’accordent : pour p = 1 et le miroir à 50 %, l’équation donne 55 photons par durée de vie, la boîte en a donné 53 lors de notre essai. Près du seuil, elle s’écarte davantage, car ses photons arrivent par bouffées : pour p = 0,6, elle en a donné un cinquième de moins lors d’un essai.",
+        "lamp": "Voilà combien de photons d’une sorte contient la lumière d’un corps incandescent. Pour un filament à 2800 K et du rouge à 632,8 nm, c’est 0,0003 : environ un photon sur 3400 seulement est appelé.",
+        "tube": "Voilà combien il y en a dans un vrai laser. Un laser hélium-néon de 1 mW, avec 30 cm entre les miroirs dont l’un laisse sortir 1 %, en contient plus de 600 millions, répartis en quelques sortes.",
+        "assumed": "Les nombres de la boîte sont supposés : un photon appelle un centième des atomes excités devant lesquels il passe, une durée de vie vaut trois allers-retours de la lumière, 6 éclairs sur 100 vont spontanément dans le faisceau. Dans les lasers ordinaires, c’est bien moins, d’environ un sur cent mille à un sur cent millions.",
+        "left_out": "Ne sont pas calculés les pertes dans la boîte, la lumière qu’absorbent les atomes au repos, plusieurs sortes de lumière à la fois, l’onde elle-même et l’élargissement du faisceau. Ni le fait que beaucoup de lasers à solide vacillent d’abord à l’allumage. Et le rubis de Maiman fonctionne autrement que notre boîte : ses atomes retombent à l’état fondamental et peuvent y réabsorber la lumière."
+      },
+      "sweet": {
+        "trick": "Dans une lampe, chaque atome lance son éclair pour lui seul, n’importe quand et n’importe où. Dans un laser, presque chaque photon a été appelé par un autre, déjà là : même couleur, même direction, même cadence. C’est là la différence.",
+        "jump": "Pour y arriver, chaque photon doit avoir en moyenne au moins un successeur avant de se perdre par le miroir. En dessous, il n’y a qu’une lueur ; au-dessus, la lumière croît jusqu’à ce que la pompe ne suive plus.",
+        "caption": "Les deux axes par pas de dix, calculés pour des lasers qui ne manquent jamais d’atomes. Laser ordinaire : un éclair sur dix millions va spontanément dans le faisceau. Entre la moitié et le double du seuil, n y bondit de 1 à 10 millions. Notre petite boîte n’a qu’un coude adouci."
+      },
+      "symbols": {
+        "s": "part de la lumière du faisceau qui est appelée",
+        "n": "photons du faisceau entre les miroirs",
+        "N": "atomes excités",
+        "M": "tous les atomes de la boîte, 120",
+        "p": "combien de fois un atome au repos est excité par durée de vie",
+        "b": "part des éclairs qui vont spontanément dans le faisceau, 0,06",
+        "k": "part de lumière que le miroir laisse sortir par durée de vie",
+        "t": "temps, compté en durées de vie d’un atome excité",
+        "R": "part que renvoie le miroir de droite",
+        "q": "chance qu’un photon qui passe appelle un atome excité, 0,01",
+        "Nth": "atomes excités au seuil",
+        "pth": "pompage au seuil",
+        "A": "abréviation : la moitié de k·(p + 1) − b·p·M",
+        "h": "constante de Planck, 6,626·10⁻³⁴ J·s",
+        "c": "vitesse de la lumière",
+        "lambda": "longueur d’onde de la lumière",
+        "kB": "constante de Boltzmann, 1,381·10⁻²³ J/K",
+        "T": "température du filament",
+        "P": "puissance du faisceau",
+        "L": "distance entre les miroirs",
+        "n_mode": "photons d’une sorte, c’est-à-dire de même couleur et de même direction"
+      },
+      "view_scene": "La boîte : des atomes entre deux miroirs, des photons qui vont et viennent, le faisceau qui sort à droite",
+      "view_chart": "Photons du faisceau et atomes excités, selon la force du pompage",
+      "view_modes": "Photons du faisceau selon le pompage, pour un laser ordinaire et notre boîte, à côté d’une ampoule"
+    },
+    "checks": {
+      "cases": {
+        "laser": {
+          "mirror": {
+            "title": "Demi-miroir : 34,7 atomes excités",
+            "setting": "Miroir de droite 50 %, pompage 0,4, juste sous le seuil.",
+            "reads": "Wikipedia : au seuil, le gain d’un aller-retour compense toutes les pertes, R₁·R₂·exp(2gl)·exp(−2αl) = 1.",
+            "why": "Vérifie ce que le miroir exige des atomes. Exact aux arrondis près.",
+            "step": "Dans la boîte, R₁ = 1 et α = 0. Le gain d’un aller, g·l, est le nombre d’atomes excités fois un centième. De 0,5·exp(0,02·N) = 1 vient N = ln 2/0,02."
+          },
+          "balance": {
+            "title": "26,5 photons tiennent l’équilibre",
+            "setting": "Miroir de droite 50 %, pompage 1.",
+            "reads": "Saldutti, Yu et Mørk : les équations de bilan des émetteurs excités et des photons. Wikipedia : dans le laser à quatre niveaux, le niveau inférieur est pratiquement vide.",
+            "why": "Vérifie le nombre de photons quand plus rien ne change. Exact aux arrondis près.",
+            "step": "Le niveau inférieur est vide, donc rien n’est absorbé. Les deux équations annulées et résolues pour N : à gauche ce qu’exige la lumière, à droite ce que laisse la pompe. On cherche par dichotomie où elles sont égales."
+          },
+          "clamped": {
+            "title": "Plus de pompage, à peine plus d’atomes excités",
+            "setting": "Miroir de droite 80 %, pompage 1,5, environ quinze fois le seuil.",
+            "reads": "Saldutti, Yu et Mørk : quand le laser fonctionne, le nombre d’émetteurs excités reste bloqué à sa valeur de seuil. Ici, c’est ln(1/0,8)/0,02 = 11,16.",
+            "why": "Vérifie que les atomes n’augmentent plus au-dessus du seuil. On admet 1 % : la règle n’est exacte que pour un très grand nombre de photons."
+          },
+          "dice": {
+            "title": "La boîte aux dés contre l’équation",
+            "setting": "Miroir de droite 50 %, pompage 1 ; 30 durées de vie comptées, après 8 de mise en régime.",
+            "reads": "Les mêmes équations de bilan : ce que le miroir laisse sortir par durée de vie est k·n.",
+            "why": "Vérifie les dés que vous voyez à l’image contre le calcul à la main. On admet 10 %, car les nombres tirés au sort se dispersent.",
+            "step": "Il reste la part R à chaque aller-retour, et une durée de vie en compte trois : k = 3·ln 2 = 2,08. Fois 26,5 photons, cela fait 55,2 par durée de vie."
+          },
+          "lamp": {
+            "title": "Une ampoule : 0,0003 photon",
+            "setting": "Hors de la boîte : un filament à 2800 K, lumière rouge de 632,8 nm.",
+            "reads": "Wikipedia, loi de Planck : l’énergie moyenne d’un mode de lumière est, sans l’énergie du point zéro, ε/(exp(ε/kT) − 1), avec ε pour un photon.",
+            "why": "Vérifie le nombre par lequel la page compare lampe et laser. Exact aux arrondis près."
+          },
+          "tube": {
+            "title": "Un vrai laser : 634 millions de photons",
+            "setting": "Hors de la boîte : laser hélium-néon, 1 mW, 632,8 nm, 30 cm entre les miroirs, dont l’un laisse sortir 1 %.",
+            "reads": "Wikipedia : les lasers hélium-néon du commerce mesurent en général 15 à 50 cm et donnent 0,5 à 50 mW ; le miroir de sortie laisse passer environ 1 %.",
+            "why": "Vérifie l’ordre de grandeur dans un vrai laser. On admet 1 % : à la main, 1 % se perd d’un coup à chaque aller-retour, la page le calcule en continu.",
+            "step": "Un photon reste en moyenne 100 allers-retours de 0,6 m, soit 0,2 microseconde. Pendant ce temps, le laser émet 2·10⁻¹⁰ J, divisés par 3,14·10⁻¹⁹ J par photon."
+          }
+        }
+      },
+      "symbols": {
+        "laser_Nth": "atomes excités au seuil",
+        "laser_N": "atomes excités",
+        "laser_R": "part que renvoie le miroir de droite",
+        "laser_q": "chance qu’un photon qui passe appelle un atome excité, 0,01",
+        "laser_n": "photons du faisceau entre les miroirs",
+        "laser_k": "part de lumière que le miroir laisse sortir par durée de vie",
+        "laser_b": "part des éclairs qui vont spontanément dans le faisceau, 0,06",
+        "laser_p": "combien de fois un atome au repos est excité par durée de vie",
+        "laser_M": "tous les atomes de la boîte, 120",
+        "laser_B": "photons du faisceau par durée de vie",
+        "laser_h": "constante de Planck",
+        "laser_c": "vitesse de la lumière",
+        "laser_lambda": "longueur d’onde de la lumière",
+        "laser_kB": "constante de Boltzmann",
+        "laser_T": "température du filament",
+        "laser_P": "puissance du faisceau",
+        "laser_L": "distance entre les miroirs",
+        "laser_n_mode": "photons d’une sorte, c’est-à-dire de même couleur et de même direction"
+      }
+    }
+  }
+}

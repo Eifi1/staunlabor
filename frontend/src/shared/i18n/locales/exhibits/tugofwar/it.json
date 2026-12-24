@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "tugofwar": {
+      "at": {
+        "ice": "Due persone stanno una di fronte all’altra sul ghiaccio e tengono una corda. Una la recupera una mano dopo l’altra, l’altra vi si tiene soltanto. Chi scivola?",
+        "page": "Qui la persona a sinistra pesa 40 kg, quella a destra 80 kg, e tra loro ci sono 9 m di corda. Lei sceglie chi tira e con quanta forza, quanto pesano le due e su che cosa stanno: ghiaccio senza alcun attrito, pattini, scarpe sul ghiaccio o sul legno."
+      },
+      "view_ice": "Due persone con una corda tra loro, sotto il suolo la trazione uguale ai due capi, con il loro centro di massa comune e quanto è scivolata ciascuna",
+      "view_way": "La posizione delle due nel tempo finché si incontrano; tratteggiato, il loro centro di massa comune",
+      "view_spot": "Il punto d’incontro secondo la forza: senza attrito sempre a 6 m, con attrito più lontano dalla persona leggera",
+      "scene": {
+        "center": "centro di massa comune",
+        "way": "scivolato: {{way}}"
+      },
+      "floors": {
+        "smooth": "ghiaccio senza attrito",
+        "skates": "pattini sul ghiaccio",
+        "shoes_ice": "scarpe sul ghiaccio",
+        "wood": "scarpe sul legno"
+      },
+      "chart": {
+        "axis_place": "posizione, m da sinistra",
+        "axis_time": "tempo fino a {{s}} s",
+        "caption": "Dove si trovano le due finché si incontrano; tratteggiato, il loro centro di massa comune. Se nessuna scivola, le linee restano orizzontali."
+      },
+      "spot": {
+        "axis_place": "incontro, m dalla leggera",
+        "axis_pull": "trazione fino a {{n}} N",
+        "caption": "Dove si incontrano 40 kg e 80 kg con 9 m di corda. Senza attrito sempre a 6 m. Con attrito il punto è più lontano dalla persona leggera e si avvicina a 6 m se si tira forte; se si tira piano scivola solo la leggera, per tutti i 9 m."
+      },
+      "play": {
+        "title": "Avvicini le due persone",
+        "hint": "La sinistra tira, la destra si tiene soltanto. Indovini dove si incontreranno, poi avvii. Quindi faccia tirare la destra. E infine metta entrambe sul legno.",
+        "hauler": "Chi recupera la corda?",
+        "haulers": {
+          "left": "Sinistra",
+          "both": "Entrambe",
+          "right": "Destra"
+        },
+        "pull": "Trazione nella corda",
+        "pull_hint": "Agisce allo stesso modo ai due capi. Anche chi si tiene soltanto deve reggere con questa forza.",
+        "slip": "Tirare finché qualcuno scivola",
+        "left_kg": "Massa a sinistra",
+        "right_kg": "Massa a destra",
+        "floor_left": "Sotto i piedi a sinistra",
+        "floor_right": "Sotto i piedi a destra",
+        "gap": "Corda tra le due",
+        "caption": "Le frecce sotto il suolo sono la trazione su ciascuna persona: sempre ugualmente lunghe. Chi recupera corda la tiene arrotolata dietro di sé.",
+        "status": {
+          "ready_left": "La sinistra tira con {{pull}} N, la destra si tiene soltanto. Dove si incontreranno?",
+          "ready_both": "Entrambe recuperano corda, la trazione nella corda è di {{pull}} N. Dove si incontreranno?",
+          "ready_right": "La destra tira con {{pull}} N, la sinistra si tiene soltanto. Dove si incontreranno?",
+          "slide_both": "Entrambe scivolano l’una verso l’altra.",
+          "slide_left": "Scivola solo la sinistra; a destra i piedi tengono.",
+          "slide_right": "Scivola solo la destra; a sinistra i piedi tengono.",
+          "met_smooth": "La sinistra è scivolata di {{left}} m, la destra di {{right}} m. Si incontrano nel loro centro di massa comune, che non si è mosso.",
+          "met_ground": "La sinistra è scivolata di {{left}} m, la destra di {{right}} m. All’inizio il loro centro di massa comune era a {{center}} m dal posto di sinistra.",
+          "met_left": "La sinistra è scivolata per tutti i {{gap}} m; a destra i piedi hanno tenuto.",
+          "met_right": "La destra è scivolata per tutti i {{gap}} m; a sinistra i piedi hanno tenuto.",
+          "stuck": "Con {{pull}} N non scivola nessuno: a sinistra i piedi tengono fino a {{hold_left}} N, a destra fino a {{hold_right}} N."
+        },
+        "tiles": {
+          "time": "Tempo fino all’incontro",
+          "center": "Centro di massa all’inizio, da sinistra",
+          "speed_left": "Velocità a sinistra all’incontro",
+          "speed_right": "Velocità a destra all’incontro",
+          "energy_left": "Energia cinetica a sinistra",
+          "energy_right": "Energia cinetica a destra",
+          "work_left": "Lavoro delle mani a sinistra",
+          "work_right": "Lavoro delle mani a destra",
+          "heat": "Calore per attrito",
+          "hold_left": "Piedi a sinistra tengono fino a",
+          "hold_right": "Piedi a destra tengono fino a"
+        }
+      },
+      "model": {
+        "intro": "Una corda leggera tira allo stesso modo ai due capi, chiunque la recuperi. Chi si tiene soltanto deve reggerla con la stessa forza con cui l’altra persona tira.",
+        "force": "Sulle due agisce la stessa forza. Chi pesa la metà prende quindi velocità due volte più in fretta.",
+        "meet": "I percorsi sono inversamente proporzionali alle masse. Il punto d’incontro è il centro di massa comune; la forza non compare nella formula.",
+        "meet_numbers": "Con 40 kg e 80 kg e 9 m di corda sono 6 m per la persona leggera e 3 m per la pesante. Con 40 N ci vogliono 3,5 s, e alla fine vanno a 3,46 e 1,73 m/s. Tirare quattro volte più forte dimezza il tempo a 1,7 s; il punto resta.",
+        "rocket_link": "Le forze tra le parti non spostano il centro di massa comune. Come avanzare lo stesso, gettando qualcosa all’indietro, lo mostra",
+        "energy": "La forza per la corda recuperata è il lavoro delle mani. Sul ghiaccio senza attrito diventa tutto movimento, e la persona leggera ne riceve la parte maggiore.",
+        "energy_numbers": "40 N per 9 m fanno 360 J: 240 J per i 40 kg, 120 J per gli 80 kg. Qui conta chi tira: se una sola persona recupera la corda, le sue mani compiono tutti i 360 J, anche per il movimento dell’altra.",
+        "cannon_link": "Anche in un urto il più leggero può portarsi via molta energia, come si vede con",
+        "hold": "La trazione può essere al massimo questa perché i piedi tengano. Più si è pesanti e più il suolo fa presa, più resistono.",
+        "hold_numbers": "Sul legno i piedi di 40 kg tengono fino a 353 N, quelli di 80 kg fino a 706 N. Fino a 353 N non succede nulla. Con un po’ più di forza la persona leggera scivola, e la pesante resta ferma.",
+        "slide": "Una volta che si scivola, il suolo frena ancora, ma meno.",
+        "slide_numbers": "Sui pattini e con 40 N le due si incontrano a 6,5 invece che a 6 m, perché il suolo frena di più la persona pesante. Con 400 N sono solo 6,04 m. Tra 16 e 31 N scivola solo la leggera, al di sotto nessuna.",
+        "table": "I coefficienti di attrito sono valori approssimati dalla tabella di un manuale (OpenStax), prima statico, poi dinamico: acciaio su ghiaccio 0,04 e 0,02, scarpe sul ghiaccio 0,1 e 0,05, scarpe sul legno 0,9 e 0,7. Il ghiaccio senza alcun attrito esiste solo nel modello."
+      },
+      "symbols": {
+        "m": "masse delle due",
+        "m1": "massa di una persona",
+        "a": "accelerazioni delle due",
+        "a1": "accelerazione della persona",
+        "F": "trazione nella corda",
+        "s1": "percorso della prima persona fino all’incontro",
+        "D": "corda tra le due all’inizio",
+        "E": "energie cinetiche all’incontro",
+        "mus": "coefficiente di attrito statico: quanto tiene il suolo",
+        "muk": "coefficiente di attrito dinamico: quanto frena il suolo mentre si scivola",
+        "g": "accelerazione di gravità",
+        "T": "tempo fino all’incontro"
+      },
+      "computed": {
+        "closed": "La trazione resta la stessa dall’inizio alla fine, quindi entrambe prendono velocità in modo uniforme. Non servono passi di tempo: posizione e velocità seguono direttamente dalle formule per ogni istante. L’immagine scorre veloce come nella realtà.",
+        "time": "Insieme le due devono coprire tutta la corda; da qui segue il tempo, e dal tempo il percorso di ciascuna.",
+        "left_out": "Si trascurano il peso della corda e il suo allungamento, l’aria, gli strappi, la trazione obliqua e le cadute. Ogni persona è un punto, là dove le mani tengono la corda.",
+        "real": "Il vero tiro alla fune è di più: le squadre si puntellano inclinate, e chi vince cammina all’indietro. In un esperimento didattico del 2020 la trazione nella corda di solito calava non appena una parte prendeva il sopravvento. Chi fa perdere l’equilibrio agli altri toglie loro la forza."
+      },
+      "sweet": {
+        "trick": "Vengono tirate entrambe. La corda tira allo stesso modo a sinistra e a destra, e sul ghiaccio liscio nulla trattiene nessuno. Chi tira l’altra persona tira quindi sempre anche se stesso.",
+        "spot": "Per questo anche il punto d’incontro è sempre lo stesso: il centro di massa comune, dove un’altalena a bilico con le due sarebbe in equilibrio. Solo una forza esterna potrebbe spostarlo. Tirare più forte le fa incontrare prima, ma non altrove.",
+        "ground": "Sul terreno solido questa forza esterna c’è: trattiene i piedi. In questo modello, perciò, non decide chi tira più forte la corda, ma a chi tengono meglio i piedi. Così 40 kg sul legno attirano a sé 80 kg con le scarpe sul ghiaccio, con 100 N in 4,9 s."
+      }
+    },
+    "checks": {
+      "cases": {
+        "tugofwar": {
+          "meet": {
+            "title": "Incontro di 58 kg e 78 kg: 4,6 m",
+            "setting": "58 kg e 78 kg, 8 m di corda, ghiaccio senza attrito.",
+            "reads": "Il percorso della persona a sinistra fino all’incontro.",
+            "why": "Verifica il punto d’incontro con un esercizio di fisica. È arrotondato al decimo di metro, e questa è la tolleranza."
+          },
+          "waist": {
+            "title": "Tira una sola: comunque a metà",
+            "setting": "Due volte 60 kg, 6 m di corda, tira solo la sinistra.",
+            "reads": "Il percorso della persona a sinistra fino all’incontro.",
+            "why": "Verifica che chi tira non influisce sul punto d’incontro. L’esercizio chiede proprio questo.",
+            "step": "Se tirano entrambe, secondo l’esercizio ciascuna scivola di 3 m. Se tira una sola, per la terza legge di Newton la corda agisce altrettanto forte sull’altra. Le forze non cambiano, e nemmeno i percorsi: 6 m / 2 = 3 m."
+          },
+          "speeds": {
+            "title": "90 kg vanno a due terzi della velocità di 60 kg",
+            "setting": "60 kg e 90 kg, 20 m di corda, ghiaccio senza attrito.",
+            "reads": "La velocità a destra divisa per quella a sinistra all’incontro.",
+            "why": "Verifica che le velocità sono inversamente proporzionali alle masse.",
+            "step": "Entrambe partono da ferme, e massa per velocità cresce allo stesso modo per entrambe: 60 kg · v₁ = 90 kg · v₂. Quindi v₂/v₁ = 60/90 = 0,667."
+          },
+          "energies": {
+            "title": "Massa doppia, metà energia",
+            "setting": "40 kg e 80 kg, ghiaccio senza attrito.",
+            "reads": "L’energia cinetica a destra divisa per quella a sinistra.",
+            "why": "Verifica la ripartizione dell’energia con ciò che vale per il rinculo di un’arma. Anche lì le due parti ricevono la stessa quantità di moto."
+          },
+          "grip": {
+            "title": "Le scarpe sul legno tengono 80 kg fino a 706 N",
+            "setting": "40 kg e 80 kg con scarpe sul legno, trazione 600 N.",
+            "reads": "La trazione massima che reggono i piedi a destra.",
+            "why": "Verifica quanto tiene il suolo, con il coefficiente di attrito statico di un manuale.",
+            "step": "Coefficiente di attrito statico per il peso: 0,9 · 80 kg · 9,80665 m/s² = 706 N."
+          },
+          "shoes": {
+            "title": "40 kg sul legno attirano 80 kg sul ghiaccio: 4,9 s",
+            "setting": "A sinistra 40 kg sul legno, a destra 80 kg con scarpe sul ghiaccio, 9 m di corda, trazione 100 N.",
+            "reads": "Il tempo finché la persona a destra raggiunge quella a sinistra.",
+            "why": "Verifica che decide il suolo: la persona leggera resta ferma, la pesante scivola.",
+            "step": "A sinistra il suolo tiene fino a 353 N, a destra solo fino a 78 N. Dei 100 N, scivolando l’attrito ne prende 0,05 · 80 kg · 9,80665 m/s² = 39,2 N. Il resto accelera 80 kg a 0,76 m/s², e 9 m richiedono √(2 · 9 m / 0,76 m/s²) = 4,87 s."
+          }
+        }
+      },
+      "symbols": {
+        "tugofwar_s1": "percorso della prima persona fino all’incontro",
+        "tugofwar_D": "corda tra le due all’inizio",
+        "tugofwar_m": "masse delle due",
+        "tugofwar_F": "trazione nella corda",
+        "tugofwar_g": "accelerazione di gravità",
+        "tugofwar_T": "tempo fino all’incontro",
+        "tugofwar_mus": "coefficiente di attrito statico: quanto tiene il suolo",
+        "tugofwar_muk": "coefficiente di attrito dinamico: quanto frena il suolo mentre si scivola",
+        "tugofwar_v": "velocità delle due all’incontro",
+        "tugofwar_E": "energie cinetiche all’incontro",
+        "tugofwar_Fmax": "trazione massima che i piedi reggono",
+        "tugofwar_a2": "accelerazione della persona a destra"
+      }
+    }
+  }
+}

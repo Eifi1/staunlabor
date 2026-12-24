@@ -1,0 +1,182 @@
+{
+  "experiments": {
+    "thermal": {
+      "at": {
+        "table": "In front of a heat camera stand a black-painted and a white-painted mug, a polished steel mug and a glass, all filled with the same hot water. Hold your hand beside one of them.",
+        "screen": "On the screen the painted mugs and the glass glow hot, the white one as bright as the black. The steel mug is just as hot and yet looks almost like the room – only your hand glows warm in it."
+      },
+      "objects": {
+        "black": "Black mug",
+        "metal": "Steel mug",
+        "white": "White mug",
+        "glass": "Glass",
+        "hand": "Hand"
+      },
+      "in_text": {
+        "black": "The black mug",
+        "metal": "The steel mug",
+        "white": "The white mug",
+        "glass": "The glass"
+      },
+      "play": {
+        "title": "The table before the camera",
+        "hint": "Switch the camera on, tap a mug or the hand, and make the water and the room warmer or colder.",
+        "camera": "Heat camera on",
+        "camera_hint": "Guess first which mug glows brightest in the heat picture.",
+        "off": "Camera off – tap to switch on",
+        "off_view": "The heat camera is switched off",
+        "guess": "The camera is off. Which mug glows brightest in the heat picture: the black one, the white one, the steel one or the glass?",
+        "target": "What the camera reads",
+        "water": "Temperature of the water",
+        "water_hint": "All four vessels have it; ice water is at 0 °C.",
+        "room": "Temperature of the room",
+        "room_hint": "Walls, table and air: what a mug mirrors.",
+        "eye_view": "The table as the eye sees it: a black mug, a steel mug, a white mug and a glass, all with water at {{water}} °C, and a hand beside them",
+        "heat_view": "The heat picture: black mug {{black}} °C, steel mug {{metal}} °C, white mug {{white}} °C, glass {{glass}} °C, hand {{hand}} °C, room {{room}} °C",
+        "caption_heat": "What the camera shows, in false colours from dark (cold) to bright (warm). As on a camera, the scale runs from the coldest to the warmest thing in the picture; the room is at {{room}} °C. The crosshair reads what you tapped.",
+        "caption_off": "The camera is off. Tap the picture or switch it on with the switch.",
+        "caption_eye": "The same table as you see it. In the polished steel the hand is mirrored for the eye too.",
+        "status_cup": "{{cup}} is at {{true}} °C; the camera shows {{seen}} °C, and {{mirror}} °C where your hand is mirrored in it.",
+        "status_hand": "Your hand is at {{true}} °C; the camera shows {{seen}} °C."
+      },
+      "figures": {
+        "emissivity": "Emissivity ε",
+        "true": "True temperature",
+        "seen": "The camera shows",
+        "mirror": "Where the hand is mirrored",
+        "water_peak": "Brightest: water",
+        "hand_peak": "Brightest: skin",
+        "room_peak": "Brightest: room",
+        "hand_share": "Skin's light in the camera's band",
+        "black_exitance": "Black body at skin temperature",
+        "skin_exitance": "Your skin sends"
+      },
+      "curves": {
+        "title": "The light the camera counts",
+        "hint": "Planck's curves for the water and the room, and the light of what you tapped. The camera counts only what lies between 8 and 14 µm: the shaded area.",
+        "radiance": "Spectral radiance",
+        "wavelength": "Wavelength",
+        "black_body": "Black body at {{t}} °C",
+        "band": "What the camera counts of it",
+        "sent": {
+          "black": "Light of the black mug",
+          "metal": "Light of the steel mug",
+          "white": "Light of the white mug",
+          "glass": "Light of the glass",
+          "hand": "Light of the hand"
+        }
+      },
+      "model": {
+        "intro": "A heat camera does not measure a temperature. It counts light the eye does not see, long-wave infrared between 8 and 14 µm, and shows the temperature a black body would need to send as much of it.",
+        "planck": "How brightly a black body glows at every wavelength is Planck's law. At 34 °C, as warm as skin, 38 % of its light falls in the camera's band.",
+        "stefan": "Over all wavelengths together a surface sends M = εσT⁴ (Stefan and Boltzmann; σ follows from Planck's law). A black body at 34 °C sends 505 W per square metre, skin with ε = 0.98 sends 495 W. The emissivity ε is the share of a black body's light a surface sends: paint has about 0.9, white or black, glass 0.95, polished steel 0.075.",
+        "wien": "A body is brightest at λ_max = b/T: skin at 34 °C at 9.4 µm, water at 60 °C at 8.7 µm, the room at 21 °C at 9.9 µm, all in the middle of the camera's band. A glowing filament at 2500 K is brightest at 1.2 µm, far below it.",
+        "camera": "What a surface sends the camera is ε of its own light and 1 − ε of what it mirrors from around it, the room or the hand in front of it: light it does not take in, it throws back.",
+        "apparent": "The camera looks for the temperature T_S at which a black body sends as much light into its band, and shows it. With water at 60 °C and the room at 21 °C that is 56.6 °C for both painted mugs, 58.3 °C for the glass and 24.4 °C for the steel mug. Where your hand is mirrored in the steel it shows 35.9 °C – more than for the hand itself, 33.8 °C, because the mug adds its own light."
+      },
+      "symbols": {
+        "b_lambda": "spectral radiance of a black body per wavelength",
+        "lambda": "wavelength",
+        "t": "absolute temperature",
+        "h": "Planck constant",
+        "c": "speed of light",
+        "k": "Boltzmann constant",
+        "m": "power radiated per area, over all wavelengths",
+        "epsilon": "emissivity: share of a black body's light",
+        "sigma": "Stefan–Boltzmann constant",
+        "lambda_max": "wavelength at which a black body is brightest",
+        "b": "Wien's displacement constant",
+        "l": "radiance the camera receives from the surface, in the band",
+        "l_b": "radiance of a black body in the camera's band",
+        "l_u": "radiance of what the surface mirrors: room or hand",
+        "t_s": "apparent temperature: what the camera shows"
+      },
+      "sweet": {
+        "light": "The trick: the camera sees light, not heat. A mug with a small ε sends little light of its own and mirrors much instead; what it shows the camera is mostly what is around it. That is why the hot steel mug looks cool and your hand glows in it. Whether a paint looks white or black to the eye says nothing about its ε in the infrared: both have about 0.9.",
+        "room": "When the water is as warm as the room, the camera sees no difference, however the mugs shine: what a mug mirrors is then exactly as bright as the light of its own it lacks. Set the water to the room's temperature, and every mug disappears from the picture, all but the mirrored picture of your hand.",
+        "chart_hint": "What the camera shows of a mug of water at {{water}} °C in a room at {{room}} °C, against its emissivity: on the left a perfect mirror, which shows only what it mirrors, on the right a black body, which shows its true temperature. The points are the mugs on the table."
+      },
+      "trick": {
+        "room": "Mirroring the room",
+        "hand": "Mirroring your hand",
+        "seen": "The camera shows",
+        "emissivity": "Emissivity ε",
+        "mark_metal": "Steel",
+        "mark_paint": "Paint"
+      },
+      "computed": {
+        "system": "Nothing is computed step by step in time here; what the camera sees follows from closed forms. The page sums Planck's law over the camera's band with a series whose terms shrink quickly, until they are below 10⁻¹⁸ of the first. It finds the apparent temperature by halving an interval from 100 to 1000 K sixty times.",
+        "data": "The emissivities come from tables: paint, white too, 0.9, smooth glass 0.95, pure water 0.96 and skin 0.97 to 0.999, here 0.98, from Wikipedia's table; polished stainless steel 0.075 from the Engineering ToolBox. The tables give values over all wavelengths; the computation takes them for the camera's band. h, c and k are the SI's exact values.",
+        "check": "The page's tests sum Planck's law a second time, step by step over the band, and compare it with the series. They check that a black body shows its own temperature and a perfect mirror the room's, and that every mug looks the same when everything is equally warm. It is computed in your browser, with the same formulas as in the page's engine.",
+        "left_out": "Left out: that ε changes with the wavelength and with the angle a surface is seen at – at a mug's edge it mirrors more; whether a reflection is sharp or blurred – a painted surface mirrors just as much, but smeared; the air between camera and mug; the mug's wall, whose outside is cooler than the water, differently for each material; and the camera's setting: here it takes ε = 1, like a camera nobody has yet told what the things are made of."
+      }
+    },
+    "checks": {
+      "cases": {
+        "thermal": {
+          "sigma": {
+            "title": "Stefan and Boltzmann from Planck",
+            "setting": "A black body at 34 °C, as warm as skin.",
+            "reads": "A black body sends M° = σT⁴, with σ = 2π⁵k⁴/(15c²h³); CODATA gives σ = 5.670 374 419 × 10⁻⁸ W/(m²·K⁴), exact.",
+            "why": "Checks the σ the page computes from h, c and k: 504.68 W/m² at 34 °C. A forgotten π or a constant to the wrong power would give a quite different value."
+          },
+          "wien": {
+            "title": "Where skin is brightest",
+            "setting": "A black body at 34 °C.",
+            "reads": "Wien's displacement law λ_peak = b/T; CODATA gives b = 2.897 771 955 × 10⁻³ m·K, exact.",
+            "why": "Checks the root of x = 5(1 − e⁻ˣ) the page computes b from: 9.434 µm. Who took the peak per frequency instead of per wavelength would get 16.6 µm."
+          },
+          "median": {
+            "title": "Half the light",
+            "setting": "A black body at 34 °C, its light below 4107 µm·K / T = 13.37 µm.",
+            "reads": "The table of percentiles: half the light of a black body lies at wavelengths below 4107/T µm.",
+            "why": "Checks the series with which the page sums Planck's law over a band: 0.49996 instead of 0.5, within the table's four digits. Half of skin's light lies beyond 13.4 µm."
+          },
+          "band": {
+            "title": "The share in the camera's band",
+            "setting": "A black body at 34 °C, the band from 8 to 14 µm.",
+            "reads": "Planck's law per wavelength: B_λ(λ, T) = (2hc²/λ⁵) · 1/(e^(hc/(λkT)) − 1).",
+            "why": "Checks the share the page states: 38.05 % of skin's light falls in the band. The page's series and the sum here share nothing but the constants of nature.",
+            "step": "Planck's law is summed from 8 to 14 µm in 2000 steps (the midpoint rule) and divided by all the light per steradian, σT⁴/π, with σ = 2π⁵k⁴/(15c²h³) from Stefan and Boltzmann's derivation."
+          },
+          "polished": {
+            "title": "The steel mug in the heat picture",
+            "setting": "Polished steel (ε = 0.075) at 60 °C, the room at 21 °C, the band from 8 to 14 µm.",
+            "reads": "What a heat camera receives has two parts: the surface's thermal emission, which depends on its temperature and emissivity, and the radiation it reflects from its surroundings. Mirror-like metal surfaces have a low emissivity, polished stainless steel 0.075.",
+            "why": "Checks what the page's camera shows for the steel mug: 24.42 °C. Who mixed the temperatures instead of the light, 0.075 · 60 + 0.925 · 21, would get 23.9 °C.",
+            "step": "The surface sends ε·L(T) and mirrors (1 − ε)·L(T_room): what it does not take in, it throws back. Both L are Planck's law summed over the band; the apparent temperature is that of a black body with the same sum, found by halving an interval forty times."
+          },
+          "mirror": {
+            "title": "The hand in the steel mug",
+            "setting": "As for the steel mug, with a hand at 34 °C (ε = 0.98) in front of it.",
+            "reads": "Skin has an emissivity of 0.97 to 0.999. On a cube with one polished face, the heat picture clearly shows the reflected image of a warm hand.",
+            "why": "Checks the warm patch in the steel mug: 35.93 °C, warmer than the hand itself in the picture, because the mug adds its own light.",
+            "step": "As for the steel mug, but what it mirrors is the hand: its own light ε_H·L(T_hand) and the room's that it mirrors, (1 − ε_H)·L(T_room)."
+          }
+        }
+      },
+      "symbols": {
+        "thermal_M": "a black body's radiation per area, over all wavelengths",
+        "thermal_sigma": "Stefan–Boltzmann constant",
+        "thermal_T": "absolute temperature",
+        "thermal_hck": "Planck constant, speed of light, Boltzmann constant",
+        "thermal_lambda_peak": "wavelength at which a black body is brightest",
+        "thermal_b": "Wien's displacement constant",
+        "thermal_x": "hc/(λkT) at the brightest point, 4.965…",
+        "thermal_lambda_50": "wavelength below which half the light lies",
+        "thermal_B": "Planck's spectral radiance per wavelength",
+        "thermal_eta": "share of the light in the camera's band",
+        "thermal_lambda": "wavelength",
+        "thermal_L": "radiance the camera receives from the surface",
+        "thermal_LB": "a black body's radiance in the band",
+        "thermal_LH": "radiance of the hand: its own light and the room's it mirrors",
+        "thermal_eps": "emissivity of the surface",
+        "thermal_T_cup": "temperature of the surface",
+        "thermal_TR": "temperature of the room",
+        "thermal_TS": "apparent temperature: what the camera shows",
+        "thermal_epsH": "emissivity of the skin",
+        "thermal_TH": "temperature of the hand"
+      }
+    }
+  }
+}

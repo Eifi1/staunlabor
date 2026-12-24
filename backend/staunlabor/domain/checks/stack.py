@@ -17,7 +17,7 @@ the first and the third case show. Wikipedia's "Force between magnets" gives
 the dipole's ``3μ₀m₁m₂/(2πx⁴)`` and cites Vokoun et al.
 
 There is no time loop: the page draws the browser port
-(``simulate/stack.ts``), held to this engine by ``engine-cases.json``; what is
+(``simulate/stack.ts``), held to this engine by ``simulate/cases``; what is
 measured here is the engine's :func:`figures`, the numbers the page shows. The
 expected values are the sources' formulas worked by hand, never the engine's:
 the elliptic integrals by the arithmetic-geometric mean, which the engine does

@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "stm": {
+      "at": {
+        "needle": "Una aguja fina recorre línea por línea una superficie de cobre. No toca el cobre y, sin embargo, fluye una corriente diminuta: los electrones atraviesan el hueco por efecto túnel. Donde hay un átomo debajo, el hueco es algo más estrecho y fluye más.",
+        "page": "Aquí usted lleva la aguja sobre un trozo de cobre de 3,2 por 2,4 nm. A la izquierda hay una capa de átomos en la que falta uno; a la derecha, una capa más. El cobre y la aguja están calculados, no medidos."
+      },
+      "scene": {
+        "contact": "Contacto",
+        "current": "Corriente: {{value}}",
+        "gap": "Distancia: {{value}}",
+        "set": "valor fijado"
+      },
+      "control": {
+        "axis": "diferencia de altura restante, %",
+        "steps": "correcciones",
+        "caption": "Una diferencia de altura del 100 % y lo que queda de ella tras cada corrección. Por debajo de cero, la aguja se corrigió más allá de su meta; lo que se sale de la imagen queda en su borde."
+      },
+      "fall": {
+        "axis": "corriente, %",
+        "gap": "distancia añadida, nm",
+        "caption": "Para una pared de 5 eV. El primer punto es la altura que sobresale un átomo: reduce la corriente a la mitad."
+      },
+      "sweet": {
+        "trick": "Con la corriente. Cae tan deprisa con la distancia que una décima de nanómetro más solo deja alrededor de una décima parte. Incluso un picómetro, la milésima de un nanómetro, la cambia un 2,3 %.",
+        "atom": "Para la aguja, un átomo de cobre sobresale de su entorno solo 0,03 nm. Aun así, a la misma altura fluye sobre él el doble de corriente que sobre el hoyo de al lado. Por eso una regulación que mantiene igual la corriente tiene que levantar la aguja sobre cada átomo, y ese camino es la imagen.",
+        "tip": "Por eso la aguja tampoco necesita una punta perfecta: casi toda la corriente pasa por el átomo que más sobresale.",
+        "tunnel": "Cómo atraviesa un electrón una pared lo muestra",
+        "governor": "Una regulación hecha de bolas y vapor la muestra"
+      },
+      "model": {
+        "intro": "Tres piezas: la corriente por el hueco, la superficie de cobre tal como la siente la aguja y la regulación que la sigue.",
+        "kappa": "En el hueco, a los electrones les falta la energía φ. Su onda se apaga allí, tanto más deprisa cuanto más alta es esa pared.",
+        "current": "La corriente cae exponencialmente con la distancia. El factor de delante es una estimación de esta página: un solo camino para los electrones que a distancia cero lo deja pasar todo.",
+        "current_numbers": "Con 0,5 V y una pared de 5 eV fluye 1 nA a 0,46 nm de distancia, menos de dos separaciones entre átomos. Por cada décima de nanómetro, la corriente se divide entre 9,9. Cómo cambia no depende de la estimación; la distancia misma, sí.",
+        "copper": "En su cara más densa, los átomos de cobre están a 0,256 nm unos de otros, y las capas, a 0,209 nm. Ambas cosas se deducen de la arista a del cubo del cristal.",
+        "swell": "La aguja no siente bolas, sino ondas suaves. Su altura, 0,03 nm, es la media de una medición en cobre, plata y oro al aire. La teoría más sencilla daba menos de un picómetro, mucho menos de lo medido. En realidad la altura depende también de la distancia y de la aguja; aquí es igual en todas partes. Lo hondo que aparece el átomo que falta y lo redondeado del escalón son supuestos.",
+        "control": "La regulación toma el logaritmo de la corriente, porque este cambia de manera uniforme con la distancia. En cada punto de la imagen sube o baja la aguja la parte g del error.",
+        "real": "Una imagen real muestra dónde hay electrones disponibles, y eso no siempre es donde está un átomo. Tampoco la pared es exactamente la del metal: sobre cobre, un microscopio así midió 4,4 eV."
+      },
+      "computed": {
+        "points": "La imagen tiene 96 por 72 puntos. En cada uno la página calcula la corriente a partir de la distancia y, con ella, la siguiente altura de la aguja. Cada línea empieza con la aguja 0,1 nm demasiado alta, para que se vea cómo se calma.",
+        "left": "Deducido: tras cada corrección queda la parte 1 − g de la diferencia de altura. Si g es mayor que 1, cambia de signo; si g es mayor que 2, crece.",
+        "limit": "Con g = 0,5 hacen falta cuatro correcciones hasta una décima; con 0,05, cuarenta y cinco. El límite en 2 es el mismo que en el método de Euler con pasos demasiado grandes. En un aparato real está en otro sitio, porque la mecánica vibra también y la regulación necesita tiempo. También allí una regulación demasiado fuerte puede clavar la aguja en el material.",
+        "left_out": "Queda fuera: la forma de la aguja, el calor, las sacudidas y el ruido. Con contacto, la fórmula de la corriente ya no vale. Sin ruido, aquí la aguja sigue bien la superficie incluso con partes mayores que 1."
+      },
+      "view_scene": "Arriba, una aguja sobre cobre vista de lado y el camino de su punta; abajo a la izquierda, la imagen que crece línea por línea, y al lado una escala para la corriente",
+      "view_control": "Lo que queda de una diferencia de altura tras cada corrección, para doce correcciones",
+      "view_fall": "La corriente según la distancia añadida: cae en picado, tras 0,1 nm queda una décima parte",
+      "play": {
+        "title": "Pase por encima de los átomos",
+        "hint": "Deje crecer la imagen y mueva después usted la aguja sobre un átomo, el agujero y el escalón. Luego corrija una vez demasiado poco y otra vez más del doble.",
+        "caption": "Arriba, la línea en la que está la aguja, con altura y anchura a la misma escala; la forma de la aguja solo está insinuada. La imagen está sombreada como si la luz viniera de la izquierda.",
+        "mode": "Qué se mantiene igual",
+        "finish": "Imagen completa",
+        "column": "Lugar en la línea",
+        "column_hint": "Mueva la aguja a mano. Un átomo sigue a otro cada 0,256 nm si la línea va exactamente a lo largo de una fila de átomos.",
+        "line": "Línea",
+        "gain": "Parte corregida",
+        "gain_hint": "Cuánto del error medido compensa la regulación en cada punto de la imagen. 1 es todo el error, 2 es el doble.",
+        "set": "Corriente fijada",
+        "set_hint": "Cuanto menor es la corriente, más lejos va la aguja. Con altura constante es la corriente sobre un átomo de la capa inferior.",
+        "wall": "Altura de la pared",
+        "wall_hint": "La energía que les falta a los electrones para cruzar el hueco. La mayoría de los metales están entre 4 y 6 eV; el cobre, entre 4,5 y 5,1.",
+        "modes": {
+          "current": "La corriente",
+          "height": "La altura"
+        },
+        "tiles": {
+          "set_gap": "Distancia con la corriente fijada",
+          "tenfold": "Por cada 0,1 nm la corriente se divide entre",
+          "atom": "Corriente sobre átomo entre corriente sobre hueco, misma altura",
+          "layer": "Corriente una capa más arriba, veces",
+          "settle": "Correcciones hasta una décima",
+          "off": "Desvío medio de la distancia",
+          "never": "nunca se calma"
+        },
+        "status": {
+          "height": "La aguja se queda a su altura. Sobre un átomo fluye {{atom}} veces la corriente que sobre un hoyo; sobre la capa superior, {{times}} veces la de la inferior.",
+          "hits": "Cada corrección se pasa más que la anterior, hasta que la aguja choca con el cobre. Puntos de contacto en esta línea: {{touches}}.",
+          "grows": "Cada corrección se pasa un poco más que la anterior: la oscilación crece.",
+          "endless": "Cada corrección se pasa exactamente lo que la aguja estaba desviada: oscila y no se calma.",
+          "overshoots": "La regulación corrige demasiado; la aguja se pasa y luego se calma. Correcciones hasta que quede como mucho una décima: {{n}}.",
+          "at_once": "La regulación compensa todo el error de una vez. La aguja sigue el cobre a unos {{gap}} nm, con solo un punto de retraso.",
+          "follows": "La aguja sigue el cobre a unos {{gap}} nm. Correcciones hasta que quede como mucho una décima de una diferencia de altura: {{n}}.",
+          "lags": "La regulación corrige con demasiada timidez: la aguja se retrasa y la imagen se emborrona. Correcciones hasta que quede como mucho una décima: {{n}}."
+        }
+      },
+      "symbols": {
+        "kappa": "lo deprisa que se apaga la onda en el hueco",
+        "current": "corriente por el hueco",
+        "gap": "distancia entre la aguja y el cobre",
+        "mass": "masa del electrón",
+        "wall": "altura de la pared: energía que les falta a los electrones",
+        "hbar": "constante de Planck dividida entre 2π",
+        "charge": "carga del electrón",
+        "planck": "constante de Planck",
+        "voltage": "tensión entre la aguja y el cobre, 0,5 V",
+        "spacing": "distancia entre átomos vecinos",
+        "layer": "altura de una capa",
+        "cell": "arista del cubo del cristal de cobre, 0,3615 nm",
+        "height": "altura de la aguja en el punto n",
+        "gain": "parte del error que se corrige",
+        "current_n": "corriente en el punto n",
+        "set": "corriente fijada",
+        "off_n": "diferencia de altura tras n correcciones",
+        "off_0": "diferencia de altura al principio",
+        "steps": "número de correcciones"
+      }
+    },
+    "checks": {
+      "cases": {
+        "stm": {
+          "tenfold": {
+            "title": "Una décima de nanómetro: unas diez veces menos",
+            "setting": "Pared 5 eV, fijado 1 nA.",
+            "reads": "Wikipedia: la corriente suele bajar un orden de magnitud cuando la distancia crece 0,1 nm.",
+            "why": "Comprueba lo deprisa que cae la corriente. La página llega a 9,9; «un orden de magnitud» es una expresión redondeada."
+          },
+          "wall": {
+            "title": "Una pared más baja: solo 7,8 veces menos",
+            "setting": "Pared 4 eV.",
+            "reads": "Un trabajo sobre la regulación de estos microscopios escribe el exponente como 1,025 por la distancia en ångströms por la raíz de la pared en eV.",
+            "why": "Comprueba la influencia de la pared con la fórmula de la fuente. La diferencia viene de su número redondeado, 1,025."
+          },
+          "gap": {
+            "title": "1 nA fluye a 0,46 nm",
+            "setting": "Pared 5 eV, fijado 1 nA.",
+            "reads": "Las fuentes dan la fórmula de Landauer para la conductancia y cómo se apaga la onda en el hueco.",
+            "why": "Comprueba la distancia con los números puestos, calculada a mano. Exacto salvo redondeo.",
+            "step": "Sin hueco fluirían 77,5 µS por 0,5 V, es decir, 38 700 nA. Hasta 1 nA, la corriente tiene que caer el logaritmo de eso, 10,56. Dividido entre 22,9 por nanómetro da 0,461 nm."
+          },
+          "atom": {
+            "title": "Sobre un átomo fluye el doble",
+            "setting": "Altura constante, pared 5 eV, aguja sobre un átomo.",
+            "reads": "Se midieron de media 0,3 Å entre átomo y hoyo, en cobre, plata y oro al aire.",
+            "why": "Comprueba lo que la diferencia de altura medida hace con la corriente. Exacto salvo redondeo.",
+            "step": "0,03 nm por 22,9 por nanómetro son 0,687. e elevado a 0,687 es 1,99."
+          },
+          "layer": {
+            "title": "Una capa más arriba: 119 veces la corriente",
+            "setting": "Altura constante, pared 5 eV, aguja sobre la capa superior.",
+            "reads": "Las fuentes dan la arista del cubo del cobre y la separación de capas de esferas en empaquetamiento compacto.",
+            "why": "Comprueba el escalón por un segundo camino, con esferas en empaquetamiento compacto. Exacto salvo redondeo.",
+            "step": "Los átomos están a 0,3615 / √2 = 0,2556 nm; las capas, a 0,8165 veces eso, 0,2087 nm. Por 22,9 por nanómetro son 4,78, y e elevado a 4,78 es 119."
+          },
+          "settle": {
+            "title": "Con una parte de 0,3 hacen falta siete correcciones",
+            "setting": "Corriente constante, parte corregida 0,3.",
+            "reads": "La fuente describe la regulación: el error es la diferencia de los logaritmos, y la corrección lo hace menor.",
+            "why": "Comprueba la regulación restando corrección por corrección. Exacto.",
+            "step": "De 1 quedan 0,7; 0,49; 0,343; 0,240; 0,168; 0,118 y 0,082. El séptimo valor es el primero por debajo de una décima."
+          }
+        }
+      },
+      "symbols": {
+        "stm_kappa": "lo deprisa que se apaga la onda en el hueco",
+        "stm_current": "corriente por el hueco",
+        "stm_gap": "distancia entre la aguja y el cobre",
+        "stm_wall": "altura de la pared: energía que les falta a los electrones",
+        "stm_voltage": "tensión entre la aguja y el cobre, 0,5 V",
+        "stm_spacing": "distancia entre átomos vecinos",
+        "stm_layer": "altura de una capa",
+        "stm_cell": "arista del cubo del cristal de cobre, 0,3615 nm",
+        "stm_steps": "número de correcciones",
+        "stm_quantum": "conductancia de un camino que lo deja pasar todo, 2e²/h",
+        "stm_over_atom": "corriente sobre un átomo",
+        "stm_over_hollow": "corriente sobre un hoyo",
+        "stm_swell": "altura que sobresale un átomo",
+        "stm_lower": "corriente sobre la capa inferior",
+        "stm_upper": "corriente sobre la capa superior, misma altura",
+        "stm_off": "diferencia de altura tras n correcciones"
+      }
+    }
+  }
+}

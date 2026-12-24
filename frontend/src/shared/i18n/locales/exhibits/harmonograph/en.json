@@ -1,0 +1,115 @@
+{
+  "experiments": {
+    "harmonograph": {
+      "at": {
+        "pen": "Two pendulums hang side by side. One carries a pen that swings across; the other a drawing board that swings along. Both are pulled aside and let go.",
+        "picture": "The pen draws what the two swings make together. As both slowly die away the figure grows smaller round by round: a spiral of fine lines that, depending on the pendulums' beat, comes together as a rosette, a loop or a star."
+      },
+      "play": {
+        "title": "Let it draw",
+        "hint": "The pen draws in fast motion. Change the pendulums' ratio below, and a new drawing begins.",
+        "finish": "Finish the drawing",
+        "restart": "Draw again",
+        "save": "Save picture",
+        "time": "Drawn",
+        "ratio": "Near the ratio {{p}} : {{q}} (pen : board)",
+        "detune": "Off it by",
+        "turn": "One turn of the figure",
+        "fades": "Died away to a tenth"
+      },
+      "views": {
+        "drawing": "The drawing on the board, with the pen where it is now",
+        "caption": "The drawing board from above"
+      },
+      "change": {
+        "title": "Set the pendulums",
+        "hint": "The ratio sets the board pendulum's length: a quarter of the length swings twice as fast. Every change starts a new drawing.",
+        "ratio": "Ratio pen : board",
+        "detune": "Detune",
+        "detune_hint": "How far the board is off the exact ratio. One per cent already makes the figure turn.",
+        "phase": "Where the board starts",
+        "phase_hint": "Where in its swing the board starts: 0° at its widest, 90° passing through the middle.",
+        "pen_amplitude": "Swing of the pen's pendulum",
+        "board_amplitude": "Swing of the board's pendulum",
+        "damping": "Friction",
+        "damping_hint": "How fast the swings die away; the same for both pendulums.",
+        "length": "Length of the pen's pendulum",
+        "length_hint": "A longer pendulum swings more slowly; the board's follows at the chosen ratio."
+      },
+      "model": {
+        "intro": "Two pendulums, each on its own. The pen moves across with one, the board along with the other; what is drawn is where the pen stands on the board.",
+        "place": "The pen's place on the board: across, how far the pen's pendulum is out; along, how far the board's is.",
+        "small": "For small swings each pendulum swings like a cosine whose width dies away with time. The frequency depends on the length alone.",
+        "ratio": "So the ratio of the two beats is the square root of the lengths' ratio turned round. At a simple ratio such as 2 : 3 the figure closes on itself and only shrinks."
+      },
+      "symbols": {
+        "xy": "the pen's place on the board, across and along",
+        "lengths": "the lengths of the pen's and the board's pendulum",
+        "theta": "their swings",
+        "theta0": "the swing at the start",
+        "c": "the damping: the width falls as e to the −c·t/2",
+        "f": "the frequency, swings per second",
+        "phi": "where in its swing the pendulum starts",
+        "g": "gravitational acceleration, 9.81 m/s²",
+        "f12": "the frequencies of the pen's and the board's pendulum",
+        "turn": "the time for one whole turn of the figure",
+        "pq": "the simple ratio the beats are near"
+      },
+      "sweet": {
+        "near": "When the beats are near a simple ratio p : q but not on it, the figure keeps its shape and slowly turns on – once in this time. The nearer, the slower.",
+        "closed": "These pendulums stand exactly at {{p}} : {{q}}: the figure closes on itself and only shrinks. Detune the board by one per cent, and it starts to turn.",
+        "turns": "These pendulums are {{detune}} % off {{p}} : {{q}}: at first the figure turns once in {{turn}} s.",
+        "widths": "And it turns even at an exact ratio when the pendulums swing differently wide: a wide swing takes a little longer than a narrow one. Set the pen's pendulum to 30° and the board's to 5°, and the closed figure opens."
+      },
+      "computed": {
+        "system": "Two second-order equations, the damped pendulum's, with the full sine rather than the small swing's approximation. Since the damping allows no closed solution, the engine steps them with the Runge–Kutta method a millisecond at a time, and the page draws with the same steps – a few hundred a frame.",
+        "theta_dd": "the angular acceleration of pendulum i",
+        "theta_d": "its angular velocity"
+      }
+    },
+    "checks": {
+      "cases": {
+        "harmonograph": {
+          "wide_slower": {
+            "title": "Wider, slower",
+            "setting": "The pen's pendulum, 80 cm, let go at 30°, no friction.",
+            "reads": "The exact pendulum takes 4K(sin(θ₀/2)) there and back in units of √(L/g); for small swings that becomes 2π√(L/g).",
+            "why": "Checks the full sin θ in the page's time loop: 1.8258 s, 1.7 % slower than a small swing. K is summed here as an integral, not by the arithmetic-geometric mean the engine uses.",
+            "step": "The first source works the pendulum in a time in which g/L = 1, the second defines K, the third gives the unit of time, 1/ω₀ = √(L/g)."
+          },
+          "closes": {
+            "title": "Exactly 2:3: the figure closes",
+            "setting": "Ratio 2:3 without detune, both pendulums let go at 12°, no friction.",
+            "reads": "At a whole-number ratio of the frequencies the figure closes; let go equally wide, the periods stand exactly as √(L₁/L₂).",
+            "why": "Checks that the time loop keeps both pendulums in step: after two of the pen's swings, 3.599 s, it stands 9 · 10⁻¹² m from where it began.",
+            "step": "The second source gives the period 4K(sin(θ₀/2)) in units of √(L/g): at equal swings K is the same for both, and the periods stand as √(L₁/L₂) = 3/2. The first says the figure then closes."
+          },
+          "turns": {
+            "title": "Let go unequally: the figure turns",
+            "setting": "Ratio 2:3, detuned by 0.67 % as the page opens, but the pen let go at 30° and the board at 5°, no friction.",
+            "reads": "Just off 2:3 the figure keeps its shape and turns, once in 1/|3f₁ − 2f₂|; the frequencies are the exact pendulums' at their swings.",
+            "why": "Checks that the wider swing is slower: once in 25.7 s. With the small swings' frequencies it would be 89.7 s, the first version's mistake.",
+            "step": "The first source says a small detune makes the figure wander. For a ratio p:q the same shape comes back once the phase has moved by 2π/p, so after 1/|q·f₁ − p·f₂|. The frequencies come from the period of the second and third sources."
+          },
+          "fades": {
+            "title": "The swing dies away",
+            "setting": "The pen's pendulum let go at 2°, with the page's friction, 0.02 a second.",
+            "reads": "With the friction c·θ′ the swing dies away as e^(−ct/2), to a tenth after 2·ln 10/c.",
+            "why": "Checks the friction in the time loop: 230.26 s to a tenth. At 2° the pendulum is not quite linear and sheds its energy a little faster at first; hence 1.4 · 10⁻⁵.",
+            "step": "The source writes the friction as 2ζω₀; here that is c, so the decay rate ζω₀ is c/2."
+          }
+        }
+      },
+      "symbols": {
+        "harm_L": "the pendulum's length",
+        "harm_T12": "the periods of pen and board",
+        "harm_L12": "the lengths of the pen's and the board's pendulums",
+        "harm_xy": "the pen's place on the board",
+        "harm_turn": "time in which the figure turns once",
+        "harm_f12": "the frequencies of pen and board",
+        "harm_thetamax": "the swing at its turning points",
+        "harm_c": "the pendulum's friction"
+      }
+    }
+  }
+}

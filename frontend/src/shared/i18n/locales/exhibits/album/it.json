@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "album": {
+      "at": {
+        "album": "Un album con 680 posti per figurine di calcio. Le figurine si vendono in bustine da cinque, tutte diverse; quali ci siano è un caso, e ogni figurina è frequente quanto le altre.",
+        "buy": "Le prime bustine riempiono l’album in fretta. Ma presto quasi ogni bustina porta solo figurine già incollate.",
+        "question": "Quante bustine servono perché l’album sia pieno? E quante a testa, se dieci amici si scambiano i doppioni?"
+      },
+      "view": "La pagina dell’album, una casella per figurina: {{filled}} posti pieni su {{places}}. Le figurine dell’ultimo giro cerchiate; sotto la pagina l’ultima bustina, i doppioni tratteggiati.",
+      "play": {
+        "title": "Aprire bustine",
+        "hint": "Apra una bustina, dieci o tutte fino all’album pieno. Scelga quante figurine ha l’album, quante ce ne sono in una bustina e quanti collezionisti si scambiano i doppioni: allora ognuno apre una bustina per giro, e ogni doppione va a chi manca.",
+        "open_one": "Aprire una bustina a testa",
+        "open_ten": "Aprire dieci bustine a testa",
+        "end": "Fino alla fine",
+        "new": "Nuovo album",
+        "caption": "Dopo {{rounds}} bustine a testa. Schematico.",
+        "start": "Un album vuoto. Apra la prima bustina.",
+        "status_alone": "Bustina {{rounds}}: {{filled}} figurine su {{places}} nell’album, {{doubles}} doppioni.",
+        "status_group": "Giro {{rounds}}: i {{collectors}} album sono pieni al {{percent}} %; avanzano {{doubles}} figurine.",
+        "full_alone": "Pieno dopo {{rounds}} bustine: {{stickers}} figurine comprate per {{places}} posti, {{doubles}} delle quali doppioni.",
+        "full_group": "Tutti i {{collectors}} album pieni dopo {{rounds}} bustine a testa; avanzano {{doubles}} figurine.",
+        "expected": "Tratteggiate nel grafico: la quota riempita in media su molte collezioni, e la linea alle bustine a testa che servono in media perché tutti gli album siano pieni."
+      },
+      "setting": {
+        "stickers": "Figurine nell’album",
+        "packet": "Figurine per bustina",
+        "collectors": "Collezionisti che scambiano",
+        "collectors_hint": "1: si colleziona da soli. Di più: si comprano bustine con gli amici e si scambia finché tutti gli album sono pieni.",
+        "price": "Prezzo di una bustina"
+      },
+      "figures": {
+        "rounds": "Bustine a testa",
+        "filled": "Pieno (%)",
+        "missing": "Posti ancora vuoti",
+        "doubles": "Doppioni, avanzati",
+        "cost": "Costo a testa",
+        "expected": "In media fino al pieno: bustine a testa",
+        "sd": "Dispersione da soli (±)",
+        "expected_cost": "Costo atteso a testa"
+      },
+      "chart": {
+        "title": "Riempito rispetto a comprato",
+        "hint": "La quota degli album riempita dopo ogni bustina a testa, rispetto alle bustine a testa. Appena la risposta è fuori: la media di molte collezioni, tratteggiata.",
+        "album": "Album {{album}}: «Nuovo album» prende il successivo.",
+        "run": "Questo album",
+        "mean": "In media",
+        "packets": "Bustine a testa",
+        "value": "Pieno (%)",
+        "expected": "media fino al pieno"
+      },
+      "symbols": {
+        "n": "figurine nell’album",
+        "k": "figurine per bustina, tutte diverse",
+        "h_n": "l’n-esimo numero armonico, 1 + 1/2 + … + 1/n",
+        "m": "collezionisti che scambiano",
+        "e_t": "figurine comprate una a una fino all’album pieno, in media",
+        "gamma": "la costante di Eulero-Mascheroni, 0,5772",
+        "var_t": "varianza delle figurine comprate fino all’album pieno",
+        "h2_n": "la somma dei reciproci dei quadrati, 1 + 1/4 + … + 1/n²",
+        "e_p": "bustine comprate fino all’album pieno, in media",
+        "j": "il numero di figurine che mancano insieme in un termine della somma",
+        "f_p": "quota degli album riempita dopo p bustine a testa, in media",
+        "p": "bustine comprate a testa",
+        "b_p": "copie di una figurina nelle m·p bustine del gruppo",
+        "e_r": "bustine a testa finché tutti gli album sono pieni, in media",
+        "r": "giri: bustine a testa",
+        "b_r": "probabilità che una figurina abbia m copie dopo r giri",
+        "short": "probabilità che l’album non sia ancora pieno dopo t bustine",
+        "t": "bustine comprate"
+      },
+      "model": {
+        "intro": "Comprate una alla volta, ogni figurina probabile quanto le altre: all’inizio quasi tutte sono nuove; quando ne mancano poche, quasi tutte sono doppioni. Con i − 1 figurine diverse nell’album, la successiva è nuova con la probabilità (n − i + 1)/n; per la i-esima nuova si aspettano quindi in media n/(n − i + 1) figurine.",
+        "singles": "Sommato: n volte il numero armonico H_n. Per 680 figurine sono 4828 figurine comprate una a una, più di sette volte quante ne entrano nell’album.",
+        "variance": "Le attese sono indipendenti l’una dall’altra, quindi anche le loro varianze si sommano. Per 680 figurine il numero oscilla di ± 869 figurine: la fortuna conta molto.",
+        "packets": "Una bustina porta cinque figurine diverse, mai due volte la stessa. Questo cambia poco, ma qualcosa: per il loro album da 660, S. Sardy e Y. Velenik (Università di Ginevra, 2010) danno, con questa somma, 930,84 bustine da cinque (W. Stadje, 1990). Per 680 figurine: 963 bustine, ± 173.",
+        "share": "Quanto è pieno l’album dopo p bustine? Ogni figurina è in una bustina con la probabilità k/n, indipendentemente dalle altre bustine; dopo p bustine manca ancora con (1 − k/n)^p. Con gli amici, una figurina conta in tanti album quante copie ne ha, al massimo m: queste copie seguono una distribuzione binomiale, esattamente.",
+        "friends": "Finché tutti gli m album sono pieni, la pagina prende la probabilità che ogni figurina abbia m copie come il prodotto delle probabilità delle singole figurine, come se arrivassero indipendentemente l’una dall’altra. Ogni figurina presa da sola la conta esattamente; che una bustina contenga esattamente k figurine lo tralascia. Da soli questo sta lo 0,06 % sotto il calcolo esatto, per gli album più piccoli sotto lo 0,9 %; perciò da soli la pagina calcola esattamente, e così solo con gli amici. Dieci collezionisti con 680 figurine hanno bisogno di 311 bustine a testa invece di 963.",
+        "tail": "La probabilità di non aver ancora finito dopo t bustine è al massimo n volte la probabilità che manchi una figurina precisa. Con 680 figurine e più del doppio della media, 1926 bustine: circa un collezionista su 2200."
+      },
+      "computed": {
+        "system": "Qui nulla si muove secondo un’equazione differenziale: la pagina calcola con una catena di Markov. Il suo stato è il numero c di figurine diverse nell’album. Una bustina ne porta j nuove con la probabilità ipergeometrica qui sotto. Calcolata all’indietro dall’album pieno, la catena dà quante bustine mancano in media a partire da c, e la loro varianza: l’attesa della prossima bustina con qualcosa di nuovo, più quello che porta. Calcolata in avanti, bustina dopo bustina, dà l’intera distribuzione, e da questa la probabilità di non aver ancora finito dopo tante bustine.",
+        "chain": "A partire da c figurine diverse, una bustina da k ne porta j nuove quando j delle sue figurine sono tra le n − c mancanti e le altre k − j tra le c incollate. L’attesa media E_c segue dagli stati successivi.",
+        "p_j": "probabilità che una bustina porti j figurine nuove",
+        "e_c": "bustine che mancano a partire da c figurine, in media",
+        "c": "figurine diverse nell’album",
+        "j": "figurine nuove che porta una bustina",
+        "n": "figurine nell’album",
+        "k": "figurine per bustina",
+        "random": "Le bustine vengono da un generatore di numeri casuali con un valore iniziale (Mulberry32, con interi a 32 bit). La bustina i prende k numeri dalla posizione k·i; il j-esimo sceglie un posto tra le figurine non ancora nella bustina. Con gli amici, al giro r ogni collezionista ne apre una, le bustine da m·r a m·r + m − 1. Lo stesso valore iniziale dà le stesse bustine nel suo browser, nel motore di calcolo della pagina e nei suoi test; «Nuovo album» prende il successivo.",
+        "draw": "Un numero u sceglie, tra le n − j figurine non ancora nella bustina e nel loro ordine, quella al posto ⌊(n − j)·u⌋ + 1.",
+        "s": "posto della figurina scelta tra quelle rimaste",
+        "left": "figurine non ancora nella bustina",
+        "u": "numero dal generatore casuale, da 0 a meno di 1",
+        "check": "I test della pagina calcolano la catena una seconda volta in frazioni esatte e la confrontano con n·H_n, con la varianza e con la somma di Sardy e Velenik; la probabilità di non aver finito, con l’inclusione-esclusione sulle figurine mancanti; e il prodotto con gli amici, con 400 collezioni estratte a sorte. Il calcolo avviene nel suo browser, con le stesse formule del motore di calcolo della pagina.",
+        "left_out": "Tralasciato: le figurine rare – Sardy e Velenik hanno contato le figurine di molte scatole e non hanno trovato nulla contro il fatto che siano tutte ugualmente frequenti; le scatole di figurine tutte diverse; ordinare all’editore le ultime figurine mancanti, di cui la loro nota tiene conto e questo modello no; lo scambio che non riesce (ognuno scambia solo i propri doppioni con ciò che gli manca); e i collezionisti che si arrendono."
+      },
+      "sweet": {
+        "last": "Il trucco è l’ultima figurina. Quando ne manca solo una, ogni bustina la porta con la probabilità k/n: in media ci vogliono n/k bustine, 136 per l’album da 680 – più dell’intera prima metà dell’album, che richiede in media 94 bustine.",
+        "last_reads": "Se manca una figurina, ogni bustina la contiene con la probabilità k/n, qualunque cosa sia venuta prima: un’attesa geometrica di n/k bustine in media.",
+        "e_last": "bustine per l’ultima figurina, in media",
+        "n": "figurine nell’album",
+        "k": "figurine per bustina",
+        "friends": "Scambiare aiuta perché i doppioni degli uni sono i buchi degli altri. Dieci collezionisti hanno bisogno di 311 bustine a testa invece di 963, più di due terzi in meno. Meno di n/k bustine a testa non è mai possibile: ne servono tante perché ogni album riceva abbastanza figurine.",
+        "ten": "Sardy e Velenik fanno il conto: dieci amici comprano 100 bustine a testa, 5000 figurine insieme per un album da 660 – eppure, poco più di una volta su quattro, almeno una figurina manca a tutti e dieci. La pagina calcola il 28 %.",
+        "chart_hint": "Bustine a testa finché tutti gli album sono pieni, rispetto al numero di collezionisti che scambiano, per l’album scelto; tratteggiato, il minimo n/k.",
+        "each": "Bustine a testa",
+        "floor": "Minimo n/k",
+        "value": "Bustine a testa",
+        "collectors": "Collezionisti m",
+        "figures": "{{stickers}} figurine, {{packet}} per bustina",
+        "alone": "Da soli, in media",
+        "group": "In {{collectors}} collezionisti, a testa",
+        "half": "La prima metà da soli",
+        "last_tile": "L’ultima figurina da soli",
+        "twice": "Più del doppio della media (%)",
+        "tail": "E la sfortuna fa parte del gioco: circa un collezionista su 2200 ha bisogno di più del doppio delle bustine della media per l’album da 680."
+      }
+    },
+    "checks": {
+      "cases": {
+        "album": {
+          "fifty": {
+            "title": "Cinquanta figurine, comprate una a una",
+            "setting": "Un album da 50 figurine; ogni figurina comprata da sola.",
+            "reads": "Wikipedia: con 50 buoni servono in media 50·(1 + 1/2 + … + 1/50) = 224,9603 acquisti, n volte il numero armonico H_n, circa 225.",
+            "why": "Verifica la catena della pagina nel caso più semplice: con una figurina per bustina, ogni bustina ne porta al massimo una nuova, e la catena diventa la somma delle attese."
+          },
+          "fifty_spread": {
+            "title": "La dispersione con cinquanta",
+            "setting": "Un album da 50 figurine; ogni figurina comprata da sola.",
+            "reads": "Le attese della prima, della seconda, … figurina nuova sono indipendenti e geometriche; le loro varianze si sommano in n²·H_n^(2) − n·H_n. Per 50 figurine: una deviazione standard di 61,95 acquisti.",
+            "why": "Verifica come la pagina calcola la varianza: dalla varianza dell’attesa di una bustina con qualcosa di nuovo e da quella di ciò che porta. Un errore lì si vedrebbe qui."
+          },
+          "packets": {
+            "title": "Sardy e Velenik: 660 figurine in bustine da cinque",
+            "setting": "Un album da 660 figurine, bustine da cinque diverse, raccolta da soli.",
+            "reads": "La nota di Sardy e Velenik (Università di Ginevra, 2010) dà per il loro album la somma di W. Stadje: 930,84 bustine. Comprate una a una sarebbero 4666,3 figurine, cioè 933,27 bustine: che una bustina non contenga mai due volte la stessa figurina fa risparmiare 2,4 bustine.",
+            "why": "Verifica la catena con le bustine con un calcolo del tutto diverso: una somma a segni alterni su tutti i gruppi di figurine che possono mancare, qui in frazioni esatte."
+          },
+          "table": {
+            "title": "Un album dopo 699 bustine",
+            "setting": "660 figurine, bustine da cinque, da soli; 699 bustine aperte.",
+            "reads": "La tabella di Sardy e Velenik: in media 550 figurine diverse dopo 233 bustine, 640 dopo 466, 657 dopo 699 e 660 dopo 932. Ogni figurina è in una bustina con 5/660 e manca dopo p bustine con (1 − 5/660)^p.",
+            "why": "Verifica la quota riempita che la pagina traccia tratteggiata: dopo 699 bustine sono incollate in media 656,76 figurine; la nota arrotonda a figurine intere, quindi è ammessa mezza figurina. Le sue prime due cifre sono arrotondate più grossolanamente: 547,8 e 640,9."
+          },
+          "exhibit": {
+            "title": "L’album della mostra: 680 figurine",
+            "setting": "680 figurine, bustine da cinque, da soli.",
+            "reads": "La stessa somma di Sardy e Velenik, con 680 figurine invece di 660: in media 963,16 bustine.",
+            "why": "Verifica la cifra su cui verte la domanda della mostra con la stessa somma indipendente.",
+            "step": "La fonte scrive la somma per 660 figurine; per 680, 680 sta dove lì sta 660. Nient’altro cambia: la derivazione (Stadje 1990) vale per ogni n e ogni k."
+          },
+          "twice": {
+            "title": "Sfortuna: più del doppio delle bustine",
+            "setting": "680 figurine, bustine da cinque, da soli; più di 1926 bustine, il doppio della media.",
+            "reads": "Se dopo t bustine manca ancora una figurina, ne manca almeno una precisa. Una figurina precisa manca con (1 − k/n)^t, quindi la probabilità è al massimo n·(1 − k/n)^t: 0,0456 % per 680 figurine e 1926 bustine.",
+            "why": "Verifica la distribuzione che la pagina calcola in avanti, bustina dopo bustina, lontano nella sua coda: 0,0456 % contro esattamente 0,0456 %, il limite lo 0,022 % più alto. Conta due volte un album a cui mancano due figurine; qui sono circa 2 su 10 000 di quelli incompleti. È ammesso un millesimo.",
+            "step": "Le fonti prendono un buono per acquisto: uno preciso manca dopo T acquisti con (1 − 1/n)^T, e la probabilità che ne manchi uno qualsiasi è al massimo n volte tanto (la disuguaglianza di Boole). Con bustine da k figurine diverse, una figurina precisa è in una bustina con k/n, indipendentemente dalle altre bustine: manca dopo t bustine con (1 − k/n)^t; il resto non cambia."
+          }
+        }
+      },
+      "symbols": {
+        "album_ET": "acquisti finché ci sono tutte le figurine, in media",
+        "album_n": "figurine nell’album",
+        "album_H": "l’n-esimo numero armonico, 1 + 1/2 + … + 1/n",
+        "album_H2": "la somma dei reciproci dei quadrati, 1 + 1/4 + … + 1/n²",
+        "album_sigma": "deviazione standard degli acquisti",
+        "album_EP": "bustine fino all’album pieno, in media",
+        "album_j": "figurine che mancano insieme, in un termine della somma",
+        "album_F": "figurine diverse nell’album dopo p bustine, in media",
+        "album_p": "bustine aperte",
+        "album_short": "probabilità che l’album non sia pieno dopo t bustine",
+        "album_k": "figurine per bustina",
+        "album_t": "bustine comprate"
+      }
+    }
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "experiments": {
+    "copier": {
+      "at": {
+        "drum": "Ein Kopierer hat keine Druckplatte. Im klassischen, analogen Gerät, das Sie hier sehen, dreht sich eine Trommel mit einer dünnen Schicht, die elektrische Ladung im Dunkeln festhält und im Licht loslässt. Das Blatt auf dem Glas wird beleuchtet, sein Bild fällt auf die Trommel, und danach wird sie mit Toner bestäubt, einem feinen schwarzen Pulver.",
+        "page": "Hier kopieren Sie mit einer gerechneten Trommel. Sie bestimmen, wie stark sie geladen wird und wie hell die Lampe ist, und sehen, warum eine Kopie blass, grau oder schwarz herauskommt."
+      },
+      "view_scene": "Drei Bilder nebeneinander: das Original, die Trommel, auf der nur unter den dunklen Stellen Ladung bleibt, und die Kopie aus schwarzen Körnern",
+      "view_chart": "Die Spannung der Trommel über dem Licht: eine Kurve fällt auf null, darauf vier Punkte für Schwarz, Dunkelgrau, Hellgrau und Weiss, dazu die Vorspannung als gestrichelte Linie",
+      "view_trick": "Schnitt durch die Trommel: links im Dunkeln sitzt Ladung auf der Schicht und hält Körner fest, rechts fällt Licht ein, und die Schicht ist leer",
+      "scene": {
+        "original": "Original",
+        "drum": "Ladung der Trommel",
+        "copy": "Kopie"
+      },
+      "chart": {
+        "axis": "Spannung der Trommel in V",
+        "foot": "Licht bis",
+        "dust": "hier haftet Staub",
+        "bias": "Vorspannung",
+        "black": "Schwarz",
+        "dark": "Dunkelgrau",
+        "pale": "Hellgrau",
+        "white": "Weiss",
+        "caption": "Das Licht führt die Spannung die Kurve hinab. Jeder Ton des Originals bleibt stehen, wo sein Licht zu Ende ist; über der Vorspannung (getönt) zieht er Staub an."
+      },
+      "play": {
+        "title": "Machen Sie eine Kopie",
+        "hint": "Ändern Sie das Licht und die Ladung, bis Weiss weiss und Schwarz schwarz wird. Versuchen Sie es dann mit den Graustufen.",
+        "caption": "Der Lichtbalken wischt hinter sich die Ladung von der Trommel, dann folgt der Staub. Die Körner sind viel grösser gezeichnet, als sie sind. Auf einer echten Trommel steht das Bild spiegelverkehrt.",
+        "picture": "Original",
+        "picture_house": "Haus",
+        "picture_steps": "Graustufen",
+        "picture_ball": "Kugel",
+        "light": "Licht",
+        "light_hint": "So viel fällt auf die Trommel, wo das Original weiss ist. Schwarz wirft ein Zwanzigstel davon zurück, die beiden Graus 40 und 70 % (angenommen).",
+        "charge": "Ladung der Trommel",
+        "charge_hint": "Als Spannung im Dunkeln. Mehr Ladung braucht mehr Licht, bis sie weg ist.",
+        "bias": "Vorspannung",
+        "bias_hint": "Eine Spannung an der Walze, die den Toner bringt. Nur was die Trommel darüber hat, zieht Staub an. So macht ein Rest von Ladung das Papier nicht grau.",
+        "layer": "Dicke der Schicht",
+        "layer_hint": "Die lichtempfindliche Schicht auf der Trommel. Eine dickere erreicht dieselbe Spannung mit weniger Ladung, darum genügt weniger Licht.",
+        "black_v": "Trommel unter Schwarz",
+        "white_v": "Trommel unter Weiss",
+        "grains": "Körner je mm² im Schwarz",
+        "covered": "Papier bedeckt im Schwarz",
+        "clean": "Licht für sauberes Weiss",
+        "clean_never": "sauber auch ohne Licht",
+        "yield": "Ladungen je 100 Photonen, zu Beginn",
+        "status": {
+          "light": "Das Licht wandert über das Blatt. Wo es weiss ist, verlässt die Ladung die Trommel.",
+          "dust": "Staub setzt sich, wo noch Ladung ist, und das Papier übernimmt ihn.",
+          "clean": "Schwarz behielt {{black}} V und ist zu {{covered}} % mit Staub bedeckt, Weiss ist sauber. Das helle Grau ist verschwunden.",
+          "greys": "Schwarz behielt {{black}} V und ist zu {{covered}} % mit Staub bedeckt, Weiss ist sauber. Auch beide Graus ziehen Staub an.",
+          "bright": "Schwarz ist zu {{covered}} % bedeckt und Weiss sauber, aber beide Graus sind verschwunden: Das Licht liess ihnen zu wenig Ladung.",
+          "weak": "Weiss ist sauber, aber Schwarz behielt nur {{black}} V, zu wenig für eine volle Schicht Staub. Die Kopie ist blass, bedeckt sind {{covered}} %.",
+          "veil": "Weiss behielt {{white}} V, mehr als die Vorspannung: Ein grauer Schleier liegt auf dem Blatt.",
+          "same": "Weiss zieht gleich viel Staub an wie Schwarz: Vom Bild ist nichts mehr da.",
+          "blank": "Schwarz behielt {{black}} V, nicht mehr als die Vorspannung: Kein Staub haftet, das Blatt bleibt leer."
+        }
+      },
+      "model": {
+        "intro": "Die Schicht auf der Trommel ist im Dunkeln ein Isolator: Aufgesprühte Ladung bleibt sitzen. Ein Photon, das sie verschluckt, kann eine Ladung freisetzen, und die löscht eine auf der Oberfläche aus.",
+        "light": "So schnell fällt die Spannung V mit dem Licht X. Je stärker das Feld V/d in der Schicht, desto mehr Photonen nehmen eine Ladung weg. Die Hochzahl 0.4 mass ein Patent an einer organischen Schicht.",
+        "measured": "Das Patent nennt auch das Licht, das 700 V halbiert, für fünf Dicken: 4.5, 3.6, 2.6, 2.3 und 2.0 mJ/m² bei 10, 17, 25, 30 und 40 µm. Das Modell ist auf den mittleren Wert eingestellt und ergibt für die anderen 4.5, 3.3, 2.3 und 2.0, schlimmstenfalls 9 % daneben.",
+        "dust": "Toner lagert sich an, bis seine eigene Ladung die Spannung über der Vorspannung ausgleicht. Der erste Teil kommt von der Höhe des Toners, der zweite von der Schicht darunter.",
+        "full": "Zu Beginn genügen 147 V für eine volle Schicht von 8 g/m². Mehr legt das Modell nicht auf, denn eine Maschine hat nur begrenzt Toner zu geben; die Zahl ist die dickste Schicht in einem zweiten Patent. Schwarz hat 490 V und damit mehr als genug.",
+        "black": "Die Körner fallen zufällig, manche aufeinander. Diesen Anteil des Papiers bedecken sie: bei 40 000 Körnern je mm² sind es 79 %. In einer echten Maschine schmilzt danach Hitze die Körner, und Lücken schliessen sich.",
+        "pull": "Was ein geladenes Korn auf der Trommel hält: Es zieht unter sich die Gegenladung heran, als sässe dort sein Spiegelbild. Die Formel gilt für eine leitende Fläche.",
+        "weight": "Das macht {{pull}} nN, das Korn wiegt {{weight}} nN. Auf der isolierenden Schicht der Trommel ist die Kraft rund halb so gross, aber noch immer etwa das Fünfhundertfache des Gewichts: Die Trommel kann das Korn kopfüber tragen. Echte Körner können noch fester sitzen, wo ihre Ladung an den Berührungspunkten steckt.",
+        "photoeffect": "Wie Licht Ladungen ganz aus einem Metall holt:",
+        "dance": "Was Ladung mit leichten Kügelchen macht:"
+      },
+      "computed": {
+        "start": "Die Trommel beginnt im Dunkeln bei V₀. Die Gleichung des Lichts lässt sich dann in einem Zug lösen, ohne kleine Schritte:",
+        "solved": "Die Spannung nach dem Licht X. Bei X₀ ist die Trommel leer, mit den Einstellungen vom Anfang bei 7.6 mJ/m².",
+        "toner": "Der Toner folgt aus einer quadratischen Gleichung, weil seine Höhe h mit seiner Masse m wächst. Jeder Ton des Bildes wird für sich gerechnet, und jeder Bildpunkt erhält ein Korn, wenn eine gezogene Zufallszahl unter dem bedeckten Anteil liegt.",
+        "assumed": "Angenommen und nicht gemessen sind: wie viel Licht Schwarz und Grau des Originals zurückwerfen, dass Toner immer gleich dicht liegt, und die scharfe Grenze beim Vorrat.",
+        "left_out": "Weggelassen sind die wenigen Volt, die auch in hellem Licht bleiben, die Ladung, die im Dunkeln verloren geht, das stärkere Feld an den Rändern von Linien, Körner mit falscher Ladung und Staub, der auf der Trommel statt auf dem Papier bleibt."
+      },
+      "sweet": {
+        "answer": "Die Trommel merkt sich das Bild als Ladung. Unter dem weissen Papier wischt das Licht sie weg, unter den schwarzen Linien bleibt sie, und dort haftet der Toner, der umgekehrt geladen ist. Papier übernimmt den Staub, und Hitze schmilzt ihn fest. Laserdrucker und digitale Kopierer machen es andersherum: Ihr Licht zeichnet die Buchstaben, und Toner mit derselben Ladung wie die Trommel geht dorthin, wo die Ladung fort ist.",
+        "greys": "Warum werden Fotos so hart? Mit den Einstellungen vom Anfang bekommt im Modell alles die volle Schicht, was weniger als 38 % des Lichts zurückwirft, und alles über 58 % bekommt nichts. Nur dazwischen gibt es Graus. Digitale Drucker mischen Grau darum aus winzigen schwarzen und weissen Punkten.",
+        "first": "Das erste solche Bild machten Chester Carlson und sein Assistent Otto Kornei am 22. Oktober 1938 in Astoria, New York: mit einer Zinkplatte voll Schwefel, durch Reiben mit einem Taschentuch geladen, einem beleuchteten Glas mit Tuscheschrift und Bärlappsporen als Staub.",
+        "kelvin": "Ladung kann sich auch von selbst sammeln, aus fallendem Wasser:"
+      },
+      "trick": {
+        "dark": "unter Schwarz",
+        "lit": "unter Weiss",
+        "layer": "lichtempfindliche Schicht",
+        "metal": "Metall, geerdet",
+        "caption": "Ein Schnitt durch die Trommel. Die Vorzeichen können auch umgekehrt sein: Trommeln mit Selen werden positiv geladen."
+      },
+      "symbols": {
+        "V": "Spannung der Trommel",
+        "X": "Licht je Fläche",
+        "d": "Dicke der lichtempfindlichen Schicht",
+        "n": "Hochzahl des Feldes, gemessen",
+        "k": "Empfindlichkeit der Schicht",
+        "U": "Vorspannung",
+        "q": "Ladung des Toners je Masse",
+        "m": "Masse des Toners je Fläche",
+        "h": "Höhe der Tonerschicht",
+        "eps0": "elektrische Feldkonstante",
+        "epst": "Permittivitätszahl des Toners, 2.5",
+        "epsd": "Permittivitätszahl der Schicht, 3.3",
+        "B": "bedeckter Anteil des Papiers",
+        "N": "Körner je Fläche",
+        "r": "Radius eines Korns, 3.5 µm",
+        "F": "Kraft, die ein Korn hält",
+        "Q": "Ladung eines Korns",
+        "V0": "Spannung im Dunkeln",
+        "X0": "Licht, das die Trommel leert"
+      }
+    },
+    "checks": {
+      "cases": {
+        "copier": {
+          "thin": {
+            "title": "Dünne Schicht: 4.5 mJ/m² halbieren 700 V",
+            "setting": "700 V, eine Schicht von 10 µm, Licht 4.5 mJ/m².",
+            "reads": "Die Spannung der Trommel unter Weiss.",
+            "why": "Hält das Modell an eine Messung, auf die es nicht eingestellt ist. Das Patent gibt zwei Stellen an; das macht hier bis zu 3 % aus."
+          },
+          "thick": {
+            "title": "Dicke Schicht: 2.0 mJ/m² genügen",
+            "setting": "700 V, eine Schicht von 40 µm, Licht 2.0 mJ/m².",
+            "reads": "Die Spannung der Trommel unter Weiss.",
+            "why": "Prüft, dass eine dickere Schicht weniger Licht braucht. Auch dieser Messwert hat nur zwei Stellen; erlaubt sind 4 %."
+          },
+          "yield": {
+            "title": "Von 100 Photonen wirken 40",
+            "setting": "700 V auf 25 µm, zu Beginn der Belichtung.",
+            "reads": "Ladungen, die je Photon von der Oberfläche verschwinden.",
+            "why": "Prüft die Umrechnung von Volt in Ladungen und von Energie in Photonen. Über 1 wäre die Schicht zu gut, um wahr zu sein.",
+            "step": "Aus der Halbierung bei 2.6 mJ/m² und der Hochzahl 0.4 folgt, wie steil die Spannung zu Beginn fällt: 152 700 V je J/m². Mal die Kapazität von 1.17 µF/m² ist das die gelöschte Ladung, geteilt durch die Photonen von je 2.25 eV ergibt es 0.40."
+          },
+          "full": {
+            "title": "147 V für eine volle Schicht Staub",
+            "setting": "25 µm dicke Schicht, 8 g/m² Toner mit 16 µC/g.",
+            "reads": "Die Spannung, die eine volle Schicht Toner ausgleicht.",
+            "why": "Prüft beide Teile der Formel: 37 V vom Toner selbst, 110 V von der Schicht darunter."
+          },
+          "covered": {
+            "title": "Schwarz ist zu 79 % bedeckt",
+            "setting": "Einstellungen vom Anfang: volle Schicht im Schwarz.",
+            "reads": "Der Anteil des Papiers unter Körnern.",
+            "why": "Zufällig gestreute Körner lassen Lücken, auch wenn ihre Flächen zusammen das Papier anderthalbmal bedecken.",
+            "step": "8 g/m² sind 40 000 Körner je mm². Jedes bedeckt 38.5 µm², im Mittel liegen also 1.54 über jedem Punkt. Dass gar keines darüber liegt, hat die Wahrscheinlichkeit e^(−1.54) = 0.21."
+          },
+          "pull": {
+            "title": "Ein Korn haftet mit 1.9 nN",
+            "setting": "Ein Korn von 7 µm mit 20 000 Elementarladungen auf einer leitenden Fläche.",
+            "reads": "Die Kraft im mathematischen Hintergrund.",
+            "why": "Hängt nicht an den Reglern. Prüft den Abstand zum Spiegelbild: zwei Radien, nicht einer."
+          }
+        }
+      },
+      "symbols": {
+        "copier_V": "Spannung der Trommel nach diesem Licht",
+        "copier_eta": "gelöschte Ladungen je Photon",
+        "copier_C": "Kapazität der Schicht je Fläche",
+        "copier_E": "Energie eines Photons",
+        "copier_slope": "Abfall der Spannung mit dem Licht, zu Beginn",
+        "copier_e": "Elementarladung",
+        "copier_dV": "Spannung, die der Toner ausgleicht",
+        "copier_q": "Ladung des Toners je Masse",
+        "copier_m": "Masse des Toners je Fläche",
+        "copier_h": "Höhe der Tonerschicht",
+        "copier_d": "Dicke der lichtempfindlichen Schicht",
+        "copier_eps0": "elektrische Feldkonstante",
+        "copier_epst": "Permittivitätszahl des Toners",
+        "copier_epsd": "Permittivitätszahl der Schicht",
+        "copier_B": "bedeckter Anteil des Papiers",
+        "copier_N": "Körner je Fläche",
+        "copier_r": "Radius eines Korns",
+        "copier_F": "Kraft, die ein Korn hält",
+        "copier_Q": "Ladung eines Korns"
+      }
+    }
+  }
+}

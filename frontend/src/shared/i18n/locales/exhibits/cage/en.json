@@ -1,0 +1,149 @@
+{
+  "experiments": {
+    "cage": {
+      "at": {
+        "cage": "A cage of metal bars, big enough for a person sitting inside on a chair. Beside it stands a high-voltage generator.",
+        "sparks": "The generator throws long sparks at the cage. They strike the bars with a crack – inside, all stays quiet.",
+        "radio": "A radio in the cage falls silent, though one can see out between the bars."
+      },
+      "view": "A cut across the cage: the strength of the electric field in colour, the bars and the probe",
+      "probe": "Probe",
+      "play": {
+        "title": "The cage in the field",
+        "hint": "Choose the number of bars or a closed shell, set the field outside, and drag the probe through the field.",
+        "shell": "Closed shell",
+        "shell_hint": "A shell of sheet metal instead of bars, with no holes.",
+        "bars": "Bars around",
+        "bars_hint": "More bars mean narrower gaps. The computation's grid allows these numbers.",
+        "bars_value": "{{count}} bars",
+        "field": "Field outside",
+        "field_hint": "The generator's field around the cage, measured without the cage.",
+        "relax": "Show the relaxation",
+        "outside_arrow": "Field outside",
+        "key_outside": "E₀ (outside)",
+        "key_twice": "2 E₀",
+        "caption": "A cut across the cage, the field running from left to right: dark is no field, bright a strong one. The dots are the bars at their thickness. Drag the probe or tap the picture.",
+        "status_shell": "Closed shell: there is no field inside.",
+        "status_bars": "{{count}} bars: in the middle, {{share}} % of the field outside is left.",
+        "probe_reads": "At the probe: {{field}} kV/m, {{share}} % of the field outside.",
+        "sweeping": "Relaxation: sweep {{done}} of {{sweeps}}"
+      },
+      "figures": {
+        "centre": "Field in the middle",
+        "surface": "At the shell, facing the field",
+        "spacing": "Spacing of the bars",
+        "bar": "Thickness of the bars",
+        "settled": "Settled after sweeps"
+      },
+      "line": {
+        "title": "Across the cage",
+        "hint": "The field's strength along a line through the middle and through a gap between two bars, beside the closed shell's; 100 % is the field outside.",
+        "shell": "Closed shell",
+        "field": "Field strength",
+        "along": "Place on the line"
+      },
+      "model": {
+        "intro": "The generator makes an electric field around the cage. In metal, charges move freely: the field pushes them to one side of the cage until all the metal is at one potential. The charges moved make a field of their own, and inside it cancels the field outside – wholly for a closed shell, mostly for bars.",
+        "laplace": "Between the bars the potential has neither hills nor hollows: at every point it is the mean of its surroundings. The field is its slope.",
+        "shell": "A closed shell, a long cylinder across the field: outside, the field is strongest where it meets the shell, twice as strong as outside; inside it is nought.",
+        "ripple": "Close to a row of bars the potential goes up and down from bar to gap. This ripple falls to a 535th with every bar spacing one moves away from a straight row (e^2π, Feynman). In the cage the row is bent into a ring, and the ripple falls inwards as a power of r/R.",
+        "cage": "What is left is a uniform, weak field all through the inside. Chapman, Hewett and Trefethen (2015) give it for many thin bars: it shrinks only about in inverse proportion to the number of bars, and thinner bars let more in."
+      },
+      "symbols": {
+        "phi": "electric potential",
+        "xy": "place in the cut",
+        "e": "electric field",
+        "e0": "field outside, without the cage",
+        "r_cage": "radius of the cage",
+        "r": "distance from the middle",
+        "theta": "angle to the field's direction",
+        "ripple": "the potential's ripple from bar to gap",
+        "z": "distance from the row of bars",
+        "a": "spacing of the bars",
+        "e_inside": "field inside",
+        "n": "number of bars",
+        "r_bar": "radius of a bar",
+        "phi_ij": "potential at grid point i, j",
+        "omega": "over-relaxation, here 1.92",
+        "u": "place of a ring in the grid"
+      },
+      "sweet": {
+        "holes": "The trick: the holes are not what lets the field in. Close to the bars the field goes up and down from bar to gap, but this ripple dies away quickly inwards. All that reaches in is a uniform, weak field – and a closed shell keeps out even that.",
+        "linear": "With 12 bars, 26 % of the field outside is left in the middle, with 24 bars 10.5 %, with 60 bars 1.8 %. Twice the bars leave 0.40 of the field, not a tiny sliver: the shielding grows only about as fast as the number of bars.",
+        "thick": "It is the bars' thickness (Chapman, Hewett and Trefethen, 2015): pushing charge onto a thin bar takes work, so not enough charge moves to cancel the field entirely. Their formula and the page's grid agree to 1.2 % up to 24 bars; with 60 bars, only a grid step apart, the grid gives 18 % more.",
+        "grid": "The page's grid",
+        "formula": "Chapman, Hewett and Trefethen's formula",
+        "middle": "Field in the middle",
+        "bars": "Bars around"
+      },
+      "computed": {
+        "grid": "The page computes a cut across a long cage of 1 m radius: the potential on a grid of rings and spokes, 120 points around, the rings spaced evenly in the logarithm of the distance, from 5 cm around the middle out to 54 m. Then the equation on the grid reads as it does in x and y, and the ring of bars becomes a straight row. Since the field is mirrored, a quarter of the circle is enough.",
+        "step": "One sweep of the relaxation: each point moves 1.92 times the way to the mean of its four neighbours. It starts with the field outside everywhere, inside the cage too, and makes 500 sweeps; after at most 350, no point moves by more than 10⁻¹² of E₀·R.",
+        "bars": "Each bar is a grid point held at the cage's potential. Such a point acts on the field as a round bar a fifth of the grid's spacing would: here 2.1 cm thick, 52.4 cm apart with 12 bars. The closed shell is a bar at every one of the 120 points. Within 5 cm of the middle, the field is taken as uniform. “Show the relaxation” computes the cage again before your eyes, sweep by sweep.",
+        "check": "The page's tests check: inside the closed shell nothing is left of the field the relaxation starts with; outside, the field is a conducting cylinder's, twice the field outside at the shell. In the cage of bars the field in the middle is uniform, weakens with more bars and agrees with Chapman, Hewett and Trefethen's formula; the ripple near the bars falls inwards as a power of r. It is computed in your browser, with the same steps as in the site's engine.",
+        "left_out": "Left out: the third dimension – this is a cut through a long cage of bars, the field across them, while a real cage is a mesh closing it on every side; the bars' thickness, which the grid sets; waves such as the radio's and the sparks' light, for the field computed is a still one; the sparks themselves and the charge they bring onto the cage."
+      }
+    },
+    "checks": {
+      "cases": {
+        "cage": {
+          "shell_inside": {
+            "title": "Inside the closed shell: no field",
+            "setting": "The closed shell, 1 m in radius, in a field of 100 kV/m; the relaxation starts with that field inside too. The strongest field left inside.",
+            "reads": "Inside a closed shell of metal there is no field, however strong it is outside.",
+            "why": "Checks that the shell is tight and the relaxation has run to its end: of the field it starts with, less than 10⁻¹² is left."
+          },
+          "shell_surface": {
+            "title": "At the shell: twice as strong",
+            "setting": "The closed shell in the field; the field just outside the shell where the field meets it.",
+            "reads": "A conducting cylinder across a uniform field: where the field meets it, it is strongest at its surface, twice the field outside.",
+            "why": "Checks the engine against a solution known by hand. The wall 54 m away, where the field is set, and the grid's spacing move the result by 1.2 · 10⁻⁴."
+          },
+          "cage_centre": {
+            "title": "Twelve bars let in a quarter",
+            "setting": "The cage of 12 bars in a field of 100 kV/m; the field in the middle.",
+            "reads": "Chapman, Hewett and Trefethen give the field in the middle of a ring of n thin bars of radius r; the formula holds for many thin bars.",
+            "why": "Checks how much field the cage lets in: 25.9 % by the grid, 25.8 % by the formula, 0.6 % apart.",
+            "step": "The source works with a point charge at a distance |zs|; in a uniform field outside, 1/|zs| becomes the field outside. A held grid point acts as a bar of radius e^(−γ)/√8 grid steps (so the potential grows around a grid point, by the second source), with 120 points around 0.0104 radii."
+          },
+          "doubling": {
+            "title": "Twice the bars: little more than half the field",
+            "setting": "The cage of 24 bars against that of 12: the field in the middle, one over the other.",
+            "reads": "With each doubling of the bars the field in the cage becomes only about half as strong – not smaller by a factor growing exponentially as the gaps narrow.",
+            "why": "Checks that the shielding grows only slowly with the number of bars: 0.405 by the grid, 0.403 by the formula.",
+            "step": "As above: the formula for 24 and for 12 bars with a grid point's radius, one over the other."
+          },
+          "ripple": {
+            "title": "The bars' ripple dies inwards",
+            "setting": "The cage of 4 bars; the potential's cos 3θ part on two rings, 10 and 30 grid steps inside the bars, 0.59 and 0.21 radii from the middle.",
+            "reads": "In front of a straight row of bars the potential's ripple falls exponentially with the distance from the row, in powers of e^(−2πy/a); in a ring of N bars in powers of (r/R)^N.",
+            "why": "Checks how fast the gaps stop being felt inwards. On the grid the ripple falls 0.7 % more slowly than by the formula.",
+            "step": "In the field outside the bars carry charges that change round the ring as cos θ. With the N bars that gives the parts cos((N − 1)θ) and cos((N + 1)θ); the first falls inwards as r^(N−1), with 4 bars as r³."
+          },
+          "settled": {
+            "title": "The relaxation has arrived",
+            "setting": "The closed shell in a field of 100 kV/m; the potential 1.98 m from the middle, along the field.",
+            "reads": "Successive over-relaxation (SOR) converges for every ω between 0 and 2 when the equations are symmetric and positive definite, as the grid's are.",
+            "why": "Checks that 500 sweeps are enough: the potential there, −147.04 kV, agrees with the exact solution of the grid's equations to 10⁻¹².",
+            "step": "Around the shell (A·λ^k + B·λ^−k)·cos θ solves the grid's equations exactly, with cosh(ln λ) = 2 − cos h and h the grid's step: every point is then the mean of its four neighbours. Nought at the shell and the field outside at the outermost ring fix A and B."
+          }
+        }
+      },
+      "symbols": {
+        "cage_E": "electric field",
+        "cage_E0": "field outside",
+        "cage_R": "radius of the shell",
+        "cage_share": "field in the middle, as a share of the field outside",
+        "cage_n": "number of bars",
+        "cage_r": "radius of a bar, in the cage's radii",
+        "cage_gamma": "Euler's constant, 0.5772",
+        "cage_h": "grid step, 2π/120",
+        "cage_c": "the potential's cos 3θ part",
+        "cage_r12": "distance of the two rings from the middle",
+        "cage_phi": "potential",
+        "cage_lambda": "the grid's factor from ring to ring",
+        "cage_k": "rings outside the shell"
+      }
+    }
+  }
+}

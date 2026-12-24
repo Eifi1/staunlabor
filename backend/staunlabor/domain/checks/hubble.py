@@ -13,7 +13,7 @@ paper (2022, arXiv 2112.04510) the abstract. Lemaître's paper of 1927 was not
 read; what the page says of him is van den Bergh's (arXiv 1106.1195).
 
 The page draws the browser port (``simulate/hubble.ts``), held to this engine by
-``engine-cases.json``. The expected values are the sources' numbers, or their
+``simulate/cases``. The expected values are the sources' numbers, or their
 formulas worked by hand, never the engine's.
 """
 

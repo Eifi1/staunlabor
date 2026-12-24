@@ -7,6 +7,7 @@ import { formatNumber } from "@/shared/lib/format";
 import type { SmokeExhibitRequest, SmokeFigures } from "@/shared/types";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
+import { CHECKS } from "./checks/smoke";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { sameBuild, settingNumber, useCheckSetting } from "./check-setting";
@@ -74,6 +75,7 @@ export function SmokePage() {
   return (
     <ExhibitFrame
       exhibit="smoke"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.smoke.at.drum")}</p>

@@ -10,6 +10,7 @@ import { BuildPending } from "./build-pending";
 import { CellarComputed, CellarModel, CellarTrick } from "./cellar-sections";
 import { dateText, GroundView, STILL_K, YearChart } from "./cellar-views";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/cellar";
 import { ExhibitFrame } from "./exhibit-frame";
 import { startsRunning, useRunning } from "./play";
 import { RestartButton, RunPauseButton } from "./play-controls";
@@ -68,6 +69,7 @@ export function CellarPage() {
   return (
     <ExhibitFrame
       exhibit="cellar"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.cellar.at.ground")}</p>

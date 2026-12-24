@@ -1,0 +1,191 @@
+{
+  "experiments": {
+    "tension": {
+      "at": {
+        "ring": "Vékony drótból készült gyűrű lóg egy mérlegen, pereme egy tál vízbe merül. A gyűrűt lassan felhúzzák, a mérleg pedig mutatja, milyen erősen tartja a víz.",
+        "film": "A víz nem enged el azonnal: hártya csüng a dróton, mint egy szoknya, belül és kívül, és felemelkedik vele. Húzóereje nő, eléri legnagyobb értékét, majd csökken; néhány milliméterrel feljebb a hártya elszakad, és a gyűrű kiszabadul.",
+        "measure": "A legnagyobb húzóerő a víz felületi feszültségét méri: erre építette Pierre Lecomte du Noüy a tenziométerét 1925-ben. Itt a gyűrű platinából van, kerülete 6,014 cm; ezzel mért szappanoldatokat az amerikai Bureau of Standards 1949-ben."
+      },
+      "view_scene": "Metszet a gyűrű drótján át, a hártyával mindkét oldalon",
+      "view_chart": "A hártya húzóereje a gyűrű magasságának függvényében",
+      "view_trick": "A húzóerő a vékony gyűrű szabályához mérve, az oldal gyűrűjére és két egyenes peremre",
+      "play": {
+        "title": "A gyűrű kihúzása a vízből",
+        "hint": "Húzza fel a gyűrűt, vagy állítsa be a magasságát; „A csúcsra” oda teszi, ahol a hártya a legerősebben húz. Válassza ki a folyadékot, a gyűrűt és a drótot.",
+        "to_greatest": "A csúcsra",
+        "liquid": "Folyadék",
+        "liquids": {
+          "water": "Víz, 20 °C",
+          "soap": "Szappanos víz, 2,5 % szappan",
+          "ethanol": "Etanol",
+          "glycerol": "Glicerin"
+        },
+        "height": "A gyűrű magassága",
+        "height_hint": "A drót közepe a távoli vízszint fölött. Közvetlenül a felszín alatt indul; a csúszka végén a hártya elszakad.",
+        "radius": "A gyűrű sugara",
+        "radius_hint": "A gyűrű középpontjától a drótig. A jel az NBS 1949-es gyűrűje, 9,57 mm. A húzóerő a sugárral nő, majdnem arányosan.",
+        "wire": "A drót sugara",
+        "wire_hint": "A platinadrót saját sugara; az NBS gyűrűjén 0,179 mm, a gyűrű sugarának 53,5-öd része. Vastagabb drót több vizet emel meg.",
+        "caption": "Metszet a dróton át, a gyűrű közepe balra: a folyadék a két felszíne alatt, szaggatottan a távoli vízszint, a drót a mérleghez vezető függesztésén, mellette a magassága.",
+        "pull_tile": "Húzóerő most",
+        "greatest_tile": "Legnagyobb húzóerő",
+        "ideal_tile": "Két egyenes perem, 4πRγ",
+        "factor_tile": "f tényező",
+        "zw_tile": "Zuidema–Waters f",
+        "zw_none": "az illesztésen kívül",
+        "top_tile": "Magasság a legnagyobb húzásnál",
+        "tear_tile": "A hártya elszakad",
+        "tension_tile": "Felületi feszültség",
+        "capillary_tile": "Kapilláris hossz",
+        "weight_tile": "A gyűrű súlya",
+        "status": {
+          "start": "A drót épp a felszín alatt van: a víz felfelé nyomja, ereje {{lift}} mN.",
+          "rising": "A gyűrű a víz fölött van, magassága {{h}} mm; a hártya lefelé húzza, ereje {{pull}} mN, ennyi a súlya ennek: {{g}} g.",
+          "greatest": "Itt húz a hártya a legerősebben: {{pull}} mN, ez {{more}} %-kal több, mint két egyenes peremé; magasság: {{h}} mm.",
+          "torn": "A hártya elszakadt, magasság: {{h}} mm; még ennyivel húzott: {{pull}} mN. A mérleg ismét csak a gyűrűt mutatja: {{weight}} mN."
+        }
+      },
+      "scene": {
+        "balance": "a mérleghez: {{pull}} mN",
+        "middle": "← a gyűrű közepe",
+        "middle_away": "← a gyűrű közepe: {{mm}} mm",
+        "torn": "elszakadt"
+      },
+      "chart": {
+        "caption": "A hártya húzóereje, ahogy a gyűrű emelkedik (folytonos), közvetlenül a felszín alól a szakadásig (✕); két egyenes perem (szaggatott) és a vékony gyűrű szabálya, 4πRγ (pontozott); a pontok: a legnagyobb húzóerő és a gyűrű most.",
+        "ideal": "4πRγ = {{pull}} mN",
+        "greatest": "{{pull}} mN",
+        "axis_h": "A gyűrű magassága, mm",
+        "axis_f": "Húzóerő, mN"
+      },
+      "trick": {
+        "caption": "A húzóerő osztva 4πRγ-val, a vékony gyűrű szabályával, a magasság függvényében kapilláris hosszban: két egyenes perem (szaggatott) √2-nél húz a legerősebben és 2-nél eltűnik; az oldal gyűrűje (folytonos) erősebben húz és lejjebb szakad.",
+        "ring": "a gyűrű: legfeljebb {{f}}",
+        "edges": "két egyenes perem",
+        "axis_h": "Magasság / kapilláris hossz",
+        "axis_f": "Húzóerő / 4πRγ"
+      },
+      "model": {
+        "intro": "A víz felszíne két perem mentén tartja a gyűrűt, egyik a gyűrű belsején, másik a külsején. Mindegyik a hossza mentén húz a γ felületi feszültséggel: egy négyzetméter felszín energiájával, vagy a peremének egy méterére ható erővel.",
+        "thin": "A vékony gyűrű szabálya: ha mindkét perem egyszerre függőlegesen állna, a hártya γ-val húzna mindkét kerület mentén, és a mérleg ezt mutatná, meg a gyűrű w súlyát. Vékony drótnál mindkét sugár majdnem a gyűrűé.",
+        "thin_numbers": "Az NBS gyűrűjénél vízben, R = 9,57 mm és γ = 72,74 mN/m mellett, ez 8,75 mN; maga a platinagyűrű 1,27 mN súlyú.",
+        "capillary": "A hossz, amely a felszín alakját megszabja: rajta a felületi feszültség és a megemelt folyadék súlya egyensúlyban van.",
+        "capillary_numbers": "Víz: a = 2,73 mm. Szappanos víz, 30,0 mN/m, a víz feszültségének valamivel több mint kétötöde: 1,75 mm.",
+        "edge": "Egy vízszintes vonalról lógó egyenes hártyaperem, a felszín messze laposra fut (Maxwell és Rayleigh, 1911): θ meredeksége a vonalnál és a vonal z magassága összefügg, és a vonalat γ·sin θ erővel húzza.",
+        "edge_numbers": "Egy ilyen perem ott húz a legerősebben, ahol függőleges, θ = 90°, z = √2·a magasságban, vízben 3,85 mm-nél; 2a-nál, 5,45 mm-nél teljesen átfordult, és nem mehet feljebb. Két ilyen perem a gyűrű mentén legfeljebb a szabály 4πRγ-ját adja.",
+        "ring_intro": "Egy valódi gyűrű nem két egyenes perem: a belső felszín a gyűrű közepe körül görbül, a külső a külső tér körül, és a drót nem vonal. Mindkét felszín a gravitációs Young–Laplace-egyenletnek engedelmeskedik: a folyadék alacsonyabb nyomását z magasságban a felszín görbülete egyenlíti ki, a metszet síkjában és a tengely körül.",
+        "laplace": "A felszín s íve mentén ψ a meredeksége, x a tengelytől mért távolság: az ív menti és a tengely körüli görbület együtt tart egyensúlyt a magassággal.",
+        "laplace_numbers": "Kívül a felszín messze laposra fut; belül a gyűrű közepétől emelkedik. Mindkettő érintőlegesen találkozik a nedves platinával, ott, ahol a drót kerek keresztmetszete van.",
+        "weight": "Amit a hártya húz, az a folyadék súlya, amelyet a távoli vízszint fölött tart: a két felszín, a drót nedves alsó oldala és a vízszint közti térfogat. A drótnál ható feszültség és alatta a kisebb nyomás ebben együtt van.",
+        "weight_numbers": "A legnagyobb húzásnál az NBS gyűrűje 0,95 mL vizet tart: 9,28 mN, 0,95 g súlya, 6,0 %-kal több a vékony gyűrű szabályánál, 3,86 mm-rel a víz fölött. 5,09 mm-nél a külső felszín már nem éri el a drótot, és a hártya elszakad, miközben még 4,85 mN-nal húz.",
+        "factor": "Harkins és Jordan (1930) mérte meg azt az f tényezőt, amely a vékony gyűrű szabályát a valódi legnagyobb húzóerőhöz igazítja, R³/V és R/r szerinti táblázatokban; Zuidema és Waters (1941) képletet illesztett rájuk, ahol P a (F_max − w)/(4πR) leolvasás dyn/cm-ben (ugyanaz, mint mN/m), D a sűrűség g/cm³-ben, a sugarak cm-ben.",
+        "factor_numbers": "Az NBS gyűrűjénél vízben az oldal f = 0,943-at talál (R³/V = 0,93); Zuidema és Waters képlete 0,937-et ad, és vele az oldal legnagyobb húzóereje 72,26 mN/m-nek olvasható, 0,65 %-kal a víz 72,74-e alatt. A szappanoldatban: 4,07 mN, 0,887 a képlet 0,891-ével szemben.",
+        "iapws": "Maga a víz feszültsége csökken, ahogy melegszik; az IAPWS ajánlása (1976, átdolgozva 2014-ben) méréseinek bizonytalanságán belül adja meg.",
+        "iapws_numbers": "72,74 mN/m 20 °C-on; 75,65 0,01 °C-on, 71,97 25 °C-on, 58,91 100 °C-on. Az etanol 22,27 mN/m-e és a glicerin 63,00-a a Wikipédia 20 °C-os értéke; a szappanoldat 30,0-át az NBS mérte egy 2,5 %-os pipereszappannál."
+      },
+      "computed": {
+        "system": "Minden felszín egy görbe, amelyet négy mennyiség íve menti léptetésével kapunk: hol van, milyen meredek, és mennyi a térfogat alatta addig.",
+        "ode": "A felszín x, z helye és ψ meredeksége az s íve mentén, és J = ∫x² dz, amelyből a térfogat adódik.",
+        "far": "A dróttól messze a felszín majdnem lapos, az egyenlet lineáris: megoldásai módosított Bessel-függvények, kívül K₀, messze lapos, belül I₀, a tengelyen sima.",
+        "solved": "Minden felszín a dróttól öt kapilláris hosszra indul a Bessel-megoldásán (Abramowitz és Stegun polinomjai K₀-ra és K₁-re, a hatványsor I₀-ra), és a klasszikus Runge–Kutta-módszerrel lép előre, lépésenként 0,04 kapilláris hosszal, amíg meredeksége az nem lesz, amellyel a drótot elhagyja; távoli magasságát az Illinois-módszerrel lövik be, amíg a drót középpontja a gyűrű sugarára nem esik. Egy táblázat e szög szerint, fél fordulatra 48 csomóponttal, megadja mindkét oldal magasságát és térfogatát, köbös interpoláció pedig mindkettőt a gyűrű bármely magasságára. Aranymetszéses keresés adja a legnagyobb húzóerőt; a hártya ott szakad, ahol egy oldal táblázata visszafordul. A lépés felezése a tényezőt egy milliomodnál kevesebbel változtatja. A böngésző ugyanezeket a lépéseket számolja.",
+        "left_out": "Kimaradt: az edény fala, amelyet messzinek veszünk (Dorsey 2–3 cm-t kér); a nem vízszintes gyűrű; a hártya vékonyodása és lefolyása, és a léghuzat, amely korábban elszakítja; a húzás sebessége, mert a modell minden magasságban nyugalomban van; a párolgás, a szennyeződés, és hogy a szappan csak lassan borít be egy friss felszínt; és a levegő sűrűsége, a vízének ezredrésze."
+      },
+      "sweet": {
+        "trick": "Két függőlegesen álló perem pontosan 4πRγ erővel húzna, és du Noüy gyűrűjét eleinte így olvasták le. A valódi hártya azonban vizet is emel magával, és belső meg külső oldala nem ugyanabban a magasságban áll függőlegesen: vízben a gyűrű kicsit erősebben húz a szabálynál, szappanos vízben még erősebben, és az egyenes peremek 2a-ja alatt szakad el.",
+        "numbers": "Az ábrán az NBS gyűrűje vízben legfeljebb a szabály 1,060-szorosával húz, és 1,87 kapilláris hossznál, 5,09 mm-nél szakad el. Egy vékony drótból készült széles gyűrű, középpontja körül 50 mm, 0,05 mm-es dróttal, közel jár az egyenes peremekhez: 3,88 mm-nél húz a legerősebben, azok 3,85 mm-nél, és 5,40 mm-nél szakad, kevéssel azok 5,45-e alatt."
+      },
+      "symbols": {
+        "F": "amit a mérleg mutat",
+        "w": "a gyűrű súlya",
+        "ria": "a hártya belső és külső sugara a drót körül",
+        "R": "a gyűrű sugara, közepétől a drót közepéig",
+        "gamma": "a folyadék felületi feszültsége",
+        "a": "a kapilláris hossz",
+        "rho": "a folyadék sűrűsége",
+        "g": "a normál nehézségi gyorsulás",
+        "theta": "a perem meredeksége a vízszinteshez képest",
+        "z": "a magasság a távoli vízszint fölött",
+        "F1": "a perem húzóereje vonalának egy méterére",
+        "x": "a távolság a gyűrű tengelyétől",
+        "s": "a hossz a felszín mentén a metszetben",
+        "psi": "a felszín meredeksége az íve mentén",
+        "V": "a vízszint fölött tartott folyadék térfogata",
+        "f": "a korrekciós tényező",
+        "Fmax": "a legnagyobb húzóerő",
+        "P": "a (F_max − w)/(4πR) leolvasás",
+        "Rr": "a gyűrű és a drót sugara",
+        "D": "a folyadék sűrűsége",
+        "gamma_w": "a víz felületi feszültsége",
+        "Bbmu": "az ajánlás állandói: 235,8 mN/m, −0,625 és 1,256",
+        "T": "a hőmérséklet, és a kritikus ponté, 647,096 K",
+        "J": "az x² dz integrálja a felszín mentén",
+        "A": "a felszín magassági mértéke a dróttól messze",
+        "K0I0": "nulladrendű módosított Bessel-függvények"
+      }
+    },
+    "checks": {
+      "cases": {
+        "tension": {
+          "iapws": {
+            "title": "Víz 20 °C-on: 72,736 mN/m",
+            "setting": "Az oldal NBS-gyűrűje vízben, 20 °C-on, az elején.",
+            "reads": "Az IAPWS ajánlása: a víz felületi feszültsége σ = Bτ^μ(1 + bτ), τ = 1 − T/T_c, ahol T_c = 647,096 K, B = 235,8 mN/m, b = −0,625 és μ = 1,256; 1. táblázata 20 °C-ra 72,74 mN/m-t ad.",
+            "why": "Ellenőrzi a víz feszültségét, amelyen az oldal minden száma áll, az ajánlás kézzel számolt egyenletével szemben: τ = 0,546976, 235,8 · 0,546976^1,256 · (1 − 0,625 · 0,546976) = 72,736 mN/m."
+          },
+          "thin_ring": {
+            "title": "Két egyenes perem az NBS gyűrűjén: 8,749 mN",
+            "setting": "Az NBS 1949-es gyűrűje, kerülete 6,014 cm, R/r = 53,5, vízben, 20 °C-on.",
+            "reads": "Wikipédia: az erő F = w + 2π·(r_i + r_a)·γ, ahol r_i és r_a a hártya belső és külső sugara; vékony gyűrűre F = w + 4πRγ. Az NBS gyűrűjének kerülete 6,014 cm volt, R/r aránya 53,5. Dorsey (1926): Timberg a húzóerőt a feszültség és a két kerület szorzatának vette, ami alacsony rendű közelítés.",
+            "why": "Ellenőrzi a vékony gyűrű szabályát, amelyet az oldal pontozva rajzol: 2π · ((R − r) + (R + r)) · 72,736 mN/m, ahol R = 6,014 cm/2π = 9,572 mm: 8,749 mN."
+          },
+          "buoyancy": {
+            "title": "Az elején a víz megemeli a drótot: 0,0592 mN",
+            "setting": "Az NBS gyűrűje vízben, drótja épp a vízszint alatt.",
+            "reads": "Wikipédia: w_ring a gyűrű súlya, csökkentve a felszín alatti részére ható felhajtóerővel. Arkhimédész törvénye: a felhajtóerő egyenlő a test által kiszorított folyadék súlyával. Víz 20 °C-on: 0,9982071 g/cm³.",
+            "why": "Ellenőrzi az oldal húzóerejét az elején, ahol mindkét felszín lapos, és az egész drót alattuk van: a drót 2πR · πr² = 6,047 mm³ vize 0,0592 mN-nal nyomja felfelé."
+          },
+          "zuidema_water": {
+            "title": "A tényező vízben: 0,9432 a képlet 0,9371-ével szemben",
+            "setting": "Az NBS gyűrűje vízben, a legnagyobb húzásnál.",
+            "reads": "Wikipédia: γ = F/(4πR)·f, és Zuidema és Waters korrekciója (f − a)² = (4b/π²)·(1/R²)·(γ_mért/(ρ_alsó − ρ_felső)) + C, ahol C = 0,04534 − 1,679·r/R, a = 0,7250 és b = 0,0009075 s²/cm.",
+            "why": "Ellenőrzi az oldal legnagyobb húzóerejét, a Young–Laplace-felszínekből, Harkins és Jordan mért táblázataihoz illesztett képlettel szemben: az oldal 9,275 mN-ja P = 77,11 dyn/cm-nek olvasható, erre a képlet kézzel f = 0,9371-et ad; az oldal saját f-je 72,736/77,11 = 0,9432. Eltérés 0,66 %, megengedett 1 %: maga a korrekció 6 %, és az oldal eltalálja a nagyságát."
+          },
+          "zuidema_soap": {
+            "title": "A tényező szappanos vízben: 0,8873 a képlet 0,8910-ével szemben",
+            "setting": "Az NBS gyűrűje az NBS egyik pipereszappanának 2,5 %-os oldatában, 30,0 dyn/cm, a legnagyobb húzásnál.",
+            "reads": "Hattiangdi, Walton és Hoffman (1949), 1. táblázat: a T3 pipereszappan 2,5 %-os oldatának felületi feszültsége 30,0 dyn/cm, a fenti du Noüy-gyűrűvel mérve. Zuidema és Waters képlete, mint vízben.",
+            "why": "Ellenőrzi az alacsony feszültséget, amelyre a képletet készítették: az oldal 4,067 mN-ja P = 33,81 dyn/cm-nek olvasható, erre a képlet kézzel f = 0,8910-et ad; az oldalé 0,8873, eltérés 0,41 %. Megengedett 1 %, mint vízben."
+          },
+          "wide_ring": {
+            "title": "Egy széles gyűrű √2·a közelében húz a legerősebben: 3,877 a 3,855 mm-rel szemben",
+            "setting": "Egy 50 mm sugarú gyűrű 0,05 mm-es dróttal, vízben, a legnagyobb húzásnál.",
+            "reads": "Maxwell és Rayleigh (1911): a messze laposra futó felszínre cos θ = állandó − ½gρy²/T köti össze a meredekséget a magassággal, és a megemelt folyadék súlya T·(sin θ₂ − sin θ₁). Wikipédia: a kapilláris hossz √(γ/(Δρ·g)).",
+            "why": "Ellenőrzi az oldal felszíneit ott, ahol majdnem egyenes peremek: a gyűrű középpontja körül 18 kapilláris hossz, drótja ennek 0,018-a. Két egyenes perem θ = 90°-nál húz a legerősebben, z = √2·a = √2 · 2,7259 mm = 3,855 mm; az oldal legnagyobb húzása 3,877 mm-nél van, 0,57 %-kal feljebb. Megengedett 1 %: a gyűrű görbülete és a drótja.",
+            "step": "Egyik forrás sem mondja meg, hol húz a perem a legerősebben. Messze lapos felszínnél az állandó 1: cos θ = 1 − z²/(2a²), a² = T/(gρ). A perem T·sin θ erővel húzza a vonalát, legerősebben θ = 90°-nál, ahol cos θ = 0 és z² = 2a²."
+          }
+        }
+      },
+      "symbols": {
+        "tension_sigma": "a víz felületi feszültsége",
+        "tension_tau": "mennyivel a kritikus hőmérséklet alatt, arányként",
+        "tension_T": "a víz hőmérséklete",
+        "tension_Tc": "a kritikus pont hőmérséklete",
+        "tension_F": "a gyűrűre ható húzóerő",
+        "tension_ria": "a hártya belső és külső sugara",
+        "tension_R": "a gyűrű sugara",
+        "tension_r": "a drót sugara",
+        "tension_gamma": "a folyadék felületi feszültsége",
+        "tension_rho": "a víz sűrűsége",
+        "tension_g": "a normál nehézségi gyorsulás",
+        "tension_f": "a korrekciós tényező",
+        "tension_P": "az F_max/(4πR) leolvasás",
+        "tension_Rr": "a gyűrű és a drót sugara",
+        "tension_D": "a folyadék sűrűsége, a levegőé nélkül",
+        "tension_Fmax": "a hártya legnagyobb húzóereje",
+        "tension_z": "a perem magassága a vízszint fölött",
+        "tension_theta": "a perem meredeksége",
+        "tension_a": "a kapilláris hossz"
+      }
+    }
+  }
+}

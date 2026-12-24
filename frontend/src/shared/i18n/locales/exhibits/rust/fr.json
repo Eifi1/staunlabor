@@ -1,0 +1,197 @@
+{
+  "experiments": {
+    "rust": {
+      "at": {
+        "bucket": "Un seau galvanisé porte une fine rayure jusqu’au fer. Il reste des années sous la pluie, et la rayure rouille à peine. Le zinc n’y couvre plus le fer, et pourtant il le protège.",
+        "tin": "Une boîte de conserve est recouverte d’étain, lui-même à peine attaqué. Rayée à l’extérieur et laissée mouillée, elle rouille dans la rayure plus vite que ne le ferait du fer nu. Deux couches, deux rayures : que fait le zinc de différent ?"
+      },
+      "view_scene": "Une tôle d’acier rayée sous une goutte d’eau, en coupe",
+      "view_chart": "Ce que perdent le fer et le zinc le long de la goutte",
+      "view_trick": "Combien d’électrons donnent le fer et le zinc à chaque potentiel",
+      "coats": {
+        "none": "aucune",
+        "zinc": "zinc",
+        "tin": "étain"
+      },
+      "waters": {
+        "rain": "pluie",
+        "tap": "eau du robinet",
+        "sea": "eau de mer"
+      },
+      "chart": {
+        "axis_loss": "perte (mm par an)",
+        "axis_along": "distance du milieu (mm)",
+        "iron": "fer",
+        "zinc": "zinc",
+        "caption": "Ce que perd le métal sous la goutte tant qu’elle y reste. En tirets : le fer nu. Pour l’étain, aucune perte propre n’est calculée."
+      },
+      "trick": {
+        "axis_potential": "potentiel (V)",
+        "axis_current": "électrons cédés (A/m²)",
+        "oxygen": "ce que prend l’oxygène",
+        "alone": "fer seul",
+        "beside": "le même fer près du zinc",
+        "zinc": "zinc",
+        "caption": "Plus le potentiel est élevé, plus un métal cède d’électrons ; chaque nombre vers la droite signifie cent fois plus. Seul, chaque métal se stabilise là où sa ligne coupe celle en tirets. Reliés, le zinc les maintient tous deux à son bas potentiel, et là le fer ne cède presque plus rien."
+      },
+      "play": {
+        "title": "Rayer la tôle",
+        "hint": "Choisissez la couche et l’eau, et élargissez la rayure. Chaque changement commence avec une tôle neuve. L’horloge avance de huit jours par seconde tant que la goutte reste : jusqu’à ce que quelque chose soit percé, un an au plus.",
+        "coat": "Couche",
+        "water": "Goutte de",
+        "scratch": "Largeur de la rayure",
+        "scratch_hint": "Cette largeur de fer est à nu au milieu de la goutte. La goutte a 20 mm de large et 1 mm de profondeur.",
+        "scratch_none": "Sans couche, le fer est à nu sous toute la goutte.",
+        "sheet": "tôle d’acier",
+        "days": "après {{days}} jours",
+        "caption": "La tôle en coupe, les profondeurs dessinées cinq fois plus grandes que les largeurs : le zinc épais de 0,085 mm, la tôle de 0,5 mm. Dans l’eau : l’oxygène (O₂) qui va vers le métal et les ions du métal qui se dissout (avec l’étain, c’est le fer). Sous la tôle : le chemin des électrons (e⁻) dans le métal. Le nombre et l’allure des points sont dessinés, pas calculés.",
+        "mm_year": "mm par an",
+        "years": "ans",
+        "iron_tile": "Le fer de la rayure perd",
+        "times_tile": "Par rapport au fer nu",
+        "zinc_tile": "Le zinc au bord de la rayure perd",
+        "widest_tile": "Protégée jusqu’à une largeur de",
+        "widest_over_tile": "Encore protégée à une largeur de",
+        "air_tile": "Le zinc à l’air libre dure environ",
+        "middle_tile": "Potentiel au milieu",
+        "status": {
+          "bare": "Dans ce modèle, le fer nu perd {{rate}} mm par an, autant partout sous la goutte et dans chacune des trois eaux.",
+          "protected": "Dans ce modèle, le fer de la rayure ne perd presque rien, bien qu’il soit à nu : le zinc donne les électrons. Au bord de la rayure, cela coûte au zinc {{zinc}} mm par an.",
+          "too_wide": "Dans ce modèle, la rayure est trop large pour cette eau : elle conduit trop mal, et le zinc n’atteint pas le milieu. Là, le fer perd {{share}} % de ce que perdrait du fer nu.",
+          "tin": "Dans ce modèle, à son pire endroit, le fer de la rayure perd {{rate}} mm par an, {{times}} fois autant que du fer nu : l’étain transmet des électrons à l’oxygène, et c’est le fer qui doit les donner.",
+          "zinc_through": "D’après ce calcul, après {{days}} jours sous l’eau stagnante, le zinc du bord a disparu et la rayure s’élargit. En réalité, la rouille et la peau du zinc freinent l’attaque.",
+          "hole": "D’après ce calcul, après {{days}} jours sous l’eau stagnante, la tôle est percée. En réalité, la rouille freine l’attaque."
+        }
+      },
+      "model": {
+        "intro": "Rouiller, c’est un commerce d’électrons. L’oxygène dans l’eau en prend, et un métal doit les donner : ses atomes passent dans l’eau sous forme d’ions, et le métal se dissout. Des ions de fer, de l’eau et de l’oxygène naît ensuite la rouille. Comme la tôle conduit les électrons, le métal qui les donne n’a pas à se trouver là où l’oxygène les prend. Avec deux métaux et un fil entre eux, cela devient une pile :",
+        "reactions": "Le fer et le zinc donnent deux électrons par atome, une molécule d’oxygène en prend quatre. Le compte doit y être : les métaux doivent donner autant d’électrons que l’oxygène en prend.",
+        "limit_intro": "Ici, c’est l’oxygène qui fixe l’allure. Il doit venir de l’air jusqu’au métal à travers l’eau immobile.",
+        "limit": "Plus la goutte est profonde, plus le chemin est long et moins il arrive d’oxygène. Il n’est pas pris plus d’électrons qu’il ne peut en recevoir.",
+        "faraday": "À chaque atome dissous correspondent deux électrons. Le courant par surface devient ainsi une profondeur que le métal perd avec le temps (loi de Faraday).",
+        "limit_numbers": "À travers une goutte profonde de 1 mm arrive, à 25 °C, de l’oxygène pour 0,20 A/m². Le fer nu y perdrait 0,23 mm par an si la goutte restait toujours là. La profondeur de la goutte est choisie : moitié moins profonde, ce serait deux fois plus vite.",
+        "tafel_intro": "C’est le potentiel qui décide quel métal donne les électrons : la tension de la tôle par rapport à l’eau. Le zinc et le fer sont reliés par le métal ; tout près l’un de l’autre, ils ont donc presque le même.",
+        "tafel": "Un petit pas en potentiel multiplie ce qu’un métal cède (équation de Tafel). Chaque métal a son propre E₀, où il se stabilise, seul, dans l’eau de mer.",
+        "tafel_numbers": "Dans l’eau de mer, le zinc se trouve à −1,00 V et le fer à −0,65 V, mesurés par rapport à une électrode de référence. Pour l’étain, la page prend −0,32 V ; sa source ne nomme pas l’électrode, cette valeur est donc moins sûre. Avec les valeurs qu’un sidérurgiste a établies dans une eau salée à cinq pour cent, le fer, au potentiel du zinc, cède quelque 37 000 fois moins que seul. La page prend ces valeurs aussi pour la pluie et l’eau du robinet : c’est une hypothèse.",
+        "water_intro": "Le courant revient par l’eau, porté par des ions. L’eau conduit bien moins que le métal. Plus on s’éloigne du zinc, plus le potentiel monte donc, et plus le fer lui-même doit donner.",
+        "water": "Le long de la goutte, le potentiel se courbe là où le métal donne plus ou moins d’électrons que l’oxygène n’en prend à cet endroit.",
+        "reach": "À cette distance du zinc, le potentiel monte jusqu’à la valeur où le fer seul se stabilise : la portée de la protection depuis un bord. Une eau plus conductrice ou plus profonde la porte plus loin.",
+        "reach_numbers": "Sous 1 mm de pluie, cela fait 1,7 mm, sous l’eau du robinet 13 mm, sous l’eau de mer 132 mm. Bien protégée, avec moins d’un centième de la perte, est sous la pluie une rayure jusqu’à 2,4 mm. Des essais ont trouvé une protection complète jusqu’à 2 mm dans l’air des villes et jusqu’à 5 mm dans l’air industriel en bord de mer. Que la page tombe si près tient à la profondeur choisie : des couches d’eau plus minces protègent moins loin.",
+        "areas": "Avec l’étain, c’est l’inverse. Sur l’étain aussi, l’oxygène prend des électrons, mais l’étain ne se dissout guère. Tous doivent venir de l’étroite rayure, tant que l’eau conduit assez bien.",
+        "areas_numbers": "Une rayure de 2 mm sous une goutte de 20 mm rouille donc, dans l’eau de mer, dix fois plus vite que du fer nu, et sous la pluie, au bord, 2,3 fois plus vite : là, la rayure n’atteint que l’étain le plus proche. Dans ce modèle, le sel n’accélère que de cette façon. En réalité, il attaque aussi les couches protectrices.",
+        "air": "À l’air libre, tout va bien plus lentement, car le métal n’y est mouillé que par moments, et une peau protectrice de carbonate de zinc pousse sur le zinc. D’après les données de l’Empa, le zinc perd aujourd’hui environ 7 g par mètre carré et par an sur les sites d’un réseau international, mesurés sur des échantillons normalisés, par exemple en zinc-titane, et non sur de l’acier galvanisé. Une couche de 85 µm, usuelle sur l’acier épais, durerait ainsi 87 ans. Dans l’air pur du Chaumont, près de Neuchâtel, l’acier perd 30 g par mètre carré, soit 4 µm par an ; dans les zones industrielles, 100 à 150 g."
+      },
+      "computed": {
+        "system": "On cherche un potentiel pour chaque endroit de la goutte. La page la partage en 200 bandes, du milieu de la rayure jusqu’au bord, et exige le même bilan dans chacune.",
+        "cells": "Ce qui arrive par l’eau des deux bandes voisines compense la différence entre ce que donne le métal et ce que prend l’oxygène. Au milieu et au bord, il manque une voisine : rien n’y passe.",
+        "solved": "Comme le courant croît très vite avec le potentiel, la page s’approche de la solution par les pas de Newton jusqu’à ce que plus rien ne change. Le courant reste le même au fil du temps ; la profondeur croît simplement avec les jours. Ce que le graphique et les chiffres montrent comme perte est une moyenne sur 1 mm de chaque côté, car le modèle ne vaut pas à une échelle plus fine que la profondeur de la goutte.",
+        "left_out": "Certaines choses sont laissées de côté : la rouille et la peau du zinc, qui freinent l’un et l’autre ; les ions dissous, qui rendent la pluie et l’eau du robinet plus conductrices avec le temps, si bien que la protection devrait y porter plus loin que calculé ; le fait que le bord d’une goutte reçoit plus d’oxygène que son milieu ; et la forme que l’attaque donne à la tôle. L’étain est supposé ne pas se dissoudre du tout. À l’intérieur d’une boîte, avec des aliments acides et sans air, le modèle ne vaut pas."
+      },
+      "sweet": {
+        "trick": "Le zinc ne protège pas seulement comme couvercle, mais comme donneur. Il cède ses électrons plus facilement que le fer, et par le métal ils parviennent jusque dans la rayure. Là, l’oxygène prend désormais les électrons du zinc, et le fer garde les siens. En échange, le zinc se dissout, surtout au bord. Tant qu’il en reste à portée, le fer est épargné. Les blocs de zinc sur la coque d’un navire travaillent de même.",
+        "tin": "L’étain se trouve de l’autre côté du fer : il cède ses électrons plus difficilement. Intact, c’est un bon couvercle. Rayé, il devient une surface collectrice où bien plus d’oxygène vient prendre des électrons, et c’est le peu de fer à nu qui doit les payer."
+      },
+      "symbols": {
+        "Fe": "atome de fer dans la tôle, ion de fer dans l’eau",
+        "Zn": "atome de zinc dans la couche, ion de zinc dans l’eau",
+        "e": "électron",
+        "O2": "oxygène dissous dans l’eau",
+        "OH": "ion hydroxyde",
+        "iO": "courant par surface que l’oxygène peut prendre",
+        "F": "constante de Faraday, 96 485",
+        "D": "vitesse à laquelle l’oxygène diffuse dans l’eau, 1,9·10⁻⁹",
+        "c": "oxygène dissous à la surface, 0,267",
+        "d": "profondeur de la goutte, 0,001",
+        "s": "profondeur perdue par le métal",
+        "i": "courant par surface que donne le métal",
+        "t": "temps",
+        "M": "masse molaire : 0,0558 pour le fer, 0,0654 pour le zinc",
+        "rho": "masse volumique : 7874 pour le fer, 7140 pour le zinc",
+        "iE": "courant par surface que donne le métal au potentiel E",
+        "i0": "courant par surface à E₀ : 0,18 pour le fer, 0,25 pour le zinc",
+        "alpha": "raideur mesurée : 0,38 pour le fer, 1,2 pour le zinc",
+        "E": "potentiel du métal par rapport à l’eau",
+        "E0": "potentiel du métal seul dans l’eau de mer",
+        "Rg": "constante des gaz, 8,314",
+        "T": "température, 298",
+        "kappa": "conductivité : 0,0008 pour la pluie, 0,05 pour l’eau du robinet, 4,8 pour l’eau de mer",
+        "x": "position le long de la goutte",
+        "L": "portée de la protection depuis le bord du zinc",
+        "dE": "écart entre les potentiels où le fer et le zinc se stabilisent seuls, 0,36",
+        "iFe": "courant par surface que donne le fer de la rayure",
+        "B": "largeur de la goutte, 0,020",
+        "b": "largeur de la rayure",
+        "a": "largeur d’une bande, 0,00005",
+        "Ek": "potentiel dans la bande numéro k"
+      }
+    },
+    "checks": {
+      "cases": {
+        "rust": {
+          "faraday": {
+            "title": "1 µA/cm² ronge 11,6 µm de fer par an",
+            "setting": "Une tôle sans couche.",
+            "reads": "King Fahd University of Petroleum & Minerals : pour le fer, 1 µA/cm² équivaut à 0,457 millième de pouce par an. Un millième de pouce fait 25,4 µm.",
+            "why": "Vérifie comment la page tire une profondeur d’un courant. La source prend une masse volumique de 7,86 g/cm³, la page 7,874. Écart admis : 0,3 %."
+          },
+          "bare": {
+            "title": "Fer nu sous la goutte : 0,23 mm par an",
+            "setting": "Une tôle sans couche sous l’eau de mer.",
+            "reads": "Okada, Nishihara et Matsumoto (Nippon Steel) : le courant à la cathode est fixé par l’oxygène qui arrive, quatre électrons par molécule ; avec leur formule pour l’oxygène dissous et leur valeur de diffusion. DoITPoMS, Cambridge : le métal ne peut pas perdre davantage.",
+            "why": "Vérifie la perte à laquelle la page compare tout le reste.",
+            "step": "Aucune source ne le calcule pour 1 mm d’eau. Le chemin de l’oxygène est ici la profondeur choisie de la goutte, le reste est la loi de Faraday."
+          },
+          "beside_zinc": {
+            "title": "Près du zinc, il reste 28 millionièmes de la perte",
+            "setting": "Du zinc avec une rayure de 2 mm sous l’eau de mer.",
+            "reads": "Okada, Nishihara et Matsumoto : α = 1,2 et 0,25 A/m² pour le zinc, α = 0,38 et 0,18 A/m² pour l’acier, établis dans une eau salée à cinq pour cent. Notice sur asti.com.au : dans l’eau de mer, le zinc est à −1,0 V, l’acier doux à −0,65 V.",
+            "why": "Vérifie la solution le long de la goutte sur un cas calculable à la main. Écart admis : 3 %, car l’eau de mer aussi a une résistance.",
+            "step": "Si l’eau conduit très bien, toute la goutte a un seul potentiel. Alors 18 mm de zinc donnent les électrons pour 20 mm de goutte ; il en découle le potentiel, puis le courant du fer."
+          },
+          "tin": {
+            "title": "Avec l’étain, la rayure rouille dix fois plus vite",
+            "setting": "De l’étain avec une rayure de 2 mm sous l’eau de mer.",
+            "reads": "DoITPoMS, Cambridge : l’étain ne réagit pas dans la plupart des solutions aqueuses ; si la barrière cède, l’acier de la boîte se corrode. Notice sur asti.com.au : plus la surface de la cathode est grande par rapport à celle de l’anode, plus la corrosion est rapide.",
+            "why": "Vérifie que, dans une eau bien conductrice, seules les surfaces comptent. Écart admis : 0,5 %.",
+            "step": "Aucune source ne donne le facteur. L’oxygène prend autant d’électrons partout sur 20 mm, et 2 mm seulement sont du fer qui peut les donner."
+          },
+          "width": {
+            "title": "Pluie : le zinc protège des rayures d’environ 2 mm",
+            "setting": "Du zinc avec une rayure de 2 mm sous la pluie.",
+            "reads": "American Galvanizers Association : dans l’air des villes, des zones nues jusqu’à 2 mm de large sont entièrement protégées, dans une autre étude jusqu’à 5 mm dans l’air industriel en bord de mer. Canton du Tessin : la pluie a en moyenne annuelle une conductivité de 5 à 12 µS/cm ; la page prend 8.",
+            "why": "Compare la portée de la page, 2,4 mm, avec des essais à l’air libre. Elle tient à la profondeur choisie de la goutte ; l’accord ne montre que l’ordre de grandeur. Écart admis : 25 %."
+          },
+          "air": {
+            "title": "85 µm de zinc à l’air libre : 87 ans",
+            "setting": "Une tôle galvanisée.",
+            "reads": "Empa, sur le site de la Confédération : le zinc ne perd plus aujourd’hui qu’environ 7 g par mètre carré sur tous les sites. Galvanizers Association : 85 µm sont exigés pour l’acier de 7 mm et protègent souvent 60 à 100 ans au Royaume-Uni et en Irlande. Wikipédia : masse volumique 7,14 g/cm³.",
+            "why": "Vérifie combien de temps dure la couche à perte constante. La mesure vaut pour un an ; dans les lieux humides ou salés, cela va plus vite."
+          }
+        }
+      },
+      "symbols": {
+        "rust_s": "profondeur perdue par le métal",
+        "rust_i": "courant par surface que donne le métal",
+        "rust_t": "temps",
+        "rust_M": "masse molaire : 0,0558 pour le fer, 0,0654 pour le zinc",
+        "rust_F": "constante de Faraday, 96 485",
+        "rust_rho": "masse volumique : 7874 pour le fer, 7140 pour le zinc",
+        "rust_iO": "courant par surface que l’oxygène peut prendre",
+        "rust_D": "vitesse à laquelle l’oxygène diffuse dans l’eau, 1,9·10⁻⁹",
+        "rust_c": "oxygène dissous à la surface, 0,267",
+        "rust_d": "profondeur de la goutte, 0,001",
+        "rust_E": "potentiel du métal par rapport à l’eau",
+        "rust_iFe": "courant par surface que donne le fer de la rayure",
+        "rust_iM": "courant par surface que donnent le zinc et le fer au potentiel E",
+        "rust_q": "perte du fer par rapport à du fer nu",
+        "rust_B": "largeur de la goutte",
+        "rust_b": "largeur de la rayure",
+        "rust_iMid": "courant par surface du fer au milieu de la rayure",
+        "rust_ta": "années jusqu’à l’épuisement de la couche",
+        "rust_sZn": "épaisseur du zinc",
+        "rust_rhoZn": "masse volumique du zinc",
+        "rust_v": "zinc perdu par an à l’air libre"
+      }
+    }
+  }
+}

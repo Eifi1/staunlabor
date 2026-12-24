@@ -11,6 +11,7 @@ import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
 import { ChromatographyComputed, ChromatographyModel, ChromatographyTrick } from "./chromatography-sections";
 import { StripView } from "./chromatography-views";
+import { CHECKS } from "./checks/chromatography";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { IconAction, RestartButton, RunPauseButton } from "./play-controls";
@@ -71,6 +72,7 @@ export function ChromatographyPage() {
   return (
     <ExhibitFrame
       exhibit="chromatography"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.chromatography.at.stroke")}</p>

@@ -1,0 +1,184 @@
+{
+  "experiments": {
+    "mains": {
+      "at": {
+        "wheels": "Nelle centrali girano generatori pesanti. Sulla stessa rete girano tutti a tempo: la corrente va avanti e indietro 50 volte al secondo, insieme in più di venti Paesi dell’Europa continentale.",
+        "balance": "Una rete non immagazzina quasi elettricità. Ciò che si consuma va prodotto nello stesso istante. Se ne manca, nel primo momento la danno le masse rotanti, e così rallentano.",
+        "you": "Qui Lei spegne delle centrali e guarda chi interviene, uno dopo l’altro."
+      },
+      "view_scene": "A sinistra una ruota a raggi che sta per tutti i generatori, con frequenza e giri; a destra quattro barre: chi dà ora la potenza mancante",
+      "view_frequency": "La frequenza dopo la perdita",
+      "view_shares": "Chi dà la potenza mancante nel corso del tempo",
+      "view_masses": "La stessa perdita con tutta la massa rotante e con metà: con metà la frequenza cala più ripida e più in basso",
+      "helpers": {
+        "wheels": "Masse rotanti",
+        "loads": "Utenze",
+        "primary": "Riserva (secondi)",
+        "secondary": "2ª riserva (minuti)"
+      },
+      "scene": {
+        "missing": "Mancano {{n}} GW. Chi li dà?",
+        "nothing": "Non manca nulla.",
+        "turns": "{{n}} giri/min",
+        "after": "dopo {{s}} s"
+      },
+      "chart": {
+        "axis_seconds": "Secondi dopo la perdita",
+        "axis_minutes": "Minuti dopo la perdita",
+        "cut_off": "linea spessa: 49 Hz, distacco",
+        "steady": "tratteggio: senza 2ª riserva",
+        "frequency_caption": "La frequenza di rete. Tratteggiata: dove resterebbe senza la seconda riserva. Se scende a 49 Hz, le utenze vengono staccate automaticamente, a gradini.",
+        "shares_caption": "Gli stessi quattro di sopra, nel corso del tempo. Insieme danno sempre la potenza mancante. Sotto lo zero le masse assorbono potenza: tornano ad accelerare.",
+        "mass": "Avvio {{s}} s",
+        "masses_caption": "La stessa perdita di 3 GW, con la massa rotante iniziale e con la metà (tratteggiata)."
+      },
+      "play": {
+        "title": "Una centrale si ferma",
+        "hint": "Guardi prima le quattro barre: chi fornisce subito e chi più tardi? Poi spenga di più, o accorci il tempo di avvio.",
+        "more": "1 GW in meno",
+        "window": "Tempo dopo la perdita",
+        "window_minute": "1 minuto",
+        "window_quarter": "15 minuti",
+        "second": "Seconda riserva",
+        "second_on": "Sì",
+        "second_off": "No",
+        "caption": "Tutti i generatori come un’unica ruota, quattro volte più veloce che nella realtà. Una lampada la illumina esattamente 50 volte al secondo: a 50 Hz sembra ferma, al di sotto il raggio colorato resta indietro.",
+        "caption_quarter": "Tutti i generatori come un’unica ruota, sessanta volte più veloce che nella realtà. Così in fretta i raggi non si vedono più.",
+        "missing": "Potenza mancante",
+        "missing_hint": "Il segno, 3 GW, è la perdita più grande per cui la rete europea è progettata. Se invece 1,5 milioni di persone accendono ognuna un bollitore da 2 kW, manca altrettanto.",
+        "start": "Massa rotante: tempo di avvio",
+        "start_hint": "È il tempo che la potenza dell’intera rete impiegherebbe a portare tutti i generatori da fermi alla loro velocità. Più massa, più tempo. Per la rete europea si contavano da 10 a 12 s.",
+        "reserve": "Riserva",
+        "reserve_hint": "Centrali che non vanno al massimo e danno da sole di più quando la frequenza scende; tutto quando mancano 0,2 Hz. In Europa sono pronti 3 GW.",
+        "ramp": "Riserva completa dopo",
+        "ramp_hint": "Tutto deve esserci al più tardi dopo 30 s. Impianti più rapidi, come le batterie, ci riescono prima.",
+        "load": "Consumo dell’intera rete",
+        "load_hint": "I segni sono le ipotesi del vecchio manuale per l’Europa: circa 150 GW nelle ore deboli e 300 GW in quelle di punta.",
+        "rate": "All’inizio cala di",
+        "lowest": "Valore più basso",
+        "lowest_note": "dopo {{s}} s",
+        "steady": "Senza 2ª riserva resta a",
+        "steady_none": "scenderebbe a 49 Hz",
+        "clock": "Orologio di rete indietro di",
+        "clock_note": "dopo 15 minuti",
+        "clock_shed": "fino al distacco",
+        "store": "Scorta nelle masse",
+        "store_note": "dell’intero consumo",
+        "lamp": "Una lampada in più",
+        "lamp_note": "10 W; miliardesimi di hertz",
+        "status": {
+          "none": "Produzione e consumo sono uguali: la rete resta a 50 Hz.",
+          "back": "La frequenza scende a {{low}} Hz. Riserva e utenze da sole la terrebbero a {{steady}} Hz; la seconda la riporta a 50 Hz.",
+          "stays": "La frequenza scende a {{low}} Hz. Poi riserva e utenze la tengono a {{steady}} Hz; così non torna a 50 Hz.",
+          "loads": "Senza riserva la frequenza scende a {{low}} Hz e resta a {{steady}} Hz: i motori più lenti consumano meno, e solo questo la ferma.",
+          "late": "La frequenza scende a {{low}} Hz. Solo con la seconda riserva risale e torna a 50 Hz.",
+          "shed": "Dopo {{s}} s si arriva a 49 Hz. Ora le utenze vengono staccate automaticamente, a gradini e il calcolo di questa pagina finisce."
+        }
+      },
+      "model": {
+        "intro": "Si calcola con un’unica ruota per tutti i generatori. Se la rete riceve meno potenza di quanta ne dà, prende il resto dallo slancio di questa ruota, e la ruota rallenta. La frequenza è la sua velocità.",
+        "balance": "L’equazione di oscillazione di un generatore, qui per tutti insieme: ciò che danno le riserve e ciò che le utenze rallentate prendono in meno, meno ciò che manca, cambia la frequenza. Più massa rotante, più lentamente.",
+        "balance_numbers": "Se mancano 3 GW su 300 e il tempo di avvio è di 10 s, la frequenza cala all’inizio di 0,05 Hz al secondo. Nelle masse c’è l’energia che l’intera rete consuma in 5 s. Per una perdita duratura non basta, ma fa guadagnare tempo.",
+        "reserve_intro": "La prima riserva misura solo la frequenza sul posto e dà in proporzione allo scarto: tutto a 0,2 Hz. Anche le utenze aiutano, perché i motori più lenti consumano meno: si conta l’1 % per hertz.",
+        "stays": "Lo scarto con cui riserva e utenze coprono esattamente ciò che manca. Resta, perché senza scarto questa riserva non darebbe nulla. La formula vale finché la riserva non è esaurita.",
+        "stays_numbers": "All’inizio sono 18 GW per hertz, quindi restano 0,167 Hz: la rete sta a 49,83 Hz. Prima scende fino a 49,61 Hz, perché la riserva impiega fino a 30 s. Solo la seconda riserva la riporta a 50 Hz: aumenta la sua potenza finché manca qualcosa.",
+        "second": "La seconda riserva somma lo scarto nel tempo. Comincia dopo 30 s e smette di cambiare solo quando si torna a 50 Hz.",
+        "clock_intro": "Certi orologi, per esempio su forni e radiosveglie, contano le oscillazioni della corrente. Se la rete va piano, restano indietro.",
+        "clock": "Di tanto resta indietro un orologio simile se nel tempo t la frequenza è in media sotto i 50 Hz.",
+        "clock_numbers": "All’inizio del 2018 in Europa per settimane si è immesso un po’ troppo poco. Da metà gennaio al 6 marzo la media è stata di 49,996 Hz. In circa 50 giorni fa 5,8 minuti; l’associazione dei gestori di rete ne segnalò quasi sei. A 50,01 Hz un orologio recupera 17 s al giorno: per sei minuti ci vogliono tre settimane.",
+        "real": "I dati per l’Europa vengono dal manuale dei gestori di rete del 2004 e del 2009. Oggi valgono regole più recenti; i 3 GW di riserva sono rimasti. Un calcolo più dettagliato dell’associazione, del 2020, dà un risultato più mite dopo una perdita di 3 GW: con consumi alti 49,92 invece di 49,83 Hz. Con consumi bassi, a 49,82 Hz vi vengono staccate utenze previste a questo scopo, per 1,5 GW.",
+        "governor": "Uno scarto permanente così lo aveva già il regolatore della macchina a vapore:"
+      },
+      "computed": {
+        "steps": "Le equazioni vengono calcolate in avanti a passi di 0,05 s, per un quarto d’ora. Se sposta un cursore, comincia una nuova perdita.",
+        "first": "La prima riserva segue ciò che chiede lo scarto con un secondo di ritardo, ma mai più in fretta che per essere completa nel tempo T_R, e mai con più di R.",
+        "chosen": "Sono scelte nostre questo secondo e i 100 s con cui la seconda riserva somma; di solito erano da 50 a 200 s. Qui la seconda riserva non ha un limite massimo.",
+        "left_out": "Tralasciato: che nei primi secondi la frequenza è un po’ diversa da un luogo all’altro e intere regioni oscillano l’una contro l’altra; che i regolatori possono ignorare scarti fino a 0,01 Hz; come rispondono in dettaglio turbine, caldaie e condotte; che utenze previste a questo scopo possono essere staccate già da 49,82 Hz; gli impianti che si staccano a loro volta; e tutto ciò che sta sotto i 49 Hz."
+      },
+      "sweet": {
+        "trick": "Nel primo momento la centrale non deve sapere nulla. Appena Lei accende, l’elettricità viene dallo slancio di tutti i generatori in rotazione. Nel darla rallentano un poco, ed è questo il messaggio: ogni centrale della riserva misura la frequenza e dà di più quando scende.",
+        "lamp": "La Sua sola lampada da 10 W vi si perde: in questo calcolo cambia la frequenza di poco più di mezzo miliardesimo di hertz. Servono 18 milioni di queste lampade insieme, 180 MW, per un centesimo di hertz.",
+        "masses": "Quanto tempo ha la riserva dipende dalla massa rotante. Con la metà la frequenza cala due volte più in fretta e più in basso, a 49,46 invece di 49,61 Hz. Gli impianti solari e molte turbine eoliche immettono tramite elettronica e di per sé non portano questa massa; la loro elettronica si può però regolare perché risponda alla frequenza."
+      },
+      "symbols": {
+        "x": "scarto della frequenza da 50 Hz, negativo verso il basso",
+        "t": "tempo",
+        "Ta": "tempo di avvio delle masse rotanti",
+        "P": "consumo dell’intera rete",
+        "f0": "frequenza nominale, 50 Hz",
+        "dP": "potenza mancante",
+        "k": "quota di cui cala il consumo per hertz, 0,01",
+        "R1": "potenza della prima riserva",
+        "R2": "potenza della seconda riserva",
+        "lambda": "potenza che uno scarto permanente di un hertz richiamerebbe",
+        "R": "intera prima riserva",
+        "TN": "tempo con cui la seconda riserva somma, 100 s",
+        "TR": "tempo finché c’è tutta la riserva",
+        "tau": "ritardo dell’orologio",
+        "fbar": "frequenza media"
+      }
+    },
+    "checks": {
+      "cases": {
+        "mains": {
+          "falls": {
+            "title": "Il primo istante: 0,1 Hz al secondo",
+            "setting": "Ora debole: mancano 3 GW con 150 GW, 10 s di avvio, 3 GW di riserva in 30 s, nessuna seconda riserva.",
+            "reads": "La potenza mancante divisa per quella della rete è il tempo di avvio per la variazione della frequenza, presa come quota di 50 Hz.",
+            "why": "Verifica quanto slancio c’è nella ruota. A mano: 50 · 3/(10 · 150) = 0,1. Si confronta la casella «All’inizio cala di», senza segno e in hertz."
+          },
+          "table": {
+            "title": "La tabella del manuale: 16,5 GW per hertz",
+            "setting": "Ora debole: mancano 3 GW con 150 GW, 10 s di avvio, 3 GW di riserva in 30 s, nessuna seconda riserva.",
+            "reads": "Per una rete di 150 GW il cui consumo cala dell’1 % per hertz, il manuale dà 16 500 MW per hertz.",
+            "why": "Verifica come rispondono insieme riserva e utenze. A mano: 3/0,2 + 0,01 · 150 = 16,5."
+          },
+          "stays": {
+            "title": "Ciò che resta: 0,18 Hz",
+            "setting": "Ora debole: mancano 3 GW con 150 GW, 10 s di avvio, 3 GW di riserva in 30 s, nessuna seconda riserva.",
+            "reads": "Dopo la perdita più grande prevista la frequenza può scostarsi al massimo di 180 millesimi di hertz se le utenze aiutano.",
+            "why": "Verifica dove si trova il calcolo dopo un quarto d’ora: 0,1818 Hz sotto 50. Il manuale arrotonda."
+          },
+          "lowest": {
+            "title": "Il punto più basso: 0,78 Hz sotto 50",
+            "setting": "Ora debole: mancano 3 GW con 150 GW, 10 s di avvio, 3 GW di riserva in 30 s, nessuna seconda riserva.",
+            "reads": "Il manuale lascia alla riserva al massimo 30 s per essere completa. Per breve tempo ammette 0,8 Hz in meno.",
+            "why": "Verifica il calcolo nel suo punto più difficile. A mano 0,778 Hz; qui 0,780, perché la riserva è in ritardo di un secondo.",
+            "step": "Se la riserva cresce in modo uniforme, l’equazione della ruota si risolve a mano. Nel punto più basso la frequenza per un istante non cambia: lì e^(−a·t) = b/(a·c), dopo 18,3 s."
+          },
+          "used_up": {
+            "title": "La riserva è esaurita: 0,33 Hz",
+            "setting": "Mancano 4 GW con 300 GW, 10 s di avvio, 3 GW di riserva in 30 s, nessuna seconda riserva.",
+            "reads": "Con uno scarto di 0,2 Hz è richiamata tutta la riserva. Di più non ha.",
+            "why": "Verifica che la riserva non dia più di quanto ha. A mano: (4 − 3)/(0,01 · 300) = 0,333.",
+            "step": "Dei 4 GW la riserva ne dà 3. Il quarto devono risparmiarlo le utenze, e per questo la frequenza deve scendere finché l’1 % di 300 GW per hertz fa un gigawatt."
+          },
+          "clocks": {
+            "title": "Gli orologi del 2018: quasi sei minuti",
+            "setting": "Calcolato con la media comunicata di 49,996 Hz e 50 giorni, dal 15 gennaio al 6 marzo. Il pulsante mostra inoltre un orologio che resta indietro durante una perdita.",
+            "reads": "Il 6 marzo 2018 l’associazione dei gestori di rete europei comunicò la media da metà gennaio e orologi indietro di circa sei minuti.",
+            "why": "Verifica come le oscillazioni mancanti diventano tempo perso. A mano 346 s, il 4 % meno di sei minuti. La media è arrotondata al millesimo di hertz: già questo lascia un ottavo di margine."
+          }
+        }
+      },
+      "symbols": {
+        "mains_t": "tempo",
+        "mains_Ta": "tempo di avvio delle masse rotanti",
+        "mains_P": "consumo dell’intera rete",
+        "mains_f0": "frequenza nominale, 50 Hz",
+        "mains_dP": "potenza mancante",
+        "mains_k": "quota di cui cala il consumo per hertz, 0,01",
+        "mains_lambda": "potenza che uno scarto permanente di un hertz richiamerebbe",
+        "mains_R": "intera prima riserva",
+        "mains_TR": "tempo finché c’è tutta la riserva",
+        "mains_tau": "ritardo dell’orologio",
+        "mains_fbar": "frequenza media",
+        "mains_f": "frequenza di rete",
+        "mains_df": "di quanto la frequenza è sotto i 50 Hz",
+        "mains_a": "quanto in fretta le sole utenze frenano la caduta",
+        "mains_b": "quanto in fretta la riserva crescente alza la frequenza",
+        "mains_c": "valore ausiliario da perdita e riserva"
+      }
+    }
+  }
+}

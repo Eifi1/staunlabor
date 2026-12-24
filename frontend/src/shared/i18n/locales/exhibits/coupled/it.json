@@ -1,0 +1,118 @@
+{
+  "experiments": {
+    "coupled": {
+      "at": {
+        "pair": "Due pendoli uguali pendono uno accanto all'altro, uniti sotto la sospensione da una molla morbida. Se ne scosta uno e lo si lascia andare; l'altro pende fermo.",
+        "wanders": "Presto il secondo comincia a oscillare mentre il primo si ferma – poi al contrario, ancora e ancora. Per la coppia standard l'oscillazione va e torna una volta in 23 s."
+      },
+      "refused": "La molla deve stare, su entrambi i pendoli, tra la sospensione e la sfera: quello destro è troppo corto per una molla così bassa.",
+      "view": "I due pendoli di fronte, con la molla tra di loro",
+      "play": {
+        "title": "Spingere i pendoli",
+        "hint": "Scelga come vengono lasciati andare i pendoli. Le barre mostrano quanta energia c'è in ciascuno in questo momento.",
+        "let_go": "Lasciare:",
+        "starts": {
+          "one": "Solo il sinistro",
+          "together": "Entrambi uguali",
+          "against": "Uno contro l'altro"
+        },
+        "energy": "Energia dei due pendoli",
+        "left": "Pendolo sinistro",
+        "right": "Pendolo destro"
+      },
+      "figures": {
+        "together": "Periodo all'unisono",
+        "against": "Periodo in opposizione",
+        "beat": "Andata e ritorno",
+        "share": "Quota che arriva all'altro"
+      },
+      "change": {
+        "title": "Modificare l'oggetto esposto",
+        "hint": "Una molla più rigida, o fissata più in basso, accoppia di più: l'oscillazione passa più in fretta. Lunghezze diverse ne lasciano passare solo una parte.",
+        "spring": "Costante della molla",
+        "spring_hint": "Con quanta forza tira la molla quando la si allunga di un metro.",
+        "spring_at": "Altezza della molla",
+        "spring_at_hint": "A quale distanza sotto la sospensione è fissata la molla.",
+        "right_length": "Lunghezza del pendolo destro",
+        "right_length_hint": "Quello sinistro è lungo 50 cm.",
+        "mass": "Massa di ogni sfera",
+        "damping": "Smorzamento"
+      },
+      "model": {
+        "intro": "Ogni pendolo oscilla sotto la gravità, e la molla lo tira verso l'altro, tanto quanto i due si sono spostati l'uno rispetto all'altro alla sua altezza.",
+        "equation": "L'equazione del pendolo sinistro; quella del destro è costruita allo stesso modo, con la molla che tira nell'altro senso.",
+        "modes": "Due moti in cui entrambi oscillano con lo stesso ritmo: all'unisono, la molla a riposo, veloce come un pendolo da solo; e uno contro l'altro, la molla che lavora, più veloce. Ogni altro moto è una somma di questi due.",
+        "beat": "Spingere un solo pendolo è metà dell'uno e metà dell'altro. I due si sfasano lentamente e tornano a coincidere: l'oscillazione va e torna una volta in questo tempo."
+      },
+      "symbols": {
+        "theta": "le oscillazioni dei due pendoli",
+        "length": "la lunghezza di un pendolo",
+        "g": "accelerazione di gravità, 9,81 m/s²",
+        "kappa": "l'intensità dell'accoppiamento",
+        "k": "la costante della molla",
+        "a": "a quale distanza sotto la sospensione è fissata la molla",
+        "m": "la massa di una sfera",
+        "omega": "le pulsazioni all'unisono e in opposizione",
+        "beat": "il tempo in cui l'oscillazione va e torna",
+        "kappa_i": "l'accoppiamento come lo sente ciascuno dei due pendoli"
+      },
+      "sweet": {
+        "modes": "Ciò che la natura fa oscillare qui non è un pendolo e poi l'altro, ma i due ritmi comuni. L'oscillazione che passa dall'uno all'altro è la loro somma – per questo non passa con «Entrambi uguali» né con «Uno contro l'altro».",
+        "beat": "Qui l'oscillazione va e torna una volta in {{beat}} s, e circa il {{share}} % arriva all'altro pendolo.",
+        "unequal": "Pendoli diversi non passano mai tutto: solo questa quota, tanto più grande quanto più i pendoli si somigliano e quanto più forte è la molla."
+      },
+      "chart": {
+        "energy": "Quota dell'energia",
+        "time": "Tempo"
+      },
+      "computed": {
+        "system": "Quattro equazioni del primo ordine, le oscillazioni e le loro velocità, con il seno completo e la molla in mezzo. Il motore le risolve insieme con il metodo di Runge-Kutta un millisecondo alla volta; la pagina fa lo stesso con gli stessi passi, qualche decina per immagine."
+      }
+    },
+    "checks": {
+      "cases": {
+        "coupled": {
+          "together": {
+            "title": "All'unisono la molla riposa",
+            "setting": "I pendoli della pagina, ciascuno di 50 cm e 200 g, una molla da 1 N/m 25 cm sotto la sospensione, senza smorzamento; «Entrambi uguali», scostati di 10°.",
+            "reads": "Se entrambi oscillano uguali, la molla resta lunga com'è: ogni pendolo oscilla come se fosse da solo, con il periodo esatto 4K(sin(θ₀/2))·√(L/g).",
+            "why": "Verifica il ciclo dei passi temporali della pagina e che all'unisono la molla non fa nulla: 1,421451 s a 10°. Il riquadro «Periodo all'unisono» indica il periodo delle piccole oscillazioni; a 10° si oscilla un po' più lentamente.",
+            "step": "La prima fonte dà ω = √(g/L), la seconda l'equazione del pendolo nel tempo ω·t e il suo periodo 4K, la terza K."
+          },
+          "against": {
+            "title": "In opposizione la molla lavora",
+            "setting": "Gli stessi pendoli, «Uno contro l'altro»: entrambi scostati di 10°, da parti opposte.",
+            "reads": "In opposizione il centro della molla resta fermo, e ogni pendolo oscilla in V(θ) = −(g/L)·cos θ + κ·sin²θ, con κ = k·a²/(m·L²). Il periodo segue dall'energia; per piccole oscillazioni è la pulsazione √(g/L + 2κ) della fonte.",
+            "why": "Verifica la forza della molla, il suo braccio a·cos θ e che agisca su entrambi i pendoli: 1,339555 s a 10°, sommato a partire dall'energia. Lo scarto di 2 · 10⁻¹⁰ è quello del ciclo dei passi temporali.",
+            "step": "La prima fonte dà l'energia potenziale della sfera e della molla. La molla è allungata di a·(sin θ₂ − sin θ₁) = 2a·sin θ; per pendolo e per m·L² l'energia è ½θ̇² + V(θ), e partendo da fermo a θ₀ un periodo dura 4∫dθ/√(2(V(θ₀) − V(θ))). La seconda dà il caso limite delle piccole oscillazioni, con I = m·L² per una sfera su un'asta leggera."
+          },
+          "beat": {
+            "title": "Andata e ritorno",
+            "setting": "Gli stessi pendoli, «Solo il sinistro»; il riquadro «Andata e ritorno».",
+            "reads": "Una spinta a un pendolo è per metà l'uno e per metà l'altro dei due modi di oscillazione. Si sfasano con ω₋ = √(g/L) e ω₊ = √(g/L + 2κ), e l'oscillazione va e torna in 2π/(ω₊ − ω₋).",
+            "why": "Verifica la formula della pagina per le due pulsazioni, che anche per pendoli diversi cerca le radici di un sistema 2×2: 22,94913 s per piccole oscillazioni.",
+            "step": "La fonte dà le due pulsazioni con il momento d'inerzia I rispetto alla sospensione; per una sfera su un'asta leggera I = m·L², e k·l²/I diventa κ. Tra due nodi del battimento passa 1/(f₁ − f₂)."
+          },
+          "energy": {
+            "title": "L'energia si conserva",
+            "setting": "Gli stessi pendoli, «Solo il sinistro» scostato di 10°; dopo 30 s, 30.000 passi.",
+            "reads": "Senza smorzamento la somma di moto e altezza delle due sfere e dell'allungamento della molla resta la stessa. All'inizio sono l'altezza della sfera sinistra, L(1 − cos 10°), e la molla, allungata di a·sin 10°.",
+            "why": "Verifica il ciclo dei passi temporali e che la forza della molla corrisponda alla sua energia: 15,84081 mJ all'inizio e dopo 30 s, uguali a meno di 10⁻¹⁰."
+          }
+        }
+      },
+      "symbols": {
+        "V_pot": "energia potenziale di un pendolo, per m·L²",
+        "kappa": "accoppiamento tramite la molla",
+        "k_spring": "costante della molla",
+        "a_spring": "altezza della molla sotto la sospensione",
+        "T_beat": "tempo di andata e ritorno",
+        "omega_minus": "pulsazione all'unisono",
+        "omega_plus": "pulsazione in opposizione",
+        "E_pair": "energia dei due pendoli e della molla",
+        "thetadot_i": "velocità angolare dell'i-esimo pendolo",
+        "coupled_theta_i": "spostamento dell'i-esimo pendolo"
+      }
+    }
+  }
+}

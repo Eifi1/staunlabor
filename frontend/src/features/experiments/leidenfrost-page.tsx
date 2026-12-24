@@ -11,6 +11,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { sameBuild, settingNumber, useCheckSetting, useTakeCheckRequest, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/leidenfrost";
 import { ExhibitFrame } from "./exhibit-frame";
 import {
   LeidenfrostBuild,
@@ -73,6 +74,7 @@ export function LeidenfrostPage() {
   return (
     <ExhibitFrame
       exhibit="leidenfrost"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.leidenfrost.at.plate")}</p>

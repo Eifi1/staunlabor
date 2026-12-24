@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "radon": {
+      "at": {
+        "stone": "Il y a partout un peu d’uranium dans la roche. Il se désintègre, mais pas d’un seul coup : en quatorze étapes, il devient du plomb. Certaines durent des milliers d’années, d’autres des minutes. Tous les éléments de ce chemin restent dans la pierre, sauf un : le radon est un gaz.",
+        "cellar": "Le gaz se glisse par les fissures du sol dans la cave et continue de s’y désintégrer. Vous réglez combien il en arrive et combien d’air se renouvelle, vous ouvrez la fenêtre et laissez passer les jours.",
+        "official": "L’Office fédéral de la santé publique (OFSP) écrit : « Le gaz radon fait 200 à 300 victimes chaque année en Suisse et est la cause principale du cancer des poumons après le tabagisme. » Cette page montre un modèle et ne mesure aucune maison. Carte du radon, services de mesure et conseil :"
+      },
+      "view_scene": "Une maison en coupe : dans le sol, les étapes de l’uranium au radium, le radon qui monte dans la cave par une fissure ; à gauche, la fréquence des désintégrations de chaque étape dans l’air de la cave",
+      "view_course": "Le radon dans la cave au cours des dix derniers jours",
+      "view_trick": "Le niveau final du radon selon le renouvellement d’air, les deux axes de dix en dix",
+      "scene": {
+        "level": "radon dans la cave",
+        "ground": "dans la roche",
+        "gas": "Rn-222, un gaz",
+        "bars": "Désintégrations par seconde dans 1 m³ d’air",
+        "stone": {
+          "0": "4,5 Md d’ans",
+          "1": "24 jours",
+          "2": "1,2 minute",
+          "3": "246 000 ans",
+          "4": "75 000 ans",
+          "5": "1600 ans"
+        },
+        "air": {
+          "0": "3,8 jours",
+          "1": "3,1 minutes",
+          "2": "27 minutes",
+          "3": "20 minutes",
+          "4": "0,16 ms"
+        }
+      },
+      "chart": {
+        "axis": "jours",
+        "reference": "niveau de référence suisse, une moyenne annuelle",
+        "caption": "Le radon des dix derniers jours, en Bq/m³. En pointillé : le niveau vers lequel il va."
+      },
+      "trick": {
+        "level": "niveau final, Bq/m³",
+        "axis": "renouvellements d’air par heure",
+        "even": "l’aération enlève autant",
+        "sealed": "← étanche",
+        "caption": "Le niveau où s’arrête le radon dans la cave de cette page, selon le renouvellement d’air ; les deux axes vont de dix en dix. En pointillé : si le radon ne se désintégrait pas. Ligne horizontale : le niveau de référence, 300 Bq/m³ en moyenne annuelle."
+      },
+      "play": {
+        "title": "Une cave en coupe",
+        "hint": "Laissez passer les jours : le radon s’accumule jusqu’à ce qu’il en disparaisse autant qu’il en arrive. Aérez une heure. Ou ne renouvelez pas l’air du tout, et attendez un mois.",
+        "month": "+30 jours",
+        "open": "Aérer 1 h",
+        "inflow": "Radon du sol et des murs",
+        "inflow_hint": "Un becquerel (Bq) est une désintégration par seconde. Le curseur dit de combien de Bq/m³ le niveau monte en une heure. 46 est la valeur d’une maison modèle de l’UNSCEAR, le comité des Nations unies sur les rayonnements ; 87 celle d’une maison en maçonnerie en Finlande. Les deux comprennent aussi le peu de radon qui vient de l’eau du robinet.",
+        "air": "Renouvellement d’air",
+        "air_unit": "par heure",
+        "air_hint": "Combien de fois par heure tout l’air de la cave est remplacé par de l’air extérieur, par les fissures aussi. Tout à gauche, jamais. Le 0,1 du début est notre choix pour une cave étanche. Pour l’aération, la page compte 10.",
+        "caption": "En bas, les étapes de l’uranium au radium et le temps qu’il faut pour que la moitié se désintègre. Un point dans la cave vaut 10 Bq/m³ de radon ; la page ne dessine pas plus de 300 points. À gauche, ce qui se désintègre dans l’air de la cave.",
+        "radon_tile": "Radon maintenant",
+        "final_tile": "Niveau final avec ce renouvellement",
+        "decays_tile": "Désintégrations par seconde et m³, les cinq",
+        "atoms_tile": "Atomes de radon dans 1 m³",
+        "million": "millions",
+        "here_tile": "Se désintègre dans la cave au lieu de s’échapper",
+        "half_tile": "La moitié du chemin vers le niveau final",
+        "status": {
+          "rising": "Après {{days}} jours : {{radon}} Bq/m³ de radon. Il monte encore, vers {{final}}.",
+          "falling": "Après {{days}} jours : {{radon}} Bq/m³ de radon. Il baisse encore, vers {{final}}.",
+          "settled": "Après {{days}} jours : {{radon}} Bq/m³ de radon, et il en reste là. Il en arrive autant qu’il en disparaît.",
+          "only_decay": "Après {{days}} jours : {{radon}} Bq/m³ de radon. Rien n’arrive, rien ne sort. Il ne fait que se désintégrer, de moitié tous les 3,8 jours.",
+          "open": "La fenêtre est grande ouverte pendant une heure : {{radon}} Bq/m³ de radon."
+        }
+      },
+      "model": {
+        "intro": "Le nombre après le nom compte les particules du noyau de l’atome. L’uranium-238 éjecte un paquet de quatre particules, un noyau alpha, et devient du thorium-234. Et ainsi de suite ; parfois, seul un électron s’envole, et le nombre reste le même. À la fin, il y a le plomb-206. Quand un atome donné se désintègre, le modèle ne le prédit pas. Comment beaucoup de hasards font une courbe lisse, « La désintégration aux dés » le montre.",
+        "activity": "L’activité dit combien de fois il y a désintégration dans un ensemble de N atomes. Un becquerel (Bq) est une désintégration par seconde. T est la demi-vie : après elle, il en reste la moitié.",
+        "activity_numbers": "300 Bq/m³ veut dire : dans chaque mètre cube d’air, 300 atomes de radon se désintègrent par seconde, dans un litre environ un toutes les trois secondes. Il suffit pour cela de 143 millions d’atomes dans le mètre cube. Pour chacun d’eux, il y a plus de 10¹⁷ molécules d’air.",
+        "balance": "Dans une roche ancienne qui ne perd rien, chaque étape se désintègre aussi souvent que les autres : elle reçoit autant d’atomes qu’elle en transmet. Il y a donc beaucoup d’atomes à vie longue et peu d’atomes à vie courte.",
+        "balance_numbers": "Pour un atome de radon, il y a là 427 milliards d’atomes d’uranium. Dans le sol sous la maison modèle de l’UNSCEAR, 50 atomes de radium se désintègrent par seconde dans chaque kilogramme. Un cinquième du radon sort des grains : dix atomes par seconde.",
+        "cellar": "L’air de la cave est supposé bien mélangé. S vient du sol et des murs, v·C_out de l’air extérieur. Il part de deux façons : avec l’air (v) et par désintégration (λ).",
+        "end": "C’est ici que le radon s’arrête : ce qui arrive en une heure, divisé par la part qui disparaît en une heure.",
+        "end_numbers": "Pour le radon, λ = 0,0076 par heure. Avec S = 46 et v = 0,1, la cave finit à 437 Bq/m³. Sur cent atomes de radon, 7 se désintègrent alors dans la maison, les autres s’échappent. Avec v = 0,5, il y a 100 Bq/m³, et seuls 1,5 sur cent se désintègrent ici.",
+        "children": "Le radon devient du polonium-218, celui-ci du plomb-214, celui-ci du bismuth-214. Chacun naît du précédent, se désintègre et sort avec l’air.",
+        "children_numbers": "Après le bismuth vient le polonium-214. Il dure 0,16 milliseconde et se désintègre donc aussi souvent. Dans une cave sans renouvellement d’air, tous rattrapent le radon, et à chaque désintégration d’un atome de radon s’en ajoutent quatre. Après trois heures, le bismuth n’en est qu’à 93 Bq/m³, le radon à 146. Avec un renouvellement par heure, une partie s’échappe avant son tour, et le bismuth n’atteint que 38 % du radon. Il reste le plomb-210, une poussière d’une demi-vie de 22 ans.",
+        "reference": "En Suisse, un niveau de référence de 300 Bq/m³ s’applique depuis 2018. Il s’agit du radon en moyenne sur un an, dans les « locaux où des personnes séjournent régulièrement durant plusieurs heures par jour » (OFSP). Une seule valeur de ce modèle n’en dit rien."
+      },
+      "computed": {
+        "system": "Le modèle a quatre équations du premier ordre : une pour le radon et trois pour ses produits de désintégration. Chacune ne dépend que de la précédente.",
+        "solution": "L’écart au niveau final diminue au taux λ + v. Sans renouvellement d’air, il se réduit de moitié tous les 3,82 jours, avec v = 0,1 toutes les 6,4 heures.",
+        "chain": "Pour une chaîne entière, Harry Bateman a trouvé la solution en 1910. Chaque étape apporte sa propre part qui s’éteint, ici au taux λ_i + v ; ce sont les valeurs propres du système. Chaque instant est donc calculé directement, sans pas de temps. Si vous changez quelque chose, le calcul repart de l’air qui est là.",
+        "houses": "À titre de comparaison : pour deux types de maisons en Finlande, l’UNSCEAR donne 180 et 140 Bq/m³. Avec leurs apports, le modèle arrive à 181 et 142. Dans une cave au Kazakhstan, un ventilateur a fait baisser le radon d’environ 3750 à environ 330 Bq/m³ en une dizaine d’heures. Le modèle y finit à 381, 16 % plus haut.",
+        "left_out": "Laissé de côté : l’apport change avec le temps qu’il fait et le chauffage, et un ventilateur peut aussi aspirer plus d’air du sol. Les produits de désintégration se déposent sur les murs et les meubles. Dans les logements, ils sont donc typiquement à 0,4 de leur équilibre (UNSCEAR), ici, avec un renouvellement par heure, à 0,53. Laissés de côté aussi : le radon de la série du thorium, de rares voies latérales de moins de 0,03 % et le chemin du radon à travers le sol : S est donné."
+      },
+      "sweet": {
+        "gas": "Voilà pourquoi l’air d’une cave est radioactif : une étape sur le chemin de l’uranium au plomb est un gaz, et la moitié dure plus de 3,8 jours. Cela suffit pour passer du sol à la maison. Le radon de la série du thorium n’a qu’une minute environ ; il en arrive peu des profondeurs.",
+        "airing": "Dans la cave, le radon disparaît de deux façons : il se désintègre, ou il sort avec l’air. La désintégration est la plus lente. Dans ce modèle, un seul renouvellement d’air en cinq jours et demi en enlève déjà autant. Tout à fait étanche, la cave de cette page monterait en quelques semaines à 6089 Bq/m³. Si l’air se renouvelle une fois en dix heures, elle finit à 437, une fois par heure à 56.",
+        "hour": "Une heure d’aération, comptée comme dix renouvellements, la fait passer de 437 à 14,6 Bq/m³. Mais le radon continue de venir du sol : un peu plus de dix heures plus tard, on est de nouveau à 300. À la longue, ce qui compte, c’est l’air qui se renouvelle en permanence."
+      },
+      "symbols": {
+        "A": "activité : désintégrations par seconde",
+        "N": "nombre d’atomes",
+        "lambda": "constante de désintégration : la part qui se désintègre par unité de temps",
+        "T": "demi-vie",
+        "Ni": "atomes de chaque étape de la chaîne",
+        "lambdai": "constante de désintégration de chaque étape",
+        "C": "radon dans l’air de la cave",
+        "t": "temps",
+        "S": "radon du sol et des murs",
+        "v": "renouvellements d’air par heure",
+        "Ca": "radon de l’air extérieur, 10 Bq/m³ (UNSCEAR)",
+        "lambdah": "constante de désintégration du radon, 0,0076 par heure",
+        "Cend": "niveau final",
+        "C0": "radon au début",
+        "Ai": "activité d’une étape dans l’air de la cave",
+        "Aii": "activité de l’étape précédente ; en tête de chaîne, C",
+        "li": "constante de désintégration de l’étape"
+      }
+    },
+    "checks": {
+      "cases": {
+        "radon": {
+          "house": {
+            "title": "La maison modèle de l’UNSCEAR",
+            "setting": "46 Bq/m³ par heure du sol et des murs, un renouvellement d’air par heure, après 30 jours.",
+            "reads": "UNSCEAR : avec l’air extérieur, il arrive 56 Bq/m³ par heure, dont 10 de dehors. Avec un renouvellement par heure, il y a 56 Bq/m³ dans l’air.",
+            "why": "Vérifie le niveau final quand l’air se renouvelle bien. Le rapport laisse de côté la désintégration du radon, ce qui fait 0,75 %."
+          },
+          "finland": {
+            "title": "Une maison en maçonnerie en Finlande",
+            "setting": "87 Bq/m³ par heure du sol et des murs, un demi-renouvellement par heure, après 30 jours.",
+            "reads": "UNSCEAR : le tout apporte 90 Bq/m³ par heure, dont 3 par l’air extérieur. Avec un demi-renouvellement, cela fait 180 Bq/m³.",
+            "why": "Vérifie le niveau final quand l’air se renouvelle moins. L’air extérieur de la page en apporte un peu plus, la désintégration en enlève un peu."
+          },
+          "basement": {
+            "title": "Une cave aérée au Kazakhstan",
+            "setting": "300 Bq/m³ par heure, 0,8 renouvellement par heure, après 12 heures.",
+            "reads": "Spotar et d’autres ont mesuré dans un sous-sol pendant qu’un ventilateur tournait. Leurs trois derniers points, entre 9 et 15 heures, sont à environ 330 Bq/m³, lus à l’œil sur la figure.",
+            "why": "Vérifie le modèle sur une pièce réelle. Les auteurs ont estimé les 300 à partir de la même série. La cave de la page part de l’air extérieur ; après 12 heures, cela ne compte plus."
+          },
+          "half_life": {
+            "title": "Rien n’arrive, rien ne part",
+            "setting": "Aucun apport, aucun renouvellement d’air, pendant 3,8232 jours. Au début, de l’air extérieur à 10 Bq/m³.",
+            "reads": "LNHB : la demi-vie du radon-222 est de 3,8232 jours. Ensuite, il en reste la moitié, 5 Bq/m³.",
+            "why": "Vérifie la désintégration seule, sans rien d’autre."
+          },
+          "month": {
+            "title": "Pleine après un mois",
+            "setting": "46 Bq/m³ par heure, aucun renouvellement d’air, pendant 30 jours.",
+            "reads": "Wikipédia : la formule de Bateman pour une paire, ici le radium-226 et le radon-222. Le radium fait autant de radon que l’apport en amène.",
+            "why": "Vérifie la lente montée : après 30 jours, 99,6 % du niveau final est là. Le radium lui-même ne diminue guère pendant ce temps.",
+            "step": "Du radium d’activité S/λ fait S de radon nouveau par heure. S’y ajoute ce qui reste après 30 jours des 10 Bq/m³ de l’air extérieur."
+          },
+          "chain": {
+            "title": "Le bismuth est en retard",
+            "setting": "46 Bq/m³ par heure, aucun renouvellement d’air, pendant 3 heures ; on compare le bismuth-214.",
+            "reads": "Wikipédia : la formule de Bateman pour une chaîne de longueur quelconque, ici à cinq étapes : radium-226, radon-222, polonium-218, plomb-214, bismuth-214.",
+            "why": "Vérifie toute la chaîne en pleine montée : le radon est à 146 Bq/m³, le bismuth seulement à 93.",
+            "step": "Deux fois la même formule : une fois pour le radon qui arrive, avec le radium comme première étape, une fois pour celui de l’air extérieur, avec le radon comme première. Les deux ensemble donnent l’activité du bismuth."
+          }
+        }
+      },
+      "symbols": {
+        "radon_C": "radon dans l’air",
+        "radon_S": "ce qui arrive par heure, air extérieur compris",
+        "radon_v": "renouvellements d’air par heure",
+        "radon_Cm": "radon mesuré, 9 à 15 heures après la mise en marche",
+        "radon_C0": "radon de l’air extérieur au début, 10 Bq/m³",
+        "radon_t": "temps",
+        "radon_T": "demi-vie du radon-222, 3,8232 jours",
+        "radon_Si": "apport, 46 Bq/m³ par heure",
+        "radon_l": "constante de désintégration du radon-222, 0,00755 par heure",
+        "radon_lRa": "constante de désintégration du radium-226",
+        "radon_A5": "activité du bismuth-214",
+        "radon_li": "constantes de désintégration des cinq étapes, du radium au bismuth"
+      }
+    }
+  }
+}

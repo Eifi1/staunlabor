@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "terrella": {
+      "at": {
+        "globe": "Una piccola sfera di metallo con dentro un magnete sta in una grande sfera di vetro piena di gas rarefatto.",
+        "stream": "Premendo un pulsante, una tensione manda elettroni verso la sfera, un vento solare artificiale. Dove incontrano il gas vicino alla sfera, questo si illumina: attorno ai poli, un'aurora polare in miniatura.",
+        "magnet": "Se si cambia il campo magnetico al polo nord, il bagliore si sposta con esso."
+      },
+      "play": {
+        "title": "Elettroni sulla terrella",
+        "hint": "Gli elettroni arrivano da sinistra. Rendete il magnete più forte o più debole, gli elettroni più veloci o più lenti, e inclinate il magnete: dove colpiscono ora?",
+        "side_view": "La sfera di lato con le linee di campo del magnete, l'anello proibito di Störmer e gli elettroni in arrivo; {{struck}} impatti",
+        "pole_view": "Gli impatti visti da sopra il polo nord e da sotto il polo sud",
+        "caption": "A sinistra, di lato: gli elettroni da sinistra, le linee di campo a colori, l'anello proibito di Störmer tratteggiato. A destra, gli impatti visti da sopra il polo nord e da sotto il polo sud, con i cerchi a 30° e 60° di latitudine e la latitudine di Störmer tratteggiata. Gli elettroni volano molto più lentamente che nella realtà.",
+        "north": "Polo nord",
+        "south": "Polo sud",
+        "restart": "Ricominciare",
+        "field": "Campo magnetico all'equatore della sfera",
+        "field_hint": "La pagina parte da 34 mT. Un magnete più forte spinge gli impatti verso i poli.",
+        "energy": "Energia degli elettroni",
+        "energy_hint": "La pagina parte da 1 keV, circa 19 000 km al secondo. Gli elettroni più lenti vengono deviati di più.",
+        "tilt": "Inclinazione del magnete",
+        "tilt_hint": "Positiva inclina il polo nord verso gli elettroni, negativa lo allontana da essi.",
+        "status": {
+          "flying": "{{sent}} elettroni in viaggio, ancora nessun impatto.",
+          "struck": "{{struck}} elettroni su {{sent}} hanno colpito la sfera, nessuno più vicino all'equatore di {{lowest}}° di latitudine. Il limite di Störmer è a {{limit}}°.",
+          "open": "{{struck}} elettroni su {{sent}} hanno colpito la sfera, il più basso a {{lowest}}° di latitudine. Il magnete è così debole che Störmer non chiude nessuna latitudine."
+        },
+        "gyro": "Raggio di girazione all'equatore",
+        "stormer": "Lunghezza di Störmer",
+        "limit": "Limite di Störmer",
+        "lowest": "Impatto più basso",
+        "sent": "Elettroni",
+        "struck": "Impatti"
+      },
+      "chart": {
+        "label": "I {{count}} impatti secondo la loro latitudine magnetica",
+        "axis": "Latitudine magnetica: sud a sinistra, nord a destra",
+        "caption": "Quanti elettroni colpiscono a quale latitudine magnetica, in fasce di 3°; tratteggiato, il limite di Störmer a nord e a sud."
+      },
+      "model": {
+        "intro": "Un campo magnetico spinge un elettrone di lato, mai in avanti o indietro: ne cambia la direzione, non la velocità. La pagina segue ogni elettrone lungo la sua traiettoria.",
+        "path": "La direzione di volo ruota lungo il percorso tanto più quanto più è forte il campo trasversale alla traiettoria e piccola la quantità di moto. A 1 keV, γ = 1,002: quasi ancora senza relatività.",
+        "dipole_intro": "Fuori dalla sfera, il magnete al suo interno agisce come un dipolo al centro.",
+        "dipole": "Il campo di un dipolo. All'equatore della sfera la sua intensità è B₀, ai poli il doppio. La pagina indica il magnete con B₀: 34 mT sono un momento di 42,5 A·m².",
+        "gyro_intro": "In un campo uniforme un elettrone percorrerebbe un cerchio.",
+        "gyro": "Il raggio di girazione, il raggio di quel cerchio. A 1 keV e 34 mT sono 3,1 mm all'equatore della sfera e la metà ai suoi poli.",
+        "stormer_intro": "Carl Størmer calcolò dove possono arrivare, nel campo di un dipolo, particelle cariche provenienti da molto lontano. La lunghezza che lo decide porta oggi il suo nome.",
+        "stormer": "La lunghezza di Störmer, e il limite di Störmer: un elettrone proveniente da molto lontano non si avvicina mai al centro più di r alla latitudine magnetica λ. La regione proibita è un anello attorno all'equatore. Nella pagina C_st = 20 cm, quattro volte il raggio della sfera; l'anello arriva a 8,3 cm all'equatore e tocca la sfera a 42,3° di latitudine.",
+        "rings": "Per questo gli elettroni colpiscono la sfera solo a nord e a sud della latitudine di Störmer. Dei primi 3000 elettroni della pagina ne colpiscono 40, 19 a nord e 21 a sud, tutti tra 43,6° e 64,5° di latitudine; gli altri volano oltre. Poiché arrivano tutti dallo stesso lato, cadono a chiazze dentro queste fasce.",
+        "tilt": "Inclinando il magnete di 30° verso gli elettroni ne colpiscono 7 su 3000, tutti a nord tra 68° e 71°; inclinandolo dall'altra parte ne colpiscono 9, tutti a sud. Un magnete debole con elettroni veloci (5 mT, 5 keV) non chiude nulla: allora ne colpiscono 402 su 3000, fino all'equatore."
+      },
+      "computed": {
+        "system": "La pagina calcola in raggi della sfera e il campo in unità di B₀. Allora una traiettoria dipende da un solo numero, κ = a/r_g0, il raggio della sfera in raggi di girazione all'equatore (15,9 a 1 keV e 34 mT), e dall'inclinazione del magnete.",
+        "boris": "Un passo secondo Boris, come nei codici a particelle della fisica dei plasmi: si ruota la direzione, poi l'elettrone avanza di h. Senza campo elettrico il passo è una pura rotazione; la velocità resta la stessa fino alle ultime cifre.",
+        "step": "Il passo h è il più corto di due: la direzione ruota al massimo di 0,1 rad per passo, e h è al massimo il 2 % della distanza dal centro. La rotazione usa la media h̄ del passo precedente e di questo. Con la sola lunghezza di questo passo, la grandezza conservata di Störmer andava alla deriva finché gli elettroni colpivano dove Störmer lo vieta.",
+        "integral": "La grandezza conservata di Störmer: il momento angolare attorno all'asse del magnete, compresa la parte del campo. I passi la tengono entro mezzo per cento a ogni impatto.",
+        "stream": "Gli elettroni partono 16 raggi della sfera a sinistra del centro, tutti con la stessa energia, la direzione al massimo a 5,7° da quella del flusso, da una finestra trasversale al flusso che cresce con la lunghezza di Störmer. Gli elettroni più esterni non raggiungono la sfera; la pagina non li manda. Ogni elettrone trae i suoi numeri casuali da un proprio seme, così l'n-esimo elettrone vola sempre allo stesso modo.",
+        "left_out": "Tralasciato: il gas, il suo bagliore e la scarica che dà agli elettroni la loro energia (qui la ricevono semplicemente, invece di essere accelerati da un campo); il campo elettrico e la carica spaziale di elettroni e ioni; gli urti, che nella vera sfera di vetro li deviano; che il magnete in una vera sfera non è un punto. Supposto, poiché la costruzione non è pubblicata: una sfera di 10 cm di diametro, 34 mT al suo equatore, elettroni di 1 keV."
+      },
+      "sweet": {
+        "trick": "Il trucco: il campo circonda l'equatore della sfera con un anello in cui nessun elettrone dall'esterno può entrare. Solo vicino ai poli, dove le linee di campo entrano nella sfera, passano.",
+        "numbers": "Più forte il magnete e più lenti gli elettroni, più grande la lunghezza di Störmer e più vicino ai poli il limite: 50,8° a 60 mT, 58,3° con elettroni di 0,25 keV; a 17 mT e 1 keV solo 24,9°.",
+        "energy": "{{kev}} keV",
+        "latitude": "Limite di Störmer",
+        "field": "Campo magnetico all'equatore",
+        "yours": "Il vostro magnete",
+        "caption": "Il limite di Störmer in funzione della forza del magnete, per elettroni di 0,25, 1 e 5 keV; in verticale, la vostra impostazione."
+      },
+      "symbols": {
+        "v_hat": "direzione di volo dell'elettrone, un versore",
+        "s": "percorso lungo la traiettoria",
+        "q": "carica dell'elettrone, −e",
+        "p": "quantità di moto dell'elettrone",
+        "B": "campo magnetico",
+        "gamma": "fattore di Lorentz",
+        "m": "massa dell'elettrone",
+        "v": "velocità",
+        "c": "velocità della luce",
+        "EK": "energia cinetica",
+        "mu0": "costante magnetica",
+        "r": "posizione, dal centro della sfera",
+        "M": "momento magnetico del magnete",
+        "B0": "campo all'equatore della sfera",
+        "a": "raggio della sfera",
+        "rg": "raggio di girazione",
+        "B_abs": "intensità del campo trasversale alla traiettoria",
+        "Cst": "lunghezza di Störmer",
+        "rg0": "raggio di girazione nel campo B₀",
+        "r_abs": "distanza dal centro",
+        "lambda": "latitudine magnetica",
+        "u": "direzione di volo prima e dopo la rotazione",
+        "x": "posizione, in raggi della sfera",
+        "b": "campo in x, in unità di B₀",
+        "kappa": "raggio della sfera in raggi di girazione all'equatore, a/r_g0",
+        "h": "lunghezza del passo",
+        "h_bar": "media del passo precedente e di questo",
+        "p_phi": "momento angolare attorno all'asse del magnete, compresa la parte del campo",
+        "rho": "distanza dall'asse del magnete",
+        "v_phi": "parte della direzione di volo attorno all'asse"
+      }
+    },
+    "checks": {
+      "cases": {
+        "terrella": {
+          "gyroradius": {
+            "title": "Il raggio di girazione all'equatore: 3,138 mm",
+            "setting": "La pagina all'inizio: 34 mT all'equatore della sfera, elettroni di 1 keV.",
+            "reads": "Per particelle relativistiche r_c = p⊥/(|q|·B) = γ·m·v⊥/(|q|·B), γ il fattore di Lorentz; vale anche per quelle lente. L'energia cinetica è l'energia totale γ·m·c² meno l'energia a riposo m·c². La massa dell'elettrone: 9,1093837139 · 10⁻³¹ kg.",
+            "why": "Verifica il raggio di girazione che la pagina mostra e da cui ricava κ. A mano: γ = 1 + 1 keV/(m·c²) = 1,00196, v = c·√(1 − 1/γ²) = 18,728 Mm/s, r = γ·m·v/(e·B) = 3,138 mm."
+          },
+          "dipole": {
+            "title": "Il campo sulla sfera a 50° di latitudine: 56,49 mT",
+            "setting": "Il magnete inclinato di 30° verso gli elettroni; il campo sulla sfera a 50° di latitudine magnetica.",
+            "reads": "Il campo di un dipolo è B = μ₀/(4π)·[3r(m·r)/r⁵ − m/r³]; con il momento lungo l'asse z, più semplicemente H = |m|/(4π·r³)·(2·cos θ·r̂ + sin θ·θ̂).",
+            "why": "Verifica il campo con cui calcola ogni passo di ogni traiettoria, in un punto fuori da tutti gli assi. A mano: all'equatore B₀ = μ₀M/(4πa³) = 34 mT, a θ = 40° dal polo B = B₀·√(4·cos²40° + sin²40°) = 34 mT · 1,6614 = 56,49 mT."
+          },
+          "stormer": {
+            "title": "La lunghezza di Störmer: 19,96 cm",
+            "setting": "La pagina all'inizio.",
+            "reads": "Il fattore C_st = √(M·q·μ₀/(4π·γ·m·v)) ha le dimensioni di una lunghezza e si chiama lunghezza di Störmer; fissa fin dove arriva la regione proibita.",
+            "why": "Verifica la lunghezza di Störmer della pagina. A mano: M = 4π·a³·B₀/μ₀ = 42,5 A·m², γ·m·v = 1,7093 · 10⁻²³ kg·m/s, C_st = √(42,5 · 1,602 · 10⁻¹⁹ · 10⁻⁷/(1,7093 · 10⁻²³)) m = 19,96 cm, quattro volte il raggio della sfera."
+          },
+          "ring": {
+            "title": "L'impatto più basso: 43,59° contro i 42,28° di Störmer",
+            "setting": "La pagina all'inizio; i suoi primi 3000 elettroni.",
+            "reads": "Una particella proveniente da grande distanza non può mai entrare in una regione proibita interna il cui bordo è r = C_st·cos²λ/(1 + √(1 + cos³λ)), λ la latitudine magnetica e r la distanza dal centro del dipolo.",
+            "why": "Verifica le traiettorie con la teoria di Störmer: nessun impatto è più vicino all'equatore della latitudine di Störmer, e il più basso dei 40 impatti dei primi 3000 elettroni sta 1,3° sopra (3,1 %). È ammesso il 5 %, solo verso l'alto.",
+            "step": "Il bordo tocca la sfera dove r = a: C_st·cos²λ/(1 + √(1 + cos³λ)) = a, con C_st = 19,96 cm e a = 5 cm risolto per bisezione, λ = 42,28°. Che l'impatto più basso si avvicini a questa latitudine dall'alto, la fonte non lo scrive; dà il bordo."
+          },
+          "speed": {
+            "title": "La velocità alla fine del volo più lungo: 18,728 Mm/s",
+            "setting": "La pagina all'inizio; il volo più lungo dei suoi primi 3000 elettroni, 3161 passi.",
+            "reads": "In un campo magnetico statico senza campo elettrico la forza di Lorentz è sempre perpendicolare alla traiettoria, quindi la velocità della particella è costante. Il passo di Boris: u′ = u + (u + u × h) × s, h = q′·B, s = 2h/(1 + h²), q′ = Δt·q/(2m).",
+            "why": "Verifica che i passi della pagina non cambino la velocità: dopo 3161 passi differisce di 4 · 10⁻¹⁴, l'arrotondamento delle ultime cifre. A mano: v = c·√(1 − 1/γ²) = 18,728 Mm/s.",
+            "step": "Senza campo elettrico il passo calcola (v_{k+1/2} − v_{k−1/2})/Δt = q/m·(v_{k+1/2} + v_{k−1/2})/2 × B: la variazione è perpendicolare alla somma delle due velocità, quindi |v_{k+1/2}|² − |v_{k−1/2}|² = (v_{k+1/2} − v_{k−1/2})·(v_{k+1/2} + v_{k−1/2}) = 0. La fonte non lo scrive; dà il passo."
+          }
+        }
+      },
+      "symbols": {
+        "terrella_rc": "raggio di girazione",
+        "terrella_gamma": "fattore di Lorentz",
+        "terrella_m": "massa dell'elettrone",
+        "terrella_v": "velocità dell'elettrone",
+        "terrella_q": "carica dell'elettrone",
+        "terrella_B": "campo magnetico",
+        "terrella_EK": "energia cinetica",
+        "terrella_c": "velocità della luce",
+        "terrella_mu0": "costante magnetica",
+        "terrella_M": "momento magnetico del magnete",
+        "terrella_a": "raggio della sfera",
+        "terrella_theta": "angolo dal polo del magnete",
+        "terrella_B0": "campo all'equatore della sfera",
+        "terrella_Cst": "lunghezza di Störmer",
+        "terrella_lambda": "latitudine magnetica",
+        "terrella_vk": "velocità prima e dopo un passo",
+        "terrella_dt": "passo temporale"
+      }
+    }
+  }
+}

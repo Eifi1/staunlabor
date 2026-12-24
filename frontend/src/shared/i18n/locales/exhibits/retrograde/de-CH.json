@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "retrograde": {
+      "at": {
+        "wander": "Mars wandert Nacht für Nacht ein wenig nach Osten, an den Sternen vorbei. Etwa alle zwei Jahre wird er langsamer, bleibt stehen, läuft rund zehn Wochen zurück und wandert dann weiter. Am 10. Januar 2027 zum Beispiel kehrt er im Sternbild Löwe um.",
+        "line": "Oben sehen Sie zwei Bahnen um die Sonne, von Norden gesehen, und die Blicklinie: von der Erde durch den Planeten zu den Sternen. Darunter steht der Planet dort am Himmel, wohin sie zeigt.",
+        "try": "Lassen Sie die Planeten laufen und achten Sie auf die Linie. Schieben Sie die Tage von Hand, gehen Sie zur nächsten Schleife oder nehmen Sie Jupiter oder Venus."
+      },
+      "view_orbits": "Zwei Bahnen um die Sonne, von Norden gesehen, und die Blicklinie von der Erde durch den Planeten",
+      "view_sky": "Der Weg des Planeten zwischen den Sternen und darunter derselbe Weg über den Tagen",
+      "view_trick": "Derselbe Moment zweimal: links ruht die Sonne, rechts ruht die Erde",
+      "planets": {
+        "venus": "Venus",
+        "mars": "Mars",
+        "jupiter": "Jupiter"
+      },
+      "scene": {
+        "sun": "Sonne",
+        "earth": "Erde",
+        "to_stars": "↑ zu den Sternen"
+      },
+      "sky": {
+        "east": "← Osten",
+        "west": "Westen →",
+        "sun_road": "Bahn der Sonne",
+        "caption": "Oben der Weg zwischen hellen Sternen, darunter derselbe Weg, die Tage nach unten. Farbig ist der Rückweg, blass, was noch kommt. Die Daten am Rand: Umkehr, Überholen, zweite Umkehr."
+      },
+      "play": {
+        "title": "Zwei Bahnen, eine Blicklinie",
+        "hint": "In einer Sekunde vergehen zehn Tage. «Schleife davor» und «Schleife danach» führen durch die Jahre.",
+        "planet": "Planet",
+        "before": "Schleife davor",
+        "after": "Schleife danach",
+        "caption": "Die Bahnen sind massstäblich, die Kugeln nicht. In gleichen Zeitabständen bleibt eine Blicklinie stehen; farbig sind die Tage, an denen der Planet zurückläuft.",
+        "day": "Tage seit dem Überholen",
+        "day_hint": "Null ist der Tag, an dem Erde und Planet auf derselben Seite der Sonne in einer Linie stehen. Tage davor sind negativ.",
+        "speed_tile": "Bewegung am Himmel, + nach Osten",
+        "distance_tile": "Abstand von der Erde",
+        "from_sun_tile": "Winkel zur Sonne am Himmel",
+        "lasts_tile": "Dauer des Rückwegs",
+        "arc_tile": "Länge des Rückwegs",
+        "nearest_tile": "Kleinster Abstand",
+        "circles_tile": "Dauer auf Kreisbahnen",
+        "next_tile": "Bis zum nächsten Überholen",
+        "status": {
+          "before": "{{planet}} wandert nach Osten, an den Sternen vorbei. Umkehr am {{turn}}.",
+          "still": "{{planet}} steht fast still: Die Blicklinie rückt parallel zu sich selbst weiter.",
+          "closing_outside": "{{planet}} läuft zurück, nach Westen. Die Erde holt auf und überholt am {{middle}}.",
+          "passing_outside": "Die Erde überholt: {{planet}} steht der Sonne gegenüber und läuft zurück, nach Westen.",
+          "leaving_outside": "Die Erde ist vorbei, {{planet}} läuft noch zurück. Umkehr nach Osten am {{end}}.",
+          "closing_inside": "{{planet}} läuft zurück, nach Westen, und überholt die Erde am {{middle}}.",
+          "passing_inside": "{{planet}} überholt die Erde, auf der Seite der Sonne und in ihrem Glanz kaum zu sehen.",
+          "leaving_inside": "{{planet}} ist an der Erde vorbei und läuft noch zurück. Umkehr nach Osten am {{end}}.",
+          "after": "{{planet}} wandert wieder nach Osten, bis zur nächsten Schleife."
+        }
+      },
+      "model": {
+        "intro": "Beide Planeten laufen in derselben Richtung um die Sonne, keiner je zurück. Wo Mars am Himmel steht, hängt aber von zwei Orten ab: von seinem und von unserem.",
+        "sight": "In dieser Richtung steht der Planet zwischen den Sternen: vom Ort der Erde zum Ort des Planeten. Wächst λ, wandert er nach Osten; nimmt es ab, läuft er zurück.",
+        "sight_numbers": "Die Erde kommt im Mittel 0.99° am Tag voran, Mars nur 0.52°. Überholt sie ihn auf der Innenbahn, bleibt er zurück, so wie ein langsameres Auto neben Ihnen vor den fernen Bergen rückwärts zu fahren scheint.",
+        "synodic": "So viel Zeit vergeht von einem Überholen zum nächsten.",
+        "synodic_numbers": "Bei Mars sind es im Mittel 780 Tage, gut zwei Jahre, bei Venus 584. Bei Jupiter sind es 399: Er kommt in einem Jahr kaum voran.",
+        "still_intro": "Wann steht der Planet still? Wenn die Blicklinie parallel zu sich selbst weiterrückt, denn dann zeigt sie weiter auf denselben Stern. Auf Kreisbahnen lässt sich das ausrechnen.",
+        "still": "Beim Stillstand ist dies der Winkel an der Sonne zwischen Erde und Planet, wenn beide auf Kreisen laufen, so schnell, wie es Keplers drittes Gesetz verlangt.",
+        "lasts": "Der Rückweg dauert von θ auf der einen Seite bis θ auf der anderen. In der Zeit S wächst der Winkel an der Sonne um 360°.",
+        "circle_numbers": "Für Mars ist θ = 16.8°. Auf Kreisen liefe er 73 Tage zurück und käme 15.9° weit. Jupiter liefe 121 Tage zurück, Venus 42.",
+        "ellipses": "Die wirklichen Bahnen sind Ellipsen, und der Abstand des Mars von der Sonne schwankt stark. Darum ist jede Schleife anders: Zwischen 1900 und 2046 dauert der Rückweg in dieser Rechnung 60 bis 81 Tage und ist 10° bis 19.5° lang. 2027 ist Mars fern von der Sonne und langsam: 81 Tage. 2035 ist er nahe bei ihr und schneller: 61 Tage.",
+        "nearest": "Überholt die Erde einen äusseren Planeten, steht er der Sonne gegenüber: in Opposition. Dann ist er die ganze Nacht zu sehen und der Erde nahe. Wie nahe, ist verschieden: am 20. Februar 2027 sind es bei Mars 0.68 au, 101 Millionen Kilometer, im September 2035 nur 0.38 au, 57 Millionen. Eine Astronomische Einheit, 1 au, ist rund der mittlere Abstand der Erde von der Sonne.",
+        "venus": "Venus läuft innen und überholt uns. Auch sie läuft dann zurück. Mitten in der Schleife steht sie aber nahe bei der Sonne und ist in deren Glanz kaum zu sehen."
+      },
+      "computed": {
+        "elements": "Die Orte der Planeten kommen aus Zahlen, die das Jet Propulsion Laboratory der NASA für die Jahre 1800 bis 2050 veröffentlicht: Grösse, Form und Lage jeder Ellipse, wo der Planet zu Beginn des Jahres 2000 stand und wie schnell er läuft.",
+        "kepler": "Keplers Gleichung: M wächst jeden Tag um gleich viel. Aus M folgt der Winkel E und aus ihm der Ort auf der Ellipse, hier der Abstand r von der Sonne.",
+        "solved": "Nach E lässt sich die Gleichung nicht auflösen; der Browser nähert sich in acht Schritten nach Newton. Den Stillstand sucht er, indem er eine Zeitspanne immer wieder halbiert. Bei der Opposition von 2027 liegt er so weniger als eine Stunde neben einem Almanach.",
+        "left_out": "Weggelassen: dass das Licht vom Mars auch bei der Opposition von 2027 über fünf Minuten zu uns braucht; dass die Erde um den gemeinsamen Schwerpunkt mit dem Mond pendelt; was die Planeten sonst noch aneinander ziehen; wie hell sie sind; und dass sich der Himmel jede Nacht einmal dreht. Die Sterne stehen da, wo sie im Jahr 2000 standen."
+      },
+      "sweet": {
+        "trick": "Der Planet kehrt nie um. Nur die Blicklinie schwenkt zurück, weil wir selbst unterwegs sind. Beim Überholen zeigt sich das am stärksten: Dann ist der Planet nahe, und die Linie schwenkt schnell.",
+        "two": "Am Himmel allein lässt sich nicht ablesen, wer fährt. Links ruht die Sonne. Rechts ruht die Erde, wie bei Ptolemäus: Ein grosser Kreis trägt einen kleinen, und auf dem kleinen läuft der Planet. Gezeichnet sind statt der Kreise die wirklichen Bahnen. Die Blicklinie ist beide Male gleich lang und zeigt in dieselbe Richtung, an jedem Tag.",
+        "sum": "Links zieht man vom Ort des Planeten den Ort der Erde ab. Rechts hängt man an den Ort des Planeten die Bahn der Erde an, umgekehrt. Das ist dieselbe Summe: Der kleine Kreis ist unsere eigene Bahn. Bei Venus tauschen die beiden Kreise die Rollen.",
+        "history": "Kepler zeigte das am Anfang seiner «Astronomia nova» von 1609: Ob die Erde ruht oder die Sonne, die Planeten erscheinen am selben Ort. Im gleichen Buch leitete er aus Tycho Brahes Beobachtungen ab, dass die Bahn des Mars eine Ellipse ist."
+      },
+      "trick": {
+        "sun_rests": "Die Sonne ruht",
+        "earth_rests": "Die Erde ruht",
+        "caption": "Beide Bilder im gleichen Massstab. Dick ist die Blicklinie. Rechts blass: der Weg des Planeten um die ruhende Erde, mit seiner Schleife."
+      },
+      "symbols": {
+        "lambda": "Richtung des Planeten am Himmel, nach Osten gezählt",
+        "xP": "Ort des Planeten, von der Sonne aus",
+        "xE": "Ort der Erde, von der Sonne aus",
+        "S": "Zeit von einem Überholen zum nächsten",
+        "TE": "Umlaufzeit der Erde, 365.26 Tage",
+        "TP": "Umlaufzeit des Planeten; bei Mars 687 Tage",
+        "theta": "Winkel an der Sonne zwischen Erde und Planet beim Stillstand",
+        "a": "Bahnradius des Planeten, bei einer Ellipse die halbe lange Achse; bei Mars 1.524",
+        "dt": "Dauer des Rückwegs",
+        "M": "mittlere Anomalie: ein Winkel, der gleichmässig wächst",
+        "E": "exzentrische Anomalie: der Winkel vom Mittelpunkt der Ellipse aus",
+        "e": "Exzentrizität, 0 beim Kreis; bei Mars 0.093",
+        "r": "Abstand des Planeten von der Sonne",
+        "vecP": "Ort des Planeten, von der Sonne aus",
+        "vecE": "Ort der Erde, von der Sonne aus"
+      },
+      "stars": {
+        "hamal": "Hamal",
+        "aldebaran": "Aldebaran",
+        "elnath": "Elnath",
+        "alhena": "Alhena",
+        "castor": "Castor",
+        "pollux": "Pollux",
+        "regulus": "Regulus",
+        "algieba": "Algieba",
+        "denebola": "Denebola",
+        "porrima": "Porrima",
+        "spica": "Spica",
+        "zubenelgenubi": "Zubenelgenubi",
+        "antares": "Antares",
+        "nunki": "Nunki",
+        "deneb_algedi": "Deneb Algedi",
+        "skat": "Skat"
+      }
+    },
+    "checks": {
+      "cases": {
+        "retrograde": {
+          "synodic": {
+            "title": "Von Überholen zu Überholen: 779.94 Tage",
+            "setting": "Erde und Mars, jeder mit seiner mittleren Umlaufzeit.",
+            "reads": "Mars kommt der Erde im Abstand einer synodischen Periode von 779.94 Tagen am nächsten.",
+            "why": "Prüft, wie oft die Erde den Mars im Mittel überholt. Von Hand: 1/365.256 − 1/686.98 = 1/779.9."
+          },
+          "standstill": {
+            "title": "Stillstand 43.8° neben dem Gegenpunkt der Sonne",
+            "setting": "Erde und Mars auf Kreisbahnen, im Moment des ersten Stillstands.",
+            "reads": "Ein äusserer Planet auf einer Kreisbahn mit dem Radius a steht still, wenn er am Himmel um den Winkel ε neben dem Punkt der Opposition steht; tan ε = a/√(1 + a).",
+            "why": "Prüft den Winkel des Stillstands mit einer zweiten Herleitung. Von Hand: 1.5237/√2.5237 = 0.9591, also 43.81°. Die Seite rechnet den Winkel an der Sonne aus und daraus den an der Erde."
+          },
+          "ten_weeks": {
+            "title": "Mars läuft 72 Tage zurück",
+            "setting": "Erde und Mars auf Kreisbahnen.",
+            "reads": "In der Tabelle steht für Mars: synodische Periode 780 Tage, davon 72 Tage rückläufig.",
+            "why": "Prüft die Dauer des Rückwegs auf Kreisen. Von Hand: 16.79°/180° · 779.94 = 72.7 Tage. Die Tabelle nennt ganze Tage. Eine wirkliche Schleife kann über eine Woche davon abweichen."
+          },
+          "opposition": {
+            "title": "Opposition am 19. Februar 2027, 15.45 Uhr Weltzeit",
+            "setting": "Die Schleife von 2027, der Tag des Überholens; gezählt in Tagen ab Beginn des Jahres 2027.",
+            "reads": "Die Opposition ist am 19. Februar 2027 um 15.45 Uhr Weltzeit. Rückläufig ist Mars vom 10. Januar bis 1. April 2027.",
+            "why": "Prüft die Ellipsen und den Moment des Überholens gegen einen Almanach. Von Hand: 31 + 18 Tage und 15.75 Stunden sind 49.656 Tage. Erlaubt ist ein Tausendstel, gut eine Stunde; so genau sind die Bahnzahlen."
+          },
+          "nearest": {
+            "title": "Kleinster Abstand 2027: 0.6779 au",
+            "setting": "Die Schleife von 2027.",
+            "reads": "Mars kommt der Erde am 20. Februar 2027 am nächsten, auf 0.6779190 Astronomische Einheiten, 101 415 244 km.",
+            "why": "Prüft, wie weit die beiden Ellipsen auseinanderliegen. Der kleinste Abstand fällt nicht genau auf die Opposition, hier liegt er gut acht Stunden später."
+          },
+          "way_back": {
+            "title": "Der Rückweg 2027: 19.5°",
+            "setting": "Die Schleife von 2027, der Tag der zweiten Umkehr.",
+            "reads": "Die Tabelle gibt für den 8. Januar 2027 den Ort 10h 51m 40s, 11° 04′ und für den 2. April 9h 36m 00s, 17° 38′.",
+            "why": "Prüft die Länge der Schleife am Himmel. Aus den beiden Orten folgen die Längen 160.0° und 140.5°, also 19.5° dazwischen. Beide Tage liegen höchstens drei Tage neben der Umkehr; da bewegt sich Mars kaum."
+          }
+        }
+      },
+      "symbols": {
+        "retrograde_S": "Zeit von einem Überholen zum nächsten",
+        "retrograde_TE": "Umlaufzeit der Erde, 365.256 Tage",
+        "retrograde_TM": "Umlaufzeit des Mars, 686.98 Tage",
+        "retrograde_eps": "Winkel am Himmel zwischen dem Planeten und dem Punkt gegenüber der Sonne",
+        "retrograde_a": "Bahnradius des Mars in Erdbahnradien",
+        "retrograde_dt": "Dauer des Rückwegs",
+        "retrograde_theta": "Winkel an der Sonne zwischen Erde und Mars beim Stillstand",
+        "retrograde_t": "Moment der Opposition, ab Beginn des Jahres 2027",
+        "retrograde_LE": "Richtung der Erde, von der Sonne aus",
+        "retrograde_LM": "Richtung des Mars, von der Sonne aus",
+        "retrograde_d": "Abstand zwischen Erde und Mars",
+        "retrograde_P": "Ort des Mars, von der Sonne aus",
+        "retrograde_E": "Ort der Erde, von der Sonne aus",
+        "retrograde_lambda": "Länge des Mars auf der Bahn der Sonne am Himmel",
+        "retrograde_alpha": "Rektaszension: Länge auf dem Himmelsäquator",
+        "retrograde_delta": "Deklination: Winkel über dem Himmelsäquator",
+        "retrograde_tilt": "Neigung der Erdachse, 23.44°"
+      }
+    }
+  }
+}

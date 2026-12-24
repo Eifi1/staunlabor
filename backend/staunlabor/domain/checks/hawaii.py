@@ -12,7 +12,7 @@ Sclater's depth of the sea floor was dropped: the paper itself says that the isl
 faster than that.
 
 The page draws the browser port (``simulate/hawaii.ts``), held to this engine by
-``engine-cases.json``. The expected values are the sources' numbers, never the engine's.
+``simulate/cases``. The expected values are the sources' numbers, never the engine's.
 """
 
 from __future__ import annotations

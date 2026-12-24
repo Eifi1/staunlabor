@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "stairs": {
+      "at": {
+        "clap": "À dix mètres du pied d’un long escalier de pierre raide, frappez une fois dans vos mains. Ce qui revient n’est pas un simple écho, mais un bref gazouillis : un son qui descend de l’aigu au grave en moins d’un cinquième de seconde.",
+        "steps": "Chaque marche renvoie le claquement, chacune un peu plus tard que celle d’en dessous. Tant d’échos si rapprochés, l’oreille ne les entend pas un à un, mais comme un son.",
+        "pyramid": "Le plus célèbre est l’escalier de la pyramide de Chichén Itzá, au Mexique : 92 marches, chacune d’environ 26 cm de profondeur et de hauteur ; son écho rappelle le cri du quetzal. Dès 1693, Christiaan Huygens entendit un son dans le bruissement d’un jet d’eau devant un escalier du jardin de Chantilly."
+      },
+      "view_scene": "L’escalier vu de côté, celui qui frappe, le claquement en route et les échos des marches",
+      "view_chart": "L’écho dans le temps : le claquement, les échos des marches et leur son",
+      "view_trick": "Le son de deux marches selon l’angle sous lequel on les voit",
+      "scene": {
+        "steps": "{{steps}} marches, {{tread}} cm de profondeur, {{riser}} cm de hauteur"
+      },
+      "chart": {
+        "caption": "En haut, le claquement et les échos, un par marche ; en bas, le son de chaque paire d’échos voisins, un divisé par leur écart, et au-dessus, plus clair, la fréquence double. En tirets : marches vues à hauteur d’oreille et le long de l’escalier.",
+        "axis_time": "temps après le claquement, jusqu’à",
+        "axis_hz": "son (Hz)",
+        "clap": "claquement",
+        "level_line": "à hauteur d’oreille",
+        "slope_line": "le long de l’escalier"
+      },
+      "trick": {
+        "caption": "Chaque point est une paire de marches voisines de l’escalier ci-dessus, la courbe la règle : la marche projetée sur la ligne de visée. Plus on voit les marches haut, plus le détour est long et plus le son est grave. Dans le coin, une marche en grand, la ligne de visée en tirets, le détour en gras.",
+        "projected": "détour T·cos θ + H·sin θ",
+        "level": "à hauteur d’oreille",
+        "slope": "le long de l’escalier",
+        "axis_angle": "angle au-dessus de l’oreille",
+        "axis_hz": "son (Hz)"
+      },
+      "play": {
+        "title": "Frapper et écouter",
+        "hint": "« Frapper » envoie le claquement vers l’escalier ; au ralenti, les échos reviennent marche après marche. Avec « Son », on l’entend en temps réel.",
+        "clap": "Frapper",
+        "caption": "Le grand cercle est le claquement en route, les petits arcs sont les échos des marches sur le retour. En couleur, les marches dont l’écho est déjà revenu.",
+        "sound_hint": "Le claquement et ses échos, aux temps de la page.",
+        "steps": "Marches",
+        "steps_hint": "Chichén Itzá : 92",
+        "tread_m": "Giron, profondeur d’une marche",
+        "tread_m_hint": "Chichén Itzá 26,2 cm, Chantilly 45,9 cm",
+        "riser_m": "Hauteur de marche",
+        "riser_m_hint": "Chichén Itzá 26,4 cm",
+        "distance_m": "Distance au pied de l’escalier",
+        "distance_m_hint": "Bilsen : 10 m",
+        "ear_m": "Hauteur des mains et de l’oreille",
+        "ear_m_hint": "Bilsen : 1,8 m",
+        "first": "Premier écho",
+        "span": "Le gazouillis dure",
+        "from": "Son au début",
+        "to": "Son à la fin",
+        "gap": "Un écho en moyenne toutes les",
+        "level": "Marches à hauteur d’oreille, c/2T",
+        "slope": "Le long de l’escalier",
+        "status": {
+          "ready": "Un claquement : le premier écho revient après {{first}} ms du pied de l’escalier, le dernier après {{last}} ms de la marche {{steps}}.",
+          "out": "Le claquement est en route vers l’escalier.",
+          "foot": "La marche 1, au pied de l’escalier, répond après {{t}} ms.",
+          "step": "La marche {{k}} répond après {{t}} ms, {{gap}} ms après celle d’en dessous : {{hz}} Hz.",
+          "done": "Les {{steps}} marches ont répondu : le son est descendu de {{from}} à {{to}} Hz, en {{span}} ms."
+        }
+      },
+      "model": {
+        "intro": "Le claquement est un bref coup. Chaque marche le renvoie ; c’est ainsi que Bilsen (2006) calcule la pyramide, comme une suite de réflexions, chaque marche un point, une marche plus loin et plus haut que le précédent.",
+        "path": "Le chemin de l’oreille au point de la marche k + 1 : k girons plus loin, k hauteurs plus haut, par Pythagore ; k = 0 est le pied de l’escalier, au sol.",
+        "arrival": "L’écho est revenu quand le son a parcouru le chemin aller et retour, à 343 m/s comme chez Bilsen, air à 20 °C.",
+        "pitch": "Deux échos espacés de τ s’entendent comme un son de fréquence 1/τ, la hauteur de répétition (Bilsen 1966) ; la suite porte aussi les multiples m/τ.",
+        "numbers": "À la pyramide depuis 10 m, l’oreille à 1,8 m : le premier écho revient après 59,2 ms, le dernier après 236,1 ms. Entre les deux, le son descend de 795 à 471 Hz, en 176,8 ms, un écho en moyenne toutes les 1,94 ms. Bilsen, avec des marches de 26,3 cm, calcule de 796 à 471 Hz en 177 ms.",
+        "far_intro": "Pourquoi il descend : vues de loin, deux marches voisines sont presque dans la même direction. Le chemin vers celle du haut est plus long de la marche projetée sur la ligne de visée (déduit).",
+        "far": "Si l’on voit les marches sous l’angle θ au-dessus de l’oreille, le détour vaut T·cos θ + H·sin θ, le double aller et retour ; le son est la vitesse du son divisée par ce double détour.",
+        "limits": "À hauteur d’oreille seul compte le giron ; le long de l’escalier, toute la pente ; entre les deux, le son descend.",
+        "limits_numbers": "À la pyramide, 26,2 cm de giron, 52,4 cm aller et retour, donnent 654,6 Hz ; le long de l’escalier raide de 45°, la pente de 37,2 cm donne 461,1 Hz. Les marches sous l’oreille se voient d’en haut, leur détour est plus court que le giron : c’est pourquoi le gazouillis commence à 795 Hz, au-dessus de c/2T.",
+        "harmonics": "Lubman (1998) calculait avec c/T et c/√(T² + H²), 1310 et 922 Hz : le chemin une fois, pas aller et retour. C’est la fréquence double, la deuxième harmonique, que porte aussi une suite d’échos égaux. Dans le sonagramme de l’enregistrement, Bilsen trouva de la deuxième à la quatrième harmonique et rien de la fondamentale elle-même ; selon lui, on entend pourtant la fondamentale."
+      },
+      "computed": {
+        "system": "Pas de pas de temps : chaque écho a son temps sous forme close. La page recalcule le chemin et le temps de chaque marche dès qu’un curseur bouge, et en tire les sons.",
+        "sum": "Ce qui arrive à l’oreille, comme une somme : le claquement et les N échos, chacun un coup de même force.",
+        "solved": "Avec « Son », la page joue exactement cette somme : un bref craquement de bruit pour le claquement et une copie plus faible à chaque arrivée, en temps réel. Le son qu’on entend ne vient que de l’écart des copies.",
+        "left_out": "Laissé de côté : la force de chaque écho, car chaque marche diffuse autrement selon la fréquence et l’angle (Declercq et ses collègues le calculent comme une diffraction) ; le timbre du claquement ; l’écho du sol devant l’escalier ; la température et le vent ; mains et oreille en un seul point ; les marches usées, leur largeur, les garde-corps."
+      },
+      "sweet": {
+        "trick": "Chaque marche est plus loin que celle d’en dessous, mais seulement de la part de la marche qui est dans la direction du regard. En bas, à hauteur d’oreille, c’est le giron ; plus haut, la hauteur de marche est aussi dans la direction du regard, et le détour grandit jusqu’à toute la pente. Plus de détour, c’est plus de temps entre deux échos, donc un son plus grave : l’écho descend.",
+        "numbers": "À la pyramide, 26,2 cm aller et retour prennent 1,53 ms, soit 655 Hz ; la pente de 37,2 cm, 2,17 ms, soit 461 Hz. À Chantilly, Huygens entendit un son constant, 370 Hz selon Bilsen, de marches de 17 pouces de profondeur."
+      },
+      "symbols": {
+        "r": "chemin de l’oreille au point de la marche k",
+        "x": "distance de l’oreille au pied de l’escalier",
+        "y": "hauteur de l’oreille au-dessus du sol",
+        "T": "giron, profondeur d’une marche",
+        "H": "hauteur d’une marche",
+        "k": "numéro de la marche, compté depuis 0 au pied",
+        "N": "nombre de marches",
+        "t": "temps après lequel l’écho de la marche k est revenu",
+        "c": "vitesse du son",
+        "f": "son de deux échos voisins",
+        "m": "numéro de l’harmonique",
+        "theta": "angle sous lequel on voit les marches au-dessus de l’oreille",
+        "f_far": "son de deux marches vues de loin",
+        "phi": "angle de pente de l’escalier",
+        "s": "pression sonore à l’oreille au cours du temps",
+        "delta": "un bref coup (une impulsion de Dirac)",
+        "a": "force d’un écho par rapport au claquement",
+        "t_now": "temps après le claquement"
+      }
+    },
+    "checks": {
+      "cases": {
+        "stairs": {
+          "bilsen": {
+            "title": "La pyramide de Bilsen, premier son : 796,38 Hz",
+            "setting": "92 marches de 26,3 cm de profondeur et de hauteur ; le pied à 9,959 m devant l’oreille, l’oreille à 1,841 m : la marche 0 de Bilsen, à hauteur d’oreille, à 11,8 m, est la huitième de la page.",
+            "reads": "Bilsen : les marches sont numérotées de −7 à 84, 0 à hauteur d’oreille. Le chemin vers la marche n est S(n) = √((11,8 + n·0,263)² + (n·0,263)²) ; à 343 m/s l’écho revient après T(n) = 2·S(n)/343 ; deux échos sont espacés de τ(n) = T(n + 1) − T(n), la fondamentale est 1/τ(n), ses harmoniques m/τ(n). Elle descend de 796 à 471 Hz en 177 ms. L’oreille est à 1,8 m, à 10 m du pied. Wikipédia : la hauteur de répétition est l’inverse du retard, RP = 1/T.",
+            "why": "Vérifie le son des deux premiers échos, du sol et de la marche au-dessus, contre les équations de Bilsen à la main : 796,38 Hz, son 796. Admis : 10⁻⁹."
+          },
+          "bilsen_end": {
+            "title": "La pyramide de Bilsen, dernier son : 471,32 Hz",
+            "setting": "La pyramide de Bilsen comme ci-dessus : 92 marches de 26,3 cm, l’oreille à 1,841 m, à 9,959 m du pied.",
+            "reads": "Bilsen : le chemin vers la marche n est S(n) = √((11,8 + n·0,263)² + (n·0,263)²), n de −7 à 84 ; l’écho revient après T(n) = 2·S(n)/343, la fondamentale est 1/(T(n + 1) − T(n)). Elle descend de 796 à 471 Hz en 177 ms.",
+            "why": "Vérifie le son des deux marches du haut, n = 83 et 84, contre les équations de Bilsen à la main : 471,32 Hz, son 471. Admis : 10⁻⁹."
+          },
+          "span": {
+            "title": "La pyramide de Bilsen : un gazouillis de 176,84 ms",
+            "setting": "La pyramide de Bilsen comme ci-dessus : 92 marches de 26,3 cm, l’oreille à 1,841 m, à 9,959 m du pied.",
+            "reads": "Bilsen : l’écho de la marche n revient après T(n) = 2·S(n)/343. La fondamentale descend de 796 à 471 Hz sur une durée de 177 ms, qui est la somme de tous les retards individuels.",
+            "why": "Vérifie la durée du gazouillis, du pied à la marche du haut : T(84) − T(−7), la somme des 91 retards, 176,84 ms, les 177 ms de Bilsen. Admis : 10⁻⁹."
+          },
+          "lubman": {
+            "title": "La fin de Lubman : 922,19 Hz, la fréquence double",
+            "setting": "L’escalier de la page : les marches de Lubman, 26,2 cm de profondeur et 26,4 cm de hauteur.",
+            "reads": "Lubman : le temps entre les échos est proportionnel au giron T, la fréquence environ f = c/T, c environ 343 m/s ; à la limite il est proportionnel à l’hypoténuse du giron et de la hauteur. Mesuré : un giron de 26,2 cm, soit environ 1310 Hz au début ; une hauteur de 26,4 cm, une hypoténuse de 37,3 cm et 922 Hz à la fin. Bilsen : le sonagramme montre de l’énergie aux deuxième, troisième et quatrième harmoniques d’une fondamentale glissante et absente.",
+            "why": "Vérifie la deuxième harmonique de la page le long de l’escalier, 2·c/(2·√(T² + H²)), contre le c/√(T² + H²) de Lubman à la main : 922,19 Hz. Lubman compte le chemin une fois, l’écho le parcourt aller et retour : ses fréquences sont le double de la fondamentale. Son hypoténuse vaut 37,19 cm, non 37,3 cm ; avec elle on retrouve ses 922 Hz. Admis : 10⁻¹²."
+          },
+          "chantilly": {
+            "title": "Chantilly : 373,6 Hz contre 369,8 Hz mesurés",
+            "setting": "Les marches de Huygens, 17 pouces de 27 mm, 45,9 cm de profondeur ; dix marches, le reste comme sur la page.",
+            "reads": "Huygens (1693) : chaque bruit du jet d’eau revient à l’oreille de chaque marche d’autant plus tard qu’elle est plus éloignée, du temps que l’air met à parcourir la largeur d’une marche aller et retour ; il la mesura à 17 pouces. Bilsen : dans son enregistrement de 1993, les 9 premiers échos de marches arrivent en 24,337 ms, espacés en moyenne de 2,704 ms ; avec 459 mm et 340 m/s il calcule 2,7 ms et 370 Hz. Wikipédia : à 20 °C le son va à environ 343 m/s.",
+            "why": "Vérifie le son de marches vues à plat, c/(2T), contre l’enregistrement : 1/2,704 ms font 369,8 Hz, la page donne 373,6 Hz, 1,0 % de plus. Admis : 2 %, car Bilsen compte avec 340 m/s et la page avec 343 m/s, 0,9 % de plus, et le pouce de Huygens avec 27 mm."
+          },
+          "far_field": {
+            "title": "De loin : 524,84 Hz de la marche sur la ligne de visée",
+            "setting": "L’escalier de la page depuis 50 m : les deux marches du haut à 77 m.",
+            "reads": "Bilsen : le chemin vers une marche par Pythagore, l’écho de retour après le double du chemin à 343 m/s, le son l’inverse de l’écart de deux échos. Lubman : à la limite, le temps entre les échos est proportionnel à l’hypoténuse du giron et de la hauteur.",
+            "why": "Vérifie le dernier son de la page contre la règle de l’astuce, la marche projetée sur la ligne de visée vers le milieu des deux marches : 524,84 Hz. Admis : 3·10⁻⁵, car la règle néglige des termes de l’ordre de (L/r)², ici (0,37 m/77 m)² = 2·10⁻⁵.",
+            "step": "Aucune source ne donne la règle ainsi. Si deux points distants d’une marche (T, H) sont loin dans la direction θ au-dessus de l’oreille, le chemin vers celui du haut est plus long de la projection de la marche sur cette direction : T·cos θ + H·sin θ. Aller et retour, c’est le double, donc f = c/(2·(T·cos θ + H·sin θ)) ; pour θ = 0 le giron de Lubman, le long de l’escalier son hypoténuse."
+          }
+        }
+      },
+      "symbols": {
+        "stairs_S": "chemin de l’oreille à la marche n",
+        "stairs_n": "numéro de la marche selon Bilsen, 0 à hauteur d’oreille",
+        "stairs_Tn": "temps après lequel l’écho de la marche n est revenu",
+        "stairs_tau": "écart de deux échos",
+        "stairs_fm": "m-ième harmonique du son",
+        "stairs_m": "numéro de l’harmonique",
+        "stairs_dt": "durée du gazouillis",
+        "stairs_c": "vitesse du son",
+        "stairs_T": "giron, profondeur d’une marche",
+        "stairs_H": "hauteur d’une marche",
+        "stairs_f": "son",
+        "stairs_flevel": "son de marches vues à plat",
+        "stairs_theta": "angle au-dessus de l’oreille"
+      }
+    }
+  }
+}

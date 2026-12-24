@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "ultrasound": {
+      "at": {
+        "click": "Egy szonda fekszik a tömbön, és nagyon rövid, nagyon magas hangot küld bele. A hang olyan magas, hogy ember nem hallja: ez az ultrahang. Ahol az anyag változik, a hang egy része visszhangként visszajön. A késői visszhang mélyről jön, az erőset világosnak rajzoljuk: így lesz minden kattanásból a kép egy sora.",
+        "page": "Tolja végig a szondát a tömbön, és a kép nőni kezd. Ami benne van, kitalált: zsír, szövet, egy vérrel teli cső, egy darab csont és vékony drótok. Az elvről van szó, nem vizsgálatról."
+      },
+      "view_scan": "Fent a szonda a tömbön, alatta a szürke kép, ameddig már letapogatta, a mélységgel milliméterben; mellette a mostani sor visszhangjai; jobbra két nagyító négy drótpáron, a felszín közelében és mélyen lent",
+      "view_trade": "Négy oszlop lóg le különböző mélyre: 2,5 MHz 240 mm mélyre ér és 0,62 mm-t mutat, 5 MHz 120 mm és 0,31 mm, 10 MHz 60 mm és 0,15 mm, 15 MHz 40 mm és 0,10 mm",
+      "scene": {
+        "fat": "zsír",
+        "tissue": "szövet",
+        "blood": "vér",
+        "bone": "csont",
+        "trace": "visszhang",
+        "upper": "Nagyító: fent",
+        "lower": "Nagyító: mélyen",
+        "gaps": "távolság, mm"
+      },
+      "chart": {
+        "deep": "{{n}} mm mély",
+        "fine": "{{n}} mm finom",
+        "caption": "Ilyen mélyre ér a kattanás átlagos lágy szövetben, ha oda-vissza 60 dB veszhet el. Alatta a legkisebb mélységi távolság, amelyet még szétválaszt."
+      },
+      "play": {
+        "title": "Építse fel a képet",
+        "hint": "A szonda magától vándorol a tömbön, másodpercenként tizenkét sort. A csúszkával kézzel tolhatja. Az „Egy kattanás” egyetlen kattanást mutat, nagyjából 40 000-szer lelassítva.",
+        "caption": "A tömb kitalált, 60 mm széles és 75 mm mély. A képen a keretek mutatják, hová néznek a nagyítók; ezek a mélységet jobban nyújtják, mint a szélességet.",
+        "click": "Egy kattanás",
+        "mhz": "A kattanás hangmagassága",
+        "mhz_hint": "A frekvencia, millió rezgés másodpercenként. Magasabb: finomabb, de kevésbé mély.",
+        "line": "A szonda helye",
+        "line_hint": "Minden sor bekerül a képbe, amelyen a szondát áttolja.",
+        "contact": "A szonda és a bőr között",
+        "contacts": {
+          "gel": "Gél",
+          "air": "Levegő"
+        },
+        "open": "A tömb felvágása",
+        "open_note": "Berajzolja, mi van valójában a tömbben.",
+        "detail_tile": "Legkisebb szétválasztott távolság",
+        "reach_tile": "Ilyen mélyre ér a kattanás",
+        "reach_note": "60 dB veszteségnél, ökölszabály",
+        "pulse_tile": "A kattanás hossza",
+        "echo_tile": "Visszhang a tömb aljáról",
+        "pictures_tile": "Kép másodpercenként",
+        "pictures_note": "legfeljebb, 120 sorral",
+        "status": {
+          "growing": "Kattanásról kattanásra egy új sor kerül a képbe.",
+          "none": "A felső nagyítóban egyik párnál sem válik el a felső drót az alsótól: a kattanás túl hosszú.",
+          "apart": "A felső nagyítóban a két drót {{gap}} mm távolságtól különválik.",
+          "deep": "A szonda a mélyen lévő drótoktól is kap még visszhangot.",
+          "lost": "A mélyen lévő drótoktól a szonda már semmit sem kap.",
+          "air": "A szonda és a bőr között levegő van: a bejutás és a kijutás {{db}} dB-be kerül, és a szonda a tömbből már semmit sem kap."
+        }
+      },
+      "sweet": {
+        "two": "A készülék minden visszhangról két dolgot olvas le: mikor jön, és milyen erős. Az idő adja a mélységet, az erő a világosságot. Sor sor mellett, így lesz belőle kép. Elvben ennyi az egész.",
+        "trade": "Miért nem veszik egyszerűen a legmagasabb hangot? A magas hang hullámai rövidek, a kattanás rövidebb lesz, és finomabb dolgokat választ szét. De a szövet a magas hangot jobban elnyeli. Ebben a modellben az arány állandó: a hatótávolság mindig nagyjából 390-szerese a legkisebb szétválasztott távolságnak. Finom vagy mély, a kettő egyszerre nem megy.",
+        "shadow": "A kép azt is mutatja, mi történt a hanggal útközben. A csont 41 %-ot visszaver, és a maradékot szinte mind elnyeli: mögötte minden fekete. A vér keveset nyel el: mögötte a szövet világosabb, bár ott sem más.",
+        "mri": "Hang nélkül, de szintén visszhanggal lát a testbe egy másik készülék:"
+      },
+      "model": {
+        "depth": "A hang oda-vissza megy, ezért a t késéshez az út fele tartozik. A készülék mindenütt ugyanazzal a hangsebességgel számol.",
+        "depth_numbers": "1540 m/s-mal, a lágy szövet szokásos értékével, a 10 cm mélyről jövő visszhang 130 mikroszekundum múlva ér vissza. A mi tömbünkben az aljáról 97 mikroszekundum kell. Csak ezután jön a következő kattanás. 120 sorral így legfeljebb 86 kép lehetséges másodpercenként.",
+        "step": "Visszhang ott keletkezik, ahol az impedancia változik: a sűrűség és a hangsebesség szorzata. R a hangenergiának az a része, amely visszajön, ha a hang merőlegesen éri a határt.",
+        "step_numbers": "Zsírból szövetbe ez 1,4 %, szövetből vérbe 0,014 %, szövetből csontba 41 %. A többi továbbmegy, és mélyebb visszhangokat adhat. A „szövet” impedanciája itt az izomé.",
+        "gel": "Levegőből zsírba 99,9 % visszajön. Ezért már egy hullámnál szélesebb légrés is kizárja a szonda és a bőr között a hangot: befelé és kifelé együtt 117 dB vész el. A gél kitölti a rést; a hangot a vízhez hasonlóan vezeti.",
+        "loss": "Útközben a hang minden centiméteren ugyanannyi decibelt veszít, és annál többet, minél magasabb. A 2-es szorzó az oda-vissza utat jelenti.",
+        "loss_numbers": "10 dB az energia tizedét jelenti, 20 dB a századát. 5 cm mélyről 5 MHz-en 25 dB hiányzik, 10 MHz-en 50 dB: egy százezred marad. A készülék ennek megfelelően erősíti a késői visszhangokat, hogy az azonos szövet mindenhol egyformán világos legyen.",
+        "detail": "Két egymás mögötti dolog akkor ad két külön visszhangot, ha legalább fél kattanásnyira vannak egymástól. Itt a kattanás két hullámból áll; 5 MHz-en 0,31 mm-t választ szét.",
+        "steer": "Egy valódi szondában sok kis hangforrás van egymás mellett. Ha mindegyik kicsit később kattan, mint a szomszédja, a hang ferdén indul: a nyaláb elfordul, pedig semmi sem mozog.",
+        "steer_numbers": "0,15 mm távolságnál és 30°-nál ez 0,05 mikroszekundum forrásról forrásra. A mi szondánk nem fordítja a nyalábot, hanem toljuk.",
+        "bat": "Egy állat is visszhangokkal tájékozódik, csak levegőben és sokkal mélyebb hangokkal:"
+      },
+      "computed": {
+        "line": "A 120 sor mindegyikénél ismert, melyik mélységben milyen anyag jön. Minden határon a képlet adja a visszhangot, közöttük a veszteség összeadódik. Ebből minden hely szürkesége közvetlenül adódik, időlépések nélkül. A képen minden visszhang olyan hosszú, mint a legkisebb szétválasztott távolság.",
+        "own": "A tömböt, a drótok erejét, a leggyengébb visszhangot, amelyet a szonda még felfog, és a szövet szemcséit mi választottuk. Valódi képeken a szemcsék számtalan apró visszhang egymásra rakódásából erednek; itt sorsoljuk őket. Oldalirányban a kép a mélységgel életlenebb, mert ott a nyaláb szélesebb.",
+        "left_out": "Kihagytuk, hogy a hang zsírban kicsit lassabb, csontban sokkal gyorsabb. 1450 m/s-mal a 12 mm zsír egy valódi készüléken 12,7 mm-nek látszana. Hiányoznak a ferdén eldobott visszhangok, a többször oda-vissza futók és a zaj is."
+      },
+      "symbols": {
+        "z": "mélység",
+        "c": "hangsebesség",
+        "t": "idő a kattanástól a visszhangig",
+        "R": "az energia visszajövő része",
+        "Z1": "impedancia a határ előtt",
+        "Z2": "impedancia a határ mögött",
+        "L": "veszteség oda-vissza",
+        "alpha": "veszteség centiméterenként és megahertzenként",
+        "f": "a kattanás frekvenciája",
+        "Delta": "legkisebb mélységi távolság, amely szétválik",
+        "N": "hullámok száma egy kattanásban",
+        "lambda": "hullámhossz",
+        "tau": "késés egyik forrástól a következőig",
+        "d": "a források távolsága",
+        "theta": "a nyaláb elfordulásának szöge"
+      }
+    },
+    "checks": {
+      "cases": {
+        "ultrasound": {
+          "step": {
+            "title": "Zsírból izomba: 1,4 %",
+            "setting": "5 MHz, gél, a szonda a drótok fölött.",
+            "reads": "Azt a részt, amelyet a zsír és a szövet határa visszaver.",
+            "why": "A határon keletkező visszhang képletét ellenőrzi. A forrás két jegyre kerekít, innen a tűrés."
+          },
+          "air": {
+            "title": "A levegő kizár: 99,9 % visszajön",
+            "setting": "5 MHz, gél helyett levegő.",
+            "reads": "Azt a részt, amelyet a levegő és a zsír határa visszaver.",
+            "why": "Azt ellenőrzi, miért kell a gél. A forrás átlagos lágy szövettel számol, mi zsírral."
+          },
+          "clock": {
+            "title": "Visszhang 7,5 cm-ről: 97,5 mikroszekundum",
+            "setting": "5 MHz, gél.",
+            "reads": "Az időt, amíg a tömb aljáról visszaér a visszhang.",
+            "why": "Az oda-vissza utat ellenőrzi. A forrás 10 cm-re kerekítve 130 mikroszekundumot ad; ennek háromnegyede."
+          },
+          "detail": {
+            "title": "5 MHz-en: 0,31 mm szétválik",
+            "setting": "5 MHz, gél, kattanásonként két hullám.",
+            "reads": "A legkisebb mélységi távolságot, amely szétválik.",
+            "why": "A kattanás fél hosszát ellenőrzi. A forrás két jegyre kerekít, innen a tűrés."
+          },
+          "reach": {
+            "title": "5 MHz-en: 12 cm mélyre",
+            "setting": "5 MHz, gél.",
+            "reads": "A mélységet, ahonnan a visszhang oda-vissza 60 dB-t veszít.",
+            "why": "A centiméterenkénti és megahertzenkénti veszteséget ellenőrzi, és hogy az út kétszer számít."
+          },
+          "gap": {
+            "title": "Át a légrésen és vissza: 117 dB",
+            "setting": "5 MHz, gél helyett levegő.",
+            "reads": "A veszteséget a bőrnél, oda-vissza.",
+            "why": "Azt ellenőrzi, hogy a rés mindkét határa és mindkét irány számít.",
+            "step": "Az impedanciák táblázatából mindkét határra adódik az átjutó 1 − R rész. A két részt összeszorozzuk, a visszaút miatt négyzetre emeljük, és decibelre váltjuk."
+          }
+        }
+      },
+      "symbols": {
+        "ultrasound_R": "az energia visszajövő része",
+        "ultrasound_Z1": "impedancia a határ előtt",
+        "ultrasound_Z2": "impedancia a határ mögött",
+        "ultrasound_t": "idő a kattanástól a visszhangig",
+        "ultrasound_z": "mélység",
+        "ultrasound_c": "hangsebesség",
+        "ultrasound_Delta": "legkisebb mélységi távolság, amely szétválik",
+        "ultrasound_N": "hullámok száma egy kattanásban",
+        "ultrasound_lambda": "hullámhossz",
+        "ultrasound_L": "veszteség oda-vissza",
+        "ultrasound_alpha": "veszteség centiméterenként és megahertzenként",
+        "ultrasound_f": "a kattanás frekvenciája",
+        "ultrasound_R1": "az első határon visszajövő rész",
+        "ultrasound_R2": "a második határon visszajövő rész"
+      }
+    }
+  }
+}

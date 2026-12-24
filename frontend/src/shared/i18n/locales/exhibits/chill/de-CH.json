@@ -1,0 +1,189 @@
+{
+  "experiments": {
+    "chill": {
+      "at": {
+        "report": "Ein Wetterbericht im Winter: −5 °C, Wind mit 30 km/h, gefühlt −13 °C. Die Zahl steht in jeder Wetter-App, sobald es kalt und windig ist – und im Wind beisst die Kälte im Gesicht tatsächlich stärker als bei Windstille.",
+        "question": "Was bedeutet die Zahl? Wird es im Wind kälter? Hängen Sie ein Thermometer neben das Gesicht in denselben Wind: Was zeigt es?"
+      },
+      "play": {
+        "title": "Das Gesicht im Wind",
+        "hint": "Stellen Sie die Lufttemperatur und den Wind ein. Die Pfeile zeigen, wie viel Wärme die Haut abgibt, die Farbe des Gesichts, wie warm die Haut ist.",
+        "air": "Lufttemperatur",
+        "air_hint": "Wie die Wetterstation sie misst, im Schatten. Die Formel gilt bis 10 °C.",
+        "wind": "Wind",
+        "wind_hint": "In 10 m Höhe, wie die Wetterstation ihn misst; die Striche unter der Spur sind die Windstärken nach Beaufort. Die Formel gilt ab 4.8 km/h.",
+        "face_view": "Ein Gesicht im Profil im Wind bei {{air}} °C und {{wind}} km/h; die Haut ist {{skin}} °C warm und verliert {{loss}} W je Quadratmeter. Daneben hängt ein Thermometer im selben Wind.",
+        "path_view": "Der Weg der Wärme: von 38 °C innen durch das Gewebe zur Haut bei {{skin}} °C und durch die Luftschicht zur Luft bei {{air}} °C; gestrichelt dieselbe Haut beim Gehen durch windstille Luft von {{felt}} °C.",
+        "air_at": "Luft {{air}} °C",
+        "wind_at": "Wind {{wind}} km/h · Stärke {{force}}",
+        "skin_at": "Haut {{skin}} °C",
+        "still_at": "windstill {{felt}} °C",
+        "tissue": "Gewebe",
+        "air_layer": "Luftschicht",
+        "caption_face": "Die Luft strömt um den Kopf; die Linien hinter ihm laufen seitlich vorbei. Die Pfeile sind so lang wie der Wärmeverlust der Haut im Modell.",
+        "caption_path": "Innen 38 °C; das Gewebe bremst die Wärme, die Luft vor der Haut trägt sie fort. Im Wind (durchgezogen) ist die warme Luftschicht dünn; gestrichelt dieselbe Haut beim Gehen durch windstille Luft, die gleich viel Wärme nimmt: die gefühlte Temperatur dieses Modells.",
+        "status": "Bei {{air}} °C und {{wind}} km/h ({{force}}) verliert das Gesicht so viel Wärme wie beim Gehen durch windstille Luft von {{felt}} °C.",
+        "risk": {
+          "none": "Keine Gefahr von Erfrierungen: Die Luft ist über 0 °C, und nur darunter kann Haut erfrieren.",
+          "low": "Geringes Risiko: etwas unangenehmer.",
+          "moderate": "Mässiges Risiko: Wer lange ungeschützt draussen ist, riskiert Unterkühlung und Erfrierungen.",
+          "high": "Hohes Risiko:",
+          "very_high": "Sehr hohes Risiko:",
+          "severe": "Ernstes Risiko:",
+          "extreme": "Extremes Risiko:"
+        },
+        "freeze": "Ungeschützte Haut kann in {{low}} bis {{high}} Minuten erfrieren.",
+        "freeze_under": "Ungeschützte Haut kann in weniger als {{high}} Minuten erfrieren.",
+        "gusts": "Bei anhaltendem Wind über 50 km/h kann es schneller gehen.",
+        "thermometer": "Das Thermometer zeigt {{air}} °C, die Temperatur der Luft – im Wind wie bei Windstille. Es hat keine eigene Wärme, die der Wind forttragen könnte; er bringt es nur schneller auf die Temperatur der Luft."
+      },
+      "beaufort": {
+        "1": "leiser Zug",
+        "2": "leichte Brise",
+        "3": "schwache Brise",
+        "4": "mässige Brise",
+        "5": "frische Brise",
+        "6": "starker Wind",
+        "7": "steifer Wind",
+        "8": "stürmischer Wind",
+        "9": "Sturm",
+        "10": "schwerer Sturm"
+      },
+      "figures": {
+        "felt": "Gefühlte Temperatur",
+        "force": "Windstärke (Beaufort)",
+        "skin": "Haut (Modell)",
+        "loss": "Wärmeverlust (Modell)",
+        "thermometer": "Thermometer im Wind"
+      },
+      "chart": {
+        "title": "Gefühlte Temperatur und Wind",
+        "hint": "Die gefühlte Temperatur nach der Formel gegen den Wind, für Luft von 10 bis −50 °C. Die roten Linien sind die Grenzen der Bänder von Environment Canada: Ab dort kann ungeschützte Haut in so vielen Minuten erfrieren.",
+        "felt": "Gefühlte Temperatur",
+        "wind": "Wind",
+        "air": "Luft {{t}} °C",
+        "here": "Hier ({{air}} °C)",
+        "zone": {
+          "high": "−28: 10–30 min",
+          "very_high": "−40: 5–10 min",
+          "severe": "−48: 2–5 min",
+          "extreme": "−55: < 2 min"
+        }
+      },
+      "model": {
+        "intro": "Ein Thermometer im Wind zeigt nach einer Weile genau die Temperatur der Luft. Ein Gesicht nicht: Es ist innen warm und gibt ständig Wärme ab. Vor der Haut liegt eine dünne Schicht angewärmter Luft; der Wind trägt sie fort, die Haut kühlt ab, und das Gesicht verliert mehr Wärme.",
+        "index": "Die Wetterdienste Kanadas, der USA und Grossbritanniens rechnen seit November 2001 mit dieser Formel, T in °C, V in km/h in 10 m Höhe. Sie gilt bei höchstens 10 °C und ab 4.8 km/h. Bei −5 °C und 30 km/h gibt sie −13.0 °C, bei −20 °C und 30 km/h −32.6 °C, gemeldet als −33: Die Wetterdienste runden auf ganze Grad. Bei 30 km/h macht jedes Grad Luft 1.30 Grad gefühlt.",
+        "path": "Hinter der Formel steht ein Modell eines Gesichts (Bluestein und Osczevski): die Windseite eines Zylinders von 18 cm Durchmesser. Die Wärme fliesst von innen, 38 °C, durch das Gewebe zur Haut und von dort durch Konvektion und Strahlung an die Luft, beide nebeneinander. Das Gewebe hält mit R = 0.091 m²·K/W dagegen, dem 95. Perzentil aus einem Versuch mit zwölf Freiwilligen, passend für weniger Trainierte.",
+        "convection": "Am Gesicht weht zwei Drittel des Winds der Wetterstation, dazu kommt das eigene Gehtempo von 1.34 m/s gegen den Wind. Wie viel Wärme die Luft dabei mitnimmt, sagt die Korrelation von Churchill und Bernstein für einen Zylinder quer im Wind, mit der Luft bei 0 °C (Pr = 0.711): beim blossen Gehen h_c = 10.1 W/(m²·K), bei 30 km/h 27.6.",
+        "radiation": "Dazu strahlt die Haut (ε = 0.98) gegen eine Umgebung so kalt wie die Luft, ohne Sonne: bei −5 °C und 30 km/h h_r = 4.6 W/(m²·K).",
+        "felt": "Die gefühlte Temperatur T_f ist die Temperatur windstiller Luft – nur das Gehtempo –, in der dieselbe Haut gleich viel Wärme verliert. Bei −5 °C und 30 km/h ist die Haut im Modell 6.0 °C warm und verliert 352 W je Quadratmeter; so viel verlöre sie beim Gehen durch windstille Luft von −18.7 °C. Ohne Wind fühlt das Modell genau die Temperatur der Luft.",
+        "differ": "Das Modell hier ist damit 5.7 °C kälter als die Formel. Bluestein und Osczevski rechneten die Konvektion an der Wange, 50° neben der Windrichtung, wo sie etwa so gross ist wie im Mittel über die vorderen 160° des Zylinders. Die Korrelation hier mittelt über den ganzen Zylinder und wächst mit dem Wind schneller. Darum stimmt die Form, nicht die Grösse: Beide werden mit dem Wind kälter, erst steil, dann flacher; bei 5 km/h liegt das Modell 1.8 °C unter der Formel, bei 30 km/h 5.7 °C."
+      },
+      "symbols": {
+        "t_wc": "gefühlte Temperatur (Wind-Chill-Index)",
+        "t": "Temperatur der Luft",
+        "v": "Wind in 10 m Höhe",
+        "q": "Wärmeverlust der Haut je Fläche",
+        "t_i": "Temperatur innen, 38 °C",
+        "r": "Wärmewiderstand des Gewebes, 0.091 m²·K/W",
+        "h_c": "Wärmeübergang durch Konvektion",
+        "h_r": "Wärmeübergang durch Strahlung",
+        "t_s": "Temperatur der Haut",
+        "nu": "Nusselt-Zahl: der Wärmeübergang ohne Einheit",
+        "re": "Reynolds-Zahl",
+        "pr": "Prandtl-Zahl der Luft, 0.711",
+        "k": "Wärmeleitfähigkeit der Luft",
+        "d": "Durchmesser des Zylinders, 0.18 m",
+        "v_face": "Luft am Gesicht",
+        "nu_air": "kinematische Viskosität der Luft",
+        "epsilon": "Emissionsgrad der Haut, 0.98",
+        "sigma": "Stefan-Boltzmann-Konstante",
+        "t_kelvin": "Haut und Luft in Kelvin",
+        "h_0": "Wärmeübergang beim Gehen in windstiller Luft",
+        "t_f": "gefühlte Temperatur des Modells"
+      },
+      "sweet": {
+        "thermometer": "Der Trick: Die gefühlte Temperatur ist keine Temperatur von irgendetwas. Sie ist ein Wärmeverlust, ausgedrückt in Grad. Ein Thermometer im Wind kühlt bis auf die Temperatur der Luft ab, nicht tiefer, nur schneller; ein Gesicht ist innen 38 °C warm, und seine Haut bleibt immer wärmer als die Luft. Erfrieren kann Haut darum nur, wenn die Luft selbst unter 0 °C ist.",
+        "limit": "Und mehr Wind kühlt immer weniger dazu: Bei −5 °C macht der Schritt von 5 auf 10 km/h 2.0 °C aus, der von 30 auf 60 km/h nur 2.7 °C. Das Gewebe unter der Haut bremst: Auch im stärksten Wind verliert das Gesicht bei −5 °C höchstens (38 − T)/R = 473 W je Quadratmeter.",
+        "chart_hint": "Die gefühlte Temperatur bei {{air}} °C gegen den Wind, nach der Formel und nach dem Modell des Gesichts. Ohne Wind fühlt das Modell die Luft; die Formel beginnt bei 4.8 km/h. Beide fallen erst steil, dann flacher, das Modell tiefer. Gestrichelt: die Grenze des Modells in endlosem Wind, {{limit}} °C."
+      },
+      "trick": {
+        "index": "Formel der Wetterdienste",
+        "model": "Modell des Gesichts",
+        "limit": "endloser Wind",
+        "here": "Hier",
+        "felt": "Gefühlte Temperatur",
+        "wind": "Wind"
+      },
+      "computed": {
+        "system": "Hier wird nichts Schritt für Schritt in der Zeit gerechnet. Die gefühlte Temperatur ist die Formel der Wetterdienste, eine geschlossene Formel. Das Modell des Gesichts sucht zwei Gleichgewichte: die Haut, bei der so viel Wärme durch das Gewebe kommt, wie Luft und Strahlung abführen, und die windstille Luft, in der dieselbe Haut gleich viel verliert. Beide findet die Seite wie Bluestein und Osczevski: Sie setzt die letzte Antwort wieder ein, 40-mal, bis sich nichts mehr ändert.",
+        "data": "Die Zahlen des Gesichts stammen von Bluestein und Osczevski: 18 cm, 38 °C innen, 0.091 m²·K/W, 1.34 m/s und zwei Drittel des Winds. Die Luft hat ihre Werte bei 0 °C und 1 bar aus der Engineering ToolBox (ν = 13.49 mm²/s, k = 24.35 mW/(m·K), Pr = 0.711), die Haut ε = 0.98 aus der Tabelle der Wikipedia (0.97 bis 0.999). Die Bänder des Risikos und die Minuten bis zum Erfrieren sind die von Environment Canada, die Windstärken die der Beaufort-Skala.",
+        "check": "Die Tests vergleichen die Formel mit den Tabellen von Bluestein und Osczevski und von Environment Canada und mit der Formel des US-Wetterdienstes in °F und Meilen pro Stunde; die beiden liegen im ganzen Bereich der Seite höchstens 0.11 °F auseinander. Die Tabelle von Environment Canada weicht an einer Stelle ab: Bei −30 °C und 30 km/h nennt sie −45, die Formel gibt −45.6, gerundet −46. Die Tests lösen die Gleichgewichte des Gesichts ein zweites Mal durch Halbieren und prüfen, dass das Modell ohne Wind die Luft fühlt. Gerechnet wird in Ihrem Browser, mit denselben Formeln wie im Rechenkern der Seite.",
+        "left_out": "Weggelassen: die Sonne – die Formel nimmt einen klaren Nachthimmel an, und laut dem US-Wetterdienst kann helle Sonne die gefühlte Temperatur um 10 bis 18 °F (5.6 bis 10 K) heben; wie schnell die Haut auf dem Weg ins Gleichgewicht abkühlt, was die Minuten bis zum Erfrieren bestimmt – sie stammen hier aus den Bändern von Environment Canada, nicht aus einer Rechnung, und laut Bluestein und Osczevski drohen Erfrierungen bei starkem Wind und mässiger Kälte früher als bei schwachem Wind und grosser Kälte mit derselben gefühlten Temperatur; nasse Haut; dass sich die Luft mit ihrer Temperatur ändert; Schutz durch Häuser, Bäume, eine Kapuze oder andere Menschen."
+      }
+    },
+    "checks": {
+      "cases": {
+        "chill": {
+          "chart": {
+            "title": "Die Tabelle bei −5 °C und 30 km/h",
+            "setting": "Luft −5 °C, Wind 30 km/h in 10 m Höhe.",
+            "reads": "Bluestein und Osczevski, Tabelle 2: WCT = 13.12 + 0.6215T − 11.37V^0.16 + 0.3965TV^0.16; bei 30 km/h und −5 °C −13.0. Environment Canada nennt in seiner Tabelle −13.",
+            "why": "Prüft die Formel der Seite an ihrer Wetterlage, wie die Tabelle sie druckt: −12.997 °C gegen −13.0."
+          },
+          "edge": {
+            "title": "Der warme, ruhige Rand der Tabelle",
+            "setting": "Luft 10 °C, Wind 10 km/h.",
+            "reads": "Tabelle 2 von Bluestein und Osczevski: bei 10 km/h und 10 °C 8.6. Wikipedia: Die gefühlte Temperatur ist nur bei höchstens 10 °C und Wind über 4.8 km/h definiert.",
+            "why": "Prüft die Formel am warmen Rand ihres Bereichs: 8.632 °C gegen 8.6, kaum kälter als die Luft."
+          },
+          "canada": {
+            "title": "Ein Beispiel von Environment Canada",
+            "setting": "Luft −20 °C, Wind 30 km/h.",
+            "reads": "Environment Canada: −20 °C und 30 km/h ergeben −33; von −28 bis −39 kann ungeschützte Haut in 10 bis 30 Minuten erfrieren. Wikipedia nennt dasselbe Beispiel.",
+            "why": "Prüft die gefühlte Temperatur, nach der die Seite die Gefahr von Erfrierungen nennt: −32.57 °C, gemeldet −33, im Band «hohes Risiko»."
+          },
+          "nws": {
+            "title": "Dieselbe Formel in Fahrenheit",
+            "setting": "0 °F (−17.8 °C) und 15 mph (24.1 km/h).",
+            "reads": "US-Wetterdienst: Wind chill (°F) = 35.74 + 0.6215T − 35.75V^0.16 + 0.4275TV^0.16, T in °F, V in mph; 0 °F und 15 mph ergeben −19 °F, und ungeschützte Haut kann in 30 Minuten erfrieren.",
+            "why": "Prüft die metrische Formel gegen die amerikanische, die dasselbe Modell mit eigenen gerundeten Zahlen nachbildet: −19.45 °F gegen −19.40 °F. Im ganzen Bereich der Seite liegen die beiden höchstens 0.11 °F auseinander."
+          },
+          "cylinder": {
+            "title": "Die Korrelation für den Zylinder",
+            "setting": "Wind 30 km/h: am Gesicht 6.90 m/s, Re = 92 010.",
+            "reads": "Churchill und Bernstein: Nu = 0.3 + 0.62·Re^(1/2)·Pr^(1/3)/[1 + (0.4/Pr)^(2/3)]^(1/4)·[1 + (Re/282 000)^(5/8)]^(4/5), für Re·Pr ≥ 0.2, auf etwa 20 % genau. Bluestein und Osczevski: ein Zylinder von 18 cm, 1.34 m/s Gehtempo, am Gesicht zwei Drittel des Winds in 10 m. Die Luft bei 0 °C: ν = 13.49 mm²/s, μ = 17.22 µPa·s, c_p = 1.006 kJ/(kg·K), k = 24.35 mW/(m·K).",
+            "why": "Prüft die Nusselt-Zahl, aus der die Seite die Konvektion rechnet: Nu = 203.9, h_c = 27.6 W/(m²·K)."
+          },
+          "face": {
+            "title": "Das Gesicht bei −5 °C und 30 km/h",
+            "setting": "Luft −5 °C, Wind 30 km/h.",
+            "reads": "Bluestein und Osczevski: Q = (38 − T_a)·[0.091 + (h_c + h_r)⁻¹]⁻¹ und Q = (38 − T_s)/0.091 für die Haut im Wind; dann Q = (h_c + h_r)·(T_s − WCT) in windstiller Luft, 1.34 m/s, die Koeffizienten jeweils neu. Haut: ε = 0.97 bis 0.999 (Wikipedia), hier 0.98.",
+            "why": "Prüft die gefühlte Temperatur des Modells: −18.67 °C, 5.7 °C kälter als die Formel, weil die Korrelation über den ganzen Zylinder mittelt, statt an der Wange zu rechnen.",
+            "step": "Die Haut, bei der durch das Gewebe so viel Wärme kommt, wie Konvektion und Strahlung abführen, wird durch 60-maliges Halbieren gefunden; dann ebenso die windstille Luft, in der dieselbe Haut gleich viel verliert. Die Konvektion nach Churchill und Bernstein, die Strahlung εσ(T_s⁴ − T⁴) geteilt durch T_s − T."
+          }
+        }
+      },
+      "symbols": {
+        "chill_Twc": "gefühlte Temperatur (Wind-Chill-Index)",
+        "chill_T": "Temperatur der Luft",
+        "chill_V": "Wind in 10 m Höhe",
+        "chill_TwcF": "gefühlte Temperatur in Fahrenheit",
+        "chill_TF": "Temperatur der Luft in Fahrenheit",
+        "chill_Vm": "Wind in Meilen pro Stunde",
+        "chill_Nu": "Nusselt-Zahl, über den Zylinder gemittelt",
+        "chill_Re": "Reynolds-Zahl des Zylinders",
+        "chill_Pr": "Prandtl-Zahl der Luft",
+        "chill_vface": "Luft am Gesicht",
+        "chill_D": "Durchmesser des Zylinders, 0.18 m",
+        "chill_nu": "kinematische Viskosität der Luft",
+        "chill_air": "dynamische Viskosität, Wärmekapazität und Wärmeleitfähigkeit der Luft",
+        "chill_Q": "Wärmeverlust der Haut je Fläche",
+        "chill_Ts": "Temperatur der Haut",
+        "chill_h": "Wärmeübergang durch Konvektion und Strahlung im Wind",
+        "chill_h0": "dieselben beim Gehen in windstiller Luft",
+        "chill_Tf": "gefühlte Temperatur des Modells"
+      }
+    }
+  }
+}

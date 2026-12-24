@@ -1,0 +1,168 @@
+{
+  "experiments": {
+    "piston": {
+      "view_scene": "The fire piston from the side: tube, piston and the tinder at its tip",
+      "view_chart": "The air's temperature during the push and after it",
+      "view_trick": "The air's hottest against the squeeze, for four pushes of different speed",
+      "at": {
+        "tube": "A narrow tube of glass or metal, closed at one end, and a piston that fits it with a tight seal. In a little hollow at the piston's tip sits a tuft of cotton or char cloth.",
+        "push": "Pushed in hard and fast, the piston squeezes the air to a small part of its volume, and in the glass there is a flash: the cotton has caught fire, from air alone. Pushed in slowly, nothing happens.",
+        "question": "There is no flame and no spark. Where does the heat come from, and how far and how fast must the air be squeezed?"
+      },
+      "play": {
+        "title": "Push and watch",
+        "hint": "Choose the tinder, how far and how fast to push, then push. The drawing shows the push slowed down or sped up; the chart shows the air's temperature against the tinder's.",
+        "push": "Push",
+        "enough": "Just enough",
+        "tinder": "Tinder",
+        "tinders": {
+          "cotton": "Cotton",
+          "paper": "Paper",
+          "charcloth": "Char cloth"
+        },
+        "wall": "Wall",
+        "wall_cools": "takes heat",
+        "wall_insulates": "insulates (ideal)",
+        "ratio": "Squeeze V₀/V",
+        "ratio_hint": "How far the push squeezes the air: 3 means to a third of its volume. The marks: 15 as in UC Santa Barbara's fire syringe, 25 as fire pistons are built (Wikipedia).",
+        "stroke": "Push's time",
+        "stroke_hint": "How long the push takes, at an even speed. The faster, the less heat the wall can take before the end. The mark: a tenth of a second, as on this page.",
+        "bore": "Bore",
+        "bore_hint": "The tube's inside width. A wider bore keeps the air's heat longer, but the same pressure then pushes on a larger piston. The marks: 6.5 mm, the middle of the 6–7 mm Wikipedia gives for small fire pistons, and 14 mm for large ones.",
+        "room": "Room temperature",
+        "room_hint": "The air's at the start, and the wall's. The marks: 20 °C as on this page, 27 °C (300 K) as in Wikipedia's example.",
+        "caption": "The fire piston from the side: the tube closed on the left, the piston pushed in from the right, the tinder at its tip. The air is tinted as hot as it is; the mark under the tube is how far the push goes. The tube is to scale along its length, drawn wider across. The push is shown slowed down or sped up; the clock shows its own time.",
+        "air_short": "Air",
+        "flash": "Flash!",
+        "glow": "Glows",
+        "status": {
+          "lights": "Squeezed to 1/{{ratio}} in {{time}}, the air reaches {{peak}} °C. {{tinder}} needs {{ignition}} °C and catches fire.",
+          "cold": "Squeezed to 1/{{ratio}} in {{time}}, the air reaches only {{peak}} °C. {{tinder}} needs {{ignition}} °C: nothing burns."
+        },
+        "peak": "Air at its hottest",
+        "ideal": "Without loss",
+        "pressure": "Pressure at the end",
+        "force": "Force at the end",
+        "work": "Work of the hand",
+        "lost": "of it into the wall",
+        "least": "Squeeze needed at this push",
+        "least_never": "not even 40",
+        "slowest": "Slowest push that lights it",
+        "slowest_never": "not even the fastest",
+        "slowest_always": "even 20 s",
+        "tau": "Time constant at the start"
+      },
+      "chart": {
+        "caption": "The air's temperature during the push and as long again after it, the piston held: with the wall taking heat (solid) and without loss (dashed). The line is the tinder's ignition temperature; the dot follows the push.",
+        "axis": "°C",
+        "end": "push ends"
+      },
+      "trick": {
+        "caption": "How hot this page's air gets against the squeeze, for pushes of 10 ms, 0.1 s, 1 s and 10 s, and without loss (dashed). The line is cotton's 235 °C.",
+        "axis_ratio": "squeeze"
+      },
+      "model": {
+        "intro": "Squeezing a gas does work on it. If no heat can leave, all of that work stays in the air as heat: it gets hotter, and its pressure rises faster than its volume shrinks. A diesel engine lights its fuel the same way, without a spark. The reverse is on the Magdeburg hemispheres' page: air that expands suddenly cools. The Stirling engine squeezes and expands air in turn.",
+        "adiabatic": "An ideal gas squeezed with no heat crossing its wall keeps T·V^(γ−1) the same. Squeezed to 1/r of its volume, its temperature grows r^(γ−1) times and its pressure r^γ times; γ is 7/5 for air, whose molecules have two atoms.",
+        "adiabatic_numbers": "From 20 °C, squeezed to a third, the air would reach 181.8 °C; to a 25th, as fire pistons are built (Wikipedia: “about 25 to 1”), 789.2 °C and 91.8 bar. Wikipedia's engine cylinder, squeezed 10:1 from 300 K, reaches 753.6 K.",
+        "work": "The work the hand does on the air: without loss, and for comparison at the room's temperature, where the wall takes every bit of it.",
+        "work_numbers": "This page's air, 3.32 cm³, squeezed to a 25th takes 2.21 J without loss and only 1.08 J at the room's temperature: the difference is the heat that stays in the air.",
+        "wall_intro": "But the wall is at the room's temperature, and the air passes its heat to it while it is squeezed. How fast? The page takes the slowest pattern in which heat leaves a closed cylinder through all its walls and lets the air's whole heat drain at its pace (derived: no source states it for a gas being squeezed). Air's conductivity does not depend on its density, only on its temperature (the TPRC's table for air from 100 to 1500 K).",
+        "cooling": "The first law for the air: squeezing heats it at (γ − 1)·T times the share of the volume lost each second; the wall cools it towards the room's temperature with the time constant τ.",
+        "tau": "The time constant: the air's heat in each cubic metre, p/((γ−1)·T), over what the wall draws, the conductivity times the slowest pattern's rate in a cylinder of radius R and of the air column's length ℓ up to the piston.",
+        "tau_numbers": "In this page's piston, 6.5 mm across and 10 cm long, the air at the start loses its warmth with τ = 62 ms; squeezed to a 25th in a tenth of a second, at the end with 0.30 s. Squeezed air holds its heat longer: each cubic centimetre holds 25 times as much heat, drained no faster.",
+        "tinder_intro": "When does the tinder catch? The page says: once the air has been as hot as the tinder's ignition temperature. Cotton fibres ignite at 455 °F, 235 °C (Wikipedia, “Fire piston”); paper at 506 K, 233 °C (Oberlin College's demonstration notes); char cloth, charred like charcoal, at 349 °C, the low end of charcoal's range (Wikipedia, “Char cloth”). Char cloth needs more heat than cotton, but it glows on; cotton flashes and is gone.",
+        "least": "Without loss, the least squeeze that brings the air from T₀ to the tinder's ignition temperature T_z: T·V^(γ−1) held, solved for V₀/V.",
+        "tinder_numbers": "From 20 °C, without loss, cotton needs a squeeze of 3.96, paper 3.91, char cloth 6.56.",
+        "race_numbers": "With the wall taking heat, cotton needs a squeeze of 4.1 in a push of 10 ms, 5.7 in a tenth of a second, 15.7 in a second and 29.4 in three; in ten seconds not even 40 will do. Squeezed 25 times, this page's air lights cotton in a push of up to 2.3 s."
+      },
+      "computed": {
+        "system": "The model is two equations of first order, for the air's temperature and the work done on it, while the volume shrinks at an even pace; after the push the piston is held as long again and only the wall acts.",
+        "equations": "The air's temperature and the hand's work, stepped together. The volume falls along a straight line in the push's time t_s; the pressure follows from the ideal gas law.",
+        "solved": "Solved by the classical Runge–Kutta method in equal steps, at least 480 over the push and none longer than a quarter of the shortest time constant the push can reach; as many again for the hold. The least squeeze and the slowest push are found by halving, forty times: the hottest grows with the squeeze and falls with the push's time. The browser computes the same lines as the server.",
+        "left_out": "Left out: air stirred by the moving piston, which carries heat to the wall faster than still air conducts it, and the first moments, when the air next to the wall cools before the rest. Both make the real loss larger, so the slowest push the page names is an upper bound. The tinder's own warming: cotton must take up heat before it glows, and the air is that hot only for a moment; this is why real fire pistons squeeze some 25 times rather than 4. A leaking seal, the piston slowing as the pressure builds, the glass warming, γ falling at high temperatures, and the burning itself."
+      },
+      "sweet": {
+        "trick": "Squeezing heats the air, the wall cools it: a race. A fast push wins it, as the heat has no time to leave and the air gets nearly as hot as without loss. A slow push loses it: the wall takes the heat as it comes, the air stays near the room's temperature, as Boyle's law has it, and nothing burns. How far the air must be squeezed depends on how fast.",
+        "numbers": "Squeezed to a 25th in a tenth of a second, this page's air reaches 634.1 °C instead of 789.2 °C; of the 1.95 J the hand puts in, 0.19 J has gone into the wall by the end. A bore of 14 mm keeps its heat longer, and cotton then needs a squeeze of only 4.4 in a tenth of a second, but every squeeze takes 4.6 times the force: at 25 the narrow piston already needs 257 N at the end."
+      },
+      "symbols": {
+        "T": "the air's temperature",
+        "T0": "the room's temperature: the air's at the start, and the wall's",
+        "V": "the air's volume",
+        "V0": "the air's volume before the push",
+        "r": "the squeeze, V₀/V",
+        "p": "the air's pressure",
+        "p0": "the room's pressure, 101,325 Pa",
+        "gamma": "air's ratio of heat capacities",
+        "W": "the hand's work without loss",
+        "Wiso": "the work at the room's temperature",
+        "t": "time since the push began",
+        "tau": "the time constant with which the wall drains the air's heat",
+        "k": "air's thermal conductivity at T (TPRC)",
+        "j01": "the first zero of the Bessel function J₀",
+        "R": "the bore's radius",
+        "ell": "the air column's length up to the piston",
+        "L": "the air column's length before the push",
+        "rstar": "the squeeze needed without loss",
+        "Tz": "the tinder's ignition temperature",
+        "Vdot": "how fast the volume changes",
+        "ts": "the push's time"
+      }
+    },
+    "checks": {
+      "cases": {
+        "piston": {
+          "engine": {
+            "title": "Wikipedia's engine: 753.6 K",
+            "setting": "The page's piston without loss, squeezed 10 times from 300 K (26.85 °C).",
+            "reads": "A petrol engine's cylinder: 1 L squeezed to 0.1 L, air as a gas of two-atom molecules with γ = 7/5, from about 300 K and 1 bar: a final temperature of 753 K, or 479 °C. An ideal gas squeezed with no heat crossing keeps T·V^(γ−1) constant.",
+            "why": "Checks the page's steps against the closed form. By hand: 300 K · 10^0.4 = 753.6 K, which the source rounds to 753 K."
+          },
+          "ucsb": {
+            "title": "UC Santa Barbara's fire syringe: 44.31 atm",
+            "setting": "Without loss, squeezed 15 times from 295 K.",
+            "reads": "For air γ = 1.40, and p₂ = p₁(V₁/V₂)^γ. For a compression ratio of 15 the pressure at the bottom of the stroke is (1 atm)(15)^1.40 = 44.3 atm, and the temperature (295 K)(15)^0.40 = 870 K.",
+            "why": "Checks the pressure at the push's end against the source's. By hand: 15^1.4 = 44.31 atmospheres."
+          },
+          "cotton": {
+            "title": "Cotton without loss: 3.956",
+            "setting": "Without loss, from 20 °C, with cotton.",
+            "reads": "Cotton fibres ignite at 455 °F (235 °C) and flash brightly, but do not hold an ember. An ideal gas squeezed with no heat crossing keeps T·V^(γ−1) constant.",
+            "why": "Checks the least squeeze the page finds by halving. By hand: (508.15 K/293.15 K)^(5/2) = 3.956.",
+            "step": "No source gives the squeeze. T·V^(γ−1) held from the room's T₀ to the ignition temperature T_z gives V₀/V = (T_z/T₀)^(1/(γ−1)); 455 °F is 508.15 K."
+          },
+          "work": {
+            "title": "Squeezed 25 times: 2.206 J",
+            "setting": "The page's piston, 6.5 mm and 10 cm, without loss, squeezed 25 times.",
+            "reads": "The work done by the gas is W = ∫P dV, and W = −α·P₁V₁·((V₂/V₁)^(1−γ) − 1), α being the degrees of freedom divided by 2. Fire pistons squeeze about 25 to 1; small ones have a bore of 6–7 mm.",
+            "why": "Checks the work the page adds up step by step against the closed form. By hand: 5/2 · 101,325 Pa · 3.318 cm³ · (25^0.4 − 1) = 2.206 J, the work done on the air."
+          },
+          "slow": {
+            "title": "A slow push: Boyle's 202,650 Pa",
+            "setting": "Squeezed twice in 20 s, the wall taking heat.",
+            "reads": "Pushed slowly, the heat the work makes flows out of the gas into the wall of the tube, and the temperature stays roughly constant; pushed too slowly, the heat goes to the surroundings. Boyle's law: at a constant temperature the product of pressure and volume stays the same, P₁V₁ = P₂V₂.",
+            "why": "Checks that the wall's time constant makes a slow push follow Boyle's law. By hand: 2 · 101,325 Pa = 202,650 Pa; the page ends 0.24 % above it, the air 0.7 K warmer than the room; a hundredth allowed."
+          }
+        }
+      },
+      "symbols": {
+        "piston_T2": "air's temperature after the squeeze",
+        "piston_T1": "air's temperature before it",
+        "piston_V12": "the squeeze, volume before over volume after",
+        "piston_gamma": "air's ratio of heat capacities",
+        "piston_p2": "pressure after the squeeze",
+        "piston_p1": "pressure before it",
+        "piston_r": "least squeeze for the tinder",
+        "piston_Tz": "cotton's ignition temperature",
+        "piston_T0": "the room's temperature",
+        "piston_W": "work done by the gas (negative when squeezed)",
+        "piston_alpha": "degrees of freedom divided by 2",
+        "piston_P1": "pressure before the squeeze",
+        "piston_V1": "volume before the squeeze",
+        "piston_p2_pa": "pressure after the slow squeeze",
+        "piston_p1_pa": "the room's pressure"
+      }
+    }
+  }
+}

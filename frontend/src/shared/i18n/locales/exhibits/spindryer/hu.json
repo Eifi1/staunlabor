@@ -1,0 +1,190 @@
+{
+  "experiments": {
+    "spindryer": {
+      "at": {
+        "machine": "Egy mosógép centrifugál. A ruha szinte mind egyenletesen a dob falán fekszik. Csak egy vizes törölköző tapad az egyik oldalra, és szemben vele nincs semmi, ami kiegyensúlyozná. Minden fordulatnál minden irányba rángatja a dobot.",
+        "play": "Állítsa be, milyen nehéz a törölköző, milyen gyorsan forog a dob, és hogy a géphez van-e csavarozva vagy rugókon lóg. Mikor marad állva a gép, és mikor indul el?"
+      },
+      "view_scene": "A mosógép elölről a padlón: a dob a vizes törölközővel, szaggatottan a kiindulási hely",
+      "view_chart": "A gépházra jutó erő a fordulatszám szerint, csavarozva és rugókon, a határral, amelyet a lábak megtartanak",
+      "view_trick": "Három dob, lassan, a saját ütemében és gyorsan: hol van a dob, és hol a közös tömegközéppont",
+      "scene": {
+        "rpm": "{{rpm}} ford./perc",
+        "place": "a helyén",
+        "left": "{{cm}} cm balra",
+        "right": "{{cm}} cm jobbra"
+      },
+      "chart": {
+        "up": "erő a gépházon, N",
+        "along": "fordulat percenként",
+        "bolted": "csavarozva",
+        "springs": "rugókon",
+        "hold": "a lábak {{n}} N-t tartanak",
+        "caption": "Ami a gépházra jut, ha a dob egyenletesen forog. A szaggatott vonal fölött a lábak megcsúsznak. A pont a gép most."
+      },
+      "trick": {
+        "rpm": "{{rpm}} ford./perc",
+        "centre": "súlypont: {{mm}} mm",
+        "caption": "A törölköző mindig jobbra van, a dob az óramutatóval ellentétesen forog. Kereszt: a tengely nyugalomban. Színes pont: a közös tömegközéppont; alatta körének sugara. A távolságok erősen nagyítva vannak."
+      },
+      "play": {
+        "title": "Centrifugálás",
+        "hint": "Hagyja felpörögni a dobot, egyszer rugókon, egyszer csavarozva. Lassítva látszik, hogyan rángatja a törölköző a dobot.",
+        "caption": "Szaggatottan: a kiindulási hely. A dob kilengése négyszeres nagyításban látszik, legfeljebb a peremig. Gyors forgásnál a törölköző gyűrűvé mosódik.",
+        "mount": "Hogyan van rögzítve a dob?",
+        "mounts": {
+          "springs": "rugókon",
+          "bolted": "csavarozva"
+        },
+        "rpm": "Centrifuga fordulatszáma",
+        "rpm_unit": "ford./perc",
+        "rpm_hint": "Ilyen gyorsan forog a dob, miután a motor felpörgette, másodpercenként 100 fordulattal többre. A jel: a dob saját üteme a rugóin.",
+        "lump": "Törölköző az egyik oldalon",
+        "lump_hint": "A vizes ruha, amelyet szemben semmi sem egyensúlyoz ki. A jel: 0,5 kg, mint egy mosógépekről szóló tanulmányban.",
+        "friction": "A lábak tapadása",
+        "friction_hint": "A súly mekkora részét tudják a lábak oldalra megtartani: 0,3-nál a három tizedét. A jel feltételezett érték.",
+        "damping": "Csillapítás",
+        "damping_hint": "Mennyire fékezik a csillapítók a dobot. 1-nél egy lökés után már nem leng ide-oda. Hasonlítsa össze a 0,1 és a 0,7 jelet.",
+        "stiffness": "A rugók merevsége",
+        "stiffness_hint": "Az összes rugó együtt: ennyi erő kell a dob elmozdításához. Puhább rugókkal lassabb a saját üteme.",
+        "figures": "Egyenletes {{rpm}} ford./perc mellett",
+        "pull_tile": "A törölköző húzása",
+        "kg_tile": "Ennyi tömeg súlya",
+        "force_tile": "Erő a gépházon",
+        "hold_tile": "A lábak megtartanak",
+        "slips_tile": "Először megcsúszik",
+        "never": "1600 ford./percig nem csúszik meg",
+        "swing_tile": "A dob kilengése",
+        "own_tile": "A dob saját üteme",
+        "no_springs": "rugók nélkül nincs",
+        "dry_tile": "A vizet nyomó erő, a súlya hányszorosa",
+        "moisture_tile": "A ruhában maradó víz",
+        "not_listed": "A forrás 1000–1600 ford./percre ad értéket",
+        "status": {
+          "still": "A gép áll. Indítsa el.",
+          "even": "Semmi sem fekszik féloldalasan: a dob nyugodtan jár.",
+          "faster": "A dob gyorsul. A gép áll a helyén.",
+          "slower": "A dob lassul. A gép áll a helyén.",
+          "own": "A dob a saját üteme közelében forog, és nagyobbat leng, mint gyors centrifugálásnál. A gép áll a helyén.",
+          "walks": "A lábak csúsznak: a törölköző időnként erősebben tol, mint amennyit megtartanak.",
+          "jumps": "A törölköző erősebben húz, mint a gép súlya. Egy igazi most ugrálna; a modellben csak csúszik.",
+          "stands": "A gép áll a helyén: {{force}} N jut a gépházra, a lábak {{hold}} N-t tartanak meg.",
+          "wall": "A gép {{wall}} cm-t vándorolt, és a falnál áll."
+        }
+      },
+      "model": {
+        "intro": "A modellben a gépnek két része van: a 26,8 kg-os gépház, valamint a dob az üsttel, a ruhával és a súlyokkal, együtt 40 kg. Egy 0,5 kg-os törölköző a falra tapad, 25 cm-re a tengelytől; a többi ruha egyenletesen oszlik el.",
+        "pull": "Hogy a törölköző a körpályáján maradjon, a dobnak folyton befelé kell húznia. A törölköző ugyanilyen erősen húzza kifelé a dobot. Kétszer olyan gyorsan négyszer olyan erősen.",
+        "pull_numbers": "1400 ford./percnél ez 2687 N, annyi, mint 274 kg súlya. Az egész gép 66,8 kg.",
+        "slip": "A gépházra ható erő is körbejár. Oldalra tolja a gépet, és amikor fölfelé mutat, meg is emeli, így a lábak kevésbé tapadnak. A fordulat legrosszabb pillanatában a lábak addig tartanak, amíg ez az egyenlőtlenség teljesül.",
+        "slip_numbers": "0,3-es súrlódásnál a lábak 188 N-t tartanak meg. Ha a dob csavarozva van, a gép 371 ford./perctől túllépi a határt. A korai gépeknek nem volt rugózásuk. A Wikipédia szerint 300 ford./perccel centrifugáltak, és mégis gyakran rázkódtak. A mi törölközőnk 300 ford./percnél 123 N-nal húz.",
+        "way": "Hogy merre megy a gép, az a forgásiránytól függ. Csavarozott dobbal a modellben arra megy, amerre egy így forgó kerék gurulna, 600 ford./percnél másodpercenként 2,8 cm-t. Rugókon fordítva is lehet: ha 2 kg van az egyik oldalon, 140 ford./percnél a kerék irányába megy, 160-nál a másikba.",
+        "springs": "Ma a dob rugókon lóg, és csillapítók fékezik a mozgását. Így engedhet, és maga is kis körön mozog. A gépházra csak az jut, amit a rugók és a csillapítók továbbadnak.",
+        "swing": "Ennyire leng ki a dob. Az számít, milyen közel van a fordulatszám a dob saját üteméhez. Ha megegyeznek, r értéke 1, és a kilengés nagy. Ha sokkal gyorsabban forog, csak az első tört marad, az pedig már nem függ a fordulatszámtól.",
+        "swing_numbers": "10 kN/m-es rugókkal és 40 kg-mal a saját ütem percenként 151 lengés. Egyenletes 151 ford./percnél a dob 15,6 mm-t leng ki, 1400 ford./percnél csak 3,2 mm-t. Ezért a gép gyorsan túljut ezen a ponton; a modellben így legfeljebb 13 mm lesz. Ilyen kritikus fordulatszámok itt is vannak:",
+        "share": "A törölköző húzásából ennyi jut a gépházra. Ha a dob sokkal gyorsabban forog a saját üteménél, már csak kis része.",
+        "share_numbers": "A csillapítók egyszerre segítenek és ártanak. 0,1-es csillapításnál 151 ford./percnél 159 N jut el, 1400 ford./percnél 67 N. 0,7-nél 151 ford./percnél csak 38 N, 1400 ford./percnél viszont 407 N, és a gép már 641 ford./perctől csúszik. Másképp csillapít egy együtt lengő súly:",
+        "centre": "A dobnak és a törölközőnek közös tömegközéppontja van. Csak a rugók és csillapítók ereje viszi körbe. Ha kevés erő jut a gépházra, a köre is kicsi.",
+        "concrete": "A Wikipédia szerint sok elöltöltős gépben 25 kg-os betontömb van. Ettől a dob nehezebben mozdul. Nélküle itt 40 helyett 15 kg lenne, és 1400 ford./percnél a dob 3,2 mm helyett 8,6 mm-t lengene ki.",
+        "dry": "Ezért centrifugálunk egyáltalán: a víz ennyiszer erősebben nyomul kifelé, a dob lyukain át, mint a saját súlyával.",
+        "dry_numbers": "1400 ford./percnél ez 548-szoros. A Wikipédia szerint 1000 ford./percnél 60 % víz marad a ruhában, 1400-nál 50 % körül, 1600-nál még 45 %, a száraz ruha tömegéhez képest. E pontok között ez az oldal egyenesekkel számol.",
+        "sorting": "A gép maga is védekezik. 60 ford./perctől a ruha a teljes fordulat alatt a falon marad. A Wikipédia szerint egyes gépek centrifugálás előtt először 100, majd 75 ford./perccel forognak, és a motorról olvassák le, mennyire egyenetlenül fekszik a ruha. Aztán fellazítják, és újra próbálják. Ha túl nagy a kiegyensúlyozatlanság, lassabban centrifugálnak, vagy abbahagyják."
+      },
+      "computed": {
+        "system": "A gépet lépésről lépésre számoljuk, másodpercenként 2000 lépéssel. x és y mondja meg, hol van a dob a gépházban, V pedig, milyen gyorsan csúszik a gépház.",
+        "equations": "Az első két sor: a törölköző hajtja a dobot, a rugók visszahúzzák, a csillapítók fékezik. A harmadik: ugyanezek a rugók és csillapítók tolják a gépházat, a lábak pedig ellentartanak. A negyedik: ennél több súrlódást a lábak nem adnak. Amíg a fordulatszám nő, az első két sorhoz egy kis tag járul.",
+        "solved": "A dob lengését a Runge–Kutta-módszer számolja. A súrlódást minden lépésben levonjuk; megállíthatja a gépházat, de nem tolhatja a másik irányba. A motor másodpercenként 100 fordulatot tesz hozzá. A görbék és a kép melletti számok egyenletes forgásra és álló gépre érvényesek; közvetlenül a képletekből jönnek.",
+        "left_out": "A 0,1-es csillapítás, a 0,3-es súrlódás és a motor tempója feltételezett. Itt a gépház csak oldalra csúszhat. Egy igazi gép a lábain el is fordul, és ehhez kisebb fordulatszám is elég; tehát korábban is elindulhat. Ha a törölköző erősebben húz, mint a gép súlya, egy igazi gép ugrálna, itt csavarozott dobbal 692 ford./perctől. A modell a padlón tartja. A dob sosem ütődik a gépházhoz, a törölköző tömege nem változik, az igazi csillapítók pedig inkább súrlódnak."
+      },
+      "sweet": {
+        "trick": "A dob és a törölköző közös tömegközéppontja nem a tengelyen van, hanem kicsit mellette, a törölköző felé. Ha a tengely rögzített, a gépháznak folyton körbe kell rángatnia ezt a pontot. Ha a dob puhán lóg, a tengely engedhet. Gyors forgásnál a tömegközéppont szinte áll, és a dob kering körülötte.",
+        "numbers": "1400 ford./percnél a tömegközéppont csavarozott dobbal 3,1 mm sugarú körön jár, rugókon csak 0,08 mm sugarún. A gépházra 2687 N helyett 67 N jut, a lábak pedig 188 N-t tartanak meg. Útközben azonban van egy pont, ahol a rugók ártanak: 151 ford./percnél 31 N helyett 159 N. Ha több ruha van az egyik oldalon, ez nem elég: 2 kg-mal a modellben a gép felpörgés közben rugókon is megcsúszik, és végül bő 4 cm-re kerül a helyétől.",
+        "resonance": "Hogy mi történik, ha az ütem pontosan egyezik, ezt is megmutatja:"
+      },
+      "symbols": {
+        "F": "a törölköző húzása a dobon",
+        "mu": "a törölköző tömege",
+        "R": "a dob sugara",
+        "omega": "forgási sebesség: 1400 ford./perc 147 rad/s",
+        "FT": "a gépházra jutó erő",
+        "friction": "a lábak súrlódása a padlón",
+        "W": "az egész gép súlya",
+        "M": "a gépház tömege",
+        "m": "a dob tömege üsttel, ruhával és súlyokkal",
+        "g": "nehézségi gyorsulás",
+        "X": "a dob kilengése",
+        "r": "fordulatszám osztva a saját ütemmel",
+        "omega_n": "a dob saját üteme a rugókon",
+        "k": "az összes rugó merevsége együtt",
+        "zeta": "csillapítás; 1-től a dob már nem leng ide-oda",
+        "s": "a közös tömegközéppont körének sugara",
+        "z": "a vizet nyomó erő, a súlya többszörösében",
+        "xy": "a dob helye a gépházban, jobbra és fölfelé",
+        "V": "a gépház sebessége a padlón",
+        "theta": "a törölköző pillanatnyi szöge",
+        "c": "a csillapítók erőssége",
+        "Rf": "a súrlódás, amellyel a lábak ellentartanak"
+      }
+    },
+    "checks": {
+      "cases": {
+        "spindryer": {
+          "pull": {
+            "title": "A törölköző húzása 1400 ford./percnél",
+            "setting": "0,5 kg törölköző, csavarozott dob, súrlódás 0,3, 1400 ford./perc.",
+            "reads": "Wikipédia: az erő a kiegyensúlyozatlanság szorozva a forgási sebesség négyzetével, a kiegyensúlyozatlanság pedig a tömeg szorozva a tengelytől mért távolsággal.",
+            "why": "Azt az erőt ellenőrzi, amelyről szó van: 2687 N. Csavarozott dobnál teljes egészében a gépházra jut."
+          },
+          "dry": {
+            "title": "715-ször olyan nehéz",
+            "setting": "0,5 kg törölköző, 10 kN/m-es rugókon, csillapítás 0,1, súrlódás 0,3, 1600 ford./perc.",
+            "reads": "Wikipédia (de): egy 50 cm-es dobban 1600 ford./percnél a víz a súlya 715-szörösével préselődik ki a ruhából.",
+            "why": "A vizet nyomó erőt ellenőrzi: 715,7. A forrás 715-re kerekít; 0,2 % a megengedett eltérés."
+          },
+          "own": {
+            "title": "A saját ütem: percenként 151",
+            "setting": "0,5 kg törölköző, 10 kN/m-es rugókon, csillapítás 0,1, súrlódás 0,3, 151 ford./perc.",
+            "reads": "Nguyen, Nguyen és Choi (2014) 10 kN/m-rel és 40 kg-mal számol. Azt írják, hogy a mosógépek első rezonanciája 100–200 ford./perc körül van.",
+            "why": "Azt ellenőrzi, hol erősödik fel a dob lengése: 151 ford./percnél, a megadott tartomány közepén."
+          },
+          "swing": {
+            "title": "Ennyire leng ki a dob 300 ford./percnél",
+            "setting": "0,5 kg törölköző, 10 kN/m-es rugókon, csillapítás 0,1, súrlódás 0,3, 300 ford./perc.",
+            "reads": "Ugyanaz a cikk, 13. egyenlet: a kilengés a tömegből, a távolságból, a saját ütemből és a csillapításból.",
+            "why": "A lépésenként számolt futást ellenőrzi: 20 másodpercnyi egyenletes 300 ford./perc után a dob 4,15 mm-t leng ki, ahogy a képlet mondja."
+          },
+          "share": {
+            "title": "Az erős csillapító sok erőt ad tovább",
+            "setting": "0,5 kg törölköző, 10 kN/m-es rugókon, csillapítás 0,7, 1000 ford./perc. Súrlódás 0,8, hogy a gép a helyén maradjon.",
+            "reads": "Ugyanaz a cikk, 10. egyenlet: az erőnek a gépházra jutó része; hozzá a törölköző húzása a Wikipédia szerint.",
+            "why": "A csillapítás árnyoldalát ellenőrzi gyors forgásnál: 291 N jut a gépházra."
+          },
+          "slip": {
+            "title": "371 ford./perctől csúszik",
+            "setting": "0,5 kg törölköző, csavarozott dob, súrlódás 0,3, 400 ford./perc.",
+            "reads": "COMSOL: egy mosógép akkor kezd vándorolni, amikor a padló legnagyobb súrlódása épp elfogy.",
+            "why": "A lépésenként számolt futást ellenőrzi: felezéssel keressük a legkisebb fordulatszámot, amelynél a gépház megmozdul, 370,6. A futás a legrosszabb szöget csak egy lépés pontossággal találja el; 0,1 % a megengedett eltérés.",
+            "step": "Az F erő θ szögben mutat a vízszintes fölé. A lábak addig tartanak, amíg F cos θ ≤ μ(W + F sin θ), vagyis F(cos θ − μ sin θ) ≤ μW. A zárójel értéke legfeljebb √(1 + μ²). Ebből F = μW/√(1 + μ²) = 188 N, és F = m_u R ω² adja a fordulatszámot."
+          }
+        }
+      },
+      "symbols": {
+        "spindryer_F": "a törölköző húzása a dobon",
+        "spindryer_mu": "a törölköző tömege",
+        "spindryer_R": "a dob sugara",
+        "spindryer_omega": "forgási sebesség: 1400 ford./perc 147 rad/s",
+        "spindryer_FT": "a gépházra jutó erő",
+        "spindryer_friction": "a lábak súrlódása a padlón",
+        "spindryer_W": "az egész gép súlya",
+        "spindryer_m": "a dob tömege üsttel, ruhával és súlyokkal",
+        "spindryer_g": "nehézségi gyorsulás",
+        "spindryer_X": "a dob kilengése",
+        "spindryer_r": "fordulatszám osztva a saját ütemmel",
+        "spindryer_k": "az összes rugó merevsége együtt",
+        "spindryer_zeta": "csillapítás; 1-től a dob már nem leng ide-oda",
+        "spindryer_z": "a vizet nyomó erő, a súlya többszörösében",
+        "spindryer_n": "a dob fordulatszáma"
+      }
+    }
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "experiments": {
+    "spring": {
+      "at": {
+        "weight": "Ein Gewicht hängt an einer langen Schraubenfeder. Man zieht es ein Stück nach unten und lässt es los: Es wippt auf und ab.",
+        "trade": "Allmählich wird das Wippen schwächer, und das Gewicht beginnt, sich hin und her zu drehen – bis es nur noch dreht und gar nicht mehr wippt. Dann kommt das Wippen zurück, immer wieder. Bei der Feder dieser Seite dauert das einmal hin und zurück 27.3 s.",
+        "nuts": "Vier Muttern an Armen seitlich des Gewichts lassen sich nach innen und aussen schrauben. Nur an einer Stelle geht das Wippen ganz ins Drehen über."
+      },
+      "view": "Das Gewicht an seiner Feder von vorn, mit den vier Armen und ihren Muttern",
+      "play": {
+        "title": "Das Gewicht ziehen und drehen",
+        "hint": "Ziehen Sie das Gewicht nach unten oder oben, und schieben Sie es zur Seite, um es zu verdrehen; beim Loslassen schwingt es. Oder wählen Sie einen Start. Die Balken zeigen, wie viel der Energie gerade im Wippen und im Drehen steckt.",
+        "let_go": "Loslassen:",
+        "starts": {
+          "down": "Nach unten gezogen",
+          "twisted": "Verdreht",
+          "fast": "Schnellere Eigenform",
+          "slow": "Langsamere Eigenform"
+        },
+        "energy": "Energie im Wippen und im Drehen",
+        "bobbing": "Wippen",
+        "twisting": "Drehen"
+      },
+      "figures": {
+        "bobbing": "Periode des Wippens allein",
+        "twisting": "Periode des Drehens allein",
+        "tuned": "Abgestimmt bei",
+        "beat": "Hin und zurück",
+        "share": "Davon geht ins Drehen"
+      },
+      "change": {
+        "title": "Das Exponat verändern",
+        "hint": "Die Muttern bestimmen, wie träge sich das Gewicht dreht: Weiter aussen dreht es sich langsamer, weiter innen schneller. Nur wenn es sich so schnell dreht, wie es wippt, geht das Wippen ganz ins Drehen über.",
+        "nuts": "Abstand der Muttern von der Achse",
+        "nuts_hint": "Bei 20.0 mm ist die Feder abgestimmt.",
+        "damping": "Dämpfung"
+      },
+      "model": {
+        "intro": "Die Feder wirkt zweimal: Gedehnt zieht sie das Gewicht zurück, verdreht dreht sie es zurück. Eine Schraubenfeder verdreht sich aber auch ein wenig, wenn man sie dehnt, und umgekehrt – diese Kopplung verbindet die beiden Schwingungen.",
+        "equation": "Die beiden Bewegungsgleichungen, wie Berg und Marshall sie schreiben: jede Schwingung für sich und die Kopplung ε, mit der die Dehnung am Gewicht dreht und die Verdrehung an ihm zieht. z zählt hier nach unten.",
+        "inertia": "Das Trägheitsmoment des Gewichts: das des Körpers und das der vier Muttern, jede als Punkt in ihrem Abstand von der Achse. Hier greift man am Exponat ein.",
+        "modes": "Zwei Bewegungen, bei denen Wippen und Drehen im selben Takt bleiben: die Eigenformen. Ihre Kreisfrequenzen sind die Wurzeln dieser Gleichung; jede andere Bewegung ist eine Summe der beiden.",
+        "beat": "Nach unten gezogen, steckt das Gewicht etwa je zur Hälfte in beiden Eigenformen. Sie laufen langsam auseinander und wieder zusammen; in dieser Zeit geht die Energie einmal ins Drehen und zurück ins Wippen."
+      },
+      "symbols": {
+        "z": "wie weit das Gewicht unter seiner Ruhelage steht",
+        "theta": "wie weit es verdreht ist",
+        "m": "die Masse des Gewichts, mit einem Drittel der Feder",
+        "I": "sein Trägheitsmoment um die senkrechte Achse",
+        "k": "die Federkonstante gegen Dehnen",
+        "delta": "die Federkonstante gegen Verdrehen",
+        "epsilon": "die Kopplung zwischen Dehnen und Verdrehen",
+        "I0": "das Trägheitsmoment des Körpers ohne Muttern",
+        "mn": "die Masse einer Mutter, 10 g",
+        "r": "der Abstand der Muttern von der Achse",
+        "omega": "die Kreisfrequenzen der beiden Eigenformen, die schnellere zuerst",
+        "alone": "die Kreisfrequenzen des Wippens allein und des Drehens allein",
+        "beat": "die Zeit, in der die Energie einmal ins Drehen und zurück geht",
+        "c": "die Kopplung, auf Masse und Trägheitsmoment bezogen"
+      },
+      "sweet": {
+        "modes": "Abgestimmt dreht sich das Gewicht allein genau so schnell, wie es allein wippt. Nur dann geht beim Hinüberwandern alles mit – nach einer halben Schwebung wippt das Gewicht nicht mehr und dreht sich nur noch.",
+        "beat": "Mit den Muttern bei {{r}} mm geht die Energie in {{beat}} s einmal ins Drehen und zurück, und etwa {{share}} % davon kommen im Drehen an.",
+        "detuned": "Verstimmt geht nie alles hinüber, nur dieser Anteil: umso weniger, je weiter die beiden Takte auseinanderliegen, gemessen an der Kopplung.",
+        "tuned": "Ganz hinüber geht es mit den Muttern bei {{tuned}} mm. Bei 35 mm kommt nur noch etwa die Hälfte im Drehen an, 48 %, und das Wippen kehrt schon nach 19.9 s zurück."
+      },
+      "chart": {
+        "energy": "Anteil der Energie",
+        "time": "Zeit",
+        "share": "Anteil, der ins Drehen geht",
+        "nuts": "Abstand der Muttern"
+      },
+      "computed": {
+        "system": "Vier Gleichungen erster Ordnung: die Auslenkung, die Verdrehung und ihre Geschwindigkeiten, hier ohne die Dämpfung geschrieben. Der Rechenkern löst sie mit dem Runge-Kutta-Verfahren in Schritten von einer Millisekunde; die Seite tut es mit denselben Schritten, einige Dutzend pro Bild."
+      }
+    },
+    "checks": {
+      "cases": {
+        "spring": {
+          "fast_mode": {
+            "title": "Die schnellere Eigenform",
+            "setting": "Die Feder der Seite, Muttern bei 20 mm, ohne Dämpfung; «Schnellere Eigenform»: 1 rad verdreht und so weit gezogen, wie Gl. (28) es verlangt.",
+            "reads": "In einer Eigenform wippt und dreht das Gewicht im selben Takt, und nichts wandert hinüber. Ihre Kreisfrequenz ω₁ ist die grössere Wurzel von Gl. (7), ihre Periode 2π/ω₁.",
+            "why": "Prüft die Zeitschleife der Seite, die Kopplung ε/2 in beiden Gleichungen und den Start nach Gl. (28): 2.574328 s. Wäre die Kopplung falsch, liefe die Form auseinander, und die Periode stimmte nicht.",
+            "step": "Die erste Quelle gibt die Bewegungsgleichungen, die zweite ω₁ und ω₂, die dritte das Verhältnis z₀/θ₀ einer Eigenform. Zu einer Kreisfrequenz ω gehört die Periode 2π/ω."
+          },
+          "slow_mode": {
+            "title": "Die langsamere Eigenform",
+            "setting": "Dieselbe Feder, «Langsamere Eigenform»: 1 rad verdreht und so weit nach oben geschoben, wie Gl. (29) es verlangt.",
+            "reads": "Die zweite Eigenform: Wippen und Drehen im selben Takt, nur gegenläufig gekoppelt. Ihre Kreisfrequenz ω₂ ist die kleinere Wurzel von Gl. (7), ihre Periode 2π/ω₂.",
+            "why": "Prüft dasselbe an der langsameren Form: 2.842581 s. Zusammen mit der schnelleren legt sie beide Wurzeln fest, also auch die Schwebung.",
+            "step": "Wie bei der schnelleren Eigenform, mit ω₂ und Gl. (29)."
+          },
+          "beat": {
+            "title": "Hin und zurück",
+            "setting": "Dieselbe Feder, «Nach unten gezogen»; die Kachel «Hin und zurück».",
+            "reads": "Die Energie wandert mit der Schwebung der beiden Eigenformen, ω_B = ω₁ − ω₂: einmal ins Drehen und zurück in 2π/ω_B.",
+            "why": "Prüft die Formel der Seite für die beiden Raten gegen Gl. (7), so wie sie gedruckt ist, mit ε²/mI unter der Wurzel: 27.27920 s.",
+            "step": "Die erste Quelle gibt ω₁ und ω₂, die zweite ω_B = ω₁ − ω₂ als Schwebungsfrequenz; zu ihr gehört die Zeit 2π/ω_B."
+          },
+          "measured": {
+            "title": "So schnell wie gemessen",
+            "setting": "Dieselbe Feder: Berg und Marshalls eigenes Pendel, m, k, δ und I wie gemessen, ε aus ihrer Messung; «Nach unten gezogen».",
+            "reads": "Berg und Marshall massen an ihrem Pendel ω_B = 0.232 rad/s: Die Energie wandert in 2π/ω_B = 27.08 s ins Drehen und zurück.",
+            "why": "Prüft das Modell an einem wirklichen Pendel: 27.28 s gerechnet, 0.7 % neben der Messung. Ihr ε ist mit ω = 2.31 rad/s aus der Messung bestimmt, k/m gibt 2.33 rad/s; beides liegt in ihren ±0.02 rad/s. Erlaubt sind 2 %."
+          },
+          "energy": {
+            "title": "Die Energie bleibt erhalten",
+            "setting": "Dieselbe Feder, «Nach unten gezogen», 2 cm; nach 60 s, 60 000 Schritten.",
+            "reads": "Ohne Dämpfung bleibt die Energie gleich, Bewegung und Spannung zusammen. Am Anfang ist es nur die Dehnung, ½k·z₀² = 0.56 mJ.",
+            "why": "Prüft die Zeitschleife und dass die Kopplung in beiden Gleichungen zu ihrer Energie ½εzθ passt: 0.560000 mJ am Anfang und nach 60 s, auf 10⁻¹⁰ gleich.",
+            "step": "Die Quelle gibt die Lagrange-Funktion L = T − V mit V = ½kz² + ½δθ² + ½εzθ; die Energie ist T + V."
+          }
+        }
+      },
+      "symbols": {
+        "spring_T1": "Periode der schnelleren Eigenform",
+        "spring_T2": "Periode der langsameren Eigenform",
+        "spring_omega12": "Kreisfrequenzen der beiden Eigenformen",
+        "spring_omega2": "Kreisfrequenz der langsameren Eigenform",
+        "spring_omega_z": "Kreisfrequenz des Wippens allein, im Quadrat",
+        "spring_omega_theta": "Kreisfrequenz des Drehens allein, im Quadrat",
+        "spring_epsilon": "Kopplung zwischen Dehnen und Verdrehen",
+        "spring_z0": "Auslenkung am Start, nach unten",
+        "spring_theta0": "Verdrehung am Start",
+        "spring_T_beat": "Zeit für einmal ins Drehen und zurück",
+        "spring_omega_B": "Schwebungsfrequenz",
+        "spring_omega_B_measured": "gemessene Schwebungsfrequenz",
+        "spring_E": "Energie des Gewichts und der Feder",
+        "spring_z": "Auslenkung nach unten",
+        "spring_theta": "Verdrehung",
+        "spring_k": "Federkonstante gegen Dehnen",
+        "spring_delta": "Federkonstante gegen Verdrehen",
+        "spring_pull": "wie weit das Gewicht am Start nach unten gezogen ist"
+      }
+    }
+  }
+}

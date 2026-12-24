@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "rotor": {
+      "at": {
+        "motor": "Pompe, ventilatori e macchine utensili contengono spesso un motore senza contatti striscianti. Al centro c’è una ruota di barre metalliche unite tra loro ai due capi. Tocca solo i suoi cuscinetti: nessun filo vi entra.",
+        "coils": "Attorno alla ruota stanno delle bobine avvitate. In ognuna scorre corrente alternata, in ognuna un po’ più tardi che nella precedente.",
+        "you": "Qui vede il campo che ne nasce. Lei carica la ruota, scambia due fili e toglie bobine."
+      },
+      "view_scene": "A sinistra il motore di fronte: bobine su un anello, al centro una freccia per il campo e la ruota con una barra colorata; a destra le correnti nelle bobine e le velocità",
+      "view_torque": "La coppia del motore a ogni velocità, il carico e il punto attuale",
+      "view_kinds": "La coppia con tre, due e una bobina: solo con una è nulla da ferma",
+      "scene": {
+        "currents": "Correnti nelle bobine",
+        "field": "Campo: {{n}}/min",
+        "swings": "Campo: oscilla soltanto",
+        "wheel": "Ruota: {{n}}/min",
+        "pulls": "Motore: {{n}} Nm",
+        "brakes": "Carico: {{n}} Nm",
+        "slowed": "rallentato 25 volte"
+      },
+      "chart": {
+        "axis_speed": "Velocità della ruota, giri/min",
+        "load": "tratteggiato: carico",
+        "torque_caption": "Quanto forte tira il motore a ogni velocità, a sinistra all’indietro, a destra in avanti. Il punto è la ruota adesso. Si assesta dove la curva scende ripida e incrocia il carico.",
+        "kind_3": "3 bobine",
+        "kind_2": "2 bobine",
+        "kind_1": "1 bobina",
+        "kinds_caption": "Le stesse bobine con correnti ugualmente forti: tutte e tre, due ad angolo retto, una sola. Con una sola la coppia da ferma è nulla."
+      },
+      "play": {
+        "title": "Bobine, campo e ruota",
+        "hint": "Confronti la freccia del campo con la barra colorata della ruota. Poi aumenti il carico, scambi due fili o lasci una sola bobina.",
+        "push": "Spingere",
+        "coils": "Bobine alimentate",
+        "three": "Tre",
+        "two": "Due",
+        "one": "Una",
+        "wires": "Fili",
+        "wires_right": "In ordine",
+        "wires_swapped": "Due scambiati",
+        "caption": "Sottile il campo di ogni bobina, spessa la loro somma; la linea tratteggiata è il percorso della punta. Il grosso punto colorato è una barra della ruota: resta indietro rispetto alla freccia, più in fretta sotto carico.",
+        "load": "Carico",
+        "load_hint": "Un freno che trattiene sempre con la stessa forza. Il segno di destra, 65,9 Nm, è il carico nominale: quanto il motore del nostro esercizio deve tirare in modo continuo.",
+        "most": "Forza del motore: coppia massima",
+        "most_hint": "La coppia più grande che riesce a dare con tre bobine. Con meno bobine è minore, perché il campo è più debole.",
+        "slip": "Ritardo alla massima trazione: scorrimento critico",
+        "slip_hint": "Tanto resta indietro la ruota quando il motore tira di più. Se le barre conducono peggio, il valore è maggiore: il motore parte con più forza, ma sotto carico resta più indietro.",
+        "field": "Il campo gira",
+        "field_swings": "oscilla soltanto",
+        "wheel": "Ruota a regime",
+        "too_heavy": "carico eccessivo",
+        "lag": "Ritardo (scorrimento)",
+        "start": "Trazione da fermo",
+        "strongest": "Trazione massima",
+        "run_up": "L’avvio dura",
+        "run_up_note": "da fermo al 95 % della velocità finale, non rallentato",
+        "run_up_none": "non parte da solo",
+        "status": {
+          "against": "Il campo ora gira contro la ruota e la frena.",
+          "hums": "Il campo va solo avanti e indietro, la ruota è ferma. La spinga, più volte se è sotto carico.",
+          "one_heavy": "Una sola bobina non supera {{most}} Nm. Con questo carico non serve nemmeno spingere.",
+          "starts": "Da fermo il motore tira più di quanto il carico freni: la ruota parte.",
+          "stays": "La ruota è ferma: da fermo il motore tira solo con {{start}} Nm e il carico trattiene di più. Una volta in moto, lo reggerebbe.",
+          "heavy": "La ruota è ferma. Questo motore non supera {{most}} Nm a nessuna velocità.",
+          "free": "Senza carico, in questo calcolo la ruota raggiunge del tutto il campo. Una ruota vera ha sempre un po’ d’attrito e resta un poco indietro.",
+          "run": "La ruota fa {{n}} giri al minuto, {{less}} in meno del campo. Con questo ritardo il motore tira esattamente quanto il carico frena.",
+          "run_only": "La ruota fa {{n}} giri al minuto, {{less}} sotto i 3000 della rete, e regge il carico. Da ferma così non partirebbe.",
+          "faster": "Il motore tira più di quanto il carico freni: la ruota accelera.",
+          "slower": "Il carico frena più di quanto il motore tiri: la ruota rallenta."
+        }
+      },
+      "model": {
+        "sum_intro": "Il campo di una bobina punta sempre lungo il suo asse. Con la corrente alternata cresce, cala e si inverte, ma non gira. Se tre bobine sono distanziate di un terzo di cerchio e la corrente di ciascuna arriva un terzo di periodo più tardi, la somma è qualcosa di nuovo.",
+        "sum": "Ogni bobina porta il suo campo lungo il proprio asse, ognuna a suo tempo. La somma è ugualmente forte in ogni istante, una volta e mezza una sola bobina, e fa un giro per periodo.",
+        "sum_numbers": "Con 50 periodi al secondo sono 3000 giri al minuto. Se si scambiano due fili, le correnti arrivano nell’ordine inverso e il campo gira al contrario. Bastano anche due bobine ad angolo retto, se la seconda corrente arriva un quarto di periodo più tardi; il loro campo è forte come quello di una sola bobina.",
+        "halves_intro": "Una bobina sola non crea un campo rotante. Ma la sua oscillazione si può scrivere altrettanto bene come due campi che girano l’uno contro l’altro.",
+        "halves": "Due frecce lunghe la metà girano ugualmente veloci in versi opposti. Di traverso alla bobina si annullano; lungo la bobina resta esattamente il suo andirivieni. Su una ruota ferma entrambe agiscono allo stesso modo, nei due versi: resta ferma.",
+        "slip_intro": "Quando il campo passa davanti alla ruota, spinge una corrente nelle sue barre, come in un generatore. Su una corrente in un campo magnetico agisce una forza, che tira la ruota dietro al campo. Se la ruota fosse altrettanto veloce, nulla le passerebbe più davanti: niente corrente, niente forza. Perciò deve restare indietro.",
+        "slip": "Lo scorrimento dice quale parte della velocità del campo manca alla ruota: 0 vuol dire altrettanto veloce, 1 vuol dire ferma. Più coppie di poli, cioè più gruppi di bobine lungo il giro, rendono il campo più lento.",
+        "slip_numbers": "Con una, due e tre coppie di poli il campo a 50 Hz fa 3000, 1500 e 1000 giri al minuto. Sotto il carico nominale la ruota qui fa 2900 giri, uno scorrimento del 3,3 %. Nei motori veri, secondo la Wikipedia tedesca, è per lo più dall’1 all’8 %.",
+        "kloss": "La formula di Max Kloss. Dapprima la coppia cresce con il ritardo, allo scorrimento critico è massima, poi cala di nuovo: la corrente nelle barre aumenta ancora, ma arriva sempre più in ritardo.",
+        "kloss_numbers": "Con i valori iniziali il motore tira al massimo con 132 Nm, da fermo solo con 32 Nm. Un carico intermedio lo regge se è già in moto, ma non riesce ad avviarlo. Se il carico supera la coppia massima, la ruota si ferma. Con uno scorrimento critico del 40 % tirerebbe da fermo con 91 Nm, ma sotto il carico nominale avrebbe l’11 % di scorrimento invece del 3,3 %.",
+        "real": "I veri motori a gabbia partono con più forza di questa formula. Nel modello è, da fermo, circa la metà del carico nominale; per un tipo americano diffuso Wikipedia indica dal 75 al 275 %. Le loro barre hanno una forma tale che la rapida corrente alternata dell’avvio usa solo il bordo e lì trova più resistenza.",
+        "homopolar": "La forza su una corrente in un campo magnetico, senza alcun campo rotante, la mostra",
+        "coins": "Anche lì un campo magnetico in movimento trascina metallo che non tocca:"
+      },
+      "computed": {
+        "steps": "Le correnti e il campo si calcolano direttamente per ogni istante. La velocità della ruota segue passo per passo dal suo slancio, a passi di al massimo mezzo millesimo di secondo.",
+        "motion": "Quanto il motore tira più di quanto il carico freni fa accelerare la ruota. Più la ruota ha inerzia, più lentamente accade. Una ruota ferma è trattenuta dal carico finché il motore non è più forte.",
+        "chosen": "Coppia massima e scorrimento critico vengono da un esercizio svolto dell’Università di Rostock. Il suo motore ha due coppie di poli e fa 1450 giri al minuto; qui ne ha una, perché campo e disegno vadano di pari passo. Scelta nostra è il momento d’inerzia di 0,05 kg·m²: da esso dipende che con i valori iniziali l’avvio fino al 95 % della velocità finale duri 0,33 s.",
+        "left_out": "Tralasciati: che il ferro si magnetizza solo fino a un certo punto; le perdite nelle bobine; le correnti brusche all’accensione; e il tremolio di un motore con una sola bobina. In quello vero le correnti della ruota in moto indeboliscono il mezzo campo che gira all’indietro; qui resta ugualmente forte."
+      },
+      "sweet": {
+        "trick": "Niente nel motore spinge la ruota. A girare è solo il campo magnetico: le bobine sono forti una dopo l’altra, e così il massimo corre in cerchio, come una ola attraversa uno stadio anche se ognuno resta al suo posto. Il campo suscita una corrente nella ruota stessa e la tira a sé per mezzo di quella. Funziona solo finché la ruota è più lenta del campo: deve sempre restare un po’ indietro, e di più sotto carico.",
+        "wires": "Tre bobine hanno un altro vantaggio: in ogni istante le loro correnti sommate danno zero. Ciò che entra da un filo torna dagli altri. Perciò bastano tre fili e non ne serve un quarto per il ritorno.",
+        "one": "Con una bobina sola, da fermo tutto si annulla. Ma se la ruota gira già, il mezzo campo che l’accompagna tira più dell’altro: accelera ancora, in qualunque verso la si sia spinta. Perciò i motori di questo tipo, collegati a una presa comune, hanno bisogno di un aiuto per partire, spesso un secondo avvolgimento con un condensatore.",
+        "history": "Galileo Ferraris mostrò nel 1885 un modello con due bobine ad angolo retto e lo pubblicò nel 1888. Indipendentemente da lui, Nikola Tesla aveva un motore simile nel 1887 e ottenne i brevetti nel 1888. La ruota di barre collegate, il rotore a gabbia, la inventò nel 1889 Michail Dolivo-Dobrovol’skij."
+      },
+      "symbols": {
+        "B": "campo di tutte le bobine insieme",
+        "Bhat": "campo massimo di una sola bobina",
+        "t": "tempo",
+        "s": "scorrimento: quota di cui la ruota è più lenta del campo",
+        "sk": "scorrimento critico: quello della trazione massima",
+        "Mk": "coppia massima del motore",
+        "M": "coppia del motore",
+        "J": "momento d’inerzia della ruota, 0,05",
+        "f": "frequenza della corrente alternata, 50 Hz",
+        "k": "numero della bobina: 0, 1, 2",
+        "ek": "freccia di lunghezza 1 lungo l’asse della bobina k",
+        "phi": "angolo percorso dalla corrente dal suo massimo, 2πft",
+        "ephi": "freccia di lunghezza 1, ruotata dell’angolo φ rispetto all’asse della bobina",
+        "n0": "velocità del campo",
+        "n": "velocità della ruota",
+        "p": "numero di coppie di poli, qui 1",
+        "omega": "velocità angolare della ruota",
+        "ML": "coppia del carico"
+      }
+    },
+    "checks": {
+      "cases": {
+        "rotor": {
+          "field": {
+            "title": "Tre bobine: un campo di 1,5",
+            "setting": "Tre bobine, i fili in ordine, 10 Nm di carico, il motore iniziale; calcolato un decimo di periodo dopo il massimo della prima bobina.",
+            "reads": "Insieme il campo è una volta e mezza il massimo di una sola bobina.",
+            "why": "Verifica che i tre campi siano sommati correttamente. Il valore è lo stesso in ogni istante."
+          },
+          "rated": {
+            "title": "Sotto il carico nominale manca il 3,3 %",
+            "setting": "Tre bobine, 65,9 Nm di carico, coppia massima 131,8 Nm, scorrimento critico 12,4 %, la ruota già in moto.",
+            "reads": "Per il motore da 1450 giri al minuto l’esercizio di Rostock dà il 3,3 % di scorrimento nominale e il 12,4 % critico.",
+            "why": "Verifica dove si assesta la ruota sotto carico. A mano: 0,124 · (2 − √3) = 3,32 %. L’esercizio arrotonda a una cifra."
+          },
+          "start": {
+            "title": "Da fermo: 32,29 Nm",
+            "setting": "Tre bobine, 33 Nm di carico, coppia massima 131,8 Nm, scorrimento critico 12,4 %, da ferma. Questo carico è appena troppo grande: la ruota resta ferma.",
+            "reads": "Da fermo lo scorrimento è 1. L’esercizio di Rostock dà per questo una coppia di avvio di 32,29 Nm.",
+            "why": "Verifica la curva al suo inizio. A mano 32,19 Nm, perché qui lo scorrimento critico è arrotondato al 12,4 %."
+          },
+          "curve": {
+            "title": "Un punto della curva: 146,4 Nm",
+            "setting": "Tre bobine, coppia massima 182,6 Nm, scorrimento critico 10 %; calcolato al 20 % di scorrimento, 2400 giri al minuto. Il pulsante imposta il motore e 60 Nm di carico.",
+            "reads": "La soluzione di Darmstadt dà una tabella della curva di questo motore; al 20 % di scorrimento riporta 146,4 Nm.",
+            "why": "Verifica la curva oltre la sua cima. A mano 2 · 182,6/2,5 = 146,1 Nm; la soluzione ha calcolato con 183 Nm arrotondati."
+          },
+          "one": {
+            "title": "Una bobina sola: al massimo 12,7 Nm",
+            "setting": "Una bobina, 12 Nm di carico, coppia massima con tre bobine 131,8 Nm, scorrimento critico 12,4 %, la ruota già in moto.",
+            "reads": "Dei due mezzi campi uno trascina e l’altro frena. Resta la differenza.",
+            "why": "Verifica il calcolo con due campi opposti. A mano 14,64 · (1 − 0,132) = 12,72 Nm.",
+            "step": "Ogni mezzo campo ha un terzo della forza che tre bobine raggiungono insieme, e la coppia cresce con il quadrato del campo: un nono. Se rispetto all’uno la ruota ha lo scorrimento s, rispetto all’altro ha 2 − s."
+          },
+          "run_up": {
+            "title": "L’avvio senza carico: 0,262 s",
+            "setting": "Tre bobine, nessun carico, coppia massima 131,8 Nm, scorrimento critico 12,4 %, da ferma fino al 5 % di scorrimento.",
+            "reads": "Senza carico tutta la coppia accelera la ruota. Il tempo fino al 95 % della velocità del campo si può allora calcolare a mano.",
+            "why": "Verifica il calcolo passo per passo su tutto l’avvio. Con il nostro momento d’inerzia sono 0,262 s.",
+            "step": "Senza carico, J·ω₀ per la diminuzione dello scorrimento al secondo è uguale alla coppia. Dividendo per la formula di Kloss e sommando dallo scorrimento 1 a 0,05, una parte dà un quadrato, l’altra un logaritmo."
+          }
+        }
+      },
+      "symbols": {
+        "rotor_B": "campo di tutte le bobine insieme",
+        "rotor_Bhat": "campo massimo di una sola bobina",
+        "rotor_s": "scorrimento: quota di cui la ruota è più lenta del campo",
+        "rotor_sk": "scorrimento critico: quello della trazione massima",
+        "rotor_Mk": "coppia massima del motore",
+        "rotor_M": "coppia del motore",
+        "rotor_J": "momento d’inerzia della ruota, 0,05",
+        "rotor_MN": "carico nominale come coppia, metà della coppia massima",
+        "rotor_MA": "coppia da fermo",
+        "rotor_t": "tempo di avvio",
+        "rotor_omega0": "velocità angolare del campo",
+        "rotor_s1": "scorrimento alla fine dell’avvio, 0,05"
+      }
+    }
+  }
+}

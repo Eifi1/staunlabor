@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "titration": {
+      "at": {
+        "glass": "Nel bicchiere ci sono 25 millilitri di acido con un po’ di fenolftaleina disciolta, un colorante che nell’acido è incolore. Sopra pende un tubo con soda caustica, una base. La base è il contrario dell’acido: quando si incontrano, si annullano.",
+        "drip": "Aprite il rubinetto. Per cinquecento gocce non si vede nulla. Poi ne cade ancora una, e tutto il bicchiere è rosa.",
+        "why": "Chi conta le gocce sa poi quanto acido c’era nel bicchiere. Non tutti i coloranti vanno bene: provate l’acido acetico, quello dell’aceto, con il metilarancio. Il bicchiere qui è calcolato; ogni goccia vi si distribuisce subito."
+      },
+      "view_scene": "Un bicchiere sotto un tubo con rubinetto, il liquido nel colore del colorante; accanto, il pH secondo le gocce di base",
+      "view_trick": "Le gocce prima e dopo il salto, una per una: sopra, quanto acido resta, sotto, il pH",
+      "scene": {
+        "drops": "Gocce: {{n}}"
+      },
+      "chart": {
+        "equal": "altrettanto",
+        "axis": "gocce di base"
+      },
+      "trick": {
+        "acid": "acido rimasto",
+        "lye": "base in eccesso",
+        "ph": "pH",
+        "axis": "gocce di base",
+        "caption": "Le ultime dieci gocce prima della 500 e le prime dieci dopo, in acido cloridrico con fenolftaleina. Sopra, ciò che avanza, contato in gocce; sotto, il pH, ogni punto nel colore del bicchiere."
+      },
+      "play": {
+        "title": "Goccia a goccia",
+        "hint": "Lasciate gocciolare la base. Il rubinetto scorre prima veloce, alla fine goccia a goccia, e si chiude appena metà del colorante è virata. Aperto un’altra volta, continua.",
+        "before": "Poco prima",
+        "one": "+1 goccia",
+        "acid": "Acido",
+        "acids": {
+          "hydrochloric": "Acido cloridrico (forte)",
+          "acetic": "Acido acetico (debole)"
+        },
+        "indicator": "Colorante",
+        "indicators": {
+          "phenolphthalein": "Fenolftaleina",
+          "bromothymol": "Blu di bromotimolo",
+          "methyl_orange": "Metilarancio"
+        },
+        "drops": "Gocce di base",
+        "drops_hint": "Una goccia è 0,05 mL. La base è sempre concentrata quanto l’acido.",
+        "volume": "Acido nel bicchiere",
+        "volume_hint": "Il doppio di acido richiede il doppio di gocce. Ogni modifica comincia con un bicchiere nuovo.",
+        "strength": "Concentrazione di acido e base",
+        "strengths": {
+          "0": "0,1 mol/L",
+          "1": "10 volte meno",
+          "2": "100 volte meno"
+        },
+        "caption": "A sinistra il bicchiere, nel colore che il colorante ha a questo pH. A destra il pH secondo le gocce; la striscia lungo l’asse mostra il colore a ogni pH. Tratteggio verticale: tanta base quanto acido.",
+        "ph_tile": "pH",
+        "share_tile": "Colorante virato",
+        "step_tile": "Aumento del pH con la prossima goccia",
+        "lye_tile": "Base nel bicchiere",
+        "acid_tile": "Acido versato",
+        "counted_tile": "Acido letto dal colore",
+        "counted_note": "appena il colorante vira",
+        "status": {
+          "start": "Ancora nessuna goccia di base: pH {{ph}}. La prima lo alzerà di {{step}}.",
+          "waiting": "Dopo la goccia {{n}}: pH {{ph}}. La prossima lo alzerà di {{step}}.",
+          "turning": "Dopo la goccia {{n}}: pH {{ph}}, ed è virato il {{share}} % del colorante. La prossima goccia alzerà il pH di {{step}}.",
+          "sharp": "È stata la goccia {{n}}: ha portato il pH da {{from}} a {{to}}. Prima era virato il {{before}} % del colorante, ora il {{after}} %.",
+          "gradual": "Con la goccia {{n}} è virata metà del colorante. Un decimo era virato già alla goccia {{begun}}: qui non è stata una sola goccia.",
+          "gradual_start": "Con la goccia {{n}} è virata metà del colorante. Un decimo o più era virato già prima della prima: qui non è stata una sola goccia.",
+          "after": "Dopo la goccia {{n}}: pH {{ph}}. Il colorante è virato alla goccia {{turned}}; l’acido nel bicchiere bastava per {{equal}}.",
+          "at_once": "Senza alcuna base è già virato il {{share}} % del colorante: per questo acido non va bene.",
+          "after_at_once": "Dopo la goccia {{n}}: pH {{ph}}. Il colorante era virato già senza base; l’acido nel bicchiere bastava per {{equal}} gocce."
+        }
+      },
+      "model": {
+        "intro": "Nell’acqua un acido libera ioni idrogeno: atomi di idrogeno a cui manca l’elettrone, scritti H⁺. Più ce ne sono in un litro, più è acido. La soda caustica porta ioni sodio (Na⁺) e ioni idrossido (OH⁻). H⁺ e OH⁻ insieme diventano acqua. Così ogni goccia di base toglie all’acido la stessa quantità.",
+        "ph": "Il pH non indica la quantità degli ioni, ma la loro potenza di dieci. Uno in più significa dieci volte meno H⁺.",
+        "ph_numbers": "L’acido cloridrico parte da pH 1,00. Dopo la goccia 499 ne resta ancora un cinquecentesimo, in quasi il doppio di acqua, e il pH è appena 4,00.",
+        "balance": "Una soluzione nel suo insieme non ha carica: gli ioni positivi e negativi si compensano. A⁻ è ciò che resta dell’acido senza il suo H⁺, cloruro per l’acido cloridrico, acetato per l’acido acetico.",
+        "parts": "Il sodio arriva solo con la base. Nell’acqua OH⁻ e H⁺ moltiplicati danno sempre K_w. L’acido cloridrico cede tutto il suo H⁺, e allora l’ultima frazione è 1; l’acido acetico ne cede solo una parte.",
+        "jump": "Con la goccia 500 nel bicchiere c’è tanta base quanto acido: pH 7,00. La goccia 501 non trova più acido che la annulli. È diluita circa mille volte in 50 mL d’acqua, e anche così dà pH 10,00. Dalla goccia 499 alla 501, [H⁺] scende a un milionesimo.",
+        "half": "È l’equazione di Henderson e Hasselbalch, K_a scritta in altro modo. HA è l’acido che ha ancora il suo H⁺. Se ce n’è tanto con quanto senza, il pH è uguale al pK_a.",
+        "half_numbers": "L’acido acetico ha pK_a 4,756. All’inizio il suo pH è 2,88, non 1,00: solo l’1,3 % ha ceduto il suo H⁺. A metà strada, dopo la goccia 250, il pH è 4,76, e lì una goccia lo alza meno che altrove, di 0,0035. Una miscela così si chiama tampone. Con la goccia 500 il pH è 8,73, non 7: resta acetato, che si riprende un po’ di H⁺ dall’acqua.",
+        "dye": "Il colorante è esso stesso un acido debole. Con H⁺ ha un colore, senza H⁺ un altro; f è la parte senza. La fenolftaleina può cedere due H⁺ ed è rosa solo senza entrambi. Per il blu di bromotimolo e il metilarancio conta un solo passo, e la parentesi scompare.",
+        "dye_numbers": "A pH 8,3, dove le tabelle fanno cominciare il viraggio della fenolftaleina, in questo modello è rosa l’1 %; a pH 10 il 74 %. Per questo, a 0,1 mol/L, colora entrambi gli acidi con una sola goccia. Il metilarancio è già virato a metà a pH 3,47. Nell’acido cloridrico ciò accade alla goccia 497, poco prima del salto; nell’acido acetico già alla goccia 23.",
+        "count": "A questo serve una titolazione: il numero di gocce fino al viraggio dice quanto era concentrato l’acido.",
+        "count_numbers": "501 gocce da 0,05 mL danno qui 2,505 mmol di acido; ne erano stati versati 2,500. La goccia di troppo vale lo 0,2 %. Per confronto: l’aceto in commercio ha per lo più da 5 a 6 g di acido acetico in 100 mL, da otto a dieci volte più della soluzione qui."
+      },
+      "computed": {
+        "system": "Qui nulla è calcolato a piccoli passi. A ogni numero di gocce corrisponde un’equazione con un’incognita, h = [H⁺], ed è la stessa prima del salto, durante e dopo.",
+        "root": "Tutte le cariche insieme danno zero. F cresce con h, perciò c’è esattamente una soluzione. Per l’acido cloridrico l’ultima frazione è 1.",
+        "solved": "La si trova dimezzando: tra pH −1 e pH 15 il computer prende il centro, vede dal segno di F da che parte sta la soluzione e dimezza di nuovo, 56 volte.",
+        "table": "Il manuale «Chemistry 2e» di OpenStax calcola gli stessi due bicchieri con un’approssimazione propria per ogni tratto. I suoi 38 valori e quelli della pagina differiscono al massimo di 0,02; per l’acido acetico prende pK_a 4,74.",
+        "left_out": "È tralasciato il mescolamento: in un bicchiere vero c’è un lampo rosa dove cade la goccia, finché non si agita. Sono tralasciati anche l’anidride carbonica dell’aria, che rende l’acqua un po’ acida, temperature diverse da 25 °C, la base che prende il colorante stesso, e il fatto che gli ioni si ostacolano; uno strumento segna perciò valori un po’ diversi. Che il colorante conti come virato a metà lo stabilisce la pagina: un primo rosa si può vedere prima."
+      },
+      "sweet": {
+        "trick": "Ogni goccia toglie la stessa quantità di acido, la prima come l’ultima. Ma il pH e il colorante non seguono quanto manca, bensì la frazione a cui scende H⁺. All’inizio una goccia è un cinquecentesimo dell’acido. Alla fine è tutto ciò che resta.",
+        "numbers": "La prima goccia alza il pH dell’acido cloridrico di 0,0017. La goccia 499 dimezza ciò che resta e lo alza di 0,30. La goccia 500 prende il resto: 3,00 in un colpo. La goccia 501 non incontra più acido, e la sua base alza il pH di altri 3,00. Poi torna la calma. In soluzioni cento volte più diluite il salto è minore: lì la goccia 501 porta il pH solo da 7,00 a 8,00, e la fenolftaleina diventa rosa a poco a poco."
+      },
+      "symbols": {
+        "pH": "quanto è acido: sotto 7 acido, sopra 7 basico (a 25 °C)",
+        "H": "ioni idrogeno in un litro, in moli (1 mol sono 6,02·10²³ particelle)",
+        "Na": "ioni sodio della base",
+        "OH": "ioni idrossido",
+        "A": "acido che ha ceduto il suo H⁺",
+        "c": "concentrazione della base e dell’acido versato",
+        "n": "gocce di base",
+        "v": "una goccia, 0,05 mL",
+        "V": "acido versato",
+        "Kw": "prodotto ionico dell’acqua, 10⁻¹⁴ a 25 °C",
+        "Ka": "con quale facilità l’acido cede il suo H⁺",
+        "pKa": "K_a scritta come il pH: −log₁₀ K_a",
+        "HA": "acido che ha ancora il suo H⁺",
+        "f": "parte del colorante che è virata",
+        "K12": "lo stesso di K_a per il primo e il secondo H⁺ del colorante; per la fenolftaleina pK 9,05 e 9,50",
+        "ca": "concentrazione dell’acido, quella cercata",
+        "nf": "gocce fino al viraggio del colorante",
+        "F": "carica che avanzerebbe"
+      }
+    },
+    "checks": {
+      "cases": {
+        "titration": {
+          "before": {
+            "title": "Due gocce di meno: pH 3,70",
+            "setting": "25 mL di acido cloridrico, 0,1 mol/L; 498 gocce di base, 24,9 mL.",
+            "reads": "OpenStax: la base consuma altrettanto acido; ciò che resta si divide per tutto il volume. Sono 0,01 mmol in 49,9 mL. La tabella del libro riporta 3,70.",
+            "why": "Verifica il pH poco prima del salto. Il libro tralascia gli ioni dell’acqua; qui la differenza è meno di un milionesimo."
+          },
+          "after": {
+            "title": "Due gocce di troppo: pH 10,30",
+            "setting": "25 mL di acido cloridrico, 0,1 mol/L; 502 gocce di base, 25,1 mL.",
+            "reads": "OpenStax: dopo il salto conta la base che avanza: pH = 14 + log [OH⁻]. Sono 0,01 mmol in 50,1 mL. La tabella del libro riporta 10,30.",
+            "why": "Verifica il pH subito dopo il salto. Quattro gocce dopo il primo esempio è più alto di 6,6."
+          },
+          "vinegar": {
+            "title": "L’acido acetico non finisce a 7",
+            "setting": "25 mL di acido acetico, 0,1 mol/L; 500 gocce di base, 25 mL.",
+            "reads": "OpenStax: con tanta base quanto acido resta solo acetato, 0,05 mol/L. Toglie H⁺ all’acqua: [OH⁻]² = (K_w/K_a)·0,05. Il libro calcola con pK_a 4,74 e trova 8,72.",
+            "why": "Verifica che il salto dell’acido debole stia più in alto. La pagina prende pK_a 4,756, che dà 8,73. È ammesso circa il triplo di quanto pesa l’approssimazione del libro."
+          },
+          "half": {
+            "title": "A metà strada: pH 4,76",
+            "setting": "25 mL di acido acetico, 0,1 mol/L; 250 gocce di base, 12,5 mL.",
+            "reads": "OpenStax: metà dell’acido acetico è diventata acetato, ce n’è tanto dell’uno quanto dell’altro e il logaritmo è zero. Wikipedia: pK_a = 4,756.",
+            "why": "Verifica il tratto piatto della curva. L’acido cede da sé ancora un po’ di H⁺, e questo sposta il pH di 0,0005."
+          },
+          "thin": {
+            "title": "Cento volte più diluito: solo pH 8,00",
+            "setting": "25 mL di acido cloridrico, 0,001 mol/L; 501 gocce di base altrettanto diluita.",
+            "reads": "Wikipedia: con pochissimo acido o base contano anche gli ioni dell’acqua. OpenStax: a 25 °C K_w = 10⁻¹⁴.",
+            "why": "Verifica quanto diventa piccolo il salto nelle soluzioni diluite: la stessa goccia sopra porta il pH a 10,00. Esatto salvo arrotondamenti.",
+            "step": "Avanza una goccia di base, d = 0,001·0,05/50,05 mol/L. L’acqua aggiunge tanti H⁺ quanti OH⁻. Se x è tutto l’OH⁻, allora [H⁺] = x − d, e x·(x − d) = K_w. È un’equazione di secondo grado."
+          },
+          "pink": {
+            "title": "Tre quarti di rosa con una goccia",
+            "setting": "25 mL di acido cloridrico, 0,1 mol/L, fenolftaleina; 501 gocce di base.",
+            "reads": "Wikipedia: la fenolftaleina è incolore finché ha un H⁺ e rosa senza entrambi; i suoi pK_a sono 9,05 e 9,50. Il rapporto tra le forme segue il pH.",
+            "why": "Verifica il colore del bicchiere alla goccia 501: il 74 % del colorante è rosa, una goccia prima non era quasi nulla.",
+            "step": "L’equazione di un passo, due volte di seguito: con un H⁺ c’è K₁/h volte tanto colorante quanto con due, e senza H⁺ di nuovo K₂/h volte tanto. La parte senza H⁺ è allora K₁K₂/(h² + K₁h + K₁K₂)."
+          }
+        }
+      },
+      "symbols": {
+        "titration_pH": "quanto è acida la soluzione",
+        "titration_OH": "ioni idrossido",
+        "titration_Kw": "prodotto ionico dell’acqua, 10⁻¹⁴",
+        "titration_Ka": "costante di acidità dell’acido acetico, 10⁻⁴·⁷⁵⁶",
+        "titration_c": "concentrazione di acido e base all’inizio",
+        "titration_pKa": "−log₁₀ K_a dell’acido acetico, 4,756",
+        "titration_A": "acetato",
+        "titration_HA": "acido acetico che ha ancora il suo H⁺",
+        "titration_x": "ioni idrossido nel bicchiere",
+        "titration_d": "base in eccesso",
+        "titration_f": "parte del colorante che è rosa",
+        "titration_h": "ioni idrogeno dopo la goccia 501, 1,001·10⁻¹⁰",
+        "titration_K12": "le due costanti di acidità della fenolftaleina, 10⁻⁹·⁰⁵ e 10⁻⁹·⁵⁰"
+      }
+    }
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "babble": {
+      "at": {
+        "book": "Schlagen Sie ein Buch irgendwo auf und schreiben Sie drei Buchstaben ab. Schlagen Sie es anderswo auf, suchen Sie dieselben drei und schreiben Sie den Buchstaben dahinter, der dort folgt. Und so weiter, immer mit den letzten drei. Was entsteht, hat niemand geschrieben, und doch klingt es wie eine Sprache.",
+        "page": "Hier nimmt Ihnen ein Würfel das Blättern ab. Das Buch sind vier Märchen der Brüder Grimm, auf Deutsch oder auf Englisch. Sie bestimmen, wie viele Buchstaben der Würfel zurückschaut: keinen, drei oder bis zu acht.",
+        "history": "So beschrieb es Claude Shannon 1948 in «A Mathematical Theory of Communication». Mit zwei Buchstaben davor erhielt er: IN NO IST LAT WHEY CRATICT FROURE BIRS. Schon 1913 hatte Andrei Markow die ersten 20 000 Buchstaben von Puschkins «Eugen Onegin» durchgezählt: wie oft auf einen Vokal wieder ein Vokal folgt und wie oft ein Konsonant."
+      },
+      "view_paper": "Das Blatt mit den zuletzt gewürfelten Zeilen; darunter als Balken die Chancen, mit denen das letzte Zeichen fiel",
+      "view_trick": "Diagramm: je mehr Gedächtnis, desto mehr Wörter stehen auch im Text, und ab fünf Buchstaben wächst der abgeschriebene Anteil",
+      "odds": {
+        "even": "Alle Zeichen haben die gleiche Chance",
+        "alone": "So oft steht jedes Zeichen im Text",
+        "after": "Das folgt im Text auf «{{before}}»"
+      },
+      "play": {
+        "title": "Der Würfel schreibt",
+        "hint": "Stellen Sie ein, wie viele Buchstaben der Würfel zurückschaut, und lesen Sie. Mit «+1» fällt er ein einziges Mal.",
+        "step": "Einen Buchstaben würfeln",
+        "shuffle": "Neu würfeln",
+        "restart": "Leeres Blatt",
+        "text": "Gezählt in",
+        "texts": {
+          "german": "Märchen, deutsch",
+          "english": "Märchen, englisch",
+          "abra": "Ein Wort"
+        },
+        "sources": {
+          "german": "Gezählt sind {{signs}} Zeichen: «Hänsel und Grethel», «Rothkäppchen», «Dornröschen» und «Der Froschkönig», in der Rechtschreibung von 1857.",
+          "english": "Gezählt sind {{signs}} Zeichen: dieselben vier Märchen in der englischen Übersetzung von Margaret Hunt, 1884.",
+          "abra": "Gezählt sind {{signs}} Zeichen: «abrakadabra» und ein Leerschlag. Das lässt sich von Hand nachprüfen."
+        },
+        "memory": "Buchstaben zurück",
+        "memory_hint": "Das Gedächtnis des Würfels: Nach so vielen Buchstaben richtet sich der nächste.",
+        "even": "Alle Zeichen gleich oft",
+        "even_note": "Der Würfel kennt nur das Alphabet, nicht den Text.",
+        "caption": "Umrandet: worauf der Würfel schaute. Gelb: was dann fiel. Unterstrichen: Wörter, die im gewählten Text nicht vorkommen. Farbig hinterlegt: mindestens 20 Zeichen am Stück abgeschrieben. ␣ ist der Leerschlag.",
+        "status": {
+          "running": "Der Würfel schreibt. Halten Sie ihn an, um einen Wurf genau anzusehen.",
+          "blank": "Das Blatt ist leer, der Würfel bereit.",
+          "start": "«{{before}}» ist abgeschrieben, von einem Wortanfang im Text. Ab hier wird gewürfelt.",
+          "even": "«{{sign}}» ist gefallen, eines von {{places}} Zeichen mit gleicher Chance.",
+          "alone": "«{{sign}}» ist gefallen. Im Text steht es an {{number}} von {{places}} Stellen.",
+          "drawn": "«{{sign}}» ist gefallen. Im Text folgt es auf «{{before}}» an {{number}} von {{places}} Stellen.",
+          "settled": "Auf «{{before}}» folgt im Text immer «{{sign}}», an allen {{places}} Stellen. Der Würfel hatte keine Wahl.",
+          "once": "«{{before}}» steht nur einmal im Text, und dort folgt «{{sign}}». Der Würfel hatte keine Wahl."
+        },
+        "open": "Seiten des Würfels",
+        "open_note": "So viele hätte ein fairer Würfel, der gleich viel offenlässt: {{bits}} Bit.",
+        "settled": "Ohne Wahl",
+        "settled_note": "der Stellen im Text: Dort ist nur ein Zeichen möglich",
+        "known": "Bekannte Wörter",
+        "known_note": "der gewürfelten Wörter stehen auch im Text",
+        "copied": "Abgeschrieben",
+        "copied_note": "des Blattes, je mindestens 20 Zeichen am Stück"
+      },
+      "trick": {
+        "known": "Bekannte Wörter",
+        "copied": "Abgeschrieben",
+        "memory": "Buchstaben zurück"
+      },
+      "sweet": {
+        "words": "Schaut der Würfel nicht zurück, würfelt er Buchstabensalat. Schaut er drei Buchstaben zurück, stehen schon etwa zwei von drei seiner deutschen Wörter auch in den Märchen, von den englischen drei von vier. Der Rest klingt nur so: «müdiglink», «hänselbst», «wünschläger». Manches unbekannte Wort gibt es trotzdem, wie «spielt»; es kommt bloss in den vier Märchen nicht vor.",
+        "caption": "Gemessen an je 20 000 gewürfelten Zeichen, in Prozent. Durchgezogen: deutsch, gestrichelt: englisch. Als abgeschrieben zählt, was mindestens 20 Zeichen lang genau so im Text steht.",
+        "copy": "Bei vier Buchstaben sind rund neun von zehn Wörtern bekannt, und fast nichts ist abgeschrieben. Mehr Gedächtnis macht den Würfel nicht klüger, nur treuer: Bei sechs Buchstaben ist mehr als ein Viertel des Blattes abgeschrieben, in Stücken von mindestens 20 Zeichen, bei acht knapp neun Zehntel. Eine Folge von acht Buchstaben steht in einem so kurzen Text meist nur einmal, und dann gibt es nichts zu würfeln.",
+        "sentence": "Kann der Zufall also einen Satz schreiben? Dieser Würfel trifft Wörter und kurze Wendungen. Wo sich ein langes Stück wie ein richtiger Satz liest, hat er vor allem abgeschrieben. Was ein Satz bedeutet, steht in keiner seiner Tabellen."
+      },
+      "model": {
+        "intro": "Die Seite zählt, welches Zeichen im Text auf welche Buchstaben folgt. Gross und klein, Kommas und Punkte fallen weg; es bleiben die Buchstaben und der Leerschlag. Das ß ist als ss geschrieben.",
+        "odds": "Die Chance für das Zeichen x nach den Buchstaben w: der Anteil der Stellen mit w, an denen x folgt.",
+        "odds_numbers": "Im deutschen Text steht «sch» an 231 Stellen. An 61 davon folgt ein l, das sind 26 %. Auf q folgt immer u.",
+        "chain": "Der nächste Buchstabe hängt so nur von den letzten paar ab. Eine solche Folge heisst Markow-Kette. In Markows Zählung folgte auf einen Vokal nur in 13 % der Fälle wieder ein Vokal, auf einen Konsonanten in 66 %.",
+        "open": "Wie viel die Buchstaben davor im Mittel offenlassen, in Bit. Ein fairer Würfel mit s Seiten lässt gleich viel offen.",
+        "open_numbers": "Kennt der Würfel nur das Alphabet des deutschen Textes, hat er 29 Seiten. Weiss er, wie oft jedes Zeichen vorkommt, sind es noch 16.9, mit einem Buchstaben davor 8.6, mit dreien 3.2 und mit achten 1.2.",
+        "shannon": "Shannon fand 1951 für Englisch mit Leerschlag 4.03 Bit, wenn nur die Häufigkeit zählt, 3.32 mit einem Buchstaben davor und 3.1 mit zweien. Die vier englischen Märchen geben 4.01, 3.12 und 2.32. Sie sind eben nicht das ganze Englisch: Ihr Wortschatz ist klein, und ein kurzer Text kennt wenige Fälle.",
+        "many": "So viele Folgen von m Zeichen sind mit A verschiedenen Zeichen möglich.",
+        "many_numbers": "Mit 29 Zeichen gibt es 707 281 Folgen von vier. Der deutsche Text hat nur 36 213 Stellen, und darin kommen 5775 verschiedene Vierergruppen vor. Mit jedem Buchstaben mehr wird die Tabelle 29-mal so gross und fast überall leer.",
+        "words": "Shannon würfelte auch mit ganzen Wörtern, jedes nach dem Wort davor: THE HEAD AND IN FRONTAL ATTACK ON AN ENGLISH WRITER THAT THE CHARACTER OF THIS POINT.",
+        "today": "Auch die Sprachmodelle von heute führen einen Text Stück für Stück weiter und wählen das nächste nach Chancen. Sie schlagen diese aber nicht in einer Tabelle nach: Ein Netz, an sehr viel mehr Text trainiert, berechnet sie auch für Anfänge, die noch nirgends standen."
+      },
+      "computed": {
+        "draw": "Der Würfel wählt unter allen Stellen, an denen w im Text steht, eine aus, jede mit gleicher Chance. Er schreibt das Zeichen, das dort folgt. So machte es Shannon mit dem Buch.",
+        "ring": "Der Text ist dafür zum Ring geschlossen: Auf sein Ende folgt sein Anfang. So geht es an jeder Stelle weiter. Auf die Dauer kommt jede Folge aus Gedächtnis und nächstem Buchstaben so oft vor wie im Text selbst.",
+        "same": "Verschieben Sie den Regler, schreibt der Würfel das Blatt mit denselben Zufallszahlen neu. «Neu würfeln» nimmt andere.",
+        "left_out": "Weggelassen sind Satzzeichen, Grammatik über die paar Buchstaben hinaus und jeder Sinn. Dass 20 Zeichen am Stück als abgeschrieben gelten, ist eine Wahl dieser Seite; mit einer anderen Grenze verschiebt sich die Kurve."
+      },
+      "symbols": {
+        "pxw": "Chance, dass x auf w folgt",
+        "nwx": "so oft folgt im Text x auf w",
+        "nw": "so oft steht w im Text",
+        "F": "was ein Zeichen im Mittel offenlässt",
+        "pwx": "Anteil der Stellen im Text, an denen w steht und x folgt",
+        "s": "Seiten eines fairen Würfels, der gleich viel offenlässt",
+        "M": "Anzahl möglicher Folgen",
+        "A": "Anzahl verschiedener Zeichen",
+        "m": "Länge der Folge",
+        "j": "Nummer der gewählten Stelle, von 0 an gezählt",
+        "u": "Zufallszahl von 0 bis unter 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "babble": {
+          "even": {
+            "title": "Ein Würfel mit 27 Seiten",
+            "setting": "Englische Märchen, alle Zeichen gleich oft.",
+            "reads": "26 Buchstaben und der Leerschlag sind 27 Zeichen. Sind alle gleich wahrscheinlich, lässt jedes log₂ 27 = 4.755 Bit offen; Shannons Tabelle nennt 4.76.",
+            "why": "Prüft das Alphabet: Shannons 27 Zeichen kommen alle auch in den Märchen vor."
+          },
+          "letters": {
+            "title": "Häufige und seltene Buchstaben",
+            "setting": "Englische Märchen, keinen Buchstaben zurück.",
+            "reads": "Jedes Zeichen zählt so oft, wie es vorkommt. Shannon erhielt für Englisch mit Leerschlag 4.03 Bit, die vier Märchen geben 4.01.",
+            "why": "Prüft die Häufigkeiten: Vier Märchen verteilen die Buchstaben fast wie Shannons Tabelle."
+          },
+          "pairs": {
+            "title": "Einen Buchstaben zurück",
+            "setting": "Englische Märchen, einen Buchstaben zurück.",
+            "reads": "Ist der Buchstabe davor bekannt, bleiben bei Shannon 3.32 Bit offen. Die Märchen lassen mit 3.12 etwas weniger offen.",
+            "why": "Prüft die Paare. Der Abstand ist grösser als bei einzelnen Buchstaben, denn die vier Märchen sind ein kurzer Text mit kleinem Wortschatz."
+          },
+          "e": {
+            "title": "Wie oft das e fällt",
+            "setting": "Englische Märchen, keinen Buchstaben zurück.",
+            "reads": "Shannon würfelte das E mit der Chance 0.12, seinem Anteil im Englischen. In den Märchen sind 13.3 % der Buchstaben ein e, Leerschläge nicht mitgezählt.",
+            "why": "Prüft den häufigsten Buchstaben an der Zahl, mit der Shannon selbst würfelte."
+          },
+          "abra": {
+            "title": "Abrakadabra von Hand",
+            "setting": "Ein Wort, einen Buchstaben zurück.",
+            "reads": "Nur nach a gibt es eine Wahl: zweimal b, je einmal k, d und der Leerschlag. Das a steht an 5 von 12 Stellen. Zusammen sind das 0.80 Bit.",
+            "why": "Prüft das Zählen an einem Text, den man ganz überblickt.",
+            "step": "Die Quelle beschreibt das Würfeln nach dem Buchstaben davor. Das Wort und die Rechnung sind von dieser Seite: Nach a sind die Chancen ⅖, ⅕, ⅕ und ⅕, an den übrigen sieben Stellen gibt es keine Wahl."
+          },
+          "fork": {
+            "title": "Eine einzige Gabelung",
+            "setting": "Ein Wort, zwei Buchstaben zurück.",
+            "reads": "Zwei Buchstaben davor lassen nur nach «ra» eine Wahl: k oder Leerschlag, je einmal. Das betrifft 2 von 12 Stellen mit je einem Bit, im Mittel ein Sechstel Bit.",
+            "why": "Prüft, dass mehr Gedächtnis weniger offenlässt. Ab fünf Buchstaben bleibt gar nichts mehr offen, und der Würfel schreibt nur noch ab.",
+            "step": "Die Quelle beschreibt das Würfeln nach den zwei Buchstaben davor. Das Wort und die Rechnung sind von dieser Seite."
+          }
+        }
+      },
+      "symbols": {
+        "babble_F": "was ein Zeichen im Mittel offenlässt; die Zahl unten ist um eins grösser als die Zahl der Buchstaben davor",
+        "babble_p": "Anteil des Zeichens x am Text",
+        "babble_pwx": "Anteil der Stellen, an denen w steht und x folgt",
+        "babble_pxw": "Chance, dass x auf w folgt",
+        "babble_q": "Anteil des e an den Buchstaben",
+        "babble_ne": "Anzahl e im Text",
+        "babble_n": "Anzahl Buchstaben im Text, ohne Leerschläge"
+      }
+    }
+  }
+}

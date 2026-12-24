@@ -1,0 +1,146 @@
+{
+  "experiments": {
+    "snake": {
+      "at": {
+        "row": "Sixty dice, thrown and laid out in a long row: a snake. Start on one of the first six, read its eyes and count on by as many dice. Read the eyes there and count on again, until the next count would run past the end: that is your last die.",
+        "other": "Someone else starts on another of the first six and counts the same way. Almost always they end on your last die.",
+        "trick": "So a magician can name your last die without knowing where you started: he counts from the first die himself."
+      },
+      "view": "The row of dice laid out as a snake from the head at the top left, each die with its eyes; the paths’ hops as arcs, each path’s last die ringed, the die where all the paths meet lit",
+      "play": {
+        "title": "Throw and count",
+        "hint": "Tick the dice the paths start on, among the first {{count}}, or click them in the row; each path is drawn hop by hop. “New row” throws the next row; ten, a hundred or a thousand rows more count how often the paths end on the same die. The same rows fall the same way every time.",
+        "starts": "Start on die",
+        "all": "All {{count}}",
+        "new": "New row",
+        "throw": "Throw {{batch}} rows",
+        "caption": "Row {{row}} of the run: {{dice}} dice from the head at the top left, the starts on the first {{count}}. Arcs: each path’s hops; ringed: the last dice; lit: where all the paths meet. Schematic.",
+        "status_one": "Row {{row}}: the path from die {{start}} ends on die {{last}}.",
+        "status_met": "Row {{row}}: the paths from dice {{starts}} meet on die {{meet}} and all end on die {{last}}.",
+        "status_apart": "Row {{row}}: the paths from dice {{starts}} end on {{count}} different dice: {{lasts}}.",
+        "expected": "Computed exactly for a row of this length: the chance that the paths from the dice ticked end on the same die, and that the paths from all {{count}} starts do."
+      },
+      "figures": {
+        "rows": "Rows thrown",
+        "together": "Rows with one last die",
+        "share": "Share of the rows (%)",
+        "chance": "Chance, these starts (%)",
+        "all": "Chance, all {{count}} starts (%)"
+      },
+      "length": {
+        "title": "The row’s length",
+        "hint": "The chance that the paths end on the same die, against the number of dice in the row: from the dice ticked, and from all {{count}} starts. Dashed: the row as set.",
+        "these": "The dice ticked",
+        "all": "All {{count}} starts",
+        "dice": "Dice in the row",
+        "value": "Ending on one die (%)",
+        "now": "this row"
+      },
+      "change": {
+        "title": "Change the snake",
+        "hint": "Lengthen or shorten the row, or take other dice. A longer row keeps its dice and gets new ones at the tail.",
+        "dice": "Dice in the row",
+        "die": "Die",
+        "die_option": "d{{sides}}",
+        "status": "A path steps {{mean}} dice on average; the paths start on the first {{count}} dice."
+      },
+      "model": {
+        "intro": "Two paths that land on the same die read the same eyes from then on: they go on together, to the same last die. So all that matters is whether they meet before the row ends.",
+        "step": "A path steps as far as its die shows, on average the mean of the faces: 3.5 dice for a six-sided die.",
+        "hop": "Until they meet, the path behind takes the next step. It lands on one of the six dice ahead of it, each as likely as the others, and the path in front stands on one of them: each such step meets it with the chance 1/6, whatever came before.",
+        "landing": "The chance that a path lands on a given die settles quickly on one over the mean step: a path lands on two dice in seven.",
+        "numbers": "In a row of sixty dice, two paths make about 2 · 60/3.5 ≈ 34 steps between them, each with its chance of 1/6. The paths from dice 1 and 5 end on the same die with a chance of 99.6 %, all six with 99.1 %. In a row of twenty, all six do so only with 58.8 %; in a row of thirty, with 83.8 %.",
+        "fade": "Far enough down the row, each further die multiplies the chance to stay apart by the same factor: 0.908 with six-sided dice, so it halves every 7.2 dice."
+      },
+      "symbols": {
+        "step": "mean step: how many dice a path moves on average",
+        "a": "eyes a die shows",
+        "s": "faces of the die",
+        "hop": "chance that one step lands on the other path’s die",
+        "u": "chance that the path from the first die lands on die n",
+        "n": "the die’s place in the row",
+        "q": "chance that the paths do not all end on the same die",
+        "N": "dice in the row",
+        "alpha": "rate at which that chance falls, per die",
+        "C": "a factor set by the starts"
+      },
+      "computed": {
+        "system": "Nothing here moves by a differential equation. The page computes the chance exactly, with a Markov chain over the gaps between the paths (the leapfrog chain of Lagarias, Rains and Vanderbei): its state is how far each path stands ahead of the last one, and how many dice the front one still has ahead of it.",
+        "chain": "For two paths: the last one steps by a = 1 … s, each with the chance 1/s. Onto the other’s die, they are one. Short of it, the gap shrinks. Past it, the other is now behind, and the front one has fewer dice ahead; a step past the end of the row leaves the paths apart for good, which the last term counts.",
+        "q": "chance that the two paths never land on the same die",
+        "d": "gap: how many dice the front path stands ahead",
+        "m": "dice the front path still has ahead of it",
+        "a": "eyes of the die the last path stands on",
+        "s": "faces of the die",
+        "many": "With more paths the state is the set of their gaps: at most 2⁵ = 32 sets for six starts on six-sided dice, 2¹¹ for twelve. A die no path has stood on is a fresh, fair throw, so the chain is exact. The chance to stay apart is computed as itself, not as one minus the chance to meet, so it keeps its digits where it is tiny.",
+        "random": "The rows come from a seeded random generator (Mulberry32, on 32-bit whole numbers). Row k of the run is thrown from the seed plus k, its dice in order. The same seed gives the same row in your browser, in the page’s engine and in its tests.",
+        "face": "The generator’s i-th number becomes the eyes of the i-th die.",
+        "ai": "eyes of die i",
+        "ui": "i-th number of the random generator, from 0 to below 1",
+        "check": "The page’s tests throw every possible row of a few dice and count, in whole numbers, how often the paths end together; they hold the chain to the paper’s tables for cards valued 1 to 10, and the thrown rows to the exact chance within three standard errors. It is computed in your browser, with the same formulas as in the page’s engine.",
+        "left_out": "Left out: dice that do not fall fairly or are laid out of order, and a visitor who miscounts. And a real deck of cards, whose cards are not independent of each other as dice are: for 52 cards the paper finds the difference under one per cent."
+      },
+      "sweet": {
+        "trick": "The trick: it is a card trick, Martin Kruskal’s. A visitor secretly picks one of the first cards of a shuffled deck and counts on through it by the cards’ values; the magician counts too, from the first card, and names the visitor’s last card. He is right because the two paths almost always meet. Starting on the first card is his best choice.",
+        "magician": "Magician right (%)",
+        "landing": "Path from die 1 ends on the last die (%)",
+        "factor": "Chance to stay apart, factor per die",
+        "halving": "Halves every … dice",
+        "cards": "With ten-sided dice, a row of 52 stands for a deck of 52 cards valued 1 to 10: there the magician misses 15.1 % of the time, as Lagarias, Rains and Vanderbei computed. With six-sided dice in a row of sixty, he is right 99.7 % of the time: the shorter the steps, the sooner the paths meet.",
+        "chart_hint": "The magician’s chance to miss against the row’s length, logarithmic, for each die. Straight lines: the chance falls by the same factor with every die, the more slowly the larger the die.",
+        "misses": "Magician misses",
+        "halves": "It halves every 3.4 dice with four faces, every 7.2 with six, 12.4 with eight, 19.0 with ten and 27.0 with twelve: roughly as the square of the faces.",
+        "last": "And the path from the first die ends exactly on the row’s last die only two times in seven: count from the head and you will most likely overshoot the tail. Cut the row after your last die and count again from another start: now the count comes out exactly at the end whenever the new path meets the old one – almost always."
+      }
+    },
+    "checks": {
+      "cases": {
+        "snake": {
+          "landing": {
+            "title": "A path lands on two dice in seven",
+            "setting": "A row of sixty six-sided dice; the path from the first die.",
+            "reads": "A die shows 3.5 eyes on average, so a path moves 3.5 dice a step and, far down the row, lands on a given die with the chance 1/3.5 = 2/7.",
+            "why": "Checks the page’s chance that the path from the first die lands on the row’s last die: 0.2857142873 at the sixtieth die, 5.5 parts in a thousand million above 2/7. A step counted wrong, or a face left out, would move it.",
+            "step": "The sources give a die’s mean, 3.5, and the renewal theorem: the expected number of landings between t and t + h tends to h/μ, μ the mean step. With h = 1 that is the chance to land on one die, 1/3.5."
+          },
+          "cards": {
+            "title": "The card trick with cards from 1 to 10",
+            "setting": "A row of 52 ten-sided dice: a deck of 52 cards valued 1 to 10 at random.",
+            "reads": "The magician counts from the first card, the visitor from one of the first ten, chosen at random. Lagarias, Rains and Vanderbei computed exactly how often they end on different cards: 0.150944.",
+            "why": "Checks the whole chain against a figure computed elsewhere: the page gives 0.1509440, within half a unit of the table’s last digit."
+          },
+          "rows": {
+            "title": "Ten thousand rows",
+            "setting": "Sixty six-sided dice, paths from dice 1 and 2, 10 000 rows from the seed 1975.",
+            "reads": "The leapfrog chain for two paths gives the chance that they end on the same die: p = 99.650 %. The share of R rows the page throws scatters about p by the standard error √(p·(1 − p)/R).",
+            "why": "Checks the rows the page throws: in 9973 of the 10 000 the paths end together, 99.73 %, 1.4 standard errors above p. Three are allowed, 0.18 % of p. A generator that favoured some faces would fail here.",
+            "step": "The paper’s leapfrog chain moves the pebble behind by a card’s value, each with the chance 1/B, until the two share a card; for two paths in a row of sixty dice it gives p. A row counts 1 where the paths end together, else 0: mean p, spread √(p·(1 − p)); the share of R rows has the standard error √(p·(1 − p)/R). It lies more than three away only about three times in a thousand."
+          },
+          "rate": {
+            "title": "How fast the chance to stay apart falls",
+            "setting": "Six-sided dice, two paths, a long row.",
+            "reads": "The chance to stay apart falls as exp(−αN). The paper bounds α between α⁺ = 0.0901 and α⁻ = 0.1192, the roots of its two equations for B = 6.",
+            "why": "Checks the chance far down the row: the page’s α = 0.0961, between the bounds. A chain that let the paths meet too often or too rarely would fall outside.",
+            "step": "Theorem 4.1: the chance falls as exp(−αN). (4.13) puts it between P⁺ and P⁻, which Theorem 4.2 makes fall as exp(−α⁺N) and exp(−α⁻N); so α lies between α⁺ and α⁻. The case takes their middle, 0.1047, and allows half their span, 13.9 %."
+          }
+        }
+      },
+      "symbols": {
+        "snake_mu": "the mean step: how many dice a path moves on average",
+        "snake_eyes": "eyes a die shows, 1 to 6",
+        "snake_renewal": "expected number of dice the path lands on up to die t",
+        "snake_die": "the die’s place in the row",
+        "snake_miss": "chance that the magician names the wrong last card",
+        "snake_q": "chance that the paths from cards 1 and j of 52 end on different cards",
+        "snake_start": "the card the visitor starts on, one of the first ten",
+        "snake_share": "share of the R rows in which the paths end on the same die",
+        "snake_together": "rows in which the paths end on the same die",
+        "snake_rows": "rows thrown",
+        "snake_p": "chance that the paths end on the same die",
+        "snake_error": "standard error of the share",
+        "snake_alpha": "rate at which the chance to stay apart falls, per die",
+        "snake_bounds": "the paper’s bounds on that rate, for B = 6"
+      }
+    }
+  }
+}

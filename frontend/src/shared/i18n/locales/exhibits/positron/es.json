@@ -1,0 +1,182 @@
+{
+  "experiments": {
+    "positron": {
+      "at": {
+        "pair": "Un positrón es lo opuesto de un electrón: igual de pesado, pero con carga positiva. Cuando los dos se encuentran, desaparecen, y dos destellos de luz gamma salen en direcciones casi exactamente opuestas. La medicina lo aprovecha: una sustancia radiactiva emite positrones en el cuerpo y un anillo de detectores capta los destellos. El método se llama tomografía por emisión de positrones, PET por sus siglas en inglés.",
+        "page": "Aquí ve el anillo de frente. Deje que lleguen pares de destellos y haga una imagen con sus líneas. O tire el dado para esconder una fuente, y encuéntrela."
+      },
+      "view_scene": "A la izquierda el anillo de detectores con las líneas de los pares de destellos, a la derecha la imagen que resulta de ellas",
+      "view_cut": "Brillo a lo largo de una línea horizontal por el punto más brillante de la imagen",
+      "view_trick": "Un anillo desde 1, 4, 12 y 90 direcciones: arriba con el centro claro, abajo con el centro oscuro",
+      "play": {
+        "title": "Encontrar la fuente",
+        "hint": "Ya hay un par. Deje que lleguen más: primero uno a uno, luego cada vez más deprisa. El dado esconde una fuente nueva.",
+        "dice": "Esconder otra fuente",
+        "reveal": "Ver fuente",
+        "conceal": "Ocultar",
+        "scene": "Fuente",
+        "scenes": {
+          "spot": "Una mancha",
+          "three": "Tres manchas",
+          "ring": "Un anillo"
+        },
+        "way": "Imagen a partir de",
+        "ways": {
+          "lines": "Líneas",
+          "sharp": "Líneas perfiladas",
+          "timed": "Trozos de línea"
+        },
+        "pairs": "Pares de destellos",
+        "pairs_hint": "De un par a 20 000. A partir de 10 pares, la página busca el punto más brillante de la imagen.",
+        "clock": "Error del reloj",
+        "clock_hint": "Solo cuenta en la imagen hecha con trozos de línea. En billonésimas de segundo (ps). Marcados: 179, el aparato para pacientes más rápido en una revisión de 2026, y 26, un montaje de laboratorio.",
+        "caption": "A la izquierda el anillo, con los primeros {{n}} pares dibujados. En realidad los destellos llegan al anillo en poco más de una milmillonésima de segundo. A la derecha, ampliado, lo que encierra el círculo discontinuo: la imagen de todos los pares, cuanto más clara, más hay. Azul es lo que el perfilado lleva por debajo de cero.",
+        "energy_tile": "Energía de un destello",
+        "late_tile": "Último par: diferencia de llegada",
+        "off_tile": "Último par: distancia al centro de la línea",
+        "piece_tile": "Trozo de línea que deja el reloj",
+        "piece_note": "no se usa en esta imagen",
+        "inside_tile": "Luz de la imagen que cae en la fuente",
+        "hole_tile": "Brillo del centro vacío frente al anillo",
+        "miss_tile": "Del punto más brillante al centro de la fuente",
+        "status": {
+          "none": "Aún no hay ningún par: la imagen está vacía.",
+          "one": "Un par, una línea: surgió en algún punto de ella. La línea no dice dónde.",
+          "one_timed": "Un par, y el reloj: probablemente surgió en un trozo de la línea de unos {{mm}} mm.",
+          "few": "{{n}} pares: donde se acumula la luz hay probablemente una fuente. Aún puede ser casualidad.",
+          "found": "{{n}} pares: el punto más brillante está a {{mm}} mm del centro de la fuente más cercana.",
+          "ring": "{{n}} pares: en la imagen, el brillo del centro vacío es el {{share}} % del brillo del propio anillo."
+        }
+      },
+      "scene": {
+        "ring": "Anillo de detectores, 80 cm",
+        "picture": "Imagen, pares: {{n}}"
+      },
+      "chart": {
+        "up": "Brillo",
+        "along": "Distancia al centro del anillo en mm",
+        "wait": "A partir de 10 pares",
+        "caption": "Un corte horizontal de la imagen por su punto más brillante. Las barras rojas de abajo son las fuentes sobre esa línea, mientras estén visibles."
+      },
+      "sweet": {
+        "trick": "El truco: una línea no sabe dónde está la fuente, pero muchas líneas de todas las direcciones se cruzan allí. Por eso el ordenador esparce cada línea por toda la imagen y las suma. Así se encuentra una mancha, pero con un halo ancho. El segundo ardid lo quita: antes de esparcir, se resta algo al lado de cada línea. Desde todos los lados juntos, el halo se anula.",
+        "numbers": "En números, para el anillo que esta página muestra primero, con 20 000 pares en el modelo: con líneas simples, el centro vacío tiene todavía el 81 % del brillo del anillo. Con líneas perfiladas es el 6 %, y se ve el agujero."
+      },
+      "trick": {
+        "smeared": "Líneas esparcidas",
+        "sharpened": "Primero perfiladas, luego esparcidas",
+        "caption": "El mismo anillo desde 1, 4, 12 y 90 direcciones, calculado sin azar. Arriba el centro se llena, abajo sigue oscuro. Azul es lo que se restó al lado de las líneas."
+      },
+      "model": {
+        "intro": "La página calcula en un plano: un anillo de detectores de 80 cm de diámetro y dentro una fuente que envía pares de destellos en direcciones al azar. Si dos detectores ven casi a la vez un destello cada uno, los dos van juntos, y el par surgió en la línea que los une.",
+        "energy": "La masa de las dos partículas se convierte en luz. Cada destello lleva la energía en reposo de un electrón. Un solo destello no es posible, lo prohíbe el momento: antes era casi nulo y debe seguir siéndolo. Casi siempre son dos, y se separan.",
+        "binding": "La misma fórmula hace brillar el Sol:",
+        "clock": "Si el par no surge en el centro de su línea, un destello tiene un camino más corto y llega antes. La diferencia delata el lugar en la línea, con la exactitud que tenga el reloj.",
+        "clock_numbers": "Si el par surge a 100 mm del centro, un destello llega 667 billonésimas de segundo antes. Un reloj con un error de 179 billonésimas deja un trozo de 27 mm, demasiado largo para una imagen nítida. Con 26 serían 4 mm, y la imagen sale casi sin calcular.",
+        "shadow": "Sin un reloj tan bueno, se cuenta: ¿cuántas líneas van en una dirección y a qué distancia del centro del anillo pasan? Esa es la sombra de la fuente desde esa dirección. Aquí son 90 direcciones.",
+        "smear": "Si cada sombra se esparce de vuelta sobre la imagen a lo largo de sus líneas y se promedia en todas las direcciones, una fuente pequeña conserva un halo que solo decrece como uno partido por la distancia. Más pares lo hacen más liso, no más estrecho.",
+        "sharpen": "Por eso primero se perfila cada sombra. El filtro refuerza los detalles finos tanto más cuanto más finos son, justo lo que el esparcido los debilita. Resulta cuántos pares surgieron en cada milímetro cuadrado.",
+        "ring_numbers": "En la mancha única con la que empieza la página, las líneas simples ponen el 5 % de la luz de la imagen donde está la fuente, con 100 pares igual que con 20 000. Perfiladas, es el 51 % con 20 000 pares. El resto es ruido y el borde algo borroso.",
+        "real": "La realidad es más difícil. Muchos destellos son absorbidos o desviados en el cuerpo, y a veces se emparejan dos destellos que no van juntos. El positrón vuela primero un trecho, 0,7 mm de media en el flúor-18. Y como el par aún se mueve un poco antes, las direcciones no son del todo opuestas: en un anillo de 80 cm eso emborrona el lugar unos 1,7 mm. Los puntos de imagen de esta página miden 4 mm. Los aparatos actuales suelen mejorar la imagen paso a paso en lugar de solo filtrar.",
+        "mri": "Otro camino hacia una imagen del interior:"
+      },
+      "computed": {
+        "run": "El ordenador echa a suertes cada par: en qué punto de la fuente surge, en qué dirección vuela y cuánto yerra el reloj. La misma fuente da siempre la misma serie. Después cuenta las líneas en franjas de 4 mm y perfila cada sombra con una suma:",
+        "filter": "Cada franja conserva su valor y resta algo a todas las franjas a distancia impar, sobre todo a las más próximas. Después se suaviza con un cuarto de las dos vecinas, para que el ruido no domine.",
+        "picture": "Por último, cada uno de los 81 × 81 puntos de la imagen toma de las 90 sombras el valor de la línea que pasa por él y suma. Con trozos de línea no hace falta filtro: cada par se coloca en su línea como una campana, tan larga como impreciso es el reloj.",
+        "bent": "No está en el modelo: como las dos direcciones no son del todo opuestas, la línea entre los detectores pasa un poco al lado del lugar, tanto más cuanto mayor es el anillo. En agua se han medido unos 0,5 grados.",
+        "left_out": "También se omiten los destellos absorbidos y desviados, los pares falsos, el tamaño de los detectores y la tercera dimensión."
+      },
+      "symbols": {
+        "positron": "positrón",
+        "electron": "electrón",
+        "gamma": "un destello: un fotón de luz gamma",
+        "E": "energía de un destello",
+        "m": "masa de un electrón",
+        "c": "velocidad de la luz",
+        "dt": "diferencia de llegada, o el error del reloj en ella",
+        "x": "distancia del par al centro de su línea",
+        "dx": "longitud del trozo de línea que queda",
+        "b": "brillo de la imagen esparcida",
+        "place": "lugar en la imagen",
+        "p": "sombra desde la dirección θ: pares por milímetro",
+        "s": "distancia de la línea al centro del anillo",
+        "theta": "dirección de la línea",
+        "N": "número de pares",
+        "r": "distancia a una fuente pequeña",
+        "f": "pares por milímetro cuadrado",
+        "h": "filtro que perfila",
+        "star": "convolución: suma móvil con los pesos del filtro",
+        "hhat": "refuerzo de una onda de k",
+        "k": "ondas por milímetro, los detalles finos tienen k grande",
+        "pj": "sombra en la franja j",
+        "qi": "sombra perfilada en la franja i",
+        "hn": "peso de la franja a distancia n",
+        "n": "distancia en franjas",
+        "tau": "anchura de una franja, 4 mm",
+        "delta": "anchura del emborronado en el centro del anillo, a media altura",
+        "D": "diámetro del anillo",
+        "alpha": "desviación de lo opuesto, 0,5 grados a media altura"
+      }
+    },
+    "checks": {
+      "cases": {
+        "positron": {
+          "energy": {
+            "title": "Un destello: 511 keV",
+            "setting": "Una mancha y un solo par de destellos.",
+            "reads": "Cada uno de los dos destellos lleva la energía en reposo de un electrón, masa por la velocidad de la luz al cuadrado.",
+            "why": "Comprueba la masa, la velocidad de la luz y la conversión con la cifra del instituto de medidas estadounidense NIST, 510,999 keV."
+          },
+          "bent": {
+            "title": "No del todo opuestos: 1,7 mm",
+            "setting": "Una mancha y un solo par de destellos.",
+            "reads": "En un anillo de 800 mm, que los destellos no vuelen exactamente opuestos emborrona el lugar unos 1,7 mm.",
+            "why": "Comprueba si la página puede omitirlo: es menos que un punto de imagen de 4 mm. Con el ángulo medido de 0,5 grados obtiene 1,75 mm."
+          },
+          "direct": {
+            "title": "Un reloj con error de 26 ps: 4 mm",
+            "setting": "Una mancha, 20 000 pares, imagen de trozos de línea, error del reloj 26 ps.",
+            "reads": "Un montaje de laboratorio llegó a 4 mm con 26 ps y ya no necesitó reconstruir a partir de líneas.",
+            "why": "Comprueba la fórmula c·Δt/2 con un aparato real. La página obtiene 3,9 mm; la fuente redondea."
+          },
+          "spread": {
+            "title": "179 ps: trozos de 26,8 mm",
+            "setting": "Una mancha, 20 000 pares, imagen de trozos de línea, error del reloj 179 ps.",
+            "reads": "Un error de 179 ps se convierte en la línea en 179 ps por la velocidad de la luz, entre dos.",
+            "why": "Comprueba los errores sorteados: se mide cuánto dispersan los 20 000 pares sobre sus líneas."
+          },
+          "hill": {
+            "title": "El doble de lejos, la mitad de brillo",
+            "setting": "Una mancha, 20 000 pares, imagen de líneas simples.",
+            "reads": "Todas las líneas pasan por la fuente. En un círculo el doble de grande a su alrededor están la mitad de juntas.",
+            "why": "Comprueba el esparcido, calculado sin azar, a 64 y 128 mm de la fuente. Es el halo que el perfilado debe quitar.",
+            "step": "Por la mancha pasan N líneas. Cada una corta dos veces un círculo de radio r, cuyo perímetro es 2πr. A cada milímetro le tocan, pues, N/(πr) líneas: a 64 mm, el doble que a 128 mm."
+          },
+          "ring": {
+            "title": "Perfilada: tantos pares como hay",
+            "setting": "Un anillo, 20 000 pares, imagen de líneas perfiladas.",
+            "reads": "La imagen perfilada da la propia densidad de pares: un millón de pares repartidos por la superficie del anillo son 103,6 por milímetro cuadrado.",
+            "why": "Comprueba juntos el filtro y el esparcido, calculados sin azar. El paso desde las fuentes: quien filtra así las sombras recupera la fuente, también en su altura.",
+            "step": "La superficie del anillo entre 32 y 64 mm es π · (64² − 32²) = 9651 mm². Un millón dividido entre 9651 da 103,6."
+          }
+        }
+      },
+      "symbols": {
+        "positron_E": "energía de un destello",
+        "positron_m": "masa de un electrón",
+        "positron_c": "velocidad de la luz",
+        "positron_delta": "anchura del emborronado en el centro del anillo, a media altura",
+        "positron_D": "diámetro del anillo",
+        "positron_alpha": "desviación de lo opuesto, 0,5 grados a media altura",
+        "positron_dx": "longitud del trozo de línea que queda",
+        "positron_dt": "diferencia de llegada, o el error del reloj en ella",
+        "positron_b": "brillo de la imagen esparcida",
+        "positron_N": "número de pares",
+        "positron_r": "distancia a una fuente pequeña",
+        "positron_f": "pares por milímetro cuadrado",
+        "positron_r12": "radio interior y exterior de la fuente anular"
+      }
+    }
+  }
+}

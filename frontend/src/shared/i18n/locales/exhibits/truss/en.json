@@ -1,0 +1,191 @@
+{
+  "experiments": {
+    "truss": {
+      "at": {
+        "bridge": "A bridge from the side, 30 m long: 23 straight rods, joined at their ends so that they can turn, each drawn as thick as it is pulled or pushed. Under the deck hangs a load that can roll along the whole bridge.",
+        "do": "Let the load run and watch rods change from pull to push. Then tap a rod and take it out.",
+        "where": "Such trusses span rivers and stand in roofs and cranes. The railway bridge over the Rhine at Eglisau in Switzerland has an iron one, 90 m long and 9 m high."
+      },
+      "view_bridge": "The bridge from the side, each rod as thick as its force, with the load",
+      "view_chart": "The force in the chosen rod while the load goes over the bridge",
+      "view_trick": "A triangle, a square leaning over and a square with a rod across",
+      "play": {
+        "title": "Load it, tap it, take it out",
+        "hint": "Tap a rod or choose it with the slider, then take it out.",
+        "take_out": "Take the rod out",
+        "put_back": "Put the rod back",
+        "kind": "Pattern",
+        "warren": "Warren",
+        "pratt": "Pratt",
+        "howe": "Howe",
+        "spread": "Load",
+        "spread_one": "in one place",
+        "spread_all": "spread evenly",
+        "rod": "Chosen rod",
+        "rod_hint": "Counted along the bottom from the left, then the top, then in between.",
+        "place": "Place of the load",
+        "load": "Load",
+        "load_hint": "100 kN is the weight of about ten tonnes.",
+        "height": "Height",
+        "height_hint": "Twice as high: half the force in the rods along the top and the bottom.",
+        "panel": "Length of a panel",
+        "panel_hint": "From one joint of the deck to the next.",
+        "panels": "Number of panels",
+        "rod_mm": "Thickness of the rods",
+        "rod_mm_hint": "Round steel, all rods alike. Thickness does not change the forces, only when a rod buckles.",
+        "caption": "The wider a rod, the greater its force. Pulled rods are two strands, pushed ones one bar, idle ones dashed. Once the bridge folds the forces no longer hold: the rods are grey.",
+        "pulled": "pulled",
+        "pushed": "pushed",
+        "pull_tile": "Hardest pull",
+        "push_tile": "Hardest push",
+        "in_rod": "in rod {{rod}}",
+        "breaks_tile": "Bears at most",
+        "by_rod": "then rod {{rod}} buckles",
+        "length_tile": "Chosen rod: length",
+        "strut_tile": "Chosen rod: buckles at",
+        "rods_tile": "Rods",
+        "rods_note": "between {{joints}} joints",
+        "part": {
+          "lower": "lower chord",
+          "upper": "upper chord",
+          "end": "end post",
+          "upright": "upright",
+          "diagonal": "diagonal"
+        },
+        "status": {
+          "stands": "The bridge stands. The first to buckle would be rod {{rod}}, at a load of {{kn}} kN.",
+          "buckles": "Too much: rod {{rod}} buckles. In this model the bridge bears {{kn}} kN at most like this.",
+          "over_support": "The load stands over the support and needs no rod.",
+          "pulled": "Rod {{rod}} is pulled with {{kn}} kN.",
+          "pushed": "Rod {{rod}} is pushed with {{kn}} kN.",
+          "idle": "Rod {{rod}} is carrying nothing just now.",
+          "folds_pulled": "Rod {{rod}} is missing; it was pulled with {{kn}} kN. Now its ends move apart and the bridge folds.",
+          "folds_pushed": "Rod {{rod}} is missing; it was pushed with {{kn}} kN. Now its ends move together and the bridge folds.",
+          "loose": "Rod {{rod}} is missing and the bridge still stands: with this load it carried nothing. Move the load: as soon as the rod is needed, the bridge folds.",
+          "never": "Rod {{rod}} is missing and this model’s bridge stands: no load on the deck needs it. In a real bridge it keeps the pushed top from buckling.",
+          "out_idle": "Rod {{rod}} is missing; with this load it carried nothing."
+        }
+      },
+      "chart": {
+        "caption": "Rod {{rod}} while a single load goes from left to right. The dot: the load now.",
+        "pulled": "pulled",
+        "pushed": "pushed",
+        "place": "Load’s place, up to"
+      },
+      "trick": {
+        "caption": "Three, four and five rods, free to turn at the corners.",
+        "stiff": "stands firm",
+        "moves": "leans over"
+      },
+      "model": {
+        "intro": "The model assumes that the rods turn without friction at the joints and that loads hang on the joints only. Then a rod meets forces at its two ends alone, so it is pulled or pushed along its length and never bent. A load between two joints is shared between them by a short deck beam, by the law of the lever.",
+        "joint": "At every joint the forces cancel: sideways to naught, upwards so that the rods hold the joint’s load. At the two supports their push is added.",
+        "joint_numbers": "At the start 100 kN hang in the middle and each support holds up 50 kN. The end post leans: for its upright part to make 50 kN it has to push with 55.9 kN.",
+        "count": "Two equations a joint, one unknown a rod and three for the supports: if they match, every force is fixed and no rod is to spare.",
+        "count_numbers": "Warren’s bridge has 13 joints and 23 rods: 26 = 23 + 3. Pratt’s and Howe’s have 12 joints and 21 rods: 24 = 21 + 3. The count is necessary but not enough: the rods must also sit in the right places.",
+        "chord": "As a whole the bridge acts like a beam: pushed along the top, pulled along the bottom. This equation holds for the rod in the middle of the upper chord of Warren’s bridge, with the load in the middle.",
+        "chord_numbers": "100 kN on 30 m of length and 5 m of height make 150 kN, more than the load itself. At half the height it would be 300 kN. At 90 m by 9 m, the measures of Eglisau, a load in the middle would push with two and a half times its weight in this model.",
+        "euler": "A long pushed rod does not crush, it bows out sideways once the push reaches Euler’s load. Twice as long means a quarter of it.",
+        "euler_numbers": "A round steel rod 5 m long and 100 mm thick stands a push of 388 kN. The middle of the upper chord is pushed with one and a half times the load, so it buckles at 258 kN. Rods twice as thick would bear sixteen times as much. The exhibit “The buckling ruler” has more.",
+        "patterns": "Pratt’s and Howe’s bridges differ only in which way the diagonals fall. Under an even load Pratt’s inner diagonals are pulled; inside, the longest pushed rods are the uprights, 5 m long. Howe’s diagonals are pushed, and being 7.07 m long they stand only half as much: 194 instead of 388 kN. Here, with all rods equally thick, that does not help Pratt: in both bridges an end post buckles first, at 329 kN. The gain is that Pratt’s pulled diagonals may be thinner.",
+        "real": "Real bridges mostly have riveted, bolted or welded joints instead of pins, so their rods are bent a little too. In slender rods that is small beside the pull and the push."
+      },
+      "computed": {
+        "system": "All the joints at once: one linear system, 26 equations for Warren’s bridge, solved by Gauss’s elimination.",
+        "motion": "The same matrix, transposed, says how the joints move if rod k alone changes its length. The loads’ work is then that rod’s force times its lengthening. If it carried nothing, no load sinks at the first move, and nothing folds.",
+        "solved": "The fold follows this one motion step by step by Runge and Kutta’s method, until a joint reaches the water 6 m under the deck or the load can go no lower. What is computed is the way, not the time: the speed is only drawn.",
+        "left_out": "Left out: the bridge’s own weight and the wind; the stiff joints; the rods’ stretching and shortening; the second girder and the bracing between; that short thick rods yield before they buckle; braking, blows and fatigue. Many bridges have spare rods and can survive the loss of one; this one has none."
+      },
+      "sweet": {
+        "trick": "Three rods of fixed length close in one triangle only. Four can be pushed askew without any of them getting longer or shorter; only a fifth across splits the square into two triangles and holds it. Hence the triangles: such a frame can change its shape only if a rod gets longer or shorter, and that the rod resists with a pull or a push.",
+        "along": "As a load goes over Warren’s bridge, the rods along the top are always pushed and those along the bottom always pulled. Most of the diagonals change, though: rod 16 is first pulled with up to 37.3 kN and right afterwards pushed with up to 55.9 kN. A rope would not do there; the rod must be able to do both.",
+        "missing": "No rod of these bridges is to spare. With one missing, the rest is left exactly one motion, and the load drives it as soon as the missing rod would have something to carry. In Pratt’s bridge, take out rod 12 while the load hangs in the middle: the bridge stands. Then push the load left to the first joint: it folds."
+      },
+      "symbols": {
+        "N": "force in rod k, positive for a pull",
+        "alpha": "angle of rod k to the level, seen from the joint",
+        "Wj": "load on joint j",
+        "j": "number of joints",
+        "b": "number of rods",
+        "chord": "push in the middle of the upper chord",
+        "W": "load in the middle",
+        "span": "length of the bridge between the supports",
+        "h": "height of the bridge",
+        "NE": "Euler’s load",
+        "E": "steel’s modulus of elasticity, 200 GPa",
+        "I": "second moment of area of the round rod",
+        "ell": "length of the rod",
+        "d": "thickness of the rod",
+        "A": "matrix of the rods’ directions at the joints",
+        "NR": "forces of all the rods and of the three supports",
+        "Wall": "loads on all the joints",
+        "v": "velocities of all the joints",
+        "ek": "rod k alone changes its length",
+        "uj": "how fast joint j sinks",
+        "Nk": "force the missing rod carried",
+        "elldot": "how fast its ends move apart"
+      }
+    },
+    "checks": {
+      "cases": {
+        "truss": {
+          "count": {
+            "title": "9 joints need 15 rods",
+            "setting": "Warren’s bridge with four panels.",
+            "reads": "A statically determinate truss with 9 joints has 2 · 9 − 3 = 15 members. If any one is taken out, the whole fails.",
+            "why": "Checks that the page lays exactly as many rods as the joints ask for. Its bridge with four panels has 5 joints below and 4 above."
+          },
+          "joint": {
+            "title": "A textbook’s end rod: 34.6 kN",
+            "setting": "Equilateral triangles of 5 m, four panels, 60 kN in the middle.",
+            "reads": "A cantilever of equilateral triangles with 30 kN hung on its free end: 0.866 · AB − 30 = 0, so AB = 34.6 kN of pull.",
+            "why": "Checks the equations at a joint. The bridge’s end is that cantilever upside down: the support pushes up with 30 kN, so the force is as large, but a push."
+          },
+          "pratt": {
+            "title": "Pratt’s diagonals are pulled: 212.1 kN",
+            "setting": "Pratt’s bridge, 600 kN spread evenly.",
+            "reads": "A Pratt truss has uprights and diagonals that slope down towards the centre; under balanced loading the inner diagonals are in tension and the uprights in compression.",
+            "why": "Checks the sign and the size of the force in the second diagonal from the left, rod 13.",
+            "step": "No source gives the value. A cut through the second panel: on the left the support holds up 250 kN and 100 kN hang on the first joint. The diagonal at 45° must carry the remaining 150 kN upright: 150 · √2 = 212.1 kN."
+          },
+          "howe": {
+            "title": "Howe’s diagonals are pushed: −212.1 kN",
+            "setting": "Howe’s bridge, 600 kN spread evenly.",
+            "reads": "In contrast to the Pratt truss, the diagonals are in compression and the uprights in tension.",
+            "why": "Checks the same rod 13 in Howe’s bridge: as much, but a push, because the diagonal leans the other way.",
+            "step": "No source gives the value. A cut through the second panel: on the left the support holds up 250 kN and 100 kN hang on the first joint. The diagonal at 45° must carry the remaining 150 kN upright: 150 · √2 = 212.1 kN."
+          },
+          "chord": {
+            "title": "The upper chord: one and a half times the load",
+            "setting": "The page’s start: Warren’s bridge, 30 m long, 5 m high, 100 kN in the middle.",
+            "reads": "The bottom and the top chord carry tension and compression and do the same job as the flanges of an I-beam.",
+            "why": "Checks the page’s hardest push against the bridge taken as one single beam.",
+            "step": "The source gives no formula. A cut beside the middle, moments about the loaded joint: the support turns with 50 kN · 15 m = 750 kN·m, the upper chord holds against it 5 m up: 750/5 = 150 kN."
+          },
+          "euler": {
+            "title": "At 258 kN the upper chord buckles",
+            "setting": "The page’s start, rods of round steel 100 mm thick.",
+            "reads": "Euler’s critical load is the push at which a slender column suddenly bends: P = π²·E·I/(K·L)², with K = 1 for two ends free to turn. For a circle I = π·r⁴/4.",
+            "why": "Checks at which load the first rod buckles: the 5 m rod stands 387.6 kN and is pushed with one and a half times the load, so at 258.4 kN."
+          }
+        }
+      },
+      "symbols": {
+        "truss_b": "number of rods",
+        "truss_j": "number of joints",
+        "truss_N": "force in rod k, positive for a pull",
+        "truss_push": "push in the middle of the upper chord",
+        "truss_W": "load in the middle",
+        "truss_span": "length of the bridge between the supports",
+        "truss_h": "height of the bridge",
+        "truss_E": "steel’s modulus of elasticity, 200 GPa",
+        "truss_I": "second moment of area of the round rod",
+        "truss_ell": "length of the rod",
+        "truss_R": "push of the left support",
+        "truss_W1": "load on the first joint after the support",
+        "truss_Wbreak": "load at which the rod buckles",
+        "truss_r": "radius of the rod"
+      }
+    }
+  }
+}

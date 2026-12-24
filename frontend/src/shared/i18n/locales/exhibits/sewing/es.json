@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "sewing": {
+      "at": {
+        "seam": "Una máquina de coser, abierta en corte. La aguja empuja su hilo a través de la tela y vuelve a salir por el mismo lado. Debajo hay una bobina con un segundo hilo, y un gancho gira a su alrededor. Al final los dos hilos mantienen unida la tela.",
+        "play": "Gire el volante y siga el lazo que el gancho le quita a la aguja. Después ponga la bobina en un eje fijo e inténtelo de nuevo.",
+        "real": "Las primeras máquinas de este tipo llevaban la bobina a través del lazo dentro de una lanzadera. En 1852 Allen B. Wilson patentó en Estados Unidos un gancho que lleva el lazo alrededor de una bobina en reposo; muchas máquinas siguen trabajando así."
+      },
+      "view_machine": "La máquina de coser en corte: tela, aguja, gancho y bobina con los dos hilos",
+      "view_seam": "Un trozo de costura en corte, a escala",
+      "view_loop": "El lazo en su camino alrededor de la bobina, en cuatro imágenes",
+      "scene": {
+        "needle": "hilo de la aguja",
+        "bobbin": "hilo de la bobina",
+        "hook": "gancho",
+        "wheel": "volante",
+        "stitches": "Puntadas: {{n}}",
+        "through": "{{share}} % ya ha pasado",
+        "fixed": "bobina en un eje fijo",
+        "needle_uses": "Hilo de la aguja: {{mm}} mm por puntada",
+        "bobbin_uses": "Hilo de la bobina: {{mm}} mm por puntada"
+      },
+      "play": {
+        "title": "Girar el volante",
+        "hint": "«1 puntada» gira el volante hasta que la siguiente puntada está hecha. Con el control lo gira usted a mano, adelante y atrás.",
+        "once": "1 puntada",
+        "bobbin_lies": "La bobina está",
+        "loose": "suelta en el gancho",
+        "on_axle": "en un eje fijo",
+        "wheel": "Posición del volante",
+        "wheel_hint": "A 0° la aguja está arriba del todo, a 180° abajo del todo. El gancho toma el hilo a 200°.",
+        "pull": "Tirón del hilo de la aguja",
+        "pull_hint": "Comparado con el hilo de la bobina: al 100 % los dos tiran igual.",
+        "stitch": "Longitud de la puntada",
+        "cloth": "Grosor de la tela",
+        "bobbin": "Hilo en la bobina",
+        "rate": "Velocidad de la máquina",
+        "rate_unit": "puntadas/min",
+        "rate_hint": "Solo para las cifras: la imagen va mucho más despacio.",
+        "needle_thread": "Hilo de la aguja por puntada",
+        "bobbin_thread": "Hilo de la bobina por puntada",
+        "ratio": "Hilo para 1 m de costura",
+        "seam": "Costura con una bobina",
+        "passes": "Veces que baja por el ojo",
+        "eye_speed": "Hilo en el ojo, de media",
+        "hook_turn": "Una vuelta del gancho",
+        "caption": "La parte del hilo de la aguja que va por delante de la bobina está en línea continua; la de detrás, discontinua. Coloreado está lo que ya ha pasado por el lazo. Aquí las distancias y la puntada no están a escala.",
+        "seam_caption": "20 mm de costura en corte, a escala según sus controles; solo los hilos se dibujan siempre igual de gruesos.",
+        "status": {
+          "needle": "La aguja está en camino con su hilo; el gancho aún no lo tiene.",
+          "loop": "El gancho lleva el lazo alrededor de la bobina.",
+          "tight": "Ha pasado toda la bobina. El tirahilos recoge el lazo y aprieta la puntada.",
+          "feed": "La puntada está hecha; la tela avanza una longitud de puntada.",
+          "fixed": "La bobina está en un eje fijo. Siga girando.",
+          "stuck": "El lazo queda colgado del eje y no puede rodear la bobina: no hay puntada."
+        },
+        "crossing": {
+          "top": "En este modelo el hilo de la aguja queda ahora recto sobre la tela, sujeto solo por los lazos del hilo de la bobina.",
+          "above": "Los hilos se cruzan más cerca de la cara superior.",
+          "middle": "Los hilos se cruzan en el centro de la tela.",
+          "below": "Los hilos se cruzan más cerca de la cara inferior.",
+          "foot": "En este modelo el hilo de la bobina queda ahora recto bajo la tela, sujeto solo por los lazos del hilo de la aguja."
+        }
+      },
+      "model": {
+        "intro": "En la costura terminada cada hilo se queda en su lado y solo entra en la tela por los agujeros de la aguja, hasta encontrar al otro. Aquí va recto: a lo largo sobre la tela, vertical dentro de ella.",
+        "stitch": "Una puntada necesita de cada hilo la longitud de la puntada y dos veces el camino hasta el cruce. Con puntadas de 2,5 mm, tela de 1 mm y el cruce en el centro son 3,5 mm de cada uno.",
+        "ratio": "Los dos hilos juntos necesitan lo mismo por cada metro de costura, se crucen donde se crucen: 2,8 m con los valores del comienzo. Las puntadas cortas y la tela gruesa necesitan más.",
+        "crossing": "Si los dos hilos tiran con la misma fuerza, se cruzan en el centro. Si el hilo de la aguja tira más, sube el cruce.",
+        "crossing_assumed": "Que el cruce se desplace de modo uniforme y llegue a la superficie con la mitad más o la mitad menos de tirón es un supuesto. En una máquina real depende del hilo, la tela y la aguja.",
+        "passes": "Para cada lazo la máquina hace bajar unos 11 cm de hilo por el ojo de la aguja y vuelve a subir casi todo; en la tela solo quedan 3,5 mm. Por eso, con los valores del comienzo, cada trozo de hilo baja unas 33 veces antes de quedar en la costura.",
+        "bobbin": "La bobina dura hasta que se acaba su hilo; cada puntada toma su parte.",
+        "bobbin_numbers": "Con 50 m de hilo en la bobina se llega a 35,7 m, unas 14 300 puntadas. Una bobina mayor duraría más, pero tiene que pasar por el lazo en cada puntada, y el lazo tendría que crecer con ella."
+      },
+      "computed": {
+        "system": "No hay paso de tiempo: todo se deduce de la posición del volante. El gancho gira dos veces mientras el volante gira una; a 200° su punta toma el hilo, y a 380°, es decir, a 20° de la vuelta siguiente, el lazo ha rodeado la bobina.",
+        "loop": "El lazo son dos trozos rectos de hilo desde el agujero de la aguja hasta la punta del gancho, uno por delante y otro por detrás de la bobina. Son más largos cuando el gancho está abajo.",
+        "through": "La línea del agujero al gancho corta la cápsula redonda de la bobina; lo que queda al otro lado ya ha pasado. Con el gancho abajo es exactamente la mitad.",
+        "drawing": "La altura del agujero, el apriete y el avance están elegidos para el dibujo. Que los hilos se enlacen depende solo de que el lazo dé una vuelta completa a la bobina.",
+        "left_out": "Se deja fuera: el grosor y el estiramiento de los hilos; que aprietan la tela; el rozamiento; las máquinas de gancho oscilante o de lanzadera, que se mueven de otro modo pero llevan igualmente el lazo alrededor de la bobina.",
+        "capstan": "Cuánto rozamiento dan unas pocas vueltas de hilo o de cuerda lo muestra otra página:"
+      },
+      "sweet": {
+        "trick": "Para que dos hilos se enrollen uno en otro como aquí, uno de ellos tiene que rodear al otro con su extremo. Al coser a mano, para eso pasa la aguja entera por la tela. La máquina lo hace al revés: hace pasar el extremo del hilo inferior, la bobina entera, por el lazo del superior. Por eso la bobina no puede estar sujeta a nada; solo se impide, con holgura, que su cápsula gire con el gancho.",
+        "caption": "Cuatro momentos en el camino del gancho. Coloreada, y como número: la parte de la bobina que ya ha pasado por el lazo. A la derecha del todo el hilo de la bobina pasa por el lazo.",
+        "ends": "No se forma ningún nudo. Los hilos solo están enrollados uno en otro, una vuelta entera por puntada. Si los dos tienen los extremos libres, uno se puede sacar a lo largo; en la tela los sujeta el rozamiento.",
+        "chain": "También se puede sin un segundo hilo: en la cadeneta simple cada lazo pasa por el anterior. Pero entonces un tirón del extremo adecuado deshace toda la costura, una ventaja en los sacos de productos a granel. También dos hilos pueden encadenarse solo con lazos, sin bobina.",
+        "eye": "El precio de la bobina suelta es el lazo largo: el mismo hilo baja y sube una y otra vez por el ojo de la aguja antes de quedarse en la costura."
+      },
+      "symbols": {
+        "l": "hilo de la aguja e hilo de la bobina en una puntada",
+        "s": "longitud de la puntada",
+        "h": "grosor de la tela",
+        "d": "profundidad del cruce bajo la cara superior",
+        "sum": "los dos hilos en una puntada",
+        "dh": "profundidad del cruce como parte del grosor: 0 arriba, 1 abajo",
+        "TN": "tirón del hilo de la aguja",
+        "TS": "tirón del hilo de la bobina",
+        "n": "cuántas veces baja un trozo de hilo por el ojo de la aguja",
+        "D": "hilo que baja por el ojo de la aguja para un lazo",
+        "lN": "hilo de la aguja en una puntada",
+        "L": "longitud de costura para la que alcanza una bobina",
+        "B": "hilo en la bobina",
+        "lS": "hilo de la bobina en una puntada",
+        "phi": "posición del volante, 0° con la aguja arriba del todo",
+        "alpha": "giro del gancho desde que tiene el hilo",
+        "lambda": "longitud de uno de los dos trozos de hilo, en radios de la cápsula",
+        "H": "altura del agujero sobre el centro de la bobina, en radios: 1,7",
+        "A": "parte de la bobina que ha pasado por el lazo",
+        "alphabeta": "direcciones en que la línea corta el borde de la cápsula"
+      }
+    },
+    "checks": {
+      "cases": {
+        "sewing": {
+          "passes": {
+            "title": "Cincuenta veces abajo, cincuenta arriba",
+            "setting": "Puntada de 1/16 de pulgada (1,59 mm), tela de 0,5 mm de grosor, el cruce en el centro.",
+            "reads": "Al coser material más bien fino o ligero con dieciséis puntadas por pulgada, cada partícula del hilo pasa unas cien veces por el ojo de la aguja, cincuenta hacia abajo y cincuenta hacia arriba, antes de quedar en la costura.",
+            "why": "Comprueba juntos el hilo por puntada y la longitud del lazo. La página obtiene 54,8; la fuente no da el grosor de la tela, aquí está elegido.",
+            "step": "El lazo necesita 4½ pulgadas o 114,3 mm de hilo, de los que la puntada se queda s + h = 2,09 mm. Tantas veces cabe lo uno en lo otro."
+          },
+          "eye_speed": {
+            "title": "Hilo por el ojo: 19 metros por segundo",
+            "setting": "Velocidad de 5000 puntadas por minuto.",
+            "reads": "A 5000 puntadas por minuto pasan por el ojo de la aguja 45 000 pulgadas de hilo por minuto, es decir, 750 pulgadas por segundo.",
+            "why": "Comprueba la velocidad media del hilo. A mano: 750 · 25,4 mm = 19,05 m por segundo, contando bajada y subida."
+          },
+          "hook_turn": {
+            "title": "Una vuelta del gancho: 1/113 de segundo",
+            "setting": "Velocidad de 3400 puntadas por minuto.",
+            "reads": "En una máquina con relación 2 a 1 el gancho gira dos veces por cada vuelta del eje principal; a 3400 vueltas por minuto al tirahilos le queda solo 1/113 de segundo, una vuelta del gancho.",
+            "why": "Comprueba que el gancho gira dos veces por puntada. A mano: 60/(2 · 3400) s = 8,82 ms, redondeado 1/113 s."
+          },
+          "ratio": {
+            "title": "2,5 metros de hilo por metro de costura",
+            "setting": "7 puntadas por centímetro (1,43 mm), tela de 0,36 mm de grosor.",
+            "reads": "El pespunte necesita 2,5 cm de hilo por centímetro de costura, mitad de la aguja y mitad de abajo, con 7 puntadas por centímetro.",
+            "why": "Comprueba el orden de magnitud del consumo. La fuente no da ningún grosor; 0,36 mm es el que hace que el modelo dé su valor.",
+            "step": "Los dos hilos necesitan 2(s + h) por puntada. Dividido entre s es 2(1 + 0,36 · 0,7) = 2,504."
+          },
+          "twist": {
+            "title": "Una vuelta entera por puntada",
+            "setting": "El volante después de ocho puntadas, la bobina suelta.",
+            "reads": "En cada puntada el hilo superior enlaza al inferior, siempre en el mismo sentido. Sin la tela se verían los hilos enrollados uno en otro de modo uniforme, una vuelta completa por puntada.",
+            "why": "Comprueba que la bobina pasa por el lazo exactamente una vez por puntada: ocho puntadas, ocho vueltas."
+          },
+          "axle": {
+            "title": "En un eje fijo: ninguna puntada",
+            "setting": "El mismo volante, la bobina en un eje fijo.",
+            "reads": "La cápsula de la bobina tiene que estar libre, no sujeta a un eje, para que el hilo superior pueda rodear por completo la bobina y enganchar el hilo inferior.",
+            "why": "Comprueba el caso contrario: en un eje la página no cuenta ni una vuelta.",
+            "step": "La fuente dice que la cápsula tiene que estar libre. El paso: si no lo está, el lazo nunca da la vuelta completa y el número de vueltas queda en 0."
+          }
+        }
+      },
+      "symbols": {
+        "sewing_n": "cuántas veces baja un trozo de hilo por el ojo de la aguja",
+        "sewing_D": "hilo para un lazo",
+        "sewing_s": "longitud de la puntada",
+        "sewing_h": "grosor de la tela",
+        "sewing_v": "velocidad media del hilo en el ojo de la aguja",
+        "sewing_f": "puntadas por segundo",
+        "sewing_t": "duración de una vuelta del gancho",
+        "sewing_R": "longitud de los dos hilos por longitud de costura",
+        "sewing_W": "vueltas de un hilo alrededor del otro",
+        "sewing_N": "número de puntadas"
+      }
+    }
+  }
+}

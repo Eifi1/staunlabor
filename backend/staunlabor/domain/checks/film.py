@@ -4,7 +4,7 @@ catenoids between rings a radius apart, and the distance from which two flat
 discs have less area.
 
 The page draws the browser port (``simulate/film.ts``), held to this engine by
-``engine-cases.json``. What is measured here is what the page calls:
+``simulate/cases``. What is measured here is what the page calls:
 :func:`catenoids`, which draws the film and gives its waist and area, and
 :func:`figures`, whose ``least`` tells the page whether the film is the least
 area. The hand values solve the sources' own equations, each by its own

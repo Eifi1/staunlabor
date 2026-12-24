@@ -1,0 +1,192 @@
+{
+  "experiments": {
+    "dance": {
+      "at": {
+        "build": "Se frota una placa de plástico con un trozo de cuero y luego se coloca sobre una placa de cobre con borde, a pocos centímetros del cobre. En el hueco hay pequeñas bolitas de espuma de poliestireno.",
+        "dance": "En cuanto la placa está puesta, las bolitas empiezan a saltar: arriba hacia la placa, abajo hacia el cobre, muchas veces por segundo. Con el tiempo se vuelven más lentas, una tras otra se queda abajo, y al cabo de unos segundos todo está quieto.",
+        "beads": "La página calcula 25 bolitas de 1,2 a 1,8 mm de radio bajo una placa de 20 × 20 cm, a 3 cm del cobre."
+      },
+      "view": "La placa de plástico sobre el cobre vista de lado, las bolitas entre ambas, coloreadas según su carga",
+      "play": {
+        "title": "Frotar la placa",
+        "hint": "La placa está frotada y colocada. Las bolitas están coloreadas según su carga: cuanto más intenso, más carga. «Frotar» vuelve a cargar la placa; la carga, el tamaño de las bolitas y el hueco se ajustan al lado.",
+        "rub": "Frotar",
+        "plastic": "placa de plástico",
+        "copper": "cobre, a tierra",
+        "supply_short": "fuente",
+        "positive": "carga positiva",
+        "negative": "carga negativa",
+        "plate": "Carga de la placa",
+        "rate": "Viajes de ida y vuelta por segundo",
+        "caption": "Las bolitas y las placas están coloreadas según su carga. Debajo, los últimos {{seconds}} s: la carga de la placa y los viajes por segundo de todas las bolitas; a trazos, la carga con la que la bolita más pequeña aún despega.",
+        "trace": "La carga de la placa y los viajes por segundo en los últimos {{seconds}} s; a partir de {{lift}} nC despega la bolita más pequeña",
+        "weak": "Carga insuficiente: ninguna bolita despega. La más pequeña necesita {{first}} nC en la placa.",
+        "over": "Tras {{time}} s la danza ha terminado: todas las bolitas están quietas.",
+        "held_status": "Con la fuente la placa no pierde nada: {{dancing}} de {{total}} bolitas siguen bailando.",
+        "dancing": "Bailan {{dancing}} de {{total}} bolitas.",
+        "plate_mode": "La placa",
+        "plates": {
+          "rubbed": "frotada",
+          "held": "con fuente"
+        },
+        "air": "Aire",
+        "air_hint": "Sin aire las bolitas saltan como en el vacío: más rápido, y hasta que la placa tiene menos carga.",
+        "time": "Tiempo",
+        "field": "Campo entre las placas",
+        "current": "Corriente",
+        "charge": "Carga después de frotar",
+        "charge_hint": "Aquí 100 nC en 20 × 20 cm. Cuanta más carga, más intenso el campo; por encima de 1062,5 nC saltaría una chispa a través del aire.",
+        "radius": "Tamaño de las bolitas (radio)",
+        "radius_hint": "El radio medio; las bolitas son hasta un {{spread}} % más pequeñas y más grandes. Las más grandes necesitan un campo más intenso para despegar.",
+        "gap": "Hueco",
+        "gap_hint": "Del cobre a la cara inferior de la placa. Un hueco más ancho significa vuelos más largos con el mismo campo."
+      },
+      "figures": {
+        "title": "Lo que da el montaje",
+        "hint": "Para la carga, el tamaño y el hueco que ha ajustado arriba, y la bolita mediana.",
+        "field": "Campo después de frotar",
+        "bead": "Carga de una bolita",
+        "lift": "Carga que la levanta",
+        "across": "Primer vuelo hasta la placa",
+        "rate": "Viajes por segundo, carga mantenida",
+        "current": "Corriente de una bolita",
+        "stop": "Carga a la que se detiene",
+        "still": "Danza terminada tras",
+        "left": "Queda en la placa",
+        "verdict": "No. En la placa quedan {{left}} nC de {{start}} nC, un {{share}} %. Una bolita en reposo solo despega si la placa tiene al menos {{first}} nC: por eso ya no baila nada, aunque se vuelva a colocar la placa. Solo frotarla de nuevo devuelve la danza.",
+        "verdict_weak": "Aquí no baila nada: una bolita en reposo solo despega si la placa tiene al menos {{first}} nC."
+      },
+      "model": {
+        "intro": "La placa frotada lleva una carga Q. En el cobre de debajo, que está a tierra, se reúne la misma carga con signo contrario. Entre ambos hay un campo uniforme.",
+        "field": "El campo en el hueco: la carga de la placa repartida sobre su superficie. En el aparato, 100 nC en 20 × 20 cm, 282 kV/m.",
+        "charge": "Una bolita que toca una placa toma carga de ella: π²/6 veces la que hay en un trozo de placa tan grande como la superficie de la bolita. Así lo calculó Maxwell para una esfera conductora sobre un plano. En el aparato la bolita mediana lleva 116 pC.",
+        "lift": "Sobre el cobre lleva la carga del cobre y es empujada hacia arriba. Como el plano aún la retiene, ese empuje es solo el 83 % de q·E. Despega en cuanto supera su peso: la bolita mediana a partir de 90 kV/m, es decir, 31,9 nC en la placa.",
+        "flight": "En vuelo es una carga en el campo: sobre la bolita actúan q·E, su peso y la resistencia del aire. Viniendo del cobre q es negativa y sube; viniendo de la placa q es positiva y baja.",
+        "touch": "En cada contacto conserva la fracción e de su velocidad, que se supone la mitad, y cambia su carga por la de la placa que toca. La placa de plástico cede lo que la bolita se lleva; en el cobre lo repone la tierra.",
+        "current": "Cada viaje de ida y vuelta lleva 2q de la placa al cobre. Con f viajes por segundo es una corriente, y lo que se lleva le falta a la placa.",
+        "stop": "Sin aire una bolita sigue saltando hasta que q·E cae por debajo de la fracción (1 − e²)/(1 + e²) de su peso: el resto lo pone el impulso que arrastra de un viaje al siguiente. Sin aire la bolita mediana se detiene a 63,6 kV/m, con aire ya a 69,1 kV/m, ambos por debajo de los 90 kV/m que la levantan desde el reposo.",
+        "foam": "Lo que la página supone para el poliestireno: las fórmulas valen para esferas conductoras, pero la espuma aísla. La página supone que una película de humedad en su superficie toma toda la carga durante el contacto, y que la placa de plástico cede carga como un conductor allí donde la toca una bolita. La espuma real se carga más despacio y menos: salta con menos frecuencia, y su danza dura más que lo calculado aquí."
+      },
+      "symbols": {
+        "E": "el campo entre las placas",
+        "Q": "la carga de la placa de plástico",
+        "eps0": "la constante eléctrica",
+        "A": "la superficie de la placa",
+        "q": "la carga de una bolita: positiva como la placa después de tocarla, negativa después de tocar el cobre",
+        "r": "el radio de la bolita",
+        "F0": "el empuje del campo sobre una bolita posada en una placa",
+        "zeta": "la suma 1 + 1/2³ + 1/3³ + …, unos 1,202",
+        "m": "la masa de la bolita",
+        "g": "la aceleración de la gravedad",
+        "rho": "la densidad de la espuma",
+        "v": "la velocidad de la bolita, positiva hacia arriba",
+        "t": "el tiempo",
+        "rhoL": "la densidad del aire",
+        "cd": "el coeficiente de resistencia de una esfera",
+        "e": "la fracción de la velocidad que queda en un contacto",
+        "vv": "la velocidad antes y después del contacto",
+        "qq": "la carga de la bolita antes y después del contacto",
+        "dQ": "cuánto cambia la carga de la placa de plástico cuando la toca una bolita",
+        "I": "la corriente que lleva una bolita",
+        "dt": "la duración de un viaje de ida y vuelta",
+        "f": "los viajes por segundo",
+        "Ec": "el campo al que se detiene una bolita que salta"
+      },
+      "computed": {
+        "system": "Entre dos contactos la fuerza sobre una bolita es fija: su carga, el campo y su peso no cambian. Con una resistencia del aire que crece con el cuadrado de la velocidad, este vuelo tiene una solución exacta. La página calcula con ella de contacto en contacto: busca la bolita que alcanza antes una placa, calcula hasta ese momento y aplica el contacto.",
+        "exact": "A favor de la fuerza la velocidad tiende a la velocidad límite V, y el recorrido es un logaritmo. En contra de la fuerza vale lo mismo con tan en lugar de tanh, hasta que la bolita da la vuelta. Sin aire queda el lanzamiento de siempre.",
+        "u": "la velocidad en unidades de V, al principio u₀",
+        "V": "la velocidad límite, a la que resistencia y fuerza son iguales",
+        "a": "la fuerza por unidad de masa, de q·E/m y g",
+        "k": "la resistencia del aire por metro recorrido, ρ_L·c_d·π·r²/(2m)",
+        "y": "la altura de la bolita sobre el cobre, al principio y₀",
+        "touches": "Cuando una bolita toca la placa de plástico, la carga de esta baja, y desde ese momento todas las demás siguen volando en el campo más débil. En el cobre solo cambia la bolita que toca. Si el salto tras un rebote en el cobre durara menos de 0,1 ms, la bolita se queda abajo.",
+        "check": "Las pruebas de la página contrastan cada vuelo con la ecuación del movimiento, calculada paso a paso (Runge-Kutta), y el cálculo en su navegador, fotograma a fotograma, con el del motor de cálculo del sitio.",
+        "left_out": "Se omite: que las cargas de las bolitas en vuelo cambian el campo y se repelen entre sí; su movimiento lateral y sus choques; el borde de la placa; su forma, trozos en lugar de esferas, y su giro; la fuerza cerca de una placa, que en vuelo se calcula como q·E y para una bolita posada como F₀; la carga que se escapa por el aire. Los valores son un ejemplo: espuma de 20 kg/m³, e = 0,5 y un coeficiente de resistencia de 0,47."
+      },
+      "sweet": {
+        "shuttle": "El truco: cada bolita es un taxi de carga. En el cobre se carga negativamente y vuela hacia la placa; allí se carga positivamente y vuelve. Cada viaje lleva 2q de la placa al cobre. Si una fuente mantuviera la carga, serían 890 viajes por segundo para las 25 bolitas juntas, una corriente de 0,21 µA.",
+        "square": "El doble de carga significa el doble por viaje y el doble de viajes: cuatro veces la corriente. Por eso la carga no se reduce a la mitad en tiempos iguales como en una desintegración. En el aparato la primera mitad se va en medio segundo; la mitad siguiente tarda un segundo entero.",
+        "stop": "Y la danza termina antes de que la placa se vacíe: una bolita que salta arrastra impulso de un viaje al siguiente y aún llega arriba donde el campo ya no podría levantarla desde el reposo. En el aparato todo acaba tras 4,5 s y 651 viajes, y en la placa quedan 22,2 nC, algo más de una quinta parte. La bolita más pequeña necesitaría 28,5 nC para volver a despegar, la más grande 34,9 nC. Las grandes se detienen primero, las pequeñas al final.",
+        "foam": "Las bolitas de espuma reales toman su carga más despacio y no del todo. Por eso saltan con menos frecuencia y llevan menos; su danza dura más que lo calculado aquí, pero sigue el mismo curso: primero furiosa, luego más lenta, y quieta antes de que la placa se vacíe."
+      },
+      "chart": {
+        "hint": "Los viajes por segundo de la bolita mediana frente a la carga de la placa, con una fuente que la mantiene. Desde el reposo empieza solo al despegar; si ya salta, sigue hasta detenerse. Para su montaje, {{travel}} mm de vuelo.",
+        "rest": "desde el reposo",
+        "hopping": "ya saltando",
+        "rate": "Viajes por segundo",
+        "charge": "Carga de la placa",
+        "lift": "despega",
+        "stop": "se detiene"
+      }
+    },
+    "checks": {
+      "cases": {
+        "dance": {
+          "charge": {
+            "title": "La carga de una bolita",
+            "setting": "El aparato: 100 nC en 20 × 20 cm; la bolita mediana, de 1,5 mm de radio, sobre el cobre al colocar la placa.",
+            "reads": "Una esfera conductora de radio r que toca un plano con la carga superficial σ₀ lleva q = (2/3)·π³·r²·σ₀: π²/6 veces la carga que tendría su propia superficie con σ₀ (la solución de Maxwell).",
+            "why": "Comprueba la carga con la que calcula la página: 116,27 pC. Un factor 4π de más o de menos, o un ε₀ doble, se notaría aquí. Bajo la placa el cobre a tierra lleva tanta carga por superficie como la placa: σ₀ = Q/A."
+          },
+          "lift": {
+            "title": "El despegue desde el reposo",
+            "setting": "El aparato; la menor carga de la placa con la que la bolita mediana deja el cobre.",
+            "reads": "La fuerza sobre una esfera conductora que toca un plano es c·a²·E² con c = ζ(3) + 1/6; puede despegar en cuanto esa fuerza sostiene su peso (4/3)·π·ρ·g·a³.",
+            "why": "Comprueba cuándo suelta la página una bolita: con 31,86 nC en la placa. Si calculara con q·E en lugar de la fuerza en el contacto, despegaría ya con 29,1 nC.",
+            "step": "La primera fuente calcula en unidades gaussianas: 4πρga/(3c) se convierte en SI en ρga/(3c·ε₀). La segunda fuente da la misma fórmula en SI con c = 1,368. La carga de la placa para ese campo es ε₀·A·E₁; ζ(3) se suma aquí como serie."
+          },
+          "across": {
+            "title": "El primer vuelo",
+            "setting": "La placa con fuente y 100 nC; la bolita mediana, desde el reposo sobre el cobre hasta su primer contacto con la placa.",
+            "reads": "Un cuerpo que cae desde el reposo contra una resistencia del aire proporcional al cuadrado de la velocidad recorre (v∞²/g)·ln cosh(g·t/v∞) en el tiempo t, con la velocidad límite v∞ = √(2mg/(ρ·C_D·A)).",
+            "why": "Comprueba los vuelos de la página con resistencia del aire: 23,26 ms para 27 mm. Un error en la resistencia o en la fuerza del campo desplazaría ese tiempo.",
+            "step": "En el campo actúa, en lugar del peso, la fuerza fija q·E − m·g hacia arriba: la ecuación es la misma, con a = q·E/m − g en lugar de g. Despejando el tiempo: t = (v∞/a)·arcosh(e^(a·s/v∞²))."
+          },
+          "current": {
+            "title": "La corriente de una bolita que salta",
+            "setting": "La placa con fuente y 100 nC, sin aire; la bolita mediana, cuando sus viajes se repiten.",
+            "reads": "Un disco que vuela de un lado a otro entre dos placas lleva 2q en cada viaje: su corriente es I = 2q/(t₊ + t₋). Los tiempos de vuelo salen de las ecuaciones cuadráticas con las velocidades del estado estacionario.",
+            "why": "Comprueba los viajes de la página sin aire: 9,335 nA, 40,1 viajes por segundo. Una restitución o un tiempo de vuelo erróneos cambiarían la corriente.",
+            "step": "La fuente calcula con un disco plano a la tensión V a través de la distancia d. Aquí es una esfera con la carga de Maxwell que vuela la distancia s = d − 2r: q·V pasa a ser q·E·s y d pasa a ser s."
+          },
+          "stop": {
+            "title": "Cuándo se detiene una bolita que salta",
+            "setting": "Sin aire, la placa con fuente; la menor carga con la que la bolita mediana aún alcanza la placa viaje tras viaje.",
+            "reads": "El disco se detiene cuando llegaría arriba con velocidad nula: q·V_c = (1 − η²)/(1 + η²)·m·g·d.",
+            "why": "Comprueba la parada de la página: con 22,51 nC, por debajo de los 31,86 nC que levantan la bolita desde el reposo. Sin el impulso de un viaje al siguiente se detendría ya con 29,1 nC.",
+            "step": "q·V pasa a ser q·E·s y d pasa a ser s; s se simplifica. Con la q = (2/3)·π³·ε₀·E·r² de Maxwell, despejando el campo; la carga de la placa es ε₀·A·E_c."
+          }
+        }
+      },
+      "symbols": {
+        "dance_q": "carga de la bolita",
+        "dance_r": "radio de la esfera",
+        "dance_sigma": "carga por superficie del plano",
+        "dance_Q": "carga de la placa",
+        "dance_A": "superficie de la placa",
+        "dance_E1": "campo al que despega la esfera",
+        "dance_c": "el número de la fuente para la fuerza en el contacto",
+        "dance_rho": "densidad de la esfera",
+        "dance_eps0": "constante eléctrica",
+        "dance_zeta": "la suma 1 + 1/2³ + 1/3³ + …",
+        "dance_Q1": "carga de la placa para ese campo",
+        "dance_s": "vuelo del cobre a la placa",
+        "dance_t": "tiempo de vuelo",
+        "dance_vinf": "velocidad límite",
+        "dance_accel": "aceleración por el campo y el peso",
+        "dance_m": "masa de la bolita",
+        "dance_rho_air": "densidad del aire",
+        "dance_cd": "coeficiente de resistencia",
+        "dance_E": "campo entre las placas",
+        "dance_I": "corriente de una bolita",
+        "dance_tpm": "tiempos de vuelo de subida y bajada",
+        "dance_v0": "velocidades al salir de abajo y de arriba",
+        "dance_apm": "aceleraciones de subida y bajada",
+        "dance_eta": "fracción de la velocidad que queda en un contacto",
+        "dance_Ec": "campo al que se detienen los saltos",
+        "dance_Qc": "carga de la placa para ese campo"
+      }
+    }
+  }
+}

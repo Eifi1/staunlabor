@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "limescale": {
+      "at": {
+        "rain": "La lluvia no trae piedra. En el suelo, las raíces y los seres diminutos exhalan dióxido de carbono (CO₂). La lluvia toma una parte y se vuelve un poco ácida. Así disuelve piedra en la caliza de debajo, y al agua clara no se le nota nada.",
+        "fork": "Después los caminos se separan. Una gota llega a una cueva, otra al hervidor. En ambos lugares el agua pierde CO₂ y ya no puede retener tanta piedra. En la cueva crece una estalagmita, en el hervidor una costra.",
+        "try": "Suelte una gota. Ajuste cuánto CO₂ hay en el suelo y en la cueva, o quite el suelo por completo. El modelo da al agua tiempo suficiente en todas partes; en la realidad suele depositarse menos."
+      },
+      "view_scene": "Una montaña cortada: suelo, caliza, a la izquierda una cueva con estalactita y estalagmita, a la derecha un grifo sobre un hervidor con costra; arriba a la derecha, la piedra disuelta en un litro",
+      "view_trick": "La piedra disuelta según el CO₂ del aire, una curva para la montaña y otra para el hervidor, con los tres lugares de la gota",
+      "scene": {
+        "soil": "Suelo: {{n}} % de CO₂",
+        "bare": "sin suelo",
+        "rock": "caliza, {{t}} °C",
+        "cave": "{{n}} % de CO₂",
+        "leaves": "aquí quedan",
+        "in_rock": "disuelto en roca",
+        "in_cave": "retiene en cueva",
+        "in_kettle": "en el hervidor"
+      },
+      "trick": {
+        "stone": "mg de piedra por litro",
+        "axis": "% de CO₂ en el aire (cada potencia de diez, igual de ancha)",
+        "ground": "a {{t}} °C",
+        "kettle_curve": "a {{t}} °C",
+        "at_soil": "suelo {{n}}",
+        "at_cave": "cueva {{n}}",
+        "at_kettle": "hervidor {{n}}",
+        "caption": "Cuánta piedra retiene un litro, a 10 °C en la montaña y a 90 °C en el hervidor. En el suelo hay un 2 % de CO₂, en la cueva un 0,1 % y sobre el hervidor un 0,042 %, como al aire libre. A la cueva se va por la curva, al hervidor por la línea discontinua."
+      },
+      "play": {
+        "title": "El camino de una gota",
+        "hint": "Deje caer la gota y vea arriba a la derecha cuánta piedra lleva un litro.",
+        "no_soil": "Sin suelo",
+        "with_soil": "Con suelo",
+        "soil": "CO₂ en el aire del suelo",
+        "soil_hint": "En el extremo izquierdo hay tanto como al aire libre: roca desnuda.",
+        "ground": "Temperatura en la montaña",
+        "ground_hint": "Roca y cueva. El agua fría disuelve más cal que la templada.",
+        "cave": "CO₂ en la cueva",
+        "cave_hint": "Cuanto mejor ventilada está una cueva, menos CO₂ hay en ella.",
+        "kettle": "Temperatura en el hervidor",
+        "kettle_hint": "Hasta 90 °C: hasta ahí llegan las mediciones en que se basa el modelo.",
+        "caption": "A la izquierda la cueva, a la derecha el hervidor; el número dice cuánta piedra deja allí un litro como máximo. Las barras muestran lo que hay disuelto en un litro. Las formaciones y la costra no están a escala.",
+        "rock_tile": "Piedra en el agua",
+        "hard_tile": "Dureza por la cal",
+        "ph_tile": "pH en la roca",
+        "tip_tile": "Estalagmita, en 100 años",
+        "litre_tile": "Costra de un litro",
+        "year_tile": "Costra en un año, 1 L al día",
+        "classes": {
+          "0": "muy blanda",
+          "1": "blanda",
+          "2": "de dureza media",
+          "3": "bastante dura",
+          "4": "dura",
+          "5": "muy dura"
+        },
+        "status": {
+          "both": "Un litro lleva {{rock}} mg de piedra de la montaña, es decir, {{fh}} °fH: {{kind}}. En la cueva deja como máximo {{cave}} mg, en el hervidor como máximo {{kettle}} mg.",
+          "no_cave": "Un litro lleva {{rock}} mg de piedra, {{fh}} °fH: {{kind}}. En la cueva hay apenas menos CO₂ que en el suelo, o incluso más: allí no crece ninguna estalagmita. En el hervidor quedan como máximo {{kettle}} mg.",
+          "bare": "Sin suelo, un litro lleva solo {{rock}} mg de piedra, {{fh}} °fH: {{kind}}. En la cueva no se deposita nada, allí no crece ninguna estalagmita. En el hervidor quedan como máximo {{kettle}} mg."
+        }
+      },
+      "model": {
+        "intro": "La caliza es sobre todo carbonato de calcio, CaCO₃. El agua sin CO₂ apenas la disuelve. Con CO₂, la piedra se deshace en partículas cargadas, iones, que se reparten por el agua.",
+        "dissolve": "Leída hacia la derecha, la piedra se disuelve: en el suelo y en la roca. Leída hacia la izquierda, vuelve a formarse y el CO₂ escapa: en la cueva y en el hervidor.",
+        "air": "El aire libre tiene un 0,042 % de CO₂. En la roca sobre la cueva de Milandre, en el Jura suizo, se midió de un 0,3 a un 3,7 %; en la propia cueva, según la estación, tan poco como fuera o hasta un 3 %.",
+        "constants": "Cuatro pasos, cuatro equilibrios: el CO₂ entra en el agua, cede un H⁺, luego otro, y el calcio y el carbonato forman la piedra. Los cuatro números dependen de la temperatura.",
+        "cube": "Casi todo el carbonato se ha convertido en HCO₃⁻, dos por cada calcio. Si se encajan los cuatro pasos, queda una raíz cúbica. Es una aproximación; la página calcula con más exactitud.",
+        "cube_numbers": "Por eso, ocho veces más CO₂ lleva cerca del doble de piedra: a 10 °C son 129 mg por litro con un 0,25 % y 273 mg con un 2 %.",
+        "hardness": "Suiza mide la dureza del agua en grados franceses (°fH). 10 mg de cal por litro son 1 °fH. 273 mg dan 27 °fH, «bastante dura» en la escala suiza. En el agua del grifo real cuenta también el magnesio.",
+        "kettle": "En el hervidor actúan dos cosas: el agua cede su CO₂ al aire, y el agua caliente retiene menos cal que la fría. En este modelo, cada una por sí sola dejaría unos 70 de los 273 mg; las dos juntas, 22. Un litro al día forma así en un año una costra de 92 g como máximo. El vinagre la disuelve: su ácido convierte el carbonato en CO₂, que escapa.",
+        "growth": "Así de rápido crece la punta de una estalagmita, según Dreybrodt y Romanov. Lo que cuenta es cuánto calcio trae el agua de más respecto a lo que puede retener en el aire de la cueva. t es la temperatura en °C.",
+        "growth_numbers": "A 10 °C y con 180 mg de más por litro son 0,28 mm al año, un metro en unos 3600 años si todo siguiera igual. Para un agua parecida, Dreybrodt da de 0,2 a 2 mm al año; valores así también se han observado en cuevas."
+      },
+      "computed": {
+        "system": "Aquí no se calcula a pasos pequeños. Se busca un solo número, la acidez del agua. De él y del CO₂ se deducen todos los iones.",
+        "balance": "El agua en conjunto no tiene carga: a la izquierda están las cargas positivas, a la derecha las negativas. Una pequeña parte del calcio va unida a un HCO₃⁻ o a un carbonato.",
+        "activity": "Los iones se retienen unos a otros, así que cada uno cuenta algo menos que uno. Sin esta corrección, según Debye y Hückel, saldría demasiado poca piedra disuelta.",
+        "solved": "El ordenador divide por la mitad cincuenta veces el intervalo entre pH 3 y pH 12, hasta que las cargas cuadran. Luego recalcula la corrección y empieza de nuevo, 14 veces.",
+        "checked": "Las constantes son de Plummer y Busenberg, que en 1982 evaluaron unas 350 mediciones nuevas entre 0 y 90 °C. Con las mismas constantes, el programa PHREEQC del Servicio Geológico de Estados Unidos da lo mismo con un 0,1 % de diferencia hasta 50 °C y un 0,7 % hasta 90 °C.",
+        "left_out": "Se omite sobre todo el tiempo: un hervidor hierve solo unos minutos, y parte de la cal se queda en el té. El agua en la roca suele estar aislada del aire del suelo y entonces disuelve menos. También se omiten el magnesio, el yeso y todo lo demás que lleva el agua, y que en una cocina hay más CO₂ en el aire que fuera."
+      },
+      "sweet": {
+        "trick": "El agua retiene tanta piedra como permite su CO₂. El suelo le da mucho, y en la roca disuelve lo que puede retener. Donde el CO₂ escapa al aire, la piedra vuelve a depositarse. Por eso la estalagmita y la costra son la misma sustancia de la misma montaña: carbonato de calcio.",
+        "numbers": "Bajo el aire libre, un litro retiene 69 mg a 10 °C. Un suelo con un 2 % de CO₂ los convierte en 273 mg. En la cueva, con un 0,1 %, aún puede retener 94 mg; en el hervidor a 90 °C, solo 22 mg. Lo que hay entre medias se vuelve piedra."
+      },
+      "symbols": {
+        "CaCO3": "carbonato de calcio, la cal",
+        "CO2": "dióxido de carbono disuelto en el agua",
+        "Ca": "ion calcio",
+        "HCO3": "ion hidrogenocarbonato",
+        "CO3": "ion carbonato",
+        "H": "ion hidrógeno, lo ácido",
+        "OH": "ion hidróxido",
+        "CaHCO3": "calcio unido a un HCO₃⁻",
+        "brackets": "cantidad de la sustancia en un litro",
+        "P": "presión del CO₂ en el aire; un 1 % son 0,01 atm",
+        "KH": "cuánto CO₂ toma el agua",
+        "K12": "con qué facilidad se ceden el primer y el segundo H⁺",
+        "KC": "producto de solubilidad de la cal",
+        "c": "calcio disuelto, tanto como cal disuelta",
+        "W": "crecimiento de la punta",
+        "alpha": "con qué rapidez se deposita la piedra desde la película de agua",
+        "cc": "calcio en el agua que gotea y lo que puede retener en el aire de la cueva",
+        "gamma": "cuánto cuenta un ion",
+        "z": "carga del ion, 1 o 2",
+        "size": "tamaño del ion en el agua",
+        "I": "fuerza iónica: todos los iones, cada uno por su carga al cuadrado, dividido por 2",
+        "A": "un número propio del agua, 0,51 a 25 °C",
+        "B": "un número propio del agua, 0,33 a 25 °C",
+        "b": "un pequeño número adicional, distinto de cero solo para el calcio"
+      }
+    },
+    "checks": {
+      "cases": {
+        "limescale": {
+          "manual": {
+            "title": "Un litro a 25 °C: 166 mg",
+            "setting": "1 % de CO₂ en el suelo, 25 °C en la montaña.",
+            "reads": "Manual de PHREEQC, ejemplo 3: agua pura con calcita y CO₂ a 0,01 atm disuelve 1,657 mmol de calcita en un kilogramo. Un mmol pesa 100,087 mg.",
+            "why": "Comprueba la piedra disuelta frente a un programa escrito por otros. Sus constantes son algo distintas; eso supone un 0,6 %."
+          },
+          "acidity": {
+            "title": "La misma agua: pH 7,29",
+            "setting": "1 % de CO₂ en el suelo, 25 °C en la montaña.",
+            "reads": "Manual de PHREEQC, ejemplo 3, tabla 16: pH 7,292.",
+            "why": "Comprueba la acidez, de la que se deducen todos los iones. Se admiten 0,015; la desviación es 0,005."
+          },
+          "cube": {
+            "title": "Con la raíz cúbica: 268 mg",
+            "setting": "2 % de CO₂ en el suelo, 10 °C en la montaña.",
+            "reads": "Dreybrodt: la cantidad de cal crece con la raíz cúbica del CO₂. Los números de K_H, K_1, K_2 y K_C son los de Plummer y Busenberg; γ sale de la ecuación de Davies.",
+            "why": "Comprueba la piedra en el agua sin el balance de cargas de la página. A mano faltan el carbonato y los pares; eso supone un 1,9 %.",
+            "step": "Se tiene [Ca²⁺]·[CO₃²⁻] = K_C, y [CO₃²⁻] se deduce de K_H, K_1, K_2 y P. Por cada calcio hay dos HCO₃⁻. Así, 4c³·γ₁²·γ₂ = K_H·K_1·K_C·P/K_2."
+          },
+          "growth": {
+            "title": "La estalagmita: 0,27 mm al año",
+            "setting": "2 % de CO₂ en el suelo, 0,1 % en la cueva, 10 °C.",
+            "reads": "Dreybrodt y Romanov, ecuaciones 3 y 5: a 10 °C, α = 1,32·10⁻⁵ cm/s; 1,168·10⁹ pasa a centímetros al año.",
+            "why": "Comprueba el crecimiento en la cueva. La desviación del 2 % viene de las dos cantidades, aquí calculadas a mano.",
+            "step": "La raíz cúbica da 2,68 mmol por litro para el suelo y 0,92 para la cueva. La diferencia es 1,76·10⁻⁶ mol/cm³. Eso da 0,0271 cm al año."
+          },
+          "year": {
+            "title": "Un año de té: 91 g de costra",
+            "setting": "2 % de CO₂ en el suelo, 10 °C en la montaña, 90 °C en el hervidor; un litro al día.",
+            "reads": "Wikipedia: el agua caliente disuelve menos cal, y al calentar escapa CO₂; ambas cosas hacen que se deposite cal.",
+            "why": "Comprueba el hervidor. Es lo máximo que puede depositarse si el agua tiene tiempo suficiente.",
+            "step": "La raíz cúbica da 268 mg para el suelo y 18 mg para 90 °C y un 0,042 % de CO₂. La diferencia por 365 litros son 91 g."
+          }
+        }
+      },
+      "symbols": {
+        "limescale_m": "cal disuelta",
+        "limescale_pH": "lo ácida que es el agua",
+        "limescale_c": "calcio disuelto",
+        "limescale_KH": "CO₂ en el agua por cada atmósfera",
+        "limescale_K12": "constantes de los dos pasos del ácido carbónico",
+        "limescale_KC": "producto de solubilidad de la calcita",
+        "limescale_P": "presión del CO₂, 0,02",
+        "limescale_gamma": "cuánto cuentan un ion de una carga y uno de dos",
+        "limescale_W": "crecimiento de la punta",
+        "limescale_alpha": "velocidad de la deposición a 10 °C",
+        "limescale_cc": "calcio en el agua que gotea y en equilibrio en la cueva",
+        "limescale_M": "costra en un año"
+      }
+    }
+  }
+}

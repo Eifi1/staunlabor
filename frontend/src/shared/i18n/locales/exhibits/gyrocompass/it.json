@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "gyrocompass": {
+      "at": {
+        "wheel": "Una ruota pesante compie 20 000 giri al minuto. Il suo asse sta orizzontale in un anello, e l’anello può girare liberamente intorno alla verticale. Non c’è alcun magnete.",
+        "north": "Lasciato libero, l’asse si sposta piano di lato, oltrepassa il nord, torna indietro e alla fine resta puntato verso nord.",
+        "you": "Qui sceglie il luogo sulla Terra e la velocità della ruota. E mette il tutto su un veicolo: allora l’asse non indica più esattamente il nord."
+      },
+      "view_scene": "A sinistra la ruota vista dall’alto su una rosa dei venti, con l’asse come freccia; a destra la Terra vista di lato con la sua rotazione nel luogo della ruota",
+      "view_chart": "Dove punta l’asse nel corso del tempo: oscilla intorno alla posizione di riposo e si calma",
+      "view_turns": "Tre ruote nello stesso luogo: una ferma, una che vola verso nord, una verso ovest; le frecce mostrano la rotazione dovuta alla Terra, quella dovuta al viaggio e la somma",
+      "letters": {
+        "north": "N",
+        "east": "E",
+        "south": "S",
+        "west": "O"
+      },
+      "scene": {
+        "axle": "Asse: {{n}}",
+        "rest": "Riposo: {{n}}",
+        "real": "in tempo reale",
+        "fast": "10 volte più veloce"
+      },
+      "chart": {
+        "axis_time": "Tempo, secondi",
+        "caption": "La direzione dell’asse da quando è stato lasciato o dall’ultima modifica. Sottile, come continuerà a oscillare; tratteggiata, la posizione di riposo."
+      },
+      "turns": {
+        "stands": "ferma",
+        "to_north": "verso nord",
+        "to_west": "verso ovest",
+        "off": "a {{n}}° dal nord",
+        "nothing": "nessun nord",
+        "caption": "Tre ruote a 47° di latitudine viste dall’alto, il nord è in alto. Sottile la parte della Terra, insieme a quella del viaggio; spessa la somma, che l’asse segue. A destra le due si annullano."
+      },
+      "play": {
+        "title": "Ruota, luogo e viaggio",
+        "hint": "Guardi come l’asse trova il nord. Poi avvicini la latitudine al polo, oppure voli a 900 km/h.",
+        "tempo": "Orologio",
+        "tempo_real": "Tempo reale",
+        "tempo_fast": "10 volte più veloce",
+        "caption": "A sinistra la ruota dall’alto: la freccia è l’asse, tratteggiata la sua posizione di riposo, la freccia sul bordo il viaggio. A destra la Terra di lato: sottile la sua rotazione, spessa la parte che corre lungo il suolo.",
+        "latitude": "Latitudine",
+        "latitude_hint": "0° è l’equatore, 90° un polo, 47° la Svizzera. Nell’emisfero sud è tutto uguale.",
+        "speed": "Velocità del viaggio",
+        "speed_hint": "I segni: una nave a 20 nodi, cioè 37 km/h, e un aereo di linea a 900 km/h.",
+        "course": "Rotta",
+        "course_hint": "0° è il nord, 90° l’est, 180° il sud, 270° l’ovest.",
+        "spin": "Giri della ruota",
+        "spin_hint": "La ruota di una bussola navale del 1910 compiva 20 000 giri al minuto.",
+        "damping": "Smorzamento",
+        "damping_hint": "Quanto forte uno smorzatore frena l’oscillazione. A 0 non finisce mai.",
+        "start": "Lasciare a",
+        "start_hint": "Dove punta l’asse all’inizio: 90° è l’est, −90° l’ovest.",
+        "earth_part": "Rotazione, parte verso nord",
+        "travel_part": "Rotazione, parte verso ovest",
+        "error": "Scarto dal nord",
+        "no_north": "al polo non c’è un nord",
+        "none": "nulla orienta la ruota",
+        "period": "Un’oscillazione",
+        "period_note": "piccola e non smorzata",
+        "settled": "Calmo dopo",
+        "settled_note": "entro 1°, da quando è lasciato",
+        "settled_never": "non entro 20 minuti",
+        "moment": "Coppia massima",
+        "status": {
+          "swings": "L’asse oscilla ancora.",
+          "forever": "L’asse oscilla, e senza smorzamento non si ferma mai.",
+          "stands": "L’asse è a riposo.",
+          "upside": "L’asse punta esattamente dalla parte opposta alla posizione di riposo. Lì si regge come una matita sulla punta: la minima spinta lo fa rigirare.",
+          "north": "La sua posizione di riposo è il nord.",
+          "west": "La sua posizione di riposo è {{n}}° a ovest del nord. La colpa è del viaggio.",
+          "east": "La sua posizione di riposo è {{n}}° a est del nord. La colpa è del viaggio.",
+          "south": "La sua posizione di riposo è il sud: il veicolo va verso ovest più in fretta di quanto il suolo giri qui verso est.",
+          "pole": "Al polo il suolo gira soltanto intorno alla verticale. L’asse orizzontale non ne sente nulla, e qui non c’è un nord.",
+          "nothing": "L’asse resta dov’è, o gira senza meta fino a fermarsi."
+        }
+      },
+      "model": {
+        "turn_intro": "La Terra gira di 15° in un’ora, e il suolo sotto la ruota gira con lei. Questa rotazione si può scomporre in due parti. Una fa girare il suolo intorno alla verticale, come un piatto girevole. L’altra lo inclina intorno a una linea orizzontale che punta a nord: l’orizzonte a est scende, quello a ovest sale.",
+        "turn": "La parte che corre lungo il suolo. All’equatore è l’intera rotazione della Terra, al polo zero.",
+        "turn_numbers": "A 47° di latitudine sono 10,3° all’ora lungo il suolo e 11,0° intorno alla verticale. Poiché l’anello può girare liberamente intorno alla verticale, la seconda parte non tocca la ruota.",
+        "pull_intro": "La prima invece sì: la sospensione tiene l’asse orizzontale e quindi lo inclina insieme al suolo. Una ruota che gira non cede semplicemente a questa costrizione, ma si scosta di lato. Il suo asse si avvicina all’asse intorno al quale la si fa ruotare, cioè al nord.",
+        "pull": "La coppia intorno alla verticale. È massima quando l’asse punta a est o a ovest e nulla quando punta a nord. Verso sud è pure nulla, ma lì il minimo scarto cresce.",
+        "pull_numbers": "La ruota pesa qui 4,5 kg e misura 15 cm. A 47° di latitudine ciò dà al massimo 1,4 millesimi di newton metro: quanto 14 g su una leva di 1 cm. Per questo la sospensione dev’essere quasi priva di attrito.",
+        "gyroscope": "Come una ruota che gira si scosta di lato invece di cedere lo mostra",
+        "period_intro": "Una coppia che cresce con lo scarto e tira sempre indietro è quella di un pendolo. Perciò l’asse oscilla avanti e indietro intorno al nord.",
+        "period": "La durata di una piccola oscillazione senza smorzamento. Per un disco sottile il momento d’inerzia trasversale all’asse è la metà di quello intorno all’asse. Massa e dimensioni della ruota si semplificano; restano solo la velocità di rotazione e la latitudine.",
+        "period_numbers": "A 20 000 giri al minuto un’oscillazione dura 11,4 s all’equatore, 13,8 s a 47° di latitudine, 27 s a 80° e 86 s a 89°. Verso il polo il richiamo diventa sempre più debole.",
+        "travel_intro": "Chi viaggia sulla Terra rotonda gira anche lui: andare verso nord inclina il suolo in avanti, intorno a una linea da est a ovest. La ruota non può distinguere le due rotazioni. Segue la loro somma.",
+        "travel": "A questa distanza dal nord l’asse si ferma, verso ovest se si viaggia verso nord. Al denominatore sta la velocità con cui il suolo si muove verso est con la Terra, più la parte del viaggio verso est.",
+        "travel_numbers": "Una nave che va a nord a 20 nodi ha un errore di 1,3° all’equatore e di 1,9° a 47° di latitudine. Per un aereo a 900 km/h lì sarebbero 38°. Sulle navi l’errore si calcola da rotta, velocità e latitudine e si sottrae.",
+        "real": "Una vera girobussola è molto più lenta della ruota nuda di questo calcolo. Vi sono appesi una cassa, un galleggiante e un peso: nella bussola navale di Anschütz del 1910 un’oscillazione non smorzata durava all’equatore circa 61 minuti, 334 volte più che per la sola ruota. Con il suo smorzamento, e deviata di quasi 45°, si fermava in meno di tre ore.",
+        "foucault": "Anche questo pendolo tradisce la rotazione della Terra, ma con l’altra parte, quella intorno alla verticale:"
+      },
+      "computed": {
+        "steps": "Una coppia che tira verso la posizione di riposo e un freno che cresce con la velocità: ne segue il moto dell’asse passo dopo passo, in passi di al massimo un ventesimo di secondo. Qui φ si conta dalla posizione di riposo.",
+        "motion": "A sinistra l’inerzia dell’asse a farsi girare, a destra il richiamo e lo smorzamento. È l’equazione di un pendolo smorzato.",
+        "chosen": "La ruota è quella della bussola di Anschütz del 1910, 10 libbre di peso e 6 pollici di diametro, calcolata come semplice disco. Lo smorzamento è una nostra scelta: il cursore dà c diviso per I⊥. Con 0,2 al secondo l’asse è calmo entro 1° circa 45 s dopo l’inizio.",
+        "left_out": "Tralasciati: tutto ciò che gira insieme alla ruota; il fatto che l’asse di una nave si inclina un poco mentre cerca, perché solo un peso lo tiene orizzontale; l’attrito secco del cuscinetto, con cui l’asse resterebbe bloccato da qualche parte; lo schiacciamento della Terra; e gli errori mentre un veicolo accelera o vira."
+      },
+      "sweet": {
+        "trick": "La ruota non cerca il nord. Cerca l’asse intorno al quale viene fatta girare la sua base, e vuole girare nello stesso verso. La base gira con la Terra, il cui asse va da sud a nord. Poiché la ruota deve restare orizzontale, punta verso quell’asse meglio che può: verso nord.",
+        "travel": "Per questo la si può anche ingannare. Se si aggiunge una seconda rotazione, segue la somma. Chi vola verso ovest a 1141 km/h a 47° di latitudine annulla proprio la rotazione della Terra lungo il suolo, e la ruota non trova più nulla.",
+        "history": "Già nell’Ottocento Léon Foucault notò che un giroscopio con l’asse orizzontale si orienta secondo il meridiano. Hermann Anschütz-Kaempfe depositò nel 1904 una domanda di brevetto per una girobussola; voleva raggiungere il polo nord in sottomarino, e nel suo scafo di ferro una bussola magnetica non serve."
+      },
+      "symbols": {
+        "Omegah": "rotazione del suolo intorno a una linea orizzontale; in viaggio vi si aggiunge quella dovuta al viaggio",
+        "Omega": "rotazione della Terra, 7,29 · 10⁻⁵",
+        "lambda": "latitudine",
+        "M": "coppia intorno alla verticale",
+        "I": "momento d’inerzia della ruota intorno al suo asse",
+        "omega": "velocità angolare della ruota",
+        "phi": "angolo dell’asse rispetto alla posizione di riposo",
+        "m": "massa della ruota, 4,54",
+        "r": "raggio della ruota, 0,0762",
+        "T": "durata di una piccola oscillazione",
+        "Iperp": "momento d’inerzia trasversale all’asse, per un disco sottile I/2",
+        "delta": "angolo tra il nord e la posizione di riposo, positivo verso ovest",
+        "v": "velocità del viaggio",
+        "C": "rotta, contata da nord verso est",
+        "R": "raggio della Terra, 6,371 · 10⁶",
+        "c": "smorzamento"
+      }
+    },
+    "checks": {
+      "cases": {
+        "gyrocompass": {
+          "equator": {
+            "title": "All’equatore: 11,4 s",
+            "setting": "Latitudine 0°, 20 000 giri al minuto, senza smorzamento, lasciato a 5° dal nord.",
+            "reads": "L’Università della California calcola 11,4 s per un disco sottile all’equatore; Chalmers nel 1920 dava circa undici secondi.",
+            "why": "Verifica il calcolo passo dopo passo: conta quanto impiega l’asse per arrivare a nord, un quarto di oscillazione. La fonte conta un giro in 24 ore e arrotonda; la bussola qui dà 11,37 s."
+          },
+          "latitude": {
+            "title": "A 60°: 16,08 s",
+            "setting": "Latitudine 60°, 20 000 giri al minuto, il resto come all’inizio.",
+            "reads": "A 60° di latitudine resta solo metà della rotazione della Terra. Secondo la formula di Wikipedia l’oscillazione dura allora √2 volte quella all’equatore.",
+            "why": "Verifica che la latitudine entri con il suo coseno."
+          },
+          "ship": {
+            "title": "La nave: 2,5° di errore",
+            "setting": "Latitudine 60°, verso nord a 20 nodi, 37,04 km/h.",
+            "reads": "Chalmers dà 2,5° per questo viaggio, e così la tabella della bussola di Anschütz.",
+            "why": "Verifica l’errore dovuto al viaggio. A mano sono 2,54°; la fonte arrotonda."
+          },
+          "fast": {
+            "title": "A 150 km/h: 5° di errore",
+            "setting": "Equatore, verso nord a 150 km/h.",
+            "reads": "La Wikipedia tedesca dà un errore di 5° per 150 km/h.",
+            "why": "Verifica lo stesso errore a un’altra velocità e all’equatore. A mano sono 5,12°; la fonte arrotonda ai gradi interi."
+          },
+          "moment": {
+            "title": "Il richiamo della ruota: 2,3 mN·m",
+            "setting": "Equatore, la ruota del 1910 a 20 000 giri al minuto, l’asse verso est.",
+            "reads": "Chalmers dà la forza nelle unità del suo tempo: 145 grani su una leva di un pollice. Sono 2,34 millesimi di newton metro.",
+            "why": "Verifica la coppia. Come semplice disco la ruota arriva a 2,01, il 14 % in meno: la ruota vera ha probabilmente più massa vicino al bordo."
+          },
+          "damped": {
+            "title": "Dopo un’oscillazione: 1,57°",
+            "setting": "Equatore, smorzamento 0,2 al secondo, lasciato a 5° dal nord; calcolato dopo 11,56 s.",
+            "reads": "Con lo smorzamento ogni oscillazione si riduce della stessa quota.",
+            "why": "Verifica lo smorzamento nel calcolo passo dopo passo: dopo un’oscillazione intera 5° sono diventati 1,57°.",
+            "step": "Le piccole oscillazioni di un asse smorzato sono un coseno la cui ampiezza cala come e elevato a meno metà dello smorzamento per il tempo. Lo smorzamento allunga un poco l’oscillazione: dal quadrato della sua pulsazione si toglie un quarto del quadrato dello smorzamento."
+          }
+        }
+      },
+      "symbols": {
+        "gyrocompass_T": "durata di una piccola oscillazione",
+        "gyrocompass_omega": "velocità angolare della ruota",
+        "gyrocompass_Omega": "rotazione della Terra",
+        "gyrocompass_lambda": "latitudine",
+        "gyrocompass_delta": "angolo tra il nord e la posizione di riposo",
+        "gyrocompass_v": "velocità del viaggio",
+        "gyrocompass_R": "raggio della Terra",
+        "gyrocompass_M": "coppia massima intorno alla verticale",
+        "gyrocompass_m": "massa della ruota",
+        "gyrocompass_r": "raggio della ruota",
+        "gyrocompass_phi": "scarto dopo un’oscillazione",
+        "gyrocompass_phi0": "scarto all’inizio, 5°",
+        "gyrocompass_k": "smorzamento, 0,2",
+        "gyrocompass_Td": "durata di un’oscillazione smorzata"
+      }
+    }
+  }
+}

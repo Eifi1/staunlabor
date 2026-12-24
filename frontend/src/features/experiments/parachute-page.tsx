@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/parachute";
 import { ExhibitFrame } from "./exhibit-frame";
 import { ParachuteComputed, ParachuteModel, ParachuteTrick } from "./parachute-sections";
 import { JumpView, LoadChart, SpeedChart } from "./parachute-views";
@@ -61,6 +62,7 @@ export function ParachutePage() {
   return (
     <ExhibitFrame
       exhibit="parachute"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.parachute.at.jump")}</p>

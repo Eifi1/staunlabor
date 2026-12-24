@@ -10,6 +10,7 @@ import { BuildPending } from "./build-pending";
 import { CatComputed, CatModel, CatTrick } from "./cat-sections";
 import { SceneView } from "./cat-views";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/cat";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RestartButton, RunPauseButton, SpeedToggle } from "./play-controls";
@@ -84,6 +85,7 @@ export function CatPage() {
   return (
     <ExhibitFrame
       exhibit="cat"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.cat.at.cat")}</p>

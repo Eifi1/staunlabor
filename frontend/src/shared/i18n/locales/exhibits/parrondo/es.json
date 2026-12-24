@@ -1,0 +1,197 @@
+{
+  "experiments": {
+    "parrondo": {
+      "at": {
+        "coins": "Sobre la mesa están las monedas de dos juegos. En el juego A lanza una moneda que sale cara un poquito menos que cruz: cara gana una ficha, cruz cuesta una.",
+        "each": "En el juego B cuenta primero sus fichas. Si su número es divisible por tres, lanza una moneda mala que solo gana una tirada de cada diez; si no, una buena que gana tres de cada cuatro. También el juego B pierde a la larga, como el juego A.",
+        "turns": "Juegue ahora por turnos: dos veces A, dos veces B y vuelta a empezar. O deje que una moneda justa elija antes de cada ronda. De dos juegos perdedores sale uno ganador."
+      },
+      "view_scene": "Los jugadores sobre sus fichas, y cómo se reparten entre los restos de dividir por tres",
+      "view_chart": "El capital medio a lo largo de las rondas",
+      "view_trick": "Cuántas veces lanza el juego B su moneda mala, secuencia por secuencia",
+      "scene": {
+        "round": "Ronda {{n}} de {{of}}",
+        "next_A": "Ahora: juego A",
+        "next_B": "Ahora: juego B",
+        "next_R": "Ahora: A o B, elige la moneda",
+        "done": "Todas las rondas jugadas",
+        "capital": "Fichas",
+        "remainder": "Resto ÷ 3"
+      },
+      "play": {
+        "title": "Dos juegos, muchos jugadores",
+        "hint": "Elija la secuencia en que se juegan los dos juegos y deje correr a los jugadores. «Todas las rondas» las juega de una vez hasta el final, «Nuevas tiradas» da a cada jugador tiradas nuevas. En rojo, los capitales en los que el juego B lanza la moneda mala.",
+        "pattern": "Secuencia de juegos",
+        "patterns": {
+          "A": "Siempre A",
+          "B": "Siempre B",
+          "AB": "Por turnos: A B",
+          "AABB": "Dos de cada: A A B B",
+          "AAABB": "A A A B B",
+          "ABB": "A B B",
+          "ABABB": "A B A B B, la mejor",
+          "random": "Al azar, mitad y mitad"
+        },
+        "short": {
+          "A": "el juego A solo",
+          "B": "el juego B solo",
+          "AB": "la secuencia A B",
+          "AABB": "la secuencia A A B B",
+          "AAABB": "la secuencia A A A B B",
+          "ABB": "la secuencia A B B",
+          "ABABB": "la secuencia A B A B B",
+          "random": "el cambio al azar"
+        },
+        "per_s": "{{n}}/s",
+        "epsilon": "Desventaja ε de cada moneda",
+        "epsilon_hint": "Cuánto menos gana cada moneda: el juego A con ½ − ε, el juego B con 1/10 − ε o 3/4 − ε. Las marcas: 0,005 como en Harmer y Abbott, y 0,012, a partir de la cual dos veces A, dos veces B ya no gana en 100 rondas.",
+        "rounds": "Rondas",
+        "rounds_hint": "Cuántas rondas juega cada jugador. La marca: 100 rondas, como en Harmer y Abbott.",
+        "players": "Jugadores",
+        "players_hint": "Cuántos jugadores juegan a la vez, cada uno con sus propias tiradas. Cuantos más son, más se acerca su media al capital esperado. La marca: 1000, como al principio.",
+        "caption": "Cada barra cuenta los jugadores con esas fichas; en rojo, los capitales divisibles por tres, en los que el juego B lanza la moneda mala. En azul discontinuo, el capital medio esperado; en violeta, la media de los jugadores. A la derecha, la parte de los jugadores cuyo capital deja resto 0, 1 o 2 al dividir por tres; el trazo azul es la parte esperada, discontinuo un tercio.",
+        "all": "Todas las rondas",
+        "redraw": "Nuevas tiradas",
+        "status": {
+          "round": "Ronda {{n}} de {{of}}: los {{players}} jugadores tienen de media {{mean}} fichas, se esperan {{expected}}; el {{ahead}} % va ganando.",
+          "wins": "A la larga {{pattern}} gana {{rate}} fichas por ronda: el juego B lanza solo el {{bad}} % de sus tiradas con la moneda mala, menos que el {{even}} % con el que quedarían igualadas, y gana más de lo que pierde A.",
+          "loses_b": "A la larga {{pattern}} pierde {{rate}} fichas por ronda: el juego B lanza el {{bad}} % de sus tiradas con la moneda mala, más que el {{even}} % con el que quedarían igualadas.",
+          "loses_a": "A la larga {{pattern}} pierde {{rate}} fichas por ronda: el juego B lanza solo el {{bad}} % de sus tiradas con la moneda mala, menos del {{even}} %, pero gana menos de lo que pierde A.",
+          "a_only": "A la larga {{pattern}} pierde {{rate}} fichas por ronda, dos veces ε.",
+          "fair": "A la larga {{pattern}} ni gana ni pierde."
+        },
+        "rate": "Ganancia por ronda a la larga",
+        "mean": "Esperado tras {{n}} rondas",
+        "rate_b": "Juego B solo, por ronda",
+        "bad": "B lanza la moneda mala",
+        "no_b": "sin juego B",
+        "even": "Igualado en",
+        "critical": "Gana a la larga hasta ε",
+        "critical_rounds": "Gana tras {{n}} rondas hasta ε",
+        "never": "nunca gana",
+        "forget": "Inicio olvidado tras",
+        "rounds_unit": "rondas"
+      },
+      "chart": {
+        "caption": "El capital medio a lo largo de las rondas, desde cero: en azul el esperado para la secuencia elegida, discontinuo para A solo y B solo, en violeta la media de los jugadores hasta la ronda actual.",
+        "rounds": "rondas",
+        "axis": "Fichas",
+        "a": "A",
+        "b": "B",
+        "random": "Azar"
+      },
+      "trick": {
+        "caption": "Qué parte de las tiradas del juego B se hace a la larga con la moneda mala, para cada secuencia con el ε elegido arriba. Discontinua, la parte con la que las tiradas de B quedarían igualadas; a la derecha, la ganancia por ronda. Una secuencia solo puede ganar a la izquierda de la línea.",
+        "even": "igualado: {{share}}",
+        "gain": "por ronda"
+      },
+      "model": {
+        "intro": "En cada ronda se gana o se pierde una ficha. Para las monedas solo cuenta qué resto deja su capital al dividirlo por tres.",
+        "games": "El juego A lanza una moneda que gana con p_A. El juego B mira primero el capital X: si es divisible por tres, lanza la moneda mala; si no, la buena (Harmer y Abbott, 1999, con los números de Parrondo).",
+        "games_numbers": "Con ε = 0,005 el juego A gana con 0,495, el juego B con 0,095 o 0,745. El juego A solo pierde 2ε = 0,01 fichas por ronda, una en 100 rondas.",
+        "chain_intro": "Como solo cuenta el resto, bastan tres números: la probabilidad de estar en el resto 0, 1 o 2 tras n rondas. Una ronda los desplaza con una matriz, y la ganancia esperada de la ronda se sigue de ellos.",
+        "chain": "Desde el resto 0 una ganancia lleva al resto 1, una pérdida al resto 2; desde el resto 2 una ganancia lleva al resto 0. Cada columna de la matriz es un resto desde el que se juega, cada fila uno al que se llega.",
+        "alone_intro": "El juego B solo no lanza su moneda mala en un tercio de las rondas. Desde un múltiplo de tres casi siempre pierde y cae al resto 2; desde allí la moneda buena casi siempre lo devuelve. A la larga los restos se reparten así:",
+        "alone": "Con ε = 0 el juego B está en un múltiplo de tres en 5/13 de las rondas, más de un tercio, y así gana exactamente la mitad de las rondas: es justo (Parrondo, Harmer y Abbott, 2000).",
+        "alone_numbers": "Con ε = 0,005 el juego B lanza la moneda mala en el 38,36 % de las rondas y pierde 0,0087 fichas por ronda, 1,39 en 100 rondas.",
+        "key": "Un juego cuyas monedas dependen solo del resto gana a la larga si el producto de sus probabilidades de ganar en los tres restos es mayor que el de sus probabilidades de perder, y pierde si es menor (Key, Klosek y Abbott, 2002). Para el juego B, con ε = 0 ambos valen 9/160.",
+        "key_numbers": "Con ε = 0,005 son 0,0527 frente a 0,0588: el juego B pierde. Si una moneda justa elige A o B antes de cada ronda, son 0,1134 frente a 0,1018: el juego mixto gana.",
+        "rate": "A la larga una secuencia gana por ronda lo que pierden sus rondas de A y ganan sus rondas de B. Las rondas de B dependen de la parte b en que B lanza la moneda mala: por debajo de b* ganan.",
+        "rate_numbers": "Con ε = 0,005, b* está en el 37,69 %, y el juego B solo queda por encima con el 38,36 %. Dos veces A, dos veces B baja b al 34,67 %: las rondas de B ganan 0,0393 fichas, las de A pierden 0,01, y la secuencia gana 0,0147 fichas por ronda, 1,39 en 100 rondas.",
+        "mixed": "Si una moneda justa elige A o B antes de cada ronda, se gana con la media de las dos probabilidades. Con ε = 0 se está entonces en un múltiplo de tres solo en 245/709 = 34,6 % de las rondas, y el juego gana 18/709 = 0,0254 fichas por ronda (Parrondo, Harmer y Abbott, 2000; Ethier y Lee, 2019).",
+        "mixed_numbers": "Con ε = 0,005 el cambio al azar gana 0,0157 fichas por ronda, 1,29 en 100 rondas.",
+        "patterns": "No toda secuencia gana: A B, A B, … pierde a la larga 0,0067 fichas por ronda con ε = 0,005, y con ε = 0 es la única mezcla que sigue siendo justa. A A A B B gana 2,05 fichas en 100 rondas, A B B con ε = 0 gana 2416/35601 = 0,0679 por ronda, y la mejor de todas es A B A B B con 0,0757 (Dinis, 2008). Dos veces A, dos veces B gana a la larga hasta ε = 0,0124, tras 100 rondas hasta 0,0121; Harmer y Abbott leyeron «alrededor de 0,012».",
+        "ratchet": "Juan Parrondo inventó los juegos en 1996 como imagen de un trinquete browniano: partículas en un potencial en diente de sierra que se enciende y se apaga suben, aunque cada uno de los dos estados por sí solo las empuja hacia abajo. El juego B es el diente de sierra en el que se juntan los capitales; el juego A lo apaga, y los capitales se reparten hacia ambos lados hasta que B los vuelve a atrapar."
+      },
+      "computed": {
+        "system": "Se calcula con las tres probabilidades de los restos, no con jugadores sueltos: cada ronda es una multiplicación por la matriz de su juego, y el capital que todos los jugadores esperan de media es la suma de las ganancias esperadas. Una secuencia de L juegos se repite, y con ella el producto T de sus matrices.",
+        "eigen": "A la larga los restos al comienzo de cada ciclo están donde T ya no los cambia: en el vector propio de T para el valor propio 1. Con tres estados cada una de sus entradas es un menor principal de I − T. Los otros dos valores propios dicen con qué rapidez se olvida el inicio.",
+        "eigen_numbers": "Con ε = 0,005 cada ronda deja el factor 0,661 de la influencia del inicio para dos veces A, dos veces B: tras 11 rondas queda una centésima. Para el juego B solo el factor es 0,872, y hacen falta 34 rondas.",
+        "crowd": "Los jugadores tiran con un generador de azar propio (Mulberry32), el jugador j desde la semilla más j. En cada ronda cada uno saca dos números: el primero elige el juego donde la secuencia es al azar, el segundo lanza la moneda. Se sacan ambos en cada secuencia, así todas las secuencias encuentran las mismas tiradas. «Nuevas tiradas» avanza la semilla en el número de jugadores.",
+        "solved": "Todo lo demás la página lo calcula exactamente, sin simulación: el capital esperado ronda a ronda, los restos a la larga, la ganancia por ronda y, partiendo el intervalo en dos una y otra vez, el ε en el que una secuencia deja de ganar. Los jugadores muestran cuánto se dispersan los capitales sueltos en torno a esa media. El navegador calcula lo mismo que el servidor.",
+        "left_out": "Se deja fuera: juegos cuyas monedas dependen de los últimos resultados en vez del capital (Parrondo, Harmer y Abbott, 2000); otros divisores que tres y otras monedas; un jugador que elige el juego según su capital, que ya no serían dos juegos sino un tercero; el trinquete continuo mismo; apuestas de más de una ficha, y que alguien se arruine."
+      },
+      "sweet": {
+        "trick": "El juego B solo es malo porque se tiende una trampa a sí mismo: desde un múltiplo de tres casi siempre baja un escalón, y la moneda buena lo devuelve delante de la mala. Las rondas de A sacuden el capital fuera de esa trampa. Después B está menos veces delante de la moneda mala, y sus tiradas ganan más de lo que pierden las de A.",
+        "numbers": "Con ε = 0,005 el juego B solo lanza el 38,4 % de sus tiradas con la moneda mala; quedarían igualadas con el 37,7 %. Dos veces A, dos veces B baja la parte al 34,7 %, el cambio al azar al 34,5 %, A B B al 30,7 % y A B A B B al 28,8 %. Solo A B queda por encima con el 38,0 % y pierde."
+      },
+      "symbols": {
+        "pA": "probabilidad de ganar del juego A por ronda",
+        "pB": "probabilidad de ganar del juego B con el capital X",
+        "p12": "probabilidad de ganar de la moneda mala y de la buena del juego B",
+        "X": "capital en fichas",
+        "unit": "fichas",
+        "eps": "desventaja de cada moneda",
+        "sn": "probabilidades de los restos 0, 1, 2 tras n rondas",
+        "Pg": "matriz de una ronda del juego g",
+        "r": "resto del capital al dividir por tres",
+        "gn": "ganancia esperada de la ronda n",
+        "pi": "probabilidades de los restos a la larga",
+        "mu": "ganancia por ronda a la larga",
+        "sAB": "partes de las rondas de A y de B",
+        "b": "parte de las tiradas de B con la moneda mala",
+        "bstar": "parte con la que las tiradas de B quedan igualadas",
+        "pmix": "probabilidad de ganar cuando una moneda justa elige el juego",
+        "pimix": "probabilidades de los restos a la larga cuando una moneda elige el juego",
+        "T": "matriz de un ciclo entero de la secuencia",
+        "L": "número de juegos de la secuencia",
+        "minor": "I − T sin la fila ni la columna i",
+        "lambda": "los otros dos valores propios de T"
+      }
+    },
+    "checks": {
+      "cases": {
+        "parrondo": {
+          "alone": {
+            "title": "El juego B solo: la moneda mala en 5/13 de las rondas",
+            "setting": "El juego B solo, sin desventaja (ε = 0), 100 rondas.",
+            "reads": "Por las propias reglas del juego B, la probabilidad de estar en un múltiplo de tres es mayor que 1/3. La distribución estacionaria del resto al dividir por tres con ε = 0 es π0 = 5/13, π1 = 2/13, π2 = 6/13. Que el juego es justo lo muestra π0·p1 + (π1 + π2)·p2 = 1/2.",
+            "why": "Comprueba los restos a la larga, de los menores principales de la página, frente a las fracciones de la fuente: 5/13 = 0,3846, no un tercio."
+          },
+          "switched": {
+            "title": "Cambiando al azar: 245/709",
+            "setting": "A o B, elegido por una moneda justa antes de cada ronda, sin desventaja, 100 rondas.",
+            "reads": "Cuando entra en juego la moneda A, la distribución estacionaria cambia: alternando A y B al azar, π0′ = 245/709, π1′ = 180/709, π2′ = 284/709. El juego deja de ser justo, porque π0′ = 0,346 está más cerca de 1/3 que π0 = 0,385; la moneda buena se juega más que antes.",
+            "why": "Comprueba los restos a la larga del juego mixto frente a la fuente: 245/709 = 0,3456."
+          },
+          "steady": {
+            "title": "El juego B con ε = 0,005: la moneda mala en 0,3836 de las rondas",
+            "setting": "El juego B solo, ε = 0,005, 100 rondas.",
+            "reads": "Harmer y Abbott muestran por simulación que con M = 3 y ε = 0,005 también el juego B pierde casi con seguridad. La matriz de transición de la cadena de Markov da que a la larga la moneda 2, la mala, se lanza en 0,3836 de las rondas, la moneda 3 en 0,6164.",
+            "why": "Comprueba la parte de la moneda mala con desventaja frente a las cuatro cifras de la fuente: la página da 0,383612."
+          },
+          "best": {
+            "title": "La mejor secuencia, A B A B B: 0,0757 fichas por ronda",
+            "setting": "A B A B B, una y otra vez, sin desventaja, 100 rondas.",
+            "reads": "Dinis (2008) halló que la secuencia A B A B B tiene la mayor ganancia por ronda a la larga, a saber µ(ABABB) = 3613392/47747645 ≈ 0,0756769.",
+            "why": "Comprueba la ganancia por ronda a la larga, de los restos al comienzo de cada ciclo, frente a la fracción exacta de Ethier y Lee."
+          },
+          "two_two": {
+            "title": "Dos veces A, dos veces B, 100 rondas: 1,37 en la fig. 3",
+            "setting": "A A B B, una y otra vez, ε = 0,005, 100 rondas desde cero.",
+            "reads": "Harmer y Abbott juegan dos veces A, dos veces B, y así sucesivamente: se empieza a ganar. Su fig. 3 muestra las secuencias [a, b] con ε = 0,005 durante 100 partidas, promediadas sobre 50 000 series; la línea [2,2] termina en 1,37.",
+            "why": "Comprueba el capital esperado tras 100 rondas, calculado exactamente, frente a la simulación leída: 1,39 frente a 1,37. Se admite una décima: tres errores típicos de sus 50 000 series y la lectura."
+          },
+          "critical": {
+            "title": "Dos veces A, dos veces B gana hasta ε = 0,012",
+            "setting": "A A B B, ε = 0,012, 100 rondas: justo aún en ganancia.",
+            "reads": "Al aumentar ε, la ganancia cae hasta alcanzar un valor crítico, alrededor de 0,012 (el recuadro de la fig. 3), en el que alternar los juegos ya no da una ganancia esperada. El recuadro muestra el resultado tras la partida 100.",
+            "why": "Comprueba el ε en el que el capital esperado tras 100 rondas es cero, hallado partiendo el intervalo en dos: 0,01206 frente a «alrededor de 0,012». Se admite un 5 %, una décima de la distancia entre las marcas."
+          }
+        }
+      },
+      "symbols": {
+        "parrondo_pi0": "parte de las rondas en un múltiplo de tres, con la moneda mala",
+        "parrondo_pi12": "partes de las rondas en los restos 1 y 2",
+        "parrondo_p12": "probabilidad de ganar de la moneda mala y de la buena",
+        "parrondo_pi0mix": "parte de las rondas en un múltiplo de tres cuando una moneda elige el juego",
+        "parrondo_pmix": "probabilidad de ganar en el resto 0 y en los otros cuando una moneda elige el juego",
+        "parrondo_M": "divisor según el cual el juego B elige su moneda",
+        "parrondo_eps": "desventaja de cada moneda",
+        "parrondo_mu": "ganancia por ronda a la larga",
+        "parrondo_X100": "capital medio tras 100 rondas, desde cero",
+        "parrondo_epsc": "desventaja con la que la secuencia deja de ganar"
+      }
+    }
+  }
+}

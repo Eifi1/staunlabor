@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "planetary": {
+      "parts": {
+        "sun": "soleil",
+        "carrier": "porteur",
+        "ring": "couronne"
+      },
+      "at": {
+        "parts": "Au milieu se trouve une roue dentée, le soleil. De plus petites, les planètes, tournent autour, toutes sur un même porteur. Une couronne aux dents tournées vers l’intérieur les entoure. Tout reste toujours en prise.",
+        "play": "Tenez l’une des trois pièces (soleil, porteur ou couronne), entraînez-en une autre et regardez ce que fait la troisième. Les repères ronds partent tous du haut.",
+        "real": "Dans un moyeu simple à trois vitesses, le soleil est fixé à l’axe du vélo. Changer de vitesse change seulement la pièce que tourne le pignon et celle qui emmène la roue."
+      },
+      "view_gear": "L’engrenage planétaire de face, avec un compteur pour l’entrée et un pour la sortie",
+      "view_ways": "Les six chemins à travers le même engrenage et la vitesse de la sortie",
+      "view_roll": "Une planète entre soleil et couronne : la vitesse de son pied, de son centre et de sa tête",
+      "play": {
+        "title": "Tenir, entraîner, compter",
+        "hint": "Choisissez une vitesse du moyeu, ou décidez vous-même ce qui est fixe, ce qui entraîne et ce qui sort. « 1 tour » fait tourner l’entrée exactement une fois.",
+        "once": "1 tour",
+        "hub": "Moyeu",
+        "gears": {
+          "low": "1re",
+          "middle": "2e",
+          "high": "3e"
+        },
+        "held": "Fixe",
+        "driver": "Entrée",
+        "output": "Sortie",
+        "sun": "Dents du soleil",
+        "sun_hint": "20 au départ. Plus le soleil est grand à côté des planètes, plus les vitesses du moyeu sont écartées.",
+        "planet": "Dents d’une planète",
+        "planet_hint": "La couronne grandit avec elle : elle a autant de dents que le soleil et deux planètes ensemble.",
+        "planets": "Planètes",
+        "planets_hint": "Autant qu’il en tient côte à côte. Leur nombre ne change rien aux vitesses.",
+        "rpm": "Vitesse de l’entrée",
+        "rpm_unit": "tr/min",
+        "ratio": "Sortie par tour de l’entrée",
+        "torque": "Couple à la sortie",
+        "hold": "Couple pour retenir la pièce fixe",
+        "no_hold": "rien à retenir",
+        "with_driver": "dans le sens de l’entrée",
+        "against_driver": "contre l’entrée",
+        "ring": "Dents de la couronne",
+        "spin": "Planète sur elle-même, vue du porteur",
+        "out_rpm": "Vitesse de la sortie",
+        "turned": "{{turns}} tours",
+        "caption": "L’engrenage de face, les dents simplifiées. On voit aussi ce qui retient la pièce fixe : l’axe carré dans le soleil, deux cales à la couronne ou une barre au porteur. À droite, deux aiguilles comptent les tours.",
+        "status": {
+          "roles": "Fixe : {{held}}, entrée : {{driver}}, sortie : {{output}}.",
+          "direct": "Un pour un, sans passer par l’engrenage : les roues tournent seulement à vide.",
+          "on_slow": "Pour un tour de l’entrée, la sortie en fait {{turns}} dans le même sens : plus lente, mais, frottements non comptés, avec {{torque}} fois le couple.",
+          "on_fast": "Pour un tour de l’entrée, la sortie en fait {{turns}} dans le même sens : plus rapide, mais, frottements non comptés, avec seulement {{torque}} fois le couple.",
+          "back_slow": "Pour un tour de l’entrée, la sortie en fait {{turns}} à l’envers : plus lente, mais, frottements non comptés, avec {{torque}} fois le couple.",
+          "back_fast": "Pour un tour de l’entrée, la sortie en fait {{turns}} à l’envers : plus rapide, mais, frottements non comptés, avec seulement {{torque}} fois le couple.",
+          "uneven": "Ici, {{n}} planètes ne sont pas tout à fait régulièrement réparties : {{places}} places possibles ne se divisent pas par {{n}}."
+        }
+      },
+      "ways": {
+        "slower": "plus lent",
+        "faster": "plus rapide",
+        "caption": "Le même engrenage, six chemins : à gauche ce qui est fixe, puis entrée → sortie. Le nombre dit combien de tours fait la sortie pour un tour de l’entrée ; un moins veut dire à l’envers. Le cadre montre votre choix ; en 2e il n’y en a pas, car elle ne passe pas par l’engrenage."
+      },
+      "sweet": {
+        "trick": "Une planète roule comme une roue sur la route. Si le soleil est la route et reste immobile, la tête de la planète avance deux fois plus vite que son centre. Le centre emmène le porteur, la tête la couronne : deux pièces tournent à des vitesses différentes, alors que tout est en prise.",
+        "numbers": "Avec les roues du départ : quand le porteur fait un tour, le centre de la planète parcourt 40 dents, sa tête donc 80. La couronne a 60 dents et fait par conséquent 1,33 tour : la 3e. Si l’on échange entrée et sortie, cela devient 0,75 : la 1re. La 2e ne passe pas par l’engrenage.",
+        "caption": "La planète entre la couronne (en haut) et le soleil (en bas), tous deux mis à plat, pour votre réglage. Les flèches montrent de combien chaque point avance pour un tour de l’entrée : dents fois tours. Le centre est toujours exactement entre la tête et le pied.",
+        "held": "Changer de vitesse, ici, ce n’est donc pas faire glisser d’autres roues dentées. C’est tenir, entraîner et emmener d’autres pièces. Tenez la couronne au lieu du soleil, et le même engrenage fait tourner la sortie au quart ; tenez le porteur, et il tourne à l’envers."
+      },
+      "model": {
+        "intro": "Là où deux roues dentées engrènent, leurs dents avancent à la même vitesse. Une planète engrène en deux endroits : à l’intérieur avec le soleil, à l’extérieur avec la couronne. Il en découle une seule relation entre les trois vitesses, la formule de Willis.",
+        "relation": "La vitesse du soleil et celle de la couronne, chacune pondérée par son nombre de dents, donnent ensemble celle du porteur. Deux vitesses connues fixent la troisième ; c’est pourquoi il faut une pièce fixe et une pièce entraînée.",
+        "sun_held": "Le soleil immobile, le porteur tourne moins vite que la couronne. Avec 20 et 60 dents, c’est 0,75, ou inversement 1,33 : la 1re et la 3e.",
+        "others": "Avec le soleil fixe, la vitesse rapide se situe toujours entre 1 et 2, quelle que soit la taille des roues. Avec la couronne immobile et le soleil en entrée, le porteur fait 0,25 tour avec les roues du départ. Avec le porteur immobile, soleil et couronne tournent en sens contraires, la couronne trois fois moins vite. Les trois vitesses d’un moyeu simple à trois vitesses se passent de ces deux cas.",
+        "middle": "En 2e, le pignon tourne la couronne, et la couronne emmène elle-même la roue. Les planètes et le porteur continuent de tourner, mais ne transmettent rien.",
+        "teeth": "Entre le soleil et la couronne tient exactement une planète de chaque côté. À dents de même taille, la couronne a donc autant de dents que le soleil et deux planètes.",
+        "real_teeth": "Les 20, 20 et 60 dents du départ sont un choix : elles donnent le 3 pour 4 des moyeux simples à trois vitesses. Les vrais moyeux s’écartent de la règle : le SW de Sturmey-Archer a 20 et 52 dents, ce qui demande des planètes de 16 ; elles ont été faites avec 15 dents et une forme de dent adaptée. Pour les vitesses, seuls comptent le soleil et la couronne.",
+        "even": "Une planète n’entre que là où le soleil et la couronne lui offrent un creux en même temps. Il y a autant de ces places que de dents au soleil et à la couronne ensemble. Donc n planètes ne sont réparties régulièrement que si ce nombre se divise par n.",
+        "even_numbers": "Au départ, il y a 80 places : 4 ou 5 planètes sont réparties régulièrement, 3 pas tout à fait ; la page les met alors aux places les plus proches. Une sixième ne tiendrait plus.",
+        "torque": "Sans frottement, il sort autant de puissance qu’il en entre : si la sortie tourne moins vite, son couple est plus grand dans la même mesure. La différence entre sortie et entrée doit être reprise par la pièce fixe.",
+        "torque_numbers": "En 1re, la roue reçoit 1,33 fois le couple du pignon, et un tiers du couple du pignon cherche à tourner l’axe vers l’arrière. En 3e, elle en reçoit 0,75 fois, et un quart du couple du pignon cherche à entraîner l’axe vers l’avant. C’est pourquoi l’axe d’un moyeu à vitesses doit être bloqué en rotation ; seule la prise directe ne lui fait rien sentir."
+      },
+      "computed": {
+        "system": "Le modèle est une seule équation linéaire : trois vitesses, chacune avec un poids, de somme nulle. La pièce fixe disparaît, et le rapport des deux autres est celui de leurs poids.",
+        "weights": "Le rapport est le poids de l’entrée divisé par celui de la sortie, avec un signe moins. Comme seul le porteur a un poids négatif, l’engrenage tourne à l’envers exactement quand le porteur est fixe. L’angle de la sortie suit celui de l’entrée dans le même rapport.",
+        "drawing": "Rien n’est simulé pas à pas : de l’angle de l’entrée découlent tous les autres. L’angle de départ de chaque roue est calculé d’après les nombres de dents pour qu’à chaque contact une dent se trouve dans un creux.",
+        "left_out": "Laissé de côté : le frottement et toutes les pertes ; le jeu entre les dents ; leur vraie forme, ici de simples coins ; les cliquets, l’embrayage et la roue libre qui relient les pièces dans un vrai moyeu ; les moyeux à plus de trois vitesses, avec des planètes étagées ou plusieurs engrenages de ce genre à la suite.",
+        "gears": "La vraie forme des dents a sa propre page :"
+      },
+      "symbols": {
+        "N": "dents du soleil et de la couronne",
+        "omega": "vitesses du soleil, de la couronne et du porteur",
+        "low": "porteur par tour de la couronne : 1re",
+        "high": "couronne par tour du porteur : 3e",
+        "Np": "dents d’une planète",
+        "n": "nombre de planètes",
+        "Z": "les nombres entiers",
+        "Tin": "couple de l’entrée",
+        "Tout": "couple à la sortie",
+        "Theld": "couple qui retient la pièce fixe ; négatif : contre l’entrée",
+        "i": "tours de la sortie par tour de l’entrée",
+        "w": "poids du soleil, du porteur et de la couronne",
+        "winout": "poids de l’entrée et de la sortie",
+        "phi": "angles tournés par l’entrée et la sortie"
+      }
+    },
+    "checks": {
+      "cases": {
+        "planetary": {
+          "low": {
+            "title": "Première : 3 tours pour 4",
+            "setting": "Soleil fixe, la couronne entraîne, le porteur emmène la roue ; 20, 20 et 60 dents.",
+            "reads": "Sur le petit rapport, le pignon entraîne la couronne et le porteur entraîne le moyeu : la roue fait 3 tours pour 4 du pignon, 25 % de moins. Certains modèles ont d’autres rapports.",
+            "why": "Vérifie la vitesse lente de la page avec la description de la source : 3/4 = 0,75, avec les dents 60/(20 + 60)."
+          },
+          "high": {
+            "title": "Troisième : 4 tours pour 3",
+            "setting": "Soleil fixe, le porteur entraîne, la couronne emmène la roue ; 20, 20 et 60 dents.",
+            "reads": "Sur le grand rapport, le pignon entraîne le porteur et la couronne entraîne le moyeu : il fait 4 tours pour 3 du pignon, 33 % de plus.",
+            "why": "Vérifie la vitesse rapide de la page avec la description de la source : 4/3 = 1,3333, avec les dents (20 + 60)/60."
+          },
+          "super_wide": {
+            "title": "Le moyeu SW : 38,4 % plus vite",
+            "setting": "La 3e du Sturmey-Archer SW : soleil de 20, couronne de 52 dents, trois planètes ; la page leur donne 16 dents.",
+            "reads": "Comparé aux 25 % et 33,33 % de l’AW, le SW était un peu plus étagé : 27,7 % plus lent en première, 38,4 % plus rapide en troisième. Sa couronne a 52 dents, son soleil 20.",
+            "why": "Vérifie la formule sur un vrai moyeu avec d’autres dents. Les dents donnent 72/52 = 1,3846 ; la source donne trois chiffres, 1,384."
+          },
+          "ring_held": {
+            "title": "Couronne fixe : 0,3",
+            "setting": "Couronne fixe, le soleil entraîne, le porteur est la sortie ; 24, 16 et 56 dents.",
+            "reads": "Avec la couronne immobile et le soleil en entrée, le porteur est la sortie, dans le rapport Ns/(Ns + Nr). Un tel engrenage ne descend pas plus bas.",
+            "why": "Vérifie le cas de la couronne fixe. À la main : 24/(24 + 56) = 0,3."
+          },
+          "backwards": {
+            "title": "Porteur fixe : à l’envers",
+            "setting": "Porteur fixe, le soleil entraîne, la couronne est la sortie ; 24, 16 et 56 dents.",
+            "reads": "Avec le porteur bloqué, un tour du soleil donne −Ns/Nr tour de la couronne.",
+            "why": "Vérifie la valeur et le sens. À la main : −24/56 = −0,4286 ; un signe moins oublié se verrait ici."
+          },
+          "axle": {
+            "title": "Ce que retient l’axe : un tiers",
+            "setting": "La 1re de la page : soleil fixe, la couronne entraîne.",
+            "reads": "Les couples appliqués de l’extérieur au soleil et à la couronne sont comme leurs nombres de dents : τs = τr·Ns/Nr. L’axe d’un moyeu à vitesses porte un couple sur tous les rapports sauf la prise directe et doit être bloqué en rotation.",
+            "why": "Vérifie le couple sur la pièce fixe. À la main : 20/60 = 0,3333 de celui de l’entrée ; la page le calcule par la différence entre sortie et entrée.",
+            "step": "La source donne le rapport des couples. Ici la couronne entraîne, τr est donc le couple de l’entrée, et le soleil fixe doit être retenu avec τs : pour 1 à l’entrée, 20/60."
+          }
+        }
+      },
+      "symbols": {
+        "planetary_i": "tours de la sortie par tour de l’entrée",
+        "planetary_Ns": "dents du soleil",
+        "planetary_Nr": "dents de la couronne",
+        "planetary_ts": "couple qui retient le soleil",
+        "planetary_tr": "couple à la couronne, l’entrée"
+      }
+    }
+  }
+}

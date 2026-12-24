@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "halving": {
+      "at": {
+        "number": "Think of a whole number from 1 to a million. The page asks “Is it greater than …?”, and you answer honestly with yes or no. After twenty questions at most the number stands there, without any luck.",
+        "page": "You can also swap roles: the page thinks of a number, and you ask. Or the page dodges. Then it settles on no number and each time gives the answer that leaves as many as possible.",
+        "history": "Twenty questions with yes or no are an old parlour game, played in London as early as the 1780s. Computers search ordered lists in the same way, which is called binary search. With names the question is: does it come after the name in the middle of the alphabetical list?"
+      },
+      "view_line": "Number line: what is left after the last questions, each time enlarged to the full width",
+      "view_stairs": "Stairs: how many numbers are still possible after each question",
+      "view_tree": "Tree of three questions with eight ends",
+      "view_cut": "Curve: questions on average, depending on where one cuts",
+      "stairs_axis": "questions",
+      "cut_axis_questions": "questions on average",
+      "cut_axis_share": "lower part in per cent",
+      "play": {
+        "title": "The guessing game",
+        "hint": "Think of a number and answer “Yes” or “No”. “Back” takes the last answer away. If you ask yourself, set with the slider where your question cuts. “To the middle” puts it at a half.",
+        "who": "Who thinks of the number?",
+        "whos": {
+          "reader": "I do",
+          "page": "The page",
+          "dodge": "The page dodges"
+        },
+        "yes": "Yes",
+        "no": "No",
+        "undo": "Back",
+        "ask": "Ask",
+        "half": "To the middle",
+        "restart": "Start over",
+        "line_caption": "On top the whole row of numbers, in colour what is left. Below it the last questions: the coloured part stays and is enlarged to the full width. The mark shows where the next question cuts.",
+        "stairs_caption": "Numbers still possible after each question. The scale is logarithmic: steps of equal height mean equal fractions. The dots show halving again and again.",
+        "numbers": "Numbers from 1 to",
+        "sizes": {
+          "1000000": "1 million",
+          "1000000000": "1 billion",
+          "10000000000": "10 billion"
+        },
+        "share": "The page cuts at",
+        "share_hint": "This many per cent of what is left lie below the cut. 50% is the middle. A new cut starts a new game.",
+        "cut": "Is it greater than",
+        "asked": "Questions asked",
+        "asked_note": "with this cut {{most}} at most",
+        "asked_note_own": "by halving {{most}} at most",
+        "left": "Still possible",
+        "left_note": "of {{numbers}}",
+        "missing": "Needed at least",
+        "missing_note": "more questions, to be certain",
+        "facts": "Cut at {{share}}%: {{average}} questions on average, {{most}} at most.",
+        "facts_own": "By halving: {{average}} questions on average, {{most}} at most.",
+        "others": "Looked at one after another: {{one}} on average. If one answer may be a lie: {{lie}} questions, provided any yes-or-no question is allowed.",
+        "status": {
+          "think": "Think of a whole number from 1 to {{numbers}}. Is it greater than {{cut}}?",
+          "question": "Question {{i}}: is your number greater than {{cut}}?",
+          "found_reader": "Your number is {{x}}. Questions asked: {{i}}.",
+          "start_page": "The page has thought of a number from 1 to {{numbers}}. Ask away!",
+          "start_dodge": "The page settles on no number from 1 to {{numbers}}. Ask away!",
+          "yes": "Yes, greater than {{cut}}.",
+          "no": "No, not greater than {{cut}}.",
+          "found_page": "Found: {{x}}. Questions asked: {{i}}. Halving takes {{least}} at most.",
+          "found_dodge": "Only {{x}} is still possible. Questions asked: {{i}}. Here it never works in fewer than {{least}}."
+        }
+      },
+      "sweet": {
+        "ways": "One answer is yes or no. Two answers can turn out in four ways, three in eight, and twenty in 1,048,576. That is enough to give each of a million numbers its own row of answers. With nineteen questions there are only 524,288 rows. At least two numbers would then share one, and no way of asking, however clever, could tell them apart.",
+        "tree_caption": "Three questions have eight ends; more than eight numbers cannot be told apart with them. No goes on to the left, yes to the right. Thick: the way to 6.",
+        "double": "This is why the number of questions grows so slowly. Twice as many numbers cost only one more question, a thousand times as many at most ten. For a thousand it is ten, for a million twenty, for a billion thirty. Among all the people on earth, some 8.3 billion, anyone could be found with 33 questions.",
+        "cut": "One need not hit the middle exactly. Whoever always cuts at a third needs a little over two questions more on average, at a quarter almost five. It gets expensive when one guesses instead of cutting. “Is it 7?” is hardly ever right, and a no rules out just a single number.",
+        "cut_caption": "Questions on average until one of a million numbers is found, depending on how many per cent lie below the cut. Around the middle the curve is flat."
+      },
+      "model": {
+        "intro": "What is still possible is always a stretch of the row of numbers without a gap. The question “greater than m?” cuts it into two parts, and the answer keeps one of them. By halving, a million has shrunk to at most 977 numbers after ten questions, and to one after twenty.",
+        "least": "With q questions there are 2 to the power q rows of answers, and each leads to one number at most. So there must be at least as many rows as numbers. Halving gets by with the smallest such number of questions, the binary logarithm rounded up.",
+        "average": "Not every number needs all twenty questions: 48,576 are found after nineteen. On average over the whole million it is 19.95.",
+        "one": "Whoever goes through a list entry by entry looks at half of it on average. At one look a second that takes almost six days for a million. Twenty looks take twenty seconds.",
+        "sorted": "Halving only works where there is an order. In an unordered list the name in the middle says nothing about where the wanted one is. Ordering has its price: whoever sorts a million names by comparing alone needs at least 18.5 million comparisons in the worst case. That does not pay for a single search, only from about forty on.",
+        "share": "With an uneven cut each answer tells less than one bit on average, namely H(p). At a quarter it is 0.81 bits, and the approximation gives 24.6 questions for a million. The page counts exactly and arrives at 24.8.",
+        "lie": "If one of the q answers may be a lie, q + 1 rows of answers belong to each number: one without a lie and q with one. For a million, 24 questions are then not enough, since 25 million is more than 2²⁴ = 16,777,216. With 25 it works out: 26 million is less than 2²⁵ = 33,554,432.",
+        "ulam": "The question about the number and the one lie is Stanisław Ulam’s. That 25 questions are also enough was shown by Andrzej Pelc in 1987, though with questions of any kind, such as “Is it one of these?”. His condition is exactly this inequality for even n, and slightly stricter for odd ones."
+      },
+      "computed": {
+        "steps": "The page keeps only two numbers in mind: the smallest, a, and the largest, b, that are still possible. The next question follows from them. A yes makes m + 1 the new a, a no makes m the new b. Once a and b are equal, the number is found.",
+        "cut": "The lower part gets the share p of what is left, rounded down, but one number at least. For halving, p = 0.5.",
+        "sum": "For the average the page adds up the questions for all n numbers. The first question concerns all of them, after that it goes on in the same way in the lower and in the upper part. With a single number there is nothing left to ask: S(1) = 0.",
+        "dodge": "When the page dodges, it keeps the larger part after each question. That is no lie: each of its answers is true for all the numbers that are left. Luck does not help against it. With a million it is never over before the twentieth question.",
+        "binary": "If there are exactly 16 numbers, or another power of two, the answers while halving spell the number minus one in binary, with 1 for yes and 0 for no. Twenty answers are twenty bits.",
+        "bug": "Simple as the method is, it easily goes wrong. In 2006 the computer scientist Joshua Bloch reported an error in the binary search he had written for the programming language Java, where it had stood for about nine years. With about a billion entries or more, the sum of two positions, from which the middle follows, could become too large for its place in memory.",
+        "left_out": "Left out is that in a list one may hit the wanted name early; that saves about one look on average. Whoever opens a dictionary near the end for a word with Z uses even more and estimates the place. With evenly spread entries this interpolation search needs even fewer looks on average."
+      },
+      "symbols": {
+        "q": "number of questions that is certain to be enough",
+        "n": "number of possibilities at the start",
+        "mean": "questions on average over all numbers",
+        "looks": "entries one looks at on average",
+        "p": "share of the lower part in what is left",
+        "bits": "information in an answer on average, in bits",
+        "q_lie": "number of questions if at most one answer is a lie",
+        "m": "number the question names",
+        "ab": "smallest and largest number still possible",
+        "sum": "questions for all n numbers added up",
+        "u": "numbers in the lower part"
+      }
+    },
+    "checks": {
+      "cases": {
+        "halving": {
+          "million": {
+            "title": "Twenty for a million",
+            "setting": "A million numbers, cut in the middle.",
+            "reads": "Twenty questions tell 2²⁰ = 1,048,576 things apart, nineteen only 524,288 (Wikipedia).",
+            "why": "Checks how many questions the page needs at most: by hand one doubles until the million is reached."
+          },
+          "average": {
+            "title": "19.95 on average",
+            "setting": "A million numbers, cut in the middle.",
+            "reads": "A search among 999,999 entries that ends in a gap takes 19 + 2 − 2²⁰/10⁶ = 19.951424 steps on average (Wikipedia, after Knuth).",
+            "why": "Checks the average over all numbers: a list of 999,999 entries has exactly a million gaps, one for each number."
+          },
+          "one": {
+            "title": "One after another",
+            "setting": "A million numbers.",
+            "reads": "If every entry is equally likely, one looks at (n + 1)/2 on average: 500,000.5 (Wikipedia).",
+            "why": "Checks the number against which halving can be measured."
+          },
+          "quarter": {
+            "title": "Cut at a quarter",
+            "setting": "A million numbers, cut at 25%.",
+            "reads": "An answer brings H(1/4) = 0.811 bits on average (Wikipedia), log₂ 10⁶ = 19.93 bits are needed: 24.57 questions.",
+            "why": "Checks the page’s count by an entirely different line of thought. 2% is allowed, for the approximation knows no whole numbers: at the end a small rest cannot be split exactly 1 to 3.",
+            "step": "The source gives only H(p). Dividing the bits needed by the bits per answer is exact only where every split comes out even."
+          },
+          "dodge": {
+            "title": "Whoever dodges holds out for thirty questions",
+            "setting": "A billion numbers, the page dodges, always cut in the middle, to the end.",
+            "reads": "Whoever answers need not settle beforehand (Osthus and Watkinson). 29 questions give only 2²⁹ = 536,870,912 rows of answers, fewer than a billion. Only 30 give enough, namely 2³⁰ = 1,073,741,824.",
+            "why": "Checks the game itself, question by question, and not only the formula.",
+            "step": "The source describes the dodging answer for the game with one lie. Without a lie at least half is left after each answer, so at least as many questions are needed as one has to double from 1."
+          },
+          "lie": {
+            "title": "One lie costs five questions",
+            "setting": "A million numbers.",
+            "reads": "For even n it is the smallest number q with n ≤ 2^q/(q + 1), for a million 25 (Pelc’s theorem, after Osthus and Watkinson).",
+            "why": "Checks the number the page gives for at most one answer that is a lie."
+          }
+        }
+      },
+      "symbols": {
+        "halving_q": "number of questions that is certain to be enough",
+        "halving_mean": "questions on average over all numbers",
+        "halving_looks": "entries one looks at on average",
+        "halving_bits": "information in an answer on average, in bits",
+        "halving_share": "share of the lower part, here 1/4"
+      }
+    }
+  }
+}

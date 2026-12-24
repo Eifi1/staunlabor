@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "oximeter": {
+      "at": {
+        "clip": "Una pinza sujeta la punta del dedo. Arriba brillan dos lamparitas, una roja y otra infrarroja; el ojo solo ve la roja. Abajo, un sensor mide la luz que atraviesa el dedo, y al poco rato se lee: 98 %. Esa parte del pigmento rojo de la sangre lleva oxígeno.",
+        "problem": "Sin embargo, casi toda la luz se queda en el dedo: en la piel, el hueso, el músculo y las venas. Cada dedo tiene su grosor y su color, y nadie lo ha medido antes. ¿Cómo sabe la pinza qué parte se debe a la sangre de las arterias?",
+        "you": "Aquí mira usted dentro de un dedo calculado. Ajuste cuánto oxígeno lleva su sangre e intente luego engañar a la pinza. A usted no se le mide nada."
+      },
+      "view_clip": "La pinza en el dedo, de lado: dos lámparas arriba, el sensor de luz abajo y al lado la pantalla",
+      "view_trace": "Con qué brillo llegan la luz roja y la infrarroja durante tres latidos",
+      "view_reading": "La lectura según el cociente R, con calibración y según la ley a secas",
+      "view_spectrum": "Cuánta luz absorbe el pigmento de la sangre con y sin oxígeno, según la longitud de onda",
+      "scene": {
+        "red": "Rojo 660 nm",
+        "infrared": "Infrarrojo 940 nm",
+        "artery": "Arteria",
+        "vein": "Vena",
+        "shows": "La pinza muestra",
+        "arteries": "en las arterias",
+        "beating": "la sangre que pulsa"
+      },
+      "trace": {
+        "axis": "latidos",
+        "caption": "La luz que llega abajo, cada color comparado con su momento más brillante. En cada latido las arterias se hinchan y se oscurece un poco. Fíjese en la escala de la izquierda: se adapta."
+      },
+      "reading": {
+        "axis": "cociente R: bajada roja entre bajada infrarroja",
+        "arteries": "arterias",
+        "calibration": "con calibración",
+        "law": "la ley a secas",
+        "caption": "Así el cociente se convierte en un número. El punto es su dedo sobre la línea elegida; la línea de puntos, la sangre de las arterias. Si el punto está sobre ella, la lectura es correcta."
+      },
+      "spectrum": {
+        "axis": "longitud de onda (nm)",
+        "empty": "sin oxígeno",
+        "loaded": "con oxígeno"
+      },
+      "play": {
+        "title": "Engañe a la pinza",
+        "hint": "Primero deje pasar apenas luz roja y luego debilite el pulso. ¿Se mantiene la lectura? Pruebe después con una mano que se mueve.",
+        "caption": "Las cifras bajo la pinza dicen cuánta luz pasa entre dos latidos; la piel y el hueso del modelo son supuestos. La arteria y la vena están dibujadas demasiado gruesas. Lo que hay en las arterias solo lo sabe esta página, no la pinza.",
+        "reads": "La pinza calcula",
+        "reads_calibration": "con calibración",
+        "reads_law": "con la ley a secas",
+        "dim": "Apenas rojo",
+        "weak": "Pulso débil",
+        "moved": "Mano en movimiento",
+        "back": "Como al principio",
+        "saturation": "Oxígeno en las arterias",
+        "saturation_hint": "Esa parte del pigmento de la sangre arterial lleva oxígeno. Cuanto menos, más oscuro es el rojo. Las marcas: 98, el inicio, y 85,5, donde ambos colores bajan lo mismo.",
+        "red_through": "Rojo que pasa",
+        "red_through_hint": "Esa parte de la luz roja llega abajo entre dos latidos. Un dedo grueso, un filtro oscuro: en el modelo ambos solo debilitan la luz.",
+        "layer": "Fuerza del pulso",
+        "layer_hint": "En el punto máximo del latido, la luz roja tiene que atravesar esa cantidad más de sangre que entre dos latidos.",
+        "veins": "Parte de las venas en el pulso",
+        "veins_hint": "En una mano que se mueve también se agita la sangre de las venas. Ya ha cedido oxígeno; aquí se suponen 25 puntos porcentuales.",
+        "red_tile": "Bajada del rojo",
+        "infrared_tile": "Bajada del infrarrojo",
+        "ratio_tile": "Cociente R",
+        "calibrated_tile": "Lectura con calibración",
+        "law_tile": "Según la ley a secas",
+        "status": {
+          "fits": "La pinza muestra {{read}} %; en las arterias hay {{arteries}} %.",
+          "dim": "Apenas pasa rojo, pero eso no altera la lectura: {{read}} % con {{arteries}} % en las arterias.",
+          "veins": "Las venas también pulsan, y la pinza toma por sangre arterial todo lo que pulsa: muestra {{read}} %; en las arterias hay {{arteries}} %.",
+          "law": "Sin calibración, la pinza calcula como si la luz fuera recta: muestra {{read}} %; en las arterias hay {{arteries}} %.",
+          "low": "Tan abajo, la recta de la calibración ya no encaja tan bien en el modelo: {{read}} % en vez de {{arteries}} %."
+        }
+      },
+      "model": {
+        "intro": "El pigmento de la sangre se llama hemoglobina. Con oxígeno es rojo claro, sin él rojo oscuro: sin oxígeno absorbe diez veces más luz roja. Con el infrarrojo es al revés: sin oxígeno absorbe solo algo más de la mitad que con él.",
+        "beer": "Cada capa más de sangre deja pasar la misma parte de la luz. Es la ley de Beer y Lambert: lo que pasa disminuye en potencias de diez con el grosor de la capa.",
+        "colour": "Cuánta luz absorbe la sangre depende de qué parte de su pigmento lleva oxígeno. Queda entre el pigmento lleno y el vacío, mezclados en la misma proporción.",
+        "ratio": "Para cada color, la pinza compara la luz más clara con la más oscura del mismo latido. La piel y el hueso desaparecen, pues no cambian. Al dividir el rojo entre el infrarrojo, se va también el grosor de la capa de sangre.",
+        "ratio_numbers": "Al principio, la bajada roja es del 2,0 % y la infrarroja del 4,2 %, medidas como ln(I₀/I). Resulta R = 0,48. En el modelo, con 85,5 % de oxígeno ambas bajadas son iguales, y con 70 % R es 1,73. Blaney, Sassaroli y Fantini dan ahí cerca de 1,4: tan abajo, el modelo es inexacto.",
+        "calibration": "Una recta lleva de R a la lectura. Esta figura en un diseño de referencia de Texas Instruments y es habitual en la bibliografía. No sale de la ley, sino de mediciones en personas.",
+        "volunteers": "¿Por qué calibrar? La luz no cruza el dedo en línea recta: se dispersa de un lado a otro en el tejido, y la roja recorre en la sangre que pulsa un camino más largo que la infrarroja. La ley a secas, con caminos iguales, muestra en el modelo 91,6 en vez de 98 %. Por eso se mide R en voluntarios sanos junto con el oxígeno de muestras de su sangre y se traza una línea, de nuevo para cada tipo de sensor.",
+        "skin": "En el modelo da igual cuánta luz absorba la piel. En la realidad no del todo: la agencia estadounidense FDA enumera lo que puede afectar a la exactitud, como mala circulación, pigmentación, grosor y temperatura de la piel, tabaco y esmalte de uñas. Según los datos actuales, dice, hay algunas diferencias de exactitud entre pieles más claras y más oscuras.",
+        "monoxide": "Con dos colores solo se distinguen dos clases de pigmento, con y sin oxígeno. Si lleva monóxido de carbono, la cuenta no sale. La agencia de salud estadounidense CDC escribe que el pulsioxímetro habitual de dos longitudes de onda no es exacto en ese caso."
+      },
+      "computed": {
+        "law": "La ley puede despejarse para la parte de oxígeno S. Con ℓ = 0,65 devuelve exactamente la sangre que pulsa en el modelo; con ℓ = 1 es la ley a secas.",
+        "solved": "Se calcula directamente, sin pasos en el tiempo: de la capa de sangre, la luz en el momento más claro y en el más oscuro; de ahí, las dos bajadas, el cociente y la lectura. Los datos del pigmento son la tabla de Scott Prahl, 150 gramos por litro de sangre. Que la luz infrarroja recorra en la sangre que pulsa solo 0,65 veces lo que la roja es el valor de Blaney, Sassaroli y Fantini (2024), con el que ley y recta coinciden entre 90 y 100 %.",
+        "left_out": "No está en el modelo: ese rodeo cambia con la sangre y de un dedo a otro; aquí queda fijo. Faltan también el ruido y la luz parásita, que hacen poco fiable una señal débil, y el que las lamparitas no emitan un solo color. La forma del pulso es supuesta."
+      },
+      "sweet": {
+        "beat": "El truco: la pinza solo mira lo que cambia al ritmo del corazón. La piel, el hueso y la sangre quieta de las venas son iguales en cada latido, pero la sangre de las arterias aumenta con cada uno. Por eso puede perderse casi toda la luz: con 200 veces menos rojo, la lectura en el modelo sigue exactamente igual.",
+        "colours": "Para ello hacen falta dos colores. Uno solo vería únicamente que ha llegado más sangre, no cuál. La sangre pobre en oxígeno oscurece sobre todo el rojo; la rica, sobre todo el infrarrojo.",
+        "caption": "Cuánta luz absorbe el pigmento, en l/(mol·cm); cada paso hacia arriba es un múltiplo. Sombreadas, las dos lámparas: a 660 nm las líneas están muy separadas; a 940 nm, en orden inverso. Poco antes de 800 nm se cruzan.",
+        "aoyagi": "Lo descubrió en Japón, en 1972, el ingeniero Takuo Aoyagi. Quería seguir un colorante en la sangre con luz a través de la oreja, y el pulso perturbaba su curva. De la perturbación hizo el instrumento."
+      },
+      "symbols": {
+        "I": "luz que llega abajo en el máximo del latido",
+        "I0": "la misma luz entre dos latidos",
+        "eps": "cuánto absorbe la luz el pigmento",
+        "c": "pigmento en la sangre, 150 g/l o 0,0023 mol/l",
+        "d": "grosor de la capa adicional de sangre",
+        "S": "parte del pigmento que lleva oxígeno",
+        "epsO2": "absorción del pigmento con oxígeno",
+        "eps0": "absorción del pigmento sin oxígeno",
+        "eps2": "absorción de la sangre a 660 y a 940 nm",
+        "R": "bajada roja entre bajada infrarroja",
+        "l": "camino de la luz infrarroja entre el de la roja, 0,65",
+        "Sp": "parte de oxígeno que muestra la pinza"
+      }
+    },
+    "checks": {
+      "cases": {
+        "oximeter": {
+          "swing": {
+            "title": "Una capa de sangre en luz roja",
+            "setting": "Sangre con 100 % de oxígeno, fuerza del pulso 0,10 mm.",
+            "reads": "2,303 · 319,6 · 150 / 64500 · 0,01 cm = 1,71 %.",
+            "why": "Comprueba cuánta luz roja absorbe la sangre, con la propia regla de Prahl y su tabla."
+          },
+          "full": {
+            "title": "Sangre llena: cociente pequeño",
+            "setting": "Sangre con 100 % de oxígeno.",
+            "reads": "El artículo da alrededor de 0,4; el modelo dice 0,405.",
+            "why": "Comprueba el cociente de las dos bajadas en el extremo superior. Se admite un 2 %, pues la fuente solo da una cifra."
+          },
+          "even": {
+            "title": "Las dos bajadas iguales",
+            "setting": "85,5 % de oxígeno; se calcula qué sangre corresponde a R = 1.",
+            "reads": "1,08 − 0,23 · 1 = 85 %; el modelo dice 85,5.",
+            "why": "Comprueba la ley con el rodeo de la luz frente a la aproximación de Blaney, Sassaroli y Fantini. Se admite un 1 %, pues sus cifras están redondeadas."
+          },
+          "dark": {
+            "title": "Apenas rojo, la misma lectura",
+            "setting": "98 % de oxígeno, solo pasa el 0,01 % de la luz roja.",
+            "reads": "R = 377,7 / (0,65 · 1203,6) = 0,4828; 110 − 25 · 0,4828 = 97,93 %.",
+            "why": "Comprueba que el rojo que falta desaparece del cálculo: el R hecho a mano ni lo conoce."
+          },
+          "law": {
+            "title": "La ley a secas",
+            "setting": "98 % de oxígeno, la pinza calcula sin calibración.",
+            "reads": "R = 0,4828; (3226,6 − 0,4828 · 693,4) / (2907,0 + 0,4828 · 520,6) = 91,6 %.",
+            "why": "Comprueba cuánto se desvía la lectura sin calibración. Deducido: el R con rodeo se introduce en la fórmula sin rodeo.",
+            "step": "Primero se forma R con el camino más largo de la luz roja; luego ese R se pone en la fórmula de la fuente, que toma ambos caminos por iguales. Lo que resulta es lo que muestra la pinza sin calibrar."
+          },
+          "veins": {
+            "title": "Las venas también pulsan",
+            "setting": "98 % en las arterias, 73 % en las venas, parte de las venas 40 %.",
+            "reads": "0,98 − 0,25 · 0,4 = 0,88; R = 0,893; 110 − 25 · 0,893 = 87,7 %.",
+            "why": "Comprueba qué muestra la pinza cuando no solo pulsan las arterias. Deducido: si pulsan dos clases de sangre, sus partes se mezclan.",
+            "step": "Cuando laten dos clases de sangre, para la luz cuenta su mezcla: 0,6 · 98 % + 0,4 · 73 % = 88 %. De ahí sale R y, con la recta de calibración de la fuente, la lectura."
+          }
+        }
+      },
+      "symbols": {
+        "oximeter_eps": "cuánto absorbe la luz el pigmento",
+        "oximeter_c": "pigmento en la sangre, 150 g/l o 0,0023 mol/l",
+        "oximeter_d": "grosor de la capa adicional de sangre",
+        "oximeter_S": "parte del pigmento que lleva oxígeno",
+        "oximeter_epsO2": "absorción del pigmento con oxígeno",
+        "oximeter_eps0": "absorción del pigmento sin oxígeno",
+        "oximeter_R": "bajada roja entre bajada infrarroja",
+        "oximeter_Sp": "parte de oxígeno que muestra la pinza",
+        "oximeter_Sb": "parte de oxígeno de la sangre que pulsa",
+        "oximeter_v": "parte de las venas en el pulso",
+        "oximeter_dip": "bajada de la luz roja"
+      }
+    }
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "blocks": {
+      "at": {
+        "blocks": "Két hasáb egy sima pályán egy fal előtt: a könnyű áll, a nehéz felé csúszik. Meglöki, a könnyű a falról visszapattan, visszajön és újra ütközik, egyre gyorsabban, amíg a nehéz meg nem fordul, el nem távolodik, és a könnyű már nem éri utol. Minden ütközést számolunk, a hasábok között és a falon is.",
+        "try": "Ha egyforma nehezek, 3 ütközés van. Tegye a nehezet százszor nehezebbé, aztán 10 000-szer, aztán milliószor, és számoljon. Gregory Galperin gondolatkísérlete (2003): megépítve a súrlódáson és az egyes ütközések idején bukna el."
+      },
+      "view_scene": "A fal, a könnyű és a nehéz hasáb oldalról, az ütközések számlálójával",
+      "view_circle": "A két sebesség mint pont az energia körén, minden ütközés egy lépés",
+      "view_trick": "Az ütközések száma a tömegarány függvényében",
+      "play": {
+        "title": "A hasábok meglökése",
+        "hint": "Állítsa be, hányszor nehezebb a nagy hasáb; minden változtatás újra meglöki. A számláló minden ütközést számol, a hasábok között és a falon is. A sebesség csak azt változtatja, milyen gyorsan megy minden. Ha e kisebb 1-nél, minden ütközés csak ennyit ad vissza a sebességből.",
+        "ratio": "Tömegarány M/m",
+        "ratio_hint": "Hányszor nehezebb a nagy hasáb a kicsinél. A jelek: 1, 100, 10 000 és így tovább, a 100 hatványai.",
+        "speed": "A nehéz hasáb sebessége",
+        "speed_hint": "Milyen gyorsan közeledik a nehéz hasáb a könnyűhöz. Az ütközések számát nem változtatja, csak azt, mikor jönnek.",
+        "restitution": "Ütközési szám e",
+        "restitution_hint": "A két test közeledési sebességének az a része, amelyet egy ütközés szétválási sebességként visszaad, a hasábok között és a falon. Az 1 veszteség nélküli ütközés.",
+        "caption": "Balra a fal, a padlón a könnyű m és a nehéz M hasáb; jobbra fent a számláló. A hasábok mérete csak nagyjából mutatja, milyen nehezek.",
+        "circle_caption": "A sebességek minden ütközés után mint pont (√M·V, √m·u), úgy skálázva, hogy a kiindulás a (−1, 0) pontban legyen. Veszteség nélkül a szaggatott körön marad: a fal a vízszintes tengelyre tükrözi, a hasábok ütközése egy azonos impulzusú egyenes mentén viszi. A θ széles, árnyékolt ékben már nem jön ütközés.",
+        "hits_tile": "Ütközések",
+        "formula_tile": "⌈π/θ⌉ − 1",
+        "estimate_tile": "π·√(M/m)",
+        "angle_tile": "θ szög",
+        "nearest_tile": "A nehéz hasáb legközelebb a falhoz",
+        "fastest_tile": "A könnyű hasáb legnagyobb sebessége",
+        "shortest_tile": "Legrövidebb szünet",
+        "collapse_tile": "Végtelen, ha e ≤",
+        "kept_tile": "Megmaradt energia",
+        "endless": "végtelen",
+        "too_many": "több mint 400 000",
+        "status": {
+          "coming": "A nehéz hasáb sebessége: {{v}} m/s.",
+          "hits": "Eddig ennyi ütközés: {{n}}.",
+          "apart": "Ütközések: {{n}}. A nehéz hasáb távolodik (sebesség: {{v}} m/s), a könnyű követi (sebesség: {{u}} m/s), és soha többé nem éri utol.",
+          "apart_rest": "Ütközések: {{n}}. A nehéz hasáb távolodik (sebesség: {{v}} m/s), a könnyű a helyén marad.",
+          "pinched": "A könnyű hasáb csapdába esett: az ütközések egyre gyorsabban jönnek, és sosem érnek véget. Ennyi idő után mindkettő a falnál áll: {{t}} s; megszámolva: {{n}}, de végtelen sok lenne.",
+          "beyond": "Több ütközés, mint {{n}}: idáig az oldal nem számol."
+        }
+      },
+      "scene": {
+        "heavy": "M = {{ratio}} m",
+        "counter": "ütközés"
+      },
+      "trick": {
+        "caption": "Az ütközések száma a tömegarány függvényében, mindkettő tízes hatványokban: folytonos vonal ⌈π/θ⌉ − 1, szaggatott π·√(M/m). A 100 minden hatványánál ott áll az ütközések száma: π számjegyei. A pont a fenti beállítás.",
+        "axis_ratio": "tömegarány M/m",
+        "axis_hits": "ütközések",
+        "dot": "ütközések: {{hits}}"
+      },
+      "model": {
+        "intro": "Két ütközés között a hasábok állandó sebességgel csúsznak. Minden egymás közti ütközésnél megmarad az impulzus; a falnál a könnyű csak irányt vált. Veszteség nélkül az energia is megmarad, és ez elég az ütközések megszámolásához.",
+        "hit": "Ütközés a hasábok között: az impulzus megmarad, és a közeledés sebessége e-szeresen jön vissza mint a szétválás sebessége. A falnál a könnyű hasáb e-szeres sebességgel fordul vissza. Veszteség nélkül e = 1.",
+        "hit_numbers": "Ha a nehéz hasáb tömege százszoros, és 0,5 m/s-mal jön, a könnyű az első ütközés után 0,990 m/s-mal indul a fal felé, majdnem kétszer olyan gyorsan; a nehéz alig lassul.",
+        "circle": "Veszteség nélkül az energia nem változik. √M-mel és √m-mel skálázva a két sebesség ezért mindig egy körön van (Galperin).",
+        "count": "A hasábok ütközése rögzíti az impulzust, és a pontot egy középponton átmenő egyenesre tükrözi; a fal a vízszintes tengelyre tükrözi; két tükrözés 2θ-val forgatja el. Már nem jön ütközés, amint majdnem félkört tett, és a könnyű hasáb lassabban távolodik a faltól, mint a nehéz: az ütközések száma a legnagyobb N egész szám, amelyre N·θ < π.",
+        "count_numbers": "Százszoros tömegnél θ = 5,71° és π/θ = 31,52: 31 ütközés, és két tükrözés 11,42°-kal forgat. 10 000-szeresnél 314, milliószorosnál 3141, 10¹⁰-szeresnél 314 159. Egyforma hasábok pontosan π/θ = 4-et és 3 ütközést adnak, háromszoros tömeg pontosan π/θ = 6-ot és 5-öt: ott a forgás épp a határon ér véget.",
+        "digits": "M/m = 100ⁿ esetén θ = arctan 10⁻ⁿ, majdnem pontosan 10⁻ⁿ, és az ütközések száma π·10ⁿ a tizedesjegyek nélkül: π első n + 1 számjegye. Galperin megmutatja, hogy csak akkor lehetne eggyel nagyobb, ha az első n számjegyet n − 1 kilences követné.",
+        "times": "A k-adik ütközés ideje, Galperin képéből levezetve: √m-mel és √M-mel skálázva és kiterítve a két hely egyetlen egyenesen fut, és minden ütközés ott van, ahol ez a kθ szögű sugarat metszi. a a könnyű hasáb kezdeti távolsága a faltól, b a nehézé a könnyűtől.",
+        "times_numbers": "Az ütközések középen torlódnak: százszoros tömegnél a legrövidebb szünet, 9,98 ms, akkor jön, amikor a nehéz hasáb 1,99 s után megfordul, épp mielőtt egyedül elérte volna a falat (2 s után). Legközelebb ennyire jön a falhoz: 4,99 cm, a könnyű eléri az 5,00 m/s-ot, és az utolsó ütközés 3,93 s után jön. 10¹⁰-szeresnél a nehéz 5,0 µm-re közelít, a könnyű eléri az 50 km/s-ot, és a legrövidebb szünet 0,10 ns.",
+        "loss": "Veszteséggel a kör minden ütközésnél zsugorodik, és egy kör, fal és hasáb, már csak ψ-vel forgatja a pontot, kevesebbel, mint 2θ (levezetve: egy kör mátrixának sajátértékei e·e^(±iψ)). ρ(1 − e)² ≥ 4e-től, ρ = M/m, egyáltalán nem forgatja: a könnyű hasáb csapdába esik a fal és a nehéz között, és az ütközések sosem érnek véget.",
+        "loss_numbers": "Egy kis veszteség több ütközést hoz, nem kevesebbet: százszoros tömegnél e = 0,99-cel még 31, 0,95-tel már 32, 0,9-del 37, és az energiának csak 2,0 %-a marad; egy kör 11,42° helyett 9,70°-kal forgat. e = 0,819-nél és alatta az ütközések sosem érnek véget; 10 000-szeresnél már 0,980-tól, milliószorosnál 0,998-tól, 10¹⁰-szeresnél 0,99998-tól."
+      },
+      "computed": {
+        "system": "Itt nincs megoldandó differenciálegyenlet: két ütközés között a hasábok állandó sebességgel csúsznak. Az oldal ütközésről ütközésre halad, és a távolságból meg a záródás sebességéből kiszámolja, mikor jön a következő: a könnyű hasáb a falnál, amíg felé halad, különben a két hasáb, amíg a könnyű a gyorsabb.",
+        "step": "Az idő a következő ütközésig: a falnál a könnyű hasáb x távolságából, a hasábok között az y − x távolságukból.",
+        "solved": "Így az oldal legfeljebb 400 000 ütközést számol. Az az utolsó ütközés, amely kevesebb mint egy milliárdod radiánnal a félkör előtt jönne, nem számít: így a képlet és a lépések egyforma hasáboknál és háromszoros tömegnél is pontosan a határra érkeznek, és mindenhol ugyanarra a számra. Ahol az ütközések sosem érnek véget, addig számol, amíg a nehéz hasáb egy nanométerre nem áll a faltól. Hogy egy kör forgatja-e a pontot, azt a mátrixa sajátértékei döntik el: az alapok témája.",
+        "machin": "π Machin szerint, és az arkusz tangens sorként: mindkettő egész számokkal számolva, minden tag lefelé kerekítve.",
+        "exact_text": "Az oldal a 100ⁿ-hez tartozó ütközésszámot egész számokkal számolja: π-t és arctan 10⁻ⁿ-t 2n + 20 jegyre, a lefelé kerekítés hibájára adott korláttal, és kétszer annyi jeggyel, amíg a korlát két vége ugyanazt az egészet nem adja. n = 50-ig ez egyezik a Galperin által nyomtatott 51 számjeggyel, 10²⁰-nál Brown 31415926535-ével. Lebegőpontos számokkal (double, majdnem 16 jegy) ⌈π/θ⌉ − 1 n = 14-ig helyes; n = 15-nél a hányados egész számra kerekedik, és eggyel kevesebb jön ki, 16-nál is; 17-től az utolsó jegyek zajok.",
+        "exact": "pontos",
+        "doubles": "double-ban",
+        "table_caption": "Az ütközések száma M/m = 100ⁿ esetén, pontosan egész számokkal és ⌈π/θ⌉ − 1-ként lebegőpontosan; ✗ jelzi, hol tér el.",
+        "left_out": "Kimaradt: a súrlódás a padlón; hogy a hasábok felbillennek vagy elfordulnak; az ütközés időtartama, és az az ütközés, amelyben három test egyszerre ér össze (ahol az ütközések sosem érnek véget, a számítás ott megáll); a relativitás, bár a könnyű hasáb 10¹⁰-nél már 50 km/s-ot ér el, és Galperin több számjegyhez egyre nehezebb hasábokat kér."
+      },
+      "sweet": {
+        "trick": "A hasábok egy körrel számolnak. √m-mel és √M-mel skálázva a két sebességük egy körön van, amíg nem vész el energia. Minden ütközés tükrözi a pontot, minden kettő 2θ szöggel forgatja, tan θ = √(m/M). Amikor majdnem félkört tett, a könnyű hasáb már nem éri utol a nehezet: az ütközések száma az, ahányszor θ belefér π-be. És mivel nehéz hasábnál θ majdnem pontosan √(m/M), ez majdnem pontosan π·√(M/m) ütközés.",
+        "numbers": "Százszoros tömegnél θ = 5,71° 31,52-szer fér bele 180°-ba: 31 ütközés, és π·√100 = 31,42. 100ⁿ esetén √(M/m) = 10ⁿ, és az ütközések tizedesvessző nélkül írják π·10ⁿ-t: 3, 31, 314, 3141, 31 415, 314 159."
+      },
+      "symbols": {
+        "masses": "a könnyű és a nehéz hasáb tömege",
+        "speeds": "a könnyű és a nehéz hasáb sebessége, a faltól távolodva számolva",
+        "after": "a sebességek az ütközés után",
+        "e": "ütközési szám: a közeledés sebességének az a része, amely szétválási sebességként visszajön",
+        "v0": "a nehéz hasáb kezdeti sebessége",
+        "theta": "az ék szöge, egy kör forgásának fele",
+        "N": "az ütközések száma",
+        "n": "a 3 utáni számjegyek száma",
+        "tk": "a k-adik ütközés ideje a meglökés után",
+        "a": "a könnyű hasáb kezdeti távolsága a faltól",
+        "b": "a nehéz hasáb kezdeti távolsága a könnyűtől",
+        "k": "az ütközés sorszáma",
+        "psi": "a pont forgása egy körben veszteséggel",
+        "rho": "tömegarány M/m",
+        "x": "a könnyű hasáb távolsága a faltól",
+        "y": "a nehéz hasáb távolsága a faltól, a könnyű szélessége nélkül",
+        "dt": "idő a következő ütközésig",
+        "xm": "egész szám a nevezőben: 5, 239 vagy 10ⁿ",
+        "j": "a sor tagjának sorszáma"
+      }
+    },
+    "checks": {
+      "cases": {
+        "blocks": {
+          "equal": {
+            "title": "Egyforma hasábok: 3 ütközés",
+            "setting": "Két egyforma nehéz hasáb, az egyik 0,5 m/s-mal jön a nyugvóra, veszteség nélkül.",
+            "reads": "Galperin (2003): egyforma golyók ütközéskor sebességet cserélnek; a mozgó visszapattan a falról és visszaadja sebességét, két ütközés és egy visszaverődés, Π(0) = 3. A 2. lemmája: ha π/α egész, π/α − 1 van.",
+            "why": "Azt az esetet ellenőrzi, amikor π/θ egész: θ = π/4, π/θ = 4, és az utolsó ütközés elmarad: 3 ütközés, nem 4."
+          },
+          "hundred": {
+            "title": "Százszoros tömeg: 31 ütközés",
+            "setting": "A nehéz hasáb százszor nehezebb a könnyűnél, 0,5 m/s, veszteség nélkül.",
+            "reads": "Galperin (2003): Π(1) = 31, ha M = 100m. MathWorld: N = ⌈π/θ⌉ − 1 ütközés van, θ = tan⁻¹√(m/M).",
+            "why": "Az oldal által lépésenként számolt ütközéseket veti össze a képlettel: θ = arctan(1/10), π/θ = 31,52, tehát 31."
+          },
+          "million": {
+            "title": "Milliószoros tömeg: 3141",
+            "setting": "A nehéz hasáb milliószor nehezebb a könnyűnél, 0,5 m/s, veszteség nélkül.",
+            "reads": "MathWorld: M/m = 10⁶ esetén pontosan 3141. Brown (2020): M = 10⁶ → 3141 ütközés.",
+            "why": "Azt ellenőrzi, hogy 3141 egymást követő lépés nem tér le az útról: π/θ = 3141,59, és az oldal pontosan 3141-et számol."
+          },
+          "first_push": {
+            "title": "Első ütközés: 0,990 m/s",
+            "setting": "Az oldal nehéz hasábja, százszor nehezebb, 0,5 m/s-mal a nyugvó könnyűre.",
+            "reads": "Wikipédia, egydimenziós rugalmas ütközés: v_B2 = 2m_A/(m_A + m_B)·v_A1 + (m_B − m_A)/(m_A + m_B)·v_B1.",
+            "why": "Egyetlen ütközést ellenőriz: v_B1 = 0 mellett a könnyű hasáb 2·100/101·0,5 m/s = 0,990 m/s-mal indul a fal felé."
+          },
+          "last_hit": {
+            "title": "Utolsó ütközés 3,926 s után",
+            "setting": "Az oldal nehéz hasábja, százszor nehezebb, 0,5 m/s; a könnyű 0,5 m-re a faltól, a nehéz 0,5 m-rel mögötte.",
+            "reads": "Galperin (2003): mivel a kis golyó kezdetben nyugszik, a pálya első szakasza párhuzamos az Y tengellyel, és a kiterített pálya egyetlen, az Y tengellyel párhuzamos egyenes. Az ék tan α = √(m/M).",
+            "why": "Az oldal által ütközésről ütközésre összeadott időket veti össze egyetlen törttel: a 31. ütközés a 31θ = 177,0°-os sugáron van, 3,926 s után. Levezetve: Galperin az egyenest adja meg, nem az időket.",
+            "step": "X = √m·x és Y = √M·y mellett a kiterített pont az X = √m·a egyenesen halad lefelé √M·V₀ sebességgel. A kθ szögű sugarat az Y tengellyel Y = √m·a·cot(kθ)-nál metszi; az Y = √M·(a + b) kezdettől ez (√M·(a + b) − √m·a·cot(kθ))/(√M·V₀) ideig tart."
+          },
+          "lossy": {
+            "title": "e = 0,9: 37 ütközés",
+            "setting": "Az oldal nehéz hasábja, százszor nehezebb, 0,5 m/s; minden ütközés a sebesség 0,9-ét adja vissza.",
+            "reads": "Wikipédia, rugalmatlan ütközés: a tömegközéppont rendszerében v_a = −C_R·u_a és v_b = −C_R·u_b. Ütközési szám: álló akadályról visszapattanó testnél e az ütközés utáni és előtti sebesség aránya.",
+            "why": "A veszteséges ütközéseket ellenőrzi, kézzel, ütközésről ütközésre a tömegközéppont rendszerében számolva: 37, hattal több, mint veszteség nélkül. Levezetve: egyetlen forrás sem számolja a veszteséges ütközéseket.",
+            "step": "A hasábok között: a tömegközéppont sebessége v* = (m·u + M·V)/(m + M), minden hozzá viszonyított sebesség megfordítva és e-vel szorozva. A falnál: u′ = −e·u. Ismételve, amíg a könnyű hasáb már nem éri el a falat, vagy már nem éri utol a nehezet."
+          }
+        }
+      },
+      "symbols": {
+        "blocks_masses": "a könnyű és a nehéz hasáb tömege",
+        "blocks_theta": "az ék szöge",
+        "blocks_N": "az ütközések száma",
+        "blocks_mA": "az ütköző test tömege, a nehéz hasábé",
+        "blocks_mB": "a meglökött test tömege, a könnyű hasábé",
+        "blocks_vA1": "az ütköző test sebessége előtte",
+        "blocks_vB": "a meglökött test sebessége előtte és utána",
+        "blocks_XY": "a helyek, √m-mel és √M-mel skálázva",
+        "blocks_a": "a könnyű hasáb kezdeti távolsága a faltól",
+        "blocks_b": "a nehéz hasáb kezdeti távolsága a könnyűtől",
+        "blocks_k": "az ütközés sorszáma",
+        "blocks_V0": "a nehéz hasáb kezdeti sebessége",
+        "blocks_tk": "a k-adik ütközés ideje",
+        "blocks_vstar": "a tömegközéppont sebessége",
+        "blocks_speeds": "a könnyű és a nehéz hasáb sebessége",
+        "blocks_CR": "ütközési szám"
+      }
+    }
+  }
+}

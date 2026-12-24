@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "stm": {
+      "at": {
+        "needle": "Egy finom tű sorról sorra végigjár egy rézfelületet. Nem ér a rézhez, mégis folyik egy parányi áram: az elektronok alagúthatással jutnak át a résen. Ahol alatta atom van, ott a rés kicsit keskenyebb, és több áram folyik.",
+        "page": "Itt Ön vezeti a tűt egy 3,2-szer 2,4 nm-es rézdarab fölött. Bal oldalon egy atomréteg van, amelyből hiányzik egy atom, jobb oldalon eggyel több réteg. A réz és a tű számított, nem mért."
+      },
+      "scene": {
+        "contact": "Érintkezés",
+        "current": "Áram: {{value}}",
+        "gap": "Távolság: {{value}}",
+        "set": "beállított"
+      },
+      "control": {
+        "axis": "maradék magasságkülönbség, %",
+        "steps": "korrekciók",
+        "caption": "Egy 100%-os magasságkülönbség és ami az egyes korrekciók után marad belőle. Nulla alatt a tű túllőtt a célon; ami kilógna a képből, az a szélén áll."
+      },
+      "fall": {
+        "axis": "áram, %",
+        "gap": "hozzáadott távolság, nm",
+        "caption": "5 eV-os falra. Az első pont az a magasság, amennyivel egy atom kiemelkedik: felezi az áramot."
+      },
+      "sweet": {
+        "trick": "Az árammal. Olyan meredeken esik a távolsággal, hogy egy tized nanométerrel nagyobb távolságnál csak nagyjából a tizede marad. Már egy pikométer, a nanométer ezredrésze is 2,3%-kal változtatja meg.",
+        "atom": "A tű számára egy rézatom mindössze 0,03 nm-rel emelkedik ki a környezetéből. Azonos magasságban mégis kétszer annyi áram folyik fölötte, mint a mellette lévő mélyedés fölött. Az a szabályozás, amely állandóan tartja az áramot, ezért minden atom fölött megemeli a tűt, és ez az út maga a kép.",
+        "tip": "Ezért nem kell a tűnek tökéletes hegy: szinte az egész áram azon az atomon folyik át, amelyik a legjobban kiáll.",
+        "tunnel": "Hogyan jut át egy elektron a falon, azt ez mutatja:",
+        "governor": "Golyókból és gőzből álló szabályozást ez mutat:"
+      },
+      "model": {
+        "intro": "Három elem: az áram a résen át, a rézfelület, ahogyan a tű érzi, és a szabályozás, amely követi.",
+        "kappa": "A résben az elektronoknak hiányzik a φ energia. Hullámuk ott elhal, annál gyorsabban, minél magasabb ez a fal.",
+        "current": "Az áram exponenciálisan esik a távolsággal. Az elöl álló tényező ennek az oldalnak a becslése: egyetlen út az elektronoknak, amely nulla távolságnál mindent átenged.",
+        "current_numbers": "0,5 V-tal és 5 eV-os fallal 1 nA folyik 0,46 nm távolságnál, ez kevesebb két atomtávolságnál. Tized nanométerenként az áram a 9,9-ed részére csökken. Az, hogy hogyan változik, nem függ a becsléstől; maga a távolság igen.",
+        "copper": "A legsűrűbb lapján a réz atomjai 0,256 nm-re vannak egymástól, a rétegek 0,209 nm-re egymás fölött. Mindkettő a kristálykocka a éléből következik.",
+        "swell": "A tű nem golyókat érez, hanem szelíd hullámokat. Magasságuk, 0,03 nm, egy rézen, ezüstön és aranyon, levegőben végzett mérés átlaga. A legegyszerűbb elmélet egy pikométernél is kevesebbet adott, jóval kevesebbet a mértnél. A valóságban a magasság a távolságtól és a tűtől is függ; itt mindenütt ugyanakkora. Feltevés, hogy milyen mélynek látszik a hiányzó atom, és milyen lekerekítettnek a lépcső.",
+        "control": "A szabályozás az áram logaritmusát veszi, mert az egyenletesen változik a távolsággal. A kép minden pontjában a hiba g hányadával emeli vagy süllyeszti a tűt.",
+        "real": "Egy valódi kép azt mutatja, hol vannak elérhető elektronok, és ez nem mindig ott van, ahol egy atom ül. A fal sem pontosan a fémé: réz fölött egy ilyen mikroszkóppal 4,4 eV-ot mértek."
+      },
+      "computed": {
+        "points": "A kép 96-szor 72 pontból áll. Az oldal mindegyikben kiszámítja a távolságból az áramot, abból pedig a tű következő magasságát. Minden sor úgy kezdődik, hogy a tű 0,1 nm-rel túl magasan van, hogy látszódjék, hogyan áll be.",
+        "left": "Levezetve: minden korrekció után a magasságkülönbség 1 − g hányada marad. Ha g nagyobb 1-nél, előjelet vált; ha g nagyobb 2-nél, nő.",
+        "limit": "g = 0,5-nél négy korrekció kell egy tizedig, 0,05-nél negyvenöt. A 2-nél lévő határ ugyanaz, mint az Euler-módszeré túl nagy lépésekkel. Egy valódi készüléknél máshol van, mert a mechanika is rezeg, és a szabályozásnak idő kell. A túl erős szabályozás ott is az anyagba nyomhatja a tűt.",
+        "left_out": "Kimaradt: a tű alakja, a hő, a rázkódás és a zaj. Érintkezésnél az áram képlete már nem érvényes. Zaj nélkül a tű itt 1-nél nagyobb hányaddal is még jól követi a felületet."
+      },
+      "view_scene": "Fent egy tű a réz fölött oldalról és a hegyének útja, lent balra a sorról sorra születő kép, mellette az áram skálája",
+      "view_control": "Mi marad egy magasságkülönbségből az egyes korrekciók után, tizenkét korrekcióra",
+      "view_fall": "Az áram a hozzáadott távolság függvényében: meredeken esik, 0,1 nm után egy tized marad",
+      "play": {
+        "title": "Járja végig az atomokat",
+        "hint": "Hagyja, hogy elkészüljön a kép, majd vigye Ön a tűt egy atom, a lyuk és a lépcső fölé. Utána korrigáljon egyszer túl keveset, egyszer pedig a kétszeresénél is többet.",
+        "caption": "Fent az a sor, amelyen a tű áll, magasság és szélesség azonos léptékben; a tű alakja csak jelzés. A kép úgy van árnyékolva, mintha balról jönne a fény.",
+        "mode": "Mi marad állandó",
+        "finish": "Teljes kép",
+        "column": "Hely a soron belül",
+        "column_hint": "Mozgassa kézzel a tűt. Az atomok 0,256 nm-enként követik egymást, ha a sor pontosan egy atomsor mentén fut.",
+        "line": "Sor",
+        "gain": "Korrigált hányad",
+        "gain_hint": "A mért hiba mekkora részét egyenlíti ki a szabályozás a kép minden pontjában. Az 1 a teljes hiba, a 2 a kétszerese.",
+        "set": "Beállított áram",
+        "set_hint": "Minél kisebb az áram, annál távolabb jár a tű. Állandó magasságnál ez az áram az alsó réteg egyik atomja fölött.",
+        "wall": "A fal magassága",
+        "wall_hint": "Az az energia, amely az elektronoknak a résen való átjutáshoz hiányzik. A legtöbb fémnél 4 és 6 eV között van, a réznél 4,5 és 5,1 között.",
+        "modes": {
+          "current": "Az áram",
+          "height": "A magasság"
+        },
+        "tiles": {
+          "set_gap": "Távolság a beállított áramnál",
+          "tenfold": "0,1 nm-enként az áram osztója",
+          "atom": "Áram atom fölött osztva a mélyedés fölöttivel, azonos magasság",
+          "layer": "Áram egy réteggel feljebb, hányszoros",
+          "settle": "Korrekciók száma egy tizedig",
+          "off": "A távolság átlagos eltérése",
+          "never": "sosem nyugszik meg"
+        },
+        "status": {
+          "height": "A tű a magasságán marad. Egy atom fölött {{atom}}-szer annyi áram folyik, mint egy mélyedés fölött, a felső réteg fölött pedig az alsóénak ennyiszerese: {{times}}.",
+          "hits": "Minden korrekció jobban túllő a célon, mint az előző, míg a tű a rézbe nem ütközik. Érintkezési pontok ezen a soron: {{touches}}.",
+          "grows": "Minden korrekció kicsit jobban túllő a célon, mint az előző: a lengés nő.",
+          "endless": "Minden korrekció pontosan annyival lő túl a célon, amennyivel a tű eltért: leng, és nem nyugszik meg.",
+          "overshoots": "A szabályozás túl sokat korrigál, a tű túllő a célon, majd megnyugszik. Korrekciók, míg legfeljebb egy tized marad: {{n}}.",
+          "at_once": "A szabályozás egyszerre kiegyenlíti a teljes hibát. A tű nagyjából {{gap}} nm távolságból követi a rezet, csak egy képponttal késve.",
+          "follows": "A tű nagyjából {{gap}} nm távolságból követi a rezet. Korrekciók, míg egy magasságkülönbségből legfeljebb egy tized marad: {{n}}.",
+          "lags": "A szabályozás túl félénken korrigál: a tű lemarad, a kép elmosódik. Korrekciók, míg legfeljebb egy tized marad: {{n}}."
+        }
+      },
+      "symbols": {
+        "kappa": "milyen gyorsan hal el a hullám a résben",
+        "current": "áram a résen át",
+        "gap": "a tű és a réz távolsága",
+        "mass": "az elektron tömege",
+        "wall": "a fal magassága: az elektronoknak hiányzó energia",
+        "hbar": "a Planck-állandó osztva 2π-vel",
+        "charge": "az elektron töltése",
+        "planck": "Planck-állandó",
+        "voltage": "feszültség a tű és a réz között, 0,5 V",
+        "spacing": "szomszédos atomok távolsága",
+        "layer": "egy réteg magassága",
+        "cell": "a réz kristálykockájának éle, 0,3615 nm",
+        "height": "a tű magassága az n-edik pontnál",
+        "gain": "a hiba korrigált hányada",
+        "current_n": "áram az n-edik pontnál",
+        "set": "beállított áram",
+        "off_n": "magasságkülönbség n korrekció után",
+        "off_0": "magasságkülönbség az elején",
+        "steps": "a korrekciók száma"
+      }
+    },
+    "checks": {
+      "cases": {
+        "stm": {
+          "tenfold": {
+            "title": "Egy tized nanométer: nagyjából tizedannyi",
+            "setting": "Fal 5 eV, beállítva 1 nA.",
+            "reads": "Wikipédia: az áram jellemzően egy nagyságrenddel csökken, ha a távolság 0,1 nm-rel nő.",
+            "why": "Azt ellenőrzi, milyen meredeken esik az áram. Az oldal 9,9-et ad; az „egy nagyságrend” kerekített kifejezés."
+          },
+          "wall": {
+            "title": "Alacsonyabb fal: az osztó már csak 7,8",
+            "setting": "Fal 4 eV.",
+            "reads": "Egy ilyen mikroszkópok szabályozásáról szóló munka a kitevőt így írja: 1,025-ször a távolság ångströmben, szorozva a fal eV-ban vett gyökével.",
+            "why": "A fal hatását ellenőrzi a forrás képletével. Az eltérés a forrás kerekített számából, az 1,025-ből ered."
+          },
+          "gap": {
+            "title": "1 nA 0,46 nm-nél folyik",
+            "setting": "Fal 5 eV, beállítva 1 nA.",
+            "reads": "A források megadják Landauer képletét a vezetőképességre és a hullám elhalását a résben.",
+            "why": "A távolságot ellenőrzi a behelyettesített számokkal, kézzel számolva. Kerekítéstől eltekintve pontos.",
+            "step": "Rés nélkül 77,5 µS-szer 0,5 V, vagyis 38 700 nA folyna. 1 nA-ig az áramnak ennek logaritmusával, 10,56-tal kell esnie. Nanométerenkénti 22,9-del osztva ez 0,461 nm."
+          },
+          "atom": {
+            "title": "Egy atom fölött kétszer annyi folyik",
+            "setting": "Állandó magasság, fal 5 eV, a tű egy atom fölött.",
+            "reads": "Átlagosan 0,3 Å-öt mértek atom és mélyedés között, rézen, ezüstön és aranyon, levegőben.",
+            "why": "Azt ellenőrzi, mit tesz a mért magasságkülönbség az árammal. Kerekítéstől eltekintve pontos.",
+            "step": "0,03 nm szorozva nanométerenkénti 22,9-del 0,687. e a 0,687-ediken 1,99."
+          },
+          "layer": {
+            "title": "Egy réteggel feljebb: 119-szeres áram",
+            "setting": "Állandó magasság, fal 5 eV, a tű a felső réteg fölött.",
+            "reads": "A források megadják a rézkocka élét és a szorosan illeszkedő gömbök rétegtávolságát.",
+            "why": "A lépcsőt második úton ellenőrzi, szorosan illeszkedő gömbökkel. Kerekítéstől eltekintve pontos.",
+            "step": "Az atomok 0,3615 / √2 = 0,2556 nm-re vannak egymástól, a rétegek ennek 0,8165-szörösére, 0,2087 nm-re. Nanométerenkénti 22,9-del szorozva ez 4,78, és e a 4,78-adikon 119."
+          },
+          "settle": {
+            "title": "0,3-es hányaddal hét korrekció kell",
+            "setting": "Állandó áram, korrigált hányad 0,3.",
+            "reads": "A forrás leírja a szabályozást: a hiba a logaritmusok különbsége, a korrekció csökkenti.",
+            "why": "A szabályozást ellenőrzi, korrekciónként levonva. Pontos.",
+            "step": "1-ből 0,7; 0,49; 0,343; 0,240; 0,168; 0,118 és 0,082 marad. A hetedik érték az első, amely egy tized alatt van."
+          }
+        }
+      },
+      "symbols": {
+        "stm_kappa": "milyen gyorsan hal el a hullám a résben",
+        "stm_current": "áram a résen át",
+        "stm_gap": "a tű és a réz távolsága",
+        "stm_wall": "a fal magassága: az elektronoknak hiányzó energia",
+        "stm_voltage": "feszültség a tű és a réz között, 0,5 V",
+        "stm_spacing": "szomszédos atomok távolsága",
+        "stm_layer": "egy réteg magassága",
+        "stm_cell": "a réz kristálykockájának éle, 0,3615 nm",
+        "stm_steps": "a korrekciók száma",
+        "stm_quantum": "egy mindent áteresztő út vezetőképessége, 2e²/h",
+        "stm_over_atom": "áram egy atom fölött",
+        "stm_over_hollow": "áram egy mélyedés fölött",
+        "stm_swell": "magasság, amennyivel egy atom kiemelkedik",
+        "stm_lower": "áram az alsó réteg fölött",
+        "stm_upper": "áram a felső réteg fölött, azonos magasság",
+        "stm_off": "magasságkülönbség n korrekció után"
+      }
+    }
+  }
+}

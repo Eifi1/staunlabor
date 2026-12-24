@@ -1,0 +1,210 @@
+{
+  "experiments": {
+    "bandit": {
+      "at": {
+        "machines": "Két automata egy-egy érméért egy pontot ad vagy semmit. Az egyik gyakrabban fizet, mint a másik, de sehol sincs kiírva, melyik.",
+        "do": "Önnek 50 érméje van. Minden érme, amellyel próbálkozik, a rosszabb automatába kerülhet. Mikor dönt?",
+        "private": "Pontokról van szó, nem pénzről. A köre ezen az oldalon marad: semmit sem tárolunk és semmit sem küldünk el."
+      },
+      "view": {
+        "machines": "Két automata, alattuk minden bedobott érme egy kör, telt, ha pontot hozott",
+        "bill": "Görbe: elveszített pontok a próba hossza szerint, a két végén a legtöbb",
+        "players": "Három vonal: száz-száz játékos elveszített pontjai az érmék száma szerint",
+        "trick": "Három vonal: a próba ára nő, a tévedésé csökken, összegüknek közben mélypontja van"
+      },
+      "machine": {
+        "name": "{{name}} automata",
+        "tally": "Pont {{points}} / érme {{coins}}",
+        "pays": "az esetek {{pct}} %-ában fizet"
+      },
+      "round": {
+        "title": "Az Ön 50 érméje",
+        "hint": "Dobja be egymás után az érméket, vagy hagyja, hogy egy szabály folytassa. Az automaták esélye 10–35 százalékponttal tér el; a végén kiderül.",
+        "rule": "A folytató szabály",
+        "rules": {
+          "test": "Előbb próba",
+          "greedy": "Mindig az eddigi jobb",
+          "epsilon": "Minden tizedik sorsolt",
+          "ucb": "Ráadással (UCB1)"
+        },
+        "says": {
+          "test": "Előbb hét érme mindkét automatába, majd az összes többi abba, amelyiknek nagyobb az aránya.",
+          "greedy": "Egy-egy érme, majd mindig abba, amelyiknek eddig nagyobb az aránya.",
+          "epsilon": "Mint a „Mindig az eddigi jobb”, de átlagosan minden tizedik érme egy kisorsolt automatába kerül.",
+          "ucb": "Minden automata ráadást kap az arányára, annál nagyobbat, minél kevesebb érmét kapott eddig. Az érme a nagyobb összegűbe kerül."
+        },
+        "again": "A kör elölről",
+        "new": "Új automaták",
+        "put_a": "A-ba",
+        "put_b": "B-be",
+        "caption": "Az ablakban az utolsó érme eredménye. Telt: egy pont, üres: semmi. A sáv azt mutatja, az érmék mekkora része hozott pontot; a végén egy vonás jelöli a valódi esélyt.",
+        "status": {
+          "first": "Önnek {{n}} érméje van. Melyik automata fizet gyakrabban?",
+          "left": "Maradék érme: {{n}}. Pont: {{points}}.",
+          "never": "A(z) {{name}} automatát még nem próbálta.",
+          "ahead": "Eddig a(z) {{name}} automata aránya nagyobb; ez még lehet véletlen.",
+          "level": "Eddig egyforma az arányuk.",
+          "over": "Minden érme elfogyott. Pont: {{points}}. A(z) {{better}} automata fizet gyakrabban: ott az összes érme átlagosan {{best}} pontot hozott volna. Érme a rosszabban: {{wasted}}."
+        }
+      },
+      "play": {
+        "title": "Meddig próbáljunk?",
+        "hint": "Itt ismeri az esélyeket. Előbb ugyanannyi érme kerül mindkét automatába, majd az összes többi abba, amelyik közben többször fizetett. Minden szám az összes lehetséges kör átlaga.",
+        "best": "Legjobb próba",
+        "caption": "Elveszített pontok a próba hossza szerint. A pont az Ön próbája, a szaggatott vonal a legjobb.",
+        "status": {
+          "alike": "A két automata egyforma gyakran fizet: itt nincs mit elveszíteni.",
+          "none": "Nincs próba: a sors választ automatát, és ez kerül a legtöbbe.",
+          "all": "Minden érme a próbára megy: ez annyiba kerül, mintha nem is próbált volna.",
+          "best": "Itt ez a legjobb próba: egyik másik sem veszít kevesebbet.",
+          "short": "Rövidebb a legjobb próbánál: túl gyakran választja a rossz automatát.",
+          "long": "Hosszabb a legjobb próbánál: túl sok próbaérme megy a rosszabb automatába."
+        },
+        "tries": "Próbaérme automatánként",
+        "tries_hint": "Ennyi érme kerül először mindkét automatába.",
+        "coins": "Érme összesen",
+        "coins_hint": "Változtatáskor a próba megtartja a részarányát.",
+        "chance_a": "Az A automata fizet",
+        "chance_b": "A B automata fizet",
+        "chance_hint": "Száz esetből ennyiszer hoz egy érme pontot.",
+        "waste": "Elveszített pontok",
+        "waste_note": "ahhoz képest, ha kezdettől a jobbikba dobna",
+        "testing": "ebből próba közben",
+        "picking": "ebből rossz választás miatt",
+        "wrong": "A próba a rosszat választja",
+        "points": "Pont átlagosan",
+        "best_waste": "A legjobb próba vesztesége"
+      },
+      "players": {
+        "title": "Száz játékos, 10 000 érme",
+        "hint": "Három szabály, amely sem az esélyeket, sem az érmék számát nem ismeri, a fent beállított két automatán játszik.",
+        "run": "Játsszon száz",
+        "empty": "Még senki sem játszott.",
+        "caption": "Szabályonként száz játékos átlagosan elveszített pontjai. Jobbra az érmék száma egyenlő lépésenként tízszereződik. A felül kifutó vonal még többet veszít.",
+        "after": "Elveszített pontok 10 000 érme után",
+        "stuck": "Beragadnak",
+        "stuck_note": "„Mindig az eddigi jobb”: az érmék több mint fele a rosszabb automatában",
+        "ceiling": "Korlát az UCB1-re",
+        "ceiling_note": "átlagosan ennél többet sosem veszít",
+        "floor": "Alsó határ hosszú távon",
+        "floor_note": "csak nagyon sok érmére érvényes"
+      },
+      "chart": {
+        "axis_tries": "próbaérme automatánként",
+        "axis_waste": "elveszített pontok",
+        "axis_coins": "érme",
+        "best": "legjobb próba: {{n}}",
+        "sum": "együtt",
+        "testing": "próba közben",
+        "picking": "rossz választás miatt"
+      },
+      "model": {
+        "intro": "A matematikában a feladat neve „többkarú rabló”, a félkarú rabló, a játékautomata beceneve után. Azt mérjük, mennyit veszítünk el: átlagosan hány ponttal maradunk el attól, aki kezdettől csak a jobbik automatát eteti.",
+        "waste": "A rosszabb automatába dobott minden érme átlagosan a két esély különbségét veszíti el.",
+        "test": "A próbaérmék közül m biztosan a rosszabb automatába kerül. A többi N − 2m akkor kerül oda, ha a próba a rosszat választja.",
+        "wrong": "A próba téved, ha közben a rosszabb automata több pontot ad, mint a jobbik. Egyenlőségnél a sors dönt.",
+        "numbers": "Példa: 60 a 40 % ellen és 100 érme. Automatánként 3 próbaérme 6,6 pontot veszít, 13 csak 4,9-et; a próba ekkor még az esetek 15 %-ában téved. Nem kell pontosan eltalálni: 7 és 21 között legfeljebb egytizeddel kerül többe, mint a legjobb próba.",
+        "lasting": "Aki sem az esélyeket, sem az érmék számát nem ismeri, nem tudja kiszámolni a legjobb próbát. Vannak azonban szabályok, amelyek sosem hagyják abba egészen a próbálkozást. Egyiküket, az UCB1-et, Peter Auer, Nicolò Cesa-Bianchi és Paul Fischer vizsgálta 2002-ben.",
+        "ucb": "Minden automata ráadást kap az eddigi arányára. A ráadás minden kapott érmével csökken, és lassan nő, amíg az automata nem kap érmét. A következő érme a nagyobb összegűbe kerül.",
+        "bounds": "Jobbra a korlát, amelyet Auer és társai az UCB1-re bizonyítottak. Balra az, ami alá Lai és Robbins (1985) szerint hosszú távon egyetlen, minden automatán jó szabály sem jut. Mindkét oldal logaritmikusan nő: tízszer annyi érme csak egy állandó összeggel kerül többe.",
+        "players": "Szabályonként száz kiszámolt játékos, megint 60 a 40 % ellen: 10 000 érme után a „Mindig az eddigi jobb” átlagosan 560 pontot veszített, mert 100-ból 28 a rosszabb automatánál ragadt. A „Minden tizedik sorsolt” 107-et, az UCB1 61-et. 1000 érme után azonban az UCB1 még hátrébb áll, 26 a 17 ellen: az elején sokat próbál. Aki ismeri az esélyeket, és a legjobb 50 érmével próbál automatánként, 1000 érménél megússza 13,9-del.",
+        "trials": "Ugyanez a kérdés merül fel, amikor két kezelést hasonlítanak össze. Sofía Villar, Jack Bowden és James Wason 2015-ben egy 148 beteges vizsgálatot szimulált, amelyben az egyik kezelés a betegek 30 %-ának, a másik 50 %-ának segített. Rögzített, egyenlő elosztásnál a fele kapta a jobbat, és a vizsgálatok 81 %-a kimutatta a különbséget. Egy menet közben tanuló szabály 86 %-nak adta a jobbat, de csak a vizsgálatok 36 %-a mutatta ki. Valódi vizsgálatokban, írták akkor, még keveset használtak ebből az elméletből; javasolnak egy olyan szabályt is, amelynek gyakrabban kellene kimutatnia a különbséget. Egy vizsgálatnak nemcsak jól kell választania, hanem bizonyítania is."
+      },
+      "symbols": {
+        "points": "pont",
+        "V": "átlagosan elveszített pontok",
+        "gap": "a két esély különbsége: ennyivel hoz kevesebbet átlagosan egy érme a rosszabb automatában",
+        "pbest": "annak esélye, hogy a jobbik automata pontot ad egy érméért",
+        "pworse": "a rosszabb automata esélye",
+        "W": "a rosszabb automatába került érmék átlagos száma",
+        "N": "az összes érme száma",
+        "m": "próbaérmék mindkét automatában",
+        "Pm": "annak esélye, hogy a próba a rosszabb automatát választja",
+        "X": "a jobbik automata pontjai a próbában",
+        "Y": "a rosszabb automata pontjai a próbában",
+        "Pr": "a zárójelben álló esemény valószínűsége",
+        "mean": "a j automata eddigi aránya: pontjai osztva az érméivel",
+        "nj": "a j automatába eddig dobott érmék",
+        "n": "az eddigi összes érme",
+        "index": "a j automata arányának és ráadásának összege",
+        "D": "a két esély távolsága Kullback és Leibler szerint: milyen gyorsan különböztethetők meg az automaták",
+        "bm": "annak valószínűsége, hogy m érme után k pont van",
+        "k": "a pontok száma",
+        "p": "az automata esélye"
+      },
+      "computed": {
+        "coin": "Érméről érmére követjük, mennyire valószínű egy automata minden egyes pontszáma: az új érme vagy nem hoz semmit, vagy egy ponttal több lesz.",
+        "chance": "Ebből pontosan adódik a próba tévedése, az érmék feléig minden hosszra; a legjobb próba az, amelyik a legkevesebb pontot veszíti. Differenciálegyenlet nincs benne. Csak az Ön körét és a száz játékost sorsoljuk, rögzített kezdőértékű generátorral. Ezért ugyanúgy esnek az érmék, ha ugyanazt a kört újra játssza.",
+        "left_out": "Nincs a modellben: idővel változó esélyek, kettőnél több automata, eltérő nagyságú nyeremények és későn érkező eredmények. Mindezekben az esetekben más számok érvényesek."
+      },
+      "sweet": {
+        "trick": "A modellben ugyanannyiba kerül sosem próbálni és az utolsó érméig próbálni: átlagosan mindkétszer az érmék fele kerül a rosszabb automatába. A kettő között két költség dolgozik egymás ellen. Minden próbaérme ugyanannyiba kerül, de az elsők csökkentik legjobban a tévedést.",
+        "caption": "60 a 40 % ellen, 100 érme: a próba ára nő, a rossz választásé csökken. Együtt automatánként 13 próbaérménél a legkisebbek.",
+        "length": "Meddig tehát? Addig, amíg egy újabb próbaérme többe nem kerül, mint amennyi tévedést megtakarít. 60 a 40 % ellen ez automatánként 13 érme, ha 100 van, és 50, ha 1000: minél több van még hátra, annál tovább éri meg próbálni, de kisebb rész is elég, 26 helyett 10 %. Minél hasonlóbbak az automaták, annál hosszabb a legjobb próba, és annál kevesebbet hoz. 55 az 50 % ellen és 100 érme esetén automatánként 17, és 2,5 helyett 2,1 pont vész el. 90 a 10 % ellen 3 is elég.",
+        "unknown": "Az automatánál senki sem ismeri előre a különbséget. Ezért a jó szabályok sosem döntenek véglegesen: tovább próbálnak, de egyre ritkábban, és leginkább ott, ahol még keveset tudnak.",
+        "secretary": "Ott minden lehetőség csak egyszer jön el:",
+        "descent": "Így tanul egy gép, amelynek minden lépés megmutatja, merre lejt:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bandit": {
+          "pick": {
+            "title": "Automatánként tíz próbaérme: 18,6092 % tévedés",
+            "setting": "60 a 40 % ellen, 100 érme, automatánként 10 próbaérme.",
+            "reads": "A próba olyan gyakran téved, ahányszor 19, egyenként 0,4 eséllyel hibás szavazatból legalább 10 hibás.",
+            "why": "Más úton ellenőrzi a próba tévedését. Az oldal két eloszlást vezet érméről érmére; itt egyetlen szavazást számolunk meg.",
+            "step": "Hibásnak számít az az érme, amely a rosszabb automatában pontot hoz, vagy a jobbikban nem hoz. Mindkettő esélye 0,4, mert 1 − 0,6 = 0,4. A 20 próbaérme közül a többség dönt, egyenlőségnél a sors. Ez éppoly valószínű, mint a hibás többség 19 közül: a huszadik szavazat csak egyenlőséget hozhat létre vagy szüntethet meg."
+          },
+          "ends": {
+            "title": "Nincs próba: 10 elveszített pont",
+            "setting": "60 a 40 % ellen, 100 érme, próbaérme nélkül.",
+            "reads": "Az elveszített pont a különbség fele szorozva az érmék számával.",
+            "why": "A görbe bal végét ellenőrzi. A jobb végnek, automatánként 50 próbaérmével, ugyanezt az értéket kell adnia.",
+            "step": "Próba nélkül a sors dönti el, hogy mind a 100 érme a rosszabb automatába megy-e. Ez átlagosan 50 érme, és mindegyik 0,6 − 0,4 = 0,2 pontot veszít."
+          },
+          "best": {
+            "title": "A legjobb próba 100 érméhez: automatánként 13",
+            "setting": "60 a 40 % ellen, 100 érme, a legjobb próba.",
+            "reads": "Azt a próbahosszt keressük, amelynél a próba és a rossz választás ára együtt a legkisebb.",
+            "why": "Az oldal kérdésére adott választ ellenőrzi. Kézzel mind az 51 hosszt törtekkel számoljuk végig.",
+            "step": "A költségekbe a tévedést 2m − 1 szavazatú szavazásként írjuk be, mint az első esetben. A 0 és 50 közötti hosszak közül 13 adja a legkisebb értéket."
+          },
+          "bound": {
+            "title": "Korlát az UCB1-re: 369,27 pont",
+            "setting": "60 a 40 % ellen, száz játékos, fejenként 10 000 érme.",
+            "reads": "Auer, Cesa-Bianchi és Fischer 1. tétele: az UCB1 átlagosan sosem veszít többet.",
+            "why": "Az oldal korlátját a cikk képletével veti össze. A száz játékos jóval alatta marad, 61 ponttal."
+          },
+          "floor": {
+            "title": "Lai és Robbins: 22,72 pont",
+            "setting": "60 a 40 % ellen, száz játékos, fejenként 10 000 érme.",
+            "reads": "Hosszú távon legalább ln n osztva D-vel érme megy a rosszabb automatába; mindegyik az esélyek különbségét veszíti el.",
+            "why": "Az oldal alsó határát ellenőrzi. 60 a 40 % ellen a képlet ln 10 000 osztva ln 1,5-re egyszerűsödik."
+          },
+          "explorer": {
+            "title": "Minden tizedik sorsolt: legalább 100 pont",
+            "setting": "60 a 40 % ellen, száz játékos, fejenként 10 000 érme.",
+            "reads": "Már a sorsolt érmék is elveszítik az arány felét szorozva a különbséggel és az érmék számával.",
+            "why": "Az oldal sorsolt játékosait véletlen nélküli számítással veti össze. 106,7 pontot veszítenek. A többlet a jobbik automata megtalálása előtti érmékből jön; ezért 10 % megengedett.",
+            "step": "Átlagosan minden tizedik érmét sorsoljuk, és ezek fele a rosszabb automatába jut: 10 000-ből 500. Mindegyik 0,2 pontot veszít."
+          }
+        }
+      },
+      "symbols": {
+        "bandit_Pm": "annak esélye, hogy a próba a rosszabb automatát választja",
+        "bandit_m": "próbaérmék mindkét automatában",
+        "bandit_V": "átlagosan elveszített pontok",
+        "bandit_gap": "a két esély különbsége: ennyivel hoz kevesebbet átlagosan egy érme a rosszabb automatában",
+        "bandit_N": "az összes érme száma",
+        "bandit_D": "a két esély távolsága Kullback és Leibler szerint: milyen gyorsan különböztethetők meg az automaták",
+        "bandit_pbest": "annak esélye, hogy a jobbik automata pontot ad egy érméért",
+        "bandit_pworse": "a rosszabb automata esélye",
+        "bandit_q": "annak esélye, hogy egy próbaérme hibás",
+        "bandit_k": "a hibás szavazatok száma",
+        "bandit_n": "az érmék száma",
+        "bandit_eps": "a sorsolt érmék aránya, 0,1"
+      }
+    }
+  }
+}

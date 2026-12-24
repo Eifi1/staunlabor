@@ -9,6 +9,7 @@ import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
 import { EchoComputed, EchoModel, EchoTrick } from "./echo-sections";
 import { FROM_S, SLOW, SpectrumChart, TraceChart, TubeView, UNTIL_S } from "./echo-views";
+import { CHECKS } from "./checks/echo";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
@@ -90,6 +91,7 @@ export function EchoPage() {
   return (
     <ExhibitFrame
       exhibit="echo"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.echo.at.tube")}</p>

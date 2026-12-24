@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "soundlift": {
+      "at": {
+        "drop": "Zwei kleine Lautsprecher stehen übereinander und senden denselben Ton von 40 kHz, viel zu hoch, um ihn zu hören. Zwischen ihnen hängt ein Wassertropfen in der Luft.",
+        "flat": "Wer genau hinsieht, bemerkt: Der Tropfen ist nicht rund, sondern liegt da wie ein flachgedrücktes Kissen. Dreht man den Ton lauter, wird er immer flacher.",
+        "limits": "Dreht man ihn leiser, fällt der Tropfen. Dreht man ihn zu laut, geht er plötzlich in die Breite und zerstiebt."
+      },
+      "view_scene": "Zwei Lautsprecher mit dem Tropfen dazwischen, daneben der Tropfen vergrössert mit der Luft, die um ihn hin und her strömt",
+      "view_window": "Der leiseste und der lauteste Pegel, bei dem ein Tropfen schwebt, je nach seiner Grösse",
+      "view_trick": "Wie flach der Tropfen bei jedem Pegel ist, bis er zerreisst",
+      "play": {
+        "title": "Zwischen Fallen und Zerreissen",
+        "hint": "Stellen Sie den Pegel, die Grösse und die Flüssigkeit ein. Zwei Knöpfe setzen den leisesten Pegel, der den Tropfen trägt, und den lautesten, den er im Modell aushält.",
+        "softest": "Leisester",
+        "loudest": "Lautester",
+        "liquid": "Flüssigkeit",
+        "liquids": {
+          "water": "Wasser",
+          "ethanol": "Ethanol (Alkohol)",
+          "mercury": "Quecksilber"
+        },
+        "level": "Pegel",
+        "level_hint": "Wie laut es an den lauten Stellen der stehenden Welle ist. 20 dB mehr sind zehnmal so viel Druck.",
+        "diameter": "Durchmesser (rund)",
+        "diameter_hint": "So breit wäre der Tropfen ohne den Ton. Das Modell gilt für kleine Tropfen, bis etwa 1.7 mm; grössere rechnet es nur grob.",
+        "caption": "Links massstäblich: die Lautsprecher, 40 mm auseinander, gestrichelt die Druckknoten der stehenden Welle. Rechts der Tropfen vergrössert: Er hängt an einem Knoten, wo die Luft am stärksten hin und her strömt (Linien schematisch, stark verlangsamt). Die Pfeile zeigen den Sog, der gestrichelte Kreis den runden Tropfen.",
+        "node": "Knoten",
+        "aspect": "Breite durch Höhe",
+        "width": "Breite",
+        "height": "Höhe",
+        "bond": "Sog durch Halt (Ba)",
+        "bond_note": "zerreisst im Modell über {{most}}",
+        "least": "Trägt ab",
+        "most": "Zerreisst über",
+        "measured_note": "im Versuch kritisch bei {{low}} bis {{high}} dB",
+        "wind": "Luft am Knoten",
+        "pressure": "Druck an den lauten Stellen",
+        "carry": "Tragkraft durch Gewicht",
+        "sag": "Unter dem Knoten",
+        "falls_note": "fällt",
+        "bursts_note": "zerrissen",
+        "status": {
+          "falls": "Zu leise: Der Ton trägt höchstens {{share}} % des Gewichts, der Tropfen fällt. Er schwebt ab {{least}} dB.",
+          "floats": "Der Tropfen schwebt, {{aspect}}-mal so breit wie hoch: {{width}} mm auf {{height}} mm. Unter {{least}} dB fällt er, über {{most}} dB zerreisst er im Modell.",
+          "bursts": "Zu laut: Über {{most}} dB findet ein Tropfen dieser Grösse im Modell keine Form mehr, in der seine Oberfläche dem Sog standhält. Er zerreisst.",
+          "rough": "Sein Halbmesser ist mehr als ein Zehntel der Wellenlänge: Hier rechnet das Modell nur grob."
+        }
+      },
+      "chart": {
+        "bursts": "zerreisst",
+        "floats": "schwebt",
+        "falls": "fällt",
+        "level": "Pegel (dB)",
+        "size": "Durchmesser des runden Tropfens (mm)",
+        "caption": "Die untere Grenze ist für alle Grössen fast gleich, die obere sinkt mit der Grösse: Kleine Tropfen halten mehr Schall aus. Das Band zeigt für Wasser, wo Tropfen in einem Versuch von 1993 kritisch wurden. Der Punkt ist Ihr Tropfen."
+      },
+      "trick": {
+        "limit": "keine Form mehr",
+        "aspect": "Breite durch Höhe",
+        "level": "Pegel (dB)",
+        "caption": "Der Wassertropfen von 1.5 mm im Modell: Lange bleibt er fast rund, dann wird er immer schneller flach, bis die Kurve senkrecht steht. Lauter gibt es keine ruhende Form mehr."
+      },
+      "model": {
+        "intro": "Zwei gleiche Töne, die einander entgegenlaufen, bilden eine stehende Welle. An ihren Druckknoten schwankt der Druck nicht, dafür strömt die Luft dort am stärksten hin und her. Knapp unter einem solchen Knoten hält der Schall kleine Dinge fest. Wie er das mit Kügelchen tut, zeigt eine eigene Seite; hier geht es darum, was derselbe Schall mit einem Tropfen macht, der nachgibt.",
+        "wind": "Am Knoten strömt die Luft mit der Geschwindigkeit v₀ hin und her und muss um den Tropfen herum. An seinem Bauch ist sie am schnellsten, und wo Luft schneller strömt, ist ihr Druck kleiner (Bernoulli): Sie saugt den Bauch nach aussen. Die Formel gibt den mittleren Sog an einem noch runden Tropfen, gegenüber dem Druck an seinen Polen.",
+        "wind_numbers": "Bei 165 dB strömt die Luft mit bis zu 12.2 m/s hin und her, das sind 44 km/h. Am Bauch eines runden Tropfens saugt sie im Mittel mit 100 Pa. Die Oberfläche eines Wassertropfens von 1.5 mm hält sein Inneres mit 194 Pa zusammen: Der Sog reicht schon, um ihn deutlich zu verformen.",
+        "bond": "Eine einzige Zahl entscheidet über die Form: der Sog der Luft im Verhältnis zum Halt der Oberflächenspannung, die akustische Bond-Zahl. Sie wächst mit dem Quadrat des Drucks und mit der Grösse des Tropfens.",
+        "shape": "Das Modell lässt nur flachgedrückte Kugeln gleichen Volumens zu. Flacher zu werden kostet Oberfläche (s) und bringt Energie, weil ein flacher Körper mehr Luft mitbewegt (κ). Der Tropfen ruht in der Form, in der beides zusammen am kleinsten ist; das gibt zu jeder Form die Bond-Zahl, die zu ihr gehört.",
+        "shape_numbers": "Bei 165 dB ist die Bond-Zahl des Tropfens von 1.5 mm 1.84, und er ist 1.41-mal so breit wie hoch. Bei 167 dB ist er schon 2.1-mal so breit wie hoch. Bis 3.72 gehört zu jeder flacheren Form eine grössere Bond-Zahl, danach wieder eine kleinere. Mehr als 3.27 gibt es nicht: Lauter hält keine dieser Formen.",
+        "burst": "Daraus folgt der grösste Druck, den der Tropfen im Modell aushält. Er steigt mit der Oberflächenspannung und sinkt mit der Wurzel der Grösse: Ein halb so breiter Tropfen hält 3 dB mehr aus.",
+        "burst_numbers": "Ein Wassertropfen von 1.5 mm hält im Modell bis 167.5 dB, einer von 0.4 mm bis 173.2 dB, einer von 3 mm nur bis 164.5 dB. Ethanol hat weniger Oberflächenspannung und zerreisst mit 1.5 mm schon über 162.4 dB, Quecksilber erst über 175.8 dB.",
+        "measured": "Der Versuch: Anilkumar, Lee und Wang fanden 1993, vor allem mit Wassertropfen, eine kritische Bond-Zahl von etwa 2.6 für grössere und 3.6 für kleine Tropfen; ihre Tropfen waren dabei 1.5- bis 1.4-mal so breit wie runde, im Modell 1.55-mal. Anderswo ging es früher: Saroj und Thaokar sahen ihre Tropfen 2023 bei 1.36 zerreissen, das wären hier 163.7 dB, und bei Andrade und Marzo begann das 2019 bei einem Tropfen von 2 mm Durchmesser, als er 2.1-mal so breit wie hoch war. Dort verstärkte der flache Tropfen selbst die Welle im Gerät.",
+        "least": "Die untere Grenze: der kleinste Druck, bei dem der stärkste Stoss des Schalls das Gewicht gerade trägt. Stoss und Gewicht wachsen beide mit dem Volumen, darum kommt die Grösse nur über die Flachheit vor (κ): Ein flacher Tropfen wird etwas besser getragen als ein runder, für den Φ = 5/6 ist.",
+        "least_numbers": "Ein Wassertropfen braucht 155.8 dB, ob er 0.4 oder 1.5 mm gross ist, Ethanol 154.7 dB, Quecksilber 167.0 dB. Beim leisesten Pegel ist der Wassertropfen noch fast rund, 1.03-mal so breit wie hoch.",
+        "rain": "Auch einen grossen Regentropfen drückt die Luft flach, durch die er fällt:"
+      },
+      "computed": {
+        "system": "Kein Zeitschritt: Die Seite sucht die Form, in der sich Oberflächenspannung und Sog die Waage halten, und vergleicht den Stoss des Schalls mit dem Gewicht.",
+        "spheroid": "Die abgeplattete Kugel: zuerst ihre Oberfläche im Verhältnis zur runden, darunter die mitbewegte Luft im Verhältnis zum eigenen Volumen. Für die Kugel ist s = 1 und κ = ½.",
+        "solved": "Zu einem Pegel gehört eine Bond-Zahl; die Flachheit dazu findet die Seite durch fortgesetztes Halbieren zwischen der Kugel und der flachsten ruhenden Form. Ebenso findet sie den leisesten Pegel, der den Tropfen trägt.",
+        "left_out": "Weggelassen: dass ein Tropfen beim leisesten Pegel tiefer hängt, wo die Luft schwächer strömt, und darum noch runder ist; dass der Tropfen die Welle verändert, die ihn trägt; dass grössere Tropfen im Verhältnis zur Wellenlänge nicht mehr klein sind; andere Formen als die abgeplattete Kugel, etwa die Scheibe, die Anilkumar, Lee und Wang bei stark flachen Tropfen sahen; das Schwingen, Drehen und Verdunsten; und wie genau ein Tropfen zerfällt."
+      },
+      "sweet": {
+        "trick": "Der Ton, der den Tropfen trägt, ist auch der, der ihn zerreisst. Damit er schwebt, muss die Luft um ihn schnell hin und her strömen; dieselbe Luft saugt ihn in die Breite. Und ein breiter Tropfen steht der Luft stärker im Weg, sie muss noch schneller um ihn herum, saugt noch stärker. Eine Weile hält die Oberflächenspannung dagegen, dann plötzlich nicht mehr.",
+        "numbers": "Ein Wassertropfen von 1.5 mm schwebt im Modell zwischen 155.8 und 167.5 dB, dazwischen liegt nicht ganz das Vierfache an Druck. Wie laut darf der Ton also sein? Knapp 12 dB lauter, als er sein muss, bei kleineren Tropfen mehr, bei grösseren weniger."
+      },
+      "symbols": {
+        "v0": "Geschwindigkeit der Luft am Knoten, Amplitude",
+        "p0": "Amplitude des Drucks an den lauten Stellen",
+        "rho0": "Dichte der Luft",
+        "c": "Schallgeschwindigkeit der Luft",
+        "dp": "mittlerer Druck auf den runden Tropfen, gegenüber den Polen",
+        "theta": "Winkel vom oberen Pol aus, 90° am Bauch",
+        "Ba": "akustische Bond-Zahl",
+        "a": "Halbmesser des runden Tropfens",
+        "sigma": "Oberflächenspannung",
+        "E": "Energie des Tropfens im Schall, ohne sein Gewicht",
+        "chi": "Breite durch Höhe des Tropfens",
+        "s": "Oberfläche des Tropfens durch die des runden",
+        "kappa": "mitbewegte Luft, als Anteil des eigenen Volumens",
+        "pmax": "grösster Druck, den der Tropfen im Modell aushält",
+        "pmin": "kleinster Druck, der den Tropfen trägt",
+        "rhol": "Dichte der Flüssigkeit",
+        "g": "Fallbeschleunigung",
+        "Phi": "Kontrastfaktor",
+        "k": "Wellenzahl, 2π durch die Wellenlänge",
+        "e": "Exzentrizität der abgeplatteten Kugel",
+        "alpha": "Beiwert der Strömung um die abgeplattete Kugel"
+      }
+    },
+    "checks": {
+      "cases": {
+        "soundlift": {
+          "burst": {
+            "title": "Der lauteste Ton, den der Tropfen aushält: Bond-Zahl 3.1",
+            "setting": "Ein Wassertropfen von 1.5 mm bei 167.505 dB, dem lautesten Pegel, den er im Modell aushält.",
+            "reads": "Die akustische Bond-Zahl, bei der ein Tropfen im Versuch kritisch wurde: 2.6 bei grösseren, 3.6 bei kleinen Tropfen.",
+            "why": "Prüft die obere Grenze, die Frage der Seite. Von Hand: die Mitte zwischen 2.6 und 3.6 ist 3.1. Das Modell kennt die Grösse gegenüber der Wellenlänge nicht und gibt für alle 3.27; erlaubt ist die halbe gemessene Spanne."
+          },
+          "wide": {
+            "title": "Kurz bevor er zerreisst: 1.45-mal so breit wie rund",
+            "setting": "Derselbe Wassertropfen von 1.5 mm bei 167.505 dB.",
+            "reads": "Die Breite des Tropfens im Verhältnis zum runden, bei der er im Versuch kritisch wurde: 1.4 bis 1.5.",
+            "why": "Prüft die flachste Form des Modells. Von Hand: die Mitte zwischen 1.4 und 1.5 ist 1.45. Das Modell geht mit 1.55 etwas weiter als jeder gemessene Tropfen, wohl weil es nur abgeplattete Kugeln kennt."
+          },
+          "wind": {
+            "title": "2400 Pa Schall: Luft mit 5.78 m/s",
+            "setting": "Ein Wassertropfen von 1.5 mm; der Pegel 158.6 dB, das sind 2400 Pa an den lauten Stellen.",
+            "reads": "Die Geschwindigkeit der Luft am Knoten aus dem Druck; die Quelle nennt den Effektivwert U, die Seite die Amplitude, √2-mal so viel.",
+            "why": "Prüft den Wind, der den Tropfen flach saugt. Von Hand: √2 · 4.09 m/s = 5.78 m/s. Saroj und Thaokar rechnen mit 1.22 kg/m³ und 340 m/s, die Seite mit Luft von 20 °C; das macht 0.4 % aus."
+          },
+          "least": {
+            "title": "Der leiseste Ton, der Wasser trägt: 155.80 dB",
+            "setting": "Ein Wassertropfen von 0.4 mm bei 160 dB und 40 kHz, die Luft bei 20 °C.",
+            "reads": "Der kleinste Druck, bei dem der Schall eine kleine, runde Kugel trägt, und sein Pegel; ihr Halbmesser kürzt sich heraus.",
+            "why": "Prüft die untere Grenze. Von Hand: die Formel der Übersichtsarbeit für Wasser bei 40 kHz gibt 155.80 dB. Der Tropfen der Seite ist schon eine Spur flach und wird darum eine Spur besser getragen; er braucht 0.01 dB weniger."
+          },
+          "twice": {
+            "title": "Doppelt so breit wie hoch: bei 166.8 dB",
+            "setting": "Ein Wassertropfen von 1.5 mm bei 166.8 dB, also bei der Bond-Zahl 2.80.",
+            "reads": "In der ruhenden Form ändert ein wenig mehr oder weniger Flachheit die Energie nicht.",
+            "why": "Prüft die Form des Tropfens mitten zwischen rund und zerrissen. Von Hand: Die Energie der abgeplatteten Kugel wird bei 2 zu 1 numerisch abgeleitet; ihre Steigung ist bei der Bond-Zahl 2.80 gleich null, und dazu gehört der Pegel.",
+            "step": "Keine gelesene Quelle nennt diese Formel. Die Oberfläche der abgeplatteten Kugel steht bei Wikipedia; der Gewinn im Wind ist ½ρ₀⟨v²⟩V(1 + κ), für die Kugel mit κ = ½ der bekannte Anteil der Strömung an der Schallkraft. Durch 4πa²σ geteilt, bleibt s − (Ba/12)(1 + κ)."
+          },
+          "half": {
+            "title": "Halb so breit: 3.01 dB mehr",
+            "setting": "Ein Wassertropfen von 0.75 mm bei 170 dB; verglichen wird sein lautester Pegel mit dem des Tropfens von 1.5 mm.",
+            "reads": "Der Druck, bei dem die kritische Bond-Zahl erreicht ist, geht mit eins durch die Wurzel des Halbmessers.",
+            "why": "Prüft, dass kleine Tropfen mehr aushalten. Von Hand: 10 · log₁₀ 2 = 3.01 dB.",
+            "step": "Aus der Bond-Zahl der Quelle, Ba = A²R_s/(σρc²), folgt bei festem Ba: A² ist umgekehrt proportional zu R_s. Halb so gross heisst doppeltes A², und das sind 10 · log₁₀ 2 Dezibel. Im Versuch hing die kritische Zahl selbst noch von der Grösse ab."
+          }
+        }
+      },
+      "symbols": {
+        "soundlift_Bacr": "kritische akustische Bond-Zahl",
+        "soundlift_A": "Druckamplitude",
+        "soundlift_Rs": "Halbmesser des runden Tropfens",
+        "soundlift_sigma": "Oberflächenspannung",
+        "soundlift_rho": "Dichte der Luft",
+        "soundlift_c": "Schallgeschwindigkeit der Luft",
+        "soundlift_Rstar": "kritische Breite durch die des runden Tropfens",
+        "soundlift_R": "Halbmesser am Bauch des Tropfens",
+        "soundlift_U": "Effektivwert der Luftgeschwindigkeit",
+        "soundlift_Uhat": "Amplitude der Luftgeschwindigkeit",
+        "soundlift_pmin": "kleinste Druckamplitude, die die Kugel trägt",
+        "soundlift_rhop": "Dichte der Kugel, hier von Wasser",
+        "soundlift_g": "Fallbeschleunigung",
+        "soundlift_k": "Wellenzahl",
+        "soundlift_L": "Pegel",
+        "soundlift_chi": "Breite durch Höhe des Tropfens",
+        "soundlift_s": "Oberfläche durch die des runden Tropfens",
+        "soundlift_Ba": "akustische Bond-Zahl",
+        "soundlift_kappa": "mitbewegte Luft, als Anteil des Tropfenvolumens",
+        "soundlift_Acr": "kritische Druckamplitude",
+        "soundlift_dL": "Unterschied der lautesten Pegel"
+      }
+    }
+  }
+}

@@ -8,11 +8,19 @@ screen. **There is one German, `de-CH`: Swiss spelling (ss for ß), formal
 
 * `frontend/src/shared/i18n/locales/<code>.json` holds a language's words:
   `app`, `common`, `site` and `legal` (the frame and the site's own pages) and
-  `experiments` (the exhibits).
+  `experiments`, of which it keeps what the overview and the lists show of
+  every exhibit (`experiments.exhibits`) and the pages' common words.
+* `locales/exhibits/<exhibit>/<code>.json` holds one exhibit's own words, nested
+  as in the catalogue: `experiments.<exhibit>`, its check cases and the symbols
+  only it names (since 2026-12-24: all of them in one file were 7 MB of every
+  reader's first load). They are fetched with the page, in the language on screen
+  and in German. A symbol several exhibits name stands in `<code>.json`; an
+  exhibit that shows another's words is named in `exhibit-module.ts`
+  (`BORROWED`).
 * `de-CH` is the fallback and the only catalogue in the first load; every
   other one is fetched when it is first shown (`shared/i18n/index.ts`).
-* `catalogues.test.ts` holds every file to `de-CH.json`'s keys and
-  placeholders, and no string may be empty.
+* `catalogues.test.ts` holds every language to the German keys and
+  placeholders, exhibits included, and no string may be empty.
 * The imprint and the privacy policy are the kit's text in the kit's
   translations wherever every site says the same; German is binding, and
   every other language says so with a link to it.

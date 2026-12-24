@@ -12,7 +12,7 @@ import { renderWithProviders } from "@/test/render";
 import { formatNumber } from "@/shared/lib/format";
 import { AlbumPage } from "./album-page";
 import { collect } from "./simulate/album";
-import cases from "./simulate/engine-cases.json";
+import cases from "./simulate/cases/album.json";
 import { useTried } from "./tried";
 
 beforeEach(() => {
@@ -28,7 +28,7 @@ const n = (value: number) => formatNumber(value, 0, "en");
 
 /** The engine's collection of the exhibit's seed: alone, or ten collectors. */
 const engineRun = (collectors: number) => {
-  const found = cases.album.collections.find((k) => k.stickers === 680 && k.collectors === collectors);
+  const found = cases.collections.find((k) => k.stickers === 680 && k.collectors === collectors);
   expect(found).toBeDefined();
   return found!.collection;
 };

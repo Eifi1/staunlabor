@@ -1,0 +1,133 @@
+{
+  "experiments": {
+    "metronomes": {
+      "at": {
+        "board": "Sobre una tabla ligera hay cinco metrónomos, todos ajustados al mismo tempo. La tabla descansa sobre dos latas de bebida vacías y puede rodar de lado. Los metrónomos se ponen en marcha uno tras otro, en cualquier momento.",
+        "agree": "Al principio marcan desordenados. En menos de un minuto todos oscilan al unísono, y la tabla se mece con ellos. Con la tabla sobre la mesa, nunca se ponen de acuerdo."
+      },
+      "view": "La tabla sobre dos latas vista de frente, con los metrónomos encima",
+      "play": {
+        "title": "Poner en marcha los metrónomos",
+        "hint": "Toque un metrónomo para ponerlo en marcha o pararlo. El movimiento de la tabla está dibujado {{times}} veces mayor. El círculo muestra en qué punto de su oscilación está cada metrónomo; la flecha es su media.",
+        "random": "Poner todos en marcha al azar",
+        "stop_all": "Parar todos",
+        "each": "Los metrónomos uno a uno",
+        "start_one": "Poner en marcha el metrónomo {{n}}",
+        "stop_one": "Parar el metrónomo {{n}}",
+        "board": "La tabla",
+        "free": "Sobre las latas",
+        "held": "Sobre la mesa",
+        "dial": "En qué punto de su oscilación está cada metrónomo, y su media como flecha",
+        "trace": "Cuánto coincidieron en el último minuto",
+        "answer": "Ahora están de acuerdo: R supera 0,99. Sobre la mesa nunca se ponen de acuerdo por sí solos."
+      },
+      "figures": {
+        "order": "Acuerdo R",
+        "time": "Tiempo",
+        "coupling": "Acoplamiento β"
+      },
+      "change": {
+        "title": "Modificar el experimento",
+        "hint": "Una tabla más ligera acopla con más fuerza. Si los tempos están demasiado separados, los metrónomos ya no se ponen de acuerdo.",
+        "count": "Número de metrónomos",
+        "board": "Masa de la tabla",
+        "board_hint": "Sin los metrónomos. Una tabla más pesada se mueve menos, y el acoplamiento se debilita.",
+        "spread": "Diferencia de tempo",
+        "spread_hint": "Cuánto más rápido va el metrónomo más rápido que el más lento; los demás quedan en medio."
+      },
+      "model": {
+        "intro": "James Pantaleone hizo este experimento en 2002 con dos y con siete metrónomos y planteó un modelo sencillo. Cada metrónomo es un péndulo; el escape que lo impulsa es un término que aviva las oscilaciones pequeñas y frena las grandes.",
+        "equation": "La ecuación del metrónomo i, con el tiempo medido en oscilaciones: el peso, el impulso que mantiene la oscilación en unos 45° (θ₀ = 0,39 rad, μ = 0,010) y la fuerza de inercia de la tabla que se mueve bajo el metrónomo.",
+        "board": "Nada empuja desde fuera: el centro de masa de la tabla y los metrónomos se queda donde está. Cuando los péndulos van a la derecha, la tabla rueda a la izquierda. β indica con qué fuerza lo nota cada metrónomo; para los dos de Pantaleone sobre su tabla, x₀ = 0,088 cm y β = 0,011.",
+        "order": "Cuánto coinciden se mide con la media de sus agujas: R = 1 cuando todos oscilan al unísono, cerca de 0 cuando están dispersos.",
+        "lock": "Para dos metrónomos, Pantaleone deriva de aquí una sola ecuación para su desfase ψ. Se detiene si Δ es lo bastante pequeño: entonces el más rápido va adelantado ψ* = arcsin(μΔ/(β(3γ + β))). Para sus dos, separados medio por ciento, son 3,1°; el motor encuentra 3,3°."
+      },
+      "symbols": {
+        "theta": "la desviación del péndulo i",
+        "tau": "el tiempo, contado en radianes de la oscilación",
+        "omega": "la frecuencia angular de los metrónomos, 10,9 1/s (208 golpes por minuto)",
+        "delta": "cuánto más rápido o más lento está ajustado el metrónomo i",
+        "mu": "la intensidad del impulso",
+        "theta0": "el ángulo en el que el impulso pasa a frenar: la mitad de la desviación",
+        "beta": "el acoplamiento a través de la tabla",
+        "x": "dónde está la tabla",
+        "mr": "la masa de un péndulo por la distancia de su centro de masa al eje",
+        "M": "todo lo que rueda sobre las latas: tabla y metrónomos",
+        "g": "aceleración de la gravedad, 9,81 m/s²",
+        "R": "cuánto coinciden, de 0 a 1",
+        "phi": "en qué punto de su oscilación está el metrónomo j",
+        "N": "el número de metrónomos en marcha",
+        "psi": "el desfase de los dos",
+        "gamma": "cuánto frena al péndulo la gran amplitud",
+        "F": "lo que aceleran el peso y el impulso por sí solos",
+        "S": "la segunda derivada de Σ sin θⱼ: lo que mueve la tabla"
+      },
+      "sweet": {
+        "push": "Cada golpe empuja un poco la tabla –al unísono, unos 1,4 mm a un lado y a otro–, y el movimiento de la tabla empuja a cada metrónomo hacia la misma fase.",
+        "in_step": "Desde la posición de partida del experimento, sobre las latas están al unísono tras {{seconds}} s (R por encima de 0,99). Sobre la mesa, R alcanza como mucho {{most}} en los mismos dos minutos.",
+        "never": "Sobre las latas no se ponen de acuerdo en dos minutos: sus tempos están demasiado separados para este acoplamiento. Sobre la mesa, R alcanza como mucho {{most}}.",
+        "why": "Sobre la mesa falta justamente eso: la tabla está quieta, ninguno nota a los demás y cada uno conserva su propio tempo. Sus distancias se desplazan despacio, según difieren sus tempos."
+      },
+      "chart": {
+        "order": "Acuerdo R",
+        "time": "Tiempo"
+      },
+      "computed": {
+        "solve": "La tabla depende de las aceleraciones de todos los péndulos, y cada péndulo de la de la tabla. Como todos comparten la misma tabla, se resuelve de una vez: primero S con una suma, luego cada aceleración.",
+        "system": "Así las 2N ecuaciones de primer orden, desviaciones y sus velocidades, se vuelven explícitas. El motor las resuelve con el método de Runge-Kutta en pasos de 4 ms, 144 por oscilación; la página lo hace con los mismos pasos, unos pocos por fotograma."
+      }
+    },
+    "checks": {
+      "cases": {
+        "metronomes": {
+          "lone": {
+            "title": "Un metrónomo solo oscila con 2θ₀",
+            "setting": "Un metrónomo, la tabla sobre la mesa, soltado desde 10°; tras dos minutos, la mayor desviación de los últimos cinco segundos.",
+            "reads": "El impulso aviva las oscilaciones pequeñas y frena las grandes. Un metrónomo solo se estabiliza con una desviación de unos 2θ₀, con el θ₀ = 0,39 rad de Pantaleone en 44,69°.",
+            "why": "Comprueba el impulso, el signo de su término y su ángulo θ₀: el motor oscila con 44,84°. Los 2θ₀ valen en primer orden en μ; el seno completo del péndulo hace la oscilación un 0,3 % más amplia."
+          },
+          "drift": {
+            "title": "Sobre la mesa, dos se desfasan",
+            "setting": "Dos metrónomos separados medio por ciento (Δ = 0,005), la tabla sobre la mesa, soltados juntos; sus periodos durante 200 s.",
+            "reads": "Sin acoplamiento, el desfase crece de manera uniforme, con la diferencia de las frecuencias Δ: el más rápido gana una oscilación entera en 2π/(ωΔ(1 − 3γ/2)).",
+            "why": "Comprueba que la tabla sobre la mesa no acopla nada y que Δ está donde lo pone Pantaleone: 119,95 s a mano, 119,96 s en el motor.",
+            "step": "La primera fuente da la deriva con Δ, la segunda que una desviación de 2θ₀ frena cada frecuencia angular por el factor 1 − 3γ/2, y con ello también su diferencia; la tercera θ₀. El más rápido gana una oscilación entera en 2π dividido por la diferencia de las frecuencias angulares."
+          },
+          "lag": {
+            "title": "Sobre las latas, el más rápido se adelanta",
+            "setting": "Dos metrónomos sobre la tabla de Pantaleone (58 g), separados medio por ciento, sobre las latas, soltados juntos; tras 200 s.",
+            "reads": "Los dos se enganchan, el más rápido adelantado ψ* = arcsin(μΔ/(β(3γ + β))), con β = x₀ω²/g a partir del x₀ = 0,088 cm de Pantaleone.",
+            "why": "Comprueba el acoplamiento a través de la tabla, su intensidad y su signo: 3,11° según la fórmula, 3,27° en el motor. La fórmula es de primer orden y toma, en el empuje de la tabla, el seno y el coseno de la desviación de 45° como si fuera pequeña; eso da el 5,4 %."
+          },
+          "inphase": {
+            "title": "Puestos casi en oposición, dos pronto oscilan igual",
+            "setting": "Dos metrónomos iguales sobre las latas, soltados con 170° de diferencia; su desfase tras 200 s.",
+            "reads": "Oscilar en oposición es inestable sobre la tabla libre: los dos pasan a oscilar al unísono, media oscilación más allá, como muestra la fig. 2 de Pantaleone.",
+            "why": "Comprueba que la tabla libre hace estable la oscilación al unísono, y no la oposición: tras 200 s los dos están a 0,0006° uno del otro."
+          },
+          "five": {
+            "title": "Cinco iguales se vuelven uno",
+            "setting": "Cinco metrónomos iguales sobre la tabla de Pantaleone, sobre las latas, en la posición de partida dispersa del experimento (R = 0,015); R tras dos minutos.",
+            "reads": "El parámetro de orden R es la media de las agujas de todas las fases: 1 cuando todos oscilan al unísono. Pantaleone vio siete metrónomos sincronizarse cada vez.",
+            "why": "Comprueba la tabla con más de dos metrónomos y el parámetro de orden de la página: tras dos minutos a R aún le faltan 5 · 10⁻⁶ para llegar a 1."
+          }
+        }
+      },
+      "symbols": {
+        "metronomes_amplitude": "la desviación con la que se estabiliza un metrónomo solo",
+        "metronomes_theta0": "el ángulo en el que el impulso pasa a frenar",
+        "metronomes_T_drift": "el tiempo en el que el más rápido gana una oscilación",
+        "metronomes_omega": "la frecuencia angular de los metrónomos",
+        "metronomes_delta": "la diferencia de las dos frecuencias angulares, en unidades de ω",
+        "metronomes_gamma": "cuánto frena al péndulo la gran amplitud",
+        "metronomes_psi": "cuánto se adelanta el más rápido",
+        "metronomes_mu": "la intensidad del impulso",
+        "metronomes_beta": "el acoplamiento a través de la tabla",
+        "metronomes_x0": "cuánto se mueve la tabla por unidad de Σ sin θⱼ",
+        "metronomes_R": "el parámetro de orden: cuánto coinciden",
+        "metronomes_phi": "la fase del metrónomo j",
+        "metronomes_N": "el número de metrónomos"
+      }
+    }
+  }
+}

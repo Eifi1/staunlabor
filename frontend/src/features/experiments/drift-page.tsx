@@ -11,6 +11,7 @@ import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
 import { DriftComputed, DriftModel, DriftTrick } from "./drift-sections";
 import { BothView, FliesView, PathsView, ShelfView } from "./drift-views";
+import { CHECKS } from "./checks/drift";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { IconAction, RestartButton, RunPauseButton, SpeedToggle } from "./play-controls";
@@ -77,6 +78,7 @@ export function DriftPage() {
   return (
     <ExhibitFrame
       exhibit="drift"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.drift.at.flies")}</p>

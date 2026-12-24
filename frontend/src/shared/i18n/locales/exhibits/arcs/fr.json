@@ -1,0 +1,199 @@
+{
+  "experiments": {
+    "arcs": {
+      "at": {
+        "nozzles": "Des buses sont alignées dans le sol, chacune visant en biais le bassin de la suivante. L’eau en sort si lisse que chaque jet saute par-dessus le chemin comme une baguette de verre courbée.",
+        "pieces": "Puis une vanne coupe le jet en courts morceaux. Chaque morceau vole seul dans l’air, et pourtant il trace le même arc que le jet entier un instant plus tôt.",
+        "question": "Un court morceau vole-t-il moins loin que le jet entier, plus loin ou exactement aussi loin ? Et pourquoi le jet reste-t-il si lisse ?"
+      },
+      "view_scene": "La buse et le bassin suivant vus de côté, avec le jet ou ses morceaux en vol",
+      "view_chart": "Combien de temps un jet reste entier selon le diamètre de la buse, et combien de temps vole ce jet",
+      "view_trick": "De l’eau sortie de la buse à intervalles égaux, sur son arc",
+      "play": {
+        "title": "Couper le jet",
+        "hint": "Choisissez si la vanne reste ouverte ou coupe le jet en morceaux, et réglez la hauteur de charge, l’angle et la buse. En tirets : l’arc du jet entier. L’anneau : le centre de masse du morceau le plus récent.",
+        "valve": "Vanne",
+        "valve_steady": "Ouverte",
+        "valve_pieces": "Morceaux",
+        "head": "Hauteur de charge",
+        "head_hint": "La pression à la buse, comme hauteur d’une colonne d’eau. L’eau sort aussi vite qu’elle tomberait librement de cette hauteur : de 1 m, à 4,43 m/s. Aucun arc ne monte au-dessus de cette hauteur.",
+        "angle": "Angle",
+        "angle_hint": "L’inclinaison de la buse. À 45°, l’eau va le plus loin, deux fois plus loin que la hauteur de charge ; à 30° et à 60°, elle retombe aussi loin.",
+        "nozzle": "Buse",
+        "nozzle_hint": "Le diamètre de la buse. Un jet mince se brise plus tôt en gouttes. Les repères : 8 mm comme sur cette page, et la buse la plus fine dont le jet arrive encore entier ici.",
+        "open": "Vanne ouverte",
+        "open_hint": "Combien de temps la vanne reste ouverte pour un morceau. Avec 0,1 s, un morceau mesure 44 cm à la buse.",
+        "caption": "En tirets, l’arc du jet entier, au-dessus la hauteur de charge. Le jet est dessiné plus épais qu’il n’est.",
+        "head_line": "Hauteur de charge",
+        "lands": "Portée",
+        "range": "Portée",
+        "apex": "Point le plus haut",
+        "flight": "Durée du vol",
+        "piece": "Morceau à la buse",
+        "piece_apex": "Morceau en haut",
+        "thicker": "Plus épais en haut",
+        "re": "Re à la buse",
+        "re_note": "turbulent dans un tuyau au-dessus de {{limit}}",
+        "re_straw": "Re dans une paille",
+        "re_straw_note": "laminaire en dessous de {{limit}}",
+        "breakup": "Entier pendant",
+        "drop": "Gouttes",
+        "whole_from": "Entier dès la buse de",
+        "status": {
+          "steady": "Le jet entier retombe à {{range}} m, après {{flight}} s. Il arrive entier : il ne se briserait en gouttes qu’après {{breakup}} s.",
+          "pieces": "Chaque morceau, long de {{piece}} cm à la buse, retombe à {{range}} m – exactement là où retombe le jet entier.",
+          "drops": "Après {{t}} s, {{share}} % de son vol, le jet se brise en gouttes de {{drop}} mm. Les gouttes, elles aussi, retombent à {{range}} m."
+        }
+      },
+      "chart": {
+        "caption": "Combien de temps un jet reste entier selon le diamètre de la buse ; la ligne est la durée du vol de ce jet. Là où la courbe est au-dessus, il arrive entier.",
+        "flight": "Durée du vol",
+        "whole_from": "entier dès",
+        "axis_nozzle": "Buse jusqu’à",
+        "axis_time": "entier pendant (s)"
+      },
+      "trick": {
+        "caption": "De l’eau sortie de la buse à intervalles égaux : chaque portion vole son propre jet, toutes sur le même arc. En haut, où elles sont lentes, elles se resserrent. En couleur : un morceau.",
+        "fast": "à la buse",
+        "slow": "en haut {{speed}}, {{times}} fois plus épais"
+      },
+      "model": {
+        "intro": "Dans un jet libre, l’eau est à la pression de l’air ; la tension superficielle ajoute partout aussi peu le long d’un jet lisse. Aucune portion d’eau ne pousse donc l’autre : chacune vole seule comme une pierre lancée, et un morceau n’est qu’un choix de portions.",
+        "torricelli": "Torricelli : l’eau sort de la buse aussi vite qu’elle tomberait librement de la hauteur de charge h.",
+        "path": "Chaque portion avance horizontalement à vitesse constante et tombe comme en chute libre : une parabole.",
+        "range": "Revenue à la hauteur de la buse, elle retombe après la durée du vol T à la portée R ; elle est au plus haut à mi-vol.",
+        "range_numbers": "Avec 1 m de hauteur de charge, l’eau sort de la buse de 8 mm à 4,43 m/s, 0,22 L/s. À 45°, elle retombe à 2,00 m après 0,64 s, deux fois plus loin que la hauteur de charge et plus loin qu’à tout autre angle ; l’arc fait 0,50 m de haut. À 30° et à 60°, elle retombe aussi loin, à 1,73 m.",
+        "thicker": "La même eau traverse chaque section du jet, et en haut elle est plus lente (Bernoulli) : le jet y est plus épais.",
+        "thicker_numbers": "En haut, l’eau ne vole plus qu’à 3,13 m/s, la part horizontale de sa vitesse ; le rayon du jet y est de 4,76 au lieu de 4 mm, 1,19 fois celui de la buse. Un morceau de 0,1 s mesure 44 cm à la buse et seulement 31 cm en haut.",
+        "centre": "Le centre de masse d’un morceau est la moyenne de ses portions. Le morceau est courbé le long de l’arc, le centre se trouve donc un peu en dessous, sur sa propre parabole.",
+        "centre_numbers": "La tension superficielle arrondit les bouts d’un morceau et peut le briser en gouttes, mais elle agit à l’intérieur : seule la pesanteur déplace le centre de masse, comme celui d’une pierre. Pour un morceau de 0,1 s, le centre vole 4,1 mm sous l’arc du jet.",
+        "reynolds": "Le nombre de Reynolds compare l’inertie et la viscosité : à la buse, et dans les pailles d’un réservoir de tranquillisation en amont.",
+        "reynolds_numbers": "À la buse, Re vaut environ 35 300 ; dans un long tuyau, l’eau serait déjà turbulente au-delà d’environ 2000. Le jet reste lisse parce que l’eau est d’abord tranquillisée : dans des pailles étroites, où Re reste sous environ 500, comme le décrit le brevet de Fuller d’une buse laminaire. Elle sort ensuite par une ouverture mince, sans long tuyau où elle pourrait à nouveau tourbillonner. Hypothèse : un réservoir de 15 cm de diamètre rempli de pailles de 5 mm, où Re = 63.",
+        "rayleigh": "Rayleigh : un jet est instable. Une ondulation y croît, le plus vite pour la longueur d’onde λ ≈ 9,02·a, jusqu’à étrangler le jet en gouttes ; chaque goutte contient l’eau d’une longueur d’onde.",
+        "breakup": "L’ondulation croît du facteur e à chaque intervalle √(ρD³/σ)·(1 + 3Z). Elle part de la plus petite ondulation qu’une surface d’eau a d’elle-même, l’ondulation thermique δ₀, et le jet se brise quand elle atteint son rayon.",
+        "breakup_numbers": "En 2025, Kooij et ses collègues ont constaté sur des jets lisses jusqu’à 4 mm qu’une buse rugueuse ou polie ne changeait rien : le départ est l’ondulation thermique de la surface, 0,45 Å pour l’eau. Pour la buse de 8 mm, ln(a₀/δ₀) = 18,3, et l’ondulation croît du facteur e toutes les 0,084 s : le jet reste entier 1,54 s, 2,4 fois la durée de son vol, 6,82 m en ligne droite. Cela ne dépend que de la buse, pas de la vitesse. Ici, il arrive entier dès 4,5 mm ; un jet de 2 mm se brise après 0,18 s, 28 % de son vol, en gouttes de 3,8 mm. Les ondulations de la buse de 8 mm mesurent 36 mm, ses gouttes 15 mm."
+      },
+      "computed": {
+        "system": "Tout le modèle tient en deux équations : chaque portion d’eau est un lancer, intégré deux fois, et l’ondulation sur le jet croît selon une équation linéaire du premier ordre, exponentiellement, comme une population à taux de croissance fixe.",
+        "equations": "Seule la pesanteur accélère une portion. L’ondulation croît au taux Ω, le jet se brise donc après ln(a₀/δ₀) intervalles 1/Ω.",
+        "solved": "Les deux sont résolues sous forme fermée. Image après image, la page place chaque portion là où son âge la met ; les gouttes sont des portions espacées d’une longueur d’onde. La buse la plus fine dont le jet arrive encore entier, elle la cherche par dichotomie entre 1 et 20 mm.",
+        "left_out": "Omis : l’air, qui freine un court morceau un peu plus que le jet, dont le corps derrière la pointe est à peine touché ; l’ouverture et la fermeture de la vanne, qui dans une vraie laisse une queue plus lente qui pulvérise ; comment les bouts d’un morceau s’arrondissent et se rétractent, ce qui déplace ses portions mais pas son centre de masse ; le jet qui se comprime et s’étire en chemin, ce qui change la croissance de l’ondulation (la durée avant rupture est celle d’un jet droit de la même buse) ; les ondulations de la pompe et des conduites, qui ne font que raccourcir le jet ; les tourbillons d’une buse sans tranquillisation, qui le déchirent bien plus tôt."
+      },
+      "sweet": {
+        "trick": "Dans un jet libre, l’eau est à la pression de l’air : aucune portion ne pousse la suivante, chacune vole seule comme une pierre lancée, et sa destination est fixée dès qu’elle quitte la buse. La vanne choisit seulement quelles portions volent, pas comment. C’est pourquoi un morceau trace exactement l’arc du jet entier.",
+        "numbers": "Les portions quittent la buse à intervalles égaux, mais en haut, où elles ne vont plus qu’à 3,13 au lieu de 4,43 m/s, elles se resserrent : le jet y devient 1,19 fois plus épais, et un morceau de 44 cm se raccourcit à 31 cm. Et comme la tension superficielle n’agit elle aussi qu’à l’intérieur, le centre de masse d’un morceau suit sa parabole même quand le morceau se brise en gouttes."
+      },
+      "symbols": {
+        "v0": "vitesse à la buse",
+        "g": "accélération de la pesanteur",
+        "h": "hauteur de charge : la pression à la buse comme hauteur d’une colonne d’eau",
+        "xy": "position de la portion, horizontale et verticale depuis la buse",
+        "t": "temps depuis que la portion a quitté la buse",
+        "theta": "angle de la buse au-dessus de l’horizontale",
+        "R": "portée à la hauteur de la buse",
+        "H": "hauteur de l’arc au-dessus de la buse",
+        "T": "durée du vol jusqu’à la hauteur de la buse",
+        "Q": "eau par seconde à travers la buse",
+        "a": "rayon du jet, a₀ à la buse",
+        "v": "vitesse de l’eau à cet endroit",
+        "centre": "centre de masse du morceau",
+        "dt": "temps d’ouverture de la vanne pour un morceau",
+        "tau": "âge du milieu du morceau",
+        "Re": "nombre de Reynolds",
+        "D": "diamètre de la buse",
+        "nu": "viscosité cinématique de l’eau",
+        "DT": "diamètre du réservoir de tranquillisation",
+        "d": "diamètre d’une paille",
+        "omega": "taux de croissance d’une ondulation",
+        "k": "nombre d’onde : 2π divisé par la longueur d’onde",
+        "sigma": "tension superficielle de l’eau",
+        "rho": "masse volumique de l’eau",
+        "bessel": "fonctions de Bessel modifiées",
+        "lambda": "longueur d’onde de l’ondulation qui croît le plus vite",
+        "drop": "diamètre d’une goutte",
+        "tb": "temps jusqu’à la rupture du jet",
+        "delta0": "ondulation thermique de la surface, le départ",
+        "Z": "nombre d’Ohnesorge : viscosité face à l’inertie et à la tension superficielle",
+        "kB": "constante de Boltzmann",
+        "Troom": "température de l’eau",
+        "mu": "viscosité de l’eau",
+        "delta": "hauteur de l’ondulation",
+        "Omega": "taux de croissance de l’ondulation la plus rapide"
+      }
+    },
+    "checks": {
+      "cases": {
+        "arcs": {
+          "range": {
+            "title": "La portée : 2,00 m, deux fois la hauteur de charge",
+            "setting": "Le jet de cette page : 1 m de hauteur de charge, 45°, buse de 8 mm.",
+            "reads": "Wikipédia : sur un sol plat, un lancer porte à d = v²·sin(2θ)/g, au plus loin à 45°. Torricelli : par une ouverture à une profondeur h, l’eau sort à v = √(2gh), aussi vite qu’un corps tombant librement de cette hauteur.",
+            "why": "Vérifie la portée à laquelle la page dessine le bassin suivant : v = 4,4287 m/s, d = v²/g = 2h = 2,000 m."
+          },
+          "thicker": {
+            "title": "En haut 1,19 fois plus épais",
+            "setting": "Le jet de cette page, au point le plus haut de son arc.",
+            "reads": "Bush : le même débit traverse chaque section, Q = πa²U₀ = πr²U(z), et selon Bernoulli la vitesse croît avec la chute z ; sans tension superficielle (We → ∞), r/a = (1 + 2gz/U₀²)^(−1/4). Il l’écrit pour un jet qui tombe à la verticale.",
+            "why": "Vérifie l’épaisseur que la page donne au jet en haut : à 45°, r/a = (1 − sin²45°)^(−1/4) = 2^(1/4) = 1,1892.",
+            "step": "Bush l’écrit pour un jet qui tombe à la verticale. Le long de l’arc valent les deux mêmes bilans, la même eau à travers chaque section et Bernoulli ; en haut, la chute est z = −H = −v²·sin²θ/(2g), donc r/a = (1 − sin²θ)^(−1/4) = 1/√cos θ."
+          },
+          "sag": {
+            "title": "Le centre de masse d’un morceau : 4,086 mm sous l’arc",
+            "setting": "Un morceau de 0,1 s du jet de cette page, centré au-dessus du point le plus haut.",
+            "reads": "Wikipédia : chaque portion est en x(t) = v₀t·cos θ, y(t) = v₀t·sin θ − ½gt², sur l’arc y = tan θ·x − g/(2v₀²cos²θ)·x². Un corps se déplace comme si toute sa masse était concentrée en son centre de masse.",
+            "why": "Vérifie à quelle distance sous l’arc se trouve le centre de masse, g·Δt²/24 sur la page, par rapport à 10 000 portions égales sorties régulièrement de la buse pendant les 0,1 s, moyennées à la main : 4,086 mm.",
+            "step": "Aucune source ne donne le centre de masse d’un morceau. C’est la moyenne de ses portions, sorties régulièrement de la buse pendant le temps Δt ; on moyenne donc la trajectoire sur leurs âges : la moyenne de t² vaut τ² + Δt²/12, et le centre se trouve g·Δt²/24 sous l’arc."
+          },
+          "wavelength": {
+            "title": "L’ondulation la plus rapide de Rayleigh : 36,06 mm",
+            "setting": "La buse de cette page, 8 mm, soit 4 mm de rayon.",
+            "reads": "Wikipédia : une ondulation de nombre d’onde k croît selon ω² = σk/(ρa²)·I₁(ka)/I₀(ka)·(1 − k²a²) ; le plus vite pour λmax ≈ 9,02·a. Bush : kR₀ = 0,697.",
+            "why": "Vérifie la longueur d’onde des gouttes sur la page par rapport au maximum du taux de croissance, cherché à la main : ka = 0,69702, λ = 2π · 4 mm / 0,69702 = 36,057 mm. La page utilise le 9,02 des sources, 36,08 mm : 0,06 % d’écart, 0,1 % admis, car 9,02 et 0,697 ont trois chiffres."
+          },
+          "breakup": {
+            "title": "Entier sur 6,82 m",
+            "setting": "Le jet de cette page : buse de 8 mm, 4,43 m/s.",
+            "reads": "Kooij et ses collègues : un jet non perturbé se brise après L/D = ln(D/(2δ₀))·We^(1/2)·(1 + 3Z), avec We = ρDV²/γ et le nombre d’Ohnesorge Z = μ/√(2ρRγ) ; le départ est l’ondulation thermique δ₀ = √(k_B·T/(√8·π²·γ)), 0,5 Å pour l’eau. Eau à 20 °C : 72,8 mN/m, 1,0016 mPa·s, 0,9982071 g/cm³.",
+            "why": "Vérifie combien de temps la page garde le jet entier : δ₀ = 0,446 Å à 20 °C, We = 2151, Z = 0,0013, donc L = 8 mm · 18,31 · 46,38 · 1,0039 = 6,82 m en ligne droite ; à 4,43 m/s, cela fait 1,54 s."
+          },
+          "growth": {
+            "title": "Un jet de 1 cm : 0,12 s pour le facteur e",
+            "setting": "Une buse de 1 cm.",
+            "reads": "Bush : du plus grand taux de croissance découle le temps caractéristique de rupture 2,91·√(ρR₀³/σ) ; un jet d’eau de 1 cm de diamètre a environ 1/8 s.",
+            "why": "Vérifie l’intervalle de la page, √(ρD³/σ)·(1 + 3Z) = 0,1175 s, par rapport aux 0,1205 s de Bush : 2,5 % d’écart, 3 % admis, car la loi d’échelle de Kooij prend √8 = 2,83 au lieu du maximum 2,91 (2,8 % de moins), et la viscosité ajoute 0,4 %."
+          }
+        }
+      },
+      "symbols": {
+        "arcs_d": "portée du lancer",
+        "arcs_v": "vitesse à la buse",
+        "arcs_h": "hauteur de charge",
+        "arcs_r": "rayon du jet en z",
+        "arcs_a": "rayon du jet à la buse",
+        "arcs_z": "chute sous la buse, négative en haut",
+        "arcs_U0": "vitesse à la buse",
+        "arcs_mean": "centre de masse du morceau",
+        "arcs_N": "nombre de portions",
+        "arcs_tk": "âge de la k-ième portion",
+        "arcs_sag": "distance du centre de masse sous l’arc",
+        "arcs_dt": "temps d’ouverture de la vanne",
+        "arcs_omega": "taux de croissance de l’ondulation",
+        "arcs_sigma": "tension superficielle",
+        "arcs_k": "nombre d’onde",
+        "arcs_rho": "masse volumique de l’eau",
+        "arcs_bessel": "fonctions de Bessel modifiées",
+        "arcs_lambda": "longueur d’onde de l’ondulation la plus rapide",
+        "arcs_L": "longueur après laquelle le jet se brise",
+        "arcs_D": "diamètre de la buse, R son rayon",
+        "arcs_delta0": "ondulation thermique au départ",
+        "arcs_We": "nombre de Weber",
+        "arcs_Z": "nombre d’Ohnesorge",
+        "arcs_kT": "constante de Boltzmann fois la température",
+        "arcs_mu": "viscosité de l’eau",
+        "arcs_tB": "temps de rupture de Bush",
+        "arcs_te": "temps en lequel l’ondulation de la page croît du facteur e",
+        "arcs_R0": "rayon du jet"
+      }
+    }
+  }
+}

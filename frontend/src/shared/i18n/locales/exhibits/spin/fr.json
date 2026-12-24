@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "spin": {
+      "at": {
+        "beam": "Un four laisse sortir des atomes d’argent dans le vide. Une fente fine en fait un faisceau mince, qui longe de près l’arête d’un aimant jusqu’à une plaque. Chaque atome d’argent est lui-même un petit aimant. Entre les pôles, le champ n’est pas partout aussi fort ; il tire donc l’atome de côté.",
+        "lines": "Si les atomes pouvaient pointer dans n’importe quelle direction, il y aurait une large tache, plus dense au milieu. À Francfort, en 1922, Walther Gerlach et Otto Stern ont trouvé deux lignes séparées, à 0,2 mm seulement l’une de l’autre. La propriété qui se cache derrière s’appelle aujourd’hui le spin.",
+        "you": "Ici, vous envoyez les atomes vous-même. Tournez l’aimant, comparez avec de petites flèches qui peuvent pointer n’importe où, et placez jusqu’à trois aimants à la suite."
+      },
+      "view_scene": "Le faisceau vu de côté : four, fente, {{n}} × aimant et la plaque",
+      "view_plate": "La plaque, avec un point pour chaque atome arrivé",
+      "view_density": "Densité sur la plaque : deux bosses pour les atomes d’argent, une pour les petites flèches",
+      "view_angle": "La part dans le sens de la flèche selon l’angle entre deux aimants, de 100 % à 0° jusqu’à 0 % à 180°",
+      "scene": {
+        "atoms": "Atomes d’argent",
+        "oven": "Four",
+        "plate": "Plaque"
+      },
+      "plate": {
+        "up": "dans le sens",
+        "down": "en sens contraire",
+        "middle": "au milieu",
+        "caption": "La plaque à l’échelle, vue dans l’axe du faisceau : un point par atome. La flèche montre l’orientation du dernier aimant, et les couleurs disent si l’atome est allé dans son sens ou en sens contraire. En tirets, la bande où tous arriveraient sans gradient. On voit le milieu de la fente ; ce qui est dévié de plus d’un demi-millimètre sort de l’image."
+      },
+      "density": {
+        "atoms": "Atomes d’argent",
+        "arrows": "Petites flèches",
+        "axis": "Position sur la plaque en mm",
+        "caption": "Densité sur la plaque dans le modèle, avec les données de 1922 : deux bosses pour les atomes d’argent, une seule au milieu pour de petites flèches qui peuvent pointer n’importe où."
+      },
+      "angle": {
+        "axis": "Angle entre les deux aimants",
+        "caption": "Combien des atomes sortis d’un aimant dans le sens de sa flèche sortent aussi du suivant dans le sens de la sienne."
+      },
+      "play": {
+        "title": "Envoyer les atomes",
+        "hint": "Laissez voler les atomes et tournez l’aimant. Prenez ensuite trois aimants, le premier et le troisième orientés de la même façon, et ne tournez que celui du milieu.",
+        "burst": "{{atoms}} d’un coup",
+        "caption_one": "Vue de côté, la déviation très agrandie. Le cercle au-dessus de l’aimant montre où pointe sa flèche quand on regarde le long du faisceau ; dans l’image, « dans le sens de la flèche » est toujours en haut. Les pourcentages portent sur tous les atomes, d’après la théorie. Les barres montrent combien sont arrivés à chaque endroit ; les plus déviés tombent en dehors.",
+        "caption_chain": "Derrière chaque aimant sauf le dernier, le faisceau de sens contraire est arrêté. Les cercles montrent où pointent les flèches quand on regarde le long du faisceau ; dans l’image, « dans le sens de la flèche » est toujours en haut. Les pourcentages portent sur tous les atomes, d’après la théorie. Les barres montrent combien sont arrivés à chaque endroit ; les plus déviés tombent en dehors.",
+        "magnets": "Aimants à la suite",
+        "kind": "Dans le faisceau",
+        "kinds": {
+          "atoms": "Atomes d’argent",
+          "arrows": "Petites flèches"
+        },
+        "turn": "Tourner l’aimant",
+        "first_deg": "Premier aimant",
+        "second_deg": "Deuxième aimant",
+        "third_deg": "Troisième aimant",
+        "first_deg_hint": "À 0° sa flèche pointe vers le haut, à 90° sur le côté.",
+        "second_deg_hint": "Pour les atomes, seul compte de combien il est tourné par rapport au premier.",
+        "third_deg_hint": "Orienté comme le premier, il repose aux atomes la même question.",
+        "gradient": "Gradient du champ",
+        "gradient_hint": "De combien de teslas le champ augmente sur un centimètre en travers du faisceau. Le repère, 10 T/cm, est celui de 1922. Sans gradient, rien n’est dévié.",
+        "oven": "Four",
+        "oven_hint": "D’un four plus chaud, les atomes sortent plus vite et sont moins déviés. Le repère, 1000 °C, est celui de 1922.",
+        "split": "Écart des lignes, argent",
+        "atoms_middle": "Atomes d’argent au milieu",
+        "arrows_middle": "Petites flèches au milieu",
+        "speed": "Vitesse de l’atome médian",
+        "time": "Durée du passage à l’aimant",
+        "weights": "Force par rapport au poids",
+        "arrive": "Atteignent la plaque",
+        "plate_up": "Là, dans le sens de la flèche, sur tous",
+        "plate_down": "Là, en sens contraire, sur tous",
+        "status": {
+          "none": "Il n’y a encore rien sur la plaque.",
+          "flat": "Sur la plaque : {{landed}}, tous au milieu. Sans gradient, rien n’est dévié.",
+          "atoms": "Atomes d’argent sur la plaque : {{landed}}, dont {{up}} dans le sens de la flèche et {{down}} en sens contraire. Au milieu : {{middle}}.",
+          "arrows": "Petites flèches sur la plaque : {{landed}}, dont {{up}} dans le sens de la flèche de l’aimant et {{down}} en sens contraire. Au milieu : {{middle}}.",
+          "chain": "Partis : {{landed}}, arrivés à la plaque : {{hits}}. De ceux-ci, {{up}} sont sortis du dernier aimant dans le sens de la flèche et {{down}} en sens contraire."
+        }
+      },
+      "model": {
+        "intro": "Dans un champ uniforme, un aimant tourne mais ne se déplace pas : les forces sur ses deux extrémités se compensent. Si le champ est plus fort à une extrémité, il reste une force. Dans l’atome d’argent, un seul électron compte pour cela, le plus extérieur ; les contributions des autres s’annulent.",
+        "push": "La force sur un atome est sa force d’aimant multipliée par le gradient du champ, dans un sens ou dans l’autre. Mesurée le long du champ, cette force d’aimant est toujours la même, le magnéton de Bohr ; il n’y a pas de valeur intermédiaire.",
+        "push_numbers": "En 1922, le champ augmentait d’environ 10 teslas sur un centimètre. Cela donne 9,3·10⁻²¹ N, environ 5300 fois le poids de l’atome.",
+        "aside": "Voilà de combien l’atome s’est écarté au bout de l’aimant : la moitié de l’accélération multipliée par le carré de la durée du vol. C’est là aussi que se trouvait la plaque en 1922.",
+        "aside_numbers": "À 1000 °C, la moitié des atomes du faisceau vont plus vite que 574 m/s. Un atome de cette vitesse longe 3,5 cm d’aimant en 61 µs et s’écarte de 0,10 mm ; du haut au bas, cela fait 0,19 mm. Gerlach et Stern ont mesuré 0,20 mm. Le modèle n’est pourtant pas si précis : avec la vitesse qui correspond à l’énergie moyenne du faisceau, 627 m/s, on trouverait 0,16 mm, et le gradient était plus grand près de l’arête que plus loin.",
+        "chain": "Derrière un aimant, les atomes sont triés. Si l’on arrête l’un des deux faisceaux, tous les autres atomes redonnent la même réponse à un deuxième aimant orienté de la même façon. Si le deuxième est tourné, il y a de nouveau exactement deux réponses. On ne peut pas prédire laquelle un atome donnera, seulement combien de fois chacune viendra.",
+        "angle": "La part des atomes qui sortent aussi de l’aimant suivant dans le sens de sa flèche. Seul compte l’angle entre les deux aimants, pas ce qui s’est passé avant.",
+        "angle_numbers": "À 60°, ce sont les trois quarts, à 90° la moitié, à 180° aucun, car la flèche est alors à l’envers. En haut, de côté, de nouveau en haut : des atomes qui atteignent le troisième aimant, la moitié en sortent vers le bas, alors que tous avaient déjà répondu « en haut ». Si l’aimant du milieu est orienté comme les deux autres, il n’y en a aucun.",
+        "real_chain": "La chaîne est une expérience de manuel, avec des aimants parfaits. De vrais atomes tournent simplement avec le champ si celui-ci ne bascule pas assez brusquement entre les aimants. À l’institut de Stern, on a placé des aimants à la suite au début des années 1930. En 1933, Frisch et Segrè ont vu basculer un quart des atomes au plus ; le calcul d’Ettore Majorana en laissait attendre davantage.",
+        "history": "Gerlach et Stern vérifiaient une prédiction du modèle atomique de Bohr et l’ont vue confirmée. Personne ne connaissait encore le spin ; George Uhlenbeck et Samuel Goudsmit l’ont proposé en 1925. Aujourd’hui, on attribue les deux lignes au spin de l’électron le plus extérieur. Que le modèle de Bohr ait donné la même image était une heureuse coïncidence."
+      },
+      "computed": {
+        "closed": "Le calcul se fait sans pas de temps. Dans le modèle, la force est la même tout le long de l’aimant ; la trajectoire y est donc une parabole. Pour chaque atome, on tire au sort la vitesse, la hauteur dans la fente et la réponse à chaque aimant, avec un générateur de nombres aléatoires à graine (Mulberry32).",
+        "speed": "La vitesse d’un atome à partir de deux nombres aléatoires. Les atomes rapides passent plus souvent par le trou du four que les lents ; ils sont donc plus fréquents dans le faisceau que dans la vapeur.",
+        "speed_numbers": "Pour la moitié des atomes, x est supérieur à 1,678. La masse n’intervient pas dans la déviation : à température égale, les atomes lourds sont plus lents, et cela compense exactement.",
+        "middle": "La part qui arrive dans la bande où tous arrivent sans gradient : P₂ pour les atomes d’argent avec leurs deux réponses, P∞ pour de petites flèches de toutes directions (formule dérivée ici).",
+        "middle_numbers": "Aussi large que le trait de 1922 sans champ à son point le plus étroit, w = 0,06 mm, la bande reçoit dans le modèle 6,8 % des atomes d’argent et 34,6 % des petites flèches. Ces atomes d’argent sont les plus rapides : ils ont à peine eu le temps. Gerlach et Stern eux-mêmes n’ont trouvé sur leur plaque aucun indice d’atomes non déviés.",
+        "random": "Une petite flèche tire au sort sa direction au lieu d’une réponse, toutes également probables. Elle tourne autour du champ en gardant son angle, comme le veut la mécanique classique.",
+        "left_out": "Laissés de côté : le gradient plus grand près de l’arête, qui bombait davantage l’une des lignes ; les bouts de la fente, où les deux lignes se rejoignaient ; les atomes les plus lents, qui toucheraient un pôle. Le modèle ne dit pas non plus comment la mesure mène à une seule réponse. Là-dessus, les interprétations de la théorie quantique divergent ; les parts données ici sont les mêmes dans les plus courantes."
+      },
+      "sweet": {
+        "trick": "Une petite flèche peut se tenir de biais et n’est alors que peu déviée. Un atome d’argent ne le peut pas. L’aimant demande : dans le sens de ma flèche ou en sens contraire ? Il y a exactement deux réponses, aussi fortes l’une que l’autre, et « pas du tout » n’en est pas une. Voilà pourquoi le milieu reste presque vide.",
+        "numbers": "Dans le modèle, il n’est pas tout à fait vide : dans la bande où tous arriveraient sans gradient tombent 7 atomes d’argent sur 100, les plus rapides, à peine déviés. Pour les petites flèches, ce serait 35 sur 100, et elles ne seraient nulle part plus serrées.",
+        "asked": "Tourner n’y change rien : même incliné, l’aimant n’obtient que deux réponses, moitié-moitié. Et une nouvelle question efface l’ancienne réponse. Demandez à des atomes qui ont tous répondu « en haut » d’abord de côté, puis de nouveau vers le haut : la moitié disent « en bas ». Les noyaux d’hydrogène ont aussi un spin ; l’imagerie par résonance magnétique (IRM) des hôpitaux repose sur lui."
+      },
+      "symbols": {
+        "F": "force sur l’atome",
+        "mu": "magnéton de Bohr, 9,274·10⁻²⁴ J/T",
+        "G": "gradient : augmentation du champ en travers du faisceau",
+        "z": "déviation au bout de l’aimant",
+        "m": "masse d’un atome d’argent",
+        "L": "longueur de l’aimant",
+        "v": "vitesse de l’atome",
+        "P": "part qui sort aussi de l’aimant suivant dans le sens de sa flèche",
+        "theta": "angle entre les deux aimants",
+        "k": "constante de Boltzmann",
+        "T": "température du four, comptée depuis le zéro absolu",
+        "x": "énergie de mouvement de l’atome divisée par kT",
+        "u": "deux nombres aléatoires entre 0 et 1",
+        "P2": "part des atomes d’argent au milieu",
+        "Pinf": "part des petites flèches au milieu",
+        "a": "déviation d’un atome d’énergie kT, divisée par w",
+        "w": "largeur du trait sur la plaque sans gradient"
+      }
+    },
+    "checks": {
+      "cases": {
+        "spin": {
+          "split": {
+            "title": "Les deux lignes de 1922 : 0,20 mm",
+            "setting": "Un aimant, atomes d’argent, 10 T/cm, 1000 °C.",
+            "reads": "Sur la plaque, les lignes étaient à 0,20 mm l’une de l’autre. L’aimant avait 3,5 cm de long, le champ augmentait de 10 teslas par centimètre, le four était à 1000 °C.",
+            "why": "Vérifie la déviation contre la mesure. À la main, avec 574 m/s : 9,274·10⁻²¹ N / 1,7912·10⁻²⁵ kg · (0,035 m / 574 m/s)² = 0,193 mm. 25 % sont admis : avec la vitesse de l’énergie moyenne du faisceau, ce serait 0,16 mm."
+          },
+          "speed": {
+            "title": "Vitesse dans le faisceau à 1323 K : 639 m/s",
+            "setting": "Un aimant, atomes d’argent, 10 T/cm, le four à 1049,85 °C, soit 1323 K.",
+            "reads": "Dans un faisceau sorti d’un four, les atomes rapides sont plus fréquents que dans la vapeur. La moyenne quadratique de leur vitesse est √(4kT/m).",
+            "why": "Vérifie comment la page tire les vitesses. À la main : √(4 · 1,380649·10⁻²³ · 1323 / 1,7912·10⁻²⁵) = 638,7 m/s ; 20 000 atomes tirés donnent 638,4 m/s."
+          },
+          "again": {
+            "title": "Trois fois la même question : tous « en haut »",
+            "setting": "Trois aimants, tous à 0°.",
+            "reads": "Derrière un deuxième aimant identique ne sort plus que « en haut », si le premier ne laisse passer que « en haut ».",
+            "why": "Vérifie qu’une réponse tient tant que personne ne demande autre chose. Des atomes tirés qui atteignent le troisième aimant, tous en sortent dans le sens de la flèche."
+          },
+          "sideways": {
+            "title": "En haut, de côté, en haut : la moitié « en bas »",
+            "setting": "Trois aimants à 0°, 90° et 0°.",
+            "reads": "L’aimant de côté efface la première réponse : le troisième retrouve les deux. Si deux champs sont à angle droit, une moitié des atomes s’aligne avec le second champ, l’autre en sens contraire.",
+            "why": "Vérifie la chaîne, au tirage. Sur 20 000 atomes, environ 5000 atteignent le troisième aimant ; 49,1 % d’entre eux en sortent en sens contraire, la moitié au hasard près."
+          },
+          "angle": {
+            "title": "Tourné de 60° : trois quarts",
+            "setting": "Deux aimants à 0° et 60°.",
+            "reads": "Si le spin fait l’angle θ avec l’axe, la probabilité de le trouver le long de l’axe est cos²(θ/2) = (1 + cos θ)/2.",
+            "why": "Vérifie le demi-angle : avec cos² de l’angle entier, on aurait un quart. À la main : (1 + 0,5)/2 = 0,75."
+          },
+          "arrows": {
+            "title": "Petites flèches au milieu : 34,6 %",
+            "setting": "Un aimant, petites flèches, 10 T/cm, 1000 °C.",
+            "reads": "Selon la mécanique classique, les aimants des atomes tournent autour du champ et restent orientés au hasard ; le faisceau ne ferait que s’élargir, sans se diviser.",
+            "why": "Vérifie la comparaison avec l’ancienne idée. À la main : a = 0,1616 mm / 0,06 mm = 2,693, donc (1 − e^(−2,693))/2,693 = 0,346.",
+            "step": "Une flèche dont l’angle avec le champ a le cosinus c subit c fois la force, et sa part au milieu est e^(−a·c). Une direction quelconque veut dire que chaque c entre −1 et 1 est aussi fréquent. La moyenne donne la part de toutes."
+          }
+        }
+      },
+      "symbols": {
+        "gerlach_dz": "écart entre les deux lignes",
+        "gerlach_mu": "magnéton de Bohr, 9,274·10⁻²⁴ J/T",
+        "gerlach_G": "augmentation du champ en travers du faisceau",
+        "gerlach_m": "masse d’un atome d’argent",
+        "gerlach_L": "longueur de l’aimant",
+        "gerlach_v": "vitesse que la moitié des atomes dépassent",
+        "gerlach_vrms": "moyenne quadratique de la vitesse dans le faisceau",
+        "gerlach_k": "constante de Boltzmann",
+        "gerlach_T": "température du four, comptée depuis le zéro absolu",
+        "gerlach_P": "part qui sort aussi de l’aimant suivant dans le sens de sa flèche",
+        "gerlach_theta": "angle entre les deux aimants",
+        "gerlach_Pinf": "part des petites flèches au milieu",
+        "gerlach_c": "cosinus de l’angle entre la flèche et le champ",
+        "gerlach_a": "déviation d’un atome d’énergie kT, divisée par w",
+        "gerlach_w": "largeur du trait sur la plaque sans gradient"
+      }
+    }
+  }
+}

@@ -20,7 +20,7 @@ fetching and not read. No source measured a grease spot's reflectance, so the
 grease's share of the scattering is the page's assumption.
 
 There is no time loop: the page draws the browser port
-(``simulate/photometer.ts``), held to this engine by ``engine-cases.json``;
+(``simulate/photometer.ts``), held to this engine by ``simulate/cases``;
 what is measured here is the engine's :func:`figures`, the numbers the page
 shows. The expected values are the sources' formulas worked by hand, never the
 engine's closed forms.

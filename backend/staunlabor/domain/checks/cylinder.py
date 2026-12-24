@@ -16,7 +16,7 @@ Meiji University, which reviews it. There is no Wikipedia article on the
 ambiguous cylinder illusion; "3D projection" stands for the perspective.
 
 There is no time loop: the page draws the browser port
-(``simulate/cylinder.ts``), held to this engine by ``engine-cases.json``; what
+(``simulate/cylinder.ts``), held to this engine by ``simulate/cases``; what
 is measured here is the engine's wire and picture, the points the page draws.
 The expected values are the sources' constructions worked by hand: lines
 crossed by their closest points, never the engine's closed forms.

@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "hall": {
+      "at": {
+        "strip": "Un courant traverse une bande mince, de gauche à droite. Un fil est posé sur son bord supérieur, un autre sur son bord inférieur, et les deux mènent à un appareil de mesure. Il indique zéro. Approchez un aimant de la face de la bande et l’aiguille dévie : une tension est apparue en travers du courant, l’effet Hall.",
+        "play": "Quatre bandes sont prêtes, deux en métal et deux en germanium, un semi-conducteur. Le courant et l’aimant sont orientés de même pour toutes, et pourtant, avec deux d’entre elles, l’aiguille dévie de l’autre côté. Lesquelles, et qu’est-ce qui y circule ?"
+      },
+      "view_scene": "La bande vue de dessus : les charges qui y circulent, les bords chargés, le champ magnétique et l’appareil de mesure d’un bord à l’autre",
+      "view_chart": "La tension de Hall en fonction du champ magnétique pour cette bande et, en tirets, pour celle de l’autre signe",
+      "view_kinds": "Deux bandes parcourues par le même courant : les charges positives vont à droite, les négatives à gauche, et toutes sont poussées vers le bord supérieur",
+      "scene": {
+        "away": "Le champ magnétique s’éloigne de vous, vers le fond (croix)",
+        "towards": "Le champ magnétique vient vers vous (points)",
+        "none": "Pas de champ magnétique",
+        "electrons": "Les électrons vont à gauche, contre le courant",
+        "holes": "Les trous vont à droite, avec le courant",
+        "current": "Courant",
+        "push_field": "poussée du champ magnétique",
+        "push_edge": "poussée des bords chargés"
+      },
+      "chart": {
+        "up": "bord supérieur par rapport à l’inférieur, en {{unit}}",
+        "along": "champ magnétique en mT",
+        "copper": "cuivre",
+        "zinc": "zinc",
+        "n_germanium": "germanium n",
+        "p_germanium": "germanium p",
+        "caption": "En gras : la bande en place. En tirets : celle de l’autre signe, avec le même courant et la même épaisseur. L’anneau se trouve au champ magnétique réglé."
+      },
+      "kinds": {
+        "positive": "Charges positives",
+        "negative": "Charges négatives",
+        "current": "Courant",
+        "caption": "Même courant, même champ magnétique, vers le fond. La flèche en couleur est la poussée du champ : vers le haut les deux fois. Seul le signe des bords diffère."
+      },
+      "play": {
+        "title": "Approcher l’aimant",
+        "hint": "Changez de bande et regardez l’aiguille. Retournez ensuite l’aimant, puis amincissez la bande.",
+        "caption": "L’appareil indique le bord supérieur par rapport à l’inférieur ; son échelle est réglée pour chaque bande et chaque épaisseur. Les deux poussées sont dessinées sur une charge, elles s’annulent. Le nombre et l’allure des charges ne sont pas réels.",
+        "turn": "Retourner l’aimant",
+        "strip": "Bande",
+        "strips": {
+          "copper": "Cuivre",
+          "zinc": "Zinc",
+          "n_germanium": "Germanium n",
+          "p_germanium": "Germanium p"
+        },
+        "field": "Champ magnétique",
+        "field_hint": "Au-dessus de zéro, le champ s’éloigne de vous ; au-dessous, il vient vers vous. À zéro, il n’y a plus d’aimant.",
+        "current": "Courant",
+        "current_hint": "Ici, les métaux supportent jusqu’à 20 A, le germanium jusqu’à 30 mA.",
+        "thickness": "Épaisseur de la bande",
+        "thickness_hint": "Le repère indique l’épaisseur vendue. Plus mince, cela veut dire que les mêmes ampères passent par moins de charges, qui vont donc plus vite.",
+        "drift_tile": "Vitesse des charges",
+        "along_tile": "Une fois le long de la bande",
+        "carriers_tile": "Charges mobiles",
+        "status": {
+          "none": "Sans champ magnétique, les charges vont tout droit. Les deux bords sont pareils : {{u}}.",
+          "electrons_up": "Le champ pousse vers le haut et le bord supérieur devient négatif : {{u}}. Ce sont donc des charges négatives qui circulent ici, contre le courant.",
+          "electrons_down": "Le champ pousse vers le bas et le bord supérieur devient positif : {{u}}. Ce sont donc des charges négatives qui s’amassent en bas ; elles vont contre le courant.",
+          "holes_up": "Le champ pousse vers le haut et le bord supérieur devient positif : {{u}}. Le courant se comporte donc comme si des charges positives allaient avec lui.",
+          "holes_down": "Le champ pousse vers le bas et le bord supérieur devient négatif : {{u}}. Du positif s’amasse donc en bas, comme si des charges positives allaient avec le courant."
+        }
+      },
+      "model": {
+        "intro": "Un champ magnétique pousse de côté toute charge en mouvement, en travers de son chemin et en travers du champ. Dans la bande, les charges s’amassent donc à un bord et manquent à l’autre. Les bords chargés repoussent.",
+        "balance": "Elles s’amassent jusqu’à ce que les deux poussées soient aussi fortes l’une que l’autre : à gauche celle des bords, à droite celle du champ magnétique. Ensuite, les charges vont de nouveau tout droit.",
+        "beam": "Sans bords, libres dans une ampoule de verre, les électrons voient leur chemin courbé en cercle par la même poussée :",
+        "current": "Le courant est la charge qui passe chaque seconde : nombre fois charge fois vitesse fois section.",
+        "voltage": "Si l’on y met la vitesse tirée du courant, la largeur disparaît. Restent le courant, le champ magnétique, l’épaisseur et un nombre propre au matériau, le coefficient de Hall R. Il a le signe de la charge.",
+        "few": "Moins il y a de charges, plus elles doivent aller vite pour le même courant, et plus la tension est grande. D’après ce calcul, 1,2 · 10²⁰ électrons portent le courant dans 1 mm³ de cuivre, et seulement 1,5 · 10¹² trous dans 1 mm³ du germanium p, quelque 77 millions de fois moins. C’est pourquoi, à 250 mT, 30 mA donnent 31 mV dans le germanium, et 12 A seulement 9 µV dans la feuille de cuivre.",
+        "holes": "On peut fabriquer du germanium avec des électrons en trop (n) ou en moins (p). Là où il en manque un, il y a un trou. Si un voisin vient l’occuper, le trou se retrouve une place plus loin, dans l’autre sens. Les trous avancent ainsi avec le courant. Qu’un trou se comporte comme une charge positive dans un champ magnétique aussi, alors qu’il n’y a que des électrons, seule la mécanique quantique l’explique. Il en va de même pour le zinc.",
+        "transistor": "C’est aussi avec des trous et des électrons que commutent les ordinateurs :",
+        "both": "Le modèle ne connaît qu’une sorte de charge par bande. Dans le zinc, les deux circulent, et la mesure montre ce qui reste des deux. Si l’on chauffe assez le germanium p, son signe s’inverse : la chaleur libère de plus en plus d’électrons et, comme ils sont plus mobiles que les trous, ils l’emportent dans la mesure avant même d’être aussi nombreux."
+      },
+      "computed": {
+        "system": "Le temps ne s’écoule pas. La tension découle directement du courant, du champ, de l’épaisseur et du coefficient de Hall ; les bords mettent un instant à se charger, et le modèle le saute.",
+        "back": "À l’inverse, la tension révèle ce qu’on ne peut pas voir : à quelle vitesse vont les charges et combien elles sont. Dans la feuille de cuivre, à 12 A, c’est 1,4 mm par seconde, 24 s pour 35 mm. Dans le germanium p, à 30 mA, c’est 12,5 m par seconde.",
+        "strips": "Les nombres du germanium ont été mesurés par le fabricant PHYWE sur ses propres cristaux ; ceux du cuivre et du zinc figurent dans un tableau de l’EPFL. Le fabricant des feuilles indique 10 µV pour le cuivre (à 250 mT) et 7 µV pour le zinc (à 300 mT) ; le modèle donne 9,0 et 4,8 µV. Pour les métaux, la valeur dépend de la source et de l’échantillon, le signe non.",
+        "left_out": "Pour le cuivre, on trouve 1,4 électron par atome. Là aussi, l’image d’électrons libres et tous pareils n’est donc qu’à peu près juste. On a laissé de côté ce qui gêne la mesure : si les fils ne sont pas exactement face à face, l’appareil indique quelque chose même sans aimant, et des contacts chauds donnent des tensions aussi grandes que celles des métaux."
+      },
+      "sweet": {
+        "trick": "Le courant seul ne montre pas ce qui circule : des charges positives vers la droite et des négatives vers la gauche, c’est le même courant. Le champ magnétique pousse les unes et les autres vers le même bord. Ce bord prend le signe de ce qui circule, et l’appareil le montre. Dans le cuivre, il est négatif : les électrons y vont contre le courant.",
+        "history": "Edwin Hall a trouvé cette tension en 1879 sur une feuille d’or, dix-huit ans avant la découverte de l’électron. Le sens du courant n’est qu’une convention, du plus vers le moins. Dans la plupart des métaux, les charges vont dans l’autre sens.",
+        "sensor": "Si l’on connaît la bande, c’est elle qui mesure le champ magnétique. De tels capteurs à effet Hall comptent les tours des roues, par exemple pour l’antiblocage des freins d’une voiture, et remarquent dans les téléphones si l’étui, avec son petit aimant, est fermé. Ils sont le plus souvent en semi-conducteur : peu de charges, beaucoup de tension.",
+        "inductor": "Un capteur à effet Hall mesure aussi un champ immobile. Une bobine doit bouger pour cela :"
+      },
+      "symbols": {
+        "q": "charge d’un porteur, négative pour les électrons",
+        "E": "champ électrique entre les bords",
+        "v": "vitesse des charges le long de la bande",
+        "B": "champ magnétique",
+        "I": "courant",
+        "n": "charges mobiles par volume",
+        "w": "largeur de la bande",
+        "d": "épaisseur de la bande",
+        "U": "tension de Hall, d’un bord à l’autre",
+        "R": "coefficient de Hall du matériau",
+        "e": "charge d’un électron sans son signe, 1,602 · 10⁻¹⁹ C"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hall": {
+          "copper_foil": {
+            "title": "Feuille de cuivre : 10 µV",
+            "setting": "Cuivre, 18 µm d’épaisseur, 12 A, 250 mT.",
+            "reads": "PHYWE, notice de sa feuille de cuivre : pour 10 µV, il faut environ 250 mT et environ 12 A. L’épaisseur y est imprimée « 18 mm » ; pour une feuille mince, il s’agit de micromètres.",
+            "why": "Vérifie la tension et son signe : −9,0 µV. Les données du fabricant sont arrondies et le coefficient de Hall vient d’une autre source ; 12 % sont admis."
+          },
+          "zinc_foil": {
+            "title": "Feuille de zinc : 7 µV, à l’envers",
+            "setting": "Zinc, 25 µm d’épaisseur, 12 A, 300 mT.",
+            "reads": "PHYWE, notice de sa feuille de zinc : pour 7 µV, il faut environ 300 mT et 12 A ; le signe est celui de charges positives.",
+            "why": "Vérifie surtout le signe. La page donne 4,8 µV : le coefficient de Hall du tableau de l’EPFL est d’un tiers plus petit que celui que suppose le fabricant. C’est pourquoi 35 % sont admis."
+          },
+          "copper_carriers": {
+            "title": "Combien d’électrons dans le cuivre ?",
+            "setting": "Cuivre, tel qu’il est vendu. Le nombre ne dépend ni du courant ni du champ.",
+            "reads": "EPFL, notice de travaux pratiques H6 : de R = −0,540 · 10⁻¹⁰ m³/C découlent 1,1 · 10²⁹ porteurs de charge par m³.",
+            "why": "Vérifie le passage du coefficient au nombre : 1,156. Le tableau ne donne que deux chiffres ; 6 % sont admis."
+          },
+          "n_volts": {
+            "title": "Germanium n : −43,2 mV",
+            "setting": "Germanium n, 1 mm d’épaisseur, 30 mA, 300 mT.",
+            "reads": "PHYWE, expérience P2530201 : la tension croît de 0,144 V par tesla, avec un signe négatif pour les électrons.",
+            "why": "Vérifie les unités et le signe à 0,3 T. Le coefficient de la page vient de la même mesure, l’accord est donc exact."
+          },
+          "p_holes": {
+            "title": "Germanium p : combien de trous ?",
+            "setting": "Germanium p, tel qu’il est vendu.",
+            "reads": "PHYWE, expérience P2530101 : 14,9 · 10²⁰ trous par m³.",
+            "why": "Vérifie le nombre : 14,97. La source coupe son chiffre ; 0,6 % est admis."
+          },
+          "p_drift": {
+            "title": "Germanium p : 12,5 m/s",
+            "setting": "Germanium p, 1 mm d’épaisseur, 30 mA.",
+            "reads": "PHYWE, expérience P2530101 : mobilité 0,238 m²/(V·s), résistance 35,0 Ω sur 0,02 m. Wikipédia : la vitesse est la mobilité fois le champ électrique.",
+            "why": "Vérifie la vitesse par un autre chemin, en long au lieu d’en travers : 12,51 m/s. La mobilité est arrondie à trois chiffres ; 0,21 % est admis.",
+            "step": "30 mA fois 35,0 Ω font 1,05 V. Sur 0,02 m, cela fait 52,5 V/m, et fois 0,238 m²/(V·s), 12,495 m/s."
+          }
+        }
+      },
+      "symbols": {
+        "hall_U": "tension de Hall, bord supérieur par rapport à l’inférieur",
+        "hall_R": "coefficient de Hall",
+        "hall_I": "courant",
+        "hall_B": "champ magnétique",
+        "hall_d": "épaisseur de la bande",
+        "hall_n": "charges mobiles par volume",
+        "hall_e": "charge d’un électron sans son signe",
+        "hall_v": "vitesse des charges",
+        "hall_mu": "mobilité des trous",
+        "hall_R0": "résistance du cristal",
+        "hall_l": "longueur du cristal"
+      }
+    }
+  }
+}

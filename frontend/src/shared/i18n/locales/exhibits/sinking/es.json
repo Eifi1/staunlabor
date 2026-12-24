@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "sinking": {
+      "at": {
+        "stand": "Está de pie sobre una plataforma, con una mano en un poste, y cierra los ojos. La plataforma baja.",
+        "feel": "El arranque lo nota: por un momento pesa menos y baja. Mientras la plataforma sigue bajando, pronto no nota nada. Y cuando se detiene, le parece que sube.",
+        "here": "Esta página calcula solo con el órgano del equilibrio del oído interno. Usted elige cuánto baja la plataforma, con qué fuerza arranca y frena y a qué velocidad va como máximo."
+      },
+      "view": "La plataforma de lado: la persona encima y, a trazos, dónde se siente con los ojos cerrados",
+      "view_depth": "{{cm}} cm abajo",
+      "view_true": "real",
+      "view_felt": "sentido",
+      "eyes": {
+        "closed": "Cerrados",
+        "open": "Abiertos"
+      },
+      "play": {
+        "title": "La plataforma",
+        "hint": "Pulse «Bajar». La figura a trazos está donde usted se siente con los ojos cerrados; las flechas muestran adónde va de verdad y adónde parece ir.",
+        "caption": "De lado, a escala; a trazos, dónde se siente",
+        "start": "Bajar",
+        "reset": "Arriba de nuevo",
+        "eyes": "Ojos",
+        "drop": "Profundidad",
+        "drop_hint": "Cuánto baja la plataforma.",
+        "accel": "Arranque y frenado",
+        "accel_hint": "Con qué fuerza arranca y frena. Por debajo de 0,067 m/s² el oído interno no lo nota.",
+        "top": "Velocidad máxima",
+        "top_hint": "A esta velocidad baja una vez arrancada.",
+        "ready": "La plataforma está arriba. Pulse «Bajar».",
+        "now": "De verdad: {{true}}. Sentido: {{felt}}.",
+        "unnoticed": "El arranque queda por debajo del umbral de 0,067 m/s²: con los ojos cerrados no nota nada de todo el viaje.",
+        "seeing": "Con los ojos abiertos ve que baja: lo que siente es lo que de verdad ocurre."
+      },
+      "directions": {
+        "down": "hacia abajo",
+        "up": "hacia arriba",
+        "still": "quieto"
+      },
+      "figures": {
+        "time": "Tiempo",
+        "speed": "Velocidad de la plataforma",
+        "felt": "Velocidad sentida",
+        "force": "Fuerza específica",
+        "felt_stop": "Sentida al detenerse, hacia arriba",
+        "lowest": "Lo más bajo sentido"
+      },
+      "chart": {
+        "hint": "La velocidad de la plataforma y la sentida, positiva hacia arriba. En la banda sombreada la velocidad sentida está por debajo del límite de 2,1 cm/s: ahí no nota nada.",
+        "time": "Tiempo",
+        "speed": "Velocidad, positiva hacia arriba",
+        "true": "plataforma",
+        "felt": "sentida",
+        "band": "bajo el límite",
+        "now": "ahora"
+      },
+      "model": {
+        "intro": "El órgano del equilibrio del oído interno no mide la velocidad. Sus otolitos, piedrecitas de cal sobre pelos sensoriales, sienten como un acelerómetro la fuerza específica: con qué fuerza le sostienen, por kilogramo.",
+        "force": "En reposo y al bajar de forma uniforme vale g, como en suelo firme. Cuando la plataforma arranca hacia abajo, usted pesa menos; cuando frena, más. Lo que se aparta de g lo toma el cerebro como aceleración del cuerpo.",
+        "force_numbers": "Con 0,3 m/s² son 9,51 en lugar de 9,81 m/s² al arrancar, un 3,1 % menos, y 10,11 m/s² al frenar.",
+        "threshold": "Lo demasiado pequeño no se nota. Sentadas erguidas en la oscuridad, las personas del ensayo notaron un movimiento hacia abajo a partir de 0,067 m/s² y hacia arriba a partir de 0,065 m/s², cada uno un vaivén de la aceleración en un segundo. La página toma 0,067 m/s² para el arranque y el frenado y deja fuera todo lo que queda por debajo.",
+        "leak": "El cerebro suma la aceleración sentida en una velocidad sentida, pero esta no dura: se escurre con una constante de tiempo de unos dos segundos. Ese tiempo se midió para la inclinación que se siente en una aceleración lateral prolongada; que el subir y bajar se escurra igual de rápido lo supone la página.",
+        "solution": "Mientras la aceleración no cambia, esto tiene solución exacta: lo sentido se escurre, y la aceleración construye su propia velocidad sentida, como mucho â·τ.",
+        "numbers": "La plataforma de la página arranca durante 0,33 s y luego baja a 0,1 m/s. Sentidos después: 0,092 m/s, el 92 %. Al bajar de forma uniforme, eso cae bajo el límite en 2,9 s; cuando empieza a frenar a los 6,0 s, quedan 0,0054 m/s.",
+        "stop": "Frenar es una aceleración hacia arriba. Construye una velocidad sentida hacia arriba, casi desde cero. Cuando la plataforma se detiene, son 0,088 m/s hacia arriba, casi tanto como bajaba. Durante los 2,8 s siguientes siente que sube.",
+        "way": "Al final, el camino sentido hacia arriba es tan largo como el de bajada. De los 60 cm siente como mucho 19 cm, y tras detenerse sube, según lo que siente, hasta donde empezó.",
+        "noticed": "¿Cuándo dice la página «quieto»? Cuando la velocidad sentida está por debajo de 2,1 cm/s: a esa velocidad iba el movimiento más débil que las personas del ensayo apenas notaron. Este límite lo elige la página; no está medido."
+      },
+      "symbols": {
+        "f": "fuerza específica: con qué fuerza le sostienen, por kilogramo",
+        "g": "aceleración de la gravedad, 9,81 m/s²",
+        "a": "aceleración de la plataforma, positiva hacia arriba",
+        "a_hat": "aceleración sentida",
+        "a_s": "umbral, 0,067 m/s²",
+        "v_hat": "velocidad sentida, positiva hacia arriba",
+        "t": "tiempo",
+        "tau": "constante de tiempo, 2 s",
+        "v0": "velocidad sentida donde empieza el tramo",
+        "t_phase": "tiempo desde el inicio del tramo",
+        "v_stop": "velocidad sentida al detenerse",
+        "t_a": "tiempo de arranque: velocidad máxima entre aceleración",
+        "t_c": "tiempo de bajada uniforme",
+        "z_hat": "camino sentido",
+        "v_n": "límite por debajo del cual no se siente nada",
+        "T": "duración del movimiento de prueba, 1 s",
+        "z": "altura de la plataforma",
+        "v": "velocidad de la plataforma",
+        "a_t": "aceleración de la plataforma y aceleración sentida, fijas en cada tramo"
+      },
+      "sweet": {
+        "turn": "El truco: el oído interno no siente la velocidad, solo su cambio, y el cerebro olvida una velocidad sentida en pocos segundos. Si la plataforma baja de forma uniforme el tiempo suficiente, su bajada queda olvidada. Entonces frenar se siente como arrancar hacia arriba.",
+        "short": "Si se detiene tras un camino corto, la bajada aún se siente: el frenado solo la anula, y apenas siente subir.",
+        "chart_hint": "La velocidad sentida hacia arriba en el momento de detenerse, frente a la profundidad, con {{accel}} m/s² y como máximo {{top}} m/s. Cuanto más tiempo baja la plataforma de forma uniforme, más le parece subir después."
+      },
+      "trick": {
+        "stop": "sentida hacia arriba al detenerse",
+        "top": "velocidad máxima de la plataforma",
+        "speed": "Velocidad",
+        "drop": "Profundidad",
+        "here": "su plataforma"
+      },
+      "computed": {
+        "system": "Como un solo sistema: la altura y la velocidad de la plataforma, la velocidad sentida y el camino sentido. La aceleración es fija en cada tramo: arranque, bajada uniforme, frenado, reposo.",
+        "exact": "Así cada tramo tiene una solución cerrada, una ecuación de primer orden con lado derecho fijo; la página no calcula nada paso a paso. Si el camino es demasiado corto para la velocidad máxima, la plataforma ya frena a √(a·H).",
+        "left_out": "Se deja fuera: la presión bajo los pies, que también sigue a la fuerza específica y aquí se toma junto con el oído interno, un sentido con un umbral; las articulaciones y la mano en el poste, el ruido y la corriente de aire. En realidad el umbral depende de cómo transcurre el movimiento y de cuánto dura (una sacudida se nota antes), y cambia de una persona a otra. La constante de tiempo se midió para la inclinación lateral, no para el subir y bajar."
+      }
+    },
+    "checks": {
+      "cases": {
+        "sinking": {
+          "specific_force": {
+            "title": "Al arrancar: 9,51 m/s²",
+            "setting": "La plataforma de la página: 0,6 m de profundidad, arranque y frenado a 0,3 m/s², como máximo 0,1 m/s; ojos cerrados.",
+            "reads": "Los acelerómetros miden la fuerza específica, la aceleración respecto a la caída libre: 9,8 m/s² en reposo. Del mismo modo, los otolitos sienten la gravedad como una aceleración hacia arriba.",
+            "why": "Comprueba lo que siente el oído interno de la página: cuando la plataforma arranca hacia abajo con a, respecto a la caída libre solo está acelerada con g − a. Un signo equivocado le haría pesar más al arrancar."
+          },
+          "threshold": {
+            "title": "El umbral: 0,067 m/s²",
+            "setting": "La plataforma arranca con 0,06 m/s², justo por debajo del umbral.",
+            "reads": "Sentadas erguidas en la oscuridad, el umbral fue de 0,065 m/s² para un movimiento hacia arriba y de 0,067 m/s² hacia abajo, para un vaivén de la aceleración en un segundo. Tumbadas, a lo largo del cuerpo, mediciones más antiguas hallaron 0,154 m/s².",
+            "why": "Comprueba el umbral a partir del cual la página siente el arranque: la aceleración más pequeña que nota, buscada partiendo el intervalo 60 veces."
+          },
+          "leak": {
+            "title": "La velocidad sentida se escurre en 2 s",
+            "setting": "La plataforma de la página; medida 1 s y 3 s después del inicio de la bajada uniforme.",
+            "reads": "La constante de tiempo de la ilusión somatográvica, la inclinación que se siente en una aceleración prolongada, es del orden de dos segundos. Según Mayne, la inclinación sentida es la parte lenta de la señal de los otolitos, y el movimiento sentido la rápida; en un trineo, el movimiento sentido se comportó así.",
+            "why": "Comprueba lo rápido que la página olvida la bajada sentida: en τ debe caer a una e-ésima parte. Con 20 s en lugar de 2 s sentiría que baja durante todo el viaje.",
+            "step": "La parte lenta y la rápida se reparten la señal de los otolitos; la página da a ambas la misma constante de tiempo, 2 s. Medido: τ = Δt / ln(v̂₁/v̂₂) sobre Δt = 2 s."
+          },
+          "start": {
+            "title": "Sentida tras el arranque: 0,092 m/s",
+            "setting": "La plataforma de la página.",
+            "reads": "Quien está en un ascensor siente que baja en cuanto el ascensor arranca hacia abajo. El cerebro suma la aceleración estimada a lo largo del tiempo en velocidad y camino.",
+            "why": "Comprueba el arranque a mano: 0,3 m/s² durante 0,33 s, escurriéndose mientras tanto, dan el 92 % de los 0,1 m/s reales.",
+            "step": "Una aceleración fija a a través de dv̂/dt = a − v̂/τ desde cero: v̂ = a·τ·(1 − e^(−t_a/τ)) = 0,3 · 2 · (1 − e^(−1/6)) m/s."
+          },
+          "stop": {
+            "title": "Sentida al detenerse: 0,088 m/s hacia arriba",
+            "setting": "La plataforma de la página.",
+            "reads": "La velocidad en sí no se puede sentir con el órgano del equilibrio, solo su cambio, como aceleración o fuerza sobre el cuerpo. También la dirección de un movimiento hacia arriba o hacia abajo cuesta sentirla.",
+            "why": "Comprueba a mano la respuesta a la pregunta de la página: el frenado construye hacia arriba tanto como el arranque hacia abajo, pero del arranque, tras 6 s, apenas queda nada.",
+            "step": "La velocidad sentida tras el arranque se escurre durante la bajada uniforme y el frenado, t_c + t_a = 6,0 s; el frenado construye a·τ·(1 − e^(−t_a/τ)): v̂ = 0,0921 · (1 − e^(−6,0/2)) m/s."
+          }
+        }
+      },
+      "symbols": {
+        "sinking_f": "fuerza específica al arrancar",
+        "sinking_g": "aceleración de la gravedad, 9,81 m/s²",
+        "sinking_a": "aceleración de la plataforma al arrancar y al frenar",
+        "sinking_as": "umbral",
+        "sinking_ahat": "aceleración sentida",
+        "sinking_tau": "constante de tiempo",
+        "sinking_dt": "tiempo entre las dos mediciones, 2 s",
+        "sinking_v12": "velocidad sentida en la primera y en la segunda medición",
+        "sinking_vstart": "velocidad sentida tras el arranque",
+        "sinking_ta": "tiempo de arranque",
+        "sinking_vmax": "velocidad máxima, 0,1 m/s",
+        "sinking_vstop": "velocidad sentida al detenerse, hacia arriba",
+        "sinking_tc": "tiempo de bajada uniforme",
+        "sinking_H": "profundidad, 0,6 m"
+      }
+    }
+  }
+}

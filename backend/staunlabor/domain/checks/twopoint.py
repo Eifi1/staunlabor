@@ -14,7 +14,7 @@ bars only: the page's values were read off the figure's pixels. E. H. Weber's *D
 read off Corniani and Saal's Figure 2B.
 
 There is no time loop: the page draws the browser port (``simulate/twopoint.ts``), held to
-this engine by ``engine-cases.json``.
+this engine by ``simulate/cases``.
 """
 
 from __future__ import annotations

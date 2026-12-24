@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "ink": {
+      "view": "El cúmulo de tinta visto desde arriba: cada partícula un cuadrado de la red, la décima parte más reciente en color; mientras crece, en discontinua, el anillo del que parten los caminantes.",
+      "at": {
+        "plates": "Entre dos placas de acrílico hay tinta, prensada en una capa fina. Al separar las placas, la tinta se retira hacia dentro y el aire entra tras ella desde el borde.",
+        "fingers": "La frontera entre el aire y la tinta no queda lisa. Dedos de aire crecen en la tinta, sus puntas se dividen y las mitades vuelven a dividirse.",
+        "fractal": "Al final la tinta parece un árbol ramificado en el que cada parte pequeña se parece a la mayor a la que pertenece: un fractal. ¿Cuánta tinta contiene un dibujo el doble de ancho?"
+      },
+      "play": {
+        "title": "Dejar crecer la tinta",
+        "hint": "Una partícula vaga al azar desde lejos hasta tocar el cúmulo, y allí se queda pegada; luego la siguiente. El cúmulo se ramifica como la tinta entre las placas. Elija cuántas partículas hay y con qué facilidad se pegan; «Nueva semilla» hace crecer otro cúmulo, y la misma semilla, cada vez el mismo.",
+        "grow": "Crecer",
+        "again": "Crecer de nuevo",
+        "finish": "Terminar",
+        "new": "Nueva semilla",
+        "particles": "Partículas",
+        "sticking": "Probabilidad de adherencia",
+        "caption": "El cúmulo en una red cuadrada, visto desde arriba; la décima parte más reciente de sus partículas en color. Esquemático.",
+        "waiting": "Solo está el germen. «Crecer» envía a los caminantes.",
+        "growing": "Se han pegado {{count}} partículas.",
+        "grown": "Ha crecido: {{count}} partículas. Salieron {{walkers}} caminantes; {{killed}} de ellos se alejaron demasiado y fueron sustituidos.",
+        "expected": "Una recta en ejes logarítmicos significa N ∝ R^D, y su pendiente es la dimensión D: alrededor de 1,71. El doble de ancho, el cúmulo contiene 2^1,71 ≈ 3,3 veces más partículas, no 4 veces como un disco lleno."
+      },
+      "figures": {
+        "particles": "Partículas",
+        "reach": "Alcance (pasos de red)",
+        "gyration": "Radio de giro (pasos de red)",
+        "dimension": "Dimensión medida"
+      },
+      "chart": {
+        "title": "Masa frente a radio",
+        "hint": "Las partículas N frente al radio de giro R_g del cúmulo mientras crecía, ambos ejes logarítmicos. Una ley de potencia N ∝ R^D es una recta de pendiente D.",
+        "empty": "Un ajuste necesita al menos 71 partículas.",
+        "measured": "El cúmulo al crecer",
+        "dla": "Pendiente 1,71 (DLA)",
+        "disc": "Pendiente 2 (disco lleno)",
+        "count_axis": "Partículas N",
+        "radius_axis": "Radio de giro R_g (pasos de red)",
+        "fit": "La recta por los puntos de 50, 59, 71 y 84 partículas y sus duplicaciones tiene la pendiente {{dimension}}."
+      },
+      "model": {
+        "intro": "Entre dos placas cercanas, separadas por una rendija b, un líquido fluye como el agua a través de una roca porosa: su velocidad media sigue la pendiente de la presión, según la ley de Darcy con la permeabilidad b²/12; y como nada de él se pierde, la presión obedece la ecuación de Laplace.",
+        "darcy": "Cuanto más estrecha la rendija y más espeso el líquido, más despacio baja por la presión; y la presión queda tan lisa como puede, en cada lugar la media de su entorno.",
+        "unstable": "Donde el aire empuja la tinta, un abultamiento de la frontera que se adelanta encuentra una caída de presión más empinada y corre aún más: la frontera plana es inestable (Saffman y Taylor, 1958). La tensión superficial alisa los abultamientos cortos. Una onda de número de onda k crece con la tasa",
+        "rate": "Las ondas largas crecen en proporción a la velocidad de la frontera; las cortas las aplana la tensión superficial, tanto más cuanto más cortas. Entre ambas, una longitud de onda crece más deprisa: la λc del truco.",
+        "channel": "En un canal largo y estrecho gana un dedo y se adelanta a los demás. Saffman y Taylor hallaron su forma; sus experimentos mostraron que a gran velocidad llena la mitad del canal.",
+        "finger_caption": "El dedo de aire de Saffman y Taylor en la tinta coloreada de un canal; muy por detrás de la punta llena la mitad de la anchura. Esquemático.",
+        "finger_view": "Un dedo de aire en un canal lleno de tinta, con la punta a la derecha y, muy por detrás, la mitad de ancho que el canal.",
+        "finger": "El borde del dedo, su punta en x = 0; muy por detrás, donde el coseno cae a cero, el dedo mide λ de la semianchura, aquí la mitad.",
+        "walkers": "La agregación limitada por difusión (Witten y Sander, 1981) hace crecer las mismas ramas a partir del azar: una partícula vaga al azar hasta tocar el cúmulo, y se pega. La probabilidad de ser tocado primero obedece la ecuación de Laplace como la presión de la tinta, y el cúmulo crece más deprisa donde esa probabilidad cae con más pendiente, como la frontera entre las placas. La DLA es ese flujo con azar dentro (Paterson, 1984).",
+        "mass": "El doble de ancho, el cúmulo contiene 2^D ≈ 3,3 veces más partículas, no 4 veces como un disco lleno: un fractal de dimensión D, entre el 1 de una línea y el 2 de una superficie.",
+        "lattice": "En una red cuadrada, los cúmulos muy grandes crecen a lo largo de sus ejes y su dimensión deriva hacia 3/2 (Halsey, 2000); 64 cúmulos de 2000 partículas, tal como los hace crecer la página, miden 1,707 de media."
+      },
+      "symbols": {
+        "b": "rendija entre las placas",
+        "mu": "viscosidad del líquido",
+        "u": "velocidad media del líquido",
+        "p": "presión",
+        "s": "tasa de crecimiento de la onda",
+        "k": "número de onda de la onda: 2π entre su longitud de onda",
+        "V": "velocidad de la frontera",
+        "sigma": "tensión superficial",
+        "x": "posición a lo largo del canal, en semianchuras, desde la punta del dedo",
+        "y": "posición a través del canal, en semianchuras",
+        "lambda": "fracción del canal que llena el dedo",
+        "N": "partículas del cúmulo",
+        "Rg": "radio de giro: la raíz de la distancia cuadrática media de las partículas a su centro",
+        "D": "dimensión fractal",
+        "lattice": "pasos de red",
+        "lambda_c": "longitud de onda de crecimiento más rápido"
+      },
+      "computed": {
+        "system": "Aquí nada se mueve según una ecuación diferencial. El cúmulo crece en una red cuadrada desde un germen en su centro, una partícula tras otra, cada una un caminante que da pasos al azar. Cada caminante parte de un anillo cinco pasos de red más allá de la partícula más lejana, en un punto de la red sorteado por igual entre los del anillo.",
+        "ring": "El anillo de salida: los puntos de la red cuya distancia al germen está entre R_l y R_l + 1.",
+        "xy": "lugar de la red",
+        "Rl": "radio de salida",
+        "rmax": "distancia de la partícula más lejana al germen",
+        "walk": "El caminante pasa a uno de sus cuatro vecinos, cada uno con probabilidad 1/4; un paso sobre el cúmulo no se da. Junto al cúmulo se pega con la probabilidad de adherencia s, con s = 1 al primer contacto. Un caminante que se aleja tres veces R_l del germen se retira y se lanza otro.",
+        "far": "Donde k pasos no pueden llevarlo junto a una partícula (contados desde el círculo de la partícula más lejana o desde un mapa de la distancia de cada lugar al cúmulo), el caminante da los k pasos de una vez: girado 45°, cada paso mueve x + y y x − y en ±1 cada uno, de forma independiente.",
+        "jump": "Tras k pasos, cada diagonal se ha movido el doble del número de unos entre k bits aleatorios, menos k: el mismo camino que paso a paso, solo que más rápido.",
+        "k": "pasos dados de una vez",
+        "steps": "pasos",
+        "B": "unos entre k bits aleatorios, cada uno 0 o 1 con probabilidad 1/2",
+        "fit": "La dimensión se ajusta mientras el cúmulo crece: ln N frente a ln R_g en N = 50, 59, 71 y 84 partículas y sus duplicaciones, una recta por mínimos cuadrados.",
+        "least": "La pendiente de la recta de mínimos cuadrados por los puntos (ξ_j, η_j).",
+        "Nj": "partículas en el j-ésimo punto: 50, 59, 71, 84, luego cada una duplicada",
+        "RgN": "radio de giro de las primeras N_j partículas",
+        "random": "Todos los sorteos salen de un generador aleatorio con semilla (Mulberry32, sobre enteros de 32 bits): las direcciones de dos en dos bits, dieciséis por sorteo. La misma semilla hace crecer el mismo cúmulo en su navegador, en el motor de la página y en sus pruebas, lugar por lugar.",
+        "check": "Las pruebas de la página cuentan, sobre cada par de sorteos, dónde cae un salto de hasta ocho pasos, y hallan exactamente adónde llevan los pasos sueltos; comparan el mapa de distancias con la distancia de cada lugar a cada partícula, y la salida con cada punto de su anillo. Una línea mide 1 y un disco lleno 2. Se calcula en su navegador, con las mismas fórmulas que en el motor de la página.",
+        "left_out": "Se deja fuera: la tinta misma, su viscosidad y su tensión superficial, la película que deja en las placas y lo rápido que se separan las placas; los caminantes no saben nada de ello. Su paso de red ocupa el lugar de la anchura por debajo de la cual la tensión superficial alisa cada abultamiento. También se dejan fuera la red cuadrada, que la DLA nota, y los caminantes retirados lejos, que en el plano volverían tarde o temprano."
+      },
+      "sweet": {
+        "tips": "Las puntas atrapan a los caminantes. Un caminante que llega de fuera encuentra la punta de una rama mucho antes de dar con el camino hacia un fiordo entre dos ramas: así crecen las puntas y los fiordos quedan vacíos, a todas las escalas. Por eso el cúmulo se ramifica y nunca se llena.",
+        "newest_title": "Dónde se pegó la décima parte más reciente, en el cúmulo de la exposición de {{particles}}",
+        "all_inside": "Todas las partículas dentro de la mitad del alcance",
+        "inside": "Décima parte más reciente dentro de la mitad del alcance al llegar",
+        "outside": "Décima parte más reciente en el quinto exterior",
+        "ink": "Entre las placas, la tensión superficial fija una anchura mínima: una onda de longitud λc crece más deprisa. Un dedo mucho más ancho se vuelve inestable en su punta y se divide; las mitades crecen y se dividen otra vez. Bischofberger y sus colegas miden λc como la mitad de la anchura de un dedo justo antes de dividirse.",
+        "fastest_reads": "Una rendija más estrecha o una frontera más rápida dan dedos más finos; una tensión superficial mayor, más gruesos.",
+        "oil": "Calculado para el aceite de silicona de la celda de Ristroph y sus colegas, {{viscosity}} mPa·s y {{tension}} mN/m; la tinta de la exposición no la conocemos. Midieron los fiordos entre los dedos la mitad de anchos que λc.",
+        "gap": "Rendija entre las placas",
+        "speed": "Velocidad de la frontera",
+        "fastest": "Longitud de onda de crecimiento más rápido λc",
+        "split": "Dedo más ancho antes de dividirse, 2λc",
+        "walkers": "Los caminantes no tienen tensión superficial: su anchura mínima es un paso de red, así que sus ramas se dividen a todas las escalas hasta él."
+      }
+    },
+    "checks": {
+      "cases": {
+        "ink": {
+          "dimension": {
+            "title": "El cúmulo de la exposición tiene la dimensión de la DLA",
+            "setting": "El cúmulo de la exposición: 2000 partículas, que se pegan al primer contacto, desde la semilla 1981.",
+            "reads": "En el plano, los cúmulos DLA tienen la dimensión fractal D ≈ 1,71: el número de partículas crece con el tamaño del cúmulo como N ∝ R^D. Witten y Sander tomaron el radio de giro como tamaño.",
+            "why": "Comprueba a la vez el camino, la salida, la adherencia y el ajuste: el cúmulo de la exposición mide 1,729, un 1,1 % por encima de 1,71. Se permite tres veces la dispersión de un cúmulo, un 14 %. Un camino que favoreciera una dirección, o caminantes que se colaran en los fiordos, lo desplazarían mucho.",
+            "step": "Las fuentes dan D para cúmulos grandes sin red; un solo cúmulo de 2000 se dispersa a su alrededor. Crecidos desde las semillas 0 a 63, 64 cúmulos de 2000 miden 1,707 de media y se dispersan en σ_D = 0,081; tres veces eso, entre 1,71, es el 14 % permitido. En una red cuadrada, los cúmulos muy grandes derivan hacia 3/2; con 2000 partículas la media no lo muestra."
+          },
+          "sticking": {
+            "title": "Con una mitad, se pega la mitad de los intentos",
+            "setting": "1000 partículas con la probabilidad de adherencia 1/2, desde la semilla 1981.",
+            "reads": "Cada vez que un caminante está junto al cúmulo, se pega con la probabilidad s: un ensayo de Bernoulli. De T intentos se pegan en promedio s·T, y la fracción que se pega tiene el error estándar √(s(1 − s)/T).",
+            "why": "Comprueba el intento de adherencia: de 2027 intentos se pegaron 999, un 49,28 %, un 1,4 % por debajo de la mitad. Se permiten tres errores estándar de la fracción, un 6,7 %.",
+            "step": "Cada partícula salvo el germen se pegó en exactamente un intento, así que la fracción es (N − 1)/T. Con unos 2000 intentos, una fracción cercana a la mitad tiene el error estándar √(1/(4·2000)) = 1,1 puntos; tres de ellos, entre la mitad, son un 6,7 %."
+          },
+          "fastest": {
+            "title": "La onda más rápida, hallada buscando en la tasa de crecimiento",
+            "setting": "Una rendija de 0,508 mm, la frontera a 2,5 mm/s, aceite de silicona de 50,6 mPa·s y 20,5 mN/m.",
+            "reads": "La longitud de onda más inestable de Saffman y Taylor en una celda de Hele-Shaw de rendija b, tal como la escriben Bischofberger, Ramachandran y Nagel y Ristroph y sus colegas: λc = π·b·√(σ/(µV)).",
+            "why": "Comprueba la tasa de crecimiento que escribe la página: su máximo, buscado por secciones áureas, está en 20,32 mm, donde lo pone la fórmula, con una precisión de una millonésima.",
+            "step": "La deducción de Wikipedia da la tasa de crecimiento de una onda de número de onda k en una frontera plana, con el salto de presión σk² de la tensión superficial; con la permeabilidad b²/12 de la celda (flujo de Hele-Shaw) y sin la viscosidad del aire queda s(k) = kV − (σb²/(12µ))k³. Es máxima donde V = (σb²/(4µ))k², en λ = 2π/k = π·b·√(σ/(µV))."
+          },
+          "fjord": {
+            "title": "La mitad de la longitud de onda más rápida: la anchura de los fiordos",
+            "setting": "Una rendija de 0,508 mm, la frontera a 2,5 mm/s, aceite de silicona de 50,6 mPa·s y 20,5 mN/m.",
+            "reads": "Ristroph y sus colegas empujaron aire en aceite de silicona en un canal con una rendija de 0,0508 cm y midieron los fiordos de aceite que quedan entre los dedos: donde nació uno, la frontera se movía a V0 = 0,25 cm/s, y su base medía W0 = 1,08 cm. Hallaron los fiordos la mitad de anchos que λc.",
+            "why": "Comprueba λc frente a una medición: su mitad es 10,16 mm, un 5,9 % por debajo de los 10,8 mm medidos. Se permiten las incertidumbres del artículo para λc y para W0, un 9 % y un 6 %, juntas un 10,8 %.",
+            "step": "La λc de la página con la rendija, la velocidad, la viscosidad y la tensión superficial del artículo, dividida entre dos. Las dos incertidumbres son independientes, así que se suman como √(0,09² + 0,06²) = 0,108."
+          },
+          "finger": {
+            "title": "El dedo de Saffman y Taylor llena la mitad del canal",
+            "setting": "El dedo dibujado bajo «Fondo matemático», λ = 1/2, tres semianchuras del canal detrás de su punta.",
+            "reads": "En un canal largo gana un dedo, y a gran velocidad mide la mitad del ancho del canal. La forma de Saffman y Taylor para un dedo que llena la fracción λ es x = (2(1 − λ)/π)·ln cos(πy/(2λ)), con las paredes en y = ±1.",
+            "why": "Comprueba la fórmula del dedo dibujado: tres semianchuras detrás de su punta llena el 49,997 % del canal. Se permite un 0,01 %. Lo que elige la mitad, la tensión superficial, la página no lo calcula.",
+            "step": "Despejando y: y = (2λ/π)·arccos(e^(πx/(2(1 − λ)))). Al bajar x, el arcocoseno se acerca a π/2 e y a λ; en x = −3 le faltan (2λ/π)·e^(−3π) = 2,6·10⁻⁵."
+          }
+        }
+      },
+      "symbols": {
+        "ink_N": "partículas",
+        "ink_Rg": "radio de giro del cúmulo",
+        "ink_D": "dimensión fractal",
+        "ink_sigma_D": "dispersión de la dimensión de un cúmulo",
+        "ink_tries": "intentos de adherencia: veces que un caminante estuvo junto al cúmulo",
+        "ink_s": "probabilidad de adherencia",
+        "ink_error": "error estándar de la fracción que se pega",
+        "ink_k": "número de onda de una onda en la frontera",
+        "ink_V": "velocidad de la frontera",
+        "ink_sigma": "tensión superficial",
+        "ink_b": "rendija entre las placas",
+        "ink_mu": "viscosidad del aceite",
+        "ink_lambda_c": "longitud de onda de crecimiento más rápido",
+        "ink_W0": "anchura de un fiordo en su base",
+        "ink_x": "posición a lo largo del canal, en semianchuras, desde la punta del dedo",
+        "ink_y": "posición a través del canal, en semianchuras",
+        "ink_lambda": "fracción del canal que llena el dedo"
+      }
+    }
+  }
+}

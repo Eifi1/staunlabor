@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "damper": {
+      "at": {
+        "tower": "Ein hoher Turm steht nicht still. Stösst der Wind ihn im richtigen Takt an, schaukelt er sich auf, wie eine Schaukel, die man immer im selben Moment anschubst. Der Turm hält das aus; den Menschen oben kann davon übel werden.",
+        "ball": "Darum hängt im Taipei 101, einem 508 m hohen Turm in Taiwan, im 92. Stock eine Stahlkugel von 660 Tonnen und 5.5 m Durchmesser an Seilen. Kolben verbinden sie mit dem Haus. Besucher können ihr zusehen.",
+        "you": "Hier hängen Sie die Kugel selbst ein und sehen, wie das Schwanken nachlässt. Danach verstimmen Sie sie: mit längeren oder kürzeren Seilen, mit zu schwachen oder zu starken Kolben, mit einem anderen Wind."
+      },
+      "view_scene": "Der Raum unter der Turmspitze, der im Wind hin und her schwankt, darin die Kugel an ihren Seilen; daneben der ganze Turm im Kleinen",
+      "view_trace": "Das Schwanken des Turms und der Ort der Kugel in der letzten Minute",
+      "view_response": "Wie weit der Turm bei jedem Takt des Winds schwankt, mit und ohne Kugel",
+      "view_lag": "Eine Schwingung lang: wie schnell der Turm sich bewegt und wo die Kugel ist, gegenläufig",
+      "view_points": "Drei Kurven für schwache, passende und starke Kolben, die durch dieselben zwei Punkte gehen",
+      "scene": {
+        "wind": "Wind",
+        "beyond": "weiter, als gezeichnet"
+      },
+      "chart": {
+        "tower": "Turm",
+        "ball": "Kugel",
+        "now": "jetzt",
+        "ago": "vor {{s}} s",
+        "axis": "Der Wind schiebt einmal hin und her in … s",
+        "without": "ohne Kugel (gestrichelt)",
+        "with": "mit Kugel",
+        "speed": "Turm: wie schnell, wohin",
+        "place": "Kugel: wo sie ist",
+        "one_sway": "eine Schwingung",
+        "weak": "Kolben zu schwach",
+        "right": "Kolben passend",
+        "strong": "Kolben zu stark",
+        "trace_caption": "Die letzte Minute, vom Boden aus gesehen: wie weit der Turm und die Kugel nach rechts (oben) und links (unten) ausschlagen.",
+        "response_caption": "Wie weit der Turm am Ende nach jeder Seite schwankt, je nach Takt des Winds. Der Punkt ist der Wind, den Sie eingestellt haben. Was höher ist als das Bild, ist oben abgeschnitten."
+      },
+      "play": {
+        "title": "Den Turm beruhigen",
+        "hint": "Hängen Sie die Kugel ein und warten Sie eine Minute Turmzeit. Machen Sie dann die Seile länger oder kürzer, oder stellen Sie die Kolben auf 0 % und suchen Sie den schlimmsten Wind.",
+        "hang": "Kugel einhängen",
+        "take_out": "Kugel wegnehmen",
+        "tune": "Beste Abstimmung",
+        "in_beat": "Wind im Takt des Turms",
+        "worst_wind": "Schlimmster Wind",
+        "caption": "Zur Seite in Zentimetern nach der Skala unten, rund sechsmal grösser als in der Höhe. Die gestrichelte Linie steht fest auf dem Boden, der Pfeil ist der Schub des Winds.",
+        "rope": "Länge der Seile",
+        "rope_hint": "Sie allein gibt den Takt der Kugel vor. Bei 11.26 m schwingt die Kugel von 660 t fast im Takt des Turms.",
+        "pistons": "Bremse der Kolben",
+        "pistons_hint": "In Prozent der Bremse, bei der die Kugel gerade nicht mehr hin und her schwingen würde. Zu 660 t passen rund 6 %.",
+        "mass": "Masse der Kugel",
+        "mass_hint": "Die Marke, 660 t, ist die Kugel im Taipei 101. Im Modell schwingt sie in einem Turm, von dem 66 000 t mitschwingen.",
+        "wind": "Takt des Winds",
+        "wind_hint": "In dieser Zeit schiebt der Wind einmal hin und her. Die Marke, 6.67 s, ist der Takt des Turms.",
+        "own": "Eigene Dämpfung des Turms",
+        "own_hint": "Auch ohne Kugel frisst der Turm etwas Schwung, durch Reibung in seinem Bau. Die Marke, 1 %, ist unsere Annahme.",
+        "worst": "Schlimmster Wind: Schwanken",
+        "worst_note": "bei einem Takt von {{s}} s",
+        "ball": "Takt der Kugel",
+        "swing": "Kugel schwingt im Turm",
+        "behind": "Kugel hinter dem Turm",
+        "behind_note": "Teil einer Schwingung",
+        "taken": "Von den Kolben geschluckt",
+        "gusts": "In Böen, ohne Kugel = 100 %",
+        "endless": "wächst ohne Ende",
+        "status": {
+          "bare": "Ohne Kugel schwankt der Turm in diesem Wind am Ende {{bare}} cm weit nach jeder Seite.",
+          "less": "Mit der Kugel schwankt der Turm am Ende noch {{house}} cm weit nach jeder Seite statt {{bare}} cm.",
+          "no_help": "In diesem Wind hilft die Kugel nicht: Der Turm schwankt am Ende {{house}} cm weit nach jeder Seite, ohne sie {{bare}} cm.",
+          "saved": "Mit der Kugel schwankt der Turm am Ende {{house}} cm weit nach jeder Seite. Ohne sie schaukelte er sich im Modell immer weiter auf.",
+          "endless": "Nichts bremst: Dieser Wind schaukelt den Turm im Modell immer weiter auf."
+        }
+      },
+      "model": {
+        "intro": "Gerechnet wird mit zwei Massen: dem Teil des Turms, der mitschwingt, und der Kugel, die in ihm pendelt. Der Turm hat einen eigenen Takt; der Taipei 101 schwankt rund 0.15-mal in der Sekunde, einmal in 6.7 s.",
+        "assumed": "Drei Werte sind unsere Annahmen. Mitschwingen lassen wir 66 000 t: Die Kugel macht 0.24 % des ganzen Baus aus, der also rund 275 000 t wiegt, und bei einem gleichmässigen Mast, der sich biegt, zählt an der Spitze ein Viertel. Die eigene Dämpfung setzen wir auf 1 %. Und der Wind ist so stark, dass sein Schub den Turm 1 cm schief stellte, wenn er stetig wehte.",
+        "tower": "Der Turm federt zurück, bremst sich selbst ein wenig und wird vom Wind geschoben. Der letzte Teil ist der Zug der Kugel über Seile und Kolben.",
+        "ball": "Im schwankenden Turm bleibt die Kugel zurück, als zöge sie etwas zur Seite. Ihr Takt hängt nur von der Länge der Seile ab, nicht von ihrer Masse, wie bei jedem Pendel, das wenig ausschlägt.",
+        "ball_numbers": "11.26 m Seil geben einen Takt von 6.7 s. Das ist die Länge eines einfachen Pendels; im Taipei 101 stellen verschiebbare Klemmen an den Seilen den Takt ein.",
+        "pull": "Am Ende schwingt alles im Takt des Winds. Dann zieht die Kugel den Turm immer dorthin, wo sie selbst gerade ist, und umso stärker, je weiter sie draussen ist.",
+        "pull_numbers": "Bei der Starteinstellung sind das bis zu 470 kN, das Gewicht von rund 48 t. Die Kugel ist ein Viertel einer Schwingung hinter dem Turm (92°). Der Turm schwankt noch 9.8 cm statt 50 cm, die Kugel schwingt in ihm 81 cm weit.",
+        "tuning_intro": "Der Wind trifft nicht immer genau den Takt des Turms. Gesucht ist die Kugel, bei der auch der schlimmste Takt am wenigsten anrichtet. Die Regeln dafür stammen von Jacob Pieter Den Hartog und John Brock.",
+        "best": "Die Kugel soll ein wenig langsamer schwingen als der Turm, und je schwerer sie ist, desto stärker soll man sie bremsen.",
+        "height": "So weit schwankt der Turm dann im schlimmsten Wind ungefähr, wenn er selbst gar nicht bremst. Eine Kugel von einem Hundertstel lässt 14.2 cm übrig, wo er sich sonst ohne Ende aufschaukelte.",
+        "best_numbers": "Mit der eigenen Dämpfung von 1 % sind es im schlimmsten Wind 11.6 cm, bei einem Takt von 7.0 s. Eine fünfmal so schwere Kugel, neu abgestimmt, bringt es auf 5.9 cm.",
+        "wrong": "Schlecht eingestellt hilft sie wenig. Mit Seilen von 20 m sind es im schlimmsten Wind 41 cm. Mit fast festen Kolben (60 %) sind es 35 cm. Ganz ohne Kolben steht der Turm in seinem eigenen Takt fast still, mit 2.0 cm, aber bei 7.0 s schwankt er 53 cm weit, mehr als ohne Kugel.",
+        "gusts": "Wirklicher Wind kommt in Böen und hat keinen festen Takt. Schiebt er in jedem Takt gleich stark, schwankt der Turm in diesem Modell mit der Kugel im Mittel 44 % weniger. Für den Taipei 101 wird bis zu 40 % genannt. Das passt zusammen, bestätigt das Modell aber nicht: Unsere Zahl hängt an der angenommenen Dämpfung von 1 %.",
+        "real": "Die echten Kolben bremsen mit dem Quadrat der Geschwindigkeit, bei ruhigem Wetter also kaum. Am 8. August 2015, im Taifun Soudelor, schwang die Kugel 1 m weit, so weit wie nie zuvor. Dabei wurde der Takt des Turms bis zu 7 % langsamer, und eine Kugel mit festen Seilen passt dann nicht mehr ganz.",
+        "elsewhere": "Londons Millennium Bridge begann bei der Eröffnung im Juni 2000 unter der Menge seitlich zu schwanken, und viele fielen unwillkürlich in ihren Takt. Ob das den Anstoss gab oder erst aus dem Schwanken folgte, ist umstritten. Danach baute man 37 zähe Dämpfer ein, vor allem gegen das Schwanken zur Seite, und 52 mitschwingende Massen gegen das Auf und Ab."
+      },
+      "symbols": {
+        "x": "Schwanken des Turms",
+        "r": "Ausschlag der Kugel, vom Turm aus gesehen",
+        "omega1": "Takt des Turms (Kreisfrequenz)",
+        "omega2": "Takt der Kugel (Kreisfrequenz)",
+        "both": "Takt des Turms und der Kugel (Kreisfrequenz)",
+        "zeta1": "eigene Dämpfung des Turms",
+        "zeta2": "Dämpfung durch die Kolben",
+        "s": "so weit stellte der Wind den Turm schief, wenn er stetig schöbe",
+        "phi": "Stand des Winds in seinem Hin und Her",
+        "mu": "Masse der Kugel geteilt durch die mitschwingende Masse des Turms",
+        "g": "Fallbeschleunigung",
+        "L": "Länge der Seile",
+        "F": "Zug der Kugel am Turm",
+        "m": "Masse der Kugel",
+        "omega": "Takt des Winds (Kreisfrequenz)",
+        "place": "Ort der Kugel, vom Boden aus gesehen",
+        "h": "Höhe der zwei gemeinsamen Punkte: so weit schwankt der Turm dort",
+        "X": "Schwanken des Turms mit seiner Verspätung, eine komplexe Zahl",
+        "Omega": "Takt des Winds geteilt durch den des Turms",
+        "f": "Takt der Kugel geteilt durch den des Turms",
+        "P": "Zug von Seilen und Kolben",
+        "i": "imaginäre Einheit"
+      },
+      "computed": {
+        "system": "Zwei Differentialgleichungen zweiter Ordnung, die über die Kugel verbunden sind: ein Schwinger mit zwei Massen, vom Wind angetrieben. Als vier Gleichungen erster Ordnung, dazu der Stand des Winds, rechnet die Seite sie mit dem klassischen Runge-Kutta-Verfahren in Schritten von höchstens 0.01 s.",
+        "steady": "Nach einer Weile bleibt nur das Schwingen im Takt des Winds. Das braucht keine Schritte: Mit komplexen Zahlen werden aus den Differentialgleichungen zwei gewöhnliche, und ihre Lösung steht hier.",
+        "solved": "Status, Zahlen und Kurve kommen aus dieser Formel. Den schlimmsten Takt sucht die Seite auf der Kurve, zuerst grob, dann durch Eingrenzen. Die Zahl für die Böen ist die Fläche unter dem Quadrat der Kurve, als fertige Formel.",
+        "left_out": "Weggelassen sind die schnelleren Schwingungen des Turms und sein Verdrehen, weite Ausschläge der Kugel, die wirkliche Bremse der Kolben, die Puffer, die die Kugel bei Erdbeben festhalten, und zwei kleinere Dämpfer in der Turmspitze."
+      },
+      "sweet": {
+        "trick": "Die Kugel hängt an Seilen und bekommt mit Verspätung mit, dass der Turm sich bewegt. Sind die beiden Takte fast gleich und stösst auch der Wind in diesem Takt, ist sie rund eine Viertelschwingung hinterher. Schwingt der Turm nach rechts, ist sie noch links, und umgekehrt. So zieht sie immer gegen seine Bewegung: Sie bremst ihn, ohne am Boden befestigt zu sein.",
+        "heat": "Die Energie ist damit nicht weg, sie steckt in der Kugel. Dort nehmen die Kolben sie ihr ab und machen Wärme daraus: bei der Starteinstellung 80 % von allem, was der Wind hineinsteckt. Den Rest frisst der Turm selbst.",
+        "lag_caption": "Eine Schwingung bei der Starteinstellung, jede Kurve auf ihre eigene Höhe gebracht. Fährt der Turm nach rechts, hängt die Kugel links.",
+        "points": "Und wie stark sollen die Kolben sein? In einem Turm ohne eigene Dämpfung gehen alle Kurven durch dieselben zwei Punkte, egal wie stark man bremst. Tiefer als diese Punkte kommt der höchste Gipfel also nie. Mit der richtigen Seillänge liegen beide gleich hoch, mit den richtigen Kolben ist die Kurve dort fast flach.",
+        "points_caption": "Wie weit der Turm ohne eigene Dämpfung schwankt, mit 660 t auf den Seilen der Starteinstellung. Zu schwach gebremst: zwei hohe Gipfel. Zu stark: Kugel und Turm schwingen wie ein Stück. Die Gipfel der dünnen Kurven sind oben abgeschnitten."
+      }
+    },
+    "checks": {
+      "cases": {
+        "damper": {
+          "bare": {
+            "title": "Ohne Kugel: 50 cm",
+            "setting": "Keine Kugel, eigene Dämpfung 1 %, der Wind im Takt des Turms.",
+            "reads": "Im eigenen Takt angestossen, schwingt etwas 1/(2ζ)-mal so weit, wie derselbe Schub es ruhend verschieben würde.",
+            "why": "Prüft, wie weit der Wind den nackten Turm aufschaukelt. Von Hand: 1 cm/(2 · 0.01) = 50 cm."
+          },
+          "ropes": {
+            "title": "Die besten Seile: 11.26 m",
+            "setting": "660 t in einem Turm, von dem 66 000 t mitschwingen, 0.15-mal in der Sekunde.",
+            "reads": "Die Kugel soll 1/(1 + µ)-mal so schnell schwingen wie der Turm; die Formel des Pendels macht daraus eine Länge.",
+            "why": "Prüft die Seillänge, auf die «Beste Abstimmung» stellt. Von Hand: 0.990-mal der Takt des Turms, das sind 11.262 m."
+          },
+          "pistons": {
+            "title": "Die besten Kolben: 13.4 %",
+            "setting": "Eine Kugel von einem Zwanzigstel der mitschwingenden Masse, 3300 t, auf ihren besten Seilen.",
+            "reads": "Die einfache Regel für die Dämpfung der Kolben. Die Quelle rechnet mit der genauen, längeren Formel.",
+            "why": "Prüft die Dämpfung, auf die «Beste Abstimmung» stellt, am Zahlenbeispiel einer Arbeit: dort 0.134. Die einfache Regel dieser Seite gibt 0.1336."
+          },
+          "points": {
+            "title": "Durch diesen Punkt gehen alle Kurven: 14.2 cm",
+            "setting": "Keine eigene Dämpfung, 660 t auf den besten Seilen, Kolben auf 30 %, der Wind mit 6.48 s.",
+            "reads": "Bei zwei Takten des Winds kommt es auf die Kolben nicht an. Mit den besten Seilen schwankt der Turm bei beiden gleich weit.",
+            "why": "Prüft den Kern der Abstimmung. Von Hand: 1 cm · √(1 + 200) = 14.177 cm. Drehen Sie an den Kolben: Die Zahl bleibt.",
+            "step": "Die Quelle gibt die Kurve als Bruch. Ohne Kolben und mit festen Kolben muss sie an diesen Stellen denselben Betrag haben; mit β = 1/(1 + µ) folgt Ω² = β·(1 ± √(µ/(2 + µ))) und daraus die Höhe √(1 + 2/µ)."
+          },
+          "still": {
+            "title": "Der Turm steht still, die Kugel schwingt 100 cm",
+            "setting": "Keine Dämpfung, keine Kolben, die Kugel genau im Takt des Winds.",
+            "reads": "Schwingt die Kugel ungebremst im Takt des Winds, bleibt der Turm stehen: Ihr Zug hebt den Schub des Winds in jedem Moment auf.",
+            "why": "Prüft den reinen Tilger, wie ihn Hermann Frahm 1909 vorschlug. Von Hand: 1 cm/0.01 = 100 cm.",
+            "step": "Steht der Turm still, muss der Zug der Kugel, m·ω²·A, gleich dem Schub des Winds sein, M·ω²·s. Also ist A = s/µ."
+          },
+          "new_beat": {
+            "title": "Ohne Kolben wird 7.04 s zum schlimmsten Takt",
+            "setting": "660 t auf den besten Seilen, Kolben auf 0 %, eigene Dämpfung 1 %.",
+            "reads": "Turm und Kugel zusammen haben zwei neue Takte, einen langsameren und einen schnelleren. Dort wird der Nenner der Kurve null.",
+            "why": "Prüft, dass eine ungebremste Kugel das Schwanken nur verschiebt. Von Hand: Ω = 0.94653, also 6.667 s/0.94653 = 7.0433 s."
+          }
+        }
+      },
+      "symbols": {
+        "damper_A": "Schwanken im eigenen Takt",
+        "damper_s": "Verschiebung durch denselben Schub, wenn er stetig wirkt",
+        "damper_zeta1": "eigene Dämpfung des Turms",
+        "damper_L": "Länge der Seile",
+        "damper_g": "Fallbeschleunigung",
+        "damper_f1": "Schwankungen des Turms je Sekunde",
+        "damper_beta": "Takt der Kugel geteilt durch den des Turms",
+        "damper_mu": "Masse der Kugel geteilt durch die mitschwingende Masse",
+        "damper_zeta2": "Dämpfung durch die Kolben",
+        "damper_h": "Schwanken an den gemeinsamen Punkten",
+        "damper_r": "Ausschlag der Kugel",
+        "damper_Omega": "Takt des Winds geteilt durch den des Turms",
+        "damper_T": "Zeit für einmal hin und her"
+      }
+    }
+  }
+}

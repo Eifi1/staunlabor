@@ -1,0 +1,128 @@
+{
+  "experiments": {
+    "kaleidoscope": {
+      "at": {
+        "mirrors": "Zwei aufrechte Spiegel sind an einer Kante verbunden wie die Deckel eines Buchs und stehen auf einem Winkelmesser am Boden. Zwischen ihnen steht ein farbiger Klotz, und Sie schauen von vorne hinein.",
+        "close": "Schliessen Sie die Spiegel, und der Klotz vervielfacht sich: je enger, desto öfter. Die Bilder stehen auf einem Kreis um das Scharnier, und steht der Klotz auf der Mittellinie, bilden sie eine regelmässige Figur: bei 90° ein Quadrat, bei 60° ein Sechseck.",
+        "between": "Halten Sie bei einem Winkel an, der im Kreis nicht aufgeht, bei 100° etwa, und schon das Verschieben des Klotzes ändert die Zahl: drei Bilder nahe an einem Spiegel, vier in der Mitte."
+      },
+      "view": "Die beiden Spiegel von oben, der Klotz dazwischen, seine Bilder um das Scharnier und die Blicklinien des Auges zu ihnen",
+      "play": {
+        "title": "Die Spiegel schliessen",
+        "hint": "Ziehen Sie das Ende eines Spiegels, um sie zu öffnen oder zu schliessen, ziehen Sie den Klotz, und verschieben Sie das Auge entlang der Vorderseite. Jedes Bild trägt die Zahl seiner Reflexionen; gestrichelt ist, wohin das Auge nach ihm blickt.",
+        "angle": "Winkel zwischen den Spiegeln",
+        "angle_hint": "Wie am Winkelmesser beim Scharnier abgelesen, in ganzen Grad. 180°, 120°, 90°, 72°, 60°, 45°, 40°, 36°, 30°, 24° und 20° gehen ganzzahlig im Kreis auf.",
+        "block": "Klotz, vom linken Spiegel aus",
+        "block_hint": "Der Winkel des Klotzes um das Scharnier, vom linken Spiegel aus gezählt. Wie weit er vom Scharnier steht, ändert an der Zahl nichts; ziehen Sie ihn in der Zeichnung, um ihn hinein oder hinaus zu rücken.",
+        "eye": "Auge, vom linken Spiegel aus",
+        "eye_hint": "Wo Sie an den Vorderkanten der Spiegel stehen, als Winkel um das Scharnier vom linken Spiegel aus.",
+        "paths": "Wege des Lichts",
+        "paths_hint": "Zeichnet für jedes Bild, das das Auge sieht, den Weg des Lichts vom Klotz zum Auge, von Spiegel zu Spiegel zurückgeworfen.",
+        "caption": "Von oben: Die Spiegel treffen sich am Scharnier, der Klotz steht dazwischen, das Auge an ihren Vorderkanten. Hinter den Spiegeln die Bilder, jedes mit der Zahl der Reflexionen seines Lichts; blass jene, die das Auge von seinem Platz aus nicht sieht.",
+        "even_one": "{{count}} Bild: 360°/α = {{parts}} ist gerade, also eines weniger, wo immer der Klotz steht.",
+        "even_other": "{{count}} Bilder: 360°/α = {{parts}} ist gerade, also eines weniger, wo immer der Klotz steht.",
+        "odd": "{{images}} Bilder: 360°/α = {{parts}} ist ungerade, also ebenso viele; mit dem Klotz auf der Mittellinie eines weniger.",
+        "odd_middle": "{{images}} Bilder: 360°/α = {{parts}} ist ungerade, und mit dem Klotz auf der Mittellinie eines weniger, weil die letzte Kopie auf ein anderes Bild fällt.",
+        "between": "Hier {{images}} Bilder: 360°/α = {{parts}} geht nicht auf, und die Zahl hängt davon ab, wo der Klotz steht: {{fewest}} oder {{most}}.",
+        "seen_all": "Von seinem Platz aus sieht das Auge alle.",
+        "seen_some": "Von seinem Platz aus sieht das Auge {{seen}} davon; verschieben Sie es entlang der Vorderseite, um die anderen zu finden."
+      },
+      "figures": {
+        "images": "Bilder",
+        "seen": "Vom Auge gesehen",
+        "parts": "360°/α",
+        "most": "Meiste Reflexionen"
+      },
+      "model": {
+        "intro": "Von oben gesehen ist jeder Spiegel eine Gerade durch das Scharnier. Sein Bild eines Punkts liegt gerade gegenüber, so weit hinter der Geraden wie der Punkt davor: gleich weit vom Scharnier, beim gespiegelten Winkel.",
+        "reflect": "Ein Spiegel durch das Scharnier beim Winkel β bringt einen Punkt beim Winkel φ nach 2β − φ, im selben Abstand r vom Scharnier. Der linke Spiegel liegt bei β = 0, der rechte bei β = α.",
+        "turn": "Erst der linke Spiegel, dann der rechte: −φ, dann 2α − (−φ). Zwei Reflexionen sind eine Drehung um das Scharnier um den doppelten Winkel zwischen den Spiegeln.",
+        "images": "Darum steht jedes Bild auf dem Kreis durch den Klotz, eine ganze Zahl solcher Drehungen vom Klotz selbst entfernt (+θ, nach einer geraden Zahl von Reflexionen: der Klotz gedreht) oder von seinem ersten Spiegelbild (−θ, nach einer ungeraden: der Klotz umgewendet, links und rechts vertauscht).",
+        "unfold": "Welche davon gibt es? Legen Sie aus, was jeder Spiegel zeigt: eine Kopie des Keils zwischen den Spiegeln, umgewendet, gleich daneben; in dieser Kopie die nächste, und so weiter um das Scharnier. Die Kopie des Klotzes im k-ten Keil hinter einem Spiegel ist das Bild, dessen Licht Sie nach k Reflexionen erreicht, die letzte an diesem Spiegel. Es gibt das Bild, solange sein Keil weniger als eine halbe Drehung hinter dem Spiegel liegt; weiter herum stünde es hinter der Geraden des Spiegels selbst, wo der Spiegel es nicht sieht.",
+        "there": "Die Kopien, die Bilder sind, im ausgelegten Bild: weniger als eine halbe Drehung hinter dem linken Spiegel (unter 0°) oder hinter dem rechten (über α).",
+        "count": "Ist 360°/α eine ganze gerade Zahl, schliessen sich die Kopien nach einer Drehung, und die letzte, genau hinter dem Scharnier, wird von beiden Seiten erreicht: ein Bild, in beiden Spiegeln zugleich gesehen. Darum gibt es ein Bild weniger, als der Kreis Teile hat, wo immer der Klotz steht: drei bei 90°, fünf bei 60°, sieben bei 45°, elf bei 30°.",
+        "odd": "Ist 360°/α ungerade, wie bei 72°, einem Fünftel des Kreises, gibt es so viele Bilder wie Teile, fünf; mit dem Klotz auf der Mittellinie eines weniger, vier, weil die letzte Kopie dann genau eine halbe Drehung weit liegt, auf einem anderen Bild. Geht 360°/α nicht auf, ist die Zahl eine von zwei Nachbarn: bei 100° drei, wenn der Klotz höchstens 20° von einem Spiegel steht, vier dazwischen.",
+        "eye": "Von Ihrem Platz aus sehen Sie vielleicht nicht alle. Sie sehen ein Bild entlang der Geraden zu ihm, und das Licht kommt diese Gerade entlang, zwischen den Spiegeln zurückgefaltet, genau so lang – aber nur, solange die Gerade weniger als eine halbe Drehung um das Scharnier geht. Bei 72°, den Klotz 20° vom linken Spiegel, sieht ein Auge auf der Mittellinie vier der fünf; das fünfte nur höchstens 16° vom linken Spiegel aus."
+      },
+      "symbols": {
+        "phi": "Winkel eines Punkts um das Scharnier, vom linken Spiegel aus",
+        "phi_out": "Winkel seines Spiegelbilds",
+        "beta": "Winkel des Spiegels um das Scharnier",
+        "r": "Abstand vom Scharnier, des Punkts und seines Bilds",
+        "phi_twice": "Winkel des Bilds nach dem linken und dann dem rechten Spiegel",
+        "alpha": "Winkel zwischen den Spiegeln",
+        "phi_k": "Winkel eines Bilds um das Scharnier",
+        "k": "Ganze Zahl der Drehungen um 2α",
+        "theta": "Winkel des Klotzes vom linken Spiegel aus",
+        "phi_unfolded": "Winkel der Kopie des Klotzes im ausgelegten Bild",
+        "N": "Zahl der Bilder, ohne den Klotz selbst"
+      },
+      "sweet": {
+        "unfold": "Der Trick: Legen Sie die Spiegel aus. Jeder zeigt eine Kopie des Keils zwischen ihnen, und die Kopien liegen um das Scharnier wie Stücke einer Torte, jedes mit seiner Kopie des Klotzes. Die Bilder sind die Kopien innerhalb einer halben Drehung von einem der Spiegel.",
+        "closed": "Geht der Winkel eine gerade Zahl von Malen im Kreis auf, schliessen sich die Stücke genau, und das letzte, genau hinter dem Scharnier, wird von beiden Seiten erreicht. Es ist ein Bild, in der Fuge zwischen beiden Spiegeln zugleich gesehen: darum 360°/α − 1 Bilder, nicht 360°/α.",
+        "between": "Sonst schliessen sich die Stücke nicht, und die Zahl ist eine von zwei Nachbarn, je nachdem, wo der Klotz steht: bei 100° drei oder vier, bei 50° sieben oder acht.",
+        "chart_hint": "Die wenigsten und die meisten Bilder, die der Klotz zwischen den Spiegeln haben kann, über dem Winkel zwischen ihnen, und 360°/α − 1, das beide treffen, wo 360°/α ganz und gerade ist.",
+        "chart": {
+          "most": "Meiste",
+          "fewest": "Wenigste",
+          "rule": "360°/α − 1",
+          "images": "Bilder",
+          "angle": "Winkel zwischen den Spiegeln"
+        }
+      },
+      "computed": {
+        "system": "Keine Zeitschleife: Die Seite zählt die Kopien des Klotzes auf, 2kα ± θ, eine nach der anderen hinter jedem Spiegel, bis eine eine halbe Drehung oder mehr dahinter liegt. Kopien am selben Ort um das Scharnier sind ein Bild. Zahl, Orte und Reflexionen sind exakt, bei jedem Winkel und jedem Ort des Klotzes.",
+        "sight": "Für jedes Bild kreuzt die Gerade vom Auge zu ihm die Kopien der Spiegel; jede Kreuzung ist eine Reflexion an dem Spiegel, dessen Kopie sie ist. An diesen Punkten zurückgefaltet, ist die Gerade der Weg des Lichts: Die Tests halten jeden Knick an das Reflexionsgesetz und die Länge des Wegs an die der Geraden. Das Auge steht an den Vorderkanten der Spiegel, also fällt jede Reflexion auf einen Spiegel. Gerechnet wird in Ihrem Browser, mit denselben Formeln wie im Rechenkern der Seite.",
+        "left_out": "Weggelassen: die dritte Dimension; Klotz und Auge sind von oben gesehen, auf einer Höhe. Der Klotz ist ein Punkt: Ein echter hat eine Grösse, und nahe an einem Spiegel oder hinter dem Scharnier berühren und überdecken sich seine Bilder. Die Spiegel sind vollkommen und dünn: Sie verlieren kein Licht, wo ein echter Spiegel bei jeder Reflexion einige Prozent nimmt und die Bilder weiter hinten dunkler werden; und das Scharnier hat keine Breite."
+      }
+    },
+    "checks": {
+      "cases": {
+        "kaleidoscope": {
+          "right": {
+            "title": "Im rechten Winkel: drei Bilder",
+            "setting": "Spiegel bei 90°, der Klotz 30° vom linken Spiegel.",
+            "reads": "Zwei Spiegel im rechten Winkel erzeugen drei Bilder: zwei aus je einer Reflexion, das dritte aus beiden Spiegeln. N = 360°/90° − 1 = 3.",
+            "why": "Prüft die erste Zahl über die eines einzelnen Spiegels hinaus, mit dem Bild hinter der Ecke, durch beide Spiegel erreicht und einmal gezählt."
+          },
+          "sixty": {
+            "title": "Bei 60°: fünf Bilder",
+            "setting": "Spiegel bei 60°, der Klotz 20° vom linken Spiegel.",
+            "reads": "N = 360°/θ − 1, θ der Winkel zwischen den Spiegeln: 360°/60° − 1 = 5.",
+            "why": "Prüft die Zahl, nach der die Seite fragt: sechs Teile des Kreises, fünf Bilder, der Klotz selbst der sechste."
+          },
+          "eighth": {
+            "title": "Bei 45°: sieben Bilder",
+            "setting": "Spiegel bei 45°, der Klotz 15° vom linken Spiegel.",
+            "reads": "Ist 360°/θ eine ganze gerade Zahl, ist n = 360°/θ − 1: 360°/45° − 1 = 7.",
+            "why": "Prüft die Zahl vier Reflexionen tief."
+          },
+          "twelfth": {
+            "title": "Bei 30°: elf Bilder",
+            "setting": "Spiegel bei 30°, der Klotz 10° vom linken Spiegel.",
+            "reads": "Ist 360°/θ eine ganze gerade Zahl, ist n = 360°/θ − 1: 360°/30° − 1 = 11.",
+            "why": "Prüft den engsten der vier Winkel, sechs Reflexionen tief, wo eine Kopie zu viel oder zu wenig sofort auffiele."
+          },
+          "odd": {
+            "title": "Bei 72°: ein ungerader Teil des Kreises",
+            "setting": "Spiegel bei 72°, der Klotz 24° vom linken Spiegel, neben der Mittellinie.",
+            "reads": "Ist 360°/θ eine ganze ungerade Zahl und der Gegenstand neben der Winkelhalbierenden, ist n = 360°/θ: 360°/72° = 5.",
+            "why": "Prüft den ungeraden Fall der Regel: so viele Bilder wie Teile des Kreises, nicht eines weniger, solange der Klotz neben der Mittellinie steht."
+          },
+          "turned": {
+            "title": "Zwei Reflexionen: eine Drehung um 2α",
+            "setting": "Spiegel bei 60°, der Klotz 20° vom linken Spiegel; das Bild, dessen Licht erst den linken, dann den rechten Spiegel trifft.",
+            "reads": "Eine Spiegelung an einer Achse und dann an einer zweiten ist eine Drehung um den doppelten Winkel zwischen ihnen: von θ = 20° nach θ + 2α = 140° um das Scharnier.",
+            "why": "Prüft, wo ein Bild steht, nicht nur, wie viele es sind: auf dem Kreis durch den Klotz, um 120° von ihm weitergedreht."
+          }
+        }
+      },
+      "symbols": {
+        "kaleidoscope_N": "Zahl der Bilder, ohne den Gegenstand selbst",
+        "kaleidoscope_alpha": "Winkel zwischen den Spiegeln",
+        "kaleidoscope_phi": "Winkel des Bilds um das Scharnier, vom linken Spiegel aus",
+        "kaleidoscope_theta": "Winkel des Klotzes vom linken Spiegel aus"
+      }
+    }
+  }
+}

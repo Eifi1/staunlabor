@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "drum": {
+      "at": {
+        "membrane": "Egy 30 cm átmérőjű kerek membrán feszesen ki van feszítve egy gyűrűre. Másodpercenként több mint százszor rezeg, túl gyorsan a szemnek: csak vibrálást látunk.",
+        "lamp": "A sötétben csak egy villanólámpa világítja meg, amelynek ütemét Ön állítja be. Ha majdnem olyan gyakran villan, ahogy a membrán rezeg, a membrán lassan rezegni látszik; ha pontosan olyan gyakran, megdermed. Ekkor látszik a mintája: álló gyűrűk és küllők.",
+        "strike": "Dobverővel megütve a membrán egyszerre sokféle formában rezeg. Meg lehet-e dermeszteni akkor is?"
+      },
+      "view_top": "A membrán felülről",
+      "view_mesh": "A membrán ferdén oldalról",
+      "view_ladder": "A membrán hangjai a legmélyebb egész számú többszöröseivel szemben",
+      "view_trick": "Milyen gyorsnak látszik minden rezgés, ha a lámpa a legmélyebb hangon villan",
+      "play": {
+        "title": "A membrán a villanólámpa alatt",
+        "hint": "Válasszon egy módust, vagy koppintson a membránra, hogy ott megüsse. Vigye a lámpát a hang közelébe: a mozgás lelassul, végül megáll.",
+        "excitation": "Gerjesztés",
+        "excitations": {
+          "mode": "Egy módus",
+          "strike": "Megütve"
+        },
+        "mode": "Módus (átmérők, körök)",
+        "in_time": "Ütemre villanni",
+        "slower": "1 Hz-cel lassabban",
+        "lamp": "Villanás másodpercenként",
+        "lamp_hint": "Az oldal 217 Hz-ről indul. Írjon be egy számot, hogy pontosan eltalálja. A jel a választott módus hangját mutatja: ha a lámpa ilyen gyakran, feleannyiszor vagy harmadannyiszor villan, a módus áll.",
+        "tension": "Feszítés",
+        "tension_hint": "Az oldal a perem méterére jutó 400 N-ról indul. Négyszer annyi minden hangot megkétszerez; a lámpa ott marad, ahol van.",
+        "strike_at": "Az ütés helye, távolság a középponttól",
+        "strike_hint": "Középen megütve csak a gyűrűk rezegnek. A 43,6 %-os jel a (0, 2) módus csomóköre: ott megütve ez a módus hiányzik.",
+        "tone": "A módus hangja",
+        "ratio": "A legmélyebb hányszorosa",
+        "seen": "Látszólagos rezgés",
+        "still": "áll",
+        "speed": "Hullámsebesség",
+        "none": "egy módus sem",
+        "caption": "Úgy rajzolva, ahogy a villanások mutatják a membránt: a kép a következő villanásig megmarad. Piros, ahol emelkedik, kék, ahol süllyed, szaggatottan a csomóvonalak. A kitérés erősen túlzott.",
+        "status": {
+          "mode": "({{m}}, {{n}}) módus, {{hz}} Hz; villanások másodpercenként: {{lamp}}. A membrán látszólagos rezgése: {{seen}} Hz.",
+          "still": "({{m}}, {{n}}) módus, {{hz}} Hz; villanások másodpercenként: {{lamp}}. A membrán áll.",
+          "struck": "Megütve a sugár {{at}} százalékánál. Áll: {{still}}. A legmélyebb többi módus látszólagos rezgése: {{others}} Hz."
+        }
+      },
+      "ladder": {
+        "axis": "hang / legmélyebb",
+        "caption": "A 17 legmélyebb módus hangjai a legmélyebb többszöröseiként; szaggatottan az egész számú többszörösök, ahol egy húr felhangjai vannak. Pirossal a választott módus. Megütés után minden vonal olyan magas, amilyen erősen a módusa rezeg (négyzetes közép a membránon, a legerősebb teljes)."
+      },
+      "trick": {
+        "axis_seen": "látszólagos / legmélyebb",
+        "axis_tone": "hang / legmélyebb",
+        "caption": "Milyen gyorsan látszik rezegni minden rezgés, ha a lámpa a legmélyebb hang ütemére villan, annak arányában; jobbra a hangja a legmélyebb többszöröseként. Üres: egy húr felhangjai, mind nullán. Teli: a membrán hangjai. Szaggatott: a fogak, amelyeken minden hang fekszik."
+      },
+      "model": {
+        "intro": "Az oldal membránja 30 cm átmérőjű, négyzetméterenként 0,25 kg, és a perem méterére 400 N-nal van feszítve. A hullámok 40 m/s-mal futnak rajta.",
+        "wave": "Az ideális membránnak nincs saját merevsége; csak a feszítés húzza vissza, és a peremen rögzített. Kis kitérése a hullámegyenletnek engedelmeskedik, a hullámok a feszítés és a felületi tömeg hányadosának gyökével futnak.",
+        "modes_intro": "Polárkoordinátákban szétválasztva vannak rezgések, amelyek megtartják alakjukat: a módusok. Az (m, n) módusnak m csomóátmérője és n csomóköre van, a peremet is számolva.",
+        "modes": "Minden módus a saját frekvenciáján rezeg. Hogy a perem álljon, j_mn-nek a J_m Bessel-függvény n-edik zérushelyének kell lennie.",
+        "bessel": "A Bessel-függvény hatványsorként. Az oldal addig összegzi, amíg egy tag már nem változtat az összegen.",
+        "zeros": "Első zérushelyei: j₀₁ = 2,405, j₁₁ = 3,832, j₂₁ = 5,136, j₀₂ = 5.520. Ezért a membrán hangjai 1 : 1,593 : 2,136 : 2,295 : 2,653 : 2,917 arányban állnak, nem egész számok, mint egy húrnál. Az oldal membránján az első négy 102,1, 162,6, 218,0 és 234,3 Hz. Az oldal a legmélyebb hang ötszöröse alatti 17 módust mutatja.",
+        "rings": "A belső csomókörök a sugár j_mk/j_mn-szeresénél vannak: a (0, 2) módus gyűrűje 0,436-nál, az (1, 2) módusé 0,546-nál. Az m csomóátmérő a kört 2m egyenlő részre osztja. Négyszeres feszítés minden hangot megkétszerez.",
+        "lamp": "A szem csak a villanásokkor látja a membránt. Egy f frekvenciájú rezgés, másodpercenként f_s-szer megvilágítva, villanásról villanásra pontosan úgy néz ki, mint egy f − n·f_s frekvenciájú, bármely n egész számra. Egy állórezgésnek nincs iránya; a szem a leglassabbat látja.",
+        "strobe": "A látszólagos frekvencia. Az elején a (2, 1) módus 217,96 Hz-cel rezeg, a lámpa 217-et villan: a membrán másodpercenként 0,96-szor látszik rezegni. Áll, ha f az f_s egész számú többszöröse: 217,96 Hz-nél, a felénél, 108,98 Hz-nél, és a harmadánál, 72,65 Hz-nél.",
+        "strike_intro": "A dobverő ütése egy pontban löki meg a membránt. Minden módus annyit kap belőle, amennyit ott maga kitér, osztva a normájával és a hangjával, és nulláról szinuszként rezeg. Ez a módusok ortogonalitásából következik; az oldal forrásai nem így írják.",
+        "strike": "Milyen erősen rezeg minden módus az ütés után; a szöget az ütés helyén átmenő átmérőtől mérjük. Négyzetes középként mérve a membránon: középen megütve csak a gyűrűk (m = 0) rezegnek, 1 : 0,66 : 0,53 : 0,46 arányban. A sugár 0,436-szorosánál a (0, 2) módus hiányzik. Fél sugárnál az (1, 1) a (0, 1) 99 %-ával rezeg."
+      },
+      "computed": {
+        "system": "Az oldalnak nincs szüksége időbeli ciklusra: a hangok, az alakok és a kép zárt képletek, amelyeket a böngészője ugyanazokkal a képletekkel számol, mint az oldal számítómagja.",
+        "eigen": "A módusok a Laplace-operátor sajátfüggvényei a körlapon, a peremen nullák; sajátértékeik (j_mn/a)². Minden módus egy csillapítatlan rezgő a saját körfrekvenciájával.",
+        "series": "A Bessel-függvényt hatványsorként összegezzük, minden tagot az előzőből; az oldal tartományán 10⁻¹² pontossággal teljesíti a Bessel-féle rekurziót, J_(m−1) + J_(m+1) = (2m/x)·J_m. Zérushelyeit az oldal 0,25-ös lépésekben keresi egy előjelváltásig, majd addig felezi az intervallumot, amíg már nem lehet.",
+        "drawing": "A membránt az utolsó villanáskor rajzoljuk; a kép a következőig megmarad. Ha a lámpa gyakrabban villan, mint ahány képet a képernyő mutat, a legutóbbi villanást látjuk. A kitérés erősen túlzott: egy módus egymagában a legmagasabb pontján teljes színű. Megütés után az összes módus legnagyobb kitérése számít, négyzetesen összeadva; a ritka helyek, ahol ennél nagyobb, teljes színűek maradnak.",
+        "left_out": "Kimaradt: minden veszteség (megütve a membrán itt örökké szól); a membrán fölötti és alatti levegő, amelyet mozgatnia kell, és saját merevsége, amelyek egy igazi dob hangjait egyaránt eltolják; olyan nagy kitérések, amelyeknél a feszítés változik; a gyűrű engedése; egy villanás időtartama; ütés után minden módus a legmélyebb hang ötszöröse fölött; és hogy a kiállítási tárgy hogyan hajtja a membránját."
+      },
+      "sweet": {
+        "trick": "A trükk: a lámpa megdermeszt egy rezgést, ha az két villanás között egész számszor jár oda-vissza. Egy húr felhangjai az alaphang egész számú többszörösei: ha a lámpa az alaphangon villan, mind megállnak, és az egész húr megdermed.",
+        "numbers": "A dobhártya hangjai nem egész számú többszörösök: a legmélyebb 1,593-, 2,136-, 2,295-szöröse … Ha a lámpa a legmélyebb hangon villan, csak az áll meg. Az (1, 1) módus ekkor másodpercenként 41,5-ször látszik rezegni, a (2, 1) 13,8-szor, a (0, 2) 30,2-szer: a megütött membrán tovább remeg. Egyszerre mindig csak egy módust lehet megállítani."
+      },
+      "symbols": {
+        "u": "a membrán kitérése",
+        "t": "idő",
+        "c": "hullámsebesség",
+        "a": "a membrán sugara, a peremig",
+        "phi": "szög a középpont körül",
+        "T": "feszítés, erő a perem egy méterére",
+        "sigma": "felületi tömeg",
+        "m": "csomóátmérők száma",
+        "n": "csomókörök száma, a peremet is számolva",
+        "Jm": "m-edrendű elsőfajú Bessel-függvény",
+        "jmn": "J_m n-edik zérushelye",
+        "r": "távolság a középponttól",
+        "fmn": "az (m, n) módus hangja",
+        "x": "a függvény argumentuma",
+        "k": "a tag sorszáma",
+        "fseen": "látszólagos frekvencia",
+        "f": "a rezgés frekvenciája",
+        "fs": "villanás másodpercenként",
+        "ns": "az f/f_s-hez legközelebbi egész szám",
+        "bmn": "az (m, n) módus kitérése az ütés után, az ütés erősségétől eltekintve",
+        "rho0": "az ütés helye: távolság a középponttól a sugár arányában",
+        "Nmn": "a módus négyzete, az 1 sugarú körlapon összegezve",
+        "eps": "integrál a szög szerint: π csomóátmérők nélkül, π/2 velük",
+        "shape": "(m, n) módus",
+        "kmn": "a módus hullámszáma, sajátértékének gyöke",
+        "q": "a módus kitérése az időben",
+        "omega": "a módus körfrekvenciája"
+      }
+    },
+    "checks": {
+      "cases": {
+        "drum": {
+          "first_zero": {
+            "title": "J₀ első zérushelye: 2,40483",
+            "setting": "A (0, 1) módus, a membrán, mint az elején.",
+            "reads": "Az elsőfajú Bessel-függvény hatványsorként írható: J_α(x) = Σ (−1)^m/(m!·Γ(m + α + 1))·(x/2)^(2m+α). J₀ első zérushelyei körülbelül 2,40483, 5,52008 és 8.65373.",
+            "why": "Az oldal sorát és keresését ellenőrzi: az első zérushely, amelyet felezéssel talál, a táblázatbeli, öt tizedesjegyre."
+          },
+          "fundamental": {
+            "title": "A legmélyebb hang: 102,064 Hz",
+            "setting": "A (0, 1) módus az oldal membránján: sugár 15 cm, 400 N a perem méterére, 0,25 kg négyzetméterenként.",
+            "reads": "A hullámsebesség c = √(N*_rr/(ρh)): a peremen méterenként ható feszítés osztva a felületi tömeggel, a sűrűség és a vastagság szorzatával. A módusok az ω_mn = α_mn·c/a körfrekvenciákkal rezegnek, α_mn J_m zérushelyei; a forrás szerint α₀₁ = 2.40483.",
+            "why": "Az oldal legmélyebb hangját ellenőrzi a forrás képleteivel. Kézzel: c = √(400/0,25) = 40 m/s, f = ω/(2π) = 2,40483 · 40/(2π · 0,15) = 102,064 Hz."
+          },
+          "ratio_11": {
+            "title": "A második hang: a legmélyebb 1,593-szorosa",
+            "setting": "Az (1, 1) módus: egy csomóátmérő és a perem.",
+            "reads": "A forrás szerint α₁₁ = 3,83171 és α₀₁ = 2,40483; a frekvenciák úgy aránylanak, mint a zérushelyek. Russell: az (1,1) módus frekvenciája a (0,1) módusénak 1,593-szorosa.",
+            "why": "Ellenőrzi, hogy a második hang nem a legmélyebb egész számú többszöröse; ebben különbözik a dob a húrtól. Kézzel: 3,83171/2,40483 = 1.59334."
+          },
+          "ratio_02": {
+            "title": "A gyűrű: a legmélyebb hang 2,295-szöröse",
+            "setting": "A (0, 2) módus: nincs átmérő, egy gyűrű és a perem.",
+            "reads": "A forrás szerint α₀₂ = 5.52008. Russell: a (0,2) módus frekvenciája a (0,1) módusénak 2,295-szöröse.",
+            "why": "A gyűrűs módus hangját ellenőrzi. Kézzel: 5,52008/2,40483 = 2.29541."
+          },
+          "nodal_ring": {
+            "title": "A (0, 2) módus csomóköre: a sugár 0,436-szorosa",
+            "setting": "A (0, 2) módus; szaggatottan a belső csomóköre.",
+            "reads": "A (0, 2) módusnak két csomóköre van: a perem és egy a középponttól 0,436·a távolságban, a a sugár (Russell). Alakja J₀(α₀₂·r/a), a zérushelyek J₀ zérushelyei.",
+            "why": "A rajz csomóvonalait ellenőrzi: a belső kör a sugár α₀₁/α₀₂ = 2,40483/5,52008 = 0,43565-szörösénél van.",
+            "step": "A J₀(α₀₂·r/a) alak belül ott nulla, ahol argumentuma eléri J₀ első zérushelyét: α₀₂·r/a = α₀₁, tehát r/a = α₀₁/α₀₂. Egyik forrás sem írja le ezt a hányadost; Russell az eredményét adja meg, 0.436."
+          },
+          "strobe": {
+            "title": "A lámpa alatt: másodpercenként 0,96-szor",
+            "setting": "Az oldal, ahogy indul: a (2, 1) módus, a lámpa másodpercenként 217-et villan.",
+            "reads": "Mintavételezve egy valós rezgésnek |f + N·f_s| aliasfrekvenciái vannak; a szokásos rekonstrukció a legkisebbet adja. Egy tárgy, amely másodpercenként 60-at fordul, és másodpercenként 60 villanás világítja meg, állni látszik.",
+            "why": "Azt ellenőrzi, milyen gyorsan látszik rezegni a membrán a lámpa alatt az elején. Kézzel: f₂₁ =5,13562 · 40/(2π · 0,15) = 217,9625 Hz; az összes |217,9625 + N · 217| Hz közül 0,9625 Hz a legkisebb. A forrás kerekített zérushelye ezt 10⁻⁴ Hz-cel tolja el.",
+            "step": "Az első forrás megadja egy valós rezgés aliasfrekvenciáit, és hogy a rekonstrukció a legkisebbet veszi; a második, hogy a minden villanáskor egyforma kép állni látszik. Egy módus rezgése, cos(2π·f·t), a villanásokkor ugyanaz, mint a legkisebb aliasfrekvenciájú; a szem a képeket ebbe a lassú rezgésbe illeszti."
+          }
+        }
+      },
+      "symbols": {
+        "drum_J0": "nulladrendű Bessel-függvény",
+        "drum_j01": "J₀ első zérushelye",
+        "drum_f01": "a membrán legmélyebb hangja",
+        "drum_omega": "a módus körfrekvenciája",
+        "drum_alpha": "a Bessel-függvény zérushelye, ahogy a forrás megadja",
+        "drum_c": "hullámsebesség",
+        "drum_a": "a membrán sugara",
+        "drum_T": "feszítés a perem egy méterére",
+        "drum_sigma": "felületi tömeg",
+        "drum_fmn": "az (m, n) módus hangja",
+        "drum_r": "a belső csomókör sugara",
+        "drum_fseen": "látszólagos frekvencia",
+        "drum_N": "egész szám",
+        "drum_fs": "villanás másodpercenként"
+      }
+    }
+  }
+}

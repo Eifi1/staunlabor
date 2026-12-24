@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "tiles": {
+      "at": {
+        "wall": "On the wall, black and white squares in turn, row upon row, each row shifted by half a tile against the one below, with narrow grey mortar lines between them. The lines are straight and parallel – and yet they look slanted: one rises, the next falls, like long wedges.",
+        "change": "The rows can be shifted until the tiles form stripes or a chessboard, and the mortar can be made lighter or darker. With stripes and with the chessboard the lines run straight, with white or black mortar nearly so.",
+        "ruler": "Lay a ruler along a mortar line: it is straight. Take it away, and the line tilts again."
+      },
+      "view_wall": "The wall with its tiles and mortar",
+      "view_close": "The framed mortar line up close, drawn four times taller than wide",
+      "view_filtered": "The framed mortar line up close, filtered as by the eye's first cells",
+      "play": {
+        "title": "The wall",
+        "hint": "Shift the lower row, make the mortar lighter or darker and lay the ruler on. The second picture shows the framed mortar line up close: as it is, or filtered as the eye's first cells pass it on.",
+        "caption_wall": "The wall; framed, the mortar line the second picture shows enlarged",
+        "caption_close": "The mortar line up close, four times taller than wide",
+        "caption_filtered": "Filtered: bright where the picture is lighter than its surroundings, dark where darker; the line shows the model's tilt, four times steeper",
+        "filtered": "Filtered picture",
+        "filtered_hint": "Shows the mortar line as the eye's first cells pass it on: as the difference of two Gaussian bells.",
+        "ruler": "Lay a ruler on",
+        "ruler_hint": "A straight ruler along a mortar line; drag it to another.",
+        "offset": "Shift of the lower row",
+        "offset_hint": "How far the row below the framed line is shifted to the right against the row above: 0 gives stripes, 1 a chessboard.",
+        "tile_unit": "tiles",
+        "grey": "Lightness of the mortar",
+        "grey_hint": "How much light the mortar sends back, compared with the white tiles: 0 % is black, 100 % white."
+      },
+      "status": {
+        "rises": "In the model the framed line rises to the right by {{tilt}}°; the lines above and below it fall as much: wedges.",
+        "falls": "In the model the framed line falls to the right by {{tilt}}°; the lines above and below it rise as much: wedges.",
+        "straight": "In the model the mortar lines run straight."
+      },
+      "figures": {
+        "tilt": "Tilt of the framed line",
+        "wedge": "Wedge between two lines",
+        "arcmin": "Mortar width on Gregory and Heard's wall"
+      },
+      "chart": {
+        "hint": "The model's tilt at every lightness of the mortar, from black to white, for your shift and mortar width.",
+        "tilt": "Tilt",
+        "grey": "Lightness of the mortar",
+        "now": "You"
+      },
+      "change": {
+        "title": "Change the mortar",
+        "hint": "How wide the mortar lines are, compared with the height of a tile. Wide mortar turns the model's tilt round.",
+        "mortar": "Mortar width",
+        "mortar_hint": "The mortar's width as a percentage of a tile's height. Gregory and Heard's tiles were 7.5 cm tall, seen from 2 m.",
+        "chart_hint": "The model's tilt at every mortar width, for your shift and lightness. Where the curve falls below naught, the framed line tilts the other way in the model.",
+        "width": "Mortar width"
+      },
+      "model": {
+        "intro": "The eye's first cells do not report the light at a place but how much lighter or darker it is than its surroundings. The model (Morgan and Moulden, 1986) filters the picture of the wall that way and looks at what becomes of the grey mortar line.",
+        "dog": "Each cell counts a small spot positively and a larger ring round it negatively: the difference of two Gaussian bells, which together add up to nothing. An even surface therefore gives naught.",
+        "blur": "The wall is made of rectangles, tiles and mortar lines. A Gaussian bell spreads a rectangle into the product of two error functions, one across and one up; so the filtered picture is exact at every place.",
+        "middle": "In the middle of a mortar line between two black tiles, far from any white one: the share of the inner bell that falls on the line, less that of the outer one, times its lightness.",
+        "pieces": "Filtered, a grey mortar line falls apart into short bright and dark pieces: bright where it runs between two black tiles, dark between two white ones. Where a black and a white tile meet across it, offset, the pieces lie aslant, further right at the top than at the bottom: a 'twisted cord', as Fraser drew it in 1908. The model measures how aslant they lie.",
+        "lean": "Each bright piece counts +1, each dark one −1, by its area at its centroid. D says where along the line the pieces lie, C how that place moves from the line's lower edge to its upper one. θ is the tilt; positive, the line rises to the right.",
+        "numbers": "On this page's wall (shifted by half a tile, the mortar half as light as the white tiles, 4 % of a tile wide) the framed line rises by 1.09° in the model, the next falls as much: wedges of 2.19°. In the middle of the line between two black tiles the filter gives 0.107. With black or white mortar 0.008° are left, not a hundredth of it; with stripes and with the chessboard, nothing. Wider than 5.7 % of a tile, 7.3′ on Gregory and Heard's wall, the model's tilt turns round."
+      },
+      "symbols": {
+        "K": "weight with which a cell counts the light at the distance r, per tile height squared",
+        "r": "distance from the cell's middle, in tile heights",
+        "sigma_c": "width of the inner bell: 2 % of a tile's height",
+        "sigma_s": "width of the outer bell: 1.6 times as wide",
+        "F": "filtered picture: positive lighter than the surroundings, negative darker",
+        "L": "lightness of a rectangle, tile or mortar: 0 black, 1 white",
+        "B": "share of a Gaussian bell about x that falls on the stretch from a to b",
+        "xy": "place on the wall, across and up, in tile heights",
+        "ab": "ends of a rectangle, across or up, in tile heights",
+        "F_middle": "filtered picture in the middle of a mortar line between two black tiles",
+        "g": "lightness of the mortar: 0 black, 1 white",
+        "L_d": "lightness of the black tiles: 0",
+        "w": "width of the mortar line, in tile heights",
+        "theta": "the model's tilt of the line, positive rising to the right",
+        "DC": "sums over the pieces: where they lie, and how that moves across the line's width",
+        "s_k": "+1 for a bright piece, −1 for a dark one",
+        "A_k": "area of a part of a piece, in tile heights squared",
+        "xy_k": "centroid of the part: along the line and above its middle, in tile heights",
+        "kappa": "π per tile height: one turn over two tiles, black and white",
+        "x_erf": "the place where the error function is taken",
+        "n": "number of the series' term",
+        "dx": "how far evenly slanting pieces move to the right from the line's lower edge to its upper one, in tile heights"
+      },
+      "sweet": {
+        "cords": "The illusion is not in the wall but in the first step of seeing: the cells report differences from the surroundings, and so a straight grey mortar line becomes a chain of slanting bright and dark pieces. Seeing joins them into one line that lies aslant as they do.",
+        "grey": "That takes grey mortar: only grey mortar turns bright between black tiles and dark between white ones. A white mortar line is lighter than its surroundings almost everywhere, a black one darker; but for specks at the tiles' corners there are no pieces that could lie aslant, and the line runs all but straight.",
+        "offset": "And it takes the offset: stripes and the chessboard are their own mirror images, where a tilt to the right would have one as large to the left beside it. In between, on this page's wall, the framed line always tilts the same way, most at a little over half a tile – as Gregory and Heard saw it: no sudden switch when the rows are shifted across the middle.",
+        "chart_hint": "The model's tilt at every shift, from stripes (0) to the chessboard (1), for your mortar.",
+        "offset_axis": "Shift (tiles)"
+      },
+      "computed": {
+        "system": "No time step and no differential equation: the filtered picture is a sum of closed forms, the tilt a sum over it. The page computes the error function itself, by a series of positive terms only, the same in the browser as in the Python model; from x = 6 on it is 1 to within 2·10⁻¹⁷.",
+        "series": "The error function as a series of positive terms: nothing cancels, and each term follows from the one before by one multiplication and one division.",
+        "grid": "The framed line is read on a grid: one period, two tiles long, in 200 cells, its width in 16. Each cell is cut about its middle into four triangles, the filtered picture taken as linear on them and each triangle cut where it changes sign (Marr and Hildreth's zero crossings); what is less than a billionth from naught counts as neither bright nor dark. Mirrored, the grid is the same, so stripes and the chessboard give exactly naught.",
+        "even": "What θ means: for pieces that slant evenly, shifted by Δx from the line's lower edge to its upper one, θ is the tilt of the long axis of a piece one tile long.",
+        "left_out": "Left out, and said: how strongly people see the tilt – the model gives the direction and where it vanishes; its angle is the pieces' slant, not a measured illusion. The step from the pieces to the line seen, which seeing takes over many pieces; Kitaoka and colleagues found that a round filter did not reliably give twisted cords for their figures. The eye's optics, its many filter sizes at once, and the distance: the filter here has one size against the tiles. And the slight tilt people still see with thin black lines (Münsterberg's figure): the model loses it."
+      }
+    },
+    "checks": {
+      "cases": {
+        "tiles": {
+          "uniform": {
+            "title": "Evenly black: the filter gives naught",
+            "setting": "Black mortar; read in the middle of a mortar line between two black tiles, a quarter of a tile from the nearest white one.",
+            "reads": "The difference of two Gaussian bells sums to naught; to an even surface it gives no response.",
+            "why": "Checks that the inner and the outer bell weigh the same: were one heavier, an evenly black place would leave a rest, and every mortar line would stand on a false base.",
+            "step": "Black mortar between black tiles: as far as the filter reaches, everything is black. The white tiles lie a quarter of a tile away, 12.5 widths of the inner bell; what of the outer one still reaches there is under 10⁻¹⁴."
+          },
+          "filter": {
+            "title": "The middle of a grey line between black: 0.107",
+            "setting": "The page's wall: shifted by half a tile, the mortar half as light as white, 4 % of a tile wide; read in the middle of the line between two black tiles.",
+            "reads": "The probability that a normally distributed quantity lies between L_a and L_b is ½(erf((L_b − μ)/(√2σ)) − erf((L_a − μ)/(√2σ))); the difference of two Gaussian bells is the one less the other, and Marr and Hildreth's ratio of their widths is 1.6.",
+            "why": "Checks the filtered picture itself, with the standard library's error function instead of the page's series: a wrong factor √2, the bells swapped or a wrong width would move the value.",
+            "step": "Along the line everything falls on it, across it each bell's share erf(w/(2√2σ)); the tiles beside it are black, 0. With w = 0.04, σ_c = 0.02 and σ_s = 0.032: 0.5·(erf 0.7071 − erf 0.4419) = 0.5·(0.6827 − 0.4680) = 0.107."
+          },
+          "grey": {
+            "title": "Black or white mortar: hardly any tilt",
+            "setting": "The page's wall with black mortar; compared with white and with grey.",
+            "reads": "Gregory and Heard: the distortion occurs only when the mortar's luminance lies between those of the dark and the light tiles, or is not much darker or lighter. Nematzadeh and Powers found only very minor tilts for black and white mortar in their filter model.",
+            "why": "Checks the heart of the illusion: black mortar is darker than its surroundings almost everywhere, white mortar lighter, and there are no pieces to lie aslant. Were the model to count mere rounding remains as pieces, a tilt would be left.",
+            "step": "Measured is the larger of the two tilts, divided by the one with grey mortar: 0.008° against 1.09°, 0.0075. A hundredth is allowed; the rest comes from specks at the white tiles' corners."
+          },
+          "stripes": {
+            "title": "Stripes and chessboard: no tilt",
+            "setting": "The page's wall without a shift (stripes); compared with a tile's shift (a chessboard).",
+            "reads": "The lines between staggered rows of dark and light rectangles appear sloped; the wedges reverse when alternate rows are pushed across half a cycle.",
+            "why": "Checks the measurement itself: stripes and the chessboard are their own mirror images. Were the model to measure a tilt that does not come from the pieces, from its grid say, it would be left here.",
+            "step": "Mirrored (x → −x), a tilt θ becomes −θ. Stripes are their own mirror image about a tile's middle, the chessboard about the edge between two tiles; so θ = −θ = 0. The page's grid, mirrored about the same place, is the same."
+          },
+          "wide": {
+            "title": "Wide mortar: the tilt turns round, at 7.3′",
+            "setting": "The page's wall with mortar 6 % of a tile wide.",
+            "reads": "Gregory and Heard: the distortion occurs only with narrow mortar lines, no wider than about 10 minutes of arc, or it is lost; their tiles were 7.5 cm tall, seen from 2 m. From Morgan and Moulden's filter Earle and Maskell predicted that the tilt reverses for mortar wide enough, and showed it.",
+            "why": "Checks the filter's size against the wall: were it much larger or smaller, the tilt would end at quite other widths. A third is allowed: 'about', and the model has one filter size only.",
+            "step": "Sought is the mortar width at which the model's tilt passes naught, by halving between 5 % and 6 % of a tile: 5.68 %. On a tile 7.5 cm tall that is 4.26 mm, seen from 2 m 7.3′."
+          }
+        }
+      },
+      "symbols": {
+        "tiles_F": "filtered picture",
+        "tiles_K": "difference of the two Gaussian bells",
+        "tiles_L": "lightness, the same everywhere",
+        "tiles_g": "lightness of the mortar: 0.5",
+        "tiles_Ld": "lightness of the black tiles: 0",
+        "tiles_w": "width of the mortar line, in tile heights",
+        "tiles_sigma": "widths of the inner and the outer bell: 0.02 and 0.032 tile heights",
+        "tiles_theta": "the model's tilt of the line at the lightness g or the shift s",
+        "tiles_grey": "lightness of the mortar: 0 black, ½ grey, 1 white",
+        "tiles_s": "shift of the lower row, in tiles",
+        "tiles_wstar": "mortar width at which the model's tilt passes naught, in tile heights",
+        "tiles_hd": "height of a tile and distance of the eye: 7.5 cm and 2 m"
+      }
+    }
+  }
+}

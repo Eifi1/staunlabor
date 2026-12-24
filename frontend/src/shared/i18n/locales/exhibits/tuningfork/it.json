@@ -1,0 +1,191 @@
+{
+  "experiments": {
+    "tuningfork": {
+      "at": {
+        "fork": "Un grande diapason d’acciaio, con rebbi lunghi mezzo metro e spessi quattro centimetri, sta sul suo gambo. Vibra circa 130 volte al secondo.",
+        "strike": "Colpito con un martelletto duro, suona metallico: alla fondamentale si aggiungono armonici acuti che non si accordano con essa. Si spengono presto e resta un suono puro.",
+        "turn": "Chi fa girare il diapason che suona attorno al gambo vicino all’orecchio lo sente forte in alcune direzioni e quasi per niente in altre."
+      },
+      "view_fork": "Il diapason di lato, con la flessione di ogni modo",
+      "view_field": "Il diapason dall’alto, con il suo campo sonoro",
+      "view_spectrum": "I tre suoni all’orecchio",
+      "view_trick": "Come si spengono i tre suoni dopo un colpo duro",
+      "play": {
+        "title": "Il diapason all’orecchio",
+        "hint": "Toccate un rebbio per colpirlo lì, oppure scegliete un martelletto. Poi girate il diapason davanti all’orecchio e cercate le direzioni silenziose.",
+        "mallet": "Martelletto",
+        "mallets": {
+          "soft": "Gomma (morbido)",
+          "hard": "Metallo (duro)"
+        },
+        "strike": "Colpire",
+        "quiet": "Verso la direzione più silenziosa",
+        "at": "Punto del colpo, frazione del rebbio dalla forcella",
+        "at_hint": "La pagina comincia in punta. Il segno a 78,3 % è il nodo del suono metallico: colpito lì, manca.",
+        "length": "Lunghezza dei rebbi",
+        "length_hint": "La pagina comincia con 50 cm, spessi 4 cm: 130,0 Hz. Lungo il doppio suona quattro volte più grave; per 128 Hz servono 50,4 cm.",
+        "distance": "Distanza dell’orecchio",
+        "distance_hint": "Misurata dal centro tra i rebbi. I segni: 5 cm, vicino all’orecchio, e 70 cm, un braccio.",
+        "turn": "Rotazione del diapason davanti all’orecchio",
+        "turn_hint": "0°: l’orecchio sta sulla linea che passa per i due rebbi; 90°: di traverso. Il segno a 45° sta esattamente in mezzo.",
+        "fundamental": "Fondamentale",
+        "clang": "Suono metallico",
+        "times": "{{ratio}} volte la fondamentale",
+        "decay": "Tempo di smorzamento, fondamentale",
+        "decay_clang": "Tempo di smorzamento, suono metallico",
+        "pure": "Puro dopo",
+        "kr": "k·r della fondamentale",
+        "at_ear": "Fondamentale all’orecchio",
+        "quietest": "Direzione più silenziosa",
+        "caption": "A sinistra il diapason di lato, in scala: su ogni rebbio la flessione di ogni modo, ampia quanto vibra ora, molto esagerata (la fondamentale spessa); cerchi: i nodi del suono metallico e del terzo modo. A destra il diapason dall’alto, l’orecchio a destra: quanto sono forti la fondamentale (superficie) e il suono metallico (tratteggiato) in ogni direzione alla distanza dell’orecchio, rispetto alla direzione dei rebbi; il punto: la fondamentale all’orecchio.",
+        "sound_hint": "Suona i tre toni forti quanto sono ora all’orecchio; un tono sopra i 4 kHz resta muto.",
+        "status": {
+          "ringing": "{{t}} s dopo il colpo: il suono metallico {{clang}} dB, il terzo modo {{third}} dB rispetto alla fondamentale. Puro da {{pure}} s.",
+          "pure": "{{t}} s dopo il colpo: puro. Si sente solo la fondamentale, {{hz}} Hz; gli armonici stanno oltre 40 dB sotto.",
+          "ear": "L’orecchio a {{r}}, il diapason girato di {{turn}}°: la fondamentale {{db}} dB rispetto alla direzione dei rebbi."
+        }
+      },
+      "spectrum": {
+        "axis_db": "dB",
+        "caption": "Ogni barra alta quanto il modo suona ora all’orecchio, rispetto alla fondamentale al momento del colpo nella direzione dei rebbi; sotto, la sua frequenza in Hz. Tratteggiato: 40 dB sotto la fondamentale. Quando entrambi gli armonici stanno sotto, il suono conta come puro."
+      },
+      "trick": {
+        "axis_db": "dB",
+        "pure": "puro dopo {{s}} s",
+        "caption": "Colpito forte in punta e ascoltato a 5 cm nella direzione dei rebbi: quanto è forte ogni modo nei primi tre secondi. In decibel ognuno cade in linea retta, tanto più ripida quanto più alto vibra. Tratteggiato: da qui entrambi gli armonici stanno oltre 40 dB sotto la fondamentale."
+      },
+      "model": {
+        "intro": "Il diapason della pagina è d’acciaio (200 GPa, 7900 kg/m³), con rebbi lunghi 50 cm e spessi 4 cm. Ogni rebbio è una trave, incastrata alla forcella e libera in punta; nei modi che si sentono i due rebbi si muovono sempre l’uno contro l’altro.",
+        "beam": "L’equazione della trave di Euler e Bernoulli: la rigidezza flessionale riporta indietro il rebbio, la sua massa lo mantiene in moto. Alla forcella non ha né spostamento né inclinazione, in punta né momento flettente né taglio.",
+        "tones": "Solo per certi valori β_n·L una vibrazione soddisfa tutte e quattro le condizioni, e ognuna vibra con la propria frequenza. Per un rebbio rettangolare di spessore b nella direzione della vibrazione, I/A = b²/12.",
+        "roots": "Le prime soluzioni sono β₁L = 1,8751, β₂L = 4,6941 e β₃L = 7,8548. Perciò gli armonici stanno a 6,267 e 17,547 volte la fondamentale, non al doppio e al triplo come su una corda; la vecchia regola 25/4 = 6¼ sta lo 0,27 % sotto. Sul diapason della pagina sono 130,0 Hz, 815,0 Hz e 2282 Hz. Rebbi lunghi il doppio suonano quattro volte più gravi; per 128 Hz servono 50,4 cm.",
+        "shape": "La flessione di ogni modo lungo il rebbio, ξ dalla forcella alla punta. Il suo quadrato in media sul rebbio vale 1, la sua punta oscilla di ±2.",
+        "nodes": "Il secondo modo, il suono metallico, ha un nodo a 0,783 del rebbio, 0,217 prima della punta; il terzo ne ha due, a 0,504 e 0,868.",
+        "strike_intro": "Un colpo spinge il rebbio in un punto ξ₀. Ogni modo ne riceve quanto esso stesso si sposta lì, per la frazione dell’impulso alla sua frequenza. La forza del martelletto sale e scende come mezza onda sinusoidale di durata T (ipotesi: 0,05 ms per il metallo, 2 ms per la gomma).",
+        "strike": "L’energia di ogni modo dopo il colpo. S è il modulo della trasformata di Fourier della mezza sinusoide diviso per il suo impulso (derivato). Un colpo breve dà a ogni modo S quasi 1; uno lungo manca quelli acuti.",
+        "decay_intro": "Colpito forte in punta, ogni modo riceve quasi la stessa energia. Colpito piano, il suono metallico resta 27,1 dB e il terzo modo 51,7 dB sotto la fondamentale. Colpito sul nodo, il suono metallico manca; colpito a metà del rebbio, riceve 6,4 dB più della fondamentale.",
+        "decay": "Ogni modo perde a ogni andata e ritorno la stessa frazione della sua energia; il fattore di qualità Q dice quanto poco. I diapason hanno un fattore di qualità di circa 1000; che tutti i loro modi abbiano lo stesso è un’ipotesi. Nel tempo τ l’ampiezza scende a 1/e: 2,45 s per la fondamentale, 0,39 s per il suono metallico, 0,14 s per il terzo modo. Ogni secondo perdono 3,5, 22,2 e 62,3 dB.",
+        "field_intro": "Nella sua fondamentale il diapason è un quadrupolo lineare: ogni rebbio spinge l’aria davanti a sé come un dipolo, e i due dipoli vibrano l’uno contro l’altro sulla stessa linea (Russell 2000).",
+        "field": "La pressione sonora alla distanza r e all’angolo θ rispetto alla linea che passa per i due rebbi, nella forma di Russell. La pagina la divide per il suo valore nella direzione dei rebbi. Che ogni armonico, i cui rebbi vibrano anch’essi l’uno contro l’altro, irradi allo stesso modo con il proprio k è derivato.",
+        "limits": "Vicino al diapason (k·r piccolo) la pressione va come 3cos²θ − 1: si annulla a 54,7° e di traverso ai rebbi è la metà che nella loro direzione, 6,0 dB in meno. Lontano (k·r grande) va come cos²θ: silenzio di traverso ai rebbi. La spiegazione spesso letta con 45° vale per un quadrupolo laterale, non per il diapason.",
+        "quiet": "La direzione più silenziosa, derivata: con u = 1 − 3cos²θ la parentesi di Russell per r² è u·(g + i·kr) − h; il suo modulo è minimo in u*. Per ogni k·r, u* sta tra −2 e 1.",
+        "numbers": "Il diapason della pagina, l’orecchio a 5 cm: k·r = 0,119, silenzio a 54,6°, lì 71 dB in meno che nella direzione dei rebbi. A 70 cm, un braccio, k·r = 1,67, la direzione più silenziosa 54,2° e 11,4 dB in meno, di traverso 4,9 dB in meno: per questo diapason grave un braccio è ancora vicino. A 2 m, k·r = 4,76, sta a 73,4° e 14,2 dB più in basso; più lontano, più vicino a 90°."
+      },
+      "computed": {
+        "system": "La pagina non ha bisogno di un ciclo temporale: la flessione del rebbio è una somma delle sue forme modali, ciascuna un oscillatore smorzato che il colpo mette in moto.",
+        "modal": "Ogni forma modale obbedisce a una propria equazione di oscillazione del secondo ordine, smorzata dal fattore di qualità Q e spinta dalla forza del martelletto nel punto colpito. Poiché il quadrato di ogni forma in media sul rebbio vale 1, a destra resta solo il suo valore in ξ₀.",
+        "solved": "Le forme sono le autofunzioni dell’equazione della trave, i loro autovalori le radici β_n·L. La pagina le cerca a passi di 0,25 attraverso un cambio di segno di cos x + 1/cosh x e poi dimezza l’intervallo finché non si può più dimezzare; i nodi delle forme allo stesso modo, a passi di 0,01 del rebbio. Dopo il colpo ogni forma vibra con la sua frequenza e si spegne come e^(−t/τ), in forma chiusa.",
+        "drawing": "Tutto è calcolato nel vostro browser, con le stesse formule del motore della pagina. Le flessioni sui rebbi sono molto esagerate. Il suono suona ogni modo come una sinusoide, forte quanto è ora all’orecchio; il volume è regolato uguale a ogni distanza, così contano solo la direzione e lo smorzamento.",
+        "left_out": "Tralasciati: quanto bene ogni modo cede la sua energia all’aria e come l’orecchio la pesa (la pagina mostra l’energia e il suono la suona così com’è); la cedevolezza della forcella e del gambo, e la mano; i modi oltre il terzo, quelli trasversali al piano del diapason e quelli in cui i due rebbi vibrano nello stesso verso; ampiezze così grandi che i rebbi si irrigidiscono, e l’ottava che dà il gambo su un tavolo; le dimensioni del diapason nel campo sonoro, calcolato come un punto, benché in un grande diapason i rebbi non siano più vicini tra loro per gli armonici; e l’aria tra i rebbi, dove potrebbe stare una testa."
+      },
+      "sweet": {
+        "trick": "Il trucco: ogni modo perde a ogni andata e ritorno la stessa frazione della sua energia. Un armonico che va avanti e indietro 6,27 volte più spesso perde quindi la sua energia 6,27 volte più in fretta. In decibel tutti cadono in linea retta, quelli acuti ripidi; resta la fondamentale.",
+        "numbers": "Colpiti forte in punta, tutti e tre cominciano quasi ugualmente forti. Dopo un secondo la fondamentale ha perso 3,5 dB, il suono metallico 22,2 dB, il terzo modo 62,3 dB. Dopo 2,14 s entrambi gli armonici stanno oltre 40 dB sotto la fondamentale: il suono è puro. Colpito piano, già dopo 0,69 s."
+      },
+      "symbols": {
+        "E": "modulo di Young dell’acciaio",
+        "I": "momento d’inerzia della sezione del rebbio",
+        "w": "spostamento del rebbio",
+        "x": "posizione lungo il rebbio, dalla forcella",
+        "mu": "massa per unità di lunghezza del rebbio, ρ per la sua sezione",
+        "t": "tempo",
+        "L": "lunghezza del rebbio",
+        "betaL": "n-esima soluzione della condizione, senza unità",
+        "fn": "frequenza dell’n-esimo modo",
+        "b": "spessore del rebbio nella direzione della vibrazione",
+        "rho": "densità dell’acciaio",
+        "phi": "forma dell’n-esimo modo",
+        "xi": "posizione lungo il rebbio come frazione della sua lunghezza",
+        "sigma": "numero che lascia libera la punta",
+        "En": "energia dell’n-esimo modo dopo il colpo",
+        "xi0": "punto del colpo come frazione del rebbio dalla forcella",
+        "S": "frazione dell’impulso alla frequenza f",
+        "f": "frequenza",
+        "T": "durata del contatto del martelletto",
+        "an": "ampiezza dell’n-esimo modo",
+        "tau": "tempo in cui l’ampiezza scende a 1/e",
+        "Q": "fattore di qualità",
+        "omega": "pulsazione dell’n-esimo modo, 2π·f_n",
+        "p": "pressione sonora",
+        "Aq": "intensità della sorgente",
+        "r": "distanza dal centro tra i rebbi",
+        "theta": "angolo rispetto alla linea che passa per i due rebbi",
+        "k": "numero d’onda",
+        "i": "unità immaginaria",
+        "c": "velocità del suono, 343 m/s",
+        "thetaq": "direzione più silenziosa, tra 0° e 90°",
+        "uq": "valore di 1 − 3cos²θ in cui la pressione è minima",
+        "gh": "grandezze ausiliarie ricavate da k·r",
+        "q": "ampiezza dell’n-esima forma nel tempo",
+        "F": "forza del martelletto"
+      }
+    },
+    "checks": {
+      "cases": {
+        "tuningfork": {
+          "fundamental": {
+            "title": "La fondamentale del diapason: 130,047 Hz",
+            "setting": "Il diapason della pagina: acciaio, rebbi lunghi 50 cm e spessi 4 cm, colpito forte in punta.",
+            "reads": "Con il modello di trave di Euler–Bernoulli la frequenza fondamentale di un diapason è f = α²/(2πL²)·√(EI/(ρA)), α ≈ 1,875 la più piccola soluzione positiva di cos α · cosh α = −1; I/A è b²/12 per rebbi a sezione rettangolare di larghezza b nella direzione del moto. Le prime radici sono β₁L = 0,596864π, β₂L = 1,49418π … L’acciaio A36 ha un modulo di Young di 200 GPa; la densità dell’acciaio sta di solito tra 7750 e 8050 kg/m³.",
+            "why": "Verifica la fondamentale della pagina con la formula della fonte, la radice tabulata e il centro dell’intervallo di densità, 7900 kg/m³. A mano: (0,596864π)²/(2π · 0,5²) · 0,04 · √(200·10⁹/(12 · 7900)) = 130,047 Hz."
+          },
+          "clang": {
+            "title": "Il suono metallico: 6,267 volte la fondamentale",
+            "setting": "Il diapason della pagina, colpito forte in punta: fondamentale e suono metallico quasi ugualmente forti.",
+            "reads": "Le radici sono β₁L = 0,596864π e β₂L = 1,49418π. Russell: il secondo modo di una sbarra libera-libera sta a 2,78 volte la fondamentale, quello di una sbarra incastrata-libera a 6,26 volte. Rossing, Russell e Brown: i modi simmetrici si possono modellare come il moto di due travi a sbalzo.",
+            "why": "Verifica che il suono metallico non sia un multiplo intero della fondamentale: le frequenze vanno come i quadrati delle radici. A mano: (1,49418/0,596864)² = 6,26693; Russell tronca a 6,26."
+          },
+          "node": {
+            "title": "Il nodo del suono metallico: 0,783 del rebbio",
+            "setting": "Colpito forte, proprio sul nodo del suono metallico: il suono metallico manca.",
+            "reads": "La forma di un modo è ŵ_n = A₁[(cosh β_n x − cos β_n x) + (cos β_n L + cosh β_n L)/(sin β_n L + sinh β_n L) · (sin β_n x − sinh β_n x)]. Russell: il secondo modo ha un nodo a circa un quarto della lunghezza del rebbio dall’estremità libera; un colpo lì eccita la fondamentale ma non il secondo modo.",
+            "why": "Verifica dove la pagina disegna il nodo del suono metallico e dove un colpo lo tralascia: a 0,78344 del rebbio dalla forcella, 0,217 prima della punta, il «circa un quarto» di Russell.",
+            "step": "La forma della fonte con β₂L = 1,49418π è positiva a metà rebbio e negativa in punta; nel mezzo si annulla, trovata dimezzando 60 volte. Nessuna fonte dà il punto come numero; Russell lo dà approssimato."
+          },
+          "decay": {
+            "title": "Quanto in fretta si spegne la fondamentale: 2,448 s",
+            "setting": "Il diapason della pagina, colpito forte in punta.",
+            "reads": "L’inviluppo dell’oscillazione decade come e^(−t/τ), con τ = 2Q/ω_N. I diapason hanno fattori di qualità di circa 1000. Quando si colpisce il diapason, poca energia va negli armonici; inoltre si spengono proporzionalmente più in fretta, lasciando una sinusoide pura alla fondamentale.",
+            "why": "Verifica che la pagina prenda il tempo dell’ampiezza, non quello dell’energia, che è la metà. A mano: 2 · 1000/(2π · 130,047 Hz) = 2,4476 s."
+          },
+          "quiet_near": {
+            "title": "Vicino al diapason: silenzio a circa 54°",
+            "setting": "Rebbi di 27,63 cm, cioè 426 Hz come il diapason di Russell, l’orecchio a 5 cm: k·r = 0,390; il diapason girato di 54°.",
+            "reads": "L’equazione (4) di Russell per la pressione di un quadrupolo lineare, due dipoli opposti su una linea: p(r,θ) = (A/r)[(1 − 3cos²θ)(ik/r − 1/r² + k²/3) − k²/3]. Per r = 0,05 m da una sorgente di 426 Hz, k·r = 0,39, i minimi non stanno a 45°, come li darebbe un quadrupolo laterale; il primo sta a circa 54°.",
+            "why": "Verifica la direzione più silenziosa della pagina con il numero di Russell: la pagina trova 53,81°, Russell dà «circa 54°»; è ammesso mezzo grado."
+          },
+          "across": {
+            "title": "Di traverso ai rebbi: circa 5 dB in meno",
+            "setting": "Come sopra, il diapason girato di 90°: l’orecchio di traverso ai rebbi.",
+            "reads": "Russell: a k·r = 0,39 ci sono quattro massimi, due nel piano del diapason e due perpendicolari; quelli perpendicolari al piano, a 90° e 270°, sono circa 5 dB più deboli di quelli a 0° e 180°.",
+            "why": "Verifica quanto il diapason sia più silenzioso di traverso ai rebbi che nella loro direzione: la pagina trova 5,43 dB, Russell dà «circa 5 dB»; è ammesso mezzo decibel, il 10 %."
+          }
+        }
+      },
+      "symbols": {
+        "tuningfork_f1": "fondamentale del diapason",
+        "tuningfork_betaL": "soluzione di cosh βL · cos βL + 1 = 0",
+        "tuningfork_L": "lunghezza del rebbio",
+        "tuningfork_E": "modulo di Young",
+        "tuningfork_I": "momento d’inerzia della sezione del rebbio",
+        "tuningfork_rho": "densità",
+        "tuningfork_A": "sezione del rebbio",
+        "tuningfork_b": "spessore del rebbio nella direzione della vibrazione",
+        "tuningfork_fn": "frequenza dell’n-esimo modo",
+        "tuningfork_w2": "forma del secondo modo",
+        "tuningfork_beta2": "numero d’onda del secondo modo, β₂L diviso L",
+        "tuningfork_x": "posizione lungo il rebbio, dalla forcella",
+        "tuningfork_tau": "tempo in cui l’ampiezza scende a 1/e",
+        "tuningfork_Q": "fattore di qualità",
+        "tuningfork_omega": "pulsazione della fondamentale",
+        "tuningfork_p": "pressione sonora",
+        "tuningfork_Aq": "intensità della sorgente",
+        "tuningfork_r": "distanza dal centro del diapason",
+        "tuningfork_theta": "angolo rispetto alla linea che passa per i due rebbi",
+        "tuningfork_k": "numero d’onda",
+        "tuningfork_thetaq": "direzione più silenziosa",
+        "tuningfork_dL": "differenza di livello"
+      }
+    }
+  }
+}

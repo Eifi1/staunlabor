@@ -11,6 +11,7 @@ import { BellBuild, BellComputed, BellModel, BellTrick, cm } from "./bell-sectio
 import { BellView, type Made, type Poke, SLOW, WATER_HUE } from "./bell-views";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/bell";
 import { ExhibitFrame } from "./exhibit-frame";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
 import { BASIN_M, figures, sheet, type Bell } from "./simulate/bell";
@@ -56,6 +57,7 @@ export function BellPage() {
   return (
     <ExhibitFrame
       exhibit="bell"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.bell.at.fountain")}</p>

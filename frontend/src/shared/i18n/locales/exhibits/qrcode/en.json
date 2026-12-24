@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "qrcode": {
+      "at": {
+        "code": "In front of you lies a QR code, and someone has spilt coffee on it. The reader, a phone for instance, reads it all the same and shows the whole text. If too much is missing, it shows nothing.",
+        "play": "Drag the blot over the code and make it larger. Write a text of your own into it. Where does the blot do least harm, and where is a small one enough?"
+      },
+      "view_code": "A QR code with a blot, beside it its 44 bytes and below what the reader reads",
+      "view_line": "Six points of a line, some of them gone or wrong, and the line the reader finds",
+      "view_levels": "The four levels: how many of the 44 bytes carry the text and how many check",
+      "view": {
+        "text": "{{n}} bytes of text",
+        "checks": "{{n}} check bytes",
+        "reads": "The reader reads:"
+      },
+      "play": {
+        "title": "A blot on the code",
+        "hint": "Drag the blot, or tap a place. The levels L, M, Q and H have more and more in reserve.",
+        "caption": "On the right the 44 bytes, each eight squares of the code. With a cross: read wrongly. With a brown rim: touched but still right, because only dark squares lie under the blot. A red frame in the code marks a corner that can no longer be made out.",
+        "restart": "Back to the start",
+        "level": "Level of error correction",
+        "radius": "Radius of the blot",
+        "radius_hint": "In squares of the code. The whole code is 25 squares wide.",
+        "largest": "As large as possible here",
+        "x": "Blot across",
+        "x_hint": "Where the middle of the blot lies, in squares from the left edge of the code.",
+        "y": "Blot down",
+        "y_hint": "Where the middle of the blot lies, in squares from the upper edge of the code.",
+        "known": "The reader knows where the blot lies",
+        "known_hint": "Then every byte it touches counts as lost instead of possibly wrong.",
+        "text": "Text in the code",
+        "text_hint": "At most {{most}} characters, without accents. That many fit in level H too.",
+        "share_tile": "Covered",
+        "share_note": "{{n}} of {{all}} squares",
+        "hit_tile": "Bytes touched",
+        "wrong_tile": "Bytes wrong",
+        "limit_tile": "Wrong ones it mends",
+        "limit_known_tile": "Lost ones it replaces",
+        "status": {
+          "read": "Read. Wrong bytes: {{n}}. Here the reader can mend up to {{limit}}.",
+          "read_known": "Read. Lost bytes: {{n}}. Here the reader can replace up to {{limit}}.",
+          "empty": "Read, but there is no text in the code.",
+          "refused": "No longer readable. Wrong bytes: {{n}}. Here the reader could mend {{limit}} at most.",
+          "refused_known": "No longer readable. Lost bytes: {{n}}. Here the reader could replace {{limit}} at most.",
+          "corner": "Not readable: the three corners can no longer all be made out. Without them the reader does not even find the code.",
+          "format": "Not readable: the code states its level twice, and both places are spoilt.",
+          "misread": "Misread: so many bytes are wrong that the reader gets a different text."
+        }
+      },
+      "line": {
+        "title": "The same with two numbers",
+        "hint": "Two numbers a and b travel as six points of a line. Tap a point: it is gone, then wrong, then right again.",
+        "caption": "The reader looks for the line through the most points. A ring shows where that line puts a lost or wrong point.",
+        "restart": "All points right again",
+        "point": "Point {{x}}: {{state}}",
+        "marks": {
+          "right": "right",
+          "gone": "gone",
+          "wrong": "wrong"
+        },
+        "a": "First number a",
+        "a_hint": "How high the line begins, one step before the first point.",
+        "b": "Second number b",
+        "b_hint": "By how much the line rises from point to point.",
+        "status": {
+          "read": "The reader finds a = {{a}} and b = {{b}}. That is right.",
+          "refused": "No line fits well enough. The reader gives up.",
+          "misread": "The reader finds a = {{a}} and b = {{b}}. That is wrong, and it does not notice."
+        },
+        "gone_tile": "Points gone",
+        "off_tile": "Points wrong",
+        "used_tile": "Used up",
+        "used_note": "of {{n}}; a wrong point counts twice"
+      },
+      "levels": {
+        "row": "{{text}} + {{checks}} bytes: mends {{wrong}} wrong or {{lost}} lost ones",
+        "caption": "The four levels of a code of this size. In front the bytes for the text, behind them the check bytes. Lost means that the reader knows which bytes are missing. The circle marks the level above."
+      },
+      "sweet": {
+        "answer": "One does not read it, one works it out. At level H only 16 of the 44 bytes carry the text. The other 28 are calculated from them, in such a way that any 16 bytes fix all the rest. It is as with two points: whoever knows them knows the whole line.",
+        "twice": "But the reader does not know where the blot lies. It sees only light or dark, and a wrong byte looks just like a right one. So every wrong byte costs two check bytes: one for the place and one for the value. That way level H mends 14 wrong bytes of 44, just under a third. If it knew the place, it would be 25; the standard then holds three check bytes back for safety.",
+        "third": "A third of the bytes is not a third of the picture. At its starting place the round blot may cover 15% of the picture in this model, at the best place we found 26%. In the middle of one of the three corners a little over 3% is enough, at its edge even less than 1%, and nothing works any more. There is no text there, but without the corners the reader does not find the code.",
+        "hamming": "How a single wrong bit in seven is found is shown by:",
+        "barcode": "A bar code only notices that something is wrong and mends nothing:"
+      },
+      "model": {
+        "intro": "This QR code has 25 by 25 squares. The three corners, the guide lines and the statement of the level need some of them. For the message {{modules}} squares are left, which are 44 bytes of eight each. A byte is a number from 0 to 255. Here the blot counts as dark. So a byte becomes wrong as soon as the blot covers one of its light squares.",
+        "line": "This is the idea with two numbers. They become a line, and six of its points are sent. Two of them are enough to find the line again. The other four are in reserve.",
+        "rule": "This much may be missing. A byte that is lost at a known place costs one check byte. A wrong one that nobody knows about costs two. For the line d = 4 and p = 0.",
+        "rule_numbers": "At level H d = 28 and p = 0. That makes 14 wrong bytes, 31.8% of all 44. At level L d = 10 and p = 2, so 4. If the places are known and more than half of the check bytes go for them, the standard asks for p = 3. Then 25 bytes may be missing at level H.",
+        "field": "The QR code calculates with bytes, and every result is to be a byte again. So it has rules of its own. Adding goes bit by bit: equal ones give 0, different ones 1. Subtracting is the same. In multiplying, whatever sticks out beyond eight bits is folded back by the second rule. Division always comes out even, only not by zero.",
+        "word": "This is how the check bytes come about. The text's bytes are the coefficients of a polynomial m. Room for d more bytes is added behind them, and into it goes the remainder on division by g. That way the whole word c can be divided by g with nothing left over.",
+        "values": "On reading, the same d numbers are put into the word as read. If all is right, the result is zero every time. Otherwise the values S depend on the errors alone, since the text gives zero. From d values one finds the places and the sizes of the errors, two unknowns for each error.",
+        "elsewhere": "Irving Reed and Gustave Solomon described such codes in 1960. With the compact disc they came into homes in 1982. The company Denso Wave developed the QR code in 1994 for car parts."
+      },
+      "computed": {
+        "reader": "The page writes a real QR code of size 2 and reads it by the standard's rules: find the corners, read the level, gather 44 bytes, mend errors, give out the text. The free reading program ZXing got almost as far at the starting place, and at another place it gave up sooner. Do hold your phone up to it as well.",
+        "locator": "This polynomial is zero exactly where a byte is wrong. The method of Berlekamp and Massey finds the shortest one that fits the values S. Then a formula of Forney's says what to change at each place. At the end it is checked that zero now comes out everywhere.",
+        "corners": "For the corners a rule of this page applies: a corner counts as found as long as its pattern of 1, 1, 3, 1 and 1 squares still stands in one row and one column through its middle. The standard names the pattern but does not say how much of it may be missing. Real reading programs may decide otherwise.",
+        "left_out": "Left out is the camera: the picture is flat, sharp and evenly lit. To avoid large blank areas, every QR code reverses some of its squares by a pattern. The standard tries eight patterns and takes the best. Here it is always the same one, and the code stays readable that way too."
+      },
+      "symbols": {
+        "ab": "the two numbers that travel",
+        "x": "number of the point",
+        "y": "height of the point, the number sent",
+        "e": "lost bytes whose place is known",
+        "t": "wrong bytes at unknown places",
+        "d": "number of check bytes",
+        "p": "check bytes kept only to notice a hopeless case",
+        "uv": "two bytes",
+        "xor": "either the one or the other, not both",
+        "alpha": "the byte 2; its powers run through every byte but 0",
+        "g": "the polynomial one divides by, the same for every code of a level",
+        "c": "the whole word, 44 bytes",
+        "m": "the text's bytes as a polynomial",
+        "z": "the variable; its exponent numbers the bytes",
+        "mod": "remainder on division",
+        "S": "value of the word as read at α to the power i",
+        "r": "the word as read, as a polynomial",
+        "ej": "error of byte j, zero where it is right",
+        "j": "number of a wrong byte, counted from the end",
+        "Lambda": "polynomial that names the places of the errors"
+      }
+    },
+    "checks": {
+      "cases": {
+        "qrcode": {
+          "low": {
+            "title": "Four wrong bytes at level L",
+            "setting": "Level L, a blot of radius 2.5.",
+            "reads": "The standard works this case out: 10 check bytes, 2 of them held back, leave 8 for 4 errors.",
+            "why": "Checks the rule together with the check bytes held back. Without them it would be 5."
+          },
+          "quarter": {
+            "title": "A quarter at level Q",
+            "setting": "Level Q, the blot as at the start.",
+            "reads": "Denso Wave: of 200 bytes 50 can be mended, so 25%. That corresponds to level Q.",
+            "why": "Checks that the 44 bytes here bear a quarter of errors too: 11."
+          },
+          "modules": {
+            "title": "Squares for the message",
+            "setting": "The code without a blot.",
+            "reads": "Table 1 of the standard: from 25 by 25 squares 235 go for the fixed patterns and 31 for the statement of the level.",
+            "why": "Counts the squares left over in the code as drawn: 359, which are 44 bytes and 7 squares over."
+          },
+          "thirty": {
+            "title": "About 30% at level H",
+            "setting": "Level H, a blot of radius 5.7 at its starting place.",
+            "reads": "Table 8 of the standard: level H mends approximately 30%.",
+            "why": "Has the blot really spoil 14 of the 44 bytes and reads the text all the same: 31.8%. The standard rounds."
+          },
+          "told": {
+            "title": "When the place is known",
+            "setting": "Level H, a blot of radius 7.9, and the reader knows where it lies.",
+            "reads": "The standard: e + 2t ≤ d − p, with p = 3 as soon as more than half of the check bytes go for lost bytes.",
+            "why": "Has 25 of the 44 bytes lost and reads the text all the same. That is almost twice as many as without the hint.",
+            "step": "Without unknown errors t = 0. With d = 28 and p = 3, e ≤ 25 is left; divided by 44 that is 56.8%."
+          },
+          "two_points": {
+            "title": "Two points are enough",
+            "setting": "The numbers 4 and 4, only points 2 and 5 arrive.",
+            "reads": "Reed and Solomon (after Wikipedia): the reader forms the polynomial from any k of the n values. Here k = 2.",
+            "why": "Checks that two of six points give both numbers back. Shown is b.",
+            "step": "Point 2 has the height 12, point 5 the height 24. In three steps the line rises by 12, so by 4 a step. Then a = 12 − 2 · 4 = 4."
+          }
+        }
+      },
+      "symbols": {
+        "qrcode_t": "wrong bytes at unknown places",
+        "qrcode_d": "number of check bytes",
+        "qrcode_p": "check bytes kept only to notice a hopeless case",
+        "qrcode_e": "lost bytes whose place is known",
+        "qrcode_n": "all bytes of the code",
+        "qrcode_A": "squares a side",
+        "qrcode_B": "squares of the fixed patterns",
+        "qrcode_C": "squares for the statement of the level",
+        "qrcode_D": "squares for the message",
+        "qrcode_b": "rise of the line from point to point",
+        "qrcode_yx": "height of point x"
+      }
+    }
+  }
+}

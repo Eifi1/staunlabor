@@ -1,0 +1,145 @@
+{
+  "experiments": {
+    "forks": {
+      "at": {
+        "setup": "Két villa a fogainál fogva egymásba van dugva, a fogak közé egy fogpiszkáló van beékelve. A hegye egy pohár peremén fekszik.",
+        "hangs": "A villák a pohár mellett lógnak a levegőben, és ott is maradnak. Ha meglökik őket, ringanak, majd visszatérnek.",
+        "burn": "A fogpiszkálónak a pohár fölötti részét akár le is lehet égetni, egészen a peremig: a villák tovább lógnak."
+      },
+      "view": "A pohár oldalról, a fogpiszkáló a peremén és a rajta lógó két villa; a villák összekapcsolásánál és a nyelek végén lévő körök húzhatók",
+      "play": {
+        "title": "Akassza fel a villákat",
+        "hint": "Húzza a nyelek végén lévő kört a villák szögének megváltoztatásához, az összekapcsolásnál lévőt pedig a villák fogpiszkáló menti eltolásához, vagy használja a csúszkákat. Aztán lökje meg őket.",
+        "angle": "A villák szöge a fogpiszkáló alatt",
+        "angle_hint": "0°-nál a villák a fogpiszkáló vonalában fekszenek, 90°-nál derékszögben lógnak, azon túl a pohártól elfelé mutatnak; 0° alatt a nyelek felfelé mutatnak.",
+        "crossing": "A villák a peremtől",
+        "crossing_hint": "Milyen messze a peremtől tartják a villák a fogpiszkálót; {{length}} cm-éből a maradék a pohár fölött van.",
+        "grip_handles": "A nyelek vége: a nyílbillentyűk a villák szögét változtatják",
+        "grip_joint": "A villák összekapcsolása: a nyílbillentyűk a fogpiszkáló mentén tolják",
+        "nudge": "Meglökni",
+        "still": "Nyugalomba",
+        "burn": "Leégetni",
+        "fresh": "Új fogpiszkáló",
+        "caption": "Oldalról, abban a dőlésben, amelyben nyugszik. A két villa egymás mögött van; nyeleik a pohár két oldalán haladnak el. A pont, amint kipróbálta, a villák és a fogpiszkáló közös tömegközéppontja; a szaggatott vonal a peremen átmenő függőleges.",
+        "holds": "Megáll: a villák a peremen lógnak.",
+        "leans": "Csak akkor lóg, ha a perem legalább {{mu}} súrlódási együtthatóval tartja a fogpiszkálót: nyugalomban {{tilt}}°-os a dőlése, és csak a súrlódás tartja vissza attól, hogy lecsússzon.",
+        "tips": "Felborul: a tömegközéppont a fogpiszkáló fölött van. Semmilyen dőlés nem viszi a perem alá, amíg a fogpiszkáló rajta fekszik: a villák átfordulnak és leesnek.",
+        "where": "A tömegközéppont {{depth}} cm-rel a perem alatt lóg, pontosan az alatt a pont alatt, ahol a fogpiszkáló felfekszik – a levegőben, a pohár mellett.",
+        "tilt": "Dőlés, külső vég lefelé",
+        "reach": "A villák kinyúlnak a peremen túl",
+        "back": "A nyelek a perem mögé nyúlnak vissza",
+        "depth": "Tömegközéppont a perem alatt",
+        "period": "Egy kis lengés ideje",
+        "friction": "Szükséges súrlódás a peremen, μ"
+      },
+      "model": {
+        "intro": "Oldalról nézve a villák és a fogpiszkáló egyetlen merev testet alkotnak, amely egyetlen ponton nyugszik: ahol a fogpiszkáló a peremen fekszik. Minden részt ettől a ponttól helyezünk el, a fogpiszkáló mentén kifelé (x) és rá merőlegesen, felfelé, amíg vízszintes (z). Minden villa egy fej (hasáb) és egy nyél (rúd) egy vonalban; a kettő egymás mögött van.",
+        "centre": "A közös tömegközéppont a részek tömegközéppontjainak átlaga, mindegyik a tömegével súlyozva: két, egyenként {{fork}} g-os villa és egy {{pick}} g-os fogpiszkáló, összesen {{total}} g.",
+        "rest": "A peremre akasztva a test addig fordul, amíg tömegközéppontja pontosan a perem alá, a rajta átmenő függőónra kerül; ez szabja meg a fogpiszkáló dőlését. Csak addig lóghat, amíg a tömegközéppont a fogpiszkáló alatt van (z_S < 0). Itt {{depth}} cm-rel van a perem alatt, és a fogpiszkáló majdnem vízszintes, külső vége {{tilt}}°-kal feljebb van.",
+        "inertia": "A peremre vonatkozó tehetetlenségi nyomaték: minden rész saját nyomatéka a tömegközéppontja körül, plusz a tömege szorozva a peremtől mért távolsága négyzetével (Steiner).",
+        "period": "Meglökve fizikai ingaként leng a perem körül: minél mélyebben van a tömegközéppontja a perem alatt, annál merevebb; minél nagyobb a tehetetlenségi nyomatéka, annál lassabb. Itt egy lengés {{period}} s.",
+        "friction": "Csak a súrlódás tartja vissza a fogpiszkálót attól, hogy a peremen elcsússzon, és minél ferdébben fekszik, annál több súrlódás kell. Itt {{mu}} elég, szinte semmi. Fa és üveg közötti mért súrlódást nem találtunk; ezért {{level}} értéktől az oldal nem azt mondja, hogy „Megáll”, hanem hogy milyen erősen kell a peremnek tartania."
+      },
+      "symbols": {
+        "r_s": "hol van a közös tömegközéppont, a peremtől",
+        "m_i": "egy rész tömege: egy villa feje vagy nyele, a fogpiszkáló",
+        "r_i": "hol van annak a résznek a tömegközéppontja, a peremtől",
+        "theta0": "a fogpiszkáló dőlése nyugalomban, külső vég lefelé",
+        "xz_s": "a tömegközéppont a fogpiszkáló mentén és rá merőlegesen",
+        "d": "a tömegközéppont távolsága a peremtől",
+        "i_o": "tehetetlenségi nyomaték a peremre",
+        "i_i": "egy rész saját tehetetlenségi nyomatéka a tömegközéppontja körül",
+        "dist_i": "annak a résznek a tömegközéppontja és a perem távolsága",
+        "t_period": "egy kis lengés ideje",
+        "m": "a villák és a fogpiszkáló tömege",
+        "g": "nehézségi gyorsulás",
+        "mu": "tapadási súrlódási együttható a fogpiszkáló és a perem között",
+        "theta": "a fogpiszkáló dőlése, külső vég lefelé",
+        "a": "mennyire lengeti ki a lökés mindkét oldalra",
+        "t": "a lökés óta eltelt idő"
+      },
+      "computed": {
+        "system": "Itt semmit sem számolunk lépésről lépésre: az oldal a tömegközéppontot, a nyugalmi helyzetet és a lengésidőt közvetlenül számolja, az Ön böngészőjében, ugyanazokkal a képletekkel, mint az oldal számítómagja. Egy lökés {{nudge}}°-kal lengeti ki a villákat nyugalmi helyzetük mindkét oldalára; egy ilyen kis lengés koszinusz:",
+        "swing": "A dőlés egy lökés után: a nyugalmi helyzet plusz egy koszinusz a fizikai inga lengésidejével.",
+        "check": "Az oldal tesztjei a tömegközéppontot a részek súlyozott átlagával, a dőlést a peremen átmenő függőónnal, a nyugalmi helyzetet a helyzeti energia minimumával, a lengésidőt a fizikai inga képletével és egy Runge–Kutta-módszerrel lépésről lépésre számolt lengéssel, a leégetett fogpiszkálót pedig egy negatív tömeggel vetik össze.",
+        "left_out": "Kimarad: a fogpiszkáló elcsúszása a peremen (az oldal megmondja, mennyi súrlódás kell a megtartásához); a perem lekerekítése; a lengés csillapodása, így itt addig leng, amíg nyugalomba nem hozza; a függőleges körüli fordulás és az oldalirányú billegés, amelyet egy oldalnézet nem lát; a pohár és az asztal a nyelek útjában. A villa egy ZWILLING Nova asztali villa, ahogy a gyártó megadja: 20,5 cm és 38 g; hogy tömege egyenletesen oszlik el a hossza mentén, és hogy feje egy 6 cm hosszú, 1 cm magas hasáb, feltételezés, ahogy a fogpiszkáló is: 6,5 cm és 0,13 g, nyírfa, 2 mm vastag."
+      },
+      "sweet": {
+        "below": "A trükk: a villák visszanyúlnak a pohár felé és lefelé. Fogaik {{reach}} cm-re nyúlnak túl a peremen, nyeleik vége ugyanannyira nyúlik vissza mögé, {{drop}} cm-rel lejjebb: minden villa közepe a perem alatt lóg. Így a közös tömegközéppont a levegőben van a pohár mellett, {{depth}} cm-rel az alatt az egyetlen pont alatt, amelyen minden nyugszik, és úgy lóg rajta, mint egy inga. Bármerre döntjük, a tömegközéppont emelkedik, és visszaleng.",
+        "burn": "A fogpiszkáló leégetése a peremig elveszi a pohár fölötti {{inside}} cm-ét, {{mg}} mg-ot a {{total}} g-ból. A tömegközéppont {{shift}} µm-rel, a dőlés {{dtilt}}°-kal mozdul el – túl kevés ahhoz, hogy látni lehessen.",
+        "down": "Ha a villák ehelyett egyenesen lefelé lógnak, 90°-kal a fogpiszkáló alatt, {{tilt}}°-kal döntik meg, külső végével lefelé; ekkor a peremnek {{mu}} súrlódási együtthatóval kell megtartania. Ha a nyelek felfelé mutatnak, a tömegközéppont a fogpiszkáló fölött van, és semmilyen dőlés nem viszi a perem alá: a villák leesnek."
+      },
+      "chart": {
+        "hint": "A tömegközéppont magassága a perem fölött a fogpiszkáló dőlésének függvényében, a villákra úgy, ahogy beállította, és {{up}}°-kal felfelé álló nyelekkel. Ott nyugszik, ahol a görbe a legmélyebben van: egy völgy megtart, egy domb felborul.",
+        "as_set": "Ahogy beállította",
+        "up": "Nyelek {{up}}°-kal felfelé",
+        "tilt": "A fogpiszkáló dőlése, külső vég lefelé",
+        "height": "Tömegközéppont a perem fölött"
+      }
+    },
+    "checks": {
+      "cases": {
+        "forks": {
+          "centre": {
+            "title": "A közös tömegközéppont",
+            "setting": "Az oldal összeállítása: a villák összekapcsolása 5 cm-re a peremtől, a villák 60°-kal a fogpiszkáló alatt.",
+            "reads": "Minden villának, egyenletesen eloszló tömeggel, a közepén van a tömegközéppontja, 10,25 cm-re a fogaktól; a fogpiszkálónak a közepén. A közös tömegközéppont a három átlaga, mindegyik a tömegével súlyozva: R = Σ mᵢrᵢ / Σ mᵢ.",
+            "why": "Az oldal összegét ellenőrzi a villák fejein és nyelein, mindegyik külön rész, két egész, egyenletes villával szemben: a tömegközéppont 8,862 cm-re van a peremtől."
+          },
+          "rest_tilt": {
+            "title": "A dőlés nyugalomban",
+            "setting": "Az oldal összeállítása, nyugalomban.",
+            "reads": "A peremre akasztva a tömegközéppont a rajta átmenő függőónon van. θ-val elfordítva a tömegközéppont vízszintesen x·cos θ + z·sin θ távolságra van a peremtől; ez tan θ = x/(−z) esetén nulla.",
+            "why": "Azt a dőlést ellenőrzi, amellyel az oldal a villákat rajzolja: −0,787°, a külső vég kicsit feljebb; egy hibás előjel fordítva döntve mutatná őket.",
+            "step": "A források szerint egy felfüggesztett test tömegközéppontja a felfüggesztési ponton átmenő függőónon van, alatta. A fogpiszkáló addig fordul a perem körül, amíg a tömegközéppont vízszintes távolsága a peremtől nulla nem lesz."
+          },
+          "stable": {
+            "title": "Völgy, nem domb",
+            "setting": "A villák egyenesen lefelé lógnak, 90°-kal a fogpiszkáló alatt, az összekapcsolás 5 cm-re.",
+            "reads": "A helyzeti energia a súly szorozva a tömegközéppont magasságával. A perem körül fordulva a tömegközéppont megtartja d távolságát: magassága −d·cos(θ − θ₀), nyugalomban a legkisebb, és ott V'' = m·g·d.",
+            "why": "Azt ellenőrzi, hogy az oldal nyugalmi helyzete a helyzeti energia minimuma, ahonnan a lökést visszatéríti: a görbület nyugalomban, az oldal magasságaiból második differenciaként, m·g·d = 0,0850 N·m/rad. Egy perem fölötti tömegközéppont ugyanezt a számot negatívan adná.",
+            "step": "A forrás stabilnak nevez egy egyensúlyt, ahol a helyzeti energia második deriváltja pozitív. V(θ) = m·g·h(θ), és h = −d·cos(θ − θ₀) egy olyan testre, amely a tömegközéppontjától d távolságra lévő rögzített pont körül fordul."
+          },
+          "period": {
+            "title": "A kis lengés",
+            "setting": "Az oldal összeállítása, meglökve.",
+            "reads": "Egy tengely körül lengő merev test fizikai inga: T = 2π·√(I_O/(m·g·r⊕)), ahol r⊕ a tömegközéppont távolsága a tengelytől. Minden villa egy vékony rúd a végpontja körül az összekapcsolásnál, m·ℓ²/3, a Steiner-tétellel a peremre áthelyezve; a fogpiszkáló egy vékony rúd a közepe körül, ugyanígy áthelyezve.",
+            "why": "Azt a lengésidőt ellenőrzi, amellyel az oldal a villákat lengeti, a részek saját tehetetlenségi nyomatékaiból, egész rudakkal szemben a végpontjuk körül: 0,7186 s.",
+            "step": "A források megadják a lengésidőt, a vékony rúd nyomatékát a vége és a közepe körül, a lemezét a közepe körül, valamint a Steiner-tételt. A fej magassága, amely egy vékony rúdnak nincs, a lemez (h² + w²)/12-éből jön a rúd w²/12-ével szemben: m_k·h²/12-vel több."
+          },
+          "burnt": {
+            "title": "A peremig leégetve",
+            "setting": "Az oldal összeállítása, a fogpiszkáló a peremig leégetve.",
+            "reads": "A pohár fölötti rész, a fogpiszkáló 1,5 cm-e, 30 mg, negatív tömegként vonódik le a közepén: R' = (m·R − m_in·r_in)/(m − m_in).",
+            "why": "Az oldal leégetett fogpiszkálóját ellenőrzi: a tömegközéppont 35,0 µm-rel mozdul el, főleg lefelé, el a fogpiszkálótól, amelynek egy része hiányzik. Túl kevés ahhoz, hogy bármi láthatót megváltoztasson.",
+            "step": "A forrás a lyukat negatív tömegnek számítja. Leégetve a fogpiszkáló az egész, mínusz a pohár fölötti része, egy 1,5 cm-es egyenletes rúd, amelynek közepe 0,75 cm-rel a peremen belül van."
+          }
+        }
+      },
+      "symbols": {
+        "forks_R": "a közös tömegközéppont, a peremtől",
+        "forks_mi": "egy villa vagy a fogpiszkáló tömege",
+        "forks_ri": "hol van a tömegközéppontja, a peremtől",
+        "forks_d": "a tömegközéppont távolsága a peremtől",
+        "forks_theta0": "a fogpiszkáló dőlése nyugalomban, külső vég lefelé",
+        "forks_xz": "a tömegközéppont a fogpiszkáló mentén és rá merőlegesen",
+        "forks_V": "helyzeti energia",
+        "forks_m": "a villák és a fogpiszkáló tömege, 76,13 g",
+        "forks_h": "a tömegközéppont magassága a perem fölött",
+        "forks_theta": "a fogpiszkáló dőlése",
+        "forks_IO": "tehetetlenségi nyomaték a peremre",
+        "forks_Icm": "egy rész tehetetlenségi nyomatéka a saját tömegközéppontja körül",
+        "forks_a": "a két tengely távolsága",
+        "forks_Iend": "egy villa tehetetlenségi nyomatéka a fogai körül",
+        "forks_mf": "egy villa tömege, 38 g",
+        "forks_l": "egy villa hossza, 20,5 cm",
+        "forks_Icenter": "a fogpiszkáló tehetetlenségi nyomatéka a közepe körül",
+        "forks_mt": "a fogpiszkáló tömege, 0,13 g",
+        "forks_L": "a fogpiszkáló hossza, 6,5 cm",
+        "forks_Rb": "a tömegközéppont leégetés után",
+        "forks_min": "a fogpiszkáló pohár fölötti részének tömege",
+        "forks_rin": "hol van annak közepe, 0,75 cm-rel a peremen belül"
+      }
+    }
+  }
+}

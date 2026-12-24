@@ -11,6 +11,7 @@ import { settingNumber, useCheckSetting } from "./check-setting";
 import { ChoiceRun } from "./choice-run";
 import { ChoiceComputed, ChoiceModel, ChoiceTrick } from "./choice-sections";
 import { ModelView, RunView } from "./choice-views";
+import { CHECKS } from "./checks/choice";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { PreviewPending, type PreviewProps } from "./preview-mode";
@@ -54,6 +55,7 @@ export function ChoicePage() {
   return (
     <ExhibitFrame
       exhibit="choice"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.choice.at.lamps")}</p>

@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/governor";
 import { ExhibitFrame } from "./exhibit-frame";
 import { GovernorComputed, GovernorModel, GovernorTrick } from "./governor-sections";
 import { FunnelChart, SceneView, SpeedChart, TRACE_S, type Moment } from "./governor-views";
@@ -96,6 +97,7 @@ export function GovernorPage() {
   return (
     <ExhibitFrame
       exhibit="governor"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.governor.at.engine")}</p>

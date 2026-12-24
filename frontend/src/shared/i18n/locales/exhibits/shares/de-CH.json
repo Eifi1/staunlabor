@@ -1,0 +1,210 @@
+{
+  "experiments": {
+    "shares": {
+      "at": {
+        "sheets": "Zwei durchsichtige Folien, jede mit schwarzen Punkten bedruckt, die wahllos verstreut aussehen: Von weitem ist jede ein gleichmässiges Grau. Legen Sie die eine genau auf die andere, erscheint ein Bild.",
+        "shift": "Verschieben Sie die obere Folie um ein paar Punkte, und das Bild ist wieder fort.",
+        "naor": "Das Verfahren heisst visuelle Kryptografie (Moni Naor und Adi Shamir, 1994): Entschlüsselt wird mit den Augen, ohne zu rechnen. Jedes Pixel des Bildes wird auf jeder Folie zu vier Punkten, zwei davon schwarz."
+      },
+      "view_sheets": "Folie 1 und Folie 2 auf einem Leuchttisch, Folie 2 verschiebbar",
+      "view_counts": "Wie oft jedes der sechs Muster auf hellen und auf dunklen Pixeln liegt",
+      "view_trick": "Die sechs Muster: Folie 1, Folie 2 über hellen und über dunklen Pixeln, und was übereinander entsteht",
+      "play": {
+        "title": "Folien auflegen",
+        "hint": "«Auflegen» schiebt Folie 2 genau auf Folie 1; die Regler verschieben sie Punkt für Punkt, und mit der Maus ziehen Sie sie direkt (auf dem Handy an der blauen Lasche). «Neue Folien» zieht ein neues Paar. «Im Mittel» heisst: über alle Folien, die der Zufall ziehen kann.",
+        "lay": "Auflegen",
+        "apart": "Daneben",
+        "new": "Neue Folien",
+        "sheet1": "Folie 1",
+        "sheet2": "Folie 2",
+        "picture": "Bild",
+        "pictures": {
+          "heart": "Herz",
+          "key": "Schlüssel",
+          "star": "Stern",
+          "eye": "Auge"
+        },
+        "scheme": "Muster auf Folie 1",
+        "schemes": {
+          "six": "Zufällig aus 6",
+          "two": "Zufällig aus 2",
+          "one": "Immer gleich"
+        },
+        "dx": "Folie 2 nach rechts (Punkte)",
+        "dx_hint": "Wie weit Folie 2 rechts von Folie 1 liegt, in Punkten: 0 genau darauf, 44 daneben. Ab 2 Punkten ist das Bild fort.",
+        "dy": "Folie 2 nach unten (Punkte)",
+        "dy_hint": "Wie weit Folie 2 tiefer liegt als Folie 1, in Punkten; negativ höher.",
+        "subpixel": "Grösse eines Punkts",
+        "subpixel_hint": "Wie breit ein Punkt auf der Folie ist. Die Marke: 1.75 mm, so weit auseinander liegende Kanten trennt ein normales Auge aus 6 m gerade noch.",
+        "distance": "Ihr Abstand",
+        "distance_hint": "Aus wie vielen Metern Sie auf die Folien schauen. Erscheint ein Punkt kleiner als eine Bogenminute, verschmelzen die Punkte zu Grau.",
+        "caption": "Die beiden Folien auf einem Leuchttisch, Folie 2 mit blauem Rand. Jedes Pixel des Bildes ist auf jeder Folie ein Quadrat aus 2 × 2 Punkten, zwei davon schwarz. Aus der Ferne zeigt die Zeichnung jedes Quadrat als sein Grau.",
+        "status": {
+          "beside": "Nebeneinander: Jede Folie für sich ist gleichmässiges Rauschen, in jedem Pixel zwei von vier Punkten schwarz.",
+          "exact": "Genau übereinander: Helle Pixel sind zu {{light}} % schwarz, dunkle zu {{dark}} %.",
+          "shifted": "Verschiebung rechts {{dx}}, unten {{dy}}: helle Pixel {{light}} % schwarz, dunkle {{dark}} %.",
+          "seen": {
+            "clear": "Das Bild ist deutlich zu sehen.",
+            "faint": "Das Bild ist noch schwach zu sehen.",
+            "negative": "Zu sehen ist ein schwaches Negativ: Helle Pixel sind im Mittel dunkler als dunkle.",
+            "gone": "Das Bild ist fort: Helle und dunkle Pixel sind im Mittel gleich dunkel."
+          },
+          "far": "Aus {{distance}} m verschmelzen die Punkte zu Grau (ab {{merge}} m)."
+        },
+        "light": "Hell: schwarz",
+        "dark": "Dunkel: schwarz",
+        "expected_light": "Hell, im Mittel",
+        "expected_dark": "Dunkel, im Mittel",
+        "merge": "Punkte verschmelzen ab"
+      },
+      "test": {
+        "title": "Eine Folie allein prüfen",
+        "hint": "Wer eine Folie und einen Verdacht auf das Bild hat, kann zählen: wie oft jedes Muster auf den hellen und auf den dunklen Pixeln liegt. Hängen die Muster vom Bild ab, zeigt es der χ²-Test von Pearson. «Muster zählen» zählt die Folie oben und prüft 1000 weitere Paare.",
+        "count": "Muster zählen",
+        "sheet": "Folie",
+        "first": "Folie 1",
+        "second": "Folie 2",
+        "waiting": "Noch nicht gezählt. Was meinen Sie: Verrät Folie 2, die ja aus dem Bild gemacht ist, etwas davon?",
+        "caption": "Wie oft jedes der sechs Muster auf den hellen Pixeln des Bildes liegt und wie oft auf den dunklen, je als Anteil; gestrichelt der Anteil, den gleichmässiger Zufall gibt.",
+        "light_bars": "auf hellen Pixeln",
+        "dark_bars": "auf dunklen Pixeln",
+        "verdict": {
+          "same": "Auf dieser Folie liegt überall dasselbe Muster: Es gibt nichts zu zählen, und sie verrät nichts.",
+          "leaks": "p ≤ {{p}}: So ungleich verteilt sich Zufall fast nie. Diese Folie verrät das Bild.",
+          "flagged": "p = {{p}}: auffällig – doch das kommt auch bei reinem Zufall bei einer von zwanzig Folien vor. Wie oft, zeigen die 1000 Paare.",
+          "quiet": "p = {{p}}: Die Muster verteilen sich auf hellen und dunklen Pixeln so, wie Zufall es tut. Kein Hinweis auf das Bild."
+        },
+        "chi": "χ² dieser Folie",
+        "dof": "Freiheitsgrade",
+        "p": "p-Wert",
+        "flagged": "Auffällig von 1000 (p ≤ 5 %)",
+        "mean": "Mittleres χ² von 1000",
+        "mean_note": "reiner Zufall: {{dof}}"
+      },
+      "trick": {
+        "sheet1": "Folie 1, je 1/6",
+        "white2": "Folie 2, hell",
+        "white_stack": "übereinander",
+        "black2": "Folie 2, dunkel",
+        "black_stack": "übereinander",
+        "caption": "Die sechs Muster, jedes mit der Wahrscheinlichkeit 1/6 auf Folie 1. Über einem hellen Pixel trägt Folie 2 dasselbe Muster, übereinander halb schwarz; über einem dunklen das Gegenstück, übereinander ganz schwarz. Beide Zeilen von Folie 2 enthalten alle sechs Muster je einmal."
+      },
+      "sweet": {
+        "trick": "Folie 1 ist ein Würfel mit sechs Seiten, geworfen, bevor jemand auf das Bild schaut. Folie 2 zeigt dieselbe Seite oder ihre Gegenseite, je nachdem, ob das Pixel hell oder dunkel ist. Weil jedes der sechs Muster sein Gegenstück unter den sechs hat, ist auch Folie 2 ein fairer Würfel – auf hellen wie auf dunklen Pixeln. Das Bild steckt nur im Paar: gleich gibt Grau, Gegenteil gibt Schwarz.",
+        "numbers": "Gezählt an 1000 Folienpaaren des Herzens: Der Test schlägt bei 5.9 % der Folien 2 an, bei reinem Zufall wären es 5 %; ihr χ² ist im Mittel 5.01, der Zufall gibt 5. Ohne Zufall, mit immer demselben Muster auf Folie 1, verrät Folie 2 das Herz mit χ² = 400."
+      },
+      "model": {
+        "intro": "Das Bild hat 20 × 20 Pixel, hell oder dunkel. Auf jeder Folie wird jedes Pixel zu 2 × 2 Punkten, zwei schwarz und zwei durchsichtig: eines der sechs Muster von Naor und Shamir, zwei waagrechte, zwei senkrechte, zwei schräge. Folie 1 nimmt für jedes Pixel eines davon zufällig, ohne auf das Bild zu schauen; Folie 2 dasselbe auf hellen Pixeln und das Gegenstück auf dunklen.",
+        "share": "Die Regel: Das Muster auf Folie 1 ist eines der sechs, jedes mit 1/6. Folie 2 trägt über einem hellen Pixel dasselbe Muster, über einem dunklen sein Gegenstück, bei dem Schwarz und Durchsichtig vertauscht sind.",
+        "stack": "Übereinander bleibt ein schwarzer Punkt schwarz, was auch über ihm liegt (ein «oder»). Gleiche Muster ergeben zwei schwarze Punkte von vier, Gegenstücke alle vier. Der Unterschied, geteilt durch die vier Punkte, ist der Kontrast α von Naor und Shamir.",
+        "stack_numbers": "So ist ein helles Pixel übereinander zur Hälfte schwarz, ein mittleres Grau, und ein dunkles ganz schwarz: Der Kontrast ist 1/2. Das Herz der Seite hat 178 dunkle Pixel von 400.",
+        "alone_intro": "Eine Folie allein: Folie 1 entsteht, bevor das Bild feststeht, also kann sie nichts darüber wissen. Folie 2 ist ihr Muster oder dessen Gegenstück. Weil die sechs Muster ihre Gegenstücke unter sich haben, ist das Gegenstück eines gleichmässig gezogenen Musters wieder gleichmässig gezogen.",
+        "alone": "Auf hellen wie auf dunklen Pixeln trägt Folie 2 jedes Muster mit derselben Wahrscheinlichkeit 1/6. Wer nur sie hat, kann helle und dunkle Pixel nicht unterscheiden, auch mit beliebig viel Rechenkraft nicht.",
+        "test_intro": "Nachprüfen lässt es sich mit dem Bild in der Hand: Man zählt, wie oft jedes Muster auf hellen und auf dunklen Pixeln liegt, eine Tafel mit 2 Zeilen und 6 Spalten, und prüft nach Pearson, ob die Muster von der Farbe abhängen.",
+        "test": "Pearsons χ² misst, wie weit die gezählten Pixel O von denen abweichen, die bei Unabhängigkeit zu erwarten wären, E. Eine Tafel mit 2 Zeilen und 6 Spalten hat 5 Freiheitsgrade; der p-Wert ist die Wahrscheinlichkeit, dass reiner Zufall ein so grosses χ² oder ein grösseres gibt.",
+        "test_numbers": "Bei 5 Freiheitsgraden ist χ² = 11.07 die Grenze für p = 5 %: Reiner Zufall überschreitet sie bei einer von zwanzig Folien. Die Folien der Seite geben χ² = 9.11 für Folie 1 und 4.25 für Folie 2 (p = 0.10 und 0.51). Unter 1000 Paaren schlägt der Test bei 5.7 % der Folien 1 und 5.9 % der Folien 2 an, so oft wie bei reinem Rauschen. Mit nur den zwei waagrechten Mustern bleibt es so; mit immer demselben Muster trägt Folie 2 das Bild selbst, χ² = 400, so gross wie die Zahl der Pixel.",
+        "shift_intro": "Verschoben: Liegt Folie 2 daneben, trifft ein Punkt von Folie 1 auf einen Punkt von Folie 2, der zu einem anderen Pixel gehört oder zu demselben. Die Muster zweier Pixel sind unabhängig gezogen, jeder Punkt ist mit 1/2 schwarz.",
+        "shift": "Zwei Punkte aus verschiedenen Pixeln sind übereinander schwarz, ausser beide sind durchsichtig: mit 3/4. Um ein ganzes Pixel verschoben gilt das für jeden Punkt, ob das Pixel hell ist oder dunkel.",
+        "shift_numbers": "Um zwei Punkte verschoben ist also jedes Pixel im Mittel zu 75 % schwarz, und das Bild ist fort. Um einen Punkt treffen sich in jedem Pixel noch zwei Punkte desselben Pixels: Helle Pixel sind dann im Mittel zu 79.2 % schwarz, dunkle zu 70.8 %, ein schwaches Negativ; schräg um einen Punkt 77.1 % und 72.9 %.",
+        "eye_intro": "Das Auge: Naor und Shamir drucken die Punkte so dicht, dass das Auge sie mittelt. Ein normales Auge (Visus 1.0) trennt zwei Lichtpunkte, die eine Bogenminute auseinander liegen.",
+        "eye": "Ein Punkt der Breite S erscheint aus dem Abstand D unter dem Sehwinkel V. Von dem Abstand an, aus dem er unter einer Bogenminute erscheint, verschmelzen die Punkte; die Seite nimmt das als scharfe Grenze.",
+        "eye_numbers": "Punkte von 2 mm verschmelzen ab 6.9 m, von 1 mm ab 3.4 m. Aus der Ferne zeigt jede Folie allein überall dasselbe Grau: zwei von vier Punkten schwarz."
+      },
+      "computed": {
+        "system": "Hier bewegt sich nichts nach einer Gleichung: Die Seite zieht Zufallszahlen, legt Muster und zählt. Die Folien kommen aus einem Zufallsgenerator mit Startwert (Mulberry32): Pixel i, Zeile für Zeile, erhält die i-te Zahl u_i und damit sein Muster. Ein Startwert ist also ein Folienpaar; «Neue Folien» nimmt den nächsten.",
+        "draw": "Das Muster von Folie 1 für Pixel i: die i-te Zufallszahl mal sechs, abgerundet.",
+        "pvalue": "Der p-Wert, die obere Flanke der χ²-Verteilung mit k Freiheitsgraden, für ungerades k in geschlossener Form: die komplementäre Fehlerfunktion und eine kurze Summe.",
+        "solved": "Was die Folien übereinander zeigen, wird Punkt für Punkt gezählt. Was sie im Mittel zeigen, wird für jedes Pixel exakt über alle Muster von Folie 1 summiert: im selben Pixel über die Muster selbst, aus verschiedenen Pixeln als Produkt zweier unabhängiger Wahrscheinlichkeiten. Die 1000 Paare des Tests haben die Startwerte ab dem der Seite.",
+        "left_out": "Weggelassen: die allmähliche Unschärfe des Auges (die Seite setzt eine scharfe Grenze); Folien, die nicht ganz klar, und Punkte, die nicht ganz schwarz sind; schräg oder verdreht aufgelegte Folien; Verfahren für drei und mehr Folien und für Graustufen. Und eine Folie 1, die zweimal gebraucht wird: Die beiden Folien 2 zweier Bilder zeigen übereinander, wo sich die Bilder unterscheiden (ganz schwarz) und wo nicht (halb). Wie ein Einmalschlüssel dient Folie 1 nur einmal."
+      },
+      "symbols": {
+        "a": "Muster von Folie 1 für Pixel i, eines der sechs",
+        "b": "Muster von Folie 2 für Pixel i",
+        "abar": "Gegenstück des Musters: Schwarz und Durchsichtig vertauscht",
+        "x": "Farbe des Pixels i: 0 hell, 1 dunkel",
+        "j": "eines der sechs Muster",
+        "H": "Zahl der schwarzen Punkte eines Pixels, übereinander",
+        "or": "übereinander: schwarz, wo eine der beiden Folien schwarz ist",
+        "alpha": "Kontrast nach Naor und Shamir",
+        "m": "Punkte pro Pixel",
+        "chi": "Pearsons Prüfgrösse",
+        "O": "gezählte Pixel der Farbe r mit dem Muster c",
+        "E": "bei Unabhängigkeit erwartete Zahl",
+        "N": "Zahl der Pixel",
+        "k": "Freiheitsgrade",
+        "Ps": "Wahrscheinlichkeit, dass übereinander ein Punkt schwarz ist, wenn die beiden Punkte aus verschiedenen Pixeln stammen",
+        "V": "Sehwinkel",
+        "S": "Breite eines Punkts",
+        "D": "Abstand des Auges",
+        "u": "Zufallszahl des Generators für Pixel i",
+        "p": "p-Wert",
+        "y": "halbes χ²",
+        "Gamma": "Gammafunktion"
+      }
+    },
+    "checks": {
+      "cases": {
+        "shares": {
+          "contrast": {
+            "title": "Übereinander: Kontrast 1/2",
+            "setting": "Die Folien der Seite zum Herz, genau übereinander.",
+            "reads": "Jede einzelne Folie ist eine zufällige Wahl von zwei schwarzen und zwei weissen Punkten und wirkt mittelgrau. Übereinander ist das Ergebnis entweder mittelgrau (für Weiss) oder ganz schwarz (für Schwarz). Der Kontrast α ist der relative Unterschied der schwarzen Punkte zwischen beiden.",
+            "why": "Prüft, ob die Seite die Folien nach der Regel macht und richtig übereinanderlegt. Von Hand: (4 − 2)/4 = 1/2, wie 1/2^(k−1) für k = 2 Folien."
+          },
+          "critical": {
+            "title": "χ² = 11.07 bei 5 Freiheitsgraden: p = 0.05",
+            "setting": "Der Test, mit dem die Seite eine Folie prüft: 2 × 6 Felder, also 5 Freiheitsgrade.",
+            "reads": "Die Tafel der Quelle gibt für 5 Freiheitsgrade den Wert χ² = 11.07 beim p-Wert 0.05. Der p-Wert ist die Wahrscheinlichkeit, einen mindestens so extremen Wert zu sehen: 1 minus die Verteilungsfunktion.",
+            "why": "Prüft den p-Wert der Seite dort, wo sie eine Folie «auffällig» nennt. Von Hand: die Tafel; die Seite gibt 0.05001, und die Tafel rundet auf Hundertstel, was p um 0.0001 verschiebt."
+          },
+          "mean_chi": {
+            "title": "1000 Folien 2: im Mittel χ² = 5",
+            "setting": "1000 Folienpaare zum Herz ab dem Startwert der Seite, jede Folie 2 allein geprüft.",
+            "reads": "Eine χ²-verteilte Grösse mit k Freiheitsgraden hat den Erwartungswert k und die Varianz 2k; der Mittelwert von n solchen hat die Varianz 2k/n. Eine Tafel mit r Zeilen und c Spalten hat (r − 1)(c − 1) Freiheitsgrade.",
+            "why": "Prüft, ob Folie 2 sich verhält wie reines Rauschen: Hinge sie vom Bild ab, läge ihr χ² im Mittel höher. Von Hand: (2 − 1)(6 − 1) = 5; die Seite gibt 5.01, erlaubt sind drei Standardfehler, 3·√(10/1000)/5 = 6 %."
+          },
+          "one_subpixel": {
+            "title": "Um einen Punkt verschoben: ein schwaches Negativ",
+            "setting": "Die Folien der Seite zum Herz, Folie 2 einen Punkt nach rechts.",
+            "reads": "Jedes Pixel wird auf jeder Folie zu 2 × 2 Punkten in einer der sechs Formen: waagrecht, senkrecht, schräg. Übereinander gilt das «oder»: Ein Punkt ist schwarz, wenn er auf einer der Folien schwarz ist.",
+            "why": "Prüft, was die Seite im Mittel zeigt, wenn die Folien nicht passen. Von Hand: Die sechs Muster durchgerechnet geben dunklen Pixeln 17/24 und hellen 19/24, Unterschied −1/12.",
+            "step": "Keine Quelle rechnet die Verschiebung. Einen Punkt nach rechts liegt die rechte Spalte eines Pixels von Folie 1 unter der linken desselben Pixels von Folie 2 (dasselbe Muster über hellen, das Gegenstück über dunklen Pixeln); die linke Spalte unter einem anderen Pixel, dessen Punkte unabhängig je mit 1/2 schwarz sind, zusammen schwarz mit 3/4. Über die sechs Muster gemittelt: hell 19/24, dunkel 17/24."
+          },
+          "no_chance": {
+            "title": "Ohne Zufall: Folie 2 verrät das Bild, χ² = 400",
+            "setting": "Folie 1 trägt überall dasselbe Muster; Folie 2 allein geprüft.",
+            "reads": "Der Phi-Koeffizient, im maschinellen Lernen MCC genannt, misst den Zusammenhang zweier Merkmale mit je zwei Werten: +1 ist eine perfekte Vorhersage. Für eine 2 × 2-Tafel gilt |MCC| = √(χ²/n).",
+            "why": "Prüft, dass der Test der Seite ein Leck findet, wo eines ist: Ohne Zufall sagt das Muster auf Folie 2 die Farbe jedes Pixels voraus, |φ| = 1. Von Hand: χ² = n = 400 Pixel."
+          },
+          "acuity": {
+            "title": "Punkte von 1.75 mm verschmelzen ab 6 m",
+            "setting": "Punkte von 1.75 mm, aus 6 m betrachtet.",
+            "reads": "Visus 1.0 (6/6, 20/20) heisst: zwei Lichtpunkte getrennt sehen, die eine Bogenminute auseinander liegen; aus 6 m trennt ein solches Auge Kanten, die etwa 1.75 mm auseinander liegen. Der Sehwinkel ist V = 2·arctan(S/2D).",
+            "why": "Prüft den Abstand, ab dem die Seite die Punkte zu Grau verschmelzen lässt. Von Hand: die 6 m der Quelle; die Seite gibt 6.016 m, 0.27 % mehr, und die 1.75 mm der Quelle sind auf 0.29 % genau gerundet."
+          }
+        }
+      },
+      "symbols": {
+        "shares_alpha": "Kontrast nach Naor und Shamir",
+        "shares_H1": "schwarze Punkte eines dunklen Pixels, übereinander",
+        "shares_H0": "schwarze Punkte eines hellen Pixels, übereinander",
+        "shares_m": "Punkte pro Pixel",
+        "shares_k": "Zahl der Folien",
+        "shares_p": "p-Wert",
+        "shares_F": "Verteilungsfunktion der χ²-Verteilung",
+        "shares_chi": "Pearsons χ²",
+        "shares_dof": "Freiheitsgrade",
+        "shares_rc": "Zeilen und Spalten der Tafel",
+        "shares_sigma": "Varianz des Mittelwerts",
+        "shares_sheets": "Zahl der geprüften Folien",
+        "shares_d1": "Schwarzanteil dunkler Pixel im Mittel",
+        "shares_d0": "Schwarzanteil heller Pixel im Mittel",
+        "shares_phi": "Phi-Koeffizient",
+        "shares_pixels": "Zahl der Pixel",
+        "shares_D": "Abstand, ab dem die Punkte verschmelzen",
+        "shares_S": "Breite eines Punkts",
+        "shares_V": "Sehwinkel, eine Bogenminute"
+      }
+    }
+  }
+}

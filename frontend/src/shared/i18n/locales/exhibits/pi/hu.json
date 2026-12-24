@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "pi": {
+      "at": {
+        "station": "A kiállítási tárgy egy számítógép. Ön beír hat számjegyet, például egy dátumot, és a gép megkeresi őket a π első tízmillió tizedesjegye között. Szinte mindig megtalálja, és megmutatja, hányadik helyen állnak.",
+        "date": "Így lesz egy dátumból számjegysor: nap, hónap és év, mindegyik két számjeggyel. 1970. július 15. így 150770, a teljes évszámmal 15071970, nyolc számjegy.",
+        "here": "Ez az oldal maga számolja ki a π első egymillió tizedesjegyét a szerverén, és ott keres. Ez a tizede annak, amit a kiállítási tárgy átkutat – és ez nagy különbség."
+      },
+      "view": "A π tizedesjegyei a dátum első találata körül: fent hat számjeggyel, lent nyolccal, a keresett számjegyek bekeretezve és kiemelve; szaggatott vonallal, ahol nincsenek benne az első millióban",
+      "view_short": "6 számjegy",
+      "view_long": "8 számjegy",
+      "view_place": "a(z) {{place}}. helytől",
+      "view_absent": "nincs az első millióban",
+      "view_searching": "keres …",
+      "play": {
+        "title": "Dátum keresése",
+        "hint": "Adjon meg egy dátumot, például a születésnapját, vagy húzzon egy véletlent {{first}} és {{last}} között. Hat számjeggyel (NNHHÉÉ) és nyolccal (NNHHÉÉÉÉ) keressük.",
+        "date": "Dátum",
+        "random": "Véletlen dátum",
+        "strings": "Keresett: {{short}} és {{long}}",
+        "caption": "A helyeket a tizedesvessző utáni első számjegytől számoljuk: a 3,14-ben az 1 az 1. helyen áll. A számjegyeket a szerver számolja; az Ön böngészője sosem tölti le őket.",
+        "status": "{{date}}: {{short}}; {{long}}.",
+        "found_one": "a(z) {{string}} a(z) {{place}}. helytől áll, egyszer az első millióban",
+        "found_other": "a(z) {{string}} a(z) {{place}}. helytől áll, {{count}}-szer az első millióban",
+        "absent": "a(z) {{string}} nincs az első millióban",
+        "searching": "Keresi: {{short}} és {{long}} …",
+        "first_time": "A szerver indulása utáni első kérdés néhány másodpercig vár: ekkor számolja ki a millió számjegyet, egyszer, és megtartja.",
+        "expected": "Véletlen számjegyeknél: hat számjeggyel egy dátum valamivel kevesebb mint kétharmad valószínűséggel áll egymillió hely között, nyolccal csak körülbelül minden századik."
+      },
+      "figures": {
+        "short": "A(z) {{string}} helye",
+        "long": "A(z) {{string}} helye",
+        "short_chance": "Valószínűség, 6 számjegy (%)",
+        "long_chance": "Valószínűség, 8 számjegy (%)"
+      },
+      "chance": {
+        "title": "Hány hely kell hozzá",
+        "hint": "Egy dátum megtalálásának valószínűsége az átkutatott helyek számának függvényében, logaritmikus skálán: hat és nyolc számjeggyel. Jelölve: ennek az oldalnak a milliója és a kiállítási tárgy tízmilliója.",
+        "short": "6 számjegy",
+        "long": "8 számjegy",
+        "page": "oldal",
+        "station": "kiállítás",
+        "value": "Megtalálva (%)",
+        "decimals": "Átkutatott helyek",
+        "read": "Minden görbe ott emelkedik a legmeredekebben, ahol annyi hely van, ahány lehetséges szám: hat számjegynél egymilliónál, nyolcnál százmilliónál. Tízszer több hely a 63 %-ból szinte bizonyosságot csinál."
+      },
+      "model": {
+        "intro": "Ha a π számjegyeit véletlenszerűen húznák, mindegyiket ugyanolyan gyakran és a többitől függetlenül, egyszerű lenne a számolás: a keresett szám bármelyik helyen kezdődhet, és ott 1/10ᵏ valószínűséggel kezdődik is, ahol k a számjegyeinek a száma.",
+        "finds": "A találatok várható száma: ahány kezdet elfér, szorozva mindegyik valószínűségével. Hat számjegynél egymillió helyen ez majdnem pontosan 1.",
+        "chance": "Sok ritka, független alkalom: a találatok száma Poisson-eloszlású, és e^(−λ) valószínűséggel egy sincs. A maradék annak a valószínűsége, hogy legalább egyszer megtaláljuk a számot.",
+        "six_page": "6 számjegy, 1 millió hely (%)",
+        "eight_page": "8 számjegy, 1 millió hely (%)",
+        "six_station": "6 számjegy, 10 millió hely (%)",
+        "eight_station": "8 számjegy, 10 millió hely (%)",
+        "station": "Ezért talál meg a kiállítási tárgy szinte mindent: tízmillió helyen λ hat számjegynél 10, és az egymillió hatjegyű számból átlagosan csak körülbelül 45 hiányzik. Ez az oldal ennek a tizedét kutatja át: egy hatjegyű dátum csak 63,2 %, egy nyolcjegyű 1,0 % valószínűséggel van benne.",
+        "real": "Azt, hogy a π számjegyei valóban véletlenszerűen viselkednek, senki sem bizonyította. Az első millió így viselkedik: minden számjegy 99 548 és 100 359 között fordul elő. Az egymillió hatjegyű számból 631 548 van benne, 63,15 %, ahol a számolás 63,21 %-ot mond. Az 1925 és 2024 közötti évek 36 525 napjából 22 986 van benne hat számjeggyel (62,9 %) és 331 nyolccal (0,91 %)."
+      },
+      "symbols": {
+        "N": "az átkutatott helyek száma",
+        "k": "a keresett szám számjegyeinek száma",
+        "lambda": "a találatok várható száma",
+        "P": "annak valószínűsége, hogy a számot legalább egyszer megtaláljuk",
+        "W": "átlagos várakozás: hány helyet olvasunk el, amíg a szám először teljesen ott áll",
+        "R": "a szám azon végeinek hosszai, amelyek egyben a kezdetei is, beleértve a teljes k hosszát",
+        "L": "egy ilyen vég hossza, számjegyekben"
+      },
+      "computed": {
+        "system": "Itt semmi sem mozog differenciálegyenlet szerint. Magát a π-t számoljuk: az oldal szervere a Csudnovszkij fivérek sorával határozza meg az első egymillió tizedesjegyet. Minden tag valamivel több mint 14 helyet ad hozzá.",
+        "series": "Az 1/π sora. Tagjai olyan gyorsan kicsinyednek, hogy körülbelül 70 500 tag elég egymillió helyhez.",
+        "t": "a sor j-edik tagja",
+        "j": "a tag sorszáma, 0-tól",
+        "abc": "a sor számai: A = 13591409, B = 545140134, C = 640320",
+        "split": "A tagokat nem egyenként adjuk össze, hanem felezzük: az a-tól b-ig tartó tagokat az a-tól m-ig és az m-től b-ig tartó felekből rakjuk össze, három egész számként, P, Q és T formájában. Így a végén a gép néhány óriási számot szoroz össze rengeteg kicsi helyett.",
+        "join": "Két fél összerakva. Mind az n taggal Q osztva T-vel adja a π-t; a 10005 négyzetgyökét a Newton-módszer szolgáltatja.",
+        "PQT": "egész számok, amelyek az a-tól b-ig tartó tagokat foglalják össze",
+        "amb": "egy fél első tagja, közepe és vége",
+        "n": "a tagok száma",
+        "kept": "Ez néhány másodpercig tart, és egyszer történik meg, a szerver indulása utáni első kérdésnél. Egy második kérdés ugyanerre a számolásra vár, ahelyett hogy újra elindítaná. Utána a szerver megtartja a millió számjegyet, egy megabájtot, és minden keresés ezredmásodperces kikeresés. A valószínűségeket és a várakozásokat az Ön böngészője számolja, ugyanazokkal a képletekkel, mint az oldal számítómagja.",
+        "check": "A tesztek a számjegyeket közzétettekkel vetik össze: az első ezer hellyel, a 762. helytől álló hat kilencessel, és azzal, hogy az első millióban hányszor fordul elő az egyes számjegy. És másodszor is kiszámolják a π-t, Machin képletével, 20 000 helyig.",
+        "left_out": "Kimaradt: annak bizonyítása, hogy a π számjegyei véletlenszerűen viselkednek – senkinek sincs ilyen. A valószínűségek véletlen számjegyekre érvényesek; a valódiakat itt csak az első millióban ellenőrizzük. A Poisson-közelítés függetlennek veszi a helyeket; az önmagával átfedő számnál kissé túl magas. És egy másképp írt dátum, például nullák nélkül, másik szám."
+      },
+      "sweet": {
+        "trick": "A trükk: nem minden hatjegyű számra kell ugyanannyit várni. Átlagosan mindegyik egyszer áll ott minden millió helyen. A 111111 azonban csomókban jön: ha egyszer ott áll, már a következő 1 másodszor is kiegészíti. Cserébe a csomók között nagyobbak a hézagok, és az első találat később jön.",
+        "wait": "Az átlagos várakozás, amíg egy szám először ott áll: 10 a hosszának hatványán, plusz 10 minden olyan vége hosszának hatványán, amely egyben a kezdete is.",
+        "table": "Önmagukkal átfedő számok",
+        "string": "Szám",
+        "borders": "A kezdettel egyező végek",
+        "waits": "Várakozás W",
+        "first": "Először a π-ben ettől a helytől",
+        "none": "nincs az első millióban",
+        "clumps": "A 123456-nak nincs ilyen vége, és átlagosan 1 000 000 helyet vár, a 111111 viszont 1 111 110-et, 11,1 %-kal többet. A 121212 1 010 100 helyet vár, a 123123 1 001 000-et.",
+        "luck": "Egy átlag keveset mond az egyes esetről: a 123456, amely a legrövidebb ideig vár, nincs is benne az első millióban, a 111111 viszont a 255 945. helytől áll.",
+        "nines": "És a hat kilences a 762. helytől, amelyet Richard Feynman fizikusról neveztek el: egy adott hatjegyű szám csak 0,08 % valószínűséggel áll ilyen korán. Másodszor a 193 034. helytől állnak."
+      }
+    },
+    "checks": {
+      "cases": {
+        "pi": {
+          "feynman": {
+            "title": "Hat kilences a 762. helytől",
+            "setting": "A 999999 szám az első egymillió tizedesjegyben.",
+            "reads": "Hat kilencesből álló sorozat kezdődik a tizedesvessző utáni 762. helyen, az úgynevezett Feynman-pont; másodszor a 193 034. helytől.",
+            "why": "Az oldal első 767 helyét ellenőrzi, és azt, hogyan számol: a 999999-et a 762. helytől találja. Egy hibás számjegy előtte, vagy ha a tizedesvessző előtti 3-tól számolna, kiderülne."
+          },
+          "counts": {
+            "title": "Hányszor fordul elő az egyes számjegy",
+            "setting": "Az első egymillió tizedesjegy.",
+            "reads": "Az első egymillió hely 99 959 nullát, 99 758 egyest, 100 026 kettest, 100 229 hármast, 100 230 négyest, 100 359 ötöst, 99 548 hatost, 99 800 hetest, 99 985 nyolcast és 100 106 kilencest tartalmaz.",
+            "why": "A millió összes számjegyét ellenőrzi: az oldal a tíz szám mindegyikét pontosan így számolja. Egyetlen hibás számjegy bárhol kettőt megváltoztatna közülük."
+          },
+          "million": {
+            "title": "Hat számjegy egymillió helyen",
+            "setting": "Egy hatjegyű szám, egymillió véletlen számjegy.",
+            "reads": "Minden helyen 0,1⁶ valószínűséggel kezdődik a szám; 1 − (1 − 0,1⁶)^N valószínűséggel találjuk meg, N = 1 000 000 esetén tehát 63,212 %-kal. A forrás táblázata nyolc számjegyre százmillió helyen, ugyanannál az aránynál, 63 %-ot ad.",
+            "why": "Az oldal valószínűségét ellenőrzi, 63,2119 %. Csak az elférő N − 5 kezdetet számolja, és a hatvány helyett exponenciális függvénnyel számol; ez együtt 3,2 milliomodot tesz ki, megengedett 10."
+          },
+          "station": {
+            "title": "Hat számjegy tízmillió helyen",
+            "setting": "Egy hatjegyű szám, tízmillió véletlen számjegy: annyi, amennyit a kiállítási tárgy átkutat.",
+            "reads": "Ugyanaz a képlet N = 10 000 000 mellett 99,99546 %-ot ad. A forrás táblázata hét számjegyre százmillió helyen, ismét ugyanannál az aránynál, 99,995 %-ot ad.",
+            "why": "A kiállítási tárgy tízmilliójára vonatkozó valószínűséget ellenőrzi: az oldal 99,99546 %-ot ad, egy milliomodnál kisebb eltéréssel. Az egymillió hatjegyű számból ekkor átlagosan csak körülbelül 45 hiányzik."
+          },
+          "share": {
+            "title": "A valódi számjegyek a számolással szemben",
+            "setting": "Mind az egymillió hatjegyű szám 000000-tól 999999-ig, keresve az első egymillió tizedesjegyben.",
+            "reads": "Ha a számjegyek véletlenek volnának, minden hatjegyű szám p = 63,212 % valószínűséggel volna benne. A megtalált hányad p körül szór, √(p·(1 − p)/M) standard hibával, M = 1 000 000 számra.",
+            "why": "A π valódi számjegyeit ellenőrzi: a számok közül 631 548 van benne, 63,155 %, 1,2 standard hibával p alatt. Három a megengedett, p 0,23 %-a.",
+            "step": "Minden szám 1-et ér, ha benne van, különben 0-t: átlagosan p a Pi-Search oldal képlete szerint, √(p·(1 − p)) szórással. M szám hányadának standard hibája √(p·(1 − p)/M), ha a számokat egymástól függetlenül találnánk meg. Ez nem egészen igaz, mert az átfedő számok helyeken osztoznak; a számolás közelítésnek veszi."
+          },
+          "wait": {
+            "title": "A 111111-re tovább kell várni",
+            "setting": "A 111111 szám, véletlen számjegyek.",
+            "reads": "Egy tisztességes kaszinó: minden számjegy előtt egy új játékos 1 frankot tesz arra, hogy az a szám első számjegye, és minden nyereményét a következőre teszi. Amikor a szám ott áll, mindenki nyert, akinek a számjegyei az utolsóig egyeztek: 10⁶ + 10⁵ + 10⁴ + 10³ + 10² + 10 = 1 111 110 frank. Átlagosan ennyi számjegy esik addig.",
+            "why": "Az oldal várakozását ellenőrzi: 1 111 110, pontosan. Az átfedések nélküli számolás 1 000 000-et adna, mint a 123456-nál.",
+            "step": "A forrás az ABRACADABRA-ra számolja ki 26 betűvel: 26¹¹ + 26⁴ + 26, mert az A és az ABRA olyan végek, amelyek kezdetek is. Tíz számjeggyel és a 111111-gyel minden vég egyben kezdet is, és az utolsó hat játékos mindegyike nyer."
+          }
+        }
+      },
+      "symbols": {
+        "pi_place": "a hely, ahol a szám kezdődik, a tizedesvessző utáni első számjegytől számolva",
+        "pi_count": "hányszor fordul elő a d számjegy az oldal első milliójában",
+        "pi_published": "hányszor fordul elő a forrás szerint",
+        "pi_chance": "annak valószínűsége, hogy a számot legalább egyszer megtaláljuk",
+        "pi_digits": "a keresett szám számjegyeinek száma",
+        "pi_decimals": "az átkutatott helyek száma",
+        "pi_share": "az első millióban álló hatjegyű számok hányada",
+        "pi_found": "a megtalált hatjegyű számok száma",
+        "pi_strings": "az összes hatjegyű szám száma, 1 000 000",
+        "pi_p": "egy szám valószínűsége a Pi-Search oldal képlete szerint",
+        "pi_error": "a hányad standard hibája",
+        "pi_wait": "átlagosan hány számjegy esik, amíg a 111111 először ott áll"
+      }
+    }
+  }
+}

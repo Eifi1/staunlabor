@@ -10,6 +10,7 @@ import { BicycleBuild, BicycleComputed, BicycleModel, BicycleTrick, EigenChart }
 import { BicycleView, type Pose } from "./bicycle-views";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, useTakeCheckRequest, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/bicycle";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeldAnswer, useHeld, type Held } from "./held";
 import { useRunning } from "./play";
@@ -149,6 +150,7 @@ export function BicyclePage() {
   return (
     <ExhibitFrame
       exhibit="bicycle"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.bicycle.at.push")}</p>

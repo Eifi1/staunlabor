@@ -1,0 +1,149 @@
+{
+  "experiments": {
+    "doppler": {
+      "at": {
+        "road": "Lei sta al bordo di una strada diritta. Un'auto passa a 100 km/h suonando il clacson tutto il tempo. Finché si avvicina, il clacson suona più acuto di quanto sia; appena è passata, più grave – e più lei è vicino alla strada, più bruscamente cala la nota.",
+        "faster": "Renda l'auto più veloce del suono: allora sorpassa le proprie onde sonore. Non sente nulla finché un cono di onde ammassate non passa sopra di lei – il bang sonico."
+      },
+      "view": "La strada vista dall'alto, in scala: l'auto, lei a bordo strada e le onde del clacson come cerchi",
+      "pitch_view": "L'altezza del suono che sente, nel tempo del passaggio",
+      "play": {
+        "title": "Far passare l'auto",
+        "hint": "Regoli la velocità e veda – o senta – come cambia la nota mentre l'auto passa. Si trascini più vicino alla strada o più lontano.",
+        "speed": "Velocità dell'auto",
+        "speed_hint": "Fino a una volta e mezza la velocità del suono, che va a {{sound}} km/h.",
+        "tone": "Nota del clacson",
+        "tone_hint": "Come suona il clacson ad auto ferma.",
+        "sound_hint": "Riproduce la nota che sente a bordo strada come tono sinusoidale puro; al contrario suona uguale che in avanti. Sopra 4000 Hz resta a 4000 Hz.",
+        "volume": "Volume",
+        "caption": "Sopra, la strada vista dall'alto, in scala; i cerchi sono le onde del clacson, una ogni 0,04 s. Sotto, l'altezza che sente: tratteggiato il clacson stesso, la linea è adesso. Più veloce del suono sente due note; quella tratteggiata a colori viene dall'avvicinamento, al contrario.",
+        "you": "Lei",
+        "passes": "passa",
+        "silent": "Non sente ancora nulla: l'auto è più veloce del suo suono.",
+        "nothing": "Lei è proprio presso l'auto; lì il modello non dà altezza al suono.",
+        "boom": "Ora il cono passa sopra di lei: il bang.",
+        "two": "Sente due note insieme: {{going}} Hz dall'allontanamento e {{coming}} Hz, al contrario, dall'avvicinamento.",
+        "same": "Sente {{hz}} Hz – la nota del clacson stesso.",
+        "higher": "Sente {{hz}} Hz – più acuta del clacson con {{tone}} Hz.",
+        "lower": "Sente {{hz}} Hz – più grave del clacson con {{tone}} Hz."
+      },
+      "figures": {
+        "mach": "Numero di Mach",
+        "heard": "Lei sente",
+        "car": "Posizione dell'auto",
+        "passing": "Nota con l'auto davanti a lei",
+        "own": "La nota del clacson la sente dopo",
+        "approach": "Nota in arrivo",
+        "approach_reversed": "Nota dell'arrivo, al contrario",
+        "recede": "Nota in partenza",
+        "cents": "Intervallo tra le note",
+        "own_m": "Quanto è avanzata l'auto allora",
+        "cone": "Semiapertura del cono",
+        "boom": "Bang dopo il passaggio"
+      },
+      "change": {
+        "title": "Mettersi a bordo strada",
+        "hint": "Si metta più vicino alla strada o più lontano.",
+        "distance": "La sua distanza dalla strada",
+        "distance_hint": "A 0 m lei sta sulla carreggiata: la nota resta acuta finché l'auto è lì, poi salta al grave."
+      },
+      "chart": {
+        "hint": "L'altezza nel tempo per l'auto a 100 km/h, sentita a 5, 20 e 80 m dalla strada; a 0 s passa.",
+        "pitch": "Altezza",
+        "time": "Tempo"
+      },
+      "model": {
+        "intro": "In ogni istante il clacson emette il suo suono da dove si trova l'auto in quel momento. Ogni pezzo si propaga come un cerchio alla velocità del suono, qualunque cosa faccia l'auto dopo.",
+        "pitch": "Quando l'auto viene verso di lei, emette ogni cresta un po' più vicino a lei della precedente: le creste arrivano più fitte, la nota è più acuta. Quando si allontana, il contrario. Conta solo la parte della velocità che punta verso di lei, v·cos θ.",
+        "far": "Molto davanti all'auto tutta la sua velocità punta verso di lei (θ = 0°), molto dietro tutta in direzione opposta (θ = 180°): l'altezza massima e la minima.",
+        "arrival": "Ciò che sente all'istante t ha lasciato il clacson all'istante precedente τ, quando l'auto era più lontana. La pagina risolve questa equazione per τ – un'equazione di secondo grado – e mette l'angolo di allora nella prima.",
+        "cone": "Più veloce del suono, l'auto sorpassa le sue onde. Tutti i cerchi toccano allora un cono con l'auto in punta; più è veloce, più è appuntito. Finché il suo bordo non la raggiunge, non sente nulla."
+      },
+      "symbols": {
+        "f": "nota del clacson ad auto ferma",
+        "f_heard": "altezza che lei sente",
+        "c": "velocità del suono, 343 m/s",
+        "v": "velocità dell'auto",
+        "theta": "angolo tra la direzione dell'auto e la linea dall'auto a lei, quando il suono ha lasciato l'auto",
+        "f_coming": "altezza molto davanti all'auto",
+        "f_going": "altezza molto dietro l'auto",
+        "t": "istante in cui sente il suono; a 0 l'auto le passa davanti",
+        "tau": "istante in cui quel suono ha lasciato il clacson",
+        "d": "la sua distanza dalla strada",
+        "alpha": "semiapertura del cono",
+        "M": "numero di Mach: la velocità in velocità del suono, v/c"
+      },
+      "sweet": {
+        "later": "Il trucco: la nota non cala quando l'auto le passa davanti, ma quando le arriva il suono del passaggio. Quando l'auto a 100 km/h è proprio davanti a lei, a 20 m, sente ancora 442,9 Hz; i 440 Hz del clacson stesso solo 0,058 s dopo, quando è già 1,6 m più avanti. A sette decimi della velocità del suono, in quell'istante sente quasi il doppio: 1,96 volte la nota del clacson.",
+        "near": "Più lei è vicino alla strada, più bruscamente cala la nota: la metà centrale della sua discesa dura 0,21 s a 5 m dalla strada, 3,3 s a 80 m – sedici volte tanto a sedici volte la distanza. Da 478,8 Hz in arrivo scende a 407,0 Hz in partenza, di 281 cent.",
+        "cone": "Più veloce del suono, tutto si capovolge: a una volta e mezza la velocità del suono non sente nulla finché, 0,043 s dopo il passaggio, il cono con 41,8° di semiapertura non passa sopra di lei. Poi sente due note insieme, quella dell'arrivo al contrario."
+      },
+      "computed": {
+        "system": "Qui non c'è un'equazione differenziale: la pagina calcola ogni istante in forma chiusa – dov'è l'auto, quali onde sono nell'aria, quando ciò che sta sentendo ha lasciato il clacson, e con quale altezza. Si assumono 343 m/s, aria secca a 20 °C, un clacson da 440 Hz e lei a 20 m dalla strada; si disegna un'onda ogni 0,04 s.",
+        "check": "I test della pagina cercano l'istante di emissione anche senza l'equazione di secondo grado, scorrendo l'istante di arrivo, e verificano che l'altezza sia l'intervallo con cui due creste la raggiungono. Più veloce del suono ogni onda disegnata tocca il cono, più lenta ognuna racchiude l'auto. Il calcolo avviene nel suo browser, con le stesse formule del motore di calcolo del sito.",
+        "left_out": "Tralasciato: il vento, e che lei si muova; che un'auto in arrivo diventa anche più forte, non solo più acuta (qui il suono si attenua solo con la distanza, come 1/r oltre 10 m); che l'aria assorbe le note acute; l'eco della strada; la grandezza dell'auto. Il bang qui è l'ammassarsi delle onde del clacson. Un vero bang sonico è il salto di pressione dell'onda d'urto che la carrozzeria del veicolo spinge davanti a sé; una sorgente sonora puntiforme non può produrlo."
+      }
+    },
+    "checks": {
+      "cases": {
+        "doppler": {
+          "approach": {
+            "title": "Dritto verso di lei",
+            "setting": "Lei sta sulla carreggiata; l'auto viene dritta verso di lei a sette decimi della velocità del suono (240,1 m/s), mezzo secondo prima di arrivare.",
+            "reads": "La sorgente si muove verso il ricevitore fermo: la sua velocità si sottrae da quella del suono al denominatore. A 0,7 volte la velocità del suono dà 3,33 volte la nota della sorgente.",
+            "why": "Verifica l'istante di arrivo e l'angolo con cui la pagina calcola l'altezza, dove l'auto viene dritta verso di lei: 1466,7 Hz per un clacson da 440 Hz. La nota resta così finché l'auto è lì."
+          },
+          "recede": {
+            "title": "Dritto lontano da lei",
+            "setting": "Come sopra, mezzo secondo dopo che l'auto era presso di lei.",
+            "reads": "La sorgente si allontana dal ricevitore: la sua velocità si somma a quella del suono. A 0,7 volte la velocità del suono dà 0,59 volte la nota della sorgente.",
+            "why": "Verifica l'altro lato: 258,8 Hz. Sulla carreggiata la nota salta da 1466,7 Hz a 258,8 Hz nell'istante in cui l'auto è presso di lei."
+          },
+          "ratio": {
+            "title": "Venire contro andare",
+            "setting": "L'auto a 100 km/h, lei a 20 m dalla strada, come inizia la pagina.",
+            "reads": "Molto davanti all'auto si sente f₀·c/(c − v), molto dietro f₀·c/(c + v). Il loro rapporto dipende solo dalla velocità, non dalla nota del clacson.",
+            "why": "Verifica le cifre che la pagina dà per l'arrivo e la partenza: il rapporto 1,176, 281 cent.",
+            "step": "La fonte dà l'altezza in arrivo (vₛ sottratta) e in partenza (vₛ sommata), entrambe con il ricevitore fermo. Dividendo l'una per l'altra, f₀ e c si semplificano."
+          },
+          "perpendicular": {
+            "title": "La nota dal punto più vicino",
+            "setting": "L'auto a 100 km/h, lei a 20 m dalla strada; l'orologio fermo d/c = 0,058 s dopo il passaggio.",
+            "reads": "Quando l'auto si muove di traverso rispetto alla linea verso di lei, la parte della sua velocità verso di lei è zero: sente la nota del clacson stesso.",
+            "why": "Verifica che la pagina senta la nota giusta al momento giusto: la nota dal punto più vicino arriva d/c dopo il passaggio, con esattamente 440 Hz – l'auto è allora già 1,6 m più avanti.",
+            "step": "La prima fonte dice che si sente la nota della sorgente quando arriva di traverso al moto, emessa nel punto più vicino. La seconda dà la velocità verso il ricevitore come vₛ·cos θ, nulla a 90°; nella formula dell'effetto Doppler resta f = f₀. Dal punto più vicino, a d, il suono impiega d/c."
+          },
+          "cone": {
+            "title": "Il cono delle onde",
+            "setting": "L'auto a una volta e mezza la velocità del suono (514,5 m/s), lei a 20 m dalla strada; l'orologio fermo 0,25 s dopo il passaggio.",
+            "reads": "Il seno della semiapertura del cono è 1/M: con M = 1,5 sono 41,8°.",
+            "why": "Verifica le onde che la pagina disegna: il raggio della più vecchia diviso per la distanza del suo centro dietro l'auto è il seno dell'angolo con cui la linea dalla punta la tocca."
+          },
+          "boom": {
+            "title": "Quando arriva il bang",
+            "setting": "L'auto a una volta e mezza la velocità del suono, lei a 20 m dalla strada; l'orologio fermo al bang.",
+            "reads": "Il bordo del cono segue l'auto con l'angolo α. La raggiunge quando l'auto è d/tan α oltre lei, cioè dopo d/(v·tan α).",
+            "why": "Verifica l'istante di arrivo che la pagina calcola: prima di 0,043 s nessun suono l'ha raggiunta, dopo due. Cercato per bisezione quando arriva il primo suono, e confrontato con il cono.",
+            "step": "Le fonti danno il cono, sin α = c/v, e che non si sente nulla finché il suo bordo non passa. Il bordo è una retta per la punta con angolo α rispetto alla strada; passa per dove lei si trova quando l'auto è avanzata di d/tan α."
+          }
+        }
+      },
+      "symbols": {
+        "doppler_f": "altezza che sente il ricevitore",
+        "doppler_f0": "nota della sorgente, il clacson",
+        "doppler_vm": "velocità del suono nell'aria",
+        "doppler_vs": "velocità della sorgente, l'auto",
+        "doppler_c": "velocità del suono, 343 m/s",
+        "doppler_v": "velocità dell'auto",
+        "doppler_v_radial": "parte della velocità verso il ricevitore",
+        "doppler_theta": "angolo tra la direzione dell'auto e la linea verso il ricevitore",
+        "doppler_alpha": "semiapertura del cono",
+        "doppler_M": "numero di Mach v/c",
+        "doppler_d": "distanza dell'ascoltatore dalla strada",
+        "doppler_t": "tempo dopo il passaggio dell'auto",
+        "doppler_f_coming": "altezza molto davanti all'auto",
+        "doppler_f_going": "altezza molto dietro l'auto"
+      }
+    }
+  }
+}

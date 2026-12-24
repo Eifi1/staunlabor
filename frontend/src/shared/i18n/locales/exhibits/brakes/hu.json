@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "brakes": {
+      "at": {
+        "cars": "Két egyforma autó halad egymás mellett, az egyik 50, a másik 60 km/h-val. A két vezető ugyanabban a pillanatban és ugyanazon a helyen lát meg egy labdát az úton, és mindketten olyan erősen fékeznek, ahogy az út engedi. A labda ott van, ahol a lassabb autó éppen meg tud állni.",
+        "reaction": "Amíg a vezető nem fékez, az autó lassulás nélkül gurul tovább. A svájci balesetmegelőzési tanácsadó (BFU) nagyjából 2 másodperces szokásos reakcióidővel számol; ez az oldal is ezzel indul.",
+        "wheels": "A fékezett kerék lassabban forog, mint ahogy az autó halad. Túl erős fékezésnél teljesen megáll, és már csak csúszik. A blokkolásgátló (ABS) ezt megakadályozza, és az autó kormányozható marad."
+      },
+      "view_scene": "Két autó az úton a reakcióútjával és a fékútjával",
+      "view_speed": "A két autó sebessége az út mentén",
+      "view_grip": "A tapadás a szlip függvényében négyféle úton",
+      "view_trick": "Az 50 és a 60 négyzete, és ami közöttük marad",
+      "play": {
+        "title": "Mindkettő ugyanabban a pillanatban fékez",
+        "hint": "Indítsa el a két autót, és változtassa a sebességet, a reakcióidőt és az utat. Minden változtatás visszaállítja őket a kezdetre.",
+        "caption": "Minden sor a kezdeti sebességet adja meg, majd: reakcióút + fékút = az eddigi út. A szaggatott vonal mutatja, hol áll meg a lassabb autó. A távolságok méretarányosak, az autók nagyobbra vannak rajzolva.",
+        "now": "most {{v}} km/h",
+        "here": "itt még {{v}} km/h",
+        "reaction_way": "Reakcióút",
+        "braking_way": "Fékút",
+        "slow": "Az első autó sebessége",
+        "slow_hint": "A kettő közül a lassabb.",
+        "more": "A második ennyivel gyorsabb",
+        "more_hint": "Ennyivel megy többel a második autó.",
+        "reaction": "Reakcióidő",
+        "reaction_hint": "A meglátástól a fékezésig, mindkét vezetőnél ugyanannyi. A BFU nagyjából 2 s-mal számol.",
+        "road": "Út",
+        "roads": {
+          "dry": "száraz",
+          "wet": "nedves",
+          "snow": "hó",
+          "ice": "jég"
+        },
+        "brakes": "Kerekek",
+        "kinds": {
+          "abs": "ABS-szel",
+          "locked": "blokkolva",
+          "abs_note": "Ebben a modellben az ABS mindig a legjobb szlipet tartja. Egy valódi e körül ingadozik.",
+          "locked_note": "A kerekek az első pillanattól állnak és csúsznak. Az autót így kormányozni sem lehet."
+        },
+        "status": {
+          "drive": "A két vezető ugyanabban a pillanatban és ugyanazon a helyen látja meg a labdát.",
+          "rest": "Ahol a {{slow}} km/h-ról fékező autó áll, {{way}} m után, a második még {{rest}} km/h-val megy.",
+          "unbraked": "Ahol a {{slow}} km/h-ról fékező autó áll, {{way}} m után, a második vezető még nem fékezett. Az autója {{rest}} km/h-val megy."
+        },
+        "rest_tile": "A második autó ott, ahol az első áll",
+        "floor_tile": "Ugyanez reakcióidő nélkül",
+        "further_tile": "Ennyivel jut messzebb a második",
+        "ratio_tile": "A második fékútja az elsőéhez képest",
+        "slows_tile": "Lassulás",
+        "slip_tile": "A kerekek szlipje"
+      },
+      "chart": {
+        "way": "Út m-ben",
+        "speed": "Sebesség km/h-ban",
+        "from": "{{v}} km/h-ról",
+        "speed_caption": "A sebesség az út mentén. Eleinte nem változik, amíg a vezető reagál. Aztán csökken, előbb lassan, az utolsó métereken meredeken. A gyűrű mutatja, milyen gyors a második autó ott, ahol az első áll.",
+        "slip": "Szlip %-ban",
+        "grip": "Tapadás",
+        "grip_caption": "Milyen erősen tapad a gumi attól függően, mennyire csúszik: balra a kerék szabadon gördül, jobbra blokkol. A szaggatott vonal a legjobb szlipet jelöli. A teli pont mutatja, milyen szlippel fékeznek most a kerekek."
+      },
+      "sweet": {
+        "trick": "A fék minden méteren ugyanannyi energiát vesz el az autótól, nem ugyanannyi sebességet. Az energia a sebesség négyzetével nő: 50 × 50 az 2500, 60 × 60 az 3600. Az első autó fékútja 2500-at emészt fel. Ugyanekkora fékezett szakaszon a második is 2500-at veszít, és 1100 marad neki. Ez a 33 négyzete: még 33 km/h-val megy, nem 10-zel.",
+        "caption": "Balra a 60 négyzete, benne az 50-é. A megmaradó szegély akkora, mint a jobb oldali négyzet, amelynek oldala 33.",
+        "reaction": "Ehhez jön a reakcióidő. 2 s alatt a második autó 5,6 m-rel gurul tovább az elsőnél, mielőtt fékez, és ezek a méterek a végén hiányoznak neki. Így lesz a 33 km/h-ból 50. 1 s reakcióidővel 42 lenne.",
+        "double": "Innen az oldal címe: kétszer olyan gyorsan, négyszer olyan messzire. Száraz úton 100 km/h-ról 39,3 m a fékút, 50 km/h-ról 9,8 m. A reakcióút csak a kétszeresére nő. A teljes megállási út ezért 2 s reakcióidővel két és félszer olyan hosszú lesz: 37,6 m helyett 94,9 m."
+      },
+      "model": {
+        "intro": "A megállási útnak két része van. Az elsőben az autó még semmit sem érez: a vezető lát, dönt és a fékre lép.",
+        "reaction": "A reakcióút a sebesség szorozva a reakcióidővel. 2 s-mal ez 50 km/h-ról 27,8 m, 60 km/h-ról 33,3 m.",
+        "energy_intro": "A második részben az autó a mozgási energiáját a fékeknek és a gumiknak adja át. Az út legfeljebb a μ tapadás és az autó súlyának szorzatával tudja visszatartani.",
+        "energy": "A mozgási energia egyenlő a fékezőerő és a fékút szorzatával. A tömeg kiesik, és a fékút a sebesség négyzetével nő.",
+        "energy_numbers": "Száraz úton a BFU autóknál 1,0 tapadással számol, akárcsak ez az oldal. Ez 50 km/h-ról 9,8 m fékutat és 37,6 m megállási utat ad, 60 km/h-ról 14,2 m-t és 47,5 m-t. 1,2-szeres sebességből 1,44-szeres fékút lesz.",
+        "rest_intro": "Milyen gyors tehát a második autó ott, ahol az első áll? Az energiájából le kell vonni, amit a fék odáig elvett.",
+        "rest": "A megmaradó sebesség négyzete a két négyzet különbsége, plusz egy rész a reakcióidő miatt. A képlet akkor érvényes, ha a második autó ott már fékez; különben még teljes sebességgel megy.",
+        "rest_numbers": "Reakcióidő nélkül az út kiesik a számításból: aszfalton és jégen egyaránt 33 marad a 60 km/h-ból, csak a jégen jóval messzebb van az a hely. 50 km/h-ról a fékút nedves úton 12,0 m, havon 32,8 m, jégen 98,4 m. Ahol pedig egy 30 km/h-ról fékező autó áll, 20,2 m után, ott az 50 km/h-val haladó vezető 2 s reakcióidővel még egyáltalán nem fékezett.",
+        "slip_intro": "Honnan jön a tapadás? A gumi csak akkor fékez, ha egy kicsit csúszik. Hogy mennyire, azt a szlip mondja meg.",
+        "slip": "A szlip azt hasonlítja össze, milyen gyorsan gördül a kerék az autó sebességéhez képest. 0-nál a kerék szabadon gördül, 1-nél, vagyis 100 %-nál áll.",
+        "grip": "Hans B. Pacejka „Magic Formulája” négy számmal ír le megmért gumikat. Az alakjának nincs különösebb fizikai oka, egyszerűen jól illeszkedik.",
+        "grip_numbers": "Az itt használt számokkal a gumi száraz úton 18 %, nedves úton 9 % szlipnél tapad a legjobban; egy másik forrás a legjobb szlipre nagyjából 8–25 %-ot ad meg. Havon és jégen e görbék lapos csúcsa feljebb van, 31 és 39 %-nál. Ebben a modellben a blokkolt kerekeknek száraz úton 9 %-kal, nedvesen 29 %-kal hosszabb a fékútja.",
+        "antilock": "Az ABS kiengedi annak a keréknek a fékjét, amelyik blokkolni készül, majd újra behúzza, egyes rendszereknél másodpercenként 15-ször. A legfőbb haszna, hogy az autó kormányozható marad: a blokkolt gumi nem ad át oldalirányú erőt. A valódi ABS nem mindig rövidíti a fékutat. Száraz úton is lehet hosszabb, laza kavicson vagy havon akár jóval is. Ebben a modellben ez nem fordul elő."
+      },
+      "computed": {
+        "system": "Az oldal minden pillanatra kiszámítja, meddig jutott a két autó. Amíg a vezető reagál, ez sebesség szorozva idővel, utána a sebesség egyenletesen csökken. Ezek zárt képletek; semmit sem közelítünk lépésről lépésre.",
+        "way": "A fékezés közben megtett út, amíg az autó meg nem áll.",
+        "best": "A legjobb szlip. A szinusz ott a legnagyobb, ahol a szöge eléri a π/2-t. Ebből adódik φ, a hozzá tartozó szlipet pedig felezéssel keressük meg.",
+        "left_out": "Kimaradt: a rövid idő, amíg a fék teljesen fog; a valódi ABS ingadozása; hogy a tapadás a sebességgel, a terheléssel, a hőmérséklettel és a kopással változik; a vízen futás; a légellenállás és a lejtő. Az oldal nem számítja ki, mi történik ütközéskor.",
+        "cautious": "Mások óvatosabban számolnak. A BFU nedves úton 0,75-ot vesz ennek az oldalnak a 0,82-ja helyett, és 50 km/h-ról 13,1 m fékutat kap. Balesetek elemzésénél a 0,7 szokásos alapérték; azzal 9,8 helyett 14 m jön ki."
+      },
+      "symbols": {
+        "sr": "reakcióút",
+        "sb": "fékút",
+        "v": "kezdeti sebesség",
+        "t": "reakcióidő",
+        "m": "az autó tömege",
+        "mu": "tapadás a gumi és az út között",
+        "g": "nehézségi gyorsulás",
+        "vr": "a második autó sebessége ott, ahol az első áll",
+        "v1": "az első autó sebessége",
+        "v2": "a második autó sebessége",
+        "kappa": "szlip, 0-tól 1-ig",
+        "omega": "a kerék szögsebessége",
+        "R": "a kerék sugara",
+        "phi": "köztes mennyiség, amely a szlippel nő",
+        "B": "milyen meredeken indul a görbe",
+        "C": "a görbe alakja",
+        "D": "a legnagyobb tapadás",
+        "E": "görbület a csúcs közelében",
+        "x": "út attól a pillanattól, hogy a vezető meglátja a labdát",
+        "tau": "idő ettől a pillanattól",
+        "best": "legjobb szlip"
+      }
+    },
+    "checks": {
+      "cases": {
+        "brakes": {
+          "fifty": {
+            "title": "50 km/h-ról: 37,6 m a megállásig",
+            "setting": "Száraz út, 2 s reakcióidő, az első autó 50 km/h-val.",
+            "reads": "A BFU táblázata 50 km/h-ra 27,8 m reakcióutat, 9,8 m fékutat és 37,6 m megállási utat ad. 1,0 súrlódási tényezőt és 2 másodperc reakcióidőt feltételez.",
+            "why": "A teljes megállási utat ellenőrzi a svájci szakhivatal táblázatán. Az oldal 37,613 m-t kap; a táblázat 0,1 m-re kerekít."
+          },
+          "sixty": {
+            "title": "60 km/h-ról: 14,2 m fékút",
+            "setting": "Száraz út, a második autó 60 km/h-val.",
+            "reads": "Személyautó fékútja száraz úton 60 km/h-ról: 14,2 m.",
+            "why": "A gyorsabb autó fékútját ellenőrzi. Az oldal 14,163 m-t kap; a táblázat 0,1 m-re kerekít."
+          },
+          "hundred": {
+            "title": "Kétszer olyan gyorsan: 39,3 m",
+            "setting": "50 és 100 km/h száraz úton.",
+            "reads": "A BFU táblázata 100 km/h-ra 39,3 m, 50 km/h-ra 9,8 m fékutat ad.",
+            "why": "Azt ellenőrzi, hogy kétszeres sebességből négyszeres fékút lesz. Az oldal 39,341 m-t kap."
+          },
+          "thirty": {
+            "title": "30 és 50: még nem is fékezett",
+            "setting": "Az első autó 30, a második 50 km/h-val, 2 s reakcióidő.",
+            "reads": "Ahol egy 30 km/h-val haladó autó vészfékezés után megáll, ott az 50 km/h-val haladó autó még a reakció szakaszában van.",
+            "why": "Azt ellenőrzi, hogy a második autó sebességéből ott még semmi sem hiányzik. Az első 20,2 m után áll, a második csak 27,8 m után fékez."
+          },
+          "ice": {
+            "title": "Reakcióidő nélkül, jégen: 33 km/h",
+            "setting": "50 és 60 km/h jégen, 0 reakcióidő.",
+            "reads": "A fékút a sebesség négyzete, osztva a nehézségi gyorsulás és a súrlódási tényező szorzatának kétszeresével.",
+            "why": "Azt ellenőrzi, hogy reakcióidő nélkül az út kiesik. Kézzel: √(60² − 50²) = √1100 = 33,166 km/h.",
+            "step": "Egyik forrás sem írja így a képletet. A második autó az első fékútján, v₁²/(2μg) hosszan fékez. Közben a sebességének négyzete 2μg-szer ennyit veszít, vagyis éppen v₁²-et. Marad v₂² − v₁²."
+          },
+          "locked": {
+            "title": "Blokkolva nedves úton: 0,64",
+            "setting": "Nedves út, blokkolt kerekek: 100 % szlip.",
+            "reads": "A Magic Formula a nedves aszfalt számaival: B = 12, C = 2,3, D = 0,82, E = 1.",
+            "why": "A tapadást ellenőrzi a görbe végén. Kézzel: 0,82 · sin(2,3 · arctan(arctan 12)) = 0,6372."
+          }
+        }
+      },
+      "symbols": {
+        "brakes_s": "megállási út",
+        "brakes_sb": "fékút",
+        "brakes_v": "kezdeti sebesség",
+        "brakes_t": "reakcióidő",
+        "brakes_mu": "tapadás a gumi és az út között",
+        "brakes_g": "nehézségi gyorsulás",
+        "brakes_s1": "az első autó megállási útja",
+        "brakes_v1": "az első autó sebessége",
+        "brakes_v2": "a második autó sebessége",
+        "brakes_vr": "a második autó sebessége ott, ahol az első áll",
+        "brakes_B": "milyen meredeken indul a görbe",
+        "brakes_C": "a görbe alakja",
+        "brakes_D": "a legnagyobb tapadás"
+      }
+    }
+  }
+}

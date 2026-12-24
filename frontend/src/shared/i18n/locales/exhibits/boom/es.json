@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "boom": {
+      "at": {
+        "plane": "Un avión vuela recto a gran altura, dos veces más rápido que el sonido. Abajo hay tres personas, a 25 km una de otra. La del medio es usted.",
+        "places": "El avión arrastra tras de sí un borde inclinado de sonido. Donde el borde barre el suelo se oye un estampido: primero en A, luego donde está usted, luego en B. Cada uno oye uno solo, a su propia hora.",
+        "you": "Cambie la velocidad y la altura, y mire cuándo le llega el estampido, qué ancho tiene la franja en la que se oye y cuándo no lo oye nadie en el suelo."
+      },
+      "view_side": "El avión de lado con el borde de sonido que arrastra, y tres lugares en el suelo",
+      "view_carpet": "El mismo vuelo desde arriba: la franja del suelo donde se oye el estampido",
+      "view_circles": "El sonido que el avión envió por el camino, como círculos que tocan todos el mismo borde",
+      "play": {
+        "title": "Vuele más rápido que el sonido",
+        "hint": "En tiempo real puede contar usted mismo cuánto pasa desde que el avión está encima hasta el estampido.",
+        "mach": "Velocidad en Mach",
+        "mach_hint": "Mach 1 es la velocidad del sonido en el aire que rodea al avión.",
+        "height": "Altura de vuelo",
+        "height_hint": "El Concorde terminaba su crucero a 18 km.",
+        "air": "Aire",
+        "air_standard": "Frío arriba",
+        "air_even": "15 °C en todas partes",
+        "caption": "Alturas y distancias a la misma escala; solo el avión está dibujado más grande. El aire al que ya ha llegado el sonido está teñido.",
+        "carpet_caption": "Desde arriba. Las líneas discontinuas son los bordes de la franja: más afuera no se oye el estampido.",
+        "none": "sin estampido en el suelo",
+        "endless": "sin límite",
+        "no_cone": "sin borde de sonido",
+        "delay": "Desde el paso hasta el estampido",
+        "trail": "El avión ya va más lejos",
+        "carpet": "Ancho de la franja",
+        "sent": "Enviado antes de pasar encima",
+        "speed": "Velocidad",
+        "cone": "Ángulo del borde en el avión",
+        "cutoff": "Estampido en el suelo por encima de Mach",
+        "status": {
+          "slow": "El avión no es más rápido que el sonido. No hay borde ni estampido.",
+          "turned": "Más rápido que el sonido, pero demasiado lento para el suelo: a {{turn}} km de altura el sonido vuelve a curvarse hacia arriba. Abajo no hay estampido.",
+          "coming": "El avión se acerca. Usted no oye nada de él.",
+          "over": "El avión ya ha pasado por encima. Usted sigue sin oír nada.",
+          "heard": "Ha sonado el estampido: {{s}} s después de que el avión pasara por encima. Para entonces ya estaba {{km}} km más lejos."
+        }
+      },
+      "scene": {
+        "before": "A",
+        "you": "Usted",
+        "after": "B",
+        "quiet": "aún silencio",
+        "bang": "¡Pum!",
+        "ago": "hace {{s}} s",
+        "turns": "Aquí el sonido se curva hacia arriba",
+        "none": "Sin estampido en el suelo",
+        "endless": "Sin límite",
+        "wide": "{{km}} km de ancho",
+        "sent": "enviado aquí",
+        "now": "avión ahora"
+      },
+      "model": {
+        "intro": "El avión emite sonido en cada instante. Si es más rápido que su sonido, todo queda atrás, y los bordes de todas esas esferas de sonido están sobre un cono con el avión en la punta.",
+        "cone": "Cuanto más rápido el avión, más agudo el cono. A Mach 2 hay 30° entre el borde y la trayectoria.",
+        "air_intro": "Arriba el aire está frío, y en el aire frío el sonido es más lento. La página usa la atmósfera estándar: 15 °C en el suelo, 6,5 °C menos por cada kilómetro, y el mismo frío a partir de 11 km.",
+        "air": "La velocidad del sonido depende de la temperatura: cuanto más calor, más rápido.",
+        "air_numbers": "Son 340,3 m/s en el suelo y 295,1 m/s a 11 km, con −56,5 °C. Pero el borde avanza con el avión igual de rápido en todas partes. Por eso sin μ = c/v vale a cada altura con la c de allí, y el borde se hace más empinado al bajar: 30° en el avión, 35,2° en el suelo, a Mach 2 y 18 km.",
+        "delay": "Este es el tiempo desde que el avión está encima hasta el estampido: cada capa de aire aporta su parte, y si allí el avión apenas supera al sonido, esa parte es pequeña.",
+        "delay_numbers": "A Mach 2 y 18 km son 49,7 s. El avión va a 590 m/s, 2125 km/h, y ya está 29,3 km más lejos. El sonido que estalla donde está usted salió 11,1 km antes del punto sobre su cabeza. Si el aire estuviera a 15 °C en todas partes, a Mach 2 serían 45,8 s y 31,2 km.",
+        "cutoff": "Para que haya estampido en el suelo, el avión debe ser más rápido que el sonido en el suelo, no solo que el sonido de arriba.",
+        "cutoff_numbers": "A partir de 11 km eso significa, en este modelo, más de Mach 1,15. A Mach 1,1 y 11 km el sonido da la vuelta a 4,0 km del suelo y vuelve a subir. En el aire real, con viento y otro tiempo, un estudio publicado por la NASA sitúa el límite entre Mach 1,0 y cerca de 1,3.",
+        "carpet": "También hacia los lados el sonido se curva hacia arriba. La franja termina donde apenas roza el suelo.",
+        "carpet_numbers": "A Mach 2 y 18 km la franja mide 89 km de ancho en el modelo, y en su borde el estampido llega unos 130 s después de pasar el avión. Una hoja informativa de la NASA da una regla práctica: una milla de ancho por cada 1000 pies de altura, es decir, 80 km para 50 000 pies. Allí el modelo da 63 km a Mach 1,5, 81 km a Mach 2 y 92 km a Mach 3: la regla no conoce la velocidad. Si el aire está igual de caliente en todas partes, la franja no tiene límite.",
+        "real": "Un avión real produce dos conos así, uno en el morro y otro en la cola. Según la NASA, la mayoría de la gente oye los dos como un solo estampido; con el transbordador espacial eran claramente dos. El modelo no calcula lo fuerte que suena.",
+        "doppler": "Cómo suena un coche que pasa tocando la bocina, y qué ocurre cuando adelanta a su propio sonido:"
+      },
+      "symbols": {
+        "mu": "ángulo entre el borde y la trayectoria",
+        "c": "velocidad del sonido allí",
+        "v": "velocidad del avión",
+        "M": "número de Mach: cuántas veces más rápido que el sonido",
+        "cz": "velocidad del sonido a la altura z",
+        "gamma": "cociente de las capacidades caloríficas del aire, 1,4",
+        "R": "constante del aire como gas, 287,05",
+        "T": "temperatura, contada desde −273,15 °C",
+        "z": "altura sobre el suelo",
+        "t": "tiempo desde el paso por encima hasta el estampido",
+        "H": "altura de vuelo",
+        "Mc": "menor número de Mach con estampido en el suelo",
+        "c0": "velocidad del sonido en el suelo",
+        "cH": "velocidad del sonido a la altura de vuelo",
+        "W": "ancho de la franja",
+        "q": "lo oblicuo que va hacia el lado el sonido más externo, como tiempo por metro",
+        "a": "1/(γR), de modo que 1/c² = a/T",
+        "B": "1/v²; para el sonido hacia el lado, 1/v² + q²",
+        "theta": "ángulo auxiliar"
+      },
+      "computed": {
+        "system": "Aquí no corre ninguna simulación en pasos pequeños. Como en cada capa la temperatura baja de manera uniforme o no cambia, las integrales se resuelven a mano y la página solo pone los números.",
+        "closed": "Para el aire hasta 11 km; dividido por 6,5 °C por kilómetro, esto da el tiempo. Más arriba todo lo que hay bajo la raíz es fijo, y queda un producto.",
+        "checked": "Las pruebas suman las mismas integrales con 200 000 capas finas. Para el aire igual de caliente buscan además, entre todos los círculos enviados, el primero en llegar: es el que está en el borde.",
+        "left_out": "Se deja fuera: el viento, la curvatura de la Tierra, subir, girar y acelerar, la intensidad, y el sonido que da la vuelta más arriba y aun así baja débil muy lejos."
+      },
+      "sweet": {
+        "trick": "El estampido no es un suceso, sino un borde. Pertenece al avión como la ola de proa al barco: quien está en la orilla la recibe una vez, pero está ahí durante todo el viaje. Cuando ve el avión justo encima, el borde aún está muy por detrás.",
+        "numbers": "Así, el sonido que estalla donde está usted ya va de camino antes de que el avión esté encima. Lo que envió un poco antes y un poco después llega casi en el mismo instante. Ese encuentro es el estampido.",
+        "caption": "A Mach 2 en aire igual de caliente: cada círculo ha crecido la mitad de lo que el avión ha volado desde entonces. Bajo el borde aún hay silencio.",
+        "cold": "¿Por qué algunos vuelos supersónicos no se oyen? El sonido corre más en el aire caliente de abajo que en el frío de arriba. Eso lo curva hacia arriba y, si el avión es solo un poco más rápido que el sonido, nunca llega al suelo.",
+        "whip": "El chasquido de un látigo y el de una bala de fusil que pasa cerca también son pequeños estampidos sónicos."
+      }
+    },
+    "checks": {
+      "cases": {
+        "boom": {
+          "angle": {
+            "title": "Mach 2,92: 20° de punta",
+            "setting": "Mach 2,92 a 18 km, aire frío arriba.",
+            "reads": "El seno del ángulo es uno dividido por el número de Mach.",
+            "why": "Comprueba la forma del cono. Para un dibujo con 20°, Wikipedia da Mach 2,92; el cálculo exacto da 20,03°."
+          },
+          "cutoff": {
+            "title": "Sin estampido en el suelo hasta Mach 1,15",
+            "setting": "Mach 1,15 a 11 km, aire frío arriba: un poco lento.",
+            "reads": "El avión tiene que adelantar al sonido del suelo, no solo al que lo rodea.",
+            "why": "Comprueba cuándo llega el estampido al suelo. El estudio de Maglieri y Plotkin da cerca de 1,15 para la atmósfera estándar; el modelo tiene 1,153."
+          },
+          "carpet": {
+            "title": "Bajo el Concorde: 88 km de ancho",
+            "setting": "Mach 2 a 18 km, aire frío arriba.",
+            "reads": "El sonido más externo apenas roza el suelo.",
+            "why": "Comprueba el ancho de la franja. El Centro Aeroespacial Alemán da unos 88 km; este modelo, con la Tierra plana, llega a 89,0 km."
+          },
+          "rule": {
+            "title": "La regla práctica: una milla por 1000 pies",
+            "setting": "Mach 2 a 15,24 km, que son 50 000 pies, aire frío arriba.",
+            "reads": "50 millas son 80,5 km, vaya el avión a la velocidad que vaya.",
+            "why": "Compara con la regla práctica de la NASA. A Mach 2 acierta bien, 81,1 km; a Mach 1,5 el modelo da 63 km y a Mach 3, 92 km. Por eso aquí se permite una cuarta parte de desviación."
+          },
+          "even": {
+            "title": "15 °C en todas partes: 25,45 s",
+            "setting": "Mach 2 a 10 km, aire igual de caliente en todas partes.",
+            "reads": "En aire igual de caliente el borde es recto, y el triángulo se calcula a mano.",
+            "why": "Comprueba el tiempo desde el paso hasta el estampido sin curvatura. A mano: 10 000 · 1,732 / (2 · 340,3) = 25,45 s.",
+            "step": "En el suelo, el borde queda H/tan μ detrás del avión. Con sin μ = 1/M eso es H·√(M² − 1), y el avión vuela a M·c."
+          },
+          "standard": {
+            "title": "Frío arriba: 49,71 s",
+            "setting": "Mach 2 a 18 km, aire frío arriba.",
+            "reads": "Cada capa aporta según su temperatura; a mano bastan tres temperaturas.",
+            "why": "Comprueba la integral de la página. A mano con la regla de Simpson, 11 km en un solo paso: 49,71 s.",
+            "step": "Snell: sin μ = c/v a cada altura. Una capa de grosor dz retrasa el borde √(1/c² − 1/v²)·dz. Los 7 km de arriba están a −56,5 °C; debajo cuentan −56,5, −20,75 y 15 °C."
+          }
+        }
+      },
+      "symbols": {
+        "boom_mu": "ángulo entre el borde y la trayectoria",
+        "boom_M": "número de Mach",
+        "boom_Mc": "menor número de Mach con estampido en el suelo",
+        "boom_c0": "velocidad del sonido en el suelo",
+        "boom_cH": "velocidad del sonido a la altura de vuelo",
+        "boom_W": "ancho de la franja",
+        "boom_q": "√(1/c₀² − 1/v²): lo oblicuo que va hacia el lado el sonido más externo",
+        "boom_c": "velocidad del sonido a la altura en cuestión",
+        "boom_z": "altura sobre el suelo",
+        "boom_H": "altura de vuelo",
+        "boom_t": "tiempo desde el paso por encima hasta el estampido",
+        "boom_v": "velocidad del avión"
+      }
+    }
+  }
+}

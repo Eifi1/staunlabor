@@ -1,0 +1,143 @@
+{
+  "experiments": {
+    "buffer": {
+      "at": {
+        "glasses": "Drei Gläser mit je einem Liter, alle so warm wie der Körper. Im ersten ist reines Wasser. In den beiden anderen ist Hydrogencarbonat gelöst, so viel wie im Blut. Es fängt Säure ab, und dabei entsteht Kohlendioxid. Ein solches Gemisch heisst Puffer.",
+        "drip": "Lassen Sie in alle drei dieselbe Säure tropfen. Das Wasser ist nach einem Tropfen sauer. Das Glas mit dem Deckel hält länger stand, das mit der Lunge am längsten: Dort entweicht das Kohlendioxid, wie beim Ausatmen.",
+        "model": "Wie sauer etwas ist, sagt der pH: je tiefer, desto saurer. Neutral ist Wasser bei Körperwärme bei 6.81, darunter ist es sauer. Blut hat normalerweise 7.35 bis 7.45. Die Gläser sind gerechnet und enthalten nur diesen einen Puffer; echtes Blut hat noch andere."
+      },
+      "view_scene": "Drei Gläser unter je einem Tropfer: Wasser, ein Puffer unter einem Deckel und derselbe mit Lunge, jedes in der Farbe seines pH; darunter der pH der drei über den Tropfen",
+      "view_trick": "Wie viel Säure ein Liter pro pH-Stufe aufnimmt, über dem pH: unter dem Deckel ein Hügel bei 6.1, mit Lunge eine steigende Kurve",
+      "scene": {
+        "water": "Wasser",
+        "lid": "mit Deckel",
+        "lungs": "mit Lunge"
+      },
+      "chart": {
+        "neutral": "neutral",
+        "axis": "Tropfen Säure"
+      },
+      "trick": {
+        "axis_acid": "mmol Säure pro Liter und pH-Stufe",
+        "blood": "Blut",
+        "lid": "mit Deckel",
+        "lungs": "mit Lunge",
+        "caption": "So viel Säure nimmt ein Liter auf, gerechnet auf eine ganze pH-Stufe. Die Punkte: das Blut bei pH 7.40, ohne und mit Lunge. Gestrichelt bei 6.1: Dort ist der Puffer unter dem Deckel am stärksten."
+      },
+      "play": {
+        "title": "Tropfen für Tropfen",
+        "hint": "Lassen Sie die Säure tropfen, in alle drei Gläser gleich viel. Verstellen Sie dann den Atem und sehen Sie, welches Glas darauf antwortet.",
+        "one": "+1 Tropfen",
+        "sprint": "Nach dem Sprint",
+        "caption": "Jedes Zeichen ist ein Millimol in einem Liter: weiss Hydrogencarbonat, dunkel Kohlendioxid, ein Plus freie Säure. Die Farbe zeigt den pH: rot sauer, grün neutral, blau darüber.",
+        "drops": "Tropfen Säure",
+        "drops_hint": "Jeder Tropfen bringt 0.05 mmol Säure in den Liter: 0.05 mL einer Säure mit 1 mol/L.",
+        "breath": "Kohlendioxid im Blut",
+        "breath_hint": "Sein Druck, in Millimetern Quecksilber. Bei ruhigem Atmen sind es etwa 40. Schnelles Atmen senkt ihn, angehaltener Atem hebt ihn. Der Deckel wurde bei 40 geschlossen.",
+        "status": {
+          "start": "Noch keine Säure. Das Wasser ist neutral, pH {{water}}; die beiden Puffer stehen bei {{lid}}.",
+          "breath": "Noch keine Säure, und doch steht das Glas mit Lunge bei pH {{lungs}} statt {{lid}}: Das macht allein der Atem.",
+          "neither": "Tropfen: {{n}}. Das Wasser ist sauer, pH {{water}}. Die Puffer sind es noch nicht: {{lid}} mit Deckel, {{lungs}} mit Lunge.",
+          "lid": "Tropfen: {{n}}. Unter dem Deckel ist es seit Tropfen {{lid_drop}} sauer, pH {{lid}}. Mit Lunge steht der pH noch bei {{lungs}}, sauer würde es bei Tropfen {{lungs_drop}}.",
+          "both": "Tropfen: {{n}}. Auch mit Lunge ist es jetzt sauer, seit Tropfen {{lungs_drop}}: pH {{lungs}}, mit Deckel {{lid}}.",
+          "spent": "Tropfen: {{n}}. Das Hydrogencarbonat ist verbraucht, und alle drei sind sauer: Wasser {{water}}, mit Deckel {{lid}}, mit Lunge {{lungs}}."
+        },
+        "acid_tile": "Säure in jedem Glas",
+        "bicarbonate_tile": "Hydrogencarbonat übrig, mit Lunge",
+        "dioxide_tile": "Kohlendioxid unter dem Deckel",
+        "hydrogen_tile": "Wasserstoffionen, mit Lunge",
+        "lid_tile": "Säure pro pH-Stufe, mit Deckel",
+        "lungs_tile": "Säure pro pH-Stufe, mit Lunge"
+      },
+      "model": {
+        "intro": "Säure gibt Wasserstoffionen ab, H⁺. In reinem Wasser bleiben sie frei, und schon wenige machen es sauer. Hydrogencarbonat, HCO₃⁻, bindet sie: Daraus werden Wasser und Kohlendioxid, CO₂. Der pH hängt dann nur davon ab, wie viel von beidem da ist.",
+        "ph": "Der pH folgt dem Verhältnis von Hydrogencarbonat zu gelöstem Kohlendioxid. Zehnmal so viel Hydrogencarbonat hebt ihn um 1. Wie viel Kohlendioxid gelöst ist, bestimmt sein Druck.",
+        "ph_numbers": "Im Blut sind es 24 mmol/L Hydrogencarbonat. Bei 40 mmHg ist 1.2 mmol/L Kohlendioxid gelöst. Das Verhältnis ist 20 zu 1, der pH 7.40.",
+        "lid": "Mit Deckel: Jedes Millimol Säure nimmt oben ein Hydrogencarbonat weg und legt unten ein Kohlendioxid dazu.",
+        "lid_numbers": "Nach 100 Tropfen, 5 mmol/L, sind noch 19 mmol/L Hydrogencarbonat da und schon 6.2 mmol/L Kohlendioxid: pH 6.59. Unter den neutralen Punkt fällt der pH mit Tropfen 59.",
+        "lungs": "Mit Lunge: Oben nimmt die Säure gleich viel weg. Unten ändert sich nichts, denn das neue Kohlendioxid wird ausgeatmet.",
+        "lungs_numbers": "Nach 200 Tropfen steht dieses Glas noch bei 7.17, neutral ist es erst bei Tropfen 357. Nach 480 ist das Hydrogencarbonat verbraucht, und der pH stürzt ab. Auch der Atem allein verschiebt den pH: auf 7.70 beim halben Druck, auf 7.10 beim doppelten.",
+        "capacity": "Die Pufferkapazität sagt, wie viel Säure ein Liter aufnimmt, gerechnet auf eine ganze pH-Stufe. Mit Deckel ist sie am grössten, wo h gleich K ist, also bei pH 6.1. Mit Lunge zählt nur, wie viel Hydrogencarbonat noch da ist.",
+        "capacity_numbers": "Bei pH 7.40 sind es 2.6 mmol/L mit Deckel und 55 mmol/L mit Lunge. Unterhalb von pH 6.65 wäre der Deckel im Vorteil, weil dort mit Lunge nur noch 4 der 24 mmol/L Hydrogencarbonat übrig sind.",
+        "sprint": "«Nach dem Sprint» stellt 273 Tropfen und 31.4 mmHg ein. Der Druck ist gemessen; die Säure, 13.7 mmol/L, ist so gewählt, dass der gemessene pH von 7.14 herauskommt. Dieselbe Säure bringt das Wasser auf 1.86 und das Glas mit Deckel auf 5.94. Bei 40 mmHg, also ohne das stärkere Atmen danach, wären es mit Lunge 7.04. Im Blut stieg das Laktat auf höchstens 16.4 mmol/L. Wäre das alles Säure, käme das Modell auf 7.01: Der Körper hält mehr aus als dieses Glas.",
+        "proteins": "Denn echtes Blut hat noch andere Puffer, vor allem das Hämoglobin. In einer Blutprobe leisten sie das meiste: Ganzes Blut nimmt dort 31 bis 38 mmol/L pro pH-Stufe auf. Erst das Atmen macht das Hydrogencarbonat so stark. Die Nieren regeln nach, über Stunden bis Tage."
+      },
+      "computed": {
+        "system": "Hier wird nicht in Zeitschritten gerechnet. Zu jeder Zahl von Tropfen gehört für jedes Glas eine Gleichung für h = [H⁺]. Sie gilt auch dann noch, wenn das Hydrogencarbonat verbraucht ist, wo die Formeln oben versagen.",
+        "charges": "Die Ladungen gleichen sich aus, alle in derselben Einheit gerechnet. Links steht, was vom Natrium nach Abzug der Säure übrig bleibt, und das H⁺; rechts das Hydrogencarbonat und das OH⁻ des Wassers. Mit Deckel (1) bleibt die Summe von Hydrogencarbonat und Kohlendioxid gleich, mit Lunge (2) bleibt das Kohlendioxid gleich.",
+        "solved": "Mit Lunge ist das eine quadratische Gleichung, ebenso im Wasser, wo das Hydrogencarbonat fehlt. Mit Deckel wird die Lösung durch 56-maliges Halbieren gefunden. Das Ionenprodukt des Wassers bei 37 °C, 10⁻¹³·⁶², ist zwischen den Tabellenwerten für 30 und 40 °C abgelesen.",
+        "left_out": "Weggelassen sind die anderen Puffer des Blutes, die Nieren und die Zeit, die Mischen und Atmen brauchen. Der Körper atmet bei Säure von selbst stärker; hier stellen Sie den Atem ein. Weggelassen sind auch das Wasser, das die Tropfen mitbringen, 3 % nach 600, und das Carbonat, weniger als ein Hundertstel des Hydrogencarbonats."
+      },
+      "sweet": {
+        "trick": "Kommt ein Millimol Säure in den Liter, bleiben von 24 mmol Hydrogencarbonat 23, das ist fast gleich viel. Das Kohlendioxid aber steigt unter dem Deckel von 1.2 auf 2.2 mmol. Der pH folgt dem Verhältnis der beiden und fällt von 7.40 auf 7.12. Die Lunge atmet das neue Kohlendioxid aus. Es bleibt bei 1.2 mmol, und der pH fällt nur auf 7.38.",
+        "numbers": "Unter dem Deckel wäre das ein schlecht gewählter Puffer: Am stärksten ist er bei pH 6.1, und das Blut liegt 1.3 Stufen daneben. Mit der Lunge nimmt er bei pH 7.40 21-mal so viel Säure auf.",
+        "body": "Nach einem Sprint wird das Blut also saurer, aber nicht sauer. 13 Männer fuhren eine Minute mit voller Kraft Velo; zehn Minuten später war der pH im Mittel auf 7.14 gesunken. Das ist deutlich weniger als sonst, liegt aber noch über neutral. Die Lunge half mit: Der Druck des Kohlendioxids war bis dahin auf 31 mmHg gefallen."
+      },
+      "symbols": {
+        "pH": "Mass dafür, wie sauer etwas ist: je tiefer, desto saurer",
+        "B": "Hydrogencarbonat; Index 1 mit Deckel, 2 mit Lunge",
+        "C": "gelöstes Kohlendioxid",
+        "s": "wie viel Kohlendioxid sich pro Druck löst, 0.03",
+        "p": "Druck des Kohlendioxids, den die Lunge hält",
+        "p0": "Druck des Kohlendioxids, als der Deckel zuging, 40",
+        "c0": "Hydrogencarbonat am Anfang, 24",
+        "a": "zugegebene Säure",
+        "beta": "Pufferkapazität, Säure pro pH-Stufe; 1 mit Deckel, 2 mit Lunge",
+        "T": "Hydrogencarbonat und Kohlendioxid zusammen, 25.2",
+        "K": "Dissoziationskonstante des gelösten Kohlendioxids, 10⁻⁶·¹",
+        "h": "Konzentration der Wasserstoffionen",
+        "Kw": "Ionenprodukt des Wassers bei 37 °C"
+      }
+    },
+    "checks": {
+      "cases": {
+        "buffer": {
+          "blood": {
+            "title": "Blut in Ruhe: pH 7.40",
+            "setting": "Keine Säure, 40 mmHg Kohlendioxid.",
+            "reads": "Wikipedia: Der pH ist 6.1 plus der Zehnerlogarithmus des Verhältnisses von Hydrogencarbonat zu Kohlendioxid; davon lösen sich 0.03 mmol/L pro mmHg. 24 zu 1.2 ist 20 zu 1.",
+            "why": "Prüft, ob der Puffer beim pH des Blutes steht. Die Formel lässt die Ionen des Wassers weg; das macht einen Unterschied erst in der fünften Stelle nach dem Punkt."
+          },
+          "lid": {
+            "title": "100 Tropfen unter dem Deckel: pH 6.59",
+            "setting": "100 Tropfen, 5 mmol/L Säure; das Glas mit Deckel.",
+            "reads": "Wikipedia gibt die Formel für den pH, OpenStax die Reaktion: Hydrogencarbonat fängt die Säure ab, und Kohlendioxid entsteht.",
+            "why": "Prüft das Glas, aus dem nichts entweicht.",
+            "step": "Jedes Millimol Säure macht aus einem Millimol Hydrogencarbonat eines Kohlendioxid. Aus 24 und 1.2 werden 19 und 6.2 mmol/L."
+          },
+          "lungs": {
+            "title": "200 Tropfen mit Lunge: pH 7.17",
+            "setting": "200 Tropfen, 10 mmol/L Säure, 40 mmHg; das Glas mit Lunge.",
+            "reads": "Wikipedia gibt die Formel für den pH. OpenStax: Die Lunge regelt über das Ausatmen, wie viel Kohlendioxid im Blut ist.",
+            "why": "Prüft das Glas, aus dem das Kohlendioxid entweicht. Doppelt so viel Säure wie im Fall davor, und der pH bleibt höher.",
+            "step": "Das Hydrogencarbonat sinkt von 24 auf 14 mmol/L. Das Kohlendioxid bleibt bei 1.2, weil sein Druck gehalten wird."
+          },
+          "capacity_lid": {
+            "title": "Pufferkapazität mit Deckel: 2.6 mmol/L",
+            "setting": "Keine Säure; das Glas mit Deckel bei pH 7.40.",
+            "reads": "Wikipedia, nach Van Slyke: 2.303 mal die Menge des Puffers mal K·h/(K + h)². Beim Verhältnis 20 zu 1 ist der Bruch 20/21². Bellelli nennt für das Hydrogencarbonat in einer Blutprobe 2.5.",
+            "why": "Prüft, wie schwach der Puffer ohne Lunge ist. Die Seite zählt die Ionen des Wassers mit, rund ein Tausendstel."
+          },
+          "capacity_lungs": {
+            "title": "Pufferkapazität mit Lunge: 55 mmol/L",
+            "setting": "Keine Säure, 40 mmHg; das Glas mit Lunge.",
+            "reads": "Wikipedia: Die Pufferkapazität ist die Säure pro Änderung des pH. OpenStax: Das Ausatmen regelt das Kohlendioxid.",
+            "why": "Prüft das 21-Fache, das die Lunge bringt.",
+            "step": "Bleibt das Kohlendioxid gleich, ist pH = Konstante + log₁₀(c₀ − a). Abgeleitet nach a und umgedreht ergibt das ln 10 · (c₀ − a), am Anfang 2.303 · 24."
+          },
+          "sprint": {
+            "title": "Nach einem echten Sprint: 74 nmol/L",
+            "setting": "328 Tropfen, 16.4 mmol/L Säure, 31.4 mmHg; das Glas mit Lunge.",
+            "reads": "Merrells und andere massen bei 13 Männern zehn Minuten nach einem Sprint von einer Minute im Mittel pH 7.14, 74 nmol/L Wasserstoffionen und 31.4 mmHg, dazu höchstens 16.4 mmol/L Laktat.",
+            "why": "Vergleicht das Modell mit dem Körper. Nimmt man das ganze Laktat als Säure, rechnet die Seite mit 98 statt 74 nmol/L Wasserstoffionen, einem Drittel zu viel: Das Hämoglobin fehlt ihr, und nicht alle Säure muss im Blut sein. Die gemessenen Ionen streuen um etwa ein Sechstel."
+          }
+        }
+      },
+      "symbols": {
+        "buffer_pH": "Mass dafür, wie sauer etwas ist",
+        "buffer_beta": "Pufferkapazität, Säure pro Liter und pH-Stufe",
+        "buffer_H": "Konzentration der Wasserstoffionen"
+      }
+    }
+  }
+}

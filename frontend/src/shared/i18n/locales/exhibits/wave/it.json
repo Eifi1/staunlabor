@@ -1,0 +1,141 @@
+{
+  "experiments": {
+    "wave": {
+      "refused": "Questa impostazione richiede pendoli più corti di 2 cm, che la pagina non calcola. Aiutano meno pendoli, un ciclo più lungo o meno oscillazioni del più lungo.",
+      "at": {
+        "row": "Una fila di pendoli pende da un'asta, il più lungo a un'estremità, ognuno dei successivi un po' più corto. Un'asse li scosta tutti allo stesso modo e li lascia andare insieme.",
+        "pattern": "All'inizio oscillano insieme, poi la fila si apre in un'onda, in serpenti, in un caos apparente, in due, tre, quattro gruppi – e dopo un minuto tutti oscillano di nuovo all'unisono, come se nulla fosse."
+      },
+      "play": {
+        "title": "Lasciare oscillare la fila",
+        "hint": "L'orologio corre. Salti a una frazione del ciclo, oppure cambi da quanto lontano vengono lasciati i pendoli.",
+        "jump": "Salta a:",
+        "jumps": {
+          "2": "½ ciclo",
+          "3": "⅓ ciclo",
+          "4": "¼ ciclo",
+          "1": "Ciclo intero"
+        },
+        "amplitude": "Ampiezza al rilascio",
+        "amplitude_hint": "Le lunghezze sono accordate per {{tuned}}°. Lasciati più o meno lontano, dopo un ciclo i pendoli non si ritrovano più del tutto.",
+        "pull_hint": "Oppure afferri una sfera nella vista dall'estremità della fila con il mouse o con il dito e tiri di lato tutta la fila. Quando la lascia, oscillano tutte.",
+        "time": "Tempo",
+        "cycles": "Cicli",
+        "spread": "Sfasamento dopo un ciclo"
+      },
+      "views": {
+        "top": "La fila di pendoli dall'alto: ogni sfera scostata quanto sta oscillando",
+        "side": "La fila di pendoli da un'estremità: tutti pendono uno dietro l'altro dalla stessa asta",
+        "top_caption": "Dall'alto",
+        "side_caption": "Dall'estremità della fila"
+      },
+      "change": {
+        "title": "Modificare l'oggetto esposto",
+        "hint": "Le lunghezze derivano dal ciclo, dalle oscillazioni del pendolo più lungo e dall'ampiezza per cui si accordano. Ogni modifica ricomincia.",
+        "count": "Numero di pendoli",
+        "cycle": "Ciclo Γ",
+        "cycle_hint": "Dopo questo tempo tutti oscillano di nuovo all'unisono.",
+        "swings": "Oscillazioni del pendolo più lungo in Γ",
+        "swings_hint": "Ogni pendolo successivo oscilla una volta in più nello stesso tempo.",
+        "tuned": "Accordato per",
+        "tuned_hint": "L'ampiezza per cui sono calcolate le lunghezze. 0° è la formula dei libri per piccole oscillazioni."
+      },
+      "figures": {
+        "longest": "Pendolo più lungo",
+        "shortest": "Pendolo più corto",
+        "period": "Periodo del più lungo",
+        "spread": "Sfasamento dopo un ciclo",
+        "textbook": "Sfasamento con la formula dei libri"
+      },
+      "model": {
+        "intro": "Nessun pendolo sa degli altri. Ognuno oscilla per conto suo, e tutto il disegno sta nelle lunghezze.",
+        "period": "Il periodo di un pendolo che oscilla poco dipende solo dalla sua lunghezza: quattro volte più lungo, la metà più veloce.",
+        "tuning": "Le lunghezze sono scelte in modo che nel ciclo Γ il pendolo più lungo oscilli esattamente N volte, il successivo N + 1 volte, l'n-esimo N + n volte. Dopo Γ ognuno ha alle spalle un numero intero di oscillazioni, e tutti sono di nuovo dove sono stati lasciati.",
+        "groups": "Dopo un k-esimo del ciclo, l'n-esimo pendolo ha fatto (N + n)/k oscillazioni. Con k = 2 è un numero intero per una metà e mezza oscillazione in più per l'altra: due gruppi, uno di fronte all'altro. Con k = 3 tre gruppi, con k = 4 quattro. Le onde e i serpenti nel mezzo sono la stessa cosa in istanti che dividono Γ in modo meno netto.",
+        "wider": "Ciò che la formula dei libri tralascia: un'oscillazione più ampia dura di più, dell'1,7 % a 30°. Per questo qui la fila è accordata per un'ampiezza con il periodo esatto."
+      },
+      "symbols": {
+        "t0": "periodo di una piccola oscillazione",
+        "length": "lunghezza del pendolo, dal punto di sospensione al centro della sfera",
+        "g": "accelerazione di gravità, 9,81 m/s²",
+        "tn": "periodo dell'n-esimo pendolo",
+        "cycle": "il ciclo: il tempo finché tutti oscillano di nuovo all'unisono",
+        "swings": "oscillazioni del pendolo più lungo in Γ",
+        "index": "il numero del pendolo, contato dal più lungo: 0, 1, 2, …",
+        "k": "la frazione del ciclo: Γ/k",
+        "theta0": "l'ampiezza al rilascio",
+        "k_integral": "l'integrale ellittico completo di prima specie"
+      },
+      "sweet": {
+        "alone": "Il trucco è che non c'è: nessuna molla, nessun filo, nessun ritmo collega i pendoli. Il disegno è solo l'effetto di lunghezze accordate – e quindi esattamente buono quanto questo accordo.",
+        "tuned": "Questa fila è accordata per {{tuned}}°. Se la lascia andare più o meno lontano, ogni pendolo è lento o veloce quasi nella stessa proporzione. Dopo un ciclo questo fa più gradi per i corti, che hanno alle spalle più oscillazioni: la fila torna storta. Lo sfasamento si misura in gradi di un'oscillazione, 360° sono un'oscillazione intera. Accordata con la formula dei libri per piccole oscillazioni, la fila tornerebbe a {{amplitude}}° sfasata di {{textbook}}°."
+      },
+      "chart": {
+        "spread": "Sfasamento dopo un ciclo",
+        "amplitude": "Ampiezza al rilascio",
+        "you": "Lei"
+      },
+      "computed": {
+        "system": "Ogni pendolo è un'unica equazione del secondo ordine, quella del pendolo piano senza attrito, lasciato da fermo.",
+        "theta": "l'angolo dell'oscillazione",
+        "theta_dd": "la sua accelerazione angolare",
+        "exact": "Ha una soluzione esatta con le funzioni ellittiche di Jacobi. A ogni immagine la pagina calcola ogni pendolo direttamente dal tempo, senza arrivarci passo dopo passo – per questo può saltare a qualsiasi momento del ciclo. Per controllo, il motore risolve la stessa equazione passo dopo passo con il metodo di Runge-Kutta; i due concordano fino a un decimilionesimo di grado.",
+        "k": "il modulo, fissato dall'ampiezza al rilascio",
+        "cd": "la funzione ellittica di Jacobi cn/dn",
+        "omega0": "la pulsazione delle piccole oscillazioni",
+        "t": "il tempo dal rilascio",
+        "check": "Per controllo, calcolato qui e ora: il pendolo più lungo di questa fila, calcolato passo dopo passo per dieci secondi, si scosta al massimo di {{apart}} gradi dalla soluzione esatta."
+      }
+    },
+    "checks": {
+      "cases": {
+        "wave": {
+          "textbook_lengths": {
+            "title": "Le lunghezze secondo la formula dei libri",
+            "setting": "Quindici pendoli, ciclo di 60 s, il più lungo vi oscilla 51 volte; accordati per 0°, cioè con la formula per piccole oscillazioni.",
+            "reads": "Un pendolo che nel ciclo Γ oscilla esattamente N + n volte ha il periodo Γ/(N + n); da T = 2π√(L/g) segue la sua lunghezza.",
+            "why": "Verifica l'accordatura della fila: il pendolo più corto oscilla 65 volte in 60 s ed è lungo 21,1659 cm. Un numero contato male o un'altra g si noterebbe qui."
+          },
+          "tuned_lengths": {
+            "title": "Accordati per 15°",
+            "setting": "La fila della pagina: quindici pendoli, 60 s, il più lungo 51 volte, accordati per 15°.",
+            "reads": "Un'oscillazione di 15° dura più di una piccola, di un fattore 2K/π. Perché duri comunque Γ/(N + n), il pendolo è più corto del quadrato di questo fattore.",
+            "why": "Verifica che la pagina accordi con il periodo esatto e non con la formula dei libri: il pendolo più lungo è lungo 34,0875 cm. Qui K è sommato come integrale, non con la media aritmetico-geometrica usata dal motore di calcolo.",
+            "step": "La prima fonte dà la lunghezza dal periodo delle piccole oscillazioni, la seconda il periodo per qualsiasi ampiezza: 4K, in unità di √(L/g); la terza definisce K come integrale. Come periodo delle piccole oscillazioni va quindi inserito Γ/(N + n)·π/(2K)."
+          },
+          "together": {
+            "title": "Di nuovo insieme dopo un ciclo",
+            "setting": "La fila della pagina, lasciata andare a 15°; l'orologio a 60 s, un ciclo intero.",
+            "reads": "Nel ciclo ogni pendolo ha alle spalle un numero intero di oscillazioni ed è di nuovo dove è stato lasciato andare.",
+            "why": "Verifica l'orologio della pagina su un minuto intero: tutti e quindici sono di nuovo a 15°, nessuno scostato di più di 10⁻¹²°. La pagina calcola ogni istante direttamente, senza passi; per questo il sessantesimo secondo è esatto quanto il primo."
+          },
+          "third": {
+            "title": "Dopo un terzo del ciclo",
+            "setting": "La fila della pagina, lasciata andare a 15°; l'orologio a 20 s, un terzo del ciclo. Letto sul secondo pendolo, che nel ciclo oscilla 52 volte.",
+            "reads": "Il secondo pendolo ha alle spalle 17⅓ oscillazioni. La soluzione esatta dell'equazione del pendolo, con la funzione sn di Jacobi, dice dove si trova un terzo di oscillazione dopo il rilascio.",
+            "why": "Verifica la forma dell'oscillazione tra i punti di inversione, non solo la sua durata: −7,50807°, un po' più in fuori della metà di 15° che darebbe una cosinusoide. Qui sn è cercata a partire dal suo integrale, non con la media aritmetico-geometrica usata dal motore di calcolo.",
+            "step": "La prima fonte dà la soluzione in un tempo misurato in unità di √(L/g); lì un'oscillazione dura 4K. Dopo 17⅓ oscillazioni l'argomento è 17⅓·4K + K = 35·2K + K/3, quindi secondo la seconda fonte sn = −sin φ con F(φ) = K/3; la terza dà F come integrale."
+          },
+          "textbook_skew": {
+            "title": "Accordati con la formula dei libri",
+            "setting": "Quindici pendoli, 60 s, il più lungo 51 volte, accordati per 0° con la formula dei libri, ma lasciati andare a 15°.",
+            "reads": "A 15° ogni oscillazione dura di più, di un fattore 2K/π. L'n-esimo pendolo compie nel ciclo solo (N + n)·π/(2K) oscillazioni; il più corto, che ne fa di più, resta più indietro di tutti.",
+            "why": "Verifica lo sfasamento che la pagina mostra come trucco: la fila torna storta di 21,5821°, tanto è il ritardo del pendolo più corto rispetto al più lungo, in gradi di un'oscillazione.",
+            "step": "La prima fonte dà l'accordatura, la seconda il periodo a 15°, la terza K. Nel ciclo all'n-esimo pendolo mancano (N + n)(1 − π/(2K)) oscillazioni di 360° ciascuna; il più corto fa c − 1 = 14 oscillazioni più del più lungo."
+          }
+        }
+      },
+      "symbols": {
+        "cycle": "il ciclo: il tempo finché tutti oscillano di nuovo all'unisono",
+        "swings": "oscillazioni del pendolo più lungo nel ciclo",
+        "index": "il numero del pendolo, contato dal più lungo: 0, 1, 2, …",
+        "T0": "periodo della più piccola oscillazione",
+        "theta_n": "angolo dell'n-esimo pendolo",
+        "sn": "la funzione ellittica sn di Jacobi",
+        "omega0": "pulsazione della più piccola oscillazione, √(g/L)",
+        "skew": "sfasamento dopo un ciclo, in gradi di un'oscillazione",
+        "count": "numero di pendoli"
+      }
+    }
+  }
+}

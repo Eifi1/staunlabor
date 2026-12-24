@@ -107,7 +107,7 @@ LANGUAGES = ("de-CH", "en", "es", "fr", "it", "hu", "zh")
 INVITABLE_ROLES = (Role.MEMBER, Role.REVIEWER)
 
 #: The areas a reviewer may be limited to, each a top-level namespace of the site's
-#: catalogues (``frontend/src/shared/i18n/locales/*.json``): ``experiments``, the
+#: catalogues (``frontend/src/shared/i18n/locales/``): ``experiments``, the
 #: exhibits' words and their physics (angular momentum, autoresonance, induction), which
 #: want a physics teacher as much as a native reader; ``legal``, the imprint and the
 #: privacy policy (and the kit's shared legal text under ``kit.legal.``), which want a

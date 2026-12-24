@@ -11,7 +11,7 @@ example on Calder's mobiles in a Leipzig mechanics course and a NASA puzzle (nei
 and an article in *Leonardo* on mobiles (behind a bot challenge).
 
 There is no time loop: the page draws the browser port (``simulate/mobile.ts``), held to this engine
-by ``engine-cases.json``. The expected values are worked by hand, never by the engine's functions.
+by ``simulate/cases``. The expected values are worked by hand, never by the engine's functions.
 """
 
 from __future__ import annotations

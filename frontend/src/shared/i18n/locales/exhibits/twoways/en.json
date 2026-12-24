@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "twoways": {
+      "at": {
+        "mirrors": "A particle of light, a photon, meets a half-silvered mirror. Behind it there are two ways: straight on or upwards. Two ordinary mirrors bring both ways together again at a second half-silvered mirror.",
+        "exits": "Behind it lie two exits, each with a detector. If both ways are free and exactly equally long, the click always comes at exit 1. Exit 2 stays dark, although the photons are on their way one at a time.",
+        "you": "Put something in one of the ways: now there are clicks at the dark exit too. Or take the covered box. Can you find out whether something stands in it without a photon hitting it?"
+      },
+      "view_scene": "Two ways between two half-silvered mirrors, with two exits, their detectors and the number of clicks",
+      "view_chart": "Share of the photons at exit 2 over the delay of way 2: up and down with both ways free, always the same with one blocked",
+      "view_trick": "Arrows for what both ways bring to each exit: at the dark exit they cancel until one way is blocked",
+      "scene": {
+        "source": "Single photons",
+        "way_one": "Way 1",
+        "way_two": "Way 2",
+        "exit_one": "Exit 1",
+        "exit_two": "Exit 2",
+        "hit": "Hit:"
+      },
+      "chart": {
+        "free": "both ways free",
+        "blocked": "way 2 blocked",
+        "axis": "Delay of way 2",
+        "caption": "How many photons arrive at exit 2, by how much later way 2 is. 360° is one whole wave of light. Dashed: your setting."
+      },
+      "trick": {
+        "free": "both ways free",
+        "blocked": "way 2 blocked",
+        "caption": "On top the arrow of way 1, below it, set on its tip, that of way 2. The square of what is left is the share of the photons at this exit."
+      },
+      "play": {
+        "title": "Put something in the way",
+        "hint": "Send photons, one or many. Then block one of the ways, or test the covered box.",
+        "send_one": "Send {{photons}} photon",
+        "send_many": "Send {{photons}} photons",
+        "caption": "Dashed slants are half-silvered mirrors, thick ones ordinary mirrors. The spots on both ways are the calculation’s two possibilities, not two photons. Each time there is a click at one place at most.",
+        "place": "What stands in the way?",
+        "places": {
+          "none": "nothing",
+          "two": "something in way 2",
+          "one": "something in way 1",
+          "box": "covered box"
+        },
+        "open": "Uncover the box",
+        "through": "First mirror lets through",
+        "through_hint": "So much of the probability goes to way 1. The second mirror is its counterpart and reflects as much; that keeps exit 2 dark.",
+        "phase": "Way 2 is later by",
+        "phase_hint": "360° is one whole wave of light. With half-silvered mirrors the exits swap roles at 180°; at 60° as much arrives at exit 2 as with one way blocked.",
+        "theory": "By the theory",
+        "theory_box": "By the theory, if something stands in the box",
+        "exit_one": "At exit 1",
+        "exit_two": "At exit 2",
+        "hit": "Hits what stands in the way",
+        "found": "Found without a hit",
+        "photons": "Photons on average until it is clear",
+        "status": {
+          "none": "No photon has arrived yet.",
+          "all_one": "Sent: {{sent}}, all at exit 1. Exit 2 stays dark.",
+          "free": "Sent: {{sent}}. Exit 1: {{one}}, exit 2: {{two}}. The ways are no longer equally long, so exit 2 is no longer dark.",
+          "bright": "Sent: {{sent}}. Hit: {{hit}}, exit 1: {{one}}, exit 2: {{two}}. With this delay some would arrive at exit 2 without an obstacle too. A click there proves nothing here.",
+          "blocked": "Sent: {{sent}}. Hit: {{hit}}, exit 1: {{one}}. There has been no click at exit 2 yet.",
+          "found": "Sent: {{sent}}. Hit: {{hit}}, exit 1: {{one}}, exit 2: {{two}}. Every click at exit 2 says: something stands in the way, and this photon did not hit it.",
+          "box_none": "There is a box in way 2. Perhaps it is empty, perhaps something stands in it.",
+          "box_open": "Sent: {{sent}}, all at exit 1. With an empty box it is always so; with something in it, in one case out of {{odds}}.",
+          "box_found": "Sent: {{sent}}. A click at exit 2: something stands in the box, and no photon has hit it!",
+          "box_hit": "Sent: {{sent}}. This time there is no click at either exit: something stands in the box, and the last photon hit it.",
+          "box_empty": "Uncovered, photons sent: {{sent}}. The box is empty.",
+          "box_full": "Uncovered, photons sent: {{sent}}. Something stands in the box. The photons had not given it away."
+        }
+      },
+      "model": {
+        "intro": "In the calculation a number belongs to each way, the amplitude. One can think of it as an arrow with a length and a direction. At each exit the arrows of both ways are joined end to end. The square of the length that results is the probability of a click there.",
+        "amplitudes": "What both ways bring to exit 1 and to exit 2. The first mirror lets the share T through and reflects R, the second the other way round. Every reflection turns the arrow by a quarter of a circle. So with ways of equal length the arrows point the same way at exit 1 and against each other at exit 2. A turn that both ways have in common is left out.",
+        "free": "Both ways free. If they are equally long, φ = 0, there is never a click at exit 2, whatever the mirrors. If the mirrors let exactly half through, every photon arrives there at 180°.",
+        "wave": "180° is half a wave of light. For green light with a wavelength of 500 nm that is a four-thousandth of a millimetre. Differences between the two ways as small as this matter.",
+        "blocked": "If something stands in way 2, that way’s arrow drops out. With half-silvered mirrors 50 out of 100 photons hit it, and 25 arrive at each of the two exits. How long the ways are then no longer matters.",
+        "again": "If the click comes at exit 1, one knows nothing yet; then one sends the next photon. Either there is a click at exit 2 at some point, or the obstacle is hit.",
+        "found": "This is how often exit 2 wins if something stands in way 2 and the ways are equally long. With half-silvered mirrors it is a third. If the first mirror lets 95% through, it is 49 cases out of 100, but that takes 10 photons on average. A half is never reached with this arrangement.",
+        "history": "The arrangement is named after Ludwig Zehnder and Ludwig Mach, who described it in 1891 and 1892. In 1986 Philippe Grangier, Gérard Roger and Alain Aspect sent single photons through it and saw the two exits turn bright and dark by turns.",
+        "later": "In 1993 Avshalom Elitzur and Lev Vaidman proposed looking for something in this way. Their example was an imagined bomb that a single photon is enough to set off. The experiment has since been done with single photons, without a bomb. With another method, which asks only weakly each time, the group around Paul Kwiat got beyond a half in 1999, to as much as 73%."
+      },
+      "computed": {
+        "draws": "No time steps are needed. For each photon one random number is drawn; by the three probabilities it decides where the photon ends. Another decides whether something stands in the box. The random generator has a seed (Mulberry32), so every photon can be worked out on its own. The first seed is chosen so that the first 100 photons with way 2 blocked give exactly 50, 25 and 25; other hundreds scatter.",
+        "rounds": "This is how likely it is that n photons in a row all click at exit 1 although something stands in way 2, and how many photons it takes on average until it is clear. Both hold for ways of equal length. With half-silvered mirrors it is still open after five photons in one case out of 1024, and on average it takes 4/3 photons.",
+        "spots": "The spots in the drawing move for illustration only. The calculation knows probabilities for the three places where a photon can end, but no path in between.",
+        "left_out": "Here every photon arrives and every detector hears it. The dark exit is completely dark, and the obstacle swallows all that hits it. Real devices are not that good. In 1986 the contrast between bright and dark was above 98%. At exactly 98% one photon in 100 would still arrive at the dark exit, and a single click would no longer prove quite as much."
+      },
+      "sweet": {
+        "trick": "More ways bring less here. At the dark exit two possibilities cancel, ½ from way 1 and −½ from way 2. Whoever blocks way 2 takes one away, and the other is left: ½ squared is ¼. Every fourth photon now clicks where none arrives otherwise.",
+        "found": "In this way something can be found without a photon hitting it, only not with certainty. If there is a click at exit 2, something stands in the way. Only one photon was under way, and that one arrived at the exit. Out of 100 photons 25 succeed on average. Another 25 click at exit 1 and tell nothing, and 50 hit after all.",
+        "laser": "With a lot of light at once there would be nothing puzzling about it. Then half of it would hit the obstacle, and at the same time a quarter would arrive at exit 2. A single photon, though, clicks at one place only. That is what makes the click a find without a hit.",
+        "touch": "“Without touching” means here: no photon was swallowed or deflected. It does not mean that light and obstacle have nothing to do with each other. Kwiat and his colleagues stress that the obstacle must be able to stop the photon, or there would be nothing to find.",
+        "argued": "What is measured are the clicks, and the theory predicts their frequency correctly. What happens between the mirrors is argued over. Some say that asking for the way makes no sense without a measurement. According to de Broglie and Bohm every particle takes one way, guided by a wave that takes both. In the many-worlds interpretation the obstacle is hit too, only in another branch of the world. For the number of clicks they all predict the same.",
+        "more": "Related exhibits:"
+      },
+      "symbols": {
+        "A1": "amplitude at exit 1",
+        "A2": "amplitude at exit 2",
+        "T": "share the first mirror lets through",
+        "R": "share it reflects, 1 − T",
+        "phi": "delay of way 2; 360° is one wave of light",
+        "i": "imaginary unit: a quarter turn of the arrow",
+        "P1": "probability of exit 1",
+        "P2": "probability of exit 2",
+        "PH": "probability of hitting the obstacle",
+        "G": "probability of finding it without a hit",
+        "W": "probability that all n click at exit 1",
+        "n": "number of photons",
+        "m": "mean number of photons until it is clear"
+      }
+    },
+    "checks": {
+      "cases": {
+        "twoways": {
+          "dark": {
+            "title": "Both ways free: exit 2 stays dark",
+            "setting": "Half-silvered mirrors, ways of equal length, nothing in the way.",
+            "reads": "The mirrors can be set so that no particles arrive at one of the detectors and all at the other.",
+            "why": "Checks the cancelling on 40,000 photons drawn. All click at exit 1, none at exit 2."
+          },
+          "quarter": {
+            "title": "Way 2 blocked: a quarter at exit 2",
+            "setting": "Half-silvered mirrors, ways of equal length, something in way 2.",
+            "reads": "With the probability 1/4 the dark detector clicks. Then one knows that something stands in the way without having “touched” it.",
+            "why": "Checks the photons one by one. Of 40,000 drawn, 24.8% click at exit 2, a quarter within the play of chance."
+          },
+          "third": {
+            "title": "Sending until it is clear: a third found",
+            "setting": "Half-silvered mirrors, ways of equal length, something in way 1.",
+            "reads": "If after every click at exit 1 another photon is sent, the sum of all 1/4ⁿ is the chance of finding the obstacle without a hit: 1/3.",
+            "why": "Checks the page’s closed formula against the sum by hand: 1/4 + 1/16 + 1/64 + … = 1/3."
+          },
+          "almost": {
+            "title": "95% let through: 95 finds for 100 hits",
+            "setting": "The first mirror lets 95% through, something in way 2.",
+            "reads": "Clicks at exit 2 are to hits as the share the first mirror lets through is to one. If it is close to one, about a half is found without a hit.",
+            "why": "Checks the unequal mirrors. By hand: 0.95 · 0.05 at exit 2, 0.05 hits, so 0.95."
+          },
+          "turn": {
+            "title": "Way 2 later by 60°: a quarter too",
+            "setting": "Half-silvered mirrors, nothing in the way, way 2 later by 60°.",
+            "reads": "The probabilities at the two exits are cos² and sin² of half the delay.",
+            "why": "Checks the passage from dark to bright. By hand: sin² 30° = 0.25. So a click at exit 2 proves something only if the ways are exactly equally long."
+          },
+          "photons": {
+            "title": "4/3 photons on average until it is clear",
+            "setting": "Half-silvered mirrors, ways of equal length, something in way 2.",
+            "reads": "Each photon decides with 1/4 + 1/2 = 3/4; with 1/4 it stays open, and the next one has the same chances.",
+            "why": "Checks the mean number of photons, by hand as a series: 1 · 3/4 + 2 · 3/16 + 3 · 3/64 + … = 4/3.",
+            "step": "Photon number n decides if the n − 1 before it told nothing, (1/4)ⁿ⁻¹, and it decides itself, 3/4. Weighted with n and summed, that gives the mean."
+          }
+        }
+      },
+      "symbols": {
+        "twoways_T": "share the first mirror lets through",
+        "twoways_R": "share it reflects, 1 − T",
+        "twoways_phi": "delay of way 2; 360° is one wave of light",
+        "twoways_P1": "probability of exit 1",
+        "twoways_P2": "probability of exit 2",
+        "twoways_PH": "probability of hitting the obstacle",
+        "twoways_G": "probability of finding it without a hit",
+        "twoways_n": "number of photons",
+        "twoways_m": "mean number of photons until it is clear"
+      }
+    }
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "experiments": {
+    "kirkwood": {
+      "at": {
+        "belt": "Between Mars and Jupiter hundreds of thousands of asteroids go round the sun. Sort them by distance, or rather by half the long axis of their orbits, and gaps appear: round 2.50 au there are 554, round 2.60 au 24,870. One astronomical unit (au) is the mean distance of the earth from the sun.",
+        "play": "Below them here are 121 test bodies, one at every hundredth from 2.10 to 3.30 au, all on orbits of the same shape. Let Jupiter pull at them and see who drops out."
+      },
+      "view_belt": "Above, the real asteroids counted by distance; below, the test bodies and the eccentricity of their orbits",
+      "view_path": "The orbit of the body followed, from above, between Mars and Jupiter",
+      "view_trick": "Where a body and Jupiter meet: at 3:1 in two places, at 2.60 au all the way round",
+      "view": {
+        "real": "Real asteroids, per 0.01 au",
+        "test": "Test bodies: eccentricity",
+        "mars_line": "To Mars’s orbit",
+        "axis": "Half the long axis in au",
+        "years": "{{years}} years",
+        "sun": "Sun",
+        "mars": "Mars",
+        "jupiter": "Jupiter"
+      },
+      "play": {
+        "title": "Let Jupiter pull",
+        "hint": "A second is a thousand years. Afterwards set Jupiter’s mass to nought, or turn the orbits round.",
+        "follow": "Body followed",
+        "follow_hint": "The ringed body, by half the long axis of its orbit at the start. The marks stand at 3:1, 5:2, 7:3 and 2:1.",
+        "shape": "Eccentricity at the start",
+        "shape_hint": "How drawn out all the orbits are to begin with; at 0 they are circles.",
+        "mass": "Jupiter’s mass",
+        "mass_hint": "In real Jupiter masses. At 0 only the sun pulls.",
+        "side": "Nearest point to the sun",
+        "across": "across from Jupiter’s",
+        "same": "on Jupiter’s side",
+        "jump": "+1000 years",
+        "caption": "Above, the real asteroids. Below, every test body at its starting distance, the higher, the more drawn out its orbit. A body that reaches the slanting line drops out and stays as a ring.",
+        "path_caption": "The orbit of the ringed body from above, dashed at the start, solid afterwards. Inside, the circle through Mars’s farthest point from the sun; outside, Jupiter’s orbit.",
+        "real_tile": "Real asteroids there",
+        "real_note": "up to 0.01 au below and above",
+        "ratio_tile": "Laps to one of Jupiter’s",
+        "period_tile": "One lap",
+        "meeting_tile": "Jupiter’s way from meeting to meeting",
+        "e_tile": "Eccentricity",
+        "near_tile": "Nearest point to the sun",
+        "lost_tile": "Dropped out, of 121",
+        "years": "years",
+        "status": {
+          "start": "All 121 orbits have the same shape. Start the clock.",
+          "running": "Jupiter pulls at all the orbits.",
+          "running_alone": "Jupiter is missing, only the sun pulls.",
+          "alone": "After {{years}} years without Jupiter every orbit is as it was at the start.",
+          "none": "After {{years}} years all 121 bodies are still there.",
+          "lost": "Dropped out after {{years}} years: {{lost}} of 121 bodies, {{gap}} of them from the eleven round 3:1 and {{other}} from elsewhere.",
+          "followed": "The body from {{place}} au is still there, highest eccentricity so far {{top}}.",
+          "followed_out": "The body from {{place}} au dropped out after {{year}} years."
+        }
+      },
+      "model": {
+        "intro": "How long a lap takes depends only on half the long axis of the orbit: farther out it takes longer, which is Kepler’s third law. So every ratio of laps belongs to a certain distance.",
+        "place": "There a body goes round p times while Jupiter goes round q times. Jupiter’s own mass hardly moves the place and is not in the formula.",
+        "places": "For 3:1 that is 2.50 au, for 5:2 2.82 au, for 7:3 2.96 au and for 2:1 3.28 au. In all four places the count is short of asteroids; at 7:3 it is a dent rather than a gap. More on Kepler’s laws:",
+        "meeting": "So far Jupiter moves on until the body next overtakes it and both stand in line with the sun, worked out for circular orbits. At 3:1 it is half a lap.",
+        "shape_intro": "Jupiter has less than a thousandth of the sun’s mass, and its pull is weak. But if the two always meet in the same places, the pull can add up over thousands of years. Half the long axis changes little, yet the orbit grows long and narrow.",
+        "shape": "So near a body comes to the sun. At 1.67 au or less its orbit reaches in to Mars’s farthest point from the sun. At 2.50 au an eccentricity of 0.33 is enough for that.",
+        "result": "If in this page’s model all orbits begin with the eccentricity 0.15 and their nearest point lies across from Jupiter’s, three bodies drop out within 10,000 years: those from 2.49, 2.50 and 2.51 au, the middle one after 4500 years. At 2.60 au the eccentricity only climbs to 0.22 in that time; carried on, it is back at 0.15 after 25,000 years. If the orbits lie the other way round, or begin with 0.05, those three stay as well for that time.",
+        "real": "The real belt is more involved. In 1982 Jack Wisdom found in a similar model that an orbit at 3:1 can stay quiet for more than 100,000 years and then suddenly grow long. With Saturn, which is missing here, the orbits at 3:1, 5:2 and 7:3 become largely chaotic. According to a review of 2001, bodies at 3:1 meet their end within a few million years, most of them probably in the sun. In this page’s model the other three gaps stay filled."
+      },
+      "computed": {
+        "system": "Worked out are the sun, Jupiter and 121 bodies without a mass of their own, all in one plane. The bodies feel the sun and Jupiter, but not one another.",
+        "motion": "The acceleration of a body as seen from the sun: the sun’s pull, plus Jupiter’s pull, less what Jupiter pulls at the sun itself.",
+        "steps": "One step is a quarter of a year. During it the body runs along its Kepler ellipse, and once a step Jupiter gives it a kick. A simpler method turns the orbits by its own error, even with no Jupiter at all, and so will not do here.",
+        "chaos": "In a gap a tiny difference can grow quickly. So the run uses only the four basic operations and square roots, which every computer rounds alike. The bodies therefore take the same way on every device. Even so, the year in which one drops out belongs to the model and to no real asteroid.",
+        "counts": "The real asteroids are the numbered ones of JPL’s Small-Body Database, fetched on 24 December 2026: 857,193 between 2.00 and 3.50 au.",
+        "left_out": "Left out are Saturn and the other planets, the tilt of the orbits, collisions, and the bodies that keep drifting into the gaps. A body whose orbit reaches that of Mars or of Jupiter drops out: there encounters decide that the model does not work out."
+      },
+      "sweet": {
+        "trick": "Jupiter pulls weakly, but again and again. At 3:1 the body always overtakes it in the same two places, and so the kicks can add up. Elsewhere the meetings wander all the way round, and the kicks largely cancel.",
+        "caption": "Two dozen meetings one after the other, worked out on circles: on the left at 3:1, on the right at 2.60 au. The body runs inside, Jupiter outside.",
+        "numbers": "So Jupiter does not grab the bodies. It draws out their orbits until they cross the ways of the inner planets. On a map of the belt the gaps cannot be seen, since many drawn-out orbits lead through them. Only sorted by half the long axis do they stand out.",
+        "swing": "As with a swing, the beat counts more than the force. A trembling table shows how:"
+      },
+      "symbols": {
+        "a": "half the long axis of the orbit",
+        "aJ": "half the long axis of Jupiter’s orbit, 5.20 au",
+        "p": "laps of the body",
+        "q": "laps of Jupiter in the same time",
+        "dphi": "angle by which Jupiter moves on from meeting to meeting",
+        "TJ": "time of a lap of Jupiter, 11.86 years",
+        "T": "time of a lap of the body",
+        "rmin": "smallest distance from the sun",
+        "e": "eccentricity: 0 for a circle, ever more drawn out towards 1",
+        "r": "place of the body, seen from the sun",
+        "rJ": "place of Jupiter, seen from the sun",
+        "G": "gravitational constant",
+        "M": "mass of the sun",
+        "m": "mass of Jupiter, 1/1047 of the sun’s"
+      }
+    },
+    "checks": {
+      "cases": {
+        "kirkwood": {
+          "year": {
+            "title": "Jupiter’s year: 11.862 years",
+            "setting": "The page’s start.",
+            "reads": "Kepler’s third law, with Jupiter’s own mass.",
+            "why": "Checks the orbit on which all the ratios hang."
+          },
+          "three_one": {
+            "title": "Three times round: 2.50 au",
+            "setting": "The page’s start, following the body from 2.50 au.",
+            "reads": "A third of the time of Jupiter’s lap, turned into a distance. The source gives 2.502 au.",
+            "why": "Checks the place of the 3:1 gap. The difference comes from a slightly wider orbit of Jupiter in the source and from Jupiter’s mass."
+          },
+          "two_one": {
+            "title": "Twice round: 3.28 au",
+            "setting": "The page’s start, following the body from 3.28 au.",
+            "reads": "Half the time of Jupiter’s lap, turned into a distance. The source gives 3.279 au.",
+            "why": "Checks the place of the 2:1 gap."
+          },
+          "meetings": {
+            "title": "At 3:1 half a lap from meeting to meeting",
+            "setting": "The body from 2.50 au, both on circles.",
+            "reads": "One over the time between two meetings is the difference of one over each lap’s time.",
+            "why": "Checks that all meetings fall in two places. The body stands 0.0005 au beside the exact one.",
+            "step": "At 3:1, 1/T is three times 1/T_J, so the difference is 2/T_J. Between two meetings half of Jupiter’s lap goes by, and it moves on by 360°/2."
+          },
+          "alone": {
+            "title": "Without Jupiter the orbit stays",
+            "setting": "Jupiter’s mass nought, the body from 2.50 au after 1000 years.",
+            "reads": "Two bodies alone: the ellipse keeps its shape.",
+            "why": "Checks that the method itself changes nothing.",
+            "step": "If only the sun pulls, Kepler’s ellipse holds for ever, and the eccentricity stays at its starting value, 0.15."
+          },
+          "mars": {
+            "title": "As far as Mars: eccentricity 0.33",
+            "setting": "The page’s start, until the body from 2.50 au drops out.",
+            "reads": "The nearest point to the sun lies at Mars’s farthest, 1.666 au.",
+            "why": "Checks when a body drops out. The page looks only every 50 years, and half the long axis has shifted a little, so it lies just above.",
+            "step": "Mars’s farthest point follows from the table: 1.52371 · 1.0933941 = 1.6660 au. From a·(1 − e) = 1.6660 au follows e."
+          }
+        }
+      },
+      "symbols": {
+        "kirkwood_TJ": "time of Jupiter’s lap",
+        "kirkwood_aJ": "half the long axis of Jupiter’s orbit",
+        "kirkwood_m": "Jupiter’s mass",
+        "kirkwood_a": "half the long axis of the body’s orbit",
+        "kirkwood_dphi": "angle from meeting to meeting",
+        "kirkwood_e": "eccentricity of the orbit"
+      }
+    }
+  }
+}

@@ -7,6 +7,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/photoeffect";
 import { ExhibitFrame } from "./exhibit-frame";
 import { PhotoeffectComputed, PhotoeffectModel, PhotoeffectTrick } from "./photoeffect-sections";
 import { amperes, CurrentView, EnergyView, MOST_U, SceneView } from "./photoeffect-views";
@@ -67,6 +68,7 @@ export function PhotoeffectPage() {
   return (
     <ExhibitFrame
       exhibit="photoeffect"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.photoeffect.at.tube")}</p>

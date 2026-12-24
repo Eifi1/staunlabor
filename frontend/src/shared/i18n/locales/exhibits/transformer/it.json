@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "transformer": {
+      "at": {
+        "coils": "Su un anello di ferro ci sono due bobine di filo di rame isolato. Quella di sinistra è collegata a 6 V, a quella di destra è attaccata una piccola lampada. Nessun filo unisce le due, eppure la lampada è accesa.",
+        "you": "Lei sceglie quante spire ha ogni bobina, allontana la metà destra del ferro oppure collega a sinistra una pila al posto della tensione alternata.",
+        "history": "Michael Faraday avvolse un anello così nel 1831: largo circa 15 cm, di ferro spesso 22 mm. Quando collegava una batteria da un lato, dall’altro l’ago del suo strumento dava uno scatto e tornava presto a riposo. Quando la staccava, scattava un’altra volta, nel verso opposto."
+      },
+      "view_scene": "Un anello di ferro con due bobine, a sinistra la sorgente di tensione, a destra la lampada, nel ferro il flusso magnetico",
+      "view_chart": "La tensione della lampada secondo il numero di spire della bobina destra",
+      "view_trick": "Flusso magnetico e tensione della lampada nel tempo, a sinistra con corrente alternata, a destra con una pila",
+      "play": {
+        "title": "Mandare corrente attraverso il ferro",
+        "hint": "Cambi le spire, separi il ferro e poi colleghi la pila.",
+        "caption": "La banda colorata nel ferro è il flusso magnetico: le frecce ne mostrano il verso, lo spessore la forza, ma non in scala. La corrente alternata va qui 100 volte più lenta che nella realtà, la pila 10 volte. Con la corrente alternata, tensioni e correnti sono valori efficaci. È disegnata solo una parte delle spire.",
+        "source": "Alla bobina sinistra",
+        "alternating": "Alternata",
+        "battery": "Pila",
+        "alternating_long": "6 V, 50 Hz",
+        "battery_long": "Pila, 6 V",
+        "lamp": "Lampada",
+        "turns": "{{n}} spire",
+        "time": "Tempo: {{ms}} ms",
+        "n1": "Spire a sinistra",
+        "n1_hint": "La bobina collegata alla sorgente di tensione.",
+        "n2": "Spire a destra",
+        "n2_hint": "La bobina della lampada. Secondo le sole spire, la tensione scende con meno spire che a sinistra e sale con più spire. Una fessura nel ferro o una lampada di bassa resistenza la riduce.",
+        "gap": "Fessura nel ferro",
+        "gap_hint": "Di quanto è allontanata la metà destra dell’anello. La fessura c’è due volte, in alto e in basso.",
+        "load": "Resistenza della lampada",
+        "load_hint": "Più piccola è la resistenza, più corrente prende la lampada.",
+        "lamp_v": "Tensione della lampada",
+        "promised_v": "Secondo le sole spire",
+        "i1": "Corrente a sinistra",
+        "i2": "Corrente a destra",
+        "lamp_w": "Potenza della lampada",
+        "share": "Parte che arriva",
+        "coupling": "Accoppiamento",
+        "flux": "Flusso magnetico massimo",
+        "flash": "Lampada, al massimo",
+        "fade": "Discesa al 37 %",
+        "end_a": "Corrente finale a sinistra",
+        "end_w": "Calore finale a sinistra",
+        "end_flux": "Flusso magnetico finale",
+        "status": {
+          "mains": "{{n1}} spire a sinistra, {{n2}} a destra: 6 V diventano {{lamp}} V alla lampada. Le arriva il {{share}} % della potenza che dà la sorgente.",
+          "flash": "La pila è collegata e il flusso magnetico cresce. La lampada riceve tensione per breve tempo, al massimo {{flash}} V.",
+          "still": "Il flusso magnetico non cambia quasi più, e la lampada non riceve quasi più tensione. A sinistra passano alla fine {{current}} A, e i loro {{heat}} W scaldano soltanto il filo."
+        }
+      },
+      "chart": {
+        "caption": "La tensione della lampada con corrente alternata quando cambia solo la bobina destra. Tratteggiato, ciò che promettono le sole spire; la linea sotto vale per la Sua lampada e la Sua fessura.",
+        "promised": "secondo le sole spire",
+        "lamp": "con questa lampada",
+        "axis_volts": "tensione in V",
+        "axis_turns": "spire a destra"
+      },
+      "sweet": {
+        "trick": "La corrente non passa affatto dall’altra parte. Passa un cambiamento: la corrente di sinistra magnetizza il ferro, e solo finché questo flusso magnetico cambia nasce nella bobina destra una tensione, che vi spinge una corrente propria.",
+        "caption": "In alto il flusso magnetico nel ferro, in basso la tensione della lampada, con le bobine dell’inizio della pagina. La lampada non segue il flusso, ma la sua pendenza. Le scale a sinistra e a destra sono diverse.",
+        "flux": "flusso magnetico in µWb",
+        "volts": "lampada in V",
+        "strong": "Per questo il flusso non deve essere forte. In questo modello la pila lo rende 48 volte più forte della tensione alternata, 2094 invece di 43 µWb. Eppure dopo il lampo la lampada resta buia, perché il flusso è fermo. La tensione alternata lo inverte 100 volte al secondo.",
+        "grid": "E poiché lo stesso flusso attraversa ogni spira, ogni spira ha la stessa tensione. Se la bobina destra ha più spire della sinistra, a destra la tensione è più alta, ma lì scorre in proporzione meno corrente che a sinistra. È così che la corrente cambia tensione nella rete; perché deve farlo lo mostra «Perché la corrente deve salire così in alto»."
+      },
+      "model": {
+        "intro": "Il flusso magnetico dice quanto campo magnetico attraversa una spira. Faraday scoprì che nasce una tensione quando cambia.",
+        "faraday": "Ogni spira ha la tensione con cui cambia il flusso che la attraversa. In una bobina le spire sono una dopo l’altra, quindi le loro tensioni si sommano. Se il flusso è fermo, la tensione è zero.",
+        "ratio_intro": "L’anello di ferro porta quasi tutto il flusso attraverso le due bobine. Perciò entrambe hanno la stessa tensione per spira.",
+        "ratio": "Le tensioni stanno nel rapporto delle spire, le correnti nel rapporto inverso. Vale esattamente solo senza perdite: allora la potenza, tensione per corrente, è uguale dai due lati.",
+        "ratio_numbers": "600 e 1200 spire promettono 12 V. Nella pagina sono 11,4 V, perché il filo delle due bobine ha resistenza e una piccola parte del flusso manca l’altra bobina. Una lampada da 100 invece che 1000 Ω prende più corrente e abbassa la tensione a 8,2 V.",
+        "seen_intro": "Che cosa nota la sorgente della lampada? La corrente di destra indebolisce il flusso, e subito a sinistra passa tanta corrente in più che il flusso resta quasi uguale. Per la sorgente è come se la lampada fosse collegata direttamente a lei, solo con un’altra resistenza.",
+        "seen": "La resistenza appare con il quadrato del rapporto delle spire. Una lampada da 1000 Ω dietro il doppio delle spire agisce come 250 Ω.",
+        "iron_intro": "E a che cosa serve il ferro? La stessa corrente vi crea molto più flusso che nell’aria, e il ferro lo porta all’altra bobina.",
+        "iron": "È il flusso per ampere che due singole spire hanno in comune. Al denominatore sta il cammino del flusso: il tratto nel ferro conta solo un millesimo, le due fessure contano per intero.",
+        "iron_numbers": "Due fessure da 1 mm frenano il flusso quanto 2 m di questo ferro. A 20 mm la lampada riceve ancora 5,7 V. Intanto alla bobina sinistra serve molta più corrente per il flusso, 517 invece di 26 mA. Alla lampada arriva allora solo l’1,7 % della potenza; quasi tutto il resto scalda il filo a sinistra.",
+        "real": "Il flusso che cambia spinge correnti anche nel ferro stesso, e queste lo scaldano. Perciò i nuclei veri sono fatti di lamierini sottili, isolati l’uno dall’altro. I trasformatori comuni della rete di distribuzione trasmettono dal 98 al 99 % della potenza. Le bobine di questa pagina arrivano al 95 %, senza contare il calore nel ferro. Che cosa fanno queste correnti in un anello di metallo lo mostra «L’anello saltante».",
+        "charging": "La ricarica senza fili funziona allo stesso modo, solo senza un anello di ferro chiuso: una bobina nel caricatore, una nel telefono, uno spazio in mezzo. Il flusso può essere debole se cambia in fretta. I caricatori secondo lo standard Qi lavorano di solito tra 87 e 205 kHz. A 100 kHz la stessa tensione per spira richiede solo un duemillesimo del flusso che serve a 50 Hz."
+      },
+      "computed": {
+        "system": "A sinistra e a destra c’è un circuito per lato. Solo il flusso comune li accoppia. Un punto sopra una corrente indica il suo cambiamento al secondo.",
+        "circuits": "Sopra, la bobina sinistra: la tensione della sorgente copre la resistenza del filo e il cambiamento del flusso. Sotto, quella destra: ciò che agisce da sinistra spinge la corrente attraverso il filo e la lampada.",
+        "solved": "Le due equazioni sono lineari e si risolvono esattamente, senza passi di tempo. Con la tensione alternata le due correnti oscillano a 50 Hz; ampiezza e ritardo formano un numero complesso per ciascuna. Con la pila sono una somma di due esponenziali decrescenti. Nella pagina la lampada è più luminosa dopo 0,65 ms; poi la sua tensione scende al 37 % ogni 0,22 s.",
+        "left_out": "Tralasciato: che il ferro non si lascia magnetizzare senza limite (con la pila sono 1,3 tesla, il ferro dei trasformatori satura da circa 1,6) e già prima risponde in modo irregolare; il calore nel ferro; che il flusso si allarga nella fessura; che la resistenza di una lampada cambia quando si scalda; lo spegnimento della pila. I 6 V, le misure dell’anello, la sua permeabilità di 1000, il filo e il flusso nell’aria li ha scelti questa pagina."
+      },
+      "symbols": {
+        "U": "tensione della bobina",
+        "N": "numero di spire",
+        "Phi": "flusso magnetico attraverso una spira",
+        "t": "tempo",
+        "U12": "tensione a sinistra e a destra",
+        "N12": "spire a sinistra e a destra",
+        "I12": "corrente a sinistra e a destra",
+        "Rs": "resistenza che sente la sorgente",
+        "R": "resistenza della lampada",
+        "Lambda": "flusso comune per ampere, per una spira da ogni lato",
+        "mu0": "costante magnetica",
+        "A": "sezione del ferro, qui 16 cm²",
+        "l": "cammino nel ferro, qui 48 cm",
+        "mur": "permeabilità relativa del ferro, qui 1000",
+        "g": "larghezza di una fessura",
+        "Us": "tensione della sorgente",
+        "i12": "corrente a sinistra e a destra in questo momento",
+        "R12": "resistenza del filo a sinistra e a destra",
+        "L12": "induttanza delle bobine di sinistra e di destra",
+        "M": "mutua induttanza delle due bobine"
+      }
+    },
+    "checks": {
+      "cases": {
+        "transformer": {
+          "pole": {
+            "title": "Un cinquantesimo delle spire: da 12 kV a 240 V",
+            "setting": "1000 spire a sinistra, 20 a destra, una lampada da 10 000 Ω.",
+            "reads": "Un trasformatore su un palo abbassa la tensione da 12 kV a 240 V. La sua prima bobina ha 50 volte più spire della seconda.",
+            "why": "Verifica il rapporto delle tensioni. La pagina arriva a 50,4 perché una piccola parte del flusso manca la bobina destra."
+          },
+          "currents": {
+            "title": "Tensione doppia, metà corrente",
+            "setting": "600 spire a sinistra, 1200 a destra, una lampada da 100 Ω.",
+            "reads": "Se la tensione viene alzata, la corrente si abbassa, e viceversa.",
+            "why": "Verifica il rapporto delle correnti: a sinistra 2 volte più che a destra. La pagina arriva a 2,02 perché alla bobina sinistra serve anche un po’ di corrente per magnetizzare il ferro."
+          },
+          "seen": {
+            "title": "Ciò che sente la sorgente: 0,144 W",
+            "setting": "Le bobine dell’inizio della pagina con la lampada da 1000 Ω.",
+            "reads": "Vista dalla prima bobina, la resistenza del carico è la sua resistenza sul secondo lato per il quadrato del rapporto delle spire.",
+            "why": "Verifica la potenza che dà la sorgente. A mano: (6 V)² / 250 Ω = 0,144 W. Nella pagina sono 0,137 W, perché nel circuito c’è anche il filo delle bobine."
+          },
+          "emf": {
+            "title": "Il flusso che serve per 6 V: 45 µWb",
+            "setting": "600 spire da entrambi i lati, una lampada da 10 000 Ω.",
+            "reads": "Se il flusso oscilla come un seno, la tensione efficace è 4,44 per la frequenza per il numero di spire per il valore di picco del flusso.",
+            "why": "Verifica il flusso magnetico. A mano: 6 V / (4,44 · 50 Hz · 600) = 45,0 µWb. La pagina ha 44,7 µWb perché il filo si prende una parte dei 6 V."
+          },
+          "idle": {
+            "title": "Con una fessura di 1 mm: 63 mA a vuoto",
+            "setting": "600 spire da entrambi i lati, il ferro separato di 1 mm, una lampada da 10 000 Ω.",
+            "reads": "La resistenza magnetica di un tratto è la sua lunghezza divisa per la permeabilità per la sezione.",
+            "why": "Verifica la corrente che serve alla bobina sinistra per il solo flusso. A mano: 62,9 mA.",
+            "step": "Le resistenze magnetiche del ferro e delle fessure si sommano. L’inverso, più il flusso nell’aria, dà l’induttanza della bobina sinistra, e da questa segue la corrente a 6 V e 50 Hz."
+          },
+          "flash": {
+            "title": "Il lampo della pila: al massimo 11,4 V",
+            "setting": "Le bobine dell’inizio della pagina, 0,65 ms dopo aver collegato la pila: è allora che la lampada ha la tensione più alta.",
+            "reads": "Faraday vide l’ago scattare al contatto. Finché la batteria restava collegata, l’ago tornava presto a riposo, come se la disposizione gli fosse indifferente.",
+            "why": "Verifica la formula del lampo per un’altra via: i due circuiti sono calcolati a passi di 5 microsecondi.",
+            "step": "Dalle due equazioni si ricavano i cambiamenti delle correnti. A ogni piccolo passo le correnti variano di questo cambiamento per la durata del passo."
+          }
+        }
+      },
+      "symbols": {
+        "transformer_U12": "tensione a sinistra e a destra",
+        "transformer_N12": "spire a sinistra e a destra",
+        "transformer_I12": "corrente a sinistra e a destra",
+        "transformer_P": "potenza della sorgente",
+        "transformer_U1": "tensione della sorgente",
+        "transformer_R": "resistenza della lampada",
+        "transformer_Phi": "valore di picco del flusso magnetico",
+        "transformer_f": "frequenza",
+        "transformer_N1": "spire a sinistra",
+        "transformer_I1": "corrente a sinistra",
+        "transformer_R1": "resistenza del filo a sinistra",
+        "transformer_L1": "induttanza della bobina sinistra",
+        "transformer_mu0": "costante magnetica",
+        "transformer_A": "sezione del ferro",
+        "transformer_l": "cammino nel ferro",
+        "transformer_mur": "permeabilità relativa del ferro",
+        "transformer_g": "larghezza di una fessura",
+        "transformer_Ls": "flusso di una spira nell’aria, per ampere",
+        "transformer_i12": "corrente a sinistra e a destra in questo momento",
+        "transformer_u12": "tensione che resta dopo la resistenza, a sinistra e a destra",
+        "transformer_L12": "induttanza delle bobine di sinistra e di destra",
+        "transformer_M": "mutua induttanza delle due bobine",
+        "transformer_dt": "durata di un passo"
+      }
+    }
+  }
+}

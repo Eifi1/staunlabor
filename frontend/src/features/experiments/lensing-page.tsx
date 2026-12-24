@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/lensing";
 import { ExhibitFrame } from "./exhibit-frame";
 import { LensingComputed, LensingModel, LensingTrick } from "./lensing-sections";
 import { RaysView, ShiftChart, SkyView } from "./lensing-views";
@@ -72,6 +73,7 @@ export function LensingPage() {
   return (
     <ExhibitFrame
       exhibit="lensing"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.lensing.at.eclipse")}</p>

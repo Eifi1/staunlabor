@@ -7,6 +7,7 @@ import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
+import { CHECKS } from "./checks/foucault";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { HeldAnswer, useHeld, type Held } from "./held";
@@ -79,6 +80,7 @@ export function FoucaultPage() {
   return (
     <ExhibitFrame
       exhibit="foucault"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.foucault.at.swing")}</p>

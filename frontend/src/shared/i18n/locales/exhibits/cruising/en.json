@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "cruising": {
+      "at": {
+        "car": "An electric car drives along a level road at a steady speed. Air streams towards it even when no wind blows: the car's own headwind.",
+        "forces": "Two forces hold it back. The tyres are kneaded all the time under the load, and the air has to be pushed aside. The motor makes up for both; that is the only reason the speed stays the same.",
+        "bar": "You choose the speed. The bar below shows where the electricity for 100 km goes: into the tyres, into the air, into losses in the drive, and into everything that runs besides."
+      },
+      "play": {
+        "title": "Drive and see who takes the electricity",
+        "hint": "Drive at 50 first, then at 120. “Equal shares” sets the speed at which air and tyres take the same, “Least electricity” the thriftiest one for the way.",
+        "caption": "Road and air pass as fast as the car meets them. With a larger drag area the car is drawn taller.",
+        "equal": "Equal shares",
+        "best": "Least electricity",
+        "speed": "Speed",
+        "speed_hint": "Steady, on a level road.",
+        "wind": "Wind from ahead",
+        "wind_hint": "Below nought the wind comes from behind.",
+        "drag": "Drag area",
+        "drag_hint": "Frontal area times drag coefficient. 0.65 m² is usual for a passenger car; taller and boxier means more.",
+        "mass": "Mass with driver",
+        "mass_hint": "It presses on the tyres. To the air it makes no difference.",
+        "aux": "Power besides",
+        "aux_hint": "Lights, computers, heating, cooling. 0.5 kW is assumed; on a cold day the car heats with more.",
+        "status": {
+          "pushes": "The wind is faster than the car and pushes it. Only the tyres hold it back.",
+          "still": "The wind goes along at {{speed}} km/h: the air around the car stands still, and only the tyres hold it back.",
+          "tyres": "At {{speed}} km/h the tyres take {{tyres}}% of the work at the wheels, the air {{air}}%.",
+          "equal": "At {{speed}} km/h air and tyres take the same. Faster than that, the air takes more.",
+          "air": "At {{speed}} km/h the air takes {{air}}% of the work at the wheels, the tyres {{tyres}}%."
+        },
+        "total_tile": "Electricity for 100 km",
+        "minutes_tile": "Time for 100 km",
+        "wheels_tile": "Power at the wheels",
+        "wind_tile": "Of it due to the wind",
+        "equal_tile": "Air and tyres equal at",
+        "best_tile": "Least electricity at",
+        "best_none": "The slower, the less",
+        "bar": "Electricity for 100 km:",
+        "car": "Car",
+        "air_ahead": "Air from ahead",
+        "air_behind": "Air from behind",
+        "part": {
+          "tyres": "Tyres",
+          "air": "Air",
+          "drive": "Lost in the drive",
+          "aux": "Besides"
+        }
+      },
+      "chart": {
+        "caption": "Electricity for 100 km at every speed, from the bottom: tyres, air, lost in the drive, besides. The line stands at your speed.",
+        "speed": "speed in km/h",
+        "energy": "kWh for 100 km"
+      },
+      "trick": {
+        "caption": "The two forces on the car from the start, without wind. The circle marks where they are equal.",
+        "force": "force in N",
+        "tyres": "Tyres: the same at any speed",
+        "air": "Air: twice the speed, four times the force"
+      },
+      "view_scene": "A car from the side with the air streaming over it, and a bar: where the electricity for 100 km goes",
+      "view_chart": "Chart: the electricity for 100 km over the speed, in four stacked parts",
+      "view_trick": "Chart: the force of the tyres and that of the air over the speed",
+      "model": {
+        "intro": "Work is force times distance. Over 100 km every 36 N of force cost one kilowatt-hour at the wheels. So it is enough to know the forces.",
+        "tyres": "The force of the tyres is a fixed part of the weight, here a hundredth. The speed does not come into it.",
+        "air": "The force of the air grows with the square of its speed against the car. Wind from ahead adds to the car's own speed.",
+        "air_numbers": "At twice the speed the car meets the same amount of air on every metre, but has to give it twice the speed, and that is four times the work. For the air, the car from the start needs 2.1 kWh over 100 km at 50 km/h and 8.4 at 100 km/h; for the tyres it is 4.9 both times.",
+        "way": "The electricity for a metre of the way: both forces, divided by the share of the electricity that arrives at the wheels, and on top of that what runs besides. That part costs by the time, so the slower, the more.",
+        "way_numbers": "In this model the car from the start needs 9.5 kWh for 100 km at 50 km/h, 21.0 at 120 km/h and 23.5 at 130 km/h. The drive then takes 120, 50 and 46 minutes.",
+        "power": "Power is force times speed. That is why the air needs eight times the power at twice the speed: four times the work in half the time.",
+        "wind": "At 100 km/h against a wind of 30 km/h the force of the air is the same as at 130 km/h in still air. The wind then costs the car from the start 7.0 kWh more over 100 km. From behind the same wind saves only 5.2: there and back, it does not even out."
+      },
+      "computed": {
+        "intro": "At a steady speed there is nothing to follow step by step: everything is a formula. Two speeds follow from them.",
+        "equal": "The crossover: here both forces are equal. A heavy car reaches it later, a tall and boxy one earlier.",
+        "best": "The speed with the least electricity for the way: any faster, and the air costs more than is saved on what runs besides. It is searched for among the whole km/h and then by halving.",
+        "best_numbers": "With 0.5 kW besides it lies at 29 km/h, with 3 kW at 53. If nothing at all runs besides, there is none: then the slower, the less. That real cars have it has been measured: at 5 °C on a level road a Renault ZOE needed least at 37 km/h in its economy mode and at 50 in its normal one (Mamala and others, 2023).",
+        "measured": "Makers let cars coast and report to the US environmental agency EPA which forces slow them down. For a Toyota Corolla from the list of 2025 the model gives 2.9% less at 100 km/h than reported, for the middle passenger car of the list 6%. For that middle car the crossover lies at 80 km/h, for the car from the start at 76.",
+        "assumed": "Assumed are the car from the start (1800 kg, 0.65 m², tyres with a hundredth of the weight, 0.5 kW besides) and that 82.5% of the electricity always arrives at the wheels. That is the middle of what the US Department of Energy gives for electric drives: 15 to 20% loss.",
+        "left_out": "Left out are speeding up and braking with the electricity that comes back, hills, bends, rain, side wind and what is lost in charging. Real tyres also take somewhat more at a higher speed: across the fleet of 2019 the part that does not come from the air (tyres, and some friction in the brakes) grew by about 30% from 24 to 105 km/h. And a petrol engine does not fit this model, because its losses depend strongly on the load."
+      },
+      "sweet": {
+        "trick": "Fast driving uses so much because the air gets dearer with speed and the tyres hardly do. When driving slowly the tyres are the large item, and more speed is barely noticed. Beyond the crossover one pays mainly for air.",
+        "numbers": "On the car from the start the tyres always pull with 177 N. The air presses with 75 N at 50 km/h and with 302 N at 100, and at 76 km/h the two are equal. At 120 km/h 71% of the work at the wheels goes into the air, so not all of it.",
+        "wind": "What counts for the air is not what the speedometer shows but how fast the air meets the car. Set a wind of 30 km/h from behind and drive at 30: the streaks stand still.",
+        "real": "A heavier car costs the same amount more at any speed: 500 kg cost 1.7 kWh over 100 km. A taller one is hardly noticed in town and strongly on the motorway: 1 m² instead of 0.65 costs 1.4 kWh more at 50 km/h and 7.9 more at 120 km/h."
+      },
+      "symbols": {
+        "FR": "force of the tyres against the motion",
+        "cR": "rolling resistance coefficient, here 0.010",
+        "m": "mass of the car with its driver",
+        "g": "gravitational acceleration, 9.81 m/s²",
+        "FL": "force of the air against the motion",
+        "rho": "density of the air, 1.2041 kg/m³ at 20 °C",
+        "cwA": "drag area: coefficient times frontal area",
+        "v": "speed of the car",
+        "w": "wind from ahead, negative from behind",
+        "E": "electricity from the battery, as energy",
+        "s": "distance",
+        "eta": "share of the electricity that arrives at the wheels, 0.825",
+        "PN": "power that runs besides",
+        "PL": "power against the air",
+        "vequal": "speed at which air and tyres cost the same",
+        "vbest": "speed with the least electricity for the way"
+      }
+    },
+    "checks": {
+      "cases": {
+        "cruising": {
+          "tonne": {
+            "title": "A tonne on wheels: 98.1 N",
+            "setting": "A car of 1000 kg.",
+            "reads": "A hundredth of the weight holds the car back as the force of the tyres.",
+            "why": "Checks the force of the tyres. By hand: 1000 kg · 9.81 m/s² · 0.01 = 98.1 N."
+          },
+          "eightfold": {
+            "title": "Twice the speed, eight times the power",
+            "setting": "160 km/h against 80 km/h, without wind.",
+            "reads": "The power against the air grows with the cube of the speed.",
+            "why": "Checks the cube. The source gives 10 and 80 horsepower, eight times as much."
+          },
+          "headwind": {
+            "title": "A hundred against the wind: 14.2 kW",
+            "setting": "100 km/h against a wind of 30 km/h.",
+            "reads": "For the force the sum of the two speeds counts, for the power the car's speed alone on top of it.",
+            "why": "Checks how the wind comes in. By hand with the source's formula: 14.175 kW."
+          },
+          "equal": {
+            "title": "Air and tyres equal: 76 km/h",
+            "setting": "The car from the start.",
+            "reads": "Both forces set equal and solved for the speed.",
+            "why": "Checks the crossover. By hand: the tyres' 176.58 N give 21.24 m/s, so 76.5 km/h.",
+            "step": "Both formulas are in the sources. Set equal, ½·ρ·c_w·A·v² = c_r·m·g, and solved for v they give the speed."
+          },
+          "thrifty": {
+            "title": "Least electricity with the heating on: 53 km/h",
+            "setting": "The car from the start with 3 kW besides, without wind.",
+            "reads": "Without wind the speed with the least electricity for the way is a cube root.",
+            "why": "Checks the page's search, which does without this formula. By hand: 52.84 km/h.",
+            "step": "The use for each stretch of way is rolling + air + heating/v. It is least where its derivative is nought: ρ·c_w·A·v/η = P/v², so v³ = η·P/(ρ·c_w·A) with η = 0.825."
+          },
+          "coasting": {
+            "title": "A car left to coast: 478.5 N",
+            "setting": "A Toyota Corolla of 1531 kg at 100 km/h.",
+            "reads": "The maker reports three coefficients: a fixed one, one times the speed and one times the speed squared.",
+            "why": "Checks both forces together on a measured car. The page gives 464.7 N, 2.9% less, because it lacks the middle part; 5% is allowed. The drag area of 0.677 m² comes from the same row of the list."
+          }
+        }
+      },
+      "symbols": {
+        "cruising_FR": "force of the tyres against the motion",
+        "cruising_cR": "rolling resistance coefficient",
+        "cruising_m": "mass of the car with its driver",
+        "cruising_g": "gravitational acceleration",
+        "cruising_PL": "power against the air",
+        "cruising_rho": "density of the air",
+        "cruising_cwA": "drag area",
+        "cruising_v": "speed of the car",
+        "cruising_w": "wind from ahead",
+        "cruising_vequal": "speed at the crossover",
+        "cruising_vbest": "speed with the least electricity",
+        "cruising_eta": "share of the electricity that arrives at the wheels",
+        "cruising_PN": "power that runs besides",
+        "cruising_F": "force that slows the coasting car",
+        "cruising_A": "the list's fixed coefficient",
+        "cruising_B": "coefficient times the speed",
+        "cruising_C": "coefficient times the speed squared"
+      }
+    }
+  }
+}

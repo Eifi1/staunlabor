@@ -1,0 +1,129 @@
+{
+  "experiments": {
+    "consonance": {
+      "at": {
+        "slide": "Deux notes sonnent ensemble. La plus grave ne bouge pas ; la plus aiguë, vous la faites glisser lentement vers le haut. D’abord, cela gratte. Puis cela devient plus lisse, puis de nouveau rugueux, et à quelques endroits soudain calme. L’un d’eux est l’octave.",
+        "partials": "La note d’un instrument se compose de nombreux sons purs, ses partiels. Vous voyez ici les partiels des deux notes comme deux peignes. Observez ce qu’ils font aux endroits calmes."
+      },
+      "view_partials": "En haut, les partiels de deux notes comme deux peignes ; en bas, une courbe : leur rugosité ensemble à chaque écart",
+      "view_trick": "Trois courbes de rugosité l’une sous l’autre : pour des multiples entiers, des partiels étirés et une barre",
+      "view": {
+        "higher": "note aiguë, {{hz}} Hz",
+        "lower": "note grave, {{hz}} Hz",
+        "rough": "Rugosité, point le plus rugueux = 100 %",
+        "axis": "Écart entre les notes en cents (100 cents = un demi-ton)"
+      },
+      "play": {
+        "title": "Faire glisser une note sur l’autre",
+        "hint": "Tirez le long de la courbe, ou laissez la note aiguë glisser seule. Activez le son et écoutez les creux.",
+        "next": "Creux suivant",
+        "tone": "Partiels",
+        "tone_pure": "aucun, un son pur",
+        "tone_harmonic": "multiples entiers",
+        "tone_stretched": "étirés",
+        "tone_bar": "comme une barre",
+        "sound_hint": "Les deux notes tenues, avec exactement les partiels dessinés.",
+        "cents": "Écart",
+        "cents_hint": "1200 cents font une octave, 100 un demi-ton du piano. Les traits marquent les rencontres de partiels.",
+        "lower": "Note grave",
+        "lower_hint": "262 Hz est le do central du piano. Avec des notes plus graves, cela gratte sur des écarts plus grands.",
+        "share": "Rugosité",
+        "ratio": "Rapport des notes",
+        "upper": "Note aiguë",
+        "worst": "Le plus rugueux à",
+        "caption": "En haut : une barre entre deux partiels signifie qu’ils grattent l’un contre l’autre, d’autant plus qu’elle est foncée. Un anneau signifie qu’ils se rencontrent. En bas : la rugosité à chaque écart. Les creux qui portent un nom sont là où des partiels se rencontrent.",
+        "status": {
+          "unison": "Unisson : les deux notes sont la même, chaque partiel rencontre son jumeau.",
+          "meet": "Un creux : le partiel {{n}} de la note grave rencontre le partiel {{m}} de l’aiguë. Juste à côté, c’est plus rugueux.",
+          "rough": "Rugueux : le partiel {{n}} de la note grave et le partiel {{m}} de l’aiguë grattent le plus, à {{hz}} Hz d’écart.",
+          "between": "Moins de la moitié de la rugosité maximale. Les partiels {{n}} en bas et {{m}} en haut grattent le plus, à {{hz}} Hz d’écart.",
+          "near": "Presque une rencontre : des partiels sont si proches qu’ils ne battent que lentement. Ici, cela compte à peine comme rugueux.",
+          "apart": "Calme : aucun couple de partiels n’est assez proche pour gratter beaucoup."
+        }
+      },
+      "trick": {
+        "octave": "octave pure : {{n}} %",
+        "caption": "Rugosité selon l’écart, pour trois sortes de partiels sur 262 Hz. Le trait vertical marque l’octave pure, 1200 cents. Pour chaque courbe, 100 % est son propre point le plus rugueux."
+      },
+      "sweet": {
+        "octave": "À l’octave, les partiels 1, 2 et 3 de la note aiguë tombent exactement sur les partiels 2, 4 et 6 de la grave. Les autres sont loin les uns des autres. Presque plus rien ne gratte : dans le modèle, avec 262 Hz pour la note grave, l’octave a 2,5 % de la rugosité maximale ; un demi-ton plus bas, 47 %. Si les deux notes sont plus graves, il reste plus de rugosité. Ici, des sons vont ensemble quand leurs partiels se rencontrent.",
+        "moved": "Le calme n’est donc pas dans le nombre 2. Si l’on écarte les partiels, le deuxième à 2,1 fois le premier au lieu du double, le creux se déplace avec eux, à 1284 cents. L’octave pure a alors 48 %, toujours à 262 Hz. Avec les partiels d’une barre, le creux le plus profond est à 1165 cents.",
+        "listeners": "Des auditeurs l’ont entendu ainsi. Dans une expérience publiée en 2024, des participants des États-Unis ont noté des paires de tels sons. Avec des partiels étirés, leur préférence culminait à 1278 cents, avec des partiels ordinaires à 1204."
+      },
+      "model": {
+        "intro": "Deux sons purs de fréquences presque égales battent : ensemble, ils deviennent plus forts puis plus faibles. Quand les battements sont nombreux par seconde, on ne les entend plus un à un, mais comme une rugosité. Quand les sons sont assez éloignés, l’oreille les sépare et la rugosité disparaît. En 1965, Reinier Plomp et Willem Levelt ont fait juger de telles paires ; en 1993, William Sethares a mis leurs courbes en formule.",
+        "grate": "La rugosité de deux sons purs de même force : nulle à l’unisson, puis une montée rapide, puis une descente lente. Avec des sons plus aigus, il faut plus de hertz pour atteindre le sommet.",
+        "pure": "Au-dessus d’un son de 440 Hz, le plus rugueux est à 99 cents, un demi-ton ; au-dessus de 262 Hz, à 142 cents, et au-dessus de 110 Hz, à 283 cents, presque trois demi-tons. Cette courbe n’a de creux nulle part, pas même à l’octave.",
+        "meet": "Ce sont les partiels qui apportent les creux. Ils se trouvent là où le rapport des deux notes est égal au rapport de deux partiels : deux partiels coïncident alors, et cette paire ne gratte pas. Avec des multiples entiers, cela donne 6:5, 5:4, 4:3, 3:2, 5:3 et 2:1.",
+        "cents": "L’écart en cents compte les rapports comme des pas : 1200 pour le double. La quinte, 3:2, a 702 cents, la tierce majeure, 5:4, en a 386.",
+        "stretch": "Les partiels étirés. Avec 2 au lieu de 2,1, on obtiendrait les multiples entiers. Ici, le rapport 2,1:1 joue le rôle de l’octave.",
+        "limits": "La rugosité n’est pas tout. Dans l’expérience de 2024, la quinte et l’octave ont plu aussi avec des sons purs, là où ce calcul n’a pas de creux. L’oreille semble aimer aussi les sons qui s’inscrivent dans une même série de multiples entiers. Et des paires légèrement désaccordées plaisaient souvent plus que les pures, sans doute pour leurs battements lents ; le calcul les compte comme rugueux.",
+        "culture": "Rugueux ne veut pas dire laid non plus. Chez les Tsimane’ d’Amazonie bolivienne, qui connaissent à peine la musique occidentale, accords consonants et dissonants plaisaient autant (expérience de 2016), alors qu’ils réagissaient à la rugosité à peu près comme des Occidentaux. À Bali, les instruments du gamelan sont même accordés par paires de façon à battre. Ce qui passe pour beau s’apprend aussi.",
+        "links": "À voir aussi :"
+      },
+      "computed": {
+        "sum": "La rugosité des deux notes ensemble est la somme sur toutes les paires de partiels, y compris au sein d’une même note. C’est pourquoi, avec des partiels en multiples entiers, même l’unisson n’est pas tout à fait à zéro. À leur octave, les partiels de la note aiguë sont deux fois plus écartés, et elle est encore un peu plus calme. Chaque paire compte autant que son partiel le plus faible. Chaque partiel a 0,88 de la force du précédent ; c’est une hypothèse.",
+        "curve": "La courbe est calculée tous les 5 cents ; les creux et le point le plus rugueux sont ensuite resserrés avec précision. L’unité de rugosité est arbitraire. On ne donne donc ici que sa part du point le plus rugueux de la même courbe.",
+        "left_out": "On laisse de côté ce qui joue un rôle en plus de la rugosité : le volume, les sons qui se masquent, ceux que l’oreille ajoute elle-même et tout ce que la musique veut dire par un accord."
+      },
+      "symbols": {
+        "r": "rugosité d’une paire de sons purs",
+        "x": "écart de la paire, mesuré à la largeur propre de l’oreille",
+        "df": "différence de fréquence de la paire",
+        "f": "fréquence du plus grave des deux",
+        "fh": "fréquence fondamentale de la note aiguë",
+        "fl": "fréquence fondamentale de la note grave",
+        "p": "place d’un partiel, en multiple du premier",
+        "nm": "numéro d’un partiel",
+        "c": "écart entre les deux notes",
+        "R": "rugosité des deux notes ensemble",
+        "fij": "fréquences de deux partiels",
+        "a": "force d’un partiel, celle du premier valant 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "consonance": {
+          "fifth": {
+            "title": "La quinte calme : 702 cents",
+            "setting": "Multiples entiers, note grave 262 Hz, écart 702 cents.",
+            "reads": "Le rapport 3:2 en cents.",
+            "why": "Vérifie que le creux est exactement au rapport simple. Le piano a là 700 cents."
+          },
+          "octave": {
+            "title": "L’octave choisie par des auditeurs : 1204 cents",
+            "setting": "Multiples entiers, note grave 262 Hz, écart 1200 cents.",
+            "reads": "12,04 demi-tons : le sommet des notes données par les participants.",
+            "why": "Vérifie que le creux le plus profond est là où l’accord a plu le plus. On admet l’intervalle de confiance de la mesure, 7 cents de chaque côté."
+          },
+          "stretched": {
+            "title": "L’octave étirée des auditeurs : 1278 cents",
+            "setting": "Partiels étirés, note grave 262 Hz, écart 1284 cents.",
+            "reads": "12,78 demi-tons : le sommet des notes quand le deuxième partiel est à 2,1 fois le premier.",
+            "why": "Vérifie que le creux se déplace avec les partiels comme la préférence. La page donne 1284,5 cents, dans l’intervalle de confiance de 10 cents de chaque côté. Les sons de l’expérience avaient dix partiels, ceux de la page en ont six."
+          },
+          "bar": {
+            "title": "L’« octave » d’une barre : 1165 cents",
+            "setting": "Partiels comme une barre, note grave 262 Hz, écart 1165 cents.",
+            "reads": "Le rapport du troisième partiel au deuxième, en cents.",
+            "why": "Vérifie que le creux le plus profond est à une rencontre, même pour des partiels qui ne sont pas des multiples entiers.",
+            "step": "La source donne les partiels d’une barre qui vibre librement : 2,758 et 5,406 fois le premier. D’après la deuxième source, il y a un creux là où deux partiels coïncident, ici le troisième de la note grave avec le deuxième de l’aiguë : 5,406/2,758 = 1,960, soit 1165,1 cents."
+          },
+          "pure": {
+            "title": "Le plus rugueux : à 25,8 Hz d’écart",
+            "setting": "Son pur, note grave 440 Hz, écart 99 cents.",
+            "reads": "La différence de fréquence à laquelle deux sons purs au-dessus de 440 Hz grattent le plus.",
+            "why": "Vérifie le sommet de la courbe pour deux sons purs.",
+            "step": "Au sommet, la pente est nulle. On obtient x = ln(5,75/3,51)/(5,75 − 3,51) = 0,2203. Avec les nombres du programme, Δf = x · (0,0207 · 440 + 18,96)/0,24 = 25,77 Hz."
+          }
+        }
+      },
+      "symbols": {
+        "consonance_c": "écart du creux",
+        "consonance_s": "sommet des notes des participants, en demi-tons",
+        "consonance_df": "différence de fréquence au sommet",
+        "consonance_f": "fréquence du son le plus grave"
+      }
+    }
+  }
+}

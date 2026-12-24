@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "samegrey": {
+      "at": {
+        "patches": "Due riquadri grigi, uno su fondo scuro e uno su fondo chiaro. Sul fondo chiaro il riquadro sembra di solito più scuro. Copra tutto ciò che li circonda: hanno esattamente lo stesso grigio.",
+        "match": "Quanto è grande la differenza per lei? Regoli il riquadro destro finché i due sembrano uguali. Solo allora la pagina dice che cosa c’era a sinistra. La sua regolazione resta sulla pagina; nulla viene salvato o inviato.",
+        "history": "Goethe scrisse nel 1810 che il grigio appare molto più chiaro sul nero che sul bianco. Nel 1979 Michael White descrisse pezzi grigi in strisce bianche e nere. Anche quelli sembrano diversi, ma non come vorrebbe la spiegazione semplice."
+      },
+      "view_grounds": "Due riquadri grigi, il sinistro su fondo scuro, il destro su fondo chiaro",
+      "view_stripes": "Due riquadri grigi tra strisce, il sinistro in una scura, il destro in una chiara",
+      "view_covered": "Un foglio copre tutto tranne i due riquadri e una fascia che li unisce",
+      "view_ramp": "Tutti i grigi dal nero al bianco, con i due riquadri e il grigio che il filtro chiede a destra",
+      "ramp": {
+        "left": "sinistra {{n}}",
+        "right": "destra {{n}}",
+        "filter": "il filtro chiede {{n}} a destra",
+        "caption": "Da 0, nero, a 255, bianco. La linea tratteggiata: così chiaro dovrebbe essere il riquadro destro perché il filtro semplice giudichi uguali i due."
+      },
+      "chart": {
+        "grounds": "due fondi",
+        "stripes": "strisce",
+        "shift": "chiesti a destra, gradi di chiarezza in più",
+        "spread": "larghezza del contorno in larghezze di riquadro",
+        "caption": "Che cosa chiede a destra il filtro dei valori iniziali, secondo la larghezza del suo contorno. Sopra lo zero: più chiaro a destra, come lo vedono i più. Sotto lo zero: più scuro, cioè al contrario."
+      },
+      "play": {
+        "title": "Uguali o no?",
+        "hint": "Vede due volte lo stesso grigio. In un nuovo turno a sinistra c’è un grigio sconosciuto: adatti quello di destra, poi prema «Uguali».",
+        "round": "Nuovo turno",
+        "match": "Uguali",
+        "cover": "Copri",
+        "uncover": "Scopri",
+        "equal": "Pareggia",
+        "scene": "I riquadri stanno",
+        "scene_grounds": "su due fondi",
+        "scene_stripes": "tra le strisce",
+        "caption_grounds": "Dietro i riquadri c’è solo il fondo, scuro e chiaro. Nulla si muove, e nei riquadri stessi non c’è nulla di diverso finché i numeri sono uguali.",
+        "caption_stripes": "Il riquadro sinistro è un pezzo di striscia scura, il destro un pezzo di striscia chiara. Ai due lati di ciascuno ci sono strisce dell’altro tipo.",
+        "right": "Riquadro destro",
+        "right_hint": "Il valore di grigio come la pagina lo manda allo schermo: 0 è nero, 255 bianco.",
+        "dark": "Fondo scuro",
+        "light": "Fondo chiaro",
+        "height": "Altezza dei riquadri",
+        "height_hint": "In larghezze di striscia. Conta solo tra le strisce.",
+        "weight": "Peso del contorno",
+        "weight_hint": "Quanto conta il contorno nel filtro, rispetto al centro. Il 9,2 % dà la differenza che Gilchrist misurò nel 1988 con carta grigia.",
+        "spread": "Larghezza del contorno",
+        "spread_hint": "In larghezze di riquadro: fin dove il filtro guarda ancora attorno al centro. Il valore iniziale 1 è supposto.",
+        "left_tile": "Sinistra",
+        "right_tile": "Destra",
+        "difference_tile": "Differenza",
+        "difference_note": "gradi di chiarezza, destra meno sinistra; 0 è nero, 100 bianco",
+        "filter_tile": "Il filtro chiede a destra",
+        "filter_lighter": "{{d}} gradi più chiaro che a sinistra",
+        "filter_darker": "{{d}} gradi più scuro che a sinistra",
+        "filter_none": "lo stesso che a sinistra",
+        "beyond": "non esiste, oltre il nero o il bianco",
+        "later": "solo dopo il turno",
+        "status": {
+          "matching": "A sinistra c’è un grigio che non conosce ancora. Sposti quello di destra finché i due sembrano uguali, poi prema «Uguali».",
+          "open_same": "I due riquadri hanno il valore di grigio {{left}}. Ai più il sinistro sembra più chiaro.",
+          "open_lighter": "Sinistra {{left}}, destra {{right}}: il destro è più chiaro di {{d}} gradi.",
+          "open_darker": "Sinistra {{left}}, destra {{right}}: il destro è più scuro di {{d}} gradi.",
+          "covered_same": "Tutto attorno è coperto. I due riquadri hanno il valore di grigio {{left}}, e la fascia tra loro non ha giunture.",
+          "covered_lighter": "Tutto attorno è coperto: sinistra {{left}}, destra {{right}}, più chiaro di {{d}} gradi. A metà della fascia c’è un bordo.",
+          "covered_darker": "Tutto attorno è coperto: sinistra {{left}}, destra {{right}}, più scuro di {{d}} gradi. A metà della fascia c’è un bordo.",
+          "judged_same": "Centrato: tutti e due {{left}}. Questa volta ciò che sta attorno non l’ha ingannata.",
+          "judged_lighter": "A sinistra c’era {{left}}, lei ha messo a destra {{right}}. Le sono serviti {{d}} gradi in più di chiarezza perché sembrassero uguali.",
+          "judged_darker": "A sinistra c’era {{left}}, lei ha messo a destra {{right}}. Le sono serviti {{d}} gradi in meno di chiarezza perché sembrassero uguali.",
+          "weight": "Il filtro semplice ci arriverebbe con un contorno che conta il {{w}} % del centro.",
+          "no_weight": "Il filtro semplice non arriva a questa differenza con nessun peso del suo contorno."
+        }
+      },
+      "model": {
+        "intro": "La spiegazione semplice: l’occhio non comunica la luce in sé, ma il confronto con ciò che la circonda. Una cellula conta la luce in un piccolo centro e ne toglie una parte di ciò che sta attorno. Su fondo chiaro si toglie di più, e lo stesso grigio arriva più scuro. La pagina ne fa un modello con un solo filtro rotondo.",
+        "filter": "La risposta della cellula: la chiarezza al centro del riquadro meno una parte della chiarezza media del contorno. Ciò che è più lontano conta meno nella media, secondo una curva a campana.",
+        "grounds": "Il contorno su un fondo: una parte è ancora il riquadro stesso, il resto è il fondo. Più il contorno è largo, meno vi pesa il riquadro.",
+        "match": "Di tanto più chiaro deve essere il riquadro destro perché la cellula risponda uguale ai due. Il segno sta in k: I per i due fondi, II per le strisce.",
+        "numbers": "Con i valori iniziali il filtro chiede sui due fondi 6,4 gradi in più a destra, 144 invece di 128. Tra le strisce chiede 1,9 gradi in meno, 123 invece di 128.",
+        "flanks": "Perché tra le strisce si capovolge: sopra e sotto il riquadro tocca il proprio tipo di striscia, a sinistra e a destra l’altro. Se il riquadro è alto almeno quanto è largo, nel modello i fianchi contano sempre di più. Il riquadro sinistro sta allora soprattutto accanto al chiaro, e il filtro lo prende per il più scuro.",
+        "weight": "Il peso del 9,2 % non è stato misurato su una cellula, ma scelto perché i valori iniziali diano una differenza misurata. Nel 1988 Alan Gilchrist mostrò a 39 studenti quadrati grigi uguali sul nero e sul bianco. In media i loro giudizi distavano 0,64 unità Munsell, cioè 6,4 gradi. I suoi fondi e i suoi riquadri non erano quelli di qui.",
+        "fails": "Dove il modello fallisce: le persone vedono di solito più chiaro il riquadro nella striscia scura, il filtro lo prende per più scuro. E quando i due riquadri erano più chiari di entrambi i fondi, gli osservatori di Gilchrist in media non trovarono differenze; il filtro ne ha una anche lì. I modelli con molti filtri di grandezze e direzioni diverse, bilanciati tra loro, se la cavano con le strisce di White."
+      },
+      "symbols": {
+        "E": "risposta della cellula",
+        "g": "chiarezza del riquadro, da 0 a 100",
+        "w": "peso del contorno, da 0 a 1",
+        "M": "chiarezza media nel contorno",
+        "P": "parte del contorno che è il riquadro stesso",
+        "U": "chiarezza del fondo",
+        "s": "larghezza della curva a campana",
+        "widths": "larghezze di riquadro",
+        "erf": "funzione degli errori: parte di una curva a campana fino a un limite",
+        "D": "di quanto più chiaro deve essere il riquadro destro",
+        "ULD": "chiarezza del fondo o della striscia, chiara e scura",
+        "k": "in che verso e con che forza spinge ciò che sta attorno, sui fondi e tra le strisce",
+        "A": "parte delle strisce del proprio tipo nel contorno, riquadro compreso",
+        "ends": "strisce del proprio tipo, senza il riquadro",
+        "sides": "strisce dell’altro tipo",
+        "Y": "luce rispetto a quella del bianco",
+        "n": "valore di grigio, da 0 a 255"
+      },
+      "computed": {
+        "system": "Qui nulla si muove, quindi non c’è un’equazione nel tempo da risolvere. Prima ogni valore di grigio diventa una chiarezza, che per l’occhio sale in modo più o meno uniforme.",
+        "lightness": "Dal valore di grigio alla luce porta la curva concordata per gli schermi (sRGB), dalla luce alla chiarezza la formula della Commissione internazionale per l’illuminazione. Vicino al nero, tratti diritti sostituiscono le potenze. 128 dà solo il 22 % della luce del bianco, ma la chiarezza 53,6.",
+        "solved": "Riquadri, fondi e strisce sono rettangoli. La parte di una curva a campana su un rettangolo è il prodotto di due funzioni degli errori, perciò c’è una formula chiusa per tutto. Nel calcolo fondi e strisce continuano senza fine.",
+        "left_out": "Tralasciato: che l’occhio ha molti filtri di grandezze diverse; che cosa fa il cervello di ombre, strati e cose che vanno insieme; dove sta guardando. Numeri uguali vogliono dire luce uguale solo se lo schermo è ugualmente chiaro dappertutto. Visti di sbieco, alcuni non lo sono."
+      },
+      "sweet": {
+        "trick": "Il trucco: l’occhio non è un misuratore di luce, confronta. Se nel modello il contorno contasse quanto il centro, resterebbe solo la differenza dal fondo: un riquadro sul fondo chiaro dovrebbe essere più chiaro di tutta la distanza tra i fondi, 80 gradi. Misurati, sono circa 6. Secondo questo modello vediamo dunque molto della luce stessa e un po’ del confronto.",
+        "stripes": "Tra le strisce questo non basta. Lì il riquadro sinistro sta tra strisce chiare e, secondo questa spiegazione, dovrebbe sembrare più scuro. I più lo vedono più chiaro. Finché il riquadro è alto almeno quanto è largo, il filtro rotondo indica qui il verso sbagliato per ogni larghezza del suo contorno. Che cosa manchi è discusso: filtri con una direzione, o un cervello che ordina quale striscia va con quale riquadro."
+      }
+    },
+    "checks": {
+      "cases": {
+        "samegrey": {
+          "middle": {
+            "title": "Grigio medio: chiarezza 50",
+            "setting": "I due riquadri a 119, per il resto i valori iniziali.",
+            "reads": "Un cartoncino che rimanda (33/58)³ della luce, circa il 18 %, ha la chiarezza 50. Il valore di grigio più vicino è 119.",
+            "why": "Verifica il percorso dal valore di grigio alla chiarezza passando per la luce. La pagina dà 50,03, perché i valori di grigio sono numeri interi."
+          },
+          "gilchrist": {
+            "title": "Gilchrist 1988: 6,4 gradi",
+            "setting": "I valori iniziali della pagina.",
+            "reads": "0,64 unità Munsell tra quadrati grigi uguali sul nero e sul bianco; un’unità vale dieci gradi.",
+            "why": "Verifica che il peso del contorno dia davvero questa misura. Il peso è stato scelto per questo; non è una prova del filtro."
+          },
+          "grounds": {
+            "title": "Due fondi, contorno stretto: 4,12 gradi",
+            "setting": "Larghezza del contorno 0,5, per il resto i valori iniziali.",
+            "reads": "Il riquadro arriva esattamente a una deviazione standard da ogni lato. Fin lì sta il 68,27 % di una curva a campana.",
+            "why": "Verifica con la nota regola la parte del riquadro nel proprio contorno.",
+            "step": "P = 0,6827² = 0,466. I due riquadri devono avere la stessa risposta: g + D − w(P(g + D) + (1 − P)·95,5) = g − w(P·g + (1 − P)·15,2), risolta per D."
+          },
+          "stripes": {
+            "title": "Strisce: 2,2 gradi nell’altro verso",
+            "setting": "Tra le strisce, larghezza del contorno 0,5, per il resto i valori iniziali.",
+            "reads": "Le strisce successive dello stesso tipo cominciano solo a tre deviazioni standard. Quasi tutto ciò che conta sono il riquadro e i suoi fianchi.",
+            "why": "Verifica che il filtro semplice giudichi al contrario le strisce di White, come trovarono Yu, Yamauchi e Choe.",
+            "step": "In larghezza il riquadro sta entro una deviazione standard, in altezza entro due: P = 0,6827 · 0,9545. Strisce del proprio tipo: A = 0,6827 + (1 − 0,9973). Ne viene 2A − 1 − P = −0,281."
+          },
+          "whole": {
+            "title": "Peso pieno: conta solo la differenza",
+            "setting": "Peso del contorno 100 %, fondi 110 e 150, per il resto i valori iniziali.",
+            "reads": "Se il contorno conta quanto il centro, un grigio uniforme dà zero. La risposta è allora un multiplo di riquadro meno fondo.",
+            "why": "Verifica il caso limite in cui l’occhio confronta soltanto. Il riquadro destro deve allora essere più chiaro di tutta la distanza tra i fondi, per ogni larghezza del contorno.",
+            "step": "Con w = 1 resta E = (1 − P)(g − U). Stessa risposta vuol dire stesso g − U, quindi D è la distanza tra i due fondi."
+          }
+        }
+      },
+      "symbols": {
+        "samegrey_L": "chiarezza",
+        "samegrey_V": "differenza in unità Munsell",
+        "samegrey_D": "di quanto più chiaro deve essere il riquadro destro",
+        "samegrey_w": "peso del contorno",
+        "samegrey_P": "parte del riquadro nel contorno",
+        "samegrey_dU": "distanza tra i fondi, 80,3 gradi",
+        "samegrey_A": "parte delle strisce del proprio tipo, riquadro compreso",
+        "samegrey_UL": "chiarezza del fondo chiaro",
+        "samegrey_UD": "chiarezza del fondo scuro"
+      }
+    }
+  }
+}

@@ -1,0 +1,205 @@
+{
+  "experiments": {
+    "reservoir": {
+      "at": {
+        "lakes": "There is a lake up on the mountain and a second one below, and between them a pipe runs through the rock. At its foot stands a machine that can do both: pump water up, or be turned by the falling water and generate electricity.",
+        "day": "A town of 100,000 households needs electricity round the clock, most of it in the evening. The sun delivers it only by day. At noon there is far too much, and the water rises; at night the town lives off the lake.",
+        "try": "Make the pipe narrow, and in the evening part of the town sits in the dark although there is still water up there. Or swap the sun for a power station that runs evenly day and night: then the water rises mostly at night."
+      },
+      "view_scene": "The upper and the lower lake with the pipe between them, the town, and what is flowing just now",
+      "view_chart": "The town’s day: electricity generated and used, and the level of the lake over 24 hours",
+      "view_trick": "A person beside three cubes of water: this much it takes for a household and for an electric car",
+      "play": {
+        "title": "See the town through its day",
+        "hint": "The day runs by itself, an hour a second. Set the lake, the pipe and the electricity so that no window goes dark.",
+        "caption": "When all the windows are lit, there is electricity for the whole town. The dashes in the pipe move the way the water flows; the height, the lake and the town are not drawn to the same scale.",
+        "source": "What generates electricity",
+        "sun": "Sun",
+        "steady": "Even, day and night",
+        "fit": "Set to fit",
+        "volume": "Water in the full upper lake",
+        "volume_unit": "million m³",
+        "volume_hint": "The upper lake of Nant de Drance in the Swiss canton of Valais holds 25 million cubic metres.",
+        "head": "Height between the lakes",
+        "head_hint": "The mark: 323 m, the mean head of Nant de Drance. The pipe is assumed three times as long as the height.",
+        "pipe": "Width of the pipe",
+        "pipe_hint": "In a narrow pipe the same water has to flow faster and loses more at the wall.",
+        "supply": "Electricity generated in a day",
+        "supply_hint": "Compared with what the town uses in the whole day.",
+        "homes": "Households in the town",
+        "homes_hint": "Each with 4500 kWh a year, the typical household of the Swiss electricity commission. Trade, industry and railways are not included.",
+        "fill": "Level of the lake at midnight",
+        "fill_hint": "The next day begins at the level at which the one before ended.",
+        "clock": "Day {{day}}, {{time}}",
+        "made_word": "generated",
+        "used_word": "used",
+        "going_up": "water going up",
+        "going_down": "water coming down",
+        "standing": "water at rest",
+        "status": {
+          "up": "Too much electricity: the machine pumps water up.",
+          "down": "Too little electricity: the water comes down and supplies the rest.",
+          "even": "Just as much electricity as the town needs: the water stands still.",
+          "full": "The lake is full. What is too much now is left over.",
+          "empty": "The lake is empty: part of the town has no electricity.",
+          "narrow_up": "The pipe is too narrow for so much water: part of the electricity is left over.",
+          "narrow_down": "There is still water up there, but the pipe is too narrow: part of the town has no electricity.",
+          "dark": "The lake is empty and nothing is being generated: the whole town has no electricity."
+        },
+        "lake_tile": "Electricity in the full lake",
+        "lake_note": "enough for {{homes}} households for a day",
+        "given_tile": "From the lake today",
+        "given_note": "{{share}}% of what is used",
+        "pumped_tile": "For pumping today",
+        "cycle_tile": "Comes back",
+        "cycle_note": "of the electricity that pumped the water up",
+        "missing_tile": "The town lacks today",
+        "spilled_tile": "Left over today",
+        "needed_tile": "The lake would have to hold",
+        "needed_note": "so that it neither runs dry nor overflows on this day",
+        "enough_tile": "This much would have to be generated",
+        "enough_note": "of the day’s use, more than 100% because of the losses",
+        "enough_none": "not possible: the pipe is too narrow",
+        "most_tile": "The most the pipe gives",
+        "most_note": "at {{flow}} m³/s"
+      },
+      "chart": {
+        "caption": "The whole day at once. Where more is generated than used, the lake takes in the area between; where less, it gives it back. The vertical line is now.",
+        "made": "generated",
+        "used": "used",
+        "lake": "into the lake or out of it",
+        "lost": "missing or left over",
+        "level": "level of the lake",
+        "hours": "hour of the day"
+      },
+      "trick": {
+        "caption": "This much water has to come down 400 m, with the machine’s losses but without the pipe’s. The person is 1.70 m tall; the small cube is one cubic metre.",
+        "household": "a household, a day",
+        "car": "an electric car’s battery"
+      },
+      "sweet": {
+        "trick": "The lake does not store electricity, it stores height. Pumping water up puts work into it, and when it falls again it gives most of that back. A cubic metre of water weighs a tonne, and yet from 400 m up it delivers only 0.98 kWh. A household’s day, 12.3 kWh, takes 12.6 cubic metres, a cube 2.3 m along each edge; an electric car’s battery of 50 kWh takes 51 cubic metres. That is why a whole town needs a lake and a mountain.",
+        "sun": "How large the lake must be depends on when the electricity comes. If the sun alone delivers it, the page’s town needs, in this model, a lake of 0.67 million cubic metres and 13% more electricity than it uses. If the power station runs evenly day and night, 0.10 million and 2% more are enough. Only the electricity that takes the detour through the lake loses anything.",
+        "nant": "At Nant de Drance in the Swiss canton of Valais the upper lake holds 25 million cubic metres, on average 323 m above the lower one. The page’s sum gives 19.8 GWh for it, the operator says 20: enough for 1.6 million households for one day. Such plants do not serve a single town, though; they take electricity from the whole grid and give it back there.",
+        "season": "From day to night a lake lasts well, from summer to winter it is much harder. If the page’s town wanted to live off the lake alone for a hundred days, it would need 126 million cubic metres from 400 m up, five times the upper lake of Nant de Drance."
+      },
+      "model": {
+        "intro": "The sum goes step by step from water to electricity: what is in the lake, what the pipe takes of it, and what comes back.",
+        "energy": "What a lake yields: the weight of its water times the height it falls, times the share the machine turns into electricity.",
+        "energy_numbers": "So a million cubic metres from 400 m up give 0.98 GWh with η = 0.9. The town of 100,000 households uses 1.23 GWh a day.",
+        "friction": "The water rubs against the wall of the pipe. The loss is expressed as height that goes missing (Darcy and Weisbach); it grows with the square of the speed.",
+        "friction_numbers": "In the pipe 3 m wide only 5 of the 400 m are lost at noon, when most water flows. At 1.5 m it is 113 m, and the pipe gives 61 MW at most. In the evening the town needs 68 MW: part of it stays dark, even if the lake is still half full.",
+        "power": "On the way up the machine has to lift the water by H and overcome the friction as well; on the way down it gets only what the friction leaves.",
+        "cycle": "What comes back of a kilowatt-hour pumped up: the machine loses twice, and so does the pipe.",
+        "cycle_numbers": "With η = 0.9 it is 81% without friction and 80% in the page’s pipe. At Nant de Drance it was 81.6% in 2024, by the operator’s own account. The value 0.9 is chosen to fit that."
+      },
+      "computed": {
+        "day_intro": "The day is an account. Every five minutes the page compares what is generated with what is used, and looks for the flow that just takes or supplies the difference. If the lake is full or empty or the pipe too narrow, something remains.",
+        "account": "The lake after a step: what it held before, and the water that came or went in five minutes.",
+        "use": "The town’s use over the day, an assumed curve: least at night, most in the evening.",
+        "sun": "The sun is that of a cloudless day at the equinox without air, on panels lying flat: half a sine wave from 6 to 18 o’clock.",
+        "rough": "The friction factor of a rough wall in very fast flow (Colebrook and White).",
+        "most": "More water brings more, but it also loses more. A pipe gives the most when a third of the height is lost; still more flow brings less. For the page’s pipe that is 370 MW at 157 m³/s. Derived; the page lets no more than that flow when pumping either.",
+        "fit": "“Set to fit” finds by halving how much electricity is just enough for the town and takes the smallest lake for it, both rounded up to hundredths, the lake with a fiftieth to spare.",
+        "sources": "The volume, the stored amount and the efficiency of Nant de Drance come from its operator, the head from the Swiss Federal Office of Energy, the household from the Swiss electricity commission. Assumed are the curve of use, the length of the pipe and its roughness of half a millimetre.",
+        "left_out": "Left out: rain, streams and evaporation; that the head varies with the level of the lakes; machines too small for the town, and the time to switch over; bends, valves and pressure surges in the pipe; the transformer and the lines; and trade with others, which is what a real plant lives on."
+      },
+      "symbols": {
+        "E": "electricity the full lake delivers",
+        "eta": "share the machine passes on, each way: 0.9",
+        "rho": "density of water",
+        "g": "gravitational acceleration",
+        "V": "volume of water",
+        "H": "height between the lakes",
+        "h": "height lost to friction",
+        "f": "friction factor of the wall",
+        "L": "length of the pipe",
+        "D": "width of the pipe",
+        "v": "speed of the water",
+        "Q": "water per second",
+        "Pup": "power that pumping takes",
+        "Pdown": "power the falling water gives",
+        "Eout": "electricity that comes back",
+        "Ein": "electricity used for pumping",
+        "hh": "height lost on the way down and up",
+        "Vi": "water in the lake before the step",
+        "Qi": "flow in the step, up counted positive",
+        "dt": "length of a step, 300 s",
+        "Pt": "the town’s use at time t",
+        "Pmean": "use averaged over the day",
+        "t": "time of day",
+        "eps": "roughness of the wall, 0.0005 m assumed",
+        "Pmax": "the most power the pipe gives",
+        "Qmost": "flow at which that happens"
+      }
+    },
+    "checks": {
+      "cases": {
+        "reservoir": {
+          "nant": {
+            "title": "The lake of Nant de Drance: 20 GWh",
+            "setting": "25 million cubic metres, 323 m up, and a town of a million households.",
+            "reads": "Weight times height times efficiency. The volume and the 20 million kWh are the operator’s, the mean head is the Swiss Federal Office of Energy’s.",
+            "why": "Checks the energy in the lake against a real plant. The page computes 19.8 GWh, 1% below the rounded figure."
+          },
+          "cycle": {
+            "title": "Up and down again: 81.6%",
+            "setting": "The same lakes, with a pipe as wide as the two shafts together (9.9 m).",
+            "reads": "The operator reports that 81.6% of the electricity came back in 2024; 80% was expected.",
+            "why": "Checks the assumed losses against a real plant. 0.9 each way fits: 0.9 · 0.9 = 0.81. The page computes 80.7%, because the pipe takes a little more."
+          },
+          "town": {
+            "title": "A town, a day: 1.23 GWh",
+            "setting": "The page’s town of 100,000 households.",
+            "reads": "The Swiss electricity commission’s typical household uses 4500 kWh a year.",
+            "why": "Checks that the curve of use adds up to just that over the day. By hand: 100,000 · 4500 kWh / 365 = 1.23 GWh."
+          },
+          "friction": {
+            "title": "A hundred cubic metres a second: 54.0 m lost",
+            "setting": "The page’s pipe, 3 m wide and 1200 m long, its wall 0.5 mm rough, with 100 m³/s.",
+            "reads": "Darcy and Weisbach written by the flow, with Colebrook and White’s factor for very fast flow.",
+            "why": "Checks the loss in the pipe. The page works with the speed, the check with the flow: f = 0.0132, h = 54.0 m."
+          },
+          "most": {
+            "title": "A third for the friction: 370 MW",
+            "setting": "The page’s pipe, 3 m wide, 400 m of height.",
+            "reads": "Derived: Q·(H − k·Q²) is largest where its derivative H − 3·k·Q² is nought, that is at h = H/3.",
+            "why": "Checks the most a pipe gives. By hand: Q = 157 m³/s, two thirds of the height and 0.9 for the machine: 370 MW.",
+            "step": "The power is proportional to Q·(H − k·Q²). Its derivative H − 3·k·Q² is nought where friction k·Q² takes just a third of the height; from this follows Q."
+          },
+          "night": {
+            "title": "What is left over at night: 0.102 GWh",
+            "setting": "The page’s town with a power station that runs evenly day and night and generates exactly what the town uses.",
+            "reads": "Derived: pumping takes everything by which the mean use exceeds the use of the moment, added up over the day.",
+            "why": "Checks the day’s account: steps of five minutes against a sum second by second.",
+            "step": "The sources give no such result. The station always supplies the mean; where the town uses less, the difference is left over, and here it is added up over the day."
+          }
+        }
+      },
+      "symbols": {
+        "reservoir_E": "electricity the full lake delivers",
+        "reservoir_eta": "share the machine passes on each way",
+        "reservoir_rho": "density of water",
+        "reservoir_g": "gravitational acceleration",
+        "reservoir_V": "volume of water",
+        "reservoir_H": "height between the lakes",
+        "reservoir_Eout": "electricity that comes back",
+        "reservoir_Ein": "electricity used for pumping",
+        "reservoir_hh": "height lost on the way down and up",
+        "reservoir_h": "height lost to friction",
+        "reservoir_f": "friction factor of the wall",
+        "reservoir_L": "length of the pipe",
+        "reservoir_D": "width of the pipe",
+        "reservoir_Q": "water per second",
+        "reservoir_Pt": "the town’s use at time t",
+        "reservoir_Pmean": "use averaged over the day",
+        "reservoir_t": "time of day",
+        "reservoir_eps": "roughness of the wall",
+        "reservoir_Etown": "the town’s electricity in a day",
+        "reservoir_P": "the most power the pipe gives",
+        "reservoir_k": "height lost over the square of the flow",
+        "reservoir_Enight": "electricity left over when little is used"
+      }
+    }
+  }
+}

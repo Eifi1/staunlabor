@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "helicopter": {
+      "at": {
+        "hover": "Ein kleiner Helikopter steht in der Luft, Sie sehen ihn von oben. Sein Motor dreht den grossen Rotor links herum. Am Ende eines langen Auslegers sitzt ein kleiner zweiter Rotor und drückt das Heck zur Seite.",
+        "play": "Stoppen Sie den kleinen Rotor und schauen Sie, was die Kabine tut. Lassen Sie ihn wieder laufen, laden Sie mehr ein, und suchen Sie den Schub, bei dem die Nase stehen bleibt. Was geschieht, wenn der Motor ausfällt?"
+      },
+      "view_scene": "Ein Helikopter von oben: der grosse Rotor, die Kabine und der kleine Rotor am Ende des Auslegers",
+      "view_balance": "Zwei Balken: die Drehmomente auf die Kabine und die Leistung der beiden Rotoren",
+      "view_chart": "Der nötige Schub am Heck über der Masse des Helikopters, dazu vier Messungen",
+      "view_ways": "Drei Helikopter von oben: mit Heckrotor, mit zwei Rotoren auf einem Mast, mit zwei Rotoren hintereinander",
+      "scene": {
+        "engine": "Motor treibt",
+        "no_engine": "Motor aus",
+        "still": "Kabine steht",
+        "right": "rechts herum: {{rate}} °/s",
+        "left": "links herum: {{rate}} °/s",
+        "push": "Schub hinten: {{push}} N",
+        "turns": "{{turns}} Umdrehungen"
+      },
+      "balance": {
+        "torque": "Drehmoment auf die Kabine",
+        "power": "Leistung des Motors",
+        "back": "Heck, links: {{nm}} N·m",
+        "turns": "Rotor, rechts: {{nm}} N·m",
+        "lift": "Rotor oben: {{kw}} kW",
+        "tail": "Heckrotor: {{kw}} kW",
+        "caption": "Sind die oberen Balken gleich lang, bleibt die Kabine stehen. Läuft der Heckrotor ohne Motor, holt er seine Leistung aus dem Schwung des grossen Rotors."
+      },
+      "chart": {
+        "up": "Schub am Heck in N",
+        "along": "Masse in kg",
+        "read": "gemessen im Schwebeflug",
+        "caption": "Der Schub, der die Kabine hält. Die Linie ist gerechnet, die Ringe hat der Hersteller am wirklichen Helikopter abgelesen, 2 m über dem Boden (veröffentlicht 1973)."
+      },
+      "ways": {
+        "tail": "Heckrotor",
+        "mast": "zwei auf einem Mast",
+        "tandem": "zwei hintereinander",
+        "caption": "Drei Wege, das Drehmoment loszuwerden: hinten dagegen drücken oder zwei Rotoren gegeneinander drehen lassen."
+      },
+      "play": {
+        "title": "Die Kabine festhalten",
+        "hint": "Stoppen Sie den Heckrotor: Die Kabine dreht sich gegen den Rotor. Lassen Sie ihn wieder laufen und halten Sie die Nase mit dem Schub, wie es der Pilot mit den Pedalen tut.",
+        "caption": "Der Pfeil aussen zeigt, wie die Kabine dreht; sie dreht in wirklicher Zeit. Der grosse Rotor macht in Wirklichkeit acht Umdrehungen je Sekunde, hier ist er 16-mal langsamer.",
+        "hold": "Gegenhalten",
+        "layout": "Was hält die Kabine?",
+        "layouts": {
+          "tail": "Heckrotor läuft",
+          "stopped": "Heckrotor steht",
+          "pair": "zwei Rotoren oben"
+        },
+        "engine": "Motor treibt den Rotor",
+        "engine_hint": "Fällt der Motor aus, sinkt der Helikopter, und die Luft von unten hält den Rotor in Drehung. Das Sinken ist hier nicht gezeichnet.",
+        "push": "Schub am Heck",
+        "push_hint": "So stark drückt der kleine Rotor das Heck zur Seite. Der Pilot stellt das mit den Pedalen ein.",
+        "mass": "Masse des Helikopters",
+        "mass_hint": "Mehr Last braucht mehr Leistung oben und darum mehr Schub hinten. Die Marke: 1089 kg.",
+        "arm": "Hebelarm",
+        "arm_hint": "So weit hinter dem Mast sitzt der kleine Rotor. Die Marke: 4.62 m, wie gebaut.",
+        "torque_tile": "Drehmoment des Rotors",
+        "hold_tile": "Nötiger Schub am Heck",
+        "rate_tile": "Drehung nach rechts",
+        "main_tile": "Rotor oben",
+        "tail_tile": "Heckrotor",
+        "share_tile": "Anteil des Heckrotors",
+        "status": {
+          "held": "Der Schub hinten hebt das Drehmoment auf: Die Kabine bleibt stehen.",
+          "braking": "Der Schub passt jetzt. Die Kabine dreht noch aus, der laufende Heckrotor bremst sie.",
+          "right": "Hinten fehlt Schub: Die Nase dreht nach rechts, am Ende mit {{rate}} °/s. Nötig wären {{hold}} N.",
+          "left": "Hinten ist zu viel Schub: Die Nase dreht nach links, am Ende mit {{rate}} °/s. Genug wären {{hold}} N.",
+          "stopped": "Der Heckrotor steht, und nichts hält die Kabine. Aus dem Stand ist sie nach {{first}} s einmal herum, und sie wird immer schneller.",
+          "pair": "Zwei Rotoren drehen gegeneinander, ihre Drehmomente heben sich auf: Die Kabine bleibt stehen, ganz ohne Heckrotor.",
+          "off": "Ohne Motor kein Drehmoment: Die Luft treibt den Rotor an, und die Kabine bleibt stehen, auch ohne Schub am Heck.",
+          "off_push": "Ohne Motor kein Drehmoment: Der Schub am Heck ist jetzt zu viel und dreht die Nase nach links. Nehmen Sie ihn weg.",
+          "off_turning": "Ohne Motor treibt kein Drehmoment die Kabine mehr an. Sie dreht nur noch aus Schwung.",
+          "over": "Nach drei Umdrehungen hält das Bild an."
+        }
+      },
+      "model": {
+        "intro": "Wer etwas dreht, wird selbst in die Gegenrichtung gedreht. Der Motor sitzt in der Kabine und dreht den Rotor links herum; ebenso stark dreht der Rotor die Kabine rechts herum. Am Boden halten die Kufen sie fest, in der Luft hält sie nichts.",
+        "torque": "Wie stark der Rotor an der Kabine dreht, folgt aus seiner Leistung und seinem Tempo. Bei 142 kW und 483 Umdrehungen in der Minute sind es rund 2810 N·m.",
+        "power": "Diese Leistung hat zwei Teile. Der erste hält den Helikopter oben, indem der Rotor Luft nach unten wirft. Der zweite zieht die Blätter durch die Luft.",
+        "numbers": "Bei 1089 kg brauchte ein vollkommener Rotor 99 kW, dieser braucht im Modell 142 kW. Die Beiwerte stammen aus einem NASA-Bericht von 1979 über einen anderen, grösseren Helikopter; angepasst ist nichts.",
+        "hold": "Der kleine Rotor drückt am langen Hebel dagegen. 4.62 m hinter dem Mast genügen 608 N, so viel wie das Gewicht von 62 kg. Dafür braucht er 14 kW, 9 % der Leistung beider Rotoren.",
+        "arm": "Ein längerer Ausleger spart Leistung: Bei 7 m genügen 401 N und 5.7 % der Leistung, bei 4 m wären es 702 N und 10.6 %. Dass ein langer Ausleger selbst schwerer ist und sich schwerer drehen lässt, rechnet die Seite nicht mit.",
+        "no_engine": "Fällt der Motor aus, treibt die Luft den Rotor an, während der Helikopter sinkt. Dann dreht niemand mehr in der Kabine am Rotor, und das Drehmoment ist weg. Das Handbuch der US-Luftfahrtbehörde FAA schreibt, dabei entstehe praktisch keines.",
+        "blade": "Jedes Rotorblatt ist ein Flügel, der im Kreis fliegt. Was einen Flügel trägt:"
+      },
+      "computed": {
+        "turn": "Was vom Drehmoment des Rotors nach dem Gegenschub übrig bleibt, beschleunigt die Kabine. Ein laufender Heckrotor bremst ausserdem jede Drehung: Dreht sich das Heck, trifft ihn die Luft anders. Steht er, fällt das letzte Glied weg.",
+        "step": "Für jedes Bild rechnet die Seite aus der Drehung von eben die nächste. Solange sich nichts verstellt, ist der Schritt genau, wie lang er auch ist. Fehlt ein Zehntel des Schubs, endet die Drehung bei 19 °/s.",
+        "sources": "Gerechnet ist mit dem Hughes OH-6A, einem leichten Helikopter der US-Armee, weil seine Daten öffentlich sind. Trägheitsmoment und Bremse stehen in einem NASA-Bericht von 1979; die Bremse hat der Hersteller geschätzt, und sie gilt für kleine Drehungen. Den gemessenen Schub trifft das Modell auf 6 % genau, die Leistung des Motors auf 7 %. Die Leistung des Heckrotors fällt um 8 bis 13 % zu klein aus.",
+        "left_out": "Weggelassen sind der Wind des grossen Rotors auf Kabine und Heck, der Boden, die Verluste im Getriebe und der Luftwiderstand der drehenden Kabine. Ein wirklicher Helikopter würde darum nicht beliebig schnell drehen."
+      },
+      "sweet": {
+        "trick": "In der Luft gibt es keinen Boden, an dem man sich abstützen kann. Der Helikopter braucht darum etwas anderes, das die Kabine zurückdreht: Der kleine Rotor stützt sich an der Luft ab, mit einem langen Hebel. Ohne ihn wäre die Kabine im Modell nach 2.1 s einmal herum.",
+        "pair": "Es geht auch ohne: Zwei Rotoren, die gegeneinander drehen, heben ihre Drehmomente auf, und alle Leistung trägt. Im Modell höbe derselbe Motor so 88 kg mehr. Dass sich zwei Rotoren übereinander stören, ist dabei nicht gerechnet, und die Mechanik wird aufwendiger.",
+        "chair": "Verwandt ist ein Versuch auf dem Drehstuhl: Wer dort ein laufendes Rad auf den Kopf stellt, wird selbst gedreht:"
+      },
+      "symbols": {
+        "Q": "Drehmoment des Rotors auf die Kabine",
+        "P": "Leistung des Rotors",
+        "Omega": "Tempo des Rotors, 50.6 rad/s",
+        "T": "Kraft, mit der der Rotor trägt oder drückt",
+        "rho": "Dichte der Luft, 1.225 kg/m³",
+        "A": "Fläche, die der Rotor überstreicht",
+        "kappa": "wie viel mal mehr ein wirklicher Rotor braucht: 1.15 oben, 1.4 hinten",
+        "sigma": "Anteil der Fläche, den die Blätter decken: 0.054 oben, 0.118 hinten",
+        "c": "Widerstandsbeiwert der Blätter: 0.008 oben, 0.0107 hinten",
+        "u": "Tempo der Blattspitzen, 203 m/s oben, 211 m/s hinten",
+        "F": "Schub des Heckrotors",
+        "l": "Hebelarm, vom Mast bis zum Heckrotor",
+        "omega": "Drehung der Kabine, nach rechts positiv",
+        "I": "Trägheitsmoment der Kabine, 960 kg·m²",
+        "b": "Bremse durch den laufenden Heckrotor, 0.8645 je Sekunde",
+        "omega_end": "Drehung, bei der es bleibt",
+        "dt": "Zeit bis zum nächsten Bild"
+      }
+    },
+    "checks": {
+      "cases": {
+        "helicopter": {
+          "hold": {
+            "title": "Der Schub im Schwebeflug: 130 Pfund",
+            "setting": "1089 kg, Hebelarm 4.62 m, der Schub hält gerade.",
+            "reads": "Hughes Helicopters für die NASA (1973): Frei schwebend mit 2400 Pfund (1089 kg) drückte der Heckrotor des OH-6A mit 130 Pfund, das sind 578 N.",
+            "why": "Prüft das Drehmoment und den Hebel an der Wirklichkeit: 608 N. Das Modell kennt den Boden nicht, der 2 m tiefer etwas tragen half. Erlaubt sind 6 %."
+          },
+          "light": {
+            "title": "Leichter beladen: 93 Pfund",
+            "setting": "771 kg, Hebelarm 4.62 m, der Schub hält gerade.",
+            "reads": "Dieselbe Tabelle: Mit 1700 Pfund (771 kg) waren es 93 Pfund, 414 N.",
+            "why": "Prüft, wie der Schub mit der Last wächst: 411 N."
+          },
+          "share": {
+            "title": "Fast ein Zehntel für den kleinen Rotor",
+            "setting": "1089 kg, Hebelarm 4.62 m, der Schub hält gerade.",
+            "reads": "Dieselbe Tabelle: Von 215 PS des Motors nahm der Heckrotor 20.9 PS, das sind 0.097.",
+            "why": "Prüft den Anteil des Heckrotors: 0.090. Sein Beiwert ist ein Mittelwert für einen anderen Helikopter, darum sind 10 % erlaubt."
+          },
+          "momentum": {
+            "title": "Was ein vollkommener Rotor braucht: 99.1 kW",
+            "setting": "1089 kg; der grosse Rotor hat 4.013 m Radius.",
+            "reads": "Wikipedia, «Momentum theory»: Um einen Schub T zu halten, braucht ein Rotor im Schwebeflug mindestens die Wurzel aus T³/(2ρA).",
+            "why": "Prüft den grössten Teil der Leistung: 99.1 kW auf beiden Wegen."
+          },
+          "first_turn": {
+            "title": "Einmal herum in 2.12 s",
+            "setting": "1089 kg, der Heckrotor steht, die Kabine beginnt aus der Ruhe.",
+            "reads": "Die Quellen nennen den gemessenen Schub, den Hebelarm und das Trägheitsmoment bei zwei Beladungen.",
+            "why": "Prüft, wie schnell die Kabine ohne Heckrotor losdreht: 2.07 s. Von Hand steht das Drehmoment aus dem gemessenen Schub da, auf der Seite das gerechnete, das 5 % grösser ist. Erlaubt sind 3 %.",
+            "step": "130 Pfund sind 578 N; mal 4.62 m sind es 2673 N·m. Das Trägheitsmoment bei 1089 kg liegt zwischen 934 und 979: 960 kg·m². Die Kabine gewinnt also 2.79 rad/s in jeder Sekunde. Eine Umdrehung, 2π, ist die Hälfte davon mal die Zeit im Quadrat."
+          },
+          "settled": {
+            "title": "Ein Zehntel zu wenig Schub: 19.4 °/s",
+            "setting": "1089 kg, 547 N statt 608 N am Heck.",
+            "reads": "NASA CR-3144 (1979): Im Schwebeflug bremst der OH-6A eine Drehung um die Hochachse mit 0.8645 je Sekunde; dazu Masse, Blätter und Trägheitsmoment.",
+            "why": "Prüft den Lauf der Seite nach einer Minute gegen die Rechnung von Hand: 19.4 °/s auf beiden Wegen.",
+            "step": "Ein Zehntel von 2810 N·m bleibt übrig, 281 N·m. Die Drehung wächst, bis die Bremse ebenso stark ist: 281 geteilt durch 960 und durch 0.8645 sind 0.339 rad/s."
+          }
+        }
+      },
+      "symbols": {
+        "helicopter_Q": "Drehmoment des Rotors auf die Kabine",
+        "helicopter_P": "Leistung des Rotors",
+        "helicopter_F": "Schub des Heckrotors",
+        "helicopter_I": "Trägheitsmoment der Kabine, 960 kg·m²",
+        "helicopter_arm": "Hebelarm, vom Mast bis zum Heckrotor",
+        "helicopter_Omega": "Tempo des Rotors, 50.6 rad/s",
+        "helicopter_b": "Bremse durch den laufenden Heckrotor, 0.8645 je Sekunde",
+        "helicopter_omega_end": "Drehung, bei der es bleibt",
+        "helicopter_rho": "Dichte der Luft, 1.225 kg/m³",
+        "helicopter_A": "Fläche, die der Rotor überstreicht",
+        "helicopter_T": "Kraft, mit der der Rotor trägt",
+        "helicopter_Pt": "Leistung des Heckrotors",
+        "helicopter_eta": "Anteil des Heckrotors",
+        "helicopter_time": "Zeit für die erste Umdrehung",
+        "helicopter_Fh": "Schub, der die Kabine hält"
+      }
+    }
+  }
+}

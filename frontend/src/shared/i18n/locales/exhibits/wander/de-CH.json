@@ -1,0 +1,185 @@
+{
+  "experiments": {
+    "wander": {
+      "at": {
+        "walker": "Ein Spaziergänger steht vor seiner Haustür. An jeder Kreuzung wählt er zufällig eine Richtung, jede so wahrscheinlich wie jede andere, und geht einen Block weit. Er merkt sich nicht, wo er schon war.",
+        "three": "Drei solche Spaziergänger: einer auf einer langen Strasse, vor oder zurück; einer im Strassennetz einer Stadt, in vier Richtungen; und ein Vogel in einem Gitter im Raum, in sechs Richtungen, auch hinauf und hinunter.",
+        "home": "Kommen sie wieder nach Hause? Lassen Sie sie gehen, oder schicken Sie tausend auf einmal los."
+      },
+      "view": {
+        "line": "Der Spaziergänger auf der Strasse: oben die Strasse mit dem Haus in der Mitte und ihm darauf, darunter sein Weg, Schritt für Schritt nach unten, ein Punkt, wo immer er wieder daheim war",
+        "grid": "Der Spaziergänger in der Stadt, von oben: die Strassen, das Haus in der Mitte, sein bisheriger Weg und wo er steht",
+        "space": "Der Vogel im Raum: ein Würfel des Gitters, perspektivisch, um das Nest in seiner Mitte, sein bisheriger Weg und wo er fliegt"
+      },
+      "play": {
+        "title": "Drei Spaziergänger",
+        "hint": "Alle drei gehen gleich viele Schritte, mit denselben Zufallszahlen, jeder liest sie auf seine Weise: als eine von 2, 4 oder 6 Richtungen. «Neuer Weg» nimmt den nächsten Startwert; die {{walkers}} Spaziergänger starten bei diesem und den folgenden. Derselbe Startwert gibt jedes Mal denselben Weg. Schematisch.",
+        "walk": "Losgehen",
+        "end": "Ans Ende",
+        "new": "Neuer Weg",
+        "crowd": "{{walkers}} Spaziergänger",
+        "steps": "Schritte",
+        "line": "Auf der Strasse",
+        "grid": "In der Stadt",
+        "space": "Im Raum",
+        "home": "{{distance}} Blocks vom Haus; zum ersten Mal wieder daheim nach {{first}} Schritten.",
+        "out": "{{distance}} Blocks vom Haus; noch nicht wieder daheim."
+      },
+      "figures": {
+        "title": "Nach {{steps}} Schritten",
+        "step": "Gezeigter Schritt",
+        "now_line": "Daheim beim Schritt N, Strasse (%)",
+        "now_grid": "Daheim beim Schritt N, Stadt (%)",
+        "now_space": "Daheim beim Schritt N, Raum (%)",
+        "typical": "Quadratisch gemittelter Abstand √N (Blocks)"
+      },
+      "crowd": {
+        "title": "{{walkers}} Spaziergänger: wer wieder daheim war, und wie weit draussen sie enden (Wurzel des mittleren Quadrats)",
+        "home_line": "Wieder daheim, Strasse (%)",
+        "home_grid": "Wieder daheim, Stadt (%)",
+        "home_space": "Wieder daheim, Raum (%)",
+        "rms_line": "Abstand, Strasse (Blocks)",
+        "rms_grid": "Abstand, Stadt (Blocks)",
+        "rms_space": "Abstand, Raum (Blocks)"
+      },
+      "chance": {
+        "title": "Wer kommt heim?",
+        "hint": "Die Wahrscheinlichkeit, bis zum Schritt N mindestens einmal wieder daheim gewesen zu sein, genau gerechnet für die drei Spaziergänger; gestrichelt der Anteil der {{walkers}}, sobald sie gegangen sind. Die waagrechten Linien: wohin die Kurven auf die Dauer streben. Senkrecht gestrichelt: die eingestellten Schritte.",
+        "value": "Wieder daheim (%)",
+        "steps": "Schritte N",
+        "certain": "sicher",
+        "crowd_line": "Strasse, die Spaziergänger",
+        "crowd_grid": "Stadt, die Spaziergänger",
+        "crowd_space": "Raum, die Spaziergänger",
+        "sum": "Bis zum Schritt {{steps}} waren auf der Strasse {{line}} % der Spaziergänger wieder daheim, in der Stadt {{grid}} % und im Raum {{space}} %. Auf die Dauer auf der Strasse und in der Stadt jeder, im Raum nur {{limit}} %."
+      },
+      "model": {
+        "intro": "Jeder Schritt geht einen Block weit in eine von 2d Richtungen, jede mit der Wahrscheinlichkeit 1/(2d): zwei auf der Strasse, vier in der Stadt, sechs im Raum. Um nach n Schritten daheim zu stehen, muss der Spaziergänger entlang jeder Achse ebenso viele Blocks zurück wie hin gegangen sein; n ist also gerade.",
+        "line": "Auf der Strasse ist er nach 2n Schritten daheim, wenn n davon hin und n zurück gingen.",
+        "line_reads": "Die Wahrscheinlichkeit, nach 2n Schritten auf der Strasse daheim zu stehen: C(2n, n) der 4ⁿ Wege. Nach 2 Schritten die Hälfte, nach 10 Schritten 252 von 1024, 24.6 %; für viele Schritte nahe bei 1/√(πn).",
+        "grid": "In der Stadt, um 45° gedreht betrachtet, bringt ihn jeder Schritt zugleich entlang zweier schräger Achsen um einen Block weiter: zwei unabhängige Wege auf Linien, und er ist daheim, wenn beide es sind.",
+        "grid_reads": "Das Quadrat der Wahrscheinlichkeit auf der Strasse: nach 10 Schritten 6.06 %; für viele Schritte nahe bei 1/(πn).",
+        "space": "Im Raum teilen sich die 2n Schritte auf die drei Achsen auf: j hin und j zurück entlang der ersten, k hin und k zurück entlang der zweiten, der Rest entlang der dritten (Durrett).",
+        "space_reads": "Die Wege nach Hause, jeder einmal gezählt, durch alle 6²ⁿ Wege: nach 10 Schritten 1.94 %.",
+        "renewal": "Wer beim Schritt n daheim steht, kam bei einem Schritt k zum ersten Mal wieder heim und stand n − k Schritte später wieder daheim. So zerfällt die Wahrscheinlichkeit, daheim zu stehen, nach der ersten Rückkehr (Novaks Zerlegung der Schleifen), und die ersten Rückkehren folgen eine nach der anderen.",
+        "renewal_reads": "f(k), die Wahrscheinlichkeit, beim Schritt k zum ersten Mal wieder heimzukommen; F(N), ihre Summe, die Wahrscheinlichkeit, bis zum Schritt N wieder daheim gewesen zu sein. Nach 2 Schritten ist sie auf der Strasse die Hälfte, in der Stadt ein Viertel, im Raum ein Sechstel: der Schritt gleich zurück.",
+        "visits": "Jede Rückkehr ist ein neuer Anfang: Wer heimkommt, kommt mit derselben Wahrscheinlichkeit p wieder heim. Die Besuche daheim zählen sich also wie Münzwürfe bis zum ersten Fehlwurf, und ihr Mittel, die Summe aller Wahrscheinlichkeiten, daheim zu stehen, legt p fest (Durrett).",
+        "visits_reads": "U, wie oft der Spaziergänger im Mittel daheim ist, den Start mitgezählt. Ist U unendlich, so ist p = 1: Er kommt sicher heim.",
+        "polya": "Auf der Strasse und in der Stadt ist U unendlich: Der Spaziergänger kommt sicher heim (Pólya, 1921). Im Raum ist U endlich, 1.516: Der Vogel kommt mit der Wahrscheinlichkeit 1 − 1/1.516 = 34.05 % heim und ist mit 65.95 % für immer verloren.",
+        "distance": "Und wie weit kommt er? Jeder Schritt geht einen Block in eine Richtung, die mit den vorigen nichts zu tun hat; so addieren sich die Quadrate der Abstände: Nach N Schritten ist das mittlere Quadrat N, in jeder Dimension.",
+        "distance_reads": "Die Wurzel des mittleren quadrierten Abstands nach N Schritten: nach 1000 Schritten 31.6 Blocks, nach 4000 doppelt so weit.",
+        "history": "Pólya kam auf die Frage, so erzählt man, in einem Park bei Zürich, wo er auf seinen Spaziergängen immer wieder demselben jungen Paar begegnete. Kakutani machte aus der Antwort einen Witz: «Ein Betrunkener findet irgendwann heim, ein betrunkener Vogel aber geht vielleicht für immer verloren.» (Beides aus Durretts Lehrbuch.)"
+      },
+      "symbols": {
+        "n": "die Hälfte der Schritte: 2n Schritte insgesamt",
+        "q1": "Wahrscheinlichkeit, nach 2n Schritten auf der Strasse daheim zu stehen",
+        "q2": "Wahrscheinlichkeit, nach 2n Schritten in der Stadt daheim zu stehen",
+        "q3": "Wahrscheinlichkeit, nach 2n Schritten im Raum daheim zu stehen",
+        "jk": "Schritte hin (und ebenso viele zurück) entlang der ersten und der zweiten Achse",
+        "q": "Wahrscheinlichkeit, nach n Schritten daheim zu stehen",
+        "f": "Wahrscheinlichkeit, beim Schritt k zum ersten Mal wieder heimzukommen",
+        "F": "Wahrscheinlichkeit, bis zum Schritt N mindestens einmal wieder daheim gewesen zu sein",
+        "N": "Schritte",
+        "U": "wie oft der Spaziergänger im Mittel daheim ist, den Start mitgezählt",
+        "p": "Wahrscheinlichkeit, je wieder heimzukommen",
+        "X": "der Ort des Spaziergängers nach N Schritten, vom Haus aus gesehen",
+        "blocks": "Blocks",
+        "qd": "Wahrscheinlichkeit, nach 2n Schritten in d Dimensionen daheim zu stehen"
+      },
+      "computed": {
+        "system": "Hier bewegt sich nichts nach einer Differentialgleichung. Die Spaziergänger werden von einem Zufallsgenerator mit Startwert gezogen; die Wahrscheinlichkeiten werden genau gezählt.",
+        "draw_reads": "Schritt i nimmt die i-te Zahl des Generators und liest sie als eine der 2d Richtungen: entlang der Achse ⌊k/2⌋, hin bei geradem k, zurück bei ungeradem. Die drei Spaziergänger lesen dieselben Zahlen, jeder auf seine Weise.",
+        "ui": "i-te Zahl des Zufallsgenerators, von 0 bis unter 1",
+        "d": "Dimensionen: 1 auf der Strasse, 2 in der Stadt, 3 im Raum",
+        "k": "die gezogene Richtung, 0 bis 2d − 1",
+        "exact": "Die Wahrscheinlichkeiten, daheim zu stehen, werden für jeden Schritt bis 4000 ohne grosse Zahlen gerechnet: auf der Strasse jede aus der vorigen, mal (2n − 1)/(2n); in der Stadt als ihr Quadrat; im Raum mit den Zahlen a(n) der Arten, wie sich die Schritte auf die Achsen aufteilen:",
+        "recursion_reads": "a(n) = Σ C(n, j)²·C(2j, j), 1, 3, 15, 93, …, mit einer Rekursion, die vorwärts läuft, ohne Stellen zu verlieren; die Seite führt a(n)/9ⁿ.",
+        "a": "Arten, wie sich die 2n Schritte eines Wegs nach Hause im Raum auf die Achsen aufteilen, geteilt durch C(2n, n)",
+        "n": "die Hälfte der Schritte",
+        "first": "Die ersten Rückkehren folgen aus der Zerlegung Schritt für Schritt, und die Wahrscheinlichkeit, bis zum Schritt N wieder daheim gewesen zu sein, ist ihre Summe. Nur Additionen, Subtraktionen, Multiplikationen und Divisionen, in Ihrem Browser in derselben Reihenfolge wie in der Rechnung der Seite, sodass beide bis zur letzten Stelle dieselben Zahlen geben.",
+        "tail": "Die Wahrscheinlichkeit, im Raum je heimzukommen: U über die ersten 100 000 Schritte genau summiert, der Rest mit seinem führenden Glied, dann 1 − 1/U. Sie stimmt mit Watsons Wert auf acht Stellen überein.",
+        "random": "Die Spaziergänger kommen aus einem Zufallsgenerator mit Startwert (Mulberry32, auf ganzen 32-Bit-Zahlen); Spaziergänger j der Menge aus dem Startwert plus j, sodass der gezeigte der erste der Menge ist. Derselbe Startwert gibt denselben Weg in Ihrem Browser, in der Rechnung der Seite und in ihren Tests.",
+        "check": "Die Tests der Seite zählen die Wege nach Hause in ganzen Zahlen, lösen auch die Zerlegung in ganzen Zahlen und halten die genauen Wahrscheinlichkeiten an diese Zählung; die Spaziergänger halten sie an den Generator. Gerechnet wird in Ihrem Browser, mit denselben Formeln wie in der Rechnung der Seite.",
+        "left_out": "Weggelassen: ein Spaziergänger, der sich merkt, wo er schon war, eine Richtung bevorzugt oder stehen bleibt; Strassen, die enden oder nicht rechtwinklig sind; die Zeit, die ein Schritt braucht. Ein Weg wird höchstens 4000 Schritte weit verfolgt: In der Stadt ist bis dahin mehr als ein Viertel nicht wieder daheim, obwohl am Ende jeder heimkommt."
+      },
+      "sweet": {
+        "places": "Der Trick: Nach n Schritten ist der Spaziergänger typischerweise √n Blocks vom Haus entfernt, in jeder Dimension. Auf der Strasse steht er damit unter etwa √n Orten, in der Stadt unter etwa n, im Raum unter etwa n^(3/2). Die Wahrscheinlichkeit, genau daheim zu stehen, fällt darum wie 1/√n, 1/n und 1/n^(3/2).",
+        "local_reads": "Für viele Schritte die Wahrscheinlichkeit, nach 2n Schritten in d Dimensionen daheim zu stehen; für d = 1 und 2 ist das 1/√(πn) und 1/(πn). Nach 4000 Schritten stimmen alle drei auf ein Tausendstel damit überein.",
+        "sum": "Zählt man diese Wahrscheinlichkeiten zusammen, so erhält man, wie oft er im Mittel daheim ist. Auf der Strasse wächst die Summe ohne Ende, wie √N: 25-mal in 1000 Schritten, 50-mal in 4000. In der Stadt wächst sie auch, aber nur wie der Logarithmus: 3.0- und 3.5-mal. Im Raum bleibt sie stehen: 1.516-mal, den Start mitgezählt, so lange der Vogel auch fliegt.",
+        "chart_hint": "Wie oft im Mittel daheim, den Start mitgezählt, gegen die Schritte, beide Achsen logarithmisch. Gestrichelt: die 1.516 des Vogels.",
+        "visits": "Mal daheim",
+        "fresh": "Und jede Rückkehr ist ein neuer Anfang. Wer im Mittel unendlich oft daheim ist, kommt sicher heim. Der Vogel kommt im Mittel 0.516-mal heim, den Start nicht gezählt; das geht nur, wenn er überhaupt nur mit der Wahrscheinlichkeit 34 % heimkommt, denn 1/(1 − 0.3405) = 1.516. Zwei Vögel von dreien kommen nie wieder heim."
+      }
+    },
+    "checks": {
+      "cases": {
+        "wander": {
+          "line": {
+            "title": "Daheim nach zehn Schritten auf der Strasse",
+            "setting": "Zehn Schritte auf der Strasse.",
+            "reads": "Von den 2ⁿ Wegen mit n Schritten enden so viele k Blocks vom Haus, wie es Arten gibt, ihre (n + k)/2 Schritte hin auszuwählen: daheim, k = 0, nach zehn Schritten 252 von 1024.",
+            "why": "Prüft die Wahrscheinlichkeit, auf der Strasse daheim zu stehen: 24.609375 %, von Hand und auf der Seite bis zur letzten Stelle. Ein Weg, der auch stehen bleiben könnte, wäre öfter daheim.",
+            "step": "Fünf Schritte hin und fünf zurück, in beliebiger Reihenfolge: C(10, 5) = 252 Arten von 2¹⁰ = 1024."
+          },
+          "grid": {
+            "title": "Daheim nach zehn Schritten in der Stadt",
+            "setting": "Zehn Schritte in der Stadt.",
+            "reads": "Durrett zählt die Wege nach Hause mit 2n Schritten in der Stadt: m hinauf und m hinunter, n − m nach links und n − m nach rechts, summiert über m; die Summe ist das Quadrat der Wahrscheinlichkeit auf der Strasse.",
+            "why": "Prüft die Stadt gegen die Strasse: 6.0562 % nach zehn Schritten, 63 504 von 1 048 576 Wegen, auf der Seite gleich bis zur letzten Stelle. Die Seite nimmt das Quadrat; die Prüfung zählt die Arten einzeln.",
+            "step": "Mit n = 5: Die Summe über m von 10!/(m!·m!·(5 − m)!·(5 − m)!) ist 63 504; durch 4¹⁰ = 1 048 576 Wege."
+          },
+          "space": {
+            "title": "Die Wahrscheinlichkeit, im Raum je heimzukommen",
+            "setting": "Der Vogel im Raum, für immer unterwegs.",
+            "reads": "Pólyas Konstante für drei Dimensionen: p(3) = 1 − 1/u(3) = 0.3405373295…, mit u(3) = 1.5163860592… aus Watsons Integral, geschrieben als Produkt von vier Gammafunktionen.",
+            "why": "Prüft den Grenzwert der Seite, aus der genauen Summe über 100 000 Schritte und dem Rest mit seinem führenden Glied: 0.34053733, um 7 Milliardstel daneben. Erlaubt: 10⁻⁷, was das führende Glied verfehlen kann.",
+            "step": "u(3) ist, wie oft der Vogel im Mittel daheim ist, den Start mitgezählt (Durretts EV = 1/(1 − P(τ₁ < ∞))). Die Seite summiert die Wahrscheinlichkeiten, daheim zu stehen, über 100 000 Schritte genau und fügt den Rest als 2·(3/(4π))^(3/2)·2/√(M + ½) an, die Summe des führenden Glieds ab n = M + 1."
+          },
+          "town": {
+            "title": "Wieder daheim bis zum tausendsten Schritt in der Stadt",
+            "setting": "1000 Schritte in der Stadt.",
+            "reads": "Novak zerlegt jeden Weg nach Hause in seine erste Rückkehr und einen Weg nach Hause danach: ℓₙ = Σ rₖ·ℓₙ₋ₖ, geteilt durch alle (2d)ⁿ Wege. Die Wege nach Hause sind Durretts.",
+            "why": "Prüft die ersten Rückkehren und ihre Summe: 67.82 % der Spaziergänger in der Stadt waren bis zum Schritt 1000 wieder daheim, von Hand in ganzen Zahlen gleich auf neun Stellen. Ein doppelt gezählter Weg nach Hause trüge sie weit darüber.",
+            "step": "Die Prüfung zählt die Wege nach Hause jeder geraden Länge bis 1000 in ganzen Zahlen, löst die Zerlegung nach den ersten Rückkehren rₙ ebenfalls in ganzen Zahlen und teilt erst am Ende durch 4ⁿ. Die Seite rechnet mit Gleitkommazahlen, Schritt für Schritt."
+          },
+          "walkers": {
+            "title": "Tausend Vögel im Raum",
+            "setting": "1000 Vögel, je 1000 Schritte, mit den Startwerten 1921 bis 2920.",
+            "reads": "Jeder Vogel kommt innerhalb von 1000 Schritten heim oder nicht, mit der genauen Wahrscheinlichkeit F = 33.15 %; der Anteil von W Vögeln streut darum mit dem Standardfehler √(F(1 − F)/W).",
+            "why": "Prüft den Generator, die sechs Richtungen und die ersten Rückkehren zusammen: 370 der 1000 Vögel kommen heim, 11.6 % über den genauen 33.15 %. Erlaubt: drei Standardfehler, 13.5 %.",
+            "step": "Die genaue Wahrscheinlichkeit: die Wege nach Hause im Raum gezählt als Novaks Mischungen eines Wegs nach Hause auf der Strasse mit einem in der Stadt, die ersten Rückkehren in ganzen Zahlen abgetrennt. Ein Anteil von W = 1000 hat den Standardfehler √(F(1 − F)/W) = 1.5 Prozentpunkte."
+          },
+          "distance": {
+            "title": "Wie weit nach tausend Schritten in der Stadt",
+            "setting": "1000 Spaziergänger in der Stadt, je 1000 Schritte, mit den Startwerten 1921 bis 2920.",
+            "reads": "Das mittlere Quadrat des Abstands wächst mit jedem Schritt um eins: E(Sₙ²) = n, und die Wurzel des mittleren Quadrats ist √n, hier √1000 = 31.62 Blocks.",
+            "why": "Prüft, dass die Schritte unabhängig und einen Block lang sind: Die 1000 Spaziergänger enden im quadratischen Mittel 31.94 Blocks vom Haus, 0.99 % über √1000. Erlaubt: drei Standardfehler, 4.7 %.",
+            "step": "In d Dimensionen streut der quadrierte Abstand nach N Schritten um √((2/d)·N·(N − 1)) um sein Mittel N; das Mittel von W Spaziergängern um das durch √W, seine Wurzel um die Hälfte dieses Anteils: 1.6 % für W = 1000."
+          }
+        }
+      },
+      "symbols": {
+        "wander_S": "Ort auf der Strasse nach n Schritten, in Blocks vom Haus",
+        "wander_n": "Schritte",
+        "wander_k": "Blocks vom Haus",
+        "wander_q1": "Wahrscheinlichkeit, auf der Strasse daheim zu stehen",
+        "wander_rho": "Wahrscheinlichkeit, nach 2n Schritten in der Stadt und auf der Strasse daheim zu stehen",
+        "wander_m": "Schritte hinauf, und ebenso viele hinunter",
+        "wander_p3": "Wahrscheinlichkeit, im Raum je wieder heimzukommen",
+        "wander_u3": "wie oft im Mittel daheim im Raum, den Start mitgezählt",
+        "wander_gamma": "Gammafunktion",
+        "wander_loops": "Wege mit n Schritten, die daheim enden",
+        "wander_first_loops": "Wege mit k Schritten, die zum ersten Mal wieder daheim enden",
+        "wander_F": "Wahrscheinlichkeit, bis zum Schritt N wieder daheim gewesen zu sein",
+        "wander_N": "Schritte",
+        "wander_d": "Dimensionen",
+        "wander_share": "Anteil der Spaziergänger, die bis zum Schritt N wieder daheim waren",
+        "wander_home": "Spaziergänger, die bis zum Schritt N wieder daheim waren",
+        "wander_walkers": "Spaziergänger",
+        "wander_error": "Standardfehler des Anteils",
+        "wander_X": "Ort nach N Schritten, vom Haus aus gesehen, in Blocks",
+        "wander_scatter": "Streuung des quadrierten Abstands nach N Schritten"
+      }
+    }
+  }
+}

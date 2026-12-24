@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "vote": {
+      "names": {
+        "mountain": "Hegy",
+        "lake": "Tó",
+        "town": "Város"
+      },
+      "at": {
+        "ballots": "Egy 21 szavazatos osztály dönt arról, hová menjen a kirándulás: a hegyre, a tóhoz vagy a városba. Mindenki sorba rakja a három célt a szavazólapján. Az osztály és a szavazólapok kitaláltak.",
+        "do": "Három szokásos szabály számolja ugyanazokat a szavazólapokat: a legtöbb első hely, a második forduló és a helyezésekért járó pontok. Mellettük minden cél megmérkőzik minden másikkal. Mozgassa a szavazatokat: mikor egyeznek a szabályok, és mikor nem győz egyetlen cél sem mindkét másik ellen?"
+      },
+      "view": {
+        "ballots": "Hat szavazólap a három cél hat lehetséges sorrendjével, mellettük a darabszámuk",
+        "counts": "Négy mező: számlálás a legtöbb szavazat szerint, második fordulóval és pontokkal, valamint a három párharc"
+      },
+      "panel": {
+        "most": "Legtöbb szavazat",
+        "runoff": "Második forduló",
+        "points": "Pontok",
+        "duels": "Párharcok",
+        "tied": "Döntetlen: nincs győztes",
+        "most_note": "Az első helyek számítanak",
+        "points_note": "1. hely 2 pont, 2. hely 1",
+        "final": "Kiesett a 2. forduló előtt: {{name}}",
+        "final_tied": "Második forduló: döntetlen",
+        "who_meets": "Döntetlen: ki jut tovább?",
+        "at_once": "Azonnal több mint a fele",
+        "champion": "Mindkettőt nyeri: {{name}}",
+        "nobody": "Egyik sem nyeri mindkettőt",
+        "circle": "Körbe: egyik sem nyer kettőt"
+      },
+      "play": {
+        "title": "Számlálás",
+        "hint": "Minden csúszka azt állítja be, hány szavazólapon áll ez a sorrend.",
+        "circle": "Körbe",
+        "year": "Condorcet 1785",
+        "counts_caption": "Ugyanazok a szavazólapok háromszor megszámolva (✓ a győztesnél), és minden cél minden másik ellen (a győztes félkövér).",
+        "ballots_caption": "A hat lehetséges szavazólap és a darabszámuk.",
+        "ballots_tile": "Szavazólapok",
+        "turns_tile": "Fordulat értéke",
+        "turns_note": "egy 1. helyhez mérve: ha a 2. hely ennyit ér, a legtöbb szavazatú cél már nem vezet egyedül.",
+        "turns_never": "Nincs fordulat 0 és 1 között, vagy egyik sem vezet egyedül.",
+        "status": {
+          "three": "Ugyanazok a szavazólapok, három számlálás, három győztes.",
+          "two": "A három számlálás két különböző győztest ad.",
+          "one": "Mindhárom számlálásnak ugyanaz a győztese: {{name}}.",
+          "tied": "Nem minden számlálás talál győztest: döntetlen van.",
+          "champion": "Mindkét párharcát megnyeri: {{name}}.",
+          "nobody": "Egyik cél sem nyeri meg mindkét párharcát.",
+          "circle": "A párharcok körbemennek: {{a}} > {{b}}, {{b}} > {{c}}, {{c}} > {{a}}."
+        }
+      },
+      "lots": {
+        "title": "Ha mindenki sorsol",
+        "hint": "Itt minden szavazó kisorsolja a hat sorrend egyikét. Milyen gyakran mennek körbe a párharcok?",
+        "more": "Még 1000 szavazás",
+        "caption": "A körök aránya az eddig kisorsolt szavazások között. A vízszintes vonal a számított arány.",
+        "voters": "Szavazók száma",
+        "voters_hint": "Páratlan szám, hogy egyik párharc se legyen döntetlen.",
+        "drawn_tile": "Kisorsolt",
+        "expected_tile": "Számított",
+        "limit_tile": "Egyre több szavazóval",
+        "status": "{{elections}} szavazásból {{circles}} megy körbe: {{share}} %. Számított: {{expected}} %."
+      },
+      "chart": {
+        "score": "Pontok",
+        "worth": "A 2. hely értéke (1. hely = 1)",
+        "points": "fele annyi",
+        "share": "Körök, %",
+        "elections": "Kisorsolt szavazások",
+        "expected": "számított",
+        "caption": "A kezdeti példa. A bal szélen csak az első helyek számítanak, középen a második hely fele annyit ér."
+      },
+      "sweet": {
+        "worth": "Mennyit ér egy második hely? Ezt egyik szavazólap sem mondja meg. A legtöbb szavazatnál semmit, a pontoknál fele annyit, mint egy első. A kezdeti példában a hegy csak addig vezet, amíg a második hely az elsőnek kevesebb mint a hetedét éri. Efölött a város vezet. A tó sosem vezet, mégis megnyeri a második fordulót.",
+        "withdraw": "Húzza ki gondolatban a tavat minden szavazólapról. Senki sem változtatja meg a véleményét a hegyről és a városról. A legtöbb szavazat szerint mégsem a hegy nyer többé, hanem a város, 13:8 arányban. Egy olyan cél részvétele, amely maga nem nyer, dönt a másik kettő között.",
+        "fair": "Lehet tehát igazságosan számlálni? Két lehetőségnél az dönt, kinek van több mint a fele. Háromtól kezdve minden szabály, amely csak sorrendeket számol, bizonyos szavazólapoknál megsért egy magától értetődőnek tűnő elvárást. Hogy melyikről mondjunk le, azt a matematika nem mondja meg. Erről az embereknek kell megegyezniük, legjobb a szavazás előtt.",
+        "seats": "A szavazatok megszámlálása után gyakran mandátumokat kell elosztani, és ez sem jön ki egészre:",
+        "dice": "A kockák is legyőzhetik egymást körben:"
+      },
+      "model": {
+        "intro": "Három célt hatféleképpen lehet sorba rakni, ezért hatféle szavazólap van. A képletekben a célok neve A, B és C; az oldalon hegy, tó és város. Ha kettő egy döntő helyen egyenlő, az oldal nem nevez meg győztest. Egy valódi szavazáshoz erre további szabály kell, például sorsolás.",
+        "score": "Minden első hely egy pontot ad, minden második g pontot, az utolsó semmit. Ha g = 0, ez a legtöbb szavazat szerinti számlálás, ha g = 1/2, a pontozásos.",
+        "points": "Szokás szerint az első hely két pontot ér, a második egyet. Ugyanez jön ki, ha egy cél minden szavazólapon egy pontot kap minden alatta álló másikért: a pontjai a két párharcában kapott szavazatok együtt. Jean-Charles de Borda egy 1784-es írásában ismertette ezt a számlálást.",
+        "circle": "Ha mindhárom egyszerre igaz, A legyőzi B-t, B legyőzi C-t, C pedig legyőzi A-t. Bármelyik célt választják, több mint a felük egy bizonyos másikat szeretne inkább. Közben senki sincs összezavarodva, minden egyes sorrend világos. Condorcet márki 1785-ben írt erről.",
+        "arrow": "Kenneth Arrow közgazdász 1951-ben bebizonyította, hogy ez nem egyetlen szabályon múlik. Ezt kívánta meg: egy szabály bármilyen szavazólapokból közös sorrendet készít. Ha mindenki jobbnak tartja X-et Y-nál, az eredmény is. Hogy X vagy Y áll-e feljebb, csak azon múlik, hogyan rakják sorba az emberek ezt a kettőt. És senki sem dönt egyedül. Három lehetőségtől kezdve egyetlen szabály sem teljesíti mindezt.",
+        "arrow_limits": "A tétel nem azt mondja, hogy minden szavazás félresikerül. Azt mondja, hogy minden ilyen szabályhoz vannak szavazólapok, amelyeknél sérül egy elvárás, azt nem, hogy ez milyen gyakori. És csak a sorrendeket ismerő szabályokra érvényes. Ha az emberek osztályzatot adnak, nem alkalmazható; akkor más kérdések merülnek fel.",
+        "limit": "Ha minden szavazó kisorsolja a hat sorrend egyikét, a körök aránya egyre több szavazóval a 8,77 %-hoz közelít. Három szavazónál 5,6 %, 101-nél 8,69 %.",
+        "real": "A valódi szavazók nem sorsolnak; a feltevés szándékosan kedvezőtlen. Egy vizsgálatban, amely valódi szavazólapokból képzett 883 háromjelöltes választást elemzett, 0,7 % ment körbe."
+      },
+      "symbols": {
+        "S": "az X cél pontszáma",
+        "e": "X első helyeinek száma",
+        "z": "X második helyeinek száma",
+        "g": "egy második hely értéke, 0 és 1 között",
+        "P": "X pontjai a 2–1–0 szabály szerint",
+        "nXY": "szavazólapok, ahol X az Y fölött áll",
+        "nXZ": "szavazólapok, ahol X a harmadik cél, Z fölött áll",
+        "nAB": "szavazólapok, ahol A a B fölött áll",
+        "nBC": "szavazólapok, ahol B a C fölött áll",
+        "nCA": "szavazólapok, ahol C az A fölött áll",
+        "N": "az összes szavazólap száma",
+        "pinf": "a körök aránya, amelyhez egyre több szavazóval közelítünk",
+        "pn": "a körbe menő szavazások aránya",
+        "qn": "annak esélye, hogy A legyőzi B-t és B legyőzi C-t",
+        "n": "a szavazók száma",
+        "w": "annak esélye, hogy n szavazóból i az A-t B fölé, j pedig a B-t C fölé teszi",
+        "ij": "ez a két szám, mindkettő 0 és n között"
+      },
+      "computed": {
+        "counts": "A számlálások csak egész számokat adnak össze. Akinek az első helyek több mint a fele megvan, második forduló nélkül nyer. Különben kiesik a legkevesebb első hellyel álló cél, és minden szavazólap a másik kettő közül a rajta feljebb állónak számít.",
+        "step": "A körök aránya szavazóról szavazóra épül fel. Azt követjük, hányan teszik A-t B fölé és hányan B-t C fölé. A hat sorrendből egy egyik számot sem növeli, kettő csak az elsőt, kettő csak a másodikat, egy pedig mindkettőt.",
+        "share": "Abból az esélyből, hogy A legyőzi B-t és egyúttal B legyőzi C-t, következik a körök aránya. Ez páratlan számú szavazóra érvényes.",
+        "drawn": "A kisorsolt szavazások rögzített kezdetű véletlengenerátorból jönnek; mindenki ugyanazokat látja. 101 szavazónál a kisorsolt arány az esetek 95 %-ában legfeljebb ennyire tér el a számítottól: 1000 szavazás után 1,7, 10 000 után 0,6 százalékponttal.",
+        "left_out": "Nincs a modellben: szavazólap, amely kihagy egy célt vagy kettőt egyenlőnek vesz, háromnál több lehetőség, és aki a szabály ismeretében a sajátjától eltérő sorrendet ír le. Differenciálegyenlet nincs."
+      }
+    },
+    "checks": {
+      "cases": {
+        "vote": {
+          "duel": {
+            "title": "Város a hegy ellen: 13:8",
+            "setting": "A kezdeti szavazólapok: 1, 7, 0, 7, 0 és 6.",
+            "reads": "Azok a szavazólapok, ahol C, a város, A, a hegy fölött áll.",
+            "why": "Azt a párharcot ellenőrzi, amelyet a legtöbb szavazat győztese elveszít. A példa így áll a forrásban."
+          },
+          "points": {
+            "title": "Condorcet példája: 109 pont",
+            "setting": "81 szavazólap: 30, 1, 29, 10, 10 és 1.",
+            "reads": "Két pont B, a tó minden első helyéért és egy minden másodikért.",
+            "why": "A pontokat egy 1785-ös példán ellenőrzi. A tó pontokkal nyer, de a hegy elleni párharcát elveszíti."
+          },
+          "three": {
+            "title": "Három sorsoló szavazó: 5,556 % kör",
+            "setting": "3 szavazó szavazásonként.",
+            "reads": "A számított arány; a forrás táblázatában szerepel.",
+            "why": "A szavazónkénti felépítést a legkisebb eseten ellenőrzi. Kézzel is megszámolható: 216 lehetőségből 12."
+          },
+          "hundred": {
+            "title": "101 sorsoló szavazó: 8,690 % kör",
+            "setting": "101 szavazó szavazásonként.",
+            "reads": "A számított arány; a forrás táblázatában szerepel.",
+            "why": "Száz egymás utáni lépést ellenőriz: egy hiba itt felhalmozódna."
+          },
+          "worth": {
+            "title": "Egy hetedtől a hegy már nem vezet",
+            "setting": "A kezdeti szavazólapok: 1, 7, 0, 7, 0 és 6.",
+            "reads": "A második hely azon g értéke, amelynél a hegynek és a városnak ugyanannyi pontja van.",
+            "why": "Azt ellenőrzi, hol vált győztest a szabály.",
+            "step": "A hegynek 8 első és semennyi második helye van, a városnak 6 első és 14 második. A 8 = 6 + 14·g egyenletből g = 1/7. A tónak is 7 + 7/7 = 8 pontja van ekkor."
+          },
+          "drawn": {
+            "title": "10 000 kisorsolt szavazás: 5,75 % kör",
+            "setting": "3 szavazó szavazásonként, 10 000 kisorsolt szavazás.",
+            "reads": "A számított 5,556 %-os arány a forrás táblázatában szerepel. Az oldal 575 kört sorsol.",
+            "why": "Az oldal sorsolását a számítással veti össze. Ennyi szavazásnál a kisorsolt arány az esetek 95 %-ában legfeljebb 0,45 százalékponttal tér el."
+          }
+        }
+      },
+      "symbols": {
+        "vote_nCA": "szavazólapok, ahol C az A fölött áll",
+        "vote_PB": "B pontjai a 2–1–0 szabály szerint",
+        "vote_eB": "B első helyeinek száma",
+        "vote_zB": "B második helyeinek száma",
+        "vote_p": "a körbe menő szavazások aránya",
+        "vote_q": "annak esélye, hogy A legyőzi B-t és B legyőzi C-t",
+        "vote_g": "egy második hely értéke, 0 és 1 között",
+        "vote_K": "a kisorsolt szavazások közül a körbe menők"
+      }
+    }
+  }
+}

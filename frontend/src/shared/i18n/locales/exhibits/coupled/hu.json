@@ -1,0 +1,118 @@
+{
+  "experiments": {
+    "coupled": {
+      "at": {
+        "pair": "Két egyforma inga lóg egymás mellett, a felfüggesztés alatt puha rugóval összekötve. Az egyiket kitérítik és elengedik; a másik nyugodtan lóg.",
+        "wanders": "Hamarosan a második lengeni kezd, miközben az első megáll – aztán fordítva, újra és újra. Az alappárnál a lengés 23 s alatt vándorol át és vissza."
+      },
+      "refused": "A rugónak mindkét ingán a felfüggesztés és a golyó között kell lennie: a jobb inga túl rövid ilyen mélyen ülő rugóhoz.",
+      "view": "A két inga elölről, köztük a rugó",
+      "play": {
+        "title": "Az ingák meglökése",
+        "hint": "Válassza ki, hogyan engedik el az ingákat. A sávok mutatják, mennyi energia van éppen mindegyikben.",
+        "let_go": "Elengedés:",
+        "starts": {
+          "one": "Csak a bal",
+          "together": "Mindkettő egyformán",
+          "against": "Egymás ellen"
+        },
+        "energy": "A két inga energiája",
+        "left": "Bal inga",
+        "right": "Jobb inga"
+      },
+      "figures": {
+        "together": "Periódus együtt",
+        "against": "Periódus egymás ellen",
+        "beat": "Át és vissza",
+        "share": "Ebből átjut"
+      },
+      "change": {
+        "title": "A kiállítási tárgy módosítása",
+        "hint": "A merevebb vagy lejjebb rögzített rugó erősebben csatol: a lengés gyorsabban vándorol. Különböző hosszaknál csak egy része jut át.",
+        "spring": "Rugóállandó",
+        "spring_hint": "Mekkora erővel húz a rugó, ha egy méterrel megnyújtják.",
+        "spring_at": "A rugó magassága",
+        "spring_at_hint": "Milyen messze a felfüggesztés alatt ül a rugó.",
+        "right_length": "A jobb inga hossza",
+        "right_length_hint": "A bal 50 cm hosszú.",
+        "mass": "Minden golyó tömege",
+        "damping": "Csillapítás"
+      },
+      "model": {
+        "intro": "Minden inga a nehézségi erő hatására leng, és a rugó a másik felé húzza, annyira, amennyire a kettő a rugó magasságában elmozdult egymáshoz képest.",
+        "equation": "A bal inga egyenlete; a jobbé ugyanígy épül fel, a rugó ellenkező irányú húzásával.",
+        "modes": "Két mozgás, amelyben mindkettő ugyanabban az ütemben leng: együtt, a rugó nyugalomban, olyan gyorsan, mint egy inga egyedül; és egymás ellen, a rugó is dolgozik, gyorsabban. Minden más mozgás e kettő összege.",
+        "beat": "Ha csak egy ingát löknek meg, az fele-fele arányban mindkettő. A kettő lassan szétcsúszik, majd újra összetalál: a lengés ennyi idő alatt vándorol át és vissza."
+      },
+      "symbols": {
+        "theta": "a két inga kitérése",
+        "length": "egy inga hossza",
+        "g": "nehézségi gyorsulás, 9,81 m/s²",
+        "kappa": "a csatolás erőssége",
+        "k": "a rugóállandó",
+        "a": "milyen messze a felfüggesztés alatt ül a rugó",
+        "m": "egy golyó tömege",
+        "omega": "a körfrekvenciák együtt és egymás ellen",
+        "beat": "az idő, amely alatt a lengés átvándorol és vissza",
+        "kappa_i": "a csatolás, ahogyan a két inga mindegyike érzi"
+      },
+      "sweet": {
+        "modes": "Amit a természet itt lengetni hagy, az nem az egyik inga, majd a másik, hanem a két közös ütem. A vándorló lengés ezek összege – ezért nem vándorol „Mindkettő egyformán” és „Egymás ellen” esetén.",
+        "beat": "Itt a lengés {{beat}} s alatt vándorol át és vissza, és nagyjából {{share}} %-a jut el a másik ingához.",
+        "unequal": "Különböző ingák soha nem adnak át mindent: csak ezt a részt, annál többet, minél hasonlóbbak az ingák és minél erősebb a rugó."
+      },
+      "chart": {
+        "energy": "Az energia része",
+        "time": "Idő"
+      },
+      "computed": {
+        "system": "Négy elsőrendű egyenlet, a kitérések és sebességeik, a teljes szinusszal és köztük a rugóval. A számítómag együtt oldja meg őket a Runge–Kutta-módszerrel ezredmásodpercenként; az oldal ugyanezekkel a lépésekkel, képkockánként néhány tucattal."
+      }
+    },
+    "checks": {
+      "cases": {
+        "coupled": {
+          "together": {
+            "title": "Együtt lengve a rugó nyugszik",
+            "setting": "Az oldal ingái, egyenként 50 cm és 200 g, egy 1 N/m-es rugó 25 cm-rel a felfüggesztés alatt, csillapítás nélkül; „Mindkettő egyformán”, 10°-kal kitérítve.",
+            "reads": "Ha mindkettő egyformán leng, a rugó hossza nem változik: mindegyik inga úgy leng, mintha egyedül volna, a pontos 4K(sin(θ₀/2))·√(L/g) periódussal.",
+            "why": "Az oldal időléptető ciklusát ellenőrzi, és azt, hogy együtt lengve a rugó semmit sem tesz: 1,421451 s 10°-nál. A „Periódus együtt” mező a kis kitérések periódusát adja meg; 10°-nál a lengés kicsit lassabb.",
+            "step": "Az első forrás megadja: ω = √(g/L), a második az ingaegyenletet ω·t időben és annak periódusát, 4K-t, a harmadik K-t."
+          },
+          "against": {
+            "title": "Egymás ellen lengve a rugó dolgozik",
+            "setting": "Ugyanezek az ingák, „Egymás ellen”: mindkettő 10°-kal kitérítve, ellentétes oldalra.",
+            "reads": "Egymás ellen lengve a rugó közepe nyugalomban marad, és mindegyik inga a V(θ) = −(g/L)·cos θ + κ·sin²θ potenciálban leng, ahol κ = k·a²/(m·L²). A periódus az energiából következik; kis kitéréseknél ez a forrás √(g/L + 2κ) körfrekvenciája.",
+            "why": "A rugó erejét, a·cos θ erőkarját és azt ellenőrzi, hogy mindkét ingára hat: 1,339555 s 10°-nál, az energiából összegezve. A 2 · 10⁻¹⁰ eltérés az időléptető ciklusé.",
+            "step": "Az első forrás megadja a golyó és a rugó helyzeti energiáját. A rugó a·(sin θ₂ − sin θ₁) = 2a·sin θ-val nyúlik meg; ingánként és m·L²-re vetítve az energia ½θ̇² + V(θ), és θ₀-ból nyugalomból indulva egy periódus 4∫dθ/√(2(V(θ₀) − V(θ))) ideig tart. A második a kis kitérések határesetét adja meg, I = m·L²-tel egy könnyű rúdon lógó golyóra."
+          },
+          "beat": {
+            "title": "Át és vissza",
+            "setting": "Ugyanezek az ingák, „Csak a bal”; az „Át és vissza” mező.",
+            "reads": "Egy inga meglökése fele-fele arányban mindkét rezgésforma. Ezek ω₋ = √(g/L) és ω₊ = √(g/L + 2κ) körfrekvenciával csúsznak szét, és a lengés 2π/(ω₊ − ω₋) alatt vándorol át és vissza.",
+            "why": "Az oldal képletét ellenőrzi a két körfrekvenciára, amely különböző ingákra is egy 2×2-es rendszer gyökeit keresi: 22,94913 s kis kitérésekre.",
+            "step": "A forrás a két körfrekvenciát a felfüggesztésre vett I tehetetlenségi nyomatékkal adja meg; egy könnyű rúdon lógó golyóra I = m·L², és k·l²/I-ből κ lesz. A lebegés két csomópontja között 1/(f₁ − f₂) idő telik el."
+          },
+          "energy": {
+            "title": "Az energia megmarad",
+            "setting": "Ugyanezek az ingák, „Csak a bal”, 10°-kal kitérítve; 30 s, azaz 30 000 lépés után.",
+            "reads": "Csillapítás nélkül a két golyó mozgásának és magasságának, valamint a rugó megnyúlásának összege változatlan. Kezdetben ez a bal golyó magassága, L(1 − cos 10°), és a rugó, amely a·sin 10°-kal meg van nyúlva.",
+            "why": "Az időléptető ciklust ellenőrzi, és azt, hogy a rugó ereje illik az energiájához: 15,84081 mJ az elején és 30 s után, 10⁻¹⁰ pontossággal egyezik."
+          }
+        }
+      },
+      "symbols": {
+        "V_pot": "egy inga helyzeti energiája, m·L²-re vetítve",
+        "kappa": "a rugó általi csatolás",
+        "k_spring": "rugóállandó",
+        "a_spring": "a rugó magassága a felfüggesztés alatt",
+        "T_beat": "az át és vissza vándorlás ideje",
+        "omega_minus": "körfrekvencia együtt lengve",
+        "omega_plus": "körfrekvencia egymás ellen lengve",
+        "E_pair": "a két inga és a rugó energiája",
+        "thetadot_i": "az i-edik inga szögsebessége",
+        "coupled_theta_i": "az i-edik inga kitérése"
+      }
+    }
+  }
+}

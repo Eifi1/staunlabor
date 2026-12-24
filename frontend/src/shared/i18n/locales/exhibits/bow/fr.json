@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "bow": {
+      "at": {
+        "bow": "Un arc est un ressort muni d’une corde. On la tire lentement en arrière et les deux branches de l’arc se courbent. Quand on lâche, la corde bondit en avant et emporte la flèche.",
+        "puzzle": "Supposons que le bras tire pendant une seconde. Dans ce modèle, la corde rend tout en 13 millièmes de seconde, et une flèche de 20 g part à 61 m/s. Le plus long jet de javelot de la finale masculine des championnats du monde de 1999 était deux fois moins rapide.",
+        "you": "Ici, vous tendez l’arc et voyez la corde au ralenti et la flèche en vol. Comparez ensuite trois arcs et changez de flèche."
+      },
+      "view_scene": "L’arc vu de côté : la corde est tirée vers la gauche et, une fois lâchée, emporte la flèche vers la droite",
+      "view_draw": "La force selon l’allonge pour trois arcs ; l’aire sous la courbe de l’arc choisi est l’énergie mise en réserve",
+      "view_flight": "La trajectoire de la flèche à 45 degrés jusqu’au sol, avec un drapeau là où le javelot est tombé",
+      "view_mass": "La vitesse que l’arc donne à un objet baisse avec sa masse ; le javelot lancé à la main se trouve bien au-dessus de la courbe",
+      "scene": {
+        "bow": "Arc {{n}} J",
+        "arrow": "Flèche {{n}} J",
+        "force": "{{n}} N",
+        "speed": "{{n}} m/s",
+        "draws": "on tend : {{n}} s",
+        "pushes": "lâché : {{n}} ms",
+        "flies": "en vol : {{n}} s"
+      },
+      "chart": {
+        "axis_force": "force en N",
+        "axis_draw": "allonge en cm",
+        "draw_caption": "La force pendant qu’on tire la corde. L’aire remplie est l’énergie dans l’arc choisi ; les nombres valent pour des arcs entièrement tendus.",
+        "flag": "drapeau : javelot de 1999, 89,5 m",
+        "axis_flight": "mètres",
+        "flight_caption": "Le vol dans l’air, tiré à 45°, hauteur et distance à la même échelle.",
+        "axis_speed": "vitesse en m/s",
+        "axis_mass": "masse en g",
+        "mark_arrow": "flèche de 20 g, tirée à l’arc",
+        "mark_hand": "javelot de 800 g, lancé à la main",
+        "mark_shot": "le même javelot, tiré à l’arc (calculé)"
+      },
+      "play": {
+        "title": "Tirer",
+        "hint": "Appuyez sur « Tirer » et comparez la durée de l’effort du bras à celle de la poussée de la corde.",
+        "shoot": "Tirer",
+        "caption": "Le bras tire en temps réel. Puis l’horloge tourne cinquante fois plus lentement jusqu’à ce que la flèche ait quitté l’image ; son vol se voit dans le diagramme plus bas, de nouveau en temps réel. Après chaque changement, l’arc est tendu.",
+        "kind": "Arc",
+        "kind_longbow": "Droit",
+        "kind_recurve": "Recourbé",
+        "kind_compound": "À poulies",
+        "mass": "Flèche",
+        "mass_hint": "La masse de la flèche. Sa forme reste la même ; l’air freine donc moins une flèche lourde.",
+        "force": "Force maximale",
+        "force_hint": "La plus grande force avec laquelle l’arc tire sur la main. 170 N, c’est à peu près le poids de 17 kg.",
+        "draw": "Allonge",
+        "draw_hint": "La distance dont on écarte la corde de sa position de repos.",
+        "stored": "Énergie dans l’arc",
+        "energy": "Énergie dans la flèche",
+        "share": "Part de la flèche",
+        "speed": "Vitesse de la flèche",
+        "push": "La corde pousse",
+        "arm": "Puissance du bras",
+        "arm_note": "s’il tire pendant 1 s",
+        "string": "Puissance de la corde",
+        "hold": "Force pour tenir l’arc tendu",
+        "range": "Portée",
+        "range_note": "à 45°, avec l’air",
+        "status": {
+          "far": "La corde pousse pendant {{push}} ms. La flèche part à {{speed}} m/s et vole à {{range}} m, plus loin que le javelot.",
+          "short": "La corde pousse pendant {{push}} ms. La flèche part à {{speed}} m/s et vole à {{range}} m, moins loin que le javelot."
+        }
+      },
+      "model": {
+        "intro": "Trois arcs sont au choix, tous aussi forts et tendus d’autant. L’arc recourbé a les extrémités tournées vers l’avant, l’arc à poulies y porte des poulies. Les courbes sont relevées sur des figures imprimées : celle de l’arc droit vient d’un calcul de B. W. Kooi (1983), les deux autres de mesures.",
+        "stored": "Le travail du bras est l’aire sous la force le long de l’allonge. C’est l’énergie qui attend alors dans l’arc.",
+        "stored_numbers": "Avec 170 N et 48 cm, on obtient 48 J dans l’arc recourbé, 42 J dans l’arc droit et 60 J dans l’arc à poulies. Dans ce dernier, la force monte vite dès le début et reste longtemps élevée. À la fin, les poulies cèdent, et la main ne retient plus que 60 N.",
+        "balance": "Une fois la corde lâchée, elle et les branches de l’arc doivent aussi se mettre en mouvement. Le physicien P. E. Klopsteg a résumé cela par une masse fictive K qui accompagne la flèche.",
+        "balance_numbers": "Pour ces trois arcs, elle n’est que de 5 à 6 g. Pour la flèche de 20 g, cela donne 61 m/s avec l’arc recourbé.",
+        "share": "Le rendement est la part de l’énergie que la flèche emporte.",
+        "share_numbers": "La flèche de 20 g reçoit 78 %. Une flèche de 40 g reçoit 87 %, mais n’atteint que 46 m/s. Une de 10 g part à 78 m/s et laisse 37 % dans l’arc.",
+        "kinds": "Les trois arcs sont des exemples et ne représentent pas toute leur famille. Kooi a comparé par le calcul des arcs droits et des arcs aux extrémités rigides tournées vers l’avant. Avec la même flèche, la vitesse différait peu. Le matériau comptait bien plus.",
+        "real": "Dans le calcul plus fin de Kooi, la masse qui accompagne la flèche n’est pas fixe ; elle augmente pour les flèches légères. Là, ce modèle promet trop. Il manque aussi le frottement dans les branches ; il est plus grand dans le bois que dans les arcs modernes."
+      },
+      "symbols": {
+        "W": "énergie dans l’arc tendu",
+        "F": "force sur la corde à la distance x du repos",
+        "x": "distance de la corde à sa position de repos",
+        "D": "allonge entière",
+        "m": "masse de la flèche",
+        "K": "masse de la corde et de l’arc qui accompagne la flèche",
+        "v": "vitesse de la flèche quand elle quitte la corde",
+        "eps": "rendement : part de l’énergie dans la flèche",
+        "dt": "durée d’une tranche du retour",
+        "dx": "épaisseur de la tranche",
+        "v1": "vitesse au début de la tranche",
+        "v2": "vitesse à la fin de la tranche",
+        "vec": "vitesse de la flèche en vol",
+        "t": "temps",
+        "g": "accélération de la pesanteur",
+        "kappa": "freinage par l’air"
+      },
+      "computed": {
+        "curves": "Chaque courbe de force est un tableau de 21 valeurs reliées par des droites. L’aire en dessous dit en chaque point ce que l’arc a déjà donné. La vitesse en ce point en découle.",
+        "slices": "Le retour de la corde est découpé en 200 tranches. Dans chacune, on prend la moyenne des vitesses à ses deux bouts.",
+        "slices_numbers": "Le tout dure 13 ms. Si le bras tire pendant une seconde, sa puissance moyenne est de 48 W, mais celle de la corde est de 3,6 kW, 76 fois plus. Cette seconde est notre hypothèse.",
+        "flight": "En vol, la pesanteur tire vers le bas et l’air freine comme le carré de la vitesse.",
+        "flight_numbers": "H. O. Meyer a mesuré le freinage sur une flèche de 20,6 g ; toutes les flèches ont ici sa forme. À 45°, la flèche de 20 g vole à 231 m ; sans air, ce serait 376 m. La page utilise la méthode de Runge-Kutta par pas de 0,02 s.",
+        "left_out": "On laisse de côté les ondulations de la flèche, le recul de l’arc, le vent et les hauteurs de l’arc et de la cible."
+      },
+      "sweet": {
+        "javelin": "Ce n’est pas une question d’énergie. En finale masculine des championnats du monde de Séville, en 1999, le javelot allé le plus loin a quitté la main à 29,7 m/s. Avec 800 g, cela fait 353 J, plus de neuf fois l’énergie de la flèche. Il est allé à 89,52 m.",
+        "hand": "Mais le javelot est quarante fois plus lourd que la flèche, et qui lance doit aussi amener son propre bras à cette vitesse. Avec un arc, le bras n’a jamais besoin d’être rapide. Il met lentement son travail dans le ressort, et seules la corde et les branches légères bondissent avec la flèche. Peu d’énergie suffit alors pour beaucoup de vitesse, et c’est la vitesse qui décide de la portée.",
+        "mass_caption": "La vitesse que l’arc de 170 N et 48 cm donne à un objet, selon sa masse. D’un repère à l’autre, la masse est multipliée par dix.",
+        "light": "La contre-épreuve : cet arc n’amènerait le même javelot qu’à 11 m/s, bien que 99 % de l’énergie finissent dedans. L’arc n’est donc pas plus fort qu’un lanceur, il convient seulement mieux aux objets légers. Mais la flèche ne doit pas être trop légère : une flèche de 10 g part plus vite, mais l’air la freine davantage, et elle retombe à 217 m."
+      }
+    },
+    "checks": {
+      "cases": {
+        "bow": {
+          "stored": {
+            "title": "Un arc mesuré contient 33,2 J",
+            "setting": "Arc recourbé, 130 N, allonge 42,9 cm, flèche 18,1 g.",
+            "reads": "L’aire sous la courbe de force, additionnée bande par bande.",
+            "why": "Vérifie la courbe avec l’énergie que Tuijn et Kooi donnent pour le même arc. La page trouve 32,5 J ; sa courbe est relevée sur une figure imprimée, d’où la marge de 3 %."
+          },
+          "speed": {
+            "title": "Sa flèche a été mesurée à 52,09 m/s",
+            "setting": "Le même arc, flèche 18,1 g.",
+            "reads": "La vitesse découle de l’énergie, de la masse de la flèche et de la masse qui l’accompagne.",
+            "why": "Vérifie une prédiction : les 5,8 g qui accompagnent la flèche viennent d’un autre arc, au même type de corde. La page trouve 52,2 m/s."
+          },
+          "share": {
+            "title": "Une flèche de 40 g prend 8/9 de l’énergie",
+            "setting": "Arc à poulies, 200 N, allonge 48 cm, flèche 40 g.",
+            "reads": "La part de la flèche ne dépend que de sa masse et de la masse qui l’accompagne.",
+            "why": "Vérifie le partage de l’énergie. À la main : 40/(40 + 5) = 88,9 %."
+          },
+          "time": {
+            "title": "La corde pousse environ 13 ms",
+            "setting": "Arc à poulies, 200 N, allonge 48 cm, flèche 20,6 g.",
+            "reads": "Une estimation : deux fois l’allonge divisée par la vitesse finale.",
+            "why": "Vérifie la durée avec le bruit de la corde enregistré par Meyer : 12 à 14 ms. La page trouve 14,4 ms. Le bruit ne donne la durée qu’à une milliseconde près, d’où la marge de 15 %."
+          },
+          "heavy": {
+            "title": "Une flèche lourde avec l’arc droit : 89,8 %",
+            "setting": "Arc droit, 275 N, allonge 55,9 cm, flèche 40 g.",
+            "reads": "La part de la flèche avec une masse fixe de 6,1 g qui l’accompagne.",
+            "why": "Vérifie le modèle simple avec le calcul plus fin de Kooi. La page trouve 86,8 %, car chez lui la masse qui accompagne la flèche diminue pour les flèches lourdes ; d’où la marge de 5 %."
+          }
+        }
+      },
+      "symbols": {
+        "bow_W": "énergie dans l’arc tendu",
+        "bow_F": "force sur la corde aux bords d’une bande",
+        "bow_dx": "largeur d’une bande",
+        "bow_v": "vitesse de la flèche",
+        "bow_m": "masse de la flèche",
+        "bow_K": "masse de la corde et de l’arc qui accompagne la flèche",
+        "bow_eps": "part de l’énergie dans la flèche",
+        "bow_t": "durée pendant laquelle la corde pousse",
+        "bow_D": "allonge"
+      }
+    }
+  }
+}

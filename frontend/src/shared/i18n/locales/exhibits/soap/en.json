@@ -1,0 +1,151 @@
+{
+  "experiments": {
+    "soap": {
+      "at": {
+        "water": "Grease sticks to a pan, and water alone runs off it. A drop of washing-up liquid changes that.",
+        "soap": "A soap molecule is two things at once: its head likes water, its long tail of carbon shuns it and likes grease. Let soap run into the water and watch where the tails go.",
+        "window": "What you see is a tiny piece of water, 40 millionths of a millimetre wide, with a drop of grease at its left edge. The soap here is sodium dodecyl sulfate, SDS for short, which is also in shampoo and toothpaste: it has been measured well. Everything is computed, not filmed."
+      },
+      "view_scene": "A piece of water with single soap molecules and balls of soap, a drop of grease at the left edge",
+      "view_split": "How much soap swims alone and how much is in balls, over all the soap in the water",
+      "view_tail": "The limit from which balls form over the length of the tail, with six measured values",
+      "scene": {
+        "grease": "grease"
+      },
+      "split": {
+        "axis": "soap in the water, mmol/L",
+        "singles": "single",
+        "balls": "in balls",
+        "limit": "limit",
+        "caption": "To the right all the soap, upwards where it is. The two dots are your mixture; the dashed line is the limit."
+      },
+      "tail": {
+        "axis": "carbon atoms in the tail",
+        "limit": "limit, mmol/L",
+        "caption": "The longer the tail, the less soap it takes to make balls. The line is the page's rule, laid through the three full dots; the three rings it did not know. The axis on the left goes in steps of ten times."
+      },
+      "play": {
+        "title": "Soap into the water",
+        "hint": "Let soap run in, or pull the slider. At first it only gets fuller, then something changes. After that, make the tail longer.",
+        "to_limit": "To the limit",
+        "total": "Soap in the water",
+        "total_hint": "3.5 mmol/L of SDS is about 1 gram in a litre of water. The mark is the limit.",
+        "tail": "Carbon atoms in the tail",
+        "tail_hint": "SDS has 12. With each one more, the tail likes water even less.",
+        "caption": "A piece of water, 40 nm wide, 24 nm high and 8 nm deep, true to scale; the balls are cut open. As much soap is drawn as is in it on average, rounded to whole molecules and balls. How much sits on the drop of grease is only hinted at.",
+        "singles_tile": "Single molecules",
+        "inside_tile": "Soap in balls",
+        "limit_tile": "Limit",
+        "ball_tile": "Molecules in a ball",
+        "soap_tile": "Soap in the water",
+        "grease_tile": "Grease in the balls, at most about",
+        "grease_note": "with two molecules of grease a ball",
+        "grease_note_other": "with two molecules of grease a ball, measured only for 12",
+        "status": {
+          "water": "Water alone: the grease stays a drop at the edge, nothing takes it up.",
+          "below": "All {{total}} mmol/L swim alone. There are balls only from about {{limit}} mmol/L on.",
+          "limit": "Here, at {{limit}} mmol/L, is the limit: only {{share}} % of the soap is in balls yet. Add more, and soon nearly all of it goes into balls.",
+          "forming": "Balls are forming: {{share}} % of the soap is in them, {{singles}} mmol/L swim alone.",
+          "balls": "Only {{singles}} mmol/L still swim alone, {{inside}} are in balls. More soap now means hardly anything but more balls.",
+          "unseen": "In the piece of water drawn there is not yet half a ball on average."
+        }
+      },
+      "model": {
+        "intro": "Water molecules hold on to each other. Grease cannot match that and is pushed out; that is why grease and water stay apart. The tail of the soap fares like the grease. But its head carries a charge, and water holds on to that. So the soap stays in the water, and the tails look for a place without water: at the grease, at the surface, or with each other, inside a ball. Such a ball is called a micelle.",
+        "balance": "All the soap is the single soap and the soap in balls. Balls form and fall apart again all the time. Since n molecules have to meet for a ball, the number of balls grows as the n-th power of the single molecules.",
+        "constant": "This is how K goes with the limit, the critical micelle concentration. The limit is taken where the curve bends most sharply.",
+        "balance_numbers": "At 50 mmol/L of SDS, 9.1 swim alone in this model and 40.9 are in balls. With twice as much soap it is 9.2 and 90.8.",
+        "rule": "With every carbon atom in the tail the limit falls by the same factor. On a chart in steps of ten times that is a straight line.",
+        "rule_numbers": "Measured at 25 °C are 32.7, 8.16 and 2.05 mmol/L for 10, 12 and 14 carbon atoms. The line is laid through these three, and it says: one carbon atom more, and half as much soap will do. Three more measured values of the same collection, 9 and 11 at 21 °C and 8 at 30 °C, it meets within 3 %.",
+        "size": "This many tails fill a ball whose middle a stretched tail just reaches. l is its length, v its volume.",
+        "size_numbers": "For SDS that makes 56 molecules. The figure usually given is about 62. So a real micelle is not quite as tidy a ball as the one drawn.",
+        "sheets": "If a head has two tails, they become too thick for a ball. If the head needs no more room, such molecules lie down together as a double layer, tails inwards. The skin of every cell is made of such a layer.",
+        "grease": "This much grease fits into the balls: h molecules in each.",
+        "grease_numbers": "It was measured with hexadecane, an oil of chains of 16 carbon atoms. Two molecules a ball is taken as a rough average. Worked out for this page's balls, four measured mixtures come to 0.7 to 2.1. With two molecules, a litre with 50 mmol/L of SDS, 14.4 g, carries at most 0.33 g of oil, and every further gram of oil takes 36 g of SDS.",
+        "washing": "So only a little disappears into the balls. In laundering, too, most of the dirt does not come off dissolved, but as solid particles or as droplets. Soap helps there as well: it settles on the grease tails first, as at the left of the picture, and the heads point into the water. That begins below the limit already and hardly grows above it.",
+        "proper": "Soap proper has another head. With 12 carbon atoms its limit is 24.4 mmol/L, three times that of SDS. In hard water it combines with calcium to white lime soap. Synthetic washing agents mind hard water less."
+      },
+      "computed": {
+        "system": "Nothing here runs in small steps of time. To every amount of soap belongs one equation with one unknown: how much of it swims alone.",
+        "root": "Left of the last minus sign stands the logarithm of the soap in balls, right of it the logarithm of what is left beside the single soap. The two must be equal. The logarithms are needed because 56th powers get too large or too small for the computer otherwise.",
+        "solved": "F grows with s, so there is exactly one solution. It is found by halving: the computer takes the middle between naught and all the soap, sees from the sign on which side the solution lies, and halves again, 60 times.",
+        "drawn": "From the result follows how many molecules and balls are in the piece of water drawn: 1 mmol/L is 4.6 molecules there. Where they swim is chosen freely.",
+        "left_out": "Left out is the charge of the heads, and with it salt: table salt in the water lowers the limit. Left out, too, is that not all balls are the same size, that long tails can form rods, that a ball with grease in it swells, and that the temperature plays a part. And time: when the oil was measured, it was given 700 hours to get into the balls."
+      },
+      "sweet": {
+        "trick": "Water holds on to water and does not let grease in. That is why water alone does not wash off grease. Soap belongs to both sides, but a single tail has nowhere to hide, and even a few together still let too much water near. Only dozens make a ball in which the tails are among themselves, and the grease with them. In washing, though, only a little disappears into the balls. Most of the dirt leaves as particles or droplets, and soap helps there as well.",
+        "power": "That is why there is a limit. For a ball of 56 molecules it is the 56th power that counts: if a tenth more molecules were single, there would be some 200 times as many balls. Below the limit there are therefore next to none. Above it nearly everything that is added goes into balls, and the number of single molecules almost stands still.",
+        "tail": "How much a tail shuns water shows in its length: every carbon atom more halves the soap it takes to reach the first balls. From 10 to 14 the limit falls to a sixteenth."
+      },
+      "symbols": {
+        "C": "all the soap in the water",
+        "s": "soap that swims alone",
+        "m": "balls",
+        "n": "molecules in a ball",
+        "K": "equilibrium constant of the balls",
+        "cmc": "the limit from which balls form",
+        "N": "carbon atoms in the tail",
+        "l": "length of the stretched tail",
+        "v": "volume of a tail",
+        "G": "grease in the balls",
+        "h": "molecules of grease in a ball, about 2",
+        "MF": "molar mass of the grease, 226.4 for hexadecane",
+        "F": "function whose zero is sought"
+      }
+    },
+    "checks": {
+      "cases": {
+        "soap": {
+          "eleven": {
+            "title": "Eleven carbon atoms, unknown to the rule",
+            "setting": "Tail of 11 carbon atoms, 16 mmol/L of soap.",
+            "reads": "Mukerjee and Mysels, the US National Bureau of Standards' collection of 1971: 0.0160 mol/L at 21 °C, measured by turbidity.",
+            "why": "Checks the rule where it was not fitted. The list also has 14.2, from the surface tension. 16.0 is 13 % above that, and the page may be off by as much."
+          },
+          "sds": {
+            "title": "SDS: the limit at 8.2",
+            "setting": "Tail of 12 carbon atoms, 8.2 mmol/L of soap.",
+            "reads": "Mukerjee and Mysels: 0.0082 mol/L at 25 °C, their best-rated measurement for SDS.",
+            "why": "Checks the limit for SDS. The rule is fitted to another value of the same list, 8.16. The list's selected values lie between 8.06 and 8.4."
+          },
+          "singles": {
+            "title": "Six times the soap, hardly more single",
+            "setting": "SDS, 50 mmol/L.",
+            "reads": "Wikipedia: all the soap is the single soap plus n times the balls, and the balls grow as the n-th power of the single soap. K follows from the limit.",
+            "why": "Checks the equilibrium: of 50 mmol/L, 9.1 swim alone. By hand one puts the formula into itself again and again; the page halves."
+          },
+          "ball": {
+            "title": "56 in a ball, usually given as about 62",
+            "setting": "SDS, 20 mmol/L.",
+            "reads": "Wikipedia: for SDS about 62 molecules a micelle are assumed. Nagarajan: a full ball holds at most 4πl³/3v tails.",
+            "why": "Checks the size of the ball against the figure usually given. The page reckons with the full ball and is 10 % below; 12 % is allowed."
+          },
+          "grease": {
+            "title": "Oil in three per cent of SDS",
+            "setting": "SDS, 104 mmol/L, which is 30 g in a litre.",
+            "reads": "Rahn-Chique and colleagues, after Ariyaprakai and Dungan: SDS at 3 % by weight takes up 0.067 % of hexadecane in 700 hours, 0.67 g/L.",
+            "why": "Checks the two molecules of grease a ball. Here the page is 14 % too high. In thinner mixtures it gets worse: at 1 % it reckons three times what was measured. Two is a rough average."
+          },
+          "price": {
+            "title": "36 grams of soap for a gram of oil",
+            "setting": "SDS, 100 mmol/L, compared with 50.",
+            "reads": "Rahn-Chique and colleagues: on average about two molecules of hexadecane a micelle. Nagarajan: at most 4πl³/3v tails in a ball, 56 for SDS.",
+            "why": "Checks how much soap every further gram of oil takes. Exact but for rounding.",
+            "step": "For one molecule of oil there are 56/2 = 28 molecules of SDS. SDS weighs 288.38 g/mol, hexadecane 226.448 g/mol. The ratio of the masses is 28·288.38/226.448."
+          }
+        }
+      },
+      "symbols": {
+        "soap_cmc": "the limit from which balls form",
+        "soap_s": "soap that swims alone",
+        "soap_C": "all the soap in the water, 50 mmol/L",
+        "soap_n": "molecules in a ball, 56",
+        "soap_K": "equilibrium constant of the balls, from the limit",
+        "soap_nm": "molecules in a micelle, measured",
+        "soap_G": "oil in the water",
+        "soap_mS": "mass of the soap",
+        "soap_mF": "mass of the oil"
+      }
+    }
+  }
+}

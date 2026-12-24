@@ -1,0 +1,113 @@
+{
+  "experiments": {
+    "coriolis": {
+      "at": {
+        "seats": "Una plataforma redonda gira despacio; dos personas se sientan enfrentadas en el borde y se pasan una pelota rodando.",
+        "misses": "La pelota se desvía y falla, aunque nadie la empuja. A 6 vueltas por minuto, un disco que se desliza, lanzado recto a 3 m/s, falla el otro asiento por 86°; quien apunta 50° por delante acierta. Una pelota que rueda necesita 43°."
+      },
+      "view": "El carrusel visto desde arriba: los dos asientos, la dirección de tiro en trazos y la trayectoria de la pelota",
+      "play": {
+        "title": "Apuntar y lanzar",
+        "hint": "Lance una vez recto al otro asiento y cambie a «Desde fuera»: allí el disco va en línea recta.",
+        "sling_hint": "O tire hacia atrás desde su propio asiento con el ratón o con el dedo, como con una honda: la dirección y la longitud dan la puntería y la velocidad; al soltar, lanza. Tomar el borde y empujar hace girar el carrusel.",
+        "throw": "Lanzar",
+        "aim_lead": "Apuntar por delante",
+        "frame": "Vista",
+        "frames": {
+          "riding": "Girando con él",
+          "outside": "Desde fuera"
+        },
+        "body": "Qué se lanza",
+        "bodies": {
+          "puck": "Disco deslizante",
+          "ball": "Pelota que rueda"
+        },
+        "aim": "Apuntar",
+        "aim_hint": "Cuánto se apunta al lado del otro asiento, positivo en sentido antihorario.",
+        "speed": "Velocidad del lanzamiento",
+        "rpm": "Giro del carrusel",
+        "rpm_unit": "rpm",
+        "rpm_hint": "Positivo: antihorario, visto desde arriba.",
+        "miss": "Fallo de",
+        "flight": "En camino",
+        "no_lead": "A esta velocidad ningún lanzamiento alcanza el otro asiento: se aleja girando demasiado deprisa."
+      },
+      "model": {
+        "intro": "Visto desde fuera, ninguna fuerza empuja el disco de lado. Al soltarlo tiene dos velocidades: el lanzamiento y la velocidad con la que el lanzador mismo gira en el borde.",
+        "puck": "Por eso, visto desde fuera, va en línea recta – solo que no hacia donde apuntó el lanzador.",
+        "riding": "Quien gira con el carrusel ve la misma trayectoria curvada y la explica con dos fuerzas ficticias que solo aparecen en el sistema que gira: la fuerza de Coriolis, de través al movimiento, y la fuerza centrífuga, hacia fuera. Visto desde fuera, no existe ninguna de las dos. Tampoco tira del disco hacia dentro una fuerza centrípeta: va en línea recta.",
+        "ball": "Una pelota que rueda es aún más extraña: la plataforma sigue girando bajo ella, y el rozamiento que la hace rodar gira su velocidad de forma constante – a 2/7 del giro del carrusel. Desde fuera, recorre un círculo."
+      },
+      "symbols": {
+        "r0": "dónde se suelta la pelota",
+        "u": "el lanzamiento, medido sobre el carrusel",
+        "omega": "el giro del carrusel",
+        "primed": "aceleración, velocidad y posición tal como las mide quien gira",
+        "k": "lo difícil que es hacer girar la pelota: 2/5 para una esfera maciza"
+      },
+      "sweet": {
+        "nobody": "Nadie empuja la pelota de lado. La curva surge porque uno mismo gira: mientras la pelota va de camino, el otro asiento sigue avanzando. La misma «fuerza» en la Tierra que gira desvía los vientos que fluyen hacia una borrasca y los hace girar a su alrededor.",
+        "ball": "Y una pelota que rueda no va recta ni siquiera vista desde fuera: al rodar sobre la plataforma que gira, recorre un círculo a 2/7 del giro del carrusel."
+      },
+      "computed": {
+        "system": "Ambas trayectorias tienen solución cerrada: el disco en una recta, la pelota en un círculo, ambas vistas desde fuera y giradas de vuelta para quien gira. Dónde la pelota vuelve a llegar al borde, y hacia dónde hay que apuntar para acertar, lo halla la página partiendo por la mitad. La prueba contrasta la trayectoria girada del disco con un cálculo paso a paso con las fuerzas de Coriolis y centrífuga."
+      },
+      "target": "Objetivo"
+    },
+    "checks": {
+      "cases": {
+        "coriolis": {
+          "at_rest": {
+            "title": "Sin giro: el lanzamiento como cuerda",
+            "setting": "El carrusel está quieto (0 rpm); el disco a 3 m/s, apuntado 30° al lado del otro asiento.",
+            "reads": "El disco va en línea recta, desde el propio asiento a lo largo de una cuerda hasta el borde. El ángulo en el borde entre la cuerda y el diámetro es la mitad del ángulo en el centro sobre el mismo arco: el disco llega 2 · 30° = 60° al lado del otro asiento.",
+            "why": "Comprueba hacia dónde gira la puntería y dónde encuentra la página el borde: sin giro solo queda geometría. La página encuentra el borde partiendo sesenta veces por la mitad el tiempo de vuelo; ambos coinciden con una precisión de 10⁻⁹.",
+            "step": "Sin fuerza, el disco va en línea recta (primera fuente). Su camino y la línea hacia el otro asiento parten ambos del propio asiento en el borde; según Euclides, el ángulo en el centro, entre el otro asiento y el final del camino, es el doble (segunda fuente)."
+          },
+          "straight_puck": {
+            "title": "El lanzamiento recto falla por 86°",
+            "setting": "6 rpm, radio 2 m; el disco a 3 m/s, apuntado justo al otro asiento.",
+            "reads": "Visto desde fuera, el disco va en línea recta, con el lanzamiento u y, de través, la velocidad ΩR con la que gira el lanzador. Su cuerda está inclinada δ respecto al diámetro y termina 2δ antes del otro asiento, que entretanto ha avanzado Ωt.",
+            "why": "Comprueba las dos cosas que desvían el lanzamiento: el giro del propio lanzador, δ = 22,7°, y lo que sigue girando el carrusel durante los 1,13 s de vuelo. Juntas, 86,3° en sentido horario, tal como lo ven quienes giran con él.",
+            "step": "La primera fuente da la velocidad vista desde fuera, v₀ = v + Ω × r: el lanzamiento y, de través, ΩR; por tanto, tan δ = ΩR/u. Según Euclides, la cuerda termina 2δ antes del otro asiento y mide 2R·cos δ, pues el ángulo inscrito en una semicircunferencia es recto; a la velocidad √(u² + Ω²R²), el vuelo dura t. Quien gira con el carrusel lo hace girar todo de vuelta en −Ωt (cuarta fuente)."
+          },
+          "coriolis_push": {
+            "title": "La fuerza de Coriolis al soltar",
+            "setting": "6 rpm, radio 2 m; el disco a 3 m/s recto al otro asiento, leído en el momento del lanzamiento, girando con el carrusel.",
+            "reads": "Quien gira con el carrusel ve el disco acelerado de través al lanzamiento, con 2Ωu: la fuerza de Coriolis por kilogramo. En el lanzamiento, la fuerza centrífuga apunta hacia fuera a lo largo de la línea de tiro y no aporta nada de través.",
+            "why": "Comprueba el giro de vuelta a la vista de quienes giran con el carrusel: 3,77 m/s² hacia la derecha, como exige un giro en sentido antihorario. Leído en la trayectoria de la página como segunda derivada sobre tres pasos de 1 ms; el método se desvía 7 · 10⁻⁷.",
+            "step": "La fuente da la ecuación del movimiento en un sistema que gira uniformemente; sin fuerza, U = 0. En el momento del lanzamiento, v′ es el lanzamiento, perpendicular a Ω, y r′ es el asiento, sobre la línea de tiro: de través a ella solo queda 2Ωu."
+          },
+          "ball_turn": {
+            "title": "La pelota que rueda gira a 2/7",
+            "setting": "6 rpm, radio 2 m; la pelota que rueda, a 3 m/s recta al otro asiento, vista desde fuera.",
+            "reads": "Al rodar, la pelota debe seguir el paso de la plataforma que tiene debajo. El rozamiento gira entonces su velocidad de forma constante, con Ω/(1 + m r²/I), para una esfera maciza 2/7 del giro: desde fuera recorre un círculo.",
+            "why": "Comprueba el factor de la rodadura: 10,29° por segundo en lugar de los 36° del carrusel. Leído en la dirección del primer y del último tramo de la trayectoria dibujada; en un círculo, cada cuerda apunta exactamente en la dirección que lleva la pelota en el centro de su arco."
+          },
+          "spiral": {
+            "title": "La espiral: un lanzamiento que anula su propia velocidad",
+            "setting": "20 vueltas por minuto, radio 2 m; el disco a 4.2 m/s, apuntado 83° por delante del otro asiento, visto girando con el carrusel.",
+            "reads": "El lanzamiento apunta casi contra el giro del lanzador: de través, u·sin α casi anula la velocidad ΩR y queda u·cos α, con la que el disco, visto desde fuera, atraviesa despacio el centro. Su cuerda mide 2R·u·cos α/|v₀|, y a |v₀| el vuelo dura t.",
+            "why": "Comprueba el tiempo de vuelo cuando el lanzamiento casi anula la velocidad del propio asiento: 7.8 s, en los que el carrusel da 2.6 vueltas. Quien gira con él ve una espiral que cruza seis veces la línea entre los asientos.",
+            "step": "Visto desde fuera, el disco vuela en línea recta (segunda fuente) con v₀ = u + Ω × r (primera fuente). Hacia el centro avanza con u·cos α; su cuerda se inclina β respecto al diámetro, cos β = u·cos α/|v₀|, y según Euclides mide 2R·cos β, porque el ángulo en un semicírculo es recto. Dividido por |v₀| da el tiempo de vuelo t."
+          }
+        }
+      },
+      "symbols": {
+        "miss": "a qué distancia del otro asiento llega el lanzamiento, positivo en sentido antihorario",
+        "aim": "cuánto se apunta al lado del otro asiento",
+        "lean": "inclinación de la trayectoria respecto al diámetro, vista desde fuera",
+        "platform_rate": "el giro del carrusel",
+        "platform_radius": "el radio del carrusel",
+        "throw": "velocidad del lanzamiento, medida sobre el carrusel",
+        "flight": "tiempo de vuelo hasta el borde",
+        "primed": "aceleración, velocidad y posición tal como las mide quien gira",
+        "a_across": "aceleración de través al lanzamiento, tal como la mide quien gira",
+        "n_up": "la normal a la plataforma, hacia arriba",
+        "heading_rate": "lo rápido que gira la dirección de la pelota, vista desde fuera",
+        "speed_outside": "velocidad del disco vista desde fuera",
+        "platform_turns": "vueltas del carrusel durante el vuelo"
+      }
+    }
+  }
+}

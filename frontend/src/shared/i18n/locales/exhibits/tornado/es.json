@@ -1,0 +1,143 @@
+{
+  "experiments": {
+    "tornado": {
+      "at": {
+        "ring": "En un anillo de lamas verticales, de 30 cm de ancho y 90 cm de alto, arde una pequeña llama sobre un quemador de 4 cm. Las lamas están inclinadas: el aire solo entra de lado, y entra en diagonal.",
+        "whirl": "El fuego aspira aire. Las lamas le dan un giro, el aire gira alrededor de la llama y la llama se convierte en una columna esbelta que gira, mucho más alta que la llama sola."
+      },
+      "play": {
+        "title": "La torre de lamas",
+        "hint": "Gire las lamas y ajuste el fuego: la torre de lado y desde arriba, con el camino del aire.",
+        "caption_side": "De lado: la llama en la torre; a trazos, la altura que tendría sin giro.",
+        "caption_top": "Desde arriba: las lamas giradas {{angle}}° respecto al radio, el aire en sus espirales hacia dentro, el núcleo a trazos.",
+        "side_view": "La torre de lado, las lamas giradas {{angle}}°; sin giro la llama tendría {{plain}} de alto.",
+        "top_view": "El anillo desde arriba, las lamas giradas {{angle}}°, el aire en espirales hacia el centro.",
+        "plain_label": "sin giro",
+        "core_label": "núcleo",
+        "angle": "Ángulo de las lamas",
+        "angle_hint": "A 0° el aire va recto al centro, sin giro. Las mediciones están entre las dos marcas.",
+        "power": "Potencia del fuego",
+        "power_hint": "Medido hasta 1,9 kW.",
+        "whirling": "El aire gira con una circulación de {{circulation}} m²/s: la llama crece hasta ser un remolino.",
+        "weak": "El giro es demasiado débil para un remolino: la llama sigue midiendo {{plain}}, como sin giro.",
+        "outside": "Fuera de las mediciones: aquí la ley está prolongada, no medida.",
+        "answer": "El remolino mide {{flame}}, la llama sin giro {{plain}}: {{ratio}} veces más alto."
+      },
+      "figures": {
+        "circulation": "Circulación",
+        "swirl": "Giro en el núcleo",
+        "pull": "Tirón en el núcleo",
+        "plain": "Llama sin giro",
+        "flame": "Llama con giro",
+        "ratio": "Cuánto más alta"
+      },
+      "symbols": {
+        "Gamma": "circulación del aire alrededor del eje",
+        "R": "radio del anillo, 0,15 m",
+        "u": "velocidad del aire entre las lamas, supuesta de 0,25 m/s",
+        "alpha": "ángulo de las lamas respecto al radio",
+        "v": "velocidad con la que el aire gira alrededor del eje",
+        "r": "distancia al eje",
+        "a": "radio del núcleo, tan ancho como el quemador: 2 cm",
+        "phi": "cuánto ha girado el aire alrededor del eje desde las lamas",
+        "Phi": "discriminante de Rayleigh",
+        "Omega": "velocidad angular del núcleo, Γ/(2πa²)",
+        "a_z": "tirón hacia fuera en el borde del núcleo",
+        "v_a": "giro en el borde del núcleo",
+        "L": "altura media de la llama sin giro",
+        "Q": "potencia del fuego",
+        "D": "diámetro del quemador, 4 cm",
+        "H": "altura del remolino",
+        "Gamma_star": "circulación adimensional",
+        "g": "aceleración de la gravedad"
+      },
+      "model": {
+        "intro": "El modelo no calcula cómo nace un remolino de fuego: desde los principios no está resuelto. Junta lo que se sabe y se ha medido: el giro que las lamas dan al aire, el vórtice en que se concentra hacia dentro, la llama sin giro y la altura medida en un remolino de fuego de este tamaño.",
+        "circulation": "Las lamas desvían el aire que entra un ángulo α: además de su velocidad u hacia dentro tiene el giro u·tan α. Alrededor del anillo eso da la circulación Γ. El modelo no calcula con qué rapidez aspira el fuego el aire; supone 0,25 m/s. A 55°, Γ = 0,34 m²/s.",
+        "vortex": "Hacia dentro el aire conserva su momento angular, r·v = Γ/2π: gira cada vez más deprisa, en las lamas a 0,36 m/s, en el borde del núcleo, 7,5 veces más cerca del eje, a 2,68 m/s. En el núcleo gira como un cuerpo rígido (un vórtice de Rankine). El modelo supone el núcleo tan ancho como el quemador.",
+        "spiral": "La velocidad hacia dentro y el giro crecen ambos como 1/r. Por eso el aire va al centro por una espiral logarítmica, en todas partes con el ángulo de las lamas. A 55° gira 165° desde las lamas hasta el núcleo.",
+        "rayleigh": "Criterio de Rayleigh: un giro es estable frente al vuelco donde el momento angular por unidad de masa no disminuye hacia fuera. En el núcleo aumenta, fuera se mantiene: allí nada impulsa los remolinos que de otro modo mezclarían aire con el combustible.",
+        "pull": "En el borde del núcleo el giro tira hacia fuera, a 55° con 37 veces la gravedad. El gas caliente y ligero queda dentro, el aire frío y pesado fuera, en capas como el aceite sobre el agua. Esas capas amortiguan la mezcla.",
+        "plain": "La llama sin giro según la correlación de Heskestad, tal como la calcula para incendios la autoridad nuclear de EE. UU. (NRC): L en metros, Q en kilovatios, D en metros. A 1,5 kW sobre el quemador de 4 cm mide 24 cm.",
+        "whirl": "La altura del remolino tal como la midieron Hartl, Blackburn y Smits con un quemador de 4 cm entre dos semicilindros de 30 cm, hasta 1,9 kW: depende de la circulación, apenas de la potencia. Midieron con Γ* de 6,6 a 20,3; con estas lamas, entre 35° y 65°. Donde la ley da menos que la llama sin giro, el giro es demasiado débil para un remolino y la página muestra la llama sin giro."
+      },
+      "sweet": {
+        "mixing": "El giro frena la mezcla. Una llama es tan alta como lo que el combustible tiene que subir hasta encontrar aire suficiente. Sin giro el aire se arremolina dentro de la llama; en el remolino de fuego apenas llega al combustible, y este sube más.",
+        "layered": "En el borde del núcleo el aire gira a {{swirl}} m/s y tira hacia fuera con {{pull}} veces la gravedad. El gas caliente y ligero queda dentro, el aire frío y pesado fuera, en capas como el aceite sobre el agua.",
+        "fit": "Medido en un remolino de este tamaño: la altura depende de la circulación, apenas de la potencia del fuego. El cuádruple de circulación hace la llama el doble de alta.",
+        "chart_hint": "La altura de la llama frente a la circulación, a {{power}} kW. Las mediciones están entre las líneas verticales; a trazos, la ley sola, también donde queda por debajo de la llama sin giro."
+      },
+      "chart": {
+        "flame": "Llama",
+        "law": "Ley del remolino",
+        "height": "Altura",
+        "circulation": "Circulación",
+        "measured": "medido",
+        "plain": "sin giro",
+        "here": "{{angle}}°"
+      },
+      "computed": {
+        "system": "Ninguna ecuación de movimiento: todo se calcula en forma cerrada. Del ángulo de las lamas salen la circulación, el giro en el núcleo y la altura del remolino; de la potencia, la llama sin giro. La página muestra la más alta de las dos.",
+        "data": "El navegador calcula con una traslación de las fórmulas de Python, comprobada contra el cálculo en Python.",
+        "drawn": "El parpadeo de la llama, sus vueltas y los puntos en las espirales están dibujados, no calculados; las alturas y las espirales son las del modelo.",
+        "left_out": "Se deja fuera: con qué rapidez aspira el fuego el aire (supuesto, no calculado) y que un fuego más fuerte aspira más deprisa; la capa límite en el suelo, por la que en realidad entra el aire (la espiral vale para el aire de encima); que un plato con combustible líquido arde más deprisa en un remolino, y así los remolinos sobre charcos de combustible llegan a ser de 10 a 30 veces más altos que la llama sola, mientras que el quemador de aquí recibe siempre el mismo gas; el estallido del remolino más arriba; y que el mismo grupo ajustó después una ley algo distinta. Un remolino de fuego de varios metros queda muy fuera de las mediciones."
+      }
+    },
+    "checks": {
+      "cases": {
+        "tornado": {
+          "heskestad": {
+            "title": "La llama de Heskestad en el ejemplo de la NRC",
+            "setting": "Un fuego de 250 kW sobre 0,28 m², el círculo de 0,597 m de diámetro: mucho mayor que el fuego de la página; no se puede ajustar.",
+            "reads": "NUREG-1805, ejemplo 19,11-6: L = −1,02·D + 0,235·Q^(2/5), L en m, Q en kW, D en m, según el manual de la SFPE; da 1,53 m. La fórmula es la correlación de Heskestad de 1983.",
+            "why": "Comprueba la llama sin giro con un ejemplo que la propia fuente desarrolla: la página da 1,5301 m."
+          },
+          "rankine": {
+            "title": "El giro en el borde del núcleo",
+            "setting": "Las lamas a 55°, el fuego a 1,5 kW.",
+            "reads": "Vórtice de Rankine (Wikipedia): fuera del núcleo v = Γ/(2πr), en el núcleo v = Γ·r/(2πa²), a el radio del núcleo. La circulación de las lamas es Γ = 2πR·u·tan α.",
+            "why": "Comprueba que el aire lleva su momento angular hacia dentro: en las lamas tiene 0,36 m/s de giro, en el borde del núcleo, 7,5 veces más cerca del eje, 2,68 m/s."
+          },
+          "hartl": {
+            "title": "La altura del remolino según Hartl, Blackburn y Smits",
+            "setting": "Las lamas a 55°, el fuego a 1,5 kW.",
+            "reads": "Hartl, Blackburn y Smits (2014), quemador de 4 cm, hasta 1,9 kW: ajustado a sus mediciones Γ* = 6,6·x^−0,65 y H* = 8,7·x^−0,32, con x = S*/√q*; sustituyendo una en la otra, H* = 3,4·√Γ*, con H* = H/D y Γ* = Γ/(D·√(gD)). La altura dependería, pues, apenas de la potencia.",
+            "why": "Comprueba la ley de la página con los dos ajustes de los que procede: 0,498 m frente a 0,494 m, un 0,95 % de diferencia. La fuente redondea a 3,4 y a la raíz cuadrada; se permite un 1,5 %."
+          },
+          "rayleigh": {
+            "title": "El criterio de Rayleigh en el núcleo",
+            "setting": "Las lamas a 55°, a medio camino dentro del núcleo, a 1 cm del eje.",
+            "reads": "Rayleigh (Wikipedia): un giro sin viscosidad es estable exactamente cuando Φ = r⁻³·d(r·v)²/dr ≥ 0 en todas partes, es decir, cuando el momento angular por unidad de masa aumenta hacia fuera. En el vórtice de Rankine el núcleo gira como un cuerpo rígido, con Ω = Γ/(2πa²).",
+            "why": "Comprueba la estabilidad que frena la mezcla: calculada a mano como diferencia, Φ en el núcleo vale 7,17·10⁴ 1/s², exactamente 4Ω² con Ω = 134 1/s; fuera del núcleo Φ = 0."
+          },
+          "ratio": {
+            "title": "Cuánto más alta se hace la llama",
+            "setting": "Las lamas a 55°, el fuego a 1,5 kW.",
+            "reads": "Hartl, Blackburn y Smits: H = 3,4·D·√Γ*. NUREG-1805: L = 0,235·Q^(2/5) − 1,02·D. Tohidi, Gollner y Xiao: sobre charcos de combustible los remolinos de fuego llegan a ser de 10 a 30 veces más altos que la llama sin giro, también porque arden más deprisa.",
+            "why": "Comprueba la respuesta de la página: 0,498 m frente a 0,236 m, 2,12 veces más alta. El quemador de la página recibe siempre el mismo gas; por eso la llama crece aquí menos que sobre un charco.",
+            "step": "Un paso desde las fuentes: la página divide la altura del remolino entre la de la llama sin giro, ambas con el fuego y las lamas de la página."
+          }
+        }
+      },
+      "symbols": {
+        "tornado_L": "altura media de la llama sin giro",
+        "tornado_Q": "potencia del fuego",
+        "tornado_D": "diámetro del fuego o del quemador",
+        "tornado_A": "superficie del combustible",
+        "tornado_v": "velocidad del giro",
+        "tornado_r": "distancia al eje",
+        "tornado_a": "radio del núcleo, 2 cm",
+        "tornado_Gamma": "circulación",
+        "tornado_R": "radio del anillo, 0,15 m",
+        "tornado_u": "velocidad del aire entre las lamas, 0,25 m/s",
+        "tornado_alpha": "ángulo de las lamas respecto al radio",
+        "tornado_Hstar": "altura adimensional del remolino",
+        "tornado_Gstar": "circulación adimensional",
+        "tornado_x": "rendija entre la raíz de la potencia, adimensional (Hartl, Blackburn y Smits)",
+        "tornado_H": "altura del remolino",
+        "tornado_Phi": "discriminante de Rayleigh",
+        "tornado_Omega": "velocidad angular del núcleo"
+      }
+    }
+  }
+}

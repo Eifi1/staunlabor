@@ -1,0 +1,203 @@
+{
+  "experiments": {
+    "egg": {
+      "at": {
+        "kitchen": "Ein Klassiker aus der Küche: ein Topf mit sprudelnd kochendem Wasser, ein Ei aus dem Kühlschrank und eine Uhr. Wie viele Minuten, bis das Eiweiss fest und das Eigelb noch flüssig ist?",
+        "question": "Ein kleines Ei ist früher fertig als ein grosses, eines vom Küchentisch früher als eines aus dem Kühlschrank. Und in den Bergen braucht dasselbe Ei länger, obwohl das Wasser genauso sprudelt: Es kocht dort kühler."
+      },
+      "places": {
+        "zurich": "Zürich",
+        "st_moritz": "St. Moritz",
+        "jungfraujoch": "Jungfraujoch",
+        "free": "Andere Höhe"
+      },
+      "play": {
+        "title": "Das Ei im Topf",
+        "hint": "Wählen Sie das Ei, den Ort und wie Sie es gern hätten, und lassen Sie die Uhr laufen. Links das aufgeschnittene Ei als Wärmebild, rechts, wie es aussieht.",
+        "size": "Grösse",
+        "size_of": "{{size}} ({{mass}} g)",
+        "start": "Das Ei kommt",
+        "starts": {
+          "fridge": "aus dem Kühlschrank (4 °C)",
+          "room": "vom Küchentisch (20 °C)"
+        },
+        "place": "Ort des Topfs",
+        "wish": "Wie hätten Sie es gern?",
+        "wishes": {
+          "soft": "weich",
+          "medium": "wachsweich",
+          "hard": "hart"
+        },
+        "speeds": {
+          "30": "½ min pro Sekunde",
+          "60": "1 min pro Sekunde",
+          "120": "2 min pro Sekunde"
+        },
+        "ready": "Das Ei liegt im kochenden Wasser. Starten Sie die Uhr.",
+        "running": "Das Ei kocht seit {{time}} min.",
+        "done_soft": "Nach {{time}} min ist Ihr Ei weich: Der Rand des Eigelbs hat 63 °C, seine Mitte {{centre}} °C.",
+        "done_medium": "Nach {{time}} min ist Ihr Ei wachsweich: Der Rand des Eigelbs ist mit 70 °C fest, seine Mitte hat {{centre}} °C.",
+        "done_hard": "Nach {{time}} min ist Ihr Ei hart: Auch die Mitte des Eigelbs hat 70 °C.",
+        "restart": "Neues Ei",
+        "heat": "Wärmebild",
+        "look": "Aufgeschnitten",
+        "water_at": "Wasser: {{water}} °C",
+        "view": "Das aufgeschnittene Ei nach {{time}} min: in der Mitte {{centre}} °C, am Rand des Eigelbs {{edge}} °C, im Wasser von {{water}} °C",
+        "caption": "Ein Ei von {{mass}} g, gerechnet als Kugel von {{diameter}} cm, im Wasser von {{water}} °C. Links die Temperatur im Schnitt, gestrichelt der Rand des Eigelbs. Rechts, was fest ist: Eiweiss wird zwischen 60 und 85 °C weiss, Eigelb zwischen 65 und 70 °C fest."
+      },
+      "figures": {
+        "time": "Kochzeit",
+        "centre": "Mitte des Eigelbs",
+        "edge": "Rand des Eigelbs",
+        "water": "Das Wasser kocht bei",
+        "wish_soft": "Weich nach",
+        "wish_medium": "Wachsweich nach",
+        "wish_hard": "Hart nach"
+      },
+      "chart": {
+        "temperature": "Temperatur",
+        "time": "Zeit",
+        "centre": "Mitte des Eigelbs",
+        "edge": "Rand des Eigelbs",
+        "water": "Wasser",
+        "minutes": "Kochzeit",
+        "altitude": "Höhe über Meer"
+      },
+      "change": {
+        "title": "Ei und Topf genau einstellen",
+        "hint": "Gewicht, Temperatur beim Hineinlegen und Höhe frei wählen.",
+        "mass": "Gewicht des Eis",
+        "mass_hint": "Die Grössen der EU: S unter 53 g, M 53 bis 63 g, L 63 bis 73 g, XL ab 73 g.",
+        "start": "Temperatur beim Hineinlegen",
+        "start_hint": "Kühlschrank 4 °C, Küche 20 °C.",
+        "altitude": "Höhe über Meer",
+        "altitude_hint": "Bis 5000 m; je höher, desto kühler kocht das Wasser.",
+        "diameter": "Durchmesser der Kugel",
+        "pressure": "Luftdruck",
+        "water": "Siedepunkt des Wassers",
+        "tau": "Zeitkonstante R²/(π²α)",
+        "times": "Kochzeit nach der ganzen Reihe",
+        "formula": "Williams' Eierformel, weich"
+      },
+      "model": {
+        "intro": "Gerechnet wird das Ei als Kugel aus einem einzigen Stoff, dem Eiweiss: so schwer wie das Ei und so dicht wie Eiweiss, 1.038 g/cm³. Ein Ei der Grösse M mit 58 g wird so zur Kugel von 4.74 cm Durchmesser, ein S-Ei mit 48 g zu einer von 4.45 cm, ein XL-Ei mit 78 g zu einer von 5.24 cm.",
+        "ball": "Der Radius der Kugel, die so schwer ist wie das Ei: Masse durch Dichte gibt ihr Volumen.",
+        "heat": "Im kochenden Wasser hat die Oberfläche vom ersten Augenblick an die Temperatur des Wassers. Von dort wandert die Wärme nach innen, so schnell, wie es die Temperaturleitfähigkeit α erlaubt: für Eiweiss 1.41·10⁻⁷ m²/s.",
+        "series": "Für eine Kugel, die überall gleich warm beginnt, hat diese Gleichung eine genaue Lösung, eine Reihe. Ihre Glieder werden umso schneller kleiner, je länger das Ei kocht; in der Mitte bleibt vom Unterschied zum Wasser 2·Σ(−1)ⁿ⁺¹·e^(−n²π²αt/R²).",
+        "done": "Fertig ist das Ei, wenn eine Stelle warm genug ist. Das Eigelb macht ein Drittel des Eis aus, sein Rand liegt also bei 0.691 des Radius. Weich heisst hier: Der Rand des Eigelbs hat 63 °C, wie bei Williams. Wachsweich: Der Rand hat 70 °C, wo Eigelb fest wird, die Mitte ist noch weich. Hart: Auch die Mitte hat 70 °C.",
+        "formula": "Behält man nur das erste Glied der Reihe, lässt sich die Zeit direkt ausrechnen: die Eierformel des Physikers Charles Williams. Für ein Ei von 57 g aus dem Kühlschrank in Wasser von 100 °C sagt sie 4.5 min, die ganze Reihe 4.9 min. Williams nennt die Grenze selbst: Das erste Glied allein genügt nach 0.1·R²/α; das weiche Ei ist schon nach 0.075·R²/α fertig.",
+        "air": "Das Wasser kocht, sobald der Druck seines Dampfs den Luftdruck erreicht. Wie der Luftdruck mit der Höhe sinkt, sagt die barometrische Höhenformel für die unterste Schicht der US-Standardatmosphäre, in der die Luft je Kilometer um 6.5 °C kälter wird.",
+        "boil": "Bei welcher Temperatur der Dampfdruck des Wassers diesen Luftdruck erreicht, sagt die Antoine-Gleichung. In Zürich (408 m) kocht Wasser bei 98.6 °C, in St. Moritz (1822 m) bei 94.0 °C, beim Bahnhof Jungfraujoch (3454 m) bei 88.5 °C."
+      },
+      "symbols": {
+        "R": "Radius der Kugel",
+        "M": "Masse des Eis",
+        "rho": "Dichte des Eiweisses",
+        "T": "Temperatur im Ei",
+        "t": "Zeit, seit das Ei im Wasser liegt",
+        "r": "Abstand von der Mitte",
+        "alpha": "Temperaturleitfähigkeit des Eiweisses",
+        "kappa": "Wärmeleitfähigkeit des Eiweisses",
+        "c": "spezifische Wärmekapazität des Eiweisses",
+        "TW": "Temperatur des kochenden Wassers",
+        "T0": "Temperatur des Eis beim Hineinlegen",
+        "n": "Nummer des Glieds",
+        "TD": "Temperatur, die der Rand des Eigelbs erreichen soll: 63 °C für weich",
+        "p": "Luftdruck in der Höhe",
+        "p0": "Luftdruck auf Meereshöhe, 101 325 Pa",
+        "Theta0": "Lufttemperatur auf Meereshöhe, 288.15 K",
+        "L": "Änderung der Lufttemperatur je Meter Höhe, −0.0065 K/m",
+        "h": "Höhe über Meer",
+        "g": "Erdbeschleunigung",
+        "ML": "Molmasse der Luft",
+        "Rstar": "Gaskonstante",
+        "p_mmhg": "Luftdruck in Millimeter Quecksilbersäule",
+        "ABC": "Antoine-Konstanten für Wasser: 8.07131, 1730.63, 233.426"
+      },
+      "sweet": {
+        "water": "Der Trick: Das Ei ist nicht nach einer festen Zeit fertig, sondern wenn der Rand des Eigelbs 63 °C erreicht. Was zählt, ist, wie viel wärmer das Wasser ist als diese 63 °C: in Zürich 35.6 °C, auf dem Jungfraujoch nur 25.5 °C. Je knapper der Abstand, desto länger dauert das letzte Stück. Ein M-Ei aus dem Kühlschrank ist in Zürich nach 5.1 min weich, auf dem Jungfraujoch nach 6.5 min, gut ein Viertel später.",
+        "size": "Auch die Grösse zählt: Die Zeit wächst mit dem Quadrat des Durchmessers. In Zürich braucht ein XL-Ei von 78 g 6.2 min, ein S-Ei von 48 g 4.5 min.",
+        "start": "Und vom Küchentisch statt aus dem Kühlschrank ist dasselbe M-Ei in Zürich schon nach 4.1 min weich.",
+        "chart_hint": "Die Minuten bis weich, wachsweich und hart, gegen die Höhe, für Ihr Ei. Die drei Orte sind markiert."
+      },
+      "computed": {
+        "system": "Hier wird nichts Schritt für Schritt in der Zeit gerechnet. Jede Temperatur ist die Reihe, summiert, bis ihre Glieder unter 10⁻¹⁸ fallen; jede Kochzeit findet die Seite, indem sie ein Zeitintervall 64-mal halbiert.",
+        "data": "Die Stoffwerte des Eiweisses – c = 3.7 J/(g·K), κ = 5.4·10⁻³ W/(cm·K), ρ = 1.038 g/cm³ – stammen aus der Tabelle von Williams nach Polley, Snyder und Kotnour (1980). Die US-Standardatmosphäre, die Antoine-Konstanten für Wasser und die Temperaturen, bei denen Eiweiss und Eigelb fest werden, stammen aus der Wikipedia. S, M, L und XL sind die Gewichtsklassen der EU, gerechnet mit 48, 58, 68 und 78 g.",
+        "check": "Die Tests der Seite rechnen die Wärmeleitung im Ei ein zweites Mal Schritt für Schritt mit finiten Volumen und vergleichen mit der Reihe. Gerechnet wird in Ihrem Browser, mit denselben Formeln wie im Rechenkern der Seite.",
+        "left_out": "Weggelassen: die Schale; die Eiform – gerechnet wird mit einer Kugel gleichen Gewichts; dass Eigelb die Wärme etwas langsamer leitet als Eiweiss; dass das Wasser abkühlt, wenn das Ei hineinkommt; die Wärme, die das Gerinnen braucht; dass Eiweiss und Eigelb nicht bei einer Temperatur fest werden, sondern über eine Spanne und mit der Zeit – Williams sieht darin den Grund, warum seine Formel in den Bergen zu kurze Zeiten gibt; und das Wetter, das den Luftdruck und mit ihm den Siedepunkt verschiebt."
+      }
+    },
+    "checks": {
+      "cases": {
+        "egg": {
+          "formula": {
+            "title": "Williams' Eierformel",
+            "setting": "Ein Ei von 57 g aus dem Kühlschrank (4 °C) in Wasser von 100 °C, weich: der Rand des Eigelbs bei 63 °C.",
+            "reads": "Williams: t = β·M^(2/3)·ln(0.76·(T_egg − T_water)/(T_yolk − T_water)) mit β = c·ρ^(1/3)/(κ·π²·(4π/3)^(2/3)); für Eiweiss c = 3.7 J/(g·K), κ = 5.4·10⁻³ W/(cm·K), ρ = 1.038 g/cm³.",
+            "why": "Prüft das erste Glied der Reihe am Rand des Eigelbs, das die Seite als Eierformel zeigt: 272.0 s, gut viereinhalb Minuten, wie Williams schreibt. Den Faktor 0.76 rundet er; für ein Eigelb von 33 % des Eis ist er 0.760."
+          },
+          "centre": {
+            "title": "Die Mitte nach zehn Minuten",
+            "setting": "Dasselbe Ei, 600 s in Wasser von 100 °C.",
+            "reads": "Williams' Reihe: T(r,t) = T_water + (T_egg − T_water)·(2a/(πr))·Σ (−1)^(N−1)/N·sin(Nπr/a)·exp(−N²π²t/τ₀), mit τ₀ = c·ρ·a²/κ und a dem Radius der Kugel von 57 g.",
+            "why": "Prüft die Temperatur in der Mitte, die das Wärmebild der Seite zeigt: 57.53 °C. Mit dem ersten Glied allein wären es 57.05 °C."
+          },
+          "scale": {
+            "title": "Williams' Zeitmass",
+            "setting": "Ein Ei von 57 g; gemessen wird R²/(π²α), geteilt durch die Masse hoch zwei Drittel.",
+            "reads": "Williams' Tabelle (nach Polley, Snyder und Kotnour, 1980) nennt für Eiweiss β = 27 s·g^(−2/3), aus c = 3.7 J/(g·K), κ = 5.4·10⁻³ W/(cm·K) und ρ = 1.038 g/cm³.",
+            "why": "Prüft Radius und Temperaturleitfähigkeit samt ihren Einheiten: 27.05 s·g^(−2/3). Mit dem Radius in Metern und α in cm²/s läge die Zeit um das Zehntausendfache daneben."
+          },
+          "jungfraujoch": {
+            "title": "Siedepunkt auf dem Jungfraujoch",
+            "setting": "Der Topf beim Bahnhof Jungfraujoch, 3454 m über Meer.",
+            "reads": "Barometrische Höhenformel der US-Standardatmosphäre: P = P_b·(T_b/(T_b + L_b·(H − H_b)))^(g₀M₀/(R*·L_b)), mit 101 325 Pa, 288.15 K und −6.5 K/km auf Meereshöhe; Antoine-Gleichung für Wasser: log₁₀ p = 8.07131 − 1730.63/(233.426 + T), p in mmHg.",
+            "why": "Prüft die Temperatur des Wassers, die die Seite für das Jungfraujoch nimmt: 88.51 °C bei 661.5 hPa.",
+            "step": "Ein Schritt von den Quellen: Das Wasser kocht, wo sein Dampfdruck nach Antoine den Luftdruck nach der Höhenformel erreicht. Also wird die Antoine-Gleichung nach T aufgelöst, T = B/(A − log₁₀ p) − C, und der Luftdruck in mmHg eingesetzt (760 mmHg = 101 325 Pa)."
+          },
+          "noaa": {
+            "title": "Siedepunkt auf 3048 m",
+            "setting": "Der Topf auf 10 000 Fuss, 3048 m über Meer.",
+            "reads": "Die Tabelle der NOAA in der Wikipedia: Auf 10 000 ft (3048 m) kocht reines Wasser bei 193.6 °F (89.8 °C).",
+            "why": "Prüft Höhenformel und Antoine-Gleichung an einer Tabelle, die nicht von ihnen stammt: Die Seite sagt 89.87 °C, 0.07 °C über der Tabelle."
+          },
+          "hard": {
+            "title": "Das harte Ei",
+            "setting": "Das Ei von 57 g aus dem Kühlschrank in Wasser von 100 °C, hart: die Mitte bei 70 °C.",
+            "reads": "Williams: Für t > 0.1·τ₀ genügt das erste Glied, T(r,t) ≈ T_water + (T_egg − T_water)·(2a/(πr))·sin(πr/a)·exp(−π²t/τ₀). Eigelb wird bei 70 °C fest (Wikipedia).",
+            "why": "Prüft die Zeit, die die Seite für ein hartes Ei nennt, nach der ganzen Reihe: 742.2 s, 12.4 min. Das erste Glied allein sagt 743.7 s; das harte Ei ist erst nach 0.19·τ₀ fertig, wo die übrigen Glieder kaum mehr zählen.",
+            "step": "Ein Schritt von den Quellen: In der Mitte geht (a/(πr))·sin(πr/a) gegen 1, und die Gleichung wird nach der Zeit aufgelöst: t = (τ₀/π²)·ln(2·(T_egg − T_water)/(70 °C − T_water))."
+          }
+        }
+      },
+      "symbols": {
+        "egg_t": "Kochzeit",
+        "egg_beta": "Williams' Zeitmass",
+        "egg_M": "Masse des Eis",
+        "egg_Tegg": "Temperatur des Eis beim Hineinlegen",
+        "egg_Twater": "Temperatur des Wassers",
+        "egg_Tyolk": "Temperatur am Rand des Eigelbs, 63 °C",
+        "egg_c": "spezifische Wärmekapazität des Eiweisses",
+        "egg_rho": "Dichte des Eiweisses",
+        "egg_kappa": "Wärmeleitfähigkeit des Eiweisses",
+        "egg_T": "Temperatur im Ei",
+        "egg_r": "Abstand von der Mitte",
+        "egg_a": "Radius der Kugel",
+        "egg_N": "Nummer des Glieds",
+        "egg_tau0": "Williams' Zeit c·ρ·a²/κ",
+        "egg_props": "Wärmekapazität, Dichte und Wärmeleitfähigkeit des Eiweisses",
+        "egg_alpha": "Temperaturleitfähigkeit des Eiweisses",
+        "egg_P": "Luftdruck in der Höhe",
+        "egg_Pb": "Luftdruck auf Meereshöhe, 101 325 Pa",
+        "egg_Tb": "Lufttemperatur auf Meereshöhe, 288.15 K",
+        "egg_Lb": "Änderung der Lufttemperatur je Meter Höhe, −0.0065 K/m",
+        "egg_H": "Höhe über Meer",
+        "egg_g0M0R": "Erdbeschleunigung, Molmasse der Luft und Gaskonstante",
+        "egg_Tboil": "Siedepunkt des Wassers",
+        "egg_p": "Luftdruck in Millimeter Quecksilbersäule",
+        "egg_ABC": "Antoine-Konstanten für Wasser: 8.07131, 1730.63, 233.426",
+        "egg_Tset": "Temperatur, bei der Eigelb fest wird, 70 °C"
+      }
+    }
+  }
+}

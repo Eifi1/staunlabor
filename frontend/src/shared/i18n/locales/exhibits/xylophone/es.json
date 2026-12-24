@@ -1,0 +1,196 @@
+{
+  "experiments": {
+    "xylophone": {
+      "at": {
+        "run": "Una pista inclinada con láminas de madera atravesadas. Si se suelta una bola arriba, rueda sobre las láminas y las golpea una tras otra.",
+        "bars": "Cada lámina suena con su propia nota: cuanto más corta y más gruesa, más aguda. Sus armónicos no están al doble y al triple de su nota como en una cuerda, salvo que esté vaciada por debajo como las láminas de un xilófono y una marimba.",
+        "question": "Quien ordena bien las láminas oye una melodía. Pero ¿cuánto más corta debe ser una lámina para sonar una octava más alta?"
+      },
+      "view_bar": "La lámina de lado, con la flexión de cada modo",
+      "view_run": "La pista desde arriba y de lado",
+      "view_spectrum": "Los tres tonos de la lámina",
+      "view_trick": "Cómo el rebaje desplaza los armónicos",
+      "play": {
+        "title": "Las láminas sonoras en la pista",
+        "hint": "Toque la lámina para golpearla ahí, y una lámina de la pista para subirla un grado. Luego suelte la bola.",
+        "strike": "Golpear",
+        "roll": "Soltar la bola",
+        "caption": "A la izquierda, la lámina de lado, a escala a lo largo, su grosor dibujado 2,5 veces mayor: debajo, el rebaje; encima, la flexión de cada modo tan amplia como oscila ahora, muy exagerada (la fundamental gruesa); los triángulos: las cuerdas en los nodos de la fundamental. A la derecha, la pista desde arriba, sus ocho láminas a la misma escala, numeradas por su grado de la escala y claras mientras suenan; debajo, la pista de lado.",
+        "length": "Longitud de la lámina",
+        "length_hint": "La página empieza en 40 cm: 595,3 Hz. La segunda marca, 28,28 cm, suena una octava más alta. La pista hace sus ocho láminas a partir de esta, más cortas para una nota más aguda.",
+        "thickness": "Grosor de la lámina",
+        "thickness_hint": "La página empieza en 2 cm. El doble de gruesa suena una octava más alta. Como mucho tan gruesa que la lámina más corta de la pista siga siendo cinco veces más larga que gruesa.",
+        "depth": "Profundidad del rebaje",
+        "depth_hint": "Cuánto del grosor se quita en el centro; 0 significa sin rebaje.",
+        "width": "Anchura del rebaje",
+        "width_hint": "Qué parte de la longitud abarca el rebaje, una parábola a través del centro.",
+        "tune_xylophone": "Como un xilófono: 1 : 3 : 6",
+        "tune_marimba": "Como una marimba: 1 : 4 : 9",
+        "uncut": "Sin rebaje",
+        "octave": "Una octava más alta",
+        "at": "Dónde se golpea, fracción de la longitud",
+        "at_hint": "La página empieza en el centro, donde también golpea la bola. La marca en 22,4 % es un nodo de la fundamental: golpeada ahí, falta.",
+        "tunes": {
+          "scale": "Escala",
+          "jacques": "Martinillo"
+        },
+        "slope": "Inclinación de la pista",
+        "slope_hint": "La página empieza en 3°. Cuanto más empinada, más rápido rueda la bola y más deprisa va la melodía.",
+        "fundamental": "Fundamental",
+        "second": "Segundo tono",
+        "third": "Tercer tono",
+        "times": "{{ratio}} × fundamental",
+        "octave_length": "Longitud una octava más alta",
+        "node": "Nodo de la fundamental",
+        "decay": "Tiempo de extinción, fundamental",
+        "tune_length": "Última lámina tras",
+        "speed": "Bola en la última lámina",
+        "sound_hint": "Toca los tres tonos de la última lámina golpeada y de la anterior, tan fuertes como oscilan ahora; un tono por encima de 4 kHz queda mudo.",
+        "status": {
+          "rolling": "La bola rueda hacia la primera lámina.",
+          "struck": "La bola golpea la lámina {{k}} (grado {{step}}) a los {{t}} s, a {{v}} m/s.",
+          "middle": "Golpeada en el centro: fundamental {{hz}} Hz, los armónicos a {{second}} y {{third}} veces. El segundo calla: tiene un nodo en el centro.",
+          "bar": "Golpeada al {{at}} % de la longitud: fundamental {{hz}} Hz, los armónicos a {{second}} y {{third}} veces."
+        }
+      },
+      "spectrum": {
+        "axis": "× fundamental",
+        "caption": "Los tres tonos de la lámina sobre su fundamental, cada uno tan alto como oscila ahora; en trazos, los múltiplos enteros en los que están los armónicos de una cuerda."
+      },
+      "trick": {
+        "axis_depth": "Profundidad del rebaje",
+        "axis_ratio": "× fundamental",
+        "caption": "El segundo y el tercer tono sobre la fundamental a medida que se profundiza el rebaje sobre el 60 % de la longitud; en trazos, los múltiplos enteros 3, 4, 6, 9 y 10 a los que se afinan xilófonos y marimbas."
+      },
+      "model": {
+        "intro": "La lámina de la página es de palisandro de Honduras (22 GPa, 1025 kg/m³), de 40 cm de largo y 2 cm de grosor. Descansa sobre dos cuerdas y está libre en ambos extremos: una viga que se flexiona.",
+        "beam": "La ecuación de la viga de Euler y Bernoulli: la rigidez a flexión E·I tira de la lámina hacia atrás, su masa μ por metro la mantiene en movimiento. Donde está vaciada por debajo, ambas son menores. En los dos extremos libres no hay ni momento flector ni esfuerzo cortante.",
+        "tones": "Sin rebaje, solo ciertos valores λ_n cumplen las cuatro condiciones, cada uno con su propia frecuencia. Para una lámina rectangular de grosor t, I/A = t²/12.",
+        "roots": "Las primeras soluciones son λ₁ = 4,7300, λ₂ = 7,8532 y λ₃ = 10,9956. Así, los armónicos están a 2,7565 y 5,4039 veces la fundamental, no al doble y al triple como en una cuerda. En la lámina de la página son 595,3, 1640,9 y 3216,8 Hz. El tono sube con el grosor y baja con el cuadrado de la longitud.",
+        "octave": "La longitud una octava más alta y las longitudes de una escala: s semitonos más alto significa 2^(s/12) veces la frecuencia, o sea 2^(−s/24) veces la longitud.",
+        "nodes": "Una octava más alta no requiere, pues, la mitad de la longitud, como en una cuerda, sino L/√2: 28,28 cm en lugar de 40, un 29,3 % más corta. El doble de grosor también lo logra: 1190,6 Hz. Así, las ocho láminas de la pista van de 40,00 a 28,28 cm. La fundamental está quieta al 22,4 % de cada extremo, 8,97 cm en la lámina de la página; ahí descansa la lámina sobre sus cuerdas. El segundo tono tiene nodos en 13,2, 50 y 86,8 %, el tercero en 9,4, 35,6, 64,4 y 90,6 %.",
+        "cut": "El rebaje: una parábola a través del centro, de profundidad d del grosor en el centro y de anchura c de la longitud, como la toma Orduña-Bustamante (1991).",
+        "tuning": "El rebaje quita rigidez en el centro, donde más se flexiona la fundamental: la fundamental baja más que los armónicos. Bien rebajada, el segundo tono queda a 3 veces y el tercero a 6 veces la fundamental, como en un xilófono; o el segundo a 4 veces, dos octavas más arriba, como en una marimba. La página busca la profundidad y la anchura: 16,1 % y 53,8 % para 1 : 3 : 6, 52,8 % y 47,5 % para 1 : 4 : 9; la lámina de la página suena entonces a 506,9 y 299,5 Hz. El 10 al que los constructores de marimbas afinan el tercer tono queda fuera del alcance de una parábola: afinada 1 : 4, el tercero queda como mucho a 9,40 veces, con una anchura de cerca del 70 %.",
+        "blow": "Un golpe corto en ξ₀ da a cada modo tanta energía como él mismo oscila ahí, al cuadrado. Después, cada oscilación se reduce en cada periodo en el decremento logarítmico δ. Para la fundamental de una lámina de palisandro, Murata, Matsumoto y Nakamura (2023) muestran unos 0,008 (leído de su figura); que todos los modos tengan el mismo δ es una suposición: su tercer modo perdía unas nueve veces más por periodo.",
+        "blow_numbers": "Golpeada en el centro, el segundo tono no recibe nada: se dobla hacia arriba a la izquierda y hacia abajo a la derecha y tiene un nodo en el centro. El tercero oscila ahí incluso más que la fundamental, 1 frente a 0,85. Golpeada en el extremo, los tres reciben lo mismo; golpeada en el nodo de la fundamental, falta la fundamental. Las oscilaciones caen a 1/e en 0,210, 0,076 y 0,039 s; a los 1,45 s la fundamental ha bajado 60 dB.",
+        "run": "La bola rueda sin deslizar: parte de su energía potencial pasa a su giro, y acelera solo 5/7 de lo que haría deslizando (una bola maciza tiene el momento de inercia 2/5·m·r²).",
+        "numbers": "En la pista de la página, inclinada 3°, con las láminas a 6 cm unas de otras y la primera 6 cm por debajo de la salida, eso da 0,367 m/s². La bola golpea las láminas entre los 0,57 y los 1,62 s, al principio a 0,24 s unas de otras y al final a 0,10 s: la melodía se acelera. En la última lámina, 2,51 cm más abajo, rueda a 0,59 m/s."
+      },
+      "computed": {
+        "system": "Cada modo de la lámina es una solución de la ecuación de la viga con extremos libres, y solo existe para ciertas ω: un problema de valores propios. La página divide la lámina en trozos de igual sección, los dos extremos sin rebaje y el rebaje en 100 rodajas, cada una con la media de h y de h³ sobre ella.",
+        "krylov": "En un trozo de E·I y μ constantes, la solución es una suma de cosh, sinh, cos y sin: las funciones de Krylov llevan la flecha, la pendiente, el momento flector y el esfuerzo cortante exactamente a través del trozo.",
+        "solved": "En el primer extremo la lámina está libre (M = V = 0); la página lleva dos comienzos, (w₀, w₀′) = (1, 0) y (0, 1), a través de todos los trozos. El segundo extremo también está libre donde el determinante de sus M y V se anula: la página busca estos λ en cuartos y divide el intervalo por la mitad hasta que ya no se puede. La forma de cada modo sale del mismo recorrido, escalada para que su cuadrado, ponderado por la masa, tenga media 1. El método de Newton encuentra los rebajes para 1 : 3 : 6 y 1 : 4 : 9 en profundidad y anchura.",
+        "drawing": "El navegador ejecuta el mismo cálculo (simulate/xylophone.ts), comprobado con los casos del servidor. La bola rodante y la extinción son fórmulas cerradas; no hay bucle temporal.",
+        "left_out": "Se omite: el cortante y la inercia de rotación, que bajan los armónicos de una lámina gruesa (Murata y colegas midieron el tercer tono de su lámina rectangular de palisandro a 4,8 veces la fundamental); la anchura de la lámina y sus modos de torsión; las cuerdas y el tubo resonador debajo; lo bien que cada modo entrega su sonido al aire; la duración del golpe y un rebote de la bola; los golpes que la bola recibe en las láminas y su resistencia a la rodadura."
+      },
+      "sweet": {
+        "trick": "Una lámina no es una cuerda. A una cuerda la devuelve su tensión, y cada uno de sus modos cabe en ella con medias ondas enteras: los armónicos están al doble, al triple de su nota. A una lámina la devuelve su propia rigidez a flexión, que actúa tanto más cuanto más corta es la onda: la frecuencia crece con el cuadrado del número de onda. Por eso la octava solo requiere L/√2, y por eso los armónicos están a 2,76 y 5,40 veces.",
+        "numbers": "Quien la vacía por debajo la ablanda donde más se flexiona la fundamental: la fundamental baja, los armónicos menos. Al profundizar el rebaje, suben más allá de los números enteros: primero el segundo tono alcanza el 3 y luego el 4. El gráfico lo muestra para un rebaje sobre el 60 % de la longitud."
+      },
+      "symbols": {
+        "E": "Módulo de Young de la madera",
+        "I": "Segundo momento de área de la sección",
+        "w": "Flecha de la lámina",
+        "x": "Lugar a lo largo de la lámina",
+        "omega": "Frecuencia angular del modo",
+        "mu": "Masa por metro de lámina",
+        "L": "Longitud de la lámina",
+        "lambda": "Valor propio del n-ésimo modo, β_n·L",
+        "fn": "Frecuencia del n-ésimo modo",
+        "t": "Grosor de la lámina donde no está rebajada",
+        "rho": "Densidad de la madera",
+        "Loct": "Longitud que suena una octava más alta",
+        "s": "Semitonos sobre la nota más grave",
+        "Ls": "Longitud para s semitonos más alto",
+        "fs": "Frecuencia s semitonos más alta",
+        "h": "Grosor de la lámina en x",
+        "d": "Profundidad del rebaje en el centro, fracción del grosor",
+        "u": "Lugar en el rebaje, de −1 a 1",
+        "c": "Anchura del rebaje, fracción de la longitud",
+        "En": "Energía del n-ésimo modo tras el golpe",
+        "phi": "Forma del n-ésimo modo",
+        "xi0": "Lugar del golpe, fracción de la longitud",
+        "an": "Oscilación del n-ésimo modo",
+        "delta": "Decremento logarítmico, por periodo",
+        "a": "Aceleración de la bola a lo largo de la pista",
+        "g": "Aceleración de la gravedad",
+        "alpha": "Inclinación de la pista",
+        "tk": "Instante en que la bola golpea la k-ésima lámina",
+        "sk": "Recorrido de la bola desde la salida hasta la k-ésima lámina",
+        "v": "Velocidad de la bola en la k-ésima lámina",
+        "drop": "Altura que baja la bola hasta la k-ésima lámina",
+        "w0": "Flecha y pendiente al comienzo de un trozo",
+        "M": "Momento flector al comienzo de un trozo",
+        "V": "Esfuerzo cortante al comienzo de un trozo",
+        "S": "Funciones de Krylov de β·x",
+        "beta": "Número de onda de la flexión en el trozo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "xylophone": {
+          "fundamental": {
+            "title": "La fundamental de la lámina: 595,277 Hz",
+            "setting": "La lámina de la página: palisandro, 40 cm de largo, 2 cm de grosor, sin rebaje, golpeada en el centro.",
+            "reads": "Una viga sin apoyos tiene modos libre–libre donde cosh(β_nL)·cos(β_nL) − 1 = 0; las primeras raíces son β₁L = 1,50562π, β₂L = 2,49975π, β₃L = 3,50001π. La primera frecuencia angular es ω₁ = (22,3733/L²)·√(EI/μ). Un rectángulo de base b y altura h tiene I = b·h³/12. Palisandro de Honduras: 1025 kg/m³, módulo de elasticidad 22 GPa.",
+            "why": "Comprueba la fundamental de la página con la fórmula de la fuente, con los valores de la madera. A mano: 22,3733/(2π · 0,4²) · 0,02 · √(22·10⁹/(12 · 1025)) = 595,277 Hz."
+          },
+          "second": {
+            "title": "El segundo tono: 2,75653 veces",
+            "setting": "La lámina de la página, golpeada en el extremo, donde el segundo tono oscila más.",
+            "reads": "Las raíces β₁L = 1,50562π y β₂L = 2,49975π; la frecuencia crece con β².",
+            "why": "Comprueba que la página encuentra las raíces: el segundo tono no está al doble de la fundamental como en una cuerda. A mano: (2,49975/1,50562)² = 2,75653."
+          },
+          "third": {
+            "title": "El tercer tono: 5,40391 veces",
+            "setting": "La lámina de la página, golpeada en el centro, donde el tercer tono oscila más.",
+            "reads": "Las raíces β₁L = 1,50562π y β₃L = 3,50001π.",
+            "why": "El armónico que se oye cuando la bola golpea la lámina en el centro. A mano: (3,50001/1,50562)² = 5,40391, no 3 como en una cuerda."
+          },
+          "node": {
+            "title": "El nodo de la fundamental: al 22,4 % del extremo",
+            "setting": "La lámina de la página, golpeada en el nodo de la fundamental: falta la fundamental.",
+            "reads": "Los agujeros para la cuerda de una lámina de vibráfono están más o menos en los nodos; en una lámina uniforme, al 22,4 % de cada extremo. Murata y colegas colgaron sus láminas de 300 mm a 67 mm del extremo, en el nodo del modo de flexión.",
+            "why": "Comprueba la forma de la fundamental: la lámina de la página está quieta a 0,22416 de su longitud, un 0,07 % al lado del 22,4 % de la fuente; se permite su redondeo a tres cifras."
+          },
+          "cut": {
+            "title": "Vaciada, cerca de una octava más grave: 0,493 frente a 0,521 medido",
+            "setting": "Las láminas de Murata y colegas, de 30 cm de largo y 2 cm de grosor, vaciadas 10 mm en el centro; en la página, una parábola de la misma profundidad y luz: 50 % de profundidad, 66,33 % de anchura.",
+            "reads": "Láminas de 300 × 40 × 20 mm; en el tipo xilófono, el centro rebajado en arco hasta 10 mm, radio de curvatura 500 mm. Medido: la lámina rectangular de palisandro 925,2 Hz, la vaciada 481,6 Hz. Orduña-Bustamante toma el rebaje como una parábola con una profundidad y una anchura.",
+            "why": "Comprueba con una medición cuánto baja el rebaje la fundamental. La página da 0,493; se midieron 481,6/925,2 = 0,521: un 5,3 % por debajo. Se permite un 10 %, porque la página trata la lámina gruesa como una viga delgada; los elementos finitos de los propios autores dieron 453,3/906,6 = 0,500.",
+            "step": "El arco de radio 500 mm y 10 mm de profundidad abarca 2·√(2 · 500 · 10 − 10²) = 199 mm, 0,6633 de la longitud; la página pone en su lugar una parábola de la misma profundidad y luz. Ninguna fuente calcula así esta lámina."
+          },
+          "rolling": {
+            "title": "La bola en la última lámina: 0,59324 m/s",
+            "setting": "La pista de la página: inclinada 3°, la última de ocho láminas a 48 cm por debajo de la salida.",
+            "reads": "Un objeto que rueda sin deslizar por un plano inclinado acelera con a = g·sen θ/(1 + (r_g/r)²). Una bola maciza tiene I = (2/5)·m·r².",
+            "why": "Comprueba la bola rodante: con (r_g/r)² = 2/5, a = 9,80665 · sen 3°/1,4 = 0,36660 m/s², y desde el reposo tras 0,48 m, v = √(2 · 0,36660 · 0,48) = 0,59324 m/s.",
+            "step": "De una aceleración constante desde el reposo se sigue v = √(2·a·s); las fuentes dan a, no v."
+          }
+        }
+      },
+      "symbols": {
+        "xylophone_f1": "Fundamental de la lámina",
+        "xylophone_L": "Longitud de la lámina",
+        "xylophone_E": "Módulo de Young de la madera",
+        "xylophone_I": "Segundo momento de área de la sección",
+        "xylophone_mu": "Masa por metro de lámina",
+        "xylophone_b": "Anchura de la lámina",
+        "xylophone_t": "Grosor de la lámina",
+        "xylophone_fn": "Frecuencia del n-ésimo modo",
+        "xylophone_betaL": "Raíz de cosh βL · cos βL − 1 = 0",
+        "xylophone_x1": "Primer nodo de la fundamental, desde el extremo",
+        "xylophone_farch": "Fundamental de la lámina vaciada, medida",
+        "xylophone_frect": "Fundamental de la lámina rectangular, medida",
+        "xylophone_c": "Anchura de la parábola, fracción de la longitud",
+        "xylophone_R": "Radio de curvatura del arco",
+        "xylophone_dd": "Profundidad del arco",
+        "xylophone_v": "Velocidad de la bola",
+        "xylophone_a": "Aceleración de la bola a lo largo de la pista",
+        "xylophone_s": "Recorrido desde el reposo",
+        "xylophone_theta": "Inclinación de la pista",
+        "xylophone_rg": "Radio de giro de la bola sobre su radio"
+      }
+    }
+  }
+}

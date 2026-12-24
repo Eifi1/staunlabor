@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "jam": {
+      "at": {
+        "ring": "Eine Ringstrasse mit einer einzigen Spur, 900 m lang, und darauf 20 Autos. Es gibt keinen Unfall, keine Baustelle und keine Einfahrt. Alle fahren mit gleichem Abstand und mit 135 km/h los. Bald darauf steht das erste Auto.",
+        "play": "Sie bestimmen, wie viele Autos fahren, wie oft jemand trödelt und wie schnell man höchstens fahren darf. Trödeln heisst hier: Ein Auto fährt eine Sekunde lang 27 km/h langsamer, als es könnte. Sie können das umrandete Auto auch eine Sekunde lang anhalten lassen; am besten sieht man die Folgen, wenn sonst niemand trödelt.",
+        "real": "Die Autos hier sind ein Modell. Den Versuch gibt es auch mit echten: In Japan fuhren 22 Autos auf einem Ring von 230 m, alle möglichst gleichmässig mit rund 30 km/h. Nach einiger Zeit mussten mehrere ganz anhalten. Der Stau war fünf Autos lang und lief mit rund 20 km/h rückwärts (Sugiyama und andere, 2008)."
+      },
+      "view_ring": "Die Ringstrasse von oben mit allen Autos",
+      "view_time": "Der Ort jedes Autos in den letzten hundert Sekunden",
+      "view_trick": "Autos pro Stunde, je nachdem, wie viele auf dem Ring fahren",
+      "play": {
+        "title": "Eine Ringstrasse ohne Hindernis",
+        "hint": "Lassen Sie den Verkehr laufen, bis das erste Auto steht.",
+        "another": "Neuer Lauf",
+        "brake": "Eines hält an",
+        "cars": "Autos auf dem Ring",
+        "cars_hint": "Bis zur Marke haben alle genug Platz für das Höchsttempo, solange niemand trödelt.",
+        "dawdle": "Trödeln",
+        "dawdle_hint": "So oft fährt ein Auto eine Sekunde lang 27 km/h langsamer, als es könnte.",
+        "top": "Höchsttempo",
+        "top_hint": "Wer langsamer fährt, braucht weniger Abstand.",
+        "caption": "Stehende Autos haben eine eigene Farbe. Gefahren wird im Uhrzeigersinn. Am Strich oben links ist der Ring für das Bild darunter aufgeschnitten.",
+        "standing_tile": "Stehen gerade",
+        "first_tile": "Erster Halt nach",
+        "none_yet": "noch keiner",
+        "long_standing_tile": "Stehen, auf Dauer",
+        "speed_tile": "Mittleres Tempo, auf Dauer",
+        "calm_tile": "Mittleres Tempo ohne Trödeln",
+        "flow_tile": "Autos an einem Punkt, auf Dauer",
+        "back_tile": "Ein Stau läuft rückwärts mit",
+        "status": {
+          "calm": "Niemand trödelt, und alle haben genug Platz: Auf Dauer fahren alle {{speed}} km/h. Hält ein Auto kurz an, vergeht die Störung wieder.",
+          "tight": "Niemand trödelt, aber für {{top}} km/h ist es zu eng. Auf Dauer fahren die Autos im Mittel {{speed}} km/h.",
+          "fluid": "Auf Dauer steht kaum je ein Auto. Im Mittel fahren sie {{speed}} km/h.",
+          "jam": "Auf Dauer stehen im Mittel {{standing}} von {{cars}} Autos, und nichts versperrt die Strasse. Ohne Trödeln wären im Mittel {{calm}} km/h möglich."
+        }
+      },
+      "scene": {
+        "clock": "{{clock}} min",
+        "standing": "{{n}} von {{cars}} stehen",
+        "speed": "im Mittel {{speed}} km/h"
+      },
+      "chart": {
+        "axis_time": "Zeit in s",
+        "axis_place": "Ort auf dem Ring, Fahrtrichtung →",
+        "stands": "steht",
+        "drives": "fährt",
+        "marked": "umrandetes Auto",
+        "backwards": "so schnell läuft ein Stau zurück",
+        "caption": "Jede Zeile ist eine Sekunde, die neueste steht zuunterst. Ein fahrendes Auto zieht nach rechts unten, ein Stau nach links unten: Er läuft der Fahrtrichtung entgegen."
+      },
+      "trick": {
+        "axis_cars": "Autos auf dem Ring",
+        "axis_flow": "Autos pro Stunde an einem Punkt",
+        "calm": "niemand trödelt",
+        "dawdling": "{{dawdle}} % Trödeln",
+        "caption": "Der Punkt ist Ihre Einstellung. Rechts der Spitze gilt: je mehr Autos auf dem Ring, desto weniger kommen durch."
+      },
+      "sweet": {
+        "hand_on": "Der Stau entsteht aus kleinen Verzögerungen, die sich nicht mehr ausgleichen. Fährt ein Auto kurz langsamer, schrumpft die Lücke hinter ihm. Ist sie gross genug, merkt der Nächste nichts davon. Ist sie knapp, muss er auch bremsen, dann der Übernächste, und die Störung wandert von Auto zu Auto nach hinten. Kommt unterwegs weiteres Trödeln dazu, wächst sie, bis jemand steht.",
+        "room": "Im Modell lässt sich ausrechnen, wie viel Platz genug ist, denn hier kann jedes Auto innert einer Sekunde anhalten. Echte können das nicht und brauchen weit mehr. Bei 135 km/h fährt ein Auto in einer Sekunde 37.5 m. So viel muss vor ihm frei sein, dazu kommen 7.5 m für das Auto selbst, zusammen 45 m. Auf 900 m haben also 20 Autos Platz, aber ohne jede Reserve. Trödelt niemand, fahren sie alle 135 km/h. Trödeln alle mit 30 %, sind es im Mittel noch 73 km/h, und 4 der 20 stehen.",
+        "tips": "Noch mehr Autos bringen dann nicht mehr durch. Bei 30 % Trödeln fahren mit 10 Autos auf dem Ring rund 1400 pro Stunde an einem Punkt vorbei, mit 20 rund 1600 und mit 40 wieder rund 1400. Am meisten sind es bei etwa 15.",
+        "help": "Hilft ein tieferes Höchsttempo? Stellen Sie 24 Autos ein und gehen Sie von 135 auf 81 km/h. Im Mittel stehen dann noch 2.3 Autos statt 6.6, und das mittlere Tempo sinkt nur von 60 auf 57 km/h. Im Modell wird der Verkehr also ruhiger, aber nicht schneller. Schneller wird er mit weniger Autos oder mit weniger Trödeln."
+      },
+      "model": {
+        "intro": "Das Modell haben Kai Nagel und Michael Schreckenberg 1992 veröffentlicht. Die Strasse besteht aus Feldern, die Zeit läuft in Schritten von einer Sekunde. In jedem Schritt gelten für alle Autos gleichzeitig dieselben Regeln.",
+        "rules": "Erstens: um eins schneller werden, aber nie schneller als erlaubt und nie weiter als bis zum Auto davor. Zweitens: mit der Wahrscheinlichkeit p um eins langsamer werden, also trödeln. Drittens: fahren.",
+        "scale": "Ein Feld ist 7.5 m lang; so viel Platz braucht ein Auto im Stau. Ein Feld pro Sekunde sind 27 km/h, fünf Felder sind 135 km/h. Der Ring hat 120 Felder. Das Trödeln steht für alles, was Menschen ungleichmässig fahren lässt.",
+        "edge": "Ohne Trödeln. Jedes Auto braucht sein eigenes Feld und davor so viele freie, wie es in einer Sekunde fährt. Ist ein grösserer Anteil der Felder besetzt, können nicht mehr alle das Höchsttempo fahren. Bei fünf Feldern pro Sekunde ist es ein Sechstel, hier 20 von 120 Feldern.",
+        "flow": "Ebenfalls ohne Trödeln: So viele Autos kommen pro Sekunde an einem Punkt vorbei. Auf leerer Strasse zählt, wie viele Autos da sind, auf voller, wie viele Felder frei sind.",
+        "stop": "Hält ohne Trödeln eines von 20 Autos eine Sekunde lang an, muss jedes andere auch einmal anhalten, eines nach dem anderen von vorn nach hinten. Danach fahren wieder alle 135 km/h. Mit 15 Autos muss kein zweites anhalten. Mit 24 Autos steht fortan immer genau eines: Der Halt läuft ohne Ende um den Ring, mit 27 km/h rückwärts.",
+        "back": "Mit Trödeln. Aus einem Stau kann nur das vorderste Auto wegfahren. In jeder Sekunde gelingt ihm das mit der Wahrscheinlichkeit 1 − p. Dann ist das nächste vorn, ein Feld weiter hinten. So läuft der Kopf des Staus rückwärts, ob er kurz ist oder lang.",
+        "measured": "Bei p = 0.3 sind das 18.9 km/h, bei p = 0.5 noch 13.5 km/h. Gemessen wurden auf Autobahnen rund 15 km/h (so Nagel und Schreckenberg) und rund 20 km/h (so Sugiyama und andere).",
+        "exact": "Wie viele Autos mit Trödeln durchkommen, weiss man nur für ein Höchsttempo von einem Feld pro Sekunde exakt, und zwar auf einer endlos langen Strasse. Für ein höheres Höchsttempo muss man das Modell laufen lassen."
+      },
+      "computed": {
+        "system": "Hier steckt keine Differentialgleichung dahinter. Ort, Zeit und Tempo sind ganze Zahlen, und der Browser wendet die Regeln Sekunde für Sekunde auf jedes Auto an.",
+        "means": "Die Werte auf Dauer sind Mittel über alle Autos und 6000 Sekunden; die 600 Sekunden davor zählen nicht mit. Für die Kurve im Trick sind es 1500 Sekunden je Punkt.",
+        "chance": "Ob ein Auto trödelt, entscheidet eine Zufallszahl; jedes Auto bekommt in jeder Sekunde eine eigene. Der gleiche Startwert ergibt immer den gleichen Lauf, egal, wie schnell man ihn ansieht. «Neuer Lauf» nimmt den nächsten Startwert.",
+        "left_out": "Weggelassen: Überholen, weitere Spuren, Einfahrten, Lastwagen und der Blick weiter nach vorn als bis zum nächsten Auto. Im Modell kann jedes Auto innert einer Sekunde anhalten; echte können das nicht. Auch die Zahl der Autos trifft es nur grob: Nagel und Schreckenberg nennen für eine Autobahnspur höchstens etwa 2000 pro Stunde, in ihrem Modell mit 50 % Trödeln sind es höchstens rund 1150. Und wo die Spitze der Kurve liegt, hängt auch davon ab, wie lang der Ring ist."
+      },
+      "symbols": {
+        "v": "Tempo eines Autos in Feldern pro Sekunde",
+        "vmax": "Höchsttempo in Feldern pro Sekunde",
+        "d": "freie Felder bis zum Auto davor",
+        "p": "Wahrscheinlichkeit, in einer Sekunde zu trödeln",
+        "x": "Feld, auf dem das Auto steht",
+        "rhoc": "grösster Anteil besetzter Felder, bei dem alle das Höchsttempo fahren",
+        "rho": "Anteil der besetzten Felder",
+        "J": "Autos, die pro Sekunde an einem Punkt vorbeikommen",
+        "w": "Tempo, mit dem ein Stau rückwärts läuft",
+        "l": "Länge eines Feldes, 7.5 m",
+        "tau": "Dauer eines Schritts, 1 s",
+        "vbar": "mittleres Tempo in Feldern pro Schritt",
+        "N": "Zahl der Autos",
+        "T": "Zahl der gezählten Schritte",
+        "vk": "Tempo des k-ten Autos im Schritt t"
+      }
+    },
+    "checks": {
+      "cases": {
+        "jam": {
+          "edge": {
+            "title": "Platz für alle: ein Sechstel",
+            "setting": "20 Autos, kein Trödeln, 135 km/h; eines hält zu Beginn kurz an.",
+            "reads": "Bei fünf Feldern pro Sekunde darf ein Sechstel der Felder besetzt sein.",
+            "why": "Prüft, bis zu wie vielen Autos eine Störung wieder ganz vergeht. Gesucht wird die grösste Zahl, bei der nach zehn Minuten alle wieder das Höchsttempo fahren."
+          },
+          "crowded": {
+            "title": "40 Autos ohne Trödeln",
+            "setting": "40 Autos, kein Trödeln, 135 km/h.",
+            "reads": "Ein Drittel der Felder ist besetzt, zwei Drittel sind frei. Der kleinere Wert zählt.",
+            "why": "Prüft, wie viele Autos auf einer vollen Strasse durchkommen."
+          },
+          "coasting": {
+            "title": "Fast allein unterwegs",
+            "setting": "5 Autos, 50 % Trödeln, 135 km/h.",
+            "reads": "Wer jede zweite Sekunde trödelt, fährt im Mittel ein halbes Feld weniger als erlaubt. Nagel und Schreckenberg setzen das rund 120 km/h gleich.",
+            "why": "Prüft das Trödeln und die Umrechnung von Feldern in Meter."
+          },
+          "exact": {
+            "title": "Die eine exakte Zahl mit Trödeln",
+            "setting": "60 Autos, 50 % Trödeln, 27 km/h.",
+            "reads": "Die Hälfte der Felder ist besetzt, jedes zweite Mal wird getrödelt.",
+            "why": "Prüft den Zufall im Modell. Die Formel gilt für eine endlose Strasse, der Lauf ist zufällig und der Ring kurz; darum darf der Wert um 2 % abweichen."
+          },
+          "stop": {
+            "title": "Ein Halt läuft rückwärts",
+            "setting": "24 Autos, kein Trödeln, 135 km/h; eines hält zu Beginn kurz an.",
+            "reads": "Ohne Zufall verschiebt sich das Muster in jedem Schritt um ein Feld nach hinten.",
+            "why": "Prüft, wie schnell der Halt um den Ring läuft, am Ort des stehenden Autos nach einer Minute."
+          },
+          "ring": {
+            "title": "Der Stau auf dem echten Ring",
+            "setting": "20 Autos, 30 % Trödeln, 135 km/h.",
+            "reads": "In sieben von zehn Sekunden fährt vorne ein Auto weg.",
+            "why": "Vergleicht das Tempo des Staus mit dem gemessenen, rund 20 km/h. Dass die Autos hier mit 30 % trödeln, hat diese Seite gewählt."
+          }
+        }
+      },
+      "symbols": {
+        "jam_rhoc": "grösster Anteil besetzter Felder, bei dem alle das Höchsttempo fahren",
+        "jam_vmax": "Höchsttempo in Feldern pro Sekunde",
+        "jam_J": "Autos, die an einem Punkt vorbeikommen",
+        "jam_rho": "Anteil der besetzten Felder",
+        "jam_vbar": "mittleres Tempo in Feldern pro Sekunde",
+        "jam_p": "Wahrscheinlichkeit, in einer Sekunde zu trödeln",
+        "jam_w": "Tempo, mit dem ein Stau rückwärts läuft",
+        "jam_l": "Länge eines Feldes",
+        "jam_tau": "Dauer eines Schritts"
+      }
+    }
+  }
+}

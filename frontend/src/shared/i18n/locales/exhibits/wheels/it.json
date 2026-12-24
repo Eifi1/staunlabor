@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "wheels": {
+      "at": {
+        "ride": "Un triciclo con ruote quadrate sta su una strada fatta di dossi tutti uguali. Lei pedala, e il triciclo ci rotola sopra senza scossoni: gli assi restano alla stessa altezza per tutto il tragitto – e Lei con loro.",
+        "flat": "Su un terreno piano lo stesso giro sarebbe un sobbalzare: il quadrato si ribalta da spigolo a spigolo, e a ogni lato sale e scende."
+      },
+      "view": "Il triciclo sulla strada, visto di lato",
+      "play": {
+        "title": "Il triciclo sulla strada a dossi",
+        "hint": "Spinga il triciclo con il mouse o con il dito, oppure lo lasci andare. Cambi ruota e strada, e attivi la traccia dell’asse.",
+        "wheel": "Ruota",
+        "shapes": {
+          "triangle": "Triangolo",
+          "square": "Quadrato",
+          "pentagon": "Pentagono",
+          "hexagon": "Esagono"
+        },
+        "road": "Strada",
+        "roads": {
+          "catenary": "Dossi",
+          "flat": "Piana"
+        },
+        "trace": "Traccia dell’asse",
+        "trace_hint": "Disegna il percorso dell’asse anteriore e, tratteggiata, l’altezza a cui resta sui dossi.",
+        "caption": "Le due ruote rotolano senza strisciare, ciascuna nel suo punto della strada; il telaio va da un asse all’altro. Un punto segna uno spigolo della ruota.",
+        "stuck": "Un triangolo resterebbe incastrato: il suo spigolo affonda fino a {{cut}} cm nel dosso successivo prima di raggiungere la sua valle. Il disegno lascia passare la ruota e colora ciò che sta dentro la strada.",
+        "level": "L’asse resta alla stessa altezza, {{height}} cm sopra le valli: il triciclo procede senza scossoni.",
+        "level_stuck": "L’asse resterebbe alla stessa altezza, {{height}} cm sopra le valli – se il triangolo non restasse incastrato nei dossi.",
+        "bobs": "L’asse sale e scende di {{bob}} cm a ogni lato: il triciclo sobbalza.",
+        "along": "Posizione dell’asse anteriore",
+        "axle": "Altezza dell’asse anteriore",
+        "turn": "Rotazione della ruota anteriore",
+        "bob": "Saliscendi dell’asse",
+        "cut": "Spigolo nella strada"
+      },
+      "change": {
+        "title": "Cambiare la ruota",
+        "hint": "Renda le ruote più grandi o più piccole. I dossi crescono con loro: ogni ruota ha la sua strada.",
+        "inradius": "Asse–lato",
+        "inradius_hint": "Dall’asse al centro di un lato, a; per il quadrato, metà del lato."
+      },
+      "figures": {
+        "side": "Lato",
+        "corner": "Asse–spigolo",
+        "bump_length": "Lunghezza di un dosso",
+        "bump_height": "Altezza di un dosso",
+        "arc": "Arco di un dosso",
+        "flat_bob": "Saliscendi su terreno piano",
+        "valley": "Angolo in una valle"
+      },
+      "model": {
+        "intro": "Una ruota che non striscia gira in ogni istante attorno al punto in cui tocca la strada. Perché l’asse avanzi in orizzontale, quel punto deve trovarsi proprio sotto di esso – e due cose devono combaciare: fin dove la ruota arriva sotto l’asse e quanto in basso si trova lì la strada.",
+        "reach": "Fin dove un lato arriva in verticale sotto l’asse quando la ruota è ruotata di φ dalla posizione in cui quel lato sta piatto in basso: a quando è piatto, di più quanto più la ruota si inclina verso uno spigolo.",
+        "road": "La strada: un dosso a forma di catenaria rovesciata, la curva di una catena appesa. Si misura dall’altezza dell’asse, x dal centro del dosso; lì la strada sta a una distanza a sotto l’asse, più in fuori più in basso.",
+        "roll": "Senza strisciare, si srotola tanto lato quanta strada si percorre: sul lato a·tan φ dal suo centro al punto di contatto, sulla strada l’arco a·sinh(x/a) dalla cima. Quindi tan φ = sinh(x/a), e allora la ruota arriva esattamente tanto in basso quanto sta la strada: a/cos φ = a·cosh(x/a). L’asse resta alla stessa altezza.",
+        "cut": "Un dosso finisce dove il suo arco è lungo mezzo lato. Lì la strada sale con l’angolo 180°/n, e due dossi si incontrano in una valle esattamente con l’angolo che la ruota ha a uno spigolo: lo spigolo ci entra mentre il lato successivo si appoggia. Per ogni poligono con lo stesso a è la stessa catenaria, solo tagliata più corta quanti più lati ha.",
+        "flat": "Su un terreno piano la ruota poggia su uno spigolo e si ribalta su di esso: l’asse percorre un arco di cerchio attorno a quello spigolo, tra a, quando un lato è piatto, e R, quando lo spigolo è proprio sotto di esso. Sale e scende di R − a – esattamente quanto è alto un dosso."
+      },
+      "symbols": {
+        "r": "fin dove la ruota arriva in verticale sotto l’asse",
+        "a": "dall’asse al centro di un lato (raggio inscritto); per il quadrato, metà del lato",
+        "phi": "rotazione della ruota dalla posizione con un lato piatto in basso",
+        "y": "altezza della strada misurata dall’asse; negativa: sotto",
+        "x": "punto della strada, dal centro del dosso",
+        "s": "lunghezza dell’arco dalla cima del dosso al punto x",
+        "x1": "metà della lunghezza di un dosso, dalla cima alla valle",
+        "n": "numero di lati della ruota",
+        "h": "altezza dell’asse sopra il terreno piano",
+        "R": "dall’asse a uno spigolo (raggio circoscritto)",
+        "xE": "punto dello spigolo su cui poggia la ruota"
+      },
+      "sweet": {
+        "reach": "Il trucco sta nella ruota stessa: fin dove arriva sotto l’asse dipende da quanto è inclinata. Con un lato piatto in basso sono {{inradius}} cm; appoggiata su uno spigolo, {{corner}} cm. Su un terreno piano l’asse sale e scende quindi di {{bob}} cm a ogni lato.",
+        "road": "La strada a dossi compensa proprio questo: dove la ruota arriva più in basso, la strada sta più in basso, esattamente di tanto. Ogni dosso è alto {{height}} cm – quanto l’asse salirebbe e scenderebbe su terreno piano – e lungo {{length}} cm. Il suo arco misura {{arc}} cm: esattamente un lato della ruota.",
+        "same": "Per il triangolo i conti tornano allo stesso modo, solo che la ruota non sta sulla sua strada: prima che uno spigolo raggiunga la sua valle, la oltrepassa e affonda di {{cut}} cm nel dosso successivo. Un vero triangolo resterebbe incastrato lì. Da quattro lati in su, niente della ruota si avvicina alla strada più del lato su cui rotola."
+      },
+      "chart": {
+        "hint": "La Sua ruota su due dossi: fin dove arriva sotto l’asse, a che altezza sta la strada sotto, e la somma delle due, l’altezza dell’asse – resta uguale. Tratteggiato: l’asse della stessa ruota su terreno piano.",
+        "reach": "Ruota sotto l’asse",
+        "road": "Strada",
+        "axle": "Asse sui dossi",
+        "flat": "Asse su terreno piano",
+        "height": "Altezza sopra le valli",
+        "along": "Percorso"
+      },
+      "computed": {
+        "system": "Qui non c’è nessuna equazione differenziale da risolvere: è tutta geometria, in formule chiuse. Per ogni posizione dell’asse la pagina calcola su quale dosso poggia la ruota, quanta parte del suo lato si è già srotolata, di quanto ha girato e a che altezza sta il suo asse. Che l’asse resti alla stessa altezza è un risultato, non un’ipotesi: l’altezza viene dall’altezza della strada e dalla posizione del lato, e su qualsiasi altra curva varierebbe.",
+        "drawing": "Il disegno posa ciascuna ruota separatamente sulla strada, quella anteriore dove Lei spinge il triciclo, quella posteriore un po’ più indietro, e tende il telaio tra i loro assi. Quando il triciclo va, avanza in modo uniforme, come se qualcuno pedalasse in modo uniforme. Se una ruota taglia la strada, la pagina lo verifica spigolo per spigolo: per ogni lato dritto cerca, sopra ogni dosso, il punto in cui gli si avvicina di più.",
+        "check": "I test della pagina verificano, per ruote da 3 a 12 lati, che l’asse resti alla stessa altezza sui dossi con una precisione di 10⁻¹⁴, che l’arco di un dosso, misurato lungo la strada disegnata, sia lungo quanto un lato, e che da quattro lati in su niente della ruota tagli la strada. Il calcolo avviene nel Suo browser, con le stesse formule del motore di calcolo del sito.",
+        "left_out": "Tralasciato: tutto tranne la geometria. La ruota non striscia mai, ruota e strada non cedono, e l’andatura è una pedalata uniforme, non un calcolo di forze. A velocità uniforme la ruota gira più in fretta sopra una cima che in una valle – il quadrato, in una valle, solo al 71 % –, e le gambe sui pedali dovrebbero compensarlo. E le ruote devono andare a tempo con la strada, con un lato su una cima o uno spigolo in una valle; una ruota posata fuori tempo non combacia da nessuna parte."
+      }
+    },
+    "checks": {
+      "cases": {
+        "wheels": {
+          "road": {
+            "title": "La strada per il quadrato",
+            "setting": "Il quadrato della pagina, con lati di 40 cm (20 cm dall’asse al lato), sui suoi dossi.",
+            "reads": "Una ruota quadrata rotola liscia se il terreno è fatto di catenarie rovesciate di forma regolare, della giusta grandezza e curvatura. Per il quadrato di lato 2 è la catenaria y = −cosh x, tagliata a x = ±sinh⁻¹ 1; per un poligono, y = −A·cosh(x/A) con A = r, il raggio inscritto.",
+            "why": "Verifica la strada che la pagina disegna: un dosso va da −a·sinh⁻¹ 1 a +a·sinh⁻¹ 1, quindi è lungo 2 · 20 cm · ln(1 + √2) = 35,25 cm. A mano sinh⁻¹ 1 si scrive ln(1 + √2); la pagina calcola arsinh(tan 45°).",
+            "step": "La fonte dà il quadrato di lato 2, cioè a = 1. Tutte le catenarie sono la stessa curva, solo ingrandita: per a = 20 cm è y = −a·cosh(x/a), tagliata a x = ±a·sinh⁻¹ 1, come dice la seconda formula della fonte con A = r = a."
+          },
+          "arc": {
+            "title": "Un arco lungo quanto un lato",
+            "setting": "Il quadrato della pagina sui suoi dossi.",
+            "reads": "Poiché ogni tratto di catenaria della strada è lungo esattamente quanto un lato del quadrato, gli spigoli rotolano sempre sui punti più bassi della strada e i centri dei lati sui più alti.",
+            "why": "Verifica che la ruota rotoli senza strisciare: la pagina misura l’arco della strada disegnata su un dosso, da valle a valle, come somma di molte corde corte – senza formula per l’arco, solo dalle altezze. È lungo 40 cm, come un lato, con una precisione di 10⁻⁹."
+          },
+          "level": {
+            "title": "L’asse resta alla stessa altezza",
+            "setting": "Il quadrato della pagina sui suoi dossi.",
+            "reads": "Ovunque si trovi la ruota lungo la strada, il suo centro è sempre alla stessa distanza sopra il tavolo. La circonferenza circoscritta di un quadrato passa per i quattro vertici; il suo raggio è R = ℓ/√2.",
+            "why": "Verifica l’altezza dell’asse in molti punti lungo due dossi, come la pagina posa la ruota: anche il punto che più si discosta sta a 28,28 cm, con una precisione di 10⁻¹².",
+            "step": "Con uno spigolo in una valle, lo spigolo sta proprio sotto l’asse, alla distanza del raggio circoscritto R = ℓ/√2 = 40 cm/√2 = 28,28 cm. Secondo la prima fonte questa distanza è ovunque la stessa."
+          },
+          "flat": {
+            "title": "Su terreno piano: su e giù",
+            "setting": "Il quadrato della pagina su terreno piano.",
+            "reads": "Il centro della circonferenza inscritta è il centro del quadrato, il suo raggio r = ℓ/2. La circonferenza circoscritta passa per i quattro vertici; il suo raggio è R = ℓ/√2.",
+            "why": "Verifica di quanto l’asse sale e scende su terreno piano mentre rotola un lato: 28,28 cm − 20 cm = 8,28 cm. Esattamente tanto sono alti i dossi della strada.",
+            "step": "Con un lato piatto sul terreno, l’asse sta sopra all’altezza del raggio inscritto ℓ/2; quando la ruota si ribalta su uno spigolo, quello spigolo passa una volta proprio sotto l’asse, alla distanza del raggio circoscritto ℓ/√2. La differenza è il saliscendi: ℓ/√2 − ℓ/2 = (√2 − 1)·a."
+          },
+          "hexagon": {
+            "title": "La strada per l’esagono",
+            "setting": "Un esagono, a 20 cm dall’asse al centro di un lato, sui suoi dossi.",
+            "reads": "Per un n-agono regolare la strada è la catenaria y = −A·cosh(x/A) con A = r = R·cot(π/n), r il raggio inscritto, ogni lato lungo 2R. Senza strisciare, gli archi di ruota e strada tra punti di contatto corrispondenti sono uguali. La lunghezza d’arco della catenaria è s = a·sinh(x/a). Le ruote possono essere qualsiasi poligono regolare tranne un triangolo.",
+            "why": "Verifica che la pagina tagli correttamente la strada per ogni poligono: un dosso dell’esagono è lungo a·ln 3 = 21,97 cm, meno dei 23,09 cm di un lato, perché la strada è curva.",
+            "step": "Mezzo lato è lungo R = a·tan 30° = a/√3 e rotola su mezzo dosso: a·sinh(x₁/a) = a/√3. Quindi x₁ = a·sinh⁻¹(1/√3) = a·ln(1/√3 + 2/√3) = a·ln √3, e il dosso intero è lungo 2x₁ = a·ln 3."
+          },
+          "triangle": {
+            "title": "Il triangolo resta incastrato",
+            "setting": "Un triangolo, a 20 cm dall’asse al centro di un lato, sui suoi dossi; il triciclo dove uno spigolo è più affondato in un dosso.",
+            "reads": "Il moto è regolare nel senso che il centro segue una retta; per il triangolo equilatero, però, non si potrebbe costruire un modello reale, perché i vertici resterebbero «incastrati» nei solchi. Le ruote possono essere qualsiasi poligono regolare tranne un triangolo.",
+            "why": "Verifica di quanto lo spigolo del triangolo affonda nel dosso successivo: 1,90 cm, quasi un decimo di a. La pagina cerca il punto più profondo spigolo per spigolo su tutta la ruota; a mano si segue solo il percorso dello spigolo anteriore, punto per punto su mezzo dosso.",
+            "step": "L’asse resta 2a sopra le valli (il raggio circoscritto del triangolo); la ruota è ruotata di φ, con tan φ = sinh(x/a) dalla lunghezza d’arco della catenaria. Lo spigolo anteriore sta allora a −30° − φ, a 2a dall’asse. Il dosso successivo ha la cima in 2x₁ con a·sinh(x₁/a) = a·√3, mezzo lato, quindi x₁ = a·ln(√3 + 2); sta a 2a − a·cosh((x − 2x₁)/a) sopra le valli. Quanto lo spigolo scende al massimo sotto di esso è il taglio."
+          }
+        }
+      },
+      "symbols": {
+        "wheels_y": "altezza della strada, misurata dall’asse",
+        "wheels_x": "punto della strada, dal centro di un dosso",
+        "wheels_a": "dall’asse al centro di un lato (raggio inscritto)",
+        "wheels_bump": "lunghezza di un dosso lungo la strada",
+        "wheels_arc": "lunghezza dell’arco di un dosso",
+        "wheels_side": "lato della ruota",
+        "wheels_axle": "altezza dell’asse sopra le valli",
+        "wheels_R": "dall’asse a uno spigolo (raggio circoscritto)",
+        "wheels_r": "dall’asse al centro di un lato (raggio inscritto)",
+        "wheels_bob": "saliscendi dell’asse su terreno piano",
+        "wheels_x1": "metà della lunghezza di un dosso, dalla cima alla valle",
+        "wheels_cut": "quanto lo spigolo affonda nel dosso successivo",
+        "wheels_corner_pos": "posizione dello spigolo anteriore",
+        "wheels_phi": "rotazione della ruota dalla posizione con un lato piatto in basso"
+      }
+    }
+  }
+}

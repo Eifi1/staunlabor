@@ -1,0 +1,204 @@
+{
+  "experiments": {
+    "inductor": {
+      "at": {
+        "build": "Una grande bobina di molte spire di filo è montata su un asse con una manovella. Due fili portano a uno strumento di misura con lo zero al centro.",
+        "turn": "Giri la manovella, e l'ago oscilla avanti e indietro, una volta da ciascun lato a ogni giro. Non c'è alcuna calamita: l'unica è la Terra.",
+        "axle": "L'asse si può orientare: verticale, orizzontale da nord a sud oppure da est a ovest. L'ago non oscilla ugualmente lontano in ogni caso."
+      },
+      "view": "La bobina sul suo asse sopra una rosa dei venti, con la manovella, la freccia del campo terrestre e le sue parti lungo l'asse e trasversali",
+      "play": {
+        "title": "Girare la manovella",
+        "hint": "Afferri la manovella e la giri in tondo, oppure imposti una velocità. Scelga un asse e guardi fin dove oscilla l'ago.",
+        "axle": "Asse",
+        "axle_vertical": "Verticale",
+        "axle_north_south": "Nord–sud",
+        "axle_east_west": "Est–ovest",
+        "axle_field": "Lungo il campo",
+        "north": "N",
+        "east": "E",
+        "south": "S",
+        "west": "O",
+        "meter": "Lo strumento, con lo zero al centro, fino a ±{{range}} mA",
+        "crank": "Manovella",
+        "crank_at": "{{speed}} giri al secondo",
+        "scope": "La tensione della bobina negli ultimi quattro secondi, fino a ±{{range}} mV",
+        "caption": "In alto la bobina, vista da sud-ovest e dall'alto. B è il campo terrestre, B⊥ la sua parte trasversale all'asse – solo questa attraversa mai la bobina –, tratteggiata la parte lungo l'asse. Sotto, lo strumento, la manovella da girare e la tensione degli ultimi quattro secondi, fino a ±{{range}} mV.",
+        "speed": "Velocità",
+        "turns_unit": "giri/s",
+        "speed_hint": "Giri al secondo, costanti. Se lascia la manovella, continua a girare alla velocità con cui l'ha girata per ultimo.",
+        "azimuth": "Direzione dell'asse",
+        "azimuth_hint": "Misurata da nord verso est: a 0° l'asse è nord–sud, a 90° est–ovest.",
+        "dip": "Inclinazione dell'asse",
+        "dip_hint": "Quanto l'estremità dell'asse punta sotto l'orizzontale nella sua direzione: a 0° è orizzontale, a 90° verticale; in negativo l'estremità si alza.",
+        "status_vertical": "Asse verticale: la bobina taglia la parte orizzontale del campo, {{b}} µT.",
+        "status_north_south": "Asse nord–sud: la bobina taglia la parte verticale del campo e quella piccola verso est, {{b}} µT.",
+        "status_east_west": "Asse est–ovest: la bobina taglia la parte verso nord e quella verticale, {{b}} µT – quasi tutto il campo.",
+        "status_field": "Asse lungo il campo: la bobina non ne taglia nulla, e l'ago resta fermo.",
+        "status_own": "Trasversali a questo asse ci sono {{b}} µT dei {{total}} µT del campo.",
+        "off_scale": "L'ago va a fondo scala: la corrente supera la portata dello strumento.",
+        "voltage": "Tensione",
+        "current": "Corrente",
+        "across": "Campo trasversale all'asse",
+        "peak": "Tensione massima",
+        "swing": "Oscillazione dell'ago",
+        "verdict": "Est–ovest: trasversali a questo asse ci sono {{eastWest}} µT, quasi tutto il campo di {{total}} µT. Nord–sud sono {{northSouth}} µT, verticale solo {{upright}} µT: a Winterthur il campo terrestre punta più verso il basso che verso nord."
+      },
+      "change": {
+        "title": "Cambiare la bobina e lo strumento",
+        "hint": "Più spire e una bobina più grande danno più tensione. L'ago ha un ritmo tutto suo.",
+        "turns": "Spire",
+        "turns_hint": "Più spire, più tensione – ma anche più filo e più resistenza.",
+        "diameter": "Diametro della bobina",
+        "diameter_hint": "La tensione cresce con l'area, quindi con il quadrato del diametro; il filo solo con il diametro.",
+        "period": "Periodo proprio dell'ago",
+        "period_hint": "Il tempo che l'ago impiegherebbe, senza smorzamento, per un'andata e ritorno. Un ago lento non segue una manovella veloce."
+      },
+      "figures": {
+        "area": "Area di tutte le spire",
+        "resistance": "Resistenza del circuito",
+        "best": "Velocità migliore",
+        "best_swing": "Oscillazione massima",
+        "brake": "Freno della Terra",
+        "power": "Potenza della mano"
+      },
+      "chart": {
+        "swing": "Oscillazione dell'ago",
+        "peak": "Tensione massima",
+        "speed": "Velocità",
+        "speed_caption": "La tensione cresce con la velocità, l'oscillazione no: l'ago oscilla di più quando la manovella gira al suo stesso ritmo.",
+        "dip": "Inclinazione dell'asse verso nord",
+        "dip_caption": "Un giro al secondo, l'asse inclinato nel piano verso cui punta la bussola: zero dove si trova lungo il campo, a 63,6°."
+      },
+      "model": {
+        "intro": "Le spire della bobina abbracciano una parte del campo terrestre, il suo flusso. Quando la bobina gira, il flusso cambia – e ogni variazione del flusso spinge una tensione lungo il filo (Faraday).",
+        "flux": "Attraverso la bobina passa solo la parte del campo trasversale all'asse, B⊥; la parte lungo l'asse resta sempre nel suo piano. Con la bobina perpendicolare a B⊥, la attraversa tutta; un quarto di giro dopo, per niente.",
+        "faraday": "La tensione è la variazione del flusso. A velocità costante è una sinusoide, massima dove il flusso cambia più in fretta: proprio quando nessun campo attraversa la bobina.",
+        "field": "Il campo terrestre a Winterthur misura 48,4 µT e punta ripido verso il suolo: 63,6° sotto l'orizzontale, verso nord, 3,7° a est del nord geografico (World Magnetic Model 2025, per il 3 dicembre 2026). La sua parte orizzontale è di 21,5 µT, quella verticale di 43,4 µT; verso est 1,4 µT.",
+        "axles": "Trasversale all'asse resta ciò che rimane del campo togliendo la parte lungo l'asse. Un asse verticale taglia la parte orizzontale, √(X² + Y²) = 21,5 µT; un asse nord–sud quella verticale e quella verso est, √(Y² + Z²) = 43,4 µT; un asse est–ovest quella verso nord e quella verticale, √(X² + Z²) = 48,4 µT, il 99,96 % dell'intero campo.",
+        "build": "Le misure dell'esposizione non sono pubblicate e qui sono ipotizzate: 300 spire di filo di rame da 1 mm su un anello di 1,0 m di diametro, 236 m² di area in tutto. Il filo ha 20,2 Ω, lo strumento 40 Ω e una portata di ±1 mA. A un giro al secondo la bobina dà al massimo 31,8 mV in verticale, 64,3 mV nord–sud e 71,7 mV est–ovest; allora scorrono 1,19 mA.",
+        "current": "La corrente è la tensione divisa per la resistenza dell'intero circuito: il filo della bobina e lo strumento.",
+        "needle": "L'ago è un piccolo pendolo su una molla, smorzato. Ipotesi: senza smorzamento andrebbe avanti e indietro una volta al secondo, ed è smorzato a 0,7 dello smorzamento critico, come uno strumento che si assesta in fretta e senza oscillare.",
+        "swing": "La corrente tira l'ago, la molla lo riporta indietro, lo smorzamento lo frena. A velocità costante oscilla al ritmo della manovella, fin dove dice la seconda formula.",
+        "needle_numbers": "Est–ovest a un giro al secondo l'ago percorre l'85 % della sua portata, un quarto di periodo dietro la corrente; in verticale il 38 %, nord–sud il 76 %.",
+        "brake": "La corrente fa della bobina stessa una calamita, e il campo terrestre la fa ruotare – contro la manovella (Lenz). Così la mano paga il calore nel filo: est–ovest a un giro al secondo con al massimo 13,6 µN·m, 43 µW in media. È minuscolo."
+      },
+      "symbols": {
+        "phi": "flusso attraverso tutte le spire",
+        "n": "spire",
+        "a": "area di una spira",
+        "b_perp": "parte del campo terrestre trasversale all'asse",
+        "theta": "angolo della bobina, contato dalla posizione perpendicolare a B⊥",
+        "u": "tensione della bobina",
+        "omega": "velocità angolare della manovella",
+        "t": "tempo",
+        "u0": "tensione massima",
+        "b": "campo terrestre",
+        "u_hat": "direzione dell'asse",
+        "xyz": "parti del campo terrestre verso nord, verso est e verso il basso",
+        "i": "corrente",
+        "r": "resistenza dell'intero circuito",
+        "rho": "resistività del rame",
+        "d_coil": "diametro della bobina",
+        "d_wire": "spessore del filo",
+        "r_meter": "resistenza dello strumento",
+        "s": "posizione dell'ago, come frazione della portata",
+        "omega_n": "pulsazione propria dell'ago",
+        "zeta": "smorzamento, come frazione di quello critico",
+        "i_fs": "corrente fino al fondo scala",
+        "s_hat": "oscillazione dell'ago",
+        "i0": "corrente massima",
+        "tau": "momento torcente del campo terrestre attorno all'asse",
+        "mu": "momento magnetico della bobina",
+        "n_hat": "direzione perpendicolare alla bobina",
+        "p": "potenza media della mano",
+        "b_ab": "parti del campo trasversali all'asse: quella orizzontale e quella perpendicolare a essa",
+        "theta_dot": "quanto velocemente gira la manovella",
+        "v": "velocità dell'ago",
+        "h": "passo temporale",
+        "delta": "inclinazione dell'asse verso nord, nel piano della bussola",
+        "incl": "inclinazione del campo terrestre"
+      },
+      "computed": {
+        "system": "La tensione segue direttamente dal flusso per ogni angolo della manovella, anche quando la Sua mano gira in modo irregolare. L'ago la pagina lo calcola passo dopo passo: la sua posizione e la sua velocità, due numeri, nel Suo browser con le stesse regole del calcolo della pagina.",
+        "step": "Runge–Kutta classico, ogni passo al massimo di 1 ms. All'interno di un fotogramma la manovella gira in modo uniforme dall'angolo dov'era a quello in cui l'ha portata la Sua mano.",
+        "check": "A velocità costante l'ago si assesta dopo qualche secondo sull'oscillazione della formula: dopo 20 s con una precisione di 10⁻¹⁰.",
+        "left_out": "Tralasciato: l'induttanza della bobina, 0,24 H – a un giro al secondo ritarderebbe la corrente di 1,4°; la tensione che lo strumento genera da sé quando il suo ago oscilla; l'attrito dei cuscinetti; le variazioni giornaliere del campo terrestre e il ferro vicino, che lo devia."
+      },
+      "sweet": {
+        "trick": "Il trucco: una bobina che gira attorno al campo stesso non ne taglia nulla. Inclini l'asse nel piano verso cui punta la bussola finché l'ago resta fermo: allora è lungo il campo, a Winterthur 63,6° sotto l'orizzontale verso nord, 3,7° a est del nord. Così un tempo si misurava l'inclinazione del campo terrestre, con un induttore terrestre.",
+        "dip": "Nel piano della bussola, la parte trasversale all'asse è l'intero campo per il seno dell'angolo tra asse e campo.",
+        "numbers": "Orizzontale, l'asse lì taglia solo la parte verticale, 43,4 µT. Con l'estremità nord sollevata di 26,4°, trasversale al campo, taglia tutti i 48,4 µT e dà 71,7 mV a un giro al secondo.",
+        "speed": "E più veloce non è sempre meglio. La tensione cresce con la velocità, ma l'ago ha un ritmo tutto suo: oscilla di più quando la manovella fa un giro al secondo, l'85 % in est–ovest. A mezzo giro e a due giri al secondo oscilla ugualmente lontano, il 58 %, a quattro solo il 30 % – con quattro volte la tensione."
+      }
+    },
+    "checks": {
+      "cases": {
+        "inductor": {
+          "peak": {
+            "title": "La tensione sull'asse verticale",
+            "setting": "L'asse verticale, un giro al secondo; la tensione massima durante un giro.",
+            "reads": "Una bobina di N spire di area A, fatta girare uniformemente a ω in un campo B, dà ε = N·B·A·ω·sin ωt, al massimo ε₀ = N·A·B·ω. Attorno a un asse verticale, B è la parte orizzontale del campo terrestre, a Winterthur 21509 nT secondo il World Magnetic Model, sviluppato insieme al British Geological Survey.",
+            "why": "Verifica la tensione della pagina rispetto a Faraday e al campo terrestre: a mano 31,84 mV, sulla pagina 1,8·10⁻⁶ in meno, perché la pagina prende le tre parti del campo che il calcolatore arrotonda al nanotesla intero."
+          },
+          "east_west": {
+            "title": "L'asse est–ovest",
+            "setting": "L'asse orizzontale da est a ovest, un giro al secondo.",
+            "reads": "Trasversali a un asse est–ovest ci sono la parte del campo verso nord, X, e quella verso il basso, Z: B⊥ = √(X² + Z²), la tensione massima N·A·B⊥·ω.",
+            "why": "Verifica quale parte del campo la pagina assegna a un asse: a mano 71,70 mV, la pagina uguale. Se l'asse fosse nord–sud, sarebbero 64,3 mV.",
+            "step": "La prima fonte dà la tensione per un campo trasversale all'asse. La seconda scompone il campo terrestre in X verso nord, Y verso est e Z verso il basso. Lungo un asse est–ovest c'è solo Y; trasversali a esso restano X e Z, perpendicolari tra loro. I loro valori li dà la terza."
+          },
+          "dip": {
+            "title": "Dove l'ago resta fermo",
+            "setting": "L'asse nel piano verso cui punta la bussola, 3,7° a est del nord, inclinato verso nord finché la tensione scompare.",
+            "reads": "Un induttore terrestre misura l'inclinazione del campo terrestre: la sua bobina girevole viene disposta in modo che il suo asse sia parallelo al campo, cosa che si riconosce dalla scomparsa della tensione alternata. Il World Magnetic Model dà 63,644° per Winterthur.",
+            "why": "Verifica la direzione del campo sulla pagina: la sua tensione cambia segno a 63,6434°, a 10⁻⁵ dai 63,644° arrotondati ai millesimi."
+          },
+          "needle": {
+            "title": "L'oscillazione dell'ago",
+            "setting": "L'asse est–ovest, un giro al secondo; l'ago dopo 20 s, quando il suo avvio si è estinto.",
+            "reads": "Un oscillatore smorzato, spinto con sin(ωt), una volta estinto l'avvio oscilla con l'ampiezza F₀/(m·Z_m·ω). In uno strumento di misura la deviazione è proporzionale alla corrente, e uno smorzamento fa assestare l'ago in fretta.",
+            "why": "Verifica l'ago al passo della pagina: a mano l'85,12 % della portata, l'ago della pagina uguale a meno di 2·10⁻¹¹.",
+            "step": "Per l'ago F₀/m = ω₀²·I₀/I_fs: una corrente costante I lo tiene a I/I_fs. I₀ è la tensione massima del caso precedente divisa per la resistenza del circuito: il filo, secondo il rame della terza fonte, 20,16 Ω, e lo strumento, 40 Ω."
+          },
+          "energy": {
+            "title": "La mano paga il calore",
+            "setting": "L'asse est–ovest, due giri al secondo, per dieci giri.",
+            "reads": "La corrente fa della bobina un dipolo magnetico μ = N·I·A·n̂, e il campo lo fa ruotare con τ = μ × B. Secondo Lenz questo si oppone alla rotazione: il lavoro della mano contro questo momento è il calore nel filo.",
+            "why": "Verifica il momento frenante della pagina rispetto al calore: a mano 0,854 mJ in 5 s, il lavoro della mano lo stesso a meno di 10⁻¹⁵.",
+            "step": "La prima fonte dà il momento della bobina e il momento torcente del campo, la seconda dice che la tensione indotta si oppone al moto. La tensione U₀·sin ωt spinge la corrente U/R; il suo quadrato vale in media la metà di quello del picco, quindi il calore è U₀²/(2R) per 5 s."
+          }
+        }
+      },
+      "symbols": {
+        "inductor_eps": "tensione della bobina",
+        "inductor_eps0": "tensione massima",
+        "inductor_N": "spire",
+        "inductor_A": "area di una spira",
+        "inductor_B": "campo magnetico trasversale all'asse",
+        "inductor_omega": "velocità angolare",
+        "inductor_t": "tempo",
+        "inductor_Bperp": "parte del campo terrestre trasversale all'asse",
+        "inductor_X": "campo terrestre verso nord",
+        "inductor_Z": "campo terrestre verso il basso",
+        "inductor_Btotal": "campo terrestre intero",
+        "inductor_delta": "inclinazione dell'asse verso nord",
+        "inductor_incl": "inclinazione del campo terrestre",
+        "inductor_s": "oscillazione dell'ago, come frazione della portata",
+        "inductor_I0": "corrente massima",
+        "inductor_Ifs": "corrente fino al fondo scala",
+        "inductor_omega0": "pulsazione propria dell'ago",
+        "inductor_zeta": "smorzamento, come frazione di quello critico",
+        "inductor_Zm": "modulo dell'impedenza dell'ago, per massa",
+        "inductor_mu": "momento magnetico della bobina",
+        "inductor_current": "corrente",
+        "inductor_n": "direzione perpendicolare alla bobina",
+        "inductor_tau": "momento torcente del campo",
+        "inductor_W": "lavoro della mano, uguale al calore nel filo",
+        "inductor_theta": "angolo della bobina",
+        "inductor_R": "resistenza del circuito",
+        "inductor_T": "durata"
+      }
+    }
+  }
+}

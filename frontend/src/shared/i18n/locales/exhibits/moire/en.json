@@ -1,0 +1,142 @@
+{
+  "experiments": {
+    "moire": {
+      "at": {
+        "sheets": "Two clear sheets, each printed with fine black lines a millimetre apart, lie on each other on a light box.",
+        "turn": "Turn the top one by a few degrees: broad dark bands appear, many lines wide, running nearly across the lines. Turn it a little further and they crowd together and swing round.",
+        "slide": "Slide the top sheet by a hair, and the bands run across it, far further than the sheet has moved."
+      },
+      "view": "The two sheets of lines on the light box: the bottom one square, the top one a disc with a knob and a grip",
+      "play": {
+        "title": "Two sheets of lines",
+        "hint": "Turn the top sheet by its orange knob, slide it by the grip in its middle, or use the sliders. A switch marks where the dark bands should lie.",
+        "angle": "Turn of the top sheet",
+        "angle_hint": "Counter-clockwise against the bottom sheet's lines.",
+        "slide": "Slide across its lines",
+        "slide_hint": "How far the top sheet's middle lies from the bottom sheet's, across its own lines.",
+        "caption": "The bottom sheet fills the square, the top one is the disc. Only the lines are drawn; the broad bands are what your eye makes of them. Fine lines may shimmer a little: your screen's pixels are a grid too.",
+        "predicted": "Mark the predicted dark bands",
+        "predicted_hint": "Dashed lines where the formula puts the middle of each dark band.",
+        "back": "Top sheet back to the middle",
+        "status_bands": "Dark bands, {{spacing}} mm apart.",
+        "status_none": "No bands: the lines lie on each other alike everywhere.",
+        "narrow": "These bands are hardly wider than the lines, less than three line spacings: the eye sees no broad bands, and the picture seen from afar no longer holds.",
+        "speedup": "Slide the top sheet by one of its lines, {{line}} mm, and every band moves on by a whole band, {{spacing}} mm: {{speedup}} times as far."
+      },
+      "figures": {
+        "spacing": "Band spacing",
+        "angle": "Bands to the lines",
+        "speedup": "Bands run further by"
+      },
+      "change": {
+        "title": "Change the sheets",
+        "hint": "Print the lines of one sheet or the other closer together or further apart.",
+        "bottom": "Line spacing, bottom sheet",
+        "bottom_hint": "From the middle of one line to the next.",
+        "top": "Line spacing, top sheet",
+        "top_hint": "Unequal spacings make bands even with the sheets parallel."
+      },
+      "model": {
+        "intro": "At each place the eye sees how the lines of the two sheets lie on each other: line on line, and the gaps let the light through; line on gap, and it is dark.",
+        "shift": "How far apart the two sheets' lines lie at a place, counted in lines. Where δ is a whole number, lines lie on lines: a pale band. Where it is a half, each sheet's lines cover the other's gaps: a dark band.",
+        "light": "The light seen from afar, averaged over a few lines: the share of a gap that lies over a gap. Each sheet's lines are as wide as its gaps, so it is half the light box's light in a pale band and none in a dark one.",
+        "spacing": "From one dark band to the next, δ changes by one. Where the sheets are nearly alike it changes slowly, and the bands lie far apart.",
+        "special": "Two cases of it: sheets alike, turned by θ; and parallel sheets of two spacings. There the bands come as often as the two sheets' lines a metre differ: the beat of the two, as two tuning forks beat |f₁ − f₂| times a second.",
+        "speedup": "Slide the top sheet by one of its lines, and δ grows by one everywhere: every band moves on by a whole band. The bands run D/a₂ times as far as the sheet."
+      },
+      "symbols": {
+        "delta": "how far apart the two sheets' lines lie, in lines",
+        "x": "across the bottom sheet's lines, from its middle",
+        "xp": "across the top sheet's lines, from its middle",
+        "a1": "line spacing of the bottom sheet",
+        "a2": "line spacing of the top sheet",
+        "t": "light seen from afar, as a share of the light box's",
+        "n": "the whole number nearest δ",
+        "d": "from one dark band to the next",
+        "theta": "turn of the top sheet",
+        "a": "line spacing of both sheets",
+        "per_m": "lines a metre of the two sheets",
+        "vb": "speed of the bands, across them",
+        "vf": "speed of the top sheet, across its lines"
+      },
+      "sweet": {
+        "bands": "The trick: the bands are printed nowhere. With the top sheet turned by 5°, its lines drift away from the bottom sheet's by a whole line only every 11.5 mm. There the bands lie: 11.5 times as far apart as the lines, at 87.5° to them, nearly across.",
+        "beats": "Lay two sheets parallel, one with lines 1 mm apart, 1000 a metre, the other 1.25 mm apart, 800 a metre. The bands come 200 times a metre, every 5 mm: the difference. It is the arithmetic of two tuning forks a little apart, which beat |f₁ − f₂| times a second – beats in space.",
+        "speedup": "And the bands race: slide the top sheet by one line, 1 mm, and every band moves on by a whole band, 11.5 mm. Turn it from 5° to 6°, and the bands close up from 11.5 to 9.6 mm apart; at 1° they lie 57.3 mm apart. The smaller the difference between the sheets, the broader the bands and the faster they run – which is how moiré makes the smallest strains visible."
+      },
+      "chart": {
+        "hint": "The band spacing against the turn, for your two sheets; your turn is marked.",
+        "spacing": "Band spacing",
+        "angle": "Turn of the top sheet",
+        "now": "now"
+      },
+      "computed": {
+        "system": "There is no equation to solve here, and nothing runs in time: the light at each place is a closed formula of how the two sheets lie. Where the dark bands lie, how far apart, at which angle and how far they run, the page computes in your browser, with the same formulas as the site's engine.",
+        "drawing": "The drawing shows the lines themselves, each as wide as the gap beside it, the top sheet's turned and slid as you set it. No band is drawn: what you see as bands is your eye's averaging, as at the exhibit. The dashed lines are the formula's, laid over the drawing to compare.",
+        "check": "The page's tests blur the light through both sheets' lines over a millimetre, as an eye a step back does, and find it within a thousandth of the light seen from afar that the formula gives. They search for the darkest places along lines across the bands and compare their spacing with the formula – for sheets turned, parallel, alike and slid.",
+        "left_out": "Left out: the eye's averaging is taken as ideal. Where the bands are not much wider than the lines, less than three line spacings, there are no broad bands, and the page says so. Moirés of higher order, where every second or third line meets one (spacings near 2:1 or 3:2), are not in the formula; the sliders keep the spacings within 0.8 to 1.25 mm, where they stay faint. Also left out: the gap between the sheets, which shifts one against the other when looked at from a slant; ink not quite black and sheets not quite clear; and your screen's grid of pixels, which the drawing lies on."
+      }
+    },
+    "checks": {
+      "cases": {
+        "moire": {
+          "rotated": {
+            "title": "Turned: the bands' spacing and direction",
+            "setting": "The exhibit: two sheets with lines 1 mm apart, the top one turned by 5°; the dark bands along a line across them.",
+            "reads": "Two patterns of the same step p, the second turned by α: the pale lines make α/2 with the perpendicular of each pattern's lines and lie D = (p/2)/sin(α/2) apart.",
+            "why": "Checks spacing and direction together: the page's dark bands are searched for along the line the source lays across them, and lie 11.463 mm apart. Bands turned the wrong way would come out wider along it."
+          },
+          "parallel": {
+            "title": "Parallel sheets of two spacings",
+            "setting": "Two parallel sheets, lines 1 mm and 1.05 mm apart; the dark bands along a line across the lines.",
+            "reads": "With steps p and p + δp, the lines drift apart by δp from line to line; from one dark zone to the next it is 2d = p²/δp + p.",
+            "why": "Checks that the page counts the drift between the lines, not the lines: 20 + 1 = 21 mm, where the 21st line of the first sheet meets the 20th of the second."
+          },
+          "speedup": {
+            "title": "Slid: the bands run",
+            "setting": "As above; the top sheet slid by 0.01 mm across its lines, the dark band near the middle before and after.",
+            "reads": "Slid by one of its lines, the top sheet gives the same picture again, so the bands have moved by one band: they run p_b/(p_b − p_r) times as fast, the other way when the top sheet's lines are the further apart.",
+            "why": "Checks speed and direction: the band moves 0.2 mm while the sheet moves 0.01 mm, 20 times as far and the other way: −20."
+          },
+          "inclined": {
+            "title": "Two spacings, turned",
+            "setting": "Lines 1 mm apart under lines 1.1 mm apart, the top sheet turned by 10°; the dark bands along a line across them.",
+            "reads": "For lines T_b and T_r apart at the inclinations α_b and α_r, the bands run at α_m and lie T_m apart: the general formula both cases above come from.",
+            "why": "Checks the case the sliders reach most often, two spacings and a turn at once: the bands lie 5.279 mm apart, at 56.4° to the bottom sheet's lines."
+          },
+          "beat": {
+            "title": "Beats in space",
+            "setting": "Two parallel sheets, lines 1 mm and 1.25 mm apart: 1000 and 800 lines a metre; the dark bands counted along 10 cm.",
+            "reads": "Two patterns sin(k₁x) and sin(k₂x) printed over each other give sin(Ax)·cos(Bx) with B = (k₁ − k₂)/2. Two tones of f₁ and f₂ beat f₁ − f₂ times a second.",
+            "why": "Checks that the bands are the beats of the lines: 200 dark bands a metre, one every 5 mm, the difference of 1000 and 800.",
+            "step": "In the first source the two patterns' sum is sin(Ax) under the envelope cos(Bx). As the second source says of beats, the envelope is perceived at twice its frequency: a band every π/B = 2π/|k₁ − k₂| along x. With k = 2π/a that is |1/a₁ − 1/a₂| bands a metre – the f₁ − f₂ of two tones, with lines a metre for vibrations a second. The page's lines are black and clear, not waves of grey; their dark bands come as often."
+          }
+        }
+      },
+      "symbols": {
+        "moire_D": "band spacing",
+        "moire_p": "line spacing of a pattern",
+        "moire_alpha": "angle the second pattern is turned by",
+        "moire_2d": "from one dark zone to the next",
+        "moire_dp": "how much further apart the second pattern's lines are",
+        "moire_vm": "speed of the moiré bands",
+        "moire_vr": "speed of the revealing, top sheet",
+        "moire_pm": "spacing of the moiré bands",
+        "moire_pb": "line spacing of the bottom sheet",
+        "moire_pr": "line spacing of the top sheet",
+        "moire_Tm": "band spacing, across the bands",
+        "moire_Tb": "line spacing of the bottom sheet, across its lines",
+        "moire_Tr": "line spacing of the top sheet, across its lines",
+        "moire_ab": "inclination of the bottom sheet's lines",
+        "moire_ar": "inclination of the top sheet's lines",
+        "moire_am": "inclination of the bands",
+        "moire_f3": "grey of the two patterns printed over each other",
+        "moire_k12": "how fast each pattern's grey changes (wavenumbers)",
+        "moire_AB": "mean and half the difference of k₁ and k₂",
+        "moire_x": "place along the patterns",
+        "moire_f12": "frequencies of the two tones",
+        "moire_a12": "line spacings of the two sheets"
+      }
+    }
+  }
+}

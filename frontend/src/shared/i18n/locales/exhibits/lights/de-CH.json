@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "lights": {
+      "at": {
+        "ring": "Sieben Lampen stehen im Kreis, unter jeder eine Taste. Eine Taste schaltet ihre eigene Lampe und die beiden daneben um: Was brennt, geht aus, was dunkel ist, geht an.",
+        "goal": "Die Lampen beginnen in irgendeinem Muster. Ziel ist, alle sieben anzuzünden oder alle sieben zu löschen.",
+        "guess": "Bevor Sie drücken: Wie viele Tasten braucht der Anfang, und spielt es eine Rolle, in welcher Reihenfolge Sie sie drücken?"
+      },
+      "view_board": "Die Lampen und ihre Tasten, im Kreis oder im Gitter",
+      "view_trick": "Sieben Lampen mit fünf gedrückten Tasten, sechs mit vier, und wie oft jede Lampe umgeschaltet wird",
+      "key_one": "Taste {{k}}, einmal gedrückt",
+      "key_other": "Taste {{k}}, {{count}}-mal gedrückt",
+      "play": {
+        "title": "Lampen und Tasten",
+        "hint": "Tippen Sie auf eine Taste: Ihre Lampe und die Lampen daneben schalten um. Die Zahl auf einer Taste zählt, wie oft sie gedrückt wurde.",
+        "caption_ring": "Aussen die Lampen, von oben an nummeriert, innen unter jeder Lampe ihre Taste; eine Taste unter dem Zeiger zeigt die drei Lampen, die sie schaltet. Umrahmt: die Tasten, die mit den wenigsten Drücken zum Ziel führen.",
+        "caption_grid": "Jedes Feld ist eine Lampe mit ihrer Taste; eine Taste schaltet ihr Feld und die Felder darüber, darunter, links und rechts. Umrahmt: die Tasten, die mit den wenigsten Drücken zum Ziel führen.",
+        "shape": "Brett",
+        "shapes": {
+          "ring": "Kreis",
+          "grid": "Gitter"
+        },
+        "goal": "Ziel",
+        "goals": {
+          "on": "alle an",
+          "off": "alle aus"
+        },
+        "size_ring": "Lampen im Kreis",
+        "size_ring_hint": "Von 3 bis 30. Ist ihre Zahl durch drei teilbar, ist nur ein Viertel der Anfänge lösbar.",
+        "size_grid": "Lampen pro Seite",
+        "size_grid_hint": "Von 2 × 2 bis 9 × 9. Bei 5 × 5 ist ein Viertel der Anfänge lösbar.",
+        "show": "Tasten zeigen",
+        "show_hint": "Umrahmt die wenigsten Tasten, die zum Ziel führen.",
+        "solve": "Lösen",
+        "again": "Nochmals",
+        "new": "Neuer Anfang",
+        "lit": "Lampen an",
+        "of": "von {{n}}",
+        "fewest": "Wenigste Tastendrücke zum Ziel",
+        "other": "zu «{{goal}}»: {{k}}",
+        "made": "Tastendrücke bisher",
+        "odd": "ungerade oft gedrückte Tasten: {{k}}",
+        "ways": "Tastenwahlen zum Ziel",
+        "rank": "Rang {{r}}",
+        "share": "Lösbare Anfänge",
+        "starts": "{{some}} von {{all}}",
+        "status": {
+          "done_on": "Alle {{n}} Lampen an. Tastendrücke: {{made}}.",
+          "done_off": "Alle {{n}} Lampen aus. Tastendrücke: {{made}}.",
+          "open_one": "{{lit}} von {{n}} Lampen an. Das Ziel ist einen Tastendruck entfernt.",
+          "open_other": "{{lit}} von {{n}} Lampen an. Das Ziel ist {{fewest}} Tastendrücke entfernt.",
+          "stuck": "{{lit}} von {{n}} Lampen an: Von hier führt keine Tastenwahl zum Ziel. Auf diesem Brett sind nur {{share}} % aller Anfänge lösbar."
+        }
+      },
+      "trick": {
+        "seven": "Sieben Lampen",
+        "six": "Sechs Lampen",
+        "caption": "Links: die fünf farbigen Tasten je einmal gedrückt; die Zahl auf einer Lampe zählt, wie oft sie umgeschaltet wird, und nur eine ungerade Zahl ändert sie. Rechts: vier Tasten gedrückt, jede Lampe zweimal umgeschaltet, nichts ändert sich."
+      },
+      "sweet": {
+        "trick": "Eine Taste schaut nicht auf die Lampen, sie schaltet sie um. Es zählt also nur, wie oft jede Lampe umgeschaltet wird, und davon nur, ob gerade oder ungerade oft. Eine zweimal gedrückte Taste schaltet ihre Lampen zurück; dieselben Tastendrücke in beliebiger Reihenfolge schalten jede Lampe gleich oft. Es kommt nur darauf an, welche Tasten ungerade oft gedrückt wurden.",
+        "numbers": "Bei sieben Lampen schalten die fünf Tasten ausser den beiden, die zwei Plätze links und rechts einer Lampe stehen, diese Lampe dreimal und jede andere zweimal um: Nur sie ändert sich. Jede Lampe lässt sich einzeln richtigstellen, also ist jeder der 128 Anfänge lösbar, auf genau eine Art. Bei sechs Lampen schalten die Tasten 1, 2, 4 und 5 jede Lampe zweimal um und ändern nichts; keine Lampe lässt sich allein ändern, und nur 16 der 64 Anfänge sind lösbar."
+      },
+      "model": {
+        "intro": "Eine brennende Lampe ist 1, eine dunkle 0, und Umschalten zählt 1 dazu, mit 1 + 1 = 0: Rechnen mit zwei Werten, modulo 2. So haben Anderson und Feil das 5 × 5-Gitter gelöst (Mathematics Magazine, 1998); der Kreis der sieben geht gleich.",
+        "adding": "Nach den Tastendrücken sind die Lampen der Anfang plus das Muster jeder Taste, so oft sie gedrückt wurde. Beim Addieren spielt die Reihenfolge keine Rolle, und zweimal dasselbe Muster ist nichts: Jede Taste zählt einmal oder gar nicht.",
+        "boards": "Im Kreis (links) schalten eine Lampe ihre eigene Taste und die beiden daneben, rund um den Kreis; im Gitter (rechts) ihre eigene und bis zu vier Nachbarn, Tasten jenseits des Rands fallen weg. So oder so ist A symmetrisch: Taste j schaltet Lampe i genau dann, wenn Taste i Lampe j schaltet.",
+        "goal": "Die zu drückenden Tasten lösen N Gleichungen mit zwei Werten: die Änderung vom Anfang zum Ziel, g lauter Einsen für «alle an» und lauter Nullen für «alle aus».",
+        "goal_numbers": "Der erste Anfang der Seite, aus dem Startwert 5: die Lampen 3 und 5 an. Die Tasten 2, 4 und 6 zünden alle sieben an; die anderen vier, 1, 3, 5 und 7, löschen alle sieben.",
+        "count": "r, der Rang von A, ist die Zahl der Tasten, die unabhängig voneinander wirken; d = N − r unabhängige Tastenwahlen ändern nichts, die stillen Muster. Von den 2^N Anfängen sind darum nur 2^r lösbar, ein Anteil 2^−d, und jeder davon mit 2^d Tastenwahlen.",
+        "test": "Ein Anfang ist genau dann lösbar, wenn jedes stille Muster eine gerade Zahl der Lampen abdeckt, die sich ändern müssen (Satz 1 von Anderson und Feil, da A symmetrisch ist): Jede Taste schaltet eine gerade Zahl der Lampen eines stillen Musters, eine ungerade Zahl lässt sich darum nie richtigstellen.",
+        "grid_numbers": "5 × 5: Rang 23, zwei stille Muster und ihre Summe; 2²³ = 8 388 608 der 33 554 432 Anfänge sind lösbar, ein Viertel, jeder auf vier Arten. Die Anordnung f von Anderson und Feil braucht 6 Tastendrücke, die wenigsten ihrer vier Arten; von «alle an» zu «alle aus» braucht es 15, so viele wie der schwierigste Anfang (Jaap's Puzzle Page). Bei 4 × 4 ist d = 4, ein Sechzehntel der Anfänge; bei 9 × 9 ist d = 8, einer von 256, und von «alle an» zu «alle aus» gibt es 256 Arten.",
+        "ring": "Im Kreis ist d gleich 2, wenn die Zahl der Lampen durch drei teilbar ist, sonst null (Sitaraman 2016): Dann ändern die Tasten, gedrückt und nicht gedrückt nach dem Muster 1, 1, 0, 1, 1, 0, …, und dasselbe Muster gedreht, nichts.",
+        "ring_numbers": "Sieben Lampen: alle 128 Anfänge lösbar, jeder auf eine Art. Sechs Lampen: 16 der 64, jeder auf vier Arten. Dreissig Lampen: wieder ein Viertel.",
+        "complement": "Alle Tasten eines Kreises gedrückt schalten jede Lampe dreimal um, also alle. Wo im Kreis jeder Anfang genau eine Lösung hat, sind die Tasten zu «alle an» darum genau die bei «alle aus» weggelassenen, und ihre Tastendrücke ergeben zusammen n.",
+        "complement_numbers": "Von den 128 Anfängen mit sieben Lampen brauchen 1, 7, 21, 35, 35, 21, 7 und 1 null bis sieben Tastendrücke zu «alle an». Gilt wie am Exponat jedes der beiden Ziele, braucht keiner mehr als drei, im Mittel 2.41."
+      },
+      "computed": {
+        "system": "Keine Zeitschritte und keine Differentialgleichung: N Gleichungen mit zwei Werten, nach jedem Tastendruck neu gelöst.",
+        "reduce": "Gauss-Jordan-Elimination modulo 2 auf A neben der Einheitsmatrix: E ist A reduziert, R hält die Schritte fest. Wo R·(g + s₀) in den Zeilen jenseits des Rangs null ist, drückt eine Lösung die Pivot-Tasten, die es nennt, und lässt die freien Tasten weg.",
+        "fewest": "Die wenigsten Tastendrücke: Jede der 2^d Kombinationen stiller Muster wird der Reihe nach dazugezählt, und die mit den wenigsten Tasten bleibt.",
+        "solved": "Das aufwendigste Brett, 9 × 9: 81 Gleichungen, die Elimination von 81 Zeilen mit 162 Werten und 256 Kombinationen zum Vergleichen.",
+        "starts": "Ein neuer Anfang zündet jede Lampe mit gleichen Chancen an, aus Mulberry32 und einem Startwert, also ist jeder Anfang gleich wahrscheinlich: Bei 5 × 5 ist etwa einer von vier lösbar. Der erste Anfang der Seite kommt aus dem Startwert 5; «Neuer Anfang» nimmt den nächsten.",
+        "left_out": "Weggelassen: die Tasten und Lampen des Exponats selbst (eine Taste, die klemmt, eine Lampe, die ausfällt); andere Bretter (ein Torus, ein Sechseckgitter, ein beliebiges Netz) und Lampen mit mehr als zwei Zuständen; ein Vorgehen, dem ein Mensch von Hand folgen kann, etwa die Lichter Zeile für Zeile durch das Gitter nach unten zu jagen."
+      },
+      "symbols": {
+        "s": "die Lampen nach den Tastendrücken, 1 an, 0 aus",
+        "s0": "die Lampen am Anfang",
+        "A": "die Muster der Tasten nebeneinander: 1, wo Taste j Lampe i schaltet",
+        "x": "die ungerade oft gedrückten Tasten, je 1",
+        "i": "der Platz einer Lampe im Kreis, rundherum gezählt",
+        "rc": "Zeile und Spalte einer Lampe im Gitter",
+        "g": "das Ziel: lauter 1 für «alle an», lauter 0 für «alle aus»",
+        "N": "Lampen, so viele wie Tasten",
+        "r": "der Rang von A",
+        "d": "unabhängige stille Muster, N − r",
+        "v": "ein stilles Muster: Tasten, die zusammen keine Lampe ändern",
+        "n": "Lampen im Kreis",
+        "x10": "die Tasten zu «alle an» und zu «alle aus»",
+        "one": "jede Taste einmal",
+        "count": "die Zahl der gedrückten Tasten",
+        "R": "die Schritte der Elimination, als Matrix",
+        "E": "A reduziert",
+        "p": "die Spalte des i-ten Pivots",
+        "xstar": "die wenigsten Tasten",
+        "c": "ob das stille Muster k dazugezählt wird, 0 oder 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "lights": {
+          "quarter": {
+            "title": "5 × 5: ein Viertel der Anfänge",
+            "setting": "Das 5 × 5-Gitter, Ziel «alle aus», die Anordnung g von Anderson und Feil.",
+            "reads": "Anderson und Feil: Die Gauss-Jordan-Elimination ergibt eine Matrix vom Rang 23 mit zwei freien Variablen; eine Anordnung ist genau dann lösbar, wenn sie senkrecht auf den beiden Vektoren n1 und n2 steht, also ist von den 2²⁵ Anordnungen nur ein Viertel lösbar.",
+            "why": "Prüft die Elimination der Seite am Rang des Artikels: 2²³ von 2²⁵ Anfängen, 25 %. Auch die Seite kann g nicht lösen, wie der Artikel sagt."
+          },
+          "four_ways": {
+            "title": "f von Anderson und Feil: 6 Tastendrücke",
+            "setting": "Das 5 × 5-Gitter, Ziel «alle aus», die Anordnung f von Anderson und Feil.",
+            "reads": "Anderson und Feil: Die vier Gewinnstrategien einer lösbaren Anordnung b sind Rb, Rb + n1, Rb + n2 und Rb + n1 + n2; für f drucken sie Rf und die beiden Vektoren.",
+            "why": "Prüft die wenigsten Tastendrücke der Seite an den gedruckten Vektoren des Artikels, von Hand addiert: Rf drückt 6 Tasten, Rf + n1 14, die anderen beiden je 12."
+          },
+          "ring_seven": {
+            "title": "Sieben Lampen: alle 128 Anfänge",
+            "setting": "Der Kreis der sieben, der erste Anfang der Seite.",
+            "reads": "Sitaraman: Ein Kreis der Länge n ist genau dann vollständig lösbar, wenn n ≢ 0 (mod 3); vollständig lösbar heisst, jede Anordnung der Lampen hat genau eine Wahl von Schaltern, die alle löscht.",
+            "why": "Prüft den Rang der Seite für die sieben Lampen des Exponats: 7 ist kein Vielfaches von 3, also alle 2⁷ = 128 Anfänge, jeder auf eine Art."
+          },
+          "ring_six": {
+            "title": "Sechs Lampen: 16 der 64 Anfänge",
+            "setting": "Der Kreis der sechs, Ziel «alle an», nur Lampe 1 an.",
+            "reads": "Sitaraman: Im Kreis muss ein Muster, das nichts ändert, 1, 1, 0, 1, 1, 0, … lauten, und das geht genau dann, wenn n durch drei teilbar ist. Seminarnotizen der Ben-Gurion-Universität: Ist δ die Dimension des Kerns, lassen sich 2^(|V| − δ) Anordnungen erreichen.",
+            "why": "Prüft den Rang der Seite für sechs Lampen: 16 Anfänge sind lösbar, ein Viertel; der Anfang der Seite, eine Lampe an, gehört nicht dazu.",
+            "step": "Keine Quelle zählt die Anfänge der sechs Lampen. Das Muster 110110 und seine Drehungen 011011 und 101101 sind mit dem Nichtsdrücken vier Tastenwahlen, die nichts ändern, und je zwei der drei ergeben zusammen die dritte: δ = 2. Also 2^(6 − 2) = 16 der 64 Anfänge."
+          },
+          "nine": {
+            "title": "9 × 9: 256 Arten von «alle an» zu «alle aus»",
+            "setting": "Das 9 × 9-Gitter, alle Lampen an, Ziel «alle aus».",
+            "reads": "Die Tabelle von Anderson und Feil gibt die Dimension des Nullraums für n × n-Gitter, 8 für 9 × 9; ist sie null, ist jede Anordnung auf eine Art lösbar. OEIS A075462 zählt die Lösungen der Aufgabe «alle an»: 256 für 9 × 9.",
+            "why": "Prüft die Arten der Seite auf ihrem aufwendigsten Brett: 2⁸ = 256, die 8 der Tabelle als Anzahl."
+          },
+          "fifteen": {
+            "title": "5 × 5: von «alle an» zu «alle aus» in 15",
+            "setting": "Das 5 × 5-Gitter, alle Lampen an, Ziel «alle aus».",
+            "reads": "OEIS A075464: die wenigsten Schalterdrücke, die die Aufgabe «alle an» auf einem n × n-Quadrat lösen, 15 für 5 × 5. Jaap's Puzzle Page: Keine Stellung braucht mehr als 15 Tastendrücke.",
+            "why": "Prüft die wenigsten Tastendrücke der Seite, die beste von vier Arten, an den veröffentlichten 15."
+          }
+        }
+      },
+      "symbols": {
+        "lights_r": "Rang der Matrix des 5 × 5-Gitters",
+        "lights_N": "Lampen des Gitters",
+        "lights_x": "eine Tastenwahl, die f löst",
+        "lights_Rf": "die Lösung, die der Artikel druckt",
+        "lights_n12": "die beiden Vektoren des Artikels, stille Muster",
+        "lights_count": "Zahl der gedrückten Tasten",
+        "lights_n": "Lampen im Kreis",
+        "lights_v": "Tasten, die zusammen nichts ändern",
+        "lights_delta": "Dimension des Kerns: unabhängige stille Muster",
+        "lights_null": "Nullraum der Matrix des 9 × 9-Gitters",
+        "lights_a": "wenigste Tastendrücke von «alle an» zu «alle aus» auf einem n × n-Gitter"
+      }
+    }
+  }
+}

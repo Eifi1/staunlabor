@@ -1,0 +1,221 @@
+{
+  "experiments": {
+    "adder": {
+      "at": {
+        "switches": "On a board sit eight toggle switches in two rows of four. Each row is a number: the switch at the far right counts 1, the next ones 2, 4 and 8. At the foot stand five lamps, and they show the sum.",
+        "carry": "Nothing in between knows what a number is; there are only simple gates. Each looks at two wires and decides whether its exit carries current. Where two ones meet in a place, a carry goes on to the next. Here you can watch it go.",
+        "real": "A processor adds with such gates too, only with 32 or 64 places instead of four, unimaginably faster, and with shortcuts for the carry that are missing here."
+      },
+      "view_row": "Two rows of four switches each, under them four places, the wire of the carry and five lamps",
+      "view_place": {
+        "five": "One place from inside: five gates between three wires at the left and two exits at the right",
+        "nand": "One place from inside: nine NAND gates between three wires at the left and two exits at the right"
+      },
+      "view_count": "None, one, two or three wires on, under them carry and lamp as a binary number",
+      "view_circuits": "Three circuits with two switches and a lamp each: one after the other, side by side, and as a staircase light",
+      "view_runs": "Two random binary numbers one over the other, under them a bar for every carry, and the lamps",
+      "row": {
+        "ninth": "Ninth switch, one more: {{state}}",
+        "switch": "Number {{number}}, switch for {{value}}: {{state}}",
+        "place": "Open place {{value}}",
+        "not_counted": "not counted"
+      },
+      "gate": {
+        "xor": "XOR",
+        "and": "AND",
+        "or": "OR"
+      },
+      "count": {
+        "wires": "Wires on",
+        "carry": "Carry",
+        "lamp": "Lamp",
+        "binary": "together"
+      },
+      "circuits": {
+        "and": "both needed",
+        "or": "one is enough",
+        "xor": "exactly one"
+      },
+      "play": {
+        "title": "Eight switches, five lamps",
+        "hint": "Throw switches and follow the carry from right to left. A click on a place shows what is inside it.",
+        "again": "Once more",
+        "step": "One step on",
+        "caption": "At the top the numbers A and B, at the foot the lamps, between them the four places; their dots show how many of their three wires are on. Orange carries current.",
+        "caption_signed": "The same switches and lamps, read differently: the place at the far left counts −8, and the fifth lamp does not count.",
+        "place_caption": {
+          "five": "Place {{value}} from inside. =1: exactly one of the two inputs is on. &: both are on. ≥1: at least one is on. c comes from the right, c′ goes on to the left.",
+          "nand": "Place {{value}} built of one kind of gate. Each is off only if both its inputs are on; the small ring means “not”."
+        },
+        "status": {
+          "running": "Step {{step}}: the lamps show {{value}} just now.",
+          "sum": "{{sum}} = {{total}}.",
+          "over": "{{sum}} = {{total}}. Without the fifth lamp it would say {{shown}}.",
+          "signed": "Read with a sign: {{sum}} = {{total}}. The four lamps are right.",
+          "signed_over": "Read with a sign: {{sum}} = {{total}}. But four places reach only from −8 to 7, and the lamps show {{shown}}."
+        },
+        "longest": "1111 + 0001",
+        "negate": "Turn B into −B",
+        "clear": "All off",
+        "signed": "Read with a sign",
+        "signed_hint": "The same wires, the left place counts −8. So four switches stand for −8 to 7.",
+        "place": "Open place",
+        "build": "A place is built of",
+        "builds": {
+          "five": "five gates",
+          "nand": "nine NAND"
+        },
+        "steps": "Steps",
+        "steps_note": "since the last switch thrown",
+        "carries": "Carries",
+        "carries_note": "places that hand on a one",
+        "gates": "Gates",
+        "gates_note": {
+          "five": "five a place",
+          "nand": "nine a place"
+        }
+      },
+      "wide": {
+        "title": "And with 64 places?",
+        "hint": "Make the row wider and draw new numbers. How far does the longest carry run?",
+        "again": "New numbers",
+        "rows": "A, B, the carries and the sum",
+        "caption": "A full cell is a 1. Every bar is a carry: it begins where both numbers have a 1, and runs left for as long as exactly one 1 is there. The thick one is the longest.",
+        "width": "Places",
+        "width_hint": "How many switches each number has.",
+        "status": "The longest carry runs over {{longest}} places. The largest number on these switches: {{largest}}.",
+        "status_none": "These two numbers set off no carry. The largest number on these switches: {{largest}}.",
+        "longest": "Longest carry",
+        "longest_note": "in places, these two numbers",
+        "mean": "On average",
+        "mean_note": "over all pairs of numbers",
+        "gates": "Gates",
+        "steps": "Steps, at most",
+        "steps_note": "one gate after another"
+      },
+      "chart": {
+        "worst": "worst case",
+        "mean": "average over all pairs of numbers",
+        "axis_run": "longest carry (places)",
+        "axis_places": "places",
+        "caption": "How far the longest carry runs: in the worst case through every place, on average only through a few. The upright line is the width chosen."
+      },
+      "model": {
+        "intro": "A switch knows only on and off, that is 1 and 0. To make numbers of that, every switch counts twice as much as its neighbour on the right:",
+        "value": "A number’s value is the sum of the places whose switch is on. 0110 is 4 + 2 = 6.",
+        "half_intro": "Two digits together make 0, 1 or 2. Two gates write that in binary; they are called a half adder:",
+        "half": "The lamp burns if exactly one of the two digits is 1. If both are, it stays dark, and the 2 goes to the next place as a carry.",
+        "full": "From the right comes one more carry. A second half adder takes it in, and an OR hands on what either of them carries.",
+        "full_numbers": "The two half adders never carry at once: if g = 1, then x = 0. So s and c′ always hold the number of ones, 0 to 3, in binary.",
+        "nand": "A single kind of gate is enough. A NAND is off only if both its inputs are on, and four of them make an XOR.",
+        "nand_numbers": "Two XORs of four NAND each and a ninth for the carry make the whole place; four places then take 36 gates instead of 20.",
+        "row": "In the row each place’s carry becomes the third wire of the next. The last one, the fifth lamp, counts 16.",
+        "row_numbers": "5 + 11 = 16: here every place carries. Without the fifth lamp the other four show 0: they count like a car’s mileage counter, and after 15 comes 0 again.",
+        "delay": "Every gate takes one step. With five gates a place, the longest path leads through three gates in the first place and through two in each further one.",
+        "delay_numbers": "That is 9 steps with four places and 65 with 32; with nine NAND a place it is 12 for four places. 1111 + 0001 takes 8 with five gates a place, and on the way the lamps show 14, 12, 8 and 0 before 16 stands there. So whoever reads the result must wait for the worst case. That is why processors work out the carries ahead with extra gates (Weinberger and Smith, 1958).",
+        "signed": "Negative numbers need no new circuit. One only lets the highest place count as negative, and −B comes about by throwing every switch of B and adding 1.",
+        "signed_numbers": "So 1111 is −1, for 1111 + 0001 gives 0000. For 7 − 3 the row reckons 0111 + 1100 + 1 and shows 4. For 7 + 1 it shows −8: there is no room left for the 8 in four places.",
+        "mean": "A carry begins where both digits are 1, and runs on where exactly one is. So the chance of a chain of v places halves with every further one.",
+        "mean_numbers": "On average over all pairs of numbers the longest carry runs through 1.2 places with 4 places, through 4.62 with 40 and through 5.3 with 64. Twice as many places cost about one more on average. So Burks, Goldstine and von Neumann worked it out in 1946 for the machine of 40 places they were planning.",
+        "history": "Leibniz published reckoning with 0 and 1 in 1703. This page opens with his first example, 110 + 111 = 1101. In 1937 Claude Shannon showed in his master’s thesis at MIT that switching circuits obey the rules of logic, and with them designed an electric adder of relays. At about the same time George Stibitz built one for a single place on his kitchen table, from discarded relays."
+      },
+      "computed": {
+        "system": "Nothing is integrated here. The state is a list of noughts and ones, one for each gate. In every step all gates look at once at what their inputs were a moment ago:",
+        "step": "When nothing changes any more, the row is at rest. As no wire leads back, it always gets there, even if you throw another switch on the way.",
+        "wide": "The wider numbers come from a simple random generator, every digit 0 or 1 with the same chance. The average is not drawn at random but reckoned over all pairs of numbers with the formula for p.",
+        "left_out": "Left out: voltages, and that different gates take different times; the shortcuts for the carry; the clock that waits until the lamps are right; multiplication. One step takes 0.6 seconds here, so that it can be seen."
+      },
+      "sweet": {
+        "count": "A place does not know what it is reckoning. It only counts how many of its three wires are on and writes that number in binary: the lamp at the right, the carry at the left. With one or three wires the lamp burns; from two on the carry goes further. The row does all the rest.",
+        "count_caption": "Framed is what the open place {{value}} counts just now, once the row is at rest.",
+        "wiring": "And the gates themselves are switches. Two in a row let current through only if both are closed. Two side by side, if one is closed. The third you know from a staircase: one switch at the bottom, one at the top, and each of them changes the light.",
+        "wiring_caption": "a and b stand as in the open place. On the staircase the light burns when the two switches stand differently.",
+        "relay": "All that is missing is that one circuit throws the switch of the next. A relay can do that, a switch with an electromagnet, and today a transistor. By the way, “All the lights on” needs no more than odd or even either, and by it “An error that gives itself away” spots the error."
+      },
+      "symbols": {
+        "A": "value of the number A",
+        "aj": "digit in place j, 0 or 1; j = 0 is at the far right",
+        "n": "number of places",
+        "ab": "the two digits of this place, 0 or 1",
+        "x": "1 if exactly one of the two is 1",
+        "g": "1 if both are 1",
+        "xor": "XOR, the exclusive or: 1 if the two differ",
+        "c": "carry that comes from the right",
+        "s": "lamp of this place",
+        "c1": "carry to the next place",
+        "or": "OR: 1 if at least one of the two is 1",
+        "nand": "NAND: 0 only if both are 1, otherwise 1",
+        "h": "output of the first of the four NAND",
+        "AB": "the two numbers on the switches",
+        "c0": "ninth switch: one more or not",
+        "cn": "last carry, the fifth lamp",
+        "S": "number on the lamps under the places",
+        "T": "steps needed at most with five gates a place, one gate one step",
+        "Apm": "value of the same digits, read with a sign",
+        "Bbar": "B with every switch thrown",
+        "mod": "equal but for multiples of 2 to the power n, which the last carry holds",
+        "an": "longest carry in places, on average over all pairs of n-place numbers",
+        "pn": "chance that some carry runs through v places or more; 0 if v is greater than n",
+        "v": "length of a carry in places",
+        "y": "output of gate i, 0 or 1",
+        "uw": "its two inputs: switches or other gates’ outputs",
+        "f": "its rule: AND, OR, XOR or NAND",
+        "k": "step"
+      }
+    },
+    "checks": {
+      "cases": {
+        "adder": {
+          "leibniz": {
+            "title": "Leibniz, 1703: 101 + 1011",
+            "setting": "A = 5, B = 11.",
+            "reads": "Leibniz writes 5 + 11 in noughts and ones, one under the other, and gets 10000, that is 16.",
+            "why": "Checks the whole row on a printed example in which every place carries. Leibniz put a dot under each."
+          },
+          "shannon": {
+            "title": "Shannon’s rule for a place",
+            "setting": "All eight ways the three wires can stand; set is the last, all three on.",
+            "reads": "After Shannon the sum digit is 1 if exactly one or all three digits are 1, and the carry is 1 if two or three are. In all eight cases that holds.",
+            "why": "Checks a single place completely; there are no more ways than these eight."
+          },
+          "nine_nand": {
+            "title": "A place of nine NAND",
+            "setting": "A place is built of: nine NAND.",
+            "reads": "Four NAND for each XOR and one for the carry, nine together (Wikipedia).",
+            "why": "Checks the second build: its gates are counted only if it counts right in all eight ways and really holds nothing but NAND."
+          },
+          "sixty_five": {
+            "title": "32 places: 65 steps",
+            "setting": "32 places.",
+            "reads": "Three gates in the first place and two in each of the 31 others make 65 (Wikipedia).",
+            "why": "Checks the carry’s run: the page throws the least favourable switch and counts the steps to rest, without using the formula."
+          },
+          "minus_one": {
+            "title": "−1 + 3 = 2",
+            "setting": "A = 1111, B = 0011, read with a sign.",
+            "reads": "1111 + 0011 gives 10010. Leave the fifth place out and 0010 remains, that is 2 (Wikipedia).",
+            "why": "Checks the reading with a sign: without one it would say 15 + 3 = 18."
+          },
+          "average": {
+            "title": "40 places: 4.62 on average",
+            "setting": "40 places.",
+            "reads": "Burks, Goldstine and von Neumann give 4.62 as the average of the longest carry with 40 places.",
+            "why": "Checks the second card’s curve against the figure in the report of 1946. The page reckons 4.619; the report gives two decimals."
+          }
+        }
+      },
+      "symbols": {
+        "adder_two": "read as a binary number",
+        "adder_abc": "the two digits of the place and the carry from the right",
+        "adder_s": "lamp of the place",
+        "adder_c1": "carry to the next place",
+        "adder_wires": "the two inputs of a gate, 0 or 1",
+        "adder_nand": "NAND: not both",
+        "adder_T": "steps needed at most",
+        "adder_n": "number of places",
+        "adder_an": "longest carry in places, on average over all pairs of numbers",
+        "adder_pn": "chance that some carry runs through v places or more"
+      }
+    }
+  }
+}

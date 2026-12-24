@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "coins": {
+      "at": {
+        "track": "Au bout d’une courte piste, des pièces sont posées côte à côte, chacune d’un métal différent. Sous la piste, un aimant puissant peut filer.",
+        "sweep": "Sur pression d’un bouton, l’aimant passe très vite sous les pièces. Elles s’envolent par le bout de la piste et atterrissent à des distances différentes, triées selon leur métal. Une pièce en acier reste où elle est.",
+        "why": "Aucun aimant n’attire le cuivre, l’argent ou l’aluminium. Ce qui projette les pièces, ce sont des courants que l’aimant éveille en elles en passant : des courants de Foucault."
+      },
+      "metals": {
+        "aluminium": "Aluminium",
+        "copper": "Cuivre",
+        "silver": "Argent",
+        "brass": "Laiton",
+        "cupronickel": "Cupronickel",
+        "steel": "Acier"
+      },
+      "play": {
+        "title": "Faire passer l’aimant",
+        "hint": "Appuyez sur « Passer » : un aimant file sous les six pièces. Réglez sa vitesse avec le curseur. Au ralenti, vous voyez les pièces voler.",
+        "go": "Passer",
+        "sweep": "Vitesse de l’aimant",
+        "sweep_hint": "De 5 à 40 m/s, 10 m/s au départ.",
+        "track": "Piste (agrandie)",
+        "tray": "Bac, 20 cm plus bas",
+        "view": "Le bout de la piste vu d’en haut, avec une pièce de chaque métal, l’aimant au-dessous et le bac dans lequel les pièces atterrissent",
+        "caption": "Vu d’en haut. La piste est dessinée agrandie, le bac à l’échelle : mesuré depuis l’endroit où les pièces quittent la piste. L’ombre montre à quelle hauteur vole une pièce.",
+        "pulled": "attirée, reste en place",
+        "lands": "atterrit à {{cm}} cm",
+        "phase": {
+          "ready": "Les pièces sont au bout de la piste.",
+          "flying": "L’aimant passe, les pièces volent …",
+          "done": "Toutes les pièces ont atterri. La plus loin : {{coin}}, {{cm}} cm."
+        }
+      },
+      "chart": {
+        "speed": "Vitesse",
+        "ratio": "Conductivité sur masse volumique σ/ρ",
+        "slow": "passage lent",
+        "caption": "Chaque pièce à {{v}} m/s, les deux axes logarithmiques. En tirets, ce que donnerait un passage lent : une droite, la vitesse exactement proportionnelle à σ/ρ."
+      },
+      "card": {
+        "title": "Une pièce de près",
+        "hint": "Les chiffres valent pour la vitesse que vous avez réglée plus haut.",
+        "coin": "Pièce",
+        "steel": "L’acier est magnétique : l’aimant attire la pièce au lieu de la repousser, et elle reste en place. Le modèle vaut pour des plaques qui ne sont pas magnétiques ; de l’acier, il ne dit rien.",
+        "figures": {
+          "mass": "Masse",
+          "per_density": "σ/ρ",
+          "w": "Vitesse d’amortissement w",
+          "lift": "Portance à l’arrivée de l’aimant",
+          "weights": "Portance en poids",
+          "drag": "Traction à l’arrivée de l’aimant",
+          "pass": "Durée du passage",
+          "speed": "Vitesse ensuite",
+          "slow": "avec un passage lent",
+          "up": "vers le haut",
+          "rise": "montée pendant le passage",
+          "landing": "Distance d’atterrissage"
+        }
+      },
+      "model": {
+        "intro": "Quand un aimant file au-dessus d’une plaque métallique mince, son champ y éveille des courants de Foucault. Leur champ repousse l’aimant et le freine ; la plaque ressent l’inverse : elle est poussée vers le haut et entraînée. Reitz a calculé les deux en 1970 pour une plaque mince sans fin, tel que Kraftmakher le rapporte. Ce qui décide, c’est une vitesse propre à la plaque :",
+        "w": "La vitesse à laquelle les courants de Foucault s’éteignent dans la plaque, écrite comme une vitesse. Mieux elle conduit et plus elle est épaisse, plus ils s’éteignent lentement, et plus w est petite.",
+        "image": "La poussée de l’image miroir : c’est avec cette force qu’une plaque ne laissant passer aucun champ repousserait l’aimant, comme si un second aimant se tenait aussi loin derrière elle. L’aimant comme un dipôle en son milieu, h sous le milieu de la pièce.",
+        "forces": "La portance et la traînée de Reitz sur un dipôle vertical qui se déplace à v au-dessus de la plaque : tant que v est petite devant w, les deux restent petites ; quand v est grande, la portance approche F_I et la traînée diminue comme 1/v. Leur rapport est toujours w/v.",
+        "coin": "La pièce est un disque plat de la taille d’une pièce de 20 centimes, de 21,05 mm de diamètre et 1,65 mm d’épaisseur. Tant que l’axe de l’aimant est sous elle, sur un parcours d’un diamètre, elle ressent ce que ressentirait une plaque sans fin ; avant et après, rien. Comme elle accélère entre-temps, l’aimant passe sous elle à v − u.",
+        "slow": "Avec un passage lent, la traction est proportionnelle à v, et le temps sous la pièce, 2a/v, inversement proportionnel : la vitesse u ne dépend pas de la vitesse du passage. Elle vaut σ/ρ fois un nombre qui ne dépend que de l’aimant et de la taille du disque. L’épaisseur s’élimine : plus de métal conduit mieux, mais pèse aussi plus.",
+        "flight": "La portance lance aussi la pièce vers le haut. Avec u vers l’avant et u_z vers le haut, elle s’envole par le bout de la piste et atterrit dans le bac, H = 20 cm plus bas, à cette distance.",
+        "magnet": "L’aimant est un cylindre de néodyme de 10 mm de diamètre et 10 mm de haut, aimanté à 1,3 T : m = 0,81 A·m². Son milieu est 6,8 mm sous le milieu de la pièce, sa face 1 mm sous la pièce. La poussée de l’image miroir vaut alors 11,4 N. Supposé ; aucun plan de la machine n’est publié.",
+        "metals": "L’aluminium, le cuivre et l’argent d’après la table de résistivité et de masse volumique de Wikipédia, le laiton à 30 % de zinc d’après sa table de conductivité et avec 8,5 g/cm³. Les pièces en francs et celles de 10 et 20 centimes sont en cupronickel à 25 % de nickel ; les tables n’ont que l’alliage à 30 %, qui en tient lieu ici. La pièce de 5 centimes en bronze d’aluminium manque : aucune source n’a été trouvée pour sa conductivité.",
+        "steel": "L’acier est magnétique. L’aimant attire la pièce en acier au lieu de la repousser ; elle reste en place. Le modèle ne vaut pas pour elle.",
+        "left_out": "Sont laissés de côté le bord de la pièce, où les courants doivent faire demi-tour plus tôt que dans une plaque sans fin, et le champ qui atteint la pièce déjà avant le passage et encore après. De même, que la pièce monte pendant le passage : à 10 m/s, celle en aluminium s’élève de 1,2 mm, celle en cuivre de 0,75 mm, mais les forces sont prises à la hauteur de la piste, si bien que la poussée à la fin est surestimée. Enfin le frottement sur la piste, l’air, et le fait que la plaque est mince devant la profondeur qu’atteint le champ."
+      },
+      "computed": {
+        "system": "Il n’y a pas de boucle dans le temps : le passage sous l’aimant est résolu sous forme fermée. Le long du parcours s que fait l’aimant sous la pièce, la vitesse u de celle-ci change avec la traction à la vitesse relative v − u. Avec x = (v − u)/w, les variables se séparent :",
+        "run": "De x₀ = v/w à l’arrivée de l’aimant jusqu’à x₁ à son départ, après un parcours de 2a. La page trouve x₁ en coupant 64 fois en deux entre 0 et x₀ ; alors u = v − w·x₁. S’il n’y avait pas de x₁, la pièce suivrait l’aimant : celle en aluminium au-dessous de 3,0 m/s. C’est pourquoi le curseur commence à 5 m/s.",
+        "time": "La durée du passage, et l’impulsion de la portance dans le même temps, moins le poids : la vitesse vers le haut. Si elle n’est pas positive, le poids l’a emporté et la pièce quitte la piste à l’horizontale. La hauteur dont elle monte pendant le passage est aussi calculée sous forme fermée.",
+        "steps": "Ensuite la pièce vole librement, sans air : x = u·t, z = u_z·t − g·t²/2, jusqu’à ce qu’elle repose dans le bac 20 cm plus bas.",
+        "check": "Le calcul dans le navigateur est celui du serveur, transposé ligne par ligne et mesuré contre lui. Les formules sont en outre vérifiées sur un passage calculé à petits pas de temps avec Runge–Kutta : elles concordent à sept chiffres."
+      },
+      "sweet": {
+        "intro": "Avec un passage lent, seul compte à quel point un métal conduit, divisé par sa masse volumique : σ/ρ. L’argent conduit le mieux mais il est lourd ; l’aluminium conduit moins bien que le cuivre mais il est plus de trois fois plus léger.",
+        "ratios": "C’est pourquoi l’aluminium vole {{aluminium}} fois plus vite que le cuivre, le cuivre {{silver}} fois plus vite que l’argent et {{cupronickel}} fois plus vite que le cupronickel.",
+        "speed": "Vitesse",
+        "sweep": "Vitesse de l’aimant",
+        "yours": "votre vitesse",
+        "faster": "Plus l’aimant est rapide, moins il reste aux bons conducteurs : à partir d’environ w, leurs courants s’éteignent trop lentement, l’aimant les pousse plus vers le haut que vers l’avant, et la traction diminue. À partir de 31 m/s, le laiton vole plus vite que l’argent, à partir de 37,5 m/s plus vite que le cuivre. Le cupronickel, dont w vaut 328 m/s, ne le remarque guère.",
+        "friction": "Dans le modèle, chaque pièce vole le plus vite avec le passage le plus lent. Le frottement sur la piste, que le modèle laisse de côté, agit d’autant plus longtemps que l’aimant passe lentement."
+      },
+      "symbols": {
+        "w": "vitesse d’amortissement de la plaque",
+        "mu0": "constante magnétique",
+        "sigma": "conductivité du métal",
+        "d": "épaisseur de la pièce",
+        "FI": "poussée de l’image miroir",
+        "m_dipole": "moment magnétique de l’aimant",
+        "h": "du milieu de l’aimant au milieu de la pièce",
+        "Br": "rémanence de l’aimant",
+        "V": "volume de l’aimant",
+        "FL": "portance sur la pièce",
+        "FD": "traction sur la pièce (frein sur l’aimant)",
+        "v": "vitesse de l’aimant",
+        "u": "vitesse de la pièce après le passage",
+        "a": "rayon de la pièce",
+        "M": "masse de la pièce",
+        "rho": "masse volumique du métal",
+        "x_land": "distance d’atterrissage depuis le bout de la piste",
+        "uz": "vitesse vers le haut après le passage",
+        "g": "accélération de la pesanteur",
+        "H": "hauteur de la piste au-dessus du bac",
+        "s": "parcours de l’aimant sous la pièce",
+        "x": "vitesse relative sur w, à l’arrivée et au départ de l’aimant",
+        "G": "intégrale du facteur de traction inverse",
+        "T": "durée du passage",
+        "K": "primitive de la durée du passage"
+      }
+    },
+    "checks": {
+      "cases": {
+        "coins": {
+          "lift": {
+            "title": "La portance sur la pièce en cuivre : 1,7031 N",
+            "setting": "La page comme au départ : 10 m/s, la pièce en cuivre.",
+            "reads": "Reitz : un dipôle vertical de moment m qui se déplace à v à la hauteur h au-dessus d’une plaque de conductivité σ et d’épaisseur d est soulevé par F_L = (3μ₀m²/32πh⁴)[1 − w/(v² + w²)^½], w = 2/(μ₀σd) ; portance sur traînée vaut v/w.",
+            "why": "Vérifie la portance que la page montre sur la pièce en cuivre quand l’aimant l’atteint. À la main : m = B_r·V/μ₀ = 0,8125 A·m², h = 6,825 mm, cuivre 16,78 nΩ·m, w = 16,19 m/s, v/w = 0,618."
+          },
+          "speed": {
+            "title": "La pièce en cuivre après le passage : 1,1552 m/s",
+            "setting": "La page comme au départ : 10 m/s, la pièce en cuivre.",
+            "reads": "Reitz : sur une plaque mince, la traînée vaut F_D = (w/v)·F_L ; à grande vitesse elle diminue comme 1/v. Courants de Foucault : si l’on passe vite un aimant puissant au-dessus d’une pièce, celle-ci est poussée devant lui.",
+            "why": "Vérifie la forme fermée de la page contre la traction sommée pas à pas le long du parcours.",
+            "step": "Tant que l’axe de l’aimant est sous la pièce, sur un parcours de 21,05 mm, on a M·du/ds = F_D(v − u)/(v − u), avec la traînée de Reitz à la vitesse relative. Calculé à la main avec le Runge–Kutta classique en 2000 pas. Que la pièce soit entraînée là, et seulement là, comme un morceau d’une plaque sans fin, c’est la page qui le suppose ; la source ne le dit pas."
+          },
+          "slow": {
+            "title": "Le cupronickel avec un passage lent : 0,07124 m/s",
+            "setting": "5 m/s, la pièce en cupronickel.",
+            "reads": "Portance de Reitz F_L = F_I[1 − w/(v² + w²)^½], portance sur traînée v/w. Cupronickel 70–30 : 34 µΩ·cm, 8,95 g/cm³. Les pièces suisses en francs et en centimes : Cu 75 – Ni 25.",
+            "why": "Vérifie qu’avec un passage lent la vitesse suit σ/ρ. Le cupronickel conduit mal : w = 328 m/s, à côté de quoi 5 m/s est lent.",
+            "step": "Pour v ≪ w, le crochet vaut v²/(2w²), la traînée donc F_I·v/(2w) ; elle agit pendant le temps 2a/v : u = F_I·a/(M·w) = 0,07125 m/s. Ce que l’approximation laisse de côté en est (3/4)(v/w)², 1,7 · 10⁻⁴ ; 10⁻³ est admis."
+          },
+          "aluminium": {
+            "title": "L’aluminium contre le cuivre avec un passage lent : 2,1013 fois plus vite",
+            "setting": "5 m/s, la pièce en aluminium.",
+            "reads": "Wikipédia : aluminium 26,50 nΩ·m et 2,70 g/cm³, cuivre 16,78 nΩ·m et 8,96 g/cm³. Là où le poids compte, on cherche un petit produit de la résistivité et de la masse volumique, donc un grand σ/ρ.",
+            "why": "Vérifie les métaux de la page contre la table : avec un passage lent, le rapport des vitesses est celui de σ/ρ, (16,78 · 8,96)/(26,50 · 2,70) = 2,1013."
+          },
+          "cupronickel": {
+            "title": "Le cuivre contre le cupronickel avec un passage lent : 20,24 fois plus vite",
+            "setting": "5 m/s, la pièce en cupronickel.",
+            "reads": "Wikipédia, cupronickel 70–30 : 8,95 g/cm³, 34 µΩ·cm. Swissmint : les pièces de 10 centimes à 5 francs sont en Cu 75 – Ni 25. Banque nationale suisse : la pièce de 20 centimes mesure 21,05 mm de diamètre et 1,65 mm d’épaisseur.",
+            "why": "Vérifie la pièce en cupronickel contre les tables : (34 · 8,95)/(1,678 · 8,96) = 20,24. Les tables n’ont pas l’alliage à 25 % de nickel ; celui à 30 % en tient lieu."
+          }
+        }
+      },
+      "symbols": {
+        "coins_FL": "portance sur la plaque",
+        "coins_mu0": "constante magnétique",
+        "coins_m": "moment magnétique",
+        "coins_h": "hauteur du dipôle au-dessus de la plaque",
+        "coins_v": "vitesse de l’aimant",
+        "coins_w": "vitesse d’amortissement de la plaque",
+        "coins_sigma": "conductivité",
+        "coins_d": "épaisseur de la plaque",
+        "coins_M": "masse de la pièce",
+        "coins_u": "vitesse de la pièce",
+        "coins_s": "parcours de l’aimant sous la pièce",
+        "coins_FD": "traînée",
+        "coins_a": "rayon de la pièce",
+        "coins_FI": "poussée de l’image miroir",
+        "coins_rho": "masse volumique",
+        "coins_rho_e": "résistivité"
+      }
+    }
+  }
+}

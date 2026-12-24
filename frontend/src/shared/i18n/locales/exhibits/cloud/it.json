@@ -1,0 +1,205 @@
+{
+  "experiments": {
+    "cloud": {
+      "at": {
+        "chamber": "Una scatola di vetro poggia su una piastra nera raffreddata molto sotto lo zero. In alto, sotto il coperchio tiepido, l’alcol evapora da un feltro e scende.",
+        "tracks": "Appena sopra la piastra compaiono sottili strisce di nebbia, durano un attimo e ricadono: per lo più tracce lunghe, sottili e diritte, a volte corte e spesse. Nessuna ricompare nello stesso punto.",
+        "muons": "Le tracce sottili sono muoni. Nascono a circa 15 km di quota e vivono in media solo 2,2 milionesimi di secondo: senza la dilatazione del tempo della relatività quasi nessuno arriverebbe in basso."
+      },
+      "view_top": "La piastra vista dall’alto: le tracce degli ultimi istanti",
+      "view_side": "La camera in sezione: il coperchio tiepido, la piastra fredda, lo strato sensibile e accanto la sovrasaturazione secondo l’altezza",
+      "view_trick": "Frazione di muoni che raggiungono il suolo secondo la quota a cui nascono: con e senza dilatazione del tempo",
+      "play": {
+        "title": "La camera",
+        "hint": "I muoni arrivano a caso, in media uno per centimetro quadrato al minuto. Contate per un minuto o andate avanti di un minuto.",
+        "minute": "1 minuto avanti",
+        "new_run": "Nuova serie",
+        "dilation": "Dilatazione del tempo",
+        "dilation_on": "con",
+        "dilation_off": "senza",
+        "plate": "Temperatura della piastra",
+        "plate_hint": "Il coperchio resta a 20 °C. Il segno a −26 °C: secondo Wikipedia la piastra è in genere almeno così fredda.",
+        "made": "Quota di nascita del muone",
+        "made_hint": "Tipicamente circa 15 km (Particle Data Group).",
+        "energy": "Energia del muone al suolo",
+        "energy_hint": "In media circa 4 GeV, compresa l’energia a riposo di 0,106 GeV.",
+        "loss": "Energia persa lungo la strada",
+        "loss_hint": "Circa 2 GeV su 15 km, distribuiti uniformemente: 133,3 MeV per km.",
+        "top_caption": "La piastra dall’alto, 20 × 20 cm: sottili i muoni, spessi gli alfa.",
+        "side_caption": "In sezione, alta 10 cm: chiaro lo strato in cui nascono le tracce; a destra la sovrasaturazione S secondo l’altezza, tratteggiata la soglia.",
+        "status": {
+          "counting": "{{n}} muoni attraverso la piastra in {{seconds}} s. Atteso in un minuto: {{mean}} ± {{spread}}.",
+          "minute": "Nell’ultimo minuto {{n}} muoni attraverso la piastra. Atteso: {{mean}} ± {{spread}}.",
+          "blind": "La piastra è troppo calda: in nessun punto il vapore raggiunge {{threshold}} volte la saturazione. I muoni continuano ad attraversare la camera, ma non lasciano tracce.",
+          "without": "Senza dilatazione del tempo un muone attraverserebbe questa piastra in media solo una volta ogni {{years}} anni. Quello che lascia ancora tracce sono alfa del radon."
+        }
+      },
+      "side": {
+        "lid": "Coperchio",
+        "plate": "Piastra",
+        "axis": "Sovrasaturazione S"
+      },
+      "figures": {
+        "counted": "Muoni contati",
+        "clock": "Tempo",
+        "expected": "Attesi al minuto",
+        "alphas": "Alfa al minuto",
+        "layer": "Strato sensibile",
+        "peak": "Sovrasaturazione massima",
+        "survival": "Arrivano in basso",
+        "dilation": "Orologio del muone più lento",
+        "years": "Senza dilatazione, un muone ogni",
+        "years_unit": "anni",
+        "without_note": "Ne arriverebbe {{share}}.",
+        "decay": "Lunghezza di decadimento al suolo"
+      },
+      "trick": {
+        "with": "con dilatazione del tempo",
+        "without": "senza",
+        "axis_share": "Frazione che arriva",
+        "axis_height": "Quota di nascita (km)",
+        "caption": "Frazione di muoni che raggiungono il suolo secondo la quota a cui nascono, per l’energia e la perdita impostate sopra; ogni linea una potenza di dieci. Tratteggiata la quota scelta."
+      },
+      "model": {
+        "intro": "I muoni arrivano indipendenti l’uno dall’altro, in istanti casuali, come i decadimenti di un campione radioattivo: si conta un flusso di Poisson. La regola pratica del Particle Data Group è di circa un muone per centimetro quadrato al minuto attraverso una superficie orizzontale.",
+        "poisson": "In media arrivano J·A·t muoni; il numero in un minuto fluttua della sua radice quadrata, su 20 × 20 cm quindi 400 ± 20. La pagina ricava le attese da numeri casuali u uniformi.",
+        "zenith": "L’intensità cala con l’angolo zenitale come cos²θ (Particle Data Group). Attraverso una piastra orizzontale si aggiunge un fattore cos θ, perché vista di sbieco appare più piccola; così cos θ = (1 − u)^(1/4) (derivato). In media tan θ vale allora π/4: una traccia è in media poco più di tre quarti dello spessore dello strato.",
+        "vapour_intro": "Il coperchio è tiepido, la piastra fredda. Calore e vapore si propagano entrambi per diffusione, in modo stazionario e senza correnti: temperatura e pressione del vapore variano in linea retta dal basso all’alto. Al coperchio il vapore è saturo, sulla piastra si condensa.",
+        "vapour": "La pressione di saturazione p_s cala con la temperatura molto più in fretta che in linea retta. In mezzo l’aria contiene quindi più vapore di quanto potrebbe: S è ovunque maggiore di 1, al massimo 4,01 volte, a 2,1 cm sopra la piastra. Dove S raggiunge la soglia di 3, sugli ioni di una traccia crescono goccioline: da 0,7 a 4,6 cm sopra la piastra. La soglia è assunta; le fonti lette non ne danno una per l’isopropanolo. Con essa la camera diventa cieca non appena la piastra è più calda di −24,9 °C.",
+        "antoine": "La pressione di saturazione dell’isopropanolo secondo Antoine, fatta passare per i tre punti del CRC Handbook: 1 mmHg a −26,1 °C, 10 mmHg a 2,4 °C, 40 mmHg a 23,8 °C. Tre punti fissano A, B e C (derivato). A 20 °C sono 42,4 hPa, a −30 °C 0,92 hPa.",
+        "alphas_intro": "L’aria contiene radon, in media 48 Bq per metro cubo in un’abitazione (Wikipedia): nei 4 litri della camera 11,5 decadimenti al minuto. Ognuno lancia una particella alfa in una direzione casuale.",
+        "geiger": "L’alfa riceve la parte dell’energia di decadimento Q = 5,590 MeV che gli lascia il nucleo che rincula: 5,49 MeV (derivato dalla conservazione della quantità di moto). La sua portata secondo la regola di Geiger è di 4,18 cm a 15 °C e solo 3,72 cm al centro dello strato freddo, a −16,7 °C: l’aria fredda è più densa.",
+        "decay_intro": "Un muone decade in media dopo τ = 2,197 µs, misurati sul suo stesso orologio. Se vola quasi alla velocità della luce, quell’orologio rallenta di un fattore γ.",
+        "decay": "In basso arriva la frazione e^(−τ'/τ), τ' il tempo sull’orologio del muone. Senza dilatazione τ' sarebbe t, il tempo degli orologi al suolo, e già dopo 456 m la metà sarebbe decaduta (Wikipedia, «Muon»).",
+        "closed": "Il muone perde energia in modo uniforme lungo la strada, γ scende da γ₀ a γ₁; così entrambi i tempi si integrano in forma chiusa (derivato). Da 6 GeV a 15 km di quota a 4 GeV al suolo: γ da 56,8 a 37,9, t = 50,0 µs misurati in basso, τ' = 1,07 µs sull’orologio del muone, 46,7 volte meno. Ne arriva il 61 %; senza dilatazione sarebbe 1,3 · 10⁻¹⁰."
+      },
+      "computed": {
+        "system": "Nulla procede a passi di tempo. La discesa del muone è un sistema del primo ordine nella distanza: la sua energia cala di k al metro, e gli orologi al suolo e quello del muone avanzano di 1/(βc) e 1/(βγc) al metro. Entrambi si integrano in forma chiusa (la lezione «Primo ordine» delle basi).",
+        "ode": "La discesa del muone come equazioni del primo ordine nella distanza x: γ cala in linea retta, i due orologi avanzano con l’inverso della velocità.",
+        "heat": "Secondo Clausius e Clapeyron la pendenza della curva di saturazione dipende dal calore di vaporizzazione. La curva dà quindi il calore di vaporizzazione, che la pagina verifica con Wikipedia.",
+        "clapeyron": "Clausius–Clapeyron, il vapore come gas ideale, trascurato il volume del liquido: a 25 °C la curva dà {{heat}} kJ/mol.",
+        "drawing": "Muoni e alfa li estrae un generatore proprio della pagina (Mulberry32), serie per serie lo stesso nel motore e nel browser: i muoni dal seme, gli alfa dal successivo. Un muone attraversa la piastra in un punto estratto in modo uniforme; si disegna il tratto della sua traiettoria nello strato sensibile, entro le pareti. Nella prima serie, dal 1963, arrivano 359 muoni nel primo minuto, poco più di due deviazioni standard sotto la media; dei primi 400, 381 lasciano una traccia. Una traccia resta visibile 1,5 s.",
+        "left_out": "Lasciati fuori: gli elettroni e le loro tracce contorte, i protoni, i discendenti del radon; la convezione, il peso del vapore e il calore ceduto dalle goccioline; una soglia che dipenda dalla temperatura; tracce che si allargano e ricadono; muoni che entrano ed escono dalle pareti senza attraversare la piastra; lo spettro di energia dei muoni e i loro percorsi obliqui più lunghi; l’atmosfera reale, più densa in basso."
+      },
+      "sweet": {
+        "trick": "Il trucco: il muone ha tempo perché il suo orologio va piano. Nato a 15 km di quota, impiega 50 µs per arrivare al suolo, 23 volte la sua vita media; sul suo orologio passa poco più di un microsecondo. Per il muone stesso l’atmosfera è accorciata nella stessa misura.",
+        "numbers": "Da {{km}} km, con {{gev}} GeV al suolo: {{lab}} µs misurati in basso, {{proper}} µs sull’orologio del muone. Ne arriva il {{share}} %, senza dilatazione del tempo {{without}}.",
+        "frisch": "Frisch e Smith contarono sul monte Washington, a 1917 m sul mare, 563 muoni all’ora con 0,9950 – 0,9954 c, e al livello del mare 412 all’ora (Am. J. Phys. 1963). Senza dilatazione sarebbero stati circa 30; Wikipedia dà 27, dai loro tempi di decadimento misurati. Per la loro discesa la pagina calcola 396 all’ora e un orologio 8,35 volte più lento; gli autori diedero 8,4."
+      },
+      "symbols": {
+        "N": "numero medio di muoni",
+        "J": "muoni per area e per tempo",
+        "A": "area della piastra",
+        "t": "tempo",
+        "sigma": "dispersione del numero",
+        "dt": "attesa fino al muone successivo",
+        "u": "numero casuale uniforme tra 0 e 1",
+        "I": "intensità all’angolo zenitale θ",
+        "Iv": "intensità verticale",
+        "theta": "angolo zenitale",
+        "T": "temperatura all’altezza z",
+        "Tpd": "temperature della piastra e del coperchio",
+        "z": "altezza sopra la piastra",
+        "H": "altezza della camera",
+        "p": "pressione del vapore d’alcol",
+        "ps": "pressione di saturazione a quella temperatura",
+        "S": "saturazione, p diviso p_s",
+        "theta_c": "temperatura in °C",
+        "ABC": "costanti della curva",
+        "Ea": "energia della particella alfa",
+        "Q": "energia liberata nel decadimento, 5,590 MeV",
+        "An": "numero di massa del nucleo che decade, 222",
+        "R": "portata in aria",
+        "TK": "temperatura dell’aria",
+        "share": "frazione che arriva",
+        "proper": "tempo sull’orologio del muone",
+        "tau": "vita media a riposo, 2,197 µs",
+        "gamma": "fattore di Lorentz",
+        "E": "energia del muone, compresa l’energia a riposo",
+        "m": "energia a riposo del muone, 105,66 MeV",
+        "beta": "velocità divisa per quella della luce",
+        "lab": "tempo di volo sugli orologi al suolo",
+        "L": "percorso dalla nascita al suolo",
+        "g01": "fattore di Lorentz in alto e in basso",
+        "c": "velocità della luce",
+        "x": "distanza dall’alto",
+        "k": "energia persa al metro",
+        "Lv": "calore di vaporizzazione molare",
+        "gas": "costante dei gas"
+      }
+    },
+    "checks": {
+      "cases": {
+        "cloud": {
+          "flux": {
+            "title": "Un minuto su 20 × 20 cm: 400 muoni",
+            "setting": "La prima serie della pagina (seme 1963), contata per un minuto.",
+            "reads": "Particle Data Group: l’intensità integrale dei muoni verticali sopra 1 GeV/c al livello del mare è ≈ 70 m⁻² s⁻¹ sr⁻¹; gli sperimentatori la conoscono come I ≈ 1 cm⁻² min⁻¹ per rivelatori orizzontali. Wikipedia: circa 10.000 muoni raggiungono ogni metro quadrato della superficie terrestre al minuto.",
+            "why": "Verifica il flusso casuale della pagina con la regola pratica. A mano: 1 · 20 · 20 · 1 = 400. La prima serie conta 359; un numero attorno a 400 fluttua di √400 = 20, il 5 %. È ammesso il triplo, 15 %; 359 sta poco più di due deviazioni standard sotto."
+          },
+          "decay_length": {
+            "title": "Un muone di 2,4 GeV: 15 km di lunghezza di decadimento",
+            "setting": "Un muone di 2,4 GeV, senza perdita di energia.",
+            "reads": "Particle Data Group: i muoni di 2,4 GeV hanno una lunghezza di decadimento di 15 km. La massa del muone è 105,6583755 MeV/c², la sua vita media 2,1969811 µs (Wikipedia, secondo il Particle Data Group).",
+            "why": "Verifica la dilatazione del tempo della pagina su un numero della fonte. A mano: γ = 2400/105,66 = 22,71, βγ = 22,69, c·τ = 658,6 m, λ = 14,946 km. La fonte dà due cifre, 15 km; è ammesso mezzo chilometro, 3,4 %."
+          },
+          "dilation": {
+            "title": "Frisch e Smith: l’orologio 8,4 volte più lento",
+            "setting": "La loro discesa: 1917 m, 0,9952 c in alto, 0,9889 c in basso, i centri dei loro intervalli; la perdita di energia uniforme.",
+            "reads": "Frisch e Smith: muoni in cima al monte Washington, selezionati con velocità tra 0,9950 c e 0,9954 c; il fattore di dilatazione efficace calcolato per loro è 8,4 ± 2. Wikipedia: scendendo l’atmosfera li frena a 0,9881 c – 0,9897 c; il fattore scende da circa 10,2 a 6,8.",
+            "why": "Verifica la forma chiusa della pagina con il calcolo degli autori. A mano: γ₀ = 10,22, γ₁ = 6,73, (βγ₀ − βγ₁)/(arcosh γ₀ − arcosh γ₁) = 3,514/0,4207 = 8,35. Sugli intervalli delle velocità il fattore va da 8,31 a 8,41; è ammesso l’1,5 %.",
+            "step": "Nessuna fonte scrive la forma chiusa. Se il muone perde la stessa energia a ogni metro, dE = −k·dx, il tempo di volo è t = ∫dx/(βc) = (p₀c − p₁c)/(k·c) e il tempo sul suo orologio τ' = ∫dx/(βγc) = mc²·(arcosh γ₀ − arcosh γ₁)/(k·c); il loro rapporto dipende solo da γ₀ e γ₁."
+          },
+          "sea_level": {
+            "title": "Al livello del mare: 396 invece di 412 all’ora",
+            "setting": "Come sopra: 1917 m, da 0,9952 c a 0,9889 c.",
+            "reads": "Wikipedia: circa 563 muoni all’ora sul monte Washington, a 1917 m sul mare; senza dilatazione del tempo solo 27 all’ora arriverebbero a Cambridge, al livello del mare, ma ne arrivarono circa 412, un fattore di dilatazione di 8,8 ± 0,8.",
+            "why": "Verifica la pagina con una misura. A mano: τ' = 6,441 µs/8,352 = 0,771 µs, 563 · e^(−0,771/2,197) = 396,3 all’ora, il 3,8 % sotto i 412 contati. È ammesso il 10 %: il fattore misurato è preciso al 9 %, un’ora di conteggio al 5 %.",
+            "step": "Le fonti danno i conteggi e le velocità in alto e in basso. Il tempo sull’orologio del muone tra i due è la forma chiusa della pagina per una perdita di energia uniforme, come nel caso precedente; arriva la frazione e^(−τ'/τ)."
+          },
+          "alpha_range": {
+            "title": "Un alfa di 5,5 MeV: 4,19 cm invece di 4,12 cm",
+            "setting": "La camera come all’inizio; la portata a 15 °C e un’atmosfera.",
+            "reads": "Akrawy e Poenaru: approssimativamente Rα = 0,325·Eα^(3/2), Eα in MeV, la portata in aria (a 15 °C e un’atmosfera) in cm. NIST ASTAR, aria secca: a 5,5 MeV una portata (CSDA) di 5,048 · 10⁻³ g/cm². Wikipedia: la densità dell’aria a 101,325 kPa e 15 °C è 1,2250 kg/m³.",
+            "why": "Verifica la regola di Geiger, come la pagina la applica agli alfa, con la tabella: 0,325 · 5,5^1,5 = 4,192 cm contro 5,048 · 10⁻³/1,2250 · 10⁻³ = 4,121 cm, l’1,7 % in più. È ammesso il 3 %: la regola vale «approssimativamente», e il percorso lungo la traccia (CSDA) è lo 0,76 % più lungo della portata nella direzione del volo."
+          },
+          "latent_heat": {
+            "title": "Il calore di vaporizzazione dalla curva: 43,4 kJ/mol",
+            "setting": "La camera come all’inizio; la curva di saturazione a 25 °C.",
+            "reads": "Wikipedia: l’entalpia di vaporizzazione dell’isopropanolo è 44,0 kJ/mol. Clausius–Clapeyron: dP/dT = PL/(T²R) a basse temperature e pressioni, anche con valori molari, L in kJ/mol. La curva della pagina passa per 1, 10 e 40 mmHg a −26,1, 2,4 e 23,8 °C (CRC Handbook).",
+            "why": "Verifica la forma della curva, non solo i suoi tre punti: la sua pendenza a 25 °C dà L = 8,314 · 298,15² · ln 10 · 1631,86/252,98² = 43,39 kJ/mol, l’1,4 % sotto 44,0. La fonte non indica la temperatura; la pagina prende 25 °C, quella dello stato standard. È ammesso il 3 %: il vapore non è del tutto ideale, e la curva poggia su tre punti distanti 50 °C."
+          }
+        }
+      },
+      "symbols": {
+        "cloud_N": "numero medio di muoni nel minuto",
+        "cloud_I": "muoni per area e per tempo attraverso una superficie orizzontale",
+        "cloud_A": "area della piastra",
+        "cloud_t": "tempo",
+        "cloud_sigma": "dispersione del numero",
+        "cloud_lambda": "lunghezza di decadimento",
+        "cloud_E": "energia del muone",
+        "cloud_m": "energia a riposo del muone",
+        "cloud_tau": "vita media a riposo",
+        "cloud_c": "velocità della luce",
+        "cloud_lab": "tempo di volo sugli orologi al suolo",
+        "cloud_proper": "tempo sull’orologio del muone",
+        "cloud_g01": "fattore di Lorentz in alto e in basso",
+        "cloud_b01": "velocità in alto e in basso, divisa per quella della luce",
+        "cloud_N01": "muoni all’ora in alto e in basso",
+        "cloud_L": "altezza della discesa",
+        "cloud_RG": "portata secondo la regola di Geiger",
+        "cloud_RA": "portata secondo ASTAR",
+        "cloud_Ea": "energia della particella alfa",
+        "cloud_Rrho": "portata come massa per area",
+        "cloud_rho": "densità dell’aria a 15 °C",
+        "cloud_p": "pressione di saturazione",
+        "cloud_T": "temperatura",
+        "cloud_Lv": "calore di vaporizzazione molare",
+        "cloud_gas": "costante dei gas",
+        "cloud_BC": "costanti della curva di Antoine",
+        "cloud_theta": "temperatura in °C"
+      }
+    }
+  }
+}

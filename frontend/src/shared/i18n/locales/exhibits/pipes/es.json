@@ -1,0 +1,189 @@
+{
+  "experiments": {
+    "pipes": {
+      "notes": "do,do♯,re,re♯,mi,fa,fa♯,sol,sol♯,la,la♯,si",
+      "at": {
+        "pipes": "Un fuelle sopla aire en cinco tubos: cuatro cortos de estaño, cada uno con su propio tono, y uno de madera que se puede alargar y acortar. Cuanto más largo el tubo de madera, más grave suena.",
+        "blow": "Apriete el fuelle primero con suavidad y luego con más fuerza: de pronto el tubo suena mucho más agudo. En el gemelo de abajo puede además tapar el tubo por arriba. ¿Suena entonces más agudo o más grave?"
+      },
+      "view_pipe": "El tubo de lado, {{state}}; encima la onda estacionaria de su aire, debajo una regla",
+      "state_open": "abierto arriba",
+      "state_stopped": "tapado arriba",
+      "view_ladder": "El tono del tubo según la presión del viento, ambos ejes logarítmicos: una escalera que salta hacia arriba con más viento",
+      "view_trick": "Longitudes de onda de la perturbación en la altura de boca según la presión del viento, para las cuatro primeras resonancias, con la banda de un cuarto a tres cuartos",
+      "play": {
+        "title": "Soplar el tubo",
+        "hint": "Elija un tubo, alargue el de madera, tápelo y apriete el fuelle con más fuerza. ¿Cuándo salta el tono?",
+        "caption": "El tubo de lado, estirado al ancho del dibujo y dibujado más grueso de lo que es; a la izquierda el pie, por donde entra el viento, y la boca. Encima la onda estacionaria, ralentizada como la mostraría una lámpara estroboscópica: una oscilación en {{seconds}} segundos. A trazos, su parte más allá de los extremos: las correcciones de extremo, M en la boca y Δ arriba.",
+        "pipe": "Tubo",
+        "wood": "Madera",
+        "tin": "Estaño {{note}}",
+        "length": "Longitud",
+        "length_hint": "De la boca al extremo superior. El tubo de madera empieza con 50 cm; los cuatro de estaño miden de 12,8 a 26,8 cm.",
+        "cap": "Tapa arriba",
+        "cap_hint": "Tapado, el tubo está cerrado arriba: un tubo tapado.",
+        "pressure": "Presión del viento",
+        "pressure_hint": "Con qué fuerza aprieta el fuelle, por encima de la presión de la sala; logarítmica. La marca indica dónde salta hacia arriba el tono más grave del tubo.",
+        "show": "Sobre el tubo",
+        "show_pressure": "Presión",
+        "show_motion": "Movimiento del aire",
+        "sound_hint": "Reproduce el tono que suena en el tubo como una sinusoide pura.",
+        "volume": "Volumen",
+        "tone": "Tono",
+        "partial": "Armónico",
+        "jet": "Lámina de aire",
+        "water": "Presión del viento en columna de agua",
+        "status": {
+          "lowest": "{{hz}} Hz: {{note}}, {{cents}} cents – la fundamental",
+          "over": "{{hz}} Hz: {{note}}, {{cents}} cents – sobresoplado, armónico {{partial}}",
+          "little": "Mudo: demasiado poco viento. La fundamental no empieza hasta {{from}} Pa.",
+          "much": "Mudo: demasiado viento para las primeras {{modes}} resonancias."
+        },
+        "verdict": "Más grave, casi una octava. Abierto, el tubo contiene media onda; tapado, solo un cuarto: la onda es casi el doble de larga y el tono casi la mitad de agudo. No llega a una octava entera porque el tubo tapado no tiene corrección de extremo arriba.",
+        "open_tone": "Fundamental, abierto",
+        "stopped_tone": "Fundamental, tapado",
+        "interval": "Distancia"
+      },
+      "ladder": {
+        "pressure": "Presión del viento (Pa)",
+        "caption": "El tono según la presión del viento. Pálidas, las ventanas de las resonancias: el intervalo de presión en que cada una se ajusta a la lámina de aire. Gruesa, lo que suena el tubo: la resonancia más grave cuya ventana contiene la presión. El punto es su fuelle."
+      },
+      "change": {
+        "title": "Cambiar el tubo",
+        "hint": "Lo ancho que es el tubo, lo alta que es su boca y lo caliente que está el aire.",
+        "diameter": "Diámetro",
+        "diameter_hint": "Medido por dentro. El tubo de madera tiene 6 cm. Aquí un tubo es al menos cuatro veces más largo que ancho; si se acorta, también se estrecha.",
+        "cut_up": "Altura de boca, fracción del ancho de la boca",
+        "cut_up_hint": "La altura de la boca, de la ranura al labio superior. Lo habitual es un cuarto del ancho de la boca, y la boca mide un cuarto de la circunferencia. Con la boca más alta, el tubo necesita más viento.",
+        "air": "Temperatura del aire",
+        "air_hint": "En aire más caliente el sonido corre más rápido y el tubo suena más agudo.",
+        "mouth_end": "Corrección de extremo en la boca, M",
+        "open_end": "Corrección de extremo arriba, Δ",
+        "sound": "Velocidad del sonido",
+        "from": "Fundamental desde",
+        "to": "Fundamental hasta"
+      },
+      "model": {
+        "intro": "El viento del fuelle sale de una ranura estrecha como una lámina plana y sopla sobre la boca del tubo contra un borde afilado, el labio superior. La lámina oscila, hacia dentro del tubo y por delante de él. Así excita el aire del tubo, pero este solo vibra en ciertos tonos: aquellos cuya onda cabe en el tubo.",
+        "open": "Un tubo abierto está abierto por ambos extremos; también la boca es una abertura. Allí la presión no puede oscilar, y entre ellos caben media onda y sus múltiplos. El tubo de madera de la página, de 50 cm de largo y 6 cm de ancho, suena abierto a 281,3 Hz.",
+        "open_eq": "Las resonancias de un tubo abierto: todos los múltiplos enteros de la más grave, con la longitud que siente el sonido.",
+        "stopped": "Tapado, el tubo está cerrado arriba, y allí la presión oscila con más fuerza. En el tubo caben un cuarto de onda y sus múltiplos impares: solo hay armónicos impares, y el más grave queda casi una octava más abajo, a 145,0 Hz. Le faltan 53 cents para la octava entera.",
+        "stopped_eq": "Las resonancias de un tubo tapado: solo los múltiplos impares de la más grave. Arriba falta la corrección de extremo.",
+        "ends": "La onda no termina exactamente en las aberturas, sino un poco por fuera, como si el tubo fuera más largo. En el tubo de madera son 1,8 cm arriba y 9,2 cm en la boca, 1,53 veces el diámetro.",
+        "ends_eq": "Las correcciones de extremo: en el extremo abierto según Levine y Schwinger, en la boca según Ingerslev y Frobenius, para una boca cuya altura es aproximadamente un cuarto de su ancho.",
+        "jet": "El fuelle empuja el aire a través de la ranura, y según Bernoulli se vuelve tan rápido como lo permite la presión. A 80 Pa son 11,5 m/s.",
+        "jet_eq": "La velocidad de la lámina de aire: toda la sobrepresión se convierte en movimiento.",
+        "window": "Una pequeña perturbación de la lámina viaja de la ranura al labio superior a cerca de la mitad de la velocidad de la lámina. El tubo suena en una resonancia solo mientras quepan entre un cuarto y tres cuartos de una longitud de onda de esa perturbación en la altura de boca: entonces la lámina llega al labio a compás. A 80 Pa, para la fundamental del tubo de madera, son 0,57.",
+        "window_eq": "Cuántas longitudes de onda de la perturbación hay en la altura de boca: su longitud de onda es su velocidad U/2 dividida por la frecuencia.",
+        "jump": "Cada resonancia tiene una ventana de presiones así, y su extremo superior es nueve veces el inferior. En el tubo de madera abierto, la ventana de la fundamental va de 47 a 423 Pa. Por encima, la lámina es demasiado rápida para ella, y el tubo salta una octava hacia arriba, a 562,6 Hz. Tapado, la ventana termina ya en 112 Pa, y el tono salta una duodécima, a 435,1 Hz.",
+        "jump_eq": "Dónde empieza y termina la ventana de la n-ésima resonancia: con tres cuartos y con un cuarto de longitud de onda en la altura de boca."
+      },
+      "symbols": {
+        "f_n": "frecuencia de la n-ésima resonancia",
+        "n": "número de la resonancia: 1, 2, 3 …",
+        "c": "velocidad del sonido en el aire",
+        "L_prime": "longitud que siente el sonido",
+        "l": "longitud del tubo, de la boca al extremo superior",
+        "M": "corrección de extremo en la boca",
+        "Delta": "corrección de extremo en el extremo abierto superior",
+        "r": "radio interior del tubo",
+        "d": "diámetro interior del tubo",
+        "w": "ancho de la boca",
+        "h": "altura de boca: de la ranura al labio superior",
+        "U": "velocidad de la lámina de aire",
+        "p": "presión del viento, por encima de la de la sala",
+        "rho": "densidad del aire",
+        "N": "longitudes de onda de la perturbación en la altura de boca",
+        "p_from": "presión del viento desde la que puede sonar la n-ésima resonancia",
+        "p_to": "presión del viento hasta la que puede sonar",
+        "theta": "temperatura del aire",
+        "p0": "presión del aire en la sala, 101 325 Pa",
+        "R": "constante de los gases del aire seco, 287,05 J/(kg·K)",
+        "q": "número del tono en semitonos, contados desde do0; la4 es 69",
+        "f": "frecuencia del tono",
+        "cents": "desviación respecto a la nota más cercana"
+      },
+      "computed": {
+        "system": "La página no necesita un bucle en el tiempo: resonancias, ventanas y lámina de aire son fórmulas cerradas, calculadas en su navegador con las mismas fórmulas que el motor de cálculo de la página.",
+        "air": "La velocidad del sonido y la densidad del aire seco se deducen de su temperatura; a 20 °C son 343,2 m/s y 1,204 kg/m³.",
+        "rule": "¿Qué resonancia suena? Las ventanas de resonancias vecinas se solapan. La página hace sonar la más grave cuya ventana contiene la presión: la que alcanza un tubo cuando el fuelle aprieta cada vez más fuerte desde cero. Un tubo real, soplado de nuevo con más suavidad, mantiene un rato el tono más agudo; esta histéresis la página no la calcula.",
+        "note": "El nombre de un tono: q cuenta los semitonos desde do0; la4, con 440 Hz, es 69. El entero más cercano da la nota, el resto en centésimas los cents.",
+        "sound": "El sonido: una sinusoide a la frecuencia que suena el tubo. El timbre de un tubo real, la fuerza de sus armónicos, la página no lo calcula.",
+        "drawing": "El dibujo estira el tubo a su ancho; la regla de debajo da la longitud. La onda estacionaria oscila una vez en {{seconds}} segundos, y las partículas de aire del tubo oscilan con ella: donde se apiñan, la presión es alta.",
+        "left_out": "Se omite: la histéresis; lo que hace un tubo por debajo de su ventana más baja y lo fuerte que suena; las demás fases del impulso, que deciden en qué parte de su ventana suena mejor un tubo; que la corrección de extremo en la boca disminuye en los tonos agudos, de modo que las resonancias altas de un tubo real quedan algo altas; que el propio viento desplaza un poco el tono; paredes, orejas y barba en la boca; el aire húmedo. La página sigue las primeras {{modes}} resonancias."
+      },
+      "sweet": {
+        "trick": "El truco: la lámina de aire marca el compás, y su compás depende del viento. Una perturbación tarda un poco en cruzar la altura de boca. Si ese tiempo de recorrido encaja con la oscilación del tubo, la lámina empuja aire hacia dentro en el momento justo. Con más viento el recorrido se acorta, y pronto solo encaja con una resonancia más rápida: el tono salta.",
+        "numbers": "De un cuarto a tres cuartos de longitud de onda es un factor 3 en la velocidad de la lámina y, como esta crece con la raíz de la presión, un factor 9 en la presión. En el tubo de madera abierto: de 47 a 423 Pa.",
+        "sources": "La corrección de extremo de un extremo abierto la calcularon Harold Levine y Julian Schwinger en 1948; la de la boca la estimaron Ingerslev y Frobenius en 1947. Cómo la lámina de aire impulsa un tubo de órgano lo describió el físico Neville Fletcher en 1998 para los organeros."
+      },
+      "trick": {
+        "pressure": "Presión del viento (Pa), logarítmica",
+        "caption": "Longitudes de onda de la perturbación en la altura de boca según la presión del viento, para las cuatro primeras resonancias, ambos ejes logarítmicos; los números indican sus armónicos. En gris la banda de un cuarto a tres cuartos: solo dentro de ella puede sonar una resonancia. Con más viento todas las líneas bajan; gruesas donde suena una resonancia."
+      }
+    },
+    "checks": {
+      "cases": {
+        "pipes": {
+          "tone": {
+            "title": "La fundamental del tubo de madera: 281,3 Hz",
+            "setting": "El tubo de madera de la página, de 50 cm de largo y 6 cm de ancho, abierto, a 20 °C.",
+            "reads": "Un tubo abierto resuena a f = nv/2L, con v ≈ 343 m/s a 20 °C, más exactamente 343,2 m/s. La corrección de extremo de un tubo es 0,6133 r (Levine y Schwinger). En la boca se añade M = 0,6 d²/√(wh) (Ingerslev y Frobenius, según Fletcher), y para un tubo abierto la longitud sonora es L = l + M + 0,3 d.",
+            "why": "Comprueba la longitud que siente el sonido: a mano 281,28 Hz con 343,2 m/s, el motor 281,29 Hz con sus 343,21 m/s. Sin las correcciones de extremo serían 343 Hz."
+          },
+          "stopped": {
+            "title": "Tapado: 145,0 Hz",
+            "setting": "El mismo tubo, tapado arriba.",
+            "reads": "Un tubo cerrado por un extremo resuena a f = nv/4L con n impar; solo tiene armónicos impares, y su fundamental queda una octava por debajo de la de uno abierto. Un tubo tapado suena una octava más grave que uno abierto de la misma longitud. Su longitud sonora es L = l + M (Fletcher).",
+            "why": "Comprueba el tubo tapado: a mano 145,01 Hz, el motor 145,02 Hz. Como arriba falta la corrección de extremo, queda 1147 cents por debajo del abierto en lugar de una octava entera de 1200."
+          },
+          "twelfth": {
+            "title": "Sobresoplado: una duodécima",
+            "setting": "El tubo de madera tapado a 200 Pa en lugar de 80 Pa.",
+            "reads": "En el órgano, un tubo cerrado por un extremo se llama tubo tapado. Sobresoplado da una nota aproximadamente una duodécima por encima de su fundamental, una quinta por encima de la octava. Un tubo tapado suena solo con armónicos impares.",
+            "why": "Comprueba el salto: por encima de 112 Pa la fundamental ya no se ajusta a la lámina de aire, y el tubo salta a su siguiente resonancia. Como solo tiene impares, es el tercer armónico, tres veces más agudo."
+          },
+          "jet": {
+            "title": "La lámina a 10 cm de columna de agua: 40,4 m/s",
+            "setting": "El fuelle a 10 cm de columna de agua, 980,7 Pa, la presión de viento de un tubo principal típico según Fletcher.",
+            "reads": "Bernoulli: v²/2 + gz + p/ρ se mantiene a lo largo de un flujo cuya densidad no cambia. El aire seco a 20 °C y 101,325 kPa tiene una densidad de 1,2041 kg/m³. Fletcher da la velocidad del aire en la lámina como 13√p metros por segundo, con p en centímetros de columna de agua.",
+            "why": "A mano: √(2 · 980,665 Pa / 1,2041 kg/m³) = 40,36 m/s. El 13 · √10 redondeado de Fletcher da 41,1 m/s; su 13 es 12,76 redondeado."
+          },
+          "jump": {
+            "title": "Dónde salta el tono: 423 Pa",
+            "setting": "El tubo de madera abierto a 430 Pa, justo pasado el salto: suena la octava.",
+            "reads": "Las perturbaciones viajan a cerca de la mitad de la velocidad del aire en la lámina; el tubo suena cuando entre un cuarto y tres cuartos de su longitud de onda quedan entre la ranura y el labio. Un tubo abierto, sobresoplado, da la octava.",
+            "why": "Comprueba la ventana de la fundamental en su extremo superior: el motor busca, partiendo el intervalo por la mitad una y otra vez, la presión a la que el tubo salta de la fundamental a la octava; a mano se deduce de un cuarto de longitud de onda en la altura de boca. Ambos dan 423,1 Pa.",
+            "step": "Fletcher da la ventana, no el salto. El paso: en el extremo superior de la ventana hay un cuarto de longitud de onda de la perturbación en la altura de boca h, h = (U/2)/(4f₁); así U = 8hf₁ y p = ρU²/2. La altura de boca es un cuarto del ancho de la boca, y la boca mide un cuarto de la circunferencia; f₁ es la fundamental a mano, ρ la densidad de la tabla."
+          },
+          "range": {
+            "title": "La ventana de la fundamental: 9 a 1",
+            "setting": "El tubo de madera abierto a 48 Pa, justo pasado el comienzo de su fundamental.",
+            "reads": "En la relación correcta hay aproximadamente entre un cuarto y tres cuartos de una longitud de onda de la perturbación entre la ranura y el labio. Eso corresponde a un intervalo de presión de casi 10 a 1; fuera de él el tubo no suena en ese modo.",
+            "why": "Comprueba cómo depende la ventana de la presión: el motor busca ambos extremos partiendo el intervalo por la mitad una y otra vez, 47 y 423 Pa; su cociente es 9.",
+            "step": "De un cuarto a tres cuartos es un factor 3 en la longitud de onda, y por tanto en la velocidad de la lámina. Según Bernoulli, esta crece con la raíz de la presión, lo que da 3² = 9 en la presión: el «casi 10 a 1» de Fletcher."
+          }
+        }
+      },
+      "symbols": {
+        "pipes_f": "frecuencia de la fundamental",
+        "pipes_v": "velocidad del sonido a 20 °C",
+        "pipes_L": "longitud que siente el sonido",
+        "pipes_l": "longitud del tubo, de la boca al extremo superior",
+        "pipes_M": "corrección de extremo en la boca",
+        "pipes_r": "radio del tubo",
+        "pipes_d": "diámetro del tubo",
+        "pipes_w": "ancho de la boca, un cuarto de la circunferencia",
+        "pipes_h": "altura de boca, un cuarto del ancho de la boca",
+        "pipes_n": "número del armónico, impar",
+        "pipes_fn": "frecuencia del n-ésimo armónico",
+        "pipes_U": "velocidad de la lámina de aire",
+        "pipes_p": "presión del viento",
+        "pipes_rho": "densidad del aire seco a 20 °C",
+        "pipes_pcm": "presión del viento en centímetros de columna de agua",
+        "pipes_f1": "frecuencia de la fundamental",
+        "pipes_ratio": "extremo superior de la ventana entre el inferior"
+      }
+    }
+  }
+}

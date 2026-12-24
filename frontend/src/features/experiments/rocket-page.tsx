@@ -10,6 +10,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { sameBuild, settingNumber, useCheckSetting, useTakeCheckRequest, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/rocket";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeldAnswer, useHeld, type Held } from "./held";
 import { useRunning } from "./play";
@@ -114,6 +115,7 @@ export function RocketPage() {
   return (
     <ExhibitFrame
       exhibit="rocket"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.rocket.at.build")}</p>

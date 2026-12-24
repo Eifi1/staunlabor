@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "heart": {
+      "at": {
+        "beat": "The heart does not pump evenly but in bursts: with every beat it ejects some 70 ml of blood into the aorta in just under a third of a second, then the valve closes, and nothing more comes until the next beat. Yet the blood pressure does not drop to zero in between; it only swings between about 120 and 80 mmHg.",
+        "here": "Here a heart beats into its aorta, with the body's small vessels behind it. The aorta stretches with every beat, and the blood flows on between the beats too. Set how fast the heart beats, how much it ejects, how elastic the aorta is and how narrow the vessels are.",
+        "try": "Skip a beat, make the arteries stiff as in old age, or empty the aorta and watch it fill again beat by beat. The page shows a model; it says nothing about a measured blood pressure."
+      },
+      "view_heart": "The heart, the aorta stretching with the pressure, and the small vessels the blood flows on through",
+      "view_pressure": "The pressure in the aorta over the last four seconds",
+      "view_trick": "Over one beat: what the heart pumps into the aorta and what flows on into the body",
+      "scene": {
+        "pressure": "{{p}} mmHg",
+        "open": "valve open",
+        "shut": "valve shut",
+        "heart": "heart",
+        "aorta": "aorta",
+        "vessels": "{{q}} ml/s flow on"
+      },
+      "chart": {
+        "axis_s": "seconds, now = 0",
+        "axis_mmhg": "mmHg",
+        "systolic": "systolic {{p}}",
+        "diastolic": "diastolic {{p}}",
+        "mean": "mean {{p}}",
+        "caption": "The pressure in the aorta over the last four seconds, now at the right. Dashed, the steady beat's highest and lowest pressure; dotted, its mean."
+      },
+      "trick": {
+        "caption": "Over one steady beat: red, what the heart pumps into the aorta; blue, what flows on into the small vessels. The aorta takes up the red area while the valve is open and gives back the blue one once it is shut: the same amount.",
+        "axis_s": "seconds",
+        "axis_flow": "ml/s",
+        "in": "from the heart",
+        "up": "takes up {{ml}} ml",
+        "shut": "valve shut",
+        "on": "into the body",
+        "back": "gives back {{ml}} ml"
+      },
+      "play": {
+        "title": "Heart and aorta",
+        "hint": "The heart beats by itself. “Empty aorta” lets it beat into an empty aorta, “Skip a beat” drops the next beat. Set the pulse, the stroke volume, the elasticity and the resistance, or choose young or stiff arteries.",
+        "empty": "Empty aorta",
+        "skip": "Skip a beat",
+        "model": "Model",
+        "two": "Two elements (Frank)",
+        "three": "Three elements",
+        "young": "Young arteries",
+        "stiff": "Stiff arteries",
+        "rate": "Pulse",
+        "rate_unit": "/min",
+        "rate_hint": "How often the heart beats in a minute. The ejection always lasts 0.3 s; the faster it beats, the less time is left until the next beat. The mark: 75 a minute.",
+        "stroke": "Stroke volume",
+        "stroke_hint": "How much the heart ejects with every beat. The mark: 70 ml, at rest.",
+        "compliance": "Elasticity C",
+        "compliance_hint": "How many millilitres the large arteries take up when the pressure rises by 1 mmHg. The marks: 1.1 ml/mmHg for young arteries, half that for stiff ones.",
+        "resistance": "Resistance R",
+        "resistance_hint": "How many mmHg it takes for 1 ml a second to flow through the small vessels. The marks: 1.08 for young arteries, 15 % more for stiff ones.",
+        "caption": "The heart ejects into the aorta; its wall is drawn as thick as the pressure in it is high. The dots in the small vessels run as fast as the blood flows off, also while the valve is shut.",
+        "systolic_tile": "Systolic",
+        "diastolic_tile": "Diastolic",
+        "mean_tile": "Mean pressure",
+        "tau_tile": "Time constant τ",
+        "stored_tile": "Flows after closing",
+        "output_tile": "Cardiac output",
+        "rigid_tile": "Rigid pipe: peak",
+        "status": {
+          "skipped": "A beat is skipped: the valve stays shut, the aorta keeps giving off, and the pressure falls to {{low}} mmHg by the next beat, not to zero.",
+          "settling": "Not yet steady: this beat starts at {{p}} mmHg, the steady beat at {{target}}. With every beat the pressure comes closer.",
+          "steady": "Steady: with every beat the pressure rises to {{sys}} mmHg and falls only to {{dia}} by the next, never to zero."
+        }
+      },
+      "model": {
+        "intro": "The aorta and the large arteries are an elastic store, the small vessels behind them a resistance. Otto Frank wrote the equation of the Windkessel for it in 1899, named after the air chamber of old fire engines that turned bursts into an even jet; Stephen Hales had compared the arteries to it in 1733. What the heart does as a living thing is in the model as three numbers only: how often it beats, how much it ejects and for how long.",
+        "windkessel": "What the heart pumps in either flows on through the small vessels, P/R, or stretches the arteries: to raise the pressure by dP they need C·dP more blood. The veins are taken at zero pressure.",
+        "windkessel_numbers": "On the page R = 1.08 mmHg·s/ml, the 18 Wood units of English Wikipedia's worked example, and C = 1.1 ml/mmHg, chosen so that the pulse pressure is near the 40 mmHg Wikipedia calls healthy. Shi and colleagues give 0.47 to 1.86 ml/mmHg after Liu and colleagues, the Asklepios study 1.4 on average (Bikia and colleagues).",
+        "inflow": "The heart as in English Wikipedia's example: half a sine wave lasting T_s, then nothing until the next beat. The area under it is the stroke volume.",
+        "inflow_numbers": "At 75 beats a minute a beat lasts 0.8 s: for 0.3 s the heart ejects, for 0.5 s the valve is shut (English Wikipedia). For 70 ml, 366.5 ml/s flow in the middle of the ejection; altogether 5.25 l/min.",
+        "decay": "Once the valve is shut nothing flows in, and the pressure falls exponentially with the time constant τ = RC, Westerhof and colleagues' “characteristic decay time”.",
+        "decay_numbers": "Here τ = 1.19 s: the pressure halves in 0.82 s, longer than the 0.5 s until the next beat. So it falls only from 116 to 75 mmHg.",
+        "mean": "On average what the heart pumps flows through the small vessels: the mean pressure is the cardiac output times the resistance (Klabunde). The elasticity does not change it, only how far the pressure swings around it.",
+        "mean_numbers": "87.5 ml/s times 1.08 mmHg·s/ml is 94.5 mmHg. It lies at 48 % of the way from the lowest to the highest pressure. In a real pulse it is about a third, 93 mmHg for 120/80 (Klabunde): the model's pulse is rounder.",
+        "stored": "What the arteries hold at the valve's closing beyond what they held at the beat's start flows on only after it.",
+        "stored_numbers": "Of a beat's 70 ml, 26.7 ml flow on while the valve is open, and 43.3 ml, 62 %, only after it. Just before the next beat 69.7 ml/s still flow, 80 % of the mean. A rigid pipe would have to push everything on at once: its pressure would rise to 396 mmHg with every beat and fall to zero in between.",
+        "three": "Westerhof and colleagues: the two-element model explains how the pressure falls with the valve shut, but not the ejection. A third element, the characteristic impedance Z_c at the aorta's entrance, in all mammals about 5 to 7 % of the small vessels' resistance, makes the pressure rise at once as the blood starts to flow.",
+        "three_numbers": "With 6 % and the same resistance in all, Z_c = 0.061 mmHg·s/ml. The pressure then swings between 123 and 70 mmHg, the pulse pressure is 53.3 instead of 41.3 mmHg, and the mean stays 94.5 mmHg.",
+        "age": "With age, Westerhof and colleagues write, the resistance may rise by 10 to 20 % and the elasticity fall to a half or a quarter. “Stiff arteries” takes 15 % more resistance and half the elasticity: the pressure swings between 152 and 71 mmHg, with three elements between 159 and 66. The mean rises by only 15 %, the pulse pressure almost doubles, to 81.5 mmHg. The arteries take up nearly as much, 42.5 ml, but the pressure has to rise twice as far for it."
+      },
+      "computed": {
+        "system": "The whole model is one linear first-order differential equation for the pressure in the arteries, driven by the heart. With the half sine it has a solution in closed form, beat by beat; the page evaluates it rather than stepping in small steps.",
+        "closed": "During the ejection: the decaying starting pressure and the response to the sine wave. After it the pressure falls exponentially from its value at the valve's closing.",
+        "map": "Each beat maps the pressure at its start linearly onto the pressure at the start of the next. The steady beat is this map's fixed point.",
+        "map_numbers": "From an empty aorta the pressure stands at 36.9 mmHg after the first beat, and each further beat leaves a = e^(−T/τ) = 0.51 of what is still missing: after 7 beats less than 1 % is missing. If a beat is skipped, the pressure falls to 38.4 mmHg by the next.",
+        "solved": "The page finds the highest and the lowest pressure where dP/dt changes sign: sought on 600 steps over the ejection and halved 60 times. It sums the mean by Simpson's rule over 2000 slices, not from cardiac output times resistance, so the mean checks Klabunde's formula. As a test, the classical Runge–Kutta method in steps of 0.1 ms hits the pressure at a beat's end to nine digits. The browser computes the same formulas.",
+        "left_out": "Left out: the pulse as a wave that runs through the arteries and is reflected at their branchings; the blood's inertia (the four-element model); an elasticity that shrinks at high pressure; the few mmHg in the veins; an ejection that peaks early and grows shorter with a fast pulse.",
+        "living": "Where the body is more than the model: the wave and its reflections shape the real pulse, its notch after the valve closes for one; English Wikipedia therefore calls the Windkessel largely superseded by wave models. And heart and vessels keep adjusting pulse, stroke volume and resistance, which here the sliders do. The page shows a model; it says nothing about a measured blood pressure."
+      },
+      "sweet": {
+        "trick": "The aorta is a Windkessel, an elastic store. While the valve is open the heart pumps in far more than can flow off through the small vessels; the aorta stretches and takes up the rest. Once the valve is shut, its stretched wall pushes the blood on: the outflow never stops, and with it the pressure stays up.",
+        "numbers": "Of every beat, 43.3 of the 70 ml flow on only once the valve is already shut. The time constant τ = 1.19 s is more than twice the 0.5 s until the next beat. In a rigid pipe the pressure would rise to 396 mmHg with every beat and fall to zero in between."
+      },
+      "symbols": {
+        "Q": "blood flow from the heart into the aorta",
+        "P": "pressure in the aorta",
+        "R": "resistance of the small vessels",
+        "C": "elasticity (compliance) of the large arteries",
+        "t": "time",
+        "Q0": "largest flow, in the middle of the ejection",
+        "Ts": "ejection time, 0.3 s",
+        "Vs": "stroke volume",
+        "td": "moment the valve closes",
+        "tau": "time constant, RC",
+        "Pmean": "mean pressure",
+        "CO": "cardiac output",
+        "f": "heartbeats a second",
+        "dV": "blood that flows on only after the valve has closed",
+        "Pc": "pressure in the Windkessel behind the aorta's entrance",
+        "Zc": "characteristic impedance at the aorta's entrance",
+        "Rp": "resistance of the small vessels",
+        "P0": "pressure in the Windkessel at the beat's start",
+        "omega": "π/T_s",
+        "Pn": "pressure at the start of the n-th beat",
+        "T": "length of a beat, 60 s divided by the pulse",
+        "ab": "what is left of the starting pressure, and what the beat adds",
+        "Pstar": "pressure at the start of the steady beat"
+      }
+    },
+    "checks": {
+      "cases": {
+        "heart": {
+          "mean": {
+            "title": "Mean pressure 94.5 mmHg = cardiac output × resistance",
+            "setting": "The page's heart: 75 beats a minute, 70 ml, R = 1.08 mmHg·s/ml, C = 1.1 ml/mmHg, two elements.",
+            "reads": "Klabunde: the mean arterial pressure is cardiac output times systemic vascular resistance plus central venous pressure; as that is usually near zero, MAP ≈ CO × SVR. At a given stroke volume compliance sets the pulse pressure, not the mean. English Wikipedia: 120/80 mmHg and 5 l/min give 18 Wood units.",
+            "why": "Checks the mean pressure the page sums over the beat by Simpson's rule against the formula: 75/60 · 70 ml = 87.5 ml/s, times 1.08 is 94.5 mmHg. Allowed: 10⁻⁹."
+          },
+          "decay": {
+            "title": "A beat skipped: a third of the pressure is left",
+            "setting": "The page's heart; after a steady beat the next one is skipped.",
+            "reads": "English Wikipedia: with the aortic valve shut nothing flows in, and P(t) = P(t_d)·e^(−(t − t_d)/(RC)). Westerhof and colleagues: the pressure decays exponentially with a characteristic decay time RC.",
+            "why": "Checks how much of the pressure at the valve's closing is left when the beat after the skipped one begins: 0.5 s and a whole beat of 0.8 s, 1.3 s in all, e^(−1.3/1.188) = 0.3348. Allowed: 10⁻¹⁰."
+          },
+          "tau": {
+            "title": "The time constant from the pulse: 1.17 instead of 1.19 s",
+            "setting": "The page's heart: 75 beats a minute, 70 ml, R = 1.08 mmHg·s/ml, C = 1.1 ml/mmHg, two elements.",
+            "reads": "Bikia and colleagues: the time constant of the diastolic pressure decay is R times C in the two-element model; from measurements they estimate it as τ = k′·T·MBP/cPP. On 2263 people of the Asklepios study k′ = 0.64 fits, off by 5.5 % on average.",
+            "why": "Checks the page's time constant, 1.08 · 1.1 = 1.188 s, against the estimate from its mean and pulse pressure: 0.64 · 0.8 s · 94.5/41.31 = 1.171 s, 1.4 % off. Allowed: the study's 5.5 %."
+          },
+          "stored": {
+            "title": "43.3 ml stored instead of about 35 ml",
+            "setting": "The page's heart: 75 beats a minute, 70 ml, R = 1.08 mmHg·s/ml, C = 1.1 ml/mmHg, two elements.",
+            "reads": "German Wikipedia: in a young adult about 35 ml, roughly half the normal stroke volume, are stored for a while.",
+            "why": "Checks how much blood the page lets flow on only after the valve has closed: 43.3 of the 70 ml, 24 % more than 35 ml. “About” and “roughly” are no exact figures, and the model's ejection is the even half sine; allowed: 30 %."
+          },
+          "sv_pp": {
+            "title": "Stroke volume over pulse pressure: 54 % too much",
+            "setting": "The page's heart: 75 beats a minute, 70 ml, R = 1.08 mmHg·s/ml, C = 1.1 ml/mmHg, two elements.",
+            "reads": "Westerhof and colleagues: part of the stroke volume leaves the arteries through the small vessels already; so stroke volume over pulse pressure overestimates compliance, by as much as 60 %.",
+            "why": "Checks the page's stroke volume over pulse pressure, 70/41.31 = 1.694 ml/mmHg, against the compliance 1.1: 1.54 times it, 3.7 % under the 1.6 times that is the source's most. Allowed: 10 %."
+          }
+        }
+      },
+      "symbols": {
+        "heart_Pmean": "mean pressure",
+        "heart_CO": "cardiac output",
+        "heart_R": "resistance of the small vessels",
+        "heart_f": "heartbeats a second, 75/60",
+        "heart_Vs": "stroke volume, 70 ml",
+        "heart_Ptd": "pressure at the valve's closing",
+        "heart_since": "time since the valve closed",
+        "heart_C": "elasticity (compliance) of the large arteries",
+        "heart_T": "length of a beat, 0.8 s",
+        "heart_Ts": "ejection time, 0.3 s",
+        "heart_tau": "time constant",
+        "heart_k": "factor fitted to the Asklepios study",
+        "heart_PP": "pulse pressure: highest less lowest pressure",
+        "heart_dV": "blood that flows on only after the valve has closed",
+        "heart_Pends": "pressure at the valve's closing and at the beat's start"
+      }
+    }
+  }
+}

@@ -22,7 +22,7 @@ for 5, 3, 1, 0 does not follow from its own formula, which gives a third; the
 case uses the formula.
 
 There is no time loop: the page draws the browser port (``simulate/dilemma.ts``),
-held to this engine by ``engine-cases.json``; what is measured here is the
+held to this engine by ``simulate/cases``; what is measured here is the
 engine's :func:`figures`, the numbers the page shows. The expected values are
 the sources' formulas worked by hand, never the engine's linear solve.
 """

@@ -9,6 +9,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/faraday";
 import { ExhibitFrame } from "./exhibit-frame";
 import { FaradayComputed, FaradayModel, FaradayTrick } from "./faraday-sections";
 import { BenchView, SpectrumView } from "./faraday-views";
@@ -78,6 +79,7 @@ export function FaradayPage() {
   return (
     <ExhibitFrame
       exhibit="faraday"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.faraday.at.bench")}</p>

@@ -1,0 +1,182 @@
+{
+  "experiments": {
+    "phases": {
+      "at": {
+        "moon": "La Luna crece de una fina hoz a luna llena y vuelve a menguar, en 29,5 días de luna nueva a luna nueva. La hoz creciente está al oeste al anochecer, la luna llena toda la noche en el cielo, y cada día sale unos 50 minutos más tarde.",
+        "half": "El Sol ilumina siempre una mitad de la Luna. Desde la Tierra vemos esa mitad más o menos de lado. Solo de vez en cuando entra la luna llena en la sombra de la Tierra o se pone la luna nueva delante del Sol.",
+        "page": "Aquí ve el Sol, la Tierra y la Luna desde arriba, y en la esquina la Luna vista desde la Tierra. Deje correr el mes, incline la órbita lunar y salte al próximo eclipse."
+      },
+      "view_scene": "El Sol, la Tierra y la Luna desde arriba, con la Luna tal como se ve desde la Tierra",
+      "view_year": "La latitud de la Luna a lo largo de un año, con las lunas nuevas y llenas",
+      "view_trick": "La Luna en ocho puntos de su órbita y cómo se ve entonces desde la Tierra",
+      "play": {
+        "title": "Sol, Tierra y Luna",
+        "hint": "Deje correr el mes y observe cuánto de la mitad iluminada mira hacia la Tierra. «Eclipse» salta al próximo eclipse y se detiene allí.",
+        "eclipse": "Eclipse",
+        "speed_day": "1 s = 1 día",
+        "speed_week": "1 s = 1 semana",
+        "age": "Días desde la luna nueva",
+        "days": "días",
+        "age_hint": "La edad de la Luna; crece sola. A los 7,4 días llega el cuarto creciente, a los 14,8 la luna llena, a los 22,1 el cuarto menguante.",
+        "tilt": "Inclinación de la órbita lunar",
+        "tilt_hint": "Cuánto está inclinada la órbita de la Luna respecto al plano de la órbita terrestre, 5,145° de media. Con 0° habría un eclipse de Sol en cada luna nueva y uno de Luna en cada luna llena.",
+        "node": "Sol tras el nodo",
+        "node_hint": "El ángulo del Sol tras el nodo ascendente de la órbita lunar. A 0° y 180° la línea de los nodos apunta al Sol: temporada de eclipses. Crece solo, una vez cada 346,62 días.",
+        "caption": "Desde encima del polo norte, el Sol a la izquierda, sin escala. En la parte continua de su órbita la Luna está por encima del plano de la órbita terrestre, en la discontinua por debajo; ☊ y ☋ son los nodos. Arriba a la derecha, la Luna tal como se ve desde el hemisferio norte, desde el centro de la Tierra.",
+        "sun_short": "Sol",
+        "moon_short": "Luna",
+        "seen_short": "desde la Tierra",
+        "lit_tile": "Iluminada",
+        "age_tile": "Edad",
+        "angle_tile": "Ángulo con el Sol",
+        "latitude_tile": "Latitud de la Luna",
+        "next_tile": "Próximo eclipse en",
+        "year_tile": "Eclipses en el próximo año",
+        "year_note": "{{solar}} de Sol, {{lunar}} de Luna",
+        "limit_tile": "Límite para eclipses de Sol",
+        "limit_note": "desde el nodo; sombra: {{lunar}}°",
+        "limit_always": "en cada luna nueva",
+        "month_tile": "De luna nueva a luna nueva",
+        "month_note": "respecto a las estrellas {{sidereal}} días",
+        "status": {
+          "new": "Luna nueva: la Luna está junto al Sol y nos muestra su lado nocturno, iluminada al {{lit}} %.",
+          "waxing_crescent": "Luna creciente, al oeste al anochecer: iluminada al {{lit}} %.",
+          "first_quarter": "Cuarto creciente, por la tarde y en la primera mitad de la noche: iluminada al {{lit}} %.",
+          "waxing_gibbous": "Luna gibosa creciente, desde media tarde casi toda la noche: iluminada al {{lit}} %.",
+          "full": "Luna llena, toda la noche en el cielo: iluminada al {{lit}} %.",
+          "waning_gibbous": "Luna gibosa menguante, casi toda la noche hasta la mañana: iluminada al {{lit}} %.",
+          "last_quarter": "Cuarto menguante, en la segunda mitad de la noche y por la mañana: iluminada al {{lit}} %.",
+          "waning_crescent": "Luna menguante, al este por la mañana: iluminada al {{lit}} %.",
+          "now": "Ahora: {{kind}}.",
+          "next": "Próximo eclipse en {{days}} días: {{kind}}.",
+          "none": "Ningún eclipse en los próximos cuatro años.",
+          "kind": {
+            "solar_annular": "eclipse anular de Sol",
+            "solar_partial": "eclipse parcial de Sol",
+            "lunar_total": "eclipse total de Luna",
+            "lunar_partial": "eclipse parcial de Luna",
+            "lunar_penumbral": "eclipse penumbral de Luna"
+          }
+        }
+      },
+      "chart": {
+        "caption": "Cuánto está la Luna por encima (arriba) o por debajo del plano de la órbita terrestre, a lo largo de un año. Los puntos son las lunas nuevas, los anillos las lunas llenas, grandes y de color donde hay un eclipse. En la franja clara hay un eclipse de Sol o uno penumbral de Luna, en la oscura uno en la sombra; la línea vertical es ahora.",
+        "axis_days": "Día {{from}} a {{to}}",
+        "axis_latitude": "Latitud de la Luna en °"
+      },
+      "trick": {
+        "caption": "La Luna en ocho puntos de su órbita, desde arriba: la mitad que mira al Sol siempre está iluminada. Fuera, cómo se ve entonces desde la Tierra, desde la luna nueva (hacia el Sol) en sentido antihorario hasta la luna menguante.",
+        "legend": "Luz del Sol desde la izquierda"
+      },
+      "model": {
+        "intro": "La página calcula con órbitas circulares y velocidades medias, el Sol infinitamente lejos. Tres ángulos crecen de forma uniforme: D, el ángulo de la Luna al este del Sol, una vez de luna nueva a luna nueva; F, el ángulo del Sol tras el nodo ascendente de la órbita lunar, una vez por año de eclipses; y su suma F + D, el ángulo de la Luna tras el nodo.",
+        "lit": "La parte iluminada del disco lunar: el Sol ilumina siempre una mitad, y desde la Tierra la vemos bajo el ángulo θ entre la Luna y el Sol. Si la Luna está por encima o por debajo del plano de la órbita terrestre, θ es algo mayor que D.",
+        "lit_numbers": "Tres días después de la luna nueva, la Luna está 36,6° al este del Sol, y el 9,8 % de su disco está iluminado. En ambos cuartos es exactamente la mitad, en luna llena todo. Si la luna nueva está lejos de los nodos, pasa hasta 5,1° al lado del Sol, y queda iluminado un borde del 0,20 %.",
+        "months": "El mes sinódico S, de luna nueva a luna nueva: en un mes sidéreo P la Luna da una vuelta a la Tierra respecto a las estrellas, en un año sidéreo Y la Tierra una vuelta al Sol, en el mismo sentido; la Luna tiene que alcanzar primero la dirección del Sol. De ahí sale el día lunar T_L, tras el cual la Luna vuelve a estar sobre un lugar.",
+        "months_numbers": "Con P = 27,32 días e Y = 365,26 días, S = 29,53 días. En esos 27,32 días la Tierra ha avanzado 26,9° alrededor del Sol, y hasta que la Luna vuelve a estar entre ella y el Sol pasan otros 2,21 días. Así, en un año la Luna da 13,37 vueltas a la Tierra, pero solo hay 12,37 lunas nuevas. Respecto al Sol avanza 12,19° cada día; por eso la Tierra tiene que girar cada día un poco más hasta alcanzarla, y sale de media 50,5 minutos más tarde.",
+        "tilt_intro": "La órbita de la Luna está inclinada 5,145° respecto al plano de la órbita terrestre. Corta ese plano en dos puntos, los nodos, y la línea que los une da una vuelta hacia atrás en 18,6 años.",
+        "tilt": "La latitud β de la Luna: cuánto está por encima (positiva) o por debajo del plano de la órbita terrestre; F + D es su ángulo tras el nodo ascendente. Tras un año de eclipses E_Y el Sol vuelve a estar en el mismo nodo, antes que tras un año, porque los nodos le salen al encuentro.",
+        "shadows": "Las sombras de la Tierra a la distancia de la Luna, como ángulos desde el centro de la Tierra: f₂ es el radio de la sombra, f₁ el de la penumbra. π_m y π_s son las paralajes de la Luna y del Sol, los ángulos bajo los que se ve desde allí el radio terrestre.",
+        "limits": "Cuándo hay un eclipse: en luna llena la Luna entra en la sombra mientras su latitud sea menor que f₂ + r_m, entera por debajo de f₂ − r_m, en la penumbra por debajo de f₁ + r_m. En luna nueva su sombra cae en algún lugar de la Tierra mientras su latitud sea menor que π_m − π_s + r_s + r_m.",
+        "node": "El límite de eclipse, medido desde el nodo a lo largo del plano de la órbita terrestre: a lo sumo a esta distancia del nodo puede estar el Sol en luna nueva o llena.",
+        "limits_numbers": "A la distancia media, la sombra de la Tierra tiene un radio de 0,69°, 2,65 radios lunares, la penumbra 1,22°. Hay un eclipse de Sol cuando la luna nueva está a lo sumo a 16,6° de un nodo, un eclipse de Luna en la sombra hasta 10,6°, uno total hasta 4,8°. A la distancia media la Luna parece un 2,8 % más pequeña que el Sol: por eso aquí un eclipse central de Sol es anular. Cada 173,31 días el Sol está en uno de los nodos y tarda 32,0 días en atravesar la zona de ±16,6°, más que un mes: cada temporada de eclipses trae al menos un eclipse de Sol y uno de Luna, este al menos penumbral. Así, un año tiene de cuatro a siete eclipses.",
+        "real": "Las órbitas reales son elipses, y el Sol perturba a la Luna: un mes dura unas horas más o menos, la inclinación varía un poco, y cuando la Luna está más cerca un eclipse central de Sol es total. Los límites varían con ello. El aire de la Tierra ensancha un poco su sombra y tiñe de rojo la Luna eclipsada."
+      },
+      "computed": {
+        "system": "No hay nada que integrar: los ángulos crecen uniformemente con el tiempo, y todo lo demás se sigue de ellos en forma cerrada. La página lo calcula de nuevo en cada fotograma, la latitud para la curva del año en 366 días.",
+        "clock": "El ángulo de la Luna al este del Sol y el ángulo del Sol tras el nodo, a partir de la edad a₀ de la Luna y del ángulo F₀ al poner en marcha el reloj. Las lunas nuevas y llenas llegan exactamente cada medio mes, en los instantes t_n.",
+        "solved": "Para cada luna nueva y llena, la página compara la latitud de la Luna con los límites; busca el próximo eclipse hasta cien lunas nuevas y llenas por delante, algo más de cuatro años.",
+        "left_out": "Se omiten las elipses de las órbitas y todas las perturbaciones (por eso aquí todos los meses duran lo mismo y todo eclipse central de Sol es anular), el aire de la Tierra, el máximo acercamiento de la Luna al centro de la sombra poco antes o después de la luna llena, dónde de la Tierra se ve un eclipse, la luz cenicienta en el lado nocturno de la Luna y su brillo, que no sigue a su parte iluminada."
+      },
+      "sweet": {
+        "trick": "El truco: la Luna está siempre iluminada a medias, desde el lado del Sol, como la Tierra. Lo único que cambia es cuánto de esa mitad clara mira hacia nosotros. En luna nueva está entre la Tierra y el Sol y nos muestra su lado nocturno, en luna llena enfrente y nos muestra todo su lado diurno; entre medias vemos el límite de lado, como un arco. La sombra de la Tierra no tiene nada que ver: solo alcanza a la Luna en un eclipse.",
+        "numbers": "En cifras: cada día la Luna se aleja 12,19° más del Sol. Tras 3 días está iluminado el 9,8 % de su disco, tras 7,38 días, en el cuarto creciente, la mitad, tras 14,77 días todo."
+      },
+      "symbols": {
+        "k": "parte iluminada del disco lunar",
+        "theta": "ángulo entre la Luna y el Sol, visto desde la Tierra",
+        "beta": "latitud de la Luna: cuánto está por encima (positiva) o por debajo del plano de la órbita terrestre",
+        "D": "ángulo de la Luna al este del Sol, a lo largo del plano de la órbita terrestre",
+        "S": "mes sinódico, de luna nueva a luna nueva",
+        "P": "mes sidéreo, una vuelta respecto a las estrellas",
+        "Y": "año sidéreo",
+        "TL": "día lunar: hasta que la Luna vuelve a estar sobre un lugar",
+        "i": "inclinación de la órbita lunar respecto al plano de la terrestre",
+        "F": "ángulo del Sol tras el nodo ascendente",
+        "EY": "año de eclipses: hasta que el Sol vuelve a estar en el mismo nodo",
+        "DM": "mes dracónico, de nodo a nodo",
+        "f": "radio de la sombra y de la penumbra de la Tierra a la distancia de la Luna",
+        "pi": "paralajes del Sol y de la Luna: el radio terrestre visto desde allí",
+        "rs": "radio aparente del Sol",
+        "rm": "radio aparente de la Luna",
+        "dl": "límite de eclipse: distancia del Sol al nodo en luna nueva o llena",
+        "blim": "máxima latitud de la Luna para un eclipse",
+        "t": "tiempo en el reloj de la página",
+        "a0": "edad de la Luna al poner en marcha el reloj",
+        "F0": "ángulo del Sol tras el nodo al poner en marcha el reloj",
+        "tn": "instante de la n-ésima luna nueva o llena",
+        "n": "número: par en luna nueva, impar en luna llena"
+      }
+    },
+    "checks": {
+      "cases": {
+        "phases": {
+          "synodic": {
+            "title": "De luna nueva a luna nueva: 29,530588861 días",
+            "setting": "La órbita de la página.",
+            "reads": "El mes sinódico se sigue de las vueltas respecto a las estrellas, 1/S = 1/P − 1/Y, con el mes sidéreo de 27,321661554 días y el año sidéreo de 365,256363004 días. La tabla de los meses lunares da 29,530588861 días.",
+            "why": "Comprueba el mes de la página, del que se siguen cada fase y cada luna nueva. A mano: 1/(1/27,321661554 − 1/365,256363004) = 29,530588861 días, el número de la tabla en sus once cifras."
+          },
+          "crescent": {
+            "title": "Tres días después de la luna nueva: iluminada al 9,845 %",
+            "setting": "Tres días después de la luna nueva, la órbita lunar en el plano de la terrestre (inclinación 0°).",
+            "reads": "La parte iluminada es (1 − cos θ)/2, θ el ángulo entre la Luna y el Sol. La luna creciente tiene iluminado del 1 % al 49 % de su disco, el cuarto creciente el 50 %.",
+            "why": "Comprueba la fórmula de la página para la forma de la Luna. A mano: θ = 360° · 3/29,530588861 = 36,572°, (1 − cos 36,572°)/2 = 0,09845. Sin inclinación, θ es exactamente el ángulo D."
+          },
+          "moonrise": {
+            "title": "Cada día más tarde: 50 minutos",
+            "setting": "La órbita de la página.",
+            "reads": "De media la Luna sale cada día 50 minutos más tarde que el día anterior, porque avanza en su órbita.",
+            "why": "Comprueba el día lunar de la página. A mano: respecto al Sol, la Luna da una vuelta en S = 29,53 días, y la Tierra gira una vez respecto al Sol en 24 h; la alcanza tras 24 h · S/(S − 1) = 24 h 50,47 min. La fuente da como razón 13° al día, el paso de la Luna respecto a las estrellas; respecto al Sol son 12,19°. Los minutos enteros de la fuente permiten un 1 %; la página se desvía un 0,94 %."
+          },
+          "seasons": {
+            "title": "De temporada de eclipses a temporada de eclipses: 173,31 días",
+            "setting": "La órbita de la página.",
+            "reads": "El año de eclipses es el batido del mes sinódico y del dracónico, EY = SM × DM/(SM − DM), con los 29,530588853 y 27,212220817 días de Meeus 346,620076 días. Los centros de dos temporadas de eclipses distan 173,3 días: lo que tarda el Sol de un nodo al otro.",
+            "why": "Comprueba el reloj de los nodos. A mano: 29,530588853 · 27,212220817/(29,530588853 − 27,212220817)/2 = 173,310038 días; la página calcula con los meses de la tabla y llega a 173,310037, 4 · 10⁻⁹ de diferencia."
+          },
+          "solar_limit": {
+            "title": "Cuán cerca del nodo para un eclipse de Sol: 16,6°",
+            "setting": "La órbita de la página, inclinada 5,145°, la Luna y el Sol a sus distancias medias.",
+            "reads": "Hay un eclipse parcial de Sol cuando la luna nueva está a lo sumo a 16,6° del nodo, para las distancias medias y la inclinación media; la NASA da «unos 17°», de 15,39° a 18,59° según las distancias.",
+            "why": "Comprueba la geometría de la página: de las paralajes y los radios de la Luna y del Sol, la máxima latitud de la luna nueva, 1,474°, y con la inclinación el límite. La página llega a 16,60°; el único decimal de la fuente permite un 0,3 %."
+          },
+          "seven": {
+            "title": "Siete eclipses en un año",
+            "setting": "18 horas antes de la luna llena, el Sol 175° tras el nodo ascendente, es decir, 5° antes del descendente.",
+            "reads": "Solo hay un eclipse cuando una luna nueva o llena está cerca de un nodo. Eso ocurre unas dos veces al año, y por eso un año natural tiene de cuatro a siete eclipses; cada temporada de eclipses, al menos dos y como mucho tres.",
+            "why": "Comprueba cómo cuenta la página los eclipses: con uno al principio del año, hay tiempo para dos temporadas y el comienzo de una tercera. Aquí, un eclipse total de Luna tras 18 horas y dos semanas después uno parcial de Sol; medio año después uno parcial de Sol, uno total de Luna y otra vez uno parcial de Sol; tras 340 días, otro parcial de Sol y uno total de Luna: 4 de Sol, 3 de Luna."
+          }
+        }
+      },
+      "symbols": {
+        "phases_S": "mes sinódico, de luna nueva a luna nueva",
+        "phases_P": "mes sidéreo",
+        "phases_Y": "año sidéreo",
+        "phases_k": "parte iluminada del disco lunar",
+        "phases_theta": "ángulo entre la Luna y el Sol",
+        "phases_dt": "cuánto más tarde sale la Luna cada día",
+        "phases_EY": "año de eclipses",
+        "phases_SM": "mes sinódico según Meeus",
+        "phases_DM": "mes dracónico según Meeus",
+        "phases_dl": "límite de eclipse desde el nodo",
+        "phases_blim": "máxima latitud de la luna nueva para un eclipse de Sol",
+        "phases_pi": "paralajes de la Luna y del Sol",
+        "phases_r": "radios aparentes del Sol y de la Luna",
+        "phases_i": "inclinación de la órbita lunar",
+        "phases_N": "eclipses en el próximo año",
+        "phases_NSM": "eclipses de Sol y de Luna"
+      }
+    }
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "jetengine": {
+      "at": {
+        "engine": "Before you hangs an engine, cut open lengthwise. Air flows in on the left and out on the right. A part runs through the hot core, where the fuel burns. The large rest is blown round the core by the fan, the bladed wheel in front.",
+        "play": "Take the fan away and put it back, always with the same fuel. Let the plane stand, then fly. When does the engine push hardest?"
+      },
+      "view_scene": "An engine cut open: air flows in on the left and out faster on the right, the thrust points left",
+      "view_power": "A bar: which part of the power pushes the plane and which stays in the air",
+      "view_thrust": "The thrust over the flight speed, for three bypass ratios",
+      "view_fuel": "The fuel for each unit of thrust over the bypass ratio: the model’s line and 21 engines",
+      "scene": {
+        "in": "in: {{speed}} m/s",
+        "out": "out: {{speed}} m/s",
+        "push": "Thrust: {{push}} kN"
+      },
+      "power": {
+        "all": "Power given to the air: {{mw}} MW",
+        "push": "pushes the plane: {{mw}} MW",
+        "wake": "stays behind as wind: {{mw}} MW",
+        "caption": "While the plane stands, the thrust pushes but moves nothing: all the power goes into the wind behind it."
+      },
+      "thrust": {
+        "up": "Thrust in kN",
+        "along": "Flight speed in km/h",
+        "fan": "bypass {{ratio}} : 1",
+        "bare": "no fan",
+        "caption": "Always 1.04 kg of fuel a second. The fan helps most where the plane is slow: at take-off."
+      },
+      "fuel": {
+        "up": "Fuel per thrust at take-off, g/(kN·s)",
+        "along": "Bypass ratio",
+        "model": "model",
+        "page": "this page’s engine (fitted)",
+        "others": "20 other engines",
+        "caption": "The line is fitted to a single engine and meets the 20 others within 11 %. Numbers from the engine file of the book “Civil Jet Aircraft Design”."
+      },
+      "play": {
+        "title": "Throwing air backwards",
+        "hint": "The fuel stays the same as long as you leave its slider alone. Change the fan and compare the thrust, on the ground and in cruise.",
+        "caption": "The dots are air, a hundred times slower than in reality; how its speed grows inside is simplified. Seen from the engine it comes in at the flight speed.",
+        "ground": "On the ground",
+        "cruise": "Cruise",
+        "fans": {
+          "bare": "no fan",
+          "page": "fan, 6 : 1",
+          "wide": "big fan, 11 : 1"
+        },
+        "bypass": "Bypass ratio",
+        "bypass_hint": "How many times as much air goes round the core as through it. The mark: 6, the engine of the first Airbus A320.",
+        "speed": "Flight speed",
+        "speed_hint": "How fast the air meets the engine. The mark: 854 km/h, Mach 0.8 at a height of 10.7 km.",
+        "fuel": "Fuel",
+        "fuel_hint": "How much kerosene burns in the core. The mark: 1.04 kg a second, full thrust at take-off.",
+        "push_tile": "Thrust",
+        "air_tile": "Air through the engine",
+        "gain_tile": "Leaves faster by",
+        "share_tile": "Share that pushes the plane",
+        "sfc_tile": "Fuel per thrust",
+        "bare_tile": "Thrust without a fan",
+        "status": {
+          "ground_fan": "Each second the engine throws {{air}} kg of air backwards, from rest to {{out}} m/s: {{push}} kN of thrust. Without a fan the same fuel would give {{bare}} kN in this model.",
+          "ground_bare": "Without a fan the engine throws only {{air}} kg of air a second backwards, but at {{out}} m/s. That gives {{push}} kN of thrust.",
+          "flight_fan": "{{air}} kg of air come in each second at {{in}} m/s and leave at {{out}} m/s: {{push}} kN of thrust. {{share}} % of the power pushes the plane.",
+          "flight_bare": "No fan: {{air}} kg of air a second, in at {{in}} m/s, out at {{out}} m/s. That gives {{push}} kN of thrust, and only {{share}} % of the power pushes the plane."
+        }
+      },
+      "model": {
+        "intro": "To push yourself forwards you must push something else backwards. The engine takes the air that flows through it. It presses it backwards, and the air presses just as hard forwards, on blades and walls inside. The jet does not push off from the air behind the plane.",
+        "push": "The thrust is the air that flows through each second times the speed it gains. On the ground that is 386 kg, from 0 to 288 m/s: 111 kN, as much as the weight of 11.3 tonnes.",
+        "power": "Faster air costs power, and that grows with the square of the speed. Here a kilogram of kerosene gives the air 15.4 MJ of energy of motion, 36 % of its heat. At 1.04 kg a second that is 16.0 MW.",
+        "bypass": "Through the core go always 55 kg of air a second. The fan blows B times as much round it; B is called the bypass ratio and is 6 here. In the model all the air leaves equally fast.",
+        "speed": "The faster the plane, the faster the air already arrives, and the less speed it still gains. Of 111 kN, 52 kN are left at 854 km/h in the model, with the same fuel. If it left as fast as it came in, the thrust would be zero.",
+        "rocket": "A rocket can fly without air too, because it carries everything it throws backwards. Here it is water:"
+      },
+      "computed": {
+        "out": "To the energy of motion of the arriving air the fuel’s power is added. From that follows how fast the air leaves, and from that the thrust. These are closed formulas; the page works them out anew at every change.",
+        "share": "Only a part of the power pushes the plane, the rest stays behind as wind. At 854 km/h, 78 % push with the fan in the model and 46 % without it. This share is called the propulsive efficiency.",
+        "sources": "The page reckons with the CFM56-5A1 of the first Airbus A320. A single number is fitted, the energy of motion per kilogram of fuel, to this engine standing still. At take-off the model meets the fuel of 20 other engines within 11 %. Two more, the RB211-524H and the RB211-535E4, are left out: for take-off the list seems to give nearly their cruise value, and the model would be 33 and 38 % below it. In cruise it asks for 17 % too much.",
+        "left_out": "Left out above all is the height: there the air is thinner, less flows through, and the engine needs less fuel. The flight already presses the air together in front, and it is cold; both help the core. The losses in the fan are missing too, and the fuel’s mass in the jet, at most 2.2 % of the air."
+      },
+      "sweet": {
+        "trick": "A jet plane pushes against the air that it throws backwards itself. For the thrust, mass times speed counts, but what is paid for is mass times speed squared. So it is thriftier to make much air a little faster than a little air very much faster.",
+        "slow": "The same in one line: the slower the air leaves, the more thrust the same power gives.",
+        "numbers": "In the model, standing still, the same fuel moves seven times as much air with the fan. It leaves at 288 instead of 761 m/s, and the thrust is 2.6 times as large: 111 instead of 42 kN. At 854 km/h it is still 1.7 times as large.",
+        "limit": "Why not bigger still, then? With 11 : 1 instead of 6 : 1 the thrust in the model grows by 31 % on the ground, but by only 9 % at 854 km/h. And a big fan is heavy and drags in the air itself, which the page does not reckon with.",
+        "rotor": "The same holds for the helicopter: its big rotor presses much air slowly downwards."
+      },
+      "symbols": {
+        "T": "thrust",
+        "air": "all the air through the engine, each second",
+        "in": "speed of the arriving air, equal to the flight speed",
+        "out": "speed of the air behind the engine, seen from it",
+        "P": "power given to the air",
+        "fuel": "fuel each second",
+        "core": "air through the core, 55 kg/s",
+        "B": "bypass ratio: air round the core for each part through it",
+        "eta": "propulsive efficiency: share of the power that pushes the plane",
+        "e": "energy of motion of the air per kilogram of fuel, 15.4 MJ/kg"
+      }
+    },
+    "checks": {
+      "cases": {
+        "jetengine": {
+          "small_fan": {
+            "title": "Small fan: 14.7 g per kN and second",
+            "setting": "Bypass ratio 1.77, on the ground, full fuel.",
+            "reads": "The engine file: Pratt & Whitney’s JT8D-219 needs 0.519 lb of fuel an hour for each pound of thrust at take-off, that is 14.70 g/(kN·s).",
+            "why": "Tests what a smaller fan costs, on an engine to which nothing is fitted: 14.86. 5 % is allowed. The model does not come so near to all: other engines in the list are up to 11 % off."
+          },
+          "middle_fan": {
+            "title": "Middling fan: 12.7 g per kN and second",
+            "setting": "Bypass ratio 3.07, on the ground, full fuel.",
+            "reads": "The same file: for Rolls-Royce’s Tay 651 it is 0.450 lb an hour for each pound of thrust, 12.75 g/(kN·s).",
+            "why": "Tests a point between the two others: 12.26, 4 % less. Allowed are 5 %; other engines in the list are up to 11 % off."
+          },
+          "cruise": {
+            "title": "In cruise: 16.9 g per kN and second",
+            "setting": "Bypass ratio 6, 854 km/h, full fuel.",
+            "reads": "The same file, this page’s engine: at Mach 0.80 and 35,000 feet 0.596 lb an hour for each pound of thrust, 16.88 g/(kN·s).",
+            "why": "Shows where the model is too simple: 19.82, which is 17 % too much. Up there the air is cold and already pressed together by the flight, and the core makes more of the fuel. Allowed are 20 %."
+          },
+          "efficiency": {
+            "title": "78 % of the power pushes",
+            "setting": "Bypass ratio 6, 854 km/h, full fuel.",
+            "reads": "Wikipedia, “Propulsive efficiency”: for air-breathing engines the propulsive efficiency is 2/(1 + v₉/v₀), with the jet’s speed v₉ and the flight speed v₀.",
+            "why": "Tests how the power is shared out: the page divides thrust times speed by the power and arrives at the same 0.78."
+          },
+          "no_fan": {
+            "title": "Without a fan: 42.0 kN",
+            "setting": "No fan, on the ground, full fuel.",
+            "reads": "NASA Glenn: the thrust depends on the amount of air and on the difference of its speeds. And the engine file: 25,000 lb of thrust at a bypass ratio of 6.",
+            "why": "Tests what the fan gains standing still: √7 times the thrust from the same fuel.",
+            "step": "From rest the power is ½·ṁ·v² and the thrust ṁ·v, so the thrust squared is 2·P·ṁ. A seventh of the air at the same power gives the thrust divided by √7: 111.2 kN by 2.646."
+          },
+          "wake": {
+            "title": "3.56 MW stay behind as wind",
+            "setting": "Bypass ratio 6, 854 km/h, full fuel.",
+            "reads": "Wikipedia, “Propulsive efficiency”: every such propulsion leaves a jet behind, and its energy is the engine’s power less the power that pushes forwards.",
+            "why": "Tests that no power is lost: the page works out the wind from the air’s speed over the ground and arrives at the same 3.56 MW.",
+            "step": "The power is 16.00 MW, as standing still. The thrust, 52.4 kN, times 237.2 m/s is 12.44 MW. The rest stays in the air."
+          }
+        }
+      },
+      "symbols": {
+        "jetengine_T": "thrust",
+        "jetengine_air": "all the air through the engine, each second",
+        "jetengine_in": "speed of the arriving air, equal to the flight speed",
+        "jetengine_out": "speed of the air behind the engine, seen from it",
+        "jetengine_P": "power given to the air",
+        "jetengine_fuel": "fuel each second",
+        "jetengine_core": "air through the core, 55 kg/s",
+        "jetengine_B": "bypass ratio: air round the core for each part through it",
+        "jetengine_eta": "propulsive efficiency: share of the power that pushes the plane",
+        "jetengine_T0": "thrust without a fan"
+      }
+    }
+  }
+}

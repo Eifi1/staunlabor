@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "queens": {
+      "at": {
+        "board": "Una scacchiera e otto regine. Una regina si muove in orizzontale, in verticale e in diagonale, lontano quanto vuole. Le disponga tutte e otto in modo che nessuna stia sulla linea di un’altra.",
+        "page": "Qui può mettere le regine Lei, oppure cerca la pagina. Mette una regina in ogni riga, dall’alto in basso. Se in una riga non resta nessuna casella libera, toglie l’ultima regina e prova la casella seguente. Un albero mostra dove è già stata e che cosa le resta davanti.",
+        "history": "Lo scacchista Max Bezzel pose il problema nel 1848. Franz Nauck indicò tutte le 92 soluzioni nel 1850. Carl Friedrich Gauss, a cui spesso lo si attribuisce, ne aveva trovate fino ad allora 72. Che non sono più di 92 lo dimostrarono nel 1874 James Glaisher ed Emil Pauls."
+      },
+      "view_board": "Scacchiera su cui mettere le regine",
+      "view_tree": "Albero di tutte le posizioni senza conflitto, una riga sotto l’altra",
+      "view_ways": "Barre per quattro modi di cercare: quante posizioni bisogna guardare in ciascuno",
+      "view_levels": "Due barre per ogni riga: tutte le posizioni e quelle senza conflitto",
+      "square": {
+        "queen": "Riga {{row}}, casella {{column}}: regina",
+        "free": "Riga {{row}}, casella {{column}}: libera",
+        "threatened": "Riga {{row}}, casella {{column}}: minacciata"
+      },
+      "play": {
+        "title": "La scacchiera",
+        "hint": "Tocchi una casella per mettere o togliere una regina. «Cercare» va passo per passo, «Altra soluzione» salta fino alla prossima.",
+        "search": "Cercare",
+        "clear": "Svuotare la scacchiera",
+        "next": "Altra soluzione",
+        "pace": "Ritmo della ricerca",
+        "paces": {
+          "slow": "Per guardare",
+          "fast": "Veloce",
+          "full": "Molto veloce"
+        },
+        "board_caption": "Punti rossi: caselle minacciate. Linee rosse: regine che si minacciano.",
+        "tree_caption": "Ogni tratto mette una regina nella riga seguente, i punti in basso sono le soluzioni. A colori: già guardato. In grassetto: le regine sulla scacchiera, se stanno di seguito dall’alto e senza conflitto.",
+        "side": "Righe e regine",
+        "boards": "Posizioni guardate",
+        "boards_note": "su {{all}}, scacchiera vuota compresa",
+        "tests": "Caselle provate",
+        "tests_note": "se lì una regina sarebbe minacciata",
+        "found": "Soluzioni trovate",
+        "found_note": "su {{all}}",
+        "free": "Caselle libere",
+        "free_note": "né occupate né minacciate",
+        "possible": "Soluzioni possibili",
+        "possible_note": "con le regine così come stanno",
+        "count": "{{n}} × {{n}} caselle, {{n}} regine: ci sono {{ways}} modi di disporle. Giusti fra questi: {{all}}.",
+        "families": "Contando una sola volta quelle girate e specchiate: {{families}}.",
+        "status": {
+          "start": "Una scacchiera vuota per {{n}} regine.",
+          "clash": "Due regine si minacciano.",
+          "clashes": "Coppie di regine che si minacciano: {{pairs}}.",
+          "going": "Finora nessuna regina ne minaccia un’altra. Ne mancano ancora: {{missing}}.",
+          "lost": "Nessuna ne minaccia ancora un’altra, e ci sono caselle libere. Eppure da qui nessuna via porta a una soluzione.",
+          "stuck": "Nessuna casella è più libera. Ne mancano ancora: {{missing}}. Una regina deve andarsene.",
+          "hopeless": "Questa scacchiera non ha soluzione, comunque si cominci.",
+          "solved": "Fatto! La ricerca trova questa soluzione come n. {{i}} di {{all}}.",
+          "begin": "La ricerca comincia dalla riga 1.",
+          "set": "Riga {{row}}: regina messa sulla prossima casella libera.",
+          "back": "Riga {{row}}: regina tolta. Sotto di lei è stato provato tutto.",
+          "found": "Soluzione n. {{i}} di {{all}}.",
+          "done": "Finito, provato tutto. Soluzioni: {{all}}. Posizioni guardate: {{boards}}.",
+          "none": "Finito, provato tutto: questa scacchiera non ha soluzione. Posizioni guardate: {{boards}}."
+        }
+      },
+      "ways": {
+        "anywhere": "Otto caselle qualsiasi",
+        "row": "Una regina in ogni riga",
+        "column": "Una in ogni riga e colonna",
+        "back": "Tornare indietro al primo conflitto",
+        "time_anywhere": "140 anni",
+        "time_row": "194 giorni",
+        "time_column": "11 ore",
+        "time_back": "34 minuti"
+      },
+      "levels_axis": "Righe con una regina",
+      "sweet": {
+        "early": "Guardare a una a una tutte le posizioni complete, una al secondo, richiederebbe 140 anni. Ma basta una regina per riga, perché due nella stessa si minacciano comunque. Così restano 194 giorni. Il vero trucco è controllare dopo ogni regina. Se già le prime due si minacciano, nessuno deve guardare i 262 144 modi di occupare le altre sei righe.",
+        "ways_caption": "Posizioni da guardare, e il tempo a una al secondo. Ogni tratto di una barra vale dieci volte tanto. Tornando indietro contano anche le posizioni con meno di otto regine.",
+        "rows": "Riga per riga si vede quanto si risparmia. Con la scelta libera ci sarebbero, a ogni riga, otto volte più posizioni. Senza conflitto sono di più con cinque regine, 568, poi tornano a calare. In tutto, con la scacchiera vuota, la ricerca guarda 2057 posizioni, e nessuna soluzione le sfugge.",
+        "levels_caption": "A sinistra tutte le posizioni con una regina in ogni riga fin lì, a destra, con il numero, quelle senza conflitto. Da una linea all’altra sono mille volte tante.",
+        "lost": "La ricerca non sa guardare avanti. Con la prima regina nell’angolo e la seconda sulla terza casella della seconda riga, nessuna minaccia l’altra. Eppure così non c’è più soluzione. La ricerca se ne accorge solo dopo aver percorso tutte le 38 posizioni con queste due."
+      },
+      "model": {
+        "intro": "Otto regine hanno otto righe, e due nella stessa riga si minacciano. In ogni riga ce n’è quindi esattamente una. Una posizione non è allora che un elenco di otto numeri: per ogni riga la colonna della sua regina.",
+        "rule": "La regola per due regine: né nella stessa colonna né sulla stessa diagonale. Stanno su una diagonale se le separano tante colonne quante righe. Che ce ne sia una terza in mezzo qui non conta.",
+        "ways": "Ci sono altrettanti modi di scegliere otto caselle su 64. Per ogni soluzione ci sono 48 milioni di posizioni.",
+        "fewer": "Con una regina in ogni riga restano 8⁸ = 16 777 216 posizioni. Se ce n’è una sola anche in ogni colonna, sono 8! = 40 320.",
+        "cut": "Altrettante posizioni complete cadono appena controllate le sole prime due righe. Dei 64 modi di mettervi una regina per riga, 22 sono sbagliati, e ciascuno avrebbe 8⁶ seguiti.",
+        "families": "Girando o specchiando una soluzione se ne ottiene un’altra. Da undici soluzioni ne nascono così otto ciascuna. Una dodicesima resta uguale dopo mezzo giro e ne dà solo quattro.",
+        "sizes": "Su altre scacchiere è diverso. Con due e con tre regine non si può, con cinque ci sono dieci modi, con sei solo quattro, con dieci 724. Una formula esatta non la conosce nessuno, bisogna contare. Per 27 regine il calcolo è durato poco più di un anno, fino al 2016, su chip configurati apposta: 234 907 967 154 122 528 soluzioni. L’Enciclopedia on-line delle sequenze di numeri interi (OEIS) riporta ormai valori fino a 30 regine."
+      },
+      "computed": {
+        "search": "La ricerca va riga per riga dall’alto in basso, e in ogni riga da sinistra a destra. Mette la regina sulla prima casella che nessuna di quelle sopra minaccia. Se non ce n’è, toglie la regina di sopra e lì prosegue dalla casella seguente. In informatica si chiama «backtracking». Così non tralascia nulla: quando ha finito, è certo che le soluzioni non sono più di 92.",
+        "boards": "Tutte le posizioni che la ricerca guarda, ordinate per numero di regine: dalla scacchiera vuota alle 92 soluzioni.",
+        "tests": "Altrettante volte prova se una casella è minacciata: per ogni posizione ancora incompleta, tutte le otto caselle della riga seguente. Fino alla prima soluzione sono 876 prove.",
+        "page": "Se mette Lei le regine, la pagina cerca di nuovo dopo ogni tocco, e le Sue regine restano dove sono. Per questo sa quante soluzioni sono ancora possibili.",
+        "left_out": "Sono tralasciate le scorciatoie. Chi sfrutta le immagini speculari deve provare solo metà della prima riga. Chi vuole una sola soluzione non ha bisogno di cercare, perché per ogni scacchiera da quattro righe in su esistono ricette. Si possono anche mettere tutte le regine e poi spostarne più volte una minacciata su una casella migliore. Un rapporto del 1992 sistema così un milione di regine in meno di quattro minuti."
+      },
+      "symbols": {
+        "c": "colonne delle regine nella riga i e nella riga j",
+        "ij": "numeri di due righe, contate dall’alto",
+        "A": "numero di modi di mettere otto regine su 64 caselle",
+        "W": "posizioni complete, con una regina per riga, che nessuno deve più guardare",
+        "all": "numero di tutte le soluzioni",
+        "eleven": "soluzioni diverse da ogni loro rotazione",
+        "alike": "altrettante soluzioni diverse nascono girando e specchiando",
+        "B": "numero di posizioni che la ricerca guarda",
+        "bk": "fra queste, quelle con k regine",
+        "k": "numero di regine sulla scacchiera",
+        "T": "numero di prove se una casella è minacciata",
+        "b8": "posizioni complete, cioè le soluzioni"
+      }
+    },
+    "checks": {
+      "cases": {
+        "queens": {
+          "ways": {
+            "title": "Oltre quattro miliardi di modi",
+            "setting": "Otto righe, scacchiera vuota.",
+            "reads": "Otto caselle su 64: 64 · 63 · … · 57 diviso per 8 · 7 · … · 1 dà 4 426 165 368 (Wikipedia).",
+            "why": "Verifica quanti modi di disporre le regine indica la pagina."
+          },
+          "families": {
+            "title": "Undici volte otto e una volta quattro",
+            "setting": "Otto righe, la ricerca finita.",
+            "reads": "Undici soluzioni di base ne danno otto ciascuna girando e specchiando, la dodicesima ne dà quattro: 88 + 4 = 92 (Wikipedia).",
+            "why": "Verifica il numero delle soluzioni per una seconda via: si girano e si specchiano le dodici di base e si conta che cosa ne esce."
+          },
+          "four": {
+            "title": "Quattro regine, tutto a mano",
+            "setting": "Quattro righe, la ricerca finita.",
+            "reads": "Con zero fino a quattro regine ci sono 1, 4, 6, 4 e 2 posizioni senza conflitto, in tutto 17 (OEIS A319283).",
+            "why": "Verifica tutta la ricerca su una scacchiera che si può percorrere sulla carta."
+          },
+          "nodes": {
+            "title": "2057 posizioni invece di miliardi",
+            "setting": "Otto righe, la ricerca finita.",
+            "reads": "Con zero fino a otto regine ci sono 1, 8, 42, 140, 344, 568, 550, 312 e 92 posizioni senza conflitto (OEIS A319235), in tutto 2057.",
+            "why": "Verifica che la ricerca guardi ciascuna esattamente una volta."
+          },
+          "tests": {
+            "title": "15 720 caselle provate",
+            "setting": "Otto righe, la ricerca finita.",
+            "reads": "Per ogni posizione ancora incompleta si provano le otto caselle della riga seguente: 8 · (2057 − 92) = 15 720 (Wikipedia).",
+            "why": "Verifica che la ricerca non salti nessuna casella e non ne provi nessuna due volte.",
+            "step": "La fonte dà solo il risultato e parla di posizioni controllate. Il conto con otto caselle per ogni posizione incompleta dà esattamente questo numero."
+          },
+          "first": {
+            "title": "La prima soluzione dopo 876 prove",
+            "setting": "Otto righe, una volta «Altra soluzione».",
+            "reads": "Il programma nel manuale di Niklaus Wirth prova 876 caselle fino alla prima soluzione (tabella 3.2).",
+            "why": "Verifica anche l’ordine della ricerca, non solo la sua fine."
+          }
+        }
+      },
+      "symbols": {
+        "queens_A": "numero di modi di disporre otto regine",
+        "queens_L": "numero di soluzioni",
+        "queens_B": "numero di posizioni che la ricerca guarda",
+        "queens_T": "numero di caselle provate",
+        "queens_T1": "caselle provate fino alla prima soluzione"
+      }
+    }
+  }
+}

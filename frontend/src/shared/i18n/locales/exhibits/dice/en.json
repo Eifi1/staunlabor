@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "dice": {
+      "at": {
+        "dice": "Four dice with odd numbers: A shows a 4 four times and a 0 twice, B a 3 on every face, C a 6 twice and a 2 four times, D a 5 three times and a 1 three times. Each player picks a die, both roll, the higher number wins.",
+        "second": "Let your opponent choose first, then take yours: you win two games in three, whichever die they took.",
+        "circle": "There is no best die. A beats B, B beats C, C beats D – and D beats A."
+      },
+      "view": "The two dice of the latest game with the number on top, their six faces below them, and the latest games as dots",
+      "view_you": "You: {{die}}",
+      "view_them": "Opponent: {{die}}",
+      "play": {
+        "title": "Roll",
+        "hint": "Choose your die; your opponent chooses after you. Roll one game, ten or a hundred: both roll once, the higher number wins. “New games” starts over with other random numbers; the same games fall the same way every time.",
+        "yours": "Your die",
+        "theirs": "Your opponent’s die",
+        "counter": "Your opponent takes {{against}}, the die that beats {{die}} most often.",
+        "chosen": "You gave your opponent {{against}}. Left to choose, they would have taken {{best}}, the die that beats {{die}} most often.",
+        "roll_one": "Roll {{batch}} game",
+        "roll_other": "Roll {{batch}} games",
+        "new": "New games",
+        "caption": "Run {{run}}: the latest game, each die’s six faces under it. The dots: the latest {{strip}} games, filled where your opponent won. Schematic.",
+        "waiting": "Your die {{die}} against your opponent’s {{against}}. Roll.",
+        "status": "Game {{game}}: you {{mine}}, your opponent {{theirs}}. Won so far: you {{you}}, your opponent {{them}}.",
+        "expected": "Dashed in the chart: the chance p that your opponent wins a game, and one standard error above and below it."
+      },
+      "figures": {
+        "games": "Games N",
+        "you": "Won by you",
+        "them": "Won by your opponent",
+        "share": "Opponent’s share (%)",
+        "expected": "Expected p (%)",
+        "error": "Standard error (points)"
+      },
+      "chart": {
+        "hint": "The share of games your opponent has won, after each game, against the number of games (logarithmic). Once the answer is out: the chance p, dashed, and one standard error on either side, narrowing with the square root of the games.",
+        "share": "Opponent’s share",
+        "chance": "p",
+        "upper": "p + σ",
+        "lower": "p − σ",
+        "games": "Games N",
+        "value": "Won by your opponent (%)"
+      },
+      "pairs": {
+        "title": "Every pair",
+        "hint": "How often the die on the left beats the die on top, counted over every pair of faces. In bold: where it wins more often than it loses; shaded: the pair you are playing.",
+        "each": "Dice per player",
+        "one": "One",
+        "two": "Two, added up",
+        "corner": "↓ beats →",
+        "table": "Chance that the row’s die beats the column’s die",
+        "level_one": "No two dice share a number: no game ends in a draw.",
+        "level_two": "A draw where both sums are equal: A against C in {{ac}} of the pairs, B against D in {{bd}}."
+      },
+      "model": {
+        "intro": "A game: both roll once, the higher number wins. Each of a die’s six faces comes up equally often, and the two dice fall independently of each other. So each of the 6 · 6 = 36 pairs of faces is equally likely, and the chance that a die wins is the share of the pairs it wins.",
+        "count": "Count the pairs in which X shows more than Y, and divide by 36.",
+        "circle": "Round the circle: A wins whenever it shows its 4; B whenever C shows a 2; C always with its 6, and with its 2 against the 1; D always with its 5, and with its 1 against the 0. Each time 24 of the 36 pairs, two thirds.",
+        "across": "Across the circle: C beats A in 20 of the 36 pairs, 5/9; B and D each win half.",
+        "level": "No two dice share a number, so no game ends in a draw: what one does not win, the other does.",
+        "tally": "After N games, the share your opponent has won scatters about p with the binomial distribution’s standard error σ: by 4.7 percentage points after 100 games, by 1.5 after 1000. One game says nothing; a hundred say a lot."
+      },
+      "symbols": {
+        "chance": "chance that die X shows more than die Y in one game",
+        "x": "number on face i of X",
+        "y": "number on face j of Y",
+        "bracket": "1 where the condition holds, else 0",
+        "dice": "the four dice, with the numbers above",
+        "share": "share of the N games your opponent has won",
+        "wins": "games your opponent has won",
+        "games": "games played",
+        "p": "chance that your opponent wins a game",
+        "sigma": "standard error of that share"
+      },
+      "computed": {
+        "system": "Nothing here moves by a differential equation: the page counts the pairs of faces, in whole numbers; with two dice per player, the 6⁴ = 1296 pairs of sums. So every chance is an exact fraction.",
+        "random": "The games come from a seeded random generator (Mulberry32, on 32-bit whole numbers). Game i takes the numbers 2i and 2i + 1, the first for your die, the second for your opponent’s. The same seed gives the same games in your browser, in the page’s engine and in its tests; “New games” takes the next one.",
+        "face": "The number u becomes the face on top: the one at place ⌊6u⌋ + 1 of the six.",
+        "a": "number on top",
+        "u": "number from the random generator, from 0 to below 1",
+        "x": "number on face k of the die",
+        "check": "The page’s tests count every pair of faces again one by one, in exact fractions, with one and with two dice per player. On a thousand games of every die against the one that beats it, from ten seeds, they check that the share lies within three standard errors of two thirds. It is computed in your browser, with the same formulas as in the page’s engine.",
+        "left_out": "Left out: dice that do not fall fairly, and a hand that rolls unevenly. And which die to take when both choose at the same time rather than one after the other: that is a game of strategy of its own."
+      },
+      "sweet": {
+        "circle": "The trick: “beats” goes round in a circle, as in rock, paper, scissors. A beats B, B beats C, C beats D, D beats A, each two times in three. So there is no best die: whichever your opponent takes, the one before it in the circle beats it. Whoever chooses second wins.",
+        "grid_hint": "The 36 pairs of faces: your die along the top, your opponent’s down the side, each pair equally likely. Filled: the pairs your opponent wins.",
+        "grid": "The 36 pairs of faces of {{die}} and {{against}}, filled where {{against}} wins",
+        "grid_count": "{{against}} wins {{wins}} of the 36 pairs against {{die}}, {{die}} wins {{losses}}.",
+        "average": "Mean of {{die}}",
+        "averages": "It is not the average: A shows 2.67 on average, the least, and still beats B with its 3 two times in three. C shows the most on average, 3.33, and loses to B. What counts is not how much a die shows but how often it shows more than the other.",
+        "two": "If both roll two dice and add them up, the circle is gone. B and D now beat A, 5/9 each; C beats B and D, 5/9 each, and A in 11/27 of the pairs, against 16/81 for A; the remaining 32/81 are draws, as are half the games of B against D. Now C beats every other die, and A loses to all. Set the table above to two dice."
+      }
+    },
+    "checks": {
+      "cases": {
+        "dice": {
+          "a_beats_b": {
+            "title": "A against B",
+            "setting": "You take B, your opponent A.",
+            "reads": "B shows a 3 on every face. So A wins whenever it shows its 4: on four faces of six, P = 4/6 = 2/3.",
+            "why": "Checks the simplest arrow of the circle. The page counts all 36 pairs of faces, A wins 24; the sources give 2/3, odds of 2 to 1."
+          },
+          "d_beats_a": {
+            "title": "D against A closes the circle",
+            "setting": "You take A, your opponent D: the die the page starts with, and the one that beats it.",
+            "reads": "D’s 5 beats every face of A, its 1 only the 0: 3/6 + 3/6 · 2/6 = 2/3.",
+            "why": "Checks the arrow that closes the circle, one in two parts: the 18 pairs of the 5 and the 6 pairs of the 1 against the 0, 24 of the 36 together."
+          },
+          "c_beats_a": {
+            "title": "Across the circle: C against A",
+            "setting": "You take A, your opponent C.",
+            "reads": "C’s 6 beats every face of A, its 2 only the 0: 2/6 + 4/6 · 2/6 = 5/9. So A wins 4/9.",
+            "why": "Checks a pair that is not in the circle: C beats A, but by less than in the circle, in 20 rather than 24 of the 36 pairs."
+          },
+          "b_against_d": {
+            "title": "B and D are equally strong",
+            "setting": "You take D, your opponent B.",
+            "reads": "B’s 3 beats D’s 1 and loses to its 5. So B wins when D shows the 1: on three faces of six, 1/2.",
+            "why": "Checks the second pair across the circle: neither wins more often, each 18 of the 36 pairs."
+          },
+          "two_dice": {
+            "title": "Two dice per player: B beats A",
+            "setting": "You take A, your opponent B; the table with two dice per player, added up.",
+            "reads": "Two B always make 6. Two A make 0, 4 or 8, and only the 8 beats the 6: when both A show their 4, 4/6 · 4/6 = 4/9. So B wins 5/9.",
+            "why": "Checks how the page adds up two dice: with one die per player A beats B, with two B beats A; the arrow turns round. The same footnote of the source has two A never beating two C; counted, they do in 256 of the 1296 pairs, 16/81, when both A show their 4 and both C their 2."
+          },
+          "seeded_run": {
+            "title": "A thousand games",
+            "setting": "You take A, your opponent D, a thousand games, seed 1970.",
+            "reads": "Your opponent wins each game with p = 2/3. So the share of N games scatters about p with the standard error √(p·(1 − p)/N), 1.49 percentage points for a thousand games.",
+            "why": "Checks the games the page rolls: your opponent wins 637 of the thousand, 63.7 %, 2.0 standard errors under 2/3. Three are allowed, 6.71 % of 2/3. A random generator that favoured one face of the dice would fail here.",
+            "step": "The sources give the binomial distribution’s mean n·p and variance n·p·(1 − p), and the standard error σ/√N of a mean of N values. A game counts 1 when your opponent wins, else 0: mean p, spread σ = √(p·(1 − p)). The share of games won is the mean of N such values. It lies more than three standard errors off in only about three runs in a thousand; that is the deviation allowed, 3·√(2/9)/√1000 divided by 2/3 = 6.71 %."
+          }
+        }
+      },
+      "symbols": {
+        "dice_chance": "chance that die X shows more than die Y in one game",
+        "dice_face": "share of X’s faces showing the number x",
+        "dice_two_b": "sum of the numbers of two B dice",
+        "dice_two_a": "sum of the numbers of two A dice",
+        "dice_share": "share of the N games the opponent has won",
+        "dice_wins": "games the opponent has won",
+        "dice_games": "games played",
+        "dice_p": "chance that the opponent wins a game",
+        "dice_error": "standard error of the share"
+      }
+    }
+  }
+}

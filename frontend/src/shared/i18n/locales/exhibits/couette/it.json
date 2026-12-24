@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "couette": {
+      "at": {
+        "cylinders": "Due cilindri stanno uno dentro l’altro, quello interno di 8 cm di diametro, quello esterno, di vetro, di 10 cm. Nella fessura di 1 cm tra loro ci sono 30 cm d’acqua con sottili scaglie che mostrano come scorre.",
+        "turn": "Fate girare lentamente il cilindro interno: l’acqua gira liscia. Da una certa velocità in poi si rompe in anelli impilati uno sopra l’altro, ciascuno alto circa quanto è larga la fessura, che girano a turno verso l’interno e verso l’esterno.",
+        "outer": "Se il cilindro esterno gira anch’esso nello stesso verso, almeno 0,64 volte più veloce di quello interno, gli anelli non compaiono. Così anche se quello interno è fermo e gira solo quello esterno."
+      },
+      "view_front": "I cilindri visti di fronte",
+      "view_gap": "La fessura, tagliata lungo l’asse",
+      "view_plane": "La soglia nel piano dei due numeri di Reynolds",
+      "view_trick": "Il momento angolare dell’acqua attraverso la fessura",
+      "play": {
+        "title": "I cilindri e la fessura",
+        "hint": "Fate girare più veloce il cilindro interno finché compaiono anelli, oppure fate girare quello esterno con lui o contro. «Alla soglia» porta quello interno esattamente alla velocità alla quale gli anelli compaiono.",
+        "to_onset": "Alla soglia",
+        "along": "Esterno con lui",
+        "inner": "Cilindro interno",
+        "inner_hint": "La pagina parte da 1,5 giri al minuto, sotto la soglia. Il segno mostra la soglia per il cilindro esterno così com’è impostato.",
+        "outer": "Cilindro esterno",
+        "outer_hint": "Negativo: contro quello interno. Il segno a destra dello zero è il limite di Rayleigh, η² volte la velocità di quello interno: oltre, l’acqua resta stabile anche senza viscosità.",
+        "radius": "Raggio del cilindro interno",
+        "radius_hint": "Quello esterno misura 5 cm di raggio. Una fessura stretta richiede più giri: con 4,95 cm 160 al minuto, con 2,5 cm solo 1,05.",
+        "rpm_unit": "giri/min",
+        "re_inner": "Re interno",
+        "re_outer": "Re esterno",
+        "onset_rpm": "Soglia interna",
+        "ring": "Altezza anello",
+        "count": "Anelli",
+        "eta": "Rapporto dei raggi η",
+        "caption": "A sinistra i cilindri di fronte, gli anelli attraverso l’acqua; a destra la fessura tagliata lungo l’asse: in alto la velocità dell’acqua attraverso la fessura, sotto una coppia di anelli, le frecce nel loro verso di rotazione. Sotto la soglia tratteggiati, dove starebbero gli anelli. La pagina disegna gli anelli subito e a piena forza; quanto diventano forti, il modello lineare non lo dice.",
+        "status": {
+          "inner_still": "Il cilindro interno è fermo: niente anelli, per quanto veloce giri quello esterno.",
+          "rayleigh": "Interno {{inner}} giri/min, l’esterno gira con lui almeno {{line}} volte più veloce: stabile secondo Rayleigh, niente anelli.",
+          "below": "Interno {{inner}} giri/min, sotto la soglia di {{onset}} giri/min: l’acqua gira liscia.",
+          "rings": "Interno {{inner}} giri/min, sopra la soglia di {{onset}} giri/min: {{count}} anelli, ciascuno alto {{ring}} mm."
+        }
+      },
+      "plane": {
+        "caption": "Verso destra il numero di Reynolds del cilindro esterno, verso l’alto quello dell’interno. Sopra la linea ci sono anelli; tratteggiata la linea di Rayleigh Re₁ = Re₂/η, alla cui destra l’acqua sarebbe stabile anche senza viscosità. Il punto è la vostra impostazione, pieno se ci sono anelli; il cerchio, la soglia con l’esterno fermo.",
+        "rayleigh": "Rayleigh",
+        "rings": "anelli",
+        "axis_outer": "Re₂ (esterno) →",
+        "axis_inner": "↑ Re₁ (interno)"
+      },
+      "trick": {
+        "caption": "Il momento angolare per unità di massa, r·v, attraverso la fessura, in multipli del suo valore al cilindro interno: con l’esterno fermo cala verso l’esterno; sulla linea di Rayleigh (l’esterno a 0,64 volte la velocità dell’interno) resta uguale; alla stessa velocità cresce.",
+        "axis_l": "r·v / valore interno",
+        "axis_r": "interno → esterno",
+        "still": "esterno fermo",
+        "line": "0,64 volte",
+        "along": "stessa velocità"
+      },
+      "model": {
+        "intro": "I cilindri della pagina misurano 8 e 10 cm di diametro, l’acqua è alta 30 cm e a 20 °C ha una viscosità cinematica di 1,00 mm²/s; le misure sono supposte, il museo non ne dà. Girata lentamente, l’acqua gira attorno all’asse, e la viscosità distribuisce la velocità attraverso la fessura così:",
+        "profile": "Il flusso di Couette: aderisce a entrambe le pareti e risolve le equazioni di Navier-Stokes per un flusso rotatorio stazionario. A metà fessura, l’interno a 3 e l’esterno a 1,5 giri al minuto, l’acqua scorre a 1,00 cm/s.",
+        "reynolds_intro": "Se compaiono anelli non dipende da velocità e viscosità separatamente, ma da numeri senza unità:",
+        "reynolds": "I numeri di Reynolds delle due pareti: la velocità della parete per la larghezza della fessura diviso la viscosità. All’exhibit η = 0,8 e la fessura è larga 1 cm.",
+        "rayleigh_intro": "Il ragionamento di Rayleigh, senza viscosità: se due anelli d’acqua si scambiano di posto, ciascuno conserva il proprio momento angolare. Se il momento angolare cala verso l’esterno, lo scambio libera energia e il flusso si rovescia.",
+        "rayleigh": "Il criterio di Rayleigh: stabile esattamente quando il quadrato del momento angolare per unità di massa cresce ovunque verso l’esterno. Con l’esterno fermo cala ovunque. Se l’esterno gira nello stesso verso almeno η² = 0,64 volte più veloce dell’interno, non cala da nessuna parte. In versi opposti viola la regola solo l’acqua dentro il raggio dove è ferma: con rotazioni opposte uguali, entro 4,42 cm.",
+        "viscosity": "Con la viscosità non basta: un anello che si sposta verso l’esterno cede momento angolare ai vicini. Piccoli anelli, u(r)·cos(kz) di traverso e v̂(r)·cos(kz) attorno all’asse, crescono solo quando il momento angolare calante li spinge più di quanto la viscosità li freni. Esattamente alla soglia restano fermi; allora, lunghezze in larghezze di fessura e velocità in ν/d (nella forma di Chandrasekhar):",
+        "linear": "Le equazioni linearizzate degli anelli alla soglia; D* = d/dx + 1/x. L’acqua aderisce a entrambe le pareti. Per ogni numero d’onda k hanno una soluzione solo per certi numeri di Reynolds del cilindro interno.",
+        "onset": "La soglia: il più piccolo di questi numeri di Reynolds su tutti i numeri d’onda, al numero di Reynolds dell’esterno. Ogni anello è alto mezza lunghezza d’onda; N di essi stanno nell’acqua.",
+        "numbers": "All’exhibit, con l’esterno fermo: Re₁ = 94,73 con k_c·d = 3,133, cioè 2,27 giri al minuto; ogni anello alto 1,00 cm, 30 uno sopra l’altro. Se l’esterno gira con lui a 2 giri al minuto, compaiono solo a 3,91; se gira contro a 2, a 3,17, e gli anelli sono alti 0,87 cm, spinti verso il cilindro interno. Una fessura larga (η = 0,5) richiede solo Re₁ = 68,19, una stretta (η = 0,99) 412,0.",
+        "thin_intro": "Quando la fessura è stretta rispetto al raggio, Taylor (1923) riassunse la soglia in un numero:",
+        "thin": "Il numero di Taylor della fessura stretta. Per rotazioni nello stesso verso la sua soglia è a 1708; nella fessura di η = 0,99, l’esterno a 365 giri al minuto (μ = 0,900 alla soglia), la pagina trova 1708,3."
+      },
+      "computed": {
+        "system": "Il calcolo avviene nel vostro browser, con gli stessi passi del motore di calcolo del sito. Le equazioni di sesto ordine diventano sei equazioni di primo ordine. Tre soluzioni partono dalla parete interna con u = u' = v̂ = 0 e uno degli altri valori pari a uno; il metodo classico di Runge-Kutta le porta attraverso la fessura in 80 passi.",
+        "shooting": "Una miscela delle tre soluzioni aderisce anche alla parete esterna solo dove questo determinante è nullo. È un problema agli autovalori: la soglia è il suo autovalore più piccolo.",
+        "search": "Per ogni numero d’onda la pagina cerca il più piccolo numero di Reynolds sopra il limite di Rayleigh in cui il determinante cambia segno: a passi che crescono ogni volta della metà, poi con la regula falsi (variante di Illinois). Sul numero d’onda, il metodo di Brent trova il minimo. Il doppio dei passi cambia la soglia di meno di un milionesimo.",
+        "drawing": "Le linee di corrente nel taglio sono linee di livello della funzione di corrente x·u(x)·sin(kz) della soluzione trovata. La pagina disegna gli anelli a piena forza dalla soglia in poi; quanto diventano forti davvero e quanto ci mettono, il calcolo lineare non lo dice.",
+        "left_out": "Tralasciato: le estremità dei cilindri, dove si formano i primi anelli e che spostano un po’ gli altri; anelli non uguali tutt’intorno: anelli ondulati a velocità maggiori e spirali, che compaiono per prime quando i cilindri girano fortemente in versi opposti, un po’ prima degli anelli (Esser e Grossmann); le scaglie stesse."
+      },
+      "sweet": {
+        "trick": "Il trucco: decide il momento angolare dell’acqua. Deve crescere verso l’esterno, altrimenti anelli d’acqua veloci all’interno e lenti all’esterno si scambiano di posto: si formano anelli che scorrono a turno verso l’esterno e verso l’interno. Con l’esterno fermo il momento angolare cala verso l’esterno fino a zero; senza viscosità qualsiasi velocità porterebbe anelli. La viscosità li trattiene fino a Re₁ = 94,73.",
+        "numbers": "Se il cilindro esterno gira con lui almeno 0,64 volte più veloce (η² con η = 0,8), il momento angolare non cala da nessuna parte: gli anelli non compaiono finché gira con lui. Esser e Grossmann riassumono la soglia con l’esterno fermo in una formula; per η = 0,5 dà 70,25, la pagina calcola 68,19."
+      },
+      "symbols": {
+        "v": "velocità dell’acqua attorno all’asse",
+        "r": "distanza dall’asse",
+        "Omega12": "velocità angolare del cilindro interno, di quello esterno",
+        "R12": "raggio del cilindro interno, di quello esterno",
+        "A": "primo coefficiente di Couette",
+        "B": "secondo coefficiente di Couette",
+        "Re12": "numero di Reynolds del cilindro interno, di quello esterno",
+        "d": "larghezza della fessura",
+        "nu": "viscosità cinematica dell’acqua",
+        "eta": "rapporto dei raggi",
+        "mu": "rapporto delle velocità angolari",
+        "Phi": "discriminante di Rayleigh",
+        "Omega": "velocità angolare dell’acqua alla distanza r",
+        "uv": "velocità degli anelli di traverso e attorno all’asse, in ν/d",
+        "x": "distanza dall’asse in larghezze di fessura",
+        "D": "derivata rispetto a x; D* = d/dx + 1/x",
+        "k": "numero d’onda lungo l’asse, in 1/d",
+        "x12": "le pareti in larghezze di fessura: η/(1 − η) e 1/(1 − η)",
+        "Rec": "numero di Reynolds del cilindro interno alla soglia",
+        "kc": "numero d’onda alla soglia, in 1/d",
+        "h": "altezza di un anello",
+        "H": "altezza dell’acqua",
+        "N": "numero di anelli",
+        "Ta": "numero di Taylor della fessura stretta, il suo valore alla soglia",
+        "y": "i sei valori di una soluzione",
+        "g": "grandezza ausiliaria (DD* − k²)u",
+        "F": "membro destro delle sei equazioni",
+        "j": "numero della soluzione, da 1 a 3"
+      }
+    },
+    "checks": {
+      "cases": {
+        "couette": {
+          "profile": {
+            "title": "Il flusso di Couette: 1,0016 cm/s a metà fessura",
+            "setting": "Interno 3, esterno 1,5 giri al minuto, il cilindro interno di 4 cm di raggio.",
+            "reads": "Se il cilindro interno gira con Ω₁ e quello esterno con Ω₂, la velocità attorno all’asse è v_θ = A·r + B/r con A = Ω₁(μ − η²)/(1 − η²), B = Ω₁R₁²(1 − μ)/(1 − η²), μ = Ω₂/Ω₁, η = R₁/R₂.",
+            "why": "Verifica il profilo di velocità della pagina con la formula della fonte. A mano in r = 4,5 cm: A = −0,12217 1/s, B = 6,9813·10⁻⁴ m²/s, v = 0,010016 m/s."
+          },
+          "rayleigh": {
+            "title": "La linea di Rayleigh: l’esterno a 0,64 volte l’interno",
+            "setting": "Il cilindro interno di 4 cm di raggio a 3, l’esterno a 1,92 giri al minuto.",
+            "reads": "Senza viscosità un flusso rotatorio è stabile esattamente quando Φ = (1/r³)·d(r·v_θ)²/dr è nullo o positivo ovunque. Per il flusso di Couette: stabile per μ > η²; il cilindro esterno deve girare nello stesso verso più di η² volte più veloce di quello interno.",
+            "why": "Verifica il limite di Rayleigh della pagina: con η = 0,8 l’esterno a 1,92 giri al minuto mantiene stabile l’interno fino a 1,92/0,64 = 3 giri al minuto."
+          },
+          "counter": {
+            "title": "In versi opposti: solo entro 4,4173 cm",
+            "setting": "Interno 3, esterno −3 giri al minuto (in versi opposti, μ = −1).",
+            "reads": "Se i cilindri girano in versi opposti (μ < 0), il criterio di Rayleigh è violato solo all’interno: Φ < 0 per η < r/R₂ < η₀, η₀ = η·√((1 + |μ|)/(η² + |μ|)).",
+            "why": "Verifica il raggio dove l’acqua è ferma. A mano: η₀ = 0,8·√(2/1,64) = 0,88345, per 5 cm: 4,4173 cm.",
+            "step": "La pagina calcola il raggio dove Ω(r) = A + B/r² si annulla: r = √(−B/A). Poiché Φ = 4A·Ω(r) e A è negativo in versi opposti, Φ è negativo esattamente dove Ω è positivo: dentro quel raggio. La fonte ne dà la posizione come η₀."
+          },
+          "wide_gap": {
+            "title": "Fessura larga: Esser e Grossmann 70,25, la pagina 68,19",
+            "setting": "Il cilindro interno di 2,5 cm di raggio (η = 0,5), l’esterno fermo, l’interno alla soglia.",
+            "reads": "I numeri di Reynolds sono Rᵢ = ωᵢ·rᵢ·d/ν. Il numero di Reynolds critico con il cilindro esterno a riposo è, approssimativamente, R₁,c(η) = (1/α²)·(1 + η)²/(2η·√((1 − η)(3 + η))) con α = 0,1556. Per η → 0 trovano η·R₁,c = 11,9, la teoria lineare della stabilità circa 11.",
+            "why": "Verifica la soglia della pagina con un’approssimazione indipendente. A mano: 41,303 · 2,25/√1,75 = 70,25; la pagina calcola 68,19, il 2,9 % in meno. La formula non è un adattamento alla teoria lineare: una sola costante è tarata sulla fessura stretta. Ammesso l’8,2 %, quanto essa stessa si scosta per η → 0 (11,9 contro 11)."
+          },
+          "narrow_gap": {
+            "title": "Fessura stretta: il 1708 di Taylor",
+            "setting": "Il cilindro interno di 4,95 cm di raggio (η = 0,99), l’esterno a 365 giri al minuto, l’interno alla soglia (μ = 0,900).",
+            "reads": "Se la fessura è piccola rispetto al raggio medio, il numero di Taylor è Ta = −(2AΩ₁R₂⁴/ν²)(1 − η)⁴(1 + μ). Per rotazioni nello stesso verso la soglia è Ta_c = 1708; per μ → 1, più precisamente 1707,76·[1 − 0,00761·((1 − μ)/(1 + μ))²]. Bian e colleghi: il minimo Ta_c ≈ 1708 si trova ai numeri d’onda ±3,117.",
+            "why": "Verifica la soglia della pagina, che calcola qualsiasi fessura, nel limite della fessura stretta. A mano con μ = 0,900: 1707,76 · (1 − 0,00761·(0,1/1,9)²) = 1707,72; la pagina trova 1708,3.",
+            "step": "La formula vale per una fessura infinitamente stretta; quella della pagina è l’1 % del raggio. La pagina inserisce la sua soglia nel numero di Taylor; ciò che la fessura stretta trascura è dell’ordine di 1 − η, perciò è ammesso l’1 %."
+          },
+          "ring_height": {
+            "title": "Ogni anello alto quanto la fessura: 0,504 mm",
+            "setting": "Come sopra: η = 0,99, la fessura di 0,5 mm, l’esterno a 365 giri al minuto, l’interno alla soglia.",
+            "reads": "Nel limite di fessura stretta e velocità quasi uguali, il minimo Ta_c ≈ 1708 si raggiunge in esattamente due numeri d’onda, α = ±α_c ≈ ±3,117, in accordo con i risultati classici.",
+            "why": "Verifica l’altezza degli anelli. A mano: π · 0,5 mm/3,117 = 0,5039 mm; la pagina trova 0,5040 mm.",
+            "step": "Un anello è alto mezza lunghezza d’onda: h = λ/2 = π·d/α_c. La fonte dà solo il numero d’onda; come per il numero di Taylor, è ammesso l’1 %."
+          }
+        }
+      },
+      "symbols": {
+        "couette_v": "velocità attorno all’asse",
+        "couette_r": "distanza dall’asse",
+        "couette_A": "primo coefficiente di Couette",
+        "couette_B": "secondo coefficiente di Couette",
+        "couette_Omega12": "velocità angolare del cilindro interno, di quello esterno",
+        "couette_R12": "raggio del cilindro interno, di quello esterno",
+        "couette_mu": "rapporto Ω₂/Ω₁",
+        "couette_eta": "rapporto dei raggi R₁/R₂",
+        "couette_Phi": "discriminante di Rayleigh",
+        "couette_n12": "giri al minuto del cilindro interno, di quello esterno",
+        "couette_rn": "raggio dove l’acqua è ferma",
+        "couette_eta0": "quel raggio diviso R₂",
+        "couette_Omega": "velocità angolare dell’acqua in r",
+        "couette_Rec": "numero di Reynolds critico con l’esterno fermo",
+        "couette_alpha": "costante, tarata sulla fessura stretta",
+        "couette_Re1": "numero di Reynolds del cilindro interno",
+        "couette_d": "larghezza della fessura",
+        "couette_nu": "viscosità cinematica",
+        "couette_Ta": "numero di Taylor della fessura stretta",
+        "couette_Tac": "il suo valore alla soglia",
+        "couette_h": "altezza di un anello",
+        "couette_lambda": "lunghezza d’onda lungo l’asse: una coppia di anelli",
+        "couette_alphac": "numero d’onda critico, in 1/d"
+      }
+    }
+  }
+}

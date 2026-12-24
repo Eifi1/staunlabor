@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "glass": {
+      "at": {
+        "table": "Wine glasses stand on a table, some empty, others filled with water to different heights. Wet a finger and run it slowly and evenly round the rim: the glass begins to sing.",
+        "rub": "Which sings higher, the empty one or the full one? Watch the water as you do: in four places it ripples, in four places between them it stays calm, and the pattern goes round with your finger."
+      },
+      "view_side": "The wine glass from the side, with the water in it; the water's surface can be dragged",
+      "view_top": "The rim of the glass from above in its vibration with four nodes, and the ripples on the water",
+      "play": {
+        "title": "Rub the glass",
+        "hint": "Rub the rim and pour in water: drag the water's surface in the drawing or on the slider. How does the empty glass sound, how the full one?",
+        "fill": "Water level",
+        "fill_hint": "How high the water stands in the bowl, as a share of its height. You can also drag the water's surface in the drawing.",
+        "rub": "Rub the rim",
+        "rub_hint": "A wet finger circles on the rim, and the glass sings.",
+        "sound_hint": "Plays the glass's tone as a pure sine while you rub.",
+        "volume": "Volume",
+        "caption": "Left, the glass from the side, to scale, with the water in it. Right, the rim from above, not to scale: dashed at rest, in colour as it vibrates, greatly enlarged and slowed down; the ticks are the four nodes, the dot is the finger. On the water, the ripples where the rim swings.",
+        "tone": "Tone now",
+        "empty": "Tone empty",
+        "level": "Water level",
+        "verdict": "The full glass sings lower: {{full}} Hz instead of {{empty}} Hz, {{cents}} cents below empty. An octave is 1200 cents.",
+        "cents": "Below empty",
+        "half": "Half full",
+        "full": "Full"
+      },
+      "chart": {
+        "tone": "Tone",
+        "fill": "Water level",
+        "here": "You are here",
+        "caption": "The glass's tone over the water level: at first it hardly falls, then ever faster. The line stands at your water level."
+      },
+      "change": {
+        "title": "Change the glass",
+        "hint": "Another glass, another liquid.",
+        "radius": "Radius of the rim",
+        "radius_hint": "A wider glass sings lower, roughly as 1/R². The wall stays at most an eighth of the radius thick, the bowl at least as tall as the radius.",
+        "wall": "Wall thickness",
+        "wall_hint": "A thicker wall sings higher, in proportion to its thickness, and with water its tone falls less.",
+        "height": "Height of the bowl",
+        "height_hint": "From the bottom to the rim. A low bowl is stiffer at the bottom and sings higher.",
+        "liquid": "Density of the liquid",
+        "liquid_hint": "Water has 1000 kg/m³, isopropanol 790 kg/m³. The denser the liquid, the lower the full glass sings.",
+        "ring": "Free ring",
+        "empty": "Empty",
+        "full": "Full",
+        "full_cents": "Full, below empty"
+      },
+      "model": {
+        "intro": "The finger does not glide evenly: it sticks, slips, sticks again, and each time it gives the rim a little push. The rim answers in its lowest bending vibration: seen from above, the circle becomes an ellipse lying one way, then across. Four places swing in and out, four between them stand still, the nodes; one lies at the finger, and the pattern goes round the glass with it.",
+        "ring": "A thin ring of radius R and wall thickness a, in its n-th bending vibration. At n = 2, with four nodes, the factor is 6/√5 = 2.683. A ring like the rim of the page's glass – 3.5 cm radius, a 1.2 mm wall, soda–lime glass of 72 GPa and 2520 kg/m³ – swings 645.5 times a second.",
+        "shell": "But a glass is no free ring: it is a shell, held at the bottom by its stem. French took the bowl as a cylinder clamped at its base, which makes it a little stiffer.",
+        "empty": "The tone of the empty bowl, a cylinder of height H, after French. For the page's glass, 9 cm tall, the formula gives 655.3 Hz, 1.5 % more than the free ring. It is an estimate from the glass's dimensions, not a measured glass.",
+        "water": "And with water? The water does not make the rim stiffer. But it must swing along where the wall pushes it to and fro: the same spring carries more mass, and the tone falls. The wall swings widest at the rim and hardly at all at the bottom.",
+        "loaded": "So the tone falls with the water level h (French). Full to the rim, the page's glass sings at 332.1 Hz instead of 655.3 Hz, 1177 cents lower: 23 cents short of an octave. Half full it is 603.0 Hz, only 144 cents lower, since (1/2)⁴ is a sixteenth.",
+        "finger": "How fast and how hard the finger rubs makes the glass louder or softer, but not higher or lower: the pitch is the rim's, the finger only pushes it. The page computes no more about the finger."
+      },
+      "symbols": {
+        "omega": "Angular frequency of the n-th bending vibration",
+        "n": "Number of waves round the rim",
+        "e": "Young's modulus of the glass",
+        "i": "Second moment of area of the wall's cross-section",
+        "a_cross": "Cross-sectional area of the wall",
+        "rho_g": "Density of the glass",
+        "r": "Radius of the rim",
+        "a": "Wall thickness at the rim",
+        "f0": "Tone of the empty glass",
+        "h_bowl": "Height of the bowl, from the bottom to the rim",
+        "f": "Tone of the filled glass",
+        "alpha": "Coupling of rim and liquid, after French",
+        "rho_l": "Density of the liquid",
+        "h": "Water level in the bowl, from the bottom",
+        "omega_f": "Angular frequency of the tone",
+        "u": "Bending energy of the rim at a given swing",
+        "k": "Energy of motion of the wall, divided by ω²",
+        "w_h": "Energy of motion of the water swinging along, divided by ω²",
+        "w": "Swing of the rim, in and out",
+        "theta": "Angle round the rim",
+        "phi": "Angle of the finger",
+        "amp": "Widest swing",
+        "t": "Time"
+      },
+      "computed": {
+        "system": "The page needs no time loop: the tone is a closed formula. It is computed in your browser with the same formulas as in the page's engine. Behind it stands an oscillator like a weight on a spring.",
+        "oscillator": "In every swing the energy passes between bending and moving (Jundt and others, 2006). The bending energy U depends on the glass alone; the water moves along and adds to the mass that moves. As with a weight on a spring, ω² = k/m: more mass, a lower tone. French estimates the water's share with the fourth power of the water level.",
+        "swing": "The rim's vibration at n = 2: four places swing widest, in and out by turns; between them lie four nodes, π/2 apart, one at the finger. With the finger the whole pattern goes round the glass.",
+        "drawing": "A rim that swings hundreds of times a second and only micrometres wide cannot be shown as it is. So the drawing from above shows the vibration greatly enlarged and slowed down, as a strobe lamp just off the tone shows it; how fast it swells and fades is drawn, not computed. The ripples on the water are drawn the stronger the higher the water stands, where the wall swings wider. The drawing from the side is to scale.",
+        "left_out": "Left out: the bowl's true shape and its wall, thicker at the bottom (French computes with a cylinder of one thickness); Jundt and others found a higher power than 4 fitting their glass better – it depends on the shape; the liquid's own pull on the shape of the vibration, which counts for very dense liquids; the stem; the finger, beyond pushing the rim; a glass not quite round, which therefore has two tones close together; the air."
+      },
+      "sweet": {
+        "trick": "The trick: almost only the water near the rim counts. The wall swings wide at the top and hardly at the bottom, and water at the bottom hardly has to swing along. So the water's share grows with the fourth power of the water level.",
+        "numbers": "Half full, the glass has only a sixteenth of the added term, 6.25 %, and sings only 144 cents lower, just under one and a half semitones; a quarter full it is 10 cents, hardly to be heard. The page's glass sings a fourth lower only at 72 %: the last quarter does most of it.",
+        "sources": "The formulas are A. P. French's (1983), as Terwagne and Bush (2011) give them. Jundt and others (2006) measured a glass with three liquids: the denser the liquid, the lower the tone, in the ratio of their densities. The glasses of a glass harp are tuned down with water by a fourth or more."
+      },
+      "trick": {
+        "share": "Share of the full glass's added term",
+        "fill": "Water level, as a share of the bowl's height",
+        "caption": "How much of the full glass's added term the water already brings, over the water level: (h/H)⁴. Dashed: half full, a sixteenth."
+      }
+    },
+    "checks": {
+      "cases": {
+        "glass": {
+          "ring": {
+            "title": "The free ring",
+            "setting": "The page's glass, empty: a rim of 3.5 cm radius, a 1.2 mm wall, soda–lime glass.",
+            "reads": "The formula for the bending vibrations of a thin cylinder with n waves round the rim and m nodal circles. With no nodal circle, m = 0, it is the thin ring's formula; at n = 2 it holds the factor 3/√(5/4) = 6/√5.",
+            "why": "Checks the rim's lowest bending vibration, which the page computes with: 645.52 Hz, exactly as the source's formula. The factor 6/√5 belongs to the four nodes."
+          },
+          "empty": {
+            "title": "The empty glass",
+            "setting": "The page's glass, empty: 3.5 cm radius, a 1.2 mm wall, a bowl 9 cm tall.",
+            "reads": "French takes the bowl as a cylinder, clamped at the bottom, swinging widest at the rim; its tone follows from the energy of motion and of bending.",
+            "why": "Checks the empty glass's tone, from which everything starts: 655.28 Hz, 1.5 % above the free ring. Measured glasses sing much the same: Arane and others' empty glasses sang at 700 Hz."
+          },
+          "full": {
+            "title": "Full to the rim",
+            "setting": "The page's glass with water up to the rim.",
+            "reads": "French's formula for the filled bowl: the water near the rim must swing along, with the fourth power of the water level; α ≈ 1.25.",
+            "why": "Checks the largest step down: 332.09 Hz instead of 655.28 Hz, just short of an octave lower."
+          },
+          "half": {
+            "title": "Half full",
+            "setting": "The page's glass, half full of water.",
+            "reads": "The same formula at H = H₀/2: (1/2)⁴ = 1/16 of the added term the full glass has.",
+            "why": "Checks the fourth power: half full, the glass sings at 603.02 Hz, only 144 cents below empty, with a sixteenth of the full added term."
+          },
+          "nodes": {
+            "title": "Four nodes",
+            "setting": "The page's glass, half full, the finger on the rim.",
+            "reads": "The vessel's fundamental mode (2,0) has 4 nodes and 4 antinodes: two whole waves round the rim. The pattern goes round with the finger.",
+            "why": "Checks the drawing from above: the page reads the rim's swing at 3600 places round it and finds four changes of sign, four nodes. Where the rim swings, the water ripples."
+          },
+          "liquids": {
+            "title": "Isopropanol instead of water",
+            "setting": "The page's glass, full of isopropanol, 790 kg/m³.",
+            "reads": "Jundt and others measured a glass with three liquids and found the coupling α for dichloromethane, water and isopropanol in the ratio 1 : 0.80 : 0.59, close to their densities, 1 : 0.75 : 0.60.",
+            "why": "Checks against a measurement that the liquid counts with its density: measured, isopropanol and water stand in the ratio 0.7375, in the model as their densities, 0.79 – 7.1 % apart. A measurement, not a formula: so the case allows 10 %."
+          }
+        }
+      },
+      "symbols": {
+        "glass_fnm": "Tone with n waves round the rim and m nodal circles",
+        "glass_n": "Number of waves round the rim",
+        "glass_m": "Number of nodal circles",
+        "glass_Y": "Young's modulus of the glass",
+        "glass_rho_s": "Density of the glass",
+        "glass_a": "Wall thickness at the rim",
+        "glass_R": "Radius of the rim",
+        "glass_H0": "Height of the bowl",
+        "glass_f0": "Tone of the empty glass",
+        "glass_fH": "Tone of the glass with the water at H",
+        "glass_alpha": "Coupling of rim and liquid",
+        "glass_rho_l": "Density of the liquid",
+        "glass_H": "Water level in the bowl",
+        "glass_nodes": "Number of nodes",
+        "glass_antinodes": "Number of antinodes",
+        "glass_alpha_fit": "Measured coupling for isopropanol and for water",
+        "glass_f0_fH": "Tone empty and full",
+        "glass_rho_liquids": "Density of isopropanol and of water"
+      }
+    }
+  }
+}

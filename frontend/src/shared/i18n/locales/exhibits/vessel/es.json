@@ -1,0 +1,138 @@
+{
+  "experiments": {
+    "vessel": {
+      "at": {
+        "build": "Sobre un soporte, encima de una larga cubeta, hay un tubo transparente de un metro de alto y 8 cm de ancho, lleno de agua hasta 90 cm. En su costado tiene tres agujeros uno sobre otro, a 5, 35 y 65 cm, cada uno cerrado con un tapón.",
+        "drain": "Si se quita el tapón de abajo, un chorro sale disparado lejos dentro de la cubeta. Luego cae cada vez más cerca del tubo, y el nivel del agua baja cada vez más despacio; los últimos centímetros son los que más tardan. Con los tres agujeros abiertos, el chorro del medio llega más lejos, y el de arriba y el de abajo caen en el mismo punto.",
+        "origin": "Un clásico de la clase de física, construido aquí lo bastante alto para ver cómo el chorro se acorta."
+      },
+      "view": "El tubo sobre su soporte encima de la cubeta, dibujado en corte: el agua, los tapones y los chorros, con una regla a lo largo del fondo de la cubeta",
+      "play": {
+        "title": "Quitar los tapones",
+        "hint": "Haga clic en un tapón del dibujo o en uno de los botones para abrir un agujero o volver a cerrarlo. El reloj corre desde el primer agujero abierto.",
+        "refill": "Volver a llenar",
+        "caption": "Un tubo de {{diameter}} cm de ancho con agujeros de {{hole}} mm; la marca discontinua indica hasta dónde estaba lleno. Todo a la misma escala.",
+        "plugs": "Agujeros, de arriba abajo",
+        "hole": "Agujero a {{height}} cm",
+        "full": "El tubo está lleno hasta {{fill}} cm y todos los agujeros están tapados.",
+        "time": "Tiempo",
+        "level": "Nivel del agua",
+        "flow": "Caudal de salida",
+        "jet": "Chorro más largo",
+        "halved": "A media altura ({{height}} cm) tras"
+      },
+      "change": {
+        "title": "Reconstruir el tubo",
+        "hint": "Cambie el tubo, los agujeros, el llenado y el soporte. Después el tubo vuelve a estar lleno y todos los tapones puestos; los agujeros siguen a 5, 35 y 65 cm. Las cifras valen para el agujero de abajo solo.",
+        "diameter": "Ancho del tubo",
+        "diameter_hint": "Diámetro interior. El doble de ancho significa cuatro veces más agua: tarda cuatro veces más. En la exposición, 8 cm.",
+        "hole": "Ancho de los agujeros",
+        "hole_hint": "Como mucho, una cuarta parte del ancho del tubo. El doble de ancho, vacío en una cuarta parte del tiempo. En la exposición, 8 mm.",
+        "fill": "Llenado",
+        "fill_hint": "Hasta qué altura sobre el fondo del tubo llega el agua al principio. En la exposición, 90 cm.",
+        "discharge": "Coeficiente de descarga μ",
+        "discharge_hint": "Cuánto se estrecha el chorro justo después del agujero: unos 0,61 para un agujero de borde vivo, más de 0,9 si el agua sale por un tubito corto. En la exposición, 0,61.",
+        "stand": "Altura del soporte",
+        "stand_hint": "A qué altura está el fondo del tubo sobre el fondo de la cubeta. Cuanto más alto, más tiempo caen los chorros y más lejos llegan. En la exposición, 20 cm.",
+        "dry": "Los agujeros por encima del nivel del agua quedan secos."
+      },
+      "figures": {
+        "drain": "Vacío hasta el agujero de abajo",
+        "half": "Media altura tras",
+        "speed": "Velocidad del primer chorro",
+        "flow": "Primer caudal",
+        "volume": "Agua sobre el agujero de abajo",
+        "farthest": "Chorro más largo posible"
+      },
+      "chart": {
+        "range": "Alcance",
+        "hole": "Altura del agujero sobre el fondo del tubo",
+        "range_hint": "Hasta dónde llega un chorro del tubo lleno según la altura de su agujero: lo más lejos desde la mitad entre la superficie del agua y el fondo de la cubeta.",
+        "depth": "Agua sobre el agujero",
+        "time": "Tiempo tras abrir",
+        "time_hint": "El agujero de abajo solo, para el montaje ajustado arriba: el nivel baja cada vez más despacio, el alcance disminuye a ritmo constante, en línea recta."
+      },
+      "model": {
+        "intro": "El agua presiona sobre un agujero con más fuerza cuanto más hondo está el agujero bajo la superficie. Sale tan rápido como lo haría una piedra que cayera desde la superficie hasta el agujero. Justo después del agujero el chorro se estrecha: por un agujero de borde vivo sale solo algo más de seis décimas de lo que haría esperar su área.",
+        "torricelli": "La ley de Torricelli: la velocidad del chorro según la profundidad del agujero bajo la superficie.",
+        "flow": "Lo que sale cada segundo: el área del agujero, reducida a la del chorro contraído, por su velocidad.",
+        "balance": "Lo que sale falta en el tubo: la superficie baja tan deprisa como todos los agujeros abiertos por debajo de ella dejan salir agua juntos. Una ecuación diferencial de primer orden para el nivel del agua.",
+        "range": "El chorro sale horizontal de la pared y cae como una piedra lanzada en horizontal: a esta distancia del tubo llega al fondo de la cubeta."
+      },
+      "symbols": {
+        "v": "la velocidad del chorro",
+        "g": "la aceleración de la gravedad",
+        "h": "el nivel del agua sobre el fondo del tubo",
+        "y": "la altura del agujero sobre el fondo del tubo",
+        "q": "el caudal de salida",
+        "mu": "el coeficiente de descarga, el estrechamiento del chorro",
+        "a": "el área de un agujero",
+        "area": "la sección del tubo",
+        "t": "el tiempo",
+        "yk": "la altura del agujero abierto k; se suma sobre los agujeros abiertos bajo la superficie",
+        "x": "a qué distancia de la pared cae el chorro en el fondo de la cubeta",
+        "s": "la altura del soporte",
+        "half": "el tiempo hasta que la profundidad sobre el agujero ha bajado a la mitad"
+      },
+      "computed": {
+        "system": "Los agujeros se abren y se cierran cuando usted quiera, así que la página calcula el nivel paso a paso: cada 5 ms un paso de Runge-Kutta de la ecuación de arriba, en su navegador, con las mismas fórmulas que el motor de cálculo del sitio. Con un solo agujero abierto hay también una solución exacta.",
+        "exact": "La raíz cuadrada de la profundidad del agua sobre el agujero disminuye a ritmo constante hasta que el agua llega al agujero, tras el tiempo T.",
+        "h0": "el nivel del agua al abrir",
+        "T": "el tiempo hasta que se ha vaciado el agua sobre el agujero",
+        "check": "Las pruebas de la página contrastan los pasos con esta solución: hasta un segundo antes del final, el nivel se desvía menos de una milmillonésima de la profundidad, y el tubo queda vacío con la precisión de un paso.",
+        "left_out": "Se omite: la velocidad con que baja el agua dentro del propio tubo (aquí menos de una diezmilésima del cálculo); el frenado del chorro por la viscosidad y el aire (medido por debajo de una milésima en chorros rápidos de agujeros de borde vivo); la inercia de la columna de agua cuando un agujero se abre o se cierra; la tensión superficial, que al final rompe el chorro fino en gotas; el ancho de los tapones."
+      },
+      "sweet": {
+        "root": "El truco es la raíz cuadrada. El agua sale más deprisa cuanto más alta está, pero solo con la raíz cuadrada de la altura. Al bajar la superficie, el chorro se frena, y la superficie baja aún más despacio. Por eso la primera mitad del agua sale mucho antes que la segunda.",
+        "numbers": "En la exposición, con el agujero de abajo solo: tras 20 s el agua está solo a la mitad de altura sobre el agujero, pero el tubo no se vacía hasta los 68 s. La mitad del agua no necesita la mitad del tiempo, sino el 29 % de él; la última décima necesita el 32 %. Con los tres agujeros abiertos el tubo baja en 57 s, apenas antes, porque los agujeros de arriba se quedan secos pronto.",
+        "jet": "El chorro, en cambio, se acorta a ritmo constante: su alcance crece con la raíz cuadrada de la profundidad, y justo esa raíz disminuye de manera uniforme. Al principio sale a 4,1 m/s, 7,5 litros por minuto, y cae a 0,92 m del tubo; a mitad de tiempo, a los 34 s, cae a 0,46 m.",
+        "half": "La profundidad sobre el agujero baja con el cuadrado del tiempo que queda: la mitad ha salido tras (1 − 1/√2) T, el 29 % del tiempo, sea cual sea el ancho del tubo y del agujero."
+      }
+    },
+    "checks": {
+      "cases": {
+        "vessel": {
+          "flow": {
+            "title": "El primer chorro",
+            "setting": "El tubo de la página: 8 cm de ancho, lleno hasta 90 cm; el agujero de abajo, a 5 cm, abierto, de 8 mm, μ = 0,61.",
+            "reads": "Torricelli: el agua sale del agujero a v = √(2gH). Por el agujero fluye μ·A_A·v, con la contracción μ, unos 0,611 para un agujero de borde vivo.",
+            "why": "Comprueba el caudal de la página en el primer instante: 7,512 litros por minuto con 85 cm de agua sobre el agujero. Un factor 2 olvidado bajo la raíz o un área de agujero sin contracción se notaría enseguida."
+          },
+          "drain_time": {
+            "title": "Hasta que el tubo se vacía",
+            "setting": "Como arriba; calculado paso a paso hasta que el agua está a la altura del agujero de abajo.",
+            "reads": "Un recipiente cilíndrico con un agujero en el fondo se vacía tras T = (A/A_A)·√(2H/g).",
+            "why": "Comprueba los pasos de la página durante todo el minuto: 68,25 s. Se cuenta en pasos de 5 ms, de ahí la precisión de una diezmilésima.",
+            "step": "La primera fuente calcula con el área completa del agujero A_A; la segunda la sustituye por la del chorro contraído, μ·A_A. H es la profundidad del agua sobre el agujero, que aquí está 5 cm por encima del fondo del tubo."
+          },
+          "half": {
+            "title": "La mitad de la altura",
+            "setting": "Como arriba; hasta que la profundidad sobre el agujero ha bajado a la mitad, a 42,5 cm.",
+            "reads": "El nivel del agua baja según h(t) = H·(1 − t/T)².",
+            "why": "Comprueba lo esencial de la página: la mitad de la altura se alcanza tras 19,99 s, tras (1 − 1/√2) = 29 % de los 68,25 s. Se mide dentro del paso en que ocurre, con precisión de una milmillonésima.",
+            "step": "De h(t) = H·(1 − t/T)² = H/2 se sigue 1 − t/T = 1/√2. T es el tiempo de la segunda fuente, con la contracción de la tercera."
+          },
+          "farthest": {
+            "title": "El chorro más largo",
+            "setting": "El tubo de la página con los tres tapones quitados. Medido desde el fondo de la cubeta, la superficie está a 110 cm y los agujeros a 25, 55 y 85 cm.",
+            "reads": "Un agujero a la altura h bajo una superficie a la altura H lanza su chorro a D = 2√(h(H − h)); lo más lejos, H, desde h = H/2.",
+            "why": "Comprueba los chorros de la página, buscando entre todas las alturas de agujero el mayor alcance: 1,1 m desde 55 cm sobre el fondo de la cubeta, justo en el agujero del medio. El de arriba y el de abajo están a la misma distancia por encima y por debajo y llegan ambos a 0,92 m."
+          }
+        }
+      },
+      "symbols": {
+        "vessel_flow": "caudal de salida",
+        "vessel_mu": "coeficiente de descarga, A_C/A_A",
+        "vessel_hole": "área del agujero",
+        "vessel_speed": "velocidad del chorro en el agujero",
+        "vessel_head": "profundidad del agua sobre el agujero al principio",
+        "vessel_area": "sección del tubo",
+        "vessel_T": "tiempo hasta que se ha vaciado el agua sobre el agujero",
+        "vessel_depth": "profundidad del agua sobre el agujero",
+        "vessel_D": "alcance del chorro en el fondo de la cubeta",
+        "vessel_orifice": "altura del agujero sobre el fondo de la cubeta",
+        "vessel_surface": "altura de la superficie sobre el fondo de la cubeta"
+      }
+    }
+  }
+}

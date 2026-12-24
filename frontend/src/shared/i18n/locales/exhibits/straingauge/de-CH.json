@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "straingauge": {
+      "at": {
+        "step": "Viele Personenwaagen stehen auf vier kleinen Balken aus Metall. Wer daraufsteht, biegt sie so wenig, dass man es nicht sieht. Auf jedem Balken kleben Dehnungsmessstreifen, kurz Messstreifen: feine Leiterbahnen aus Metall, hin und her gelegt wie ein langer Draht.",
+        "wire": "Biegt sich der Balken, wird seine Oberseite gedehnt und mit ihr die Leiterbahn. Bei 75 kg steigt ihr elektrischer Widerstand in diesem Modell von 350 auf 350.26 Ohm. Diesen winzigen Unterschied misst die Waage.",
+        "page": "Hier sehen Sie einen der vier Balken und die Schaltung aus vier Widerständen, die Brücke heisst. Noch steht niemand darauf, und die Waage zeigt doch 25 kg. Bringen Sie sie auf null, und stellen Sie dann jemanden darauf."
+      },
+      "view_bar": "Ein Balken der Waage von der Seite mit seinen Messstreifen, darüber die Anzeige",
+      "view_bridge": "Die Brücke aus vier Widerständen mit dem Spannungsmesser in der Mitte",
+      "view_trick": "Die Spannungen der beiden Mitten auf einer Skala von 0 bis 5 Volt, darunter der Ausschnitt um 2.5 Volt",
+      "scene": {
+        "load": "¼ × {{mass}} kg",
+        "strain": "Dehnung {{strain}} · 10⁻⁶",
+        "stretched": "gedehnt",
+        "squeezed": "gestaucht",
+        "caption": "Ein Balken von der Seite, links eingespannt. Die Biegung ist stark übertrieben. Messstreifen, die in Wirklichkeit nebeneinander kleben, sind hintereinander gezeichnet."
+      },
+      "bridge": {
+        "caption": "Die Brücke: links und rechts je zwei Widerstände an derselben Batterie, dazwischen der Spannungsmesser. Farbig sind die Messstreifen, der Pfeil an R₂ ist der Abgleich."
+      },
+      "play": {
+        "title": "Stellen Sie die Waage auf null",
+        "hint": "Verschieben Sie den Abgleich, bis die leere Waage null zeigt, und belasten Sie sie dann. Erwärmen Sie die Brücke einmal mit einem Messstreifen und einmal mit vier.",
+        "step_on": "75 kg darauf",
+        "step_off": "Absteigen",
+        "zero": "Leer auf null",
+        "gauges": "Messstreifen in der Brücke",
+        "mass": "Gewicht auf der Waage",
+        "temp": "Temperatur",
+        "trim": "Abgleich an R₂",
+        "trim_hint": "Ändert R₂ um Tausendstel.",
+        "thick": "Dicke des Balkens",
+        "thick_hint": "Die Waage kennt ihren Balken und rechnet seine Dicke ein.",
+        "shown": "Anzeige",
+        "strain": "Dehnung",
+        "change": "Änderung von R₃",
+        "bridge": "Spannung der Brücke",
+        "per_kg": "Spannung je kg",
+        "noise": "Rauschen des Wandlers",
+        "status": {
+          "empty_zero": "Niemand steht darauf, die Brücke ist abgeglichen: Die Waage zeigt null.",
+          "empty_off": "Niemand steht darauf, und doch zeigt die Waage {{shown}} kg: Die Brücke ist nicht abgeglichen.",
+          "right": "{{mass}} kg dehnen die Leiterbahn um {{strain}} Millionstel. Die Brücke gibt {{mv}} mV, die Waage zeigt {{shown}} kg.",
+          "offset": "Auf der Waage stehen {{mass}} kg, sie zeigt {{shown}} kg. Schon leer würde sie {{empty}} kg zeigen.",
+          "curve": "Auf der Waage stehen {{mass}} kg, sie zeigt {{shown}} kg. Die Spannung der Brücke folgt der Last fast, aber nicht ganz genau.",
+          "scale": "Auf der Waage stehen {{mass}} kg, sie zeigt {{shown}} kg. Leer zeigt sie null, aber die Temperatur ändert ein wenig, wie viel Spannung ein Kilogramm ergibt."
+        }
+      },
+      "model": {
+        "intro": "In diesem Modell trägt jeder der vier Balken ein Viertel des Gewichts. Er ist an einem Ende fest eingespannt, am anderen drückt die Last. So wird seine Oberseite gedehnt und seine Unterseite gleich stark gestaucht.",
+        "strain": "Um welchen Anteil die Oberseite beim Messstreifen länger wird. Bei 75 kg drücken 184 N auf jeden Balken, das ergibt 376 Millionstel. Ein Draht von einem Meter Länge würde so um 0.38 mm länger. Für ein ganzes Tausendstel braucht es 200 kg.",
+        "girder": "Wie sich ein ganzes Brett biegt:",
+        "wire": "Ein gedehnter Draht wird länger und dünner, und beides erhöht seinen Widerstand. Bliebe sein Volumen gleich, stiege der Widerstand doppelt so stark wie die Länge. Bei Konstantan, der verbreiteten Legierung für Messstreifen, kommt insgesamt auch etwa das Doppelte heraus.",
+        "gauge": "Der Widerstand ändert sich im Verhältnis k-mal so stark wie die Länge. Bei 75 kg sind es 0.26 von 350 Ω, also 0.075 %. Für 100 g mehr kommt noch ein Millionstel dazu.",
+        "between": "So feine Unterschiede direkt am Widerstand abzulesen, ist schwierig. Die Brücke misst darum nur den Unterschied: Zwei Paare von Widerständen liegen an derselben Batterie, und man misst die Spannung zwischen ihren Mitten.",
+        "bridge": "Jedes Paar teilt die 5 V der Batterie auf. Sind die Verhältnisse links und rechts gleich, ist die Spannung dazwischen null, egal wie gross die Widerstände sind.",
+        "count": "Das gilt für kleine Dehnungen und eine abgeglichene Brücke. Vier Messstreifen sitzen so, dass zwei gedehnt und zwei gestaucht werden und alle in dieselbe Richtung wirken. Bei 75 kg gibt einer 0.94 mV, vier geben 3.76 mV.",
+        "warm": "Wird es 10 Grad wärmer, steigt der Widerstand ein wenig, und der Balken dehnt sich stärker aus als der Streifen darauf. Ein einziger Streifen meldet das als 24.6 kg, obwohl niemand auf der Waage steht. Zwei Streifen im selben Paar werden beide gleich warm: Ihr Verhältnis bleibt, und die leere Waage zeigt weiter null. Unter 75 kg fehlen nur 12 g.",
+        "real": "Echte Messstreifen sind ausserdem auf das Metall abgestimmt, auf dem sie kleben. Das hebt den grössten Teil dieser Wirkung schon im Streifen auf und ist hier nicht gerechnet."
+      },
+      "computed": {
+        "start": "Alles folgt aus Formeln, ohne Zeitschritte. Zuerst kommen die vier Widerstände:",
+        "ohms": "Plus gilt für gedehnte Streifen (R₁ und R₃), minus für gestauchte (R₂ und R₄). In der ersten Klammer steht auch, wie viel stärker der Balken wächst als der Streifen, in der zweiten der Widerstand des wärmeren Metalls. R₁ ist zudem ein Tausendstel zu gross, und R₂ lässt sich abgleichen. Widerstände, die keine Messstreifen sind, bleiben gleich.",
+        "display": "So macht die Anzeige aus der Spannung ein Gewicht: Sie teilt durch das, was ein Kilogramm ergibt. Bei vier Streifen sind das 50 Millionstel Volt.",
+        "values": "Angenommen sind der Balken (24 mm breit, 9 mm dick, die Last 45 mm vom Messstreifen) und das Tausendstel, um das R₁ zu gross ist. Der Balken ist so gewählt, dass 50 kg auf ihm den Streifen um ein Tausendstel dehnen. Mit zwei Streifen passt das zum Datenblatt einer Messzelle aus Personenwaagen: 1.0 mV je Volt der Batterie.",
+        "noise": "Der HX711, ein Wandler für Waagen, rauscht laut Datenblatt mit 50 Milliardstel Volt. Mit vier Streifen entspricht das 1 g, mit einem 4 g. Die Messzelle selbst ist weniger ruhig: Ihr Nullpunkt wandert laut Datenblatt um 1 % ihres Bereichs je 10 Grad.",
+        "left_out": "Nicht im Modell sind: dass der Balken in der Wärme weicher wird und unter langer Last etwas nachgibt, die Kabel, eine Last neben der Mitte, und wie eine echte Personenwaage ihre vier Balken zu einer einzigen Brücke verbindet."
+      },
+      "sweet": {
+        "answer": "Wie wiegt eine digitale Waage? Sie misst, wie stark sich ein Stück Metall biegt. Die Biegung dehnt einen Messstreifen, und sein Widerstand ändert sich, bei 75 kg um weniger als ein Promille. Eine Brücke aus vier Widerständen macht daraus eine Spannung, die bei leerer Waage null ist.",
+        "difference": "Die Null ist der Trick. Die Spannung an einer Mitte allein steigt von 2.5000 auf 2.5019 V. Wer sie verstärkt, verstärkt auch die 2.5 V. Der Unterschied der beiden Mitten beginnt bei null, und so lassen sich 3.76 mV stark vergrössern.",
+        "zero": "Ganz gleich sind vier Messstreifen nie. Hier ist einer um ein Tausendstel zu gross, und schon zeigt die leere Waage 25 kg. Statt einen Widerstand abzugleichen, kann eine Waage den Wert, den sie leer misst, auch einfach abziehen.",
+        "history": "Die Schaltung veröffentlichte Samuel Hunter Christie 1833. Bekannt machte sie Charles Wheatstone 1843, und sie heisst nach ihm Wheatstone-Brücke. Den Messstreifen erfanden Edward Simmons und Arthur Ruge unabhängig voneinander in den 1930er-Jahren.",
+        "scale": "Was eine Waage zeigt, wenn die Last noch fällt:"
+      },
+      "trick": {
+        "left": "links",
+        "right": "rechts",
+        "caption": "Oben die ganzen 5 V: Die beiden Mitten liegen aufeinander. Unten derselbe Bereich 500-mal vergrössert, mit 75 kg auf der Waage und vier Messstreifen."
+      },
+      "symbols": {
+        "eps": "Dehnung: um welchen Anteil der Streifen länger wird",
+        "F": "Kraft auf einen Balken",
+        "m": "Gewicht auf der Waage (Masse)",
+        "g": "Fallbeschleunigung, 9.81",
+        "L": "Abstand der Kraft vom Messstreifen",
+        "E": "Steifigkeit des Metalls (Elastizitätsmodul)",
+        "b": "Breite des Balkens",
+        "h": "Dicke des Balkens",
+        "dR": "Änderung des Widerstands",
+        "R0": "Widerstand des unbelasteten Streifens",
+        "k": "k-Faktor des Messstreifens, etwa 2",
+        "U": "Spannung zwischen den beiden Mitten",
+        "U0": "Spannung der Batterie",
+        "R1": "Widerstand oben links",
+        "R2": "Widerstand unten links",
+        "R3": "Widerstand unten rechts",
+        "R4": "Widerstand oben rechts",
+        "n": "Zahl der Messstreifen in der Brücke",
+        "Ri": "Widerstand eines Messstreifens",
+        "betaA": "Wärmeausdehnung des Balkens (Aluminium)",
+        "betaK": "Wärmeausdehnung des Streifens (Konstantan)",
+        "alpha": "Zunahme des Widerstands je Grad",
+        "dT": "Erwärmung gegenüber 20 °C",
+        "mshown": "angezeigtes Gewicht",
+        "eps1": "Dehnung durch 1 kg auf der Waage"
+      }
+    },
+    "checks": {
+      "cases": {
+        "straingauge": {
+          "quarter": {
+            "title": "Ein Messstreifen: 1.13 mV",
+            "setting": "90.3 kg, ein Messstreifen, abgeglichen: eine Dehnung von 452 Millionstel.",
+            "reads": "Die Spannung der Brücke.",
+            "why": "Prüft die Brücke am gerechneten Beispiel einer Vorlesung. Die Quelle rechnet mit einer Geraden, die Brücke selbst gibt 0.05 % weniger."
+          },
+          "full": {
+            "title": "Vier Messstreifen: 10 mV",
+            "setting": "199.7 kg, vier Messstreifen, abgeglichen: eine Dehnung von einem Tausendstel.",
+            "reads": "Die Spannung der Brücke.",
+            "why": "Prüft, dass vier Messstreifen viermal so viel geben wie einer. Die Vorzeichen müssen dafür stimmen."
+          },
+          "balance": {
+            "title": "Abgleich: R₂ auf 350.44 Ω",
+            "setting": "Niemand auf der Waage, ein Messstreifen, 30 °C, R₂ um 1.25 Tausendstel vergrössert.",
+            "reads": "Der Widerstand R₂, bei dem die leere Brücke null gibt.",
+            "why": "Prüft die Regel für den Abgleich. R₁ ist mit 350.35 Ω zu gross, und die Wärme hat R₃ auf 350.09 Ω gebracht.",
+            "step": "10 Grad ändern den Messstreifen um den Faktor q = 1.000246, darum ist R₃ = 350 Ω · q = 350.09 Ω. R₄ hat 350 Ω. Aus der Regel folgt R₂ = 350.35 Ω · 350.09 / 350 = 350.44 Ω."
+          },
+          "cell": {
+            "title": "Messzelle einer Personenwaage: 1.0 mV/V",
+            "setting": "200 kg, also 50 kg auf jedem Balken, zwei Messstreifen.",
+            "reads": "Die Spannung der Brücke je Volt der Batterie.",
+            "why": "Prüft den angenommenen Balken an einem echten Bauteil. Das Datenblatt lässt 0.1 mV/V nach oben und unten zu."
+          },
+          "bar": {
+            "title": "75 kg dehnen um 376 Millionstel",
+            "setting": "75 kg auf der Waage, Balken 9 mm dick.",
+            "reads": "Die Dehnung beim Messstreifen.",
+            "why": "Prüft die Formel für die Dehnung über die Spannung im Metall.",
+            "step": "183.9 N biegen im Abstand von 45 mm mit 8.27 N·m. Geteilt durch das Widerstandsmoment von 0.324 cm³ sind das 25.5 MPa, geteilt durch 68 GPa 376 Millionstel."
+          },
+          "warm": {
+            "title": "10 Grad wärmer: 24.6 kg",
+            "setting": "Niemand auf der Waage, ein Messstreifen, bei 20 °C abgeglichen, jetzt 30 °C.",
+            "reads": "Was die leere Waage zeigt.",
+            "why": "Prüft, was ein einziger Messstreifen aus der Wärme macht.",
+            "step": "Der Widerstand steigt je Grad um 8 Millionstel, dazu um zweimal die 8.3 Millionstel, um die Aluminium stärker wächst als Konstantan. Mit diesem Faktor q rechnet man die Spannung der Brücke aus und teilt durch das, was 1 kg ergibt."
+          }
+        }
+      },
+      "symbols": {
+        "straingauge_eps": "Dehnung: um welchen Anteil der Streifen länger wird",
+        "straingauge_F": "Kraft auf einen Balken",
+        "straingauge_L": "Abstand der Kraft vom Messstreifen",
+        "straingauge_E": "Steifigkeit des Metalls (Elastizitätsmodul)",
+        "straingauge_b": "Breite des Balkens",
+        "straingauge_h": "Dicke des Balkens",
+        "straingauge_k": "k-Faktor des Messstreifens, etwa 2",
+        "straingauge_U": "Spannung zwischen den beiden Mitten",
+        "straingauge_U0": "Spannung der Batterie",
+        "straingauge_R1": "Widerstand oben links",
+        "straingauge_R2": "Widerstand unten links",
+        "straingauge_R3": "Widerstand unten rechts",
+        "straingauge_R4": "Widerstand oben rechts",
+        "straingauge_betaA": "Wärmeausdehnung des Balkens (Aluminium)",
+        "straingauge_betaK": "Wärmeausdehnung des Streifens (Konstantan)",
+        "straingauge_alpha": "Zunahme des Widerstands je Grad",
+        "straingauge_dT": "Erwärmung gegenüber 20 °C",
+        "straingauge_mshown": "angezeigtes Gewicht",
+        "straingauge_eps1": "Dehnung durch 1 kg auf der Waage",
+        "straingauge_S": "Widerstandsmoment des Balkens gegen Biegung",
+        "straingauge_q": "Faktor, um den der Widerstand des warmen Streifens steigt"
+      }
+    }
+  }
+}

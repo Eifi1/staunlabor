@@ -9,6 +9,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard, type Tile } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { sameBuild, settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/mill";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeldAnswer, useHeld, type Held } from "./held";
 import { MillComputed, MillModel, MillTrick, RADIUS_M, perMin } from "./mill-sections";
@@ -61,6 +62,7 @@ export function MillPage() {
   return (
     <ExhibitFrame
       exhibit="mill"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.mill.at.wheels")}</p>

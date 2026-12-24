@@ -11,7 +11,7 @@ cantilever upside down: the support pushes up with 30 kN, so every force keeps i
 size and changes its sign, up to the next loaded joint.
 
 There is no time loop here: the page draws the browser port
-(``simulate/truss.ts``), held to this engine by ``engine-cases.json``. The
+(``simulate/truss.ts``), held to this engine by ``simulate/cases``. The
 expected values are the sources' sums worked by hand, never the engine's.
 """
 

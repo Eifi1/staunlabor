@@ -1,0 +1,187 @@
+{
+  "experiments": {
+    "launcher": {
+      "at": {
+        "machine": "Two wheels stand a ball's width apart and turn against each other. A ball pushed in between is gripped by both rims and shot out at the front.",
+        "throw": "If both wheels turn equally fast, the ball flies straight ahead. If one turns faster, the ball leaves spinning, and in flight its path bends: with the wheels side by side to the left or the right, with one above the other upwards or downwards.",
+        "pitching": "Pitching machines for baseball work like this: the two wheels' speeds set how fast the ball flies and how much it spins."
+      },
+      "flight_view": "The throw from above (top) and from the side (bottom), the machine enlarged at the left of each. Solid: the ball with the wheels' spin; dashed: the same throw without spin.",
+      "trick_view": "Across the ball, from the first rim (below) to the second (above): how fast each point of the ball moves forward",
+      "play": {
+        "title": "The machine",
+        "hint": "Set each wheel's rim speed, place the wheels side by side or one above the other, and throw. The angle, the height and the air are set below.",
+        "throw": "Throw",
+        "caption": "Top: from above, the thrower's left at the top. Bottom: from the side. Solid: with the wheels' spin; dashed: the same throw without spin. The dashed line across marks where the bend is read. Across the flight the scale is stretched.",
+        "above": "From above",
+        "side": "From the side",
+        "layout": "Wheels",
+        "layouts": {
+          "side": "Side by side",
+          "stacked": "One above the other"
+        },
+        "wheel1": {
+          "side": "Left wheel's rim",
+          "stacked": "Lower wheel's rim"
+        },
+        "wheel2": {
+          "side": "Right wheel's rim",
+          "stacked": "Upper wheel's rim"
+        },
+        "wheel_hint": "How fast each rim moves where it grips the ball. 10 m/s is 36 km/h.",
+        "distance": "Read the bend at",
+        "distance_hint": "Along the ground from the machine.",
+        "phase": {
+          "ready": "Ready. Throw the ball.",
+          "flying": "In flight: {{t}} s.",
+          "done": "Down after {{t}} s, {{landing}} m from the machine."
+        },
+        "verdict": {
+          "straight": "Straight ahead: both rims are equally fast, the ball does not spin and flies as without spin.",
+          "airless": "Nothing bends: without air the spin has nothing to push against, and the ball flies as without spin.",
+          "right": "To the right, towards the slower wheel: at {{distance}} m the ball is {{bend}} cm to the right of the throw without spin.",
+          "left": "To the left, towards the slower wheel: at {{distance}} m the ball is {{bend}} cm to the left of the throw without spin.",
+          "floats": "It floats: the lower wheel is faster and gives it backspin. At {{distance}} m it is {{bend}} cm higher than without spin.",
+          "dives": "It dives: the upper wheel is faster and gives it topspin. At {{distance}} m it is {{bend}} cm lower than without spin.",
+          "short": "The ball lands before {{distance}} m. Read the bend closer to the machine, or throw higher or faster."
+        }
+      },
+      "figures": {
+        "launch": "Speed at the throw",
+        "spin": "Spin, turns per second",
+        "spin_factor": "Spin factor S",
+        "lift": "Magnus force at the throw, of the weight",
+        "landing": "Lands after",
+        "bend": "Bend at the distance",
+        "short": "lands before",
+        "drag": "Drag at the throw, over the mass",
+        "lift_accel": "Magnus force at the throw, over the mass",
+        "top": "Highest point",
+        "flight": "Time in the air",
+        "plain_landing": "Lands without spin after"
+      },
+      "chart": {
+        "hint_side": "The path seen from above: how far to the right, against how far along the ground, with the spin and without. Negative is to the left.",
+        "hint_stacked": "The path seen from the side: the height against how far along the ground, with the spin and without.",
+        "ahead": "Along the ground",
+        "across": "To the right",
+        "height": "Height",
+        "spin": "With spin",
+        "plain": "Without spin",
+        "read": "read here"
+      },
+      "change": {
+        "title": "Change the throw",
+        "hint": "The machine's angle and height, and the air. Without air the ball still spins, but nothing bends.",
+        "elevation": "Angle of the throw",
+        "elevation_hint": "Above the level. 0° throws level.",
+        "height": "Height of the machine",
+        "height_hint": "Where the ball leaves it, above the ground.",
+        "air": "Density of the air",
+        "air_hint": "{{sea}} kg/m³ is Nathan's air, near sea level; higher up it is thinner. 0 is a vacuum."
+      },
+      "model": {
+        "intro": "The page computes a baseball thrown by two wheels in two parts: the throw from the rims, in closed form, then the flight, step by step.",
+        "contact": "The ball rolls on both rims without slipping: where it touches a rim, its surface moves as fast as the rim. Spinning at ω, one side of it moves at v + rω, the other at v − rω. So it leaves at the rims' mean and spins at their difference over its diameter.",
+        "factor": "How much the spin counts against the speed is the spin factor S. From the rims it is their difference over their sum: the ball's size drops out. One wheel standing still gives S = 1.",
+        "drag": "In flight the air brakes the ball against its motion, with the square of its speed.",
+        "magnus": "A spinning ball is also pushed across its path, at right angles to its motion and to its axis: the Magnus force. It points from the faster rim's side of the ball to the slower's, so the ball bends towards the slower wheel.",
+        "fit": "How large C_L is has been measured. Nathan (2008) threw baseballs from a two-wheel pitching machine and filmed them, at spin factors from 0.09 to 0.6; from 0.1 to 0.3 his values follow the two lines of Sawicki, Hubbard and Stronge (2003). Beyond 0.6 the page extends the line past the measurements.",
+        "ball": "The ball is an official baseball as Nathan's, 0.145 kg with a radius of 36.4 mm; the air has 1.23 kg/m³, his too. For the drag the page takes C_D = 0.35: Kagan and Nathan found 0.346 for one pitch, and between 0.28 and 0.58 over thousands."
+      },
+      "symbols": {
+        "v": "speed of the ball as it leaves",
+        "v12": "speeds of the first and the second rim",
+        "omega": "spin of the ball (angular velocity)",
+        "r": "radius of the ball",
+        "S": "spin factor",
+        "FD": "drag",
+        "CD": "drag coefficient",
+        "rho": "density of the air",
+        "A": "cross-section of the ball, πr²",
+        "FM": "Magnus force",
+        "CL": "lift coefficient",
+        "hats": "directions of the spin axis and of the motion",
+        "m": "mass of the ball",
+        "vec_v": "velocity of the ball",
+        "g": "gravitational acceleration, downwards",
+        "vec_omega": "spin of the ball, as a vector along its axis",
+        "vec_r": "position of the ball",
+        "t": "time since the throw"
+      },
+      "sweet": {
+        "intro": "The trick happens where the ball touches the rims. It rolls on both at once, so at each rim its surface moves as fast as that rim. Across the ball, the speed of its points changes evenly from one rim's to the other's: the middle gets the mean, and the difference turns it.",
+        "view_hint": "Each arrow is how fast that point of the ball moves forward; dashed, the even change from one rim to the other. The middle arrow is the speed the ball leaves at; how steeply the line slants is its spin.",
+        "now": "Here the rims run at {{v1}} and {{v2}} m/s: the ball leaves at {{v}} m/s and turns {{turns}} times a second. Its spin factor is {{s}}, the rims' difference over their sum.",
+        "faster": "Both rims faster in the same ratio give the same spin factor and the same lift coefficient; the Magnus force then grows with the square of the speed. Here, at the throw, it is {{share}} % of the ball's weight.",
+        "air": "Set the air's density to 0 below: the ball still spins, but nothing pushes it sideways, and it flies as without spin. The bend is the air's doing."
+      },
+      "computed": {
+        "system": "The flight is one system of six equations, the ball's position and velocity in three directions, with gravity, the drag and the Magnus force:",
+        "motion": "The spin's part across the motion sets the spin factor S at every moment, and with it C_L. The spin itself stays as the wheels gave it.",
+        "steps": "It is solved by the classical Runge–Kutta method in steps of 5 ms, in your browser with the same steps as in the page's engine. Where the ball reaches the ground, and where it passes the distance, is found within its step by halving the step forty times. Each throw is flown twice, with the spin and without it; the bend is how far apart the two are where they pass the distance.",
+        "check": "The page's tests hold the computation to the sources: the spin from the rims, derived from rolling without slipping; the Magnus force and the drag at the throw to Nathan's formulas, with the fit of Sawicki, Hubbard and Stronge and Kagan and Nathan's drag coefficient; the bend of a pitch at 75 mph with 1800 turns a minute after 55 ft to Nathan's table, 21 inches, the page 21.3; and the range without air to the textbook's formula.",
+        "left_out": "Left out: the spin's slow decay in flight; how the drag changes with the speed and the spin; the seams; the wheels' grip, which here never slips, and the ball squeezed between them; wind. Beyond a spin factor of 0.6 the line for C_L runs on past the measurements."
+      }
+    },
+    "checks": {
+      "cases": {
+        "launcher": {
+          "contact": {
+            "title": "Rolling on two rims: 21.86 turns a second",
+            "setting": "The page's start: rims at 30 and 20 m/s, the wheels side by side.",
+            "reads": "Rolling without slipping, a body's points of contact move as the surfaces they touch (Wikipedia, “Rolling”). In a two-wheel pitching machine the ball's speed and spin are set by the two wheels' speeds (Nathan 2008).",
+            "why": "Checks the spin the page flies the ball with: (30 − 20)/(2 · 36.4 mm) = 137.4 per second, 21.86 turns.",
+            "step": "The ball's two points of contact lie a diameter apart, across the throw. Moving at v and spinning at ω, one moves at v + rω, the other at v − rω. Set equal to the rims: v = (v₁ + v₂)/2 and ω = (v₁ − v₂)/(2r)."
+          },
+          "lift": {
+            "title": "The Magnus force at the throw: 2.32 m/s²",
+            "setting": "The page's start: the ball leaves at 25 m/s with a spin factor of 0.2.",
+            "reads": "F_M = ½·C_L·ρ·A·v², along ω̂ × v̂ (Nathan 2008), with C_L = 0.09 + 0.6·S above S = 0.1 (Sawicki, Hubbard and Stronge, as Meyer and Bohn give it); this describes Nathan's measurements excellently from S = 0.1 to 0.3.",
+            "why": "Checks what the spin adds to the ball's acceleration in the page's equations of motion at the throw: C_L = 0.21, 2.317 m/s², about a quarter of g."
+          },
+          "drag": {
+            "title": "The drag at the throw: 3.86 m/s²",
+            "setting": "The page's start: the ball leaves at 25 m/s.",
+            "reads": "F_D = ½·C_D·ρ·A·v² against the motion (Nathan 2008); for a pitched baseball Kagan and Nathan found C_D = 0.346, and 0.28 to 0.58 over nearly 8000 pitches.",
+            "why": "Checks the drag in the page's equations of motion: with 0.346 it would be 3.818 m/s². The page takes 0.35, the value to two digits, so its 3.862 m/s² is 1.2 % more, within half its last digit."
+          },
+          "table": {
+            "title": "Nathan's pitch: 21 inches after 55 ft",
+            "setting": "A pitch at 75 mph (33.5 m/s) with 1800 turns a minute, S = 0.20: rims at 40.39 and 26.67 m/s, side by side, thrown level from 2 m; the bend read at 55 ft (16.76 m).",
+            "reads": "Nathan's table gives the deflection of such a pitch after 55 ft as 21 inches, computed with Adair's drag and the lift of Sawicki, Hubbard and Stronge, and in accord with observations.",
+            "why": "Checks the page's flight as a whole: its bend after 55 ft, 54.0 cm (21.3 inches), against the table's 53.3 cm, within half an inch, the table's rounding."
+          },
+          "vacuum": {
+            "title": "Without air: 56.87 m",
+            "setting": "No air; equal rims at 25 m/s, so no spin; thrown at 30° from 1 m.",
+            "reads": "A body thrown at v and θ from the height y₀ lands after d = (v·cos θ/g)·(v·sin θ + √((v·sin θ)² + 2g·y₀)) (Wikipedia, “Projectile motion”).",
+            "why": "Checks the stepped flight and the landing found within its step: 56.87 m along the ground."
+          }
+        }
+      },
+      "symbols": {
+        "launcher_v": "speed of the ball as it leaves",
+        "launcher_r": "radius of the ball",
+        "launcher_omega": "spin of the ball",
+        "launcher_v12": "speeds of the two rims",
+        "launcher_f": "turns per second",
+        "launcher_aM": "Magnus force over the ball's mass",
+        "launcher_FM": "Magnus force",
+        "launcher_m": "mass of the ball",
+        "launcher_CL": "lift coefficient",
+        "launcher_rho": "density of the air",
+        "launcher_A": "cross-section of the ball",
+        "launcher_S": "spin factor",
+        "launcher_aD": "drag over the ball's mass",
+        "launcher_FD": "drag",
+        "launcher_CD": "drag coefficient",
+        "launcher_d": "bend after 55 ft",
+        "launcher_x": "place across the throw, with spin and without",
+        "launcher_range": "range along the ground",
+        "launcher_theta": "angle of the throw above the level",
+        "launcher_y0": "height the ball leaves at"
+      }
+    }
+  }
+}

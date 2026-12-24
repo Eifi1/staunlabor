@@ -1,0 +1,202 @@
+{
+  "experiments": {
+    "fourcolours": {
+      "at": {
+        "map": "On the table lies a white map of Switzerland with its 26 cantons. Paint every canton. Two cantons with a common border must not have the same colour, and you should get by with as few colours as possible.",
+        "page": "Here you paint yourself, or the page paints for you. Without forethought it does not get through with four colours: a canton is left over for which no colour is free. Besides Switzerland there are two small maps to puzzle over and any number of random ones.",
+        "history": "The question is old. In 1852 Francis Guthrie coloured a map of the counties of England, got by with four colours and asked whether that was always so. The answer took until 1976. The same task hides in exam timetables: two exams that the same person must sit cannot take place at the same time. There, though, four time slots are not always enough."
+      },
+      "view_map": "Map whose countries you paint",
+      "view_schwyz": "Schwyz in the middle, round it its seven neighbours in three colours",
+      "view_before": "Bars for each canton in two orders: how many of its neighbours are painted already",
+      "country_painted": "{{name}}, colour {{colour}}",
+      "country_white": "{{name}}, not painted yet",
+      "country": "Country {{n}}",
+      "cantons": {
+        "ZH": "Zurich",
+        "BE": "Bern",
+        "LU": "Lucerne",
+        "UR": "Uri",
+        "SZ": "Schwyz",
+        "OW": "Obwalden",
+        "NW": "Nidwalden",
+        "GL": "Glarus",
+        "ZG": "Zug",
+        "FR": "Fribourg",
+        "SO": "Solothurn",
+        "BS": "Basel-Stadt",
+        "BL": "Basel-Landschaft",
+        "SH": "Schaffhausen",
+        "AR": "Appenzell Ausserrhoden",
+        "AI": "Appenzell Innerrhoden",
+        "SG": "St. Gallen",
+        "GR": "Grisons",
+        "AG": "Aargau",
+        "TG": "Thurgau",
+        "TI": "Ticino",
+        "VD": "Vaud",
+        "VS": "Valais",
+        "NE": "Neuchâtel",
+        "GE": "Geneva",
+        "JU": "Jura"
+      },
+      "before": {
+        "listed": "In the order of the Federal Constitution",
+        "peeled": "In a clever order"
+      },
+      "play": {
+        "title": "The map",
+        "hint": "Choose a colour and tap the countries. A second tap with the same colour takes it off again. On the map of Switzerland the countries are the cantons.",
+        "paint": "Have it painted",
+        "wipe": "Clear the map",
+        "another": "Draw a new map",
+        "map": "Map",
+        "maps": {
+          "swiss": "Switzerland",
+          "ring": "Ring",
+          "twelve": "Twelve countries",
+          "drawn": "Random"
+        },
+        "captions": {
+          "swiss": "The 26 cantons, laid out in hexagons and without exclaves. Small cantons are drawn larger than they are. Borders after the Federal Office of Topography swisstopo.",
+          "ring": "One country in the middle, five round it.",
+          "twelve": "Twelve countries, the twelfth all round the others. Each has exactly five neighbours.",
+          "drawn": "Invented countries, grown from random cells."
+        },
+        "brushes": "Colour to paint with",
+        "brush": "Colour {{k}}",
+        "way": "How the page paints",
+        "ways": {
+          "listed": "One after the other",
+          "unlucky": "In an unlucky order",
+          "peeled": "In a clever order",
+          "search": "Taking back mistakes"
+        },
+        "way_hints": {
+          "listed": "Country by country by number, the cantons as in the Federal Constitution. Each gets the first colour that no neighbour has. Nothing is taken back.",
+          "unlucky": "The same rule, but in the worst of 300 random orders.",
+          "peeled": "The same rule. Beforehand the page takes the country with the fewest neighbours off the map, again and again. Then it paints backwards.",
+          "search": "When no colour fits any more, the page takes the last country back and tries the next colour there. In the end the map is painted, or every way has been tried."
+        },
+        "colours": "Colours in the pot",
+        "countries": "Countries",
+        "net": "Show the net",
+        "net_hint": "A dot for each country, a line for each common border",
+        "borders": "Pairs of neighbours",
+        "borders_note": "among {{n}} countries",
+        "most": "Most neighbours",
+        "most_others": "{{a}} (+{{n}})",
+        "used": "Colours",
+        "used_note": "on the map",
+        "possible": "Ways to paint this map without a clash with {{colours}} colours: {{ways}}.",
+        "status": {
+          "start": "Nothing is painted yet.",
+          "clash": "The same colour on both sides of a border: {{a}} and {{b}}.",
+          "clashes": "The same colour on both sides of {{n}} borders, for example: {{a}} and {{b}}.",
+          "going": "Painted: {{n}} of {{all}}. Colours: {{k}}.",
+          "back": "Painted: {{n}} of {{all}}. Taken back: {{back}}.",
+          "stuck": "Stuck at {{a}}: the neighbours already have all {{colours}} colours. Painted: {{n}}.",
+          "failed": "Every way tried: with {{colours}} colours this map cannot be done.",
+          "done": "Done: {{all}} countries, {{k}} colours, no two neighbours alike.",
+          "fewer": "It can also be done with fewer colours.",
+          "fewest": "Fewer colours are not enough on this map."
+        }
+      },
+      "model": {
+        "intro": "For painting, only one thing about a map counts: who borders on whom. Put a dot in each country and join neighbours across their border. This gives a net whose lines need not cross. Two countries that touch only at a point do not count as neighbours.",
+        "rule": "The rule: neighbours get different colours.",
+        "ring": "This is the number of ways to paint a ring of m countries with k colours. For seven countries and two colours it is nought, as for every odd number. So an odd ring needs three colours, and a country in its middle that touches them all needs a fourth.",
+        "exclaves": "A country must be in one piece, or four colours are not always enough. The page’s map of Switzerland therefore leaves out all exclaves. One border is lost this way: Obwalden and Uri touch only at Engelberg. Borders in a lake count. The shortest is that of Jura and Neuchâtel, some 260 metres.",
+        "euler": "Euler’s formula for a net without crossings that is in one piece and has at least three countries. Each area has at least three lines at its edge, and each line has two sides. So a country has fewer than six neighbours on average.",
+        "six_five": "So there is always a country with at most five neighbours. Take it away, and the same holds for the rest. Painting backwards, each country then meets at most five painted neighbours, and six colours are enough. In 1890 Percy Heawood showed that five are enough too: if five neighbours have five colours, two colours can be swapped in one part of the map so that one becomes free.",
+        "four": "For four this reasoning is not enough, since there are maps on which every country has five neighbours, such as the one with the twelve countries. In 1879 Alfred Kempe believed he had a proof for four as well. Eleven years later Heawood found a mistake in it. Only in 1976 did Kenneth Appel and Wolfgang Haken prove that four are always enough: their computer checked well over a thousand partial maps one by one. A later proof manages with 633. It too needs the computer."
+      },
+      "computed": {
+        "maps": "Every map lies on a sheet of 23 by 17 hexagons. Two countries are neighbours if two of their hexagons share a side. Random countries grow from one random cell each until the sheet is full. So each stays in one piece.",
+        "greedy": "The rule without taking back: always the first colour that no painted neighbour has. Its number is at most one more than the number of painted neighbours.",
+        "orders": "The order matters. For the map of Switzerland the rule needs five colours in the order of the constitution and six in the unlucky one. It never needs seven there, as a complete search in the page’s tests shows. In the clever order it is four. For the twelve countries even that does not help: there the rule needs five.",
+        "search": "By taking back, four are enough there too. The search opens a new colour only when all earlier ones are on the map, since swapped colours give what is basically the same picture. Once every way has been tried, it is proved that the colours do not suffice. With three colours Switzerland fails already at the sixth canton, Obwalden: its neighbours Bern, Lucerne and Nidwalden have all three.",
+        "count": "For counting, the page goes from west to east. Of the painted countries it remembers only those with unpainted neighbours, and of these only which are alike. A new country takes one of the g colours found there that no neighbour has, or one of the k − g others. For Switzerland this gives 6,314,112 ways with four colours and none with three.",
+        "left_out": "Left out: countries in several pieces, for which four colours are not always enough; the sea, which is no country here; and maps on other surfaces. On a swimming ring a map may need seven colours."
+      },
+      "symbols": {
+        "uv": "two countries",
+        "f": "number of a country’s colour",
+        "sim": "have a common border",
+        "m": "number of countries in the ring",
+        "k": "number of colours in the pot",
+        "Pm": "number of ways to paint the ring",
+        "n": "number of countries",
+        "e": "number of pairs of neighbours, of lines in the net",
+        "a": "number of areas between the lines, the outer one included",
+        "d": "neighbours of a country on average",
+        "vi": "the country whose turn is the i-th",
+        "b": "number of its neighbours already painted",
+        "W": "number of ways so far, before and after the new country",
+        "g": "number of colours on the countries that still have unpainted neighbours"
+      },
+      "sweet": {
+        "three": "Three colours are too few for Switzerland. A ring shows it: seven cantons lie round Schwyz, and each borders on the next. Two colours in turn do not work out with seven, so the ring needs a third. Schwyz touches all seven and needs the fourth.",
+        "schwyz_caption": "Schwyz (SZ) and its seven neighbours, schematic.",
+        "order": "That four are enough is a matter of order. In that of the Federal Constitution, Aargau comes nineteenth. Six of its neighbours are painted by then, in four colours, and a fifth is needed. In the clever order no canton meets more than three painted neighbours. Of four colours one is then always free.",
+        "before_caption": "Bar height: neighbours already painted. Up to the dashed line at three, one of four colours is certainly free; above it only with luck.",
+        "every": "On every map whose countries are in one piece there is an order in which no country meets more than five painted neighbours. So six colours are always enough, and with a knack five are too. That it always works with four was proved in 1976 with a computer."
+      }
+    },
+    "checks": {
+      "cases": {
+        "fourcolours": {
+          "ring": {
+            "title": "Five round one: 120 ways",
+            "setting": "Map “Ring”, four colours, taking back mistakes.",
+            "reads": "One country and five round it: 4 · ((4 − 2)⁵ − (4 − 2)) = 4 · 30 = 120 ways (Wikipedia).",
+            "why": "Checks the counting of the ways on a case that can be worked out by hand."
+          },
+          "twelve": {
+            "title": "Twelve countries: 240 ways",
+            "setting": "Map “Twelve countries”, four colours, taking back mistakes.",
+            "reads": "The net of this map is that of an icosahedron. With four colours there are 240 ways (OEIS A218514).",
+            "why": "Checks the counting on a map where every country has five neighbours."
+          },
+          "edges": {
+            "title": "No more than 30 borders",
+            "setting": "Map “Twelve countries”, in a clever order, six colours.",
+            "reads": "With twelve countries at most 3 · 12 − 6 = 30 pairs of neighbours are possible (Wikipedia). This map reaches them.",
+            "why": "Checks that the page finds the right neighbours on the hexagons.",
+            "step": "The source names an upper limit. It is reached when each area in the net has exactly three lines at its edge, and this map is built that way."
+          },
+          "schwyz": {
+            "title": "Switzerland needs four",
+            "setting": "Map “Switzerland”, four colours, taking back mistakes.",
+            "reads": "A country with a ring of an odd number of neighbours needs four colours (Wikipedia, on the example of Nevada). Schwyz has seven neighbours (Wikipedia).",
+            "why": "Checks that with three colours not a single way remains and with four at least one.",
+            "step": "The seven neighbours border on each other in a circle: Zurich, St. Gallen, Glarus, Uri, Nidwalden, Lucerne, Zug and Zurich again. Seven is odd, so at least four colours are needed, and no map needs more than four."
+          },
+          "bern": {
+            "title": "Bern has eleven neighbours",
+            "setting": "Map “Switzerland”, five colours, one after the other.",
+            "reads": "The canton of Bern borders on 3 cantons in the north, 3 in the west, 4 in the east and 1 in the south, 11 in all (Wikipedia).",
+            "why": "Checks the drawn map on the canton with the most neighbours."
+          },
+          "peeled": {
+            "title": "Three neighbours, so four colours",
+            "setting": "Map “Switzerland”, in a clever order, seven colours in the pot.",
+            "reads": "If no country meets more than d painted neighbours, the rule needs at most d + 1 colours (Wikipedia). In the clever order d = 3.",
+            "why": "Checks that of seven colours in the pot the page needs only four.",
+            "step": "The source names an upper limit: at most four. It is not fewer, since for Switzerland three colours do not work at all."
+          }
+        }
+      },
+      "symbols": {
+        "fourcolours_P": "number of ways to paint the map with k colours",
+        "fourcolours_k": "number of colours",
+        "fourcolours_e": "number of pairs of neighbours",
+        "fourcolours_n": "number of countries",
+        "fourcolours_chi": "smallest number of colours that is enough",
+        "fourcolours_dB": "neighbours of the canton of Bern",
+        "fourcolours_d": "largest number of neighbours already painted",
+        "fourcolours_F": "colours the rule needs"
+      }
+    }
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "experiments": {
+    "parrondo": {
+      "at": {
+        "coins": "On the table lie the coins for two games. In game A you toss a coin that shows heads a tiny bit less often than tails: heads wins a chip, tails costs one.",
+        "each": "In game B you first count your chips. If their number divides by three, you toss a bad coin that wins only one toss in ten, otherwise a good one that wins three in four. Game B, too, loses in the long run, as game A does.",
+        "turns": "Now play them in turns: twice A, twice B, and again from the start. Or let a fair coin choose before every round. Two losing games make a winning one."
+      },
+      "view_scene": "The players over their chips, and how they spread over the remainders of division by three",
+      "view_chart": "The mean capital over the rounds",
+      "view_trick": "How often game B tosses its bad coin, pattern by pattern",
+      "scene": {
+        "round": "Round {{n}} of {{of}}",
+        "next_A": "Now: game A",
+        "next_B": "Now: game B",
+        "next_R": "Now: A or B, the coin chooses",
+        "done": "Every round played",
+        "capital": "Chips",
+        "remainder": "Rem. ÷ 3"
+      },
+      "play": {
+        "title": "Two games, many players",
+        "hint": "Choose the pattern in which the two games are played and let the players go. “All rounds” plays them to the end at once, “New tosses” gives every player new tosses. Red are the capitals at which game B tosses its bad coin.",
+        "pattern": "Pattern of games",
+        "patterns": {
+          "A": "Always A",
+          "B": "Always B",
+          "AB": "In turns: A B",
+          "AABB": "Two each: A A B B",
+          "AAABB": "A A A B B",
+          "ABB": "A B B",
+          "ABABB": "A B A B B, the best",
+          "random": "At random, half and half"
+        },
+        "short": {
+          "A": "game A alone",
+          "B": "game B alone",
+          "AB": "the pattern A B",
+          "AABB": "the pattern A A B B",
+          "AAABB": "the pattern A A A B B",
+          "ABB": "the pattern A B B",
+          "ABABB": "the pattern A B A B B",
+          "random": "switching at random"
+        },
+        "per_s": "{{n}}/s",
+        "epsilon": "Each coin's handicap ε",
+        "epsilon_hint": "By how much each coin wins less often: game A with ½ − ε, game B with 1/10 − ε or 3/4 − ε. The marks: 0.005 as in Harmer and Abbott, and 0.012, from which twice A, twice B no longer wins in 100 rounds.",
+        "rounds": "Rounds",
+        "rounds_hint": "How many rounds each player plays. The mark: 100 rounds, as in Harmer and Abbott.",
+        "players": "Players",
+        "players_hint": "How many players play at once, each with tosses of their own. The more there are, the closer their mean comes to the expected capital. The mark: 1000, as at the start.",
+        "caption": "Each bar counts the players with that many chips; red are the capitals divisible by three, at which game B tosses its bad coin. Dashed blue the expected mean capital, purple the players' mean. On the right, the share of the players whose capital leaves the remainder 0, 1 or 2 on division by three; the blue stroke is the share expected, dashed a third.",
+        "all": "All rounds",
+        "redraw": "New tosses",
+        "status": {
+          "round": "Round {{n}} of {{of}}: the {{players}} players stand at {{mean}} chips on average, {{expected}} are expected; {{ahead}} % are ahead.",
+          "wins": "In the long run {{pattern}} wins {{rate}} chips a round: game B tosses only {{bad}} % of its tosses with the bad coin, under the {{even}} % at which they would break even, and wins more than A loses.",
+          "loses_b": "In the long run {{pattern}} loses {{rate}} chips a round: game B tosses {{bad}} % of its tosses with the bad coin, more than the {{even}} % at which they would break even.",
+          "loses_a": "In the long run {{pattern}} loses {{rate}} chips a round: game B tosses only {{bad}} % of its tosses with the bad coin, under {{even}} %, but wins less than A loses.",
+          "a_only": "In the long run {{pattern}} loses {{rate}} chips a round, twice ε.",
+          "fair": "In the long run {{pattern}} neither wins nor loses."
+        },
+        "rate": "Gain a round in the long run",
+        "mean": "Expected after {{n}} rounds",
+        "rate_b": "Game B alone a round",
+        "bad": "B tosses the bad coin",
+        "no_b": "no game B",
+        "even": "Breaks even at",
+        "critical": "Wins in the long run up to ε",
+        "critical_rounds": "Wins after {{n}} rounds up to ε",
+        "never": "never wins",
+        "forget": "Start forgotten after",
+        "rounds_unit": "rounds"
+      },
+      "chart": {
+        "caption": "The mean capital over the rounds, from naught: blue as expected for the chosen pattern, dashed for A alone and B alone, purple the players' mean up to the round now.",
+        "rounds": "rounds",
+        "axis": "Chips",
+        "a": "A",
+        "b": "B",
+        "random": "Random"
+      },
+      "trick": {
+        "caption": "The share of game B's tosses made with the bad coin in the long run, for each pattern at the ε chosen above. Dashed, the share at which B's tosses would break even; on the right, the gain a round. A pattern can win only left of the line.",
+        "even": "breaks even: {{share}}",
+        "gain": "a round"
+      },
+      "model": {
+        "intro": "In every round you win or lose one chip. For the coins all that counts is the remainder your capital leaves on division by three.",
+        "games": "Game A tosses a coin that wins with p_A. Game B looks at the capital X first: if it divides by three, it tosses the bad coin, otherwise the good one (Harmer and Abbott, 1999, with Parrondo's numbers).",
+        "games_numbers": "At ε = 0.005 game A wins with 0.495, game B with 0.095 or 0.745. Game A alone loses 2ε = 0.01 chips a round, one in 100 rounds.",
+        "chain_intro": "Since only the remainder counts, three numbers are enough: how likely you stand at the remainder 0, 1 or 2 after n rounds. A round moves them by a matrix, and the round's expected gain follows from them.",
+        "chain": "From the remainder 0 a win leads to the remainder 1, a loss to the remainder 2; from the remainder 2 a win leads to the remainder 0. Each column of the matrix is a remainder played from, each row one it leads to.",
+        "alone_intro": "Game B alone does not toss its bad coin in a third of the rounds. From a multiple of three it mostly loses and drops to the remainder 2; from there the good coin mostly brings it back. In the long run the remainders settle like this:",
+        "alone": "At ε = 0 game B stands on a multiple of three in 5/13 of the rounds, more than a third, and so wins exactly half of the rounds: it is fair (Parrondo, Harmer and Abbott, 2000).",
+        "alone_numbers": "At ε = 0.005 game B tosses its bad coin in 38.36 % of the rounds and loses 0.0087 chips a round, 1.39 in 100 rounds.",
+        "key": "A game whose coins depend on the remainder alone wins in the long run if the product of its chances to win over the three remainders is larger than the product of its chances to lose, and loses if it is smaller (Key, Klosek and Abbott, 2002). For game B both are 9/160 at ε = 0.",
+        "key_numbers": "At ε = 0.005 they are 0.0527 against 0.0588: game B loses. If a fair coin chooses A or B before every round, they are 0.1134 against 0.1018: the mixed game wins.",
+        "rate": "In the long run a pattern wins a round what its rounds of A lose and its rounds of B win. The rounds of B depend on the share b in which B tosses the bad coin: under b* they win.",
+        "rate_numbers": "At ε = 0.005, b* is 37.69 %, and game B alone lies above it with 38.36 %. Twice A, twice B pushes b down to 34.67 %: the rounds of B win 0.0393 chips, those of A lose 0.01, and the pattern wins 0.0147 chips a round, 1.39 in 100 rounds.",
+        "mixed": "If a fair coin chooses A or B before every round, you win with the mean of the two chances. At ε = 0 you then stand on a multiple of three in only 245/709 = 34.6 % of the rounds, and the game wins 18/709 = 0.0254 chips a round (Parrondo, Harmer and Abbott, 2000; Ethier and Lee, 2019).",
+        "mixed_numbers": "At ε = 0.005 switching at random wins 0.0157 chips a round, 1.29 in 100 rounds.",
+        "patterns": "Not every pattern wins: A B, A B, … loses 0.0067 chips a round in the long run at ε = 0.005, and at ε = 0 it is the only mix that stays fair. A A A B B wins 2.05 chips in 100 rounds, A B B 2416/35601 = 0.0679 a round at ε = 0, and the best of all patterns is A B A B B with 0.0757 (Dinis, 2008). Twice A, twice B wins in the long run up to ε = 0.0124, after 100 rounds up to 0.0121; Harmer and Abbott read off “about 0.012”.",
+        "ratchet": "Juan Parrondo made up the games in 1996 as a picture of a Brownian ratchet: particles in a sawtooth potential that is switched on and off move uphill, though each of the two states alone drives them downhill. Game B is the sawtooth at which the capitals gather; game A switches it off, and the capitals spread to both sides until B catches them again."
+      },
+      "computed": {
+        "system": "The page computes with the three chances of the remainders, not with single players: each round is a multiplication by its game's matrix, and the capital all players expect on average is the sum of the expected gains. A pattern of L games repeats, and so does the product T of its matrices.",
+        "eigen": "In the long run the remainders at the start of each cycle stand where T no longer changes them: at T's eigenvector for the eigenvalue 1. With three states each of its entries is a principal minor of I − T. The two other eigenvalues tell how fast the start is forgotten.",
+        "eigen_numbers": "At ε = 0.005 a round leaves the factor 0.661 of the start's influence for twice A, twice B: after 11 rounds a hundredth is left. For game B alone the factor is 0.872, and it takes 34 rounds.",
+        "crowd": "The players toss with a random generator of their own (Mulberry32), player j from the seed plus j. Each round each draws two numbers: the first chooses the game where the pattern is random, the second tosses the coin. Both are drawn in every pattern, so all patterns meet the same tosses. “New tosses” moves the seed on by the number of players.",
+        "solved": "Everything else the page computes exactly, without simulation: the expected capital round by round, the remainders in the long run, the gain a round and, by halving again and again, the ε at which a pattern stops winning. The players show how far single capitals scatter round that mean. The browser computes the same as the server.",
+        "left_out": "Left out: games whose coins depend on the last results rather than on the capital (Parrondo, Harmer and Abbott, 2000); divisors other than three and other coins; a player who chooses the game by the capital, which would no longer be two games but a third; the continuous ratchet itself; stakes of more than one chip, and anyone going broke."
+      },
+      "sweet": {
+        "trick": "Game B is bad only because it plays itself into a trap: from a multiple of three it mostly drops a step, and the good coin brings it back in front of the bad one. The rounds of A shake the capital out of that trap. Afterwards B stands in front of the bad coin less often, and its tosses win more than those of A lose.",
+        "numbers": "At ε = 0.005 game B alone tosses 38.4 % of its tosses with the bad coin; they would break even at 37.7 %. Twice A, twice B brings the share down to 34.7 %, switching at random to 34.5 %, A B B to 30.7 % and A B A B B to 28.8 %. Only A B stays above with 38.0 % and loses."
+      },
+      "symbols": {
+        "pA": "game A's chance to win a round",
+        "pB": "game B's chance to win at the capital X",
+        "p12": "the chance to win of game B's bad and good coin",
+        "X": "capital in chips",
+        "unit": "chips",
+        "eps": "each coin's handicap",
+        "sn": "chances of the remainders 0, 1, 2 after n rounds",
+        "Pg": "matrix of a round of game g",
+        "r": "remainder of the capital on division by three",
+        "gn": "expected gain of round n",
+        "pi": "chances of the remainders in the long run",
+        "mu": "gain a round in the long run",
+        "sAB": "shares of the rounds of A and of B",
+        "b": "share of B's tosses made with the bad coin",
+        "bstar": "share at which B's tosses break even",
+        "pmix": "chance to win when a fair coin chooses the game",
+        "pimix": "chances of the remainders in the long run when a coin chooses the game",
+        "T": "matrix of one whole cycle of the pattern",
+        "L": "number of games in the pattern",
+        "minor": "I − T without row and column i",
+        "lambda": "the two other eigenvalues of T"
+      }
+    },
+    "checks": {
+      "cases": {
+        "parrondo": {
+          "alone": {
+            "title": "Game B alone: the bad coin in 5/13 of the rounds",
+            "setting": "Game B alone, without handicap (ε = 0), 100 rounds.",
+            "reads": "Because of the very rules of game B, the probability of standing on a multiple of three is bigger than 1/3. The stationary distribution of the remainder on division by three at ε = 0 is π0 = 5/13, π1 = 2/13, π2 = 6/13. The fairness of the game is shown by π0·p1 + (π1 + π2)·p2 = 1/2.",
+            "why": "Checks the remainders in the long run, from the page's principal minors, against the source's fractions: 5/13 = 0.3846, not a third."
+          },
+          "switched": {
+            "title": "Switched at random: 245/709",
+            "setting": "A or B, chosen by a fair coin before every round, without handicap, 100 rounds.",
+            "reads": "When coin A comes into play, the stationary distribution changes: switching A and B at random, π0′ = 245/709, π1′ = 180/709, π2′ = 284/709. The game is no longer fair, because π0′ = 0.346 is closer to 1/3 than π0 = 0.385; the good coin is played more often than before.",
+            "why": "Checks the remainders in the long run of the mixed game against the source: 245/709 = 0.3456."
+          },
+          "steady": {
+            "title": "Game B at ε = 0.005: the bad coin in 0.3836 of the rounds",
+            "setting": "Game B alone, ε = 0.005, 100 rounds.",
+            "reads": "Harmer and Abbott show by simulation that with M = 3 and ε = 0.005 game B, too, almost surely loses. The transition matrix of the Markov chain shows that in the long run coin 2, the bad one, is tossed in 0.3836 of the rounds, coin 3 in 0.6164.",
+            "why": "Checks the bad coin's share with a handicap against the source's four digits: the page gives 0.383612."
+          },
+          "best": {
+            "title": "The best pattern, A B A B B: 0.0757 chips a round",
+            "setting": "A B A B B, over and over, without handicap, 100 rounds.",
+            "reads": "Dinis (2008) found that the pattern A B A B B has the highest gain a round in the long run, namely µ(ABABB) = 3613392/47747645 ≈ 0.0756769.",
+            "why": "Checks the gain a round in the long run, from the remainders at the start of each cycle, against Ethier and Lee's exact fraction."
+          },
+          "two_two": {
+            "title": "Twice A, twice B, 100 rounds: 1.37 in Fig. 3",
+            "setting": "A A B B, over and over, ε = 0.005, 100 rounds from naught.",
+            "reads": "Harmer and Abbott play two games of A, two games of B, and so on: one starts winning. Their Fig. 3 shows the patterns [a, b] at ε = 0.005 over 100 games, averaged over 50,000 runs; the line [2,2] ends at 1.37.",
+            "why": "Checks the expected capital after 100 rounds, computed exactly, against the simulation read off: 1.39 against 1.37. A tenth is allowed: three standard errors of their 50,000 runs and the reading."
+          },
+          "critical": {
+            "title": "Twice A, twice B wins up to ε = 0.012",
+            "setting": "A A B B, ε = 0.012, 100 rounds: just still ahead.",
+            "reads": "As ε is increased, the gain falls until a critical value is reached, about 0.012 (the inset of Fig. 3), at which alternating the games no longer produces a winning expectation. The inset shows the outcome after the 100th game.",
+            "why": "Checks the ε at which the expected capital after 100 rounds is naught, found by halving: 0.01206 against “about 0.012”. 5 % is allowed, a tenth of the gap between the ticks."
+          }
+        }
+      },
+      "symbols": {
+        "parrondo_pi0": "share of the rounds on a multiple of three, with the bad coin",
+        "parrondo_pi12": "shares of the rounds at the remainders 1 and 2",
+        "parrondo_p12": "the bad and the good coin's chance to win",
+        "parrondo_pi0mix": "share of the rounds on a multiple of three when a coin chooses the game",
+        "parrondo_pmix": "chance to win at the remainder 0 and at the others when a coin chooses the game",
+        "parrondo_M": "divisor by which game B chooses its coin",
+        "parrondo_eps": "each coin's handicap",
+        "parrondo_mu": "gain a round in the long run",
+        "parrondo_X100": "mean capital after 100 rounds, from naught",
+        "parrondo_epsc": "handicap at which the pattern stops winning"
+      }
+    }
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "experiments": {
+    "cat": {
+      "at": {
+        "cat": "Un gatto viene tenuto a testa in giù, con la pancia in su, e lasciato andare. All’inizio non ruota, e in aria non ha nulla contro cui spingere. Eppure atterra in piedi, già da circa 51 cm di altezza.",
+        "model": "Qui è fatto di due cilindri uguali, la metà anteriore e quella posteriore, uniti nel mezzo: l’articolazione si piega, ma non si torce. Il gatto si piega e fa girare la piega una volta attorno al corpo, dalla pancia lungo il fianco fino alla schiena e di nuovo alla pancia.",
+        "question": "Scegliete quanto si piega, quanto sono snelle le sue metà, quanto in fretta gira la piega e da che altezza cade, e lasciatelo andare: atterra in piedi? E che cosa ruota, se in tutto nulla può ruotare?"
+      },
+      "view_scene": "Il gatto che cade, di lato e di fronte, con il momento angolare delle sue due metà",
+      "view_trick": "La rotazione di un giro in funzione della piega",
+      "scene": {
+        "side": "di lato",
+        "front": "di fronte, lungo la sua linea",
+        "weightless": "senza peso",
+        "height": "altezza in cm",
+        "front_half": "davanti",
+        "back_half": "dietro",
+        "sum": "momento angolare totale: 0",
+        "turn": "ruotato di {{turn}}°"
+      },
+      "trick": {
+        "axis_b": "piega in °",
+        "axis_t": "rotazione di un giro in °",
+        "cat": "gatto, 2 : 1",
+        "astronaut": "astronauta, 3 : 1",
+        "sphere": "α = 1",
+        "half": "mezzo giro",
+        "now": "ora {{turn}}°",
+        "caption": "Di quanto un giro della piega ruota il corpo, in funzione della piega: per metà lunghe il doppio dello spessore (il gatto), il triplo (l’astronauta) e con α = 1, la cui rotazione è l’angolo solido del loro cono. Tratteggiato il mezzo giro, il punto l’impostazione attuale."
+      },
+      "play": {
+        "title": "Lasciarlo cadere",
+        "hint": "Lasciate andare il gatto, meglio al rallentatore. La piega potete cambiarla anche durante il giro; ogni altra modifica riporta il gatto all’inizio.",
+        "body": "Chi ruota",
+        "body_cat": "Gatto",
+        "body_astronaut": "Astronauta",
+        "flip": "Piega per 180°",
+        "bend": "Piega",
+        "bend_hint": "Quanto si piega il gatto nel mezzo; 0° è dritto. Per il gatto un giro a 60° lo ruota di 157,8°, a 67,3° esattamente di mezzo giro, a 90° già di 237,8°. Il segno: 60°.",
+        "slender": "Snellezza delle metà",
+        "slender_hint": "Quante volte ogni metà è più lunga che spessa. Una metà snella ruota facilmente attorno al proprio asse, e un giro ruota di più il corpo: il gatto (2 : 1) ha bisogno di una piega di 67,3° per mezzo giro, l’astronauta (3 : 1) solo di 46,0°. I segni: 2 e 3.",
+        "round": "Durata di un giro",
+        "round_hint": "Quanto impiega la piega a fare un giro attorno al corpo. Non cambia di quanto ruota il gatto, solo quanto ci mette e quanto cade nel frattempo: 0,3 s richiedono 44,1 cm, 0,5 s già 1,23 m. Il segno: 0,3 s.",
+        "drop": "Altezza di caduta",
+        "drop_hint": "Dalla mano al pavimento. Gerathewohl e Stallings lasciavano cadere i loro gatti da circa 20 pollici, 50,8 cm: toccano terra dopo 0,322 s, e i più grandi si giravano ogni volta sulle zampe. Il segno: 50,8 cm.",
+        "caption": "A sinistra il gatto di lato mentre cade, con la sua altezza dal pavimento in centimetri; davanti la testa, dietro la coda. A destra di fronte, lungo la sua linea: le zampe mostrano dove guarda la pancia, l’arco di quanto ha ruotato da quando è stato lasciato, e le due frecce il momento angolare della metà anteriore e di quella posteriore, uguali e opposti.",
+        "turn_tile": "Rotazione di un giro",
+        "flip_tile": "Piega per 180°",
+        "space_tile": "Giro della piega nello spazio",
+        "landed_tile": "Ruotato all’atterraggio",
+        "round_tile": "Ruotato dopo il giro",
+        "land_tile": "Atterra dopo",
+        "drop_tile": "Caduta durante un giro",
+        "rounds_tile": "Giri per 180°",
+        "alpha_tile": "α delle metà",
+        "momentum_tile": "Massimo momento angolare di una metà",
+        "status": {
+          "ready": "A testa in giù, la pancia in su, a {{height}} cm dal pavimento e piegato di {{bend}}°. Lasciatelo andare.",
+          "ready_float": "Senza peso, la pancia in su e piegato di {{bend}}°. Fate girare la piega.",
+          "turning": "La piega gira attorno al corpo, {{round}}° su 360°: ruotato di {{turn}}°, e il momento angolare resta zero.",
+          "falling": "Il giro è finito, ruotato di {{turn}}°; mancano ancora {{height}} cm al pavimento.",
+          "feet": "Atterrato dopo {{time}} s, ruotato di {{turn}}°: in piedi.",
+          "short": "Atterrato dopo {{time}} s, ruotato solo di {{turn}}°: non in piedi. Più piega, o un giro più rapido.",
+          "over": "Atterrato dopo {{time}} s, ruotato di {{turn}}°, troppo: non in piedi. Meno piega.",
+          "floated": "Il giro è finito: ruotato di {{turn}}° in tutto. Avviate un altro giro e continua a ruotare."
+        }
+      },
+      "model": {
+        "intro": "Il gatto di Kane e Scher (1969), come lo calcola Montgomery: due cilindri uguali uniti dove si incontrano i loro assi. L’articolazione si piega di un angolo δ, in una direzione che può girare attorno al corpo, ma non si torce. Il momento angolare è zero e resta tale.",
+        "halves": "Ogni metà è un cilindro pieno con metà della massa e metà della lunghezza. Ruota molto più facilmente attorno al proprio asse che di traverso; il rapporto α dipende solo da quante volte è più lunga che spessa.",
+        "halves_numbers": "Il gatto della pagina: 4 kg e 46 cm dalla testa all’attaccatura della coda, ogni metà 2 kg, lunga 23 cm e spessa 11,5 cm. Così α = 6/19 = 0,316, come per i cilindri di Iwai: A = 0,00331 kg·m² e C = 0,0105 kg·m².",
+        "twist": "Nessuna torsione: ogni metà ruota attorno al proprio asse veloce quanto l’altra, in senso opposto vista dalla propria estremità, come due lattine che rotolano l’una sull’altra con i coperchi.",
+        "connection": "I centri delle due metà restano sulla linea del gatto, e solo l’articolazione gira attorno a essa; perciò il gatto può ruotare solo attorno a quella linea. Mentre la piega avanza di dρ attorno al corpo, nello spazio arretra di Γ·dρ, e il corpo ruota del resto, (1 − Γ)·dρ. Dritto, Γ = 1 e nulla ruota; più è piegato, più Γ è piccolo. Un giro intero ruota il corpo di Δ.",
+        "connection_numbers": "A 60°, Γ = 0,562: mentre la piega fa un giro attorno al corpo, nello spazio gira di 202,2° in un senso, e il gatto ruota di 157,8° nell’altro. A 10° sono 7,2°, a 30° 56,3°, a 90° già 237,8°.",
+        "flip": "Mezzo giro con un solo giro richiede Γ = ½. Montgomery dà la piega corrispondente in forma chiusa; la pagina la trova per bisezione.",
+        "flip_numbers": "Per il gatto ψ₀ = 112,7°, l’angolo tra gli assi, cioè una piega di 67,3°; a 60° gli servono 1,14 giri. L’astronauta, con le metà tre volte più lunghe che spesse (α = 0,154), ha bisogno solo di 46,0° e a 60° ruota già di 228,7°; a 20° ruota di 55,9° per giro e gli servono 3,2 giri.",
+        "spheres": "Metà lunghe 0,866 volte lo spessore hanno α = 1, e un giro ruota il corpo esattamente dell’angolo solido Ω del cono che ogni metà descrive attorno alla linea: una fase geometrica. A 60° sono 48,2°, e mezzo giro richiede 120°.",
+        "momentum": "Ogni metà descrive un cono attorno alla linea e intanto ruota attorno al proprio asse. Lungo la linea queste due parti si annullano in ogni metà; ciò che resta punta lungo la piega, quello della metà anteriore verso di essa, quello della posteriore in senso opposto.",
+        "momentum_numbers": "Per il gatto della pagina, in un giro di 0,3 s, al massimo 0,142 kg·m²/s per metà, a metà giro; insieme, zero in ogni istante.",
+        "fall": "Partendo da fermo, il gatto cade dell’altezza H nel tempo t_H; durante un giro cade di H_T. Il giro comincia quando lo si lascia; se all’atterraggio non è finito, il gatto atterra girato a metà.",
+        "fall_numbers": "Da 50,8 cm atterra dopo 0,322 s. Un giro di 0,3 s richiede 44,1 cm e finisce in tempo: ruotato di 157,8°, a 22,2° dal mezzo giro, in piedi (la pagina ammette 30°). Un giro di 0,5 s all’atterraggio è solo a 121,3°; intero richiederebbe 1,23 m. Da 1 m restano 0,452 s."
+      },
+      "symbols": {
+        "A": "momento d’inerzia di una metà attorno al proprio asse",
+        "C": "momento d’inerzia di una metà di traverso, per il suo centro",
+        "m": "massa di una metà",
+        "r": "raggio di una metà",
+        "h": "lunghezza di una metà",
+        "alpha": "rapporto dei due momenti",
+        "lambda": "quante volte una metà è più lunga che spessa",
+        "omega3": "rotazione propria della metà anteriore e di quella posteriore attorno al proprio asse, ciascuna contata uscendo dall’articolazione",
+        "delta": "piega nel mezzo, 0° dritto",
+        "rho": "di quanto la piega è avanzata attorno al corpo",
+        "beta": "dove sta la piega nello spazio, attorno alla linea",
+        "chi": "di quanto il corpo ha ruotato",
+        "Gamma": "frazione di cui la piega arretra nello spazio (secondo Montgomery)",
+        "Delta": "rotazione del corpo dopo un giro intero",
+        "delta180": "piega con cui un giro dà esattamente mezzo giro",
+        "Omega": "angolo solido del cono descritto da una metà",
+        "L": "momento angolare della metà anteriore e di quella posteriore, ciascuno rispetto al proprio centro",
+        "rhodot": "quanto in fretta la piega avanza attorno al corpo",
+        "n": "direzione della piega, di traverso alla linea",
+        "tH": "tempo fino all’atterraggio",
+        "H": "altezza di caduta",
+        "g": "accelerazione di caduta libera, 9,80665 m/s²",
+        "HT": "di quanto il gatto cade durante un giro",
+        "T": "durata di un giro",
+        "u": "quanta parte del giro è passata, da 0 a 1"
+      },
+      "computed": {
+        "system": "Tutto il modello è un’equazione del primo ordine per la rotazione χ, mossa dalla forma: quanto il gatto è piegato, δ, e di quanto la piega è avanzata attorno al corpo, ρ, li fissa la pagina; la rotazione ne segue.",
+        "equation": "La pagina fa compiere alla piega un giro in T secondi, da fermo a fermo. La rapidità non cambia di quanto ruota il gatto: il tempo si semplifica.",
+        "solved": "Si risolve con il metodo di Runge-Kutta a passi di 1 ms; dove il giro finisce, il passo viene diviso. Se cambiate la piega a metà giro, ogni passo usa la piega del suo istante, e la rotazione segue il percorso compiuto dalla forma. Il browser fa gli stessi passi.",
+        "left_out": "Tralasciati: le zampe, la testa e la coda. I gatti veri ritirano le zampe anteriori e stendono le posteriori, girano prima la metà anteriore e poi quella posteriore, e intanto torcono la colonna (Marey 1894; Essén e Nordmark calcolano questo «zampe dentro, zampe fuori»). Qui le metà sono uguali, rigide e non si possono torcere. Tralasciati anche l’aria e il modo in cui i muscoli fanno girare la piega."
+      },
+      "sweet": {
+        "trick": "Che cosa ruota quando nulla può ruotare: ogni metà descrive un cono attorno alla linea, come un hula hoop attorno ai fianchi, e questo da solo darebbe un momento angolare attorno alla linea. Perché resti zero, ogni metà ruota allo stesso tempo attorno al proprio asse in senso opposto, e attorno a quell’asse una metà snella ruota facilmente, e quindi molto. Le zampe ruotano con lei. Dopo un giro il gatto ha di nuovo la sua forma, ma è orientato in un altro modo.",
+        "numbers": "Più le metà sono snelle, meno piega richiede il mezzo giro: il gatto 67,3°, l’astronauta 46,0°, metà con α = 1 ben 120°."
+      }
+    },
+    "checks": {
+      "cases": {
+        "cat": {
+          "alpha": {
+            "title": "I cilindri di Iwai: α = 6/19",
+            "setting": "Le metà del gatto della pagina, lunghe il doppio dello spessore, come i cilindri di Iwai di raggio 1 e lunghezza 4.",
+            "reads": "Iwai: due cilindri uguali a simmetria assiale, I₃ = α·I₁, e sceglie I₁ = 19/12 e α = 6/19. Wikipedia: un cilindro pieno ha I_z = ½·m·r² e I_x = (1/12)·m·(3r² + h²).",
+            "why": "Verifica l’α con cui calcola la pagina contro i due momenti a mano: ½ diviso 19/12 = 1,5833 dà 0,3158."
+          },
+          "flip": {
+            "title": "Un giro, mezzo giro: 67,29°",
+            "setting": "Il gatto della pagina, piegato tanto che un giro lo ruota esattamente di 180°.",
+            "reads": "Montgomery: lungo i meridiani ψ = costante il gatto ruota di χ = 2π·α·s/(c² + α·s²); per χ = π, ψ₀ = 2·sin⁻¹((α ± √(1 − α + α²))/(α − 1)).",
+            "why": "Verifica la piega che la pagina trova per bisezione contro la forma chiusa di Montgomery: ψ₀ = 112,71°, cioè una piega di 67,29°."
+          },
+          "round": {
+            "title": "Il giro della piega nello spazio: 202,23°",
+            "setting": "Il gatto della pagina, piegato di 60°, un giro in 0,3 s.",
+            "reads": "Montgomery: mentre la piega fa un giro attorno al corpo, la rotazione è χ = 2π·α·s/(c² + α·s²), con s = sin(ψ/2), c = cos(ψ/2) e ψ l’angolo tra gli assi.",
+            "why": "Verifica di quanto la piega è girata nello spazio nel calcolo della pagina, Runge-Kutta a passi di 1 ms, contro il meridiano di Montgomery a mano: 202,23°; il gatto stesso ruota dei 157,77° mancanti in senso opposto."
+          },
+          "spheres": {
+            "title": "α = 1: l’angolo solido, 48,23°",
+            "setting": "Metà lunghe 0,866 volte lo spessore, quindi α = 1, piegate di 60°.",
+            "reads": "Montgomery: per α = 1, Γ = sin(ψ/2)·dθ, la connessione di Levi-Civita sulla sfera.",
+            "why": "Verifica la rotazione che il calcolo della pagina mostra dopo un giro contro 360°·(1 − cos 30°) = 48,23°, l’angolo solido del cono di semiapertura 30°.",
+            "step": "Montgomery conta la rotazione nel senso opposto, come 2π·sin(ψ/2) = 311,77°; è la stessa posizione, un giro intero in meno. Con sin(ψ/2) = cos(δ/2) resta 2π·(1 − cos(δ/2)), l’angolo solido di un cono di semiapertura δ/2."
+          },
+          "zero": {
+            "title": "Le due metà insieme: nessun momento angolare",
+            "setting": "Il gatto della pagina durante il suo giro, in cinque istanti.",
+            "reads": "Montgomery: il momento angolare totale è costante se il corpo cade liberamente e l’aria non conta, e lo si assume zero. Guyou (1894): la somma delle aree resta costantemente nulla, benché la somma algebrica delle rotazioni sia positiva.",
+            "why": "Verifica il moto che la pagina disegna: calcolato da esso, metà per metà con i momenti del cilindro e le velocità angolari da differenze di 1 µs, il momento angolare delle due metà insieme è zero, a meno di un decimilionesimo di quello di una metà."
+          },
+          "drop": {
+            "title": "Da 20 pollici: 0,3219 s",
+            "setting": "Il gatto della pagina, lasciato cadere da 20 pollici (50,8 cm).",
+            "reads": "Gerathewohl e Stallings lasciavano cadere i loro gatti a testa in giù da circa 20 pollici; i più grandi si raddrizzavano subito, senza eccezioni. Wikipedia: il tempo di caduta lungo una distanza d è √(2d/g).",
+            "why": "Verifica il tempo di caduta che mostra la pagina contro √(2d/g) a mano: 0,3219 s; il giro della pagina di 0,3 s finisce 22 ms prima."
+          }
+        }
+      },
+      "symbols": {
+        "cat_alpha": "rapporto dei momenti d’inerzia di una metà, attorno al proprio asse e di traverso",
+        "cat_Iz": "momento d’inerzia attorno all’asse del cilindro",
+        "cat_Ix": "momento d’inerzia di traverso all’asse, per il centro",
+        "cat_m": "massa del cilindro",
+        "cat_r": "raggio del cilindro",
+        "cat_h": "lunghezza del cilindro",
+        "cat_delta": "piega nel mezzo, 0° dritto",
+        "cat_psi0": "angolo tra gli assi per mezzo giro",
+        "cat_chi": "rotazione dopo un giro, contata come la conta Montgomery",
+        "cat_psi": "angolo tra i due assi, ciascuno uscente dall’articolazione",
+        "cat_turn": "rotazione del gatto dopo un giro",
+        "cat_L": "momento angolare delle due metà rispetto al baricentro",
+        "cat_R": "orientamento della metà i, come matrice di rotazione",
+        "cat_I": "momenti d’inerzia della metà i nei suoi assi",
+        "cat_omega": "velocità angolare della metà i",
+        "cat_mi": "massa della metà i",
+        "cat_ri": "posizione del centro della metà i",
+        "cat_vi": "velocità del centro della metà i",
+        "cat_t": "tempo di caduta",
+        "cat_d": "altezza di caduta"
+      }
+    }
+  }
+}

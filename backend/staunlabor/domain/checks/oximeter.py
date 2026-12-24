@@ -4,7 +4,7 @@ calibrated reading behind a red light a two-hundredth as strong; the bare law's 
 veins that beat along (both derived).
 
 The page asks the browser port (``simulate/oximeter.ts``), held to this engine by
-``engine-cases.json``. The low end is no case: the paper gives a ratio of about 1.4 at 70 %, the
+``simulate/cases``. The low end is no case: the paper gives a ratio of about 1.4 at 70 %, the
 model says 1.73. It keeps the infrared light's detour at 0.65, where the paper finds about 0.70 for
 blood that empty, which accounts for a part of the difference (R = 1.61).
 """

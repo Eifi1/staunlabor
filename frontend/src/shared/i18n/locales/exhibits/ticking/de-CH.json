@@ -1,0 +1,204 @@
+{
+  "experiments": {
+    "ticking": {
+      "at": {
+        "flasher": "Ein Blinker, wie im Auto. Eine Batterie füllt langsam einen Speicher. Ist er voll genug, geht die Lampe an und leert ihn; ist er leer genug, geht sie aus, und alles beginnt von vorn.",
+        "play": "Niemand gibt den Takt vor. Verändern Sie Batterie, Widerstand und Schwellen, bis das Ticken aufhört: Das geht auf zwei Arten. Schicken Sie dann Pulse von aussen, wie der Sinusknoten im Herzen."
+      },
+      "view_scene": "Links ein Speicher, der sich füllt und leert, darüber eine Blinklampe, rechts der Verlauf der Spannung zwischen zwei Schwellen",
+      "view_swing": "Links Tempo gegen Ausschlag, rechts der Ausschlag in der Zeit, beide für die Gleichung von van der Pol",
+      "view_goals": "Wohin die Spannung strebt, wenn die Lampe dunkel ist und wenn sie leuchtet, für verschiedene Widerstände",
+      "scene": {
+        "on": "geht an: {{v}} V",
+        "off": "geht aus: {{v}} V",
+        "lamp": "Licht",
+        "pulse": "Pulse",
+        "battery": "Batterie {{v}} V",
+        "last": "die letzten {{s}} s"
+      },
+      "play": {
+        "title": "Der Blinker",
+        "hint": "Ein Kondensator als Speicher, eine Batterie, zwei Widerstände, ein Schalter mit zwei Schwellen. Die Werte sind erfunden, nicht aus einem Auto.",
+        "caption": "Die Spannung im Speicher steigt bis zur oberen Schwelle und fällt bis zur unteren. Flackert die Lampe schneller als dreimal pro Sekunde, ist sie hier gleichmässig hell gezeichnet.",
+        "supply": "Batterie",
+        "supply_hint": "Die Spannung, auf die sich der Speicher füllen will.",
+        "fill": "Widerstand beim Füllen",
+        "fill_hint": "Je grösser, desto langsamer füllt sich der Speicher.",
+        "store": "Grösse des Speichers",
+        "store_hint": "Doppelt so gross heisst: Alles dauert doppelt so lang.",
+        "upper": "Obere Schwelle",
+        "upper_hint": "Hier geht die Lampe an.",
+        "lower": "Untere Schwelle",
+        "lower_hint": "Hier geht die Lampe aus.",
+        "pulses": "Pulse von aussen",
+        "pulses_hint": "Ein kurzer Anstoss schaltet die dunkle Lampe sofort ein, wenn der Speicher über der unteren Schwelle steht.",
+        "pulse_rate": "Pulse pro Minute",
+        "pulse_rate_hint": "Die Marke zeigt den eigenen Takt des Blinkers.",
+        "tile_rate": "Eigener Takt",
+        "tile_rate_note": "Vorschrift für Blinker: {{a}} bis {{b}}. Herz in Ruhe: {{c}} bis {{d}}.",
+        "tile_paced": "Mit Pulsen",
+        "tile_dark": "Dunkel",
+        "tile_lit": "Hell",
+        "never": "hört nie auf",
+        "tile_goal": "Ziel bei Licht",
+        "tile_goal_note": "muss unter {{v}} V liegen",
+        "tile_least": "Kleinster Widerstand",
+        "tile_least_note": "darunter bleibt es hell",
+        "status": {
+          "ticks": "Es tickt von selbst: {{n}}-mal pro Minute, jedes Mal {{dark}} s dunkel und {{lit}} s hell.",
+          "fast": "Es tickt {{n}}-mal pro Minute. Das ist zu schnell zum Mitzählen.",
+          "dark": "Kein Ticken: Der Speicher füllt sich höchstens bis {{v}} V und kommt nicht über die obere Schwelle. Es bleibt dunkel.",
+          "lit": "Kein Ticken: Die Batterie füllt so schnell nach, dass der Speicher nicht unter {{v}} V fällt. Es bleibt hell.",
+          "both": "Kein Ticken: Beide Zustände können bleiben. Dunkel bleibt dunkel, hell bleibt hell.",
+          "both_pulses": "Kein Ticken: Ein Puls schaltet die Lampe ein, und dann bleibt sie hell.",
+          "led": "Die Pulse führen: Die Lampe geht bei jedem Puls an, {{n}}-mal pro Minute.",
+          "mixed": "Die Pulse führen nicht: Die Lampe geht etwa {{n}}-mal pro Minute an, etwa {{own}}-mal davon von selbst.",
+          "missed": "Die Lampe antwortet nur auf etwa {{n}} von {{all}} Pulsen pro Minute. Die übrigen kommen, wenn sie noch hell oder der Speicher noch zu leer ist."
+        }
+      },
+      "swing": {
+        "title": "Von rund bis ruckig",
+        "hint": "Eine Gleichung, die beides kann: schwingen wie ein Pendel und kippen wie der Blinker.",
+        "caption": "Im hellen Streifen wird die Schwingung angetrieben, ausserhalb gebremst. Die dicke Linie ist die Bahn, bei der alles endet, die dünne Ihr Start.",
+        "mu": "Stärke μ",
+        "mu_hint": "Wie stark angetrieben und gebremst wird. Bei 0 geschieht keines von beiden.",
+        "start": "Start bei",
+        "start_hint": "So weit ausgelenkt wird losgelassen.",
+        "round": "Rund",
+        "jerky": "Ruckig",
+        "phase": "Tempo gegen Ausschlag",
+        "time": "Ausschlag in der Zeit",
+        "tile_period": "Dauer einer Schwingung",
+        "tile_size": "Ausschlag am Ziel",
+        "tile_own": "jeder Start behält seinen",
+        "tile_between": "Zeit zwischen −1 und 1",
+        "tile_between_note": "ein Drittel, wenn die Schwingung rund ist",
+        "status": {
+          "free": "Ohne Antrieb und Bremse behält jede Schwingung ihre Grösse, hier {{last}}.",
+          "arrived": "Vom Start bei {{start}} endet sie bei einem Ausschlag von {{last}}. Das tut sie von jedem Start aus.",
+          "growing": "Sie wächst noch: Der Ausschlag ist bei {{last}}, das Ziel bei {{goal}}.",
+          "shrinking": "Sie schrumpft noch: Der Ausschlag ist bei {{last}}, das Ziel bei {{goal}}."
+        }
+      },
+      "goals": {
+        "dark": "Ziel im Dunkeln",
+        "lit": "Ziel bei Licht",
+        "on": "geht an",
+        "off": "geht aus",
+        "stays": "bleibt hell",
+        "ticks": "tickt",
+        "axis": "Widerstand beim Füllen, kΩ",
+        "caption": "Der Blinker von oben mit 12 V. Er tickt, solange beide Ziele ausserhalb des farbigen Bands liegen, eines darüber und eines darunter."
+      },
+      "model": {
+        "intro": "Im Speicher steckt eine Spannung. Sie strebt immer einem Ziel zu, anfangs schnell und dann immer langsamer.",
+        "filling": "Je weiter das Ziel entfernt ist, desto schneller ändert sich die Spannung. Die Zeit τ sagt, wie träge der Speicher ist.",
+        "goals": "Im Dunkeln ist das Ziel die Batterie. Leuchtet die Lampe, fliesst durch sie etwas ab, während die Batterie weiter nachfüllt. Das Ziel liegt dann tiefer, und der Speicher ist flinker.",
+        "numbers": "Beim Blinker oben sind die Ziele 12 V und 3 V, die Schwellen 8 V und 4 V. Er ist 0.52 s dunkel und 0.30 s hell, zusammen 0.82 s: 73-mal pro Minute.",
+        "period": "Die Dauer eines Takts ist die Zeit von der unteren Schwelle zur oberen und wieder zurück. Beide wachsen mit dem Speicher: doppelter Speicher, halber Takt.",
+        "condition": "Das Ziel bei Licht muss unter der unteren Schwelle liegen und das Ziel im Dunkeln über der oberen. Sonst bleibt die Spannung vorher stehen, und es tickt nicht.",
+        "heart": "Im Sinusknoten des Herzens steigt die Spannung der Zellen ebenfalls langsam bis zu einer Schwelle, dann feuern sie und beginnen von vorn. Andere Zellen im Herzen können das auch, aber langsamer. Der Puls des Sinusknotens erreicht sie, bevor sie selbst so weit sind, und darum gibt er den Takt an.",
+        "pulses": "Im Modell ist es ebenso: Pulse mit 90 pro Minute führen den Blinker, der allein auf 73 käme. Pulse mit 60 pro Minute führen ihn nicht. Er geht dann 90-mal pro Minute an, 60-mal davon von selbst, und der Takt wird unregelmässig.",
+        "pol_intro": "Balthasar van der Pol fand in den 1920er-Jahren eine Gleichung, die von der runden Schwingung zum Kippen führt. Er nannte dieses Kippen Relaxationsschwingung. 1928 bauten er und J. van der Mark ein elektrisches Modell des Herzens aus drei solchen Schwingern.",
+        "pol": "Ohne den mittleren Teil ist es ein Pendel. Der mittlere Teil treibt an, solange x zwischen −1 und 1 liegt, und bremst ausserhalb. Kleine Schwingungen wachsen darum, grosse schrumpfen, und alle enden bei derselben. Mathematisch heisst sie Grenzzyklus.",
+        "limits": "Ist μ klein, dauert eine Schwingung so lange wie beim Pendel. Ist μ gross, wächst die Dauer mit μ: Langsames Kriechen wechselt mit plötzlichen Sprüngen.",
+        "pol_numbers": "Der Ausschlag am Ziel ist immer fast 2. Bei μ = 0.1 dauert eine Schwingung 6.29, bei μ = 10 schon 19.1; der einfache Wert 1.61·μ ist dort noch um 2.9 zu klein. Zwischen −1 und 1 verbringt die runde Schwingung ein Drittel der Zeit, die ruckige bei μ = 10 noch 7 %.",
+        "real": "Das Modell zeigt nur das Gemeinsame. Früher unterbrach im Auto ein Bimetallstreifen, der sich erwärmte und abkühlte, den Strom; heute übernimmt das eine Kippschaltung im Steuergerät, und das Klicken kommt oft aus dem Lautsprecher. Eine Herzzelle ist kein Kondensator mit Schalter, sondern hat mehrere Arten von Kanälen in ihrer Haut, und Nerven machen sie schneller oder langsamer.",
+        "more": "Verwandte Exponate:"
+      },
+      "computed": {
+        "system": "Der Blinker hat zwei Zustände, dunkel und hell. In jedem gilt eine lineare Gleichung erster Ordnung, und die ist exakt lösbar.",
+        "exact": "Der Abstand zum Ziel schrumpft in gleichen Zeiten um denselben Anteil. So lässt sich ausrechnen, wann die nächste Schwelle erreicht ist, und der Rechner springt von Ereignis zu Ereignis: Schwelle oder Puls.",
+        "solved": "Wie der Blinker auf Pulse antwortet, wird an 240 Pulsen gezählt. Die Gleichung von van der Pol hat keine solche Lösung; sie wird mit dem klassischen Runge-Kutta-Verfahren in Schritten von 0.005 gerechnet. Die Dauer stimmt mit der Tabelle von J. A. Zonneveld (1966) überein.",
+        "left_out": "Weggelassen sind die Zeit, die der Schalter selbst braucht, der Stromkreis der Lampe und alles, was Bauteile altern und schwanken lässt. Wirkliche Taktgeber ticken nie ganz gleichmässig."
+      },
+      "sweet": {
+        "trick": "Es braucht keinen Taktgeber. Es braucht eine gleichmässige Zufuhr, einen Speicher und zwei Schwellen. Der Trick: Keiner der beiden Zustände darf dort ankommen, wohin er strebt. Der dunkle will auf 12 V und wird bei 8 V unterbrochen, der helle will auf 3 V und wird bei 4 V unterbrochen.",
+        "numbers": "Kommt ein Zustand an, ist es mit dem Ticken vorbei. Mit 8 V Batterie erreicht der Speicher die obere Schwelle nie: Es bleibt dunkel. Mit 50 kΩ oder weniger füllt die Batterie so schnell nach, dass er nicht mehr unter 4 V kommt: Es bleibt hell.",
+        "slower": "Schneller füllen heisst darum nur bis zu einem Punkt schneller ticken. Am schnellsten geht es bei etwa 65 kΩ, 75-mal pro Minute. Bei 52 kΩ sind es nur noch 61, weil die Lampe 0.62 s braucht, um den Speicher zu leeren."
+      },
+      "symbols": {
+        "tau": "Zeit, in der der Abstand zum Ziel auf 37 % schrumpft",
+        "v": "Spannung im Speicher",
+        "g": "Ziel der Spannung",
+        "t": "Zeit",
+        "Vs": "Spannung der Batterie",
+        "R": "Widerstand beim Füllen",
+        "r": "Widerstand, durch den der Speicher bei Licht abfliesst",
+        "C": "Kapazität des Speichers",
+        "gd": "Ziel im Dunkeln",
+        "gl": "Ziel bei Licht",
+        "taud": "τ im Dunkeln",
+        "taul": "τ bei Licht",
+        "T": "Dauer eines Takts",
+        "hi": "obere Schwelle",
+        "lo": "untere Schwelle",
+        "x": "Ausschlag",
+        "mu": "Stärke von Antrieb und Bremse",
+        "Tp": "Dauer einer Schwingung, in der Zeiteinheit der Gleichung",
+        "h": "Zeit bis zum nächsten Ereignis",
+        "tpol": "Zeit, in der Einheit der Gleichung"
+      }
+    },
+    "checks": {
+      "cases": {
+        "ticking": {
+          "dark": {
+            "title": "0.520 s dunkel",
+            "setting": "12 V, 75 kΩ, 10 µF, Schwellen bei 4 und 8 V, keine Pulse.",
+            "reads": "Wikipedia: Die Zeit von der unteren zur oberen Schwelle ist RC mal der Logarithmus aus dem Verhältnis der Abstände zur Batteriespannung.",
+            "why": "Prüft, wie lange der Blinker dunkel ist: 0.75 s mal ln 2."
+          },
+          "period": {
+            "title": "0.822 s für einen Takt",
+            "setting": "Wie oben: 12 V, 75 kΩ, 10 µF, Schwellen bei 4 und 8 V.",
+            "reads": "Die dunkle Zeit und die helle, jede bis zu ihrer Schwelle.",
+            "why": "Prüft den ganzen Takt, mit der hellen Zeit.",
+            "step": "Die Quelle rechnet nur das Füllen. Bei Licht hängen beide Widerstände am Speicher: Ziel 12 V · 25/100 = 3 V, τ = 18.75 kΩ · 10 µF = 0.1875 s. Dieselbe Lösung ergibt 0.1875 s · ln 5 = 0.302 s."
+          },
+          "stuck": {
+            "title": "Bei 50 kΩ und weniger bleibt es hell",
+            "setting": "12 V, 50 kΩ beim Füllen, 25 kΩ bei Licht, untere Schwelle 4 V.",
+            "reads": "Das Ziel bei Licht liegt genau auf der unteren Schwelle.",
+            "why": "Prüft den kleinsten Widerstand, unter dem es nicht mehr tickt.",
+            "step": "Die Quelle sagt in Worten, dass die Lampe bei zu kleinem R nie ausgeht. Die Grenze ist dort, wo V_s·r/(R + r) die untere Schwelle erreicht: 12 · 25/(R + 25) = 4 ergibt R = 50 kΩ."
+          },
+          "led": {
+            "title": "90 Pulse führen einen Takt von 73",
+            "setting": "Der Blinker mit 73 pro Minute, dazu 90 Pulse pro Minute.",
+            "reads": "Kommt jeder Puls vor der eigenen Schwelle, ist der Takt der der Pulse.",
+            "why": "Prüft, dass der schnellere Taktgeber führt, wie der Sinusknoten im Herzen.",
+            "step": "Die Quelle beschreibt es am Herzen: Der schnellere löst die langsameren aus, bevor sie selbst so weit sind. Hier kommt alle 0.667 s ein Puls, der Blinker brauchte allein 0.822 s. Also geht er 90-mal pro Minute an."
+          },
+          "jerky": {
+            "title": "μ = 10: eine Schwingung dauert 19.078",
+            "setting": "Die Gleichung von van der Pol mit μ = 10.",
+            "reads": "Zonnevelds Tabelle nennt für 10 den Wert 19.07837.",
+            "why": "Prüft die Dauer der ruckigen Schwingung an einer Rechnung von 1966."
+          },
+          "round": {
+            "title": "μ = 0.5: eine Schwingung dauert 6.381",
+            "setting": "Die Gleichung von van der Pol mit μ = 0.5.",
+            "reads": "Die Reihe für kleines μ, hier bis zur vierten Potenz.",
+            "why": "Prüft die Dauer der fast runden Schwingung: wenig länger als 2π."
+          }
+        }
+      },
+      "symbols": {
+        "ticking_Td": "dunkle Zeit",
+        "ticking_R": "Widerstand beim Füllen",
+        "ticking_C": "Kapazität des Speichers",
+        "ticking_Vs": "Spannung der Batterie",
+        "ticking_hi": "obere Schwelle",
+        "ticking_lo": "untere Schwelle",
+        "ticking_T": "Dauer eines Takts oder einer Schwingung",
+        "ticking_taud": "Trägheit im Dunkeln, RC",
+        "ticking_taul": "Trägheit bei Licht",
+        "ticking_gl": "Ziel bei Licht",
+        "ticking_r": "Widerstand, durch den der Speicher bei Licht abfliesst",
+        "ticking_n": "Takte pro Minute",
+        "ticking_mu": "Stärke von Antrieb und Bremse"
+      }
+    }
+  }
+}

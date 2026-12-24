@@ -1,0 +1,184 @@
+[
+ {
+  "key": "delay",
+  "unit": "s",
+  "expected": 0.286499694662,
+  "measured": 0.286516990146,
+  "deviation": 6.03682463022e-05,
+  "tolerance": 0.0001,
+  "derived": true,
+  "setting": {
+   "length_m": 50.0,
+   "diameter_m": 0.4,
+   "air_c": 30.0,
+   "hz": 250.0
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “Speed of sound”, §Speed of sound in ideal gases and air",
+    "url": "https://en.wikipedia.org/wiki/Speed_of_sound",
+    "quote": "In addition, we switch to the Celsius temperature θ = T − 273.15 K, which is useful to calculate air speed in the region near 0 °C (273.15 K). Then, for dry air, … c_air ≈ 331.32 m/s × √(1 + θ/273.15)"
+   }
+  ]
+ },
+ {
+  "key": "wall",
+  "unit": "Np/m",
+  "expected": 0.0046534534843,
+  "measured": 0.00465325522359,
+  "deviation": 4.26050686701e-05,
+  "tolerance": 0.0001,
+  "derived": false,
+  "setting": {
+   "length_m": 50.0,
+   "diameter_m": 0.4,
+   "air_c": 20.0,
+   "hz": 1000.0
+  },
+  "sources": [
+   {
+    "cite": "S. W. Rienstra and A. Hirschberg, “An Introduction to Acoustics”, Eindhoven University of Technology (the authors' edition of 6 September 2026), §2.1, pp. 12–13, Eq. (2.13) (the formula transcribed from the page)",
+    "url": "https://www.win.tue.nl/~sjoerdr/papers/boek.pdf",
+    "quote": "In the presence of walls the viscous dissipation and thermal conduction will result into a significant attenuation of the waves over quite short distances. The amplitude of a plane wave travelling along a tube of cross-sectional surface area A and perimeter Lp will decrease with the distance x along the tube following an exponential factor e^(−αx), where the damping coefficient α is given at reasonably high frequencies (A/Lp ≫ √(ν/ω) but ω√A/c0 < 1) by [185]: α = (Lp/(2Ac))·√(πfν)·(1 + (γ − 1)/√(ν/a)). (2.13) (This equation will be derived in section 4.5.) For air γ = CP/CV = 1.4 while ν/a = 0.72."
+   },
+   {
+    "cite": "S. W. Rienstra and A. Hirschberg, “An Introduction to Acoustics”, Eindhoven University of Technology (the authors' edition of 6 September 2026), §2.1, p. 12",
+    "url": "https://www.win.tue.nl/~sjoerdr/papers/boek.pdf",
+    "quote": "For air ν = 1.5·10⁻⁵ m²/s so that for f = 1kHz we have Re_t = 4·10⁷."
+   },
+   {
+    "cite": "S. W. Rienstra and A. Hirschberg, “An Introduction to Acoustics”, Eindhoven University of Technology (the authors' edition of 6 September 2026), §4.5.3, p. 95, Eq. (4.80) (the formula transcribed from the page)",
+    "url": "https://www.win.tue.nl/~sjoerdr/papers/boek.pdf",
+    "quote": "Expanding this expression for small δT and δV (using the fact that δV/δT = √Pr = O(1)) and retaining the first order term, we obtain the result of Kirchhoff k − k0 = ¼(1 − i)(Lp/A)δV k0 (1 + (γ − 1)δT/δV), (4.80) which corresponds to equation (2.13)."
+   },
+   {
+    "cite": "Wikipedia, “Speed of sound”, §Speed of sound in ideal gases and air, Tables",
+    "url": "https://en.wikipedia.org/wiki/Speed_of_sound",
+    "quote": "T20 is 293.15 K (= 20 °C = 68 °F), giving a value of 343.2 m/s (= 1126.0 ft/s = 1236 km/h = 767.8 mph = 667.2 kn);"
+   }
+  ]
+ },
+ {
+  "key": "reflection",
+  "unit": "",
+  "expected": 0.000261851586004,
+  "measured": 0.000261654209608,
+  "deviation": 0.000753772009134,
+  "tolerance": 0.001,
+  "derived": false,
+  "setting": {
+   "length_m": 50.0,
+   "diameter_m": 0.05,
+   "air_c": 20.0,
+   "hz": 50.0
+  },
+  "sources": [
+   {
+    "cite": "F. Silva, Ph. Guillemain, J. Kergomard, B. Mallaroni and A. N. Norris, “Approximation formulae for the acoustic radiation impedance of a cylindrical pipe”, J. Sound Vib. 322 (2009) 255–263 (read in the authors' preprint, arXiv:0811.3625), §3.1",
+    "url": "https://doi.org/10.1016/j.jsv.2008.11.008",
+    "quote": "The first requirement on the reflection coefficient is satisfaction of the following asymptotic forms in the low frequency domain: |R|(ω → 0) = 1 − β(ka)² + o(ka)² with β = 1/2 for the unflanged case, 1 for the flanged case, … Concerning the length correction as defined in Eq. (2), it becomes: L/a(ω → 0) = η = 0.6133 for the unflanged case, 0.8216 for the flanged case, these static values being the ones given by [1] and [4]."
+   },
+   {
+    "cite": "F. Silva, Ph. Guillemain, J. Kergomard, B. Mallaroni and A. N. Norris, “Approximation formulae for the acoustic radiation impedance of a cylindrical pipe”, J. Sound Vib. 322 (2009) 255–263 (read in the authors' preprint, arXiv:0811.3625), §4.1 and Table 1",
+    "url": "https://doi.org/10.1016/j.jsv.2008.11.008",
+    "quote": "The value of A leads to the following expression: R(ω) = −(1 − jka/α)^−(ν+1). … Unflanged case β = 1/2, η = 0.6133 … α = 1.2266, ν = 0.504 … This table summarises the results for the approximate radiation models corresponding to time dependency exp(−jωt). For the opposite convention exp(+jωt), complex conjugation of the expressions is needed."
+   }
+  ]
+ },
+ {
+  "key": "end",
+  "unit": "m",
+  "expected": 0.0153325,
+  "measured": 0.0153251421318,
+  "deviation": 0.000479887052289,
+  "tolerance": 0.001,
+  "derived": false,
+  "setting": {
+   "length_m": 50.0,
+   "diameter_m": 0.05,
+   "air_c": 20.0,
+   "hz": 50.0
+  },
+  "sources": [
+   {
+    "cite": "F. Silva, Ph. Guillemain, J. Kergomard, B. Mallaroni and A. N. Norris, “Approximation formulae for the acoustic radiation impedance of a cylindrical pipe”, J. Sound Vib. 322 (2009) 255–263 (read in the authors' preprint, arXiv:0811.3625), §3.1",
+    "url": "https://doi.org/10.1016/j.jsv.2008.11.008",
+    "quote": "The first requirement on the reflection coefficient is satisfaction of the following asymptotic forms in the low frequency domain: |R|(ω → 0) = 1 − β(ka)² + o(ka)² with β = 1/2 for the unflanged case, 1 for the flanged case, … Concerning the length correction as defined in Eq. (2), it becomes: L/a(ω → 0) = η = 0.6133 for the unflanged case, 0.8216 for the flanged case, these static values being the ones given by [1] and [4]."
+   },
+   {
+    "cite": "Wikipedia, “End correction”",
+    "url": "https://en.wikipedia.org/wiki/End_correction",
+    "quote": "A finite diameter pipe acts acoustically as though it were somewhat longer than its physical length. … The end correction for ideal cylindrical tubes was calculated to be 0.6133⋅r by Levine and Schwinger."
+   },
+   {
+    "cite": "F. Silva, Ph. Guillemain, J. Kergomard, B. Mallaroni and A. N. Norris, “Approximation formulae for the acoustic radiation impedance of a cylindrical pipe”, J. Sound Vib. 322 (2009) 255–263 (read in the authors' preprint, arXiv:0811.3625), §4.1 and Table 1",
+    "url": "https://doi.org/10.1016/j.jsv.2008.11.008",
+    "quote": "The value of A leads to the following expression: R(ω) = −(1 − jka/α)^−(ν+1). … Unflanged case β = 1/2, η = 0.6133 … α = 1.2266, ν = 0.504 … This table summarises the results for the approximate radiation models corresponding to time dependency exp(−jωt). For the opposite convention exp(+jωt), complex conjugation of the expressions is needed."
+   }
+  ]
+ },
+ {
+  "key": "cutoff",
+  "unit": "Hz",
+  "expected": 502.844453177,
+  "measured": 502.866910578,
+  "deviation": 4.46607308041e-05,
+  "tolerance": 0.0001,
+  "derived": false,
+  "setting": {
+   "length_m": 50.0,
+   "diameter_m": 0.4,
+   "air_c": 20.0,
+   "hz": 600.0
+  },
+  "sources": [
+   {
+    "cite": "S. W. Rienstra and A. Hirschberg, “An Introduction to Acoustics”, Eindhoven University of Technology (the authors' edition of 6 September 2026), §7.2, pp. 181–183, Eqs. (7.18) and (7.20)",
+    "url": "https://www.win.tue.nl/~sjoerdr/papers/boek.pdf",
+    "quote": "All others are greater, the smallest being given by j′11 = 1.84118··· . … we can say that a mode propagates or decays exponentially depending on the frequency being lower or higher than the cut-off or resonance frequency fc = j′mµ c0/(2πa). (7.18) … The axial group velocity (C.21) of a cut-on mode is given by vg = (dkmµ/dω)⁻¹ = kmµ/ω. (7.20)"
+   },
+   {
+    "cite": "Wikipedia, “Cutoff frequency”, §Waveguides",
+    "url": "https://en.wikipedia.org/wiki/Cutoff_frequency",
+    "quote": "The dominant mode TE11 cutoff frequency is given by ω_c = c χ11/r = c 1.8412/r"
+   },
+   {
+    "cite": "Wikipedia, “Speed of sound”, §Speed of sound in ideal gases and air, Tables",
+    "url": "https://en.wikipedia.org/wiki/Speed_of_sound",
+    "quote": "T20 is 293.15 K (= 20 °C = 68 °F), giving a value of 343.2 m/s (= 1126.0 ft/s = 1236 km/h = 767.8 mph = 667.2 kn);"
+   }
+  ]
+ },
+ {
+  "key": "damping",
+  "unit": "dB",
+  "expected": 4.91268899605,
+  "measured": 4.91240380161,
+  "deviation": 5.8052615312e-05,
+  "tolerance": 0.0001,
+  "derived": true,
+  "setting": {
+   "length_m": 50.0,
+   "diameter_m": 0.4,
+   "air_c": 20.0,
+   "hz": 250.0
+  },
+  "sources": [
+   {
+    "cite": "S. W. Rienstra and A. Hirschberg, “An Introduction to Acoustics”, Eindhoven University of Technology (the authors' edition of 6 September 2026), §2.1, pp. 12–13, Eq. (2.13) (the formula transcribed from the page)",
+    "url": "https://www.win.tue.nl/~sjoerdr/papers/boek.pdf",
+    "quote": "In the presence of walls the viscous dissipation and thermal conduction will result into a significant attenuation of the waves over quite short distances. The amplitude of a plane wave travelling along a tube of cross-sectional surface area A and perimeter Lp will decrease with the distance x along the tube following an exponential factor e^(−αx), where the damping coefficient α is given at reasonably high frequencies (A/Lp ≫ √(ν/ω) but ω√A/c0 < 1) by [185]: α = (Lp/(2Ac))·√(πfν)·(1 + (γ − 1)/√(ν/a)). (2.13) (This equation will be derived in section 4.5.) For air γ = CP/CV = 1.4 while ν/a = 0.72."
+   },
+   {
+    "cite": "F. Silva, Ph. Guillemain, J. Kergomard, B. Mallaroni and A. N. Norris, “Approximation formulae for the acoustic radiation impedance of a cylindrical pipe”, J. Sound Vib. 322 (2009) 255–263 (read in the authors' preprint, arXiv:0811.3625), §4.1 and Table 1",
+    "url": "https://doi.org/10.1016/j.jsv.2008.11.008",
+    "quote": "The value of A leads to the following expression: R(ω) = −(1 − jka/α)^−(ν+1). … Unflanged case β = 1/2, η = 0.6133 … α = 1.2266, ν = 0.504 … This table summarises the results for the approximate radiation models corresponding to time dependency exp(−jωt). For the opposite convention exp(+jωt), complex conjugation of the expressions is needed."
+   },
+   {
+    "cite": "Wikipedia, “Speed of sound”, §Speed of sound in ideal gases and air, Tables",
+    "url": "https://en.wikipedia.org/wiki/Speed_of_sound",
+    "quote": "T20 is 293.15 K (= 20 °C = 68 °F), giving a value of 343.2 m/s (= 1126.0 ft/s = 1236 km/h = 767.8 mph = 667.2 kn);"
+   }
+  ]
+ }
+]

@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "epidemic": {
+      "at": {
+        "school": "Ein Internat in England, im Januar 1978: 763 Buben, und einer bringt die Grippe mit. Nach fünf Tagen liegen 225 im Bett, am sechsten 298, dann werden es weniger, und nach zwei Wochen ist es vorbei. 512 waren krank.",
+        "board": "Hier steht die Schule als Tafel aus 763 Punkten, einer für jeden Buben. Starten Sie die Tage: Rot wird, wer krank ist, grau, wer es hinter sich hat. Stellen Sie ein, wie ansteckend die Grippe ist, wie lange ein Kranker ansteckt und wie viele geimpft sind.",
+        "end": "Zählen Sie am Ende die blauen Punkte: Einige haben sich nie angesteckt, obwohl die Grippe durch die ganze Schule ging."
+      },
+      "view_school": "Die Schule als 763 Punkte, die sich mit der Grippe färben",
+      "view_course": "Ansteckbare, Kranke und Immune über die Tage, mit den Buben im Bett von 1978",
+      "view_trick": "Der Anteil, der krank gewesen ist, über R₀, neben der Schwelle des Herdenschutzes",
+      "school": {
+        "day": "Tag {{day}}"
+      },
+      "course": {
+        "axis_days": "Tage",
+        "axis_boys": "Buben",
+        "turn": "N/R₀ = {{n}}",
+        "caption": "Über die Tage: blau, wer sich noch anstecken kann, rot die Kranken, grau die Immunen. Die Punkte sind die Buben im Bett vom 22. Januar bis 4. Februar 1978. Unter der gestrichelten Linie N/R₀ werden die Kranken weniger."
+      },
+      "trick": {
+        "caption": "Rot, wie viele am Ende krank gewesen sind, über R₀; gestrichelt die Schwelle des Herdenschutzes 1 − 1/R₀, bei der die Welle kehrt. Die Welle schiesst über die Schwelle hinaus, doch nie bis 100 %. Die Punkte: Ihr R₀.",
+        "axis_r0": "R₀",
+        "caught": "krank gewesen",
+        "herd": "Herdenschutz 1 − 1/R₀",
+        "marked": "{{n}} %"
+      },
+      "play": {
+        "title": "Anstecken und genesen",
+        "hint": "«Starten» lässt die Tage laufen. «Wie 1978» stellt die Grippe so ein, wie sie durch die Schule ging; «Ans Ende» springt zum Ende der Welle. Stellen Sie ein, wie ansteckend sie ist, wie lange ein Kranker ansteckt und wie viele geimpft sind.",
+        "school": "Wie 1978",
+        "to_end": "Ans Ende",
+        "r0": "Ansteckung R₀",
+        "r0_hint": "So viele steckt ein Kranker im Mittel an, solange sich alle anstecken können. Bei Grippe meist 2 bis 3. Die Marken: 1, darunter gibt es keine Welle, und 3.77 wie die Schule.",
+        "days": "Ansteckend",
+        "days_unit": "Tage",
+        "days_hint": "So viele Tage steckt ein Kranker im Mittel an. Das ändert, wie schnell die Welle läuft, nicht wie viele sie erfasst. Die Marke: 2.26 Tage wie die Schule.",
+        "vaccinated": "Geimpft",
+        "vaccinated_hint": "Dieser Anteil der übrigen 762 Buben ist von Anfang an immun; die Impfung gilt als voll wirksam. Bei R₀ = 3.77 gibt es ab 73.4 % keine Welle mehr. Die Marke: die Hälfte.",
+        "caption": "Die Schule, ein Punkt für jeden Buben: blau, wer sich anstecken kann, rot, wer krank ist, grau, wer es hinter sich hat, grün umrandet, wer geimpft ist. Wie viele es sind, rechnet das Modell; wer es ist, wählt das Bild zufällig.",
+        "peak_tile": "Höchstens krank",
+        "peak_day_tile": "Am Tag",
+        "caught_tile": "Krank gewesen",
+        "never_tile": "Nie krank",
+        "counted_tile": "1978 krank gezählt",
+        "herd_tile": "Herdenschutz ab",
+        "beds_tile": "Neben den Betten",
+        "speeds": {
+          "1": "1 Tag pro Sekunde",
+          "3": "3 Tage pro Sekunde",
+          "10": "10 Tage pro Sekunde"
+        },
+        "status": {
+          "none": "Der erste Kranke steckt im Mittel nur {{r}} an: Es gibt keine Welle; ein paar stecken sich an, dann ist es vorbei. Bei diesem R₀ genügen {{herd}} % Geimpfte.",
+          "year": "Nach einem Jahr noch nicht vorbei: {{i}} krank, und die Welle wächst noch immer.",
+          "over": "Vorbei nach {{over}} Tagen: {{caught}} waren krank, {{never}} nie, obwohl die Grippe durch die ganze Schule ging.",
+          "start": "Ein Bube ist krank, {{s}} können sich anstecken. Er steckt im Mittel {{r}} an: Es wird eine Welle.",
+          "growing": "Tag {{day}}: {{i}} krank, {{s}} noch ansteckbar. Jeder Kranke steckt im Mittel {{r}} an: Die Welle wächst.",
+          "falling": "Tag {{day}}: {{i}} krank, nur noch {{s}} ansteckbar, weniger als N/R₀ = {{rho}}. Jeder Kranke steckt im Mittel nur noch {{r}} an: Die Welle ebbt ab."
+        }
+      },
+      "model": {
+        "intro": "Das Modell teilt die Schule in drei Gruppen: S, wer sich anstecken kann; I, wer krank ist und ansteckt; R, wer immun ist, genesen oder geimpft. Jeder trifft jeden gleich oft, und jede Begegnung eines Kranken mit einem Ansteckbaren steckt mit derselben Wahrscheinlichkeit an. Es geht auf Kermack und McKendrick (1927) zurück. Wie ein Lebewesen sich ansteckt und gesund wird, steckt darin nur als zwei Zahlen: wie ansteckend und wie lange.",
+        "sir": "Pro Tag stecken sich β·S·I/N an: Ein Kranker trifft β Leute, und der Anteil S/N davon kann sich anstecken. Pro Tag wird der Anteil γ der Kranken gesund. Die drei zusammen bleiben N.",
+        "sir_numbers": "Für die Schule ist N = 763, am Anfang ist einer krank und 762 können sich anstecken. Mit R₀ = 3.77 und D = 2.26 Tagen sind β = 1.668 und γ = 0.442 pro Tag.",
+        "r0": "Die Basisreproduktionszahl R₀ sagt, wie viele ein Kranker ansteckt, solange sich alle anstecken können: β pro Tag, D Tage lang.",
+        "r0_numbers": "Für Grippe nennt die deutsche Wikipedia meist 2 bis 3. An die Schule passt 3.77 am besten: In einem Internat begegnen sich die Buben öfter als Menschen in einer Stadt (Avilov und Kollegen).",
+        "grow": "Die Kranken werden mehr, solange R₀·S/N über 1 liegt: Dann steckt jeder mehr als einen an, bevor er gesund ist. Am Anfang können sich fast alle anstecken, und ihre Zahl wächst exponentiell; sie verdoppelt sich alle t_d.",
+        "grow_numbers": "In der Schule steckt der erste Kranke im Mittel 3.77 an, und nach 0.567 Tagen, rund 14 Stunden, sind es zwei.",
+        "herd": "Die Welle kehrt, wenn sich nur noch ρ = N/R₀ anstecken können. Dann ist der Anteil p_c immun: die Schwelle des Herdenschutzes. Wer so viele schon vorher impft, verhindert die Welle ganz.",
+        "herd_numbers": "Bei R₀ = 3.77 kehrt die Welle, wenn noch 202 Buben ansteckbar und 73.5 % immun sind. Bei R₀ = 2 genügt die Hälfte, bei R₀ = 10 braucht es 90 %. Von den 762 Gesunden müssten in der Schule 73.4 % geimpft sein: Mit 74 % steckt der erste Kranke weniger als einen an, und es gibt keine Welle.",
+        "peak": "Teilt man die Gleichung für I durch die für S, lässt sie sich integrieren (deutsche Wikipedia): I + S − ρ·ln S bleibt die ganze Welle über gleich. Am höchsten Punkt ist S = ρ, und daraus folgt, wie viele höchstens gleichzeitig krank sind.",
+        "peak_numbers": "In der Schule sind es 292, am Tag 6.35. Am Tag 6, dem 27. Januar, hat das Modell 287 Kranke; gezählt wurden an diesem Tag 298 im Bett, die meisten der zwei Wochen.",
+        "final": "Am Ende ist niemand mehr krank. Der Anteil s∞, der sich nie angesteckt hat, folgt aus dem Anteil s₀, der am Anfang ansteckbar war, und dem Anteil r₀, der schon immun war (englische Wikipedia). Er ist nie null: Die Welle hört auf, bevor alle krank waren.",
+        "final_numbers": "In der Schule stecken sich 744 an, 97.5 %, und 19 nie. Ist die Hälfte der übrigen 762 geimpft, werden nur 292 krank, und 90 Ungeimpfte bleiben gesund.",
+        "school": "Die Punkte im Bild sind die Buben im Bett, Tag für Tag vom 22. Januar bis zum 4. Februar 1978. Die Meldung «Influenza in a boarding school» im British Medical Journal vom 4. März 1978 zeigt sie als Abbildung; die Zahlen hier sind die daraus abgelesenen des R-Pakets «outbreaks»."
+      },
+      "computed": {
+        "system": "Das ganze Modell sind zwei Differentialgleichungen erster Ordnung, für S und I; R ist der Rest von N. Sie hängen über das Produkt S·I zusammen und haben keine Lösung in geschlossener Form, darum rechnet die Seite in kleinen Schritten.",
+        "step": "Das klassische Runge-Kutta-Verfahren: Aus vier Steigungen innerhalb eines Schritts h wird der nächste Zustand.",
+        "solved": "Schritte von einem Hundertstel Tag, vom einen Kranken an, bis weniger als ein Millionstel Bube krank ist, mindestens zwei Wochen und höchstens ein Jahr. Den höchsten Punkt legt eine Parabel durch die drei Schritte um ihn. Zur Probe: Mit zehnmal kleineren Schritten ändert sich in zehn Tagen nichts vor der achten Stelle, und I + S − ρ·ln S bleibt auf neun Stellen gleich. Dieselben Schritte rechnet der Browser.",
+        "fit": "An die Schule angepasst: R₀ und D so gewählt, dass die Quadrate der Abstände zwischen I und den gezählten Buben im Bett zusammen am kleinsten sind.",
+        "fit_numbers": "Mit einem Kranken am 21. Januar, wie Grinsztajn und Kollegen rechnen, und R₀ und D auf Hundertstel gibt das R₀ = 3.77 und D = 2.26 Tage; im Mittel liegt das Modell 17.2 Buben neben den Betten. Ihre eigene Rechnung mit einem anderen Fehlermodell fand R₀ = 3.23, zwischen 2.75 und 3.84; mit ihren Mittelwerten liegt das Modell 31.8 daneben.",
+        "left_out": "Weggelassen: wer wen trifft (im Modell jeder jeden gleich oft, die Schule war in Häuser geteilt); die Tage, bevor ein Angesteckter selbst ansteckt; dass die Kranken im Bett vom Schulalltag getrennt waren; Buben, die schon immun waren oder krank wurden, ohne ins Bett zu müssen; und der Zufall: Der erste Kranke kann gesund werden, bevor er jemanden ansteckt.",
+        "living": "Wo die Schule mehr ist als das Modell: An die Betten angepasst, lässt es 744 der 763 krank werden; die Schule zählte 512, zwei Drittel. Kein Modell, das die Betten trifft, traf auch diese Zahl, schrieb M. Y. Li 2023, ein «epidemisches Rätsel». Avilov und Kollegen (2024) treffen beide mit sechs Stufen statt drei und vielen Buben, die von Anfang an nicht mitmachen: schon immun oder in ihrem Haus abgeschirmt."
+      },
+      "sweet": {
+        "trick": "Eine Grippewelle hört nicht auf, weil niemand mehr übrig ist, sondern weil die Kranken zu wenige finden, die sie noch anstecken können. Sobald weniger als N/R₀ ansteckbar sind, steckt jeder Kranke im Mittel weniger als einen an: Die Kranken werden weniger, und sie sind gesund, bevor sie die letzten gefunden haben. Die deutsche Wikipedia: «Es zeigt sich, dass es am Ende einer Epidemie weniger an Suszeptiblen als eher an Infizierten mangelt!»",
+        "numbers": "Die Welle schiesst über die Schwelle des Herdenschutzes hinaus, denn bei der Kehre sind noch viele krank. Bei R₀ = 3.77 kehrt sie bei 73.5 % Immunen, und am Ende waren 97.5 % krank. Bei R₀ = 2 sind es 50 % und 80 %: Ein Fünftel steckt sich nie an."
+      },
+      "symbols": {
+        "S": "ansteckbar: wer sich noch anstecken kann",
+        "I": "krank und ansteckend",
+        "R": "immun: genesen oder geimpft",
+        "N": "alle Buben der Schule, 763",
+        "beta": "Ansteckungen, die ein Kranker pro Tag weitergäbe, wären alle ansteckbar",
+        "gamma": "Anteil der Kranken, der pro Tag gesund wird, 1/D",
+        "t": "Zeit",
+        "R0": "Basisreproduktionszahl",
+        "D": "Tage, die ein Kranker im Mittel ansteckt",
+        "S0": "Ansteckbare am Anfang",
+        "td": "Verdopplungszeit am Anfang",
+        "rho": "Ansteckbare, bei denen die Welle kehrt",
+        "pc": "Anteil Immuner für den Herdenschutz",
+        "Imax": "die meisten gleichzeitig Kranken",
+        "I0": "Kranke am Anfang: einer",
+        "sr_inf": "Anteile am Ende: nie angesteckt, immun",
+        "sr_0": "Anteile am Anfang: ansteckbar, immun (geimpft)",
+        "y": "der Zustand nach n Schritten: S und I",
+        "k": "die vier Steigungen eines Schritts",
+        "h": "Schrittweite",
+        "B": "Buben im Bett am Tag k",
+        "day": "Tage nach dem 21. Januar 1978"
+      }
+    },
+    "checks": {
+      "cases": {
+        "epidemic": {
+          "peak": {
+            "title": "292 auf einmal krank",
+            "setting": "Die Grippe der Schule: R₀ = 3.77, 2.26 Tage ansteckend, niemand geimpft.",
+            "reads": "Deutsche Wikipedia: I + S − ρ·ln S bleibt gleich; am meisten Kranke gibt es bei S = ρ, und mit R(0) = 0 ist I_max = N − ρ + ρ·ln(ρ/S₀). Englische Wikipedia: das Gleichungssystem und R₀ = β/γ.",
+            "why": "Prüft den höchsten Punkt der Welle, den die Seite zeigt, gegen die Formel der Quelle: ρ = 763/3.77 = 202.39, I_max = 292.3. Erlaubt sind 10⁻⁷."
+          },
+          "threshold": {
+            "title": "Die Welle kehrt bei 73.5 % Immunen",
+            "setting": "Die Grippe der Schule: R₀ = 3.77, 2.26 Tage ansteckend, niemand geimpft.",
+            "reads": "Deutsche Wikipedia: Die Kranken werden weniger, sobald S unter ρ = N/R₀ fällt. Englische Wikipedia: Herdenschutz braucht den Anteil p_c = 1 − 1/R₀ Immuner.",
+            "why": "Prüft, wie viele auf der Seite immun sind, wenn die Welle am höchsten ist: 1 − 1/3.77 = 0.7347. Der höchste Punkt liegt zwischen Schritten von einem Hundertstel Tag; erlaubt sind 10⁻⁵."
+          },
+          "final": {
+            "title": "Halb geimpft: 11.8 % nie krank",
+            "setting": "Die Grippe der Schule, die Hälfte der übrigen 762 Buben geimpft.",
+            "reads": "Englische Wikipedia: s∞ = s₀·e^(−R₀·(r∞ − r₀)), gelöst mit der Lambertschen W-Funktion. Eine Epidemie endet meist nicht, weil niemand mehr ansteckbar ist.",
+            "why": "Prüft, wie viele die Seite am Ende als nie krank zeigt, gegen die W-Funktion von Hand: 11.8 % der Schule, 90 Buben. Erlaubt sind 10⁻⁶."
+          },
+          "doubling": {
+            "title": "Zwei Kranke nach 0.567 Tagen",
+            "setting": "Die Grippe der Schule: R₀ = 3.77, 2.26 Tage ansteckend, niemand geimpft.",
+            "reads": "Deutsche Wikipedia: Am Anfang wachsen die Kranken exponentiell mit der Rate A = α·γ, und A = ln 2/t_d mit der Verdopplungszeit t_d; ohne Kranke am Anfang ist α = S₀/ρ − 1.",
+            "why": "Prüft, wann die Seite zwei Kranke zeigt: ln 2/((762/202.39 − 1)/2.26) = 0.567 Tage. Der erste Kranke steckt schon an, während es zwei werden, und die Ansteckbaren werden dabei ein wenig weniger; darum weicht die Seite 0.1 % ab. Erlaubt ist 1 %."
+          },
+          "school": {
+            "title": "27. Januar: 287 statt 298 im Bett",
+            "setting": "Die Grippe der Schule, am Tag 6, dem 27. Januar 1978.",
+            "reads": "Grinsztajn und Kollegen: 763 Schüler, 512 wurden krank, vom 22. Januar bis 4. Februar; ein angesteckter Bube begann die Epidemie. Am 27. Januar lagen 298 im Bett. Sie rechnen vom Tag davor an mit einem Kranken.",
+            "why": "Prüft die Kranken, die die Seite am 27. Januar zeigt, gegen die gezählten: 286.9 gegen 298, 3.7 % daneben. Erlaubt sind 6 %: So weit liegt die Anpassung im Mittel neben den 14 Tagen, 17.2 von 298."
+          },
+          "textbook": {
+            "title": "744 krank, wie in den Lehrbüchern",
+            "setting": "Die Grippe der Schule: R₀ = 3.77, 2.26 Tage ansteckend, niemand geimpft.",
+            "reads": "M. Y. Li: Die angepassten Modelle der Lehrbücher sagen nahezu 730 Kranke voraus, 96 %; das BMJ nennt 512, 67 %. Avilov und Kollegen: SIR-Modelle ohne Immune am Anfang kommen auf fast 100 %.",
+            "why": "Prüft, wie viele die Seite am Ende als krank gewesen zeigt: 744, 1.9 % über «nahezu 730». Erlaubt sind 3 %: «Nahezu» ist keine Zahl, und die Lehrbücher passen an andere Abschriften der Zahlen an. Die 512 der Schule trifft das Modell nicht."
+          }
+        }
+      },
+      "symbols": {
+        "epidemic_Imax": "die meisten gleichzeitig Kranken",
+        "epidemic_N": "alle Buben der Schule, 763",
+        "epidemic_rho": "Ansteckbare, bei denen die Welle kehrt",
+        "epidemic_S0": "Ansteckbare am Anfang, 762",
+        "epidemic_R0": "Basisreproduktionszahl",
+        "epidemic_Stop": "Ansteckbare, wenn am meisten krank sind",
+        "epidemic_pc": "Anteil Immuner für den Herdenschutz",
+        "epidemic_sinf": "Anteile am Ende: nie angesteckt, immun",
+        "epidemic_s0r0": "Anteile am Anfang: ansteckbar, immun (geimpft)",
+        "epidemic_W": "Lambertsche W-Funktion, ihr Hauptzweig",
+        "epidemic_td": "Verdopplungszeit am Anfang",
+        "epidemic_A": "Wachstumsrate am Anfang",
+        "epidemic_alpha": "S₀/ρ − 1",
+        "epidemic_gamma": "Genesungsrate, 1/D",
+        "epidemic_D": "Tage, die ein Kranker im Mittel ansteckt",
+        "epidemic_I6": "Kranke im Modell am Tag 6, dem 27. Januar",
+        "epidemic_B6": "Buben im Bett am 27. Januar 1978",
+        "epidemic_Sinf": "nie Angesteckte am Ende"
+      }
+    }
+  }
+}

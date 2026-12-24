@@ -1,0 +1,199 @@
+{
+  "experiments": {
+    "cartpole": {
+      "view": "Un carrello su una rotaia, visto di lato: sopra stanno uno, due o tre segmenti incernierati l'uno sull'altro, con un peso a ogni estremità.",
+      "at": {
+        "cart": "Su un carrello che corre lungo una rotaia stanno dritti uno, due o tre segmenti incernierati l'uno sull'altro. Da soli cadono subito. Un regolatore misura i loro angoli e muove il carrello sotto di loro, come una mano tiene in equilibrio una scopa sulla punta di un dito.",
+        "push": "Riprende una spinta. Quando i segmenti pendono, li porta in alto facendoli oscillare e li ferma lassù. Se il regolatore è troppo lento o arriva tardi, cadono: più segmenti ci sono, più in fretta e prima deve agire.",
+        "here": "Un classico della tecnica di regolazione. Qui i segmenti sono lunghi 20 cm e portano 100 g ciascuno. L'azionamento accelera il carrello al massimo di 20 m/s², circa 2 g, fino al massimo a 2 m/s, e la rotaia è lunga 1 m. I valori sono scelti, non misurati."
+      },
+      "play": {
+        "title": "Il carrello e i suoi segmenti",
+        "hint": "Scelga i segmenti, la frequenza di campionamento e il ritardo del regolatore. Dia una spinta, spenga il regolatore, lo lasci portarli su – oppure tiri il peso in cima.",
+        "swing": "Portare su",
+        "nudge": "Spingere",
+        "on": "Regolatore acceso",
+        "off": "Regolatore spento",
+        "upright": "Raddrizzare",
+        "links": "Segmenti",
+        "caption": "Tratteggiata la verticale sopra il carrello; alle estremità della rotaia i fermi. Il peso in cima si può tirare con il mouse o con il dito.",
+        "rate": "Frequenza di campionamento del regolatore",
+        "rate_hint": "Quante volte al secondo il regolatore misura e dà un nuovo comando; nel frattempo l'azionamento tiene l'ultimo.",
+        "latency": "Ritardo",
+        "latency_hint": "Il tempo che un comando impiega dalla misura all'azionamento, arrotondato a passi interi. Il regolatore lo sa e ne tiene conto."
+      },
+      "links": {
+        "1": "Un segmento",
+        "2": "Due segmenti",
+        "3": "Tre segmenti"
+      },
+      "status": {
+        "holding": "Il regolatore tiene su i segmenti.",
+        "swinging": "Il regolatore porta su i segmenti.",
+        "off": "Il regolatore è spento: l'azionamento frena il carrello, i segmenti cadono liberi.",
+        "fell": "Caduto: un segmento ha superato l'orizzontale e il regolatore si è arreso.",
+        "lost": "Perso: i segmenti si sono allontanati troppo dalla loro traiettoria e il regolatore si è arreso.",
+        "rail": "In fondo alla rotaia: il carrello ha urtato il fermo e si è fermato; il regolatore si è arreso."
+      },
+      "verdict": {
+        "holds": "Con questa frequenza e questo ritardo il regolatore riprende la spinta.",
+        "falls": "Con questa frequenza e questo ritardo i segmenti cadono dopo la spinta."
+      },
+      "figures": {
+        "angle": "Segmento {{n}}, dalla verticale",
+        "cart": "Carrello, dal centro",
+        "samples": "Ritardo in passi di campionamento",
+        "eigen": "Autovalore più grande dell'anello chiuso, modulo",
+        "least": "Frequenza minima senza ritardo",
+        "most": "Ritardo massimo a questa frequenza"
+      },
+      "motion": {
+        "angle": "Segmento {{n}}",
+        "angles": "Angolo dalla verticale",
+        "cart": "Carrello",
+        "time": "Tempo",
+        "caption": "Gli ultimi dieci secondi: gli angoli dei segmenti sull'asse sinistro, la posizione del carrello tratteggiata su quello destro."
+      },
+      "map": {
+        "latency": "Ritardo",
+        "rate": "Frequenza di campionamento",
+        "here": "qui",
+        "caption": "Sotto il bordo di ogni area il regolatore riprende la spinta, sopra i segmenti cadono. Calcolato a 15 frequenze da 2 a 200 Hz; tra l'una e l'altra il bordo è tracciato dritto."
+      },
+      "model": {
+        "intro": "Ogni segmento è un'asta leggera con un peso all'estremità; θₖ è il suo angolo dalla verticale, positivo verso destra. L'azionamento è rigido: il regolatore impone l'accelerazione a del carrello, e i segmenti non lo spingono indietro.",
+        "lagrange": "Le equazioni di Lagrange dei segmenti sul carrello accelerato. μₖ è la massa sul segmento k e sopra di esso, μₖⱼ quella sopra il più alto dei due; C contiene le forze centrifughe. Finché il carrello non accelera, l'energia dei segmenti si conserva.",
+        "top": "Vicino alla verticale le equazioni diventano lineari e le loro soluzioni crescono come e^(λt):",
+        "poles": "Per un segmento λ = √(g/l) = 7,00 al secondo, per due segmenti uguali 12,94 e 5,36, per tre 17,56, 10,61 e 4.52. Il tasso più rapido cresce con ogni segmento: una piccola inclinazione cresce di un fattore e in 143 ms con un segmento, in 77 ms con due, in 57 ms con tre.",
+        "sample": "Il regolatore misura solo ai suoi istanti di campionamento e tiene il comando fino al successivo. Su un passo T lo stato z, la posizione del carrello, gli angoli e le loro velocità, passa allora esattamente al successivo:",
+        "hold": "Φ e Γ vengono da un'unica esponenziale di matrice; A e B sono le equazioni lineari vicino alla verticale.",
+        "lqr_intro": "Il regolatore è lineare-quadratico: sceglie i comandi in modo che una somma di scostamenti e accelerazioni sia la più piccola possibile. I pesi secondo la regola di Bryson: il carrello deve restare entro 50 cm e 2 m/s, ogni segmento entro 0,2 rad e 2 rad/s, il comando entro 20 m/s².",
+        "lqr": "L'equazione di Riccati discreta per P e da essa il guadagno K; il comando è u = −K·z.",
+        "late_intro": "Se un comando arriva all'azionamento d passi dopo la misura, i d comandi in viaggio fanno parte dello stato, e il regolatore pianifica con essi. Il risultato è lo stesso guadagno, applicato allo stato che si aspetta d passi dopo:",
+        "late": "Gli autovalori dell'anello chiuso sono allora quelli senza ritardo, più d volte zero: il ritardo non ne spinge nessuno fuori dal cerchio unitario. Ciò che fa fallire un regolatore in ritardo è l'azionamento. Deve riprendere una spinta cresciuta più a lungo, e per questo gli servono più accelerazione e più rotaia di quante ne abbia.",
+        "swing_intro": "Un segmento il regolatore lo porta su attraverso la sua energia, secondo Åström e Furuta: il carrello pompa energia finché uguaglia quella in alto.",
+        "energy": "Finché E è minore di E₀, il carrello si muove in modo che l'energia cresca; essa cambia di −m·a·l·θ̇·cos θ. L'accelerazione è limitata a 8 m/s². Un richiamo verso il centro (kₓ = 10/s², kᵥ = 5/s) tiene il carrello sulla rotaia; Åström e Furuta non ne avevano bisogno, il loro carrello non aveva fine corsa. Entro 0,35 rad (20°) dalla verticale subentra il regolatore in alto. A 100 Hz e 10 ms ferma il segmento dopo 1,62 s, e il carrello resta entro 31 cm.",
+        "path_intro": "Due e tre segmenti non si lasciano pompare così. Come in Graichen, Treuer e Zeitz (due segmenti) e in Glück, Eder e Kugi (tre), il carrello percorre una traiettoria calcolata in anticipo: la sua accelerazione è una breve serie di seni i cui coefficienti sono scelti in modo che i segmenti partano pendenti in quiete e arrivino dritti in quiete, con il carrello di nuovo al centro.",
+        "path": "Un problema ai limiti per i coefficienti pᵢ. Per due segmenti la traiettoria dura 2,0 s e richiede al massimo 12,6 m/s², 1,76 m/s e 42 cm di rotaia; per tre 2,5 s, 12,2 m/s², 1,70 m/s e 30 cm. Glück e colleghi portano su il loro pendolo triplo alto 1,23 m in 3,5 s; il tempo di un pendolo cresce con la radice della sua lunghezza.",
+        "track": "Una traiettoria da sola non centra: vicino alla verticale ogni piccolo errore cresce. Un secondo regolatore tiene i segmenti sulla traiettoria. Calcola l'equazione di Riccati all'indietro lungo la traiettoria, partendo dal regolatore in alto, e aggiunge la sua correzione all'accelerazione prevista; alla fine della traiettoria subentra il regolatore in alto.",
+        "left_out": "Fuori dal modello: l'attrito nelle cerniere e nell'aria, la massa delle aste e del carrello (l'azionamento lo muove qualunque cosa porti), un azionamento che cede o slitta, e il rumore nelle misure. Il regolatore vede lo stato esatto, solo in ritardo. Le traiettorie per portare su valgono solo per i segmenti di questa pagina."
+      },
+      "symbols": {
+        "theta": "Angolo del segmento k dalla verticale, positivo verso destra",
+        "a": "Accelerazione del carrello, imposta dall'azionamento",
+        "mu": "Massa su un segmento e sopra di esso",
+        "l": "Lunghezza di un segmento",
+        "g": "Accelerazione di gravità, 9,80665",
+        "c": "Matrice delle forze centrifughe",
+        "upright": "Le equazioni vicino alla verticale: inerzia, gravità, azionamento",
+        "lambda": "Tasso di crescita di un'inclinazione",
+        "z": "Stato: posizione del carrello, angoli, loro velocità",
+        "u": "Comando del regolatore, un'accelerazione",
+        "T": "Passo di campionamento, 1/f",
+        "ab": "Le equazioni lineari z′ = A·z + B·a",
+        "qr": "Pesi degli scostamenti e del comando",
+        "p": "Soluzione dell'equazione di Riccati",
+        "k": "Guadagno del regolatore",
+        "d": "Ritardo in passi di campionamento",
+        "e": "Energia del segmento ed energia in alto",
+        "k_e": "Guadagno della legge dell'energia",
+        "centre": "Richiamo del carrello verso il centro",
+        "xv": "Posizione e velocità del carrello",
+        "m": "Massa di un peso",
+        "p_i": "Coefficienti della traiettoria",
+        "h_i": "Ordini dei termini in seno",
+        "T_s": "Durata della salita",
+        "phi_j": "Le equazioni lungo la traiettoria, su un passo",
+        "star": "Stato e accelerazione sulla traiettoria",
+        "omega": "Velocità angolari dei segmenti",
+        "held": "Accelerazione che l'azionamento tiene durante il passo",
+        "f": "Matrice dell'anello chiuso, con i comandi in viaggio",
+        "rho": "Modulo dell'autovalore più grande"
+      },
+      "computed": {
+        "system": "Lo stato completo: posizione e velocità del carrello, angoli e velocità angolari. Tra due campioni l'azionamento tiene l'accelerazione comandata d passi prima, limitata ai suoi 2 m/s.",
+        "stepped": "Calcolato con il metodo classico di Runge-Kutta, a passi uguali di al massimo 1 ms. Quando il carrello raggiunge un fermo si arresta di colpo; questo fa ruotare i segmenti di M⁻¹·b·v.",
+        "riccati": "L'equazione di Riccati si risolve per raddoppio: ogni passo raddoppia l'orizzonte, e dopo poche decine P è fissato. Se l'anello chiuso è stabile lo dice il modulo del suo autovalore più grande:",
+        "gelfand": "La formula di Gelfand: la matrice viene elevata al quadrato trenta volte e riportata ogni volta a norma uno. Se ρ è minore di uno, ogni piccola spinta si spegne nel modello lineare.",
+        "paths": "Le traiettorie per portare su si calcolano una volta in anticipo. I 2,0 o 2,5 s sono tagliati in 16 pezzi, e l'inizio di ogni pezzo diventa un'incognita in più (tiro multiplo). Il metodo di Gauss-Newton con lo smorzamento di Levenberg e Marquardt risolve per i coefficienti e i pezzi, prima con un piccolo peso sui coefficienti che sceglie una traiettoria dolce. Parte da angoli che vanno in linea retta da pendenti a dritti, senza accelerazione.",
+        "map": "La mappa allo stesso modo: a 15 frequenze si dimezza il ritardo finché la spinta viene appena ripresa; ogni verdetto è una corsa di 5 s. Il verdetto per la Sua impostazione lo calcola il browser stesso."
+      },
+      "trick": {
+        "intro": "La stessa spinta costa al carrello di più a ogni segmento. L'accelerazione che il regolatore comanda dopo la spinta, a 100 Hz e 10 ms di ritardo:",
+        "accel": "Accelerazione del carrello",
+        "time": "Tempo dopo la spinta",
+        "caption": "Una spinta di 0,005 N·s sul peso in cima: un peso libero di 100 g partirebbe a 5 cm/s.",
+        "why": "Un segmento il carrello lo riprende con 4,1 m/s² e 1,9 cm di rotaia, due con 14,7 m/s² e 5,2 cm, tre solo con tutti i 20 m/s² dell'azionamento e 15,8 cm. Di più l'azionamento non ha. Per questo un segmento sopporta un quinto di secondo di ritardo a 100 Hz, due 120 ms, tre solo 10 ms. Senza ritardo a un segmento bastano 2 misure al secondo, a due 5,1, a tre 22.5."
+      }
+    },
+    "checks": {
+      "cases": {
+        "cartpole": {
+          "pole": {
+            "title": "Un segmento cade con √(g/l)",
+            "setting": "Un segmento lungo 20 cm, dritto sul carrello.",
+            "reads": "Vicino alla verticale θ̈ = (g/l)·sin θ diventa θ̈ = (g/l)·θ. La soluzione cresce come e^(λt) con λ = √(9,80665/0,2) = 7,0024 al secondo.",
+            "why": "Verifica l'equazione di un segmento e gli autovalori del calcolo: la pagina coincide con la formula fino all'ultimo bit.",
+            "step": "Wikipedia scrive il pendolo dritto come θ̈ = (g/ℓ)·sin θ. Per angoli piccoli sin θ ≈ θ, e θ = e^(λt) dà λ² = g/ℓ."
+          },
+          "double": {
+            "title": "Due segmenti cadono più in fretta",
+            "setting": "Due segmenti uguali di 20 cm e 100 g, dritti sul carrello.",
+            "reads": "Il pendolo doppio appeso con masse e lunghezze uguali oscilla a ω = ω₀·√(2 ∓ √2), ω₀² = g/L. Capovolto diventa λ = ω₀·√(2 + √2) = 12,9387 al secondo per il moto più rapido.",
+            "why": "Verifica le equazioni accoppiate di due segmenti e la loro matrice delle masse: la pagina coincide con la formula fino all'ultimo bit.",
+            "step": "La fonte tratta il pendolo doppio appeso. Capovolto, la gravità allontana gli angoli invece di riportarli: g diventa −g, e ω² diventa −λ²."
+          },
+          "hold": {
+            "title": "Un passo di campionamento, tenuto",
+            "setting": "Un segmento; il regolatore misura 10 volte al secondo, senza ritardo.",
+            "reads": "Su un passo T = 0,1 s un'inclinazione θ si moltiplica per Φ_θθ = cosh(√(g/l)·T) = cosh(0,70024) = 1.2553.",
+            "why": "Verifica l'esponenziale di matrice da cui vengono Φ e Γ: la pagina coincide con la forma chiusa a 3 · 10⁻¹⁵.",
+            "step": "Per un segmento θ̇ = ω e ω̇ = (g/l)·θ. La serie di e^(AT) di questa parte si somma in cosh(λT), sinh(λT)/λ, λ·sinh(λT) e cosh(λT) con λ = √(g/l)."
+          },
+          "riccati": {
+            "title": "Il guadagno, ripetuto a mano",
+            "setting": "Un segmento; il regolatore misura 100 volte al secondo, senza ritardo.",
+            "reads": "L'equazione di Riccati, ripetuta 2000 volte da P = Q, con A e B da una serie propria dell'esponenziale, dà per l'inclinazione F_θ = −118,68 m/s² per rad. Se il segmento si inclina di 0,01 rad, il carrello corre sotto a 1,19 m/s².",
+            "why": "Verifica il raddoppio con cui la pagina risolve l'equazione: pagina e calcolo a mano coincidono a 10⁻¹⁴.",
+            "step": "La fonte scrive l'equazione come differenza. Ripetuta così, il calcolo perde per arrotondamento la parte del carrello in P dopo circa 600 passi e finisce in una soluzione che non tiene il carrello. Perciò viene ripetuta con F inserito, P ← (A − BF)ᵀP(A − BF) + FᵀRF + Q, la stessa equazione. L'angolo di Wikipedia conta nell'altro verso, da cui il segno di ẍ."
+          },
+          "energy": {
+            "title": "L'energia cresce come la calcolano Åström e Furuta",
+            "setting": "Un segmento mentre sale, a 2,5 rad dalla verticale e girando a 4 rad/s; il carrello fermo al centro.",
+            "reads": "E − E₀ = m·g·l·(½·(θ̇/ω₀)² + cos θ − 1) = −0,3213 J. La legge si limita a 8 m/s² e, con il segno di θ̇·cos θ, comanda u = 8 m/s². L'energia cambia allora di −m·u·l·θ̇·cos θ = 0,5127 W.",
+            "why": "Verifica la legge per portare su e che le equazioni della pagina cambiano l'energia come dice la fonte: a 2 · 10⁻⁹, tanto vicino quanto permette una differenza su ±10 µs."
+          },
+          "swing": {
+            "title": "Le traiettorie arrivano in alto",
+            "setting": "Tre segmenti pendono al centro; il regolatore li porta su.",
+            "reads": "Le traiettorie salvate, ricalcolate dalla quiete appesa a passi di 1 ms, depongono due e tre segmenti dritti: l'angolo più grande dalla verticale alla fine è sotto 10⁻⁵°.",
+            "why": "Verifica che le condizioni ai limiti siano davvero soddisfatte e che le traiettorie si accordino con le equazioni della pagina: pendenti in quiete all'inizio, dritti in quiete alla fine, il carrello di nuovo fermo al centro.",
+            "step": "Glück, Eder e Kugi scrivono le condizioni ai limiti per tre segmenti: η(0) = [π π π], η̇(0) = 0, η(T) = [0 0 0], η̇(T) = 0, il carrello fermo in zero all'inizio e alla fine. Per due segmenti valgono le stesse con due angoli; l'articolo di Graichen e colleghi (2007) non è stato accessibile, Käpernick e Graichen lo descrivono."
+          }
+        }
+      },
+      "symbols": {
+        "cp_theta": "Inclinazione dalla verticale",
+        "cp_l": "Lunghezza di un segmento, 0.2",
+        "cp_lambda": "Tasso di crescita dell'inclinazione",
+        "cp_omega": "Frequenze del pendolo doppio appeso",
+        "cp_omega0": "Frequenza di un segmento, √(g/L)",
+        "cp_ad": "Le equazioni su un passo tenuto",
+        "cp_a": "Le equazioni lineari vicino alla verticale",
+        "cp_t": "Passo di campionamento, 0.1",
+        "cp_ab": "Le equazioni su un passo di campionamento",
+        "cp_qr": "Pesi secondo Bryson",
+        "cp_p": "Soluzione dell'equazione di Riccati",
+        "cp_f": "Guadagno; il suo termine per l'inclinazione",
+        "cp_e": "Energia del segmento, energia in alto",
+        "cp_u": "Accelerazione del carrello",
+        "cp_m": "Massa del peso, 0.1",
+        "cp_theta_rate": "Angolo dalla verticale e la sua velocità",
+        "cp_k": "Guadagno della legge dell'energia",
+        "cp_eta": "Angoli dei tre segmenti",
+        "cp_y": "Posizione del carrello",
+        "cp_transition": "Durata della salita"
+      }
+    }
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "experiments": {
+    "mozart": {
+      "at": {
+        "game": "Deux dés, une table de nombres et une feuille de 176 mesures numérotées. Vous lancez seize fois : dans chaque colonne de la table, la somme des dés désigne la mesure à jouer. Mises bout à bout, les seize mesures forment une valse.",
+        "print": "N. Simrock imprima le jeu à Bonn dans les années 1790 sous le nom de Mozart ; qu’il soit de Mozart n’a jamais été prouvé.",
+        "seven": "Un 7 sort six fois plus souvent qu’un 2 ou un 12. Et pourtant presque chaque valse que vous lancez n’a jamais été jouée."
+      },
+      "view": "Les deux dés du dernier lancer et la table de nombres, les mesures choisies jusqu’ici en évidence",
+      "roll": "Votre valse en rouleau de notes, {{bars}} de ses 16 mesures lancées",
+      "first_part": "1re partie",
+      "second_part": "2e partie",
+      "play": {
+        "title": "Lancer",
+        "hint": "Lancez les deux dés une fois ou seize fois d’un coup. Chaque lancer met en évidence, dans la colonne suivante, la mesure que choisit sa somme ; les seize lancés, écoutez votre valse. « Nouvelle valse » lance la suivante avec d’autres nombres aléatoires, « +10 valses » dix à la fois pour le décompte ci-dessous. La même valse sort toujours pareille.",
+        "one": "Lancer",
+        "all": "Les seize",
+        "new": "Nouvelle valse",
+        "batch": "+{{n}} valses",
+        "batch_label": "Lancer {{n}} valses",
+        "caption": "Valse {{waltz}} : les dés du dernier lancer au-dessus de la table, en évidence la mesure choisie par chaque lancer, la dernière le plus fort ; marquée la lettre de la colonne suivante. Schématique.",
+        "waiting": "Lancez pour la colonne A de la première partie.",
+        "status_first": "Lancer {{throw}} : {{a}} + {{b}} = {{sum}}. Colonne {{letter}} de la première partie : mesure {{bar}}.",
+        "status_second": "Lancer {{throw}} : {{a}} + {{b}} = {{sum}}. Colonne {{letter}} de la seconde partie : mesure {{bar}}.",
+        "roll": "Votre valse en rouleau de notes : une ligne par touche, le dessus au-dessus de la basse, en pointillé le do du milieu, au-dessus de chaque mesure son numéro. Dans la huitième mesure, pleine la basse d’avant la reprise, en contour celle qui mène à la seconde partie. Pendant l’écoute, un trait montre où l’on en est.",
+        "chance": "Seize lancers donnent exactement cette valse avec la probabilité {{chance}}.",
+        "listen": "Écouter",
+        "stop": "Arrêter",
+        "sound_hint": "Chaque note, un son doux ; la valse avec sa reprise dure {{seconds}} s.",
+        "volume": "Volume",
+        "answer": "{{count}} valses différentes, pas 11¹⁶ = {{naive}} : dans deux colonnes, les dés n’ont presque rien à choisir. L’astuce, plus bas, montre pourquoi."
+      },
+      "figures": {
+        "throws": "Lancers",
+        "waltzes": "Valses lancées",
+        "sevens": "Sept (%)",
+        "seven": "Attendu pour le 7 (%)",
+        "different": "Valses différentes"
+      },
+      "chart": {
+        "hint": "Combien de fois chaque somme est sortie dans tous vos lancers. Une fois la réponse donnée, en tirets : combien de fois elle sort en moyenne, 1 : 2 : 3 : 4 : 5 : 6 : 5 : 4 : 3 : 2 : 1.",
+        "thrown": "Lancés",
+        "expected": "Attendu",
+        "count": "Lancers",
+        "sum": "Somme des deux dés"
+      },
+      "model": {
+        "intro": "Chaque face d’un dé se retrouve dessus aussi souvent que toute autre, et les deux dés tombent indépendamment : chacune des 6 · 6 = 36 paires de faces est également probable. Une somme S vient d’autant de paires qu’il y en a qui la donnent : le 7 de six (1 + 6, 2 + 5, … 6 + 1), le 2 et le 12 d’une seule chacun.",
+        "sum": "La probabilité d’une somme est le nombre de ses paires sur 36 : un 7 sort six fois plus souvent qu’un 2 ou un 12.",
+        "columns": "La table nomme 176 mesures, chacune une fois : seize colonnes de onze. Onze nombres dans chacune de seize colonnes ressemblent à 11¹⁶ = 4,59 · 10¹⁶ valses. Mais chaque nombre n’est pas une autre mesure. Dans la colonne H de la première partie, les onze désignent la même musique, un accord de sol majeur avant la reprise. Dans la colonne H de la seconde partie, dix des onze désignent la même mesure finale ; seul le 11 en choisit une autre, la mesure 78.",
+        "count": "Les valses différentes sont le produit des mesures différentes de chaque colonne : onze dans quatorze colonnes, une et deux dans la dernière colonne de chaque partie. Environ 60 fois moins que 11¹⁶, et encore 759 000 milliards.",
+        "likely": "Les dés ne les choisissent pas toutes également. La valse la plus probable prend dans chaque colonne la mesure qui a le plus de paires, celle du 7 : seize sept. Dans la colonne H de la première partie toute somme donne cette mesure, dans la colonne H de la seconde partie toute sauf le 11.",
+        "likeliest": "Même la valse la plus probable ne sort qu’avec cette probabilité, {{chance}} : une fois sur quelque 83 milliards de valses.",
+        "same": "Deux personnes lancent chacune une valse. Elles obtiennent la même si, dans chaque colonne, les deux ont pris la même mesure : dans une colonne de onze mesures différentes avec 146/1296, environ 11 %. Sur les seize, cela fait {{chance}}, une fois sur {{one_in}} paires de valses.",
+        "unheard": "Une valse que vous lancez n’a donc très probablement jamais été jouée : les dés font la pièce neuve, les mesures sont celles de l’édition."
+      },
+      "symbols": {
+        "p": "probabilité de la somme S avec deux dés équilibrés",
+        "s": "somme des deux dés, de 2 à 12",
+        "n": "nombre de valses différentes",
+        "nk": "mesures différentes dans la colonne k : onze, ou une et deux dans la dernière colonne de chaque partie",
+        "pmax": "probabilité de la valse la plus probable",
+        "psame": "probabilité que deux séries de seize lancers donnent la même valse",
+        "pkg": "probabilité que le lancer pour la colonne k choisisse la g-ième de ses mesures différentes"
+      },
+      "computed": {
+        "system": "Rien ne bouge ici selon une équation différentielle : la page compte. Les paires de faces en nombres entiers ; les mesures différentes d’une colonne en comparant leurs notes, dessus et basse ; les valses comme produit sur les colonnes.",
+        "random": "Les lancers viennent d’un générateur aléatoire à graine (Mulberry32, sur des entiers de 32 bits). Le lancer i d’une valse prend les nombres 2i et 2i + 1, le premier pour un dé, le second pour l’autre ; chaque nouvelle valse prend la graine suivante. La même graine donne les mêmes valses dans votre navigateur, dans le moteur de la page et dans ses tests.",
+        "face": "Du nombre u vient la face qui se retrouve dessus : ⌊6u⌋ + 1, de un à six.",
+        "a": "face du dessus",
+        "u": "nombre du générateur aléatoire, de 0 à moins de 1",
+        "notes": "Chaque mesure est écrite comme l’édition la donne : dessus et basse, chaque note une touche et une durée en doubles croches, six dans une mesure à 3/8. La première partie est jouée deux fois, la première fois finissant sur sa colonne H telle qu’imprimée, la seconde sur la seconde fin ; puis la seconde partie une fois : 24 mesures.",
+        "pitch": "Une touche k sonne à cette fréquence : tempérament égal, le la du milieu (k = 69) à 440 Hz, le do du milieu (k = 60) à 261,6 Hz.",
+        "f": "fréquence de la note",
+        "k": "touche de la note, 60 pour le do du milieu, une de plus par demi-ton",
+        "sound": "Chaque note est un son bref à elle, qui monte en quelques millisecondes et s’éteint comme une corde pincée, remis à l’horloge audio de votre navigateur un peu à l’avance, pour que la mesure tienne quand la page est occupée. L’édition ne donne pas de tempo ; la page joue une mesure en 0,75 s, la valse en 18 s.",
+        "source": "Les notes des 176 mesures viennent d’une transcription versée dans le domaine public (Tim Mendoza, 2016), comparée mesure par mesure avec une seconde, indépendante (Aswin van Woudenberg, 2023). Là où les deux divergeaient, le scan de l’édition Simrock a tranché.",
+        "check": "Les tests de la page énumèrent une à une les 36 paires de faces, trouvent les mesures différentes de chaque colonne par une seconde voie, à partir du texte de la partition, et calculent chaque probabilité en fractions exactes. Ils vérifient les lancers sur le générateur dont ils viennent et comptent mille valses : 2680 sept en 16 000 lancers, à moins d’une erreur type d’un sixième. Le calcul se fait dans votre navigateur, avec les mêmes formules que dans le moteur de la page.",
+        "left_out": "Laissé de côté : les ornements de l’édition, trilles compris, et ses liaisons : les notes sonnent nues. L’accord des années 1790 : la page joue celui d’aujourd’hui, tempérament égal avec la = 440 Hz. Si la seconde partie est reprise : les instructions ne placent le signe de reprise qu’après la première partie. Et des dés qui ne tombent pas équitablement."
+      },
+      "sweet": {
+        "columns": "L’astuce : la table ressemble à 11¹⁶ valses, mais deux de ses seize colonnes n’ont presque rien à choisir. La colonne H de la première partie a la même mesure sous les onze sommes, la colonne H de la seconde partie deux différentes. Les dés ne choisissent que dans quatorze colonnes : 2 · 11¹⁴ valses, encore 759 000 milliards.",
+        "strip_hint": "Les seize colonnes, A à H de la première et de la seconde partie, chacune avec le nombre de ses mesures différentes ; en couleur, les deux qui en ont moins de onze.",
+        "strip": "Les seize colonnes de la table, chacune avec le nombre de mesures différentes qu’elle contient",
+        "dice": "Et les dés préfèrent le milieu : les mesures des sept sortent six fois plus souvent que celles des deux et des douze. Pourtant, même la valse la plus probable, rien que des sept, ne sort qu’avec la probabilité {{likeliest}}, et deux personnes lancent la même valse avec la probabilité {{same}}. Seize lancers donnent presque sûrement une valse que personne n’a entendue."
+      }
+    },
+    "checks": {
+      "cases": {
+        "mozart": {
+          "seven": {
+            "title": "Un 7 avec deux dés",
+            "setting": "Mille valses depuis la première graine de la page : le décompte montre combien de fois chaque somme est sortie.",
+            "reads": "Sur les 36 paires de faces, six font 7 : 1 + 6, 2 + 5, 3 + 4, 4 + 3, 5 + 2, 6 + 1. P(7) = 6/36 = 1/6, six fois P(2) = 1/36.",
+            "why": "Vérifie la probabilité sur laquelle repose chaque lancer : la page compte les paires comme min(S − 1, 13 − S) ; ici elles sont énumérées une à une."
+          },
+          "table_size": {
+            "title": "176 mesures",
+            "setting": "Rien à régler : la table telle qu’imprimée.",
+            "reads": "Onze sommes, de 2 à 12, dans seize colonnes : 11 · 16 = 176 nombres, chacun pour une autre mesure de la partition.",
+            "why": "Vérifie que table et partition vont ensemble : un nombre manquant ou présent deux fois, ou une mesure manquante, se verrait ici. La source compte 176 fragments d’une mesure dans le manuscrit de Mozart."
+          },
+          "different_waltzes": {
+            "title": "2 · 11¹⁴ valses différentes",
+            "setting": "Rien à régler : la table et la partition telles qu’imprimées.",
+            "reads": "Onze mesures différentes dans quatorze colonnes, une dans la colonne 8 et deux dans la colonne 16 : 11¹⁴ · 1 · 2 = 759 499 667 166 482.",
+            "why": "Vérifie le décompte de la page, qui compare colonne par colonne les notes des mesures : si elle prenait chaque nombre pour une autre mesure, elle dirait 11¹⁶ ; si elle lisait mal une mesure, une colonne en aurait une de plus ou de moins."
+          },
+          "likeliest": {
+            "title": "La valse la plus probable",
+            "setting": "Rien à régler : seize sept.",
+            "reads": "Dans chacune des quatorze colonnes de onze mesures, la mesure du 7 sort avec 6/36 ; la colonne 8 donne toujours la même mesure ; dans la colonne 16, toute somme sauf le 11 donne la même, 34/36. (6/36)¹⁴ · 1 · 34/36 = 1,2 · 10⁻¹¹.",
+            "why": "Vérifie comment la page additionne les probabilités de sommes qui choisissent la même mesure : prises une à une, la colonne 16 donnerait 6/36 au lieu de 34/36, une valse presque six fois plus rare.",
+            "step": "Les sources donnent la probabilité de chaque somme, min(S − 1, 13 − S)/36, et la structure de la table : onze mesures différentes dans toutes les colonnes sauf 8 et 16, une dans la 8, deux dans la 16. Quelle somme choisit l’autre mesure de la colonne 16 se lit dans la table : le 11, mesure 78. La valse la plus probable prend la mesure la plus probable de chaque colonne, et comme les lancers sont indépendants, leurs probabilités se multiplient."
+          },
+          "same_waltz": {
+            "title": "Deux fois la même valse",
+            "setting": "Rien à régler : deux séries de seize lancers.",
+            "reads": "Dans une colonne de onze mesures différentes, deux valses concordent avec ΣP(S)² = (1 + 4 + 9 + 16 + 25 + 36 + 25 + 16 + 9 + 4 + 1)/1296 = 146/1296 ; dans la colonne 8 toujours ; dans la colonne 16 avec (34/36)² + (2/36)². Multiplié : 4,7 · 10⁻¹⁴.",
+            "why": "Vérifie la probabilité derrière le « presque sûrement jamais entendue » de la page : une fois sur quelque 21 000 milliards de paires de valses.",
+            "step": "Deux séries indépendantes de lancers concordent dans une colonne quand les deux choisissent la même de ses mesures différentes : la somme des carrés des probabilités de ces mesures. Les colonnes sont indépendantes, ces sommes se multiplient donc. Les sources donnent la probabilité de chaque somme et la structure de la table ; le reste est cette seule étape."
+          },
+          "seeded_tally": {
+            "title": "Mille valses",
+            "setting": "Mille valses depuis la première graine de la page, 1787 : 16 000 lancers.",
+            "reads": "Un lancer est un 7 avec p = 1/6. La part des sept dans N lancers se disperse autour de p avec l’erreur type √(p·(1 − p)/N), 0,29 point de pourcentage sur 16 000 lancers.",
+            "why": "Vérifie les lancers que fait la page : 2680 sept sur 16 000, 16,75 %, 0,50 % au-dessus de 1/6. Trois erreurs types sont admises, 5,30 % de 1/6. Un générateur qui favoriserait une face échouerait ici.",
+            "step": "Les sources donnent la moyenne n·p et la variance n·p·(1 − p) de la loi binomiale et l’erreur type σ/√N d’une moyenne de N valeurs. Un lancer compte 1 s’il fait 7, sinon 0 : moyenne p, dispersion σ = √(p·(1 − p)). La part des sept est la moyenne de N telles valeurs. Elle s’écarte de plus de trois erreurs types environ trois fois sur mille séries seulement ; c’est l’écart admis, 3 · √(5/36)/√16 000 divisé par 1/6 = 5,30 %."
+          }
+        }
+      },
+      "symbols": {
+        "mozart_p": "probabilité de la somme S avec deux dés équilibrés",
+        "mozart_s": "somme des deux dés, de 2 à 12",
+        "mozart_rows": "lignes de la table, les sommes de 2 à 12",
+        "mozart_columns": "colonnes de la table, les mesures de la valse",
+        "mozart_n": "nombre de valses différentes",
+        "mozart_nk": "mesures différentes dans la colonne k",
+        "mozart_pmax": "probabilité de la valse la plus probable",
+        "mozart_psame": "probabilité que deux séries de seize lancers donnent la même valse",
+        "mozart_share": "part des sept dans N lancers",
+        "mozart_sevens": "sept lancés",
+        "mozart_throws": "lancers, seize par valse",
+        "mozart_p7": "probabilité d’un 7",
+        "mozart_error": "erreur type de la part"
+      }
+    }
+  }
+}

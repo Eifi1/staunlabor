@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "epicycles": {
+      "at": {
+        "machine": "Egy kör forog. A peremén ül egy második kör középpontja, annak a peremén egy harmadiké, és így tovább. A legvégén egy toll van. Minden kör egyenletesen forog, az egyik lassan, a másik gyorsan, és némelyik a másik irányba.",
+        "page": "Itt választhat egy vonalat, vagy húzhat egy sajátot. Az oldal megkeresi hozzá a köröket, és Ön dönti el, hány vegyen részt közülük. A vonala ebben a böngészőben marad: semmit sem tárolunk vagy küldünk el."
+      },
+      "view_scene": "Körök lánca, mindegyik az előző peremén; a végén lévő toll a háttérben halványan látszó vonalat követi",
+      "view_board": "Üres rajzfelület egy saját vonalhoz",
+      "view_chart": "Milyen messze van a toll legfeljebb attól a helytől, ahol éppen lennie kellene, a körök számának függvényében",
+      "view_trick": "A négyzet egyik sarka felnagyítva: minél több a kör, annál jobban belesimul a vonal, de mindig kerek marad",
+      "play": {
+        "title": "Adjon hozzá köröket",
+        "hint": "Adjon a négyzetnek egyre több kört, és figyelje a sarkait. Utána húzzon egy saját vonalat.",
+        "caption": "Halvány és széles: a vonal, amilyennek lennie kell. Színes: amit a körök rajzolnak, a középponttól kezdve, elöl a legnagyobbal. A láthatatlanul kicsi körök is számítanak.",
+        "draw": "Saját rajz",
+        "cancel": "Rajzolás befejezése",
+        "draw_here": "Húzzon ide egy vonalat",
+        "line": "Vonal",
+        "shape_square": "Négyzet",
+        "shape_star": "Csillag",
+        "shape_heart": "Szív",
+        "shape_eight": "Nyolcas",
+        "shape_own": "saját",
+        "circles": "A körök száma",
+        "circles_hint": "Elöl állnak a legnagyobbak. A csúszka 1-től 200-ig megy, bal oldalon finomabb lépésekben.",
+        "furthest": "Legnagyobb távolság a helyétől",
+        "typical": "Távolság, négyzetes középérték",
+        "needed": "Ennyi kör kell az 1 %-hoz",
+        "needed_none": "több mint 200",
+        "first": "A legnagyobb kör sugara",
+        "last": "Az utolsó kör sugara",
+        "turns": "Az utolsó kör fordulatai körbejárásonként",
+        "with": "az óramutatóval ellentétesen",
+        "against": "az óramutató irányában",
+        "status": {
+          "one": "Egyetlen körrel a toll legfeljebb {{far}} %-ra van attól a helytől, ahol éppen lennie kellene.",
+          "many": "{{n}} körrel a toll legfeljebb {{far}} %-ra van attól a helytől, ahol éppen lennie kellene.",
+          "scale": "100 % a vonal középpontjától a legtávolabbi pontjáig vezető út.",
+          "draw": "Húzzon egy vonalat az egérrel vagy az ujjával, egyetlen mozdulattal. Amikor elengedi, az oldal egyenes vonással zárja be."
+        }
+      },
+      "chart": {
+        "up": "A toll legnagyobb távolsága a helyétől",
+        "along": "A körök száma",
+        "caption": "Mindkét tengely tízhatványokban halad. Színes: az Ön vonala. Szaggatott: a négyzet összehasonlításul. Pontozott: 1 %. A pont az Ön körszámánál áll."
+      },
+      "trick": {
+        "curve": "{{n}} kör: {{far}} %",
+        "caption": "A négyzet jobb felső sarka felnagyítva. A szám mögött, hogy a toll legfeljebb milyen messze van a helyétől; ez mindig a sarkoknál a legnagyobb."
+      },
+      "sweet": {
+        "answer": "Tudnak-e a körök négyzetet rajzolni? Majdnem, és olyan pontosan, ahogy csak akarja, de sosem egészen. 21 körrel a toll sehol sincs 1 %-nál messzebb a helyétől. A sarkok mégis kissé kerekek maradnak, még 200 körrel is.",
+        "corner": "Egy sarokban a tollnak egyszerre kellene irányt váltania. Erre egyetlen kör sem képes, és sok együtt sem: csak egyre gyorsabban fordítják a tollat. Ráadásul a sarokban az összes kihagyott kör ugyanabban az irányban hiányzik. Ezért a távolság felezéséhez kétszer annyi kör kell: 5 kör 4 %-ot hagy, 10 kör 2 %-ot, 20 kör 1 %-ot.",
+        "eight": "A nyolcasnak nincs sarka, ott sokkal gyorsabban megy. 20-ról 40 körre a távolsága a tizenheted részénél is kisebbre csökken, a négyzeté csak a felére."
+      },
+      "model": {
+        "intro": "A toll egyenletesen járja körbe a vonalat, egyszer 1 idő alatt. A helyét egyetlen, két részből álló z számként írjuk fel: x jobbra, y felfelé. Egy nyilat elforgatni ekkor annyi, mint megszorozni egy számmal. Ezért egy kör egy másik körön egyszerűen összeadás.",
+        "sum": "A vonal középpontja, és minden körhöz egy forgó nyíl. Mindegyik egész számú, n fordulatot tesz egy körbejárás alatt; ha n negatív, az óramutató irányában.",
+        "coefficient": "Így találjuk meg az n-hez tartozó nyilat: az egész vonalat n-szer visszaforgatjuk, és átlagolunk. Minden, ami másként forog, kiejti egymást. Csak ez az egy kör marad.",
+        "mean": "A sugarak négyzetei összeadódnak. A hiányzó körök átlagosan éppen a hibát adják. Ezért veszi az oldal előre a legnagyobbakat: ugyanennyi köréből semmilyen más választás nem jut átlagosan közelebb a vonalhoz.",
+        "square": "A négyzetnél a körök 1, 3, 5, 7 fordulatot tesznek és így tovább, váltakozva egyik és másik irányba. Az első a sarokig vezető út 81 %-áig ér, a második ennek már csak a kilencede. Jobbra áll, mennyit hagy k kör nagyjából a sarokban.",
+        "history": "A körökön ülő körök régi ötlet: Ptolemaiosz így írta le a bolygók járását, bolygónként néhány körrel. Gyakran mondják, hogy a későbbi csillagászok egyre újabbakat tettek hozzá. A középkor könyveiben a történészek ennek nem találták nyomát. Hogy elegendő kör tetszőlegesen megközelít bármely sima görbét, azt csak a Fourier-analízis mutatta meg. Honnan erednek a bolygók hurkai:",
+        "sound": "Ugyanez a számítás bontja a hangot tiszta hangokra:"
+      },
+      "computed": {
+        "system": "Itt minden vonal egyenes darabokból áll, a nyolcas és a szív is, 360-360-ból. Egyenes darabokra az átlag pontosan kiszámítható, és csak a sarkok maradnak:",
+        "corners": "A sarkok teremtik a köröket. Mindegyik annyit számít, amennyire a toll iránya ott megváltozik. A nevezőben álló n négyzete teszi kicsivé a gyors köröket.",
+        "solved": "Az oldal kiszámít minden kört körbejárásonként 400 fordulatig, és megtartja a 200 legnagyobbat. Ezután 480 pillanatban hasonlítja össze a tollat azzal a hellyel, ahol éppen lennie kellene. Maga a vonal gyakran közelebb van: a négyzet sarkánál a toll ferdén befelé marad el, és a legközelebbi oldal csak körülbelül 0,7-szer olyan messze van, mint a sarok.",
+        "left_out": "A toll itt mindig egyenletesen járja körbe a vonalat. Más ütemben ugyanahhoz a vonalhoz más körök kellenének. Megszakított vonal itt nincs, mert az oldal mindegyiket egyenes vonással zárja be. Egy ennyi kerékből álló valódi gépnek ráadásul holtjátéka és súrlódása is lenne."
+      },
+      "symbols": {
+        "z": "a toll helye: x jobbra, y felfelé",
+        "t": "a körbejárás része, 0-tól 1-ig",
+        "n": "a kör fordulatai körbejárásonként",
+        "cn": "a kör nyila induláskor; a hossza a sugár",
+        "c0": "a vonal középpontja",
+        "i": "az a szám, amellyel megszorozva egy nyíl negyed fordulatot tesz",
+        "qk": "távolság négyzetes középértékben k körrel",
+        "missing": "az összes hiányzó kör",
+        "rn": "az n fordulatú kör sugara",
+        "R": "a középpont és a sarok távolsága",
+        "fk": "távolság a sarokban k körrel",
+        "k": "a körök száma",
+        "L": "a vonal hossza",
+        "j": "a sarok sorszáma",
+        "uv": "a toll iránya a sarok előtt, 1 hosszúságú nyíl",
+        "un": "a toll iránya a sarok után, 1 hosszúságú nyíl",
+        "tj": "a körbejárás része a sarokig"
+      }
+    },
+    "checks": {
+      "cases": {
+        "epicycles": {
+          "first": {
+            "title": "A négyzet legnagyobb köre: 0,81",
+            "setting": "Négyzet, 1 kör.",
+            "reads": "A háromszöghullám első tagja, 8/π². A középponttól a sarokig 1 a távolság.",
+            "why": "Az első kört ellenőrzi. Egy csúcsára állított négyzet szélessége és magassága egyaránt háromszöghullámot követ."
+          },
+          "turns": {
+            "title": "A második háromszor fordul, visszafelé",
+            "setting": "Négyzet, 2 kör.",
+            "reads": "A szélesség és a magasság n = 3 tagja összerakva. A mínusz az óramutató irányát jelenti.",
+            "why": "A forgásirányt ellenőrzi. Három fordulat azonos irányban nem adna négyzetet.",
+            "step": "A háromszöghullámban tagról tagra változik az előjel. Negyeddel eltolva a szélességet adja, és ott minden előjel azonos. A két harmadik tagból álló pont ezért visszafelé jár."
+          },
+          "corner": {
+            "title": "Öt kör 0,040-et hagy a sarokban",
+            "setting": "Négyzet, 5 kör.",
+            "reads": "Amit a háromszöghullám első öt tagja a csúcsán nyitva hagy.",
+            "why": "A legnagyobb távolságot ellenőrzi: a sarokban van, a középpontig vezető út 4 %-a.",
+            "step": "A csúcson a hullám értéke 1, és minden tag 1/n²-szer 8/π²-et ad hozzá. Ha a négyzet a csúcsán áll, a sarka az egyik hullám csúcsa, a másik pedig ott nulla."
+          },
+          "needed": {
+            "title": "Egy századon belül: 21 kör",
+            "setting": "Négyzet, 21 kör.",
+            "reads": "A háromszöghullám hány tagja kell ahhoz, hogy a csúcson legfeljebb 0,01 hiányozzék.",
+            "why": "Azt a számot ellenőrzi, amely az oldal kérdésére felel. 20 körrel még 1,013 % hiányzik.",
+            "step": "Tagonként összeadva, mint az előző példában, amíg a maradék elég kicsi nem lesz."
+          },
+          "mean": {
+            "title": "Egyetlen kör: átlagosan 0,098 eltérés",
+            "setting": "Négyzet, 1 kör.",
+            "reads": "A középponttól mért távolság négyzetének átlaga, 2/3, mínusz az első sugár négyzete.",
+            "why": "Parseval tételét ellenőrzi, amelyen a körök sorrendje alapul.",
+            "step": "Egy oldal √½ távolságra van a középponttól, és mindkét irányba √½-ig ér. A távolság négyzetének átlaga tehát 1/2 + 1/6 = 2/3. Parseval szerint a maradék az összes többi sugár négyzetének összege."
+          },
+          "star": {
+            "title": "A csillag második köre: 0,177",
+            "setting": "Csillag, 2 kör.",
+            "reads": "A Fourier-sor definíciójában álló integrál, 20 000 kis lépésben összegezve.",
+            "why": "A sarkok képletét ellenőrzi egy olyan vonalon, amelyhez nincs kész sor. A kör négyszer fordul, az óramutató irányában."
+          }
+        }
+      },
+      "symbols": {
+        "epicycles_r1": "a legnagyobb kör sugara a sarokig vezető út részeként",
+        "epicycles_xy": "egy csúcsára állított négyzet szélessége és magassága",
+        "epicycles_n": "fordulatok körbejárásonként, páratlan",
+        "epicycles_alpha": "szög, amely körbejárásonként egyszer fordul körbe",
+        "epicycles_f5": "távolság a sarokban 5 körrel, a sarokig vezető út részeként",
+        "epicycles_k": "a körök száma",
+        "epicycles_j": "a kör sorszáma",
+        "epicycles_q1": "távolság négyzetes középértékben 1 körrel, a sarokig vezető út részeként",
+        "epicycles_r": "a kör sugara",
+        "epicycles_z": "hely a csillagon, két részből álló számként",
+        "epicycles_t": "a körbejárás része",
+        "epicycles_i": "az a szám, amely negyed fordulattal forgat el egy nyilat"
+      }
+    }
+  }
+}

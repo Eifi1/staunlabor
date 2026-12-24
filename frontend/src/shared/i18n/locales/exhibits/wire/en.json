@@ -1,0 +1,184 @@
+{
+  "experiments": {
+    "wire": {
+      "at": {
+        "block": "A block of ice rests on two supports, a loop of wire over it with a heavy weight. The wire slowly sinks into the ice, through the whole block and out at the bottom – and the block stays in one piece.",
+        "track": "Under the wire the ice melts, because pressure lowers its melting point. The water flows round the wire and freezes again above it; all that is left is a fine trace.",
+        "race": "Here two wires hang side by side in the same block, just as thick and just as heavily loaded, but of different materials. Which is through first?"
+      },
+      "view_scene": "The block of ice from the side, with two wires and their weights",
+      "view_chart": "How fast the five wires sink, compared",
+      "view_cut": "A wire cut across: below, the ice melts; above, it freezes; the heat flows through",
+      "play": {
+        "title": "Hang the weights and watch",
+        "hint": "Choose the two wires and start: the weights hang, the wires sink in. The clock runs in time-lapse.",
+        "left": "Left wire",
+        "right": "Right wire",
+        "materials": {
+          "copper": "Copper",
+          "aluminium": "Aluminium",
+          "steel": "Steel",
+          "stainless": "Stainless steel",
+          "nylon": "Nylon"
+        },
+        "diameter": "Diameter of the wires",
+        "diameter_hint": "A thinner wire presses harder, and the heat has a shorter way to go: half as thick, it sinks four times as fast. The marks: 0.45 mm as Telford and Turner's, 0.5 mm as on this page.",
+        "load": "Weight on each wire",
+        "load_hint": "Twice as heavy, the wire sinks twice as fast. The lower mark is the jump at 1 bar of excess pressure: below it, every wire measured sank much more slowly than computed.",
+        "width": "Thickness of the block",
+        "width_hint": "This is how long each wire lies in the ice; spread over a longer wire, the same weight presses less. The marks: 1 cm as Telford and Turner's, 10 cm as on this page. The block is 10 cm high.",
+        "lapse": "Time-lapse",
+        "lapse_60": "1 s = 1 min",
+        "lapse_600": "1 s = 10 min",
+        "lapse_3600": "1 s = 1 h",
+        "caption": "The block of ice from the side, looking along the wires: each wire is a dot, its loop hangs in front of and behind the block to the weight. Dashed above the wire, the trace that has frozen again.",
+        "clock": "after {{time}}",
+        "through": "through after {{time}}",
+        "whole": "The block stays whole.",
+        "minutes": "{{n}} min",
+        "hours": "{{n}} h",
+        "pressure": "Pressure under the wire",
+        "stress": "Excess pressure at the foot",
+        "drop": "Melting point at the foot",
+        "speed": "{{wire}}: speed",
+        "through_tile": "{{wire}}: through the block",
+        "heat": "{{wire}}: heat flow",
+        "transition": "1 bar reached at",
+        "status": {
+          "left_faster": "{{left}} on the left is through after {{tl}}, {{right}} on the right after {{tr}}: the left wire sinks {{ratio}} times as fast.",
+          "right_faster": "{{left}} on the left is through after {{tl}}, {{right}} on the right after {{tr}}: the right wire sinks {{ratio}} times as fast.",
+          "same": "Both wires are alike ({{left}}) and just as fast: through after {{tl}}.",
+          "fast": "At the foot the excess pressure is above 1 bar. Measured, poorly conducting wires sank about as fast as computed here, but copper wires at times only an eighth as fast (Drake and Shreve, 1973).",
+          "slow": "At the foot the excess pressure is below 1 bar. Measured, every wire sank much more slowly than computed here (Drake and Shreve, 1973)."
+        }
+      },
+      "chart": {
+        "caption": "How fast each of the five wires sinks at this diameter, this weight and this block, as computed, in millimetres a minute (logarithmic). The two chosen are in colour; dashed for copper, how much slower it can be measured: down to an eighth.",
+        "axis": "mm a minute"
+      },
+      "trick": {
+        "caption": "A wire cut across, much enlarged. Below, it presses on the ice, and the ice melts; the water flows round it in a thin film and freezes again on top. The heat set free on top flows down through the wire (thick arrows) and the ice beside it (thin ones).",
+        "freezes": "freezes at +{{dt}} °C",
+        "melts": "melts at −{{dt}} °C",
+        "water": "water",
+        "heat": "heat"
+      },
+      "model": {
+        "intro": "Ice is lighter than water: as water freezes, it takes up some 9 % more room. So under pressure ice melts below 0 °C already – the pressure pushes it towards the denser water.",
+        "clapeyron": "How far the melting point falls for each pascal of pressure (Clausius–Clapeyron): the melting temperature times the difference of water's and ice's specific volumes, divided by the heat of fusion.",
+        "clapeyron_numbers": "With water at 999.84 kg/m³, ice at 916.7 kg/m³ and a heat of fusion of 333.55 kJ/kg, that is 0.0743 K a megapascal, 0.0074 K a bar. The IAPWS melting curve, fitted to measurements, has the same slope at its start to within 0.03 %.",
+        "stress_intro": "The wire does not press everywhere alike: at its foot it presses the ice hardest, at its flanks no more than the surroundings, on top it relieves it. In Nye's picture the pressure goes as the cosine of the angle.",
+        "stress": "The pressure round the wire, the angle measured from its top. Its peak at the foot is the load per length spread over half the wire's circumference – Drake and Shreve call it the driving stress. The weight divided by the wire's shadow is more, by a factor π/2.",
+        "stress_numbers": "With 5 kg on a wire of 0.5 mm in a block 10 cm thick, that is 6.2 bar at the foot; divided by the wire's shadow it would be 9.8 bar.",
+        "drop": "So at the foot the ice melts ΔT below its melting point, and on top the water freezes as much above it.",
+        "drop_numbers": "At 6.2 bar that is only 0.046 K; between the wire's foot and its top lie 0.093 K.",
+        "heat_intro": "The heat: where ice melts below, every second takes the heat of fusion of a strip as wide as the wire. On top, freezing sets just as much free. It has to flow down over the tiny temperature step, through the wire and through the ice beside it.",
+        "heat": "The heat that has to get from top to bottom every second, and the temperature step it needs for that. For a thin water film, the effective thermal conductivity is the mean of the wire's and the ice's (Nye 1967, as Meyer, Bellamy and Rempel 2024 write it).",
+        "speed": "Both together give Nye's speed: it grows with the thermal conductivity and with the weight, and falls with the square of the diameter.",
+        "speed_numbers": "Copper, 401 W/(m·K), sinks 14.7 mm a minute this way, and 3.7 W flow from top to bottom. Aluminium makes 8.7 mm, steel 2.0 mm, stainless steel 0.60 mm and a nylon line still 0.09 mm a minute – for it, the ice does almost all the conducting, 2.22 W/(m·K).",
+        "measured": "Measured, it is more involved. In 1973 Drake and Shreve pulled wires of copper, Chromel and nylon through ice: at a driving stress of about 1 bar the speeds jump, sixty-fold for copper. Below it every wire was much slower than computed, because dissolved substances gather round the wire. Above it the computation held for poorly conducting wires, while copper was up to eight times slower. For this page's wire the jump comes at 0.80 kg.",
+        "cold": "And below 0 °C? In 1963 Telford and Turner saw a steel wire still sinking into ice well below its melting point, only much more slowly: between wire and ice a film of water remains that flows without pressure melting. Their wire, 0.45 mm thick, with 2.1 kg on 1 cm of ice, pressed with about 45 atmospheres.",
+        "skating": "In skating, a blade's pressure falls far short of this melting; regelation does not explain why ice is slippery (English Wikipedia, “Regelation”)."
+      },
+      "computed": {
+        "system": "The model needs no time steps: as long as the weight and the ice stay the same, the wire sinks evenly. Its depth grows linearly with time until it is out at the bottom.",
+        "motion": "The wire's depth after the time t, and the time through the block of height H.",
+        "solved": "What is computed is Nye's closed formula; the browser computes the same lines as the server, and for every frame the depth from the clock. The clock runs in time-lapse: a second for a minute, ten minutes or an hour.",
+        "left_out": "Left out: what Drake and Shreve measured beyond Nye – dissolved substances that slow every wire below 1 bar, the supercooling and the instability of the freezing front that slow copper above it, the bubbles in its trace; ice below 0 °C, through which a wire creeps far more slowly; heat from the room flowing in along the wire; the wire bending and whether it holds the weight; the time a warm wire takes to cool."
+      },
+      "sweet": {
+        "trick": "Melting takes heat, and there is no flame under the wire. The heat comes from above, where the water freezes again and sets just as much heat free. It has to cross the wire downwards, over a temperature step of not even a tenth of a degree – and copper conducts heat 28 times as well as stainless steel.",
+        "numbers": "With the ice beside it conducting too, this page's copper wire sinks 24 times as fast as the stainless steel one: 14.7 mm a minute against 0.60 mm, through 10 cm in 6.8 minutes instead of 2.8 hours. Measured, copper can be up to eight times slower; even an eighth would still be three times as fast as stainless steel as computed."
+      },
+      "symbols": {
+        "C": "Clapeyron slope: how far the melting point falls per pascal",
+        "Tm": "melting temperature of ice",
+        "rho_w": "density of water at 0 °C",
+        "rho_i": "density of ice at 0 °C",
+        "L": "heat of fusion",
+        "sigma": "pressure of the ice on the wire at the angle θ",
+        "sigma0": "pressure at the flanks, the surroundings'",
+        "tau": "excess pressure at the foot: the driving stress",
+        "theta": "angle, measured from the wire's top",
+        "F": "weight on the wire",
+        "r": "radius of the wire",
+        "d": "diameter of the wire",
+        "ell": "thickness of the block along the wire",
+        "p": "weight divided by the wire's shadow",
+        "dT": "how far below its melting point the ice melts at the foot",
+        "P": "heat flowing from top to bottom every second",
+        "v": "speed of the wire",
+        "k": "effective thermal conductivity",
+        "kD": "thermal conductivity of the wire",
+        "kE": "thermal conductivity of the ice",
+        "y": "depth of the wire in the block",
+        "t": "time since the weights were hung",
+        "H": "height of the block",
+        "tH": "time through the block"
+      }
+    },
+    "checks": {
+      "cases": {
+        "wire": {
+          "iapws": {
+            "title": "Under the wire: 0.0464 K lower",
+            "setting": "This page's copper wire, 0.5 mm, 5 kg, in the block 10 cm thick: 6.243 bar of excess pressure at the foot.",
+            "reads": "IAPWS: the melting pressure of ice Ih is π = 1 + Σ aᵢ(1 − θ^bᵢ), with π = p/611.657 Pa and θ = T/273.16 K, to 2 %. Meyer, Bellamy and Rempel: round the wire the stress varies as f·cos θ/(πaℓ), and the temperature change for melting and refreezing is ΔT = C₀·f/(πaℓ). Drake and Shreve: the driving stress is the force per unit length divided by half the circumference.",
+            "why": "Checks the page's straight line against the measured melting curve. By hand, the IAPWS equation turned round: under 101 325 Pa and 6.243 bar more, ice melts 0.04644 K lower than under the air alone; the page computes 0.04638 K, 0.15 % less."
+          },
+          "nye": {
+            "title": "Copper by Nye: 0.2446 mm/s",
+            "setting": "This page's copper wire: 0.5 mm, 5 kg, block 10 cm.",
+            "reads": "The data are scaled by Nye's regelation velocity, v·a/(2k·C₀) = f/(πaℓ·ρᵢ·ℒ), the effective thermal conductivity k the average of the ice's and the wire's, for thin meltwater films; C₀ = Tₘ(ρw − ρᵢ)/(ρᵢρw·ℒ). Copper conducts 401 W/(m·K) at 0 °C, ice 2.22; ice is 0.9167 g/cm³ at 0 °C, water 0.99984 g/mL; melting 1 kg of ice takes 333.55 kJ.",
+            "why": "Checks the page's speed against Nye's formula, by hand: 2 · 201.61 W/(m·K) · 7.428·10⁻⁸ K/Pa · 49.03 N / (π · (0.25 mm)² · 0.1 m · 916.7 kg/m³ · 333 550 J/kg) = 0.2446 mm/s, 14.7 mm a minute."
+          },
+          "copper_steel": {
+            "title": "Copper against stainless steel: 24.26 times",
+            "setting": "Copper on the left, stainless steel on the right, everything else the same.",
+            "reads": "Regelation works best with materials of high thermal conductivity such as copper, since the heat of fusion has to get from the top to the bottom. Copper conducts 401 W/(m·K), stainless steel (type 304) 14.4, ice 2.22.",
+            "why": "Checks the ratio of the two speeds: (401 + 2.22)/(14.4 + 2.22) = 24.26.",
+            "step": "No source gives the ratio. In Nye's formula everything is the same for both wires except the effective thermal conductivity k = (k_wire + k_ice)/2; so the speeds are as k_wire + k_ice."
+          },
+          "telford": {
+            "title": "Telford and Turner: about 45 atmospheres",
+            "setting": "A steel wire of 0.45 mm with 2.1 kg in a block 1 cm thick, as Telford and Turner's.",
+            "reads": "A steel wire 0.045 cm in diameter, a load of 2.1 kg, a block 1.0 cm thick on average: the pressure under the projected area of the wire was about 45 atmospheres. Gilpin: the pressure on the wire's cross-section, P = F/(2Rl).",
+            "why": "Checks the page's pressure against the measurement: 2.1 kg · 9.80665 m/s² / (0.045 cm · 1.0 cm) = 4.58 MPa, 45.2 atm; the source says “about 45”, to the atmosphere."
+          },
+          "transition": {
+            "title": "The jump at 1 bar: 0.801 kg",
+            "setting": "This page's wire, 0.5 mm in 10 cm of ice, with the weight at which the driving stress is 1 bar.",
+            "reads": "The simple picture predicts speeds directly proportional to the driving stress, the force per unit length divided by half the circumference. Measured, the speeds jump at about 1 bar (10⁵ Pa), six-fold for nylon, sixty-fold for copper.",
+            "why": "Checks from which weight the page computes above the jump: 10⁵ Pa · π · 0.25 mm · 0.1 m / 9.80665 m/s² = 0.801 kg."
+          }
+        }
+      },
+      "symbols": {
+        "wire_pmelt": "melting pressure",
+        "wire_triple": "pressure and temperature of the triple point",
+        "wire_ab": "coefficients of the IAPWS equation",
+        "wire_T": "melting temperature",
+        "wire_dT": "how much lower the ice melts at the foot",
+        "wire_p0": "air pressure",
+        "wire_tau": "driving stress",
+        "wire_v": "speed of the wire",
+        "wire_k": "effective thermal conductivity",
+        "wire_kci": "thermal conductivity of wire and ice",
+        "wire_C0": "Clapeyron slope",
+        "wire_f": "load on the wire",
+        "wire_a": "radius of the wire",
+        "wire_ell": "length of the wire in the ice",
+        "wire_rho": "density of ice and water",
+        "wire_L": "heat of fusion",
+        "wire_Tm": "melting temperature",
+        "wire_v12": "speeds of the two wires",
+        "wire_k12": "thermal conductivity of the two wires",
+        "wire_ki": "thermal conductivity of ice",
+        "wire_P": "pressure on the wire's cross-section",
+        "wire_F": "load on the wire",
+        "wire_R": "radius of the wire",
+        "wire_m": "mass at which the driving stress is 1 bar"
+      }
+    }
+  }
+}

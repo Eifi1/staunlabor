@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "decay": {
+      "at": {
+        "box": "A hundred dice in a box. Throw them all, take out every die that shows a six, and throw the rest again. And again.",
+        "fall": "Nobody knows which die goes next. And yet the box empties the same way every time: after just under four throws about half are gone, after just under eight three quarters.",
+        "atoms": "This is how a radioactive sample decays. Each atom goes on its own, at random, and yet the sample halves in the same time, again and again: its half-life."
+      },
+      "view": "The box from above: the dice still in it, showing the face of their latest throw; in colour those this throw takes out",
+      "play": {
+        "title": "Throw the dice",
+        "hint": "Throw once, or until the box is empty. In colour are the dice the latest throw takes out; at the next throw they are gone. “New dice” starts a new run with other random numbers; the same run falls the same way every time.",
+        "once": "Throw",
+        "until": "Throw until empty",
+        "all": "To the end",
+        "again": "All back in the box",
+        "new": "New dice",
+        "caption": "{{dice}} dice ({{die}}), run {{run}}, schematic.",
+        "waiting": "{{dice}} dice wait in the box.",
+        "status": "Throw {{throw}}: {{out}} out, {{left}} still in the box.",
+        "done_one": "The box is empty after {{throws}} throw. A die stayed {{stay}} throws on average.",
+        "done_other": "The box is empty after {{throws}} throws. A die stayed {{stay}} throws on average.",
+        "expected": "Solid: the expected count, the law of decay; dashed: one spread above it and below."
+      },
+      "figures": {
+        "throws": "Throws",
+        "left": "In the box",
+        "out": "Out on the latest throw",
+        "stay": "Throws per die on average",
+        "expected_left": "Expected in the box",
+        "expected_spread": "Expected spread σₖ",
+        "half_life": "Half-life (throws)"
+      },
+      "chart": {
+        "hint": "The dice in the box after each throw. Once the answer is out, the expected count and its band join them.",
+        "count": "Dice in the box",
+        "expected": "Expected",
+        "upper": "Expected + σₖ",
+        "lower": "Expected − σₖ",
+        "half": "Half",
+        "dice": "Dice",
+        "throws": "Throws",
+        "trick_hint": "The share still in the box, for the die you chose: the dice, a point after each throw, and the curve that taking p for the rate would give.",
+        "law": "Dice, (1 − p)ᵏ",
+        "continuous": "Rate p, e^(−p·t)",
+        "share": "Share in the box (%)"
+      },
+      "change": {
+        "title": "Fill the box",
+        "hint": "More or fewer dice, another die, more faces that take a die out. Every change puts all the dice back in the box.",
+        "die": "Die",
+        "die_option": "d{{sides}}",
+        "dice": "Dice in the box",
+        "dice_hint": "How many dice lie in the box at the start.",
+        "marked": "Faces that take a die out",
+        "marked_hint": "How many faces of a die take it out: the highest ones, on a d6 with one face the six.",
+        "status": "A die comes out when it shows {{faces}}: p = {{p}} per throw.",
+        "faces_one": "{{face}}",
+        "faces_two": "{{a}} or {{b}}",
+        "faces_range": "{{from}} to {{to}}"
+      },
+      "model": {
+        "intro": "A die has no memory: how often it has been thrown changes nothing about its next throw. So every throw treats it alike, and all the rest follows from one number, the chance that it comes out.",
+        "chance": "A die with s faces comes out when it shows one of m of them: on the exhibit's die one in six, p = 1/6 = 0.167.",
+        "law": "Each throw leaves five sixths of the dice in the box on average, so k throws leave (5/6)ᵏ. This is the law of radioactive decay, exact at every whole throw, with the decay constant λ = ln(6/5) = 0.182 per throw.",
+        "half_life": "After this many throws half the dice are gone on average: 3.80 for the sixes, whether a hundred dice lie in the box or ten. After twice as many a quarter is left.",
+        "spread": "A throw of a hundred dice takes out 16.7 on average, with a spread of 3.7: the binomial distribution. The dice still in the box scatter the same way: after four throws 48.2, give or take 5.0.",
+        "limit": "Throw ever more often, each time with a smaller chance, and the steps become this differential equation, the law of a radioactive sample whose atoms can decay at any instant. Its solution is the curve through the dice's points."
+      },
+      "symbols": {
+        "p": "chance that a die comes out on one throw",
+        "m": "faces that take it out",
+        "s": "faces of the die",
+        "mean": "dice in the box after k throws, on average",
+        "n0": "dice at the start",
+        "k": "throws",
+        "lambda": "decay constant",
+        "per_throw": "per throw",
+        "throws": "throws",
+        "e": "Euler's number, 2.718…",
+        "half": "half-life",
+        "sigma": "spread of the dice one throw takes out",
+        "n": "dice thrown",
+        "sigma_k": "spread of the dice in the box after k throws",
+        "rate": "how fast the number of dice falls",
+        "t": "time, counted in throws"
+      },
+      "computed": {
+        "system": "Nothing here moves by a differential equation: chance decides each die, and the page computes what it does on average, throw by throw.",
+        "steps": "Each throw takes the share p off the mean. The variance takes on the new throw's scatter, p·(1 − p) times the dice in it, on top of the old one, which shrinks by (1 − p)² (the law of total variance).",
+        "variance": "variance of the dice in the box after k throws",
+        "random": "The throws themselves come from a seeded random generator (Mulberry32, on 32-bit whole numbers). Throw after throw, the dice still in the box each take the next number, in turn. The same seed gives the same throws in your browser, in the page's engine and in its tests; “New dice” takes the next one.",
+        "face": "The number u becomes the face a. A die comes out when a is one of the m highest, on a d6 with one face the six.",
+        "a": "face the die shows",
+        "u": "number from the random generator, from 0 to below 1",
+        "check": "The page's tests work out the expected count again in exact fractions and the spread from the binomial distribution of the dice still in. On runs of a thousand dice they check that the dice follow the curve within four spreads. It is computed in your browser, with the same formulas as in the page's engine.",
+        "left_out": "Left out: dice that do not fall fairly or stay on an edge; a hand that miscounts. And the time between throws: a die can only come out at a throw, an atom at any instant. The dice are a model of decay, not a sample."
+      },
+      "sweet": {
+        "memory": "The trick: a die does not know how long it has lain in the box. So every throw takes the same share, on average, of what is still there, and a fixed share per step makes an exponential: after 3.80 throws half are gone, after another 3.80 half of the rest, however many dice are still in the box. A die stays six throws on average, the last one counted.",
+        "rate": "A puzzle: take 1/6 for the rate, dN/dt = −N/6, and the half-life comes out as 6·ln 2 = 4.16 throws. The dice say 3.80. They go only at a throw, all at once, not bit by bit in between: five sixths per throw is a rate of ln(6/5) = 0.182, a little more than 1/6 = 0.167. The smaller the chance per throw, the closer the two: for a d20 with one face 13.51 against 13.86 throws.",
+        "half": "Half-life of the dice (throws)",
+        "continuous": "With p for the rate (throws)",
+        "life": "Throws per die on average",
+        "empty": "Until {{dice}} dice are gone (throws)",
+        "band": "And chance? The number of dice grows with N₀, their spread only with √N₀. After one half-life the band is ±√N₀/2 wide: 5 dice for 100, 15.8 for 1000. That is why a box of a thousand dice follows the curve, and a box of ten jumps about it. A radioactive sample has unimaginably many atoms; its curve is smooth.",
+        "empty_text": "Until the box is quite empty takes much longer than one half-life, and it hardly depends on the number of dice: a hundred are all gone after 29 throws on average, a thousand only 12.6 throws later."
+      }
+    },
+    "checks": {
+      "cases": {
+        "decay": {
+          "half_life": {
+            "title": "The half-life of the dice",
+            "setting": "A hundred dice, the sixes taken out.",
+            "reads": "After t throws (5/6)ᵗ·N₀ dice are left; half are left at τ = ln(2)/ln(6/5) ≈ 3.80 throws.",
+            "why": "Checks the half-life the page names: 3.8018 throws, computed there from the logarithm of 1 − 1/6, here from that of 6/5. The source sets the wrong answer beside it: with 1/6 for the rate, 6·ln 2 = 4.16."
+          },
+          "four_throws": {
+            "title": "After four throws",
+            "setting": "A hundred dice, the sixes taken out, four throws.",
+            "reads": "After t throws (5/6)ᵗ·N₀ dice are left on average: after four, 100·625/1296 = 48.23.",
+            "why": "Checks the expected count, which the page computes throw by throw with the factor 5/6, against the exact fraction."
+          },
+          "three_half_lives": {
+            "title": "Three half-lives",
+            "setting": "A hundred dice, the sixes taken out; the curve after three half-lives, 11.4 throws.",
+            "reads": "After three half-lives 1/2³ = 1/8 is left: 12.5 of 100 dice.",
+            "why": "Checks that the curve the page draws between the throws, N₀·e^(−λt), fits its half-life: at 3 · 3.80 throws it shows 12.5 dice."
+          },
+          "spread": {
+            "title": "The band after four throws",
+            "setting": "A hundred dice, the sixes taken out, four throws.",
+            "reads": "Each die is still in the box after four throws with the chance q⁴ = (5/6)⁴, whatever the others do. So the number left is binomial, with the spread √(N₀·q⁴·(1 − q⁴)) = 5.00 dice.",
+            "why": "Checks the band, which the page computes another way: throw by throw, each with its own spread √(N·p·(1 − p)). Both ways must give the same width, 4.997 dice.",
+            "step": "The sources give the variance n·p·(1 − p) of the binomial distribution and the law of total variance. A die stays in the box for four throws with q⁴, so the dice left are binomial with n = N₀ and the chance q⁴: variance N₀·q⁴·(1 − q⁴). The page instead computes throw by throw: of N dice the next throw takes out a binomial number, variance N·p·q, and q·N stay on average. So the total variance after the throw is p·q·⟨N⟩ + q²·Var(N)."
+          },
+          "stay": {
+            "title": "How long a die stays",
+            "setting": "A thousand dice, the sixes taken out, seed 1907.",
+            "reads": "A die takes 1/p = 6 throws on average to its first six. The mean of N dice scatters about 6 with the standard error (√(1 − p)/p)/√N, for a thousand dice 0.173 throws.",
+            "why": "Checks the dice the page throws: the thousand stay 6.017 throws on average, 0.1 standard errors above 6. Three are allowed, 8.66 % of 6. A random generator that favours or avoids the six would fail here.",
+            "step": "The sources give the mean 1/p and the variance (1 − p)/p² of the geometric distribution, the throws up to the first six, and the standard error σ/√N of the mean of N dice. The mean strays further than three standard errors only in about three runs in a thousand; that is the deviation allowed, 3·√30/√1000/6 = 8.66 %."
+          },
+          "six_or_one": {
+            "title": "The six or the one",
+            "setting": "A hundred dice, two of the six faces take a die out.",
+            "reads": "If the dice come out on a six or a one, p = 2/6 = 1/3, and after τ throws (2/3)^τ is left: half at τ = ln 2/ln(3/2) = 1.71 throws.",
+            "why": "Checks the half-life for another die, as the source suggests it. The page takes out the highest faces, here the five and the six; for the half-life only their number counts.",
+            "step": "The source asks for this half-life without giving it. The step is the same as for the sixes: a throw leaves 1 − 1/3 = 2/3 of the dice in the box, so (2/3)^τ = 1/2 at τ = ln 2/ln(3/2). That is ln 2/λ with λ = ln(3/2), as the law of decay writes it."
+          }
+        }
+      },
+      "symbols": {
+        "decay_tau": "half-life, in throws",
+        "decay_n0": "dice at the start",
+        "decay_left": "dice after t throws",
+        "decay_throws": "throws",
+        "decay_curve": "dice on the curve of decay at time t",
+        "decay_half": "half-life",
+        "decay_spread": "spread of the dice in the box after k throws",
+        "decay_k": "throws",
+        "decay_p": "chance that a die comes out on one throw",
+        "decay_q": "chance that it stays in the box",
+        "decay_life": "throws of one die up to the one that takes it out",
+        "decay_stay": "their mean over N dice",
+        "decay_dice": "number of dice",
+        "decay_standard_error": "standard error of that mean"
+      }
+    }
+  }
+}

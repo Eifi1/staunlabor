@@ -1,0 +1,135 @@
+{
+  "experiments": {
+    "platform": {
+      "view": "Die Drehscheibe von oben, mit der Person darauf",
+      "at": {
+        "stand": "Eine runde Scheibe dreht sich auf einem Lager auf Bodenhöhe, mit einem Haltegriff quer über ihrer Mitte. Man stellt sich darauf, beide Hände am Griff, und wird angeschubst. Die Füsse bleiben, wo sie sind.",
+        "pull": "Mit dem ganzen Körper nach hinten gelehnt, die Arme gestreckt, dreht man sich langsam; aufrecht stehend immer schneller. Lehnt man sich wieder hinaus, wird die Drehung langsamer. Niemand schubst stärker – das Tempo kommt davon, wo der Körper ist."
+      },
+      "play": {
+        "title": "Auf der Drehscheibe",
+        "hint": "Schubsen Sie an, dann lehnen Sie sich hinaus oder richten sich auf. Die Scheibe dreht sich umso schneller, je aufrechter Sie stehen.",
+        "hint_auto": "Die Person lehnt sich hinaus, richtet sich auf, hält, und lehnt sich wieder hinaus, Runde um Runde – schauen Sie, wie das Tempo folgt.",
+        "push": "Anschubsen",
+        "auto": "Automatisch: hinauslehnen und aufrichten",
+        "auto_hint": "Drei Sekunden hinausgelehnt, zweieinhalb aufrecht, und zurück – mit einem Schubs, wenn die Scheibe steht.",
+        "lean": "Hinauslehnen",
+        "rate": "Umdrehungen",
+        "rate_unit": "pro s",
+        "inertia": "Trägheitsmoment",
+        "momentum": "Drehimpuls",
+        "energy": "Energie der Drehung",
+        "pull": "Zug nach innen am Griff",
+        "times": "Schneller als hinausgelehnt",
+        "reading": "Jeder Schubs gibt {{push}} kg·m²/s Drehimpuls. Zwischen den Schubsen nimmt nur das Lager etwas weg – wie Sie sich auch lehnen, der Drehimpuls bleibt.",
+        "lean_hint": "Wie weit sich der Rumpf von der Achse wegneigt, die Hände am Griff und die Füsse, wo sie sind."
+      },
+      "change": {
+        "title": "Das Exponat verändern",
+        "hint": "Die echten Werte des Exponats sind nicht veröffentlicht; angenommen sind eine leichte Scheibe und eine Person von 70 kg. Jede Änderung startet neu.",
+        "mass": "Masse der Person",
+        "platform_mass": "Masse der Scheibe",
+        "diameter": "Durchmesser der Scheibe",
+        "friction": "Lagerreibung",
+        "friction_hint": "Ein gleichmässiges Moment gegen die Drehung: Es nimmt Drehimpuls mit konstanter Rate weg, bis die Scheibe steht."
+      },
+      "model": {
+        "intro": "Nichts ausserhalb der Person dreht sie ausser dem Lager. Was das Tempo bestimmt, ist darum, wie die Masse der Person um die Achse verteilt ist.",
+        "momentum": "Der Drehimpuls: Trägheitsmoment mal Drehrate. Ohne Schubs ändert ihn nur die Reibung des Lagers, langsam und gleichmässig.",
+        "rate": "Die Drehrate ist also der Drehimpuls, verteilt auf das Trägheitsmoment: halbes Trägheitsmoment, doppeltes Tempo.",
+        "sum": "Das Trägheitsmoment zählt jedes Massestück, jedes mit dem Quadrat seines Abstands von der Achse: Masse weit aussen zählt viel, Masse nahe der Achse kaum.",
+        "disc": "Die Scheibe selbst.",
+        "arm": "Ein Arm, ein Stab von der Hand am Griff bis zur Schulter: aufrecht liegt er entlang des Griffs; hinausgelehnt reicht er mit der Schulter hinaus und zählt mehr.",
+        "lean": "Hinauslehnen schiebt den Rumpf von der Achse weg: sein eigener Anteil plus seine Masse mal Abstand im Quadrat (der Satz von Steiner). Die Beine bleiben bei der Achse."
+      },
+      "symbols": {
+        "momentum": "Drehimpuls",
+        "inertia": "Trägheitsmoment",
+        "omega": "Drehrate (2π mal die Umdrehungen pro Sekunde)",
+        "friction": "das Reibmoment des Lagers",
+        "piece": "ein Massestück",
+        "r": "sein Abstand von der Achse",
+        "platform_mass": "die Masse der Scheibe",
+        "platform_radius": "der Radius der Scheibe",
+        "arm_mass": "die Masse eines Arms",
+        "shoulder": "wie weit Hand und Schulter seitlich von der Achse sind",
+        "lean": "wie weit sich der Rumpf hinauslehnt",
+        "own": "das eigene Trägheitsmoment des Teils",
+        "energy": "die Energie der Drehung",
+        "pull": "der Zug nach innen, den die Hände über den Griff geben, damit der hinausgelehnte Körper auf seinem Kreis bleibt; das Halten gegen sein Gewicht kommt dazu",
+        "trunk_mass": "die Masse des Rumpfs, mit dem Kopf"
+      },
+      "sweet": {
+        "faster": "Aufrecht dreht sich die Person {{ratio}}-mal so schnell wie hinausgelehnt – mit demselben Drehimpuls.",
+        "energy": "Die Energie der Drehung, bei gleichem Drehimpuls: kleineres Trägheitsmoment, mehr Energie. Einziehen macht die Drehung energiereicher, nicht nur schneller.",
+        "pull": "Diese Energie muss irgendwoher kommen: aus den Armen. Hinausgelehnt braucht der Körper diesen Zug nach innen, um auf seinem Kreis zu bleiben, und die Hände geben ihn über den Griff – er wächst mit dem Quadrat der Drehrate, und man spürt ihn, als zöge der Griff an den Händen. Dazu halten die Arme den hinausgelehnten Körper gegen sein eigenes Gewicht; dieser Teil wächst nicht mit der Drehung.",
+        "paid": "Beim Aufrichten aus der hinausgelehnten Haltung leisten die Arme {{work}} J Arbeit gegen diesen Zug, und die Energie der Drehung steigt um genau so viel, von {{from}} J auf {{to}} J. Der Rechenkern prüft es, indem er den Zug entlang des Wegs nach innen aufsummiert.",
+        "replay": "Hier der automatische Ablauf über sechzehn Sekunden, nach einem Schubs von {{push}} kg·m²/s: Das Tempo springt jedes Mal, wenn sich die Person aufrichtet, und fällt, wenn sie sich hinauslehnt, während der Drehimpuls nur abnimmt, langsam und gleichmässig, durch das Lager."
+      },
+      "chart": {
+        "rate": "Umdrehungen",
+        "lean": "Hinauslehnen",
+        "time": "Zeit"
+      },
+      "figures": {
+        "work": "Arbeit zum Aufrichten",
+        "stops": "Steht nach",
+        "leaning": "Hinausgelehnt",
+        "upright": "Aufrecht",
+        "pull_leaning": "Zug, hinausgelehnt"
+      },
+      "computed": {
+        "system": "Hier gibt es eine einzige Differenzialgleichung, und sie hat eine exakte Lösung: Der Drehimpuls fällt geradlinig, bis er null ist – das Lager dreht die Scheibe nie zurück. Darum muss nichts schrittweise gerechnet werden: Die Drehrate ist in jedem Moment L/I, reine Algebra. Es ist die einfachste Gleichung erster Ordnung, die es gibt.",
+        "l0": "der Drehimpuls gleich nach dem letzten Schubs",
+        "t": "die Zeit seither"
+      }
+    },
+    "checks": {
+      "cases": {
+        "platform": {
+          "leaning_inertia": {
+            "title": "Das Trägheitsmoment, Stück für Stück",
+            "setting": "Der Besucher der Seite, 70 kg, 30 cm hinausgelehnt, die Hände am Griff; die Scheibe 15 kg, 60 cm.",
+            "reads": "Jedes Stück nach seiner Form: die Scheibe ½MR², die Beine auf der Achse, der Rumpf um d hinaus, jeder Arm ein Stab vom Griff bis zur Schulter, d²/12 um seine Mitte und dorthin verschoben.",
+            "why": "Prüft das Trägheitsmoment, das die Seite zeigt: 5.34 kg·m² hinausgelehnt. Die Arme sind hier mit dem Steinerschen Satz gerechnet, nicht wie in der Engine als s² + d²/3.",
+            "step": "Die erste Quelle gibt den Steinerschen Satz und den Stab um seine Mitte, mL²/12, die zweite die Scheibe und dass sich die Stücke zum Ganzen summieren."
+          },
+          "faster_upright": {
+            "title": "Aufrecht dreht es schneller",
+            "setting": "Ohne Reibung im Lager: einmal angestossen, hinausgelehnt, nach 2 s in 1.5 s aufgerichtet.",
+            "reads": "Ohne Drehmoment von aussen bleibt der Drehimpuls I·ω gleich: Die Drehzahl steigt im selben Mass, wie das Trägheitsmoment fällt.",
+            "why": "Prüft den Lauf der Seite gegen die Erhaltung des Drehimpulses: 3.21-mal so schnell, das Trägheitsmoment von 5.34 auf 1.67 kg·m² gefallen."
+          },
+          "pull": {
+            "title": "Was die Hände am Griff halten",
+            "setting": "Hinausgelehnt, eine halbe Umdrehung pro Sekunde.",
+            "reads": "Was auf einem Kreis läuft, braucht die Kraft m·r·ω² zur Mitte; für Rumpf und Arme am Ort ihrer Schwerpunkte, der Rumpf d hinaus, jeder Arm d/2.",
+            "why": "Prüft den Zug am Griff, den die Seite für die halbe Umdrehung nennt: 124.4 N.",
+            "step": "Die Quelle gibt die Kraft für eine Masse auf einem Kreis. Summiert über einen Körper zählt der Abstand seines Schwerpunkts; ein Arm reicht vom Griff bis zur Schulter, sein Schwerpunkt liegt also d/2 hinaus."
+          },
+          "bearing_stops": {
+            "title": "Das Lager bremst es",
+            "setting": "Einmal angestossen, 17 kg·m²/s, hinausgelehnt, mit 0.2 N·m Reibung im Lager.",
+            "reads": "Ein festes Drehmoment nimmt dem Drehimpuls in jeder Sekunde gleich viel: Er ist nach L/τ aufgebraucht.",
+            "why": "Prüft das Lager der Seite: Nach 85 s steht die Scheibe still."
+          }
+        }
+      },
+      "symbols": {
+        "spin_M": "Masse der Scheibe",
+        "spin_R": "Radius der Scheibe",
+        "spin_ml": "Masse der Beine",
+        "spin_kl": "Trägheitsradius der Beine",
+        "spin_mt": "Masse von Rumpf und Kopf",
+        "spin_kt": "Trägheitsradius des Rumpfs",
+        "spin_d": "wie weit der Rumpf hinausgelehnt ist",
+        "spin_ma": "Masse eines Arms",
+        "spin_s": "Abstand jeder Hand von der Achse",
+        "spin_omega": "Winkelgeschwindigkeit",
+        "spin_F": "Zug der Hände am Griff",
+        "spin_L": "Drehimpuls",
+        "spin_tau": "Reibung im Lager, als Drehmoment"
+      }
+    }
+  }
+}

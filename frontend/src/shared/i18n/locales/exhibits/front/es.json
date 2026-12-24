@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "front": {
+      "at": {
+        "tank": "Un tanque largo lleno de aire: frío a un lado, cálido al otro, hecho visible con niebla, y una compuerta entre ambos. Al levantarla, el aire frío se desliza por el suelo bajo el cálido, mientras la niebla cálida sube por encima del aire frío y fluye por el techo en sentido contrario.",
+        "weather": "En el tiempo atmosférico empieza igual, solo que a kilómetros de altura. El aire frío levanta al cálido; el cálido se enfría al subir y, si está lo bastante húmedo, su vapor de agua se convierte en una nube."
+      },
+      "play": {
+        "title": "El tanque",
+        "hint": "Elija el tanque o el tiempo atmosférico, la diferencia de temperatura y el punto de rocío del aire cálido. Después levante la compuerta.",
+        "scale": "Escala",
+        "scales": {
+          "tank": "Tanque (50 cm de alto)",
+          "weather": "Tiempo (2 km de alto)"
+        },
+        "contrast": "El aire frío es más frío en",
+        "contrast_hint": "La diferencia de temperatura entre las dos masas de aire; el aire cálido conserva su temperatura.",
+        "dew": "Punto de rocío del aire cálido",
+        "dew_hint": "Cuanto más cerca está el punto de rocío de la temperatura del aire, más húmedo es el aire. Enfriado hasta su punto de rocío, está saturado.",
+        "ready": "La compuerta separa el aire frío del cálido. Póngalo en marcha y se levantará.",
+        "running": "En marcha desde hace {{time}}: cada frente está a {{distance}} de la compuerta.",
+        "done": "Tras {{time}} ambos frentes llegan a las paredes, a {{speed}} km/h. Aquí termina el modelo.",
+        "cloud_yes": "El aire del suelo sube hasta {{lift}}, por encima de su base de nube a {{base}}: se forma una nube.",
+        "cloud_no": "El aire del suelo solo sube hasta {{lift}}; su base de nube está a {{base}}: no hay nube.",
+        "restart": "Bajar la compuerta",
+        "view": "El tanque visto de lado, {{time}} después de levantar la compuerta: abajo aire frío de {{cold}} °C, arriba aire cálido de {{warm}} °C, cada frente a {{distance}} de la compuerta",
+        "caption": "Un tanque de {{depth}} de alto y cuatro veces más largo, aire frío de {{cold}} °C junto a aire cálido de {{warm}} °C. Punteado: el aire que estaba en el suelo delante del frente frío; a trazos: su base de nube, si queda dentro del tanque. La forma de las cabezas está dibujada, no calculada; el reloj va acelerado.",
+        "gate": "compuerta",
+        "cold": "frío, {{cold}} °C",
+        "warm": "cálido, {{warm}} °C",
+        "length": "{{length}} de largo",
+        "base_label": "base de nube"
+      },
+      "figures": {
+        "time": "Tiempo desde que se levantó la compuerta",
+        "distance": "Recorrido de cada frente",
+        "base": "Base de nube",
+        "lift": "Borde superior del aire frío",
+        "speed": "Velocidad de los frentes"
+      },
+      "chart": {
+        "way": "Recorrido del frente",
+        "time": "Tiempo",
+        "wall": "Pared",
+        "temperature": "Temperatura del aire elevado",
+        "dew": "su punto de rocío",
+        "degrees": "Temperatura",
+        "height": "Altura",
+        "base": "Base de nube",
+        "lift": "Borde superior del aire frío"
+      },
+      "change": {
+        "title": "Ajustar el tanque y el aire con precisión",
+        "hint": "Elija libremente la profundidad del tanque y la temperatura del aire cálido.",
+        "depth": "Profundidad del tanque",
+        "depth_hint": "De 10 cm a 5 km; el tanque es cuatro veces más largo que profundo.",
+        "warm": "Temperatura del aire cálido",
+        "warm_hint": "El punto de rocío mantiene su distancia a la temperatura del aire.",
+        "gprime": "Gravedad reducida g′",
+        "kmh": "Velocidad en km/h",
+        "length": "Longitud del tanque",
+        "wall": "Tiempo hasta las paredes"
+      },
+      "model": {
+        "intro": "Se calcula un intercambio de dos masas de aire en un canal: un tanque de profundidad H y cuatro veces más largo, la compuerta en el centro, el aire en reposo a ambos lados.",
+        "buoyancy": "A igual presión, la densidad del aire es inversamente proporcional a su temperatura absoluta. Por eso la diferencia de las dos densidades dividida por su media es exactamente la diferencia de temperatura dividida por la temperatura absoluta media: 8 K sobre 289,15 K dan g′ = 0,271 m/s².",
+        "speed": "Sin pérdidas solo es posible un flujo: el aire frío llena la mitad de la profundidad y corre por el suelo bajo el cálido con U = ½·√(g′H) (Benjamin, 1968). El aire cálido fluye igual de rápido en sentido contrario por el techo.",
+        "place": "Ambos frentes avanzan a velocidad constante hasta alcanzar las paredes tras 2H/U; allí termina el modelo. Con 2 km de profundidad y 8 K son 11,65 m/s o 41,9 km/h, y 343 s, 5,7 min, hasta las paredes a 4 km de la compuerta; en el tanque de 50 cm, 18 cm/s y 5,4 s.",
+        "lift": "El aire que estaba en el suelo delante del frente frío sube por encima de su cabeza hasta el borde superior del aire frío, a la mitad de la profundidad: 1000 m con 2 km de profundidad.",
+        "dry": "Al subir, el aire se expande y se enfría sin ceder calor, mientras no esté saturado: g/c_p = 9,77 K por kilómetro, con c_p = 1003,5 J/(kg·K) para el aire seco.",
+        "dew": "Su punto de rocío también baja al subir, porque baja la presión, pero solo unos 1,8 K por kilómetro.",
+        "base": "Donde se encuentran temperatura y punto de rocío, el aire está saturado y su vapor de agua se condensa: la base de nube, 125,4 m por cada grado entre la temperatura y el punto de rocío en el suelo. Si queda por debajo del borde superior del aire frío, se forma una nube."
+      },
+      "symbols": {
+        "gprime": "gravedad reducida: con qué fuerza empuja hacia abajo el aire frío",
+        "g": "aceleración de la gravedad, 9,80665 m/s²",
+        "rho": "densidad del aire frío y del aire cálido",
+        "rho_mean": "media de las dos densidades",
+        "dT": "diferencia de temperatura entre las dos masas de aire",
+        "T_mean": "temperatura absoluta media de ambas",
+        "U": "velocidad de los frentes",
+        "H": "profundidad del tanque",
+        "x": "recorrido de cada frente desde la compuerta",
+        "t": "tiempo desde que se levantó la compuerta",
+        "T_z": "temperatura del aire elevado a la altura z",
+        "T": "su temperatura en el suelo",
+        "z": "altura sobre el suelo",
+        "Gamma_d": "gradiente adiabático seco",
+        "c_p": "calor específico del aire seco a presión constante",
+        "Td_z": "punto de rocío del aire elevado a la altura z",
+        "T_d": "su punto de rocío en el suelo",
+        "Gamma_tau": "con qué rapidez baja el punto de rocío al subir el aire, unos 1,8 K/km",
+        "z_B": "base de nube: la altura a la que el aire elevado está saturado"
+      },
+      "sweet": {
+        "speed": "El truco de la velocidad: crece con la raíz cuadrada de la diferencia de temperatura y de la profundidad. Cuatro veces más profundo, el doble de rápido. Por eso en el tanque de 50 cm el frente avanza a 18 cm/s, mientras que en aire de 2 km de altura el mismo frente va a 41,9 km/h.",
+        "cloud": "El truco de la nube: el aire frío solo tiene que levantar al cálido hasta su base de nube. Con 20 °C y un punto de rocío de 15 °C está a 627 m, por debajo del borde superior del aire frío a 1000 m: una nube. Con un punto de rocío de 12 °C estaría a 1003 m, justo por encima: no hay nube. Aquí se forma una nube mientras el punto de rocío esté menos de 7,97 K por debajo de la temperatura del aire.",
+        "tank": "En el tanque la elevación nunca basta: el aire frío levanta al cálido 25 cm, y eso lo enfría 0,0024 K. Por eso en un tanque el aire cálido se hace visible con niebla; una nube necesita la altura del tiempo atmosférico.",
+        "chart_hint": "Temperatura y punto de rocío del aire del suelo, elevado, frente a la altura, para su ajuste. Donde se cruzan las líneas está la base de nube; por encima el aire estaría sobresaturado y se condensa, y el modelo ya no lo sigue."
+      },
+      "computed": {
+        "system": "Aquí no se calcula nada paso a paso en el tiempo. El recorrido de cada frente es x = U·t hasta las paredes, la base de nube una fórmula; el reloj de la página va acelerado, de modo que los frentes llegan a las paredes en pocos segundos, y el tiempo de las cifras es el real.",
+        "data": "La gravedad es la gravedad estándar, 9,80665 m/s²; el calor específico del aire seco, 1003,5 J/(kg·K), y la caída del punto de rocío, unos 1,8 K/km, proceden de la Wikipedia. Las densidades se siguen de la ley de los gases: a igual presión, la densidad va como 1/T.",
+        "check": "Las pruebas de la página calculan la gravedad reducida por segunda vez a partir de las densidades de las dos masas de aire, y comprueban que la temperatura y el punto de rocío del aire elevado se encuentran exactamente en la base de nube. El cálculo se hace en su navegador, con las mismas fórmulas que el motor de la página.",
+        "left_out": "Se omite: la suave pendiente de los frentes reales – un frente cálido sube aproximadamente 1 en 200, el frente del modelo es abrupto; la rotación de la Tierra, que guía los frentes reales; la mezcla en la interfaz, que en los experimentos frena la corriente unos pocos por ciento; la tapa – el aire real no tiene ninguna sobre el frente; la forma de las cabezas, que el dibujo solo sugiere; cuán húmedo es el aire cálido por encima del suelo – solo se sigue el aire del suelo; el calor que libera la condensación, por el que el aire de la nube se enfría más despacio; cuán gruesa se vuelve la nube; y lo que ocurre cuando los frentes llegan a las paredes."
+      }
+    },
+    "checks": {
+      "cases": {
+        "front": {
+          "froude": {
+            "title": "El frente de Benjamin: la mitad de rápido que la onda",
+            "setting": "El tiempo de la página: un canal de 2 km de profundidad, aire cálido de 20 °C junto a aire frío de 12 °C.",
+            "reads": "Politis y Priede: en el intercambio a toda la profundidad los frentes avanzan con el número de Froude 1/2, medido en C = √(2Hg·(ρ_k − ρ_w)/(ρ_k + ρ_w)); la solución conserva masa, cantidad de movimiento y energía. Benjamin: sin disipación la interfaz queda a media altura. Las densidades, de la ley de los gases, ρ = p/(R·T).",
+            "why": "Comprueba el factor ½ y la gravedad reducida: a igual presión, la diferencia de las densidades sobre su media es exactamente ΔT/T̄, así que la página da exactamente 0,5. Shin, Dalziel y Linden encuentran las corrientes reales unos pocos por ciento más lentas, por la mezcla."
+          },
+          "minute": {
+            "title": "El frente al cabo de un minuto",
+            "setting": "El tiempo de la página, el reloj un minuto después de levantar la compuerta.",
+            "reads": "Politis y Priede: el frente avanza a ½·C, C = √(2Hg·(ρ_k − ρ_w)/(ρ_k + ρ_w)); las densidades, de la ley de los gases.",
+            "why": "Comprueba el recorrido que muestra la página: 698,8 m tras 60 s.",
+            "step": "Un paso desde las fuentes: el frente avanza a velocidad constante, así que su recorrido tras el tiempo t es ½·C·t."
+          },
+          "lapse": {
+            "title": "El gradiente adiabático seco",
+            "setting": "Aire que sube sin estar saturado.",
+            "reads": "Wikipedia: Γ_d = −dT/dz = g/c_p = 9,8 °C/km, con c_p = 1003,5 J/(kg·K) para el aire seco.",
+            "why": "Comprueba lo rápido que se enfría el aire elevado en la página: 9,772 K/km, un 0,28 % por debajo del 9,8 redondeado."
+          },
+          "espy": {
+            "title": "125 m por grado",
+            "setting": "Aire cálido de 20 °C con un punto de rocío de 16 °C, 4 K por debajo.",
+            "reads": "Espy (según la Wikipedia): h_LCL = (T − T_d)/(Γ_d − Γ_dew) = 125·(T − T_d), con Γ_d de unos 9,8 K/km y Γ_dew de unos 1,8 K/km; exacta hasta aproximadamente un 1 %.",
+            "why": "Comprueba la base de nube de la página: 501,7 m para 4 K, 125,43 m por grado, un 0,35 % por encima de los 125 de Espy."
+          },
+          "lawrence": {
+            "title": "La parcela elevada de Lawrence",
+            "setting": "Aire de 15 °C con un 80 % de humedad relativa, su punto de rocío según la fórmula de Magnus 11,58 °C.",
+            "reads": "Lawrence (2005), tabla 3: una parcela de 15 °C y 80 % a 1013 hPa, elevada paso a paso, se satura a 429,3 m. El punto de rocío lo da la fórmula de Magnus con b = 17,625 y c = 243,04 °C.",
+            "why": "Comprueba la base de nube frente a un cálculo más exacto que la regla práctica: la página da 429,30 m; los 125 m por grado de Espy darían 427,8 m."
+          }
+        }
+      },
+      "symbols": {
+        "front_U": "velocidad de los frentes",
+        "front_C": "escala de velocidad de Politis y Priede",
+        "front_H": "profundidad del canal",
+        "front_rho": "densidades del aire frío (k) y del cálido (w)",
+        "front_p": "presión del aire, igual para ambos",
+        "front_R": "constante específica de los gases del aire seco",
+        "front_T": "temperatura absoluta del aire",
+        "front_x": "recorrido del frente desde la compuerta",
+        "front_t": "tiempo desde que se levantó la compuerta",
+        "front_Gamma_d": "gradiente adiabático seco",
+        "front_cp": "calor específico del aire seco a presión constante",
+        "front_h": "base de nube, el nivel de condensación por ascenso",
+        "front_Tair": "temperatura del aire en el suelo",
+        "front_Td": "punto de rocío en el suelo",
+        "front_Gamma_dew": "con qué rapidez baja el punto de rocío al subir el aire",
+        "front_RH": "humedad relativa",
+        "front_gamma": "magnitud auxiliar de la fórmula de Magnus",
+        "front_bc": "las constantes de Magnus, 17,625 y 243,04 °C"
+      }
+    }
+  }
+}

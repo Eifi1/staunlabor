@@ -14,7 +14,7 @@ belongs to 52 degrees), so its table is not used.
 Stull's examples give the slope of the pressure; a check sets the low's depth so
 that the slope is his where the parcel starts, 500 km out, and the latitude so
 that ``f`` is his. The page draws the browser port (``simulate/lows.ts``), held
-to this engine by ``engine-cases.json``.
+to this engine by ``simulate/cases``.
 """
 
 from __future__ import annotations

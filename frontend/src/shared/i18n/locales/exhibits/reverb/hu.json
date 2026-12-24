@@ -1,0 +1,169 @@
+{
+  "experiments": {
+    "reverb": {
+      "at": {
+        "clap": "Ön egy teremben áll, és egyet tapsol. A szobában szinte azonnal csend lesz. A templomban a hang még másodpercekig a levegőben marad.",
+        "hits": "A hang másodpercenként 343 métert repül felülettől felületig. Mindegyik, amelynek nekiütközik, elnyel belőle egy részt. Ami megmarad, azt halljuk utózengésnek.",
+        "question": "Tapsoljon, majd töltse meg a templomot emberekkel. Mi dönti el, meddig zeng?"
+      },
+      "view_hall": "A terem oldalról a hang pontjaival",
+      "view_decay": "Hogyan hal el a hang az idővel",
+      "view_fogg": "Sabine mérései az előadóteremben és a képlet",
+      "play": {
+        "title": "Egy taps a teremben",
+        "hint": "Tapsoljon, és nézze, ahogy a hang felülettől felületig repül és gyengül. Változtassa meg a méretet, a burkolatot és az embereket, majd tapsoljon újra.",
+        "clap": "Taps",
+        "before": "A taps előtt",
+        "rooms": "Terem",
+        "room_names": {
+          "church": "Templom",
+          "fifth": "Templom, ötször kisebb",
+          "hall": "Hangversenyterem, tele",
+          "living": "Szoba"
+        },
+        "people": "Emberek",
+        "people_hint": "Sabine szerint a közönség egy tagja annyit nyel el, mint 0,44 m² nyitott ablak. Akinek lent nincs helye, karzaton ül.",
+        "cushions": "Párnák",
+        "cushions_hint": "Sabine egy színház ülőpárnáit hordta be. 1 m² annyit nyel el, mint 0,8 m² nyitott ablak.",
+        "length_m": "Hosszúság",
+        "width_m": "Szélesség",
+        "height_m": "Magasság",
+        "walls": "Falak",
+        "ceiling": "Mennyezet",
+        "floor": "Padló",
+        "materials": {
+          "brick": "Tégla",
+          "plaster": "Gipsz léceken",
+          "wood": "Fa",
+          "carpet": "Szőnyeg",
+          "curtain": "Függöny",
+          "felt": "Filc"
+        },
+        "sabine": "utózengés, Sabine",
+        "eyring": "utózengés, Eyring",
+        "dots": "a pontok elhaltak",
+        "open": "ennyi nyitott ablakkal ér fel",
+        "surface": "az összes felület",
+        "path": "út két ütközés között",
+        "sound_hint": "512 Hz körüli zaj, amely annyi idő alatt hal el, amennyit Sabine képlete mond. Csak valós időben.",
+        "caption": "A terem oldalról, mindig akkorára rajzolva, amekkora elfér; az emberek mutatják a léptéket. Minden pont egy darab hang, és annál halványabb, minél többet veszített. Minél erősebb egy felület színe, annál többet nyel el.",
+        "status": {
+          "rings": "Sabine képlete szerint egy taps itt ennyi idő alatt csökken a milliomodrészére: {{time}} s. Addig a hang körülbelül {{hits}} alkalommal ütközik felületnek, másodpercenként {{rate}} alkalommal.",
+          "empty": "Az emberek nélkül ez {{time}} s volna.",
+          "soft": "Itt sok hang nyelődik el: Eyring képlete szerint {{time}} s.",
+          "full": "Itt több nyelődik el, mint amennyi felülete a teremnek van: Eyring képlete erre nem ad választ."
+        }
+      },
+      "chart": {
+        "level": "Szint, dB",
+        "time": "a taps óta eltelt idő",
+        "dots": "Pontok",
+        "caption": "Mennyi hang van még meg. −60 dB-nél az energia milliomodrésze marad; az utózengést eddig számítják."
+      },
+      "fogg": {
+        "seconds": "Időtartam, s",
+        "metres": "behordott párnák, m",
+        "read": "Sabine mérései",
+        "line": "az oldal képlete",
+        "caption": "Tizennégy mérés a 2740 m³-es előadóteremből. Hogy az üres terem mennyit nyel el, azt Sabine ugyanezekből a mérésekből határozta meg; a 0,161-es tényező a hang sebességéből adódik. A vonal legfeljebb 8 %-kal tér el. Sabine azt mérte, meddig hallható a hang; a képlet az egymilliomod részig számol. Ez nem egészen ugyanaz, és a vonal szinte mindenütt kissé magasabban fut."
+      },
+      "model": {
+        "intro": "A modell a hangot csak energiaként ismeri, amely a teremben repül, és minden ütközésnél veszít valamit. Egyetlen hangra érvényes, egy oktávval a középső C fölött (512 Hz): erre mérte meg Wallace Sabine 1900 körül, mennyit nyel el az egyes anyagok felülete.",
+        "path": "Két ütközés között a hang átlagosan a térfogat négyszeresét repüli, elosztva az összes felülettel.",
+        "path_numbers": "Az oldal templomában ez 10,6 m, tehát másodpercenként 32 ütközés. A bostoni könyvtár egyik előadótermére Sabine 7,8 és 8,0 m közötti értéket kapott; egy ugyanolyan térfogatú és arányú téglatest 7,8 m-t ad.",
+        "open": "Minden felület annyit számít, mint egy nyitott ablak, amely ugyanannyi hangot enged ki. Ehhez jönnek az emberek és a párnák; ahol emberek ülnek, ott az alattuk lévő padló nem számít.",
+        "open_numbers": "Az üres templom felülete 1896 m², és annyit nyel el, mint 66 m² nyitott ablak. 200 ember 82 m²-t ad hozzá, többet, mint az egész templom.",
+        "sabine": "Az utózengés addig tart, amíg az energia milliomodrésze marad (60 dB). Nő a térfogattal, és csökken mindentől, ami elnyel.",
+        "sabine_numbers": "Az üres templom 12,2 s-ig zeng, 200 emberrel 5,5 s-ig.",
+        "eyring": "Sabine úgy számol, mintha az energia folyamatosan szivárogna el. Carl Eyring 1930-ban ütközéseket számolt: mindegyiknél az 1 − ᾱ rész marad meg. Az ő ideje mindig rövidebb.",
+        "eyring_numbers": "Az üres templomban ez keveset változtat, 12,2 s helyett 12,0 s. A teli hangversenyteremben 2,3 s helyett 2,0 s, egy csupa filc teremben 0,22 s helyett 0,11 s.",
+        "real": "A valódi termek eltérnek ettől. Egy későbbi táblázat a léceken lévő gipszre 500 Hz-nél 0,10-et ad Sabine 0,034-es értéke helyett; ezzel az üres templom rövidebb ideig zengene. A bostoni hangversenyteremre Sabine az építés előtt 2,31 s-ot számolt ki; a Georgia State University HyperPhysics oldalai ma 1,8 s-ot adnak meg."
+      },
+      "computed": {
+        "why": "Miért éppen 4V/S? Egy téglatestben a hang minden irányba egyforma gyakran repül. Két, egymástól L távolságra lévő falnak annál gyakrabban ütközik, minél egyenesebben tart feléjük; az összes irányra átlagolva ez c/L fele.",
+        "rate": "Másodpercenként ennyiszer ütközik a hang felületnek: a három falpár összeadva.",
+        "count": "Emellett az oldal számlál is, az időre vonatkozó képlet nélkül. Minden pont minden ütközésnél megtartja az 1 − α részt. A hang akkor halt el, amikor az összes pontnak együtt a milliomodrésze maradt.",
+        "dots": "A pontok a tapstól minden irányba indulnak, egyenesen repülnek, és minden felületről véletlen irányba távoznak, mint egy érdes falról. 240 van megrajzolva; a sokat elnyelő termekben az oldal akár tízszer ennyivel számol.",
+        "mixed": "Az üres templomban 12,1 s után halnak el, ahogy a képletek mondják. A teli hangversenyteremben már 1,7 s után; a véletlen ezt néhány tizeddel eltolja. Ott szinte csak a padló nyel el, és a hang nincs egyenletesen elkeveredve, ahogy mindkét képlet feltételezi. A tükörsima falak az ellenkezőjét tennék: egy számításban ugyanerre az üres templomra a hang 25 s-ig marad, mert egy része sokáig hosszában repül.",
+        "left_out": "Nincs a modellben: más hangmagasságok, a levegő, amely nagyon nagy termekben és magas hangoknál szintén elnyel, az ablakok, oszlopok és mellékhajók, az egyes visszhangok és a kis szobák saját hangjai."
+      },
+      "sweet": {
+        "trick": "Egy templom kemény és nagy. Ez két különböző dolog. Hogy miből van a terem, az dönti el, hány ütközést él túl a hang. Hogy mekkora, az dönti el, mennyi idő telik el egyik ütközéstől a másikig.",
+        "numbers": "Az üres templomban és ugyanabban a templomban ötször kisebben egyaránt 395 ütközés kell. A nagyban 31 ezredmásodperc telik el közöttük, a kicsiben 6,2. Ezért zeng az egyik 12,2 s-ig, a másik 2,4 s-ig.",
+        "sabine": "Ezt Wallace Sabine fedezte fel 1895-től a Harvard Egyetemen. Éjjelente orgonasíppal és órával mérte, meddig hallható egy hang egy előadóteremben, és egy színház ülőpárnáit hordta be: párnák nélkül 5,61 s, 242 méternyi párnával 2,22 s."
+      },
+      "symbols": {
+        "l": "átlagos út két ütközés között",
+        "V": "a terem térfogata",
+        "S": "az összes felület együtt",
+        "A": "ugyanannyit elnyelő nyitott ablak",
+        "alpha": "az i felület által elnyelt rész",
+        "Si": "az i felület nagysága",
+        "N": "az emberek száma",
+        "K": "a párnák felülete",
+        "T": "utózengési idő Sabine szerint",
+        "c": "a hang sebessége, 343 m/s",
+        "TE": "utózengési idő Eyring szerint",
+        "abar": "egy felület által átlagosan elnyelt rész",
+        "n": "ütközések másodpercenként",
+        "LWH": "hosszúság, szélesség és magasság",
+        "E": "az energia még meglévő része",
+        "M": "a pontok száma",
+        "nk": "a k pont ütközései a t időpontig",
+        "akj": "a j ütközésnél elnyelt rész"
+      }
+    },
+    "checks": {
+      "cases": {
+        "reverb": {
+          "gewandhaus": {
+            "title": "A lipcsei Gewandhaus: 2,30 s",
+            "setting": "38 × 19 × 15,8 m, gipsz léceken, fapadló, 1597 ember.",
+            "reads": "A Gewandhausra közönséggel és zenekarral Sabine 2,30 s-ot számol ki.",
+            "why": "Sabine képletét ellenőrzi egy teli termen. Az oldal 2,33 s-ot ad: Sabine mért 0,164-es értéke helyett 0,161-gyel és egy téglatesttel számol."
+          },
+          "boston": {
+            "title": "Boston, az építés előtt kiszámítva: 2,31 s",
+            "setting": "39,5 × 22,8 × 20,3 m, falak, mintha téglából volnának (Sabine téglára vitt gipsze ugyanannyit nyel el), gipszmennyezet, fapadló, 2659 ember.",
+            "reads": "Az új bostoni hangversenyteremre Sabine 2,31 s-ot jósol.",
+            "why": "Ugyanezt ellenőrzi egy nagyobb termen. A magasság úgy van megválasztva, hogy a térfogat a színpaddal együtt stimmeljen; az oldal 2,33 s-ot ad."
+          },
+          "path": {
+            "title": "Az út két ütközés között: 7,8 m",
+            "setting": "23,4 × 11,7 × 7,8 m, üres.",
+            "reads": "Méréseiből Sabine 7,8, 8,0 és 8,0 m átlagos útra következtet.",
+            "why": "Az átlagos utat ellenőrzi egy olyan teremben, amelynek térfogata és arányai az ő előadóterméével egyeznek. Az oldal 7,80 m-t ad."
+          },
+          "cube": {
+            "title": "Egy téglakocka: 10,74 s",
+            "setting": "10 × 10 × 10 m, csupa tégla.",
+            "reads": "Az utózengési idő 0,1611 s/m szorozva a térfogattal, osztva a felület és az elnyelési tényező szorzatával.",
+            "why": "A képletet ellenőrzi egyetlen anyagból álló termen. Kézzel: 0,1611 · 1000 / (600 · 0,025) = 10,74 s."
+          },
+          "felt": {
+            "title": "Egy filcterem: 0,112 s",
+            "setting": "10 × 8 × 4 m, csupa filc.",
+            "reads": "Eyring képletében az a elnyelési tényező helyén a −ln(1 − a) logaritmus áll.",
+            "why": "Eyring idejét ellenőrzi ott, ahol erősen eltér Sabine idejétől. Kézzel: 0,161 · 320 / (304 · 1,514) = 0,112 s."
+          },
+          "twice": {
+            "title": "Kétszer akkora: kétszer olyan sokáig",
+            "setting": "20 × 20 × 20 m, csupa tégla.",
+            "reads": "Az átlagos út a terem méreteivel nő; az anyag ugyanaz marad.",
+            "why": "Az oldal trükkjét ellenőrzi. Kézzel: 2 · 10,74 s = 21,48 s.",
+            "step": "Egyetlen forrás sem írja így. A kétszeres hosszúság, szélesség és magasság nyolcszoros térfogatot és négyszeres felületet ad, tehát V/S kétszeresét."
+          }
+        }
+      },
+      "symbols": {
+        "reverb_T": "utózengési idő Sabine szerint",
+        "reverb_V": "a terem térfogata",
+        "reverb_A": "ugyanannyit elnyelő nyitott ablak",
+        "reverb_l": "átlagos út két ütközés között",
+        "reverb_S": "az összes felület együtt",
+        "reverb_TE": "utózengési idő Eyring szerint",
+        "reverb_a": "a felület által elnyelt rész"
+      }
+    }
+  }
+}

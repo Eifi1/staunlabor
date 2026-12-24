@@ -1,0 +1,196 @@
+{
+  "experiments": {
+    "xylophone": {
+      "at": {
+        "run": "Eine schräge Bahn, quer darauf Klangstäbe aus Holz. Lässt man oben eine Kugel los, rollt sie über die Stäbe und schlägt einen nach dem anderen an.",
+        "bars": "Jeder Stab klingt in seinem eigenen Ton: je kürzer und je dicker, desto höher. Seine Obertöne liegen nicht beim Doppelten und Dreifachen wie bei einer Saite – ausser er ist unten ausgehöhlt wie die Stäbe von Xylophon und Marimba.",
+        "question": "Wer die Stäbe richtig ordnet, hört eine Melodie. Doch wie viel kürzer muss ein Stab sein, um eine Oktave höher zu klingen?"
+      },
+      "view_bar": "Der Stab von der Seite, mit der Biegung jeder Schwingung",
+      "view_run": "Die Bahn von oben und von der Seite",
+      "view_spectrum": "Die drei Töne des Stabs",
+      "view_trick": "Wie der Unterschnitt die Obertöne verschiebt",
+      "play": {
+        "title": "Die Klangstäbe auf der Bahn",
+        "hint": "Tippen Sie auf den Stab, um ihn dort anzuschlagen, und auf einen Stab der Bahn, um ihn eine Stufe höher zu stellen. Dann lassen Sie die Kugel los.",
+        "strike": "Anschlagen",
+        "roll": "Kugel loslassen",
+        "caption": "Links der Stab von der Seite, der Länge nach massstäblich, seine Dicke 2.5-fach: unten der Unterschnitt, oben die Biegung jeder Schwingung, so weit sie jetzt ausschlägt, stark übertrieben (der Grundton dick); die Dreiecke: die Schnüre auf den Knoten des Grundtons. Rechts die Bahn von oben, ihre acht Stäbe im selben Massstab, nummeriert nach ihrer Stufe der Tonleiter und hell, solange sie klingen; darunter die Bahn von der Seite.",
+        "length": "Länge des Stabs",
+        "length_hint": "Die Seite beginnt bei 40 cm: 595.3 Hz. Die zweite Marke, 28.28 cm, klingt eine Oktave höher. Aus diesem Stab baut die Bahn ihre acht, je kürzer für einen höheren Ton.",
+        "thickness": "Dicke des Stabs",
+        "thickness_hint": "Die Seite beginnt bei 2 cm. Doppelt so dick klingt eine Oktave höher. Höchstens so dick, dass der kürzeste Stab der Bahn noch fünfmal so lang wie dick ist.",
+        "depth": "Tiefe des Unterschnitts",
+        "depth_hint": "Wie viel der Dicke in der Mitte weggenommen ist; 0 heisst ungeschnitten.",
+        "width": "Breite des Unterschnitts",
+        "width_hint": "Welchen Teil der Länge der Schnitt überspannt, eine Parabel quer über die Mitte.",
+        "tune_xylophone": "Wie ein Xylophon: 1 : 3 : 6",
+        "tune_marimba": "Wie eine Marimba: 1 : 4 : 9",
+        "uncut": "Ohne Unterschnitt",
+        "octave": "Eine Oktave höher",
+        "at": "Wo angeschlagen wird, Anteil der Länge",
+        "at_hint": "Die Seite beginnt in der Mitte, wo auch die Kugel trifft. Die Marke bei 22.4 % ist ein Knoten des Grundtons: Dort angeschlagen, fehlt er.",
+        "tunes": {
+          "scale": "Tonleiter",
+          "jacques": "Bruder Jakob"
+        },
+        "slope": "Neigung der Bahn",
+        "slope_hint": "Die Seite beginnt bei 3°. Je steiler, desto schneller rollt die Kugel und desto rascher die Melodie.",
+        "fundamental": "Grundton",
+        "second": "Zweiter Ton",
+        "third": "Dritter Ton",
+        "times": "{{ratio}} × Grundton",
+        "octave_length": "Länge eine Oktave höher",
+        "node": "Knoten des Grundtons",
+        "decay": "Abklingzeit, Grundton",
+        "tune_length": "Letzter Stab nach",
+        "speed": "Kugel am letzten Stab",
+        "sound_hint": "Spielt die drei Töne des zuletzt angeschlagenen Stabs und des Stabs davor, so laut, wie sie jetzt ausschlagen; ein Ton über 4 kHz bleibt stumm.",
+        "status": {
+          "rolling": "Die Kugel rollt auf den ersten Stab zu.",
+          "struck": "Die Kugel trifft Stab {{k}} (Stufe {{step}}) nach {{t}} s, mit {{v}} m/s.",
+          "middle": "In der Mitte angeschlagen: Grundton {{hz}} Hz, die Obertöne beim {{second}}- und {{third}}-fachen. Der zweite schweigt: Er hat in der Mitte einen Knoten.",
+          "bar": "Bei {{at}} % der Länge angeschlagen: Grundton {{hz}} Hz, die Obertöne beim {{second}}- und {{third}}-fachen."
+        }
+      },
+      "spectrum": {
+        "axis": "× Grundton",
+        "caption": "Die drei Töne des Stabs über seinem Grundton, jeder so hoch, wie er jetzt ausschlägt; gestrichelt die ganzen Vielfachen, auf denen die Obertöne einer Saite liegen."
+      },
+      "trick": {
+        "axis_depth": "Tiefe des Unterschnitts",
+        "axis_ratio": "× Grundton",
+        "caption": "Der zweite und der dritte Ton über dem Grundton, je tiefer der Schnitt über 60 % der Länge geht; gestrichelt die ganzen Vielfachen 3, 4, 6, 9 und 10, auf die Xylophon und Marimba gestimmt werden."
+      },
+      "model": {
+        "intro": "Der Stab der Seite ist aus Honduras-Palisander (22 GPa, 1025 kg/m³), 40 cm lang und 2 cm dick. Er liegt auf zwei Schnüren und ist an beiden Enden frei: ein Balken, der sich biegt.",
+        "beam": "Die Balkengleichung von Euler und Bernoulli: Die Biegesteifigkeit E·I zieht den Stab zurück, seine Masse μ je Meter hält ihn in Bewegung. Wo er unten ausgehöhlt ist, sind beide kleiner. An beiden freien Enden wirken weder Biegemoment noch Querkraft.",
+        "tones": "Ohne Unterschnitt erfüllen nur bestimmte Werte λ_n alle vier Bedingungen, jeder mit seiner eigenen Frequenz. Für einen rechteckigen Stab der Dicke t ist I/A = t²/12.",
+        "roots": "Die ersten Lösungen sind λ₁ = 4.7300, λ₂ = 7.8532 und λ₃ = 10.9956. Die Obertöne liegen also beim 2.7565- und 5.4039-fachen des Grundtons, nicht beim Doppelten und Dreifachen wie bei einer Saite. Beim Stab der Seite sind das 595.3, 1640.9 und 3216.8 Hz. Der Ton steigt mit der Dicke und fällt mit dem Quadrat der Länge.",
+        "octave": "Die Länge eine Oktave höher, und die Längen einer Tonleiter: s Halbtöne höher heisst 2^(s/12)-mal die Frequenz, also 2^(−s/24)-mal die Länge.",
+        "nodes": "Eine Oktave höher braucht also nicht die halbe Länge wie eine Saite, sondern L/√2: 28.28 statt 40 cm, 29.3 % kürzer. Doppelt so dick tut es auch: 1190.6 Hz. Die acht Stäbe der Bahn reichen so von 40.00 bis 28.28 cm. Der Grundton steht 22.4 % von jedem Ende still, beim Stab der Seite 8.97 cm; dort liegt der Stab auf seinen Schnüren. Der zweite Ton hat Knoten bei 13.2, 50 und 86.8 %, der dritte bei 9.4, 35.6, 64.4 und 90.6 %.",
+        "cut": "Der Unterschnitt: eine Parabel quer über die Mitte, in der Mitte d der Dicke tief und c der Länge breit, wie Orduña-Bustamante (1991) ihn annimmt.",
+        "tuning": "Der Schnitt nimmt dem Stab Steifigkeit in der Mitte, wo sich der Grundton am stärksten biegt: Der Grundton sinkt mehr als die Obertöne. Richtig geschnitten, steht der zweite Ton beim 3- und der dritte beim 6-fachen des Grundtons, wie beim Xylophon; oder der zweite beim 4-fachen, zwei Oktaven höher, wie bei der Marimba. Die Seite sucht dafür Tiefe und Breite: 16.1 % und 53.8 % für 1 : 3 : 6, 52.8 % und 47.5 % für 1 : 4 : 9; der Stab der Seite klingt dann mit 506.9 und 299.5 Hz. Die 10, auf die Marimbabauer den dritten Ton stimmen, erreicht eine Parabel nicht: Auf 1 : 4 gestimmt, steht der dritte Ton höchstens beim 9.40-fachen, bei einer Breite um 70 %.",
+        "blow": "Ein kurzer Schlag an der Stelle ξ₀ gibt jeder Schwingung so viel Energie, wie sie dort selbst ausschlägt, im Quadrat. Danach schrumpft jeder Ausschlag in jeder Schwingung um das logarithmische Dekrement δ. Für den Grundton eines Palisanderstabs zeigen Murata, Matsumoto und Nakamura (2023) etwa 0.008 (aus ihrer Abbildung gelesen); dass jede Schwingung dasselbe δ hat, ist angenommen – ihr dritter Ton verlor pro Schwingung etwa neunmal so viel.",
+        "blow_numbers": "In der Mitte angeschlagen, bekommt der zweite Ton nichts: Er biegt sich links nach oben und rechts nach unten und hat in der Mitte einen Knoten. Der dritte schlägt dort sogar weiter aus als der Grundton, 1 zu 0.85. Am Ende angeschlagen, bekommen alle drei gleich viel; auf dem Knoten des Grundtons fehlt der Grundton. Die Ausschläge fallen in 0.210, 0.076 und 0.039 s auf 1/e; nach 1.45 s ist der Grundton 60 dB leiser.",
+        "run": "Die Kugel rollt, ohne zu gleiten: Ein Teil ihrer Lageenergie geht in die Drehung, und sie beschleunigt nur mit 5/7 dessen, was sie gleitend täte (eine Vollkugel hat das Trägheitsmoment 2/5·m·r²).",
+        "numbers": "Auf der Bahn der Seite, 3° geneigt, die Stäbe 6 cm auseinander und der erste 6 cm unter dem Start, sind das 0.367 m/s². Die Kugel trifft die Stäbe nach 0.57 bis 1.62 s, zuerst 0.24 s, zuletzt 0.10 s auseinander: Die Melodie wird schneller. Am letzten Stab, 2.51 cm tiefer, rollt sie mit 0.59 m/s."
+      },
+      "computed": {
+        "system": "Jede Schwingung des Stabs ist eine Lösung der Balkengleichung mit freien Enden, und es gibt sie nur für bestimmte ω: ein Eigenwertproblem. Die Seite zerlegt den Stab in Stücke gleichen Querschnitts, die zwei ungeschnittenen Enden und den Schnitt in 100 Scheiben, jede mit dem Mittel von h und von h³ über sie.",
+        "krylov": "In einem Stück mit festem E·I und μ ist die Lösung eine Summe von cosh, sinh, cos und sin: Die Krylov-Funktionen tragen Auslenkung, Neigung, Biegemoment und Querkraft genau über das Stück.",
+        "solved": "Am ersten Ende ist der Stab frei (M = V = 0); die Seite trägt zwei Anfänge, (w₀, w₀′) = (1, 0) und (0, 1), über alle Stücke. Auch das zweite Ende ist frei, wo die Determinante ihrer M und V null wird: Die Seite sucht diese λ in Vierteln ab und halbiert, bis sich das Intervall nicht mehr halbieren lässt. Die Form jeder Schwingung kommt aus demselben Durchgang, so skaliert, dass ihr Quadrat, mit der Masse gewichtet, im Mittel 1 ist. Die Schnitte für 1 : 3 : 6 und 1 : 4 : 9 findet das Newton-Verfahren in Tiefe und Breite.",
+        "drawing": "Im Browser läuft dieselbe Rechnung (simulate/xylophone.ts), an den Fällen des Servers geprüft. Die rollende Kugel und das Abklingen sind geschlossene Formeln; es gibt keine Zeitschleife.",
+        "left_out": "Weggelassen: Schub und Drehträgheit, die bei einem dicken Stab die Obertöne senken (Murata und Kollegen massen den dritten Ton ihres rechteckigen Palisanderstabs beim 4.8-fachen des Grundtons); die Breite des Stabs und seine Drillschwingungen; die Schnüre und das Resonanzrohr darunter; wie gut jede Schwingung ihren Schall an die Luft gibt; die Dauer des Schlags und ein Rückprall der Kugel; die Stösse, die die Kugel auf den Stäben abbekommt, und ihr Rollwiderstand."
+      },
+      "sweet": {
+        "trick": "Ein Stab ist keine Saite. Eine Saite zieht ihre Spannung zurück, und jede ihrer Schwingungen passt ganze Halbwellen hinein: Die Obertöne liegen beim Doppelten, Dreifachen. Den Stab zieht seine eigene Biegesteifigkeit zurück, und die wirkt umso stärker, je kürzer die Welle ist: Die Frequenz wächst mit dem Quadrat der Wellenzahl. Darum braucht die Oktave nur L/√2, und darum liegen die Obertöne beim 2.76- und 5.40-fachen.",
+        "numbers": "Wer unten aushöhlt, macht den Stab dort weich, wo sich der Grundton am meisten biegt: Der Grundton sinkt, die Obertöne weniger. Mit der Tiefe des Schnitts klettern sie über die ganzen Zahlen – zuerst trifft der zweite Ton die 3, dann die 4. Das Bild zeigt es für einen Schnitt über 60 % der Länge."
+      },
+      "symbols": {
+        "E": "Elastizitätsmodul des Holzes",
+        "I": "Flächenträgheitsmoment des Querschnitts",
+        "w": "Auslenkung des Stabs",
+        "x": "Ort entlang des Stabs",
+        "omega": "Kreisfrequenz der Schwingung",
+        "mu": "Masse je Meter Stab",
+        "L": "Länge des Stabs",
+        "lambda": "Eigenwert der n-ten Schwingung, β_n·L",
+        "fn": "Frequenz der n-ten Schwingung",
+        "t": "Dicke des Stabs, wo er nicht geschnitten ist",
+        "rho": "Dichte des Holzes",
+        "Loct": "Länge, die eine Oktave höher klingt",
+        "s": "Halbtöne über dem tiefsten Ton",
+        "Ls": "Länge für s Halbtöne höher",
+        "fs": "Frequenz s Halbtöne höher",
+        "h": "Dicke des Stabs an der Stelle x",
+        "d": "Tiefe des Schnitts in der Mitte, Anteil der Dicke",
+        "u": "Ort im Schnitt, von −1 bis 1",
+        "c": "Breite des Schnitts, Anteil der Länge",
+        "En": "Energie der n-ten Schwingung nach dem Schlag",
+        "phi": "Form der n-ten Schwingung",
+        "xi0": "Ort des Schlags, Anteil der Länge",
+        "an": "Ausschlag der n-ten Schwingung",
+        "delta": "Logarithmisches Dekrement, je Schwingung",
+        "a": "Beschleunigung der Kugel entlang der Bahn",
+        "g": "Fallbeschleunigung",
+        "alpha": "Neigung der Bahn",
+        "tk": "Zeit, zu der die Kugel den k-ten Stab trifft",
+        "sk": "Weg der Kugel vom Start bis zum k-ten Stab",
+        "v": "Geschwindigkeit der Kugel am k-ten Stab",
+        "drop": "Höhe, die die Kugel bis zum k-ten Stab fällt",
+        "w0": "Auslenkung und Neigung am Anfang eines Stücks",
+        "M": "Biegemoment am Anfang eines Stücks",
+        "V": "Querkraft am Anfang eines Stücks",
+        "S": "Krylov-Funktionen von β·x",
+        "beta": "Wellenzahl der Biegung im Stück"
+      }
+    },
+    "checks": {
+      "cases": {
+        "xylophone": {
+          "fundamental": {
+            "title": "Der Grundton des Stabs: 595.277 Hz",
+            "setting": "Der Stab der Seite: Palisander, 40 cm lang, 2 cm dick, ohne Unterschnitt, in der Mitte angeschlagen.",
+            "reads": "Ein Balken ohne Auflager hat frei–freie Schwingungen, wo cosh(β_nL)·cos(β_nL) − 1 = 0; die ersten Wurzeln sind β₁L = 1.50562π, β₂L = 2.49975π, β₃L = 3.50001π. Die erste Kreisfrequenz ist ω₁ = (22.3733/L²)·√(EI/μ). Ein Rechteck der Breite b und Höhe h hat I = b·h³/12. Honduras-Palisander: 1025 kg/m³, Elastizitätsmodul 22 GPa.",
+            "why": "Prüft den Grundton der Seite an der Formel der Quelle, mit den Werten des Holzes. Von Hand: 22.3733/(2π · 0.4²) · 0.02 · √(22·10⁹/(12 · 1025)) = 595.277 Hz."
+          },
+          "second": {
+            "title": "Der zweite Ton: das 2.75653-fache",
+            "setting": "Der Stab der Seite, am Ende angeschlagen, wo der zweite Ton am weitesten ausschlägt.",
+            "reads": "Die Wurzeln β₁L = 1.50562π und β₂L = 2.49975π; die Frequenz wächst mit β².",
+            "why": "Prüft, dass die Seite die Wurzeln richtig findet: Der zweite Ton liegt nicht beim Doppelten wie bei einer Saite. Von Hand: (2.49975/1.50562)² = 2.75653."
+          },
+          "third": {
+            "title": "Der dritte Ton: das 5.40391-fache",
+            "setting": "Der Stab der Seite, in der Mitte angeschlagen, wo der dritte Ton am weitesten ausschlägt.",
+            "reads": "Die Wurzeln β₁L = 1.50562π und β₃L = 3.50001π.",
+            "why": "Der Oberton, den man hört, wenn die Kugel den Stab in der Mitte trifft. Von Hand: (3.50001/1.50562)² = 5.40391, nicht 3 wie bei einer Saite."
+          },
+          "node": {
+            "title": "Der Knoten des Grundtons: 22.4 % vom Ende",
+            "setting": "Der Stab der Seite, auf dem Knoten des Grundtons angeschlagen: Der Grundton fehlt.",
+            "reads": "Die Löcher für die Schnüre eines Vibraphonstabs liegen ungefähr an den Knoten; bei einem gleichmässigen Stab 22.4 % von jedem Ende. Murata und Kollegen hängten ihre 300 mm langen Stäbe 67 mm vom Ende auf, am Knoten der Biegeschwingung.",
+            "why": "Prüft die Form des Grundtons: Der Stab der Seite steht bei 0.22416 seiner Länge still, 0.07 % neben den 22.4 % der Quelle; erlaubt ist ihre Rundung auf drei Stellen."
+          },
+          "cut": {
+            "title": "Ausgehöhlt rund eine Oktave tiefer: 0.493 gegen gemessene 0.521",
+            "setting": "Die Stäbe von Murata und Kollegen, 30 cm lang und 2 cm dick, in der Mitte 10 mm tief ausgehöhlt; auf der Seite eine Parabel derselben Tiefe und Spannweite: 50 % tief, 66.33 % breit.",
+            "reads": "Stäbe von 300 × 40 × 20 mm, beim Xylophon-Typ die Mitte bogenförmig auf 10 mm ausgehöhlt, Krümmungsradius 500 mm. Gemessen: der rechteckige Palisanderstab 925.2 Hz, der ausgehöhlte 481.6 Hz. Orduña-Bustamante nimmt den Unterschnitt als Parabel mit Tiefe und Breite.",
+            "why": "Prüft an einer Messung, wie stark der Schnitt den Grundton senkt. Die Seite gibt 0.493, gemessen sind 481.6/925.2 = 0.521: 5.3 % darunter. Erlaubt sind 10 %, denn die Seite rechnet den dicken Stab als dünnen Balken; das eigene Finite-Elemente-Modell der Autoren gab 453.3/906.6 = 0.500.",
+            "step": "Der Bogen mit Radius 500 mm und 10 mm Tiefe spannt 2·√(2 · 500 · 10 − 10²) = 199 mm, 0.6633 der Länge; die Seite setzt für ihn eine Parabel derselben Tiefe und Spannweite. Keine Quelle rechnet diesen Stab so."
+          },
+          "rolling": {
+            "title": "Die Kugel am letzten Stab: 0.59324 m/s",
+            "setting": "Die Bahn der Seite: 3° geneigt, der letzte von acht Stäben 48 cm unter dem Start.",
+            "reads": "Rollt ein Körper ohne zu gleiten eine schiefe Ebene hinab, beschleunigt er mit a = g·sin θ/(1 + (r_g/r)²). Eine Vollkugel hat I = (2/5)·m·r².",
+            "why": "Prüft die rollende Kugel: Mit (r_g/r)² = 2/5 ist a = 9.80665 · sin 3°/1.4 = 0.36660 m/s², und aus der Ruhe nach 0.48 m ist v = √(2 · 0.36660 · 0.48) = 0.59324 m/s.",
+            "step": "Aus gleichmässiger Beschleunigung aus der Ruhe folgt v = √(2·a·s); die Quellen geben a, nicht v."
+          }
+        }
+      },
+      "symbols": {
+        "xylophone_f1": "Grundton des Stabs",
+        "xylophone_L": "Länge des Stabs",
+        "xylophone_E": "Elastizitätsmodul des Holzes",
+        "xylophone_I": "Flächenträgheitsmoment des Querschnitts",
+        "xylophone_mu": "Masse je Meter Stab",
+        "xylophone_b": "Breite des Stabs",
+        "xylophone_t": "Dicke des Stabs",
+        "xylophone_fn": "Frequenz der n-ten Schwingung",
+        "xylophone_betaL": "Lösung der Bedingung cosh βL · cos βL − 1 = 0",
+        "xylophone_x1": "Erster Knoten des Grundtons, vom Ende an",
+        "xylophone_farch": "Grundton des ausgehöhlten Stabs, gemessen",
+        "xylophone_frect": "Grundton des rechteckigen Stabs, gemessen",
+        "xylophone_c": "Breite der Parabel, Anteil der Länge",
+        "xylophone_R": "Krümmungsradius des Bogens",
+        "xylophone_dd": "Tiefe des Bogens",
+        "xylophone_v": "Geschwindigkeit der Kugel",
+        "xylophone_a": "Beschleunigung der Kugel entlang der Bahn",
+        "xylophone_s": "Weg der Kugel aus der Ruhe",
+        "xylophone_theta": "Neigung der Bahn",
+        "xylophone_rg": "Trägheitsradius der Kugel über ihren Radius"
+      }
+    }
+  }
+}

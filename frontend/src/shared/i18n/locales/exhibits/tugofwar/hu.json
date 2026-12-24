@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "tugofwar": {
+      "at": {
+        "ice": "Két ember áll egymással szemben a jégen, és egy kötelet tart. Az egyik kézről kézre behúzza, a másik csak kapaszkodik bele. Ki csúszik?",
+        "page": "Itt a bal oldali ember 40 kg-os, a jobb oldali 80 kg-os, és 9 m kötél van köztük. Ön dönti el, ki húz és mekkora erővel, milyen nehezek ők ketten, és min állnak: teljesen súrlódásmentes jégen, korcsolyán, cipőben jégen vagy fán."
+      },
+      "view_ice": "Két ember, köztük egy kötél, a talaj alatt a két végén egyforma húzás, valamint a közös tömegközéppontjuk és a megcsúszott utak",
+      "view_way": "A két ember helye az idő függvényében a találkozásig; szaggatva a közös tömegközéppont",
+      "view_spot": "A találkozási pont a húzóerő függvényében: súrlódás nélkül mindig 6 m-nél, súrlódással távolabb a könnyebbtől",
+      "scene": {
+        "center": "közös tömegközéppont",
+        "way": "csúszott: {{way}}"
+      },
+      "floors": {
+        "smooth": "súrlódásmentes jég",
+        "skates": "korcsolya jégen",
+        "shoes_ice": "cipő jégen",
+        "wood": "cipő fán"
+      },
+      "chart": {
+        "axis_place": "hely, m a bal kezdőhelytől",
+        "axis_time": "idő {{s}} s-ig",
+        "caption": "Hol van a két ember a találkozásig; szaggatva a közös tömegközéppontjuk. Ha senki sem csúszik, a vonalak vízszintesek maradnak."
+      },
+      "spot": {
+        "axis_place": "találkozás, m a könnyebbtől",
+        "axis_pull": "húzás {{n}} N-ig",
+        "caption": "Hol találkozik 40 kg és 80 kg 9 m kötélnél. Súrlódás nélkül mindig 6 m-nél. Súrlódással a pont távolabb van a könnyebbtől, és erős húzásnál 6 m felé tart; gyenge húzásnál csak a könnyebb csúszik, mind a 9 m-t."
+      },
+      "play": {
+        "title": "Húzza össze a két embert",
+        "hint": "A bal oldali húz, a jobb oldali csak kapaszkodik. Tippelje meg, hol találkoznak, majd indítsa el. Utána húzzon a jobb oldali. Végül állítsa mindkettőt fára.",
+        "hauler": "Ki húzza be a kötelet?",
+        "haulers": {
+          "left": "Bal",
+          "both": "Mindkettő",
+          "right": "Jobb"
+        },
+        "pull": "Húzás a kötélben",
+        "pull_hint": "A két végén egyformán hat. Annak is ekkora erővel kell tartania, aki csak kapaszkodik.",
+        "slip": "Húzás, amíg valaki megcsúszik",
+        "left_kg": "Tömeg balra",
+        "right_kg": "Tömeg jobbra",
+        "floor_left": "A láb alatt balra",
+        "floor_right": "A láb alatt jobbra",
+        "gap": "Kötél kettejük között",
+        "caption": "A talaj alatti nyilak az egyes emberekre ható húzást mutatják: mindig egyforma hosszúak. Aki kötelet húz be, annak a háta mögött tekercsben áll.",
+        "status": {
+          "ready_left": "A bal oldali {{pull}} N-nal húz, a jobb oldali csak kapaszkodik. Hol találkoznak?",
+          "ready_both": "Mindketten húzzák be a kötelet, a húzás benne {{pull}} N. Hol találkoznak?",
+          "ready_right": "A jobb oldali {{pull}} N-nal húz, a bal oldali csak kapaszkodik. Hol találkoznak?",
+          "slide_both": "Mindketten egymás felé csúsznak.",
+          "slide_left": "Csak a bal oldali csúszik, jobbra tart a láb.",
+          "slide_right": "Csak a jobb oldali csúszik, balra tart a láb.",
+          "met_smooth": "A bal oldali {{left}} m-t csúszott, a jobb oldali {{right}} m-t. A közös tömegközéppontjukban találkoznak, és az nem mozdult el.",
+          "met_ground": "A bal oldali {{left}} m-t csúszott, a jobb oldali {{right}} m-t. Induláskor a közös tömegközéppontjuk {{center}} m-re volt a bal helytől.",
+          "met_left": "A bal oldali végigcsúszta mind a {{gap}} m-t, jobbra tartott a láb.",
+          "met_right": "A jobb oldali végigcsúszta mind a {{gap}} m-t, balra tartott a láb.",
+          "stuck": "{{pull}} N-nál senki sem csúszik: balra {{hold_left}} N-ig, jobbra {{hold_right}} N-ig tart a láb."
+        },
+        "tiles": {
+          "time": "Idő a találkozásig",
+          "center": "Tömegközéppont induláskor, balról",
+          "speed_left": "Bal oldali sebesség a találkozáskor",
+          "speed_right": "Jobb oldali sebesség a találkozáskor",
+          "energy_left": "Bal oldali mozgási energia",
+          "energy_right": "Jobb oldali mozgási energia",
+          "work_left": "A bal kezek munkája",
+          "work_right": "A jobb oldali kezek munkája",
+          "heat": "Súrlódási hő",
+          "hold_left": "Bal oldali láb tart eddig",
+          "hold_right": "Jobb oldali láb tart eddig"
+        }
+      },
+      "model": {
+        "intro": "A könnyű kötél a két végén egyforma erősen húz, bárki húzza is be. Aki csak kapaszkodik, annak ugyanolyan erősen kell tartania, ahogy a másik húz.",
+        "force": "Mindkettőre ugyanaz az erő hat. Aki feleolyan nehéz, az ezért kétszer olyan gyorsan gyorsul.",
+        "meet": "A megtett utak fordítottan arányosak a tömegekkel. A találkozási pont a közös tömegközéppont; az erő nem szerepel a képletben.",
+        "meet_numbers": "40 kg, 80 kg és 9 m kötél esetén ez 6 m a könnyebb és 3 m a nehezebb embernek. 40 N-nal 3,5 s-ig tart, a végén 3,46 és 1,73 m/s a sebességük. Négyszer akkora húzás felére, 1,7 s-ra csökkenti az időt; a hely marad.",
+        "rocket_link": "A részek közötti erők nem mozdítják el a közös tömegközéppontot. Hogy mégis hogyan lehet elindulni, ha hátrafelé dobunk valamit, azt ez mutatja meg:",
+        "energy": "Az erő és a behúzott kötél szorzata a kezek munkája. Súrlódásmentes jégen ez teljesen mozgássá válik, és a könnyebb ember kapja a nagyobb részt.",
+        "energy_numbers": "40 N szorozva 9 m-rel 360 J: 240 J a 40 kg-nak, 120 J a 80 kg-nak. Itt számít, ki húz: ha csak egyikük húzza be a kötelet, az ő keze végzi el mind a 360 J munkát, a másik mozgásáért is.",
+        "cannon_link": "Ütközéskor is sok energiát vihet el a könnyebb, ahogy itt látható:",
+        "hold": "Legfeljebb ekkora lehet a húzás, hogy a láb megtartson. Minél nehezebb valaki, és minél jobban tapad a talaj, annál többet bír.",
+        "hold_numbers": "Fán a 40 kg-os ember lába 353 N-ig tart, a 80 kg-osé 706 N-ig. 353 N-ig nem történik semmi. Kicsit erősebb húzásnál a könnyebb megcsúszik, a nehezebb pedig állva marad.",
+        "slide": "Aki már csúszik, azt a talaj még fékezi, de gyengébben.",
+        "slide_numbers": "Korcsolyán, 40 N-nál 6 m helyett 6,5 m-nél találkoznak, mert a talaj jobban fékezi a nehezebbet. 400 N-nál már csak 6,04 m. 16 és 31 N között csak a könnyebb csúszik, az alatt senki.",
+        "table": "A súrlódási együtthatók egy tankönyv (OpenStax) táblázatának közelítő értékei, előbb a tapadási, majd a csúszási: acél jégen 0,04 és 0,02, cipő jégen 0,1 és 0,05, cipő fán 0,9 és 0,7. Teljesen súrlódásmentes jég csak a modellben létezik."
+      },
+      "symbols": {
+        "m": "a két ember tömege",
+        "m1": "egy ember tömege",
+        "a": "a két ember gyorsulása",
+        "a1": "az ember gyorsulása",
+        "F": "húzás a kötélben",
+        "s1": "az első ember útja a találkozásig",
+        "D": "a kettejük közötti kötél induláskor",
+        "E": "mozgási energiák a találkozáskor",
+        "mus": "tapadási súrlódási együttható: mennyire tart a talaj",
+        "muk": "csúszási súrlódási együttható: mennyire fékez a talaj csúszás közben",
+        "g": "nehézségi gyorsulás",
+        "T": "idő a találkozásig"
+      },
+      "computed": {
+        "closed": "A húzás végig ugyanakkora, ezért mindketten egyenletesen gyorsulnak. Ehhez nem kellenek időlépések: a hely és a sebesség minden pillanatra közvetlenül a képletekből következik. A kép olyan gyorsan fut, mint a valóságban.",
+        "time": "Ketten együtt a kötél teljes hosszát teszik meg; ebből adódik az idő, abból pedig mindkettőjük útja.",
+        "left_out": "Kimarad a kötél súlya és nyúlása, a levegő, a rángatás, a ferde húzás és az, hogy el lehet esni. Mindenki egy pont, ott, ahol a keze a kötelet fogja.",
+        "real": "Az igazi kötélhúzás ennél több: a csapatok ferdén feszülnek a talajnak, és aki nyer, hátrafelé lépked. Egy 2020-as tantermi kísérletben a kötélben ható húzás jellemzően csökkent, amint az egyik oldal fölénybe került. Aki kibillenti a többieket az egyensúlyukból, elveszi az erejüket."
+      },
+      "sweet": {
+        "trick": "Mindkettőt húzzák. A kötél balra és jobbra egyforma erősen húz, és sima jégen senkit sem tart vissza semmi. Aki a másikat húzza, az mindig önmagát is húzza.",
+        "spot": "Ezért a találkozási pont is mindig ugyanaz: a közös tömegközéppont, ahol egy mérleghinta kettejükkel egyensúlyban volna. Csak külső erő mozdíthatná el. Az erősebb húzás hamarabb hozza össze őket, de nem máshol.",
+        "ground": "Szilárd talajon van ilyen külső erő: a talaj megtartja a lábat. Ezért ebben a modellben nem az dönt, ki húzza erősebben a kötelet, hanem az, kinek tart jobban a lába. Így húz magához 40 kg a fán 80 kg-ot, aki cipőben áll a jégen: 100 N-nal 4,9 s alatt."
+      }
+    },
+    "checks": {
+      "cases": {
+        "tugofwar": {
+          "meet": {
+            "title": "58 kg és 78 kg találkozása: 4,6 m",
+            "setting": "58 kg és 78 kg, 8 m kötél, súrlódásmentes jég.",
+            "reads": "A bal oldali ember útja a találkozásig.",
+            "why": "A találkozási pontot egy fizikaórai feladaton ellenőrzi. Ott tizedméterre kerekítettek, ez a tűrés."
+          },
+          "waist": {
+            "title": "Csak az egyik húz: mégis középen",
+            "setting": "Kétszer 60 kg, 6 m kötél, csak a bal oldali húz.",
+            "reads": "A bal oldali ember útja a találkozásig.",
+            "why": "Azt ellenőrzi, hogy a találkozási pontra nincs hatással, ki húz. A feladat éppen ezt kérdezi.",
+            "step": "Ha mindketten húznak, a feladat szerint mindegyik 3 m-t csúszik. Ha csak az egyik húz, Newton harmadik törvénye szerint a kötél a másikra ugyanolyan erősen hat. Az erők nem változnak, így az utak sem: 6 m / 2 = 3 m."
+          },
+          "speeds": {
+            "title": "90 kg kétharmad olyan gyors, mint 60 kg",
+            "setting": "60 kg és 90 kg, 20 m kötél, súrlódásmentes jég.",
+            "reads": "A jobb oldali sebesség osztva a bal oldalival a találkozáskor.",
+            "why": "Azt ellenőrzi, hogy a sebességek fordítottan arányosak a tömegekkel.",
+            "step": "Mindketten nyugalomból indulnak, és a tömeg szorozva a sebességgel mindkettőnél egyformán nő: 60 kg · v₁ = 90 kg · v₂. Ebből v₂/v₁ = 60/90 = 0,667."
+          },
+          "energies": {
+            "title": "Kétszeres tömeg, fele energia",
+            "setting": "40 kg és 80 kg, súrlódásmentes jég.",
+            "reads": "A jobb oldali mozgási energia osztva a bal oldalival.",
+            "why": "Az energia megoszlását azon ellenőrzi, ami egy fegyver visszarúgására érvényes. Ott is egyforma lendületet kap a két rész."
+          },
+          "grip": {
+            "title": "A cipő fán 80 kg-ot 706 N-ig tart",
+            "setting": "40 kg és 80 kg cipőben fán, 600 N húzás.",
+            "reads": "A legnagyobb húzás, amelyet a jobb oldali láb kibír.",
+            "why": "Azt ellenőrzi, mennyit tart a talaj, egy tankönyv tapadási együtthatójával.",
+            "step": "Tapadási együttható szorozva a súllyal: 0,9 · 80 kg · 9,80665 m/s² = 706 N."
+          },
+          "shoes": {
+            "title": "40 kg fán behúz 80 kg-ot jégen: 4,9 s",
+            "setting": "Balra 40 kg fán, jobbra 80 kg cipőben jégen, 9 m kötél, 100 N húzás.",
+            "reads": "Az idő, amíg a jobb oldali ember a balhoz ér.",
+            "why": "Azt ellenőrzi, hogy a talaj dönt: a könnyebb állva marad, a nehezebb csúszik.",
+            "step": "Balra a talaj 353 N-ig tart, jobbra csak 78 N-ig. A 100 N-ból csúszás közben 0,05 · 80 kg · 9,80665 m/s² = 39,2 N a súrlódásé. A maradék 0,76 m/s²-tel gyorsítja a 80 kg-ot, így a 9 m √(2 · 9 m / 0,76 m/s²) = 4,87 s."
+          }
+        }
+      },
+      "symbols": {
+        "tugofwar_s1": "az első ember útja a találkozásig",
+        "tugofwar_D": "a kettejük közötti kötél induláskor",
+        "tugofwar_m": "a két ember tömege",
+        "tugofwar_F": "húzás a kötélben",
+        "tugofwar_g": "nehézségi gyorsulás",
+        "tugofwar_T": "idő a találkozásig",
+        "tugofwar_mus": "tapadási súrlódási együttható: mennyire tart a talaj",
+        "tugofwar_muk": "csúszási súrlódási együttható: mennyire fékez a talaj csúszás közben",
+        "tugofwar_v": "a két ember sebessége a találkozáskor",
+        "tugofwar_E": "mozgási energiák a találkozáskor",
+        "tugofwar_Fmax": "legnagyobb húzás, amelyet a láb kibír",
+        "tugofwar_a2": "a jobb oldali ember gyorsulása"
+      }
+    }
+  }
+}

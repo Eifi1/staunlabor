@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "lights": {
+      "at": {
+        "ring": "Sept lampes forment un anneau, une touche sous chacune. Une touche bascule sa propre lampe et les deux voisines : ce qui était allumé s’éteint, ce qui était éteint s’allume.",
+        "goal": "Les lampes partent d’un motif quelconque, et le but est d’allumer les sept, ou de les éteindre toutes les sept.",
+        "guess": "Avant d’appuyer : combien de touches le départ demande-t-il, et l’ordre dans lequel vous les pressez compte-t-il ?"
+      },
+      "view_board": "Les lampes et leurs touches, en anneau ou en grille",
+      "view_trick": "Sept lampes avec cinq touches pressées, six avec quatre, et combien de fois chaque lampe bascule",
+      "key_one": "Touche {{k}}, pressée une fois",
+      "key_other": "Touche {{k}}, pressée {{count}} fois",
+      "play": {
+        "title": "Lampes et touches",
+        "hint": "Touchez une touche : sa lampe et les lampes voisines basculent. Le nombre sur une touche compte combien de fois elle a été pressée.",
+        "caption_ring": "Les lampes à l’extérieur, numérotées depuis le haut, chaque touche à l’intérieur sous sa lampe ; une touche pointée montre les trois lampes qu’elle bascule. Encadrées : les touches qui atteignent le but avec le moins d’appuis.",
+        "caption_grid": "Chaque case est une lampe avec sa touche ; une touche bascule sa case et celles du dessus, du dessous, de gauche et de droite. Encadrées : les touches qui atteignent le but avec le moins d’appuis.",
+        "shape": "Plateau",
+        "shapes": {
+          "ring": "Anneau",
+          "grid": "Grille"
+        },
+        "goal": "But",
+        "goals": {
+          "on": "toutes allumées",
+          "off": "toutes éteintes"
+        },
+        "size_ring": "Lampes dans l’anneau",
+        "size_ring_hint": "De 3 à 30. Si leur nombre est divisible par trois, un quart seulement des départs peut être résolu.",
+        "size_grid": "Lampes par côté",
+        "size_grid_hint": "De 2 × 2 à 9 × 9. En 5 × 5, un quart des départs peut être résolu.",
+        "show": "Montrer les touches",
+        "show_hint": "Encadre le moins de touches qui atteignent le but.",
+        "solve": "Résoudre",
+        "again": "Encore",
+        "new": "Nouveau départ",
+        "lit": "Lampes allumées",
+        "of": "sur {{n}}",
+        "fewest": "Le moins d’appuis jusqu’au but",
+        "other": "vers « {{goal}} » : {{k}}",
+        "made": "Appuis jusqu’ici",
+        "odd": "touches pressées un nombre impair de fois : {{k}}",
+        "ways": "Choix de touches vers le but",
+        "rank": "rang {{r}}",
+        "share": "Départs résolubles",
+        "starts": "{{some}} sur {{all}}",
+        "status": {
+          "done_on": "Les {{n}} lampes allumées. Appuis : {{made}}.",
+          "done_off": "Les {{n}} lampes éteintes. Appuis : {{made}}.",
+          "open_one": "{{lit}} lampes allumées sur {{n}}. Le but est à un appui.",
+          "open_other": "{{lit}} lampes allumées sur {{n}}. Le but est à {{fewest}} appuis.",
+          "stuck": "{{lit}} lampes allumées sur {{n}} : d’ici, aucun choix de touches n’atteint le but. Sur ce plateau, {{share}} % seulement des départs peuvent être résolus."
+        }
+      },
+      "trick": {
+        "seven": "Sept lampes",
+        "six": "Six lampes",
+        "caption": "À gauche : les cinq touches colorées pressées une fois chacune ; le nombre sur une lampe compte combien de fois elle bascule, et seul un nombre impair la change. À droite : quatre touches pressées, chaque lampe basculée deux fois, rien ne change."
+      },
+      "sweet": {
+        "trick": "Une touche ne regarde pas les lampes, elle les bascule. Seul compte donc le nombre de fois où chaque lampe bascule, et de celui-ci seulement s’il est pair ou impair. Une touche pressée deux fois ramène ses lampes ; les mêmes appuis dans n’importe quel ordre basculent chaque lampe autant de fois. Seul importe quelles touches ont été pressées un nombre impair de fois.",
+        "numbers": "Avec sept lampes, les cinq touches autres que les deux placées à deux rangs de part et d’autre d’une lampe basculent cette lampe trois fois et chacune des autres deux fois : elle seule change. Chaque lampe peut être corrigée seule, donc chacun des 128 départs peut être résolu, d’une seule façon. Avec six lampes, les touches 1, 2, 4 et 5 basculent chaque lampe deux fois et ne changent rien ; aucune lampe ne peut changer seule, et 16 seulement des 64 départs peuvent être résolus."
+      },
+      "model": {
+        "intro": "Une lampe allumée vaut 1, une lampe éteinte 0, et basculer ajoute 1, avec 1 + 1 = 0 : l’arithmétique à deux valeurs, modulo 2. C’est ainsi qu’Anderson et Feil ont résolu la grille 5 × 5 (Mathematics Magazine, 1998) ; l’anneau de sept se traite de même.",
+        "adding": "Après les appuis, les lampes sont le départ plus le motif de chaque touche autant de fois qu’elle a été pressée. L’addition ne dépend pas de l’ordre, et un motif ajouté deux fois ne fait rien : chaque touche compte une fois ou pas du tout.",
+        "boards": "Sur l’anneau (à gauche), une lampe est basculée par sa propre touche et les deux voisines, tout autour de l’anneau ; sur la grille (à droite), par la sienne et jusqu’à quatre voisines, les touches au-delà du bord en moins. Dans les deux cas A est symétrique : la touche j bascule la lampe i exactement quand la touche i bascule la lampe j.",
+        "goal": "Les touches à presser résolvent N équations à deux valeurs : le changement du départ au but, g tout à un pour « toutes allumées » et tout à zéro pour « toutes éteintes ».",
+        "goal_numbers": "Le premier départ de la page, issu de la graine 5 : les lampes 3 et 5 allumées. Les touches 2, 4 et 6 allument les sept ; les quatre autres, 1, 3, 5 et 7, les éteignent toutes.",
+        "count": "r, le rang de A, est le nombre de touches qui agissent indépendamment les unes des autres ; d = N − r choix de touches indépendants ne changent rien, les motifs silencieux. Ainsi, des 2^N départs, 2^r seulement peuvent être résolus, une part de 2^−d, et chacun par 2^d choix de touches.",
+        "test": "Un départ peut être résolu exactement quand chaque motif silencieux couvre un nombre pair des lampes qui doivent changer (théorème 1 d’Anderson et Feil, A étant symétrique) : chaque touche bascule un nombre pair des lampes d’un motif silencieux, si bien qu’un nombre impair ne peut jamais être corrigé.",
+        "grid_numbers": "5 × 5 : rang 23, deux motifs silencieux et leur somme ; 2²³ = 8 388 608 des 33 554 432 départs peuvent être résolus, un quart, chacun de quatre façons. La configuration f d’Anderson et Feil demande 6 appuis, la moindre de ses quatre façons ; de « toutes allumées » à « toutes éteintes », il en faut 15, autant que pour le départ le plus difficile (Jaap's Puzzle Page). En 4 × 4, d = 4, un seizième des départs ; en 9 × 9, d = 8, un sur 256, et de « toutes allumées » à « toutes éteintes » il y a 256 façons.",
+        "ring": "Sur un anneau, d vaut 2 quand le nombre de lampes est divisible par trois, et zéro sinon (Sitaraman 2016) : alors les touches pressées et non pressées selon 1, 1, 0, 1, 1, 0, …, et ce motif tourné, ne changent rien.",
+        "ring_numbers": "Sept lampes : les 128 départs peuvent être résolus, chacun d’une façon. Six lampes : 16 des 64, chacun de quatre façons. Trente lampes : de nouveau un quart.",
+        "complement": "Presser toutes les touches d’un anneau bascule chaque lampe trois fois, donc toutes. Sur un anneau où chaque départ a une seule façon, les touches vers « toutes allumées » sont donc exactement celles laissées de côté vers « toutes éteintes », et leurs appuis font n en tout.",
+        "complement_numbers": "Des 128 départs à sept lampes, 1, 7, 21, 35, 35, 21, 7 et 1 demandent de 0 à 7 appuis vers « toutes allumées ». Si l’un ou l’autre but est admis, comme à l’exposition, aucun n’en demande plus de trois, 2,41 en moyenne."
+      },
+      "computed": {
+        "system": "Ni pas de temps ni équation différentielle : N équations à deux valeurs, résolues de nouveau après chaque appui.",
+        "reduce": "Élimination de Gauss-Jordan modulo 2 sur A à côté de la matrice identité : E est A réduite, R consigne les étapes. Là où R·(g + s₀) est nul dans les lignes au-delà du rang, une solution presse les touches pivots qu’il désigne et laisse les touches libres.",
+        "fewest": "Le moins d’appuis : chacune des 2^d combinaisons de motifs silencieux est ajoutée à tour de rôle, et celle qui a le moins de touches est gardée.",
+        "solved": "Le plateau le plus coûteux, 9 × 9 : 81 équations, l’élimination de 81 lignes de 162 valeurs et 256 combinaisons à comparer.",
+        "starts": "Un nouveau départ allume chaque lampe avec des chances égales, à partir de Mulberry32 et d’une graine, si bien que chaque départ est aussi probable qu’un autre : en 5 × 5, environ un sur quatre peut être résolu. Le premier départ de la page vient de la graine 5 ; « Nouveau départ » prend la suivante.",
+        "left_out": "Laissé de côté : les touches et les lampes de l’objet exposé elles-mêmes (une touche qui coince, une lampe qui lâche) ; d’autres plateaux (un tore, une grille hexagonale, un réseau quelconque) et des lampes à plus de deux états ; une méthode qu’une personne peut suivre à la main, comme chasser les lumières ligne par ligne vers le bas de la grille."
+      },
+      "symbols": {
+        "s": "les lampes après les appuis, 1 allumée, 0 éteinte",
+        "s0": "les lampes au départ",
+        "A": "les motifs des touches côte à côte : 1 là où la touche j bascule la lampe i",
+        "x": "les touches pressées un nombre impair de fois, 1 chacune",
+        "i": "la place d’une lampe sur l’anneau, comptée tout autour",
+        "rc": "la ligne et la colonne d’une lampe sur la grille",
+        "g": "le but : tout à 1 pour « toutes allumées », tout à 0 pour « toutes éteintes »",
+        "N": "lampes, autant que de touches",
+        "r": "le rang de A",
+        "d": "motifs silencieux indépendants, N − r",
+        "v": "un motif silencieux : des touches qui ensemble ne changent aucune lampe",
+        "n": "lampes dans l’anneau",
+        "x10": "les touches vers « toutes allumées » et vers « toutes éteintes »",
+        "one": "chaque touche une fois",
+        "count": "le nombre de touches pressées",
+        "R": "les étapes de l’élimination, sous forme de matrice",
+        "E": "A réduite",
+        "p": "la colonne du i-ième pivot",
+        "xstar": "le moins de touches",
+        "c": "si le motif silencieux k est ajouté, 0 ou 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "lights": {
+          "quarter": {
+            "title": "5 × 5 : un quart des départs",
+            "setting": "La grille 5 × 5, but « toutes éteintes », la configuration g d’Anderson et Feil.",
+            "reads": "Anderson et Feil : l’élimination de Gauss-Jordan donne une matrice de rang 23 à deux variables libres ; une configuration est gagnable si et seulement si elle est perpendiculaire aux deux vecteurs n1 et n2, donc des 2²⁵ configurations, un quart seulement est gagnable.",
+            "why": "Vérifie l’élimination de la page sur le rang de l’article : 2²³ des 2²⁵ départs, 25 %. La page ne peut pas non plus résoudre g, comme le dit l’article."
+          },
+          "four_ways": {
+            "title": "Le f d’Anderson et Feil : 6 appuis",
+            "setting": "La grille 5 × 5, but « toutes éteintes », la configuration f d’Anderson et Feil.",
+            "reads": "Anderson et Feil : les quatre stratégies gagnantes d’une configuration gagnable b sont Rb, Rb + n1, Rb + n2 et Rb + n1 + n2 ; pour f, ils impriment Rf et les deux vecteurs.",
+            "why": "Vérifie le moins d’appuis de la page sur les vecteurs imprimés de l’article, additionnés à la main : Rf presse 6 touches, Rf + n1 14, les deux autres 12 chacune."
+          },
+          "ring_seven": {
+            "title": "Sept lampes : les 128 départs",
+            "setting": "L’anneau de sept, le premier départ de la page.",
+            "reads": "Sitaraman : un anneau de longueur n est complètement résoluble si et seulement si n ≢ 0 (mod 3) ; complètement résoluble signifie que chaque configuration d’ampoules a un unique choix d’interrupteurs qui les éteint toutes.",
+            "why": "Vérifie le rang de la page pour les sept lampes de l’objet exposé : 7 n’est pas un multiple de 3, donc les 2⁷ = 128 départs, chacun d’une façon."
+          },
+          "ring_six": {
+            "title": "Six lampes : 16 des 64 départs",
+            "setting": "L’anneau de six, but « toutes allumées », seule la lampe 1 allumée.",
+            "reads": "Sitaraman : sur un anneau, un motif qui ne change rien doit suivre 1, 1, 0, 1, 1, 0, …, ce qui est possible exactement quand n est divisible par trois. Notes de séminaire de l’université Ben Gourion : si δ est la dimension du noyau, 2^(|V| − δ) configurations peuvent être atteintes.",
+            "why": "Vérifie le rang de la page pour six lampes : 16 départs peuvent être résolus, un quart ; le départ de la page, une lampe allumée, n’en fait pas partie.",
+            "step": "Aucune source ne compte les départs des six lampes. Le motif 110110 et ses rotations 011011 et 101101, avec le fait de ne rien presser, sont quatre choix de touches qui ne changent rien, et deux quelconques des trois donnent ensemble le troisième : δ = 2. Donc 2^(6 − 2) = 16 des 64 départs."
+          },
+          "nine": {
+            "title": "9 × 9 : 256 façons de « toutes allumées » à « toutes éteintes »",
+            "setting": "La grille 9 × 9, toutes les lampes allumées, but « toutes éteintes ».",
+            "reads": "La table d’Anderson et Feil donne la dimension de l’espace nul pour les grilles n × n, 8 pour 9 × 9 ; là où elle est nulle, chaque configuration est gagnable d’une seule façon. OEIS A075462 compte les solutions du problème « toutes allumées » : 256 pour 9 × 9.",
+            "why": "Vérifie les façons de la page sur son plateau le plus coûteux : 2⁸ = 256, le 8 de la table comme nombre."
+          },
+          "fifteen": {
+            "title": "5 × 5 : de « toutes allumées » à « toutes éteintes » en 15",
+            "setting": "La grille 5 × 5, toutes les lampes allumées, but « toutes éteintes ».",
+            "reads": "OEIS A075464 : le plus petit nombre d’appuis qui résout le problème « toutes allumées » sur un carré n × n, 15 pour 5 × 5. Jaap's Puzzle Page : aucune position ne demande plus de 15 appuis.",
+            "why": "Vérifie le moins d’appuis de la page, la meilleure de quatre façons, sur les 15 publiés."
+          }
+        }
+      },
+      "symbols": {
+        "lights_r": "rang de la matrice de la grille 5 × 5",
+        "lights_N": "lampes de la grille",
+        "lights_x": "un choix de touches qui résout f",
+        "lights_Rf": "la solution que l’article imprime",
+        "lights_n12": "les deux vecteurs de l’article, motifs silencieux",
+        "lights_count": "nombre de touches pressées",
+        "lights_n": "lampes dans l’anneau",
+        "lights_v": "des touches qui ensemble ne changent rien",
+        "lights_delta": "dimension du noyau : motifs silencieux indépendants",
+        "lights_null": "espace nul de la matrice de la grille 9 × 9",
+        "lights_a": "le moins d’appuis de « toutes allumées » à « toutes éteintes » sur une grille n × n"
+      }
+    }
+  }
+}

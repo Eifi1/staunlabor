@@ -13,7 +13,7 @@ say the same. The insurance's own sheet with an example is gone, so the number h
 made up, and the rule's source for it is German Wikipedia.
 
 The page runs the browser port (``simulate/barcode.ts``), held to this engine by
-``engine-cases.json``.
+``simulate/cases``.
 """
 
 from __future__ import annotations

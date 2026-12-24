@@ -1,0 +1,197 @@
+{
+  "experiments": {
+    "tensegrity": {
+      "at": {
+        "prism": "Sur la table se dresse une petite tour : trois bâtons de bois de 17,8 cm qui ne se touchent nulle part. Deux triangles de fil de pêche relient leurs bouts, et trois autres fils vont du pied de chaque bâton au sommet du suivant.",
+        "turn": "Tournez le haut : il revient en place ; lâchez, et il tient comme avant. Nouez les trois fils latéraux un millimètre plus longs, et les mêmes bâtons s’effondrent en un fouillis lâche.",
+        "question": "Pourquoi le haut tient-il tourné de 150°, et d’où vient la rigidité quand seules des ficelles tiennent les bâtons ?"
+      },
+      "view_scene": "Le prisme : trois bâtons, deux triangles de fils d’extrémité, trois fils latéraux",
+      "view_chart": "Le couple de la main en fonction de la torsion",
+      "view_trick": "La longueur du fil latéral en fonction de la torsion",
+      "view_modes": "Les 18 valeurs propres de la matrice de rigidité",
+      "scene": {
+        "hand": "main {{torque}} mN·m",
+        "twist": "torsion {{deg}}°"
+      },
+      "chart": {
+        "axis_twist": "torsion du haut",
+        "axis_torque": "couple de la main (mN·m)",
+        "caption": "Le couple qu’il faut à une main pour tenir le haut à chaque torsion : nul à 150°, ramenant vers ce point des deux côtés, d’autant plus raide que les fils sont tendus. En grisé : là où tous les fils pendent, lâches. L’échelle va jusqu’aux couples à 135° et 165° ; plus loin, la courbe sort du cadre."
+      },
+      "trick": {
+        "tied": "noué à",
+        "axis_twist": "torsion du haut",
+        "axis_length": "fil latéral (mm)",
+        "caption": "La longueur du fil latéral en fonction de la torsion, la longueur des bâtons fixée et les fils d’extrémité juste tendus : la plus courte à 150°. En tirets, la longueur à laquelle il est noué ; là où la courbe passe en dessous, le fil pend, lâche, et le haut tourne librement."
+      },
+      "modes": {
+        "loose": "1 mm trop long",
+        "fits": "juste ajusté",
+        "tight": "1 mm plus court",
+        "axis": "valeur propre (N/m)",
+        "caption": "Les 18 valeurs propres de la matrice de rigidité pour vos bâtons, les fils latéraux noués un millimètre trop longs, juste ajustés et un millimètre plus courts ; les valeurs nulles comptées à gauche, celle de la torsion (la septième) dessinée plus grande. Seule la traction la décolle de zéro."
+      },
+      "play": {
+        "title": "Tourner, tendre, lâcher",
+        "hint": "Faites glisser le triangle du haut de côté, ou déplacez la torsion, pour tourner le haut à la main ; « Lâcher » le laisse revenir de lui-même. Des fils latéraux noués plus courts tirent plus fort ; noués plus longs, le prisme se relâche.",
+        "caption": "Le prisme vu un peu d’en haut, ou d’aplomb : les bâtons poussent (rouge), les fils tirent (bleu, d’autant plus épais qu’ils tirent fort), un fil lâche pend en tirets. L’arc vert est la poussée de la main sur le haut.",
+        "let_go": "Lâcher",
+        "view": "Vue",
+        "view_side": "De côté",
+        "view_top": "D’en haut",
+        "twist": "Torsion du haut",
+        "twist_hint": "Mesurée le long d’un bâton, de son pied à son sommet. Comptée depuis le prisme droit, dont les fils latéraux sont verticaux, elle vaut 120° de moins.",
+        "tighten": "Fils latéraux noués plus courts",
+        "tighten_hint": "Que la longueur juste ajustée : plus, c’est plus tendu ; sous zéro, plus lâche. Les fils d’extrémité restent à 76,2 mm.",
+        "strut": "Longueur des bâtons",
+        "strut_hint": "Le modèle de Burkhardt a 7 pouces, 177,8 mm. À 111,9 mm, les fils latéraux sont aussi longs que les fils d’extrémité : neuf fils égaux.",
+        "status": {
+          "rest": "Tient à 150° : les fils latéraux tirent avec {{side}} N, les bâtons poussent avec {{strut}} N.",
+          "fits": "Juste ajusté : il tient à 150°, mais sans traction dans les fils une petite rotation ne coûte rien, et il branle.",
+          "loose": "Lâche : de {{lo}}° à {{hi}}°, tous les fils pendent, et le haut y tourne librement.",
+          "held": "Tenu à {{twist}}° : la main a besoin de {{torque}} mN·m, le prisme repousse vers 150°.",
+          "held_free": "Tenu à {{twist}}° : tous les fils pendent, la main ne sent rien.",
+          "touch": "Ici les bâtons se croiseraient : un vrai prisme coince."
+        },
+        "twist_tile": "Torsion",
+        "height_tile": "Hauteur",
+        "side_tile": "Fil latéral tire",
+        "end_tile": "Fil d’extrémité tire",
+        "strut_tile": "Bâton pousse",
+        "torque_tile": "Couple de la main",
+        "stiffness_tile": "Rigidité en rotation",
+        "mode_tile": "Valeur propre de la torsion",
+        "mode_note": "{{n}} des 18 valeurs propres nulles",
+        "gap_tile": "Écart entre les bâtons",
+        "free_tile": "Tourne librement, de chaque côté",
+        "free_note": "de {{lo}}° à {{hi}}°"
+      },
+      "model": {
+        "intro": "Burkhardt décrit le prisme sur un cylindre : les coins du triangle du bas à 0°, 120° et 240° sur un cercle de rayon r, ceux du haut tournés de θ et plus haut de h. Chaque bâton va d’un pied au coin supérieur de même nom, chaque fil latéral de ce pied au coin supérieur précédent.",
+        "chord": "La longueur d’une corde entre deux points d’un cylindre de rayon r, à partir de leur différence de hauteur et d’angle.",
+        "side_intro": "La longueur s des bâtons fixée, la corde du bâton donne la hauteur, et le fil latéral, 120° en arrière, s’en déduit :",
+        "side": "Le fil latéral à la torsion θ : le plus court là où sin(θ − π/3) = 1, à θ = 150°.",
+        "side_numbers": "Les bâtons de 7 pouces et les fils d’extrémité de 3 pouces de Burkhardt (r = 43,99 mm) donnent 157,82 mm, 6,2135 pouces. Noué à cette longueur, le fil latéral tient le prisme à 150° : toute rotation devrait l’étirer.",
+        "force_intro": "Quelles forces le tiennent là, Tibert et Pellegrino l’écrivent en densités de force, la force de chaque élément divisée par sa longueur : à chaque coin, elles s’équilibrent.",
+        "balance": "À chaque coin, les densités de force fois les directions des éléments s’annulent ; à la verticale, un bâton et un fil latéral se partagent la hauteur, leurs densités de force sont donc égales et opposées ; à l’horizontale, un prisme stable exige q_l² = 3·q_b·q_t.",
+        "force_numbers": "Avec des triangles égaux, les fils latéraux portent √3 fois la densité de force des fils d’extrémité, les bâtons −√3 : l’unique autocontrainte que donnent Aloui et al. Noués 1 mm plus courts, les fils latéraux tirent avec 3,41 N, les fils d’extrémité avec 0,95 N, et les bâtons poussent avec 3,84 N : 21,6, 12,5 et −21,6 N/m.",
+        "stretch_intro": "D’où vient la traction : les fils latéraux sont noués plus courts que la longueur juste ajustée, le nylon s’allonge, et le prisme prend le rayon pour lequel l’énergie des fils est la plus petite.",
+        "stretch": "Un fil tire en proportion de son allongement, un fil lâche pas du tout ; le prisme prend le rayon pour lequel l’énergie des fils ne diminue plus.",
+        "stretch_numbers": "Un fil de nylon de 0,5 mm (2,93 GPa) a EA = 575 N. Les fils s’allongent de 0,6 %, le rayon passe de 43,99 à 44,07 mm, et le prisme mesure 156,1 mm de haut.",
+        "hand_intro": "Une main qui tourne le haut sent à quelle vitesse l’énergie des fils monte avec la torsion :",
+        "hand": "Le couple contre lequel la main tient : nul à 150° et ramenant vers ce point des deux côtés ; sa pente là, la rigidité en rotation, croît avec la traction T.",
+        "hand_numbers": "Ramené à 140°, la main a besoin de 50,2 mN·m et le haut monte de 1,2 mm ; poussé à 160°, 50,2 mN·m dans l’autre sens, et il descend de 0,9 mm. À 120°, il faut 0,42 N·m, les fils latéraux tirant avec 13,3 N. La rigidité vaut 0,218 N·m par radian, 3,8 mN·m par degré. À 165°, les bâtons passent à 1,6 mm l’un de l’autre.",
+        "loose": "Noués trop longs, tous les fils pendent sur une plage de torsions : un millimètre de trop, de 132,3° à 167,7°, et le haut ballotte de 17,7° de chaque côté."
+      },
+      "computed": {
+        "system": "Le prisme comme un seul système : six coins à trois coordonnées chacun, 18 inconnues, et douze éléments. Sa rigidité est la matrice de rigidité tangente de Guest :",
+        "matrix": "Chaque élément ajoute sa rigidité axiale, diminuée de sa densité de force, le long de sa direction, et sa densité de force dans toutes les directions (sa matrice des contraintes). Les valeurs propres λ de la matrice sont les rigidités du prisme, ses vecteurs propres ses façons de bouger.",
+        "maxwell_intro": "Combien de valeurs propres nulles attendre, la règle de Maxwell le dit, telle que Calladine l’a étendue (dans la thèse de Tibert) :",
+        "maxwell": "Trois fois les coins, moins les éléments et les six mouvements d’ensemble, égale les mécanismes moins les autocontraintes. Pour le prisme, zéro : une autocontrainte, donc un mécanisme – le haut tourne et descend à la fois, sans d’abord étirer aucun élément.",
+        "solved": "Calculé dans le navigateur : le rayon en divisant cent fois par deux l’intervalle de ∂E/∂r, entre les fils d’extrémité juste tendus et les bâtons à plat ; l’endroit où le haut s’arrête, par dichotomie sur le signe du couple ; les 18 valeurs propres par les rotations de Jacobi, chacune annulant un terme hors de la diagonale, balayage après balayage.",
+        "modes_numbers": "Le prisme de Burkhardt noué 1 mm plus court : six valeurs propres nulles (le prisme bougeant d’un bloc), celle de la torsion 73,4 N/m, celles des fils à partir de 5,08 kN/m, celles des bâtons 5,66 MN/m. Sans traction, celle de la torsion est nulle aussi, sept en tout ; un millimètre trop long, neuf.",
+        "left_out": "Laissé de côté : la pesanteur (quelques grammes contre des newtons de traction) ; le raccourcissement des bâtons eux-mêmes dans la forme ; les nœuds et les pitons ; la forme d’un prisme lâche, que ses fils ne fixent pas (la page dessine ses triangles à la longueur de leurs fils) ; les rotations qui rompent la symétrie d’ordre trois ; la vitesse à laquelle le haut revient."
+      },
+      "sweet": {
+        "trick": "Le « truc » de Burkhardt : la longueur des bâtons fixée, tourner le haut rapproche d’abord les bouts de chaque fil latéral, puis les éloigne de nouveau. Noué à la longueur la plus courte, à 150°, le haut ne peut pas tourner sans étirer un fil : ainsi les fils tiennent les bâtons là où ils sont.",
+        "numbers": "Près de 150°, la longueur du fil change à peine : un millimètre de trop laisse le haut tourner de 17,7° de chaque côté. C’est pourquoi il faut le nouer plus court : la traction raidit le seul mouvement que les longueurs seules n’arrêtent pas, 0,218 N·m par radian à 3,41 N."
+      },
+      "symbols": {
+        "l": "longueur d’une corde",
+        "dz": "différence de hauteur",
+        "r": "rayon du cercle des triangles",
+        "dtheta": "différence d’angle",
+        "t": "longueur d’un fil latéral",
+        "s": "longueur d’un bâton",
+        "theta": "torsion du haut, le long d’un bâton",
+        "q": "densité de force, force divisée par la longueur (traction positive)",
+        "x": "position d’un coin",
+        "qsl": "densité de force d’un bâton et d’un fil latéral",
+        "qbt": "densité de force des fils d’extrémité du bas et du haut",
+        "T": "traction d’un fil",
+        "EA": "rigidité axiale du fil, module fois section",
+        "l0": "longueur d’un fil non étiré",
+        "E": "énergie des fils",
+        "M": "couple de la main",
+        "k": "rigidité en rotation à 150°",
+        "K": "matrice de rigidité, 18 sur 18",
+        "a": "direction d’un élément à ses deux coins",
+        "g": "rigidité axiale d’un élément, et celle-ci diminuée de sa densité de force",
+        "S": "matrice des contraintes d’un élément",
+        "lambda": "une valeur propre, une rigidité",
+        "v": "un vecteur propre, une façon de bouger",
+        "j": "coins, 6",
+        "b": "éléments, 12",
+        "m": "mécanismes",
+        "ss": "autocontraintes"
+      }
+    },
+    "checks": {
+      "cases": {
+        "tensegrity": {
+          "burkhardt": {
+            "title": "Le modèle de Burkhardt : le fil latéral de 6,2135 pouces",
+            "setting": "Bâtons de 7 pouces, fils d’extrémité de 3 pouces, les fils latéraux noués juste ajustés.",
+            "reads": "Burkhardt : minimiser s² + 2r² cos θ − 2r² cos(2π/3 − θ) ; la solution est θ = 5π/6 = 150°. Dans son expérience s = 7 et u = 3, donc r² = 3 et t² = 49 − 6√3 = 38,6077 : t = 6,2135 pouces (158 mm). Noué à ce minimum, l’ensemble est stable : le « truc ».",
+            "why": "Vérifie le fil latéral de la page contre le chiffre de la source : √(49 − 6√3) = 6,2135 pouces = 157,82 mm. La même formule d’une autre main : exact."
+          },
+          "twist": {
+            "title": "Lâché à 120°, revenu à 150°",
+            "setting": "Le modèle de Burkhardt noué 1 mm plus court, le haut tenu à 120°, puis lâché.",
+            "reads": "Burkhardt : θ = 5π/6 = 150°. Wikipédia : les triangles des sommets et des pieds des barres sont tournés l’un par rapport à l’autre de 5π/6 radians (150 degrés). Tibert et Pellegrino : compté depuis le câble latéral vertical, la barre est la plus longue à θ = π(1/2 − j/v), 30° pour v = 3, j = 1.",
+            "why": "Vérifie où le prisme de la page s’arrête : il procède par dichotomie sur le couple de la main depuis 120° et arrive à 150,000°, là où le fil latéral est le plus court. Les 30° de la revue depuis le prisme droit et les 120° qu’y couvre un bâton font les mêmes 150°."
+          },
+          "equal": {
+            "title": "Neuf fils égaux : des bâtons 1,468 fois plus longs",
+            "setting": "Bâtons de 1,468 fois les fils d’extrémité, 111,86 mm, les fils latéraux noués juste ajustés.",
+            "reads": "Tibert et Pellegrino : un prisme triangulaire à neuf câbles de longueur 1 ; l’optimisation de Pellegrino donne des barres de 1,468, contre la valeur théorique √(1 + 2/√3) ≈ 1,4679 ; la relaxation dynamique de Motro a convergé vers 1,468.",
+            "why": "Vérifie la géométrie de la page contre deux recherches de forme numériques : avec des bâtons de 1,468, les fils latéraux de la page font 1,00016 fois les fils d’extrémité, les neuf pareils. 1,468 est arrondi à son dernier chiffre, ce qui permet 7,3·10⁻⁴ ; l’écart de 1,6·10⁻⁴ est cet arrondi."
+          },
+          "self_stress": {
+            "title": "L’autocontrainte : √3 pour 1",
+            "setting": "Le modèle de Burkhardt noué 1 mm plus court, lâché.",
+            "reads": "Aloui et al. : le Triplex a un seul état d’autocontrainte, w₁[−√3, −√3, −√3, √3, √3, √3, 1, 1, 1, 1, 1, 1] : trois barres, trois câbles latéraux, six câbles horizontaux. Tibert et Pellegrino : l’équilibre vertical donne q_s = −q_l, et un prisme stable exige q_l² − 3q_b q_t = 0.",
+            "why": "Vérifie les forces avec lesquelles le prisme de la page s’établit : la densité de force des fils latéraux sur celle des fils d’extrémité, 21,6/12,5 N/m = 1,7321 = √3. Le calcul ne la fixe jamais : elle découle de l’allongement des fils et du rayon de moindre énergie."
+          },
+          "no_prestress": {
+            "title": "Sans traction, la torsion ne coûte rien",
+            "setting": "Le modèle de Burkhardt, les fils latéraux noués exactement ajustés, lâché.",
+            "reads": "Tibert, d’après Calladine : 3j − b − c = m − s. Aloui et al. : le prisme a un seul état d’autocontrainte. Tibert : en l’absence de précontrainte, la structure n’a aucune rigidité dans cette direction. Guest : pour tout mécanisme, la matrice de rigidité matérielle ne donne aucune rigidité.",
+            "why": "Avec 6 coins, 12 éléments et 6 mouvements d’ensemble, m − s = 0 : une autocontrainte, donc un mécanisme. Sans traction, la septième valeur propre de la matrice de rigidité doit être nulle ; celle de la page vaut 1,2·10⁻¹⁰ N/m, un arrondi dans une matrice dont la plus grande vaut 5,7 MN/m. Déduit : aucune source ne compte les valeurs propres du prisme.",
+            "step": "Aucune source ne compte les valeurs propres du prisme. La règle de Maxwell étendue par Calladine donne m − s = 18 − 12 − 6 = 0, Aloui et al. une autocontrainte, donc un mécanisme ; le long d’un mécanisme, la partie matérielle de Guest ne donne rien, et sans traction la matrice des contraintes est nulle aussi : la septième valeur propre est nulle."
+          },
+          "prestress": {
+            "title": "Noué 1 mm plus court : la torsion à 73,42 N/m",
+            "setting": "Le modèle de Burkhardt noué 1 mm plus court, lâché.",
+            "reads": "Guest : K = AĜAᵀ + S, ĝ = g − t̂ ; le long d’un mécanisme, la partie matérielle ne donne rien et la force vaut S·m seule ; si Q = DᵀSD est définie positive, tout mécanisme a une rigidité positive. Tibert : avec une précontrainte, la rigidité lui est proportionnelle.",
+            "why": "Vérifie la septième valeur propre contre la matrice des contraintes le long du mécanisme, à la main : le haut tourne, la hauteur suit les bâtons, moins la rotation et la montée de l’ensemble ; 3·3,41 N·√3·(44,07 mm)²/157,75 mm = 0,2181 N·m divisé par 2,971·10⁻³ m² : 73,42 N/m. Le mécanisme se mêle un peu à l’allongement des fils : 1,7·10⁻⁵. Déduit.",
+            "step": "Aucune source n’écrit la valeur propre de la torsion du prisme. Le long du mécanisme m (le haut tournant d’un radian, la hauteur suivant les bâtons), seule la matrice des contraintes de Guest agit : mᵀSm est la traction des fils fois la dérivée seconde de leurs longueurs, 3·T·√3·r²/t, la rigidité en rotation. Divisée par mᵀm, moins la rotation et la montée de l’ensemble, c’est la valeur propre : (3√3·T·r²/t)/((3/2)(r² + (dh/dθ)²))."
+          }
+        }
+      },
+      "symbols": {
+        "tensegrity_t": "longueur du fil latéral",
+        "tensegrity_s": "longueur d’un bâton",
+        "tensegrity_r": "rayon du cercle des triangles",
+        "tensegrity_u": "longueur d’un fil d’extrémité",
+        "tensegrity_theta": "torsion du haut, le long d’un bâton",
+        "tensegrity_v": "coins de chaque polygone d’extrémité, 3",
+        "tensegrity_jj": "de combien de coins les bouts d’un bâton sont décalés, 1",
+        "tensegrity_ql": "densité de force des fils latéraux",
+        "tensegrity_qb": "densité de force des fils d’extrémité du bas",
+        "tensegrity_qt": "densité de force des fils d’extrémité du haut",
+        "tensegrity_qs": "densité de force des bâtons",
+        "tensegrity_j": "coins, 6",
+        "tensegrity_b": "éléments, 12",
+        "tensegrity_m": "mécanismes",
+        "tensegrity_ss": "autocontraintes",
+        "tensegrity_lambda7": "septième valeur propre de la matrice de rigidité",
+        "tensegrity_T": "traction des fils latéraux",
+        "tensegrity_h": "hauteur du prisme",
+        "tensegrity_mvec": "le mécanisme : le mouvement des coins pour un radian de rotation",
+        "tensegrity_S": "matrice des contraintes"
+      }
+    }
+  }
+}

@@ -6,7 +6,7 @@ finding that it is then unstable at every speed, and their two-mass-skate
 bicycle's least self-stable speed.
 
 The page asks the browser port (``simulate/bicycle.ts``: ``stableBand``,
-``modes``, ``matrices``), held to this engine by ``engine-cases.json``; what is
+``modes``, ``matrices``), held to this engine by ``simulate/cases``; what is
 measured here is the engine the port copies. The benchmark paper is quoted
 from its authors' preprint with the supplementary material, the 2011 paper
 from its authors' version and its supplement, all three as the authors posted

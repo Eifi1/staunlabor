@@ -1,0 +1,203 @@
+{
+  "experiments": {
+    "ring": {
+      "at": {
+        "build": "A coil with a long iron core standing straight up out of it. Rings slide onto the core: one of aluminium, one of copper, one with a slit, and one just out of liquid nitrogen.",
+        "press": "Press the button, and the aluminium ring shoots up more than a metre, the cooled one higher still. The slit one does not move.",
+        "float": "Turn the current up slowly and leave it on, and a ring floats a few centimetres above the coil."
+      },
+      "view": "The coil with its iron core and the ring, up to three metres above the coil",
+      "closeup": "The coil and the ring up close, with the ring's float height",
+      "kinds": {
+        "aluminium": "Aluminium",
+        "copper": "Copper",
+        "slit": "Slit",
+        "cold": "Cooled"
+      },
+      "play": {
+        "title": "Press the button",
+        "hint": "Choose a ring and press the button: the current flows for a fifth of a second. Or leave the current on: it is turned up over two seconds, and the ring floats. In slow motion the close-up shows the currents in the coil and the ring changing direction: • out of the picture, × into it.",
+        "ring": "Ring",
+        "press": "Press",
+        "reset": "Put the ring back",
+        "hold": "Leave the current on",
+        "hold_hint": "The current is turned up over two seconds and stays on until you switch it off.",
+        "waiting": "The ring sits on the coil.",
+        "flew": "Highest point: {{m}} m above the coil.",
+        "ramping": "The current is being turned up …",
+        "floating": "The ring floats; on average the push carries its weight {{cm}} cm above the coil.",
+        "too_heavy": "The push is not enough: the ring stays on the coil.",
+        "released": "Current off: the ring falls back onto the coil.",
+        "still": "The slit ring stays put: no current can flow round it.",
+        "flight_caption": "Up to three metres; dashed, the highest point since the last press.",
+        "close_caption": "Dashed, this ring's float height: {{cm}} cm.",
+        "close_none": "This ring does not float: the push carries it nowhere.",
+        "best": "Your jumps, ring by ring"
+      },
+      "scope": {
+        "coil": "Coil",
+        "ring": "Ring",
+        "coil_axis": "Current in the coil",
+        "ring_axis": "Current in the ring",
+        "time": "Time",
+        "caption": "Two cycles, from a zero of the coil's current. The current in the ring runs {{lag}}° behind the coil's, more than a quarter cycle.",
+        "none": "No current flows in the slit ring; only the coil shows one."
+      },
+      "figures": {
+        "z": "Height now",
+        "peak": "Highest point",
+        "coil": "Coil current (rms)",
+        "ring": "Ring current (rms)",
+        "mass": "Mass",
+        "resistance": "Resistance",
+        "inductance": "Inductance",
+        "lag": "Lag φ",
+        "push": "Push on the coil, in weights",
+        "float": "Float height",
+        "launch": "Jump height",
+        "tau": "Time constant L₂/R"
+      },
+      "change": {
+        "title": "Change the voltage",
+        "hint": "With less voltage less current flows, and the push falls with its square. The figures are for the ring chosen above.",
+        "voltage": "Voltage",
+        "voltage_hint": "The rms mains voltage across the coil, 50 Hz. The build assumes 230 V.",
+        "status": "{{ring}}: jumps {{m}} m and floats at {{cm}} cm.",
+        "heavy": "{{ring}}: the push does not carry the ring; it stays on the coil.",
+        "slit": "{{ring}}: no current round the ring, no push."
+      },
+      "model": {
+        "intro": "The coil and the ring are two circuits, coupled through the iron core. The coil's alternating current sends a flux through the core and so through the ring, back and forth fifty times a second. That drives a current round the ring, 4.4 kA in the aluminium one.",
+        "ring": "The ring's voltage comes from the coil's changing flux, M·I₁. Against it stand the ring's resistance and its own inductance: its current does not want to change quickly.",
+        "lag": "So the ring's current runs behind its voltage by φ: by 58.9° in the aluminium ring, 69.1° in the copper ring, 86.8° in the cooled one. The voltage itself already runs a quarter cycle, 90°, behind the coil's current.",
+        "force": "The force between two circuits. With their currents running the same way it points to where the coupling M grows; with them running against each other, away from it. M falls upwards: currents running against each other push the ring up.",
+        "mean": "Averaged over a cycle. Without the ring's inductance, L₂ = 0, the push would be nothing: the ring would be pushed for a quarter cycle and pulled for the next. With the aluminium ring on the coil, the coil pushes it with 57 N, 98 times its weight; the coil's current is then 14.4 A.",
+        "float": "The flux in the core falls off upwards, here assumed exponentially: by a factor of e every 4 cm. The push falls more than twice as fast, as M is in it twice, and with the ring farther away the coil also draws less current. Where it just carries the weight, the ring floats: the aluminium one 8.5 cm above the coil.",
+        "cold": "Cooling lowers the resistance: aluminium conducts 10.8 times as well at 80 K, −193 °C, as at 20 °C. The current then runs nearly a quarter cycle behind, and the push grows to 164 times the weight. A slit, by contrast, makes R infinite: no current, no push."
+      },
+      "symbols": {
+        "i1": "the current in the coil",
+        "i2": "the current in the ring",
+        "l2": "the ring's inductance on the core",
+        "r": "the ring's resistance",
+        "m_mutual": "the mutual inductance of the coil and the ring",
+        "t": "the time",
+        "phi": "how far the ring's current runs behind its voltage",
+        "omega": "the mains' angular frequency, 2π · 50 Hz",
+        "f": "the force on the ring, upwards",
+        "z": "the ring's height above the coil",
+        "mean": "the force, averaged over a cycle",
+        "i1_rms": "the rms current in the coil",
+        "k": "the coupling at the top of the coil",
+        "l1": "the coil's inductance",
+        "ell": "how far up the core the flux reaches",
+        "zs": "the float height",
+        "m": "the ring's mass",
+        "g": "the acceleration of gravity",
+        "rho": "the metal's resistivity",
+        "a": "the ring's mean radius",
+        "w": "the ring's wall thickness",
+        "h": "the ring's height",
+        "u": "the mains voltage across the coil",
+        "r1": "the coil's resistance",
+        "m_prime": "how fast M falls with height, dM/dz",
+        "v": "the ring's speed",
+        "mu": "the rub on the core, as a share of the weight (assumed 2 %)"
+      },
+      "computed": {
+        "intro": "The coil, the ring and the flight as one system: two equations for the currents, two for the ring. The Runge–Kutta method solves them in steps of 0.1 ms, 200 a cycle of the mains, in the browser with the same steps.",
+        "circuits": "Each circuit's voltage is the rate its flux changes; M changes too, as the ring flies.",
+        "motion": "The ring rises while the force beats its weight and its rub on the core; on the coil it stays put until it does.",
+        "switch": "A press closes the switch at the peak of the mains voltage, where the coil's current starts without a jolt, and opens it after 0.2 s at the next zero of the coil's current. After 30 ms the aluminium ring is already 12 cm up and at 5.0 m/s. Were the switch closed as the voltage passes zero, a surge of direct current would come on top, dying away with L₁/R₁ = 30 ms: the aluminium ring would fly 2.20 m, the cooled one 7.48 m. The energy account – the mains against the heat in the coil and the ring, the field, the flight, the landings and the switch – closes to under 10⁻⁷.",
+        "build": "The exhibit's dimensions are not published and are assumed here: 230 V at 50 Hz through a coil of 60 mH and 2 Ω, a coupling of 0.5 at the top of the coil, rings 52 mm across outside, 36 mm inside and 20 mm high, of the pure metals. The ring's inductance, 0.121 µH, is three times that of such a ring in air, as Ladera and Donoso measured it on their core at the top of the coil. The ring rubs on the core with 2 % of its weight, assumed too.",
+        "left_out": "Left out: the iron is linear, with no saturation and no losses – a surge at switching on is just what a real core would damp. The ring's inductance is the same at every height, and the core has no top end: in the model the ring flies along the core as high as it goes. Also the current crowding to the surface of the cold ring, the ring warming up, which raises R as it floats, and the air. Without the rub on the core the floating ring would never settle: its bobbing would slowly grow, as the currents follow its height a moment late. With it the ring stands still as soon as the current is up; a jump it costs 2 % of the height."
+      },
+      "sweet": {
+        "lag": "The trick is the delay. The ring's voltage follows the change of the coil's current, a quarter cycle behind it. Were the ring only a resistance, its current would follow just so: it would be pushed for a quarter cycle and pulled for the next, nothing on average. Its inductance holds the current back further, by 58.9° in the aluminium ring: now the two currents run against each other most of the time, and the push wins.",
+        "copper": "Copper conducts 1.6 times as well as aluminium. Its current runs further behind, 69.1°, and the coil pushes the copper ring with 75 N instead of 57 N. But copper is 3.3 times as heavy; the ring weighs 198 g instead of 60 g. That is only 39 times its weight instead of 98: the copper ring jumps 0.61 m, the aluminium one 1.38 m.",
+        "cold": "Cooled, the aluminium ring's current runs 86.8° behind, nearly a quarter cycle: the push is 164 times its weight, and the ring jumps 2.53 m. It floats only a little higher, at 9.1 cm instead of 8.5 cm: the push falls off upwards so steeply that more of it hardly lifts the ring."
+      },
+      "chart": {
+        "push": "Average push, in weights",
+        "height": "Height above the coil",
+        "weight": "Weight",
+        "caption": "The ring held at each height, {{v}} V. Where a line crosses 1, the push carries the weight: there the ring floats. The slit one feels no push."
+      }
+    },
+    "checks": {
+      "cases": {
+        "ring": {
+          "lag": {
+            "title": "The ring's current runs behind",
+            "setting": "The aluminium ring held on the coil, 230 V; the currents over ten cycles from 0.4 s.",
+            "reads": "The ring's voltage runs a quarter cycle behind the coil's current; in the ring, with resistance R and inductance L₂, the current runs behind its voltage by tan⁻¹(ωL₂/R).",
+            "why": "Checks both circuits at the page's step: by hand 148.877°, from the computed currents the same to 10⁻⁹. Without the ring's inductance it would be 90°, and the ring would stay put.",
+            "step": "By the first source the voltage across a coil runs a quarter cycle ahead of its current, so does the voltage M·dI₁/dt the coil makes in the ring; with the minus of the law of induction, the driving voltage −M·dI₁/dt runs a quarter cycle behind. The second gives, with no capacitor and X_L = ωL₂, the current's lag behind it: tan⁻¹(ωL₂/R). L₂ by the third: the ring as a round wire of its cross-section, Y = 1, three times on the core."
+          },
+          "push": {
+            "title": "The average push",
+            "setting": "The aluminium ring held on the coil, 230 V; the force averaged over ten cycles from 0.4 s.",
+            "reads": "Averaged over a cycle, the coil pushes the ring with ⟨F⟩ = I₁²·ω²L₂·M·(−M′)/(R² + ω²L₂²); the coil's current I₁ comes from the equations of both circuits.",
+            "why": "Checks the force and the coupling at the page's step: by hand 57.296 N, computed the same to 10⁻⁷. The coil's current is then 14.44 A, against 12.13 A without the ring: the ring lets more current through the coil.",
+            "step": "The first source gives the force between two circuits, F = I_p·I_s·∂M/∂g. The second each circuit's voltage as the change of its flux, λ = Σ L·i, and M = k·√(L₁L₂). With alternating current that is U = Z₁·I₁ + jωM·I₂ and 0 = jωM·I₁ + Z₂·I₂, with Z = R + jωL as in the third. The average of i₁·i₂ is the real part of I₁·I₂*, and the formula follows."
+          },
+          "float": {
+            "title": "Where the ring floats",
+            "setting": "The aluminium ring, the current left on and turned up to 230 V over 2 s; its mean height from 3 s to 4 s.",
+            "reads": "The ring floats where the average push carries its weight: ⟨F⟩(z) = m·g, with M(z) = k·√(L₁L₂)·e^(−z/ℓ).",
+            "why": "Checks the flight against the formula: by hand the ring floats at 8.481 cm, on the page at 8.482 cm on average, 10⁻⁴ higher. It trembles at 100 Hz by hundredths of a millimetre, and below the float height the push grows faster than it falls above it.",
+            "step": "With the average push of the case before, at each height with the coil's current from both circuits, the interval from 0 to 40 cm is halved until ⟨F⟩ = m·g."
+          },
+          "cold": {
+            "title": "Cold aluminium",
+            "setting": "The cooled ring: aluminium at 80 K instead of 20 °C.",
+            "reads": "A pure metal's resistivity falls steeply as it is cooled: the table gives aluminium 26.50 nΩ·m at 293 K and 2.45 nΩ·m at 80 K. The ring's resistance falls in the same ratio.",
+            "why": "Checks the values the page computes with: the cooled ring has 10.82 times less resistance. The demonstration confirms what follows: the cooled ring jumps higher."
+          },
+          "slit": {
+            "title": "The slit ring",
+            "setting": "The slit aluminium ring, a press of the button, 230 V.",
+            "reads": "No current can flow round a slit ring: I₂ = 0, and so no force either.",
+            "why": "Checks that nothing pushes without a ring current: the ring stays at 0 m, as the demonstration's slit ring does. Only the coil draws current, 12.13 A."
+          },
+          "energy": {
+            "title": "The energy account",
+            "setting": "The aluminium ring, a press of the button, one second computed.",
+            "reads": "What the mains supply becomes heat in the coil and the ring, the field of both circuits, the ring's height and speed, the rub on the core, and a little left in the switch.",
+            "why": "Checks the page's step: the mains supply 65.50 J; 62.27 J heat the coil, 2.41 J the ring, 0.79 J carry the ring 1.38 m up, 28 mJ go to the rub, 1.2 mJ stay in the switch. The account closes to 2 · 10⁻⁸.",
+            "step": "The first source gives the field energy of coupled circuits, W = ½ Σ iₘ·Lₘₙ·iₙ, for two circuits ½L₁I₁² + M·I₁I₂ + ½L₂I₂². With the second's force the work on the ring is F·v = I₁I₂·M′·v, just the part by which the field changes otherwise when the ring flies."
+          }
+        }
+      },
+      "symbols": {
+        "ring_lag": "how far the ring's current runs behind the coil's",
+        "ring_omega": "the angular frequency, 2π · 50 Hz",
+        "ring_L2": "the ring's inductance",
+        "ring_R": "the ring's resistance",
+        "ring_F": "the average push on the ring",
+        "ring_I1": "the rms current in the coil",
+        "ring_M": "the mutual inductance of the coil and the ring",
+        "ring_Mp": "how M changes with height, dM/dz",
+        "ring_U": "the rms mains voltage",
+        "ring_Z1": "the coil's impedance, R₁ + jωL₁",
+        "ring_Z2": "the ring's impedance, R + jωL₂",
+        "ring_zs": "the float height",
+        "ring_m": "the ring's mass",
+        "ring_k": "the coupling at the top of the coil",
+        "ring_L1": "the coil's inductance",
+        "ring_ell": "how far up the core the flux reaches",
+        "ring_rho": "the resistivity",
+        "ring_I2": "the current in the ring",
+        "ring_Fi": "the force on the ring",
+        "ring_mains": "the mains voltage across the coil",
+        "ring_I12": "the currents in the coil and the ring",
+        "ring_t": "the time",
+        "ring_R1": "the coil's resistance",
+        "ring_L12": "the inductances of the coil and the ring",
+        "ring_v": "the ring's speed",
+        "ring_z": "the ring's height above the coil",
+        "ring_W": "what is lost to the rub, in landings and in the switch"
+      }
+    }
+  }
+}

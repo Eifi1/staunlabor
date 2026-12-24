@@ -1,0 +1,148 @@
+{
+  "experiments": {
+    "lock": {
+      "at": {
+        "pins": "Dans la serrure d’une porte se trouve un cylindre qui doit tourner. Cinq petites goupilles l’en empêchent : des ressorts les poussent d’en haut à l’intérieur. Chaque goupille est coupée en travers, chacune à un autre endroit.",
+        "key": "La clé lève les goupilles, chacune d’autant que son bord est haut à cet endroit. Quand toutes les coupures se trouvent exactement au bord du cylindre, la voie est libre. Ici la serrure est ouverte en coupe, et c’est vous qui décidez de la profondeur de chaque entaille.",
+        "history": "L’idée est ancienne : des serrures à goupilles de bois ont peut-être existé en Égypte vers 2000 av. J.-C. ; il suffisait d’y lever les goupilles assez haut. Depuis un brevet de 1805, trop haut ne va pas non plus, et en 1861 Linus Yale fils fit breveter la clé plate et dentelée."
+      },
+      "view_scene": "La serrure en coupe, de côté, avec la clé et les goupilles, et à côté vue de face",
+      "view_chart": "Le nombre de clés pour quatre à sept goupilles",
+      "play": {
+        "title": "Tailler la clé",
+        "hint": "Réglez chaque entaille pour qu’un ✓ apparaisse sous sa goupille, puis tournez. Ou essayez une clé au hasard.",
+        "turn": "Tourner",
+        "stranger": "Clé au hasard",
+        "other_lock": "Autre serrure",
+        "line": "Ligne de césure",
+        "caption": "À gauche, la serrure en coupe : la clé lève les goupilles, des ressorts les repoussent. Le nombre sous chaque goupille est la profondeur de l’entaille ; ✓ veut dire juste, ↑ trop haut, ↓ trop bas. À droite, le cylindre de face. Avec un passe-partout, chaque goupille a une pièce intermédiaire : elle a ainsi deux coupures.",
+        "kind": "La serrure s’ouvre avec",
+        "kinds": {
+          "single": "une clé",
+          "master": "un passe aussi"
+        },
+        "cut": "Clés sur mesure",
+        "own": "Clé qui va",
+        "master_key": "Passe-partout",
+        "mixed_key": "Moitié-moitié",
+        "cut_at": "Entaille {{pin}}",
+        "cut_hint": "1 est l’entaille la moins profonde et lève le plus la goupille. Chaque cran de plus l’abaisse d’autant.",
+        "pins": "Goupilles",
+        "pins_hint": "On en trouve d’ordinaire quatre à sept. Chaque changement ici fait une nouvelle serrure, au hasard.",
+        "depths": "Profondeurs par entaille",
+        "depths_hint": "Les fabricants ne taillent que par crans fixes ; quatre à dix sont courants.",
+        "step": "Plus grand écart au voisin",
+        "step_hint": "Deux entailles voisines peuvent différer au plus de ce nombre de crans. Tout à droite, tout est permis.",
+        "keys": "Clés possibles",
+        "of_all": "sur {{all}} sans la règle des voisins",
+        "opening": "Dont tournent cette serrure",
+        "one_in": "Une clé étrangère va : 1 sur",
+        "bits": "Information dans la clé",
+        "bit": "bits",
+        "status": {
+          "fits": "Les {{pins}} goupilles ont toutes à la fois une coupure sur la ligne : plus rien ne retient le cylindre, il tourne.",
+          "master": "Le passe-partout le tourne aussi : chaque goupille a une deuxième coupure, et les {{pins}} sont maintenant sur la ligne.",
+          "mixed": "Il tourne, bien que ce ne soit ni sa propre clé ni le passe : chaque goupille a l’une de ses coupures sur la ligne, et la serrure ne vérifie rien d’autre.",
+          "blocked": "Justes : {{at}} goupilles sur {{pins}}. Trop hautes : {{high}}, trop basses : {{low}}. Le cylindre est bloqué.",
+          "steep": "Les entailles {{first}} et {{second}} ont {{apart}} crans d’écart, {{step}} sont permis. Aucun fabricant ne taille une telle clé ; ici elle ne compte pas."
+        }
+      },
+      "chart": {
+        "all": "toutes les suites",
+        "keys": "permises",
+        "mastered": "avec un passe",
+        "pins": "Goupilles",
+        "caption": "Combien de clés il y a avec sept profondeurs : chaque trait vers le haut vaut dix fois plus. En tirets, combien de clés permises pour chacune qui va, si toutes les goupilles sont aussi coupées pour un passe-partout."
+      },
+      "model": {
+        "intro": "Le cylindre ne tourne que si aucune goupille ne traverse son bord, la ligne de césure. Pour cela, chaque goupille doit avoir sa coupure exactement là. La clé n’est donc qu’une suite de nombres : la profondeur de l’entaille sous chaque goupille.",
+        "fits": "La serrure tourne quand chaque entaille de la clé est aussi profonde que sa goupille l’exige, et toutes à la fois. Une seule fausse suffit pour qu’elle reste fermée.",
+        "all": "Pour chaque goupille il y a D profondeurs, et chacune peut aller avec n’importe laquelle à la goupille suivante. Avec cinq goupilles et sept profondeurs, cela fait 16 807 clés.",
+        "rule": "Toutes ces suites ne sont pas utilisables : à côté d’une entaille très peu profonde, une très profonde ne laisse pas de place au flanc qui les relie. Les fabricants limitent donc l’écart.",
+        "step": "Deux entailles voisines peuvent avoir au plus m crans d’écart. La page prend un exemple de l’informaticien Matt Blaze : sept profondeurs, quatre crans au plus.",
+        "rule_numbers": "Des 16 807 clés, il en reste ainsi 10 483, environ 62 %. Avec une sixième goupille, il y en aurait 65 449.",
+        "master": "Pour qu’un passe-partout aille aussi, on coupe chaque goupille une deuxième fois : une fois pour la clé de la serrure, une fois pour celle qui ouvre toute la maison. Mais les goupilles ne savent rien les unes des autres. Chacune se contente de l’une ou l’autre de ses coupures.",
+        "chance": "Avec deux coupures par goupille, tous les mélanges des deux clés tournent donc la serrure : 32 avec cinq goupilles, au lieu des deux voulues. Si toutes les clés permises sont aussi fréquentes, une clé étrangère va avec la probabilité K sur N : dans l’exemple 1 sur 328, sans passe-partout 1 sur 10 483.",
+        "real": "Une vraie serrure est plus que ce modèle. Sa fente a un profil où la plupart des clés étrangères n’entrent même pas. Les goupilles ont un peu de jeu et les clés s’usent. Les fabricants n’emploient pas non plus toutes les suites permises. Blaze parle de plusieurs milliers à plusieurs millions de clés pour les serrures courantes."
+      },
+      "computed": {
+        "system": "Tout se fait en nombres entiers : pour chaque goupille, la page compare la profondeur de l’entaille à celle qui est exigée. Elle compte les clés permises exactement, sans les écrire, goupille après goupille.",
+        "recursion": "Combien de suites permises finissent à la goupille i avec la profondeur a ? À la première, une par profondeur. Pour la suivante, on additionne toutes celles dont la dernière profondeur est à m crans au plus. À la dernière, la somme est N. Ce calcul est déduit, et vérifié en essayant toutes les suites.",
+        "bits": "Combien de questions par oui ou non la serrure pose à la clé : 13,4 bits dans l’exemple, et seulement 8,4 avec un passe-partout pour les cinq goupilles. Chaque coupure supplémentaire coûte ici un bit.",
+        "drawn": "Les nouvelles serrures et les clés étrangères sont tirées au sort, chaque suite permise étant aussi probable. Le passe-partout diffère de la clé de la serrure à chaque goupille.",
+        "left_out": "Laissés de côté : le jeu et l’usure, le profil de la fente, et le fait que les fabricants évitent certaines suites. Les suites des serrures d’exemple sont inventées. Ouvrir une serrure sans sa clé n’est pas le sujet ici."
+      },
+      "sweet": {
+        "all_at_once": "Dans ce modèle, la serrure ne remarque qu’une chose : si toutes les goupilles sont justes à la fois. Elle ne dit pas laquelle est fausse, ni de combien. C’est pourquoi les possibilités se multiplient de goupille en goupille : une sixième fait de 10 483 clés 65 449, un peu plus de six fois plus. Une vraie serrure n’est pas tout à fait aussi discrète, car ses goupilles ont du jeu.",
+        "master": "Avec un passe-partout, la même multiplication joue contre la serrure. Chaque goupille se contente deux fois plus facilement, les cinq ensemble 32 fois : au lieu d’une clé sur 10 483, une sur 328 va. Même avec six goupilles, ce n’est qu’une sur 1023. Plus sûrs, mais plus chers : deux cylindres dans chaque serrure, un par clé."
+      },
+      "symbols": {
+        "a": "profondeur de l’entaille sous la goupille i (1 = la moindre)",
+        "c": "profondeur qu’exige la goupille i",
+        "P": "nombre de goupilles",
+        "D": "nombre de profondeurs possibles",
+        "m": "plus grand écart permis au voisin, en crans",
+        "K": "nombre de clés qui tournent la serrure",
+        "p": "probabilité qu’une clé au hasard aille",
+        "N": "nombre de toutes les clés permises",
+        "w": "nombre de suites permises qui finissent à la goupille i avec la profondeur a",
+        "ab": "profondeurs de deux entailles voisines",
+        "B": "information dans la clé"
+      }
+    },
+    "checks": {
+      "cases": {
+        "lock": {
+          "all_rows": {
+            "title": "Cinq goupilles, sept profondeurs : 16 807",
+            "setting": "La serrure de la page, sans appliquer la règle des voisins.",
+            "reads": "Sans restriction pour les entailles voisines, le nombre de clés distinctes est D puissance P.",
+            "why": "Vérifie combien il y a de suites d’entailles en tout. À la main : 7 · 7 · 7 · 7 · 7 = 16 807."
+          },
+          "four_steps": {
+            "title": "Quatre crans d’écart au plus : 10 483",
+            "setting": "La serrure de la page, avec cinq goupilles, sept profondeurs et quatre crans au plus entre voisines.",
+            "reads": "Dans un système à sept profondeurs, la règle pourrait exiger que des entailles voisines n’aient pas plus de quatre crans d’écart ; un 1 à côté d’un 7 serait interdit.",
+            "why": "Vérifie le comptage goupille après goupille en essayant tout : les 16 807 suites écrites et les interdites biffées, il en reste 10 483.",
+            "step": "La source donne la règle, pas le nombre de clés qu’elle laisse. On l’obtient en vérifiant chaque suite une à une."
+          },
+          "ten_depths": {
+            "title": "Dix profondeurs, sept crans au plus : 79 666",
+            "setting": "Cinq goupilles à dix profondeurs et sept crans au plus entre voisines.",
+            "reads": "Si l’écart entre deux entailles dépasse le nombre du fabricant, la clé ne fonctionne pas bien ; pour la marque Schlage, le marchand indique 7. Le nombre de profondeurs va d’ordinaire de quatre à dix.",
+            "why": "Vérifie le même comptage sur une serrure plus grande : de 100 000 suites, il en reste 79 666 en les essayant toutes.",
+            "step": "Les sources donnent la règle et le nombre de profondeurs, pas celui des clés. On compte en vérifiant chaque suite une à une."
+          },
+          "stranger": {
+            "title": "Une clé étrangère : 1 sur 1024",
+            "setting": "Cinq goupilles, quatre profondeurs, tout est permis, pas de passe-partout ; la clé n’est fausse qu’à la dernière goupille.",
+            "reads": "Le nombre de clés distinctes possibles donne la probabilité qu’une clé taillée au hasard ouvre une serrure donnée.",
+            "why": "Vérifie la chance d’une clé étrangère. À la main : 4 · 4 · 4 · 4 · 4 = 1024 clés, et une seule va."
+          },
+          "lock_a": {
+            "title": "Avec passe-partout, cinq goupilles : 32 clés",
+            "setting": "Cinq goupilles, quatre profondeurs ; clé propre 1-1-1-1-1, passe 4-4-4-4-4, dans la serrure un mélange : 1-1-1-1-4.",
+            "reads": "La serrure s’actionne non seulement avec 11111 et 44444, mais avec 2 puissance 5 clés différentes en tout, par exemple 11114 ou 11141.",
+            "why": "Vérifie combien de clés tournent une serrure à passe-partout. À la main : 2 · 2 · 2 · 2 · 2 = 32."
+          },
+          "six_pins": {
+            "title": "Avec passe-partout, six goupilles : 64 clés",
+            "setting": "Six goupilles, sept profondeurs, quatre crans au plus ; le passe diffère à chaque goupille.",
+            "reads": "Un cylindre courant à six goupilles, prévu pour une seule clé, peut être actionné par jusqu’à 2 puissance 6 = 64 clés si chaque goupille a deux coupures.",
+            "why": "Vérifie la même chose avec une goupille de plus. Les suites sont choisies pour que les 64 mélanges respectent tous la règle des voisins."
+          }
+        }
+      },
+      "symbols": {
+        "lock_D": "nombre de profondeurs",
+        "lock_P": "nombre de goupilles",
+        "lock_N": "nombre de clés permises",
+        "lock_m": "plus grand écart au voisin",
+        "lock_a": "profondeur de l’entaille i",
+        "lock_p": "chance d’une clé étrangère",
+        "lock_K": "clés qui tournent la serrure",
+        "lock_Z": "nombre de toutes les suites d’entailles"
+      }
+    }
+  }
+}

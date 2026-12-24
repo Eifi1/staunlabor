@@ -1,0 +1,184 @@
+{
+  "experiments": {
+    "touch": {
+      "at": {
+        "grid": "Sotto il vetro di un telefono ci sono due strati di sottili conduttori trasparenti che si incrociano senza toccarsi. Qui sono 12 colonne e 9 righe, a 5 mm l’una dall’altra. A ogni incrocio c’è un piccolo campo elettrico.",
+        "finger": "Un dito conduce l’elettricità. Se si avvicina abbastanza, porta a terra attraverso il corpo una parte di questo campo. Il telefono misura quanto ne manca a ogni incrocio.",
+        "do": "Trascini il dito sul vetro, anche tra i fili. Poi gli infili un guanto, aggiunga una goccia d’acqua o un secondo dito. La griglia è semplificata: le misure sono quelle di un modello, non di un telefono preciso."
+      },
+      "view_panel": "Il vetro dall’alto: i fili incrociati, le misure, le dita e i punti calcolati",
+      "view_profile": "Le misure attraverso il vetro, con il punto vero del dito e quello calcolato",
+      "view_trick": "Un incrocio di lato: senza dito, con un dito e con un dito nel guanto",
+      "scene": {
+        "finger": "Dito {{n}}",
+        "drop": "Goccia"
+      },
+      "chart": {
+        "caption": "Le misure lungo la riga più vicina al dito 1, o di tutte le colonne con «Solo righe e colonne». Tratteggiato il centro del dito, a linea continua il punto calcolato."
+      },
+      "trick": {
+        "free": "libero",
+        "bare": "dito",
+        "gloved": "con guanto",
+        "column": "colonna",
+        "row": "riga",
+        "caption": "Un incrocio di lato, i fili in basso, il vetro sopra. Di 13 linee di campo, tre finiscono nel dito nudo e una nel dito con un guanto di 1 mm. Sono le parti del modello, arrotondate: 23 % e 10 %. La forma delle linee è solo accennata."
+      },
+      "play": {
+        "title": "Dov’è il dito?",
+        "hint": "Trascini un dito o la goccia, oppure tocchi il vetro. Con la tastiera lo selezioni e lo sposti con le frecce.",
+        "glove_on": "Guanto",
+        "drop_on": "Goccia",
+        "again": "Misura di nuovo",
+        "read": "Si misura",
+        "reads": {
+          "crossings": "Ogni incrocio",
+          "lines": "Solo righe e colonne"
+        },
+        "fingers": "Dita",
+        "glove": "Spessore del guanto",
+        "glove_hint": "0 vuol dire dito nudo. Il guanto è calcolato come plastica.",
+        "threshold": "Soglia",
+        "threshold_hint": "Come parte di ciò che dà un dito nudo su un incrocio. Più bassa, il vetro sente anche guanti più spessi, ma scambia più facilmente il rumore per un dito.",
+        "noise": "Rumore",
+        "noise_hint": "L’errore casuale di ogni singola misura. Un incrocio non toccato ha qui 1000 fF (femtofarad).",
+        "pitch": "Distanza tra i fili",
+        "pitch_hint": "Il polpastrello poggia su circa 8 mm. Se i fili sono più lontani, il punto diventa meno preciso.",
+        "cover": "Spessore del vetro",
+        "cover_hint": "Più il vetro è spesso, più il dito è lontano dai fili.",
+        "caption": "Il vetro dall’alto. Più grande è un punto pieno, più campo manca a quell’incrocio; un anello vuoto vuol dire che la capacità è salita. Con «Solo righe e colonne» al loro posto ci sono barre sul bordo. Tratteggiate le dita, con la croce i punti calcolati.",
+        "share": "Segnale di un dito",
+        "share_note": "rispetto al dito nudo, senza rumore",
+        "most": "Misura più grande",
+        "readings": "Misure per immagine",
+        "scan": "Tempo per immagine",
+        "scan_note": "secondo tempi d’esempio di Microchip, 2010",
+        "status": {
+          "one": "Trovato: il punto calcolato è a {{mm}} mm dal centro del dito.",
+          "two": "Trovate entrambe le dita. Il meno preciso dei due punti è a {{mm}} mm dal centro del suo dito.",
+          "half": "È stato trovato un solo dito su due.",
+          "under": "Non sentito: il dito dà solo il {{share}} % di quello che dà un dito nudo. La soglia è al {{threshold}} %.",
+          "hidden": "Nessun punto calcolato è entro 4 mm da un dito: il rumore, fili troppo distanti tra loro o un vicino troppo prossimo possono spostarlo o nasconderlo.",
+          "extra": "Punti calcolati senza dito: {{n}}.",
+          "ghosts": "Punti calcolati senza dito: {{n}}. Righe e colonne da sole non dicono quali vanno insieme.",
+          "drop": "La goccia alza la capacità sotto di sé invece di abbassarla.",
+          "drop_lines": "La goccia carica i fili nello stesso senso di un dito."
+        }
+      },
+      "model": {
+        "intro": "A ogni incrocio la colonna e la riga formano un minuscolo condensatore. Quando il telefono manda un impulso di tensione nella colonna, attraverso di esso arriva un po’ di carica nella riga. Si misura questa carica, non la pressione.",
+        "left": "Ciò che resta di un incrocio, secondo la guida di progettazione del produttore Microchip: la via verso terra attraverso il dito toglie carica, e insieme il dito unisce un po’ la colonna e la riga.",
+        "ways": "La via verso terra passa per tre condensatori in serie: polpastrello, corpo e telefono. Per il corpo e il telefono supponiamo 100 pF ciascuno, l’esempio della guida. Il ponte è ricavato qui, per un conduttore che sta per metà sulle colonne e per metà sulle righe.",
+        "numbers": "Proprio su un incrocio mancano così 230 di 1000 fF. Un piccolo apparecchio a batteria può avere molto meno di 100 pF verso terra, dice la guida. Allora il dito toglie meno: con 5 pF solo 115 fF, e con un guanto di 1 mm ne resterebbe il 57 % invece del 39 %. Una goccia d’acqua non ha una via verso terra. Le resta solo il ponte, e la capacità sale: fino a 82 fF sotto una goccia di 4 mm. Se però l’acqua arriva ad altre parti del circuito, può valere lo stesso come un tocco, dice la guida.",
+        "contact": "Il polpastrello come un disco di 8 mm di diametro. Il vetro e il guanto stanno tra esso e i fili come due strati.",
+        "contact_numbers": "Attraverso 1 mm di vetro sono 1,78 pF, con un guanto di 1 mm un terzo. Per gli incroci di una griglia, dice la guida, questa formula non è applicabile, e una semplice non esiste. Qui rappresenta solo come l’effetto cala con lo spessore.",
+        "spread": "Come il dito si distribuisce sui fili è un’ipotesi: una curva a campana, così larga che un filo a 5 mm riceve ancora un decimo. Questo rapporto sta in un esempio numerico di Microchip.",
+        "place": "Il punto è il baricentro delle nove misure attorno alla più forte, calcolato allo stesso modo nelle due direzioni. Valgono come tocco solo se la loro somma raggiunge la soglia.",
+        "place_numbers": "Senza rumore il baricentro in questo modello manca il dito di meno di 0,12 mm in ciascuna delle due direzioni. Il filo più vicino da solo sbaglierebbe fino a 2,5 mm, una formula più semplice con tre misure, descritta da Microchip, qui fino a 0,4 mm. Funziona solo perché il polpastrello è più largo della distanza tra i fili: con 10 mm tra i fili anche il baricentro sbaglia fino a 2,7 mm, e a metà tra due fili perfino un dito nudo resta sotto la soglia del 50 %.",
+        "lines": "È più semplice misurare ogni filo da solo rispetto a terra. Il dito lo cambia di più, qui di 751 fF, e bastano 21 misure. Ma due dita danno due colonne e due righe, che si incrociano quattro volte: due dei quattro punti sono fantasmi."
+      },
+      "computed": {
+        "system": "Qui non scorre il tempo. Per ogni immagine si calcola ogni incrocio, con in più un errore casuale, e in questi valori si cercano i punti. Ciò che cambiano più dita e la goccia viene semplicemente sommato.",
+        "noise": "Di quanto il rumore sposta il punto in una direzione, come media quadratica su molte immagini.",
+        "noise_numbers": "Con 5 fF di rumore sono circa 0,2 mm. Con 20 fF e senza dito il modello segnala un tocco che non c’è una o due volte su 100 immagini; con la soglia al 25 % circa 50 volte.",
+        "scan": "Misurare tutti i 108 incroci richiede più tempo di 21 fili: con i tempi d’esempio di Microchip del 2010, 108 ms invece di 8,4 ms. Microchip descrive una via di mezzo: prima i fili, poi solo gli incroci di quelli toccati. Con due dita sono quattro, in tutto 12,4 ms.",
+        "left_out": "Sono lasciati fuori la forma e la resistenza dei fili, lo schermo sotto, il palmo della mano, il bordo del vetro e tutto ciò che il software di un telefono fa su più immagini."
+      },
+      "sweet": {
+        "trick": "Il vetro non misura se qualcosa preme, ma quanto campo manca. Per questo deve avvicinarsi qualcosa che conduce e che è unito a terra. Il dito nel guanto conduce altrettanto bene, ma è troppo lontano: 1 mm di plastica conta quanto 2 mm di vetro.",
+        "numbers": "Dietro 1 mm di vetro, con un guanto di 1 mm resta in questo modello il 39 % della misura. È sotto la soglia del 50 % con cui la pagina comincia. Attraverso 0,2 mm il dito si sente ancora, con il 76 %. Alcuni apparecchi si possono rendere più sensibili per i guanti: con una soglia del 25 % qui funzionerebbe fino a 1,9 mm. In cambio il vetro scambia più facilmente il rumore per un dito.",
+        "place": "Anche il punto viene dal campo che manca. Il polpastrello sta sempre sopra più fili, e ognuno perde tanto più quanto più gli è vicino. Da queste parti si calcola il suo centro molto più finemente della distanza tra i fili."
+      },
+      "symbols": {
+        "left": "ciò che resta dell’incrocio",
+        "Cxy": "capacità dell’incrocio non toccato, qui 1 pF",
+        "Cf": "la via verso terra attraverso il dito",
+        "Cxyt": "il ponte che il dito forma tra colonna e riga",
+        "Ct": "parte del polpastrello sopra questo incrocio",
+        "Ch": "corpo verso terra, qui 100 pF",
+        "Cg": "telefono verso terra, qui si suppongono 100 pF",
+        "cxy": "parte del polpastrello sopra questa colonna e sopra questa riga",
+        "C": "tutto il polpastrello rispetto ai fili",
+        "Cb": "corpo e telefono in serie, 50 pF",
+        "eps0": "costante elettrica",
+        "A": "area del polpastrello",
+        "d": "spessore del vetro",
+        "dg": "spessore del guanto",
+        "eps": "permittività del vetro, qui 4",
+        "epsg": "permittività del guanto, qui 2",
+        "w": "parte che riceve un filo",
+        "u": "distanza del filo dal centro del dito, in larghezza o in lunghezza",
+        "p": "distanza tra i fili",
+        "s": "larghezza della curva a campana, 2,33 mm",
+        "x": "punto calcolato in una direzione",
+        "Si": "ciò che manca all’incrocio i",
+        "xi": "posizione dell’incrocio i",
+        "sigmax": "incertezza del punto",
+        "sigma": "rumore di una misura"
+      }
+    },
+    "checks": {
+      "cases": {
+        "touch": {
+          "plate": {
+            "title": "Un polpastrello attraverso la plastica: 0,89 pF",
+            "setting": "Un dito nudo attraverso 2 mm di vetro. Con una permittività doppia contano quanto il millimetro di plastica della fonte.",
+            "reads": "La guida calcola con un disco di 8 mm: 0,89 pF.",
+            "why": "Verifica il polpastrello come condensatore, da cui dipende anche il guanto. La fonte arrotonda la costante elettrica."
+          },
+          "crossing": {
+            "title": "Proprio sull’incrocio mancano 230 fF",
+            "setting": "Un dito nudo proprio su un incrocio, 1 mm di vetro, senza rumore.",
+            "reads": "L’equazione 2-1 della guida, a mano: restano 4/5,272 = 0,759 pF, più il ponte di 0,011 pF.",
+            "why": "Verifica quanto campo toglie il dito. L’equazione è quella della fonte; quanta parte del polpastrello spetta a un incrocio è l’ipotesi di questa pagina."
+          },
+          "glove": {
+            "title": "Con un guanto di 1 mm resta un terzo del polpastrello",
+            "setting": "1 mm di vetro e 1 mm di guanto, il dito su un incrocio.",
+            "reads": "Due strati in serie: 1/4 per il vetro, 1/2 per il guanto. Resta 1/4 su 3/4.",
+            "why": "Verifica che il guanto agisca solo come distanza. All’incrocio resta un po’ più di un terzo della misura, perché lì non cala in proporzione."
+          },
+          "wire": {
+            "title": "Un filo sotto il dito: da 0,5 a 1,0 pF",
+            "setting": "Solo righe e colonne, il dito proprio su un filo.",
+            "reads": "Microchip indica da 0,5 a 1,0 pF per un tocco forte. Si confronta con il centro, 0,75 pF.",
+            "why": "Verifica l’ordine di grandezza del modello con i valori d’esempio di un produttore. Trova 0,75 pF; che colpisca il centro così esattamente è un caso."
+          },
+          "between": {
+            "title": "A 1 mm dal filo: calcolato a 23,42 mm",
+            "setting": "Il dito a 23,5 mm, il filo più vicino a 22,5 mm, senza rumore.",
+            "reads": "Il baricentro delle misure di tre colonne, calcolato a mano: 23,42 mm.",
+            "why": "Verifica che il punto sia più fine della griglia. Il baricentro è a 0,08 mm dal dito, il filo più vicino a 1 mm.",
+            "step": "La fonte dice che si interpola tra i fili. Il baricentro è qui il modo di farlo; le parti seguono dall’equazione della guida e dalla campana ipotizzata."
+          },
+          "ghosts": {
+            "title": "Due dita, quattro punti",
+            "setting": "Solo righe e colonne, due dita sulle colonne 2 e 5 e sulle righe 3 e 7.",
+            "reads": "L’esempio di Microchip: due colonne toccate e due righe toccate, quattro incroci, due dei quali tocchi veri.",
+            "why": "Verifica perché righe e colonne da sole non bastano per due dita."
+          }
+        }
+      },
+      "symbols": {
+        "touch_C": "polpastrello rispetto al filo",
+        "touch_eps0": "costante elettrica, 8,85·10⁻¹²",
+        "touch_eps": "permittività della copertura",
+        "touch_A": "area del polpastrello, 50,3",
+        "touch_d": "spessore della copertura",
+        "touch_S": "ciò che manca all’incrocio",
+        "touch_Cxy": "incrocio non toccato",
+        "touch_Cf": "la via verso terra attraverso il dito",
+        "touch_Cxyt": "il ponte attraverso il dito",
+        "touch_q": "ciò che resta del polpastrello con il guanto",
+        "touch_dg": "spessore del guanto",
+        "touch_epsg": "permittività del guanto",
+        "touch_dC": "variazione di un filo sotto il dito",
+        "touch_x": "punto calcolato",
+        "touch_Si": "ciò che manca nella colonna i",
+        "touch_xi": "posizione della colonna i",
+        "touch_n": "punti trovati",
+        "touch_nxy": "colonne toccate e righe toccate"
+      }
+    }
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "twoways": {
+      "at": {
+        "mirrors": "Una partícula de luz, un fotón, llega a un espejo semitransparente. Detrás hay dos caminos: seguir recto o ir hacia arriba. Dos espejos corrientes vuelven a reunir ambos caminos en un segundo espejo semitransparente.",
+        "exits": "Detrás hay dos salidas, cada una con un detector. Si ambos caminos están libres y miden exactamente lo mismo, el clic suena siempre en la salida 1. La salida 2 queda oscura, aunque los fotones viajan de uno en uno.",
+        "you": "Ponga algo en uno de los caminos: ahora también hay clics en la salida oscura. O elija la caja tapada. ¿Averigua si hay algo dentro sin que un fotón lo golpee?"
+      },
+      "view_scene": "Dos caminos entre dos espejos semitransparentes, con dos salidas, sus detectores y el número de clics",
+      "view_chart": "Parte de los fotones en la salida 2 según el retraso del camino 2: sube y baja con ambos libres, siempre igual con uno cerrado",
+      "view_trick": "Flechas de lo que ambos caminos aportan a cada salida: en la oscura se anulan hasta que se cierra un camino",
+      "scene": {
+        "source": "Fotones sueltos",
+        "way_one": "Camino 1",
+        "way_two": "Camino 2",
+        "exit_one": "Salida 1",
+        "exit_two": "Salida 2",
+        "hit": "Golpeado:"
+      },
+      "chart": {
+        "free": "ambos caminos libres",
+        "blocked": "camino 2 cerrado",
+        "axis": "Retraso del camino 2",
+        "caption": "Cuántos fotones llegan a la salida 2 según cuánto se retrasa el camino 2. 360° son una onda de luz entera. A trazos: su ajuste."
+      },
+      "trick": {
+        "free": "ambos libres",
+        "blocked": "camino 2 cerrado",
+        "caption": "Arriba, la flecha del camino 1; debajo, desde su punta, la del camino 2. El cuadrado de lo que queda es la parte de los fotones en esa salida."
+      },
+      "play": {
+        "title": "Poner algo en el camino",
+        "hint": "Envíe fotones, uno o muchos. Después cierre uno de los caminos o examine la caja tapada.",
+        "send_one": "Enviar {{photons}} fotón",
+        "send_many": "Enviar {{photons}} fotones",
+        "caption": "Las diagonales a trazos son espejos semitransparentes; las gruesas, corrientes. Las manchas en ambos caminos son las dos posibilidades del cálculo, no dos fotones. Cada vez suena un clic en un solo sitio como máximo.",
+        "place": "¿Qué hay en el camino?",
+        "places": {
+          "none": "nada",
+          "two": "algo en el camino 2",
+          "one": "algo en el camino 1",
+          "box": "caja tapada"
+        },
+        "open": "Destapar la caja",
+        "through": "El primer espejo deja pasar",
+        "through_hint": "Esa parte de la probabilidad va al camino 1. El segundo espejo es su contraparte y refleja otro tanto; así la salida 2 sigue oscura.",
+        "phase": "El camino 2 se retrasa",
+        "phase_hint": "360° son una onda de luz entera. Con espejos semitransparentes, a 180° las salidas intercambian sus papeles; a 60° llega a la salida 2 tanto como con un camino cerrado.",
+        "theory": "Según la teoría",
+        "theory_box": "Según la teoría, si hay algo en la caja",
+        "exit_one": "En la salida 1",
+        "exit_two": "En la salida 2",
+        "hit": "Golpea lo que hay en el camino",
+        "found": "Hallado sin golpearlo",
+        "photons": "Fotones de media hasta saberlo",
+        "status": {
+          "none": "Aún no ha llegado ningún fotón.",
+          "all_one": "Enviados: {{sent}}, todos en la salida 1. La salida 2 sigue oscura.",
+          "free": "Enviados: {{sent}}. Salida 1: {{one}}, salida 2: {{two}}. Los caminos ya no miden lo mismo, por eso la salida 2 ya no es oscura.",
+          "bright": "Enviados: {{sent}}. Golpeado: {{hit}}, salida 1: {{one}}, salida 2: {{two}}. Con este retraso, algo llegaría a la salida 2 también sin obstáculo. Un clic allí no prueba nada.",
+          "blocked": "Enviados: {{sent}}. Golpeado: {{hit}}, salida 1: {{one}}. En la salida 2 aún no ha habido ningún clic.",
+          "found": "Enviados: {{sent}}. Golpeado: {{hit}}, salida 1: {{one}}, salida 2: {{two}}. Cada clic en la salida 2 dice: hay algo en el camino, y este fotón no lo ha golpeado.",
+          "box_none": "En el camino 2 hay una caja. Quizá esté vacía, quizá haya algo dentro.",
+          "box_open": "Enviados: {{sent}}, todos en la salida 1. Con la caja vacía siempre es así; con algo dentro, en un caso de cada {{odds}}.",
+          "box_found": "Enviados: {{sent}}. Un clic en la salida 2: ¡hay algo en la caja y ningún fotón lo ha golpeado!",
+          "box_hit": "Enviados: {{sent}}. Esta vez no hay clic en ninguna salida: hay algo en la caja y el último fotón lo ha golpeado.",
+          "box_empty": "Destapada, fotones enviados: {{sent}}. La caja está vacía.",
+          "box_full": "Destapada, fotones enviados: {{sent}}. Hay algo en la caja. Los fotones no lo habían delatado."
+        }
+      },
+      "model": {
+        "intro": "En el cálculo, a cada camino le corresponde un número, la amplitud. Se puede imaginar como una flecha con longitud y dirección. En cada salida se ponen una tras otra las flechas de ambos caminos. El cuadrado de la longitud que resulta es la probabilidad de que allí suene un clic.",
+        "amplitudes": "Lo que ambos caminos aportan a la salida 1 y a la salida 2. El primer espejo deja pasar la parte T y refleja R; el segundo, al revés. Cada reflexión gira la flecha un cuarto de vuelta. Por eso, con caminos iguales, las flechas apuntan en la misma dirección en la salida 1 y en sentidos opuestos en la salida 2. Se ha omitido un giro común a ambos caminos.",
+        "free": "Ambos caminos libres. Si miden lo mismo, φ = 0, nunca hay un clic en la salida 2, sean como sean los espejos. Si los espejos dejan pasar justo la mitad, a 180° todos los fotones llegan allí.",
+        "wave": "180° son media onda de luz. Con luz verde de 500 nm de longitud de onda es una cuatromilésima de milímetro. Diferencias tan pequeñas entre ambos caminos ya cuentan.",
+        "blocked": "Si hay algo en el camino 2, su flecha desaparece. Con espejos semitransparentes lo golpean 50 de cada 100 fotones, y 25 llegan a cada una de las dos salidas. Entonces ya no importa cuánto miden los caminos.",
+        "again": "Si el clic suena en la salida 1, aún no se sabe nada; entonces se envía el siguiente fotón. O bien en algún momento hay un clic en la salida 2, o bien el obstáculo recibe un golpe.",
+        "found": "Con esta frecuencia gana la salida 2 si hay algo en el camino 2 y los caminos miden lo mismo. Con espejos semitransparentes es un tercio. Si el primer espejo deja pasar el 95 %, son 49 casos de cada 100, pero hacen falta 10 fotones de media. Con este montaje nunca se alcanza la mitad.",
+        "history": "El montaje lleva el nombre de Ludwig Zehnder y Ludwig Mach, que lo describieron en 1891 y 1892. En 1986, Philippe Grangier, Gérard Roger y Alain Aspect enviaron fotones de uno en uno y vieron cómo las dos salidas se iluminaban y oscurecían alternadamente.",
+        "later": "En 1993, Avshalom Elitzur y Lev Vaidman propusieron buscar algo de este modo. Su ejemplo era una bomba imaginaria que un solo fotón basta para hacer estallar. Desde entonces el experimento se ha hecho con fotones sueltos, sin bomba. Con otro método, que cada vez pregunta solo débilmente, el grupo de Paul Kwiat superó la mitad en 1999, hasta un 73 %."
+      },
+      "computed": {
+        "draws": "No hacen falta pasos de tiempo. Para cada fotón se saca un número al azar; según las tres probabilidades, decide dónde acaba. Otro decide si hay algo en la caja. El generador de azar tiene una semilla (Mulberry32), así que cada fotón se puede calcular por separado. La primera semilla se ha elegido para que los primeros 100 fotones con el camino 2 cerrado den justo 50, 25 y 25; otros cientos se dispersan.",
+        "rounds": "Esta es la probabilidad de que n fotones seguidos den todos un clic en la salida 1 aunque haya algo en el camino 2, y cuántos fotones hacen falta de media hasta saberlo. Ambas valen para caminos iguales. Con espejos semitransparentes, tras cinco fotones sigue sin saberse en un caso de cada 1024, y de media hacen falta 4/3 de fotón.",
+        "spots": "Las manchas del dibujo se mueven solo como ilustración. El cálculo conoce las probabilidades de los tres lugares donde puede acabar un fotón, pero ninguna trayectoria entre medias.",
+        "left_out": "Aquí todos los fotones llegan y todos los detectores los oyen. La salida oscura es del todo oscura, y el obstáculo se traga todo lo que lo golpea. Los aparatos reales no son tan buenos. En 1986 el contraste entre claro y oscuro superaba el 98 %. Con exactamente un 98 %, uno de cada 100 fotones aún llegaría a la salida oscura, y un solo clic ya no probaría tanto."
+      },
+      "sweet": {
+        "trick": "Aquí más caminos dan menos. En la salida oscura se anulan dos posibilidades, ½ del camino 1 y −½ del camino 2. Quien cierra el camino 2 quita una, y queda la otra: ½ al cuadrado es ¼. Uno de cada cuatro fotones hace clic ahora donde de otro modo no llega ninguno.",
+        "found": "Así se puede encontrar algo sin que un fotón lo golpee, aunque no con seguridad. Si hay un clic en la salida 2, hay algo en el camino. Solo había un fotón en ruta, y ese ha llegado a la salida. De cada 100 fotones lo consiguen 25 de media. Otros 25 hacen clic en la salida 1 y no revelan nada, y 50 sí lo golpean.",
+        "laser": "Con mucha luz a la vez no habría en ello nada enigmático. La mitad golpearía el obstáculo y, al mismo tiempo, una cuarta parte llegaría a la salida 2. Pero un solo fotón hace clic en un único lugar. Solo por eso el clic es un hallazgo sin golpe.",
+        "touch": "«Sin tocar» significa aquí que ningún fotón ha sido absorbido ni desviado. No significa que la luz y el obstáculo no tengan nada que ver. Kwiat y sus colegas subrayan que el obstáculo tiene que poder detener el fotón; si no, no habría nada que encontrar.",
+        "argued": "Lo medido son los clics, y la teoría predice correctamente su frecuencia. Se discute qué ocurre entre los espejos. Unos dicen que preguntar por el camino no tiene sentido sin una medición. Según de Broglie y Bohm, cada partícula toma un camino, guiada por una onda que toma los dos. En la interpretación de los muchos mundos el obstáculo también recibe el golpe, solo que en otra rama del mundo. Para el número de clics, todos predicen lo mismo.",
+        "more": "Exposiciones afines:"
+      },
+      "symbols": {
+        "A1": "amplitud en la salida 1",
+        "A2": "amplitud en la salida 2",
+        "T": "parte que deja pasar el primer espejo",
+        "R": "parte que refleja, 1 − T",
+        "phi": "retraso del camino 2; 360° son una onda de luz",
+        "i": "unidad imaginaria: un cuarto de vuelta de la flecha",
+        "P1": "probabilidad de la salida 1",
+        "P2": "probabilidad de la salida 2",
+        "PH": "probabilidad de golpear el obstáculo",
+        "G": "probabilidad de hallarlo sin golpearlo",
+        "W": "probabilidad de que los n hagan clic en la salida 1",
+        "n": "número de fotones",
+        "m": "número medio de fotones hasta saberlo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "twoways": {
+          "dark": {
+            "title": "Ambos caminos libres: la salida 2 sigue oscura",
+            "setting": "Espejos semitransparentes, caminos iguales, nada en medio.",
+            "reads": "Los espejos se pueden colocar de modo que a uno de los detectores no llegue ninguna partícula y al otro lleguen todas.",
+            "why": "Comprueba la anulación con 40 000 fotones sorteados. Todos hacen clic en la salida 1, ninguno en la salida 2."
+          },
+          "quarter": {
+            "title": "Camino 2 cerrado: un cuarto en la salida 2",
+            "setting": "Espejos semitransparentes, caminos iguales, algo en el camino 2.",
+            "reads": "Con la probabilidad 1/4 hace clic el detector oscuro. Entonces se sabe que hay algo en el camino sin haberlo «tocado».",
+            "why": "Comprueba los fotones uno a uno. De 40 000 sorteados, el 24,8 % hace clic en la salida 2, un cuarto dentro del azar."
+          },
+          "third": {
+            "title": "Enviar hasta saberlo: un tercio hallado",
+            "setting": "Espejos semitransparentes, caminos iguales, algo en el camino 1.",
+            "reads": "Si tras cada clic en la salida 1 se envía otro fotón, la suma de todos los 1/4ⁿ es la probabilidad de hallar el obstáculo sin golpearlo: 1/3.",
+            "why": "Comprueba la fórmula cerrada de la página con la suma a mano: 1/4 + 1/16 + 1/64 + … = 1/3."
+          },
+          "almost": {
+            "title": "95 % de paso: 95 hallazgos por 100 golpes",
+            "setting": "El primer espejo deja pasar el 95 %, algo en el camino 2.",
+            "reads": "Los clics en la salida 2 son a los golpes como la parte que deja pasar el primer espejo es a uno. Si es casi uno, se halla cerca de la mitad sin golpe.",
+            "why": "Comprueba los espejos desiguales. A mano: 0,95 · 0,05 en la salida 2, 0,05 golpes, luego 0,95."
+          },
+          "turn": {
+            "title": "Camino 2 retrasado 60°: también un cuarto",
+            "setting": "Espejos semitransparentes, nada en medio, camino 2 retrasado 60°.",
+            "reads": "Las probabilidades en las dos salidas son cos² y sin² de la mitad del retraso.",
+            "why": "Comprueba el paso de oscuro a claro. A mano: sin² 30° = 0,25. Por eso un clic en la salida 2 solo prueba algo si los caminos son exactamente iguales."
+          },
+          "photons": {
+            "title": "4/3 de fotón de media hasta saberlo",
+            "setting": "Espejos semitransparentes, caminos iguales, algo en el camino 2.",
+            "reads": "Cada fotón decide con 1/4 + 1/2 = 3/4; con 1/4 queda abierto, y el siguiente tiene las mismas probabilidades.",
+            "why": "Comprueba el número medio de fotones, a mano como serie: 1 · 3/4 + 2 · 3/16 + 3 · 3/64 + … = 4/3.",
+            "step": "El fotón número n decide si los n − 1 anteriores no han revelado nada, (1/4)ⁿ⁻¹, y él mismo decide, 3/4. Ponderado con n y sumado, da la media."
+          }
+        }
+      },
+      "symbols": {
+        "twoways_T": "parte que deja pasar el primer espejo",
+        "twoways_R": "parte que refleja, 1 − T",
+        "twoways_phi": "retraso del camino 2; 360° son una onda de luz",
+        "twoways_P1": "probabilidad de la salida 1",
+        "twoways_P2": "probabilidad de la salida 2",
+        "twoways_PH": "probabilidad de golpear el obstáculo",
+        "twoways_G": "probabilidad de hallarlo sin golpearlo",
+        "twoways_n": "número de fotones",
+        "twoways_m": "número medio de fotones hasta saberlo"
+      }
+    }
+  }
+}

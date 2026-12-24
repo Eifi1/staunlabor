@@ -1,0 +1,174 @@
+{
+  "experiments": {
+    "dam": {
+      "at": {
+        "wall": "Un muro de hormigón retiene un lago. No está atornillado a nada: solo su peso lo mantiene en su sitio. Se ve el muro cortado, con el agua a la izquierda.",
+        "play": "Haga el lago largo o corto, hondo o poco profundo, y dé forma al muro. Después llene el lago y mire si aguanta."
+      },
+      "view_scene": "Corte de la presa y su lago, con la presión del agua",
+      "view_chart": "Grosor necesario al pie según la presión del agua bajo el muro",
+      "view_trick": "Un lago corto y uno largo ante el mismo muro",
+      "play": {
+        "title": "Un muro para el lago",
+        "hint": "Cambie primero la longitud del lago y luego su profundidad. Después haga el muro más delgado.",
+        "fill": "Llenar el lago",
+        "skip": "Al final",
+        "enough": "Justo lo bastante grueso",
+        "dixence": "Como Grande Dixence",
+        "caption": "Flechas azules: así empuja el agua el muro, también desde abajo. La flecha gruesa reúne todas las fuerzas. Debe tocar el suelo en el tercio central marcado. Muro y profundidad están a la misma escala.",
+        "lake_line": "Lago: {{length}} de largo, {{depth}} m de hondo",
+        "foot_line": "Pie {{base}} m",
+        "push_word": "Empuje",
+        "weight_word": "Peso",
+        "uplift_word": "Desde abajo",
+        "lake": "Longitud del lago",
+        "lake_hint": "Hasta dónde llega el lago desde el muro, igual de hondo en todas partes.",
+        "depth": "Profundidad del agua",
+        "depth_hint": "Del pie del muro a la superficie del agua, como mucho hasta la coronación.",
+        "uplift": "Presión del agua bajo el muro",
+        "uplift_hint": "100 %: el agua entra sin obstáculo bajo el muro. Unos taladros en la roca la drenan; según el manual quitan del 25 al 50 % de la presión.",
+        "base": "Grosor al pie",
+        "base_hint": "Cuanto más grueso el pie, más pesa el muro y más larga es su palanca contra el vuelco.",
+        "height": "Altura del muro",
+        "height_hint": "Si el agua llega a la coronación, sube con el muro.",
+        "crest": "Anchura de la coronación",
+        "crest_hint": "Arriba el agua apenas empuja. La coronación es ancha para poder andar o circular por ella.",
+        "friction": "Rozamiento sobre la roca",
+        "friction_hint": "0,7 vale para hormigón sobre roca limpia y sana: solo lo mueve un empuje del 70 % de la carga.",
+        "tiles": "Con {{depth}} m de agua, en cada metro de muro",
+        "needed_tile": "Grosor necesario al pie",
+        "gives_tile": "Cede con",
+        "never": "aguanta hasta la coronación",
+        "push_tile": "Empuje del agua",
+        "under_tile": "Empuje desde abajo",
+        "bottom_tile": "Presión del agua en el fondo",
+        "grip_tile": "Rozamiento necesario",
+        "water_tile": "Agua en el lago",
+        "status": {
+          "filling": "El lago se llena.",
+          "empty": "El lago está vacío. Nada empuja el muro.",
+          "stands": "El muro aguanta. En cada metro el agua empuja con el peso de {{push}} t, sea cual sea la longitud del lago.",
+          "opens": "El muro aún aguanta, pero al pie, del lado del agua, ya no descansa nada: ahí puede abrirse la junta. Para evitarlo necesita {{needed}} m al pie.",
+          "slides": "Con {{depth}} m de agua el muro resbala: el empuje supera al rozamiento. Necesita {{needed}} m al pie.",
+          "tips": "Con {{depth}} m de agua el muro vuelca. Necesita {{needed}} m al pie."
+        }
+      },
+      "chart": {
+        "up": "Grosor al pie, dividido por la altura",
+        "along": "Presión del agua bajo el muro",
+        "holds": "bastante grueso",
+        "falls": "demasiado delgado",
+        "caption": "Línea: el grosor que necesita el muro con su altura, coronación y profundidad de agua. Punto: su muro. Banda: de 0,7 a 0,8, lo habitual según un manual del ejército de EE. UU."
+      },
+      "trick": {
+        "short": "Lago de 10 m",
+        "long": "Lago de 10 km",
+        "push": "Empuje {{t}} t",
+        "caption": "Ambos lagos tienen 100 m de profundidad y el mismo muro. A trazos: la capa de agua junto al muro recibe por detrás el mismo empuje que da hacia delante. Las longitudes no están a escala. Empuje por metro de muro."
+      },
+      "sweet": {
+        "trick": "El muro solo nota el agua que lo toca. La presión de esta viene del peso del agua que tiene encima, no de la que hay detrás. Imagine una capa delgada de agua junto al muro: el resto del lago la empuja hacia delante, y ella transmite justo ese empuje. Un segundo muro diez metros más atrás recibiría el mismo empuje.",
+        "under": "Más peligroso que un lago largo es un poco de agua en mal sitio. Se filtra bajo el muro y lo empuja hacia arriba; entonces descansa menos sobre la roca. En el modelo, el muro del principio, de 100 m de alto y 75 m de grueso, aguanta mientras debajo solo haya la mitad de la presión. Con la presión entera resbala cuando el agua alcanza 96 m. Quien olvida el agua de debajo cree que bastan 61 m; incluso con la mitad de la presión, ese muro resbala.",
+        "bouzey": "Ha ocurrido. La presa de Bouzey, cerca de Épinal, en Francia, terminada en 1880, se deslizó en parte hasta 35 cm aguas abajo en 1884 y fue reforzada. En 1895 se derrumbó un tramo de 180 m y murieron 85 personas. El agua, con toda su presión, había entrado en grietas horizontales del muro y lo hizo volcar."
+      },
+      "model": {
+        "intro": "Calculamos con un tramo de muro de un metro de largo. Así se diseñan estos muros: cada tramo debe aguantar por sí solo.",
+        "push": "La presión p crece por igual con la profundidad y. Sumada en toda la pared da el empuje F. Actúa como si se aplicara a un tercio de la profundidad sobre el suelo. La longitud del lago no aparece.",
+        "push_numbers": "El doble de profundidad da cuatro veces más empuje. Con 100 m son 49 MN en cada metro de muro, lo que pesan 5000 t. También el chorro de un agujero en un recipiente depende solo de la profundidad:",
+        "weight": "En contra está el peso W del muro. Desde abajo, el agua que se filtra en la junta empuja con la fuerza U. Su presión es máxima del lado del agua y baja a cero hacia el lado del aire.",
+        "weight_numbers": "El muro del principio pesa 10 200 t por metro. Con la mitad de la presión el agua sostiene 1875 t; con toda, 3750 t. Los taladros de drenaje quitan del 25 al 50 % de la presión, según el manual del ejército de EE. UU. La página empieza con la mitad; es una suposición nuestra.",
+        "slide": "El muro no resbala mientras el rozamiento aguante el empuje. Cuanto más pesa sobre la roca, mayor es el rozamiento.",
+        "tip": "Todas las fuerzas juntas tocan el suelo a la distancia x del lado del agua. Si cae más allá del muro, con x > b, este vuelca. En cuanto x sale del tercio central, ya nada descansa del lado del agua y la junta puede abrirse.",
+        "foot": "Para un muro que acaba en punta y con agua hasta arriba, de ahí sale el grosor necesario al pie. La primera condición mantiene cerrada la junta, la segunda evita que resbale. Ambas dan una parte fija de la altura, sea cual sea el muro.",
+        "foot_numbers": "Con la mitad de la presión bajo el muro y un rozamiento de 0,7, el pie debe tener unas tres cuartas partes de la altura (0,75). Sin agua debajo bastaría 0,65; con toda la presión hace falta 1,02.",
+        "manual": "El manual del ejército de EE. UU. da como habitual de 0,7 a 0,8. También cuenta con que el hormigón se adhiere a la roca, pero pide el doble de seguridad contra el deslizamiento. Nuestro modelo omite ambas cosas. Muestra el principio y no sirve para proyectar un muro.",
+        "dixence": "Un ejemplo real: Grande Dixence, en el Valais, tiene 285 m de alto, 200 m de grueso al pie y 15 m en la coronación. Con 284 m de agua, el lago empuja cada metro con el peso de 40 300 t. Nuestro modelo pide 197 m al pie si bajo el muro hay la mitad de la presión, 176 m sin agua y 262 m con toda. Que encaje tan bien se debe, pues, también a nuestra suposición.",
+        "arch": "En valles estrechos puede ser mucho más delgada. Una presa de arco se curva hacia el lago y pasa el empuje a la roca de ambos lados. Se llama delgada si su pie mide menos de un quinto de la altura. Su peso solo no bastaría: un muro como el del principio, pero con solo 20 m al pie, vuelca en el modelo con 62 m de agua. Cómo aguanta un arco:",
+        "use": "Para qué se retiene el agua a tanta altura:"
+      },
+      "computed": {
+        "system": "Para cada ajuste la página suma fuerzas y palancas; no hacen falta pasos de tiempo. La película calcula de nuevo para cada nivel del agua.",
+        "needed": "El grosor b necesario con una coronación de anchura c. Arriba, cuándo la junta queda cerrada; abajo, cuándo el muro no resbala. Vale la condición más estricta.",
+        "gives": "La profundidad h a la que cede el muro: arriba para resbalar, abajo para volcar. Ocurre lo que llega primero. La segunda ecuación se resuelve dividiendo por dos una y otra vez.",
+        "left_out": "Se omiten: el agua que entra en una junta abierta y la abre más, la adherencia del hormigón a la roca, la resistencia del hormigón y de la roca, las grietas del muro, el agua del lado del aire, las olas, el hielo, el lodo, los terremotos y el calor. La densidad es de 2400 kg/m³ para el hormigón y 1000 kg/m³ para el agua."
+      },
+      "symbols": {
+        "p": "presión del agua",
+        "y": "profundidad bajo la superficie",
+        "F": "empuje del agua en un metro de muro",
+        "W": "peso de un metro de muro",
+        "U": "fuerza del agua desde abajo en un metro de muro",
+        "rho": "densidad del agua, 1000",
+        "rhoB": "densidad del hormigón, 2400",
+        "g": "aceleración de la gravedad",
+        "H": "altura del muro",
+        "h": "profundidad del agua junto al muro",
+        "b": "grosor del muro al pie",
+        "c": "anchura de la coronación",
+        "u": "parte de la presión del agua que queda bajo el muro, de 0 a 1",
+        "mu": "coeficiente de rozamiento entre hormigón y roca, 0,7",
+        "s": "densidad del hormigón entre la del agua, 2,4",
+        "x": "dónde tocan el suelo todas las fuerzas juntas, desde el lado del agua",
+        "xW": "distancia del centro de gravedad del muro al lado del agua"
+      }
+    },
+    "checks": {
+      "cases": {
+        "dam": {
+          "push": {
+            "title": "Un lago de 80 m de hondo: 31,4 MN por metro",
+            "setting": "Muro y agua de 80 m, pie de 60 m, coronación de 10 m, lago de 10 km.",
+            "reads": "OpenStax: 80 m de agua empujan una presa de 500 m de ancho con 1,57 · 10¹⁰ N, sin que importen el ancho ni el largo del lago.",
+            "why": "Comprueba el empuje del agua. Cambie después la longitud del lago: el número no varía."
+          },
+          "slope": {
+            "title": "El grosor habitual: 75 m para 100 m de altura",
+            "setting": "Muro y agua de 100 m, acabado en punta, pie de 76 m, 50 % de presión bajo el muro, rozamiento 0,7.",
+            "reads": "Manual del ejército de EE. UU.: el paramento de aguas abajo suele retroceder de 0,7 a 0,8 por unidad de altura, según la subpresión y la zona sísmica.",
+            "why": "Compara la respuesta a la pregunta de la página con la práctica. Los 75 m son el centro del intervalo dado; la página obtiene 75,2 m."
+          },
+          "dixence": {
+            "title": "Grande Dixence: 200 m de grueso al pie",
+            "setting": "Muro de 285 m, coronación de 15 m, pie de 200 m, agua de 284 m, 50 % de presión bajo el muro, rozamiento 0,7.",
+            "reads": "Grande Dixence SA: 285 m de alto, 200 m de ancho en la base y 15 m arriba. Wikipedia: el lago tiene hasta 284 m de profundidad.",
+            "why": "Compara el modelo con un muro construido. Pide 197 m. Eso depende de suponer la mitad de la presión bajo el muro; con toda serían 262 m."
+          },
+          "under": {
+            "title": "El agua bajo el muro: 36,8 MN hacia arriba",
+            "setting": "Muro y agua de 100 m, pie de 75 m, coronación de 10 m, 100 % de presión bajo el muro.",
+            "reads": "Manual del ejército de EE. UU.: sin drenaje, la presión baja en línea recta bajo toda la base, de la presión entera del lado del agua a cero del lado del aire. Un informe sobre Bouzey da la presión entera en las grietas como causa del derrumbe.",
+            "why": "Comprueba la fuerza que quita al muro más de un tercio de su peso.",
+            "step": "A 100 m de profundidad la presión es 1000 · 9,80665 · 100 Pa = 981 kPa. En línea recta hasta cero, la media es la mitad; por 75 m da la fuerza en un metro de muro."
+          },
+          "third": {
+            "title": "Sin agua bajo el muro bastan 64,5 m",
+            "setting": "Muro y agua de 100 m, acabado en punta, pie de 65 m, sin presión bajo el muro, rozamiento 0,7.",
+            "reads": "Manual del ejército de EE. UU.: la resultante de todas las fuerzas debe caer en el tercio central de la base; si no, una parte queda sin carga. El hormigón pesa 150 y el agua 62,5 libras por pie cúbico.",
+            "why": "Comprueba la regla del tercio central, sin las demás fuerzas.",
+            "step": "El triángulo pesa s · h · b/2, medido en agua, con su centro de gravedad a b/3 del lado del agua. El empuje h²/2 actúa a h/3 del suelo. Para que la suma caiga como mucho a 2b/3, s · h · b/2 · b/3 debe ser al menos h³/6. Con s = 150/62,5 = 2,4 resulta b = h/√2,4."
+          },
+          "tips": {
+            "title": "Un muro esbelto vuelca con 91,6 m de agua",
+            "setting": "Muro y agua de 100 m, acabado en punta, pie de 40 m, sin presión bajo el muro, rozamiento 1.",
+            "reads": "Manual del ejército de EE. UU.: el vuelco se comprueba con los momentos de todas las fuerzas respecto al borde del lado del aire.",
+            "why": "Comprueba con qué nivel de agua la película hace volcar el muro.",
+            "step": "Respecto al borde, el agua gira con h³/6; el peso del muro se opone con s · H · b/2 · 2b/3. Se igualan con h³ = 2 · 2,4 · 100 · 40² m³."
+          }
+        }
+      },
+      "symbols": {
+        "dam_F": "empuje del agua en un metro de muro",
+        "dam_U": "fuerza del agua desde abajo en un metro de muro",
+        "dam_rho": "densidad del agua, 1000",
+        "dam_g": "aceleración de la gravedad",
+        "dam_H": "altura del muro",
+        "dam_h": "profundidad del agua junto al muro",
+        "dam_b": "grosor del muro al pie",
+        "dam_c": "anchura de la coronación",
+        "dam_u": "parte de la presión del agua que queda bajo el muro, de 0 a 1",
+        "dam_mu": "coeficiente de rozamiento entre hormigón y roca, 0,7",
+        "dam_s": "densidad del hormigón entre la del agua, 2,4"
+      }
+    }
+  }
+}

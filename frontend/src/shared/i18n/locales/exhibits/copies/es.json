@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "copies": {
+      "at": {
+        "tube": "En un tubito hay una sola pieza de ADN: una doble hebra que contiene en alguna parte el tramo buscado. Se le añaden cebadores, piezas cortas que solo encajan en los dos extremos de ese tramo, material de construcción y una enzima que copia. Después se calienta y se enfría, ronda tras ronda.",
+        "play": "Póngalo en marcha y observe la primera ronda: a 95 °C se separan las dos hebras, a 60 °C se colocan los cebadores, a 72 °C cada hebra recibe la pareja que le falta. Salte luego adelante con «+10» hasta que el tubito brille.",
+        "real": "Es la reacción en cadena de la polimerasa, PCR por sus siglas en inglés. La idea se le ocurrió a Kary Mullis en 1983, un viernes por la noche al volante. Paró el coche y echó la cuenta: duplicar diez veces da unos mil, veinte veces un millón, treinta veces mil millones."
+      },
+      "view_tube": "Las hebras de ADN en la ronda en curso y el tubito, oscuro o brillante",
+      "view_curve": "El número de copias a lo largo de las rondas, cada paso hacia arriba mil veces más",
+      "view_starts": "La luz de siete tubitos a lo largo de las rondas, con una pieza hasta un millón al principio",
+      "view_dilution": "La ronda en que se enciende la luz para seis soluciones, cada una diez veces más concentrada que la anterior, medida y calculada",
+      "scene": {
+        "begin": "Antes de la primera ronda",
+        "rest": "Tras la ronda {{n}}",
+        "heat": "Ronda {{n}}, 95 °C: las hebras se separan",
+        "cool": "Ronda {{n}}, 60 °C: se colocan los cebadores",
+        "copy": "Ronda {{n}}, 72 °C: crecen hebras nuevas",
+        "copies": "Copias: {{copies}}",
+        "dark": "oscuro",
+        "lit": "brilla",
+        "original": "del principio",
+        "long": "copia larga",
+        "wanted": "largo buscado",
+        "drawn": "en la imagen: {{k}}"
+      },
+      "chart": {
+        "axis_copies": "copias",
+        "axis_rounds": "rondas",
+        "light": "desde aquí el aparato ve la luz",
+        "caption": "Cada paso del eje izquierdo es mil veces más. Grueso: su tubito hasta ahora; fino: cómo sigue. A trazos: lo mismo si los cebadores nunca se acabaran. Punteado: el número que necesita el aparato y la ronda en que se alcanza."
+      },
+      "starts": {
+        "axis_light": "luz",
+        "at_start": "piezas al principio",
+        "shift": "{{rounds}} rondas"
+      },
+      "dilution": {
+        "axis_round": "ronda en que se enciende la luz",
+        "axis_start": "piezas al principio, comparadas con la solución más diluida"
+      },
+      "play": {
+        "title": "Una ronda tras otra",
+        "hint": "Deje correr las rondas, o salte con «+1 ronda» y «+10» al final de una de las siguientes. Ajuste también con cuántas piezas empieza y lo bien que sale la copia.",
+        "one": "+1 ronda",
+        "ten": "+10",
+        "start": "Piezas al principio N₀",
+        "start_hint": "Tantas piezas de ADN con el tramo buscado hay en el tubito antes de la primera ronda.",
+        "efficiency": "Copiadas por ronda e",
+        "efficiency_hint": "Esta parte de las piezas se copia en una ronda mientras haya cebadores suficientes. Al 100 % su número se duplica; por debajo, todos los números son promedios. En el laboratorio debería ser al menos el 90 %. La marca: 95,1 %, medido en un aparato.",
+        "rounds": "Rondas n",
+        "rounds_hint": "Tantas rondas han corrido. En el laboratorio lo habitual son de 20 a 40; aquí se acaba tras 60.",
+        "caption": "La imagen sigue a una pieza del principio: mientras sean como mucho 16, todo lo que sale de ella; después, 16 de ellas en la proporción correcta. Sombreado: el tramo buscado. Punteado: aquí la hebra sigue mucho más allá de la imagen. Cortos y gruesos: los cebadores. Una ronda dura 4 segundos en la imagen. Lo que brilla el tubito está dibujado solo de forma aproximada.",
+        "growth_tile": "La próxima ronda da",
+        "short_tile": "Tienen el largo buscado",
+        "light_tile": "Rondas hasta la luz",
+        "tenfold_tile": "Con diez veces menos: rondas más",
+        "used_tile": "Cebadores gastados",
+        "minutes_tile": "Tiempo en el aparato, sin calentar",
+        "speeds": {
+          "1": "Simple",
+          "10": "Diez veces"
+        },
+        "status": {
+          "begin": "Todavía no se ha copiado nada. La luz se enciende en la ronda {{light}}.",
+          "dark": "Tras la ronda {{n}}, copias: {{copies}}. El aparato aún no ve nada; la luz se enciende en la ronda {{light}}.",
+          "lit": "Tras la ronda {{n}}, copias: {{copies}}. La luz se encendió en la ronda {{light}}.",
+          "spent": "Tras la ronda {{n}}, copias: {{copies}}. Los cebadores están casi agotados; ya no habrá muchas más copias."
+        }
+      },
+      "model": {
+        "intro": "El ADN tiene dos hebras, y cada una determina cómo es la otra. Si se separan y a cada una se le añade la que le falta, de una pieza salen dos. Las dos pueden volver a copiarse en la ronda siguiente.",
+        "law": "Tantas copias hay en promedio tras n rondas mientras alcancen los cebadores; las piezas del principio cuentan también. Si sale bien cada copia, el número se duplica.",
+        "law_numbers": "De una pieza salen 1024 en 10 rondas, 1 048 576 en 20 y 1 073 741 824 en 30. Si el tramo buscado tiene 156 letras, estas copias juntas contienen 54 veces tantas letras como todo el genoma humano, con sus 3100 millones.",
+        "place": "Solo se copia lo que hay entre los dos cebadores. Un cebador suele tener de 18 a 24 letras. Con 20 letras se pueden formar 4²⁰ distintos, 177 veces más que los sitios que tiene el genoma humano en sus dos hebras. Si sus letras se hubieran echado a suertes, un cebador casi nunca encajaría por azar en un segundo sitio. Un genoma real no se ha echado a suertes y a menudo se repite; por eso los cebadores se eligen con cuidado.",
+        "short": "Tantas de las 2ⁿ piezas tienen exactamente el largo buscado tras n rondas, si al principio había una y cada copia sale bien. Las dos primeras aparecen en la tercera ronda; tras la quinta son 22 de 32, tras la décima 1004 de 1024.",
+        "short_why": "Sobre una hebra del principio, la copia empieza en el cebador y sigue hasta que se acaba la hebra o el tiempo: es demasiado larga. De estas solo se añaden dos por ronda, porque las dos hebras del principio nunca aumentan. Pero cuando se copia una copia demasiado larga, la hebra nueva termina en el otro cebador y tiene exactamente el largo buscado. Estas hebras se duplican.",
+        "light": "En esta ronda hay copias suficientes para que el aparato distinga su luz de la oscuridad. Un colorante brilla tanto más cuantas más copias hay.",
+        "light_numbers": "En un experimento de Jansson y Hedman hicieron falta unos 10 000 millones de copias, y con eso calcula la página. Una sola pieza brilla entonces en la ronda 34; con e = 90 %, en la ronda 36. Otros aparatos tienen otro umbral.",
+        "tenfold": "Tantas rondas más tarde se enciende la luz si al principio solo había una décima parte: 3,32 con e = 100 %, 3,59 con 90 %, 3,92 con 80 %. Leída al revés, esta distancia dice lo bien que sale la copia.",
+        "few": "Cuando hay muy poco, decide el azar. Si se toman de una solución muestras con 3 piezas en promedio, 5 de cada 100 no contienen ninguna, y donde no hay ninguna, copiar no sirve de nada. Al revés, basta una sola pieza que entre de fuera: si tiene el tramo buscado, se copia igual."
+      },
+      "computed": {
+        "system": "La página calcula ronda a ronda, sin azar: todos los números son promedios. Lleva por separado cuatro clases de piezas, según si sus dos hebras son del principio, demasiado largas o del largo buscado.",
+        "step": "Cada copia nueva gasta un par de cebadores. La parte que se copia en una ronda baja aquí en la misma medida que sus existencias: al principio es e, al final cero.",
+        "pairs": "0,3 micromoles por litro en 20 microlitros son 3,6 billones de pares. Como mucho pueden añadirse tantas copias, hubiera al principio una pieza o un millón.",
+        "found": "Jansson y Hedman midieron (publicado en 2019) lo que hay al final en el tubito: en el primer ensayo de su tabla, 299 milmillonésimas de gramo, que son 3,31 billones de copias o el 92 % de lo que permiten los cebadores. Que se acaban sobre todo los cebadores es su hallazgo; otros, como Kainz en 2000, veían la causa en que las muchas copias terminadas bloquean la enzima. Que la parte copiada baje exactamente como las existencias es una suposición de esta página.",
+        "measured": "Si diez veces menos cuesta siempre las mismas rondas lo muestra una medición de David Svec y su grupo. Diluyeron una solución cinco veces a la décima parte y midieron cuatro veces cada una de las seis soluciones.",
+        "caption": "Puntos: medido. Línea: calculado con e = 95,1 %. A trazos: con e = 100 %. Cuanto más a la derecha, más había al principio.",
+        "measured_numbers": "Las 24 mediciones se apartan de la línea 0,18 rondas en promedio (media cuadrática); un paso cuesta 3,45 rondas. La comparación es independiente solo en parte: el 95,1 % sale de las mismas mediciones. Pero que estén en una recta no lo ha puesto nadie.",
+        "rule": "Una regla práctica del laboratorio dice que 10 piezas brillan tras unas 35 rondas. La página obtiene 32,3 con e = 90 %. Es cosa del umbral: si fuera 5,7 veces más alto, también aquí serían 35.",
+        "left_out": "Se dejan fuera el azar cuando hay pocas piezas, las letras mal copiadas, los cebadores que se colocan en el sitio equivocado o unos sobre otros, y el tiempo hasta que el tubito está caliente o frío. También se deja fuera cómo llega el ADN de la saliva al tubito."
+      },
+      "sweet": {
+        "needle": "Una gota de saliva de 0,05 ml contiene unos 860 billones de letras de ADN, según el promedio de un estudio; varía mucho de una persona a otra, y una parte es de bacterias. Lo que se busca puede ser un solo tramo de 156 letras. No se busca en absoluto: se multiplica. Solo lo que hay entre los dos cebadores se duplica ronda tras ronda, hasta que hay tantas copias que se ven.",
+        "trick": "Y las rondas delatan cuánto había al principio. Contar al final no sirve, porque entonces todos los tubitos contienen más o menos lo mismo; en este modelo, porque los cebadores se acaban. Pero cuanto más había al principio, antes se enciende la luz.",
+        "caption": "Siete tubitos, cada copia sale bien. El número sobre cada curva: las piezas al principio.",
+        "numbers": "Diez veces más al principio, 3,3 rondas antes, cada vez. Una sola pieza brilla en la ronda 34; un millón de piezas, ya en la ronda 14."
+      },
+      "symbols": {
+        "Nn": "copias tras n rondas, contando las piezas del principio",
+        "N0": "piezas al principio",
+        "e": "parte de las piezas que se copia en una ronda, 1 para el 100 %",
+        "n": "número de rondas",
+        "Kn": "piezas con exactamente el largo buscado",
+        "nL": "rondas hasta que el aparato ve la luz",
+        "NL": "copias que necesita el aparato, aquí 10 000 millones",
+        "dn": "rondas de más con una décima parte al principio",
+        "P": "pares de cebadores en el tubito",
+        "c": "concentración de los cebadores",
+        "V": "volumen en el tubito",
+        "NA": "constante de Avogadro, 6,022·10²³"
+      }
+    },
+    "checks": {
+      "cases": {
+        "copies": {
+          "billion": {
+            "title": "30 rondas, mil millones",
+            "setting": "1 pieza al principio, 100 % copiado, 30 rondas.",
+            "reads": "Wikipedia: tras n rondas hay 2ⁿ copias, o sea 1 073 741 824 tras 30. Mullis calculó lo mismo al borde de la carretera: unos mil millones.",
+            "why": "Comprueba la duplicación a lo largo de 30 rondas. La página cuenta los cebadores gastados y obtiene un 0,015 % menos; se admite el 0,1 %."
+          },
+          "wanted": {
+            "title": "22 de 32 tienen el largo correcto",
+            "setting": "1 pieza al principio, 100 % copiado, 5 rondas.",
+            "reads": "Mullis: tras unas pocas rondas, la mayoría de las copias serían del mismo tamaño.",
+            "why": "Comprueba qué hebras tienen qué largo: 32 piezas, 10 de ellas con una hebra demasiado larga. Exacto salvo redondeo.",
+            "step": "Ninguna fuente da la fórmula. Las 2 hebras del principio siguen siendo 2; sobre ellas nacen en cada ronda 2 demasiado largas, 2n tras n rondas. No hay dos de ellas en la misma pieza, y también las 2 hebras del principio tienen cada una a una de ellas al lado. Así, 2n piezas tienen una hebra más larga, y de las 2ⁿ piezas quedan 2ⁿ − 2n."
+          },
+          "eighty": {
+            "title": "De 100 salen 180",
+            "setting": "100 piezas al principio, 80 % copiado, 1 ronda.",
+            "reads": "Svec y colegas: si de 100 moléculas hay 180 tras una ronda, la eficiencia es del 80 %.",
+            "why": "Comprueba qué significa el control «Copiadas por ronda». Exacto salvo redondeo."
+          },
+          "tenfold": {
+            "title": "Diez veces menos, 3,3 rondas más tarde",
+            "setting": "100 piezas al principio, 100 % copiado, 27 rondas; comparado con 1000 piezas.",
+            "reads": "Svec y colegas: en pasos de diez veces la pendiente es −3,33 al 100 %. Wikipedia: tres rondas antes significa ocho veces más.",
+            "why": "Comprueba cuándo se enciende la luz, con dos series completas: 3,32 rondas de distancia. La fuente redondea a 3,33; se admite el 0,3 %."
+          },
+          "diluted": {
+            "title": "Medido: 17,2 rondas para cien mil veces menos",
+            "setting": "10 piezas al principio, 95,1 % copiado, 32 rondas; comparado con 1 000 000 de piezas.",
+            "reads": "Tabla de Svec y colegas, un aparato: la solución más diluida brilla en promedio tras 25,55 rondas, la cien mil veces más concentrada tras 8,35. De ahí hallaron una eficiencia del 95,1 %.",
+            "why": "Comprueba la página con una medición: 17,23 rondas de distancia calculadas, 17,20 medidas. Las lecturas de una solución difieren hasta 0,4 rondas; se admiten 0,2 rondas, el 1,2 %. La eficiencia sale de las mismas mediciones."
+          },
+          "spent": {
+            "title": "Medido: 3,3 billones de copias al final",
+            "setting": "1000 piezas al principio, 100 % copiado, 45 rondas.",
+            "reads": "Jansson y Hedman: 299 ng tras 45 rondas con 0,3 µmol/l de cebadores, el 92 % de lo que estos permiten. Una copia pesa 54 407 dalton.",
+            "why": "Comprueba dónde se acaba. La página obtiene 3,61 billones, un 9 % más, porque gasta todos los cebadores. Sus seis ensayos con esta cantidad dieron del 82 al 114 %; se admite el 20 %."
+          }
+        }
+      },
+      "symbols": {
+        "copies_N": "copias tras 30 rondas",
+        "copies_K": "piezas con exactamente el largo buscado tras 5 rondas",
+        "copies_N1": "piezas tras una ronda",
+        "copies_N0": "piezas al principio",
+        "copies_e": "parte copiada en una ronda",
+        "copies_dn": "distancia en rondas",
+        "copies_thin": "ronda de la luz, solución más diluida, media de cuatro mediciones",
+        "copies_strong": "ronda de la luz, solución más concentrada, media de cuatro mediciones",
+        "copies_Ne": "copias al final",
+        "copies_m": "masa medida de todas las copias",
+        "copies_M": "masa de una copia, 54 407 dalton"
+      }
+    }
+  }
+}

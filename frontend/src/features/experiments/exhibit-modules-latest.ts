@@ -271,7 +271,7 @@ import {
   StickyNote,
   ChartNetwork,
 } from "lucide-react";
-import { exhibitModule, type ExhibitModule } from "./exhibit-module";
+import { exhibitModule, type ExhibitRow } from "./exhibit-module";
 
 const LATEST_MODULES = {
   // The sixteenth series.
@@ -544,6 +544,6 @@ const LATEST_MODULES = {
   wellwater: exhibitModule(() => import("./wellwater-page"), "Wellwater", Drill),
   foodenergy: exhibitModule(() => import("./foodenergy-page"), "Foodenergy", Banana),
   meander: exhibitModule(() => import("./meander-page"), "Meander", Ampersand),
-} satisfies Record<string, ExhibitModule>;
+} satisfies Record<string, ExhibitRow>;
 // Exported apart: ts-prune reads `export const … satisfies` as exports of its words.
 export { LATEST_MODULES };

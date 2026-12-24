@@ -14,6 +14,7 @@ import pytest
 
 from staunlabor.domain.checks import results
 from staunlabor.domain.experiments import regression_mean as e
+from tests.unit.written_files import words_of
 
 PAGE = e.Crowd()
 NORMAL = statistics.NormalDist()
@@ -22,8 +23,7 @@ CM = 2.54
 
 
 def _words() -> dict:
-    path = ROOT / "frontend/src/shared/i18n/locales/en.json"
-    return json.loads(path.read_text(encoding="utf-8"))["experiments"]["regression"]
+    return words_of("en")["experiments"]["regression"]
 
 
 # ── the page's crowd ─────────────────────────────────────────────────────────

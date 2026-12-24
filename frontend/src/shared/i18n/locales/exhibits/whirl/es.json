@@ -1,0 +1,189 @@
+{
+  "experiments": {
+    "whirl": {
+      "at": {
+        "motor": "Del techo cuelga una cuerda con tres bolas ligeras, sujeta arriba a un motor. Con una palanca usted ajusta lo rápido que gira.",
+        "shapes": "Girada despacio, la cuerda cuelga casi quieta. A cierta velocidad las bolas salen de pronto volando y giran, todas de un mismo lado. Más rápido caen de nuevo – hasta que a una segunda velocidad la cuerda gira en dos partes, y a una tercera en tres.",
+        "question": "¿Dónde están esas velocidades, y por qué justo ahí?"
+      },
+      "view_side": "La cuerda con sus bolas vista de lado, girando con el motor",
+      "view_chart": "Todos los giros según la velocidad: a qué distancia gira la bola más alejada",
+      "view_modes": "Las tres oscilaciones propias de la cuerda colgante",
+      "parts_1": "una parte",
+      "parts_2": "dos partes",
+      "parts_3": "tres partes",
+      "play": {
+        "title": "Hacer girar el motor",
+        "hint": "Arranque el motor: acelera despacio hasta 150 vueltas por minuto y vuelve a bajar. O ajuste usted mismo la velocidad.",
+        "count": "Bolas en la cuerda",
+        "count_1": "una",
+        "count_2": "dos",
+        "count_3": "tres",
+        "rate": "Rapidez de la subida",
+        "rate_2": "despacio",
+        "rate_5": "media",
+        "rate_10": "rápida",
+        "speed": "Velocidad del motor",
+        "speed_hint": "Las marcas: las velocidades críticas. Una forma se mantiene mientras puede – más al subir que al bajar.",
+        "link": "Longitud de cada tramo de cuerda",
+        "link_hint": "Del motor a la primera bola y de bola a bola. Cuatro veces más largo, la mitad de rápido: las velocidades críticas van como 1/√ℓ.",
+        "caption": "La cuerda de lado y un poco desde arriba, girando con el motor. A trazos, los círculos de las bolas; lo que queda detrás del eje, más pálido. La manivela de arriba está dibujada más grande de lo que es (2 cm).",
+        "rpm_unit": "rpm",
+        "rpm_now": "{{rpm}} rpm",
+        "critical": "Velocidad crítica {{k}}",
+        "chain": "Cadena de igual longitud",
+        "radius": "Círculo de la bola {{k}}",
+        "tension": "Tirón sobre el motor",
+        "power": "Potencia al aire",
+        "status": {
+          "still": "La cuerda cuelga casi recta: las bolas giran a lo sumo a {{r}} cm.",
+          "parts_1": "La cuerda sale volando como péndulo de una parte: todas las bolas de un lado, la más alejada a {{r}} cm.",
+          "parts_2": "La cuerda sale volando como péndulo de dos partes: cruza el eje una vez, la bola más alejada gira a {{r}} cm.",
+          "parts_3": "La cuerda sale volando como péndulo de tres partes: cruza el eje dos veces, la bola de abajo apenas se mueve, la más alejada gira a {{r}} cm."
+        }
+      },
+      "chart": {
+        "caption": "Todos los giros según la velocidad: a qué distancia gira la bola más alejada, cada giro un punto del color de la oscilación propia a la que más se parece (como en el truco, abajo). A trazos, las velocidades críticas; punteado, el límite a partir del cual la cuerda sale volando (5 % de su longitud); en un anillo, el giro en el que está ahora.",
+        "axis_x": "velocidad (rpm)",
+        "axis_y": "bola más alejada (cm)"
+      },
+      "trick": {
+        "caption": "Las oscilaciones propias de la cuerda colgante con tres bolas, como las dan los polinomios de Laguerre, y debajo de cada una la velocidad a la que la cuerda sale volando con esa forma.",
+        "speed": "{{rpm}} rpm"
+      },
+      "model": {
+        "intro": "En el marco que gira con el motor, una cuerda que gira de forma estable está quieta. Cada tramo es recto, y su tirón mantiene dos cosas en equilibrio: en vertical, el peso de las bolas de abajo; en horizontal, la fuerza que mantiene esas bolas en sus círculos, y la resistencia del aire. La posición de una bola en el plano se escribe como número complejo z: la parte real a lo largo de la manivela, la imaginaria a través de ella.",
+        "balance": "La parte vertical del tirón en el tramo i-ésimo sostiene las bolas de abajo; su inclinación w, horizontal entre vertical, es la suma de lo que hay que tirar de esas bolas hacia dentro, dividida por su peso.",
+        "drag": "El aire frena cada bola perpendicular a su radio, con el cuadrado de su velocidad ω·|z|: de ahí la i, un cuarto de vuelta.",
+        "drag_numbers": "Las bolas de esta página miden 15 cm y pesan 50 g; con aire de 1,2041 kg/m³ y c_w = 0,47, k = 0,0050 kg/m: a 1 m/s el aire frena una bola con 5,0 mN, la centésima parte de su peso.",
+        "pass": "Desde la bola de abajo se encuentra, tramo a tramo, la siguiente bola hacia arriba: cada tramo tan inclinado como dice su inclinación, y de longitud ℓ. Un giro es aquel en que se llega arriba justo al círculo de la manivela.",
+        "pass_numbers": "El motor mueve el extremo superior en un círculo pequeño, una manivela de 2 cm: una cuerda que solo girara sobre sí misma no haría más que retorcerse, porque una cuerda no transmite par. Cada tramo mide 0,8 m, la cuerda entera 2,4 m.",
+        "linear_intro": "Los círculos pequeños obedecen las ecuaciones lineales de la cadena colgante. Un círculo no es más que dos oscilaciones desfasadas un cuarto de periodo; por eso la cuerda recta sin manivela empieza a girar justo a las frecuencias propias de la cuerda.",
+        "linear": "Para bolas iguales en tramos iguales, las velocidades críticas son los ceros del polinomio de Laguerre L_n (Müller 2007, según Braun 2003).",
+        "linear_numbers": "Para tres bolas en tramos de 0,8 m: x = 0,416, 2,294 y 6,290, es decir 21,6, 50,6 y 83,9 vueltas por minuto. Una sola bola gira a 33,4; dos, a 25,6 y 61,8.",
+        "modes": "La forma de la oscilación k-ésima: cuánto se desvía la bola j-ésima, la de abajo puesta a 1.",
+        "modes_numbers": "En la primera forma todas las bolas están de un lado (0,25 : 0,58 : 1); en la segunda, las dos de arriba de un lado y la de abajo del otro (−0,96 : −1,29 : 1); en la tercera, la del medio frente a las otras dos (8,20 : −5,29 : 1): la de abajo se mueve solo un octavo de lo que se mueve la de arriba (0,122).",
+        "chain": "Kolodner (1955) mostró para una cuerda pesada y uniforme que gira alrededor de la vertical: deja la vertical donde se anula J₀. Con n bolas, nx₁ queda por encima de la cota de la DLMF, que tiende al valor de Kolodner al crecer n.",
+        "chain_numbers": "Una cadena uniforme de 2,4 m dejaría la vertical a 23,2, 53,3 y 83,5 vueltas por minuto. Las tres bolas quedan un 7 % y un 5 % por debajo y un 0,4 % por encima; cien bolas en la misma longitud, solo un 0,25 % por debajo. Sin manivela ni aire, la cuerda de tres bolas tiene exactamente una forma además de la recta entre la primera y la segunda velocidad crítica, dos entre la segunda y la tercera, tres por encima, como la cadena de Kolodner; pero desde 131 vueltas por minuto, cinco.",
+        "follow": "Cerca de una velocidad crítica hay tres giros: uno grande, uno pequeño y uno intermedio que nunca se mantiene. Si se gira despacio, la cuerda conserva su giro mientras exista, y solo entonces cae al más cercano que queda. Los giros grandes llegan más allá de su velocidad crítica, porque un péndulo muy abierto necesita más velocidad – hasta que el aire frena demasiado las bolas y el giro termina.",
+        "follow_numbers": "Subiendo despacio, la cuerda de esta página sale volando en una parte de 19,5 a 23,5 vueltas por minuto, la bola de abajo hasta 54 cm; en dos partes de 50 a 56, hasta 28 cm; en tres partes de 83 a 89,5, hasta 26 cm. Bajando, el giro de tres partes llega solo a 87, el de dos a 53.",
+        "power": "El tirón sobre el motor es el peso de las bolas, a lo largo del tramo de arriba; la potencia que el motor aporta por la manivela, el aire la vuelve a tomar.",
+        "power_numbers": "En reposo la cuerda tira del motor con 1,47 N, el peso de las tres bolas. En dos partes a 56 vueltas por minuto son 1,54 N, y el motor cede 53 mW al aire; en tres partes a 89,5, 95 mW."
+      },
+      "computed": {
+        "system": "Se buscan los giros que dan vueltas con el motor. En lugar de buscar todas las bolas a la vez, se fija el círculo ρ de la de abajo y se calcula tramo a tramo hasta el motor – el método del disparo. Un giro es un ρ que llega al círculo de la manivela.",
+        "scan": "Cuánto se falla el círculo de la manivela se evalúa en 600 celdas, más finas cerca del eje; cada cambio de signo se divide por la mitad 52 veces. La bola de abajo no puede estar más lejos que a + L.",
+        "cost": "Así una velocidad cuesta como mucho 601 + 12 · 53 = 1237 pasadas cuerda arriba, de tres tramos cada una, incluso en el peor caso – 52 bisecciones por giro y una pasada para anotarlo: el ordenador no busca más de doce giros, y pasa por alto dos que estén más juntos que una celda. Las velocidades críticas son los valores propios de la matriz de la cadena, halladas con 60 bisecciones mediante el conteo de signos de Sturm.",
+        "follow": "Cuando cambia la velocidad, el ordenador sigue el giro en que está la cuerda: en pasos de 0,02 rad/s hacia el giro más cercano, primero entre las 20 celdas en torno al anterior, y solo si allí termina, entre todos. El navegador calcula las mismas líneas que el servidor.",
+        "checked": "También se calculó si la cuerda conserva un giro: desde cada giro que recorre una subida y una bajada lentas, se calculó el movimiento durante 20 s tras un pequeño empujón. Con una a tres bolas en tramos de 0,5 a 1,2 m se mantuvo siempre; el intermedio de los tres, nunca. Con pelotas de tenis o una manivela más larga, no: los giros grandes siguen más allá de donde se mantienen. Por eso la página ofrece solo estos.",
+        "left_out": "Se omite: el peso y la rigidez de la cuerda; el tamaño de las bolas salvo en la resistencia del aire, y su giro propio; un coeficiente que cambie con la velocidad, y el aire que las bolas arrastran; un motor que se frena con la carga; las transiciones mismas, los «bucles irregulares» entre dos giros, y todo movimiento que no gire al compás del motor."
+      },
+      "sweet": {
+        "trick": "Una cuerda colgante con bolas puede oscilar libremente de tantas maneras como bolas tiene, cada una con su frecuencia: todas juntas, la de abajo contra las de arriba, la del medio contra las otras dos. Cuando el motor gira justo tan rápido como oscila una de ellas, la pequeña manivela la va aumentando, y la cuerda sale volando exactamente con esa forma. Entre medias, el aire la vuelve a frenar.",
+        "numbers": "Para la cuerda de esta página, las tres frecuencias propias están en 21,6, 50,6 y 83,9 vueltas por minuto – justo donde las bolas salen volando."
+      },
+      "symbols": {
+        "V": "parte vertical del tirón en el tramo i-ésimo",
+        "g": "aceleración de la gravedad",
+        "m": "masa de una bola",
+        "w": "inclinación del tramo i-ésimo, compleja: horizontal entre vertical",
+        "omega": "velocidad angular del motor",
+        "z": "posición de la bola j-ésima en el plano que gira, compleja",
+        "F": "resistencia del aire sobre la bola j-ésima, compleja",
+        "k": "resistencia de una bola dividida por el cuadrado de su velocidad",
+        "rho": "densidad del aire",
+        "cw": "coeficiente de resistencia de una bola",
+        "d": "diámetro de una bola",
+        "h": "altura del tramo i-ésimo",
+        "ell": "longitud de un tramo de cuerda",
+        "z0": "extremo superior de la cuerda",
+        "a": "radio de la manivela",
+        "omega_k": "k-ésima velocidad angular crítica",
+        "x": "k-ésimo cero de Lₙ",
+        "L": "polinomio de Laguerre",
+        "n": "número de bolas",
+        "q": "desviación de la bola j-ésima, la de abajo 1",
+        "Lc": "longitud de toda la cuerda",
+        "sigma": "k-ésimo cero de la función de Bessel J₀",
+        "J0": "función de Bessel de orden cero",
+        "T": "tirón sobre el motor",
+        "P": "potencia que el motor cede al aire",
+        "r": "círculo de la bola j-ésima",
+        "rho_j": "j-ésimo punto donde se calcula",
+        "f": "cuánto se falla el círculo de la manivela"
+      }
+    },
+    "checks": {
+      "cases": {
+        "whirl": {
+          "laguerre": {
+            "title": "Laguerre: 2,2576 rad/s",
+            "setting": "La cuerda de esta página: tres bolas en tramos de 0,8 m, a 21,6 rpm.",
+            "reads": "Müller: N masas iguales separadas a = L/N; las frecuencias propias, con Ω² = (a/g)ω², son las raíces de L_N (ecuación 19).",
+            "why": "Comprueba la primera velocidad crítica de la página frente al menor cero de L₃, a mano: x³ − 9x² + 18x − 6 = 0 pasa a t³ − 9t − 6 = 0 con x = t + 3; por Viète, x₁ = 0,415775; √(0,415775 · 9,80665/0,8) = 2,2576 rad/s, 21,56 rpm."
+          },
+          "third_mode": {
+            "title": "La tercera forma: 0,1219",
+            "setting": "La cuerda de esta página a 83,9 rpm, la tercera velocidad crítica.",
+            "reads": "Müller: la forma es q_j = L_{N−j}(ω²) (ecuación 18). Phaeno: «Sometimes one of the balls is moving not at all.»",
+            "why": "Comprueba la tercera forma: L₂(6,28995) = 1 − 12,580 + 19,781 = 8,2018, así que la bola de abajo está 1/8,2018 = 0,1219 tan lejos como la de arriba – la bola que apenas se mueve."
+          },
+          "bound": {
+            "title": "La cota de la DLMF: 0,33 % por debajo",
+            "setting": "La cuerda de esta página a 21,5 rpm, la cota.",
+            "reads": "DLMF 18.16.10: x_{n,1} > j²_{0,1}/ν con ν = 4n + 2; el cociente de ambos lados tiende a 1 para n grande. MathWorld: j_{0,1} = 2,4048.",
+            "why": "Comprueba la primera velocidad crítica frente a una cota independiente: x₁ > 2,4048²/14 = 0,41308, luego ω₁ > 2,2502 rad/s; la página queda un 0,33 % por encima, se admite un 0,5 %. Con muchas bolas se convierte en la cadena de Kolodner."
+          },
+          "kolodner": {
+            "title": "Cien bolas: la cadena de Kolodner",
+            "setting": "Cien bolas a 2,4 cm una de otra, 2,4 m en total (la página muestra sus tres), a 23,2 rpm.",
+            "reads": "Kolodner, como lo citan Amore, Boyd y Márquez: la cuerda uniforme deja la vertical en ω²l/g = σₙ²/4, σₙ los ceros de J₀; son los valores propios del problema linealizado.",
+            "why": "Comprueba si muchas bolas se vuelven la cadena uniforme: σ₁/2 · √(g/L) = 1,2024 · √(9,80665/2,4) = 2,4305 rad/s; cien bolas quedan un 0,25 % por debajo, se admite un 1 %."
+          },
+          "conical": {
+            "title": "Una bola: el péndulo cónico, 0,7746 m",
+            "setting": "Una bola en 0,8 m, sin manivela ni aire, a 2·√(g/ℓ), 66,9 rpm (la página la muestra con manivela y aire).",
+            "reads": "T sen θ = mv²/r, T cos θ = mg; el periodo t = 2π√(L cos θ/g).",
+            "why": "Comprueba el cálculo de abajo arriba en el caso más simple: a ω = 2√(g/L), cos θ = 1/4, el círculo r = 0,8 m · √(15/16) = 0,7746 m."
+          },
+          "power": {
+            "title": "Manivela y aire: 6,75 mW",
+            "setting": "La cuerda de esta página a 50,6 rpm, la segunda velocidad crítica.",
+            "reads": "F = ½ρu²c_dA, para una esfera A = πr²; una esfera lisa tiene c_d = 0,47 en flujo turbulento.",
+            "why": "Derivado: en un giro estable el aire toma exactamente lo que aporta la manivela. Su extremo corre a a·ω a través de la manivela, y el tramo de arriba tira de él hacia atrás con n·m·g·(y₀ − y₁)/h₁; las bolas pierden k·ω³·r³. Ambos dan 6,75 mW.",
+            "step": "Ninguna fuente da este balance. En un giro estable el momento angular respecto al eje no cambia: el par con que el tramo de arriba tira de la manivela, a·n·m·g·(y₀ − y₁)/h₁, anula los pares del aire sobre las bolas, k·ω²·r³; multiplicados por ω, ambos dan la potencia."
+          }
+        }
+      },
+      "symbols": {
+        "whirl_omega1": "primera velocidad angular crítica",
+        "whirl_x1": "menor cero de L₃",
+        "whirl_L3": "polinomio de Laguerre de grado tres",
+        "whirl_ell": "longitud de un tramo de cuerda (la a de Müller)",
+        "whirl_q13": "desviación de la bola de arriba y de la de abajo",
+        "whirl_x3": "mayor cero de L₃",
+        "whirl_Ln": "polinomios de Laguerre",
+        "whirl_xn1": "menor cero de Lₙ",
+        "whirl_j01": "primer cero de J₀",
+        "whirl_nu": "número auxiliar de la DLMF",
+        "whirl_n": "número de bolas",
+        "whirl_L": "longitud de la cadena",
+        "whirl_sigma1": "primer cero de J₀",
+        "whirl_t": "periodo de una vuelta",
+        "whirl_Lpend": "longitud del péndulo",
+        "whirl_theta": "ángulo de la cuerda con la vertical",
+        "whirl_omega": "velocidad angular",
+        "whirl_r": "círculo de la bola",
+        "whirl_rho": "densidad del aire",
+        "whirl_cd": "coeficiente de resistencia",
+        "whirl_A": "sección de una bola",
+        "whirl_d": "diámetro de una bola",
+        "whirl_rj": "círculo de la bola j-ésima",
+        "whirl_a": "radio de la manivela",
+        "whirl_nm": "número y masa de las bolas",
+        "whirl_y": "cuánto se retrasa la primera bola respecto a la manivela",
+        "whirl_h1": "altura del tramo de arriba"
+      }
+    }
+  }
+}

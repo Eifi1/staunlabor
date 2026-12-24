@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "ink": {
+      "view": "The ink cluster from above: each particle a lattice square, the newest tenth in colour; while it grows, the dashed ring the walkers start from.",
+      "at": {
+        "plates": "Ink lies pressed thin between two acrylic plates. When the plates are pulled apart, the ink is drawn inwards, and air follows it in from the edge.",
+        "fingers": "The boundary between air and ink does not stay smooth. Fingers of air grow into the ink, their tips split, and the halves split again.",
+        "fractal": "In the end the ink looks like a branching tree in which every small part resembles the larger one it belongs to: a fractal. How much ink does a pattern twice as wide hold?"
+      },
+      "play": {
+        "title": "Let the ink grow",
+        "hint": "A particle wanders at random from far away until it touches the cluster, and sticks there; then the next one. The cluster branches like the ink between the plates. Choose how many particles there are and how readily they stick; “New seed” grows another cluster, the same seed the same one every time.",
+        "grow": "Grow",
+        "again": "Grow again",
+        "finish": "Finish",
+        "new": "New seed",
+        "particles": "Particles",
+        "sticking": "Sticking probability",
+        "caption": "The cluster on a square lattice, seen from above; the newest tenth of its particles in colour. Schematic.",
+        "waiting": "Only the seed lies there. “Grow” sends the walkers out.",
+        "growing": "{{count}} particles have stuck.",
+        "grown": "Grown: {{count}} particles. {{walkers}} walkers set out; {{killed}} of them strayed too far and were replaced.",
+        "expected": "A straight line on logarithmic axes means N ∝ R^D, and its slope is the dimension D: about 1.71. Twice as wide, the cluster holds 2^1.71 ≈ 3.3 times as many particles, not 4 times as a filled disc would."
+      },
+      "figures": {
+        "particles": "Particles",
+        "reach": "Reach (lattice steps)",
+        "gyration": "Radius of gyration (lattice steps)",
+        "dimension": "Measured dimension"
+      },
+      "chart": {
+        "title": "Mass against radius",
+        "hint": "The particles N against the cluster’s radius of gyration R_g as it grew, both axes logarithmic. A power law N ∝ R^D is a straight line of slope D.",
+        "empty": "A fit needs at least 71 particles.",
+        "measured": "The cluster as it grew",
+        "dla": "Slope 1.71 (DLA)",
+        "disc": "Slope 2 (filled disc)",
+        "count_axis": "Particles N",
+        "radius_axis": "Radius of gyration R_g (lattice steps)",
+        "fit": "The line through the points at 50, 59, 71 and 84 particles and their doublings has the slope {{dimension}}."
+      },
+      "model": {
+        "intro": "Between two close plates a gap b apart, a liquid flows as water flows through porous rock: its mean velocity follows the slope of the pressure, by Darcy’s law with the permeability b²/12; and since none of it is lost, the pressure obeys Laplace’s equation.",
+        "darcy": "The narrower the gap and the thicker the liquid, the more slowly it flows down the pressure; and the pressure lies as smooth as it can, at every place the mean of its surroundings.",
+        "unstable": "Where air pushes the ink back, a bump of the boundary that runs ahead meets a steeper pressure drop and runs faster still: the plane boundary is unstable (Saffman and Taylor, 1958). Surface tension straightens the short bumps. A ripple of wavenumber k grows at the rate",
+        "rate": "Long ripples grow in proportion to the boundary’s speed; short ones are flattened by the surface tension, the shorter the harder. In between, one wavelength grows fastest: the trick’s λc.",
+        "channel": "In a long, narrow channel one finger wins and runs ahead of the others. Saffman and Taylor found its shape; their experiments found that at high speed it fills half the channel.",
+        "finger_caption": "Saffman and Taylor’s finger of air in the coloured ink of a channel, filling half its width far behind the tip. Schematic.",
+        "finger_view": "A finger of air in a channel of ink, its tip on the right, half as wide as the channel far behind it.",
+        "finger": "The finger’s edge, its tip at x = 0; far behind it, where the cosine falls to naught, the finger is λ of the half-width wide, here one half.",
+        "walkers": "Diffusion-limited aggregation (Witten and Sander, 1981) grows the same branching from chance: a particle wanders at random until it touches the cluster, and sticks. The chance of being touched first obeys Laplace’s equation as the ink’s pressure does, and the cluster grows fastest where that chance falls most steeply, as the boundary between the plates does. DLA is that flow with chance in it (Paterson, 1984).",
+        "mass": "Twice as wide, the cluster holds 2^D ≈ 3.3 times as many particles, not 4 times as a filled disc would: a fractal of dimension D, between a line’s 1 and an area’s 2.",
+        "lattice": "On a square lattice, very large clusters grow out along its axes, and their dimension drifts towards 3/2 (Halsey, 2000); 64 clusters of 2000 particles, as the page grows them, measure 1.707 on average."
+      },
+      "symbols": {
+        "b": "gap between the plates",
+        "mu": "viscosity of the liquid",
+        "u": "mean velocity of the liquid",
+        "p": "pressure",
+        "s": "growth rate of the ripple",
+        "k": "wavenumber of the ripple: 2π over its wavelength",
+        "V": "speed of the boundary",
+        "sigma": "surface tension",
+        "x": "position along the channel, in half-widths, from the finger’s tip",
+        "y": "position across the channel, in half-widths",
+        "lambda": "share of the channel the finger fills",
+        "N": "particles in the cluster",
+        "Rg": "radius of gyration: the root mean square distance of the particles from their centre",
+        "D": "fractal dimension",
+        "lattice": "lattice steps",
+        "lambda_c": "fastest-growing wavelength"
+      },
+      "computed": {
+        "system": "Nothing here moves by a differential equation. The cluster grows on a square lattice from a seed at its middle, one particle after another, each a walker that steps at random. Each walker starts on a ring five lattice steps beyond the farthest particle, at a lattice point drawn evenly among those of the ring.",
+        "ring": "The launch ring: the lattice points whose distance from the seed lies between R_l and R_l + 1.",
+        "xy": "lattice place",
+        "Rl": "launch radius",
+        "rmax": "distance of the farthest particle from the seed",
+        "walk": "The walker steps to one of its four neighbours, each with the chance 1/4; a step onto the cluster is not taken. Next to the cluster it sticks with the sticking probability s, at s = 1 at its first touch. A walker that strays three times R_l from the seed is removed, and another is launched.",
+        "far": "Where k steps cannot bring it next to a particle (counted from the farthest particle’s circle, or from a map of each place’s distance to the cluster), the walker takes the k steps at once: turned by 45°, each step moves x + y and x − y by ±1 each, independently.",
+        "jump": "After k steps each diagonal has moved by twice the number of ones among k random bits, minus k: the same walk as step by step, only faster.",
+        "k": "steps taken at once",
+        "steps": "steps",
+        "B": "ones among k random bits, each 0 or 1 with the chance 1/2",
+        "fit": "The dimension is fitted as the cluster grew: ln N against ln R_g at N = 50, 59, 71 and 84 particles and their doublings, a straight line by least squares.",
+        "least": "The slope of the least-squares line through the points (ξ_j, η_j).",
+        "Nj": "particles at the j-th point: 50, 59, 71, 84, then each doubled",
+        "RgN": "radius of gyration of the first N_j particles",
+        "random": "All draws come from one random generator with a seed (Mulberry32, on 32-bit whole numbers): the directions two bits at a time, sixteen to a draw. The same seed grows the same cluster in your browser, in the page’s engine and in its tests, place for place.",
+        "check": "The page’s tests count, over every pair of draws, where a jump of up to eight steps lands, and find exactly where the single steps lead; they hold the distance map to each place’s distance from every particle, and the launch to every point of its ring. A line measures 1 and a filled disc 2. It is computed in your browser, with the same formulas as in the page’s engine.",
+        "left_out": "Left out: the ink itself, its viscosity and surface tension, the film it leaves on the plates, and how fast the plates part; the walkers know none of it. Their lattice step stands in for the width below which surface tension smooths every bump. Left out too: the square lattice, which DLA feels, and the walkers removed far away, which in the plane would come back sooner or later."
+      },
+      "sweet": {
+        "tips": "The tips catch the walkers. A walker coming from outside meets the tip of a branch long before it finds its way down into a fjord between two branches: so the tips grow and the fjords stay empty, on every scale. That is why the cluster branches and never fills.",
+        "newest_title": "Where the newest tenth stuck, in the exhibit’s cluster of {{particles}}",
+        "all_inside": "All particles within half the reach",
+        "inside": "Newest tenth within half the reach as it came",
+        "outside": "Newest tenth in the outer fifth",
+        "ink": "Between the plates the surface tension sets a smallest width: a ripple of the wavelength λc grows fastest. A finger much wider than that becomes unstable at its tip and splits; the halves grow and split again. Bischofberger and colleagues measure λc as half a finger’s width just before it splits.",
+        "fastest_reads": "A narrower gap or a faster boundary gives finer fingers; a stronger surface tension coarser ones.",
+        "oil": "Computed for the silicone oil of Ristroph and colleagues’ cell, {{viscosity}} mPa·s and {{tension}} mN/m; the exhibit’s ink is not known to us. They measured the fjords between the fingers half as wide as λc.",
+        "gap": "Gap between the plates",
+        "speed": "Speed of the boundary",
+        "fastest": "Fastest-growing wavelength λc",
+        "split": "Widest finger before it splits, 2λc",
+        "walkers": "The walkers have no surface tension: their smallest width is one lattice step, so their branches split on every scale down to it."
+      }
+    },
+    "checks": {
+      "cases": {
+        "ink": {
+          "dimension": {
+            "title": "The exhibit’s cluster has DLA’s dimension",
+            "setting": "The exhibit’s cluster: 2000 particles, sticking at the first touch, from the seed 1981.",
+            "reads": "In the plane, DLA clusters have the fractal dimension D ≈ 1.71: the number of particles grows with the cluster’s size as N ∝ R^D. Witten and Sander took the radius of gyration for the size.",
+            "why": "Checks the walk, the launch, the sticking and the fit together: the exhibit’s cluster measures 1.729, 1.1 % above 1.71. Allowed: three times one cluster’s scatter, 14 %. A walk that favoured a direction, or walkers that slipped into the fjords, would move it far.",
+            "step": "The sources give D for large clusters off the lattice; one cluster of 2000 scatters about it. Grown from the seeds 0 to 63, 64 clusters of 2000 measure 1.707 on average and scatter by σ_D = 0.081; three of that, over 1.71, is the 14 % allowed. On a square lattice very large clusters drift towards 3/2; at 2000 particles the average does not show it."
+          },
+          "sticking": {
+            "title": "At one half, half of the tries stick",
+            "setting": "1000 particles at the sticking probability 1/2, from the seed 1981.",
+            "reads": "Each time a walker stands next to the cluster, it sticks with the chance s: a Bernoulli trial. Of T tries, s·T stick on average, and the share that sticks has the standard error √(s(1 − s)/T).",
+            "why": "Checks the sticking try: of 2027 tries, 999 stuck, 49.28 %, 1.4 % below one half. Allowed: three standard errors of the share, 6.7 %.",
+            "step": "Every particle but the seed stuck at exactly one try, so the share is (N − 1)/T. With about 2000 tries a share near one half has the standard error √(1/(4·2000)) = 1.1 points; three of them over one half are 6.7 %."
+          },
+          "fastest": {
+            "title": "The fastest ripple, found by searching the growth rate",
+            "setting": "A gap of 0.508 mm, the boundary at 2.5 mm/s, silicone oil of 50.6 mPa·s and 20.5 mN/m.",
+            "reads": "Saffman and Taylor’s most unstable wavelength in a Hele-Shaw cell of gap b, as Bischofberger, Ramachandran and Nagel and Ristroph and colleagues write it: λc = π·b·√(σ/(µV)).",
+            "why": "Checks the growth rate the page writes down: its maximum, searched by golden sections, lies at 20.32 mm, where the formula puts it, to a millionth.",
+            "step": "Wikipedia’s derivation gives the growth rate of a ripple of wavenumber k on a plane boundary, with the pressure jump σk² of surface tension in it; with the cell’s permeability b²/12 (Hele-Shaw flow) and the air’s viscosity left out it reads s(k) = kV − (σb²/(12µ))k³. It is largest where V = (σb²/(4µ))k², at λ = 2π/k = π·b·√(σ/(µV))."
+          },
+          "fjord": {
+            "title": "Half the fastest wavelength: the fjords’ width",
+            "setting": "A gap of 0.508 mm, the boundary at 2.5 mm/s, silicone oil of 50.6 mPa·s and 20.5 mN/m.",
+            "reads": "Ristroph and colleagues pushed air into silicone oil in a channel with a gap of 0.0508 cm and measured the fjords of oil left between the fingers: where one was born, the boundary moved at V0 = 0.25 cm/s, and its base was W0 = 1.08 cm wide. They found the fjords half as wide as λc.",
+            "why": "Checks λc against a measurement: half of it is 10.16 mm, 5.9 % under the measured 10.8 mm. Allowed: the paper’s uncertainties of λc and of W0, 9 % and 6 %, together 10.8 %.",
+            "step": "The page’s λc with the paper’s gap, speed, viscosity and surface tension, halved. The two uncertainties are independent, so they add as √(0.09² + 0.06²) = 0.108."
+          },
+          "finger": {
+            "title": "Saffman and Taylor’s finger fills half the channel",
+            "setting": "The finger drawn under “Mathematical background”, λ = 1/2, three half-widths of the channel behind its tip.",
+            "reads": "In a long channel one finger wins, and at high speed it is half the channel wide. Saffman and Taylor’s shape for a finger filling the share λ is x = (2(1 − λ)/π)·ln cos(πy/(2λ)), the walls at y = ±1.",
+            "why": "Checks the drawn finger’s formula: three half-widths behind its tip it fills 49.997 % of the channel. Allowed: 0.01 %. What chooses one half, the surface tension, the page does not compute.",
+            "step": "Solved for y: y = (2λ/π)·arccos(e^(πx/(2(1 − λ)))). As x falls the arccos nears π/2 and y nears λ; at x = −3 it is (2λ/π)·e^(−3π) = 2.6·10⁻⁵ short of it."
+          }
+        }
+      },
+      "symbols": {
+        "ink_N": "particles",
+        "ink_Rg": "radius of gyration of the cluster",
+        "ink_D": "fractal dimension",
+        "ink_sigma_D": "scatter of one cluster’s dimension",
+        "ink_tries": "sticking tries: times a walker stood next to the cluster",
+        "ink_s": "sticking probability",
+        "ink_error": "standard error of the share that sticks",
+        "ink_k": "wavenumber of a ripple on the boundary",
+        "ink_V": "speed of the boundary",
+        "ink_sigma": "surface tension",
+        "ink_b": "gap between the plates",
+        "ink_mu": "viscosity of the oil",
+        "ink_lambda_c": "fastest-growing wavelength",
+        "ink_W0": "base width of a fjord",
+        "ink_x": "position along the channel, in half-widths, from the finger’s tip",
+        "ink_y": "position across the channel, in half-widths",
+        "ink_lambda": "share of the channel the finger fills"
+      }
+    }
+  }
+}

@@ -8,7 +8,7 @@ Fowler's of 1980 has 11.5. Warren's paper itself was not read (it is sold), only
 the publisher deposits it; Stevens' of 1955 only as Poulton cites it.
 
 No time loop: the page draws the browser port (``simulate/decibel.ts``), held to this engine by
-``engine-cases.json``.
+``simulate/cases``.
 """
 
 from __future__ import annotations

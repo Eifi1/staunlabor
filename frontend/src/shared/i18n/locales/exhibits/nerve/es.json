@@ -1,0 +1,187 @@
+{
+  "experiments": {
+    "nerve": {
+      "at": {
+        "touch": "Un toque en la yema del dedo: antes de que usted lo sienta, el aviso tiene que recorrer cerca de un metro, por el brazo y la médula espinal hasta el cerebro. Viaja como un pulso eléctrico a lo largo de fibras nerviosas, las largas prolongaciones de células nerviosas sueltas. La rapidez depende de la fibra.",
+        "play": "Aquí hay un trozo de una de esas fibras. Estimule su extremo con un breve golpe de tensión y vea cómo corre el pulso; un electrodo registra cómo sube y baja la tensión en su sitio. Elija lo gruesa que es la fibra y si la envuelve la mielina, y estimule una segunda vez poco después de la primera.",
+        "life": "El pulso no es una corriente que pasa por la fibra como por un cable: su pared abre por un instante canales de sodio y de potasio, y eso lo renueva tramo a tramo. Aquí cada fibra se calcula con la membrana del calamar que Hodgkin y Huxley midieron en 1952; una fibra humana está más caliente y tiene otros canales."
+      },
+      "view_fibre": "La fibra de lado, con la tensión a lo largo de ella",
+      "view_trace": "La tensión en el electrodo a lo largo del tiempo",
+      "view_trick": "La velocidad según el diámetro, con y sin mielina",
+      "play": {
+        "title": "Estimular y dejar correr",
+        "hint": "Deje correr el tiempo, mil veces más lento: por debajo del umbral la tensión vuelve a bajar; por encima corre siempre el mismo pulso. Arriba elige una de tres fibras.",
+        "fibre": "Fibra",
+        "fibres": {
+          "squid": "Calamar",
+          "pain": "Fibra del dolor",
+          "touch": "Fibra del tacto"
+        },
+        "myelin": "Mielina",
+        "myelin_off": "sin",
+        "myelin_on": "con",
+        "diameter": "Diámetro",
+        "diameter_hint": "La fibra entera, con mielina incluida la vaina: sin mielina de 0,2 µm a 1 mm, con mielina de 1 a 20 µm. Las marcas son la fibra del dolor y el calamar, con mielina la fibra del tacto.",
+        "strength": "Estímulo",
+        "strength_hint": "Cuánto se eleva de golpe el extremo estimulado de la fibra, su primera media unidad espacial. La marca es el umbral.",
+        "second": "Segundo estímulo",
+        "second_off": "ninguno",
+        "second_on": "igual de fuerte",
+        "delay": "Tras",
+        "delay_hint": "Cuánto tiempo después del primero llega el segundo estímulo, igual de fuerte.",
+        "speeds": {
+          "slow": "4000 veces más lento",
+          "medium": "1000 veces más lento",
+          "fast": "250 veces más lento"
+        },
+        "caption": "La fibra de lado: arriba, la tensión a lo largo de la fibra ahora; abajo, la fibra, coloreada donde está excitada; a la izquierda el extremo estimulado, el punto es el electrodo.",
+        "speed_tile": "Velocidad",
+        "path_tile": "Para 1 m",
+        "threshold_tile": "Umbral",
+        "spike_tile": "Pulso en el electrodo",
+        "node_tile": "De nodo a nodo",
+        "space_tile": "Unidad espacial ℓ",
+        "length_tile": "Trozo mostrado",
+        "status": {
+          "start": "Listo: un estímulo de {{s}} mV; el umbral está en {{thr}} mV.",
+          "below": "El estímulo de {{s}} mV queda por debajo del umbral de {{thr}} mV: la tensión vuelve a bajar y no corre ningún pulso.",
+          "running": "{{t}} ms: el pulso corre hacia el electrodo.",
+          "arrived": "Tras {{t}} ms el pulso llega al electrodo. Corre a {{v}} m/s; un metro, del dedo al cerebro, lo recorre en {{path}} ms.",
+          "second": "El segundo estímulo, tras {{d}} ms, dispara un segundo pulso.",
+          "refractory": "El segundo estímulo, tras {{d}} ms, llega demasiado pronto: la fibra aún se recupera del primer pulso, y no corre un segundo."
+        }
+      },
+      "fibre": {
+        "axis_mv": "mV sobre el reposo",
+        "stimulus": "Estímulo",
+        "electrode": "Electrodo",
+        "length": "{{mm}} mm de fibra"
+      },
+      "trace": {
+        "caption": "La tensión en el electrodo a lo largo del tiempo; los triángulos son los estímulos.",
+        "axis_ms": "ms"
+      },
+      "trick": {
+        "axis_um": "Diámetro en µm",
+        "axis_speed": "m/s",
+        "c_fibres": "Fibras C",
+        "bare": "sin mielina",
+        "sheathed": "con mielina",
+        "squid": "Calamar, medido",
+        "caption": "La velocidad según el diámetro, ambos ejes logarítmicos: sin mielina crece con la raíz, con mielina en la misma proporción. A trazos, los 5,6 m/s por µm que Boyd y Kalu midieron en nervios de la piel del gato; el recuadro son las fibras C, el anillo los 21,2 m/s del calamar, el punto su fibra."
+      },
+      "model": {
+        "intro": "La pared de una fibra nerviosa es una piel fina que separa cargas. En ella hay canales de sodio y de potasio que se abren y se cierran según la tensión. Hodgkin y Huxley los midieron en 1952 en el axón gigante del calamar y los resumieron en cuatro ecuaciones. Aquí u es cuánto está la tensión por encima de su valor de reposo.",
+        "membrane": "La pared actúa como un condensador C_M, y tres corrientes la recargan: por los canales de sodio, por los de potasio y una pequeña fuga. Cada una empuja u hacia su equilibrio E, tanto más cuantos más canales estén abiertos. De los canales de sodio está abierta la fracción m³h, de los de potasio n⁴.",
+        "membrane_numbers": "Hodgkin y Huxley: C_M = 1 µF/cm², ḡ_Na = 120, ḡ_K = 36 y ḡ_l = 0,3 mS/cm², E_Na = 115, E_K = −12 y E_l = 10,613 mV sobre el reposo. En reposo m = 0,053, h = 0,596 y n = 0,318, y no fluye corriente.",
+        "gates": "Cada compuerta m, h y n se abre y se cierra con tasas α y β que dependen de u: m se abre rápido con la excitación y deja entrar sodio, que sube u todavía más; h se cierra más despacio y pone fin a ello; n se abre despacio, deja salir potasio y devuelve u. El calor acelera todas las tasas, el triple por cada 10 °C.",
+        "gates_numbers": "Las tasas de Hodgkin y Huxley valen a 6,3 °C. La página calcula a 18,5 °C, como ellos mismos calcularon el pulso que corre: φ = 3,82.",
+        "cable": "Sin mielina, parte de la corriente que entra en el pulso sigue por dentro de la fibra hacia delante y carga la pared que tiene delante hasta que esta se dispara. Es la ecuación del cable de Hodgkin y Huxley: lo fácil que avanza la corriente depende del radio a y de la resistencia R₂ del interior de la fibra.",
+        "cable_numbers": "Medida la longitud en la unidad espacial ℓ = √(a/(2R₂C_M)·1 ms), la ecuación es la misma para cualquier grosor: el grosor solo estira la longitud. Para la fibra de Hodgkin y Huxley, a = 238 µm y R₂ = 35,4 Ω·cm, ℓ = 5,80 mm; para una fibra de 1 µm, 0,266 mm.",
+        "speed": "Por eso el pulso recorre en cada fibra las mismas unidades espaciales por milisegundo, y la velocidad crece con la raíz del grosor: cuatro veces más gruesa es el doble de rápida. El número K depende solo de la membrana.",
+        "speed_numbers": "La cadena de la página da K = 10,30 por ms y 18,61 m/s para la fibra de Hodgkin y Huxley; ellos hallaron 10,47 y calcularon 18,8 m/s, y en esa fibra se midieron 21,2 m/s. Una fibra de 1 µm conduce a 0,853 m/s, tan rápido como las fibras C, que avisan del dolor y del calor.",
+        "myelin": "Con mielina, la fibra está envuelta gruesamente casi por todas partes, y solo hay canales en los estrechos huecos, los nodos de Ranvier. La página toma la vaina como un aislante perfecto: la corriente fluye por dentro de nodo a nodo y carga solo su pequeña pared. Los nodos están a unos 100 diámetros de fibra entre sí (Ford y colegas según Rushton), el axón mide 0,6 de él según Rushton, y un nodo tiene cerca de 1 µm de ancho.",
+        "myelin_numbers": "Entonces κ = 424 por ms, igual para cualquier grosor: de nodo a nodo el pulso tarda siempre 15,1 µs, y en una fibra el doble de gruesa los nodos están el doble de lejos. Una fibra del tacto de 10 µm conduce a 66,2 m/s, una de 20 µm el doble de rápido."
+      },
+      "computed": {
+        "system": "La fibra es una cadena de 100 tramos, cada uno un trozo de membrana con u, m, h y n; los extremos están cerrados. Sin mielina, un tramo mide una décima de la unidad espacial; con mielina, es un nodo. En total son 400 ecuaciones diferenciales de primer orden.",
+        "step": "Un paso en dos partes: primero se mueven las compuertas como si u se quedara quieta; eso es exacto, una exponencial que decae. Luego u, por Euler hacia atrás, con la conductancia de las compuertas nuevas.",
+        "solved": "Con Euler hacia atrás cada u nueva depende de sus vecinas: una ecuación de tres bandas que el método de Thomas resuelve de una pasada. Es estable por estrechamente que estén acoplados los nodos, con pasos de 5 µs. Un estímulo eleva de golpe la primera media unidad espacial: 5 tramos o 10 nodos. El navegador calcula los mismos pasos.",
+        "measure": "La velocidad: cuándo el pulso supera la mitad de su altura, 50 mV, en el tramo 30 y en el 70, situado en una recta entre dos pasos.",
+        "threshold": "El umbral es el estímulo más débil tras el cual un pulso llega al tramo 70, entre 0 y 40 mV partido por la mitad once veces: 18,0 mV sin mielina, 18,4 mV con ella. Por encima llega siempre el mismo pulso, sea apenas por encima o de 100 mV. Como prueba: con tramos y pasos la mitad de largos el pulso corre a 18,69 m/s, más cerca de los 18,8 de Hodgkin y Huxley.",
+        "left_out": "Se omite: la pequeña carga y la fuga de la propia vaina; el trozo de axón bajo los bordes de la vaina; la resistencia del líquido exterior; las bombas que devuelven los iones a lo largo de minutos. Y aquí cada fibra tiene la membrana del calamar a 18,5 °C.",
+        "living": "Donde una fibra viva es más que el modelo: una persona está más caliente, sus nodos tienen canales mucho más densos y distintos, y las fibras finas con mielina son más lentas de lo que calcula el modelo: Rushton halló que la mielina solo compensa a partir de cierto grosor; en el modelo compensa siempre. Que la fibra del tacto sea un 18 % más rápida que la medición de Boyd y Kalu no es por eso algo que haya que ajustar, sino lo que dan juntas dos suposiciones simplificadas."
+      },
+      "sweet": {
+        "trick": "Sin mielina, el pulso tiene que cargar toda la pared que tiene delante. Una fibra más gruesa conduce mejor la corriente, pero también tiene más pared: la velocidad crece solo con la raíz del diámetro. Con mielina, el pulso carga solo los nodos. El salto de uno al siguiente dura lo mismo en cada fibra, y en una más gruesa están más separados: la velocidad crece con el propio diámetro.",
+        "numbers": "A 10 µm, la fibra con mielina conduce a 66,2 m/s, sin ella solo a 2,70 m/s, 24,5 veces más despacio. Para un metro del dedo al cerebro la fibra del tacto tarda 15,1 ms, la fibra del dolor de 1 µm sin mielina 1,17 s. Boyd y Kalu midieron 5,6 m/s por µm en nervios de la piel del gato; el modelo queda un 18 % por encima."
+      },
+      "symbols": {
+        "u": "tensión sobre el reposo",
+        "C": "capacidad de la pared por área",
+        "g": "conductancias de los canales, todos abiertos, por área",
+        "E": "equilibrios del sodio, del potasio y de la fuga, sobre el reposo",
+        "gates": "compuertas, cada una entre 0 y 1: abrir el sodio, cerrar el sodio, abrir el potasio",
+        "t": "tiempo",
+        "rates": "tasas con que la compuerta se abre y se cierra, a 6,3 °C",
+        "phi": "factor de la temperatura",
+        "T": "temperatura",
+        "a": "radio de la fibra",
+        "R2": "resistencia específica del interior de la fibra",
+        "x": "lugar a lo largo de la fibra",
+        "I": "corriente por los canales por área",
+        "theta": "velocidad del pulso",
+        "K": "número de la membrana para el pulso que corre",
+        "d": "diámetro del axón",
+        "uk": "tensión en el nodo k",
+        "kappa": "acoplamiento de dos vecinos",
+        "D": "diámetro de la fibra entera, con la vaina",
+        "L": "distancia entre dos nodos",
+        "w": "anchura de un nodo",
+        "m_inf": "valor al que tiende la compuerta con u fija",
+        "dt": "paso",
+        "sk": "número de vecinos: 1 en los extremos, si no 2",
+        "G": "suma de las conductancias tras las compuertas nuevas",
+        "J": "suma de las conductancias por sus equilibrios",
+        "u_new": "tensión tras el paso",
+        "dx": "longitud de un tramo",
+        "t_marks": "momentos en que el pulso pasa por el tramo 30 y el 70"
+      }
+    },
+    "checks": {
+      "cases": {
+        "nerve": {
+          "velocity": {
+            "title": "Su fibra: 18,61 en vez de 18,8 m/s",
+            "setting": "La fibra de Hodgkin y Huxley: 476 µm de grosor, sin mielina, un estímulo de 40 mV.",
+            "reads": "Hodgkin y Huxley 1952: el pulso que corre requiere K = 10,47 por ms; de ahí θ = √(K·a/(2R₂C_M)). Su fibra tenía a = 238 µm y R₂ = 35,4 Ω·cm, o sea 18,8 m/s.",
+            "why": "Comprueba la velocidad que muestra la página con su cálculo: (10470 · 0,0238/(2 · 35,4 · 10⁻⁶))^½ cm/s = 18,76 m/s. Los tramos de una décima de ℓ y los pasos de 5 µs hacen correr el pulso un poco más despacio: un 0,8 % de diferencia. Se admite un 2 %."
+          },
+          "measured": {
+            "title": "Medido: 21,2 m/s",
+            "setting": "La fibra de Hodgkin y Huxley: 476 µm de grosor, sin mielina, un estímulo de 40 mV.",
+            "reads": "Hodgkin y Huxley 1952: la velocidad hallada experimentalmente en esa fibra fue de 21,2 m/s.",
+            "why": "Comprueba el modelo con la medición: 18,61 frente a 21,2 m/s, un 12 % demasiado lento. Su propio cálculo, 18,8 m/s, quedó un 11 % por debajo; se admite un 15 %."
+          },
+          "spike": {
+            "title": "Un pulso de 90,3 mV",
+            "setting": "La fibra de Hodgkin y Huxley: 476 µm de grosor, sin mielina, un estímulo de 40 mV.",
+            "reads": "Hodgkin y Huxley 1952, tabla 4: el pulso que corre calculado a 18,5 °C mide 90,5 mV de alto.",
+            "why": "Comprueba la altura del pulso en el electrodo: 90,29 frente a 90,5 mV, un 0,2 % de diferencia. Los pasos de 5 µs recortan un poco la punta; se admite un 2 %."
+          },
+          "rise": {
+            "title": "Lo más empinado: 421 V/s",
+            "setting": "La fibra de Hodgkin y Huxley: 476 µm de grosor, sin mielina, un estímulo de 40 mV.",
+            "reads": "Hodgkin y Huxley 1952, tabla 4: el pulso que corre calculado sube como máximo a 431 V/s.",
+            "why": "Comprueba la subida más empinada en el electrodo: 420,7 frente a 431 V/s, un 2,4 % por debajo. Promediado sobre un paso de 5 µs, el tramo más empinado sale más plano; se admite un 5 %."
+          },
+          "myelin": {
+            "title": "Fibra del tacto: 66 en vez de 56 m/s",
+            "setting": "Una fibra del tacto de 10 µm con mielina, un estímulo de 40 mV.",
+            "reads": "Boyd y Kalu 1979: en los nervios de la piel del gato, la razón entre la velocidad en m/s y el diámetro total en µm es 5,6 para las fibras grandes (Aβ). Rushton 1951: con mielina la velocidad crece en proporción a D, el axón mide cerca de 0,6 D. Ford y colegas 2015: L/D cerca de 100. Wikipedia: un nodo de Ranvier mide cerca de un micrómetro.",
+            "why": "Comprueba la cadena de nodos con la medición: 66,2 frente a 5,6 · 10 = 56 m/s, un 18 % demasiado rápido. El modelo pone la membrana del calamar a 18,5 °C en los nodos de un gato y toma la mielina como un aislante perfecto; se admite una cuarta parte."
+          },
+          "pain": {
+            "title": "Fibra del dolor: 0,85 m/s",
+            "setting": "Una fibra del dolor de 1 µm sin mielina, un estímulo de 40 mV.",
+            "reads": "Wikipedia en inglés: las fibras C, de 0,2 a 1,5 µm, sin mielina, conducen a 0,5 a 2,0 m/s. Rushton 1951: sin mielina la velocidad crece con √D.",
+            "why": "Comprueba la fibra de 1 µm con el rango de las fibras C: 0,853 m/s, un 32 % por debajo de su centro de 1,25 m/s. Se admite todo el rango, un 60 % en torno al centro."
+          }
+        }
+      },
+      "symbols": {
+        "nerve_theta": "velocidad del pulso",
+        "nerve_K": "número de la membrana para el pulso que corre",
+        "nerve_a": "radio de la fibra",
+        "nerve_R2": "resistencia específica del interior de la fibra",
+        "nerve_C": "capacidad de la pared por área",
+        "nerve_theta_m": "velocidad medida en la fibra",
+        "nerve_umax": "altura del pulso sobre el reposo",
+        "nerve_rise": "subida más empinada del pulso",
+        "nerve_D": "diámetro de la fibra entera",
+        "nerve_theta_C": "velocidad de una fibra C"
+      }
+    }
+  }
+}

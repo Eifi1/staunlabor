@@ -1,0 +1,208 @@
+{
+  "experiments": {
+    "maze": {
+      "at": {
+        "maze": "Está usted en medio de un laberinto. No tiene el plano. Una vieja regla dice: ponga una mano en la pared y no la suelte nunca.",
+        "play": "Aquí ve el laberinto desde arriba. Primero camine usted, luego deje actuar a las reglas: la mano, un contador, la tiza, el azar y el agua. Fíjese en las paredes de color."
+      },
+      "view_maze": "Un laberinto desde arriba con el camino recorrido hasta ahora",
+      "view_share": "En cuántos de cincuenta laberintos llega la mano a la meta, según el número de islas",
+      "view_trick": "A la izquierda, una vuelta alrededor de una isla; a la derecha, una vuelta por dentro del muro exterior",
+      "scene": {
+        "you": "Usted. Camine con las flechas del teclado.",
+        "island": "alrededor de una isla",
+        "outer": "por el muro exterior"
+      },
+      "chart": {
+        "axis_share": "laberintos en los que llega la mano",
+        "axis_islands": "islas",
+        "caption": "Camino: {{way}}. Para cada número de islas se dibujaron cincuenta laberintos como el suyo. Intenso: su ajuste."
+      },
+      "trick": {
+        "caption": "La mano derecha toca la pared. A la izquierda, la isla queda a su derecha: cuatro giros a la derecha. A la derecha, el muro exterior queda a su derecha: cuatro giros a la izquierda."
+      },
+      "play": {
+        "title": "Encuentre la salida",
+        "hint_self": "Arrastre la figura, toque una celda del mismo pasillo o use las flechas del teclado.",
+        "hint": "Póngalo en marcha o dibuje un laberinto nuevo.",
+        "new": "Laberinto nuevo",
+        "method": "Quién camina",
+        "methods": {
+          "self": "Usted",
+          "hand": "Mano",
+          "pledge": "Contador",
+          "marks": "Tiza",
+          "drunk": "Azar",
+          "water": "Agua"
+        },
+        "rule": {
+          "self": "Camina usted, del anillo a la bandera.",
+          "hand": "La mano derecha no deja la pared: a la derecha si se puede; si no, recto; si no, a la izquierda; si no, atrás.",
+          "pledge": "Recto hacia arriba hasta dar con una pared. Entonces, la mano en la pared y contar cada giro: izquierda +1, derecha −1. Con el contador a 0, otra vez hacia arriba.",
+          "marks": "Una raya de tiza en cada pasillo. Primero, un pasillo sin raya. Si llega a un lugar ya conocido, dé la vuelta. Por ningún pasillo más de dos veces.",
+          "drunk": "En cada celda decide la suerte, también si se vuelve atrás.",
+          "water": "El agua entra en todos los pasillos a la vez, una celda por paso. Donde llega primero, el camino era el más corto."
+        },
+        "way": "Camino",
+        "ways": {
+          "out": "Hacia fuera",
+          "in": "Al centro",
+          "through": "De puerta a puerta"
+        },
+        "inside": "Ver solo lo que se ve desde dentro",
+        "inside_hint": "El plano muestra solo los pasillos a los que ya ha mirado.",
+        "caption": "Anillo: salida. Bandera: meta. Las paredes de color pertenecen a una isla; las demás están unidas al muro exterior. El camino: intenso donde se pasó una vez, más pálido donde se pasó más.",
+        "steps": "Pasos",
+        "turns": "Contador",
+        "turns_note": "izquierda +1, derecha −1",
+        "islands": "Islas",
+        "islands_hint": "Trozos de pared que no están unidos al muro exterior. Por cada isla se quita una pared.",
+        "side": "Celdas por lado",
+        "side_hint": "El laberinto tiene este número de celdas de ancho y de largo. En los pequeños caben menos islas.",
+        "kind": "Tipo de laberinto",
+        "kinds": {
+          "long": "Pasillos largos",
+          "short": "Muchos callejones",
+          "even": "Todos por igual"
+        },
+        "grown": {
+          "long": "Crece como un solo pasillo que avanza mientras puede y después echa ramas.",
+          "short": "Las paredes se quitan en orden aleatorio, cada una solo si aún separa dos partes.",
+          "even": "Dibujado con paseos al azar sin bucles: así, sin islas, todos los laberintos posibles son igual de probables."
+        },
+        "this_maze": "Este laberinto",
+        "shortest": "Camino más corto, pasos",
+        "lap": "Una vuelta con la mano, pasos",
+        "lap_note": "contador después: {{turns}}",
+        "dead_ends": "Callejones sin salida",
+        "dead_ends_note": "en cincuenta de este tipo, de media el {{share}} % de las celdas; sin fin y todos por igual: {{endless}} %",
+        "mean": "Azar de media, pasos",
+        "mean_note": "ida y vuelta: {{back}}",
+        "mean_none": "aquí solo se calcula sin islas",
+        "count": "Cuántos laberintos hay",
+        "digits": "cifras",
+        "count_note": "de este tamaño, sin islas",
+        "compared": "{{count}} laberintos así",
+        "arrived": "en la meta",
+        "median": "pasos",
+        "compared_note": "Mismo camino, mismo tipo, igual número de islas. Pasos: la mediana de los que llegaron: la mitad necesitó menos y la mitad más.",
+        "status": {
+          "your_turn": "Le toca a usted.",
+          "on_your_way": "Pasos hasta ahora: {{steps}}.",
+          "there": "En la meta. Pasos: {{steps}}; por el camino más corto, {{shortest}}.",
+          "ready": "Aún no ha salido.",
+          "walking": "En camino.",
+          "rising": "El agua entra en todos los pasillos.",
+          "paused": "Detenido. Pasos hasta ahora: {{steps}}.",
+          "water": "El agua está en la meta. Pasos por el camino más corto: {{shortest}}.",
+          "round_island": "En círculo. Tras una vuelta de {{steps}} pasos, otra vez al principio, y el contador marca {{turns}}: la mano toca una isla.",
+          "round_outer": "En círculo. Tras una vuelta de {{steps}} pasos, otra vez en la puerta, y el contador marca {{turns}}: la mano toca el muro exterior, y este no pasa por la meta.",
+          "runs_on": "El contador ya no vuelve a 0 y ahora marca {{turns}}. Esta regla lleva hacia fuera, pero no siempre al centro.",
+          "lost": "Abandonado tras {{steps}} pasos."
+        }
+      },
+      "model": {
+        "intro": "Si la mano lleva a la salida lo deciden las paredes. Si todas están unidas, también con el muro exterior, la mano pasa en su vuelta por todas las paredes y, por tanto, por todas las puertas. Si un trozo de pared está suelto, es una isla. Quien pone allí la mano solo da vueltas a su alrededor.",
+        "islands": "Se pueden contar las islas sin mirar ninguna pared. Sin bucles, un laberinto tiene un paso menos que celdas. Cada paso más cierra un bucle, y dentro de cada bucle hay una isla.",
+        "islands_numbers": "El laberinto del principio tiene 196 celdas y 201 pasos entre ellas, es decir, 6 islas. En cincuenta laberintos así, la mano lleva fuera 24 veces; con una isla, 46 veces; sin islas, siempre. A veces la vuelta a una isla pasa por la puerta; entonces cuenta como llegar. De puerta a puerta llega siempre, también con islas: empieza en el muro exterior, y en él están las dos puertas.",
+        "round": "Una vuelta entera con la mano cuando no hay islas: pasa por cada paso una vez de ida y otra de vuelta. Con 14 por 14 celdas son 390 pasos de camino.",
+        "counter": "Después de una vuelta se mira otra vez en la dirección de antes, así que se ha girado una vez por completo: a la derecha alrededor de una isla, a la izquierda por dentro del muro exterior. Así el contador delata qué toca la mano.",
+        "pledge": "En esto se basa la regla del contador. Lleva el nombre de Jon Pledge, de Exeter. Se camina siempre en la misma dirección hasta dar con una pared, y se empieza con +1. En una isla, el contador baja 4 en cada vuelta. Por eso pasa por 0, y allí se suelta la pared y se sigue. En el muro exterior sube 4 en cada vuelta. Llega un momento en que ya no vuelve a 0, y la mano sigue allí hasta la puerta.",
+        "pledge_in": "Esto lleva fuera de cualquier laberinto plano. Hacia dentro no: en cincuenta laberintos con 6 islas, el contador llegó al centro solo 30 veces.",
+        "marks": "Con tiza funciona siempre, hacia fuera y hacia dentro. La regla de Trémaux apareció en 1882 en un libro de Édouard Lucas; en 1895 Gaston Tarry demostró una más sencilla: el pasillo por el que se llegó a un lugar por primera vez solo se toma de vuelta cuando no queda otro. Así se recorre cada pasillo como mucho una vez de ida y otra de vuelta. Sin islas, la tiza de esta página avanza paso a paso como la mano, porque siempre toma primero el pasillo de más a la derecha.",
+        "water": "Ninguna de estas reglas conoce el camino más corto. Quien está dentro solo puede saberlo cuando ha visto lo suficiente. El agua lo encuentra porque está en todas partes a la vez: desde la meta se camina hacia atrás, siempre hacia donde estaba un paso antes.",
+        "random": "El azar también llega, solo que tarde. Sin islas se sabe exactamente cuántos pasos necesita de media para la ida y la vuelta: el doble del número de todos los pasos entre celdas por la longitud del camino.",
+        "random_numbers": "En cincuenta laberintos como el del principio necesitó para salir unas cien veces más pasos que el camino más corto: la mediana es 2190,5 en vez de 22,5. Mediana significa: la mitad necesitó menos y la mitad más.",
+        "real": "Un seto no es una cuadrícula. En un laberinto real puede haber puentes, plazas y huecos en el seto. Con puentes, la regla de la mano ya no es segura.",
+        "others": "Relacionado:"
+      },
+      "computed": {
+        "system": "Aquí no corre ninguna ecuación diferencial. El laberinto es una red de celdas y pasos, y cada regla avanza celda a celda. El azar parte de un número fijo, por eso cada laberinto es el mismo tras reiniciar.",
+        "count": "Tantos laberintos sin bucles caben en un cuadrado. Con 4 por 4 celdas son 100 352; con 14 por 14 es un número de 89 cifras.",
+        "kinds": "Los tres tipos se distinguen por sus callejones sin salida. Con 14 por 14 celdas, los pasillos largos terminan en el 11 % de las celdas; los otros dos tipos, en el 30 % y el 29 %.",
+        "dead_ends": "Si todos los laberintos son igual de probables y la cuadrícula no tiene borde, esta parte de las celdas es un callejón sin salida.",
+        "islands": "Para cada isla, la página quita una pared. Nunca queda un poste del todo suelto; si no, la mano tocaría el vacío.",
+        "sources": "La regla del contador está en «Turtle Geometry», de Abelson y diSessa. Ese libro no se ha leído aquí; la regla procede de Wikipedia y de la página «Think Labyrinth» de Walter Pullen, y el artículo de Tarry se leyó en la traducción de Michael Behrend.",
+        "left_out": "Se omiten: plazas y paredes torcidas, puentes y túneles, lo que se ve u oye por encima del seto, otras personas y el tiempo de girar y de pintar."
+      },
+      "sweet": {
+        "trick": "Tome un cordel en lugar de la mano. Si todas las paredes están unidas, su borde es una sola línea cerrada, como la de un guante con muchos dedos. Quien la sigue pasa por todas partes. Una isla tiene su propio borde, y ninguna mano lleva de un borde al otro.",
+        "answer": "¿Hay entonces un camino seguro? Sí, pero la mano sola lo es únicamente sin islas. Quien quiera salir debe contar además los giros. Quien quiera llegar a cualquier sitio necesita tiza."
+      },
+      "symbols": {
+        "K": "número de islas",
+        "P": "número de pasos entre celdas",
+        "C": "número de celdas",
+        "s": "pasos de una vuelta entera",
+        "z": "contador tras una vuelta, en cuartos de giro",
+        "nL": "cuartos de giro a la izquierda",
+        "nR": "cuartos de giro a la derecha",
+        "n12": "pasos del azar a la ida, de media",
+        "n21": "pasos del azar a la vuelta, de media",
+        "d": "pasos del único camino",
+        "N": "número de laberintos sin bucles",
+        "a": "celdas por lado",
+        "ij": "van de 0 a a − 1, no ambos 0",
+        "p": "parte de las celdas que son callejones sin salida"
+      }
+    },
+    "checks": {
+      "cases": {
+        "maze": {
+          "count": {
+            "title": "100 352 laberintos con 16 celdas",
+            "setting": "4 por 4 celdas, sin islas.",
+            "reads": "Teorema de Kirchhoff: el número de laberintos sin bucles es un determinante. La lista de números enteros OEIS A007341 da 100 352 para 4 por 4 celdas.",
+            "why": "Comprueba el producto de la página con el determinante de 15 filas, calculado en números enteros. Exactamente igual."
+          },
+          "round": {
+            "title": "Una vuelta son 390 pasos",
+            "setting": "14 por 14 celdas, sin islas, la mano.",
+            "reads": "Tarry, 1895: todo laberinto se puede recorrer de un tirón, cada pasillo dos veces en sentidos opuestos.",
+            "why": "Comprueba la regla de la mano en una vuelta entera: 195 pasos entre celdas, cada uno de ida y vuelta. Exactamente igual.",
+            "step": "Sin islas, todos los pasillos dan a la misma pared, así que también la mano pasa por cada uno dos veces."
+          },
+          "turns": {
+            "title": "Alrededor de la isla: contador −4",
+            "setting": "14 por 14 celdas, 6 islas, la mano.",
+            "reads": "Wikipedia, curvatura total: los ángulos exteriores de un polígono suman 360°.",
+            "why": "Comprueba el contador tras una vuelta. 360° son cuatro cuartos de giro, y con la isla a la derecha se gira a la derecha. Exactamente igual.",
+            "step": "La vuelta alrededor de una isla es un camino cerrado que no se cruza, aunque dé la vuelta en callejones."
+          },
+          "drunk": {
+            "title": "Azar, ida y vuelta: 630 pasos",
+            "setting": "8 por 8 celdas, sin islas, el azar.",
+            "reads": "Sylvester, 2016: para la ida y la vuelta, un paseo al azar necesita de media el doble del número de aristas por la resistencia eléctrica entre los dos lugares.",
+            "why": "Comprueba la media que la página suma paso a paso: 241 de ida, 389 de vuelta. A mano, 2 por 63 por 5. Exactamente igual.",
+            "step": "Sin bucles, la resistencia equivale al número de pasos entre celdas del único camino, aquí 5."
+          },
+          "dead_ends": {
+            "title": "El 29,1 % de las celdas son callejones",
+            "setting": "20 por 20 celdas, todos los laberintos por igual; la media está en «Callejones sin salida».",
+            "reads": "Hladký, Nachmias y Tran, 2017: en una cuadrícula grande sin borde es 8/π² por (1 − 2/π), cerca de 0,294. La tabla de Pullen da un 29 % para este tipo.",
+            "why": "Comprueba si la página dibuja de verdad todos los laberintos por igual. Cincuenta laberintos dan un 29,1 % en vez de un 29,5 %; se admite una desviación del 3 %, pues varían y tienen borde."
+          },
+          "filling": {
+            "title": "Rellenar los callejones: quedan 122 pasos",
+            "setting": "14 por 14 celdas, sin islas, el agua.",
+            "reads": "Wikipedia: si se rellenan todos los callejones de un laberinto sin bucles, solo queda el camino correcto.",
+            "why": "Comprueba el camino del agua de una manera muy distinta: rellenar celda a celda hasta que no se pueda más. Exactamente igual."
+          }
+        }
+      },
+      "symbols": {
+        "maze_N": "número de laberintos sin bucles",
+        "maze_L": "matriz de la cuadrícula: vecinos en la diagonal, −1 por cada par de vecinos; sin la última fila ni la última columna",
+        "maze_s": "pasos de una vuelta entera",
+        "maze_C": "número de celdas",
+        "maze_z": "contador tras una vuelta, en cuartos de giro",
+        "maze_n12": "pasos del azar a la ida, de media",
+        "maze_n21": "pasos del azar a la vuelta, de media",
+        "maze_P": "número de pasos entre celdas",
+        "maze_d": "pasos del único camino",
+        "maze_p": "parte de las celdas que son callejones sin salida",
+        "maze_rest": "celdas que quedan tras rellenar"
+      }
+    }
+  }
+}

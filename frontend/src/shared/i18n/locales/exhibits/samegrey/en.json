@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "samegrey": {
+      "at": {
+        "patches": "Two grey patches, one on a dark ground and one on a light one. On the light ground the patch mostly looks darker. Cover everything around them: both are exactly the same grey.",
+        "match": "How large is the difference for you? Set the right patch so that both look the same. Only then does the page tell you what lay on the left. Your setting stays on the page; nothing is stored or sent.",
+        "history": "Goethe wrote in 1810 that grey appears much brighter on black than on white. In 1979 Michael White described grey pieces in black and white stripes. They look different as well, but not the way the simple explanation would have it."
+      },
+      "view_grounds": "Two grey patches, the left one on a dark ground, the right one on a light ground",
+      "view_stripes": "Two grey patches in stripes, the left one in a dark stripe, the right one in a light one",
+      "view_covered": "A sheet covers everything but the two patches and a strip that joins them",
+      "view_ramp": "All greys from black to white, on them the two patches and the grey the filter asks for on the right",
+      "ramp": {
+        "left": "left {{n}}",
+        "right": "right {{n}}",
+        "filter": "filter asks for {{n}} on the right",
+        "caption": "From 0, black, to 255, white. The dashed line shows how light the right patch would have to be for the simple filter to judge both alike."
+      },
+      "chart": {
+        "grounds": "two grounds",
+        "stripes": "stripes",
+        "shift": "asked for on the right, steps of lightness more",
+        "spread": "width of the surround in patch widths",
+        "caption": "What the filter of the starting values asks for on the right, by the width of its surround. Above zero: lighter on the right, as most people see it. Below zero: darker on the right, the other way round."
+      },
+      "play": {
+        "title": "The same or not?",
+        "hint": "You see the same grey twice. In a new round an unknown grey lies on the left: match the right one to it, then press “It fits”.",
+        "round": "New round",
+        "match": "It fits",
+        "cover": "Cover",
+        "uncover": "Uncover",
+        "equal": "Equal",
+        "scene": "The patches lie",
+        "scene_grounds": "on two grounds",
+        "scene_stripes": "in stripes",
+        "caption_grounds": "Behind the patches there is only the ground, dark and light. Nothing moves, and nothing about the patches themselves differs as long as the numbers are equal.",
+        "caption_stripes": "The left patch is a piece of a dark stripe, the right one a piece of a light stripe. To the left and right of each lie stripes of the other kind.",
+        "right": "Right patch",
+        "right_hint": "The grey value as the page sends it to the screen: 0 is black, 255 white.",
+        "dark": "Dark ground",
+        "light": "Light ground",
+        "height": "Height of the patches",
+        "height_hint": "In stripe widths. Counts in the stripes only.",
+        "weight": "Weight of the surround",
+        "weight_hint": "How much the surround counts in the filter, compared with the centre. 9.2 % gives the difference Gilchrist measured with grey paper in 1988.",
+        "spread": "Width of the surround",
+        "spread_hint": "In patch widths: how far around the centre the filter still looks. The starting value 1 is assumed.",
+        "left_tile": "Left",
+        "right_tile": "Right",
+        "difference_tile": "Difference",
+        "difference_note": "steps of lightness, right minus left; 0 is black, 100 white",
+        "filter_tile": "Filter asks for on the right",
+        "filter_lighter": "{{d}} steps lighter than the left",
+        "filter_darker": "{{d}} steps darker than the left",
+        "filter_none": "the same as the left",
+        "beyond": "does not exist, beyond black or white",
+        "later": "only after the round",
+        "status": {
+          "matching": "On the left lies a grey you do not know yet. Move the right one until both look the same, then press “It fits”.",
+          "open_same": "Both patches have the grey value {{left}}. To most people the left one looks lighter.",
+          "open_lighter": "Left {{left}}, right {{right}}: the right one is {{d}} steps lighter.",
+          "open_darker": "Left {{left}}, right {{right}}: the right one is {{d}} steps darker.",
+          "covered_same": "Everything around is covered. Both patches have the grey value {{left}}, and the strip between them has no seam.",
+          "covered_lighter": "Everything around is covered: left {{left}}, right {{right}}, which is {{d}} steps lighter. There is an edge in the middle of the strip.",
+          "covered_darker": "Everything around is covered: left {{left}}, right {{right}}, which is {{d}} steps darker. There is an edge in the middle of the strip.",
+          "judged_same": "Spot on: both are {{left}}. This time the surroundings did not fool you.",
+          "judged_lighter": "On the left lay {{left}}, you set the right to {{right}}. It took {{d}} steps lighter to look the same to you.",
+          "judged_darker": "On the left lay {{left}}, you set the right to {{right}}. It took {{d}} steps darker to look the same to you.",
+          "weight": "The simple filter would get there with a surround that counts {{w}} % of the centre.",
+          "no_weight": "Whatever weight its surround is given, the simple filter cannot arrive at this difference."
+        }
+      },
+      "model": {
+        "intro": "The simple explanation: the eye does not report the light itself but how it compares with the surroundings. A cell counts the light in a small centre and takes off a part of what lies around it. On a light ground more is taken off, and the same grey arrives darker. The page makes a model of this with one single round filter.",
+        "filter": "The cell's answer: the lightness in the middle of the patch, less a share of the mean lightness in the surround. What lies further out counts less in the mean, by a bell curve.",
+        "grounds": "The surround on a ground: part of it is still the patch itself, the rest is the ground. The wider the surround, the less the patch makes up.",
+        "match": "This much lighter the right patch must be for the cell to answer both alike. The sign sits in k: I for the two grounds, II for the stripes.",
+        "numbers": "With the starting values the filter asks for 6.4 steps more on the right on the two grounds, 144 instead of 128. In the stripes it asks for 1.9 steps less, 123 instead of 128.",
+        "flanks": "Why it turns round in the stripes: at the top and bottom the patch meets its own kind of stripe, at the left and right the other kind. If the patch is at least as tall as wide, the flanks always count more in the model. The left patch then lies mostly beside something light, and the filter takes it for the darker one.",
+        "weight": "The weight of 9.2 % was not measured on a cell but chosen so that the starting values hit a measured difference. In 1988 Alan Gilchrist showed 39 students equal grey squares on black and on white. On average their judgements lay 0.64 Munsell units apart, which is 6.4 steps. His grounds and patches were not the ones here.",
+        "fails": "Where the model fails: people mostly see the patch in the dark stripe as lighter, the filter takes it for darker. And when both patches were lighter than both grounds, Gilchrist's observers found no difference on average; the filter has one there too. Models with many filters of different sizes and directions, balanced against one another, can cope with White's stripes."
+      },
+      "symbols": {
+        "E": "answer of the cell",
+        "g": "lightness of the patch, 0 to 100",
+        "w": "weight of the surround, 0 to 1",
+        "M": "mean lightness in the surround",
+        "P": "the patch's own share of the surround",
+        "U": "lightness of the ground",
+        "s": "width of the bell curve",
+        "widths": "patch widths",
+        "erf": "error function: share of a bell curve up to a limit",
+        "D": "by so much lighter the right patch must be",
+        "ULD": "lightness of the light and of the dark ground or stripe",
+        "k": "which way and how hard the surroundings push, on grounds and in stripes",
+        "A": "share of the patch's own kind of stripe in the surround, the patch included",
+        "ends": "stripes of its own kind, without the patch",
+        "sides": "stripes of the other kind",
+        "Y": "light compared with white",
+        "n": "grey value, 0 to 255"
+      },
+      "computed": {
+        "system": "Nothing moves here, so there is no equation over time to solve. First every grey value becomes a lightness, which rises about evenly for the eye.",
+        "lightness": "From the grey value to the light leads the curve agreed on for screens (sRGB), from the light to the lightness the formula of the International Commission on Illumination. Near black, straight pieces take the place of the powers. 128 gives only 22 % of the light of white, but the lightness 53.6.",
+        "solved": "Patches, grounds and stripes are rectangles. The share of a bell curve on a rectangle is a product of two error functions, so there is a closed formula for everything. In the calculation the grounds and stripes go on without end.",
+        "left_out": "Left out: that the eye has many filters of different sizes; what the brain makes of shadows, layers and things that belong together; where you happen to look. Equal numbers mean equal light only if the screen is equally bright everywhere. Seen at a slant, some are not."
+      },
+      "sweet": {
+        "trick": "The trick: the eye is no light meter, it compares. If the surround counted as much as the centre in the model, only the difference to the ground would be left: a patch on the light ground would then have to be lighter by the whole distance between the grounds, 80 steps. Measured, it is about 6. By this model, then, we see much of the light itself and a little of the comparison.",
+        "stripes": "In the stripes that is not enough. There the left patch lies between light stripes and, by this explanation, should look darker. Most people see it as lighter. As long as the patch is at least as tall as it is wide, the round filter points the wrong way here for every width of its surround. What is missing is disputed: filters with a direction, or a brain that sorts out which stripe belongs to which patch."
+      }
+    },
+    "checks": {
+      "cases": {
+        "samegrey": {
+          "middle": {
+            "title": "Middle grey: lightness 50",
+            "setting": "Both patches at 119, otherwise the starting values.",
+            "reads": "A card that sends back (33/58)³ of the light, about 18 %, has the lightness 50. The nearest grey value is 119.",
+            "why": "Checks the way from the grey value through the light to the lightness. The page gives 50.03, because grey values are whole numbers."
+          },
+          "gilchrist": {
+            "title": "Gilchrist 1988: 6.4 steps",
+            "setting": "The page's starting values.",
+            "reads": "0.64 Munsell units between equal grey squares on black and on white; one unit is ten steps.",
+            "why": "Checks that the weight of the surround really gives this measurement. The weight was chosen for it; it does not prove the filter."
+          },
+          "grounds": {
+            "title": "Two grounds, narrow surround: 4.12 steps",
+            "setting": "Width of the surround 0.5, otherwise the starting values.",
+            "reads": "The patch reaches exactly one standard deviation to each side. Within that lie 68.27 % of a bell curve.",
+            "why": "Checks the patch's share of its own surround against the well-known rule.",
+            "step": "P = 0.6827² = 0.466. Both patches must get the same answer: g + D − w(P(g + D) + (1 − P)·95.5) = g − w(P·g + (1 − P)·15.2), solved for D."
+          },
+          "stripes": {
+            "title": "Stripes: 2.2 steps the other way",
+            "setting": "In stripes, width of the surround 0.5, otherwise the starting values.",
+            "reads": "The next stripes of the patch's own kind begin only at three standard deviations. Nearly all that counts is the patch and its flanks.",
+            "why": "Checks that the simple filter judges White's stripes the wrong way round, as Yu, Yamauchi and Choe found.",
+            "step": "Across, the patch lies within one standard deviation, along it within two: P = 0.6827 · 0.9545. Its own stripes: A = 0.6827 + (1 − 0.9973). That makes 2A − 1 − P = −0.281."
+          },
+          "whole": {
+            "title": "Full weight: only the difference counts",
+            "setting": "Weight of the surround 100 %, grounds 110 and 150, otherwise the starting values.",
+            "reads": "If the surround counts as much as the centre, even grey gives zero. The answer is then a multiple of patch minus ground.",
+            "why": "Checks the limit in which the eye only compares. The right patch must then be lighter by the whole distance between the grounds, for any width of the surround.",
+            "step": "With w = 1, E = (1 − P)(g − U) is left. The same answer means the same g − U, so D equals the distance between the two grounds."
+          }
+        }
+      },
+      "symbols": {
+        "samegrey_L": "lightness",
+        "samegrey_V": "difference in Munsell units",
+        "samegrey_D": "by so much lighter the right patch must be",
+        "samegrey_w": "weight of the surround",
+        "samegrey_P": "the patch's share of the surround",
+        "samegrey_dU": "distance between the grounds, 80.3 steps",
+        "samegrey_A": "share of its own stripes, the patch included",
+        "samegrey_UL": "lightness of the light ground",
+        "samegrey_UD": "lightness of the dark ground"
+      }
+    }
+  }
+}

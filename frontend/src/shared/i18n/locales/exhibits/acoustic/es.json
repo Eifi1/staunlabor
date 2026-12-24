@@ -1,0 +1,200 @@
+{
+  "experiments": {
+    "acoustic": {
+      "at": {
+        "arrays": "Dos matrices de pequeños altavoces están una frente a otra, una arriba y otra abajo. Ambas emiten el mismo tono de 40 kHz, demasiado agudo para oírlo.",
+        "beads": "Con unas pinzas se colocan pequeñas bolitas de poliestireno expandido en el espacio intermedio. Se quedan quietas en el aire, una encima de otra, a distancias iguales de 4,3 mm, media longitud de onda.",
+        "quieter": "Si se baja el sonido, bajan un poco y al final caen. Una gota de agua necesita mucho más sonido que una bolita de poliestireno; en cambio, el tamaño de una bolita pequeña no importa."
+      },
+      "view_scene": "La columna entre las dos matrices de altavoces con la onda estacionaria y las bolitas, al lado la energía de una bolita",
+      "view_trick": "El empuje del sonido alrededor de un nodo y el peso de las bolitas",
+      "play": {
+        "title": "Más fuerte, más suave, más pesado",
+        "hint": "Ajuste el nivel, el tono, la bolita y el aire. «Justo lo necesario» pone el nivel más bajo que aún sostiene la bolita.",
+        "enough": "Justo lo necesario",
+        "material": "Bolita de",
+        "materials": {
+          "eps": "Poliestireno expandido (21,5 kg/m³)",
+          "water": "Agua (1000 kg/m³)",
+          "sugar": "Azúcar (1500 kg/m³)",
+          "silica": "Sílice fundida (2200 kg/m³)",
+          "iridium": "Iridio (22 560 kg/m³)"
+        },
+        "level": "Nivel",
+        "level_hint": "Qué tan fuerte es en los lugares sonoros de la onda. 150 dB, como al principio, es tan fuerte como un motor a reacción a 1 m, solo que demasiado agudo para oírlo.",
+        "frequency": "Tono",
+        "frequency_hint": "La frecuencia de ambas matrices. TinyLev trabaja a 40 kHz, la frecuencia de la mayoría de los pequeños transductores de ultrasonido. Cuanto más agudo el tono, más juntos quedan los nodos.",
+        "diameter": "Diámetro de la bolita",
+        "diameter_hint": "El cálculo de Gor'kov vale hasta un radio de una décima de la longitud de onda, a 40 kHz hasta 1,7 mm de diámetro. Con más de media longitud de onda, una bolita no cabe entre dos lugares sonoros.",
+        "temp": "Temperatura del aire",
+        "temp_hint": "En aire caliente el sonido corre más rápido y la longitud de onda crece: a 40 kHz de 8,28 mm a 0 °C a 8,87 mm a 40 °C.",
+        "caption": "A escala, de lado: arriba y abajo las matrices de altavoces, a 40 mm; entre ellas, cuánto oscila la presión (banda) y cómo oscila ahora (línea, muy ralentizada); a trazos los nodos. A la derecha la energía de una bolita a la misma altura: se queda en sus hondonadas.",
+        "energy": "Energía de la bolita",
+        "energy_axis": "mayor →",
+        "spacing_short": "λ/2 =",
+        "amplitude": "Presión en los lugares sonoros",
+        "threshold": "Necesario para flotar",
+        "threshold_note": "{{pa}} Pa",
+        "carry": "Fuerza portante entre peso",
+        "wavelength": "Longitud de onda",
+        "sag": "Bajo el nodo",
+        "trap": "Oscila a",
+        "weight": "Peso sin empuje del aire",
+        "share": "Radio entre longitud de onda",
+        "share_note": "Gor'kov vale hasta 0,1",
+        "falls_note": "cae",
+        "status": {
+          "floats": "Flotan {{n}} bolitas, cada una {{sag}} µm bajo un nodo y a {{spacing}} mm una de otra. El sonido podría sostener {{carry}} veces su peso.",
+          "falls": "Demasiado suave: el sonido sostiene como mucho el {{share}} % del peso, y las bolitas caen. A partir de {{db}} dB flotan.",
+          "too_big": "Demasiado grande: una bolita de {{d}} mm es más ancha que media longitud de onda, {{half}} mm, y no cabe entre dos lugares sonoros. Cae.",
+          "rough": "Su radio supera una décima de la longitud de onda: aquí el cálculo de Gor'kov solo vale de forma aproximada."
+        }
+      },
+      "trick": {
+        "caption": "El empuje del sonido sobre la bolita de poliestireno de 1 mm a 150 dB alrededor de un nodo (a trazos): debajo hacia arriba, encima hacia abajo, máximo a un octavo de longitud de onda. Donde iguala al peso cuelga la bolita (punto); el peso de una gota de agua no lo alcanza en ningún sitio.",
+        "axis_push": "Empuje hacia arriba",
+        "node": "nodo",
+        "eighth": "λ/8",
+        "below": "← debajo",
+        "above": "encima →",
+        "foam_line": "Poliestireno",
+        "water_line": "Agua"
+      },
+      "model": {
+        "intro": "Dos matrices de pequeños altavoces emiten el mismo tono una hacia la otra. Sus ondas se atraviesan y se suman en una onda estacionaria: en algunos lugares la presión oscila mucho, en otros nada. Una bolita pequeña lo siente como un empuje hacia el lugar tranquilo más cercano.",
+        "wave": "La onda estacionaria entre las matrices: la presión oscila con la frecuencia del tono, más en el centro y nada en los nodos, a un cuarto de longitud de onda de él y luego cada media longitud de onda. La velocidad del sonido solo depende de la temperatura del aire.",
+        "wave_numbers": "A 20 °C el sonido corre a 343,2 m/s; a 40 kHz una longitud de onda mide 8,58 mm y los nodos están a 4,29 mm. A 25 °C son 8,65 mm, como indica TinyLev.",
+        "level": "El nivel en decibelios mide la presión eficaz en los lugares sonoros, su amplitud dividida por √2, frente a 20 µPa, el umbral de audición.",
+        "level_numbers": "150 dB son 894 Pa de amplitud y 632 Pa eficaces: tan fuerte como un motor a reacción a 1 m, que Wikipedia da con 630 Pa y 150 dB; solo que 40 kHz no se oyen.",
+        "potential_intro": "Donde la presión oscila mucho, la energía de una bolita es alta; donde el aire fluye mucho de un lado a otro, es baja. Gor'kov (1962) reunió ambas cosas en una expresión que solo depende de la presión y del flujo donde está la bolita, mientras sea mucho menor que la longitud de onda.",
+        "potential": "La energía de Gor'kov de una bolita pequeña de radio a: la oscilación de la presión la eleva, el flujo del aire la baja. f₁ dice cuánto más rígida es la bolita que el aire (1 para una bolita sólida), f₂ cuánto más densa.",
+        "force": "El empuje es la pendiente de esta energía. En la onda estacionaria apunta desde ambos lados hacia el nodo más cercano, oscila con sin(2kz) el doble de veces que la presión y es máximo a un octavo de longitud de onda del nodo.",
+        "force_numbers": "Para la bolita de poliestireno de 1 mm a 150 dB, Φ = 0,79, casi un 5 % menos que los 5/6 de una bolita densa, porque solo es 18 veces más densa que el aire. El sonido la empuja con 1,29 µN como mucho; su masa es de 11,3 µg y su peso sin el empuje del aire, 0,104 µN.",
+        "sag": "El peso tira de la bolita por debajo de su nodo hasta que el empuje es igual de grande. Más abajo de un octavo de longitud de onda no puede ir: allí el empuje es máximo, y si allí es demasiado débil, la bolita cae.",
+        "sag_numbers": "A 150 dB la bolita de poliestireno cuelga 55 µm bajo su nodo; el sonido podría sostener 12,3 veces su peso. A 40 kHz el límite está 1,07 mm bajo el nodo.",
+        "threshold": "El sonido más suave que sostiene una bolita: el empuje y el peso crecen ambos con su volumen, por eso su diámetro no aparece.",
+        "threshold_numbers": "A 40 kHz el poliestireno necesita 255 Pa (139,1 dB), una gota de agua 1743 Pa (155,8 dB), la sílice fundida 2586 Pa (159,2 dB) y el iridio 8281 Pa (169,3 dB). Cuanto más agudo el tono, menos hace falta: el poliestireno a 100 kHz 135,1 dB, a 20 kHz 142,1 dB.",
+        "tremble": "Empujada fuera de su sitio, la bolita oscila a su alrededor como una masa en un resorte. El resorte es la pendiente del empuje en ese punto; cuanto más abajo cuelga la bolita, más blando es.",
+        "tremble_numbers": "A 150 dB la bolita de poliestireno oscila 65 veces por segundo, una gota de agua a 160 dB 30 veces, 266 µm bajo su nodo."
+      },
+      "computed": {
+        "system": "Sin pasos de tiempo: la bolita cuelga donde el empuje y el peso son iguales, F_max · sin(2kδ) = W, una sola ecuación resuelta con el arcoseno. Empujada, oscila alrededor de ese sitio, un movimiento de segundo orden.",
+        "motion": "El movimiento de la bolita arriba y abajo: el empuje del sonido menos el peso. Cerca del equilibrio es una masa en un resorte de rigidez K que oscila con Ω.",
+        "solved": "La página lo calcula todo en forma cerrada: la longitud de onda, el empuje máximo, la posición bajo el nodo, el nivel más bajo y la oscilación, sin seguir el movimiento paso a paso. La onda se muestra muy ralentizada: ninguna pantalla muestra 40 000 oscilaciones por segundo.",
+        "left_out": "Se omite: que la onda de un aparato real está enfocada y es más fuerte en el centro, y las fuerzas transversales al eje que mantienen las bolitas en fila; bolitas con un radio mayor que una décima de la longitud de onda, para las que el cálculo de Gor'kov solo vale aproximadamente; que una bolita ceda un poco; la viscosidad del aire y la amortiguación de la oscilación; el flujo que impulsa un sonido fuerte; la distorsión de la onda a niveles altos; cómo las bolitas perturban la onda y unas a otras."
+      },
+      "sweet": {
+        "trick": "El sonido empuja siempre una bolita hacia el lugar tranquilo más cercano, desde abajo hacia arriba y desde arriba hacia abajo. Esos lugares solo existen cada media longitud de onda; por eso las bolitas flotan a esa distancia, cada una un poco por debajo, donde el empuje sostiene su peso.",
+        "numbers": "A 150 dB y 40 kHz el sonido sostiene una bolita de poliestireno 12,3 veces, una gota de agua del mismo tamaño solo un 26 %: cae. Para que flote hacen falta 155,8 dB, casi siete veces la presión que necesita el poliestireno."
+      },
+      "symbols": {
+        "p1": "oscilación de presión de la onda estacionaria",
+        "p0": "amplitud de la presión en los lugares sonoros",
+        "z": "altura sobre el centro entre las matrices",
+        "k": "número de onda",
+        "omega": "frecuencia angular del tono, 2π·f",
+        "lambda": "longitud de onda",
+        "f": "frecuencia del tono",
+        "c": "velocidad del sonido en el aire",
+        "gamma": "cociente de las capacidades caloríficas del aire, 1,4",
+        "R": "constante de los gases",
+        "M": "masa molar del aire",
+        "T": "temperatura del aire",
+        "L": "nivel",
+        "U": "energía de Gor'kov de la bolita",
+        "a": "radio de la bolita",
+        "means": "medias del cuadrado de la presión y del cuadrado del flujo en una oscilación",
+        "rho0": "densidad del aire",
+        "kappa": "compresibilidad de la bolita y del aire",
+        "rhotilde": "densidad de la bolita entre la del aire",
+        "f12": "partes de la presión y del flujo",
+        "F": "empuje del sonido sobre la bolita, contado hacia arriba",
+        "Phi": "factor de contraste",
+        "Eac": "densidad de energía de la onda",
+        "W": "peso de la bolita sin el empuje del aire",
+        "rhop": "densidad de la bolita",
+        "V": "volumen de la bolita",
+        "g": "aceleración de la gravedad",
+        "delta": "distancia de la bolita bajo su nodo",
+        "Fmax": "empuje máximo, a un octavo de longitud de onda del nodo",
+        "pmin": "amplitud mínima que sostiene la bolita",
+        "Omega": "frecuencia angular con la que oscila la bolita",
+        "K": "rigidez del resorte que forma el sonido",
+        "m": "masa de la bolita",
+        "zn": "altura del nodo",
+        "epsilon": "desplazamiento desde el equilibrio"
+      }
+    },
+    "checks": {
+      "cases": {
+        "acoustic": {
+          "spacing": {
+            "title": "TinyLev a 25 °C: bolitas a 4,33 mm",
+            "setting": "El tono de 40 kHz en aire a 25 °C; la bolita de poliestireno de 1 mm a 150 dB.",
+            "reads": "La velocidad del sonido en aire seco como gas ideal con γ = 1,4; los nodos de la onda estacionaria a un cuarto de longitud de onda del lugar sonoro y luego cada media longitud de onda, las bolitas cada una a la misma distancia por debajo.",
+            "why": "Comprueba la distancia entre las bolitas, la pregunta de la página. A mano: √(1,4 · 287,055 · 298,15 K) = 346,15 m/s, entre 2 · 40 kHz da 4,327 mm; los 8,65 mm de TinyLev a la mitad son 4,33 mm."
+          },
+          "review": {
+            "title": "Una gota de agua a 20 kHz: 2466 Pa",
+            "setting": "Una gota de agua (1000 kg/m³) de 1 mm, el tono a 20 kHz, el aire a 20 °C.",
+            "reads": "La presión mínima a la que el empuje del sonido sostiene el peso de una esfera pequeña y densa; su radio se cancela.",
+            "why": "Comprueba el sonido más suave que sostiene una gota de agua. A mano con el aire de la página: 2465,7 Pa. La revisión usa 343 m/s y 1,2 kg/m³ y obtiene 2458 Pa, sus «≈2460 Pa». La página añade el empuje del aire y f₂ = 0,998; juntos suman 6 cienmilésimas."
+          },
+          "push": {
+            "title": "El empuje máximo sobre la bolita de poliestireno: 1,285 µN",
+            "setting": "La bolita de poliestireno de 1 mm a 150 dB y 40 kHz, el aire a 20 °C.",
+            "reads": "El potencial de Gor'kov de una bolita pequeña, aquí en la onda estacionaria plana; el empuje es su pendiente negativa.",
+            "why": "Comprueba el empuje que sostiene las bolitas y el factor de contraste de una bolita ligera. A mano: el potencial de Bruus con f₁ = 1 y f₂ = 0,918, derivado numéricamente a un octavo de longitud de onda bajo el nodo, da 1,285 µN."
+          },
+          "sag": {
+            "title": "Una gota de agua a 170 dB: 25,9 µm bajo el nodo",
+            "setting": "Una gota de agua de 1 mm a 170 dB y 40 kHz, el aire a 20 °C.",
+            "reads": "Cerca del nodo el sonido actúa como un resorte de rigidez K; el peso lo estira en mg/K.",
+            "why": "Comprueba cuánto cuelga una bolita bajo su nodo. A mano: 4 · 1,204 · 1000 · 343,23² · 9,807 / (5 · 732,2² · 8944²) = 25,9 µm. La página usa el arcoseno en lugar del resorte, y el empuje del aire y el contraste; difiere en 1,2 diezmilésimas."
+          },
+          "tremble": {
+            "title": "La sílice fundida a 170 dB oscila a 66 Hz",
+            "setting": "Una bolita de sílice fundida (2200 kg/m³) de 1 mm a 170 dB y 40 kHz, el aire a 20 °C.",
+            "reads": "Sin amortiguación, una esfera empujada oscila alrededor del nodo como un oscilador armónico, y su frecuencia crece con la amplitud de la presión.",
+            "why": "Comprueba la oscilación de la bolita. A mano: √(5 · 732,2² · 8944² / (4 · 1,204 · 2200 · 343,23²)) / 2π = 66,0 Hz. La bolita de la página cuelga 57 µm bajo el nodo, donde el resorte es más blando; oscila a 65,8 Hz, un 0,2 % menos."
+          },
+          "edge": {
+            "title": "Sostenida por poco: un octavo de longitud de onda bajo el nodo",
+            "setting": "La bolita de poliestireno de 1 mm a 40 kHz, el nivel una millonésima de decibelio por encima del más bajo que la sostiene, 139,09 dB.",
+            "reads": "Bajo el nodo el empuje crece como sin(2kδ) y es máximo en 2kδ = π/2; si allí iguala justo al peso, la bolita cuelga allí.",
+            "why": "Comprueba el límite en el que caen las bolitas. A mano: 343,23 m/s / (8 · 40 kHz) = 1,073 mm; una millonésima de decibelio por encima, la bolita cuelga un 0,04 % más arriba.",
+            "step": "Ninguna fuente nombra el octavo de longitud de onda. El empuje de Bruus 4πΦka³E_ac·sin(2kz) es máximo donde sin(2kδ) = 1, es decir en δ = π/(4k) = λ/8; más suave no sostiene el peso en ningún sitio."
+          }
+        }
+      },
+      "symbols": {
+        "acoustic_lambda": "longitud de onda",
+        "acoustic_c": "velocidad del sonido en el aire",
+        "acoustic_f": "frecuencia del tono",
+        "acoustic_gamma": "cociente de capacidades caloríficas",
+        "acoustic_Rstar": "constante específica de los gases del aire, R/M",
+        "acoustic_T": "temperatura del aire",
+        "acoustic_zn": "altura del n-ésimo nodo",
+        "acoustic_pmin": "amplitud de presión mínima que sostiene la esfera",
+        "acoustic_rho0": "densidad del aire",
+        "acoustic_rhop": "densidad de la esfera",
+        "acoustic_g": "aceleración de la gravedad",
+        "acoustic_k": "número de onda",
+        "acoustic_U": "potencial de la fuerza de radiación acústica",
+        "acoustic_a": "radio de la esfera",
+        "acoustic_f12": "coeficientes de monopolo y de dipolo",
+        "acoustic_kappa0": "compresibilidad del aire, 1/(ρ₀c₀²)",
+        "acoustic_means": "medias temporales del cuadrado de la presión y de la velocidad de la onda incidente",
+        "acoustic_F": "fuerza de radiación acústica",
+        "acoustic_Phi": "factor de contraste",
+        "acoustic_Eac": "densidad de energía de la onda",
+        "acoustic_dz": "distancia de la esfera bajo el nodo",
+        "acoustic_mK": "masa de la esfera y rigidez del resorte acústico",
+        "acoustic_Omega": "frecuencia angular de la oscilación",
+        "acoustic_pa": "amplitud de la presión",
+        "acoustic_delta": "distancia bajo el nodo",
+        "acoustic_WF": "peso entre el empuje máximo"
+      }
+    }
+  }
+}

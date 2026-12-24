@@ -8,6 +8,7 @@ import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
+import { CHECKS } from "./checks/rainbow";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -81,6 +82,7 @@ export function RainbowPage() {
   return (
     <ExhibitFrame
       exhibit="rainbow"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.rainbow.at.wall")}</p>

@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "unstir": {
+      "at": {
+        "cylinders": "Due cilindri di vetro verticali, uno dentro l’altro, con glicerina nella fessura di 1,5 cm che li separa. Nella glicerina galleggia una goccia d’inchiostro. Una manovella fa girare il cilindro interno; quello esterno resta fermo.",
+        "turn": "Giri la manovella quattro volte: la goccia si allunga in una striscia sottile avvolta intorno alla fessura e sembra mescolata. La giri quattro volte all’indietro: la goccia si raccoglie di nuovo, quasi com’era.",
+        "origin": "Un classico delle aule di fisica: J. P. Heller lo descrisse nel 1960 come una «dimostrazione di smescolamento», e G. I. Taylor lo filmò nel 1967."
+      },
+      "view": "I due cilindri visti dall’alto: la glicerina nella fessura, la goccia d’inchiostro come punti, tratteggiato dove è stata messa, e la manovella del cilindro interno",
+      "play": {
+        "title": "Girare la manovella",
+        "hint": "Trascini il pomello giallo intorno al centro, oppure giri con i pulsanti: quattro giri in avanti, poi di nuovo all’inizio. I tasti freccia girano a piccoli passi.",
+        "crank": "Manovella del cilindro interno",
+        "turns_value": "{{turns}} giri",
+        "forward": "Quattro giri",
+        "back": "Di nuovo all’inizio",
+        "new_drop": "Nuova goccia",
+        "caption": "Dall’alto. Tratteggiato: dove è stata messa la goccia. Vicino al cilindro interno la glicerina gira con esso; vicino al vetro esterno resta ferma.",
+        "fast": "Al Suo ritmo il numero di Reynolds è {{re}}, più di 1: l’inerzia del liquido conterebbe, e il modello la trascura. Giri più lentamente.",
+        "turned": "Cilindro girato",
+        "turns_unit": "giri",
+        "apart": "Inchiostro lontano da dove è stato messo",
+        "reynolds": "Numero di Reynolds al Suo ritmo",
+        "time": "Da quando c’è la goccia"
+      },
+      "change": {
+        "title": "Modificare l’oggetto esposto",
+        "hint": "Dall’acqua al miele: più il liquido è fluido, più in fretta l’inchiostro si disperde e più conta l’inerzia del liquido.",
+        "viscosity": "Viscosità del liquido",
+        "water": "Acqua",
+        "glycerine": "Glicerina",
+        "honey": "Miele",
+        "viscosity_hint": "Quanto è denso il liquido. Un nuovo liquido riceve una nuova goccia. La densità resta quella della glicerina, 1261 kg/m³.",
+        "thin": "Con questa viscosità il numero di Reynolds al ritmo dell’oggetto esposto è {{re}} e quello di Taylor {{ta}}: non è più un flusso lento. Il modello della pagina trascura l’inerzia e qui non vale. Un liquido vero così fluido non tornerebbe: continua a girare quando la mano si ferma e, oltre un numero di Taylor di 1708, si arrotola in vortici che portano l’inchiostro attraverso la fessura.",
+        "reynolds": "Numero di Reynolds, un giro in 4 s",
+        "minute": "Spostamento dell’inchiostro in un minuto",
+        "settle": "L’attrito attraversa la fessura in"
+      },
+      "symbols": {
+        "v": "la velocità del liquido intorno all’asse",
+        "r": "la distanza dall’asse",
+        "omega": "la velocità angolare del cilindro interno",
+        "r1": "il raggio del cilindro interno, 3 cm",
+        "r2": "il raggio del vetro esterno, 4,5 cm",
+        "a": "una costante del profilo, fissata dalle pareti",
+        "b": "una seconda costante del profilo, fissata dalle pareti",
+        "phi": "di quanto ha girato un anello di liquido",
+        "alpha": "di quanto ha girato il cilindro interno",
+        "s": "la quota della rotazione del cilindro che fa l’anello: 1 alla parete interna, 0 a quella esterna",
+        "re": "il numero di Reynolds: inerzia contro attrito",
+        "rho": "la densità del liquido",
+        "eta": "la viscosità del liquido",
+        "d": "la larghezza della fessura, 1,5 cm",
+        "x2": "il quadrato medio di quanto l’inchiostro si allontana in una direzione",
+        "diffusivity": "il coefficiente di diffusione dell’inchiostro",
+        "t": "il tempo",
+        "kb": "la costante di Boltzmann",
+        "temperature": "la temperatura, qui 20 °C",
+        "ink": "il raggio di una molecola d’inchiostro, assunto di 0,5 nm"
+      },
+      "model": {
+        "intro": "La glicerina aderisce a entrambe le pareti di vetro. Vicino al cilindro interno gira con esso, vicino al vetro esterno resta ferma, e in mezzo ogni anello di liquido scivola sui suoi vicini. Tra due cilindri lunghi questo flusso ha un profilo semplice, il flusso di Couette circolare:",
+        "profile": "La velocità scende da quella della parete interna a zero sulla parete esterna; Ω è la velocità con cui gira il cilindro interno.",
+        "share": "Un anello alla distanza r gira della quota s(r) di quanto gira il cilindro. Il centro della goccia fa 0,352 di ogni giro, il suo bordo interno 0,64 e quello esterno 0,14: quattro giri allungano la goccia su due giri della fessura.",
+        "back": "La quota dipende solo da dove si trova l’anello, non da quanto in fretta né da quando gira il cilindro. Riporti il cilindro dove è partito, e ogni anello torna indietro esattamente di quanto era andato avanti: la goccia è di nuovo lì.",
+        "reynolds": "Questo vale solo finché l’attrito supera l’inerzia del liquido: un flusso di Stokes, con un numero di Reynolds ben al di sotto di 1. Allora il flusso segue subito il cilindro e non ha alcun moto proprio. La glicerina girata una volta in 4 s ha Re = 0,63, e l’attrito attraversa la fessura in 0,20 s.",
+        "diffusion": "Ciò che guasta il ritorno è l’inchiostro stesso: le sue molecole vagano a caso. Nella glicerina D vale 3,0·10⁻¹³ m²/s, così l’inchiostro si allontana di 6,0 µm in un minuto. Un passo attraverso la fessura cambia la quota della rotazione: dopo quattro giri di andata e ritorno al ritmo dell’oggetto esposto, la goccia è spostata di 0,15 mm, in media quadratica.",
+        "water": "L’acqua è 1410 volte più fluida. Allo stesso ritmo il suo numero di Reynolds è 890 (con la densità della glicerina, che il cursore mantiene) e quello di Taylor 320 000, ben oltre 1708. Solo un flusso di Stokes torna indietro: un flusso con inerzia dipende da come si è mosso prima, continua a girare quando la mano si ferma e, oltre 1708, si arrotola in vortici di Taylor che portano l’inchiostro attraverso la fessura. Il modello della pagina trascura l’inerzia; con la viscosità dell’acqua mostra solo quanto più in fretta si disperde l’inchiostro, 0,23 mm in un minuto – non ciò che fa l’acqua.",
+        "left_out": "Trascurati: l’inerzia del liquido; le estremità dei cilindri in alto e in basso, dove il flusso non è quello di cilindri lunghi; il peso dell’inchiostro, che lo fa affondare lentamente; e l’altezza della goccia – la pagina mostra la fessura dall’alto."
+      },
+      "computed": {
+        "drop": "La goccia è fatta di 800 punti che riempiono un disco di 8 mm di diametro al centro della fessura, disposti sulla spirale di un girasole.",
+        "step": "Ogni fotogramma gira ogni punto esattamente della quota del suo anello nella rotazione della manovella, poi gli dà una spinta casuale attraverso la fessura e lungo di essa, in media grande quanto lo sposta la diffusione in quel tempo.",
+        "point": "dove si trova un punto della goccia: il suo angolo e la sua distanza dall’asse",
+        "turn": "di quanto ha girato la manovella nel fotogramma",
+        "kick": "la spinta casuale del punto in due direzioni",
+        "frame": "la durata del fotogramma, circa un sessantesimo di secondo",
+        "exact": "Non c’è un’equazione differenziale da percorrere passo per passo: un flusso lento è in ogni istante ciò che il cilindro ne fa, quindi la rotazione è esatta. Le spinte vengono da un generatore con seme fisso, gli stessi numeri nel browser e nel motore; ognuna è uniforme, e la loro somma su molti fotogrammi si allarga come la diffusione. Un punto spinto contro una parete vi rimbalza."
+      },
+      "chart": {
+        "turns": "Giri dell’anello",
+        "radius": "Distanza dall’asse",
+        "inner_edge": "Goccia, bordo interno",
+        "outer_edge": "Goccia, bordo esterno"
+      },
+      "sweet": {
+        "trick": "Il trucco: ogni anello di liquido gira della propria quota della rotazione del cilindro – tutta alla parete interna, niente a quella esterna – e la quota dipende solo da dove si trova l’anello. La goccia viene quindi tagliata, non mescolata: ogni pezzetto d’inchiostro resta sul suo anello. Girare all’indietro disfa il taglio anello per anello.",
+        "edges": "Dopo quattro giri del cilindro il bordo interno della goccia ha fatto {{inner}} giri e quello esterno {{outer}}: la goccia è allungata su {{spread}} giri della fessura.",
+        "blur": "Ciò che resta è la diffusione: nella glicerina l’inchiostro si disperde di pochi micrometri al minuto, e la goccia torna con una precisione di 0,15 mm. Più il liquido è fluido, più si sfuma – provi il cursore."
+      }
+    },
+    "checks": {
+      "cases": {
+        "unstir": {
+          "profile": {
+            "title": "La velocità attraverso la fessura",
+            "setting": "Cilindro interno di 3 cm di raggio, un giro in 4 s; quello esterno, di 4,5 cm, fermo; il centro della fessura.",
+            "reads": "Tra un cilindro interno che gira e uno esterno fermo, il liquido circola a v = A·r + B/r: con la velocità della parete interna vicino a essa, senza velocità vicino a quella esterna.",
+            "why": "Verifica la quota di ogni giro con cui la pagina sposta l’inchiostro: al centro della fessura, a 3,75 cm dall’asse, il liquido va a 20,73 mm/s, 0,352 del giro."
+          },
+          "reversal": {
+            "title": "Andata e ritorno",
+            "setting": "Glicerina; la goccia girata quattro volte in avanti in 240 passi di 6° e all’indietro in quattro giri interi, senza che passi tempo, così l’inchiostro non può disperdersi.",
+            "reads": "Un flusso di Stokes invertito nel tempo soddisfa le stesse equazioni dell’originale. Riportato dove era partito, il cilindro riporta ogni pezzetto d’inchiostro al suo punto di partenza, comunque sia stato girato lungo la strada.",
+            "why": "Verifica il cuore dell’oggetto esposto: gli 800 punti della goccia ricadono dove sono stati messi, con molto meno di un picometro di errore. Sulla pagina l’inchiostro intanto si disperde, e quattro giri di andata e ritorno al ritmo dell’oggetto esposto lo lasciano spostato di 0,15 mm."
+          },
+          "reynolds": {
+            "title": "L’attrito vince sull’inerzia",
+            "setting": "Glicerina a 20 °C, 1,261 g/cm³ e 1,412 Pa·s; un giro in 4 s.",
+            "reads": "Il numero di Reynolds ρ·u·L/μ confronta l’inerzia del liquido con il suo attrito. Un flusso di Stokes lo richiede ben al di sotto di 1.",
+            "why": "Verifica il numero che la pagina mostra per l’oggetto esposto: Re = 0,63, sotto 1. Non di molto: girata quattro volte più in fretta, la glicerina uscirebbe dal campo del modello.",
+            "step": "La fonte lascia u e L alla convenzione. Qui u è la velocità della parete interna Ω₁·R₁ e L la fessura R₂ − R₁, come è d’uso per il flusso tra cilindri."
+          },
+          "taylor": {
+            "title": "Niente vortici",
+            "setting": "Glicerina; un giro in 4 s; il cilindro esterno fermo (μ = 0).",
+            "reads": "Oltre un numero di Taylor di 1708 i cerchi di un flusso di Couette si arrotolano in vortici di Taylor che portano il liquido attraverso la fessura. La fonte dà il numero per una fessura stretta.",
+            "why": "Verifica che la glicerina ne resta lontanissima: Ta = 0,16, diecimila volte di meno. La fessura qui, 1,5 cm intorno a 3 cm, non è stretta, quindi 1708 è un riferimento, non una soglia esatta."
+          },
+          "wander": {
+            "title": "L’inchiostro si disperde",
+            "setting": "Glicerina; la goccia lasciata in pace per 10 s, ai 60 fotogrammi al secondo della pagina.",
+            "reads": "Una molecola che si muove a caso si allontana in media di √(2·D·t) in ogni direzione, con D = k_B·T/(6π·η·r) per una sfera di raggio r in un liquido di viscosità η. La pagina prende per la molecola d’inchiostro un raggio di 0,5 nm.",
+            "why": "Verifica le spinte casuali della pagina: attesi 2,47 µm, gli 800 punti della goccia danno 2,51. Ammesso: tre errori standard di una media su 800 punti, 5,3 %."
+          }
+        }
+      },
+      "symbols": {
+        "unstir_speed": "la velocità del liquido intorno all’asse",
+        "unstir_radius": "la distanza dall’asse",
+        "unstir_rates": "le velocità angolari dei cilindri interno ed esterno",
+        "unstir_walls": "i raggi dei cilindri interno ed esterno",
+        "unstir_mu": "il rapporto delle due velocità angolari, Ω₂/Ω₁: 0 con il cilindro esterno fermo",
+        "unstir_eta": "il rapporto dei due raggi, R₁/R₂",
+        "unstir_ring_turn": "di quanto gira un anello di liquido",
+        "unstir_share": "la quota della rotazione del cilindro che fa l’anello",
+        "unstir_cylinder_turn": "di quanto gira il cilindro interno",
+        "unstir_reynolds": "il numero di Reynolds",
+        "unstir_density": "la densità del liquido",
+        "unstir_wall_speed": "la velocità della parete interna",
+        "unstir_gap": "la larghezza della fessura",
+        "unstir_viscosity": "la viscosità del liquido",
+        "unstir_taylor": "il numero di Taylor",
+        "unstir_a": "la costante A del profilo",
+        "unstir_inner_rate": "la velocità angolare del cilindro interno",
+        "unstir_outer": "il raggio del cilindro esterno",
+        "unstir_kinematic": "la viscosità cinematica: viscosità divisa per la densità",
+        "unstir_displacement": "di quanto si allontana una molecola in una direzione",
+        "unstir_diffusivity": "il coefficiente di diffusione",
+        "unstir_time": "il tempo",
+        "unstir_boltzmann": "la costante di Boltzmann",
+        "unstir_temperature": "la temperatura",
+        "unstir_dynamic": "la viscosità del liquido",
+        "unstir_stokes_radius": "il raggio della molecola, presa come sfera"
+      }
+    }
+  }
+}

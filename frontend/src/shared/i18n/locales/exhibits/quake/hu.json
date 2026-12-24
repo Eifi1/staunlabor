@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "quake": {
+      "at": {
+        "quake": "Földrengéskor a kőzet mélyén eltörik egy darab földkéreg. Innen egyszerre két hullám indul el: a P-hullám, amely haladási irányában összenyomja és megnyújtja a kőzetet, és a lassabb S-hullám, amely keresztben ide-oda rázza.",
+        "record": "A szeizmográf először a P-hullámot rajzolja fel, aztán az erősebb S-hullámot. Minél messzebb volt a rengés, annál jobban lemarad az S-hullám. Így egy állomás tudja, milyen messze volt a rengés, de azt nem, hol; csak három állomás találja meg a helyet.",
+        "page": "Itt a svájci mérőhálózat három állomását látja. Koppintson a térképre, és ott megremeg a föld: látja futni a hullámokat, íródni a szeizmogramokat, és ahogy a körök megtalálják az epicentrumot."
+      },
+      "view_map": "Svájc térképe három állomással, a rengéssel, a hullámokkal és a körökkel",
+      "view_records": "A három állomás szeizmogramja",
+      "view_trick": "A P- és az S-hullám futási ideje a távolság függvényében",
+      "stations": {
+        "ZUR": "Zürich",
+        "DAVOX": "Davos",
+        "SENIN": "Sanetsch"
+      },
+      "play": {
+        "title": "Rengés, hullámok, körök",
+        "hint": "Koppintson a térképre: ott remeg a föld, és a hullámok a valóságosnál ötször gyorsabban futnak az állomásokhoz. A „Véletlen rengés” csak akkor árulja el a helyét, amikor három kör megtalálta.",
+        "random": "Véletlen rengés",
+        "reading": "A késés leolvasása",
+        "exact": "pontosan",
+        "seconds": "egész másodpercre",
+        "depth": "A rengés mélysége",
+        "depth_hint": "Az oldal 8 km-rel számol. A Svájci Szeizmológiai Szolgálat a földköpeny határáig talál rengéseket, Svájcban 50 km mélységig. A 33 km-es jel az USGS táblázatának mélysége.",
+        "magnitude": "Magnitúdó",
+        "magnitude_hint": "Az oldal 4-gyel számol. Eggyel nagyobb magnitúdó minden állomáson tízszer nagyobb kitérést ad.",
+        "vp": "A P-hullám sebessége",
+        "vp_hint": "Az IASPEI-modell felső kérge: 5,80 km/s. A Svájci Szeizmológiai Szolgálat nagyjából 6–8 km/s-ot ad meg.",
+        "vs": "Az S-hullám sebessége",
+        "vs_hint": "Az IASPEI-modell felső kérge: 3,36 km/s. A Svájci Szeizmológiai Szolgálat nagyjából 3–4 km/s-ot ad meg.",
+        "caption": "Svájc a Svájci Szeizmológiai Szolgálat három állomásával. A csillag az epicentrum, a gyűrűk a P- és az S-hullám a felszínen, a szaggatott körök a távolságok, amelyeket az állomások a késésből olvasnak le.",
+        "station_note": "{{km}} km · {{swing}}",
+        "factor_tile": "km késési másodpercenként",
+        "miss_tile": "Talált hely: eltérés",
+        "depth_tile": "Talált mélység",
+        "magnitude_tile": "Leolvasott magnitúdó",
+        "status": {
+          "waiting": "A hullámok úton vannak; még egyik állomás sem érzett semmit.",
+          "p": "{{station}}: megérkezett a P-hullám. Az S-hullám később jön.",
+          "one": "{{station}}: {{lag}} s a P- és az S-hullám között, tehát {{km}} km. A rengés valahol ezen a körön van.",
+          "two": "Két kör két helyen metszi egymást. A harmadik állomás dönt.",
+          "found": "Három kör, egy hely: az állomások megtalálják az epicentrumot; a rengés mélysége {{depth}} km, magnitúdója {{ml}}.",
+          "read": "Egész másodpercre leolvasva a körök nem találkoznak pontosan: a talált hely {{miss}} km-re van az epicentrumtól, a mélység {{depth}} km, a magnitúdó {{ml}}."
+        }
+      },
+      "records": {
+        "caption": "A három szeizmogram, mind ugyanabban a léptékben: először a P-hullám, aztán az erősebb S-hullám. Balra az, mennyivel később jön az S-hullám a P-hullám után, ez milyen messzire teszi a rengést, és a legnagyobb kitérés. A cikcakkok rajzoltak; hogy hol kezdődnek és mekkorára nőnek, az számolt.",
+        "lag": "{{lag}} s → {{km}} km"
+      },
+      "trick": {
+        "caption": "A P- és az S-hullám futási ideje a hipocentrumtól mért távolság függvényében: két egyenes ugyanabból a pontból. A vonalkák a késések a három állomáson az oldal rengésénél.",
+        "factor": "1 s késés = {{km}} km",
+        "axis_km": "távolság, legfeljebb {{far}} km"
+      },
+      "model": {
+        "intro": "A rengés a föld alatt egy pontban kezdődik, a hipocentrumban; az epicentrum pontosan fölötte van, a felszínen. Innen a hullámok egyenesen futnak az állomásokhoz egy mindenütt egyforma kérgen át.",
+        "times": "A futási idők: a hipocentrumtól az állomásig vezető egyenes út, r, osztva a hullám sebességével. d a felszíni távolság, h a mélység.",
+        "speeds": "Az oldal az 1991-es IASPEI-modell felső kérgével számol: a P-hullámnak 5,80 km/s, az S-hullámnak 3,36 km/s, 1,73-szor lassabb. A Svájci Szeizmológiai Szolgálat nagyjából 6–8, illetve 3–4 km/s-ot ad meg.",
+        "lag": "Egyik állomás sem tudja, mikor volt a rengés. Az S-hullám késésének erre nincs is szüksége: az úttal nő, és fordítva, megadja az utat.",
+        "lag_numbers": "Az S-hullám minden kilométeren 0,125 s-ot késik: minden másodperc késés 7,99 km. Az oldal rengésénél, 8 km-rel a térkép közepe alatt, ez Zürichben 8,77 s, vagyis 70,1 km, Davosban 16,04 s, 128,1 km, a Sanetschen 10,57 s, 84,4 km. Davosba érkezik utoljára az S-hullám, 38,1 s után.",
+        "spheres": "Minden állomás csak a saját távolságát ismeri: a rengés egy körülötte lévő gömbön van, a térképen egy körön. Két kör két helyen metszi egymást; a harmadik ezek közül választ.",
+        "circles_numbers": "Ha a rengés mély, minden kör kicsit nagyobb, mint a felszíni távolság, és a körök átfedik egymást az epicentrum körül. Ha a késéseket csak egész másodpercre olvassuk le, elkerülik egymást: az oldal rengésénél a talált hely 1,7 km-re esik, a mélység pedig 8 helyett 20,5 km-nek adódik.",
+        "magnitude": "Richter helyi magnitúdója az IASPEI-szabvány alakjában: A egy Wood–Anderson-szeizmográf legnagyobb kitérése, a nagyítása nélkül számolva, R az egyenes távolság. Messzebb a kitérés kisebb lesz, a magnitúdó marad.",
+        "magnitude_numbers": "Eggyel nagyobb magnitúdó tízszer nagyobb kitérést ad. Az oldal 4-es magnitúdójú rengése Zürichben 8,1 µm-rel, Davosban 3,2 µm-rel mozdítja el a talajt; egy Wood–Anderson-szeizmográf ezt 2080-szorosra nagyítva rajzolja fel, Zürichben 16,9 mm. Richter nullpontja, 1 µm a szeizmogramon 100 km távolságban, ezzel a képlettel 0,998 µm.",
+        "real": "Valójában a kéreg rétegzett: 20 km alatt a hullámok gyorsabbak, és nagyjából 100 km-től az első P-hullám a földköpeny tetején át érkezik. Az USGS táblázata (IASPEI-modell, 33 km mély rengés) 111 km-en 13,5 s késést ad, az oldal egyetlen rétege 14,5 s-ot. A Svájci Szeizmológiai Szolgálat sok állomással és egy svájci sebességmodellel határozza meg a helyet, amelyben a hullámok az Alpokban gyorsabban futnak, mint a Svájci-fennsík üledékeiben."
+      },
+      "computed": {
+        "system": "Nincs mit integrálni: a futási idők, a késések és a kitérések zárt képletek, és az oldal minden képkockában újraszámolja őket. A térkép gyűrűi ott vannak, ahol a hipocentrumtól megtett v·t út eléri a felszínt, az epicentrumtól √((v·t)² − h²) távolságra.",
+        "chords": "Ha az első állomás gömbjét kivonjuk a másik kettőéből, eltűnik a mélység és x meg y négyzete: két egyenes marad, a körök közös húrjai, amelyek az epicentrumban metszik egymást. Ami az egyes gömbökből alatta megmarad, az a mélység.",
+        "solved": "Az oldal a két egyenletet a Cramer-szabállyal oldja meg, a mélységnek pedig a három állomás átlagát veszi; ha a semminél kevesebb marad, a rengés a felszínen van. Az állomások laposan fekszenek a térképen, egy 6371 km-es gömbről kiterítve az é. sz. 46,8° és k. h. 8,2° körül.",
+        "left_out": "Kimarad a kéreg rétegzettsége és a hullámok görbült útja, a hegyek és az üledékek, az S-hullám utáni felületi hullámok, a zaj és az egyes állomások korrekciói. A szeizmogramok cikcakkjai rajzoltak; csak az számolt, hol kezdődnek és mekkorára nőnek."
+      },
+      "sweet": {
+        "trick": "A trükk: a két hullám ugyanabban a pillanatban indul, de a P-hullám 1,73-szor gyorsabb. A rengés idejét egyik állomás sem ismeri, és nem is kell: az S-hullám minden kilométeren ugyanannyit késik. Így minden másodperc P és S között rögzített távolság, nagyjából 8 km, és három ilyen távolság megtalálja a helyet.",
+        "numbers": "A diagramon a két futásiidő-egyenes széttart: 70 km-en az S-hullám 8,8 s-mal a P-hullám után jön, 128 km-en 16,0 s-mal utána."
+      },
+      "symbols": {
+        "tPS": "a P- és az S-hullám futási ideje",
+        "r": "egyenes út a hipocentrumtól az állomásig",
+        "vPS": "a P- és az S-hullám sebessége",
+        "d": "felszíni távolság az epicentrumtól az állomásig",
+        "h": "a rengés mélysége",
+        "dt": "az S-hullám késése a P-hullámhoz képest",
+        "xy": "az epicentrum a térképen, a középponttól keletre és északra",
+        "xiyi": "az i-edik állomás a térképen",
+        "ri": "a késésből adódó távolság az i-edik állomásnál",
+        "ML": "helyi magnitúdó",
+        "A": "legnagyobb kitérés, a szeizmográf nagyítása nélkül",
+        "R": "egyenes távolság a hipocentrumtól"
+      }
+    },
+    "checks": {
+      "cases": {
+        "quake": {
+          "eight": {
+            "title": "Minden másodperc 8 km: 7,987 km/s",
+            "setting": "Az oldal rengése az IASPEI-modell felső kérgében: v_P = 5,80 km/s, v_S = 3,36 km/s.",
+            "reads": "200 km-nél közelebbi rengésnél az S-hullám P-hullámhoz képesti késése másodpercben, szorozva 8 km/s-mal, megadja a távolságot.",
+            "why": "Ellenőrzi, hogyan lesz az oldalon a késésből távolság. Kézzel: 5,80 · 3,36 / (5,80 − 3,36) = 7,987 km másodpercenként. A hüvelykujjszabály egyjegyű; fél egység, 8-ból 0,5, 6,25 %."
+          },
+          "straight_down": {
+            "title": "Közvetlenül egy 33 km mély rengés fölött: 4,0 s",
+            "setting": "A rengés 33 km mélyen a Lac de Senin (SENIN) állomás alatt, a Sanetschen.",
+            "reads": "Az USGS IASPEI-modell szerinti táblázata egy 33 km mély rengésre, közvetlenül fölötte mérve, 5,4 s-ot ad a P-hullámig és 4,0 s-ot a P-hullámtól az S-hullámig.",
+            "why": "Az oldal futási idejeit egy közzétett táblázattal veti össze. Kézzel: 33 km · (1/3,36 − 1/5,80) s/km = 4,13 s, 3,3 %-kal több. A táblázat modellje 20 km alatt gyorsabb (6,50 és 3,75 km/s); a legalsó 13 km-en ez 0,16 s, 4 %. 5 % megengedett."
+          },
+          "richter_zero": {
+            "title": "Richter nullpontja: 1 µm 100 km-en",
+            "setting": "Egy 0-s magnitúdójú rengés a felszínen, 100 km-re keletre a Lac de Senin állomástól.",
+            "reads": "Egy 0-s magnitúdójú rengés 100 km távolságban egy Wood–Anderson-szeizmográfon 1 µm legnagyobb kitérést rajzol.",
+            "why": "Azt a képletet ellenőrzi, amellyel az oldal a kitéréseket és a magnitúdókat számolja. Kézzel: 10^(0 − 1,11 · 2 − 0,00189 · 100 + 2,09) nm = 0,480 nm, szorozva a szabvány 2080-szoros nagyításával 0,998 µm. A −2,09 két tizedesjegyű; fél egység az utolsón 1,16 %."
+          },
+          "hundredfold": {
+            "title": "Két magnitúdóval több: százszoros kitérés",
+            "setting": "Az oldal rengése 3 helyett 5-ös magnitúdóval.",
+            "reads": "A 3-as magnitúdótól az 5-ösig a szeizmikus hullámok mért amplitúdója százszorosára nő: minden egész magnitúdó tízszeresére növeli.",
+            "why": "Azt ellenőrzi, hogy az oldal a magnitúdót a kitérés tízes alapú logaritmusaként számolja: Zürichben az 5-ös magnitúdónál a kitérés százszorosa a 3-asnál mértnek."
+          },
+          "three_circles": {
+            "title": "Három kör az epicentrumban találkozik: 40 km-re nyugatra",
+            "setting": "Egy rengés a felszínen, 40 km-re nyugatra és 30 km-re északra a térkép közepétől.",
+            "reads": "Az epicentrum ott van, ahol a három állomás körüli három kör metszi egymást; minden kör sugarát az S-hullám P-hullámhoz képesti késése adja az adott állomáson. Egy állomás egy kört ad, kettő két helyet, csak a harmadik egyet.",
+            "why": "Azt ellenőrzi, hogyan találja meg az oldal a helyet három körből. A késések Zürichben 9,59 s, Davosban 21,40 s, a Sanetschen 10,46 s; 7,987 km/s-mal szorozva a sugarak; a három kör kerekítéstől eltekintve 40 km-re nyugatra találkozik a középponttól."
+          },
+          "depth": {
+            "title": "Három gömb adja a mélységet: 30 km",
+            "setting": "Egy rengés 30 km mélyen, 60 km-re keletre és 30 km-re délre a térkép közepétől.",
+            "reads": "A hipocentrum a rengés fészkének helye a föld alatt, mélységgel, hosszúsággal és szélességgel; az epicentrum pontosan fölötte van, a felszínen.",
+            "why": "Azt ellenőrzi, hogyan találja meg az oldal három késésből a mélységet: a rengés körei nagyobbak a felszíni távolságoknál, és ami az egyes gömbökből az epicentrum alatt megmarad, az a mélység. Az oldal kerekítéstől eltekintve 30 km-t talál.",
+            "step": "Egyik forrás sem adja meg a mélységet képletként. Minden állomás a felszínen van, és a késése megadja az r egyenes utat a hipocentrumig: (x − x_i)² + (y − y_i)² + h² = r_i². Ha az első állomás egyenletét kivonjuk a másik kettőből, h² és x, y négyzete kiesik; két egyenes adja az epicentrumot, majd h = √(r_i² − d_i²)."
+          }
+        }
+      },
+      "symbols": {
+        "quake_d": "a rengés távolsága",
+        "quake_dt": "az S-hullám késése a P-hullámhoz képest",
+        "quake_vP": "a P-hullám sebessége",
+        "quake_vS": "az S-hullám sebessége",
+        "quake_h": "a rengés mélysége",
+        "quake_AWA": "legnagyobb kitérés egy Wood–Anderson-szeizmográf szeizmogramján",
+        "quake_ML": "helyi magnitúdó",
+        "quake_R": "egyenes távolság a hipocentrumtól",
+        "quake_A": "a talajmozgás legnagyobb kitérése",
+        "quake_xy": "az epicentrum a térképen",
+        "quake_xiyi": "az i-edik állomás a térképen",
+        "quake_ri": "az i-edik állomás körüli kör sugara",
+        "quake_dti": "késés az i-edik állomáson",
+        "quake_di": "az epicentrum felszíni távolsága az i-edik állomástól"
+      }
+    }
+  }
+}

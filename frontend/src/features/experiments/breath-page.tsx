@@ -10,6 +10,7 @@ import { BreathComputed, BreathModel, BreathTrick } from "./breath-sections";
 import { amount, inWords, SceneView, shapeOf, ShareChart } from "./breath-views";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/breath";
 import { ExhibitFrame } from "./exhibit-frame";
 import { startsRunning, useRunning } from "./play";
 import { RestartButton } from "./play-controls";
@@ -70,6 +71,7 @@ export function BreathPage() {
   return (
     <ExhibitFrame
       exhibit="breath"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.breath.at.caesar")}</p>

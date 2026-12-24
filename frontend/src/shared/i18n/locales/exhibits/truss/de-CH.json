@@ -1,0 +1,191 @@
+{
+  "experiments": {
+    "truss": {
+      "at": {
+        "bridge": "Eine Brücke von der Seite, 30 m lang: 23 gerade Stäbe, an den Enden drehbar verbunden, jeder so dick gezeichnet, wie es an ihm zieht oder drückt. Unter der Fahrbahn hängt eine Last, die über die ganze Brücke rollen kann.",
+        "do": "Lassen Sie die Last fahren und sehen Sie zu, wie Stäbe von Zug zu Druck wechseln. Tippen Sie dann einen Stab an und nehmen Sie ihn heraus.",
+        "where": "Solche Fachwerke stehen über Flüssen, in Dachstühlen und in Kranen. Die Eisenbahnbrücke über den Rhein bei Eglisau hat ein eisernes: 90 m lang und 9 m hoch."
+      },
+      "view_bridge": "Die Brücke von der Seite, jeder Stab so dick wie seine Kraft, mit der Last",
+      "view_chart": "Die Kraft im gewählten Stab, während die Last über die Brücke fährt",
+      "view_trick": "Ein Dreieck, ein umkippendes Viereck und ein Viereck mit einem Stab quer",
+      "play": {
+        "title": "Belasten, tippen, herausnehmen",
+        "hint": "Tippen Sie einen Stab an oder wählen Sie ihn mit dem Regler, und nehmen Sie ihn heraus.",
+        "take_out": "Stab herausnehmen",
+        "put_back": "Stab einsetzen",
+        "kind": "Muster",
+        "warren": "Warren",
+        "pratt": "Pratt",
+        "howe": "Howe",
+        "spread": "Last",
+        "spread_one": "an einer Stelle",
+        "spread_all": "gleichmässig verteilt",
+        "rod": "Gewählter Stab",
+        "rod_hint": "Gezählt wird unten von links, dann oben, dann dazwischen.",
+        "place": "Ort der Last",
+        "load": "Last",
+        "load_hint": "100 kN wiegen rund zehn Tonnen.",
+        "height": "Höhe",
+        "height_hint": "Doppelt so hoch: halb so viel Kraft in den Stäben oben und unten.",
+        "panel": "Länge eines Feldes",
+        "panel_hint": "Von einem Knoten der Fahrbahn zum nächsten.",
+        "panels": "Zahl der Felder",
+        "rod_mm": "Dicke der Stäbe",
+        "rod_mm_hint": "Runder Stahl, alle Stäbe gleich. Die Dicke ändert die Kräfte nicht, nur wann ein Stab ausknickt.",
+        "caption": "Je breiter ein Stab, desto grösser seine Kraft. Gezogene Stäbe sind zwei Stränge, gedrückte ein Balken, unbelastete gestrichelt. Klappt die Brücke, gelten die Kräfte nicht mehr: Die Stäbe sind grau.",
+        "pulled": "wird gezogen",
+        "pushed": "wird gedrückt",
+        "pull_tile": "Grösster Zug",
+        "push_tile": "Grösster Druck",
+        "in_rod": "in Stab {{rod}}",
+        "breaks_tile": "Trägt höchstens",
+        "by_rod": "dann knickt Stab {{rod}}",
+        "length_tile": "Gewählter Stab: Länge",
+        "strut_tile": "Gewählter Stab: knickt bei",
+        "rods_tile": "Stäbe",
+        "rods_note": "zwischen {{joints}} Knoten",
+        "part": {
+          "lower": "Untergurt",
+          "upper": "Obergurt",
+          "end": "Endstrebe",
+          "upright": "Pfosten",
+          "diagonal": "Strebe"
+        },
+        "status": {
+          "stands": "Die Brücke steht. Als erster würde Stab {{rod}} ausknicken, bei {{kn}} kN Last.",
+          "buckles": "Zu viel: Stab {{rod}} knickt aus. In diesem Modell trägt die Brücke so höchstens {{kn}} kN.",
+          "over_support": "Die Last steht über dem Auflager und braucht keinen Stab.",
+          "pulled": "An Stab {{rod}} zieht es mit {{kn}} kN.",
+          "pushed": "Auf Stab {{rod}} drückt es mit {{kn}} kN.",
+          "idle": "Stab {{rod}} trägt gerade nichts.",
+          "folds_pulled": "Stab {{rod}} fehlt; an ihm zogen {{kn}} kN. Jetzt gehen seine Enden auseinander, und die Brücke klappt zusammen.",
+          "folds_pushed": "Stab {{rod}} fehlt; auf ihn drückten {{kn}} kN. Jetzt rücken seine Enden zusammen, und die Brücke klappt zusammen.",
+          "loose": "Stab {{rod}} fehlt, und die Brücke steht noch: Bei dieser Last trug er nichts. Verschieben Sie die Last: Sobald er gebraucht wird, klappt sie zusammen.",
+          "never": "Stab {{rod}} fehlt, und die Brücke dieses Modells steht: Keine Last auf der Fahrbahn braucht ihn. In einer echten Brücke hält er den gedrückten Obergurt vom Ausknicken ab.",
+          "out_idle": "Stab {{rod}} fehlt; bei dieser Last trug er nichts."
+        }
+      },
+      "chart": {
+        "caption": "Stab {{rod}}, während eine einzelne Last von links nach rechts fährt. Der Punkt: die Last jetzt.",
+        "pulled": "gezogen",
+        "pushed": "gedrückt",
+        "place": "Ort der Last bis"
+      },
+      "trick": {
+        "caption": "Drei, vier und fünf Stäbe, an den Ecken drehbar.",
+        "stiff": "steht fest",
+        "moves": "kippt um"
+      },
+      "model": {
+        "intro": "Das Modell nimmt an, dass sich die Stäbe an den Knoten reibungsfrei drehen können und dass Lasten nur an den Knoten hängen. Dann greift jede Kraft an einem Stab nur an seinen beiden Enden an, und er wird längs gezogen oder gedrückt, nie quer verbogen. Steht die Last zwischen zwei Knoten, teilt sie ein kurzer Fahrbahnträger nach dem Hebelgesetz auf beide auf.",
+        "joint": "An jedem Knoten heben sich die Kräfte auf: waagrecht zu null, senkrecht so, dass die Stäbe die Last des Knotens tragen. An den beiden Auflagern kommt deren Kraft dazu.",
+        "joint_numbers": "Zu Beginn hängen 100 kN in der Mitte, jedes Auflager stützt mit 50 kN. Die Endstrebe steht schräg: Damit ihr senkrechter Anteil 50 kN ergibt, muss sie mit 55.9 kN drücken.",
+        "count": "Zwei Gleichungen je Knoten, eine Unbekannte je Stab und drei für die Auflager: Gehen sie auf, ist jede Kraft bestimmt, und kein Stab ist übrig.",
+        "count_numbers": "Warrens Brücke hat 13 Knoten und 23 Stäbe: 26 = 23 + 3. Pratts und Howes haben 12 Knoten und 21 Stäbe: 24 = 21 + 3. Die Rechnung ist nötig, aber nicht hinreichend: Die Stäbe müssen auch am richtigen Ort sitzen.",
+        "chord": "Als Ganzes wirkt die Brücke wie ein Balken: oben gedrückt, unten gezogen. Diese Gleichung gilt für den Stab mitten im Obergurt von Warrens Brücke, wenn die Last in der Mitte hängt.",
+        "chord_numbers": "100 kN auf 30 m Länge und 5 m Höhe ergeben 150 kN, mehr als die Last selbst. Halb so hoch wären es 300 kN. Bei 90 m mal 9 m, den Massen von Eglisau, drückte eine Last in der Mitte in diesem Modell mit dem Zweieinhalbfachen ihres Gewichts.",
+        "euler": "Ein langer gedrückter Stab bricht nicht, er weicht seitlich aus, sobald der Druck Eulers Knicklast erreicht. Doppelt so lang heisst ein Viertel davon.",
+        "euler_numbers": "Ein runder Stahlstab, 5 m lang und 100 mm dick, hält 388 kN Druck aus. In der Mitte des Obergurts drückt das Anderthalbfache der Last, also knickt er bei 258 kN. Doppelt so dicke Stäbe trügen sechzehnmal so viel. Mehr steht im Exponat «Das knickende Lineal».",
+        "patterns": "Pratt und Howe unterscheiden sich nur darin, wohin die Streben fallen. Unter gleichmässiger Last werden Pratts innere Streben gezogen; im Innern sind die längsten gedrückten Stäbe die Pfosten, 5 m lang. Bei Howe werden die Streben gedrückt, und mit 7.07 m halten sie nur halb so viel aus: 194 statt 388 kN. Hier, wo alle Stäbe gleich dick sind, hilft das Pratt nichts: In beiden Brücken knickt zuerst die Endstrebe, bei 329 kN. Der Gewinn liegt darin, dass Pratts gezogene Streben dünner sein dürfen.",
+        "real": "Wirkliche Brücken haben meist genietete, geschraubte oder geschweisste Knoten statt Gelenke; ihre Stäbe werden darum auch ein wenig gebogen. Bei schlanken Stäben ist das klein gegen Zug und Druck."
+      },
+      "computed": {
+        "system": "Alle Knoten auf einmal: ein lineares Gleichungssystem, für Warrens Brücke mit 26 Gleichungen, gelöst mit dem Eliminationsverfahren von Gauss.",
+        "motion": "Dieselbe Matrix, gestürzt, sagt, wie sich die Knoten bewegen, wenn nur Stab k seine Länge ändert. Die Arbeit der Lasten ist dann die Kraft dieses Stabs mal seine Verlängerung. Trug er nichts, sinkt beim Losrücken keine Last, und nichts klappt.",
+        "solved": "Das Zusammenklappen folgt dieser einen Bewegung Schritt für Schritt nach dem Verfahren von Runge und Kutta, bis ein Knoten das Wasser 6 m unter der Fahrbahn erreicht oder die Last nicht tiefer kann. Gerechnet ist der Weg, nicht die Zeit: Wie schnell es geht, ist gezeichnet.",
+        "left_out": "Weggelassen: das Eigengewicht der Brücke und der Wind; die steifen Knoten; dass sich Stäbe dehnen und stauchen; der zweite Träger und die Verbände dazwischen; dass kurze, dicke Stäbe nachgeben, bevor sie knicken; Bremsen, Stösse und Ermüdung. Viele Brücken haben überzählige Stäbe und können den Verlust eines Stabs überstehen; diese hier hat keinen."
+      },
+      "sweet": {
+        "trick": "Drei Stäbe fester Länge schliessen sich nur zu einem einzigen Dreieck. Vier lassen sich schief drücken, ohne dass einer länger oder kürzer wird; erst ein fünfter quer hinein teilt das Viereck in zwei Dreiecke und hält es. Deshalb die Dreiecke: Ein solches Gerüst kann seine Form nur ändern, wenn ein Stab länger oder kürzer wird, und dagegen wehrt er sich mit Zug oder Druck.",
+        "along": "Fährt eine Last über Warrens Brücke, werden die Stäbe oben immer gedrückt und die unten immer gezogen. Die meisten Streben aber wechseln: Stab 16 wird erst mit bis zu 37.3 kN gezogen und gleich darauf mit bis zu 55.9 kN gedrückt. Ein Seil genügte ihm nicht, er muss beides können.",
+        "missing": "Kein Stab dieser Brücken ist übrig. Fehlt einer, bleibt dem Rest genau eine Bewegung, und die Last treibt sie an, sobald der fehlende Stab etwas zu tragen hätte. Nehmen Sie bei Pratt Stab 12 heraus, solange die Last in der Mitte hängt: Die Brücke steht. Schieben Sie die Last dann nach links zum ersten Knoten: Sie klappt zusammen."
+      },
+      "symbols": {
+        "N": "Kraft im Stab k, positiv bei Zug",
+        "alpha": "Winkel des Stabs k zur Waagrechten, vom Knoten aus",
+        "Wj": "Last am Knoten j",
+        "j": "Zahl der Knoten",
+        "b": "Zahl der Stäbe",
+        "chord": "Druck in der Mitte des Obergurts",
+        "W": "Last in der Mitte",
+        "span": "Länge der Brücke zwischen den Auflagern",
+        "h": "Höhe der Brücke",
+        "NE": "Eulers Knicklast",
+        "E": "Elastizitätsmodul von Stahl, 200 GPa",
+        "I": "Flächenträgheitsmoment des runden Stabs",
+        "ell": "Länge des Stabs",
+        "d": "Dicke des Stabs",
+        "A": "Matrix der Stabrichtungen an den Knoten",
+        "NR": "Kräfte aller Stäbe und der drei Auflager",
+        "Wall": "Lasten an allen Knoten",
+        "v": "Geschwindigkeiten aller Knoten",
+        "ek": "nur Stab k ändert seine Länge",
+        "uj": "wie schnell Knoten j sinkt",
+        "Nk": "Kraft, die der fehlende Stab trug",
+        "elldot": "wie schnell seine Enden auseinandergehen"
+      }
+    },
+    "checks": {
+      "cases": {
+        "truss": {
+          "count": {
+            "title": "9 Knoten brauchen 15 Stäbe",
+            "setting": "Warrens Brücke mit vier Feldern.",
+            "reads": "Ein statisch bestimmtes Fachwerk mit 9 Knoten hat 2 · 9 − 3 = 15 Stäbe. Nimmt man einen heraus, versagt das Ganze.",
+            "why": "Prüft, ob die Seite genau so viele Stäbe legt, wie die Knoten verlangen. Ihre Brücke mit vier Feldern hat 5 Knoten unten und 4 oben."
+          },
+          "joint": {
+            "title": "Die Endstrebe eines Lehrbuchs: 34.6 kN",
+            "setting": "Gleichseitige Dreiecke von 5 m, vier Felder, 60 kN in der Mitte.",
+            "reads": "Ein Kragträger aus gleichseitigen Dreiecken, am freien Ende hängen 30 kN: 0.866 · AB − 30 = 0, also AB = 34.6 kN Zug.",
+            "why": "Prüft die Gleichungen am Knoten. Das Ende der Brücke ist dieser Kragträger auf den Kopf gestellt: Das Auflager drückt mit 30 kN nach oben, darum ist die Kraft gleich gross, aber Druck."
+          },
+          "pratt": {
+            "title": "Pratts Streben werden gezogen: 212.1 kN",
+            "setting": "Pratts Brücke, 600 kN gleichmässig verteilt.",
+            "reads": "Ein Pratt-Träger hat Pfosten und Streben, die zur Mitte hin abfallen; unter ausgeglichener Last stehen die inneren Streben unter Zug und die Pfosten unter Druck.",
+            "why": "Prüft Vorzeichen und Grösse der Kraft in der zweiten Strebe von links, Stab 13.",
+            "step": "Den Wert nennt keine Quelle. Ein Schnitt durch das zweite Feld: Links stützt das Auflager mit 250 kN, am ersten Knoten hängen 100 kN. Die Strebe unter 45° muss die übrigen 150 kN senkrecht übertragen: 150 · √2 = 212.1 kN."
+          },
+          "howe": {
+            "title": "Howes Streben werden gedrückt: −212.1 kN",
+            "setting": "Howes Brücke, 600 kN gleichmässig verteilt.",
+            "reads": "Anders als beim Pratt-Träger stehen die Streben unter Druck und die Pfosten unter Zug.",
+            "why": "Prüft denselben Stab 13 in Howes Brücke: gleich viel, aber Druck, weil die Strebe andersherum lehnt.",
+            "step": "Den Wert nennt keine Quelle. Ein Schnitt durch das zweite Feld: Links stützt das Auflager mit 250 kN, am ersten Knoten hängen 100 kN. Die Strebe unter 45° muss die übrigen 150 kN senkrecht übertragen: 150 · √2 = 212.1 kN."
+          },
+          "chord": {
+            "title": "Der Obergurt: das Anderthalbfache der Last",
+            "setting": "Der Start der Seite: Warrens Brücke, 30 m lang, 5 m hoch, 100 kN in der Mitte.",
+            "reads": "Unter- und Obergurt tragen Zug und Druck und haben dieselbe Aufgabe wie die Flansche eines Doppel-T-Trägers.",
+            "why": "Prüft den grössten Druck der Seite gegen die Brücke als einen einzigen Balken.",
+            "step": "Die Quelle nennt keine Formel. Ein Schnitt neben der Mitte, Drehmomente um den belasteten Knoten: Das Auflager dreht mit 50 kN · 15 m = 750 kN·m, der Obergurt hält auf 5 m Höhe dagegen: 750/5 = 150 kN."
+          },
+          "euler": {
+            "title": "Bei 258 kN knickt der Obergurt",
+            "setting": "Der Start der Seite, Stäbe aus Rundstahl, 100 mm dick.",
+            "reads": "Eulers Knicklast ist die Druckkraft, bei der eine schlanke Stütze plötzlich ausweicht: P = π²·E·I/(K·L)², mit K = 1 für zwei drehbare Enden. Für einen Kreis ist I = π·r⁴/4.",
+            "why": "Prüft, bei welcher Last der erste Stab ausknickt: Der 5 m lange Stab hält 387.6 kN aus, auf ihn drückt das Anderthalbfache der Last, also bei 258.4 kN."
+          }
+        }
+      },
+      "symbols": {
+        "truss_b": "Zahl der Stäbe",
+        "truss_j": "Zahl der Knoten",
+        "truss_N": "Kraft im Stab k, positiv bei Zug",
+        "truss_push": "Druck in der Mitte des Obergurts",
+        "truss_W": "Last in der Mitte",
+        "truss_span": "Länge der Brücke zwischen den Auflagern",
+        "truss_h": "Höhe der Brücke",
+        "truss_E": "Elastizitätsmodul von Stahl, 200 GPa",
+        "truss_I": "Flächenträgheitsmoment des runden Stabs",
+        "truss_ell": "Länge des Stabs",
+        "truss_R": "Kraft des linken Auflagers",
+        "truss_W1": "Last am ersten Knoten nach dem Auflager",
+        "truss_Wbreak": "Last, bei der der Stab ausknickt",
+        "truss_r": "Halbmesser des Stabs"
+      }
+    }
+  }
+}

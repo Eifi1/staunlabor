@@ -1,0 +1,191 @@
+{
+  "experiments": {
+    "truss": {
+      "at": {
+        "bridge": "Un ponte visto di lato, lungo 30 m: 23 aste diritte, unite alle estremità in modo da poter ruotare, ognuna disegnata tanto spessa quanto la forza che la tira o la spinge. Sotto l’impalcato pende un carico che può percorrere tutto il ponte.",
+        "do": "Faccia scorrere il carico e osservi come alcune aste passano da trazione a compressione. Poi tocchi un’asta e la tolga.",
+        "where": "Travature così attraversano fiumi e si trovano nei tetti e nelle gru. Il ponte ferroviario sul Reno a Eglisau, in Svizzera, ne ha una di ferro, lunga 90 m e alta 9 m."
+      },
+      "view_bridge": "Il ponte di lato, ogni asta spessa quanto la sua forza, con il carico",
+      "view_chart": "La forza nell’asta scelta mentre il carico attraversa il ponte",
+      "view_trick": "Un triangolo, un quadrato che si inclina e un quadrato con un’asta di traverso",
+      "play": {
+        "title": "Caricare, toccare, togliere",
+        "hint": "Tocchi un’asta o la scelga con il cursore, poi la tolga.",
+        "take_out": "Togli l’asta",
+        "put_back": "Rimetti l’asta",
+        "kind": "Schema",
+        "warren": "Warren",
+        "pratt": "Pratt",
+        "howe": "Howe",
+        "spread": "Carico",
+        "spread_one": "in un punto",
+        "spread_all": "ripartito",
+        "rod": "Asta scelta",
+        "rod_hint": "Si contano in basso da sinistra, poi in alto, poi in mezzo.",
+        "place": "Posizione del carico",
+        "load": "Carico",
+        "load_hint": "100 kN sono il peso di circa dieci tonnellate.",
+        "height": "Altezza",
+        "height_hint": "Alto il doppio: metà forza nelle aste in alto e in basso.",
+        "panel": "Lunghezza di un campo",
+        "panel_hint": "Da un nodo dell’impalcato al successivo.",
+        "panels": "Numero di campi",
+        "rod_mm": "Spessore delle aste",
+        "rod_mm_hint": "Acciaio tondo, tutte uguali. Lo spessore non cambia le forze, solo quando un’asta sbanda.",
+        "caption": "Più un’asta è larga, maggiore è la sua forza. Quelle tirate sono due fili, quelle spinte una barra piena, quelle scariche tratteggiate. Quando il ponte si ripiega le forze non valgono più: le aste sono grigie.",
+        "pulled": "tirata",
+        "pushed": "spinta",
+        "pull_tile": "Trazione massima",
+        "push_tile": "Compressione massima",
+        "in_rod": "nell’asta {{rod}}",
+        "breaks_tile": "Porta al massimo",
+        "by_rod": "poi sbanda l’asta {{rod}}",
+        "length_tile": "Asta scelta: lunghezza",
+        "strut_tile": "Asta scelta: sbanda a",
+        "rods_tile": "Aste",
+        "rods_note": "tra {{joints}} nodi",
+        "part": {
+          "lower": "corrente inferiore",
+          "upper": "corrente superiore",
+          "end": "diagonale di estremità",
+          "upright": "montante",
+          "diagonal": "diagonale"
+        },
+        "status": {
+          "stands": "Il ponte regge. La prima a sbandare sarebbe l’asta {{rod}}, con {{kn}} kN di carico.",
+          "buckles": "Troppo: l’asta {{rod}} sbanda. In questo modello il ponte porta così al massimo {{kn}} kN.",
+          "over_support": "Il carico sta sopra l’appoggio e non ha bisogno di nessuna asta.",
+          "pulled": "L’asta {{rod}} è tirata con {{kn}} kN.",
+          "pushed": "L’asta {{rod}} è spinta con {{kn}} kN.",
+          "idle": "L’asta {{rod}} in questo momento non porta nulla.",
+          "folds_pulled": "Manca l’asta {{rod}}; la tiravano {{kn}} kN. Ora le sue estremità si allontanano e il ponte si ripiega.",
+          "folds_pushed": "Manca l’asta {{rod}}; la spingevano {{kn}} kN. Ora le sue estremità si avvicinano e il ponte si ripiega.",
+          "loose": "Manca l’asta {{rod}} e il ponte regge ancora: con questo carico non portava nulla. Sposti il carico: appena serve, il ponte si ripiega.",
+          "never": "Manca l’asta {{rod}} e il ponte di questo modello regge: nessun carico sull’impalcato ne ha bisogno. In un ponte vero impedisce al corrente superiore, spinto, di sbandare.",
+          "out_idle": "Manca l’asta {{rod}}; con questo carico non portava nulla."
+        }
+      },
+      "chart": {
+        "caption": "L’asta {{rod}} mentre un carico singolo va da sinistra a destra. Il punto: il carico adesso.",
+        "pulled": "tirata",
+        "pushed": "spinta",
+        "place": "Posizione del carico, fino a"
+      },
+      "trick": {
+        "caption": "Tre, quattro e cinque aste, libere di ruotare agli angoli.",
+        "stiff": "sta fermo",
+        "moves": "si inclina"
+      },
+      "model": {
+        "intro": "Il modello suppone che le aste ruotino senza attrito nei nodi e che i carichi pendano solo dai nodi. Allora un’asta riceve forze solo alle due estremità: è tirata o spinta lungo la sua lunghezza, mai piegata. Un carico tra due nodi è diviso tra i due da una corta trave dell’impalcato, secondo la legge della leva.",
+        "joint": "In ogni nodo le forze si compensano: in orizzontale la somma è zero, in verticale le aste reggono il carico del nodo. Ai due appoggi si aggiunge la loro spinta.",
+        "joint_numbers": "All’inizio pendono 100 kN al centro e ogni appoggio regge 50 kN. La diagonale di estremità è inclinata: perché la sua parte verticale sia di 50 kN deve spingere con 55,9 kN.",
+        "count": "Due equazioni per nodo, un’incognita per asta e tre per gli appoggi: se i conti tornano, ogni forza è determinata e nessuna asta è di troppo.",
+        "count_numbers": "Il ponte di Warren ha 13 nodi e 23 aste: 26 = 23 + 3. Quelli di Pratt e di Howe hanno 12 nodi e 21 aste: 24 = 21 + 3. Il conto è necessario ma non basta: le aste devono anche stare al posto giusto.",
+        "chord": "Nel suo insieme il ponte agisce come una trave: spinta in alto, tirata in basso. Questa equazione vale per l’asta al centro del corrente superiore del ponte di Warren, con il carico al centro.",
+        "chord_numbers": "100 kN su 30 m di lunghezza e 5 m di altezza danno 150 kN, più del carico stesso. Con metà altezza sarebbero 300 kN. Con 90 m per 9 m, le misure di Eglisau, un carico al centro spingerebbe in questo modello con due volte e mezzo il suo peso.",
+        "euler": "Un’asta lunga spinta non si schiaccia: si incurva di lato appena la spinta raggiunge il carico di Eulero. Lunga il doppio significa un quarto.",
+        "euler_numbers": "Un’asta tonda d’acciaio lunga 5 m e spessa 100 mm regge una spinta di 388 kN. Al centro del corrente superiore la spinta è una volta e mezzo il carico, perciò sbanda a 258 kN. Aste spesse il doppio reggerebbero sedici volte tanto. Di più nella pagina «Il righello che sbanda».",
+        "patterns": "I ponti di Pratt e di Howe differiscono solo per il verso delle diagonali. Con carico ripartito, le diagonali interne di Pratt sono tirate; all’interno le aste spinte più lunghe sono i montanti, di 5 m. In Howe le diagonali sono spinte e, lunghe 7,07 m, reggono solo la metà: 194 invece di 388 kN. Qui, dove tutte le aste hanno lo stesso spessore, questo non aiuta Pratt: in entrambi i ponti sbanda per prima una diagonale di estremità, a 329 kN. Il vantaggio è che le diagonali tirate di Pratt possono essere più sottili.",
+        "real": "I ponti veri hanno per lo più nodi rivettati, bullonati o saldati invece di cerniere, perciò le loro aste sono anche un po’ piegate. Nelle aste snelle è poco rispetto a trazione e compressione."
+      },
+      "computed": {
+        "system": "Tutti i nodi insieme: un sistema lineare, di 26 equazioni per il ponte di Warren, risolto con l’eliminazione di Gauss.",
+        "motion": "La stessa matrice, trasposta, dice come si muovono i nodi se solo l’asta k cambia lunghezza. Il lavoro dei carichi è allora la forza di quell’asta per il suo allungamento. Se non portava nulla, al primo spostamento nessun carico scende, e nulla si ripiega.",
+        "solved": "Il ripiegamento segue quest’unico moto passo dopo passo con il metodo di Runge e Kutta, finché un nodo raggiunge l’acqua, 6 m sotto l’impalcato, o il carico non può scendere oltre. Si calcola il percorso, non il tempo: la velocità è solo disegnata.",
+        "left_out": "Tralasciati: il peso proprio del ponte e il vento; i nodi rigidi; l’allungarsi e l’accorciarsi delle aste; la seconda travatura e i controventi; il fatto che aste corte e grosse cedono prima di sbandare; frenate, urti e fatica. Molti ponti hanno aste in più e possono sopravvivere alla perdita di una; questo non ne ha."
+      },
+      "sweet": {
+        "trick": "Tre aste di lunghezza fissa si chiudono in un solo triangolo. Quattro si possono spingere di sbieco senza che nessuna si allunghi o si accorci; solo una quinta di traverso divide il quadrato in due triangoli e lo tiene fermo. Ecco perché i triangoli: una struttura così cambia forma solo se un’asta si allunga o si accorcia, e a questo l’asta resiste con trazione o compressione.",
+        "along": "Quando un carico attraversa il ponte di Warren, le aste in alto sono sempre spinte e quelle in basso sempre tirate. La maggior parte delle diagonali invece cambia: l’asta 16 è prima tirata con fino a 37,3 kN e subito dopo spinta con fino a 55,9 kN. Una fune non basterebbe; deve saper fare entrambe le cose.",
+        "missing": "Nessuna asta di questi ponti è di troppo. Se ne manca una, al resto rimane esattamente un movimento, e il carico lo spinge appena l’asta mancante avrebbe qualcosa da portare. Nel ponte di Pratt tolga l’asta 12 mentre il carico pende al centro: il ponte regge. Poi sposti il carico a sinistra fino al primo nodo: si ripiega."
+      },
+      "symbols": {
+        "N": "forza nell’asta k, positiva in trazione",
+        "alpha": "angolo dell’asta k con l’orizzontale, visto dal nodo",
+        "Wj": "carico nel nodo j",
+        "j": "numero di nodi",
+        "b": "numero di aste",
+        "chord": "spinta al centro del corrente superiore",
+        "W": "carico al centro",
+        "span": "lunghezza del ponte tra gli appoggi",
+        "h": "altezza del ponte",
+        "NE": "carico di Eulero",
+        "E": "modulo di elasticità dell’acciaio, 200 GPa",
+        "I": "momento quadratico della sezione tonda",
+        "ell": "lunghezza dell’asta",
+        "d": "spessore dell’asta",
+        "A": "matrice delle direzioni delle aste nei nodi",
+        "NR": "forze di tutte le aste e dei tre vincoli",
+        "Wall": "carichi su tutti i nodi",
+        "v": "velocità di tutti i nodi",
+        "ek": "solo l’asta k cambia lunghezza",
+        "uj": "velocità con cui scende il nodo j",
+        "Nk": "forza che portava l’asta mancante",
+        "elldot": "velocità con cui si allontanano le sue estremità"
+      }
+    },
+    "checks": {
+      "cases": {
+        "truss": {
+          "count": {
+            "title": "9 nodi richiedono 15 aste",
+            "setting": "Il ponte di Warren con quattro campi.",
+            "reads": "Una travatura isostatica con 9 nodi ha 2 · 9 − 3 = 15 aste. Se se ne toglie una, cede l’insieme.",
+            "why": "Verifica che la pagina metta esattamente tante aste quante ne chiedono i nodi. Il suo ponte a quattro campi ha 5 nodi in basso e 4 in alto."
+          },
+          "joint": {
+            "title": "L’asta di estremità di un manuale: 34,6 kN",
+            "setting": "Triangoli equilateri di 5 m, quattro campi, 60 kN al centro.",
+            "reads": "Una mensola di triangoli equilateri con 30 kN appesi all’estremità libera: 0,866 · AB − 30 = 0, quindi AB = 34,6 kN di trazione.",
+            "why": "Verifica le equazioni del nodo. L’estremità del ponte è quella mensola capovolta: l’appoggio spinge in su con 30 kN, perciò la forza è uguale, ma di compressione."
+          },
+          "pratt": {
+            "title": "Le diagonali di Pratt sono tirate: 212,1 kN",
+            "setting": "Il ponte di Pratt, 600 kN ripartiti.",
+            "reads": "Una travatura Pratt ha montanti e diagonali che scendono verso il centro; con carico equilibrato le diagonali interne sono in trazione e i montanti in compressione.",
+            "why": "Verifica segno e grandezza della forza nella seconda diagonale da sinistra, l’asta 13.",
+            "step": "Nessuna fonte dà il valore. Un taglio nel secondo campo: a sinistra l’appoggio regge 250 kN e dal primo nodo pendono 100 kN. La diagonale a 45° deve portare in verticale i restanti 150 kN: 150 · √2 = 212,1 kN."
+          },
+          "howe": {
+            "title": "Le diagonali di Howe sono spinte: −212,1 kN",
+            "setting": "Il ponte di Howe, 600 kN ripartiti.",
+            "reads": "A differenza della travatura Pratt, le diagonali sono in compressione e i montanti in trazione.",
+            "why": "Verifica la stessa asta 13 nel ponte di Howe: altrettanto, ma di compressione, perché la diagonale pende dall’altra parte.",
+            "step": "Nessuna fonte dà il valore. Un taglio nel secondo campo: a sinistra l’appoggio regge 250 kN e dal primo nodo pendono 100 kN. La diagonale a 45° deve portare in verticale i restanti 150 kN: 150 · √2 = 212,1 kN."
+          },
+          "chord": {
+            "title": "Il corrente superiore: una volta e mezzo il carico",
+            "setting": "L’inizio della pagina: ponte di Warren, lungo 30 m, alto 5 m, 100 kN al centro.",
+            "reads": "I correnti inferiore e superiore portano trazione e compressione e svolgono lo stesso compito delle ali di una trave a I.",
+            "why": "Verifica la compressione massima della pagina prendendo il ponte come una sola trave.",
+            "step": "La fonte non dà formule. Un taglio accanto al centro, momenti attorno al nodo caricato: l’appoggio fa ruotare con 50 kN · 15 m = 750 kN·m, il corrente superiore si oppone a 5 m di altezza: 750/5 = 150 kN."
+          },
+          "euler": {
+            "title": "A 258 kN sbanda il corrente superiore",
+            "setting": "L’inizio della pagina, aste tonde d’acciaio da 100 mm.",
+            "reads": "Il carico critico di Eulero è la compressione alla quale una colonna snella si piega all’improvviso: P = π²·E·I/(K·L)², con K = 1 per due estremità libere di ruotare. Per un cerchio I = π·r⁴/4.",
+            "why": "Verifica a quale carico sbanda la prima asta: quella di 5 m regge 387,6 kN ed è spinta con una volta e mezzo il carico, quindi a 258,4 kN."
+          }
+        }
+      },
+      "symbols": {
+        "truss_b": "numero di aste",
+        "truss_j": "numero di nodi",
+        "truss_N": "forza nell’asta k, positiva in trazione",
+        "truss_push": "spinta al centro del corrente superiore",
+        "truss_W": "carico al centro",
+        "truss_span": "lunghezza del ponte tra gli appoggi",
+        "truss_h": "altezza del ponte",
+        "truss_E": "modulo di elasticità dell’acciaio, 200 GPa",
+        "truss_I": "momento quadratico della sezione tonda",
+        "truss_ell": "lunghezza dell’asta",
+        "truss_R": "spinta dell’appoggio sinistro",
+        "truss_W1": "carico sul primo nodo dopo l’appoggio",
+        "truss_Wbreak": "carico al quale l’asta sbanda",
+        "truss_r": "raggio dell’asta"
+      }
+    }
+  }
+}

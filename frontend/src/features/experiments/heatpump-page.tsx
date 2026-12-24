@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/heatpump";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeatpumpComputed, HeatpumpModel, HeatpumpTrick } from "./heatpump-sections";
 import { ReachChart, SceneView } from "./heatpump-views";
@@ -53,6 +54,7 @@ export function HeatpumpPage() {
   return (
     <ExhibitFrame
       exhibit="heatpump"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.heatpump.at.house")}</p>

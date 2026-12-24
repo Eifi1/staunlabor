@@ -1,0 +1,182 @@
+{
+  "experiments": {
+    "bicycle": {
+      "view": "Ein Velo von schräg hinten auf einem Boden mit Gitterlinien: Es neigt sich und lenkt, hinter ihm die Spur des Hinterrads.",
+      "at": {
+        "push": "Auf einem Velo sitzt ein Fahrer steif, die Hände weg vom Lenker; es wird angeschoben und rollt weiter, und niemand lenkt. Ein Stoss von der Seite bringt es ins Kippen. Doch der Lenker dreht sich von selbst auf die Seite, auf die es kippt: Die Räder fahren wieder unter das Velo, und es richtet sich auf.",
+        "speed": "Das gelingt nur in einem Band von Geschwindigkeiten. Zu langsam schlingert das Velo immer stärker und fällt um. Viel schneller fängt es sich zuerst, legt sich dann aber ganz langsam auf die Seite.",
+        "here": "Hier rollt das Referenzvelo der Fachliteratur. Es trägt die Masse eines Fahrers, der steif sitzt und den Lenker nicht berührt: Lenken tut auch hier niemand."
+      },
+      "play": {
+        "title": "Das Velo, schräg von hinten",
+        "hint": "Wählen Sie das Tempo und stossen Sie das Velo an. Es neigt sich, der Lenker dreht mit – fängt es sich?",
+        "push": "Anstossen",
+        "upright": "Aufstellen",
+        "bike": "Velo",
+        "caption": "Gestrichelt die Senkrechte, am Boden die Spur des Hinterrads. Die Kugeln sind die Schwerpunkte von Hinterbau und Lenker, ihre Grösse nach der Masse; beim Referenzvelo steckt der Fahrer in der grossen.",
+        "speed": "Geschwindigkeit des Velos",
+        "speed_hint": "{{kmh}} km/h",
+        "ready": "Es rollt aufrecht geradeaus. Stossen Sie es an.",
+        "rolling": "Angestossen: Es neigt sich, und der Lenker dreht mit.",
+        "fallen": "Umgefallen: Die Neigung hat 30° oder der Lenker 45° erreicht. So weit reicht die Rechnung mit kleinen Winkeln nicht."
+      },
+      "bikes": {
+        "benchmark": "Referenzvelo mit steifem Fahrer",
+        "skate": "Kufenvelo ohne Drall und Nachlauf"
+      },
+      "verdict": {
+        "steers": "Bei {{speed}} m/s fängt sich das Velo selbst: Jede kleine Neigung klingt ab.",
+        "falls": "Bei {{speed}} m/s fällt das Velo um: Es schlingert immer stärker oder kippt gleich.",
+        "topples": "Bei {{speed}} m/s fängt es sich zuerst, legt sich dann aber langsam auf die Seite."
+      },
+      "figures": {
+        "lean": "Neigung",
+        "steer": "Lenkeinschlag",
+        "time": "Zeit der langsamsten Bewegung",
+        "from": "Fängt sich ab",
+        "to": "Fängt sich bis"
+      },
+      "chart": {
+        "hint": "Jede kleine Bewegung des Velos wächst oder schwindet wie e^(λt). Die Realteile der vier λ gegen das Tempo: Wo alle unter null liegen, im schattierten Band, fängt sich das Velo selbst.",
+        "weave": "Schlingern",
+        "capsize": "Kippen",
+        "castering": "Einschwenken des Vorderrads",
+        "band": "fängt sich selbst",
+        "rate": "Realteil von λ",
+        "speed": "Tempo",
+        "here": "hier",
+        "caption": "Gezeigt von −10 bis 10 pro Sekunde wie in der Fachliteratur; das Einschwenken liegt bei hohem Tempo tiefer."
+      },
+      "model": {
+        "intro": "Das Velo besteht hier aus vier starren Teilen: Hinterrad, Hinterbau mit dem steifen Fahrer, Lenker mit Gabel und Vorderrad, verbunden durch drei Gelenke ohne Reibung. Die Räder rollen, ohne zu rutschen. Aufrecht und geradeaus mit festem Tempo zu rollen, ist eine mögliche Bewegung; gerechnet werden kleine Abweichungen davon: die Neigung φ und der Lenkeinschlag δ.",
+        "motion": "Zwei gekoppelte Gleichungen für Neigung und Lenkeinschlag. M enthält die Trägheit, K₀ die Schwerkraft, K₂ die Fliehkraft in der Kurve und die Kreiselkräfte der Räder, C₁ die Kräfte, die von den Drehgeschwindigkeiten abhängen. Alle vier Matrizen folgen aus 25 Massen, Längen und Trägheitsmomenten des Velos.",
+        "eigen": "Solche Gleichungen haben Lösungen, die wie e^(λt) wachsen oder schwinden. Eingesetzt bleibt eine Gleichung vierten Grades für λ.",
+        "characteristic": "Ihre vier Wurzeln λ sind die Raten der vier Bewegungen des Velos. Ist ein Realteil positiv, wächst eine Bewegung; sind alle negativ, klingt jede kleine Neigung ab.",
+        "modes": "Die Bewegungen tragen Namen. Das Schlingern, ein Hin- und Herlenken um die Fahrtrichtung, wird beim Referenzvelo ab 4.29 m/s gedämpft (15.5 km/h). Das Kippen, ein langsames Hineinlegen in eine immer engere Kurve, wächst ab 6.02 m/s (21.7 km/h). Dazwischen fängt sich das Velo selbst. Die dritte Bewegung, das Einschwenken des Vorderrads hinter seine Lenkachse, ist schnell und immer gedämpft. Unter 0.68 m/s schlingert es nicht einmal: Es fällt wie ein Stab.",
+        "time": "Die Zeit der langsamsten Bewegung: In ihr schwindet sie auf 1/e, oder sie wächst um das e-Fache. Bei 5 m/s ist es das Kippen, gedämpft in 3.1 s; bei 7 m/s wächst es in 9.7 s um das e-Fache. Das Schlingern pendelt bei 5 m/s in 1.41 s hin und her.",
+        "spin_intro": "Die Räder drehen sich und wirken wie Kreisel. In die Gleichungen gehen sie nur über zwei Zahlen ein:",
+        "spin": "Der Drall eines Rads um seine Achse, geteilt durch das Tempo. Beim Referenzvelo sind es 0.4 kg·m hinten und 0.8 kg·m vorne.",
+        "skate": "Lange galt der Kreisel der Räder oder der Nachlauf als der Grund, warum sich ein Velo fängt. Kooijman und Kollegen zeigten 2011, dass keines von beiden nötig ist. Nimmt man dem Referenzvelo nur den Drall der Räder, fängt es sich bei keinem Tempo mehr. Ein anders gebautes Velo auf Kufen aber, ohne Drall und ohne Nachlauf, mit der leichten Masse des Lenkers tiefer als die des Rahmens und vor der Lenkachse, fängt sich ab 2.84 m/s. Sie haben ein solches Velo gebaut, und nach einem Stoss rollte es wieder aufrecht.",
+        "left_out": "Nicht im Modell: Reifen, die rutschen oder nachgeben, ein Rahmen, der federt, Spiel und Reibung im Lenkkopf, Luft- und Rollwiderstand (das Tempo bleibt fest), ein Fahrer, der sich bewegt, das schnelle Flattern des Vorderrads und grosse Winkel. Ein Velo ganz ohne Fahrer hat andere Massen und damit ein anderes Band; die Gleichungen sind dieselben."
+      },
+      "symbols": {
+        "phi": "Neigung des Hinterbaus, nach rechts positiv",
+        "delta": "Lenkeinschlag, nach rechts positiv",
+        "v": "Tempo",
+        "g": "Erdbeschleunigung, im Referenzvelo 9.81",
+        "m": "Massenmatrix",
+        "c1": "Matrix der Kräfte, die von den Drehgeschwindigkeiten abhängen, mal v",
+        "k0": "Steifigkeit durch die Schwerkraft, mal g",
+        "k2": "Steifigkeit durch Fliehkraft und Kreisel, mal v²",
+        "q0": "Neigung und Lenkeinschlag einer Bewegung zu Beginn",
+        "lambda": "Rate einer Bewegung: Ihr Realteil sagt Wachsen oder Schwinden, ihr Imaginärteil die Kreisfrequenz",
+        "t": "Zeit",
+        "tau": "Zeit der langsamsten Bewegung",
+        "s": "Drall des Hinterrads und des Vorderrads, geteilt durch das Tempo",
+        "i_axle": "Trägheitsmoment eines Rads um seine Achse",
+        "r": "Radius des Rads",
+        "psi": "Fahrtrichtung",
+        "c": "Nachlauf",
+        "w": "Radstand",
+        "lambda_s": "Neigung der Lenkachse gegen die Senkrechte",
+        "xy": "Ort, wo das Hinterrad den Boden berührt",
+        "a": "Koeffizienten der Gleichung vierten Grades"
+      },
+      "computed": {
+        "system": "Gerechnet wird mit Neigung, Lenkeinschlag und ihren Geschwindigkeiten, dazu der Fahrtrichtung ψ und dem Ort des Hinterrads am Boden. Ein Stoss setzt die Neigungsgeschwindigkeit auf 0.5 rad/s. Das klassische Runge-Kutta-Verfahren rechnet in Schritten von einer Millisekunde, im Browser gleich wie auf dem Server. Bei 30° Neigung oder 45° Lenkeinschlag hört die Rechnung auf: Dort ist das Velo umgefallen.",
+        "track": "Die Fahrtrichtung dreht sich mit dem Lenkeinschlag und seiner Änderung, und das Hinterrad rollt in diese Richtung: So entsteht die Spur am Boden.",
+        "roots": "Die vier Wurzeln findet die Seite mit dem Verfahren von Durand und Kerner, das alle zugleich verbessert. Ob ein Tempo selbststabil ist, entscheiden die Bedingungen von Routh und Hurwitz an den fünf Koeffizienten, ohne eine Wurzel zu berechnen; die Grenzen des Bands findet die Seite, indem sie ein Intervall von 0.01 m/s fünfzigmal halbiert.",
+        "routh": "Alle vier Wurzeln haben genau dann einen negativen Realteil, wenn diese Ungleichungen gelten, mit a₄ > 0."
+      },
+      "trick": {
+        "intro": "Das Velo lenkt in den Sturz. Bei 5 m/s nach rechts gestossen, neigt es sich in 0.36 s um 6.0° nach rechts, und der Lenker dreht von Anfang an mit, ebenfalls nach rechts, bis 6.6° nach 0.40 s. Die Räder fahren eine Kurve unter den Schwerpunkt, die Fliehkraft richtet das Velo auf, und die Neigung klingt ab. Danach rollt es aufrecht in eine neue Richtung, nach 20 s 17° neben der alten.",
+        "lean": "Neigung",
+        "steer": "Lenkeinschlag",
+        "angle": "Winkel",
+        "time": "Zeit",
+        "caption": "Nach einem Stoss bei {{speed}} m/s, nach rechts positiv; die Rechnung hört auf, wenn das Velo umfällt.",
+        "gyro": "Warum der Lenker mitdreht, hat mehrere Gründe zugleich: das Gewicht auf dem Vorderrad, das hinter der Lenkachse den Boden berührt, die Masse von Lenker und Vorderrad vor der Achse und der Kreisel des Vorderrads. Wie sie zusammenspielen, hängt vom Bau ab. Schalten Sie unten den Drall der Räder ab oder verschieben Sie den Nachlauf: Beim Referenzvelo verschwindet das Band ohne Drall ganz, ohne Nachlauf bleibt ein schmales von 2.93 bis 3.13 m/s."
+      },
+      "change": {
+        "title": "Das Velo ändern",
+        "hint": "Nehmen Sie den Rädern den Drall, oder verschieben Sie die Lenkachse, sodass das Vorderrad weiter hinter oder vor ihr den Boden berührt. Das Band im Diagramm ändert sich mit.",
+        "spin": "Räder mit Drall",
+        "spin_hint": "Ausgeschaltet tragen die Räder keinen Drall um ihre Achse, als drehte ein gleiches Rad gegenläufig mit; ihre übrige Trägheit bleibt.",
+        "trail": "Nachlauf",
+        "trail_hint": "Wie weit hinter dem Punkt, wo die Lenkachse den Boden trifft, das Vorderrad aufsteht; negativ davor.",
+        "band": "Fängt sich selbst: {{band}}.",
+        "s_r": "Drall hinten pro Tempo, S_R",
+        "s_f": "Drall vorne pro Tempo, S_F"
+      },
+      "band": {
+        "none": "bei keinem Tempo bis 10 m/s",
+        "from": "ab {{from}} m/s, so schnell der Regler geht",
+        "between": "von {{from}} bis {{to}} m/s"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bicycle": {
+          "weave": {
+            "title": "Die Grenze des Schlingerns",
+            "setting": "Das Referenzvelo der Fachliteratur mit allen 25 Grössen aus ihrer Tabelle 1; das Tempo auf 4.4 m/s, knapp darüber, und ein Stoss.",
+            "reads": "Unter diesem Tempo wächst das Schlingern, darüber klingt es ab. Die Quelle gibt die Grenze auf 14 Stellen an: 4.29238253634111 m/s.",
+            "why": "Prüft die Matrizen aus den 25 Grössen, die Gleichung vierten Grades und die Suche nach dem Rand des Bands: Die Seite trifft die Quelle auf 2 · 10⁻¹⁵."
+          },
+          "capsize": {
+            "title": "Die Grenze des Kippens",
+            "setting": "Das Referenzvelo; das Tempo auf 6.5 m/s, über der Grenze, und ein Stoss.",
+            "reads": "Über diesem Tempo wächst das Kippen langsam: Seine Wurzel geht bei 6.02426201538837 m/s durch null, nach der Tabelle der Quelle.",
+            "why": "Prüft den oberen Rand des Bands, wo die Bedingungen von Routh und Hurwitz am letzten Koeffizienten scheitern: Die Seite trifft die Quelle auf 3 · 10⁻¹⁶."
+          },
+          "slowest": {
+            "title": "Das Kippen bei 5 m/s",
+            "setting": "Das Referenzvelo bei 5 m/s, und ein Stoss.",
+            "reads": "Bei 5 m/s ist das Kippen die langsamste Bewegung: Seine Wurzel ist −0.32286642900409 pro Sekunde, nach der Tabelle der Quelle. Eine Neigung schwindet in 3.1 s auf 1/e.",
+            "why": "Prüft eine einzelne Wurzel, nicht nur ihr Vorzeichen: Das Verfahren von Durand und Kerner trifft sie auf 10⁻¹⁵."
+          },
+          "matrix": {
+            "title": "Ein Eintrag von K₂, von Hand",
+            "setting": "Das Referenzvelo bei 5 m/s.",
+            "reads": "K₂φδ = ((S_T − m_T·z_T)/w)·cos λ, mit S_T = 0.12/0.3 + 0.28/0.35 = 1.2 kg·m, m_T·z_T = −80.95 kg·m, w = 1.02 m und λ = π/10. Das gibt 76.597345895732 kg; die Quelle druckt 76.59734589573222.",
+            "why": "Prüft die Formeln des Anhangs, über die der Drall der Räder in die Gleichungen kommt: Seite und Rechnung von Hand stimmen auf das letzte Bit überein."
+          },
+          "no_spin": {
+            "title": "Ohne Drall kein Band",
+            "setting": "Das Referenzvelo, die Räder ohne Drall (I_Ryy = I_Fyy = 0), bei 5 m/s, und ein Stoss.",
+            "reads": "Kooijman und Kollegen setzen beim Referenzvelo die Kreiselterme null und finden: Es fängt sich bei keinem Tempo. Die Seite sucht von 0 bis 10 m/s und findet 0 m/s, auf denen es sich fängt.",
+            "why": "Prüft, dass der Drall nur über S_R und S_F in die Gleichungen kommt und dass sein Fehlen dort das ganze Band von 4.29 bis 6.02 m/s auslöscht."
+          },
+          "skate": {
+            "title": "Das Kufenvelo ohne Drall und Nachlauf",
+            "setting": "Das Kufenvelo aus der Ergänzung zum Artikel: Radstand 1 m, Lenkachse 5° geneigt, kein Nachlauf; der Hinterbau 10 kg, 1.2 m vor dem hinteren Kufenpunkt und 40 cm hoch, der Lenker 1 kg bei 1.02 m und 20 cm; die Erdbeschleunigung des Referenzvelos, 9.81 m/s², die die Tabelle nicht nennt. Bei 3.5 m/s, und ein Stoss.",
+            "reads": "Ab 2.8 m/s haben alle vier Wurzeln einen negativen Realteil, und das bleibt so bei jedem höheren Tempo.",
+            "why": "Prüft dieselben Formeln an einem ganz anderen Velo, ohne Räder, die sich drehen, und ohne Nachlauf: Die Seite findet 2.841 m/s; die Quelle rundet auf ein Zehntel, das erlaubt 1.8 %."
+          }
+        }
+      },
+      "symbols": {
+        "bike_matrices": "Masse-, Dämpfungs- und Steifigkeitsmatrizen des Velos aus seinen 25 Grössen",
+        "bike_lambda": "Wurzel: die Rate einer Bewegung",
+        "bike_v": "Tempo",
+        "bike_g": "Erdbeschleunigung des Referenzvelos, 9.81",
+        "bike_lw": "Wurzel des Schlingerns",
+        "bike_vw": "Tempo, ab dem das Schlingern abklingt",
+        "bike_lc": "Wurzel des Kippens",
+        "bike_vc": "Tempo, ab dem das Kippen wächst",
+        "bike_tau": "Zeit, in der das Kippen auf 1/e schwindet",
+        "bike_k2": "Eintrag von K₂: Neigungsmoment je Lenkeinschlag, mal v²",
+        "bike_st": "Drall beider Räder pro Tempo",
+        "bike_mz": "Gesamtmasse mal Höhe ihres Schwerpunkts, nach unten positiv",
+        "bike_w": "Radstand",
+        "bike_tilt": "Neigung der Lenkachse gegen die Senkrechte",
+        "bike_iyy": "Trägheitsmomente der Räder um ihre Achse",
+        "bike_r": "Radien der Räder",
+        "bike_m": "Massen von Hinterrad, Hinterbau, Lenker und Vorderrad",
+        "bike_z": "Höhen der Schwerpunkte von Hinterbau und Lenker, nach unten positiv",
+        "bike_s": "Drall des Hinterrads und des Vorderrads pro Tempo",
+        "bike_vmin": "kleinstes Tempo, ab dem sich das Velo fängt"
+      }
+    }
+  }
+}

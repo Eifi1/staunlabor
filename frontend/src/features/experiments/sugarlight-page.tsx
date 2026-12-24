@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard, type Tile } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/sugarlight";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RestartButton, RunPauseButton } from "./play-controls";
@@ -69,6 +70,7 @@ export function SugarlightPage() {
   return (
     <ExhibitFrame
       exhibit="sugarlight"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.sugarlight.at.tube")}</p>

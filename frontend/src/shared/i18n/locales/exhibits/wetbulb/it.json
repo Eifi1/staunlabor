@@ -1,0 +1,189 @@
+{
+  "experiments": {
+    "wetbulb": {
+      "at": {
+        "room": "Una persona in maglietta e pantaloncini sta in una stanza molto calda. Accanto a lei due termometri sono appesi nella stessa aria. Uno è asciutto, l’altro sta in un calzino bagnato e di solito segna meno.",
+        "play": "Regoli quanto è calda e quanto è umida l’aria. Quanto sudore evapora e quanto cola soltanto?"
+      },
+      "view_scene": "Una persona tra due termometri e due barre: il sudore sale come vapore o cola in gocce",
+      "view_chart": "Temperatura e umidità dell’aria: dove sudare basta e dove no",
+      "view_trick": "A 35 °C: il calore massimo che il sudore può portare via, dall’aria secca a quella satura",
+      "scene": {
+        "dry": "asciutto",
+        "wet": "bagnato",
+        "need": "deve uscire",
+        "gone": "evapora"
+      },
+      "chart": {
+        "up": "umidità dell’aria in %",
+        "along": "temperatura dell’aria in °C",
+        "enough": "sudare basta",
+        "too_much": "non basta",
+        "deadly": "Qui il termometro bagnato segna 35 °C",
+        "measured": "limite misurato in giovani adulti (2025)",
+        "caption": "Ogni punto della mappa è un tipo di aria. Nell’area colorata la persona del modello mantiene la sua temperatura. Il punto grande è l’aria impostata. Le misure valgono per un’attività minima."
+      },
+      "trick": {
+        "along": "umidità dell’aria in %",
+        "most": "il massimo che può evaporare",
+        "need": "Questo deve uscire: {{w}} W",
+        "caption": "Aria a 35 °C, da del tutto secca a satura. A sinistra del punto sudare basta, a destra non più."
+      },
+      "play": {
+        "title": "Sudare",
+        "hint": "Confronti prima i tre tipi di aria sui pulsanti. Due hanno la stessa temperatura.",
+        "caption": "A sinistra i due termometri. Le linee ondulate sono sudore che evapora, le gocce sudore che cola. La barra sinistra è il calore che deve uscire: sotto quello del corpo, sopra quello dell’aria. La destra è ciò che il sudore porta via.",
+        "air": "Temperatura dell’aria",
+        "air_hint": "Ciò che segna il termometro asciutto. Il segno è la temperatura della pelle: sopra, l’aria scalda il corpo.",
+        "humidity": "Umidità dell’aria",
+        "humidity_hint": "Quanto vapore acqueo contiene l’aria, rispetto al massimo possibile a questa temperatura. Il segno mostra fin dove basta sudare nel modello.",
+        "heat": "Calore del corpo",
+        "heat_hint": "Quanto calore produce il corpo. I segni vengono da misure: circa 90 W da seduti (persone anziane), 159 W con attività minima, 260 W camminando con calma.",
+        "sweat": "Sudore massimo possibile",
+        "sweat_hint": "La persona non suda di più. 0,5 L all’ora è un’ipotesi. Varia molto da persona a persona.",
+        "skin": "Temperatura della pelle",
+        "skin_hint": "Nel modello resta dove la imposta. Nelle misure la pelle, al limite, era tra 36 e 39 °C.",
+        "per_hour": "L/h",
+        "degrees_per_hour": "°C/h",
+        "wet_tile": "Termometro bagnato",
+        "gained_tile": "Calore dall’aria",
+        "most_tile": "Al massimo evaporando",
+        "evaporated_tile": "Sudore che evapora",
+        "runs_tile": "Sudore che cola",
+        "warming_tile": "Il corpo si scalda di",
+        "limit_tile": "Sudare basta fino a",
+        "no_limit": "Con nessuna aria a questa temperatura",
+        "deadly_tile": "Termometro bagnato a 35 °C con",
+        "too_cool": "Possibile solo con aria da 35 °C",
+        "status": {
+          "none": "Non serve sudore: l’aria toglie già abbastanza calore al corpo.",
+          "enough": "Sudare basta: evaporano {{evaporated}} L all’ora e il corpo non si scalda.",
+          "damp": "L’aria è troppo umida: di {{sweat}} L di sudore all’ora ne evaporano solo {{evaporated}} L. Il resto cola e il corpo si scalda.",
+          "shut": "Non evapora più nulla: l’aria contiene almeno tanto vapore quanto quella appena sopra la pelle bagnata. Il corpo si scalda, all’inizio di {{warming}} °C all’ora.",
+          "dry": "Il sudore non basta: tutti i {{evaporated}} L all’ora evaporano, ma ne servirebbe di più. Il corpo si scalda."
+        }
+      },
+      "model": {
+        "intro": "Un corpo produce calore di continuo, anche quando non si fa quasi nulla. Perché non si scaldi, il calore deve uscire. Può passare direttamente all’aria, oppure lo porta via il sudore. Il modello confronta ciò che deve uscire con ciò che può uscire.",
+        "need": "Questo è il calore che il sudore deve portare via: quello del corpo più quello che l’aria aggiunge attraverso i vestiti. Se l’aria è più fredda della pelle, toglie calore lei stessa e la seconda parte è negativa.",
+        "need_numbers": "La persona del modello produce 159 W, come giovani adulti in una misura con attività minima. La sua pelle è a 35 °C. Perciò nell’aria a 35 °C non passa nulla direttamente e tutto dipende dal sudore. L’aria a 45 °C aggiunge altri 117 W.",
+        "most": "Questo è il massimo che può uscire per evaporazione. Il vapore acqueo preme come ogni gas, e questa pressione dice quanto ce n’è. Conta di quanto è più alta appena sopra la pelle bagnata che nell’aria. La temperatura dell’aria qui non compare.",
+        "most_numbers": "Sopra la pelle bagnata a 35 °C il vapore ha 5,6 kPa. L’aria a 35 °C e 40 % contiene vapore a 2,3 kPa; così potrebbero uscire 372 W, più che abbastanza. Al 90 % sono 5,1 kPa ed escono solo 62 W.",
+        "sweat": "Questo è il sudore che deve evaporare. Per diventare vapore l’acqua ha bisogno di calore, e lo prende dalla pelle. Il sudore che gocciola non l’ha fatto e quasi non rinfresca.",
+        "sweat_numbers": "Un litro porta via 2418 kJ, quanto la persona produce in poco più di quattro ore. Per 159 W bastano quindi 0,24 L all’ora. Nel modello può sudare al massimo 0,5 L, un valore ipotizzato. In giovani adulti con attività minima, al loro limite, si sono misurati in media da 0,23 a 0,37 L. Secondo Wikipedia gli adulti arrivano a 2 o 4 L all’ora.",
+        "warm": "Ciò che non esce resta nel corpo e lo scalda. La formula vale per l’inizio; poi cambia anche la pelle.",
+        "warm_numbers": "A 35 °C e 90 % sono all’inizio 1,6 °C all’ora, al 100 % 2,6 °C.",
+        "wet": "Anche il termometro bagnato si raffredda evaporando. Scende finché l’aria gli porta tanto calore quanto ne toglie l’evaporazione. Questa temperatura si chiama temperatura di bulbo umido. r dice quanto vapore porta un chilogrammo di aria secca.",
+        "wet_numbers": "Nell’aria a 35 °C segna 23,8 °C con il 40 % di umidità, 33,4 °C con il 90 % e 35 °C con il 100 %. Un giocattolo vive di questa differenza:",
+        "deadly": "Nel 2010 Steven Sherwood e Matthew Huber scrissero: se il termometro bagnato segna a lungo più di 35 °C, l’essere umano si surriscalda, perché non riesce più a liberarsi del proprio calore. Uno studio del 2023 chiama questo limite il caso più favorevole: molto in forma, senza vestiti, al vento e all’ombra.",
+        "measured": "Misurato, il limite è più basso. In giovani adulti sani Daniel Vecellio e colleghi trovarono nel 2022 in media 30,55 °C sul termometro bagnato, in aria umida da 36 a 40 °C. Il modello ci arriva con 30,0–30,6 °C, ma in parte per fortuna: al limite la pelle vera era più calda che nel modello, ed evaporava meno del possibile, il 71 e il 65 % a 34 e 36 °C. Le due cose quasi si compensano.",
+        "measured_dry": "Nel caldo secco da 44 a 49 °C concorda meno: il modello ammette lì da un quarto a due terzi di umidità in più della misura. Un solo valore del termometro bagnato, scrivono i ricercatori, non vale per ogni clima.",
+        "official": "Questa pagina calcola, non consiglia. Le persone anziane o malate arrivano al limite prima del modello. L’Organizzazione mondiale della sanità definisce il colpo di calore un’emergenza medica. Consiglia i ventilatori solo sotto i 40 °C; sopra, scaldano il corpo."
+      },
+      "computed": {
+        "system": "Si calcola uno stato, non un processo: per ogni aria c’è una risposta. Può evaporare solo ciò che tre limiti consentono.",
+        "least": "Vale il più piccolo dei tre: ciò che il corpo deve perdere, ciò che l’aria assorbe e il sudore di cui dispone. Se non deve uscire nulla, non suda. Se l’aria è più umida della pelle, E diventa negativo: l’acqua si deposita sulla pelle e la scalda.",
+        "limit": "Uguagliando ciò che deve uscire e ciò che può uscire si ottiene l’aria più umida in cui sudare basta ancora. È il bordo dell’area colorata. Dove nemmeno tutto il sudore basta, finisce.",
+        "solved": "Solo il termometro bagnato non si calcola direttamente. Per questo il browser dimezza 60 volte l’intervallo in cui sta la soluzione.",
+        "left_out": "Non nel modello: vento, sole e pareti calde; una pelle che si scalda con il corpo; il sudore che gocciola già prima del limite; età, malattia, acclimatazione e sete."
+      },
+      "sweet": {
+        "trick": "Il termometro asciutto dice solo come il calore passa direttamente. A 35 °C nel modello non ne passa affatto, perché la pelle è altrettanto calda. Resta il sudore, e quanto ne evapora lo decide il vapore nell’aria. Perciò 35 °C secchi e 35 °C umidi sono due cose diverse.",
+        "numbers": "Nell’aria del tutto secca a 35 °C l’evaporazione potrebbe portare via 619 W, in quella satura nulla. Devono uscire 159 W, e funziona fino al 74 % di umidità. Da seduti, con 90 W, funziona fino all’85 %; camminando, con 260 W, solo fino al 58 %. Invece a 45 °C e 10 % la persona mantiene la sua temperatura: lì il termometro bagnato segna 21,0 °C.",
+        "chill": "D’inverno è il vento a rendere diversa la stessa temperatura:"
+      },
+      "symbols": {
+        "Q": "calore che il sudore deve portare via",
+        "M": "calore che il corpo produce",
+        "A": "superficie della pelle, 1,9 m²",
+        "T": "temperatura dell’aria",
+        "Ts": "temperatura della pelle, 35 °C",
+        "I": "quanto isolano vestiti e aria ferma, 0,163",
+        "Emax": "calore massimo che può uscire evaporando",
+        "ps": "pressione del vapore appena sopra la pelle bagnata",
+        "p": "pressione del vapore nell’aria",
+        "R": "quanto vestiti e aria frenano il vapore, 0,0173",
+        "S": "sudore che evapora in un secondo",
+        "E": "calore che il sudore porta via",
+        "L": "calore che serve a un chilogrammo d’acqua per evaporare",
+        "dT": "riscaldamento del corpo",
+        "dt": "tempo in cui avviene",
+        "m": "massa del corpo, 75 kg",
+        "c": "calore che scalda di 1 °C un chilogrammo di corpo, 2980",
+        "r": "vapore per chilogrammo di aria secca",
+        "psat": "pressione massima che il vapore può avere a una temperatura",
+        "Tw": "temperatura sul termometro bagnato",
+        "beta": "vapore che r guadagna quando l’aria si raffredda di 1 °C: 0,402",
+        "Smax": "sudore massimo possibile",
+        "phi": "umidità massima con cui sudare basta, come frazione"
+      }
+    },
+    "checks": {
+      "cases": {
+        "wetbulb": {
+          "wet": {
+            "title": "Il termometro bagnato a 36 °C",
+            "setting": "Aria a 36,0 °C con il 66,5 % di umidità.",
+            "reads": "Fisher e colleghi (2025) indicano per quest’aria 30,4 °C sul termometro bagnato.",
+            "why": "Verifica il termometro bagnato: 30,2 °C. Il valore della fonte è una media su molte prove; è ammesso l’1 %."
+          },
+          "most": {
+            "title": "Il massimo che assorbe l’aria umida",
+            "setting": "Aria a 33,9 °C con il 79,7 % di umidità, pelle a 36,2 °C.",
+            "reads": "Fisher e colleghi (2025), equazione 5 e tabella 2: 101 W per ogni metro quadrato di pelle. Su 1,9 m² sono 192 W.",
+            "why": "Verifica il calore massimo che esce evaporando: 197 W. La fonte fa la media di persone con pelle più o meno calda; è ammesso il 6 %, circa il suo stesso margine."
+          },
+          "limit": {
+            "title": "Il limite nel caldo umido",
+            "setting": "Aria a 38 °C con il 58 % di umidità, appena sotto il limite del modello.",
+            "reads": "Vecellio e colleghi (2022): nell’aria umida da 36 a 40 °C il limite dei giovani adulti è di 30,55 ± 0,98 °C sul termometro bagnato.",
+            "why": "Verifica l’intero modello con una misura: 30,3 °C. È ammesso il 3,2 %, la dispersione della misura. La vicinanza è in parte fortuna, come spiega lo sfondo."
+          },
+          "share": {
+            "title": "A 35 °C funziona fino al 74 %",
+            "setting": "Aria e pelle a 35 °C, 74 % di umidità, 159 W.",
+            "reads": "Fisher e colleghi (2025), equazioni 5 e 6: quanto evapora al massimo e quanto deve evaporare. Cottle e colleghi (2023): 159 W con attività minima.",
+            "why": "Verifica la risposta della pagina: 74,3 %. Da qui in poi il sudore cola.",
+            "step": "Aria e pelle sono ugualmente calde, quindi devono evaporare esattamente M = 159 W. Da A(p_s − φp_s)/R = M segue φ = 1 − MR/(A p_s) = 1 − 1,450/5,649."
+          },
+          "sweat": {
+            "title": "Sudore a 45 °C nell’aria secca",
+            "setting": "Aria a 45 °C con il 10 % di umidità, pelle a 35 °C, 159 W.",
+            "reads": "Fisher e colleghi (2025), equazioni 4 e 6: quanto aggiunge l’aria e quanto deve uscire. Wikipedia: quanto calore serve all’acqua per evaporare.",
+            "why": "Verifica il passaggio dal calore al sudore: 0,41 L all’ora, ed evapora tutto.",
+            "step": "L’aria porta 1,9 · 10/0,163 = 116,6 W; con i 159 W sono 275,6 W. In un’ora sono 992 kJ. Divisi per 2417,6 kJ al litro danno 0,41 L."
+          },
+          "shut": {
+            "title": "Aria satura a 35 °C",
+            "setting": "Aria e pelle a 35 °C, 100 % di umidità, 159 W.",
+            "reads": "Sherwood e Huber (2010): sopra i 35 °C sul termometro bagnato non si può più cedere il proprio calore. Vanos e colleghi (2023): un chilogrammo di corpo richiede 2,98 kJ per 1 °C.",
+            "why": "Verifica il caso in cui entrambe le vie sono chiuse: all’inizio il corpo si scalda di 2,56 °C all’ora.",
+            "step": "Aria e pelle sono ugualmente calde e hanno lo stesso vapore, quindi non esce nulla. 159 W sono 572 kJ in un’ora. Ripartiti su 75 kg · 2,98 kJ danno 2,56 °C."
+          }
+        }
+      },
+      "symbols": {
+        "wetbulb_Q": "calore che il sudore deve portare via",
+        "wetbulb_M": "calore che il corpo produce",
+        "wetbulb_A": "superficie della pelle, 1,9 m²",
+        "wetbulb_T": "temperatura dell’aria",
+        "wetbulb_I": "quanto isolano vestiti e aria ferma, 0,163",
+        "wetbulb_Emax": "calore massimo che può uscire evaporando",
+        "wetbulb_ps": "pressione del vapore appena sopra la pelle bagnata",
+        "wetbulb_p": "pressione del vapore nell’aria",
+        "wetbulb_R": "quanto vestiti e aria frenano il vapore, 0,0173",
+        "wetbulb_L": "calore che serve a un chilogrammo d’acqua per evaporare",
+        "wetbulb_dT": "riscaldamento del corpo",
+        "wetbulb_dt": "tempo in cui avviene",
+        "wetbulb_m": "massa del corpo, 75 kg",
+        "wetbulb_c": "calore che scalda di 1 °C un chilogrammo di corpo, 2980",
+        "wetbulb_r": "vapore per chilogrammo di aria secca",
+        "wetbulb_psat": "pressione massima che il vapore può avere a una temperatura",
+        "wetbulb_Tw": "temperatura sul termometro bagnato",
+        "wetbulb_beta": "vapore che r guadagna quando l’aria si raffredda di 1 °C: 0,402",
+        "wetbulb_phi": "umidità massima con cui sudare basta, come frazione",
+        "wetbulb_S": "sudore che evapora in un secondo"
+      }
+    }
+  }
+}

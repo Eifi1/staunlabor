@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "teacup": {
+      "at": {
+        "cylinder": "Un cilindro de vidrio lleno de agua, con laminillas de colores en el fondo, algo más pesadas que el agua. Se puede poner el agua a girar dejando quieto el cilindro, o girar el propio cilindro y pararlo de nuevo.",
+        "stir": "Cuando el agua gira sobre el fondo quieto, como el té tras removerlo, las laminillas van al centro del fondo, no al borde, adonde el giro parece lanzarlas. Cuando gira el cilindro y el agua solo le sigue, van hacia fuera, a la pared.",
+        "einstein": "Albert Einstein explicó en 1926 con la taza de té por qué los ríos forman meandros y erosionan la orilla en el exterior de sus curvas."
+      },
+      "view": {
+        "top": "El cilindro visto desde arriba: el fondo con las laminillas, marcas en el borde que giran con el cilindro, puntos en el agua que giran con el agua y flechas para la corriente en el fondo",
+        "side": "El cilindro cortado, visto de lado: el agua, la capa límite del fondo dibujada más gruesa, flechas para la corriente en ella y encima, y las laminillas en el fondo"
+      },
+      "play": {
+        "title": "Remover y girar",
+        "hint": "«Remover» pone el agua a girar con el cilindro quieto: como el té tras la cuchara. «Girar el cilindro» lo hace girar, y el agua solo le sigue; «Parar el cilindro» lo detiene, y el agua sigue girando. «Repartir de nuevo» vuelve a esparcir las laminillas. Las laminillas están dibujadas más grandes de lo que son.",
+        "stir": "Remover",
+        "turn": "Girar el cilindro",
+        "brake": "Parar el cilindro",
+        "scatter": "Repartir de nuevo",
+        "top": "Desde arriba. Flechas: hacia dónde empuja el agua del fondo las laminillas.",
+        "side": "En corte. La capa límite del fondo está dibujada {{times}} veces más gruesa; a trazos, el camino de bajada junto a la pared, que el modelo no calcula.",
+        "speed": "Giros al remover y del cilindro",
+        "speed_hint": "Vale para el próximo «Remover»; un cilindro que gira pasa enseguida a esta velocidad.",
+        "rpm_unit": "rpm",
+        "depth": "Profundidad del agua",
+        "depth_hint": "Cuanto más profunda el agua, más tiempo sigue girando: el rozamiento del fondo tiene que frenar más agua.",
+        "status": {
+          "still": "El agua y el cilindro están quietos. Remueva o gire el cilindro.",
+          "stirred": "El agua gira más deprisa que el fondo: en el fondo fluye hacia dentro, y donde arrastra más de lo que retiene el rozamiento, las laminillas van al centro.",
+          "spun": "El cilindro gira más deprisa que el agua: en el fondo fluye hacia fuera, y donde arrastra más de lo que retiene el rozamiento, las laminillas van a la pared.",
+          "together": "El agua y el cilindro giran igual: en el fondo ya no fluye nada, y las laminillas se quedan donde están."
+        }
+      },
+      "figures": {
+        "water": "Giros del agua",
+        "cup": "Giros del cilindro",
+        "layer": "Espesor de la capa límite δ",
+        "spin": "Tiempo de frenado τ a los giros ajustados",
+        "inflow": "Corriente en el fondo junto al borde, hacia dentro",
+        "upflow": "Corriente ascendente desde la capa límite",
+        "since": "Desde la última pulsación"
+      },
+      "chart": {
+        "rotation_hint": "Lo deprisa que giran el agua y el cilindro desde la última pulsación, según las fórmulas cerradas; en vertical: ahora y el tiempo de frenado τ.",
+        "water": "Agua",
+        "cup": "Cilindro",
+        "rate": "Giros",
+        "time": "Tiempo desde la pulsación",
+        "now": "ahora",
+        "along": "con el giro",
+        "inward": "hacia dentro",
+        "share": "Fracción de la velocidad del agua sobre el fondo",
+        "height": "Altura sobre el fondo, en espesores de la capa límite z/δ",
+        "hint": "La corriente en la capa límite respecto al fondo, como fracción de la velocidad del agua de encima: con el giro (sube desde el fondo y sobrepasa 1) y hacia dentro (máxima en π/4, nula en π)."
+      },
+      "model": {
+        "intro": "El agua que gira necesita un empuje hacia el centro para seguir en sus círculos. Ese empuje lo da la presión: aumenta hacia fuera, tanto más deprisa cuanto más rápido gira el agua.",
+        "pressure": "La presión aumenta con la distancia al eje, justo lo necesario para mantener el agua en sus círculos.",
+        "floor": "En el fondo el agua se adhiere. En una capa fina encima, la capa límite, gira más despacio; pero la presión de arriba empuja igual de fuerte. Así empuja el agua más lenta hacia dentro (Einstein 1926). En el modelo lineal (según Ekman, como lo toman Greenspan y Davidson & Pothérat) la capa tiene un espesor que solo depende de la viscosidad y del giro:",
+        "thickness": "El espesor de la capa límite: 0,57 mm a 30 vueltas por minuto. Ω es el giro que fija el marco: el del cilindro mientras gira, si no el del agua.",
+        "spiral": "La corriente en la capa límite respecto al fondo. En el fondo va 45° hacia dentro respecto al giro del agua; hacia dentro fluye más deprisa a la altura π/4·δ, con 0,32 de la velocidad del agua sobre el fondo; a la altura π·δ vuelve a ir paralela al agua de encima. Si el fondo gira más deprisa que el agua, Δ es negativo y todo va al revés: hacia fuera.",
+        "upflow": "Lo que fluye hacia dentro sube: de la capa límite sale agua hacia arriba con w (1,78 mm/s a 30 vueltas por minuto), arriba vuelve hacia fuera y baja junto a la pared. La capa límite exacta de Bödewadt envía hacia arriba un 35 % más (1,349 en vez de 1); este modelo lo deja fuera.",
+        "slows": "El agua que sube lleva agua de dentro hacia fuera; conserva su momento angular y allí gira más despacio: así la capa límite frena toda el agua. Con el cilindro quieto, la capa se hace más gruesa cuanto más despacio gira el agua, y el frenado disminuye (Davidson & Pothérat):",
+        "spin_down": "Agua removida en un cilindro quieto: a 30 vueltas por minuto y 10 cm de agua τ = 56 s; tras 47 s gira la mitad de rápido, tras 56 s a 4/9 (13,3 rpm), tras un minuto a 12,8 rpm.",
+        "spin_up": "Cuando el cilindro gira, el agua lo alcanza, con el tiempo de Greenspan y Howard al giro del cilindro; tras τ el agua ha recuperado el 63 % de su retraso. La profundidad H ocupa el lugar de la mitad de la altura de su recipiente entre dos discos: la superficie libre actúa como un plano de simetría.",
+        "flakes": "Las laminillas yacen en la capa límite del fondo (supuesto: su centro 0,1 mm por encima del fondo). Una laminilla va con el agua a su altura, más despacio en lo que le quita su rozamiento con el fondo (supuesto: 2 mm/s); donde el agua allí es más lenta, se queda quieta. Es un modelo simplificado, no medido.",
+        "flake": "La velocidad de una laminilla sobre el fondo: en la dirección del agua a su altura, más lenta en u_s. Al remover, todas las laminillas están así a menos de 5 mm del centro tras 10 s; una laminilla a 9 cm está todavía a 1 cm del centro tras 5,9 s. En el cilindro que gira, todas están junto a la pared tras 20 s.",
+        "left_out": "Lo que el modelo deja fuera: la capa límite de la pared, donde el agua baja y que en un cilindro estrecho también frena; los remolinos de un removido real; las olas y la depresión de la superficie, que toma como plana; el perfil exacto de Bödewadt, más grueso y con una corriente ascendente más fuerte que el lineal; cómo alcanza de verdad el agua a un cilindro puesto a girar desde el reposo, desde la pared hacia dentro (Wedemeyer 1964), donde la ley lineal la hace alcanzarlo en todas partes a la vez; el peso de las laminillas más allá de su rozamiento, su inercia y cómo quedan unas sobre otras en el centro."
+      },
+      "symbols": {
+        "p": "presión",
+        "r": "distancia al eje",
+        "rho": "densidad del agua",
+        "omega": "giro del agua por encima de la capa límite",
+        "delta": "espesor de la capa límite",
+        "nu": "viscosidad cinemática del agua, 1,00 mm²/s a 20 °C",
+        "Omega": "giro que fija el marco: el del cilindro mientras gira, si no el del agua",
+        "ur": "corriente en la capa límite hacia fuera, negativa hacia dentro",
+        "utheta": "corriente en la capa límite con el giro, respecto al fondo",
+        "Delta": "cuánto más deprisa gira el agua que el fondo",
+        "z": "altura sobre el fondo",
+        "Omegac": "giro del cilindro",
+        "w": "corriente ascendente desde la capa límite",
+        "omega0": "giro del agua en la pulsación",
+        "t": "tiempo desde la pulsación",
+        "tau": "tiempo de frenado",
+        "H": "profundidad del agua",
+        "vf": "velocidad de una laminilla sobre el fondo",
+        "uzf": "corriente respecto al fondo a la altura del centro de la laminilla",
+        "zf": "altura del centro de una laminilla, 0,1 mm",
+        "us": "lo que el rozamiento quita a la velocidad, 2 mm/s",
+        "rf": "distancia de una laminilla al eje",
+        "theta": "ángulo de una laminilla alrededor del eje",
+        "vfparts": "velocidad de una laminilla hacia fuera y con el giro"
+      },
+      "computed": {
+        "system": "El agua por encima de la capa límite gira como un todo; lo que la capa envía hacia arriba la frena o la impulsa. Una ecuación diferencial de primer orden para su giro:",
+        "water": "Con el cilindro quieto, Ω = ω y la ecuación dice dω/dt = −ω·√(νω)/H; se separa y da ω₀/(1 + t/2τ)². Con el cilindro girando es lineal y da la exponencial.",
+        "closed": "Ninguna se calcula paso a paso; ambas son fórmulas cerradas: el giro del agua, la capa límite y la corriente de encima en cada instante. Solo las laminillas se calculan paso a paso:",
+        "flakes": "Cada laminilla se mueve hacia fuera y alrededor del eje; a su deslizamiento sobre el fondo se suma el giro del cilindro.",
+        "steps": "La página calcula las laminillas con el método clásico de Runge-Kutta en pasos de 1/60 s como mucho, también a velocidad rápida, exactamente como el servidor; una laminilla que llega a la pared se queda allí.",
+        "check": "El navegador calcula los números de la página con una traducción del código del servidor, que las pruebas comparan con él número a número."
+      },
+      "sweet": {
+        "intro": "El truco: el giro no lanza las hojas hacia fuera; mantiene el agua en círculos, y para ello la presión aumenta hacia fuera. En el fondo el agua es más lenta y necesita menos empuje, pero recibe el empuje entero: es empujada hacia dentro y se lleva las hojas.",
+        "now": "A {{rpm}} vueltas por minuto la capa límite tiene {{delta}} mm de espesor. Hacia dentro fluye más deprisa a {{peak}} mm sobre el fondo, en el borde al principio con {{inflow}} cm/s; a partir de {{parallel}} mm de altura el agua vuelve a ir paralela al agua de encima.",
+        "spin": "Si el fondo gira más deprisa que el agua, es al revés: el agua del fondo es arrastrada, gira más deprisa que el agua de encima y sale despedida hacia fuera. Por eso las laminillas van a la pared al poner a girar el cilindro, y vuelven al centro al pararlo.",
+        "rivers": "En la curva de un río ocurre lo mismo: en el fondo el agua fluye hacia el interior de la curva, arriba hacia el exterior. Allí el agua rápida erosiona la orilla, dentro se deposita arena, y la curva se acentúa cada vez más: así nacen los meandros (Einstein 1926)."
+      }
+    },
+    "checks": {
+      "cases": {
+        "teacup": {
+          "floor": {
+            "title": "45° hacia dentro en el fondo",
+            "setting": "Removido a 30 rpm, 10 cm de agua; la corriente a una millonésima de capa sobre el fondo, a medio camino del borde.",
+            "reads": "La espiral de Ekman en el fondo: junto al fondo la corriente difiere 45 grados de la corriente de encima, hacia el lado de la presión más baja (Wikipedia, «Ekman transport»; Davidson & Pothérat, ec. 19). Einstein: las hojas de té son llevadas al centro de la taza.",
+            "why": "Comprueba hacia dónde va la corriente en el fondo: 45° hacia dentro respecto al giro del agua, hasta 6·10⁻⁷. Un signo equivocado mandaría las laminillas hacia fuera."
+          },
+          "parallel": {
+            "title": "Paralela de nuevo: 1,78 mm sobre el fondo",
+            "setting": "Removido a 30 rpm; a medio camino del borde.",
+            "reads": "En z/d = π la corriente vuelve a ir en la dirección de la corriente de encima (Wikipedia, «Ekman transport»), con d = δ_Ω = (ν/Ω)^½ (Davidson & Pothérat).",
+            "why": "Comprueba el espesor de la capa límite a través de su forma: la altura a la que la página ya no muestra corriente hacia dentro ni hacia fuera, hallada por bisección, es π·δ = 1,78 mm. Un factor √2 equivocado en δ la desplazaría un 40 %."
+          },
+          "catch_up": {
+            "title": "El cilindro puesto a girar: 56,32 s",
+            "setting": "El cilindro puesto a girar a 30 rpm, el agua en reposo, 10 cm de profundidad.",
+            "reads": "El tiempo de Greenspan y Howard, T = (L²/νΩ)^½: el tiempo hasta que el agua se acerca hasta 1/e al nuevo giro; L es la mitad de la altura de su recipiente entre dos discos.",
+            "why": "Comprueba cuándo el agua de la página va todavía 1/e por detrás del giro del cilindro: tras 56,32 s, igual hasta 10⁻¹².",
+            "step": "Greenspan y Howard toman dos discos separados 2L, con una capa de Ekman en cada uno. El cilindro solo tiene fondo; su superficie libre actúa como un plano de simetría (así lo toman Davidson & Pothérat). Así la profundidad del agua H ocupa el lugar de L."
+          },
+          "spin_down": {
+            "title": "Removido, un minuto después: 12,77 rpm",
+            "setting": "Removido a 30 rpm, 10 cm de agua, 60 s después.",
+            "reads": "Davidson & Pothérat: Ω/Ω₀ = (1 + t/t_E)⁻², con 1/t_E = ½·ε₀·Ω₀ y ε₀ = (ν/Ω₀W²)^½, W la profundidad de un estanque con superficie libre.",
+            "why": "Comprueba cómo se frena el agua de la página: tras 60 s 12,77 en vez de 30 rpm, igual hasta 10⁻¹². Un frenado exponencial daría 10,3 rpm."
+          },
+          "bodewadt": {
+            "title": "La corriente ascendente: 1,78 en vez de 2,40 mm/s",
+            "setting": "Removido a 30 rpm, en el instante de remover.",
+            "reads": "La capa límite exacta de Bödewadt envía hacia arriba H∞ = 1,349 veces √(νΩ); la aproximación lineal (de Ekman) subestima H∞ en un 35 % aproximadamente (Davidson & Pothérat).",
+            "why": "Muestra dónde simplifica el modelo de la página: envía 1,78 mm/s hacia arriba desde la capa límite, la capa de Bödewadt 2,40 mm/s, un 26 % menos. Se permite un 30 %: tanto se aleja la aproximación lineal según Davidson & Pothérat."
+          },
+          "arrival": {
+            "title": "Una laminilla a 9 cm: 5,86 s hasta 1 cm",
+            "setting": "Removido a 30 rpm, 10 cm de agua; una laminilla a 9 cm del centro.",
+            "reads": "El giro del agua según Davidson & Pothérat, la corriente a la altura de la laminilla según la espiral de Ekman, menos 2 mm/s de rozamiento: dr/dt = −e^(−ζ)·sin ζ·(ωr − u_s/m(ζ)).",
+            "why": "Comprueba los pasos de la página: su laminilla, calculada imagen a imagen, llega a 1 cm tras 5,86 s, como el cálculo a mano con pasos dieciséis veces menores, igual hasta 10⁻⁵.",
+            "step": "Ninguna fuente calcula una laminilla. El cálculo a mano junta las fuentes: ω(t) según Davidson & Pothérat, ζ = z_f·√(ω/ν) con δ = (ν/ω)^½, la corriente hacia dentro e^(−ζ)·sin ζ y su módulo m(ζ) = |1 − e^(−(1+i)ζ)| según la espiral de Ekman, y resta el rozamiento u_s del módulo. Calcula dr/dt con Runge-Kutta en pasos de 1/960 s."
+          }
+        }
+      },
+      "symbols": {
+        "teacup_uv": "corriente en la capa límite respecto al fondo, transversal y longitudinal",
+        "teacup_uvbar": "corriente por encima de la capa límite",
+        "teacup_z": "altura sobre el fondo",
+        "teacup_d": "espesor de la capa de Ekman",
+        "teacup_nuE": "viscosidad, aquí la del agua",
+        "teacup_f": "parámetro de Coriolis, 2Ω en un depósito que gira a Ω",
+        "teacup_nu": "viscosidad cinemática del agua",
+        "teacup_Omega": "giro, aquí el del agua removida",
+        "teacup_T": "tiempo de puesta en giro",
+        "teacup_L": "mitad de la altura del recipiente entre dos discos",
+        "teacup_H": "profundidad del agua",
+        "teacup_Omega_t": "giro del agua en el instante t",
+        "teacup_Omega0": "giro del agua al remover",
+        "teacup_t": "tiempo desde que se removió",
+        "teacup_tE": "tiempo de rozamiento de una capa de Ekman lineal",
+        "teacup_eps0": "raíz del número de Ekman al principio",
+        "teacup_W": "profundidad del estanque",
+        "teacup_winf": "corriente ascendente desde la capa límite",
+        "teacup_Hinf": "corriente ascendente dividida por √(νΩ)",
+        "teacup_r": "distancia de la laminilla al eje",
+        "teacup_omega": "giro del agua",
+        "teacup_zeta": "altura del centro de la laminilla dividida por el espesor de la capa",
+        "teacup_zf": "altura del centro de la laminilla sobre el fondo, 0,1 mm",
+        "teacup_us": "lo que el rozamiento quita a la velocidad de la laminilla",
+        "teacup_m": "módulo de la corriente en la capa dividido por la velocidad del agua de encima"
+      }
+    }
+  }
+}

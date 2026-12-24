@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "windturbine": {
+      "at": {
+        "wheel": "A wheel stands in the wind, seen from the side. The wind comes from the left; the coloured dots are the air that goes through the wheel, the grey ones the air that passes it by.",
+        "brake": "The wheel gets its power from the speed of the air: it brakes it. You set how much of the wind is left far behind the wheel.",
+        "tube": "Brake harder and every cubic metre gives more. But slowed air needs more room: the tube gets wider behind and narrower ahead, and more of the wind goes round the outside."
+      },
+      "view_scene": "The wind turbine from the side, the air through the wheel and round it, and the wind shared out as a bar",
+      "view_chart": "Power per square metre of the wheel's circle over the wind",
+      "view_trick": "What comes through, what it gives up and what the wheel catches, by how much of the wind is left",
+      "play": {
+        "title": "Brake the wind",
+        "hint": "Set how much of the wind is left behind the wheel, and look for the setting at which the wheel catches most.",
+        "caption": "The bar shares out the wind that would cross the wheel's circle if the wheel were not there. The wheel here is the ideal one of the calculation. It is always drawn the same size, and the air runs faster than in reality.",
+        "best": "Brake it best",
+        "rest": "Wind that is left",
+        "rest_hint": "The speed of the air far behind the wheel, measured against the wind ahead. 100% means not braked.",
+        "wind": "Wind",
+        "wind_hint": "Ahead of the wheel. The marks: 8 m/s and twice that.",
+        "diameter": "Diameter",
+        "diameter_hint": "The mark at 126 m is the reference turbine, a published design for 5 MW. Other sizes are assumed to be built alike, with the same power per square metre.",
+        "mean": "Mean wind over the year",
+        "mean_hint": "For the year's yield only. How often it blows weaker and stronger is assumed (Rayleigh distribution).",
+        "ahead": "ahead of it",
+        "at_wheel": "at the wheel, {{m}} m",
+        "behind": "far behind",
+        "share": {
+          "caught": "caught",
+          "left": "moves on",
+          "round": "goes round",
+          "most": "at most"
+        },
+        "status": {
+          "free": "The wheel does not brake: all the wind goes through, and it catches nothing.",
+          "gentle": "Braked gently: {{through}}% of the wind goes through the wheel but gives up only {{given}}% of its energy. Caught: {{caught}}%.",
+          "best": "In this model it gets no better: {{through}}% of the wind goes through the wheel and gives up {{given}}% of its energy. Caught: {{caught}}%.",
+          "hard": "Braked too hard: what comes through gives up {{given}}% of its energy, but {{round}}% of the wind goes round the outside. Caught: {{caught}}%."
+        },
+        "wind_tile": "In the wind through this circle",
+        "caught_tile": "The ideal wheel catches now",
+        "best_tile": "It catches at most",
+        "machine_tile": "Current from the reference turbine",
+        "machine_off": "It stands still: it runs only between 3 and 25 m/s.",
+        "year_tile": "Electricity in a year",
+        "capacity_tile": "Share of a year at full power",
+        "even_tile": "Electricity in a year of even wind"
+      },
+      "chart": {
+        "caption": "The curves: the power in the wind, the most an ideal wheel catches of it, and the current from the reference turbine. The dots: the ideal wheel as you brake it (missing when it is off the chart), and the turbine.",
+        "wind_line": "in the wind",
+        "best_line": "at most 59.3%",
+        "machine_line": "reference turbine",
+        "axis_wind": "Wind (m/s)",
+        "axis_power": "W per m²"
+      },
+      "trick": {
+        "caption": "From left to right the wheel brakes less and less. One curve rises, the other falls; the wheel catches their product.",
+        "through": "wind that goes through the wheel",
+        "given": "energy it gives up there",
+        "caught": "caught: the two multiplied",
+        "axis": "wind that is left"
+      },
+      "sweet": {
+        "trick": "The wheel needs two things: a lot of air, and a lot of that air's speed. It cannot have both. Air that moves on more slowly needs more room, so it banks up ahead of the wheel, and part of the wind goes round the outside. Whoever wants to take everything gets less air.",
+        "numbers": "It is best to leave a third of the speed. Divide the wind's power into 27 parts, and 9 then go round the outside, 2 move on with the air, and the wheel catches 16: 16/27, or 59.3%. You need not hit that exactly: between a fifth and a half it stays above 56%.",
+        "real": "The figure holds for a single, thin, ideal wheel in open wind. In its best range the reference turbine turns 45.5% into current; on its shaft it is 48.2%, 81% of what is possible. In stronger wind it takes less on purpose, once its generator is fully loaded.",
+        "year": "The wind itself matters more than the last per cent: wind twice as fast carries eight times the power. That is why, in this model, a changing wind with a mean of 6 m/s brings the reference turbine 1.6 times as much electricity as an even one of 6 m/s."
+      },
+      "model": {
+        "intro": "The wheel is thought of as a thin disc that takes energy from the air evenly over its whole face, without friction and without setting the air turning. That is how Albert Betz reckoned; Frederick Lanchester had found the same maximum before him.",
+        "wind": "The power of the wind through a circle as big as the wheel. Speed counts three times: air twice as fast carries four times the energy per kilogram, and twice as much air arrives.",
+        "wind_numbers": "At 4 m/s that is 39 W on every square metre, at 8 m/s 314 W. The circle 126 m across gets 3.91 MW at 8 m/s.",
+        "middle": "Force times speed at the wheel is the power the wheel gets; on the left it comes from the momentum the air loses, on the right from its energy. The two must be equal: at the wheel the air has exactly the mean of its speeds ahead and behind.",
+        "share": "The share caught. The first factor is the air that goes through the wheel, measured against what would cross its circle without the wheel. The second is the part of its energy that this air gives up.",
+        "best": "At the highest point the slope is zero. That is the case at one third: two thirds of the wind come through and give up eight ninths of their energy.",
+        "best_numbers": "For the wheel of 126 m this means: it catches air that would come through a circle of 103 m far ahead; far behind, its tube is 178 m across. Of the 3.91 MW it catches 2.32 MW.",
+        "stop": "And if no wind at all is left behind the wheel? Then the formula still says 50%, but the air at rest would need endless room. The model describes braking that hard badly: behind a real wheel the air then tumbles instead of moving on calmly."
+      },
+      "computed": {
+        "machine_intro": "The reference turbine is a design that the American research institute NREL published so that everyone can reckon with the same figures: 126 m across, 5 MW, in operation from 3 to 25 m/s.",
+        "machine": "Its current: its best share of the wind's power until the generator is fully loaded, and then no more.",
+        "machine_numbers": "With 48.2% on the shaft and 94.4% of that as current it makes 1779 kW at 8 m/s; NREL's table has 1771 kW. Here it is fully loaded from 11.3 m/s, in the report from 11.4 m/s. In a weak wind this simple rule is too kind: at 3 m/s it gives more than twice as much.",
+        "often": "How often the wind blows how fast, if one knows only its yearly mean: the Rayleigh distribution. It is simpler and less accurate than a measurement on the spot.",
+        "year": "A year's yield: every strength of wind for as long as it blows. Divided by a year at full power it gives the share k. The page adds up 200 steps to full power (Simpson's rule); above that there is a closed formula.",
+        "year_numbers": "With a mean of 6 m/s it is 10.8 GWh, 25% of a year at full power; if it always blew at 6 m/s it would be 6.6 GWh. With a mean of 7 m/s, 17% more, it is 38% more electricity. This share has nothing to do with the 59.3%. For comparison: the 3 MW turbine at Haldenstein near Chur delivered 4.27 GWh in 2025 according to wind-data.ch, 16% of a year at full power.",
+        "drawing": "The air in the tube is drawn with the three speeds of the calculation; the smooth change between them comes from the formula for a tube of vortices. Its width follows from no air being lost.",
+        "left_out": "Left out: that the wind is stronger higher up and comes in gusts; thinner air at altitude; the shape of the blades; the air that turns behind the wheel; neighbouring turbines that stand in the slowed wind; and standstill for maintenance."
+      },
+      "symbols": {
+        "PW": "power of the wind through the wheel's circle",
+        "rho": "density of the air, 1.225 kg/m³",
+        "A": "area of the circle the wheel sweeps",
+        "v1": "speed of the wind ahead of the wheel",
+        "v": "speed of the air at the wheel",
+        "v2": "speed of the air far behind the wheel",
+        "F": "force with which the wheel brakes the air",
+        "cP": "share of the wind's power that is caught",
+        "r": "what is left of the wind: speed far behind over speed ahead",
+        "P": "the turbine's current, as a power",
+        "PN": "full power of its generator (rated power)",
+        "cM": "its best share on the shaft, 0.482",
+        "eta": "efficiency of the generator, 0.944",
+        "f": "share of the year per m/s of wind speed",
+        "mean": "yearly mean of the wind",
+        "E": "yield of a year",
+        "T": "length of a year",
+        "k": "share of a year at full power"
+      }
+    },
+    "checks": {
+      "cases": {
+        "windturbine": {
+          "betz": {
+            "title": "The most there is: 59.3%",
+            "setting": "A third of the wind is left.",
+            "reads": "At r = 1/3 two thirds of the air come through and give up eight ninths of their energy.",
+            "why": "Checks Betz's limit. By hand: 2/3 · 8/9 = 16/27 = 0.5926."
+          },
+          "two_thirds": {
+            "title": "The tube ahead: 102.9 m",
+            "setting": "The wheel of 126 m, braked best.",
+            "reads": "Far ahead of the wheel the tube has only two thirds of the area of the wheel's circle.",
+            "why": "Checks how much air goes through the wheel. By hand: 126 m · √(2/3) = 102.9 m."
+          },
+          "eightfold": {
+            "title": "Twice the wind, eight times the power",
+            "setting": "25 m/s against 12.5 m/s.",
+            "reads": "The power of the wind grows with the cube of its speed.",
+            "why": "Checks the cube. By hand: 2³ = 8."
+          },
+          "table": {
+            "title": "NREL's table at 8 m/s: 1771 kW",
+            "setting": "The reference turbine of 126 m at 8 m/s.",
+            "reads": "Best share on the shaft times the generator's efficiency times the wind's power.",
+            "why": "Checks the page's simple rule against the source's simulated curve. The page computes 1779 kW, 0.5% more."
+          },
+          "rated": {
+            "title": "Full power: from 11.4 m/s",
+            "setting": "The reference turbine at 11.4 m/s.",
+            "reads": "The wind at which the best share just gives the generator's 5 MW.",
+            "why": "Checks where the curve bends. The page computes 11.29 m/s, 1% less: close to full power the control in the report takes a little less than the best share."
+          },
+          "year": {
+            "title": "A year with a mean of 6 m/s: 24.7% of full power",
+            "setting": "The reference turbine in Rayleigh-distributed wind with a yearly mean of 6 m/s.",
+            "reads": "The integral over all strengths of wind, solved in closed form with the incomplete gamma function.",
+            "why": "Checks the page's sum against another way of reckoning. Derived: with s = π/4 · (v/6)², v³ times the distribution turns into the function γ(5/2, s). That gives 0.2467.",
+            "step": "The sources give the distribution and the turbine, not the yield. With s = π/4 · (v/6)², v³ times the distribution up to full power turns into γ(5/2, s); above it only counts how often the wind lies between rated and cut-out speed."
+          }
+        }
+      },
+      "symbols": {
+        "windturbine_cP": "share of the wind's power that is caught",
+        "windturbine_r": "what is left of the wind behind the wheel",
+        "windturbine_d1": "diameter of the tube far ahead of the wheel",
+        "windturbine_d": "diameter of the wheel",
+        "windturbine_A1": "area of the tube far ahead of the wheel",
+        "windturbine_A": "area of the circle the wheel sweeps",
+        "windturbine_PW": "power of the wind",
+        "windturbine_P": "the turbine's current, as a power",
+        "windturbine_cM": "best share on the shaft, 0.482",
+        "windturbine_eta": "efficiency of the generator, 0.944",
+        "windturbine_rho": "density of the air",
+        "windturbine_v1": "speed of the wind",
+        "windturbine_vN": "wind that loads the generator fully",
+        "windturbine_PN": "full power of the generator",
+        "windturbine_k": "share of a year at full power",
+        "windturbine_mean": "yearly mean of the wind",
+        "windturbine_gamma": "incomplete gamma function",
+        "windturbine_s": "short for the square of the wind speed, measured against the mean"
+      }
+    }
+  }
+}

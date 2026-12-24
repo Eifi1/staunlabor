@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "jetengine": {
+      "at": {
+        "engine": "Ön előtt egy hosszában felvágott hajtómű függ. Balról beáramlik a levegő, jobbról kiáramlik. Egy része a forró magon halad át, ahol az üzemanyag ég. A többit, a nagyobb részt, az elöl ülő lapátkerék, a ventilátor fújja a mag köré.",
+        "play": "Vegye el a ventilátort, majd tegye vissza, mindig ugyanannyi üzemanyaggal. Hagyja állni a repülőt, aztán repítse. Mikor tol a hajtómű a legerősebben?"
+      },
+      "view_scene": "Felvágott hajtómű: a levegő balról beáramlik, jobbról gyorsabban távozik, a tolóerő balra mutat",
+      "view_power": "Egy sáv: a teljesítmény mely része tolja a repülőt, és mely része marad a levegőben",
+      "view_thrust": "A tolóerő a repülési sebesség függvényében, három kétáramúsági foknál",
+      "view_fuel": "Az egységnyi tolóerőre jutó üzemanyag a kétáramúsági fok függvényében: a modell vonala és 21 hajtómű",
+      "scene": {
+        "in": "be: {{speed}} m/s",
+        "out": "ki: {{speed}} m/s",
+        "push": "Tolóerő: {{push}} kN"
+      },
+      "power": {
+        "all": "A levegőnek adott teljesítmény: {{mw}} MW",
+        "push": "a repülőt tolja: {{mw}} MW",
+        "wake": "szélként hátramarad: {{mw}} MW",
+        "caption": "Ha a repülő áll, a tolóerő nyom, de semmit sem mozdít: minden teljesítmény a mögötte fújó szélbe megy."
+      },
+      "thrust": {
+        "up": "Tolóerő, kN",
+        "along": "Repülési sebesség, km/h",
+        "fan": "kétáramúság {{ratio}} : 1",
+        "bare": "ventilátor nélkül",
+        "caption": "Mindig 1,04 kg üzemanyag másodpercenként. A ventilátor ott segít a legtöbbet, ahol a repülő lassú: felszálláskor."
+      },
+      "fuel": {
+        "up": "Üzemanyag tolóerőnként felszálláskor, g/(kN·s)",
+        "along": "Kétáramúsági fok",
+        "model": "modell",
+        "page": "az oldal hajtóműve (illesztve)",
+        "others": "20 másik hajtómű",
+        "caption": "A vonal egyetlen hajtóműhöz van illesztve, a másik 20-at 11 %-on belül eltalálja. Adatok a „Civil Jet Aircraft Design” című könyv hajtóműlistájából."
+      },
+      "play": {
+        "title": "Levegőt dobni hátra",
+        "hint": "Az üzemanyag változatlan, amíg a csúszkájához nem nyúl. Cseréljen ventilátort, és hasonlítsa össze a tolóerőt a földön és utazórepülésben.",
+        "caption": "A pontok a levegő, százszor lassabban a valóságosnál; hogy belül hogyan gyorsul, az egyszerűsített. A hajtóműből nézve a repülési sebességgel érkezik.",
+        "ground": "A földön",
+        "cruise": "Utazás",
+        "fans": {
+          "bare": "ventilátor nélkül",
+          "page": "ventilátor, 6 : 1",
+          "wide": "nagy ventilátor, 11 : 1"
+        },
+        "bypass": "Kétáramúsági fok",
+        "bypass_hint": "Hányszor több levegő megy a mag körül, mint rajta át. A jel: 6, az első Airbus A320-asok hajtóműve.",
+        "speed": "Repülési sebesség",
+        "speed_hint": "Ilyen gyorsan jön a levegő a hajtómű felé. A jel: 854 km/h, 0,8 Mach 10,7 km magasan.",
+        "fuel": "Üzemanyag",
+        "fuel_hint": "Ennyi kerozin ég el a magban. A jel: 1,04 kg másodpercenként, teljes tolóerő felszálláskor.",
+        "push_tile": "Tolóerő",
+        "air_tile": "Levegő a hajtóművön át",
+        "gain_tile": "Ennyivel gyorsabban ki",
+        "share_tile": "A repülőt toló rész",
+        "sfc_tile": "Üzemanyag tolóerőnként",
+        "bare_tile": "Tolóerő ventilátor nélkül",
+        "status": {
+          "ground_fan": "A hajtómű másodpercenként {{air}} kg levegőt dob hátra, álló helyzetből {{out}} m/s sebességre: a tolóerő {{push}} kN. A modellben ventilátor nélkül ugyanennyi üzemanyag {{bare}} kN-t adna.",
+          "ground_bare": "Ventilátor nélkül a hajtómű csak {{air}} kg levegőt dob hátra másodpercenként, viszont {{out}} m/s sebességgel. Ez {{push}} kN tolóerő.",
+          "flight_fan": "Másodpercenként {{air}} kg levegő jön be {{in}} m/s és távozik {{out}} m/s sebességgel: a tolóerő {{push}} kN. A teljesítmény {{share}} %-a tolja a repülőt.",
+          "flight_bare": "Ventilátor nélkül: másodpercenként {{air}} kg levegő, be {{in}} m/s, ki {{out}} m/s sebességgel. Ez {{push}} kN tolóerő, és a teljesítménynek csak {{share}} %-a tolja a repülőt."
+        }
+      },
+      "model": {
+        "intro": "Aki előre akarja tolni magát, annak valami mást hátra kell tolnia. A hajtómű ehhez a rajta átáramló levegőt használja. Hátrafelé nyomja, a levegő pedig ugyanolyan erősen előre, belül a lapátokra és a falakra. A sugár nem a repülő mögötti levegőtől löki el magát.",
+        "push": "A tolóerő a másodpercenként átáramló levegő szorozva a közben nyert sebességgel. A földön ez 386 kg, 0-ról 288 m/s-ra: 111 kN, annyi, mint 11,3 tonna súlya.",
+        "power": "A gyorsabb levegő teljesítménybe kerül, és az a sebesség négyzetével nő. Itt egy kilogramm kerozin 15,4 MJ mozgási energiát ad a levegőnek, hőjének 36 %-át. Másodpercenként 1,04 kg mellett ez 16,0 MW.",
+        "bypass": "A magon mindig 55 kg levegő megy át másodpercenként. A ventilátor ennek B-szeresét fújja köré; B neve kétáramúsági fok, itt 6. A modellben minden levegő egyforma gyorsan távozik.",
+        "speed": "Minél gyorsabb a repülő, annál gyorsabban érkezik már a levegő, és annál kevesebb sebességet nyer. A 111 kN-ból a modellben 854 km/h-nál 52 kN marad, ugyanannyi üzemanyaggal. Ha olyan gyorsan menne ki, ahogy bejön, a tolóerő nulla volna.",
+        "rocket": "Egy rakéta levegő nélkül is repülhet, mert mindent magával visz, amit hátradob. Itt ez víz:"
+      },
+      "computed": {
+        "out": "Az érkező levegő mozgási energiájához hozzáadódik az üzemanyag teljesítménye. Ebből következik, milyen gyorsan távozik a levegő, abból pedig a tolóerő. Zárt képletek ezek; az oldal minden változtatásnál újraszámolja őket.",
+        "share": "A teljesítménynek csak egy része tolja a repülőt, a többi szélként hátramarad. A modellben 854 km/h-nál ventilátorral 78 %, nélküle 46 % tol. Ennek a résznek a neve propulziós hatásfok.",
+        "sources": "A számítás az első Airbus A320-asok CFM56-5A1 hajtóművével készült. Egyetlen szám van illesztve, az egy kilogramm üzemanyagra jutó mozgási energia, ehhez az álló hajtóműhöz. Felszálláskor a modell 20 másik hajtómű üzemanyagát 11 %-on belül eltalálja. Két további, az RB211-524H és az RB211-535E4 kimaradt: a lista náluk a felszálláshoz láthatóan majdnem az utazórepülés értékét adja meg, és a modell 33, illetve 38 %-kal alatta maradna. Utazórepülésben 17 %-kal többet számol.",
+        "left_out": "Mindenekelőtt a magasság hiányzik: ott ritkább a levegő, kevesebb áramlik át, és a hajtóműnek kevesebb üzemanyag kell. A haladás már elöl összenyomja a levegőt, és az hideg; mindkettő segíti a magot. Hiányzik a ventilátor vesztesége és az üzemanyag tömege is a sugárban, legfeljebb a levegő 2,2 %-a."
+      },
+      "sweet": {
+        "trick": "A sugárhajtású repülő attól a levegőtől löki el magát, amelyet ő maga dob hátra. A tolóerőnél a tömeg szorozva a sebességgel számít, fizetni viszont a tömeg és a sebesség négyzetének szorzatáért kell. Ezért takarékosabb sok levegőt kicsit gyorsítani, mint kevés levegőt nagyon.",
+        "slow": "Ugyanez egy sorban: minél lassabban távozik a levegő, annál nagyobb tolóerőt ad ugyanaz a teljesítmény.",
+        "numbers": "A modellben álló helyzetben ugyanannyi üzemanyag a ventilátorral hétszer annyi levegőt mozgat. Ez 761 helyett 288 m/s sebességgel távozik, és a tolóerő 2,6-szer akkora: 42 helyett 111 kN. 854 km/h-nál még mindig 1,7-szer akkora.",
+        "limit": "Akkor miért nem még nagyobb? 6 : 1 helyett 11 : 1 mellett a tolóerő a modellben a földön 31 %-kal nő, 854 km/h-nál viszont csak 9 %-kal. A nagy ventilátor ráadásul nehéz, és maga is fékez a levegőben; ezt az oldal nem számolja.",
+        "rotor": "A helikopternél ugyanez a helyzet: nagy rotorja sok levegőt nyom lassan lefelé."
+      },
+      "symbols": {
+        "T": "tolóerő",
+        "air": "a hajtóművön átáramló összes levegő másodpercenként",
+        "in": "az érkező levegő sebessége, egyenlő a repülésivel",
+        "out": "a levegő sebessége a hajtómű mögött, onnan nézve",
+        "P": "a levegőnek adott teljesítmény",
+        "fuel": "üzemanyag másodpercenként",
+        "core": "a magon átmenő levegő, 55 kg/s",
+        "B": "kétáramúsági fok: a mag körüli levegő a magon átmenőhöz képest",
+        "eta": "propulziós hatásfok: a teljesítmény repülőt toló része",
+        "e": "a levegő mozgási energiája egy kilogramm üzemanyagra, 15,4 MJ/kg"
+      }
+    },
+    "checks": {
+      "cases": {
+        "jetengine": {
+          "small_fan": {
+            "title": "Kis ventilátor: 14,7 g kN-onként és másodpercenként",
+            "setting": "Kétáramúsági fok 1,77, a földön, teljes üzemanyaggal.",
+            "reads": "A hajtóműlista: a Pratt & Whitney JT8D-219 felszálláskor óránként 0,519 font üzemanyagot kér egy font tolóerőhöz, ez 14,70 g/(kN·s).",
+            "why": "Azt ellenőrzi, mibe kerül egy kisebb ventilátor, olyan hajtóművön, amelyhez semmi sincs illesztve: 14,86. A megengedett eltérés 5 %. Nem mindegyikhez jut ilyen közel a modell: a lista más hajtóművei akár 11 %-kal is eltérnek."
+          },
+          "middle_fan": {
+            "title": "Közepes ventilátor: 12,7 g kN-onként és másodpercenként",
+            "setting": "Kétáramúsági fok 3,07, a földön, teljes üzemanyaggal.",
+            "reads": "Ugyanaz a lista: a Rolls-Royce Tay 651 esetében 0,450 font óránként egy font tolóerőhöz, 12,75 g/(kN·s).",
+            "why": "A másik kettő közötti pontot ellenőriz: 12,26, 4 %-kal kevesebb. A megengedett eltérés 5 %; a lista más hajtóművei akár 11 %-kal is eltérnek."
+          },
+          "cruise": {
+            "title": "Utazórepülésben: 16,9 g kN-onként és másodpercenként",
+            "setting": "Kétáramúsági fok 6, 854 km/h, teljes üzemanyaggal.",
+            "reads": "Ugyanaz a lista, ennek az oldalnak a hajtóműve: 0,80 Mach mellett, 35 000 láb magasan 0,596 font óránként egy font tolóerőhöz, 16,88 g/(kN·s).",
+            "why": "Megmutatja, hol túl egyszerű a modell: 19,82, vagyis 17 %-kal több. Fent hideg a levegő, és a haladás már összenyomta, így a mag többet hoz ki az üzemanyagból. A megengedett eltérés 20 %."
+          },
+          "efficiency": {
+            "title": "A teljesítmény 78 %-a tol",
+            "setting": "Kétáramúsági fok 6, 854 km/h, teljes üzemanyaggal.",
+            "reads": "Wikipédia, „Propulsive efficiency”: a levegőt beszívó hajtóműveknél a propulziós hatásfok 2/(1 + v₉/v₀), ahol v₉ a sugár, v₀ a repülés sebessége.",
+            "why": "A teljesítmény megoszlását ellenőrzi: az oldal a tolóerő és a sebesség szorzatát osztja a teljesítménnyel, és ugyanúgy 0,78-ot kap."
+          },
+          "no_fan": {
+            "title": "Ventilátor nélkül: 42,0 kN",
+            "setting": "Ventilátor nélkül, a földön, teljes üzemanyaggal.",
+            "reads": "NASA Glenn: a tolóerő a levegő mennyiségétől és sebességeinek különbségétől függ. Hozzá a hajtóműlista: 25 000 font tolóerő 6-os kétáramúsági foknál.",
+            "why": "Azt ellenőrzi, mit ad a ventilátor álló helyzetben: √7-szeres tolóerőt ugyanannyi üzemanyagból.",
+            "step": "Álló helyzetből a teljesítmény ½·ṁ·v², a tolóerő ṁ·v, tehát a tolóerő négyzete 2·P·ṁ. A levegő hetede azonos teljesítménnyel √7-ed részére csökkenti a tolóerőt: 111,2 kN osztva 2,646-tal."
+          },
+          "wake": {
+            "title": "3,56 MW szélként hátramarad",
+            "setting": "Kétáramúsági fok 6, 854 km/h, teljes üzemanyaggal.",
+            "reads": "Wikipédia, „Propulsive efficiency”: minden ilyen hajtás sugarat hagy maga mögött, amelynek energiája a hajtómű teljesítménye mínusz az előretoló teljesítmény.",
+            "why": "Azt ellenőrzi, hogy nem vész el teljesítmény: az oldal a levegő talajhoz mért sebességéből számolja a szelet, és ugyanazt a 3,56 MW-ot kapja.",
+            "step": "A teljesítmény 16,00 MW, mint álló helyzetben. Az 52,4 kN tolóerő szorozva 237,2 m/s-mal 12,44 MW. A többi a levegőben marad."
+          }
+        }
+      },
+      "symbols": {
+        "jetengine_T": "tolóerő",
+        "jetengine_air": "a hajtóművön átáramló összes levegő másodpercenként",
+        "jetengine_in": "az érkező levegő sebessége, egyenlő a repülésivel",
+        "jetengine_out": "a levegő sebessége a hajtómű mögött, onnan nézve",
+        "jetengine_P": "a levegőnek adott teljesítmény",
+        "jetengine_fuel": "üzemanyag másodpercenként",
+        "jetengine_core": "a magon átmenő levegő, 55 kg/s",
+        "jetengine_B": "kétáramúsági fok: a mag körüli levegő a magon átmenőhöz képest",
+        "jetengine_eta": "propulziós hatásfok: a teljesítmény repülőt toló része",
+        "jetengine_T0": "tolóerő ventilátor nélkül"
+      }
+    }
+  }
+}

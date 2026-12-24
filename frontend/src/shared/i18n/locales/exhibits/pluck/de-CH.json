@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "pluck": {
+      "at": {
+        "string": "Über einen langen Kasten ist eine Stahlsaite gespannt, vom Sattel bis zum Steg. Ein Bund lässt sich unter ihr verschieben und drückt sie nieder; dann klingt nur der Teil zwischen Bund und Steg. Auf zwei Drittel gekürzt, klingt sie eine Quinte höher, auf die Hälfte eine Oktave.",
+        "pluck": "Ziehen Sie die Saite mit dem Finger zur Seite und lassen Sie los: einmal in der Mitte, einmal nahe am Steg. Der Ton ist beide Male derselbe. Klingt die Saite auch gleich?"
+      },
+      "view_string": "Die Saite zwischen Sattel und Steg, der Bund darunter; die Saite selbst langsam gezeichnet",
+      "view_harmonics": "Die Stärke der ersten zwölf Harmonischen; es fehlen: {{missing}}",
+      "view_trick": "Die ersten sechs Schwingungsformen der Saite und die Zupfstelle",
+      "play": {
+        "title": "Die Saite zupfen",
+        "hint": "Fassen Sie die Saite irgendwo zwischen Bund und Steg, ziehen Sie sie zur Seite und lassen Sie los. Schieben Sie den Bund. Was ändert sich, wenn Sie in der Mitte statt nahe am Steg zupfen?",
+        "caption": "Rechts der Steg, links der Sattel, dazwischen der Bund. Die Saite {{slow}}-mal langsamer gezeichnet, als sie schwingt, und {{taller}}-mal höher, als sie ausschlägt. Gestrichelt das Parallelogramm, um das ihre zwei Knicke laufen.",
+        "pluck": "Zupfen",
+        "at": "Zupfstelle, Anteil der Länge vom Steg",
+        "at_hint": "50 % ist die Mitte. Die Seite beginnt bei einem Fünftel (20 %). Die Stelle rastet in Hundertzwanzigsteln der Länge ein, so treffen Sie Hälfte, Drittel und Fünftel genau.",
+        "height": "Auslenkung an der Zupfstelle",
+        "height_hint": "Höchstens 1 cm, nahe an einem Ende weniger: Die Saite steigt nie steiler als 1 zu 10, sonst dehnte das Zupfen sie merklich.",
+        "fret": "Bund: klingender Anteil der Saite",
+        "fret_hint": "100 % ist die leere Saite. Zwei Drittel geben die Quinte, drei Viertel die Quarte, die Hälfte die Oktave, ein Viertel zwei Oktaven.",
+        "sound_hint": "Spielt die ersten {{count}} Harmonischen als Sinustöne, jede so stark, wie sie am Steg zieht; die höheren klingen schneller ab (angenommen). Zupfen Sie, um zu hören.",
+        "volume": "Lautstärke",
+        "tone": "Grundton",
+        "ratio": "Mal der leeren Saite",
+        "interval": "Über der leeren Saite",
+        "swing": "Ausschlag der 1. Harmonischen",
+        "bridge": "Steg",
+        "nut": "Sattel",
+        "fret_label": "Bund",
+        "status": {
+          "held": "Gehalten bei {{at}} der Länge vom Steg, {{h}} mm zur Seite. Loslassen zupft.",
+          "missing": "Gezupft bei {{at}}: Grundton {{hz}} Hz. Es fehlen die Harmonischen {{list}}.",
+          "none": "Gezupft bei {{at}}: Grundton {{hz}} Hz. Von den ersten zwölf Harmonischen fehlt keine."
+        },
+        "verdict": "Derselbe Ton, ein anderer Klang. Wo Sie zupfen, ändert den Grundton nicht: Den setzen Länge, Spannung und Masse. Es ändert, wie stark jede Harmonische mitklingt. In der Mitte fehlen alle geraden, die Oktave zuerst; nahe am Steg klingen viele hohe fast so stark wie der Grundton, und der Klang wird hell und scharf.",
+        "second": "Zug der 2. Harmonischen, Anteil an der 1.",
+        "third": "Zug der 3. Harmonischen, Anteil an der 1."
+      },
+      "harmonics": {
+        "axis": "Nummer der Harmonischen",
+        "caption": "Die ersten zwölf Harmonischen. Gefüllt: ihr Ausschlag; umrandet: ihr Zug am Steg, den der Lautsprecher spielt; beides als Anteil an dem der ersten. Ein Kreuz: Diese Harmonische hat an der Zupfstelle einen Knoten und fehlt."
+      },
+      "change": {
+        "title": "Die Saite ändern",
+        "hint": "Spannung und Masse pro Meter, wie beim Stimmen und beim Wechseln der Saite. Die Länge setzt der Bund.",
+        "tension": "Spannung",
+        "tension_hint": "Die Seite beginnt bei 121 N. Viermal so viel gibt die Oktave darüber, ein Viertel die Oktave darunter.",
+        "density": "Masse pro Meter",
+        "density_hint": "Die Seite beginnt bei 2.5 g pro Meter. Eine viermal schwerere Saite klingt eine Oktave tiefer.",
+        "speed": "Wellengeschwindigkeit",
+        "open": "Grundton der leeren Saite",
+        "period": "Eine Schwingung der leeren Saite"
+      },
+      "model": {
+        "intro": "Die Saite der Seite ist 1 m lang, wiegt 2.5 g pro Meter und ist mit 121 N gespannt. Wellen laufen auf ihr mit 220 m/s. In ihrem tiefsten Ton passt eine halbe Welle zwischen die Enden: 110 Hz, das A zwei Oktaven unter 440 Hz. Mit ihm klingen seine ganzzahligen Vielfachen, die Harmonischen.",
+        "tone": "Der Grundton aus Länge, Spannung und Masse pro Meter, die Gesetze von Mersenne; die n-te Harmonische schwingt n-mal so schnell. Viermal so viel Spannung oder ein Viertel der Masse hebt den Ton um eine Oktave.",
+        "fret": "Der Bund lässt den Anteil s der Saite klingen, und der Grundton steigt wie 1/s. Auf zwei Drittel gekürzt, klingt sie mit 165 Hz, eine Quinte über der leeren Saite (3 : 2, 702.0 Cent); auf drei Viertel mit 146.7 Hz, eine Quarte (4 : 3, 498.0 Cent); auf die Hälfte mit 220 Hz, eine Oktave; auf ein Viertel mit 440 Hz.",
+        "interval": "Wie hoch der gegriffene Ton über dem der leeren Saite liegt: als Verhältnis und in Cent, 1200 Cent sind eine Oktave.",
+        "pluck": "Gezupft wird die Saite im Abstand p = β·L vom Steg um h zur Seite gezogen und aus der Ruhe losgelassen. Am Anfang ist sie ein Dreieck. Als Summe ihrer Schwingungsformen sin(nπx/L) geschrieben, bekommt jede Harmonische ihren eigenen Ausschlag aₙ und schwingt mit ihrer eigenen Frequenz.",
+        "series": "Die Saite als Summe ihrer Harmonischen. Jede bekommt so viel, wie ihre eigene Form an der Zupfstelle ausschlägt, geteilt durch n². Bei einem Fünftel und 5 mm schwingt die erste mit 3.72 mm, die zweite mit 1.51 mm, die dritte mit 0.67 mm.",
+        "young": "Hat eine Harmonische an der Zupfstelle einen Knoten, ist sin(nπβ) = 0: Sie fehlt ganz. In der Mitte gezupft fehlen alle geraden; die erste schwingt mit 8h/π² = 4.05 mm, die dritte mit einem Neuntel davon. Bei einem Fünftel fehlen die fünfte und die zehnte, bei einem Drittel die dritte, sechste, neunte und zwölfte. Das fand Thomas Young um 1800.",
+        "motion": "Für die Zeichnung braucht es die Summe nicht. Losgelassen, zerfällt das Dreieck in zwei Hälften, die nach links und rechts laufen und an den Enden umgedreht zurückkehren. Zwischen zwei Knicken, die von der Zupfstelle auseinanderlaufen, bleibt die Saite gerade. Die Knicke laufen um ein Parallelogramm: das Dreieck und sein auf den Kopf gestelltes Spiegelbild.",
+        "dalembert": "Die Saite als Mittel zweier Wellen, die mit v nach beiden Seiten laufen (d'Alembert). y₀* ist das Dreieck, an jedem Ende umgedreht fortgesetzt, so dass es sich alle 2L wiederholt.",
+        "mirrored": "Nach einer halben Schwingung, bei 110 Hz nach 4.5 ms, ist die Saite das Dreieck auf den Kopf gestellt und von Ende zu Ende gespiegelt. Gezupft bei einem Fünftel, steht die Spitze nun 0.8 m vom Steg, 5 mm unter der Ruhelage."
+      },
+      "symbols": {
+        "f1": "Grundton",
+        "fn": "Frequenz der n-ten Harmonischen",
+        "n": "Nummer der Harmonischen",
+        "L": "klingende Länge, vom Bund bis zum Steg",
+        "T": "Spannung der Saite",
+        "mu": "Masse der Saite pro Meter",
+        "s": "klingender Anteil der Saite",
+        "L0": "Länge der leeren Saite, vom Sattel bis zum Steg",
+        "f10": "Grundton der leeren Saite",
+        "delta": "Intervall über der leeren Saite",
+        "y": "Auslenkung der Saite",
+        "x": "Ort auf der Saite, vom Steg aus",
+        "t": "Zeit seit dem Loslassen",
+        "an": "Ausschlag der n-ten Harmonischen",
+        "h": "Auslenkung an der Zupfstelle",
+        "beta": "Zupfstelle: Abstand p vom Steg, als Anteil der Länge",
+        "y0s": "das Dreieck, an den Enden umgedreht fortgesetzt",
+        "v": "Wellengeschwindigkeit",
+        "y0": "die Saite beim Loslassen, das Dreieck",
+        "Fn": "Zug der n-ten Harmonischen am Steg",
+        "An": "Stärke der n-ten Harmonischen im Lautsprecher",
+        "hmax": "die höchste Auslenkung, 1 cm",
+        "tau": "Abklingzeit der ersten Harmonischen, angenommen"
+      },
+      "computed": {
+        "system": "Die Seite braucht keine Zeitschleife: Form, Ausschläge und Töne sind geschlossene Formeln, gerechnet in Ihrem Browser mit denselben Formeln wie im Rechenkern der Seite. Gezeichnet wird die Saite als gerade Linien durch ihre Enden und ihre Knicke; das ist sie, exakt, ohne Reihe.",
+        "pull": "Was der Kasten hört, ist der Zug der Saite am Steg: die Spannung mal ihre Neigung dort. Jede Harmonische zieht n-mal stärker, als ihr Ausschlag allein sagt; ihr Zug fällt wie 1/n, ihr Ausschlag wie 1/n². In der Mitte gezupft, ziehen die erste, dritte und fünfte wie 1 : 1/3 : 1/5; bei einem Zehntel zieht die zweite mit 95 %, die dritte mit 87 % der ersten.",
+        "decay": "Was der Lautsprecher spielt: die ersten 16 Harmonischen als Sinustöne, jede so stark wie ihr Zug am Steg im Verhältnis zum stärksten, so laut, wie hoch gezupft ist. Dass die n-te n-mal schneller verklingt als die erste, mit τ = 2 s, die zehnte also in 0.2 s, ist angenommen, nicht gerechnet.",
+        "drawing": "Die Zeichnung läuft 250-mal langsamer als die Saite und zeigt sie 15-mal höher, als sie ausschlägt. Sie verliert nichts: In dieser Zeitlupe bräuchte eine echte Saite Minuten, um auszuklingen.",
+        "left_out": "Weggelassen: die Steifigkeit der Saite, die ihre hohen Harmonischen ein wenig über die ganzen Vielfachen hebt; dass ein Zupfen die Saite dehnt und ihre Spannung erhöht (die Seite hält ihre Neigung darum unter 1 zu 10); Finger und Plektrum, die keine scharfe Ecke hinterlassen; das Nachgeben des Stegs und die Resonanzen des Kastens; die Verluste, die die Zeichnung ganz weglässt und der Ton nur annimmt; das Schwingen aus der Zeichenebene."
+      },
+      "sweet": {
+        "trick": "Der Trick: Jede Harmonische ist eine eigene Schwingungsform der Saite, mit n Bäuchen und Knoten dazwischen. Der Finger zieht die Saite an einer Stelle zur Seite, und jede Form bekommt so viel, wie sie dort ausschlägt. Hat sie dort einen Knoten, bekommt sie nichts.",
+        "numbers": "In der Mitte stehen die Knoten aller geraden Formen: Ohne sie klingt die Saite hohl. Nahe am Steg schlagen fast alle Formen aus, auch die hohen: Der Klang wird hell. Der Grundton bleibt 110 Hz, wo immer Sie zupfen.",
+        "sources": "Thomas Young beschrieb 1800, dass beim Zupfen die Harmonischen fehlen, die an der Zupfstelle einen Knoten haben; Hermann Helmholtz bestätigte es mit Resonatoren und nannte den Klang der in der Mitte gezupften Saite hohl. Jean le Rond d'Alembert hatte 1747 die schwingende Saite als zwei gegenläufige Wellen gelöst."
+      },
+      "trick": {
+        "caption": "Die ersten sechs Schwingungsformen, der Steg rechts wie oben, gestrichelt die Zupfstelle. Der Punkt zeigt, wie weit jede Form dort ausschlägt; rechts ihr Ausschlag nach dem Zupfen, als Anteil an dem der ersten."
+      }
+    },
+    "checks": {
+      "cases": {
+        "pluck": {
+          "open": {
+            "title": "Die leere Saite: 110 Hz",
+            "setting": "Die Saite der Seite, leer: 1 m, mit 121 N gespannt, 2.5 g pro Meter.",
+            "reads": "Eine Welle läuft auf der Saite mit der Wurzel aus Spannung durch Masse pro Meter, v = √(T/μ). Im Grundton sind die beiden Enden Knoten, die Länge ist eine halbe Wellenlänge; daraus folgen Mersennes Gesetze: f = v/(2L) = (1/(2L))·√(T/μ).",
+            "why": "Von Hand: √(121/0.0025) = 220 m/s, geteilt durch 2 m: 110 Hz."
+          },
+          "fifth": {
+            "title": "Zwei Drittel: eine Quinte, 3 : 2",
+            "setting": "Der Bund auf zwei Drittel der Länge; die Saite wie am Start.",
+            "reads": "Die Frequenz ist umgekehrt proportional zur Länge der Saite; für eine Oktave höher halbiert man die Länge. Eine reine Quinte ist ein Frequenzverhältnis von 3 : 2.",
+            "why": "Prüft den Bund: Zwei Drittel der Länge geben das 3/2-fache der Frequenz, 165 Hz statt 110 Hz."
+          },
+          "swing": {
+            "title": "Der Ausschlag der Oktave: 1.51 mm",
+            "setting": "Gezupft bei einem Fünftel der Länge vom Steg, 5 mm zur Seite, wie am Start.",
+            "reads": "Gezupft wird die Saite im Abstand d vom Ende um h ausgelenkt und aus der Ruhe losgelassen; ihre Anfangsform ist ein Dreieck aus zwei Geraden. Ihre Fourier-Koeffizienten sind Aₙ = (2h/(n²π²)) · L²/(d(L − d)) · sin(dnπ/L); sie verschwinden, wo n ein ganzzahliges Vielfaches von L/d ist.",
+            "why": "Von Hand mit L = 1 m, d = 0.2 m, h = 5 mm und n = 2: 2 · 5 mm/(4π²) · 1/0.16 · sin(0.4π) = 1.51 mm."
+          },
+          "young": {
+            "title": "In der Mitte gezupft: keine gerade Harmonische",
+            "setting": "Gezupft in der Mitte, 5 mm zur Seite.",
+            "reads": "Thomas Young zeigte als Erster: Wird eine Saite an einem Knoten einer ihrer Harmonischen gezupft, angeschlagen oder gestrichen, fehlen alle Schwingungsformen, die dort einen Knoten haben. In der Mitte angeregt, fehlen alle geraden Teiltöne, und der Klang wird eigentümlich hohl; bei einem Drittel fehlen der dritte, sechste und neunte.",
+            "why": "Prüft die Knoten: Der grösste Ausschlag der 2., 4., 6., 8., 10. und 12. Harmonischen ist null, nicht nur klein."
+          },
+          "mirror": {
+            "title": "Nach einer halben Schwingung: das Dreieck gespiegelt",
+            "setting": "Gezupft wie am Start, angehalten nach einer halben Schwingung.",
+            "reads": "Die gezupfte Saite bleibt in einer Hülle, dem Parallelogramm aus ihrer Anfangsform und deren umgedrehtem Spiegelbild. D'Alembert löst die Wellengleichung mit zwei Wellen, die mit derselben Geschwindigkeit in entgegengesetzte Richtungen laufen: aus der Ruhe losgelassen, u(x, t) = ½·[g(x − ct) + g(x + ct)].",
+            "why": "Prüft die Zeichnung: Wo das Spiegelbild der Zupfstelle steht, 0.8 m vom Steg, ist die Saite nach einer halben Schwingung 5 mm unter der Ruhelage.",
+            "step": "Nach einer halben Schwingung ist jede der beiden Wellen um die Länge L gelaufen. Das umgedreht fortgesetzte Dreieck, um L verschoben, ist an jeder Stelle x das umgedrehte Dreieck bei L − x, nach links wie nach rechts; ihr Mittel ist darum −y₀(L − x), und bei x = L − d ist das −h."
+          },
+          "series": {
+            "title": "Die Zeichnung ist die Summe der Harmonischen",
+            "setting": "Gezupft wie am Start, angehalten nach 0.3 Schwingungen; gelesen 35 cm vom Steg.",
+            "reads": "Die ganze Fourier-Reihe der gezupften Saite: y(x, t) = Σ Aₙ · sin(nπx/L) · cos(2π · nc/(2L) · t). Es geht auch ohne Fourier-Koeffizienten und Reihen: Zwei Dreieckwellen, eine nach rechts und eine nach links laufend, ergeben zusammen dieselbe Bewegung der Saite.",
+            "why": "Prüft die Zeichnung gegen die Reihe: 10 000 Glieder, von Hand summiert, treffen die geschlossene Form der Seite, −2.1875 mm, auf 6 · 10⁻¹¹ genau."
+          }
+        }
+      },
+      "symbols": {
+        "pluck_f": "Grundton der Saite",
+        "pluck_v": "Wellengeschwindigkeit",
+        "pluck_L": "klingende Länge",
+        "pluck_T": "Spannung der Saite",
+        "pluck_mu": "Masse der Saite pro Meter",
+        "pluck_f1": "Grundton bei der klingenden Länge L",
+        "pluck_An": "Ausschlag der n-ten Harmonischen",
+        "pluck_n": "Nummer der Harmonischen",
+        "pluck_h": "Auslenkung an der Zupfstelle",
+        "pluck_d": "Abstand der Zupfstelle vom Steg",
+        "pluck_y": "Auslenkung der Saite",
+        "pluck_y0": "die Saite beim Loslassen, das Dreieck",
+        "pluck_x": "Ort auf der Saite, vom Steg aus",
+        "pluck_T1": "Dauer einer Schwingung, 1/f₁",
+        "pluck_t": "Zeit seit dem Loslassen",
+        "pluck_c": "Wellengeschwindigkeit"
+      }
+    }
+  }
+}

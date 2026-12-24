@@ -1,0 +1,136 @@
+{
+  "experiments": {
+    "diver": {
+      "at": {
+        "bottle": "In a bottle full of water floats a small glass tube, open at the bottom, with a bubble of air at its top that just keeps it afloat.",
+        "squeeze": "Squeeze the bottle and the diver sinks; let go and it rises again.",
+        "hover": "In between there is a depth where it would hover. But it never stays there: it sinks on or it rises."
+      },
+      "view": "The bottle with its water, the diver and the depth it would hover at",
+      "play": {
+        "title": "Squeeze the bottle",
+        "hint": "Squeeze the bottle with the slider. Try to keep the diver hovering in the middle.",
+        "surface": "Back to the surface",
+        "squeeze": "The hand's squeeze",
+        "squeeze_hint": "How much the hand raises the pressure in the bottle.",
+        "caption": "The bottle, {{depth}} cm of water; dashed, the depth the diver would hover at with this squeeze. The diver is drawn larger than it is.",
+        "hover_line": "hovers here",
+        "motion": {
+          "floats": "The diver floats at the top.",
+          "rises": "The diver rises.",
+          "hovers": "The diver hovers – for now.",
+          "sinks": "The diver sinks.",
+          "bottom": "The diver lies on the bottom."
+        },
+        "depth": "Depth",
+        "speed": "Sinking speed",
+        "bubble": "Bubble",
+        "hover": "Hover depth"
+      },
+      "change": {
+        "title": "Rebuild the diver",
+        "hint": "Give the diver more or less air and change the height of the water.",
+        "air": "Air in the diver",
+        "air_hint": "The bubble at the surface, unsqueezed. Under 1.81 cm³ it would go under.",
+        "depth": "Water's height",
+        "depth_hint": "How deep the water in the bottle is."
+      },
+      "figures": {
+        "reserve": "Spare buoyancy at the surface",
+        "bubble": "Bubble it hovers with",
+        "sinking": "Squeeze that sinks it from the top",
+        "bottom": "Squeeze under which it rises from the bottom"
+      },
+      "chart": {
+        "hover_hint": "The depth the diver would hover at, by the hand's squeeze; dashed, the surface and the bottom.",
+        "hover": "Hover depth",
+        "surface": "Surface",
+        "bottom": "Bottom",
+        "depth": "Depth",
+        "squeeze": "The hand's squeeze",
+        "lift_hint": "Buoyancy less weight by depth, for three squeezes of the hand. Where a line crosses zero it hovers; above, it rises, below, it sinks.",
+        "lift": "Buoyancy less weight"
+      },
+      "model": {
+        "intro": "The diver floats because with its glass and its bubble it displaces a little more water than it weighs. The air can be squeezed, the glass cannot.",
+        "boyle": "The bubble shrinks as the pressure grows: the air's pressure, the hand's squeeze and the weight of the water above it (Boyle's law).",
+        "lift": "Buoyancy less weight: it rises while the water it displaces weighs more than it does.",
+        "hover": "The depth where the two are equal. Every kilopascal of the hand's squeeze lifts it by 10.2 cm.",
+        "motion": "The motion: to the glass's mass add the water it drags along, and the water brakes it."
+      },
+      "symbols": {
+        "v": "bubble",
+        "v0": "bubble at the surface, unsqueezed",
+        "p0": "air pressure",
+        "dp": "the hand's squeeze",
+        "rho": "density of water",
+        "g": "acceleration of gravity",
+        "z": "depth",
+        "f": "buoyancy less weight",
+        "vg": "volume of the glass",
+        "m": "mass of the glass",
+        "zs": "hover depth",
+        "cd": "drag coefficient",
+        "a": "cross-section of the diver"
+      },
+      "sweet": {
+        "unstable": "The trick: the balance is unstable. A little below the hover depth the water squeezes the bubble harder, the diver grows heavier for its size and sinks on, to the bottom. A little above, the bubble grows and it rises to the surface. Half a centimetre off is enough for it to go all the way.",
+        "numbers": "The diver here has 3 g of glass (1.2 cm³) and 2 cm³ of air; at the surface it carries 0.19 g more than it weighs. From a squeeze of 10.9 kPa it sinks from the top; under 7.9 kPa it rises even from the bottom of the 30 cm bottle. To hover it needs a bubble of 1.81 cm³.",
+        "chase": "To keep it hovering you must chase it all the time: ease off when it sinks, squeeze when it rises – and more than you think, as the hover depth moves 10 cm with every kilopascal."
+      },
+      "computed": {
+        "system": "The page steps the motion every 2 ms (Runge–Kutta), with the hand's squeeze as it is at that moment. At the surface the diver floats; on the bottom it lies.",
+        "check": "The page's tests hold the bubble to Boyle's law, show the buoyancy vanishing exactly at the hover depth, lifting above it and pulling below, and hold the steps to the same equation stepped twenty times finer. The computing happens in your browser, with the same formulas as the site's engine.",
+        "left_out": "Left out: that water must first run into the tube before the bubble shrinks (here it follows the pressure at once); the water and the bottle giving a little; the air in the bottle's neck, whose pressure here is the hand's squeeze directly; the diver poking out of the water at the surface; temperature. The values are an assumed diver: 3 g of glass (1.2 cm³) and 2 cm³ of air, in a bottle 30 cm deep."
+      }
+    },
+    "checks": {
+      "cases": {
+        "diver": {
+          "reserve": {
+            "title": "How much buoyancy is to spare",
+            "setting": "The page's diver, 3 g of glass of 1.2 cm³ and 2 cm³ of air, at the surface, the hand not squeezing.",
+            "reads": "It displaces water for its glass and its air; what that water weighs more than the glass keeps it up.",
+            "why": "Checks the buoyancy the page shows as the reserve: 0.1936 g."
+          },
+          "sinks_from_top": {
+            "title": "The squeeze that sinks it from the top",
+            "setting": "The diver at the surface; the hand squeezes with 10.90 kPa. At 10.85 kPa it stays up.",
+            "reads": "The hand's squeeze presses the bubble together (at one temperature p·V stays the same); it sinks once the bubble is smaller than m/ρ − V_g, the bubble it hovers with.",
+            "why": "Checks Boyle and buoyancy in the page's time loop: 10.884 kPa, found as the squeeze from which a single step pulls it off the surface.",
+            "step": "The first source gives p·V the same for the air, the second the balance of buoyancy and weight; together they give the squeeze at which the bubble at the surface just carries it."
+          },
+          "rises_from_bottom": {
+            "title": "The squeeze below which it rises from the bottom",
+            "setting": "The diver lies on the bottom of the 30 cm bottle (squeeze hard first until it lies there); then 7.90 kPa. At 7.95 kPa it stays down.",
+            "reads": "Down there the water presses too, with ρ·g·H; it rises once the hand squeezes ρ·g·H less than the squeeze that sinks it at the top.",
+            "why": "Checks the water's pressure at depth: 7.947 kPa, 2.936 kPa less than at the top. Between the two squeezes the depth where it would hover lies in the bottle.",
+            "step": "As above, with the pressure at depth H from the third source."
+          },
+          "leaves_hover": {
+            "title": "Why it does not hover",
+            "setting": "The hand squeezes with 10 kPa; the diver at rest a micrometre below the depth where it would hover, 9.03 cm; for five seconds.",
+            "reads": "A little deeper the bubble is a little smaller, and the missing buoyancy pulls it on: the distance grows as cosh(√k·t). What moves is the glass and the water it carries along, half its volume.",
+            "why": "Checks that hovering is unstable and how fast: the distance soon grows e-fold every 1.71 s. The 1 · 10⁻⁵ off comes from the water's drag and the curve of Boyle's law; both grow with the distance.",
+            "step": "The first source gives how the bubble shrinks with pressure, the second the pressure at depth; for a small step δz the change is linear. The third gives the water a sphere carries along, half its volume, which the page takes over for the tube."
+          }
+        }
+      },
+      "symbols": {
+        "diver_reserve": "buoyancy to spare, as a mass",
+        "diver_rho": "the water's density, 998",
+        "diver_Vg": "the glass's volume",
+        "diver_V0": "the bubble at the surface, unsqueezed",
+        "diver_m": "the glass's mass",
+        "diver_p0": "air pressure at the surface, 101,325 Pa",
+        "diver_dp": "the hand's squeeze",
+        "diver_Vstar": "the bubble it hovers with",
+        "diver_H": "the bottle's depth of water",
+        "diver_dz": "distance from the hover depth",
+        "diver_k": "how strongly the distance feeds itself",
+        "diver_pstar": "pressure at the hover depth",
+        "diver_zstar": "the depth where it would hover"
+      }
+    }
+  }
+}

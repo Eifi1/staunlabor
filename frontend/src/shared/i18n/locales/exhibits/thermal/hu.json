@@ -1,0 +1,182 @@
+{
+  "experiments": {
+    "thermal": {
+      "at": {
+        "table": "Egy hőkamera előtt áll egy feketére és egy fehérre festett bögre, egy fényesre polírozott acélbögre és egy pohár, mind ugyanazzal a forró vízzel töltve. Tartsa a kezét valamelyik mellé.",
+        "screen": "A képernyőn a festett bögrék és a pohár forrón világítanak, a fehér ugyanolyan fényesen, mint a fekete. Az acélbögre ugyanolyan forró, mégis majdnem olyan, mint a terem – csak az Ön keze világít benne melegen."
+      },
+      "objects": {
+        "black": "Fekete bögre",
+        "metal": "Acélbögre",
+        "white": "Fehér bögre",
+        "glass": "Pohár",
+        "hand": "Kéz"
+      },
+      "in_text": {
+        "black": "A fekete bögre",
+        "metal": "Az acélbögre",
+        "white": "A fehér bögre",
+        "glass": "A pohár"
+      },
+      "play": {
+        "title": "Az asztal a kamera előtt",
+        "hint": "Kapcsolja be a kamerát, koppintson egy bögrére vagy a kézre, és tegye a vizet és a termet melegebbé vagy hidegebbé.",
+        "camera": "Hőkamera bekapcsolva",
+        "camera_hint": "Előbb találja ki, melyik bögre világít a legfényesebben a hőképen.",
+        "off": "A kamera ki van kapcsolva – koppintson a bekapcsoláshoz",
+        "off_view": "A hőkamera ki van kapcsolva",
+        "guess": "A kamera ki van kapcsolva. Melyik bögre világít a legfényesebben a hőképen: a fekete, a fehér, az acél vagy a pohár?",
+        "target": "Amit a kamera mér",
+        "water": "A víz hőmérséklete",
+        "water_hint": "Mind a négy edényé ennyi; a jeges víz 0 °C-os.",
+        "room": "A terem hőmérséklete",
+        "room_hint": "Falak, asztal és levegő: az, amit egy bögre tükröz.",
+        "eye_view": "Az asztal, ahogy a szem látja: egy fekete bögre, egy acélbögre, egy fehér bögre és egy pohár, mind {{water}} °C-os vízzel, mellettük egy kéz",
+        "heat_view": "A hőkép: fekete bögre {{black}} °C, acélbögre {{metal}} °C, fehér bögre {{white}} °C, pohár {{glass}} °C, kéz {{hand}} °C, terem {{room}} °C",
+        "caption_heat": "Amit a kamera mutat, hamis színekben a sötéttől (hideg) a világosig (meleg). Ahogy egy kamerán, a skála a kép leghidegebb pontjától a legmelegebbig tart; a terem {{room}} °C-os. A célkereszt azt méri, amire koppintott.",
+        "caption_off": "A kamera ki van kapcsolva. Koppintson a képre, vagy kapcsolja be a kapcsolóval.",
+        "caption_eye": "Ugyanaz az asztal, ahogy Ön látja. A polírozott acélban a kéz a szem számára is tükröződik.",
+        "status_cup": "{{cup}} hőmérséklete {{true}} °C; a kamera {{seen}} °C-ot mutat, ott pedig, ahol a keze tükröződik benne, {{mirror}} °C-ot.",
+        "status_hand": "Az Ön kezének hőmérséklete {{true}} °C; a kamera {{seen}} °C-ot mutat."
+      },
+      "figures": {
+        "emissivity": "Emissziós tényező ε",
+        "true": "Valódi hőmérséklet",
+        "seen": "A kamera mutatja",
+        "mirror": "Ahol a kéz tükröződik",
+        "water_peak": "Legfényesebb: víz",
+        "hand_peak": "Legfényesebb: bőr",
+        "room_peak": "Legfényesebb: terem",
+        "hand_share": "A bőr fénye a kamera sávjában",
+        "black_exitance": "Fekete test a bőr hőmérsékletén",
+        "skin_exitance": "Az Ön bőre kisugároz"
+      },
+      "curves": {
+        "title": "A fény, amelyet a kamera számol",
+        "hint": "A víz és a terem Planck-görbéi, és annak a fénye, amire koppintott. A kamera csak azt számolja, ami 8 és 14 µm között van: a satírozott területet.",
+        "radiance": "Spektrális sugársűrűség",
+        "wavelength": "Hullámhossz",
+        "black_body": "Fekete test, {{t}} °C",
+        "band": "Amit ebből a kamera számol",
+        "sent": {
+          "black": "A fekete bögre fénye",
+          "metal": "Az acélbögre fénye",
+          "white": "A fehér bögre fénye",
+          "glass": "A pohár fénye",
+          "hand": "A kéz fénye"
+        }
+      },
+      "model": {
+        "intro": "A hőkamera nem hőmérsékletet mér. Olyan fényt számol, amelyet a szem nem lát, 8 és 14 µm közötti hosszúhullámú infravöröset, és azt a hőmérsékletet mutatja, amelyen egy fekete test ugyanennyit sugározna belőle.",
+        "planck": "Hogy egy fekete test minden hullámhosszon milyen fényesen világít, azt Planck törvénye mondja meg. 34 °C-on, amilyen meleg a bőr, fényének 38 %-a esik a kamera sávjába.",
+        "stefan": "Az összes hullámhosszon együtt egy felület M = εσT⁴ teljesítményt sugároz (Stefan és Boltzmann; σ Planck törvényéből következik). Egy 34 °C-os fekete test négyzetméterenként 505 W-ot sugároz, a bőr ε = 0,98-cal 495 W-ot. Az ε emissziós tényező megmondja, egy fekete test fényének mekkora részét sugározza egy felület: a festéké 0,9 körül van, akár fehér, akár fekete, az üvegé 0,95, a polírozott acélé 0,075.",
+        "wien": "Egy test λ_max = b/T hullámhosszon világít a legfényesebben: a 34 °C-os bőr 9,4 µm-en, a 60 °C-os víz 8,7 µm-en, a 21 °C-os terem 9,9 µm-en, mind a kamera sávjának közepén. Egy 2500 K-es izzószál 1,2 µm-en világít a legfényesebben, jóval alatta.",
+        "camera": "Amit egy felület a kamerának küld, annak ε része a saját fénye, 1 − ε része pedig az, amit a környezetéből tükröz, a teremből vagy az előtte lévő kézből: a fényt, amelyet nem nyel el, visszaveri.",
+        "apparent": "A kamera megkeresi azt a T_S hőmérsékletet, amelyen egy fekete test ugyanannyi fényt küld a sávjába, és azt mutatja. 60 °C-os víznél és 21 °C-os teremben ez a két festett bögrénél 56,6 °C, a pohárnál 58,3 °C, az acélbögrénél 24,4 °C. Ahol az Ön keze az acélban tükröződik, 35,9 °C-ot mutat – többet, mint magánál a kéznél, 33,8 °C, mert a bögre hozzáadja a saját fényét."
+      },
+      "symbols": {
+        "b_lambda": "egy fekete test spektrális sugársűrűsége hullámhosszanként",
+        "lambda": "hullámhossz",
+        "t": "abszolút hőmérséklet",
+        "h": "Planck-állandó",
+        "c": "fénysebesség",
+        "k": "Boltzmann-állandó",
+        "m": "felületegységenként kisugárzott teljesítmény, minden hullámhosszon",
+        "epsilon": "emissziós tényező: a fekete test fényének része",
+        "sigma": "Stefan–Boltzmann-állandó",
+        "lambda_max": "a hullámhossz, amelyen egy fekete test a legfényesebb",
+        "b": "Wien-féle eltolódási állandó",
+        "l": "a sugársűrűség, amelyet a kamera a felülettől kap, a sávban",
+        "l_b": "egy fekete test sugársűrűsége a kamera sávjában",
+        "l_u": "annak sugársűrűsége, amit a felület tükröz: terem vagy kéz",
+        "t_s": "látszólagos hőmérséklet: amit a kamera mutat"
+      },
+      "sweet": {
+        "light": "A trükk: a kamera fényt lát, nem hőt. A kis ε-ú bögre kevés saját fényt sugároz, viszont sokat tükröz; a kamerának főleg azt mutatja, ami körülötte van. Ezért tűnik a forró acélbögre hűvösnek, és ezért világít benne az Ön keze. Hogy egy festék a szemnek fehérnek vagy feketének látszik, semmit sem mond az infravörösben mért ε-járól: mindkettőé 0,9 körül van.",
+        "room": "Ha a víz olyan meleg, mint a terem, a kamera nem lát különbséget, akárhogy is csillognak a bögrék: amit egy bögre tükröz, az ekkor pontosan olyan fényes, mint az a saját fény, amely hiányzik belőle. Állítsa a vizet a terem hőmérsékletére, és minden bögre eltűnik a képről, kivéve a keze tükörképét.",
+        "chart_hint": "Amit a kamera egy {{water}} °C-os vízzel töltött bögréből mutat egy {{room}} °C-os teremben, az emissziós tényező függvényében: balra egy tökéletes tükör, amely csak azt mutatja, amit tükröz; jobbra egy fekete test, amely a valódi hőmérsékletét mutatja. A pontok az asztal bögréi."
+      },
+      "trick": {
+        "room": "A termet tükrözi",
+        "hand": "Az Ön kezét tükrözi",
+        "seen": "A kamera mutatja",
+        "emissivity": "Emissziós tényező ε",
+        "mark_metal": "Acél",
+        "mark_paint": "Festék"
+      },
+      "computed": {
+        "system": "Itt semmit sem számolunk lépésről lépésre az időben; amit a kamera lát, zárt képletekből következik. Az oldal Planck törvényét a kamera sávjára egy sorral összegzi, amelynek tagjai gyorsan csökkennek, amíg az első tag 10⁻¹⁸-szorosa alá nem esnek. A látszólagos hőmérsékletet úgy találja meg, hogy egy 100 és 1000 K közötti intervallumot hatvanszor megfelez.",
+        "data": "Az emissziós tényezők táblázatokból származnak: festék, a fehér is, 0,9, sima üveg 0,95, tiszta víz 0,96 és bőr 0,97–0,999, itt 0,98, a Wikipédia táblázatából; polírozott rozsdamentes acél 0,075 az Engineering ToolBoxból. A táblázatok az összes hullámhosszra adnak értékeket; a számítás ezeket a kamera sávjára veszi. h, c és k az SI pontos értékei.",
+        "check": "Az oldal tesztjei Planck törvényét másodszor is összegzik, lépésről lépésre a sávon, és összevetik a sorral. Ellenőrzik, hogy egy fekete test a saját hőmérsékletét mutatja, egy tökéletes tükör a teremét, és hogy minden bögre egyformán néz ki, ha minden egyformán meleg. A számítás az Ön böngészőjében fut, ugyanazokkal a képletekkel, mint az oldal számítómagjában.",
+        "left_out": "Kimaradt: hogy ε változik a hullámhosszal és azzal a szöggel, amelyből egy felületet nézünk – egy bögre szélén többet tükröz; hogy egy tükörkép éles-e vagy elmosódott – egy festett felület ugyanannyit tükröz, csak elkenve; a levegő a kamera és a bögre között; a bögre fala, amelynek külső oldala hidegebb, mint a víz, anyagonként másképp; és a kamera beállítása: itt ε = 1-et feltételez, mint egy kamera, amelynek még senki sem mondta meg, miből vannak a dolgok."
+      }
+    },
+    "checks": {
+      "cases": {
+        "thermal": {
+          "sigma": {
+            "title": "Stefan és Boltzmann Planckból",
+            "setting": "Egy 34 °C-os fekete test, olyan meleg, mint a bőr.",
+            "reads": "Egy fekete test M° = σT⁴ teljesítményt sugároz, ahol σ = 2π⁵k⁴/(15c²h³); a CODATA szerint σ = 5,670 374 419 × 10⁻⁸ W/(m²·K⁴), pontosan.",
+            "why": "Ellenőrzi a σ-t, amelyet az oldal h-ból, c-ből és k-ból számol: 504,68 W/m² 34 °C-on. Egy elfelejtett π vagy egy rossz hatványon álló állandó egészen más értéket adna."
+          },
+          "wien": {
+            "title": "Ahol a bőr a legfényesebb",
+            "setting": "Egy 34 °C-os fekete test.",
+            "reads": "Wien eltolódási törvénye λ_peak = b/T; a CODATA szerint b = 2,897 771 955 × 10⁻³ m·K, pontosan.",
+            "why": "Ellenőrzi az x = 5(1 − e⁻ˣ) gyökét, amelyből az oldal b-t számolja: 9,434 µm. Aki a frekvenciánkénti maximumot venné a hullámhosszankénti helyett, 16,6 µm-t kapna."
+          },
+          "median": {
+            "title": "A fény fele",
+            "setting": "Egy 34 °C-os fekete test, fénye 4107 µm·K / T = 13,37 µm alatt.",
+            "reads": "A percentilisek táblázata: egy fekete test fényének fele 4107/T µm alatti hullámhosszon van.",
+            "why": "Ellenőrzi a sort, amellyel az oldal Planck törvényét egy sávra összegzi: 0,49996 a 0,5 helyett, a táblázat négy jegyén belül. A bőr fényének fele 13,4 µm-en túl van."
+          },
+          "band": {
+            "title": "A kamera sávjába eső rész",
+            "setting": "Egy 34 °C-os fekete test, a 8–14 µm-es sáv.",
+            "reads": "Planck törvénye hullámhosszanként: B_λ(λ, T) = (2hc²/λ⁵) · 1/(e^(hc/(λkT)) − 1).",
+            "why": "Ellenőrzi a részt, amelyet az oldal megad: a bőr fényének 38,05 %-a esik a sávba. Az oldal sora és az itteni összeg csak a természeti állandókban osztozik.",
+            "step": "Planck törvényét 8-tól 14 µm-ig 2000 lépésben összegezzük (középpont-szabály), és elosztjuk a szteradiánonkénti összes fénnyel, σT⁴/π, ahol σ = 2π⁵k⁴/(15c²h³) Stefan és Boltzmann levezetéséből."
+          },
+          "polished": {
+            "title": "Az acélbögre a hőképen",
+            "setting": "Polírozott acél (ε = 0,075) 60 °C-on, a terem 21 °C-os, a sáv 8–14 µm.",
+            "reads": "Amit egy hőkamera kap, két részből áll: a felület hősugárzásából, amely a hőmérsékletétől és az emissziós tényezőjétől függ, és abból a sugárzásból, amelyet a környezetéből ver vissza. A tükörként visszaverő fémfelületek emissziós tényezője kicsi, a polírozott rozsdamentes acélé 0,075.",
+            "why": "Ellenőrzi, mit mutat az oldal kamerája az acélbögrére: 24,42 °C. Aki a fény helyett a hőmérsékleteket keverné, 0,075 · 60 + 0,925 · 21, 23,9 °C-ot kapna.",
+            "step": "A felület ε·L(T)-t sugároz és (1 − ε)·L(T_terem)-et tükröz: amit nem nyel el, visszaveri. Mindkét L Planck törvénye a sávra összegezve; a látszólagos hőmérséklet az ugyanilyen összegű fekete testé, egy intervallum negyvenszeri megfelezésével megtalálva."
+          },
+          "mirror": {
+            "title": "A kéz az acélbögrében",
+            "setting": "Mint az acélbögrénél, előtte egy 34 °C-os kézzel (ε = 0,98).",
+            "reads": "A bőr emissziós tényezője 0,97 és 0,999 között van. Egy kocka polírozott oldalán a hőkép tisztán mutatja egy meleg kéz tükörképét.",
+            "why": "Ellenőrzi a meleg foltot az acélbögrében: 35,93 °C, melegebb, mint maga a kéz a képen, mert a bögre hozzáadja a saját fényét.",
+            "step": "Mint az acélbögrénél, csak a kezet tükrözi: annak saját fényét, ε_H·L(T_kéz), és a terem fényét, amelyet a kéz tükröz, (1 − ε_H)·L(T_terem)."
+          }
+        }
+      },
+      "symbols": {
+        "thermal_M": "egy fekete test sugárzása felületegységenként, minden hullámhosszon",
+        "thermal_sigma": "Stefan–Boltzmann-állandó",
+        "thermal_T": "abszolút hőmérséklet",
+        "thermal_hck": "Planck-állandó, fénysebesség, Boltzmann-állandó",
+        "thermal_lambda_peak": "a hullámhossz, amelyen egy fekete test a legfényesebb",
+        "thermal_b": "Wien-féle eltolódási állandó",
+        "thermal_x": "hc/(λkT) a legfényesebb pontban, 4,965…",
+        "thermal_lambda_50": "a hullámhossz, amely alatt a fény fele van",
+        "thermal_B": "Planck-féle spektrális sugársűrűség hullámhosszanként",
+        "thermal_eta": "a fény kamera sávjába eső része",
+        "thermal_lambda": "hullámhossz",
+        "thermal_L": "a sugársűrűség, amelyet a kamera a felülettől kap",
+        "thermal_LB": "egy fekete test sugársűrűsége a sávban",
+        "thermal_LH": "a kéz sugársűrűsége: saját fénye és a terem fénye, amelyet tükröz",
+        "thermal_eps": "a felület emissziós tényezője",
+        "thermal_T_cup": "a felület hőmérséklete",
+        "thermal_TR": "a terem hőmérséklete",
+        "thermal_TS": "látszólagos hőmérséklet: amit a kamera mutat",
+        "thermal_epsH": "a bőr emissziós tényezője",
+        "thermal_TH": "a kéz hőmérséklete"
+      }
+    }
+  }
+}

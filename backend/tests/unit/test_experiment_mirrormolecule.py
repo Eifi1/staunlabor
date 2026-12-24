@@ -5,19 +5,17 @@ sentences state."""
 
 from __future__ import annotations
 
-import json
 import math
 import random
 from itertools import product
-from pathlib import Path
 
 import pytest
 
 from staunlabor.domain.checks.mirrormolecule import CASES
 from staunlabor.domain.experiments import mirror_molecules as engine
 from staunlabor.domain.experiments.mirror_molecules import CORNERS, GRIPS, MOLECULES, Setup, figures, tally
+from tests.unit.written_files import words_of
 
-LOCALES = Path(__file__).parents[3] / "frontend/src/shared/i18n/locales"
 #: The least the mirror image is apart, in bond lengths.
 LEAST = 2 / math.sqrt(3)
 
@@ -161,7 +159,7 @@ LEFT_HANDED, AMINO_ACIDS = 19, 20
 
 
 def test_the_sentences_state_these_figures():
-    words = json.loads((LOCALES / "en.json").read_text())["experiments"]["mirrormolecule"]
+    words = words_of("en")["experiments"]["mirrormolecule"]
     nose = words["sweet"]["nose"]
     assert (SUBJECTS, PAIRS, len(TOLD_APART), PAIRS - WORST_FAILED) == (20, 10, 3, 1)
     for said in ("twenty people", "ten pairs", "three", "six", "a single one", str(FRIEDMAN_MILLER)):
@@ -176,7 +174,7 @@ def test_the_sentences_state_these_figures():
     # A round 1.2 or 0.8 in one language and 1.15 in another would be two figures.
     decimal = {"de-CH": ".", "en": ".", "zh": ".", "es": ",", "fr": ",", "it": ",", "hu": ","}
     for language, point in decimal.items():
-        here = json.loads((LOCALES / f"{language}.json").read_text())["experiments"]["mirrormolecule"]
+        here = words_of(language)["experiments"]["mirrormolecule"]
         assert f"1{point}15" in here["computed"]["apart"], language
         for year, text in ((VAN_T_HOFF, here["model"]["intro"]), (FRIEDMAN_MILLER, here["sweet"]["nose"])):
             assert str(year) in text, language

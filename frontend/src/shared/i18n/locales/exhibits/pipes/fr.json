@@ -1,0 +1,189 @@
+{
+  "experiments": {
+    "pipes": {
+      "notes": "do,do♯,ré,ré♯,mi,fa,fa♯,sol,sol♯,la,la♯,si",
+      "at": {
+        "pipes": "Un soufflet envoie du vent dans cinq tuyaux : quatre courts en étain, chacun avec son propre son, et un en bois que l’on peut allonger et raccourcir. Plus le tuyau en bois est long, plus il sonne grave.",
+        "blow": "Appuyez d’abord doucement sur le soufflet, puis plus fort : d’un coup, le tuyau sonne beaucoup plus aigu. Dans le jumeau ci-dessous, vous pouvez aussi boucher le tuyau en haut. Sonne-t-il alors plus aigu ou plus grave ?"
+      },
+      "view_pipe": "Le tuyau de profil, {{state}} ; au-dessus l’onde stationnaire de son air, en dessous une règle",
+      "state_open": "ouvert en haut",
+      "state_stopped": "bouché en haut",
+      "view_ladder": "Le son du tuyau selon la pression du vent, les deux axes logarithmiques : un escalier qui saute vers le haut avec plus de vent",
+      "view_trick": "Longueurs d’onde de la perturbation sur la hauteur de bouche selon la pression du vent, pour les quatre premières résonances, avec la bande d’un quart à trois quarts",
+      "play": {
+        "title": "Souffler dans le tuyau",
+        "hint": "Choisissez un tuyau, allongez le tuyau en bois, bouchez-le et appuyez plus fort sur le soufflet. Quand le son saute-t-il ?",
+        "caption": "Le tuyau de profil, étiré à la largeur du dessin et dessiné plus épais qu’il n’est ; à gauche le pied, par lequel arrive le vent, et la bouche. Au-dessus l’onde stationnaire, ralentie comme sous une lampe stroboscopique : une oscillation en {{seconds}} secondes. En pointillé, sa partie au-delà des extrémités : les corrections d’extrémité, M à la bouche et Δ en haut.",
+        "pipe": "Tuyau",
+        "wood": "Bois",
+        "tin": "Étain {{note}}",
+        "length": "Longueur",
+        "length_hint": "De la bouche à l’extrémité supérieure. Le tuyau en bois commence à 50 cm ; les quatre tuyaux en étain mesurent de 12,8 à 26,8 cm.",
+        "cap": "Couvercle en haut",
+        "cap_hint": "Couvert, le tuyau est fermé en haut : un tuyau bouché.",
+        "pressure": "Pression du vent",
+        "pressure_hint": "La force avec laquelle le soufflet appuie, au-dessus de la pression de la salle ; logarithmique. Le trait marque l’endroit où le son le plus grave du tuyau saute vers le haut.",
+        "show": "Au-dessus du tuyau",
+        "show_pressure": "Pression",
+        "show_motion": "Mouvement de l’air",
+        "sound_hint": "Joue le son que le tuyau émet en ce moment, en sinusoïde pure.",
+        "volume": "Volume",
+        "tone": "Son",
+        "partial": "Harmonique",
+        "jet": "Lame d’air",
+        "water": "Pression du vent en colonne d’eau",
+        "status": {
+          "lowest": "{{hz}} Hz : {{note}}, {{cents}} cents – la fondamentale",
+          "over": "{{hz}} Hz : {{note}}, {{cents}} cents – soufflé plus fort, harmonique {{partial}}",
+          "little": "Muet : trop peu de vent. La fondamentale ne commence qu’à {{from}} Pa.",
+          "much": "Muet : trop de vent pour les {{modes}} premières résonances."
+        },
+        "verdict": "Plus grave, de presque une octave. Ouvert, le tuyau contient une demi-onde ; bouché, seulement un quart : l’onde est presque deux fois plus longue, le son presque deux fois plus grave. Il manque un peu à l’octave entière, car le tuyau bouché n’a pas de correction d’extrémité en haut.",
+        "open_tone": "Fondamentale, ouvert",
+        "stopped_tone": "Fondamentale, bouché",
+        "interval": "Écart"
+      },
+      "ladder": {
+        "pressure": "Pression du vent (Pa)",
+        "caption": "Le son selon la pression du vent. En pâle, les fenêtres des résonances : la plage de pression dans laquelle chacune convient à la lame d’air. En trait épais, ce que sonne le tuyau : la résonance la plus grave dont la fenêtre contient la pression. Le point est votre soufflet."
+      },
+      "change": {
+        "title": "Modifier le tuyau",
+        "hint": "La largeur du tuyau, la hauteur de sa bouche et la température de l’air.",
+        "diameter": "Diamètre",
+        "diameter_hint": "Mesuré à l’intérieur. Le tuyau en bois a 6 cm. Ici, un tuyau est au moins quatre fois plus long que large ; raccourci, il devient aussi plus étroit.",
+        "cut_up": "Hauteur de bouche, part de la largeur de la bouche",
+        "cut_up_hint": "La hauteur de la bouche, de la lumière à la lèvre supérieure. L’usage est un quart de la largeur de la bouche, et la bouche fait un quart de la circonférence. Avec une bouche plus haute, le tuyau demande plus de vent.",
+        "air": "Température de l’air",
+        "air_hint": "Dans un air plus chaud, le son va plus vite et le tuyau sonne plus aigu.",
+        "mouth_end": "Correction d’extrémité à la bouche, M",
+        "open_end": "Correction d’extrémité en haut, Δ",
+        "sound": "Vitesse du son",
+        "from": "Fondamentale à partir de",
+        "to": "Fondamentale jusqu’à"
+      },
+      "model": {
+        "intro": "Le vent du soufflet sort d’une fente étroite, la lumière, en une lame plate et souffle par-dessus la bouche du tuyau contre une arête vive, la lèvre supérieure. La lame oscille, tantôt dans le tuyau, tantôt devant lui. Elle excite ainsi l’air du tuyau – mais celui-ci ne vibre que sur certains sons : ceux dont l’onde tient dans le tuyau.",
+        "open": "Un tuyau ouvert est ouvert aux deux bouts ; la bouche aussi est une ouverture. Là, la pression ne peut pas osciller, et entre les deux tiennent une demi-onde et ses multiples. Le tuyau en bois de la page, long de 50 cm et large de 6 cm, sonne ouvert à 281,3 Hz.",
+        "open_eq": "Les résonances d’un tuyau ouvert : tous les multiples entiers de la plus grave, avec la longueur que ressent le son.",
+        "stopped": "Bouché, le tuyau est fermé en haut, et c’est là que la pression oscille le plus. Dans le tuyau tiennent un quart d’onde et ses multiples impairs : il n’y a que des harmoniques impairs, et le plus grave se trouve presque une octave plus bas, à 145,0 Hz. Il manque 53 cents pour l’octave entière.",
+        "stopped_eq": "Les résonances d’un tuyau bouché : seulement les multiples impairs de la plus grave. En haut, pas de correction d’extrémité.",
+        "ends": "L’onde ne s’arrête pas exactement aux ouvertures, mais un peu au-delà, comme si le tuyau était plus long. Pour le tuyau en bois, c’est 1,8 cm en haut et 9,2 cm à la bouche, 1,53 fois le diamètre.",
+        "ends_eq": "Les corrections d’extrémité : en haut, à l’extrémité ouverte, selon Levine et Schwinger ; à la bouche, selon Ingerslev et Frobenius, pour une bouche haute d’environ un quart de sa largeur.",
+        "jet": "Le soufflet pousse l’air à travers la lumière, et d’après Bernoulli il devient aussi rapide que la pression le permet. À 80 Pa, cela fait 11,5 m/s.",
+        "jet_eq": "La vitesse de la lame d’air : toute la surpression devient mouvement.",
+        "window": "Une petite perturbation de la lame va de la lumière à la lèvre supérieure à environ la moitié de la vitesse de la lame. Le tuyau ne sonne sur une résonance que tant qu’un quart à trois quarts d’une longueur d’onde de cette perturbation tiennent sur la hauteur de bouche : la lame frappe alors la lèvre en mesure. À 80 Pa, pour la fondamentale du tuyau en bois, c’est 0,57.",
+        "window_eq": "Combien de longueurs d’onde de la perturbation tiennent sur la hauteur de bouche : sa longueur d’onde est sa vitesse U/2 divisée par la fréquence.",
+        "jump": "Chaque résonance a ainsi une fenêtre de pressions, dont le haut vaut neuf fois le bas. Pour le tuyau en bois ouvert, la fenêtre de la fondamentale va de 47 à 423 Pa. Au-delà, la lame est trop rapide pour elle, et le tuyau saute d’une octave vers le haut, à 562,6 Hz. Bouché, la fenêtre s’arrête dès 112 Pa, et le son saute d’une douzième, à 435,1 Hz.",
+        "jump_eq": "Où la fenêtre de la n-ième résonance commence et finit : à trois quarts et à un quart de longueur d’onde sur la hauteur de bouche."
+      },
+      "symbols": {
+        "f_n": "fréquence de la n-ième résonance",
+        "n": "numéro de la résonance : 1, 2, 3 …",
+        "c": "vitesse du son dans l’air",
+        "L_prime": "longueur que ressent le son",
+        "l": "longueur du tuyau, de la bouche au haut",
+        "M": "correction d’extrémité à la bouche",
+        "Delta": "correction d’extrémité à l’extrémité ouverte en haut",
+        "r": "rayon intérieur du tuyau",
+        "d": "diamètre intérieur du tuyau",
+        "w": "largeur de la bouche",
+        "h": "hauteur de bouche : de la lumière à la lèvre supérieure",
+        "U": "vitesse de la lame d’air",
+        "p": "pression du vent, au-dessus de celle de la salle",
+        "rho": "masse volumique de l’air",
+        "N": "longueurs d’onde de la perturbation sur la hauteur de bouche",
+        "p_from": "pression du vent à partir de laquelle la n-ième résonance peut sonner",
+        "p_to": "pression du vent jusqu’à laquelle elle peut sonner",
+        "theta": "température de l’air",
+        "p0": "pression de l’air dans la salle, 101 325 Pa",
+        "R": "constante des gaz de l’air sec, 287,05 J/(kg·K)",
+        "q": "numéro du son en demi-tons, comptés depuis do0 ; la4 vaut 69",
+        "f": "fréquence du son",
+        "cents": "écart à la note la plus proche"
+      },
+      "computed": {
+        "system": "La page n’a besoin d’aucune boucle dans le temps : résonances, fenêtres et lame d’air sont des formules fermées, calculées dans votre navigateur avec les mêmes formules que le moteur de calcul de la page.",
+        "air": "La vitesse du son et la masse volumique de l’air sec découlent de sa température ; à 20 °C, 343,2 m/s et 1,204 kg/m³.",
+        "rule": "Quelle résonance sonne ? Les fenêtres de résonances voisines se chevauchent. La page fait sonner la plus grave dont la fenêtre contient la pression : celle qu’atteint un tuyau quand le soufflet appuie de plus en plus fort à partir de zéro. Un vrai tuyau, soufflé de nouveau plus doucement, garde un moment le son plus aigu ; cette hystérésis, la page ne la calcule pas.",
+        "note": "Le nom d’un son : q compte les demi-tons depuis do0 ; la4, à 440 Hz, vaut 69. L’entier le plus proche donne la note, le reste en centièmes les cents.",
+        "sound": "Le son : une sinusoïde à la fréquence que sonne le tuyau. Le timbre d’un vrai tuyau, la force de ses harmoniques, la page ne le calcule pas.",
+        "drawing": "Le dessin étire le tuyau à sa largeur ; la règle en dessous donne la longueur. L’onde stationnaire oscille une fois en {{seconds}} secondes, et les particules d’air du tuyau oscillent avec elle : là où elles se pressent, la pression est haute.",
+        "left_out": "Laissé de côté : l’hystérésis ; ce que fait un tuyau sous sa fenêtre la plus basse et la force de son son ; les autres phases de l’entretien, qui décident où, dans sa fenêtre, un tuyau sonne le mieux ; le fait que la correction d’extrémité à la bouche diminue pour les sons aigus, si bien que les résonances hautes d’un vrai tuyau sont un peu trop hautes ; le léger décalage du son par le vent lui-même ; les parois, les oreilles et la barbe à la bouche ; l’air humide. La page suit les {{modes}} premières résonances."
+      },
+      "sweet": {
+        "trick": "L’astuce : la lame d’air donne la mesure, et sa mesure dépend du vent. Une perturbation met un certain temps à traverser la hauteur de bouche. Si ce temps de parcours convient à l’oscillation du tuyau, la lame pousse de l’air dedans au bon moment. Avec plus de vent, le parcours devient plus court, et bientôt il ne convient plus qu’à une résonance plus rapide : le son saute.",
+        "numbers": "Un quart à trois quarts de longueur d’onde, c’est un facteur 3 dans la vitesse de la lame et, comme celle-ci croît avec la racine de la pression, un facteur 9 dans la pression. Pour le tuyau en bois ouvert : de 47 à 423 Pa.",
+        "sources": "La correction d’extrémité d’un bout ouvert a été calculée par Harold Levine et Julian Schwinger en 1948, celle de la bouche estimée par Ingerslev et Frobenius en 1947. Comment la lame d’air entretient un tuyau d’orgue, le physicien Neville Fletcher l’a décrit en 1998 pour les facteurs d’orgues."
+      },
+      "trick": {
+        "pressure": "Pression du vent (Pa), logarithmique",
+        "caption": "Longueurs d’onde de la perturbation sur la hauteur de bouche selon la pression du vent, pour les quatre premières résonances, les deux axes logarithmiques ; les nombres nomment leurs harmoniques. En gris, la bande d’un quart à trois quarts : une résonance ne peut sonner qu’à l’intérieur. Avec plus de vent, toutes les lignes descendent ; en trait épais là où une résonance sonne."
+      }
+    },
+    "checks": {
+      "cases": {
+        "pipes": {
+          "tone": {
+            "title": "La fondamentale du tuyau en bois : 281,3 Hz",
+            "setting": "Le tuyau en bois de la page, long de 50 cm et large de 6 cm, ouvert, à 20 °C.",
+            "reads": "Un tube ouvert résonne à f = nv/2L, avec v ≈ 343 m/s à 20 °C, plus précisément 343,2 m/s. La correction d’extrémité d’un tube est de 0,6133 r (Levine et Schwinger). À la bouche s’ajoute M = 0,6 d²/√(wh) (Ingerslev et Frobenius, d’après Fletcher), et pour un tuyau ouvert la longueur sonore est L = l + M + 0,3 d.",
+            "why": "Vérifie la longueur que ressent le son : à la main 281,28 Hz avec 343,2 m/s, le moteur 281,29 Hz avec ses 343,21 m/s. Sans les corrections d’extrémité, ce serait 343 Hz."
+          },
+          "stopped": {
+            "title": "Bouché : 145,0 Hz",
+            "setting": "Le même tuyau, bouché en haut.",
+            "reads": "Un tube fermé à un bout résonne à f = nv/4L avec n impair ; il n’a que des harmoniques impairs, et sa fondamentale se trouve une octave sous celle d’un tube ouvert. Un tuyau bouché sonne une octave plus grave qu’un tuyau ouvert de même longueur. Sa longueur sonore est L = l + M (Fletcher).",
+            "why": "Vérifie le tuyau bouché : à la main 145,01 Hz, le moteur 145,02 Hz. Comme la correction d’extrémité manque en haut, il est 1147 cents sous le tuyau ouvert au lieu d’une octave entière de 1200."
+          },
+          "twelfth": {
+            "title": "Soufflé plus fort : une douzième",
+            "setting": "Le tuyau en bois bouché à 200 Pa au lieu de 80 Pa.",
+            "reads": "Dans l’orgue, un tube fermé à un bout s’appelle un tuyau bouché. Soufflé trop fort, il donne une note d’environ une douzième au-dessus de sa fondamentale, une quinte au-dessus de l’octave. Un tuyau bouché ne sonne qu’avec des harmoniques impairs.",
+            "why": "Vérifie le saut : au-delà de 112 Pa, la fondamentale ne convient plus à la lame d’air, et le tuyau saute à sa résonance suivante. N’en ayant que d’impaires, c’est le troisième harmonique, trois fois plus aigu."
+          },
+          "jet": {
+            "title": "La lame d’air à 10 cm de colonne d’eau : 40,4 m/s",
+            "setting": "Le soufflet à 10 cm de colonne d’eau, 980,7 Pa, la pression de vent d’un tuyau de montre typique selon Fletcher.",
+            "reads": "Bernoulli : v²/2 + gz + p/ρ reste constant le long d’un écoulement dont la masse volumique ne change pas. L’air sec à 20 °C et 101,325 kPa a une masse volumique de 1,2041 kg/m³. Fletcher donne la vitesse de l’air dans la lame comme 13√p mètres par seconde, p en centimètres de colonne d’eau.",
+            "why": "À la main : √(2 · 980,665 Pa / 1,2041 kg/m³) = 40,36 m/s. Le 13 · √10 arrondi de Fletcher donne 41,1 m/s ; son 13 est 12,76 arrondi."
+          },
+          "jump": {
+            "title": "Où le son saute : 423 Pa",
+            "setting": "Le tuyau en bois ouvert à 430 Pa, juste après le saut : il sonne l’octave.",
+            "reads": "Les perturbations avancent à environ la moitié de la vitesse de l’air dans la lame ; le tuyau sonne quand un quart à trois quarts de leur longueur d’onde se trouvent entre la lumière et la lèvre. Un tube ouvert, soufflé trop fort, donne l’octave.",
+            "why": "Vérifie la fenêtre de la fondamentale à son extrémité haute : le moteur cherche, en coupant l’intervalle en deux encore et encore, la pression à laquelle le tuyau saute de la fondamentale à l’octave ; à la main, elle découle d’un quart de longueur d’onde sur la hauteur de bouche. Les deux donnent 423,1 Pa.",
+            "step": "Fletcher donne la fenêtre, pas le saut. Le pas : au haut de la fenêtre, un quart de longueur d’onde de la perturbation tient sur la hauteur de bouche h, h = (U/2)/(4f₁) ; donc U = 8hf₁ et p = ρU²/2. La hauteur de bouche fait un quart de la largeur de la bouche, la bouche un quart de la circonférence ; f₁ est la fondamentale à la main, ρ la masse volumique de la table."
+          },
+          "range": {
+            "title": "La fenêtre de la fondamentale : 9 contre 1",
+            "setting": "Le tuyau en bois ouvert à 48 Pa, juste après le début de sa fondamentale.",
+            "reads": "Dans la bonne relation, il y a environ un quart à trois quarts d’une longueur d’onde de la perturbation entre la lumière et la lèvre. Cela correspond à une plage de pression de presque 10 contre 1 ; en dehors, le tuyau ne sonne pas dans ce mode.",
+            "why": "Vérifie comment la fenêtre dépend de la pression : le moteur cherche les deux extrémités en coupant l’intervalle en deux encore et encore, 47 et 423 Pa ; leur rapport est 9.",
+            "step": "Un quart à trois quarts, c’est un facteur 3 dans la longueur d’onde, donc dans la vitesse de la lame. D’après Bernoulli, celle-ci croît avec la racine de la pression, ce qui donne 3² = 9 dans la pression : le « presque 10 contre 1 » de Fletcher."
+          }
+        }
+      },
+      "symbols": {
+        "pipes_f": "fréquence de la fondamentale",
+        "pipes_v": "vitesse du son à 20 °C",
+        "pipes_L": "longueur que ressent le son",
+        "pipes_l": "longueur du tuyau, de la bouche au haut",
+        "pipes_M": "correction d’extrémité à la bouche",
+        "pipes_r": "rayon du tuyau",
+        "pipes_d": "diamètre du tuyau",
+        "pipes_w": "largeur de la bouche, un quart de la circonférence",
+        "pipes_h": "hauteur de bouche, un quart de la largeur de la bouche",
+        "pipes_n": "numéro de l’harmonique, impair",
+        "pipes_fn": "fréquence du n-ième harmonique",
+        "pipes_U": "vitesse de la lame d’air",
+        "pipes_p": "pression du vent",
+        "pipes_rho": "masse volumique de l’air sec à 20 °C",
+        "pipes_pcm": "pression du vent en centimètres de colonne d’eau",
+        "pipes_f1": "fréquence de la fondamentale",
+        "pipes_ratio": "haut de la fenêtre divisé par le bas"
+      }
+    }
+  }
+}

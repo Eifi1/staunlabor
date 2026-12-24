@@ -1,0 +1,114 @@
+{
+  "experiments": {
+    "gyroscope": {
+      "at": {
+        "wheel": "Una ruota pesante su un asse è appesa a un filo per un'estremità dell'asse. Lasciata andare ferma, cade subito. Se gira veloce, l'asse resta quasi orizzontale e la ruota gira lentamente attorno al filo.",
+        "suitcase": "Accanto c'è una valigia in cui gira una ruota simile. Chi la porta e vuole girare un angolo la sente inclinarsi di lato."
+      },
+      "view": "La ruota sul suo filo, vista un po' dall'alto, un raggio colorato",
+      "trace": "La traccia dell'asse: quanto scende sotto la sua altezza iniziale, nell'ultimo giro attorno al filo",
+      "trace_caption": "La traccia dell'asse nell'ultimo giro attorno al filo: quanto scende sotto l'altezza iniziale",
+      "play": {
+        "title": "Far girare e lasciare",
+        "hint": "Lasci andare la ruota una volta ferma, poi a 200 giri/min. Mostrato quattro volte più lento, si vede l'asse annuire.",
+        "let_go": "Lasciare",
+        "start": "Al rilascio",
+        "starts": {
+          "rest": "Ferma",
+          "steady": "Già in cerchio"
+        },
+        "rpm": "Rotazione della ruota",
+        "rpm_unit": "giri/min",
+        "tilt": "Inclinazione dell'asse",
+        "tilt_hint": "Rispetto alla verticale verso l'alto: 90° vuol dire orizzontale.",
+        "round": "Un giro attorno al filo",
+        "nods": "Cenni al secondo",
+        "dip": "L'asse scende di",
+        "suitcase": "Girare la valigia",
+        "suitcase_hint": "Chi gira la valigia con questa ruota di un quarto di giro al secondo a un angolo deve applicare questa coppia di traverso.",
+        "dropped": "Senza rotazione la ruota cade: dopo {{t}} s pende quasi verticale.",
+        "no_steady": "Così lenta, la ruota non può girare in cerchio in modo regolare con questa inclinazione: viene lasciata da ferma."
+      },
+      "model": {
+        "intro": "Una ruota che gira ha un momento angolare lungo il suo asse. La gravità tira la ruota, il filo trattiene l'estremità dell'asse: ne nasce una coppia di traverso all'asse, orizzontale.",
+        "torque": "Una coppia cambia il momento angolare nella propria direzione – e quella è orizzontale, di traverso all'asse. Così l'asse gira di lato invece di cadere.",
+        "precession": "Quanto in fretta l'asse gira attorno al filo: più veloce gira la ruota, più lentamente.",
+        "lagrange": "Ciò che la pagina calcola: l'inclinazione dell'asse secondo Lagrange, per una trottola con un punto fisso. Il momento angolare attorno all'asse e quello attorno al filo si conservano.",
+        "suitcase": "Chi gira l'asse deve applicare questa coppia di traverso; se manca, la valigia si inclina."
+      },
+      "symbols": {
+        "l": "il momento angolare della ruota",
+        "m": "la coppia",
+        "omega_p": "quanto in fretta l'asse gira attorno al filo",
+        "mass": "la massa della ruota",
+        "d": "la distanza dal filo al centro della ruota",
+        "i3": "il momento d'inerzia attorno all'asse: un cerchione di raggio r",
+        "omega3": "quanto in fretta la ruota gira sul suo asse",
+        "theta": "l'inclinazione dell'asse rispetto alla verticale",
+        "phi": "di quanto l'asse ha girato attorno al filo",
+        "i1": "il momento d'inerzia di traverso all'asse, attorno alla sua estremità",
+        "turn": "quanto in fretta si gira la valigia"
+      },
+      "sweet": {
+        "sideways": "La ruota non cede nella direzione in cui è tirata, ma di traverso. Senza rotazione, dopo 0,37 s pende quasi verticale; a 200 giri al minuto l'asse resta su e fa il giro del filo in 8,1 s. Se la ruota gira due volte più in fretta, il giro attorno al filo dura il doppio.",
+        "nod": "Ma non del tutto senza cadere: lasciato andare, l'asse scende prima di 3,2°, supera il giro uniforme e torna indietro – annuisce, poco più di quattro volte al secondo, e la sua traccia disegna archi con punte. Tanto in basso quanto l'energia e i due momenti angolari conservati permettono, e non di più.",
+        "suitcase": "Per questo la valigia si inclina: girarla con questa ruota di un quarto di giro al secondo a un angolo richiede 5,9 N·m di traverso – quanto 600 g all'estremità di un metro."
+      },
+      "computed": {
+        "system": "La ruota è una trottola simmetrica con un punto fisso, l'estremità dell'asse al filo; la sua massa sta nel cerchione. Secondo Lagrange si conservano due momenti angolari, attorno all'asse e attorno al filo; si calcola passo dopo passo solo l'inclinazione, con Runge–Kutta a passi di un millisecondo. Il test verifica l'energia, il giro uniforme e quanto scende l'asse rispetto al calcolo dalle sole grandezze conservate.",
+        "left_out": "Tralasciati: che il filo stesso oscilli e si allunghi (la sua estremità è il punto fisso), l'attrito nel cuscinetto e al filo, l'aria. Raggi e mozzo non contano accanto al cerchione."
+      }
+    },
+    "checks": {
+      "cases": {
+        "gyroscope": {
+          "steady_turn": {
+            "title": "Già in cerchio: un giro attorno al filo",
+            "setting": "Un cerchione di 2 kg e Ø 60 cm su un asse di 15 cm; 200 giri al minuto, lasciato andare orizzontale e già in cerchio; per 8 s.",
+            "reads": "La coppia della gravità fa ruotare il momento angolare della ruota invece di farla ribaltare: l'asse gira attorno al filo con Ω = m·g·d/L₃.",
+            "why": "Verifica il ciclo dei passi temporali nel suo caso più semplice: l'asse impiega 8,05 s per un giro. In orizzontale l'approssimazione della fonte è esatta, perché il termine che trascura va con cos θ.",
+            "step": "La prima fonte dà ω_P = rMg/(Iω), la seconda lo stesso a partire da τ = Ω × L; vi si inserisce l'I₃ = m·r² del cerchione, preso dalla terza."
+          },
+          "dip": {
+            "title": "Lasciata andare da ferma: quanto scende l'asse",
+            "setting": "La stessa ruota, 200 giri al minuto, lasciata andare orizzontale e da ferma; per 3 s.",
+            "reads": "Lasciata andare la ruota, l'asse scende finché l'energia e i due momenti angolari conservati non permettono di più, e risale annuendo. Nel punto più basso vale cos α − cos β = (2mgd·I₁/L₃²)·sin²β.",
+            "why": "Verifica l'equazione del moto, compreso il momento d'inerzia di traverso all'asse: l'asse scende di 3,19°, come indica la pagina.",
+            "step": "La fonte dà questa equazione per una trottola lasciata andare senza spinta. Con α = 90° si ha cos α = 0, e per u = cos β resta un'equazione di secondo grado. I₁ è quello del cerchione attorno a un diametro, ½·m·r², spostato di d lungo l'asse (teorema di Huygens-Steiner): ½·m·r² + m·d²."
+          },
+          "nods": {
+            "title": "Il cenno",
+            "setting": "La stessa ruota, 600 giri al minuto, lasciata andare orizzontale e da ferma; i cenni contati su 3 s.",
+            "reads": "Per piccole ampiezze il cenno è un'oscillazione con frequenza angolare L₃/I₁, quindi L₃/(2π·I₁) cenni al secondo.",
+            "why": "Verifica quanto in fretta annuisce l'asse nel ciclo dei passi temporali: 13,33 volte al secondo. La formula vale per le ampiezze più piccole, da cui la rotazione più veloce della pagina; il ciclo dei passi temporali annuisce 3 · 10⁻⁵ più in fretta, perché il suo asse scende comunque un poco.",
+            "step": "La fonte dà θ̇² per una trottola lasciata andare senza spinta. Con α = 90° e x = θ − 90° piccolo diventa θ̇² ≈ B·x − (L₃/I₁)²·x²: un'oscillazione armonica attorno a x = B·I₁²/(2L₃²) con frequenza angolare L₃/I₁."
+          },
+          "suitcase": {
+            "title": "La valigia dietro l'angolo",
+            "setting": "La stessa ruota, 200 giri al minuto, l'asse orizzontale; la valigia girata di un quarto di giro al secondo attorno alla verticale.",
+            "reads": "Chi gira l'asse orizzontale con Ω attorno alla verticale ne gira il momento angolare: per questo serve la coppia τ = Ω × L, di traverso alla rotazione.",
+            "why": "Verifica la coppia che indica la pagina, con velocità di rotazione e angolo nelle loro unità: 5,92 N·m.",
+            "step": "La fonte dà τ = Ω × L, in modulo Ω·L·sin θ; l'asse è orizzontale, sin θ = 1, e L = I₃·ω₃ con l'I₃ = m·r² del cerchione, preso dalla seconda."
+          }
+        }
+      },
+      "symbols": {
+        "round_time": "tempo per un giro attorno al filo",
+        "precession": "quanto in fretta l'asse gira attorno al filo",
+        "axle_length": "distanza dal filo al centro della ruota",
+        "hoop_radius": "raggio del cerchione",
+        "spin_momentum": "momento angolare della ruota attorno al suo asse",
+        "i3_hoop": "momento d'inerzia attorno all'asse",
+        "spin_rate": "quanto in fretta la ruota gira sul suo asse",
+        "i1_pivot": "momento d'inerzia di traverso all'asse, attorno alla sua estremità",
+        "tilt_start": "inclinazione dell'asse al rilascio, rispetto alla verticale verso l'alto",
+        "tilt_lowest": "inclinazione dell'asse nel punto più basso",
+        "axle_tilt": "inclinazione dell'asse rispetto alla verticale verso l'alto",
+        "top_b": "2mgd/I₁",
+        "below_level": "quanto l'asse sta sotto l'orizzontale",
+        "torque": "coppia che applicano le mani",
+        "suitcase_turn": "quanto in fretta si gira la valigia"
+      }
+    }
+  }
+}

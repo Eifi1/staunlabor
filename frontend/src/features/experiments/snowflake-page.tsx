@@ -9,6 +9,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/snowflake";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { IconAction, RestartButton, RunPauseButton } from "./play-controls";
@@ -48,6 +49,7 @@ export function SnowflakePage() {
   return (
     <ExhibitFrame
       exhibit="snowflake"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.snowflake.at.flake")}</p>

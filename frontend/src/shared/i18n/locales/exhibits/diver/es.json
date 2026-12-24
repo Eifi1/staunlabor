@@ -1,0 +1,136 @@
+{
+  "experiments": {
+    "diver": {
+      "at": {
+        "bottle": "En una botella llena de agua flota un tubito de vidrio, abierto por abajo, con una burbuja de aire arriba que lo mantiene justo a flote.",
+        "squeeze": "Si se aprieta la botella, el ludión se hunde; si se suelta, vuelve a subir.",
+        "hover": "Entre medias hay una profundidad en la que flotaría quieto. Pero nunca se queda allí: sigue hundiéndose o sube."
+      },
+      "view": "La botella con el agua, el ludión y la profundidad en la que flotaría quieto",
+      "play": {
+        "title": "Apretar la botella",
+        "hint": "Apriete la botella con el regulador. Intente que el ludión flote quieto en medio.",
+        "surface": "A la superficie",
+        "squeeze": "Presión de la mano",
+        "squeeze_hint": "Cuánto eleva la mano la presión en la botella.",
+        "caption": "La botella, {{depth}} cm de agua; a trazos, la profundidad en la que el ludión flotaría quieto con esta presión. El ludión está dibujado más grande.",
+        "hover_line": "flota aquí",
+        "motion": {
+          "floats": "El ludión flota arriba.",
+          "rises": "El ludión sube.",
+          "hovers": "El ludión flota quieto, por ahora.",
+          "sinks": "El ludión se hunde.",
+          "bottom": "El ludión está en el fondo."
+        },
+        "depth": "Profundidad",
+        "speed": "Velocidad de hundimiento",
+        "bubble": "Burbuja",
+        "hover": "Profundidad de equilibrio"
+      },
+      "change": {
+        "title": "Modificar el ludión",
+        "hint": "Dé al ludión más o menos aire y cambie la altura del agua.",
+        "air": "Aire en el ludión",
+        "air_hint": "La burbuja en la superficie, sin presión. Por debajo de 1,81 cm³ se hundiría.",
+        "depth": "Altura del agua",
+        "depth_hint": "Qué profundidad tiene el agua en la botella."
+      },
+      "figures": {
+        "reserve": "Reserva de empuje en la superficie",
+        "bubble": "Burbuja para flotar quieto",
+        "sinking": "Presión que lo hunde desde arriba",
+        "bottom": "Presión bajo la cual sube desde el fondo"
+      },
+      "chart": {
+        "hover_hint": "La profundidad en la que el ludión flotaría quieto, según la presión de la mano; a trazos, la superficie y el fondo.",
+        "hover": "Profundidad de equilibrio",
+        "surface": "Superficie",
+        "bottom": "Fondo",
+        "depth": "Profundidad",
+        "squeeze": "Presión de la mano",
+        "lift_hint": "Empuje menos peso según la profundidad, para tres presiones de la mano. Donde una línea cruza el cero flota quieto; por encima sube, por debajo se hunde.",
+        "lift": "Empuje menos peso"
+      },
+      "model": {
+        "intro": "El ludión flota porque, con su vidrio y su burbuja, desplaza un poco más de agua de lo que pesa. El aire se puede comprimir; el vidrio, no.",
+        "boyle": "La burbuja se encoge al crecer la presión: la del aire, la de la mano y el peso del agua de encima (ley de Boyle-Mariotte).",
+        "lift": "Empuje menos peso: sube mientras el agua que desplaza pese más que él.",
+        "hover": "La profundidad en la que ambos son iguales. Cada kilopascal de presión de la mano la sube 10,2 cm.",
+        "motion": "El movimiento: a la masa del vidrio se suma el agua que arrastra, y el agua lo frena."
+      },
+      "symbols": {
+        "v": "burbuja",
+        "v0": "burbuja en la superficie sin presión",
+        "p0": "presión del aire",
+        "dp": "presión de la mano",
+        "rho": "densidad del agua",
+        "g": "aceleración de la gravedad",
+        "z": "profundidad",
+        "f": "empuje menos peso",
+        "vg": "volumen del vidrio",
+        "m": "masa del vidrio",
+        "zs": "profundidad de equilibrio",
+        "cd": "coeficiente de arrastre",
+        "a": "sección del ludión"
+      },
+      "sweet": {
+        "unstable": "El truco: el equilibrio es inestable. Un poco por debajo de la profundidad de equilibrio, el agua comprime más la burbuja, el ludión pesa más para su tamaño y sigue hundiéndose hasta el fondo. Un poco por encima, la burbuja crece y sube hasta la superficie. Basta medio centímetro de diferencia para que recorra todo el camino.",
+        "numbers": "El ludión de aquí tiene 3 g de vidrio (1,2 cm³) y 2 cm³ de aire; en la superficie sostiene 0,19 g más de lo que pesa. A partir de 10,9 kPa de presión se hunde desde arriba; por debajo de 7,9 kPa sube incluso desde el fondo de la botella de 30 cm. Para flotar quieto necesita una burbuja de 1,81 cm³.",
+        "chase": "Quien quiera mantenerlo quieto tiene que corregirlo sin parar: aflojar cuando se hunde, apretar cuando sube, y más de lo que se piensa, porque la profundidad de equilibrio se desplaza 10 cm por cada kilopascal."
+      },
+      "computed": {
+        "system": "La página calcula el movimiento paso a paso, cada 2 ms (Runge-Kutta), con la presión de la mano tal como es en ese momento. En la superficie el ludión flota; en el fondo, se queda.",
+        "check": "Las pruebas de la página contrastan la burbuja con la ley de Boyle-Mariotte, muestran que el empuje se anula justo en la profundidad de equilibrio, que encima eleva y debajo hunde, y contrastan los pasos con la misma ecuación calculada veinte veces más fina. Se calcula en su navegador, con las mismas fórmulas que el motor de cálculo de la página.",
+        "left_out": "Se omite: que el agua tiene que entrar primero en el tubito antes de que la burbuja se encoja (aquí sigue a la presión al instante); que el agua y la botella ceden un poco; el aire del cuello de la botella, cuya presión es aquí directamente la de la mano; que en la superficie el ludión sobresale un poco; la temperatura. Los valores son un ludión supuesto: 3 g de vidrio (1,2 cm³) y 2 cm³ de aire, en una botella de 30 cm."
+      }
+    },
+    "checks": {
+      "cases": {
+        "diver": {
+          "reserve": {
+            "title": "Cuánto empuje sobra",
+            "setting": "El ludión de la página, 3 g de vidrio con 1,2 cm³ y 2 cm³ de aire, en la superficie, sin presión de la mano.",
+            "reads": "Desplaza agua por su vidrio y por su aire; lo que esa agua pesa de más respecto al vidrio lo mantiene arriba.",
+            "why": "Comprueba el empuje que la página muestra como reserva: 0,1936 g."
+          },
+          "sinks_from_top": {
+            "title": "La presión que lo hunde desde arriba",
+            "setting": "El ludión en la superficie; la mano aprieta con 10,90 kPa. Con 10,85 kPa se queda arriba.",
+            "reads": "La presión de la mano comprime la burbuja (a temperatura constante, p·V se mantiene igual); se hunde en cuanto la burbuja es menor que m/ρ − V_g, la burbuja con la que flota quieto.",
+            "why": "Comprueba Boyle y el empuje en el bucle de pasos de tiempo de la página: 10,884 kPa, buscados como la presión a partir de la cual un solo paso lo separa de la superficie.",
+            "step": "La primera fuente da p·V constante para el aire; la segunda, el equilibrio entre empuje y peso; juntas dan la presión con la que la burbuja en la superficie todavía lo sostiene justo."
+          },
+          "rises_from_bottom": {
+            "title": "La presión bajo la cual sube desde el fondo",
+            "setting": "El ludión está en el fondo de la botella de 30 cm (primero apriete fuerte hasta que quede abajo); después, 7,90 kPa. Con 7,95 kPa se queda abajo.",
+            "reads": "Abajo, el agua aprieta además con ρ·g·H; sube en cuanto la mano aprieta ρ·g·H menos que la presión que lo hunde desde arriba.",
+            "why": "Comprueba la presión del agua en la profundidad: 7,947 kPa, 2,936 kPa menos que arriba. Entre las dos presiones, la profundidad en la que flotaría quieto queda dentro de la botella.",
+            "step": "Como arriba, con la presión a la profundidad H tomada de la tercera fuente."
+          },
+          "leaves_hover": {
+            "title": "Por qué no flota quieto",
+            "setting": "La mano aprieta con 10 kPa; el ludión, en reposo, un micrómetro por debajo de la profundidad en la que flotaría quieto, 9,03 cm; durante cinco segundos.",
+            "reads": "Un poco más abajo la burbuja es un poco más pequeña, y el empuje que falta lo arrastra más allá: la distancia crece como cosh(√k·t). Se mueven el vidrio y el agua que arrastra consigo, la mitad de su volumen.",
+            "why": "Comprueba que flotar quieto es inestable, y con qué rapidez: la distancia pronto se multiplica por e cada 1,71 s. La desviación de 1 · 10⁻⁵ viene de la resistencia del agua y de la curvatura de la ley de Boyle; ambas crecen con la distancia.",
+            "step": "La primera fuente da cómo se encoge la burbuja con la presión; la segunda, la presión en la profundidad; para un paso pequeño δz, el cambio es lineal. La tercera da el agua que arrastra consigo una esfera, la mitad de su volumen, que la página adopta para el tubito."
+          }
+        }
+      },
+      "symbols": {
+        "diver_reserve": "empuje sobrante, como masa",
+        "diver_rho": "densidad del agua, 998",
+        "diver_Vg": "volumen del vidrio",
+        "diver_V0": "burbuja en la superficie, sin presión",
+        "diver_m": "masa del vidrio",
+        "diver_p0": "presión del aire en la superficie, 101 325 Pa",
+        "diver_dp": "presión de la mano",
+        "diver_Vstar": "burbuja con la que flota quieto",
+        "diver_H": "profundidad del agua en la botella",
+        "diver_dz": "distancia a la profundidad de equilibrio",
+        "diver_k": "cuánto se refuerza a sí misma la distancia",
+        "diver_pstar": "presión en la profundidad de equilibrio",
+        "diver_zstar": "profundidad en la que flotaría quieto"
+      }
+    }
+  }
+}

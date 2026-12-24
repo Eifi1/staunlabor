@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "saltice": {
+      "at": {
+        "glass": "A pohárban 100 gramm jég van 0 °C-on, éppen az olvadáspontján. Szórjon rá sót: a jég olvadni kezd.",
+        "cold": "A hőmérő pedig süllyed. Öt gramm sóval ebben a modellben −21,1 °C-ot mutat, tíz grammal is: konyhasóval ennél hidegebb nem lesz.",
+        "why": "Ezután engedjen be hőt a szobából, vagy kezdje hidegebb jéggel. A pohár számított: más hőt nem enged át, és mindig jól el van keverve. Egy igazi pohárban ez időbe telik, és kívülről folyton érkezik hő."
+      },
+      "view_scene": "Pohár jégkockákkal, sóval és sóoldattal, mellette hőmérő és ugyanazon a skálán a sós víz fagyási görbéje",
+      "view_line": "A fagyáspont a sótartalom szerint: a mért görbe és a híg oldatok egyenese",
+      "view_road": "Mennyi jeget olvaszt meg egy gramm só, a talaj hőmérséklete szerint",
+      "scene": {
+        "ice": "Jég: {{n}} g"
+      },
+      "chart": {
+        "brine": "sóoldat",
+        "ice": "jég és",
+        "ice_two": "sóoldat",
+        "solid": "jég és szilárd só",
+        "axis": "só az oldatban"
+      },
+      "line_view": {
+        "measured": "mért",
+        "straight": "egyenes",
+        "axis": "só az oldatban, %",
+        "caption": "Hány fokon kezd fagyni a sós víz: a mért görbe és szaggatva a híg oldatok egyenese."
+      },
+      "road_view": {
+        "ice": "g jég 1 g sóra",
+        "axis": "talaj, °C",
+        "slow": "a gyakorlatban túl hideg",
+        "caption": "Legfeljebb mennyi jeget olvaszt meg egy gramm só. Vonal: a fagyási görbéből. Pontok: a University of Wisconsin–Green Bay táblázata a téli útfenntartáshoz. Szürke: −9,4 °C-nál hidegebb, ahol ugyanez a forrás a konyhasót már nem tartja hatásosnak."
+      },
+      "play": {
+        "title": "Só a pohárba",
+        "hint": "Szórjon sót a jégre, és figyelje a hőmérőt. Azután indítsa el a hőt: a szobából áramlik be, amíg el nem fogy a jég.",
+        "spoon": "+5 g só",
+        "salt": "Só",
+        "salt_hint": "100 g jégre. A só olyan hideg, mint a jég.",
+        "ice": "Jég a kezdéskor",
+        "ice_hint": "−21,1 °C alatt a konyhasó hatástalan.",
+        "heat": "Hő a szobából",
+        "heat_hint": "Amíg az összes jég el nem olvad.",
+        "caption": "Balra a pohár, középen a hőmérő. Jobbra ugyanazon a skálán a fagyási görbe; a pont a pohárban lévő oldat. A vékony vonaltól jobbra már nem oldódik több só. Függőlegesen szaggatva: ilyen tömény lenne, ha minden jég elolvadt és minden só feloldódott volna.",
+        "celsius_tile": "Hőmérséklet a pohárban",
+        "melted_tile": "Elolvadt jég",
+        "dissolved_tile": "Feloldott só",
+        "percent_tile": "Só az oldatban",
+        "melting_tile": "Hő az olvadáshoz",
+        "dissolving_tile": "Hő az oldódáshoz",
+        "status": {
+          "ice_start": "Jég só nélkül, 0 °C. Még semmi sem olvadt el.",
+          "ice_cold": "Jég só nélkül, {{t}} °C. Csak 0 °C-on olvad.",
+          "ice_melting": "Jég só nélkül, 0 °C: elolvadt {{melted}} g, és a hőmérséklet nem változik.",
+          "frozen": "{{t}} °C: a só a jégen fekszik, és semmi sem olvad. A sóoldathoz legalább {{least}} °C kell.",
+          "plateau": "{{t}} °C, konyhasóval ennél hidegebb nem lesz. Elolvadt {{melted}} g jég, és {{salt}} g só még ott van.",
+          "climbing": "A só teljesen feloldódott: {{t}} °C, elolvadt {{melted}} g jég. Több sóval hidegebb lesz.",
+          "gone": "A jég elfogyott, {{t}} °C. Ehhez {{heat}} kJ jött a szobából."
+        }
+      },
+      "model": {
+        "intro": "A jég és a víz között folyton cserélődnek a molekulák: egyesek leválnak a jégről, mások ráfagynak. Tiszta vízben ez 0 °C-on kerül egyensúlyba. Az oldott só hígítja a vizet. Kevesebb molekula fagy rá, és a jég olvad. Csak hidegebben áll be újra az egyensúly.",
+        "line": "Híg oldatokban a fagyáspont ugyanolyan ütemben süllyed, ahogy részecskék kerülnek a vízbe. A konyhasó a vízben két ionra válik szét, ezért kétszeresen számít.",
+        "line_numbers": "E szabály szerint egy gramm só 100 gramm vízben 0,64 °C-kal viszi lejjebb a fagyáspontot; a mérések szerint 0,58-dal. Körülbelül 18 % sóig az egyenes túl sokat ígér, legfeljebb 10 %-kal, azután túl keveset: 23,3 %-nál 19,3 °C-ot 21,1 helyett. Az oldal ezért a mért görbével számol.",
+        "lever": "A jég addig olvad, amíg az oldat olyan híg nem lesz, hogy a pohár hőmérsékletén éppen fagyni kezd. A görbén leolvasott p töménységéből következik, mennyi jég jut egy gramm oldott sóra.",
+        "lever_numbers": "−21,1 °C-on az oldat 23,3 % sót tartalmaz: minden feloldott gramm 3,3 g jeget olvasztott meg. −5 °C-on 11,7 g lenne.",
+        "closed": "Ez a mérleg a szoba hője nélkül, 0 °C-os jégre és sóra. Az olvadáshoz és az oldódáshoz hő kell, és ezt a pohár tartalma adja le, miközben lehűl. C azt mondja meg, mennyit ad fokonként.",
+        "closed_numbers": "5 g sóval C körülbelül 237 J/K. A tartalom 21,1 fokkal lehűlve 5,0 kJ-t ad le; ettől 14,4 g jég olvad el és 4,4 g só oldódik fel.",
+        "end": "−21,1 °C-on vége: az oldatban ekkor nincs több 23,3 % sónál, és amit még rászór, az ott marad. Ez alatt az oldat is megfagy, jéggé és szilárd sóvá egymás mellett. Ezt a legmélyebb pontot eutektikus pontnak hívják. Ha a jég már a kezdéskor hidegebb, semmi sem olvad el."
+      },
+      "computed": {
+        "system": "Itt nem telik az idő. Minden só- és hőmennyiséghez tartozik egy állapot, amelyben már semmi sem változik, és ez egy mérlegből adódik: a pohár hője a végén annyi, amennyi az elején volt, és amennyi a szobából érkezett.",
+        "balance": "A számolás 0 °C-os jégtől, víztől és sótól indul. H a pohár hőtartalma, először az összes jéggel és sóval a kezdeti hőmérsékleten, majd azzal, ami elolvadt és feloldódott.",
+        "solved": "Amíg jég és só is van, a hőmérséklet −21,1 °C, és csak M-et keressük. Ha a só teljesen feloldódott, M a fagyási görbén át a hőmérséklettől függ; ekkor a számítógép felezéssel találja meg a hőmérsékletet, 60 lépésben.",
+        "table": "A görbe a CRC Handbook of Chemistry and Physics táblázatából való: 19 sor, köztük egyenesek. Clarke és Glew, akik 2428 mérést értékeltek ki, legfeljebb 0,21 °C-kal térnek el tőle. Az összes jég megolvasztásához −21,1 °C-on ebben a modellben az oldat grammjára 234 J kell; egy áttekintő cikk a hidegtárolókról 233-at és 222-t ad meg.",
+        "left_out": "Kimaradt, hogy mennyi ideig tart. Kimaradt az is, hogy a szilárd só hidegben vizet épít be a kristályaiba, és magának a pohárnak a hője. Az olvadáshőt és az oldáshőt 0 °C-ra mérték; az oldal állandó hőkapacitásokkal számítja át alacsonyabb hőmérsékletre."
+      },
+      "sweet": {
+        "trick": "Nem, a só nem melegíti fel a jeget. Azt a hőmérsékletet viszi lejjebb, amelyen a jég megmaradhat a víz mellett. A sóoldat mellett a 0 °C-os jég túl meleg, és megolvad. Az olvadáshoz azonban hő kell, és a pohárban más nem adja: a jég és az oldat maga adja le, és egyre hidegebb lesz, amíg az oldat megint nem illik a jéghez.",
+        "numbers": "Ha 0 °C-os jégre 5 g sót szór, a modellben 14,4 g jég olvad el. Ehhez 4,8 kJ kell; a só feloldásához csak 0,2 kJ. Pontosan ezt az 5,0 kJ-t adja le a pohár tartalma, amikor −21,1 °C-ra hűl.",
+        "road": "Az úton a talajból jön hő. Tegyük fel, hogy tartja a hőmérsékletét. Ekkor az számít, mennyi jeget bír megolvasztani egy gramm só: −5 °C-on legfeljebb 11,7 g-ot, −10 °C-on még 6,1 g-ot. A svájci Graubünden kantonban egy-egy alkalommal 10–15 g-ot szórnak ki négyzetméterenként. −5 °C-on 15 g só a modellben 0,19 mm vastag jégréteget olvaszt meg.",
+        "practice": "Minél hidegebb van, annál tovább tart: a téli útfenntartás táblázata −1 °C-on öt percet, −9 °C-on egy órát ad meg; −12 °C-on a száraz sót hatástalannak mondja. Nagyobb hidegre ott a kalcium-klorid. A Minnesota Stormwater Manual −29 °C-ig tartja használhatónak."
+      },
+      "symbols": {
+        "dT": "ennyivel süllyed a fagyáspont",
+        "i": "ennyi részecskére válik szét a só; konyhasónál 2",
+        "Kf": "a víz krioszkópos állandója, 1,86",
+        "b": "oldott só egy kilogramm vízben (1 mol konyhasó 58,44 g)",
+        "M": "elolvadt jég",
+        "S": "feloldott só",
+        "p": "só az oldatban, tömeg szerint",
+        "L": "hő, amely egy gramm jég megolvadásához kell, 333,55",
+        "q": "hő, amely egy gramm só oldódásához kell",
+        "C": "hő, amelyet a tartalom fokonként lead",
+        "T": "hőmérséklet a pohárban",
+        "T0": "a jég és a só hőmérséklete a kezdéskor",
+        "Q": "hő a szobából",
+        "H": "a pohár hőtartalma",
+        "m": "jég a kezdéskor, 100 g",
+        "s": "a pohárban lévő só",
+        "ci": "a jég, a só és a sóoldat hőkapacitása"
+      }
+    },
+    "checks": {
+      "cases": {
+        "saltice": {
+          "coldest": {
+            "title": "−21,1 °C-nál nem lesz hidegebb",
+            "setting": "100 g jég 0 °C-on, 30 g só, kívülről nem jön hő.",
+            "reads": "Wikipédia, Ullmann enciklopédiája nyomán: víz és só keverékének legalacsonyabb fagyáspontja −21,12 °C, 23,31 % sónál.",
+            "why": "Azt ellenőrzi, hol áll meg a hőmérő. Az oldal görbéje másik táblázatból való, amely −21,1 °C-ot ad meg."
+          },
+          "twenty": {
+            "title": "20 %-os sóoldat",
+            "setting": "100 g jég, 25 g só; annyi hő, hogy az összes jég elolvad.",
+            "reads": "Clarke és Glew, 16 B táblázat: a 20 %-os sóoldat −16,611 °C-on fagy meg.",
+            "why": "A fagyási görbét ellenőrzi egy második forráson. A CRC Handbook, amellyel az oldal számol, −16,46 °C-ot ad meg."
+          },
+          "line": {
+            "title": "Egy gramm só: az egyenes",
+            "setting": "100 g jég, 1 g só; annyi hő, hogy az összes jég elolvad.",
+            "reads": "Wikipédia: ΔT = i·K_f·b, konyhasónál két ionnal, víznél 1,86 K·kg/mol értékkel.",
+            "why": "A tankönyvi képletet ellenőrzi a mért görbén. Az egyenes híg oldatokra szól; itt 0,64 °C-ot ígér, a mért érték 0,58."
+          },
+          "gram": {
+            "title": "Egy gramm só bő 3 g jeget olvaszt meg",
+            "setting": "100 g jég 0 °C-on, 30 g só, kívülről nem jön hő.",
+            "reads": "Táblázat a téli útfenntartáshoz (University of Wisconsin–Green Bay): −6 °F-on, vagyis −21,1 °C-on egy font só 3,2 font jeget olvaszt meg.",
+            "why": "Azt ellenőrzi, mennyi jég jut minden gramm feloldott sóra. Az oldal fagyási görbéjéből 3,29 g adódik."
+          },
+          "store": {
+            "title": "Hő az összes jéghez −21,1 °C-on",
+            "setting": "100 g jég −21,1 °C-on, 31 g só; annyi hő, hogy az összes jég elolvad.",
+            "reads": "Oró és társai, áttekintő cikk a hidegtárolókról, 1. táblázat: a 23,3 % sót tartalmazó víz megolvasztásához 233 kJ/kg kell.",
+            "why": "A hőmérleget ellenőrzi a legmélyebb ponton. Ugyanez a táblázat 22,4 %-ra egy másik forrásból 222 kJ/kg-ot ad meg."
+          },
+          "closed": {
+            "title": "Mennyi jég olvad el a zárt pohárban",
+            "setting": "100 g jég 0 °C-on, 5 g só, kívülről nem jön hő.",
+            "reads": "Wikipédia: 1 kg jég megolvasztásához 333,55 kJ kell. Clarke és Glew: a sóoldat oldáshője és hőkapacitása 0 °C-on. Illinois-i Egyetem: körülbelül −18 °C-hoz nagyjából a jég hatodának kell elolvadnia.",
+            "why": "A szoba nélküli mérleget ellenőrzi. −18 °C-hoz az oldal körülbelül egy nyolcadot talál, nem azt a hatodot, amelyet az illinois-i fizikusok hozzávetőleg megadnak.",
+            "step": "−21,1 °C-on minden gramm elolvadt jégre 0,304 g só jut. Mindkettőhöz hő kell: L az olvadáshoz, q az oldódáshoz. Az oldat hőkapacitása viszont nagyobb, mint a jégé és a sóé, amelyekből lett, és 21,1 fokkal lehűlve w-vel többet ad le. Z az, amit a jég és a só lehűlés közben lead."
+          }
+        }
+      },
+      "symbols": {
+        "saltice_TE": "a sós víz legalacsonyabb fagyáspontja",
+        "saltice_p": "só az oldatban",
+        "saltice_T": "ahol az oldat fagyni kezd",
+        "saltice_i": "ionok a konyhasó egységére, 2",
+        "saltice_Kf": "a víz krioszkópos állandója, 1,86",
+        "saltice_b": "1 g só 100 g vízben: 0,171",
+        "saltice_M": "elolvadt jég",
+        "saltice_S": "feloldott só",
+        "saltice_Q": "hő, amíg az összes jég el nem olvad",
+        "saltice_L": "a jég olvadáshője, 333,55",
+        "saltice_q": "0,304 g só oldáshője, 12,9",
+        "saltice_w": "amennyivel az oldat többet ad le lehűlés közben, 40,8",
+        "saltice_Z": "amit a jég és a só 21,1 fokkal lehűlve lead"
+      }
+    }
+  }
+}

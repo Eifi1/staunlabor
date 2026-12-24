@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "capstan": {
+      "at": {
+        "post": "Am Kai steht ein Poller aus Stahl. Ein Boot zieht an seiner Leine, die Leine liegt um den Poller, und ihr anderes Ende halten Sie in der Hand.",
+        "turns": "Ohne Windung müssten Sie so fest ziehen wie das Boot. Legen Sie Windung um Windung um den Poller: Mit jeder brauchen Sie denselben Bruchteil weniger, und nach drei Windungen hält Ihre Hand, was über hundertmal fester zieht.",
+        "ease": "Lassen Sie ein wenig nach, rutscht das Seil, und dann genügt derselbe Zug nicht mehr, um es wieder anzuhalten. Heranziehen können Sie das Boot um den festen Poller dagegen kaum."
+      },
+      "view_scene": "Der Poller von oben mit dem Seil, das Boot und die Hand",
+      "view_along": "Die Spannung entlang des Seils",
+      "view_trick": "Der Teil des Bootszugs, den die Hand braucht, über den Windungen",
+      "play": {
+        "title": "Wickeln, halten, nachlassen",
+        "hint": "Wickeln Sie das Seil Viertelwindung um Viertelwindung um den Poller (−¼ und +¼), wählen Sie Seil und Poller, und stellen Sie ein, wie fest das Boot zieht und Ihre Hand hält. «Gerade genug» legt so viele Viertelwindungen, wie es zum Halten braucht; rutscht das Seil schon, sind es mehr. «Neu starten» legt das Seil wieder mit einer Windung an.",
+        "less": "Eine Viertelwindung weniger",
+        "more": "Eine Viertelwindung mehr",
+        "enough": "Gerade genug",
+        "pair": "Seil und Poller",
+        "pairs": {
+          "euler": "Eulers μ = 1/3",
+          "climbing": "Kletterseil auf Stahl",
+          "wire": "Drahtseil auf Stahlpoller",
+          "hmpe": "Festmacher aus HMPE auf Stahl",
+          "custom": "Eigene Reibungszahl"
+        },
+        "turns": "Windungen",
+        "turns_hint": "Wie oft das Seil um den Poller liegt. Bei einer halben Windung kehrt es zum Boot hin zurück. Die Marken: eine Windung wie zu Beginn, und drei.",
+        "mu": "Haftreibungszahl μ",
+        "mu_hint": "Wie stark das Seil am Poller haftet. Wer diesen Schieber bewegt, wählt eine eigene Zahl; die Gleitreibungszahl ist dann 93 % davon. Die Marken: 0.10 der Festmacher, 0.15 das Drahtseil, 0.25 das Kletterseil auf Stahl.",
+        "load": "Zug des Boots",
+        "load_hint": "Wie fest das Boot an seiner Leine zieht. Die Marke: 20 kN wie auf dieser Seite, so viel wie das Gewicht von 2 Tonnen.",
+        "hand": "Zug Ihrer Hand",
+        "hand_hint": "Wie fest Ihre Hand das Seilende hält. Die Marke: 200 N wie auf dieser Seite, so viel wie das Gewicht von 20 kg.",
+        "radius": "Halbmesser des Pollers",
+        "radius_hint": "Wie dick der Poller ist. Am Halten ändert das nichts, nur daran, wie fest das Seil auf ihn drückt. Die Marke: 15 cm wie auf dieser Seite.",
+        "caption": "Von oben: links das Wasser mit dem Boot, rechts der Kai mit dem Poller. Jede Windung ist etwas weiter aussen gezeichnet, damit man sie zählen kann; das Seil ist so dick und so dunkel, wie es gespannt ist. Läuft das Seil, laufen Striche mit.",
+        "moving": {
+          "rest": "hält",
+          "out": "rutscht",
+          "in": "kommt herein"
+        },
+        "boat_short": "Boot",
+        "hand_short": "Hand",
+        "turns_short": "Windungen: {{n}}",
+        "status": {
+          "holds": "Das Seil hält: Bei {{turns}} Windungen genügten {{hold}}, Ihre Hand gibt {{hand}}. Den Rest, {{friction}}, nimmt die Reibung am Poller auf.",
+          "holds_alone": "Das Seil hält: Ihre Hand zieht so fest wie das Boot oder fester. Heranziehen könnte sie es erst mit {{haul}}.",
+          "out": "Das Seil rutscht zum Boot: Anhalten kann es Ihre Hand erst mit {{catch}}, oder mit {{turns}} Windungen.",
+          "out_never": "Das Seil rutscht zum Boot: Anhalten kann es Ihre Hand erst mit {{catch}}; zehn Windungen genügen dafür nicht.",
+          "in": "Ihre Hand holt das Boot ein: Mit {{hand}} zieht sie fester, als das Boot und die Reibung zusammen halten."
+        },
+        "per_turn": "Je Windung",
+        "factor": "Verstärkung",
+        "hold": "Halten braucht",
+        "catch": "Anhalten braucht",
+        "haul": "Heranziehen braucht",
+        "turns_hold": "Windungen zum Halten",
+        "friction": "Reibung am Poller",
+        "press": "Druck auf den Poller"
+      },
+      "chart": {
+        "caption": "Die Spannung entlang des Seils, logarithmisch: links, wo es zum Boot geht, rechts, wo es zur Hand geht, in Windungen. Wo die Reibung wirkt, ist sie eine Gerade, wo das Seil ruht, flach. Gestrichelt: so tief könnte die Spannung höchstens fallen. Die Linie: Ihre Hand.",
+        "axis_turns": "Windungen",
+        "axis_tension": "Spannung",
+        "hand_line": "Hand"
+      },
+      "trick": {
+        "caption": "Welcher Teil des Bootszugs der Hand bleibt, über den Windungen, logarithmisch: Für jedes Seil eine Gerade, denn jede Windung teilt durch denselben Faktor. Die Punkte: die halben und ganzen Windungen von Eulers Tafel. Dick: das gewählte Seil.",
+        "axis_share": "Teil für die Hand"
+      },
+      "sweet": {
+        "trick": "Jede Windung teilt den Zug, den die Hand braucht, durch denselben Faktor. Darum nimmt er nicht Windung um Windung um gleich viel ab, sondern um das gleiche Mal: Was eine Windung 4.81-mal leichter macht, machen drei 111-mal leichter.",
+        "numbers": "Mit dem Kletterseil auf Stahl halten so nach drei Windungen 200 N die 20 kN des Boots. Mit Eulers 1/3 teilt eine Windung durch 8.12 und drei durch 535; mit dem Drahtseil auf dem Stahlpoller durch 2.57 und 16.9, mit dem glatten Festmacher durch 1.87 und 6.6."
+      },
+      "model": {
+        "intro": "Wo das Seil um den Poller liegt, drückt es auf ihn: Ein kurzes Stück, um den kleinen Winkel dθ gebogen, wird von den Spannungen an seinen beiden Enden mit T·dθ gegen den Poller gepresst. Die Reibung kann längs des Seils höchstens μ-mal so viel halten.",
+        "piece": "Von Stück zu Stück ändert sich die Spannung darum höchstens um den Anteil μ·dθ (Euler 1769, §§ 7–9): eine Gleichung erster Ordnung, deren Lösung eine Exponentialfunktion ist.",
+        "capstan": "Die Seilreibungsformel nach Euler und Eytelwein: Über den ganzen Winkel φ, 2π je Windung, wächst die Spannung um den Faktor e^(μφ). Der Halbmesser des Pollers kommt darin nicht vor.",
+        "capstan_numbers": "Je Windung ist das e^(2πμ): mit dem Kletterseil auf Stahl (μ = 0.25) 4.81, mit Eulers 1/3 8.12, mit dem Drahtseil auf dem Stahlpoller (0.15) 2.57, mit dem Festmacher aus HMPE (0.10) 1.87. Drei Windungen machen daraus 111, 535, 16.9 und 6.6.",
+        "range_intro": "Solange das Seil ruht, kann die Reibung in beide Richtungen wirken. Die Hand hält das Boot, solange ihr Zug zwischen zwei Grenzen liegt:",
+        "range": "Darunter zieht das Boot das Seil um den Poller zu sich, darüber holt die Hand das Boot ein; dazwischen hält der Poller, was nötig ist (Euler, § 9).",
+        "range_numbers": "Für eine halbe Windung mit seinem 1/3 rechnete Euler 0.35092 und 2.84965 mal die Last: Halten braucht gut ein Drittel, Heben fast das Dreifache. Auf dieser Seite braucht eine Windung Kletterseil für die 20 kN des Boots 4158 N zum Halten und 96.2 kN zum Heranziehen.",
+        "turns": "Wie viele Windungen es braucht, damit die Hand mit T_H die Last T_L hält: der Logarithmus des Verhältnisses, geteilt durch das, was eine Windung bringt.",
+        "turns_numbers": "Für 20 kN mit 200 N, ein Verhältnis von 100, braucht das Kletterseil 2.93 Windungen. Bei drei Windungen genügen schon 180 N.",
+        "sliding_intro": "Läuft das Seil einmal, gleitet es, und die Gleitreibungszahl μ_k ist kleiner als die Haftreibungszahl μ_s: Kane (2007) mass zwölf Kletterseile auf Stahlringen mit 0.23 bis 0.29 im Haften und 0.22 bis 0.27 im Gleiten; im Mittel war die Gleitreibung 93 % der Haftreibung.",
+        "sliding": "Um ein laufendes Seil anzuhalten, braucht die Hand darum mehr, als sie zum Halten brauchte, und der Unterschied wächst mit dem Winkel.",
+        "sliding_numbers": "Drei Windungen Kletterseil (0.25 im Haften, 0.23 im Gleiten) halten die 20 kN mit 180 N. Rutscht das Seil, hält es erst mit 262 N wieder an, 46 % mehr; mit 200 N braucht es dann 3.25 Windungen.",
+        "press": "Wie fest das Seil auf einen Meter Poller drückt: die Spannung geteilt durch den Halbmesser. Ein dicker Poller hält nicht besser, er verteilt denselben Druck nur auf mehr Seil.",
+        "press_numbers": "Wo die 20 kN des Boots ankommen, drückt das Seil auf einen Poller von 15 cm Halbmesser mit 1333 N je Zentimeter, auf einen von 30 cm mit 667 N."
+      },
+      "computed": {
+        "system": "Entlang des Seils ist es eine einzige Gleichung erster Ordnung, dT/dθ = −μ·T vom Ende beim Boot an, wo T = T_L ist. Zerlegt man das Seil in K gleiche Stücke und nimmt jedes Stück von der Spannung an seinem Anfang den Anteil μ·Δθ weg, ist das Eulers Verfahren:",
+        "steps": "Je mehr Stücke, desto näher kommt das Produkt der Exponentialfunktion, der genauen Lösung.",
+        "steps_numbers": "Drei Windungen Kletterseil: In 12 Stücken, je einer Viertelwindung, blieben 0.25 % des Bootszugs für die Hand, in 100 Stücken 0.80 %, in 1000 Stücken 0.888 %; genau sind es 0.898 %.",
+        "solved": "Die Seite rechnet mit der genauen Lösung, ohne Schritte. Ob das Seil hält, rutscht oder hereinkommt, hängt davon ab, was es vorher tat: Ein ruhendes Seil beginnt erst unter dem Haltezug zu rutschen, ein laufendes steht erst über dem Anhaltezug wieder still. Der Browser rechnet dasselbe wie der Server.",
+        "left_out": "Weggelassen: das Gewicht des Seils (Euler zeigt in §§ 15–24, dass ein schweres Seil nach genug Windungen die Last allein hält); seine Dehnung und seine Steifigkeit, die bei einem steifen Seil auf einem dünnen Poller das Verhältnis ändern (Grandgeorge, Sano und Reis, 2022); Windungen, die übereinander laufen; eine Reibungszahl, die sich mit Last und Tempo ändert; wie schnell ein rutschendes Seil läuft."
+      },
+      "symbols": {
+        "T": "Spannung im Seil",
+        "theta": "Winkel entlang des Seils; dθ ein kurzes Stück davon",
+        "N": "Kraft, mit der ein Stück Seil auf den Poller drückt",
+        "mu": "Haftreibungszahl von Seil auf Poller",
+        "TL": "Zug am Ende beim Boot",
+        "TH": "Zug am Ende bei der Hand",
+        "phi": "ganzer Winkel, den das Seil um den Poller liegt",
+        "n": "Zahl der Windungen",
+        "TLH": "Zug beim Boot und bei der Hand",
+        "TS": "Zug, der ein laufendes Seil anhält",
+        "mus": "Haftreibungszahl",
+        "muk": "Gleitreibungszahl",
+        "q": "Druck des Seils auf den Poller je Meter",
+        "r": "Halbmesser des Pollers",
+        "Tk": "Spannung nach dem k-ten Stück",
+        "dtheta": "Winkel eines Stücks",
+        "K": "Zahl der Stücke"
+      }
+    },
+    "checks": {
+      "cases": {
+        "capstan": {
+          "euler_table": {
+            "title": "Eulers Tafel, 4½ Windungen: 80.7 N halten 1000 kN",
+            "setting": "Eulers Annahme μ = 1/3, viereinhalb Windungen; das Boot zieht mit 1000 kN, die Hand mit einem Zwölftausendstel davon, 83.3 N.",
+            "reads": "Die Spannung am anderen Ende ist P·e^(−λγ), γ der ganze Winkel; eine grössere Kraft hält das Gewicht P in Ruhe, bis sie P·e^(λγ) übersteigt. Euler nimmt an, wie es gewöhnlich vorkomme, sei λ = 1/3, und rechnet eine Tafel: Bei viereinhalb Windungen genügen 0.000081 P. Wöge P 1000 Pfund, so genügten 81/1000 Pfund, ein Zwölftel eines Pfunds, um es am Sinken zu hindern.",
+            "why": "Prüft den Haltezug der Seite gegen Eulers Formel und Tafel. Von Hand: 1 000 000 N · e^(−9π/3) = 80.7 N; Euler: 0.000081 · 1 000 000 N = 81 N."
+          },
+          "euler_half": {
+            "title": "Eine halbe Windung: Heben braucht 2.84965-mal die Last",
+            "setting": "Eulers μ = 1/3, eine halbe Windung, 1000 N am Seil; die Hand zieht mit 2850 N und holt es knapp ein.",
+            "reads": "Für eine halbe Windung und λ = 1/3, mit π = 3.14159, liegen die beiden Grenzen des Gegengewichts Q bei 0.35092 P und 2.84965 P: Ist Q leichter, sinkt P, ist Q schwerer, wird P gehoben.",
+            "why": "Prüft die obere Grenze, den Zug zum Heranziehen. Von Hand: 1000 N · e^(π/3) = 2849.65 N, Eulers 2.84965 P."
+          },
+          "bollard": {
+            "title": "Drahtseil auf Stahlpoller, drei Windungen: 5.9 %",
+            "setting": "Ein Drahtseil auf einem Stahlpoller (μ = 0.15), drei Windungen; das Boot zieht mit 20 kN, die Hand mit 1200 N.",
+            "reads": "Ein Stahlseil über einem Schiffspoller ebenfalls aus Stahl (μ_H ≈ 0.15) braucht zum Halten bei drei vollständigen Umschlingungen (α = 6π = 1080°) bestenfalls nur noch etwa 5.9 % der Kraft F_z; den Rest besorgt die Haftreibung.",
+            "why": "Prüft den Teil, den die Hand halten muss. Von Hand: e^(−0.15 · 6π) = 0.0592, die 5.9 % der Quelle."
+          },
+          "samson": {
+            "title": "Festmacher, achte Windung: 100 t auf 0.66 t",
+            "setting": "Ein Festmacher aus HMPE auf Stahl (μ = 0.10), acht Windungen; die Last ist das Gewicht von 100 t, die Hand am Ende zieht mit 6500 N.",
+            "reads": "Samsons Seile auf einer Stahltrommel: AmSteel-Blue hat μ = 0.10; bei der achten Windung wird aus T1 = 100 Tonnen T2 = 0.7 Tonnen. Ein Seil mit höherer Reibungszahl nimmt bei gleich vielen Windungen mehr Last ab.",
+            "why": "Prüft den Haltezug für eine schwere Last. Von Hand: 980 665 N · e^(−0.10 · 16π) = 6435 N, das Gewicht von 0.656 t, gerundet die 0.7 Tonnen der Quelle."
+          },
+          "nimitz": {
+            "title": "Fünf Windungen bei μ = 0.6: Faktor 153 552 935",
+            "setting": "Eine eigene Reibungszahl μ = 0.6, fünf Windungen; die Last ist das Gewicht zweier Flugzeugträger von je 97 000 t, die Hand zieht mit dem Gewicht von 1.3 kg.",
+            "reads": "Der Faktor 153 552 935 aus fünf Windungen um einen Poller mit der Reibungszahl 0.6 heisst theoretisch: Ein kleines Kind könnte das Gewicht zweier Flugzeugträger der Nimitz-Klasse halten (aber nicht bewegen), je 97 000 Tonnen; für das Kind wäre es nur etwas mehr als 1 kg.",
+            "why": "Prüft den Faktor e^(μφ) bei grossen Zahlen. Von Hand: e^(0.6 · 10π) = 153 552 935; 194 000 000 kg geteilt dadurch sind 1.26 kg."
+          },
+          "catch": {
+            "title": "Haften und Gleiten, drei Windungen: 1.458-mal mehr",
+            "setting": "Das Kletterseil auf Stahl (0.25 im Haften, 0.23 im Gleiten), drei Windungen; das Boot zieht mit 20 kN, die Hand mit 200 N.",
+            "reads": "Die Seilreibungsformel gilt mit der Haft- oder der Gleitreibungszahl; liegt das Verhältnis der Spannungen ausserhalb von e^(−μφ) bis e^(μφ), rutscht das Seil. Kane mass Kletterseile auf Stahlringen mit etwa 0.25 im Haften und 0.23 im Gleiten; im Mittel war die Gleitreibung 93 % der Haftreibung, ähnlich den 90 %, die für Drahtseile berichtet werden.",
+            "why": "Prüft, wie viel mehr es braucht, ein laufendes Seil anzuhalten, als ein ruhendes zu halten. Von Hand: e^((0.25 − 0.23) · 6π) = 1.458; 180 N halten, 262 N halten an.",
+            "step": "Keine Quelle gibt das Verhältnis an. Halten braucht T_L·e^(−μ_s·φ) (Haftreibung), Anhalten T_L·e^(−μ_k·φ) (Gleitreibung); geteilt bleibt e^((μ_s − μ_k)·φ)."
+          }
+        }
+      },
+      "symbols": {
+        "capstan_Q": "Kraft am anderen Seilende (Eulers Gegengewicht)",
+        "capstan_P": "Gewicht der Last",
+        "capstan_lambda": "Reibungszahl (Eulers λ)",
+        "capstan_gamma": "ganzer Winkel des Seils um den Poller",
+        "capstan_Qmax": "grösste Kraft, die die Last noch nicht hebt",
+        "capstan_Fhz": "haltende und ziehende Kraft",
+        "capstan_muH": "Haftreibungszahl",
+        "capstan_alpha": "Umschlingungswinkel",
+        "capstan_T12": "Spannung vor und nach den Windungen",
+        "capstan_mu": "Reibungszahl",
+        "capstan_theta": "Winkel der Windungen",
+        "capstan_Tlh": "Zug, bei dem das Seil rutscht, und haltender Zug",
+        "capstan_phi": "ganzer Winkel des Seils",
+        "capstan_musk": "Haft- und Gleitreibungszahl"
+      }
+    }
+  }
+}

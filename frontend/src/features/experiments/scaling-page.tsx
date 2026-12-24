@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/scaling";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { PreviewPending, type PreviewProps } from "./preview-mode";
@@ -70,6 +71,7 @@ export function ScalingPage() {
   return (
     <ExhibitFrame
       exhibit="scaling"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.scaling.at.stand")}</p>

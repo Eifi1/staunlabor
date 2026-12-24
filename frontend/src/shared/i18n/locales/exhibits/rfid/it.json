@@ -1,0 +1,194 @@
+{
+  "experiments": {
+    "rfid": {
+      "at": {
+        "card": "A sinistra c’è un lettore: un anello di filo in cui passa una corrente che cambia verso molto in fretta. Da destra arriva una carta con un chip e una bobina. Non ha una pila. Eppure il suo chip si accende appena è abbastanza vicina.",
+        "play": "Avvicini la carta e la inclini. Le tolga il condensatore, oppure dia più corrente al lettore. Fin dove arriva allora?"
+      },
+      "view_scene": "L’anello del lettore, il campo sul suo asse e la carta davanti; in alto a destra la carta vista di fronte",
+      "view_chart": "Il campo secondo la distanza, con l’intensità che serve a questa carta",
+      "view_answer": "Quattro bit della risposta: che cosa commuta la carta e che cosa ne nota il lettore",
+      "view_trick": "Quanta corrente per spire serve fino a un metro, con lo stesso anello e con il migliore per ogni distanza",
+      "scene": {
+        "reader": "lettore",
+        "reach": "funziona fino a {{cm}} cm"
+      },
+      "chart": {
+        "up": "campo in A/m",
+        "along": "distanza in cm",
+        "need": "a questa carta servono {{field}} A/m",
+        "caption": "Il campo sull’asse dell’anello. Ombreggiato: qui basta per il chip. Il punto è la carta."
+      },
+      "answer": {
+        "switch": "La carta collega una resistenza e la toglie di nuovo",
+        "voltage": "Tensione sull’anello, variazione ingrandita {{n}} volte",
+        "silent": "La carta tace",
+        "steady": "Tensione sull’anello: sempre uguale",
+        "caption": "Quattro bit, separati da linee. Quattro impulsi riempiono la prima o la seconda metà di un bit. La variazione è disegnata come variazione di altezza."
+      },
+      "trick": {
+        "same": "lo stesso anello, raggio 5 cm",
+        "best": "l’anello migliore per ogni distanza",
+        "now": "il lettore qui: {{n}} A",
+        "up": "corrente per spire in A",
+        "caption": "Tanta corrente per spire sveglia la carta a questa distanza. Ogni tacca a sinistra vale cento volte di più."
+      },
+      "play": {
+        "title": "Avvicinare la carta",
+        "hint": "La carta scivola verso il lettore e torna indietro. Se la sposta Lei, resta dov’è. Osservi quando si accende il chip.",
+        "caption": "Le frecce mostrano quanto è forte il campo sull’asse; da 4 A/m in su non si allungano più. Va e viene 13,56 milioni di volte al secondo. Nella zona ombreggiata questa carta funziona.",
+        "circuit": "La carta",
+        "circuits": {
+          "tuned": "con condensatore",
+          "bare": "senza condensatore"
+        },
+        "distance": "Distanza",
+        "distance_hint": "Dal centro dell’anello al centro della carta. Il segno: fin lì il chip funziona.",
+        "tilt": "Inclinazione",
+        "tilt_hint": "A 0° la carta guarda l’anello di piatto, a 90° sta di taglio.",
+        "amp_turns": "Corrente per spire",
+        "amp_turns_hint": "Corrente nell’anello per il numero delle sue spire. I segni: l’inizio e otto volte tanto.",
+        "loop": "Raggio dell’anello",
+        "loop_hint": "Metà della larghezza dell’anello nel lettore. Uno più grande è più debole al centro, ma il suo campo cala più lentamente. Con abbastanza corrente arriva più lontano.",
+        "tuned": "Sintonia della carta",
+        "tuned_hint": "Il ritmo in cui la carta oscilla da sola. I segni: 13,56 MHz, il ritmo del lettore, e 15 MHz, come propone un produttore per le carte.",
+        "field_tile": "Campo alla carta",
+        "need_tile": "Campo che le serve",
+        "induced_tile": "Tensione nella bobina",
+        "gain_tile": "Guadagno senza regolatore",
+        "chip_tile": "Tensione sul chip",
+        "power_tile": "Potenza nel chip",
+        "reach_tile": "Portata",
+        "answer_tile": "Risposta nel lettore",
+        "over": "La norma permette al massimo 7,5 A/m",
+        "no_field": "sta di taglio",
+        "nowhere": "non funziona da nessuna parte",
+        "silent_note": "il chip è spento",
+        "status": {
+          "edge": "La carta sta di taglio. Il campo le passa accanto e nella sua bobina non nasce tensione.",
+          "never": "Troppo debole: tenuto così, il chip non parte nemmeno al centro dell’anello.",
+          "awake": "Il chip funziona con l’energia del campo e risponde. Tenuta così, la carta va fino a {{reach}} cm.",
+          "silent": "Qui il campo è troppo debole e il chip resta spento. Parte solo quando la carta si avvicina a meno di {{reach}} cm."
+        }
+      },
+      "model": {
+        "intro": "Il lettore manda una corrente in un anello di filo. Va e viene 13,56 milioni di volte al secondo, e con essa cambia il campo magnetico attorno all’anello. È questo campo a dare energia alla carta.",
+        "field": "Così forte è il campo sull’asse dell’anello. Vicino all’anello cambia poco. Lontano conta quasi solo la distanza: al doppio della distanza ne resta un ottavo.",
+        "field_numbers": "Il lettore qui ha un anello di 5 cm di raggio e 0,4 A per spire. Al suo centro fanno 4 A/m, a 4 cm ancora 1,9 e a 20 cm solo 0,06. La norma per queste carte chiede campi tra 1,5 e 7,5 A/m.",
+        "induced": "Un campo che cambia crea una tensione in una bobina. Cresce con la frequenza, il numero di spire e la superficie. Se si inclina la carta, la attraversa meno campo. Il campo è dato qui come valore efficace; la radice di 2 lo trasforma nel valore di picco della tensione.",
+        "induced_numbers": "Al centro dell’anello nelle quattro spire di questa carta nascono 8,3 V di picco, a 15 cm 0,26 V. Al chip qui servono 3 V. Inclinata di 60° la carta funziona solo fino a 6,0 cm. Come l’energia passa senza filo da bobina a bobina lo mostra anche:",
+        "tuned": "Questa parte della tensione della bobina arriva al chip. Bobina e condensatore oscillano volentieri a un ritmo proprio, come un’altalena. Se è vicino al ritmo del lettore, la tensione cresce a ogni spinta e il chip riceve più di quanto nasce nella bobina.",
+        "tuned_numbers": "Con 32 pF la carta è sintonizzata su 15 MHz. Il chip riceve allora 2,8 volte tanto e funziona fino a 8,5 cm, senza condensatore solo fino a 4,8 cm. Esattamente a 13,56 MHz sarebbero 3,2 volte e 9,1 cm. Così anche una radio trova la sua stazione:",
+        "answer_intro": "La carta non trasmette alcun segnale proprio. Collega invece una resistenza accanto al suo chip e la toglie di nuovo. Così carica il campo ora di più, ora di meno, e il lettore lo sente nel proprio anello.",
+        "answer": "Di questa parte si sposta la tensione sull’anello. M dice quanto sono legate le due bobine. Lontano M cala come il campo, con la terza potenza della distanza. La risposta fa la strada due volte, perciò cala con la sesta: al doppio della distanza ne resta un sessantaquattresimo.",
+        "answer_numbers": "A 4 cm è lo 0,18 per cento, al limite della portata lo 0,09, circa un millesimo. Il lettore la riconosce dal suo disegno veloce: otto impulsi sarebbero un bit intero, e arrivano 106 000 bit al secondo. Anche qui una piccola variazione in un campo tradisce ciò che gli sta davanti:",
+        "near": "Tutto questo avviene vicino all’anello. Un’onda radio di questa frequenza è lunga 22 m, e solo da circa 3,5 m in poi prevale ciò che se ne va come onda. Le etichette radio che si leggono a metri di distanza usano frequenze più alte e onde di questo tipo."
+      },
+      "computed": {
+        "system": "La pagina calcola con le formule qui sopra. Non ci sono passi nel tempo. La portata segue dalla prima formula, risolta per la distanza.",
+        "regulator": "Vicino al lettore il chip riceverebbe troppo. Un regolatore lascia allora passare più corrente, finché restano esattamente 3 V. Questa equazione dice quale conduttanza G imposta per questo. Trasforma l’eccesso in calore: 41 mW al centro dell’anello invece di 4,5 mW al limite della portata.",
+        "chosen": "Scelti per questa pagina sono l’anello e la sua corrente, la bobina della carta (quattro spire, 76 per 45 mm) e un chip di 1000 Ω che funziona da 3 V in su. I chip veri sono molto diversi, e con loro la portata. Finkenzeller indica circa 7 cm per un lettore diffuso; la norma è pensata per 10 cm al massimo.",
+        "left_out": "Il modello prende su tutta la carta il campo dell’asse. Calcolato esattamente, differisce fino a un quarto, e la portata sarebbe di 8,1 invece di 8,5 cm. Nel modello la corrente del lettore resta uguale, anche quando la carta gli toglie energia. Mancano il metallo, una mano o una seconda carta. Che cosa si dicono carta e lettore, e come lo proteggono, la pagina non lo mostra."
+      },
+      "sweet": {
+        "trick": "Perché non arriva attraverso tutta la stanza? Perché più corrente aiuta così poco. Otto volte la corrente porta qui la carta da 8,5 a 19,1 cm, e al centro dell’anello ci sarebbero 32 A/m, molto più di quanto permette la norma.",
+        "best": "Aiuta di più un anello più grande. Per ogni distanza ce n’è uno che si accontenta della corrente più piccola: il suo raggio è 1,4 volte la distanza. Allora la corrente necessaria cresce solo in fretta quanto la distanza stessa.",
+        "numbers": "A 10 cm servono 0,27 invece di 0,58 A per spire, a un metro 2,7 invece di 417. Con l’anello piccolo ci vorrebbe un milione di volte la potenza usata qui. Ma l’anello grande sarebbe largo 2,8 m, e in esso la risposta della carta sarebbe oltre 2000 volte più debole che qui al limite della portata. Finkenzeller ha misurato quanto dipende dalla risposta: con una piccola pila che permette alla carta un segnale proprio, lo stesso lettore l’ha letta a 50 cm invece di 7."
+      },
+      "symbols": {
+        "H": "campo sull’asse dell’anello, valore efficace",
+        "NI": "corrente nell’anello per il numero delle sue spire, valore efficace",
+        "a": "raggio dell’anello",
+        "x": "distanza della carta dal centro dell’anello",
+        "u": "tensione che nasce nella bobina della carta, valore di picco",
+        "f": "frequenza: 13,56 MHz",
+        "N2": "numero di spire della carta: 4",
+        "S": "superficie della bobina nella carta",
+        "mu0": "costante magnetica, 4π · 10⁻⁷",
+        "alpha": "angolo di cui è inclinata la carta",
+        "U": "tensione sul chip, valore di picco",
+        "R2": "resistenza della bobina nella carta",
+        "L2": "induttanza della bobina nella carta: quanto si oppone ai cambiamenti della corrente",
+        "R": "resistenza del chip",
+        "C": "capacità del condensatore",
+        "j": "unità immaginaria: tiene conto che corrente e tensione non sono massime nello stesso momento",
+        "f0": "frequenza su cui è sintonizzata la carta",
+        "q": "risposta: variazione della tensione sull’anello, come parte di essa",
+        "M": "induttanza mutua: quanto sono legati anello e carta, per una spira nel lettore",
+        "L1": "induttanza dell’anello nel lettore, per una spira",
+        "Z2": "resistenza di tutta la carta alla corrente alternata, senza e con la resistenza aggiunta",
+        "G": "conduttanza impostata dal regolatore: 1 diviso per la resistenza",
+        "omega": "pulsazione del lettore"
+      }
+    },
+    "checks": {
+      "cases": {
+        "rfid": {
+          "field": {
+            "title": "38 cm davanti a un anello",
+            "setting": "Anello di 10 cm di raggio, 0,43 A per spire, carta a 38 cm.",
+            "reads": "Lee (Microchip, 2003) fa il conto: per 44,9 nT a 38 cm servono 0,43 A per spire.",
+            "why": "Verifica la formula del campo: 44,5 nT. La fonte arrotonda a 0,43; è ammesso un centesimo."
+          },
+          "best_loop": {
+            "title": "L’anello migliore",
+            "setting": "Carta a 8 cm, anello di 11,3 cm di raggio.",
+            "reads": "Lee (Microchip, 2003): il raggio migliore è √2 volte la distanza voluta.",
+            "why": "Cerca fra tutti gli anelli quello che richiede meno corrente e trova 11,3 cm."
+          },
+          "induced": {
+            "title": "La tensione nella carta",
+            "setting": "Carta al centro dell’anello, di piatto, 4 A/m.",
+            "reads": "Lee (Microchip, 2003): la tensione è 2π per frequenza, spire, superficie e campo.",
+            "why": "Verifica ciò che nasce nella bobina: 8,29 V di picco. Il guadagno dovuto alla sintonia è calcolato a parte."
+          },
+          "capacitor": {
+            "title": "Un condensatore per 15 MHz",
+            "setting": "La carta della pagina, sintonizzata su 15 MHz.",
+            "reads": "Infineon (2026): la frequenza da induttanza e capacità. Una carta dovrebbe stare intorno a 15 MHz.",
+            "why": "Verifica la sintonia: a 3,5 µH corrispondono 32,2 pF."
+          },
+          "limits": {
+            "title": "Dal campo più forte della norma al più debole",
+            "setting": "0,75 A per spire nell’anello di 5 cm di raggio, carta a 6,94 cm.",
+            "reads": "Rohde & Schwarz: il campo sta tra 1,5 e 7,5 A/m. In più la formula dell’anello secondo Lee.",
+            "why": "Al centro dell’anello c’è il campo più forte permesso. Il caso verifica dove è sceso al più debole.",
+            "step": "Il campo scende a un quinto dove (1 + x²/a²)^(3/2) = 5. Ne segue x = 1,387 · a, cioè 6,94 cm con un raggio di 5 cm."
+          },
+          "answer": {
+            "title": "La risposta a 4 cm",
+            "setting": "La carta della pagina a 4 cm.",
+            "reads": "Atmel (2005): quando la carta collega una resistenza, cambia il carico sul lettore. In più le formule di Lee e l’induttanza di un anello secondo Wikipedia.",
+            "why": "Verifica la risposta per una seconda via: 1793 milionesimi della tensione.",
+            "step": "I due circuiti si risolvono come due equazioni, con una corrente fissa nel lettore. Dimezzando si trova prima la conduttanza con cui il chip ha 3 V. Poi si aggiungono 400 Ω e si sottraggono fra loro le due tensioni sull’anello."
+          }
+        }
+      },
+      "symbols": {
+        "rfid_B": "densità di flusso magnetico alla carta",
+        "rfid_C": "capacità del condensatore",
+        "rfid_G": "conduttanza impostata dal regolatore: 1 diviso per la resistenza",
+        "rfid_H": "campo sull’asse dell’anello, valore efficace",
+        "rfid_I1": "corrente nell’anello del lettore",
+        "rfid_L1": "induttanza dell’anello nel lettore, per una spira",
+        "rfid_L2": "induttanza della bobina nella carta: quanto si oppone ai cambiamenti della corrente",
+        "rfid_M": "induttanza mutua: quanto sono legati anello e carta, per una spira nel lettore",
+        "rfid_N2": "numero di spire della carta: 4",
+        "rfid_NI": "corrente nell’anello per il numero delle sue spire",
+        "rfid_R2": "resistenza della bobina nella carta",
+        "rfid_S": "superficie della bobina nella carta",
+        "rfid_U": "tensione sul chip",
+        "rfid_V1": "tensione sull’anello del lettore, senza e con la resistenza aggiunta",
+        "rfid_a": "raggio dell’anello",
+        "rfid_f": "frequenza: 13,56 MHz",
+        "rfid_f0": "frequenza su cui è sintonizzata la carta",
+        "rfid_i2": "corrente nella bobina della carta",
+        "rfid_mu0": "costante magnetica, 4π · 10⁻⁷",
+        "rfid_omega": "pulsazione del lettore",
+        "rfid_q": "risposta: variazione della tensione sull’anello, come parte di essa",
+        "rfid_u": "tensione che nasce nella bobina della carta, valore di picco",
+        "rfid_x": "distanza della carta dal centro dell’anello"
+      }
+    }
+  }
+}

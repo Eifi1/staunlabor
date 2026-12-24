@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "decay": {
+      "at": {
+        "box": "Cento dadi in una scatola. Li lanci tutti, tolga ogni dado che mostra un sei e rilanci gli altri. E ancora.",
+        "fall": "Nessuno sa quale dado se ne andrà per primo. Eppure la scatola si svuota ogni volta allo stesso modo: dopo poco meno di quattro lanci se n’è andata circa la metà, dopo poco meno di otto tre quarti.",
+        "atoms": "Così decade un campione radioattivo. Ogni atomo se ne va per conto suo, a caso, eppure il campione si dimezza sempre nello stesso tempo: il suo tempo di dimezzamento."
+      },
+      "view": "La scatola vista dall’alto: i dadi ancora dentro, con la faccia del loro ultimo lancio; colorati quelli che questo lancio toglie",
+      "play": {
+        "title": "Lanciare i dadi",
+        "hint": "Lanci una volta o finché la scatola è vuota. Colorati sono i dadi che l’ultimo lancio toglie; al lancio successivo non ci sono più. «Nuovi dadi» avvia una nuova serie con altri numeri casuali; la stessa serie cade ogni volta allo stesso modo.",
+        "once": "Lanciare",
+        "until": "Lanciare fino a svuotare",
+        "all": "Fino alla fine",
+        "again": "Tutti di nuovo nella scatola",
+        "new": "Nuovi dadi",
+        "caption": "{{dice}} dadi ({{die}}), serie {{run}}, schematico.",
+        "waiting": "{{dice}} dadi attendono nella scatola.",
+        "status": "Lancio {{throw}}: {{out}} tolti, {{left}} ancora nella scatola.",
+        "done_one": "La scatola è vuota dopo {{throws}} lancio. Un dado è rimasto in media {{stay}} lanci.",
+        "done_other": "La scatola è vuota dopo {{throws}} lanci. Un dado è rimasto in media {{stay}} lanci.",
+        "expected": "Continua: il numero atteso, la legge del decadimento; tratteggiate: una deviazione standard sopra e sotto."
+      },
+      "figures": {
+        "throws": "Lanci",
+        "left": "Nella scatola",
+        "out": "Tolti all’ultimo lancio",
+        "stay": "Lanci per dado in media",
+        "expected_left": "Attesi nella scatola",
+        "expected_spread": "Dispersione attesa σₖ",
+        "half_life": "Tempo di dimezzamento (lanci)"
+      },
+      "chart": {
+        "hint": "I dadi nella scatola dopo ogni lancio. Appena la risposta è svelata, si aggiungono il numero atteso e la sua banda.",
+        "count": "Dadi nella scatola",
+        "expected": "Atteso",
+        "upper": "Atteso + σₖ",
+        "lower": "Atteso − σₖ",
+        "half": "Metà",
+        "dice": "Dadi",
+        "throws": "Lanci",
+        "trick_hint": "La quota ancora nella scatola, per il dado che ha scelto: i dadi, un punto dopo ogni lancio, e la curva che darebbe p preso come tasso.",
+        "law": "Dadi, (1 − p)ᵏ",
+        "continuous": "Tasso p, e^(−p·t)",
+        "share": "Quota nella scatola (%)"
+      },
+      "change": {
+        "title": "Riempire la scatola",
+        "hint": "Più o meno dadi, un altro dado, più facce che tolgono un dado. Ogni modifica rimette tutti i dadi nella scatola.",
+        "die": "Dado",
+        "die_option": "d{{sides}}",
+        "dice": "Dadi nella scatola",
+        "dice_hint": "Quanti dadi ci sono nella scatola all’inizio.",
+        "marked": "Facce che tolgono il dado",
+        "marked_hint": "Quante facce di un dado lo tolgono: le più alte; su un d6 con una faccia, il sei.",
+        "status": "Un dado viene tolto quando mostra {{faces}}: p = {{p}} per lancio.",
+        "faces_one": "{{face}}",
+        "faces_two": "{{a}} o {{b}}",
+        "faces_range": "da {{from}} a {{to}}"
+      },
+      "model": {
+        "intro": "Un dado non ha memoria: quante volte sia già stato lanciato non cambia nulla del suo prossimo lancio. Perciò ogni lancio lo tratta allo stesso modo, e tutto il resto discende da un solo numero, la probabilità che venga tolto.",
+        "chance": "Un dado con s facce viene tolto quando mostra una di m di esse: sul dado della mostra una su sei, p = 1/6 = 0,167.",
+        "law": "Ogni lancio lascia in media cinque sesti dei dadi nella scatola, k lanci quindi (5/6)ᵏ. È la legge del decadimento radioattivo, esatta a ogni lancio intero, con la costante di decadimento λ = ln(6/5) = 0,182 per lancio.",
+        "half_life": "Dopo tanti lanci se n’è andata in media la metà dei dadi: 3,80 con i sei, che nella scatola ci siano cento dadi o dieci. Dopo il doppio ne resta un quarto.",
+        "spread": "Un lancio di cento dadi ne toglie in media 16,7, con una deviazione standard di 3,7: la distribuzione binomiale. I dadi ancora nella scatola si disperdono allo stesso modo: dopo quattro lanci 48,2, più o meno 5,0.",
+        "limit": "Lanciando sempre più spesso, ogni volta con una probabilità più piccola, i passi diventano questa equazione differenziale, la legge di un campione radioattivo i cui atomi possono decadere in ogni istante. La sua soluzione è la curva che passa per i punti dei dadi."
+      },
+      "symbols": {
+        "p": "probabilità che un dado venga tolto a un lancio",
+        "m": "facce che lo tolgono",
+        "s": "facce del dado",
+        "mean": "dadi nella scatola dopo k lanci, in media",
+        "n0": "dadi all’inizio",
+        "k": "lanci",
+        "lambda": "costante di decadimento",
+        "per_throw": "per lancio",
+        "throws": "lanci",
+        "e": "numero di Eulero, 2,718…",
+        "half": "tempo di dimezzamento",
+        "sigma": "deviazione standard dei dadi che un lancio toglie",
+        "n": "dadi lanciati",
+        "sigma_k": "deviazione standard dei dadi nella scatola dopo k lanci",
+        "rate": "velocità con cui cala il numero di dadi",
+        "t": "tempo, contato in lanci"
+      },
+      "computed": {
+        "system": "Qui nulla si muove secondo un’equazione differenziale: il caso decide su ogni dado, e la pagina calcola che cosa fa in media, lancio dopo lancio.",
+        "steps": "Ogni lancio toglie alla media la quota p. La varianza riceve la dispersione del nuovo lancio, p·(1 − p) volte i dadi lanciati, in aggiunta alla vecchia, che si riduce di (1 − p)² (la legge della varianza totale).",
+        "variance": "varianza dei dadi nella scatola dopo k lanci",
+        "random": "I lanci stessi vengono da un generatore casuale con seme (Mulberry32, su numeri interi a 32 bit). Lancio dopo lancio, i dadi ancora nella scatola prendono ciascuno, in ordine, il numero successivo. Lo stesso seme dà gli stessi lanci nel Suo browser, nel motore della pagina e nei suoi test; «Nuovi dadi» prende il successivo.",
+        "face": "Il numero u diventa la faccia a. Un dado viene tolto quando a è una delle m più alte; su un d6 con una faccia, il sei.",
+        "a": "faccia che mostra il dado",
+        "u": "numero del generatore casuale, da 0 a meno di 1",
+        "check": "I test della pagina ricalcolano il numero atteso con frazioni esatte e la dispersione con la distribuzione binomiale dei dadi ancora dentro. Su serie di mille dadi verificano che i dadi seguano la curva entro quattro deviazioni standard. Il calcolo avviene nel Suo browser, con le stesse formule del motore della pagina.",
+        "left_out": "Tralasciato: dadi che non cadono in modo equo o restano su uno spigolo; una mano che conta male. E il tempo tra i lanci: un dado può essere tolto solo a un lancio, un atomo in ogni istante. I dadi sono un modello del decadimento, non un campione."
+      },
+      "sweet": {
+        "memory": "Il trucco: un dado non sa da quanto tempo è nella scatola. Perciò ogni lancio toglie in media la stessa quota di ciò che resta, e una quota fissa per passo dà un’esponenziale: dopo 3,80 lanci se n’è andata la metà, dopo altri 3,80 la metà del resto, qualunque sia il numero di dadi ancora nella scatola. Un dado resta in media sei lanci, contando l’ultimo.",
+        "rate": "Un indovinello: prendendo 1/6 come tasso, dN/dt = −N/6, il tempo di dimezzamento risulta 6·ln 2 = 4,16 lanci. I dadi dicono 3,80. Se ne vanno solo al lancio, tutti insieme, non a poco a poco nel frattempo: cinque sesti per lancio corrispondono a un tasso di ln(6/5) = 0,182, un po’ più di 1/6 = 0,167. Più piccola è la probabilità per lancio, più i due si avvicinano: per un d20 con una faccia, 13,51 contro 13,86 lanci.",
+        "half": "Dimezzamento dei dadi (lanci)",
+        "continuous": "Con p come tasso (lanci)",
+        "life": "Lanci per dado in media",
+        "empty": "Finché {{dice}} dadi se ne sono andati (lanci)",
+        "band": "E il caso? Il numero di dadi cresce con N₀, la loro dispersione solo con √N₀. Dopo un tempo di dimezzamento la banda è larga ±√N₀/2: 5 dadi su 100, 15,8 su 1000. Per questo una scatola di mille dadi segue la curva, una di dieci le salta intorno. Un campione radioattivo ha un numero inimmaginabile di atomi; la sua curva è liscia.",
+        "empty_text": "Svuotare del tutto la scatola richiede molto più di un tempo di dimezzamento, e dipende appena dal numero di dadi: cento se ne sono andati tutti in media dopo 29 lanci, mille solo 12,6 lanci più tardi."
+      }
+    },
+    "checks": {
+      "cases": {
+        "decay": {
+          "half_life": {
+            "title": "Il tempo di dimezzamento dei dadi",
+            "setting": "Cento dadi, si tolgono i sei.",
+            "reads": "Dopo t lanci restano (5/6)ᵗ·N₀ dadi; ne resta la metà a τ = ln(2)/ln(6/5) ≈ 3,80 lanci.",
+            "why": "Verifica il tempo di dimezzamento che dà la pagina: 3,8018 lanci, calcolato lì con il logaritmo di 1 − 1/6, qui con quello di 6/5. La fonte mette accanto la risposta sbagliata: con 1/6 come tasso, 6·ln 2 = 4,16."
+          },
+          "four_throws": {
+            "title": "Dopo quattro lanci",
+            "setting": "Cento dadi, si tolgono i sei, quattro lanci.",
+            "reads": "Dopo t lanci restano in media (5/6)ᵗ·N₀ dadi: dopo quattro, 100·625/1296 = 48,23.",
+            "why": "Verifica il numero atteso, che la pagina calcola lancio dopo lancio con il fattore 5/6, contro la frazione esatta."
+          },
+          "three_half_lives": {
+            "title": "Tre tempi di dimezzamento",
+            "setting": "Cento dadi, si tolgono i sei; la curva dopo tre tempi di dimezzamento, 11,4 lanci.",
+            "reads": "Dopo tre tempi di dimezzamento resta 1/2³ = 1/8: 12,5 dadi su 100.",
+            "why": "Verifica che la curva che la pagina traccia tra i lanci, N₀·e^(−λt), si accordi con il suo tempo di dimezzamento: a 3 · 3,80 lanci mostra 12,5 dadi."
+          },
+          "spread": {
+            "title": "La banda dopo quattro lanci",
+            "setting": "Cento dadi, si tolgono i sei, quattro lanci.",
+            "reads": "Ogni dado è ancora nella scatola dopo quattro lanci con la probabilità q⁴ = (5/6)⁴, qualunque cosa facciano gli altri. Il numero rimasto è quindi binomiale, con la deviazione standard √(N₀·q⁴·(1 − q⁴)) = 5,00 dadi.",
+            "why": "Verifica la banda, che la pagina calcola in un altro modo: lancio dopo lancio, ciascuno con la propria dispersione √(N·p·(1 − p)). Le due vie devono dare la stessa larghezza, 4,997 dadi.",
+            "step": "Le fonti danno la varianza n·p·(1 − p) della distribuzione binomiale e la legge della varianza totale. Un dado resta quattro lanci nella scatola con q⁴, quindi i dadi rimasti sono binomiali con n = N₀ e la probabilità q⁴: varianza N₀·q⁴·(1 − q⁴). La pagina invece calcola lancio dopo lancio: di N dadi il lancio successivo ne toglie un numero binomiale, varianza N·p·q, e in media ne restano q·N. La varianza totale dopo il lancio è quindi p·q·⟨N⟩ + q²·Var(N)."
+          },
+          "stay": {
+            "title": "Quanto resta un dado",
+            "setting": "Mille dadi, si tolgono i sei, seme 1907.",
+            "reads": "Un dado impiega in media 1/p = 6 lanci fino al primo sei. La media di N dadi si disperde intorno a 6 con l’errore standard (√(1 − p)/p)/√N, per mille dadi 0,173 lanci.",
+            "why": "Verifica i dadi che la pagina lancia: i mille restano in media 6,017 lanci, 0,1 errori standard sopra 6. Ne sono ammessi tre, l’8,66 % di 6. Un generatore casuale che favorisse o evitasse il sei fallirebbe qui.",
+            "step": "Le fonti danno la media 1/p e la varianza (1 − p)/p² della distribuzione geometrica, i lanci fino al primo sei, e l’errore standard σ/√N della media di N dadi. La media si allontana più di tre errori standard solo in circa tre serie su mille; è lo scarto ammesso, 3·√30/√1000/6 = 8,66 %."
+          },
+          "six_or_one": {
+            "title": "Il sei o l’uno",
+            "setting": "Cento dadi, due delle sei facce tolgono il dado.",
+            "reads": "Se i dadi vengono tolti con un sei o un uno, p = 2/6 = 1/3, e dopo τ lanci resta (2/3)^τ: la metà a τ = ln 2/ln(3/2) = 1,71 lanci.",
+            "why": "Verifica il tempo di dimezzamento per un altro dado, come lo propone la fonte. La pagina toglie le facce più alte, qui il cinque e il sei; per il tempo di dimezzamento conta solo quante sono.",
+            "step": "La fonte chiede questo tempo di dimezzamento senza darlo. Il passo è lo stesso che per i sei: un lancio lascia nella scatola 1 − 1/3 = 2/3 dei dadi, quindi (2/3)^τ = 1/2 a τ = ln 2/ln(3/2). È ln 2/λ con λ = ln(3/2), come lo scrive la legge del decadimento."
+          }
+        }
+      },
+      "symbols": {
+        "decay_tau": "tempo di dimezzamento, in lanci",
+        "decay_n0": "dadi all’inizio",
+        "decay_left": "dadi dopo t lanci",
+        "decay_throws": "lanci",
+        "decay_curve": "dadi sulla curva del decadimento all’istante t",
+        "decay_half": "tempo di dimezzamento",
+        "decay_spread": "deviazione standard dei dadi nella scatola dopo k lanci",
+        "decay_k": "lanci",
+        "decay_p": "probabilità che un dado venga tolto a un lancio",
+        "decay_q": "probabilità che resti nella scatola",
+        "decay_life": "lanci di un dado fino a quello che lo toglie",
+        "decay_stay": "la loro media su N dadi",
+        "decay_dice": "numero di dadi",
+        "decay_standard_error": "errore standard di questa media"
+      }
+    }
+  }
+}

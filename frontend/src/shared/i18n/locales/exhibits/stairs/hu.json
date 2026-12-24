@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "stairs": {
+      "at": {
+        "clap": "Egy hosszú, meredek kőlépcső aljától tíz méterre egyszer összeüti a tenyerét. Nem egyszerű visszhang jön vissza, hanem rövid csiripelés: egy hang, amely kevesebb mint egy ötöd másodperc alatt magasról mélyre ereszkedik.",
+        "steps": "Minden lépcsőfok visszaveri a tapsot, mindegyik kicsit később, mint az alatta lévő. Ennyi, ilyen sűrűn érkező visszhangot a fül nem egyenként hall, hanem hangként.",
+        "pyramid": "A leghíresebb a mexikói Chichén Itzá piramisának lépcsője: 92 fok, mindegyik körülbelül 26 cm mély és magas; visszhangja a kvézál hívására emlékeztet. Christiaan Huygens már 1693-ban hangot hallott egy szökőkút zúgásában a chantilly-i kert egyik lépcsőjénél."
+      },
+      "view_scene": "A lépcső oldalról, aki tapsol, az úton lévő taps és a fokok visszhangjai",
+      "view_chart": "A visszhang az időben: a taps, a fokok visszhangjai és hangjuk",
+      "view_trick": "Két fok hangja aszerint, milyen szögben látszanak",
+      "scene": {
+        "steps": "{{steps}} fok, {{tread}} cm mély, {{riser}} cm magas"
+      },
+      "chart": {
+        "caption": "Fent a taps és a visszhangok, fokonként egy; lent két-két szomszédos visszhang hangja, egy osztva a távolságukkal, fölötte halványan a kétszeres frekvencia. Szaggatottan: fülmagasságban és a lépcső mentén látott fokok.",
+        "axis_time": "idő a taps után, eddig:",
+        "axis_hz": "hang (Hz)",
+        "clap": "taps",
+        "level_line": "fülmagasságban",
+        "slope_line": "a lépcső mentén"
+      },
+      "trick": {
+        "caption": "Minden pont a fenti lépcső két szomszédos foka, a görbe a szabály: a fok a látóvonalra vetítve. Minél magasabban látszanak a fokok, annál hosszabb a kerülő és annál mélyebb a hang. A sarokban egy fok nagyban, a látóvonal szaggatottan, a kerülő vastagon.",
+        "projected": "kerülő T·cos θ + H·sin θ",
+        "level": "fülmagasságban",
+        "slope": "a lépcső mentén",
+        "axis_angle": "szög a fülmagasság fölött",
+        "axis_hz": "hang (Hz)"
+      },
+      "play": {
+        "title": "Tapsoljon és hallgassa",
+        "hint": "A „Taps” elküldi a csattanást a lépcsőhöz; lassítva a visszhangok fokról fokra érkeznek vissza. A „Hang” kapcsolóval valós időben is hallható.",
+        "clap": "Taps",
+        "caption": "A nagy kör az úton lévő taps, a kis ívek a fokok visszaúton lévő visszhangjai. Színesek azok a fokok, amelyek visszhangja már visszaért.",
+        "sound_hint": "A taps és visszhangjai, az oldal idejei szerint.",
+        "steps": "Fokok",
+        "steps_hint": "Chichén Itzá: 92",
+        "tread_m": "Belépő, egy fok mélysége",
+        "tread_m_hint": "Chichén Itzá 26,2 cm, Chantilly 45,9 cm",
+        "riser_m": "Fellépő, egy fok magassága",
+        "riser_m_hint": "Chichén Itzá 26,4 cm",
+        "distance_m": "Távolság a lépcső aljától",
+        "distance_m_hint": "Bilsen: 10 m",
+        "ear_m": "A kéz és a fül magassága",
+        "ear_m_hint": "Bilsen: 1,8 m",
+        "first": "Első visszhang",
+        "span": "A csiripelés tart",
+        "from": "Hang az elején",
+        "to": "Hang a végén",
+        "gap": "Átlagosan egy visszhang ennyi időnként",
+        "level": "Fokok fülmagasságban, c/2T",
+        "slope": "A lépcső mentén",
+        "status": {
+          "ready": "Egy taps: az első visszhang {{first}} ms után jön a lépcső aljáról, az utolsó {{last}} ms után a(z) {{steps}}. fokról.",
+          "out": "A taps úton van a lépcső felé.",
+          "foot": "Az 1. fok, a lépcső alján, {{t}} ms után felel.",
+          "step": "A(z) {{k}}. fok {{t}} ms után felel, {{gap}} ms-mal az alatta lévő után: {{hz}} Hz.",
+          "done": "Mind a(z) {{steps}} fok felelt: a hang {{from}} Hz-ről {{to}} Hz-re ereszkedett, {{span}} ms alatt."
+        }
+      },
+      "model": {
+        "intro": "A taps rövid csattanás. Minden fok visszaveri; így számolja Bilsen (2006) a piramist, visszaverődések sorozataként, minden fok egy pont, egy foknyival hátrébb és feljebb az előzőnél.",
+        "path": "Az út a fültől a k + 1. fok pontjáig: k belépővel hátrébb, k fellépővel feljebb, Pitagorasz szerint; k = 0 a lépcső alja a talajon.",
+        "arrival": "A visszhang akkor ér vissza, amikor a hang oda és vissza megtette az utat, 343 m/s-mal, mint Bilsennél, 20 °C-os levegőben.",
+        "pitch": "Két τ távolságú visszhangot a fül 1/τ frekvenciájú hangként hall, ez az ismétlési hangmagasság (Bilsen 1966); a sorozat az m/τ többszörösöket is hordozza.",
+        "numbers": "A piramisnál 10 m-ről, a fül 1,8 m magasan: az első visszhang 59,2 ms után jön, az utolsó 236,1 ms után. Közben a hang 795-ről 471 Hz-re ereszkedik, 176,8 ms alatt, átlagosan 1,94 ms-onként egy visszhang. Bilsen 26,3 cm-es fokokkal 796-ról 471 Hz-re számol 177 ms alatt.",
+        "far_intro": "Miért ereszkedik: messziről nézve két szomszédos fok majdnem ugyanabban az irányban van. A felsőhöz vezető út a látóvonalra vetített fokkal hosszabb (levezetett).",
+        "far": "Ha a fokok a fülmagasság fölött θ szögben látszanak, a kerülő T·cos θ + H·sin θ, oda-vissza kétszerese; a hang a hangsebesség osztva ezzel a kettős kerülővel.",
+        "limits": "Fülmagasságban csak a belépő számít, a lépcső mentén az egész ferde hossz; a kettő között ereszkedik a hang.",
+        "limits_numbers": "A piramisnál 26,2 cm belépő, oda-vissza 52,4 cm, 654,6 Hz-et ad; a 45°-os lépcső mentén a 37,2 cm-es ferde hossz 461,1 Hz-et. A fül alatti fokokat felülről látjuk, kerülőjük rövidebb a belépőnél: ezért kezdődik a csiripelés 795 Hz-en, c/2T fölött.",
+        "harmonics": "Lubman (1998) c/T-vel és c/√(T² + H²)-vel számolt, 1310 és 922 Hz: az utat egyszer, nem oda-vissza. Ez a kétszeres frekvencia, a második felharmonikus, amelyet egyforma visszhangok sorozata szintén hordoz. A felvétel szonogramjában Bilsen a második–negyedik felharmonikust találta, magából az alaphangból semmit; szerinte mégis az alaphangot halljuk."
+      },
+      "computed": {
+        "system": "Nincs időlépés: minden visszhang ideje zárt alakban adott. Az oldal minden fokra újraszámolja az utat és az időt, amint egy csúszka mozdul, és belőlük a hangokat.",
+        "sum": "Ami a fülhöz ér, összegként: a taps és az N visszhang, mindegyik egyforma erős csattanás.",
+        "solved": "A „Hang” bekapcsolásával az oldal pontosan ezt az összeget játssza le: egy rövid zajpattanást a tapsnak és egy gyengébb másolatát minden érkezéskor, valós időben. A hallott hangot csak a másolatok távolsága adja.",
+        "left_out": "Kimarad: milyen hangos az egyes visszhang, mert minden fok a frekvenciától és a szögtől függően másképp szór (Declercq és munkatársai ezt elhajlásként számolják); a taps hangszíne; a lépcső előtti talaj visszhangja; hőmérséklet és szél; kéz és fül egyetlen pontként; a kopott fokok, szélességük, a korlátok."
+      },
+      "sweet": {
+        "trick": "Minden fok messzebb van az alatta lévőnél, de csak a fok azon részével, amely a nézés irányába esik. Lent, fülmagasságban ez a belépő; feljebb a fellépő is a nézés irányába esik, és a kerülő az egész ferde hosszig nő. Több kerülő több időt jelent két visszhang között, tehát mélyebb hangot: a visszhang ereszkedik.",
+        "numbers": "A piramisnál 26,2 cm oda-vissza 1,53 ms, azaz 655 Hz; a 37,2 cm-es ferde hossz 2,17 ms, azaz 461 Hz. Chantilly-ben Huygens állandó hangot hallott, Bilsen szerint 370 Hz-et, 17 hüvelyk mély fokoktól."
+      },
+      "symbols": {
+        "r": "út a fültől a k. fok pontjáig",
+        "x": "a fül távolsága a lépcső aljától",
+        "y": "a fül magassága a talaj fölött",
+        "T": "belépő, egy fok mélysége",
+        "H": "fellépő, egy fok magassága",
+        "k": "a fok sorszáma, az aljától 0-tól számolva",
+        "N": "a fokok száma",
+        "t": "idő, amely után a k. fok visszhangja visszaér",
+        "c": "hangsebesség",
+        "f": "két szomszédos visszhang hangja",
+        "m": "a felharmonikus sorszáma",
+        "theta": "a szög, amelyben a fokok a fülmagasság fölött látszanak",
+        "f_far": "két messziről látott fok hangja",
+        "phi": "a lépcső dőlésszöge",
+        "s": "hangnyomás a fülnél az idő függvényében",
+        "delta": "rövid csattanás (Dirac-impulzus)",
+        "a": "egy visszhang erőssége a tapshoz képest",
+        "t_now": "idő a taps után"
+      }
+    },
+    "checks": {
+      "cases": {
+        "stairs": {
+          "bilsen": {
+            "title": "Bilsen piramisa, első hang: 796,38 Hz",
+            "setting": "92 fok, 26,3 cm mély és magas; az alja 9,959 m-re a fül előtt, a fül 1,841 m magasan: Bilsen 0. foka fülmagasságban, 11,8 m-re, az oldal nyolcadik foka.",
+            "reads": "Bilsen: a fokok számozása −7-től 84-ig tart, a 0. fülmagasságban. Az út az n. fokig S(n) = √((11,8 + n·0,263)² + (n·0,263)²); 343 m/s-mal a visszhang T(n) = 2·S(n)/343 után ér vissza; két visszhang τ(n) = T(n + 1) − T(n) távolságra van, az alaphang 1/τ(n), felharmonikusai m/τ(n). 177 ms alatt 796-ról 471 Hz-re ereszkedik. A fül 1,8 m magasan van, 10 m-re az aljától. Wikipédia: az ismétlési hangmagasság a késleltetés reciproka, RP = 1/T.",
+            "why": "Az első két visszhang hangját ellenőrzi, a talajtól és a fölötte lévő foktól, Bilsen egyenletei szerint kézzel: 796,38 Hz, az ő 796-ja. Megengedett: 10⁻⁹."
+          },
+          "bilsen_end": {
+            "title": "Bilsen piramisa, utolsó hang: 471,32 Hz",
+            "setting": "Bilsen piramisa, mint fent: 92 fok 26,3 cm-rel, a fül 1,841 m magasan, 9,959 m-re az aljától.",
+            "reads": "Bilsen: az út az n. fokig S(n) = √((11,8 + n·0,263)² + (n·0,263)²), n −7-től 84-ig; a visszhang T(n) = 2·S(n)/343 után ér vissza, az alaphang 1/(T(n + 1) − T(n)). 177 ms alatt 796-ról 471 Hz-re ereszkedik.",
+            "why": "A két legfelső fok hangját ellenőrzi, n = 83 és 84, Bilsen egyenletei szerint kézzel: 471,32 Hz, az ő 471-e. Megengedett: 10⁻⁹."
+          },
+          "span": {
+            "title": "Bilsen piramisa: 176,84 ms csiripelés",
+            "setting": "Bilsen piramisa, mint fent: 92 fok 26,3 cm-rel, a fül 1,841 m magasan, 9,959 m-re az aljától.",
+            "reads": "Bilsen: az n. fok visszhangja T(n) = 2·S(n)/343 után ér vissza. Az alaphang 177 ms-os időtartam alatt ereszkedik 796-ról 471 Hz-re; ez az összes egyes késleltetés összege.",
+            "why": "Azt ellenőrzi, meddig tart a csiripelés az aljától a legfelső fokig: T(84) − T(−7), mind a 91 késleltetés összege, 176,84 ms, Bilsen 177 ms-a. Megengedett: 10⁻⁹."
+          },
+          "lubman": {
+            "title": "Lubman vége: 922,19 Hz, a kétszeres frekvencia",
+            "setting": "Az oldal lépcsője: Lubman fokai, 26,2 cm mélyek és 26,4 cm magasak.",
+            "reads": "Lubman: a visszhangok közti idő arányos a T belépővel, a frekvencia nagyjából f = c/T, c körülbelül 343 m/s; határesetben a belépő és a fellépő átfogójával arányos. Mérve: 26,2 cm belépő, ez az elején körülbelül 1310 Hz; 26,4 cm fellépő, 37,3 cm átfogó és a végén 922 Hz. Bilsen: a szonogram energiát mutat egy csúszó, hiányzó alaphang második, harmadik és negyedik felharmonikusánál.",
+            "why": "Az oldal második felharmonikusát ellenőrzi a lépcső mentén, 2·c/(2·√(T² + H²)), Lubman c/√(T² + H²)-e ellen kézzel: 922,19 Hz. Lubman az utat egyszer számolja, a visszhang oda és vissza teszi meg: az ő frekvenciái az alaphang kétszeresei. Átfogója 37,19 cm, nem 37,3 cm; ezzel jön ki a 922 Hz-e. Megengedett: 10⁻¹²."
+          },
+          "chantilly": {
+            "title": "Chantilly: 373,6 Hz a mért 369,8 Hz helyett",
+            "setting": "Huygens fokai, 17 hüvelyk 27 mm-rel, 45,9 cm mélyek; tíz fok, a többi mint az oldalon.",
+            "reads": "Huygens (1693): a szökőkút minden zaja annál később ér a fülhöz minden fokról, minél messzebb van, annyi idővel, amennyi alatt a levegő egy fok szélességét oda-vissza befutja; ezt 17 hüvelyknek mérte. Bilsen: 1993-as felvételén az első 9 lépcsővisszhang 24,337 ms alatt érkezik, átlagosan 2,704 ms-onként; 459 mm-rel és 340 m/s-mal 2,7 ms-ot és 370 Hz-et számol. Wikipédia: 20 °C-on a hang körülbelül 343 m/s-mal halad.",
+            "why": "A szemből látott fokok hangját, c/(2T)-t ellenőrzi a felvétel ellen: 1/2,704 ms 369,8 Hz, az oldal 373,6 Hz-et ad, 1,0 %-kal többet. Megengedett: 2 %, mert Bilsen 340 m/s-mal számol, az oldal 343 m/s-mal, 0,9 %-kal többel, és Huygens hüvelykét 27 mm-rel."
+          },
+          "far_field": {
+            "title": "Messziről: 524,84 Hz a látóvonalra vetített fokból",
+            "setting": "Az oldal lépcsője 50 m-ről: a két legfelső fok 77 m-re.",
+            "reads": "Bilsen: az út egy fokig Pitagorasz szerint, a visszhang a kétszeres út után ér vissza 343 m/s-mal, a hang két visszhang távolságának reciproka. Lubman: határesetben a visszhangok közti idő a belépő és a fellépő átfogójával arányos.",
+            "why": "Az oldal utolsó hangját ellenőrzi a trükk szabálya ellen, a fokot a két fok közti felezőpont felé mutató látóvonalra vetítve: 524,84 Hz. Megengedett: 3·10⁻⁵, mert a szabály elhagyja az (L/r)² nagyságrendű tagokat, itt (0,37 m/77 m)² = 2·10⁻⁵.",
+            "step": "Egyetlen forrás sem így adja meg a szabályt. Ha két, egy foknyira (T, H) lévő pont messze van a fülmagasság fölötti θ irányban, a felsőhöz vezető út a fok erre az irányra eső vetületével hosszabb: T·cos θ + H·sin θ. Oda-vissza ez kétszeres, tehát f = c/(2·(T·cos θ + H·sin θ)); θ = 0-ra Lubman belépője, a lépcső mentén az átfogója."
+          }
+        }
+      },
+      "symbols": {
+        "stairs_S": "út a fültől az n. fokig",
+        "stairs_n": "a fok sorszáma Bilsennél, 0 fülmagasságban",
+        "stairs_Tn": "idő, amely után az n. fok visszhangja visszaér",
+        "stairs_tau": "két visszhang távolsága",
+        "stairs_fm": "a hang m. felharmonikusa",
+        "stairs_m": "a felharmonikus sorszáma",
+        "stairs_dt": "a csiripelés hossza",
+        "stairs_c": "hangsebesség",
+        "stairs_T": "belépő, egy fok mélysége",
+        "stairs_H": "fellépő, egy fok magassága",
+        "stairs_f": "hang",
+        "stairs_flevel": "szemből látott fokok hangja",
+        "stairs_theta": "szög a fülmagasság fölött"
+      }
+    }
+  }
+}

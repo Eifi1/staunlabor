@@ -1,0 +1,185 @@
+{
+  "experiments": {
+    "yeast": {
+      "at": {
+        "flask": "Nel 1913 T. Carlson pubblicò come cresce il lievito nel mosto, misurato ora per ora: 9,6 unità all’inizio, 661,8 dopo 18 ore. Dapprima ogni ora ne aggiungeva più della precedente, poi meno, e alla fine quasi nulla.",
+        "play": "Ecco una beuta con questo lievito, un punto ogni due unità. Regolate quanto cresce in fretta, quanto ne tiene la beuta e quanto ce n’è all’inizio, e confrontate la vostra curva con le misure di Carlson.",
+        "end": "Poi raccogliete: ogni ora la stessa quantità. Quanto se ne può togliere senza svuotare la beuta?"
+      },
+      "view_flask": "La beuta con il lievito a punti",
+      "view_course": "Il lievito nella beuta nel corso delle ore, con le misure di Carlson",
+      "view_pace": "Quanto ricresce all’ora secondo la quantità nella beuta, con la raccolta",
+      "view_trick": "Quanto in fretta cresce un’unità di lievito secondo la quantità nella beuta",
+      "flask": {
+        "hour": "Ora {{hour}}",
+        "amount": "{{n}} unità",
+        "grows": "cresce {{n}} / h",
+        "taken": "raccolta {{n}} / h"
+      },
+      "course": {
+        "axis_hours": "ore",
+        "axis_amount": "lievito (unità)",
+        "harvest": "raccolta {{n}} all’ora",
+        "watershed": "sotto questa si svuota: {{n}}",
+        "caption": "La linea è il modello, il punto grosso l’ora attuale; i punti piccoli li ha misurati Carlson. Tratteggiata e ripida: lo stesso lievito senza limite; tratteggiata e orizzontale: quanto ne tiene la beuta."
+      },
+      "pace": {
+        "axis_amount": "lievito nella beuta (unità)",
+        "axis_growth": "crescita all’ora",
+        "caption": "Quanto ricresce all’ora secondo la quantità nella beuta: il massimo quando è mezza piena. I punti piccoli sono le ore di Carlson. Con la raccolta: dove la collina supera la sua linea aumenta, altrove diminuisce; se la linea passa sopra la cima, la beuta si svuota."
+      },
+      "trick": {
+        "axis_amount": "lievito nella beuta (unità)",
+        "axis_growth": "crescita per unità e ora",
+        "free": "senza limite: sempre r = {{r}}",
+        "caption": "Quanto in fretta cresce un’unità di lievito secondo la quantità nella beuta: la retta del modello e le 18 ore di Carlson come punti, ognuna ln(N₂/N₁) sopra la media delle sue due quantità. Tratteggiato: lo stesso lievito senza limite."
+      },
+      "play": {
+        "title": "Crescere e raccogliere",
+        "hint": "«Avvia» fa scorrere le ore, «Alla fine» salta dove non cambia più nulla o la beuta è vuota. «Come nel 1913» rimette il lievito di Carlson, senza raccolta. Cercate la raccolta più grande che regge.",
+        "as_1913": "Come nel 1913",
+        "to_end": "Alla fine",
+        "per_hour": "all’h",
+        "rate": "Crescita r",
+        "rate_hint": "Quanto in fretta cresce il lievito finché la beuta è quasi vuota: di questa parte di sé all’ora. Il segno: 0,5355, il lievito di Carlson secondo Pearl.",
+        "capacity": "La beuta tiene K",
+        "capacity_hint": "Il massimo di lievito possibile, nelle unità di Carlson. I segni: 665 secondo Pearl, e 432, il 65 %, come con l’1,2 % di alcol aggiunto da Richards.",
+        "start": "All’inizio",
+        "start_hint": "Quanto lievito entra nella beuta all’ora 0. Si può anche superare K: allora diminuisce. Il segno: 9,9, la curva di Pearl; Carlson misurò 9,6.",
+        "harvest": "Raccolta H",
+        "harvest_hint": "Quanto togliete ogni ora, in modo continuo e sempre uguale, finché ce n’è.",
+        "from": "Raccolta dall’ora",
+        "from_hint": "La raccolta comincia a quest’ora. Il segno: 18, l’ultima misura di Carlson, la beuta quasi piena. Provate anche a cominciare presto.",
+        "caption": "La beuta, un punto ogni due unità di lievito. Quanti sono lo calcola il modello; dove galleggiano lo sceglie il disegno.",
+        "doubled_tile": "Primo raddoppio",
+        "turn_tile": "Mezza piena dopo",
+        "most_tile": "Crescita massima",
+        "settles_tile": "Si stabilizza a",
+        "empty_tile": "Vuota all’ora",
+        "misses_tile": "Scarto dalle misure",
+        "free_tile": "Beute piene senza limite dopo 18 h",
+        "speeds": {
+          "1": "1 s = 1 h",
+          "3": "1 s = 3 h",
+          "10": "1 s = 10 h"
+        },
+        "status": {
+          "start": "{{n}} unità di lievito nella beuta. Dopo {{doubled}} ore sono il doppio.",
+          "growing": "Ora {{hour}}: {{n}} unità; ne crescono {{grown}} all’ora, e sempre di più.",
+          "slowing": "Ora {{hour}}: {{n}} unità, più che mezza piena. Ne crescono ancora {{grown}} all’ora, e sempre meno.",
+          "full": "Ora {{hour}}: {{n}} unità, il {{share}} % di quanto tiene la beuta. Non cresce quasi più nulla.",
+          "above": "Ora {{hour}}: {{n}} unità, più delle {{k}} che la beuta tiene. Diminuiscono finché ci stanno.",
+          "lasting": "Ora {{hour}}: {{n}} unità. Se ne raccolgono {{taken}} all’ora, ne ricrescono {{grown}}. Regge: alla fine ne restano {{settles}}.",
+          "emptying": "Ora {{hour}}: {{n}} unità. Se ne raccolgono {{taken}} all’ora, ne ricrescono solo {{grown}}. Non regge: all’ora {{empty}} la beuta è vuota.",
+          "empty": "La beuta è vuota dall’ora {{empty}}. Dove non c’è più lievito, non ne ricresce."
+        }
+      },
+      "model": {
+        "intro": "Il modello non conta le singole cellule, ma la quantità N nella beuta, nelle unità di Carlson. Egli centrifugava il lievito e ne misurava volume e massa; secondo Raymond Pearl, che ristampò i numeri nel 1925, sono proporzionali con grande esattezza al numero di cellule. Ciò che zucchero, calore e alcol fanno al lievito sta in due numeri: quanto in fretta cresce finché ce n’è poco (r) e quanto ne tiene la beuta (K).",
+        "free": "Finché c’è posto, il lievito cresce in proporzione alla sua quantità: il doppio di lievito ne dà il doppio di nuovo. Allora raddoppia ancora e ancora nello stesso tempo t₂.",
+        "free_numbers": "Per il lievito di Carlson, Pearl trovò r = 0,5355 all’ora; così t₂ = 1,29 ore. Se continuasse così, dopo 18 ore ci sarebbero 229 beute piene invece di una.",
+        "logistic": "L’equazione logistica, posta nel 1838 da Pierre-François Verhulst, frena questo con la parte 1 − N/K, il posto ancora libero: 1 nella beuta vuota, ½ a metà, zero a N = K. Allora non si aggiunge più nulla.",
+        "alcohol": "Da dove viene il limite? Probabilmente non dal fatto che lo zucchero è finito. Il lievito trasforma lo zucchero in alcol, che secondo Richards (1928) e Gause (1934) uccide le giovani gemme quando di zucchero ce n’è ancora; Klem (1933) non era d’accordo: con così poco alcol non vide alcun effetto. Con l’1,2 % di alcol aggiunto Richards ottenne solo il 65 % di lievito. Qui sarebbe K = 432.",
+        "curve": "La soluzione è una curva a S: dapprima quasi come senza limite, la più ripida a metà beuta, dopo il tempo t½, poi sempre più piatta verso K.",
+        "curve_numbers": "In questo calcolo il lievito di Carlson impiega 1,32 ore per il primo raddoppio, 2,05 da un quarto a metà, e da metà in poi non raddoppia mai più. La beuta è mezza piena dopo 7,8 ore; allora crescono 89 unità all’ora. Carlson ne misurò 93,4 nell’ora migliore, l’ottava, e 2,2 nell’ultima.",
+        "harvest": "Chi toglie H ogni ora lo sottrae alla crescita. Questa è massima nella beuta mezza piena, r·K/4. Più di così non si può raccogliere a lungo.",
+        "harvest_numbers": "Per il lievito di Carlson sono 89,0 all’ora. Raccogliendo dall’ora 18, 89 regge ancora per poco: la quantità scende lentamente a 338. Un’unità in più, 90, e la beuta è vuota all’ora 122,8; con 100 lo è all’ora 44,2.",
+        "levels": "Sotto ci sono due quantità alle quali ricresce esattamente H. A quella superiore, N₊, la quantità torna da sé. Sotto quella inferiore, N₋, ricresce meno di quanto si raccoglie, e si esaurisce.",
+        "levels_numbers": "Con una raccolta di 50 sono 552,6 e 112,4. Perciò conta anche quando si comincia: all’ora 5 ci sono 120 unità, e la stessa raccolta regge; all’ora 4 solo 76, e la beuta è vuota all’ora 6,8.",
+        "stock": "Con la raccolta l’equazione descrive piuttosto una popolazione di pesci che una beuta; lì r·K/4 si chiama rendimento massimo sostenibile. In una beuta vera l’alcol resterebbe, e il lievito non ricrescerebbe così. Anche nella pesca questo rendimento è ritenuto pericoloso: dopo un’annata cattiva, a parità di raccolta, la popolazione continua a calare."
+      },
+      "computed": {
+        "system": "Tutto il modello è un’equazione differenziale del primo ordine per N. Poiché r, K e H sono fissi, si risolve in forma chiusa, senza passi di tempo: fino alla raccolta con la curva a S, da lì in poi così:",
+        "solution": "u è la quantità misurata da K/2, s il tempo dall’inizio della raccolta. Se H è maggiore di r·K/4, w² diventa negativo e la tangente iperbolica una tangente: allora non c’è più una quantità a cui la popolazione si ferma.",
+        "solved": "La beuta è vuota a u = −K/2; anche quest’ora segue dalla formula. Come prova, la stessa equazione è stata calcolata a piccoli passi (Runge-Kutta): le quantità coincidono su dieci cifre. Il browser calcola le stesse formule.",
+        "misses": "Di quanto la curva si scosta in media dalle 19 misure di Carlson: la media quadratica delle distanze.",
+        "fit_numbers": "Con i numeri di Pearl sono 3,6 unità; lui indica 3,59. Un adattamento proprio ai minimi quadrati, K = 663,0, r = 0,5470 e 9,1 unità all’inizio, arriva a 3,2. Con i cursori potete cercarlo voi.",
+        "source": "Il lavoro di Carlson non è stato letto qui, solo la ristampa di Pearl del 1925. Lì l’equazione riporta 66,5 invece di 665, e «giorni» invece di ore; ma la tabella è calcolata con 665, e altri che ristampano i numeri di Carlson danno ore.",
+        "left_out": "Tralasciato: le prime ore, in cui il lievito appena seminato spesso cresce appena; i giorni dopo, in cui le cellule muoiono; zucchero e alcol come grandezze a sé; le singole cellule e il caso. Il lievito vivo è più di due numeri: se cambiano il mosto, il calore o il ceppo, cambiano r e K."
+      },
+      "sweet": {
+        "trick": "Nessuno frena il lievito; è lui stesso a togliersi il posto. Più ce n’è, più lentamente cresce ogni unità, e lo fa lungo una retta: da r nella beuta vuota a zero in quella piena. All’inizio il ritmo è alto e il lievito poco, alla fine il contrario. Il prodotto dei due, la crescita, è massimo nel mezzo.",
+        "numbers": "Le misure di Carlson seguono la retta: nella terza ora un’unità cresceva a 0,49 all’ora; nell’ottava, con la beuta mezza piena, ancora a 0,31; nell’ultima a 0,003. All’inizio i punti sono più sparsi: con così poco lievito un piccolo errore di misura conta molto."
+      },
+      "symbols": {
+        "N": "lievito nella beuta, nelle unità di Carlson",
+        "N0": "lievito all’inizio",
+        "r": "tasso di crescita finché c’è poco lievito",
+        "t": "tempo dall’inizio",
+        "t2": "tempo di raddoppio senza limite",
+        "K": "il massimo che la beuta tiene",
+        "thalf": "tempo finché la beuta è mezza piena",
+        "H": "raccolta: quanto si toglie all’ora",
+        "Hmax": "raccolta più grande che regge",
+        "Nplus": "quantità a cui si stabilizza",
+        "Nminus": "quantità sotto la quale si esaurisce",
+        "u": "quantità misurata da K/2: N − K/2",
+        "u0": "la stessa all’inizio della raccolta",
+        "s": "tempo dall’inizio della raccolta",
+        "w": "distanza delle due quantità N₊ e N₋ da K/2",
+        "tau": "grandezza ausiliaria che cresce col tempo",
+        "Delta": "distanza media della curva dalle misure",
+        "C": "misura di Carlson all’ora h",
+        "h": "ora della misura, da 0 a 18"
+      }
+    },
+    "checks": {
+      "cases": {
+        "yeast": {
+          "pearl": {
+            "title": "506,9 dopo dieci ore",
+            "setting": "Il lievito di Carlson con i numeri di Pearl: K = 665, r = 0,5355 all’ora, 9,9 all’inizio, senza raccolta; dopo 10 ore.",
+            "reads": "Pearl, 1925: la curva liscia è y = 66,5/(1 + e^(4,1896 − 0,5355x)), y la quantità di lievito, x il tempo in giorni. La sua tabella: a 10 osservato 513,3, calcolato 506,9; scarto quadratico medio 3,59. Lomen e Lovelock danno le stesse misure in ore.",
+            "why": "Verifica la curva della pagina con la tabella di Pearl stesso. Il 66,5 stampato darebbe 50,7: un refuso per 665. È ammessa mezza ultima cifra, 0,05 su 506,9."
+          },
+          "steepest": {
+            "title": "L’ora migliore di Carlson: 93,4",
+            "setting": "Il lievito di Carlson con i numeri di Pearl: K = 665, r = 0,5355 all’ora, 9,9 all’inizio, senza raccolta; dopo 8 ore.",
+            "reads": "Le misure di Carlson nella tabella di Pearl: 257,3 dopo 7 e 350,7 dopo 8 ore, 93,4 in più. In nessun’altra ora ne crebbe tanto.",
+            "why": "Verifica il modello con la misura stessa: in quest’ora la curva guadagna 87,8, il 5,9 % in meno. In media si scosta di 3,59 da una misura, di 5,1 per una differenza di due; è ammesso il doppio, 10,9 %."
+          },
+          "doubling": {
+            "title": "Il doppio dopo circa 1,3 ore",
+            "setting": "Il lievito di Carlson con i numeri di Pearl: K = 665, r = 0,5355 all’ora, 9,9 all’inizio, senza raccolta; all’inizio.",
+            "reads": "Wikipedia: ciò che cresce a tasso costante raddoppia in un tempo fisso: il logaritmo naturale di 2 diviso per il tasso. Nell’equazione logistica questo è l’inizio, r·P.",
+            "why": "Verifica il primo raddoppio mostrato dalla pagina con ln 2/0,5355 = 1,294 ore. Dura 1,323 ore, il 2,2 % in più, perché la beuta non è del tutto vuota: all’inizio è occupato l’1,5 % del posto, alla fine il 3,0 %. Più di così non può frenare; è ammesso il 3 %."
+          },
+          "fastest": {
+            "title": "Al massimo 89 all’ora",
+            "setting": "Il lievito di Carlson con i numeri di Pearl: K = 665, r = 0,5355 all’ora, 9,9 all’inizio, senza raccolta; dopo 7,8 ore, mezza piena.",
+            "reads": "Wikipedia: la raccolta massima sostenibile è un quarto della capacità per il tasso di crescita, H = K·r/4. Si trova dove la popolazione cresce più in fretta, a metà della capacità.",
+            "why": "Verifica la crescita mostrata dalla pagina per la beuta mezza piena: 665·0,5355/4 = 89,03 all’ora. Di più non ne ricresce mai, quindi è anche la raccolta più grande che regge. Esatto salvo arrotondamenti."
+          },
+          "settles": {
+            "title": "Raccolta 50: restano 552,6",
+            "setting": "Il lievito di Carlson con i numeri di Pearl, dall’ora 18 una raccolta di 50 all’ora; mostrato all’ora 48.",
+            "reads": "Wikipedia: con una raccolta costante H, dN/dt = rN(1 − N/K) − H; in equilibrio ricresce quanto si raccoglie. Sotto il rendimento massimo sostenibile si raggiunge una popolazione stabile se l’inizio era abbastanza grande.",
+            "why": "Verifica fin dove scende la quantità della pagina dopo una lunga raccolta con l’equilibrio a mano: 332,5·(1 + √(1 − 50/89,03)) = 552,6. Calcolato 102 ore dopo l’inizio.",
+            "step": "La fonte dà l’equilibrio, non la sua soluzione. rN(1 − N/K) = H è un’equazione di secondo grado per N con le soluzioni K/2·(1 ± √(1 − 4H/(rK))); alla maggiore ricresce meno se la quantità sale e di più se scende: è quella stabile."
+          },
+          "emptied": {
+            "title": "Raccolta 100: vuota all’ora 44,2",
+            "setting": "Il lievito di Carlson con i numeri di Pearl, dall’ora 18 una raccolta di 100 all’ora; mostrato quando comincia.",
+            "reads": "Wikipedia: se da una popolazione si preleva costantemente più del rendimento massimo sostenibile, essa diminuisce fino all’estinzione. L’equazione è dN/dt = rN(1 − N/K) − H.",
+            "why": "Verifica l’ora in cui la pagina mostra la beuta vuota con una somma a mano: ogni unità impiega 1/(H − crescita) ore ad andarsene; dalle 662,2 dell’ora 18 a zero, 26,2 ore in tutto. È ammesso 10⁻⁹.",
+            "step": "Nessuna fonte dà l’ora. Da dN/dt = rN(1 − N/K) − H segue dt = dN/(rN(1 − N/K) − H); sommato su N da 662,2 a zero (regola di Simpson con 2000 passi) dà il tempo."
+          }
+        }
+      },
+      "symbols": {
+        "yeast_N": "lievito nella beuta, nelle unità di Carlson",
+        "yeast_K": "il massimo che la beuta tiene",
+        "yeast_r": "tasso di crescita finché c’è poco lievito",
+        "yeast_t2": "tempo di raddoppio senza limite",
+        "yeast_Hmax": "raccolta più grande che regge",
+        "yeast_H": "raccolta: quanto si toglie all’ora",
+        "yeast_Nplus": "quantità a cui si stabilizza",
+        "yeast_N10": "lievito dopo 10 ore",
+        "yeast_C78": "misure di Carlson dopo 7 e 8 ore",
+        "yeast_N78": "lo stesso nel modello",
+        "yeast_t0": "ora in cui la beuta è vuota",
+        "yeast_N18": "lievito all’inizio della raccolta, all’ora 18"
+      }
+    }
+  }
+}

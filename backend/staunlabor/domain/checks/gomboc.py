@@ -10,7 +10,7 @@ The last is where checking found something: Sloan's note says a push of 0.17 or 
 along the meridian from 0.0368 on (slantwise a little sooner). The page uses at most nine tenths of that.
 
 There is no route: the page draws the browser port (``simulate/gomboc.ts``), held to this
-engine by ``engine-cases.json``; what is measured here is the engine's :func:`figures`,
+engine by ``simulate/cases``; what is measured here is the engine's :func:`figures`,
 the numbers the page shows. The expected values are worked out here by other means,
 never by the engine's functions.
 """

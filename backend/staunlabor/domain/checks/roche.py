@@ -15,7 +15,7 @@ a moon taken as a spheroid, which this engine's three unequal axes are not.
 Roche's paper itself was not read.
 
 There is no time loop: the page draws the browser port (``simulate/roche.ts``),
-held to this engine by ``engine-cases.json``; what is measured here is the
+held to this engine by ``simulate/cases``; what is measured here is the
 engine's :func:`figures`, the numbers the page shows. The expected values are
 the sources' formulas worked by hand, never the engine's.
 """

@@ -1,0 +1,192 @@
+{
+  "experiments": {
+    "photoeffect": {
+      "at": {
+        "tube": "A metal plate stands in an airless tube, a collector opposite it. Light falls on the plate. If it knocks electrons out, they fly across and the meter shows a current.",
+        "play": "Begin with the bright red lamp: nothing. Then take the ultraviolet one, a hundred thousand times weaker. After that, look for the colour at which it starts, and brake the electrons until none arrives any more.",
+        "real": "Wilhelm Hallwachs saw it on a zinc plate in the 19th century: freshly cleaned and negatively charged, it lost its charge under ultraviolet light."
+      },
+      "scene": {
+        "current": "Current: {{i}}",
+        "brake": "Brake: {{u}} V",
+        "light": "{{nm}} nm",
+        "unseen": "{{nm}} nm, invisible",
+        "plate": "Plate",
+        "collector": "Collector"
+      },
+      "energy": {
+        "axis": "Energy in eV",
+        "inside": "in the plate",
+        "between": "between plate and collector",
+        "caption": "The arrow is the energy of one quantum of light, the step the price of leaving the plate. The braking voltage puts a slope on top. If the arrow is higher than the step, the fastest electron flies on at that height, to the collector or until it meets the slope."
+      },
+      "chart": {
+        "axis_current": "Current at the collector",
+        "axis_brake": "Braking voltage U in V",
+        "nothing": "This light frees nothing from the plate.",
+        "caption": "Thick: the light set; thin: the same light at half the power. Half the current, but both end at the same voltage U₀. The end follows from Einstein's equation, the shape of the curve is our assumption."
+      },
+      "line": {
+        "axis_volts": "Voltage U₀ that stops every electron, in V",
+        "axis_frequency": "Frequency of the light in THz",
+        "sodium": "Sodium, measured 1916",
+        "zinc": "Zinc, computed"
+      },
+      "play": {
+        "title": "A plate, a light and a brake",
+        "hint": "Choose a metal and one of the two lamps, or set the light's colour and power yourself. The braking voltage drives the electrons back to the plate.",
+        "red": "Bright red",
+        "uv": "Dim UV",
+        "metal": "Metal of the plate",
+        "metals": {
+          "caesium": "Caesium",
+          "sodium": "Sodium",
+          "zinc": "Zinc",
+          "copper": "Copper"
+        },
+        "colour": "Wavelength λ",
+        "colour_hint": "The colour of the light: 700 nm is deep red, 400 nm violet, below that lies invisible ultraviolet. The mark is this metal's edge: only shorter waves free electrons.",
+        "power": "Power P",
+        "power_hint": "So much light falls on one square centimetre of the plate. Ten times the power is ten times as many quanta, each as large as before.",
+        "brake": "Braking voltage U",
+        "brake_hint": "The collector is more negative than the plate by so many volts. An electron arrives only if its energy is enough for that.",
+        "work": "Work function W",
+        "work_hint": "What it costs an electron to leave the plate, in electronvolts (eV). An electron gains one eV when it passes through one volt.",
+        "caption": "Slow motion, not to scale: a small wave stands for one quantum of light, a dot for one electron. In the model at most one quantum in fifty frees an electron; in the picture far more do, so that there is something to see.",
+        "quantum_tile": "One quantum of light",
+        "quanta_tile": "Quanta on the plate",
+        "current_tile": "Current at the collector",
+        "stop_tile": "Stops them all: U₀",
+        "speed_note": "the fastest: {{v}} km/s",
+        "edge_tile": "The metal's edge",
+        "wait_tile": "How long a wave would take",
+        "status": {
+          "none": "One quantum of light brings {{quantum}} eV, an electron needs {{work}} eV. None comes out, and more light of this colour changes nothing.",
+          "enough": "One quantum of light brings {{quantum}} eV, {{over}} eV more than an electron needs to leave the plate.",
+          "arrive": "Electrons reach the collector.",
+          "turned": "Electrons come out, but the braking voltage brings them all back.",
+          "edge": "This is the edge: one quantum of light brings just what an electron needs, {{work}} eV."
+        }
+      },
+      "model": {
+        "intro": "Three things are measured. Every metal has an edge: light of longer waves frees no electrons. More light of the same colour frees more electrons, but no faster ones. And they come almost at once, in less than a billionth of a second. Einstein explained it in 1905 like this: light hands over its energy in portions, the quanta.",
+        "quantum": "The energy of one quantum depends on the colour alone. Violet light has a higher frequency than red, so its quanta are larger.",
+        "ev": "For energies this small one uses the electronvolt (eV): what an electron gains on passing through one volt. A quantum of red light of 650 nm has 1.91 eV, one of ultraviolet of 253.7 nm 4.89 eV.",
+        "einstein": "One quantum gives its energy to one electron. Leaving the metal costs W, and K is left to the fastest. If h·f is smaller than W, none comes out.",
+        "edge": "This is the edge. For zinc with 4.3 eV it lies at 288 nm, in the ultraviolet, for sodium with 2.28 eV at 544 nm, in the green, for caesium with 2.1 eV at 590 nm, in the yellow.",
+        "stopping": "A braking voltage takes energy from every electron. At U₀ not even the fastest arrive. Drawn over the frequency, U₀ gives a straight line, and its slope h/e is the same for every metal.",
+        "count": "So many quanta hit the plate a second. Twice as much light of the same colour is twice as many quanta, each just as large.",
+        "lamps": "The red lamp sends 3.3·10¹⁷ quanta a second onto the zinc, each with 1.91 eV instead of the 4.3 it takes: nothing comes. The ultraviolet one sends 1.3·10¹², about 260,000 times fewer, each with 4.89 eV. If about one in 2900 of them frees an electron, as we assume, that is 440 million electrons a second, a current of 70.5 trillionths of an ampere (pA).",
+        "standing": "Does this prove that light is made of particles? Strictly, no: experiments like this could in principle also be explained by a sufficiently complete theory of matter, without portions in the light itself. Only measurements of how photons arrive together demonstrated quantum effects of light, in the 1970s and 1980s.",
+        "daily": "In solar cells and cameras light sets electrons moving too, but there they stay inside the semiconductor. There too a quantum has to bring enough, at least what is called the band gap."
+      },
+      "computed": {
+        "system": "Quantum, edge, U₀ and speed follow from Einstein's equation and the fixed values of h, c and e. How many electrons come, and how the braking voltage sifts them, is an estimate.",
+        "current": "The current at the collector: quanta a second, times the share that frees an electron, times its charge. Near the edge that share grows with the square of the energy left over. The bracket counts in electronvolts; we take the braking voltage as if the step were higher by e·U.",
+        "yield": "The factor y is assumed: a thousandth per square electronvolt. It depends strongly on the surface. A handbook on electron sources gives, at 266 nm and in a strong electric field, 0.014 % of the quanta for copper and 0.62 % for magnesium. So the currents on this page are examples, not predictions.",
+        "wait": "If the light's energy arrived evenly spread, an electron would have to wait until enough had fallen on the face of its atom. Estimated with an atom 0.1 nm wide, that would be 1.9 hours for zinc under the weak ultraviolet lamp and 0.07 seconds under the red one, and red would do as well. Measured is less than a billionth of a second.",
+        "flight": "This is how the electrons in the picture fly through the even braking field, like a stone thrown up: across, or back.",
+        "surface": "The work function belongs to the surface, not only to the metal. Sodium has 2.28 eV here, 2.75 in another table, and Millikan's freshly cut sodium had 1.82.",
+        "left_out": "Not computed are the contact voltage between two different metals, the warmth of the electrons, which blurs the edge a little, the light the plate throws back, and two quanta on one electron, which happens with very strong lasers."
+      },
+      "sweet": {
+        "trick": "What counts is the single portion, not the sum. Bright red light brings a great many quanta, but each is too small, and an electron does not save them up. Of the ultraviolet few come, yet each is enough on its own.",
+        "numbers": "Zinc asks for 4.3 eV. A red quantum of 650 nm brings 1.91, an ultraviolet one of 253.7 nm 4.89.",
+        "caption": "Dots: Millikan's sodium of 1916, read off his curves, with the contact voltage of 2.51 V he measured added. Lines: slope h/e, for sodium from the edge he found, for zinc from 288 nm.",
+        "millikan": "In 1916 Robert Millikan found 4.124·10⁻¹⁵ volts per hertz for sodium and gave it an uncertainty of half a per cent; h/e is 4.136·10⁻¹⁵. Einstein's equation, he wrote, appeared in every case to predict exactly the observed results. The theory behind it, light in portions, nevertheless seemed to him in the same paper \"wholly untenable\". Einstein received the Nobel Prize in Physics 1921 especially for this law."
+      },
+      "symbols": {
+        "E": "energy of one quantum of light",
+        "h": "Planck's constant, 6.626·10⁻³⁴ J·s",
+        "f": "frequency of the light",
+        "c": "speed of light, 299,792,458 m/s",
+        "lambda": "wavelength of the light",
+        "K": "energy of the fastest electrons outside the plate",
+        "hf": "energy of one quantum of light",
+        "W": "work function: what leaving the metal costs",
+        "lambda0": "longest wavelength that still frees electrons",
+        "U0": "braking voltage that stops every electron",
+        "e": "charge of an electron, without its sign, 1.602·10⁻¹⁹ C",
+        "f0": "frequency at the edge, W/h",
+        "n": "quanta per second",
+        "P": "power of the light on the plate",
+        "I": "current at the collector",
+        "y": "yield, assumed 0.001",
+        "U": "braking voltage set",
+        "t": "wait, were the light evenly spread",
+        "S": "light power per area",
+        "a": "width of an atom, 0.1 nm",
+        "s": "place between plate (0) and collector (1)",
+        "K_one": "this electron's energy at the plate",
+        "tau": "time, counted in the flight of an unbraked electron of 1 eV"
+      },
+      "view_scene": "The tube: quanta of light fly from the lamp to the metal plate, freed electrons from the plate to the collector",
+      "view_energy": "The energy of one quantum of light beside the step an electron has to climb to leave the plate",
+      "view_current": "The current at the collector over the braking voltage, for the light set and for half as much",
+      "view_millikan": "The voltage that stops every electron over the frequency of the light, with Millikan's readings of 1916"
+    },
+    "checks": {
+      "cases": {
+        "photoeffect": {
+          "zinc_edge": {
+            "title": "Zinc from 288.3 nm",
+            "setting": "Zinc (4.3 eV), light of 288 nm, 100 mW, no braking voltage.",
+            "reads": "Wikipedia: K = hν − W, and W = hν₀. HyperPhysics: zinc 4.3 eV. NIST: h = 4.135 667 696·10⁻¹⁵ eV/Hz. So λ₀ = hc/W = 288.34 nm.",
+            "why": "Checks the edge at which electrons start to come. Exact but for the digits of h that are cut off."
+          },
+          "green": {
+            "title": "One quantum of green light: 3.58·10⁻¹⁹ J",
+            "setting": "Light of 555 nm, 100 mW, on zinc.",
+            "reads": "Wikipedia: in green light of 555 nm each photon has an energy E = hf = 3.58·10⁻¹⁹ J.",
+            "why": "Checks the energy of one quantum, from which everything else follows. The source gives three digits."
+          },
+          "slope": {
+            "title": "Millikan's slope: 4.124·10⁻¹⁵ V/Hz",
+            "setting": "Sodium (2.28 eV), light of 433.9 and of 253.5 nm, 0.001 mW.",
+            "reads": "Millikan 1916: the slope of the line for sodium is 4.124·10⁻¹⁵, its uncertainty at most about 1 in 200, or 0.5 %.",
+            "why": "Checks against a measurement how steeply U₀ grows with the frequency: two of the page's voltages, over the difference of the frequencies. Allowed are Millikan's own 0.5 %."
+          },
+          "line_2535": {
+            "title": "Millikan's shortest wave: 3.03 V",
+            "setting": "Millikan's fresh sodium (1.8156 eV), light of 253.5 nm, 0.001 mW.",
+            "reads": "Millikan 1916: with the line 2535 Å the current ended at 0.52 V, to which the measured contact voltage of 2.51 V is added. His edge lay at 43.9·10¹³ Hz.",
+            "why": "Checks U₀ itself against a measurement, not only the slope. Allowed are 2 %: voltage and edge are read off his curves."
+          },
+          "current": {
+            "title": "70.5 trillionths of an ampere",
+            "setting": "Zinc (4.3 eV), light of 253.7 nm, 0.001 mW, no braking voltage.",
+            "reads": "Wikipedia: quantum efficiency is (current/charge of one electron)/(light power/energy of one photon). Rao and Dowell: near the edge it is proportional to (hν − W)².",
+            "why": "Checks how the page counts quanta and electrons. Exact but for the digits of h that are cut off.",
+            "step": "Both rules together, with our assumption of a thousandth per eV²: 10⁻⁶ W divided by 4.887 eV is 1.277·10¹² quanta a second, of which 0.587² thousandths, times the charge of an electron: 7.05·10⁻¹¹ A."
+          },
+          "wave_wait": {
+            "title": "A wave would take 6889 seconds",
+            "setting": "Zinc (4.3 eV), light of 253.7 nm, 0.001 mW.",
+            "reads": "NPTEL lecture, example 8: on an atom 10⁻⁸ cm across fall 10⁻¹⁶ cm² of the beam; the energy needed, divided by that power, is the wait by the wave theory.",
+            "why": "Checks the estimate on which the wave picture fails: measured is less than a billionth of a second. Exact but for rounding.",
+            "step": "The example takes 1 mW on 0.1 cm² and 10 eV. Here it is 0.001 mW on 1 cm², or 0.01 W/m², and 4.3 eV for zinc: 6.89·10⁻¹⁹ J divided by 10⁻²² W."
+          }
+        }
+      },
+      "symbols": {
+        "photoeffect_lambda0": "longest wavelength that still frees electrons",
+        "photoeffect_h": "Planck's constant",
+        "photoeffect_c": "speed of light",
+        "photoeffect_W": "work function of the metal",
+        "photoeffect_E": "energy of one quantum of light",
+        "photoeffect_f": "frequency of the light",
+        "photoeffect_lambda": "wavelength of the light",
+        "photoeffect_U0": "braking voltage that stops every electron",
+        "photoeffect_e": "elementary charge",
+        "photoeffect_V0": "voltage read off, at which the current ends",
+        "photoeffect_UK": "contact voltage between the two metals",
+        "photoeffect_I": "current at the collector",
+        "photoeffect_P": "power of the light",
+        "photoeffect_y": "yield, assumed 0.001",
+        "photoeffect_t": "wait",
+        "photoeffect_S": "light power per area, 0.01 W/m²",
+        "photoeffect_a": "width of an atom, 0.1 nm"
+      }
+    }
+  }
+}

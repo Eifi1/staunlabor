@@ -4,7 +4,7 @@
  * cut, what an answer leaves, the answer of somebody who has settled on no
  * number, and how many questions a way of cutting takes.
  *
- * Held to the engine by `engine-cases.json` (`simulate.test.ts`). Every length up
+ * Held to the engine by `simulate/cases` (`simulate.test.ts`). Every length up
  * to ten thousand million, times the share in per cent, is a whole number a
  * double holds exactly, so nothing here is rounded but the average's division.
  */

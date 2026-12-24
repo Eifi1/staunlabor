@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "primes": {
+      "at": {
+        "table": "Le tableau contient les nombres de 1 à 100. Prenez le 2 et rayez ses multiples : 4, 6, 8 et ainsi de suite, un nombre sur deux. Puis le 3 et un nombre sur trois. Le 4 a déjà disparu, on passe donc au 5 : on prend toujours le prochain nombre encore debout.",
+        "left": "Il reste les nombres premiers : ceux qui, à partir de 2, ne se divisent que par 1 et par eux-mêmes. Plus loin, ils se font plus rares. Sur la deuxième carte, vous dressez vous-même une liste de nombres premiers, et la page en trouve toujours un qui y manque.",
+        "history": "Le procédé a été décrit par Nicomaque de Gérase au début du IIe siècle. Il l’attribuait à Ératosthène, qui a aussi mesuré la Terre (page « Quelle est la taille de la Terre ? »). Les programmes criblent encore ainsi, les longues suites par morceaux. Les nombres premiers énormes dont a besoin la page « Un secret convenu devant tout le monde » se trouvent autrement : on teste des nombres un à un."
+      },
+      "view_table": "Tableau de nombres, les rayés en couleur, les nombres premiers certains en doré",
+      "view_list": "Le nombre formé du produit plus 1 en barre, une fois pour chaque nombre premier de la liste et pour chacun trouvé",
+      "view_tiles": "31 cases trois fois, couvertes par deux, par trois et par cinq ; il en reste une à chaque fois",
+      "play": {
+        "title": "Le crible",
+        "hint": "Cliquez sur un nombre, et tous ses multiples sont rayés. Ou laissez le crible avancer dans l’ordre.",
+        "next": "Prendre le nombre suivant",
+        "caption": "Doré : premiers à coup sûr. En couleur : rayés, une couleur pour chacun de 2, 3, 5 et 7 et du gris pour le reste ; plus vif, ce qui vient de tomber. Un long tableau continue à droite.",
+        "status": {
+          "start": "Rien n’est encore rayé.",
+          "struck": "Multiples de {{k}} rayés, dont nouveaux : {{count}}.",
+          "none": "Multiples de {{k}} : tous étaient déjà rayés.",
+          "beyond": "Même le double de {{k}} n’est plus sur le tableau.",
+          "next": "Ensuite : {{next}}.",
+          "done": "Terminé. Il reste exactement les nombres premiers jusqu’à {{highest}} : {{count}}."
+        },
+        "highest": "Nombres jusqu’à",
+        "columns": "Nombres par ligne",
+        "columns_hint": "Avec 6 par ligne, tous les nombres premiers à partir de 5 tiennent dans deux colonnes.",
+        "pick": "Choisir un nombre",
+        "strike": "Rayer les multiples",
+        "left": "Restants",
+        "left_note": "à partir de 2, non rayés",
+        "sure": "Premiers à coup sûr",
+        "sure_note": "restants et inférieurs à {{below}}",
+        "sure_all": "tous ceux qui restent",
+        "twins": "Jumeaux",
+        "twins_note": "paires de premiers certains à distance 2",
+        "guess": "Estimation",
+        "guess_note": "nombres premiers jusqu’à {{highest}}, sans crible"
+      },
+      "list": {
+        "title": "Il en manque toujours un",
+        "hint": "Dressez une liste de nombres premiers. La page les multiplie tous et ajoute 1.",
+        "choose": "Votre liste",
+        "prime": "{{number}} est lui-même premier et manque à la liste.",
+        "split": "{{number}} = {{factors}}. Absents de la liste : {{found}}.",
+        "add": "Mettre {{p}} sur la liste",
+        "full": "Avec {{p}}, le produit deviendrait trop grand pour cette page. Le raisonnement d’Euclide tient toujours.",
+        "caption": "En haut, le calcul. Barres bleues : divisé par un nombre premier de la liste, le résultat laisse 1, le morceau tout à droite. Barres dorées : ces nombres premiers le divisent exactement.",
+        "back": "Liste de départ"
+      },
+      "sweet": {
+        "list": "Prenez une liste quelconque de nombres premiers, aussi longue que vous voulez. Multipliez-les tous et ajoutez 1. Divisé par un nombre de la liste, le résultat laisse toujours 1.",
+        "tiles_caption": "2 · 3 · 5 + 1 = 31. Par deux, par trois et par cinq, on remplit exactement 30 cases ; la dernière reste libre à chaque fois.",
+        "so": "Aucun nombre premier de la liste ne divise donc le résultat. Or tout nombre à partir de 2 est premier ou divisible par un nombre premier. Celui-ci n’est pas sur la liste. Aucune liste n’est donc complète : les nombres premiers ne s’arrêtent jamais.",
+        "not_always": "Le résultat lui-même n’est pas forcément premier. 2 · 3 · 5 · 7 · 11 · 13 + 1 donne 30 031, soit 59 · 509. Les nouveaux sont alors 59 et 509.",
+        "euclid": "C’est ainsi que raisonnait Euclide vers 300 av. J.-C. (Éléments, livre IX, proposition 20). Il le montra avec trois nombres premiers, mais cela vaut pour autant qu’on veut. Le plus grand nombre premier connu est 2 puissance 136 279 841, moins 1. Il a 41 024 320 chiffres et fut trouvé en octobre 2024 (état : décembre 2026). Au-delà de lui aussi, il y en a une infinité."
+      },
+      "model": {
+        "intro": "Un nombre qui se décompose en deux facteurs plus petits est multiple des deux, il est donc rayé. Un nombre premier n’est multiple d’aucun autre nombre à partir de 2 et reste. Le 1 ne compte pas parmi les nombres premiers.",
+        "root": "Si l’on décompose n en deux facteurs, le plus petit vaut au plus la racine de n. Qui a criblé avec tous les nombres premiers jusqu’à la racine de N a donc terminé.",
+        "root_numbers": "Jusqu’à 100, il suffit de 2, 3, 5 et 7. Ils rayent tour à tour 49, 16, 6 et 3 nombres, et il en reste 25. Le 11 ne trouve plus rien : un nombre plus petit a déjà rayé chacun de ses multiples jusqu’à 100. Jusqu’à 1000, onze nombres premiers suffisent, le dernier est 31.",
+        "six": "Avec six nombres par ligne, des bandes apparaissent. Les colonnes 2, 4 et 6 contiennent des multiples de 2, la colonne 3 des multiples de 3. À partir de 5, il ne reste aux nombres premiers que la première et la cinquième.",
+        "twins": "Deux nombres premiers à distance 2 s’appellent jumeaux, par exemple 17 et 19. À partir de 5 et 7, ils encadrent toujours un multiple de 6. Jusqu’à 100, il y a 8 paires de ce genre, jusqu’à 1000 il y en a 35. Les jumeaux, eux aussi, sont-ils sans fin ? Personne ne le sait (état : décembre 2026).",
+        "product": "C’est le nombre de la partie « Le tour », le produit plus 1. Divisé par chaque nombre premier de la liste, il laisse le reste 1.",
+        "mullin": "Si l’on part du 2 seul et qu’on ajoute toujours le plus petit nombre premier trouvé, on obtient la suite 2, 3, 7, 43, 13, 53, 5, 6 221 671. Elle continue sans fin. Tous les nombres premiers y figurent-ils un jour ? La question est ouverte.",
+        "density": "Aux environs de x, en moyenne à peu près un nombre sur ln x est premier. En additionnant de 0 à x, on obtient li(x). La formule x / ln x est plus simple ; à 100 elle est même plus juste, à partir de 1000 elle l’est moins.",
+        "thin": "Jusqu’à 100, un nombre sur quatre est premier ; jusqu’à un milliard, encore environ un sur vingt. Un chiffre de plus, et l’écart moyen aux environs augmente d’environ 2,3, car ln 10 ≈ 2,3. Que le rapport entre le compte et la formule tende vers 1, Hadamard et de la Vallée Poussin l’ont démontré en 1896, chacun de son côté."
+      },
+      "table": {
+        "x": "jusqu’à",
+        "count": "premiers",
+        "every": "un sur",
+        "caption": "Comptés et estimés. Jusqu’à un million, la page compte elle-même ; le nombre pour un milliard est publié (OEIS A006880)."
+      },
+      "computed": {
+        "system": "Le tableau est une liste de 1 à N. Quand on prend un nombre k, la page avance de k en k et note, pour chaque nombre encore debout, que k l’a rayé. On ne divise jamais.",
+        "multiples": "Ces nombres tombent avec k, s’ils sont encore debout. Ils commencent au double ; k lui-même reste.",
+        "sure": "Un nombre devient doré dès qu’il est certain. S’il est encore debout et plus petit que le carré du nombre suivant, un facteur plus petit l’aurait rayé depuis longtemps.",
+        "series": "C’est ainsi que la page calcule li(x). Les termes deviennent vite minuscules ; elle en prend 199.",
+        "factors": "Le nombre tiré du produit est décomposé par essais : d’abord 2, puis tous les impairs jusqu’à la racine. C’est pourquoi la liste s’arrête avant que le produit n’atteigne mille milliards. Pour des nombres de plusieurs centaines de chiffres, ce chemin serait bien trop long.",
+        "left_out": "Laissés de côté : le crible par morceaux, les tests pour un grand nombre isolé, les plus longs écarts entre nombres premiers et la spirale d’Ulam, où ils se pressent sur des diagonales."
+      },
+      "symbols": {
+        "n": "un nombre du tableau qui n’est pas premier",
+        "ab": "ses deux facteurs, a le plus petit",
+        "N": "le dernier nombre du tableau",
+        "p": "un nombre premier à partir de 5",
+        "m": "numéro d’un multiple de 6 : 1, 2, 3 …",
+        "pi": "les nombres premiers de la liste, i de 1 à n",
+        "q": "leur produit plus 1",
+        "mod": "reste de la division",
+        "count": "nombre de nombres premiers jusqu’à x",
+        "ln": "logarithme naturel",
+        "li": "intégrale de 1/ln t de 0 à x",
+        "k": "le nombre que l’on prend",
+        "V": "ses multiples sur le tableau, sans k lui-même",
+        "gamma": "constante d’Euler, 0,5772",
+        "j": "numéro du terme"
+      }
+    },
+    "checks": {
+      "cases": {
+        "primes": {
+          "hundred": {
+            "title": "Jusqu’à 100 : 25 nombres premiers",
+            "setting": "Nombres jusqu’à 100, criblés avec 2, 3, 5 et 7.",
+            "reads": "Au-dessous de 100, il y a 25 nombres premiers (OEIS A006880). Le crible peut s’arrêter dès que le carré du nombre suivant dépasse 100 : 11 · 11 = 121.",
+            "why": "Vérifie qu’après quatre tours il reste exactement les nombres premiers."
+          },
+          "thousand": {
+            "title": "Jusqu’à 1000 : 168 nombres premiers",
+            "setting": "Nombres jusqu’à 1000, criblés avec les onze nombres premiers jusqu’à 31.",
+            "reads": "Au-dessous de 1000, il y a 168 nombres premiers (OEIS A006880).",
+            "why": "Vérifie le plus grand tableau de la page, avec onze tours au lieu de quatre."
+          },
+          "twins": {
+            "title": "Jusqu’à 1000 : 35 paires de jumeaux",
+            "setting": "Nombres jusqu’à 1000, six par ligne, crible terminé.",
+            "reads": "Au-dessous de 1000, il y a 35 paires de nombres premiers à distance 2 (OEIS A007508).",
+            "why": "Vérifie qu’il reste les bons nombres, et pas seulement le bon compte."
+          },
+          "integral": {
+            "title": "Estimé au lieu de compté",
+            "setting": "Nombres jusqu’à 1000, pas encore criblés.",
+            "reads": "À 1000, li(x) dépasse de 10 les 168 nombres premiers comptés, arrondi à l’entier (Wikipédia).",
+            "why": "Vérifie la case « Estimation ». L’arrondi du tableau est admis, soit un demi."
+          },
+          "euclid": {
+            "title": "59 manquait à la liste",
+            "setting": "Liste 2, 3, 5, 7, 11, 13.",
+            "reads": "2 · 3 · 5 · 7 · 11 · 13 + 1 = 30 031 = 59 · 509 (Wikipédia). Le plus petit des deux est 59.",
+            "why": "Vérifie le cas où le résultat lui-même n’est pas premier."
+          },
+          "mullin": {
+            "title": "De 2 à 6 221 671",
+            "setting": "Liste 2, 3, 7, 43, 13, 53, 5.",
+            "reads": "Si, à partir de 2, on ajoute toujours le plus petit nombre premier trouvé, le huitième est 6 221 671 (OEIS A000945).",
+            "why": "Vérifie toute la chaîne : une erreur en route mène à d’autres nombres."
+          }
+        }
+      },
+      "symbols": {
+        "primes_count": "nombre de nombres premiers jusqu’à x",
+        "primes_twins": "nombre de paires de nombres premiers à distance 2 jusqu’à x",
+        "primes_li": "intégrale de 1/ln t de 0 à x",
+        "primes_q": "produit de la liste plus 1"
+      }
+    }
+  }
+}

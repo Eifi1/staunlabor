@@ -11,6 +11,7 @@ import { ChangeblindRun, shownAt, type Find } from "./changeblind-run";
 import { ChangeblindComputed, ChangeblindModel, ChangeblindTrick } from "./changeblind-sections";
 import { ChanceView, StreetView } from "./changeblind-views";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/changeblind";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { PreviewPending, type PreviewProps } from "./preview-mode";
@@ -45,6 +46,7 @@ export function ChangeblindPage() {
   return (
     <ExhibitFrame
       exhibit="changeblind"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.changeblind.at.street")}</p>

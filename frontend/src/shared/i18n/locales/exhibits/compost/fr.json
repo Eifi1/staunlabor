@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "compost": {
+      "at": {
+        "heap": "Un tas de tontes de gazon et de feuilles, d’environ un mètre cube. Un thermomètre y est planté, et l’on peut y plonger la main.",
+        "heat": "Dedans, il fait tiède, après quelques jours même chaud, et les jours frais le tas fume. Personne ne le chauffe : des bactéries et des champignons mangent l’herbe et les feuilles mortes, et leur travail libère de la chaleur.",
+        "turn": "Après quelques semaines, il refroidit. Si on le retourne, de sorte que le bord passe à l’intérieur, il se réchauffe encore une fois."
+      },
+      "view_scene": "Le tas de compost en coupe et, à côté, sa température sur douze semaines",
+      "view_trick": "La chaleur que produit et perd un mètre carré de surface, en fonction de la température",
+      "scene": {
+        "day": "Jour {{n}}",
+        "food": "Nourriture : {{n}} %"
+      },
+      "chart": {
+        "axis_t": "jours",
+        "axis_temp": "°C"
+      },
+      "trick": {
+        "caption": "Combien de chaleur un tas plein de nourriture produit par mètre carré de sa surface, en fonction de la température de son cœur : pour un quart, un et quatre mètres cubes, dans de l’air à 15 °C. En tirets, ce que perd un mètre carré, la même droite pour chaque tas. Là où elle coupe une courbe, le tas s’arrêterait si la nourriture ne s’épuisait jamais.",
+        "axis_t": "température (°C)",
+        "axis_w": "W/m²",
+        "loss": "perte",
+        "heap": "{{v}} m³"
+      },
+      "play": {
+        "title": "Entasser et attendre",
+        "hint": "Lancez l’horloge : douze semaines défilent en accéléré. « Retourner » mélange le bord frais au cœur, aussi souvent que vous voulez (six fois au plus). Réglez la taille du tas, l’air et la nourriture.",
+        "turn": "Retourner",
+        "volume": "Taille du tas",
+        "volume_hint": "Un tas arrondi ; son bord de 15 cm reste aussi frais que l’air. Un quart de mètre cube se réchauffe à peine, quatre deviennent plus chauds et le restent plus longtemps. Le repère : 1 m³ comme sur cette page.",
+        "air": "Air",
+        "air_hint": "Voilà la température de l’air, et celle du tas quand on l’entasse. En dessous de 5 °C, les microbes ne mangent pas. Les repères : 5 °C et 15 °C comme sur cette page.",
+        "food": "Nourriture",
+        "food_hint": "La part de la matière sèche qui se mange : beaucoup dans les tontes de gazon, moins dans les feuilles et les brindilles. Avec 30 %, le tas n’atteint pas 55 °C. Le repère : 50 % comme sur cette page.",
+        "caption": "À gauche, le tas en coupe, à l’échelle : dehors le bord frais, dedans le cœur, d’autant plus orange qu’il est chaud, avec le thermomètre. À droite, la température du cœur sur douze semaines et la nourriture restante sur l’échelle de droite ; ce qui reste à venir, pâle ; en tirets 55 °C et l’air, en haut une marque pour chaque retournement.",
+        "peak_tile": "Le plus chaud",
+        "peak_day_tile": "Au jour",
+        "warm_tile": "Jusqu’à 50 °C",
+        "hot_tile": "Au-dessus de 55 °C",
+        "most_tile": "Puissance maximale",
+        "eaten_tile": "Mangé",
+        "heat_tile": "Chaleur",
+        "speeds": {
+          "1": "1 jour par seconde",
+          "3": "3 jours par seconde",
+          "7": "1 semaine par seconde"
+        },
+        "status": {
+          "cold": "À {{air}} °C, les microbes ne mangent pas ; en dessous de {{least}} °C ils se reposent, et le tas reste froid.",
+          "built": "Tout juste entassé et aussi tiède que l’air : {{t}} °C. Lancez l’horloge.",
+          "heating": "Les microbes mangent et chauffent le cœur : {{t}} °C.",
+          "hot": "Chaud : {{t}} °C. Au-dessus de 55 °C, les microbes ralentissent ; ainsi le tas se tient de lui-même sous 80 °C.",
+          "cooling": "La nourriture s’épuise, le cœur refroidit : {{t}} °C, il reste {{food}} % de la nourriture.",
+          "turned": "Retourné : le cœur s’est refroidi à {{t}} °C, mais il a de la nourriture fraîche venue du bord.",
+          "done": "Après douze semaines : {{eaten}} % de la nourriture mangés, {{heat}} kWh de chaleur libérés."
+        }
+      },
+      "model": {
+        "intro": "Dans le tas vivent des bactéries et des champignons. Ils mangent l’herbe et les feuilles mortes et les brûlent lentement avec l’oxygène de l’air en dioxyde de carbone et en eau, comme un poêle, mais plus froid. L’énergie qu’ils en tirent devient de la chaleur.",
+        "food": "La page prend la vitesse à laquelle ils mangent proportionnelle à la nourriture qui reste (une cinétique du premier ordre) : dans sa revue (2006), Mason a trouvé que ces modèles reproduisent le mieux la température d’un tas, mieux que ceux où le nombre de bactéries croît. La température change le taux par le facteur f(T).",
+        "food_numbers": "À 55 °C, les microbes de cette page mangent 5 % de leur nourriture par jour (k = 0,05 par jour, une hypothèse de la page). Un mètre cube contient 100 kg de nourriture : 500 kg, dont 60 % d’eau, et la moitié de la matière sèche mangeable.",
+        "cardinal": "Le facteur f(T) est le modèle des températures cardinales de Rosso et ses collègues (1993) : nul sous T_min et au-dessus de T_max, égal à un à l’optimum T_opt, une courbe lisse entre les deux. Richard et Walker (2006) ont trouvé ses valeurs les plus stables en compostage.",
+        "cardinal_numbers": "La page prend les températures de Mason pour le compost, 5, 55 et 80 °C. À 15 °C, les microbes travaillent à un dixième de leur vitesse maximale, à 40 °C à 0,78, et à 68,4 °C, le point le plus chaud du tas de cette page, encore à 0,75.",
+        "heat": "La chaleur qu’ils libèrent, la page la calcule comme si la nourriture était du glucose, la brique de la cellulose : son pouvoir calorifique divisé par sa masse molaire.",
+        "heat_numbers": "2805 kJ par mole font 15,6 MJ par kilogramme de nourriture. Une mole demande six moles d’oxygène : 14,6 kJ par gramme d’oxygène, près des 14,0 kJ avec lesquels Kaiser (1996) calculait. Le tas de cette page dégage au plus 446 W et consomme alors 1,0 g d’oxygène par kilogramme de matière organique et par heure, au bas de ce que Haug a mesuré dans du compost (de moins de 1 à plus de 10 g).",
+        "heap": "Le tas est une butte arrondie. Il perd sa chaleur par sa surface, alors qu’il la produit dans tout son intérieur (Tom Richard, Cornell). Ses 15 cm extérieurs restent aussi frais que l’air ; les microbes n’y mangent que lentement. Le cœur, à l’intérieur, a une seule température.",
+        "loss": "Ce que perd le cœur croît avec la surface A du tas et avec l’écart de sa température à celle de l’air. U réunit tout : la vapeur, l’air qui traverse le tas, la conduction de la chaleur à travers le bord. Aucune source lue ne donne de valeur pour un tas ouvert ; la page prend 1,5 W/(m²·K).",
+        "loss_numbers": "Un mètre cube mesure 0,78 m de haut et a 3,84 m² de surface ; 53 % de lui sont du cœur. Un demi-mètre cube a 4,84 m² par mètre cube, un quart 6,09 m² : plus le tas est petit, plus il a de surface pour son intérieur.",
+        "turn": "Retourner le tas le mélange : le bord et le cœur reçoivent des parts égales de la nourriture restante, et la chaleur du cœur se répartit sur tout le tas ; ce qui passe dans le bord la cède à l’air. Le cœur refroidit donc d’abord, mais il a de la nourriture fraîche.",
+        "turn_numbers": "Retourné au jour 21, le cœur de cette page refroidit de 52,0 à 34,5 °C puis redevient chaud, 58,3 °C au jour 25. Au lieu de 16,5 jours, il passe 21,3 jours au-dessus de 55 °C, et après douze semaines 69 % de la nourriture sont mangés au lieu de 61 %. Retourné seulement au jour 60, il n’atteint plus 50 °C.",
+        "life": "Là où un tas de compost est plus que le modèle : ce n’est pas une seule sorte de microbes qui travaille, mais beaucoup, qui se relaient, celles qui aiment une chaleur modérée et celles qui aiment la chaleur (thermophiles). Elles ont besoin d’oxygène : un tas trop dense ou trop mouillé étouffe, pourrit et sent mauvais, et le retourner apporte aussi de l’air. Un vrai tas perd beaucoup de chaleur avec sa vapeur, d’autant plus qu’il est chaud ; c’est pourquoi les grands tas réels restent plutôt vers 60 à 70 °C, là où la page porte quatre mètres cubes à 74,9 °C."
+      },
+      "computed": {
+        "system": "Tout le modèle tient en trois équations différentielles du premier ordre : pour la température T du cœur, sa nourriture B_c et la nourriture du bord B_r. La capacité thermique C du cœur est celle de son eau et de sa matière sèche : 0,80 MJ/K pour le cœur de cette page.",
+        "equations": "Le cœur se réchauffe de la chaleur que font les microbes, moins la perte par la surface ; la nourriture du cœur diminue au taux de la température du cœur, celle du bord au taux de la température de l’air.",
+        "solved": "Comme f(T) rend les équations non linéaires, la page les calcule pas à pas : par la méthode classique de Runge-Kutta toutes les heures, pendant douze semaines, un échantillon toutes les six heures. Un retournement est un saut entre deux pas. Des pas dix fois plus petits changent la température de moins d’un millionième de degré ; le navigateur fait les mêmes pas.",
+        "left_out": "Laissés de côté : l’oxygène (un tas qui manque d’air ralentit, et le retourner apporte aussi de l’air) ; l’humidité du tas, sauf dans sa capacité thermique, et l’eau qui s’en va en vapeur ; que la perte par la vapeur croît plus vite que la température ; les nombreuses sortes de microbes avec leurs propres températures ; les parties de la nourriture qui se décomposent vite et lentement ; le sol sous le tas, le soleil et la pluie ; et que le tas n’est pas aussi chaud partout."
+      },
+      "sweet": {
+        "trick": "La chaleur se produit dans tout le tas, mais ne se perd qu’à sa surface. Un grand tas a derrière chaque mètre carré de surface plus de nourriture qu’un petit, et donc plus de chaleur. Jusqu’à 55 °C, le travail des microbes chauffe le tas de plus en plus vite ; au-delà, ils ralentissent, et à 80 °C ils s’arrêtent. Ainsi un grand tas se tient de lui-même juste en dessous, jusqu’à ce que la nourriture s’épuise.",
+        "numbers": "Sur l’image, gain et perte se rencontrent pour un quart de mètre cube à 44,1 °C, pour un à 70,2 °C et pour quatre à 75,5 °C. Le petit tas mange sa nourriture en chemin et n’atteint que 28,3 °C ; celui de cette page monte à 68,4 °C, 50 °C déjà après 2,6 jours, et reste 16,5 jours au-dessus de 55 °C."
+      },
+      "symbols": {
+        "B": "nourriture qui reste",
+        "t": "temps",
+        "k": "part de la nourriture que les microbes mangent par jour à l’optimum",
+        "f": "facteur de la température, de zéro à un",
+        "T": "température du cœur",
+        "Tcard": "les trois températures cardinales : minimum, optimum, maximum",
+        "P": "chaleur que les microbes produisent par seconde",
+        "H": "chaleur que donne un kilogramme de nourriture mangée",
+        "Hc": "pouvoir calorifique du glucose",
+        "M": "masse molaire du glucose",
+        "L": "chaleur que le cœur perd par seconde",
+        "U": "perte par mètre carré et par kelvin",
+        "A": "surface du tas",
+        "Ta": "température de l’air",
+        "R": "rayon du tas",
+        "V": "volume du tas",
+        "Tturn": "température du cœur après le retournement",
+        "Vc": "volume du cœur",
+        "Bcr": "nourriture dans le cœur et dans le bord avant le retournement",
+        "Bturn": "nourriture dans le cœur après le retournement",
+        "C": "capacité thermique du cœur"
+      }
+    },
+    "checks": {
+      "cases": {
+        "compost": {
+          "cardinal": {
+            "title": "Trois quarts de vitesse à 68,4 °C",
+            "setting": "Le tas de cette page : 1 m³ dans de l’air à 15 °C, la moitié de sa matière sèche en nourriture, tout juste entassé.",
+            "reads": "Quiroz-Arita et ses collègues écrivent le modèle des températures cardinales de Rosso et ses collègues comme leur équation 2 ; Mason l’a appliqué au compost avec 5, 59 et 85 °C et avec 5, 55 et 80 °C ; Richard et Walker ont trouvé ses valeurs les plus stables en compostage.",
+            "why": "Vérifie le facteur auquel la page fait travailler les microbes au point le plus chaud du tas : la formule de Rosso à la main à 68,4 °C avec 5, 55 et 80 °C donne 0,7461."
+          },
+          "oxygen": {
+            "title": "14,6 kJ par gramme d’oxygène",
+            "setting": "Le tas de cette page : 1 m³ dans de l’air à 15 °C, la moitié de sa matière sèche en nourriture, tout juste entassé.",
+            "reads": "Chapman rassemble combien de chaleur un gramme d’oxygène libère dans la décomposition : 14,0 kJ chez Kaiser (1996), 15,94 kJ chez Zanoni et Mueller ; une mole de glucose demande six moles d’oxygène. Wikipédia : le pouvoir calorifique du glucose est de 2805 kJ/mol.",
+            "why": "Vérifie la chaleur que la page donne à un kilogramme de nourriture : 2805 kJ/mol sur 6 · 32,0 g/mol font 14,61 kJ par gramme d’oxygène, 4,4 % au-dessus des 14,0 kJ de Kaiser ; 15 % sont permis, l’écart des valeurs chez Chapman."
+          },
+          "heatup": {
+            "title": "À 50 °C en 2,6 jours",
+            "setting": "Le tas de cette page : 1 m³ dans de l’air à 15 °C, la moitié de sa matière sèche en nourriture, tout juste entassé.",
+            "reads": "Cornell : un compost bien monté chauffe à 40 ou 50 °C en deux à trois jours ; les grandes installations mettent trois à cinq jours pour atteindre 60 à 70 °C.",
+            "why": "Vérifie à quelle vitesse le tas de cette page se réchauffe : 50 °C après 2,60 jours, 3,9 % au-dessus du milieu de deux à trois jours ; une demi-journée est permise. k et U ont été choisis pour cela : le cas montre qu’ils le sont, ce n’est pas un test indépendant."
+          },
+          "hot": {
+            "title": "Au plus chaud 68,4 °C",
+            "setting": "Le tas de cette page : 1 m³ dans de l’air à 15 °C, la moitié de sa matière sèche en nourriture, tout juste entassé.",
+            "reads": "Wikipédia : selon la température, on parle de compostage à chaud, vers 60 à 70 °C. Cornell : les grandes installations montent à 60 à 70 °C.",
+            "why": "Vérifie le point le plus chaud du tas de cette page : 68,4 °C, 5,2 % au-dessus du milieu de 60 à 70 °C ; 7,7 % sont permis, la moitié de l’intervalle. Le modèle ne perd pas plus de vapeur en se réchauffant ; avec lui, les grands tas dépassent 70 °C."
+          },
+          "course": {
+            "title": "59,18 °C le troisième jour",
+            "setting": "Le tas de cette page : 1 m³ dans de l’air à 15 °C, la moitié de sa matière sèche en nourriture, tout juste entassé.",
+            "reads": "Quiroz-Arita et ses collègues : la décomposition est une équation différentielle du premier ordre avec des facteurs pour l’environnement, celui de la température d’après Rosso. Mason : les modèles qui décomposent la nourriture au premier ordre, corrigés pour la température, reproduisent le mieux la température. Tom Richard : la perte va avec la surface, la chaleur avec le volume.",
+            "why": "Vérifie les pas de temps de la page : les équations à la main par la méthode de Runge-Kutta toutes les six minutes donnent 59,18 °C le troisième jour, la page avec des pas d’une heure la même chose à 2·10⁻⁸ près.",
+            "step": "Aucune source n’écrit ainsi le bilan thermique du tas. Le cœur gagne la chaleur H·k·f(T)·B de la nourriture mangée et perd U·A·(T − T_a) par la surface ; sa capacité thermique C en fait la variation de sa température."
+          },
+          "balance": {
+            "title": "942 MJ en douze semaines",
+            "setting": "Le tas de cette page : 1 m³ dans de l’air à 15 °C, la moitié de sa matière sèche en nourriture, tout juste entassé.",
+            "reads": "Mason : les modèles déduisent la chaleur de la décomposition à l’aide de quotients thermiques. Wikipédia : le pouvoir calorifique du glucose est de 2805 kJ/mol. Tom Richard : la perte va avec la surface.",
+            "why": "Vérifie que la page ne perd ni n’invente de chaleur : ce que libère la nourriture mangée, 942 MJ, est à la main ce qui est sorti par la surface, ce que le cœur garde encore au-dessus de la température de l’air et ce que le bord a libéré ; les deux concordent à un milliardième près.",
+            "step": "Aucune source ne calcule ce bilan. Il découle de la conservation de l’énergie : la chaleur H par kilogramme de la nourriture mangée sort par la surface, reste dans le cœur ou est libérée dans le bord, qui est à la température de l’air."
+          }
+        }
+      },
+      "symbols": {
+        "compost_f": "facteur de température de Rosso",
+        "compost_T": "température",
+        "compost_Tcard": "températures cardinales : 5, 55 et 80 °C",
+        "compost_q": "chaleur par gramme d’oxygène",
+        "compost_Hc": "pouvoir calorifique du glucose, 2805 kJ/mol",
+        "compost_MO2": "masse molaire de l’oxygène",
+        "compost_t50": "jours jusqu’à 50 °C",
+        "compost_Tpeak": "température maximale du cœur",
+        "compost_C": "capacité thermique du cœur",
+        "compost_Tta": "température du cœur et de l’air",
+        "compost_t": "temps",
+        "compost_H": "chaleur par kilogramme de nourriture",
+        "compost_k": "taux à l’optimum",
+        "compost_B": "nourriture dans le cœur",
+        "compost_U": "perte par mètre carré et par kelvin",
+        "compost_A": "surface du tas",
+        "compost_Q": "chaleur libérée",
+        "compost_Br": "nourriture dans le bord au départ"
+      }
+    }
+  }
+}

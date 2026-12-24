@@ -1,0 +1,169 @@
+{
+  "experiments": {
+    "dyecolour": {
+      "at": {
+        "glass": "Egy pohárban oldott anyag van, amelynek molekulái sok szénatomból épülnek fel. Egy szakaszukon egyszeres és kettős kötések váltakoznak; ezt a szakaszt nevezzük itt láncnak. Három kettős kötéssel az anyag tiszta, mint a víz.",
+        "play": "Növessze a láncot, és figyelje a poharat: milyen hossztól van színe, és milyen? Mellette látszik, a napfény melyik része jut át. Vagy válasszon egy anyagot, amely paradicsomban és répában is megvan.",
+        "real": "A paradicsomban maga a molekula nem lesz hosszabb: mindig 40 szénatomja van. A növény a színtelen fitoénből lépésről lépésre hidrogént von el, így a kötések egyre hosszabb szakaszon váltakoznak, és piros likopin keletkezik. Ha a végeit gyűrűvé zárja, béta-karotin lesz belőle, a répa festékanyaga."
+      },
+      "view_scene": "Egy atomlánc, alatta egy pohár az oldott anyaggal és két színsáv: a napfény és ami belőle átjut",
+      "view_box": "A lánc mint doboz az elektronjai energiáival, mellette az ugrás kétrészes oszlopként",
+      "view_chains": "Az elnyelt hullámhossz a kettős kötések száma szerint: a doboz magában, a réssel és mérve",
+      "view_cyanines": "Négy cianinfesték: a mért hullámhossz és a dobozé magában",
+      "scene": {
+        "chain": "{{bonds}} kettős kötés",
+        "clear": "színtelen",
+        "yellow": "sárga",
+        "orange": "narancssárga",
+        "red": "piros",
+        "daylight": "napfény",
+        "rest": "átjut"
+      },
+      "box": {
+        "axis": "Energia, eV",
+        "box": "doboz",
+        "gap": "rés",
+        "caption": "Olyan széles, amilyen hosszú a lánc: minden vonalon két elektron ül, a szaggatott üres. A fény egy elektront emel fel a nyíl mentén. A nyíl csak a doboz részét mutatja; a jobb oldali oszlop hozzáadja a rést. A gyűrűben lévő kettős kötés csak részben számít, ezért a vonalak száma kerekített."
+      },
+      "chart": {
+        "axis_nm": "Elnyelés, nm",
+        "axis_bonds": "Kettős kötések",
+        "axis_pairs": "Beillesztett szénatompárok",
+        "box": "csak a doboz",
+        "kuhn": "a réssel",
+        "limit": "végtelen lánc: {{nm}} nm",
+        "measured": "mért"
+      },
+      "play": {
+        "title": "Egy lánc, amely nő",
+        "hint": "Növessze a láncot, válasszon egy anyagot, vagy állítsa be a láncot maga. Figyelje a pohár színét és a hiányt, amely az alsó színsávban támad.",
+        "caption": "Felül a molekula vázából csak az a szakasz, ahol a kötések váltakoznak, az esetleges gyűrűkkel; kötésenként egy vonal, a kettősek színesek. A háromszög azt mutatja, hol nyel el az anyag a legerősebben, a balra mutató nyíl a láthatatlan ultraibolyába vezet. A pohár színe az átjutó fényből van kiszámítva.",
+        "substance": "Anyag",
+        "substances": {
+          "phytoene": "Fitoén",
+          "phytofluene": "Fitofluén",
+          "zeta": "Zéta-karotin",
+          "neurosporene": "Neurosporén",
+          "lycopene": "Likopin (paradicsom)",
+          "beta": "Béta-karotin (répa)"
+        },
+        "bonds": "Kettős kötések",
+        "bonds_hint": "Ennyi kettős kötés váltakozik egy sorban egyszeresekkel. A jelek: 7, nagyjából ennyitől számít színesnek egy karotin, és 11, mint a paradicsomban és a répában.",
+        "rings": "Ebből a végeken, gyűrűben",
+        "amount": "A réparéteg vastagsága",
+        "amount_hint": "Annyi festék áll a fény útjában, amennyi egy ilyen vastag nyers réparétegben van. A jel 1 cm.",
+        "light_tile": "Legerősebb elnyelés",
+        "jump_tile": "Egy elektron ugrása",
+        "bare_tile": "Csak a doboz",
+        "electrons_tile": "Elektronok a láncban",
+        "status": {
+          "unseen": "Az anyag {{nm}} nm-nél nyel el a legerősebben, az ultraibolyában, amelyet senki sem lát.",
+          "seen": "Az anyag {{nm}} nm-nél nyel el a legerősebben, a látható fényben.",
+          "clear": "A pohár színtelennek látszik.",
+          "yellow": "A pohár sárgának látszik.",
+          "orange": "A pohár narancssárgának látszik.",
+          "red": "A pohár pirosnak látszik."
+        }
+      },
+      "model": {
+        "intro": "Minden kettős kötéshez két elektron tartozik, amelyek nem maradnak a helyükön: szétterülnek az egész láncon. Ott be vannak zárva, mint egy dobozba, és ekkor csak bizonyos energiák lehetségesek. Az ilyen kicsi energiákat elektronvoltban (eV) számolják.",
+        "levels": "Az energiák egy dobozban. Mindegyiken két elektron fér el, így a lánc N elektronja a legalsó N/2-t tölti meg. Egy fénykvantum, a fény egyetlen adagja akkor nyelődik el, ha egy elektront a legfelső betöltöttről a következő, üres energiára emel. Minél hosszabb a doboz, annál kisebb ez az ugrás.",
+        "gap": "Egy ilyen láncban azonban a kettős kötések rövidebbek az egyszereseknél, és az elektronok nem sík talajon futnak, hanem hullámokon. Hans Kuhn 1949-ben kiszámolta, mit jelent ez: az ugrás sosem lesz kisebb egy résnél.",
+        "jump": "Kuhn képlete a karotinokra: a rés plusz az ugrás a dobozban. Tizenegy kettős kötésnél ez 1,81 eV és 0,85 eV.",
+        "light": "Az ugrásból következik az elnyelt hullámhossz. Három kettős kötés: 284 nm, láthatatlan. Tizenegy: 466 nm, kék. A fehér fényből ibolya és kék nélkül sárga vagy akár piros maradék lesz.",
+        "rings": "A béta-karotinnak a likopinhoz hasonlóan tizenegy kettős kötése van, de kettő közülük olyan gyűrűben ül, amely kifordul a lánc síkjából. Ezek csak részben számítanak. Ezért 472 helyett 452 nm-nél nyel el, több zöldet enged át, és a szín a pirostól a sárga felé tolódik.",
+        "nature": "A színek határai nem élesek: a likopint egyes szakemberek pirosnak, mások narancssárgának mondják; itt sötét narancssárga lesz. A mennyiség is számít. A béta-karotin itt vékony rétegben sárgának látszik, és csak mintegy fél centiméter répától narancssárgának.",
+        "quantumdot": "Doboz az elektronoknak, és a méret adja a színt: apró szemcséknél is így van.",
+        "fluorescence": "Egyes festékek visszaadják az elnyelt fényt, csak vörösebben."
+      },
+      "computed": {
+        "fit": "Kuhn képlete nem mondja meg, mekkora a rés. Az oldal 1,90 eV-ot vesz: ezzel az egy számmal mind az öt mért, nyílt láncú karotin legfeljebb 9 nm-re van a számítástól. Egy gyűrűben lévő kettős kötés egy egyenesnek 0,43 részét éri; ez az oldal feltevése, a béta-karotinhoz igazítva. A lutein, amelynek csak egy ilyen kettős kötése van, a próbája: számítva 446 nm, mérve 445.",
+        "length": "A doboz hossza: a lánc összes kötése és mindkét végén még egy, mindegyik 0,139 nm hosszú, mint a benzolban. Tizenegy kettős kötésnél ez 3,2 nm.",
+        "through": "A fény átjutó része. Több festék növeli A-t, és így a színsáv hiányát is szélesíti. 1 cm nyers répára, 100 g-ban 8,3 mg béta-karotinnal, A = 21,5: az ibolya és a kék egyáltalán nem jut át.",
+        "colour": "Az s görbe alakját hexánban oldott béta-karotinon mérték. Az oldal minden lánc ugrásához odatolja, és mindenütt egyforma magasnak veszi. A napfény és D szorzatából számítja a színt, ahogyan a szem látja. A színtelent, a sárgát, a narancssárgát és a pirosat maga az oldal választja el, félúton az ilyen nevű képernyőszínek között.",
+        "left_out": "Nincsenek kiszámítva az oldalcsoportok, az oldószer és az atomok mozgása; ezek kissé eltolják a színt. A számítás átlátszó pohárra szól. A répában a fény ráadásul szóródik is."
+      },
+      "sweet": {
+        "trick": "A festék nem világít, hanem elvesz. A hosszú láncban sok helyük van az elektronoknak, és minél hosszabb a hely, annál kevesebb energia kell egy ugráshoz. A rövid láncok ehhez ultraibolyát vesznek el, a hosszúak ibolya és kék fényt. Amit a répa meghagy, azt látjuk: narancssárgát.",
+        "caption": "Teli pontok: mért, nyílt láncú karotinok. Üresek: a lutein és a béta-karotin, gyűrűben lévő kettős kötésekkel; ezek is a teljes számuknál állnak. A bal szélen a fény színei. A vonalak nyílt láncokra érvényesek.",
+        "gap": "A doboz magában elvéti a répát: tizenegy kettős kötésre 1465 nm-t jósol, mélyen az infravörösben, messze az ibolyától és a kéktől. Csak a rés viszi a számítást a méréshez. Határt is szab: ebben a modellben még egy végtelen lánc is csak 653 nm-ig jutna.",
+        "cyanines": "Vannak festékek e rés nélkül. A cianinokban a lánc minden kötése nagyjából egyforma hosszú, és a doboz magában, minden igazítás nélkül közel jár: a négy közül a legrövidebbnél 23 százalékkal, a leghosszabbnál 7 százalékkal jósol kevesebbet. Három beillesztett párral egy cianin már a vörösön túlra ér, 758 nm-ig.",
+        "caption_cyanines": "Négy cianin, mindegyik egy szénatompárral hosszabb az előzőnél. A pontok mértek, a vonal a rés nélküli doboz; semmi sincs igazítva."
+      },
+      "symbols": {
+        "Ek": "a k-adik energia a dobozban",
+        "k": "az energia sorszáma: 1, 2, 3 …",
+        "h": "Planck-állandó, 6,626·10⁻³⁴ J·s",
+        "m": "az elektron tömege, 9,109·10⁻³¹ kg",
+        "L": "a doboz hossza",
+        "dE": "az ugrás energiája",
+        "V0": "egy végtelen lánc rése, 1,90 eV",
+        "N": "az elektronok száma, kettős kötésenként kettő",
+        "lambda": "a fény hullámhossza",
+        "c": "fénysebesség, 299 792 458 m/s",
+        "l": "egy kötés hossza, 0,139 nm",
+        "D": "a fény átjutó része",
+        "A": "abszorbancia a csúcson: 1 egytizedet enged át, 2 egyszázadot",
+        "s": "a mért görbe magassága, a csúcson 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "dyecolour": {
+          "phytoene": {
+            "title": "Három kettős kötés: 286 nm",
+            "setting": "Fitoén, 3 kettős kötés.",
+            "reads": "Gupta és mások, 2015, 1. táblázat: a fitoén 286,0 nm-nél nyel el a legerősebben. Meléndez-Martínez és mások, 2019: színtelen, 3 kettős kötés.",
+            "why": "A sor rövid végét ellenőrzi. Az 1,90 eV-os rés ehhez és négy további értékhez van igazítva; a próba az, mennyire jó egyetlen szám mind az ötre. A megengedett eltérés 3 %."
+          },
+          "lycopene": {
+            "title": "Tizenegy kettős kötés: 472 nm",
+            "setting": "Likopin, 11 kettős kötés, egyik sem gyűrűben.",
+            "reads": "Gupta és mások, 2015, 1. táblázat: a likopin csúcsai 446,0, 472,0 és 503,0 nm-nél, a középső a legmagasabb.",
+            "why": "A sor hosszú végét ellenőrzi, a paradicsom festékét. Ez az érték is egyike annak az ötnek, amelyhez a rés igazítva van. A megengedett eltérés 3 %."
+          },
+          "lutein": {
+            "title": "Lutein, egy gyűrű számít: 445 nm",
+            "setting": "10 kettős kötés, ebből 1 gyűrűben.",
+            "reads": "Gupta és mások, 2015, 1. táblázat: a lutein maximuma 445,0 nm. Meléndez-Martínez és mások, 2019: sárga, 10 kettős kötés, 1 gyűrűben.",
+            "why": "A gyűrűk szabályát olyan anyagon ellenőrzi, amelyhez semmi sincs igazítva. A megengedett eltérés 3 %."
+          },
+          "kuhn": {
+            "title": "Kuhn képlete kézzel: 405 nm",
+            "setting": "7 kettős kötés, tehát 14 elektron.",
+            "reads": "Hans Kuhn, 1949, összefoglaló: karotinokra 1/λ₁ = V₀/(hc)·(1 − 1/N) + h/(8mc)·(N + 1)/L².",
+            "why": "Azt ellenőrzi, hogy az oldal helyesen számolja ki a képletet, nem azt, hogy a természet követi: erre a láncra 403 nm-t mértek. Kerekítésig pontos."
+          },
+          "levels": {
+            "title": "A doboz magában: 1,02 eV",
+            "setting": "9 kettős kötés, tehát 18 elektron.",
+            "reads": "Wikipédia: egy n kettős kötésű láncban 2n elektron van n energián; a fény a legfelső betöltöttről a legalsó üresre való ugráshoz nyelődik el. Lakehead Egyetem: a lánc hossza plusz mindkét végén egy kötés, egyenként 0,139 nm.",
+            "why": "A doboz részét ellenőrzi magában. Kerekítésig pontos.",
+            "step": "19 kötés 2,641 nm. A 9. energiáról a 10.-re: (100 − 81) · 4,390·10⁻⁶⁷ J²s² osztva 8 · 9,109·10⁻³¹ kg · 6,975·10⁻¹⁸ m²-rel 1,641·10⁻¹⁹ J."
+          },
+          "carrot": {
+            "title": "Egy centiméter répa: 21,5",
+            "setting": "Béta-karotin, 1 cm-es réteg.",
+            "reads": "Wikipédia: 100 g nyers répa 8285 µg béta-karotint tartalmaz. PhotochemCAD: moláris abszorpciós együttható 139 500 L/(mol·cm) a csúcson.",
+            "why": "Azt ellenőrzi, mennyi festéket ért az oldal 1 cm répán. A festéket egyenletesen oldottnak, 100 g répát egy deciliternek veszi. Kerekítésig pontos.",
+            "step": "8,285 mg osztva 536,9 g/mol-lal 15,43 µmol 0,1 L-ben, azaz 154,3 µmol/L. Szorozva 139 500 L/(mol·cm)-rel és 1 cm-rel 21,5."
+          }
+        }
+      },
+      "symbols": {
+        "dyecolour_h": "Planck-állandó, 6,626·10⁻³⁴ J·s",
+        "dyecolour_m": "az elektron tömege, 9,109·10⁻³¹ kg",
+        "dyecolour_L": "a doboz hossza",
+        "dyecolour_V0": "egy végtelen lánc rése, 1,90 eV",
+        "dyecolour_N": "az elektronok száma, kettős kötésenként kettő",
+        "dyecolour_lambda": "a fény hullámhossza",
+        "dyecolour_c": "fénysebesség, 299 792 458 m/s",
+        "dyecolour_A": "abszorbancia a csúcson: 1 egytizedet enged át, 2 egyszázadot",
+        "dyecolour_box": "ugrás a dobozban, rés nélkül",
+        "dyecolour_eps": "a béta-karotin moláris abszorpciós együtthatója, 139 500 L/(mol·cm)",
+        "dyecolour_conc": "a festék mennyisége literenként",
+        "dyecolour_d": "a fény útja az anyagban"
+      }
+    }
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "experiments": {
+    "soap": {
+      "at": {
+        "water": "An einer Pfanne klebt Fett, und Wasser allein perlt daran ab. Ein Tropfen Spülmittel ändert das.",
+        "soap": "Ein Seifenmolekül ist zweierlei zugleich: Sein Kopf mag Wasser, sein langer Schwanz aus Kohlenstoff meidet es und mag Fett. Lassen Sie Seife ins Wasser laufen und achten Sie darauf, wohin die Schwänze gehen.",
+        "window": "Zu sehen ist ein winziges Stück Wasser, 40 Millionstel Millimeter breit, am linken Rand ein Tropfen Fett. Die Seife ist hier Natriumdodecylsulfat, kurz SDS, das auch in Shampoo und Zahnpasta steckt: Für sie gibt es gute Messwerte. Alles ist gerechnet, nicht gefilmt."
+      },
+      "view_scene": "Ein Stück Wasser mit einzelnen Seifenmolekülen und Kugeln aus Seife, am linken Rand ein Tropfen Fett",
+      "view_split": "Wie viel Seife einzeln schwimmt und wie viel in Kugeln steckt, über der ganzen Seife im Wasser",
+      "view_tail": "Die Grenze, ab der sich Kugeln bilden, über der Länge des Schwanzes, mit sechs Messwerten",
+      "scene": {
+        "grease": "Fett"
+      },
+      "split": {
+        "axis": "Seife im Wasser, mmol/L",
+        "singles": "einzeln",
+        "balls": "in Kugeln",
+        "limit": "Grenze",
+        "caption": "Nach rechts die ganze Seife, nach oben, wo sie ist. Die beiden Punkte sind Ihre Mischung, senkrecht gestrichelt ist die Grenze."
+      },
+      "tail": {
+        "axis": "Kohlenstoffatome im Schwanz",
+        "limit": "Grenze, mmol/L",
+        "caption": "Je länger der Schwanz, desto weniger Seife braucht es für Kugeln. Die Linie ist die Regel der Seite, gelegt durch die drei vollen Punkte; die drei Ringe hat sie nicht gekannt. Die Achse links geht in Zehnerschritten."
+      },
+      "play": {
+        "title": "Seife ins Wasser",
+        "hint": "Lassen Sie Seife einlaufen oder ziehen Sie am Regler. Erst wird es nur voller, dann ändert sich etwas. Verlängern Sie danach den Schwanz.",
+        "to_limit": "Bis zur Grenze",
+        "total": "Seife im Wasser",
+        "total_hint": "3.5 mmol/L SDS sind etwa 1 Gramm in einem Liter Wasser. Der Strich ist die Grenze.",
+        "tail": "Kohlenstoffatome im Schwanz",
+        "tail_hint": "SDS hat 12. Mit jedem weiteren mag der Schwanz das Wasser noch weniger.",
+        "caption": "Ein Stück Wasser, 40 nm breit, 24 nm hoch und 8 nm tief, massstäblich; die Kugeln sind aufgeschnitten. Gezeichnet ist so viel Seife, wie im Mittel darin ist, auf ganze Moleküle und Kugeln gerundet. Wie viel am Fetttropfen sitzt, ist nur angedeutet.",
+        "singles_tile": "Einzelne Moleküle",
+        "inside_tile": "Seife in Kugeln",
+        "limit_tile": "Grenze",
+        "ball_tile": "Moleküle in einer Kugel",
+        "soap_tile": "Seife im Wasser",
+        "grease_tile": "Fett in den Kugeln, höchstens etwa",
+        "grease_note": "bei zwei Molekülen Fett je Kugel",
+        "grease_note_other": "bei zwei Molekülen Fett je Kugel, gemessen nur für 12",
+        "status": {
+          "water": "Wasser allein: Das Fett bleibt als Tropfen am Rand, nichts nimmt es auf.",
+          "below": "Alle {{total}} mmol/L schwimmen einzeln. Kugeln gibt es erst ab etwa {{limit}} mmol/L.",
+          "limit": "Hier, bei {{limit}} mmol/L, ist die Grenze: Erst {{share}} % der Seife stecken in Kugeln. Kommt noch mehr dazu, geht bald fast alles in Kugeln.",
+          "forming": "Kugeln bilden sich: {{share}} % der Seife stecken darin, {{singles}} mmol/L schwimmen einzeln.",
+          "balls": "Einzeln schwimmen nur noch {{singles}} mmol/L, {{inside}} stecken in Kugeln. Mehr Seife heisst jetzt fast nur noch mehr Kugeln.",
+          "unseen": "Im gezeichneten Stück Wasser ist davon im Mittel noch keine halbe."
+        }
+      },
+      "model": {
+        "intro": "Wassermoleküle halten aneinander fest. Fett kann da nicht mithalten und wird hinausgedrängt; darum bleiben Fett und Wasser getrennt. Dem Schwanz der Seife geht es wie dem Fett. Ihr Kopf aber trägt eine Ladung, und die hält das Wasser fest. So bleibt die Seife im Wasser, und die Schwänze suchen einen Ort ohne Wasser: am Fett, an der Oberfläche oder beieinander, im Innern einer Kugel. Eine solche Kugel heisst Mizelle.",
+        "balance": "Alle Seife zusammen ist die einzelne und die in Kugeln. Kugeln bilden sich und zerfallen dauernd wieder. Weil sich für eine Kugel n Moleküle treffen müssen, wächst die Zahl der Kugeln mit der n-ten Potenz der einzelnen Moleküle.",
+        "constant": "So hängt K mit der Grenze zusammen, der kritischen Mizellbildungskonzentration. Als Grenze gilt die Stelle, an der die Kurve am schärfsten abbiegt.",
+        "balance_numbers": "Bei 50 mmol/L SDS schwimmen in diesem Modell 9.1 einzeln und 40.9 stecken in Kugeln. Bei doppelt so viel Seife sind es 9.2 und 90.8.",
+        "rule": "Die Grenze sinkt mit jedem Kohlenstoffatom im Schwanz um denselben Faktor. In einem Diagramm mit Zehnerschritten ist das eine Gerade.",
+        "rule_numbers": "Gemessen sind bei 25 °C 32.7, 8.16 und 2.05 mmol/L für 10, 12 und 14 Kohlenstoffatome. Durch diese drei ist die Gerade gelegt, und sie sagt: Ein Kohlenstoffatom mehr, und es reicht halb so viel Seife. Drei weitere Messwerte derselben Sammlung, 9 und 11 bei 21 °C und 8 bei 30 °C, trifft sie auf 3 % genau.",
+        "size": "So viele Schwänze füllen eine Kugel, deren Mitte ein gestreckter Schwanz gerade noch erreicht. l ist seine Länge, v sein Volumen.",
+        "size_numbers": "Für SDS ergibt das 56 Moleküle. Nach gängiger Angabe sind es etwa 62. Eine wirkliche Mizelle ist also keine ganz so ordentliche Kugel wie die gezeichnete.",
+        "sheets": "Hat ein Kopf zwei Schwänze, werden sie für eine Kugel zu dick. Braucht der Kopf dabei nicht mehr Platz, legen sich solche Moleküle zu einer Doppelschicht zusammen, Schwänze nach innen. Aus einer solchen Schicht besteht die Haut jeder Zelle.",
+        "grease": "So viel Fett passt in die Kugeln: h Moleküle in jede.",
+        "grease_numbers": "Gemessen wurde mit Hexadecan, einem Öl aus Ketten von 16 Kohlenstoffatomen. Als grober Mittelwert gelten zwei Moleküle je Kugel. Rechnet man vier gemessene Mischungen auf die Kugeln dieser Seite um, sind es 0.7 bis 2.1. Mit zwei Molekülen trägt ein Liter mit 50 mmol/L SDS, also 14.4 g, höchstens 0.33 g Öl, und jedes weitere Gramm Öl braucht 36 g SDS.",
+        "washing": "In den Kugeln verschwindet also nur wenig. Beim Wäschewaschen geht der meiste Schmutz denn auch nicht gelöst ab, sondern als festes Teilchen oder als Tröpfchen. Auch dabei hilft die Seife: Sie setzt sich mit den Schwänzen voran auf das Fett, wie links im Bild, und die Köpfe zeigen ins Wasser. Das beginnt schon unterhalb der Grenze und nimmt darüber kaum noch zu.",
+        "proper": "Echte Seife hat einen anderen Kopf. Mit 12 Kohlenstoffatomen liegt ihre Grenze bei 24.4 mmol/L, dreimal so hoch wie die von SDS. In hartem Wasser verbindet sie sich mit Calcium zu weisser Kalkseife. Künstliche Waschmittel stört hartes Wasser weniger."
+      },
+      "computed": {
+        "system": "Hier läuft nichts in kleinen Zeitschritten. Zu jeder Menge Seife gehört eine Gleichung mit einer Unbekannten: wie viel davon einzeln schwimmt.",
+        "root": "Links vom letzten Minus steht der Logarithmus der Seife in Kugeln, rechts davon der Logarithmus dessen, was neben den einzelnen übrig ist. Beides muss gleich sein. Die Logarithmen braucht es, weil 56-te Potenzen sonst zu gross oder zu klein für den Rechner werden.",
+        "solved": "F wächst mit s, darum gibt es genau eine Lösung. Gefunden wird sie durch Halbieren: Der Rechner nimmt die Mitte zwischen null und aller Seife, sieht am Vorzeichen, auf welcher Seite die Lösung liegt, und halbiert wieder, 60-mal.",
+        "drawn": "Aus dem Ergebnis folgt, wie viele Moleküle und Kugeln im gezeichneten Stück Wasser sind: 1 mmol/L sind dort 4.6 Moleküle. Wo sie schwimmen, ist frei gewählt.",
+        "left_out": "Weggelassen ist die Ladung der Köpfe, und damit auch das Salz: Kochsalz im Wasser senkt die Grenze. Weggelassen ist auch, dass nicht alle Kugeln gleich gross sind, dass lange Schwänze Stäbchen bilden können, dass eine Kugel mit Fett darin anschwillt und dass die Temperatur mitspielt. Und die Zeit: Bei der Messung hatte das Öl 700 Stunden Zeit, in die Kugeln zu kommen."
+      },
+      "sweet": {
+        "trick": "Wasser hält sich an Wasser fest und lässt Fett nicht hinein. Darum wäscht Wasser allein kein Fett ab. Seife gehört zu beiden Seiten, aber ein einzelner Schwanz kann sich nirgends verstecken, und auch ein paar zusammen lassen noch zu viel Wasser an sich heran. Erst Dutzende bilden eine Kugel, in der die Schwänze unter sich sind, und mit ihnen das Fett. Beim Waschen verschwindet in den Kugeln allerdings nur wenig. Das meiste geht als Teilchen oder Tröpfchen weg, und auch dabei hilft die Seife.",
+        "power": "Darum gibt es eine Grenze. Für eine Kugel aus 56 Molekülen zählt die 56-te Potenz: Wären ein Zehntel mehr Moleküle einzeln, gäbe es rund 200-mal so viele Kugeln. Unterhalb der Grenze gibt es deshalb so gut wie keine. Darüber geht fast alles, was dazukommt, in Kugeln, und die Zahl der einzelnen Moleküle bleibt beinahe stehen.",
+        "tail": "Wie stark ein Schwanz das Wasser meidet, zeigt seine Länge: Jedes Kohlenstoffatom mehr halbiert die Seife, die es bis zu den ersten Kugeln braucht. Von 10 auf 14 sinkt die Grenze auf ein Sechzehntel."
+      },
+      "symbols": {
+        "C": "alle Seife im Wasser",
+        "s": "Seife, die einzeln schwimmt",
+        "m": "Kugeln",
+        "n": "Moleküle in einer Kugel",
+        "K": "Gleichgewichtskonstante der Kugeln",
+        "cmc": "die Grenze, ab der sich Kugeln bilden",
+        "N": "Kohlenstoffatome im Schwanz",
+        "l": "Länge des gestreckten Schwanzes",
+        "v": "Volumen eines Schwanzes",
+        "G": "Fett in den Kugeln",
+        "h": "Moleküle Fett in einer Kugel, etwa 2",
+        "MF": "molare Masse des Fetts, für Hexadecan 226.4",
+        "F": "Funktion, deren Nullstelle gesucht ist"
+      }
+    },
+    "checks": {
+      "cases": {
+        "soap": {
+          "eleven": {
+            "title": "Elf Kohlenstoffatome, von der Regel nicht gekannt",
+            "setting": "Schwanz mit 11 Kohlenstoffatomen, 16 mmol/L Seife.",
+            "reads": "Mukerjee und Mysels, Sammlung des amerikanischen Büros für Normen von 1971: 0.0160 mol/L bei 21 °C, gemessen an der Trübung.",
+            "why": "Prüft die Regel dort, wo sie nicht angepasst wurde. Aus der Oberflächenspannung steht dort auch 14.2. 16.0 liegt 13 % darüber, und so weit darf die Seite abweichen."
+          },
+          "sds": {
+            "title": "SDS: die Grenze bei 8.2",
+            "setting": "Schwanz mit 12 Kohlenstoffatomen, 8.2 mmol/L Seife.",
+            "reads": "Mukerjee und Mysels: 0.0082 mol/L bei 25 °C, ihr am besten bewerteter Messwert für SDS.",
+            "why": "Prüft die Grenze für SDS. Angepasst ist die Regel an einen anderen Messwert derselben Liste, 8.16. Die ausgewählten Werte der Liste liegen zwischen 8.06 und 8.4."
+          },
+          "singles": {
+            "title": "Sechsmal so viel Seife, kaum mehr einzelne",
+            "setting": "SDS, 50 mmol/L.",
+            "reads": "Wikipedia: Alle Seife ist die einzelne plus n-mal die Kugeln, und die Kugeln wachsen mit der n-ten Potenz der einzelnen. K folgt aus der Grenze.",
+            "why": "Prüft das Gleichgewicht: Von 50 mmol/L schwimmen 9.1 einzeln. Von Hand setzt man die Formel immer wieder in sich selbst ein; die Seite halbiert."
+          },
+          "ball": {
+            "title": "56 in einer Kugel, nach gängiger Angabe etwa 62",
+            "setting": "SDS, 20 mmol/L.",
+            "reads": "Wikipedia: Für SDS nimmt man etwa 62 Moleküle je Mizelle an. Nagarajan: Eine volle Kugel fasst höchstens 4πl³/3v Schwänze.",
+            "why": "Prüft die Grösse der Kugel an der gängigen Angabe. Die Seite rechnet mit der vollen Kugel und liegt 10 % darunter, erlaubt sind 12 %."
+          },
+          "grease": {
+            "title": "Öl in drei Prozent SDS",
+            "setting": "SDS, 104 mmol/L, das sind 30 g in einem Liter.",
+            "reads": "Rahn-Chique und Kollegen, nach Ariyaprakai und Dungan: SDS mit 3 % Gewichtsanteil nimmt in 700 Stunden 0.067 % Hexadecan auf, also 0.67 g/L.",
+            "why": "Prüft die zwei Moleküle Fett je Kugel. Hier liegt die Seite 14 % zu hoch. In dünneren Mischungen wird es schlechter: Bei 1 % rechnet sie dreimal so viel, wie gemessen wurde. Zwei ist ein grober Mittelwert."
+          },
+          "price": {
+            "title": "36 Gramm Seife für ein Gramm Öl",
+            "setting": "SDS, 100 mmol/L, verglichen mit 50.",
+            "reads": "Rahn-Chique und Kollegen: im Mittel etwa zwei Moleküle Hexadecan je Mizelle. Nagarajan: höchstens 4πl³/3v Schwänze in einer Kugel, bei SDS 56.",
+            "why": "Prüft, wie viel Seife jedes weitere Gramm Öl braucht. Bis auf Rundungsfehler exakt.",
+            "step": "Auf ein Molekül Öl kommen 56/2 = 28 Moleküle SDS. Ein SDS wiegt 288.38 g/mol, ein Hexadecan 226.448 g/mol. Das Verhältnis der Massen ist 28·288.38/226.448."
+          }
+        }
+      },
+      "symbols": {
+        "soap_cmc": "die Grenze, ab der sich Kugeln bilden",
+        "soap_s": "Seife, die einzeln schwimmt",
+        "soap_C": "alle Seife im Wasser, 50 mmol/L",
+        "soap_n": "Moleküle in einer Kugel, 56",
+        "soap_K": "Gleichgewichtskonstante der Kugeln, aus der Grenze",
+        "soap_nm": "Moleküle in einer Mizelle, gemessen",
+        "soap_G": "Öl im Wasser",
+        "soap_mS": "Masse der Seife",
+        "soap_mF": "Masse des Öls"
+      }
+    }
+  }
+}

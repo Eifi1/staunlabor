@@ -6,7 +6,7 @@ Both textbook examples let the muscle pull straight up; the page's runs to a poi
 little, which makes its pull 1 % greater in the first and 6 % smaller in the second. The tolerances are for that.
 
 There is no time loop: the page draws the browser port (``simulate/forearm.ts``), held to this engine by
-``engine-cases.json``; what is measured here is the engine's :func:`figures`, the numbers the page shows.
+``simulate/cases``; what is measured here is the engine's :func:`figures`, the numbers the page shows.
 """
 
 from __future__ import annotations

@@ -13,7 +13,7 @@ constant is the engine's own, derived, and only the slow push's case
 exercises it, against Boyle's law at its slow end.
 
 There is no route: the page draws the browser port (``simulate/piston.ts``),
-held to this engine by ``engine-cases.json``; what is measured here is the
+held to this engine by ``simulate/cases``; what is measured here is the
 engine's :func:`figures`, the numbers the page shows, from its Runge–Kutta
 steps. The expected values are the sources' formulas worked by hand.
 """

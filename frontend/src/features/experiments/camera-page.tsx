@@ -10,6 +10,7 @@ import { BuildPending } from "./build-pending";
 import { CameraComputed, CameraModel, CameraTrick } from "./camera-sections";
 import { LightView, markOf, PictureView, spotDigits, StopChart, timeOf, type Timing } from "./camera-views";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/camera";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
@@ -69,6 +70,7 @@ export function CameraPage() {
   return (
     <ExhibitFrame
       exhibit="camera"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.camera.at.camera")}</p>

@@ -10,7 +10,7 @@ first author's page; K. Mitchell and J. Ryan, "The Species-Area Relation", with 
 Darlington's book of 1957, and Johnson and Raven's paper of 1973, whose table is taken from the R package ``faraway``.
 
 What is measured is the engine's (:mod:`~staunlabor.domain.experiments.island_biogeography`), the numbers the page
-shows through its port (``simulate/islands.ts``, held to the engine by ``engine-cases.json``).
+shows through its port (``simulate/islands.ts``, held to the engine by ``simulate/cases``).
 """
 
 from __future__ import annotations

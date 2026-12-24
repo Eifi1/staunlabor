@@ -1,0 +1,91 @@
+import { exhibitChecks } from "../check-types";
+import cases from "./heatpipe.json";
+
+export const CHECKS = exhibitChecks(cases, {
+  wide_below: {
+    tex: String.raw`\begin{aligned} Q_\mathrm{max} &= \frac{\rho\,h\,\kappa\,a}{\mu\,\ell}\;\cdot \\ &\quad \left(\frac{2\sigma}{r} - \rho\,g\,L\,\sin\varphi\right) \end{aligned}`,
+    symbols: [
+      { tex: String.raw`Q_\mathrm{max}`, key: "heatpipe_Qmax", unit: "W" },
+      { tex: String.raw`\rho`, key: "heatpipe_rho", unit: "kg/m³" },
+      { tex: "h", key: "heatpipe_h", unit: "J/kg" },
+      { tex: String.raw`\kappa`, key: "heatpipe_kappa", unit: "m²" },
+      { tex: "a", key: "heatpipe_a", unit: "m²" },
+      { tex: String.raw`\mu`, key: "heatpipe_mu", unit: "Pa·s" },
+      { tex: String.raw`\ell`, key: "heatpipe_way", unit: "m" },
+      { tex: String.raw`\sigma`, key: "heatpipe_sigma", unit: "N/m" },
+      { tex: "r", key: "heatpipe_r", unit: "m" },
+      { tex: "g", key: "heatpipe_g", unit: "m/s²" },
+      { tex: "L", key: "heatpipe_L", unit: "m" },
+      { tex: String.raw`\varphi`, key: "heatpipe_phi", unit: "°" },
+    ],
+  },
+  thin_level: {
+    tex: String.raw`\begin{aligned} Q_\mathrm{max} &= \frac{\rho\,h\,\kappa\,a}{\mu\,\ell}\;\cdot \\ &\quad \left(\frac{2\sigma}{r} - \rho\,g\,L\,\sin\varphi\right) \end{aligned}`,
+    symbols: [
+      { tex: String.raw`Q_\mathrm{max}`, key: "heatpipe_Qmax", unit: "W" },
+      { tex: String.raw`\rho`, key: "heatpipe_rho", unit: "kg/m³" },
+      { tex: "h", key: "heatpipe_h", unit: "J/kg" },
+      { tex: String.raw`\kappa`, key: "heatpipe_kappa", unit: "m²" },
+      { tex: "a", key: "heatpipe_a", unit: "m²" },
+      { tex: String.raw`\mu`, key: "heatpipe_mu", unit: "Pa·s" },
+      { tex: String.raw`\ell`, key: "heatpipe_way", unit: "m" },
+      { tex: String.raw`\sigma`, key: "heatpipe_sigma", unit: "N/m" },
+      { tex: "r", key: "heatpipe_r", unit: "m" },
+      { tex: "g", key: "heatpipe_g", unit: "m/s²" },
+      { tex: "L", key: "heatpipe_L", unit: "m" },
+      { tex: String.raw`\varphi`, key: "heatpipe_phi", unit: "°" },
+    ],
+  },
+  thin_below: {
+    tex: String.raw`\begin{aligned} Q_\mathrm{max} &= \frac{\rho\,h\,\kappa\,a}{\mu\,\ell}\;\cdot \\ &\quad \left(\frac{2\sigma}{r} - \rho\,g\,L\,\sin\varphi\right) \end{aligned}`,
+    symbols: [
+      { tex: String.raw`Q_\mathrm{max}`, key: "heatpipe_Qmax", unit: "W" },
+      { tex: String.raw`\rho`, key: "heatpipe_rho", unit: "kg/m³" },
+      { tex: "h", key: "heatpipe_h", unit: "J/kg" },
+      { tex: String.raw`\kappa`, key: "heatpipe_kappa", unit: "m²" },
+      { tex: "a", key: "heatpipe_a", unit: "m²" },
+      { tex: String.raw`\mu`, key: "heatpipe_mu", unit: "Pa·s" },
+      { tex: String.raw`\ell`, key: "heatpipe_way", unit: "m" },
+      { tex: String.raw`\sigma`, key: "heatpipe_sigma", unit: "N/m" },
+      { tex: "r", key: "heatpipe_r", unit: "m" },
+      { tex: "g", key: "heatpipe_g", unit: "m/s²" },
+      { tex: "L", key: "heatpipe_L", unit: "m" },
+      { tex: String.raw`\varphi`, key: "heatpipe_phi", unit: "°" },
+    ],
+  },
+  thin_above: {
+    tex: String.raw`\begin{aligned} Q_\mathrm{max} &= \frac{\rho\,h\,\kappa\,a}{\mu\,\ell}\;\cdot \\ &\quad \left(\frac{2\sigma}{r} - \rho\,g\,L\,\sin\varphi\right) \end{aligned}`,
+    symbols: [
+      { tex: String.raw`Q_\mathrm{max}`, key: "heatpipe_Qmax", unit: "W" },
+      { tex: String.raw`\rho`, key: "heatpipe_rho", unit: "kg/m³" },
+      { tex: "h", key: "heatpipe_h", unit: "J/kg" },
+      { tex: String.raw`\kappa`, key: "heatpipe_kappa", unit: "m²" },
+      { tex: "a", key: "heatpipe_a", unit: "m²" },
+      { tex: String.raw`\mu`, key: "heatpipe_mu", unit: "Pa·s" },
+      { tex: String.raw`\ell`, key: "heatpipe_way", unit: "m" },
+      { tex: String.raw`\sigma`, key: "heatpipe_sigma", unit: "N/m" },
+      { tex: "r", key: "heatpipe_r", unit: "m" },
+      { tex: "g", key: "heatpipe_g", unit: "m/s²" },
+      { tex: "L", key: "heatpipe_L", unit: "m" },
+      { tex: String.raw`\varphi`, key: "heatpipe_phi", unit: "°" },
+    ],
+  },
+  rod: {
+    tex: String.raw`\Delta T = \frac{Q\,\ell}{\lambda\,A}`,
+    symbols: [
+      { tex: String.raw`\Delta T`, key: "heatpipe_dT", unit: "K" },
+      { tex: "Q", key: "heatpipe_Q", unit: "W" },
+      { tex: String.raw`\ell`, key: "heatpipe_way", unit: "m" },
+      { tex: String.raw`\lambda`, key: "heatpipe_lambda", unit: "W/(m·K)" },
+      { tex: "A", key: "heatpipe_A", unit: "m²" },
+    ],
+  },
+  flow: {
+    tex: String.raw`\dot m = \frac{Q}{h}`,
+    symbols: [
+      { tex: String.raw`\dot m`, key: "heatpipe_flow", unit: "kg/s" },
+      { tex: "Q", key: "heatpipe_Q", unit: "W" },
+      { tex: "h", key: "heatpipe_h", unit: "J/kg" },
+    ],
+  },
+});

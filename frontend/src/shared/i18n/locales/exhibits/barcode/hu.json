@@ -1,0 +1,187 @@
+{
+  "experiments": {
+    "barcode": {
+      "at": {
+        "till": "A csomagolás vonalkódja alatt számjegyek állnak, többnyire tizenhárom. Ha a pénztár nem tudja leolvasni a vonalakat, valaki beüti a számjegyeket, és ilyenkor könnyű hibázni. A pénztár ezt észreveheti anélkül, hogy ismerné a terméket.",
+        "page": "Itt Ön követi el a hibákat: változtasson meg egy számjegyet, cseréljen fel két szomszédot, vagy üsse be egy konyhájában talált csomag számát. A vonalak alatt látszik, mit számol a pénztár. Amit beír, az a böngészőjében marad.",
+        "history": "A csomagolásainkon lévő vonalkód az amerikai UPC-ből származik. Az első UPC-vel ellátott áru, amelyet egy bolti pénztár leolvasott, egy csomag rágógumi volt 1974. június 26-án az ohiói Troyban. Az UPC tizenkét számjegyű, és ott is az utolsó őrködik."
+      },
+      "view_bars": "Vonalkód a tizenhárom számjegyével; alatta, hogy melyik hányszor számít, és az összeg",
+      "view_steps": "Táblázat: mennyivel tolja el egy 1 és 9 közötti hiba az összeg utolsó jegyét",
+      "view_pairs": "Az összes számjegypár táblája; keretben azok, amelyek felcserélését a szabály nem veszi észre",
+      "digit": "{{place}}. számjegy: {{digit}}",
+      "sum_even": "Összeg {{sum}} = {{tens}} · 10",
+      "sum_over": "Összeg {{sum}} = {{tens}} · 10 + {{over}}",
+      "mend_one": "E számjegyek közül bármelyik, egyedül beírva, rendbe tenné az összeget:",
+      "mend_none": "Az összeg kijön: hiba nem látszik.",
+      "play": {
+        "title": "A pénztárnál",
+        "hint": "Koppintson egy számjegyre, vagy hibáztassa a véletlent az „Elütés” gombbal.",
+        "slip": "Elütés",
+        "restart": "Ahogy nyomtatták",
+        "number": "Szám",
+        "numbers": {
+          "pen": "Toll",
+          "book": "Könyv",
+          "ahv": "Svájci TB-szám",
+          "own": "Saját"
+        },
+        "captions": {
+          "pen": "Egy toll száma.",
+          "book": "Egy könyv száma, ISBN.",
+          "ahv": "Egy kitalált svájci társadalombiztosítási szám (AHV), itt vonalkódként rajzolva.",
+          "own": "Az Ön saját száma."
+        },
+        "legend": "Sárga a legutóbb érintett számjegyek vonalainak háttere, pirosak a nyomtatott számtól eltérő számjegyek.",
+        "first": "Az első számjegynek nincsenek saját vonalai. A bal fél A és B mintáinak megválasztásában rejtőzik.",
+        "own": "Tizenhárom számjegy",
+        "own_hint": "Egy csomagról vagy könyvről. Ha a szám csak tizenkét jegyű, írjon elé egy 0-t.",
+        "tap": "A koppintás jelentése",
+        "taps": {
+          "one": "Számjegy +1",
+          "swap": "Csere a jobb oldalival"
+        },
+        "mend": "Hol lehet a hiba?",
+        "mend_note": "Minden helyhez megmutatja azt a számjegyet, amellyel az összeg kijönne.",
+        "sum": "Összeg",
+        "over": "Fölösleg",
+        "over_note": "az alatta lévő tíztöbbszörös fölött",
+        "last": "Ide illő utolsó számjegy",
+        "last_note": "az első tizenkettőhöz",
+        "status": {
+          "missing": "Ennyi számjegy hiányzik még: {{n}}.",
+          "twelve": "Ehhez a tizenkét számjegyhez tizenharmadiknak ez tartozik: {{digit}}.",
+          "equal": "A két számjegy egyforma. Felcserélve a szám ugyanaz marad.",
+          "fine": "Az összeg {{sum}}, a tíz többszöröse. A pénztár elfogadja a számot.",
+          "wrong": "Az összeg {{sum}}, nem a tíz többszöröse. Így a szám nem lehet helyes.",
+          "caught": "Észrevette! Az összeg {{sum}}, nem a tíz többszöröse. A pénztár elutasítja a számot.",
+          "missed": "Nem vette észre! A szám hibás, de az összeg {{sum}}, a tíz többszöröse."
+        }
+      },
+      "rules": {
+        "title": "Mi csúszik át?",
+        "hint": "Válasszon egy szabályt. Keretben azok a párok vannak, amelyek felcserélését nem veszi észre.",
+        "rule": "Szabály",
+        "names": {
+          "plain": "Egyszerű összeg",
+          "ean": "Vonalkód",
+          "luhn": "Kártyák",
+          "isbn": "Régi ISBN",
+          "iban": "IBAN"
+        },
+        "left": "bal oldali számjegy",
+        "right": "jobb oldali számjegy",
+        "caption": "A szomszédok összes párja. A 16 azt jelenti: balra 1, jobbra 6; felcserélve 61 lesz belőle. Az egyforma számjegyek párjai halványak.",
+        "text": {
+          "plain": "Összehasonlításul: a számjegyeket egyszerűen összeadjuk, és az utolsó egészíti ki az összeget a tíz többszörösére.",
+          "ean": "A számjegyek felváltva egyszer és háromszor számítanak. A tollnál az összeg {{sum}} = {{times}} · 10.",
+          "luhn": "Minden második számjegyet megduplázunk; ha kétjegyű szám lesz belőle, annak a számjegyei számítanak. Példa: 17893729974, az összeg {{sum}} = {{times}} · 10.",
+          "isbn": "A tíz hely 10-szer, 9-szer és így tovább, végül egyszer számít; tizeneggyel osztunk. Példa: 0-306-40615-2, az összeg {{sum}} = {{times}} · 11.",
+          "iban": "Az egész számot 97-tel osztjuk. Példa: GB82 WEST 1234 5698 7654 32, a maradék {{rest}}, ahogy kell. A végigvett hibák egy svájci IBAN számjegyeiben fordulnak elő."
+        },
+        "digit_tile": "Egy hibás számjegy",
+        "digit_note": "ennyit vesz észre",
+        "swap_tile": "Felcserélt szomszédok",
+        "swap_note": "ennyit vesz észre, az egyformák nélkül",
+        "two_tile": "Két hibás számjegy",
+        "two_note": "ennyit vesz észre",
+        "random_tile": "Véletlen számok",
+        "random_note": "ennyi csúszik át"
+      },
+      "steps": {
+        "error": "Hiba; cserénél a két jegy különbsége",
+        "count1": "egyszer számít",
+        "count3": "háromszor számít",
+        "count2": "felcserélve",
+        "moved": "Ennyivel mozdul az összeg utolsó jegye"
+      },
+      "sweet": {
+        "last": "Az utolsó számjegy semmit sem mond a termékről. Úgy választják meg, hogy egy összeg kijöjjön: a számjegyek felváltva egyszer és háromszor számítanak, és az eredménynek a tíz többszörösének kell lennie. Ha más jön ki, legalább egy számjegy hibás.",
+        "three": "Egy hibás számjegy a hibájával vagy annak háromszorosával tolja el az összeget. A háromnak és a tíznek nincs közös osztója. Ezért egy 1 és 9 közötti hiba háromszorosa sem lesz soha a tíz többszöröse, és egyetlen hibás számjegy mindig feltűnik. A kétszeressel ez nem menne: egy 5-ös hiba észrevétlen maradna, mert 2 · 5 = 10.",
+        "caption": "A 0-nál a pénztár nem vesz észre semmit. Ez csak egyszer fordul elő: ha két felcserélt szomszéd különbsége 5.",
+        "swap": "Miért nem adjuk egyszerűen össze a számjegyeket? Mert akkor egyetlen csere sem tűnne fel: az összeg ugyanaz maradna. Az egyszer és háromszor számítással a csere a két számjegy különbségének kétszeresével tolja el. Így 90 párból 80 feltűnik. A többi tíznek 5 a különbsége, mint a 3-nak és a 8-nak a toll számában.",
+        "where": "A pénztár így tudja, hogy valami nem stimmel, de azt nem, hogy hol. A tizenhárom hely mindegyikén pontosan egy másik számjegy van, amellyel az összeg kijönne. Hogy az ellenőrző jegyek hogyan árulhatják el a helyet is, azt „A hiba, amely elárulja magát” című oldal mutatja meg."
+      },
+      "model": {
+        "intro": "Egy cikkszám (EAN, ma GTIN-13) tizenhárom számjegyű. Tizenkettő a terméket jelöli, a tizenharmadik az ellenőrző számjegy.",
+        "sum": "A számjegyek felváltva egyszer és háromszor számítanak, az utolsó egyszer. Együtt a tíz többszörösét kell adniuk. A tollnál az első tizenkettő 89-et ad, tehát az utolsó számjegy 1.",
+        "digit": "Egy d-vel elhibázott számjegy d-vel vagy 3d-vel tolja el az összeget. Ha d 1 és 9 között van, fölfelé vagy lefelé, ez sohasem a tíz többszöröse.",
+        "swap": "Ha két szomszéd, a és b felcserélődik, az egyik kétszerrel többet, a másik kétszerrel kevesebbet számít. Ez pontosan akkor a tíz többszöröse, ha a és b egyforma, vagy a különbségük 5. Két számjegy, amelyek között egy harmadik áll, ugyanannyiszor számít. Ha ezeket cserélik fel, a szabály sohasem veszi észre.",
+        "two": "Ha két tetszőleges számjegy hibás, a két eltolódás kiolthatja egymást. Ez kilenc ilyen hibából egynél történik meg. A teljesen véletlenül beütött számok közül tízből egy csúszik át.",
+        "often": "A szabály a leggyakoribb hibákat célozza. Jacobus Verhoeff az 1969-es munkájához több mint 12 000 hibát sorolt be hatjegyű számokban. 79 %-uknál egyetlen számjegy volt hibás, 10 %-uknál két szomszéd volt felcserélve.",
+        "bars": "A vonalkód 95 egyforma széles, sötét vagy világos sávból áll. A két végén és középen állandó jelek vannak. Köztük minden számjegyhez hét sáv tartozik: két sötét vonal és két világos köz. A bal félben minden számjegynek két mintája van: az A mintában páratlan, a B mintában páros számú sötét sáv van. Jobbra egy harmadik érvényes, a C: az A minta, a világos és a sötét felcserélve.",
+        "first": "Így tizenkét számjegynek vannak saját vonalai. Az első a bal oldali minták megválasztásában rejtőzik: a toll 4-esét ABAABB jelöli. A 0-nál balra csupa A áll, mint a tizenkét jegyű amerikai vonalkódban. A bal szélen mindig A, a jobb szélen mindig C áll. Ebből ismeri fel a leolvasó, ha fejjel lefelé olvassa a számot."
+      },
+      "computed": {
+        "all": "Az oldal nem becsüli az arányokat. Minden szabálynál minden helyen végigveszi az összes hibát: 90-féleképpen lehet egy számjegyet másikra cserélni, és 90-féleképpen lehet két különböző szomszédot felcserélni. A többi számjegy közömbös, mert csak az számít, mennyivel tolódik el az összeg.",
+        "isbn": "A könyveknek régen tízjegyű számuk volt. A helyek 10-szer, 9-szer és így tovább számítanak, és az összegnek a tizenegy többszörösének kell lennie. A tizenegy prímszám, és nincs két hely, amely ugyanannyiszor számítana. Ezért minden egyes hibás számjegy feltűnik, és két számjegy minden felcserélése is. Az ára: az utolsó helynek néha tízet kell érnie, és akkor ott egy X áll.",
+        "iban": "Az IBAN első négy jele a végére kerül, a betűkből pedig számok lesznek, az A-ból 10, a Z-ből 35. A hosszú Z számnak 97-tel osztva 1 maradékot kell adnia. A 97 is prímszám. A véletlen számok közül csak körülbelül minden 97. csúszik át, ehhez két ellenőrző számjegy kell.",
+        "luhn": "Sok kártyaszám Hans Peter Luhn, az IBM kutatója ellenőrző számjegyét viseli. Minden második számjegyet megdupláz, és a 14-ből az 1-et és a 4-et számolja. Így az 5-ös hiba is feltűnik, és a felcserélt szomszédok közül csak a 09 és a 90 marad észrevétlen.",
+        "left_out": "Kimaradtak a hiányzó és a fölös számjegyek; ezeket a hossz elárulja. A leolvasó azt is ellenőrzi, hogy maguk a vonalak illenek-e egy mintához. Az pedig, hogy az összeg kijön, csak annyit mond, hogy a szám szabályosan van felépítve: azt nem, hogy létezik, és azt sem, hogy a megfelelő csomagon áll."
+      },
+      "symbols": {
+        "S": "az összeg, amelyet a pénztár számol",
+        "x": "a tizenhárom számjegy balról jobbra",
+        "k": "egész szám",
+        "dS": "ennyivel tolja el a hiba az összeget",
+        "w": "hányszor számít a számjegy",
+        "d": "mennyivel hibás a számjegy",
+        "ab": "a két felcserélt számjegy",
+        "x10": "a tíz hely balról jobbra; az X 10-et ér",
+        "Z": "az átrendezett IBAN-ból kapott szám"
+      }
+    },
+    "checks": {
+      "cases": {
+        "barcode": {
+          "pen": {
+            "title": "A nyolcvankilenchez egy hiányzik",
+            "setting": "A toll, ahogy nyomtatták.",
+            "reads": "Az első tizenkét számjegy, 4 0 0 6 3 8 1 3 3 3 9 3, felváltva egyszer és háromszor számolva 89-et ad. A 90-hez 1 hiányzik, és ez az utolsó számjegy.",
+            "why": "Azt ellenőrzi, hogy az oldal a megfelelő számjegyeket számolja-e háromszor. Az összeget az utolsó számjeggyel együtt mutatja: 90."
+          },
+          "swap": {
+            "title": "Egy hiba, amelyet a pénztár nem lát",
+            "setting": "A könyv, a 6 és az 1 felcserélve.",
+            "reads": "Helyes sorrendben a 6 és az 1 együtt 3 · 6 + 1 = 19, felcserélve 3 · 1 + 6 = 9. Az összeg 10-zel csökken, 100-ról 90-re, és újra kijön.",
+            "why": "A szabály rését ellenőrzi: két szomszédot, amelyek különbsége 5."
+          },
+          "missed": {
+            "title": "Tíz a kilencvenből",
+            "setting": "A vonalkód szabálya.",
+            "reads": "A 100 pár közül 10-ben egyformák a számjegyek. A többi 90 közül 10-nek 5 a különbsége. Így minden kilencedik pár észrevétlen marad, 11,1 %.",
+            "why": "Az összes pár végigvételét ellenőrzi. Az oldal az észrevett részt mutatja: 88,9 %."
+          },
+          "isbn": {
+            "title": "Tizenkétszer tizenegy",
+            "setting": "A régi ISBN szabálya a 0-306-40615-2 példával.",
+            "reads": "A 0 3 0 6 4 0 6 1 5 2 számjegyek 10-szer, 9-szer, 8-szor és így tovább, végül egyszer számítanak: 0 + 27 + 0 + 42 + 24 + 0 + 24 + 3 + 10 + 2 = 132 = 12 · 11.",
+            "why": "A tízjegyű könyvszám súlyait ellenőrzi egy közzétett példán."
+          },
+          "iban": {
+            "title": "Marad egy",
+            "setting": "Az IBAN szabálya a GB82 WEST 1234 5698 7654 32 példával.",
+            "reads": "Az IBAN-ból 3214282912345698765432161182 lesz. Darabonként 97-tel osztva 70, aztán 29, aztán 24, végül 1 marad.",
+            "why": "Az átrendezést, a betűk számait és az osztást ellenőrzi egy közzétett példán, kitalált számlával."
+          },
+          "ahv": {
+            "title": "A svájci TB-szám ellenőrző jegye",
+            "setting": "A kitalált szám: 756, majd 1-től 9-ig.",
+            "reads": "7 + 15 + 6 + 3 + 2 + 9 + 4 + 15 + 6 + 21 + 8 + 27 = 123. A 130-hoz 7 hiányzik, ezért a szám 7-re végződik.",
+            "why": "Azt ellenőrzi, hogy ugyanaz a szabály a svájci társadalombiztosítási számra is kijön-e.",
+            "step": "A forrás azt mondja, hogy ez a szám érvényes EAN-13-kód, és nem számol ki példát. Az 1-től 9-ig tartó számjegyek szabadon választottak, a számítás a vonalkódé."
+          }
+        }
+      },
+      "symbols": {
+        "barcode_S12": "az első tizenkét számjegy összege, egyszer és háromszor számolva",
+        "barcode_dS": "ennyivel tolja el a csere az összeget",
+        "barcode_q": "az észrevétlen maradó felcserélt párok aránya",
+        "barcode_S10": "a tíz súlyozott hely összege",
+        "barcode_r": "a 97-tel való osztás maradéka",
+        "barcode_Z": "az átrendezett IBAN-ból kapott szám",
+        "barcode_p": "a szám utolsó számjegye"
+      }
+    }
+  }
+}

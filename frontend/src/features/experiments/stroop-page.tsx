@@ -9,6 +9,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/stroop";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { IconAction } from "./play-controls";
@@ -49,6 +50,7 @@ export function StroopPage() {
   return (
     <ExhibitFrame
       exhibit="stroop"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.stroop.at.card")}</p>

@@ -10,7 +10,7 @@ factor fits, and ``lowering`` tests that same factor on the other table. The exp
 their formulas worked by hand, never the engine's sums.
 
 There is no time loop to check: the page draws the browser port
-(``simulate/pulleys.ts``), held to this engine by ``engine-cases.json``.
+(``simulate/pulleys.ts``), held to this engine by ``simulate/cases``.
 """
 
 from __future__ import annotations

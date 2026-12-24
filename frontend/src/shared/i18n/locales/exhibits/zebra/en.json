@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "zebra": {
+      "at": {
+        "skin": "A cheetah has spots and rings on its tail, a zebra has stripes. Nobody paints them: the pattern is laid down in the embryo, a few weeks old, and grows with the animal afterwards.",
+        "play": "Here the skin is a grid of cells, a body and a tail that narrows. In every cell two substances react, and both pass to the neighbours, the inhibitor faster. Let time run: from a breath of noise, spots or stripes grow.",
+        "life": "Alan Turing proposed in 1952 that such substances lay down the patterns of living things. Whether a zebra gets its stripes this way, nobody knows; the model shows that it can."
+      },
+      "view_skin": "The skin from above, cell by cell: dark where there is much activator",
+      "view_ring": "Turing's ring of cells, each with its activator",
+      "view_trick": "How fast a wave grows, over its length",
+      "play": {
+        "title": "Let patterns grow",
+        "hint": "Let time run. Above you choose a zebra's coat or a cheetah's; the sliders change how fast the two substances spread and how much supply the inhibitor gets. “New noise” starts from another chance.",
+        "coat": "Coat",
+        "coats": {
+          "zebra": "Zebra",
+          "cheetah": "Cheetah"
+        },
+        "noise": "New noise",
+        "speeds": {
+          "slow": "slow",
+          "medium": "medium",
+          "fast": "fast"
+        },
+        "d_u": "Activator spreads, D_u",
+        "d_u_hint": "This share of the difference to a neighbouring cell passes over per time unit. The mark is 0.25.",
+        "d_v": "Inhibitor spreads, D_v",
+        "d_v_hint": "Logarithmic. A pattern grows only where the inhibitor spreads faster than the activator by more than the threshold. The mark is 5, twenty times 0.25.",
+        "supply": "Supply B",
+        "supply_hint": "This much inhibitor arrives in every cell; activator 0.05. The marks are the cheetah, 1.0, and the zebra, 1.55.",
+        "ring_cells": "Cells in the ring",
+        "ring_cells_hint": "So many cells has Turing's ring; the mark is his 20.",
+        "caption": "The skin from above, each cell a pixel: the body on the left, the tail on the right, narrowing in steps down to two cells. Dark where the activator is above its even level.",
+        "time_tile": "Time",
+        "lambda_tile": "Spacing λ* in cells",
+        "rate_tile": "Growth p*",
+        "critical_tile": "Threshold D_v/D_u",
+        "rings_tile": "Rings on the tail",
+        "peaks_tile": "Peaks in the ring",
+        "status": {
+          "none": "D_v/D_u = {{r}} is below the threshold {{c}}: every wave dies, and the skin stays even.",
+          "start": "Even, with a breath of noise. D_v/D_u = {{r}} is above the threshold {{c}}: a pattern {{l}} cells apart will grow.",
+          "growing": "{{t}} time units: the pattern grows out of the noise.",
+          "spots": "{{t}} time units: {{n}} spots on the body.",
+          "stripes": "{{t}} time units: stripes on the body.",
+          "mixed": "{{t}} time units: spots and stripes mixed.",
+          "holes": "{{t}} time units: light spots on a dark ground.",
+          "rings": "Rings at the tail's tip: {{n}}.",
+          "no_rings": "No rings at the tail's tip yet."
+        }
+      },
+      "ring": {
+        "peaks": "{{n}} peaks",
+        "rule": "N/λ* = {{x}}",
+        "none": "no pattern",
+        "caption": "Turing's ring of cells, each with two neighbours, from the same substances: a stroke outwards where the activator is above its even level. In the middle the peaks and Turing's rule, the cells divided by the chemical wave-length.",
+        "even": "still even"
+      },
+      "trick": {
+        "axis_lambda": "Wave-length λ in cells",
+        "axis_rate": "Growth p per time unit, root scale",
+        "yours": "Your setting, D_v/D_u = {{r}}",
+        "even": "equally fast: every wave dies",
+        "caption": "How fast a wave grows, over its length: with your setting (solid) and with an inhibitor no faster than the activator (dashed). Where the curve is above naught the waves grow (shaded); the large dot is the fastest, the chemical wave-length. The small dots are the waves that fit Turing's ring exactly. The vertical axis grows with the root of p, upwards and downwards, so that the small growth stays in sight beside the fast decay."
+      },
+      "model": {
+        "intro": "A pattern out of nothing needs two things: a substance that multiplies itself, and an opponent that spreads faster. The model is Schnakenberg's reaction, which Maini and others take as an example of Turing's idea, in a skin of cells as Turing imagined it.",
+        "reaction": "The activator u is supplied at the rate A and decays; two u and one v make a third u. So the activator multiplies itself and uses up the inhibitor v, which is supplied at the rate B. Time is counted in the activator's lifetime.",
+        "reaction_numbers": "The page takes A = 0.05, for the zebra B = 1.55, for the cheetah 1.0. Even, they stay at u* = A + B and v* = B/(A + B)², for the zebra 1.6 and 0.605. Without spreading this is stable: every small disturbance dies away.",
+        "cells": "Every cell trades both substances with its four neighbours, per time unit the share of the difference D_u and D_v say: Turing's ring of cells, laid flat. Nothing is lost at the skin's edge.",
+        "cells_numbers": "The skin has 1610 cells, 1404 in the body and 206 in the tail, which narrows in steps from 8 to 2 cells. The page takes D_u = 0.25 and D_v = 5: the inhibitor spreads twenty times as fast.",
+        "wave": "A faint pattern of waves of length λ grows or fades at the rate p, the larger root of this equation (Turing's 6.8). The numbers f_u to g_v say how the reaction answers a small change of u and v.",
+        "wave_numbers": "For the zebra f_u = 0.9375, f_v = 2.56, g_u = −1.9375 and g_v = −2.56. The wave of 4.83 cells grows fastest, at 0.073 per time unit; all between 3.57 and 6.51 cells grow.",
+        "turing": "Turing's condition: a pattern grows only if the inhibitor spreads enough faster than the activator. Where the activator increases, it uses up the inhibitor; that flows in quickly from around and is then missing there, so no activator can grow nearby.",
+        "turing_numbers": "For the zebra D_v must be more than 16.66 times D_u, for the cheetah 7.63 times. At twenty times there is a pattern up to B = 1.71, none above. If both spread equally fast, every wave dies, the slowest at −0.81 per time unit.",
+        "ring": "On a ring the waves have to fit in whole. Turing: the number of peaks is about the circumference divided by the chemical wave-length λ*, and always one of the two nearest whole numbers.",
+        "ring_numbers": "Turing's 20 cells give 20/4.83 = 4.14 for the zebra, and 4 peaks grow; 40 cells give 8.28 and 8 peaks.",
+        "tail": "A strip w cells wide with closed edges carries waves across it only with q at least 4 sin²(π/(2w)). If that is above the largest q that still grows, nothing can grow across, and the pattern can only run across the strip: rings. Woolley, Baker and Maini: as the domain shrinks, spots turn into stripes; the cheetah's tail shows it.",
+        "tail_numbers": "For the zebra waves grow up to q₊ = 2.38: narrower than 1.79 cells nothing grows across, for the cheetah narrower than 1.45. Where the tail is 2 cells wide, the wave across has q = 2 and grows more slowly than the fastest along it. After 150 time units the zebra carries 6 rings, already where its tail is 4 cells wide; the cheetah after 40 time units 45 spots and 3 rings at its tip, 2 cells wide."
+      },
+      "computed": {
+        "system": "The skin is a system of 3220 first-order differential equations, two for each of its 1610 cells; Turing's ring has two for each of its cells. Everything starts even, each cell disturbed by up to a hundredth.",
+        "step": "A step after Euler: the new value is the old one plus Δt times the change. A missing neighbour at the edge is the cell itself and adds nothing. Δt is a fifth of what the spreading allows, at most 0.05; for the zebra and the cheetah 0.04.",
+        "noise": "The noise is drawn from Mulberry32, a random generator in 32-bit whole numbers that the browser computes exactly alike: the same chance gives the same pattern. The steps need only sums and products, so the page's numbers agree with the server's to the last bit.",
+        "pattern": "What the skin shows: a cell is dark where u is above u*. A spot is a dark patch no larger than λ*². If three quarters of the body's dark area lie in spots, it carries spots; if no more than a quarter of the dark and of the light does, stripes. A ring is a run of the tail's columns dark from edge to edge, counted from the tip back to the first mixed column. Even means: nowhere more than 5 % away from u*.",
+        "cost": "The zebra needs 3750 steps to 150 time units, the cheetah 1000 to 40: its fastest wave grows four and a half times as fast. The server computes at most two million cell steps at once.",
+        "left_out": "Left out: the skin's growth; that body and tail are tubes, not flat sheets; the square grid favours its two axes a little.",
+        "living": "Where a living thing is more than the model: for the zebra the two substances are not known. In the zebrafish Nakamasu and others found pigment cells that push each other out nearby and support each other from afar, as Turing's condition requires. In mammals the coat is laid down in the embryo and afterwards only grows along (Kondo and Asai). And the lemur has a plain body and a ringed tail, the opposite of what the model expects."
+      },
+      "sweet": {
+        "trick": "The trick is the inhibitor's head start. Where the activator grows a little, it uses up inhibitor there; because the inhibitor spreads fast, it flows in from around and is then missing there. So the peak grows, and none can grow next to it. Short waves are smoothed by the spreading, long ones are like the even skin, which is stable: in between one length grows fastest, and it sets the spacing of the spots and stripes.",
+        "numbers": "For the zebra the waves between 3.57 and 6.51 cells grow, the fastest at 4.83 cells. If the inhibitor spreads no faster than the activator, the whole curve lies below naught."
+      },
+      "symbols": {
+        "u": "activator, amount in a cell",
+        "v": "inhibitor, amount in a cell",
+        "AB": "supply of activator and inhibitor",
+        "t": "time, in the activator's lifetime",
+        "uk": "activator and inhibitor in cell k",
+        "j": "the four neighbouring cells of k",
+        "D": "spreading of activator and inhibitor: share of the difference per time unit",
+        "p": "growth rate of the wave, per time unit",
+        "q": "how strongly the wave changes from cell to cell",
+        "lambda": "length of the wave, in cells",
+        "rates": "how the reaction of u and v answers small changes of u and v, per time unit",
+        "n": "peaks in the ring",
+        "N": "cells in the ring",
+        "lambda_star": "chemical wave-length, the fastest, in cells",
+        "w": "width of the strip, in cells",
+        "q_top": "the largest q that still grows",
+        "u_new": "activator in cell k after the step",
+        "neighbours": "activator in the four neighbouring cells",
+        "dt": "step, in time units"
+      }
+    },
+    "checks": {
+      "cases": {
+        "zebra": {
+          "still": {
+            "title": "Equally fast: the skin stays plain",
+            "setting": "The zebra, but the inhibitor spreads as slowly as the activator: D_u = D_v = 0.25; Turing's ring of 20 cells, 40 time units.",
+            "reads": "Khudhair, Zhang and Fukawa: the even state is u = b = A + B; it is stable if tr J < 0 and det J > 0. For a pattern to grow, the inhibitor must spread faster.",
+            "why": "Checks that without the inhibitor's head start no pattern grows. Every wave dies, the slowest at −0.81 per time unit; after 40 time units every cell of the ring is at u = 1.6, but for rounding."
+          },
+          "critical": {
+            "title": "The zebra's threshold: 16.665",
+            "setting": "The zebra: A = 0.05 and B = 1.55, with Khudhair and others a = 1.5 and b = 1.6.",
+            "reads": "Khudhair, Zhang and Fukawa: a pattern grows from a_cr = b²r(br + 2), with r = √(D_u/D_v).",
+            "why": "Checks the threshold the page shows against the source's formula. b³r² + 2b²r = a gives r = 0.245 and D_v/D_u = 1/r² = 16.665, as on the page."
+          },
+          "fastest": {
+            "title": "The cheetah's chemical wave-length: 5.967 cells",
+            "setting": "The cheetah: B = 1.0, D_u = 0.25, D_v = 5.",
+            "reads": "Turing: the chemical wave-length is the one where the instability is largest, the wave whose larger root of (6.8) is largest.",
+            "why": "Checks the spacing the page shows against a reckoning of its own. Turing's equation, searched wave by wave a thousandth and then a ten-millionth of a cell apart, has its largest root at 5.9671 cells."
+          },
+          "growth": {
+            "title": "A wave in the ring grows as Turing says",
+            "setting": "The zebra; Turing's ring of 20 cells with exactly one wave of 4 crests, 60 time units.",
+            "reads": "Turing (6.8): the wave s on a ring of N cells grows at the larger root p of (p − a + 4μ sin²(πs/N))(p − d + 4ν sin²(πs/N)) = bc.",
+            "why": "Checks the page's steps against the theory. For s = 4 and N = 20 the equation gives 0.07220 per time unit, the steps 0.07210: Euler grows by 1 + 0.04·p a step instead of e^(0.04·p), 0.14 % slow. Allowed are 0.5 %."
+          },
+          "ring": {
+            "title": "Turing's rule: 40 cells, 8 peaks",
+            "setting": "The zebra; Turing's ring of 40 cells, 200 time units.",
+            "reads": "Turing: the number of peaks is about the circumference divided by the chemical wave-length, and always one of the two nearest whole numbers.",
+            "why": "Checks the ring's pattern against Turing's rule. 40 cells over 4.833 are 8.28; the page's ring has 8 peaks, 3.3 % fewer. Allowed is one of the two nearest whole numbers: at most 1 in 8.28, 12 %."
+          },
+          "tail": {
+            "title": "How narrow a tail must be for rings: 1.785 cells",
+            "setting": "The zebra: A = 0.05, B = 1.55, D_u = 0.25, D_v = 5.",
+            "reads": "Woolley, Baker and Maini, (16) and (20): waves grow between k₋ and k₊; in a domain of length L only the waves m with Lk₋/π < m < Lk₊/π. As the domain shrinks, spots turn into stripes.",
+            "why": "Derived for cells. Across a strip of w cells the longest wave has q = 4 sin²(π/(2w)), as on Turing's ring 4 sin²(πs/N); if that is above k₊² = 2.38, nothing grows across. That gives 1.785 cells, as on the page.",
+            "step": "No source gives the formula for cells. Woolley's waves across a domain w wide with closed edges are cos(mπx/w); on w cells the longest of them is cos(π(j + ½)/w), and the cells feel it as Turing's ring feels its waves, with 4 sin²(π/(2w)) instead of (π/w)². If that is larger than k₊², no wave grows across."
+          }
+        }
+      },
+      "symbols": {
+        "zebra_ur": "activator in cell r of the ring",
+        "zebra_ueven": "even level of the activator",
+        "zebra_AB": "supply of activator and inhibitor",
+        "zebra_D": "spreading of activator and inhibitor, per time unit",
+        "zebra_ab": "a = B − A and b = B + A, as Khudhair and others write them",
+        "zebra_r": "root of D_u/D_v",
+        "zebra_p": "growth rate of the wave, per time unit",
+        "zebra_lambda": "length of the wave in cells; λ* the fastest",
+        "zebra_rates": "how the reaction answers small changes, Turing's a, b, c and d",
+        "zebra_s": "crests of the wave round the ring",
+        "zebra_N": "cells in the ring",
+        "zebra_n": "peaks in the ring",
+        "zebra_w": "width of the strip, in cells",
+        "zebra_k": "limits of the growing waves; k² stands for q"
+      }
+    }
+  }
+}

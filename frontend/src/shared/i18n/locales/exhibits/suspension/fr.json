@@ -1,0 +1,152 @@
+{
+  "experiments": {
+    "suspension": {
+      "at": {
+        "rope": "Une corde pend entre deux poteaux de même hauteur. Elle ne porte d’abord qu’elle-même, comme un collier entre deux doigts.",
+        "road": "Vous y accrochez une route horizontale, d’abord légère, puis lourde. La corde change de courbe. Deux lignes pointillées montrent entre quelles courbes elle se déplace."
+      },
+      "view_scene": "Une corde entre deux poteaux avec une route accrochée et, en pointillés, la chaînette et la parabole",
+      "view_gap": "L’écart entre la corde et la parabole, fortement agrandi",
+      "view_chart": "Le plus grand écart entre les deux courbes selon la flèche",
+      "play": {
+        "title": "Accrochez la route",
+        "hint": "Déplacez le premier curseur de 0 à 100 % et observez l’anneau sur la corde. Tendez ensuite la corde plus à plat.",
+        "chain": "Chaîne",
+        "gate": "Golden Gate",
+        "caption": "À l’échelle, sauf la route et l’épaisseur de la corde. L’anneau est à mi-chemin entre le milieu et le poteau. Les trois courbes ont la même portée et la même flèche.",
+        "gap_caption": "Ici, la parabole est redressée et seul l’écart vertical est agrandi. Au milieu et aux poteaux, il est nul.",
+        "road": "Part de la route dans le poids",
+        "road_hint": "Par mètre, mesuré au milieu. 0 % : la corde seule. 100 % : une corde sans poids propre. Golden Gate : 77 %.",
+        "sag": "Flèche, part de la portée",
+        "sag_hint": "De combien le milieu pend sous le haut des poteaux. La corde est allongée ou raccourcie en conséquence.",
+        "span": "Portée",
+        "span_hint": "La distance entre les poteaux. Elle change la taille, pas la forme.",
+        "load": "Poids par mètre",
+        "load_hint": "Corde et route ensemble, au milieu. 0,01 kN/m correspond à environ un kilogramme par mètre. Cela change la traction, pas la forme.",
+        "halfway": "Hauteur à l’anneau, part de la flèche",
+        "gap": "Plus grand écart avec la parabole",
+        "middle": "Traction au milieu",
+        "tower": "Traction au poteau",
+        "weight": "Poids suspendu entre les poteaux",
+        "times": "Traction au poteau sur le poids",
+        "length": "Longueur de la corde",
+        "status": {
+          "tiny": "moins de 0,1 mm",
+          "chain": "La corde seule pend selon la chaînette. À l’anneau, elle est à {{half}} % de la flèche au-dessus de son point le plus bas ; une parabole y serait à {{quarter}} %.",
+          "parabola": "La corde ne pèse rien, seule la route pèse : elle pend selon la parabole, à l’anneau exactement à {{half}} % de la flèche. Une corde seule pendrait jusqu’à {{chain}} plus bas.",
+          "between": "Corde et route pèsent toutes deux : la corde pend entre les deux courbes, à l’anneau à {{half}} % de la flèche. Son plus grand écart avec la parabole : {{gap}} ; pour une corde seule : {{chain}}.",
+          "flat": "Aussi tendue, les deux courbes sont presque identiques, avec ou sans route. Plus grand écart d’une corde seule avec la parabole : {{chain}}. En revanche, la traction est grande."
+        }
+      },
+      "scene": {
+        "sizes": "portée {{span}}, flèche {{sag}}",
+        "chain": "Chaînette",
+        "parabola": "Parabole",
+        "magnified": "Écart avec la parabole, agrandi {{times}} fois",
+        "under": "Corde seule : {{chain}} · cette corde : {{rope}}"
+      },
+      "chart": {
+        "gap": "écart en % de la flèche",
+        "sag": "flèche en % de la portée",
+        "caption": "De combien la corde pend au plus sous la parabole : en tirets la corde seule, en trait large la corde ci-dessus avec sa route, le point votre réglage. La ligne verticale marque la flèche du pont du Golden Gate."
+      },
+      "model": {
+        "intro": "Une corde ne peut tirer que dans sa propre direction. Au milieu, elle tire à l’horizontale, et cette traction horizontale H est la même partout dans la corde. Vers l’extérieur, il y a toujours plus de poids à retenir. La corde devient donc de plus en plus raide.",
+        "slope": "La pente de la corde en un point est le poids suspendu entre ce point et le milieu, divisé par la traction horizontale.",
+        "chain_intro": "Une corde seule ne porte qu’elle-même. Son poids est réparti uniformément le long de la corde. Là où elle est raide, un mètre de largeur contient plus de corde, donc plus de poids. On obtient la chaînette :",
+        "chain": "La hauteur au-dessus du point le plus bas suit le cosinus hyperbolique. La longueur a dit à quel point la corde est tendue : un morceau de corde de cette longueur pèse autant que la traction au milieu.",
+        "road_intro": "Une route horizontale pèse autant sur chaque mètre de largeur, quelle que soit la pente de la corde au-dessus. Si seul son poids compte, la pente croît régulièrement et l’on obtient une parabole :",
+        "parabola": "La hauteur croît avec le carré de la distance au milieu. À mi-chemin du poteau, elle vaut donc un quart de la flèche.",
+        "history": "Galilée écrivit en 1638 qu’une corde suspendue n’est qu’approximativement une parabole, d’autant mieux qu’elle est plus plate. Joachim Jungius prouva qu’elle n’en est pas une ; ce fut imprimé en 1669, après sa mort. Leibniz, Huygens et Jean Bernoulli trouvèrent l’équation en 1691.",
+        "arch": "Renversée, la chaînette montre à un arc de pierre la bonne forme :"
+      },
+      "computed": {
+        "both": "Corde et route ensemble : sur un mètre de largeur s’exercent le poids de la route et celui de la corde qui s’y trouve en pente. Leur somme, divisée par la traction horizontale, donne l’accroissement de la pente.",
+        "solved": "Cette ligne est déduite de l’équilibre des forces ; la source dit seulement que la courbe se situe entre la chaînette et la parabole. La page calcule la largeur, la hauteur et la longueur de corde comme des sommes depuis le point le plus bas, et cherche par dichotomie la pente au poteau pour laquelle portée et flèche sont justes. Il n’y a pas de pas de temps : la corde est au repos.",
+        "bridge": "Les chiffres du pont du Golden Gate figurent dans un chapitre de manuel publié par le district du pont : 1280 m de portée, 144 m de flèche, 330 kN de route par mètre, répartis sur deux câbles, et 48,7 kN de câble par mètre. La page prend ce dernier chiffre pour le poids d’un des deux câbles ; les 22 200 tonnes que le district indique pour les deux avec suspentes et accessoires donnent presque la même valeur.",
+        "left_out": "Sont négligés : l’allongement et la raideur de la corde, le poids des suspentes, la rigidité de la route, le vent et des poteaux de hauteurs différentes. Sur cette page, la flèche reste la même quand on ajoute la route. Une chaîne de longueur fixe céderait : dans ce modèle, la chaîne du départ descendrait de 1,60 à 1,64 m si seule la route comptait."
+      },
+      "sweet": {
+        "answer": "Tout dépend de l’endroit où se trouve le poids. S’il est réparti uniformément le long de la corde, elle pend selon la chaînette. S’il est réparti uniformément le long de la route, elle pend selon la parabole. Si les deux pèsent, la courbe est entre les deux.",
+        "halfway": "Une règle suffit pour les distinguer. Mesurez la hauteur à mi-chemin entre le milieu et le poteau : la parabole y est toujours à un quart exactement de la flèche, la chaîne plus bas. Pour la chaîne du départ, c’est 19 %. Si elle est plus plate, la différence devient petite : si elle quitte le poteau à 45 degrés, elle s’écarte dans ce modèle de la parabole d’au plus 1,6 % de la flèche.",
+        "gate": "Au pont du Golden Gate, la route pèse plus de trois fois autant que les câbles. Dans ce modèle, un câble pend donc au plus 13 cm sous la parabole, sur 1280 m de portée ; pour un câble seul, ce serait 58 cm. Le vrai pont bouge bien davantage : son milieu peut descendre de 3,3 m quand il est pleinement chargé et chaud.",
+        "straight": "Une corde n’est jamais tout à fait droite, si fort que l’on tire. Seule l’inclinaison aux extrémités porte son poids ; une corde droite n’en aurait aucune. Pour une flèche de 1 % de la portée, la traction vaut déjà 12,5 fois tout le poids, et pour une flèche moitié moindre elle double encore. Pour la route seule :",
+        "pull": "La traction au milieu croît avec le carré de la portée et à l’inverse de la flèche. C’est pourquoi les tours d’un long pont suspendu sont si hautes : elles laissent de la flèche au câble.",
+        "capstan": "Ici aussi, il s’agit de la traction dans une corde, mais avec frottement :"
+      },
+      "symbols": {
+        "slope": "la pente de la corde",
+        "hanging": "le poids suspendu entre le milieu et le point x",
+        "H": "la traction horizontale, qui est aussi celle du milieu",
+        "y": "la hauteur au-dessus du point le plus bas",
+        "x": "la distance horizontale au milieu",
+        "cosh": "le cosinus hyperbolique : la moyenne de e^u et e^(−u)",
+        "a": "la longueur de corde qui pèse autant que la traction au milieu",
+        "rope": "le poids de la corde par mètre de corde",
+        "p": "le poids de la route par mètre de largeur",
+        "f": "la flèche",
+        "L": "la portée",
+        "bend": "l’accroissement de la pente par mètre de largeur"
+      }
+    },
+    "checks": {
+      "cases": {
+        "suspension": {
+          "length": {
+            "title": "Une chaîne avec a = 1 m : 2,35 m de long",
+            "setting": "Poteaux à 2 m, flèche de 0,543 m, sans route.",
+            "reads": "La longueur de la chaîne entre les poteaux.",
+            "why": "Vérifie la chaînette : la page ne connaît que la portée et la flèche et doit trouver la même longueur que la formule de la source."
+          },
+          "hook": {
+            "title": "La traction au crochet d’une chaîne : 18,8 N",
+            "setting": "Poteaux à 2 m, flèche de 1,38 m, 10 N par mètre de chaîne, sans route.",
+            "reads": "La traction de la chaîne au poteau.",
+            "why": "Vérifie la traction à l’endroit le plus raide, où elle est la plus grande."
+          },
+          "halfway": {
+            "title": "Golden Gate, à mi-chemin de la tour : un quart",
+            "setting": "Portée de 1280 m, flèche de 143 m comme dans le tableau de la source, seulement le poids de la route.",
+            "reads": "La hauteur du câble à 320 m du milieu, en part de la flèche : 35,8 sur 143 m.",
+            "why": "Vérifie le quart auquel on reconnaît la parabole. Les hauteurs du tableau sont arrondies à 0,1 m ; d’où la tolérance."
+          },
+          "gate": {
+            "title": "Golden Gate, traction au milieu : 237 MN",
+            "setting": "Portée de 1280 m, flèche de 144 m, 165 kN de route par mètre et par câble, câble sans poids.",
+            "reads": "La traction horizontale au milieu d’un câble.",
+            "why": "Vérifie la traction sur un vrai pont. La source calcule avec des tronçons droits de 160 m au lieu d’un câble lisse ; la page est donc 0,8 % en dessous."
+          },
+          "heavy": {
+            "title": "Golden Gate avec le poids du câble : 305 MN",
+            "setting": "Comme avant, plus 48,7 kN de câble par mètre : 77 % de route, 213,7 kN par mètre en tout.",
+            "reads": "La traction au milieu d’un câble quand le câble pèse aussi.",
+            "why": "Vérifie par une autre voie la courbe entre chaînette et parabole, pour laquelle il n’y a pas de formule simple.",
+            "step": "La source dit seulement que la courbe est entre les deux. Le calcul à la main part du milieu vers l’extérieur en 400 pas. À chaque pas, la pente croît du poids de la corde et de la route divisé par la traction. La traction est encadrée par dichotomie jusqu’à ce que le câble arrive exactement 144 m plus haut après 640 m."
+          },
+          "flat": {
+            "title": "Presque droite : 12,5 fois le poids",
+            "setting": "Poteaux à 2 m, flèche de 2 cm, seulement le poids de la route.",
+            "reads": "La traction au poteau divisée par tout le poids.",
+            "why": "Vérifie pourquoi une corde n’est jamais droite : moins elle pend, plus elle doit tirer.",
+            "step": "La parabole de la source donne la traction au milieu : le poids fois L/(8f), ici 2 m sur 16 cm, soit 12,5. Au poteau s’ajoute à la verticale la moitié du poids. Ensemble, d’après Pythagore, 12,51."
+          }
+        }
+      },
+      "symbols": {
+        "suspension_a": "la longueur de corde qui pèse autant que la traction au milieu",
+        "suspension_L": "la portée",
+        "suspension_f": "la flèche",
+        "suspension_H": "la traction horizontale, qui est aussi celle du milieu",
+        "suspension_p": "le poids de la route par mètre de largeur",
+        "suspension_slope": "la pente de la corde",
+        "suspension_bend": "l’accroissement de la pente par mètre de largeur",
+        "suspension_rope": "le poids de la corde par mètre de corde",
+        "suspension_s": "la longueur de la corde",
+        "suspension_T": "la traction au poteau",
+        "suspension_q_rope": "le poids par mètre de corde, 10 N/m",
+        "suspension_y_half": "la hauteur à mi-chemin de la tour, au-dessus du point le plus bas",
+        "suspension_W": "tout le poids entre les poteaux"
+      }
+    }
+  }
+}

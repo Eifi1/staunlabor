@@ -1,0 +1,182 @@
+{
+  "experiments": {
+    "doors": {
+      "at": {
+        "doors": "Tres puertas cerradas. Detrás de una hay un coche; detrás de cada una de las otras dos, una cabra. Usted elige una puerta; de momento sigue cerrada.",
+        "host": "El presentador sabe dónde está el coche. Abre una de las otras dos puertas, siempre una con una cabra detrás, y pregunta: ¿quiere cambiar a la otra puerta cerrada?",
+        "question": "Quedan dos puertas. ¿Quedarse o cambiar, o es al cincuenta por ciento?"
+      },
+      "view": "Las puertas en fila, numeradas desde 1: cerradas, o abiertas con una cabra o el coche detrás; su primera elección marcada bajo su puerta",
+      "door_closed": "Puerta {{door}}, cerrada",
+      "door_mine": "Puerta {{door}}, su elección, cerrada",
+      "door_goat": "Puerta {{door}}: una cabra",
+      "door_car": "Puerta {{door}}: el coche",
+      "mine": "Su elección",
+      "play": {
+        "title": "Elija una puerta",
+        "hint": "Haga clic en una puerta. El presentador abre otra. Después haga clic de nuevo en su puerta para quedarse, o en otra puerta cerrada para cambiar, o use los botones: «Cambiar» va a la otra puerta cerrada y, donde quedan varias, a una de ellas al azar. Elija cuántas puertas hay, cuántas abre el presentador y si sabe dónde está el coche.",
+        "stay": "Quedarse",
+        "switch": "Cambiar",
+        "new": "Nueva partida",
+        "caption": "Partida {{game}}. Esquemático.",
+        "pick": "Elija una puerta.",
+        "shown_door": "Eligió la puerta {{pick}}. El presentador abre la puerta {{opened}}: una cabra. ¿Se queda con la puerta {{pick}} o cambia?",
+        "shown_doors": "Eligió la puerta {{pick}}. El presentador abre las puertas {{opened}}: cabras. ¿Se queda con la puerta {{pick}} o cambia?",
+        "void_door": "Eligió la puerta {{pick}}. El presentador abre al azar la puerta {{opened}} y muestra el coche. Esta partida no cuenta.",
+        "void_doors": "Eligió la puerta {{pick}}. El presentador abre al azar las puertas {{opened}} y muestra el coche. Esta partida no cuenta.",
+        "won_stay": "Se quedó con la puerta {{door}}: ¡el coche!",
+        "lost_stay": "Se quedó con la puerta {{door}}: una cabra. El coche estaba detrás de la puerta {{car}}.",
+        "won_switch": "Cambió a la puerta {{door}}: ¡el coche!",
+        "lost_switch": "Cambió a la puerta {{door}}: una cabra. El coche estaba detrás de la puerta {{car}}."
+      },
+      "setting": {
+        "doors": "Puertas",
+        "opened": "El presentador abre",
+        "one": "Una puerta",
+        "all": "Todas menos una",
+        "host": "El presentador",
+        "knows": "Lo sabe",
+        "random": "Abre al azar"
+      },
+      "tally": {
+        "stayed": "Se quedó",
+        "stay_won": "Ganadas quedándose",
+        "switched": "Cambió",
+        "switch_won": "Ganadas cambiando",
+        "void": "Coche mostrado, no cuenta"
+      },
+      "many": {
+        "title": "Muchas partidas",
+        "hint": "Juegue cien o mil partidas con un clic. Cada partida se cuenta de las dos maneras: quedarse gana si el coche está detrás de la primera elección; cambiar, si está detrás de la puerta a la que se cambia. «Nuevas partidas» empieza de nuevo con otros números aleatorios; las mismas partidas salen siempre igual.",
+        "play": "Jugar {{batch}} partidas, cada una contada para ambas estrategias",
+        "new": "Nuevas partidas",
+        "expected": "En trazos en el gráfico: las probabilidades de que quedarse y cambiar ganen, contadas exactamente sobre todas las partidas.",
+        "expected_random": "En trazos en el gráfico: las probabilidades de que quedarse y cambiar ganen, contadas exactamente sobre las partidas en las que el presentador solo muestra cabras. Las partidas en las que muestra el coche no cuentan."
+      },
+      "figures": {
+        "games": "Partidas N",
+        "counted": "Contadas, solo cabras",
+        "stay": "Quedarse ganó (%)",
+        "switch": "Cambiar ganó (%)",
+        "p_stay": "Probabilidad quedarse (%)",
+        "p_switch": "Probabilidad cambiar (%)",
+        "error": "Error estándar, cambiar (puntos)"
+      },
+      "chart": {
+        "hint": "Serie {{run}}: la parte de las partidas que han ganado quedarse y cambiar, tras cada partida, frente al número de partidas (logarítmico). Una vez revelada la respuesta: sus probabilidades, en trazos.",
+        "stay": "Quedarse",
+        "switch": "Cambiar",
+        "p_stay": "p quedarse",
+        "p_switch": "p cambiar",
+        "games": "Partidas N",
+        "value": "Ganadas (%)"
+      },
+      "model": {
+        "intro": "Una partida: el coche está detrás de cada puerta con la misma frecuencia, y su primera elección puede ser cualquier puerta con la misma probabilidad. El presentador sabe dónde está el coche; siempre abre una puerta que usted no eligió con una cabra detrás, y siempre ofrece el cambio. Su primera elección acierta una vez de cada tres, y nada de lo que el presentador haga después lo cambia, porque siempre puede abrir una puerta con cabra.",
+        "three": "Quedarse gana cuando su primera elección era correcta: 1/3. Los otros 2/3, la probabilidad de que el coche esté detrás de una de las puertas que no eligió, recaen enteros en la única puerta que el presentador deja cerrada.",
+        "n_doors": "Con n puertas, de las que el presentador abre k con cabras, quedarse sigue ganando 1/n; los (n − 1)/n restantes se reparten entre las n − k − 1 puertas que siguen cerradas además de la suya, y cambiar va a una de ellas (D. L. Ferguson, 1975). Con diez puertas y una abierta, cambiar gana 9/80 = 11,25 %, quedarse 10 %; con todas menos una abiertas (k = 8), cambiar gana nueve veces de cada diez.",
+        "fall": "Un presentador que no sabe dónde está el coche abre una puerta al azar. Con tres puertas muestra el coche en una partida de cada tres. Esas partidas no cuentan: la pregunta llega solo después de una cabra. Cuando por casualidad muestra una cabra, es suerte, no conocimiento.",
+        "proportion": "La regla de proporción de J. S. Rosenthal: tras lo observado, B, la probabilidad de cada puerta es proporcional a lo probable que era B con el coche detrás de esa puerta. Digamos que eligió la puerta 1 y se abrió la puerta 3 con una cabra. Un presentador que lo sabe abre la puerta 3 la mitad de las veces cuando el coche está detrás de su puerta, siempre cuando está detrás de la puerta 2 y nunca cuando está detrás de la puerta 3 (segunda línea). Un presentador que abre al azar abre la puerta 3 la mitad de las veces, y muestra una cabra salvo que el coche esté detrás (tercera línea). Cada línea nombra las puertas 1, 2 y 3 por orden: antes de la flecha, lo probable que era B; después, las probabilidades del coche.",
+        "random": "En general: un presentador que abre al azar k de las puertas que usted no eligió muestra el coche en una parte k/n de las partidas. Cuando solo muestra cabras, el coche está detrás de cada puerta cerrada con la misma frecuencia, también de la suya: quedarse y cambiar ganan por igual.",
+        "tally": "Tras N partidas, la parte ganada se dispersa en torno a su probabilidad p con el error estándar σ de la distribución binomial: al cambiar con tres puertas, en 4,7 puntos porcentuales tras 100 partidas, en 1,49 tras 1000. Pocas partidas dicen poco; mil dicen mucho."
+      },
+      "symbols": {
+        "stay": "probabilidad de que quedarse con la primera elección gane",
+        "switch": "probabilidad de que cambiar gane, a una de las otras puertas cerradas al azar",
+        "n": "número de puertas",
+        "k": "puertas que abre el presentador",
+        "a_d": "el coche está detrás de la puerta d",
+        "b": "lo observado: eligió la puerta 1, se abrió la puerta 3, una cabra",
+        "likelihood": "lo probable que era B con el coche detrás de la puerta d",
+        "proportional": "proporcional a",
+        "car": "parte de las partidas en las que el presentador muestra el coche",
+        "share": "parte ganada de las N partidas",
+        "wins": "partidas ganadas",
+        "games": "partidas jugadas y contadas",
+        "p": "probabilidad de ganar una partida",
+        "sigma": "error estándar de esa parte"
+      },
+      "computed": {
+        "system": "Aquí nada se mueve según una ecuación diferencial: la página cuenta. Cada puerta tras la que puede estar el coche y cada primera elección forman n·n pares, todos igual de probables, y cada uno se divide en el mismo número L de casos igual de probables. Cada conjunto de puertas que el presentador puede abrir ahí toma su parte de ellos, y cada puerta a la que puede ir un cambio, su parte de esa. Así, cada probabilidad es un cociente de números enteros, exacto.",
+        "cases": "L se elige para que cada parte salga entera: el presentador elige entre los conjuntos de k puertas que puede abrir; el cambio, entre las n − 1 − k puertas que siguen cerradas además de la suya.",
+        "L": "casos igual de probables por cada par de puerta del coche y primera elección",
+        "n": "número de puertas",
+        "k": "puertas que abre el presentador",
+        "random": "Las partidas vienen de un generador aleatorio con semilla (Mulberry32, con números enteros de 32 bits). La partida i toma k + 3 números a partir del lugar (k + 3)·i: la puerta del coche, la primera elección, las k puertas del presentador, cada una entre las que le quedan, y la puerta a la que va un cambio, entre las cerradas. En sus propias partidas, su clic ocupa el lugar del número de la primera elección. La misma semilla da las mismas partidas en su navegador, en el núcleo de cálculo de la página y en sus pruebas; «Nuevas partidas» toma la siguiente.",
+        "door": "Un número u elige entre m puertas, en su orden, la del lugar ⌊m·u⌋ + 1.",
+        "d": "lugar de la puerta elegida entre las m",
+        "m": "puertas entre las que se elige",
+        "u": "número del generador aleatorio, de 0 a menos de 1",
+        "check": "Las pruebas de la página enumeran cada partida una segunda vez, cada orden en que el presentador puede abrir sus puertas, en fracciones exactas, para cada ajuste de hasta siete puertas, y contrastan el recuento con las fórmulas de arriba para cada ajuste de hasta diez. Con 2000 partidas de cinco ajustes y diez semillas comprueban que cada parte queda a menos de tres errores estándar de su probabilidad. Se calcula en su navegador, con las mismas fórmulas que en el núcleo de cálculo de la página.",
+        "left_out": "Se omite: un presentador que, pudiendo elegir, prefiere una puerta (entonces la puerta que abre dice más); un presentador que ofrece el cambio solo cuando le conviene. Y el propio programa de televisión: su presentador sí abría una puerta equivocada, pero ofrecía un premio menor en efectivo en lugar de un cambio."
+      },
+      "sweet": {
+        "knows": "El truco es lo que sabe el presentador. Nunca abre la puerta del coche. Por eso, siempre que su primera elección es una cabra (dos veces de cada tres), la única puerta que deja cerrada tiene que esconder el coche. Cambiar gana exactamente las partidas que pierde su primera elección.",
+        "ten": "Con más puertas se ve claro. De diez puertas usted elige una; el presentador, que lo sabe, abre ocho, todas con cabras. Su puerta sigue ganando una vez de cada diez; la última puerta cerrada, nueve de cada diez.",
+        "chart_hint": "La probabilidad de ganar frente al número de puertas: quedarse, y cambiar cuando el presentador abre una puerta o todas menos una; y ambas, cuando abre al azar una puerta o todas menos una y por casualidad solo muestra cabras.",
+        "stay": "Quedarse",
+        "switch_one": "Cambiar, una abierta",
+        "switch_all": "Cambiar, todas menos una abiertas",
+        "random_one": "Ambas, una abierta al azar",
+        "random_all": "Ambas, todas menos una abiertas al azar",
+        "value": "Probabilidad de ganar (%)",
+        "doors": "Puertas n",
+        "figures": "{{doors}} puertas, abiertas: {{opened}}",
+        "p_stay": "Quedarse (%)",
+        "p_switch": "Cambiar (%)",
+        "p_car": "Coche mostrado (%)",
+        "fall": "Un presentador que abre al azar puede mostrar exactamente la misma cabra, y aun así significa menos. Su cabra es suerte: dice tanto de su puerta como de la otra, así que ambas siguen igual de probables, la mitad cada una con tres puertas (el «Monty Fall» de Rosenthal). No cuenta solo lo que se ve, sino cómo llegó a mostrarse."
+      }
+    },
+    "checks": {
+      "cases": {
+        "doors": {
+          "three_doors": {
+            "title": "Tres puertas, un presentador que lo sabe",
+            "setting": "Tres puertas; el presentador sabe dónde está el coche y abre una.",
+            "reads": "El coche está con 2/3 detrás de una de las dos puertas que no eligió, y la cabra del presentador no cambia eso: todo recae en la puerta que deja cerrada. Cambiar gana 1 − 1/3 = 2/3.",
+            "why": "Contrasta el recuento de la página con la respuesta clásica: de los 18 casos igual de probables en que la página divide la partida, cambiar gana 12."
+          },
+          "ten_one": {
+            "title": "Diez puertas, una abierta",
+            "setting": "Diez puertas; el presentador lo sabe y abre una.",
+            "reads": "La generalización de D. L. Ferguson: con N puertas, de las que el presentador abre p, cambiar gana (1/N)·(N − 1)/(N − p − 1). Para N = 10 y p = 1: 1/10·9/8 = 9/80.",
+            "why": "Contrasta el recuento donde cambiar aporta menos: 11,25 % frente al 10 % de quedarse. Las nueve décimas que no están en su puerta se reparten entre ocho puertas cerradas."
+          },
+          "ten_all_but_one": {
+            "title": "Diez puertas, todas menos una abiertas",
+            "setting": "Diez puertas; el presentador lo sabe y abre ocho.",
+            "reads": "Con p = N − 2 puertas abiertas, la probabilidad de Ferguson pasa a ser (N − 1)/N: 9/10 con diez puertas. El millón de puertas de Marilyn vos Savant es la misma idea: el presentador abre todas salvo la suya y otra.",
+            "why": "Contrasta el otro extremo: las ocho cabras del presentador ponen nueve décimas en la única puerta que deja cerrada."
+          },
+          "monty_fall": {
+            "title": "Un presentador que abre al azar",
+            "setting": "Tres puertas; el presentador abre una al azar.",
+            "reads": "La regla de proporción de Rosenthal: la puerta contra la que cae el presentador no muestra coche con 1, 1 y 0 si el coche está detrás de la puerta 1, 2 o 3. Las probabilidades del coche están en la misma proporción, 1/2, 1/2 y 0: cambiar gana 1/2.",
+            "why": "Contrasta que la página cuente solo las partidas en las que el presentador muestra por casualidad una cabra. Si las partidas que muestran el coche se contaran como perdidas, cambiar ganaría 1/3; como ganadas, 2/3."
+          },
+          "seeded_run": {
+            "title": "Mil partidas",
+            "setting": "Tres puertas, un presentador que lo sabe, mil partidas, semilla 1975.",
+            "reads": "Cambiar gana cada partida con p = 2/3. Por eso la parte de N partidas se dispersa en torno a p con el error estándar √(p·(1 − p)/N), 1,49 puntos porcentuales para mil partidas.",
+            "why": "Contrasta las partidas que juega la página: cambiar gana 670 de las mil, 67,0 %, 0,2 errores estándar por encima de 2/3. Se permiten tres, el 6,71 % de 2/3. Un generador aleatorio que favoreciera una puerta fallaría aquí.",
+            "step": "Las fuentes dan la media n·p y la varianza n·p·(1 − p) de la distribución binomial, y el error estándar σ/√N de una media de N valores. Una partida cuenta 1 cuando cambiar gana y 0 si no: media p, dispersión σ = √(p·(1 − p)). La parte de partidas ganadas es la media de N valores así. Solo en unas tres series de cada mil se aleja más de tres errores estándar; esa es la desviación permitida, 3·√(2/9)/√1000 dividido entre 2/3 = 6,71 %."
+          }
+        }
+      },
+      "symbols": {
+        "doors_stay": "probabilidad de que quedarse con la primera elección gane",
+        "doors_switch": "probabilidad de que cambiar gane",
+        "doors_N": "número de puertas",
+        "doors_p": "puertas que abre el presentador",
+        "doors_a_d": "el coche está detrás de la puerta d",
+        "doors_b": "la puerta contra la que cae el presentador no muestra coche",
+        "doors_share": "parte de las N partidas que ha ganado cambiar",
+        "doors_wins": "partidas que ha ganado cambiar",
+        "doors_games": "partidas jugadas",
+        "doors_chance": "probabilidad de que cambiar gane una partida",
+        "doors_error": "error estándar de la parte"
+      }
+    }
+  }
+}

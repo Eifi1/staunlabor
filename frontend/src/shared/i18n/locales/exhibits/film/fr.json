@@ -1,0 +1,122 @@
+{
+  "experiments": {
+    "film": {
+      "at": {
+        "rings": "Deux anneaux de fil de fer sont plongés ensemble dans de l’eau savonneuse puis écartés lentement. Entre eux se tend un film de savon, resserré au milieu comme une taille.",
+        "waist": "Plus les anneaux s’écartent, plus la taille s’amincit. À environ deux tiers du diamètre des anneaux, le film cède soudain : il reste un disque plat dans chaque anneau."
+      },
+      "view": "Deux anneaux vus de côté avec le film de savon entre eux ; l’anneau de droite se tire à la souris ou se déplace avec les flèches",
+      "play": {
+        "title": "Les écarter",
+        "hint": "Tirez l’anneau de droite vers la droite ou la gauche, ou sélectionnez-le avec la touche Tab et déplacez-le avec les flèches, centimètre par centimètre avec Maj. En pointillé à travers le film : sa taille.",
+        "dip": "Replonger",
+        "ring": "Anneau de droite",
+        "distance": "Distance entre les anneaux",
+        "distance_hint": "D’un centre d’anneau à l’autre.",
+        "radius": "Rayon des anneaux",
+        "radius_hint": "Les deux anneaux ont la même taille.",
+        "thin": "Montrer la forme étroite",
+        "thin_hint": "À chaque distance correspond aussi un second film, plus étroit. Il est instable : le film de savon ne le prend jamais.",
+        "caption": "Vu de côté, à l’échelle : anneaux de {{diameter}} cm de diamètre. « Replonger » rapproche à nouveau les anneaux.",
+        "least": "Le film a la plus petite aire possible : {{area}} cm² ; deux disques plats auraient {{discs}} cm².",
+        "held": "Deux disques plats auraient maintenant moins d’aire, {{discs}} cm² au lieu de {{area}} cm². Le film tient pourtant – pour l’instant.",
+        "torn": "Rompu : il reste un disque plat dans chaque anneau. Rapprochés, ils restent des disques ; replongez les anneaux."
+      },
+      "figures": {
+        "neck": "Taille (rayon)",
+        "area": "Aire du film",
+        "discs": "Deux disques",
+        "tear": "Se rompt à"
+      },
+      "model": {
+        "intro": "Un film de savon se contracte jusqu’à la plus petite aire que son bord permet : son énergie est la tension superficielle fois son aire. Entre deux anneaux égaux sur un même axe, c’est une caténoïde, une chaînette tournée autour de l’axe – la même courbe que celle de la chaîne suspendue de l’arc.",
+        "catenoid": "Le rayon du film à la distance z de sa taille ; c est le rayon de la taille.",
+        "rings": "Le film doit atteindre les deux anneaux : cela fixe la taille c – s’il y en a une.",
+        "ratio": "Avec t = h/(2c), il reste une équation pour t seul. Son membre de droite monte d’abord, puis redescend.",
+        "peak": "Il est le plus haut là où t·tanh t = 1, à t ≈ 1,1997 : là, h/R ≈ 1,3255. En dessous, deux films tiennent entre les anneaux, un large et un étroit ; au-dessus, aucun.",
+        "area": "L’aire du film, et celle des deux disques que laisse un film rompu.",
+        "two": "Le film large est stable, l’étroit ne l’est pas : poussé, il retombe vers le large ou se rompt. À la distance de rupture les deux se rejoignent ; la taille est alors réduite à 55 % du rayon des anneaux."
+      },
+      "symbols": {
+        "r": "rayon du film",
+        "z": "distance à la taille, le long de l’axe",
+        "c": "rayon de la taille",
+        "R": "rayon des anneaux",
+        "h": "distance entre les anneaux",
+        "t": "demi-distance des anneaux, en rayons de la taille",
+        "hmax": "la plus grande distance à laquelle un film avec une taille atteint les anneaux",
+        "A": "aire du film",
+        "discs": "aire des deux disques"
+      },
+      "sweet": {
+        "least": "L’astuce : le film se contracte toujours jusqu’à la plus petite aire qu’il peut atteindre. À partir de 1,055 rayon, soit 5,28 cm pour des anneaux de 5 cm, deux disques plats auraient certes moins d’aire. Mais pour y arriver, le film devrait d’abord grandir : c’est pourquoi il reste.",
+        "tear": "À partir de 1,3255 rayon, soit 6,63 cm pour des anneaux de 5 cm, plus aucun film avec une taille n’atteint les deux anneaux. La taille se resserre et le film saute dans les deux disques. Juste avant, il a un cinquième d’aire de plus qu’eux.",
+        "equal_tile": "Disques plus petits dès h/R",
+        "tear_tile": "Se rompt dès h/R",
+        "t_tile": "t avec t·tanh t = 1",
+        "seen": "Il en va de même avec de vrais films de savon : Ito et Sato (2010) ont filmé comment le saut vers les disques ne se produit pas là où ils auraient moins d’aire. Le film tient jusque peu avant la distance de rupture, puis se resserre en un instant."
+      },
+      "chart": {
+        "hint": "L’aire du film comparée à celle des deux disques, selon la distance entre les anneaux : le film large et stable, l’étroit et instable, et les disques. Là où les deux films se rejoignent, les courbes s’arrêtent : c’est là que le film se rompt.",
+        "wide": "film large (stable)",
+        "thin": "film étroit (instable)",
+        "discs": "deux disques",
+        "area": "aire / deux disques",
+        "distance": "distance / rayon de l’anneau"
+      },
+      "computed": {
+        "system": "Pour chaque distance, la page cherche t en coupant un intervalle en deux encore et encore, une fois à gauche et une fois à droite du sommet en t·tanh t = 1, et en tire la taille et l’aire. Rien ne se déroule ici dans le temps : la main impose la distance. Le calcul se fait dans votre navigateur, avec les mêmes formules que le moteur de calcul du site.",
+        "left_out": "Laissé de côté : la pesanteur, qui fait un peu fléchir un vrai film ; l’épaisseur du film, son égouttement et le fait qu’il éclate parfois avant l’heure ; le fil des anneaux, ici un trait ; et la façon dont la taille se resserre quand elle n’a plus d’appui."
+      }
+    },
+    "checks": {
+      "cases": {
+        "film": {
+          "tear": {
+            "title": "La distance de rupture",
+            "setting": "Anneaux de 5 cm de rayon, à 6,5 cm l’un de l’autre : écartez encore l’anneau de droite.",
+            "reads": "La plus grande distance à laquelle y₀ = a·cosh(x₀/a) a encore une solution est en u = coth u ; là, h/R = 2x₀/y₀ = 2·csch u.",
+            "why": "Vérifie où la page fait rompre le film : à 1,32549 rayon, à 6,6274 cm pour des anneaux de 5 cm – trouvée par dichotomie sur la réponse même de la page, non lue dans sa constante."
+          },
+          "critical_area": {
+            "title": "L’aire juste avant la rupture",
+            "setting": "Anneaux de 5 cm de rayon, à 6,6 cm, près de la distance de rupture.",
+            "reads": "À la distance de rupture, la taille est en a = R/cosh u ; la formule d’aire d’Ito et Sato y donne l’aire, comparée aux 2πR² des deux disques.",
+            "why": "Vérifie l’aire que la page donne au film là où cela compte le plus : 1,19968 fois les deux disques, le nombre u lui-même."
+          },
+          "flat": {
+            "title": "À un rayon d’écart : le film large",
+            "setting": "Anneaux de 5 cm de rayon, à 5 cm.",
+            "reads": "Pour x₀ = ½ et y₀ = 1, 1 = a·cosh(1/(2a)) a deux solutions. La plate, a = 0,8483…, a l’aire A = 5,9917… ; avec des anneaux de 5 cm, chaque aire est 25 cm² fois plus grande.",
+            "why": "Vérifie l’aire du film affichée par la page : 149,795 cm², recalculée sur l’exemple de MathWorld."
+          },
+          "deep": {
+            "title": "À un rayon d’écart : le film étroit",
+            "setting": "Anneaux de 5 cm de rayon, à 5 cm ; activez la forme étroite.",
+            "reads": "La solution profonde, a = 0,2350…, est le film étroit à la plus grande aire, A = 6,8456… : pas un minimum.",
+            "why": "Vérifie la forme étroite en pointillé de la page : sa taille de 1,1755 cm pour des anneaux de 5 cm."
+          },
+          "equal": {
+            "title": "À partir d’où deux disques auraient moins d’aire",
+            "setting": "Anneaux de 5 cm de rayon, à 5,4 cm, juste au-delà.",
+            "reads": "L’aire du film égale à celle de deux disques : u·√(u² − 1) + cosh⁻¹u − u² = 0 avec u = y₀/a ; alors h/R = 2·cosh⁻¹(u)/u.",
+            "why": "Vérifie où la page passe de « la plus petite aire possible » à « Deux disques plats auraient maintenant moins d’aire » : à 1,05539 rayon, à 5,2770 cm pour des anneaux de 5 cm."
+          }
+        }
+      },
+      "symbols": {
+        "film_u_tear": "u = x₀/a à la plus grande distance",
+        "film_u_equal": "u = y₀/a, le rayon des anneaux en rayons de la taille",
+        "film_x0": "demi-distance entre les anneaux",
+        "film_y0": "rayon des anneaux",
+        "film_R": "rayon des anneaux",
+        "film_hmax": "la plus grande distance avec un film",
+        "film_h0": "distance à laquelle film et disques ont la même aire",
+        "film_a": "rayon de la taille",
+        "film_A": "aire du film",
+        "film_S": "aire du film",
+        "film_Abar": "aire du film rapportée à celle des deux disques"
+      }
+    }
+  }
+}

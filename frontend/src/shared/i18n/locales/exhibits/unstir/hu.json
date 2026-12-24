@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "unstir": {
+      "at": {
+        "cylinders": "Két álló üveghenger, egyik a másikban, a köztük lévő 1,5 cm-es résben glicerin. A glicerinben egy csepp tinta lebeg. Egy hajtókar forgatja a belső hengert; a külső áll.",
+        "turn": "Forgassa meg a hajtókart négyszer: a csepp vékony csíkká nyúlik, amely körbetekeredik a résben, és elkevertnek látszik. Forgassa vissza négyszer: a csepp újra összeáll, majdnem olyan, mint volt.",
+        "origin": "A fizikai előadótermek klasszikusa: J. P. Heller 1960-ban „szétkeverési bemutatóként” írta le, G. I. Taylor pedig 1967-ben filmre vette."
+      },
+      "view": "A két henger felülről: a glicerin a résben, a tintacsepp pontokként, szaggatottan ott, ahová betették, és a belső henger hajtókarja",
+      "play": {
+        "title": "A hajtókar forgatása",
+        "hint": "Húzza a sárga gombot a közép körül, vagy forgasson a gombokkal: négy fordulat előre, aztán vissza a kezdethez. A nyílbillentyűk kis lépésekben forgatnak.",
+        "crank": "A belső henger hajtókarja",
+        "turns_value": "{{turns}} fordulat",
+        "forward": "Négy fordulat",
+        "back": "Vissza a kezdethez",
+        "new_drop": "Új csepp",
+        "caption": "Felülről. Szaggatottan: ahová a cseppet betették. A belső hengernél a glicerin vele forog, a külső üvegnél áll.",
+        "fast": "Az Ön tempójában a Reynolds-szám {{re}}, több mint 1: a folyadék tehetetlensége is számítana, és a modell elhanyagolja. Forgasson lassabban.",
+        "turned": "A henger elfordulása",
+        "turns_unit": "fordulat",
+        "apart": "A tinta távolsága a kiindulási helytől",
+        "reynolds": "Reynolds-szám az Ön tempójában",
+        "time": "A csepp betétele óta"
+      },
+      "change": {
+        "title": "A kiállítási tárgy módosítása",
+        "hint": "A víztől a mézig: minél hígabb a folyadék, annál gyorsabban vándorol a tinta, és annál többet számít a folyadék tehetetlensége.",
+        "viscosity": "A folyadék viszkozitása",
+        "water": "Víz",
+        "glycerine": "Glicerin",
+        "honey": "Méz",
+        "viscosity_hint": "Mennyire sűrűn folyó a folyadék. Új folyadék új cseppet kap. A sűrűség a gliceriné marad, 1261 kg/m³.",
+        "thin": "Ennél a viszkozitásnál a Reynolds-szám a kiállítási tárgy tempójában {{re}}, a Taylor-szám {{ta}}: ez már nem lassú áramlás. Az oldal modellje elhanyagolja a tehetetlenséget, és itt nem érvényes. Egy ilyen híg valódi folyadék nem térne vissza: tovább forog, amikor a kéz megáll, és 1708-as Taylor-szám fölött örvényekké tekeredik, amelyek a tintát keresztben átviszik a résen.",
+        "reynolds": "Reynolds-szám, egy fordulat 4 s alatt",
+        "minute": "A tinta vándorlása egy perc alatt",
+        "settle": "A súrlódás ennyi idő alatt jut át a résen"
+      },
+      "symbols": {
+        "v": "a folyadék sebessége a tengely körül",
+        "r": "a tengelytől mért távolság",
+        "omega": "a belső henger szögsebessége",
+        "r1": "a belső henger sugara, 3 cm",
+        "r2": "a külső üveg sugara, 4,5 cm",
+        "a": "a profil egyik állandója, a falak határozzák meg",
+        "b": "a profil másik állandója, a falak határozzák meg",
+        "phi": "mennyit fordult el a folyadék egy gyűrűje",
+        "alpha": "mennyit fordult el a belső henger",
+        "s": "a gyűrű része a henger elfordulásából: a belső falnál 1, a külsőnél 0",
+        "re": "a Reynolds-szám: tehetetlenség a súrlódással szemben",
+        "rho": "a folyadék sűrűsége",
+        "eta": "a folyadék viszkozitása",
+        "d": "a rés szélessége, 1,5 cm",
+        "x2": "annak négyzetes átlaga, mennyit távolodik el a tinta egy irányban",
+        "diffusivity": "a tinta diffúziós együtthatója",
+        "t": "az idő",
+        "kb": "a Boltzmann-állandó",
+        "temperature": "a hőmérséklet, itt 20 °C",
+        "ink": "egy tintamolekula sugara, feltételezve 0,5 nm"
+      },
+      "model": {
+        "intro": "A glicerin mindkét üvegfalhoz tapad. A belső hengernél vele forog, a külső üvegnél áll, a kettő között pedig a folyadék minden gyűrűje elcsúszik a szomszédain. Két hosszú henger között ennek az áramlásnak egyszerű profilja van, ez a körkörös Couette-áramlás:",
+        "profile": "A sebesség a belső fal sebességétől a külső falnál nullára csökken; Ω az, hogy milyen gyorsan forog a belső henger.",
+        "share": "Az r távolságban lévő gyűrű a henger elfordulásának s(r)-ed részével fordul el. A csepp közepe minden fordulat 0,352-ed részét teszi meg, belső széle 0,64-ed, külső széle 0,14-ed részét: négy fordulat a cseppet a rés két fordulatán át nyújtja szét.",
+        "back": "A rész csak attól függ, hol van a gyűrű – attól nem, milyen gyorsan vagy mikor forog a henger. Forgassa vissza a hengert oda, ahonnan indult, és minden gyűrű pontosan annyit fordul vissza, amennyit előre fordult: a csepp újra ott van.",
+        "reynolds": "Ez csak addig érvényes, amíg a súrlódás felülmúlja a folyadék tehetetlenségét: Stokes-áramlás, jóval 1 alatti Reynolds-számmal. Ekkor az áramlás azonnal követi a hengert, és nincs saját mozgása. A 4 s alatt egyszer megforgatott glicerinnél Re = 0,63, és a súrlódás 0,20 s alatt jut át a résen.",
+        "diffusion": "A visszatérést maga a tinta rontja el: molekulái véletlenszerűen vándorolnak. Glicerinben D = 3,0·10⁻¹³ m²/s, így a tinta egy perc alatt 6,0 µm-t távolodik el. Egy lépés keresztben a résen megváltoztatja a forgásból jutó részt: négy fordulat oda és vissza a kiállítási tárgy tempójában után a csepp 0,15 mm-rel van odébb, négyzetes középben.",
+        "water": "A víz 1410-szer hígabb. Ugyanabban a tempóban Reynolds-száma 890 (a glicerin sűrűségével, ahogy a csúszka megtartja), Taylor-száma 320 000, messze 1708 fölött. Csak a Stokes-áramlás fut visszafelé: a tehetetlen áramlás attól függ, hogyan mozgott korábban, tovább forog, amikor a kéz megáll, és 1708 fölött Taylor-örvényekké tekeredik, amelyek a tintát keresztben átviszik a résen. Az oldal modellje elhanyagolja a tehetetlenséget; a víz viszkozitásával csak azt mutatja, mennyivel gyorsabban vándorol a tinta, egy perc alatt 0,23 mm-t – azt nem, amit a víz tesz.",
+        "left_out": "Kimarad: a folyadék tehetetlensége; a hengerek alsó és felső vége, ahol az áramlás nem hosszú hengereké; a tinta súlya, amitől lassan süllyed; és a csepp magassága – az oldal felülről mutatja a rést."
+      },
+      "computed": {
+        "drop": "A csepp 800 pontból áll, amelyek a rés közepén egy 8 mm átmérőjű korongot töltenek ki, egy napraforgó spirálja szerint elrendezve.",
+        "step": "Minden képkocka minden pontot pontosan a gyűrűjére jutó résszel forgat el a hajtókar elfordulásából, majd véletlen lökést ad neki a résen keresztben és mentén, átlagosan akkorát, amekkorát a diffúzió ennyi idő alatt okoz.",
+        "point": "hol van a csepp egy pontja: a szöge és a tengelytől mért távolsága",
+        "turn": "mennyit fordult a hajtókar a képkocka alatt",
+        "kick": "a pont véletlen lökése két irányban",
+        "frame": "a képkocka hossza, nagyjából egy hatvanad másodperc",
+        "exact": "Nincs lépésről lépésre megoldandó differenciálegyenlet: a lassú áramlás minden pillanatban olyan, amilyenné a henger teszi, ezért a forgatás pontos. A lökések rögzített kezdőértékű véletlenszám-generátorból jönnek, a böngészőben ugyanazok a számok, mint a motorban; mindegyik egyenletes eloszlású, és összegük sok képkockán át úgy terül szét, mint a diffúzió. A falnak lökött pont visszapattan róla."
+      },
+      "chart": {
+        "turns": "A gyűrű fordulatai",
+        "radius": "Távolság a tengelytől",
+        "inner_edge": "Csepp, belső szél",
+        "outer_edge": "Csepp, külső szél"
+      },
+      "sweet": {
+        "trick": "A trükk: a folyadék minden gyűrűje a henger elfordulásának saját részével fordul el – a belső falnál teljesen, a külsőnél egyáltalán nem –, és ez a rész csak attól függ, hol van a gyűrű. A cseppet tehát nyírja az áramlás, nem keveri: minden tintadarabka a saját gyűrűjén marad. A visszaforgatás gyűrűről gyűrűre visszacsinálja a nyírást.",
+        "edges": "A henger négy fordulata után a csepp belső széle {{inner}}-szer, a külső {{outer}}-szer ment körbe: a csepp a rés {{spread}} fordulatán át nyúlik szét.",
+        "blur": "Ami marad, az a diffúzió: glicerinben a tinta percenként néhány mikrométert vándorol, és a csepp 0,15 mm pontossággal tér vissza. Minél hígabb a folyadék, annál jobban elmosódik – próbálja ki a csúszkát."
+      }
+    },
+    "checks": {
+      "cases": {
+        "unstir": {
+          "profile": {
+            "title": "A sebesség a résen keresztül",
+            "setting": "3 cm sugarú belső henger, egy fordulat 4 s alatt; a 4,5 cm-es külső áll; a rés közepe.",
+            "reads": "Egy forgó belső és egy álló külső henger között a folyadék v = A·r + B/r sebességgel kering: a belső falnál annak sebességével, a külsőnél sehogy.",
+            "why": "Azt ellenőrzi, hogy az oldal minden fordulatnak mekkora részével mozgatja a tintát: a rés közepén, a tengelytől 3,75 cm-re a folyadék 20,73 mm/s-mal halad, a fordulat 0,352-ed részével."
+          },
+          "reversal": {
+            "title": "Oda és vissza",
+            "setting": "Glicerin; a csepp négyszer előre forgatva 240, egyenként 6°-os lépésben, és vissza négy egész fordulatban, idő eltelte nélkül, így a tinta nem vándorolhat.",
+            "reads": "Az időben megfordított Stokes-áramlás ugyanazokat az egyenleteket teljesíti, mint az eredeti. Ahová indult, oda visszaforgatva a henger minden tintadarabkát a kiindulási helyére visz vissza, akárhogy forgatták is útközben.",
+            "why": "A kiállítási tárgy lényegét ellenőrzi: a csepp 800 pontja oda érkezik, ahová betették, jóval egy pikométeren belül. Az oldalon a tinta közben vándorol, és négy fordulat oda és vissza a kiállítási tárgy tempójában 0,15 mm-rel odébb hagyja."
+          },
+          "reynolds": {
+            "title": "A súrlódás legyőzi a tehetetlenséget",
+            "setting": "Glicerin 20 °C-on, 1,261 g/cm³ és 1,412 Pa·s; egy fordulat 4 s alatt.",
+            "reads": "A ρ·u·L/μ Reynolds-szám a folyadék tehetetlenségét veti össze a súrlódásával. A Stokes-áramláshoz jóval 1 alatt kell lennie.",
+            "why": "Azt a számot ellenőrzi, amelyet az oldal a kiállítási tárgyra mutat: Re = 0,63, 1 alatt. Nem sokkal: négyszer gyorsabban forgatva a glicerin kilépne a modell érvényességi tartományából.",
+            "step": "A forrás az u-t és az L-t a megállapodásra bízza. Itt u a belső fal sebessége, Ω₁·R₁, L pedig a rés, R₂ − R₁, ahogy a hengerek közötti áramlásnál szokás."
+          },
+          "taylor": {
+            "title": "Nincsenek örvények",
+            "setting": "Glicerin; egy fordulat 4 s alatt; a külső henger áll (μ = 0).",
+            "reads": "1708-as Taylor-szám fölött a Couette-áramlás körei Taylor-örvényekké tekerednek, amelyek a folyadékot keresztben átviszik a résen. A forrás a számot szűk résre adja meg.",
+            "why": "Azt ellenőrzi, hogy a glicerin messze marad ettől: Ta = 0,16, tízezerszer kevesebb. Az itteni rés, 1,5 cm 3 cm körül, nem szűk, így az 1708 tájékoztató érték, nem pontos küszöb."
+          },
+          "wander": {
+            "title": "A tinta vándorol",
+            "setting": "Glicerin; a csepp 10 s-ig magára hagyva, az oldal másodpercenkénti 60 képkockájával.",
+            "reads": "Egy véletlenszerűen mozgó molekula átlagosan √(2·D·t)-t távolodik el minden irányban, ahol D = k_B·T/(6π·η·r) egy r sugarú gömbre egy η viszkozitású folyadékban. Az oldal a tintamolekula sugarát 0,5 nm-nek veszi.",
+            "why": "Az oldal véletlen lökéseit ellenőrzi: 2,47 µm a várt érték, a csepp 800 pontja 2,51-et ad. Megengedett: egy 800 pontra vett átlag három standard hibája, 5,3 %."
+          }
+        }
+      },
+      "symbols": {
+        "unstir_speed": "a folyadék sebessége a tengely körül",
+        "unstir_radius": "a tengelytől mért távolság",
+        "unstir_rates": "a belső és a külső henger szögsebessége",
+        "unstir_walls": "a belső és a külső henger sugara",
+        "unstir_mu": "a két szögsebesség aránya, Ω₂/Ω₁: 0, ha a külső henger áll",
+        "unstir_eta": "a két sugár aránya, R₁/R₂",
+        "unstir_ring_turn": "mennyit fordul el a folyadék egy gyűrűje",
+        "unstir_share": "a gyűrű része a henger elfordulásából",
+        "unstir_cylinder_turn": "mennyit fordul el a belső henger",
+        "unstir_reynolds": "a Reynolds-szám",
+        "unstir_density": "a folyadék sűrűsége",
+        "unstir_wall_speed": "a belső fal sebessége",
+        "unstir_gap": "a rés szélessége",
+        "unstir_viscosity": "a folyadék viszkozitása",
+        "unstir_taylor": "a Taylor-szám",
+        "unstir_a": "a profil A állandója",
+        "unstir_inner_rate": "a belső henger szögsebessége",
+        "unstir_outer": "a külső henger sugara",
+        "unstir_kinematic": "a kinematikai viszkozitás: viszkozitás osztva a sűrűséggel",
+        "unstir_displacement": "mennyit távolodik el egy molekula egy irányban",
+        "unstir_diffusivity": "a diffúziós együttható",
+        "unstir_time": "az idő",
+        "unstir_boltzmann": "a Boltzmann-állandó",
+        "unstir_temperature": "a hőmérséklet",
+        "unstir_dynamic": "a folyadék viszkozitása",
+        "unstir_stokes_radius": "a molekula sugara, gömbnek tekintve"
+      }
+    }
+  }
+}

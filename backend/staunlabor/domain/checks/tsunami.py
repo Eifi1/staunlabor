@@ -10,7 +10,7 @@ in 2004, 60 cm at most two hours after the earthquake; NOAA has "rarely more tha
 three feet".
 
 The page draws the browser port (``simulate/tsunami.ts``), held to this engine by
-``engine-cases.json``; what is measured here is the engine's :func:`figures`. The
+``simulate/cases``; what is measured here is the engine's :func:`figures`. The
 expected values are the sources' numbers worked by hand, never the engine's
 functions.
 """

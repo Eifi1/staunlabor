@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "caesar": {
+      "at": {
+        "wheel": "Deux anneaux portant l’alphabet sont posés l’un sur l’autre ; l’intérieur tourne. Le D de l’anneau intérieur sous le a de l’extérieur, chaque lettre devient celle qui la suit de trois places : c’est ainsi que César aurait chiffré ses lettres.",
+        "write": "Qui connaît le décalage relit le message chiffré en un instant. Qui ne le connaît pas voit un fouillis de lettres – mais un fouillis où chaque lettre revient aussi souvent que dans le texte clair, seulement sous un autre nom.",
+        "crack": "Ici, la page casse votre texte à partir de ces seules fréquences. Raccourcissez-le jusqu’à ce qu’elle se trompe : combien de texte faut-il ?"
+      },
+      "view_wheel": "Le disque de César : dehors le texte clair, dedans le chiffré, tourné du décalage",
+      "view_profile": "La fréquence de chaque lettre dans le message chiffré, avec les parts de la langue",
+      "view_chi": "χ² pour chacun des 26 décalages",
+      "play": {
+        "title": "Le disque et le message chiffré",
+        "hint": "Tapez un texte à vous ou prenez le début du livre. La page le décale, puis cherche le décalage à partir des seules fréquences de ses lettres – avec autant de lettres que vous lui en laissez.",
+        "language": "Langue",
+        "languages": {
+          "de": "Allemand",
+          "en": "Anglais",
+          "fr": "Français",
+          "es": "Espagnol",
+          "it": "Italien"
+        },
+        "text": "Texte clair",
+        "text_hint": "Ä, ö, ü deviennent ae, oe, ue et ß ss ; les autres accents tombent. Espaces, chiffres et ponctuation restent tels quels et ne comptent pas.",
+        "source": "Début du livre : {{source}}, d’après le Projet Gutenberg (domaine public).",
+        "sample": "Début du livre",
+        "all": "Toutes les lettres",
+        "shift": "Décalage",
+        "shift_hint": "De combien l’anneau intérieur est tourné : 3 était le décalage de César, 0 laisse le texte tel quel.",
+        "used": "Lettres pour casser",
+        "used_hint": "Seules les premières lettres du message chiffré, autant qu’indiqué, entrent dans le compte.",
+        "cipher": "Message chiffré",
+        "read": "Décalé de {{shift}} en arrière",
+        "caption": "Dehors le texte clair, dedans le chiffré : chaque lettre se tient au-dessus de celle qu’elle devient. En couleur la lettre la plus fréquente de la langue et sa partenaire, au milieu le décalage.",
+        "profile_caption": "Barres : la fréquence de chaque lettre parmi celles comptées du message chiffré. Points : les parts de la langue, avancées du décalage supposé. Là où les deux concordent, le décalage est trouvé.",
+        "chi_caption": "χ² pour chaque décalage de 0 à 25 : plus il est petit, mieux les lettres remises en place collent à la langue. La barre la plus courte est la supposition, le triangle le vrai décalage.",
+        "status": {
+          "right": "Avec {{n}} lettres, χ² désigne le décalage {{guess}} : juste, le texte est cassé.",
+          "wrong": "Avec {{n}} lettres, χ² désigne le décalage {{guess}} – faux, c’est {{shift}}. Trop peu de texte.",
+          "tie": "Avec {{n}} lettres, les décalages {{tied}} conviennent aussi bien ; le compte ne peut pas trancher (le bon serait {{shift}}).",
+          "empty": "Le texte n’a aucune lettre que la page puisse compter."
+        },
+        "figures": {
+          "letters": "Lettres comptées",
+          "guess": "Décalage supposé",
+          "chi": "χ² de la supposition",
+          "rule": "D’après la lettre la plus fréquente"
+        }
+      },
+      "run": {
+        "title": "Combien de texte faut-il ?",
+        "hint": "La page tire des textes au hasard selon les parts des lettres de la langue, lettre après lettre, et casse chacun à nouveau après chaque lettre. La courbe montre la part cassée juste avec combien de lettres.",
+        "run": "Casser 1000 textes",
+        "empty": "Pas encore de textes. Appuyez sur « Casser 1000 textes ».",
+        "axis_letters": "lettres",
+        "axis_share": "cassés juste (%)",
+        "series": "χ² sur toutes les lettres",
+        "even": "la moitié",
+        "nine": "neuf sur dix",
+        "count": "Textes cassés",
+        "even_from": "La moitié dès lettres",
+        "nine_from": "Neuf sur dix dès lettres",
+        "at_used": "Juste avec {{n}} lettres",
+        "sample_text": "Voici à quoi ressemble le premier texte au hasard :"
+      },
+      "trick": {
+        "chi": "χ² sur toutes les lettres",
+        "top": "la seule lettre la plus fréquente",
+        "axis_letters": "lettres",
+        "axis_share": "cassés juste (%)",
+        "nine": "neuf sur dix",
+        "caption": "Part de 1000 textes allemands tirés au hasard dont le décalage est trouvé, selon leur longueur : avec χ² sur les 26 lettres, et avec la seule plus fréquente."
+      },
+      "model": {
+        "intro": "Les lettres deviennent des nombres, a = 0 à z = 25, et le disque compte modulo 26 : ce qui dépasse le z repart du a (Wikipédia, « Caesar cipher »).",
+        "wheel": "Chiffrer avance chaque lettre de k places, déchiffrer la recule de k. Deux décalages n’en font qu’un, de leur somme : chiffrer deux fois n’aide pas.",
+        "fold": "Le texte est d’abord ramené aux 26 lettres : ä, ö, ü deviennent ae, oe, ue et ß ss, comme les compte la table allemande des fréquences ; les autres accents tombent (é en e, ñ en n). Espaces, chiffres et ponctuation restent tels quels et ne sont ni décalés ni comptés.",
+        "shares": "Les parts p_j des lettres : l’allemand d’après Beutelspacher (« Kryptologie », 2005), tel que le liste la Wikipédia allemande, e 17,40 %, n 9,78 %, i 7,55 % ; avec ß en ss, un e fait 17,29 % de toutes les lettres. L’anglais d’après Lewand, le français, l’espagnol et l’italien tels que les liste la Wikipédia anglaise, leurs lettres accentuées ajoutées à la lettre de base.",
+        "chi": "Pour chacun des 26 décalages k, le message chiffré est remis en arrière et son compte comparé à celui attendu : le χ² de Pearson. Le plus petit écart l’emporte ; deux égaux à un billionième près font une égalité. Le début du roman de Kafka (334 lettres) est ainsi cassé dès sa huitième lettre, quel que soit le décalage.",
+        "chance": "Combien de fois cela réussit-il ? Un texte au hasard de n lettres est tiré lettre après lettre selon les parts, chacune indépendante de la précédente – sans mots, sans paires de lettres. Une seule lettre est toujours un e pour χ² : c’est juste avec la probabilité p_e, 17,29 % en allemand.",
+        "run": "La part des textes cassés juste parmi T textes au hasard ; une égalité entre plusieurs décalages compte comme un pile ou face. Les textes allemands sont cassés une fois sur deux dès 5 lettres et neuf fois sur dix dès 14 (10 000 textes ; les 1000 premiers y arrivent dès 13, 99 sur 100 dès 34). Pour neuf sur dix, l’anglais demande 17 lettres, le français et l’espagnol 14, l’italien 11 (1000 textes chacun).",
+        "keys": "Le décalage n’a que 26 clés, dont 25 changent quelque chose ; une substitution quelconque, n’importe quelle lettre pour n’importe quelle autre, en a 26! ≈ 4,03 · 10²⁶. La distance d’unicité de Shannon dit à partir de combien de lettres, en moyenne, une seule clé donne encore un texte sensé (Wikipédia, « Unicity distance ») :",
+        "unicity": "Avec la redondance de l’anglais, D = 3,2 bits par lettre, cela fait 1,47 lettre pour le décalage et 27,6 pour la substitution quelconque. Qui lit des mots casse un décalage en quelques lettres ; le compte en demande davantage, car il voit seulement combien de fois une lettre revient, pas où."
+      },
+      "computed": {
+        "system": "Il n’y a pas de pas de temps : le compte, χ² pour les 26 décalages, le plus petit. Pour les textes au hasard, à nouveau après chaque lettre, et pour cela avec un raccourci :",
+        "shortcut": "χ² range les décalages comme S_k, qui compte avec les poids w_j. Quand la lettre i arrive pour la (c + 1)-ième fois, chaque S_k croît de (2c + 1)/w : 26 additions par lettre au lieu de 676.",
+        "draw": "Chaque lettre vient d’un nombre au hasard u entre 0 et 1 du générateur Mulberry32, le texte t de la graine de la page plus t, sa i-ième lettre du i-ième tirage : étiré à la somme W des poids et arrondi vers le bas, il tombe sur la première lettre dont la somme cumulée W_j le dépasse. Le navigateur tire les mêmes textes que le serveur, au bit près.",
+        "data": "Les débuts de livres sont dans le domaine public, d’après le Projet Gutenberg : Kafka, « Die Verwandlung » (1915) ; Austen, « Pride and Prejudice » (1813) ; Proust, « Du côté de chez Swann » (1913) ; Cervantes, « Don Quijote » (1605) ; Collodi, « Le avventure di Pinocchio » (1883).",
+        "left_out": "Laissé de côté : l’ordre des lettres – paires et mots, qu’un lecteur utilise et que le compte ignore ; les textes dont les parts sont loin de celles de leur langue, comme des listes de noms ou des textes sans e ; les autres alphabets ; les chiffrements à plus d’un décalage."
+      },
+      "sweet": {
+        "trick": "Un décalage ne fait que renommer les lettres ; combien de fois chacune revient, cela demeure. Les barres du message chiffré sont celles de la langue, avancées du décalage. χ² pose les parts de la langue sur le compte dans chacune des 26 positions et prend celle où elles collent le mieux – avec toutes les lettres, les rares aussi : une lettre là où la langue attend un q ou un x coûte cher.",
+        "numbers": "Se fier à la seule lettre la plus fréquente est loin de suffire. Avec 10 lettres, cette règle trouve le décalage d’un texte allemand une fois sur trois, une fois sur deux seulement dès 21 lettres, et avec 100 lettres elle en manque encore un sur huit. χ² sur toutes les lettres réussit 82 % du temps avec 10 lettres, neuf fois sur dix dès 13 et toujours dès 87."
+      },
+      "symbols": {
+        "x": "numéro d’une lettre du texte clair, a = 0 à z = 25",
+        "y": "numéro d’une lettre du chiffré",
+        "k": "décalage, de 0 à 25",
+        "ED": "chiffrer et déchiffrer avec le décalage k",
+        "chi": "χ² de Pearson du chiffré remis en arrière de k, face à la langue",
+        "C": "combien de fois la lettre i revient dans le chiffré compté",
+        "n": "lettres comptées",
+        "p": "part de la lettre j dans la langue",
+        "khat": "le décalage supposé, celui au plus petit χ²",
+        "P": "part des textes de n lettres dont le décalage est trouvé",
+        "T": "nombre de textes au hasard",
+        "K": "les décalages au plus petit χ² dans le texte t, plusieurs en cas d’égalité",
+        "pe": "part de la lettre la plus fréquente, le e en allemand",
+        "U": "distance d’unicité, en lettres",
+        "N": "nombre de clés : 26 pour le décalage, 26! pour la substitution quelconque",
+        "D": "redondance de la langue par lettre",
+        "S": "la somme qui range les décalages comme χ²",
+        "w": "poids de la lettre j : sa part en millièmes de pour cent",
+        "W": "somme de tous les poids",
+        "i": "la lettre qui vient d’être tirée",
+        "c": "combien de fois elle était déjà venue",
+        "u": "nombre au hasard entre 0 et 1",
+        "Wj": "somme cumulée des poids jusqu’à la lettre j"
+      }
+    },
+    "checks": {
+      "cases": {
+        "caesar": {
+          "wheel": {
+            "title": "L’exemple de Wikipédia : 35 lettres sur 35",
+            "setting": "Anglais, la phrase de Wikipédia avec toutes les lettres, décalage 23.",
+            "reads": "Wikipédia chiffre avec un décalage de 3 vers la gauche, équivalent à 23 vers la droite : THE QUICK BROWN FOX JUMPS OVER THE LAZY DOG devient QEB NRFZH YOLTK CLU GRJMP LSBO QEB IXWV ALD. En formule, E_n(x) = (x + n) mod 26, avec A → 0 à Z → 25.",
+            "why": "Vérifie le disque de la page lettre par lettre face au chiffré de la source : une erreur de sens, ou au passage après le Z, toucherait la plupart des 35 lettres."
+          },
+          "worked_key": {
+            "title": "L’exemple de Practical Cryptography : clé 7",
+            "setting": "Anglais, le texte de l’exemple déchiffré, décalage 7.",
+            "reads": "Practical Cryptography déchiffre un message de 162 lettres avec chacune des 25 clés possibles et calcule pour chacune χ²(C, E) = Σ (C_i − E_i)²/E_i, C_i compté, E_i attendu. Avec la clé 7 il vaut 33,67, avec toutes les autres plus de 460 : la clé était 7.",
+            "why": "Vérifie que le plus petit χ² de la page tombe sur la même clé. La page compte avec les parts anglaises de Lewand, que la calculatrice de la source utilise aussi, et obtient χ² = 30,7 à la clé 7 au lieu de 33,67, et 1631,1 à la clé 0 au lieu de 1634,09 : la table de l’exemple diffère dans les dernières décimales, la clé non."
+          },
+          "one_letter": {
+            "title": "Une lettre : cassé 17,29 % du temps",
+            "setting": "Allemand, 10 000 textes au hasard depuis la graine de la page, 1 lettre comptée.",
+            "reads": "Beutelspacher, d’après la Wikipédia allemande : E 17,40 %, N 9,78 %, I 7,55 % … ẞ 0,31 %, les trémas comptés comme ae, oe et ue, ß comme un caractère à part. Practical Cryptography : χ²(C, E) = Σ (C_i − E_i)²/E_i.",
+            "why": "Vérifie le générateur de hasard et le compte de la page sur un cas qui se résout à la main. Une part de 10 000 textes varie de 6,6 % à trois écarts-types ; la page trouve 17,66 %, à 2,1 % près.",
+            "step": "Avec une seule lettre, χ² est le plus petit là où la lettre est lue comme la plus fréquente de la langue ; le texte est donc cassé exactement quand sa lettre est un e. Avec ß en ss : 17,40/(100,31 − 0,31 + 2 · 0,31) = 17,40/100,62 = 0,17293."
+          },
+          "three_letters": {
+            "title": "Trois lettres : cassé 35,75 % du temps",
+            "setting": "Allemand, 10 000 textes au hasard depuis la graine de la page, 3 lettres comptées.",
+            "reads": "Les mêmes parts d’après Beutelspacher, le même χ² d’après Practical Cryptography ; Wikipédia : un ordinateur compare la distribution observée des lettres à celle attendue, par exemple avec la statistique du khi carré.",
+            "why": "Vérifie le raccourci de la page, qui reporte χ² après chaque lettre au moyen de S_k, face à χ² lui-même, écrit sur les 26 lettres. La page trouve 36,14 %, à 1,1 % près ; trois écarts-types de 10 000 textes font 4,0 %.",
+            "step": "Trois lettres peuvent tomber de 3276 façons, en tant que compte. Chacune est pondérée par sa probabilité 3!/∏C_i! · ∏p_i^C_i, χ² est calculé pour les 26 décalages et l’on compte si le plus petit est au bon, une égalité partagée : en tout 0,3575."
+          },
+          "unicity": {
+            "title": "Substitution quelconque : 27,6 lettres",
+            "setting": "Anglais.",
+            "reads": "Wikipédia : la distance d’unicité attendue est U = H(k)/D, H(k) l’entropie de l’espace des clés, D la redondance en bits par caractère. Une substitution simple a 26! = 4,0329 × 10^26 = 2^88,4 clés, H(k) = log₂(26!) = 88,4 bits ; pour l’anglais D = 3,2, donc U = 88,4/3,2 = 28.",
+            "why": "Vérifie la formule par laquelle la page donne au décalage, avec ses 26 clés, 1,47 lettre, sur le chiffre de la source : log₂(26!)/3,2 = 27,62 face à 88,4/3,2 = 27,625. Les 88,4 de la source sont arrondis au dixième ; 6 · 10⁻⁴ sont donc permis."
+          }
+        }
+      },
+      "symbols": {
+        "caesar_E": "lettre chiffrée",
+        "caesar_x": "numéro de la lettre claire, A = 0 à Z = 25",
+        "caesar_n": "décalage vers la droite",
+        "caesar_chi": "χ² de Pearson d’un déchiffrement",
+        "caesar_Ci": "combien de fois la lettre i est comptée",
+        "caesar_Ei": "combien de fois on l’attend dans la langue",
+        "caesar_khat": "la clé au plus petit χ²",
+        "caesar_P": "part des textes de n lettres dont le décalage est trouvé",
+        "caesar_pE": "part du E en allemand, ß compté comme ss",
+        "caesar_pi": "part de la lettre i en allemand",
+        "caesar_K": "les décalages au plus petit χ²",
+        "caesar_U": "distance d’unicité, en lettres",
+        "caesar_H": "entropie des clés",
+        "caesar_D": "redondance de l’anglais par lettre"
+      }
+    }
+  }
+}

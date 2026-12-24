@@ -1,0 +1,148 @@
+{
+  "experiments": {
+    "lock": {
+      "at": {
+        "pins": "In einem Türschloss steckt ein Zylinder, der sich drehen soll. Fünf kleine Stifte hindern ihn daran: Federn drücken sie von oben in ihn hinein. Jeder Stift ist quer durchgeschnitten, jeder an einer anderen Stelle.",
+        "key": "Der Schlüssel hebt die Stifte an, jeden so weit, wie seine Kante dort hoch ist. Liegen alle Schnitte genau am Rand des Zylinders, ist der Weg frei. Hier ist das Schloss aufgeschnitten, und Sie bestimmen, wie tief der Schlüssel an jeder Stelle eingeschnitten ist.",
+        "history": "Der Gedanke ist alt: Schlösser mit Stiften aus Holz gab es vielleicht schon um 2000 v. Chr. in Ägypten; dort genügte es, die Stifte hoch genug zu heben. Seit einem Patent von 1805 darf es auch nicht zu hoch sein, und 1861 liess Linus Yale junior den flachen, gezackten Schlüssel patentieren."
+      },
+      "view_scene": "Das aufgeschnittene Schloss von der Seite mit Schlüssel und Stiften, daneben von vorn",
+      "view_chart": "Die Zahl der Schlüssel für vier bis sieben Stifte",
+      "play": {
+        "title": "Den Schlüssel zuschneiden",
+        "hint": "Stellen Sie jeden Schnitt so ein, dass unter dem Stift ein ✓ steht, und drehen Sie dann. Oder probieren Sie einen zufälligen Schlüssel.",
+        "turn": "Drehen",
+        "stranger": "Zufälliger Schlüssel",
+        "other_lock": "Anderes Schloss",
+        "line": "Trennlinie",
+        "caption": "Links das Schloss aufgeschnitten: Der Schlüssel hebt die Stifte, Federn drücken sie zurück. Die Zahl unter jedem Stift ist die Tiefe des Schnitts; ✓ heisst richtig, ↑ zu hoch gehoben, ↓ zu tief. Rechts der Zylinder von vorn. Mit Hauptschlüssel sitzt in jedem Stift ein Zwischenstück: So hat er zwei Schnitte.",
+        "kind": "Das Schloss öffnet mit",
+        "kinds": {
+          "single": "einem Schlüssel",
+          "master": "auch einem Hauptschlüssel"
+        },
+        "cut": "Schlüssel nach Mass",
+        "own": "Passender Schlüssel",
+        "master_key": "Hauptschlüssel",
+        "mixed_key": "Halb und halb",
+        "cut_at": "Schnitt {{pin}}",
+        "cut_hint": "1 ist der flachste Schnitt und hebt den Stift am höchsten. Jede Stufe tiefer senkt ihn um gleich viel.",
+        "pins": "Stifte",
+        "pins_hint": "Üblich sind vier bis sieben. Jede Änderung hier macht ein neues, zufälliges Schloss.",
+        "depths": "Tiefen pro Schnitt",
+        "depths_hint": "Hersteller schneiden nur in festen Stufen; üblich sind vier bis zehn.",
+        "step": "Grösster Sprung zum Nachbarn",
+        "step_hint": "Um so viele Stufen dürfen zwei Schnitte nebeneinander höchstens verschieden sein. Ganz rechts ist alles erlaubt.",
+        "keys": "Mögliche Schlüssel",
+        "of_all": "von {{all}} ohne die Regel für Nachbarn",
+        "opening": "Davon drehen dieses Schloss",
+        "one_in": "Ein fremder passt: 1 von",
+        "bits": "Information im Schlüssel",
+        "bit": "Bit",
+        "status": {
+          "fits": "Alle {{pins}} Stifte sind zugleich an der Trennlinie geschnitten: Nichts hält den Zylinder mehr, er dreht.",
+          "master": "Auch der Hauptschlüssel dreht: Jeder Stift hat einen zweiten Schnitt, und alle {{pins}} liegen jetzt an der Trennlinie.",
+          "mixed": "Er dreht, obwohl es weder der eigene noch der Hauptschlüssel ist: Jeder Stift liegt mit einem seiner Schnitte an der Trennlinie, mehr prüft das Schloss nicht.",
+          "blocked": "Richtig stehen {{at}} von {{pins}} Stiften. Zu hoch: {{high}}, zu tief: {{low}}. Der Zylinder ist blockiert.",
+          "steep": "Die Schnitte {{first}} und {{second}} liegen {{apart}} Stufen auseinander, erlaubt sind {{step}}. So einen Schlüssel schneidet der Hersteller nicht; hier zählt er nicht als Schlüssel."
+        }
+      },
+      "chart": {
+        "all": "alle Schnittfolgen",
+        "keys": "erlaubte",
+        "mastered": "mit Hauptschlüssel",
+        "pins": "Stifte",
+        "caption": "Wie viele Schlüssel es gibt, bei sieben Tiefen: jeder Strich nach oben ist das Zehnfache. Gestrichelt, wie viele erlaubte Schlüssel auf einen passenden kommen, wenn jeder Stift auch für einen Hauptschlüssel geschnitten ist."
+      },
+      "model": {
+        "intro": "Der Zylinder dreht nur, wenn über seinen Rand, die Trennlinie, kein Stift mehr ragt. Dafür muss jeder Stift mit seinem Schnitt genau dort liegen. Der Schlüssel ist also nichts als eine Reihe von Zahlen: wie tief er unter jedem Stift eingeschnitten ist.",
+        "fits": "Das Schloss dreht, wenn jeder Schnitt des Schlüssels so tief ist, wie sein Stift es verlangt, und zwar alle zugleich. Ein einziger falscher genügt, und es bleibt zu.",
+        "all": "Für jeden Stift gibt es D Tiefen, und jede lässt sich mit jeder am nächsten Stift verbinden. Bei fünf Stiften und sieben Tiefen sind das 16 807 Schlüssel.",
+        "rule": "Nicht jede dieser Reihen lässt sich brauchen: Neben einem sehr flachen Schnitt hat ein sehr tiefer keinen Platz für die Flanke dazwischen. Hersteller begrenzen darum den Sprung.",
+        "step": "Zwei Schnitte nebeneinander dürfen höchstens m Stufen auseinanderliegen. Die Seite nimmt ein Beispiel des Informatikers Matt Blaze: sieben Tiefen, höchstens vier Stufen.",
+        "rule_numbers": "Von den 16 807 Schlüsseln bleiben so 10 483, etwa 62 %. Mit einem sechsten Stift wären es 65 449.",
+        "master": "Soll auch ein Hauptschlüssel passen, wird jeder Stift ein zweites Mal durchgeschnitten: einmal für den eigenen Schlüssel, einmal für den, der im ganzen Haus öffnet. Die Stifte wissen aber nichts voneinander. Jeder ist mit jedem seiner beiden Schnitte zufrieden.",
+        "chance": "Bei zwei Schnitten pro Stift drehen darum alle Mischungen der beiden Schlüssel, bei fünf Stiften 32 statt der gewollten zwei. Ist jeder erlaubte Schlüssel gleich häufig, passt ein fremder mit der Wahrscheinlichkeit K durch N: im Beispiel 1 zu 328, ohne Hauptschlüssel 1 zu 10 483.",
+        "real": "Ein wirkliches Schloss ist mehr als dieses Modell. Der Schlitz hat ein Profil, in das die meisten fremden Schlüssel gar nicht passen. Die Stifte haben etwas Spiel, und Schlüssel nutzen sich ab. Hersteller brauchen auch nicht alle erlaubten Reihen. Blaze nennt für übliche Schlösser einige Tausend bis einige Millionen Schlüssel."
+      },
+      "computed": {
+        "system": "Gerechnet wird nur mit ganzen Zahlen: Für jeden Stift vergleicht die Seite die Tiefe des Schnitts mit der verlangten. Die erlaubten Schlüssel zählt sie genau, ohne sie aufzuschreiben, Stift um Stift.",
+        "recursion": "Wie viele erlaubte Reihen enden beim Stift i mit der Tiefe a? Am ersten Stift je eine. Für den nächsten zählt man alle zusammen, deren letzte Tiefe höchstens m Stufen entfernt ist. Am letzten Stift ergibt die Summe N. Diese Rechnung ist hergeleitet und gegen das Ausprobieren aller Reihen geprüft.",
+        "bits": "Wie viele Ja-Nein-Fragen das Schloss dem Schlüssel stellt: im Beispiel 13.4 Bit, mit einem Hauptschlüssel für alle fünf Stifte noch 8.4. Jeder zusätzliche Schnitt kostet hier ein Bit.",
+        "drawn": "Neue Schlösser und fremde Schlüssel werden ausgelost, jede erlaubte Reihe gleich wahrscheinlich. Der Hauptschlüssel ist an jedem Stift anders als der eigene.",
+        "left_out": "Weggelassen: Spiel und Abnutzung, das Profil des Schlitzes, und dass Hersteller manche Reihen meiden. Die Reihen der Beispielschlösser sind erfunden. Wie man ein Schloss ohne Schlüssel öffnet, ist hier kein Thema."
+      },
+      "sweet": {
+        "all_at_once": "In diesem Modell erkennt das Schloss nur eines: ob alle Stifte zugleich richtig stehen. Es sagt nicht, welcher falsch ist und wie knapp es war. Darum multiplizieren sich die Möglichkeiten von Stift zu Stift: Ein sechster Stift macht aus 10 483 Schlüsseln 65 449, gut sechsmal so viele. Ein wirkliches Schloss ist nicht ganz so verschwiegen, denn seine Stifte haben Spiel.",
+        "master": "Beim Hauptschlüssel wirkt dasselbe Malnehmen gegen das Schloss. Jeder Stift ist nun doppelt so leicht zufrieden, fünf zusammen 32-mal so leicht: Statt einem von 10 483 passt einer von 328. Selbst mit sechs Stiften ist es erst einer von 1023. Sicherer, aber teurer sind zwei Zylinder in jedem Schloss, für jeden Schlüssel einer."
+      },
+      "symbols": {
+        "a": "Tiefe des Schnitts unter dem Stift i (1 = flachster)",
+        "c": "Tiefe, die der Stift i verlangt",
+        "P": "Zahl der Stifte",
+        "D": "Zahl der möglichen Tiefen",
+        "m": "grösster erlaubter Sprung zum Nachbarn, in Stufen",
+        "K": "Zahl der Schlüssel, die das Schloss drehen",
+        "p": "Wahrscheinlichkeit, dass ein zufälliger Schlüssel passt",
+        "N": "Zahl aller erlaubten Schlüssel",
+        "w": "Zahl der erlaubten Reihen, die am Stift i mit der Tiefe a enden",
+        "ab": "Tiefen zweier Schnitte nebeneinander",
+        "B": "Information im Schlüssel"
+      }
+    },
+    "checks": {
+      "cases": {
+        "lock": {
+          "all_rows": {
+            "title": "Fünf Stifte, sieben Tiefen: 16 807",
+            "setting": "Das Schloss der Seite, die Regel für Nachbarn nicht angewandt.",
+            "reads": "Ohne Einschränkung für benachbarte Schnitte ist die Zahl der verschiedenen Schlüssel D hoch P.",
+            "why": "Prüft, wie viele Schnittfolgen es überhaupt gibt. Von Hand: 7 · 7 · 7 · 7 · 7 = 16 807."
+          },
+          "four_steps": {
+            "title": "Höchstens vier Stufen Sprung: 10 483",
+            "setting": "Das Schloss der Seite mit fünf Stiften, sieben Tiefen und höchstens vier Stufen zum Nachbarn.",
+            "reads": "In einem System mit sieben Tiefen könnte die Regel verlangen, dass benachbarte Schnitte höchstens vier Stufen auseinanderliegen; eine 1 neben einer 7 wäre verboten.",
+            "why": "Prüft das Zählen Stift um Stift gegen das Ausprobieren: Alle 16 807 Reihen aufgeschrieben und die verbotenen gestrichen, bleiben 10 483.",
+            "step": "Die Quelle nennt die Regel, nicht die Zahl der Schlüssel, die sie übrig lässt. Man bekommt sie, indem man jede Reihe einzeln prüft."
+          },
+          "ten_depths": {
+            "title": "Zehn Tiefen, höchstens sieben Stufen: 79 666",
+            "setting": "Fünf Stifte mit zehn Tiefen und höchstens sieben Stufen zum Nachbarn.",
+            "reads": "Ist der Unterschied zweier Schnitte grösser als die Zahl des Herstellers, funktioniert der Schlüssel nicht richtig; für die Marke Schlage nennt der Händler 7. Die Zahl der Tiefen reicht üblicherweise von vier bis zehn.",
+            "why": "Prüft dasselbe Zählen an einem grösseren Schloss: Von 100 000 Reihen bleiben beim Durchprobieren 79 666.",
+            "step": "Die Quellen geben die Regel und die Zahl der Tiefen, nicht die Zahl der Schlüssel. Gezählt wird, indem man jede Reihe einzeln prüft."
+          },
+          "stranger": {
+            "title": "Ein fremder Schlüssel: 1 von 1024",
+            "setting": "Fünf Stifte, vier Tiefen, alles erlaubt, kein Hauptschlüssel; der Schlüssel ist nur am letzten Stift falsch.",
+            "reads": "Die Zahl der möglichen verschiedenen Schlüssel gibt die Wahrscheinlichkeit, dass ein zufällig geschnittener Schlüssel ein bestimmtes Schloss öffnet.",
+            "why": "Prüft die Chance eines fremden Schlüssels. Von Hand: 4 · 4 · 4 · 4 · 4 = 1024 Schlüssel, und nur einer passt."
+          },
+          "lock_a": {
+            "title": "Mit Hauptschlüssel, fünf Stifte: 32 Schlüssel",
+            "setting": "Fünf Stifte, vier Tiefen; eigener Schlüssel 1-1-1-1-1, Hauptschlüssel 4-4-4-4-4, im Schloss eine Mischung: 1-1-1-1-4.",
+            "reads": "Das Schloss lässt sich nicht nur mit 11111 und 44444 drehen, sondern mit insgesamt 2 hoch 5 verschiedenen Schlüsseln, etwa 11114 oder 11141.",
+            "why": "Prüft, wie viele Schlüssel ein Schloss mit Hauptschlüssel drehen. Von Hand: 2 · 2 · 2 · 2 · 2 = 32."
+          },
+          "six_pins": {
+            "title": "Mit Hauptschlüssel, sechs Stifte: 64 Schlüssel",
+            "setting": "Sechs Stifte, sieben Tiefen, höchstens vier Stufen; der Hauptschlüssel ist an jedem Stift anders.",
+            "reads": "Ein üblicher Zylinder mit sechs Stiften, für einen einzigen Schlüssel gedacht, lässt sich mit bis zu 2 hoch 6 = 64 Schlüsseln drehen, wenn jeder Stift zwei Schnitte hat.",
+            "why": "Prüft dasselbe mit einem Stift mehr. Die Reihen sind so gewählt, dass alle 64 Mischungen die Regel für Nachbarn einhalten."
+          }
+        }
+      },
+      "symbols": {
+        "lock_D": "Zahl der Tiefen",
+        "lock_P": "Zahl der Stifte",
+        "lock_N": "Zahl der erlaubten Schlüssel",
+        "lock_m": "grösster Sprung zum Nachbarn",
+        "lock_a": "Tiefe des Schnitts i",
+        "lock_p": "Chance eines fremden Schlüssels",
+        "lock_K": "Schlüssel, die das Schloss drehen",
+        "lock_Z": "Zahl aller Schnittfolgen"
+      }
+    }
+  }
+}

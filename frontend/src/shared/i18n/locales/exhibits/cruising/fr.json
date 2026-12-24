@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "cruising": {
+      "at": {
+        "car": "Une voiture électrique roule à vitesse constante sur une route plate. L'air lui vient de face même sans vent : c'est le vent de la course.",
+        "forces": "Deux forces la retiennent. Les pneus sont sans cesse pétris sous la charge, et il faut écarter l'air. Le moteur compense les deux ; c'est la seule raison pour laquelle la vitesse se maintient.",
+        "bar": "Vous choisissez la vitesse. La barre du bas montre où va le courant pour 100 km : dans les pneus, dans l'air, en pertes dans la propulsion et dans tout ce qui fonctionne à côté."
+      },
+      "play": {
+        "title": "Rouler et voir qui prend le courant",
+        "hint": "Roulez d'abord à 50, puis à 120. « Égalité » règle la vitesse où l'air et les pneus prennent autant, « Moins de courant » la plus économe pour le trajet.",
+        "caption": "La route et l'air défilent aussi vite que la voiture les rencontre. Avec plus de surface de traînée, la voiture est dessinée plus haute.",
+        "equal": "Égalité",
+        "best": "Moins de courant",
+        "speed": "Vitesse",
+        "speed_hint": "Constante, sur route plate.",
+        "wind": "Vent de face",
+        "wind_hint": "Sous zéro, le vent vient de l'arrière.",
+        "drag": "Surface de traînée",
+        "drag_hint": "Surface frontale fois coefficient de traînée. 0,65 m² est courant pour une voiture de tourisme ; plus haut et plus anguleux, c'est davantage.",
+        "mass": "Masse avec conducteur",
+        "mass_hint": "Elle pèse sur les pneus. Pour l'air, elle ne change rien.",
+        "aux": "Puissance à côté",
+        "aux_hint": "Éclairage, ordinateurs, chauffage, climatisation. 0,5 kW est supposé ; par temps froid, la voiture chauffe avec plus.",
+        "status": {
+          "pushes": "Le vent est plus rapide que la voiture et la pousse. Seuls les pneus la retiennent.",
+          "still": "Le vent l'accompagne à {{speed}} km/h : autour de la voiture l'air est immobile, et seuls les pneus la retiennent.",
+          "tyres": "À {{speed}} km/h, les pneus prennent {{tyres}} % du travail aux roues, l'air {{air}} %.",
+          "equal": "À {{speed}} km/h, l'air et les pneus prennent autant. Plus vite, l'air l'emporte.",
+          "air": "À {{speed}} km/h, l'air prend {{air}} % du travail aux roues, les pneus {{tyres}} %."
+        },
+        "total_tile": "Courant pour 100 km",
+        "minutes_tile": "Durée pour 100 km",
+        "wheels_tile": "Puissance aux roues",
+        "wind_tile": "Dont à cause du vent",
+        "equal_tile": "Air et pneus à égalité à",
+        "best_tile": "Moins de courant à",
+        "best_none": "Plus c'est lent, moins il en faut",
+        "bar": "Courant pour 100 km :",
+        "car": "Voiture",
+        "air_ahead": "Air de face",
+        "air_behind": "Air de l'arrière",
+        "part": {
+          "tyres": "Pneus",
+          "air": "Air",
+          "drive": "Perte de propulsion",
+          "aux": "À côté"
+        }
+      },
+      "chart": {
+        "caption": "Courant pour 100 km à chaque vitesse, de bas en haut : pneus, air, perte dans la propulsion, à côté. Le trait est à votre vitesse.",
+        "speed": "vitesse en km/h",
+        "energy": "kWh pour 100 km"
+      },
+      "trick": {
+        "caption": "Les deux forces sur la voiture du début, sans vent. Le cercle marque l'égalité.",
+        "force": "force en N",
+        "tyres": "Pneus : pareil à toute vitesse",
+        "air": "Air : vitesse double, force quadruple"
+      },
+      "view_scene": "Une voiture de côté, l'air passant par-dessus, et une barre : où va le courant pour 100 km",
+      "view_chart": "Graphique : le courant pour 100 km selon la vitesse, en quatre parts empilées",
+      "view_trick": "Graphique : la force des pneus et celle de l'air selon la vitesse",
+      "model": {
+        "intro": "Le travail est la force fois le chemin. Sur 100 km, chaque force de 36 N coûte un kilowattheure aux roues. Il suffit donc de connaître les forces.",
+        "tyres": "La force des pneus est une part fixe du poids, ici un centième. La vitesse n'y figure pas.",
+        "air": "La force de l'air croît avec le carré de sa vitesse contre la voiture. Un vent de face s'ajoute à la vitesse propre.",
+        "air_numbers": "À vitesse double, la voiture rencontre sur chaque mètre autant d'air, mais doit lui donner une vitesse double, et c'est quatre fois le travail. Pour l'air, la voiture du début demande sur 100 km 2,1 kWh à 50 km/h et 8,4 à 100 km/h ; pour les pneus, 4,9 les deux fois.",
+        "way": "Le courant pour un mètre de trajet : les deux forces, divisées par la part du courant qui arrive aux roues, plus ce qui fonctionne à côté. Cette partie coûte selon le temps : plus c'est lent, plus il en faut.",
+        "way_numbers": "Dans ce modèle, la voiture du début demande pour 100 km 9,5 kWh à 50 km/h, 21,0 à 120 km/h et 23,5 à 130 km/h. Le trajet dure alors 120, 50 et 46 minutes.",
+        "power": "La puissance est la force fois la vitesse. C'est pourquoi l'air demande huit fois la puissance à vitesse double : quatre fois le travail en deux fois moins de temps.",
+        "wind": "À 100 km/h contre un vent de 30 km/h, la force de l'air est la même qu'à 130 km/h sans vent. Le vent coûte alors à la voiture du début 7,0 kWh de plus sur 100 km. De l'arrière, le même vent n'en épargne que 5,2 : à l'aller et au retour, il ne se compense pas."
+      },
+      "computed": {
+        "intro": "À vitesse constante, il n'y a rien à suivre pas à pas : tout tient en formules. Deux vitesses en découlent.",
+        "equal": "L'égalité : ici les deux forces sont les mêmes. Une voiture lourde l'atteint plus tard, une voiture haute et anguleuse plus tôt.",
+        "best": "La vitesse qui demande le moins de courant pour le trajet : plus vite, l'air ajoute plus que ce qu'on gagne sur ce qui fonctionne à côté. On la cherche parmi les km/h entiers, puis en coupant en deux.",
+        "best_numbers": "Avec 0,5 kW à côté, elle est à 29 km/h, avec 3 kW à 53. Si rien ne fonctionne à côté, il n'y en a pas : plus c'est lent, moins il en faut. Qu'elle existe sur de vraies voitures a été mesuré : à 5 °C sur le plat, une Renault ZOE demandait le moins à 37 km/h en mode économique et à 50 en mode normal (Mamala et autres, 2023).",
+        "measured": "Les constructeurs laissent rouler les voitures en roue libre et déclarent à l'agence américaine de l'environnement, l'EPA, quelles forces les freinent. Pour une Toyota Corolla de la liste de 2025, le modèle donne à 100 km/h 2,9 % de moins que la déclaration, pour la voiture de tourisme médiane de la liste 6 %. Pour cette voiture médiane, l'égalité est à 80 km/h, pour la voiture du début à 76.",
+        "assumed": "Sont supposés la voiture du début (1800 kg, 0,65 m², des pneus à un centième du poids, 0,5 kW à côté) et que 82,5 % du courant arrive toujours aux roues. C'est le milieu de ce qu'indique le ministère américain de l'énergie pour la propulsion électrique : 15 à 20 % de perte.",
+        "left_out": "Manquent les accélérations et les freinages, avec le courant qui revient alors, les côtes, les virages, la pluie, le vent latéral et la perte à la charge. De vrais pneus demandent aussi un peu plus à vitesse élevée : sur les modèles de 2019, la part qui ne vient pas de l'air (pneus, plus un peu de frottement des freins) augmentait d'environ 30 % de 24 à 105 km/h. Et un moteur à essence n'entre pas dans ce modèle, car ses pertes dépendent beaucoup de la charge."
+      },
+      "sweet": {
+        "trick": "Rouler vite consomme autant parce que l'air devient plus cher avec la vitesse et les pneus à peine. À faible allure, les pneus sont le gros poste, et aller un peu plus vite se remarque peu. Au-delà de l'égalité, on paie surtout l'air.",
+        "numbers": "Sur la voiture du début, les pneus tirent toujours avec 177 N. L'air pousse avec 75 N à 50 km/h et 302 N à 100, et à 76 km/h les deux sont égaux. À 120 km/h, 71 % du travail aux roues va dans l'air : pas tout.",
+        "wind": "Pour l'air, ce n'est pas le compteur qui compte, mais la vitesse à laquelle il rencontre la voiture. Réglez un vent arrière de 30 km/h et roulez à 30 : les traits restent sur place.",
+        "real": "Une voiture plus lourde coûte autant de plus à toute vitesse : 500 kg coûtent 1,7 kWh sur 100 km. Une voiture plus haute se remarque peu en ville et beaucoup sur l'autoroute : 1 m² au lieu de 0,65 coûte 1,4 kWh de plus à 50 km/h et 7,9 de plus à 120 km/h."
+      },
+      "symbols": {
+        "FR": "force des pneus contre la marche",
+        "cR": "coefficient de roulement, ici 0,010",
+        "m": "masse de la voiture avec conducteur",
+        "g": "accélération de la pesanteur, 9,81 m/s²",
+        "FL": "force de l'air contre la marche",
+        "rho": "masse volumique de l'air, 1,2041 kg/m³ à 20 °C",
+        "cwA": "surface de traînée : coefficient fois surface frontale",
+        "v": "vitesse de la voiture",
+        "w": "vent de face, négatif de l'arrière",
+        "E": "courant de la batterie, en énergie",
+        "s": "chemin",
+        "eta": "part du courant qui arrive aux roues, 0,825",
+        "PN": "puissance de ce qui fonctionne à côté",
+        "PL": "puissance contre l'air",
+        "vequal": "vitesse où l'air et les pneus coûtent autant",
+        "vbest": "vitesse qui demande le moins de courant pour le trajet"
+      }
+    },
+    "checks": {
+      "cases": {
+        "cruising": {
+          "tonne": {
+            "title": "Une tonne sur roues : 98,1 N",
+            "setting": "Une voiture de 1000 kg.",
+            "reads": "Un centième du poids retient la voiture : c'est la force des pneus.",
+            "why": "Vérifie la force des pneus. À la main : 1000 kg · 9,81 m/s² · 0,01 = 98,1 N."
+          },
+          "eightfold": {
+            "title": "Vitesse double, puissance octuple",
+            "setting": "160 km/h contre 80 km/h, sans vent.",
+            "reads": "La puissance contre l'air croît avec le cube de la vitesse.",
+            "why": "Vérifie le cube. La source donne 10 et 80 chevaux, huit fois plus."
+          },
+          "headwind": {
+            "title": "À cent contre le vent : 14,2 kW",
+            "setting": "100 km/h contre un vent de 30 km/h.",
+            "reads": "Pour la force compte la somme des deux vitesses, pour la puissance en plus la seule vitesse de la voiture.",
+            "why": "Vérifie comment entre le vent. À la main avec la formule de la source : 14,175 kW."
+          },
+          "equal": {
+            "title": "Air et pneus à égalité : 76 km/h",
+            "setting": "La voiture du début.",
+            "reads": "Les deux forces mises à égalité, puis résolues pour la vitesse.",
+            "why": "Vérifie l'égalité. À la main : les 176,58 N des pneus donnent 21,24 m/s, soit 76,5 km/h.",
+            "step": "Les deux formules sont dans les sources. Mises à égalité, ½·ρ·c_w·A·v² = c_r·m·g, et résolues pour v, elles donnent la vitesse."
+          },
+          "thrifty": {
+            "title": "Moins de courant avec chauffage : 53 km/h",
+            "setting": "La voiture du début avec 3 kW à côté, sans vent.",
+            "reads": "Sans vent, la vitesse qui demande le moins de courant pour le trajet est une racine cubique.",
+            "why": "Vérifie la recherche de la page, qui se passe de cette formule. À la main : 52,84 km/h.",
+            "step": "La consommation par trajet est roulement + air + chauffage/v. Elle est minimale où la dérivée est nulle : ρ·c_w·A·v/η = P/v², donc v³ = η·P/(ρ·c_w·A) avec η = 0,825."
+          },
+          "coasting": {
+            "title": "Une voiture en roue libre : 478,5 N",
+            "setting": "Une Toyota Corolla de 1531 kg à 100 km/h.",
+            "reads": "Le constructeur déclare trois coefficients : un fixe, un fois la vitesse et un fois la vitesse au carré.",
+            "why": "Vérifie les deux forces ensemble sur une voiture mesurée. La page donne 464,7 N, 2,9 % de moins, car il lui manque la partie du milieu ; 5 % sont permis. La surface de traînée de 0,677 m² vient de la même ligne de la liste."
+          }
+        }
+      },
+      "symbols": {
+        "cruising_FR": "force des pneus contre la marche",
+        "cruising_cR": "coefficient de roulement",
+        "cruising_m": "masse de la voiture avec conducteur",
+        "cruising_g": "accélération de la pesanteur",
+        "cruising_PL": "puissance contre l'air",
+        "cruising_rho": "masse volumique de l'air",
+        "cruising_cwA": "surface de traînée",
+        "cruising_v": "vitesse de la voiture",
+        "cruising_w": "vent de face",
+        "cruising_vequal": "vitesse à l'égalité",
+        "cruising_vbest": "vitesse qui demande le moins de courant",
+        "cruising_eta": "part du courant qui arrive aux roues",
+        "cruising_PN": "puissance de ce qui fonctionne à côté",
+        "cruising_F": "force qui freine la voiture en roue libre",
+        "cruising_A": "coefficient fixe de la liste",
+        "cruising_B": "coefficient fois la vitesse",
+        "cruising_C": "coefficient fois la vitesse au carré"
+      }
+    }
+  }
+}

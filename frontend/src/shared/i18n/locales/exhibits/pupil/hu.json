@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "pupil": {
+      "at": {
+        "mirror": "Ön egy tükörbe néz. Egy lámpa csak a bal szemébe világít, a jobb árnyékban marad. A tükörben látja, ahogy mindkét pupilla szűkül, az árnyékban lévő ugyanannyira, mint a megvilágított. Ez reflex: senki sem tudja visszatartani.",
+        "range": "Mennyit ér ez? Egy felhős, holdtalan éjszakától a derült déli égboltig a fény százmilliószor erősebb lesz. Egy húszéves pupillája éjjel 8,1 mm, délben 2,15 mm.",
+        "play": "Itt Ön állítja be a fényt az éjszakától délig, valamint az életkorát, a világos mező méretét, és hogy a fény mindkét szembe jut-e vagy csak az egyikbe."
+      },
+      "view_eyes": "Mindkét szem szemből",
+      "view_curve": "A pupilla tágassága a fénysűrűség függvényében",
+      "view_trick": "A recehártyára jutó fény a fénysűrűség függvényében",
+      "view": {
+        "shade": "árnyékban",
+        "width": "mindkét pupilla: {{d}} mm",
+        "scale": "5 mm"
+      },
+      "play": {
+        "title": "Két szem a fényben",
+        "hint": "Vigye a fényt az éjszakától délig, vagy engedje csak az egyik szembe: mindkét pupilla egyformán tág marad.",
+        "eyes": "A fény ide jut",
+        "eyes_both": "mindkét szembe",
+        "eyes_one": "csak a bal szembe",
+        "night": "Éjszaka",
+        "noon": "Dél",
+        "luminance": "Fénysűrűség",
+        "luminance_hint": "Milyen világos a mező, amelyet néz. Az oldal 1 cd/m²-ről indul. 0,0001 cd/m² egy felhős, holdtalan éjszakai égbolt, 10 000 cd/m² a derült déli égbolt.",
+        "field": "Világos mező, átmérő",
+        "field_hint": "Mekkorának látszik a világos rész, szögként. Az oldal 60°-ról indul; Winn és munkatársai 10°-kal és egy szembe jutó fénnyel mértek.",
+        "age": "Életkor",
+        "years": "év",
+        "age_hint": "A képlet 20 és 83 év között érvényes. Az oldal 30-ról indul.",
+        "diameter": "Mindkét pupilla",
+        "area": "Egy pupilla területe",
+        "retina": "Megvilágított recehártya",
+        "held": "Kevesebb fény, mint éjjel",
+        "span": "Tartomány éjjeltől délig",
+        "limit": "Legfeljebb, a képlet szerint",
+        "caption": "Mindkét szem szemből, a pupillák az írisz léptékében. Ha a fény csak a bal szembe jut, a jobb árnyékban van.",
+        "status": {
+          "both": "Mindkét pupilla tágassága: {{d}} mm. Az éjszakához képest a fény ennyi nagyságrenddel erősebb: {{light}}; ebből a pupillák ennyit vesznek el: {{pupil}}, a recehártyára ennyi jut: {{retina}}.",
+          "one": "Csak a bal szem van a fényben, mégis mindkét pupilla tágassága: {{d}} mm. Az éjszakához képest a fény ennyi nagyságrenddel erősebb: {{light}}; ebből a pupillák ennyit vesznek el: {{pupil}}, a recehártyára ennyi jut: {{retina}}."
+        }
+      },
+      "curve": {
+        "axis_l": "Fénysűrűség (cd/m²)",
+        "axis_d": "Pupilla (mm)",
+        "both": "mindkét szem a fényben",
+        "one": "egy szem a fényben",
+        "caption": "Mindkét pupilla tágassága az éjszakától délig, az Ön életkorára és mezőjére: folytonos vonallal, ha mindkét szembe jut fény, szaggatottal, ha csak az egyikbe. A pont az Ön beállítása."
+      },
+      "trick": {
+        "axis_l": "Fénysűrűség (cd/m²)",
+        "axis_t": "Recehártya (troland)",
+        "gap": "pupilla ÷{{k}}",
+        "line": "egyenes, meredekség: {{s}}",
+        "caption": "A recehártyára jutó fény a fénysűrűség függvényében, mindkettő tízes nagyságrendekben, 30 évre, 60°-os mezőre és mindkét szemre. Pontozva: a görbén átmenő egyenes; szaggatottan: egy pupilla, amely olyan tág maradna, mint éjjel. A délben mért távolság az, amit a pupilla elvesz."
+      },
+      "model": {
+        "intro": "Hogy állandó fényben mennyire tág a pupilla, azt Watson és Yellott 2012-ben egyetlen képletbe foglalta. Nem a fénysűrűség számít egymagában, hanem a fénysűrűség és a világos mező területének szorzata, és hogy a fény egy szembe jut-e vagy mindkettőbe.",
+        "flux": "A szaruhártyán ható fénymennyiség. Ha csak egy szembe jut, úgy hat, mint a tizede mindkettőben: a pupillák tágabbak maradnak.",
+        "sd_intro": "A viszonyítási életkorban Stanley és Davies (1995) képlete érvényes, az F fénymennyiséggel:",
+        "sd": "Teljes sötétben a pupilla 7,75 mm, a legerősebb fényben 7,75 − 5,75 = 2 mm. Induláskor, 1 cd/m² mellett 60°-os mezőn F = 2827, és a pupilla a viszonyítási életkorban 5,16 mm.",
+        "age_intro": "Más életkorban a tágasság évente egy olyan mértékkel tolódik el, amely maga is a tágasságtól függ. A viszonyítási életkor Stanley és Davies vizsgálati személyeinek becsült átlagéletkora:",
+        "age": "Az idősebb pupillák sötétben kevésbé nyílnak ki: 7,75 mm-nél évente 0,053 mm-rel szűkülnek, 2 mm-nél 0,002 mm-rel tágulnak. A képlet 20 és 83 év között érvényes; 30 évesen a pupilla induláskor 5,12 mm.",
+        "both": "A képlet egyetlen tágasságot ad. Ez elég: a két pupilla általában nagyjából egyforma, akár egy szem van megvilágítva, akár mindkettő. Az árnyékban lévő szem a megvilágítottal együtt szűkül; ez a konszenzuális fényreakció.",
+        "troland_intro": "Hogy mennyi fény jut a recehártyára, azt trolandban mérik: a fénysűrűség szorozva a pupilla négyzetmilliméterben mért területével.",
+        "troland": "Induláskor, 1 cd/m² és 5,12 mm mellett, ez 20,6 troland. Az árnyékban lévő szembe semmi sem jut, pedig a pupillája ugyanolyan tág, mint a másiké.",
+        "decades_intro": "Az éjszakához, 10⁻⁴ cd/m²-hez képest a fény minden növekedése két részre oszlik: amit a pupilla elvesz, vagyis éjszakai területének és mostani területének hányadosa, és ami a recehártyára jut.",
+        "decades": "Tízes nagyságrendekben számolva: délben a fény 8 nagyságrenddel erősebb, mint éjjel. Egy harmincéves pupillái ebből 1,09-et vesznek el, 12,3-szeres tényezőt; a recehártyára 6,91 jut."
+      },
+      "computed": {
+        "system": "Az oldalnak nincs szüksége időbeli ciklusra: minden szám zárt képlet, amelyet az Ön böngészője ugyanúgy számol, mint a szerveren a motor, ugyanazokkal a lépésekkel. A képlet a fényhez már alkalmazkodott pupillát írja le; hogy ez milyen gyorsan történik, abban nem szerepel.",
+        "fit": "Az egyenes a trükk görbéjén át, a legkisebb négyzetek módszerével: x a fénysűrűség logaritmusa 81 pontban, egymástól egy tized nagyságrendnyire, 10⁻⁴ és 10⁴ cd/m² között, y a recehártya megvilágításáé. 30 évre, 60°-ra és mindkét szemre nagyságrendnyi fényenként 0,837 nagyságrenddel emelkedik, 1 cd/m²-nél 1,208 az értéke, és a szórás 99,8 %-át magyarázza.",
+        "left_out": "Kimarad: milyen gyorsan alkalmazkodik a pupilla, a késése és a nyugtalansága; fény az egyik szemben, miközben a másik saját fényt lát (a képlet csak egy sötétben lévő szemet vagy két, azonos fényben lévő szemet ismer); az azonos korú emberek közti különbségek; a gyerekek, akikre a tanulmány csak kevés adattal terjed ki; a nézés irányán kívül eső világos mező; a fény színe; ami a pupilla mögött történik."
+      },
+      "sweet": {
+        "trick": "A trükk: a pupilla nem az a rekesz, amely kiegyenlíti a világ fényét. Nyolc nagyságrendből alig valamivel többet vesz el egynél; a többit a recehártya végzi, amely egészen különböző világosságokhoz tud alkalmazkodni. Cserébe a pupilla gyors, és a szűk pupilla élesebbé teszi a képet.",
+        "numbers": "Az oldal nyolc nagyságrendjén egy harmincéves pupillája 12,3-szeresére változtatja a területét, egy húszévesé 14,1-szeresére, egy nyolcvanévesé 5,2-szeresére. Még teljes sötétben és végtelen fényben is legfeljebb 17,1-szeres volna a képlet szerint, húszévesen. Ezért a képen a recehártyára jutó fény szinte egyenesen emelkedik, 1 helyett 0,837 meredekséggel."
+      },
+      "symbols": {
+        "F": "a szaruhártyán ható fénymennyiség",
+        "L": "a világos mező fénysűrűsége",
+        "a": "a világos mező területe, négyzetfokban",
+        "theta": "a világos mező átmérője, szögként",
+        "M": "szemtényező: 0,1, ha egy szem van fényben, 1, ha mindkettő",
+        "e": "a fényben lévő szemek száma",
+        "Dsd": "a pupilla tágassága a viszonyítási életkorban",
+        "F846": "a fénymennyiség, amelyre a képlet vonatkozik (Stanley és Davies)",
+        "D": "mindkét pupilla tágassága",
+        "y": "életkor",
+        "y0": "viszonyítási életkor",
+        "T": "a recehártya megvilágítása",
+        "p": "a pupilla területe",
+        "L0": "éjszakai fénysűrűség, az oldal sötét vége",
+        "p0": "a pupilla területe azon az éjszakán",
+        "T0": "a recehártya megvilágítása azon az éjszakán",
+        "sT": "az egyenes meredeksége",
+        "bT": "az egyenes értéke 1 cd/m²-nél, tízes nagyságrendként",
+        "xy": "a fénysűrűség és a recehártya megvilágításának logaritmusa a 81 pontban",
+        "means": "átlagaik"
+      }
+    },
+    "checks": {
+      "cases": {
+        "pupil": {
+          "demonstration": {
+            "title": "A szerzők bemutatója: 4,839 mm",
+            "setting": "1 cd/m² 60°-os mezőn, mindkét szem, 40 év.",
+            "reads": "Watson és Yellott egy bemutatóban mutatja be a képletét (17. ábra). 60°-os mezőre, 40 évre, mindkét szemre és 1 cd/m²-re állítva 4,839 mm-t mutat.",
+            "why": "Egyszerre ellenőrzi az egész képletet: az F = 1 · 900π = 2827 fénymennyiséget, a Stanley és Davies szerinti 5,159 mm-es tágasságot és az életkort, 11,42 évvel a viszonyítási kor felett, évi −0,0280 mm-rel. Az ábra három tizedesre kerekít."
+          },
+          "one_eye": {
+            "title": "Egy szem a fényben: 3,828 mm",
+            "setting": "100 cd/m² 60°-os mezőn, csak a bal szem a fényben, 30 év.",
+            "reads": "A hatás a szemek e számától függ: M(1) = 0,1, M(2) = 1. A pupillát vezérlő fénymennyiség a fénysűrűség, a terület és e tényező szorzata, F = L·a·M(e).",
+            "why": "Ellenőrzi a szemtényezőt: egy megvilágított szemmel a 100 cd/m² úgy számít, mint 10 cd/m² mindkettőben, F = 100 · 900π · 0,1 = 28 274, és mindkét pupilla 3,828 mm. A jobb szem árnyékban marad, és a pupillája ugyanolyan tág."
+          },
+          "winn": {
+            "title": "Winn és munkatársai mérése: 5,90 mm 50 évesen",
+            "setting": "9 cd/m² 10°-os mezőn, egy szem a fényben, 50 év.",
+            "reads": "Winn és munkatársai 91, 17 és 83 év közötti ember pupilláját mérték meg, az egyik szembe jutó fénnyel és 10°-os világos mezővel. 9 cd/m²-nél egyenest illesztettek a mérésekre, évi −0,043 mm meredekséggel és 8,046 mm tengelymetszettel.",
+            "why": "Mérésekkel ellenőrzi a képletet: az egyenes 50 évesen 8,046 − 0,043 · 50 = 5,896 mm-t ad, az oldal 5,920 mm-t. Az egyes szemek körülbelül 1 mm-rel szóródnak az egyenes körül; 91 szem alapján maga az egyenes körülbelül 1/√91 mm = 0,105 mm pontos, ez 5,896 mm 1,8 %-a."
+          },
+          "troland": {
+            "title": "Egy szem elvakítva: 44 605 troland",
+            "setting": "10 000 cd/m² 60°-os mezőn, csak a bal szem a fényben, 30 év.",
+            "reads": "A troland a fénysűrűségen keresztül van definiálva: T = L × p, ahol L a fénysűrűség cd/m²-ben, p a pupilla területe mm²-ben.",
+            "why": "Ellenőrzi az elvakított szem recehártyájára jutó fényt: a pupillák 2,383 mm-esek, a területük 4,461 mm², és 10 000 cd/m² szorozva 4,461 mm²-rel 44 605 troland. Az árnyékban lévő jobb szem semmit sem kap, pedig a pupillája ugyanolyan szűk."
+          },
+          "span": {
+            "title": "Amit a pupilla egymagában elér: 12,3-szeres tényező",
+            "setting": "A déli égbolt, 10 000 cd/m², 60°-os mezőn, mindkét szem, 30 év.",
+            "reads": "Az emberi szemben a pupilla átmérője nagyjából 2 és 8 mm között van, és a recehártya megvilágítása arányos a pupilla területével. A pupillareflex nagyon gyorsan, nagyjából tízszeres tényezővel igazítja a recehártyát érő fényt. A felhős, holdtalan éjszakai égbolt fénysűrűsége 100 µcd/m², a derült déli égbolté 10 kcd/m².",
+            "why": "Ellenőrzi a választ az oldal kérdésére: 30 évesen a pupilla éjjel 7,570 mm, délben 2,157 mm; a területe (7,570/2,157)² = 12,3-szeresére csökken, miközben a fény 10⁸-szor erősebb lesz.",
+            "step": "Azonos fénysűrűség mellett a troland arányos a pupilla területével (T = L·p). Amit a pupilla egymagában megváltoztat, az tehát az éjszakai területének és a déli területének hányadosa, az átmérők arányának négyzete. A források a tartományt (2–8 mm, 16-szoros tényező) és a „nagyjából tízszerest” adják meg; a 12,3 a képlet az oldal két végén."
+          },
+          "fit": {
+            "title": "A szerzők egyenese: meredekség 0,836772",
+            "setting": "60°-os mező, mindkét szem, 30 év; az egyenes minden fénysűrűségre 10⁻⁴ és 10⁴ cd/m² között.",
+            "reads": "Watson és Yellott a recehártya trolandban mért megvilágítását ábrázolja a fénysűrűség függvényében, mindkettőt logaritmikusan, a legjobban illeszkedő egyenessel: 0,836772 x + 1,20782, r² = 0,998, 60°-os mezőre, 30 évre és mindkét szemre, 10⁻⁴ és 10⁴ cd/m² között. A görbék feltűnően egyenesek.",
+            "why": "Egyszerre ellenőrzi az egész görbét, nem csak egy pontot: az oldal meredeksége 0,8367720, a szerzőké 0,836772. 1 alatt marad, mert a pupilla szűkül.",
+            "step": "Hogyan illesztették a szerzők az egyenesüket, azt nem írják. Az oldal a legkisebb négyzeteket veszi 81 pontra, egymástól egy tized nagyságrendnyire, és így eltalálja mind a hat nyomtatott jegyet, az 1,20782-es tengelymetszetet is; egy század nagyságrendnyi távolságú pontokkal a meredekség 0,83584 volna."
+          }
+        }
+      },
+      "symbols": {
+        "pupil_D": "mindkét pupilla tágassága",
+        "pupil_Dsd": "tágasság Stanley és Davies szerint, a viszonyítási életkorban",
+        "pupil_F": "a szaruhártyán ható fénymennyiség: fénysűrűség szorozva a mező területével és a szemtényezővel",
+        "pupil_y": "életkor",
+        "pupil_y0": "viszonyítási életkor, 28,58 év",
+        "pupil_L": "fénysűrűség",
+        "pupil_theta": "a világos mező átmérője",
+        "pupil_M": "szemtényező: 0,1 egy szemre, 1 kettőre",
+        "pupil_e": "a fényben lévő szemek száma",
+        "pupil_a": "a világos mező területe",
+        "pupil_Dw": "tágasság Winn és munkatársai egyenesén",
+        "pupil_b": "az egyenes tengelymetszete",
+        "pupil_s": "az egyenes meredeksége életévenként",
+        "pupil_T": "a recehártya megvilágítása",
+        "pupil_p": "a pupilla területe",
+        "pupil_d": "a pupilla átmérője",
+        "pupil_k": "a tényező, amellyel a pupilla egymagában megváltoztatja a fényt",
+        "pupil_p01": "a pupilla területe éjjel és délben",
+        "pupil_slope": "az egyenes meredeksége",
+        "pupil_intercept": "az egyenes értéke 1 cd/m²-nél, tízes nagyságrendként",
+        "pupil_xy": "a fénysűrűség és a recehártya megvilágításának logaritmusa a 81 pontban"
+      }
+    }
+  }
+}

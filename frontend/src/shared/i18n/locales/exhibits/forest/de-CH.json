@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "forest": {
+      "at": {
+        "forest": "Ein Wald, von oben gesehen: Auf jedem Platz eines Gitters steht ein Baum oder nicht, zufällig. Die Dichte sagt, welcher Anteil der Plätze einen Baum trägt.",
+        "fire": "Zünden Sie den Wald an seinem linken Rand an. Das Feuer springt von Baum zu Baum, immer zu den Nachbarn, und hinterlässt Asche. In einem lichten Wald erlischt es bald.",
+        "crossing": "Pflanzen Sie etwas dichter, und das Feuer läuft plötzlich bis an den anderen Rand. Wo kippt der Wald?"
+      },
+      "view": "Der Wald von oben, an seinem linken Rand angezündet: grün die Bäume, rot die brennenden, grau die Asche; die leeren Plätze bleiben frei",
+      "density": "Dichte",
+      "density_axis": "Dichte (%)",
+      "play": {
+        "title": "Den Wald anzünden",
+        "hint": "Pflanzen Sie den Wald mit der Dichte und der Seitenlänge Ihrer Wahl, auf einem Gitter mit vier oder sechs Nachbarn, und zünden Sie seinen linken Rand an. Ein dichterer Wald aus demselben Startwert behält jeden Baum und bekommt weitere dazu; «Neuer Wald» pflanzt einen anderen. Derselbe Wald wächst jedes Mal gleich.",
+        "light": "Rand anzünden",
+        "again": "Nochmals anzünden",
+        "out": "Abbrennen",
+        "new": "Neuer Wald",
+        "lattice": "Nachbarn",
+        "square": "Vier (Quadrat)",
+        "triangular": "Sechs (Dreieck)",
+        "size": "Plätze je Seite",
+        "caption": "Ein Wald von {{size}} × {{size}} Plätzen mit {{count}} Bäumen, an seinem linken Rand angezündet. Schematisch.",
+        "waiting": "Der Wald steht. Zünden Sie seinen linken Rand an.",
+        "burning": "Schritt {{step}}: {{burnt}} von {{count}} Bäumen verbrannt oder in Flammen.",
+        "crossed": "Das Feuer ist durch den Wald gelaufen: Es brannte {{steps}} Schritte und erfasste {{share}} % der Bäume.",
+        "died": "Das Feuer erlosch nach {{steps}} Schritten, {{share}} % der Bäume verbrannt; den rechten Rand hat es nicht erreicht.",
+        "expected": "Für diesen Wald berechnet: die Dichte, ab der er durchbrennt. Darunter erlischt das Feuer; knapp darüber läuft es hindurch."
+      },
+      "figures": {
+        "trees": "Bäume",
+        "burnt": "Verbrannt (% der Bäume)",
+        "steps": "Schritte",
+        "own": "Brennt durch ab (%)"
+      },
+      "chance": {
+        "title": "Die Wahrscheinlichkeit durchzubrennen",
+        "hint": "Der Anteil von {{forests}} Wäldern jeder Grösse, die das Feuer durchquert, gegen die Dichte: Je grösser der Wald, desto steiler die Stufe um die Schwelle p_c. Gestrichelt: die eingestellte Dichte.",
+        "size": "{{size}} × {{size}}",
+        "value": "Durchgebrannte Wälder (%)",
+        "now": "dieser Wald",
+        "half": "Die Hälfte der Wälder von {{size}} × {{size}} brennt ab {{half}} % durch; die Schwelle des endlosen Gitters liegt bei {{pc}} %."
+      },
+      "model": {
+        "intro": "Jeder Platz trägt mit der Wahrscheinlichkeit p einen Baum, was immer seine Nachbarn tragen. Das Feuer kommt durch, wenn eine Kette benachbarter Bäume den linken Rand mit dem rechten verbindet: Ob der Wald abbrennt, ist eine Frage der Geometrie, des Zusammenhangs der Bäume.",
+        "planted": "Jeder Platz wird mit der Wahrscheinlichkeit p bepflanzt; ein Wald von L × L Plätzen trägt also im Mittel p·L² Bäume.",
+        "by_hand": "Einen Wald von 2 × 2 Plätzen kann man von Hand zählen: Mit vier Nachbarn kommt das Feuer genau dann durch, wenn die obere oder die untere Reihe voll ist.",
+        "two": "Eins minus die Wahrscheinlichkeit, dass keine Reihe voll ist: an der Schwelle 57.9 %, bei der Hälfte 7/16. Mit sechs Nachbarn hilft die Diagonale: 3p² − 2p³.",
+        "threshold": "In einem endlosen Wald gibt es eine scharfe Dichte: Darunter ist jede Gruppe von Bäumen endlich, und das Feuer erlischt immer; darüber reicht eine Kette von Bäumen bis ins Unendliche. Das ist die Perkolationsschwelle p_c.",
+        "pc": "Mit vier Nachbarn (dem Quadratgitter) liegt sie bei 0.592746, auf viele Stellen gemessen, aber in keiner geschlossenen Form bekannt; mit sechs (dem Dreiecksgitter) bei genau einer Hälfte.",
+        "finite": "Ein endlicher Wald hat keine scharfe Dichte: Die Wahrscheinlichkeit, dass er durchbrennt, steigt in einer S-Kurve um p_c. Je grösser der Wald, desto steiler das S.",
+        "width": "Die Breite der S-Kurve schrumpft mit einer Potenz der Seitenlänge, mit dem Exponenten ν = 4/3: jedes Mal, wenn sich die Seite verdoppelt, auf etwa 0.6. Die Wälder mit 8 und mit 32 Plätzen je Seite zeigen es.",
+        "cardy": "Und genau an der Schwelle? Dort brennt ein quadratischer Wald mit einer Wahrscheinlichkeit durch, die mit seiner Grösse gegen eine Hälfte geht: Cardys Formel, die Langlands, Pouliot und Saint-Aubin auf einem Quadrat von einer Million Plätzen genau dieses Gitters bestätigten."
+      },
+      "symbols": {
+        "p": "Dichte: die Wahrscheinlichkeit, dass auf einem Platz ein Baum steht",
+        "N": "Bäume im Wald, im Mittel",
+        "L": "Plätze entlang einer Seite",
+        "P2": "Wahrscheinlichkeit, dass ein Wald von 2 × 2 Plätzen durchbrennt",
+        "pc_square": "Perkolationsschwelle mit vier Nachbarn (Quadratgitter)",
+        "pc_triangle": "Perkolationsschwelle mit sechs Nachbarn (Dreiecksgitter)",
+        "w": "Breite der S-Kurve: die Streuung der Dichten, bei denen Wälder der Seite L zuerst durchbrennen",
+        "nu": "kritischer Exponent der Korrelationslänge, 4/3 in der Ebene",
+        "PL": "Wahrscheinlichkeit, dass ein Wald von L × L Plätzen mit sechs Nachbarn durchbrennt"
+      },
+      "computed": {
+        "system": "Hier bewegt sich nichts nach einer Differentialgleichung. Der Wald wird von einem Zufallsgenerator mit Startwert gepflanzt, und das Feuer wird Schritt für Schritt gezählt.",
+        "tree": "Auf Platz i steht ein Baum, wenn seine Zufallszahl unter der Dichte liegt. So behält ein dichterer Wald aus demselben Startwert jeden Baum und bekommt weitere dazu.",
+        "ui": "i-te Zahl des Zufallsgenerators, von 0 bis unter 1",
+        "p": "Dichte",
+        "i": "der Platz, Reihe um Reihe von oben links gezählt",
+        "fire": "Das Feuer ist eine Breitensuche: Die Bäume des linken Rands brennen im Schritt 0, und jeder Baum fängt im Schritt nach seinem ersten Nachbarn Feuer. Ein Baum brennt einen Schritt lang; dann ist er Asche.",
+        "step": "Der Schritt eines Baums ist um eins grösser als der kleinste Schritt unter seinen Nachbarn: die Länge seiner kürzesten Kette von Bäumen vom linken Rand.",
+        "ti": "Schritt, in dem Baum i Feuer fängt",
+        "steps": "Schritte",
+        "E": "die Bäume des linken Rands",
+        "Ni": "die Nachbarn von Platz i: vier oder sechs",
+        "own": "Das Diagramm braucht viele Wälder bei jeder Dichte. Jeder Wald hat eine eigene Durchbruchdichte: die kleinste Dichte, bei der eine Kette seiner Bäume die Ränder verbindet. Die Seite findet sie durch Eindringen: vom linken Rand aus immer in den benachbarten Platz mit der kleinsten Zufallszahl, bis der rechte Rand erreicht ist; die grösste dabei genommene Zahl ist sie.",
+        "share": "Ein Wald brennt bei der Dichte p durch, wenn seine eigene Durchbruchdichte unter p liegt. So ist der Anteil von N Wäldern, die durchbrennen, für jede Dichte auf einmal bekannt.",
+        "pstar": "Durchbruchdichte von Wald k",
+        "C": "eine Kette benachbarter Plätze vom linken Rand zum rechten",
+        "R": "Anteil der Wälder der Seite L, die bei der Dichte p durchbrennen",
+        "N": "Wälder",
+        "random": "Die Wälder kommen aus einem Zufallsgenerator mit Startwert (Mulberry32, auf ganzen 32-Bit-Zahlen); Wald k eines Laufs aus dem Startwert plus k. Derselbe Startwert gibt denselben Wald in Ihrem Browser, im Rechenkern der Seite und in ihren Tests.",
+        "check": "Die Tests der Seite probieren jede Bepflanzung von Wäldern bis 4 × 4 Plätze durch, 65 536 an der Zahl, und zählen, wie viele durchbrennen; sie halten das Feuer an eine zweite Rechnung und die Durchbruchdichten an ein zweites Verfahren. Gerechnet wird in Ihrem Browser, mit denselben Formeln wie im Rechenkern der Seite.",
+        "left_out": "Weggelassen: Wind und Hänge, die ein Feuer in eine Richtung treiben; Bäume, die länger als einen Schritt brennen oder von weiter als einem Nachbarn Feuer fangen; ein Feuer, das in einem Baum erlischt, ohne ihn zu verbrennen; und Bäume, die nachwachsen, wie in anderen Waldbrandmodellen. Die Zeit des Feuers zählt in Schritten, nicht in Minuten."
+      },
+      "sweet": {
+        "own": "Der Trick: Jeder Wald hat eine eigene Dichte, bei der er kippt. Schieben Sie den Regler langsam hoch: Der Wald behält seine Bäume und bekommt weitere dazu, und bei einer Dichte schliesst sich die erste Kette von Rand zu Rand. Das Feuer, das eben noch erlosch, läuft jetzt ganz hindurch. Ein Baum kann den Unterschied machen.",
+        "hex": "Auf dem Gitter mit sechs Nachbarn ist der Wald das Brett des Spiels Hex, eine Raute: Entweder verbinden die Bäume links und rechts, oder die leeren Plätze verbinden oben und unten, nie beides und nie keines. Bei der Dichte einer Hälfte sind Bäume und Lücken gleich, also brennt jedes solche Brett mit genau einer Wahrscheinlichkeit von einer Hälfte durch, wie klein es auch ist.",
+        "hex_reads": "Bäume bei der Dichte p sind Lücken bei der Dichte 1 − p, und das Brett, über seine lange Diagonale gewendet, tauscht die beiden Randpaare. Bei p = 1/2 sind beide Seiten gleich: eine Hälfte, exakt gezählt für Bretter bis 4 × 4.",
+        "small": "Das Quadratgitter hat keinen solchen Spiegel. An der Schwelle brennen seine kleinen Wälder öfter als zur Hälfte durch: 2 × 2 mit 57.9 %, 3 × 3 mit 56.7 %, 4 × 4 mit 55.6 %, und mit wachsender Grösse nähern sie sich der Hälfte.",
+        "small_title": "Exakt gezählt bei {{density}} %",
+        "exact": "{{size}} × {{size}} brennt durch (%)",
+        "longest": "Und das Feuer brennt am längsten nahe der Schwelle, etwas darüber: Dort sind die ersten Ketten hindurch lang und verwinkelt. In Wäldern von 32 × 32 brennen die längsten Feuer bei einer Dichte von 64 % mit vier Nachbarn und 54 % mit sechs; weit darüber läuft das Feuer geradewegs hindurch.",
+        "chart_hint": "{{forests}} Wälder von {{size}} × {{size}} bei jeder Dichte: die Schritte, die das Feuer brennt, und der Anteil der Bäume, den es erfasst, gegen die Dichte.",
+        "steps": "Schritte, die das Feuer brennt",
+        "burnt": "Verbrannte Bäume (%)"
+      }
+    },
+    "checks": {
+      "cases": {
+        "forest": {
+          "square": {
+            "title": "Wo die Hälfte der Wälder durchbrennt, vier Nachbarn",
+            "setting": "1000 Wälder von 32 × 32 Plätzen auf dem Quadratgitter, ab dem Startwert 1957.",
+            "reads": "Newman und Ziff setzen die Schwelle des endlosen Quadratgitters auf p_c = 0.59274621. Die Hälfte der Wälder der Seite sollte nahe daran durchbrennen; ihre Mitte streut um den Standardfehler √(π/2)·σ/√N.",
+            "why": "Prüft die Bepflanzung, die Nachbarn des Feuers und die Durchbruchdichten zusammen: Die Mitte der 1000 Wälder liegt bei 0.5905, 0.38 % unter p_c. Erlaubt: drei Standardfehler, 0.80 %. Ein Nachbar zu viel oder zu wenig würde sie weit verschieben.",
+            "step": "Die Quellen geben p_c für das endlose Gitter. Jeder Wald von 32 × 32 brennt bei einer eigenen Dichte durch, um die Mitte gestreut mit σ ≈ 0.04 (gemessen 0.0386); die Mitte von N = 1000 hat den Standardfehler √(π/2)·σ/√N = 0.0016, wie der Median normalverteilter Stichproben. Ein endlicher Wald verschiebt die Mitte ein wenig; drei Standardfehler lassen dafür Raum."
+          },
+          "cardy": {
+            "title": "An der Schwelle brennt ein quadratischer Wald mit der Hälfte durch",
+            "setting": "1000 Wälder von 32 × 32 Plätzen auf dem Quadratgitter bei der Dichte p_c = 0.59274621, ab dem Startwert 1957.",
+            "reads": "Cardys Formel gibt die Wahrscheinlichkeit, dass ein Cluster an der Schwelle ein Rechteck durchquert; für ein Quadrat ist sie 1/2. Langlands, Pouliot und Saint-Aubin massen 0.5001 auf einem Quadrat von 1000 × 1000 Plätzen.",
+            "why": "Prüft den Anteil, der genau an der Schwelle durchbrennt: 52.1 % der 1000 Wälder, 4.2 % über der Hälfte. Erlaubt: drei Standardfehler eines Anteils, 9.5 %.",
+            "step": "Cardys Seitenverhältnis r = K(1 − k²)/2K(k²) ist 1 bei k = 3 − 2√2 (hier durch Halbieren gefunden), also η = ((1 − k)/(1 + k))² = 1/2, und (8) ergibt 1/2. Ein Wald zählt 1, wenn er durchbrennt, sonst 0: Der Anteil von N hat den Standardfehler √(1/(4N)) = 1.6 Prozentpunkte. Die Formel gilt für grosse Quadrate; bei 32 × 32 liegt der Anteil etwas darüber."
+          },
+          "triangular": {
+            "title": "Wo die Hälfte der Wälder durchbrennt, sechs Nachbarn",
+            "setting": "1000 Wälder von 32 × 32 Plätzen auf dem Dreiecksgitter, ab dem Startwert 1957.",
+            "reads": "Jedes vollständig triangulierte Gitter, das Dreiecksgitter darunter, hat die Platzschwelle 1/2. Die Hälfte der Wälder der Seite sollte nahe daran durchbrennen.",
+            "why": "Prüft das Gitter mit sechs Nachbarn: Die Mitte der 1000 Wälder liegt bei 0.4995, 0.11 % unter der Hälfte. Erlaubt: drei Standardfehler, 0.95 %.",
+            "step": "Wie bei vier Nachbarn: Die Mitte von N = 1000 Wäldern, jeder gestreut mit σ ≈ 0.04 (gemessen 0.0389), hat den Standardfehler √(π/2)·σ/√N = 0.0016."
+          },
+          "hex": {
+            "title": "Das Hex-Brett bei der Hälfte",
+            "setting": "Ein Wald von 4 × 4 Plätzen auf dem Dreiecksgitter, ein Hex-Brett, bei der Dichte 1/2: alle 65 536 Bepflanzungen gezählt.",
+            "reads": "Auf einem Hex-Brett hat, wie immer es gefüllt ist, genau ein Spieler seine beiden Ränder verbunden: die Bäume von links nach rechts oder die Lücken von oben nach unten, nie beides und nie keines.",
+            "why": "Prüft die sechs Nachbarn exakt: 32 768 der 65 536 Bepflanzungen brennen durch, die Hälfte bis zur letzten Stelle. Ohne die beiden diagonalen Nachbarn würde dasselbe Brett nur in 33.9 % der Bepflanzungen durchbrennen.",
+            "step": "Bei der Dichte 1/2 ist ein Baum so wahrscheinlich wie eine Lücke, und das Brett, über seine lange Diagonale gewendet, tauscht links und rechts mit oben und unten; also brennen die Bäume so oft durch, wie die Lücken oben und unten verbinden, und nach dem Hex-Satz ergibt beides zusammen eins."
+          },
+          "two_by_two": {
+            "title": "Ein Wald von 2 × 2, von Hand gezählt",
+            "setting": "Ein Wald von 2 × 2 Plätzen auf dem Quadratgitter bei der Dichte p_c = 0.59274621.",
+            "reads": "Die Wahrscheinlichkeit, von links nach rechts durchzukommen, ist die Summe über alle Bepflanzungen, die durchbrennen, jede gewichtet mit p^k·(1 − p)^(n² − k) für ihre k Bäume.",
+            "why": "Prüft die exakte Zählung gegen die Hand: 57.93 % auf beiden Wegen. Eine Zählung, die das Feuer über eine Ecke springen liesse, gäbe 3p² − 2p³ = 63.8 %.",
+            "step": "Mit vier Nachbarn brennt ein Wald von 2 × 2 durch, wenn seine obere oder seine untere Reihe voll ist, jede mit der Wahrscheinlichkeit p²: eins minus die Wahrscheinlichkeit, dass keine es ist, 1 − (1 − p²)² = 2p² − p⁴."
+          }
+        }
+      },
+      "symbols": {
+        "forest_pc": "Perkolationsschwelle des endlosen Gitters",
+        "forest_middle": "Dichte, bei der die Hälfte der N Wälder durchbrennt: die Mitte ihrer Durchbruchdichten",
+        "forest_sigma": "Streuung der Durchbruchdichten der Wälder",
+        "forest_N": "Wälder",
+        "forest_error": "Standardfehler der Mitte",
+        "forest_pi": "Wahrscheinlichkeit, dass ein Cluster an der Schwelle das Rechteck von Seite zu Seite durchquert",
+        "forest_eta": "Doppelverhältnis der vier Ecken des Rechtecks",
+        "forest_r": "Seitenverhältnis des Rechtecks, 1 für ein Quadrat",
+        "forest_k": "Modul der elliptischen Integrale",
+        "forest_K": "vollständiges elliptisches Integral erster Art",
+        "forest_P": "Wahrscheinlichkeit, dass das Feuer den Wald durchquert",
+        "forest_p": "Dichte: die Wahrscheinlichkeit, dass auf einem Platz ein Baum steht",
+        "forest_A": "die Bepflanzungen, in denen eine Kette von Bäumen links und rechts verbindet",
+        "forest_trees": "Bäume einer Bepflanzung",
+        "forest_PL": "Wahrscheinlichkeit, dass die Bäume auf einem Hex-Brett der Seite L links und rechts verbinden"
+      }
+    }
+  }
+}

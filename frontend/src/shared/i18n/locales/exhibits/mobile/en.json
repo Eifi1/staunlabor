@@ -1,0 +1,145 @@
+{
+  "experiments": {
+    "mobile": {
+      "at": {
+        "rods": "A rod hangs from a thread. From its ends hang two more rods, and from those hang leaves or yet another rod. Each rod is a little balance of its own, and the whole is a mobile.",
+        "you": "You make the leaves heavier or lighter and shift the threads until all four rods hang level. In the puzzles it is the other way round: the threads are fixed, and you look for the weights."
+      },
+      "view_scene": "The mobile from the side: four rods, five leaves, the tilt of each rod",
+      "view_answers": "Which rods tip when one leaf gets 1 g heavier",
+      "drawing": {
+        "rod": "Rod {{n}}",
+        "more": "{{leaf}} +1 g"
+      },
+      "play": {
+        "title": "The mobile",
+        "hint": "Make a leaf heavier, then bring the rods back into balance, best from the bottom up.",
+        "caption": "The dot is the centre of mass of the loads at the ends, together with the rod itself. Once all is at rest, it hangs straight below the thread. The dashed line is level.",
+        "which_leaf": "Leaf",
+        "leaf": "Weight of leaf {{leaf}}",
+        "which_rod": "Rod, counted from the top",
+        "thread": "Thread on rod {{rod}}, from the left end",
+        "thread_hint": "This is where the thread that carries this rod sits. It can be moved to within 1 cm of the ends.",
+        "bail": "Height of the bails",
+        "bail_hint": "Each rod hangs from a bail, a stiff bracket. The thread is tied this high above the rod.",
+        "own": "Weight of the rods",
+        "own_hint": "At 0 the rods weigh nothing. Otherwise each rod counts at its middle.",
+        "balance": "Balance",
+        "more": "Leaf {{leaf}}: +1 g",
+        "puzzle": "Puzzle",
+        "left": "Left on rod {{rod}}",
+        "right": "Right on rod {{rod}}",
+        "tilt": "Tilt of rod {{rod}}",
+        "down_left": "left end lower",
+        "down_right": "right end lower",
+        "level_at": "Level at",
+        "level_note": "from the left end",
+        "total": "Load on the top thread",
+        "status": {
+          "level": "All four rods hang level. The top thread carries {{total}} g.",
+          "tilted": "Level rods: {{done}} of 4. Rod {{rod}} tilts most: {{tilt}}°.",
+          "puzzle": "Puzzle {{n}} of {{of}}: the threads stay, find the five leaves in whole grams. Level rods: {{done}} of 4.",
+          "solved": "Puzzle {{n}} of {{of}} solved: all four rods hang level."
+        }
+      },
+      "sweet": {
+        "answer": "One begins at the bottom. A rod hangs level when weight times distance from the thread is the same on both sides. For that one only has to know what hangs at its ends. Once the lower rods are done, they count as a single weight for the next one. Alexander Calder, who built his mobiles this way, said so himself: he began with the smallest and worked up.",
+        "weight": "A thread passes on weight and nothing else. Whether the rod below hangs askew, and how the load is shared out on it, the rod above never learns. So a gram moved from leaf D to leaf E tips rod 4 alone. A gram more on leaf E, though, tips every rod above it: rod 4 by 16.7°, rod 3 by 10.8° and rod 1 by 14.4°. Rod 2, on the other branch, does not stir.",
+        "caption": "This page's mobile, level, then one leaf made 1 g heavier: this is how far each rod tips. Only the rods above that leaf answer."
+      },
+      "model": {
+        "intro": "First a single rod that weighs nothing itself. Two loads pull down at its ends, and the thread holds it in between. That is a lever.",
+        "lever": "The rod hangs level when the left load times its distance from the thread equals the right load times its distance. With 2 g on the left, 4 g on the right and a length of 18 cm, the thread sits 12 cm from the left end: nearer the heavier load.",
+        "sums": "The loads are added up from the leaves to the ceiling. On the right of the top rod hangs everything rod 3 carries, no matter how it is shared out there.",
+        "tilt_intro": "If the thread is in the wrong place, the rod tips. It turns until the centre of mass of its loads lies straight below the thread.",
+        "tilt": "The further the centre of mass lies beside the thread, the more the rod tilts. The higher above the rod the thread is tied, the less it tilts.",
+        "bail": "The bail makes the mobile forgiving. With one gram more on leaf E the top rod tilts by 37.6° with bails 2 cm high, by 14.4° at 6 cm and by only 7.3° at 12 cm. A fine balance needs the opposite: its centre of mass lies only slightly below the axis it turns on. If it lay above, the rod would tip over. Bending the rods downwards does the same without a bail.",
+        "forks": "For the same reason these forks do not fall off the glass:"
+      },
+      "computed": {
+        "order": "The page works out rod 4 first, then rod 3, rod 2 and finally rod 1. Each rod needs only the load of the rods below it, so one pass is enough, with no trial and error.",
+        "own": "This is where the thread belongs when the rod has a weight too. Its weight acts at the middle and draws the thread towards it. At 0.1 g per centimetre, rod 2 hangs level with the thread at 11.3 cm instead of 12 cm.",
+        "energy": "This is the potential energy of the whole mobile, up to a fixed amount. Each term holds the tilt of one rod only. So each rod finds its lowest position by itself, and there is only one.",
+        "level": "Here a rod counts as level up to a tilt of 0.5°. That limit is a choice. Each puzzle has exactly one solution in whole grams from 1 to 9.",
+        "left_out": "Left out are the swinging until all is at rest, the turning of the rods about their threads, draughts, friction at the knots, the weight of threads and bails, and the bending of the rods. In the drawing parts may overlap. In a real mobile they should not touch."
+      },
+      "symbols": {
+        "l": "load at the left end",
+        "r": "load at the right end",
+        "L": "length of the rod",
+        "p": "place of the thread, from the left end",
+        "l1": "load on the left of the top rod",
+        "r1": "load on the right of the top rod",
+        "m": "weights of the leaves A to E",
+        "theta": "tilt of the rod, positive with the right end down",
+        "x": "distance of the centre of mass from the thread, along the rod to the right",
+        "h": "height of the bail",
+        "own": "weight of the rod itself",
+        "E": "potential energy",
+        "g": "gravitational acceleration",
+        "M": "load on the thread of rod i, with the rod",
+        "xi": "distance of the centre of mass from the thread at rod i",
+        "thetai": "tilt of rod i"
+      }
+    },
+    "checks": {
+      "cases": {
+        "mobile": {
+          "lever": {
+            "title": "The thread on rod 2: 12 cm",
+            "setting": "The page's mobile, rod 2 with 2 g on the left and 4 g on the right.",
+            "reads": "Load times distance is the same on both sides, and the two distances add up to 18 cm.",
+            "why": "Checks the law of the lever on a single rod."
+          },
+          "bottom_up": {
+            "title": "Built from the bottom: 32 cm",
+            "setting": "The leaves A to E weigh 1, 2, 3, 4 and 5 g.",
+            "reads": "The loads of the lower rods added up, then the law of the lever at the top rod.",
+            "why": "Checks that each rod counts everything that hangs below it.",
+            "step": "Rod 2 carries 1 + 2 = 3 g. Rod 4 carries 4 + 5 = 9 g, so rod 3 carries 3 + 9 = 12 g. On the top rod, 40 cm long, 3 g hang on the left and 12 g on the right. By the law of the lever 3·p = 12·(40 − p)."
+          },
+          "gram": {
+            "title": "One gram more on leaf E: 16.7°",
+            "setting": "The page's mobile, leaf E with 2 g instead of 1 g.",
+            "reads": "Measured on the level rod, the centre of mass lies 1.8 cm beside the thread and 6 cm below the top of the bail.",
+            "why": "Checks the tilt of a rod that is out of balance.",
+            "step": "The thread sits 3 cm from the left end of the 12 cm rod. On the left hang 3 g, on the right 2 g at a distance of 9 cm. The centre of mass lies (2·9 − 3·3)/5 = 1.8 cm to the right of the thread. It hangs straight below the thread, so tan θ = 1.8/6."
+          },
+          "bail": {
+            "title": "Higher bails: 7.3°",
+            "setting": "Leaf E with 2 g, all bails 12 cm high.",
+            "reads": "One gram at a distance of 20 cm, divided by the load of 13 g and the height of 12 cm.",
+            "why": "Checks that a high bail makes the mobile less sensitive.",
+            "step": "Without the extra gram the top rod is in balance. The gram acts 20 cm to the right of the thread and shifts the centre of mass by 1·20/13 = 1.54 cm. Then tan θ = 1.54/12."
+          },
+          "heavy_rod": {
+            "title": "A rod with weight: 11.3 cm",
+            "setting": "The page's mobile, the rods weighing 0.1 g per centimetre.",
+            "reads": "The centre of mass of 2 g at the left end, 4 g at the right end and 1.8 g in the middle.",
+            "why": "Checks that the rod itself is counted.",
+            "step": "Rod 2 is 18 cm long and weighs 1.8 g, counted at its middle at 9 cm. It hangs level when the thread sits above the centre of mass: (4·18 + 1.8·9)/(2 + 4 + 1.8)."
+          },
+          "lowest": {
+            "title": "The lowest position: 41.6°, left end down",
+            "setting": "The page's mobile, leaf C with 5 g instead of 2 g.",
+            "reads": "The tilt at which the loads on rod 3 together hang lowest, found by searching.",
+            "why": "Checks the tilt in a second way, without the formula for the angle.",
+            "step": "On the left hang 5 g, 16 cm from the thread, on the right 4 g, 8 cm from it, both 6 cm below the top of the bail. For every angle, weight times height is added up. The smallest value is at −41.6°."
+          }
+        }
+      },
+      "symbols": {
+        "mobile_p": "place of the thread, from the left end",
+        "mobile_l": "load at the left end",
+        "mobile_r": "load at the right end",
+        "mobile_L": "length of the rod",
+        "mobile_theta": "tilt of the rod",
+        "mobile_x": "distance of the centre of mass from the thread",
+        "mobile_h": "height of the bail",
+        "mobile_m": "weight of the rod",
+        "mobile_E": "potential energy of the loads on rod 3",
+        "mobile_g": "gravitational acceleration"
+      }
+    }
+  }
+}

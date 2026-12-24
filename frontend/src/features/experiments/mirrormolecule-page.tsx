@@ -6,6 +6,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/mirrormolecule";
 import { ExhibitFrame } from "./exhibit-frame";
 import { MirrormoleculeComputed, MirrormoleculeModel, MirrormoleculeTrick } from "./mirrormolecule-sections";
 import { NeighbourList, TwinsView } from "./mirrormolecule-views";
@@ -63,6 +64,7 @@ export function MirrormoleculePage() {
   return (
     <ExhibitFrame
       exhibit="mirrormolecule"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.mirrormolecule.at.hands")}</p>

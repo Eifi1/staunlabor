@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/lechatelier";
 import { ExhibitFrame } from "./exhibit-frame";
 import { LechatelierComputed, LechatelierModel, LechatelierTrick } from "./lechatelier-sections";
 import { DenserChart, TubeView } from "./lechatelier-views";
@@ -44,6 +45,7 @@ export function LechatelierPage() {
   return (
     <ExhibitFrame
       exhibit="lechatelier"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.lechatelier.at.tube")}</p>

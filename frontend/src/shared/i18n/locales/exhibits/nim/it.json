@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "nim": {
+      "at": {
+        "table": "Sul tavolo ci sono tre mucchi di fiammiferi. Si gioca in due, uno dopo l’altro. Chi è di turno prende da un solo mucchio quanti fiammiferi vuole, ma almeno uno. Vince chi prende l’ultimo.",
+        "play": "Qui gioca contro la pagina, che non fa errori. La si può battere lo stesso: con 3, 4 e 5 fiammiferi può vincere chi comincia, se prende ogni volta il numero giusto. Mostri i gruppi e vedrà come si fa."
+      },
+      "view_heaps": "I mucchi come file di fiammiferi",
+      "view_map": "Tutte le grandezze dei mucchi A e B: pieno dove i quattro mucchi insieme sono sicuri, e un anello dove si trova la partita",
+      "scene": {
+        "heap": "Mucchio {{heap}}, fiammiferi: {{n}}",
+        "marked": "Segnati da prendere: {{n}}",
+        "heap_axis": "fiammiferi nel mucchio {{heap}}"
+      },
+      "map": {
+        "caption": "Quali mucchi A e B sono sicuri con {{c}} in C e {{d}} in D. A ogni A corrisponde esattamente un B. Anello: la Sua partita."
+      },
+      "trick": {
+        "before": "Prima della mossa: 3, 4 e 5. I quattro e gli uno hanno un compagno, il due è solo.",
+        "after": "Dopo la mossa: 1, 4 e 5. Ogni gruppo ha un compagno.",
+        "view_before": "Mucchi di 3, 4 e 5 fiammiferi in gruppi, due fiammiferi del primo mucchio segnati",
+        "view_after": "Mucchi di 1, 4 e 5 fiammiferi in gruppi"
+      },
+      "play": {
+        "title": "Giochi contro la pagina",
+        "hint": "Tocchi un fiammifero: viene segnato con tutti quelli alla sua destra. Poi li prenda. Con la tastiera: frecce e tasto Invio.",
+        "take": "Prendi",
+        "hint_button": "Buona mossa",
+        "groups": "Mostra i gruppi",
+        "groups_hint": "Dispone ogni mucchio in otto, quattro, due e uno.",
+        "caption": "Si prende da destra: un tocco segna un fiammifero e tutti quelli alla sua destra.",
+        "caption_groups": "Sotto: in quanti mucchi si trova il gruppo. Su sfondo colorato: un numero dispari, cioè un gruppo senza compagno.",
+        "sum": "Somma nim",
+        "sum_note": "i gruppi senza compagno, sommati",
+        "good": "Buone mosse",
+        "this_start": "Questo inizio",
+        "guess": "Chi comincia e tira solo a indovinare vince una partita su",
+        "guess_note": "in media, contro questa pagina; ogni mossa permessa ugualmente probabile",
+        "guess_never": "mai: da qui vince sempre la pagina",
+        "guess_rare": "meno di una su {{n}}",
+        "last": "L’ultimo fiammifero",
+        "lasts": {
+          "wins": "vince",
+          "loses": "perde"
+        },
+        "first": "Comincia",
+        "firsts": {
+          "you": "Io",
+          "page": "La pagina"
+        },
+        "size": "Mucchio {{heap}}",
+        "fourth_hint": "Con 0 si gioca con tre mucchi.",
+        "status": {
+          "your_turn": "Tocca a Lei.",
+          "page_takes": "La pagina prende {{n}} dal mucchio {{heap}}.",
+          "page_took": "La pagina ha preso {{n}} dal mucchio {{heap}}. Tocca a Lei.",
+          "good": "Una buona mossa: {{n}} dal mucchio {{heap}}.",
+          "none": "Qui non c’è nessuna buona mossa. Ora aiuterebbe solo un errore dell’avversario, e la pagina non ne fa.",
+          "end": {
+            "wins_you": "Ha preso l’ultimo fiammifero e ha vinto.",
+            "wins_page": "La pagina ha preso l’ultimo fiammifero e ha vinto.",
+            "loses_you": "Ha dovuto prendere l’ultimo fiammifero e ha perso.",
+            "loses_page": "La pagina ha dovuto prendere l’ultimo fiammifero. Ha vinto Lei."
+          }
+        }
+      },
+      "model": {
+        "intro": "Con due mucchi il trucco si vede subito: se sono uguali, si ripete ogni mossa dell’altro nell’altro mucchio. Così si prende anche l’ultimo fiammifero. Con più mucchi funziona allo stesso modo, solo che non si fronteggiano mucchi interi, ma gruppi.",
+        "groups": "Ogni mucchio fino a 15 si può dividere in un solo modo in al massimo un otto, un quattro, un due e un uno. È il suo numero nel sistema binario.",
+        "sum": "Due gruppi uguali si annullano. Restano i gruppi che compaiono in un numero dispari di mucchi. Sommati danno la somma nim. Per 3, 4 e 5 è 2.",
+        "leaving": "Se la somma nim è 0, la posizione si dice sicura, per chi la lascia. L’altro ora deve cambiare un solo mucchio. Almeno un gruppo sparisce o compare allora solo in quel mucchio, e gli manca il compagno. Da una posizione sicura, dunque, nessuna mossa porta a una sicura.",
+        "move": "Da ogni altra posizione, invece, c’è una buona mossa. Si cerca il gruppo più grande senza compagno e si sceglie un mucchio che lo contiene. Lì sparisce, e i gruppi più piccoli si dispongono in modo che tutto torni. Il mucchio diventa di certo più piccolo, perché i gruppi minori insieme sono sempre meno di quello grande.",
+        "so": "Così si va avanti fino alla fine: uno lascia sempre una posizione sicura, l’altro mai. Anche il tavolo vuoto è una posizione sicura, e arriva di certo, perché ogni mossa toglie fiammiferi. Con tre mucchi non c’è nessuna buona mossa, oppure ce n’è una, oppure ce ne sono tre.",
+        "misere": "Spesso si gioca al contrario: chi prende l’ultimo fiammifero perde. Allora vale quasi la stessa regola. Solo quando la buona mossa lascerebbe soltanto mucchi di un fiammifero bisogna lasciarne un numero dispari invece di uno pari.",
+        "history": "Charles Bouton, dell’Università di Harvard, pubblicò nel 1901 il nome Nim e la dimostrazione. Da dove venga il gioco è incerto. Nel 1940 all’Esposizione universale di New York c’era una macchina che lo giocava, il Nimatron. Chi la batteva riceveva una moneta con la scritta «Nim Champ».",
+        "beyond": "Il Nim è più di un singolo gioco. Roland Sprague e Patrick Grundy trovarono nel 1936 e nel 1939, indipendentemente l’uno dall’altro: ogni gioco per due in cui entrambi hanno le stesse mosse, nulla è nascosto, c’è sempre una fine e perde chi non può più muovere si comporta come un solo mucchio di Nim.",
+        "others": "Parenti, perché anche lì decidono il pari e il dispari, o una regola semplice:"
+      },
+      "computed": {
+        "system": "Qui non c’è nessuna equazione differenziale. La pagina divide i mucchi in gruppi, prova ogni mossa permessa e tiene quelle che lasciano una posizione sicura.",
+        "count": "Tanti sono gli inizi sicuri con tre mucchi, se in ognuno c’è almeno un fiammifero e meno di 2ⁿ e l’ordine non conta. Per mucchi fino a 15 sono 35 su 680.",
+        "share": "È la quota degli inizi sicuri: fino a 15 fiammiferi il 5,1 %. Chi conosce la regola e comincia può quindi forzare la vittoria in 645 casi su 680, con tre mucchi riempiti a sorte e ognuno di questi inizi ugualmente probabile.",
+        "guess": "Chi tira solo a indovinare fa ogni mossa permessa con la stessa frequenza. La sua probabilità è la media delle probabilità dopo ogni mossa e la risposta della pagina. Con 3, 4 e 5 vince in media una partita su 11 340.",
+        "reply": "Se ci sono più buone mosse, la pagina fa quella che prende meno fiammiferi. Se non ce n’è nessuna, prende un fiammifero dal mucchio più grande, perché la partita duri e Lei possa ancora sbagliare.",
+        "left_out": "Tralasciati: mucchi più numerosi e più grandi, per i quali vale la stessa regola, giochi con un massimo per mossa, e come le persone tirano davvero a indovinare. Nessuno sorteggia le proprie mosse. La regola e la dimostrazione sono state lette nel lavoro di Bouton, la storia su Wikipedia."
+      },
+      "symbols": {
+        "h": "fiammiferi di un mucchio",
+        "digits": "1 se il mucchio contiene un otto, un quattro, un due o un uno, altrimenti 0",
+        "X": "somma nim",
+        "heaps": "fiammiferi dei quattro mucchi",
+        "xor": "sommare senza riporto: i gruppi uguali si annullano",
+        "after": "fiammiferi dello stesso mucchio dopo la buona mossa",
+        "S": "numero degli inizi sicuri",
+        "n": "numero dei gruppi: in ogni mucchio ci sono meno di 2ⁿ fiammiferi",
+        "p": "quota degli inizi sicuri",
+        "W": "probabilità di vincere tirando solo a indovinare",
+        "Z": "numero delle mosse permesse, uguale al numero dei fiammiferi",
+        "Wi": "probabilità dopo la mossa i e la risposta della pagina"
+      },
+      "sweet": {
+        "trick": "Non guardi i mucchi, guardi le coppie. Disponga ogni mucchio in otto, quattro, due e uno. Se ogni gruppo ha il suo compagno in un altro mucchio, qualsiasi mossa rompe una coppia. E chi viene dopo può richiudere le coppie.",
+        "answer": "Si può dunque vincere sempre? Non da ogni inizio. Ma prima della prima mossa è già deciso chi può vincere: se a un gruppo manca il compagno, chi comincia, altrimenti l’altro. Se poi non fa errori, nessuna mossa dell’avversario può più fermarlo."
+      }
+    },
+    "checks": {
+      "cases": {
+        "nim": {
+          "sum": {
+            "title": "3, 4 e 5 danno 2",
+            "setting": "Mucchi di 3, 4 e 5; il numero sta sotto «Somma nim».",
+            "reads": "Wikipedia, Nim: la somma nim dei mucchi 3, 4 e 5 è 2.",
+            "why": "Controlla la somma senza riporto. I quattro e gli uno compaiono due volte e si annullano, il due resta. Esattamente uguale."
+          },
+          "move": {
+            "title": "L’esempio di Bouton: prenderne dieci",
+            "setting": "Mucchi di 7, 5 e 12; prema «Buona mossa».",
+            "reads": "Bouton, 1901: nel mucchio da dodici se ne devono lasciare due, cioè prenderne dieci.",
+            "why": "Controlla la buona mossa sull’esempio con cui Bouton spiegò la sua regola. Esattamente uguale."
+          },
+          "count": {
+            "title": "35 inizi persi",
+            "setting": "Mucchi di 5, 9 e 12, uno dei 35.",
+            "reads": "Bouton, 1901: con tre mucchi sotto i 16 ci sono (2³ − 1)(2⁴ − 1)/3 posizioni sicure. Le elenca tutte e 35.",
+            "why": "Controlla la regola su tutti i 680 inizi con tre mucchi fino a 15 con la formula di Bouton. Esattamente uguale."
+          },
+          "trying": {
+            "title": "Provato senza la regola: 64 posizioni",
+            "setting": "Mucchi di 2, 5 e 7, una delle 64.",
+            "reads": "Wikipedia, Nim: chi comincia può vincere se e solo se la somma nim non è 0.",
+            "why": "Controlla la regola senza usarla: per tutte le 512 posizioni con tre mucchi da 0 a 7 si prova ogni partita fino alla fine. In 64 perde chi è di turno, e la regola ne indica altrettante."
+          },
+          "misere": {
+            "title": "Quando l’ultimo perde: quattro invece di cinque",
+            "setting": "Mucchi di 1, 1 e 5, l’ultimo fiammifero perde; prema «Buona mossa».",
+            "reads": "Bouton, 1901: da 1, 1 e n in questo gioco si lascia 1, 1 e 1.",
+            "why": "Controlla l’unico punto in cui la regola cambia. Altrimenti si prenderebbero tutti e cinque. Esattamente uguale."
+          },
+          "guess": {
+            "title": "Indovinare riesce in una partita su quattro",
+            "setting": "Mucchi di 1, 1 e 2; il numero sta sotto «Questo inizio».",
+            "reads": "Wikipedia, Nim: con una somma nim maggiore di 0 può vincere chi è di turno, altrimenti l’altro.",
+            "why": "Controlla la somma su tutte le partite per un inizio in cui si possono scrivere. Esattamente uguale.",
+            "step": "Ci sono quattro mosse. Solo chi prende entrambi quelli del terzo mucchio lascia 1 e 1 e vince; dopo ogni altra vince la pagina."
+          }
+        }
+      },
+      "symbols": {
+        "nim_X": "somma nim",
+        "nim_xor": "sommare senza riporto",
+        "nim_z": "fiammiferi che si prendono",
+        "nim_S": "numero degli inizi sicuri",
+        "nim_n": "numero dei gruppi, qui 4",
+        "nim_V": "numero delle posizioni in cui perde chi è di turno",
+        "nim_abc": "fiammiferi dei tre mucchi, da 0 a 7 ciascuno",
+        "nim_m": "fiammiferi del mucchio grande",
+        "nim_W": "probabilità di vincere tirando solo a indovinare",
+        "nim_Z": "numero delle mosse permesse",
+        "nim_G": "mosse dopo le quali si vince"
+      }
+    }
+  }
+}

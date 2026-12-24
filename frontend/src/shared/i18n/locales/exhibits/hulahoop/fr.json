@@ -1,0 +1,188 @@
+{
+  "experiments": {
+    "hulahoop": {
+      "at": {
+        "hoop": "Un hula-hoop est bien plus large que le corps qu’il entoure et ne le touche qu’en un point. Il reste pourtant en l’air tant que les hanches tournent.",
+        "dummy": "Ici, c’est un mannequin de couture qui tourne. Il ne pivote pas sur lui-même : son centre parcourt seulement un petit cercle. Le cerceau roule autour de lui.",
+        "you": "Vous réglez le rythme et l’amplitude des hanches, vous lancez le cerceau et vous changez la silhouette : avec une taille, en cône ou droite comme un tuyau."
+      },
+      "view_scene": "À gauche, vu d’en haut : le mannequin sur son petit cercle et le grand cerceau qui le touche en un point. À droite, vu de côté : le mannequin sur son pied, le cerceau incliné autour de lui",
+      "view_rate": "Les tours du cerceau par seconde pendant les douze dernières secondes et, en pointillé, le rythme des hanches",
+      "view_lift": "Quelle part de son poids serait portée à chaque hauteur ; sur la ligne pointillée, exactement tout",
+      "view_people": "Le rythme le plus lent qui porte un cerceau, d’autant plus lent que le cerceau est grand ; et trois points mesurés, tous un peu au-dessus",
+      "scene": {
+        "above": "vu d’en haut",
+        "side": "vu de côté",
+        "hips": "hanches : {{n}} par s",
+        "hoop": "cerceau : {{n}} par s"
+      },
+      "chart": {
+        "rounds": "tours par seconde",
+        "beat": "pointillé : rythme des hanches",
+        "ago": "il y a {{s}} s",
+        "now": "maintenant",
+        "lift": "porté, en poids du cerceau",
+        "axis_depth": "cm au-dessous de la taille",
+        "per_second": "cercles par seconde",
+        "chosen": "choisi par des habitués",
+        "least": "rythme le plus lent du modèle",
+        "axis_hoop": "diamètre du cerceau en cm",
+        "lift_caption": "Le point est le cerceau. Au-dessus de la ligne pointillée il monte, au-dessous il descend. Avec une taille, les deux le ramènent à la même hauteur ; sur le cône, ils l’en éloignent.",
+        "rate_caption": "La fréquence à laquelle le cerceau fait le tour du mannequin. Lancé trop lentement ou trop vite, il oscille autour du rythme ou ne le trouve pas."
+      },
+      "play": {
+        "title": "Garder le cerceau en l’air",
+        "hint": "Ralentissez le rythme jusqu’à ce que le cerceau tombe, puis relancez-le. Ensuite, privez le mannequin de sa taille.",
+        "throw": "Lancer",
+        "body": "Silhouette",
+        "body_hourglass": "avec taille",
+        "body_cone": "cône",
+        "body_straight": "droite",
+        "caption": "À gauche vu d’en haut, à droite vu de côté. Le point coloré est l’endroit où le mannequin pousse ; l’anneau clair sur le cerceau montre comment il roule.",
+        "beat": "Rythme des hanches",
+        "beat_hint": "Le nombre de cercles des hanches par seconde. Le cerceau reçoit le nouveau rythme en pleine course.",
+        "swing": "Amplitude des hanches",
+        "swing_hint": "Le rayon du petit cercle que parcourt le centre du mannequin.",
+        "hoop": "Diamètre du cerceau",
+        "hoop_hint": "Dans ce modèle, le poids du cerceau ne compte pas ; sa grandeur, beaucoup.",
+        "launch": "Élan au lancer",
+        "launch_hint": "En pourcentage du rythme : à 100 %, le cerceau tourne dès le début aussi vite que les hanches.",
+        "level": "Il pend à cette distance sous la taille",
+        "tipping": "Le point de bascule, sous la taille",
+        "nowhere": "nulle part sur cette silhouette",
+        "tipping_note": "au-dessus le cerceau monte, au-dessous il descend",
+        "least": "Rythme le plus lent qui porte",
+        "push": "Poussée du mannequin sur le cerceau",
+        "push_note": "en poids du cerceau",
+        "lag": "En rythme, il traîne de",
+        "period": "Une oscillation autour du rythme",
+        "slowest": "Lancer le plus lent que le rythme rattrape",
+        "status": {
+          "holds": "En rythme : le cerceau pend à {{depth}} cm sous la taille et y reste.",
+          "finding": "En rythme : le cerceau cherche sa hauteur, à {{depth}} cm sous la taille.",
+          "swings": "Le rythme a rattrapé le cerceau : il prend encore tour à tour de l’avance et du retard.",
+          "out": "Hors rythme : le cerceau devance les hanches ou reste en arrière.",
+          "beat": "Le rythme est trop lent : le cerceau descend. Ce mannequin ne le porte qu’à partir de {{least}} cercles par seconde.",
+          "down_beat": "Tombé : {{beat}} cercles par seconde, c’est trop lent ; il en faut {{least}}.",
+          "down_late": "Tombé : le rythme suffirait, mais le cerceau n’était pas en rythme.",
+          "straight": "Le cerceau descend : une silhouette droite ne pousse que de côté, rien ne porte.",
+          "down_straight": "Tombé : une silhouette droite ne pousse que de côté. Ici, aucun rythme n’y fait rien.",
+          "cone_up": "Le cerceau grimpe : plus il est haut, plus le cône le porte.",
+          "cone_down": "Le cerceau descend : plus il est bas, moins le cône le porte.",
+          "up": "Échappé par le haut : sur le cône, aucune hauteur ne le retient.",
+          "down_cone": "Tombé : sur le cône, aucune hauteur ne le retient.",
+          "off": "Tombé : le cerceau tournait si lentement qu’il a perdu le contact avec le mannequin."
+        }
+      },
+      "model": {
+        "intro": "Il y a là deux questions : qu’est-ce qui entretient le mouvement du cerceau, et qu’est-ce qui le retient en l’air ? La même poussée des hanches, au seul point où elles touchent le cerceau, répond aux deux. Notre mannequin a une taille de 11 cm de rayon et des hanches 25 cm plus bas ; ces mesures sont supposées.",
+        "round_intro": "D’abord vu d’en haut. En rythme, le centre du cerceau se trouve du côté vers lequel les hanches s’écartent à cet instant, et le mannequin le touche du côté opposé. δ est l’angle dont le cerceau devance cette position.",
+        "round": "Vu du corps qui tourne, le cerceau est un pendule : s’il prend de l’avance, la poussée le freine ; s’il traîne, elle l’entraîne. S’y ajoute la résistance au roulement, qui freine toujours un peu.",
+        "round_numbers": "Avec les valeurs du départ, le cerceau oscille autour du rythme une fois en 2,1 s. Une fois calmé, il traîne encore de 2,6°. Ce petit angle suffit pour que les hanches compensent ce que coûte le roulement.",
+        "catch": "Seul un cerceau parti assez près du rythme est rattrapé. À quel point, cela dépend de l’amplitude a : plus les hanches s’écartent, plus le lancer peut être mauvais. La petite résistance au roulement est ici négligée.",
+        "catch_numbers": "Avec une amplitude de 3 cm, le rythme rattrape les lancers entre 54 et 146 % de sa vitesse ; avec 1 cm, seulement à partir de 73 % ; avec 8 cm, déjà à partir de 24 %. Un cerceau trop rapide ralentit et finit le plus souvent par prendre le rythme, mais pas toujours dans ce modèle.",
+        "up_intro": "Maintenant de côté. Les hanches poussent toujours perpendiculairement à leur surface. À un endroit incliné, là où le corps s’élargit vers le bas, une partie de la poussée est donc dirigée vers le haut.",
+        "up": "S dit quelle part du poids du cerceau est portée ainsi. La poussée croît avec le carré du rythme et avec le cercle que parcourt le centre du cerceau. Le poids lui-même s’élimine : un cerceau lourd repousse aussi plus fort.",
+        "up_numbers": "Au départ, le mannequin est incliné de 11,7° là où pend le cerceau. Il pousse avec 4,9 fois son poids, et un cinquième de cette poussée le porte. Une plus grande amplitude aide peu : de 1 à 10 cm, le cerceau ne monte que d’un peu plus de 4 cm.",
+        "holds": "Là où S vaut 1, la poussée porte exactement le poids. Pour que le cerceau y reste, il faut qu’il soit trop peu porté plus haut et trop porté plus bas. L’inclinaison doit donc croître vite vers le bas, et c’est ce qu’elle fait sous une taille.",
+        "holds_numbers": "Au départ, un centimètre plus bas, le cerceau est porté par 5 % de plus que son poids ; un centimètre plus haut, par 6 % de moins. Dans les deux cas, il est ramené. Le cône a partout la même inclinaison : à 1,9 cercles par seconde, il porte le cerceau exactement à 12,9 cm sous la taille imaginaire. Un peu plus haut, le cerceau s’échappe en montant ; un peu plus bas, il descend.",
+        "people": "Xintong Zhu, Olivia Pomerenk et Leif Ristroph l’ont montré à New York avec des corps tournants imprimés en 3D : sur le cylindre et le cône, aucun cerceau n’est resté en l’air ; sur un corps avec une taille, oui, un peu plus bas que calculé. Les humains peuvent en plus corriger, par exemple en bougeant plus fort dès que le cerceau descend. Cela manque ici.",
+        "kapitza": "Ailleurs aussi, un petit mouvement rapide retient ce qui tomberait sinon :"
+      },
+      "computed": {
+        "system": "Le calcul avance par pas de 4 ms au plus avec la méthode de Runge-Kutta : l’angle δ, la vitesse du cerceau et sa hauteur. Le cerceau est un anneau mince qui roule sans glisser, comme chez Seyranian et Belyakov et chez Zhu, Pomerenk et Ristroph.",
+        "push": "Voilà la force avec laquelle les hanches poussent chaque kilogramme du cerceau. Si N devient nul, le cerceau a quitté le corps.",
+        "shape": "La forme du mannequin avec taille est celle des mesures de New York, portée à l’échelle humaine. Sur le cône, β vaut partout 14° ; sur la silhouette droite, zéro.",
+        "drift": "À quelle vitesse le cerceau monte ou descend, aucun des deux articles ne le dit. Ici, c’est 15 cm/s pour chaque poids de cerceau porté en trop ou en moins. Ce nombre est choisi pour l’œil. La hauteur où il reste n’en dépend pas.",
+        "resistance": "Pour la résistance au roulement, c = 0,01, la valeur du caoutchouc sur sol dur selon l’article de New York ; pour la peau et le tissu, nous n’en connaissons pas. L’article donne environ 4° de retard pour son petit cerceau, notre calcul donnerait 1,4°. La différence vient de la façon d’introduire le frottement dans l’équation.",
+        "left_out": "Ne sont pas calculés : un corps qui n’est pas rond ou qui cède, les corrections d’une personne, le frottement qui aide à porter, l’épaisseur du cerceau et l’air."
+      },
+      "sweet": {
+        "trick": "On ne soulève pas le cerceau, on le repousse. À chaque tour, les hanches le poussent vers l’extérieur et, comme elles sont inclinées, une petite part de cette poussée va vers le haut. Pour que cette part suffise, la poussée doit être forte et le rythme rapide.",
+        "waist": "Et pourquoi ne glisse-t-il pas peu à peu ? Sous la taille, le corps est de plus en plus incliné vers le bas. Si le cerceau descend, il est davantage porté ; s’il monte, il l’est moins. Il trouve ainsi sa hauteur tout seul.",
+        "people_caption": "Ligne : le rythme le plus lent auquel le mannequin avec taille porte un cerceau avec 3 cm d’amplitude. Points : ce que sept personnes exercées ont choisi d’elles-mêmes, 1,84, 2,01 et 2,19 par seconde pour des cerceaux de 80, 75 et 70 cm (Balasubramaniam et Turvey 2004, moyennes). C’est 8 à 15 % de plus que la ligne. Nous n’avons pas reproduit leurs corps.",
+        "big": "Voilà pourquoi un grand cerceau est plus facile à garder en l’air : son centre parcourt un cercle plus grand, et la même poussée naît déjà à un rythme plus lent. Sur ce mannequin, un cerceau de 60 cm demande 2,17 cercles par seconde, un de 120 cm seulement 1,29."
+      },
+      "symbols": {
+        "delta": "angle d’avance du centre du cerceau ; négatif s’il traîne",
+        "a": "amplitude des hanches, le rayon de leur cercle",
+        "omega": "rythme des hanches en vitesse angulaire",
+        "D": "distance du centre du cerceau au centre du corps",
+        "R": "rayon du cerceau",
+        "r": "rayon du corps à la hauteur du cerceau",
+        "c": "résistance au roulement, ici 0,01",
+        "N": "poussée des hanches divisée par la masse du cerceau",
+        "Omega0": "vitesse angulaire à laquelle on lance le cerceau",
+        "S": "part portée du poids du cerceau",
+        "g": "accélération de la pesanteur",
+        "beta": "inclinaison du flanc du corps par rapport à la verticale",
+        "z": "hauteur au-dessus de la taille, négative au-dessous",
+        "zstar": "hauteur où le cerceau reste",
+        "r0": "rayon de la taille, ici 11 cm",
+        "alpha": "inclinaison vers laquelle tend le flanc loin en bas, ici 25°"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hulahoop": {
+          "level": {
+            "title": "Le cerceau pend à 11,7 cm sous la taille",
+            "setting": "Le départ de la page : 2 cercles par seconde, 3 cm d’amplitude, un cerceau de 80 cm, le mannequin avec taille.",
+            "reads": "À cette hauteur, la poussée porte exactement le poids du cerceau, S = 1.",
+            "why": "Vérifie la hauteur que le cerceau rejoint tout seul. À la main : 157,9 · 0,2987 · 0,2079/9,807 = 1,00 à 11,7 cm."
+          },
+          "push": {
+            "title": "Le mannequin pousse avec 4,9 fois son poids",
+            "setting": "Le départ de la page : 2 cercles par seconde, 3 cm d’amplitude, un cerceau de 80 cm, le mannequin avec taille.",
+            "reads": "La poussée est perpendiculaire au flanc incliné du corps. Sa part vers le haut est le poids ; la poussée est donc le poids divisé par sin β.",
+            "why": "Vérifie l’inclinaison et la poussée là où pend le cerceau. À la main : 1/sin 11,74° = 4,91."
+          },
+          "returns": {
+            "title": "Plus haut il est moins porté, plus bas davantage",
+            "setting": "Le départ de la page : 2 cercles par seconde, 3 cm d’amplitude, un cerceau de 80 cm, le mannequin avec taille.",
+            "reads": "À quelle vitesse S diminue avec la hauteur. Le signe moins est ce qui retient : avec un plus, le cerceau s’échapperait.",
+            "why": "Vérifie si la hauteur tient, et avec quelle fermeté : −5,75 par mètre, soit près de 6 % du poids par centimètre."
+          },
+          "cone": {
+            "title": "Le cône n’a qu’une hauteur, et elle bascule",
+            "setting": "Le cône à 1,9 cercles par seconde, le reste comme au départ.",
+            "reads": "Le rayon auquel le cône porte exactement le cerceau. On en tire la hauteur, 12,9 cm sous la taille imaginaire.",
+            "why": "Vérifie le cône. Le cerceau est posé 10 cm sous la taille, donc au-dessus de cette hauteur, et s’échappe en montant.",
+            "step": "La source donne S pour toute forme. Sur le cône, β est partout le même, et S = 1 se résout pour le rayon."
+          },
+          "swing": {
+            "title": "Une oscillation autour du rythme dure 2,15 s",
+            "setting": "Comme au départ, mais lancé à 80 %, pour que le cerceau oscille visiblement.",
+            "reads": "Pour de petits angles, c’est la durée d’un pendule : elle croît avec la distance des centres et diminue avec l’amplitude des hanches.",
+            "why": "Vérifie le cerceau en marche : on chronomètre dix petites oscillations. À la main : 0,5 s · √(2 · 0,2771/0,03) = 2,149 s.",
+            "step": "La source donne η″ + γη′ − α·sin ψ·η = 0 avec α = a/(2D). Sans frottement, sin ψ = −1. Il reste une oscillation de pulsation ω·√(a/(2D))."
+          },
+          "trails": {
+            "title": "En rythme, le cerceau traîne de 2,6°",
+            "setting": "Le départ de la page : 2 cercles par seconde, 3 cm d’amplitude, un cerceau de 80 cm, le mannequin avec taille.",
+            "reads": "À cet angle, la poussée entraîne exactement autant que la résistance au roulement freine.",
+            "why": "Vérifie ensemble le frottement et le rythme. À la main : sin δ = −0,01 · 0,1229 · 0,3071/(0,03 · 0,2771) = −0,0454.",
+            "step": "La source donne la force de roulement, c fois la poussée. En rythme, δ ne change plus et les deux termes de l’équation du mouvement se compensent."
+          }
+        }
+      },
+      "symbols": {
+        "hulahoop_delta": "angle d’avance du centre du cerceau ; négatif s’il traîne",
+        "hulahoop_a": "amplitude des hanches, le rayon de leur cercle",
+        "hulahoop_omega": "rythme des hanches en vitesse angulaire",
+        "hulahoop_D": "distance du centre du cerceau au centre du corps",
+        "hulahoop_R": "rayon du cerceau",
+        "hulahoop_r": "rayon du corps à la hauteur du cerceau",
+        "hulahoop_c": "résistance au roulement, ici 0,01",
+        "hulahoop_S": "part portée du poids du cerceau",
+        "hulahoop_g": "accélération de la pesanteur",
+        "hulahoop_beta": "inclinaison du flanc du corps par rapport à la verticale",
+        "hulahoop_z": "hauteur au-dessus de la taille, négative au-dessous",
+        "hulahoop_F": "poussée du mannequin sur le cerceau",
+        "hulahoop_G": "poids du cerceau",
+        "hulahoop_kappa": "courbure du flanc du corps, vu de côté",
+        "hulahoop_T": "durée d’un va-et-vient"
+      }
+    }
+  }
+}

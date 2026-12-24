@@ -1,0 +1,189 @@
+{
+  "experiments": {
+    "wetbulb": {
+      "at": {
+        "room": "Eine Person in T-Shirt und kurzen Hosen steht in einem heissen Raum. Neben ihr hängen zwei Thermometer in derselben Luft. Eines ist trocken, das andere steckt in einem nassen Strumpf und zeigt meist weniger an.",
+        "play": "Stellen Sie ein, wie warm und wie feucht die Luft ist. Wie viel Schweiss verdunstet, und wie viel läuft nur herunter?"
+      },
+      "view_scene": "Eine Person zwischen zwei Thermometern und zwei Balken: Schweiss steigt als Dampf auf oder läuft in Tropfen herunter",
+      "view_chart": "Lufttemperatur und Luftfeuchtigkeit: wo Schwitzen reicht und wo nicht",
+      "view_trick": "Bei 35 °C: wie viel Wärme der Schweiss höchstens mitnimmt, von trockener bis zu gesättigter Luft",
+      "scene": {
+        "dry": "trocken",
+        "wet": "nass",
+        "need": "muss weg",
+        "gone": "verdunstet"
+      },
+      "chart": {
+        "up": "Luftfeuchtigkeit in %",
+        "along": "Lufttemperatur in °C",
+        "enough": "Schwitzen reicht",
+        "too_much": "reicht nicht",
+        "deadly": "Hier zeigt das nasse Thermometer 35 °C",
+        "measured": "Grenze, gemessen an jungen Erwachsenen (2025)",
+        "caption": "Jeder Punkt der Karte ist eine Luft. In der farbigen Fläche hält die Person im Modell ihre Temperatur. Der grosse Punkt ist die eingestellte Luft. Die Messwerte gelten für kleine Tätigkeiten."
+      },
+      "trick": {
+        "along": "Luftfeuchtigkeit in %",
+        "most": "So viel kann höchstens verdunsten",
+        "need": "So viel muss weg: {{w}} W",
+        "caption": "Luft von 35 °C, von ganz trocken bis gesättigt. Links vom Punkt reicht das Schwitzen, rechts davon nicht mehr."
+      },
+      "play": {
+        "title": "Schwitzen",
+        "hint": "Vergleichen Sie zuerst die drei Luftarten auf den Tasten. Zwei davon sind gleich warm.",
+        "caption": "Links die beiden Thermometer. Schlangenlinien sind Schweiss, der verdunstet, Tropfen solcher, der herunterläuft. Der linke Balken ist die Wärme, die wegmuss: unten die des Körpers, darüber die von der Luft. Der rechte ist, was der Schweiss mitnimmt.",
+        "air": "Lufttemperatur",
+        "air_hint": "Was das trockene Thermometer zeigt. Die Marke ist die Temperatur der Haut: Darüber heizt die Luft den Körper.",
+        "humidity": "Luftfeuchtigkeit",
+        "humidity_hint": "Wie viel Wasserdampf die Luft enthält, verglichen mit dem Höchsten, das sie bei dieser Temperatur halten kann. Die Marke zeigt, bis wohin Schwitzen im Modell reicht.",
+        "heat": "Wärme des Körpers",
+        "heat_hint": "Wie viel Wärme der Körper macht. Die Marken stammen aus Messungen: rund 90 W im Sitzen (bei älteren Menschen), 159 W bei kleinsten Tätigkeiten, 260 W beim gemächlichen Gehen.",
+        "sweat": "So viel Schweiss ist möglich",
+        "sweat_hint": "Mehr schwitzt die Person nicht. 0.5 L in der Stunde sind angenommen. Von Mensch zu Mensch ist das sehr verschieden.",
+        "skin": "Temperatur der Haut",
+        "skin_hint": "Im Modell bleibt sie, wo Sie sie einstellen. In den Messungen war die Haut an der Grenze 36 bis 39 °C warm.",
+        "per_hour": "L/h",
+        "degrees_per_hour": "°C/h",
+        "wet_tile": "Nasses Thermometer",
+        "gained_tile": "Wärme von der Luft",
+        "most_tile": "Höchstens durch Verdunsten",
+        "evaporated_tile": "Schweiss, der verdunstet",
+        "runs_tile": "Schweiss, der herunterläuft",
+        "warming_tile": "Der Körper wird wärmer um",
+        "limit_tile": "Schwitzen reicht bis",
+        "no_limit": "Bei dieser Temperatur in keiner Luft",
+        "deadly_tile": "Nasses Thermometer auf 35 °C bei",
+        "too_cool": "Erst ab 35 °C Lufttemperatur möglich",
+        "status": {
+          "none": "Schweiss braucht es nicht: Die Luft nimmt dem Körper schon genug Wärme ab.",
+          "enough": "Schwitzen reicht: {{evaporated}} L in der Stunde verdunsten, und der Körper wird nicht wärmer.",
+          "damp": "Die Luft ist zu feucht: Von {{sweat}} L Schweiss in der Stunde verdunsten nur {{evaporated}} L. Der Rest läuft herunter, und der Körper wird wärmer.",
+          "shut": "Nichts verdunstet mehr: Die Luft enthält mindestens so viel Dampf wie jene direkt über der nassen Haut. Der Körper wird wärmer, zuerst um {{warming}} °C in der Stunde.",
+          "dry": "Es ist zu wenig Schweiss: Alle {{evaporated}} L in der Stunde verdunsten, aber es bräuchte mehr. Der Körper wird wärmer."
+        }
+      },
+      "model": {
+        "intro": "Ein Körper macht ständig Wärme, auch wenn man fast nichts tut. Damit er nicht wärmer wird, muss sie weg. Sie kann direkt an die Luft fliessen, oder der Schweiss nimmt sie mit. Das Modell vergleicht, was wegmuss, mit dem, was wegkann.",
+        "need": "So viel Wärme muss der Schweiss mitnehmen: die des Körpers und dazu, was die Luft durch die Kleider hereinheizt. Ist die Luft kälter als die Haut, nimmt sie selbst Wärme ab, und der zweite Teil ist negativ.",
+        "need_numbers": "Die Person im Modell macht 159 W, so viel wie junge Erwachsene in einer Messung bei kleinsten Tätigkeiten. Ihre Haut ist 35 °C warm. In Luft von 35 °C fliesst deshalb direkt gar nichts, und alles hängt am Schweiss. Luft von 45 °C heizt mit weiteren 117 W.",
+        "most": "So viel kann durch Verdunsten höchstens weggehen. Wasserdampf drückt wie jedes Gas, und dieser Druck sagt, wie viel davon da ist. Es zählt, wie viel höher er direkt über der nassen Haut ist als in der Luft. Die Temperatur der Luft kommt darin nicht vor.",
+        "most_numbers": "Über der nassen Haut von 35 °C hat der Dampf 5.6 kPa. Luft von 35 °C und 40 % enthält Dampf mit 2.3 kPa; so könnten 372 W weggehen, mehr als genug. Bei 90 % sind es 5.1 kPa, und nur noch 62 W gehen weg.",
+        "sweat": "So viel Schweiss muss dafür verdunsten. Um Dampf zu werden, braucht Wasser Wärme, und die nimmt es der Haut. Schweiss, der heruntertropft, hat das nicht getan und kühlt fast nicht.",
+        "sweat_numbers": "Ein Liter nimmt 2418 kJ mit, so viel, wie die Person in gut vier Stunden macht. Für 159 W genügen deshalb 0.24 L in der Stunde. Sie kann im Modell höchstens 0.5 L schwitzen, das ist angenommen. Gemessen wurden an jungen Erwachsenen bei kleinsten Tätigkeiten, an ihrer Grenze, im Mittel 0.23 bis 0.37 L. Erwachsene schaffen laut Wikipedia bis zu 2 bis 4 L in der Stunde.",
+        "warm": "Was nicht weggeht, bleibt im Körper und macht ihn wärmer. Die Formel gilt für den Anfang; später ändert sich auch die Haut.",
+        "warm_numbers": "Bei 35 °C und 90 % sind es zuerst 1.6 °C in der Stunde, bei 100 % 2.6 °C.",
+        "wet": "Auch das nasse Thermometer kühlt sich durch Verdunsten. Es wird kälter, bis die Luft ihm gleich viel Wärme bringt, wie das Verdunsten nimmt. Diese Temperatur heisst Feuchtkugeltemperatur. r sagt, wie viel Dampf ein Kilogramm trockene Luft trägt.",
+        "wet_numbers": "In Luft von 35 °C zeigt es bei 40 % Feuchtigkeit 23.8 °C, bei 90 % 33.4 °C und bei 100 % 35 °C. Von diesem Unterschied lebt ein Spielzeug:",
+        "deadly": "2010 schrieben Steven Sherwood und Matthew Huber: Zeigt das nasse Thermometer längere Zeit mehr als 35 °C, überhitzt der Mensch, weil er seine eigene Wärme nicht mehr loswird. Eine Studie von 2023 nennt diese Grenze den günstigsten Fall: sehr fit, ohne Kleider, im Wind und im Schatten.",
+        "measured": "Gemessen liegt die Grenze tiefer. Bei jungen, gesunden Erwachsenen fanden Daniel Vecellio und Kollegen 2022 in feuchter Luft von 36 bis 40 °C im Mittel 30.55 °C am nassen Thermometer. Das Modell trifft das mit 30.0 bis 30.6 °C, aber teils aus Glück: Die echte Haut war an der Grenze wärmer als im Modell, und es verdunstete weniger als möglich, bei 34 und 36 °C 71 und 65 %. Beides hebt sich fast auf.",
+        "measured_dry": "In trockener Hitze von 44 bis 49 °C stimmt es schlechter: Das Modell erlaubt dort ein Viertel bis zwei Drittel mehr Luftfeuchtigkeit als die Messung. Eine einzige Zahl am nassen Thermometer, schreiben die Forscher, gilt nicht für jedes Klima.",
+        "official": "Diese Seite rechnet, sie rät nicht. Ältere oder kranke Menschen kommen früher an ihre Grenze als das Modell. Die Weltgesundheitsorganisation nennt den Hitzschlag einen medizinischen Notfall. Ventilatoren empfiehlt sie nur unter 40 °C, darüber heizen sie den Körper."
+      },
+      "computed": {
+        "system": "Gerechnet wird ein Zustand, kein Ablauf: Für jede Luft gibt es eine Antwort. Verdunsten kann nur, was drei Grenzen zulassen.",
+        "least": "Es gilt der kleinste der drei Werte: was der Körper loswerden muss, was die Luft aufnimmt, und so viel Schweiss, wie er überhaupt hat. Muss nichts weg, schwitzt er nicht. Ist die Luft feuchter als die Haut, wird E negativ: Wasser schlägt sich auf der Haut nieder und heizt sie.",
+        "limit": "Setzt man gleich, was wegmuss und was wegkann, ergibt sich die feuchteste Luft, in der Schwitzen noch reicht. Das ist der Rand der farbigen Fläche. Wo auch der ganze Schweiss nicht genügt, endet sie.",
+        "solved": "Nur das nasse Thermometer lässt sich nicht direkt ausrechnen. Der Browser halbiert dafür 60-mal den Bereich, in dem die Lösung liegt.",
+        "left_out": "Nicht im Modell: Wind, Sonne und heisse Wände; eine Haut, die sich mit dem Körper erwärmt; Schweiss, der schon vor der Grenze abtropft; Alter, Krankheit, Gewöhnung und Durst."
+      },
+      "sweet": {
+        "trick": "Das trockene Thermometer sagt nur, wie Wärme direkt fliesst. Bei 35 °C ist das im Modell gar keine, denn die Haut ist gleich warm. Es bleibt der Schweiss, und wie viel davon verdunstet, bestimmt der Dampf in der Luft. Darum sind 35 °C trocken und 35 °C feucht zwei verschiedene Dinge.",
+        "numbers": "In ganz trockener Luft von 35 °C könnten 619 W verdunsten, in gesättigter nichts. 159 W müssen weg, das reicht bis 74 % Luftfeuchtigkeit. Beim Sitzen mit 90 W reicht es bis 85 %, beim Gehen mit 260 W nur bis 58 %. Dagegen hält die Person bei 45 °C und 10 % ihre Temperatur: Das nasse Thermometer zeigt dort 21.0 °C.",
+        "chill": "Im Winter ist es der Wind, der dieselbe Temperatur anders macht:"
+      },
+      "symbols": {
+        "Q": "Wärme, die der Schweiss mitnehmen muss",
+        "M": "Wärme, die der Körper macht",
+        "A": "Oberfläche der Haut, 1.9 m²",
+        "T": "Temperatur der Luft",
+        "Ts": "Temperatur der Haut, 35 °C",
+        "I": "wie gut Kleider und ruhende Luft dämmen, 0.163",
+        "Emax": "Wärme, die durch Verdunsten höchstens weggeht",
+        "ps": "Druck des Dampfs direkt über der nassen Haut",
+        "p": "Druck des Dampfs in der Luft",
+        "R": "wie stark Kleider und Luft den Dampf aufhalten, 0.0173",
+        "S": "Schweiss, der in einer Sekunde verdunstet",
+        "E": "Wärme, die der Schweiss mitnimmt",
+        "L": "Wärme, die ein Kilogramm Wasser zum Verdunsten braucht",
+        "dT": "Erwärmung des Körpers",
+        "dt": "Zeit, in der das geschieht",
+        "m": "Masse des Körpers, 75 kg",
+        "c": "Wärme, die ein Kilogramm Körper um 1 °C erwärmt, 2980",
+        "r": "Dampf auf ein Kilogramm trockene Luft",
+        "psat": "höchster Druck, den Dampf bei einer Temperatur haben kann",
+        "Tw": "Temperatur am nassen Thermometer",
+        "beta": "um so viel Dampf steigt r, wenn sich die Luft um 1 °C abkühlt: 0.402",
+        "Smax": "so viel Schweiss ist höchstens möglich",
+        "phi": "höchste Luftfeuchtigkeit, bei der Schwitzen reicht, als Anteil"
+      }
+    },
+    "checks": {
+      "cases": {
+        "wetbulb": {
+          "wet": {
+            "title": "Das nasse Thermometer bei 36 °C",
+            "setting": "Luft von 36.0 °C mit 66.5 % Feuchtigkeit.",
+            "reads": "Fisher und Kollegen (2025) geben für diese Luft 30.4 °C am nassen Thermometer an.",
+            "why": "Prüft das nasse Thermometer: 30.2 °C. Der Wert der Quelle ist ein Mittel über viele Versuche; erlaubt ist 1 %."
+          },
+          "most": {
+            "title": "So viel nimmt feuchte Luft höchstens auf",
+            "setting": "Luft von 33.9 °C mit 79.7 % Feuchtigkeit, Haut von 36.2 °C.",
+            "reads": "Fisher und Kollegen (2025), Gleichung 5 und Tabelle 2: 101 W auf jeden Quadratmeter Haut. Auf 1.9 m² sind das 192 W.",
+            "why": "Prüft, wie viel Wärme durch Verdunsten höchstens weggeht: 197 W. Die Quelle mittelt über Menschen mit verschieden warmer Haut; erlaubt sind 6 %, so weit reicht auch ihr eigener Bereich."
+          },
+          "limit": {
+            "title": "Die Grenze in feuchter Hitze",
+            "setting": "Luft von 38 °C mit 58 % Feuchtigkeit, gleich unter der Grenze des Modells.",
+            "reads": "Vecellio und Kollegen (2022): In feuchter Luft von 36 bis 40 °C liegt die Grenze junger Erwachsener bei 30.55 ± 0.98 °C am nassen Thermometer.",
+            "why": "Prüft das ganze Modell gegen eine Messung: 30.3 °C. Erlaubt sind 3.2 %, die Streuung der Messung. Die Nähe ist zum Teil Glück, wie der Hintergrund erklärt."
+          },
+          "share": {
+            "title": "Bei 35 °C reicht es bis 74 %",
+            "setting": "Luft und Haut von 35 °C, 74 % Feuchtigkeit, 159 W.",
+            "reads": "Fisher und Kollegen (2025), Gleichungen 5 und 6: was höchstens verdunstet und was verdunsten muss. Cottle und Kollegen (2023): 159 W bei kleinsten Tätigkeiten.",
+            "why": "Prüft die Antwort der Seite: 74.3 %. Ab hier läuft der Schweiss herunter.",
+            "step": "Luft und Haut sind gleich warm, also muss genau M = 159 W verdunsten. Aus A(p_s − φp_s)/R = M folgt φ = 1 − MR/(A p_s) = 1 − 1.450/5.649."
+          },
+          "sweat": {
+            "title": "Schweiss bei 45 °C und trockener Luft",
+            "setting": "Luft von 45 °C mit 10 % Feuchtigkeit, Haut von 35 °C, 159 W.",
+            "reads": "Fisher und Kollegen (2025), Gleichungen 4 und 6: was die Luft hereinheizt und was wegmuss. Wikipedia: wie viel Wärme Wasser zum Verdunsten braucht.",
+            "why": "Prüft den Weg von der Wärme zum Schweiss: 0.41 L in der Stunde, und alles verdunstet.",
+            "step": "Die Luft bringt 1.9 · 10/0.163 = 116.6 W, zusammen mit 159 W sind es 275.6 W. In einer Stunde sind das 992 kJ. Geteilt durch 2417.6 kJ für jeden Liter ergibt es 0.41 L."
+          },
+          "shut": {
+            "title": "Gesättigte Luft von 35 °C",
+            "setting": "Luft und Haut von 35 °C, 100 % Feuchtigkeit, 159 W.",
+            "reads": "Sherwood und Huber (2010): Über 35 °C am nassen Thermometer lässt sich die eigene Wärme nicht mehr abgeben. Vanos und Kollegen (2023): Ein Kilogramm Körper braucht 2.98 kJ für 1 °C.",
+            "why": "Prüft den Fall, in dem beide Wege zu sind: Der Körper wird zuerst um 2.56 °C in der Stunde wärmer.",
+            "step": "Luft und Haut sind gleich warm und haben gleich viel Dampf, also geht nichts weg. 159 W sind in einer Stunde 572 kJ. Verteilt auf 75 kg · 2.98 kJ sind das 2.56 °C."
+          }
+        }
+      },
+      "symbols": {
+        "wetbulb_Q": "Wärme, die der Schweiss mitnehmen muss",
+        "wetbulb_M": "Wärme, die der Körper macht",
+        "wetbulb_A": "Oberfläche der Haut, 1.9 m²",
+        "wetbulb_T": "Temperatur der Luft",
+        "wetbulb_I": "wie gut Kleider und ruhende Luft dämmen, 0.163",
+        "wetbulb_Emax": "Wärme, die durch Verdunsten höchstens weggeht",
+        "wetbulb_ps": "Druck des Dampfs direkt über der nassen Haut",
+        "wetbulb_p": "Druck des Dampfs in der Luft",
+        "wetbulb_R": "wie stark Kleider und Luft den Dampf aufhalten, 0.0173",
+        "wetbulb_L": "Wärme, die ein Kilogramm Wasser zum Verdunsten braucht",
+        "wetbulb_dT": "Erwärmung des Körpers",
+        "wetbulb_dt": "Zeit, in der das geschieht",
+        "wetbulb_m": "Masse des Körpers, 75 kg",
+        "wetbulb_c": "Wärme, die ein Kilogramm Körper um 1 °C erwärmt, 2980",
+        "wetbulb_r": "Dampf auf ein Kilogramm trockene Luft",
+        "wetbulb_psat": "höchster Druck, den Dampf bei einer Temperatur haben kann",
+        "wetbulb_Tw": "Temperatur am nassen Thermometer",
+        "wetbulb_beta": "um so viel Dampf steigt r, wenn sich die Luft um 1 °C abkühlt: 0.402",
+        "wetbulb_phi": "höchste Luftfeuchtigkeit, bei der Schwitzen reicht, als Anteil",
+        "wetbulb_S": "Schweiss, der in einer Sekunde verdunstet"
+      }
+    }
+  }
+}

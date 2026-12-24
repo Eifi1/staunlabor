@@ -8,7 +8,7 @@ and was not read; his theorem and the 25 are quoted from Osthus and Watkinson, w
 the 25 again.
 
 The page runs the browser port (``simulate/halving.ts``), held to this engine by
-``engine-cases.json``.
+``simulate/cases``.
 """
 
 from __future__ import annotations

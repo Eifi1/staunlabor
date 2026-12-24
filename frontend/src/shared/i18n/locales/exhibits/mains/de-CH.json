@@ -1,0 +1,184 @@
+{
+  "experiments": {
+    "mains": {
+      "at": {
+        "wheels": "In den Kraftwerken drehen sich schwere Generatoren. Am selben Netz drehen sie alle im Takt: Der Strom wechselt 50 Mal pro Sekunde hin und her, in mehr als zwanzig Ländern des europäischen Festlands gemeinsam.",
+        "balance": "Ein Netz speichert fast keinen Strom. Was gebraucht wird, muss im selben Augenblick erzeugt werden. Fehlt etwas, geben es im ersten Moment die drehenden Massen her, und sie werden dabei langsamer.",
+        "you": "Hier schalten Sie Kraftwerke ab und sehen zu, wer der Reihe nach einspringt."
+      },
+      "view_scene": "Links ein Rad mit Speichen, das für alle Generatoren steht, mit Frequenz und Drehzahl; rechts vier Balken: wer die fehlende Leistung gerade liefert",
+      "view_frequency": "Die Frequenz nach dem Ausfall",
+      "view_shares": "Wer die fehlende Leistung liefert, im Lauf der Zeit",
+      "view_masses": "Derselbe Ausfall mit der ganzen und mit der halben drehenden Masse: Mit der halben fällt die Frequenz steiler und tiefer",
+      "helpers": {
+        "wheels": "Drehende Massen",
+        "loads": "Verbraucher",
+        "primary": "Reserve (Sekunden)",
+        "secondary": "2. Reserve (Minuten)"
+      },
+      "scene": {
+        "missing": "Es fehlen {{n}} GW. Wer gibt sie?",
+        "nothing": "Es fehlt nichts.",
+        "turns": "{{n}} Umdrehungen/min",
+        "after": "nach {{s}} s"
+      },
+      "chart": {
+        "axis_seconds": "Sekunden nach dem Ausfall",
+        "axis_minutes": "Minuten nach dem Ausfall",
+        "cut_off": "dicke Linie: 49 Hz, Abschaltung",
+        "steady": "gestrichelt: ohne 2. Reserve",
+        "frequency_caption": "Die Netzfrequenz. Gestrichelt: wo sie ohne die zweite Reserve stehen bliebe. Fällt sie auf 49 Hz, werden Verbraucher automatisch und stufenweise abgeschaltet.",
+        "shares_caption": "Dieselben vier wie oben, im Lauf der Zeit. Zusammen ergeben sie immer die fehlende Leistung. Unter null nehmen die Massen Leistung auf: Sie werden wieder schneller.",
+        "mass": "Anlaufzeit {{s}} s",
+        "masses_caption": "Derselbe Ausfall von 3 GW, mit der drehenden Masse vom Start und mit der halben (gestrichelt)."
+      },
+      "play": {
+        "title": "Ein Kraftwerk fällt aus",
+        "hint": "Schauen Sie zuerst auf die vier Balken: Wer liefert sofort, wer erst später? Schalten Sie dann mehr ab, oder verkürzen Sie die Anlaufzeit.",
+        "more": "1 GW mehr weg",
+        "window": "Zeit nach dem Ausfall",
+        "window_minute": "1 Minute",
+        "window_quarter": "15 Minuten",
+        "second": "Zweite Reserve",
+        "second_on": "Ein",
+        "second_off": "Aus",
+        "caption": "Alle Generatoren als ein Rad, viermal so schnell wie in Wirklichkeit. Eine Lampe beleuchtet es genau 50 Mal pro Sekunde: Bei 50 Hz scheint es zu stehen, darunter bleibt die farbige Speiche zurück.",
+        "caption_quarter": "Alle Generatoren als ein Rad, sechzigmal so schnell wie in Wirklichkeit. So schnell gezeigt, sind die Speichen nicht mehr zu sehen.",
+        "missing": "Fehlende Leistung",
+        "missing_hint": "Die Marke, 3 GW, ist der grösste Ausfall, auf den das europäische Netz ausgelegt ist. Schalten umgekehrt 1.5 Millionen Leute je einen Wasserkocher mit 2 kW ein, fehlt gleich viel.",
+        "start": "Drehende Masse: Anlaufzeit",
+        "start_hint": "So lange bräuchte die Leistung des ganzen Netzes, um alle Generatoren aus dem Stand auf Tempo zu bringen. Mehr Masse, längere Zeit. Im europäischen Netz rechnete man mit 10 bis 12 s.",
+        "reserve": "Reserve",
+        "reserve_hint": "Kraftwerke, die nicht voll laufen und von selbst mehr geben, sobald die Frequenz sinkt; bei 0.2 Hz zu wenig alles. In Europa stehen 3 GW bereit.",
+        "ramp": "Reserve ganz da nach",
+        "ramp_hint": "Spätestens nach 30 s muss alles da sein. Schnellere Anlagen, etwa Batterien, schaffen es früher.",
+        "load": "Verbrauch im ganzen Netz",
+        "load_hint": "Die Marken sind die Annahmen des alten Handbuchs für Europa: rund 150 GW in schwachen und 300 GW in starken Stunden.",
+        "rate": "Fällt zuerst um",
+        "lowest": "Tiefster Wert",
+        "lowest_note": "nach {{s}} s",
+        "steady": "Ohne 2. Reserve bleibt",
+        "steady_none": "fiele bis 49 Hz",
+        "clock": "Netzuhr geht nach",
+        "clock_note": "nach 15 Minuten",
+        "clock_shed": "bis zur Abschaltung",
+        "store": "Vorrat im Schwung",
+        "store_note": "des ganzen Verbrauchs",
+        "lamp": "Eine Lampe mehr",
+        "lamp_note": "10 W; milliardstel Hertz",
+        "status": {
+          "none": "Erzeugung und Verbrauch sind gleich: Das Netz bleibt bei 50 Hz.",
+          "back": "Die Frequenz fällt auf {{low}} Hz. Reserve und Verbraucher allein hielten sie bei {{steady}} Hz, die zweite bringt sie auf 50 Hz zurück.",
+          "stays": "Die Frequenz fällt auf {{low}} Hz. Reserve und Verbraucher halten sie dann bei {{steady}} Hz, zurück auf 50 Hz kommt sie so nicht.",
+          "loads": "Ohne Reserve fällt die Frequenz auf {{low}} Hz und bleibt bei {{steady}} Hz: Langsamere Motoren brauchen weniger, das allein hält sie auf.",
+          "late": "Die Frequenz fällt auf {{low}} Hz. Erst mit der zweiten Reserve dreht sie um und kommt zurück auf 50 Hz.",
+          "shed": "Nach {{s}} s sind 49 Hz erreicht. Jetzt werden Verbraucher automatisch und stufenweise abgeschaltet, und die Rechnung dieser Seite endet."
+        }
+      },
+      "model": {
+        "intro": "Gerechnet wird mit einem einzigen Rad für alle Generatoren. Bekommt das Netz weniger Leistung, als es abgibt, holt es den Rest aus dem Schwung dieses Rades, und das Rad wird langsamer. Die Frequenz ist seine Drehzahl.",
+        "balance": "Die Schwingungsgleichung eines Generators, hier für alle zusammen: Was die Reserven geben und was die langsameren Verbraucher weniger nehmen, minus das Fehlende, ändert die Frequenz. Je mehr drehende Masse, desto langsamer.",
+        "balance_numbers": "Fehlen 3 von 300 GW und beträgt die Anlaufzeit 10 s, fällt die Frequenz zuerst um 0.05 Hz pro Sekunde. In den Massen steckt so viel Energie, wie das ganze Netz in 5 s verbraucht. Für einen dauernden Ausfall reicht das nicht, aber es verschafft Zeit.",
+        "reserve_intro": "Die erste Reserve misst nur die Frequenz am eigenen Ort und gibt im Verhältnis zur Abweichung: bei 0.2 Hz alles. Auch die Verbraucher helfen mit, denn langsamere Motoren brauchen weniger, gerechnet mit 1 % je Hertz.",
+        "stays": "Die Abweichung, bei der Reserve und Verbraucher das Fehlende genau decken. Sie bleibt stehen, denn ohne Abweichung gäbe diese Reserve nichts. Die Formel gilt, solange die Reserve nicht ausgeschöpft ist.",
+        "stays_numbers": "Beim Start sind es 18 GW je Hertz, also bleiben 0.167 Hz: Das Netz steht bei 49.83 Hz. Davor fällt es bis 49.61 Hz, weil die Reserve bis zu 30 s braucht. Zurück auf 50 Hz bringt es erst die zweite Reserve: Sie erhöht ihre Leistung, solange noch etwas fehlt.",
+        "second": "Die zweite Reserve zählt die Abweichung über die Zeit zusammen. Sie beginnt nach 30 s und ändert sich erst dann nicht mehr, wenn 50 Hz wieder erreicht sind.",
+        "clock_intro": "Manche Uhren, etwa an Backöfen und Radioweckern, zählen die Schwingungen des Stroms. Läuft das Netz langsam, gehen sie nach.",
+        "clock": "So viel geht eine solche Uhr nach, wenn die Frequenz während der Zeit t im Mittel unter 50 Hz liegt.",
+        "clock_numbers": "Anfang 2018 wurde in Europa wochenlang etwas zu wenig eingespeist. Von Mitte Januar bis zum 6. März lag das Mittel bei 49.996 Hz. Über rund 50 Tage macht das 5.8 Minuten; der Verband der Netzbetreiber meldete knapp sechs. Mit 50.01 Hz holt eine Uhr pro Tag 17 s auf, für sechs Minuten braucht das drei Wochen.",
+        "real": "Die Zahlen für Europa stammen aus dem Handbuch der Netzbetreiber von 2004 und 2009. Heute gelten neuere Regeln, die 3 GW Reserve sind geblieben. Eine genauere Rechnung des Verbands von 2020 kommt nach einem Ausfall von 3 GW milder heraus: bei hohem Verbrauch auf 49.92 statt 49.83 Hz. Bei niedrigem Verbrauch werden in ihr bei 49.82 Hz dafür vorgesehene Verbraucher mit 1.5 GW abgeschaltet.",
+        "governor": "Eine solche bleibende Abweichung hatte schon der Drehzahlregler der Dampfmaschine:"
+      },
+      "computed": {
+        "steps": "Die Gleichungen werden in Schritten von 0.05 s vorwärts gerechnet, eine Viertelstunde weit. Verschieben Sie einen Regler, beginnt ein neuer Ausfall.",
+        "first": "Die erste Reserve folgt dem, was die Abweichung verlangt, mit einer Sekunde Verzug, aber nie schneller, als dass sie nach der Zeit T_R ganz da wäre, und nie mit mehr als R.",
+        "chosen": "Unsere Wahl sind diese eine Sekunde und die 100 s, mit denen die zweite Reserve zusammenzählt; üblich waren 50 bis 200 s. Die zweite Reserve hat hier keine Obergrenze.",
+        "left_out": "Weggelassen: dass die Frequenz in den ersten Sekunden von Ort zu Ort etwas verschieden ist und ganze Regionen gegeneinander schwingen; dass Regler Abweichungen bis 0.01 Hz übergehen dürfen; wie Turbinen, Kessel und Wasserleitungen im Einzelnen antworten; dass dafür vorgesehene Verbraucher schon ab 49.82 Hz abgeschaltet werden können; Anlagen, die ihrerseits ausfallen; und alles unter 49 Hz."
+      },
+      "sweet": {
+        "trick": "Das Kraftwerk muss im ersten Moment gar nichts wissen. Sobald Sie einschalten, kommt der Strom aus dem Schwung aller drehenden Generatoren. Sie werden dabei ein wenig langsamer, und genau das ist die Nachricht: Jedes Kraftwerk der Reserve misst die Frequenz und gibt mehr, wenn sie sinkt.",
+        "lamp": "Ihre eine Lampe von 10 W geht dabei unter: In dieser Rechnung ändert sie die Frequenz um gut ein halbes Milliardstel Hertz. Erst 18 Millionen solcher Lampen zugleich, 180 MW, machen ein Hundertstel Hertz aus.",
+        "masses": "Wie viel Zeit der Reserve bleibt, hängt an der drehenden Masse. Mit der halben fällt die Frequenz doppelt so schnell und tiefer, auf 49.46 statt 49.61 Hz. Solaranlagen und viele Windräder speisen über Elektronik ein und bringen von sich aus keine solche Masse mit; ihre Elektronik lässt sich aber so einstellen, dass sie auf die Frequenz antwortet."
+      },
+      "symbols": {
+        "x": "Abweichung der Frequenz von 50 Hz, nach unten negativ",
+        "t": "Zeit",
+        "Ta": "Anlaufzeit der drehenden Massen",
+        "P": "Verbrauch im ganzen Netz",
+        "f0": "Sollfrequenz, 50 Hz",
+        "dP": "fehlende Leistung",
+        "k": "Anteil, um den der Verbrauch je Hertz sinkt, 0.01",
+        "R1": "Leistung der ersten Reserve",
+        "R2": "Leistung der zweiten Reserve",
+        "lambda": "Leistung, die eine bleibende Abweichung von einem Hertz abrufen würde",
+        "R": "ganze erste Reserve",
+        "TN": "Zeit, mit der die zweite Reserve zusammenzählt, 100 s",
+        "TR": "Zeit, bis die ganze Reserve da ist",
+        "tau": "Nachgehen der Uhr",
+        "fbar": "mittlere Frequenz"
+      }
+    },
+    "checks": {
+      "cases": {
+        "mains": {
+          "falls": {
+            "title": "Der erste Augenblick: 0.1 Hz pro Sekunde",
+            "setting": "Schwache Stunde: 3 GW fehlen bei 150 GW, 10 s Anlaufzeit, 3 GW Reserve in 30 s, keine zweite Reserve.",
+            "reads": "Die fehlende Leistung, geteilt durch die Leistung des Netzes, ist Anlaufzeit mal Änderung der Frequenz, diese als Teil von 50 Hz gerechnet.",
+            "why": "Prüft, wie viel Schwung im Rad steckt. Von Hand: 50 · 3/(10 · 150) = 0.1. Verglichen wird die Kachel «Fällt zuerst um», ohne Vorzeichen und in Hertz."
+          },
+          "table": {
+            "title": "Die Tabelle des Handbuchs: 16.5 GW je Hertz",
+            "setting": "Schwache Stunde: 3 GW fehlen bei 150 GW, 10 s Anlaufzeit, 3 GW Reserve in 30 s, keine zweite Reserve.",
+            "reads": "Das Handbuch nennt für ein Netz von 150 GW, dessen Verbrauch je Hertz um 1 % sinkt, 16 500 MW je Hertz.",
+            "why": "Prüft, wie Reserve und Verbraucher zusammen antworten. Von Hand: 3/0.2 + 0.01 · 150 = 16.5."
+          },
+          "stays": {
+            "title": "Was stehen bleibt: 0.18 Hz",
+            "setting": "Schwache Stunde: 3 GW fehlen bei 150 GW, 10 s Anlaufzeit, 3 GW Reserve in 30 s, keine zweite Reserve.",
+            "reads": "Nach dem grössten vorgesehenen Ausfall darf die Frequenz höchstens 180 Tausendstel Hertz abweichen, wenn die Verbraucher mithelfen.",
+            "why": "Prüft, wo die laufende Rechnung nach einer Viertelstunde steht: 0.1818 Hz unter 50. Das Handbuch rundet."
+          },
+          "lowest": {
+            "title": "Der tiefste Punkt: 0.78 Hz unter 50",
+            "setting": "Schwache Stunde: 3 GW fehlen bei 150 GW, 10 s Anlaufzeit, 3 GW Reserve in 30 s, keine zweite Reserve.",
+            "reads": "Das Handbuch lässt der Reserve höchstens 30 s, bis sie ganz da ist. Kurzzeitig erlaubt es 0.8 Hz zu wenig.",
+            "why": "Prüft die laufende Rechnung an ihrer schwierigsten Stelle. Von Hand 0.778 Hz; hier 0.780, weil die Reserve eine Sekunde hinterherläuft.",
+            "step": "Wächst die Reserve gleichmässig, lässt sich die Gleichung des Rades von Hand lösen. Am tiefsten Punkt ändert sich die Frequenz einen Moment lang nicht: Dort ist e^(−a·t) = b/(a·c), nach 18.3 s."
+          },
+          "used_up": {
+            "title": "Die Reserve ist ausgeschöpft: 0.33 Hz",
+            "setting": "4 GW fehlen bei 300 GW, 10 s Anlaufzeit, 3 GW Reserve in 30 s, keine zweite Reserve.",
+            "reads": "Bei 0.2 Hz Abweichung ist die ganze Reserve abgerufen. Mehr hat sie nicht.",
+            "why": "Prüft, dass die Reserve nicht mehr gibt, als sie hat. Von Hand: (4 − 3)/(0.01 · 300) = 0.333.",
+            "step": "Von den 4 GW gibt die Reserve 3. Das vierte müssen die Verbraucher einsparen, und dafür muss die Frequenz so weit sinken, dass 1 % je Hertz von 300 GW ein Gigawatt ergibt."
+          },
+          "clocks": {
+            "title": "Die Uhren von 2018: knapp sechs Minuten",
+            "setting": "Gerechnet mit dem gemeldeten Mittel von 49.996 Hz und 50 Tagen, vom 15. Januar bis zum 6. März. «Einstellen» zeigt dazu eine Uhr, die während eines Ausfalls nachgeht.",
+            "reads": "Der Verband der europäischen Netzbetreiber meldete am 6. März 2018 das Mittel seit Mitte Januar und Uhren, die rund sechs Minuten nachgingen.",
+            "why": "Prüft, wie aus fehlenden Schwingungen verlorene Zeit wird. Von Hand 346 s, 4 % unter sechs Minuten. Das Mittel ist auf ein Tausendstel Hertz gerundet, das allein lässt ein Achtel Spielraum."
+          }
+        }
+      },
+      "symbols": {
+        "mains_t": "Zeit",
+        "mains_Ta": "Anlaufzeit der drehenden Massen",
+        "mains_P": "Verbrauch im ganzen Netz",
+        "mains_f0": "Sollfrequenz, 50 Hz",
+        "mains_dP": "fehlende Leistung",
+        "mains_k": "Anteil, um den der Verbrauch je Hertz sinkt, 0.01",
+        "mains_lambda": "Leistung, die eine bleibende Abweichung von einem Hertz abrufen würde",
+        "mains_R": "ganze erste Reserve",
+        "mains_TR": "Zeit, bis die ganze Reserve da ist",
+        "mains_tau": "Nachgehen der Uhr",
+        "mains_fbar": "mittlere Frequenz",
+        "mains_f": "Netzfrequenz",
+        "mains_df": "wie weit die Frequenz unter 50 Hz liegt",
+        "mains_a": "wie rasch die Verbraucher allein bremsen",
+        "mains_b": "wie rasch die wachsende Reserve die Frequenz hebt",
+        "mains_c": "Rechengrösse aus Ausfall und Reserve"
+      }
+    }
+  }
+}

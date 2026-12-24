@@ -16,7 +16,7 @@ lecture. Fizeau's 1862 paper was not read; his count is quoted as D'Anna and
 Corridoni (2018) give it. Hecht was not read.
 
 There is no time loop: the page draws the browser port (``simulate/rings.ts``),
-held to this engine by ``engine-cases.json``; what is measured here is the
+held to this engine by ``simulate/cases``; what is measured here is the
 engine's :func:`figures`, :func:`ring_radius_m` and the light it draws, the
 numbers the page shows. The expected values are the sources' numbers and
 formulas worked by hand, never the engine's.

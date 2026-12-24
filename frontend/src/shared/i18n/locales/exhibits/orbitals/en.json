@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "orbitals": {
+      "at": {
+        "look": "A hydrogen atom has a nucleus and a single electron. In many pictures it circles the nucleus like a planet round the sun. Here you look for yourself: every look finds the electron in one place and puts a dot there.",
+        "play": "Ten dots lie anywhere. After some hundreds a cloud stands there, and depending on the atom's state it is a ball, a dumb-bell or a ring. Choose the state, or cut the cloud open.",
+        "real": "The looks are calculated, by the theory of 1926. A real look would change the atom. So every dot stands for a new atom in the same state, and the dots are not the path of one electron."
+      },
+      "view_cloud": "The looks at the electron as dots round the nucleus, with Bohr's circle",
+      "view_chart": "How often the electron was found at which distance from the nucleus, and the chance by the theory",
+      "view_trick": "Three curves over the distance from the nucleus: the chance in a small box, the room in a shell and the two together",
+      "play": {
+        "title": "Look by look",
+        "hint": "While the experiment runs, the looks come one by one at first, then faster and faster, until {{full}} dots are there. “+1” and “+100” add more. In another state just as many looks are shown.",
+        "one": "1 more look",
+        "hundred": "100 more looks",
+        "step": "Step n",
+        "shape": "Shape l",
+        "turning": "Turning m",
+        "state_note": "Three whole numbers fix the state: n the energy and how far the cloud reaches, l and m its shape. The higher n, the more shapes there are.",
+        "counts": "Looked this often",
+        "count": "{{n}} looks",
+        "view": "View",
+        "whole": "Whole cloud",
+        "slice": "Slice",
+        "tilt": "View from above",
+        "tilt_hint": "At 0° one looks from the side, at 90° from above, along the axis. The slice always shows the side.",
+        "caption": "Every dot is a look at a new atom; while they are few, the newest is yellow. The nucleus is drawn far too large. Dashed: the size Bohr's circle would have.",
+        "caption_slice": "Only a thin slice through nucleus and axis, {{n}} of {{all}} looks.",
+        "chart_caption": "Bars: how often the electron was at which distance from the nucleus. Line: the chance by the theory. Dashed: the radius of Bohr's circle.",
+        "inside_tile": "Nearer than Bohr's circle",
+        "inside_note": "expected: {{n}}%",
+        "mean_tile": "Mean distance",
+        "mean_note": "expected: {{n}} pm",
+        "likeliest_tile": "Most frequent distance",
+        "ninety_tile": "9 of 10 looks nearer than",
+        "theory": "by the theory",
+        "bohr_tile": "Radius of Bohr's circle",
+        "energy_tile": "Energy to tear it off",
+        "status": {
+          "none": "No look yet.",
+          "single": "1 look: a single dot.",
+          "many": "{{n}} looks, each at a new atom.",
+          "few": "A shape can hardly be made out yet.",
+          "ball": "They form a ball.",
+          "dumbbell": "They form a dumb-bell.",
+          "lobes_ring": "They form two lobes and a ring between them.",
+          "lobes_rings": "They form two lobes and two rings between them.",
+          "ring": "They form a ring round the axis.",
+          "two_rings": "They form two rings, one above the other.",
+          "three_rings": "They form three rings on top of each other.",
+          "shell": "At {{pm}} pm from the nucleus a spherical shell stays empty.",
+          "shells": "{{n}} spherical shells stay empty, at {{pm}} pm.",
+          "see_slice": "The slice shows it.",
+          "above": "Seen from above, the parts lie on top of each other.",
+          "cut": "The slice shows every ring twice, left and right of the nucleus."
+        }
+      },
+      "trick": {
+        "box": "chance in a small box",
+        "room": "room in a thin shell",
+        "both": "the two together: chance of the distance",
+        "caption": "The state of lowest energy (n = 1). Each curve has a scale of its own. The room grows beyond the edge of the picture."
+      },
+      "model": {
+        "intro": "By the old physics a circling electron would have to give off light, lose energy and fall into the nucleus after 16 trillionths of a second. Yet atoms last.",
+        "wave_intro": "In 1926 Erwin Schrödinger wrote down not an orbit but an equation for a wave ψ. For a single electron at a nucleus it can be solved exactly.",
+        "wave": "The first term stands for the electron's motion, the second for the pull of the nucleus. Waves that vanish far out exist only at certain energies E.",
+        "chance": "Max Born read ψ in the same year: its square is the chance of finding the electron in a small piece of space. R says how it depends on the distance, Θ how on the angle to the axis. Round the axis it is the same everywhere.",
+        "shapes": "Three whole numbers count the solutions: n from 1, l from 0 to n − 1 and m from −l to l. With l = 0 a ball appears, with l = 1 a dumb-bell (m = 0) or a ring (m = 1). Whether m is positive or negative does not change the cloud; so here m starts at 0.",
+        "empty": "In n − l − 1 spherical shells the chance is nought. How does the electron get from inside to outside? The question assumes a path, and in this theory there is none, only chances for each look. The ring is no orbit either, although it has an angular momentum about the axis.",
+        "distance": "If one asks for the distance only, the room counts too: a thin shell at the distance r has the area 4πr². For n = 1 this chance is greatest at the Bohr radius a₀.",
+        "mean": "The mean distance grows with n and, for the same n, is a little smaller when l is larger.",
+        "numbers": "At n = 1 the most frequent distance is 52.9 pm (picometres, trillionths of a metre), the mean one 79.4 pm. In 9 of 10 looks the electron is nearer than 141 pm. The atom has no edge; the chance only grows smaller and smaller outwards.",
+        "energy": "This much energy the electron lacks to be free. In hydrogen only n matters: 13.6, 3.4, 1.51 and 0.85 eV for the steps 1 to 4. In other atoms l counts as well.",
+        "bohr": "Niels Bohr found the same energies in 1913, with circular orbits. His circle at step n has the radius n² · a₀. Exactly there lies the most frequent distance when l is as large as it can be: 212 pm for n = 2, l = 1 and 476 pm for n = 3, l = 2."
+      },
+      "computed": {
+        "system": "R and Θ come from two families of polynomials, those of Laguerre and those of Legendre. In both, each follows from the two before it. The page works them out in this way and divides by a fixed number, so that all chances together make 1.",
+        "ladder": "The ladder of Laguerre's polynomials, from L₀ = 1 on. R contains the one with the number n − l − 1; where it is nought there is an empty spherical shell.",
+        "draw": "Three random numbers decide each look: the first the distance, the second the angle to the axis, both by the summed chances of 2000 cells, the third the place round the axis. No look depends on another. At most 1 dot in 80 lies further from the nucleus than the upper edge of the picture.",
+        "left_out": "Left out is that the nucleus moves a little too, which makes every distance 0.05% larger, and also relativity and the electron's spin. With them the empty shells are no longer quite empty. Only hydrogen is calculated: as soon as several electrons push each other away there is no solution as simple.",
+        "leaves": "Chemistry books often show clover leaves with four lobes. These are superpositions of two states, m and −m; they solve the equation as well."
+      },
+      "sweet": {
+        "riddle": "In the state of lowest energy the cloud is densest at the nucleus. In a small box right at the nucleus one finds the electron 7.4 times as often as in an equal one 52.9 pm away. And yet 52.9 pm is the most frequent distance. How does that fit together?",
+        "room": "It is a matter of room. Imagine thin spherical shells round the nucleus, all equally thick. A shell of twice the radius has four times the room. Near the nucleus the chance in each box is high, but there are hardly any boxes; far out there are many, but the chance is almost nought. In between, the two together are greatest: in a shell at 52.9 pm one finds the electron 17 times as often as in one just as thin at a tenth of that distance.",
+        "bohr": "At 52.9 pm Bohr had the electron circle in 1913. The distance was right and so were the energies, but not the orbit: in 32 of 100 looks the electron is nearer to the nucleus, in the others further away. For helium with its two electrons Bohr's model got the energies wrong too.",
+        "measured": "What has been measured are above all the energies. The empty places were seen in 2013: Aneta Stodolna and colleagues used lasers to bring hydrogen atoms in an electric field to step 30 and caught the electrons that came loose on a screen. There stood 0 to 3 dark rings, depending on the state, as the theory demands.",
+        "argued": "The cloud is not a smeared-out electron: every look finds a whole one. Was it there before the look? The calculation does not say, and the interpretations of quantum theory give different answers. Some of them are named on the page “One electron after another”."
+      },
+      "symbols": {
+        "psi": "wave of the electron, a number for each place",
+        "nabla": "how strongly ψ curves in all directions",
+        "r": "distance from the nucleus",
+        "E": "energy of the electron",
+        "hbar": "Planck's constant over 2π, 1.055 · 10⁻³⁴",
+        "me": "mass of the electron, 9.109 · 10⁻³¹",
+        "e": "charge of the electron, 1.602 · 10⁻¹⁹",
+        "eps": "electric constant, 8.854 · 10⁻¹²",
+        "psi2": "chance for each piece of space",
+        "R": "part of ψ that depends on the distance",
+        "Theta": "part of ψ that depends on the angle",
+        "theta": "angle to the axis, seen from the nucleus",
+        "P": "chance for each piece of distance",
+        "a0": "Bohr radius, 52.9",
+        "mean": "mean distance from the nucleus",
+        "n": "step, 1, 2, 3 …",
+        "l": "shape, 0 to n − 1",
+        "En": "energy at step n; a free electron at rest has 0",
+        "L": "Laguerre's polynomial number k",
+        "k": "number, from 0 on",
+        "rho": "distance in units of n · a₀/2"
+      }
+    },
+    "checks": {
+      "cases": {
+        "orbitals": {
+          "peak": {
+            "title": "Most frequent distance: 52.9 pm",
+            "setting": "The state of lowest energy: n = 1, l = 0, m = 0.",
+            "reads": "The chance 4πr²·|ψ|² has its maximum at r = a₀, the Bohr radius.",
+            "why": "Tests the wave and the room in the shell together. The page looks for the highest point of its curve and meets the value in NIST's table."
+          },
+          "mean": {
+            "title": "Mean distance: 79.4 pm",
+            "setting": "n = 1, l = 0, m = 0, the first 10,000 looks.",
+            "reads": "The mean distance is 1.5 times the Bohr radius.",
+            "why": "Tests the dots drawn by chance. By hand: 1.5 · 52.9 pm = 79.4 pm. The mean of the 10,000 looks is 79.2 pm; their chance allows a deviation of 1.7%."
+          },
+          "inside": {
+            "title": "Nearer than Bohr's circle: 0.323",
+            "setting": "n = 1, l = 0, m = 0.",
+            "reads": "|ψ|² = e^(−2r/a₀)/(π·a₀³), and a shell has the area 4πr².",
+            "why": "Tests that the chances are added up correctly. In just under a third of the looks the electron is nearer to the nucleus than Bohr's circle.",
+            "step": "With u = r/a₀ the chance up to a₀ is the integral of 4u²·e^(−2u) from 0 to 1. Integrated by parts twice it gives 1 − 5·e^(−2)."
+          },
+          "shell": {
+            "title": "Empty shell at 105.8 pm",
+            "setting": "n = 2, l = 0, m = 0.",
+            "reads": "ψ contains the factor 2 − r/a₀.",
+            "why": "Tests Laguerre's polynomial: the factor is nought at r = 2a₀, and there the page finds the empty shell too."
+          },
+          "dumbbell": {
+            "title": "In the two lobes: 0.646",
+            "setting": "n = 2, l = 1, m = 0, the first 10,000 looks. Counted are those less than 45° from the axis, seen from the nucleus.",
+            "reads": "ψ is proportional to cos θ.",
+            "why": "Tests the angles of the dots drawn by chance. The page counts 0.641; the chance of 10,000 looks allows a deviation of 2.2%. For a ball it would be 0.293.",
+            "step": "The chance of c = cos θ is 3c²/2, together 1 between −1 and 1. Nearer than 45° to the axis, above and below, lies the share 1 − cos³ 45° = 0.646."
+          },
+          "energy": {
+            "title": "Step 3: 1.51 eV",
+            "setting": "n = 3, l = 2, m = 0.",
+            "reads": "Eₙ = −13.6057 eV/n², the same as Bohr's.",
+            "why": "Tests that the energy depends on the step alone: 13.6057 eV / 9 = 1.5117 eV, with l = 2 as well."
+          }
+        }
+      },
+      "symbols": {
+        "orbitals_r": "distance from the nucleus",
+        "orbitals_a0": "Bohr radius, 52.9177 pm",
+        "orbitals_mean": "mean distance from the nucleus",
+        "orbitals_W": "share of the looks",
+        "orbitals_psi": "wave of the electron",
+        "orbitals_theta": "angle to the axis, seen from the nucleus",
+        "orbitals_c": "cosine of this angle",
+        "orbitals_E": "energy at step 3"
+      }
+    }
+  }
+}

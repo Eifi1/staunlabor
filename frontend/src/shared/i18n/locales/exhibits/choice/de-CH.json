@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "choice": {
+      "at": {
+        "lamps": "Vor Ihnen stehen eine, zwei, vier oder acht Lampen, und zu jeder gehört eine Taste. Nach kurzem Warten leuchtet eine Lampe auf. Welche, sagt Ihnen niemand voraus.",
+        "do": "Drücken Sie so rasch wie möglich die richtige Taste, auf der Seite oder mit den Ziffern 1 bis 8. Danach sehen Sie Ihre Zeiten, geordnet nach der Zahl der Lampen. Schwieriger wird es, wenn die Taste gegenüber der Lampe die richtige ist.",
+        "private": "Ihre Zeiten bleiben auf dieser Seite: Nichts wird gespeichert, nichts gesendet. Ein Durchgang ist ein Versuch, kein Test Ihrer Person."
+      },
+      "view_run": "Lampen auf einem dunklen Feld, darunter die Antwortzeiten über der Zahl der Lampen",
+      "view_model": "Das Modell: oben, wie oft jede Lampe aufleuchtet, unten die mittlere Zeit über der Information",
+      "view_halving": "Acht Lampen, von denen nach jeder Frage die Hälfte wegfällt, bis nach drei Fragen eine bleibt",
+      "view_measured": "Gemessene mittlere Zeiten bei 1 bis 16 Lampen: eine steile Gerade für die Taste gegenüber, eine flache für die Taste an der Lampe",
+      "chart": {
+        "lamps": "Lampen",
+        "bits": "Bit",
+        "often": "So oft leuchtet jede Lampe auf"
+      },
+      "trick": {
+        "before": "am Anfang",
+        "question": "nach Frage {{n}}",
+        "opposite": "Taste gegenüber der Lampe, zehn junge Erwachsene",
+        "direct": "Taste an der Lampe, Vorversuch mit sechs",
+        "caption_halving": "Ist die eine Hälfte heraus, bleiben halb so viele. Drei Ja-nein-Fragen genügen für acht Lampen, eine vierte für sechzehn.",
+        "caption_measured": "Punkte: die gemessenen Mittelwerte, dazu die Gerade, die am nächsten an ihnen liegt. Vom Vorversuch ist nur die Gerade veröffentlicht. Zahlen: Sleimen-Malkoun, Temprado und Berton 2013."
+      },
+      "run": {
+        "title": "Welche Lampe leuchtet?",
+        "hint": "Vier Blöcke mit 1, 2, 4 und 8 Lampen in zufälliger Reihenfolge. In jedem sind die ersten zwei Lampen zur Probe. Legen Sie die Finger auf die Tasten, bevor es losgeht. Neben dem Start können Sie statt Ihrer das Modell von unten antworten lassen.",
+        "start": "Start",
+        "stop": "Abbrechen",
+        "model": "Modell antworten lassen",
+        "keys": "Ihre Tasten",
+        "rule": "Richtig ist die Taste",
+        "rule_direct": "an der Lampe",
+        "rule_opposite": "gegenüber",
+        "repeats": "Antworten je Lampenzahl",
+        "ready": "Gleich geht es weiter. Lampen: {{n}}",
+        "practice": "Lampen: {{n}} · Probe {{k}} von {{all}}",
+        "progress": "Lampen: {{n}} · {{k}} von {{all}}",
+        "last_right": "✓ richtig",
+        "last_wrong": "✗ andere Taste",
+        "last_early": "Zu früh! Noch einmal warten.",
+        "caption": "Jeder Punkt ist eine Antwort, ein offener Ring eine falsche. Die Querstriche zeigen den Median der richtigen, also die Zeit, die der Reihe nach in der Mitte liegt. Die schräge Linie ist die Gerade durch sie. Was länger als 3 Sekunden dauerte, steht ganz oben.",
+        "lamps_tile": "Lampen: {{n}}",
+        "wrong": "Median; falsch: {{wrong}} von {{all}}",
+        "slope_tile": "Preis einer Verdoppelung",
+        "span": "unsicher zwischen {{low}} und {{high}} ms",
+        "early_tile": "Zu früh gedrückt",
+        "early_note": "diese Lampen kamen noch einmal",
+        "status": {
+          "idle_direct": "Hier leuchtet die dritte Lampe, und Taste 3 wäre richtig.",
+          "idle_opposite": "Hier leuchtet die dritte Lampe. Richtig wäre Taste 6: Sie liegt gegenüber, durch die Mitte aller Lampen gesehen.",
+          "running_direct": "Der Durchgang läuft. Drücken Sie die Taste der Lampe, die leuchtet.",
+          "running_opposite": "Der Durchgang läuft. Drücken Sie die Taste gegenüber der Lampe, die leuchtet.",
+          "you": "Ihr Durchgang:",
+          "model": "Ein Durchgang des Modells:",
+          "few": "Zu wenige richtige Antworten für eine Gerade. Nötig sind drei bei jeder Lampenzahl.",
+          "slower": "Jede Verdoppelung kostete im Schnitt {{ms}} ms. So wenige Antworten legen das nur grob fest: Gut möglich ist alles zwischen {{low}} und {{high}} ms.",
+          "faster": "Hier kamen die Antworten mit jeder Verdoppelung um {{ms}} ms rascher. Das ist ungewöhnlich; ein zweiter Durchgang zeigt, ob es so bleibt.",
+          "unsure": "Gemessen sind {{ms}} ms je Verdoppelung, aber alles zwischen {{low}} und {{high}} ms ist gut möglich. Auch, dass sie nichts kostet: Es waren zu wenige Antworten, um sicher zu sein."
+        }
+      },
+      "play": {
+        "title": "Nicht die Lampen zählen, sondern die Überraschung",
+        "hint": "Ein Modell: Die mittlere Zeit hängt nur davon ab, wie ungewiss die nächste Lampe ist. Lassen Sie eine Lampe öfter aufleuchten als die anderen.",
+        "lamps": "Lampen",
+        "lean": "Vorliebe für eine Lampe",
+        "lean_hint": "0: Alle leuchten gleich oft. 100: Es ist immer dieselbe.",
+        "start": "Zeit, wenn nichts zu entscheiden ist",
+        "start_hint": "Sehen und Drücken allein, bei einer einzigen Lampe. 300 ms stammen aus dem Vorversuch von 2013.",
+        "bit": "Preis einer Verdoppelung",
+        "bit_hint": "31 ms mit der Taste an der Lampe, 68 ms gegenüber: So stand es im selben Vorversuch.",
+        "caption": "Oben, wie oft jede Lampe aufleuchtet. Unten der Punkt: die mittlere Zeit dieser Lampen; der Ring: dieselbe Zahl Lampen, alle gleich oft. Die Lampenzahlen an der Achse gelten für gleich häufige.",
+        "time_tile": "Mittlere Zeit",
+        "time_note": "bei gleich häufigen Lampen: {{ms}} ms",
+        "bits_tile": "Information",
+        "bits_note": "bei gleich häufigen Lampen: {{bits}}",
+        "favourite_tile": "Die häufigste Lampe",
+        "status": {
+          "equal": "{{n}} Lampen, alle gleich oft: {{bits}} Bit, und das Modell braucht im Mittel {{ms}} ms.",
+          "uneven": "Eine Lampe leuchtet in {{share}} % der Fälle auf. Die Information sinkt von {{all}} auf {{bits}} Bit und die mittlere Zeit im Modell von {{before}} auf {{ms}} ms.",
+          "nothing": "Es ist immer dieselbe Lampe, also gibt es nichts zu entscheiden: 0 Bit und {{ms}} ms.",
+          "free": "Kostet eine Verdoppelung nichts, bleibt es bei {{ms}} ms, wie viele Lampen es auch sind."
+        }
+      },
+      "model": {
+        "intro": "Leuchtet eine von acht Lampen auf, erfahren Sie mehr, als wenn es eine von zwei ist: Sie hätten schlechter raten können. Wie viel mehr, misst man in Bit. Ein Bit ist die Antwort auf eine Ja-nein-Frage, bei der beides gleich wahrscheinlich ist.",
+        "information": "So viele Bit bringt eine von n Lampen, wenn alle gleich oft aufleuchten. Mit jeder Verdoppelung kommt genau eines dazu: 0, 1, 2 und 3 Bit bei 1, 2, 4 und 8 Lampen.",
+        "line": "William Edmund Hick (1952) und Ray Hyman (1953) fanden, dass die mittlere Reaktionszeit mit der Information auf einer Geraden wächst. Der feste Teil a ist Sehen und Drücken, b der Preis eines Bits.",
+        "plus_one": "Oft steht in der Formel n + 1 statt n. Dann zählt als weitere Möglichkeit mit, dass noch gar keine Lampe leuchtet. Diese Seite nimmt n, damit eine einzige Lampe 0 Bit bringt.",
+        "uneven": "Leuchten nicht alle gleich oft auf, zählt jede Lampe nach ihrer Häufigkeit: Eine seltene überrascht mehr, kommt aber selten vor. Die Summe ist am grössten, wenn alle gleich häufig sind. Claude Shannon nannte sie Entropie.",
+        "numbers": "Mit den Anfangswerten braucht das Modell 300 ms bei einer Lampe und 331, 362 und 393 ms bei zwei, vier und acht. Leuchtet eine der acht in 82.5 % der Fälle auf und jede andere in 2.5 %, sind es nur noch 1.16 Bit und im Mittel 336 ms, obwohl keine Lampe fehlt.",
+        "assumed": "Die beiden Anfangswerte stammen aus einem Vorversuch mit nur sechs jungen Erwachsenen (Sleimen-Malkoun und andere, 2013). Dort lag der Finger auf einer eigenen Starttaste, und gemessen wurde, bis er sie losliess. Ihre Zeiten hier enthalten auch den Weg des Fingers.",
+        "limits": "Das Gesetz ist eine Regel für Mittelwerte, kein Naturgesetz. Eine Übersicht von Robert Proctor und Darryl Schneider (2018) nennt, was es herausfordert: wie Zeichen und Taste zusammenpassen, Übung, sehr viele Möglichkeiten und die Reihenfolge der Zeichen. Das Modell kennt nichts davon."
+      },
+      "computed": {
+        "fit": "Durch Ihre vier Mediane legt der Rechner die Gerade, bei der die Summe der quadrierten Abstände am kleinsten ist. Ihre Steigung ist der Preis einer Verdoppelung. Es zählt der Median der richtigen Antworten, der mittlere Wert der Reihe nach; eine einzelne sehr späte ändert ihn kaum. Die Punkte der Studie von 2013 sind dagegen Durchschnitte.",
+        "sure": "Wie sicher die Steigung ist, prüft der Rechner so: Er zieht aus Ihren eigenen Zeiten tausendmal neu, mit Zurücklegen, und legt jedes Mal eine Gerade. Die mittleren 95 % der Steigungen sind die genannte Spanne. Sie erfasst nur das Streuen Ihrer Antworten, nicht, ob Sie unterwegs geübter oder müder wurden.",
+        "few": "Wie viel das ausmacht, zeigt das Modell, bei dem der Preis mit 31 ms feststeht und die Zeiten, so angenommen, um höchstens 150 ms streuen. In 100 Durchgängen mit 8 Antworten je Lampenzahl liess sich 34-mal nicht ausschliessen, dass eine Verdoppelung nichts kostet, mit 16 Antworten noch 9-mal.",
+        "lag": "Bildschirm und Taste kosten auch Zeit. Eine Messung von 2021 an Tastaturen fand, dass Versuche im Browser einen Druck im Mittel 80 ms zu spät melden. Berührungsbildschirme wurden dort nicht geprüft. Eine gleichbleibende Verspätung hebt alle vier Zeiten und lässt die Steigung, wie sie ist. Darum taugt der Preis der Verdoppelung zum Vergleich besser als die einzelne Zeit.",
+        "left_out": "Weggelassen sind falsche Antworten und Hast, Übung und Ermüdung. Mit mehr Tasten wird auch der Weg des Fingers länger, wenn nicht auf jeder einer liegt; das steckt in Ihrer Steigung mit drin."
+      },
+      "sweet": {
+        "trick": "Doppelt so viele Lampen heisst nicht doppelt so lange suchen. Denken Sie an Ja-nein-Fragen, von denen jede die Hälfte ausschliesst: «Ist sie rechts?», «Ist sie oben?» Für acht Lampen genügen drei, für sechzehn vier. Wer eine Lampe nach der anderen ansähe, bräuchte im Mittel 4.5 und 8.5 Blicke, also fast doppelt so viele. Ob das Gehirn wirklich so fragt, ist damit nicht gesagt; die Zeiten wachsen aber etwa wie die Zahl der Fragen.",
+        "measured": "Rita Sleimen-Malkoun, Jean-Jacques Temprado und Eric Berton liessen zehn junge Erwachsene die Taste gegenüber der Lampe drücken. Bei einer Lampe reagierten sie im Mittel nach 308 ms, bei acht nach 569. Über alle Punkte kostet eine Verdoppelung 77 ms. Von acht auf sechzehn Lampen, 600 ms, war der Zuwachs aber nicht mehr gesichert; ohne diesen Punkt sind es 89. Im Vorversuch mit sechs anderen kostete sie 31 ms, wenn die Taste an der Lampe lag, und 68 gegenüber. Wie viel eine Verdoppelung kostet, hängt also davon ab, wie Lampe und Taste zusammengehören."
+      },
+      "symbols": {
+        "H": "Information, die eine aufleuchtende Lampe bringt",
+        "n": "Zahl der Lampen",
+        "T": "mittlere Reaktionszeit",
+        "a": "Zeit, wenn nichts zu entscheiden ist",
+        "b": "Preis eines Bits, also einer Verdoppelung",
+        "x": "Information beim k-ten Messpunkt, log₂ der Lampenzahl",
+        "y": "Zeit beim k-ten Messpunkt",
+        "bar": "Mittelwerte aller x und aller y",
+        "p": "Anteil der Fälle, in denen Lampe i aufleuchtet",
+        "i": "Nummer der Lampe, 1 bis n",
+        "k": "Nummer des Messpunkts, einer für jede Lampenzahl"
+      }
+    },
+    "checks": {
+      "cases": {
+        "choice": {
+          "young": {
+            "title": "Zehn junge Erwachsene: 76.9 ms je Verdoppelung",
+            "setting": "16 Lampen, alle gleich oft; 317 ms ohne Entscheidung und 76.9 ms je Verdoppelung.",
+            "reads": "Die Steigung der Geraden durch die fünf veröffentlichten Mittelwerte: 308, 384, 493, 569 und 600 ms.",
+            "why": "Prüft die Gerade, die auch durch Ihre Zeiten gelegt wird, an Zahlen, die andere ausgewertet haben."
+          },
+          "short": {
+            "title": "Ohne die sechzehn Lampen: 89 ms je Verdoppelung",
+            "setting": "8 Lampen, alle gleich oft; 304.7 ms ohne Entscheidung und 89.2 ms je Verdoppelung.",
+            "reads": "Bei vier Punkten im Abstand von je einem Bit wird die Steigung ganz einfach.",
+            "why": "Prüft die Gerade durch 1, 2, 4 und 8 Lampen, also genau Ihren Fall. Die Quelle rundet auf ganze Millisekunden."
+          },
+          "older": {
+            "title": "Ältere Erwachsene: Start bei 396.5 ms",
+            "setting": "16 Lampen, alle gleich oft; 396.6 ms ohne Entscheidung und 134.8 ms je Verdoppelung.",
+            "reads": "Wo die Gerade durch die Mittelwerte der vierzehn Älteren bei einer einzigen Lampe beginnt: 413, 526, 638, 808 und 946 ms.",
+            "why": "Prüft den Anfang der Geraden, nicht nur ihre Steigung. Das Zehntel Unterschied kann daher kommen, dass die Quelle mit ungerundeten Mittelwerten rechnen konnte."
+          },
+          "coin": {
+            "title": "Sieben von zehn: 0.88 Bit",
+            "setting": "Zwei Lampen, Vorliebe 40 %: Die eine leuchtet in 70 % der Fälle auf, die andere in 30 %.",
+            "reads": "Dieselbe Rechnung wie bei einer Münze, die zu 70 % auf Kopf fällt.",
+            "why": "Prüft die Information bei ungleich häufigen Lampen: Sie muss unter dem einen Bit einer fairen Münze liegen."
+          },
+          "eight": {
+            "title": "Acht Lampen: 393 ms",
+            "setting": "Die Anfangswerte der Seite.",
+            "reads": "Der feste Teil und dreimal der Preis eines Bits.",
+            "why": "Prüft, dass acht gleich häufige Lampen drei Bit bringen und das Modell sie zur Geraden zusammensetzt.",
+            "step": "Eins lässt sich dreimal verdoppeln, bis es acht sind: log₂ 8 = 3. Die Quelle gibt die Gerade und die Information getrennt an, hier sind sie zusammengesetzt."
+          }
+        }
+      },
+      "symbols": {
+        "choice_H": "Information, die eine aufleuchtende Lampe bringt",
+        "choice_n": "Zahl der Lampen",
+        "choice_T": "mittlere Reaktionszeit",
+        "choice_a": "Zeit, wenn nichts zu entscheiden ist",
+        "choice_b": "Preis eines Bits, also einer Verdoppelung",
+        "choice_x": "Information beim k-ten Messpunkt, log₂ der Lampenzahl",
+        "choice_y": "Zeit beim k-ten Messpunkt",
+        "choice_bar": "Mittelwerte aller x und aller y",
+        "choice_four": "mittlere Zeiten bei 1, 2, 4 und 8 Lampen"
+      }
+    }
+  }
+}

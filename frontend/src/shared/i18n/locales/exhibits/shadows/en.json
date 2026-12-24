@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "shadows": {
+      "at": {
+        "lamps": "Three lamps stand side by side, a red, a green and a blue one. Together they light a white wall white.",
+        "hand": "Hold your hand in front and it throws three shadows, one for each lamp. None is black: they are yellow, magenta and cyan, and where two overlap, red, green or blue. Only where all three coincide is it black."
+      },
+      "wall_view": "The wall from the front with the three lamps' shadows; the ring marks the spot you read",
+      "plan_view": "The three lamps, the hand and the wall from above, with each lamp's shadow",
+      "chart_view": "The chromaticity chart: the edge of the spectral colours, the three lamps' triangle, the colours on the wall and the chosen spot",
+      "play": {
+        "title": "Three lamps and a hand",
+        "hint": "Drag a lamp or the hand in the view from above, dim a lamp with its slider, and tap the wall to read a spot.",
+        "caption": "Left, the wall from the front, 70 cm wide; right, from above: each lamp, its rays past the hand to the wall, along the top the wall's colours at the lamps' height, the bracket marking the part shown on the left. The lamps are the screen's own three colours, so it shows every mixture as computed.",
+        "chart_caption": "The chromaticity chart (CIE 1931): every mixture of the three lamps lies in the dashed triangle, red, green and blue at its corners, yellow, cyan and magenta on its sides, white inside. The ring is the chosen spot.",
+        "red": "Red lamp",
+        "green": "Green lamp",
+        "blue": "Blue lamp",
+        "brightness_hint": "Its light in per cent of full; 0 % is off.",
+        "ten_cm": "10 cm",
+        "labels": {
+          "wall": "Wall",
+          "lamps": "Lamps, from above"
+        },
+        "shapes": {
+          "hand": "Hand",
+          "rod": "Rod"
+        },
+        "lamp_names": {
+          "red": "red",
+          "green": "green",
+          "blue": "blue"
+        },
+        "reach_some": "Light reaching this spot: {{lamps}}.",
+        "reach_none": "No lamp reaches this spot.",
+        "partly": "In the half-shadow, partly: {{lamps}}.",
+        "together": "Together: {{colour}}.",
+        "colours": {
+          "white": "white",
+          "cyan": "cyan (blue-green)",
+          "magenta": "magenta (purple)",
+          "yellow": "yellow",
+          "red": "red",
+          "green": "green",
+          "blue": "blue",
+          "black": "black"
+        },
+        "screen": "On the screen: red {{r}}, green {{g}}, blue {{b}} of 255."
+      },
+      "figures": {
+        "red": "Red light",
+        "green": "Green light",
+        "blue": "Blue light",
+        "luminance": "Brightness",
+        "scale": "Shadow, enlarged",
+        "apart": "Red to blue shadow",
+        "penumbra": "Half-shadow",
+        "x": "Chromaticity x",
+        "y": "Chromaticity y"
+      },
+      "change": {
+        "title": "Hand or rod, lamps and distance",
+        "hint": "Put a rod in front of the wall instead of the hand, make the lamps larger or smaller, and move the hand nearer the wall.",
+        "shape": "In front of the wall",
+        "lamp": "Lamps' diameter",
+        "lamp_hint": "A point-like lamp (0 cm) casts sharp shadows, a large one a wide half-shadow.",
+        "distance": "Hand's distance from the wall",
+        "distance_hint": "At least 20 cm in front of every lamp. The nearer the wall, the smaller the shadows and the closer together."
+      },
+      "chart": {
+        "red": "Red lamp",
+        "green": "Green lamp",
+        "blue": "Blue lamp",
+        "light": "Light",
+        "along": "Along the wall",
+        "strip": "The wall's colours along the same line"
+      },
+      "model": {
+        "intro": "A shadow is the part of the wall a lamp's light does not reach. Seen from a point-like lamp, the hand covers its own shape on the wall, enlarged: similar triangles.",
+        "cast": "A point of the hand at the distance d from the wall throws its shadow where the ray from the lamp through it meets the wall. The shadow is L/(L − d) times as large as the hand: 1.21 times here, with the lamps 2 m and the hand 35 cm from the wall; the red lamp's and the blue lamp's shadows lie 8.5 cm apart.",
+        "penumbra": "A lamp of diameter D is only partly hidden at each edge of the shadow: there lies a half-shadow of width p. The page computes, for every spot, which share of the round lamp is behind the hand; with lamps 2 cm across the half-shadow is 4.2 mm wide.",
+        "adds": "Light adds up (Grassmann): what the eye makes of two lights on the same spot is the sum of what it makes of each. Where the hand keeps off the blue light, red and green remain – together yellow. The red lamp's shadow gets green and blue, cyan; the green lamp's red and blue, magenta.",
+        "sum": "The lamps here are the screen's three primaries (sRGB), each lighting one of its three channels. A spot gets from each lamp its brightness b times the share s the hand leaves uncovered.",
+        "chart": "Brightness and chromaticity: the sRGB standard's matrix turns the three channels into the CIE's tristimulus values X, Y, Z. Y is the brightness; the fully lit wall has Y = 1. The chromaticity x, y gives the hue without the brightness; a mixture lies on the straight line between its parts.",
+        "curve": "The screen is given not the light C itself but the value V after the sRGB standard's curve: half the light is shown as 188 of 255, not 128."
+      },
+      "symbols": {
+        "xs": "where a point's shadow lies on the wall",
+        "xl": "where the lamp stands, along the wall",
+        "xo": "where the point of the hand is, along the wall",
+        "l": "lamp's distance from the wall",
+        "d": "hand's distance from the wall",
+        "p": "width of the half-shadow",
+        "lamp": "lamp's diameter",
+        "rgb": "light in the screen's three channels, 1 the full",
+        "b": "lamp's brightness, share of its full light",
+        "s": "share of the lamp the hand leaves uncovered",
+        "xyz": "the CIE's tristimulus values; Y the brightness, 1 the white wall",
+        "xy": "chromaticity, the hue without the brightness",
+        "c": "a channel's light, linear, 0 to 1",
+        "v": "value the screen is given, 0 to 1 (times 255)"
+      },
+      "sweet": {
+        "missing": "The trick: a shadow here is not dark. It only lacks one lamp's light; the other two still reach it. So every shadow has the colour of the other two lamps together, and where two shadows overlap, the colour of the one lamp left.",
+        "bright": "Nor are the shadows equally bright. The eye sees green far brighter than red and blue: the yellow shadow has 93 % of the wall's brightness, the cyan one 79 %, the magenta one only 28 %. Where two shadows overlap, green leaves 72 %, red 21 % and blue 7 %.",
+        "dim": "Dim the green lamp to a quarter and the yellow shadow turns orange: red 255, green 137, blue 0 on the screen, its chromaticity moving from x = 0.419 to 0.533, towards red, along the line between red and green.",
+        "chart_hint": "Each lamp's light along the wall at the lamps' height, in per cent of its full light, across the front view's part of the wall; below it, the wall's colours along the same line. Where a curve drops to zero lies that lamp's shadow."
+      },
+      "computed": {
+        "system": "The page computes each spot of the wall on its own. For each lamp it finds where the ray from the spot to the lamp's middle meets the hand's plane. Seen from the spot, the round lamp is a disc there of radius D/2 · d/L; the part of that disc inside the hand's outline is exactly the part of the lamp the hand hides. The page computes the area of a disc inside a polygon exactly, edge by edge.",
+        "colours": "The lamps are the primaries of the sRGB standard (IEC 61966-2-1), in which your screen also works. Light is added linearly, then turned into the screen's values by the standard's curve, and into brightness and chromaticity by its matrix.",
+        "check": "The page's tests hold the disc's area against circular segments, the half-shadow against its width D·d/(L − d), every mixture against the CIE's mixing formula and the curve against its constants. The computing happens in your browser, with the same formulas as in the site's engine.",
+        "left_out": "Left out: the lamps' real colours (a red, green or blue lamp is more saturated than a screen's colours – spectral green at 530 nm lies outside the screen's triangle – and gives white only if the three are balanced); the light weakening with the distance from the lamp and with the angle (here each lamp lights the wall evenly); light thrown back by the room and the hand, which brightens the shadows a little; the hand's depth (its outline is flat and parallel to the wall); and what the eye makes of a colour beside another – contrast makes a shadow look more coloured than it measures."
+      }
+    },
+    "checks": {
+      "cases": {
+        "shadows": {
+          "curve": {
+            "title": "The screen's curve",
+            "setting": "The hand as at the start, the green lamp at 50 %; the spot on the lit wall, top right.",
+            "reads": "The sRGB standard turns the light C into the value V: 12.92·C up to 0.0031308, above that 1.055·C^(1/2.4) − 0.055.",
+            "why": "Checks that the page sends the light through the curve, not linearly: half the green light becomes 0.7354, 188 of 255, not 0.5."
+          },
+          "white": {
+            "title": "All three together: white",
+            "setting": "The hand as at the start, all lamps full; the spot on the lit wall.",
+            "reads": "Red, green and blue together give white; the sRGB standard's white point (D65) lies at x = 0.3127, y = 0.3290.",
+            "why": "Checks that the three lamps together give the screen's white: x = 0.31272 from the standard's matrix, to the four digits it gives."
+          },
+          "luminance": {
+            "title": "The yellow shadow: 93 % bright",
+            "setting": "The rod 1 m in front of the wall, all lamps full; the spot in the middle of the blue lamp's shadow, which lies apart here.",
+            "reads": "Where red and green meet it is yellow; the brightness of a mixture is the sum of its parts' brightnesses: Y = 0.2126 + 0.7152.",
+            "why": "Checks that the lamps' light adds and that the page weighs the brightness right: 0.9278 of the lit wall, where an average of the three channels would give two thirds."
+          },
+          "orange": {
+            "title": "Green at a quarter: orange",
+            "setting": "The rod 1 m in front of the wall, the green lamp at 25 %; the spot in the blue lamp's shadow.",
+            "reads": "A mixture's chromaticity from its parts' chromaticities x, y and luminances L: x_mix = (x₁/y₁·L₁ + x₂/y₂·L₂)/(L₁/y₁ + L₂/y₂).",
+            "why": "Checks the mixture with one lamp dimmed: x = 0.5325, from yellow (0.419) towards red. The standard's table has four digits, hence a tolerance of 5·10⁻⁴."
+          },
+          "position": {
+            "title": "Where the shadow begins",
+            "setting": "The rod (4 cm wide) 1 m in front of the wall, the blue lamp 2 m from the wall and 20 cm right of the middle; the spot at the left edge of its shadow.",
+            "reads": "Central projection from the lamp: a point at the distance x₃ from the lamp lands on a plane at the distance f at f/x₃ times its sideways position.",
+            "why": "Checks where the page throws the shadow: the rod's edge at −2 cm, seen from the lamp at +20 cm, lands at −24 cm, where half the lamp is hidden.",
+            "step": "From the lamp the rod's edge lies 22 cm to the left and 1 m away, the wall 2 m: f/x₃ = 2, so 44 cm left of the lamp, at −24 cm. For a round lamp exactly half of it is hidden there, by symmetry."
+          },
+          "penumbra": {
+            "title": "The half-shadow",
+            "setting": "The rod 1 m in front of the wall, the lamps 5 cm across; the spot at the left edge of the blue lamp's shadow.",
+            "reads": "An extended lamp casts a half-shadow in which only part of it is hidden; the wider the lamp, the more blurred the shadow.",
+            "why": "Checks the width of the half-shadow the page computes: 5 cm from fully lit to fully in shadow.",
+            "step": "The rod's edge throws its own shadow from every point of the lamp; from the lamp's two edges these lie D·d/(L − d) apart (the same projection, f/x₃): 5 cm · 1 m/1 m = 5 cm."
+          }
+        }
+      },
+      "symbols": {
+        "shd_v": "value the screen is given",
+        "shd_c": "a channel's light, linear",
+        "shd_x": "chromaticity x",
+        "shd_xyz": "the CIE's tristimulus values",
+        "shd_y": "brightness of the mixture, the lit wall 1",
+        "shd_yrg": "brightness of the red and of the green lamp",
+        "shd_xmix": "chromaticity of the mixture",
+        "shd_xy12": "chromaticities of the two lights",
+        "shd_l12": "luminances of the two lights",
+        "shd_image": "the shadow's edge, sideways from the lamp",
+        "shd_point": "the rod's edge, sideways from the lamp",
+        "shd_f": "the wall's distance from the lamp",
+        "shd_x3": "the rod's distance from the lamp",
+        "shd_p": "width of the half-shadow",
+        "shd_lamp": "lamp's diameter",
+        "shd_d": "rod's distance from the wall",
+        "shd_l": "lamp's distance from the wall"
+      }
+    }
+  }
+}

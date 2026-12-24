@@ -1,0 +1,169 @@
+{
+  "experiments": {
+    "baseisolation": {
+      "at": {
+        "houses": "Dans les régions sismiques, certaines maisons ne sont pas fixées à leurs fondations, mais posées sur des appuis de caoutchouc et d’acier. C’est le cas du musée Te Papa à Wellington, en Nouvelle-Zélande. Tout autour, un espace de 40 cm reste libre pour qu’il puisse se déplacer.",
+        "page": "Ici, deux maisons identiques se trouvent sur le même sol, celle de gauche sur ses fondations, celle de droite sur des appuis. Puis la terre tremble. Regardez laquelle est la plus secouée, puis modifiez le sol et les appuis."
+      },
+      "view_scene": "Deux maisons identiques sur un sol qui tremble, celle de gauche sur ses fondations, celle de droite sur trois appuis",
+      "view_traces": "L’accélération du sol et des deux toits pendant 40 secondes",
+      "view_chart": "Accélération et déplacement les plus grands selon le rythme propre, avec les deux maisons",
+      "view_trick": "Le même graphique pour un sol qui oscille en 2,5 secondes",
+      "scene": {
+        "fixed": "sur fondations",
+        "isolated": "sur appuis",
+        "felt": "jusqu’ici {{felt}} g",
+        "soil": "Sol : jusqu’ici {{felt}} g",
+        "caption": "Les maisons font 12 m de large, leurs mouvements sont dessinés à environ {{times}} fois leur taille réelle. Les chiffres indiquent la plus forte accélération au toit jusqu’ici, mesurée en g, l’accélération de la chute."
+      },
+      "traces": {
+        "ground": "Sol : au plus {{most}} g",
+        "fixed": "Toit sur fondations : au plus {{most}} g",
+        "isolated": "Toit sur appuis : au plus {{most}} g",
+        "caption": "La force des secousses, mesurée comme accélération : au sol et aux deux toits, toutes trois à la même échelle."
+      },
+      "chart": {
+        "accel": "Plus forte accélération, en g",
+        "way": "Plus grand déplacement par rapport au sol, en cm",
+        "foot": "Rythme propre, en secondes",
+        "caption": "Ce que ce séisme fait à des oscillateurs simples, selon leur rythme propre : une courbe avec l’amortissement de la maison, l’autre avec celui des appuis. Les points sont les deux maisons. On appelle cela un spectre de réponse."
+      },
+      "play": {
+        "title": "Faites trembler la terre",
+        "hint": "Comparez les deux toits. Réglez ensuite le rythme du sol sur 2,5 s et regardez ce qu’il reste de l’aide des appuis.",
+        "another": "Autre séisme",
+        "ground": "Rythme du sol",
+        "ground_hint": "Durée approximative d’une oscillation du sol. 0,4 s : sol dur. 2,5 s : comme l’ancien fond de lac sous Mexico.",
+        "bearing": "Rythme des appuis",
+        "bearing_hint": "Le temps d’une oscillation de la maison sur les appuis si elle était elle-même rigide. Plus long veut dire plus souple.",
+        "damping": "Amortissement des appuis",
+        "damping_hint": "La force de freinage des appuis. À 100 %, plus rien ne continuerait d’osciller.",
+        "house": "Rythme de la maison",
+        "house_hint": "Le temps d’une oscillation de la maison sur ses fondations. Plus court veut dire plus raide.",
+        "strength": "Force du séisme",
+        "strength_hint": "La plus forte accélération du sol. 1 g est l’accélération d’une pierre qui tombe.",
+        "fixed_g": "Accélération au toit, sur fondations",
+        "isolated_g": "Accélération au toit, sur appuis",
+        "fixed_cm": "La maison plie, sur fondations",
+        "isolated_cm": "La maison plie, sur appuis",
+        "room": "Place qu’il faut aux appuis",
+        "slow": "Rythme de la maison sur appuis",
+        "status": {
+          "little": "Dans ce séisme, l’accélération au toit sur appuis est de {{percent}} % de celle du toit sur fondations. En échange, la maison se déplace de {{room}} cm au plus.",
+          "some": "Ici, les appuis n’aident qu’en partie : l’accélération au toit est encore de {{percent}} % de celle du toit sur fondations. La maison se déplace de {{room}} cm au plus.",
+          "same": "Ici, les appuis ne servent à rien au toit : il est secoué autant que celui sur fondations. Et la maison se déplace de {{room}} cm au plus.",
+          "worse": "Sur ces appuis, la maison est plus secouée que sur ses fondations : l’accélération au toit est de {{percent}} % de celle qu’elle y aurait. Et elle se déplace de {{room}} cm au plus.",
+          "wide": "Pour comparer : l’espace libre autour du musée Te Papa est de {{gap}} cm."
+        }
+      },
+      "model": {
+        "intro": "Dans ce modèle, une maison est un poids sur un ressort. Si le sol part brusquement de côté, le toit reste d’abord en arrière, puis les murs l’entraînent. Ensuite la maison oscille à son propre rythme, ici en 0,5 s.",
+        "stiff": "Voici comment le toit bouge par rapport au sol, entraîné par l’accélération du sol. Ce qui frappe le plus la maison est ce qui arrive à peu près à son propre rythme. Vers 0,5 s, la plupart des séismes secouent le plus fort, écrit l’ingénieur J. M. Kelly. Ici, 0,30 g au sol deviennent 0,71 g au toit.",
+        "slow": "Des appuis souples rendent toute la maison lente : il lui faut maintenant 2,54 s pour une oscillation. Une poussée rapide est finie avant que la maison puisse la suivre. Presque tout le mouvement est maintenant dans les appuis : la maison elle-même plie de 0,7 cm au lieu de 4,4 cm.",
+        "price": "Cela vaut à peu près au moment du plus grand déplacement. Plus les appuis sont lents, moins ils poussent pour un même déplacement. Avec 2,5 s et 16 cm, cela fait 0,10 g, en moyenne sur la maison et la dalle. Moins d’accélération coûte donc de la place.",
+        "damping": "L’amortissement des appuis économise de la place. Avec 2 % d’amortissement, la maison se déplace de 38 cm dans ce séisme, avec 15 % de 16 cm et avec 30 % de 10 cm.",
+        "sendai": "On l’a mesuré par exemple à Sendai, au Japon. À partir de 1986, deux maisons d’essai de trois étages s’y trouvaient côte à côte, identiques sauf que l’une reposait sur des appuis. Pour 0,09 g au sol, il y eut au toit 0,28 g sans appuis et 0,04 g avec. Les séismes étaient pour la plupart faibles, et le modèle d’ici ne reproduit pas ces maisons.",
+        "real": "Le séisme de cette page est tiré au sort, pas mesuré. De plus, dans le modèle, la maison et les appuis gardent toujours la même raideur, et rien ne se fissure. Les vrais appuis et les vrais murs se comportent de façon plus compliquée. De tels appuis ne rendent pas une maison invulnérable aux séismes ; le musée Te Papa l’écrit aussi à son propre sujet."
+      },
+      "computed": {
+        "two": "La maison repose sur une dalle, la dalle sur les appuis. A est l’accélération du toit, S celle de la dalle. On en tire les deux déplacements : x, dont la maison plie, et y, dont la dalle se déplace sur le sol.",
+        "beats": "La maison sur appuis a donc deux rythmes propres, les solutions de cette équation sans amortissement. Dans le lent, 2,54 s, seuls les appuis cèdent, ou presque. Dans le rapide, 0,27 s, la maison plie aussi, mais le séisme ne l’excite guère.",
+        "quake": "Le séisme se compose de 120 ondes sinusoïdales dont les rythmes et les départs sont tirés au sort. La force de chaque onde suit une formule par laquelle les spécialistes décrivent le sol lors des séismes :",
+        "ground": "C’est le spectre de Kanai et Tajimi. Les ondes les plus fortes sont proches du rythme du sol, 0,4 s pour un sol dur. Le facteur h, d’après Clough et Penzien, supprime presque entièrement les ondes les plus lentes. La hauteur d’une onde croît avec la racine de D, puis tout le séisme est amené à la force choisie.",
+        "steps": "Le séisme est fixé toutes les 0,01 s et suit une droite entre deux points. Pour une droite, les équations se résolvent exactement ; les pas n’ajoutent donc pas d’erreur. Pour le graphique, 81 oscillateurs simples sont calculés de la même façon.",
+        "assumed": "On suppose ceci : le séisme enfle pendant 4 s, reste fort 10 s, puis s’éteint. La maison a 5 % d’amortissement et 70 % de la masse, la dalle le reste. L’amortissement du sol, 0,64, vient d’un sol dur et sert ici aussi pour un sol mou.",
+        "left_out": "Le modèle ne contient pas : les mouvements du sol de haut en bas, les maisons qui tournent ou basculent, celles qui oscillent de plusieurs façons à la fois, ni ce qui arrive quand la dalle heurte le bord de l’espace libre."
+      },
+      "sweet": {
+        "answer": "Comment protéger une maison d’un tremblement de terre ? On laisse le sol glisser de part et d’autre sous elle. Des appuis souples rendent la maison si lente qu’elle ne suit pas les poussées rapides. Dans le premier séisme de cette page, c’est 0,11 g au toit au lieu de 0,71 g.",
+        "price": "Le prix, c’est la place. La maison se déplace de 16 cm au plus par rapport au sol. Il faut donc laisser un espace libre tout autour, et les conduites et les escaliers doivent suivre ce mouvement.",
+        "lakebed": "Cela ne réussit que si le séisme est plus rapide que les appuis. Des quartiers de Mexico reposent sur un ancien fond de lac qui oscille en 2,5 s environ, donc au rythme des appuis. Sur un tel sol, il reste ici 0,43 des 0,56 g, et la maison se déplace de 64 cm.",
+        "many": "Cela ne tient pas à un seul séisme. Dans les 20 premiers séismes tirés au sort, sur sol dur, l’accélération au toit sur appuis était de 10 à 32 % de celle du toit sur fondations. Sur le fond de lac, c’était 45 à 112 %, et dans trois séismes la maison sur appuis a été plus secouée que l’autre.",
+        "damper": "On freine les hautes tours autrement, avec un poids sous le sommet :",
+        "quake": "Comment on trouve où un séisme a eu lieu :"
+      },
+      "trick": {
+        "caption": "Les mêmes maisons et appuis, mais sur un sol qui oscille en 2,5 s. Le point de la maison sur appuis se trouve maintenant là où les courbes sont hautes au lieu de basses."
+      },
+      "symbols": {
+        "x": "déplacement du toit par rapport au pied de la maison",
+        "y": "déplacement de la dalle par rapport au sol",
+        "a": "accélération du sol",
+        "A": "accélération de la maison",
+        "omega": "pulsation de la maison sur fondations",
+        "T": "rythme de la maison sur fondations",
+        "TL": "rythme des appuis",
+        "zeta": "amortissement de la maison, 0,05",
+        "omegaL": "pulsation des appuis",
+        "gamma": "part de la maison dans la masse totale, 0,7",
+        "Omega": "pulsation de la maison sur appuis",
+        "D": "force du sol par rapport à la roche, selon la fréquence",
+        "beta": "amortissement du sol, 0,64",
+        "S": "accélération de la dalle",
+        "zetaL": "amortissement des appuis",
+        "w": "pulsation d’une onde du séisme",
+        "omegaB": "pulsation du sol",
+        "r": "abréviation de la part de l’amortissement",
+        "h": "facteur qui enlève les ondes les plus lentes"
+      }
+    },
+    "checks": {
+      "cases": {
+        "baseisolation": {
+          "slow": {
+            "title": "Sur appuis : 2,54 s",
+            "setting": "Le premier séisme de la page, la maison de 0,5 s sur des appuis de 2,5 s.",
+            "reads": "Le rythme lent de la maison sur appuis.",
+            "why": "Vérifie les deux rythmes avec l’équation d’un cours. Comme la maison cède elle-même un peu, le rythme dépasse légèrement 2,5 s."
+          },
+          "fast": {
+            "title": "Le second rythme : 50 à 100 % plus rapide",
+            "setting": "Une maison d’un tiers de seconde (3 Hz) sur des appuis de 2 s (0,5 Hz).",
+            "reads": "De combien le rythme rapide dépasse celui de la maison sur fondations.",
+            "why": "Vérifie si la part supposée de la dalle dans la masse est courante. La source indique environ 50 à 100 % ; on compare au milieu."
+          },
+          "hard": {
+            "title": "Sol dur : facteur 1,616",
+            "setting": "Sol dur au rythme de 0,4 s.",
+            "reads": "La force du sol à sa propre pulsation de 15,6 par seconde, par rapport à la roche.",
+            "why": "Vérifie la formule qui donne leur force aux ondes du séisme."
+          },
+          "lean": {
+            "title": "La maison plie de 4,39 cm",
+            "setting": "Le premier séisme de la page, la maison de 0,5 s sur ses fondations.",
+            "reads": "Le plus grand déplacement du toit par rapport au sol.",
+            "why": "Vérifie le calcul pas à pas avec l’intégrale de Duhamel, qui additionne une à une toutes les poussées antérieures."
+          },
+          "price": {
+            "title": "16 cm de déplacement, 0,10 g de poussée",
+            "setting": "Le premier séisme de la page, la maison de 0,5 s sur des appuis de 2,5 s.",
+            "reads": "La poussée moyenne des appuis sur la maison et la dalle quand la dalle est au plus loin.",
+            "why": "Vérifie que moins d’accélération se paie en place. Le point calculé le plus éloigné est à 5 ms au plus du point de retour, d’où une tolérance de 1 %.",
+            "step": "Au point de retour, la dalle est immobile par rapport au sol : l’amortissement ne pousse pas. Reste le ressort : 2π sur 2,5 s, au carré, fois 0,160 m font 1,01 m/s², soit 0,103 g."
+          }
+        }
+      },
+      "symbols": {
+        "baseisolation_x": "déplacement du toit par rapport au pied de la maison",
+        "baseisolation_y": "déplacement de la dalle par rapport au sol",
+        "baseisolation_a": "accélération du sol",
+        "baseisolation_A": "accélération de la maison",
+        "baseisolation_omega": "pulsation de la maison sur fondations",
+        "baseisolation_T": "rythme de la maison sur fondations",
+        "baseisolation_TL": "rythme des appuis",
+        "baseisolation_zeta": "amortissement de la maison, 0,05",
+        "baseisolation_omegaL": "pulsation des appuis",
+        "baseisolation_gamma": "part de la maison dans la masse totale, 0,7",
+        "baseisolation_Omega": "pulsation de la maison sur appuis",
+        "baseisolation_D": "force du sol par rapport à la roche, selon la fréquence",
+        "baseisolation_beta": "amortissement du sol, 0,64",
+        "baseisolation_T1": "rythme lent de la maison sur appuis",
+        "baseisolation_T2": "rythme rapide de la maison sur appuis",
+        "baseisolation_q": "de quelle part le rythme rapide dépasse celui de la maison",
+        "baseisolation_t": "temps depuis le début du séisme",
+        "baseisolation_s": "instant antérieur sur lequel on somme",
+        "baseisolation_omegad": "pulsation de la maison amortie"
+      }
+    }
+  }
+}

@@ -2,8 +2,8 @@
 
 The exhibits' time loops run in the browser
 (`frontend/src/features/experiments/simulate/`), ported from
-`domain/experiments/`. `simulate.test.ts` holds the ports to `engine-cases.json`;
-this file holds `engine-cases.json` to the engine. Without it a change to the
+`domain/experiments/`. `simulate.test.ts` holds the ports to `simulate/cases/`;
+this file holds those cases to the engine. Without it a change to the
 physics here would leave the browser drawing the old model with every test
 green — the port's test would still pass against a file nobody rewrote. So a
 change to an exhibit's module fails here until the file is written again
@@ -30,7 +30,7 @@ def writer() -> Any:
 
 @pytest.fixture(scope="module")
 def stored(writer: Any) -> Any:
-    return json.loads(writer.TARGET.read_text(encoding="utf-8"))
+    return writer.stored()
 
 
 def test_the_browser_s_cases_are_what_the_engine_answers(writer: Any, stored: Any):
@@ -40,10 +40,11 @@ def test_the_browser_s_cases_are_what_the_engine_answers(writer: Any, stored: An
     long run, where a last bit rounded the other way grows to 5e-11, and the
     slot's 1.4e-17, a hyperbola's crossing of zero, as 2.8e-17. A changed model
     moves its numbers by far more."""
-    fresh = json.loads(writer.serialised())
+    # Through JSON, as the files went.
+    fresh = json.loads(json.dumps(writer.cases()))
     found = differences(stored, fresh, rel_tol=1e-9, curves=True)
     assert not found, (
-        "engine-cases.json is not what the engine answers; run "
+        "simulate/cases/*.json are not what the engine answers; run "
         "`cd backend && uv run python ../scripts/write-experiments-cases.py`, then make the port agree:\n"
         + "\n".join(found[:20])
     )

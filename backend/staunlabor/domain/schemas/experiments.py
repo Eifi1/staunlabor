@@ -9,7 +9,7 @@ ball as big as its sphere, a coil longer than the flat) the engine refuses with
 a ``ValueError``, which ``main.py`` answers as a 400.
 
 There is no route for the time simulations: the pages run them in the
-browser, held to the engine by ``engine-cases.json`` (``docs/experiments.md``).
+browser, held to the engine by ``simulate/cases`` (``docs/experiments.md``).
 """
 
 from __future__ import annotations

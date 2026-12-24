@@ -1,0 +1,129 @@
+{
+  "experiments": {
+    "consonance": {
+      "at": {
+        "slide": "Two notes sound together. The lower one stays, the higher one you slide slowly upwards. At first it grates. Then it gets smoother, then rougher again, and in a few places it suddenly turns calm. One of them is the octave.",
+        "partials": "A note of an instrument is made of many pure tones, its partials. Here you see the partials of both notes as two combs. Watch what they do in the calm places."
+      },
+      "view_partials": "Above, the partials of two notes as two combs; below, a curve: how rough the two are together at every interval",
+      "view_trick": "Three curves of roughness, one below the other: for whole multiples, for stretched partials and for a bar",
+      "view": {
+        "higher": "higher note, {{hz}} Hz",
+        "lower": "lower note, {{hz}} Hz",
+        "rough": "Roughness, roughest place = 100 %",
+        "axis": "Interval between the notes in cents (100 cents = a semitone)"
+      },
+      "play": {
+        "title": "Slide one note past the other",
+        "hint": "Drag along the curve, or let the higher note slide by itself. Switch on the sound and listen for the dips.",
+        "next": "Next dip",
+        "tone": "Partials",
+        "tone_pure": "none, a pure tone",
+        "tone_harmonic": "whole multiples",
+        "tone_stretched": "stretched",
+        "tone_bar": "like a bar",
+        "sound_hint": "Both notes held, with exactly the partials drawn.",
+        "cents": "Interval",
+        "cents_hint": "1200 cents are an octave, 100 a semitone on the piano. The ticks stand where partials meet.",
+        "lower": "Lower note",
+        "lower_hint": "262 Hz is the piano’s middle C. With lower notes it grates over wider intervals.",
+        "share": "Roughness",
+        "ratio": "Ratio of the notes",
+        "upper": "Higher note",
+        "worst": "Roughest at",
+        "caption": "Above: a bar between two partials means that they grate on each other, the stronger its colour the more. A ring means that they meet. Below: the roughness at every interval. The dips with a name stand where partials meet.",
+        "status": {
+          "unison": "Unison: both notes are the same, every partial meets its twin.",
+          "meet": "A dip: partial {{n}} of the lower note meets partial {{m}} of the higher. Just beside it, it is rougher.",
+          "rough": "Rough: partial {{n}} of the lower note and partial {{m}} of the higher grate most, {{hz}} Hz apart.",
+          "between": "Less than half as rough as at the roughest place. Partials {{n}} below and {{m}} above grate most, {{hz}} Hz apart.",
+          "near": "Almost met: partials lie so close together that they only beat slowly. Here that hardly counts as rough.",
+          "apart": "Calm: no two partials lie close enough together to grate much."
+        }
+      },
+      "trick": {
+        "octave": "pure octave: {{n}} %",
+        "caption": "Roughness over the interval, for three kinds of partials on 262 Hz. The upright line stands at the pure octave, 1200 cents. Each curve has its own roughest place as 100 %."
+      },
+      "sweet": {
+        "octave": "At the octave, partials 1, 2 and 3 of the higher note fall exactly on 2, 4 and 6 of the lower. The rest lie far apart. So hardly anything grates any more: in the model, with 262 Hz as the lower note, the octave is 2.5 % as rough as the roughest place, a semitone lower it is 47 %. If both notes lie lower, more roughness remains. Tones go together here when their partials meet.",
+        "moved": "So the calm does not sit in the number 2. Pull the partials apart, so that the second lies at 2.1 times the first and not at twice, and the dip moves along, to 1284 cents. The pure octave then has 48 %, again at 262 Hz. With the partials of a bar the deepest dip lies at 1165 cents.",
+        "listeners": "People heard it that way too. In an experiment published in 2024, participants from the USA rated pairs of such tones. With stretched partials their peak of liking lay at 1278 cents, with ordinary ones at 1204."
+      },
+      "model": {
+        "intro": "Two pure tones of nearly the same frequency beat: together they grow louder and softer. When there are many beats a second, one no longer hears them singly but as roughness. When the tones lie far enough apart, the ear separates them and the roughness is gone. In 1965 Reinier Plomp and Willem Levelt had such pairs judged; in 1993 William Sethares put their curves into a formula.",
+        "grate": "The roughness of two equally strong pure tones: nought at the unison, then a quick rise, then a slow fall. With higher tones it takes more hertz to reach the peak.",
+        "pure": "Above a tone of 440 Hz it is roughest at 99 cents, a semitone; above 262 Hz at 142 cents and above 110 Hz at 283 cents, nearly three semitones. This curve has no dip anywhere, not even at the octave.",
+        "meet": "Only the partials bring the dips. They lie where the ratio of the two notes equals the ratio of two partials: then two partials fall together, and that pair does not grate. With whole multiples this gives 6:5, 5:4, 4:3, 3:2, 5:3 and 2:1.",
+        "cents": "The interval in cents counts ratios as steps: 1200 for twice as much. The fifth, 3:2, has 702 cents, the major third, 5:4, has 386.",
+        "stretch": "The stretched partials. With 2 in place of 2.1 the whole multiples would come out. Here the ratio 2.1:1 takes the octave’s part.",
+        "limits": "Roughness is not everything. In the experiment of 2024 the fifth and the octave were liked with pure tones too, where this calculation has no dip. The ear seems to like tones, too, that fit one common series of whole multiples. And slightly mistuned pairs were often liked better than pure ones, probably for their slow beats; the calculation counts these as rough.",
+        "culture": "Nor does rough mean ugly. The Tsimane’ in Bolivia’s Amazon region, who hardly know Western music, found consonant and dissonant chords equally pleasant (an experiment of 2016), though they reacted to roughness much as Westerners do. Gamelan instruments on Bali are even tuned in pairs so that they beat. What counts as beautiful is learnt as well.",
+        "links": "Related are"
+      },
+      "computed": {
+        "sum": "The roughness of both notes together is the sum over all pairs of partials, those within one note as well. That is why, with partials at whole multiples, even the unison is not quite nought. At their octave the higher note’s partials lie twice as far apart, and it is a little calmer still. Each pair counts as much as its weaker partial. Each partial has 0.88 of the strength of the one before; that is an assumption.",
+        "curve": "The curve is worked out every 5 cents, the dips and the roughest place are then closed in on exactly. The unit of roughness is arbitrary. So only its share of the same curve’s roughest place is given here.",
+        "left_out": "Left out is what plays a part besides roughness: loudness, tones covering one another, the tones the ear itself adds, and all that music means by a chord."
+      },
+      "symbols": {
+        "r": "roughness of a pair of pure tones",
+        "x": "distance of the pair, measured by the ear’s own width",
+        "df": "difference in frequency of the pair",
+        "f": "frequency of the lower of the two",
+        "fh": "fundamental frequency of the higher note",
+        "fl": "fundamental frequency of the lower note",
+        "p": "place of a partial as a multiple of the first",
+        "nm": "number of a partial",
+        "c": "interval between the two notes",
+        "R": "roughness of both notes together",
+        "fij": "frequencies of two partials",
+        "a": "strength of a partial, the first one’s being 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "consonance": {
+          "fifth": {
+            "title": "The calm fifth: 702 cents",
+            "setting": "Whole multiples, lower note 262 Hz, interval 702 cents.",
+            "reads": "The ratio 3:2 in cents.",
+            "why": "Checks that the dip lies exactly at the simple ratio. The piano has 700 cents there."
+          },
+          "octave": {
+            "title": "The octave as people chose it: 1204 cents",
+            "setting": "Whole multiples, lower note 262 Hz, interval 1200 cents.",
+            "reads": "12.04 semitones: the peak in the participants’ ratings.",
+            "why": "Checks that the deepest dip lies where people liked the two notes best. The measurement’s confidence interval is allowed, 7 cents either way."
+          },
+          "stretched": {
+            "title": "The listeners’ stretched octave: 1278 cents",
+            "setting": "Stretched partials, lower note 262 Hz, interval 1284 cents.",
+            "reads": "12.78 semitones: the peak in the ratings when the second partial lies at 2.1 times the first.",
+            "why": "Checks that the dip moves with the partials as the liking does. The page has 1284.5 cents, within the confidence interval of 10 cents either way. The tones of the experiment had ten partials, those of the page have six."
+          },
+          "bar": {
+            "title": "A bar’s “octave”: 1165 cents",
+            "setting": "Partials like a bar, lower note 262 Hz, interval 1165 cents.",
+            "reads": "The ratio of the third partial to the second, in cents.",
+            "why": "Checks that the deepest dip lies at a meeting also for partials that are no whole multiples.",
+            "step": "The source gives the partials of a bar that swings freely: 2.758 and 5.406 times the first. By the second source a dip lies where two partials coincide, here the third of the lower note with the second of the higher: 5.406/2.758 = 1.960, which is 1165.1 cents."
+          },
+          "pure": {
+            "title": "Roughest: 25.8 Hz apart",
+            "setting": "Pure tone, lower note 440 Hz, interval 99 cents.",
+            "reads": "The difference in frequency at which two pure tones above 440 Hz grate most.",
+            "why": "Checks the peak of the curve for two pure tones.",
+            "step": "At the peak the slope is nought. That gives x = ln(5.75/3.51)/(5.75 − 3.51) = 0.2203. With the program’s numbers Δf = x · (0.0207 · 440 + 18.96)/0.24 = 25.77 Hz."
+          }
+        }
+      },
+      "symbols": {
+        "consonance_c": "interval of the dip",
+        "consonance_s": "peak in the participants’ ratings, in semitones",
+        "consonance_df": "difference in frequency at the peak",
+        "consonance_f": "frequency of the lower tone"
+      }
+    }
+  }
+}

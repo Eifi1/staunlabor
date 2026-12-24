@@ -1,0 +1,170 @@
+[
+ {
+  "key": "reversed",
+  "unit": "",
+  "expected": 190.0,
+  "measured": 190.0,
+  "deviation": 0.0,
+  "tolerance": 0.0,
+  "derived": false,
+  "setting": {
+   "cards": 20.0,
+   "order": "reversed",
+   "seed": 1945.0,
+   "many": 1000000.0,
+   "speed": 100000000.0
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia (de), “Bubblesort”, §Komplexität, Ungünstigster Fall",
+    "url": "https://de.wikipedia.org/wiki/Bubblesort",
+    "quote": "Im Falle der umgekehrt sortierten Liste (n, n−1, …, 2, 1) werden maximal n·(n−1)/2 viele Vertauschungen ausgeführt: um das erste (und größte) Element n ganz nach rechts zu bewegen, werden n−1 Vertauschungen vorgenommen. … Da nur Paare vertauscht werden, die auch vorher verglichen wurden, benötigt der Algorithmus auch mindestens ebenso viele Vergleiche. Betrachtet man den Pseudocode des Algorithmus, so sieht man leicht ein, dass keine der Anweisungen öfter als ½(n²−n) -mal ausgeführt werden kann, also ist dies auch die bestmögliche untere Schranke."
+   },
+   {
+    "cite": "Wikipedia (de), “Bubblesort”, §Algorithmus (bubbleSort2)",
+    "url": "https://de.wikipedia.org/wiki/Bubblesort",
+    "quote": "Allerdings nutzt diese einfachste Variante nicht die Eigenschaft aus, dass nach einer Iteration, in der keine Vertauschungen stattfanden, auch in den restlichen Iterationen keine Vertauschungen mehr stattfinden. … Die äußere Schleife durchläuft die zu sortierenden Daten, bis keine Vertauschungen mehr notwendig sind."
+   }
+  ]
+ },
+ {
+  "key": "sorted",
+  "unit": "",
+  "expected": 190.0,
+  "measured": 190.0,
+  "deviation": 0.0,
+  "tolerance": 0.0,
+  "derived": true,
+  "setting": {
+   "cards": 20.0,
+   "order": "sorted",
+   "seed": 1945.0,
+   "many": 1000000.0,
+   "speed": 100000000.0
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “Quicksort”, §Lomuto partition scheme",
+    "url": "https://en.wikipedia.org/wiki/Quicksort",
+    "quote": "In most formulations, this scheme chooses as the pivot the last element in the array. … The complexity of Quicksort with this scheme degrades to O(n²) when the array is already in order, due to the partition being the worst possible one."
+   },
+   {
+    "cite": "Wikipedia, “Quicksort”, §Average-case analysis, Using recurrences",
+    "url": "https://en.wikipedia.org/wiki/Quicksort",
+    "quote": "In the most unbalanced case, a single quicksort call involves O(n) work plus two recursive calls on lists of size 0 and n−1"
+   },
+   {
+    "cite": "Wikipedia, “Quicksort”, §Average-case analysis, Using recurrences",
+    "url": "https://en.wikipedia.org/wiki/Quicksort",
+    "quote": "So, averaging over all possible splits and noting that the number of comparisons for the partition is n − 1, the average number of comparisons over all permutations of the input sequence can be estimated accurately by solving the recurrence relation: C(n) = n − 1 + 1/n Σ_{i=0}^{n−1} (C(i)+C(n−i−1)) = n − 1 + 2/n Σ_{i=0}^{n−1} C(i) … Solving the recurrence gives C(n) = 2n ln n ≈ 1.39n log₂n."
+   }
+  ]
+ },
+ {
+  "key": "merge_mean",
+  "unit": "",
+  "expected": 45.6888888889,
+  "measured": 45.6888888889,
+  "deviation": 0.0,
+  "tolerance": 1e-12,
+  "derived": false,
+  "setting": {
+   "cards": 16.0,
+   "order": "shuffled",
+   "seed": 1945.0,
+   "many": 1000000.0,
+   "speed": 100000000.0
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia (de), “Mergesort”, §Komplexität, Durchschnittliche und maximale Anzahl Vergleiche",
+    "url": "https://de.wikipedia.org/wiki/Mergesort",
+    "quote": "Für eine Gleichverteilung lässt sich auch die durchschnittliche Anzahl V_∅(l₀,l₁) … der Vergleiche genau berechnen, und zwar ist für l₁ = l₀ V_∅(l₀,l₀) = (Σ_{k=l₀}^{2l₀−1} C(k−1, l₀−1)·k) / (Σ_{k=l₀}^{2l₀−1} C(k−1, l₀−1)) = 2·l₀²/(l₀+1)"
+   },
+   {
+    "cite": "Wikipedia (de), “Mergesort”, §Komplexität, the table of S_∅(n) and S_m(n)",
+    "url": "https://de.wikipedia.org/wiki/Mergesort",
+    "quote": "Für die durchschnittliche Anzahl S_∅(n) an Vergleichen für einen ganzen Mergesort-Lauf von n Elementen errechnet man daraus … n = 16: S_∅(n) = 45,689, S_m(n) = 49"
+   }
+  ]
+ },
+ {
+  "key": "quick_mean",
+  "unit": "",
+  "expected": 71.1050656,
+  "measured": 71.1050656,
+  "deviation": 0.0,
+  "tolerance": 1e-12,
+  "derived": false,
+  "setting": {
+   "cards": 20.0,
+   "order": "shuffled",
+   "seed": 1945.0,
+   "many": 1000000.0,
+   "speed": 100000000.0
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “Quicksort”, §Average-case analysis, Using recurrences",
+    "url": "https://en.wikipedia.org/wiki/Quicksort",
+    "quote": "So, averaging over all possible splits and noting that the number of comparisons for the partition is n − 1, the average number of comparisons over all permutations of the input sequence can be estimated accurately by solving the recurrence relation: C(n) = n − 1 + 1/n Σ_{i=0}^{n−1} (C(i)+C(n−i−1)) = n − 1 + 2/n Σ_{i=0}^{n−1} C(i) … Solving the recurrence gives C(n) = 2n ln n ≈ 1.39n log₂n."
+   }
+  ]
+ },
+ {
+  "key": "twenty",
+  "unit": "",
+  "expected": 62.0,
+  "measured": 62.0,
+  "deviation": 0.0,
+  "tolerance": 0.0,
+  "derived": false,
+  "setting": {
+   "cards": 20.0,
+   "order": "shuffled",
+   "seed": 1945.0,
+   "many": 1000000.0,
+   "speed": 100000000.0
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “Comparison sort”, §Number of comparisons required to sort a list",
+    "url": "https://en.wikipedia.org/wiki/Comparison_sort",
+    "quote": "The sort algorithm must gain enough information from the comparisons to identify the correct permutation. If the algorithm always completes after at most f(n) steps, it cannot distinguish more than 2^f(n) cases because the keys are distinct and each comparison has only two possible outcomes. Therefore, 2^f(n) ≥ n!, or equivalently f(n) ≥ log₂(n!)."
+   },
+   {
+    "cite": "Wikipedia, “Comparison sort”, the table beside §Number of comparisons required to sort a list",
+    "url": "https://en.wikipedia.org/wiki/Comparison_sort",
+    "quote": "n | ⌈log₂(n!)⌉ | Minimum … 20 | 62 | 62"
+   }
+  ]
+ },
+ {
+  "key": "million",
+  "unit": "",
+  "expected": 18488885.0,
+  "measured": 18488885.0,
+  "deviation": 0.0,
+  "tolerance": 0.0,
+  "derived": false,
+  "setting": {
+   "cards": 20.0,
+   "order": "shuffled",
+   "seed": 1945.0,
+   "many": 1000000.0,
+   "speed": 100000000.0
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “Comparison sort”, §Number of comparisons required to sort a list",
+    "url": "https://en.wikipedia.org/wiki/Comparison_sort",
+    "quote": "The sort algorithm must gain enough information from the comparisons to identify the correct permutation. If the algorithm always completes after at most f(n) steps, it cannot distinguish more than 2^f(n) cases because the keys are distinct and each comparison has only two possible outcomes. Therefore, 2^f(n) ≥ n!, or equivalently f(n) ≥ log₂(n!)."
+   },
+   {
+    "cite": "Wikipedia, “Comparison sort”, the table beside §Number of comparisons required to sort a list",
+    "url": "https://en.wikipedia.org/wiki/Comparison_sort",
+    "quote": "n | ⌈log₂(n!)⌉ | n log₂ n − n/ln 2 … 1000000 | 18488885 | 18488874 … Below: Using Stirling's approximation, this lower bound is well-approximated by n log₂ n − n/ln 2."
+   }
+  ]
+ }
+]

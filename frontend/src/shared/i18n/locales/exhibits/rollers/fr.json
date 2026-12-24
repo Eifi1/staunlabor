@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "rollers": {
+      "at": {
+        "board": "Une planche repose sur deux rouleaux qui ne sont pas ronds : leur section est un triangle aux côtés bombés. Vous poussez la planche, les rouleaux tournent dessous – et la planche glisse, plane et tranquille, comme sur des rouleaux ronds.",
+        "axle": "Comme roue sur un essieu, en revanche, la même forme ne convient pas. Regardez le centre d’un rouleau : il monte et descend en roulant."
+      },
+      "view": "La planche sur deux rouleaux, vue de côté",
+      "play": {
+        "title": "La planche sur les rouleaux",
+        "hint": "Poussez la planche avec la souris ou le doigt, ou laissez-la glisser. Choisissez la forme des rouleaux, et affichez les traces.",
+        "roller": "Rouleaux",
+        "shapes": {
+          "circle": "Cercle",
+          "triangle": "Triangle de Reuleaux",
+          "pentagon": "Pentagone de Reuleaux",
+          "oval": "Ovale"
+        },
+        "trace": "Traces",
+        "trace_hint": "Dessine le chemin du centre du rouleau avant et la hauteur de la planche à son extrémité avant ; en tirets, la largeur des rouleaux.",
+        "caption": "Les deux rouleaux roulent sans glisser, sur le sol et sous la planche. La ligne en tirets relie les deux points où un rouleau touche le sol et la planche.",
+        "turned": "Le rouleau arrière est tourné autrement que celui de devant – la planche n’en sent rien.",
+        "in_step": "Les deux ovales sont tournés de la même façon : tournés l’un par rapport à l’autre, ils feraient basculer la planche, et le modèle ne connaît pas le basculement.",
+        "level": "La planche reste à {{board}} cm, exactement la largeur des rouleaux – et pourtant le centre de chaque rouleau monte et descend de {{bob}} cm.",
+        "round": "La planche reste à {{board}} cm et le centre du rouleau à {{centre}} cm : avec le cercle, les deux restent immobiles.",
+        "heaves": "La planche monte et descend de {{bob}} cm : l’ovale n’a pas la même largeur dans toutes les directions.",
+        "push": "Planche poussée",
+        "board": "Hauteur de la planche",
+        "centre": "Hauteur du centre du rouleau avant",
+        "turn": "Rotation du rouleau avant",
+        "bob": "Montée et descente des centres des rouleaux",
+        "heave": "Montée et descente de la planche sur eux"
+      },
+      "change": {
+        "title": "Changer les rouleaux",
+        "hint": "Rendez les rouleaux plus épais ou plus minces. Sur des rouleaux de largeur constante, la planche est toujours aussi haute qu’ils sont larges.",
+        "width": "Largeur des rouleaux",
+        "width_hint": "La distance entre deux droites parallèles qui touchent un rouleau des deux côtés, w ; pour l’ovale, sa largeur moyenne."
+      },
+      "figures": {
+        "perimeter": "Périmètre",
+        "area": "Aire de la section",
+        "corner": "Du centre à un sommet",
+        "centre_bob": "Montée et descente du centre",
+        "board_bob": "Montée et descente de la planche",
+        "per_turn": "Avance de la planche par tour"
+      },
+      "model": {
+        "intro": "Sous la planche, chaque rouleau tient deux droites parallèles écartées : le sol en bas et la planche en haut. Toutes deux touchent le rouleau sans le couper. Leur distance est la largeur du rouleau dans cette direction – et pour la planche, seule elle compte.",
+        "width": "La largeur dans une direction est la somme de deux distances : du centre à la droite qui touche d’un côté et à celle de l’autre côté. Largeur constante veut dire que cette somme est la même dans toutes les directions, w. La planche reste alors toujours à w au-dessus du sol, quelle que soit la rotation du rouleau.",
+        "reuleaux": "Un polygone de Reuleaux se construit à partir d’un polygone régulier à nombre impair n de sommets : deux sommets voisins sont reliés par un arc de rayon w centré sur le sommet opposé. Ses sommets sont à R du centre, w/√3 pour le triangle.",
+        "centre": "Le centre est aussi haut au-dessus du sol que le rouleau descend juste sous lui. Avec un sommet pointé vers le bas, c’est R ; avec le milieu d’un arc sur le sol, seulement w − R, car l’arc a son centre au sommet opposé, à w au-dessus du sol et à R au-dessus du centre du rouleau. Le centre monte et descend donc de 2R − w : de 15,5 % de la largeur pour le triangle, de 5,1 % pour le pentagone.",
+        "barbier": "Le théorème de Barbier : toute courbe de largeur w a pour longueur π·w, quelle que soit sa forme. Le triangle de Reuleaux, ce sont trois arcs de rayon w de 60° chacun, ensemble un demi-cercle de rayon w.",
+        "area": "L’aire, en revanche, diffère : le triangle de Reuleaux a la plus petite qu’une forme de largeur w puisse avoir (théorème de Blaschke-Lebesgue), le cercle, avec πw²/4, la plus grande.",
+        "roll": "Sans glisser, le rouleau tourne à chaque instant autour du point où il touche le sol. Avec une largeur constante, le point où il touche la planche est juste au-dessus, w plus haut ; il se déplace w fois aussi vite que le rouleau tourne, et la planche avec lui. Quand le rouleau tourne de ψ, la planche avance de w·ψ : après un tour, de 2π·w, deux fois plus loin que le rouleau, qui déroule entre-temps son périmètre π·w sur le sol.",
+        "oval": "Pour comparer, un ovale qui n’est pas de largeur constante : sa distance du centre à la droite qui le touche varie avec cos 2θ, si bien que les côtés opposés ne se compensent pas. Avec d = 0,075·w, il a 0,85·w de large couché et 1,15·w debout, et la planche posée dessus monte et descend de 4d."
+      },
+      "symbols": {
+        "b": "largeur du rouleau dans la direction θ : distance entre les deux droites parallèles qui le touchent",
+        "h": "distance du centre du rouleau à la droite qui le touche dans la direction θ",
+        "theta": "direction dans laquelle se trouve la droite qui touche, vue du centre",
+        "w": "largeur du rouleau (pour l’ovale : sa largeur moyenne)",
+        "R": "distance du centre à un sommet",
+        "n": "nombre de sommets, impair : 3 pour le triangle, 5 pour le pentagone",
+        "yM": "hauteur du centre du rouleau au-dessus du sol",
+        "dyM": "de combien le centre monte et descend en roulant",
+        "U": "périmètre du rouleau",
+        "A3": "aire de la section du triangle de Reuleaux",
+        "X": "de combien la planche a été poussée",
+        "psi": "de combien le rouleau a tourné",
+        "d": "de combien varie, pour l’ovale, la distance du centre à la droite qui le touche"
+      },
+      "sweet": {
+        "width": "La planche repose sur les rouleaux, le sol les porte en dessous : deux droites parallèles qui touchent chaque rouleau. Leur distance est la largeur du rouleau dans cette direction – et pour votre rouleau elle est la même dans toutes les directions, {{width}} cm. Quelle que soit la rotation du rouleau, la planche reste à cette hauteur.",
+        "width_oval": "La planche repose sur les rouleaux, le sol les porte en dessous : deux droites parallèles qui touchent chaque rouleau. Leur distance est la largeur du rouleau dans cette direction – et pour l’ovale elle varie, entre {{low}} cm couché et {{high}} cm debout. Ainsi la planche monte et descend en roulant.",
+        "centre": "Le centre du rouleau, lui, n’est pas à mi-chemin entre le sol et la planche. Avec un sommet vers le bas, il est à {{high}} cm de haut ; avec un arc sur le sol, seulement à {{low}} cm. Il monte et descend de {{bob}} cm, {{share}} % de la largeur. Un essieu passant par ce centre sauterait tout autant : comme roue, la forme ne convient pas.",
+        "centre_circle": "Seul le cercle garde aussi son centre immobile, à {{centre}} cm au-dessus du sol, exactement à mi-chemin entre le sol et la planche : c’est pourquoi il fait une roue sur un essieu.",
+        "centre_oval": "Son centre reste toujours à mi-chemin entre le sol et la planche et monte et descend avec la planche, entre {{low}} et {{high}} cm.",
+        "barbier": "Largeur constante veut aussi dire même longueur tout autour : toute courbe de {{width}} cm de large mesure π fois autant, {{perimeter}} cm (théorème de Barbier), que ce soit un cercle, un triangle de Reuleaux ou un pentagone de Reuleaux. C’est ce qu’un rouleau déroule sur le sol en un tour, et autant sous la planche : la planche avance de {{board}} cm, deux fois plus loin que le rouleau.",
+        "area": "Les aires, en revanche, diffèrent : le triangle de Reuleaux {{triangle}} cm², le moins qu’une forme de largeur constante puisse avoir ; le pentagone de Reuleaux {{pentagon}} cm² ; le cercle {{circle}} cm², le plus qu’elle puisse avoir.",
+        "oval": "L’ovale aussi mesure {{perimeter}} cm de tour, π fois sa largeur moyenne – et pourtant il n’est pas de largeur constante. Le théorème de Barbier ne se renverse pas : le périmètre seul ne garde aucune planche plane."
+      },
+      "chart": {
+        "hint": "Votre rouleau sur un tour entier : la hauteur de la planche et celle de son centre, en fonction de l’avance de la planche. En tirets : le centre d’un rouleau rond de même largeur.",
+        "board": "Planche",
+        "centre": "Centre du rouleau",
+        "round": "Centre d’un rouleau rond",
+        "height": "Hauteur au-dessus du sol",
+        "push": "Avance de la planche"
+      },
+      "computed": {
+        "system": "Il n’y a ici aucune équation différentielle à résoudre : tout est géométrie, en formules fermées. Pour chaque position où vous poussez la planche, la page calcule de combien chaque rouleau a tourné (à largeur constante, l’avance de la planche divisée par w ; pour l’ovale, par la méthode de Newton), quel point de son contour est en bas, quelle part du contour est déjà déroulée sur le sol, et donc où se trouve son centre. Que la planche reste à la même hauteur est un résultat, non une hypothèse : la hauteur vient des deux droites qui touchent, et seule une largeur constante rend leur distance partout la même.",
+        "drawing": "Le dessin place chaque rouleau séparément sous la planche, chacun à sa place, et pose la planche dessus. Quand la planche glisse, elle avance régulièrement, comme si une main poussait régulièrement, et à la fin elle recommence.",
+        "check": "Les tests de la page vérifient, pour le cercle, le triangle de Reuleaux et le pentagone de Reuleaux, en trois tailles et cinq positions de départ, que la planche reste à la largeur à 10⁻¹⁴ près ; que le rouleau roule sans glisser, sur le sol comme sous la planche ; qu’un tour déroule π·w sur le sol ; et que le contour dessiné mesure π·w et a l’aire que donne la formule. Le calcul se fait dans votre navigateur, avec les mêmes formules que le moteur de calcul du site.",
+        "left_out": "Laissé de côté : tout sauf la géométrie. Les rouleaux ne glissent jamais, rouleaux, planche et sol ne cèdent pas, et le rythme est une poussée régulière, non un calcul de forces. Les rouleaux sont parallèles ; ceux de largeur constante peuvent être tournés n’importe comment, les deux ovales, la page les pose pareil, car un ovale tourné ferait basculer la planche, et le modèle ne connaît pas le basculement."
+      }
+    },
+    "checks": {
+      "cases": {
+        "rollers": {
+          "perimeter": {
+            "title": "Le périmètre : π fois la largeur",
+            "setting": "Le triangle de Reuleaux de la page, 20 cm de large.",
+            "reads": "Le théorème de Barbier : toute courbe de largeur constante a pour périmètre π fois sa largeur, quelle que soit sa forme précise. Un triangle de Reuleaux de largeur w se compose de trois arcs de cercle de rayon w, chacun d’angle au centre π/3 ; son périmètre est donc la moitié de celui d’un cercle de rayon w, πw. Une analyse semblable d’autres polygones de Reuleaux donne la même réponse.",
+            "why": "Vérifie le contour que dessine la page : sa longueur est mesurée comme somme de 30 000 cordes courtes, sans formule pour les arcs, à partir des seuls points. Elle vaut π · 20 cm = 62,83 cm, à 10⁻⁹ près ; chaque corde est un peu plus courte que son arc."
+          },
+          "area": {
+            "title": "La plus petite aire",
+            "setting": "Le triangle de Reuleaux de la page, 20 cm de large.",
+            "reads": "D’après le théorème de Blaschke-Lebesgue, le triangle de Reuleaux a la plus petite aire possible parmi toutes les courbes d’une largeur constante donnée ; elle vaut ½(π − √3)s² ≈ 0,705s², s la largeur. Elle se compose du triangle équilatéral central et de trois segments circulaires d’angle π/3 : A = 3A_s + A_t = ½(π − √3)r², r le rayon des arcs.",
+            "why": "Vérifie l’aire du contour dessiné, calculée par la formule du lacet de Gauss à partir de 30 000 points : (π − √3)/2 · (20 cm)² = 281,91 cm², à 10⁻⁸ près ; entre chaque corde et son arc manque une mince bande."
+          },
+          "level": {
+            "title": "La planche reste à la largeur",
+            "setting": "Le triangle de Reuleaux de la page, 20 cm de large, sous la planche.",
+            "reads": "Le triangle de Reuleaux est de largeur constante : chaque paire de droites d’appui parallèles, qui le touchent sans le traverser, sont à la même distance l’une de l’autre, quelle que soit leur orientation. Tout cylindre ayant une telle courbe pour section peut servir de rouleau, portant un plan horizontal et le gardant plat pendant qu’il roule ; le centre du rouleau, lui, monte et descend, si bien que la forme ne conviendrait pas comme roue sur un essieu fixe.",
+            "why": "Vérifie la hauteur de la planche sur un tour entier du rouleau, en 6001 points, tel que la page place le rouleau sous la planche : même le point le plus éloigné est à 20 cm, à 10⁻¹² près. Le sol et la planche sont les deux droites d’appui parallèles."
+          },
+          "turn": {
+            "title": "Un tour déroule π·w sur le sol",
+            "setting": "Le pentagone de Reuleaux, 20 cm de large, sous la planche.",
+            "reads": "Toute courbe de largeur constante a pour périmètre π fois sa largeur ; l’analyse des polygones de Reuleaux donne la même réponse. Quand une roue roule sans glisser, les longueurs d’arc de la roue et de la route entre points de contact correspondants sont égales.",
+            "why": "Vérifie comment la page fait rouler le pentagone : la planche est poussée de 2π · 20 cm, le rouleau fait un tour, et son centre avance de π · 20 cm = 62,83 cm, à 10⁻¹² près. Pour cela, le roulement doit être juste sur les cinq sommets et les cinq arcs.",
+            "step": "Sans glisser, le rouleau dépose en un tour tout son périmètre sur le sol, chaque arc avec sa longueur, les sommets avec aucune. Il se retrouve ensuite comme au début, et son centre a avancé autant que le point de contact : du périmètre, π·w."
+          },
+          "centre": {
+            "title": "Le centre monte et descend",
+            "setting": "Le triangle de Reuleaux de la page, 20 cm de large, sous la planche.",
+            "reads": "Pour un polygone de Reuleaux à nombre impair n de sommets sur le cercle unité, le rayon des arcs est w = 2cos(π/(2n)), la plus longue corde entre sommets. En coordonnées polaires, son bord est en r(θ) = √(w² − sin²δ) − cos δ, δ l’angle par rapport à la direction du sommet opposé le plus proche. Le centre d’un rouleau de largeur constante monte et descend en roulant.",
+            "why": "Vérifie de combien le centre du triangle monte et descend, mesuré sur un tour entier en 6001 points : 3,09 cm, (2/√3 − 1) · 20 cm, à 10⁻¹² près. À la main on ne fait rien rouler ; on parcourt seulement le bord, dans 60 000 directions.",
+            "step": "En roulant, le centre est aussi haut que le bord descend juste sous lui, et en un tour chaque direction pointe une fois vers le bas. Le centre monte et descend donc de la plus grande distance r du bord moins la plus petite : pour le triangle, w = √3, de 1 à un sommet à √3 − 1 au milieu d’un arc, soit 2 − √3. Rapporté à la largeur de 20 cm : 20 cm · (2 − √3)/√3 = 3,09 cm."
+          },
+          "pentagon": {
+            "title": "Moins pour le pentagone",
+            "setting": "Le pentagone de Reuleaux, 20 cm de large, sous la planche.",
+            "reads": "Pour un polygone de Reuleaux à nombre impair n de sommets sur le cercle unité, le rayon des arcs est w = 2cos(π/(2n)), la plus longue corde entre sommets. En coordonnées polaires, son bord est en r(θ) = √(w² − sin²δ) − cos δ, δ l’angle par rapport à la direction du sommet opposé le plus proche. Le centre d’un rouleau de largeur constante monte et descend en roulant.",
+            "why": "Vérifie la même chose pour le pentagone : son centre ne monte et ne descend que de 1,03 cm, (1/cos 18° − 1) · 20 cm, à 10⁻¹² près.",
+            "step": "Avec w = 2cos 18°, le bord est entre 1 à un sommet et w − 1 au milieu d’un arc ; le centre monte et descend de 2 − w. Rapporté à la largeur de 20 cm : 20 cm · (2 − w)/w = 20 cm · (1/cos 18° − 1) = 1,03 cm."
+          }
+        }
+      },
+      "symbols": {
+        "rollers_U": "périmètre du rouleau",
+        "rollers_w": "largeur du rouleau",
+        "rollers_A": "aire de la section du triangle de Reuleaux",
+        "rollers_b": "distance entre le sol et la planche, les deux droites parallèles qui touchent le rouleau",
+        "rollers_h": "distance du centre à la droite qui touche le rouleau dans la direction θ",
+        "rollers_theta": "direction dans laquelle se trouve la droite qui touche",
+        "rollers_xM": "position du centre du rouleau le long du sol",
+        "rollers_X": "de combien la planche a été poussée",
+        "rollers_bob": "de combien le centre monte et descend en roulant",
+        "rollers_r": "distance du bord au centre, en unités du rayon circonscrit",
+        "rollers_delta": "angle par rapport à la direction du sommet opposé le plus proche",
+        "rollers_w1": "rayon des arcs, les sommets étant sur le cercle unité",
+        "rollers_n": "nombre de sommets"
+      }
+    }
+  }
+}

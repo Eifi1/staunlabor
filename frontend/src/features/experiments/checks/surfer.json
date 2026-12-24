@@ -1,0 +1,135 @@
+[
+ {
+  "key": "eleven",
+  "unit": "%",
+  "expected": 38.4400948814,
+  "measured": 38.4400948814,
+  "deviation": 1.84844168037e-16,
+  "tolerance": 1e-09,
+  "derived": false,
+  "setting": {
+   "network": "eleven",
+   "d": 0.85
+  },
+  "sources": [
+   {
+    "cite": "Wikimedia Commons, “PageRanks-Example.svg” (the drawing in Wikipedia's “PageRank”), the description",
+    "url": "https://commons.wikimedia.org/wiki/File:PageRanks-Example.svg",
+    "quote": "Numeric examples of PageRank values in a small graph with a damping factor of 0.85. The exact solution is: R = [PR(A), PR(B), …, PR(K)] = 1/579662461 · (19002201, 222822800, 198772220, 22657320, 46886400, 22657320, 9372840, 9372840, 9372840, 9372840, 9372840)"
+   },
+   {
+    "cite": "Wikipedia, “PageRank”, §Damping factor",
+    "url": "https://en.wikipedia.org/wiki/PageRank",
+    "quote": "PR(p_i) = (1−d)/N + d Σ_{p_j ∈ M(p_i)} PR(p_j)/L(p_j) … When calculating PageRank, pages with no outbound links are assumed to link out to all other pages in the collection."
+   }
+  ]
+ },
+ {
+  "key": "half",
+  "unit": "%",
+  "expected": 15.1818661044,
+  "measured": 15.1818661044,
+  "deviation": 4.68020683936e-16,
+  "tolerance": 1e-09,
+  "derived": false,
+  "setting": {
+   "network": "eleven",
+   "d": 0.5
+  },
+  "sources": [
+   {
+    "cite": "Wikimedia Commons, “PageRanks-Example.svg”, the description, the fifth row",
+    "url": "https://commons.wikimedia.org/wiki/File:PageRanks-Example.svg",
+    "quote": "And here’s the solution for any arbitrary damping factor d: R_d = 1/((d+1)·(7 d⁴ + 28 d² + 12 d − 132)) · [… 12 (d+1)(4 d² − 3 d − 1) …]"
+   }
+  ]
+ },
+ {
+  "key": "three",
+  "unit": "%",
+  "expected": 40.0,
+  "measured": 39.999999992,
+  "deviation": 2.00000016548e-10,
+  "tolerance": 1e-07,
+  "derived": false,
+  "setting": {
+   "network": "three",
+   "d": 1.0
+  },
+  "sources": [
+   {
+    "cite": "L. Page, S. Brin, R. Motwani and T. Winograd, “The PageRank Citation Ranking: Bringing Order to the Web”, Stanford technical report 1999-66, §2.4 and figure 3",
+    "url": "https://web.archive.org/web/20161229073427/http://ilpubs.stanford.edu:8090/422/1/1999-66.pdf",
+    "quote": "Figure 3 shows a consistent steady state solution for a set of pages. [Figure 3: A 0.4, B 0.2, C 0.4; A → B 0.2, A → C 0.2, B → C 0.2, C → A 0.4]"
+   }
+  ]
+ },
+ {
+  "key": "farm",
+  "unit": "%",
+  "expected": 41.677191723,
+  "measured": 41.677191723,
+  "deviation": 1.70487191288e-16,
+  "tolerance": 1e-09,
+  "derived": true,
+  "setting": {
+   "network": "ring",
+   "farm": 6.0,
+   "d": 0.85
+  },
+  "sources": [
+   {
+    "cite": "J. Leskovec, A. Rajaraman and J. D. Ullman, “Mining of Massive Datasets”, §5.4.2",
+    "url": "https://web.archive.org/web/20210225045936/http://infolab.stanford.edu/~ullman/mmds/ch5.pdf",
+    "quote": "Let there be n pages on the Web in total, and let some of them be a spam farm … with a target page t and m supporting pages. … y = x/(1 − β²) + c m/n where c = β(1 − β)/(1 − β²) = β/(1 + β)."
+   }
+  ]
+ },
+ {
+  "key": "rate",
+  "unit": "",
+  "expected": 0.85,
+  "measured": 0.849999999997,
+  "deviation": 3.53377458015e-12,
+  "tolerance": 1e-06,
+  "derived": false,
+  "setting": {
+   "network": "eleven",
+   "d": 0.85
+  },
+  "sources": [
+   {
+    "cite": "T. H. Haveliwala and S. D. Kamvar, “The Second Eigenvalue of the Google Matrix”, Stanford technical report (2003), abstract and the section on convergence",
+    "url": "https://web.archive.org/web/20101128042625/http://nlp.stanford.edu/pubs/secondeigenvalue.pdf",
+    "quote": "For any matrix A = [cP + (1 − c)E]^T … the second eigenvalue of A has modulus |λ₂| ≤ c. … For PageRank, the typical value of c has been given as 0.85; for this value of c, Theorem 2 thus implies that the convergence rate of the power method |λ₂/λ₁| for any web link matrix A is 0.85."
+   }
+  ]
+ },
+ {
+  "key": "run",
+  "unit": "%",
+  "expected": 38.4400948814,
+  "measured": 38.489,
+  "deviation": 0.00127224240199,
+  "tolerance": 0.01,
+  "derived": false,
+  "setting": {
+   "network": "eleven",
+   "d": 0.85,
+   "seed": 1998.0,
+   "clicks": 100000.0
+  },
+  "sources": [
+   {
+    "cite": "S. Brin and L. Page, “The Anatomy of a Large-Scale Hypertextual Web Search Engine” (1998), §2.1.2",
+    "url": "https://web.archive.org/web/20201231220419/http://infolab.stanford.edu/~backrub/google.html",
+    "quote": "We assume there is a \"random surfer\" who is given a web page at random and keeps clicking on links, never hitting \"back\" but eventually gets bored and starts on another random page. The probability that the random surfer visits a page is its PageRank."
+   },
+   {
+    "cite": "Wikimedia Commons, “PageRanks-Example.svg” (the drawing in Wikipedia's “PageRank”), the description",
+    "url": "https://commons.wikimedia.org/wiki/File:PageRanks-Example.svg",
+    "quote": "Numeric examples of PageRank values in a small graph with a damping factor of 0.85. The exact solution is: R = [PR(A), PR(B), …, PR(K)] = 1/579662461 · (19002201, 222822800, 198772220, 22657320, 46886400, 22657320, 9372840, 9372840, 9372840, 9372840, 9372840)"
+   }
+  ]
+ }
+]

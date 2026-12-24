@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "flywheel": {
+      "at": {
+        "train": "Un train entre en station et freine. Dans des freins ordinaires, toute son énergie devient chaleur. Une demi-minute plus tard, il repart et a de nouveau besoin de presque la même énergie.",
+        "wheel": "Ici, le train freine avec ses moteurs. Ils fournissent alors du courant, qui lance un anneau à côté de la voie. L’anneau tourne dans un carter vidé de son air, pour que l’air ne le freine pas. Quand le train repart, l’anneau entraîne un générateur et alimente les moteurs.",
+        "you": "Vous choisissez la matière de l’anneau, sa masse, sa taille, et le train qui arrive. Trouvez une roue qui recueille tout le freinage."
+      },
+      "view_scene": "En haut, le train sur la voie ; dessous, une barre qui montre où se trouve son énergie ; à droite, l’anneau dans son carter",
+      "view_limit": "L’énergie par kilogramme d’anneau selon la vitesse de son bord, avec l’état actuel, la limite permise et le point où il se rompt",
+      "view_materials": "Une seule courbe pour quatre matières, avec une croix là où un anneau de chacune se rompt : l’acier inoxydable d’abord, la fibre de carbone en dernier",
+      "scene": {
+        "energy": "Énergie du train : {{n}} MJ",
+        "moving": "dans la marche : {{n}} MJ",
+        "wheel": "dans la roue : {{n}} MJ",
+        "brakes": "chaleur des freins : {{n}} MJ",
+        "lost": "perdu en route : {{n}} MJ",
+        "train": "{{v}} km/h, {{m}} t",
+        "turns": "{{n}} tr/min"
+      },
+      "chart": {
+        "axis_rim": "Vitesse du bord en m/s",
+        "tears": "se rompt à {{v}} m/s",
+        "limit_caption": "Ce que contient un kilogramme d’anneau selon la vitesse de son bord. Le point montre l’instant présent, le cercle la limite permise ; à la croix, l’anneau se rompt."
+      },
+      "play": {
+        "title": "Recueillir l’élan",
+        "hint": "Laissez le train freiner et regardez quand la roue est pleine. Remplacez ensuite l’acier inoxydable par la même masse de fibre de carbone.",
+        "fit": "Ajuster la masse",
+        "material": "L’anneau est en",
+        "materials": {
+          "steel": "Acier inoxydable",
+          "aluminium": "Aluminium",
+          "maraging": "Acier ultrarésistant",
+          "carbon": "Fibre de carbone"
+        },
+        "caption": "Le train freine, attend un peu et repart avec ce que contient la roue, rien d’autre ; puis vient le suivant. Sur l’image, la roue tourne 200 fois plus lentement que dans le calcul, et l’arrêt est raccourci.",
+        "ring": "Masse de l’anneau",
+        "ring_hint": "Deux fois plus lourd, il contient deux fois plus.",
+        "radius": "Rayon de l’anneau",
+        "radius_hint": "À masse égale, un anneau plus grand ne contient pas plus. Il tourne seulement plus lentement.",
+        "tension": "Tension permise",
+        "tension_hint": "En pour cent de la résistance. À 100 %, l’anneau se rompt ; l’écart avant est la réserve avant la rupture.",
+        "train": "Masse du train",
+        "train_hint": "Avec tous les passagers.",
+        "speed": "Vitesse avant le freinage",
+        "speed_hint": "Deux fois plus vite, le train apporte quatre fois plus d’énergie.",
+        "train_energy": "Énergie du train",
+        "stored": "Dont au plus dans la roue",
+        "rpm": "Rotation alors",
+        "burst": "L’anneau se rompt à",
+        "per_kg": "Par kg jusqu’à la rupture",
+        "needed": "Nécessaire pour tout l’arrêt",
+        "length": "Longueur de l’anneau",
+        "length_note": "le long de l’axe, paroi 1/10 du rayon",
+        "status": {
+          "fits": "La roue recueille tout le freinage : elle fait alors {{rpm}} tours par minute, à {{strain}} % de sa résistance. Avec cela seul, le train remonte à {{back}} km/h.",
+          "full": "La roue est pleine après avoir recueilli {{taken}} % du freinage. Les freins changent le reste en chaleur. Avec la roue seule, le train n’atteint que {{back}} km/h.",
+          "edge": "Sans réserve : plein, l’anneau est sur le point de se rompre."
+        }
+      },
+      "model": {
+        "intro": "Le calcul porte sur un anneau mince : toute sa masse est au bord. Moyeu et rayons sont sans masse dans ce modèle.",
+        "energy": "Un anneau qui tourne contient autant d’énergie que la même masse volant tout droit à la vitesse de son bord.",
+        "tension": "Chaque morceau de l’anneau veut continuer tout droit. Seuls ses deux voisins le gardent sur le cercle, et tout l’anneau est ainsi tendu. Cette tension croît avec le carré de la vitesse.",
+        "tension_numbers": "Le rayon n’y figure pas. Un anneau mince en acier inoxydable se rompt quand son bord atteint 251 m/s, qu’il soit petit ou grand. Le petit fait seulement plus de tours pour cela.",
+        "per_kg": "En réunissant les deux, la vitesse disparaît. Par kilogramme, l’anneau contient la moitié de la tension divisée par la masse volumique. Quand la tension égale la résistance, il est aussi plein que possible.",
+        "per_kg_numbers": "L’acier inoxydable supporte 505 MPa et pèse 8000 kg par mètre cube : cela fait 32 kJ par kilogramme. Un composite de fibre de carbone et de résine supporte 1240 MPa pour 1580 kg par mètre cube : 392 kJ. Il n’est aussi résistant que le long des fibres ; c’est pourquoi on les enroule tout autour.",
+        "shape": "Pour d’autres formes, il en va de même, avec un autre nombre devant.",
+        "shape_numbers": "Pour l’anneau mince, K = 0,5 ; pour un disque d’épaisseur constante, 0,606. Un disque du même acier contient donc 21 % de plus par kilogramme. Aucune forme ne dépasse K = 1.",
+        "standing": "Une roue qui ne fait qu’attendre perd aussi de l’énergie dans ses paliers : en des temps égaux, toujours la même part, supposons-nous.",
+        "standing_numbers": "Les roues sur paliers mécaniques peuvent perdre de 20 à 50 % en deux heures. À 50 %, la demi-minute d’un arrêt coûte moins de 0,3 %, mais après huit heures il ne reste que 6 %. Les meilleures installations descendent à 5 % par jour. Ces roues conviennent pour des minutes, guère pour des semaines.",
+        "bus": "En Suisse, deux bus avec un volant à bord ont circulé de 1953 à 1960 entre Yverdon et Grandson. Aux arrêts, l’électricité relançait le volant. Un disque de 1,6 m de diamètre, à 3000 tours par minute, a un bord qui file à environ 900 km/h. Un anneau mince dans l’acier inoxydable de cette page serait sur le point de se rompre ; un disque du même acier n’en serait qu’à 41 % de sa limite.",
+        "lake": "Pour l’électricité de toute une ville, on prend autre chose :"
+      },
+      "symbols": {
+        "E": "énergie dans l’anneau",
+        "I": "moment d’inertie de l’anneau",
+        "omega": "vitesse angulaire",
+        "m": "masse de l’anneau",
+        "r": "rayon de l’anneau",
+        "v": "vitesse du bord",
+        "sigma": "tension dans l’anneau, au plus sa résistance",
+        "rho": "masse volumique de la matière",
+        "K": "facteur de forme : 0,5 pour l’anneau mince",
+        "Et": "énergie après le temps t",
+        "E0": "énergie au début",
+        "q": "part perdue pendant le temps T",
+        "T": "durée à laquelle q se rapporte",
+        "t": "temps d’attente",
+        "ER": "énergie dans l’anneau pendant le freinage",
+        "ERfull": "énergie dans l’anneau à l’arrêt",
+        "eta": "part qui arrive sur un trajet : 0,922",
+        "M": "masse du train",
+        "u0": "vitesse du train avant le freinage",
+        "u": "vitesse du train à l’instant",
+        "a": "part permise de la résistance",
+        "u1": "vitesse du train quand la roue est vide"
+      },
+      "computed": {
+        "system": "Aucune équation différentielle n’est nécessaire ici : c’est une comptabilité de l’énergie. Le train freine régulièrement à 1 m/s² et repart de même. À chaque instant, son énergie est dans la marche, dans la roue, dans les freins ou perdue en route.",
+        "in": "Au freinage, la part η de ce que cède le train arrive dans l’anneau, jusqu’à la tension permise.",
+        "out": "Au départ, la même part se perd encore une fois. Le reste donne la vitesse.",
+        "numbers": "Pour l’aller-retour, nous comptons 85 %, la valeur que Wikipédia donne pour des roues à paliers magnétiques sous vide poussé. Que les deux trajets coûtent autant est notre hypothèse. Un train de 200 t apporte 11,1 MJ à 38 km/h. Un anneau de 100 kg de fibre de carbone contient tout le freinage, et la roue ramène le train à 35 km/h. Le même anneau en acier inoxydable, chargé à moitié, est plein après 15 % ; il faudrait 651 kg.",
+        "left_out": "Sont laissés de côté le moyeu, les rayons, les paliers et le carter, l’épaisseur de la paroi de l’anneau, la fatigue après de nombreux arrêts, les forces gyroscopiques et la résistance à l’avancement du train. Notre roue part de l’arrêt et rend tout. À mi-vitesse, elle contient encore un quart de l’énergie, et tirer ce reste aussi vite demanderait un couple toujours plus grand. On calcule jusqu’à la rupture. Or l’acier inoxydable doux s’étire déjà de façon permanente à partir de 207 MPa, à moins de la moitié de sa résistance ; une vraie roue devrait rester en dessous."
+      },
+      "sweet": {
+        "answer": "Un kilogramme contient la moitié de sa résistance divisée par sa masse volumique. Pas davantage, quelles que soient la taille de l’anneau et sa rotation. Tous les anneaux sont sur la même courbe : même vitesse au bord, même énergie par kilogramme. La matière décide seulement jusqu’où l’on y monte avant que l’anneau se rompe.",
+        "caption": "Énergie par kilogramme en kJ selon la vitesse du bord. À la croix, un anneau mince de cette matière se rompt.",
+        "light": "Être lourd n’aide pas. Un anneau de même taille, fait d’une matière deux fois plus dense, contient certes deux fois plus d’énergie à la même vitesse, mais il tire aussi deux fois plus fort sur lui-même. L’aluminium est ici à peine plus résistant que l’acier inoxydable, mais il ne pèse qu’un bon tiers et contient plus de trois fois plus par kilogramme. La fibre de carbone contient douze fois plus.",
+        "real": "Les installations construites restent loin en dessous : Wikipédia cite l’exemple de 40 kJ par kilogramme, environ un dixième du maximum de notre anneau en fibre de carbone. Leur roue a besoin d’une réserve avant la rupture, et le moyeu, le moteur et le carter pèsent aussi."
+      }
+    },
+    "checks": {
+      "cases": {
+        "flywheel": {
+          "train": {
+            "title": "Un train de 200 t apporte 11 MJ",
+            "setting": "100 kg d’acier inoxydable, 200 t à 38 km/h : le départ de la page.",
+            "reads": "L’énergie de mouvement du train. La source la donne à l’envers : une roue près de la voie en stocke autant, et cela mène ce train à cette vitesse.",
+            "why": "Vérifie ce qu’apporte le train. À la main : 11,14 MJ ; la source arrondit à 11 et écrit « approximately »."
+          },
+          "steel": {
+            "title": "L’acier inoxydable se rompt à 31,6 kJ par kilogramme",
+            "setting": "100 kg d’acier inoxydable, permis jusqu’à 100 % de sa résistance.",
+            "reads": "Facteur de forme fois résistance sur masse volumique : la limite d’un anneau mince.",
+            "why": "Vérifie le maximum contenu. À la main : 0,5 · 505/8 = 31,56 kJ/kg."
+          },
+          "carbon": {
+            "title": "La fibre de carbone ne se rompt qu’à 392 kJ par kilogramme",
+            "setting": "100 kg de fibre de carbone, permis jusqu’à 100 % de sa résistance.",
+            "reads": "La même formule avec les valeurs du composite de fibre de carbone et de résine.",
+            "why": "Vérifie que c’est la résistance sur la masse volumique qui décide. À la main : 0,5 · 1240/1,58 = 392,4 kJ/kg."
+          },
+          "bus": {
+            "title": "La roue du bus : 900 km/h au bord",
+            "setting": "Rayon 0,8 m, acier inoxydable jusqu’à 100 % : plein, cet anneau fait 2999 tours par minute, presque comme la roue du bus.",
+            "reads": "À chaque tour, le bord parcourt toute la circonférence.",
+            "why": "Vérifie le lien entre la rotation et la vitesse du bord. À la main : 251,3 m/s, donc 905 km/h ; la source écrit « etwa 900 » (environ 900)."
+          },
+          "whole": {
+            "title": "De l’acier inoxydable pour tout l’arrêt : 651 kg",
+            "setting": "Un anneau de 651 kg, permis jusqu’à 50 % ; le train du départ.",
+            "reads": "Ce qui arrive dans l’anneau, divisé par ce que contient un kilogramme à la tension permise.",
+            "why": "Vérifie le bouton « Ajuster la masse ». À la main : 10,27 MJ/15,78 kJ/kg = 651 kg.",
+            "step": "Les sources donnent le facteur de forme, la résistance et 85 % pour l’aller-retour. Ici, chaque trajet coûte autant : à l’aller, il arrive √0,85. Moitié de tension veut dire moitié d’énergie."
+          },
+          "back": {
+            "title": "De la roue, de nouveau 35 km/h",
+            "setting": "100 kg de fibre de carbone, le reste comme au départ : tout le freinage y tient.",
+            "reads": "85 % de l’énergie revient. La vitesse croît avec la racine carrée de l’énergie.",
+            "why": "Vérifie tout le parcours, du freinage à la reprise. À la main : 38 · 0,922 = 35,03 km/h.",
+            "step": "La source ne donne que la part de l’énergie. De ½·M·u₁² = 0,85 · ½·M·u₀², la masse disparaît."
+          }
+        }
+      },
+      "symbols": {
+        "flywheel_E": "énergie de mouvement du train",
+        "flywheel_Em": "énergie par kilogramme d’anneau",
+        "flywheel_sigma": "résistance de la matière",
+        "flywheel_n": "tours par seconde",
+        "flywheel_M": "masse du train",
+        "flywheel_u0": "vitesse du train avant le freinage",
+        "flywheel_K": "facteur de forme : 0,5 pour l’anneau mince",
+        "flywheel_rho": "masse volumique de la matière",
+        "flywheel_v": "vitesse du bord",
+        "flywheel_r": "rayon de l’anneau",
+        "flywheel_m": "masse de l’anneau",
+        "flywheel_eta": "part qui arrive sur un trajet : 0,922",
+        "flywheel_a": "part permise de la résistance",
+        "flywheel_u1": "vitesse du train quand la roue est vide"
+      }
+    }
+  }
+}

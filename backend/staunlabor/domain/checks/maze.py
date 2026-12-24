@@ -11,7 +11,7 @@ encyclopaedia finds Pledge's way, was not read: the way is taken from the encycl
 from W. D. Pullen's page, which both spell it out.
 
 The page runs the browser port (``simulate/maze.ts``), held to this engine by
-``engine-cases.json``. The expected values are worked by hand here.
+``simulate/cases``. The expected values are worked by hand here.
 """
 
 from __future__ import annotations

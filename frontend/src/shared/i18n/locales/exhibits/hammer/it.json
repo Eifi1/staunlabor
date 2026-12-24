@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "hammer": {
+      "at": {
+        "heads": "Due martelli con teste dello stesso peso colpiscono un’incudine alla stessa velocità. Una testa è piena. L’altra è cava, e nella cavità ci sono pallini liberi: piccole sfere d’acciaio.",
+        "you": "Colpite e guardate che cosa succede dopo l’impatto. Poi cambiate quanti pallini ci sono nella testa, quanta strada devono fare e di che cosa è fatta la faccia che colpisce."
+      },
+      "view_scene": "Due teste di martello sopra un’incudine, a sinistra una piena, a destra una con pallini liberi",
+      "view_force": "Forza sull’incudine nel tempo, per le due teste",
+      "view_share": "Velocità del rimbalzo secondo la quota di pallini",
+      "scene": {
+        "solid": "testa piena",
+        "shot": "{{n}} % di pallini",
+        "up": "{{n}} m/s verso l’alto",
+        "down": "{{n}} m/s verso il basso",
+        "still": "ferma",
+        "clock": "{{n}} ms"
+      },
+      "chart": {
+        "axis_force": "Forza in kN",
+        "axis_time": "Tempo dal contatto in ms",
+        "force_caption": "Con quale forza le facce premono sull’incudine. Triangolo: qui arrivano i pallini. Linea verticale: l’istante dell’immagine in alto.",
+        "solid": "testa piena",
+        "shot": "testa con pallini",
+        "axis_rebound": "Rimbalzo in m/s",
+        "axis_share": "Quota di pallini in %",
+        "late": "Faccia d’acciaio, 10 mm di percorso: i pallini arrivano tardi",
+        "early": "Faccia di gomma, 2 mm di percorso: i pallini arrivano troppo presto"
+      },
+      "play": {
+        "title": "Colpire",
+        "hint": "Le due teste pesano 1 kg e arrivano a 5 m/s. L’immagine scorre 250 volte più lentamente del colpo.",
+        "strike": "Colpire",
+        "face": "Faccia del martello",
+        "face_steel": "Acciaio",
+        "face_plastic": "Plastica",
+        "face_rubber": "Gomma",
+        "caption": "A sinistra la testa piena, a destra quella con i pallini, con la cavità in vista. L’immagine finisce 16 ms dopo l’impatto.",
+        "share": "Quota di pallini",
+        "share_hint": "La testa intera pesa sempre 1 kg. Più pallini vuol dire un guscio più leggero.",
+        "gap": "Percorso libero dei pallini",
+        "gap_hint": "Quanto volano i pallini nella cavità prima di urtare davanti.",
+        "back": "Elasticità del colpo",
+        "back_hint": "La parte della velocità che un colpo restituisce: 100 % sarebbe un urto perfettamente elastico.",
+        "beside": "piena: {{value}}",
+        "rebound": "Rimbalzo",
+        "jump": "Salterebbe fino a",
+        "peak": "Forza massima",
+        "push": "La faccia preme per",
+        "impulse": "Impulso",
+        "landed": "I pallini arrivano dopo",
+        "in_shot": "Perso nei pallini",
+        "struck": "Nella faccia e nell’incudine",
+        "quiet": "Ferma con pallini al",
+        "quiet_note": "se arrivano abbastanza tardi",
+        "status": {
+          "solid": "Senza pallini anche questa testa rimbalza, a {{speed}} m/s.",
+          "early": "I pallini arrivano mentre la faccia preme ancora. La testa rimbalza a {{speed}} m/s, quella piena a {{solid}} m/s.",
+          "still": "La testa piena rimbalza a {{solid}} m/s. Quella con i pallini resta quasi ferma.",
+          "second": "Troppi pallini: dopo {{ms}} ms spingono la testa una seconda volta contro l’incudine. Poi rimbalza a {{speed}} m/s.",
+          "kick": "I pallini frenano il rimbalzo, ma non bastano del tutto: {{speed}} m/s invece di {{solid}} m/s."
+        }
+      },
+      "model": {
+        "intro": "Nell’impatto la faccia del martello si comprime come una molla rigida. Spinge finché la testa si ferma, poi la rilancia verso l’alto. Una parte dell’energia la trattiene.",
+        "bounce": "Perciò una testa piena rimbalza più lentamente di come è arrivata. La quota e si chiama coefficiente di restituzione.",
+        "bounce_numbers": "Con i valori iniziali la testa piena arriva a 5 m/s e riparte a 3 m/s. Basterebbe per un salto di 46 cm. Edwin Morrison e Robert Petry fecero oscillare dei martelli contro una sfera d’acciaio. In media misurarono un coefficiente di 0,95 per un buon martello da meccanico e di 0,70 per uno economico di ghisa.",
+        "landing": "Nella testa cava rimbalza solo il guscio. I pallini non hanno ancora toccato nulla e proseguono verso il basso a piena velocità. Quando arrivano davanti, le due quantità di moto si sommano: quella del guscio verso l’alto, quella dei pallini verso il basso.",
+        "quiet": "Con questa quota si annullano esattamente e la testa resta ferma. Più il colpo è elastico, più pallini servono, ma mai più della metà.",
+        "quiet_numbers": "Per e = 0,6 è il 37,5 %, per il coefficiente del martello da meccanico il 49 %, per quello della ghisa il 41 %. Un brevetto per questi martelli dice: dal 25 al 70 % del peso della testa, meglio dal 30 al 60 %.",
+        "second": "Con ancora più pallini vince il moto verso il basso e la testa colpisce una seconda volta. Al 70 % nel modello succede dopo 2,7 ms.",
+        "impulse": "L’impulso è la forza sommata nel tempo. Cambia la quantità di moto della testa. Una testa che rimbalza ha quindi spinto più di una che resta ferma.",
+        "impulse_numbers": "Nel modello la testa piena dà all’incudine 8,0 N·s, quella con i pallini 5,0 N·s. Anche la forza massima è minore, 28 invece di 35 kN, perché all’inizio colpisce solo il guscio. Le forze dipendono dalla rigidità supposta per la faccia.",
+        "measured": "Felipe Pacheco-Vázquez e Stéphane Dorbolo lasciarono cadere tubetti con dentro delle sferette. Perché il primo rimbalzo sparisse serviva circa 1,5 volte e per la massa del tubetto vuoto. Qui basta e per la massa del guscio. Là però le sferette urtavano insieme al tubetto, non dopo.",
+        "space": "Lo stesso rimedio servì in uno strumento costruito per la sonda Mars Observer. Un piccolo disco rimbalzava contro il suo fermo. Una tasca sul retro, piena all’85 % di sfere d’acciaio da 0,76 mm, lo smorzò.",
+        "ball": "Che cosa fa il coefficiente di restituzione in tanti rimbalzi:",
+        "grip": "Che cosa provoca un colpo all’altra estremità del manico:"
+      },
+      "computed": {
+        "face": "La faccia è una molla che restituisce meno di quanto riceve. Così calcolano anche i programmi per materiali sfusi, secondo Otis Walton e Robert Braun.",
+        "spring": "Alla prima compressione vale (1). Al ritorno vale (2): la forza cala più in fretta e resta un’ammaccatura. Se i pallini ricomprimono la faccia, vale prima (2), poi di nuovo (1). Un secondo colpo ricomincia da capo.",
+        "stiffness": "Le rigidità sono supposte, conta solo il loro ordine di grandezza: 50 000 kN/m per l’acciaio, 2000 per la plastica, 300 per la gomma. Così una testa piena tocca l’incudine per 0,4, 1,8 o 4,6 ms.",
+        "swing": "Finché la faccia preme, il guscio segue un tratto di sinusoide; in aria, una retta. Entrambi si possono scrivere senza passi di tempo. La formula vale per la prima compressione.",
+        "landing": "I pallini arrivano quando hanno superato il guscio del loro percorso libero. Il computer cerca questo istante per dimezzamenti.",
+        "left_out": "Sono tralasciati: il peso e la mano, che contano poco nei primi centesimi di secondo, il manico e un’incudine che cede. I pallini sono un blocco che non rimbalza. In realtà arrivano uno dopo l’altro, urtandosi e strofinandosi, e questo allunga il colpo. Qui, con i valori iniziali, il blocco arriva solo dopo il contatto, e la faccia preme per 0,28 ms invece dei 0,36 ms della testa piena. Ogni faccia ha qui l’elasticità che impostate voi."
+      },
+      "sweet": {
+        "late": "Il trucco è il ritardo. I pallini stanno in fondo alla testa e all’inizio non si accorgono dell’impatto. Solo quando il guscio sta già tornando lo colpiscono da dentro.",
+        "cancel": "Allora due slanci si oppongono. Un guscio leggero che vuole salire piano e pochi pallini che vogliono scendere in fretta: insieme non resta quasi nulla.",
+        "caption": "Linea continua: il rimbalzo scende a zero, poi segue un secondo colpo. Tratteggiata: le stesse quantità, arrivate troppo presto. Punto: la quota che lascia ferma la testa.",
+        "early": "Se i pallini arrivano troppo presto, la faccia preme ancora. Allora la spingono solo più in dentro, e lei rilancia tutto insieme. Con una faccia di gomma e 2 mm di percorso, la testa del modello rimbalza a 2,85 m/s, quasi come una piena. Con 20 mm resta quasi ferma.",
+        "price": "Non è gratis. Dei 12,5 J del colpo, nel modello 7,5 J restano nei pallini, come attrito e calore. Questo martello quindi non colpisce più forte di uno pieno, ma più dolcemente, e resta giù."
+      },
+      "symbols": {
+        "e": "coefficiente di restituzione: parte della velocità che un colpo restituisce",
+        "v": "velocità all’impatto, 5 m/s",
+        "vs": "velocità della testa piena dopo il colpo, verso l’alto",
+        "r": "quota di pallini nella massa della testa",
+        "u": "velocità della testa dopo l’arrivo dei pallini, positiva verso l’alto",
+        "r0": "quota di pallini con cui la testa resta ferma",
+        "J": "impulso sull’incudine",
+        "M": "massa di tutta la testa, 1 kg",
+        "F": "forza della faccia",
+        "k": "rigidità della faccia",
+        "x": "quanto è compressa la faccia",
+        "xr": "ammaccatura che resta",
+        "omega": "pulsazione del guscio sulla faccia",
+        "t": "tempo dal contatto",
+        "s": "percorso libero dei pallini"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hammer": {
+          "claw": {
+            "title": "Un martello da carpentiere sull’acciaio",
+            "setting": "Senza pallini, elasticità 89,63 %, acciaio.",
+            "reads": "Edwin Morrison e Robert Petry misurarono 0,8981 e 0,8945 per il loro martello da carpentiere. La media per 5 m/s dà 4,48 m/s.",
+            "why": "Verifica il rimbalzo di una testa piena."
+          },
+          "quiet": {
+            "title": "Quanti pallini servono",
+            "setting": "48 % di pallini, 10 mm di percorso, elasticità 94,72 %, acciaio.",
+            "reads": "Il brevetto preferisce dal 30 al 60 % del peso della testa, quindi 45 % al centro. Per il coefficiente del martello da meccanico il modello chiede 48,6 %.",
+            "why": "Verifica che la quota che ferma la testa stia nell’intervallo dei martelli veri. È ammessa l’ampiezza di quell’intervallo."
+          },
+          "late": {
+            "title": "Troppo pochi pallini",
+            "setting": "20 % di pallini, 10 mm di percorso, elasticità 60 %, acciaio.",
+            "reads": "0,8 kg di guscio salgono a 3 m/s, 0,2 kg di pallini scendono a 5 m/s. Restano 1,4 m/s verso l’alto.",
+            "why": "Verifica l’arrivo dei pallini.",
+            "step": "Il brevetto descrive il processo solo a parole. La quantità di moto si conserva: 0,8 · 3 − 0,2 · 5 = 1,4 kg·m/s, distribuiti su 1 kg."
+          },
+          "impulse": {
+            "title": "La forza, sommata",
+            "setting": "20 % di pallini, 10 mm di percorso, elasticità 60 %, acciaio.",
+            "reads": "L’impulso è la variazione della quantità di moto: da 5 m/s verso il basso a 1,4 m/s verso l’alto con 1 kg, quindi 6,4 N·s.",
+            "why": "Verifica la forza lungo tutto il colpo. La pagina la somma nel tempo."
+          },
+          "contact": {
+            "title": "Per quanto tempo preme la faccia",
+            "setting": "Senza pallini, elasticità 60 %, plastica.",
+            "reads": "Un quarto di oscillazione in dentro e uno più breve in fuori fanno 1,78 ms.",
+            "why": "Verifica la durata del contatto.",
+            "step": "In dentro la testa oscilla su una molla di rigidità k, in fuori su una di rigidità k/e². Il secondo quarto dura perciò e volte il primo."
+          },
+          "peak": {
+            "title": "All’inizio colpisce solo il guscio",
+            "setting": "36 % di pallini, 10 mm di percorso, elasticità 60 %, acciaio.",
+            "reads": "Con un guscio di 0,64 kg la forza massima è 0,8 volte quella di una testa piena: 28,3 kN.",
+            "why": "Verifica la forza massima.",
+            "step": "La faccia assorbe tutta l’energia cinetica del guscio: ½(1 − r)M v² = ½k x². Con F = k x segue la formula qui sopra."
+          }
+        }
+      },
+      "symbols": {
+        "hammer_vs": "velocità della testa piena dopo il colpo, verso l’alto",
+        "hammer_e": "coefficiente di restituzione: parte della velocità che un colpo restituisce",
+        "hammer_v": "velocità all’impatto, 5 m/s",
+        "hammer_r0": "quota di pallini con cui la testa resta ferma",
+        "hammer_u": "velocità della testa dopo l’arrivo dei pallini, positiva verso l’alto",
+        "hammer_r": "quota di pallini nella massa della testa",
+        "hammer_J": "impulso sull’incudine",
+        "hammer_M": "massa di tutta la testa, 1 kg",
+        "hammer_T": "tempo per cui la faccia preme",
+        "hammer_k": "rigidità della faccia",
+        "hammer_F": "forza massima della faccia"
+      }
+    }
+  }
+}

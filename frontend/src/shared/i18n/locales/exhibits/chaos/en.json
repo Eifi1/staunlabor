@@ -1,0 +1,111 @@
+{
+  "experiments": {
+    "chaos": {
+      "at": {
+        "pendulum": "A second pendulum hangs from the end of a first. Pushed gently, both swing calmly to and fro; pushed hard, the lower arm flails, goes over the top, stops short and flails on – never the same way twice.",
+        "twice": "Whoever pushes it twice “the same” sees two different dances. Here that is done more precisely than by hand: two pendulums whose starts differ by a thousandth of a degree."
+      },
+      "view": "The double pendulum and its twin, started a tiny angle differently, with the trail of the lower weight",
+      "play": {
+        "title": "Let two pendulums go",
+        "hint": "The strong pendulum and its paler twin start almost alike. Watch when they part.",
+        "let_go": "Let go",
+        "presets_label": "Start:",
+        "presets": {
+          "gentle": "Gentle",
+          "wild": "Wild",
+          "headstand": "Nearly upside down"
+        },
+        "upper": "Upper arm at the start",
+        "lower": "Lower arm at the start",
+        "nudge": "The twin's difference",
+        "time": "Time",
+        "gap": "The two are {{gap}} apart"
+      },
+      "change": {
+        "title": "Change the exhibit",
+        "hint": "Every change lets both go again.",
+        "length1": "Length of the upper arm",
+        "length2": "Length of the lower arm",
+        "mass1": "Mass on the upper arm",
+        "mass2": "Mass on the lower arm",
+        "damping": "Damping"
+      },
+      "model": {
+        "intro": "Two masses on two light rods, the lower hung from the end of the upper. The equations of motion follow from the energy by Lagrange's method; they are long but hold no mystery – and they have no closed solution.",
+        "energy": "The double pendulum's energy: the motion of both masses, their coupling through the angle between the arms, and their height. Without damping it stays the same – that is the computation's check.",
+        "modes": "For small swings everything is orderly: two modes, slow together and fast against each other (here for equal arms and masses).",
+        "lyapunov": "For large swings a tiny difference grows by the same factor every second until it is as large as the motion itself. The rate of that growth is the Lyapunov exponent."
+      },
+      "symbols": {
+        "theta": "the two arms' angles from the vertical",
+        "lengths": "the arms' lengths",
+        "masses": "the two masses",
+        "g": "gravitational acceleration, 9.81 m/s²",
+        "omega": "the angular frequencies of the two modes",
+        "d": "the gap between the two pendulums, in angles and angular velocities",
+        "lambda": "the Lyapunov exponent"
+      },
+      "sweet": {
+        "gap": "The gap between the two pendulums over time, on a logarithmic scale: a straight line means it grows by the same factor every second.",
+        "chaotic": "Measured for this start over half a minute: λ ≈ {{lambda}} a second – a single stretch of path, so a few tenths more or less. A difference thus doubles about every {{doubling}} s. Making it a thousand times smaller buys only ten doublings' time – which is why the pendulum cannot be predicted, though every computation is exact.",
+        "regular": "Measured for this start: λ = {{lambda}} a second, practically zero. Swung this gently the difference stays small: the pendulum is predictable."
+      },
+      "chart": {
+        "gap": "Gap between the two",
+        "time": "Time"
+      },
+      "figures": {
+        "lambda": "Lyapunov exponent",
+        "slow": "Slow mode"
+      },
+      "computed": {
+        "system": "Four first-order equations, both angles and their speeds, with the Runge–Kutta method in steps of a millisecond, for the pendulum and its twin; where a light upper arm under a heavy lower one whips round, in equal parts of one, so that no arm turns more than 0.035 rad in a step. The engine measures the exponent Benettin's way: a twin starts a hundred-millionth away, every tenth of a second the gap's growth is noted and the twin set back to the small gap. The mean of the logarithms is the exponent – whatever small gap is chosen.",
+        "d0": "the small gap the twin is set back to each time",
+        "dk": "the gap after the k-th tenth of a second",
+        "t": "the whole time measured"
+      }
+    },
+    "checks": {
+      "cases": {
+        "chaos": {
+          "slow_mode": {
+            "title": "The slow normal mode",
+            "setting": "Two 30 cm rods, two 500 g weights, no damping; 1° above, √2° = 1.41° below, let go from rest.",
+            "reads": "Swinging little, the double pendulum has two normal modes. In the slow one both rods swing in step, the lower √2 times as far, at ω₀·√(2 − √2).",
+            "why": "Checks the equations of motion and the page's time loop at small swings: one swing in 1.43585 s. As 1° is not infinitely small, the pendulum swings 2.5 · 10⁻⁵ slower."
+          },
+          "energy": {
+            "title": "The energy stays, even when it gets wild",
+            "setting": "No damping; both rods let go from rest at 120° (\"wild\"), for 20 s.",
+            "reads": "Without friction the sum of both weights' energy of motion and of height stays the same. At the start it is all height: 2.2065 J, counted from the height of the pivot.",
+            "why": "Checks the time loop where it has most to do: after 20 000 steps of 1 ms the energy is the same to 1.0 · 10⁻⁷. Worked out here from the weights' places and velocities, not with the page's energy formula.",
+            "step": "The second source gives the two weights' places and velocities from the angles; with ½mv² and mgy that is the energy the first says is kept, as long as nothing brakes."
+          },
+          "damping": {
+            "title": "The damping makes the swing die away",
+            "setting": "As for the slow normal mode, but with a damping of 0.1 a second; read at the upper rod's seventh turn.",
+            "reads": "A damped oscillation dies away as e^(−bt/2m). The page takes c times each angular velocity off its angular acceleration, so the swing falls as e^(−ct/2).",
+            "why": "Checks the page's damping: the swing falls at 0.05 a second, half the damping set. The 5 · 10⁻⁵ off comes from the 1° swing.",
+            "step": "The first source gives the solution of m·x″ + b·x′ + k·x = 0, here with b/m = c. It holds for the second source's slow normal mode, whose shape the damping leaves alone, as it brakes both rods alike."
+          }
+        }
+      },
+      "symbols": {
+        "omega_slow": "the slow normal mode's angular frequency",
+        "omega0_pend": "the angular frequency of a simple pendulum of length L",
+        "length_rod": "the length of each of the two rods",
+        "theta12": "the upper and the lower rod's angles from the vertical",
+        "E_pend": "both weights' energy together",
+        "m12": "the upper and the lower weight's masses",
+        "v12": "the two weights' speeds",
+        "y12": "the two weights' heights, up from the pivot",
+        "L12": "the upper and the lower rod's lengths",
+        "theta_mode": "the upper rod's swing in the slow normal mode",
+        "c_damp": "the page's damping, per second",
+        "omega_d": "the damped oscillation's angular frequency",
+        "alpha_decay": "how fast the swing dies away"
+      }
+    }
+  }
+}

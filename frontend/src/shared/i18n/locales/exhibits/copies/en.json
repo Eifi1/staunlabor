@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "copies": {
+      "at": {
+        "tube": "In a small tube there is a single piece of DNA: a double strand that holds the wanted stretch somewhere. Added to it are short starters, called primers, that fit only the two ends of that stretch, building material, and an enzyme that copies. Then the tube is warmed and cooled, round after round.",
+        "play": "Set it going and watch the first round: at 95 °C the two strands part, at 60 °C the starters settle, at 72 °C each strand gets the partner it lacks. Then jump ahead with “+10” until the tube shines.",
+        "real": "This is the polymerase chain reaction, PCR for short. The idea came to Kary Mullis in 1983, driving on a Friday night. He stopped the car and worked it out: doubling ten times makes about a thousand, twenty times a million, thirty times a billion."
+      },
+      "view_tube": "The strands of DNA in the round being run, and the tube, dark or shining",
+      "view_curve": "The number of copies over the rounds, every step upwards a thousand times as many",
+      "view_starts": "The light of seven tubes over the rounds, beginning with one piece up to a million",
+      "view_dilution": "The round in which the light goes on for six solutions, each ten times as strong as the one before, measured and computed",
+      "scene": {
+        "begin": "Before the first round",
+        "rest": "After round {{n}}",
+        "heat": "Round {{n}}, 95 °C: the strands part",
+        "cool": "Round {{n}}, 60 °C: the starters settle",
+        "copy": "Round {{n}}, 72 °C: new strands grow",
+        "copies": "Copies: {{copies}}",
+        "dark": "dark",
+        "lit": "shining",
+        "original": "original",
+        "long": "copy, too long",
+        "wanted": "wanted length",
+        "drawn": "shown: {{k}}"
+      },
+      "chart": {
+        "axis_copies": "copies",
+        "axis_rounds": "rounds",
+        "light": "from here on the machine sees the light",
+        "caption": "Every step on the left axis is a thousand times as many. Bold: your tube so far; thin: how it goes on. Dashed: the same if the starters never ran out. Dotted: the number the machine needs, and the round in which it is reached."
+      },
+      "starts": {
+        "axis_light": "light",
+        "at_start": "pieces at the start",
+        "shift": "{{rounds}} rounds"
+      },
+      "dilution": {
+        "axis_round": "round in which the light goes on",
+        "axis_start": "pieces at the start, compared with the thinnest solution"
+      },
+      "play": {
+        "title": "One round after another",
+        "hint": "Let the rounds run, or jump with “+1 round” and “+10” to the end of one of the next. Set, too, how many pieces it begins with and how well the copying works.",
+        "one": "+1 round",
+        "ten": "+10",
+        "start": "Pieces at the start N₀",
+        "start_hint": "So many pieces of DNA with the wanted stretch are in the tube before the first round.",
+        "efficiency": "Copied per round e",
+        "efficiency_hint": "This share of the pieces is copied in a round while there are starters enough. At 100 % their number doubles; below that, all numbers are averages. In the lab it should be at least 90 %. The mark: 95.1 %, measured on one machine.",
+        "rounds": "Rounds n",
+        "rounds_hint": "So many rounds have been run. In the lab 20 to 40 are usual; here it ends after 60.",
+        "caption": "The picture follows one piece from the start: while there are at most 16, all it has become; after that 16 of them, in the right proportions. Shaded: the wanted stretch. Dotted: here the strand goes on far beyond the picture. Short and thick: the starters. A round takes 4 seconds in the picture. How brightly the tube shines is drawn only roughly.",
+        "growth_tile": "The next round brings",
+        "short_tile": "Have the wanted length",
+        "light_tile": "Rounds until the light",
+        "tenfold_tile": "Ten times fewer: rounds more",
+        "used_tile": "Starters used up",
+        "minutes_tile": "Time in the machine, without warming up",
+        "speeds": {
+          "1": "Single",
+          "10": "Tenfold"
+        },
+        "status": {
+          "begin": "Nothing has been copied yet. The light goes on in round {{light}}.",
+          "dark": "After round {{n}}, copies: {{copies}}. The machine sees nothing yet; the light goes on in round {{light}}.",
+          "lit": "After round {{n}}, copies: {{copies}}. The light went on in round {{light}}.",
+          "spent": "After round {{n}}, copies: {{copies}}. The starters are as good as used up; there will not be many more copies."
+        }
+      },
+      "model": {
+        "intro": "DNA has two strands, and each settles what the other looks like. Part them, give each the partner it lacks, and one piece has become two. Both can be copied again in the next round.",
+        "law": "So many copies there are after n rounds on average, as long as the starters last; the pieces of the start are counted in. If every copy works, the number doubles.",
+        "law_numbers": "One piece becomes 1024 in 10 rounds, 1,048,576 in 20 and 1,073,741,824 in 30. If the wanted stretch is 156 letters long, these copies together hold 54 times as many letters as the whole human genome with its 3.1 billion.",
+        "place": "Only what lies between the two starters is copied. A starter is mostly 18 to 24 letters long. From 20 letters one can make 4²⁰ different ones, 177 times as many as the human genome has places on both strands. If its letters were thrown by dice, a starter would hardly ever fit a second place by chance. A real genome is not thrown by dice and often repeats itself, so starters are chosen with care.",
+        "short": "So many of the 2ⁿ pieces have exactly the wanted length after n rounds, if there was one at the start and every copy works. The first two appear in the third round, after the fifth it is 22 of 32, after the tenth 1004 of 1024.",
+        "short_why": "On a strand from the start the copy begins at the starter and runs on until the strand or the time is at an end: it is too long. Only two of these are added each round, as the two strands from the start never become more. But where a copy that is too long is copied, the new strand ends at the other starter and has exactly the wanted length. These strands double.",
+        "light": "In this round there are copies enough for the machine to tell their light from the dark. A dye shines the brighter, the more copies there are.",
+        "light_numbers": "In an experiment by Jansson and Hedman this took about 10 billion copies, and the page uses that. A single piece then shines in round 34, at e = 90 % in round 36. Other machines have another threshold.",
+        "tenfold": "So many rounds later the light goes on if there was only a tenth at the start: 3.32 at e = 100 %, 3.59 at 90 %, 3.92 at 80 %. Read the other way round, this distance tells how well the copying works.",
+        "few": "Where there is very little, chance decides. Take samples from a solution that hold 3 pieces on average, and 5 samples in 100 hold none at all; and where there is none, copying does not help. On the other hand, a single piece that gets in from outside is enough: if it has the wanted stretch, it is copied just the same."
+      },
+      "computed": {
+        "system": "The page computes round by round, without chance: all numbers are averages. It keeps four kinds of pieces apart, by whether their two strands come from the start, are too long or have the wanted length.",
+        "step": "Every new copy uses up a pair of starters. The share copied in a round falls here in the same measure as their stock: at the start it is e, in the end nothing.",
+        "pairs": "0.3 micromoles a litre in 20 microlitres are 3.6 trillion pairs. So many copies can be added at most, whether there was one piece at the start or a million.",
+        "found": "Jansson and Hedman measured (published in 2019) what is in the tube at the end: in the first run of their table 299 billionths of a gram, which is 3.31 trillion copies or 92 % of what the starters allow. That it is above all the starters that run out is their finding; others, such as Kainz in 2000, saw the reason in the many finished copies blocking the enzyme. That the share falls exactly as the stock does is an assumption of this page.",
+        "measured": "Whether ten times fewer always costs the same number of rounds is shown by a measurement of David Svec and his group. They thinned a solution to a tenth five times over and measured each of the six solutions four times.",
+        "caption": "Dots: measured. Line: computed with e = 95.1 %. Dashed: with e = 100 %. The further right, the more there was at the start.",
+        "measured_numbers": "The 24 measurements lie 0.18 rounds off the line on average (root mean square); a step costs 3.45 rounds. The comparison is only partly independent: the 95.1 % come from the same measurements. But nobody put in that they lie on a straight line.",
+        "rule": "A rule of thumb from the lab says that 10 pieces shine after about 35 rounds. The page gets 32.3 at e = 90 %. That is the threshold's doing: were it 5.7 times as high, it would be 35 here too.",
+        "left_out": "Left out are the chance with few pieces, letters copied wrongly, starters that settle in the wrong place or on each other, and the time until the tube is warm or cool. Left out, too, is how the DNA gets from the spit into the tube."
+      },
+      "sweet": {
+        "needle": "A drop of spit of 0.05 ml holds some 860 trillion letters of DNA, going by the average of one study; it differs widely from person to person, and part of it comes from bacteria. What is wanted may be a single stretch of 156 letters. One does not look for it at all. One multiplies it: only what lies between the two starters doubles round after round, until there are so many copies that one can see them.",
+        "trick": "And the rounds tell how much there was at the start. Counting at the end does not help, as by then every tube holds about the same; in this model that is because the starters run out. But the more there was at the start, the earlier the light goes on.",
+        "caption": "Seven tubes, every copy works. The number above a curve: the pieces at the start.",
+        "numbers": "Ten times as many at the start, 3.3 rounds earlier, every time. A single piece shines in round 34, a million pieces as early as round 14."
+      },
+      "symbols": {
+        "Nn": "copies after n rounds, the pieces of the start counted in",
+        "N0": "pieces at the start",
+        "e": "share of the pieces copied in a round, 1 for 100 %",
+        "n": "number of rounds",
+        "Kn": "pieces of exactly the wanted length",
+        "nL": "rounds until the machine sees the light",
+        "NL": "copies the machine needs, here 10 billion",
+        "dn": "extra rounds with a tenth at the start",
+        "P": "pairs of starters in the tube",
+        "c": "concentration of the starters",
+        "V": "volume in the tube",
+        "NA": "Avogadro constant, 6.022·10²³"
+      }
+    },
+    "checks": {
+      "cases": {
+        "copies": {
+          "billion": {
+            "title": "30 rounds, a billion",
+            "setting": "1 piece at the start, 100 % copied, 30 rounds.",
+            "reads": "Wikipedia: after n rounds there are 2ⁿ copies, so 1,073,741,824 after 30. Mullis worked out the same at the roadside: about a billion.",
+            "why": "Checks the doubling over 30 rounds. The page counts the starters used on the way and gets 0.015 % fewer; 0.1 % is allowed."
+          },
+          "wanted": {
+            "title": "22 of 32 have the right length",
+            "setting": "1 piece at the start, 100 % copied, 5 rounds.",
+            "reads": "Mullis: after a few rounds most of the copies would be the same size.",
+            "why": "Checks which strands are how long: 32 pieces, 10 of them with a strand that is too long. Exact but for rounding.",
+            "step": "No source gives the formula. The 2 strands from the start stay 2; on them 2 that are too long are built each round, 2n after n rounds. No two of them share a piece, and the 2 strands from the start, too, have one of them each beside them. So 2n pieces have a longer strand, and of the 2ⁿ pieces 2ⁿ − 2n are left."
+          },
+          "eighty": {
+            "title": "100 become 180",
+            "setting": "100 pieces at the start, 80 % copied, 1 round.",
+            "reads": "Svec and colleagues: if 100 molecules have become 180 after one round, the efficiency is 80 %.",
+            "why": "Checks what the slider “Copied per round” means. Exact but for rounding."
+          },
+          "tenfold": {
+            "title": "Ten times fewer, 3.3 rounds later",
+            "setting": "100 pieces at the start, 100 % copied, 27 rounds; compared with 1000 pieces.",
+            "reads": "Svec and colleagues: over tenfold steps the slope is −3.33 at 100 %. Wikipedia: three rounds earlier means eight times as much.",
+            "why": "Checks when the light goes on, from two whole runs: 3.32 rounds apart. The source rounds to 3.33; 0.3 % is allowed."
+          },
+          "diluted": {
+            "title": "Measured: 17.2 rounds for a hundred thousand times fewer",
+            "setting": "10 pieces at the start, 95.1 % copied, 32 rounds; compared with 1,000,000 pieces.",
+            "reads": "Svec and colleagues' table, one machine: the thinnest solution shines after 25.55 rounds on average, the one a hundred thousand times as strong after 8.35. From these they found an efficiency of 95.1 %.",
+            "why": "Checks the page against a measurement: 17.23 rounds apart computed, 17.20 measured. The readings of one solution lie up to 0.4 rounds apart; 0.2 rounds, 1.2 %, are allowed. The efficiency comes from the same measurements."
+          },
+          "spent": {
+            "title": "Measured: 3.3 trillion copies at the end",
+            "setting": "1000 pieces at the start, 100 % copied, 45 rounds.",
+            "reads": "Jansson and Hedman: 299 ng after 45 rounds with 0.3 µmol/l of starters, 92 % of what these allow. One copy weighs 54,407 daltons.",
+            "why": "Checks where it ends. The page gets 3.61 trillion, 9 % more, as it uses up every starter. Their six runs with this amount gave 82 to 114 %; 20 % is allowed."
+          }
+        }
+      },
+      "symbols": {
+        "copies_N": "copies after 30 rounds",
+        "copies_K": "pieces of exactly the wanted length after 5 rounds",
+        "copies_N1": "pieces after one round",
+        "copies_N0": "pieces at the start",
+        "copies_e": "share copied in a round",
+        "copies_dn": "rounds apart",
+        "copies_thin": "round of light, thinnest solution, mean of four readings",
+        "copies_strong": "round of light, strongest solution, mean of four readings",
+        "copies_Ne": "copies at the end",
+        "copies_m": "measured mass of all copies",
+        "copies_M": "mass of one copy, 54,407 daltons"
+      }
+    }
+  }
+}

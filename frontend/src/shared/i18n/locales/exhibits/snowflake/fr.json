@@ -1,0 +1,148 @@
+{
+  "experiments": {
+    "snowflake": {
+      "at": {
+        "flake": "Un flocon de neige sur une manche sombre : parfois une étoile à six bras, parfois une plaquette, le plus souvent quelque chose d’irrégulier. Il a grandi en tombant, avec la vapeur d’eau de l’air.",
+        "play": "Ici, un flocon pousse à partir d’un seul grain de glace, cellule après cellule. Changez le temps en chemin et regardez où cela se voit ensuite."
+      },
+      "view_flake": "Un flocon de cellules hexagonales dans l’air humide, vu d’en haut",
+      "view_reach": "Jusqu’où vont les bras du flocon et les creux entre eux, pas après pas",
+      "view_corner": "Une plaquette de glace hexagonale et la vapeur que reçoit chaque cellule d’un côté",
+      "chart": {
+        "axis_reach": "Cellules depuis le centre",
+        "axis_steps": "Pas",
+        "tips": "pointes",
+        "between": "entre les bras",
+        "hexagon": "côté d’hexagone",
+        "caption": "Jusqu’où va la glace : dans le bras le plus long et là où elle avance le plus entre deux bras. En tirets : où seraient les côtés si le flocon était un hexagone plein."
+      },
+      "trick": {
+        "corner": "coin",
+        "middle": "milieu du côté",
+        "caption": "À gauche, la plaquette et les cellules de son bord ; plus le point est grand, plus il y a de vapeur. À droite, le côté coloré d’un coin à l’autre. Le milieu vaut 1."
+      },
+      "play": {
+        "title": "Faire pousser un flocon",
+        "hint": "Changez ce qui vient du dessus et du dessous pendant que le flocon pousse : les six bras répondent de la même façon. Rendez ensuite l’air inégal.",
+        "given": "Eau du dessus et du dessous",
+        "little": "peu",
+        "some": "moyen",
+        "much": "beaucoup",
+        "given_hint": "Chaque cellule contre la glace la reçoit à chaque pas. L’effet est immédiat ; si le flocon est fini, un autre pousse.",
+        "vapour": "Vapeur dans l’air",
+        "vapour_hint": "Eau dans chaque cellule d’air ; une cellule à 1 est de la glace. Un changement commence un nouveau flocon.",
+        "uneven": "Air inégal",
+        "uneven_hint": "Chaque cellule d’air s’écarte au départ de la moyenne d’au plus autant, par tirage au sort. Un changement commence un nouveau flocon.",
+        "finish": "Jusqu’au bord",
+        "other_air": "Un autre air",
+        "steps": "Pas",
+        "ice": "Cellules de glace",
+        "longest": "Bras le plus long",
+        "shortest": "Bras le plus court",
+        "cells": "cellules",
+        "share": "Glace présente six fois",
+        "share_note": "tournée de 60°, encore de la glace, sur les six côtés",
+        "caption": "Blanc : glace. Orange : tout juste gelé. Bleu : vapeur, plus c’est clair, plus il y en a. Noir : cellules contre la glace, qui amassent de l’eau.",
+        "status": {
+          "growing": "Le flocon pousse.",
+          "grain": "Un seul grain de glace, de l’air humide tout autour.",
+          "counted": "Cellules de glace : {{ice}}, pas : {{steps}}.",
+          "hexagon": "Un hexagone plein, ses coins à {{arm}} cellules du centre.",
+          "alike": "Les six bras sont pareils et vont à {{arm}} cellules.",
+          "unlike": "Les bras vont de {{low}} à {{high}} cellules ; {{share}} % de la glace est la même sur les six côtés.",
+          "unlike_same": "Les bras vont tous à {{arm}} cellules, mais ne sont pas pareils : {{share}} % de la glace est la même sur les six côtés.",
+          "done": "Il est arrivé au bord du modèle."
+        }
+      },
+      "model": {
+        "six": "Le flocon a six bras parce que, dans la glace, les molécules d’eau se rangent en un réseau d’hexagones. Il commence comme un minuscule prisme hexagonal. Ses coins dépassent dans l’air humide, attrapent plus de vapeur que les côtés et prennent de l’avance : six coins, six bras.",
+        "cells": "Le modèle, d’après Clifford Reiter (2005), refait cela avec des cellules hexagonales. Le six est donc déjà dans sa grille ; que des bras en sortent est le résultat du calcul. Chaque cellule contient un peu d’eau, et à chaque pas il se passe deux choses. D’abord, la vapeur se répand.",
+        "spread": "Une cellule d’air garde la moitié de sa vapeur et reçoit un douzième de celle de chacune de ses six voisines. La glace et les cellules contre la glace ne donnent rien.",
+        "keep": "Ensuite, chaque cellule contre la glace amasse ce qui lui arrive, plus une quantité fixe venue du dessus et du dessous du plan. Quand elle atteint 1, elle est de la glace.",
+        "forms": "S’il vient peu d’eau du dessus et du dessous, c’est la vapeur de l’air qui décide, et des fougères poussent : 1831 cellules de glace après 1011 pas avec une vapeur de 0,4. S’il en vient beaucoup, les côtés rattrapent leur retard et l’étoile s’élargit. Dans un air tout à fait sec, il reste un hexagone plein.",
+        "alike": "Pourquoi les bras se ressemblent-ils ? Aucun ne sait rien des autres. Tous les six vivent le même temps au même moment, et chaque changement laisse sur tous la même trace. Comme chaque flocon tombe dans le nuage par son propre chemin, deux grands flocons ramifiés n’ont presque jamais exactement le même aspect.",
+        "uneven": "Dans le modèle, il suffit de peu pour troubler cela. Si chaque cellule d’air s’écarte au départ d’au plus 1 %, seuls 72 % de la glace restent les mêmes sur les six côtés, dans l’air tiré au sort de cette page. Les bras sont pourtant presque aussi longs, 47 à 48 cellules ; ce sont leurs rameaux qui diffèrent.",
+        "real": "La vraie neige est plus que ce modèle. Moins de 0,1 % des flocons ont la forme idéale à six parties égales. Ukichiro Nakaya a fait pousser en 1936 le premier cristal de neige artificiel et montré comment la forme dépend de la température et de l’humidité : plaquettes, colonnes, aiguilles, étoiles. Les étoiles en fougère ne se forment que vers −15 °C dans un air très humide ; elles dépassent rarement 10 mm. Le modèle ne connaît ni la température ni la troisième dimension.",
+        "others": "Des hexagones pour une tout autre raison :"
+      },
+      "symbols": {
+        "u": "vapeur dans une cellule, en part d’une cellule de glace",
+        "u_after": "vapeur qu’elle contient après le pas",
+        "u_six": "vapeur dans les six cellules voisines ; nulle là où il y a de la glace ou une cellule contre la glace",
+        "w": "eau amassée par une cellule contre la glace ; à partir de 1, c’est de la glace",
+        "w_after": "son eau après le pas",
+        "u_rim": "vapeur qui lui arrive à ce pas",
+        "gamma": "eau du dessus et du dessous par pas : 0,0005, 0,01 ou 0,05",
+        "t": "temps, en pas",
+        "D": "coefficient de diffusion, en largeurs de cellule au carré par pas",
+        "laplace": "de combien la vapeur alentour dépasse celle d’ici (opérateur de Laplace)"
+      },
+      "sweet": {
+        "corner": "Un coin a plus d’air autour de lui qu’un côté. Autour d’une plaquette dont les coins sont à huit cellules du centre, une cellule du coin reçoit dans le modèle 2,3 fois plus de vapeur qu’une cellule au milieu du côté. À quatre cellules, c’est 2,0 fois, à seize 2,7 fois : plus la plaquette est grande, plus l’avantage l’est aussi.",
+        "arms": "Ce qui prend de l’avance dépasse encore plus dans l’air frais et reçoit encore davantage. Les coins deviennent ainsi des bras, et de la même façon les bras portent des rameaux. Dans le modèle, seule l’eau que toutes les cellules contre la glace reçoivent également peut freiner cela : celle du dessus et du dessous."
+      },
+      "computed": {
+        "grid": "Le calcul se fait sur une surface ronde de 60 cellules de rayon. À son bord, l’air contient toujours la vapeur choisie. Le flocon est fini à 48 cellules, pour que le bord ne le nourrisse pas trop.",
+        "diffusion": "La règle de la moitié et des douzièmes est l’équation de diffusion, découpée en cellules et en pas.",
+        "whole": "L’eau est comptée en unités entières de 2⁻⁴⁰ d’une cellule de glace. Avec des nombres à virgule arrondis, une somme peut dépendre de l’ordre dans lequel on ajoute les voisines. Rien ne garantirait alors que les six bras soient identiques à la cellule près ; avec des nombres entiers, c’est garanti.",
+        "rest": "Pour les coins de la plaquette, la vapeur est calculée au repos : elle ne change plus quand chaque cellule contient la moyenne de ses voisines.",
+        "sources": "Le modèle vient de l’article de Reiter, lu ici en prépublication ; l’air inégal et les nombres entiers sont de cette page. Li et Schaposnik (2015) le décrivent à nouveau. Ce qui est dit de la vraie neige vient du livre « Snow Crystals » de Kenneth Libbrecht et de Wikipédia, la part des flocons idéaux d’après John Bohannon. Libbrecht écrit aussi que la règle qui change ici la vapeur en glace a peu à voir avec la physique de la solidification.",
+        "left_out": "Laissé de côté : la température, l’épaisseur du flocon, le vent et la chute, la fonte et l’évaporation, les flocons collés ensemble. Le modèle ne dit pas quelle est la taille d’une cellule ni la durée d’un pas."
+      }
+    },
+    "checks": {
+      "cases": {
+        "snowflake": {
+          "first": {
+            "title": "Le premier pas : 0,5005",
+            "setting": "Vapeur 0,4, peu d’eau du dessus et du dessous, un pas.",
+            "reads": "Reiter, 2005 : la cellule elle-même compte pour 1/2, chacune des six voisines pour 1/12 ; les cellules contre la glace gardent leur eau et reçoivent en plus une quantité fixe.",
+            "why": "Vérifie les deux règles sur une cellule à côté du grain. À la main : trois de ses voisines sont de l’air libre, donc 0,4 + 3 · 0,4/12 + 0,0005 = 0,5005. Exact à la plus petite quantité d’eau comptée près."
+          },
+          "plate": {
+            "title": "Air sec : un hexagone de 331 cellules",
+            "setting": "Sans vapeur, beaucoup d’eau du dessus et du dessous, 200 pas.",
+            "reads": "Reiter, 2005 : sans vapeur dans l’air mais avec de l’eau venue de hors du plan, des plaquettes se forment, d’autant plus vite qu’il y en a.",
+            "why": "Vérifie la grille et le gel. À la main : à 0,05 par pas, un anneau est plein après 20 pas, dix le sont après 200, donc 1 + 3 · 10 · 11 = 331 cellules. Exact."
+          },
+          "water": {
+            "title": "Aucune eau ne se perd",
+            "setting": "Vapeur 0,4, peu d’eau du dessus et du dessous, 60 pas.",
+            "reads": "Li et Schaposnik, 2015 : chaque cellule donne une part égale à ses six voisines et en reçoit autant de chacune ; au total, la vapeur est conservée.",
+            "why": "Vérifie la répartition : ce que contiennent la glace et les cellules de son bord doit manquer à l’air ou être venu du dessus et du dessous. Les deux côtés donnent 55,0 cellules de glace ; un millionième est admis, car chaque cellule arrondit vers le bas.",
+            "step": "Le bilan est dressé ici : le premier grain moins l’air dont il prend la place, plus la vapeur manquante, plus γ pour chaque cellule du bord à chaque pas. Après 60 pas, rien de mesurable n’a encore changé au bord de l’air."
+          },
+          "corner": {
+            "title": "Un coin reçoit 2,27 fois autant",
+            "setting": "Une plaquette dont les coins sont à huit cellules du centre ; sa vapeur est montrée sous « Le tour ».",
+            "reads": "Libbrecht, 2019 : les six coins d’une plaquette mince dépassent dans l’air humide, la vapeur s’y dépose de préférence, et ils dépassent encore plus. Les poids sont ceux de Reiter.",
+            "why": "Vérifie la vapeur au repos autour de la plaquette par un second calcul qui ne résout qu’un douzième de la surface. Égaux aux arrondis près.",
+            "step": "La source ne donne pas de chiffre. Ici, chaque cellule est la moyenne de ses voisines, zéro à la plaquette et pleine à 40 cellules ; on compare le coin au milieu du côté."
+          },
+          "alike": {
+            "title": "Six fois la même glace",
+            "setting": "Vapeur 0,8, peu d’eau du dessus et du dessous, 95 pas.",
+            "reads": "Li et Schaposnik, 2015 : à cause de la symétrie d’ordre six, ils ne regardent qu’un douzième des cellules.",
+            "why": "Vérifie que le calcul ne favorise aucune direction : tournée de 60°, chaque cellule de glace retombe sur de la glace. Exact, car on compte en nombres entiers."
+          }
+        }
+      },
+      "symbols": {
+        "snowflake_w1": "eau d’une cellule à côté du grain après un pas",
+        "snowflake_beta": "vapeur dans chaque cellule d’air au départ",
+        "snowflake_gamma": "eau du dessus et du dessous par pas",
+        "snowflake_N": "nombre de cellules de glace",
+        "snowflake_n": "nombre d’anneaux pleins autour du grain",
+        "snowflake_t": "nombre de pas",
+        "snowflake_w": "eau d’une cellule de glace ou contre la glace",
+        "snowflake_u": "vapeur dans une cellule maintenant",
+        "snowflake_Z": "cellules du bord, additionnées sur tous les pas",
+        "snowflake_ac": "vapeur que reçoit par pas la cellule du coin",
+        "snowflake_am": "vapeur que reçoit la cellule au milieu du côté",
+        "snowflake_ui": "vapeur au repos dans les six cellules voisines",
+        "snowflake_g": "part de la glace présente six fois",
+        "snowflake_N6": "cellules de glace qui retombent sur de la glace à chaque tour de 60°"
+      }
+    }
+  }
+}

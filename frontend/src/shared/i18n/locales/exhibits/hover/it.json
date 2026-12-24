@@ -1,0 +1,209 @@
+{
+  "experiments": {
+    "hover": {
+      "at": {
+        "table": "Un tavolo il cui piano è pieno di sottili fori. Sotto, un ventilatore spinge aria in una cassa, e l’aria sale dai fori. Sopra si posano dei dischi: di carta, di plastica, di metallo.",
+        "lift": "Alcuni si sollevano e fluttuano su un sottile cuscino d’aria; altri restano appoggiati. Non conta il peso, ma il peso per superficie.",
+        "glide": "Spinto, un disco che fluttua scivola lontano, come se non ci fosse attrito. Accanto, lo stesso disco giace su un tavolo senz’aria: si ferma dopo un breve tratto."
+      },
+      "view_lane": "Le due piste viste dall’alto: il disco sul tavolo ad aria e sul tavolo senz’aria",
+      "view_side": "Sezione del tavolo e del disco, sotto la pressione sotto il disco",
+      "view_trick": "Le forze che frenano il disco da hockey in funzione della velocità",
+      "lane": {
+        "air": "con aria",
+        "lies": "con aria – appoggiato",
+        "bare": "senz’aria"
+      },
+      "side": {
+        "box": "cassa d’aria {{pa}} Pa",
+        "gap": "a {{h}} mm (esagerato)",
+        "lies": "appoggiato al tavolo",
+        "chart": "pressione sotto il disco",
+        "table": "cassa {{pa}} Pa",
+        "table_above": "cassa {{pa}} Pa ↑",
+        "need": "necessaria {{pa}} Pa"
+      },
+      "play": {
+        "title": "Dischi sul tavolo ad aria",
+        "hint": "Scegliete un disco o costruitene uno, regolate il ventilatore e spingete: sopra scivola sul cuscino d’aria, sotto lo stesso disco striscia sul tavolo senz’aria.",
+        "push": "Spingere",
+        "object": "Disco",
+        "objects": {
+          "paper": "Carta",
+          "puck": "Disco da hockey",
+          "coin": "Moneta"
+        },
+        "caption_lane": "Dall’alto: sopra sul tavolo ad aria, sotto sul tavolo senz’aria, entrambi spinti allo stesso modo. L’immagine segue il disco che fluttua; le tacche sono ogni mezzo metro.",
+        "caption_side": "In sezione: l’aria passa dalla cassa attraverso i fori sotto il disco ed esce dal bordo; la fessura è molto esagerata. Sotto, la pressione attraverso il disco (area), la pressione nella cassa (tratteggiata) e quella che serve in media al disco (punteggiata).",
+        "diameter": "Diametro",
+        "diameter_hint": "La tacca è il disco da hockey, 6 cm.",
+        "mass": "Massa",
+        "mass_hint": "La tacca è il disco da hockey, 15 g. Il foglio di carta rotondo, 28 cm, pesa 4,9 g.",
+        "thickness": "Spessore",
+        "thickness_hint": "Lo sente solo l’aria davanti al bordo: più spesso è il disco, più quell’aria lo frena.",
+        "supply": "Pressione nella cassa d’aria",
+        "supply_hint": "Il tavolo non può creare più pressione sotto nessun disco. La tacca mostra ciò che serve al disco: il suo peso diviso la sua superficie.",
+        "speed_push": "Spinta",
+        "push_hint": "La velocità con cui parte il disco. La tacca è 1 m/s.",
+        "status": {
+          "floats": "Il disco fluttua a {{gap}} mm: gli servono {{need}} Pa, il tavolo dà fino a {{supply}} Pa.",
+          "lies": "Troppo pesante per questo tavolo: al disco servono {{need}} Pa, il tavolo ne dà solo {{supply}}. Resta appoggiato e striscia come senz’aria."
+        }
+      },
+      "figures": {
+        "need": "Pressione necessaria",
+        "gap": "Altezza di volo",
+        "flow": "Aria sotto",
+        "rim": "Aria al bordo",
+        "x": "Percorso",
+        "v": "Velocità",
+        "slide": "Senz’aria",
+        "glide": "Scivolata intera",
+        "tau": "Costante di tempo",
+        "shorter": "Più corta con l’impulso dell’aria, al massimo"
+      },
+      "answer": {
+        "glides": "Spinto a {{push}} m/s, il disco scivola {{glide}} m sul cuscino d’aria, su un tavolo piano senza fine; senz’aria striscia {{slide}} cm, {{times}} volte meno. La distanza esatta dipende anche dall’aria che il tavolo soffia sotto il disco in moto: se gli togliesse tutto l’impulso che stima Leishman, il percorso sarebbe al massimo del {{shorter}} % più corto.",
+        "lies": "Questo disco non fluttua: gli servono {{need}} Pa, più di quanto dia il tavolo. Striscia per {{slide}} cm, come sul tavolo senz’aria."
+      },
+      "model": {
+        "intro": "Che cosa regge: l’aria sotto il disco preme su tutta la sua superficie. Il disco fluttua quando questa pressione ne regge in media il peso, come sotto un hovercraft (Leishman). Sotto di lui non può formarsi più pressione di quella che c’è nella cassa d’aria del tavolo.",
+        "lift": "La pressione media sotto il disco è il suo peso diviso la sua superficie; può fluttuare solo se è minore della pressione nella cassa.",
+        "lift_numbers": "Conta solo il peso per superficie: la carta da ufficio da 80 g/m² richiede 0,78 Pa, comunque grande sia il foglio. Il disco da hockey della pagina, 6 cm e 15 g, richiede 52,0 Pa, la moneta, 31 mm e 13 g, 169 Pa: con 150 Pa nella cassa resta appoggiata, con 300 Pa fluttua a 0,10 mm.",
+        "feed_intro": "Da dove viene l’aria: ogni foro lascia passare l’aria come un orifizio, spinta dalla differenza tra la pressione della cassa e quella sotto il disco. I fori sono di 1,5 mm e distano 25 mm (supposto): lo 0,28 % del piano è foro. Il coefficiente d’efflusso di un orifizio a spigolo vivo è 0,61.",
+        "feed": "Quanta aria arriva sotto il disco per metro quadrato e secondo: la quota di foro per il coefficiente d’efflusso per la velocità che la differenza di pressione dà all’aria. La pressione sotto il disco è presa alla sua media.",
+        "gap_intro": "A che altezza fluttua: tutta l’aria deve uscire sotto il bordo, da una fessura alta h. Due perdite in fila tengono la pressione: l’attrito nel sottile velo e la velocità con cui l’aria esce dal bordo. Nel velo l’aria scorre verso l’esterno come tra due piastre (flusso di Poiseuille piano).",
+        "profile": "Attraverso l’anello di raggio r deve passare tutta l’aria che entra al suo interno; tra due piastre ciò richiede un gradiente di pressione che cala con il cubo della fessura. Così la pressione sale dal bordo al centro come una parabola.",
+        "gap": "In media sul disco: la pressione che richiede l’uscita al bordo (Bernoulli) e la pressione media del velo reggono insieme il disco. Ciò fissa h.",
+        "gap_numbers": "Sotto il disco da hockey su 150 Pa entrano 2,2 cm/s d’aria, 3,7 litri al minuto; fluttua a 0,22 mm. Il velo regge il 97 % della pressione, l’aria esce a 1,5 m/s e sotto il centro ci sono 103 Pa. La carta fluttua a 3,0 mm, il suo velo regge il 69 %.",
+        "glide_intro": "La scivolata: il disco trascina l’aria della fessura, che aderisce al tavolo. Nel sottile velo la velocità cresce uniformemente da zero alla sua (flusso di Couette), e lo sforzo di taglio è la viscosità dell’aria per la velocità diviso la fessura. Davanti al suo bordo sposta l’aria come ogni corpo tozzo (coefficiente di resistenza circa 1).",
+        "drag": "La forza frenante: il velo su tutta la superficie, che cresce con la velocità, e l’aria davanti al bordo, che cresce con il quadrato della velocità.",
+        "slide": "Senz’aria il disco poggia sul tavolo e striscia con attrito radente, che non dipende dalla velocità (coefficiente 0,3, supposto); dopo questa distanza si ferma.",
+        "glide_numbers": "Il disco da hockey, spinto a 1 m/s, scivola per 47,5 m, su un tavolo piano senza fine; dopo 116 s ha ancora un decimo della sua velocità. Senz’aria si ferma dopo 17 cm, in 0,34 s. A 1,3 m/s l’aria davanti al suo bordo lo frena quanto il velo; da 3 m/s scivola per 99,6 m, 2,1 volte più lontano che da 1 m/s."
+      },
+      "computed": {
+        "system": "Il modello ha due parti. L’altezza di volo segue da un’equazione nella sola h, senza tempo: entrambe le perdite calano al crescere di h, quindi c’è una sola soluzione; la pagina la trova per bisezione, finché l’intervallo non si può più dimezzare. La scivolata è un’equazione differenziale del primo ordine per la velocità:",
+        "ode": "La massa per l’accelerazione è la forza frenante, una parte proporzionale alla velocità (k = μA/h), una al suo quadrato (c = ρ·c_d·D·H/2). Con 1/v al posto di v l’equazione diventa lineare e si risolve in forma chiusa; il percorso è l’integrale della velocità.",
+        "solved": "Nulla viene simulato passo per passo: ogni fotogramma mette il tempo dalla spinta nella formula chiusa. Senza l’aria davanti al bordo sarebbe un esponenziale con costante di tempo τ = m/k, 64 s per il disco da hockey, e il percorso v₀·τ.",
+        "left_out": "Escluso: l’aria che il tavolo soffia sotto il disco in moto va portata alla sua velocità; Leishman stima questa resistenza di quantità di moto di un hovercraft al massimo in ṁ·v. Per il disco da hockey il percorso sarebbe al massimo del 20 % più corto, per la carta leggera e grande con il suo forte flusso d’aria dell’84 %: lì la cifra della pagina è troppo grande. Esclusi anche i fori uno per uno (l’aria è distribuita uniformemente; un disco sopra pochi fori è alimentato in modo disuguale), una pressione sotto il centro superiore a quella della cassa (dove i fori danno allora meno), un tavolo inclinato (una pendenza di 1,6 mm al metro tira il disco tanto quanto il suo velo lo frena a 1 m/s), un disco che si inclina o ruota, le sponde alle estremità e la spinta dell’aria sul disco."
+      },
+      "sweet": {
+        "trick": "Il trucco: il cuscino d’aria scambia l’attrito con la viscosità dell’aria. L’attrito radente frena ugualmente a ogni velocità; il velo d’aria frena in proporzione alla velocità, e l’aria è pochissimo viscosa. Più il disco rallenta, meno viene frenato: per il calcolo non si ferma mai del tutto.",
+        "numbers": "Per il disco da hockey, a 1 m/s sono 0,41 mN contro 44 mN di attrito, 106 volte meno; a 1 cm/s oltre 18 000 volte meno."
+      },
+      "trick": {
+        "caption": "Le forze che frenano il disco da hockey su 150 Pa in funzione della velocità, entrambi gli assi logaritmici: l’attrito senz’aria (orizzontale), il velo (con la velocità), l’aria davanti al bordo (con il quadrato della velocità) e i due insieme. Tratteggiata la distanza a 1 m/s.",
+        "friction": "attrito",
+        "film": "velo",
+        "front": "aria davanti",
+        "total": "insieme",
+        "axis_speed": "velocità in m/s",
+        "axis_force": "forza in N"
+      },
+      "symbols": {
+        "p": "pressione media sotto il disco, oltre quella ambiente",
+        "m": "massa del disco",
+        "g": "accelerazione di gravità",
+        "A": "superficie del disco",
+        "ps": "pressione nella cassa d’aria del tavolo",
+        "D": "diametro del disco",
+        "q": "aria che arriva sotto il disco per metro quadrato e secondo",
+        "phi": "quota del piano che è foro",
+        "Cd": "coefficiente d’efflusso di un foro",
+        "rho": "densità dell’aria, 1,2041 kg/m³ a 20 °C",
+        "d": "diametro di un foro",
+        "s": "distanza tra i fori",
+        "r": "distanza dal centro del disco",
+        "R": "raggio del disco",
+        "mu": "viscosità dell’aria, 18,2 µPa·s a 20 °C",
+        "h": "altezza della fessura sotto il disco",
+        "V": "velocità dell’aria all’uscita dal bordo",
+        "Q": "flusso d’aria totale sotto il disco",
+        "F": "forza frenante",
+        "v": "velocità del disco",
+        "cd": "coefficiente di resistenza del bordo, 1",
+        "H": "spessore del disco",
+        "d0": "distanza fino all’arresto senz’aria",
+        "v0": "velocità alla spinta",
+        "muk": "coefficiente d’attrito radente, 0,3",
+        "k": "forza frenante del velo per velocità, μA/h",
+        "c": "forza frenante dell’aria davanti per velocità al quadrato",
+        "x": "percorso dalla spinta",
+        "t": "tempo dalla spinta",
+        "E": "quota della velocità che lascerebbe il velo da solo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hover": {
+          "coin": {
+            "title": "La moneta: servono 168,91 Pa",
+            "setting": "La moneta della pagina, 31 mm e 13 g, sul tavolo a 150 Pa.",
+            "reads": "Sotto un hovercraft la differenza di pressione sull’area efficace del cuscino ne regge il peso: Δp_c = W/A_c = W/(π·R_c²).",
+            "why": "Verifica la pressione che la pagina attribuisce a un disco. A mano: 0,013 kg · 9,80665 m/s² / (π · (0,0155 m)²) = 168,91 Pa, più dei 150 Pa della cassa: la moneta resta appoggiata."
+          },
+          "paper": {
+            "title": "Un foglio di carta: 0,78453 Pa",
+            "setting": "Il foglio rotondo di carta da ufficio della pagina, 28 cm, 80 g/m², sul tavolo a 150 Pa.",
+            "reads": "La comune carta da ufficio ha 80 g/m², quindi un foglio A4, un sedicesimo di metro quadrato, pesa 5 g. La pressione che regge un hovercraft è il suo peso diviso l’area del cuscino.",
+            "why": "Verifica che conti solo il peso per superficie. A mano: 0,080 kg/m² · 9,80665 m/s² = 0,78453 Pa, meno di un pascal, comunque grande sia il foglio."
+          },
+          "feed": {
+            "title": "Aria sotto il disco da hockey: 2,20 cm/s",
+            "setting": "Il disco da hockey della pagina, 6 cm e 15 g, sul tavolo a 150 Pa.",
+            "reads": "Il coefficiente d’efflusso è il rapporto tra la portata reale e quella ideale: C_d = ṁ/(A·√(2ρΔP)). Gli orifizi a spigolo vivo hanno coefficienti di circa 0,6–0,63. A 20 °C e 101,325 kPa l’aria secca ha una densità di 1,2041 kg/m³.",
+            "why": "Verifica quanta aria i fori lasciano passare sotto il disco. A mano, foro per foro: 0,61 · π · (0,75 mm)² · √(2 · 97,97 Pa / 1,2041 kg/m³) per foro, uno ogni (25 mm)²: 2,20 cm/s, cioè 2,20 cm³ al secondo su ogni centimetro quadrato."
+          },
+          "film": {
+            "title": "Il velo sotto il disco da hockey: 0,2202 mm",
+            "setting": "Il disco da hockey della pagina sul tavolo a 150 Pa.",
+            "reads": "Tra due piastre parallele infinitamente lunghe a distanza h, un gradiente di pressione costante G fa passare Q = G·h³/(12μ) per metro di larghezza. Al bordo di un hovercraft l’aria esce a V_c = √(2Δp_c/ρ) (Bernoulli). La viscosità dell’aria è 2,791·10⁻⁷·T^0,7355 Pa·s, T in kelvin.",
+            "why": "Verifica l’altezza di volo della pagina con un calcolo a mano: anello per anello, 4000 anelli, il gradiente del flusso di Poiseuille piano sommato dal bordo al centro e mediato sull’area, più l’uscita al bordo; poi h dimezzato finché la pressione regge il disco: 0,2202 mm. La somma differisce dall’integrale di una parte su 10⁸.",
+            "step": "Nessuna fonte calcola il velo sotto un disco. Attraverso l’anello di raggio r deve passare l’aria che entra al suo interno, q·π·r², cioè q·r/2 per metro di contorno; il flusso di Poiseuille piano dà per questo il gradiente G = 12μ·(q·r/2)/h³. Al bordo resta la pressione che richiede l’uscita; velo e uscita sono due perdite in fila e si sommano."
+          },
+          "slide": {
+            "title": "Senz’aria: 0,16995 m",
+            "setting": "Il disco da hockey della pagina sul tavolo senz’aria, spinto a 1 m/s.",
+            "reads": "Lo spazio di frenata da una velocità iniziale v segue da W = E: d = v²/(2μg). La maggior parte delle coppie di materiali asciutti ha coefficienti d’attrito tra 0,3 e 0,6.",
+            "why": "Verifica il confronto della pagina, il tavolo senz’aria. A mano: (1 m/s)² / (2 · 0,3 · 9,80665 m/s²) = 0,16995 m."
+          },
+          "glide": {
+            "title": "Da 3 m/s: 99,58 m",
+            "setting": "Il disco da hockey della pagina sul tavolo a 150 Pa, spinto a 3 m/s.",
+            "reads": "Nel flusso di Couette lo sforzo di taglio è ovunque lo stesso: la viscosità per U/h. L’equazione della resistenza è F_d = ½·ρ·u²·c_d·A, A la proiezione perpendicolare al moto; un corpo tozzo e ruvido ha un c_d di circa 1.",
+            "why": "Verifica la scivolata della pagina con la sua equazione del moto, risolta a mano passo per passo: Runge-Kutta classico con 400 passi per costante di tempo su 60 costanti di tempo, sommando il resto dopo: 99,58 m, 2,1 volte più lontano che da 1 m/s. Si riprende il velo della pagina, 0,22 mm.",
+            "step": "Nessuna fonte dà il moto di un disco che scivola. Lo sforzo di Couette μ·v/h sull’area A e la resistenza ½·ρ·v²·c_d·D·H del bordo sono le forze; per Newton m·dv/dt = −(μA/h)·v − ½·ρ·c_d·D·H·v², e il percorso è l’integrale della velocità."
+          }
+        }
+      },
+      "symbols": {
+        "hover_p": "differenza di pressione sotto il disco",
+        "hover_W": "peso",
+        "hover_Ac": "area efficace del cuscino",
+        "hover_m": "massa del disco",
+        "hover_Rc": "raggio del cuscino",
+        "hover_mA": "massa per superficie della carta",
+        "hover_q": "aria per metro quadrato e secondo sotto il disco",
+        "hover_s": "distanza tra i fori",
+        "hover_Cd": "coefficiente d’efflusso di un foro",
+        "hover_d": "diametro di un foro",
+        "hover_ps": "pressione nella cassa d’aria",
+        "hover_rho": "densità dell’aria",
+        "hover_r": "distanza dal centro",
+        "hover_mu": "viscosità dell’aria",
+        "hover_h": "altezza della fessura",
+        "hover_R": "raggio del disco",
+        "hover_V": "velocità dell’aria al bordo",
+        "hover_d0": "distanza fino all’arresto",
+        "hover_v": "velocità del disco",
+        "hover_muk": "coefficiente d’attrito radente",
+        "hover_t": "tempo",
+        "hover_A": "superficie del disco",
+        "hover_cd": "coefficiente di resistenza del bordo",
+        "hover_D": "diametro del disco",
+        "hover_H": "spessore del disco",
+        "hover_x": "scivolata intera"
+      }
+    }
+  }
+}

@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/front";
 import { ExhibitFrame } from "./exhibit-frame";
 import { FrontBuild, FrontComputed, FrontModel, FrontTrick } from "./front-sections";
 import { FrontView, lengthText, timeText } from "./front-views";
@@ -66,6 +67,7 @@ export function FrontPage() {
   return (
     <ExhibitFrame
       exhibit="front"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.front.at.tank")}</p>

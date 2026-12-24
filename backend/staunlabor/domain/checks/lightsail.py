@@ -10,7 +10,7 @@ size would get 1.78 mN; the share it got, 63 %, is a setting of the page and not
 it is taken from the same measurement.
 
 The two flights are the engine's time loop; the page flies the browser port
-(``simulate/lightsail.ts``), held to this engine by ``engine-cases.json``.
+(``simulate/lightsail.ts``), held to this engine by ``simulate/cases``.
 """
 
 from __future__ import annotations

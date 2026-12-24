@@ -1,0 +1,169 @@
+{
+  "experiments": {
+    "reverb": {
+      "at": {
+        "clap": "You stand in a room and clap once. In the living room it is silent almost at once. In the church the sound hangs in the air for seconds.",
+        "hits": "Sound flies from surface to surface at 343 metres a second. Each one it hits swallows a part. What is left you hear as reverberation.",
+        "question": "Clap, and then fill the church with people. What decides how long it rings?"
+      },
+      "view_hall": "The room from the side with the dots of sound",
+      "view_decay": "How the sound dies away over time",
+      "view_fogg": "Sabine's measurements in the lecture room and the formula",
+      "play": {
+        "title": "A clap in the room",
+        "hint": "Clap and watch the sound fly from surface to surface and grow weaker. Change the size, the linings and the people; then clap again.",
+        "clap": "Clap",
+        "before": "Before the clap",
+        "rooms": "Room",
+        "room_names": {
+          "church": "Church",
+          "fifth": "Church, five times smaller",
+          "hall": "Concert hall, full",
+          "living": "Living room"
+        },
+        "people": "People",
+        "people_hint": "By Sabine's measurements one person in an audience swallows as much as 0.44 m² of open window. Those who find no seat below sit on a gallery.",
+        "cushions": "Cushions",
+        "cushions_hint": "Sabine carried in seat cushions from a theatre. 1 m² of them swallows as much as 0.8 m² of open window.",
+        "length_m": "Length",
+        "width_m": "Width",
+        "height_m": "Height",
+        "walls": "Walls",
+        "ceiling": "Ceiling",
+        "floor": "Floor",
+        "materials": {
+          "brick": "Brick",
+          "plaster": "Plaster on lath",
+          "wood": "Wood",
+          "carpet": "Carpet",
+          "curtain": "Curtain",
+          "felt": "Felt"
+        },
+        "sabine": "reverberation, Sabine",
+        "eyring": "reverberation, Eyring",
+        "dots": "dots died away",
+        "open": "as good as open window",
+        "surface": "all surfaces",
+        "path": "way between two hits",
+        "sound_hint": "A noise around 512 Hz that dies away for as long as Sabine's formula says. In real time only.",
+        "caption": "The room from the side, always drawn as large as it fits; the people show the scale. Each dot is a piece of sound and grows paler the more it has lost. The stronger a surface's colour, the more it swallows.",
+        "status": {
+          "rings": "By Sabine's formula a clap has fallen to a millionth here after {{time}} s. By then the sound has hit a surface about {{hits}} times, {{rate}} times a second.",
+          "empty": "Without the people it would be {{time}} s.",
+          "soft": "Much is swallowed here: Eyring's formula says {{time}} s.",
+          "full": "More is swallowed here than the room has surface: Eyring's formula has no answer."
+        }
+      },
+      "chart": {
+        "level": "Level, dB",
+        "time": "time after the clap",
+        "dots": "Dots",
+        "caption": "How loud it still is. At −60 dB a millionth of the energy is left; reverberation is counted up to there."
+      },
+      "fogg": {
+        "seconds": "Duration, s",
+        "metres": "cushions carried in, m",
+        "read": "Sabine's measurements",
+        "line": "this page's formula",
+        "caption": "Fourteen measurements from the lecture room of 2740 m³. How much the bare room swallows Sabine worked out from the same measurements; the factor 0.161 comes from the speed of sound. The line is off by 8% at most. Sabine timed how long the tone stayed audible, the formula reckons down to a millionth. That is not quite the same, and the line lies a little higher almost everywhere."
+      },
+      "model": {
+        "intro": "The model knows sound only as energy that flies through the room and loses some at every hit. It holds for a single tone, an octave above middle C (512 Hz): for this one Wallace Sabine measured around 1900 how much each material swallows.",
+        "path": "Between two hits sound flies, on average, four times the volume divided by all the surfaces.",
+        "path_numbers": "In this page's church that is 10.6 m, so 32 hits a second. For a lecture room in the Boston library Sabine found 7.8 to 8.0 m; a box of its volume and proportions gives 7.8 m.",
+        "open": "Each surface counts for as much as an open window that lets as much sound out. The people and the cushions are added; where people sit, the floor under them does not count.",
+        "open_numbers": "The empty church has 1896 m² of surface and swallows as much as 66 m² of open window. 200 people add 82 m², more than the whole church.",
+        "sabine": "Reverberation lasts until a millionth of the energy is left (60 dB). It grows with the volume and shrinks with everything that swallows.",
+        "sabine_numbers": "The empty church rings for 12.2 s, with 200 people for 5.5 s.",
+        "eyring": "Sabine reckons as if the energy drained away steadily. In 1930 Carl Eyring counted hits: at each one the share 1 − ᾱ is left. His time is always shorter.",
+        "eyring_numbers": "In the empty church that matters little, 12.0 instead of 12.2 s. In the full concert hall it is 2.0 instead of 2.3 s, in a room all of felt 0.11 instead of 0.22 s.",
+        "real": "Real rooms differ. A later table gives plaster on lath 0.10 at 500 Hz instead of Sabine's 0.034; with it the empty church would ring for less long. For the concert hall in Boston Sabine worked out 2.31 s before it was built; Georgia State University's HyperPhysics pages now give 1.8 s."
+      },
+      "computed": {
+        "why": "Why 4V/S of all things? In a box sound flies in every direction equally often. It hits two walls a distance L apart the more often, the more directly it flies at them; averaged over all directions that is half of c/L.",
+        "rate": "This is how often a second sound hits a surface: the three pairs of walls added up.",
+        "count": "Beside this the page counts, without any formula for the time. Each dot keeps the share 1 − α at every hit. The sound has died away when all the dots together have a millionth left.",
+        "dots": "The dots start from the clap in all directions, fly straight and leave each surface in a random direction, as from a rough wall. 240 are drawn; in rooms that swallow a lot the page reckons with up to ten times as many.",
+        "mixed": "In the empty church they have died away after 12.1 s, as the formulas say. In the full concert hall it is already 1.7 s; chance shifts that by some tenths. There almost only the floor swallows, and the sound is not evenly mixed, as both formulas assume. Mirror-smooth walls would do the opposite: in a calculation for the same empty church the sound stays for 25 s, because some of it flies along the length for a long time.",
+        "left_out": "Not in the model: other pitches, the air, which swallows too in very large rooms and at high pitches, windows, pillars and side aisles, single echoes and the tones of small rooms."
+      },
+      "sweet": {
+        "trick": "A church is hard and large. Those are two different things. What the room is made of decides how many hits the sound survives. How large it is decides how long it takes from one hit to the next.",
+        "numbers": "The empty church and the same church five times smaller both take 395 hits. In the large one they are 31 thousandths of a second apart, in the small one 6.2. That is why one rings for 12.2 s and the other for 2.4 s.",
+        "sabine": "Wallace Sabine found this from 1895 on at Harvard University. At night he measured with an organ pipe and a clock how long a tone stayed audible in a lecture room, and carried in seat cushions from a theatre: without cushions 5.61 s, with 242 metres of them 2.22 s."
+      },
+      "symbols": {
+        "l": "mean way between two hits",
+        "V": "volume of the room",
+        "S": "all surfaces together",
+        "A": "open window that swallows as much",
+        "alpha": "share that surface i swallows",
+        "Si": "size of surface i",
+        "N": "number of people",
+        "K": "area of the cushions",
+        "T": "reverberation time by Sabine",
+        "c": "speed of sound, 343 m/s",
+        "TE": "reverberation time by Eyring",
+        "abar": "mean share a surface swallows",
+        "n": "hits a second",
+        "LWH": "length, width and height",
+        "E": "share of the energy still there",
+        "M": "number of dots",
+        "nk": "hits of dot k up to time t",
+        "akj": "share the surface swallows at hit j"
+      }
+    },
+    "checks": {
+      "cases": {
+        "reverb": {
+          "gewandhaus": {
+            "title": "The Leipzig Gewandhaus: 2.30 s",
+            "setting": "38 × 19 × 15.8 m, plaster on lath, wooden floor, 1597 people.",
+            "reads": "For the Gewandhaus with its audience and orchestra Sabine works out 2.30 s.",
+            "why": "Checks Sabine's formula on a full hall. The page gives 2.33 s: it uses 0.161 instead of the 0.164 Sabine measured, and a box."
+          },
+          "boston": {
+            "title": "Boston, worked out before it was built: 2.31 s",
+            "setting": "39.5 × 22.8 × 20.3 m, walls as of brick (Sabine's plaster on tile swallows as much), plaster ceiling, wooden floor, 2659 people.",
+            "reads": "For the new concert hall in Boston Sabine predicts 2.31 s.",
+            "why": "Checks the same way on a larger hall. The height is chosen so that the volume is right, stage included; the page gives 2.33 s."
+          },
+          "path": {
+            "title": "The way between two hits: 7.8 m",
+            "setting": "23.4 × 11.7 × 7.8 m, empty.",
+            "reads": "From his measurements Sabine infers a mean way of 7.8, 8.0 and 8.0 m.",
+            "why": "Checks the mean way on a room with the volume and proportions of his lecture room. The page gives 7.80 m."
+          },
+          "cube": {
+            "title": "A cube of brick: 10.74 s",
+            "setting": "10 × 10 × 10 m, all brick.",
+            "reads": "The reverberation time is 0.1611 s/m times the volume divided by surface times absorption coefficient.",
+            "why": "Checks the formula on a room of a single material. By hand: 0.1611 · 1000 / (600 · 0.025) = 10.74 s."
+          },
+          "felt": {
+            "title": "A room of felt: 0.112 s",
+            "setting": "10 × 8 × 4 m, all felt.",
+            "reads": "In place of the absorption coefficient a Eyring's formula has the logarithm −ln(1 − a).",
+            "why": "Checks Eyring's time where it is far from Sabine's. By hand: 0.161 · 320 / (304 · 1.514) = 0.112 s."
+          },
+          "twice": {
+            "title": "Twice as large: twice as long",
+            "setting": "20 × 20 × 20 m, all brick.",
+            "reads": "The mean way grows with the room's dimensions; the material stays the same.",
+            "why": "Checks this page's trick. By hand: 2 · 10.74 s = 21.48 s.",
+            "step": "No source writes it like this. Twice the length, width and height give eight times the volume and four times the surface, so twice V/S."
+          }
+        }
+      },
+      "symbols": {
+        "reverb_T": "reverberation time by Sabine",
+        "reverb_V": "volume of the room",
+        "reverb_A": "open window that swallows as much",
+        "reverb_l": "mean way between two hits",
+        "reverb_S": "all surfaces together",
+        "reverb_TE": "reverberation time by Eyring",
+        "reverb_a": "share the surface swallows"
+      }
+    }
+  }
+}

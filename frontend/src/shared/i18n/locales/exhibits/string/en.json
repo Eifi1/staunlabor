@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "string": {
+      "at": {
+        "cord": "A thin elastic cord is fixed at one end to a vibrator that shakes it a little up and down a hundred times a second. You lead the other end over a peg and pull it down by hand.",
+        "loops": "Held slack, the cord only quivers in a blur. Tighten it slowly: at certain pulls it suddenly stands still in one, two, three loops, with quiet nodes between them. The harder you pull, the fewer the loops."
+      },
+      "view": "The cord from the vibrator to the peg: how far it swings, within that the cord as a strobe light shows it, and on the right your hand's pull",
+      "play": {
+        "title": "Pull the cord",
+        "hint": "Pull harder or ease off, and look for the pulls at which the cord stands still in loops.",
+        "calm": "Calm it",
+        "caption": "The shaded band shows how far the cord swings; the line within shows it as a strobe light just off the tone shows it: slowed down. The height is drawn {{times}} times taller.",
+        "pull": "Your hand's pull",
+        "pull_hint": "The force with which you tighten the cord over the peg. The tighter, the faster the waves run.",
+        "tone": "Vibrator's tone",
+        "tone_hint": "How often the vibrator shakes the cord a second; at the exhibit fixed at 100 times.",
+        "widest": "Widest swing",
+        "stroke": "Vibrator's stroke",
+        "speed": "Wave speed",
+        "half_waves": "Half-waves between the ends",
+        "three": "Pull for three loops at {{hz}} Hz"
+      },
+      "chart": {
+        "swing": "Widest swing",
+        "half_waves": "Half-waves between the ends, 2Lf/v",
+        "caption": "The cord's steady swing at the vibrator's tone, over the number of half-waves that fit between the ends: peaks exactly at whole numbers. The line stands at your pull.",
+        "tone": "Vibrator's tone",
+        "tones_hint": "The steady swing over the vibrator's tone, for three pulls, each four times the last: the tones at which the cord stands in loops double."
+      },
+      "change": {
+        "title": "Change the cord",
+        "hint": "Another cord or another vibrator.",
+        "length": "Length",
+        "length_hint": "From the vibrator to the peg.",
+        "density": "Mass per metre",
+        "density_hint": "On a heavier cord the waves run more slowly.",
+        "damping": "Damping",
+        "damping_hint": "The air and the cord together, as one rate: the stronger, the lower and wider the peaks.",
+        "stroke": "Vibrator's stroke",
+        "stroke_hint": "How far the vibrator moves the end of the cord each way.",
+        "f1": "Lowest tone at your pull",
+        "one": "Pull for one loop at {{hz}} Hz",
+        "limit": "A loop's swing at your pull"
+      },
+      "model": {
+        "intro": "The cord obeys the wave equation: each piece is pulled back by its neighbours, the harder the more the cord is curved there. The vibrator moves one end, the peg holds the other.",
+        "wave": "Mass times acceleration, plus a little damping, equals pull times curvature. At the vibrator the cord moves with it; at the peg it stands.",
+        "tones": "The cord's own tones: exactly n half-waves fit between the ends (Mersenne's laws). At a fixed vibrator tone, n loops therefore belong to one pull: four times as tight gives half as many loops.",
+        "transfer": "The transfer function from the vibrator to the point x. At s = iΩ its magnitude gives the steady swing; its poles are the cord's modes, each damped by γ/2.",
+        "peak": "Right at one of its own tones the cord swings about this far in every loop; in between, hardly further than the vibrator itself."
+      },
+      "symbols": {
+        "y": "The cord's displacement",
+        "x": "Place along the cord, from the vibrator",
+        "t": "Time",
+        "mu": "The cord's mass per metre",
+        "gamma": "Damping, the air and the cord together",
+        "tension": "Your hand's pull",
+        "a": "The vibrator's stroke",
+        "omega": "The vibrator's angular frequency",
+        "l": "Length from the vibrator to the peg",
+        "fn": "The n-th tone of its own",
+        "n": "Number of loops",
+        "v": "Wave speed",
+        "tn": "Pull for n loops",
+        "f": "The vibrator's tone",
+        "g": "Transfer function from the vibrator to the point x",
+        "s": "Complex frequency of the Laplace transform",
+        "kappa": "Complex wavenumber",
+        "sn": "Poles: the damped modes",
+        "omegan": "Angular frequency of the n-th tone",
+        "peak": "Swing in a loop",
+        "theta": "The vibrator's phase",
+        "qn": "Swing of the n-th mode"
+      },
+      "sweet": {
+        "trick": "The trick: the vibrator sends a wave off; it runs to the peg, is thrown back, runs back and is thrown back again at the vibrator, over and over. Only when a whole number of half-waves fits between the ends does every returning wave arrive in step with the new ones, and all of them add up to a standing pattern. Otherwise they mostly cancel.",
+        "numbers": "At 100 Hz the cord stands in one loop at 20 N, in two at 5 N, in three at 2.22 N. One loop then swings 67 mm, three loops 22 mm each, eleven times as far as the vibrator. At 3.2 N, two and a half half-waves, it swings nowhere further than the vibrator itself: 2 mm.",
+        "pull": "Pulling harder makes the waves faster and longer, and fewer loops fit in: four times the pull doubles the tones. That is how a guitar is tuned."
+      },
+      "computed": {
+        "system": "The page splits the cord into the straight line the vibrator sets and 40 modes. Each is a damped oscillator the vibrator drives; the page solves each one exactly frame by frame, the tone held through the frame. It is computed in your browser, with the same formulas as the site's engine.",
+        "modes": "The cord as a sum: the straight line from the vibrator to the peg and 40 modes, each a damped, driven oscillator.",
+        "drawing": "A cord swinging a hundred times a second cannot be shown frame by frame on a screen. So the drawing shows what the eye sees: the band between its two outermost positions, and within it the cord as a strobe light just off the tone shows it.",
+        "left_out": "Left out: that an elastic cord stretches and thins as it is pulled; its stiffness; swings so wide that the pull changes along the cord; the vibrator's give; swings out of the drawing's plane."
+      }
+    },
+    "checks": {
+      "cases": {
+        "string": {
+          "fundamental": {
+            "title": "The lowest tone",
+            "setting": "The page's cord pulled with 3 N; the vibrator's tone where the cord swings widest.",
+            "reads": "A string's lowest tone has its two ends as nodes: the length is half a wave, f = v/(2L) with v = √(T/μ).",
+            "why": "Checks where the page makes the cord swing widest: at 38.72 Hz, where the formula says 38.73 Hz. The damping moves the peak down by 0.03 %."
+          },
+          "third": {
+            "title": "The third tone",
+            "setting": "The same cord, the same pull; the tone near the third tone of its own.",
+            "reads": "The n-th tone has n half-waves between the ends: fₙ = n/(2L)·√(T/μ).",
+            "why": "Checks the higher tones: the peak lies at 116.19 Hz, three times the lowest tone."
+          },
+          "pull": {
+            "title": "The pull for three loops",
+            "setting": "The vibrator at 100 Hz; the pull where the cord swings widest, as you look for it on the cord.",
+            "reads": "The same formula solved for the pull: T = μ·(2Lf/n)².",
+            "why": "Checks what counts at the exhibit: the pulling. The peak lies at 2.2228 N, the formula says 2.2222 N. It lies a little higher because with the pull the waves also get faster and the loops wider.",
+            "step": "The source gives fₙ = n/(2L)·√(T/μ). Squared and solved for T: T = μ·(2Lfₙ/n)²."
+          },
+          "loops": {
+            "title": "Three loops, four nodes",
+            "setting": "The vibrator at 100 Hz, the cord pulled with the formula's pull for three loops.",
+            "reads": "A standing wave between two fixed ends has n + 1 nodes, the ends included, and n antinodes.",
+            "why": "Checks the pattern itself: the page counts the loops along the cord and finds three."
+          },
+          "speed": {
+            "title": "The wave's speed",
+            "setting": "The cord pulled with 3 N, the vibrator at 100 Hz, between two tones of its own.",
+            "reads": "Two nodes lie half a wave apart, and a wave runs one wavelength in one swing: v = λf = 2·d·f. The source says v = √(T/μ).",
+            "why": "Checks the speed at the nodes the page finds, even where the cord stands in no pattern: 77.45 m/s instead of 77.46 m/s; the damping shifts the nodes by 0.01 %.",
+            "step": "The first source gives v = √(T/μ), the second v = λf, the third the distance between two nodes, λ/2. So v = 2·d·f, d the distance between the two nodes nearest the peg."
+          },
+          "settled": {
+            "title": "The settled loop",
+            "setting": "The vibrator at 100 Hz, the pull for three loops; the cord from rest, computed frame by frame for five seconds.",
+            "reads": "The source's wave equation with damping, driven at one end and held at the other: Y(x) = A·sin(κ(L − x))/sin(κL) with κ² = (Ω² − iγΩ)·μ/T.",
+            "why": "Checks the page's time loop against the solution by hand: in the middle of the cord it swings 22.215 mm after five seconds, to 10⁻⁷ what the formula says.",
+            "step": "The source gives the wave equation μ·∂²y/∂t² = T·∂²y/∂x²; damping adds μγ·∂y/∂t. With y = Im[Y(x)·e^(iΩt)] it becomes Y'' = −κ²·Y; the solution that is A at the vibrator and nought at the peg is the one above."
+          }
+        }
+      },
+      "symbols": {
+        "string_f": "The string's lowest tone",
+        "string_fn": "The string's n-th tone",
+        "string_v": "Wave speed",
+        "string_L": "Length from the vibrator to the peg",
+        "string_T": "Pull on the cord",
+        "string_mu": "The cord's mass per metre",
+        "string_n": "Number of loops",
+        "string_drive": "The vibrator's tone",
+        "string_nodes": "Number of nodes, the ends included",
+        "string_loops": "Number of loops",
+        "string_lambda": "Wavelength",
+        "string_d": "Distance between two nodes",
+        "string_Y": "Steady swing at the point x, complex",
+        "string_x": "Place along the cord, from the vibrator",
+        "string_A": "The vibrator's stroke",
+        "string_kappa": "Complex wavenumber",
+        "string_Omega": "The vibrator's angular frequency",
+        "string_gamma": "Damping"
+      }
+    }
+  }
+}

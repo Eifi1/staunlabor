@@ -1,0 +1,205 @@
+{
+  "experiments": {
+    "sandpile": {
+      "at": {
+        "heap": "Du sable coule sur un tas. Celui-ci devient plus haut et plus large, mais pas plus raide : là où le flanc est trop raide, un peu de sable glisse, ou beaucoup.",
+        "play": "Ici, c’est vous qui versez. Faites le tas petit et grand, sec et mouillé, et comparez sa pente. La seconde image est un modèle simple, fait de cases. Un grain y tombe après l’autre, et chacun déclenche un glissement ou aucun."
+      },
+      "view_heap": "Un tas de sable en coupe, avec l’angle à son pied",
+      "view_slope": "La plus forte pente du tas selon sa hauteur, sec et tel qu’il est réglé",
+      "view_trick": "Un petit et un grand bloc sur le même flanc, chacun avec la traction vers le bas et le frottement",
+      "view_grid": "Une grille de cases vue d’en haut, chacune avec zéro à trois grains",
+      "view_level": "Combien de grains une case contient en moyenne pendant qu’ils tombent",
+      "view_sizes": "Combien de fois reviennent les glissements de chaque taille, sur des axes logarithmiques",
+      "scene": {
+        "high": "Hauteur {{height}}",
+        "in_cell": "grains dans la case",
+        "last_slide": "dernier glissement"
+      },
+      "chart": {
+        "axis_slope": "pente",
+        "axis_height": "hauteur du tas",
+        "dry": "sec",
+        "caption_slope": "La plus forte pente à laquelle le tas tient, selon sa hauteur. Trait plein : votre sable ; tirets : le même sable, sec. 90° veut dire qu’il tient comme un mur.",
+        "axis_level": "grains par case",
+        "axis_grains": "grains tombés",
+        "endless": "grille sans fin",
+        "caption_level": "À quel point la grille est pleine, grain après grain. Teinté : à partir d’ici, les glissements sont comptés.",
+        "axis_share": "part des glissements",
+        "axis_size": "taille : combien de fois une case bascule",
+        "not_yet": "Aucun glissement compté pour l’instant.",
+        "caption_sizes": "Combien de fois reviennent les glissements de chaque taille, les deux axes logarithmiques. On compte dès que la grille est pleine. La droite apparaît après 1000 glissements ; elle suit les points jusqu’à un quart des cases."
+      },
+      "trick": {
+        "pull": "traction vers le bas",
+        "grip": "frottement maximal",
+        "caption": "Deux blocs de sable sur un flanc de 34°, le grand quatre fois plus lourd. Sur chacun, la traction et le frottement maximal sont de même longueur : les deux tiennent tout juste."
+      },
+      "play": {
+        "title": "Verser jusqu’à ce que ça glisse",
+        "hint_heap": "Laissez couler le sable, ou réglez vous-même la hauteur. Mouillez-le ensuite.",
+        "hint_grid": "Remplissez la grille, puis ajoutez des grains un à un.",
+        "view": "Ce que vous voyez",
+        "view_heap": "Tas",
+        "view_grid": "Grille",
+        "wet_it": "Mouiller",
+        "dry_it": "Sécher",
+        "one": "+1 grain",
+        "thousand": "+1000 grains",
+        "fill": "Remplir",
+        "height": "Hauteur du tas",
+        "grip": "Prise de l’eau",
+        "grip_hint": "Avec quelle force l’eau retient les grains ensemble, quel que soit le poids du sable au-dessus. 0, c’est sec ; le repère : 600 Pa, mesurés dans un sable mouillé.",
+        "repose": "Angle de repos, à sec",
+        "repose_hint": "La pente que prend la matière sèche. Le repère : 34°, le sable sec. Le blé est à 27°, la pierre concassée à 45°.",
+        "caption_heap": "Le tas en coupe. En tirets : le même sable, à la moitié et au quart de la hauteur, dès 2 cm. L’échelle change avec la hauteur ; la barre en bas à droite dit comment. On verse de plus en plus vite.",
+        "caption_grid": "La grille vue d’en haut : plus la couleur est forte, plus il y a de grains. D’une autre couleur, les cases qui ont basculé au dernier grain.",
+        "slope": "Pente",
+        "friction": "Coefficient de frottement µ",
+        "width": "Largeur au pied",
+        "width_note": "pour un mur, au choix",
+        "sand": "Quantité de sable",
+        "upright": "Tient comme un mur jusqu’à",
+        "side": "Cases",
+        "since_full": "Compté depuis que la grille est pleine",
+        "level": "Grains par case",
+        "level_note": "grille sans fin : {{endless}}",
+        "mean": "Basculements par grain",
+        "mean_note": "calculé : {{mean}}",
+        "largest": "Plus grand glissement",
+        "none": "Grains sans glissement",
+        "tau": "Chute de la droite τ",
+        "tau_note": "grille sans fin : {{endless}}",
+        "status": {
+          "growing_dry": "Le tas grandit. Son flanc reste à {{slope}}°.",
+          "growing_wet": "Le tas grandit, et son flanc s’aplatit en même temps.",
+          "growing_wall": "L’eau retient encore le sable comme un mur.",
+          "dry": "Sec : {{height}} de haut, {{width}} de large, {{slope}}° de pente. Deux fois plus haut, il ne serait pas plus raide.",
+          "wet": "Mouillé : {{height}} de haut et {{slope}}° de pente ; sec, ce serait {{dry}}°. Plus il est haut, plus il est plat.",
+          "hardly": "Mouillé, mais à {{height}} de hauteur cela n’aide presque plus : {{slope}}°, comme à sec.",
+          "wall": "Mouillé : jusqu’à {{upright}} de hauteur, ce sable tient comme un mur dans le modèle. Le vôtre fait {{height}} de haut.",
+          "raining": "Les grains tombent, chacun sur une case au hasard.",
+          "empty": "La grille est vide. Laissez tomber des grains.",
+          "still": "Le dernier grain n’a rien déclenché.",
+          "slide": "Le dernier glissement : basculements {{size}}, cases touchées {{cells}}, tours {{sweeps}}, passés par-dessus le bord {{lost}}.",
+          "example": "L’exemple de Dhar : 4 cases sur 4, un grain dans la deuxième ligne, troisième colonne.",
+          "fallen": "Grains tombés : {{grains}}, en moyenne {{level}} par case.",
+          "full": "Pleine : en moyenne, il en tombe par-dessus le bord autant qu’il en arrive."
+        }
+      },
+      "model": {
+        "intro": "Sur un flanc, le poids du sable fait deux choses : il le tire vers le bas et il le presse contre ce qui est dessous. C’est seulement parce qu’il est pressé que le frottement le retient. Les deux croissent de la même façon avec le poids. Peu importe donc combien de sable il y a là : seule compte la pente.",
+        "friction": "À gauche, la traction vers le bas ; à droite, le frottement maximal. La masse m est des deux côtés et s’élimine. La couche tient jusqu’à l’angle φ, l’angle de repos ; sa tangente est le coefficient de frottement µ.",
+        "friction_numbers": "Une table donne 34° pour le sable sec, soit µ = 0,67. Le blé est plus plat, à 27°, la pierre concassée plus raide, à 45°. Cela dépend des grains, pas de leur nombre.",
+        "cone": "La largeur et la quantité de sable d’un tas aussi raide tout autour qu’il peut l’être dans le modèle : un cône.",
+        "cone_numbers": "Un demi-mètre de sable sec fait 1,48 m de large au pied, un mètre 2,97 m. La pente est la même, mais il faut huit fois plus de sable.",
+        "wet_intro": "Un peu d’eau entre les grains les retient ensemble comme par de petits ponts. Cette prise ne croît pas avec le poids. Dans un petit tas elle compte beaucoup, dans un grand, peu.",
+        "wet": "La plus forte pente du sable mouillé d’après Halsey et Levine (1998). Au frottement s’ajoute κ, la prise de l’eau c face à la pression du tas. La profondeur à laquelle le sable cède est un choix de cette page : h·cos θ, du milieu du pied perpendiculairement au flanc.",
+        "wall": "En dessous de cette hauteur, l’équation n’a pas de solution, et dans le modèle le sable tient comme un mur. La même hauteur découle de la pression au pied d’une colonne libre.",
+        "wet_numbers": "Dans une expérience, la prise a atteint environ 600 Pa dans du sable mouillé. Avec cette valeur et 34°, le sable tient ici comme un mur jusqu’à 14 cm. À 20 cm de hauteur, ce sont encore 48°, à un demi-mètre 39°, à un mètre 36°, à dix mètres 34,2°, presque comme à sec. Pour les châteaux de sable, on tasse le sable ; ce modèle n’en tient pas compte.",
+        "grid_intro": "Et pourquoi glisse-t-il tantôt peu, tantôt beaucoup ? En 1987, Per Bak, Chao Tang et Kurt Wiesenfeld en ont proposé un modèle qui ne fait que compter. Des grains tombent un à un sur des cases au hasard d’une grille.",
+        "rule": "La seule règle : si une case i contient quatre grains, elle bascule et en donne un à chacune de ses quatre voisines j. Cela peut faire basculer celles-ci à leur tour, et ainsi de suite jusqu’à ce que tout soit calme. Au bord, les grains tombent dehors. L’ordre est indifférent : à la fin, tout est disposé de la même façon.",
+        "grid_numbers": "Une grille de 30 cases sur 30 se remplit jusqu’à ce qu’il y ait en moyenne 2,08 grains par case. À la longue, elle ne se remplit pas plus, tout comme le tas ne devient pas plus raide. Dès lors, plus de la moitié des grains ne déclenchent rien, mais en moyenne il y a 35,9 basculements par grain, et certains glissements dépassent 1800. Il n’y a pas de taille typique : les glissements de 1, de 2 à 3, de 4 à 7 et ainsi de suite jusqu’à 127 basculements sont à peu près aussi fréquents.",
+        "real": "Le vrai sable ne s’y tient pas. Deepak Dhar fait état d’expériences soigneuses où cette répartition n’est pas apparue. Là, un tas ne commence à glisser que lorsqu’il est plus raide de quelques degrés que la pente où il s’arrête ensuite ; un grand glissement part alors, et presque régulièrement. Dans des tas de riz à grains longs, en revanche, il y a eu des glissements de toutes tailles, sans taille typique. Les cases ne sont pas non plus les hauteurs d’un vrai tas.",
+        "others": "Dans la neige s’ajoute une couche fragile, qui se rompt :"
+      },
+      "computed": {
+        "system": "Aucune équation différentielle ne tourne ici. La pente du tas mouillé est la plus petite solution d’une équation du second degré pour tan θ. Votre navigateur calcule la grille en nombres entiers. Les cases sont tirées par un générateur aléatoire à graine fixe : après chaque remise à zéro, la même suite tombe.",
+        "mean": "Combien de basculements un grain provoque en moyenne, on le sait sans essayer (Dhar) : dans la grille pleine, chaque case donne en moyenne autant de grains qu’elle en reçoit. De ce système d’équations découlent 5,0, 35,9 et 135 pour des côtés de 10, 30 et 60 cases.",
+        "fit": "La droite dans l’image des glissements. Sur des axes logarithmiques, une loi de puissance est une droite, et τ dit à quelle allure elle descend.",
+        "fit_numbers": "Sur 30 cases sur 30, on obtient environ 1 après 20 000 grains comptés. En 1997, Lübeck et Usadel ont extrapolé de grilles plus grandes à une grille sans fin et ont trouvé 1,293. Une grille aussi petite que celle-ci ne donne qu’un nombre approximatif.",
+        "sources": "L’article de Bak, Tang et Wiesenfeld et les expériences avec du sable et du riz n’ont pas été lus ici en entier : le modèle et le récit des expériences viennent des cours de Dhar de 1999. La prise de l’eau a été mesurée par Richefeu, El Youssoufi et Radjaï (2006).",
+        "left_out": "Laissé de côté : la forme et la taille des grains ; la différence entre l’angle où un tas commence à glisser et celui où il s’arrête ; le tassement ; l’eau qui s’écoule ou s’évapore, et l’excès d’eau. La masse volumique, 1600 kg/m³, est une hypothèse ronde de cette page."
+      },
+      "sweet": {
+        "trick": "Traction et frottement croissent tous deux avec le poids. Un sable quatre fois plus lourd est tiré quatre fois plus fort vers le bas et retenu quatre fois plus fort. S’il glisse, c’est l’angle seul qui en décide, et le plus grand qui tienne encore est le même pour toute quantité du même sable sec. Ce qui le dépasse glisse : le tas s’élargit au lieu de se raidir.",
+        "grid": "La grille fait à peu près la même chose. Personne ne règle à quel point elle est pleine ; ce qui est de trop trouve, case après case, le chemin par-dessus le bord. Elle reste ainsi toujours à la limite, et un seul grain peut ne rien déplacer, ou énormément."
+      },
+      "symbols": {
+        "m": "masse de la couche",
+        "g": "accélération de la pesanteur",
+        "theta": "pente du flanc",
+        "mu": "coefficient de frottement",
+        "phi": "angle de repos du sable sec",
+        "w": "largeur au pied",
+        "h": "hauteur du tas",
+        "V": "quantité de sable",
+        "kappa": "prise de l’eau face à la pression du tas",
+        "c": "prise de l’eau (cohésion)",
+        "rho": "masse volumique du sable, 1600",
+        "hw": "hauteur jusqu’à laquelle il tient comme un mur",
+        "zi": "grains dans la case qui bascule",
+        "zj": "grains dans chacune de ses quatre voisines",
+        "smean": "basculements par grain, en moyenne",
+        "N": "cases sur un côté",
+        "Delta": "matrice de la règle : 4 pour la case elle-même, −1 pour chaque voisine",
+        "ij": "deux cases : où tombe le grain, laquelle bascule",
+        "s": "taille d’un glissement : combien de fois des cases basculent",
+        "p": "part des glissements qui ont la taille s",
+        "a": "part à la taille 1",
+        "tau": "à quelle allure la droite descend"
+      }
+    },
+    "checks": {
+      "cases": {
+        "sandpile": {
+          "funnel": {
+            "title": "Un mètre de sable fait 2,97 m de large",
+            "setting": "Sable sec, 34°, 1 m de haut.",
+            "reads": "Wikipédia, angle de repos : si l’on divise la hauteur du cône par la moitié de la largeur de sa base, l’arc tangente du résultat est l’angle. Pour le sable sec, la table y donne 34°.",
+            "why": "Vérifie la largeur du cône. À la main : 2 m divisés par tan 34°, soit 2 divisé par 0,6745, font 2,965 m. Exact aux arrondis près."
+          },
+          "wet": {
+            "title": "Mouillé, un demi-mètre : 37,6°",
+            "setting": "Sable mouillé, 33° et 600 Pa, 0,5 m de haut.",
+            "reads": "Halsey et Levine, 1998 : dans un tas de profondeur D, le sable humide cède au plus tard à cette profondeur ; l’angle critique diminue avec D. Richefeu et autres, 2006 : dans leur sable mouillé, c’étaient 33° et au plus 600 Pa environ.",
+            "why": "Vérifie la solution de l’équation du second degré : ici, l’équation de la source est résolue par divisions en deux répétées. Identique aux arrondis près.",
+            "step": "La source laisse la profondeur D ouverte. Cette page prend h·cos θ, le chemin du milieu du pied perpendiculairement au flanc."
+          },
+          "upright": {
+            "title": "Jusqu’à 14,1 cm, il tient comme un mur",
+            "setting": "Sable mouillé, 33° et 600 Pa, 0,14 m de haut.",
+            "reads": "Wikipédia, critère de Mohr et Coulomb : le sable cède quand la moitié de la différence des contraintes principales égale la moitié de leur somme fois sin φ, plus c·cos φ. Richefeu et autres, 2006 : 33° et au plus 600 Pa environ.",
+            "why": "Vérifie la hauteur sous laquelle l’équation de la page n’a pas de solution avec la pression au pied d’une colonne libre : toutes deux 14,1 cm. Exact aux arrondis près.",
+            "step": "Rien ne presse une colonne libre sur le côté : la plus petite contrainte principale est donc nulle ; la plus grande est, au pied, le poids au-dessus, ρ·g·h."
+          },
+          "example": {
+            "title": "Un grain, quatre basculements",
+            "setting": "La grille de Dhar de 4 cases sur 4 et son grain dans la deuxième ligne, troisième colonne.",
+            "reads": "Dhar, 1999 : le grain rend la case instable, elle bascule, et ainsi de suite jusqu’à ce que toutes les cases soient stables. Il y a quatre basculements.",
+            "why": "Vérifie la règle de la grille coup par coup. Dhar compte les grains d’une case de 1 à 4, la page de 0 à 3. Exact."
+          },
+          "level": {
+            "title": "Pleine veut dire 2,08 grains par case",
+            "setting": "30 cases sur 30, 12 700 grains.",
+            "reads": "Levine et Peres, 2011 : sur une grille carrée sans fin, il y a en moyenne 17/8 grains par case.",
+            "why": "Vérifie à quel point la grille reste pleine. 17/8 font 2,125 ; la page compte 2,08, soit 2 % de moins, car des grains se perdent au bord. 3 % sont permis."
+          },
+          "mean": {
+            "title": "35,9 basculements par grain",
+            "setting": "30 cases sur 30 ; la valeur figure comme « calculé » sous « Basculements par grain ».",
+            "reads": "Dhar, 1999 : comme le nombre moyen de grains dans chaque case reste le même, ce qui vient des voisines et ce que la case donne doivent s’équilibrer.",
+            "why": "Vérifie la somme de la page avec cet équilibre, résolu pour les 900 cases : 35,94. Exact aux arrondis près."
+          }
+        }
+      },
+      "symbols": {
+        "sandpile_w": "largeur au pied",
+        "sandpile_h": "hauteur du tas",
+        "sandpile_phi": "angle de repos du sable sec",
+        "sandpile_theta": "plus forte pente du tas mouillé",
+        "sandpile_mu": "coefficient de frottement, tan φ",
+        "sandpile_c": "prise de l’eau (cohésion)",
+        "sandpile_rho": "masse volumique du sable",
+        "sandpile_g": "accélération de la pesanteur",
+        "sandpile_sigma": "pression au pied de la colonne",
+        "sandpile_hw": "hauteur du mur",
+        "sandpile_s": "basculements",
+        "sandpile_level": "grains par case, en moyenne",
+        "sandpile_gi": "nombre moyen de basculements dans la case i par grain",
+        "sandpile_smean": "basculements par grain, en moyenne",
+        "sandpile_N": "cases sur un côté"
+      }
+    }
+  }
+}

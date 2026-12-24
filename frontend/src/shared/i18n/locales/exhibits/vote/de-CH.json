@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "vote": {
+      "names": {
+        "mountain": "Berg",
+        "lake": "See",
+        "town": "Stadt"
+      },
+      "at": {
+        "ballots": "Eine Klasse mit 21 Stimmen entscheidet, wohin der Ausflug geht: auf den Berg, an den See oder in die Stadt. Alle ordnen auf ihrem Stimmzettel die drei Ziele. Klasse und Stimmzettel sind erfunden.",
+        "do": "Drei gebräuchliche Regeln zählen dieselben Stimmzettel aus: die meisten ersten Plätze, eine Stichwahl und Punkte für jeden Platz. Daneben tritt jedes Ziel gegen jedes andere an. Verschieben Sie die Stimmen: Wann sind sich die Regeln einig, und wann gewinnt kein Ziel gegen beide anderen?"
+      },
+      "view": {
+        "ballots": "Sechs Stimmzettel mit den sechs möglichen Reihenfolgen der drei Ziele, daneben jeweils ihre Anzahl",
+        "counts": "Vier Felder: die Auszählung nach meisten Stimmen, mit Stichwahl und nach Punkten, dazu die drei Duelle"
+      },
+      "panel": {
+        "most": "Meiste Stimmen",
+        "runoff": "Stichwahl",
+        "points": "Punkte",
+        "duels": "Duelle",
+        "tied": "Gleichstand: kein Sieger",
+        "most_note": "Gezählt: erste Plätze",
+        "points_note": "1. Platz 2 Punkte, 2. Platz 1",
+        "final": "Zweite Runde ohne: {{name}}",
+        "final_tied": "Zweite Runde: Gleichstand",
+        "who_meets": "Gleichstand: Wer kommt weiter?",
+        "at_once": "Schon über der Hälfte",
+        "champion": "Gewinnt beide: {{name}}",
+        "nobody": "Kein Ziel gewinnt beide",
+        "circle": "Im Kreis: keines gewinnt beide"
+      },
+      "play": {
+        "title": "Auszählen",
+        "hint": "Jeder Regler stellt ein, wie viele Stimmzettel diese Reihenfolge haben.",
+        "circle": "Im Kreis",
+        "year": "Condorcet 1785",
+        "counts_caption": "Dieselben Stimmzettel, dreimal ausgezählt (✓ beim Sieger), und jedes Ziel gegen jedes andere (Sieger fett).",
+        "ballots_caption": "Die sechs möglichen Stimmzettel und wie oft es sie gibt.",
+        "ballots_tile": "Stimmzettel",
+        "turns_tile": "Umschlag bei Wert",
+        "turns_note": "eines 1. Platzes: Zählt ein 2. Platz so viel, führt das Ziel mit den meisten Stimmen nicht mehr allein.",
+        "turns_never": "Kein Umschlag zwischen 0 und 1, oder es führt keines allein.",
+        "status": {
+          "three": "Dieselben Stimmzettel, drei Auszählungen, drei Sieger.",
+          "two": "Die drei Auszählungen finden zwei verschiedene Sieger.",
+          "one": "Alle drei Auszählungen haben denselben Sieger: {{name}}.",
+          "tied": "Nicht jede Auszählung findet einen Sieger: Es gibt Gleichstand.",
+          "champion": "Beide Duelle gewinnt: {{name}}.",
+          "nobody": "Kein Ziel gewinnt seine beiden Duelle.",
+          "circle": "Die Duelle gehen im Kreis: {{a}} vor {{b}}, {{b}} vor {{c}}, {{c}} vor {{a}}."
+        }
+      },
+      "lots": {
+        "title": "Wenn alle losen",
+        "hint": "Hier zieht jede Person eine der sechs Reihenfolgen per Los. Wie oft gehen die Duelle im Kreis?",
+        "more": "1000 weitere Wahlen",
+        "caption": "Der Anteil der Kreise unter den bisher gelosten Wahlen. Die waagrechte Linie ist der berechnete Anteil.",
+        "voters": "Stimmen pro Wahl",
+        "voters_hint": "Eine ungerade Zahl, damit kein Duell unentschieden endet.",
+        "drawn_tile": "Gelost",
+        "expected_tile": "Berechnet",
+        "limit_tile": "Bei immer mehr Stimmen",
+        "status": "{{circles}} von {{elections}} Wahlen gehen im Kreis: {{share}} %. Berechnet: {{expected}} %."
+      },
+      "chart": {
+        "score": "Punkte",
+        "worth": "Wert eines 2. Platzes (1. Platz = 1)",
+        "points": "halb so viel",
+        "share": "Kreise, %",
+        "elections": "Geloste Wahlen",
+        "expected": "berechnet",
+        "caption": "Das Beispiel vom Anfang. Ganz links zählen nur erste Plätze, in der Mitte zählt ein zweiter Platz halb so viel."
+      },
+      "sweet": {
+        "worth": "Was ist ein zweiter Platz wert? Das steht auf keinem Stimmzettel. Bei den meisten Stimmen zählt er nichts, bei den Punkten halb so viel wie ein erster. Im Beispiel vom Anfang liegt der Berg nur vorn, solange ein zweiter Platz weniger als ein Siebtel eines ersten zählt. Darüber führt die Stadt. Der See führt nie und gewinnt trotzdem die Stichwahl.",
+        "withdraw": "Streichen Sie in Gedanken den See von allen Stimmzetteln. Niemand ändert seine Meinung über Berg und Stadt. Trotzdem gewinnt nach meisten Stimmen nun nicht mehr der Berg, sondern die Stadt, mit 13 zu 8. Ob ein Ziel dabei ist, das selbst nicht gewinnt, entscheidet über die beiden anderen.",
+        "fair": "Kann man also gerecht auszählen? Bei zwei Möglichkeiten entscheidet, wer mehr als die Hälfte hat. Ab drei verletzt jede Regel, die nur Reihenfolgen auszählt, bei manchen Stimmzetteln eine Forderung, die man für selbstverständlich halten würde. Auf welche man verzichtet, sagt die Mathematik nicht. Darüber müssen sich die Menschen einigen, am besten vor der Wahl.",
+        "seats": "Sind die Stimmen gezählt, müssen oft Sitze verteilt werden, und auch das geht nicht auf:",
+        "dice": "Auch Würfel können einander im Kreis schlagen:"
+      },
+      "model": {
+        "intro": "Drei Ziele lassen sich auf sechs Arten ordnen, also gibt es sechs verschiedene Stimmzettel. In den Formeln heissen die Ziele A, B und C; auf der Seite sind es Berg, See und Stadt. Stehen zwei an einer entscheidenden Stelle gleich, so nennt die Seite keinen Sieger. Eine echte Wahl braucht dafür eine weitere Regel, zum Beispiel das Los.",
+        "score": "Jeder erste Platz gibt einen Punkt, jeder zweite g Punkte, der letzte keinen. Mit g = 0 ist das die Auszählung nach meisten Stimmen, mit g = 1/2 jene nach Punkten.",
+        "points": "Üblich sind zwei Punkte für den ersten und einer für den zweiten Platz. Dasselbe kommt heraus, wenn ein Ziel auf jedem Stimmzettel für jedes andere, das unter ihm steht, einen Punkt erhält: Die Punkte sind die Stimmen aus beiden Duellen zusammen. Jean-Charles de Borda beschrieb diese Auszählung in einer Schrift von 1784.",
+        "circle": "Gilt alles drei zugleich, so schlägt A das B, B das C und C das A. Welches Ziel man auch wählt: Mehr als die Hälfte hätte lieber ein bestimmtes anderes. Dabei ist niemand verwirrt, jede einzelne Reihenfolge ist klar. Darüber schrieb der Marquis de Condorcet 1785.",
+        "arrow": "Der Ökonom Kenneth Arrow bewies 1951, dass das nicht an einer einzelnen Regel liegt. Er verlangte: Eine Regel macht aus allen denkbaren Stimmzetteln eine gemeinsame Reihenfolge. Ziehen alle X dem Y vor, so tut es auch das Ergebnis. Ob X oder Y weiter oben steht, hängt nur davon ab, wie die Leute diese beiden ordnen. Und niemand bestimmt allein. Ab drei Möglichkeiten erfüllt keine Regel alles zusammen.",
+        "arrow_limits": "Der Satz sagt nicht, dass jede Wahl schiefgeht. Er sagt, dass es zu jeder solchen Regel Stimmzettel gibt, bei denen eine Forderung verletzt ist, nicht wie oft das vorkommt. Und er gilt für Regeln, die nur Reihenfolgen kennen. Vergeben die Leute stattdessen Noten, so greift er nicht; dafür stellen sich andere Fragen.",
+        "limit": "Zieht jede Person eine der sechs Reihenfolgen per Los, so nähert sich der Anteil der Kreise mit immer mehr Stimmen 8.77 %. Bei drei Stimmen sind es 5.6 %, bei 101 Stimmen 8.69 %.",
+        "real": "Echte Wählerinnen und Wähler losen nicht; die Annahme ist bewusst ungünstig. In einer Untersuchung von 883 Wahlen zwischen drei Kandidaturen, gebildet aus echten Stimmzetteln, gingen 0.7 % im Kreis."
+      },
+      "symbols": {
+        "S": "Punktzahl des Ziels X",
+        "e": "Anzahl erster Plätze von X",
+        "z": "Anzahl zweiter Plätze von X",
+        "g": "Wert eines zweiten Platzes, 0 bis 1",
+        "P": "Punkte von X nach der Regel 2–1–0",
+        "nXY": "Stimmzettel, auf denen X über Y steht",
+        "nXZ": "Stimmzettel, auf denen X über Z steht, dem dritten Ziel",
+        "nAB": "Stimmzettel, auf denen A über B steht",
+        "nBC": "Stimmzettel, auf denen B über C steht",
+        "nCA": "Stimmzettel, auf denen C über A steht",
+        "N": "Anzahl aller Stimmzettel",
+        "pinf": "Anteil der Kreise, dem man sich mit immer mehr Stimmen nähert",
+        "pn": "Anteil der Wahlen, die im Kreis gehen",
+        "qn": "Wahrscheinlichkeit, dass A das B und B das C schlägt",
+        "n": "Anzahl Stimmen",
+        "w": "Wahrscheinlichkeit, dass bei n Stimmen i das A über das B und j das B über das C setzen",
+        "ij": "diese beiden Anzahlen, je von 0 bis n"
+      },
+      "computed": {
+        "counts": "Die Auszählungen addieren nur ganze Zahlen. Wer mehr als die Hälfte der ersten Plätze hat, gewinnt ohne Stichwahl. Sonst scheidet das Ziel mit den wenigsten ersten Plätzen aus, und jeder Stimmzettel zählt für jenes der beiden anderen, das auf ihm weiter oben steht.",
+        "step": "Der Anteil der Kreise baut sich Stimme für Stimme auf. Verfolgt wird, wie viele A über B setzen und wie viele B über C. Von den sechs Reihenfolgen erhöht eine keine der beiden Zahlen, zwei nur die erste, zwei nur die zweite und eine beide.",
+        "share": "Aus der Wahrscheinlichkeit, dass A das B und zugleich B das C schlägt, folgt der Anteil der Kreise. Das gilt bei einer ungeraden Zahl von Stimmen.",
+        "drawn": "Die gelosten Wahlen stammen aus einem Zufallsgenerator mit festem Start; alle sehen dieselben. Bei 101 Stimmen liegt der geloste Anteil in 95 % der Fälle höchstens so weit neben dem berechneten: nach 1000 Wahlen 1.7 Prozentpunkte, nach 10 000 noch 0.6.",
+        "left_out": "Nicht im Modell: Stimmzettel, die ein Ziel weglassen oder zwei gleich setzen, mehr als drei Möglichkeiten, und Leute, die eine andere Reihenfolge aufschreiben als ihre eigene, weil sie die Regel kennen. Eine Differentialgleichung gibt es nicht."
+      }
+    },
+    "checks": {
+      "cases": {
+        "vote": {
+          "duel": {
+            "title": "Stadt gegen Berg: 13 zu 8",
+            "setting": "Die Stimmzettel vom Anfang: 1, 7, 0, 7, 0 und 6.",
+            "reads": "Die Stimmzettel, auf denen C, die Stadt, über A, dem Berg, steht.",
+            "why": "Prüft das Duell, das der Sieger nach meisten Stimmen verliert. Das Beispiel steht so in der Quelle."
+          },
+          "points": {
+            "title": "Condorcets Beispiel: 109 Punkte",
+            "setting": "81 Stimmzettel: 30, 1, 29, 10, 10 und 1.",
+            "reads": "Zwei Punkte für jeden ersten und einer für jeden zweiten Platz von B, dem See.",
+            "why": "Prüft die Punkte an einem Beispiel von 1785. Der See gewinnt nach Punkten, verliert aber sein Duell gegen den Berg."
+          },
+          "three": {
+            "title": "Drei Stimmen per Los: 5.556 % Kreise",
+            "setting": "3 Stimmen pro Wahl.",
+            "reads": "Der berechnete Anteil; die Quelle führt ihn in ihrer Tabelle.",
+            "why": "Prüft den Aufbau Stimme für Stimme am kleinsten Fall. Man kann ihn von Hand zählen: 12 von 216 Möglichkeiten."
+          },
+          "hundred": {
+            "title": "101 Stimmen per Los: 8.690 % Kreise",
+            "setting": "101 Stimmen pro Wahl.",
+            "reads": "Der berechnete Anteil; die Quelle führt ihn in ihrer Tabelle.",
+            "why": "Prüft hundert Schritte hintereinander: Ein Rechenfehler würde sich hier aufschaukeln."
+          },
+          "worth": {
+            "title": "Ab einem Siebtel führt der Berg nicht mehr",
+            "setting": "Die Stimmzettel vom Anfang: 1, 7, 0, 7, 0 und 6.",
+            "reads": "Der Wert g eines zweiten Platzes, bei dem Berg und Stadt gleich viele Punkte haben.",
+            "why": "Prüft, wo die Regel den Sieger wechselt.",
+            "step": "Der Berg hat 8 erste und keine zweiten Plätze, die Stadt 6 erste und 14 zweite. Aus 8 = 6 + 14·g folgt g = 1/7. Auch der See hat dann 7 + 7/7 = 8."
+          },
+          "drawn": {
+            "title": "10 000 Wahlen per Los: 5.75 % Kreise",
+            "setting": "3 Stimmen pro Wahl, 10 000 geloste Wahlen.",
+            "reads": "Der berechnete Anteil von 5.556 % steht in der Tabelle der Quelle. Die Seite lost 575 Kreise.",
+            "why": "Prüft das Losen der Seite an der Rechnung. Bei so vielen Wahlen liegt der geloste Anteil in 95 % der Fälle höchstens 0.45 Prozentpunkte daneben."
+          }
+        }
+      },
+      "symbols": {
+        "vote_nCA": "Stimmzettel, auf denen C über A steht",
+        "vote_PB": "Punkte von B nach der Regel 2–1–0",
+        "vote_eB": "Anzahl erster Plätze von B",
+        "vote_zB": "Anzahl zweiter Plätze von B",
+        "vote_p": "Anteil der Wahlen, die im Kreis gehen",
+        "vote_q": "Wahrscheinlichkeit, dass A das B und B das C schlägt",
+        "vote_g": "Wert eines zweiten Platzes, 0 bis 1",
+        "vote_K": "geloste Wahlen, die im Kreis gehen"
+      }
+    }
+  }
+}

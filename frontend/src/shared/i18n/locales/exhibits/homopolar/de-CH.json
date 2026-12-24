@@ -1,0 +1,187 @@
+{
+  "experiments": {
+    "homopolar": {
+      "at": {
+        "setup": "Eine Batterie steht auf einem Scheibenmagneten aus Neodym. Ein blanker Kupferdraht, zu einem Rahmen gebogen, liegt oben auf ihrem Pluspol; seine beiden Beine reichen hinunter und berühren den Magneten an der Seite.",
+        "spin": "Sobald der Draht beide Pole verbindet, fliessen einige Ampere, und der Rahmen beginnt sich um die Batterie zu drehen, immer schneller, bis man nur noch einen Schleier sieht.",
+        "faraday": "So zeigte Michael Faraday 1821 den ersten Elektromotor: einen Draht, der um einen Magneten kreist. Batterie und Draht werden dabei warm."
+      },
+      "view_scene": "Die Batterie auf dem Magneten von der Seite mit dem drehenden Drahtrahmen, daneben die Drehzahl über der Zeit",
+      "view_trick": "Der Schub im Stand und die Reibung über der Wand eines Kupferrings um den Magneten",
+      "scene": {
+        "cell": "1.5 V",
+        "speed": "{{n}} U/min"
+      },
+      "chart": {
+        "axis_t": "Zeit seit dem Schliessen (s)",
+        "axis_n": "Drehzahl (U/min)",
+        "steady": "gleichmässig {{n}} U/min",
+        "stands": "steht"
+      },
+      "trick": {
+        "caption": "Der Schub des Magneten auf den stehenden Draht (durchgezogen) und die Reibung, die er überwinden muss (gestrichelt), über der Wand eines Kupferrings um den Magneten, an dessen Aussenseite die Beine schleifen; der Punkt ist Ihre Einstellung. Wo der Schub unter die Reibung fällt, läuft der Draht nicht mehr an.",
+        "axis_ring": "Wand des Rings (mm)",
+        "axis_tau": "Drehmoment (µN·m)",
+        "friction": "Reibung",
+        "push": "Schub im Stand"
+      },
+      "play": {
+        "title": "Stromkreis schliessen und drehen lassen",
+        "hint": "Der Draht läuft aus dem Stand an, sobald der Stromkreis geschlossen ist. Stellen Sie den Magneten, einen Ring um ihn, den Druck der Beine und die Batterie ein; jede Änderung startet den Draht neu.",
+        "diameter": "Magnet: Durchmesser",
+        "diameter_hint": "Die Marke: 15 mm, etwas breiter als die Batterie.",
+        "thickness": "Magnet: Dicke",
+        "thickness_hint": "Ein dickerer Magnet, oder mehrere aufeinander, hat innen ein stärkeres Feld. Die Marke: 6 mm.",
+        "ring": "Kupferring um den Magneten",
+        "ring_hint": "Die Beine schleifen an seiner Aussenseite, weiter weg von der Achse. Die Marken: 1 mm und 5 mm wie in Härtels Versuch.",
+        "press": "Druck jedes Beins",
+        "press_hint": "So fest drückt jedes Bein seitlich auf den Magneten; daher kommt die Reibung. Die Marke: 5 mN, ein leichtes Anliegen (angenommen).",
+        "cell": "Innenwiderstand der Batterie",
+        "cell_hint": "Eine frische Alkali-AA-Zelle hat etwa 0.15 Ω (die Marke); eine leere hat mehr.",
+        "caption": "Links die Batterie auf dem Magneten von der Seite, der Draht dreht sich um sie; gestrichelt der Kreis, auf dem seine Beine laufen. Rechts die Drehzahl seit dem Schliessen des Stromkreises, gestrichelt die gleichmässige.",
+        "current_tile": "Strom beim Anlaufen",
+        "push_tile": "Schub im Stand",
+        "friction_tile": "Reibung",
+        "steady_tile": "Drehzahl gleichmässig",
+        "per_minute": "U/min",
+        "rise_tile": "90 % erreicht nach",
+        "emf_tile": "Gegenspannung",
+        "cell_tile": "Leistung der Batterie",
+        "work_tile": "Leistung des Schubs",
+        "status": {
+          "spins": "Der Draht dreht sich mit {{rpm}} U/min. Gleichmässig läuft er mit {{steady}} U/min, 90 % davon erreicht er nach {{rise}} s.",
+          "stands": "Der Draht steht: Der Schub von {{push}} µN·m kommt gegen die Reibung von {{friction}} µN·m nicht an."
+        }
+      },
+      "model": {
+        "intro": "Der Strom fliesst vom Pluspol der Batterie durch den Draht hinunter, an der Seite in den Magneten und durch ihn zum Minuspol. Wo er das Feld des Magneten kreuzt, drückt die Lorentz-Kraft den Draht seitwärts, um die Achse herum, in jeder Stellung gleich: Darum braucht dieser Motor keinen Umschalter.",
+        "push": "Auf jedes Stück Draht wirkt die Kraft I·dl × B. Über den ganzen Draht summiert ist ihr Drehmoment um die Achse der Strom mal dem magnetischen Fluss durch den Kreis, auf dem der Draht den Magneten berührt, geteilt durch 2π (hergeleitet: Der Draht überstreicht eine Fläche, deren Rand dieser Kreis ist, und kein Fluss geht dazwischen verloren). Die Form des Drahtes spielt keine Rolle, nur wo er berührt. Bei einem gleichmässigen Feld B über einer Scheibe vom Radius r ist es Stewarts T = iBr²/2.",
+        "push_numbers": "An der Batterie dieser Seite fliessen beim Anlaufen 3.33 A; der Schub ist dann 62.8 µN·m.",
+        "flux": "Der Magnet ist gleichmässig entlang seiner Achse magnetisiert, mit der Remanenz B_r = 1.3 T von Neodym. Sein Feld ist das einer Stromschicht um seine Seite, einer kurzen Spule; deren Vektorpotential A_φ gibt Wikipedia geschlossen mit vollständigen elliptischen Integralen an, und der Fluss durch einen Kreis um die Achse ist 2πρ·A_φ. In der Mitte auf der Achse ergibt das Do und Nguyens Feld B₀.",
+        "flux_numbers": "Der Magnet dieser Seite, 15 mm breit und 6 mm dick, hat in seiner Mitte 0.483 T. Durch seinen Rand gehen 118.5 µWb, 39 % mehr, als ein gleichmässiges B₀ ergäbe: Zur Seite hin wird das Feld innen stärker. Berührt der Draht den Magneten an seiner oberen Kante, sind es 69 % davon, doppelt so weit draussen nur noch 42 %: Dort kehrt das Feld des Magneten schon um.",
+        "circuit": "Die Batterie ist eine Spannung V hinter ihrem Innenwiderstand. Dreht sich der Draht, überstreicht er den Fluss Φ einmal je Umdrehung und erzeugt eine Gegenspannung ε = Φω/2π (bei Stewart ½Br²ω). Der Strom ist, was übrig bleibt, geteilt durch den ganzen Widerstand: die Batterie, der Weg durch den Magneten mit seinen Kontakten und die zwei Drahtarme nebeneinander.",
+        "circuit_numbers": "Eine frische AA-Zelle hat 1.5 V und 0.15 Ω; der Magnet mit seinen Kontakten 0.3 Ω, wie Stewart ihn gemessen hat; der Draht 0.7 mΩ. Das ist fast ein Kurzschluss: Die Klemmen der Batterie fallen beim Anlaufen auf 1.00 V.",
+        "drag": "Zwei Dinge bremsen den Draht. Die Reibung, wo die Beine am Magneten schleifen und wo der Rahmen oben auf dem Pluspol liegt, mit μ = 0.36 (Kupfer auf Stahl). Und die Luft: Jedes Stück Draht, das sich mit ωr quer bewegt, spürt ½ρ_L(ωr)²C_d·d je Meter, mit C_d = 1.2 für Drähte; über den Rahmen summiert wächst das mit dem Quadrat der Drehzahl.",
+        "drag_numbers": "Der Rahmen dieser Seite aus 1 mm dickem Kupfer wiegt 0.94 g; seine Beine stehen 10.5 mm von der Achse und drücken je mit 5 mN (angenommen): 28.7 µN·m Reibung. Gleichmässig dreht er sich mit 5620 U/min; die Luft nimmt dann 33.6 µN·m. Die Gegenspannung ist dabei erst 11.1 mV, 0.74 % der Batterie, und der Strom fällt nur auf 3.30 A; erst bei etwa 760 000 U/min hielte sie ihn ganz auf."
+      },
+      "computed": {
+        "system": "Das ganze Modell ist eine Gleichung erster Ordnung für die Winkelgeschwindigkeit ω: der Schub, der mit der Gegenspannung etwas kleiner wird, gegen die Reibung und die Luft, geteilt durch das Trägheitsmoment J des Rahmens.",
+        "equation": "Die rechte Seite ist quadratisch in ω mit festen Koeffizienten, eine Riccati-Gleichung. Aus dem Stand gelöst steigt ω zur gleichmässigen Drehzahl ω∞, der positiven Nullstelle der rechten Seite; λ und q folgen aus den Koeffizienten.",
+        "solved": "Die Lösung ist geschlossen und der Winkel als ihr Integral ebenso: Die Seite rechnet beide für jedes Bild, ohne Schritte. Ohne die Luft wäre es Stewarts Exponentialfunktion. Wo der Schub im Stand nicht grösser ist als die Reibung, bleibt der Draht stehen. Den Fluss gibt der Algorithmus von Bulirsch für die elliptischen Integrale, iteriert bis auf die letzte Stelle. An der Seite dieses Motors: 90 % der 5620 U/min nach 2.34 s, eine Sekunde nach dem Schliessen 3138 U/min und schon 27.8 Umdrehungen.",
+        "left_out": "Weggelassen: dass der Widerstand der Kontakte mit dem Druck schwankt, und Funken; dass die Batterie warm und leer wird; wie der Strom im Magneten genau läuft (nur wo er ein- und austritt, zählt); das Eiern des Drahtes und dass sich seine Beine im Drehen nach aussen biegen; eine Haftreibung über der Gleitreibung; ein C_d, das sich mit der Geschwindigkeit ändert; Härtels Streit darüber, wo die Gegenkraft angreift."
+      },
+      "sweet": {
+        "trick": "Es kommt nur darauf an, wo der Draht den Magneten berührt: Der Schub ist der Strom mal dem Fluss durch den Kreis, auf dem die Beine laufen. Am Rand des Magneten umschliesst dieser Kreis dessen ganzes inneres Feld. Weiter aussen kehrt das Feld zurück und nimmt dem Schub wieder etwas weg. Schon Faraday sah seinen Draht langsamer kreisen, je weiter er ihn vom Magneten wegrückte.",
+        "numbers": "Am Motor dieser Seite schiebt der Magnet ohne Ring mit 62.8 µN·m. Mit einem Ring von 1 mm läuft der Draht noch mit 3870 U/min, ab 3.1 mm läuft er nicht mehr an. Mit Härtels 5 mm bleiben 32.6 µN·m gegen 46.8 µN·m Reibung: Der Draht steht, wie bei Härtel der Magnet mit seinem Ring."
+      },
+      "symbols": {
+        "F": "Kraft auf ein Stück Draht",
+        "I": "Strom",
+        "dl": "Stück Draht in Richtung des Stroms",
+        "B": "Feld des Magneten",
+        "tau": "Drehmoment um die Achse",
+        "Phi": "Fluss durch den Kreis, auf dem der Draht berührt",
+        "rho_z": "Abstand von der Achse und Höhe über der Mitte des Magneten",
+        "A": "Vektorpotential der Stromschicht",
+        "Br": "Remanenz des Magneten, 1.3 T",
+        "B0": "Feld in der Mitte des Magneten",
+        "l_r": "Dicke und Radius des Magneten",
+        "V": "Spannung der Batterie, 1.5 V",
+        "emf": "Gegenspannung",
+        "omega": "Winkelgeschwindigkeit",
+        "R": "ganzer Widerstand",
+        "Rparts": "Batterie, Weg durch den Magneten, Draht",
+        "taufl": "Reibung und Luftwiderstand als Drehmoment",
+        "mu": "Reibungszahl, 0.36",
+        "N": "Druck eines Beins",
+        "rc_rp": "Radius der Berührung und des Lagers oben",
+        "mg": "Gewicht des Rahmens",
+        "rhoL": "Dichte der Luft",
+        "Cd": "Widerstandsbeiwert eines Drahtes, 1.2",
+        "d": "Dicke des Drahtes",
+        "r_s": "Abstand eines Stücks Draht von der Achse, Weg entlang des Drahtes",
+        "c": "Luftwiderstand je Quadrat der Winkelgeschwindigkeit",
+        "J": "Trägheitsmoment des Rahmens",
+        "t": "Zeit seit dem Schliessen",
+        "omega_inf": "gleichmässige Winkelgeschwindigkeit",
+        "lambda": "Rate des Anlaufs",
+        "q": "Form des Anlaufs, aus Schub, Gegenspannung und Luft"
+      }
+    },
+    "checks": {
+      "cases": {
+        "homopolar": {
+          "axis": {
+            "title": "Feld in der Mitte des Magneten: 0.4828 T",
+            "setting": "Der Magnet der Seite, 15 mm breit und 6 mm dick; ein Kreis von einem Tausendstel seines Radius um die Achse, in seiner Mitte.",
+            "reads": "Do und Nguyen: Ein zylindrischer Magnet vom Radius r und der Länge l, gleichmässig magnetisiert, hat innen das Feld B₀ = μ₀M·l/(2√((l/2)² + r²)). Wikipedia: Neodym-Magnete haben typisch eine Remanenz von 1.3 T.",
+            "why": "Prüft den Fluss der Seite nahe der Achse: Durch einen kleinen Kreis, geteilt durch dessen Fläche, ergibt er das Feld dort, 0.4828 T, 3·10⁻⁷ daneben, erlaubt ist 10⁻⁵; über den kleinen Kreis ändert sich das Feld um etwa so viel."
+          },
+          "current": {
+            "title": "Strom beim Anlaufen: 3.328 A",
+            "setting": "Der Motor der Seite, stillstehend.",
+            "reads": "Wikipedia: Eine Batterie lässt sich als Spannungsquelle mit einem Widerstand in Reihe darstellen; eine frische Energizer-E91-Zelle hat bei Raumtemperatur etwa 0.15 Ω. Stewart: Der Strom ist die Spannung durch den ganzen Widerstand; zwischen Mitte und Rand seines Magneten mass er etwa 0.3 Ω, V = 1.5 V. Kupfer hat 1.68·10⁻⁸ Ω·m, eine AA-Zelle ist 50.5 mm lang.",
+            "why": "Prüft den Stromkreis der Seite von Hand: 1.5 V durch 0.15 Ω, 0.3 Ω und die zwei je 67 mm langen Drahtarme nebeneinander, 0.7 mΩ: 3.328 A."
+          },
+          "long_magnet": {
+            "title": "Ein langer, dünner Magnet: T = iBr²/2",
+            "setting": "Ein Magnet von 5 mm Durchmesser und 40 mm Länge unter der Batterie, sonst wie auf der Seite.",
+            "reads": "Stewart: Ist das Feld über der Scheibe des Magneten gleichmässig, ist das Drehmoment T = iBr²/2. Wikipedia: In einer Spule, weit weg von ihren Enden, wird das Feld gleichmässig, B = μ₀NI/l; für den Magneten ist das seine Remanenz von 1.3 T.",
+            "why": "Prüft den Schub der Seite dort, wo Stewarts Formel gilt: 3.326 A · 1.3 T · (2.5 mm)²/2 = 13.51 µN·m; die Seite gibt 13.41 µN·m, 0.76 % weniger, erlaubt ist 1 %. Acht Radien lang ist das Feld in der Mitte noch nicht ganz das gleichmässige."
+          },
+          "flux": {
+            "title": "Fluss durch den Rand: 1.1849·10⁻⁴ Wb",
+            "setting": "Der Magnet der Seite; der Kreis, auf dem die Beine laufen, an seinem Rand in seiner Mitte.",
+            "reads": "Derby und Olbert geben das Feld B_z einer zylindrischen Stromschicht mit einem einzigen verallgemeinerten elliptischen Integral C an (Gl. 4) und den Fluss durch einen Kreis als Integral von B_z über seine Fläche (Gl. 19).",
+            "why": "Prüft das Vektorpotential der Seite gegen das Feld, über die Scheibe summiert, mit der Mittelpunktsregel über 2000 Radien und dem Algorithmus von Derby und Olbert für C: 1.1849·10⁻⁴ Wb, 1.1·10⁻⁷ daneben, erlaubt ist 10⁻⁶."
+          },
+          "air": {
+            "title": "Luftwiderstand bei 5000 U/min: 26.6 µN·m",
+            "setting": "Der Rahmen der Seite, mit 5000 U/min drehend.",
+            "reads": "Wikipedia: Die Widerstandskraft ist F = ½ρu²c_dA; für Drähte und Kabel ist c_d 1.0 bis 1.3; trockene Luft hat bei 20 °C 1.2041 kg/m³.",
+            "why": "Prüft den Luftwiderstand der Seite: Die Beine laufen 10.5 mm von der Achse mit 5.50 m/s; Stück für Stück mit der Simpson-Regel über die Arme summiert ergibt das 26.6 µN·m.",
+            "step": "Keine Quelle rechnet einen drehenden Drahtrahmen. Auf jedes Stück Draht im Abstand r wirkt die Widerstandskraft mit u = ωr und der Fläche d je Meter, mit dem Hebel r: der obere Arm von der Achse nach aussen, das Bein ganz im Abstand a, der Fuss vom Magneten nach aussen."
+          },
+          "spin_up": {
+            "title": "Eine Sekunde nach dem Schliessen: 328.6 rad/s",
+            "setting": "Der Motor der Seite, eine Sekunde nachdem der Stromkreis geschlossen ist.",
+            "reads": "Stewart: Die Gegenspannung einer drehenden Scheibe ist |ε| = ½Br²ω, und seine Rolle kommt aus dem Stand wie v(t) = v_t(1 − e^{−t/τ}) in Fahrt. Wikipedia: das klassische Runge-Kutta-Verfahren.",
+            "why": "Prüft die geschlossene Lösung der Seite gegen 20 000 Schritte von Runge-Kutta: 328.6 rad/s, 3138 U/min; die beiden stimmen auf 10⁻¹³ überein.",
+            "step": "Stewarts Gleichung hat keine Luft; mit ihr ist die rechte Seite quadratisch in ω. Die Schritte rechnen dieselbe Gleichung mit den Zahlen der Seite für J, Φ/2π, R, die Reibung und c, ohne die geschlossene Lösung zu kennen."
+          }
+        }
+      },
+      "symbols": {
+        "homopolar_B0": "Feld in der Mitte des Magneten",
+        "homopolar_Br": "Magnetisierung als Remanenz, 1.3 T",
+        "homopolar_lr": "Länge und Radius des Magneten",
+        "homopolar_I": "Strom",
+        "homopolar_V": "Spannung der Batterie, 1.5 V",
+        "homopolar_R": "Innenwiderstand, Weg durch den Magneten, Draht",
+        "homopolar_rhoe": "spezifischer Widerstand von Kupfer",
+        "homopolar_ell": "Länge eines Drahtarms",
+        "homopolar_A": "Querschnitt des Drahtes",
+        "homopolar_T": "Drehmoment",
+        "homopolar_B": "Feld im Magneten, seine Remanenz",
+        "homopolar_r": "Radius des Magneten",
+        "homopolar_Phi": "Fluss durch den Kreis",
+        "homopolar_Bz": "Feld längs der Achse",
+        "homopolar_rho": "Abstand von der Achse",
+        "homopolar_tau": "Drehmoment der Luft",
+        "homopolar_f": "Widerstandskraft je Meter Draht",
+        "homopolar_radii": "Abstand von der Achse, des Beins und der Berührung",
+        "homopolar_h": "Länge eines Beins",
+        "homopolar_rhoL": "Dichte der Luft",
+        "homopolar_omega": "Winkelgeschwindigkeit",
+        "homopolar_Cd": "Widerstandsbeiwert, 1.2",
+        "homopolar_d": "Dicke des Drahtes",
+        "homopolar_J": "Trägheitsmoment des Rahmens",
+        "homopolar_t": "Zeit",
+        "homopolar_k": "Schub je Ampere, Φ/2π",
+        "homopolar_Rsum": "ganzer Widerstand",
+        "homopolar_tauf": "Reibung",
+        "homopolar_c": "Luftwiderstand je Quadrat der Winkelgeschwindigkeit"
+      }
+    }
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "experiments": {
+    "barcode": {
+      "at": {
+        "till": "Under the bar code on a packet there are digits, mostly thirteen. If the till cannot read the bars, someone types the digits in, and that is where mistakes happen. The till can notice one without knowing the product.",
+        "page": "Here you make the mistakes yourself: change a digit, swap two neighbours, or type in the number of a packet from your kitchen. Under the bars you see what the till works out. What you type stays in your browser.",
+        "history": "The bar code on our packets comes from the American UPC. The first item with a UPC to be scanned at a shop till was a packet of chewing gum, on 26 June 1974 in Troy, Ohio. The UPC has twelve digits, and there, too, the last one keeps watch."
+      },
+      "view_bars": "Bar code with its thirteen digits; below them, how often each one counts, and the sum",
+      "view_steps": "Table: how far an error of 1 to 9 moves the last figure of the sum",
+      "view_pairs": "Chart of all pairs of digits; framed are those whose swapping the rule does not notice",
+      "digit": "Digit {{place}}: {{digit}}",
+      "sum_even": "Sum {{sum}} = {{tens}} · 10",
+      "sum_over": "Sum {{sum}} = {{tens}} · 10 + {{over}}",
+      "mend_one": "Any one of these digits, put in alone, would make the sum work:",
+      "mend_none": "The sum works: no mistake can be seen.",
+      "play": {
+        "title": "At the till",
+        "hint": "Tap a digit, or let chance make a mistake with “Mistype”.",
+        "slip": "Mistype",
+        "restart": "As printed",
+        "number": "Number",
+        "numbers": {
+          "pen": "Pen",
+          "book": "Book",
+          "ahv": "Swiss insurance",
+          "own": "Your own"
+        },
+        "captions": {
+          "pen": "The number of a pen.",
+          "book": "The number of a book, an ISBN.",
+          "ahv": "A made-up Swiss social insurance number (AHV), drawn here as a bar code.",
+          "own": "Your own number."
+        },
+        "legend": "Yellow marks the bars of the digits touched last, red the digits that differ from the printed number.",
+        "first": "The first digit has no bars of its own. It is hidden in the choice of patterns A and B in the left half.",
+        "own": "Thirteen digits",
+        "own_hint": "From a packet or a book. If a number has only twelve digits, put a 0 in front.",
+        "tap": "A tap means",
+        "taps": {
+          "one": "Digit +1",
+          "swap": "Swap with the right one"
+        },
+        "mend": "Where could the mistake be?",
+        "mend_note": "Shows for every place the digit that would make the sum work.",
+        "sum": "Sum",
+        "over": "Too much",
+        "over_note": "above the multiple of ten below it",
+        "last": "Fitting last digit",
+        "last_note": "for the first twelve",
+        "status": {
+          "missing": "Digits still missing: {{n}}.",
+          "twelve": "The thirteenth digit that belongs to these twelve is {{digit}}.",
+          "equal": "The two digits are the same. Swapped, the number stays as it was.",
+          "fine": "The sum is {{sum}}, a multiple of ten. The till accepts the number.",
+          "wrong": "The sum is {{sum}}, not a multiple of ten. The number cannot be right like this.",
+          "caught": "Noticed! The sum is {{sum}}, not a multiple of ten. The till rejects the number.",
+          "missed": "Not noticed! The number is wrong, but the sum is {{sum}}, a multiple of ten."
+        }
+      },
+      "rules": {
+        "title": "What slips through?",
+        "hint": "Choose a rule. Framed are the pairs whose swapping it does not notice.",
+        "rule": "Rule",
+        "names": {
+          "plain": "Plain sum",
+          "ean": "Bar code",
+          "luhn": "Cards",
+          "isbn": "Old ISBN",
+          "iban": "IBAN"
+        },
+        "left": "left digit",
+        "right": "right digit",
+        "caption": "All pairs of neighbours. 16 means 1 on the left and 6 on the right; swapped, it becomes 61. Pairs of equal digits are faint.",
+        "text": {
+          "plain": "For comparison: all digits are simply added up, and the last one fills up to a multiple of ten.",
+          "ean": "The digits count once and three times in turn. For the pen the sum is {{sum}} = {{times}} · 10.",
+          "luhn": "Every second digit is doubled; if that gives a two-digit number, its digits count. Example 17893729974: sum {{sum}} = {{times}} · 10.",
+          "isbn": "The ten places count 10 times, 9 times and so on down to once; the sum is divided by eleven. Example 0-306-40615-2: sum {{sum}} = {{times}} · 11.",
+          "iban": "The whole number is divided by 97. Example GB82 WEST 1234 5698 7654 32: {{rest}} is left over, as it must be. The slips gone through are those in the digits of a Swiss IBAN."
+        },
+        "digit_tile": "One wrong digit",
+        "digit_note": "of these noticed",
+        "swap_tile": "Swapped neighbours",
+        "swap_note": "of these noticed, equal ones not counted",
+        "two_tile": "Two wrong digits",
+        "two_note": "of these noticed",
+        "random_tile": "Random numbers",
+        "random_note": "of these get through"
+      },
+      "steps": {
+        "error": "Error; for a swap, the difference",
+        "count1": "counts once",
+        "count3": "counts three times",
+        "count2": "swapped",
+        "moved": "How far the last figure of the sum moves"
+      },
+      "sweet": {
+        "last": "The last digit says nothing about the product. It is chosen so that a sum works out: the digits count once and three times in turn, and the result has to be a multiple of ten. If it is anything else, at least one digit is wrong.",
+        "three": "A wrong digit moves the sum by its error, or by three times its error. Three and ten have no common divisor. So three times an error of 1 to 9 is never a multiple of ten either, and a single wrong digit is always noticed. Counting twice would not do: an error of 5 would go unnoticed, since 2 · 5 = 10.",
+        "caption": "At 0 the till notices nothing. That happens only once: when two swapped neighbours differ by 5.",
+        "swap": "Why not simply add up all the digits? Because then no swap would ever be noticed: the sum would be the same. With once and three times, a swap moves it by twice the difference of the two digits. So 80 of 90 pairs are noticed. The other ten differ by 5, like 3 and 8 in the pen’s number.",
+        "where": "So the till knows that something is wrong, but not where. At each of the thirteen places there is exactly one other digit that would make the sum work. How check digits can also give away the place is shown on the page “An error that gives itself away”."
+      },
+      "model": {
+        "intro": "An article number (EAN, now GTIN-13) has thirteen digits. Twelve stand for the product, the thirteenth is the check digit.",
+        "sum": "The digits count once and three times in turn, the last one once. Together they have to give a multiple of ten. The first twelve digits of the pen come to 89, so the last digit is 1.",
+        "digit": "A digit that is off by d moves the sum by d or by 3d. For a d of 1 to 9, up or down, that is never a multiple of ten.",
+        "swap": "If two neighbours a and b are swapped, one counts two times more and the other two times less. That gives a multiple of ten just when a and b are equal or differ by 5. Two digits with a third between them count equally often. If those are swapped, the rule never notices.",
+        "two": "If any two digits are wrong, the two shifts can cancel out. That happens in one of nine such mistakes. Of numbers typed quite at random, one in ten gets through.",
+        "often": "The rule aims at the most common mistakes. For his work of 1969, Jacobus Verhoeff sorted more than 12,000 mistakes in six-digit numbers. In 79% a single digit was wrong, in 10% two neighbours were swapped.",
+        "bars": "The bar code consists of 95 strips of equal width, dark or light. At the ends and in the middle there are fixed marks. Between them, seven strips each belong to one digit: two dark bars and two light gaps. In the left half there are two patterns for every digit, A with an odd number of dark strips and B with an even number. On the right there is a third, C: pattern A with light and dark exchanged.",
+        "first": "So twelve digits have bars of their own. The first one is hidden in the choice of patterns on the left: ABAABB stands for the pen’s 4. For a 0 there is A everywhere on the left, as in the American bar code with twelve digits. At the far left there is always an A, at the far right always a C. That is how the scanner can tell whether it is reading the number upside down."
+      },
+      "computed": {
+        "all": "The page does not estimate the shares. For each rule it goes through all the mistakes at every place: 90 ways to replace one digit by another, and 90 ways to swap two unequal neighbours. The other digits do not matter, since all that counts is how far the sum moves.",
+        "isbn": "Books used to have ten-digit numbers. Their places count 10 times, 9 times and so on, and the sum has to be a multiple of eleven. Eleven is a prime number, and no two places count equally often. So every single wrong digit is noticed, and every swap of two digits. The price: the last place sometimes has to be ten, and then an X stands there.",
+        "iban": "In an IBAN the first four characters move to the end, and letters become numbers, from 10 for A to 35 for Z. The long number Z has to leave 1 when divided by 97. 97 is a prime number too. Of random numbers only about one in 97 gets through, and that takes two check digits.",
+        "luhn": "Many card numbers carry the check digit of Hans Peter Luhn, a researcher at IBM. He doubles every second digit and counts the 1 and the 4 of 14. That way an error of 5 is noticed as well, and of the swapped neighbours only 09 and 90 go unnoticed.",
+        "left_out": "Left out are missing and surplus digits; the length gives them away. A scanner also checks whether the bars themselves fit a pattern. And a sum that works says only that the number is properly formed: not that it exists, and not that it is on the right packet."
+      },
+      "symbols": {
+        "S": "sum that the till works out",
+        "x": "the thirteen digits from left to right",
+        "k": "a whole number",
+        "dS": "how far the mistake moves the sum",
+        "w": "how often the digit counts",
+        "d": "how far the digit is off",
+        "ab": "the two swapped digits",
+        "x10": "the ten places from left to right; X stands for 10",
+        "Z": "the number that the rearranged IBAN becomes"
+      }
+    },
+    "checks": {
+      "cases": {
+        "barcode": {
+          "pen": {
+            "title": "Eighty-nine is one short",
+            "setting": "The pen, as printed.",
+            "reads": "The first twelve digits 4 0 0 6 3 8 1 3 3 3 9 3, counted once and three times in turn, give 89. To reach 90, 1 is missing, and that is the last digit.",
+            "why": "Checks that the page counts the right digits three times. It shows the sum with the last digit: 90."
+          },
+          "swap": {
+            "title": "A mistake the till does not see",
+            "setting": "The book, with the 6 and the 1 swapped.",
+            "reads": "In the right order 6 and 1 count 3 · 6 + 1 = 19, swapped 3 · 1 + 6 = 9. The sum falls by 10, from 100 to 90, and works again.",
+            "why": "Checks the gap in the rule: two neighbours that differ by 5."
+          },
+          "missed": {
+            "title": "Ten out of ninety",
+            "setting": "The bar code’s rule.",
+            "reads": "Of the 100 pairs, 10 have equal digits. Of the other 90, 10 differ by 5. So every ninth pair goes unnoticed, 11.1%.",
+            "why": "Checks the run through all pairs. The page shows the share that is noticed: 88.9%."
+          },
+          "isbn": {
+            "title": "Twelve times eleven",
+            "setting": "The rule of the old ISBN with its example 0-306-40615-2.",
+            "reads": "The digits 0 3 0 6 4 0 6 1 5 2 count 10, 9, 8 times and so on down to once: 0 + 27 + 0 + 42 + 24 + 0 + 24 + 3 + 10 + 2 = 132 = 12 · 11.",
+            "why": "Checks the weights of the ten-digit book number on a published example."
+          },
+          "iban": {
+            "title": "One is left over",
+            "setting": "The IBAN’s rule with its example GB82 WEST 1234 5698 7654 32.",
+            "reads": "The IBAN becomes 3214282912345698765432161182. Divided by 97 piece by piece, it leaves 70, then 29, then 24 and in the end 1.",
+            "why": "Checks the rearranging, the numbers for the letters and the division on a published example with a made-up account."
+          },
+          "ahv": {
+            "title": "The check digit of the Swiss insurance number",
+            "setting": "The made-up number: 756, then 1 to 9.",
+            "reads": "7 + 15 + 6 + 3 + 2 + 9 + 4 + 15 + 6 + 21 + 8 + 27 = 123. To reach 130, 7 is missing, so the number ends in 7.",
+            "why": "Checks that the same rule also works for the Swiss social insurance number.",
+            "step": "The source says that the number is a valid EAN-13 code, and works out no example. The digits 1 to 9 are chosen freely, the calculation is the bar code’s."
+          }
+        }
+      },
+      "symbols": {
+        "barcode_S12": "sum of the first twelve digits, counted once and three times",
+        "barcode_dS": "how far the swap moves the sum",
+        "barcode_q": "share of swapped pairs that go unnoticed",
+        "barcode_S10": "sum of the ten weighted places",
+        "barcode_r": "remainder when divided by 97",
+        "barcode_Z": "the number that the rearranged IBAN becomes",
+        "barcode_p": "last digit of the number"
+      }
+    }
+  }
+}

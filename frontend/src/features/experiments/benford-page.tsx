@@ -11,6 +11,7 @@ import { BenfordComputed, BenfordModel, BenfordTrick } from "./benford-sections"
 import { DigitsView } from "./benford-views";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/benford";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { IconAction } from "./play-controls";
@@ -91,6 +92,7 @@ export function BenfordPage() {
   return (
     <ExhibitFrame
       exhibit="benford"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.benford.at.table")}</p>

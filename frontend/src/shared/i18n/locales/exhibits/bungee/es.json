@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "bungee": {
+      "at": {
+        "bridge": "Un puente sobre un río. Una cuerda de cordones de goma está atada a la barandilla y a los pies de quien salta; hasta que ha caído tanto como mide, cuelga en un bucle a su lado.",
+        "jump": "Se deja caer. Primero cae libremente, luego la cuerda se tensa, se estira, lo frena y lo lanza de nuevo hacia arriba, cada vez menos, hasta que cuelga quieto.",
+        "question": "Elija a quien salta, la longitud de la cuerda, sus cordones y la altura del puente, y déjelo saltar: ¿hasta dónde baja, basta el puente, con qué fuerza tira la cuerda? ¿Y al principio cae de verdad solo tan rápido como una piedra?"
+      },
+      "view_scene": "El puente de lado con la cuerda y quien salta, al lado la velocidad y el tirón de la cuerda en el tiempo",
+      "view_fall": "La aceleración de quien salta mientras la cuerda está floja, según la profundidad",
+      "view_trick": "El tirón en el punto más bajo según la longitud a la que se estira la cuerda",
+      "scene": {
+        "rope": "longitud de la cuerda",
+        "lowest": "punto más bajo",
+        "stone": "piedra",
+        "depth": "profundidad bajo el puente (m)"
+      },
+      "chart": {
+        "axis_t": "tiempo (s)",
+        "speed": "velocidad (m/s), hacia abajo",
+        "pull": "tirón (pesos)"
+      },
+      "fall": {
+        "axis_y": "profundidad, fracción de la longitud de la cuerda",
+        "axis_a": "aceleración (g)",
+        "end": "{{g}} g al final de la cuerda",
+        "heavy": "cuerda tan pesada como quien salta",
+        "caption": "La aceleración de quien salta en g mientras la cuerda está floja, según su profundidad hasta la longitud de la cuerda (Heck y colegas, ecuaciones 7 y 10): continua este salto, discontinua los mismos cordones tan largos que la cuerda pesa lo mismo que quien salta. Sin la masa de la cuerda sería 1 g en todas partes, la caída libre de una piedra."
+      },
+      "trick": {
+        "axis_s": "cuerda en el punto más bajo, fracción de su longitud",
+        "axis_n": "tirón en pesos corporales",
+        "mit": "MIT, 200 lb: {{n}}",
+        "riffi": "cuerda récord: {{n}}",
+        "now": "este salto: {{n}}",
+        "caption": "El tirón de la cuerda en el punto más bajo, en pesos corporales, según la longitud a la que está estirada: 2·(L + x)/x para una cuerda sin masa propia. Con la masa de su cuerda, este salto queda un poco por encima. Además el ejemplo del MIT, 200 lb con cuatro cordones, y la cuerda récord de Wikipedia, de 249,9 m estirada hasta 610 m."
+      },
+      "play": {
+        "title": "Saltar",
+        "hint": "Inicie el salto, si quiere a cámara lenta. Cada cambio devuelve a quien salta al puente.",
+        "jumper": "Quien salta",
+        "jumper_hint": "Su masa. Quien pesa más cae más hondo, pero menos que en proporción, y siente un tirón más suave: 100 kg llegan a 43,2 m y sienten 3,79 veces su peso. La marca: 75 kg.",
+        "rope": "Longitud de la cuerda",
+        "rope_hint": "Sin estirar. Los mismos cordones, cortados más largos, caen más hondo pero tiran casi igual de fuerte: 10 m con 4,15 veces el peso, 40 m con 4,27. La marca: 20 m.",
+        "cords": "Cordones de goma",
+        "cords_hint": "Cordones según la norma militar de EE. UU., cada uno con 800 N por su longitud y 0,208 kg por metro: más cordones, más rígida y más pesada. Un solo cordón sostiene 75 kg con 2,79 veces el peso, pero solo a 71,3 m. La marca: 4.",
+        "height": "Altura del puente",
+        "height_hint": "Sobre el agua; la cuerda debe ser bastante más corta. La marca: 50 m, como en el ejemplo del MIT.",
+        "mass": "Masa de la cuerda",
+        "mass_on": "incluida",
+        "mass_off": "omitida",
+        "caption": "A la izquierda el puente de lado con la profundidad en metros, el agua debajo, la cuerda en un bucle mientras está floja y recta en cuanto tira, discontinuas su longitud y el punto más bajo; mientras la cuerda está floja cae una piedra al lado. A la derecha la velocidad (hacia abajo positiva) y el tirón de la cuerda en pesos corporales durante los primeros 30 s.",
+        "lowest_tile": "Punto más bajo",
+        "clear_tile": "Queda hasta el agua",
+        "pull_tile": "Mayor tirón",
+        "weights_tile": "En pesos corporales",
+        "end_tile": "Al final de la cuerda",
+        "earlier_tile": "Antes que una piedra",
+        "mass_tile": "Masa de la cuerda",
+        "rebound_tile": "Primer rebote hasta",
+        "hang_tile": "Al final cuelga a",
+        "status": {
+          "water": "Demasiado larga: quien salta bajaría hasta {{lowest}} m y se hundiría {{depth}} m en el agua. Acorte la cuerda o tome más cordones.",
+          "ready": "Listo: {{kg}} kg con {{cords}} cordones de {{rope}} m ({{mass}} kg de cuerda), a {{height}} m sobre el agua.",
+          "falling": "La cuerda aún cuelga floja, y quien salta cae con {{g}} g: más rápido que una piedra, porque la cuerda que cae tira de él.",
+          "free": "La cuerda aún cuelga floja. Sin su masa, quien salta cae libremente como una piedra, con 1 g.",
+          "stretching": "La cuerda está tensa y se estira: tira con {{n}} veces el peso.",
+          "bouncing": "Lo lanza de vuelta. El punto más bajo fue {{lowest}} m y el tirón allí {{pull}} veces el peso; cada rebote es más bajo.",
+          "hanging": "Cuelga quieto a {{hang}} m."
+        }
+      },
+      "model": {
+        "intro": "El modelo sigue a quien salta en tres tramos: cae mientras la cuerda está floja; la cuerda recta se estira como un muelle que solo tira; y lo lanza de vuelta, y la goma pierde cada vez algo de energía.",
+        "cords": "La cuerda está trenzada con n cordones de cuerda elástica militar de EE. UU. (MIL-C-5651D). La constante elástica de un cordón por su longitud, kL, es de 800 a 1500 N (el ejemplo del MIT toma 800 N), y pesa 14 lb cada 100 ft. Así la cuerda tira como un muelle k y pesa m: una más larga de los mismos cordones es más blanda y más pesada.",
+        "cords_numbers": "Cuatro cordones de 20 m: k = 160 N/m, 3,2 kN estiran la cuerda al doble de su longitud, y pesa 16,7 kg, μ = 0,222 para quien salta con 75 kg.",
+        "fall": "Mientras la cuerda está floja, cuelga en un bucle: un lado cuelga quieto del puente hasta la curva, el otro cae con quien salta, y sus eslabones se detienen en la curva, que baja a la mitad de la velocidad. Así calculan Heck, Uylings y Kędzierska (2010): quien salta acelera más que con g, tanto más cuanto más pesada es la cuerda y cuanto más ha caído ya.",
+        "speed": "Resuelto, da su velocidad a cada profundidad. Al final de la cuerda tiene también la energía que la cuerda perdió al caer, m·g·L/4, y cae con a(L).",
+        "speed_numbers": "Para el salto de esta página, 1,117 g al final de la cuerda: llega allí tras 2,002 s, 17,5 ms antes que una piedra, a 20,3 m/s en vez de 19,8. Con una cuerda tan pesada como quien salta son 1,625 g; el bloque de madera de los alumnos, con una cadena 5,44 veces más pesada, cayó al final con 7,42 g.",
+        "energy": "Una vez tensa, la cuerda se estira x hasta que quien salta se detiene. Sin aire y sin pérdidas en la bajada, toda la altura de la caída queda en el estiramiento de la cuerda: la de quien salta, L + x, y la de la propia cuerda.",
+        "energy_numbers": "Para el salto de esta página, x = 19,3 m: el punto más bajo está 39,3 m bajo el puente, la cuerda estirada al 196 % de su longitud, y quedan 10,7 m hasta el agua. Sin la masa de la cuerda serían 38,9 m. Quien pesa 100 kg llega a 43,2 m: un tercio más de peso, pero solo 1,21 veces el estiramiento.",
+        "pull": "Allí la cuerda tira con k·x. Dividido por M·g, solo queda cuánto está estirada: lo fuerte que es el tirón lo muestra el estiramiento por sí solo.",
+        "pull_numbers": "Aquí 3,08 kN, 4,19 veces el peso de quien salta. Se midió menos: en la cadera de diez saltadores, 2,7 g de media y 3,0 g como máximo (Fehren, Stallkamp y Nicol, 1998), con cuerdas desconocidas; el modelo no pierde nada en la bajada.",
+        "hang": "Al final quien salta cuelga donde la cuerda soporta su peso, y las oscilaciones pequeñas allí duran T_p.",
+        "hang_numbers": "Aquí 24,6 m bajo el puente, una oscilación pequeña 4,30 s. El primer rebote lo lanza hasta 7,4 m bajo el puente, muy por encima del final de la cuerda."
+      },
+      "symbols": {
+        "k": "constante elástica de la cuerda",
+        "n": "número de cordones",
+        "kL": "constante elástica de un cordón por su longitud",
+        "L": "longitud de la cuerda sin estirar",
+        "m": "masa de la cuerda",
+        "lambda": "masa de un cordón por metro",
+        "a": "aceleración de quien salta, hacia abajo",
+        "g": "aceleración de la gravedad",
+        "mu": "masa de la cuerda entre la de quien salta",
+        "v": "velocidad de quien salta, hacia abajo",
+        "y": "profundidad bajo el puente",
+        "M": "masa de quien salta",
+        "aL": "aceleración al final de la cuerda",
+        "x": "estiramiento de la cuerda en el punto más bajo",
+        "T": "tirón de la cuerda",
+        "xh": "estiramiento cuando quien salta cuelga quieto",
+        "Tp": "periodo de una oscilación pequeña",
+        "ydot": "velocidad y aceleración, hacia abajo",
+        "tL": "instante en que la cuerda se tensa por primera vez",
+        "c": "amortiguamiento de la cuerda al contraerse",
+        "zeta": "razón de amortiguamiento, supuesta 0,1"
+      },
+      "computed": {
+        "system": "Todo el modelo es una ecuación de segundo orden para la profundidad y: hasta que la cuerda se tensa por primera vez, la ecuación de Heck y colegas; después la cuerda tira mientras es más larga que L, y si no, quien salta cae libremente.",
+        "equation": "La goma devuelve menos de lo que recibió: al contraerse la cuerda tira c·|v| menos, con ζ = 0,1 (supuesto), y al estirarse con toda su fuerza. Así la primera caída no pierde nada, y cada rebote es más bajo.",
+        "solved": "Se resuelve con el método de Runge-Kutta en pasos de 1 ms. El instante en que la cuerda se tensa por primera vez y cada punto de retorno se hallan dentro de su paso partiéndolo por la mitad; allí la aceleración salta. El navegador calcula los mismos pasos.",
+        "left_out": "Omitido: la resistencia del aire, que a 20 m/s ya frena de forma notable; la masa de la cuerda una vez recta, y su bucle tras la primera caída; la curva real de la goma, que no es recta y depende de la velocidad y la temperatura; el impulso al saltar, el tamaño de quien salta, su balanceo y el arnés."
+      },
+      "sweet": {
+        "trick": "Lo fuerte que tira la cuerda abajo lo dice solo cuánto se estira. La altura de la caída, L + x, está en el estiramiento, ½·k·x², y de ahí el tirón es k·x = 2·M·g·(L + x)/x. Estirada al doble de su longitud, una cuerda tira con 4 veces el peso; al triple, con 3. Los mismos cordones, cortados más largos, se estiran en la misma proporción: caen más hondo pero no dan un tirón más fuerte. Solo más cordones o alguien más ligero lo endurecen.",
+        "numbers": "El ejemplo del MIT, 200 lb con cuatro cordones de 20 m: 41,48 m de profundidad, el 207 % de la longitud, 3436 N, 3,86 veces el peso. La cuerda récord de Wikipedia, de 249,9 m estirada hasta 610 m, al 244 %: 3,39 veces, si se omite su masa."
+      }
+    },
+    "checks": {
+      "cases": {
+        "bungee": {
+          "mit": {
+            "title": "200 lb con cuatro cordones: 41,48 m",
+            "setting": "Quien salta con 200 lb (90,7 kg) y cuatro cordones de 20 m, kL juntos 3200 N, sin la masa de la cuerda; el puente a 50 m.",
+            "reads": "El ejemplo del MIT: las cuerdas elásticas según la norma militar de EE. UU. tienen un kL de unos 800 a 1500 N, quienes saltan trenzan de tres a cinco, y cabe esperar que la cuerda se estire hasta cerca del 210 % de su longitud; sin resistencia del aire, pérdidas ni masa de la cuerda. TU Delft: tensa, a la energía potencial se suma ½·k·(r − l)²; floja, la cuerda no soporta nada.",
+            "why": "Comprueba el punto más bajo que halla la simulación de la página, Runge-Kutta en pasos de 1 ms, frente a la energía a mano: x = 21,48 m, 41,48 m bajo el puente, el 207 % de la longitud, 8,5 m sobre el agua."
+          },
+          "same": {
+            "title": "150 lb con tres cordones: igual de hondo",
+            "setting": "Quien salta con 150 lb (68,0 kg) y tres cordones de 20 m, por lo demás como en el ejemplo del MIT.",
+            "reads": "El ejemplo del MIT pregunta si la forma de la solución muestra que 150 lb con tres cordones y 250 lb con cinco llegan tan hondo como 200 lb con cuatro.",
+            "why": "Comprueba la simulación de la página para 150 lb con tres cordones frente al punto más bajo de 200 lb con cuatro, a mano: a cada cordón le tocan 50 lb, kL/(m·g) es el mismo y por tanto también el estiramiento, 41,48 m."
+          },
+          "pull": {
+            "title": "El mayor tirón: 3436 N",
+            "setting": "Como en el ejemplo del MIT: 200 lb con cuatro cordones de 20 m, sin la masa de la cuerda.",
+            "reads": "El ejemplo del MIT, parte B: ¿cuál es la fuerza máxima sobre la persona de 200 lb con cuatro cordones? TU Delft: la cuerda es un muelle de constante k que solo trabaja a tracción. Medido en diez saltadores: 2,7 g de media, 3,0 g como máximo (Fehren y colegas).",
+            "why": "Comprueba el tirón de la cuerda que halla la simulación de la página en el punto más bajo frente a (kL/L)·x a mano: 160 N/m · 21,48 m = 3436 N, 3,86 veces el peso. La fuerza neta que siente la persona es menor en su peso; las mediciones quedan por debajo, porque el modelo no pierde nada en la bajada."
+          },
+          "heavy": {
+            "title": "Una cuerda tan pesada como quien salta: 1,625 g",
+            "setting": "Quien salta con 50 kg y cuatro cordones de 60 m que pesan juntos 50,0 kg, con la masa incluida; el puente a 220 m.",
+            "reads": "Heck y colegas: la aceleración en el instante en que el bloque ha caído tanto como mide la goma es a = g·(1 + μ·(4 + μ)/8), μ la razón entre las masas de la goma y del bloque. Una cuerda elástica militar pesa 14 lb cada 100 ft.",
+            "why": "Comprueba la aceleración que halla la simulación de la página en el instante en que la cuerda se tensa frente a la ecuación 1 a mano: μ = 1,00005, 1 + 5/8 = 1,625 g."
+          },
+          "earlier": {
+            "title": "Al final de la cuerda tras 2,0021 s, 17,5 ms antes que una piedra",
+            "setting": "El salto de la página: 75 kg con cuatro cordones de 20 m, 16,7 kg de cuerda.",
+            "reads": "Heck y colegas: la ecuación 10 da v² según la profundidad y. Para el tiempo de caída solo dan sus límites: √(2L/g) sin la masa de la cuerda, 0,847·√(2L/g) para la cadena sola.",
+            "why": "Comprueba el tiempo tras el cual la simulación de la página encuentra la cuerda tensa frente a la ecuación 10 integrada a mano (regla del punto medio, 20 000 pasos): 2,0021 s, 17,5 ms antes de los 2,0196 s de una piedra.",
+            "step": "Ninguna fuente da el tiempo en sí. Con v de la ecuación 10, dt = dy/v; tras y = L·u², dy = 2L·u·du, el integrando es suave."
+          }
+        }
+      },
+      "symbols": {
+        "bungee_x": "estiramiento en el punto más bajo",
+        "bungee_kL": "constante elástica por longitud sin estirar",
+        "bungee_L": "longitud de la cuerda sin estirar",
+        "bungee_m": "masa de quien salta",
+        "bungee_T": "tirón de la cuerda",
+        "bungee_aL": "aceleración al final de la cuerda",
+        "bungee_mu": "masa de la cuerda entre la de quien salta",
+        "bungee_n": "número de cordones",
+        "bungee_lambda": "masa de un cordón por metro",
+        "bungee_M": "masa de quien salta",
+        "bungee_tL": "tiempo hasta el final de la cuerda",
+        "bungee_y": "profundidad bajo el puente",
+        "bungee_v": "velocidad de quien salta"
+      }
+    }
+  }
+}

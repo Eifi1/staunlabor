@@ -1,0 +1,204 @@
+{
+  "experiments": {
+    "ticking": {
+      "at": {
+        "flasher": "Un intermitente, como el de un coche. Una batería llena despacio un depósito. Cuando está bastante lleno, la lámpara se enciende y lo vacía; cuando está bastante vacío, se apaga, y todo vuelve a empezar.",
+        "play": "Nadie marca el ritmo. Cambie la batería, la resistencia y los umbrales hasta que el tictac se detenga: hay dos maneras. Envíe después pulsos desde fuera, como el nódulo sinusal en el corazón."
+      },
+      "view_scene": "A la izquierda, un depósito que se llena y se vacía, con una lámpara intermitente encima; a la derecha, la tensión a lo largo del tiempo entre dos umbrales",
+      "view_swing": "A la izquierda, velocidad frente a desviación; a la derecha, la desviación a lo largo del tiempo, ambas para la ecuación de van der Pol",
+      "view_goals": "Hacia dónde tiende la tensión con la lámpara apagada y con la lámpara encendida, para distintas resistencias",
+      "scene": {
+        "on": "se enciende: {{v}} V",
+        "off": "se apaga: {{v}} V",
+        "lamp": "luz",
+        "pulse": "pulsos",
+        "battery": "batería {{v}} V",
+        "last": "los últimos {{s}} s"
+      },
+      "play": {
+        "title": "El intermitente",
+        "hint": "Un condensador como depósito, una batería, dos resistencias, un interruptor con dos umbrales. Los valores son inventados, no son de un coche.",
+        "caption": "La tensión del depósito sube hasta el umbral superior y baja hasta el inferior. Si la lámpara parpadea más de tres veces por segundo, aquí se dibuja con brillo uniforme.",
+        "supply": "Batería",
+        "supply_hint": "La tensión hasta la que quiere llenarse el depósito.",
+        "fill": "Resistencia de llenado",
+        "fill_hint": "Cuanto mayor es, más despacio se llena el depósito.",
+        "store": "Tamaño del depósito",
+        "store_hint": "El doble de grande significa que todo dura el doble.",
+        "upper": "Umbral superior",
+        "upper_hint": "Aquí se enciende la lámpara.",
+        "lower": "Umbral inferior",
+        "lower_hint": "Aquí se apaga la lámpara.",
+        "pulses": "Pulsos desde fuera",
+        "pulses_hint": "Un empujón breve enciende enseguida la lámpara apagada si el depósito está por encima del umbral inferior.",
+        "pulse_rate": "Pulsos por minuto",
+        "pulse_rate_hint": "La marca indica el ritmo propio del intermitente.",
+        "tile_rate": "Ritmo propio",
+        "tile_rate_note": "Norma para intermitentes: de {{a}} a {{b}}. Corazón en reposo: de {{c}} a {{d}}.",
+        "tile_paced": "Con pulsos",
+        "tile_dark": "Apagada",
+        "tile_lit": "Encendida",
+        "never": "no termina nunca",
+        "tile_goal": "Meta con luz",
+        "tile_goal_note": "debe quedar por debajo de {{v}} V",
+        "tile_least": "Resistencia mínima",
+        "tile_least_note": "por debajo, sigue encendida",
+        "status": {
+          "ticks": "Marca el ritmo por sí solo: {{n}} veces por minuto, cada vez {{dark}} s apagada y {{lit}} s encendida.",
+          "fast": "Marca {{n}} veces por minuto. Es demasiado rápido para contarlas.",
+          "dark": "Sin tictac: el depósito se llena como mucho hasta {{v}} V y no supera el umbral superior. La lámpara sigue apagada.",
+          "lit": "Sin tictac: la batería rellena tan deprisa que el depósito no baja de {{v}} V. La lámpara sigue encendida.",
+          "both": "Sin tictac: ambos estados pueden durar. Lo apagado sigue apagado, lo encendido sigue encendido.",
+          "both_pulses": "Sin tictac: un pulso enciende la lámpara, y entonces sigue encendida.",
+          "led": "Los pulsos mandan: la lámpara se enciende con cada pulso, {{n}} veces por minuto.",
+          "mixed": "Los pulsos no mandan: la lámpara se enciende unas {{n}} veces por minuto, unas {{own}} de ellas por sí sola.",
+          "missed": "La lámpara responde solo a unos {{n}} de {{all}} pulsos por minuto. Los demás llegan cuando aún está encendida o el depósito aún está demasiado vacío."
+        }
+      },
+      "swing": {
+        "title": "De redonda a brusca",
+        "hint": "Una ecuación capaz de ambas cosas: oscilar como un péndulo y bascular como el intermitente.",
+        "caption": "Dentro de la franja clara la oscilación recibe impulso; fuera, freno. La línea gruesa es la trayectoria en la que todo acaba; la fina, su comienzo.",
+        "mu": "Intensidad μ",
+        "mu_hint": "Cuánto se impulsa y se frena. Con 0 no ocurre ninguna de las dos cosas.",
+        "start": "Comienzo en",
+        "start_hint": "Se suelta con esta desviación.",
+        "round": "Redonda",
+        "jerky": "Brusca",
+        "phase": "Velocidad frente a desviación",
+        "time": "Desviación en el tiempo",
+        "tile_period": "Duración de una oscilación",
+        "tile_size": "Desviación en la meta",
+        "tile_own": "cada comienzo conserva la suya",
+        "tile_between": "Tiempo entre −1 y 1",
+        "tile_between_note": "un tercio si la oscilación es redonda",
+        "status": {
+          "free": "Sin impulso ni freno, cada oscilación conserva su tamaño, aquí {{last}}.",
+          "arrived": "Desde un comienzo en {{start}} acaba con una desviación de {{last}}. Lo hace desde cualquier comienzo.",
+          "growing": "Todavía crece: la desviación va por {{last}} y la meta está en {{goal}}.",
+          "shrinking": "Todavía se reduce: la desviación va por {{last}} y la meta está en {{goal}}."
+        }
+      },
+      "goals": {
+        "dark": "meta sin luz",
+        "lit": "meta con luz",
+        "on": "se enciende",
+        "off": "se apaga",
+        "stays": "sigue encendida",
+        "ticks": "hace tictac",
+        "axis": "resistencia de llenado, kΩ",
+        "caption": "El intermitente de arriba con 12 V. Marca el ritmo mientras las dos metas queden fuera de la banda de color, una por encima y otra por debajo."
+      },
+      "model": {
+        "intro": "En el depósito hay una tensión. Siempre tiende hacia una meta, al principio deprisa y luego cada vez más despacio.",
+        "filling": "Cuanto más lejos está la meta, más deprisa cambia la tensión. El tiempo τ dice lo perezoso que es el depósito.",
+        "goals": "Sin luz, la meta es la batería. Con la lámpara encendida, una parte sale por ella mientras la batería sigue llenando. La meta queda entonces más abajo y el depósito es más ágil.",
+        "numbers": "En el intermitente de arriba las metas son 12 V y 3 V, y los umbrales, 8 V y 4 V. Está 0,52 s apagado y 0,30 s encendido, en total 0,82 s: 73 veces por minuto.",
+        "period": "Un ciclo dura lo que el camino del umbral inferior al superior y de vuelta. Ambas partes crecen con el depósito: el doble de depósito, la mitad de ritmo.",
+        "condition": "La meta con luz debe quedar por debajo del umbral inferior, y la meta sin luz, por encima del superior. Si no, la tensión se detiene antes y no hay tictac.",
+        "heart": "También en el nódulo sinusal del corazón la tensión de las células sube despacio hasta un umbral; entonces se disparan y vuelven a empezar. Otras células del corazón también pueden hacerlo, pero más despacio. El pulso del nódulo sinusal les llega antes de que ellas estén listas, y por eso marca el ritmo.",
+        "pulses": "En el modelo ocurre lo mismo: los pulsos a 90 por minuto mandan sobre el intermitente, que por sí solo llegaría a 73. Los pulsos a 60 por minuto no mandan. Entonces se enciende 90 veces por minuto, 60 de ellas por sí solo, y el ritmo se vuelve irregular.",
+        "pol_intro": "En los años veinte, Balthasar van der Pol halló una ecuación que lleva de la oscilación redonda a la que bascula. A esta la llamó oscilación de relajación. En 1928, él y J. van der Mark construyeron un modelo eléctrico del corazón con tres de estos osciladores.",
+        "pol": "Sin la parte central es un péndulo. La parte central impulsa mientras x está entre −1 y 1, y frena fuera. Por eso las oscilaciones pequeñas crecen, las grandes se reducen y todas acaban en la misma. En matemáticas se llama ciclo límite.",
+        "limits": "Si μ es pequeño, una oscilación dura lo que la del péndulo. Si μ es grande, la duración crece con μ: un avance lento alterna con saltos repentinos.",
+        "pol_numbers": "La desviación en la meta es siempre casi 2. Con μ = 0,1 una oscilación dura 6,29; con μ = 10, ya 19,1; ahí el valor sencillo 1,61·μ todavía se queda corto en 2,9. La oscilación redonda pasa un tercio del tiempo entre −1 y 1; la brusca, con μ = 10, solo un 7 %.",
+        "real": "El modelo muestra solo lo que tienen en común. En los coches antiguos, una lámina bimetálica que se calentaba y se enfriaba cortaba la corriente; hoy lo hace un oscilador de relajación en la unidad de control, y el clic sale a menudo del altavoz. Una célula del corazón no es un condensador con interruptor: tiene varios tipos de canales en su membrana, y los nervios la aceleran o la frenan.",
+        "more": "Exposiciones relacionadas:"
+      },
+      "computed": {
+        "system": "El intermitente tiene dos estados, apagado y encendido. En cada uno rige una ecuación lineal de primer orden, que se resuelve de forma exacta.",
+        "exact": "La distancia a la meta se reduce en la misma proporción en tiempos iguales. Así se calcula cuándo se alcanza el siguiente umbral, y el ordenador salta de suceso en suceso: un umbral o un pulso.",
+        "solved": "Cómo responde el intermitente a los pulsos se cuenta con 240 de ellos. La ecuación de van der Pol no tiene una solución así; se calcula con el método clásico de Runge-Kutta en pasos de 0,005. Las duraciones coinciden con la tabla de J. A. Zonneveld (1966).",
+        "left_out": "Se omiten el tiempo que necesita el propio interruptor, el circuito de la lámpara y todo lo que hace envejecer y variar los componentes. Los marcapasos reales nunca van del todo regulares."
+      },
+      "sweet": {
+        "trick": "No hace falta nadie que marque el ritmo. Hacen falta un suministro constante, un depósito y dos umbrales. El truco: ninguno de los dos estados debe llegar adonde se dirige. El apagado quiere llegar a 12 V y se interrumpe a 8 V; el encendido quiere llegar a 3 V y se interrumpe a 4 V.",
+        "numbers": "Si un estado llega, se acabó el tictac. Con una batería de 8 V el depósito nunca supera el umbral superior: sigue apagado. Con 50 kΩ o menos, la batería rellena tan deprisa que ya no baja de 4 V: sigue encendido.",
+        "slower": "Por eso, llenar más deprisa solo acelera el ritmo hasta cierto punto. Lo más rápido es a unos 65 kΩ, 75 veces por minuto. Con 52 kΩ ya solo son 61, porque la lámpara necesita 0,62 s para vaciar el depósito."
+      },
+      "symbols": {
+        "tau": "tiempo en que la distancia a la meta se reduce al 37 %",
+        "v": "tensión del depósito",
+        "g": "meta de la tensión",
+        "t": "tiempo",
+        "Vs": "tensión de la batería",
+        "R": "resistencia de llenado",
+        "r": "resistencia por la que se vacía el depósito con luz",
+        "C": "capacidad del depósito",
+        "gd": "meta sin luz",
+        "gl": "meta con luz",
+        "taud": "τ sin luz",
+        "taul": "τ con luz",
+        "T": "duración de un ciclo",
+        "hi": "umbral superior",
+        "lo": "umbral inferior",
+        "x": "desviación",
+        "mu": "intensidad de impulso y freno",
+        "Tp": "duración de una oscilación, en la unidad de tiempo de la ecuación",
+        "h": "tiempo hasta el siguiente suceso",
+        "tpol": "tiempo, en la unidad de la ecuación"
+      }
+    },
+    "checks": {
+      "cases": {
+        "ticking": {
+          "dark": {
+            "title": "0,520 s apagado",
+            "setting": "12 V, 75 kΩ, 10 µF, umbrales a 4 y 8 V, sin pulsos.",
+            "reads": "Wikipedia: el tiempo del umbral inferior al superior es RC por el logaritmo del cociente de las distancias a la tensión de la batería.",
+            "why": "Comprueba cuánto tiempo está apagado el intermitente: 0,75 s por ln 2."
+          },
+          "period": {
+            "title": "0,822 s por ciclo",
+            "setting": "Como antes: 12 V, 75 kΩ, 10 µF, umbrales a 4 y 8 V.",
+            "reads": "El tiempo apagado y el encendido, cada uno hasta su umbral.",
+            "why": "Comprueba el ciclo completo, con el tiempo encendido.",
+            "step": "La fuente solo calcula el llenado. Con luz, las dos resistencias están conectadas al depósito: meta 12 V · 25/100 = 3 V, τ = 18,75 kΩ · 10 µF = 0,1875 s. La misma solución da 0,1875 s · ln 5 = 0,302 s."
+          },
+          "stuck": {
+            "title": "Desde 50 kΩ hacia abajo sigue encendido",
+            "setting": "12 V, 50 kΩ de llenado, 25 kΩ con luz, umbral inferior 4 V.",
+            "reads": "La meta con luz queda justo en el umbral inferior.",
+            "why": "Comprueba la resistencia mínima, por debajo de la cual ya no hay tictac.",
+            "step": "La fuente dice con palabras que la lámpara nunca se apaga si R es demasiado pequeña. El límite está donde V_s·r/(R + r) alcanza el umbral inferior: 12 · 25/(R + 25) = 4 da R = 50 kΩ."
+          },
+          "led": {
+            "title": "90 pulsos mandan sobre un ritmo de 73",
+            "setting": "El intermitente a 73 por minuto y 90 pulsos por minuto.",
+            "reads": "Si cada pulso llega antes que el umbral propio, el ritmo es el de los pulsos.",
+            "why": "Comprueba que manda el reloj más rápido, como el nódulo sinusal en el corazón.",
+            "step": "La fuente lo describe en el corazón: el más rápido dispara a los más lentos antes de que estén listos. Aquí llega un pulso cada 0,667 s, y el intermitente solo necesitaría 0,822 s. Así que se enciende 90 veces por minuto."
+          },
+          "jerky": {
+            "title": "μ = 10: una oscilación dura 19,078",
+            "setting": "La ecuación de van der Pol con μ = 10.",
+            "reads": "La tabla de Zonneveld da 19,07837 para 10.",
+            "why": "Comprueba la duración de la oscilación brusca con un cálculo de 1966."
+          },
+          "round": {
+            "title": "μ = 0,5: una oscilación dura 6,381",
+            "setting": "La ecuación de van der Pol con μ = 0,5.",
+            "reads": "La serie para μ pequeño, aquí hasta la cuarta potencia.",
+            "why": "Comprueba la duración de la oscilación casi redonda: un poco más que 2π."
+          }
+        }
+      },
+      "symbols": {
+        "ticking_Td": "tiempo apagado",
+        "ticking_R": "resistencia de llenado",
+        "ticking_C": "capacidad del depósito",
+        "ticking_Vs": "tensión de la batería",
+        "ticking_hi": "umbral superior",
+        "ticking_lo": "umbral inferior",
+        "ticking_T": "duración de un ciclo o de una oscilación",
+        "ticking_taud": "lentitud sin luz, RC",
+        "ticking_taul": "lentitud con luz",
+        "ticking_gl": "meta con luz",
+        "ticking_r": "resistencia por la que se vacía el depósito con luz",
+        "ticking_n": "ciclos por minuto",
+        "ticking_mu": "intensidad de impulso y freno"
+      }
+    }
+  }
+}

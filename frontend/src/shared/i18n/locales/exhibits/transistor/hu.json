@@ -1,0 +1,207 @@
+{
+  "experiments": {
+    "transistor": {
+      "at": {
+        "cut": "Itt egy felvágott tranzisztor látható. Alul szilícium van, rajta egy vékony réteg, amely nem vezet, és azon egy lemez, a gate. Az elektronok balról, a source felől jönnek, és jobbra, a drainhez kell eljutniuk.",
+        "tap": "Adjon feszültséget a gate-re, és nézze, hogyan jön létre alatta egy csatorna. A drain áramkörében egy lámpa van. A számítás a 2N7000 adataival készül, ez egy elterjedt különálló tranzisztor.",
+        "pair": "Váltson ezután a párra: két tranzisztor egy bemeneten. Ilyen párokból épülnek a számítógépek csipjei."
+      },
+      "view_scene": "Egy tranzisztor metszete: a gate, a szigetelőréteg, a csatorna az elektronjaival és a lámpa",
+      "view_pair": "Két tranzisztor egymás fölött egy bemeneten, köztük a kimenet",
+      "view_chart": "Az áram a tranzisztoron eső feszültség függvényében, a lámpa egyenesével és a ponttal, ahol a kettő egyezik",
+      "view_curve": "A pár kimenetének feszültsége a bemenet feszültségének függvényében",
+      "view_trick": "Ami a küszöb alatt az áramból megmarad, tízszeres lépésekben",
+      "scene": {
+        "gate": "Gate",
+        "source": "Source",
+        "drain": "Drain",
+        "silicon": "Szilícium",
+        "input": "Bemenet",
+        "output": "Kimenet",
+        "open": "nyitva",
+        "part": "félig nyitva",
+        "shut": "zárva"
+      },
+      "chart": {
+        "axis_i": "Áram, mA",
+        "axis_v": "Feszültség a tranzisztoron, V",
+        "caption": "Erős görbe: amennyit a tranzisztor a beállított gate-feszültségnél átenged, halványan négy másiknál. Egyenes: amennyit a lámpa átenged. A pont mindkettőn rajta van."
+      },
+      "curve": {
+        "axis_out": "Kimenet, V",
+        "axis_in": "Bemenet, V",
+        "through": "keresztül, legfeljebb {{ma}} mA",
+        "caption": "Vastag: a kimenet. A tápfeszültség felénél billen át. Vékony, saját léptékben: az áram, amely ekkor mindkettőn átfolyik."
+      },
+      "trick": {
+        "axis_y": "ami marad, tízszeres lépésekben",
+        "axis_x": "a küszöb alatt, mV",
+        "typical": "szokásos: tizedenként 70 mV",
+        "ideal": "legjobb esetben: 60 mV",
+        "caption": "Minden vonal a fölötte lévő tizede. Szaggatva: 200 mV-tal a küszöb alatt."
+      },
+      "play": {
+        "title": "A csap megnyitása",
+        "hint": "Vigye a gate feszültségét lassan 2,1 V fölé, és figyelje a csatornát és a lámpát.",
+        "kind": "Elrendezés",
+        "kinds": {
+          "one": "Egy lámpával",
+          "pair": "Egy pár"
+        },
+        "shut": "0 V rákapcsolása",
+        "full": "5 V rákapcsolása",
+        "gate": "Feszültség a gate-en",
+        "gate_hint": "A jel 2,1 V-nál a küszöb: fölötte jön létre a csatorna.",
+        "input": "Feszültség a bemeneten",
+        "input_hint": "A jelek: 2,1 V-tól nyit az alsó, 2,5 V-nál billen a kimenet, 2,9 V-tól zárva van a felső.",
+        "supply": "Tápfeszültség",
+        "supply_hint": "A lámpán és a tranzisztoron együtt eső feszültség.",
+        "load": "A lámpa ellenállása",
+        "load_hint": "Állandó ellenállásként számolva. Egy igazi izzóé hidegen jóval kisebb, mint melegen.",
+        "caption_one": "Színesen a gate alatt: a szigetelőréteg, alatta a csatorna, ott a legmélyebb, ahol a gate a legerősebben vonz. A pontok elektronokat jelentenek. A számuk, a sebességük és a csatorna mélysége csak jelzésszerű.",
+        "caption_pair": "Két tranzisztor a pozitív pólus és a föld között. Az alsó magas bemeneti feszültségnél nyit, a felső alacsonynál. Jobbra a kimenet feszültsége.",
+        "current": "Áram",
+        "drain": "Feszültség a tranzisztoron",
+        "tap_heat": "Hő a tranzisztorban",
+        "lamp_heat": "A lámpa teljesítménye",
+        "gain": "Erősítés",
+        "gain_note": "változás a drainen a gate változásához képest",
+        "left": "Maradék a küszöb alatt",
+        "left_note": "legjobb esetben, a küszöbnél folyó áramból",
+        "left_open": "a küszöb fölött",
+        "out": "Kimenet",
+        "through": "Mindkettőn át",
+        "energy": "Egyszer fel és le",
+        "energy_note": "egy következő pár két gate-jére",
+        "status": {
+          "off": "Zárva: a gate-en lévő {{gate}} V nincs a 2,1 V-os küszöb fölött. Ebben a modellben nem folyik áram.",
+          "saturated": "Félig nyitva: {{ma}} mA. A csatorna a drain előtt véget ér, és a gate szabja meg az áramot. A tranzisztoron {{v}} V marad.",
+          "linear": "Nyitva: {{ma}} mA. A csatorna a drainig ér. A tranzisztoron {{v}} V marad, a többit a lámpa kapja.",
+          "high": "{{gate}} V bemenetnél csak a felső van nyitva. A kimeneten {{v}} V van, és nem folyik áram.",
+          "low": "{{gate}} V bemenetnél csak az alsó van nyitva. A kimeneten {{v}} V van, és nem folyik áram.",
+          "both": "{{gate}} V-nál mindkettő nyitva van egy kicsit: {{ma}} mA folyik át rajtuk. A kimeneten {{v}} V van.",
+          "half": "Pontosan a tápfeszültség felénél a kimenet átbillen; a közepe látszik, {{v}} V. Mindkettőn {{ma}} mA folyik át, több, mint bárhol másutt.",
+          "under": "kevesebb mint {{ma}}"
+        }
+      },
+      "model": {
+        "intro": "A gate annál több elektront vonz, minél jobban meghaladja a feszültsége a küszöböt. A drain felé a csatorna elvékonyodik, mert ott maga a drain is vonz, és a gate-nek kevesebb marad.",
+        "piece": "A csatorna minden darabján ugyanaz az áram folyik át: töltés szorozva a sebességgel. Ahol kevés a töltés, ott gyorsabbnak kell lennie.",
+        "law": "Az összes darab összeadva. A küszöb alatt semmi sem folyik. Fölötte az áram először a drain feszültségével nő, majd változatlan marad, amint a csatorna a drain előtt véget ér.",
+        "part": "A küszöb és K az adatlap tipikus értékeiből származik. Egy-egy darab már 0,8 V-nál vagy csak 3 V-nál is nyithat. Erős áramnál a törvény túl sokat ígér: 5 V-os gate-nél 1,08 A-t, míg az adatlap görbéje körülbelül 0,8 A-t mutat. Ez az oldal 200 mA alatt marad.",
+        "lamp": "A lámpán és a tranzisztoron ugyanaz az áram folyik. Hogy a lámpa mennyit enged át, attól függ, mennyi feszültség marad neki.",
+        "lamp_numbers": "5 V tápfeszültséggel és 50 Ω-mal 2,6 V-os gate-nél 32 mA, 3 V-nál 89 mA, 5 V-nál 97 mA folyik. A lámpa 100 mA-nél többet nem enged át.",
+        "heat": "Félig nyitva melegszik a tranzisztor a legjobban: legfeljebb 125 mW-tal, annyival, amennyit ekkor a lámpa kap. 5 V-os gate-nél ez 13 mW, a lámpa pedig 474 mW-ot kap. Kapcsoláshoz ezért teljesen kinyitják, vagy egyáltalán nem. Félig nyitva viszont erősít: 2,6 V-os gate körül a drain feszültsége bő hatszor annyit változik, mint a gate-é, ellenkező irányban.",
+        "pair_intro": "A párban a felső tranzisztor a másik fajtából való: akkor nyit, ha a bemenet jóval az 5 V-os tápfeszültség alatt van. Itt pontos tükörképe az alsónak.",
+        "pair": "Mindkettő ugyanannyi áramot enged át; ebből következik a kimenet. A képlet a küszöbtől a tápfeszültség feléig érvényes, azon túl a tükörképe.",
+        "pair_numbers": "2,4 és 2,6 V bemenet között a kimenet 4,9 V-ról 0,1 V-ra esik. Közben legfeljebb 20 mA folyik át mindkettőn. 2,1 V alatt és 2,9 V fölött a kettő közül az egyik mindig zárva van: nyugalomban ebben a modellben nem folyik áram.",
+        "energy": "Amibe egy vezeték egyszeri feltöltése a tápfeszültségre, majd kisütése kerül. Az egész hővé válik.",
+        "energy_numbers": "A 2N7000 két gate-je együtt 40 pF. 5 V-nál egyszer fel és le 1 nJ-ba kerül. Másodpercenként egymilliárdszor ez 1 W lenne. Egy csipben a gate-ek sokkal kisebbek.",
+        "nand": "Négy tranzisztor olyan logikai kaput ad, amelynek kimenete csak akkor alacsony, ha mindkét bemenete magas. Ami logikai kapukból felépíthető:"
+      },
+      "computed": {
+        "system": "Itt nem telik az idő. Minden beállításhoz azt a pontot keressük, ahol a tranzisztor és a lámpa ugyanannyi áramot enged át. Ez egy másodfokú egyenlet.",
+        "depth": "Milyen erősen vonz még a gate az egyes helyeken. Ebből veszi a rajz, hogy milyen mély a csatorna, és milyen sűrűn állnak az elektronok.",
+        "solved": "A párnál a kimenetre minden szakaszon van képlet. Csak pontosan a tápfeszültség felénél hagyja nyitva a modell; ott a közepe látszik.",
+        "left_out": "Kimaradt a hozzávezetések ellenállása, a melegedés, a source és a drain közötti dióda és a kapcsoláshoz szükséges idő. Az igazi tranzisztorokban az áram elzáródott csatornánál is nő még egy kicsit. A mai csipek parányi tranzisztoraiban az elektronok gyakran már a legnagyobb sebességükkel mennek, és a négyzetes törvény nem érvényes."
+      },
+      "sweet": {
+        "trick": "A gate nem ér a szilíciumhoz. Közöttük olyan réteg van, amely nem vezet. Az elektromos tér azonban áthatol rajta: a gate pozitív töltése elektronokat gyűjt maga alá, és ahol elég sok van belőlük, ott a szilícium vezet. Ha megszűnik a feszültség, eltűnik a csatorna. Csak elektronok mozdultak el.",
+        "numbers": "Ezért a gate-nek alig kell áram. Az adatlap legfeljebb 10 nA-t enged meg, 15 V-nál. A lámpán 5 V-os gate-nél 97 mA folyik, csaknem tízmilliószor annyi.",
+        "seep_intro": "Egészen azonban nem zár a csap. A küszöb alatt is átjut néhány elektron, mert a melegben nem mind egyformán erősen mozog.",
+        "seep": "Ahhoz, hogy az áram a tizedére essen, szobahőmérsékleten legalább 60 mV-tal kevesebb kell a gate-en. Ezt a hőmérséklet szabja meg.",
+        "seep_numbers": "A csipekben a küszöb gyakran alacsony, például 0,2 V. 0 V-os gate-nél ekkor a küszöbnél folyó áramnak legjobb esetben 1/2300 része marad, a szokásos, tizedenkénti 70 mV-nál 1/720. Ez kevés, de több milliárd tranzisztornál összeadódik: ez az egyik oka, hogy egy csip akkor is fogyaszt áramot, amikor semmit sem csinál.",
+        "history": "Julius Lilienfeld 1925-ben nyújtotta be az ötlet szabadalmát; megépíteni nem tudta. 1947-ben John Bardeen és Walter Brattain a Bell Labsben más felépítésű tranzisztort mutatott be, 1960-ban pedig ott működött az első, amelynek gate-je oxidon ült. Az első mikroprocesszorban, az 1971-es Intel 4004-ben körülbelül 2300 tranzisztor volt, egy 2023-as telefon csipjében 19 milliárd van."
+      },
+      "symbols": {
+        "I": "áram a draintől a source felé",
+        "K": "a tranzisztor erőssége, itt 0,256",
+        "VGS": "a gate feszültsége a source-hoz képest",
+        "VT": "küszöb, itt 2,1 V",
+        "VDS": "a drain feszültsége a source-hoz képest",
+        "V": "feszültség a csatornában az y helyen",
+        "y": "hely a csatornában, a source-tól mérve",
+        "L": "a csatorna hossza",
+        "U": "tápfeszültség",
+        "R": "a lámpa ellenállása",
+        "Vin": "feszültség a bemeneten",
+        "Vout": "feszültség a kimeneten",
+        "a": "mennyivel van az alsó a küszöbe fölött",
+        "b": "mennyivel van a felső a küszöbe fölött",
+        "E": "energia egyszeri fel-le váltáshoz",
+        "C": "a rákapcsolt gate-ek kapacitása",
+        "IT": "áram a küszöbnél",
+        "S": "feszültség egy tízszeres tényezőhöz",
+        "k": "Boltzmann-állandó",
+        "T": "hőmérséklet, 300 K",
+        "q": "az elektron töltése"
+      }
+    },
+    "checks": {
+      "cases": {
+        "transistor": {
+          "open": {
+            "title": "Nyitva: 0,14 V vész el",
+            "setting": "4,5 V a gate-en, 3,9 V tápfeszültség és 50 Ω: így 75 mA folyik.",
+            "reads": "A 2N7000 adatlapja tipikus feszültségként 0,14 V-ot ad meg 4,5 V-os gate-nél és 75 mA-nél.",
+            "why": "Egy valódi alkatrészen ellenőrzi a törvényt. 0,126 V jön ki, 10 %-kal kevesebb, mert hiányzik a hozzávezetések ellenállása. K megállapításához ez az érték nem szolgált."
+          },
+          "pinched": {
+            "title": "Félig nyitva: 20,5 mA",
+            "setting": "2,5 V a gate-en, 5 V tápfeszültség, 50 Ω.",
+            "reads": "0,4 V négyzete szorozva 0,256 felével.",
+            "why": "Az áramot ellenőrzi, amikor a csatorna a drain előtt véget ér. A forrás egy kis, a drain feszültségével járó többletet is ismer; itt ez nulla."
+          },
+          "lamp": {
+            "title": "A tranzisztor és a lámpa egyetért: 97,3 mA",
+            "setting": "5 V a gate-en, 5 V tápfeszültség, 50 Ω.",
+            "reads": "A csatorna 200 darabból összeadva, a feszültség pedig addig felezve, amíg mindkettő ugyanannyi áramot enged át.",
+            "why": "Azt a pontot ellenőrzi, ahol a görbe és az egyenes metszi egymást.",
+            "step": "A forrás a csatorna egy darabjának egyenletét adja. A lámpa árama (U − V)/R; a kettőt egyenlővé tesszük."
+          },
+          "pair": {
+            "title": "A pár 2,3 V-nál: 4,97 V a kimeneten",
+            "setting": "A pár 2,3 V-tal a bemeneten.",
+            "reads": "Az alsó tranzisztor 5,1 mA-t enged át. A felsőn épp annyi feszültség esik, amennyinél ez is 5,1 mA-t enged át.",
+            "why": "A kimenetet ellenőrzi, amíg még magas, mielőtt átbillen.",
+            "step": "A forrás megmondja, melyik szakaszon melyiknek a csatornája záródik el. A két áramot egyenlővé téve adódik a kimenet."
+          },
+          "seep": {
+            "title": "0,2 V-tal a küszöb alatt: 0,044 % marad",
+            "setting": "1,9 V a gate-en.",
+            "reads": "300 K-en az áram legjobb esetben 60 mV-onként, pontosabban 59,5 mV-onként esik a tizedére.",
+            "why": "A küszöb alatti maradékot ellenőrzi. 0,2 V bő három ilyen lépés."
+          },
+          "energy": {
+            "title": "Egyszer fel és le: 1 nJ",
+            "setting": "A pár 0 V-tal a bemeneten.",
+            "reads": "A kapacitás szorozva a feszültség négyzetével: 40 pF szorozva 25 V²-tel.",
+            "why": "A kapcsolás energiáját ellenőrzi. Az adatlap egy gate-re 20 pF-ot ad meg, 0 V-os gate-nél és 25 V-os drainnél mérve."
+          }
+        }
+      },
+      "symbols": {
+        "transistor_VDS": "feszültség a tranzisztoron",
+        "transistor_VGS": "feszültség a gate-en",
+        "transistor_VT": "küszöb, 2,1",
+        "transistor_K": "a tranzisztor erőssége, 0,256",
+        "transistor_U": "tápfeszültség",
+        "transistor_R": "a lámpa ellenállása, 50",
+        "transistor_I": "áram",
+        "transistor_V": "feszültség a csatornában",
+        "transistor_a": "az alsó tranzisztor a küszöbe fölött",
+        "transistor_b": "a felső tranzisztor a küszöbe fölött",
+        "transistor_v": "feszültség a felső tranzisztoron",
+        "transistor_Vout": "kimenet",
+        "transistor_Vin": "bemenet",
+        "transistor_IT": "áram a küszöbnél",
+        "transistor_S": "feszültség egy tízszeres tényezőhöz",
+        "transistor_kB": "Boltzmann-állandó",
+        "transistor_T": "hőmérséklet, 300",
+        "transistor_q": "az elektron töltése",
+        "transistor_E": "energia",
+        "transistor_C": "két gate kapacitása, 40 pF"
+      }
+    }
+  }
+}

@@ -14,7 +14,7 @@ he says himself that near 2 mm it lies about 4 % too high, and that is the
 tolerance here. Marshall and Palmer's sizes in a shower are not on the page.
 
 The page draws the browser port (``simulate/raindrop.ts``), held to this
-engine by ``engine-cases.json``. The expected values are the sources' formulas
+engine by ``simulate/cases``. The expected values are the sources' formulas
 worked by hand, or their printed numbers, never the engine's.
 """
 

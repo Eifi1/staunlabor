@@ -2,7 +2,7 @@
  * Efron's dice against a mocked engine whose answer is the real engine's
  * (`src/test/experiments.ts`): A against the die that beats it, waiting, the
  * chance and the table of every pair held back, games rolled as the engine
- * rolls them from the same seed (`engine-cases.json`), a die chosen for the
+ * rolls them from the same seed (`simulate/cases`), a die chosen for the
  * opponent, a new run, and the table with two dice each.
  */
 import { beforeEach, describe, expect, it } from "vitest";
@@ -11,7 +11,7 @@ import { E, legends, mockExperiments, showAnswer } from "@/test/experiments";
 import { renderWithProviders } from "@/test/render";
 import { formatNumber } from "@/shared/lib/format";
 import { DicePage } from "./dice-page";
-import cases from "./simulate/engine-cases.json";
+import cases from "./simulate/cases/dice.json";
 import { useTried } from "./tried";
 
 beforeEach(() => {
@@ -28,7 +28,7 @@ const fill = (text: string, values: Record<string, string | number>) =>
 
 /** The engine's run of the exhibit's die against its counter from the seed 1970. */
 const exhibitRun = () => {
-  const run = cases.dice.runs.find((r) => r.first === "A" && r.second === "D" && r.seed === 1970);
+  const run = cases.runs.find((r) => r.first === "A" && r.second === "D" && r.seed === 1970);
   expect(run).toBeDefined();
   return run!.duel;
 };

@@ -7,7 +7,7 @@ The reference turbine's two are of a simple rule (one share of the wind until th
 full) against the report's simulated curve, so they are allowed one per cent.
 
 There is no time loop to check: the page draws the browser port (``simulate/windturbine.ts``),
-held to this engine by ``engine-cases.json``.
+held to this engine by ``simulate/cases``.
 """
 
 from __future__ import annotations

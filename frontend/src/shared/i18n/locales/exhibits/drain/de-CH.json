@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "drain": {
+      "at": {
+        "vessel": "Ein Glasgefäss, 30 cm weit, steht voll Wasser; in der Mitte seines Bodens ist ein Abfluss. Eine Pumpe bringt das Wasser am Rand zurück: Der Wasserstand bleibt, und das Wasser kreist langsam im Gefäss.",
+        "funnel": "Über dem Abfluss sinkt die Oberfläche zu einem schmalen Trichter ein, in dem das Wasser rasend schnell kreist. Von der Seite sieht man ihn wie einen Schlauch aus Luft ins Wasser hängen.",
+        "valve": "Mit einem Ventil stellen Sie ein, wie viel Wasser abfliesst. Wird der Trichter tiefer oder flacher, wenn mehr abfliesst?"
+      },
+      "view_scene": "Das Gefäss von der Seite, mit dem Trichter über dem Abfluss",
+      "view_chart": "Wie schnell das Wasser in jedem Abstand von der Achse kreist",
+      "view_trick": "Die Geschwindigkeiten bei halbem, gleichem und doppeltem Abfluss",
+      "play": {
+        "title": "Den Abfluss aufdrehen",
+        "hint": "Stellen Sie Abfluss und Drall ein. «×2» verdoppelt den Abfluss, «÷2» halbiert ihn, «Bis zum Boden» stellt ihn so, dass der Trichter gerade den Boden erreicht. Die Punkte auf der Oberfläche zeigen, wie schnell das Wasser dort kreist.",
+        "half": "Abfluss halbieren",
+        "double": "Abfluss verdoppeln",
+        "to_floor": "Bis zum Boden",
+        "outflow": "Abfluss",
+        "outflow_hint": "Wie viel Wasser pro Minute durch den Abfluss fliesst. Mehr Abfluss zieht den Wirbel stärker in die Länge. Die Marken: 4 L/min wie auf dieser Seite und der Abfluss, bei dem der Trichter den Boden erreicht. Mehr, als im freien Fall durch den Abfluss passt, geht nicht.",
+        "swirl": "Drall am Rand",
+        "swirl_hint": "Wie schnell das Wasser am Rand kreist, 15 cm von der Achse. Ohne Drall gibt es keinen Trichter. Die Marken: 5 cm/s wie auf dieser Seite und 11.8 cm/s, der Drall im Tank von Clemens und Duinmeijer.",
+        "drain": "Durchmesser des Abflusses",
+        "drain_hint": "Ein engerer Abfluss lässt dasselbe Wasser schneller durch und streckt den Wirbel stärker. Die Marken: 2 cm wie auf dieser Seite und 4.4 cm wie bei Clemens und Duinmeijer.",
+        "depth": "Wassertiefe",
+        "depth_hint": "Wie tief das Wasser weit weg von der Achse ist. Die Marken: 50 cm wie auf dieser Seite und 90 cm wie im Tank von Clemens und Duinmeijer.",
+        "caption": "Das Gefäss von der Seite, durch die Achse geschnitten und massstäblich: die Oberfläche mit dem Trichter über dem Abfluss, gestrichelt der Wasserstand weit draussen. Die Punkte auf der Oberfläche kreisen so schnell wie das Wasser dort, in Zeitlupe, wenn gewählt. Darunter der Abfluss mit seiner Menge.",
+        "level": "{{cm}} cm Wasser",
+        "air": "Luft!",
+        "funnel": "Tiefe des Trichters",
+        "core": "Kernradius",
+        "fastest": "Schnellstes Wasser",
+        "spin": "Umdrehungen des Kerns",
+        "critical": "Trichter am Boden ab",
+        "never": "nie, ohne Drall",
+        "pull": "Streckung a",
+        "through": "Im Abfluss",
+        "bucket": "Als Ganzes gedreht: Mitte tiefer",
+        "status": {
+          "funnel": "Der Trichter reicht {{s}} cm tief. Nahe der Achse kreist das Wasser mit {{v}} m/s, der Kern {{turns}}-mal pro Sekunde.",
+          "reaches": "Der Trichter reicht bis in den Abfluss: Luft wird mitgerissen. Das geschieht ab {{q}} L/min.",
+          "still": "Ohne Drall kein Trichter: Das Wasser fliesst gerade ab, und die Oberfläche bleibt flach."
+        }
+      },
+      "chart": {
+        "caption": "Wie schnell das Wasser in jedem Abstand von der Achse kreist, der Abstand logarithmisch. Gestrichelt der Linienwirbel ohne Kern; dünn das Wasser, wenn es sich wie im rotierenden Eimer als Ganzes drehte, mit derselben Geschwindigkeit am Rand. Gepunktet der Kernradius, der Punkt das schnellste Wasser.",
+        "axis_r": "Abstand von der Achse",
+        "axis_v": "m/s",
+        "core": "Kern",
+        "bucket": "Eimer"
+      },
+      "trick": {
+        "caption": "Derselbe Drall, drei Abflüsse: halb so viel wie auf dieser Seite, gleich viel, doppelt so viel. Mehr Abfluss streckt den Kern dünner, das schnellste Wasser wird schneller, der Trichter tiefer.",
+        "curve": "{{q}} L/min: {{s}} cm"
+      },
+      "model": {
+        "intro": "Das Modell ist Burgers' Wirbel, eine exakte Lösung der Navier-Stokes-Gleichungen, so wie Odgaard (1986) ihn auf einen Abfluss anwandte: Der Drall kommt vom Rand, der Abfluss zieht den Kern dünn, und die Oberfläche folgt dem Druck.",
+        "swirl": "Strömt das Wasser zur Achse, behält es seinen Drehimpuls: Das Produkt aus Abstand und Geschwindigkeit bleibt gleich. Halb so weit von der Achse kreist es doppelt so schnell, wie in einem Linienwirbel. Die Zirkulation Γ fasst den Drall am Rand zusammen.",
+        "swirl_numbers": "Mit 5 cm/s am Rand, 15 cm von der Achse, ist Γ = 0.047 m²/s; 1 cm von der Achse wären es schon 0.75 m/s.",
+        "burgers": "Burgers' Wirbel: Im Kern, innerhalb des Radius c, dreht sich das Wasser wie ein fester Körper, aussen wie der Linienwirbel. Dazu strömt es mit −a·r zur Achse und mit 2a·z nach unten; diese Streckung hält den Kern gegen die Reibung schmal.",
+        "burgers_numbers": "Am schnellsten ist das Wasser 1.121 Kernradien von der Achse.",
+        "pull": "Odgaards Annahme für einen Abfluss: Das Wasser wird nach unten gleichmässig schneller, von null an der Oberfläche bis zur mittleren Geschwindigkeit im Abfluss am Boden. Daraus folgt die Streckung a.",
+        "pull_numbers": "Mit 4 Litern pro Minute durch einen Abfluss von 2 cm unter 50 cm Wasser fliesst es mit 0.21 m/s durch den Abfluss, und a ist 0.21 pro Sekunde.",
+        "eddy": "Nahe am Kern wird die Strömung unruhig, und kleine Wirbel reiben zusätzlich. Odgaard schätzt diese Wirbelviskosität proportional zur Zirkulation.",
+        "eddy_numbers": "Auf dieser Seite ist ν_t = 3.8·10⁻⁶ m²/s, fast viermal die Viskosität des Wassers allein. Der Kernradius ist so 6.0 mm; am schnellsten kreist das Wasser 6.7 mm von der Achse, mit 0.80 m/s, und der Kern dreht sich 33-mal pro Sekunde.",
+        "slope": "Wo das Wasser kreist, fällt der Druck zur Achse hin ab. Die Oberfläche steht überall unter dem gleichen Luftdruck und sinkt darum mit: Ihre Steigung ist v²/(g·r).",
+        "depth": "Von der Achse bis weit hinaus aufsummiert, ergibt das die Tiefe des Trichters. Weil c² mit 1/Q fällt, wächst sie mit dem Abfluss Q: doppelt so viel Abfluss, doppelt so tief.",
+        "depth_numbers": "Auf dieser Seite sind es 11.0 cm, mit 8 Litern pro Minute 22.0 cm, mit 2 Litern 5.5 cm. Bei 18.2 Litern pro Minute erreicht der Trichter den Boden, und Luft wird in den Abfluss gezogen; mehr als 59 Liter pro Minute nimmt der Abfluss auch im freien Fall nicht auf. Doppelter Drall macht den Trichter 2.3-mal so tief, nicht viermal: Mit dem Drall wächst auch die Wirbelviskosität.",
+        "bucket": "Zum Vergleich der rotierende Eimer: Dreht sich das Wasser als Ganzes, mit derselben Geschwindigkeit am Rand, steigt die Oberfläche als Paraboloid zum Rand hin an.",
+        "bucket_numbers": "Seine Mitte liegt nur 0.13 mm unter dem Rand. Der Trichter des Abflusswirbels ist über 800-mal so tief: Erst der Drehimpuls, den das Wasser zur Achse mitnimmt, macht aus wenig Drall eine schnelle Drehung.",
+        "measured": "Gemessen sind die Trichter flacher. Andersen und Kollegen (2003) fanden, dass das meiste Wasser nicht von der Oberfläche herabkommt: Es strömt in einer dünnen Schicht über den Boden zur Mitte und steigt um ein schmales «Abflussrohr» aus fallendem Wasser wieder auf. Nahe der Oberfläche wird der Wirbel darum schwächer gestreckt, als Odgaards Annahme sagt. Clemens und Duinmeijer (2016) fanden, dass das Modell die Tiefe stark überschätzt: In ihrem Tank, 90 cm tief, rechnet es bei 2.5 m³/h schon 36.5 cm und bei 4.3 m³/h mehr als die ganze Wassertiefe. Tiefer aber wurden ihre Trichter mit dem Abfluss, und viel deutlicher als mit dem Drall."
+      },
+      "computed": {
+        "system": "Die Oberfläche folgt einer gewöhnlichen Differentialgleichung erster Ordnung, deren rechte Seite nur vom Abstand r abhängt: Sie wird von r bis weit hinaus integriert, ohne Zeitschritte.",
+        "surface": "Die Oberfläche im Abstand r in geschlossener Form: J entsteht durch partielle Integration, E₁ ist das Exponentialintegral. Auf der Achse ist J = 2 ln 2, weit draussen 1/x, der Linienwirbel.",
+        "solved": "Gerechnet werden diese geschlossenen Formeln, E₁ bis 1 mit seiner Reihe und darüber mit seinem Kettenbruch; der Browser rechnet dieselben Zeilen wie der Server. Die Punkte auf der Oberfläche drehen sich Bild für Bild um v(r)/r weiter, in Echtzeit oder in Zeitlupe.",
+        "left_out": "Weggelassen: wie das Wasser wirklich zum Abfluss kommt, durch die Grenzschicht am Boden (Andersen und Kollegen); die Oberflächenspannung an der Spitze des Trichters und die Blasen, die dort abreissen; Wellen auf dem Trichter; das Wasser, das der Trichter verdrängt und das den Wasserstand hebt; dass das Wasser nicht überall im Abfluss gleich schnell ist; wie der Drall entsteht und an den Wänden verloren geht."
+      },
+      "sweet": {
+        "trick": "Das Wasser nimmt seinen Drehimpuls mit, wenn es zur Achse strömt: Bei halbem Abstand kreist es doppelt so schnell, wie eine Eiskunstläuferin, die die Arme anzieht. Ganz innen bremst die Reibung, dort dreht sich ein Kern wie ein fester Körper. Wie dick dieser Kern ist, bestimmt der Abfluss: Er zieht das Wasser nach unten und den Wirbel in die Länge, der Kern wird dünner und dreht schneller, und die Oberfläche sinkt mit dem Quadrat der Geschwindigkeit.",
+        "numbers": "Auf dieser Seite macht doppelter Abfluss, 8 statt 4 Liter pro Minute, den Kern √2-mal dünner, 4.2 statt 6.0 mm, und das schnellste Wasser √2-mal schneller, 1.13 statt 0.80 m/s: Der Trichter wird doppelt so tief, 22.0 statt 11.0 cm. Ohne Drall bleibt die Oberfläche flach, wie viel auch abfliesst."
+      },
+      "symbols": {
+        "v": "Geschwindigkeit, mit der das Wasser um die Achse kreist",
+        "r": "Abstand von der Achse",
+        "Gamma": "Zirkulation: der Drall am Rand",
+        "R": "Radius des Gefässes",
+        "vR": "Geschwindigkeit des Wassers am Rand",
+        "c": "Kernradius",
+        "nut": "Viskosität samt Wirbelviskosität",
+        "a": "Streckung: wie stark das Wasser nach unten schneller wird",
+        "vrvz": "Geschwindigkeit zur Achse hin und nach unten",
+        "z": "Tiefe unter der Oberfläche",
+        "Q": "Abfluss",
+        "D": "Durchmesser des Abflusses",
+        "H": "Wassertiefe weit weg von der Achse",
+        "nu": "Viskosität des Wassers",
+        "k": "Odgaards Faktor",
+        "h": "Höhe der Oberfläche",
+        "g": "Fallbeschleunigung",
+        "s": "Tiefe des Trichters",
+        "dh": "so tief liegt die Mitte unter dem Rand",
+        "omega": "Winkelgeschwindigkeit des Eimers",
+        "J": "Form der Oberfläche, ohne Einheit",
+        "x": "Abstand im Quadrat, in Kernradien",
+        "E1": "Exponentialintegral",
+        "t": "Integrationsvariable"
+      }
+    },
+    "checks": {
+      "cases": {
+        "drain": {
+          "lautrup": {
+            "title": "Lautrups Beispiel: 2.8 cm",
+            "setting": "Der Wirbel aus Lautrups Beispiel: Kernradius 1 cm, Winkelgeschwindigkeit des Kerns 63 pro Sekunde; auf dieser Seite 4.2 cm/s am Rand und 1.27 L/min Abfluss.",
+            "reads": "Lautrup: Integriert man die Steigung der Oberfläche für den interpolierenden Wirbel von der Achse bis ins Unendliche, ist die Senke k·Ω²c²/g₀ tief, mit k = 0.693147 aus numerischer Integration. Beispiel: Kernradius 1 cm, zehn Umdrehungen pro Sekunde, Ω = 63 s⁻¹: Die Senke wird 2.8 cm tief.",
+            "why": "Prüft die Tiefe des Trichters gegen Lautrups Formel: 0.693147 · (63 s⁻¹)² · (0.01 m)² / 9.80665 m/s² = 2.805 cm; die Seite rechnet mit ln 2."
+          },
+          "surface": {
+            "title": "Die Oberfläche 1 cm von der Achse: 2.79 cm tiefer",
+            "setting": "Das Gefäss dieser Seite: 4 L/min, 5 cm/s am Rand, Abfluss 2 cm, 50 cm Wasser.",
+            "reads": "Lautrup: Mit konstantem Druck an der offenen Oberfläche folgt dh/dr = v²/(g₀·r). Clemens und Duinmeijer: Burgers' Geschwindigkeit mit a = 2Q/(πD²H) und ν_t = ν + kΓ, k ≈ 6·10⁻⁵. Wasser bei 20 °C: 1.0016 mPa·s und 0.9982071 g/cm³.",
+            "why": "Prüft die geschlossene Form der Oberfläche, mit E₁, gegen Lautrups Steigung, von Hand aufsummiert von 1 cm bis weit hinaus: 2.79 cm unter dem Wasserstand weit draussen."
+          },
+          "odgaard": {
+            "title": "Der Tank von Clemens und Duinmeijer: 36.5 cm",
+            "setting": "Ihr Tank: 0.90 m Wasser, Abfluss 0.044 m, 2.5 m³/h, Γ = 0.111 m²/s; auf dieser Seite 41.7 L/min und 11.8 cm/s am Rand.",
+            "reads": "Clemens und Duinmeijer: Die Tiefe des Luftkerns ist (1/g)·(Γ/2π)²·∫(1 − exp(−ar²/(2ν_t)))² r⁻³ dr. Nach Odgaard ist a = 2Q/(πD²H), weil Vz = 2az bei z = H die mittlere Geschwindigkeit im Abfluss ist, und ν_t = ν + kΓ mit k ≈ 6·10⁻⁵.",
+            "why": "Prüft die Tiefe der Seite gegen das Integral der Quelle, von Hand aufsummiert: a = 0.2537 pro Sekunde, ν_t = 7.66·10⁻⁶ m²/s, 36.52 cm. Gemessen war ihr Luftkern flacher: Das Modell überschätzt die Tiefe stark, schreiben sie."
+          },
+          "core": {
+            "title": "Das schnellste Wasser: 6.72 mm von der Achse",
+            "setting": "Das Gefäss dieser Seite.",
+            "reads": "Clemens und Duinmeijer schreiben Burgers' Geschwindigkeit als Γ/(2πr)·[1 − exp(−1.25 r²/r_c²)] = Γ/(2πr)·[1 − exp(−ar²/(2ν_t))]; am schnellsten ist das Wasser bei r = r_c, wie viele Messungen zeigen.",
+            "why": "Prüft, wo die Seite das schnellste Wasser findet: √(2.5 · ν_t/a) = 6.72 mm nach der Quelle, 6.74 mm auf der Seite. Die 1.25 der Quelle ist das genaue 1.2564 auf zwei Stellen: 0.26 % auf den Radius, erlaubt sind 0.5 %."
+          },
+          "burgers": {
+            "title": "Burgers' Wirbel 1 cm von der Achse: 0.703 m/s",
+            "setting": "Das Gefäss dieser Seite.",
+            "reads": "Wikipedia: Burgers' Wirbel hat v_r = −αr, v_z = 2αz und v_θ = Γ/(2πr)·(1 − exp(−αr²/(2ν))), mit der Streckrate α und der Zirkulation Γ. Clemens und Duinmeijer: α = 2Q/(πD²H), und für ν steht ν_t = ν + kΓ.",
+            "why": "Prüft die Geschwindigkeit, die die Seite zeichnet: die 0.75 m/s des Linienwirbels, vom Kern auf 0.703 m/s gebremst."
+          },
+          "bucket": {
+            "title": "Der rotierende Eimer: 0.127 mm",
+            "setting": "Das Gefäss dieser Seite, als Ganzes gedreht, mit 5 cm/s am Rand.",
+            "reads": "Menker und Herczyński: Die Oberfläche einer rotierenden Flüssigkeit ist das Paraboloid z(r) = αr² + d mit α = ω²/(2g).",
+            "why": "Prüft den Vergleich der Seite: ω = 0.05/0.15 pro Sekunde, der Rand α·R² = 0.127 mm über der Mitte. Der Trichter ist über 800-mal so tief."
+          }
+        }
+      },
+      "symbols": {
+        "drain_depth": "Tiefe der Senke",
+        "drain_k": "Lautrups Koeffizient",
+        "drain_Omega": "Winkelgeschwindigkeit des Kerns",
+        "drain_c": "Kernradius",
+        "drain_h": "Höhe der Oberfläche",
+        "drain_L": "Wasserstand weit draussen",
+        "drain_v": "Geschwindigkeit um die Achse",
+        "drain_Gamma": "Zirkulation",
+        "drain_a": "Streckung",
+        "drain_nut": "Viskosität samt Wirbelviskosität",
+        "drain_r": "Abstand von der Achse",
+        "drain_HD": "Tiefe des Luftkerns",
+        "drain_Q": "Abfluss",
+        "drain_D": "Durchmesser des Abflusses",
+        "drain_H": "Wassertiefe",
+        "drain_nu": "Viskosität des Wassers",
+        "drain_kO": "Odgaards Faktor",
+        "drain_rc": "Radius des schnellsten Wassers",
+        "drain_alpha": "Streckrate",
+        "drain_z": "Höhe der Oberfläche",
+        "drain_alphaP": "Steilheit des Paraboloids",
+        "drain_d": "Höhe der Mitte",
+        "drain_omega": "Winkelgeschwindigkeit",
+        "drain_R": "Radius des Gefässes",
+        "drain_vR": "Geschwindigkeit am Rand"
+      }
+    }
+  }
+}

@@ -1,7 +1,7 @@
 /**
  * The experiments' browser simulations against the engine they were ported from.
  *
- * `engine-cases.json` is the engine's own answer to a handful of cases, written
+ * `simulate/cases` is the engine's own answer to a handful of cases, written
  * by `scripts/write-experiments-cases.py` and held to the engine by the
  * backend's `test_experiments_browser.py`; here the port runs the same cases
  * and must land on the same numbers — every figure, every name, and a thinned
@@ -15,7 +15,7 @@
  */
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
-import cases from "./engine-cases.json";
+import { cases } from "@/test/engine-cases";
 import * as aberration from "./aberration";
 import * as whalesong from "./whalesong";
 import * as flamecolour from "./flamecolour";

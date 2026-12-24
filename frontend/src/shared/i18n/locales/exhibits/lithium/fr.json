@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "lithium": {
+      "at": {
+        "charge": "Dans la batterie d’un téléphone, deux matières faites de fines couches sont côte à côte : l’oxyde de cobalt et le graphite. Toutes deux ont de la place pour du lithium entre leurs couches. Le téléphone branché au chargeur, du lithium passe de l’une à l’autre.",
+        "use": "Quand le téléphone sert, le lithium revient. Pour chaque ion lithium qui traverse à l’intérieur, un électron parcourt le fil à l’extérieur : c’est le courant dont vit le téléphone.",
+        "slow": "La charge est rapide au début, puis de plus en plus lente vers la fin. Ici, vous laissez une telle cellule se charger et se vider à nouveau, dix minutes à chaque seconde."
+      },
+      "view_scene": "La cellule en coupe : à gauche des couches d’oxyde de cobalt, à droite de graphite, entre elles des ions lithium, et au-dessus le fil avec les électrons",
+      "view_chart": "Tension et courant pendant toute la charge ou tout l’usage",
+      "view_trick": "Quelle part du lithium participe encore après jusqu’à mille tours, pour trois pertes différentes",
+      "scene": {
+        "cobalt": "Oxyde de cobalt",
+        "electrolyte": "Électrolyte",
+        "graphite": "Graphite",
+        "charge": "Chargeur",
+        "use": "Téléphone"
+      },
+      "chart": {
+        "volts": "Tension (V)",
+        "amps": "Courant (A)",
+        "limit": "Limite {{v}} V",
+        "time": "Temps ({{unit}})",
+        "caption": "En haut la tension, en bas le courant ; le trait vertical est l’instant présent. À la charge, le courant reste constant jusqu’à ce que la tension soit à sa limite, puis il baisse. En pointillé vertical : 80 % sont atteints."
+      },
+      "trick": {
+        "lost": "{{n}} sur {{all}} par tour",
+        "rounds": "Tours de charge et d’usage",
+        "caption": "La part du lithium voyageur qui participe encore si la même proportion manque à chaque tour. Dans ce modèle, ce que contient la batterie baisse avec elle."
+      },
+      "play": {
+        "title": "Aller et retour",
+        "hint": "Laissez la batterie se charger, puis se vider. À la fin, le bouton de marche renvoie le lithium. Si vous changez le courant ou la résistance, tout repart du niveau actuel.",
+        "mode": "La batterie est",
+        "modes": {
+          "charge": "en charge",
+          "use": "en usage"
+        },
+        "current": "Courant",
+        "current_hint": "À la charge, le maximum que donne le chargeur ; à l’usage, ce que prend le téléphone. La cellule contient 4 ampères-heures : sur le papier, 4 A la remplissent en une heure.",
+        "resistance": "Résistance de la cellule",
+        "resistance_hint": "Tout ce qui freine le courant dans la cellule, en un seul nombre. Le repère, 50 mΩ, est supposé. La résistance augmente avec l’âge.",
+        "caption": "Points avec un plus : ions lithium. Points avec un moins sur le fil : électrons. Vingt ions représentent tous ceux qui voyagent ; les autres restent dans l’oxyde de cobalt.",
+        "level_tile": "Niveau de charge",
+        "lithium_tile": "Lithium passé",
+        "ions_tile": "Ions par seconde",
+        "volts_tile": "Tension à l’extérieur",
+        "rest_tile": "Tension au repos",
+        "eighty_tile": "80 % après",
+        "eighty_use": "à la charge seulement",
+        "eighty_above": "déjà au-dessus",
+        "end_tile": "Fini après",
+        "stored_tile": "Énergie, au plus plein",
+        "status": {
+          "steady": "Le chargeur pousse {{i}} A dans la cellule, le lithium passe dans le graphite. Après {{limit}} min, la tension est à sa limite.",
+          "held": "La tension est à sa limite de {{max}} V. Plus la cellule est pleine, moins il passe de courant : fini après {{end}} min.",
+          "full": "Chargée : {{level}} %. Le bouton de marche renvoie le lithium.",
+          "use": "Le lithium retourne dans l’oxyde de cobalt et fait passer {{i}} A dans le téléphone. C’est fini après {{end}} min.",
+          "empty": "Vide : tout le lithium qui peut voyager est revenu dans l’oxyde de cobalt. Le bouton de marche recharge.",
+          "low": "Le téléphone s’éteint alors qu’il reste {{level}} % : à {{i}} A et avec cette résistance, la tension tombe sous {{low}} V."
+        }
+      },
+      "model": {
+        "intro": "À la charge, c’est du lithium qui se déplace. Dans la cellule montrée, environ un gramme passe sous forme d’ions de l’oxyde de cobalt au graphite, et le chargeur fait passer autant d’électrons par l’extérieur. Cela n’irait pas tout seul : le lithium est moins bien dans le graphite. C’est pourquoi, à l’usage, il revient de lui-même et rend l’énergie. Les deux matières en couches restent, pour l’essentiel, ce qu’elles sont.",
+        "history": "En 1980, John Goodenough montra que l’oxyde de cobalt contenant du lithium peut donner jusqu’à quatre volts. En 1985, Akira Yoshino en fit la première batterie lithium-ion commercialement viable, avec un carbone de l’autre côté à la place du lithium métallique, réactif. Avec Stanley Whittingham, ils reçurent en 2019 le prix Nobel de chimie.",
+        "shelves": "La charge, lue de gauche à droite : l’oxyde de cobalt cède la moitié de son lithium sous forme d’ions et d’électrons. Dans le graphite, un ion avec un électron trouve place parmi six atomes de carbone. À l’usage, les deux vont à rebours.",
+        "shelves_note": "Dans l’électrolyte, le liquide entre les deux, seuls les ions avancent ; dans le fil, seuls les électrons. Comme le lithium se balance d’un côté à l’autre, ces batteries s’appellent aussi en anglais « rocking-chair batteries », batteries à bascule.",
+        "faraday": "À chaque électron dans le fil correspond un ion lithium dans la batterie. La charge dit donc combien de lithium traverse.",
+        "faraday_numbers": "Pour les 4 ampères-heures de la cellule montrée, 14 400 coulombs, cela fait 1,04 g de lithium, soit 9,0 · 10²² ions. À 4 A, 2,5 · 10¹⁹ ions changent de côté chaque seconde.",
+        "gram": "Ce qu’un gramme d’une matière peut accueillir dépend du nombre de grammes qui vont avec une mole de lithium. Le 3,6 convertit les coulombs en milliampères-heures.",
+        "gram_numbers": "Le graphite demande six atomes de carbone par ion, 72,1 g/mol : 372 mAh par gramme. L’oxyde de cobalt, avec 97,87 g/mol, donnerait 274 mAh par gramme, mais en pratique seule la moitié environ de son lithium sort ; à tension plus haute, sa structure souffre. Il faut donc 29 g d’oxyde de cobalt et 13 g de graphite pour balancer un gramme de lithium.",
+        "volts": "Au repos, la tension est la différence entre les deux côtés. Quand un courant passe, la résistance s’en mêle : à la charge elle s’ajoute, à l’usage elle se retranche.",
+        "volts_numbers": "Dans ce modèle, la tension au repos monte de 3,27 V à vide à 4,10 V à plein. Pleine, la cellule donne au plus 15,1 Wh. Rapporté aux deux matières seules, cela ferait 361 Wh par kilogramme ; les cellules entières, avec enveloppe, feuilles et électrolyte, en donnent 160 à 300.",
+        "charger": "Le chargeur donne son courant jusqu’à ce que la tension soit à la limite. Ensuite il maintient la tension, et il ne passe plus que ce que le reste de la différence pousse à travers la résistance.",
+        "charger_numbers": "Avec 4 A et 50 mΩ, la cellule passe de 10 à 80 % en 42 minutes. Le reste en demande encore 50. Doubler le courant ne divise pas le temps par deux : avec 8 A, il faut 25 minutes jusqu’à 80 % et 65 jusqu’à la fin. Avec une résistance double, la tension est à la limite après 15 minutes déjà, et il faut 130 minutes."
+      },
+      "computed": {
+        "cell": "On calcule une cellule de 4 ampères-heures avec oxyde de cobalt et graphite. Sa taille, sa résistance, le remplissage des places aux deux extrémités et les 3 V auxquels le téléphone s’éteint sont supposés. La limite de 4,1 V est celle de la cellule dont viennent les courbes ; beaucoup de cellules vont jusqu’à 4,2 V.",
+        "level": "Le niveau monte ou descend avec le courant. Avec lui, les places de l’oxyde de cobalt se vident de 95 à 45 %, et celles du graphite se remplissent de 2 à 87 %.",
+        "fits": "Les deux tensions U₊ et U₋ sont des courbes ajustées à des mesures. Elles viennent du programme Dualfoil de John Newman et figurent dans le jeu de paramètres « Marquis2019 » du programme libre PyBaMM.",
+        "solved": "Tant que le courant est constant, le parcours est une droite. À la limite de tension, la page calcule par pas de 10 secondes selon Runge et Kutta, jusqu’à ce qu’il reste 3 % du premier courant. À l’usage, c’est fini quand la cellule est vide ou que sa tension tombe sous 3 V.",
+        "left_out": "Une seule résistance représente ici tout. En réalité, le lithium met du temps à se répartir dans les grains et dans l’électrolyte, et une vraie cellule arrive plus tôt à la limite. Il manque aussi le froid, la chaleur, le vieillissement et la commande du téléphone. Les durées sont celles du modèle, pas celles de votre téléphone."
+      },
+      "sweet": {
+        "trick": "L’exploit n’est pas la charge, mais le retour. Presque chaque ion doit rentrer chez lui à chaque tour, pendant des années. Si la même petite part manque chaque fois, cela s’accumule.",
+        "rounds": "Après chaque tour, il reste la même fraction de ce qu’il y avait avant, et les fractions se multiplient.",
+        "numbers": "Selon Wikipédia, les batteries lithium-ion perdent environ 20 % en 1000 à 2000 tours à 25 °C. Réparti également sur 1000 tours, cela ferait 2,2 ions sur 10 000 par tour. Avec un sur mille, il resterait 37 % après 1000 tours ; avec un sur cent, il resterait 37 % après 100 tours déjà. Une partie du lithium reste prise, par exemple, dans une fine couche qui se forme sur le graphite."
+      },
+      "symbols": {
+        "LCO": "oxyde de lithium et de cobalt, toutes les places prises",
+        "Li": "ion lithium",
+        "e": "électron",
+        "LiC6": "graphite, toutes les places prises",
+        "m": "masse du lithium qui traverse",
+        "Q": "charge ; 14 400 C pour la cellule pleine",
+        "M": "masse d’une mole de lithium, 6,94 g",
+        "F": "constante de Faraday, 96 485 C/mol : la charge d’une mole d’électrons",
+        "q": "charge qu’accueille un gramme de la matière",
+        "Mf": "masse de la matière qui va avec une mole de lithium",
+        "V": "tension aux bornes",
+        "U": "tension au repos, sans courant",
+        "Up": "tension de l’oxyde de cobalt par rapport au lithium métallique",
+        "Un": "tension du graphite par rapport au lithium métallique",
+        "I": "courant",
+        "R": "résistance de la cellule",
+        "IL": "courant maximal que donne le chargeur",
+        "Vmax": "limite de tension, ici 4,1 V",
+        "z": "niveau de charge, de 0 à 1",
+        "t": "temps",
+        "y": "part des places prises dans l’oxyde de cobalt",
+        "x": "part des places prises dans le graphite",
+        "cN": "part qui participe encore après N tours",
+        "eps": "part qui manque à chaque tour",
+        "N": "nombre de tours"
+      }
+    },
+    "checks": {
+      "cases": {
+        "lithium": {
+          "graphite": {
+            "title": "Un gramme de graphite : 372 mAh",
+            "setting": "Sans réglage : un nombre tiré de la formule de la matière.",
+            "reads": "Wikipédia : le graphite plein de lithium, LiC₆, a une capacité théorique de 372 mAh/g.",
+            "why": "Vérifie la loi de Faraday et les six atomes de carbone par ion : 96 485 / (3,6 · 72,066) = 371,9 mAh/g."
+          },
+          "cobalt": {
+            "title": "Un gramme d’oxyde de cobalt : environ 140 mAh",
+            "setting": "La cellule vide de la page, au chargeur.",
+            "reads": "Li et coauteurs (2025) : 274 mAh/g en théorie ; en pratique, à environ 4,2 V, 140 mAh/g.",
+            "why": "Vérifie que la moitié du lithium voyage dans la cellule : 4000 mAh pour 29,2 g font 136,9 mAh/g, 2,2 % sous la valeur arrondie de la source ; 3 % sont admis."
+          },
+          "gram": {
+            "title": "Un gramme de lithium : 13 901 C",
+            "setting": "Sans réglage : valable pour toute cellule.",
+            "reads": "Wikipédia : chaque gramme de lithium représente la constante de Faraday divisée par 6,941, soit 13 901 coulombs.",
+            "why": "Vérifie la quantité de lithium que la page donne pour une charge. Elle compte avec 6,94 g/mol et trouve 13 903 C."
+          },
+          "rest": {
+            "title": "À moitié pleine, au repos : 3,728 V",
+            "setting": "La cellule à 50 % : 70 % des places prises dans l’oxyde de cobalt et 44,5 % dans le graphite.",
+            "reads": "PyBaMM, jeu de paramètres « Marquis2019 » : les courbes ajustées de l’oxyde de cobalt et du graphite.",
+            "why": "Vérifie les deux courbes, écrites une seconde fois terme à terme : 3,939 V − 0,211 V."
+          },
+          "three_percent": {
+            "title": "Fin à 3 % du courant",
+            "setting": "La charge de la page : 4 A, 50 mΩ, à partir de 10 %.",
+            "reads": "Wikipédia : en général, la charge s’arrête à 3 % du courant de charge initial.",
+            "why": "Vérifie le courant juste avant la fin : 0,12 A sur 4 A."
+          },
+          "whole_charge": {
+            "title": "Une charge : 5499 s",
+            "setting": "La charge de la page : 4 A, 50 mΩ, à partir de 10 %.",
+            "reads": "Wikipédia : d’abord un courant constant sous une tension croissante, puis une tension constante sous un courant décroissant, jusqu’à un courant minimal.",
+            "why": "Vérifie les pas de temps de la page contre une somme sur le niveau : 42,1 min à courant constant et 49,6 min à la limite de tension.",
+            "step": "Aucune source ne donne cette durée. À la limite, I = (V_max − U)/R, et dz/dt = I/Q ; résolu pour le temps, dt = R·Q/(V_max − U)·dz, sommé sur le niveau."
+          }
+        }
+      },
+      "symbols": {
+        "lithium_Iend": "courant auquel la charge s’arrête",
+        "lithium_z012": "niveau au début, à la limite de tension et à la fin",
+        "lithium_q": "charge qu’accueille un gramme de la matière",
+        "lithium_F": "constante de Faraday, 96 485 C/mol : la charge d’une mole d’électrons",
+        "lithium_Mf": "masse de la matière qui va avec une mole de lithium",
+        "lithium_Q": "charge",
+        "lithium_m": "masse du lithium qui traverse",
+        "lithium_M": "masse d’une mole de lithium, 6,94 g",
+        "lithium_U": "tension au repos, sans courant",
+        "lithium_Up": "tension de l’oxyde de cobalt par rapport au lithium métallique",
+        "lithium_Un": "tension du graphite par rapport au lithium métallique",
+        "lithium_IL": "courant maximal que donne le chargeur",
+        "lithium_t": "temps",
+        "lithium_R": "résistance de la cellule",
+        "lithium_Vmax": "limite de tension, ici 4,1 V"
+      }
+    }
+  }
+}

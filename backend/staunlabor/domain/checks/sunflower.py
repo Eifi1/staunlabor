@@ -18,7 +18,7 @@ lost; the quotes leave the gaps out.
 What is measured is the engine's :func:`~staunlabor.domain.experiments.phyllotaxis.figures`
 and :func:`~staunlabor.domain.experiments.phyllotaxis.settle`, the numbers the page
 shows through its port (``simulate/sunflower.ts``, held to the engine by
-``engine-cases.json``).
+``simulate/cases``).
 """
 
 from __future__ import annotations

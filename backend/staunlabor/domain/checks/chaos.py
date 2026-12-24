@@ -5,7 +5,7 @@ and a damped oscillator's decay.
 Chaos itself has no hand formula; what can be checked by hand is that the loop
 the page runs is the double pendulum's: its small swings, its energy and its
 damping. The page steps the browser port (``simulate/chaos.ts``: ``rhs``,
-``rk4``, ``stepFor``), held to this engine by ``engine-cases.json``; what is
+``rk4``, ``stepFor``), held to this engine by ``simulate/cases``; what is
 measured here is the engine the port copies, stepped the same way.
 """
 

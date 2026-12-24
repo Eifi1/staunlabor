@@ -1,0 +1,141 @@
+{
+  "experiments": {
+    "theremin": {
+      "notes": "C,C♯,D,D♯,E,F,F♯,G,G♯,A,A♯,B",
+      "at": {
+        "antenna": "In front of you stands a box with an upright metal rod, the antenna. Bring your hand towards it without touching it: the loudspeaker sounds a tone, a low growl with the hand far off, a high whistle with the hand close.",
+        "question": "Nothing inside the box moves. Two oscillating circuits swing there some 284,000 times a second, and your hand changes one of them a little. How does that become a tone you can hear?"
+      },
+      "view_side": "The theremin from the side, to scale: the box, the antenna rising from it, the hand {{cm}} cm from the antenna",
+      "play": {
+        "title": "Play the theremin",
+        "hint": "Drag the hand towards the antenna or away from it, or set its distance below. Your hand slows the variable oscillator: does the tone rise or fall?",
+        "caption": "From the side and to scale: the box with the two oscillators, the antenna rising from it, the hand as a ball on its forearm, the field between hand and antenna dashed. On the ruler the hand's near side; above it, where the A's sound: the octaves crowd towards the antenna.",
+        "antenna": "Antenna",
+        "distance": "Hand's distance from the antenna",
+        "distance_hint": "From the antenna to the near side of the hand, 5 mm to 80 cm, on a logarithmic track: the last centimetres change the tone most.",
+        "sound_hint": "Plays the tone as a pure sine, following the hand, from {{low}} to {{high}} Hz. A real theremin's tone carries overtones.",
+        "volume": "Volume",
+        "hand": "Hand's capacitance",
+        "fixed": "Fixed oscillator",
+        "variable": "Variable oscillator",
+        "tone": "Tone",
+        "status": "{{hz}} Hz: {{note}}, {{cents}} cents",
+        "verdict": "Higher. Your hand slows the variable oscillator, by at most 1.4 %; the fixed one keeps its pace. What you hear is the difference of the two: the slower the variable one, the larger the difference and the higher the tone.",
+        "fall": "Variable oscillator, slower by"
+      },
+      "chart": {
+        "tone": "Tone",
+        "distance": "Hand's distance",
+        "here": "Hand",
+        "caption": "The tone against the hand's distance from the antenna, the tone on a logarithmic axis. Far off it changes slowly, near the antenna steeply: the octave from A2 to A3 takes 39 cm of the hand's way, the one from A5 to A6 under 5."
+      },
+      "change": {
+        "title": "Change the instrument",
+        "hint": "The coil and the capacitor of both oscillating circuits, the antenna's own capacitance and the hand's size.",
+        "coil": "Coil",
+        "coil_hint": "Both circuits' coil. The page takes 1.35 mH; less raises both oscillators and the tone.",
+        "tank": "Capacitor",
+        "tank_hint": "Each circuit's own capacitor, 220 pF on the page. The smaller it is, the more the hand's few picofarads count: half as large plays more than twice as high.",
+        "antenna": "Antenna's own capacitance",
+        "antenna_hint": "To the ground, with no hand near: 10 to 15 pF on a theremin built for players (marked), 12 on the page.",
+        "hand": "Hand, as a ball: diameter",
+        "hand_hint": "10 cm on the page, a fist. A larger hand adds more capacitance at the same distance.",
+        "fixed": "Fixed oscillator",
+        "far": "Tone at 80 cm",
+        "near": "Tone at 5 mm",
+        "octaves": "Octaves between"
+      },
+      "model": {
+        "oscillators": "Inside the box two oscillating circuits swing, each a coil and a capacitor. One is fixed. The other also carries the antenna and with it the hand: your body is joined to the ground, so your hand is the earthed plate of a small capacitor whose other plate is the antenna. The nearer the hand, the more capacitance it adds and the slower that circuit swings.",
+        "lc": "Each circuit swings at this frequency. On the page both have a coil of 1.35 mH and 232 pF of their own, 220 pF in the capacitor and 12 pF in the antenna: the fixed one swings at 284.4 kHz, the variable one, with the hand near, somewhat slower.",
+        "mixer": "Both lie far above hearing. A mixer multiplies the two oscillations, and the product of two waves is the sum of two others: one at the difference of the frequencies, one at their sum. A filter lets only the difference through to the loudspeaker.",
+        "product": "The mixer's product: half a wave at the difference of the two frequencies, half a wave at their sum.",
+        "tone": "The tone you hear: the difference. With the hand far off the two oscillators agree and nothing sounds; with the hand near the variable one lags behind. For a small capacitance the tone grows nearly in proportion to it: at most 2.1 % above the exact difference, with the hand 5 mm off.",
+        "hand": "How much capacitance does the hand add? The page takes the hand as a ball 10 cm across, a fist, and the antenna, seen from so small a hand so close by, as a flat conductor, a wall. For a ball before a wall Maxwell found the capacitance as a sum of mirror images: the ball's charge mirrored in the wall, that image mirrored back in the ball, and so on.",
+        "series": "What the hand adds: Maxwell's sum without its first term, the ball's own capacitance, which it has even far from anything. 0.17 pF at 80 cm, 0.43 pF at 30 cm, 1.12 pF at 10 cm, 4.81 pF at 1 cm, 6.43 pF at 5 mm: under one picofarad from 12 cm out.",
+        "far": "Far off only the first mirror image counts: twice as far from the hand's middle, half the capacitance, and the tone an octave lower. At 80 cm this falls 3 % short of the whole sum.",
+        "numbers": "So the hand plays 103.3 Hz at 80 cm, middle C at 30 cm (262.0 Hz), 683 Hz at 10 cm, 2.9 kHz at 1 cm and 3.86 kHz at 5 mm: 5.2 octaves. The A's lie 75, 36, 17, 7 and 2.6 cm from the antenna (A2 to A6): the nearer, the closer together. A theremin built for players covers some five octaves over two feet or so, its maker says."
+      },
+      "symbols": {
+        "f1": "frequency of the fixed oscillator",
+        "f2": "frequency of the variable oscillator",
+        "L": "the coil's inductance",
+        "C": "each circuit's own capacitance: capacitor and antenna",
+        "C_h": "capacitance the hand adds",
+        "t": "time",
+        "f": "frequency of the tone",
+        "eps0": "the vacuum's permittivity, 8.854 · 10⁻¹² F/m",
+        "b": "the hand's radius, as a ball",
+        "s": "the hand's distance from the antenna, to its near side",
+        "u": "a measure of the distance: cosh u is the distance of the hand's middle in radii",
+        "n": "number of the mirror image in the sum",
+        "q": "number of the tone in semitones, counted from C0; A4 is 69",
+        "c": "how far from the nearest note"
+      },
+      "computed": {
+        "system": "The page needs no time loop: frequencies, capacitance and tone are closed forms, computed in your browser with the same formulas as in the page's engine. Maxwell's sum is added up term by term until a term no longer changes it: some 80 terms with the hand 5 mm off, fewer farther out. The tone is computed in a form that does not take two numbers of 284 kHz from each other, which would cost digits.",
+        "note": "A tone's name: q counts the semitones from C0, A4 at 440 Hz being 69. The nearest whole number gives the note, the rest in hundredths the cents. 262.0 Hz is C4 and 3 cents higher.",
+        "sound": "The sound: one sine at the tone's frequency, gliding as the hand moves. The loudspeaker plays it from 20 to 4000 Hz; the page's hand stays within that, a changed instrument may leave it and then falls silent.",
+        "left_out": "Left out: the antenna's real shape, a rod, which reaches less far than a wall, so far off the real tone falls faster; the arm and the body; the volume antenna, so the page plays at one loudness; the coil that classic instruments put between antenna and circuit to even out the pitch field, with which a hand's few tenths of a picofarad suffice; how real oscillators drift and pull at each other; the tone's waveform and its overtones; air, whose permittivity is 0.06 % above the vacuum's."
+      },
+      "sweet": {
+        "trick": "The trick: a difference of two large numbers. The hand changes the variable oscillator by at most 1.4 %, 3.9 kHz of 284.4 kHz. On its own nobody would hear that. But taken from the fixed oscillator, those few kilohertz are all that is left, and they lie in the range of hearing.",
+        "numbers": "Your hand slows the variable oscillator, from 284.28 kHz at 80 cm to 280.53 kHz at 5 mm – and the tone rises, from 103 Hz to 3.86 kHz. Slower there means higher here.",
+        "sources": "Mixing two high frequencies to hear their difference comes from radio: Reginald Fessenden described it in 1908 as “beats of an audible frequency”. Leon Theremin built his instrument on it around 1920. The maker's guide to a theremin for players gives its oscillators at about 285 and 282 to 285 kHz and its antenna at 10 to 15 pF; Physics Today puts the hand's capacitance at a few picofarads."
+      },
+      "trick": {
+        "fixed": "Fixed oscillator",
+        "variable": "Variable oscillator",
+        "frequency": "Frequency",
+        "caption": "Both oscillators against the hand's distance: the fixed one stays, the variable one falls as the hand nears. The gap between the two lines is the tone."
+      }
+    },
+    "checks": {
+      "cases": {
+        "theremin": {
+          "fixed": {
+            "title": "The fixed oscillator: 284.39 kHz",
+            "setting": "The page's instrument: a coil of 1.35 mH, a capacitor of 220 pF and an antenna of 12 pF; the hand at 80 cm, which the fixed oscillator does not feel.",
+            "reads": "The resonant frequency of an LC circuit is ω₀ = 1/√(LC), in hertz f₀ = 1/(2π√(LC)), L in henries, C in farads. A theremin's antenna has a fixed capacitance to ground, typically 10 to 15 picofarads.",
+            "why": "Checks the oscillator's formula by hand: 1/(2π·√(1.35 mH · 232 pF)) = 284.39 kHz, near the 285 kHz of a theremin built for players."
+          },
+          "etherwave": {
+            "title": "A theremin for players: 285 less 282 kHz",
+            "setting": "The coil set to 1.344 mH, so the fixed oscillator swings at 285 kHz as that instrument's does; the hand 9.4 mm from the antenna.",
+            "reads": "That instrument has two high-frequency oscillators and a detector that extracts the difference frequency. The fixed one runs at about 285 kHz, the variable one over about 282 to 285 kHz; the difference runs from zero to about 3 kHz. A theremin's mixer produces the audible difference between the two oscillators' frequencies; mixing two waves gives one at their sum and one at their difference.",
+            "why": "Checks the tone as the difference: the hand adds 4.96 pF, the variable oscillator falls to 282 kHz, and the engine's tone must be 285 − 282 = 3 kHz, though it computes it without taking the two from each other."
+          },
+          "hand": {
+            "title": "The hand at 10 cm: 1.119 pF",
+            "setting": "The page's hand, a ball 10 cm across, 10 cm from the antenna.",
+            "reads": "A sphere of radius a in front of a wall, its middle d from it, D = d/a: C = 4πεa Σ sinh(ln(D + √(D² − 1)))/sinh(n ln(D + √(D² − 1))). A sphere alone: C = 4πεa. The change in capacitance a hand makes is typically only a few picofarads.",
+            "why": "Checks Maxwell's sum as the source writes it, added up here to 2000 terms with its own logarithm, against the engine's, which takes the arcosh and stops where a term no longer counts: 1.119 pF."
+          },
+          "far": {
+            "title": "Far off: 0.169 pF at 80 cm",
+            "setting": "The page's hand, 80 cm from the antenna, as far as the page lets it go.",
+            "reads": "For two spheres of equal radius the source writes the same sum and expands it: 1 + 1/(2D) + 1/(4D²) + 1/(8D³) + 1/(8D⁴) + 3/(32D⁵) + O(1/D⁶).",
+            "why": "Checks the sum where the hand is far: without its first term the expansion gives 0.169 pF, as the engine's sum does, up to the term it leaves out.",
+            "step": "The sum for a sphere before a wall and the one for two equal spheres are the same function of D; the source expands it for the two spheres. Taken over for the wall, with D = 17 at 80 cm, the first term left out, of order 1/D⁶, is about a millionth of what the hand adds."
+          }
+        }
+      },
+      "symbols": {
+        "theremin_f1": "frequency of the fixed oscillator",
+        "theremin_f2": "frequency of the variable oscillator",
+        "theremin_f": "frequency of the tone, their difference",
+        "theremin_L": "the coil's inductance",
+        "theremin_C": "each circuit's own capacitance: capacitor and antenna",
+        "theremin_Ct": "the circuit's capacitor",
+        "theremin_Ca": "the antenna's own capacitance",
+        "theremin_Ch": "capacitance the hand adds",
+        "theremin_eps0": "the vacuum's permittivity",
+        "theremin_a": "the hand's radius, as a ball",
+        "theremin_d": "distance of the hand's middle from the antenna",
+        "theremin_D": "that distance in radii, d/a",
+        "theremin_n": "number of the term"
+      }
+    }
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "rijke": {
+      "at": {
+        "tubes": "Des tubes verticaux se dressent côte à côte, ouverts en haut et en bas. Dans chacun se trouve une grille de fil, chauffée électriquement jusqu’à rougeoyer. Selon sa longueur, chaque tube hurle sur un son à lui : un orgue joué par l’air chaud.",
+        "grid": "Avec la grille au quart de la longueur au-dessus du bout inférieur, le tube hurle tant que la grille est chaude. Avec la grille au milieu ou dans la moitié supérieure, le tube reste muet, si vive que soit la lueur de la grille. Où doit-elle se trouver, et pourquoi là ?"
+      },
+      "view": "Le tube debout avec la grille chauffée, l’air frais en dessous et l’air chaud au-dessus ; à côté l’onde stationnaire, pression et mouvement de l’air. La grille peut être déplacée.",
+      "play": {
+        "title": "Déplacer la grille",
+        "hint": "Faites monter ou descendre la grille chaude dans le tube, dans le dessin ou avec le curseur. Où le tube hurle-t-il, où reste-t-il muet ?",
+        "grid": "Hauteur de la grille",
+        "grid_hint": "À quelle hauteur la grille se trouve au-dessus du bout inférieur du tube. Les traits marquent le quart et la moitié de la longueur. La page ne calcule pas au-delà des trois quarts.",
+        "heat": "Chauffer la grille",
+        "heat_hint": "La grille rougeoie et réchauffe l’air qui la traverse. Éteinte, le tube se tait.",
+        "warming": "Réchauffement de l’air",
+        "warming_hint": "De combien l’air quitte la grille plus chaud qu’il n’est arrivé. Plus de chaleur tire plus d’air à travers le tube et demande plus de puissance.",
+        "sound_hint": "Joue le son du tube en sinus pur, aussi fort que l’oscillation dessinée.",
+        "volume": "Volume",
+        "caption": "Le tube debout, dessiné plus large qu’il n’est. En bas, l’air frais (bleu) monte vers la grille ; en haut, l’air chaud (orange) s’élève, dessiné dix fois plus lent qu’il ne coule. À droite l’onde stationnaire, ralentie comme sous une lampe stroboscopique : la pression oscille le plus au milieu, l’air aux bouts. L’oscillation croît et s’éteint au taux calculé ; la page ne calcule pas la force du son.",
+        "pressure": "Pression",
+        "motion": "Air",
+        "tone": "Son",
+        "growth": "Taux de croissance",
+        "power": "Puissance de chauffage",
+        "draft": "Tirage",
+        "verdict": "Le tube hurle avec la grille entre {{lowest}} et {{highest}} cm au-dessus de son bout inférieur, le plus fort à {{best}} cm, un peu plus d’un quart de sa longueur. Au milieu et au-dessus, il reste muet, quelle que soit la chauffe.",
+        "verdict_none": "Avec ce réchauffement, le tube ne hurle nulle part : la chaleur entretient l’oscillation plus faiblement que les pertes ne l’amortissent. Chauffez davantage – dans la moitié supérieure, il restera muet malgré tout.",
+        "onset": "Réchauffement nécessaire ici",
+        "onset_w": "Puissance pour cela",
+        "tenfold": "Dix fois plus fort en"
+      },
+      "chart": {
+        "rate": "Taux",
+        "place": "Hauteur de la grille",
+        "drive": "Entretien par la chaleur",
+        "losses": "Pertes",
+        "sounds": "Ici le tube hurle",
+        "here": "Vous êtes ici",
+        "caption": "Avec quelle force la chaleur entretient l’oscillation, selon la hauteur de la grille, pour {{warming}} K de réchauffement. Là où l’entretien dépasse les pertes (en tirets), le tube hurle : la surface. Dans la moitié supérieure il est négatif : la chaleur y amortit."
+      },
+      "change": {
+        "title": "Changer le tube",
+        "hint": "Un autre tube, une autre salle.",
+        "length": "Longueur du tube",
+        "length_hint": "Un tube plus long sonne plus grave. Il est aussi plus difficile à entretenir : la chaleur arrive avec un retard fixe, qui est une plus petite part de son oscillation plus lente.",
+        "diameter": "Diamètre",
+        "diameter_hint": "Un tube plus large sonne un peu plus grave, car sa correction d’extrémité grandit, et demande plus de puissance pour le même réchauffement. Le tube reste au moins cinq fois plus long que large.",
+        "air": "Température de l’air",
+        "air_hint": "L’air de la salle et du tube. Plus chaud, le tube sonne plus aigu, comme la racine de la température absolue.",
+        "losses": "Pertes",
+        "losses_hint": "À quelle vitesse une oscillation s’éteint sans chaleur : par frottement contre la paroi et par le son qu’émettent les bouts ouverts. La page prend 10 par seconde, son propre choix.",
+        "tone": "Son",
+        "end": "Correction par bout",
+        "onset": "Réchauffement nécessaire au quart",
+        "onset_w": "Puissance pour cela"
+      },
+      "model": {
+        "intro": "Un tube ouvert en haut et en bas est un tuyau d’orgue. Sur son son le plus grave, une demi-onde oscille entre ses bouts. La pression oscille le plus au milieu et à peine aux bouts ouverts, où se trouve l’air extérieur. L’air, lui, monte et descend le plus aux bouts, et pas du tout au milieu.",
+        "tone": "Le son d’un tuyau ouvert : une demi-onde sur la longueur L′. Le nœud de pression se trouve un peu hors de chaque bout, à 0,6133 rayon (Levine et Schwinger). Le tube de Rijke lui-même, long de 80 cm et large de 3,5 cm, à 20 °C : 343,2 m/s, 1,07 cm de plus à chaque bout, 208,9 Hz. Sans la correction d’extrémité, ce serait 214,5 Hz : la correction abaisse le son de 2,6 %. De 0 °C à 40 °C, le son monte de 7,1 %, de 201,7 à 215,9 Hz.",
+        "rayleigh": "Pourquoi le tube hurle-t-il ? Lord Rayleigh : la chaleur apportée à l’air au moment de sa plus forte compression entretient l’oscillation ; apportée au moment de la plus forte raréfaction, elle l’amortit. La grille chaude cède d’autant plus de chaleur que de l’air frais passe vite devant elle. Le tirage porte l’air régulièrement vers le haut, l’oscillation le berce de haut en bas : la chaleur oscille avec lui, un peu en retard. Ce retard met une part de la chaleur au rythme de la pression.",
+        "drive": "Avec quelle vitesse la chaleur entretient l’oscillation, par seconde. Le dernier facteur est la pression fois le mouvement de l’air à la grille : positif en bas, nul au milieu, où l’air n’oscille pas, négatif en haut, où la chaleur amortit. Il est maximal 5,4 mm sous le quart de la longueur, à 19,5 cm ; les corrections d’extrémité l’abaissent.",
+        "losses": "Sans chaleur, toute oscillation s’éteint : l’air frotte contre la paroi et les bouts ouverts émettent du son. La page réunit tout cela en un seul taux δ, 10 par seconde, son propre choix.",
+        "growth": "Si l’entretien dépasse les pertes, un souffle de son croît de lui-même, et le tube hurle.",
+        "numbers": "Si la grille réchauffe l’air de 500 K, le tube de Rijke hurle avec la grille entre 11,3 et 30,0 cm, le plus fort à 20,9 cm. À 20 cm, le son croît à 3,2 par seconde et devient dix fois plus fort en 0,72 s ; le chauffage y donne 1030 W, à peu près le kilowatt dont Rijke avait besoin. À 800 K, la zone va de 6,8 à 33,9 cm ; sous 353 K, le tube ne hurle pas du tout à 20 cm. Au milieu, la chaleur n’entretient rien, au-dessus elle amortit : à 60 cm, toute oscillation meurt à 32,8 par seconde."
+      },
+      "symbols": {
+        "f": "son du tube",
+        "c": "vitesse du son dans l’air du tube",
+        "l": "longueur du tube",
+        "l_eff": "longueur avec les corrections d’extrémité",
+        "r": "rayon du tube",
+        "theta": "température de l’air",
+        "drive": "entretien par la chaleur",
+        "omega": "pulsation du son",
+        "tau": "retard de la chaleur sur le mouvement de l’air",
+        "warming": "réchauffement de l’air à la grille",
+        "room": "température absolue de l’air",
+        "x": "hauteur de la grille au-dessus du bout inférieur",
+        "end": "correction par bout",
+        "growth": "taux de croissance : positif, le son croît ; négatif, il s’éteint",
+        "losses": "pertes : vitesse à laquelle une oscillation s’éteint sans chaleur",
+        "draft": "vitesse de l’air frais qui monte vers la grille",
+        "discharge": "coefficient de débit, 0,65",
+        "gravity": "accélération de la pesanteur",
+        "column": "hauteur de la colonne d’air chaud au-dessus de la grille",
+        "power": "puissance de chauffage",
+        "rho": "masse volumique de l’air de la salle",
+        "cp": "capacité thermique de l’air à pression constante",
+        "area": "section du tube",
+        "heat": "chaleur de la grille : son oscillation et sa moyenne",
+        "swing": "oscillation de la vitesse de l’air à la grille",
+        "t": "temps",
+        "wire": "diamètre du fil, 0,5 mm",
+        "s": "valeur propre de l’oscillation : sa partie réelle la croissance, sa partie imaginaire la pulsation",
+        "k": "force du couplage entre chaleur et oscillation",
+        "a": "oscillation dessinée, en part de sa pleine taille"
+      },
+      "computed": {
+        "system": "Calculé dans votre navigateur, avec les mêmes formules que le moteur de calcul du site. Le son du tube est l’un de ses modes propres ; la chaleur déplace sa valeur propre, et quand sa partie réelle devient positive, l’oscillation croît. Ce qui amène la chaleur à la grille, c’est le tirage.",
+        "draft": "La colonne d’air chaud au-dessus de la grille, haute de h, aspire de l’air par le bas comme une cheminée (l’effet de cheminée, avec C = 0,65). Le chauffage donne à cet air sa chaleur. Une grille plus basse a une colonne plus haute au-dessus d’elle, tire plus d’air et demande plus de puissance pour le même réchauffement : à 500 K, 1190 W tout en bas, 1030 W à 20 cm, 595 W à 60 cm. À 20 cm, l’air monte à 1,77 m/s.",
+        "lag": "La chaleur d’un fil croît comme la racine de la vitesse de l’air qui l’entoure (loi de King) : si la vitesse oscille d’une part, la chaleur oscille de la moitié. Elle suit en retard, de τ = 0,2 d/ū (Lighthill) ; le fil fait 0,5 mm, un choix propre de la page. À 20 cm et 500 K, cela fait 4,2° d’une oscillation – peu, mais assez.",
+        "root": "Rapporté au mode le plus grave du tube, cela donne une équation pour s dont une racine est proche de iω : sa partie imaginaire est le son, sa partie réelle la croissance. Au premier ordre, la partie réelle est exactement l’entretien D ci-dessus ; la racine exacte, cherchée par la méthode de Newton, s’en écarte de moins d’un millième à 20 cm.",
+        "swell": "La force du son, le modèle ne la dit pas, car il est linéaire. L’oscillation dessinée a croît donc au taux g à partir d’un bruit d’un millième et est tenue à sa pleine taille, la forme la plus simple d’une oscillation qui démarre seule ; ou elle s’éteint au taux g. Les deux sont des formules fermées, si bien que chaque image est exacte, quelle que soit sa durée.",
+        "drawing": "Le dessin montre le tube plus large qu’il n’est et l’onde stationnaire ralentie, comme la montrerait une lampe stroboscopique juste à côté du son ; l’air coule dix fois plus lentement qu’en réalité.",
+        "left_out": "Laissé de côté : l’air chaud au-dessus de la grille, qui élève le son d’un vrai tube et déplace sa meilleure place – la page prend tout le tube à la température de la salle ; la part de la chaleur en phase avec le mouvement de l’air, qui déplace aussi le son ; la paroi qui refroidit l’air chaud ; les pertes en un seul taux ; la résistance de la grille au tirage et sa chaleur perdue par conduction et rayonnement ; la force du son (Heckl a trouvé que la chaleur ne répond plus linéairement dès que l’air oscille d’un tiers du tirage) ; les sons plus aigus du tube. Au-delà des trois quarts de la hauteur, la page ne calcule rien : la colonne chaude y est si courte que le tirage s’arrête presque."
+      },
+      "sweet": {
+        "trick": "L’astuce : la grille a besoin de deux choses à la fois. L’air doit y osciller, pour que sa chaleur oscille – le plus aux bouts. Et la pression doit y osciller, pour que la chaleur l’entretienne – le plus au milieu. Le produit des deux est maximal au quart. Dans la moitié supérieure, l’air oscille contre la pression : la chaleur y arrive au mauvais moment et amortit.",
+        "numbers": "Aussi la place de la grille n’est-elle pas critique tant qu’elle est dans la moitié inférieure : à 500 K, le tube de Rijke hurle de 11,3 à 30,0 cm. Sur la page, la meilleure place est à 20,9 cm, 4,5 % au-dessus du quart, car plus haut le tirage est plus faible et la chaleur arrive un peu plus tard.",
+        "sources": "Rijke l’a découvert en 1859 avec un tube de verre d’environ 0,8 m de long et 3,5 cm de diamètre, la toile à environ 20 cm du bout ; chauffée électriquement, il fallait environ 1 kW. Lord Rayleigh l’a expliqué par son critère. Avec 1 kW à 20 cm, la grille de la page réchauffe l’air de 488 K, et le son croît à 2,9 par seconde."
+      },
+      "trick": {
+        "pressure": "Pression",
+        "motion": "Mouvement de l’air",
+        "product": "Pression × mouvement de l’air",
+        "share": "Part du maximum",
+        "place": "Hauteur dans le tube",
+        "caption": "Avec quelle force la pression et l’air oscillent dans le mode le plus grave, selon la hauteur dans le tube, et leur produit (en tirets) : positif en bas, maximal au quart, nul au milieu, négatif en haut."
+      }
+    },
+    "checks": {
+      "cases": {
+        "rijke": {
+          "tone": {
+            "title": "Le son du tube de Rijke",
+            "setting": "Le tube de Rijke, long de 80 cm et large de 3,5 cm, à 20 °C.",
+            "reads": "Un tuyau ouvert aux deux bouts contient une demi-onde sur sa longueur ; ses bouts ouverts sont des nœuds de pression. Un tuyau de largeur finie se comporte comme un peu plus long, 0,6133 rayon à chaque bout (Levine et Schwinger). À 20 °C, le son va à 343,2 m/s.",
+            "why": "Vérifie le son que joue la page : 208,90 Hz contre 208,89 Hz à la main. Les 343,2 m/s de la table sont les 343,215 m/s de la page, arrondis."
+          },
+          "warm": {
+            "title": "Une salle plus chaude",
+            "setting": "Le tube de Rijke à 40 °C au lieu de 0 °C.",
+            "reads": "La vitesse du son dans l’air sec croît comme la racine de la température absolue, c ≈ 331,32 m/s × √(1 + θ/273,15), et le son d’un tuyau avec elle.",
+            "why": "Vérifie comment le son monte avec la température : de 0 °C à 40 °C d’un facteur √(313,15/273,15) = 1,0707, exactement comme à la main."
+          },
+          "middle": {
+            "title": "La grille au milieu",
+            "setting": "Le tube de Rijke, la grille à 40 cm, au milieu, l’air réchauffé de 500 K.",
+            "reads": "Au milieu, le mode le plus grave a sa plus grande pression, mais l’air n’y oscille pas. Une source de chaleur au milieu ne sent aucun mouvement de l’air, sa chaleur n’oscille pas, et elle ne peut ni entretenir ni amortir le son.",
+            "why": "Vérifie le zéro au milieu : l’entretien de la page y est nul, au dernier chiffre de sin(π) près."
+          },
+          "quarter": {
+            "title": "La meilleure place",
+            "setting": "Le tube de Rijke, l’air réchauffé de 500 K.",
+            "reads": "Le critère de Rayleigh : la chaleur apportée au moment de la plus forte compression entretient l’oscillation. Si la chaleur suit le mouvement de l’air avec un léger retard, le produit de la pression et de la chaleur est maximal vers un quart de la longueur.",
+            "why": "Vérifie où la page trouve la meilleure place pour la grille : à 20,9 cm au lieu de 20,0 cm, 4,5 % plus haut. Les sources disent « environ » un quart. Les corrections d’extrémité abaissent la place de 5,4 mm, le tirage la remonte de 1,4 cm : plus haut, il est plus faible, et la chaleur arrive plus tard. Le cas admet donc 5 %."
+          },
+          "upper": {
+            "title": "La moitié supérieure",
+            "setting": "Le tube de Rijke, la grille à 60 cm, l’air réchauffé de 800 K.",
+            "reads": "Avec la grille dans la moitié supérieure, le tube reste muet. Si l’on fait monter une flamme dans le tube par le bas, le son croît jusque vers un quart, puis diminue, et dès le milieu il disparaît.",
+            "why": "Vérifie la moitié muette : la page lit la croissance en 60 endroits, du milieu jusqu’aux trois quarts, et pour 40 réchauffements de 20 à 800 K – nulle part le tube ne hurle."
+          },
+          "rijke": {
+            "title": "Le tube de Rijke lui-même",
+            "setting": "Le tube de Rijke, la grille à 20 cm, chauffée avec 1 kW : l’air réchauffé de 488 K.",
+            "reads": "Rijke utilisa un tube de verre d’environ 0,8 m de long et 3,5 cm de diamètre, une toile métallique à environ 20 cm d’un bout, dans la moitié inférieure. Chauffée électriquement, il fallait environ 1 kW, et le son durait.",
+            "why": "Vérifie que le tube de Rijke hurle avec son chauffage : avec 1 kW, le son de la page croît à 2,9 par seconde, et il hurle dès 678 W.",
+            "step": "Les pertes de 10 par seconde et le fil de 0,5 mm sont un choix propre de la page ; le cas vérifie donc l’ordre de grandeur, pas le watt."
+          }
+        }
+      },
+      "symbols": {
+        "rijke_f": "son du tuyau",
+        "rijke_n": "numéro du mode, 1 pour le plus grave",
+        "rijke_v": "vitesse du son",
+        "rijke_L": "longueur du tube",
+        "rijke_Lp": "longueur avec les corrections d’extrémité",
+        "rijke_r": "rayon du tube",
+        "rijke_c": "vitesse du son dans l’air sec",
+        "rijke_theta": "température de l’air",
+        "rijke_I": "intégrale de Rayleigh : la pression fois l’oscillation de la chaleur, moyennée sur une oscillation",
+        "rijke_T": "durée d’une oscillation",
+        "rijke_p": "oscillation de pression",
+        "rijke_q": "oscillation de la chaleur cédée",
+        "rijke_u": "oscillation de la vitesse de l’air",
+        "rijke_tau": "retard de la chaleur",
+        "rijke_x": "hauteur de la grille au-dessus du bout inférieur",
+        "rijke_count": "nombre d’endroits où le tube hurle",
+        "rijke_P": "puissance de chauffage",
+        "rijke_g": "taux de croissance du son"
+      }
+    }
+  }
+}

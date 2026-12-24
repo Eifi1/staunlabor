@@ -1,0 +1,182 @@
+{
+  "experiments": {
+    "positron": {
+      "at": {
+        "pair": "Un positon est le contraire d’un électron : aussi lourd, mais de charge positive. Quand les deux se rencontrent, ils disparaissent, et deux éclairs de lumière gamma partent dans des directions presque exactement opposées. La médecine s’en sert : une substance radioactive émet des positons dans le corps, et un anneau de détecteurs capte les éclairs. La méthode s’appelle tomographie par émission de positons, TEP en abrégé.",
+        "page": "Ici, vous voyez l’anneau de face. Laissez venir des paires d’éclairs et faites une image de leurs lignes. Ou lancez le dé pour cacher une source, et trouvez-la."
+      },
+      "view_scene": "À gauche l’anneau de détecteurs avec les lignes des paires d’éclairs, à droite l’image qui en résulte",
+      "view_cut": "Luminosité le long d’une ligne horizontale passant par l’endroit le plus clair de l’image",
+      "view_trick": "Un anneau vu de 1, 4, 12 et 90 directions : en haut le milieu est clair, en bas il est sombre",
+      "play": {
+        "title": "Trouver la source",
+        "hint": "Une paire est déjà là. Laissez-en venir d’autres : une à une d’abord, puis de plus en plus vite. Le dé cache une nouvelle source.",
+        "dice": "Cacher une autre source",
+        "reveal": "Voir la source",
+        "conceal": "Cacher",
+        "scene": "Source",
+        "scenes": {
+          "spot": "Une tache",
+          "three": "Trois taches",
+          "ring": "Un anneau"
+        },
+        "way": "Image faite de",
+        "ways": {
+          "lines": "Lignes",
+          "sharp": "Lignes accentuées",
+          "timed": "Bouts de ligne"
+        },
+        "pairs": "Paires d’éclairs",
+        "pairs_hint": "D’une paire à 20 000. Dès 10 paires, la page cherche l’endroit le plus clair de l’image.",
+        "clock": "Erreur de l’horloge",
+        "clock_hint": "Ne compte que pour l’image faite de bouts de ligne. En billionièmes de seconde (ps). Repères : 179, l’appareil pour patients le plus rapide dans une revue de 2026, et 26, un montage de laboratoire.",
+        "caption": "À gauche l’anneau, avec les {{n}} premières paires dessinées. En réalité, les éclairs atteignent l’anneau en un peu plus d’un milliardième de seconde. À droite, agrandi, ce que contient le cercle en tirets : l’image de toutes les paires, plus c’est clair, plus il y en a. En bleu, ce que l’accentuation fait passer sous zéro.",
+        "energy_tile": "Énergie d’un éclair",
+        "late_tile": "Dernière paire : écart d’arrivée",
+        "off_tile": "Dernière paire : distance du milieu de la ligne",
+        "piece_tile": "Bout de ligne que laisse l’horloge",
+        "piece_note": "non utilisé dans cette image",
+        "inside_tile": "Lumière de l’image située dans la source",
+        "hole_tile": "Clarté du milieu vide par rapport à l’anneau",
+        "miss_tile": "De l’endroit le plus clair au milieu de la source",
+        "status": {
+          "none": "Pas encore de paire : l’image est vide.",
+          "one": "Une paire, une ligne : elle est née quelque part dessus. La ligne ne dit pas où.",
+          "one_timed": "Une paire, et l’horloge : elle est sans doute née sur un bout de la ligne d’environ {{mm}} mm.",
+          "few": "{{n}} paires : là où la lumière s’accumule, il y a sans doute une source. Ce peut encore être le hasard.",
+          "found": "{{n}} paires : l’endroit le plus clair est à {{mm}} mm du milieu de la source la plus proche.",
+          "ring": "{{n}} paires : dans l’image, la clarté du milieu vide est de {{share}} % de celle de l’anneau."
+        }
+      },
+      "scene": {
+        "ring": "Anneau de détecteurs, 80 cm",
+        "picture": "Image, paires : {{n}}"
+      },
+      "chart": {
+        "up": "Clarté",
+        "along": "Distance du milieu de l’anneau en mm",
+        "wait": "Dès 10 paires",
+        "caption": "Une coupe horizontale de l’image par son endroit le plus clair. Les barres rouges en bas sont les sources sur cette ligne, tant qu’elles sont montrées."
+      },
+      "sweet": {
+        "trick": "L’astuce : une ligne ne sait pas où est la source, mais beaucoup de lignes de toutes les directions s’y croisent. L’ordinateur étale donc chaque ligne sur toute l’image et additionne. On trouve ainsi une tache, mais avec un large halo. La seconde astuce l’enlève : avant d’étaler, on retranche un peu à côté de chaque ligne. De tous les côtés ensemble, le halo s’annule alors.",
+        "numbers": "En chiffres, pour l’anneau que cette page montre d’abord, avec 20 000 paires dans le modèle : avec de simples lignes, son milieu vide a encore 81 % de la clarté de l’anneau. Avec des lignes accentuées, c’est 6 %, et l’on voit le trou."
+      },
+      "trick": {
+        "smeared": "Lignes étalées",
+        "sharpened": "D’abord accentuées, puis étalées",
+        "caption": "Le même anneau depuis 1, 4, 12 et 90 directions, calculé sans aucun hasard. En haut le milieu se remplit, en bas il reste sombre. En bleu, ce qui a été retranché à côté des lignes."
+      },
+      "model": {
+        "intro": "La page calcule dans un plan : un anneau de détecteurs de 80 cm de diamètre et, dedans, une source qui envoie des paires d’éclairs dans des directions au hasard. Si deux détecteurs voient presque en même temps chacun un éclair, les deux vont ensemble, et la paire est née sur la ligne entre eux.",
+        "energy": "La masse des deux particules devient de la lumière. Chaque éclair porte l’énergie de repos d’un électron. Un seul éclair est impossible, l’impulsion l’interdit : elle était presque nulle avant et doit le rester. Le plus souvent il y en a deux, et ils s’éloignent l’un de l’autre.",
+        "binding": "La même formule fait briller le Soleil :",
+        "clock": "Si la paire ne naît pas au milieu de sa ligne, l’un des éclairs a moins de chemin et arrive plus tôt. L’écart trahit le lieu sur la ligne, aussi précisément que l’horloge le permet.",
+        "clock_numbers": "Si la paire naît à 100 mm du milieu, l’un des éclairs arrive 667 billionièmes de seconde plus tôt. Une horloge dont l’erreur est de 179 billionièmes laisse un bout de 27 mm, trop long pour une image nette. Avec 26, ce serait 4 mm, et l’image naît presque sans calcul.",
+        "shadow": "Sans une aussi bonne horloge, on compte : combien de lignes vont dans une direction, et à quelle distance du milieu de l’anneau passent-elles ? C’est l’ombre de la source vue de cette direction. Ici, il y a 90 directions.",
+        "smear": "Si l’on étale chaque ombre sur l’image le long de ses lignes et que l’on fait la moyenne de toutes les directions, une petite source garde un halo qui ne baisse que comme l’inverse de la distance. Plus de paires le rendent plus lisse, pas plus étroit.",
+        "sharpen": "C’est pourquoi on accentue d’abord chaque ombre. Le filtre renforce les détails d’autant plus qu’ils sont fins, exactement autant que l’étalement les affaiblit. On obtient combien de paires sont nées sur chaque millimètre carré.",
+        "ring_numbers": "Pour la tache unique avec laquelle la page commence, de simples lignes mettent 5 % de la lumière de l’image là où est la source, après 100 paires comme après 20 000. Accentuées, c’est 51 % après 20 000 paires. Le reste est du bruit et le bord un peu flou.",
+        "real": "La réalité est plus difficile. Beaucoup d’éclairs sont absorbés ou déviés dans le corps, et parfois on apparie deux éclairs qui ne vont pas ensemble. Le positon vole d’abord un peu, 0,7 mm en moyenne pour le fluor 18. Et comme la paire bouge encore un peu avant, les directions ne sont pas tout à fait opposées : dans un anneau de 80 cm, cela brouille le lieu d’environ 1,7 mm. Les points de l’image de cette page mesurent 4 mm. Les appareils actuels améliorent le plus souvent l’image pas à pas au lieu de seulement filtrer.",
+        "mri": "Un autre chemin vers une image de l’intérieur :"
+      },
+      "computed": {
+        "run": "L’ordinateur tire au sort pour chaque paire : où elle naît dans la source, dans quelle direction elle vole et de combien l’horloge se trompe. La même source donne toujours la même suite. Puis il compte les lignes par bandes de 4 mm et accentue chaque ombre par une somme :",
+        "filter": "Chaque bande garde sa valeur et retranche un peu à toutes les bandes à distance impaire, surtout aux plus proches. Ensuite on lisse avec un quart des deux voisines, pour que le bruit ne prenne pas le dessus.",
+        "picture": "Enfin, chacun des 81 × 81 points de l’image prend dans les 90 ombres la valeur de la ligne qui le traverse et additionne. Avec des bouts de ligne, pas besoin de filtre : chaque paire est posée sur sa ligne comme une courbe en cloche, aussi longue que l’horloge est imprécise.",
+        "bent": "Pas dans le modèle : comme les deux directions ne sont pas tout à fait opposées, la ligne entre les détecteurs passe un peu à côté du lieu, d’autant plus que l’anneau est grand. Dans l’eau, on a mesuré environ 0,5 degré.",
+        "left_out": "Sont aussi laissés de côté les éclairs absorbés ou déviés, les fausses paires, la taille des détecteurs et la troisième dimension."
+      },
+      "symbols": {
+        "positron": "positon",
+        "electron": "électron",
+        "gamma": "un éclair : un photon de lumière gamma",
+        "E": "énergie d’un éclair",
+        "m": "masse d’un électron",
+        "c": "vitesse de la lumière",
+        "dt": "écart d’arrivée, ou l’erreur de l’horloge sur cet écart",
+        "x": "distance de la paire au milieu de sa ligne",
+        "dx": "longueur du bout de ligne qui reste",
+        "b": "clarté de l’image étalée",
+        "place": "lieu dans l’image",
+        "p": "ombre depuis la direction θ : paires par millimètre",
+        "s": "distance de la ligne au milieu de l’anneau",
+        "theta": "direction de la ligne",
+        "N": "nombre de paires",
+        "r": "distance d’une petite source",
+        "f": "paires par millimètre carré",
+        "h": "filtre qui accentue",
+        "star": "convolution : somme glissante avec les poids du filtre",
+        "hhat": "gain d’une onde de k",
+        "k": "ondes par millimètre, les détails fins ont un grand k",
+        "pj": "ombre dans la bande j",
+        "qi": "ombre accentuée dans la bande i",
+        "hn": "poids de la bande à la distance n",
+        "n": "distance en bandes",
+        "tau": "largeur d’une bande, 4 mm",
+        "delta": "largeur du flou au milieu de l’anneau, à mi-hauteur",
+        "D": "diamètre de l’anneau",
+        "alpha": "écart à l’opposé, 0,5 degré à mi-hauteur"
+      }
+    },
+    "checks": {
+      "cases": {
+        "positron": {
+          "energy": {
+            "title": "Un éclair : 511 keV",
+            "setting": "Une tache et une seule paire d’éclairs.",
+            "reads": "Chacun des deux éclairs porte l’énergie de repos d’un électron, la masse fois la vitesse de la lumière au carré.",
+            "why": "Vérifie la masse, la vitesse de la lumière et la conversion avec le chiffre de l’institut de mesure américain NIST, 510,999 keV."
+          },
+          "bent": {
+            "title": "Pas tout à fait opposés : 1,7 mm",
+            "setting": "Une tache et une seule paire d’éclairs.",
+            "reads": "Dans un anneau de 800 mm, le fait que les éclairs ne volent pas exactement à l’opposé brouille le lieu d’environ 1,7 mm.",
+            "why": "Vérifie que la page peut le laisser de côté : c’est moins qu’un point d’image de 4 mm. Avec l’angle mesuré de 0,5 degré, elle obtient 1,75 mm."
+          },
+          "direct": {
+            "title": "Une horloge à 26 ps près : 4 mm",
+            "setting": "Une tache, 20 000 paires, image faite de bouts de ligne, erreur de l’horloge 26 ps.",
+            "reads": "Un montage de laboratoire est arrivé à 4 mm avec 26 ps et n’avait plus besoin de reconstruction à partir de lignes.",
+            "why": "Vérifie la formule c·Δt/2 sur un vrai appareil. La page obtient 3,9 mm ; la source arrondit."
+          },
+          "spread": {
+            "title": "179 ps : des bouts de 26,8 mm",
+            "setting": "Une tache, 20 000 paires, image faite de bouts de ligne, erreur de l’horloge 179 ps.",
+            "reads": "Une erreur de 179 ps devient sur la ligne 179 ps fois la vitesse de la lumière, divisé par deux.",
+            "why": "Vérifie les erreurs tirées au sort : on mesure de combien elles dispersent les 20 000 paires sur leurs lignes."
+          },
+          "hill": {
+            "title": "Deux fois plus loin, deux fois moins clair",
+            "setting": "Une tache, 20 000 paires, image faite de simples lignes.",
+            "reads": "Toutes les lignes passent par la source. Sur un cercle deux fois plus grand autour d’elle, elles sont deux fois moins serrées.",
+            "why": "Vérifie l’étalement, calculé sans hasard, à 64 et 128 mm de la source. C’est le halo que l’accentuation doit enlever.",
+            "step": "N lignes passent par la tache. Chacune coupe deux fois un cercle de rayon r, dont le tour est 2πr. Chaque millimètre reçoit donc N/(πr) lignes : à 64 mm, deux fois plus qu’à 128 mm."
+          },
+          "ring": {
+            "title": "Accentuée : autant de paires qu’il y en a",
+            "setting": "Un anneau, 20 000 paires, image faite de lignes accentuées.",
+            "reads": "L’image accentuée donne la densité même des paires : un million de paires réparties sur la surface de l’anneau font 103,6 par millimètre carré.",
+            "why": "Vérifie ensemble le filtre et l’étalement, calculés sans hasard. Le pas depuis les références : qui filtre ainsi les ombres retrouve la source, sa hauteur comprise.",
+            "step": "La surface de l’anneau entre 32 et 64 mm est π · (64² − 32²) = 9651 mm². Un million divisé par 9651 donne 103,6."
+          }
+        }
+      },
+      "symbols": {
+        "positron_E": "énergie d’un éclair",
+        "positron_m": "masse d’un électron",
+        "positron_c": "vitesse de la lumière",
+        "positron_delta": "largeur du flou au milieu de l’anneau, à mi-hauteur",
+        "positron_D": "diamètre de l’anneau",
+        "positron_alpha": "écart à l’opposé, 0,5 degré à mi-hauteur",
+        "positron_dx": "longueur du bout de ligne qui reste",
+        "positron_dt": "écart d’arrivée, ou l’erreur de l’horloge sur cet écart",
+        "positron_b": "clarté de l’image étalée",
+        "positron_N": "nombre de paires",
+        "positron_r": "distance d’une petite source",
+        "positron_f": "paires par millimètre carré",
+        "positron_r12": "rayon intérieur et extérieur de la source en anneau"
+      }
+    }
+  }
+}

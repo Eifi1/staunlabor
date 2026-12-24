@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "bungee": {
+      "at": {
+        "bridge": "Egy híd egy folyó fölött. Gumiszálakból sodrott kötél van a korláthoz és az ugró lábához kötve; amíg az ugró nem esett annyit, amilyen hosszú, hurokban lóg mellette.",
+        "jump": "Az ugró elrugaszkodik. Előbb szabadon esik, aztán a kötél megfeszül, megnyúlik, lefékezi és újra felhajítja, mindig kevésbé, míg végül mozdulatlanul lóg.",
+        "question": "Válassza ki az ugrót, a kötél hosszát, a szálait és a híd magasságát, és engedje ugrani: milyen mélyre jut, elég magas-e a híd, milyen erősen húz a kötél? És eleinte tényleg csak olyan gyorsan esik, mint egy kő?"
+      },
+      "view_scene": "A híd oldalról a kötéllel és az ugróval, mellette a sebesség és a kötél húzása az idő függvényében",
+      "view_fall": "Az ugró gyorsulása, amíg a kötél laza, a mélység függvényében",
+      "view_trick": "A húzás a legmélyebb ponton annak függvényében, hogy a kötél mekkora hosszra nyúlik",
+      "scene": {
+        "rope": "kötélhossz",
+        "lowest": "legmélyebb pont",
+        "stone": "kő",
+        "depth": "mélység a híd alatt (m)"
+      },
+      "chart": {
+        "axis_t": "idő (s)",
+        "speed": "sebesség (m/s), lefelé",
+        "pull": "húzás (testsúly)"
+      },
+      "fall": {
+        "axis_y": "mélység, a kötélhossz hányada",
+        "axis_a": "gyorsulás (g)",
+        "end": "{{g}} g a kötél végén",
+        "heavy": "a kötél olyan nehéz, mint az ugró",
+        "caption": "Az ugró gyorsulása g-ben, amíg a kötél laza, a mélysége függvényében a kötél hosszáig (Heck és munkatársai, 7. és 10. egyenlet): folytonos vonal ez az ugrás, szaggatott ugyanazok a szálak olyan hosszúra vágva, hogy a kötél annyit nyom, mint az ugró. A kötél tömege nélkül mindenhol 1 g volna, egy kő szabadesése."
+      },
+      "trick": {
+        "axis_s": "a kötél a legmélyebb ponton, a hossza hányadában",
+        "axis_n": "húzás testsúlyban",
+        "mit": "MIT, 200 lb: {{n}}",
+        "riffi": "rekordkötél: {{n}}",
+        "now": "ez az ugrás: {{n}}",
+        "caption": "A kötél húzása a legmélyebb ponton, testsúlyban, annak függvényében, hogy mekkora hosszra nyúlt: 2·(L + x)/x egy saját tömeg nélküli kötélre. A kötele tömegével ez az ugrás kicsit fölötte van. Mellettük a MIT példája, 200 lb négy szálon, és a Wikipédia rekordkötele, 249,9 m 610 m-re nyújtva."
+      },
+      "play": {
+        "title": "Ugrás",
+        "hint": "Indítsa el az ugrást, ha kívánja, lassítva. Minden változtatás visszaállítja az ugrót a hídra.",
+        "jumper": "Ugró",
+        "jumper_hint": "A tömege. A nehezebb ugró mélyebbre esik, de arányosan kevésbé, és szelídebb rántást érez: 100 kg 43,2 m-ig jut, és a testsúlya 3,79-szeresét érzi. A jel: 75 kg.",
+        "rope": "A kötél hossza",
+        "rope_hint": "Nyújtatlanul. Ugyanazok a szálak hosszabbra vágva mélyebbre esnek, de majdnem ugyanolyan erősen húznak: 10 m a testsúly 4,15-szörösével, 40 m a 4,27-szeresével. A jel: 20 m.",
+        "cords": "Gumiszálak",
+        "cords_hint": "Az amerikai katonai szabvány szerinti szálak, mindegyik 800 N szorozva a hosszával és 0,208 kg méterenként: több szál, merevebb és nehezebb. Egyetlen szál 75 kg-ot a testsúly 2,79-szeresével tart meg, de csak 71,3 m-en. A jel: 4.",
+        "height": "A híd magassága",
+        "height_hint": "A víz fölött; a kötélnek jóval rövidebbnek kell lennie. A jel: 50 m, mint a MIT példájában.",
+        "mass": "A kötél tömege",
+        "mass_on": "beszámítva",
+        "mass_off": "elhanyagolva",
+        "caption": "Balra a híd oldalról a mélységgel méterben, alatta a víz, a kötél hurokban, amíg laza, és egyenesen, amint húz, szaggatottan a hossza és a legmélyebb pont; amíg a kötél laza, mellette egy kő is esik. Jobbra a sebesség (lefelé pozitív) és a kötél húzása testsúlyban az első 30 s alatt.",
+        "lowest_tile": "Legmélyebb pont",
+        "clear_tile": "A vízig marad",
+        "pull_tile": "Legnagyobb húzás",
+        "weights_tile": "Testsúlyban",
+        "end_tile": "A kötél végén",
+        "earlier_tile": "Korábban, mint a kő",
+        "mass_tile": "A kötél tömege",
+        "rebound_tile": "Első visszapattanás",
+        "hang_tile": "Végül itt lóg",
+        "status": {
+          "water": "Túl hosszú: az ugró {{lowest}} m-ig jutna, és {{depth}} m mélyen merülne a vízbe. Rövidítse a kötelet, vagy vegyen több szálat.",
+          "ready": "Kész: {{kg}} kg {{cords}} darab {{rope}} m-es szálon ({{mass}} kg kötél), {{height}} m-rel a víz fölött.",
+          "falling": "A kötél még lazán lóg, és az ugró {{g}} g-vel esik: gyorsabban, mint egy kő, mert a lehulló kötél magával rántja.",
+          "free": "A kötél még lazán lóg. A tömege nélkül az ugró szabadon esik, mint egy kő, 1 g-vel.",
+          "stretching": "A kötél feszes és nyúlik; húzása testsúlyban kifejezve: {{n}}.",
+          "bouncing": "Visszadobja az ugrót. A legmélyebb pont {{lowest}} m volt, ott a húzás testsúlyban {{pull}}; minden visszapattanás alacsonyabb.",
+          "hanging": "Mozdulatlanul lóg {{hang}} m-en."
+        }
+      },
+      "model": {
+        "intro": "A modell három szakaszban követi az ugrót: esik, amíg a kötél laza; a kifeszült kötél úgy nyúlik, mint egy rugó, amely csak húz; és visszadobja, miközben a gumi minden alkalommal veszít egy kis energiát.",
+        "cords": "A kötél n szál amerikai katonai gumikötélből (MIL-C-5651D) van sodorva. Egy szál rugóállandója szorozva a hosszával, kL, 800–1500 N (a MIT példája 800 N-nal számol), és 100 ft-onként 14 lb a tömege. Így a kötél egy k rugóként húz és m a tömege: ugyanazokból a szálakból egy hosszabb kötél puhább és nehezebb.",
+        "cords_numbers": "Négy 20 m-es szál: k = 160 N/m, 3,2 kN a kétszeresére nyújtja a kötelet, a tömege 16,7 kg, μ = 0,222 egy 75 kg-os ugróhoz.",
+        "fall": "Amíg a kötél laza, hurokban lóg: az egyik ága mozdulatlanul lóg a hídtól a hajlatig, a másik az ugróval esik, és szemei a hajlatban állnak meg, amely fele sebességgel süllyed. Így számol Heck, Uylings és Kędzierska (2010): az ugró g-nél jobban gyorsul, annál inkább, minél nehezebb a kötél, és minél mélyebbre esett már.",
+        "speed": "Megoldva ez megadja a sebességét minden mélységben. A kötél végén megvan benne az az energia is, amelyet a kötél esés közben elvesztett, m·g·L/4, és a(L)-lel esik.",
+        "speed_numbers": "Ennek az oldalnak az ugrásánál a kötél végén 1,117 g: oda 2,002 s után ér, 17,5 ms-mal egy kő előtt, 19,8 helyett 20,3 m/s-mal. Ha a kötél olyan nehéz, mint az ugró, 1,625 g; a diákok fahasábja egy 5,44-szer nehezebb láncon a végén 7,42 g-vel esett.",
+        "energy": "Ha a kötél feszes, x-szel megnyúlik, míg az ugró megáll. Levegő és lefelé vezető úton fellépő veszteségek nélkül ekkor a teljes eséshossz a kötél nyúlásában van: az ugróé, L + x, és magáé a kötélé.",
+        "energy_numbers": "Ennek az oldalnak az ugrásánál x = 19,3 m: a legmélyebb pont 39,3 m-rel a híd alatt van, a kötél a hossza 196 %-ára nyúlt, és 10,7 m marad a vízig. A kötél tömege nélkül 38,9 m volna. Egy 100 kg-os ugró 43,2 m-ig jut: egyharmaddal nehezebb, de csak 1,21-szer akkora a nyúlás.",
+        "pull": "Ott a kötél k·x-szel húz. M·g-vel osztva csak az marad, mennyire nyúlt meg: hogy milyen erős a rántás, azt egyedül a nyúlás mutatja.",
+        "pull_numbers": "Itt 3,08 kN, az ugró testsúlyának 4,19-szerese. Kevesebbet mértek: tíz ugró csípőjén átlagosan 2,7 g-t, legfeljebb 3,0 g-t (Fehren, Stallkamp és Nicol, 1998), ismeretlen köteleken; a modell lefelé nem veszít semmit.",
+        "hang": "Végül az ugró ott lóg, ahol a kötél megtartja a súlyát, és ott a kis lengések T_p ideig tartanak.",
+        "hang_numbers": "Itt 24,6 m-rel a híd alatt, egy kis lengés 4,30 s. Az első visszapattanás 7,4 m-re a híd alá dobja fel, jóval a kötél vége fölé."
+      },
+      "symbols": {
+        "k": "a kötél rugóállandója",
+        "n": "a szálak száma",
+        "kL": "egy szál rugóállandója szorozva a hosszával",
+        "L": "a kötél nyújtatlan hossza",
+        "m": "a kötél tömege",
+        "lambda": "egy szál tömege méterenként",
+        "a": "az ugró gyorsulása, lefelé",
+        "g": "nehézségi gyorsulás",
+        "mu": "a kötél tömege osztva az ugróéval",
+        "v": "az ugró sebessége, lefelé",
+        "y": "mélység a híd alatt",
+        "M": "az ugró tömege",
+        "aL": "gyorsulás a kötél végén",
+        "x": "a kötél nyúlása a legmélyebb ponton",
+        "T": "a kötél húzása",
+        "xh": "a nyúlás, amikor az ugró mozdulatlanul lóg",
+        "Tp": "egy kis lengés ideje",
+        "ydot": "sebesség és gyorsulás, lefelé",
+        "tL": "a pillanat, amikor a kötél először feszül meg",
+        "c": "a kötél csillapítása összehúzódáskor",
+        "zeta": "csillapítási tényező, feltételezve 0,1"
+      },
+      "computed": {
+        "system": "Az egész modell egyetlen másodrendű egyenlet az y mélységre: amíg a kötél először meg nem feszül, Heck és munkatársai egyenlete; utána a kötél húz, amíg hosszabb L-nél, egyébként az ugró szabadon esik.",
+        "equation": "A gumi kevesebbet ad vissza, mint amennyit felvett: összehúzódáskor a kötél c·|v|-vel gyengébben húz, ζ = 0,1-gyel (feltételezve), nyúláskor teljes erővel. Így az első esés semmit sem veszít, és minden visszapattanás alacsonyabb.",
+        "solved": "A Runge–Kutta-módszer oldja meg 1 ms-os lépésekben. Azt a pillanatot, amikor a kötél először megfeszül, és minden fordulópontot a számítás a lépésén belül felezéssel találja meg; ott a gyorsulás ugrik. Ugyanezeket a lépéseket számolja a böngésző.",
+        "left_out": "Elhanyagolva: a légellenállás, amely 20 m/s-nál már érezhetően fékez; a kötél tömege, ha már kifeszült, és a hurka az első esés után; a gumi valódi jelleggörbéje, amely nem egyenes, és függ a sebességtől és a hőmérséklettől; az elrugaszkodás, az ugró mérete, lengése és a beülő."
+      },
+      "sweet": {
+        "trick": "Hogy lent milyen erősen húz a kötél, egyedül az árulja el, mennyire nyúlt meg. Az eséshossz, L + x, a nyúlásban van, ½·k·x², és ebből a húzás k·x = 2·M·g·(L + x)/x. A kétszeres hosszára nyújtott kötél a testsúly négyszeresével húz, a háromszorosára nyújtott háromszorosával. Ugyanazok a szálak hosszabbra vágva ugyanolyan arányban nyúlnak: mélyebbre esnek, de nem rántanak erősebben. Erősebb csak több szállal vagy könnyebb ugróval lesz.",
+        "numbers": "A MIT példája, 200 lb négy 20 m-es szálon: 41,48 m mélyre, a hossz 207 %-ára, 3436 N, a testsúly 3,86-szorosa. A Wikipédia rekordkötele, 249,9 m 610 m-re nyújtva, 244 %-ra: 3,39-szeres, ha a tömegét elhanyagoljuk."
+      }
+    },
+    "checks": {
+      "cases": {
+        "bungee": {
+          "mit": {
+            "title": "200 lb négy szálon: 41,48 m",
+            "setting": "Egy 200 lb-s (90,7 kg) ugró négy 20 m-es szálon, kL együtt 3200 N, a kötél tömege elhanyagolva; a híd 50 m magas.",
+            "reads": "A MIT példája: az amerikai katonai szabvány szerinti gumikötelek kL-je kb. 800–1500 N, az ugrók hármat-ötöt sodornak össze belőlük, és arra kell számítani, hogy a kötél a hossza kb. 210 %-ára nyúlik; légellenállás, veszteségek és a kötél tömege nélkül. TU Delft: feszesen a helyzeti energiához ½·k·(r − l)² adódik; lazán a kötél semmit sem tart.",
+            "why": "Az oldal futtatása által talált legmélyebb pontot ellenőrzi, Runge–Kutta 1 ms-os lépésekben, kézzel számolt energiával szemben: x = 21,48 m, 41,48 m-rel a híd alatt, a hossz 207 %-a, 8,5 m-rel a víz fölött."
+          },
+          "same": {
+            "title": "150 lb három szálon: ugyanolyan mélyre",
+            "setting": "Egy 150 lb-s (68,0 kg) ugró három 20 m-es szálon, egyébként mint a MIT példájában.",
+            "reads": "A MIT példája azt kérdezi, látszik-e a megoldás alakjából, hogy 150 lb három szálon és 250 lb öt szálon ugyanolyan mélyre jut, mint 200 lb négyen.",
+            "why": "Az oldal futtatását ellenőrzi 150 lb-re három szálon a 200 lb négy szálon kézzel számolt legmélyebb pontjával szemben: minden szálra 50 lb jut, a kL/(m·g) ugyanaz, így a nyúlás is, 41,48 m."
+          },
+          "pull": {
+            "title": "A legnagyobb húzás: 3436 N",
+            "setting": "Mint a MIT példájában: 200 lb négy 20 m-es szálon, a kötél tömege elhanyagolva.",
+            "reads": "A MIT példája, B rész: mekkora a legnagyobb erő a négy szálon lógó 200 lb-s személyen? TU Delft: a kötél egy k állandójú rugó, amely csak húzásra terhelhető. Tíz ugrón mérve: átlagosan 2,7 g, legfeljebb 3,0 g (Fehren és munkatársai).",
+            "why": "A kötél húzását ellenőrzi, amelyet az oldal futtatása a legmélyebb ponton talál, a kézzel számolt (kL/L)·x-szel szemben: 160 N/m · 21,48 m = 3436 N, a testsúly 3,86-szorosa. A személy által érzett eredő erő a súlyával kisebb; a mérések alatta vannak, mert a modell lefelé nem veszít semmit."
+          },
+          "heavy": {
+            "title": "Olyan nehéz kötél, mint az ugró: 1,625 g",
+            "setting": "Egy 50 kg-os ugró négy 60 m-es szálon, amelyek együtt 50,0 kg-ot nyomnak, a tömeg beszámítva; a híd 220 m magas.",
+            "reads": "Heck és munkatársai: a gyorsulás abban a pillanatban, amikor a hasáb annyit esett, amilyen hosszú a gumi, a = g·(1 + μ·(4 + μ)/8), μ a gumi és a hasáb tömegének aránya. Egy katonai gumikötél 100 ft-onként 14 lb.",
+            "why": "Azt a gyorsulást ellenőrzi, amelyet az oldal futtatása abban a pillanatban talál, amikor a kötél megfeszül, a kézzel számolt 1. egyenlettel szemben: μ = 1,00005, 1 + 5/8 = 1,625 g."
+          },
+          "earlier": {
+            "title": "A kötél végén 2,0021 s után, 17,5 ms-mal egy kő előtt",
+            "setting": "Az oldal ugrása: 75 kg négy 20 m-es szálon, 16,7 kg kötél.",
+            "reads": "Heck és munkatársai: a 10. egyenlet v²-et adja az y mélység függvényében. Az esés idejére csak a határait adják meg: √(2L/g) a kötél tömege nélkül, 0,847·√(2L/g) magára a láncra.",
+            "why": "Azt az időt ellenőrzi, amely után az oldal futtatása feszesnek találja a kötelet, a kézzel integrált 10. egyenlettel szemben (középpont-szabály, 20 000 lépés): 2,0021 s, 17,5 ms-mal egy kő 2,0196 s-a előtt.",
+            "step": "Egyik forrás sem adja meg magát az időt. A 10. egyenletből vett v-vel dt = dy/v; y = L·u², dy = 2L·u·du után az integrandus sima."
+          }
+        }
+      },
+      "symbols": {
+        "bungee_x": "nyúlás a legmélyebb ponton",
+        "bungee_kL": "rugóállandó szorozva a nyújtatlan hosszal",
+        "bungee_L": "a kötél nyújtatlan hossza",
+        "bungee_m": "az ugró tömege",
+        "bungee_T": "a kötél húzása",
+        "bungee_aL": "gyorsulás a kötél végén",
+        "bungee_mu": "a kötél tömege osztva az ugróéval",
+        "bungee_n": "a szálak száma",
+        "bungee_lambda": "egy szál tömege méterenként",
+        "bungee_M": "az ugró tömege",
+        "bungee_tL": "idő a kötél végéig",
+        "bungee_y": "mélység a híd alatt",
+        "bungee_v": "az ugró sebessége"
+      }
+    }
+  }
+}

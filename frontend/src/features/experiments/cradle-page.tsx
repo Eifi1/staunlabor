@@ -16,6 +16,7 @@ import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
+import { CHECKS } from "./checks/cradle";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
@@ -91,6 +92,7 @@ export function CradlePage() {
   return (
     <ExhibitFrame
       exhibit="cradle"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.cradle.at.row")}</p>

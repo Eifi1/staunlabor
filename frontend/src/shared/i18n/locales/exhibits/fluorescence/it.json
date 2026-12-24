@@ -1,0 +1,199 @@
+{
+  "experiments": {
+    "fluorescence": {
+      "at": {
+        "room": "In una stanza buia è appesa una camicia bianca; accanto ci sono un bicchiere di acqua tonica e una banconota stampata. Sopra pende una lampada a luce nera: la sua luce è ultravioletta e nessun occhio la vede. Eppure la camicia, la bibita e la stampa brillano.",
+        "play": "Cambi il colore della lampada e osservi che cosa si accende e che cosa resta scuro. Ogni cosa ha un colore suo, qualunque lampada la faccia brillare.",
+        "dyes": "La camicia contiene uno sbiancante ottico, l’acqua tonica il chinino. La banconota è inventata; è stampata con due coloranti che si possono trovare negli evidenziatori gialli e rosa."
+      },
+      "view_scene": "Una stanza buia con una lampada e, sotto, una camicia, un bicchiere di acqua tonica e una banconota con stampa gialla e rosa",
+      "view_spectrum": "Due curve secondo la lunghezza d’onda: quale luce il colorante assorbe e quale emette, e inoltre la lampada",
+      "view_levels": "L’energia di un quanto della lampada come freccia verso l’alto, i gradini del calore e la luce emessa come freccia verso il basso",
+      "view_shirt": "Quanta luce restituisce la camicia di giorno secondo la lunghezza d’onda, senza sbiancante, con poco e con più",
+      "scene": {
+        "lamp": "Lampada: {{nm}} nm",
+        "unseen": "ultravioletta, invisibile",
+        "shirt": "Camicia",
+        "tonic": "Tonica",
+        "yellow": "Giallo",
+        "pink": "Rosa"
+      },
+      "chart": {
+        "lamp": "Lampada",
+        "axis": "Lunghezza d’onda in nm",
+        "takes": "assorbe questa luce",
+        "sends": "emette questa luce",
+        "caption": "Due misure dello stesso colorante, ciascuna portata alla stessa altezza. Se la lampada cade nell’area grigia, il colorante brilla. Il suo colore sta a destra, più verso il rosso. Il grigio nella striscia in basso è l’ultravioletto."
+      },
+      "levels": {
+        "axis": "Energia in eV",
+        "lamp": "lampada",
+        "own": "luce propria",
+        "warmth": "calore {{ev}}",
+        "passes": "quasi non assorbito",
+        "caption": "Il cammino di un quanto: sale con l’energia della lampada, scende un po’ a piccoli gradini, che diventano calore, ed esce come luce con il resto. I gradini sono solo accennati; una parte in realtà sta all’estremo inferiore."
+      },
+      "play": {
+        "title": "Una lampada, quattro coloranti",
+        "hint": "Scelga una cosa e una lampada, muova il cursore o lasci che la lampada percorra tutti i colori. La luce verde può far brillare la camicia?",
+        "thing": "Si osserva",
+        "things": {
+          "shirt": "Camicia",
+          "tonic": "Acqua tonica",
+          "yellow": "Giallo della banconota",
+          "pink": "Rosa della banconota"
+        },
+        "lamp": "Lampada",
+        "lamps": {
+          "nm365": "Luce nera",
+          "nm450": "Blu",
+          "nm532": "Verde",
+          "nm630": "Rossa"
+        },
+        "wavelength": "Lunghezza d’onda della lampada",
+        "wavelength_hint": "Sotto circa 380 nm l’occhio non vede quasi più nulla. Le tacche sono le quattro lampade qui sopra.",
+        "caption": "Disegnato come attraverso un filtro che trattiene la luce della lampada: è chiaro solo ciò che brilla da sé. Quanto brilla segue il calcolo; sullo schermo i colori sono solo approssimati. Ciò che ha scelto è sottolineato.",
+        "taken": "Assorbito della luce della lampada",
+        "back": "Su 100 quanti ne tornano",
+        "lamp_quantum": "Un quanto della lampada",
+        "own_quantum": "Un quanto della luce propria, in media",
+        "peak": "Brilla di più a",
+        "heat": "Dell’energia assorbita diventa calore",
+        "dark_note": "qui non brilla",
+        "colours": {
+          "shirt": "blu",
+          "tonic": "blu",
+          "yellow": "verde giallastra",
+          "pink": "gialla"
+        },
+        "status": {
+          "dark": "{{name}}: la luce di {{nm}} nm è appena assorbita, solo per il {{taken}} %. Resta al buio.",
+          "glows": "{{name}}: su 100 quanti della lampada ne tornano {{back}} come luce {{colour}}.",
+          "poorer": "Ciascuno ha in media {{loss}} eV di energia in meno di uno della lampada; il resto scalda il colorante.",
+          "even": "In media hanno quasi la stessa energia di quelli della lampada.",
+          "bluer": "Su 100 quanti emessi, {{share}} sono più blu della lampada: ciò che mancava loro l’ha aggiunto il calore del colorante."
+        }
+      },
+      "model": {
+        "intro": "La luce arriva in singole porzioni, i quanti. Quanta energia ha una porzione dipende solo dal colore. Energie così piccole si contano in elettronvolt (eV): ciò che un elettrone guadagna attraversando un volt.",
+        "quantum": "Più corta è la lunghezza d’onda, più energia ha un quanto. Uno blu ne ha più di uno rosso, uno ultravioletto ancora di più.",
+        "way": "Quando una molecola del colorante assorbe un quanto, la sua energia solleva un elettrone. La molecola resta a tremare e cede subito questo tremito a ciò che la circonda, come calore. Solo allora l’elettrone ricade, e ciò che rimane esce come nuovo quanto di luce. Questo si chiama fluorescenza, e la distanza tra i due colori spostamento di Stokes.",
+        "loss": "A sinistra, ciò che un quanto perde in media. A destra, la parte dell’energia assorbita che resta come calore: vi contano anche i quanti assorbiti per i quali non ne torna nessuno.",
+        "numbers": "L’acqua tonica sotto la luce nera di 365 nm: un quanto della lampada ha 3,40 eV, uno del bagliore blu in media 2,66 eV. Tra i due ci sono 0,73 eV. Poiché inoltre tornano solo 55 quanti assorbiti su 100, il 57 % dell’energia diventa calore.",
+        "taken": "Quanta luce viene assorbita segue la legge di Beer e Lambert. Per ogni quanto assorbito ne torna al massimo uno: 0,546 nell’acqua tonica, 0,97 nel giallo.",
+        "same": "Per lo più la luce esce solo quando la molecola è arrivata sul gradino eccitato più basso. Come ci sia arrivata non conta più: la lampada decide se una cosa brilla e quanto, ma non di quale colore. È la regola di Michael Kasha, del 1950. Ha delle eccezioni, per esempio l’azulene.",
+        "bluer": "La luce è più rossa solo in media. Una molecola che tremava già prima può aggiungere quel calore. Lo si nota quando la lampada tocca il bordo di ciò che un colorante assorbe: sotto 575 nm il rosa della banconota emette in questo modello 53 quanti su 100 più blu della lampada, e in media i due sono quasi uguali. Pigmenti particolari trasformano perfino l’infrarosso invisibile in luce visibile; qui non sono calcolati.",
+        "lasts": "Quando la lampada si spegne, il bagliore finisce subito. I coloranti usuali impiegano da 0,5 a 20 miliardesimi di secondo; in quel tempo la luce percorre da 15 cm a 6 m. Le stelle luminose sul soffitto di una camera, invece, continuano a brillare per minuti o ore: lì l’energia resta intrappolata nei difetti di un cristallo. Questo si chiama fosforescenza.",
+        "banknote": "Le banconote vere sfruttano sia ciò che brilla sia ciò che resta scuro. La loro carta non contiene sbiancante e resta scura sotto la luce nera, mentre la carta comune spesso si accende di blu. In molti paesi vi sono stampati segni che appaiono solo sotto la luce nera.",
+        "history": "Nel 1852 George Gabriel Stokes descrisse come la fluorite e molte altre sostanze trasformano la luce invisibile in luce visibile. Dalla fluorite, in inglese fluor-spar, la chiamò fluorescenza.",
+        "photoeffect": "Che conti il colore e non l’intensità della luce lo mostra anche questa pagina:",
+        "quantumdot": "Qui non è la sostanza a decidere il colore del bagliore, ma la grandezza dei suoi granelli:",
+        "glowstick": "E qui l’energia non viene da una lampada, ma dalla chimica:"
+      },
+      "computed": {
+        "spectra": "Ciò che ogni colorante assorbe ed emette è misurato, non calcolato: gli spettri vengono dalla raccolta PhotochemCAD, sono stati rilevati nel 1995 e qui sono mediati ogni 5 nm. La camicia sta per la cumarina 1, usata come sbiancante per tessuti e detersivi, l’acqua tonica per il solfato di chinino in acido solforico diluito, il giallo per la fluoresceina e il rosa per la rodamina B, entrambe in alcol.",
+        "mean": "L’energia media di un quanto emesso: la media su tutti i colori del bagliore, ciascuno contato quante volte compare.",
+        "day": "Per la camicia di giorno la pagina prende la luce normalizzata D65 della Commissione internazionale per l’illuminazione (CIE), da 300 a 700 nm.",
+        "shirt": "A sinistra la luce che il tessuto rimanda, per quanto lo sbiancante non la assorba. A destra il bagliore proprio: tutti i quanti assorbiti insieme, ripartiti secondo i colori del bagliore e confrontati con la luce del giorno che arriva lì.",
+        "assumed": "Due valori sono scelti. Nella stanza buia ogni cosa contiene tanto colorante che al suo colore migliore passa solo un millesimo della luce. E «brilla» vuol dire che è assorbito almeno il 5 % della luce della lampada.",
+        "left_out": "Non è calcolato che un colorante riassorbe parte della propria luce e così brilla ancora un po’ più rosso, che nel tessuto, nell’inchiostro o nella bibita brilla un po’ diversamente che in queste soluzioni, né che col tempo sbiadisce. Nella camicia, inoltre, nessun bagliore si perde nel tessuto: il valore è piuttosto alto."
+      },
+      "sweet": {
+        "trick": "Alcune cose brillano sotto la luce nera perché un colorante che contengono assorbe la luce invisibile e restituisce una parte dell’energia come luce visibile. Un’altra parte resta come calore, perciò la luce nuova è in media più rossa: l’ultravioletto diventa blu, il blu verde, il verde giallo. Con questi coloranti il contrario non funziona: la luce verde non fa brillare né la camicia né l’acqua tonica.",
+        "shirt": "Anche nella luce del giorno c’è dell’ultravioletto. Nel modello una camicia bianca senza sbiancante rimanda l’89 % della luce, a ogni colore. Se lo sbiancante assorbe metà della luce al suo colore migliore, nel blu a 435 nm torna già il 101 %, e con nove decimi il 115 %: più blu di quanto lì ne cada sulla camicia.",
+        "caption": "Quanti quanti lasciano la camicia, rispetto a quelli che vi cadono alla stessa lunghezza d’onda, in questo modello. «Poco» assorbe al colore migliore metà della luce, «più» nove decimi. A sinistra manca il viola che lo sbiancante assorbe.",
+        "real": "Uno studio del 2026 ha misurato anch’esso più del 100 % tra circa 400 e 450 nm, su cotone candeggiato con altri due sbiancanti ottici. Il blu in più compensa la sfumatura giallastra che altrimenti ha il tessuto lavato.",
+        "limits": "Non è luce dal nulla. Contando l’ultravioletto, dalla camicia escono meno quanti di quanti ne cadano su di essa. E supera il bianco solo nel blu: la chiarezza che l’occhio percepisce su tutti i colori sale nel modello appena dall’89 al 91 %."
+      },
+      "symbols": {
+        "E": "energia di un quanto di luce",
+        "h": "costante di Planck, 6,626·10⁻³⁴ J·s",
+        "c": "velocità della luce, 299 792 458 m/s",
+        "lambda": "lunghezza d’onda della luce",
+        "dE": "energia che un quanto perde in media",
+        "EL": "energia di un quanto della lampada",
+        "Ebar": "energia media di un quanto emesso",
+        "W": "parte dell’energia assorbita che diventa calore",
+        "Phi": "resa quantica: quanti emessi per quanto assorbito",
+        "S": "parte della luce che viene assorbita",
+        "A": "assorbanza: con quanta forza il colorante assorbe questo colore",
+        "n": "quanti emessi per quanto della lampada",
+        "ek": "frequenza del colore numero k nella luce propria",
+        "lambdak": "lunghezza d’onda del colore numero k",
+        "Fk": "luce del colore k che lascia la camicia, rispetto a quella che vi cade",
+        "R": "parte che il tessuto bianco rimanda, 0,888",
+        "Sk": "parte che lo sbiancante assorbe al colore k",
+        "Nk": "quanti della luce del giorno al colore k"
+      },
+      "shirt": {
+        "up": "Luce che torna in %",
+        "along": "Lunghezza d’onda in nm",
+        "falls": "tanta quanta ne cade",
+        "none": "senza: {{peak}} %",
+        "some": "poco: {{peak}} %",
+        "more": "più: {{peak}} %"
+      }
+    },
+    "checks": {
+      "cases": {
+        "fluorescence": {
+          "black_light": {
+            "title": "Un quanto di luce nera: 3,397 eV",
+            "setting": "L’acqua tonica sotto 365 nm.",
+            "reads": "Wikipedia: il massimo comunemente citato per le lampade a luce nera è 365 nm.",
+            "why": "Verifica l’energia da cui parte la pagina. Esatto a meno di arrotondamenti.",
+            "step": "6,62607·10⁻³⁴ J·s · 299 792 458 m/s / 365·10⁻⁹ m = 5,442·10⁻¹⁹ J, diviso per 1,602177·10⁻¹⁹ J per eV."
+          },
+          "tonic_blue": {
+            "title": "L’acqua tonica brilla di blu, intorno a 460 nm",
+            "setting": "L’acqua tonica sotto 350 nm.",
+            "reads": "Wikipedia: il chinino assorbe di più intorno a 350 nm e brilla di più intorno a 460 nm.",
+            "why": "Verifica il colore con una fonte diversa dallo spettro della pagina. Questo ha il massimo a 450 nm, il 2 % più in basso; è ammesso il 3 %, perché «intorno a 460» è arrotondato."
+          },
+          "shirt_blue": {
+            "title": "Gli sbiancanti brillano tra 420 e 470 nm",
+            "setting": "La camicia sotto 355 nm.",
+            "reads": "Wikipedia: gli sbiancanti ottici assorbono di solito luce da 340 a 370 nm ed emettono tipicamente luce da 420 a 470 nm.",
+            "why": "Verifica se il colorante della camicia è uno sbiancante tipico. Si confronta con il centro dell’intervallo, 445 nm; è ammessa metà della sua larghezza."
+          },
+          "pink_quantum": {
+            "title": "Il quanto medio del rosa: 2,136 eV",
+            "setting": "Il rosa della banconota sotto 532 nm.",
+            "reads": "PhotochemCAD: il bagliore della rodamina B in alcol, 561 letture da 520 a 800 nm.",
+            "why": "Verifica se la media su 5 nm falsa qualcosa. La pagina ottiene 2,139 eV; è ammesso lo 0,5 %, perché tralascia il rosso più estremo.",
+            "step": "Ognuna delle 561 letture per h·c/λ alla sua lunghezza d’onda, tutto sommato e diviso per la somma delle letture: 2,1357 eV."
+          },
+          "yellow_best": {
+            "title": "Il giallo al suo colore migliore: 97 su 100",
+            "setting": "Il giallo della banconota sotto 500 nm.",
+            "reads": "PhotochemCAD: la fluoresceina assorbe di più a 500 nm, e per un quanto assorbito ne tornano 0,97. Wikipedia: l’assorbanza è il logaritmo negativo della parte che non è assorbita.",
+            "why": "Verifica come la pagina lega assorbimento e bagliore. Esatto a meno di arrotondamenti.",
+            "step": "Al colore migliore la pagina prende un’assorbanza di 3: 1 − 10⁻³ = 0,999, per 0,97 dà 0,969."
+          },
+          "cotton": {
+            "title": "Più blu di quanto ne cada: da 400 a 450 nm",
+            "setting": "La camicia; si verifica la curva con più sbiancante nella parte «Il trucco».",
+            "reads": "Uno studio del 2026 in Scientific Reports: il cotone con due sbiancanti ha restituito più del 100 % tra circa 400 e 450 nm.",
+            "why": "Verifica dove la camicia restituisce di più: nella pagina a 435 nm. Si confronta con il centro dell’intervallo misurato, 425 nm; è ammessa metà della sua larghezza."
+          }
+        }
+      },
+      "symbols": {
+        "fluorescence_E": "energia di un quanto di luce",
+        "fluorescence_h": "costante di Planck, 6,626·10⁻³⁴ J·s",
+        "fluorescence_c": "velocità della luce, 299 792 458 m/s",
+        "fluorescence_lambda": "lunghezza d’onda della luce",
+        "fluorescence_top": "lunghezza d’onda a cui il bagliore è più forte",
+        "fluorescence_e": "quanti quanti sono emessi alla lunghezza d’onda λ",
+        "fluorescence_Ebar": "energia media di un quanto emesso",
+        "fluorescence_Nk": "lettura numero k: quanti contati",
+        "fluorescence_lambdak": "lunghezza d’onda della lettura numero k",
+        "fluorescence_n": "quanti emessi per quanto della lampada",
+        "fluorescence_Phi": "resa quantica: quanti emessi per quanto assorbito",
+        "fluorescence_A": "assorbanza: con quanta forza il colorante assorbe questo colore",
+        "fluorescence_topF": "lunghezza d’onda a cui la camicia restituisce di più",
+        "fluorescence_F": "luce che lascia la camicia, rispetto a quella che vi cade"
+      }
+    }
+  }
+}

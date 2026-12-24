@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "forest": {
+      "at": {
+        "forest": "Une forêt vue d’en haut : sur chaque case d’une grille se dresse un arbre ou non, au hasard. La densité dit quelle part des cases porte un arbre.",
+        "fire": "Allumez la forêt le long de son bord gauche. Le feu passe d’arbre en arbre, toujours aux voisins, et laisse de la cendre derrière lui. Dans une forêt clairsemée, il s’arrête vite.",
+        "crossing": "Plantez un peu plus dense, et le feu court soudain jusqu’à l’autre bord. Où la forêt bascule-t-elle ?"
+      },
+      "view": "La forêt vue d’en haut, allumée le long de son bord gauche : en vert les arbres, en rouge ceux qui brûlent, en gris la cendre ; les cases vides restent blanches",
+      "density": "Densité",
+      "density_axis": "Densité (%)",
+      "play": {
+        "title": "Allumer la forêt",
+        "hint": "Plantez la forêt avec la densité et le côté de votre choix, sur un réseau à quatre ou six voisins, et allumez son bord gauche. Une forêt plus dense issue de la même graine garde chaque arbre et en gagne d’autres ; « Nouvelle forêt » en plante une autre. La même forêt pousse chaque fois de la même façon.",
+        "light": "Allumer le bord",
+        "again": "Rallumer",
+        "out": "Brûler jusqu’au bout",
+        "new": "Nouvelle forêt",
+        "lattice": "Voisins",
+        "square": "Quatre (carré)",
+        "triangular": "Six (triangulaire)",
+        "size": "Cases par côté",
+        "caption": "Une forêt de {{size}} × {{size}} cases avec {{count}} arbres, allumée le long de son bord gauche. Schématique.",
+        "waiting": "La forêt est debout. Allumez son bord gauche.",
+        "burning": "Étape {{step}} : {{burnt}} arbres sur {{count}} brûlés ou en feu.",
+        "crossed": "Le feu a traversé la forêt : il a brûlé {{steps}} étapes et pris {{share}} % des arbres.",
+        "died": "Le feu s’est éteint après {{steps}} étapes, {{share}} % des arbres brûlés ; il n’a pas atteint le bord droit.",
+        "expected": "Calculé pour cette forêt : la densité à partir de laquelle elle est traversée. En dessous, le feu s’éteint ; juste au-dessus, il la traverse."
+      },
+      "figures": {
+        "trees": "Arbres",
+        "burnt": "Brûlés (% des arbres)",
+        "steps": "Étapes",
+        "own": "Traversée dès (%)"
+      },
+      "chance": {
+        "title": "La probabilité de traverser",
+        "hint": "La part de {{forests}} forêts de chaque taille que le feu traverse, en fonction de la densité : plus la forêt est grande, plus la marche autour du seuil p_c est raide. En tirets : la densité choisie.",
+        "size": "{{size}} × {{size}}",
+        "value": "Forêts traversées (%)",
+        "now": "cette forêt",
+        "half": "La moitié des forêts de {{size}} × {{size}} est traversée dès {{half}} % ; le seuil du réseau infini est à {{pc}} %."
+      },
+      "model": {
+        "intro": "Chaque case porte un arbre avec la probabilité p, quoi que portent ses voisines. Le feu passe quand une chaîne d’arbres voisins relie le bord gauche au bord droit : que la forêt brûle entièrement est une question de géométrie, de la façon dont les arbres se tiennent.",
+        "planted": "Chaque case est plantée avec la probabilité p ; une forêt de L × L cases porte donc en moyenne p·L² arbres.",
+        "by_hand": "Une forêt de 2 × 2 cases se compte à la main : avec quatre voisins, le feu passe exactement quand la rangée du haut ou celle du bas est pleine.",
+        "two": "Un moins la probabilité qu’aucune rangée ne soit pleine : au seuil 57,9 %, à la moitié 7/16. Avec six voisins, la diagonale aide : 3p² − 2p³.",
+        "threshold": "Dans une forêt infinie, il existe une densité nette : en dessous, tout groupe d’arbres est fini et le feu s’éteint toujours ; au-dessus, une chaîne d’arbres file jusqu’à l’infini. C’est le seuil de percolation p_c.",
+        "pc": "Avec quatre voisins (le réseau carré), il est à 0,592746, mesuré sur de nombreux chiffres mais sans forme close connue ; avec six (le réseau triangulaire), à exactement la moitié.",
+        "finite": "Une forêt finie n’a pas de densité nette : la probabilité qu’elle soit traversée monte en courbe en S autour de p_c. Plus la forêt est grande, plus le S est raide.",
+        "width": "La largeur de la courbe en S diminue comme une puissance du côté, d’exposant ν = 4/3 : chaque fois que le côté double, à environ 0,6. Les forêts de 8 et de 32 cases de côté le montrent.",
+        "cardy": "Et pile au seuil ? Là, une forêt carrée est traversée avec une probabilité qui tend vers la moitié quand elle grandit : la formule de Cardy, que Langlands, Pouliot et Saint-Aubin ont confirmée sur un carré d’un million de cases de ce même réseau."
+      },
+      "symbols": {
+        "p": "densité : la probabilité qu’une case porte un arbre",
+        "N": "arbres de la forêt, en moyenne",
+        "L": "cases le long d’un côté",
+        "P2": "probabilité qu’une forêt de 2 × 2 cases soit traversée",
+        "pc_square": "seuil de percolation à quatre voisins (réseau carré)",
+        "pc_triangle": "seuil de percolation à six voisins (réseau triangulaire)",
+        "w": "largeur de la courbe en S : la dispersion des densités auxquelles les forêts de côté L sont traversées pour la première fois",
+        "nu": "exposant critique de la longueur de corrélation, 4/3 dans le plan",
+        "PL": "probabilité qu’une forêt de L × L cases à six voisins soit traversée"
+      },
+      "computed": {
+        "system": "Rien ici ne bouge selon une équation différentielle. La forêt est plantée par un générateur aléatoire à graine, et le feu est compté étape par étape.",
+        "tree": "La case i porte un arbre quand son nombre aléatoire est sous la densité. Ainsi une forêt plus dense de la même graine garde chaque arbre et en gagne d’autres.",
+        "ui": "i-ème nombre du générateur aléatoire, de 0 à moins de 1",
+        "p": "densité",
+        "i": "la case, comptée rangée par rangée depuis le coin en haut à gauche",
+        "fire": "Le feu est un parcours en largeur : les arbres du bord gauche brûlent à l’étape 0, et chaque arbre prend feu à l’étape qui suit celle de son premier voisin. Un arbre brûle une étape ; ensuite c’est de la cendre.",
+        "step": "L’étape d’un arbre vaut un de plus que la plus petite étape de ses voisins : la longueur de sa plus courte chaîne d’arbres depuis le bord gauche.",
+        "ti": "étape où l’arbre i prend feu",
+        "steps": "étapes",
+        "E": "les arbres du bord gauche",
+        "Ni": "les voisins de la case i : quatre ou six",
+        "own": "Le graphique demande beaucoup de forêts à chaque densité. Chaque forêt a sa propre densité de traversée : la plus petite densité à laquelle une chaîne de ses arbres relie les bords. La page la trouve par invasion : depuis le bord gauche, toujours vers la case voisine au plus petit nombre aléatoire, jusqu’à atteindre le bord droit ; le plus grand nombre pris, c’est elle.",
+        "share": "Une forêt est traversée à la densité p quand sa propre densité de traversée est sous p. Ainsi la part de N forêts traversées est connue d’un coup pour toutes les densités.",
+        "pstar": "densité de traversée de la forêt k",
+        "C": "une chaîne de cases voisines du bord gauche au bord droit",
+        "R": "part des forêts de côté L traversées à la densité p",
+        "N": "forêts",
+        "random": "Les forêts viennent d’un générateur aléatoire à graine (Mulberry32, sur des entiers de 32 bits) ; la forêt k d’une série, de la graine plus k. La même graine donne la même forêt dans votre navigateur, dans le moteur de la page et dans ses tests.",
+        "check": "Les tests de la page essaient toutes les plantations des forêts jusqu’à 4 × 4 cases, 65 536 en tout, et comptent combien sont traversées ; ils confrontent le feu à un second calcul et les densités de traversée à une seconde méthode. Le calcul se fait dans votre navigateur, avec les mêmes formules que dans le moteur de la page.",
+        "left_out": "Laissé de côté : le vent et les pentes, qui poussent un feu dans une direction ; des arbres qui brûlent plus d’une étape ou s’allument de plus loin qu’un voisin ; un feu qui s’éteint dans un arbre sans le brûler ; et des arbres qui repoussent, comme dans d’autres modèles de feux de forêt. Le temps du feu se compte en étapes, pas en minutes."
+      },
+      "sweet": {
+        "own": "L’astuce : chaque forêt a une densité à elle où elle bascule. Montez le curseur lentement : la forêt garde ses arbres et en gagne d’autres, et à une certaine densité la première chaîne d’un bord à l’autre se ferme. Le feu qui s’éteignait à l’instant traverse maintenant tout. Un seul arbre peut faire la différence.",
+        "hex": "Sur le réseau à six voisins, la forêt est le plateau du jeu de Hex, un losange : soit les arbres relient la gauche et la droite, soit les cases vides relient le haut et le bas, jamais les deux et jamais aucun. À la densité de la moitié, arbres et vides se valent ; chaque plateau de ce genre est donc traversé avec exactement une chance sur deux, si petit soit-il.",
+        "hex_reads": "Les arbres à la densité p sont des vides à la densité 1 − p, et le plateau retourné sur sa grande diagonale échange les deux paires de bords. Pour p = 1/2, les deux côtés sont égaux : la moitié, comptée exactement pour des plateaux jusqu’à 4 × 4.",
+        "small": "Le réseau carré n’a pas ce miroir. Au seuil, ses petites forêts sont traversées plus d’une fois sur deux : 2 × 2 à 57,9 %, 3 × 3 à 56,7 %, 4 × 4 à 55,6 %, et elles se rapprochent de la moitié en grandissant.",
+        "small_title": "Compté exactement à {{density}} %",
+        "exact": "{{size}} × {{size}} traversée (%)",
+        "longest": "Et le feu brûle le plus longtemps près du seuil, un peu au-dessus : là, les premières chaînes qui traversent sont longues et sinueuses. Dans des forêts de 32 × 32, les feux les plus longs brûlent à une densité de 64 % avec quatre voisins et de 54 % avec six ; bien au-dessus, le feu traverse tout droit.",
+        "chart_hint": "{{forests}} forêts de {{size}} × {{size}} à chaque densité : les étapes que brûle le feu et la part des arbres qu’il prend, en fonction de la densité.",
+        "steps": "Étapes que brûle le feu",
+        "burnt": "Arbres brûlés (%)"
+      }
+    },
+    "checks": {
+      "cases": {
+        "forest": {
+          "square": {
+            "title": "Là où la moitié des forêts est traversée, quatre voisins",
+            "setting": "1000 forêts de 32 × 32 cases sur le réseau carré, depuis la graine 1957.",
+            "reads": "Newman et Ziff placent le seuil du réseau carré infini à p_c = 0,59274621. La moitié des forêts de la page devrait être traversée près de lui ; leur médiane se disperse selon l’erreur type √(π/2)·σ/√N.",
+            "why": "Vérifie ensemble la plantation, les voisins du feu et les densités de traversée : la médiane des 1000 forêts est à 0,5905, 0,38 % sous p_c. Admis : trois erreurs types, 0,80 %. Un voisin de trop ou de moins la déplacerait loin.",
+            "step": "Les sources donnent p_c pour le réseau infini. Chaque forêt de 32 × 32 est traversée à une densité qui lui est propre, dispersée de σ ≈ 0,04 autour de la médiane (0,0386 mesuré) ; la médiane de N = 1000 a l’erreur type √(π/2)·σ/√N = 0,0016, comme la médiane d’échantillons normaux. Une forêt finie décale un peu la médiane ; trois erreurs types en laissent la place."
+          },
+          "cardy": {
+            "title": "Au seuil, une forêt carrée est traversée avec une chance sur deux",
+            "setting": "1000 forêts de 32 × 32 cases sur le réseau carré à la densité p_c = 0,59274621, depuis la graine 1957.",
+            "reads": "La formule de Cardy donne la probabilité qu’un amas au seuil traverse un rectangle ; pour un carré, elle vaut 1/2. Langlands, Pouliot et Saint-Aubin ont mesuré 0,5001 sur un carré de 1000 × 1000 cases.",
+            "why": "Vérifie la part traversée juste au seuil : 52,1 % des 1000 forêts, 4,2 % au-dessus de la moitié. Admis : trois erreurs types d’une proportion, 9,5 %.",
+            "step": "Le rapport des côtés de Cardy r = K(1 − k²)/2K(k²) vaut 1 pour k = 3 − 2√2 (trouvé ici par dichotomie), donc η = ((1 − k)/(1 + k))² = 1/2 et (8) donne 1/2. Une forêt compte 1 si elle est traversée, 0 sinon : la proportion sur N a l’erreur type √(1/(4N)) = 1,6 point. La formule vaut pour de grands carrés ; à 32 × 32, la proportion est un peu au-dessus."
+          },
+          "triangular": {
+            "title": "Là où la moitié des forêts est traversée, six voisins",
+            "setting": "1000 forêts de 32 × 32 cases sur le réseau triangulaire, depuis la graine 1957.",
+            "reads": "Tout réseau entièrement triangulé, dont le réseau triangulaire, a le seuil de sites 1/2. La moitié des forêts de la page devrait être traversée près de lui.",
+            "why": "Vérifie le réseau à six voisins : la médiane des 1000 forêts est à 0,4995, 0,11 % sous la moitié. Admis : trois erreurs types, 0,95 %.",
+            "step": "Comme avec quatre voisins : la médiane de N = 1000 forêts, chacune dispersée de σ ≈ 0,04 (0,0389 mesuré), a l’erreur type √(π/2)·σ/√N = 0,0016."
+          },
+          "hex": {
+            "title": "Le plateau de Hex à la moitié",
+            "setting": "Une forêt de 4 × 4 cases sur le réseau triangulaire, un plateau de Hex, à la densité 1/2 : les 65 536 plantations comptées.",
+            "reads": "Sur un plateau de Hex, quel que soit son remplissage, exactement un joueur a relié ses deux bords : les arbres de gauche à droite, ou les vides de haut en bas, jamais les deux et jamais aucun.",
+            "why": "Vérifie exactement les six voisins : 32 768 des 65 536 plantations sont traversées, la moitié jusqu’au dernier chiffre. Sans ses deux voisins diagonaux, le même plateau ne serait traversé que dans 33,9 % des plantations.",
+            "step": "À la densité 1/2, un arbre est aussi probable qu’un vide, et le plateau retourné sur sa grande diagonale échange gauche et droite avec haut et bas ; les arbres traversent donc aussi souvent que les vides relient le haut et le bas, et d’après le théorème du Hex les deux font un."
+          },
+          "two_by_two": {
+            "title": "Une forêt de 2 × 2, comptée à la main",
+            "setting": "Une forêt de 2 × 2 cases sur le réseau carré à la densité p_c = 0,59274621.",
+            "reads": "La probabilité d’une traversée de gauche à droite est la somme sur toutes les plantations traversées, chacune pondérée par p^k·(1 − p)^(n² − k) pour ses k arbres.",
+            "why": "Vérifie le comptage exact contre la main : 57,93 % des deux façons. Un comptage qui laisserait le feu sauter par un coin donnerait 3p² − 2p³ = 63,8 %.",
+            "step": "Avec quatre voisins, une forêt de 2 × 2 est traversée quand sa rangée du haut ou celle du bas est pleine, chacune avec la probabilité p² : un moins la probabilité qu’aucune ne le soit, 1 − (1 − p²)² = 2p² − p⁴."
+          }
+        }
+      },
+      "symbols": {
+        "forest_pc": "seuil de percolation du réseau infini",
+        "forest_middle": "densité à laquelle la moitié des N forêts est traversée : la médiane de leurs densités de traversée",
+        "forest_sigma": "dispersion des densités de traversée des forêts",
+        "forest_N": "forêts",
+        "forest_error": "erreur type de la médiane",
+        "forest_pi": "probabilité qu’un amas au seuil traverse le rectangle d’un côté à l’autre",
+        "forest_eta": "birapport des quatre coins du rectangle",
+        "forest_r": "rapport des côtés du rectangle, 1 pour un carré",
+        "forest_k": "module des intégrales elliptiques",
+        "forest_K": "intégrale elliptique complète de première espèce",
+        "forest_P": "probabilité que le feu traverse la forêt",
+        "forest_p": "densité : la probabilité qu’une case porte un arbre",
+        "forest_A": "les plantations où une chaîne d’arbres relie la gauche et la droite",
+        "forest_trees": "arbres d’une plantation",
+        "forest_PL": "probabilité que les arbres relient la gauche et la droite sur un plateau de Hex de côté L"
+      }
+    }
+  }
+}

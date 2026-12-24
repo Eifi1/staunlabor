@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "caesar": {
+      "at": {
+        "wheel": "Zwei Ringe mit dem Alphabet liegen übereinander, der innere lässt sich drehen. Steht das D des inneren Rings unter dem a des äusseren, wird aus jedem Buchstaben der, der drei Stellen weiter steht: So soll Caesar seine Briefe verschlüsselt haben.",
+        "write": "Wer die Verschiebung kennt, liest den Geheimtext im Nu zurück. Wer sie nicht kennt, sieht Buchstabensalat – aber einen, in dem jeder Buchstabe so oft vorkommt wie im Klartext, nur unter anderem Namen.",
+        "crack": "Hier knackt die Seite Ihren Text allein aus diesen Häufigkeiten. Kürzen Sie ihn, bis sie danebenliegt: Wie viel Text braucht es?"
+      },
+      "view_wheel": "Die Caesar-Scheibe: aussen der Klartext, innen der Geheimtext, um die Verschiebung gedreht",
+      "view_profile": "Wie oft jeder Buchstabe im Geheimtext vorkommt, mit den Anteilen der Sprache",
+      "view_chi": "χ² für jede der 26 Verschiebungen",
+      "play": {
+        "title": "Die Scheibe und der Geheimtext",
+        "hint": "Tippen Sie einen eigenen Text ein oder nehmen Sie den Buchanfang. Die Seite verschiebt ihn und sucht die Verschiebung danach allein aus den Häufigkeiten seiner Buchstaben – mit so vielen Buchstaben, wie Sie ihr lassen.",
+        "language": "Sprache",
+        "languages": {
+          "de": "Deutsch",
+          "en": "Englisch",
+          "fr": "Französisch",
+          "es": "Spanisch",
+          "it": "Italienisch"
+        },
+        "text": "Klartext",
+        "text_hint": "Ä, ö, ü werden zu ae, oe, ue und ß zu ss, andere Akzente fallen weg. Leerzeichen, Ziffern und Satzzeichen bleiben stehen und zählen nicht.",
+        "source": "Buchanfang: {{source}}, nach Project Gutenberg (gemeinfrei).",
+        "sample": "Buchanfang",
+        "all": "Alle Buchstaben",
+        "shift": "Verschiebung",
+        "shift_hint": "Wie weit der innere Ring gedreht ist: 3 war Caesars Verschiebung, 0 lässt den Text, wie er ist.",
+        "used": "Buchstaben zum Knacken",
+        "used_hint": "Nur die ersten so vielen Buchstaben des Geheimtexts gehen in die Zählung.",
+        "cipher": "Geheimtext",
+        "read": "Zurückverschoben um {{shift}}",
+        "caption": "Aussen der Klartext, innen der Geheimtext: Jeder Buchstabe steht über dem, zu dem er wird. Farbig der häufigste Buchstabe der Sprache und sein Gegenstück, in der Mitte die Verschiebung.",
+        "profile_caption": "Balken: wie oft jeder Buchstabe unter den gezählten des Geheimtexts vorkommt. Punkte: die Anteile der Sprache, um die vermutete Verschiebung weitergerückt. Wo beide übereinstimmen, ist die Verschiebung gefunden.",
+        "chi_caption": "χ² für jede Verschiebung von 0 bis 25: Je kleiner, desto besser passen die zurückgeschobenen Buchstaben zur Sprache. Der kürzeste Balken ist die Vermutung, das Dreieck die wahre Verschiebung.",
+        "status": {
+          "right": "Mit {{n}} Buchstaben zeigt χ² auf die Verschiebung {{guess}}: richtig, der Text ist geknackt.",
+          "wrong": "Mit {{n}} Buchstaben zeigt χ² auf die Verschiebung {{guess}} – falsch, sie ist {{shift}}. Zu wenig Text.",
+          "tie": "Mit {{n}} Buchstaben passen die Verschiebungen {{tied}} gleich gut; die Zählung kann nicht entscheiden (richtig wäre {{shift}}).",
+          "empty": "Der Text hat keinen Buchstaben, den die Seite zählen könnte."
+        },
+        "figures": {
+          "letters": "Gezählte Buchstaben",
+          "guess": "Vermutete Verschiebung",
+          "chi": "χ² der Vermutung",
+          "rule": "Nach dem häufigsten Buchstaben"
+        }
+      },
+      "run": {
+        "title": "Wie viel Text braucht es?",
+        "hint": "Die Seite würfelt zufällige Texte aus den Buchstabenanteilen der Sprache, Buchstabe für Buchstabe, und knackt jeden nach jedem Buchstaben neu. Die Kurve zeigt, welcher Anteil mit wie vielen Buchstaben richtig geknackt ist.",
+        "run": "1000 Texte knacken",
+        "empty": "Noch keine Texte. Drücken Sie «1000 Texte knacken».",
+        "axis_letters": "Buchstaben",
+        "axis_share": "richtig geknackt (%)",
+        "series": "χ² über alle Buchstaben",
+        "even": "die Hälfte",
+        "nine": "neun von zehn",
+        "count": "Geknackte Texte",
+        "even_from": "Die Hälfte ab Buchstaben",
+        "nine_from": "Neun von zehn ab Buchstaben",
+        "at_used": "Richtig mit {{n}} Buchstaben",
+        "sample_text": "So sieht der erste Zufallstext aus:"
+      },
+      "trick": {
+        "chi": "χ² über alle Buchstaben",
+        "top": "nur der häufigste Buchstabe",
+        "axis_letters": "Buchstaben",
+        "axis_share": "richtig geknackt (%)",
+        "nine": "neun von zehn",
+        "caption": "Anteil von 1000 zufälligen deutschen Texten, deren Verschiebung gefunden wird, gegen ihre Länge: mit χ² über alle 26 Buchstaben und nur mit dem häufigsten."
+      },
+      "model": {
+        "intro": "Die Buchstaben werden zu Zahlen, a = 0 bis z = 25, und die Scheibe rechnet modulo 26: Was über das z hinausläuft, beginnt beim a von vorn (Wikipedia, «Caesar cipher»).",
+        "wheel": "Verschlüsseln rückt jeden Buchstaben um k Stellen weiter, Entschlüsseln um k zurück. Zweimal verschieben ist einmal um die Summe: Doppelt verschlüsseln hilft nichts.",
+        "fold": "Vorher kommt der Text auf die 26 Buchstaben: ä, ö, ü werden zu ae, oe, ue und ß zu ss, wie die deutsche Häufigkeitstabelle zählt; andere Akzente fallen weg (é zu e, ñ zu n). Leerzeichen, Ziffern und Satzzeichen bleiben stehen und werden weder verschoben noch gezählt.",
+        "shares": "Die Anteile p_j der Buchstaben: Deutsch nach Beutelspacher («Kryptologie», 2005), wie die deutsche Wikipedia sie aufführt, e 17.40 %, n 9.78 %, i 7.55 %; mit ß als ss ist ein e 17.29 % aller Buchstaben. Englisch nach Lewand, dazu Französisch, Spanisch und Italienisch, wie die englische Wikipedia sie aufführt, ihre Akzentbuchstaben dem Grundbuchstaben zugeschlagen.",
+        "chi": "Für jede der 26 Verschiebungen k wird der Geheimtext zurückgeschoben und seine Zählung mit der erwarteten verglichen: Pearsons χ². Die kleinste Abweichung gewinnt; liegen zwei auf ein Billionstel gleich, ist es ein Unentschieden. Kafkas Romananfang (334 Buchstaben) ist so von seinem achten Buchstaben an geknackt, bei jeder Verschiebung.",
+        "chance": "Wie oft gelingt das? Ein zufälliger Text aus n Buchstaben wird Buchstabe für Buchstabe aus den Anteilen gezogen, jeder unabhängig vom vorigen – ohne Wörter, ohne Buchstabenpaare. Ein einzelner Buchstabe gilt für χ² immer als e: Richtig ist das mit der Wahrscheinlichkeit p_e, im Deutschen 17.29 %.",
+        "run": "Der Anteil richtig geknackter unter T zufälligen Texten; ein Unentschieden zwischen mehreren Verschiebungen zählt als Münzwurf. Bei deutschen Texten ist die Hälfte ab 5 Buchstaben geknackt und neun von zehn ab 14 (10 000 Texte; die ersten 1000 schaffen es ab 13, 99 von 100 ab 34). Für neun von zehn braucht Englisch 17 Buchstaben, Französisch und Spanisch 14, Italienisch 11 (je 1000 Texte).",
+        "keys": "Die Verschiebung hat nur 26 Schlüssel, und 25 davon ändern etwas; eine beliebige Ersetzung, jeder Buchstabe für irgendeinen anderen, hat 26! ≈ 4.03 · 10²⁶. Shannons Eindeutigkeitsabstand sagt, ab wie vielen Buchstaben im Mittel nur noch ein Schlüssel einen sinnvollen Text ergibt (Wikipedia, «Unicity distance»):",
+        "unicity": "Mit der Redundanz des Englischen, D = 3.2 Bit je Buchstabe, sind es 1.47 Buchstaben für die Verschiebung und 27.6 für die beliebige Ersetzung. Wer Wörter liest, knackt eine Verschiebung an wenigen Buchstaben; die Zählung braucht mehr, denn sie sieht nur, wie oft ein Buchstabe vorkommt, nicht wo."
+      },
+      "computed": {
+        "system": "Gerechnet wird ohne Zeitschritte: die Zählung, χ² für alle 26 Verschiebungen, das kleinste. Für die zufälligen Texte nach jedem Buchstaben neu, und dafür mit einer Abkürzung:",
+        "shortcut": "χ² ordnet die Verschiebungen wie S_k, das mit den Gewichten w_j rechnet. Kommt der Buchstabe i zum (c + 1)-ten Mal, wächst jedes S_k um (2c + 1)/w: 26 Additionen je Buchstabe statt 676.",
+        "draw": "Jeder Buchstabe kommt aus einer Zufallszahl u zwischen 0 und 1 des Generators Mulberry32, Text t aus dem Startwert der Seite plus t, sein i-ter Buchstabe aus dem i-ten Zug: auf die Summe W der Gewichte gestreckt und abgerundet, fällt sie auf den ersten Buchstaben, dessen laufende Summe W_j sie übersteigt. Der Browser zieht Bit für Bit dieselben Texte wie der Server.",
+        "data": "Die Buchanfänge sind gemeinfrei, nach Project Gutenberg: Kafka, «Die Verwandlung» (1915); Austen, «Pride and Prejudice» (1813); Proust, «Du côté de chez Swann» (1913); Cervantes, «Don Quijote» (1605); Collodi, «Le avventure di Pinocchio» (1883).",
+        "left_out": "Weggelassen: die Reihenfolge der Buchstaben – Paare und Wörter, die ein Mensch nutzt und die Zählung nicht; Texte, deren Anteile weit von denen ihrer Sprache liegen, etwa Namenslisten oder Texte ohne e; andere Alphabete; Verfahren mit mehr als einer Verschiebung."
+      },
+      "sweet": {
+        "trick": "Eine Verschiebung benennt die Buchstaben nur um; wie oft jeder vorkommt, bleibt. Die Balken des Geheimtexts sind die der Sprache, um die Verschiebung weitergerückt. χ² legt die Anteile der Sprache in jeder der 26 Lagen über die Zählung und nimmt die, in der sie am besten passen – mit allen Buchstaben, auch den seltenen: Ein Zeichen, wo die Sprache ein q oder ein x erwartet, kostet viel.",
+        "numbers": "Nur nach dem häufigsten Buchstaben zu gehen, reicht lange nicht. Bei 10 Buchstaben findet diese Regel die Verschiebung eines deutschen Texts in einem Drittel der Fälle, die Hälfte erst ab 21 Buchstaben, und bei 100 Buchstaben verfehlt sie noch jeden achten. χ² über alle Buchstaben trifft bei 10 Buchstaben in 82 % der Fälle, in neun von zehn ab 13 und immer ab 87."
+      },
+      "symbols": {
+        "x": "Zahl eines Klartextbuchstabens, a = 0 bis z = 25",
+        "y": "Zahl eines Geheimtextbuchstabens",
+        "k": "Verschiebung, 0 bis 25",
+        "ED": "verschlüsseln und entschlüsseln mit der Verschiebung k",
+        "chi": "Pearsons χ² des um k zurückgeschobenen Geheimtexts gegen die Sprache",
+        "C": "wie oft der Buchstabe i im gezählten Geheimtext vorkommt",
+        "n": "gezählte Buchstaben",
+        "p": "Anteil des Buchstabens j in der Sprache",
+        "khat": "die vermutete Verschiebung, die mit dem kleinsten χ²",
+        "P": "Anteil der Texte aus n Buchstaben, deren Verschiebung gefunden wird",
+        "T": "Zahl der zufälligen Texte",
+        "K": "die Verschiebungen mit dem kleinsten χ² im Text t, bei einem Unentschieden mehrere",
+        "pe": "Anteil des häufigsten Buchstabens, im Deutschen des e",
+        "U": "Eindeutigkeitsabstand, in Buchstaben",
+        "N": "Zahl der Schlüssel: 26 für die Verschiebung, 26! für die beliebige Ersetzung",
+        "D": "Redundanz der Sprache je Buchstabe",
+        "S": "die Summe, die die Verschiebungen ordnet wie χ²",
+        "w": "Gewicht des Buchstabens j: sein Anteil in Tausendsteln eines Prozents",
+        "W": "Summe aller Gewichte",
+        "i": "der eben gezogene Buchstabe",
+        "c": "wie oft er vorher schon kam",
+        "u": "Zufallszahl zwischen 0 und 1",
+        "Wj": "laufende Summe der Gewichte bis zum Buchstaben j"
+      }
+    },
+    "checks": {
+      "cases": {
+        "caesar": {
+          "wheel": {
+            "title": "Wikipedias Beispiel: 35 von 35 Buchstaben",
+            "setting": "Englisch, Wikipedias Satz mit allen Buchstaben, Verschiebung 23.",
+            "reads": "Wikipedia verschlüsselt mit einer Linksverschiebung um 3, gleichbedeutend mit einer Rechtsverschiebung um 23: Aus THE QUICK BROWN FOX JUMPS OVER THE LAZY DOG wird QEB NRFZH YOLTK CLU GRJMP LSBO QEB IXWV ALD. Als Formel E_n(x) = (x + n) mod 26, mit A → 0 bis Z → 25.",
+            "why": "Prüft die Scheibe der Seite Buchstabe für Buchstabe gegen den Geheimtext der Quelle: Ein Fehler in der Richtung oder beim Übertrag über das Z hinaus träfe die meisten der 35 Buchstaben."
+          },
+          "worked_key": {
+            "title": "Das Beispiel von Practical Cryptography: Schlüssel 7",
+            "setting": "Englisch, der entschlüsselte Text des Beispiels, Verschiebung 7.",
+            "reads": "Practical Cryptography entschlüsselt einen Geheimtext aus 162 Buchstaben mit jedem der 25 möglichen Schlüssel und rechnet für jeden χ²(C, E) = Σ (C_i − E_i)²/E_i, C_i gezählt, E_i erwartet. Beim Schlüssel 7 ist es 33.67, bei allen anderen über 460: Der Schlüssel war 7.",
+            "why": "Prüft, dass das kleinste χ² der Seite auf denselben Schlüssel fällt. Die Seite rechnet mit Lewands englischen Anteilen, die auch der Rechner der Quelle verwendet, und erhält beim Schlüssel 7 χ² = 30.7 statt 33.67, beim Schlüssel 0 1631.1 statt 1634.09: Die Tabelle des Beispiels weicht in den letzten Stellen ab, der Schlüssel nicht."
+          },
+          "one_letter": {
+            "title": "Ein Buchstabe: geknackt in 17.29 % der Fälle",
+            "setting": "Deutsch, 10 000 zufällige Texte ab dem Startwert der Seite, 1 Buchstabe gezählt.",
+            "reads": "Beutelspacher, nach der deutschen Wikipedia: E 17,40 %, N 9,78 %, I 7,55 % … ẞ 0,31 %, die Umlaute als ae, oe und ue gezählt, ß als eigenes Zeichen. Practical Cryptography: χ²(C, E) = Σ (C_i − E_i)²/E_i.",
+            "why": "Prüft den Zufallsgenerator und die Zählung der Seite an einem Fall, der sich von Hand lösen lässt. Ein Anteil aus 10 000 Texten streut mit drei Standardabweichungen um 6.6 %; die Seite findet 17.66 %, 2.1 % daneben.",
+            "step": "Mit einem einzigen Buchstaben ist χ² am kleinsten, wo er als der häufigste der Sprache gelesen wird; der Text ist also genau dann geknackt, wenn sein Buchstabe ein e ist. Mit ß als ss: 17.40/(100.31 − 0.31 + 2 · 0.31) = 17.40/100.62 = 0.17293."
+          },
+          "three_letters": {
+            "title": "Drei Buchstaben: geknackt in 35.75 % der Fälle",
+            "setting": "Deutsch, 10 000 zufällige Texte ab dem Startwert der Seite, 3 Buchstaben gezählt.",
+            "reads": "Dieselben Anteile nach Beutelspacher, dasselbe χ² nach Practical Cryptography; Wikipedia: Ein Computer vergleicht die beobachtete Verteilung der Buchstaben mit der erwarteten, etwa mit der χ²-Statistik.",
+            "why": "Prüft die Abkürzung der Seite, die χ² nach jedem Buchstaben über S_k fortschreibt, gegen χ² selbst, über alle 26 Buchstaben ausgeschrieben. Die Seite findet 36.14 %, 1.1 % daneben; drei Standardabweichungen von 10 000 Texten sind 4.0 %.",
+            "step": "Drei Buchstaben können auf 3276 Arten fallen, als Zählung. Jede wird mit ihrer Wahrscheinlichkeit 3!/∏C_i! · ∏p_i^C_i gewichtet, χ² für alle 26 Verschiebungen ausgerechnet und gezählt, ob das kleinste bei der richtigen liegt, ein Unentschieden geteilt: zusammen 0.3575."
+          },
+          "unicity": {
+            "title": "Beliebige Ersetzung: 27.6 Buchstaben",
+            "setting": "Englisch.",
+            "reads": "Wikipedia: Der erwartete Eindeutigkeitsabstand ist U = H(k)/D, H(k) die Entropie der Schlüssel, D die Redundanz in Bit je Zeichen. Eine einfache Ersetzung hat 26! = 4.0329 × 10^26 = 2^88.4 Schlüssel, H(k) = log₂(26!) = 88.4 Bit; für Englisch ist D = 3.2, also U = 88.4/3.2 = 28.",
+            "why": "Prüft die Formel, mit der die Seite der Verschiebung und ihren 26 Schlüsseln 1.47 Buchstaben gibt, an der Zahl der Quelle: log₂(26!)/3.2 = 27.62 gegen 88.4/3.2 = 27.625. Die 88.4 der Quelle sind auf ein Zehntel gerundet; erlaubt sind daher 6 · 10⁻⁴."
+          }
+        }
+      },
+      "symbols": {
+        "caesar_E": "verschlüsselter Buchstabe",
+        "caesar_x": "Zahl des Klartextbuchstabens, A = 0 bis Z = 25",
+        "caesar_n": "Verschiebung nach rechts",
+        "caesar_chi": "Pearsons χ² einer Entschlüsselung",
+        "caesar_Ci": "wie oft der Buchstabe i gezählt wird",
+        "caesar_Ei": "wie oft er in der Sprache zu erwarten ist",
+        "caesar_khat": "der Schlüssel mit dem kleinsten χ²",
+        "caesar_P": "Anteil der Texte aus n Buchstaben, deren Verschiebung gefunden wird",
+        "caesar_pE": "Anteil des E im Deutschen, ß als ss gezählt",
+        "caesar_pi": "Anteil des Buchstabens i im Deutschen",
+        "caesar_K": "die Verschiebungen mit dem kleinsten χ²",
+        "caesar_U": "Eindeutigkeitsabstand, in Buchstaben",
+        "caesar_H": "Entropie der Schlüssel",
+        "caesar_D": "Redundanz des Englischen je Buchstabe"
+      }
+    }
+  }
+}

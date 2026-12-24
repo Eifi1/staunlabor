@@ -1,0 +1,187 @@
+{
+  "experiments": {
+    "launcher": {
+      "at": {
+        "machine": "Due ruote, distanti quanto la larghezza di una palla, girano una contro l’altra. Una palla spinta fra le due viene afferrata da entrambi i battistrada e sparata in avanti.",
+        "throw": "Se le due ruote girano alla stessa velocità, la palla vola dritta. Se una gira più in fretta, la palla esce ruotando e in volo la sua traiettoria si incurva: con le ruote affiancate, a sinistra o a destra; con una sopra l’altra, verso l’alto o verso il basso.",
+        "pitching": "Così funzionano le macchine lanciapalle del baseball: le velocità delle due ruote stabiliscono quanto veloce vola la palla e quanto forte ruota."
+      },
+      "flight_view": "Il lancio visto dall’alto (sopra) e di lato (sotto), con la macchina ingrandita a sinistra di ciascuna vista. Continua: la palla con l’effetto delle ruote; tratteggiata: lo stesso lancio senza effetto.",
+      "trick_view": "Attraverso la palla, dal primo battistrada (sotto) al secondo (sopra): quanto veloce avanza ogni punto della palla",
+      "play": {
+        "title": "La macchina",
+        "hint": "Regoli la velocità del battistrada di ciascuna ruota, metta le ruote affiancate o una sopra l’altra, e lanci. L’angolo, l’altezza e l’aria si regolano più sotto.",
+        "throw": "Lanciare",
+        "caption": "Sopra: dall’alto, con la sinistra di chi lancia in alto. Sotto: di lato. Continua: con l’effetto delle ruote; tratteggiata: lo stesso lancio senza effetto. La linea trasversale tratteggiata segna dove si legge la deviazione. Trasversalmente al volo la scala è allungata.",
+        "above": "Dall’alto",
+        "side": "Di lato",
+        "layout": "Ruote",
+        "layouts": {
+          "side": "Affiancate",
+          "stacked": "Una sopra l’altra"
+        },
+        "wheel1": {
+          "side": "Battistrada della ruota sinistra",
+          "stacked": "Battistrada della ruota inferiore"
+        },
+        "wheel2": {
+          "side": "Battistrada della ruota destra",
+          "stacked": "Battistrada della ruota superiore"
+        },
+        "wheel_hint": "Quanto veloce si muove ogni battistrada dove afferra la palla. 10 m/s sono 36 km/h.",
+        "distance": "Leggere la deviazione a",
+        "distance_hint": "Lungo il suolo, dalla macchina.",
+        "phase": {
+          "ready": "Pronto. Lanci la palla.",
+          "flying": "In volo: {{t}} s.",
+          "done": "A terra dopo {{t}} s, a {{landing}} m dalla macchina."
+        },
+        "verdict": {
+          "straight": "Dritta: i due battistrada vanno alla stessa velocità, la palla non ruota e vola come senza effetto.",
+          "airless": "Nulla si incurva: senz’aria l’effetto non ha nulla contro cui spingere, e la palla vola come senza effetto.",
+          "right": "A destra, verso la ruota più lenta: a {{distance}} m la palla è {{bend}} cm a destra del lancio senza effetto.",
+          "left": "A sinistra, verso la ruota più lenta: a {{distance}} m la palla è {{bend}} cm a sinistra del lancio senza effetto.",
+          "floats": "Galleggia: la ruota inferiore è più veloce e le dà effetto all’indietro. A {{distance}} m è {{bend}} cm più in alto che senza effetto.",
+          "dives": "Si tuffa: la ruota superiore è più veloce e le dà effetto in avanti. A {{distance}} m è {{bend}} cm più in basso che senza effetto.",
+          "short": "La palla atterra prima di {{distance}} m. Legga la deviazione più vicino alla macchina, o lanci più in alto o più veloce."
+        }
+      },
+      "figures": {
+        "launch": "Velocità al lancio",
+        "spin": "Effetto, giri al secondo",
+        "spin_factor": "Fattore di rotazione S",
+        "lift": "Forza di Magnus al lancio, del peso",
+        "landing": "Atterra dopo",
+        "bend": "Deviazione alla distanza",
+        "short": "atterra prima",
+        "drag": "Resistenza al lancio, per massa",
+        "lift_accel": "Forza di Magnus al lancio, per massa",
+        "top": "Punto più alto",
+        "flight": "Tempo in aria",
+        "plain_landing": "Senza effetto atterra dopo"
+      },
+      "chart": {
+        "hint_side": "La traiettoria vista dall’alto: quanto a destra, rispetto a quanto lungo il suolo, con effetto e senza. Negativo è a sinistra.",
+        "hint_stacked": "La traiettoria vista di lato: l’altezza rispetto a quanto lungo il suolo, con effetto e senza.",
+        "ahead": "Lungo il suolo",
+        "across": "A destra",
+        "height": "Altezza",
+        "spin": "Con effetto",
+        "plain": "Senza effetto",
+        "read": "letto qui"
+      },
+      "change": {
+        "title": "Cambiare il lancio",
+        "hint": "L’angolo e l’altezza della macchina, e l’aria. Senz’aria la palla ruota ancora, ma nulla si incurva.",
+        "elevation": "Angolo del lancio",
+        "elevation_hint": "Sopra l’orizzontale. 0° lancia in orizzontale.",
+        "height": "Altezza della macchina",
+        "height_hint": "Dove la palla la lascia, sopra il suolo.",
+        "air": "Densità dell’aria",
+        "air_hint": "{{sea}} kg/m³ è l’aria di Nathan, vicino al livello del mare; più in alto è più rarefatta. 0 è il vuoto."
+      },
+      "model": {
+        "intro": "La pagina calcola una palla da baseball lanciata da due ruote in due parti: il lancio dai battistrada, in forma chiusa, poi il volo, passo dopo passo.",
+        "contact": "La palla rotola su entrambi i battistrada senza strisciare: dove tocca un battistrada, la sua superficie si muove veloce quanto esso. Ruotando a ω, un lato si muove a v + rω, l’altro a v − rω. Così parte alla media dei battistrada e ruota alla loro differenza divisa per il suo diametro.",
+        "factor": "Quanto conta la rotazione rispetto alla velocità lo dice il fattore di rotazione S. Dai battistrada è la loro differenza divisa per la loro somma: la grandezza della palla si elimina. Con una ruota ferma, S = 1.",
+        "drag": "In volo l’aria frena la palla, contro il suo moto e con il quadrato della sua velocità.",
+        "magnus": "Una palla che ruota viene inoltre spinta di traverso alla sua traiettoria, ad angolo retto con il suo moto e con il suo asse: la forza di Magnus. Punta dal lato della palla contro il battistrada più veloce al lato contro quello più lento, così la palla si incurva verso la ruota più lenta.",
+        "fit": "Quanto vale C_L è stato misurato. Nathan (2008) ha lanciato palle da baseball con una macchina a due ruote e le ha filmate, con fattori di rotazione da 0,09 a 0,6; da 0,1 a 0,3 i suoi valori seguono le due rette di Sawicki, Hubbard e Stronge (2003). Oltre 0,6 la pagina prolunga la retta al di là delle misure.",
+        "ball": "La palla è una palla ufficiale da baseball come quella di Nathan, di 0,145 kg e 36,4 mm di raggio; l’aria ha 1,23 kg/m³, anche questa la sua. Per la resistenza la pagina prende C_D = 0,35: Kagan e Nathan hanno trovato 0,346 per un lancio, e fra 0,28 e 0,58 su migliaia."
+      },
+      "symbols": {
+        "v": "velocità della palla alla partenza",
+        "v12": "velocità del primo e del secondo battistrada",
+        "omega": "rotazione della palla (velocità angolare)",
+        "r": "raggio della palla",
+        "S": "fattore di rotazione",
+        "FD": "resistenza dell’aria",
+        "CD": "coefficiente di resistenza",
+        "rho": "densità dell’aria",
+        "A": "sezione della palla, πr²",
+        "FM": "forza di Magnus",
+        "CL": "coefficiente di portanza",
+        "hats": "direzioni dell’asse di rotazione e del moto",
+        "m": "massa della palla",
+        "vec_v": "velocità della palla",
+        "g": "accelerazione di gravità, verso il basso",
+        "vec_omega": "rotazione della palla, come vettore lungo il suo asse",
+        "vec_r": "posizione della palla",
+        "t": "tempo dal lancio"
+      },
+      "sweet": {
+        "intro": "Il trucco avviene dove la palla tocca i battistrada. Rotola su entrambi insieme, quindi contro ogni battistrada la sua superficie va veloce quanto esso. Attraverso la palla, la velocità dei suoi punti cambia in modo uniforme da un battistrada all’altro: il centro riceve la media, e la differenza la fa ruotare.",
+        "view_hint": "Ogni freccia indica quanto veloce avanza quel punto della palla; tratteggiato, il cambiamento uniforme da un battistrada all’altro. La freccia di mezzo è la velocità con cui la palla parte; quanto è inclinata la linea è la sua rotazione.",
+        "now": "Qui i battistrada vanno a {{v1}} e {{v2}} m/s: la palla parte a {{v}} m/s e fa {{turns}} giri al secondo. Il suo fattore di rotazione è {{s}}, la differenza dei battistrada divisa per la loro somma.",
+        "faster": "Entrambi i battistrada più veloci nello stesso rapporto danno lo stesso fattore di rotazione e lo stesso coefficiente di portanza; la forza di Magnus cresce allora con il quadrato della velocità. Qui, al lancio, è il {{share}} % del peso della palla.",
+        "air": "Porti più sotto la densità dell’aria a 0: la palla ruota ancora, ma nulla la spinge di lato, e vola come senza effetto. La deviazione è opera dell’aria."
+      },
+      "computed": {
+        "system": "Il volo è un sistema di sei equazioni, la posizione e la velocità della palla in tre direzioni, con la gravità, la resistenza dell’aria e la forza di Magnus:",
+        "motion": "La parte della rotazione trasversale al moto fissa a ogni istante il fattore di rotazione S, e con esso C_L. La rotazione stessa resta come gliel’hanno data le ruote.",
+        "steps": "Si risolve con il metodo classico di Runge-Kutta a passi di 5 ms, nel Suo browser con gli stessi passi del motore della pagina. Dove la palla arriva al suolo e dove passa la distanza si trova all’interno del suo passo dimezzando il passo quaranta volte. Ogni lancio viene fatto volare due volte, con effetto e senza; la deviazione è quanto i due distano dove passano la distanza.",
+        "check": "I test della pagina confrontano il calcolo con le fonti: la rotazione dai battistrada, ricavata dal rotolamento senza strisciamento; la forza di Magnus e la resistenza al lancio con le formule di Nathan, con l’adattamento di Sawicki, Hubbard e Stronge e il coefficiente di resistenza di Kagan e Nathan; la deviazione di un lancio a 75 mph con 1800 giri al minuto dopo 55 piedi con la tabella di Nathan, 21 pollici, la pagina 21,3; e la gittata senz’aria con la formula del manuale.",
+        "left_out": "Tralasciati: il lento calo della rotazione in volo; come la resistenza cambia con la velocità e con la rotazione; le cuciture; la presa delle ruote, che qui non slitta mai, e la palla schiacciata fra di esse; il vento. Oltre un fattore di rotazione di 0,6 la retta di C_L prosegue al di là delle misure."
+      }
+    },
+    "checks": {
+      "cases": {
+        "launcher": {
+          "contact": {
+            "title": "Rotolare su due battistrada: 21,86 giri al secondo",
+            "setting": "L’inizio della pagina: battistrada a 30 e 20 m/s, le ruote affiancate.",
+            "reads": "Rotolando senza strisciare, i punti di contatto di un corpo si muovono come le superfici che toccano (Wikipedia, «Rolling»). In una macchina lanciapalle a due ruote, la velocità e la rotazione della palla sono stabilite dalle velocità delle due ruote (Nathan 2008).",
+            "why": "Verifica la rotazione con cui la pagina fa volare la palla: (30 − 20)/(2 · 36,4 mm) = 137,4 al secondo, 21,86 giri.",
+            "step": "I due punti di contatto distano un diametro, trasversalmente al lancio. Se la palla avanza a v e ruota a ω, uno si muove a v + rω, l’altro a v − rω. Posti uguali ai battistrada: v = (v₁ + v₂)/2 e ω = (v₁ − v₂)/(2r)."
+          },
+          "lift": {
+            "title": "La forza di Magnus al lancio: 2,32 m/s²",
+            "setting": "L’inizio della pagina: la palla parte a 25 m/s con un fattore di rotazione di 0,2.",
+            "reads": "F_M = ½·C_L·ρ·A·v², nella direzione ω̂ × v̂ (Nathan 2008), con C_L = 0,09 + 0,6·S sopra S = 0,1 (Sawicki, Hubbard e Stronge, come lo riportano Meyer e Bohn); ciò descrive in modo eccellente le misure di Nathan da S = 0,1 a 0,3.",
+            "why": "Verifica quanto la rotazione aggiunge all’accelerazione della palla nelle equazioni del moto della pagina al lancio: C_L = 0,21, 2,317 m/s², circa un quarto di g."
+          },
+          "drag": {
+            "title": "La resistenza al lancio: 3,86 m/s²",
+            "setting": "L’inizio della pagina: la palla parte a 25 m/s.",
+            "reads": "F_D = ½·C_D·ρ·A·v², contro il moto (Nathan 2008); per una palla da baseball lanciata, Kagan e Nathan hanno trovato C_D = 0,346, e da 0,28 a 0,58 su quasi 8000 lanci.",
+            "why": "Verifica la resistenza nelle equazioni del moto della pagina: con 0,346 sarebbero 3,818 m/s². La pagina prende 0,35, il valore a due cifre, quindi i suoi 3,862 m/s² sono l’1,2 % in più, entro metà della sua ultima cifra."
+          },
+          "table": {
+            "title": "Il lancio di Nathan: 21 pollici dopo 55 piedi",
+            "setting": "Un lancio a 75 mph (33,5 m/s) con 1800 giri al minuto, S = 0,20: battistrada a 40,39 e 26,67 m/s, affiancati, lanciato in orizzontale da 2 m; la deviazione letta a 55 piedi (16,76 m).",
+            "reads": "La tabella di Nathan dà la deviazione di un tale lancio dopo 55 piedi in 21 pollici, calcolata con la resistenza di Adair e la portanza di Sawicki, Hubbard e Stronge, e in accordo con le osservazioni.",
+            "why": "Verifica il volo della pagina nel suo insieme: la sua deviazione dopo 55 piedi, 54,0 cm (21,3 pollici), contro i 53,3 cm della tabella, entro mezzo pollice, l’arrotondamento della tabella."
+          },
+          "vacuum": {
+            "title": "Senz’aria: 56,87 m",
+            "setting": "Niente aria; battistrada uguali a 25 m/s, quindi nessuna rotazione; lanciata a 30° da 1 m.",
+            "reads": "Un corpo lanciato a v e θ dall’altezza y₀ atterra dopo d = (v·cos θ/g)·(v·sin θ + √((v·sin θ)² + 2g·y₀)) (Wikipedia, «Projectile motion»).",
+            "why": "Verifica il volo calcolato passo dopo passo e l’atterraggio trovato all’interno del suo passo: 56,87 m lungo il suolo."
+          }
+        }
+      },
+      "symbols": {
+        "launcher_v": "velocità della palla alla partenza",
+        "launcher_r": "raggio della palla",
+        "launcher_omega": "rotazione della palla",
+        "launcher_v12": "velocità dei due battistrada",
+        "launcher_f": "giri al secondo",
+        "launcher_aM": "forza di Magnus per massa della palla",
+        "launcher_FM": "forza di Magnus",
+        "launcher_m": "massa della palla",
+        "launcher_CL": "coefficiente di portanza",
+        "launcher_rho": "densità dell’aria",
+        "launcher_A": "sezione della palla",
+        "launcher_S": "fattore di rotazione",
+        "launcher_aD": "resistenza per massa della palla",
+        "launcher_FD": "resistenza dell’aria",
+        "launcher_CD": "coefficiente di resistenza",
+        "launcher_d": "deviazione dopo 55 piedi",
+        "launcher_x": "posizione trasversale al lancio, con effetto e senza",
+        "launcher_range": "gittata lungo il suolo",
+        "launcher_theta": "angolo del lancio sopra l’orizzontale",
+        "launcher_y0": "altezza da cui parte la palla"
+      }
+    }
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "experiments": {
+    "stack": {
+      "at": {
+        "rod": "En una varilla vertical hay varios imanes de anillo, uno de cada dos dado la vuelta: los vecinos se enfrentan con polos iguales y se repelen. Solo el más bajo se apoya en la base; los demás flotan uno sobre otro, juntos abajo y muy separados arriba.",
+        "push": "Si se aprieta el anillo de arriba, todos se acercan y rebotan en cuanto se suelta. Juntarlos del todo requiere mucha fuerza.",
+        "here": "Aquí usted pone anillos o los quita, aprieta el de arriba y elige el tamaño y la fuerza de los imanes. Junto a la pila están las separaciones; la página cuenta las fuerzas entre todos los anillos, no solo entre vecinos."
+      },
+      "view_scene": "La pila de imanes de anillo cortada a lo largo de la varilla, con sus separaciones",
+      "view_chart": "La repulsión entre dos anillos según su separación, exacta y como dipolos puntuales",
+      "view_trick": "La pila de la página, calculada y como dipolos puntuales, una al lado de la otra",
+      "play": {
+        "title": "Poner anillos y apretar",
+        "hint": "«Poner anillo» coloca uno arriba, «Quitar anillo» quita el de arriba, «Desde el inicio» restablece el principio. Con el control «Presión sobre el anillo de arriba» aprieta desde arriba. Junto a la pila están las separaciones, la mayor en color.",
+        "add": "Poner anillo",
+        "remove": "Quitar anillo",
+        "again": "Desde el inicio",
+        "material": "Imanes",
+        "ferrite": "Ferrita",
+        "neodymium": "Neodimio",
+        "push": "Presión sobre el anillo de arriba",
+        "push_hint": "Con la mano desde arriba, en newtons. La marca está en el peso de un anillo.",
+        "outer": "Diámetro",
+        "inner": "Agujero",
+        "inner_hint": "Sin agujero (0 mm), los imanes van en un tubo en lugar de en una varilla. Como mucho cuatro quintos del diámetro, queda una pared de 1 mm.",
+        "thickness": "Grosor",
+        "remanence": "Remanencia",
+        "remanence_hint": "Lo fuerte que es el imán: ferrita del grado Y30BH de 0,38 a 0,39 T, neodimio N42 de 1,29 a 1,32 T (supermagnete). Las marcas están en su punto medio.",
+        "largest": "Mayor separación",
+        "smallest": "Menor separación",
+        "ratio": "Mayor entre menor",
+        "dipole_ratio": "Como dipolos puntuales",
+        "height": "Altura de la pila",
+        "mass": "Masa de un anillo",
+        "contact": "Repulsión al contacto",
+        "scale": "Carga sobre el anillo más bajo",
+        "scale_note": "el peso de los anillos que flotan y la presión",
+        "caption": "La pila cortada a lo largo de la varilla, a escala: las paredes de cada anillo, polos norte en rojo; al lado, las separaciones en mm, la mayor en color.",
+        "status": {
+          "two": "El anillo de arriba flota {{gap}} mm por encima del de abajo.",
+          "spread": "La mayor es {{large}}: {{large_mm}} mm, {{ratio}} veces {{small}} con {{small_mm}} mm.",
+          "shut": "La mayor es {{large}} con {{large_mm}} mm; donde pone 0,0 mm, los anillos se apoyan uno sobre otro.",
+          "all_shut": "Todos los anillos se apoyan unos sobre otros: la presión es más fuerte que la repulsión de los imanes.",
+          "places": {
+            "top": "la separación de arriba",
+            "bottom": "la separación de abajo",
+            "n": "la separación n.º {{n}} desde abajo"
+          }
+        }
+      },
+      "chart": {
+        "caption": "La repulsión entre dos anillos según su separación, la fuerza en escala logarítmica: calculada exactamente (línea) y como dipolos puntuales (discontinua). Los puntos son las separaciones de la pila a la carga que soportan, llenos para el cálculo, huecos para los dipolos. Los llenos quedan junto a la línea porque los demás anillos también empujan y tiran.",
+        "exact": "exacta",
+        "dipole": "dipolos",
+        "axis_gap": "separación en mm",
+        "axis_force": "fuerza en N"
+      },
+      "trick": {
+        "caption": "La pila de la página, calculada (izquierda) y como dipolos puntuales (derecha), a la misma escala; en medio, la carga de cada separación en pesos de anillo m·g.",
+        "exact": "calculada",
+        "dipole": "dipolos puntuales"
+      },
+      "sweet": {
+        "trick": "Cada separación soporta los anillos que tiene encima: la de arriba uno, la de abajo todos los demás. Si los anillos fueran dipolos puntuales, su fuerza caería con la cuarta potencia de la distancia entre sus centros, y una carga cuatro veces mayor acercaría los centros solo a 1/√2. Pero los anillos son tan anchos como las separaciones: de cerca su fuerza crece más despacio y al contacto sigue siendo finita.",
+        "numbers": "Para los cinco anillos de ferrita de la página, entre la separación de abajo y la de arriba la fuerza cae solo con la potencia 2,5. Por eso la separación de arriba mide 27,4 mm y la de abajo 13,4 mm: 2,04 veces más, en lugar de 1,50 veces como para dipolos puntuales."
+      },
+      "model": {
+        "intro": "Cada anillo está imantado de forma uniforme a lo largo de su eje y conserva su imantación, hagan lo que hagan los demás. Su campo es entonces el de dos láminas de corriente en sus paredes, M amperios por metro de altura, la de la pared del agujero en sentido contrario (el modelo de Ampère; Wikipedia, «Force between magnets»).",
+        "ring": "La imantación es la remanencia dividida por μ₀; el momento dipolar es esta por el volumen, la masa la densidad por el volumen.",
+        "force_intro": "Dos anillos que se enfrentan con polos iguales se repelen. Dos espiras de corriente se atraen o se repelen según el sentido de sus corrientes; sumado sobre la altura de ambas paredes, queda una integral sobre el ángulo entre dos puntos de las paredes. Para imanes sin agujero es exactamente la fuerza que Vokoun, Beleggia, Heller y Šittner (2009) dan con integrales elípticas.",
+        "force": "La fuerza entre dos anillos a una separación h: para cada par de paredes la segunda diferencia de la función P sobre el grosor t, ponderada con cos φ y sumada sobre el ángulo. Positiva significa que se repelen.",
+        "dipole_intro": "De lejos, cada imán parece un dipolo puntual con su momento m.",
+        "dipole": "Dos dipolos puntuales en un mismo eje se repelen con la cuarta potencia de su distancia x, medida entre los centros.",
+        "numbers": "El anillo de la página mide 32 mm de diámetro con un agujero de 17 mm y 6 mm de grosor, de ferrita con 0,385 T y 5 g/cm³: pesa 17,3 g y tiene un momento de 1,06 A·m². Dos de ellos se repelen al contacto con 17,45 N, 103 veces el peso de un anillo. En las separaciones de la pila, la fuerza exacta es solo un sexto (abajo) hasta algo menos de tres octavos (arriba) de la de los dipolos; solo a un metro de distancia ambas coinciden a dos por mil.",
+        "balance_intro": "El anillo k, contado desde 0 abajo, está girado (−1)^k: los vecinos se repelen, los separados por un anillo se atraen, los separados por dos se repelen de nuevo. Sumando los equilibrios de todos los anillos por encima de una separación queda:",
+        "balance": "Todas las fuerzas entre un anillo bajo la separación c y uno por encima soportan juntas el peso de los N − 1 − c anillos de encima y la presión P sobre el de arriba.",
+        "stack": "Cinco anillos flotan a 13,4, 14,5, 18,8 y 27,4 mm unos de otros, la pila mide 104,2 mm de alto. La separación de arriba es 2,04 veces la de abajo. Como dipolos puntuales estarían de 25,2 a 37,8 mm, solo 1,50 veces.",
+        "more": "Con cada anillo más, la separación de abajo se estrecha y la de arriba queda casi igual: dos anillos flotan a 29,6 mm, y después la separación de arriba mide siempre de 27,1 a 29,6 mm. Con tres anillos es 1,35 veces la de abajo, con ocho 2,88 veces. Con ocho anillos, la segunda separación desde abajo es la menor, por un pelo: 9,57 frente a 9,58 mm. A través de ella se atraen dos pares de anillos separados por uno, a través de la de abajo solo uno.",
+        "neodymium": "Anillos de neodimio del mismo tamaño, con 1,305 T y 7,5 g/cm³, flotan más separados, de 37,6 a 60,8 mm, y de forma más pareja, 1,62 veces; allí el dipolo vale mejor (1,46 veces). Al contacto se repelen con 200 N.",
+        "push": "Una presión de 1 N sobre el anillo de arriba estrecha todas las separaciones a 7,5–9,5 mm, y la pila mide solo 62,8 mm de alto. A partir de 12,97 N se cierra primero la segunda separación desde abajo; con 20 N todos los anillos se apoyan unos sobre otros.",
+        "scale": "Una balanza bajo la pila muestra el peso de todos los anillos, también de los que flotan: los cuatro de arriba empujan sobre el de abajo con 0,679 N, su peso. Así lo muestra la demostración «Weighing a Suspended Magnet» de la Universidad de Purdue con dos anillos."
+      },
+      "computed": {
+        "system": "Se buscan las N − 1 separaciones. Los equilibrios de arriba son la pendiente de una energía, la de los imanes y la del peso y la presión: la pila se detiene donde esta es mínima.",
+        "energy": "La energía de la pila: cada par de anillos con su energía W, con el signo cambiado para anillos que se enfrentan con polos iguales, más cada carga por su separación.",
+        "newton_intro": "Primero la página calcula cada separación como si solo la soportaran sus dos vecinos: el método de Newton para una ecuación, mantenido dentro de un intervalo. Desde ahí, todas juntas:",
+        "newton": "Un paso de Newton para todas las separaciones a la vez: la matriz hessiana H, las rigideces entre las separaciones, por el paso da la pendiente descendente de la energía. El paso se reduce a la mitad hasta que la energía baja; una separación que pasaría por debajo de cero se cierra, y el anillo se apoya en el de abajo.",
+        "quadrature": "La página suma la integral sobre el ángulo con doce puntos de Gauss–Legendre en cada uno de tramos que se acortan cuatro veces hacia φ = 0, hasta menos de un dieciseisavo de la separación respecto al radio: allí el integrando cambia más deprisa, al contacto como un logaritmo. Para imanes sin agujero coincide con las integrales elípticas de Vokoun en nueve cifras.",
+        "cost": "Para la pila de la página bastan cinco pasos de Newton, cada uno con todos los pares de anillos; como mucho son 40. El navegador calcula en cuanto usted cambia algo.",
+        "left_out": "No se calculan: el rozamiento en la varilla y la holgura de los anillos en ella (un anillo real se inclina y se apoya); una imantación desigual, que pesa más al contacto (Vokoun y sus colegas midieron allí un 4,9 % menos de lo calculado); la permeabilidad de los propios imanes; anillos distintos; y cómo oscila la pila antes de quedar quieta. El movimiento al poner un anillo está dibujado, no calculado."
+      },
+      "symbols": {
+        "M": "imantación",
+        "Br": "remanencia",
+        "mu0": "constante magnética",
+        "Dd": "diámetro del anillo y de su agujero",
+        "t": "grosor de un anillo",
+        "V": "volumen de un anillo",
+        "m": "momento dipolar magnético de un anillo",
+        "mR": "masa de un anillo",
+        "rho": "densidad",
+        "F": "repulsión entre dos anillos que se enfrentan con polos iguales",
+        "h": "separación entre las caras de dos anillos",
+        "ab": "radios de las paredes: exterior y del agujero",
+        "eps": "+1 para la pared exterior, −1 para la pared del agujero",
+        "phi": "ángulo entre dos puntos de las dos paredes",
+        "sc": "magnitudes auxiliares: una distancia a lo largo de la varilla y el cuadrado de una distancia transversal",
+        "FD": "repulsión entre dos dipolos puntuales",
+        "x": "distancia entre los centros",
+        "N": "número de anillos",
+        "ijc": "números de anillos y separaciones, desde 0 abajo",
+        "hij": "separación entre el anillo i y el anillo j: las separaciones y anillos intermedios",
+        "g": "aceleración de la gravedad",
+        "P": "presión de la mano sobre el anillo de arriba",
+        "U": "energía de la pila",
+        "W": "energía de dos anillos girados igual",
+        "L": "carga sobre la separación c",
+        "hc": "separación sobre el anillo c",
+        "H": "matriz hessiana de la energía",
+        "dh": "paso de Newton de las separaciones",
+        "lambda": "fracción del paso"
+      }
+    },
+    "checks": {
+      "cases": {
+        "stack": {
+          "contact": {
+            "title": "Los imanes de Vokoun al contacto: 2,758 N",
+            "setting": "Dos cilindros de neodimio, 3 mm de diámetro y 3 mm de alto, 0,859 MA/m (1,079 T), polos iguales juntos.",
+            "reads": "Vokoun, Beleggia, Heller y Šittner dan en forma cerrada la fuerza entre dos imanes cilíndricos iguales al contacto, con integrales elípticas (su ec. 10); para sus imanes 2,76 ± 0,04 N.",
+            "why": "Comprueba la fuerza de la página donde es más difícil de calcular: al contacto, el integrando sobre el ángulo cambia como un logaritmo. A mano con la media aritmético-geométrica: 2,758 N."
+          },
+          "measured": {
+            "title": "Medido: 2,63 N",
+            "setting": "Dos cilindros de neodimio, 3 mm de diámetro y 3 mm de alto, 0,859 MA/m (1,079 T), polos iguales juntos.",
+            "reads": "Vokoun y sus colegas separaron dos de estos imanes en una máquina de tracción y midieron 2,63 ± 0,03 N al contacto. A separaciones pequeñas, sus medidas se apartaban del cálculo hasta un 5 %; el propio cálculo es incierto en un 1,4 %.",
+            "why": "Comprueba el modelo con una medida: la página da 2,758 N, un 4,9 % más de lo medido. Se permite un 6,5 %: el 5 % de los autores al contacto y su 1,4 % del cálculo. Un imán real solo está imantado de forma uniforme aproximadamente."
+          },
+          "disc": {
+            "title": "Un disco de ferrita sobre otro: 36,22 mm",
+            "setting": "Dos discos de ferrita sin agujero, 32 mm de diámetro y 6 mm de grosor, 0,385 T, 5 g/cm³.",
+            "reads": "La fórmula de Vokoun (ec. 6 y 7) da la fuerza entre dos imanes cilíndricos a cualquier separación. En la demostración de Purdue, la balanza muestra el peso del anillo que flota: la repulsión lo soporta.",
+            "why": "Comprueba la fuerza y el equilibrio de la página a una separación mayor que el radio. A mano: la fuerza de Vokoun igual al peso de 24,1 g, la separación dividida a la mitad hasta que cuadra: 36,22 mm.",
+            "step": "Ninguna fuente da la separación misma: da la fuerza, y el disco de arriba flota donde esta soporta su peso."
+          },
+          "dipole": {
+            "title": "Como dipolos 15,90 mm, la página 15,95 mm",
+            "setting": "Dos de los cilindros de neodimio de Vokoun, 3 mm de diámetro y de alto, 0,859 MA/m, 7,5 g/cm³, uno sobre otro.",
+            "reads": "De lejos, la fuerza entre dos imanes es la de dos dipolos, 3μ₀m₁m₂/(2πx⁴), con el momento m = MV (Wikipedia, «Force between magnets»).",
+            "why": "Comprueba que la página pasa a la fuerza de los dipolos donde los imanes están lo bastante lejos: el de arriba flota más de cinco diámetros por encima del de abajo. A mano: la fuerza de los dipolos igual al peso, x = (3μ₀m²/(2π·m_R·g))^(1/4), menos una altura: 15,90 mm; la página 15,95 mm, un 0,3 % más. Se permite un 1 %.",
+            "step": "Ninguna fuente da la separación misma: la fuerza de los dipolos soporta el peso, y la separación es la distancia entre los centros menos una altura."
+          },
+          "balance": {
+            "title": "La balanza bajo cinco anillos: 0,6793 N",
+            "setting": "La pila de la página: cinco anillos de ferrita, 32 mm de diámetro con un agujero de 17 mm, 6 mm de grosor, sin presión.",
+            "reads": "Universidad de Purdue, demostración 6A-02: un imán de anillo está sobre una balanza, un segundo flota encima. La balanza muestra el peso del anillo que flota, aunque no toca nada.",
+            "why": "Comprueba con qué exactitud la página resuelve el equilibrio: las fuerzas de los cuatro anillos que flotan sobre el de abajo deben dar su peso. A mano: 4 · 5 g/cm³ · π/4 · (32² − 17²) mm² · 6 mm · g = 0,6793 N."
+          }
+        }
+      },
+      "symbols": {
+        "stack_F0": "fuerza entre dos imanes al contacto",
+        "stack_Kd": "constante de energía magnetostática μ₀M²/2",
+        "stack_M": "imantación",
+        "stack_R": "radio de los imanes",
+        "stack_t": "altura de un imán",
+        "stack_tau": "relación de aspecto t/(2R)",
+        "stack_l": "magnitudes auxiliares de la fórmula",
+        "stack_KE": "integrales elípticas completas de primera y segunda especie",
+        "stack_Fm": "fuerza medida al contacto",
+        "stack_h": "separación entre los dos imanes",
+        "stack_tauzeta": "relación de aspecto y distancia entre los centros, en radios",
+        "stack_omega": "magnitudes auxiliares de la función A de Vokoun",
+        "stack_mR": "masa de un imán",
+        "stack_m": "momento dipolar magnético",
+        "stack_x": "distancia entre los centros",
+        "stack_FW": "carga sobre el anillo más bajo, que muestra la balanza",
+        "stack_N": "número de anillos",
+        "stack_rho": "densidad de la ferrita",
+        "stack_Dd": "diámetro del anillo y de su agujero"
+      }
+    }
+  }
+}

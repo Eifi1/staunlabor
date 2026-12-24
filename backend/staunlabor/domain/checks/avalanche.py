@@ -16,7 +16,7 @@ numbers were fitted to how far real avalanches ran, and no measured speed of an
 avalanche like the page's stands in these sources.
 
 The page draws the browser port (``simulate/avalanche.ts``), held to this
-engine by ``engine-cases.json``. The expected values are the sources' formulas
+engine by ``simulate/cases``. The expected values are the sources' formulas
 worked by hand, or their printed numbers, never the engine's.
 """
 

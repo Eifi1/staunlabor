@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "brownian": {
+      "at": {
+        "microscope": "Un microscopio sopra una goccia di latte diluito. Nell’immagine fluttuano minuscole goccioline di grasso. Non stanno ferme: tremano sul posto e si allontanano lentamente, ognuna nella sua direzione.",
+        "nothing": "Niente di ciò che si potrebbe vedere le spinge. Nessuna gocciolina ne segue un’altra, e nessuna arriva mai da qualche parte.",
+        "warm": "Nel latte caldo le goccioline tremano più forte, e le piccole più delle grandi."
+      },
+      "view": "Il campo del microscopio: goccioline di grasso in acqua, una con la sua traccia, sotto una scala",
+      "play": {
+        "title": "Attraverso il microscopio",
+        "hint": "Le goccioline tremano in tempo reale per 20 secondi; una disegna la sua traccia. «Nuove goccioline» avvia una nuova serie con altri numeri casuali; la stessa serie trema ogni volta allo stesso modo.",
+        "end": "Fino alla fine",
+        "new": "Nuove goccioline",
+        "scale": "{{length}} µm",
+        "caption": "Campo largo {{field}} µm, {{drawn}} goccioline di {{radius}} µm di raggio in acqua a {{celsius}} °C, serie {{run}}, in scala. Una gocciolina che esce dall’immagine rientra dall’altro lato.",
+        "waiting": "Le goccioline aspettano. Avvii la serie.",
+        "moving": "Le goccioline tremano.",
+        "done": "I {{seconds}} secondi sono passati: una gocciolina si è spostata tipicamente di {{spread}} µm, misurato in ogni direzione.",
+        "expected": "Tratteggiata: la retta 2·D·t. Il quadrato medio cresce in modo regolare, la distanza solo con la radice del tempo: quattro volte più a lungo vuol dire due volte più lontano."
+      },
+      "figures": {
+        "time": "Tempo",
+        "measured": "Misurato ⟨x²⟩",
+        "spread": "Distanza tipica √⟨x²⟩",
+        "diffusion": "Coefficiente di diffusione D",
+        "viscosity": "Viscosità η dell’acqua",
+        "expected": "Atteso 2·D·t"
+      },
+      "chart": {
+        "hint": "⟨x²⟩ nel tempo, mediato su tutte le {{droplets}} goccioline della serie e su entrambe le direzioni, non solo su quelle nell’immagine.",
+        "measured": "Misurato",
+        "line": "2·D·t",
+        "squares": "Quadrato medio della distanza ⟨x²⟩",
+        "time": "Tempo",
+        "heat_hint": "D per la gocciolina che ha impostato, in funzione della temperatura: com’è, e come sarebbe se crescesse solo k_B·T e l’acqua restasse viscosa come a 20 °C.",
+        "full": "D, l’acqua diventa più fluida",
+        "heat": "Solo k_B·T",
+        "diffusion": "Coefficiente di diffusione D",
+        "celsius": "Temperatura"
+      },
+      "change": {
+        "title": "Gocciolina e acqua",
+        "hint": "Un’altra gocciolina o acqua più calda. La serie ricomincia con gli stessi numeri casuali: così vede solo ciò che cambia la sua modifica.",
+        "radius": "Raggio della gocciolina",
+        "radius_hint": "Da 0,2 a 2 µm. Un micrometro è un millesimo di millimetro.",
+        "celsius": "Temperatura dell’acqua",
+        "celsius_hint": "Da 10 a 90 °C: fin qui arriva la tabella delle viscosità misurate con cui si verifica la formula.",
+        "status": "D = {{diffusion}} µm²/s: dopo un secondo una gocciolina si è spostata tipicamente di {{second}} µm, misurato in ogni direzione."
+      },
+      "model": {
+        "intro": "L’acqua è fatta di molecole che non stanno mai ferme. Urtano la gocciolina da ogni lato, e mai con la stessa forza da tutti i lati insieme. Ciò che resta è una spinta in una direzione a caso, ancora e ancora: un cammino casuale. Nel 1905 Einstein calcolò dove porta in media.",
+        "squares": "In ogni direzione il quadrato medio della distanza dalla partenza cresce in modo regolare con il tempo. Per questo la distanza stessa cresce solo con la radice del tempo: quattro volte più a lungo, due volte più lontano.",
+        "diffusion": "Il coefficiente di diffusione: la spinta del calore, k_B·T, divisa per il freno che l’acqua oppone a una sfera, 6π·η·r (Stokes). La gocciolina dell’esposizione, di 0,5 µm di raggio, ha D = 0,43 µm²/s in acqua a 20 °C. Si sposta tipicamente di 0,93 µm in un secondo, di 4,1 µm in 20 secondi.",
+        "viscosity": "La viscosità dell’acqua dipende molto dalla temperatura: 1,31 mPa·s a 10 °C, 0,32 mPa·s a 90 °C. La formula di Vogel, Fulcher e Tammann coincide con i valori misurati tra le due entro lo 0,6 %.",
+        "history": "Robert Brown descrisse il tremolio nel 1827, osservando al microscopio del polline in acqua. Jean Perrin confermò la spiegazione di Einstein con esperimenti nel 1908; nel 1926 ricevette il premio Nobel per la fisica per il suo lavoro sulla struttura discontinua della materia."
+      },
+      "symbols": {
+        "squares": "quadrato medio della distanza dalla partenza, mediato su molte goccioline",
+        "x": "distanza dalla partenza in una direzione",
+        "D": "coefficiente di diffusione",
+        "t": "tempo dalla partenza",
+        "kB": "costante di Boltzmann, 1,380649·10⁻²³ J/K",
+        "T": "temperatura assoluta dell’acqua",
+        "eta": "viscosità dell’acqua",
+        "r": "raggio della gocciolina",
+        "A": "costante della formula per l’acqua, 0,02939 mPa·s",
+        "B": "costante della formula per l’acqua, 507,88 K",
+        "C": "costante della formula per l’acqua, 149,3 K"
+      },
+      "computed": {
+        "system": "Qui non si risolve nessuna equazione differenziale passo per passo: la pagina estrae da sé il cammino casuale. Ogni gocciolina fa un passo ogni 0,05 s, in x e in y ciascuna una distanza casuale con distribuzione normale.",
+        "step": "Un passo: la posizione fin qui più un numero casuale ξ per l’ampiezza di un passo, √(2·D·Δt), 0,21 µm per la gocciolina dell’esposizione. Così il quadrato medio cresce di 2·D·Δt a ogni passo, esattamente in media.",
+        "xj": "posizione dopo j passi, in una direzione",
+        "dt": "tempo tra due immagini, 0,05 s",
+        "xi": "numero casuale della distribuzione normale standard: media 0, varianza 1",
+        "random": "I numeri casuali vengono a coppie dal metodo polare di Marsaglia: un punto estratto nel quadrato da −1 a 1 finché cade nel cerchio di raggio 1, poi allungato. I punti li estrae un generatore casuale con seme (Mulberry32, da numeri interi a 32 bit). Lo stesso seme dà le stesse goccioline nel suo browser, nel nucleo di calcolo della pagina e nei suoi test; «Nuove goccioline» prende il successivo. Raggio e temperatura allungano solo i passi: i cammini conservano la loro forma.",
+        "measured": "La misura fa la media su tutte le N = 500 goccioline della serie, in x e in y, non solo sulle 40 nell’immagine. La media oscilla attorno alla retta 2·D·t, tipicamente di 1/√N del suo valore, qui il 4,5 %.",
+        "mean": "quadrato medio misurato della distanza",
+        "n": "numero di goccioline della serie",
+        "xy": "distanza della gocciolina i dalla sua partenza, in x e in y",
+        "error": "errore standard della media misurata",
+        "check": "I test della pagina ricalcolano D con la costante di Boltzmann, confrontano la formula della viscosità con tutte e sei le righe della tabella, verificano che i numeri casuali abbiano media 0 e varianza 1 e confrontano la serie con la retta. Il calcolo avviene nel suo browser, con le stesse formule del nucleo di calcolo della pagina.",
+        "left_out": "Tralasciato: lo slancio della gocciolina, perché dimentica una spinta in meno di un microsecondo, anche la più grande nell’acqua più fredda; la sua lenta risalita, che va di traverso all’immagine verso il vetrino; goccioline che si toccano tra loro o toccano il vetro; il fatto che il latte è più viscoso dell’acqua pura; la profondità di campo, attraverso cui le goccioline vere escono dall’immagine. Nell’immagine una gocciolina che esce rientra dall’altro lato; la misura conta tutto il suo cammino."
+      },
+      "sweet": {
+        "root": "Il trucco: le spinte si annullano in gran parte. Ciò che porta una gocciolina a destra la riporta più tardi indietro, altrettanto a caso. Solo i quadrati dei passi si sommano in modo affidabile, e per questo la distanza cresce con la radice del tempo. Per arrivare due volte più lontano, a una gocciolina serve quattro volte il tempo.",
+        "after": "Dopo {{seconds}} s",
+        "warm": "Più caldo vuol dire soprattutto più fluido. Da 10 a 90 °C, k_B·T cresce solo del 28 %, ma la viscosità dell’acqua diventa 4,1 volte più piccola: D diventa 5,3 volte più grande. E la gocciolina più piccola, 0,2 µm, ha dieci volte il D della più grande, 2 µm; arriva √10 = 3,2 volte più lontano."
+      }
+    },
+    "checks": {
+      "cases": {
+        "brownian": {
+          "viscosity": {
+            "title": "Acqua a 20 °C",
+            "setting": "Una gocciolina di 0,5 µm in acqua a 20 °C.",
+            "reads": "La formula di Vogel, Fulcher e Tammann, η = A·e^(B/(T − C)), deve coincidere con la misura: 1,0016 mPa·s a 20 °C.",
+            "why": "Verifica la viscosità con cui calcola la pagina: la formula dà 1,0035 mPa·s, lo 0,19 % in più. È ammesso lo 0,6 %, il massimo di cui la formula si discosta dalla tabella tra 10 e 90 °C (0,57 % a 90 °C)."
+          },
+          "stokes_einstein": {
+            "title": "La gocciolina dell’esposizione",
+            "setting": "Raggio 0,5 µm, acqua a 20 °C.",
+            "reads": "D = k_B·T/(6π·η·r) con la viscosità misurata 1,0016 mPa·s: 0,4288 µm²/s.",
+            "why": "Verifica il coefficiente di diffusione, che fissa tutto ciò che mostra l’immagine: la pagina calcola 0,4279 µm²/s, lo 0,19 % in meno, tanto quanto la sua viscosità è troppo alta."
+          },
+          "warm": {
+            "title": "Acqua calda",
+            "setting": "Raggio 0,5 µm, acqua a 70 °C contro 20 °C.",
+            "reads": "Con le viscosità misurate, 0,40355 e 1,0016 mPa·s, D a 70 °C è (343,15/293,15)·(1,0016/0,40355) = 2,905 volte il suo valore a 20 °C.",
+            "why": "Verifica che il calore agisce soprattutto attraverso la viscosità: la sola temperatura darebbe appena 1,17 volte. La pagina calcola 2,910; è ammesso l’1,2 %, lo 0,6 % di due viscosità."
+          },
+          "small": {
+            "title": "Piccola contro grande",
+            "setting": "Raggio 0,2 µm contro 2 µm, acqua a 20 °C.",
+            "reads": "D è inversamente proporzionale al raggio: la gocciolina più piccola ha dieci volte quello della più grande.",
+            "why": "Verifica il raggio nella formula: un errore che prendesse r² o √r darebbe 100 o 3,16 invece di 10."
+          },
+          "run": {
+            "title": "La serie dell’esposizione",
+            "setting": "Raggio 0,5 µm, 20 °C, 500 goccioline, 20 s, seme 1905.",
+            "reads": "Ci si aspetta ⟨x²⟩ = 2·D·t = 2 · 0,4288 µm²/s · 20 s = 17,15 µm², con il D dalla viscosità misurata.",
+            "why": "Verifica le goccioline che la pagina fa tremare: il loro ⟨x²⟩ dopo 20 s è 17,27 µm², lo 0,7 % sopra la retta. Sono ammessi tre errori standard, il 13,4 %. Un generatore casuale con la varianza sbagliata o un passo con il fattore sbagliato fallirebbe qui.",
+            "step": "La fonte dà ⟨x²⟩ = 2·D·t. Ciascuno dei 2N quadrati x² e y² di N goccioline è 2·D·t per una variabile chi quadrato con un grado di libertà, di media 1 e varianza 2. La loro media ha quindi la varianza 2/(2N) e l’errore standard 1/√N della retta, il 4,47 % con 500 goccioline. Una serie se ne discosta di più di tre errori standard solo circa tre volte su mille: è ammesso 3/√500 = 13,4 %."
+          }
+        }
+      },
+      "symbols": {
+        "brownian_eta": "viscosità dell’acqua",
+        "brownian_a": "costante della formula per l’acqua, 0,02939 mPa·s",
+        "brownian_b": "costante della formula per l’acqua, 507,88 K",
+        "brownian_c": "costante della formula per l’acqua, 149,3 K",
+        "brownian_temperature": "temperatura assoluta dell’acqua",
+        "brownian_diffusion": "coefficiente di diffusione",
+        "brownian_boltzmann": "costante di Boltzmann",
+        "brownian_radius": "raggio della gocciolina",
+        "brownian_small": "raggio della gocciolina più piccola, 0,2 µm",
+        "brownian_large": "raggio della gocciolina più grande, 2 µm",
+        "brownian_diffusion_at": "coefficiente di diffusione a 70 °C e a 20 °C",
+        "brownian_temperature_at": "temperatura assoluta, 343,15 K e 293,15 K",
+        "brownian_eta_at": "viscosità misurata a 20 °C e a 70 °C",
+        "brownian_measured": "quadrato medio misurato della distanza dopo il tempo t",
+        "brownian_droplets": "numero di goccioline della serie",
+        "brownian_xy": "distanza della gocciolina i dalla sua partenza, in x e in y",
+        "brownian_time": "tempo dalla partenza",
+        "brownian_error": "errore standard della media misurata"
+      }
+    }
+  }
+}

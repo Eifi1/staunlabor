@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/wire";
 import { ExhibitFrame } from "./exhibit-frame";
 import { startsRunning, useRunning } from "./play";
 import { RestartButton, RunPauseButton, SpeedToggle } from "./play-controls";
@@ -80,6 +81,7 @@ export function WirePage() {
   return (
     <ExhibitFrame
       exhibit="wire"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.wire.at.block")}</p>

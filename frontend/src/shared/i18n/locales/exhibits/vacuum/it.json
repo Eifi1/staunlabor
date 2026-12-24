@@ -1,0 +1,191 @@
+{
+  "experiments": {
+    "vacuum": {
+      "at": {
+        "jar": "Sotto una campana di vetro suona un campanello elettrico, ben udibile. Una pompa aspira l’aria, e lo squillo si fa sempre più debole finché quasi non si sente più – mentre si vede il martello continuare a battere sulla calotta. Quando l’aria rientra, torna forte.",
+        "boyle": "Intorno al 1660 Robert Boyle appese un orologio da tasca a un filo nel suo recipiente di vetro. Svuotato, nessuno ne sentiva più il ticchettio, nemmeno con l’orecchio sul vetro, eppure la lancetta dei secondi andava avanti. Una campana tenuta da un bastone premuto contro il vetro, invece, suonava appena più piano.",
+        "here": "Qui pompa lei stesso, sceglie su che cosa poggia il campanello e vede fino a che distanza lo si sente ancora."
+      },
+      "view_scene": "La campana di vetro in sezione, con il campanello sul suo supporto, l’aria e il suono",
+      "view_chart": "Quanto forte suona il campanello fuori, secondo la pressione nella campana",
+      "view_trick": "Ciò che il campanello cede all’aria, ciò che il vetro lascia passare e l’attenuazione nell’aria, secondo la pressione",
+      "scene": {
+        "pressure": "Pressione",
+        "heard": "udibile fino a",
+        "pump": "Pompa"
+      },
+      "play": {
+        "title": "Pompare via l’aria e ascoltare",
+        "hint": "Metta in moto la pompa: il campanello si fa più debole, il martello continua a battere. Scelga su che cosa poggia, o imposti direttamente la pressione. Se fa rientrare l’aria, torna forte.",
+        "vent": "Far entrare l’aria",
+        "mount": "Il campanello poggia",
+        "mount_foam": "sulla gommapiuma",
+        "mount_stick": "su un bastone contro il vetro",
+        "pressure": "Aria nella campana",
+        "pressure_hint": "La pressione che resta nella campana, dall’aria piena (101 325 Pa) fino a 0,1 Pa. I segni: un decimo e un centesimo dell’aria piena.",
+        "sound_hint": "Un suono di 2 kHz, forte quanto si sente ancora il campanello fuori.",
+        "caption": "La campana di vetro in sezione, molto semplificata: il campanello con il martello sul supporto, l’aria rimasta come punti (uno per ogni novantesimo dell’aria piena), il suono dentro e fuori disegnato forte quanto è.",
+        "level": "Rispetto all’aria piena",
+        "heard": "Udibile fino a",
+        "air": "Attraverso l’aria",
+        "mount_tile": "Attraverso il supporto",
+        "impedance": "Impedenza dell’aria",
+        "speed": "Velocità del suono",
+        "glass": "Il vetro trattiene",
+        "loss": "Attenuazione nell’aria",
+        "free_path": "Cammino libero medio",
+        "crossing": "Il supporto porta di più sotto",
+        "status": {
+          "full": "Aria piena: il campanello si sente fino a {{r}}.",
+          "pumped": "Restano {{p}}: {{db}} dB più debole che con l’aria piena, udibile fino a {{r}}.",
+          "floor": "Restano {{p}}: ora il supporto porta fuori più suono dell’aria – il campanello non scenderà molto sotto {{db}} dB. Udibile fino a {{r}}.",
+          "rarefied": "Sotto {{pc}} l’aria non è più un gas continuo per questo suono; lì la pagina disegna tratteggiato il percorso attraverso l’aria."
+        }
+      },
+      "chart": {
+        "caption": "Quanto forte suona il campanello fuori, rispetto all’aria piena, secondo la pressione nella campana, svuotata da sinistra a destra: solo attraverso l’aria (sottile), solo attraverso il supporto (tratteggiato) ed entrambi insieme (spesso); in grigio, dove l’aria non è più un gas continuo. Il punto è la pressione attuale.",
+        "axis_pressure": "Pressione in Pa",
+        "axis_level": "Livello in dB",
+        "air_line": "Aria",
+        "mount_line": "Supporto",
+        "rarefied": "niente continuo"
+      },
+      "trick": {
+        "caption": "Quanto costa svuotare: ciò che il campanello cede all’aria (10 dB per ogni decimo), ciò che il vetro ne lascia uscire (altri 10 dB), l’attenuazione nell’aria stessa e tutto insieme; in grigio, dove l’aria non è più un gas continuo.",
+        "bell": "campanello → aria",
+        "glass": "aria → vetro → fuori",
+        "loss": "attenuazione",
+        "both": "insieme"
+      },
+      "model": {
+        "intro": "Pompando, l’aria diventa più rarefatta, ma non più lenta: pressione e densità scendono insieme, e la velocità del suono dipende solo dal loro rapporto. Ciò che scende è l’impedenza dell’aria: con quanta forza essa respinge quando la si spinge.",
+        "air": "La densità dell’aria scende con la pressione, la velocità del suono no. Il loro prodotto, l’impedenza, scende quindi come la pressione.",
+        "air_numbers": "Con aria piena a 20 °C sono 1,204 kg/m³ e 343,2 m/s, un’impedenza di 413 Pa·s/m; con un decimo dell’aria 41,3 Pa·s/m, agli stessi 343,2 m/s.",
+        "bell": "Il campanello: il suo metallo vibra come lo colpisce il martello, qualunque aria lo circondi. Se si muove con velocità v, spinge l’aria con z·v e le cede la potenza A·z·v²: la frazione z/z₀ di ciò che cede all’aria piena.",
+        "glass": "Il vetro, una parete sottile tra l’aria rarefatta dentro e l’aria piena fuori, lascia passare la frazione τ del suono che lo raggiunge (ricavata dalla trasmissione attraverso tre mezzi di Tiwari, per una parete sottile). Poiché ω·M è molto più grande di z₀, anche τ scende come z.",
+        "glass_numbers": "6 mm di vetro pesano 15,1 kg/m²; ai 2 kHz del campanello, ω·M è 230 volte 2·z₀. Colpito ad angolo retto, il vetro trattiene 47,2 dB con aria piena, 57,2 dB con un decimo dell’aria. Già nel 1705 Hauksbee trovò che il vetro tra la campana e l’orecchio era un grande ostacolo al suono.",
+        "together": "Entrambi insieme: ciò che arriva fuori scende come il quadrato della pressione, 20 dB per ogni decimo; vi si aggiunge l’attenuazione nell’aria stessa.",
+        "together_numbers": "Un decimo dell’aria: 20,0 dB più debole; un centesimo: 40,0 dB. Un campanello che con aria piena si sente fino a 27,4 m, con un decimo dell’aria si sente solo fino a 2,7 m.",
+        "hauksbee": "Nel 1705 Francis Hauksbee fece il contrario e pompò aria in un recipiente di ottone con dentro una campana: senza aria aggiunta la si sentiva a 30 iarde in aperta campagna, con il doppio dell’aria a 60, con il triplo a 90 iarde. La pressione sonora fuori cresce come l’aria dentro e cala con la distanza come 1/r: la stessa legge, letta dall’altra parte.",
+        "loss": "Anche l’aria stessa attenua il suono, per attrito interno e conduzione del calore, e tanto più quanto è rarefatta. La norma ISO 9613-1 ne dà una parte che cresce con f² e scende con la pressione; la pagina la calcola sui 10 cm dal campanello al vetro.",
+        "loss_numbers": "Con aria piena sono 0,00006 dB, a 100 Pa 0,06 dB, a 10 Pa 0,65 dB. La norma garantisce la sua formula fino a 10 Hz/Pa, per il campanello dunque fino a 200 Pa; sotto è l’attenuazione di un gas continuo, proseguita.",
+        "rarefied": "Quando l’aria smette di essere un gas continuo? Quando le molecole volano così lontano tra due urti che il suono quasi non le trascina più. Fischer e Marques lo misurano con il parametro di rarefazione R: per R grande il calcolo del gas continuo concorda con le misure di Greenspan, tra R = 1 e 10 attenua circa il 23 % di troppo, sotto vale solo approssimativamente.",
+        "rarefied_numbers": "Per il suono di 2 kHz del campanello, R = 10 a 2,3 Pa. Il cammino libero medio è allora di 2,9 mm, la lunghezza d’onda di 17,2 cm, 59 volte tanto; con aria piena sono 65 nm, con un decimillesimo dell’aria 0,65 mm. Sotto, la pagina disegna tratteggiato il percorso attraverso l’aria.",
+        "mount": "Il supporto: ciò che il campanello trasmette attraverso di esso al vetro e alla base non dipende dall’aria dentro. Un bastone rigido trasmette tutto. Sulla gommapiuma morbida il campanello è una massa su una molla: molto al di sopra della sua frequenza propria trasmette solo la frazione α₄ del suo scuotimento.",
+        "mount_numbers": "Per il bastone la pagina suppone che porti fuori quanto l’aria piena, come la campana di Boyle, che svuotando si sentiva appena più piano: il campanello scende solo di 3,0 dB e si sente fino a 19,4 m. La gommapiuma, supposta con 25 Hz di frequenza propria e smorzamento 0,1, trasmette 0,0025 a 2 kHz, 52,0 dB sotto l’aria piena: sotto 255 Pa porta più dell’aria, e il campanello resta udibile fino a 6,9 cm."
+      },
+      "computed": {
+        "system": "Il tutto è una catena di frazioni, non un moto: ciò che arriva fuori è la somma di due percorsi, attraverso l’aria e attraverso il supporto, entrambi calcolati rispetto all’aria piena e sommati come potenze.",
+        "whole": "Il livello fuori rispetto all’aria piena: il percorso attraverso l’aria e quello attraverso il supporto, sommati come potenze, P_m = 1 per il bastone e α₄² per la gommapiuma. La distanza a cui si sente il campanello scende con la pressione sonora, a partire dalle 30 iarde di Hauksbee con aria piena.",
+        "solved": "Nulla è simulato passo per passo: ogni pressione dà i suoi numeri da formule chiuse; dove il supporto porta più dell’aria, la pagina lo trova per bisezione nel logaritmo della pressione. La pompa della pagina abbassa la pressione in modo uniforme a passi di dieci; è solo la rappresentazione, non una pompa calcolata.",
+        "left_out": "Tralasciati: il riverbero nella campana (qui il suono raggiunge il vetro una volta, e che le pareti lo assorbano di più man mano che l’aria si rarefà non è calcolato); il vetro come parete piana colpita ad angolo retto, senza vibrazioni proprie e senza la base come percorso a sé; il suono come una sola frequenza, senza armonici e senza il tintinnio del martello; il raffreddamento pompando. Sono supposti i 2 kHz del campanello, i suoi 10 cm fino al vetro, i 6 mm di vetro, la gommapiuma e il bastone. Questo modello non spiega il «piccolo suono acuto» degli ultimi resti descritto da Hauksbee."
+      },
+      "sweet": {
+        "trick": "L’aria rarefatta porta ancora bene il suono; la velocità del suono non dipende affatto dalla pressione. Ma il campanello riesce appena a spingere l’aria rarefatta, e l’aria rarefatta riesce appena a spingere il vetro. Per questo ogni decimo dell’aria costa due volte 10 dB: una volta al campanello, una volta al vetro.",
+        "numbers": "Con un decimo dell’aria il campanello è più debole di 20 dB, con un centesimo di 40 dB. L’attenuazione nell’aria stessa conta solo a pochi Pa: a 2,3 Pa, dove l’aria non è più un gas continuo per il suono del campanello, toglie 2,8 dB sui 10 cm fino al vetro – mentre i due passaggi lì costano 93 dB."
+      },
+      "symbols": {
+        "rho": "densità dell’aria nella campana",
+        "p": "pressione nella campana",
+        "Rs": "costante specifica dell’aria secca",
+        "T": "temperatura, 20 °C",
+        "c": "velocità del suono",
+        "gamma": "rapporto delle capacità termiche dell’aria, 7/5",
+        "z": "impedenza dell’aria nella campana",
+        "pb": "pressione sonora davanti al metallo che vibra",
+        "v": "velocità del metallo che vibra",
+        "P": "potenza che il campanello cede all’aria",
+        "A": "superficie vibrante del campanello",
+        "full": "lo stesso con aria piena",
+        "tau": "frazione del suono che il vetro lascia uscire",
+        "omega": "pulsazione del suono, 2π·f",
+        "M": "massa del vetro per metro quadrato",
+        "Lair": "livello per il percorso attraverso l’aria, rispetto all’aria piena",
+        "tau0": "frazione del vetro con aria piena",
+        "alpha": "attenuazione nell’aria, in neper per metro; α₀ con aria piena",
+        "d": "percorso dal campanello al vetro, 10 cm",
+        "p0": "pressione dell’aria piena, 101 325 Pa",
+        "reference": "pressione e temperatura di riferimento della norma, 101 325 Pa e 293,15 K",
+        "f": "frequenza del suono, 2 kHz",
+        "R": "parametro di rarefazione",
+        "mu": "viscosità dell’aria",
+        "ell": "cammino libero medio delle molecole",
+        "alpha4": "frazione dello scuotimento che il supporto trasmette",
+        "D": "grado di smorzamento del supporto",
+        "eta": "rapporto tra la frequenza del suono e quella propria",
+        "fn": "frequenza propria del campanello sul supporto",
+        "L": "livello fuori rispetto all’aria piena",
+        "Pm": "frazione del supporto, come potenza rispetto all’aria piena",
+        "r": "fino a dove si sente il campanello",
+        "r0": "fino a dove con aria piena: 30 iarde, 27,4 m"
+      }
+    },
+    "checks": {
+      "cases": {
+        "vacuum": {
+          "twenty_db": {
+            "title": "Un decimo dell’aria: −20 dB",
+            "setting": "Il campanello della pagina, la campana svuotata fino a un decimo dell’aria, 10,13 kPa: il percorso attraverso l’aria.",
+            "reads": "UCLA: il campanello si fa più debole perché l’impedenza non si accorda più tra l’aria e il campanello e tra l’aria e il vetro; l’impedenza dell’aria è proporzionale alla radice di pressione per densità. Wikipedia: a temperatura costante la pressione non influisce sulla velocità del suono; la potenza sonora attraverso una superficie è P = A·p²/(ρc), l’impedenza z₀ = ρc. Tiwari: la trasmissione attraverso tre mezzi.",
+            "why": "Verifica come la pagina calcola il percorso attraverso l’aria: un decimo della pressione è un decimo dell’impedenza, al campanello 10·lg 0,1 = −10 dB e al vetro altri −10 dB, −20 dB in tutto. La pagina mostra −20,0005 dB; il vetro stesso e l’attenuazione su 10 cm fanno 0,0005 dB, è ammesso un millesimo.",
+            "step": "Nessuna fonte dà i 20 dB per ogni decimo. Vibrando con velocità v, il metallo spinge con p = z·v e cede P = A·p²/z = A·z·v², cioè z/z₀ dell’aria piena. Secondo i tre mezzi di Tiwari, per una parete sottile, il vetro lascia passare τ = 4·z·z₀/((z + z₀)² + (ω·M)²), per ω·M ≫ z₀ anch’esso proporzionale a z. Insieme (z/z₀)², e z scende come la pressione."
+          },
+          "hauksbee": {
+            "title": "La campana di Hauksbee: un terzo dell’aria, 10 iarde",
+            "setting": "Il campanello della pagina sulla gommapiuma, la campana svuotata fino a un terzo dell’aria, 33,8 kPa: fino a dove lo si sente.",
+            "reads": "Hauksbee 1705: senza aria aggiunta la campana si sentiva appena a 30 iarde; con un’atmosfera in più, a 60 iarde bene come prima a 30, con una seconda a 90 iarde. Wikipedia: la pressione sonora di un’onda sferica cala come 1/r.",
+            "why": "Verifica la legge della pagina su una misura: con il triplo dell’aria Hauksbee sentiva la sua campana tre volte più lontano, quindi con un terzo dell’aria un terzo più lontano: 30 iarde · 30/90 = 10 iarde = 9,144 m. La pagina sente il campanello fino a 9,144 m; la gommapiuma aggiunge lo 0,0016 %. Le sue distanze vanno a passi di 30 iarde; è ammesso mezzo passo a 90 iarde, il 17 %."
+          },
+          "glass": {
+            "title": "Il vetro con aria piena: 47,23 dB",
+            "setting": "La campana della pagina con aria piena: ciò che 6 mm di vetro trattengono del suono del campanello, colpiti ad angolo retto.",
+            "reads": "Tiwari, lezione 35: per una parete sottile tra mezzi uguali la perdita di trasmissione è TL = 10·lg(1 + (M·ω/(2ρ₁c₁))²), M = ρ₂·l, la legge di massa della parete flessibile. Hauksbee 1705: il vetro tra la campana e l’orecchio era un grande ostacolo al suo suono. Aria a 20 °C: 1,2041 kg/m³ e 343,2 m/s; vetro sodico-calcico per contenitori: 2,52 g/cm³.",
+            "why": "Verifica a mano il vetro della pagina con la legge di massa: M = 2520 kg/m³ · 6 mm = 15,12 kg/m², ω = 2π · 2000 Hz, M·ω/(2ρc) = 229,9, 10·lg(1 + 229,9²) = 47,23 dB. I valori arrotondati dell’aria fanno lo 0,002 %, è ammesso lo 0,01 %."
+          },
+          "free_path": {
+            "title": "Cammino libero medio con aria piena: 65,3 nm",
+            "setting": "La campana della pagina con aria piena, 101,325 kPa e 20 °C: quanto vola una molecola tra due urti.",
+            "reads": "Wikipedia: nell’aria a pressione ambiente sono da 64 a 68 nm; dalla viscosità ℓ = (μ/p)·√(π·R_s·T/2), con R_s = 287 J/(kg·K) per l’aria. La viscosità dell’aria è μ = 2,791·10⁻⁷·T^0,7355 Pa·s.",
+            "why": "Verifica il cammino libero medio della pagina con la tabella della fonte: la pagina calcola 65,3 nm, la tabella dà da 64 a 68 nm. Si confronta con il loro centro, 66 nm; è ammesso il loro intervallo, 2 nm per parte, il 3,0 %."
+          },
+          "transition": {
+            "title": "Dove l’aria smette di essere un continuo: 2,83 dB",
+            "setting": "La campana della pagina a 2,288 Pa, dove R = p/(μ·ω) scende a 10 per il suono di 2 kHz: l’attenuazione nell’aria sui 10 cm dal campanello al vetro.",
+            "reads": "ISO 9613-1: α = 8,686·f²·[1,84·10⁻¹¹·(p_a/p_r)⁻¹·(T/T₀)^½ + …] dB/m, con p_r = 101,325 kPa e T₀ = 293,15 K; la sua precisione vale fino a 10 Hz/Pa. Fischer e Marques: R = p₀/(μ₀·ω) è il parametro di rarefazione; tra R = 1 e 10 il calcolo del gas continuo attenua circa il 23 % di troppo.",
+            "why": "Verifica a mano l’attenuazione della pagina al suo limite: μ = 18,21 µPa·s, p = 10·μ·2π·2000 Hz = 2,288 Pa, α = 1,84·10⁻¹¹ · (101 325/2,288) · 2000² = 3,26 Np/m, su 10 cm 8,686 · 0,326 = 2,83 dB. La norma usa 8,686, la pagina 20/ln 10; ciò fa lo 0,0013 %, è ammesso lo 0,002 %. A 2000 Hz e 2,3 Pa la pagina è ben oltre i 10 Hz/Pa della norma; secondo Fischer e Marques lì il calcolo vale ancora entro circa un quarto."
+          },
+          "pad": {
+            "title": "Gommapiuma: −52,02 dB",
+            "setting": "Il campanello della pagina sulla gommapiuma, la campana svuotata fino a 1 Pa: ciò che esce ancora solo attraverso il supporto.",
+            "reads": "Wikipedia in tedesco: la funzione di amplificazione di un oscillatore a una massa eccitato alla base è α₄ = √((1 + 4D²η²)/((1 − η²)² + 4D²η²)), con lo smorzamento D e il rapporto η tra la frequenza di eccitazione e quella propria. Wikipedia in inglese: le piastre di elastomero e di sughero hanno frequenze proprie da 3 a 40 Hz.",
+            "why": "Verifica a mano il fondo della pagina: η = 2000/25 = 80, D = 0,1, α₄ = √(257/(6399² + 256)) = 0,002505, 20·lg α₄ = −52,02 dB. A 1 Pa l’aria porta 55 dB meno della gommapiuma; lo scarto è dello 0,00002 %, è ammesso lo 0,001 %."
+          }
+        }
+      },
+      "symbols": {
+        "vacuum_L": "livello fuori rispetto all’aria piena",
+        "vacuum_z": "impedenza dell’aria nella campana; z₀ con aria piena",
+        "vacuum_tau": "frazione che il vetro lascia passare; τ₀ con aria piena",
+        "vacuum_p": "pressione nella campana",
+        "vacuum_p0": "pressione dell’aria piena",
+        "vacuum_r": "fino a dove si sente il campanello",
+        "vacuum_r0": "fino a dove con aria piena: le 30 iarde di Hauksbee",
+        "vacuum_TL": "ciò che il vetro trattiene (perdita di trasmissione)",
+        "vacuum_M": "massa del vetro per metro quadrato",
+        "vacuum_omega": "pulsazione del suono",
+        "vacuum_rhoc": "impedenza dell’aria piena",
+        "vacuum_ell": "cammino libero medio",
+        "vacuum_mu": "viscosità dell’aria",
+        "vacuum_Rs": "costante specifica dell’aria",
+        "vacuum_T": "temperatura",
+        "vacuum_dL": "attenuazione sul percorso dal campanello al vetro",
+        "vacuum_pr": "pressione di riferimento della norma, 101 325 Pa",
+        "vacuum_f": "frequenza del suono",
+        "vacuum_d": "percorso dal campanello al vetro",
+        "vacuum_alpha4": "frazione dello scuotimento che la gommapiuma trasmette",
+        "vacuum_eta": "rapporto tra la frequenza del suono e quella propria",
+        "vacuum_D": "grado di smorzamento della gommapiuma"
+      }
+    }
+  }
+}

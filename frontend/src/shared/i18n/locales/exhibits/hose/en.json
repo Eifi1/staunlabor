@@ -1,0 +1,188 @@
+{
+  "experiments": {
+    "hose": {
+      "view": "A hose hangs from an arm over a pond; it bends to one side, and a jet of water spouts from its end into the pond.",
+      "at": {
+        "hangs": "A hose hangs from an arm over a pond, water spouting from its lower end. With little water its end swings slowly to and fro, almost like a pendulum.",
+        "flow": "Turn the water full on and it does not calm down: the hose starts to snake and in the end whips about wildly, the jet spraying in every direction.",
+        "here": "Here a garden hose 16 mm across inside hangs 1 m down. The slider sets the water in litres a minute."
+      },
+      "play": {
+        "title": "The hose over the pond",
+        "hint": "Choose how much water flows and give the hose a nudge. Does it calm down – or start to whip?",
+        "nudge": "Nudge",
+        "still": "Hold still",
+        "caption": "Dashed, the vertical under the clamp. The jet leaves the end in its direction and falls into the pond.",
+        "caption_flat": "Without gravity the hose swings as if on a smooth, level surface, seen here from above; the jet runs straight.",
+        "flow": "Water",
+        "flow_hint": "The water flows through the hose at {{speed}} m/s.",
+        "hangs": "The hose hangs still. Give it a nudge.",
+        "sways": "Without water it swings on: nothing in the model brakes it.",
+        "settles": "The water calms it: every swing dies away.",
+        "whips": "It whips: a swing grows by itself until the drawing caps it."
+      },
+      "verdict": {
+        "sways": "Without water the hose swings undamped: nothing in the model brakes it.",
+        "settles": "At {{flow}} L/min every swing dies away: the water calms the hose.",
+        "whips": "At {{flow}} L/min a swing grows by itself: the hose whips."
+      },
+      "figures": {
+        "speed": "Water's speed",
+        "push": "Push at the end",
+        "critical": "Whips from",
+        "hz": "Then swings at"
+      },
+      "argand": {
+        "label": "The hose's frequencies in the complex plane as the water rises: each mode a path, the chosen flow a dot.",
+        "hint": "Each of the hose's modes swings as e^(iωτ): Re ω is its frequency, Im ω its damping. With more water the ω move; where a mode's Im ω drops below naught, it grows.",
+        "re": "Re ω (frequency)",
+        "im": "Im ω (damping)",
+        "grows": "grows",
+        "crossing": "u_cr",
+        "mode": "Mode {{n}}",
+        "caption": "From the hose without water to a third past its limit, faint; strong up to the chosen flow. In Païdoussis's dimensionless units. Below the axis a mode grows; the ring marks where the first one crosses it."
+      },
+      "model": {
+        "intro": "The hose is computed as an elastic beam, clamped at the top and free below, with water flowing through it (Gregory and Païdoussis, 1966). It swings in one plane and bends only a little. Its sideways deflection, divided by its length, obeys this equation:",
+        "motion": "The first term is the bending stiffness. u²η″ is the water turned with the hose; at the free end it pushes along the hose's own direction, a follower force. 2√β·u·η̇′ is the Coriolis force of water in a hose that turns. The terms with γ are the weight below each point, which pulls the hanging hose straight.",
+        "numbers_intro": "Three numbers decide everything: how fast the water flows, how heavy it is beside the hose, and how hard its weight pulls against the stiffness.",
+        "numbers": "u is the water's speed in the hose's units, β the water's share of the mass, γ the weight against the bending stiffness, τ the time in the hose's units.",
+        "hose": "The hose here is a measured garden hose: 16 mm inside, 20 mm outside, its bending stiffness EI = 0.0634 N·m² (Guo and colleagues, 2021). Its own mass, 0.147 kg/m, follows from its wall at an assumed 1300 kg/m³ for soft PVC; the water in it weighs 0.201 kg/m. So β = 0.58, at 1 m γ = 53.8, and u is 1.78 times the speed in m/s.",
+        "push_intro": "The water leaves the end with its momentum and pushes the hose back, as a rocket's exhaust does:",
+        "push": "The push at the end always points along the hose. At 95 L/min it is 12.5 N, the weight of 1.27 kg.",
+        "omega_intro": "Every small motion of the hose is a sum of modes, each with a complex frequency ω:",
+        "omega": "Re ω is a mode's frequency, Im ω its damping. Where Im ω is positive, the mode dies away. Where it turns negative for one mode, at the speed u_cr, that mode grows by itself: the hose flutters.",
+        "found": "Without water the hanging hose swings slowly like a pendulum, 0.66 times a second (every 1.51 s; a pendulum 1 m long takes 2.01 s). A little water damps it: at 40 L/min a swing dies to 1/e in 0.30 s, fastest at 74 L/min. Just above 95 L/min, with the water at 7.89 m/s (u_cr = 14.04), the third mode grows, 3.66 times a second. Without gravity the hose would whip from 67 L/min. A shorter one needs more water, 139 L/min at 50 cm, a longer one less, 87 L/min at 1.20 m.",
+        "left_out": "Not in the model: wind pushing the hose, damping in the wall and by the air (so without water the hose swings forever), large bends (the computation holds for small slopes; when the hose whips, the drawing holds its swing instead of letting it grow without end), swinging in every direction instead of in one plane, a nozzle, swirl in the water, and the pressure that stretches a real hose. Eight modes are computed; twelve put u_cr 0.14 % lower."
+      },
+      "computed": {
+        "galerkin_intro": "The motion is built from the modes of a clamped beam without water:",
+        "modes": "The beam's modes: λ₁ = 1.8751, λ₂ = 4.6941 … are the roots of the frequency equation, found by halving; σⱼ follows from λⱼ.",
+        "galerkin": "Eight such modes, put in and projected on each, give eight coupled equations. B, C and D are integrals of the modes and their derivatives, by Gauss and Legendre's rule.",
+        "roots_intro": "With solutions like e^(sτ), an equation of degree 16 in s remains:",
+        "roots": "Its 16 roots are found by Durand and Kerner's iteration, the determinant evaluated at each guess. From the hose without water each root follows its mode in steps of at most 0.25 in u; where a root crosses the axis, the step is halved 41 times: u_cr.",
+        "loop": "The motion in the picture: the 16 first-order equations, stepped by Runge–Kutta, 0.002 in τ at a time. Past u_cr the linear equations would grow without end; so the drawing holds the hose's mean slope at 0.5 rad by scaling the whole state down: shape and rhythm stay. A nudge sets the end moving sideways at 0.5 m/s."
+      },
+      "symbols": {
+        "eta": "sideways deflection, over the length",
+        "xi": "place along the hose from the clamp, over the length",
+        "primes": "derivatives by ξ and by τ",
+        "u": "the water's speed in the hose's units",
+        "beta": "the water's share of the mass",
+        "gamma": "weight against bending stiffness",
+        "U": "the water's speed in the hose",
+        "L": "the hose's length below the clamp",
+        "M": "the water's mass per metre",
+        "m": "the empty hose's mass per metre",
+        "EI": "the hose's bending stiffness",
+        "g": "gravity",
+        "t": "time",
+        "tau": "time in the hose's units",
+        "F": "push at the end",
+        "rho": "the water's density, 1000",
+        "A": "inner cross-section",
+        "Q": "water per time",
+        "eta_hat": "the shape of a mode",
+        "omega": "complex frequency in the hose's units",
+        "u_cr": "u from which a mode grows",
+        "phi": "the clamped beam's j-th mode",
+        "lambda": "root of the frequency equation",
+        "sigma": "the mode's measure, from λⱼ",
+        "q": "the j-th mode's share of the motion",
+        "bcd": "integrals of the modes with their derivatives",
+        "Lambda": "diagonal of the λⱼ⁴, the modes' stiffness",
+        "s": "rate of a solution like e^(sτ)",
+        "K": "the matrix before q",
+        "I": "identity matrix"
+      },
+      "trick": {
+        "intro": "How fast a swing dies away (below naught) or grows (above), against the water: at first more water calms the hose, then it tips over.",
+        "rate": "Rate",
+        "flow": "Water",
+        "here": "here",
+        "crossing": "whips from",
+        "caption": "The slowest motion dying away, or the fastest growing, of the page's hose, per second.",
+        "coriolis": "Why calmer at first? Water flowing through a hose that turns has a Coriolis force pushing against the turn, and at the end the water carries swing away. That brakes every motion, the more the faster the water flows.",
+        "follower": "Why wild then? The push at the end always points along the hose, even when the end is tilted: a follower force, as on Beck's column. It puts work into the hose, and past u_cr it wins against the damping. The literature calls this the garden-hose instability."
+      },
+      "change": {
+        "title": "Change the hose",
+        "hint": "Longer, more weight hangs below each point; without gravity it swings as if on a smooth, level surface.",
+        "length": "Length below the clamp",
+        "length_hint": "Twice as long, eight times the γ.",
+        "gravity": "Gravity",
+        "gravity_hint": "Off: the hose swings in a horizontal plane, as with Gregory and Païdoussis.",
+        "never": "This hose whips at no flow the computation searches.",
+        "whips_from": "This hose whips from {{flow}} L/min.",
+        "u_per": "u per m/s",
+        "water": "Water per metre",
+        "wall": "Hose per metre"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hose": {
+          "root": {
+            "title": "The beam's first root: 1.8751",
+            "setting": "The page's hose, without water.",
+            "reads": "A clamped beam vibrates only where cosh(βL) · cos(βL) + 1 = 0. The first root lies at β₁L = 0.596864π.",
+            "why": "Checks the root the first mode starts from: the page meets the source to 3 · 10⁻⁷."
+          },
+          "second": {
+            "title": "The second root: 4.6941",
+            "setting": "The page's hose, without water.",
+            "reads": "The second root of the same equation lies at β₂L = 1.49418π.",
+            "why": "Checks the second mode, which joins in the flutter: to 3 · 10⁻⁶, within the source's six digits."
+          },
+          "frequency": {
+            "title": "Without water and gravity: 3.5160",
+            "setting": "The hose without water, gravity off.",
+            "reads": "A clamped beam's lowest natural frequency is ω₁ = 3.5160/L² · √(EI/μ); in the hose's units, 3.5160.",
+            "why": "Checks the eight modes, their integrals and the root search together: without water and gravity the slowest root must be λ₁². The page meets the source to 4 · 10⁻⁶."
+          },
+          "beck": {
+            "title": "Water without mass: Beck's column, 20.05",
+            "setting": "Gravity off, 70 L/min, just above this hose's limit. The case itself computes water without mass, β = 0.",
+            "reads": "With β = 0 the hose is a clamped column with a follower force at its end, Beck's column. It stays stable while p = PL²/EI is below about 20.05.",
+            "why": "Checks the follower force alone, without the damping Coriolis force: u_cr² meets 20.05 to 1 · 10⁻⁵ (u_cr = 4.478)."
+          },
+          "hanging": {
+            "title": "The literature's hanging pipe: u_cr = 6.109",
+            "setting": "The hose 71 cm long: so it has nearly the source's γ = 18.9 (19.3; its β is 0.58, not 0.142); 110 L/min, just above its limit.",
+            "reads": "For a hanging pipe with β = 0.142 and γ = 18.9, a computation with three, four and five functions gives u_cr = 6.175, 6.1425 and 6.1225.",
+            "why": "Checks gravity, the Coriolis force and the follower force together: the page finds 6.109, 0.22 % below the value with five functions, less than that value's own last step of 0.33 %."
+          },
+          "thrust": {
+            "title": "The push at the end: 12.5 N",
+            "setting": "95 L/min through the 16 mm hose.",
+            "reads": "A rocket is driven by its exhaust's momentum: thrust = the exhaust's speed times the mass expelled per time.",
+            "why": "Checks the units between litres a minute, cross-section and speed.",
+            "step": "Q = 95 L/min = 1.583 · 10⁻³ m³/s and A = π · (8 mm)² = 2.011 · 10⁻⁴ m², so U = Q/A = 7.875 m/s. Expelled are ρQ = 1.583 kg/s, and F = U · ρQ = ρAU² = 12.47 N."
+          }
+        }
+      },
+      "symbols": {
+        "hose_lambda": "root of the clamped beam's frequency equation, times the length",
+        "hose_omega1": "the beam's lowest natural frequency",
+        "hose_L": "the hose's length",
+        "hose_EI": "bending stiffness",
+        "hose_mu": "mass per metre",
+        "hose_beta": "the water's share of the mass per metre",
+        "hose_gamma": "weight against bending stiffness",
+        "hose_eta": "sideways deflection over the length",
+        "hose_xi": "place along the hose from the clamp, over the length",
+        "hose_u": "the water's speed in the hose's units",
+        "hose_ucr": "u from which a mode grows",
+        "hose_p": "follower force in the column's units",
+        "hose_P": "follower force at the end",
+        "hose_T": "thrust",
+        "hose_v": "speed of the water leaving",
+        "hose_dmdt": "mass expelled per time",
+        "hose_U": "the water's speed in the hose",
+        "hose_Q": "water per time",
+        "hose_A": "inner cross-section",
+        "hose_rho": "the water's density"
+      }
+    }
+  }
+}

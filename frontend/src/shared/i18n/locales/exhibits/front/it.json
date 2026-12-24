@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "front": {
+      "at": {
+        "tank": "Una lunga vasca piena d’aria: fredda da un lato, calda dall’altro, resa visibile con la nebbia, e in mezzo una paratia. Sollevandola, l’aria fredda striscia sul fondo sotto quella calda, mentre la nebbia calda sale sopra l’aria fredda e scorre lungo il soffitto nella direzione opposta.",
+        "weather": "Nel tempo atmosferico comincia allo stesso modo, solo a chilometri di altezza. L’aria fredda solleva quella calda; l’aria calda si raffredda salendo e, se è abbastanza umida, il suo vapore acqueo diventa una nuvola."
+      },
+      "play": {
+        "title": "La vasca",
+        "hint": "Scegliete la vasca o il tempo atmosferico, la differenza di temperatura e il punto di rugiada dell’aria calda. Poi sollevate la paratia.",
+        "scale": "Scala",
+        "scales": {
+          "tank": "Vasca (alta 50 cm)",
+          "weather": "Tempo atmosferico (alto 2 km)"
+        },
+        "contrast": "L’aria fredda è più fredda di",
+        "contrast_hint": "La differenza di temperatura tra le due masse d’aria; l’aria calda mantiene la sua temperatura.",
+        "dew": "Punto di rugiada dell’aria calda",
+        "dew_hint": "Più il punto di rugiada è vicino alla temperatura dell’aria, più l’aria è umida. Raffreddata fino al punto di rugiada, è satura.",
+        "ready": "La paratia separa l’aria fredda da quella calda. Avviate e si solleverà.",
+        "running": "In moto da {{time}}: ogni fronte è a {{distance}} dalla paratia.",
+        "done": "Dopo {{time}} entrambi i fronti raggiungono le pareti, a {{speed}} km/h. Qui finisce il modello.",
+        "cloud_yes": "L’aria dal suolo viene sollevata fino a {{lift}}, sopra la sua base delle nubi a {{base}}: si forma una nuvola.",
+        "cloud_no": "L’aria dal suolo viene sollevata solo fino a {{lift}}; la sua base delle nubi è a {{base}}: nessuna nuvola.",
+        "restart": "Abbassare la paratia",
+        "view": "La vasca vista di lato, {{time}} dopo aver sollevato la paratia: in basso aria fredda a {{cold}} °C, in alto aria calda a {{warm}} °C, ogni fronte a {{distance}} dalla paratia",
+        "caption": "Una vasca alta {{depth}} e quattro volte più lunga, aria fredda a {{cold}} °C accanto ad aria calda a {{warm}} °C. Punteggiata: l’aria che stava sul fondo davanti al fronte freddo; tratteggiata: la sua base delle nubi, se cade nella vasca. La forma delle teste è disegnata, non calcolata; l’orologio va accelerato.",
+        "gate": "paratia",
+        "cold": "fredda, {{cold}} °C",
+        "warm": "calda, {{warm}} °C",
+        "length": "lunga {{length}}",
+        "base_label": "base delle nubi"
+      },
+      "figures": {
+        "time": "Tempo da quando si è sollevata la paratia",
+        "distance": "Percorso di ogni fronte",
+        "base": "Base delle nubi",
+        "lift": "Sommità dell’aria fredda",
+        "speed": "Velocità dei fronti"
+      },
+      "chart": {
+        "way": "Percorso del fronte",
+        "time": "Tempo",
+        "wall": "Parete",
+        "temperature": "Temperatura dell’aria sollevata",
+        "dew": "il suo punto di rugiada",
+        "degrees": "Temperatura",
+        "height": "Altezza",
+        "base": "Base delle nubi",
+        "lift": "Sommità dell’aria fredda"
+      },
+      "change": {
+        "title": "Impostare con precisione vasca e aria",
+        "hint": "Scegliete liberamente la profondità della vasca e la temperatura dell’aria calda.",
+        "depth": "Profondità della vasca",
+        "depth_hint": "Da 10 cm a 5 km; la vasca è quattro volte più lunga che profonda.",
+        "warm": "Temperatura dell’aria calda",
+        "warm_hint": "Il punto di rugiada mantiene la sua distanza dalla temperatura dell’aria.",
+        "gprime": "Gravità ridotta g′",
+        "kmh": "Velocità in km/h",
+        "length": "Lunghezza della vasca",
+        "wall": "Tempo fino alle pareti"
+      },
+      "model": {
+        "intro": "Si calcola uno scambio di due masse d’aria in un canale: una vasca profonda H e quattro volte più lunga, la paratia nel mezzo, l’aria ferma da entrambe le parti.",
+        "buoyancy": "A pari pressione, la densità dell’aria è inversamente proporzionale alla sua temperatura assoluta. La differenza delle due densità divisa per la loro media è quindi esattamente la differenza di temperatura divisa per la temperatura assoluta media: 8 K su 289,15 K danno g′ = 0,271 m/s².",
+        "speed": "Senza perdite è possibile un solo flusso: l’aria fredda riempie metà della profondità e corre sul fondo sotto quella calda con U = ½·√(g′H) (Benjamin, 1968). L’aria calda scorre altrettanto veloce in senso opposto lungo il soffitto.",
+        "place": "Entrambi i fronti avanzano a velocità costante finché raggiungono le pareti dopo 2H/U; lì finisce il modello. Con 2 km di profondità e 8 K sono 11,65 m/s o 41,9 km/h, e 343 s, 5,7 min, fino alle pareti a 4 km dalla paratia; nella vasca di 50 cm 18 cm/s e 5,4 s.",
+        "lift": "L’aria che stava sul fondo davanti al fronte freddo viene sollevata sopra la sua testa fino alla sommità dell’aria fredda, a metà profondità: 1000 m con 2 km di profondità.",
+        "dry": "Salendo, l’aria si espande e si raffredda senza cedere calore, finché non è satura: di g/c_p = 9,77 K per chilometro, con c_p = 1003,5 J/(kg·K) per l’aria secca.",
+        "dew": "Anche il suo punto di rugiada scende salendo, perché scende la pressione, ma solo di circa 1,8 K per chilometro.",
+        "base": "Dove temperatura e punto di rugiada si incontrano, l’aria è satura e il suo vapore acqueo condensa: la base delle nubi, 125,4 m per ogni grado tra temperatura e punto di rugiada al suolo. Se si trova sotto la sommità dell’aria fredda, si forma una nuvola."
+      },
+      "symbols": {
+        "gprime": "gravità ridotta: con quanta forza l’aria fredda spinge verso il basso",
+        "g": "accelerazione di gravità, 9,80665 m/s²",
+        "rho": "densità dell’aria fredda e di quella calda",
+        "rho_mean": "media delle due densità",
+        "dT": "differenza di temperatura tra le due masse d’aria",
+        "T_mean": "temperatura assoluta media delle due",
+        "U": "velocità dei fronti",
+        "H": "profondità della vasca",
+        "x": "percorso di ogni fronte dalla paratia",
+        "t": "tempo da quando si è sollevata la paratia",
+        "T_z": "temperatura dell’aria sollevata all’altezza z",
+        "T": "la sua temperatura al suolo",
+        "z": "altezza dal suolo",
+        "Gamma_d": "gradiente adiabatico secco",
+        "c_p": "calore specifico dell’aria secca a pressione costante",
+        "Td_z": "punto di rugiada dell’aria sollevata all’altezza z",
+        "T_d": "il suo punto di rugiada al suolo",
+        "Gamma_tau": "quanto rapidamente scende il punto di rugiada quando l’aria sale, circa 1,8 K/km",
+        "z_B": "base delle nubi: l’altezza alla quale l’aria sollevata è satura"
+      },
+      "sweet": {
+        "speed": "Il trucco della velocità: cresce con la radice quadrata della differenza di temperatura e della profondità. Quattro volte più profondo, due volte più veloce. Nella vasca di 50 cm il fronte striscia quindi a 18 cm/s, mentre in un’aria alta 2 km lo stesso fronte corre a 41,9 km/h.",
+        "cloud": "Il trucco della nuvola: l’aria fredda deve sollevare quella calda solo fino alla sua base delle nubi. A 20 °C con un punto di rugiada di 15 °C si trova a 627 m, sotto la sommità dell’aria fredda a 1000 m: una nuvola. Con un punto di rugiada di 12 °C sarebbe a 1003 m, appena sopra: nessuna nuvola. Qui si forma una nuvola finché il punto di rugiada è meno di 7,97 K sotto la temperatura dell’aria.",
+        "tank": "Nella vasca il sollevamento non basta mai: l’aria fredda solleva quella calda di 25 cm, e questo la raffredda di 0,0024 K. Per questo nella vasca l’aria calda si rende visibile con la nebbia; una nuvola ha bisogno dell’altezza del tempo atmosferico.",
+        "chart_hint": "Temperatura e punto di rugiada dell’aria dal suolo, sollevata, in funzione dell’altezza, per la vostra impostazione. Dove le linee si incrociano si trova la base delle nubi; sopra l’aria sarebbe soprassatura e condensa, e il modello non la segue oltre."
+      },
+      "computed": {
+        "system": "Qui nulla viene calcolato passo dopo passo nel tempo. Il percorso di ogni fronte è x = U·t fino alle pareti, la base delle nubi una formula; l’orologio della pagina va accelerato, così i fronti raggiungono le pareti in pochi secondi, e il tempo indicato è quello vero.",
+        "data": "La gravità è quella normale, 9,80665 m/s²; il calore specifico dell’aria secca, 1003,5 J/(kg·K), e la discesa del punto di rugiada, circa 1,8 K/km, vengono da Wikipedia. Le densità seguono dalla legge dei gas: a pari pressione, la densità va come 1/T.",
+        "check": "I test della pagina ricalcolano la gravità ridotta dalle densità delle due masse d’aria e verificano che temperatura e punto di rugiada dell’aria sollevata si incontrino esattamente alla base delle nubi. Il calcolo avviene nel vostro browser, con le stesse formule del motore della pagina.",
+        "left_out": "Omesso: la lieve pendenza dei fronti reali – un fronte caldo sale di circa 1 su 200, il fronte del modello è ripido; la rotazione della Terra, che guida i fronti reali; il mescolamento all’interfaccia, che negli esperimenti frena la corrente di qualche percento; il coperchio – l’aria reale non ne ha sopra il fronte; la forma delle teste, che il disegno solo accenna; quanto è umida l’aria calda sopra il suolo – si segue solo l’aria dal suolo; il calore liberato dalla condensazione, per cui l’aria nella nuvola si raffredda più lentamente; quanto diventa spessa la nuvola; e ciò che accade quando i fronti raggiungono le pareti."
+      }
+    },
+    "checks": {
+      "cases": {
+        "front": {
+          "froude": {
+            "title": "Il fronte di Benjamin: veloce la metà dell’onda",
+            "setting": "Il tempo atmosferico della pagina: un canale profondo 2 km, aria calda a 20 °C accanto ad aria fredda a 12 °C.",
+            "reads": "Politis e Priede: nello scambio su tutta la profondità i fronti avanzano con numero di Froude 1/2, misurato in C = √(2Hg·(ρ_k − ρ_w)/(ρ_k + ρ_w)); la soluzione conserva massa, quantità di moto ed energia. Benjamin: senza dissipazione l’interfaccia sta a metà altezza. Le densità dalla legge dei gas, ρ = p/(R·T).",
+            "why": "Verifica il fattore ½ e la gravità ridotta: a pari pressione la differenza delle densità sulla loro media è esattamente ΔT/T̄, quindi la pagina dà esattamente 0,5. Shin, Dalziel e Linden trovano le correnti reali più lente di qualche percento, per il mescolamento."
+          },
+          "minute": {
+            "title": "Il fronte dopo un minuto",
+            "setting": "Il tempo atmosferico della pagina, l’orologio un minuto dopo aver sollevato la paratia.",
+            "reads": "Politis e Priede: il fronte avanza a ½·C, C = √(2Hg·(ρ_k − ρ_w)/(ρ_k + ρ_w)); le densità dalla legge dei gas.",
+            "why": "Verifica il percorso che la pagina mostra: 698,8 m dopo 60 s.",
+            "step": "Un passo dalle fonti: il fronte avanza a velocità costante, quindi il suo percorso dopo il tempo t è ½·C·t."
+          },
+          "lapse": {
+            "title": "Il gradiente adiabatico secco",
+            "setting": "Aria che sale senza essere satura.",
+            "reads": "Wikipedia: Γ_d = −dT/dz = g/c_p = 9,8 °C/km, con c_p = 1003,5 J/(kg·K) per l’aria secca.",
+            "why": "Verifica quanto velocemente si raffredda l’aria sollevata nella pagina: 9,772 K/km, lo 0,28 % sotto il 9,8 arrotondato."
+          },
+          "espy": {
+            "title": "125 m per grado",
+            "setting": "Aria calda a 20 °C con un punto di rugiada di 16 °C, 4 K più in basso.",
+            "reads": "Espy (secondo Wikipedia): h_LCL = (T − T_d)/(Γ_d − Γ_dew) = 125·(T − T_d), con Γ_d di circa 9,8 K/km e Γ_dew di circa 1,8 K/km; precisa a circa l’1 %.",
+            "why": "Verifica la base delle nubi della pagina: 501,7 m per 4 K, 125,43 m per grado, lo 0,35 % sopra i 125 di Espy."
+          },
+          "lawrence": {
+            "title": "La particella sollevata di Lawrence",
+            "setting": "Aria a 15 °C con l’80 % di umidità relativa, il suo punto di rugiada secondo la formula di Magnus 11,58 °C.",
+            "reads": "Lawrence (2005), tabella 3: una particella a 15 °C e 80 % a 1013 hPa, sollevata passo dopo passo, è satura a 429,3 m. Il punto di rugiada lo dà la formula di Magnus con b = 17,625 e c = 243,04 °C.",
+            "why": "Verifica la base delle nubi con un calcolo più esatto della regola pratica: la pagina dà 429,30 m, i 125 m per grado di Espy darebbero 427,8 m."
+          }
+        }
+      },
+      "symbols": {
+        "front_U": "velocità dei fronti",
+        "front_C": "scala di velocità di Politis e Priede",
+        "front_H": "profondità del canale",
+        "front_rho": "densità dell’aria fredda (k) e di quella calda (w)",
+        "front_p": "pressione dell’aria, uguale per entrambe",
+        "front_R": "costante specifica dei gas dell’aria secca",
+        "front_T": "temperatura assoluta dell’aria",
+        "front_x": "percorso del fronte dalla paratia",
+        "front_t": "tempo da quando si è sollevata la paratia",
+        "front_Gamma_d": "gradiente adiabatico secco",
+        "front_cp": "calore specifico dell’aria secca a pressione costante",
+        "front_h": "base delle nubi, il livello di condensazione per sollevamento",
+        "front_Tair": "temperatura dell’aria al suolo",
+        "front_Td": "punto di rugiada al suolo",
+        "front_Gamma_dew": "quanto rapidamente scende il punto di rugiada quando l’aria sale",
+        "front_RH": "umidità relativa",
+        "front_gamma": "grandezza ausiliaria della formula di Magnus",
+        "front_bc": "le costanti di Magnus, 17,625 e 243,04 °C"
+      }
+    }
+  }
+}

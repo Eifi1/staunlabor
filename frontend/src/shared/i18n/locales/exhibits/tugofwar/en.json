@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "tugofwar": {
+      "at": {
+        "ice": "Two people face each other on the ice, holding a rope. One hauls it in hand over hand, the other only holds on to it. Who slides?",
+        "page": "Here the person on the left weighs 40 kg and the one on the right 80 kg, with 9 m of rope between them. You choose who pulls and how hard, how heavy the two are and what they stand on: ice without any friction, skates, shoes on ice or shoes on wood."
+      },
+      "view_ice": "Two people with a rope between them, below the ground the equal pull at both ends, with their common centre of mass and how far each has slid",
+      "view_way": "Where the two are over time until they meet; dashed, their common centre of mass",
+      "view_spot": "The meeting spot against the strength of the pull: without friction always at 6 m, with friction further from the lighter one",
+      "scene": {
+        "center": "common centre of mass",
+        "way": "slid: {{way}}"
+      },
+      "floors": {
+        "smooth": "ice without friction",
+        "skates": "skates on ice",
+        "shoes_ice": "shoes on ice",
+        "wood": "shoes on wood"
+      },
+      "chart": {
+        "axis_place": "place, m from the left start",
+        "axis_time": "time up to {{s}} s",
+        "caption": "Where the two are until they meet; dashed, their common centre of mass. If nobody slides, the lines stay level."
+      },
+      "spot": {
+        "axis_place": "meeting spot, m from the lighter",
+        "axis_pull": "pull up to {{n}} N",
+        "caption": "Where 40 kg and 80 kg meet over 9 m of rope. Without friction always at 6 m. With friction the spot lies further from the lighter one and moves towards 6 m for a hard pull; at a gentle pull only the lighter one slides, all 9 m."
+      },
+      "play": {
+        "title": "Pull the two together",
+        "hint": "The left one pulls, the right one only holds on. Guess where the two will meet, then start. Next, let the right one pull. And finally put both on wood.",
+        "hauler": "Who hauls in the rope?",
+        "haulers": {
+          "left": "Left",
+          "both": "Both",
+          "right": "Right"
+        },
+        "pull": "Pull in the rope",
+        "pull_hint": "Acts equally hard at both ends. Even someone who only holds on has to hold that hard.",
+        "slip": "Pull until someone slides",
+        "left_kg": "Mass on the left",
+        "right_kg": "Mass on the right",
+        "floor_left": "Under the left one’s feet",
+        "floor_right": "Under the right one’s feet",
+        "gap": "Rope between the two",
+        "caption": "The arrows below the ground are the pull on each person: always equally long. Whoever hauls rope in has it coiled behind.",
+        "status": {
+          "ready_left": "The left one pulls with {{pull}} N, the right one only holds on. Where will they meet?",
+          "ready_both": "Both haul in rope, the pull in the rope is {{pull}} N. Where will they meet?",
+          "ready_right": "The right one pulls with {{pull}} N, the left one only holds on. Where will they meet?",
+          "slide_both": "Both slide towards each other.",
+          "slide_left": "Only the left one slides; on the right the feet hold.",
+          "slide_right": "Only the right one slides; on the left the feet hold.",
+          "met_smooth": "The left one slid {{left}} m, the right one {{right}} m. They meet at their common centre of mass, and that has not moved.",
+          "met_ground": "The left one slid {{left}} m, the right one {{right}} m. At the start their common centre of mass was {{center}} m from the left place.",
+          "met_left": "The left one slid all {{gap}} m; on the right the feet held.",
+          "met_right": "The right one slid all {{gap}} m; on the left the feet held.",
+          "stuck": "At {{pull}} N nobody slides: on the left the feet hold up to {{hold_left}} N, on the right up to {{hold_right}} N."
+        },
+        "tiles": {
+          "time": "Time until they meet",
+          "center": "Centre of mass at the start, from the left",
+          "speed_left": "Speed on the left as they meet",
+          "speed_right": "Speed on the right as they meet",
+          "energy_left": "Kinetic energy on the left",
+          "energy_right": "Kinetic energy on the right",
+          "work_left": "Work of the left hands",
+          "work_right": "Work of the right hands",
+          "heat": "Turned to heat by friction",
+          "hold_left": "Left feet hold up to",
+          "hold_right": "Right feet hold up to"
+        }
+      },
+      "model": {
+        "intro": "A light rope pulls equally hard at both ends, whoever hauls it in. Someone who only holds on has to hold it as hard as the other one pulls.",
+        "force": "The same force acts on both. Someone half as heavy therefore gathers speed twice as fast.",
+        "meet": "The ways gone are in inverse proportion to the masses. The meeting spot is the common centre of mass; the force does not appear in the formula.",
+        "meet_numbers": "With 40 kg and 80 kg and 9 m of rope that is 6 m for the lighter and 3 m for the heavier person. At 40 N it takes 3.5 s, and in the end they go at 3.46 and 1.73 m/s. Pulling four times as hard halves the time to 1.7 s; the spot stays.",
+        "rocket_link": "Forces between the parts do not shift the common centre of mass. How to get going all the same, by throwing something backwards, is shown by",
+        "energy": "Force times the rope hauled in is the work of the hands. On ice without friction all of it becomes motion, and the lighter person gets the larger share.",
+        "energy_numbers": "40 N times 9 m is 360 J: 240 J for the 40 kg, 120 J for the 80 kg. Here it matters who pulls: if only one person hauls in the rope, that person’s hands do all 360 J, for the other one’s motion too.",
+        "cannon_link": "In a collision, too, the light one can carry off much of the energy, as is seen with",
+        "hold": "The pull may be this strong at most for the feet to hold. The heavier someone is and the better the ground grips, the more they withstand.",
+        "hold_numbers": "On wood the feet of 40 kg hold up to 353 N, those of 80 kg up to 706 N. Up to 353 N nothing happens. A slightly stronger pull and the lighter person slides, while the heavier one stays put.",
+        "slide": "Once someone slides, the ground still brakes, but less.",
+        "slide_numbers": "On skates and at 40 N the two meet at 6.5 instead of 6 m, because the ground brakes the heavier person more. At 400 N it is only 6.04 m. Between 16 and 31 N only the lighter one slides, below that nobody.",
+        "table": "The coefficients of friction are approximate values from a textbook’s table (OpenStax), first static, then sliding: steel on ice 0.04 and 0.02, shoes on ice 0.1 and 0.05, shoes on wood 0.9 and 0.7. Ice without any friction exists only in the model."
+      },
+      "symbols": {
+        "m": "masses of the two",
+        "m1": "mass of one person",
+        "a": "how fast the two gather speed",
+        "a1": "how fast the person gathers speed",
+        "F": "pull in the rope",
+        "s1": "way the first person goes until they meet",
+        "D": "rope between the two at the start",
+        "E": "kinetic energies as they meet",
+        "mus": "coefficient of static friction: how firmly the ground holds",
+        "muk": "coefficient of sliding friction: how much the ground brakes someone who slides",
+        "g": "acceleration of free fall",
+        "T": "time until they meet"
+      },
+      "computed": {
+        "closed": "The pull stays the same from beginning to end, so both gather speed evenly. That needs no time steps: place and speed follow straight from the formulas for every moment. The picture runs as fast as in reality.",
+        "time": "Together the two have the whole rope to cover; from that follows the time, and from the time how far each goes.",
+        "left_out": "Left out are the rope’s weight and stretch, the air, pulling in jerks or at a slant, and that people can fall over. Each person is a point where the hands hold the rope.",
+        "real": "A real tug of war is more: the teams brace themselves at a slant, and whoever wins walks backwards. In a classroom experiment of 2020 the pull in the rope typically fell as one side gained the upper hand. Whoever makes the others lose their balance takes away their force."
+      },
+      "sweet": {
+        "trick": "Both get pulled. The rope pulls equally hard on the left and on the right, and on smooth ice nothing holds anyone back. So whoever pulls the other is always pulled along too.",
+        "spot": "That is why the meeting spot is always the same too: the common centre of mass, where a seesaw carrying the two would balance. Only a force from outside could shift it. A harder pull brings the two together sooner, but not elsewhere.",
+        "ground": "On solid ground there is such a force from outside: it holds the feet. So in this model a tug of war is decided not by who pulls harder on the rope but by whose feet hold better. That is how 40 kg on wood draw in 80 kg wearing shoes on ice, at 100 N in 4.9 s."
+      }
+    },
+    "checks": {
+      "cases": {
+        "tugofwar": {
+          "meet": {
+            "title": "Where 58 kg and 78 kg meet: 4.6 m",
+            "setting": "58 kg and 78 kg, 8 m of rope, ice without friction.",
+            "reads": "How far the left person slides until they meet.",
+            "why": "Checks the meeting spot against an exercise from physics lessons. It is rounded to a tenth of a metre, which is the tolerance."
+          },
+          "waist": {
+            "title": "Only one pulls: in the middle all the same",
+            "setting": "Twice 60 kg, 6 m of rope, only the left one pulls.",
+            "reads": "How far the left person slides until they meet.",
+            "why": "Checks that who pulls has no influence on the meeting spot. The exercise asks exactly this.",
+            "step": "If both pull, each slides 3 m according to the exercise. If only one pulls, the rope acts on the other just as hard by Newton’s third law. Nothing changes in the forces, so nothing in the ways gone: 6 m / 2 = 3 m."
+          },
+          "speeds": {
+            "title": "90 kg go two thirds as fast as 60 kg",
+            "setting": "60 kg and 90 kg, 20 m of rope, ice without friction.",
+            "reads": "The speed on the right divided by the speed on the left as they meet.",
+            "why": "Checks that the speeds are in inverse proportion to the masses.",
+            "step": "Both start from rest, and mass times speed grows equally for both: 60 kg · v₁ = 90 kg · v₂. Hence v₂/v₁ = 60/90 = 0.667."
+          },
+          "energies": {
+            "title": "Twice the mass, half the energy",
+            "setting": "40 kg and 80 kg, ice without friction.",
+            "reads": "The kinetic energy on the right divided by that on the left.",
+            "why": "Checks how the energy is shared against what holds for a gun’s recoil. There, too, both parts get the same momentum."
+          },
+          "grip": {
+            "title": "Shoes on wood hold 80 kg up to 706 N",
+            "setting": "40 kg and 80 kg in shoes on wood, pull 600 N.",
+            "reads": "The strongest pull the feet on the right withstand.",
+            "why": "Checks how much the ground holds, with a textbook’s coefficient of static friction.",
+            "step": "Coefficient of static friction times weight: 0.9 · 80 kg · 9.80665 m/s² = 706 N."
+          },
+          "shoes": {
+            "title": "40 kg on wood draw in 80 kg on ice: 4.9 s",
+            "setting": "On the left 40 kg on wood, on the right 80 kg in shoes on ice, 9 m of rope, pull 100 N.",
+            "reads": "The time until the right person reaches the left one.",
+            "why": "Checks that the ground decides: the lighter person stays put, the heavier one slides.",
+            "step": "On the left the ground holds up to 353 N, on the right only up to 78 N. Of the 100 N, friction takes 0.05 · 80 kg · 9.80665 m/s² = 39.2 N during the slide. The rest accelerates 80 kg at 0.76 m/s², and 9 m then take √(2 · 9 m / 0.76 m/s²) = 4.87 s."
+          }
+        }
+      },
+      "symbols": {
+        "tugofwar_s1": "way the first person goes until they meet",
+        "tugofwar_D": "rope between the two at the start",
+        "tugofwar_m": "masses of the two",
+        "tugofwar_F": "pull in the rope",
+        "tugofwar_g": "acceleration of free fall",
+        "tugofwar_T": "time until they meet",
+        "tugofwar_mus": "coefficient of static friction: how firmly the ground holds",
+        "tugofwar_muk": "coefficient of sliding friction: how much the ground brakes someone who slides",
+        "tugofwar_v": "speeds of the two as they meet",
+        "tugofwar_E": "kinetic energies as they meet",
+        "tugofwar_Fmax": "strongest pull the feet withstand",
+        "tugofwar_a2": "how fast the right person gathers speed"
+      }
+    }
+  }
+}

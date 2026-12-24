@@ -1,0 +1,197 @@
+{
+  "experiments": {
+    "hanoi": {
+      "at": {
+        "tower": "Su una tavola stanno tre aste. Su quella di sinistra sono infilati cinque dischi forati, per grandezza, il più grande in basso: una torre.",
+        "least": "Tutta la torre deve passare su un’altra asta, un disco alla volta, e mai un disco più grande può stare su uno più piccolo. Si può fare in 31 mosse, non in meno.",
+        "legend": "Édouard Lucas pubblicò il gioco nel 1883 con otto dischi e gli inventò una leggenda: in un tempio di Benares dei bramini spostavano una torre di 64 dischi d’oro, e quando avessero finito, il mondo sarebbe finito."
+      },
+      "view_scene": "Le tre aste con i dischi",
+      "view_counter": "La via più breve come contatore, in binario e nel codice Gray",
+      "view_chart": "Il tempo della via più breve rispetto al numero di dischi",
+      "view_trick": "La via più breve in tre parti",
+      "peg": "Asta {{peg}}, {{discs}} dischi",
+      "play": {
+        "title": "Spostare la torre",
+        "hint": "Tocchi un’asta e il suo disco in cima si solleva; poi tocchi l’asta dove deve andare. Oppure trascini il disco. La riproduzione mostra la via più breve dalla posizione in cui si trova la torre.",
+        "step": "Una mossa",
+        "caption": "La tavola vista di fronte, le aste A, B e C; il disco più piccolo è il numero 1. In alto a sinistra le mosse fatte e il minimo dalla partenza.",
+        "counter": "Mosse {{made}} · almeno {{least}}",
+        "discs": "Dischi",
+        "discs_hint": "L’oggetto esposto ne ha 5, il gioco di Lucas del 1883 ne aveva 8. Un nuovo numero rimette la torre sull’asta A.",
+        "tempo": "Velocità di riproduzione",
+        "tempo_unit": "mosse/s",
+        "tempo_hint": "Quante mosse della via più breve passano al secondo.",
+        "made_tile": "Mosse fatte",
+        "least_tile": "Minimo, dalla partenza",
+        "left_tile": "Ancora almeno",
+        "left_note": "fino all’asta {{peg}}",
+        "positions_tile": "Posizioni",
+        "status": {
+          "start": "Tocchi un’asta per sollevare il suo disco in cima.",
+          "empty": "Sull’asta {{peg}} non c’è nessun disco.",
+          "larger": "Il disco {{disc}} non può andare sul disco {{under}}: mai uno più grande su uno più piccolo.",
+          "lifted": "Il disco {{disc}} è sollevato. Su quale asta deve andare?",
+          "watching": "La via più breve scorre: ancora {{left}} mosse fino all’asta {{peg}}.",
+          "on_way": "Sulla via più breve: mossa {{step}} di {{least}}, ancora {{left}} fino all’asta {{peg}}.",
+          "off_way": "Fuori dalla via più breve: ancora almeno {{left}} mosse fino all’asta {{peg}}.",
+          "solved_least": "Fatto in {{made}} mosse: sulla via più breve, e c’è solo questa.",
+          "solved_more": "La torre è sull’asta {{peg}} dopo {{made}} mosse; la via più breve dalla partenza ne richiede {{least}}.",
+          "solved": "La torre è sull’asta {{peg}} dopo {{made}} mosse."
+        }
+      },
+      "counter": {
+        "binary": "binario",
+        "gray": "Gray",
+        "step": "Passo {{step}} di {{least}} della via più breve",
+        "off": "Fuori dalla via più breve: nessun passo",
+        "caption": "La via più breve come contatore: il passo a cui è la torre, in binario e nel codice Gray, una casella per disco, il più grande a sinistra. Cerchiato è il disco che sposta la prossima mossa: in binario il suo 0 diventa 1 e ogni 1 alla sua destra diventa 0; nel codice Gray cambia solo il suo bit."
+      },
+      "count": {
+        "title": "Quanto dura una torre più alta?",
+        "hint": "Una mossa al secondo, senza errori né pause.",
+        "discs": "Dischi",
+        "discs_hint": "5 nell’oggetto esposto, 8 nel gioco di Lucas, 64 nella leggenda.",
+        "status": "Dischi: {{n}}. Mosse: {{moves}}. A una mossa al secondo: {{time}}.",
+        "units": {
+          "seconds": "s",
+          "minutes": "min",
+          "hours": "h",
+          "days": "giorni",
+          "years": "anni",
+          "billion_years": "miliardi di anni"
+        },
+        "beyond": {
+          "minute": "Più di un minuto.",
+          "hour": "Più di un’ora.",
+          "day": "Più di un giorno.",
+          "year": "Più di un anno.",
+          "universe": "È {{times}} volte l’età dell’universo."
+        }
+      },
+      "chart": {
+        "caption": "Il tempo della via più breve a una mossa al secondo, su una scala in potenze di dieci: una retta, perché ogni disco lo raddoppia. Tratteggiati un minuto, un’ora, un giorno, un anno e l’età dell’universo, ciascuno con la prima torre che dura di più; il punto è la torre scelta.",
+        "minute": "1 minuto: da {{discs}} dischi",
+        "hour": "1 ora: da {{discs}}",
+        "day": "1 giorno: da {{discs}}",
+        "year": "1 anno: da {{discs}}",
+        "universe": "Età dell’universo: da {{discs}}",
+        "axis_discs": "Dischi",
+        "axis_time": "Tempo"
+      },
+      "trick": {
+        "away": "{{n}} dischi su B: {{moves}} mosse",
+        "largest": "il più grande su C: 1 mossa",
+        "back": "{{n}} dischi sopra: {{moves}} mosse",
+        "sum": "{{below}} + 1 + {{below}} = {{least}} mosse per {{n}} dischi",
+        "caption": "La via più breve in tre parti, per la torre giocata sopra: la torre sopra il disco più grande si sposta due volte, il più grande una."
+      },
+      "sweet": {
+        "trick": "Il trucco: il disco più grande può muoversi solo quando tutti gli altri sono sulla terza asta; solo allora è in cima e la sua meta è libera. La torre che gli sta sopra deve quindi andarsene tutta e poi tornare tutta, su di lui. Così ogni disco aggiunto in basso raddoppia le mosse, e se ne aggiunge una.",
+        "numbers": "Per cinque dischi: 15 mosse all’andata, una per il più grande, 15 al ritorno, 31 in tutto. Per 64 dischi sono 18 446 744 073 709 551 615 mosse."
+      },
+      "model": {
+        "intro": "Una posizione è su quale asta sta ogni disco; su ogni asta stanno comunque in ordine di grandezza. Con n dischi ci sono così 3ⁿ posizioni, 243 per cinque.",
+        "least": "Per spostare il disco più grande, la torre degli n − 1 più piccoli deve stare sulla terza asta: se ne va, il più grande si muove una volta, torna. Con meno mosse non si può, e così poche le fa solo questa unica via.",
+        "least_numbers": "Tre dischi richiedono così 7 mosse, quattro 15, cinque 31, gli otto di Lucas 255, dieci 1023.",
+        "disc_intro": "Quale disco si muove e quando lo dice solo il numero della mossa, scritto in binario.",
+        "disc": "Alla mossa m si muove il disco il cui numero è uno in più delle volte che m si può dimezzare: il posto dell’1 più basso di m. Il disco k si muove 2ⁿ⁻ᵏ volte, la prima alla mossa 2ᵏ⁻¹, poi ogni 2ᵏ mosse.",
+        "pegs": "Da quale asta a quale, con operazioni sui bit di m e m − 1: così per un numero dispari di dischi; per uno pari le aste 1 e 2 si scambiano.",
+        "position": "Dove sta il disco k dopo m mosse: si è mosso tante volte, ogni volta di un’asta lungo il cerchio, il più grande all’indietro (da A a C), ogni più piccolo nel senso opposto a quello sotto.",
+        "disc_numbers": "Con cinque dischi il più piccolo si muove una mossa sì e una no, 16 su 31, il più grande una sola volta, alla mossa 16. Alla mossa 216 con otto dischi, 11011000 in binario, il disco 4 va da C a B.",
+        "gray": "Nel codice Gray, da un numero al successivo cambia un solo bit: proprio quello del disco che si muove.",
+        "anywhere_intro": "Da ogni posizione c’è esattamente una via più breve verso una torre intera su un’asta scelta. La sua lunghezza si trova dal disco più grande verso il basso:",
+        "anywhere": "Se il disco k è già sulla sua meta z, non gli serve nulla. Altrimenti si muove una volta, e i più piccoli vanno prima sulla terza asta e poi su di lui: 2ᵏ⁻¹ mosse, e la meta dei più piccoli è la terza asta. La pagina prende la più vicina delle due mete B e C.",
+        "anywhere_numbers": "Con il disco più piccolo su C, il secondo e il più grande su B, il terzo e il quarto su A, mancano 13 mosse fino alla torre su B e 18 fino a C.",
+        "time": "A una mossa al secondo la via più breve dura 2ⁿ − 1 secondi; un anno ha 365,25 giorni, l’universo ha 13,787 miliardi di anni.",
+        "time_numbers": "Otto dischi richiedono 4,25 minuti, «più di quattro», come scrisse Lucas. 64 dischi richiedono 584,5 miliardi di anni, 42,4 volte l’età dell’universo. Già con 59 dischi ci vorrebbe di più."
+      },
+      "computed": {
+        "system": "Qui non si integra nulla e non si estrae nulla a sorte: la pagina ricorda l’asta di ogni disco e conta mosse intere. Una mossa è permessa se il disco sollevato va su un’asta vuota o su un disco più grande.",
+        "step": "Una posizione sta sulla via più breve dalla partenza quando le mosse per tornare alla partenza e quelle che mancano alla meta Z fanno insieme 2ⁿ − 1; la via è allora avanzata di tante mosse quante ne servono per tornare alla partenza. Con cinque dischi, 32 delle 243 posizioni stanno su di essa.",
+        "solved": "La riproduzione prende a ogni battito la prima mossa della via più breve dalla posizione in cui si trova la torre, anche a metà di un Suo tentativo. 2⁶⁴ − 1 ha più cifre di quante ne tenga un numero in virgola mobile: la pagina conta le mosse con interi di lunghezza qualsiasi.",
+        "left_out": "Sono lasciate fuori le mani: qui una mossa dura un secondo. Neppure le varianti con più aste, o con mosse solo tra aste vicine, la pagina le calcola."
+      },
+      "symbols": {
+        "T": "numero minimo di mosse per n dischi",
+        "n": "numero di dischi",
+        "m": "numero della mossa sulla via più breve",
+        "k": "disco, 1 il più piccolo",
+        "nu": "quante volte m si può dimezzare",
+        "Nk": "quante volte si muove il disco k",
+        "x": "asta che il disco lascia: 0 = A, 1 = B, 2 = C",
+        "y": "asta su cui va",
+        "bits": "AND bit a bit, OR bit a bit",
+        "pk": "asta del disco k dopo m mosse; meno se n − k è pari",
+        "floor": "arrotondato per difetto a un intero",
+        "g": "codice Gray di m",
+        "xor": "OR esclusivo bit a bit",
+        "L": "numero minimo di mosse che portano i dischi da 1 a k sull’asta z",
+        "pk_now": "asta su cui sta il disco k",
+        "z": "meta dei dischi da 1 a k",
+        "tn": "tempo della via più breve, una mossa al secondo",
+        "a": "un anno giuliano",
+        "AU": "età dell’universo",
+        "p": "posizione: l’asta di ogni disco",
+        "s": "passo sulla via più breve",
+        "Lp": "numero minimo di mosse da p alla torre intera sull’asta X",
+        "Z": "meta: la più vicina delle aste B e C"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hanoi": {
+          "five": {
+            "title": "Cinque dischi: 31 mosse",
+            "setting": "La torre della pagina: cinque dischi sull’asta A.",
+            "reads": "Con ogni disco in più il numero di mosse raddoppia, più uno: due dischi ne richiedono 3, tre 7, quattro 15, cinque 31. Per n dischi sono almeno 2ⁿ − 1.",
+            "why": "Verifica il numero minimo di mosse che dà la pagina. A mano, con la regola di Lucas: 1, 2 · 1 + 1 = 3, 7, 15, 31."
+          },
+          "four_discs": {
+            "title": "Quattro dischi, mossa per mossa: 15 su 15",
+            "setting": "Quattro dischi sull’asta A.",
+            "reads": "Quattro dischi richiedono 15 mosse: disco 1 da A a B, disco 2 da A a C, disco 1 da B a C, disco 3 da A a B, e così via fino al disco 1 da B a C.",
+            "why": "Verifica la via che mostra la riproduzione: ognuna delle 15 mosse che la pagina fa dalla partenza è quella dell’elenco."
+          },
+          "move_216": {
+            "title": "Mossa 216 con otto dischi: tutti e otto al loro posto",
+            "setting": "Otto dischi, fatte 216 mosse della via più breve.",
+            "reads": "216 in binario è 11011000, e bit per bit questo dice dove sta ogni disco: 8 e 7 sull’asta d’arrivo, 6, 3, 2 e 1 su quella di partenza, 5 e 4 su quella di mezzo.",
+            "why": "Verifica come la pagina trova una posizione dal solo numero della mossa: tutti e otto i dischi stanno dove li mette l’esempio svolto. La mossa 216 stessa porta il disco 4 dall’asta d’arrivo a quella di mezzo."
+          },
+          "lucas_eight": {
+            "title": "Gli otto dischi di Lucas: più di quattro minuti",
+            "setting": "Otto dischi, una mossa al secondo.",
+            "reads": "A una mossa al secondo una torre di otto dischi richiede più di quattro minuti.",
+            "why": "Verifica il tempo che dà la pagina. A mano: 255 mosse, 255 s, 4,25 minuti."
+          },
+          "brahma": {
+            "title": "64 dischi: 585 miliardi di anni",
+            "setting": "64 dischi, una mossa al secondo.",
+            "reads": "A una mossa al secondo i 64 dischi richiedono almeno 2⁶⁴ − 1 secondi, ossia 585 miliardi di anni, circa 42 volte l’età dell’universo.",
+            "why": "Verifica il tempo della leggenda. A mano: 18 446 744 073 709 551 615 s divisi per 365,25 · 86 400 s fanno 584,5 miliardi di anni. Lucas scrisse nel 1883 «più di cinque miliardi di secoli»."
+          },
+          "anywhere": {
+            "title": "Da una posizione mescolata: ancora 13 mosse",
+            "setting": "Disco 1 su C, dischi 2 e 5 su B, 3 e 4 su A.",
+            "reads": "Da ogni posizione c’è esattamente una via più breve per portare tutti i dischi su una delle tre aste. Prima che il disco in fondo a una torre possa muoversi, tutti quelli sopra devono stare sulla meta intermedia.",
+            "why": "Verifica le mosse che la pagina chiama «ancora almeno» contro una ricerca che percorre mossa per mossa tutte le 243 posizioni a partire da questa: 13 mosse fino alla torre su B, 18 fino a C.",
+            "step": "Nessuna fonte dà questo numero come formula. Dal disco più grande verso il basso: se è già sulla meta, non gli serve nulla. Altrimenti si muove una volta, e i più piccoli devono andare prima sulla terza asta e poi su di lui: 2ᵏ⁻¹ mosse per il disco k, e la loro meta è allora la terza asta."
+          }
+        }
+      },
+      "symbols": {
+        "hanoi_T": "numero minimo di mosse per n dischi",
+        "hanoi_n": "numero di dischi",
+        "hanoi_m": "numero della mossa sulla via più breve",
+        "hanoi_k": "disco che si muove alla mossa m, 1 il più piccolo",
+        "hanoi_nu": "quante volte m si può dimezzare",
+        "hanoi_t": "tempo, una mossa al secondo",
+        "hanoi_a": "un anno giuliano, 365,25 giorni",
+        "hanoi_L": "numero minimo di mosse che portano i dischi da 1 a k sull’asta z",
+        "hanoi_pk": "asta su cui sta il disco k: 0 = A, 1 = B, 2 = C",
+        "hanoi_z": "meta dei dischi da 1 a k"
+      }
+    }
+  }
+}

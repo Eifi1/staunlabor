@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "pupil": {
+      "at": {
+        "mirror": "You look into a mirror. A lamp shines into your left eye only; the right one stays in the shade. In the mirror you see both pupils narrow, the one in the shade as much as the one in the light. It is a reflex: nobody can hold it back.",
+        "range": "How much does it do? From a cloudy night without a moon to a clear sky at noon the light grows a hundred million times. A 20-year-old's pupil measures 8.1 mm at night and 2.15 mm at noon.",
+        "play": "Here you set the light, from night to noon, and your age, how large the bright field is and whether it falls into both eyes or only one."
+      },
+      "view_eyes": "Both eyes from the front",
+      "view_curve": "The pupil's width against the luminance",
+      "view_trick": "The light on the retina against the luminance",
+      "view": {
+        "shade": "in the shade",
+        "width": "both pupils: {{d}} mm",
+        "scale": "5 mm"
+      },
+      "play": {
+        "title": "Two eyes in the light",
+        "hint": "Slide the light from night to noon, or let it fall into one eye only: both pupils stay equally wide.",
+        "eyes": "Light falls into",
+        "eyes_both": "both eyes",
+        "eyes_one": "the left eye only",
+        "night": "Night",
+        "noon": "Noon",
+        "luminance": "Luminance",
+        "luminance_hint": "How bright the field you look at is. The page starts at 1 cd/m². 0.0001 cd/m² is a cloudy night sky without a moon, 10,000 cd/m² a clear sky at noon.",
+        "field": "Bright field, across",
+        "field_hint": "How large the bright part appears, as an angle. The page starts at 60°; Winn and colleagues measured with 10° and light in one eye.",
+        "age": "Age",
+        "years": "years",
+        "age_hint": "The formula holds from 20 to 83 years. The page starts at 30.",
+        "diameter": "Both pupils",
+        "area": "Area of one pupil",
+        "retina": "Retina in the light",
+        "held": "Less light than at night",
+        "span": "Span night to noon",
+        "limit": "At most, by the formula",
+        "caption": "Both eyes from the front, the pupils to the iris's scale. With light in the left eye only, the right one lies in the shade.",
+        "status": {
+          "both": "Both pupils {{d}} mm wide. Against the night the light is {{light}} powers of ten brighter; the pupils take {{pupil}} of them away, {{retina}} reach the retina.",
+          "one": "Only the left eye in the light, and yet both pupils are {{d}} mm wide. Against the night the light is {{light}} powers of ten brighter; the pupils take {{pupil}} of them away, {{retina}} reach the retina."
+        }
+      },
+      "curve": {
+        "axis_l": "Luminance (cd/m²)",
+        "axis_d": "Pupil (mm)",
+        "both": "both eyes lit",
+        "one": "one eye lit",
+        "caption": "Both pupils' width from night to noon for your age and field: solid with light in both eyes, dashed in one. The dot is your setting."
+      },
+      "trick": {
+        "axis_l": "Luminance (cd/m²)",
+        "axis_t": "Retina (trolands)",
+        "gap": "pupil ÷{{k}}",
+        "line": "line, slope {{s}}",
+        "caption": "The light on the retina against the luminance, both in powers of ten, for 30 years, a 60° field and both eyes. Dotted: the line through the curve; dashed: a pupil that stayed as wide as at night. The gap at noon is what the pupil takes away."
+      },
+      "model": {
+        "intro": "How wide a pupil is in steady light, Watson and Yellott brought together in one formula in 2012. What counts is not the luminance alone but the luminance times the area of the bright field, and whether the light falls into one eye or both.",
+        "flux": "The light that acts at the cornea. Falling into one eye only, it acts like a tenth of it in both: the pupils stay wider.",
+        "sd_intro": "At the reference age Stanley and Davies' formula (1995) holds, with the light F:",
+        "sd": "In complete darkness the pupil measures 7.75 mm, in the most glaring light 7.75 − 5.75 = 2 mm. At the start, 1 cd/m² over a 60° field, F = 2827 and the pupil at the reference age is 5.16 mm wide.",
+        "age_intro": "At another age the width shifts by an amount a year that itself depends on the width. The reference age is the estimated mean age of Stanley and Davies' observers:",
+        "age": "Older pupils open less in the dark: at 7.75 mm they narrow by 0.053 mm a year, at 2 mm they widen by 0.002 mm. The formula holds from 20 to 83 years; at 30 the pupil measures 5.12 mm at the start.",
+        "both": "The formula gives a single width. That is enough: typically both pupils are about equally wide, whether one eye is lit or both. The eye in the shade narrows with the lit one; this is called the consensual light reflex.",
+        "troland_intro": "How much light falls on the retina is measured in trolands: the luminance times the pupil's area in square millimetres.",
+        "troland": "At the start, 1 cd/m² and 5.12 mm, that is 20.6 trolands. Nothing reaches the eye in the shade, though its pupil is as wide as the other.",
+        "decades_intro": "Against the night, 10⁻⁴ cd/m², every rise of the light splits into two parts: what the pupil takes away, its area at night over its area now, and what reaches the retina.",
+        "decades": "Counted in powers of ten: at noon the light is 8 powers of ten brighter than at night. A 30-year-old's pupils take 1.09 of them away, a factor of 12.3; 6.91 reach the retina."
+      },
+      "computed": {
+        "system": "The page needs no time loop: every number is a closed formula, computed in your browser as the engine on the server computes it, in the same steps. The formula describes the pupil once it has settled to the light; how fast it gets there is not in it.",
+        "fit": "The line through the trick's curve, by least squares: x are the logarithms of the luminance at 81 points a tenth of a power of ten apart, from 10⁻⁴ to 10⁴ cd/m², y those of the retina's illuminance. For 30 years, 60° and both eyes it rises 0.837 powers of ten per power of ten of light, stands at 1.208 at 1 cd/m² and explains 99.8 % of the spread.",
+        "left_out": "Left out: how fast the pupil settles, its delay and its unrest; light in one eye while the other sees light of its own (the formula knows one eye in the dark or both in the same light); the differences between people of the same age; children, whom the paper reaches only on little data; a bright field beside the line of sight; the light's colour; what happens behind the pupil."
+      },
+      "sweet": {
+        "trick": "The trick: the pupil is not the aperture that evens out the world's light. Of eight powers of ten it takes away a little more than one; the retina does the rest, adapting to very different brightnesses. In return the pupil is fast, and a narrow pupil makes the image sharper.",
+        "numbers": "Over the page's eight powers of ten a 30-year-old's pupil changes its area by a factor of 12.3, a 20-year-old's by 14.1, an 80-year-old's by 5.2. Even completely dark and infinitely bright, the formula allows at most 17.1, at 20. So in the picture the retina's light rises almost straight, with a slope of 0.837 instead of 1."
+      },
+      "symbols": {
+        "F": "light acting at the cornea",
+        "L": "luminance of the bright field",
+        "a": "area of the bright field, in square degrees",
+        "theta": "diameter of the bright field, as an angle",
+        "M": "eye factor: 0.1 with one eye lit, 1 with both",
+        "e": "number of eyes lit",
+        "Dsd": "pupil width at the reference age",
+        "F846": "light the formula is scaled to (Stanley and Davies)",
+        "D": "width of both pupils",
+        "y": "age",
+        "y0": "reference age",
+        "T": "illuminance of the retina",
+        "p": "area of the pupil",
+        "L0": "luminance at night, the page's dark end",
+        "p0": "area of the pupil on that night",
+        "T0": "illuminance of the retina on that night",
+        "sT": "slope of the line",
+        "bT": "the line's value at 1 cd/m², as a power of ten",
+        "xy": "logarithms of the luminance and of the retina's illuminance at the 81 points",
+        "means": "their means"
+      }
+    },
+    "checks": {
+      "cases": {
+        "pupil": {
+          "demonstration": {
+            "title": "The authors' demonstration: 4.839 mm",
+            "setting": "1 cd/m² over a 60° field, both eyes, 40 years.",
+            "reads": "Watson and Yellott show their formula in a demonstration (Figure 17). Set to a 60° field, 40 years, both eyes and 1 cd/m², it shows 4.839 mm.",
+            "why": "Checks the whole formula at once: the light F = 1 · 900π = 2827, the width by Stanley and Davies, 5.159 mm, and the age, 11.42 years above the reference age times −0.0280 mm a year. The figure rounds to three places."
+          },
+          "one_eye": {
+            "title": "One eye in the light: 3.828 mm",
+            "setting": "100 cd/m² over a 60° field, only the left eye in the light, 30 years.",
+            "reads": "The effect depends on the number of eyes e: M(1) = 0.1, M(2) = 1. The light that controls the pupil is the product of luminance, area and this factor, F = L·a·M(e).",
+            "why": "Checks the eye factor: with one eye lit, 100 cd/m² count as 10 cd/m² in both, F = 100 · 900π · 0.1 = 28,274, and both pupils measure 3.828 mm. The right eye stays in the shade, and its pupil is just as wide."
+          },
+          "winn": {
+            "title": "Measured by Winn and colleagues: 5.90 mm at 50",
+            "setting": "9 cd/m² over a 10° field, one eye in the light, 50 years.",
+            "reads": "Winn and colleagues measured the pupils of 91 people aged 17 to 83, with light in one eye and a bright field of 10°. At 9 cd/m² they fitted a line with a slope of −0.043 mm a year and an intercept of 8.046 mm.",
+            "why": "Checks the formula against measurements: the line gives 8.046 − 0.043 · 50 = 5.896 mm at 50, the page 5.920 mm. Single eyes scatter about 1 mm around the line; over 91 eyes the line itself is good to about 1/√91 mm = 0.105 mm, 1.8 % of 5.896 mm."
+          },
+          "troland": {
+            "title": "One eye dazzled: 44,605 trolands",
+            "setting": "10,000 cd/m² over a 60° field, only the left eye in the light, 30 years.",
+            "reads": "The troland is defined through the luminance: T = L × p, L the luminance in cd/m², p the pupil's area in mm².",
+            "why": "Checks the retina's light in the dazzled eye: the pupils measure 2.383 mm, their area is 4.461 mm², and 10,000 cd/m² times 4.461 mm² make 44,605 trolands. The right eye in the shade gets nothing, though its pupil is just as narrow."
+          },
+          "span": {
+            "title": "What the pupil alone does: a factor of 12.3",
+            "setting": "The sky at noon, 10,000 cd/m², over a 60° field, both eyes, 30 years.",
+            "reads": "In the human eye the pupil's diameter ranges between about 2 and 8 mm, and the retina's illuminance is proportional to the pupil's area. The pupillary light reflex adjusts the light reaching the retina very quickly by about a factor of ten. A cloudy night sky without a moon has 100 µcd/m², a clear sky at noon 10 kcd/m².",
+            "why": "Checks the answer to the page's question: at 30 the pupil measures 7.570 mm at night and 2.157 mm at noon; its area shrinks by (7.570/2.157)² = 12.3, while the light grows 10⁸ times.",
+            "step": "At the same luminance the troland is proportional to the pupil's area (T = L·p). What the pupil alone changes is therefore its area at night over its area at noon, the square of the diameters' ratio. The sources give the range (2 to 8 mm, a factor of 16) and the “about ten”; the 12.3 is the formula at the page's ends."
+          },
+          "fit": {
+            "title": "The authors' line: slope 0.836772",
+            "setting": "A 60° field, both eyes, 30 years; the line over every luminance from 10⁻⁴ to 10⁴ cd/m².",
+            "reads": "Watson and Yellott show the retina's illuminance in trolands against the luminance, both on logarithmic axes, with the best-fitting line: 0.836772 x + 1.20782, r² = 0.998, for a 60° field, 30 years and both eyes, from 10⁻⁴ to 10⁴ cd/m². The curves are strikingly straight.",
+            "why": "Checks the whole curve at once, not one point: the page's slope is 0.8367720, the authors' 0.836772. It lies below 1 because the pupil narrows.",
+            "step": "How the authors laid their line they do not say. The page takes least squares over 81 points a tenth of a power of ten apart and so hits all six printed digits, the intercept 1.20782 too; with points a hundredth apart the slope would be 0.83584."
+          }
+        }
+      },
+      "symbols": {
+        "pupil_D": "width of both pupils",
+        "pupil_Dsd": "width by Stanley and Davies, at the reference age",
+        "pupil_F": "light acting at the cornea: luminance times field area times eye factor",
+        "pupil_y": "age",
+        "pupil_y0": "reference age, 28.58 years",
+        "pupil_L": "luminance",
+        "pupil_theta": "diameter of the bright field",
+        "pupil_M": "eye factor: 0.1 for one eye, 1 for both",
+        "pupil_e": "number of eyes lit",
+        "pupil_a": "area of the bright field",
+        "pupil_Dw": "width on Winn and colleagues' line",
+        "pupil_b": "the line's intercept",
+        "pupil_s": "the line's slope per year of age",
+        "pupil_T": "illuminance of the retina",
+        "pupil_p": "area of the pupil",
+        "pupil_d": "diameter of the pupil",
+        "pupil_k": "factor by which the pupil alone changes the light",
+        "pupil_p01": "area of the pupil at night and at noon",
+        "pupil_slope": "slope of the line",
+        "pupil_intercept": "the line's value at 1 cd/m², as a power of ten",
+        "pupil_xy": "logarithms of the luminance and of the retina's illuminance at the 81 points"
+      }
+    }
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "experiments": {
+    "hover": {
+      "at": {
+        "table": "Ein Tisch, dessen Platte voller feiner Löcher ist. Darunter bläst ein Gebläse Luft in einen Kasten, und sie strömt durch die Löcher nach oben. Darauf legt man Scheiben: aus Papier, aus Kunststoff, aus Metall.",
+        "lift": "Manche heben ab und schweben auf einem dünnen Polster aus Luft; andere bleiben liegen. Es kommt nicht auf das Gewicht an, sondern auf das Gewicht pro Fläche.",
+        "glide": "Angestossen gleitet eine schwebende Scheibe weit, als gäbe es keine Reibung. Daneben liegt dieselbe Scheibe auf einem Tisch ohne Luft: Sie bleibt nach kurzer Strecke stehen."
+      },
+      "view_lane": "Die beiden Bahnen von oben: die Scheibe auf dem Lufttisch und auf dem Tisch ohne Luft",
+      "view_side": "Schnitt durch Tisch und Scheibe, darunter der Druck unter der Scheibe",
+      "view_trick": "Die bremsenden Kräfte am Puck gegen sein Tempo",
+      "lane": {
+        "air": "mit Luft",
+        "lies": "mit Luft – liegt auf",
+        "bare": "ohne Luft"
+      },
+      "side": {
+        "box": "Luftkasten {{pa}} Pa",
+        "gap": "{{h}} mm hoch (überhöht)",
+        "lies": "liegt auf",
+        "chart": "Druck unter der Scheibe",
+        "table": "Kasten {{pa}} Pa",
+        "table_above": "Kasten {{pa}} Pa ↑",
+        "need": "nötig {{pa}} Pa"
+      },
+      "play": {
+        "title": "Scheiben auf dem Lufttisch",
+        "hint": "Wählen Sie eine Scheibe oder bauen Sie eine eigene, stellen Sie das Gebläse ein und stossen Sie an: Oben gleitet sie auf dem Luftpolster, unten rutscht dieselbe Scheibe auf dem Tisch ohne Luft.",
+        "push": "Anstossen",
+        "object": "Scheibe",
+        "objects": {
+          "paper": "Papier",
+          "puck": "Puck",
+          "coin": "Münze"
+        },
+        "caption_lane": "Von oben: oben auf dem Lufttisch, unten auf dem Tisch ohne Luft, beide gleich angestossen. Das Bild folgt der schwebenden Scheibe; die Striche stehen alle halben Meter.",
+        "caption_side": "Im Schnitt: Die Luft strömt aus dem Kasten durch die Löcher unter die Scheibe und am Rand hinaus; der Spalt ist stark überhöht. Darunter der Druck quer über die Scheibe (Fläche), der Druck im Kasten (gestrichelt) und was die Scheibe im Mittel braucht (gepunktet).",
+        "diameter": "Durchmesser",
+        "diameter_hint": "Die Marke ist der Puck, 6 cm.",
+        "mass": "Masse",
+        "mass_hint": "Die Marke ist der Puck, 15 g. Das runde Blatt Papier, 28 cm, wiegt 4.9 g.",
+        "thickness": "Dicke",
+        "thickness_hint": "Nur die Luft vor dem Rand spürt sie: Je dicker die Scheibe, desto mehr bremst diese Luft.",
+        "supply": "Druck im Luftkasten",
+        "supply_hint": "Mehr Druck kann der Tisch unter keiner Scheibe aufbauen. Die Marke zeigt, was die Scheibe braucht: ihr Gewicht durch ihre Fläche.",
+        "speed_push": "Anstoss",
+        "push_hint": "Wie schnell die Scheibe losgleitet. Die Marke ist 1 m/s.",
+        "status": {
+          "floats": "Die Scheibe schwebt {{gap}} mm hoch: Sie braucht {{need}} Pa, der Tisch gibt bis {{supply}} Pa.",
+          "lies": "Zu schwer für diesen Tisch: Die Scheibe braucht {{need}} Pa, der Tisch gibt nur {{supply}} Pa. Sie liegt auf und rutscht wie ohne Luft."
+        }
+      },
+      "figures": {
+        "need": "Druck nötig",
+        "gap": "Schwebehöhe",
+        "flow": "Luft darunter",
+        "rim": "Luft am Rand",
+        "x": "Weg",
+        "v": "Tempo",
+        "slide": "Ohne Luft",
+        "glide": "Gleitweg ganz",
+        "tau": "Zeitkonstante",
+        "shorter": "Mit Luftimpuls höchstens kürzer"
+      },
+      "answer": {
+        "glides": "Aus {{push}} m/s gleitet die Scheibe auf dem Luftpolster {{glide}} m weit, auf einem endlos langen, ebenen Tisch; ohne Luft rutscht sie {{slide}} cm, {{times}}-mal weniger weit. Wie weit genau, hängt auch an der Luft, die der Tisch unter die fahrende Scheibe bläst: Nähme diese ihr den ganzen Schwung, den Leishman schätzt, wäre der Weg höchstens {{shorter}} % kürzer.",
+        "lies": "Diese Scheibe schwebt nicht: Sie braucht {{need}} Pa, mehr als der Tisch gibt. Sie rutscht {{slide}} cm weit, wie auf dem Tisch ohne Luft."
+      },
+      "model": {
+        "intro": "Was trägt: Die Luft unter der Scheibe drückt auf ihre ganze Fläche. Die Scheibe schwebt, wenn dieser Druck im Mittel ihr Gewicht trägt, wie bei einem Luftkissenfahrzeug (Leishman). Mehr Druck, als im Luftkasten des Tisches herrscht, kann sich unter ihr nicht aufbauen.",
+        "lift": "Der mittlere Druck unter der Scheibe ist ihr Gewicht durch ihre Fläche; schweben kann sie nur, wenn er kleiner ist als der Druck im Luftkasten.",
+        "lift_numbers": "Es zählt nur das Gewicht pro Fläche: Büropapier mit 80 g/m² braucht 0.78 Pa, wie gross das Blatt auch ist. Der Puck der Seite, 6 cm und 15 g, braucht 52.0 Pa, die Münze, 31 mm und 13 g, 169 Pa: Bei 150 Pa im Kasten bleibt sie liegen, bei 300 Pa schwebt sie 0.10 mm hoch.",
+        "feed_intro": "Woher die Luft kommt: Jedes Loch lässt Luft durch wie eine Blende, getrieben vom Unterschied zwischen dem Druck im Kasten und dem unter der Scheibe. Die Löcher sind 1.5 mm weit und stehen alle 25 mm (angenommen): 0.28 % der Platte sind Loch. Die Ausflusszahl einer scharfkantigen Blende ist 0.61.",
+        "feed": "Wie viel Luft pro Quadratmeter und Sekunde unter die Scheibe strömt: der Lochanteil mal die Ausflusszahl mal die Geschwindigkeit, die der Druckunterschied der Luft gibt. Der Druck unter der Scheibe ist dabei sein Mittel.",
+        "gap_intro": "Wie hoch sie schwebt: Alle Luft muss unter dem Rand hinaus, durch einen Spalt der Höhe h. Zwei Verluste hintereinander halten den Druck: die Reibung im dünnen Film und die Geschwindigkeit, mit der die Luft am Rand austritt. Im Film strömt die Luft nach aussen wie zwischen zwei Platten (ebene Poiseuille-Strömung).",
+        "profile": "Durch den Ring beim Radius r muss alle Luft, die innerhalb von ihm hereinkommt; zwischen zwei Platten braucht das ein Druckgefälle, das mit der dritten Potenz der Spalthöhe kleiner wird. So steigt der Druck vom Rand zur Mitte an wie eine Parabel.",
+        "gap": "Im Mittel über die Scheibe: der Druck, den der Austritt am Rand braucht (Bernoulli), und der mittlere Druck des Films tragen zusammen die Scheibe. Das legt h fest.",
+        "gap_numbers": "Beim Puck auf 150 Pa kommen 2.2 cm/s Luft herein, 3.7 Liter pro Minute; er schwebt 0.22 mm hoch. Der Film hält 97 % des Drucks, die Luft tritt mit 1.5 m/s aus, und unter der Mitte herrschen 103 Pa. Das Papier schwebt 3.0 mm hoch, sein Film hält 69 %.",
+        "glide_intro": "Das Gleiten: Die Scheibe schleppt die Luft im Spalt mit, die am Tisch haftet. Im dünnen Film wächst die Geschwindigkeit gleichmässig von null auf ihr Tempo (Couette-Strömung), und die Schubspannung ist die Zähigkeit der Luft mal Tempo durch Spalthöhe. Vor ihrem Rand schiebt sie die Luft weg wie jeder stumpfe Körper (Widerstandsbeiwert etwa 1).",
+        "drag": "Die bremsende Kraft: der Film über die ganze Fläche, mit dem Tempo wachsend, und die Luft vor dem Rand, mit dem Quadrat des Tempos.",
+        "slide": "Ohne Luft liegt die Scheibe auf und rutscht mit Gleitreibung, die nicht vom Tempo abhängt (Reibungszahl 0.3, angenommen); nach diesem Weg steht sie.",
+        "glide_numbers": "Der Puck, mit 1 m/s angestossen, gleitet 47.5 m weit, auf einem endlos langen, ebenen Tisch; nach 116 s hat er noch ein Zehntel seines Tempos. Ohne Luft steht er nach 17 cm, nach 0.34 s. Bei 1.3 m/s bremst die Luft vor seinem Rand so stark wie der Film; aus 3 m/s gleitet er 99.6 m, 2.1-mal so weit wie aus 1 m/s."
+      },
+      "computed": {
+        "system": "Das Modell hat zwei Teile. Die Schwebehöhe folgt aus einer Gleichung für h allein, ohne Zeit: Beide Verluste werden kleiner, wenn h wächst, also gibt es genau eine Lösung; die Seite findet sie durch Halbieren, bis sich das Intervall nicht mehr halbieren lässt. Das Gleiten ist eine Differentialgleichung erster Ordnung für das Tempo:",
+        "ode": "Masse mal Beschleunigung ist die bremsende Kraft, ein Teil proportional zum Tempo (k = μA/h), einer zu seinem Quadrat (c = ρ·c_d·D·H/2). Mit 1/v statt v wird die Gleichung linear und lässt sich geschlossen lösen; der Weg ist das Integral des Tempos.",
+        "solved": "Nichts wird Schritt für Schritt simuliert: Jedes Bild setzt die Zeit seit dem Anstoss in die geschlossene Formel ein. Ohne die Luft vor dem Rand wäre es eine Exponentialfunktion mit der Zeitkonstante τ = m/k, beim Puck 64 s, und der Weg v₀·τ.",
+        "left_out": "Weggelassen: Die Luft, die der Tisch unter die fahrende Scheibe bläst, muss auf ihr Tempo gebracht werden; Leishman schätzt diesen Impulswiderstand beim Luftkissenfahrzeug auf höchstens ṁ·v. Für den Puck wäre der Gleitweg damit höchstens 20 % kürzer, für das leichte, grosse Papier mit seinem vielen Luftstrom 84 %: Dort ist die Zahl der Seite zu gross. Weggelassen sind auch die einzelnen Löcher (die Luft ist gleichmässig verteilt; eine Scheibe über wenigen Löchern wird ungleich versorgt), ein Druck unter der Mitte, der über dem im Kasten liegt (dort liefern die Löcher dann weniger), ein schiefer Tisch (1.6 mm Gefälle pro Meter ziehen am Puck so stark, wie ihn sein Film bei 1 m/s bremst), eine Scheibe, die kippt oder sich dreht, die Banden an den Enden und der Auftrieb der Scheibe."
+      },
+      "sweet": {
+        "trick": "Der Trick: Das Luftpolster tauscht die Reibung gegen die Zähigkeit der Luft. Gleitreibung bremst bei jedem Tempo gleich stark; der Luftfilm bremst proportional zum Tempo, und Luft ist sehr wenig zäh. Je langsamer die Scheibe wird, desto weniger wird sie gebremst: Gerechnet kommt sie nie ganz zum Stehen.",
+        "numbers": "Beim Puck sind es bei 1 m/s 0.41 mN gegen 44 mN Reibung, 106-mal weniger; bei 1 cm/s mehr als 18 000-mal weniger."
+      },
+      "trick": {
+        "caption": "Die bremsenden Kräfte am Puck auf 150 Pa gegen sein Tempo, beide Achsen logarithmisch: die Reibung ohne Luft (waagrecht), der Film (mit dem Tempo), die Luft vor dem Rand (mit dem Quadrat des Tempos) und beide zusammen. Gestrichelt der Abstand bei 1 m/s.",
+        "friction": "Reibung",
+        "film": "Film",
+        "front": "Luft vorne",
+        "total": "zusammen",
+        "axis_speed": "Tempo in m/s",
+        "axis_force": "Kraft in N"
+      },
+      "symbols": {
+        "p": "mittlerer Druck unter der Scheibe, über dem der Umgebung",
+        "m": "Masse der Scheibe",
+        "g": "Fallbeschleunigung",
+        "A": "Fläche der Scheibe",
+        "ps": "Druck im Luftkasten des Tisches",
+        "D": "Durchmesser der Scheibe",
+        "q": "Luft, die pro Quadratmeter und Sekunde unter die Scheibe strömt",
+        "phi": "Anteil der Tischplatte, der Loch ist",
+        "Cd": "Ausflusszahl eines Lochs",
+        "rho": "Dichte der Luft, 1.2041 kg/m³ bei 20 °C",
+        "d": "Durchmesser eines Lochs",
+        "s": "Abstand der Löcher",
+        "r": "Abstand von der Mitte der Scheibe",
+        "R": "Radius der Scheibe",
+        "mu": "Zähigkeit der Luft, 18.2 µPa·s bei 20 °C",
+        "h": "Höhe des Spalts unter der Scheibe",
+        "V": "Geschwindigkeit der Luft beim Austritt am Rand",
+        "Q": "ganzer Luftstrom unter der Scheibe",
+        "F": "bremsende Kraft",
+        "v": "Tempo der Scheibe",
+        "cd": "Widerstandsbeiwert des Rands, 1",
+        "H": "Dicke der Scheibe",
+        "d0": "Weg bis zum Stillstand ohne Luft",
+        "v0": "Tempo beim Anstoss",
+        "muk": "Gleitreibungszahl, 0.3",
+        "k": "Bremskraft des Films pro Tempo, μA/h",
+        "c": "Bremskraft der Luft vorne pro Tempo im Quadrat",
+        "x": "Weg seit dem Anstoss",
+        "t": "Zeit seit dem Anstoss",
+        "E": "Anteil des Tempos, der allein mit dem Film bliebe"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hover": {
+          "coin": {
+            "title": "Die Münze: 168.91 Pa nötig",
+            "setting": "Die Münze der Seite, 31 mm und 13 g, auf dem Tisch mit 150 Pa.",
+            "reads": "Beim Luftkissenfahrzeug trägt der Überdruck unter ihm, über die wirksame Fläche des Polsters, sein Gewicht: Δp_c = W/A_c = W/(π·R_c²).",
+            "why": "Prüft, welchen Druck die Seite einer Scheibe zuschreibt. Von Hand: 0.013 kg · 9.80665 m/s² / (π · (0.0155 m)²) = 168.91 Pa, mehr als die 150 Pa im Kasten: Die Münze bleibt liegen."
+          },
+          "paper": {
+            "title": "Ein Blatt Papier: 0.78453 Pa",
+            "setting": "Das runde Blatt Büropapier der Seite, 28 cm, 80 g/m², auf dem Tisch mit 150 Pa.",
+            "reads": "Übliches Büropapier hat 80 g/m², ein A4-Blatt, ein Sechzehntel Quadratmeter, wiegt also 5 g. Der Druck, der ein Luftkissenfahrzeug trägt, ist sein Gewicht durch die Fläche des Polsters.",
+            "why": "Prüft, dass nur das Gewicht pro Fläche zählt. Von Hand: 0.080 kg/m² · 9.80665 m/s² = 0.78453 Pa, weniger als ein Pascal, wie gross das Blatt auch ist."
+          },
+          "feed": {
+            "title": "Luft unter dem Puck: 2.20 cm/s",
+            "setting": "Der Puck der Seite, 6 cm und 15 g, auf dem Tisch mit 150 Pa.",
+            "reads": "Die Ausflusszahl ist das Verhältnis des wirklichen zum idealen Durchfluss: C_d = ṁ/(A·√(2ρΔP)). Scharfkantige Blenden haben Ausflusszahlen um 0.6 bis 0.63. Trockene Luft hat bei 20 °C und 101.325 kPa die Dichte 1.2041 kg/m³.",
+            "why": "Prüft, wie viel Luft die Löcher unter die Scheibe lassen. Von Hand, Loch für Loch: 0.61 · π · (0.75 mm)² · √(2 · 97.97 Pa / 1.2041 kg/m³) je Loch, eines auf (25 mm)²: 2.20 cm/s, also 2.20 cm³ pro Sekunde auf jeden Quadratzentimeter."
+          },
+          "film": {
+            "title": "Der Film unter dem Puck: 0.2202 mm",
+            "setting": "Der Puck der Seite auf dem Tisch mit 150 Pa.",
+            "reads": "Zwischen zwei unendlich langen parallelen Platten im Abstand h fliesst bei konstantem Druckgefälle G pro Meter Breite Q = G·h³/(12μ). Am Rand eines Luftkissenfahrzeugs tritt die Luft mit V_c = √(2Δp_c/ρ) aus (Bernoulli). Die Zähigkeit der Luft ist 2.791·10⁻⁷·T^0.7355 Pa·s, T in Kelvin.",
+            "why": "Prüft die Schwebehöhe der Seite gegen eine Rechnung von Hand: Ring für Ring, 4000 Ringe, das Druckgefälle der ebenen Poiseuille-Strömung vom Rand zur Mitte aufsummiert und über die Fläche gemittelt, dazu der Austritt am Rand; dann h halbiert, bis der Druck den Puck trägt: 0.2202 mm. Die Summe weicht vom Integral um einen Teil in 10⁸ ab.",
+            "step": "Keine Quelle rechnet den Film unter einer Scheibe. Durch den Ring beim Radius r muss die Luft, die innerhalb von ihm hereinkommt, q·π·r², pro Meter Umfang also q·r/2; die ebene Poiseuille-Strömung gibt dafür das Gefälle G = 12μ·(q·r/2)/h³. Am Rand bleibt der Druck, den der Austritt braucht; Film und Austritt sind zwei Verluste hintereinander und werden addiert."
+          },
+          "slide": {
+            "title": "Ohne Luft: 0.16995 m",
+            "setting": "Der Puck der Seite auf dem Tisch ohne Luft, mit 1 m/s angestossen.",
+            "reads": "Der Bremsweg aus der Anfangsgeschwindigkeit v folgt aus W = E: d = v²/(2μg). Die meisten trockenen Materialpaare haben Reibungszahlen zwischen 0.3 und 0.6.",
+            "why": "Prüft den Vergleich der Seite, den Tisch ohne Luft. Von Hand: (1 m/s)² / (2 · 0.3 · 9.80665 m/s²) = 0.16995 m."
+          },
+          "glide": {
+            "title": "Aus 3 m/s: 99.58 m",
+            "setting": "Der Puck der Seite auf dem Tisch mit 150 Pa, mit 3 m/s angestossen.",
+            "reads": "In der Couette-Strömung ist die Schubspannung überall gleich: die Zähigkeit mal U/h. Die Widerstandsgleichung lautet F_d = ½·ρ·u²·c_d·A, A die Projektion quer zur Bewegung; ein rauer, stumpfer Körper hat ein c_d von etwa 1.",
+            "why": "Prüft den Gleitweg der Seite gegen ihre Bewegungsgleichung, von Hand Schritt für Schritt gelöst: klassisches Runge-Kutta mit 400 Schritten pro Zeitkonstante über 60 Zeitkonstanten, der Rest danach dazugezählt: 99.58 m, 2.1-mal so weit wie aus 1 m/s. Der Film der Seite, 0.22 mm, wird übernommen.",
+            "step": "Keine Quelle gibt die Bewegung einer gleitenden Scheibe. Die Couette-Spannung μ·v/h über die Fläche A und der Widerstand ½·ρ·v²·c_d·D·H des Rands sind die Kräfte; nach Newton ist m·dv/dt = −(μA/h)·v − ½·ρ·c_d·D·H·v², und der Weg ist das Integral des Tempos."
+          }
+        }
+      },
+      "symbols": {
+        "hover_p": "Überdruck unter der Scheibe",
+        "hover_W": "Gewicht",
+        "hover_Ac": "wirksame Fläche des Polsters",
+        "hover_m": "Masse der Scheibe",
+        "hover_Rc": "Radius des Polsters",
+        "hover_mA": "Masse pro Fläche des Papiers",
+        "hover_q": "Luft pro Quadratmeter und Sekunde unter der Scheibe",
+        "hover_s": "Abstand der Löcher",
+        "hover_Cd": "Ausflusszahl eines Lochs",
+        "hover_d": "Durchmesser eines Lochs",
+        "hover_ps": "Druck im Luftkasten",
+        "hover_rho": "Dichte der Luft",
+        "hover_r": "Abstand von der Mitte",
+        "hover_mu": "Zähigkeit der Luft",
+        "hover_h": "Höhe des Spalts",
+        "hover_R": "Radius der Scheibe",
+        "hover_V": "Geschwindigkeit der Luft am Rand",
+        "hover_d0": "Weg bis zum Stillstand",
+        "hover_v": "Tempo der Scheibe",
+        "hover_muk": "Gleitreibungszahl",
+        "hover_t": "Zeit",
+        "hover_A": "Fläche der Scheibe",
+        "hover_cd": "Widerstandsbeiwert des Rands",
+        "hover_D": "Durchmesser der Scheibe",
+        "hover_H": "Dicke der Scheibe",
+        "hover_x": "ganzer Gleitweg"
+      }
+    }
+  }
+}

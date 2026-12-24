@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "helicopter": {
+      "at": {
+        "hover": "Un helicóptero pequeño está quieto en el aire y usted lo ve desde arriba. Su motor gira el rotor grande hacia la izquierda. Al final de una viga larga hay un segundo rotor, pequeño, que empuja la cola hacia un lado.",
+        "play": "Pare el rotor pequeño y mire qué hace la cabina. Vuelva a ponerlo en marcha, cargue más y busque el empuje con el que el morro se queda quieto. ¿Qué pasa si falla el motor?"
+      },
+      "view_scene": "Un helicóptero desde arriba: el rotor grande, la cabina y el rotor pequeño al final de la viga",
+      "view_balance": "Dos barras: los pares sobre la cabina y la potencia de los dos rotores",
+      "view_chart": "El empuje necesario en la cola según la masa del helicóptero, con cuatro mediciones",
+      "view_ways": "Tres helicópteros desde arriba: con rotor de cola, con dos rotores en un mástil, con dos rotores en fila",
+      "scene": {
+        "engine": "Motor en marcha",
+        "no_engine": "Motor parado",
+        "still": "Cabina quieta",
+        "right": "a la derecha: {{rate}} °/s",
+        "left": "a la izquierda: {{rate}} °/s",
+        "push": "Empuje atrás: {{push}} N",
+        "turns": "{{turns}} vueltas"
+      },
+      "balance": {
+        "torque": "Par sobre la cabina",
+        "power": "Potencia del motor",
+        "back": "cola, izquierda: {{nm}} N·m",
+        "turns": "rotor, derecha: {{nm}} N·m",
+        "lift": "rotor de arriba: {{kw}} kW",
+        "tail": "rotor de cola: {{kw}} kW",
+        "caption": "Si las barras de arriba son igual de largas, la cabina se queda quieta. Si el rotor de cola gira sin motor, toma su potencia del impulso del rotor grande."
+      },
+      "chart": {
+        "up": "Empuje en la cola en N",
+        "along": "Masa en kg",
+        "read": "medido en vuelo estacionario",
+        "caption": "El empuje que sujeta la cabina. La línea está calculada; los círculos los leyó el fabricante en el helicóptero real, a 2 m del suelo (publicado en 1973)."
+      },
+      "ways": {
+        "tail": "rotor de cola",
+        "mast": "dos en un mástil",
+        "tandem": "dos en fila",
+        "caption": "Tres maneras de librarse del par: empujar en contra por detrás o hacer girar dos rotores en sentidos opuestos."
+      },
+      "play": {
+        "title": "Sujetar la cabina",
+        "hint": "Pare el rotor de cola: la cabina gira en sentido contrario al rotor. Vuelva a ponerlo en marcha y sujete el morro con el empuje, como hace el piloto con los pedales.",
+        "caption": "La flecha exterior muestra cómo gira la cabina, en tiempo real. El rotor grande da en realidad ocho vueltas por segundo; aquí va 16 veces más despacio.",
+        "hold": "Compensar",
+        "layout": "¿Qué sujeta la cabina?",
+        "layouts": {
+          "tail": "rotor de cola en marcha",
+          "stopped": "rotor de cola parado",
+          "pair": "dos rotores arriba"
+        },
+        "engine": "El motor mueve el rotor",
+        "engine_hint": "Si el motor falla, el helicóptero baja y el aire que viene de abajo mantiene el rotor girando. La bajada no está dibujada.",
+        "push": "Empuje en la cola",
+        "push_hint": "Con cuánta fuerza empuja el rotor pequeño la cola hacia un lado. El piloto lo ajusta con los pedales.",
+        "mass": "Masa del helicóptero",
+        "mass_hint": "Más carga pide más potencia arriba y, por eso, más empuje atrás. La marca: 1089 kg.",
+        "arm": "Brazo de palanca",
+        "arm_hint": "A qué distancia del mástil está el rotor pequeño. La marca: 4,62 m, como se construyó.",
+        "torque_tile": "Par del rotor",
+        "hold_tile": "Empuje necesario en la cola",
+        "rate_tile": "Giro a la derecha",
+        "main_tile": "Rotor de arriba",
+        "tail_tile": "Rotor de cola",
+        "share_tile": "Parte del rotor de cola",
+        "status": {
+          "held": "El empuje de atrás anula el par: la cabina se queda quieta.",
+          "braking": "El empuje ya es el justo. La cabina aún gira, y el rotor de cola en marcha la frena.",
+          "right": "Falta empuje atrás: el morro gira a la derecha, al final a {{rate}} °/s. Harían falta {{hold}} N.",
+          "left": "Sobra empuje atrás: el morro gira a la izquierda, al final a {{rate}} °/s. Bastarían {{hold}} N.",
+          "stopped": "El rotor de cola está parado y nada sujeta la cabina. Desde el reposo da una vuelta en {{first}} s, y cada vez va más rápido.",
+          "pair": "Dos rotores giran en sentidos opuestos y sus pares se anulan: la cabina se queda quieta sin rotor de cola.",
+          "off": "Sin motor no hay par: el aire mueve el rotor y la cabina se queda quieta, incluso sin empuje en la cola.",
+          "off_push": "Sin motor no hay par: ahora sobra el empuje de la cola, que gira el morro a la izquierda. Quítelo.",
+          "off_turning": "Sin motor ya ningún par mueve la cabina. Solo sigue girando por inercia.",
+          "over": "Después de tres vueltas la imagen se detiene."
+        }
+      },
+      "model": {
+        "intro": "Quien gira algo es girado a su vez en sentido contrario. El motor está en la cabina y gira el rotor a la izquierda; con la misma fuerza, el rotor gira la cabina a la derecha. En el suelo la sujetan los patines; en el aire, nada.",
+        "torque": "Con cuánta fuerza gira el rotor la cabina se deduce de su potencia y su velocidad. Con 142 kW y 483 vueltas por minuto son unos 2810 N·m.",
+        "power": "Esta potencia tiene dos partes. La primera sostiene el helicóptero: el rotor lanza aire hacia abajo. La segunda arrastra las palas por el aire.",
+        "numbers": "Con 1089 kg un rotor perfecto necesitaría 99 kW; este necesita 142 kW en el modelo. Los coeficientes vienen de un informe de la NASA de 1979 sobre otro helicóptero más grande; no se ha ajustado nada.",
+        "hold": "El rotor pequeño empuja en contra con una palanca larga. A 4,62 m por detrás del mástil bastan 608 N, tanto como el peso de 62 kg. Para eso necesita 14 kW, el 9 % de la potencia de los dos rotores.",
+        "arm": "Una viga más larga ahorra potencia: a 7 m bastan 401 N y el 5,7 % de la potencia; a 4 m serían 702 N y el 10,6 %. La página no cuenta que una viga larga pesa más y cuesta más de girar.",
+        "no_engine": "Si el motor falla, el aire mueve el rotor mientras el helicóptero baja. Entonces nada en la cabina hace girar el rotor y el par desaparece. El manual de la autoridad aérea estadounidense FAA dice que prácticamente no se produce ninguno.",
+        "blade": "Cada pala del rotor es un ala que vuela en círculo. Lo que sostiene un ala:"
+      },
+      "computed": {
+        "turn": "Lo que queda del par del rotor después del empuje contrario acelera la cabina. Además, un rotor de cola en marcha frena cualquier giro: cuando la cola se mueve, el aire le llega de otra manera. Si está parado, el último término desaparece.",
+        "step": "Para cada imagen, la página calcula el giro siguiente a partir del anterior. Mientras no se cambie nada, el paso es exacto, dure lo que dure. Si falta una décima parte del empuje, el giro acaba en 19 °/s.",
+        "sources": "Se calcula con el Hughes OH-6A, un helicóptero ligero del ejército de EE. UU., porque sus datos son públicos. El momento de inercia y el freno están en un informe de la NASA de 1979; el freno es una estimación del fabricante y vale para giros pequeños. El modelo acierta el empuje medido con un margen del 6 % y la potencia del motor con uno del 7 %. La potencia del rotor de cola sale entre un 8 y un 13 % demasiado pequeña.",
+        "left_out": "Se omiten el viento del rotor grande sobre la cabina y la cola, el suelo, las pérdidas en los engranajes y la resistencia del aire a la cabina que gira. Por eso, un helicóptero real no giraría cada vez más rápido sin límite."
+      },
+      "sweet": {
+        "trick": "En el aire no hay suelo en el que apoyarse. Por eso el helicóptero necesita otra cosa que gire la cabina de vuelta: el rotor pequeño se apoya en el aire, con una palanca larga. Sin él, en el modelo, la cabina daría una vuelta en 2,1 s.",
+        "pair": "También se puede sin él: dos rotores que giran en sentidos opuestos anulan sus pares, y toda la potencia sostiene. En el modelo, el mismo motor levantaría 88 kg más. No se cuenta que dos rotores, uno encima del otro, se estorban, y la mecánica se complica.",
+        "chair": "Un experimento emparentado se hace en una silla giratoria: quien pone allí boca abajo una rueda en marcha gira también:"
+      },
+      "symbols": {
+        "Q": "par del rotor sobre la cabina",
+        "P": "potencia del rotor",
+        "Omega": "velocidad de giro del rotor, 50,6 rad/s",
+        "T": "fuerza con la que el rotor sostiene o empuja",
+        "rho": "densidad del aire, 1,225 kg/m³",
+        "A": "área que barre el rotor",
+        "kappa": "cuántas veces más necesita un rotor real: 1,15 arriba, 1,4 atrás",
+        "sigma": "parte del área que cubren las palas: 0,054 arriba, 0,118 atrás",
+        "c": "coeficiente de resistencia de las palas: 0,008 arriba, 0,0107 atrás",
+        "u": "velocidad de las puntas de las palas, 203 m/s arriba, 211 m/s atrás",
+        "F": "empuje del rotor de cola",
+        "l": "brazo de palanca, del mástil al rotor de cola",
+        "omega": "giro de la cabina, positivo a la derecha",
+        "I": "momento de inercia de la cabina, 960 kg·m²",
+        "b": "freno del rotor de cola en marcha, 0,8645 por segundo",
+        "omega_end": "giro en el que se estabiliza",
+        "dt": "tiempo hasta la imagen siguiente"
+      }
+    },
+    "checks": {
+      "cases": {
+        "helicopter": {
+          "hold": {
+            "title": "El empuje en vuelo estacionario: 130 libras",
+            "setting": "1089 kg, brazo de 4,62 m, el empuje justo sujeta.",
+            "reads": "Hughes Helicopters para la NASA (1973): en vuelo estacionario libre con 2400 libras (1089 kg), el rotor de cola del OH-6A empujaba con 130 libras, es decir, 578 N.",
+            "why": "Comprueba el par y la palanca con la realidad: 608 N. El modelo no conoce el suelo, que 2 m más abajo ayudaba a sostener. Se permite un 6 %."
+          },
+          "light": {
+            "title": "Con menos carga: 93 libras",
+            "setting": "771 kg, brazo de 4,62 m, el empuje justo sujeta.",
+            "reads": "La misma tabla: con 1700 libras (771 kg) fueron 93 libras, 414 N.",
+            "why": "Comprueba cómo crece el empuje con la carga: 411 N."
+          },
+          "share": {
+            "title": "Casi una décima parte para el rotor pequeño",
+            "setting": "1089 kg, brazo de 4,62 m, el empuje justo sujeta.",
+            "reads": "La misma tabla: de los 215 hp del motor, el rotor de cola tomaba 20,9 hp, es decir, 0,097.",
+            "why": "Comprueba la parte del rotor de cola: 0,090. Su coeficiente es una media para otro helicóptero; por eso se permite un 10 %."
+          },
+          "momentum": {
+            "title": "Lo que necesita un rotor perfecto: 99,1 kW",
+            "setting": "1089 kg; el rotor grande tiene un radio de 4,013 m.",
+            "reads": "Wikipedia, «Momentum theory»: para mantener un empuje T, un rotor en vuelo estacionario necesita al menos la raíz de T³/(2ρA).",
+            "why": "Comprueba la mayor parte de la potencia: 99,1 kW por los dos caminos."
+          },
+          "first_turn": {
+            "title": "Una vuelta en 2,12 s",
+            "setting": "1089 kg, el rotor de cola parado, la cabina parte del reposo.",
+            "reads": "Las fuentes dan el empuje medido, el brazo de palanca y el momento de inercia con dos cargas.",
+            "why": "Comprueba con qué rapidez arranca la cabina sin rotor de cola: 2,07 s. A mano se toma el par que da el empuje medido; en la página, el calculado, un 5 % mayor. Se permite un 3 %.",
+            "step": "130 libras son 578 N; por 4,62 m son 2673 N·m. El momento de inercia con 1089 kg está entre 934 y 979: 960 kg·m². Así, la cabina gana 2,79 rad/s cada segundo. Una vuelta, 2π, es la mitad de eso por el tiempo al cuadrado."
+          },
+          "settled": {
+            "title": "Una décima parte menos de empuje: 19,4 °/s",
+            "setting": "1089 kg, 547 N en lugar de 608 N en la cola.",
+            "reads": "NASA CR-3144 (1979): en vuelo estacionario el OH-6A frena un giro sobre su eje vertical con 0,8645 por segundo; además, masa, palas y momento de inercia.",
+            "why": "Comprueba la simulación tras un minuto con el cálculo a mano: 19,4 °/s por los dos caminos.",
+            "step": "Sobra una décima parte de 2810 N·m, 281 N·m. El giro crece hasta que el freno es igual de fuerte: 281 dividido por 960 y por 0,8645 son 0,339 rad/s."
+          }
+        }
+      },
+      "symbols": {
+        "helicopter_Q": "par del rotor sobre la cabina",
+        "helicopter_P": "potencia del rotor",
+        "helicopter_F": "empuje del rotor de cola",
+        "helicopter_I": "momento de inercia de la cabina, 960 kg·m²",
+        "helicopter_arm": "brazo de palanca, del mástil al rotor de cola",
+        "helicopter_Omega": "velocidad de giro del rotor, 50,6 rad/s",
+        "helicopter_b": "freno del rotor de cola en marcha, 0,8645 por segundo",
+        "helicopter_omega_end": "giro en el que se estabiliza",
+        "helicopter_rho": "densidad del aire, 1,225 kg/m³",
+        "helicopter_A": "área que barre el rotor",
+        "helicopter_T": "fuerza con la que el rotor sostiene",
+        "helicopter_Pt": "potencia del rotor de cola",
+        "helicopter_eta": "parte del rotor de cola",
+        "helicopter_time": "tiempo de la primera vuelta",
+        "helicopter_Fh": "empuje que sujeta la cabina"
+      }
+    }
+  }
+}

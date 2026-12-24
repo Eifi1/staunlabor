@@ -1,0 +1,135 @@
+{
+  "experiments": {
+    "platform": {
+      "view": "The platform from above, with the visitor standing on it",
+      "at": {
+        "stand": "A round platform turns on a bearing at floor level, with a handlebar fixed across its middle. A visitor stands on it, both hands on the bar, and gets a push. The feet stay where they are.",
+        "pull": "Leaning back with the whole body, arms straight, they turn slowly; standing upright, faster and faster. Lean out again and the spin slows down. Nobody pushes harder — the speed comes from where the body is."
+      },
+      "play": {
+        "title": "On the platform",
+        "hint": "Push to get turning, then lean out or stand up. The platform turns faster the more upright you stand.",
+        "hint_auto": "The visitor leans out, stands up, holds, and leans out again, round after round — watch the speed follow.",
+        "push": "Push",
+        "auto": "Auto: lean out and stand up",
+        "auto_hint": "Leaning out for three seconds, upright for two and a half, and back — with a push if the platform stands.",
+        "lean": "Leaning out",
+        "rate": "Turns",
+        "rate_unit": "per s",
+        "inertia": "Moment of inertia",
+        "momentum": "Angular momentum",
+        "energy": "Energy of the spin",
+        "pull": "Pull inwards on the bar",
+        "times": "Faster than leaning out",
+        "reading": "Each push gives {{push}} kg·m²/s of angular momentum. Between pushes only the bearing takes some away — however you lean, the angular momentum stays.",
+        "lean_hint": "How far the trunk leans back from the axis, the hands on the bar and the feet where they are."
+      },
+      "change": {
+        "title": "Change the exhibit",
+        "hint": "The exhibit's real numbers are not published; a light platform and a 70 kg visitor are assumed. Every change starts again.",
+        "mass": "Visitor's mass",
+        "platform_mass": "Platform's mass",
+        "diameter": "Platform's diameter",
+        "friction": "Bearing friction",
+        "friction_hint": "A steady torque against the turn: it takes angular momentum away at a constant rate until the platform stands."
+      },
+      "model": {
+        "intro": "Nothing outside the visitor turns them but the bearing. So what decides the speed is how the visitor's mass is spread around the axis.",
+        "momentum": "The angular momentum: the moment of inertia times the rate of turning. Without a push only the bearing's friction changes it, slowly and steadily.",
+        "rate": "So the rate is the angular momentum shared out over the moment of inertia: halve the inertia, double the speed.",
+        "sum": "The moment of inertia adds up every piece of mass, each counted by the square of its distance from the axis: far-out mass counts a lot, mass near the axis hardly at all.",
+        "disc": "The platform itself, a disc.",
+        "arm": "An arm, a rod from the hand on the bar to the shoulder: upright it lies along the bar; leaning out, it reaches out with the shoulder and counts for more.",
+        "lean": "Leaning out moves the trunk away from the axis: its own share plus its mass times the distance squared (the parallel-axis rule). The legs stay at the axis."
+      },
+      "symbols": {
+        "momentum": "angular momentum",
+        "inertia": "moment of inertia",
+        "omega": "rate of turning (2π times the turns per second)",
+        "friction": "the bearing's friction torque",
+        "piece": "a piece of mass",
+        "r": "its distance from the axis",
+        "platform_mass": "the platform's mass",
+        "platform_radius": "the platform's radius",
+        "arm_mass": "an arm's mass",
+        "shoulder": "how far each hand and shoulder are from the axis, to the side",
+        "lean": "how far the trunk leans out",
+        "own": "the part's own moment of inertia",
+        "energy": "the energy of the spin",
+        "pull": "the pull inwards the hands give through the bar to keep the leaning body on its circle; holding it up against its weight comes on top",
+        "trunk_mass": "the trunk's mass, with the head"
+      },
+      "sweet": {
+        "faster": "Upright, the visitor turns {{ratio}} times as fast as leaning out — with the same angular momentum.",
+        "energy": "The energy of the spin, at the same angular momentum: smaller inertia, more energy. Pulling in makes the spin more energetic, not just faster.",
+        "pull": "That energy has to come from somewhere: from the arms. Leaning out, the body needs this pull inwards to stay on its circle, and the hands give it through the bar — it grows with the square of the rate, and the visitor feels it as the bar pulling at the hands. On top of it the arms hold the leaning body up against its own weight; that part does not grow with the turn.",
+        "paid": "Standing up from leaning out, the arms do {{work}} J of work against that pull, and the spin's energy rises by exactly that, from {{from}} J to {{to}} J. The engine checks it by adding up the pull along the way in.",
+        "replay": "Here is the auto mode over sixteen seconds, from one push of {{push}} kg·m²/s: the speed leaps each time the visitor stands up and drops as they lean out, while the angular momentum only runs down, slowly and steadily, with the bearing."
+      },
+      "chart": {
+        "rate": "Turns",
+        "lean": "Leaning out",
+        "time": "Time"
+      },
+      "figures": {
+        "work": "Work to stand up",
+        "stops": "Stops after",
+        "leaning": "Leaning out",
+        "upright": "Upright",
+        "pull_leaning": "Pull, leaning out"
+      },
+      "computed": {
+        "system": "Here there is one differential equation, and it has an exact solution: the angular momentum falls in a straight line until it reaches zero — the bearing never turns the platform back. So nothing needs stepping: the rate is L/I at every moment, plain algebra. It is the simplest first-order equation there is.",
+        "l0": "the angular momentum just after the last push",
+        "t": "the time since"
+      }
+    },
+    "checks": {
+      "cases": {
+        "platform": {
+          "leaning_inertia": {
+            "title": "The moment of inertia, piece by piece",
+            "setting": "The page's visitor, 70 kg, leaning out 30 cm, hands on the bar; the platform 15 kg, 60 cm.",
+            "reads": "Each piece by its shape: the platform ½MR², the legs on the axis, the trunk d out, each arm a rod from the bar to the shoulder, d²/12 about its middle and shifted there.",
+            "why": "Checks the moment of inertia the page shows: 5.34 kg·m² leaning out. The arms are worked out here with the parallel-axis theorem, not as s² + d²/3 as in the engine.",
+            "step": "The first source gives the parallel-axis theorem and the rod about its middle, mL²/12, the second the disc and that the pieces add up to the whole."
+          },
+          "faster_upright": {
+            "title": "Upright it turns faster",
+            "setting": "No friction in the bearing: pushed once, leaning out, standing up after 2 s over 1.5 s.",
+            "reads": "With no torque from outside the angular momentum I·ω stays the same: the rate rises in the measure the moment of inertia falls.",
+            "why": "Checks the page's run against the conservation of angular momentum: 3.21 times as fast, the moment of inertia fallen from 5.34 to 1.67 kg·m²."
+          },
+          "pull": {
+            "title": "What the hands hold on the bar",
+            "setting": "Leaning out, half a turn a second.",
+            "reads": "What runs on a circle needs the force m·r·ω² towards the middle; for trunk and arms at their centres of mass, the trunk d out, each arm d/2.",
+            "why": "Checks the pull on the bar the page gives for half a turn: 124.4 N.",
+            "step": "The source gives the force for a mass on a circle. Summed over a body, the distance of its centre of mass counts; an arm reaches from the bar to the shoulder, so its centre lies d/2 out."
+          },
+          "bearing_stops": {
+            "title": "The bearing brakes it",
+            "setting": "Pushed once, 17 kg·m²/s, leaning out, with 0.2 N·m of friction in the bearing.",
+            "reads": "A steady torque takes the same from the angular momentum every second: it is used up after L/τ.",
+            "why": "Checks the page's bearing: after 85 s the platform stands still."
+          }
+        }
+      },
+      "symbols": {
+        "spin_M": "the platform's mass",
+        "spin_R": "the platform's radius",
+        "spin_ml": "the legs' mass",
+        "spin_kl": "the legs' radius of gyration",
+        "spin_mt": "the mass of trunk and head",
+        "spin_kt": "the trunk's radius of gyration",
+        "spin_d": "how far the trunk leans out",
+        "spin_ma": "one arm's mass",
+        "spin_s": "each hand's distance from the axis",
+        "spin_omega": "angular velocity",
+        "spin_F": "the hands' pull on the bar",
+        "spin_L": "angular momentum",
+        "spin_tau": "the bearing's friction, as a torque"
+      }
+    }
+  }
+}

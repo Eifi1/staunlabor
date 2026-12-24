@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "babble": {
+      "at": {
+        "book": "Abra un libro por cualquier parte y copie tres letras. Ábralo por otro sitio, busque las mismas tres y escriba la letra que las sigue allí. Y así una y otra vez, siempre con las tres últimas. Lo que resulta no lo ha escrito nadie y, sin embargo, suena como una lengua.",
+        "page": "Aquí un dado pasa las páginas por usted. El libro son cuatro cuentos de los hermanos Grimm, en alemán o en inglés. Usted decide cuántas letras mira atrás el dado: ninguna, tres o hasta ocho.",
+        "history": "Así lo describió Claude Shannon en 1948, en «A Mathematical Theory of Communication». Con dos letras anteriores obtuvo: IN NO IST LAT WHEY CRATICT FROURE BIRS. Ya en 1913 Andréi Márkov había recorrido contando las primeras 20 000 letras de «Eugenio Oneguin», de Pushkin: cuántas veces a una vocal la sigue otra vocal y cuántas una consonante."
+      },
+      "view_paper": "La hoja con las últimas líneas sorteadas; debajo, en barras, las probabilidades con las que salió el último signo",
+      "view_trick": "Gráfico: cuanta más memoria, más palabras están también en el texto, y a partir de cinco letras crece la parte copiada",
+      "odds": {
+        "even": "Todos los signos tienen la misma probabilidad",
+        "alone": "Cuántas veces está cada signo en el texto",
+        "after": "Lo que sigue a «{{before}}» en el texto"
+      },
+      "play": {
+        "title": "El dado escribe",
+        "hint": "Elija cuántas letras mira atrás el dado y lea. Con «+1» se lanza una sola vez.",
+        "step": "Sortear una letra",
+        "shuffle": "Nuevo sorteo",
+        "restart": "Hoja en blanco",
+        "text": "Contado en",
+        "texts": {
+          "german": "Cuentos, alemán",
+          "english": "Cuentos, inglés",
+          "abra": "Una palabra"
+        },
+        "sources": {
+          "german": "Se cuentan {{signs}} signos: «Hänsel und Grethel», «Rothkäppchen», «Dornröschen» y «Der Froschkönig», con la ortografía alemana de 1857.",
+          "english": "Se cuentan {{signs}} signos: «Hänsel and Grethel», «Little Red-Cap», «Little Briar-Rose» y «The Frog-King», traducidos por Margaret Hunt en 1884.",
+          "abra": "Se cuentan {{signs}} signos: «abrakadabra» y un espacio. Se puede comprobar a mano."
+        },
+        "memory": "Letras atrás",
+        "memory_hint": "La memoria del dado: la letra siguiente depende de este número de letras anteriores.",
+        "even": "Todos los signos por igual",
+        "even_note": "El dado solo conoce el alfabeto, no el texto.",
+        "caption": "Enmarcado: lo que miró el dado. Amarillo: lo que salió. Subrayado: palabras que no están en el texto elegido. Fondo de color: al menos 20 signos seguidos copiados. ␣ es el espacio.",
+        "status": {
+          "running": "El dado escribe. Deténgalo para ver de cerca una tirada.",
+          "blank": "La hoja está en blanco y el dado, listo.",
+          "start": "«{{before}}» está copiado, de un lugar del texto donde empieza una palabra. A partir de aquí decide el dado.",
+          "even": "Ha salido «{{sign}}», uno de {{places}} signos con la misma probabilidad.",
+          "alone": "Ha salido «{{sign}}». En el texto está en {{number}} de {{places}} lugares.",
+          "drawn": "Ha salido «{{sign}}». En el texto sigue a «{{before}}» en {{number}} de {{places}} lugares.",
+          "settled": "En el texto, a «{{before}}» lo sigue siempre «{{sign}}», en los {{places}} lugares. El dado no tenía elección.",
+          "once": "«{{before}}» está una sola vez en el texto, y allí sigue «{{sign}}». El dado no tenía elección."
+        },
+        "open": "Caras del dado",
+        "open_note": "Las que tendría un dado equilibrado que dejase lo mismo abierto: {{bits}} bits.",
+        "settled": "Sin elección",
+        "settled_note": "de los lugares del texto: allí solo cabe un signo",
+        "known": "Palabras conocidas",
+        "known_note": "de las palabras sorteadas están también en el texto",
+        "copied": "Copiado",
+        "copied_note": "de la hoja, cada vez al menos 20 signos seguidos"
+      },
+      "trick": {
+        "known": "Palabras conocidas",
+        "copied": "Copiado",
+        "memory": "Letras atrás"
+      },
+      "sweet": {
+        "words": "Si el dado no mira atrás, sale una sopa de letras. Si mira tres letras atrás, unas tres de cada cuatro de sus palabras inglesas están también en los cuentos, y dos de cada tres de las alemanas. Las demás solo lo parecen: «anxietly», «unhapped», «thatever». Alguna palabra desconocida sí existe, como «spoken»; solo que no aparece en los cuatro cuentos.",
+        "caption": "Medido en 20 000 signos sorteados cada vez, en tanto por ciento. Línea continua: alemán; discontinua: inglés. Cuenta como copiado lo que está exactamente así en el texto a lo largo de al menos 20 signos.",
+        "copy": "Con cuatro letras se conocen unas nueve de cada diez palabras y casi nada está copiado. Más memoria no hace al dado más listo, solo más fiel: con seis letras, más de una cuarta parte de la hoja está copiada, en trozos de al menos 20 signos; con ocho, casi nueve décimas partes. En un texto tan corto, una serie de ocho letras aparece casi siempre una sola vez, y entonces no hay nada que sortear.",
+        "sentence": "¿Puede entonces el azar escribir una frase? Este dado acierta palabras y giros cortos. Donde un trozo largo se lee como una frase de verdad, sobre todo ha copiado. Lo que significa una frase no está en ninguna de sus tablas."
+      },
+      "model": {
+        "intro": "La página cuenta qué signo sigue a qué letras en el texto. Se quitan las mayúsculas, las comas y los puntos; quedan las letras y el espacio. En el texto alemán, la ß se escribe ss.",
+        "odds": "La probabilidad del signo x después de las letras w: la parte de los lugares con w en los que sigue x.",
+        "odds_numbers": "En el texto inglés, «the» está en 821 lugares. En 486 de ellos sigue un espacio, el 59 %. A la q la sigue siempre una u.",
+        "chain": "Así, la letra siguiente solo depende de las últimas. Una serie de este tipo se llama cadena de Márkov. En el recuento de Márkov, a una vocal la seguía otra vocal solo en el 13 % de los casos; a una consonante, una vocal en el 66 %.",
+        "open": "Cuánto dejan abierto por término medio las letras anteriores, en bits. Un dado equilibrado de s caras deja abierto lo mismo.",
+        "open_numbers": "Si el dado solo conoce el alfabeto del texto alemán, tiene 29 caras. Si sabe cuántas veces aparece cada signo, quedan 16,9; con una letra anterior, 8,6; con tres, 3,2, y con ocho, 1,2.",
+        "shannon": "Shannon halló en 1951, para el inglés con espacio, 4,03 bits si solo cuenta la frecuencia, 3,32 con una letra anterior y 3,1 con dos. Los cuatro cuentos ingleses dan 4,01, 3,12 y 2,32. No son todo el inglés: su vocabulario es pequeño, y un texto corto conoce pocos casos.",
+        "many": "Tantas series de m signos son posibles con A signos distintos.",
+        "many_numbers": "Con 29 signos hay 707 281 series de cuatro. El texto alemán solo tiene 36 213 lugares, y en él aparecen 5775 grupos de cuatro distintos. Con cada letra más, la tabla se hace 29 veces mayor y queda vacía casi en todas partes.",
+        "words": "Shannon también sorteó palabras enteras, cada una según la anterior: THE HEAD AND IN FRONTAL ATTACK ON AN ENGLISH WRITER THAT THE CHARACTER OF THIS POINT.",
+        "today": "También los modelos de lenguaje actuales continúan un texto trozo a trozo y eligen el siguiente según probabilidades. Pero no las buscan en una tabla: las calcula una red entrenada con muchísimo más texto, incluso para comienzos que nunca han estado escritos en ninguna parte."
+      },
+      "computed": {
+        "draw": "Entre todos los lugares del texto donde está w, el dado elige uno, todos con la misma probabilidad. Escribe el signo que sigue allí. Shannon hizo lo mismo con el libro.",
+        "ring": "Para ello, el texto se cierra en un anillo: a su final lo sigue su principio. Así, desde cada lugar se puede seguir. A la larga, cada serie de memoria y letra siguiente aparece tantas veces como en el propio texto.",
+        "same": "Si mueve el control, el dado escribe de nuevo la hoja con los mismos números al azar. «Nuevo sorteo» toma otros.",
+        "left_out": "Se dejan fuera los signos de puntuación, la gramática más allá de esas pocas letras y todo sentido. Que 20 signos seguidos cuenten como copiados es una elección de esta página; con otro límite, la curva se desplaza."
+      },
+      "symbols": {
+        "pxw": "probabilidad de que x siga a w",
+        "nwx": "veces que x sigue a w en el texto",
+        "nw": "veces que w está en el texto",
+        "F": "lo que un signo deja abierto por término medio",
+        "pwx": "parte de los lugares del texto donde está w y sigue x",
+        "s": "caras de un dado equilibrado que deja abierto lo mismo",
+        "M": "número de series posibles",
+        "A": "número de signos distintos",
+        "m": "longitud de la serie",
+        "j": "número del lugar elegido, contado desde 0",
+        "u": "número al azar de 0 a menos de 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "babble": {
+          "even": {
+            "title": "Un dado de 27 caras",
+            "setting": "Cuentos en inglés, todos los signos por igual.",
+            "reads": "26 letras y el espacio son 27 signos. Si todos son igual de probables, cada uno deja abiertos log₂ 27 = 4,755 bits; la tabla de Shannon dice 4,76.",
+            "why": "Comprueba el alfabeto: los 27 signos de Shannon aparecen todos en los cuentos."
+          },
+          "letters": {
+            "title": "Letras frecuentes y raras",
+            "setting": "Cuentos en inglés, ninguna letra atrás.",
+            "reads": "Cada signo cuenta tantas veces como aparece. Shannon obtuvo 4,03 bits para el inglés con espacio; los cuatro cuentos dan 4,01.",
+            "why": "Comprueba las frecuencias: cuatro cuentos reparten las letras casi como la tabla de Shannon."
+          },
+          "pairs": {
+            "title": "Una letra atrás",
+            "setting": "Cuentos en inglés, una letra atrás.",
+            "reads": "Conocida la letra anterior, en Shannon quedan abiertos 3,32 bits. Los cuentos dejan abierto algo menos, 3,12.",
+            "why": "Comprueba los pares. La diferencia es mayor que con letras sueltas, pues los cuatro cuentos son un texto corto con poco vocabulario."
+          },
+          "e": {
+            "title": "Cuántas veces sale la e",
+            "setting": "Cuentos en inglés, ninguna letra atrás.",
+            "reads": "Shannon sorteó la E con la probabilidad 0,12, su parte en inglés. En los cuentos, el 13,3 % de las letras son una e, sin contar los espacios.",
+            "why": "Comprueba la letra más frecuente con el número con el que sorteó el propio Shannon."
+          },
+          "abra": {
+            "title": "Abrakadabra a mano",
+            "setting": "Una palabra, una letra atrás.",
+            "reads": "Solo después de a hay elección: dos veces b y una vez k, d y el espacio. La a está en 5 de 12 lugares. En total son 0,80 bits.",
+            "why": "Comprueba el recuento en un texto que se abarca de un vistazo.",
+            "step": "La fuente describe el sorteo según la letra anterior. La palabra y el cálculo son de esta página: después de a las probabilidades son ⅖, ⅕, ⅕ y ⅕; en los otros siete lugares no hay elección."
+          },
+          "fork": {
+            "title": "Una sola bifurcación",
+            "setting": "Una palabra, dos letras atrás.",
+            "reads": "Dos letras anteriores solo dejan elección después de «ra»: k o el espacio, una vez cada uno. Eso afecta a 2 de 12 lugares, con un bit cada uno: de media, un sexto de bit.",
+            "why": "Comprueba que más memoria deja menos abierto. A partir de cinco letras ya no queda nada abierto, y el dado solo copia.",
+            "step": "La fuente describe el sorteo según las dos letras anteriores. La palabra y el cálculo son de esta página."
+          }
+        }
+      },
+      "symbols": {
+        "babble_F": "lo que un signo deja abierto por término medio; el número de abajo es uno más que el de letras anteriores",
+        "babble_p": "parte del signo x en el texto",
+        "babble_pwx": "parte de los lugares donde está w y sigue x",
+        "babble_pxw": "probabilidad de que x siga a w",
+        "babble_q": "parte de la e entre las letras",
+        "babble_ne": "número de letras e en el texto",
+        "babble_n": "número de letras del texto, sin espacios"
+      }
+    }
+  }
+}

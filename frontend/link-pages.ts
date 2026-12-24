@@ -138,7 +138,7 @@ export function notFoundPage(index: string): ShellFile {
 
 // ── The German words ────────────────────────────────────────────────────
 
-/** A catalogue, as `de-CH.json` is. */
+/** A whole catalogue, the exhibits' own words in it (`whole-catalogue.ts`). */
 type Catalogue = { readonly [key: string]: unknown };
 
 /** The string at `key` (dots between the parts), or an error naming the key:
@@ -178,11 +178,13 @@ const main = (inner: string) => `<main class="mx-auto max-w-3xl space-y-4 px-4 p
 function exhibitBody(catalogue: Catalogue, exhibit: string, listPath: string): string {
   const say = (key: string) => escapeHtml(word(catalogue, key));
   const block = (catalogue.experiments as Catalogue)[exhibit] as Catalogue | undefined;
+  // Without this the page went out with its title alone, and nothing failed.
+  if (!block) throw new Error(`experiments.${exhibit}: no words in de-CH`);
   const parts: [string, unknown][] = [
-    ["at_the_exhibit", block?.at],
-    ["sweet_spot", block?.sweet],
-    ["what_happens", block?.model],
-    ["computed", block?.computed],
+    ["at_the_exhibit", block.at],
+    ["sweet_spot", block.sweet],
+    ["what_happens", block.model],
+    ["computed", block.computed],
   ];
   const sections = parts
     .map(([name, section]) => [name, prose(section)] as const)

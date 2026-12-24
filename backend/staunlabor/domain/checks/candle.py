@@ -15,7 +15,7 @@ and Lawson (1999) only the closing passage another page quotes; both articles
 of the Journal of Chemical Education stand behind a paywall.
 
 There is no time loop: the page draws the browser port (``simulate/candle.ts``),
-held to this engine by ``engine-cases.json``. The expected values are the
+held to this engine by ``simulate/cases``. The expected values are the
 sources' numbers worked by hand, never the engine's ``per_gram``.
 """
 

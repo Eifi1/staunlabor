@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "iontrap": {
+      "at": {
+        "trap": "Négy fémrúd között egyetlen töltött atom, egy ion lebeg a légüres térben. Semmi sem ér hozzá. Egy lézer fényre készteti, és egy érzékeny kamera fénypontként mutatja.",
+        "field": "Elektromos tér tartja. Az álló tér erre nem képes: ha az egyik irányban középre nyomja az iont, a másikban kifelé húzza. Ezért a teret megfordítják, másodpercenként sok milliószor.",
+        "you": "Itt Ön állíthatja meg a teret, vagy hagyhatja váltakozni, és Ön választja meg az iont, a feszültséget és a frekvenciát. A kezdőértékekkel minden 23,5 milliószor lassabban megy, mint a valóságban."
+      },
+      "view_scene": "Ion golyóként egy fel-le átbillenő nyergen, alatta az útja négy rúd között",
+      "view_chart": "Az ion útja az időben mindkét irányban, a rudak között",
+      "view_edge": "A három ion q száma ennél a feszültségnél és frekvenciánál, és a határ, ameddig a tér tart",
+      "view_trick": "A tér két ciklusa: fent az ion remegése, lent a befelé és a kifelé ható lökés",
+      "scene": {
+        "energy": "Az ion energiája a térben",
+        "rods": "A csapda a rudak irányából nézve"
+      },
+      "chart": {
+        "rod": "rúd",
+        "a": "A irány",
+        "b": "B irány",
+        "flips": "{{n}} ciklus",
+        "caption": "Az ion útja az elengedés után az A rudak és a B rudak felé. A rudak fent és lent vannak; kereszt jelöli, hol ütközik neki az ion."
+      },
+      "lanes": {
+        "caption": "Egyetlen szám, a q dönt. Színezve: eddig tart a váltakozó tér. Azonos feszültségnél a könnyű ionok q-ja nagyobb, mint a nehezeké; a nyíl azt jelenti: még messzebb jobbra."
+      },
+      "trick": {
+        "farther": "kijjebb",
+        "nearer": "beljebb",
+        "inwards": "lökés befelé: {{times}}-szoros",
+        "outwards": "kifelé: {{times}}-szoros",
+        "caption": "A tér két ciklusa a kezdőértékekkel, első közelítésben. Fent: hol van éppen az ion. Lent: milyen erősen lök ott a tér egy nem remegő ionhoz képest."
+      },
+      "play": {
+        "title": "Egy ion elengedése",
+        "hint": "Állítsa meg a teret: az ion megszökik. Hagyja újra váltakozni, majd növelje a feszültséget, amíg az ion mégis elvész.",
+        "let_go": "Elengedés",
+        "caption": "Fent az ion energiája nyeregként: lejtőnek lefelé húzza a tér. Ez a magasság nem térbeli magasság. Az iont a középtől kb. 0,2 mm-re engedjük el, hogy látszódjon az útja; egy lézerfénnyel hűtött ion sokkal kevésbé mozog.",
+        "field": "A tér",
+        "fields": {
+          "still": "áll",
+          "flip": "váltakozik"
+        },
+        "ion": "Az ion",
+        "ions": {
+          "magnesium": "Magnézium",
+          "calcium": "Kalcium",
+          "barium": "Bárium"
+        },
+        "volts": "Feszültség",
+        "volts_hint": "A két rúdpár közötti váltakozó feszültség legnagyobb értéke. A jel, 1600 V, a mi választásunk az innsbrucki csapdához.",
+        "mhz": "Frekvencia",
+        "mhz_hint": "Másodpercenként hány milliószor vált oda és vissza a tér. A jel, 23,5 MHz, az innsbrucki csapda frekvenciája.",
+        "q": "q szám (0,908 alatt tart)",
+        "edge": "Eddig tart",
+        "swing": "Lassú lengés",
+        "swing_note": "egyszerű képlet: {{simple}} MHz",
+        "depth": "Tartás a rúdig, kb.",
+        "pair": "Két ion egymás mellett",
+        "pair_note": "hosszában {{mhz}} MHz tartja",
+        "nothing": "semmi sem tart",
+        "status": {
+          "still": "A tér áll: az ion legurul a nyeregről, és {{time}} ns múlva egy rúdnak ütközik.",
+          "held": "Az ion fogva marad: lassan leng a közép körül, másodpercenként {{swing}} milliószor, és közben a tér ütemére remeg.",
+          "wide": "A közép közelében az ion fogva maradna. Ilyen messze elengedve szélesebben leng, mint a csapda, és {{time}} ns múlva egy rúdnak ütközik.",
+          "lost": "Elveszett: q = {{q}} mellett a váltakozó tér nem tartja meg ezt az iont. {{time}} ns múlva egy rúdnak ütközik."
+        }
+      },
+      "model": {
+        "intro": "Az ion itt olyan atom, amelyből hiányzik egy elektron: egy pozitív elemi töltést hordoz. A modell a rudakra merőlegesen, két irányban követi; a rudak mentén egy igazi csapdában két állandó feszültségű csúcs tartja.",
+        "saddle": "Az ion elektromos energiája a rudak között: egy nyereg, amely az egyik rúdpár felé emelkedik, a másik felé lejt. A koszinusz a feszültség ütemére billenti át.",
+        "still": "Miért nem megy soha váltakozás nélkül: üres térben az elektromos energia görbületei a három irányban mindig kioltják egymást. Ha az egyik irányban emelkedik, egy másikban lejt; mélyedés nincs (Earnshaw tétele). 1600 V-nál az oldal kalciumionja 36 ns múlva egy rúdnak ütközik.",
+        "motion": "Tömeg szorozva gyorsulással egyenlő az erővel, irányonként külön. A két egyenlet csak az előjelben különbözik: ami x-ben középre nyom, az y-ban kifelé húz, fél rezgéssel később pedig fordítva.",
+        "q": "Ha az időt a tér ciklusaiban számoljuk, egyetlen szám marad. 0,908 alatt a közép közelében lévő ion fogva marad, fölötte elvész, bárhogyan engedjük is el; csak jóval az oldal értékein túl volnának megint keskeny sávok, amelyek tartanak.",
+        "q_numbers": "A csapda méretei egy innsbruckiét követik: kb. 0,8 mm a középtől a rudakig, 23,5 MHz, kalcium-40. 1600 V mellett q = 0,554, és az ion 2624 V-tól vész el. A forrás csak néhány kilovoltot említ csúcstól csúcsig. Az 1600 V-ot úgy választottuk, hogy az ion az ott megfigyelt 5,0 MHz közelében lengjen: a modellben 4,94-dal. Ez tehát nem igazolja a modellt.",
+        "mass": "Minél könnyebb az ion, annál nagyobb a q. 23,5 MHz-en a magnézium már 1575 V-tól elvész, a bárium csak 9055 V-tól. Így válogatják szét az atomokat tömegük szerint; e csapda egyik rokona elterjedt tömegspektrométer. És nagyobbal is megy: 1959-ben töltött alumíniumszemcsék lebegtek egy ilyen csapdában, kb. 50 Hz-en.",
+        "bowl": "Amíg q kicsi, a váltakozó tér átlagosan úgy hat, mint egy kerek tál. Az ion ebben leng ω körfrekvenciával; D azt adja meg, milyen magasra ér a tál a rudaknál. Ezt a magasságot itt vezettük le.",
+        "bowl_numbers": "A kezdőértékekkel az egyszerű képlet 4,94 helyett 4,60 MHz-et ad: q ehhez már kissé nagy. A tál kb. 111 eV mély (egy elemi töltés 1 V befutásakor nyer 1 eV-ot). Egy szobahőmérsékletű atom átlagosan csak 0,04 eV mozgási energiát hoz magával.",
+        "pair": "Ugyanabban a csapdában két ion taszítja egymást, és ott jut nyugalomba, ahol a csapda ugyanolyan erősen nyomja össze őket.",
+        "pair_numbers": "A rudak mentén 1,2 MHz-cel ez kalciumnál 5,0 µm. Innsbruckban ilyen messze álltak egymástól az ionok, elég távol ahhoz, hogy egy lézersugár egyenként találja el őket.",
+        "disc": "Wolfgang Paul 1989-ben a Nobel-előadásán egy acélgolyóval mutatta be a gondolatot egy forgó, nyereg alakú korongon. Ez rokon, de nem ugyanaz: a csapdában a nyereg nem forog, hanem átbillen, és arra más egyenlet érvényes.",
+        "uses": "Az ioncsapdáért Hans Dehmelt és Wolfgang Paul 1989-ben megkapta a fizikai Nobel-díj egyik felét, Norman Ramsey a másikat. A csapdába ejtett ionok ma nagyon pontos óraként és kvantumszámítógépek építőelemeként szolgálnak."
+      },
+      "computed": {
+        "system": "Mindkét irány egy-egy másodrendű differenciálegyenlet, vagyis két szám: hely és sebesség. Az együtthatója a tér ütemére változik; ez a Mathieu-egyenlet.",
+        "matrix": "Mivel az egyenlet lineáris, a tér minden ciklusa ugyanazt teszi a hellyel és a sebességgel: megszorozza őket egy M mátrixszal. Ha az átlója összegének abszolút értéke 2-nél kisebb, a sajátértékei az egységkörön vannak, és semmi sem nő.",
+        "solved": "Az oldal a klasszikus Runge–Kutta-módszerrel számolja az utat, ciklusonként 100 lépésben, 24 cikluson át vagy a rúdig. Az M-hez egy ciklust 400 lépésben számol az (1, 0) és a (0, 1) kezdésből. A q = 0,908 határt felezéssel találtuk; M-ből következik a lassú lengés is.",
+        "left_out": "Elhagytuk a rudak végén lévő csúcsokat, amelyek tere kissé kifelé nyomja az iont; a rudak valódi alakját; a szórt tereket, amelyek eltolják az iont a középtől; a lézert, amely hűti és fényre készteti; és a kvantummechanikát, amelyet egy csaknem nyugalomig hűtött ion követ."
+      },
+      "sweet": {
+        "trick": "A tér ugyanannyi ideig löki az iont befelé, mint kifelé, és azt hinnénk, ez kioltja egymást. De kijjebb erősebb a tér, és az ion az ütemére remeg. Amikor a tér befelé lök, az ion éppen kijjebb van; amikor kifelé lök, beljebb. Ezért minden alkalommal a befelé ható lökés győz.",
+        "numbers": "A kezdőértékekkel a befelé ható lökés a legerősebb pillanatában 1,28-szor akkora, mint egy nem remegő ionnál, a kifelé ható csak 0,72-szor: első közelítésben, amely kis q-ra érvényes.",
+        "limit": "A túl sok árt: nagyobb feszültségnél az ion jobban remeg, és q = 0,908-tól a lengései felerősödnek, ahelyett hogy kicsik maradnának. Ilyenkor kisebb feszültség vagy gyorsabb váltakozás segít.",
+        "kapitza": "Ennek a fogásnak egy közeli rokona tart egyenesen egy rudat „Az inga, amely fejjel lefelé áll” című kiállítási tárgynál."
+      },
+      "symbols": {
+        "W": "az ion elektromos energiája",
+        "e": "elemi töltés, az ion töltése",
+        "V0": "a rúdpárok közötti feszültség legnagyobb értéke",
+        "r0": "távolság a középtől a rudakig",
+        "Omega": "a tér körfrekvenciája, 2π szorozva a frekvenciájával",
+        "t": "idő",
+        "xy": "az ion helye a középtől, a két rúdpár felé",
+        "m": "az ion tömege",
+        "acc": "gyorsulás a két irányban",
+        "q": "a döntő szám",
+        "omega": "a lassú lengés körfrekvenciája",
+        "D": "a tál magassága a rudaknál, feszültségként",
+        "d": "két nyugvó ion távolsága",
+        "eps0": "elektromos állandó",
+        "omegaz": "a rudak menti lengés körfrekvenciája",
+        "M": "egy ciklus mátrixa",
+        "state": "hely és sebesség egy ciklus előtt és után"
+      }
+    },
+    "checks": {
+      "cases": {
+        "iontrap": {
+          "edge": {
+            "title": "A kalcium 2624 V-tól elvész",
+            "setting": "Kalcium-40 23,5 MHz-en, 0,8 mm a középtől a rudakig, a feszültség éppen a határ alatt.",
+            "reads": "Egyenfeszültség nélkül az a tartomány, ahol a Mathieu-egyenlet megoldása korlátos marad, ott ér véget, ahol b₁(q) nulla lesz. A forrás a b₁-et q⁸-ig terjedő sorként adja meg.",
+            "why": "Azt a határt ellenőrzi, amelyen túl az ion elvész. Kézzel: b₁(q) = 0, ha q = 0,90805, ami kalciumnál 23,5 MHz-en 2623,9 V.",
+            "step": "a = 0 esetén a stabil tartomány q = 0-nál kezdődik, és az a = b₁(q) görbénél ér véget. Ennek zérushelyét a q = 2eV₀/(m·r₀²·Ω²) képletbe téve és V₀-ra megoldva kapjuk a feszültséget."
+          },
+          "swing": {
+            "title": "A lassú lengés: 4,94 MHz",
+            "setting": "A kezdőértékek: kalcium-40, 1600 V, 23,5 MHz.",
+            "reads": "A forrás lánctörtje az a-t és a q-t a Mathieu-egyenlet ν kitevőjéhez köti. a = 0 és q = 0,5537 esetén ν = 0,42013; az ion a tér egy ciklusa alatt ν/2-ször leng.",
+            "why": "A lépésenként számolt ciklust a lánctörttel ellenőrzi. Kézzel: 0,42013 · 23,5 MHz/2 = 4,9366 MHz. Az innsbrucki csapdában 5,0 MHz-et figyeltek meg, olyan feszültségnél, amelyet a forrás nem ad meg pontosan. A mi 1600 V-unkat úgy választottuk, hogy a lengés ehhez közel essen; ez tehát nem igazolja a modellt."
+          },
+          "simple": {
+            "title": "Bárium: 1,33 MHz az egyszerű képlettel",
+            "setting": "Bárium-138 1600 V-on és 23,5 MHz-en, q = 0,16.",
+            "reads": "Ha a remegéstől eltekintünk, az ion úgy mozog, mintha egy tálban volna, eV₀/(√2·Ω·m·r₀²) körfrekvenciával.",
+            "why": "Azt ellenőrzi, hogy kis q-nál a váltakozó tér úgy hat, mint egy tál. Kézzel 1,3331 MHz; az oldal pontosan számol, és 1,3399-et kap, fél százalékkal többet: ez a következő tag, 3q²/16."
+          },
+          "depth": {
+            "title": "A tál 111 eV mély",
+            "setting": "A kezdőértékek: kalcium-40, 1600 V, 23,5 MHz.",
+            "reads": "A tál energiája ½·m·ω²·(x² + y²), ahol ω = eV₀/(√2·Ω·m·r₀²). Paul a maga kerek csapdájára a (q/8)·V mélységet adja meg.",
+            "why": "Azt ellenőrzi, milyen erősen ül az ion. Kézzel: ½·m·ω²·r₀² = 110,74 eV, ugyanannyi, mint q·V₀/8.",
+            "step": "A rúdnál x = r₀ és y = 0. A forrás ω-jával ½·m·ω²·r₀² értéke e²V₀²/(4·m·Ω²·r₀²), és ez e·q·V₀/8."
+          },
+          "pair": {
+            "title": "Két ion, egymástól 5 µm-re",
+            "setting": "Két kalciumion egymás mellett, a rudak mentén 1,2 MHz-cel tartva.",
+            "reads": "Az innsbrucki láncban az ionok kb. 5 µm-re álltak egymástól, 1,2 MHz mellett a rudak mentén. Két ionnál a távolság (2·e²/(4πε₀·m·ω²))^(1/3).",
+            "why": "A távolságot egy laboratórium értékével ellenőrzi. Kézzel a képlet 4,96 µm-t ad; a forrásban csak egy számjegy van."
+          },
+          "still": {
+            "title": "Álló térben: 36 ns múlva a rúdnál",
+            "setting": "Kalcium-40, 1600 V, a tér áll.",
+            "reads": "Állandó feszültségnél az egyik rúdpár felé ható erő mindig kifelé mutat, és a középtől mért távolsággal nő.",
+            "why": "A lépésenként számolt utat ott ellenőrzi, ahol zárt megoldás is van. Kézzel: arcosh(1/0,12)/√(eV₀/(m·r₀²)) = 36,17 ns.",
+            "step": "Az m·ÿ = (eV₀/r₀²)·y egyenletből ÿ = κ²·y következik, nyugalomból elengedve pedig y = y₀·cosh(κt). y₀ = 0,12·r₀ esetén y = r₀, ha cosh(κt) = 1/0,12."
+          }
+        }
+      },
+      "symbols": {
+        "iontrap_q": "a döntő szám",
+        "iontrap_V0": "a feszültség legnagyobb értéke",
+        "iontrap_m": "az ion tömege",
+        "iontrap_r0": "távolság a középtől a rudakig",
+        "iontrap_Omega": "a tér körfrekvenciája",
+        "iontrap_e": "elemi töltés",
+        "iontrap_nu": "a Mathieu-egyenlet kitevője",
+        "iontrap_f": "a tér frekvenciája",
+        "iontrap_fs": "a lassú lengés frekvenciája",
+        "iontrap_D": "a tál mélysége",
+        "iontrap_d": "a két ion távolsága",
+        "iontrap_eps0": "elektromos állandó",
+        "iontrap_omegaz": "a rudak menti lengés körfrekvenciája",
+        "iontrap_t": "idő a rúdig"
+      }
+    }
+  }
+}

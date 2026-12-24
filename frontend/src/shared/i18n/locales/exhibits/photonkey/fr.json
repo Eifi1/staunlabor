@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "photonkey": {
+      "at": {
+        "photons": "Anna envoie à Ben une clé secrète, une suite aléatoire de zéros et de uns. Chaque chiffre tient dans une seule particule de lumière, un photon : dans la direction où il vibre.",
+        "crosses": "Anna a pour cela deux croix de filtres, + pour l’horizontale et la verticale, × pour les deux obliques. Ben ne sait pas laquelle elle prend et choisit la sienne au hasard. Ensuite, tous deux disent ouvertement quelle croix ils avaient, mais pas quel chiffre. Si c’était la même, ils gardent le chiffre.",
+        "you": "Vous êtes au milieu et vous écoutez. Lisez un photon et renvoyez-le. À la fin, Anna et Ben comparent à voix haute une partie de leurs chiffres, et l’on voit alors si vous avez laissé des traces."
+      },
+      "view_scene": "Un photon en route d’Anna vers Ben en passant par l’espionne, avec les filtres et les chiffres ; en dessous, les bits comparés",
+      "view_table": "Tableau des derniers photons : filtre et bit d’Anna, de l’espionne et de Ben, et ce qu’ils sont devenus",
+      "view_errors": "Part de bits faux selon l’angle du filtre espion : croissante pour +, décroissante pour ×, toujours 25 % en moyenne",
+      "view_left": "Ce qui reste de la clé selon la part de bits faux : de 100 % à rien à 11 %",
+      "scene": {
+        "anna": "Anna",
+        "listener": "Espionne",
+        "ben": "Ben",
+        "bit": "Bit {{bit}}",
+        "passes": "laisse passer",
+        "dropped": "Croix différentes : le bit est écarté.",
+        "same": "Même croix, même bit.",
+        "wrong": "Même croix, et pourtant des bits différents !"
+      },
+      "table": {
+        "anna_filter": "Anna : croix",
+        "anna_bit": "Anna : bit",
+        "listener_filter": "Espionne : filtre",
+        "listener_bit": "Espionne : bit",
+        "ben_filter": "Ben : croix",
+        "ben_bit": "Ben : bit",
+        "result": "Comparaison",
+        "caption": "Les huit derniers photons, le plus récent à droite. Sur fond gris, ceux pour lesquels Anna et Ben avaient la même croix. ✓ : même bit, ✗ : bit différent, point : écarté."
+      },
+      "errors": {
+        "upright": "bits avec +",
+        "slanted": "bits avec ×",
+        "mean": "tous ensemble",
+        "axis": "Angle du filtre espion par rapport à +",
+        "caption": "Combien des bits gardés sont faux si l’espionne lit chaque photon, selon l’angle de son filtre. 0° est +, 45° est ×."
+      },
+      "left": {
+        "axis": "Part de bits faux",
+        "limit": "11 % : fini",
+        "all": "tout est écouté",
+        "caption": "Quelle part des bits reste comme clé secrète, d’après la preuve de Shor et Preskill. Avec 5 % d’erreurs, c’est encore 43 % ; à partir de 11 %, plus rien."
+      },
+      "play": {
+        "title": "Écouter sur la ligne",
+        "hint": "Lisez le prochain photon avec + ou avec ×, ou laissez-le passer. Ou envoyez-en beaucoup et laissez l’espionne travailler selon vos réglages.",
+        "burst": "{{photons}} d’un coup",
+        "caption": "La double flèche montre comment vibre le photon : horizontale ou montant vers la droite signifie 0, verticale ou montant vers la gauche signifie 1. Les cases sont les bits comparés à voix haute : une coche s’ils sont égaux, une croix sur fond rouge s’ils diffèrent.",
+        "hand": "Le prochain photon",
+        "hands": {
+          "upright": "lire avec +",
+          "slanted": "lire avec ×",
+          "pass": "laisser passer"
+        },
+        "filter": "Filtre de l’espionne",
+        "filters": {
+          "coin": "+ ou × à pile ou face",
+          "fixed": "angle fixe"
+        },
+        "filter_deg": "Angle de son filtre",
+        "filter_deg_hint": "0° est la croix +, 45° la croix ×. Le repère, 22,5°, est juste entre les deux.",
+        "read_pct": "Photons écoutés",
+        "read_pct_hint": "Quelle part des photons l’espionne lit. Elle laisse les autres intacts.",
+        "compared": "Bits comparés à voix haute",
+        "compared_hint": "Tant de bits gardés, Anna et Ben se les disent ouvertement. Ils ne sont ensuite plus secrets ; la clé se fait avec les autres.",
+        "noise_pct": "Erreurs de la ligne",
+        "noise_pct_hint": "Tant de bits sur cent sont retournés par la ligne elle-même. Le repère, 11 %, est la limite pour une clé secrète.",
+        "theory": "Selon la théorie",
+        "error": "Faux parmi les bits gardés",
+        "once": "Tous les bits comparés égaux : une fois sur",
+        "tries": "cas",
+        "learned": "Ce qu’elle sait de chaque bit gardé",
+        "bit": "bit",
+        "key_left": "Reste comme clé",
+        "status": {
+          "none": "Aucun photon n’est encore en route.",
+          "waiting": "Envoyés : {{sent}}. Anna et Ben n’ont encore jamais eu la même croix.",
+          "clean": "Comparés : {{compared}}, aucune différence. Si quelqu’un lit chaque photon, cela arrive au plus dans un cas sur {{odds}}.",
+          "caught": "Comparés : {{compared}}, différents : {{wrong}}. Cette ligne ne fait pas d’erreurs elle-même, donc quelqu’un a écouté. La clé est jetée.",
+          "high": "Comparés : {{compared}}, différents : {{wrong}}, soit {{rate}} %. C’est plus de 11 % : la clé est jetée, que ce soit la faute de la ligne ou de l’espionne.",
+          "low": "Comparés : {{compared}}, différents : {{wrong}}, soit {{rate}} %. Impossible de voir si c’était la ligne ou l’espionne. Anna et Ben supposent le pire et raccourcissent la clé."
+        }
+      },
+      "model": {
+        "intro": "Un filtre pose au photon une question à deux réponses possibles : le long ou en travers ? Ensuite le photon vibre comme il a répondu ; ce qu’il y avait avant est perdu.",
+        "pass": "La probabilité qu’un photon sorte le long du filtre. Si la croix est bien placée, la réponse est certaine. Si elle est décalée de 45°, c’est un pile ou face.",
+        "sift": "Anna et Ben choisissent leurs croix indépendamment, ils ont donc en moyenne la même pour un photon sur deux. Sans espionne et sans erreurs de la ligne, ces bits concordent tous.",
+        "quarter": "La part de faux parmi les bits gardés si l’espionne lit chaque photon. Le premier terme vaut pour les bits avec +, le second pour les bits avec × ; ensemble ils donnent la même chose à tout angle (déduit). Si une pièce décide entre + et ×, c’est aussi un quart.",
+        "unseen": "La probabilité que n bits comparés concordent tous bien que chaque photon ait été lu.",
+        "unseen_numbers": "Avec 20 bits, c’est 3 cas sur 1000 ; avec 72 bits, plus qu’un sur un milliard. Ce n’est jamais tout à fait exclu.",
+        "noise": "Une vraie ligne fait aussi des erreurs elle-même, et personne ne voit à un bit faux d’où il vient. Anna et Ben supposent le pire : toutes les erreurs viennent de l’espionne. Ils corrigent les erreurs et raccourcissent la clé jusqu’à ce qu’elle n’en sache presque plus rien.",
+        "left": "Cette part des bits reste comme clé secrète, d’après la preuve de Peter Shor et John Preskill (2000). À 11 % d’erreurs, elle est nulle.",
+        "fibre": "Dans le verre, la plupart des photons se perdent. En 2018, un groupe autour de l’Université de Genève a annoncé une telle clé à travers 421 km de fibre optique en bobines, avec une méthode apparentée. Avec une perte de 71,9 décibels, un photon sur un peu plus de 15 millions arrive ; il est resté environ un bit secret toutes les quatre secondes. Un amplificateur n’aide pas : il devrait copier un photon inconnu, et la mécanique quantique l’exclut.",
+        "history": "Charles Bennett et Gilles Brassard ont proposé la méthode en 1984 ; elle s’appelle BB84 d’après eux. Dans la littérature, Anna, Ben et l’espionne s’appellent Alice, Bob et Eve. En octobre 2007, le canton de Genève a protégé avec un appareil de la société ID Quantique la ligne utilisée pour le dépouillement des élections fédérales suisses."
+      },
+      "computed": {
+        "draws": "Il n’y a pas besoin de pas de temps. Pour chaque photon, huit nombres aléatoires sont tirés : le bit d’Anna, sa croix, si l’espionne lit, sa pièce, sa réponse, la croix de Ben, sa réponse à lui et si la ligne retourne le bit. Le générateur aléatoire a une graine (Mulberry32), chaque photon peut donc être recalculé seul.",
+        "both": "L’espionne et la ligne ensemble : un bit est faux si exactement l’une des deux l’a retourné.",
+        "first": "Ici, ce sont les premiers bits gardés qui sont comparés. En réalité, on les tire au sort quand tous les photons sont arrivés, sinon l’espionne laisserait justement ceux-là tranquilles. De plus, 20 bits ne donnent qu’une estimation grossière de la part d’erreurs ; une vraie clé demande des suites bien plus longues.",
+        "left_out": "On laisse de côté que les vraies sources de lumière envoient parfois deux photons à la fois ; l’espionne peut alors en garder un. Celle d’ici mesure en outre chaque photon aussitôt. La preuve de Shor et Preskill lui permet tout ce que la mécanique quantique autorise, mais suppose une source parfaite. Ce qui se passe lors d’une mesure, le modèle ne le dit pas, seulement à quelle fréquence vient chaque réponse.",
+        "genuine": "Tout le monde peut entendre la conversation qui suit, mais personne ne doit pouvoir la falsifier. Sinon l’espionne se ferait passer auprès de chacun pour l’autre, comme la faussaire de « Un secret convenu devant tout le monde ». Là, un calcul difficile protège la clé, ici c’est la mesure."
+      },
+      "sweet": {
+        "trick": "L’espionne doit deviner. On ne voit pas à un photon s’il a été envoyé avec + ou avec ×, et elle ne peut le lire qu’une fois. Une fois sur deux, elle prend la mauvaise croix ; le photon vibre ensuite dans sa direction à elle et non dans celle d’Anna. Si Ben l’interroge alors avec la croix d’Anna, il obtient le mauvais bit dans la moitié de ces cas. En tout, cela fait un quart en moyenne.",
+        "between": "Et si elle tient le filtre entre les deux ? À 22,5°, elle lit même 85 bits sur 100 correctement, avec l’une des croix seulement 75. Cela ne lui sert à rien : la réponse de Ben à ses photons est tout aussi incertaine, et de nouveau un quart est faux. Si elle tourne le filtre vers +, elle épargne les bits avec + et gâte d’autant plus ceux avec ×.",
+        "price": "Lire a donc un prix. Un photon lu lui révèle en moyenne un demi-bit au plus et rend faux un bit gardé sur quatre. Si elle n’en lit qu’un sur dix, un bit sur quarante seulement est faux ; avec 20 bits comparés, cela passe inaperçu dans six cas sur dix. Mais alors elle ne sait presque rien."
+      },
+      "symbols": {
+        "P": "probabilité de sortir le long du filtre",
+        "alpha": "direction où vibre le photon",
+        "beta": "angle du filtre",
+        "e": "part de faux parmi les bits gardés",
+        "phi": "angle de son filtre par rapport à +",
+        "U": "probabilité qu’aucune différence n’apparaisse",
+        "n": "nombre de bits comparés",
+        "r": "part des bits qui reste comme clé",
+        "h": "entropie : à quel point un bit faux avec la part e est incertain",
+        "q": "part que l’espionne retourne",
+        "f": "part que la ligne retourne",
+        "p": "part des photons qu’elle lit"
+      }
+    },
+    "checks": {
+      "cases": {
+        "photonkey": {
+          "half": {
+            "title": "Même croix : un photon sur deux",
+            "setting": "Personne n’écoute, une ligne sans erreurs.",
+            "reads": "Ben n’obtient des bits utiles que de la moitié des photons, ceux pour lesquels il a deviné la bonne croix.",
+            "why": "Vérifie le choix des croix sur des photons tirés. Sur 40 000, 50,0 % sont gardés."
+          },
+          "quarter": {
+            "title": "Chaque photon lu avec + : un quart de faux",
+            "setting": "L’espionne lit chaque photon, son filtre fixé à 0°.",
+            "reads": "Si quelqu’un lit et remplace tous les photons avec la même croix, un quart des bits que Ben lit avec la croix d’Anna est faux.",
+            "why": "Vérifie l’écoute photon par photon. Sur quelque 20 000 bits gardés, 24,6 % sont faux, un quart aux hasards du tirage près."
+          },
+          "learned": {
+            "title": "Ce qu’elle apprend : un demi-bit au plus",
+            "setting": "L’espionne lit chaque photon, + ou × à pile ou face.",
+            "reads": "Aucune mesure faite avant l’annonce de la croix ne donne en moyenne plus d’un demi-bit par photon.",
+            "why": "Vérifie ce que rapporte l’écoute. À la main : avec la bonne croix elle apprend un bit entier, avec la mauvaise rien ; les deux sont aussi fréquents."
+          },
+          "seventytwo": {
+            "title": "72 bits : une fois sur un milliard",
+            "setting": "L’espionne lit chaque photon, 72 bits sont comparés.",
+            "reads": "Pour découvrir une espionne avec la probabilité 0,999999999, il faut comparer 72 bits.",
+            "why": "Vérifie la chance de rester inaperçue. À la main : (3/4)⁷² = 1,01·10⁻⁹. 2 % sont admis, car la source arrondit à des bits entiers."
+          },
+          "limit": {
+            "title": "À partir de 11 % d’erreurs, plus de clé",
+            "setting": "Personne n’écoute, la ligne retourne 11 % des bits.",
+            "reads": "La méthode fonctionne tant que moins de 11 % des bits sont faux ; là, 1 − 2h(e) atteint zéro.",
+            "why": "Vérifie la formule de ce qui reste de la clé. La page cherche son zéro et trouve 0,1100."
+          },
+          "between": {
+            "title": "Le filtre juste entre les deux : encore un quart",
+            "setting": "L’espionne lit chaque photon, son filtre fixé à 22,5°.",
+            "reads": "Un photon isolé traverse un filtre avec la probabilité cos²(α − β) et est absorbé sinon.",
+            "why": "Vérifie qu’aucun angle ne la sauve. À la main : c = cos² 22,5° = 0,8536, donc 1 − 0,7286 − 0,0214 = 0,25.",
+            "step": "À 22,5°, son filtre est également incliné par rapport aux deux croix. Le bit de Ben est juste si les deux filtres répondent bien, c², ou tous deux mal, (1 − c)². Ce qui reste est faux."
+          }
+        }
+      },
+      "symbols": {
+        "photonkey_k": "part des photons qui sont gardés",
+        "photonkey_e": "part de faux parmi les bits gardés",
+        "photonkey_I": "ce qu’elle apprend d’un bit gardé, en bits",
+        "photonkey_U": "probabilité qu’aucune différence n’apparaisse",
+        "photonkey_n": "nombre de bits comparés",
+        "photonkey_h": "entropie : à quel point un bit faux avec la part e est incertain",
+        "photonkey_c": "probabilité qu’un filtre réponde bien",
+        "photonkey_phi": "angle du filtre par rapport à la croix"
+      }
+    }
+  }
+}

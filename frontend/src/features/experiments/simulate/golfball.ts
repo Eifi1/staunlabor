@@ -1,6 +1,6 @@
 /**
  * The golf ball with dents against a smooth one, in the browser: a line-for-line port of the engine's
- * `golf_ball_drag.py`, held to it by `engine-cases.json` (`simulate.test.ts`). The page asks this file,
+ * `golf_ball_drag.py`, held to it by `simulate/cases` (`simulate.test.ts`). The page asks this file,
  * not a route: every slider step is two whole flights, stepped in a few milliseconds. What the model
  * is, where it comes from and what it leaves out stands in the engine's docstring.
  */

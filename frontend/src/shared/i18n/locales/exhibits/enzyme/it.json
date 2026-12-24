@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "enzyme": {
+      "at": {
+        "helper": "Gli enzimi sono gli aiutanti della cellula vivente: grandi molecole che fanno un lavoro e poi sono pronte per il prossimo. Questo, l’invertasi, divide lo zucchero da tavola in glucosio e fruttosio. Ogni aiutante nell’immagine è un sito dell’enzima, dove sta esattamente un pezzo di zucchero.",
+        "play": "Raddoppi lo zucchero, più e più volte, e osservi quanto si va più veloci ogni volta. Aggiunga poi del fruttosio: sta nelle stesse mani, ma non viene diviso.",
+        "real": "Quanto zucchero serve a questo enzima lo misurarono Leonor Michaelis e Maud Menten a Berlino nel 1913. Quanto è veloce un singolo aiutante non potevano saperlo; nell’immagine un pezzo richiede in media un secondo."
+      },
+      "view_helpers": "Gli aiutanti a mani vuote, con zucchero o con fruttosio, e i pezzi che galleggiano intorno a loro",
+      "view_rate": "Quanti pezzi divide un aiutante al secondo, secondo la quantità di zucchero",
+      "view_time": "Quanto impiega un aiutante per un pezzo, ogni volta con il doppio dello zucchero",
+      "view_jar": "Quanto zucchero è diviso nelle cinque soluzioni del 1913, nel corso dei minuti, calcolato e misurato",
+      "scene": {
+        "clock": "{{s}} s nell’immagine",
+        "split": "divisi: {{n}}"
+      },
+      "chart": {
+        "axis_rate": "pezzi per aiutante e secondo",
+        "axis_sugar": "zucchero (mM)",
+        "limit": "mani sempre piene",
+        "caption": "Curva: quanto divide un aiutante. Tratteggio obliquo: il doppio dello zucchero, sempre il doppio della velocità. Punto pieno: il vostro zucchero; punto vuoto: il doppio; croce: contato nell’immagine. Con il fruttosio, la linea sottile mostra lo stesso senza di esso."
+      },
+      "time": {
+        "work": "con zucchero in mano",
+        "wait": "senza zucchero"
+      },
+      "jar": {
+        "axis_share": "diviso (%)",
+        "axis_time": "minuti"
+      },
+      "play": {
+        "title": "Zucchero, aiutanti e uno che intralcia",
+        "hint": "Metta al lavoro gli aiutanti e raddoppi lo zucchero con «Zucchero ×2». Ogni modifica fa ripartire il conteggio. Lo zucchero resta uguale: quello diviso viene subito rimpiazzato.",
+        "halve": "Zucchero ÷2",
+        "double": "Zucchero ×2",
+        "sugar": "Zucchero S",
+        "sugar_hint": "In millimoli per litro: 1 mM di zucchero da tavola sono 0,34 g per litro. Il segno: 16,7 mM, dove l’enzima senza fruttosio lavora a metà della sua velocità massima.",
+        "fructose": "Fruttosio F",
+        "fructose_hint": "Occupa le mani, non viene diviso e dopo un po’ se ne va. Il segno: 58,8 mM, dove per la stessa velocità serve il doppio dello zucchero.",
+        "helpers": "Aiutanti",
+        "helpers_hint": "Quanti siti dell’enzima mostra l’immagine. Il doppio dei siti divide il doppio.",
+        "caption": "Un esagono e un pentagono insieme sono un pezzo di zucchero da tavola, il pentagono da solo è fruttosio. Galleggia un pezzo libero ogni 2 mM, almeno uno. Chi afferra e quando lo calcola il modello; dove galleggiano i pezzi lo sceglie l’immagine.",
+        "rate_tile": "Tutti insieme, calcolato",
+        "counted_tile": "Tutti insieme, contato",
+        "counted_note": "{{n}} pezzi in {{s}} s",
+        "doubled_tile": "Con il doppio dello zucchero",
+        "half_tile": "Metà del massimo a",
+        "wait_tile": "Senza zucchero, per pezzo",
+        "work_tile": "Con zucchero, per pezzo",
+        "speeds": {
+          "1": "Singola",
+          "10": "Dieci volte"
+        },
+        "status": {
+          "alone": "Un aiutante ha zucchero in mano il {{busy}} % del tempo; per il {{empty}} % le mani sono vuote.",
+          "rival": "Un aiutante ha zucchero in mano il {{busy}} % del tempo; per il {{blocked}} % le occupa il fruttosio, per il {{empty}} % sono vuote.",
+          "more": "Il doppio dello zucchero: {{gain}} volte la velocità.",
+          "full": "Altro zucchero ormai aiuta poco: con il doppio la velocità sarebbe solo {{gain}} volte quella di adesso. Il doppio degli aiutanti andrebbe al doppio della velocità."
+        }
+      },
+      "model": {
+        "intro": "Un sito dell’enzima è vuoto o tiene un pezzo di zucchero, mai due. I pezzi incontrano per caso i siti vuoti, tanto più spesso quanti più sono. Quello che un sito ha afferrato lo divide, oppure lo lascia andare intero.",
+        "scheme": "Enzima e zucchero si incontrano. Poi si separano di nuovo, oppure lo zucchero viene diviso e il sito è libero per il pezzo seguente.",
+        "steady": "Presto ogni secondo si occupano tanti siti quanti se ne liberano. Questa ipotesi la introdussero Briggs e Haldane nel 1925; Michaelis e Menten avevano supposto che afferrare e lasciare si bilancino. Entrambe portano alla stessa legge.",
+        "law": "È la legge di Michaelis e Menten. Con poco zucchero la velocità v cresce con esso. Con molto si avvicina a k_cat·E₀: allora quasi ogni sito è occupato. A S = K_m è la metà.",
+        "law_numbers": "Per l’invertasi e lo zucchero da tavola Michaelis e Menten trovarono 16,7 mM, cioè 5,7 g per litro. Lì un aiutante ha zucchero in mano per metà del tempo. Per nove decimi del tempo serve nove volte tanto zucchero, 150 mM.",
+        "doubling": "Ecco quanto si va più veloci con il doppio dello zucchero: quasi il doppio se ce n’è pochissimo, un terzo in più a S = K_m, appena di più se ce n’è moltissimo.",
+        "time": "La stessa legge come tempo che un sito impiega per ogni pezzo diviso: prima con lo zucchero, poi senza. Lo zucchero S compare solo nella seconda parte.",
+        "clock": "Quanto valesse k_cat per la loro invertasi, Michaelis e Menten non potevano dirlo: allora nessuno sapeva contare l’enzima. L’immagine prende 1 al secondo. Gli enzimi reali sono molto diversi tra loro: in una tabella di sei su Wikipedia k_cat va da 0,14 al secondo (chimotripsina) a 400 000 (anidrasi carbonica).",
+        "rival": "Il fruttosio sta nello stesso sito. Aumenta K_m; la velocità massima resta, perché abbastanza zucchero lo scaccia.",
+        "rival_numbers": "K_F è 58,8 mM, anch’esso del 1913. Con tanto fruttosio un aiutante, a 16,7 mM di zucchero, ne ha in mano per un terzo del tempo invece che per metà; a 512 mM per il 94 invece del 97 %. Il rivale lo produce l’enzima stesso: è una metà di ogni pezzo diviso. Anche l’altra, il glucosio, intralcia, ma meno (91 mM).",
+        "fails": "La legge vale finché c’è molto più zucchero che enzima. Calcolato senza l’ipotesi, a 16,7 mM: con un sito ogni mille pezzi sono occupati insieme al massimo il 49,96 % dei siti, il 50 % secondo la legge. Con uno ogni dieci è il 47,5 %, con tanti siti quanti pezzi solo il 33 %. Quanto spesso un pezzo viene lasciato andare intero è qui una nostra ipotesi; con un’altra, lì sarebbe dal 31 al 38 %."
+      },
+      "computed": {
+        "system": "Ogni sito nell’immagine cambia per caso: vuoto, occupato, di nuovo vuoto. Si sorteggia quando arriva il prossimo cambiamento di un sito qualsiasi e poi quale sia.",
+        "pause": "u è un numero casuale tra 0 e 1. Più cose possono accadere, più breve è la pausa fino al prossimo evento.",
+        "counted": "24 aiutanti, contati per 2000 secondi, a 16,7 mM dividono 0,4999 pezzi al secondo ciascuno; la legge dice 0,5. Chi conta poco vede il caso: con l’impostazione iniziale della pagina il primo minuto dà 68 pezzi, mentre la legge ne darebbe in media 77.",
+        "jars": "Nel 1913 lo zucchero non veniva rimpiazzato. Michaelis e Menten prepararono cinque soluzioni con quantità diverse di zucchero e misurarono quanto ne veniva diviso via via. Lo zucchero si esaurisce, e le sue due metà si accumulano e intralciano. Anche questo si calcola senza passi di tempo:",
+        "integral": "t è il tempo finché la quantità P è divisa. C/K_m riunisce quanto enzima c’è e quanto è buono. Per questa costante Michaelis e Menten trovarono in tutte e cinque le soluzioni circa lo stesso valore, in media 0,0454 al minuto.",
+        "jar_caption": "I punti li misurarono Michaelis e Menten, le linee sono calcolate, tutte con la stessa costante. Il numero accanto alla linea: lo zucchero all’inizio.",
+        "jar_numbers": "Le 29 misure nell’immagine si scostano dalle linee in media di 1,8 punti percentuali (media quadratica). Il confronto non è del tutto indipendente: la costante viene dalle stesse misure. Due misure tarde, dopo 1052 e 1372 minuti, non sono mostrate.",
+        "assumed": "Due numeri dell’immagine sono supposti: di due pezzi afferrati, in media uno viene lasciato andare intero, e il fruttosio resta in media un secondo. Non cambiano la legge, perché K_m e K_F sono fissati. Solo le percentuali più sopra, calcolate senza l’ipotesi della legge, dipendono dal primo.",
+        "left_out": "Tralasciati: il calore e l’acidità, che cambiano entrambi i numeri di un enzima; l’acqua consumata nella divisione; il glucosio nell’immagine degli aiutanti; gli enzimi con più siti che si influenzano a vicenda. E una cellula vivente è più di un bicchiere con un enzima e uno zucchero: è affollatissima e regola quanto fanno i suoi enzimi."
+      },
+      "sweet": {
+        "trick": "A ogni pezzo diviso appartengono due tempi: uno senza zucchero, finché l’aiutante ne afferra un altro, e uno con lo zucchero in mano. Più zucchero accorcia solo il primo. Il doppio dello zucchero, mani vuote per metà del tempo; il lavoro in sé dura uguale.",
+        "numbers": "A 2 mM un aiutante nell’immagine aspetta 8,35 secondi un pezzo su cui lavora un secondo. Quasi tutto è attesa, perciò il doppio dello zucchero dà 1,81 volte la velocità. A 256 mM aspetta solo 0,07 secondi, e il doppio dello zucchero dà appena 1,03 volte. Non supera mai un pezzo al secondo. Da lì in poi solo più aiutanti fanno di più.",
+        "caption": "Il tempo di un aiutante per ogni pezzo diviso, in media e senza fruttosio. Ogni riga ha il doppio dello zucchero di quella sopra."
+      },
+      "symbols": {
+        "scheme_E": "un sito vuoto dell’enzima",
+        "scheme_S": "un pezzo di zucchero da tavola",
+        "scheme_X": "il sito con dentro il pezzo di zucchero",
+        "scheme_P": "le due metà: glucosio e fruttosio",
+        "k1": "quanto facilmente zucchero e sito vuoto si incontrano",
+        "k1m": "quante volte al secondo un sito lascia andare il pezzo intero",
+        "kcat": "quante volte al secondo un sito occupato divide",
+        "E0": "tutti i siti dell’enzima, vuoti e occupati",
+        "X": "siti occupati dallo zucchero",
+        "S": "zucchero nella soluzione",
+        "v": "velocità: zucchero diviso al secondo",
+        "Km": "costante di Michaelis: lo zucchero al quale la velocità è metà della massima",
+        "T": "tempo di un sito per pezzo diviso, in media",
+        "F": "fruttosio nella soluzione",
+        "KF": "il fruttosio che raddoppia K_m",
+        "dt": "tempo fino al prossimo cambiamento di un sito qualsiasi",
+        "u": "numero casuale da 0 a 1",
+        "R": "quante volte al secondo accade qualcosa, tutti i siti insieme",
+        "t": "tempo dall’inizio",
+        "S0": "zucchero all’inizio",
+        "P": "zucchero diviso",
+        "C": "velocità massima, k_cat·E₀",
+        "Ks": "le costanti di zucchero, fruttosio e glucosio: 16,7, 58,8 e 91 mM"
+      }
+    },
+    "checks": {
+      "cases": {
+        "enzyme": {
+          "half": {
+            "title": "Metà velocità a 16,7 mM",
+            "setting": "16,7 mM di zucchero, 12 aiutanti, niente fruttosio.",
+            "reads": "Wikipedia: la costante di Michaelis è la concentrazione alla quale la velocità è metà della massima. Johnson e Goody: Michaelis e Menten trovarono 16,7 mM per lo zucchero da tavola.",
+            "why": "Verifica che lì un aiutante della pagina abbia zucchero in mano esattamente per metà del tempo. Esatto salvo arrotondamenti."
+          },
+          "rival": {
+            "title": "Con il fruttosio resta un terzo",
+            "setting": "16,7 mM di zucchero, 58,8 mM di fruttosio, 12 aiutanti.",
+            "reads": "Johnson e Goody: v = C·S/(S + K_S(1 + F/K_F + G/K_G)), con K_S = 16,7 mM e K_F = 58,8 mM. Wikipedia: un concorrente cambia solo K_m, la velocità massima resta.",
+            "why": "Verifica il fruttosio che intralcia: 16,7/(16,7 + 2·16,7) = 1/3; senza sarebbe la metà. Esatto salvo arrotondamenti."
+          },
+          "turned": {
+            "title": "5,175 secondi per un pezzo",
+            "setting": "4 mM di zucchero, 12 aiutanti, niente fruttosio.",
+            "reads": "Johnson e Goody: rovesciata, la legge è 1/v = 1/(C·Φ) + k/(C·Φ·S). Per un sito che divide un pezzo al secondo sono 1 + 16,7/4 secondi.",
+            "why": "Verifica insieme i due tempi della pagina: un secondo con lo zucchero, 4,175 senza. Esatto salvo arrotondamenti."
+          },
+          "counted": {
+            "title": "Contato nell’immagine: mezzo pezzo al secondo",
+            "setting": "16,7 mM di zucchero, 24 aiutanti, niente fruttosio; contato per 2000 secondi.",
+            "reads": "Wikipedia: v = k_cat·e₀·a/(K_m + a); k_cat è il numero limite di molecole che una molecola di enzima trasforma per unità di tempo. Con a = K_m e k_cat = 1 al secondo è ½ al secondo per ogni sito.",
+            "why": "Verifica gli aiutanti sorteggiati con la legge. Con circa 24 000 pezzi il numero oscilla al massimo dello 0,65 % circa; è ammesso il triplo, il 2 %."
+          },
+          "scarce": {
+            "title": "La legge vale se l’enzima è scarso",
+            "setting": "16,7 mM di zucchero, 12 aiutanti, niente fruttosio; calcolato con un sito ogni mille pezzi di zucchero.",
+            "reads": "Wikipedia: Briggs e Haldane supposero che il numero di siti occupati non cambi mentre si misura. Johnson e Goody: perché c’è molto meno enzima che zucchero, tranne nel primo istante.",
+            "why": "Verifica l’ipotesi: calcolato senza di essa, sono occupati insieme al massimo il 49,96 % dei siti, il 50 % secondo la legge. Finché i siti si riempiono, lo zucchero cala di poco meno di due millesimi; ne sono ammessi tre.",
+            "step": "Nessuna fonte dà il numero. Dallo schema seguono dS/dt = −k₁·E·S + k₋₁·X e dX/dt = k₁·E·S − (k₋₁ + k_cat)·X con E = E₀ − X. La verifica calcola queste due equazioni a piccoli passi (Runge-Kutta) finché X non cresce più."
+          },
+          "middle": {
+            "title": "Misurato nel 1913: 69 % dopo 125 minuti",
+            "setting": "83 mM di zucchero, 12 aiutanti, niente fruttosio; confrontato con la soluzione del 1913 che iniziò con 83 mM.",
+            "reads": "Tabella di Michaelis e Menten in Johnson e Goody: nella soluzione da 83 mM era diviso il 69,0 % dopo 125 minuti. La loro costante è in media 0,0454 ± 0,0032 al minuto.",
+            "why": "Verifica le linee nell’immagine delle cinque soluzioni alla misura di mezzo della soluzione di mezzo: il calcolo dà 126,0 minuti. È ammesso quanto la loro costante varia da misura a misura, il 7 %."
+          }
+        }
+      },
+      "symbols": {
+        "enzyme_v": "parte della velocità massima",
+        "enzyme_S": "zucchero nella soluzione",
+        "enzyme_Km": "costante di Michaelis, 16,7 mM",
+        "enzyme_F": "fruttosio nella soluzione",
+        "enzyme_KF": "costante del fruttosio, 58,8 mM",
+        "enzyme_T": "tempo di un sito per pezzo diviso",
+        "enzyme_kcat": "pezzi che un sito occupato divide al secondo, 1 nell’immagine",
+        "enzyme_n": "pezzi contati",
+        "enzyme_N": "aiutanti",
+        "enzyme_t": "tempo",
+        "enzyme_X": "siti occupati dallo zucchero",
+        "enzyme_E0": "tutti i siti, qui un millesimo dello zucchero",
+        "enzyme_S0": "zucchero all’inizio",
+        "enzyme_P": "zucchero diviso",
+        "enzyme_KG": "costante del glucosio, 91 mM"
+      }
+    }
+  }
+}

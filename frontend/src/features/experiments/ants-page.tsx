@@ -11,6 +11,7 @@ import { AntsComputed, AntsModel, AntsTrick } from "./ants-sections";
 import { BridgeView, MinutesView, RunsView } from "./ants-views";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/ants";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { IconAction, RestartButton, RunPauseButton, SpeedToggle } from "./play-controls";
@@ -76,6 +77,7 @@ export function AntsPage() {
   return (
     <ExhibitFrame
       exhibit="ants"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.ants.at.bridge")}</p>

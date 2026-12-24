@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "mars": {
+      "at": {
+        "sun": "En el centro está el Sol. A su alrededor giran la Tierra y, más afuera y más despacio, Marte. De la Tierra sale una sonda: un empujón breve y después solo tira de ella el Sol.",
+        "miss": "Al principio está puesto el día en que la Tierra adelanta a Marte. En este modelo nunca está más cerca: 78 millones de kilómetros. Aun así la sonda no lo encuentra. Cruza su órbita, y Marte no pasa por allí hasta 85 días después.",
+        "you": "Mueva el día de salida hasta que ambos se encuentren. Cambie luego el empujón: con más fuerza, ¿se llega también en otros días?"
+      },
+      "view_scene": "El Sol, las órbitas de la Tierra y Marte y el camino de la sonda",
+      "view_chart": "Distancia entre la sonda y Marte a la llegada, según el día de salida",
+      "view_trick": "Horario: tres empujones de distinta fuerza y un viaje de ida y vuelta",
+      "play": {
+        "title": "Salir hacia Marte",
+        "hint": "Ajuste el día de salida y el empujón. «Próximo autobús» salta al próximo día en que la sonda encuentra a Marte.",
+        "bus": "Próximo autobús",
+        "nearest": "Marte más cerca",
+        "sparing": "Empujón más ahorrador",
+        "day": "Día de salida",
+        "day_unit": "días",
+        "day_hint": "Contado desde el día en que la Tierra adelanta a Marte y está más cerca; antes, con signo menos. Las marcas señalan ese día y el siguiente adelantamiento, 780 días después.",
+        "push": "Empujón",
+        "push_hint": "Lo que la sonda es más rápida que la Tierra una vez que ha dejado atrás su atracción, recto en el sentido de marcha de la Tierra. La marca es el menor empujón que llega a la órbita de Marte: 2,95 km/s.",
+        "caption": "La imagen está girada para que la Tierra salga siempre por la derecha. Las órbitas están a escala; el Sol, los planetas y la sonda son demasiado grandes. Aquí cuenta como acierto llegar como mucho a un día de Marte, unos dos millones de kilómetros.",
+        "status_short": "Empujón insuficiente: la sonda da la vuelta a {{far}} millones de kilómetros del Sol. La órbita de Marte está a 228,0 millones.",
+        "status_met": "Acierto: tras {{days}} días la sonda cruza la órbita de Marte, y Marte está allí. El próximo autobús no sale hasta dentro de {{next}} días.",
+        "status_late": "Fallo: tras {{days}} días la sonda cruza la órbita de Marte, pero Marte pasa por allí {{gap}} días después. Están a {{km}} millones de km. El próximo autobús sale dentro de {{next}} días.",
+        "status_early": "Fallo: tras {{days}} días la sonda cruza la órbita de Marte, pero Marte ya pasó por allí {{gap}} días antes. Están a {{km}} millones de km. El próximo autobús sale dentro de {{next}} días.",
+        "flight_tile": "Vuelo hasta la órbita de Marte",
+        "ahead_tile": "Ventaja de Marte a la salida",
+        "ahead_note": "Hacen falta {{lead}}°.",
+        "window_tile": "De autobús a autobús",
+        "orbit_tile": "Empujón desde 300 km de altura",
+        "differs_tile": "Diferencia con Marte al llegar",
+        "wait_tile": "Espera hasta la vuelta",
+        "trip_tile": "Viaje completo"
+      },
+      "scene": {
+        "earth": "Tierra",
+        "mars": "Marte",
+        "probe": "Sonda",
+        "then": "Marte a la llegada",
+        "day": "Día de vuelo {{n}}",
+        "met": "Acierto",
+        "apart": "A {{km}} mill. de km"
+      },
+      "chart": {
+        "caption": "A qué distancia están la sonda y Marte cuando la sonda cruza su órbita. La línea solo baja a cero en los días del autobús; el punto es su día de salida.",
+        "axis_gap": "Distancia, millones de km",
+        "axis_day": "Día de salida, contado desde el adelantamiento",
+        "bus": "Bus: {{day}}",
+        "none": "Con este empujón no hay autobús."
+      },
+      "trick": {
+        "caption": "Un horario de tres años: más empujón acorta el vuelo, pero todos salen casi el mismo día. Abajo, un viaje de ida y vuelta; la barra clara es la espera en Marte.",
+        "days": "{{n}} días",
+        "nearest": "Marte más cerca",
+        "both": "Ida y vuelta",
+        "wait": "{{n}} días de espera"
+      },
+      "model": {
+        "intro": "Una sonda que sale de la Tierra no vuela en línea recta. Ya gira con la Tierra alrededor del Sol, a unos 30 km/s, y un empujón hacia delante convierte el círculo en una elipse que llega más lejos. El camino más ahorrador apenas toca la órbita de Marte, justo al otro lado del Sol. Walter Hohmann lo describió en 1925. Se calcula con órbitas circulares en un mismo plano.",
+        "flight": "El tiempo de vuelo es media vuelta de la elipse. Se obtiene del año de la Tierra por la tercera ley de Kepler: cuanto más lejos del Sol en promedio, más se tarda.",
+        "flight_numbers": "Con 150 y 228 millones de kilómetros son 259 días.",
+        "lead": "Esta es la ventaja que Marte debe llevar a la Tierra a la salida: la media vuelta de la sonda menos el tramo que él mismo recorre en ese tiempo.",
+        "lead_numbers": "En 259 días Marte avanza 136°, así que necesita 44° de ventaja. La Tierra, más rápida, recupera esa ventaja en 96 días: tanto antes del adelantamiento sale el autobús.",
+        "window": "El tiempo de un adelantamiento al siguiente: cada día la Tierra gana un poco a Marte, hasta sacarle una vuelta entera.",
+        "window_numbers": "Marte tarda 687 días en dar una vuelta. Así pasan 780 días de un autobús a otro, 25,6 meses. Redondeando, son los 26 meses del título.",
+        "push": "El menor empujón con el que la elipse llega a la órbita de Marte: eso debe superar la sonda a la Tierra en velocidad.",
+        "orbit": "Lo que debe aportar para ello un cohete desde una órbita baja. Se suman los cuadrados de las velocidades, porque se trata de energías.",
+        "push_numbers": "Son 2,95 km/s, una décima parte de la velocidad de la Tierra. Desde 300 km de altura hacen falta 3,6 km/s, solo 0,4 km/s más que para escapar de la Tierra.",
+        "wait": "También hay un autobús de vuelta, la imagen especular de la ida. Al aterrizar, la Tierra se ha adelantado a Marte; hay que esperar hasta que vaya otro tanto por detrás. La fórmula vale para el vuelo más ahorrador.",
+        "wait_numbers": "Son 454 días. Ida, espera y vuelta suman 972 días, 2,7 años. Quien no quiera esperar necesita un camino con más combustible.",
+        "real": "En realidad las órbitas son algo ovaladas y están inclinadas entre sí. Marte está a entre 207 y 249 millones de kilómetros del Sol, y entre dos adelantamientos pasan de 764 a 812 días. Por eso cada vuelo se calcula por separado. El empujón y la dirección se adaptan al día, y así un periodo de lanzamiento real dura unas semanas. En 2018 la sonda InSight tardó 205 días; aquí tarda lo mismo un vuelo con 3,15 km/s.",
+        "cannon": "Otra pieza muestra por qué un cuerpo gira alrededor de la Tierra o del Sol en vez de caer:",
+        "staging": "De dónde saca un cohete su empujón:",
+        "slingshot": "Cómo ganar velocidad por el camino sin combustible:"
+      },
+      "computed": {
+        "system": "Todo está en fórmulas cerradas; nada se sigue a pequeños pasos. Los planetas giran uniformemente en círculos y sus periodos salen de las distancias. El empujón da la elipse, y esta, el lugar donde cruza la órbita de Marte.",
+        "ellipse": "Cuanto mayor el empujón, más alargada la elipse. La segunda línea dice en qué ángulo está tan lejos del Sol como Marte.",
+        "time": "La ecuación de Kepler: mediante el ángulo auxiliar E, el lugar en la elipse se convierte en el tiempo desde la salida.",
+        "meeting": "En ese tiempo Marte avanza por su círculo. El ángulo entre él y la sonda da la distancia y los días que llega antes o después.",
+        "left_out": "Se omiten las órbitas ovaladas e inclinadas, la atracción de los planetas en el camino, los empujones que no apuntan hacia delante, los encuentros después del punto más lejano de la elipse y el frenado en Marte."
+      },
+      "sweet": {
+        "trick": "No se apunta a Marte, sino al lugar donde estará a la llegada. En el vuelo más ahorrador, ese lugar está a la salida justo detrás del Sol. El horario está, pues, en el cielo y no en el cohete: solo tras 780 días la Tierra y Marte vuelven a estar igual entre sí.",
+        "push": "Más fuerza ayuda poco: con 5 km/s en vez de 2,95 el vuelo dura 129 días, la mitad. Pero el día de salida solo se mueve 11 días. Con cualquier empujón hacia delante de hasta 6 km/s queda, en este modelo, entre 98 y 82 días antes del adelantamiento. Y quien vuela más rápido debe frenar más al llegar: la sonda se diferencia entonces de Marte en 9,0 km/s en vez de 2,6.",
+        "back": "Tampoco el viaje completo se acorta mucho: 950 días en vez de 972, si la vuelta es el reflejo de la ida. Lo que se gana por el camino se pasa esperando en Marte."
+      },
+      "symbols": {
+        "TE": "periodo de la Tierra, 365,256 días",
+        "TM": "periodo de Marte",
+        "t": "tiempo de vuelo hasta la órbita de Marte",
+        "r1": "distancia de la Tierra al Sol",
+        "r2": "distancia de Marte al Sol",
+        "alpha": "ventaja de Marte sobre la Tierra a la salida",
+        "S": "tiempo de un adelantamiento al siguiente",
+        "dv": "empujón: lo que la sonda es más rápida que la Tierra",
+        "vE": "velocidad de la Tierra alrededor del Sol, 29,8 km/s",
+        "dv0": "empujón desde la órbita a 300 km de altura",
+        "vf": "velocidad de escape a 300 km de altura, 10,93 km/s",
+        "v0": "velocidad en esa órbita, 7,73 km/s",
+        "w": "espera en Marte",
+        "theta": "ángulo alrededor del Sol desde la salida hasta la órbita de Marte",
+        "e": "excentricidad: lo alargada que es la elipse",
+        "E": "ángulo auxiliar (anomalía excéntrica)"
+      }
+    },
+    "checks": {
+      "cases": {
+        "mars": {
+          "flight": {
+            "title": "Media vuelta hasta Marte: 258,9 días",
+            "setting": "La sonda sale con el empujón más ahorrador el día del autobús.",
+            "reads": "La NASA calcula en años y distancias terrestres: la elipse está en promedio a 1,261845 distancias terrestres del Sol, una vuelta dura 1,417454 años y la ida la mitad, 0,70873 años.",
+            "why": "Comprueba el tiempo de vuelo. A mano: 0,70873 · 365,25 = 258,86 días; la página da 258,88. La fuente toma una distancia de Marte menos de una diezmilésima menor."
+          },
+          "lead": {
+            "title": "Ventaja de Marte: 44,35°",
+            "setting": "La sonda sale con el empujón más ahorrador el día del autobús.",
+            "reads": "El ángulo entre los dos cuerpos a la salida depende solo de la razón entre los radios de sus órbitas.",
+            "why": "Comprueba la ventaja necesaria con las distancias de la NASA: 149,598 y 227,956 millones de km dan 44,35°."
+          },
+          "push": {
+            "title": "El empujón más ahorrador: 2,945 km/s",
+            "setting": "La sonda sale con el empujón más ahorrador el día del autobús.",
+            "reads": "La Tierra va a 29,785 km/s; al comienzo de la elipse la sonda necesita 32,730 km/s. Faltan 2,945 km/s, un 10 % de la velocidad orbital. Wikipedia da 2,9 km/s, redondeado.",
+            "why": "Comprueba el empujón con el que la elipse apenas toca la órbita de Marte."
+          },
+          "window": {
+            "title": "De autobús a autobús: 779,9 días",
+            "setting": "La sonda toma el segundo autobús, 780 días después del primero.",
+            "reads": "La ficha de datos de la NASA da para Marte un periodo sinódico de 779,94 días: lo que tarda en volver a estar igual visto desde la Tierra.",
+            "why": "Comprueba el tiempo entre autobuses. La página da 779,85 días, porque calcula el periodo de Marte a partir de las distancias y no toma el medido."
+          },
+          "wait": {
+            "title": "Espera hasta la vuelta: 454 días",
+            "setting": "La sonda sale con el empujón más ahorrador el día del autobús.",
+            "reads": "A la llegada la Tierra va 75,14° por delante de Marte; para la vuelta debe ir 75,14° por detrás. Para ello debe ganar 209,72°; 360° le llevan 2,13353 años. Eso da 1,2429 años o 454 días. Con un cálculo más exacto serían 459, dice la fuente.",
+            "why": "Comprueba la espera. A mano: 1,2429 · 365,25 = 453,97 días; la página da 454,23, ambos con órbitas circulares."
+          },
+          "fast": {
+            "title": "Con 4 km/s: 154,97 días",
+            "setting": "La sonda sale con 4 km/s, 90 días antes del adelantamiento.",
+            "reads": "Segunda ley de Kepler: la línea del Sol al cuerpo barre áreas iguales en tiempos iguales.",
+            "why": "Comprueba el tiempo de vuelo de un empujón que cruza la órbita de Marte en oblicuo, sin usar la ecuación de Kepler.",
+            "step": "El área entre el Sol y el camino se suma en 2000 franjas, desde la salida hasta el cruce de la órbita de Marte. A la salida el camino es perpendicular a la línea al Sol, que allí barre r₁ · v / 2 en un día. El área dividida por el área diaria da los días."
+          }
+        }
+      },
+      "symbols": {
+        "mars_t": "tiempo de vuelo hasta la órbita de Marte",
+        "mars_alpha": "ventaja de Marte sobre la Tierra a la salida",
+        "mars_r1": "distancia de la Tierra al Sol",
+        "mars_r2": "distancia de Marte al Sol",
+        "mars_dv": "empujón: lo que la sonda es más rápida que la Tierra",
+        "mars_S": "tiempo de un adelantamiento al siguiente",
+        "mars_TE": "periodo de la Tierra, 365,256 días",
+        "mars_TM": "periodo de Marte",
+        "mars_w": "espera en Marte",
+        "mars_theta": "ángulo alrededor del Sol desde la salida hasta la órbita de Marte",
+        "mars_e": "excentricidad: lo alargada que es la elipse",
+        "mars_a": "distancia media de la elipse al Sol, en distancias terrestres",
+        "mars_V1": "velocidad de la sonda tras el empujón",
+        "mars_V0": "velocidad de la Tierra alrededor del Sol",
+        "mars_beta": "ventaja de la Tierra sobre Marte a la llegada",
+        "mars_r": "distancia de la sonda al Sol",
+        "mars_phi": "ángulo alrededor del Sol, contado desde la salida"
+      }
+    }
+  }
+}

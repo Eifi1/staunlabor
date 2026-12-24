@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "stone": {
+      "at": {
+        "column": "A round column of granite, eight tonnes heavy and nearly four metres tall, stands on a plinth. Under it a pump presses water into a shallow pocket, and all round the water wells out from under the stone.",
+        "push": "Put your hand on its edge and push: the column starts to turn, barely at first, then plainly. Let go, and it goes on turning, for minutes.",
+        "dry": "When the pump stops, stone sits on stone. Then even many hands cannot move the column."
+      },
+      "view_scene": "The column from above and in section on its plinth, with the film of water and the pressure under it",
+      "view_chart": "How fast the column turns over time",
+      "view_trick": "The force at the rim holding the column back, against the rim's speed",
+      "scene": {
+        "above": "from above",
+        "rpm": "{{n}} rpm",
+        "film": "film {{mm}} mm, enlarged",
+        "dry": "stone on stone"
+      },
+      "chart": {
+        "axis_t": "minutes since the last push",
+        "axis_rpm": "rpm"
+      },
+      "trick": {
+        "caption": "The force at the rim holding the column back, against the speed of its rim, in powers of ten: at the top stone on stone, the same at every speed; dashed, your hand; at the bottom on water, growing from naught with the speed. The dot: the column after the push.",
+        "axis_v": "speed at the rim (m/s)",
+        "axis_f": "force at the rim (N)",
+        "dry": "stone on stone: {{kn}} kN",
+        "hand": "your hand: {{n}} N",
+        "water": "on water: {{n}} N"
+      },
+      "play": {
+        "title": "Push it and watch",
+        "hint": "“Push” pushes along the rim with your force for five seconds, and time runs as fast as you choose. “Pump off” sets the column down on its plinth. Set the column, the pocket, the pump and your force.",
+        "push": "Push",
+        "pump_off": "Pump off",
+        "pump_on": "Pump on",
+        "mass": "Mass of the column",
+        "mass_hint": "How heavy the granite column is; its height follows from the mass and the foot. The mark: 8 t, as on this page.",
+        "radius": "Radius of the foot",
+        "radius_hint": "How wide the column stands on its plinth. The mark: 0.5 m, a metre across.",
+        "pocket": "Pocket",
+        "pocket_hint": "How far the pocket in the plinth reaches, in per cent of the radius. At 53 % the pump needs the least power for a film of a given thickness (Hamrock).",
+        "flow": "Pump",
+        "flow_hint": "How much water the pump presses under the column. More water makes the film thicker, but only as the cube root: eight times as much for twice as thick. The mark: 20 L/min, as on this page.",
+        "force": "Your force at the rim",
+        "force_hint": "How hard your hand pushes along the rim, for five seconds. The mark: 100 N, about the weight of 10 kg.",
+        "caption": "Left, the column from above, the pocket under it dashed, with a mark that turns with it and the arrow of your hand while it pushes. Right, the column on its plinth in section: in blue the film of water, drawn far thicker than it is, and under it the pressure across the foot, flat over the pocket and falling towards the edge.",
+        "chart_caption": "How fast the column turns, over the minutes since the last push: pushed, then let go and slowing. Dashed until you have pushed: what a push now would do.",
+        "film_tile": "Film of water",
+        "carry_tile": "Pressure in the pocket",
+        "lift_tile": "Pressure to lift it",
+        "pump_tile": "Pump's power",
+        "pushed_tile": "After the push",
+        "rpm_unit": "rpm",
+        "tau_tile": "Time constant",
+        "turns_tile": "Turns after",
+        "dry_tile": "Needed without water",
+        "speeds": {
+          "1": "Real time",
+          "10": "Ten times",
+          "60": "1 min a second"
+        },
+        "status": {
+          "dry": "Without water, stone sits on stone. Your {{force}} N at the rim against {{dry}} kN of friction: the column does not move.",
+          "braking": "The pump has stopped, and stone rubs on stone: the column stands at once.",
+          "floating": "The column floats on {{film}} mm of water, carried by {{bar}} bar in the pocket. Give it a push.",
+          "pushing": "Your hand pushes with {{force}} N: {{rpm}} rpm, and rising.",
+          "running": "It turns on: {{rpm}} rpm. It takes {{tenth}} min to slow to a tenth of that."
+        }
+      },
+      "model": {
+        "intro": "The column stands on a hydrostatic bearing: a pump presses water into the pocket in the plinth, and the water flows out between the column's flat foot and the plinth's rim. The formulas are those of such a bearing with a round pocket, as Hamrock (NASA, 1991) derives them from Reynolds' equation for thin films. Fountains in which a granite ball turns on water rest on the same bearing (Snoeijer and van der Weele, 2014).",
+        "profile": "In the pocket, deep against the film, the pressure is the same everywhere. Over the rim it falls outwards, logarithmically, until at the edge it is the air's.",
+        "load": "Summed over the whole foot, this pressure carries the weight. That fixes the pocket's pressure, however much water flows and however thick it is.",
+        "load_numbers": "The column on this page weighs 8 t, 78.5 kN, on a foot of 0.5 m radius; in granite (2750 kg/m³) it stands 3.70 m tall. The pocket needs 1.76 bar over the air, 1.0 bar on average over the foot.",
+        "lift": "Before any water flows, the foot sits on the plinth's rim and only the pocket presses: to lift the column, its pressure alone must carry the weight.",
+        "lift_numbers": "Here that is 3.56 bar, a good twice what then carries the column.",
+        "film": "How thick the film is, the pump decides: through a thin gap water flows as the cube of the gap. The film settles where just the pumped water flows out while holding the pressure that carries the column.",
+        "film_numbers": "20 L/min keep a film of 0.132 mm. A column twice as heavy on the same pump sinks lower, to 0.105 mm, and needs 3.53 bar: the bearing regulates itself. Three times the water lifts the film only to 0.190 mm.",
+        "pump": "The pump's power is the pocket's pressure times the flow. For a film of a given thickness this power is least when the pocket takes 53 % of the radius (Hamrock); so the pocket is here.",
+        "pump_numbers": "For the column on this page that is 58.8 W, with three times the water 176 W.",
+        "drag": "When the column turns, its foot drags the water along: across the film the water's speed grows evenly from naught at the plinth to ω·r at the foot. Its viscosity holds it back with a torque that grows with the turning and is naught at rest (Hamrock; the deep pocket adds next to nothing).",
+        "drag_numbers": "Here c = 0.686 N·m per rad/s. After the push the column turns at 0.250 rad/s, its rim moves at 12.5 cm/s, and the water holds it back at the rim with 0.34 N.",
+        "dry": "Without water the foot lies on the plinth's rim, pressed evenly, and stone rubs on stone. Friction holds it as it holds a collar bearing (Mechanics Map), with f ≈ 0.6 for granite on granite (Snoeijer and van der Weele), turning or not.",
+        "dry_numbers": "That is 18.6 kN·m: at the rim one would have to push with 37.1 kN, more than a hundred thousand times as hard as against the water. If the column is turning when the pump stops, it stands within a fiftieth of a second."
+      },
+      "computed": {
+        "system": "The turning is one differential equation of first order: the column's moment of inertia, a solid cylinder's, times its angular acceleration is your hand's torque less the film's. Snoeijer and van der Weele write the same equation for a granite wheel on a film of water, without the hand.",
+        "motion": "While the hand pushes, the turning heads for ω∞, afterwards for naught. Both go exponentially, with the same time constant τ, the moment of inertia over c.",
+        "numbers": "Here I = 1000 kg·m² and τ = 24.3 min. 100 N for 5 s bring the column to 0.250 rad/s, 2.38 turns a minute, a turn in 25.2 s. Ten minutes after letting go it still turns at 0.165 rad/s, after 56 min at a tenth, and all in all it turns another 57.9 times.",
+        "solved": "The equation is solved exactly: the page takes no time steps but puts the time into the solution, and the browser computes the same formulas. Without water, friction brakes with a fixed torque, and the turning falls evenly to naught.",
+        "left_out": "Left out: the water's inertia, which slows in the film and so sucks the column down a little (with Armengol and colleagues' correction, which Snoeijer and van der Weele give, it would take 0.64 % of the weight here, 2.7 % with three times the water); the water leaving the edge with some of the turning; the air, a foot not quite flat, a pin in the middle and the film draining when the pump stops. On a granite ball of a metre on 0.3 mm of water Snoeijer and van der Weele estimated the time constant at some 400 s and measured 220 s: the real braking is stronger than the bare film's, about twice as strong."
+      },
+      "sweet": {
+        "trick": "The water carries the column by pressure, not by touch. What still brakes is only the water in the film being sheared, and it brakes the more, the faster the column turns; at rest it does not brake at all. So any force, however small, sets it going, and so it turns on for so long. Stone on stone, friction holds it with full force before anything moves.",
+        "numbers": "In the picture, stone on stone would take 37.1 kN at the rim, the same at every speed. Your hand pushes with 100 N. On water the film holds the column back at the 12.5 cm/s after the push with 0.34 N, more than a hundred thousand times less."
+      },
+      "symbols": {
+        "p": "water's pressure under the foot, over the air's",
+        "pr": "pressure in the pocket, over the air's",
+        "r": "distance from the middle",
+        "ri": "radius of the pocket",
+        "R": "radius of the foot",
+        "W": "weight of the column",
+        "M": "mass of the column",
+        "g": "acceleration of gravity",
+        "plift": "pressure that first lifts the column",
+        "Q": "pump's flow",
+        "h": "thickness of the film of water",
+        "eta": "viscosity of water, 1.00 mPa·s",
+        "P": "pump's power",
+        "T": "film's braking torque",
+        "omega": "column's angular velocity",
+        "c": "film's torque per angular velocity",
+        "Mf": "friction's torque, stone on stone",
+        "f": "coefficient of friction of granite on granite, 0.6",
+        "I": "column's moment of inertia",
+        "F": "your hand's force at the rim",
+        "t": "time",
+        "omegas": "angular velocity at the start, and the one it heads for",
+        "tau": "time constant"
+      }
+    },
+    "checks": {
+      "cases": {
+        "stone": {
+          "weight": {
+            "title": "The pressure carries 78,453 N",
+            "setting": "The page's column: 8 t on a foot of 0.5 m radius, the pocket 53 % of it, 20 L/min.",
+            "reads": "Hamrock: in the pocket the pressure is p_r all over if it is more than ten times as deep as the film; over the rim p = p_r·ln(r/r_o)/ln(r_i/r_o). The whole pressure carries the load: w_z = π·r_i²·p_r + ∫p·2πr·dr = π·p_r·(r_o² − r_i²)/(2·ln(r_o/r_i)).",
+            "why": "Checks the pressure the page draws under the foot: summed ring by ring by Simpson's rule, it comes to 8000 kg · 9.80665 m/s² = 78,453 N. Allowed: 10⁻⁹."
+          },
+          "lift": {
+            "title": "To lift it: 3.56 bar",
+            "setting": "The page's column, the pump just started.",
+            "reads": "Hamrock: the pressure in the pocket rises until over the pocket's area it just lifts the load, the lift pressure; lift-off occurs when (lift pressure)·π·r_i² = w_z.",
+            "why": "Checks the lift pressure the page shows: 78,453 N on the pocket's 0.2206 m², 355,606 Pa, a good twice the 1.76 bar that then carry the column."
+          },
+          "film": {
+            "title": "The film: 0.1318 mm",
+            "setting": "The page's column on the pump's 20 L/min.",
+            "reads": "Hamrock: the flow is q = π·h_o³·p_r/(6·η₀·ln(r_o/r_i)); at a constant flow the bearing carries more as the film thins, it is self-compensating. Snoeijer and van der Weele: water's viscosity is 1.00 · 10⁻³ Pa·s.",
+            "why": "Checks the film's thickness the page shows against the equation solved for h, with the pressure from the load: (6 · 0.001 · 0.000333 · 0.6349 / (π · 176,381))^(1/3) = 0.1318 mm."
+          },
+          "pocket": {
+            "title": "The pocket: 53 % of the radius",
+            "setting": "The page's column, the pocket at 53 % of the radius.",
+            "reads": "Hamrock: the pumping power differentiated by the pocket's radius and set to naught gives ln(r_o/r_i) = ¼·(r_o²/r_i² − 1), so r_i/r_o = 0.53: the least pumping power.",
+            "why": "Checks the pocket the engine finds for the least power at a given film, by halving to the last digit: 0.5335. Hamrock gives two digits, 0.53; 1 % is allowed, the deviation is 0.7 %."
+          },
+          "spin_down": {
+            "title": "Ten minutes after the push: 0.1654 rad/s",
+            "setting": "The page's column, pushed at the rim with 100 N for 5 s, then let go.",
+            "reads": "Hamrock: if the water's speed grows evenly across the film and the pocket does not count, the film brakes with t_q = π·η₀·ω·(r_o⁴ − r_i⁴)/(2·h_o). Snoeijer and van der Weele: this torque slows the turning by T = I·dω/dt with I = ½·M·R², and the turning dies away exponentially.",
+            "why": "Checks the turning the page shows ten minutes after letting go against the equation solved by hand with the Runge–Kutta method, in steps of 0.01 s while pushing and 1 s after: 0.1654 rad/s. Allowed: 10⁻⁹.",
+            "step": "No source has the pushing hand. Its torque F·R adds to the film's, I·dω/dt = F·R − c·ω, while it pushes; afterwards the sources' equation holds."
+          },
+          "dry": {
+            "title": "Without water: 37,143 N at the rim",
+            "setting": "The page's column, the pump off: stone on stone.",
+            "reads": "Mechanics Map: with a uniform pressure and a uniform coefficient of friction a hollow collar bearing holds with M = (2/3)·μ_k·F·(R_o³ − R_i³)/(R_o² − R_i²). Snoeijer and van der Weele: without the lubricant the ratio would be f ≈ 0.6 for granite on granite.",
+            "why": "Checks the force at the rim the page names without water: (2/3) · 0.6 · 78,453 N · 0.5918 m / 0.5 m = 37,143 N, more than a hundred thousand times the 0.34 N the water brakes with."
+          }
+        }
+      },
+      "symbols": {
+        "stone_M": "mass of the column",
+        "stone_pr": "pressure in the pocket",
+        "stone_r": "distance from the middle",
+        "stone_ri": "radius of the pocket",
+        "stone_R": "radius of the foot",
+        "stone_plift": "lift pressure",
+        "stone_h": "film's thickness",
+        "stone_Q": "pump's flow",
+        "stone_eta": "water's viscosity",
+        "stone_riR": "radii of the pocket and the foot",
+        "stone_I": "column's moment of inertia",
+        "stone_omega": "angular velocity",
+        "stone_t": "time",
+        "stone_F": "hand's force at the rim",
+        "stone_Ff": "force at the rim against friction",
+        "stone_Mf": "friction's torque",
+        "stone_f": "coefficient of friction of granite on granite"
+      }
+    }
+  }
+}

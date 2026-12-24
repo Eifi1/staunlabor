@@ -1,0 +1,191 @@
+{
+  "experiments": {
+    "tuningfork": {
+      "at": {
+        "fork": "A large steel tuning fork, its tines half a metre long and four centimetres thick, stands on its stem. It swings about 130 times a second.",
+        "strike": "Struck with a hard mallet, it clangs: with the fundamental come high overtones that do not fit it. They die fast, and a pure tone stays.",
+        "turn": "Turn the sounding fork about its stem by your ear, and it is loud in some directions and almost silent in others."
+      },
+      "view_fork": "The fork from the side, with each mode's bend",
+      "view_field": "The fork from above, with its sound field",
+      "view_spectrum": "The three tones at the ear",
+      "view_trick": "How the three tones die after a hard blow",
+      "play": {
+        "title": "The tuning fork by the ear",
+        "hint": "Tap a tine to strike it there, or pick a mallet. Then turn the fork against the ear and look for the quiet directions.",
+        "mallet": "Mallet",
+        "mallets": {
+          "soft": "Rubber (soft)",
+          "hard": "Metal (hard)"
+        },
+        "strike": "Strike",
+        "quiet": "To the quietest direction",
+        "at": "Where it is struck, share of the tine from the yoke",
+        "at_hint": "The page starts at the tip. The mark at 78.3 % is the clang's node: struck there, the clang is missing.",
+        "length": "Length of the tines",
+        "length_hint": "The page starts at 50 cm, 4 cm thick: 130.0 Hz. Twice as long sounds four times lower; 128 Hz takes 50.4 cm.",
+        "distance": "Distance of the ear",
+        "distance_hint": "Measured from the middle between the tines. The marks: 5 cm, close to the ear, and 70 cm, an arm's length.",
+        "turn": "Turn of the fork against the ear",
+        "turn_hint": "0° means the ear lies on the line through both tines; 90°, across it. The mark at 45° lies exactly between.",
+        "fundamental": "Fundamental",
+        "clang": "Clang tone",
+        "times": "{{ratio}} times the fundamental",
+        "decay": "Decay time, fundamental",
+        "decay_clang": "Decay time, clang",
+        "pure": "Pure after",
+        "kr": "k·r of the fundamental",
+        "at_ear": "Fundamental at the ear",
+        "quietest": "Quietest direction",
+        "caption": "Left, the fork from the side, to scale: on each tine the bend of each mode as wide as it swings now, much exaggerated (the fundamental thick); circles: the nodes of the clang and the third mode. Right, the fork from above, the ear on the right: how loud the fundamental (filled) and the clang (dashed) are in every direction at the ear's distance, against the tines' direction; the dot: the fundamental at the ear.",
+        "sound_hint": "Plays the three tones as loud as they are at the ear now; a tone above 4 kHz stays silent.",
+        "status": {
+          "ringing": "{{t}} s after the blow: the clang {{clang}} dB, the third mode {{third}} dB against the fundamental. Pure from {{pure}} s.",
+          "pure": "{{t}} s after the blow: pure. Only the fundamental, {{hz}} Hz, is left to hear; the overtones lie more than 40 dB under it.",
+          "ear": "The ear {{r}} away, the fork turned by {{turn}}°: the fundamental {{db}} dB against the tines' direction."
+        }
+      },
+      "spectrum": {
+        "axis_db": "dB",
+        "caption": "Each bar as high as the mode is loud at the ear now, against the fundamental at the blow in the tines' direction; under it its frequency in Hz. Dashed: 40 dB under the fundamental. Once both overtones are below it, the tone counts as pure."
+      },
+      "trick": {
+        "axis_db": "dB",
+        "pure": "pure after {{s}} s",
+        "caption": "Struck hard at the tip and heard 5 cm away in the tines' direction: how loud each mode is over the first three seconds. In decibels each falls in a straight line, the steeper the higher it swings. Dashed: from here on both overtones lie more than 40 dB under the fundamental."
+      },
+      "model": {
+        "intro": "The page's fork is steel (200 GPa, 7900 kg/m³), its tines 50 cm long and 4 cm thick. Each tine is a beam, clamped at the yoke and free at its tip; in the modes one hears, the two tines always move against each other.",
+        "beam": "Euler and Bernoulli's beam equation: the bending stiffness pulls the tine back, its mass keeps it moving. At the yoke it has neither deflection nor slope, at the tip neither bending moment nor shear force.",
+        "tones": "Only for certain values β_n·L does a swing meet all four conditions, and each swings at its own frequency. For a rectangular tine of thickness b along its swing, I/A = b²/12.",
+        "roots": "The first solutions are β₁L = 1.8751, β₂L = 4.6941 and β₃L = 7.8548. So the overtones lie at 6.267 and 17.547 times the fundamental, not at twice and three times as on a string; the old rule of thumb 25/4 = 6¼ lies 0.27 % under. On the page's fork that is 130.0 Hz, 815.0 Hz and 2282 Hz. Tines twice as long sound four times lower; 128 Hz takes 50.4 cm.",
+        "shape": "Each mode's bend along the tine, ξ from the yoke to the tip. Its square averages 1 over the tine, its tip swings ±2.",
+        "nodes": "The second mode, the clang, has a node at 0.783 of the tine, 0.217 before the tip; the third has two, at 0.504 and 0.868.",
+        "strike_intro": "A blow pushes the tine at one place ξ₀. Each mode takes as much of it as it swings there itself, times the share of the blow's impulse at its frequency. The mallet's force rises and falls as half a sine wave T long (assumed: 0.05 ms for metal, 2 ms for rubber).",
+        "strike": "Each mode's energy after the blow. S is the size of the half sine's Fourier transform over its impulse (derived). A short blow gives S nearly 1 for every mode; a long one misses the high ones.",
+        "decay_intro": "Struck hard at the tip, every mode takes almost the same energy. Struck softly, the clang stays 27.1 dB and the third mode 51.7 dB under the fundamental. Struck on the node, the clang is missing; struck at the middle of the tine, it takes 6.4 dB more than the fundamental.",
+        "decay": "Every mode loses the same share of its energy in each swing; the quality factor Q says how little. Tuning forks have a quality factor around 1000; that every one of their modes has the same is assumed. In the time τ the swing falls to 1/e: 2.45 s for the fundamental, 0.39 s for the clang, 0.14 s for the third mode. Each second they lose 3.5, 22.2 and 62.3 dB.",
+        "field_intro": "In its fundamental the fork is a linear quadrupole: each tine pushes the air ahead of it like a dipole, and the two dipoles swing against each other on one line (Russell 2000).",
+        "field": "The sound pressure at the distance r and at the angle θ to the line through both tines, in Russell's form. The page divides it by its value in the tines' direction. That each overtone, whose tines swing against each other too, radiates alike with its own k is derived.",
+        "limits": "Close to the fork (k·r small) the pressure goes as 3cos²θ − 1: it vanishes at 54.7° and is half as large across the tines as along them, 6.0 dB less. Far off (k·r large) it goes as cos²θ: quiet across the tines. The often read explanation with 45° holds for a lateral quadrupole, not for the fork.",
+        "quiet": "The quietest direction, derived: with u = 1 − 3cos²θ, Russell's bracket times r² is u·(g + i·kr) − h; its size is least at u*. For every k·r, u* lies between −2 and 1.",
+        "numbers": "The page's fork, the ear 5 cm away: k·r = 0.119, quiet at 54.6°, 71 dB quieter there than in the tines' direction. At 70 cm, an arm's length, k·r = 1.67, the quietest direction 54.2° and 11.4 dB quieter, across 4.9 dB quieter: for this low fork an arm's length is still close. At 2 m, k·r = 4.76, it lies at 73.4° and 14.2 dB down; the farther away, the nearer 90°."
+      },
+      "computed": {
+        "system": "The page needs no time loop: the tine's bend is a sum of its mode shapes, each a damped oscillator the blow sets swinging.",
+        "modal": "Each mode shape obeys an oscillator equation of second order of its own, damped by the quality factor Q and driven by the mallet's force at the place struck. Since every shape's square averages 1 over the tine, only its value at ξ₀ stands on the right.",
+        "solved": "The shapes are the beam equation's eigenfunctions, their eigenvalues the roots β_n·L. The page looks for them in steps of 0.25 for a change of sign of cos x + 1/cosh x and then halves the interval until it cannot be halved; the shapes' nodes likewise, in steps of 0.01 of the tine. After the blow each shape swings at its frequency and dies as e^(−t/τ), in closed form.",
+        "drawing": "Everything is computed in your browser, with the same formulas as the page's engine. The bends on the tines are much exaggerated. The sound plays each mode as a sine, as loud as it is at the ear now; the volume is set alike at every distance, so only the direction and the dying count.",
+        "left_out": "Left out: how well each mode hands its energy to the air and how the ear weighs it (the page shows the energy, and the sound plays it as it is); the give of the yoke and the stem, and the hand; the modes above the third, those across the fork's plane and those where both tines swing the same way; swings so wide that the tines stiffen, and the octave the stem gives on a table; the fork's size in the sound field, which is computed as a point, though on a large fork the tines are no longer close together for the overtones; and the air between the tines, where a head could be."
+      },
+      "sweet": {
+        "trick": "The trick: every mode loses the same share of its energy in each swing. An overtone that swings 6.27 times as often therefore loses its energy 6.27 times as fast. In decibels all fall in straight lines, the high ones steeply; what stays is the fundamental.",
+        "numbers": "Struck hard at the tip, all three start almost equally strong. After a second the fundamental has lost 3.5 dB, the clang 22.2 dB, the third mode 62.3 dB. After 2.14 s both overtones lie more than 40 dB under the fundamental: the tone is pure. Struck softly, after 0.69 s already."
+      },
+      "symbols": {
+        "E": "Young's modulus of the steel",
+        "I": "second moment of area of the tine",
+        "w": "deflection of the tine",
+        "x": "place along the tine, from the yoke",
+        "mu": "mass per length of the tine, ρ times its cross-section",
+        "t": "time",
+        "L": "length of the tine",
+        "betaL": "n-th solution of the condition, no unit",
+        "fn": "frequency of the n-th mode",
+        "b": "thickness of the tine along its swing",
+        "rho": "density of the steel",
+        "phi": "shape of the n-th mode",
+        "xi": "place along the tine as a share of its length",
+        "sigma": "number that lets the tip swing free",
+        "En": "energy of the n-th mode after the blow",
+        "xi0": "place struck, as a share of the tine from the yoke",
+        "S": "share of the impulse at the frequency f",
+        "f": "frequency",
+        "T": "how long the mallet touches the tine",
+        "an": "swing of the n-th mode",
+        "tau": "time in which the swing falls to 1/e",
+        "Q": "quality factor",
+        "omega": "angular frequency of the n-th mode, 2π·f_n",
+        "p": "sound pressure",
+        "Aq": "strength of the source",
+        "r": "distance from the middle between the tines",
+        "theta": "angle to the line through both tines",
+        "k": "wavenumber",
+        "i": "imaginary unit",
+        "c": "speed of sound, 343 m/s",
+        "thetaq": "quietest direction, between 0° and 90°",
+        "uq": "value of 1 − 3cos²θ where the pressure is least",
+        "gh": "helpers made of k·r",
+        "q": "swing of the n-th shape over time",
+        "F": "force of the mallet"
+      }
+    },
+    "checks": {
+      "cases": {
+        "tuningfork": {
+          "fundamental": {
+            "title": "The fork's fundamental: 130.047 Hz",
+            "setting": "The page's fork: steel, tines 50 cm long and 4 cm thick, struck hard at the tip.",
+            "reads": "Using the Euler–Bernoulli beam model, the fundamental frequency of a tuning fork is f = α²/(2πL²)·√(EI/(ρA)), α ≈ 1.875 the smallest positive solution of cos α · cosh α = −1; I/A is b²/12 for prongs of rectangular cross-section of width b along the direction of motion. The first roots are β₁L = 0.596864π, β₂L = 1.49418π … Steel A36 has a Young's modulus of 200 GPa; the density of steel usually ranges between 7750 and 8050 kg/m³.",
+            "why": "Checks the page's fundamental against the source's formula, with the tabled root and the middle of the density's range, 7900 kg/m³. By hand: (0.596864π)²/(2π · 0.5²) · 0.04 · √(200·10⁹/(12 · 7900)) = 130.047 Hz."
+          },
+          "clang": {
+            "title": "The clang: 6.267 times the fundamental",
+            "setting": "The page's fork, struck hard at the tip: fundamental and clang almost equally strong.",
+            "reads": "The roots are β₁L = 0.596864π and β₂L = 1.49418π. Russell: the second mode of a free-free bar is 2.78 times the fundamental, that of a fixed-free cantilever bar 6.26 times. Rossing, Russell and Brown: the symmetrical modes can be modelled by the motion of two cantilever beams.",
+            "why": "Checks that the clang is no whole multiple of the fundamental: the frequencies go as the roots' squares. By hand: (1.49418/0.596864)² = 6.26693; Russell cuts it to 6.26."
+          },
+          "node": {
+            "title": "The clang's node: 0.783 of the tine",
+            "setting": "Struck hard, right on the clang's node: the clang is missing.",
+            "reads": "A mode's shape is ŵ_n = A₁[(cosh β_n x − cos β_n x) + (cos β_n L + cosh β_n L)/(sin β_n L + sinh β_n L) · (sin β_n x − sinh β_n x)]. Russell: the second mode has a node roughly one-fourth of the tine length from the free end; an impact there excites the fundamental but not the second mode.",
+            "why": "Checks where the page draws the clang's node and where a blow leaves it out: at 0.78344 of the tine from the yoke, 0.217 before the tip, Russell's “roughly one-fourth”.",
+            "step": "The source's shape with β₂L = 1.49418π is positive at the tine's middle and negative at its tip; in between it is naught, found by halving 60 times. No source gives the place as a number; Russell gives it roughly."
+          },
+          "decay": {
+            "title": "How fast the fundamental dies: 2.448 s",
+            "setting": "The page's fork, struck hard at the tip.",
+            "reads": "The envelope of oscillation decays as e^(−t/τ), with τ = 2Q/ω_N. Tuning forks have quality factors around 1000. When the tuning fork is struck, little of the energy goes into the overtone modes; they also die out correspondingly faster, leaving a pure sine wave at the fundamental.",
+            "why": "Checks that the page takes the swing's time, not the energy's, which is half as long. By hand: 2 · 1000/(2π · 130.047 Hz) = 2.4476 s."
+          },
+          "quiet_near": {
+            "title": "Close to the fork: quiet at about 54°",
+            "setting": "Tines of 27.63 cm, so 426 Hz like Russell's fork, the ear 5 cm away: k·r = 0.390; the fork turned by 54°.",
+            "reads": "Russell's equation (4) for the pressure of a linear quadrupole, two opposed dipoles on one line: p(r,θ) = (A/r)[(1 − 3cos²θ)(ik/r − 1/r² + k²/3) − k²/3]. For r = 0.05 m from a 426 Hz source, k·r = 0.39, the minima do not lie at 45°, as a lateral quadrupole would have them; the first lies at approximately 54°.",
+            "why": "Checks the page's quietest direction against Russell's figure: the page finds 53.81°, Russell gives “approximately 54°”; half a degree is allowed."
+          },
+          "across": {
+            "title": "Across the tines: about 5 dB quieter",
+            "setting": "As above, the fork turned by 90°: the ear across the tines.",
+            "reads": "Russell: at k·r = 0.39 there are four maxima, two in the plane of the fork and two perpendicular; the maxima perpendicular to the plane of the fork, at 90° and 270°, are approximately 5 dB lower than those at 0° and 180°.",
+            "why": "Checks how much quieter the fork is across its tines than along them: the page finds 5.43 dB, Russell gives “approximately 5 dB”; half a decibel, 10 %, is allowed."
+          }
+        }
+      },
+      "symbols": {
+        "tuningfork_f1": "the fork's fundamental",
+        "tuningfork_betaL": "solution of cosh βL · cos βL + 1 = 0",
+        "tuningfork_L": "length of the tine",
+        "tuningfork_E": "Young's modulus",
+        "tuningfork_I": "second moment of area of the tine",
+        "tuningfork_rho": "density",
+        "tuningfork_A": "cross-section of the tine",
+        "tuningfork_b": "thickness of the tine along its swing",
+        "tuningfork_fn": "frequency of the n-th mode",
+        "tuningfork_w2": "shape of the second mode",
+        "tuningfork_beta2": "wavenumber of the second mode, β₂L over L",
+        "tuningfork_x": "place along the tine, from the yoke",
+        "tuningfork_tau": "time in which the swing falls to 1/e",
+        "tuningfork_Q": "quality factor",
+        "tuningfork_omega": "angular frequency of the fundamental",
+        "tuningfork_p": "sound pressure",
+        "tuningfork_Aq": "strength of the source",
+        "tuningfork_r": "distance from the fork's middle",
+        "tuningfork_theta": "angle to the line through both tines",
+        "tuningfork_k": "wavenumber",
+        "tuningfork_thetaq": "quietest direction",
+        "tuningfork_dL": "difference in level"
+      }
+    }
+  }
+}

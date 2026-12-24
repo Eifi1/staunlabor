@@ -1,0 +1,204 @@
+{
+  "experiments": {
+    "rocket": {
+      "at": {
+        "build": "Eine leere 1.5-Liter-PET-Flasche mit Flossen und einer Nase steht kopfüber auf einer Startrampe. Durch den Hals kommt etwas Wasser hinein, dann pumpt eine Velopumpe Luft dazu, bis das Manometer 4 bar Überdruck zeigt.",
+        "launch": "Ein Zug am Auslöser gibt die Flasche frei: Das Wasser schiesst unten aus dem Hals, und die Rakete steigt zischend Dutzende Meter hoch. Ohne Wasser pfeift nur die Luft hinaus, und sie kommt nicht weit; fast voll hebt sie kaum ab.",
+        "question": "Ein Klassiker aus dem Physikunterricht und dem Ferienlager: Wie viel Wasser gibt den höchsten Flug?"
+      },
+      "view": "Die Wasserrakete: die Flasche aus der Nähe mit {{water}} ml Wasser, daneben ihr Flug, jetzt {{height}} m hoch.",
+      "play": {
+        "title": "Füllen, pumpen, starten",
+        "hint": "Stellen Sie die Wassermenge und den Druck ein und drücken Sie «Starten». In der Zeitlupe sehen Sie das Wasser hinausschiessen und den Luftstoss danach.",
+        "launch": "Starten",
+        "again": "Zurück auf die Rampe",
+        "fill": "Wasser",
+        "fill_hint": "Der Anteil der Flasche, der mit Wasser gefüllt ist: jetzt {{ml}} ml. Der Rest ist Luft, die das Wasser hinausdrückt.",
+        "pressure": "Druck",
+        "pressure_hint": "Der Überdruck, auf den die Pumpe die Luft in der Flasche bringt, wie ihn das Manometer zeigt.",
+        "ready": "Auf der Rampe: {{ml}} ml Wasser bei {{bar}} bar.",
+        "phase": {
+          "water": "Das Wasser schiesst hinaus.",
+          "air": "Das Wasser ist draussen; die restliche Luft entweicht in einem Stoss.",
+          "rise": "Nichts schiebt mehr: Die Rakete steigt nur noch mit ihrem Schwung.",
+          "fall": "Oben angekommen, fällt sie zurück."
+        },
+        "landed": "Gelandet nach {{time}} s; der höchste Punkt lag {{height}} m hoch.",
+        "time": "Zeit",
+        "height": "Höhe",
+        "speed": "Geschwindigkeit",
+        "peak": "Höchster Punkt",
+        "water": "Wasser an Bord",
+        "gauge": "Überdruck in der Flasche",
+        "caption": "Links die Flasche aus der Nähe, rechts ihr Flug auf einer Skala bis {{top}} m."
+      },
+      "chart": {
+        "height": "Höchster Punkt",
+        "fill": "Wasser in der Flasche",
+        "pulse": "mit dem Luftstoss",
+        "bare": "ohne den Luftstoss",
+        "best": "am höchsten: {{fill}} %",
+        "here": "Ihre Füllung",
+        "caption": "Jede Füllung einmal geflogen, bei Ihrem Druck. Am höchsten steigt die Rakete mit {{best}} % Wasser, {{height}} m. Ohne den Luftstoss nach dem Wasser wären es {{bare}} %, {{bare_height}} m.",
+        "dv": "Geschwindigkeit",
+        "ideal": "Wasser allein, ohne Schwere und Luft",
+        "first": "Ziolkowski mit dem ersten Strahl",
+        "last": "Ziolkowski mit dem letzten Strahl",
+        "most": "bis {{fill}} % drückt die Luft alles hinaus",
+        "trick_caption": "Was das Wasser allein der Rakete gibt, ohne Schwerkraft und Luftwiderstand, und die beiden Schranken aus Ziolkowskis Gleichung: mit dem schnellen ersten und mit dem langsamen letzten Strahl gerechnet."
+      },
+      "change": {
+        "title": "Die Rakete verändern",
+        "hint": "Eine andere Flasche, ein anderer Hals, eine schwerere Rakete, eine andere Form, und wie sich die Luft beim Ausdehnen verhält.",
+        "volume": "Flasche",
+        "volume_hint": "Wie viel die Flasche fasst.",
+        "nozzle": "Hals",
+        "nozzle_hint": "Die Öffnung des Halses, durch die das Wasser schiesst: höchstens ein Drittel der Flaschenbreite.",
+        "dry": "Leergewicht",
+        "dry_hint": "Die leere Rakete: Flasche, Flossen und Nase.",
+        "diameter": "Durchmesser",
+        "diameter_hint": "Wie breit die Flasche ist: Davon hängt der Luftwiderstand ab.",
+        "drag": "Widerstandsbeiwert C_d",
+        "drag_hint": "Wie stromlinienförmig die Rakete ist: um 0.5 für eine Flaschenrakete mit Nase und Flossen.",
+        "exponent": "Exponent n",
+        "exponent_hint": "Wie sich die Luft ausdehnt: 1.4 ohne Wärme von aussen (adiabatisch), 1, wenn die Flasche sie warm hält (isotherm). Feuchte Luft liegt dazwischen.",
+        "spent": "So voll hat sich die Luft auf den Aussendruck entspannt, bevor das Wasser draussen ist: {{left}} g Wasser fliegen als Ballast mit."
+      },
+      "figures": {
+        "jet": "Erster Strahl",
+        "thrust": "Schub beim Start",
+        "burn": "Wasser draussen nach",
+        "burnout": "Tempo, Wasser draussen",
+        "top": "Tempo nach dem Luftstoss",
+        "apogee": "Höchster Punkt",
+        "flight": "Flugzeit",
+        "most": "Vollste Füllung, die sich leert"
+      },
+      "model": {
+        "intro": "Die gepumpte Luft ist die Feder, das Wasser die Masse, die die Rakete nach unten wegwirft. Drei Gleichungen beschreiben das Wasser im Flaschenhals.",
+        "jet": "Bernoulli zwischen der Wasseroberfläche in der Flasche und dem Strahl: Der Überdruck wird ganz zu Bewegung des Wassers. Die langsame Bewegung des Wassers in der Flasche selbst ist weggelassen.",
+        "adiabatic": "Die Luft dehnt sich aus, während das Wasser hinausgeht, zu schnell, um Wärme von der Flasche aufzunehmen: Ihr Druck fällt, und mit ihm der Strahl. Für trockene Luft ist n = 1.4.",
+        "thrust": "Der Strahl trägt jede Sekunde ρAu Kilogramm mit der Geschwindigkeit u davon: Das ist der Schub, doppelt so gross wie der Überdruck auf der Fläche des Halses.",
+        "numbers": "Bei 4 bar verlässt das Wasser den 22 mm weiten Hals mit 28.3 m/s, und der Schub ist 304 N: Die halb volle Rakete beschleunigt mit 346 m/s², dem 35-Fachen der Erdbeschleunigung. Nach 0.105 s ist das Wasser draussen; die Rakete hat dann 35.2 m/s und ist erst 1.7 m hoch. Die restliche Luft stösst noch 16 ms lang nach und bringt 2.3 m/s dazu. Danach steigt die Rakete nur noch mit ihrem Schwung bis auf 37.3 m, ist nach 2.5 s oben und landet nach 5.6 s.",
+        "rocket": "Ziolkowskis Raketengleichung: Ohne Schwerkraft und Luftwiderstand gibt jedes Gramm Wasser, das mit u hinausgeht, der Rakete u·dm/m. Mit festem u ergibt das den Logarithmus des Massenverhältnisses; hier fällt u, während sich die Luft ausdehnt, und die Summe läuft über jedes Gramm.",
+        "limit": "Für die halb volle Flasche gibt das Wasser allein so 36.6 m/s. Mit dem ersten, schnellen Strahl gerechnet wären es 59.4 m/s, mit dem letzten, langsamen 28.0 m/s: Ziolkowskis Gleichung ist die Grenze, und die Wahrheit liegt zwischen ihren beiden Fassungen. Schwerkraft und Luftwiderstand nehmen in der Zehntelsekunde 1.4 m/s davon weg."
+      },
+      "symbols": {
+        "u": "Geschwindigkeit des Wasserstrahls",
+        "p": "Druck der Luft in der Flasche",
+        "pa": "Luftdruck draussen",
+        "rho": "Dichte des Wassers",
+        "V": "Volumen der Luft in der Flasche",
+        "start": "Druck und Luftvolumen beim Start",
+        "n": "Exponent der Ausdehnung: 1.4 adiabatisch, 1 isotherm",
+        "F": "Schub",
+        "A": "Fläche des Halses",
+        "dv": "Geschwindigkeitsgewinn",
+        "masses": "Masse der Rakete mit und ohne Wasser",
+        "y": "Höhe",
+        "v": "Geschwindigkeit der Rakete",
+        "m": "Masse der Rakete mit Wasser und Luft",
+        "g": "Erdbeschleunigung",
+        "rho_air": "Dichte der Luft draussen",
+        "cd": "Widerstandsbeiwert",
+        "AR": "Querschnitt der Flasche",
+        "mdot": "Luft, die pro Sekunde hinausgeht",
+        "star": "Druck, Dichte und Schallgeschwindigkeit im Hals",
+        "gamma": "Verhältnis der Wärmekapazitäten der Luft, 1.4",
+        "hc": "Höhe, die die Rakete nach dem Schub noch gewinnt",
+        "vb": "Geschwindigkeit am Ende des Schubs",
+        "M": "Masse der leeren Rakete mit der restlichen Luft",
+        "psi": "Luftwiderstand pro Masse",
+        "fmax": "Grösster Anteil Wasser, den die Luft ganz hinausdrückt"
+      },
+      "computed": {
+        "system": "Drei Abschnitte, jeder ein System gewöhnlicher Differentialgleichungen, Schritt für Schritt mit dem klassischen Runge-Kutta-Verfahren gelöst: alle 0.1 ms, solange die Rakete schiebt, alle 5 ms danach. Wo ein Abschnitt endet, wird der Schritt dort abgeschnitten, durch 60-faches Halbieren.",
+        "water": "Das Wasser: Das Luftvolumen wächst um das, was durch den Hals hinausgeht; der Schub zieht die Rakete nach oben, Gewicht und Luftwiderstand nach unten, und ihre Masse nimmt mit dem Wasser ab. Bis der Schub das Gewicht übertrifft, steht sie auf der Rampe.",
+        "air": "Der Luftstoss: Die restliche Luft strömt aus dem Hals, solange ihr Druck über dem Luftdruck draussen liegt. Über dem 1.89-Fachen erreicht sie im Hals die Schallgeschwindigkeit und wird nicht schneller (gesperrte Strömung); darunter entspannt sie sich auf den Luftdruck.",
+        "coast": "Danach steigt die Rakete nur noch mit ihrem Schwung, gegen ihr Gewicht und den Luftwiderstand. Für diesen Abschnitt gibt es eine geschlossene Lösung: die Höhe, die sie noch gewinnt.",
+        "check": "Die Schritte sind geprüft: die Zeit, bis das Wasser draussen ist, gegen das Integral über das Luftvolumen, auf ein Milliardstel; der Schub des Wassers ohne Schwere und Luft gegen Ziolkowskis Summe; der Aufstieg gegen die geschlossene Lösung oben.",
+        "left_out": "Weggelassen: das langsame Wasser in der Flasche selbst; die Trägheit des Wassers und die scheinbare Schwerkraft in der beschleunigten Flasche, die sich weitgehend aufheben; dass am Ende Luft und Wasser gemischt hinausgehen, was Schub kostet, während anderes Weggelassene etwas dazugibt: Mit dem Luftstoss trifft das Modell drei der vier gemessenen Flüge von Fischer und Kollegen auf 4 % genau und bleibt beim vierten 11 % darunter, ohne ihn bei allen 10 bis 24 % darunter; der Nebel aus kondensierendem Wasserdampf; die Startrampe, die Flasche, die sich unter dem Druck dehnt, Wind und Schräglage. Die Rakete fliegt senkrecht hoch und fällt senkrecht zurück, ohne Fallschirm."
+      },
+      "sweet": {
+        "why": "Warum nicht möglichst viel Wasser? Wasser ist die Masse, die die Rakete wegwirft, und mehr davon gibt mehr Schub, solange die Luft drückt. Aber jeder Milliliter Wasser nimmt der Luft Platz weg: Mit wenig Luft fällt ihr Druck schnell, der Strahl wird langsam, und das letzte Wasser fliegt mit, statt die Rakete anzuschieben.",
+        "water": "Ab einer bestimmten Füllung hat sich die Luft auf den Aussendruck entspannt, bevor das Wasser draussen ist. Bei 4 bar sind das 68 %; was darüber hinaus eingefüllt ist, fliegt als Ballast mit.",
+        "most": "Die Luft drückt alles Wasser hinaus, solange sie sich vom Startdruck bis auf den Luftdruck um mehr ausdehnen kann, als das Wasser Platz einnimmt.",
+        "pulse": "Das Wasser allein, ohne Schwere und Luft, gibt am meisten mit 38 % Wasser, 38.8 m/s. Die Luft, die danach noch hinausstösst, hilft am meisten, wo wenig Wasser war: Mit ihr steigt die Rakete bei 4 bar am höchsten mit 28 % Wasser, 43.8 m; ohne sie wären es 38 % und 36.4 m. Ein Drittel, die Faustregel, steigt 43.4 m, weniger als 1 % unter dem Besten: Das Maximum ist breit. Ohne Wasser steigt die Rakete mit der Luft allein 13.6 m, mit 80 % noch 3.1 m."
+      }
+    },
+    "checks": {
+      "cases": {
+        "rocket": {
+          "flight": {
+            "title": "Ein gemessener Flug",
+            "setting": "Der Start 1 von Fischer und Kollegen: 1 l, 350 ml Wasser, 3.5 bar absolut gegen ihren Luftdruck von 1 bar (2.5 bar Überdruck), 143 g leer, 8 cm breit. Angenommen aus dem Rest ihres Artikels: ihre Düse von 9 mm, C_d = 0.6 und n = 1.35.",
+            "reads": "Gemessen, im Video an einem Massstab neben der Rampe abgelesen: 17.5 ± 0.5 m.",
+            "why": "Hält das ganze Modell an einen echten Flug: Die Seite gibt 17.4 m, 0.3 % darunter. Erlaubt sind 5 %: Die Messung selbst ist auf 3 % genau, und Düse, C_d und n sind angenommen. Ohne den Luftstoss gäbe das Modell 15.5 m, 11 % zu wenig; der Fall prüft also auch den Luftstoss."
+          },
+          "burn": {
+            "title": "Bis das Wasser draussen ist",
+            "setting": "Wie oben; gerechnet wird Schritt für Schritt, bis die Luft die ganze Flasche füllt.",
+            "reads": "Mit p·Vⁿ = p₀·V₀ⁿ und Bernoullis Strahl ist die Brenndauer das Integral t_b = (1/A)·√(ρ/2)·∫ dV/√(p₀V₀ⁿV⁻ⁿ − p_a) von V₀ bis zum Volumen der Flasche.",
+            "why": "Prüft die Schritte der Seite in der Zeit gegen ein Integral über das Luftvolumen: 0.105 s, auf ein Milliardstel. Eine Luft, die sich falsch ausdehnt (isotherm statt adiabatisch), gäbe eine andere Zeit."
+          },
+          "reference": {
+            "title": "Eine veröffentlichte Rechnung",
+            "setting": "Die Rakete von Fischer und Kollegen: 1 l, 0.35 l Wasser, 3 bar absolut (2 bar Überdruck), eine Düse von 9 mm, 125 g leer, 8 cm breit, C_d = 1, feuchte Luft mit n = 1.35.",
+            "reads": "Ihre Runge-Kutta-Lösung derselben Gleichungen: v_b ≈ 15.32 m/s, wenn das Wasser draussen ist, in 2.71 m Höhe.",
+            "why": "Prüft die ganze Wasserphase gegen eine fremde Rechnung: Die Seite gibt 15.27 m/s in 2.70 m Höhe, 0.34 % langsamer. Die Quelle rechnet mit 1 bar Luftdruck statt 1.013 bar, mit g = 9.81 und mit 1.8 g Luft statt 2.3 g bei 20 °C; darum ist ein Prozent erlaubt."
+          },
+          "tsiolkovsky": {
+            "title": "Ziolkowskis Raketengleichung",
+            "setting": "Die Flasche der Seite, gerechnet ohne Schwerkraft und Luftwiderstand, nur mit dem Wasser.",
+            "reads": "Ohne äussere Kräfte gilt −m·dv = v_e·dm; mit festem v_e folgt daraus Δv = v_e·ln(m₀/m_f).",
+            "why": "Prüft die Schritte der Seite in der Zeit gegen eine Summe über das Wasser: 36.60 m/s, auf ein Milliardstel. Weil der Strahl langsamer wird, liegt das zwischen Ziolkowski mit dem ersten Strahl (59.4 m/s) und mit dem letzten (28.0 m/s).",
+            "step": "Die Quelle nimmt v_e als fest an. Hier fällt v_e mit dem Druck: Jedes Gramm Wasser gibt dv = u·dm/m mit dem u, mit dem es hinausgeht, also Δv = ∫ u·dm/m über das Wasser, mit dm = ρ·dV, u aus Bernoulli und dem Druck aus p·Vⁿ."
+          },
+          "coast": {
+            "title": "Der Aufstieg ohne Schub",
+            "setting": "Die Flasche der Seite, vom Ende des Luftstosses bis zum höchsten Punkt.",
+            "reads": "Mit dem Luftwiderstand ψv², ψ = ρ_L·C_d·A_R/(2M), gewinnt die Rakete nach dem Schub noch h_c = (1/(2ψ))·ln(1 + ψ·v²/g).",
+            "why": "Prüft die Schritte von 5 ms gegen die geschlossene Lösung: 37.29 m, auf ein Milliardstel. M ist die leere Rakete mit der restlichen Luft. Ein Luftwiderstand mit falschem Vorzeichen oder ohne den Faktor ½ fiele auf."
+          },
+          "best": {
+            "title": "Die beste Füllung",
+            "setting": "Die Flasche der Seite bei 4 bar; gesucht ist die Füllung, mit der sie am höchsten steigt.",
+            "reads": "Als Faustregel ein Drittel der Flasche, im Bereich eines breiten Maximums; genau lässt es sich am besten ausprobieren.",
+            "why": "Hält das Modell an die Faustregel: am höchsten mit 28.5 % statt 33.3 %, 15 % daneben. Ohne den Luftstoss wären es 38 %; ein Drittel liegt dazwischen und steigt nur 0.8 % weniger hoch als das Beste. Eine Faustregel für jede Flasche und jeden Druck: Ein Fünftel daneben ist erlaubt."
+          }
+        }
+      },
+      "symbols": {
+        "rocket_hmes": "Gemessener höchster Punkt",
+        "rocket_hmax": "Höchster Punkt des Modells",
+        "rocket_Pa": "Luftdruck draussen",
+        "rocket_rho": "Dichte des Wassers",
+        "rocket_ve": "Geschwindigkeit des Strahls",
+        "rocket_y": "Höhe der Rakete",
+        "rocket_Ae": "Fläche der Düse",
+        "rocket_tb": "Brenndauer, bis das Wasser draussen ist",
+        "rocket_V": "Luftvolumen in der Flasche",
+        "rocket_V0": "Luftvolumen beim Start",
+        "rocket_Vb": "Volumen der Flasche",
+        "rocket_p0": "Druck beim Start",
+        "rocket_n": "Exponent der Ausdehnung",
+        "rocket_v": "Geschwindigkeit der Rakete",
+        "rocket_D": "Luftwiderstand ½·ρ_L·C_d·A_R",
+        "rocket_M": "Masse der leeren Rakete",
+        "rocket_mair": "Masse der Luft in der Flasche",
+        "rocket_dv": "Geschwindigkeitsgewinn",
+        "rocket_m0": "Masse mit dem Wasser",
+        "rocket_mf": "Masse ohne das Wasser",
+        "rocket_u": "Geschwindigkeit des Strahls, wenn die Masse dm hinausgeht",
+        "rocket_m": "Masse der Rakete",
+        "rocket_hc": "Höhe, die nach dem Schub noch dazukommt",
+        "rocket_psi": "Luftwiderstand pro Masse",
+        "rocket_vmax": "Geschwindigkeit am Ende des Schubs",
+        "rocket_rhoair": "Dichte der Luft draussen",
+        "rocket_cd": "Widerstandsbeiwert",
+        "rocket_AR": "Querschnitt der Rakete",
+        "rocket_fill": "Anteil der Flasche, der mit Wasser gefüllt ist"
+      }
+    }
+  }
+}

@@ -14,7 +14,7 @@ page images: 62⅔ inches, 42 lb ½ oz, 71⅛ inches, 17¼ inches. Hutton's
 corrected rule is in a note there, from his *Tracts* of 1786.
 
 There is no time loop to step: the page draws the browser port
-(``simulate/ballistic.ts``), held to this engine by ``engine-cases.json``; what
+(``simulate/ballistic.ts``), held to this engine by ``simulate/cases``; what
 is measured here is the engine's :func:`figures` and :func:`speed_from_chord`,
 the numbers the page shows. The expected values are the sources' formulas
 worked by hand, never the engine's closed forms.

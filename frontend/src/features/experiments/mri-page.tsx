@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/mri";
 import { ExhibitFrame } from "./exhibit-frame";
 import { MriComputed, MriModel, MriTrick } from "./mri-sections";
 import { PictureView, SceneView } from "./mri-views";
@@ -73,6 +74,7 @@ export function MriPage() {
   return (
     <ExhibitFrame
       exhibit="mri"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.mri.at.water")}</p>

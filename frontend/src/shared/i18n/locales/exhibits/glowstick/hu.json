@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "glowstick": {
+      "at": {
+        "stick": "A világítópálca egy műanyag cső két folyadékkal. Ha addig hajlítják, amíg reccsen, a folyadékok összekeverednek, és kémiai reakció indul. Ennek energiája egy festékre száll át, és az világít. Minél gyorsabb a reakció, annál erősebb a fény.",
+        "play": "Itt két egyforma pálcát törnek meg ugyanabban a pillanatban. Az egyik jeges vízben van, a másik forró vízben. Állítsa be mindkét hőmérsékletet, és nézze meg, melyik pálca fényesebb, és melyik világít tovább.",
+        "milk": "Amit a pálca mutat, sok reakcióra igaz: a hideg nem állítja meg, de erősen lassítja őket. A tej a hűtőben is megsavanyodik, csak sokkal később."
+      },
+      "view_sticks": "Két világító pálca két pohár vízben; alattuk a hőmérséklet, a fényesség és az eddig leadott fény",
+      "view_time": "A két pálca fényessége az idő függvényében, egy perctől száz óráig",
+      "view_tail": "Azoknak a molekuláknak az aránya, amelyeknek legalább ennyi energiájuk van, 0 és 60 °C-on",
+      "view_measured": "Valódi világítópálcák mért fénye az idő függvényében és a modell vonala",
+      "time": {
+        "min": "{{n}} perc",
+        "h": "{{n}} óra",
+        "d": "{{n}} nap"
+      },
+      "scene": {
+        "time": "{{time}} a megtörés után",
+        "light": "fényesség most: {{light}} %",
+        "half": "feleződik: {{time}}",
+        "given": "leadott fény: {{given}} %"
+      },
+      "chart": {
+        "axis_time": "idő a megtörés után",
+        "axis_light": "fényesség (%)",
+        "left": "bal, {{c}} °C",
+        "right": "jobb, {{c}} °C",
+        "caption": "Felfelé minden lépés tízszer annyi; jobbra a hosszú idők összébb húzódnak. 100 % egy friss pálca 22 °C-on. Szaggatott: 1 %, ez alatt a pálca itt szinte sötétnek számít.",
+        "axis_energy": "energia (kJ/mol)",
+        "axis_share": "arány legalább ennyi energiával",
+        "needed": "szükséges: {{kj}}",
+        "one_in": "{{c}} °C: {{n}} milliárdból 1",
+        "axis_minutes": "perc a megtörés után",
+        "axis_lamberts": "fényesség (foot-lambert)"
+      },
+      "play": {
+        "title": "Két pálca, két hőmérséklet",
+        "hint": "Változtasson meg egy hőmérsékletet, és hagyja telni az időt. A képen húsz másodperc alatt száz óra telik el, először lassan, aztán egyre gyorsabban.",
+        "level": "Egyforma fény",
+        "left_c": "Bal pálca T₁",
+        "left_c_hint": "A víz és a pálca hőmérséklete. A modellben a pálca azonnal olyan meleg, mint a víz.",
+        "right_c": "Jobb pálca T₂",
+        "right_c_hint": "Legfeljebb 70 °C: e fölött megolvad a cső, figyelmeztet a San Diegó-i Kaliforniai Egyetem.",
+        "minutes": "Idő a megtörés után t",
+        "minutes_hint": "A jelek egy óránál és egy napnál állnak.",
+        "energy_kj": "Szükséges energia E",
+        "energy_kj_hint": "Ennyi energia kell a reakció indulásához. A jelek: 56,4 kJ/mol a világítópálcáknál, 66,7 a tej savanyodásánál egy kísérletben.",
+        "caption": "A két pálcában ugyanannyi anyag van. 100 % egy friss pálca 22 °C-on. A kép összenyomja a fényességet: egyenlő lépések egyenlő arányok. A sáv mutatja, hogy egy pálca az összes fényéből mennyit adott már le.",
+        "fresh_tile": "Frissen megtörve",
+        "fresh_note": "× olyan fényes a melegebb pálca",
+        "level_tile": "Egyforma fény ennyi után",
+        "left_tile": "A bal szinte sötét ennyi után",
+        "right_tile": "A jobb szinte sötét ennyi után",
+        "faint_note": "egy friss, 22 °C-os pálca 1 %-a alatt",
+        "unit": {
+          "min": "perc",
+          "h": "óra",
+          "d": "nap"
+        },
+        "status": {
+          "same": "A két pálca egyforma meleg, ezért egyforma fényes: {{light}} %.",
+          "warm": "Most a melegebb pálca a fényesebb: fényességük aránya {{times}} : 1.",
+          "level": "A két pálca most nagyjából egyforma fényes.",
+          "cool": "Most a hidegebb pálca a fényesebb: fényességük aránya {{times}} : 1.",
+          "burnt": "A melegebb pálca szinte sötét. A hidegebb még {{light}} %-on világít.",
+          "dark": "Mindkét pálca szinte sötét: 1 % alatt."
+        }
+      },
+      "model": {
+        "intro": "A molekulák folyton ütköznek, de többségük csak visszapattan. Egy reakció csak akkor sikerül, ha elég energia jön össze. Ezt a küszöböt aktiválási energiának nevezik, jele E.",
+        "arrhenius": "Ez Arrhenius egyenlete egy reakció k ütemére. Az e-s tényező azoknak a molekuláknak az aránya, amelyeknek legalább E energiájuk van. Minél melegebb van, annál nagyobb.",
+        "rule": "Egy ismert ökölszabály szerint tíz fokkal melegebben egy reakció kétszer-háromszor olyan gyors. Ez nem természeti törvény. 25-ről 35 °C-ra csak akkor igaz, ha E nagyjából 53 és 84 kJ/mol között van.",
+        "fading": "Minden percben a c készletnek ugyanakkora hányada fogy el. Az I fény olyan erős, amilyen gyors a reakció, ezért ugyanúgy csökken.",
+        "half": "Ennyi idő alatt lesz a fény feleakkora. Ha a reakció kétszer olyan gyors, feleannyi ideig tart.",
+        "total": "Az összes fény összeadva: egy gyors pálca nagyobb I₀-val indul, de a k-ja ugyanannyiszor nagyobb. Az eredmény minden hőmérsékleten ugyanaz."
+      },
+      "computed": {
+        "ratio": "Így számol az oldal: minden pálcát ugyanazzal a pálcával hasonlít össze 22 °C-on. Az A tényező kiesik. 22 °C-on a modell fénye 100 percenként feleződik.",
+        "energy": "Az 56,4 kJ/mol Bassam Shakhashiritól származik, −5 és 50 °C közötti fürdőkbe tett pálcákon mérve; e fölött az oldal ellenőrizetlenül folytatja az egyenletet. Mások más pálcákkal és eljárásokkal 49 és 105 kJ/mol közötti értékeket találtak. Ez sokat számít: 105-tel a 60 °C-os pálca nem 88-szor, hanem 4100-szor olyan fényes volna, mint a 0 °C-os.",
+        "level": "Ebben a pillanatban a két pálca egyforma fényes. Előtte a melegebb világít erősebben, utána a hidegebb.",
+        "measured_caption": "Pontok: 14 valódi pálca fénye átlagosan, egy ábráról leolvasva. Vonal: feleződés 100 percenként, a 30 percnél lévő ponton át húzva.",
+        "measured": "A 100 perc valódi pálcáktól származik. Lee Task, az amerikai légierő egyik laboratóriumából, 1998-ban 14 olyan pálcáról számolt be, amelyeket 12 órásként árultak. A 30. és a 210. perc között az értékei legfeljebb 9 %-kal térnek el a vonaltól. Hogy milyen meleg volt a helyiségben, nem írja; az oldal 22 °C-ot feltételez.",
+        "real": "Az első percekben a modell nem illik: 3 perc után egy valódi pálca 41 %-kal fényesebb, mint a vonal mondja, aztán sokkal gyorsabban halványul. A hőmérséklet is másképp hat, mint a számításban. Egy óra után Task 10 °C-os pálcái nagyjából ötödannyi fényt adtak, mint a 21 °C-osak; a modellben ez a fele. 27 °C-on pedig nem voltak fényesebbek, mint 21 °C-on.",
+        "left_out": "Kimaradt: a festék, amely a hőmérséklettel másképp világíthat; hogy a folyadék hidegen sűrűbben folyik; és hogy egy pálcának idő kell, amíg olyan meleg lesz, mint a víz."
+      },
+      "sweet": {
+        "trick": "0-ról 60 °C-ra a hőmérséklet az abszolút nullától számolva csak 22 %-kal nő. A modell fénye mégis 88-szor olyan erős lesz. Az ok: nem az átlagos molekula számít, hanem csak az a ritka, amelynek nagyon sok az energiája. Ezekből melegben sokszor annyi van.",
+        "numbers": "A modellben 0 °C-on 61 milliárd molekulából egynek van meg a szükséges energiája, 60 °C-on 0,7 milliárdból egynek. A vonalak elején, kis energiánál a két hőmérséklet közel van egymáshoz. Messze jobbra szétválnak.",
+        "caption": "Azoknak a molekuláknak az aránya, amelyeknek legalább ennyi energiájuk van, a legegyszerűbb modellben. Minden feliratozott lépés lefelé tízezerszer kevesebb. A pontok annál az energiánál állnak, amely a világítópálcának kell.",
+        "same": "Az erős fény nincs ingyen. A modellben a forró pálca bő egy óra után szinte sötét, a hideg csak majdnem két nap után. Összeadva mindkettő ugyanannyi fényt ad.",
+        "milk": "Ezért áll el tovább a tej a hűtőben: hidegben lassabban megy, ami megsavanyítja. Eric Xu és Laisheng Sun egy kísérletből kiszámolta: 25 °C-on a tej 53 óra után ott tart, ahol 4 °C-on 17 nap után. A háttérben azonban szaporodó baktériumok vannak, és azokat a hideg gyakran még jobban fékezi. Egy 2018-as vizsgálatban a tej 5 °C-on 30 napig állt el, 19 °C-on csak 24 óráig. Ez 30-szor annyi; az első kísérlet 66,7 kJ/mol értékével 4-szer annyi volna.",
+        "safe": "A hideg fékez, nem állít meg. Hogy egy étel biztonságos-e még, azt ez az oldal nem mondja meg. A svájci szövetségi élelmiszer-biztonsági és állat-egészségügyi hivatal azt tanácsolja, hogy a romlandó ételeket és a maradékot hűvösen tárolják."
+      },
+      "symbols": {
+        "k": "a reakció üteme: a készlet percenként elfogyó hányada",
+        "A": "milyen gyakran ütköznek a molekulák megfelelően; alig függ a hőmérséklettől",
+        "E": "aktiválási energia; a világítópálcánál 56 400 J/mol",
+        "R": "gázállandó, 8,314",
+        "T": "hőmérséklet az abszolút nulla fölött: °C plusz 273,15",
+        "c": "ami a készletből még megvan",
+        "t": "idő a megtörés után",
+        "I": "fényesség most és kezdetben",
+        "half": "az az idő, amely alatt a fény feleződik",
+        "k22": "ütem T hőmérsékleten és 22 °C-on",
+        "T22": "a pálca hőmérséklete és a 22 °C-é, 295,15 K",
+        "level": "idő, amíg a két pálca egyforma fényes lesz",
+        "k12": "ütem a hidegebb és a melegebb pálcában"
+      }
+    },
+    "checks": {
+      "cases": {
+        "glowstick": {
+          "share": {
+            "title": "Egymilliárd molekulából 1,21",
+            "setting": "Bal 20 °C, jobb 30 °C, szükséges energia 50 kJ/mol; az elég energiával rendelkező molekulák arányát hasonlítjuk össze 20 °C-on.",
+            "reads": "Jim Clark a chemguide oldalon kiszámolja: 293 K-en és 50 kJ/mol mellett az arány 1,21 · 10⁻⁹.",
+            "why": "Azt a tényezőt ellenőrzi, amelyen minden nyugszik. Az oldal 1,23-at ad, 2 %-kal többet, mert Clark kerekíti R-et és a hőmérsékletet. 3 % a megengedett."
+          },
+          "double": {
+            "title": "Tíz fokkal több: majdnem kétszer olyan gyors",
+            "setting": "Bal 20 °C, jobb 30 °C, szükséges energia 50 kJ/mol; azt hasonlítjuk össze, hányszor olyan gyors a jobb oldali reakció.",
+            "reads": "Clark példájában az arány 1,21-ről 2,38 · 10⁻⁹-re nő. Azt írja, ez az ökölszabály értéke, és korlátozza: csak nagyjából 50 kJ/molnál és szobahőmérséklet közelében.",
+            "why": "Azt ellenőrzi, mennyire nő az ütem a hőmérséklettel. Az oldal 1,97-et ad. 1 % a megengedett."
+          },
+          "cooler": {
+            "title": "Tíz fokkal hidegebb: kétszer olyan hosszú",
+            "setting": "Bal 14 °C, jobb 24 °C, 56,4 kJ/mol; azt hasonlítjuk össze, hányszor annyi idő alatt feleződik a bal oldali fény.",
+            "reads": "Egy Cyalume-pálcákat árusító kereskedő írja: ugyanaz a pálca 14 °C-on feleolyan fényes, mint 24 °C-on, de kétszer olyan sokáig világít.",
+            "why": "Az időtartamot ellenőrzi a valódi pálcákra vonatkozó ökölszabállyal. Az oldal 2,21-et ad, 11 %-kal többet. 12 % a megengedett, mert a szabály kerekített."
+          },
+          "warmer": {
+            "title": "Tíz fokkal melegebb: kétszer olyan fényes",
+            "setting": "Bal 24 °C, jobb 34 °C, 56,4 kJ/mol; azt hasonlítjuk össze, hányszor olyan fényes a friss jobb oldali pálca.",
+            "reads": "Ugyanaz a kereskedő: 34 °C-on a pálca kétszer olyan fényes, mint 24 °C-on, de feleannyi ideig világít.",
+            "why": "A fényességet ellenőrzi ugyanazzal a szabállyal. Az oldal 2,10-et ad, 5 %-kal többet. 12 % a megengedett."
+          },
+          "milk": {
+            "title": "Tej: 17 nap 4 °C-on, 53 óra 25 °C-on",
+            "setting": "Bal 4 °C, jobb 25 °C, 66,7 kJ/mol; azt hasonlítjuk össze, hányszor annyi ideig tart ugyanaz a bal oldalon.",
+            "reads": "Xu és Sun négy hőmérsékleten hagyott tejet megsavanyodni, mindenütt egy mintát, és 66,7 kJ/molt talált. Számításuk szerint 25 °C-on 53 óra annyi, mint 4 °C-on 404 óra.",
+            "why": "Azt ellenőrzi, hogy az egyenlet nem csak világítópálcákra érvényes. Az oldal 7,62 helyett 7,68-at ad. 2 % a megengedett. Két számítást vet össze ugyanazzal a mért energiával; nem új mérés."
+          },
+          "school": {
+            "title": "Egy osztály 58,6 kJ/molt mér",
+            "setting": "Bal 35 °C, jobb 65 °C, 56,4 kJ/mol; a két fényességből adódó energiát hasonlítjuk össze.",
+            "reads": "Smith és Kraft pálcákat hagyott lehűlni nagyjából 65-ről 35 °C-ra. A csoportjaik 53,0 és 74,0 kJ/mol közötti értékeket találtak, átlagosan 58,6-ot.",
+            "why": "A világítópálca értékét ellenőrzi egy második méréssel. Az oldal a saját 56,4-ét adja vissza, 4 %-kal kevesebbet. 5 % a megengedett."
+          }
+        }
+      },
+      "symbols": {
+        "glowstick_E": "aktiválási energia",
+        "glowstick_R": "gázállandó, 8,31",
+        "glowstick_T": "hőmérséklet, 293 K",
+        "glowstick_k": "a reakció üteme",
+        "glowstick_half": "az az idő, amely alatt a fény feleződik",
+        "glowstick_I": "egy friss pálca fényessége",
+        "glowstick_t": "idő, amíg a tej ugyanott tart",
+        "glowstick_I12": "a hidegebb és a melegebb pálca fényessége",
+        "glowstick_T12": "a két hőmérséklet"
+      }
+    }
+  }
+}

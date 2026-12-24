@@ -1,0 +1,169 @@
+{
+  "experiments": {
+    "waggle": {
+      "at": {
+        "home": "Una abeja ha encontrado un buen campo de flores. De vuelta en la colmena oscura, corre un trecho corto en línea recta sobre el panal vertical y sacude el abdomen. Luego regresa al principio dando un rodeo, una vez por la derecha y otra por la izquierda, y vuelve a correr el mismo trecho. Otras abejas la siguen de cerca y después salen volando.",
+        "code": "Karl von Frisch descifró la danza; en 1973 recibió el Premio Nobel. «Arriba» en el panal representa el sol. Si las flores están 40° a la izquierda del sol, la carrera recta apunta 40° a la izquierda de arriba. Y cuanto más lejos están, más tiempo se sacude la abeja.",
+        "play": "Aquí el panal y el mapa están uno al lado del otro. Coloque flores en el mapa y vea cómo danza la abeja por ellas. O lea una danza y busque usted las flores."
+      },
+      "view_dance": "A la izquierda, el panal con la abeja que danza; a la derecha, el mapa con la colmena, el sol y las flores",
+      "view_run": "La duración de una carrera según la distancia de las flores",
+      "view_turn": "Cuánto gira en una hora la danza por un mismo lugar, a lo largo de un día de junio y de uno de septiembre",
+      "scene": {
+        "comb": "dentro: arriba = sol",
+        "map": "fuera: el mapa",
+        "north": "N",
+        "east": "E",
+        "south": "S",
+        "west": "O",
+        "no_dance": "sin danza"
+      },
+      "chart": {
+        "axis_run": "carrera (s)",
+        "axis_distance": "distancia (km)"
+      },
+      "turn": {
+        "axis_turn": "giro en una hora (°)",
+        "axis_clock": "hora del día",
+        "even": "uniforme: 15°",
+        "june": "21 de junio",
+        "autumn": "23 de septiembre"
+      },
+      "play": {
+        "title": "El panal y el mapa",
+        "hint": "Arrastre las flores por el mapa o toque un punto. «+1 hora» hace avanzar el sol; las flores se quedan. En «Leer una danza» solo la abeja conoce el lugar: lea el ángulo en el anillo, una marca cada 10°, y la duración abajo a la izquierda. La curva dice a qué distancia corresponde.",
+        "mode": "¿Qué desea hacer?",
+        "mode_set": "Poner flores",
+        "mode_read": "Leer una danza",
+        "hour": "+1 hora",
+        "another": "Otra danza",
+        "check": "Comprobar",
+        "distance_set": "Distancia de las flores",
+        "distance_read": "Distancia de su banderita",
+        "bearing_set": "Dirección de las flores",
+        "bearing_read": "Dirección de su banderita",
+        "bearing_hint": "Desde la colmena, en el sentido de las agujas del reloj: 0° es el norte, 90° el este, 180° el sur, 270° el oeste.",
+        "clock": "Hora del día",
+        "clock_hint": "El reloj de Winterthur, en verano con horario de verano. De él depende dónde está el sol.",
+        "day": "Día",
+        "sun_up": "Girar el mapa hasta que el sol quede arriba",
+        "sun_up_hint": "Entonces la carrera en el panal y el camino en el mapa apuntan en la misma dirección.",
+        "patch": "Mostrar cuánto se dispersan las danzas",
+        "patch_hint": "La mancha a la que apunta, en este modelo, casi la mitad de las danzas por este lugar. Al leer una danza, solo después de «Comprobar».",
+        "caption_dance": "Línea amarilla discontinua: a la izquierda «arriba», a la derecha el sol. Rosa: a la izquierda la carrera, a la derecha el camino a las flores. El ángulo entre ambos es el mismo en los dos lados.",
+        "caption_run": "Una curva medida en abejas: lo que dura la carrera para flores a esta distancia. La línea discontinua es la duración de arriba; la banda, la dispersión de una danza a otra.",
+        "sun_tile": "Dirección del sol, desde el norte",
+        "angle_tile": "Ángulo de la carrera, positivo a la derecha de arriba",
+        "run_tile": "Duración de una carrera",
+        "turn_tile": "Giro de la danza en la próxima hora, hacia la izquierda",
+        "stale_tile": "Desvío dentro de una hora con el ángulo de ahora",
+        "aside_tile": "Dispersión de las danzas en la meta, a cada lado",
+        "status": {
+          "night": "{{clock}}: el sol está bajo el horizonte; en este modelo ninguna abeja danza ahora.",
+          "up": "Las flores están a {{distance}} m, casi exactamente en la dirección del sol. La abeja corre casi en vertical hacia arriba y se sacude durante {{run}} s.",
+          "down": "Las flores están a {{distance}} m, casi exactamente en la dirección opuesta al sol. La abeja corre casi en vertical hacia abajo y se sacude durante {{run}} s.",
+          "right": "Las flores están a {{distance}} m, {{angle}}° a la derecha del sol. La carrera de la abeja apunta {{angle}}° a la derecha de arriba, y se sacude durante {{run}} s.",
+          "left": "Las flores están a {{distance}} m, {{angle}}° a la izquierda del sol. La carrera de la abeja apunta {{angle}}° a la izquierda de arriba, y se sacude durante {{run}} s.",
+          "reading": "¿Dónde están las flores? Clave su banderita en el mapa y pulse «Comprobar».",
+          "inside": "Bien leído: su banderita está a {{apart}} m de las flores. En este modelo, casi la mitad de las propias danzas aciertan con esta exactitud.",
+          "outside": "Su banderita está a {{apart}} m de las flores: se desvía {{aside}}° en la dirección y {{beyond}} m en la distancia."
+        }
+      },
+      "model": {
+        "intro": "Una danza contiene dos datos, una dirección y una distancia. Ambos están en el tramo recto, la carrera. El rodeo de vuelta solo lleva a la abeja otra vez al principio.",
+        "angle": "El ángulo de la carrera desde arriba es el rumbo de las flores menos el rumbo del sol. Positivo significa a la derecha, negativo a la izquierda. La abeja traduce así una dirección en el cielo a una dirección respecto de la gravedad, pues en la colmena oscura no se ve el sol, pero sí hay un arriba.",
+        "sun": "Tampoco fuera hace falta ver el sol. Basta un trozo de cielo azul: su luz está polarizada, en una dirección que depende de dónde esté el sol, y las abejas lo perciben.",
+        "time": "Esto dura la carrera, con números redondeados: dos rectas que se encuentran a un kilómetro más o menos. Un segundo significa unos 500 m, 1,7 s un kilómetro; a partir de ahí, cada segundo más añade alrededor de 1,5 km.",
+        "measured": "Patrick Kohl y Benjamin Rutschmann determinaron estas rectas en 2021 a partir de 56 danzas de abejas carniolas, con comederos a entre 100 m y 1,7 km. Más allá, la segunda recta está simplemente prolongada. Eso concuerda con von Frisch, que indicó unos 4 s para 4,5 km; aquí son 4,1 s. Otras abejas en otro terreno se sacuden otro tiempo: otra calibración lee en cuatro segundos solo 2,8 km, en lugar de 4,4 km.",
+        "aside": "Las danzas por un mismo lugar no apuntan todas exactamente igual. Lo típico es que se desvíen hacia un lado el ángulo σ. En la meta eso cuenta tanto más cuanto más lejos está.",
+        "numbers": "Aquí σ = 11,6°, el valor con el que un grupo de investigación traslada a mapas las danzas leídas. A un kilómetro son 200 m a cada lado, a 4,5 km más de 900 m. En la distancia la danza es más exacta: para flores a un kilómetro la dispersión va de unos 890 a 1190 m.",
+        "arrive": "La danza lleva, pues, a las demás cerca de la meta, no hasta ella. En un experimento se siguió con radar el vuelo de 47 abejas que habían seguido una danza: primero un tramo recto más o menos en la dirección indicada, después una búsqueda sinuosa. Solo 3 encontraron el comedero, que no tenía olor. Con las flores ayuda en el último tramo el aroma que lleva pegado la bailarina. Además, las abejas buscan más cerca de la meta de lo que indican las carreras sueltas; eso encaja con que promedien unas ocho carreras.",
+        "proof": "¿Leen las abejas de verdad la danza o solo siguen el olor? Se discutió durante mucho tiempo. Von Frisch puso una colmena de lado y tapó el cielo: sin arriba y sin sol, las abejas danzaron en desorden, y las que salían buscaron en las cuatro direcciones. Volvió a poner la colmena de pie, y a los pocos minutos volaron en la dirección de la comida. En el olor no había cambiado nada.",
+        "real": "Las abejas de verdad no miden metros. Estiman el camino por la cantidad de paisaje que pasa ante sus ojos. Por flores cercanas a la colmena solo danzan en círculo, en algunos ángulos sus danzas apuntan de manera regular un poco a un lado, y la viveza con que danzan dice a las demás lo buena que es la comida. Nada de esto está en este modelo."
+      },
+      "computed": {
+        "order": "Aquí no se sigue nada paso a paso; no hay ecuación diferencial. Del día y la hora sale la posición del sol sobre Winterthur, con el mismo cálculo que en «El reloj de sol en el que uno se coloca». Ese rumbo se resta de la dirección de las flores, y la distancia se traduce a segundos. Al arrastrar, esto se hace de nuevo para cada imagen.",
+        "azimuth": "El rumbo del sol, contado desde el norte pasando por el este. El ángulo horario H crece 15° cada hora, pero A no: ese es el núcleo del truco.",
+        "spread": "La dispersión en la dirección es σ = 1/√κ con κ = 24,5, un número de la estadística de las direcciones. La dispersión de la duración sube aquí en línea recta de 0,10 s a 100 m hasta 0,19 s a 1,7 km. Medidos están esos dos extremos; la recta entre ellos y más allá es una suposición nuestra. La mancha del mapa abarca una dispersión hacia cada lado; en ella cae el 47 % de las danzas.",
+        "left_out": "Se dejan de lado el viento, las colinas y los rodeos, la dispersión de una carrera a otra dentro de una misma danza, la danza en círculo y todo lo que las abejas ya saben de su comarca. La longitud de la carrera en el dibujo no está a escala; su duración es la correcta."
+      },
+      "sweet": {
+        "up": "La abeja lo dice con un ángulo y una duración: volar tanto a un lado del sol, durante tanto tiempo. El truco es que sustituye el sol por «arriba». Gire el mapa hasta que el sol quede arriba, y las dos imágenes mostrarán lo mismo.",
+        "turn": "Solo que el sol no se queda quieto. Las flores sí, y por eso la danza por ellas gira a lo largo del día, el mismo ángulo que el sol pero al revés. Y no de manera uniforme.",
+        "caption": "Cuánto gira hacia la izquierda en una hora la danza por un mismo lugar, representado en la mitad de la hora. Línea discontinua: 15°, como si el sol recorriera el horizonte de manera uniforme.",
+        "speed": "El 21 de junio en Winterthur son unos 10° por hora a primera hora de la mañana y 33° hacia el mediodía. El sol está entonces alto, y un trozo corto de su trayectoria barre muchos rumbos. Quien de 13 a 14 horas mantuviera el ángulo antiguo acabaría a 570 m de unas flores situadas a un kilómetro. En septiembre son 20° como mucho.",
+        "clock": "Las abejas lo compensan. Conocen el curso del sol y tienen un reloj interno: la que sigue danzando mucho tiempo en la colmena va girando su danza."
+      },
+      "symbols": {
+        "alpha": "ángulo de la carrera desde arriba, positivo a la derecha, en grados",
+        "beta": "rumbo de las flores desde la colmena, en grados",
+        "A": "rumbo del sol, su acimut, en grados",
+        "t": "duración de una carrera, en segundos",
+        "d": "distancia de las flores, en kilómetros",
+        "s": "distancia hacia un lado en la meta, en metros",
+        "D": "distancia de las flores, en metros",
+        "sigma": "desviación típica de las danzas en la dirección, 11,6°",
+        "H": "ángulo horario del sol, 15° por hora desde el mediodía verdadero",
+        "delta": "declinación del sol, su ángulo sobre el ecuador celeste, en grados",
+        "phi": "latitud, en Winterthur 47,5°"
+      }
+    },
+    "checks": {
+      "cases": {
+        "waggle": {
+          "left": {
+            "title": "40° a la izquierda del sol",
+            "setting": "Flores a 1000 m, dirección 50°; 21 de junio, 9:00. El sol está a 90°.",
+            "reads": "Von Frisch 1973: si la meta está 40° a la izquierda del sol, la bailarina gira la carrera recta 40° a la izquierda de la vertical.",
+            "why": "Comprueba la traducción del sol a «arriba» y el signo: la izquierda sigue siendo la izquierda. A las nueve el sol está a 89,9°; se permite medio grado."
+          },
+          "west": {
+            "title": "A mediodía, comida en el oeste",
+            "setting": "Flores a 1000 m, dirección 270°; 21 de junio, 13:27. El sol está en el sur, a 180°.",
+            "reads": "Schürch y Couvillon 2013: comida al oeste de la colmena, el sol en el sur, es decir, 90° a la derecha del sol. La abeja danza igualmente a 90°.",
+            "why": "Comprueba a la vez el otro lado y la posición del sol. El mediodía verdadero en Winterthur es ese día a las 13:27, horario de verano."
+          },
+          "run": {
+            "title": "Flores a 1,7 km",
+            "setting": "Flores a 1700 m, dirección 165°; 21 de junio, 11:00.",
+            "reads": "Kohl y Rutschmann 2021: a 1,7 km la carrera duró de media 2,20 s, con una dispersión de 0,19 s.",
+            "why": "Comprueba la recta en el punto medido más lejano. Se ajustó a esta medición, así que no es un pronóstico. Se permite la propia dispersión, el 8,6 %."
+          },
+          "far": {
+            "title": "Mucho más allá de la medición",
+            "setting": "Flores a 4500 m, dirección 165°; 21 de junio, 11:00.",
+            "reads": "Von Frisch 1973: para distancias de 200 a 4500 m, la duración de la sacudida sube de unos 0,5 a unos 4 segundos.",
+            "why": "Comprueba la recta prolongada con una medición a la que no se ajustó. La fuente da segundos enteros; se permite medio, el 12,5 %."
+          },
+          "noon": {
+            "title": "El rápido mediodía",
+            "setting": "Flores a 1000 m en el sur; 21 de junio, 13:00. Se cuenta el giro hasta las 14:00.",
+            "reads": "El Observatorio Naval de los EE. UU. da la fórmula del rumbo del sol. Von Frisch 1973: la danza gira el mismo ángulo que el sol, pero al revés.",
+            "step": "Cerca del mediodía verdadero H es pequeño. Entonces A cambia cos δ/sin(φ − δ) veces lo que cambia H, y H crece 15° por hora. Con φ = 47,5° y δ = 23,44° son 33,8°.",
+            "why": "Comprueba lo rápido que gira la danza. En una hora entera son 33,2°, algo menos que en el instante del mediodía; se permite un 3 %."
+          },
+          "aside": {
+            "title": "Doscientos metros a un lado",
+            "setting": "Flores a 1000 m, dirección 165°; 21 de junio, 11:00.",
+            "reads": "Ohlinger y otros 2025: la dirección de una danza se calcula como distribución de von Mises con κ = 24,5, porque las danzas son imprecisas.",
+            "step": "Para una distribución tan estrecha, la desviación típica es 1/√κ = 0,202, en radianes, es decir, 11,6°. Dos lugares a la distancia D, girados σ uno respecto del otro, están separados 2D·sin(σ/2).",
+            "why": "Comprueba la dispersión hacia un lado. A un kilómetro son 202 m."
+          }
+        }
+      },
+      "symbols": {
+        "waggle_alpha": "ángulo de la carrera desde arriba, positivo a la derecha",
+        "waggle_beta": "rumbo de las flores",
+        "waggle_A": "rumbo del sol",
+        "waggle_t": "duración de una carrera",
+        "waggle_da": "giro de la danza en una hora, negativo hacia la izquierda",
+        "waggle_delta": "declinación del sol, el 21 de junio 23,44°",
+        "waggle_phi": "latitud, 47,5°",
+        "waggle_s": "distancia hacia un lado en la meta",
+        "waggle_D": "distancia de las flores, 1000 m",
+        "waggle_sigma": "desviación típica de la dirección",
+        "waggle_kappa": "medida de la nitidez de la dirección, 24,5; cuanto mayor, más estrecha"
+      }
+    }
+  }
+}

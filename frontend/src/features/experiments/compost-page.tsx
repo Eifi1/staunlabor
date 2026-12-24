@@ -10,6 +10,7 @@ import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
 import { CompostComputed, CompostModel, CompostTrick } from "./compost-sections";
 import { SceneView, nowOf } from "./compost-views";
+import { CHECKS } from "./checks/compost";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RestartButton, RunPauseButton, SpeedToggle } from "./play-controls";
@@ -52,6 +53,7 @@ export function CompostPage() {
   return (
     <ExhibitFrame
       exhibit="compost"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.compost.at.heap")}</p>

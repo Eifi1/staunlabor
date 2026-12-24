@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "epidemic": {
+      "at": {
+        "school": "Un internado en Inglaterra, enero de 1978: 763 chicos, y uno trae la gripe. A los cinco días hay 225 en cama, al sexto 298, después menos, y a las dos semanas se acaba. Enfermaron 512.",
+        "board": "Aquí la escuela es un tablero de 763 puntos, uno por chico. Ponga en marcha los días: se vuelve rojo quien está enfermo, gris quien ya lo pasó. Ajuste lo contagiosa que es la gripe, cuánto tiempo contagia un enfermo y cuántos están vacunados.",
+        "end": "Al final, cuente los puntos azules: algunos nunca se contagiaron, aunque la gripe recorrió toda la escuela."
+      },
+      "view_school": "La escuela como 763 puntos que la gripe va coloreando",
+      "view_course": "Susceptibles, enfermos e inmunes a lo largo de los días, con los chicos en cama de 1978",
+      "view_trick": "La parte que ha estado enferma según R₀, junto al umbral de inmunidad de grupo",
+      "school": {
+        "day": "Día {{day}}"
+      },
+      "course": {
+        "axis_days": "días",
+        "axis_boys": "chicos",
+        "turn": "N/R₀ = {{n}}",
+        "caption": "A lo largo de los días: en azul quien aún puede contagiarse, en rojo los enfermos, en gris los inmunes. Los puntos son los chicos en cama del 22 de enero al 4 de febrero de 1978. Bajo la línea discontinua N/R₀ los enfermos disminuyen."
+      },
+      "trick": {
+        "caption": "En rojo, cuántos han estado enfermos al final, según R₀; en discontinua, el umbral de inmunidad de grupo 1 − 1/R₀, donde la ola da la vuelta. La ola sobrepasa el umbral, pero nunca llega al 100 %. Los puntos: su R₀.",
+        "axis_r0": "R₀",
+        "caught": "han enfermado",
+        "herd": "inmunidad de grupo 1 − 1/R₀",
+        "marked": "{{n}} %"
+      },
+      "play": {
+        "title": "Contagiarse y curarse",
+        "hint": "«Empezar» hace correr los días. «Como en 1978» ajusta la gripe tal como pasó por la escuela; «Al final» salta al final de la ola. Ajuste lo contagiosa que es, cuánto tiempo contagia un enfermo y cuántos están vacunados.",
+        "school": "Como en 1978",
+        "to_end": "Al final",
+        "r0": "Contagio R₀",
+        "r0_hint": "A cuántos contagia de media un enfermo mientras todos pueden contagiarse. En la gripe, casi siempre de 2 a 3. Las marcas: 1, por debajo no hay ola, y 3,77 como en la escuela.",
+        "days": "Contagioso",
+        "days_unit": "días",
+        "days_hint": "Cuántos días contagia de media un enfermo. Cambia lo rápido que corre la ola, no a cuántos alcanza. La marca: 2,26 días como en la escuela.",
+        "vaccinated": "Vacunados",
+        "vaccinated_hint": "Esta parte de los otros 762 chicos es inmune desde el principio; la vacuna se toma como totalmente eficaz. Con R₀ = 3,77 no hay ola a partir del 73,4 %. La marca: la mitad.",
+        "caption": "La escuela, un punto por chico: azul quien puede contagiarse, rojo quien está enfermo, gris quien ya lo pasó, con anillo verde quien está vacunado. Cuántos son lo calcula el modelo; quiénes son lo elige el dibujo al azar.",
+        "peak_tile": "Máximo de enfermos",
+        "peak_day_tile": "El día",
+        "caught_tile": "Han enfermado",
+        "never_tile": "Nunca enfermos",
+        "counted_tile": "Enfermos contados en 1978",
+        "herd_tile": "Inmunidad de grupo desde",
+        "beds_tile": "Fuera de las camas",
+        "speeds": {
+          "1": "1 día por segundo",
+          "3": "3 días por segundo",
+          "10": "10 días por segundo"
+        },
+        "status": {
+          "none": "El primer enfermo contagia de media solo a {{r}}: no hay ola; unos pocos se contagian y se acabó. Con este R₀ bastan un {{herd}} % de vacunados.",
+          "year": "Al cabo de un año aún no ha terminado: {{i}} enfermos, y la ola sigue creciendo.",
+          "over": "Terminó a los {{over}} días: {{caught}} enfermaron, {{never}} nunca, aunque la gripe recorrió toda la escuela.",
+          "start": "Un chico está enfermo, {{s}} pueden contagiarse. Contagia de media a {{r}}: viene una ola.",
+          "growing": "Día {{day}}: {{i}} enfermos, {{s}} aún susceptibles. Cada enfermo contagia de media a {{r}}: la ola crece.",
+          "falling": "Día {{day}}: {{i}} enfermos, solo {{s}} aún susceptibles, menos que N/R₀ = {{rho}}. Cada enfermo ya solo contagia de media a {{r}}: la ola remite."
+        }
+      },
+      "model": {
+        "intro": "El modelo divide la escuela en tres grupos: S, quien puede contagiarse; I, quien está enfermo y contagia; R, quien es inmune, curado o vacunado. Todos se encuentran con todos igual de a menudo, y cada encuentro de un enfermo con un susceptible contagia con la misma probabilidad. Se remonta a Kermack y McKendrick (1927). Cómo un ser vivo se contagia y se cura queda en él solo como dos números: lo contagioso y por cuánto tiempo.",
+        "sir": "Cada día se contagian β·S·I/N: un enfermo encuentra a β personas, y la parte S/N de ellas puede contagiarse. Cada día se cura la parte γ de los enfermos. Los tres juntos siguen siendo N.",
+        "sir_numbers": "Para la escuela N = 763; al principio uno está enfermo y 762 pueden contagiarse. Con R₀ = 3,77 y D = 2,26 días, β = 1,668 y γ = 0,442 por día.",
+        "r0": "El número básico de reproducción R₀ dice a cuántos contagia un enfermo mientras todos pueden contagiarse: β por día, durante D días.",
+        "r0_numbers": "Para la gripe, la Wikipedia alemana da casi siempre de 2 a 3. A la escuela le va mejor 3,77: en un internado los chicos se encuentran más a menudo que la gente en una ciudad (Avilov y colegas).",
+        "grow": "Los enfermos aumentan mientras R₀·S/N esté por encima de 1: entonces cada uno contagia a más de uno antes de curarse. Al principio casi todos pueden contagiarse, y su número crece exponencialmente; se duplica cada t_d.",
+        "grow_numbers": "En la escuela el primer enfermo contagia de media a 3,77, y a los 0,567 días, unas 14 horas, ya son dos.",
+        "herd": "La ola da la vuelta cuando solo ρ = N/R₀ pueden aún contagiarse. Entonces la parte p_c es inmune: el umbral de inmunidad de grupo. Vacunar a tantos de antemano evita la ola por completo.",
+        "herd_numbers": "Con R₀ = 3,77 la ola da la vuelta cuando quedan 202 chicos susceptibles y el 73,5 % es inmune. Con R₀ = 2 basta la mitad; con R₀ = 10 hace falta el 90 %. De los 762 sanos habría que vacunar al 73,4 %: con el 74 % el primer enfermo contagia a menos de uno, y no hay ola.",
+        "peak": "Si se divide la ecuación de I por la de S, se puede integrar (Wikipedia alemana): I + S − ρ·ln S queda igual durante toda la ola. En la cima S = ρ, y de ahí sale cuántos están enfermos a la vez como máximo.",
+        "peak_numbers": "En la escuela son 292, el día 6,35. El día 6, el 27 de enero, el modelo tiene 287 enfermos; ese día se contaron 298 en cama, el máximo de las dos semanas.",
+        "final": "Al final nadie está enfermo. La parte s∞ que nunca se contagió se deduce de la parte s₀ que podía contagiarse al principio y de la parte r₀ ya inmune (Wikipedia inglesa). Nunca es cero: la ola se detiene antes de que todos hayan enfermado.",
+        "final_numbers": "En la escuela se contagian 744, el 97,5 %, y 19 nunca. Con la mitad de los otros 762 vacunados, solo enferman 292, y 90 no vacunados siguen sanos.",
+        "school": "Los puntos del dibujo son los chicos en cama, día a día del 22 de enero al 4 de febrero de 1978. La nota «Influenza in a boarding school» del British Medical Journal del 4 de marzo de 1978 los muestra en una figura; los números de aquí son los leídos de ella en el paquete de R «outbreaks»."
+      },
+      "computed": {
+        "system": "Todo el modelo son dos ecuaciones diferenciales de primer orden, para S e I; R es el resto de N. Están unidas por el producto S·I y no tienen solución cerrada, así que la página calcula a pequeños pasos.",
+        "step": "El método clásico de Runge-Kutta: cuatro pendientes dentro de un paso h dan el estado siguiente.",
+        "solved": "Pasos de una centésima de día, desde el único enfermo hasta que está enfermo menos de una millonésima de chico, al menos dos semanas y como mucho un año. Una parábola por los tres pasos en torno a la cima la sitúa. Como prueba: con pasos diez veces menores nada cambia en diez días antes de la octava cifra, e I + S − ρ·ln S se mantiene igual en nueve cifras. El navegador calcula los mismos pasos.",
+        "fit": "Ajustado a la escuela: R₀ y D elegidos para que los cuadrados de las distancias entre I y los chicos contados en cama sean, sumados, lo más pequeños posible.",
+        "fit_numbers": "Con un enfermo el 21 de enero, como calculan Grinsztajn y colegas, y R₀ y D en centésimas, resulta R₀ = 3,77 y D = 2,26 días; de media el modelo se aparta 17,2 chicos de las camas. Su propio ajuste con otro modelo de error halló R₀ = 3,23, entre 2,75 y 3,84; con sus valores medios el modelo se aparta 31,8.",
+        "left_out": "Se deja fuera: quién se encuentra con quién (en el modelo todos con todos igual de a menudo, mientras que la escuela estaba dividida en casas); los días antes de que un contagiado contagie a su vez; que los enfermos en cama estaban apartados de la vida escolar; chicos que ya eran inmunes o enfermaron sin tener que guardar cama; y el azar: el primer enfermo puede curarse antes de contagiar a nadie.",
+        "living": "Donde la escuela es más que el modelo: ajustado a las camas, hace enfermar a 744 de los 763; la escuela contó 512, dos tercios. Ningún modelo que acierta las camas acertó también esta cifra, escribió M. Y. Li en 2023, un «enigma epidémico». Avilov y colegas (2024) aciertan ambas con seis etapas en lugar de tres y muchos chicos que desde el principio quedan fuera: ya inmunes o protegidos en su casa."
+      },
+      "sweet": {
+        "trick": "Una epidemia no se detiene porque no quede nadie, sino porque los enfermos encuentran a demasiado pocos a quienes aún puedan contagiar. En cuanto menos de N/R₀ pueden contagiarse, cada enfermo contagia de media a menos de uno: los enfermos disminuyen y se curan antes de haber encontrado a los últimos. La Wikipedia alemana: «Resulta que al final de una epidemia faltan más bien infectados que susceptibles.»",
+        "numbers": "La ola sobrepasa el umbral de inmunidad de grupo, porque al dar la vuelta aún hay muchos enfermos. Con R₀ = 3,77 da la vuelta con un 73,5 % de inmunes, y al final han enfermado el 97,5 %. Con R₀ = 2 son el 50 % y el 80 %: una quinta parte nunca se contagia."
+      },
+      "symbols": {
+        "S": "susceptibles: quien aún puede contagiarse",
+        "I": "enfermos y contagiosos",
+        "R": "inmunes: curados o vacunados",
+        "N": "todos los chicos de la escuela, 763",
+        "beta": "contagios que un enfermo transmitiría por día si todos pudieran contagiarse",
+        "gamma": "parte de los enfermos que se cura por día, 1/D",
+        "t": "tiempo",
+        "R0": "número básico de reproducción",
+        "D": "días que un enfermo contagia, de media",
+        "S0": "susceptibles al principio",
+        "td": "tiempo de duplicación al principio",
+        "rho": "susceptibles con los que la ola da la vuelta",
+        "pc": "parte inmune para la inmunidad de grupo",
+        "Imax": "el máximo de enfermos a la vez",
+        "I0": "enfermos al principio: uno",
+        "sr_inf": "partes al final: nunca contagiados, inmunes",
+        "sr_0": "partes al principio: susceptibles, inmunes (vacunados)",
+        "y": "el estado tras n pasos: S e I",
+        "k": "las cuatro pendientes de un paso",
+        "h": "paso",
+        "B": "chicos en cama el día k",
+        "day": "días después del 21 de enero de 1978"
+      }
+    },
+    "checks": {
+      "cases": {
+        "epidemic": {
+          "peak": {
+            "title": "292 enfermos a la vez",
+            "setting": "La gripe de la escuela: R₀ = 3,77, contagiosa 2,26 días, nadie vacunado.",
+            "reads": "Wikipedia alemana: I + S − ρ·ln S queda igual; el máximo de enfermos está en S = ρ, y con R(0) = 0, I_max = N − ρ + ρ·ln(ρ/S₀). Wikipedia inglesa: el sistema de ecuaciones y R₀ = β/γ.",
+            "why": "Comprueba la cima de la ola que muestra la página con la fórmula de la fuente: ρ = 763/3,77 = 202,39, I_max = 292,3. Se admite 10⁻⁷."
+          },
+          "threshold": {
+            "title": "La ola da la vuelta con un 73,5 % de inmunes",
+            "setting": "La gripe de la escuela: R₀ = 3,77, contagiosa 2,26 días, nadie vacunado.",
+            "reads": "Wikipedia alemana: los enfermos disminuyen en cuanto S cae por debajo de ρ = N/R₀. Wikipedia inglesa: la inmunidad de grupo necesita la parte p_c = 1 − 1/R₀ de inmunes.",
+            "why": "Comprueba cuántos son inmunes en la página cuando la ola está en lo más alto: 1 − 1/3,77 = 0,7347. La cima queda entre pasos de una centésima de día; se admite 10⁻⁵."
+          },
+          "final": {
+            "title": "Media escuela vacunada: 11,8 % nunca enfermos",
+            "setting": "La gripe de la escuela, con la mitad de los otros 762 chicos vacunados.",
+            "reads": "Wikipedia inglesa: s∞ = s₀·e^(−R₀·(r∞ − r₀)), resuelta con la función W de Lambert. Una epidemia no suele terminar porque no quede nadie a quien contagiar.",
+            "why": "Comprueba cuántos muestra la página al final como nunca enfermos con la función W a mano: el 11,8 % de la escuela, 90 chicos. Se admite 10⁻⁶."
+          },
+          "doubling": {
+            "title": "Dos enfermos a los 0,567 días",
+            "setting": "La gripe de la escuela: R₀ = 3,77, contagiosa 2,26 días, nadie vacunado.",
+            "reads": "Wikipedia alemana: al principio los enfermos crecen exponencialmente con la tasa A = α·γ, y A = ln 2/t_d con el tiempo de duplicación t_d; sin enfermos al principio, α = S₀/ρ − 1.",
+            "why": "Comprueba cuándo muestra la página dos enfermos: ln 2/((762/202,39 − 1)/2,26) = 0,567 días. El primer chico ya contagia mientras llegan a ser dos, y entretanto los susceptibles disminuyen un poco; por eso la página se aparta un 0,1 %. Se admite un 1 %."
+          },
+          "school": {
+            "title": "27 de enero: 287 en lugar de 298 en cama",
+            "setting": "La gripe de la escuela, el día 6, el 27 de enero de 1978.",
+            "reads": "Grinsztajn y colegas: 763 alumnos, 512 enfermaron, del 22 de enero al 4 de febrero; un chico contagiado inició la epidemia. El 27 de enero había 298 en cama. Calculan con un enfermo desde el día anterior.",
+            "why": "Comprueba los enfermos que muestra la página el 27 de enero con los contados: 286,9 frente a 298, un 3,7 % de diferencia. Se admite un 6 %: lo que el ajuste se aparta de media en los 14 días, 17,2 de 298."
+          },
+          "textbook": {
+            "title": "744 enfermos, como en los libros de texto",
+            "setting": "La gripe de la escuela: R₀ = 3,77, contagiosa 2,26 días, nadie vacunado.",
+            "reads": "M. Y. Li: los modelos ajustados de los libros de texto predicen cerca de 730 enfermos, el 96 %; el BMJ da 512, el 67 %. Avilov y colegas: los modelos SIR sin inmunes al principio llegan casi al 100 %.",
+            "why": "Comprueba cuántos muestra la página al final como enfermos: 744, un 1,9 % por encima de «cerca de 730». Se admite un 3 %: «cerca de» no es una cifra, y los libros ajustan otras copias de los recuentos. Los 512 de la escuela el modelo no los alcanza."
+          }
+        }
+      },
+      "symbols": {
+        "epidemic_Imax": "el máximo de enfermos a la vez",
+        "epidemic_N": "todos los chicos de la escuela, 763",
+        "epidemic_rho": "susceptibles con los que la ola da la vuelta",
+        "epidemic_S0": "susceptibles al principio, 762",
+        "epidemic_R0": "número básico de reproducción",
+        "epidemic_Stop": "susceptibles cuando hay más enfermos",
+        "epidemic_pc": "parte inmune para la inmunidad de grupo",
+        "epidemic_sinf": "partes al final: nunca contagiados, inmunes",
+        "epidemic_s0r0": "partes al principio: susceptibles, inmunes (vacunados)",
+        "epidemic_W": "función W de Lambert, su rama principal",
+        "epidemic_td": "tiempo de duplicación al principio",
+        "epidemic_A": "tasa de crecimiento al principio",
+        "epidemic_alpha": "S₀/ρ − 1",
+        "epidemic_gamma": "tasa de curación, 1/D",
+        "epidemic_D": "días que un enfermo contagia, de media",
+        "epidemic_I6": "enfermos del modelo el día 6, el 27 de enero",
+        "epidemic_B6": "chicos en cama el 27 de enero de 1978",
+        "epidemic_Sinf": "nunca contagiados al final"
+      }
+    }
+  }
+}

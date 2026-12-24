@@ -17,7 +17,7 @@ What is measured is the engine's :func:`~staunlabor.domain.experiments.sleep_two
 :func:`~staunlabor.domain.experiments.sleep_two_process.displaced` and
 :func:`~staunlabor.domain.experiments.sleep_two_process.week`, the numbers the page
 shows through its port (``simulate/sleep.ts``, held to the engine by
-``engine-cases.json``). The expected values are the measurements, or the model's
+``simulate/cases``). The expected values are the measurements, or the model's
 numbers written out again and worked by hand.
 """
 

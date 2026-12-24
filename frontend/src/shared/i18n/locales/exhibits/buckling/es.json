@@ -1,0 +1,174 @@
+{
+  "experiments": {
+    "buckling": {
+      "at": {
+        "ruler": "Una regla de acero delgada está de pie, sujeta por abajo, con un platillo en su extremo superior. Se ponen pesas, una tras otra.",
+        "snap": "No pasa nada, no pasa nada: la regla sigue recta. Luego, con una pesa, se arquea hacia un lado, mucho y de golpe.",
+        "stiff": "Lo que soporta no depende de lo resistente que sea el acero, sino de lo rígida que sea la regla: de su grosor y de su longitud."
+      },
+      "view": "La regla de lado con las pesas en su extremo superior; las pesas se pueden arrastrar hacia abajo para poner más",
+      "ends": {
+        "clamped_free": "Empotrada, libre",
+        "pinned_pinned": "Articulada, articulada",
+        "clamped_clamped": "Empotrada, empotrada"
+      },
+      "play": {
+        "title": "Cargar la regla",
+        "hint": "Arrastre las pesas hacia abajo o mueva el control para poner más, y elija cómo se sujetan los extremos. Cuando la regla ha pandeado, «Empujar» la manda al otro lado.",
+        "ends": "Extremos: abajo, arriba",
+        "load": "Peso arriba",
+        "load_hint": "El peso que descansa sobre el extremo superior. Cuando la regla ha pandeado, una marca muestra la carga crítica.",
+        "mark": "Euler",
+        "push": "Empujar",
+        "unload": "Quitar todo",
+        "straight": "La regla está recta.",
+        "bowed": "La regla ha pandeado: sobresale {{cm}} cm hacia un lado.",
+        "caption": "Una regla de acero de {{length}} cm de largo, {{width}} mm de ancho y {{thickness}} mm de grosor, de lado; a trazos, donde está recta. Sujeta arriba, su extremo baja por una guía."
+      },
+      "figures": {
+        "critical": "Carga crítica",
+        "ratio": "De la carga crítica",
+        "sideways": "Hacia un lado",
+        "drop": "Extremo superior más bajo en"
+      },
+      "grid": {
+        "title": "El valor propio en una malla",
+        "hint": "La página corta la regla en trozos y halla la carga crítica como el menor valor propio de una ecuación matricial. Cuantos más trozos, más cerca del valor de Euler.",
+        "pieces": "Trozos",
+        "pieces_hint": "En cuántos trozos se corta la regla.",
+        "first": "En la malla",
+        "euler": "Según Euler",
+        "gap": "Por debajo de Euler en",
+        "second": "Segundo valor propio / primero",
+        "chart_hint": "La carga crítica de la malla como fracción de la de Euler, según el número de trozos.",
+        "chart_share": "Malla / Euler"
+      },
+      "change": {
+        "title": "Cambiar la regla",
+        "hint": "El acero se queda (200 GPa); cambian sus medidas. Debajo, la carga crítica para cada forma de sujetarla.",
+        "length": "Longitud",
+        "length_hint": "La longitud libre por encima de la sujeción.",
+        "width": "Anchura",
+        "width_hint": "A lo ancho de la regla; se dobla sobre su lado delgado.",
+        "thickness": "Grosor",
+        "thickness_hint": "El lado delgado: cuenta al cubo.",
+        "moment": "Momento de inercia I",
+        "stiffness": "Rigidez EI"
+      },
+      "model": {
+        "intro": "Una regla recta bajo una carga a lo largo de su eje está en equilibrio. La pregunta es si una doblada también puede estarlo. Doblada hacia un lado en w, la carga la dobla más con su palanca P·w; la rigidez EI de la regla la endereza.",
+        "balance": "Por debajo de cierta carga, la rigidez gana sea cual sea la forma, y la regla recta es el único equilibrio. A esa carga, la carga crítica de Euler, también una regla doblada está en equilibrio: la regla pandea.",
+        "euler": "La carga crítica crece con la rigidez y disminuye con el cuadrado de la longitud que se dobla.",
+        "factor": "Cómo se sujetan los extremos fija esa longitud: el factor de longitud efectiva K es 2 empotrada abajo y libre arriba, 1 articulada en ambos extremos, ½ empotrada en ambos. Así la regla de 30 cm soporta 596 g empotrada abajo, cuatro veces más articulada, 2,39 kg, y dieciséis veces empotrada en ambos extremos, 9,54 kg.",
+        "moment": "La regla se dobla sobre su lado delgado: su momento de inercia crece con el cubo del grosor. Con el doble de grosor soporta ocho veces la carga; con el doble de longitud, una cuarta parte.",
+        "beyond": "Pasada la carga crítica, la regla se dobla mucho: la elástica de Euler, exacta para cualquier flexión. Con solo un 2 % más que la carga crítica, el extremo de la regla empotrada sobresale 7,5 cm hacia un lado, inclinado 23° respecto a la vertical.",
+        "elastica": "Cuánto pasa la carga de la crítica fija cuánto gira la regla donde no se dobla: en su extremo superior libre, en sus articulaciones o entre sus curvas."
+      },
+      "symbols": {
+        "p_cr": "carga crítica",
+        "e": "módulo de Young, acero 200 GPa",
+        "i": "momento de inercia de la sección",
+        "k_factor": "factor de longitud efectiva",
+        "l": "longitud de la regla",
+        "b": "anchura",
+        "h": "grosor",
+        "p": "carga sobre el extremo superior",
+        "k_integral": "integral elíptica completa de primera especie",
+        "k_modulus": "módulo",
+        "alpha": "ángulo respecto a la carga donde la regla no se dobla",
+        "w": "flexión lateral",
+        "x": "altura a lo largo de la regla",
+        "ei": "rigidez a flexión",
+        "w_nodes": "las flexiones en los nodos de la malla",
+        "a_matrix": "matriz de flexión",
+        "b_matrix": "matriz de carga"
+      },
+      "computed": {
+        "system": "La flexión w de una regla bajo una carga a lo largo de ella obedece una ecuación, con condiciones en sus dos extremos: sin flexión ni pendiente en un empotramiento, sin flexión ni momento en una articulación, sin momento ni cortante en un extremo libre. Solo para algunas cargas tiene una solución distinta de w = 0: esas cargas son sus valores propios, y el menor es la carga crítica.",
+        "beam": "La rigidez de la regla contra su flexión, y la carga que convierte flexión en más flexión.",
+        "grid": "La página corta la regla en N trozos. Cada derivada se convierte en una diferencia entre nodos vecinos, y la ecuación en una ecuación matricial para las flexiones en los nodos:",
+        "matrix": "A de la flexión, B de la carga; las cargas P que admiten una flexión w ≠ 0 son los valores propios.",
+        "gap": "Cuántos valores propios quedan por debajo de una carga lo cuenta la eliminación de A − P·B: tantos pivotes negativos como encuentra. Partido por la mitad 64 veces, cada valor propio queda fijado. La malla queda un poco por debajo del valor de Euler, y la diferencia baja a la cuarta parte cada vez que se duplican los trozos: una quinta parte de un uno por ciento con 10 trozos, 5 millonésimas con 200, para la regla empotrada abajo. Su segundo valor propio es la forma siguiente, con una curva más: nueve veces la carga empotrada abajo, cuatro veces articulada en ambos extremos.",
+        "elastica": "Pasada la carga crítica, la página dibuja la elástica con integrales elípticas, calculadas en su navegador con las mismas fórmulas que el motor de cálculo de la página; una prueba recorre la misma flexión con Runge–Kutta y llega al mismo extremo superior.",
+        "left_out": "Se omite: una regla que nunca es del todo recta y una carga nunca del todo centrada; una regla real empieza a doblarse un poco antes de la carga crítica, y su defecto elige el lado; aquí lo elige la página. El peso propio de la regla, que baja un poco la carga crítica; que el acero ceda, de modo que una regla muy doblada queda torcida; su acortamiento a lo largo. Acero de 200 GPa, 30 cm, 25 mm de ancho, 0,8 mm de grosor."
+      },
+      "sweet": {
+        "straight": "El truco: por debajo de la carga crítica la regla no se dobla nada; ni un poco, nada. No se debilita mientras se apilan las pesas; la forma recta es simplemente su único equilibrio. En la carga crítica aparece otro a su lado, doblado, y el recto ya no se sostiene.",
+        "far": "Y el equilibrio doblado queda lejos de golpe: con un 2 % más que la carga crítica el extremo sobresale 7,5 cm hacia un lado, con un 10 % más 15 cm, la mitad de la regla. Por eso la regla parece romperse, aunque solo se dobla.",
+        "chart_hint": "Cuánto sobresale la regla, según el peso de arriba: nada hasta la carga crítica, luego de golpe mucho, hacia un lado o el otro.",
+        "right": "doblada a la derecha",
+        "left": "doblada a la izquierda",
+        "straight_line": "recta",
+        "sideways": "Hacia un lado",
+        "stiff": "Lo que decide no es lo resistente que sea el acero, sino lo rígido: la carga crítica crece con el cubo del grosor y disminuye con el cuadrado de la longitud. Una regla de la mitad de grosor soporta un octavo."
+      }
+    },
+    "checks": {
+      "cases": {
+        "buckling": {
+          "clamped_free": {
+            "title": "Empotrada abajo, libre arriba",
+            "setting": "La regla de la página empotrada abajo, libre arriba; la malla más fina, 200 trozos.",
+            "reads": "La carga crítica de Euler con el factor de longitud efectiva K = 2: la regla se dobla como la mitad de una columna articulada del doble de largo.",
+            "why": "Comprueba el valor propio de la página frente al de Euler: 5,8487 N, 596 g; la malla queda 5 millonésimas por debajo."
+          },
+          "pinned_pinned": {
+            "title": "Articulada en ambos extremos",
+            "setting": "La regla de la página articulada en ambos extremos; 200 trozos.",
+            "reads": "La carga crítica de Euler con K = 1: la regla se dobla como media onda.",
+            "why": "Comprueba las condiciones de las articulaciones en la malla: cuatro veces la carga de la empotrada abajo, 23,395 N; la malla 21 millonésimas por debajo."
+          },
+          "clamped_clamped": {
+            "title": "Empotrada en ambos extremos",
+            "setting": "La regla de la página empotrada en ambos extremos; 200 trozos.",
+            "reads": "La carga crítica de Euler con K = 0,50: entre sus dos puntos de inflexión solo la mitad de la regla se dobla como una columna articulada.",
+            "why": "Comprueba el empotramiento de arriba, en la malla un nodo reflejado: dieciséis veces la carga, 93,58 N; la malla 82 millonésimas por debajo."
+          },
+          "grid": {
+            "title": "Diez trozos, exactamente",
+            "setting": "La regla de la página articulada en ambos extremos, cortada en 10 trozos.",
+            "reads": "La segunda diferencia central en una malla de n nodos entre dos extremos fijos tiene el menor valor propio −4/h²·sin²(π/(2(n + 1))); con articulaciones, la carga crítica de la malla es −EI por él.",
+            "why": "Comprueba la propia malla, no solo hacia dónde tiende: 23,2028 N, un 0,82 % por debajo de Euler, y el valor propio de la página coincide hasta las últimas cifras.",
+            "step": "Las articulaciones mantienen en cero la flexión y su curvatura. Entonces la matriz de flexión es el cuadrado de la matriz de la segunda diferencia y la matriz de carga esa misma matriz, así que los valores propios de A·w = P·B·w son P = −EI·λ_j."
+          },
+          "second_mode": {
+            "title": "La segunda forma: nueve veces",
+            "setting": "La regla de la página empotrada abajo, libre arriba; 200 trozos.",
+            "reads": "La segunda derivada con pendiente nula en un extremo y valor nulo en el otro tiene los valores propios −(2j − 1)²π²/(4L²): el segundo es nueve veces el primero.",
+            "why": "Comprueba el segundo valor propio de la malla, la forma con una curva más: 8,9996 veces el primero, nueve cuantos más trozos haya.",
+            "step": "Para la regla empotrada abajo y libre arriba, su flexión medida desde el extremo superior, u = δ − w, obedece EI·u'' + P·u = 0 con u' = 0 en el empotramiento y u = 0 arriba: el caso mixto de la fuente, con P_j = EI·(2j − 1)²π²/(4L²)."
+          },
+          "elastica": {
+            "title": "El extremo en ángulo recto",
+            "setting": "La regla de la página empotrada abajo, cargada hasta que su extremo superior queda en ángulo recto: 1,393 veces la carga crítica, 831 g.",
+            "reads": "En la elástica la curvatura es 2√m·cn(s, m) a lo largo del arco, medido en √(EI/P): se anula por primera vez en s = K(m), el extremo libre, donde sin(θ/2) = √m; allí la distancia lateral y ha pasado de −2√m a 0.",
+            "why": "Comprueba la regla doblada de la página, no solo dónde empieza a pandear: el extremo superior sobresale 22,88 cm, frente a 2√m·L/K(m) con K(m) sumada a mano.",
+            "step": "La fuente escribe la elástica en la longitud de arco por √(P/EI). El extremo libre está donde la curvatura se anula por primera vez, s = K(m), así que L·√(P/EI) = K(m); con m = ½ el extremo gira 90° y sobresale 2√m·L/K(m)."
+          }
+        }
+      },
+      "symbols": {
+        "buckling_force": "fuerza crítica sobre la columna",
+        "buckling_youngs": "módulo de Young, 200 GPa",
+        "buckling_moment": "momento de inercia de la sección",
+        "buckling_factor": "factor de longitud efectiva",
+        "buckling_length": "longitud de la regla, 30 cm",
+        "buckling_width": "anchura, 25 mm",
+        "buckling_thickness": "grosor, 0,8 mm",
+        "buckling_grid_load": "carga crítica de la malla",
+        "buckling_eigen": "menor valor propio de la segunda diferencia",
+        "buckling_spacing": "longitud de un trozo",
+        "buckling_nodes": "nodos que se mueven",
+        "buckling_pieces": "trozos",
+        "buckling_stiffness": "rigidez a flexión",
+        "buckling_mode_load": "carga de la j-ésima forma",
+        "buckling_mode": "número de la forma",
+        "buckling_load": "carga sobre el extremo superior",
+        "buckling_integral": "integral elíptica completa de primera especie",
+        "buckling_parameter": "parámetro, el cuadrado del módulo",
+        "buckling_reach": "cuánto sobresale el extremo superior",
+        "buckling_angle": "ángulo del extremo superior respecto a la carga"
+      }
+    }
+  }
+}

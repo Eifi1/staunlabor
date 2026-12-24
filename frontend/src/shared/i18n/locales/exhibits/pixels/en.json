@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "pixels": {
+      "at": {
+        "file": "A photograph is made of points, and each has its brightness as a number. But a JPEG does not write those numbers down. It cuts the picture into small squares, writes each as a sum of waves and leaves out what will hardly be noticed.",
+        "page": "Here you see the picture as it was to the left of the line, and what comes back of it to the right. Set the quality, or put the picture together wave by wave. This page drew the pictures itself, in shades of grey. It does not ask for yours.",
+        "history": "Nasir Ahmed, T. Raj Natarajan and K. R. Rao described this way of taking things apart into waves in January 1974. Since 1992 it has been the core of the JPEG standard, the most common format for photographs on the web."
+      },
+      "view_picture": "The picture, before to the left of the line, after to the right",
+      "view_waves": "One block before, its 64 waves, and the block after",
+      "view_edge": "Hard edge and ramp: how strong their seven waves are against the one with a single half swing",
+      "curtain": "Line between before and after",
+      "block": "Block in column {{column}}, row {{row}}; the arrow keys choose the next",
+      "before": "before",
+      "after": "after",
+      "waves_axis": "wave, by the number of its half swings",
+      "play": {
+        "title": "Fewer waves, fewer numbers",
+        "hint": "Drag the line to and fro, and tap a spot in the picture: its block with its waves appears below.",
+        "run": "Wave by wave",
+        "picture": "Picture",
+        "pictures": {
+          "lake": "Mountain lake",
+          "face": "Face",
+          "letters": "Letters",
+          "one": "One block"
+        },
+        "which": "Block",
+        "blocks": {
+          "wikipedia": "Wikipedia",
+          "wallace": "Wallace",
+          "edge": "Hard edge",
+          "ramp": "Ramp"
+        },
+        "caption": "{{width}} points across. Before to the left of the line, after to the right. The block shown below is framed.",
+        "caption_block": "A single block of 8 by 8 points. Before to the left of the line, after to the right.",
+        "caption_waves": "The 64 waves of this block, the slowest at the top left. Still there: {{left}}. The pale ones are missing.",
+        "way": "How to save space",
+        "ways": {
+          "quality": "Round",
+          "waves": "Drop quick ones"
+        },
+        "quality": "Quality",
+        "quality_hint": "At 50 the steps are those of the standard's example table. Lower values round more coarsely, higher ones more finely.",
+        "waves": "Waves per block",
+        "waves_hint": "In the order in which a file writes them: in a zigzag from the slow ones to the quick ones.",
+        "share": "Numbers left",
+        "share_note": "of 64 per block",
+        "size": "Space",
+        "size_note": "against 8 bits per point",
+        "size_none": "counted for rounded numbers only",
+        "bits": "Bits",
+        "bits_note": "without the file's header",
+        "error": "Mean error",
+        "error_note": "grey levels per point, of 255",
+        "status": {
+          "rounded": "After rounding, {{share}} % of the numbers are still not nought. The picture needs {{size}} % of its space.",
+          "waves": "The first {{waves}} of the 64 waves of every block are there, the slowest first. That is {{share}} % of the numbers.",
+          "mean": "Only the mean of every block is there: wave 0, which does not swing at all.",
+          "all": "All 64 waves are there, and every point has exactly its own grey level again. Taking apart alone loses nothing."
+        }
+      },
+      "sweet": {
+        "slow": "Two neighbouring points of a photograph are mostly almost equally bright. So most of it is in the slow waves, and the quick ones are almost nought. A hard edge, however, needs the quick ones too.",
+        "caption": "On the left, eight points side by side. On the right, the strength of their waves, in per cent of the one with a single half swing: with the edge the one with seven stays strong too, with the ramp it almost vanishes.",
+        "eye": "Then there is the eye: it is bad at seeing fine, faint patterns. So a file may round those more coarsely. The standard's example table rests on trials with the eye; its steps go from 10 to 121. Whatever is smaller than half a step becomes nought.",
+        "noughts": "And noughts cost almost nothing. If all the remaining numbers of a block are nought, a single code word of four bits says so.",
+        "numbers": "That is how our mountain lake fits into 10.6 % of its space at quality 50: of the 64 numbers of a block, 10 are left on average. The face needs 6.9 %. The letters need 21.0 %, twice as much as the lake, and still a haze of wrong greys lies around them. For writing and line drawings it is therefore better to take a format that rounds nothing away, such as PNG."
+      },
+      "model": {
+        "intro": "The picture is made of grey levels from 0 for black to 255 for white, one per point; that is 8 bits. It is cut into blocks of 8 by 8 points, and each block is worked out on its own.",
+        "forward": "Each block becomes 64 strengths, one for each wave. A wave has u half swings across and v down. Its strength says how well the block matches it.",
+        "round": "Each strength is divided by its step and rounded to a whole number. Only here is something lost. What is written down is n; on reading it is multiplied by q again.",
+        "inverse": "Added up, the 64 waves give the block back. Without rounding it is exactly the old one, with rounding only nearly.",
+        "squares": "The sum of the squares stays the same. So an error in the waves, counted in squares, is exactly as large in the picture as on paper. Leaving out a weak wave therefore does little harm.",
+        "edge": "In a row of eight points, a hard edge has a wave with seven half swings that is still 20 % as strong as the one with a single half swing. With a ramp between the same two grey levels it is 0.8 %.",
+        "bits": "The whole numbers of a block are read in a zigzag, from the slow waves to the quick ones. That puts the noughts together at the end. Common numbers get short code words, rare ones long; the page “How much is in a message?” shows why that saves space."
+      },
+      "computed": {
+        "pictures": "The pictures are computed, not photographed: mountains, clouds and ripples from random numbers that always come out the same, and a fine grain like a camera's. Each has 192 by 144 points, which is 432 blocks. A real photograph may need more space or less.",
+        "steps": "The quality stretches or squeezes the standard's example table, the way the Independent JPEG Group's program does it. At 75 the steps are half as large. The standard says that the picture is then usually nearly indistinguishable from the original. Our mountain lake needs 16.5 % of its space for that.",
+        "error": "The mean error counts by how many grey levels a point is off. It does not say how much that disturbs: the same error is easier to see in a smooth sky than in the tangle of the firs.",
+        "colour": "For colour photographs Gregory Wallace, who presented the method in 1991, gave a rule of thumb: with 1.5 to 2 bits per point the picture is usually indistinguishable from the original. Uncompressed it takes 24 bits, twelve to sixteen times as many.",
+        "left_out": "Colour is left out: a file writes it as two more pictures, mostly coarser. Also left out are the file's header with its tables and the standard's other variants. The bits are counted as they stand in a simple JPEG file."
+      },
+      "symbols": {
+        "S": "strength of a wave",
+        "s": "grey level of a point, 0 to 255",
+        "s2": "grey level that comes back",
+        "uv": "half swings of the wave across and down, 0 to 7",
+        "xy": "column and row of the point in the block, 0 to 7",
+        "C": "1/√2 for wave 0, otherwise 1",
+        "n": "whole number written in the file",
+        "q": "step of this wave",
+        "R": "rounded strength",
+        "S17": "strength of the waves with one and with seven half swings",
+        "one": "hard edge",
+        "two": "even ramp",
+        "Q": "step in the example table",
+        "G": "quality, 1 to 100",
+        "p": "scaling of the table in per cent",
+        "e": "mean error, in grey levels",
+        "N": "number of points"
+      }
+    },
+    "checks": {
+      "cases": {
+        "pixels": {
+          "mean": {
+            "title": "The first number is the mean",
+            "setting": "Wikipedia's block, only its mean.",
+            "reads": "The 64 grey levels add up to 4869. Divided by 8 and less 8 · 128, that is −415.375; Wikipedia prints −415.38.",
+            "why": "Checks the taking apart on a published example. A test compares the other 63 numbers."
+          },
+          "error": {
+            "title": "Four grey levels and seven eighths",
+            "setting": "Wikipedia's block, quality 50.",
+            "reads": "The 64 points are off by 312 grey levels together, 4.875 on average.",
+            "why": "Checks rounding and putting together in one: a single wrong point would give another number."
+          },
+          "bits": {
+            "title": "512 bits become 34",
+            "setting": "Gregory Wallace's block, quality 50.",
+            "reads": "Code word and number: 3 + 2 for the first, 5 + 2 for the −2, three times 2 + 1, then 5 + 1, once more 2 + 1, and 4 for the end.",
+            "why": "Checks the counting of the bits. Wallace arrives at 31 because he prints one number as 0: −7.1 divided by 14 is −0.51, and that rounds to −1.",
+            "step": "The code words are in the sources. The one number more and its 3 bits are our addition."
+          },
+          "squares": {
+            "title": "Taking apart loses nothing",
+            "setting": "Wikipedia's block with all 64 waves.",
+            "reads": "The squares of the 64 grey levels, each less 128, add up to 200,537. The squares of the 64 strengths give the same.",
+            "why": "Checks that the waves are scaled correctly: a wave stretched wrongly would change the sum.",
+            "step": "The source says that the waves are at right angles to each other. If each also has length one, the sum of the squares stays the same, as in Pythagoras's theorem."
+          },
+          "step": {
+            "title": "Quality 75 halves the steps",
+            "setting": "The mountain lake, quality 75.",
+            "reads": "At 75 the table is squeezed to 200 − 2 · 75 = 50 %. The mean’s step of 16 becomes 8.",
+            "why": "Checks what the slider means. Of halved steps the standard says that the picture is usually nearly indistinguishable from the original."
+          },
+          "edge": {
+            "title": "An edge needs the quickest wave too",
+            "setting": "The block with the hard edge, all 64 waves.",
+            "reads": "The wave with seven half swings is still 19.9 % as strong as the one with a single half swing. That is the tangent of π/16.",
+            "why": "Checks the quick waves, which are almost nought in smooth pictures, and explains why letters need more space.",
+            "step": "For four dark and four light points in a row, the strengths of the odd waves fall as 1/sin(uπ/16). And sin(7π/16) is cos(π/16)."
+          }
+        }
+      },
+      "symbols": {
+        "pixels_S00": "strength of wave 0, the mean",
+        "pixels_e": "mean error, in grey levels",
+        "pixels_B": "bits of the block",
+        "pixels_s": "grey level of a point",
+        "pixels_S": "strength of a wave",
+        "pixels_q": "step of wave 0 at quality 75",
+        "pixels_S17": "strength of the waves with one and with seven half swings",
+        "pixels_s2": "grey level that comes back"
+      }
+    }
+  }
+}

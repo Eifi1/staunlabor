@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/inrush";
 import { ExhibitFrame } from "./exhibit-frame";
 import { InrushComputed, InrushModel, InrushTrick } from "./inrush-sections";
 import { BulbView, CurveChart, inMs, momentAt } from "./inrush-views";
@@ -69,6 +70,7 @@ export function InrushPage() {
   return (
     <ExhibitFrame
       exhibit="inrush"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.inrush.at.bulb")}</p>

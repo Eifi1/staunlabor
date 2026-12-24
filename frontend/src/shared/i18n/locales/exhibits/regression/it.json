@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "regression": {
+      "view_crowd": "Due prove affiancate: ogni punto è una persona, le linee uniscono i risultati dei migliori e dei peggiori",
+      "view_change": "Barre: di quanti punti sono cambiati i migliori e i peggiori",
+      "view_back": "A sinistra i migliori della prima prova, a destra quelli della seconda, con le loro medie in entrambe",
+      "view_galton": "La tabella di Galton: la statura dei figli in funzione della statura media dei genitori, con due rette",
+      "at": {
+        "test": "Cento persone fanno una prova. Le dieci migliori vengono lodate, le dieci peggiori rimproverate. Poi tutte fanno un’altra prova, altrettanto difficile.",
+        "do": "Prema «Seconda prova» e segua le linee. All’inizio le parole sono regolate in modo da non fare proprio nulla. Eppure sembra che la lode abbia nuociuto e il rimprovero aiutato.",
+        "instructor": "Un istruttore di volo esperto contraddisse una volta lo psicologo Daniel Kahneman: gli allievi che lodava di solito facevano peggio la volta dopo, quelli a cui urlava facevano meglio. Quello che aveva visto era giusto; quello che ne concludeva no."
+      },
+      "play": {
+        "title": "Lodare, rimproverare, riprovare",
+        "hint": "In questo modello ogni punteggio è abilità e fortuna. L’abilità resta; la fortuna viene sorteggiata di nuovo a ogni prova.",
+        "people": "Persone",
+        "share": "Migliori e peggiori",
+        "spoken": "Si parla",
+        "spoken_all": "a tutti loro",
+        "spoken_half": "alla metà, a sorte",
+        "test": "Seconda prova",
+        "new": "Altre persone",
+        "points": "punti",
+        "skill": "Quota di abilità",
+        "skill_hint": "0: tutta fortuna. 100: tutta abilità, e allora ogni risultato si ripete esattamente.",
+        "praise": "Effetto della lode",
+        "praise_hint": "I punti che la lode aggiunge davvero nella seconda prova. A 0 non fa nulla.",
+        "blame": "Effetto del rimprovero",
+        "blame_hint": "Con il 50 % di abilità lo metta pure a −3: il rimprovero nuoce, eppure i rimproverati per lo più migliorano.",
+        "best_tile": "I migliori: cambiamento",
+        "worst_tile": "I peggiori: cambiamento",
+        "from_to": "da {{from}} a {{to}} punti",
+        "foreseen_tile": "Atteso nella seconda prova",
+        "foreseen_note": "dopo {{from}} punti, senza parole",
+        "less_tile": "Peggio la volta dopo",
+        "less_note": "per chi aveva {{from}} punti, senza parole",
+        "spread_first": "Dispersione nella prima prova",
+        "spread_second": "Dispersione nella seconda prova",
+        "legend_best": "i migliori",
+        "legend_worst": "i peggiori",
+        "legend_left": "punteggiata: nessuna parola",
+        "caption": "Ogni punto è una persona. Le linee spesse sono le medie dei due gruppi, quella tratteggiata è il centro a 50 punti.",
+        "caption_change": "Il cambiamento in punti. Il segno tratteggiato mostra che cosa aspettarsi in un gruppo molto grande senza una parola.",
+        "status": {
+          "first": "Prima prova: i {{n}} migliori hanno in media {{best}} punti, i {{n}} peggiori {{worst}}.",
+          "second": "I {{n}} migliori: in media {{best}} punti rispetto alla prima prova, {{down}} di loro peggio. I {{n}} peggiori: in media {{worst}} punti, {{up}} di loro meglio.",
+          "nothing": "Le parole non c’entrano nulla.",
+          "words": "L’effetto impostato per chi le ha sentite: lode {{praise}}, rimprovero {{blame}} punti.",
+          "lot": "Con una parola contro senza, nella seconda prova: {{praise}} punti tra i migliori, {{blame}} tra i peggiori. Il caso da solo fa qui fino a {{doubt}} punti in circa due casi su tre."
+        }
+      },
+      "chart": {
+        "first": "1ª prova",
+        "second": "2ª prova",
+        "praised": "I migliori, lodati",
+        "best_left": "I migliori, senza una parola",
+        "scolded": "I peggiori, rimproverati",
+        "worst_left": "I peggiori, senza una parola",
+        "by_first": "Migliori della 1ª prova",
+        "by_second": "Migliori della 2ª prova",
+        "children": "figli, cm",
+        "parents": "media dei due genitori, cm"
+      },
+      "model": {
+        "intro": "Chi arriva in cima nella prima prova è bravo, e per lo più ha avuto anche fortuna. L’abilità lo segue nella seconda prova, la fortuna no. Perciò i migliori in media arretrano, e i peggiori, che per lo più hanno avuto anche sfortuna, recuperano.",
+        "scores": "I due punteggi hanno in comune l’abilità; la fortuna ogni volta è un’altra. La media è 50, la dispersione 10; le ha scelte questa pagina.",
+        "foreseen": "Della distanza dalla media resta in media la quota r. Questa quota è anche la correlazione delle due prove.",
+        "foreseen_numbers": "Con r = 0,5 ci si aspetta 60 dopo 70 punti, e 40 dopo 30. Singole persone finiscono lontano; vale solo in media.",
+        "group": "Tanto è il vantaggio del decimo migliore di un gruppo molto grande sulla media, misurato in dispersioni, e di tanto arretra. I peggiori salgono altrettanto.",
+        "group_numbers": "Per il decimo migliore sono 17,5 punti di vantaggio. Con r = 0,5 se ne perde la metà, circa 8,8 punti.",
+        "less": "La probabilità di fare peggio la volta dopo x punti, finché non tutto è abilità.",
+        "less_numbers": "Con r = 0,5 si scende in 72 casi su 100 dopo 60 punti, e in 88 dopo 70. Migliore è il giorno, più è sicuro che ne segua uno meno buono.",
+        "spread": "Il gruppo però non si stringe: la seconda prova è dispersa quanto la prima. Ora in cima ci sono altri, che questa volta hanno avuto fortuna."
+      },
+      "computed": {
+        "drawn": "L’abilità e la fortuna di ognuno vengono da un generatore casuale che, dallo stesso numero di partenza, fa sempre le stesse persone. Perciò restano le stesse quando Lei muove un cursore.",
+        "doubt": "Di tanto differiscono le due metà di un gruppo nella seconda prova per il solo sorteggio: in circa due casi su tre, al massimo di d.",
+        "table": "Per la tabella di Galton la pagina calcola la retta dei minimi quadrati su tutti i 928 figli. Le sue caselle aperte, «sopra» e «sotto», le mette un passo oltre l’ultima; è una nostra scelta.",
+        "left_out": "Resta fuori tutto ciò che cambia ancora tra due prove: esercizio, stanchezza, ambizione. Come agiscano davvero lode e rimprovero sulle persone, questo modello non lo dice."
+      },
+      "symbols": {
+        "X": "punteggio nella prima e nella seconda prova",
+        "S": "abilità, in dispersioni",
+        "U": "fortuna nella prima e nella seconda prova, in dispersioni",
+        "r": "quota dell’abilità nella varianza, da 0 a 1",
+        "E": "secondo punteggio medio di tutti quelli che prima avevano x",
+        "x": "punteggio nella prima prova",
+        "i": "vantaggio dei prescelti sulla media, in dispersioni",
+        "p": "quota dei prescelti, per esempio 0,1",
+        "alpha": "soglia sopra la quale stanno i prescelti, in dispersioni",
+        "phi": "altezza della curva a campana normalizzata",
+        "delta": "cambiamento medio dei migliori, in punti",
+        "P": "probabilità",
+        "Phi": "area sotto la curva a campana normalizzata fino a quel punto",
+        "d": "dispersione della differenza tra le due metà, in punti",
+        "n": "numero di chi ha sentito una parola e di chi no"
+      },
+      "sweet": {
+        "trick": "Si loda dopo una buona giornata, si rimprovera dopo una cattiva. Dopo l’una come dopo l’altra le cose tornano in media da sole verso il centro. In 1000 gruppi sorteggiati come quello iniziale, i migliori sono in media peggiorati e i peggiori migliorati 998 volte. E anche se il rimprovero costa a ciascuno 3 punti, i rimproverati dopo stavano meglio in 983 gruppi su 1000.",
+        "back": "Che non serva nessuna causa lo mostra lo sguardo all’indietro. Se si scelgono i migliori secondo la seconda prova, nella prima erano stati meno bravi: 61,6 invece di 67,1 punti. Una lode dopo la prima prova non può averne colpa.",
+        "caption_back": "Le stesse cento persone, scelte due volte. Il cerchio pieno è la prova in base alla quale si è scelto; la linea tratteggiata è il centro a 50.",
+        "lot": "Che cosa faccia davvero una parola lo mostra solo il confronto: la sorte divide il gruppo, a una metà si parla, all’altra no. Entrambe vanno verso il centro; la differenza tra loro viene dalla parola, a parte il caso. Per la stessa ragione ogni verifica di un trattamento ha bisogno di un gruppo di confronto.",
+        "galton": "Francis Galton lo descrisse nelle stature. Nel 1886 pubblicò una tabella di 928 figli adulti e dei loro genitori, con le stature delle donne moltiplicate per 1,08 per portarle a quelle degli uomini. I genitori che misuravano in media 181,6 cm avevano figli di 178,1 cm in media; con genitori di 163,8 cm i figli erano alti 166,0 cm. Il centro era a 173,4 cm, e della distanza dei genitori restavano ai figli circa due terzi. Galton lo chiamò «regression».",
+        "caption_galton": "Ogni cerchio sta per tutti i figli di genitori della stessa statura, i cerchi più grandi per più figli. La linea continua è la retta per tutti i figli; quella tratteggiata, figli alti come i genitori.",
+        "heights": "Una statura non è una prova, e fortuna qui vuol dire tutto ciò che la statura dei genitori non rivela. Eppure le persone non diventano tutte ugualmente alte. E vale anche all’indietro: i genitori di figli molto alti sono in media meno alti di loro."
+      }
+    },
+    "checks": {
+      "cases": {
+        "regression": {
+          "tenth_back": {
+            "title": "Un decimo della strada: 100 diventa 98",
+            "setting": "Quota di abilità 90 %. Si calcola con la media 80 della fonte; quella della pagina è 50.",
+            "reads": "Chi sta 20 punti sopra la media conserva nove decimi di questa distanza.",
+            "why": "Verifica il cuore del modello: la distanza dalla media si riduce, la media resta."
+          },
+          "guessing": {
+            "title": "Tutti tirano a indovinare: i migliori finiscono nel mezzo",
+            "setting": "1000 persone, quota di abilità 0 %, si sceglie il decimo migliore.",
+            "reads": "Senza abilità la prima prova non dice nulla della seconda: ci si aspetta la media.",
+            "why": "Verifica il gruppo sorteggiato a un estremo del cursore. Cento punteggi casuali non danno esattamente 50, perciò è ammesso un certo scarto."
+          },
+          "best_tenth": {
+            "title": "Il decimo migliore sta a 67,55 punti",
+            "setting": "I valori iniziali della pagina, calcolati per un gruppo molto grande.",
+            "reads": "La media di una curva a campana di cui resta solo il decimo più alto.",
+            "why": "Verifica quanto vantaggio hanno i migliori nella prima prova. Da questo dipende quanto arretrano."
+          },
+          "fifty": {
+            "title": "Cinquanta su mille: 10,3 punti senza fare nulla",
+            "setting": "1000 persone, quota di abilità 50 %, si sceglie il 5 % più basso. Le parole non hanno effetto.",
+            "reads": "Metà della distanza dalla media del cinque per cento più basso.",
+            "why": "Verifica il gruppo sorteggiato con l’esempio della fonte: un gruppo migliora anche se il trattamento non serve a nulla. Cinquanta persone danno risultati dispersi, perciò è ammesso uno scarto grande.",
+            "step": "La fonte dà solo la direzione. Il numero segue da due sue affermazioni: quanto dista dalla media l’ultimo ventesimo di una curva a campana, e che di questa distanza resta la quota r."
+          },
+          "children": {
+            "title": "I figli di Galton: due terzi",
+            "setting": "La quota di abilità è a due terzi, perché il gruppo arretri quanto i figli di Galton. Si calcola con la sua tabella.",
+            "reads": "La pendenza della retta per le stature di 928 figli in funzione della statura media dei genitori.",
+            "why": "Verifica la tabella copiata e la retta. Galton lesse la sua frazione su cifre smussate, perciò il calcolo non la ritrova esattamente."
+          },
+          "parents": {
+            "title": "E letta al contrario: un terzo",
+            "setting": "La quota di abilità è a un terzo. Si calcola con la tabella di Galton.",
+            "reads": "La stessa tabella dall’altro lato: i genitori in funzione della statura dei figli.",
+            "why": "Verifica che l’arretramento va in entrambi i sensi: anche i genitori di figli alti sono in media meno alti di loro."
+          }
+        }
+      },
+      "symbols": {
+        "regression_E": "punteggio atteso nella seconda prova",
+        "regression_m": "media di tutti i punteggi",
+        "regression_r": "quota di abilità",
+        "regression_x": "punteggio nella prima prova",
+        "regression_M": "media del decimo migliore",
+        "regression_sigma": "dispersione dei punteggi",
+        "regression_phi": "altezza della curva a campana normalizzata",
+        "regression_alpha": "soglia: a tante dispersioni sopra la media cominciano i prescelti",
+        "regression_p": "quota dei prescelti",
+        "regression_delta": "cambiamento medio dalla prima alla seconda prova",
+        "regression_b": "pendenza: centimetri del figlio per centimetro dei genitori",
+        "regression_bp": "pendenza: centimetri dei genitori per centimetro del figlio",
+        "regression_n": "numero di figli in una casella della tabella",
+        "regression_e": "statura media dei due genitori",
+        "regression_k": "statura del figlio adulto",
+        "regression_bar": "medie su tutti i figli"
+      }
+    }
+  }
+}

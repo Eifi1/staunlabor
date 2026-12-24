@@ -1,0 +1,149 @@
+{
+  "experiments": {
+    "mozart": {
+      "at": {
+        "game": "Two dice, a table of numbers and a sheet of 176 numbered bars of music. Throw sixteen times: in each column of the table, the sum of the dice names the bar to play. One after the other, the sixteen bars make a waltz.",
+        "print": "N. Simrock in Bonn printed the game in the 1790s under Mozart's name; that Mozart wrote it has never been shown.",
+        "seven": "A 7 comes up six times as often as a 2 or a 12. And still almost every waltz you throw is one that has never been played."
+      },
+      "view": "The two dice of the latest throw and the table of numbers, the bars picked so far lit",
+      "roll": "Your waltz as a roll of notes, {{bars}} of its 16 bars thrown",
+      "first_part": "1st part",
+      "second_part": "2nd part",
+      "play": {
+        "title": "Throwing",
+        "hint": "Throw the two dice once or all sixteen times. Each throw lights the bar its sum picks in the next column; once all sixteen are thrown, listen to your waltz. “New waltz” throws the next one from other random numbers, “+10 waltzes” ten at once for the tally below. The same waltz always comes out the same.",
+        "one": "Throw",
+        "all": "All sixteen",
+        "new": "New waltz",
+        "batch": "+{{n}} waltzes",
+        "batch_label": "Throw {{n}} waltzes",
+        "caption": "Waltz {{waltz}}: the dice of the latest throw over the table, the bar each throw picked lit, the latest the strongest; the next column's letter marked. Schematic.",
+        "waiting": "Throw for column A of the first part.",
+        "status_first": "Throw {{throw}}: {{a}} + {{b}} = {{sum}}. Column {{letter}} of the first part: bar {{bar}}.",
+        "status_second": "Throw {{throw}}: {{a}} + {{b}} = {{sum}}. Column {{letter}} of the second part: bar {{bar}}.",
+        "roll": "Your waltz as a roll of notes: a row for each key, the treble above the bass, dotted the middle C, each bar's number above it. In the eighth bar the bass before the repeat is filled, the one leading on to the second part hollow. While it plays, a line shows where.",
+        "chance": "Sixteen throws give exactly this waltz with the chance {{chance}}.",
+        "listen": "Listen",
+        "stop": "Stop",
+        "sound_hint": "Each note a soft tone; the waltz with its repeat lasts {{seconds}} s.",
+        "volume": "Volume",
+        "answer": "{{count}} different waltzes, not 11¹⁶ = {{naive}}: in two columns the dice choose next to nothing. The trick below shows why."
+      },
+      "figures": {
+        "throws": "Throws",
+        "waltzes": "Waltzes thrown",
+        "sevens": "Sevens (%)",
+        "seven": "Expected for a 7 (%)",
+        "different": "Different waltzes"
+      },
+      "chart": {
+        "hint": "How often each sum came in all your throws. Once the answer is out, dashed: how often it comes on average, 1 : 2 : 3 : 4 : 5 : 6 : 5 : 4 : 3 : 2 : 1.",
+        "thrown": "Thrown",
+        "expected": "Expected",
+        "count": "Throws",
+        "sum": "Sum of the two dice"
+      },
+      "model": {
+        "intro": "Each face of a die lies on top as often as any other, and the two dice fall independently: each of the 6 · 6 = 36 pairs of faces is as likely as any other. A sum S comes from as many pairs as add up to it: a 7 from six (1 + 6, 2 + 5, … 6 + 1), a 2 or a 12 from one.",
+        "sum": "The chance of a sum is its pairs over 36: a 7 comes six times as often as a 2 or a 12.",
+        "columns": "The table names 176 bars, each once: sixteen columns of eleven. Eleven numbers in each of sixteen columns look like 11¹⁶ = 4.59 · 10¹⁶ waltzes. But not every number is another bar. In column H of the first part all eleven name the same music, a chord of G major before the repeat. In column H of the second part ten of the eleven name the same closing bar; only the 11 picks another one, bar 78.",
+        "count": "The different waltzes are the product of each column's different bars: eleven in fourteen columns, one and two in the last column of each part. Some 60 times fewer than 11¹⁶, and still 759 trillion.",
+        "likely": "The dice do not pick them all alike. The likeliest waltz takes in every column the bar with the most pairs, the 7's: sixteen sevens. In column H of the first part any sum gives that bar, in column H of the second part any but 11.",
+        "likeliest": "Even the likeliest waltz comes only with this chance, {{chance}}: once in some 83 billion waltzes.",
+        "same": "Two people throw a waltz each. They get the same one if in every column both took the same bar: in a column of eleven different bars with 146/1296, about 11 %. Over all sixteen that is {{chance}}, once in {{one_in}} pairs of waltzes.",
+        "unheard": "So a waltz you throw has most likely never been played: the dice make the piece new, the bars are the print's."
+      },
+      "symbols": {
+        "p": "chance of the sum S with two fair dice",
+        "s": "sum of the two dice, 2 to 12",
+        "n": "number of different waltzes",
+        "nk": "different bars in column k: eleven, or one and two in the last column of each part",
+        "pmax": "chance of the likeliest waltz",
+        "psame": "chance that two sets of sixteen throws give the same waltz",
+        "pkg": "chance that the throw for column k picks the g-th of its different bars"
+      },
+      "computed": {
+        "system": "Nothing here moves by a differential equation: the page counts. The pairs of faces in whole numbers; the different bars of a column by comparing their notes, treble and bass; the waltzes as the product over the columns.",
+        "random": "The throws come from a random generator with a seed (Mulberry32, on 32-bit whole numbers). Throw i of a waltz takes the numbers 2i and 2i + 1, the first for one die, the second for the other; each new waltz takes the next seed. The same seed gives the same waltzes in your browser, in the page's engine and in its tests.",
+        "face": "From the number u comes the face that lies on top: ⌊6u⌋ + 1, one to six.",
+        "a": "face on top",
+        "u": "number of the random generator, from 0 to under 1",
+        "notes": "Each bar is written as the print has it: treble and bass, each note a key and a length in sixteenths, six to a bar of 3/8. The first part is played twice, the first time ending on its column H as printed, the second time on the second ending; then the second part once: 24 bars.",
+        "pitch": "A key k sounds at this pitch: equal temperament, the A above middle C (k = 69) at 440 Hz, middle C (k = 60) at 261.6 Hz.",
+        "f": "pitch of the note",
+        "k": "key of the note, 60 for middle C, one more for each semitone",
+        "sound": "Each note is a short tone of its own, rising in a few milliseconds and fading like a plucked string, handed to your browser's audio clock a little ahead, so the beat holds when the page is busy. The print gives no tempo; the page plays a bar in 0.75 s, the waltz in 18 s.",
+        "source": "The notes of the 176 bars come from a transcription released into the public domain (Tim Mendoza, 2016), compared bar by bar with a second, independent one (Aswin van Woudenberg, 2023). Where the two disagreed, the scan of Simrock's print decided.",
+        "check": "The page's tests list the 36 pairs of faces one by one, find each column's different bars a second way, from the score's text, and compute every chance in exact fractions. They hold the throws to the generator they come from and count a thousand waltzes: 2680 sevens in 16 000 throws, within one standard error of a sixth. It is computed in your browser, with the same formulas as in the page's engine.",
+        "left_out": "Left out: the print's ornaments, its trills among them, and its slurs: the notes are played plain. The tuning of the 1790s: the page plays today's, equal temperament at A = 440 Hz. Whether the second part is repeated: the instructions put the repeat sign after the first part only. And dice that do not fall fairly."
+      },
+      "sweet": {
+        "columns": "The trick: the table looks like 11¹⁶ waltzes, but two of its sixteen columns choose next to nothing. Column H of the first part holds the same bar under all eleven sums, column H of the second part two different ones. The dice choose in fourteen columns only: 2 · 11¹⁴ waltzes, still 759 trillion.",
+        "strip_hint": "The sixteen columns, the first part's A to H and the second's, each with the number of different bars it holds; coloured, the two with fewer than eleven.",
+        "strip": "The sixteen columns of the table, each with how many different bars it holds",
+        "dice": "And the dice prefer the middle: the bars of the sevens come six times as often as those of the twos and twelves. Still, even the likeliest waltz, all sevens, comes only with the chance {{likeliest}}, and two people throw the same waltz with the chance {{same}}. Sixteen throws almost certainly make a waltz nobody has heard."
+      }
+    },
+    "checks": {
+      "cases": {
+        "mozart": {
+          "seven": {
+            "title": "A 7 of two dice",
+            "setting": "A thousand waltzes from the page's first seed: the tally shows how often each sum came.",
+            "reads": "Of the 36 pairs of faces, six add up to 7: 1 + 6, 2 + 5, 3 + 4, 4 + 3, 5 + 2, 6 + 1. P(7) = 6/36 = 1/6, six times P(2) = 1/36.",
+            "why": "Checks the chance every throw stands on: the page counts the pairs as min(S − 1, 13 − S); here they are listed one by one."
+          },
+          "table_size": {
+            "title": "176 bars",
+            "setting": "Nothing to set: the table as printed.",
+            "reads": "Eleven sums, 2 to 12, in sixteen columns: 11 · 16 = 176 numbers, each naming another bar of the score.",
+            "why": "Checks that the table and the score fit together: a number missing or there twice, or a bar missing from the score, would show here. The source counts 176 one-bar fragments in Mozart's manuscript."
+          },
+          "different_waltzes": {
+            "title": "2 · 11¹⁴ different waltzes",
+            "setting": "Nothing to set: the table and the score as printed.",
+            "reads": "Eleven different bars in fourteen columns, one in column 8 and two in column 16: 11¹⁴ · 1 · 2 = 759 499 667 166 482.",
+            "why": "Checks the page's count, which compares the bars' notes column by column: had it taken every number for another bar, it would say 11¹⁶; had it read a bar wrong, a column would hold one bar more or one less."
+          },
+          "likeliest": {
+            "title": "The likeliest waltz",
+            "setting": "Nothing to set: sixteen sevens.",
+            "reads": "In each of the fourteen columns of eleven bars the 7's bar comes with 6/36; column 8 always gives the same bar; in column 16 every sum but 11 gives the same, 34/36. (6/36)¹⁴ · 1 · 34/36 = 1.2 · 10⁻¹¹.",
+            "why": "Checks how the page adds up the chances of sums that pick the same bar: taken one by one, column 16 would give 6/36 instead of 34/36, a waltz almost six times rarer.",
+            "step": "The sources give the chance of each sum, min(S − 1, 13 − S)/36, and the table's structure: eleven different bars in every column but 8 and 16, one in 8, two in 16. Which sum picks the other bar of column 16 is read off the table: the 11, bar 78. The likeliest waltz takes the likeliest bar of every column, and since the throws are independent, their chances multiply."
+          },
+          "same_waltz": {
+            "title": "The same waltz twice",
+            "setting": "Nothing to set: two sets of sixteen throws.",
+            "reads": "In a column of eleven different bars two waltzes agree with ΣP(S)² = (1 + 4 + 9 + 16 + 25 + 36 + 25 + 16 + 9 + 4 + 1)/1296 = 146/1296; in column 8 always; in column 16 with (34/36)² + (2/36)². Multiplied: 4.7 · 10⁻¹⁴.",
+            "why": "Checks the chance behind the page's “almost certainly never heard”: once in some 21 trillion pairs of waltzes.",
+            "step": "Two independent sets of throws agree in a column when both pick the same one of its different bars: the sum, over that column's different bars, of their chances squared. The columns are independent, so these multiply. The sources give each sum's chance and the table's structure; the rest is this one step."
+          },
+          "seeded_tally": {
+            "title": "A thousand waltzes",
+            "setting": "A thousand waltzes from the page's first seed, 1787: 16 000 throws.",
+            "reads": "A throw is a 7 with p = 1/6. The share of sevens in N throws scatters about p with the standard error √(p·(1 − p)/N), 0.29 percentage points in 16 000 throws.",
+            "why": "Checks the throws the page makes: 2680 sevens in 16 000, 16.75 %, 0.50 % above 1/6. Allowed are three standard errors, 5.30 % of 1/6. A generator that favoured a face would fail here.",
+            "step": "The sources give the mean n·p and the variance n·p·(1 − p) of the binomial distribution and the standard error σ/√N of a mean of N values. A throw counts 1 if it is a 7, else 0: mean p, spread σ = √(p·(1 − p)). The share of sevens is the mean of N such values. It strays further than three standard errors only about three times in a thousand runs; that is the deviation allowed, 3 · √(5/36)/√16 000 over 1/6 = 5.30 %."
+          }
+        }
+      },
+      "symbols": {
+        "mozart_p": "chance of the sum S with two fair dice",
+        "mozart_s": "sum of the two dice, 2 to 12",
+        "mozart_rows": "rows of the table, the sums 2 to 12",
+        "mozart_columns": "columns of the table, the bars of the waltz",
+        "mozart_n": "number of different waltzes",
+        "mozart_nk": "different bars in column k",
+        "mozart_pmax": "chance of the likeliest waltz",
+        "mozart_psame": "chance that two sets of sixteen throws give the same waltz",
+        "mozart_share": "share of sevens in N throws",
+        "mozart_sevens": "sevens thrown",
+        "mozart_throws": "throws, sixteen to a waltz",
+        "mozart_p7": "chance of a 7",
+        "mozart_error": "standard error of the share"
+      }
+    }
+  }
+}

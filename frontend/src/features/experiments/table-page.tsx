@@ -9,6 +9,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/table";
 import { ExhibitFrame } from "./exhibit-frame";
 import { startsRunning, useRunning } from "./play";
 import { IconAction, RestartButton, RunPauseButton } from "./play-controls";
@@ -90,6 +91,7 @@ export function TablePage() {
   return (
     <ExhibitFrame
       exhibit="table"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.table.at.table")}</p>

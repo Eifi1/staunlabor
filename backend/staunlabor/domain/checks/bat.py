@@ -5,7 +5,7 @@ level at 2.5 m, worked by hand with the air's absorption after ISO 9613-1 (deriv
 
 What is measured is the engine's
 :func:`~staunlabor.domain.experiments.bat_echolocation.figures`, which the page shows through
-its port (``simulate/bat.ts``, held to the engine by ``engine-cases.json``). The expected
+its port (``simulate/bat.ts``, held to the engine by ``simulate/cases``). The expected
 values are the sources', worked by hand.
 """
 

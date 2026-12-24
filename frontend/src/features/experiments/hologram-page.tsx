@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/hologram";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HologramComputed, HologramModel, HologramTrick } from "./hologram-sections";
 import { EyeView, SceneView, StripesView } from "./hologram-views";
@@ -80,6 +81,7 @@ export function HologramPage() {
   return (
     <ExhibitFrame
       exhibit="hologram"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.hologram.at.film")}</p>

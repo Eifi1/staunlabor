@@ -1,0 +1,197 @@
+{
+  "experiments": {
+    "parrondo": {
+      "at": {
+        "coins": "Sul tavolo ci sono le monete di due giochi. Nel gioco A lanciate una moneta che dà testa un pochino meno spesso di croce: testa vince un gettone, croce ne costa uno.",
+        "each": "Nel gioco B contate prima i vostri gettoni. Se il loro numero è divisibile per tre, lanciate una moneta cattiva che vince solo un lancio su dieci, altrimenti una buona che ne vince tre su quattro. Anche il gioco B perde alla lunga, come il gioco A.",
+        "turns": "Ora giocate a turno: due volte A, due volte B, e da capo. Oppure lasciate scegliere una moneta equa prima di ogni turno. Da due giochi perdenti ne nasce uno vincente."
+      },
+      "view_scene": "I giocatori sopra i loro gettoni, e come si ripartiscono tra i resti della divisione per tre",
+      "view_chart": "Il capitale medio lungo i turni",
+      "view_trick": "Quante volte il gioco B lancia la moneta cattiva, sequenza per sequenza",
+      "scene": {
+        "round": "Turno {{n}} di {{of}}",
+        "next_A": "Ora: gioco A",
+        "next_B": "Ora: gioco B",
+        "next_R": "Ora: A o B, sceglie la moneta",
+        "done": "Tutti i turni giocati",
+        "capital": "Gettoni",
+        "remainder": "Resto ÷ 3"
+      },
+      "play": {
+        "title": "Due giochi, molti giocatori",
+        "hint": "Scegliete la sequenza in cui si giocano i due giochi e lasciate giocare. «Tutti i turni» li gioca fino alla fine in una volta, «Nuovi lanci» dà a ogni giocatore lanci nuovi. In rosso i capitali in cui il gioco B lancia la moneta cattiva.",
+        "pattern": "Sequenza dei giochi",
+        "patterns": {
+          "A": "Sempre A",
+          "B": "Sempre B",
+          "AB": "A turno: A B",
+          "AABB": "Due per uno: A A B B",
+          "AAABB": "A A A B B",
+          "ABB": "A B B",
+          "ABABB": "A B A B B, la migliore",
+          "random": "A caso, metà e metà"
+        },
+        "short": {
+          "A": "il gioco A da solo",
+          "B": "il gioco B da solo",
+          "AB": "la sequenza A B",
+          "AABB": "la sequenza A A B B",
+          "AAABB": "la sequenza A A A B B",
+          "ABB": "la sequenza A B B",
+          "ABABB": "la sequenza A B A B B",
+          "random": "lo scambio a caso"
+        },
+        "per_s": "{{n}}/s",
+        "epsilon": "Svantaggio ε di ogni moneta",
+        "epsilon_hint": "Di quanto ogni moneta vince meno spesso: il gioco A con ½ − ε, il gioco B con 1/10 − ε o 3/4 − ε. I segni: 0,005 come in Harmer e Abbott, e 0,012, da cui due volte A, due volte B non vince più in 100 turni.",
+        "rounds": "Turni",
+        "rounds_hint": "Quanti turni gioca ogni giocatore. Il segno: 100 turni, come in Harmer e Abbott.",
+        "players": "Giocatori",
+        "players_hint": "Quanti giocatori giocano insieme, ognuno con i propri lanci. Più sono, più la loro media si avvicina al capitale atteso. Il segno: 1000, come all’inizio.",
+        "caption": "Ogni barra conta i giocatori con quei gettoni; in rosso i capitali divisibili per tre, in cui il gioco B lancia la moneta cattiva. In blu tratteggiato il capitale medio atteso, in viola la media dei giocatori. A destra, la parte dei giocatori il cui capitale lascia resto 0, 1 o 2 nella divisione per tre; il tratto blu è la parte attesa, tratteggiato un terzo.",
+        "all": "Tutti i turni",
+        "redraw": "Nuovi lanci",
+        "status": {
+          "round": "Turno {{n}} di {{of}}: i {{players}} giocatori hanno in media {{mean}} gettoni, se ne attendono {{expected}}; il {{ahead}} % è in attivo.",
+          "wins": "Alla lunga {{pattern}} vince {{rate}} gettoni a turno: il gioco B fa solo il {{bad}} % dei suoi lanci con la moneta cattiva, meno del {{even}} % a cui sarebbero in pari, e vince più di quanto perda A.",
+          "loses_b": "Alla lunga {{pattern}} perde {{rate}} gettoni a turno: il gioco B fa il {{bad}} % dei suoi lanci con la moneta cattiva, più del {{even}} % a cui sarebbero in pari.",
+          "loses_a": "Alla lunga {{pattern}} perde {{rate}} gettoni a turno: il gioco B fa solo il {{bad}} % dei suoi lanci con la moneta cattiva, meno del {{even}} %, ma vince meno di quanto perda A.",
+          "a_only": "Alla lunga {{pattern}} perde {{rate}} gettoni a turno, due volte ε.",
+          "fair": "Alla lunga {{pattern}} non vince né perde."
+        },
+        "rate": "Guadagno a turno alla lunga",
+        "mean": "Atteso dopo {{n}} turni",
+        "rate_b": "Gioco B da solo, a turno",
+        "bad": "B lancia la moneta cattiva",
+        "no_b": "nessun gioco B",
+        "even": "In pari a",
+        "critical": "Vince alla lunga fino a ε",
+        "critical_rounds": "Vince dopo {{n}} turni fino a ε",
+        "never": "non vince mai",
+        "forget": "Inizio dimenticato dopo",
+        "rounds_unit": "turni"
+      },
+      "chart": {
+        "caption": "Il capitale medio lungo i turni, da zero: in blu l’atteso per la sequenza scelta, tratteggiato per A da solo e B da solo, in viola la media dei giocatori fino al turno attuale.",
+        "rounds": "turni",
+        "axis": "Gettoni",
+        "a": "A",
+        "b": "B",
+        "random": "Caso"
+      },
+      "trick": {
+        "caption": "La parte dei lanci del gioco B fatti alla lunga con la moneta cattiva, per ogni sequenza con l’ε scelto sopra. Tratteggiata la parte a cui i lanci di B sarebbero in pari; a destra il guadagno a turno. Una sequenza può vincere solo a sinistra della linea.",
+        "even": "in pari: {{share}}",
+        "gain": "a turno"
+      },
+      "model": {
+        "intro": "A ogni turno si vince o si perde un gettone. Per le monete conta solo il resto che il vostro capitale lascia nella divisione per tre.",
+        "games": "Il gioco A lancia una moneta che vince con p_A. Il gioco B guarda prima il capitale X: se è divisibile per tre, lancia la moneta cattiva, altrimenti quella buona (Harmer e Abbott, 1999, con i numeri di Parrondo).",
+        "games_numbers": "Con ε = 0,005 il gioco A vince con 0,495, il gioco B con 0,095 o 0,745. Il gioco A da solo perde 2ε = 0,01 gettoni a turno, uno in 100 turni.",
+        "chain_intro": "Poiché conta solo il resto, bastano tre numeri: la probabilità di stare al resto 0, 1 o 2 dopo n turni. Un turno li sposta con una matrice, e il guadagno atteso del turno ne segue.",
+        "chain": "Dal resto 0 una vincita porta al resto 1, una perdita al resto 2; dal resto 2 una vincita porta al resto 0. Ogni colonna della matrice è un resto da cui si gioca, ogni riga uno a cui si arriva.",
+        "alone_intro": "Il gioco B da solo non lancia la moneta cattiva in un terzo dei turni. Da un multiplo di tre perde quasi sempre e scende al resto 2; da lì la moneta buona lo riporta quasi sempre indietro. Alla lunga i resti si assestano così:",
+        "alone": "Con ε = 0 il gioco B sta su un multiplo di tre in 5/13 dei turni, più di un terzo, e vince così esattamente metà dei turni: è equo (Parrondo, Harmer e Abbott, 2000).",
+        "alone_numbers": "Con ε = 0,005 il gioco B lancia la moneta cattiva nel 38,36 % dei turni e perde 0,0087 gettoni a turno, 1,39 in 100 turni.",
+        "key": "Un gioco le cui monete dipendono solo dal resto vince alla lunga se il prodotto delle sue probabilità di vincere sui tre resti supera quello delle sue probabilità di perdere, e perde se è minore (Key, Klosek e Abbott, 2002). Per il gioco B, con ε = 0, entrambi valgono 9/160.",
+        "key_numbers": "Con ε = 0,005 sono 0,0527 contro 0,0588: il gioco B perde. Se una moneta equa sceglie A o B prima di ogni turno, sono 0,1134 contro 0,1018: il gioco misto vince.",
+        "rate": "Alla lunga una sequenza vince a turno ciò che perdono i suoi turni di A e vincono i suoi turni di B. I turni di B dipendono dalla parte b in cui B lancia la moneta cattiva: sotto b* vincono.",
+        "rate_numbers": "Con ε = 0,005, b* sta al 37,69 %, e il gioco B da solo è sopra con il 38,36 %. Due volte A, due volte B abbassa b al 34,67 %: i turni di B vincono 0,0393 gettoni, quelli di A ne perdono 0,01, e la sequenza vince 0,0147 gettoni a turno, 1,39 in 100 turni.",
+        "mixed": "Se una moneta equa sceglie A o B prima di ogni turno, si vince con la media delle due probabilità. Con ε = 0 si sta allora su un multiplo di tre solo in 245/709 = 34,6 % dei turni, e il gioco vince 18/709 = 0,0254 gettoni a turno (Parrondo, Harmer e Abbott, 2000; Ethier e Lee, 2019).",
+        "mixed_numbers": "Con ε = 0,005 lo scambio a caso vince 0,0157 gettoni a turno, 1,29 in 100 turni.",
+        "patterns": "Non ogni sequenza vince: A B, A B, … perde alla lunga 0,0067 gettoni a turno con ε = 0,005, e con ε = 0 è l’unica mescolanza che resta equa. A A A B B vince 2,05 gettoni in 100 turni, A B B con ε = 0 vince 2416/35601 = 0,0679 a turno, e la migliore di tutte è A B A B B con 0,0757 (Dinis, 2008). Due volte A, due volte B vince alla lunga fino a ε = 0,0124, dopo 100 turni fino a 0,0121; Harmer e Abbott lessero «circa 0,012».",
+        "ratchet": "Juan Parrondo inventò i giochi nel 1996 come immagine di un cricchetto browniano: particelle in un potenziale a dente di sega che si accende e si spegne salgono, benché ciascuno dei due stati da solo le spinga in discesa. Il gioco B è il dente di sega in cui i capitali si raccolgono; il gioco A lo spegne, e i capitali si allargano da entrambi i lati finché B non li riprende."
+      },
+      "computed": {
+        "system": "Si calcola con le tre probabilità dei resti, non con singoli giocatori: ogni turno è una moltiplicazione per la matrice del suo gioco, e il capitale che tutti i giocatori attendono in media è la somma dei guadagni attesi. Una sequenza di L giochi si ripete, e con essa il prodotto T delle sue matrici.",
+        "eigen": "Alla lunga i resti all’inizio di ogni ciclo stanno dove T non li cambia più: all’autovettore di T per l’autovalore 1. Con tre stati ciascuna delle sue componenti è un minore principale di I − T. Gli altri due autovalori dicono quanto in fretta si dimentica l’inizio.",
+        "eigen_numbers": "Con ε = 0,005 ogni turno lascia il fattore 0,661 dell’influenza dell’inizio per due volte A, due volte B: dopo 11 turni ne resta un centesimo. Per il gioco B da solo il fattore è 0,872, e servono 34 turni.",
+        "crowd": "I giocatori lanciano con un proprio generatore casuale (Mulberry32), il giocatore j dal seme più j. A ogni turno ciascuno estrae due numeri: il primo sceglie il gioco dove la sequenza è casuale, il secondo lancia la moneta. Si estraggono entrambi in ogni sequenza, così tutte le sequenze incontrano gli stessi lanci. «Nuovi lanci» sposta il seme avanti del numero dei giocatori.",
+        "solved": "Tutto il resto la pagina lo calcola esattamente, senza simulazione: il capitale atteso turno per turno, i resti alla lunga, il guadagno a turno e, dimezzando l’intervallo più volte, l’ε a cui una sequenza smette di vincere. I giocatori mostrano quanto i singoli capitali si disperdono intorno a questa media. Il browser calcola lo stesso del server.",
+        "left_out": "Tralasciati: giochi le cui monete dipendono dagli ultimi risultati invece che dal capitale (Parrondo, Harmer e Abbott, 2000); divisori diversi da tre e altre monete; un giocatore che sceglie il gioco secondo il proprio capitale, che non sarebbero più due giochi ma un terzo; il cricchetto continuo stesso; puntate di più di un gettone, e la rovina di qualcuno."
+      },
+      "sweet": {
+        "trick": "Il gioco B è cattivo solo perché si tende una trappola da sé: da un multiplo di tre scende quasi sempre di un gradino, e la moneta buona lo riporta davanti a quella cattiva. I turni di A scuotono il capitale fuori da questa trappola. Dopo, B si trova meno spesso davanti alla moneta cattiva, e i suoi lanci vincono più di quanto perdano quelli di A.",
+        "numbers": "Con ε = 0,005 il gioco B da solo fa il 38,4 % dei suoi lanci con la moneta cattiva; sarebbero in pari al 37,7 %. Due volte A, due volte B porta la parte al 34,7 %, lo scambio a caso al 34,5 %, A B B al 30,7 % e A B A B B al 28,8 %. Solo A B resta sopra con il 38,0 % e perde."
+      },
+      "symbols": {
+        "pA": "probabilità di vincere del gioco A a turno",
+        "pB": "probabilità di vincere del gioco B al capitale X",
+        "p12": "probabilità di vincere della moneta cattiva e di quella buona del gioco B",
+        "X": "capitale in gettoni",
+        "unit": "gettoni",
+        "eps": "svantaggio di ogni moneta",
+        "sn": "probabilità dei resti 0, 1, 2 dopo n turni",
+        "Pg": "matrice di un turno del gioco g",
+        "r": "resto del capitale nella divisione per tre",
+        "gn": "guadagno atteso del turno n",
+        "pi": "probabilità dei resti alla lunga",
+        "mu": "guadagno a turno alla lunga",
+        "sAB": "parti dei turni di A e di B",
+        "b": "parte dei lanci di B con la moneta cattiva",
+        "bstar": "parte a cui i lanci di B sono in pari",
+        "pmix": "probabilità di vincere quando una moneta equa sceglie il gioco",
+        "pimix": "probabilità dei resti alla lunga quando una moneta sceglie il gioco",
+        "T": "matrice di un intero ciclo della sequenza",
+        "L": "numero di giochi della sequenza",
+        "minor": "I − T senza la riga e la colonna i",
+        "lambda": "gli altri due autovalori di T"
+      }
+    },
+    "checks": {
+      "cases": {
+        "parrondo": {
+          "alone": {
+            "title": "Il gioco B da solo: la moneta cattiva in 5/13 dei turni",
+            "setting": "Il gioco B da solo, senza svantaggio (ε = 0), 100 turni.",
+            "reads": "Per le regole stesse del gioco B, la probabilità di stare su un multiplo di tre è maggiore di 1/3. La distribuzione stazionaria del resto nella divisione per tre con ε = 0 è π0 = 5/13, π1 = 2/13, π2 = 6/13. Che il gioco sia equo lo mostra π0·p1 + (π1 + π2)·p2 = 1/2.",
+            "why": "Verifica i resti alla lunga, dai minori principali della pagina, contro le frazioni della fonte: 5/13 = 0,3846, non un terzo."
+          },
+          "switched": {
+            "title": "Scambiati a caso: 245/709",
+            "setting": "A o B, scelto da una moneta equa prima di ogni turno, senza svantaggio, 100 turni.",
+            "reads": "Quando entra in gioco la moneta A, la distribuzione stazionaria cambia: alternando A e B a caso, π0′ = 245/709, π1′ = 180/709, π2′ = 284/709. Il gioco non è più equo, perché π0′ = 0,346 è più vicino a 1/3 di π0 = 0,385; la moneta buona si gioca più spesso di prima.",
+            "why": "Verifica i resti alla lunga del gioco misto contro la fonte: 245/709 = 0,3456."
+          },
+          "steady": {
+            "title": "Il gioco B con ε = 0,005: la moneta cattiva in 0,3836 dei turni",
+            "setting": "Il gioco B da solo, ε = 0,005, 100 turni.",
+            "reads": "Harmer e Abbott mostrano con una simulazione che con M = 3 ed ε = 0,005 anche il gioco B perde quasi certamente. La matrice di transizione della catena di Markov dà che alla lunga la moneta 2, quella cattiva, si lancia in 0,3836 dei turni, la moneta 3 in 0,6164.",
+            "why": "Verifica la parte della moneta cattiva con svantaggio contro le quattro cifre della fonte: la pagina dà 0,383612."
+          },
+          "best": {
+            "title": "La sequenza migliore, A B A B B: 0,0757 gettoni a turno",
+            "setting": "A B A B B, ancora e ancora, senza svantaggio, 100 turni.",
+            "reads": "Dinis (2008) trovò che la sequenza A B A B B ha il guadagno a turno più alto alla lunga, cioè µ(ABABB) = 3613392/47747645 ≈ 0,0756769.",
+            "why": "Verifica il guadagno a turno alla lunga, dai resti all’inizio di ogni ciclo, contro la frazione esatta di Ethier e Lee."
+          },
+          "two_two": {
+            "title": "Due volte A, due volte B, 100 turni: 1,37 nella fig. 3",
+            "setting": "A A B B, ancora e ancora, ε = 0,005, 100 turni da zero.",
+            "reads": "Harmer e Abbott giocano due volte A, due volte B, e così via: si comincia a vincere. La loro fig. 3 mostra le sequenze [a, b] con ε = 0,005 su 100 partite, in media su 50 000 serie; la linea [2,2] finisce a 1,37.",
+            "why": "Verifica il capitale atteso dopo 100 turni, calcolato esattamente, contro la simulazione letta: 1,39 contro 1,37. È ammesso un decimo: tre errori standard delle loro 50 000 serie e la lettura."
+          },
+          "critical": {
+            "title": "Due volte A, due volte B vince fino a ε = 0,012",
+            "setting": "A A B B, ε = 0,012, 100 turni: appena ancora in attivo.",
+            "reads": "Al crescere di ε il guadagno scende fino a un valore critico, circa 0,012 (il riquadro della fig. 3), a cui alternare i giochi non dà più un guadagno atteso. Il riquadro mostra il risultato dopo la centesima partita.",
+            "why": "Verifica l’ε a cui il capitale atteso dopo 100 turni si annulla, cercato dimezzando: 0,01206 contro «circa 0,012». È ammesso il 5 %, un decimo della distanza tra le tacche."
+          }
+        }
+      },
+      "symbols": {
+        "parrondo_pi0": "parte dei turni su un multiplo di tre, con la moneta cattiva",
+        "parrondo_pi12": "parti dei turni ai resti 1 e 2",
+        "parrondo_p12": "probabilità di vincere della moneta cattiva e di quella buona",
+        "parrondo_pi0mix": "parte dei turni su un multiplo di tre quando una moneta sceglie il gioco",
+        "parrondo_pmix": "probabilità di vincere al resto 0 e agli altri quando una moneta sceglie il gioco",
+        "parrondo_M": "divisore secondo cui il gioco B sceglie la sua moneta",
+        "parrondo_eps": "svantaggio di ogni moneta",
+        "parrondo_mu": "guadagno a turno alla lunga",
+        "parrondo_X100": "capitale medio dopo 100 turni, da zero",
+        "parrondo_epsc": "svantaggio a cui la sequenza smette di vincere"
+      }
+    }
+  }
+}

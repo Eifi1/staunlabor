@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "regression": {
+      "view_crowd": "Dos pruebas lado a lado: cada punto es una persona, las líneas unen los resultados de los mejores y de los peores",
+      "view_change": "Barras: cuántos puntos han cambiado los mejores y los peores",
+      "view_back": "A la izquierda los mejores de la primera prueba, a la derecha los de la segunda, con sus medias en ambas",
+      "view_galton": "La tabla de Galton: la estatura de los hijos según la estatura media de sus padres, con dos rectas",
+      "at": {
+        "test": "Cien personas hacen una prueba. A las diez mejores se las elogia, a las diez peores se las reprende. Después todas hacen otra prueba igual de difícil.",
+        "do": "Pulse «Segunda prueba» y siga las líneas. Al principio está ajustado que las palabras no hagan nada. Aun así, parece que el elogio ha perjudicado y la reprimenda ha ayudado.",
+        "instructor": "Un instructor de vuelo veterano contradijo una vez al psicólogo Daniel Kahneman: los cadetes a los que elogiaba lo hacían por lo general peor al repetir, y aquellos a los que gritaba, mejor. Lo que había visto era cierto; lo que dedujo de ello, no."
+      },
+      "play": {
+        "title": "Elogiar, reprender y repetir la prueba",
+        "hint": "En este modelo cada puntuación es habilidad y suerte. La habilidad se queda; la suerte se sortea de nuevo en cada prueba.",
+        "people": "Personas",
+        "share": "Mejores y peores",
+        "spoken": "Se habla con",
+        "spoken_all": "todos ellos",
+        "spoken_half": "la mitad, a sorteo",
+        "test": "Segunda prueba",
+        "new": "Otras personas",
+        "points": "puntos",
+        "skill": "Parte de la habilidad",
+        "skill_hint": "0: todo suerte. 100: todo habilidad, y entonces cada resultado se repite exactamente.",
+        "praise": "Efecto del elogio",
+        "praise_hint": "Los puntos que el elogio añade de verdad en la segunda prueba. Con 0 no hace nada.",
+        "blame": "Efecto de la reprimenda",
+        "blame_hint": "Con un 50 % de habilidad, póngalo en −3: la reprimenda perjudica, y aun así los reprendidos suelen mejorar.",
+        "best_tile": "Los mejores: cambio",
+        "worst_tile": "Los peores: cambio",
+        "from_to": "de {{from}} a {{to}} puntos",
+        "foreseen_tile": "Lo esperable en la segunda prueba",
+        "foreseen_note": "tras {{from}} puntos, sin palabras",
+        "less_tile": "Peor la próxima vez",
+        "less_note": "quien tuvo {{from}} puntos, sin palabras",
+        "spread_first": "Dispersión en la primera prueba",
+        "spread_second": "Dispersión en la segunda prueba",
+        "legend_best": "los mejores",
+        "legend_worst": "los peores",
+        "legend_left": "punteada: sin hablarles",
+        "caption": "Cada punto es una persona. Las líneas gruesas son las medias de los dos grupos; la discontinua es la media de 50 puntos.",
+        "caption_change": "El cambio en puntos. La marca discontinua muestra lo esperable en un grupo muy grande sin ninguna palabra.",
+        "status": {
+          "first": "Primera prueba: los {{n}} mejores tienen {{best}} puntos en promedio; los {{n}} peores, {{worst}}.",
+          "second": "Los {{n}} mejores: {{best}} puntos en promedio respecto a la primera prueba, {{down}} de ellos peor. Los {{n}} peores: {{worst}} puntos en promedio, {{up}} de ellos mejor.",
+          "nothing": "Las palabras no han tenido nada que ver.",
+          "words": "El efecto ajustado para quienes las oyeron: elogio {{praise}}, reprimenda {{blame}} puntos.",
+          "lot": "Con palabras frente a sin palabras en la segunda prueba: {{praise}} puntos entre los mejores, {{blame}} entre los peores. Solo el azar supone aquí hasta {{doubt}} puntos en unos dos de cada tres casos."
+        }
+      },
+      "chart": {
+        "first": "1.ª prueba",
+        "second": "2.ª prueba",
+        "praised": "Los mejores, elogiados",
+        "best_left": "Los mejores, sin hablarles",
+        "scolded": "Los peores, reprendidos",
+        "worst_left": "Los peores, sin hablarles",
+        "by_first": "Mejores de la 1.ª prueba",
+        "by_second": "Mejores de la 2.ª prueba",
+        "children": "hijos, cm",
+        "parents": "media de ambos padres, cm"
+      },
+      "model": {
+        "intro": "Quien queda arriba del todo en la primera prueba es bueno, y casi siempre tuvo también suerte. La habilidad pasa con él a la segunda prueba; la suerte, no. Por eso los mejores retroceden en promedio, y los peores, que casi siempre tuvieron también mala suerte, recuperan terreno.",
+        "scores": "Las dos puntuaciones comparten la habilidad; la suerte es otra cada vez. La media es 50 y la dispersión 10; ambas las ha elegido esta página.",
+        "foreseen": "De la distancia a la media queda en promedio la parte r. Esa parte es a la vez la correlación de las dos pruebas.",
+        "foreseen_numbers": "Con r = 0,5 cabe esperar 60 después de 70 puntos, y 40 después de 30. Algunas personas quedan muy lejos de eso; solo vale en promedio.",
+        "group": "Esta es la ventaja del mejor décimo de un grupo muy grande sobre la media, medida en dispersiones, y esto es lo que retrocede. Los peores suben lo mismo.",
+        "group_numbers": "Para el mejor décimo es una ventaja de 17,5 puntos. Con r = 0,5 se pierde la mitad, unos 8,8 puntos.",
+        "less": "La probabilidad de hacerlo peor la próxima vez después de x puntos, mientras no todo sea habilidad.",
+        "less_numbers": "Con r = 0,5 se baja en 72 de 100 casos después de 60 puntos, y en 88 después de 70. Cuanto mejor es el día, más seguro es que le siga uno menos bueno.",
+        "spread": "El grupo no se junta por ello: la segunda prueba tiene tanta dispersión como la primera. Ahora están arriba otros, que esta vez tuvieron suerte."
+      },
+      "computed": {
+        "drawn": "La habilidad y la suerte de cada persona salen de un generador de azar que, con el mismo número inicial, hace siempre a las mismas personas. Por eso siguen siendo las mismas cuando usted mueve un control.",
+        "doubt": "Esto es lo que se diferencian las dos mitades de un grupo en la segunda prueba solo por el sorteo: en unos dos de cada tres casos, d como mucho.",
+        "table": "Para la tabla de Galton la página calcula la recta de mínimos cuadrados con los 928 hijos. Sus casillas abiertas, «por encima» y «por debajo», las coloca un paso más allá de la última; es elección nuestra.",
+        "left_out": "Queda fuera todo lo demás que cambia entre dos pruebas: práctica, cansancio, ambición. Cómo actúan de verdad el elogio y la reprimenda en las personas no lo dice este modelo."
+      },
+      "symbols": {
+        "X": "puntuación en la primera y en la segunda prueba",
+        "S": "habilidad, en dispersiones",
+        "U": "suerte en la primera y en la segunda prueba, en dispersiones",
+        "r": "parte de la habilidad en la varianza, de 0 a 1",
+        "E": "segunda puntuación media de todos los que primero tuvieron x",
+        "x": "puntuación en la primera prueba",
+        "i": "ventaja de los elegidos sobre la media, en dispersiones",
+        "p": "proporción de elegidos, por ejemplo 0,1",
+        "alpha": "umbral por encima del cual están los elegidos, en dispersiones",
+        "phi": "altura de la campana normalizada",
+        "delta": "cambio medio de los mejores, en puntos",
+        "P": "probabilidad",
+        "Phi": "área bajo la campana normalizada hasta ese lugar",
+        "d": "dispersión de la diferencia entre las dos mitades, en puntos",
+        "n": "número de personas con palabras y sin ellas"
+      },
+      "sweet": {
+        "trick": "Se elogia después de un buen día y se reprende después de uno malo. Tras ambos, las cosas vuelven en promedio por sí solas hacia la media. En 1000 grupos sorteados como el del principio, los mejores empeoraron en promedio y los peores mejoraron 998 veces. Y aunque la reprimenda le cueste 3 puntos a cada uno, los reprendidos quedaron después mejor en 983 de 1000 grupos.",
+        "back": "Que no hace falta ninguna causa se ve al mirar hacia atrás. Si se eligen los mejores según la segunda prueba, en la primera habían sido menos buenos: 61,6 en vez de 67,1 puntos. Un elogio después de la primera prueba no puede tener la culpa de eso.",
+        "caption_back": "Las mismas cien personas, elegidas dos veces. El círculo lleno es la prueba por la que se eligieron; la línea discontinua es la media de 50.",
+        "lot": "Lo que hace de verdad una palabra solo lo muestra la comparación: el sorteo divide el grupo, a una mitad se le habla y a la otra no. Ambas van hacia la media; la diferencia entre ellas viene de la palabra, salvo por el azar. Por la misma razón, toda prueba de un tratamiento necesita un grupo de comparación.",
+        "galton": "Francis Galton lo describió en las estaturas. En 1886 publicó una tabla de 928 hijos adultos y sus padres, con las estaturas de las mujeres multiplicadas por 1,08 para igualarlas a las de los hombres. Los padres que medían 181,6 cm en promedio tenían hijos de 178,1 cm en promedio; con padres de 163,8 cm, los hijos medían 166,0 cm. La media estaba en 173,4 cm, y de la distancia de los padres les quedaban a los hijos unos dos tercios. Galton lo llamó «regression».",
+        "caption_galton": "Cada círculo representa a todos los hijos de padres de una misma estatura; los círculos mayores, a más hijos. La línea continua es la recta por todos los hijos; la discontinua, hijos tan altos como sus padres.",
+        "heights": "Una estatura no es una prueba, y suerte significa aquí todo lo que la estatura de los padres no revela. Aun así, las personas no acaban siendo todas igual de altas. Y también vale al revés: los padres de hijos muy altos son, en promedio, menos altos que ellos."
+      }
+    },
+    "checks": {
+      "cases": {
+        "regression": {
+          "tenth_back": {
+            "title": "Una décima parte de vuelta: 100 se convierte en 98",
+            "setting": "Parte de la habilidad: 90 %. Se calcula con la media de 80 de la fuente; la de la página es 50.",
+            "reads": "Quien está 20 puntos por encima de la media conserva nueve décimos de esa distancia.",
+            "why": "Comprueba el núcleo del modelo: la distancia a la media se reduce, la media se queda."
+          },
+          "guessing": {
+            "title": "Todos responden al azar: los mejores acaban en la media",
+            "setting": "1000 personas, parte de la habilidad: 0 %, se elige el mejor décimo.",
+            "reads": "Sin habilidad, la primera prueba no dice nada de la segunda: lo esperable es la media.",
+            "why": "Comprueba el grupo sorteado en un extremo del control. Cien puntuaciones al azar no dan 50 exactos, por eso se admite cierta desviación."
+          },
+          "best_tenth": {
+            "title": "El mejor décimo está en 67,55 puntos",
+            "setting": "Los valores iniciales de la página, calculados para un grupo muy grande.",
+            "reads": "La media de una campana de la que solo queda el décimo superior.",
+            "why": "Comprueba cuánta ventaja llevan los mejores en la primera prueba. De ella depende cuánto retroceden."
+          },
+          "fifty": {
+            "title": "Cincuenta de mil: 10,3 puntos sin hacer nada",
+            "setting": "1000 personas, parte de la habilidad: 50 %, se elige el 5 % más bajo. Las palabras no tienen efecto.",
+            "reads": "La mitad de la distancia que separa de la media al cinco por ciento más bajo.",
+            "why": "Comprueba el grupo sorteado con el ejemplo de la fuente: un grupo mejora aunque el tratamiento no sirva de nada. Cincuenta personas dan resultados dispersos, por eso se admite mucha desviación.",
+            "step": "La fuente solo da el sentido. El número sale de dos de sus afirmaciones: a qué distancia de la media está el último veinteavo de una campana, y que de ella queda la parte r."
+          },
+          "children": {
+            "title": "Los hijos de Galton: dos tercios",
+            "setting": "La parte de la habilidad está en dos tercios, para que el grupo retroceda tanto como los hijos de Galton. Se calcula con su tabla.",
+            "reads": "La pendiente de la recta por las estaturas de 928 hijos según la estatura media de sus padres.",
+            "why": "Comprueba la tabla copiada y la recta. Galton leyó su fracción en cifras suavizadas, por eso el cálculo no la da exacta."
+          },
+          "parents": {
+            "title": "Y leída al revés: un tercio",
+            "setting": "La parte de la habilidad está en un tercio. Se calcula con la tabla de Galton.",
+            "reads": "La misma tabla desde el otro lado: los padres según la estatura de sus hijos.",
+            "why": "Comprueba que el retroceso va en ambos sentidos: también los padres de hijos altos son, en promedio, menos altos que ellos."
+          }
+        }
+      },
+      "symbols": {
+        "regression_E": "puntuación esperable en la segunda prueba",
+        "regression_m": "media de todas las puntuaciones",
+        "regression_r": "parte de la habilidad",
+        "regression_x": "puntuación en la primera prueba",
+        "regression_M": "media del mejor décimo",
+        "regression_sigma": "dispersión de las puntuaciones",
+        "regression_phi": "altura de la campana normalizada",
+        "regression_alpha": "umbral: a tantas dispersiones sobre la media empiezan los elegidos",
+        "regression_p": "proporción de elegidos",
+        "regression_delta": "cambio medio de la primera prueba a la segunda",
+        "regression_b": "pendiente: centímetros del hijo por centímetro de los padres",
+        "regression_bp": "pendiente: centímetros de los padres por centímetro del hijo",
+        "regression_n": "número de hijos en una casilla de la tabla",
+        "regression_e": "estatura media de los dos padres",
+        "regression_k": "estatura del hijo adulto",
+        "regression_bar": "medias de todos los hijos"
+      }
+    }
+  }
+}

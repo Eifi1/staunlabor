@@ -9,7 +9,7 @@ Read on 2026-12-24. Purdue's demonstration 1J-13 "Large Spool" says the same in 
 Harvard's page on the yo-yo and a report at DTIC refused the request and were not read.
 
 There is no time loop: the page draws the browser port (``simulate/yoyo.ts``), held to this engine by
-``engine-cases.json``; what is measured here is the engine's :func:`figures`.
+``simulate/cases``; what is measured here is the engine's :func:`figures`.
 """
 
 from __future__ import annotations

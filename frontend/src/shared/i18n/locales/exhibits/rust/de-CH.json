@@ -1,0 +1,197 @@
+{
+  "experiments": {
+    "rust": {
+      "at": {
+        "bucket": "Ein verzinkter Eimer hat einen schmalen Kratzer bis auf das Eisen. Er steht jahrelang im Regen, und im Kratzer rostet es kaum. Das Zink deckt das Eisen dort nicht mehr zu, und trotzdem schützt es.",
+        "tin": "Eine Konservendose ist mit Zinn überzogen, das selbst kaum angegriffen wird. Kratzt man sie aussen auf und lässt sie nass stehen, rostet sie im Kratzer rascher, als blankes Eisen es täte. Zwei Überzüge, zwei Kratzer: Was macht das Zink anders?"
+      },
+      "view_scene": "Ein zerkratztes Stahlblech unter einem Wassertropfen, aufgeschnitten",
+      "view_chart": "Was Eisen und Zink entlang des Tropfens verlieren",
+      "view_trick": "Wie viele Elektronen Eisen und Zink bei welchem Potential abgeben",
+      "coats": {
+        "none": "ohne",
+        "zinc": "Zink",
+        "tin": "Zinn"
+      },
+      "waters": {
+        "rain": "Regen",
+        "tap": "Leitungswasser",
+        "sea": "Meerwasser"
+      },
+      "chart": {
+        "axis_loss": "Verlust (mm im Jahr)",
+        "axis_along": "Abstand von der Mitte (mm)",
+        "iron": "Eisen",
+        "zinc": "Zink",
+        "caption": "Was das Metall unter dem Tropfen verliert, solange er daraufsteht. Gestrichelt: blankes Eisen. Vom Zinn ist kein eigener Verlust gerechnet."
+      },
+      "trick": {
+        "axis_potential": "Potential (V)",
+        "axis_current": "abgegebene Elektronen (A/m²)",
+        "oxygen": "so viel nimmt der Sauerstoff",
+        "alone": "Eisen allein",
+        "beside": "dasselbe Eisen am Zink",
+        "zinc": "Zink",
+        "caption": "Je höher das Potential, desto mehr Elektronen gibt ein Metall ab; jede Zahl weiter rechts heisst hundertmal so viel. Allein kommt jedes Metall dort zur Ruhe, wo seine Linie die gestrichelte trifft. Verbunden hält das Zink beide auf seinem tiefen Potential, und dort gibt das Eisen fast nichts mehr ab."
+      },
+      "play": {
+        "title": "Das Blech zerkratzen",
+        "hint": "Wählen Sie den Überzug und das Wasser, und machen Sie den Kratzer breiter. Jede Änderung beginnt mit einem neuen Blech. Die Uhr läuft acht Tage pro Sekunde, solange der Tropfen steht: bis etwas durch ist, höchstens ein Jahr.",
+        "coat": "Überzug",
+        "water": "Tropfen aus",
+        "scratch": "Breite des Kratzers",
+        "scratch_hint": "So viel Eisen liegt in der Mitte des Tropfens blank. Der Tropfen ist 20 mm breit und 1 mm tief.",
+        "scratch_none": "Ohne Überzug liegt das Eisen unter dem ganzen Tropfen blank.",
+        "sheet": "Stahlblech",
+        "days": "nach {{days}} Tagen",
+        "caption": "Das Blech im Schnitt, die Tiefen fünfmal so gross gezeichnet wie die Breiten: das Zink 0.085 mm dick, das Blech 0.5 mm. Im Wasser: Sauerstoff (O₂), der zum Metall wandert, und Ionen des Metalls, das sich auflöst (bei Zinn ist es das Eisen). Unter dem Blech: Weg der Elektronen (e⁻) im Metall. Anzahl und Tempo der Punkte sind gezeichnet, nicht gerechnet.",
+        "mm_year": "mm im Jahr",
+        "years": "Jahre",
+        "iron_tile": "Eisen im Kratzer verliert",
+        "times_tile": "Verglichen mit blankem Eisen",
+        "zinc_tile": "Zink am Rand des Kratzers verliert",
+        "widest_tile": "Geschützt bis zur Breite",
+        "widest_over_tile": "Geschützt noch bei der Breite",
+        "air_tile": "Zink im Freien hält etwa",
+        "middle_tile": "Potential in der Mitte",
+        "status": {
+          "bare": "Blankes Eisen verliert in diesem Modell {{rate}} mm im Jahr, überall unter dem Tropfen gleich viel und in jedem der drei Wasser.",
+          "protected": "Das Eisen im Kratzer verliert in diesem Modell fast nichts, obwohl es blank liegt: Das Zink gibt die Elektronen her. Am Rand des Kratzers kostet es das Zink {{zinc}} mm im Jahr.",
+          "too_wide": "In diesem Modell ist der Kratzer für dieses Wasser zu breit: Es leitet zu schlecht, das Zink reicht nicht bis in die Mitte. Dort verliert das Eisen {{share}} % von dem, was blankes verlöre.",
+          "tin": "In diesem Modell verliert das Eisen im Kratzer an der schlimmsten Stelle {{rate}} mm im Jahr, {{times}}-mal so viel wie blankes: Das Zinn reicht Elektronen an den Sauerstoff weiter, und hergeben muss sie das Eisen.",
+          "zinc_through": "Gerechnet ist nach {{days}} Tagen unter stehendem Wasser das Zink an der Kante durch, und der Kratzer wird breiter. In Wirklichkeit bremsen der Rost und die Haut auf dem Zink.",
+          "hole": "Gerechnet hat das Blech nach {{days}} Tagen unter stehendem Wasser ein Loch. In Wirklichkeit bremst der Rost."
+        }
+      },
+      "model": {
+        "intro": "Rosten ist ein Handel mit Elektronen. Der Sauerstoff im Wasser nimmt sie auf, und ein Metall muss sie hergeben: Dabei gehen seine Atome als Ionen ins Wasser, das Metall löst sich auf. Aus Eisen-Ionen, Wasser und Sauerstoff wird dann Rost. Weil das Blech die Elektronen leitet, muss das Metall, das sie gibt, nicht dort liegen, wo der Sauerstoff sie holt. Mit zwei Metallen und einem Draht dazwischen wird daraus eine Batterie:",
+        "reactions": "Eisen und Zink geben je Atom zwei Elektronen ab, ein Molekül Sauerstoff nimmt vier auf. In der Summe geht alles auf: So viele Elektronen, wie der Sauerstoff nimmt, müssen die Metalle hergeben.",
+        "limit_intro": "Wie schnell es geht, bestimmt hier der Sauerstoff. Er muss aus der Luft durch das stehende Wasser bis zum Metall wandern.",
+        "limit": "Je tiefer der Tropfen, desto länger der Weg und desto weniger Sauerstoff kommt an. Mehr Elektronen, als er aufnehmen kann, werden nicht abgeholt.",
+        "faraday": "Zu jedem gelösten Atom gehören zwei Elektronen. Aus dem Strom je Fläche wird so eine Tiefe, um die das Metall mit der Zeit abnimmt (Gesetz von Faraday).",
+        "limit_numbers": "Durch einen Tropfen, der 1 mm tief ist, kommt bei 25 °C Sauerstoff für 0.20 A/m². Blankes Eisen verlöre darunter 0.23 mm im Jahr, wenn er immer dastünde. Die Tiefe des Tropfens ist gewählt: Halb so tief hiesse doppelt so schnell.",
+        "tafel_intro": "Welches Metall die Elektronen hergibt, entscheidet das Potential: die elektrische Spannung des Blechs gegen das Wasser. Zink und Eisen sind leitend verbunden, haben also dicht beieinander fast dasselbe.",
+        "tafel": "Ein kleiner Schritt im Potential vervielfacht, was ein Metall abgibt (Gleichung von Tafel). Jedes Metall hat sein eigenes E₀, bei dem es für sich allein im Meerwasser zur Ruhe kommt.",
+        "tafel_numbers": "Im Meerwasser liegt Zink bei −1.00 V und Eisen bei −0.65 V, gemessen gegen eine Vergleichselektrode. Für Zinn rechnet die Seite mit −0.32 V; die Quelle dafür nennt ihre Elektrode nicht, der Wert ist also weniger sicher. Mit den Werten, die ein Stahlhersteller in fünfprozentigem Salzwasser bestimmt hat, gibt Eisen beim Potential des Zinks rund 37 000-mal weniger ab als allein. Die Seite nimmt diese Werte auch für Regen und Leitungswasser, das ist eine Annahme.",
+        "water_intro": "Zurück fliesst der Strom durch das Wasser, von Ionen getragen. Wasser leitet viel schlechter als Metall. Je weiter vom Zink entfernt, desto höher steigt darum das Potential und desto mehr muss das Eisen selbst hergeben.",
+        "water": "Entlang des Tropfens krümmt sich das Potential dort, wo das Metall mehr oder weniger Elektronen hergibt, als der Sauerstoff an dieser Stelle nimmt.",
+        "reach": "So weit vom Zink steigt das Potential auf den Wert, bei dem Eisen allein ruht: die Reichweite des Schutzes, von einer Kante aus. Besser leitendes und tieferes Wasser trägt ihn weiter.",
+        "reach_numbers": "Unter 1 mm Regen sind das 1.7 mm, unter Leitungswasser 13 mm, unter Meerwasser 132 mm. Gut geschützt, mit weniger als einem Hundertstel des Verlusts, ist unter Regen ein Kratzer bis 2.4 mm. Versuche fanden vollen Schutz bis 2 mm in Stadtluft und bis 5 mm in Industrieluft am Meer. Dass die Seite so nahe liegt, hängt an der gewählten Tiefe: Dünnere Wasserschichten schützen weniger weit.",
+        "areas": "Beim Zinn ist es umgekehrt. Auch auf dem Zinn nimmt der Sauerstoff Elektronen auf, doch das Zinn löst sich kaum auf. Alle müssen aus dem schmalen Kratzer kommen, solange das Wasser gut genug leitet.",
+        "areas_numbers": "Ein Kratzer von 2 mm unter einem Tropfen von 20 mm rostet im Meerwasser darum zehnmal so schnell wie blankes Eisen, im Regen an der Kante 2.3-mal so schnell: Dort erreicht der Kratzer nur das nächste Zinn. Salz beschleunigt in diesem Modell nur auf diese Weise. In Wirklichkeit greift es auch die schützenden Schichten an.",
+        "air": "Im Freien geht alles viel langsamer, denn dort ist das Metall nur zeitweise nass, und auf dem Zink wächst eine schützende Haut aus Zinkkarbonat. Nach Daten der Empa verliert Zink heute an den Messorten eines internationalen Netzes rund 7 g pro Quadratmeter im Jahr, gemessen an genormten Proben, etwa aus Titanzink, nicht an verzinktem Stahl. Ein Überzug von 85 µm, üblich auf dickem Stahl, hielte so 87 Jahre. Stahl verliert in der sauberen Luft auf dem Chaumont bei Neuenburg 30 g pro Quadratmeter, das sind 4 µm im Jahr, in Industriegebieten 100 bis 150 g."
+      },
+      "computed": {
+        "system": "Gesucht ist ein Potential für jede Stelle des Tropfens. Die Seite teilt ihn von der Mitte des Kratzers bis zum Rand in 200 Streifen und verlangt in jedem dieselbe Bilanz.",
+        "cells": "Was aus den beiden Nachbarstreifen durch das Wasser zufliesst, gleicht den Unterschied aus zwischen dem, was das Metall gibt, und dem, was der Sauerstoff nimmt. An der Mitte und am Rand fehlt ein Nachbar: Dort fliesst nichts.",
+        "solved": "Weil der Strom mit dem Potential so steil wächst, tastet sich die Seite in Schritten nach Newton an die Lösung heran, bis sich nichts mehr ändert. Mit der Zeit bleibt der Strom gleich; die Tiefe wächst einfach mit den Tagen. Was das Diagramm und die Zahlen als Verlust zeigen, ist über 1 mm nach beiden Seiten gemittelt, denn feiner als die Tiefe des Tropfens gilt das Modell nicht.",
+        "left_out": "Weggelassen ist einiges: der Rost und die Haut auf dem Zink, die beides bremsen; die gelösten Ionen, die Regen und Leitungswasser mit der Zeit besser leiten lassen, sodass der Schutz dort weiter reichen dürfte als gerechnet; dass am Rand eines Tropfens mehr Sauerstoff ankommt als in der Mitte; und die Form, die der Frass dem Blech gibt. Beim Zinn ist angenommen, dass es sich gar nicht auflöst. Im Innern einer Dose, mit sauren Speisen und ohne Luft, gilt das Modell nicht."
+      },
+      "sweet": {
+        "trick": "Das Zink schützt nicht nur als Deckel, sondern auch als Spender. Es gibt seine Elektronen leichter her als das Eisen, und durch das Metall gelangen sie bis in den Kratzer. Dort nimmt der Sauerstoff nun die Elektronen des Zinks, und das Eisen behält seine eigenen. Dafür löst sich das Zink auf, vor allem an der Kante. Solange welches in Reichweite ist, bleibt das Eisen verschont. So arbeiten auch die Zinkblöcke an einem Schiffsrumpf.",
+        "tin": "Zinn sitzt auf der anderen Seite des Eisens: Es gibt seine Elektronen schwerer her. Unverletzt ist es ein guter Deckel. Mit einem Kratzer wird es zur Sammelfläche, auf der noch viel mehr Sauerstoff Elektronen holt, und bezahlen muss sie das wenige Eisen, das frei liegt."
+      },
+      "symbols": {
+        "Fe": "Eisenatom im Blech, Eisen-Ion im Wasser",
+        "Zn": "Zinkatom im Überzug, Zink-Ion im Wasser",
+        "e": "Elektron",
+        "O2": "Sauerstoff, im Wasser gelöst",
+        "OH": "Hydroxid-Ion",
+        "iO": "Strom je Fläche, den der Sauerstoff aufnehmen kann",
+        "F": "Faraday-Konstante, 96 485",
+        "D": "wie rasch sich Sauerstoff im Wasser ausbreitet, 1.9·10⁻⁹",
+        "c": "gelöster Sauerstoff an der Oberfläche, 0.267",
+        "d": "Tiefe des Tropfens, 0.001",
+        "s": "Tiefe, um die das Metall abgenommen hat",
+        "i": "Strom je Fläche, den das Metall gibt",
+        "t": "Zeit",
+        "M": "molare Masse: 0.0558 für Eisen, 0.0654 für Zink",
+        "rho": "Dichte: 7874 für Eisen, 7140 für Zink",
+        "iE": "Strom je Fläche, den das Metall beim Potential E gibt",
+        "i0": "Strom je Fläche bei E₀: 0.18 für Eisen, 0.25 für Zink",
+        "alpha": "gemessene Steilheit: 0.38 für Eisen, 1.2 für Zink",
+        "E": "Potential des Metalls gegen das Wasser",
+        "E0": "Potential des Metalls für sich allein im Meerwasser",
+        "Rg": "Gaskonstante, 8.314",
+        "T": "Temperatur, 298",
+        "kappa": "Leitfähigkeit: 0.0008 für Regen, 0.05 für Leitungswasser, 4.8 für Meerwasser",
+        "x": "Ort entlang des Tropfens",
+        "L": "Reichweite des Schutzes ab der Kante des Zinks",
+        "dE": "Abstand der Potentiale, bei denen Eisen und Zink allein ruhen, 0.36",
+        "iFe": "Strom je Fläche, den das Eisen im Kratzer gibt",
+        "B": "Breite des Tropfens, 0.020",
+        "b": "Breite des Kratzers",
+        "a": "Breite eines Streifens, 0.00005",
+        "Ek": "Potential im Streifen mit der Nummer k"
+      }
+    },
+    "checks": {
+      "cases": {
+        "rust": {
+          "faraday": {
+            "title": "1 µA/cm² frisst 11.6 µm Eisen im Jahr",
+            "setting": "Ein Blech ohne Überzug.",
+            "reads": "King Fahd University of Petroleum & Minerals: 1 µA/cm² entspricht bei Eisen 0.457 Tausendstelzoll im Jahr. Ein Tausendstelzoll ist 25.4 µm.",
+            "why": "Prüft, wie die Seite aus einem Strom eine Tiefe macht. Die Quelle rechnet mit der Dichte 7.86 g/cm³, die Seite mit 7.874. Erlaubt sind 0.3 %."
+          },
+          "bare": {
+            "title": "Blankes Eisen unter dem Tropfen: 0.23 mm im Jahr",
+            "setting": "Ein Blech ohne Überzug unter Meerwasser.",
+            "reads": "Okada, Nishihara und Matsumoto (Nippon Steel): Den Strom an der Kathode bestimmt der Sauerstoff, der ankommt, mit vier Elektronen je Molekül; dazu ihre Formel für den gelösten Sauerstoff und ihr Wert für seine Ausbreitung. DoITPoMS, Cambridge: Mehr kann das Metall dabei nicht verlieren.",
+            "why": "Prüft den Verlust, mit dem die Seite alles andere vergleicht.",
+            "step": "Keine Quelle rechnet es für 1 mm Wasser vor. Der Weg des Sauerstoffs ist hier die gewählte Tiefe des Tropfens, der Rest ist das Gesetz von Faraday."
+          },
+          "beside_zinc": {
+            "title": "Neben Zink bleiben 28 Millionstel des Verlusts",
+            "setting": "Zink mit einem Kratzer von 2 mm unter Meerwasser.",
+            "reads": "Okada, Nishihara und Matsumoto: α = 1.2 und 0.25 A/m² für Zink, α = 0.38 und 0.18 A/m² für Stahl, in fünfprozentigem Salzwasser bestimmt. Merkblatt bei asti.com.au: Im Meerwasser liegt Zink bei −1.0 V, Baustahl bei −0.65 V.",
+            "why": "Prüft die Lösung entlang des Tropfens an einem Fall, den man von Hand rechnen kann. Erlaubt sind 3 %, denn auch Meerwasser hat einen Widerstand.",
+            "step": "Leitet das Wasser sehr gut, hat der ganze Tropfen ein einziges Potential. Dann geben 18 mm Zink die Elektronen für 20 mm Tropfen; daraus folgt das Potential und daraus der Strom des Eisens."
+          },
+          "tin": {
+            "title": "Unter Zinn rostet der Kratzer zehnmal so schnell",
+            "setting": "Zinn mit einem Kratzer von 2 mm unter Meerwasser.",
+            "reads": "DoITPoMS, Cambridge: Zinn reagiert in den meisten wässrigen Lösungen nicht; versagt die Schicht, rostet der Stahl der Dose. Merkblatt bei asti.com.au: Je grösser die Fläche der Kathode gegenüber der Anode, desto schneller die Korrosion.",
+            "why": "Prüft, dass im gut leitenden Wasser allein die Flächen zählen. Erlaubt ist 0.5 %.",
+            "step": "Keine Quelle nennt den Faktor. Der Sauerstoff nimmt auf 20 mm überall gleich viele Elektronen, und nur 2 mm davon sind Eisen, das sie geben kann."
+          },
+          "width": {
+            "title": "Regen: Zink schützt Kratzer von etwa 2 mm",
+            "setting": "Zink mit einem Kratzer von 2 mm unter Regen.",
+            "reads": "American Galvanizers Association: In Stadtluft sind blanke Stellen bis 2 mm Breite vollständig geschützt, in einer anderen Studie bis 5 mm in Industrieluft am Meer. Kanton Tessin: Regen leitet im Jahresmittel mit 5 bis 12 µS/cm; die Seite nimmt 8.",
+            "why": "Vergleicht die Reichweite auf dieser Seite mit Versuchen im Freien. Sie beträgt hier 2.4 mm und hängt an der gewählten Tiefe des Tropfens; die Übereinstimmung zeigt nur die Grössenordnung. Erlaubt sind 25 %."
+          },
+          "air": {
+            "title": "85 µm Zink im Freien: 87 Jahre",
+            "setting": "Ein verzinktes Blech.",
+            "reads": "Empa, auf der Seite des Bundes: Zink verliert heute an allen Messorten nur noch um die 7 g pro Quadratmeter. Galvanizers Association: 85 µm sind für 7 mm dicken Stahl verlangt und schützen in Grossbritannien und Irland oft 60 bis 100 Jahre. Wikipedia: Dichte 7.14 g/cm³.",
+            "why": "Prüft, wie lange der Überzug bei gleichbleibendem Verlust reicht. Die Messung gilt für ein Jahr; an nassen oder salzigen Orten geht es schneller."
+          }
+        }
+      },
+      "symbols": {
+        "rust_s": "Tiefe, um die das Metall abgenommen hat",
+        "rust_i": "Strom je Fläche, den das Metall gibt",
+        "rust_t": "Zeit",
+        "rust_M": "molare Masse: 0.0558 für Eisen, 0.0654 für Zink",
+        "rust_F": "Faraday-Konstante, 96 485",
+        "rust_rho": "Dichte: 7874 für Eisen, 7140 für Zink",
+        "rust_iO": "Strom je Fläche, den der Sauerstoff aufnehmen kann",
+        "rust_D": "wie rasch sich Sauerstoff im Wasser ausbreitet, 1.9·10⁻⁹",
+        "rust_c": "gelöster Sauerstoff an der Oberfläche, 0.267",
+        "rust_d": "Tiefe des Tropfens, 0.001",
+        "rust_E": "Potential des Metalls gegen das Wasser",
+        "rust_iFe": "Strom je Fläche, den das Eisen im Kratzer gibt",
+        "rust_iM": "Strom je Fläche, den Zink und Eisen beim Potential E geben",
+        "rust_q": "Verlust des Eisens, verglichen mit blankem",
+        "rust_B": "Breite des Tropfens",
+        "rust_b": "Breite des Kratzers",
+        "rust_iMid": "Strom je Fläche des Eisens in der Mitte des Kratzers",
+        "rust_ta": "Jahre, bis der Überzug aufgebraucht ist",
+        "rust_sZn": "Dicke des Zinks",
+        "rust_rhoZn": "Dichte von Zink",
+        "rust_v": "Verlust an Zink pro Jahr im Freien"
+      }
+    }
+  }
+}

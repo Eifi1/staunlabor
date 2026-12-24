@@ -1,0 +1,184 @@
+{
+  "experiments": {
+    "touch": {
+      "at": {
+        "grid": "Under a phone's glass lie two layers of fine, transparent conductors that cross without touching. Here there are 12 columns and 9 rows, 5 mm apart. At every crossing stands a small electric field.",
+        "finger": "A finger conducts electricity. When it comes close enough, it leads part of this field through the body to earth. The phone measures how much is missing at each crossing.",
+        "do": "Drag the finger over the glass, between the wires too. Then put a glove on it, add a drop of water or a second finger. The grid is simplified: the readings are a model's, not those of a particular phone."
+      },
+      "view_panel": "The glass from above: the crossing wires, the readings, the fingers and the calculated places",
+      "view_profile": "The readings across the glass, with the finger's true place and the calculated one",
+      "view_trick": "A crossing from the side: without a finger, with a finger and with a finger in a glove",
+      "scene": {
+        "finger": "Finger {{n}}",
+        "drop": "Drop"
+      },
+      "chart": {
+        "caption": "The readings along the row nearest to finger 1, or of all the columns with “Rows and columns only”. Dashed, the middle of the finger; solid, the calculated place."
+      },
+      "trick": {
+        "free": "free",
+        "bare": "finger",
+        "gloved": "with a glove",
+        "column": "column",
+        "row": "row",
+        "caption": "A crossing from the side, the wires at the bottom, the glass above them. Of 13 field lines, three end in the bare finger and one in the finger with a 1 mm glove. Those are the model's shares, rounded: 23 % and 10 %. The shape of the lines is only suggested."
+      },
+      "play": {
+        "title": "Where is the finger?",
+        "hint": "Drag a finger or the drop, or tap the glass. With the keyboard, select it and move it with the arrow keys.",
+        "glove_on": "Glove",
+        "drop_on": "Drop",
+        "again": "Measure again",
+        "read": "What is measured",
+        "reads": {
+          "crossings": "Every crossing",
+          "lines": "Rows and columns only"
+        },
+        "fingers": "Fingers",
+        "glove": "Thickness of the glove",
+        "glove_hint": "0 means a bare finger. The glove is reckoned as plastic.",
+        "threshold": "Threshold",
+        "threshold_hint": "As a share of what a bare finger gives on a crossing. Set lower, the glass feels thicker gloves too, but is more likely to take noise for a finger.",
+        "noise": "Noise",
+        "noise_hint": "The random error of every single reading. An untouched crossing has 1000 fF (femtofarads) here.",
+        "pitch": "Distance between the wires",
+        "pitch_hint": "The fingertip rests on about 8 mm. If the wires lie further apart, the place becomes less exact.",
+        "cover": "Thickness of the glass",
+        "cover_hint": "The thicker the glass, the further the finger is from the wires.",
+        "caption": "The glass from above. The larger a filled dot, the more field is missing at that crossing; an open ring means that the capacitance has risen. With “Rows and columns only”, bars at the edge take their place. Dashed, the fingers; with cross hairs, the calculated places.",
+        "share": "One finger's signal",
+        "share_note": "compared with a bare finger, without noise",
+        "most": "Largest reading",
+        "readings": "Readings for one picture",
+        "scan": "Time for one picture",
+        "scan_note": "by Microchip's example times, 2010",
+        "status": {
+          "one": "Found: the calculated place is {{mm}} mm from the middle of the finger.",
+          "two": "Both fingers found. The less exact of the two places is {{mm}} mm from the middle of its finger.",
+          "half": "Only one of the two fingers is found.",
+          "under": "Not felt: the finger gives only {{share}} % of what a bare one gives. The threshold is {{threshold}} %.",
+          "hidden": "No calculated place is within 4 mm of a finger: noise, wires too far apart or a neighbour too close can shift or hide it.",
+          "extra": "Calculated places without a finger: {{n}}.",
+          "ghosts": "Calculated places without a finger: {{n}}. Rows and columns alone do not tell which belong together.",
+          "drop": "The drop raises the capacitance beneath it instead of lowering it.",
+          "drop_lines": "The drop loads the wires in the same direction as a finger."
+        }
+      },
+      "model": {
+        "intro": "At every crossing, column and row form a tiny capacitor. When the phone sends a pulse of voltage into the column, some charge arrives in the row through it. This charge is what is measured, not the pressure.",
+        "left": "What is left of a crossing, by the design guide of the maker Microchip: the way through the finger to earth takes charge away, and at the same time the finger joins column and row a little.",
+        "ways": "The way to earth leads through three capacitors in a row: fingertip, body and phone. For body and phone we assume 100 pF each, the guide’s example. The bridge is derived here, for a conductor that lies half over the columns and half over the rows.",
+        "numbers": "Right on a crossing, 230 of 1000 fF are missing. A small battery-powered device can have far less than 100 pF to earth, the guide says. Then the finger takes less away: only 115 fF at 5 pF, and a 1 mm glove would leave 57% of that instead of 39%. A drop of water has no way to earth. Only the bridge is left to it, and the capacitance rises: by up to 82 fF under a 4 mm drop. But if water reaches other parts of the circuit, it can count as a touch after all, the guide says.",
+        "contact": "The fingertip as a disc 8 mm across. Glass and glove lie between it and the wires as two layers.",
+        "contact_numbers": "Through 1 mm of glass it is 1.78 pF, with a 1 mm glove a third of that. For the crossings of a grid, the guide says, this formula is not applicable, and there is no simple one. Here it only stands for how the effect falls with thickness.",
+        "spread": "How the finger is shared out over the wires is assumed: a bell curve, so wide that a wire 5 mm away still gets a tenth. That ratio is in an example with numbers by Microchip.",
+        "place": "The place is the centre of gravity of the nine readings around the strongest, reckoned the same way in both directions. They count as a touch only if their sum reaches the threshold.",
+        "place_numbers": "Without noise, the centre of gravity misses the finger by less than 0.12 mm in either direction in this model. The nearest wire alone would be up to 2.5 mm off, a simpler formula from three readings that Microchip describes up to 0.4 mm here. This works only because the fingertip is wider than the distance between the wires: with 10 mm between them, even the centre of gravity is up to 2.7 mm off, and midway between two wires even a bare finger stays below the threshold of 50 %.",
+        "lines": "It is simpler to measure each wire on its own against earth. The finger changes it more, here by 751 fF, and 21 readings are enough. But two fingers give two columns and two rows, and these cross four times: two of the four places are ghosts."
+      },
+      "computed": {
+        "system": "No time runs here. For every picture each crossing is worked out, with a random error added, and the places are sought in that. What several fingers and the drop change is simply added up.",
+        "noise": "How far the noise shifts the place in one direction, as a root mean square over many pictures.",
+        "noise_numbers": "With 5 fF of noise it is about 0.2 mm. With 20 fF and no finger, the model reports a touch that is none once or twice in 100 pictures; with the threshold at 25 %, about 50 times.",
+        "scan": "Measuring all 108 crossings takes longer than 21 wires: with Microchip's example times of 2010, 108 ms instead of 8.4 ms. Microchip describes a middle way: first the wires, then only the crossings of those touched. With two fingers that is four, 12.4 ms in all.",
+        "left_out": "Left out are the shape and the resistance of the wires, the display beneath, the palm of the hand, the edge of the glass and everything a phone's software does over several pictures."
+      },
+      "sweet": {
+        "trick": "The glass does not measure whether something presses but how much field is missing. For that, something conducting that is joined to earth has to come close. The finger in the glove conducts just as well, but it is too far away: 1 mm of plastic counts as much as 2 mm of glass.",
+        "numbers": "Behind 1 mm of glass, 39 % of the reading is left in this model with a 1 mm glove. That is below the threshold of 50 % the page starts with. Through 0.2 mm the finger is still felt, with 76 %. Some devices can be set more sensitive for gloves: with a threshold of 25 %, it would work up to 1.9 mm here. In return, the glass is more likely to take noise for a finger.",
+        "place": "The place, too, comes from the missing field. The fingertip always lies over several wires, and each loses the more, the nearer it is. From these shares its middle can be worked out much more finely than the wires lie."
+      },
+      "symbols": {
+        "left": "what is left of the crossing",
+        "Cxy": "capacitance of the untouched crossing, here 1 pF",
+        "Cf": "the way through the finger to earth",
+        "Cxyt": "the bridge the finger makes between column and row",
+        "Ct": "the part of the fingertip over this crossing",
+        "Ch": "body to earth, here 100 pF",
+        "Cg": "phone to earth, assumed here: 100 pF",
+        "cxy": "the part of the fingertip over this column and over this row",
+        "C": "the whole fingertip against the wires",
+        "Cb": "body and phone in series, 50 pF",
+        "eps0": "electric constant",
+        "A": "area of the fingertip",
+        "d": "thickness of the glass",
+        "dg": "thickness of the glove",
+        "eps": "permittivity of the glass, here 4",
+        "epsg": "permittivity of the glove, here 2",
+        "w": "share that goes to one wire",
+        "u": "distance of the wire from the middle of the finger, across or along",
+        "p": "distance between the wires",
+        "s": "width of the bell curve, 2.33 mm",
+        "x": "calculated place in one direction",
+        "Si": "what is missing at crossing i",
+        "xi": "place of crossing i",
+        "sigmax": "uncertainty of the place",
+        "sigma": "noise of one reading"
+      }
+    },
+    "checks": {
+      "cases": {
+        "touch": {
+          "plate": {
+            "title": "A fingertip through plastic: 0.89 pF",
+            "setting": "A bare finger through 2 mm of glass. With twice the permittivity, it counts as much as the source's 1 mm of plastic.",
+            "reads": "The guide reckons with a disc of 8 mm: 0.89 pF.",
+            "why": "Checks the fingertip as a capacitor, on which the glove depends too. The source rounds the electric constant."
+          },
+          "crossing": {
+            "title": "Right on the crossing, 230 fF are missing",
+            "setting": "A bare finger right on a crossing, 1 mm of glass, no noise.",
+            "reads": "The guide's equation 2-1, by hand: 4/5.272 = 0.759 pF are left, plus the bridge of 0.011 pF.",
+            "why": "Checks how much field the finger takes away. The equation is the source's; how much of the fingertip falls to one crossing is this page's assumption."
+          },
+          "glove": {
+            "title": "With a 1 mm glove, a third of the fingertip is left",
+            "setting": "1 mm of glass and 1 mm of glove, the finger on a crossing.",
+            "reads": "Two layers in series: 1/4 for the glass, 1/2 for the glove. What is left is 1/4 out of 3/4.",
+            "why": "Checks that the glove acts only as distance. At the crossing a little more than a third of the reading is left, as it does not fall in proportion there."
+          },
+          "wire": {
+            "title": "A wire under the finger: 0.5 to 1.0 pF",
+            "setting": "Rows and columns only, the finger right on a wire.",
+            "reads": "Microchip gives 0.5 to 1.0 pF for a strong touch. The comparison is with the middle, 0.75 pF.",
+            "why": "Checks the model's order of magnitude against a maker's example values. It finds 0.75 pF; that it meets the middle so exactly is chance."
+          },
+          "between": {
+            "title": "1 mm beside the wire: calculated at 23.42 mm",
+            "setting": "The finger at 23.5 mm, the nearest wire at 22.5 mm, no noise.",
+            "reads": "The centre of gravity of three columns' readings, worked out by hand: 23.42 mm.",
+            "why": "Checks that the place is finer than the grid. The centre of gravity is 0.08 mm from the finger, the nearest wire 1 mm.",
+            "step": "The source says that one interpolates between the wires. The centre of gravity is the way it is done here; the shares follow from the guide's equation and the assumed bell curve."
+          },
+          "ghosts": {
+            "title": "Two fingers, four places",
+            "setting": "Rows and columns only, two fingers on columns 2 and 5 and rows 3 and 7.",
+            "reads": "Microchip's example: two touched columns and two touched rows, four crossings, two of them real touches.",
+            "why": "Checks why rows and columns alone are not enough for two fingers."
+          }
+        }
+      },
+      "symbols": {
+        "touch_C": "fingertip against the wire",
+        "touch_eps0": "electric constant, 8.85·10⁻¹²",
+        "touch_eps": "permittivity of the cover",
+        "touch_A": "area of the fingertip, 50.3",
+        "touch_d": "thickness of the cover",
+        "touch_S": "what is missing at the crossing",
+        "touch_Cxy": "untouched crossing",
+        "touch_Cf": "the way through the finger to earth",
+        "touch_Cxyt": "the bridge through the finger",
+        "touch_q": "what is left of the fingertip with a glove",
+        "touch_dg": "thickness of the glove",
+        "touch_epsg": "permittivity of the glove",
+        "touch_dC": "change of a wire under the finger",
+        "touch_x": "calculated place",
+        "touch_Si": "what is missing in column i",
+        "touch_xi": "place of column i",
+        "touch_n": "places found",
+        "touch_nxy": "touched columns and touched rows"
+      }
+    }
+  }
+}

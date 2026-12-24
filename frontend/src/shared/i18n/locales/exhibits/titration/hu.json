@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "titration": {
+      "at": {
+        "glass": "A pohárban 25 milliliter sav van, benne feloldva egy kevés fenolftalein, egy festék, amely savban színtelen. Fölötte egy cső lóg nátronlúggal. A lúg a sav ellentéte: ha találkoznak, kioltják egymást.",
+        "drip": "Nyissa ki a csapot. Ötszáz cseppig semmi sem látszik. Aztán lehull még egy, és az egész pohár rózsaszín.",
+        "why": "Aki megszámolja a cseppeket, utána tudja, mennyi sav volt a pohárban. Nem minden festék alkalmas erre: próbálja ki az ecetsavat, az ecet savát, metilnaranccsal. Ez a pohár számított; benne minden csepp azonnal eloszlik."
+      },
+      "view_scene": "Pohár egy csapos cső alatt, a folyadék a festék színében; mellette a pH a lúgcseppek függvényében",
+      "view_trick": "A cseppek az ugrás előtt és után, egyenként: fent, mennyi sav maradt, lent a pH",
+      "scene": {
+        "drops": "Cseppek: {{n}}"
+      },
+      "chart": {
+        "equal": "ugyanannyi",
+        "axis": "lúgcseppek"
+      },
+      "trick": {
+        "acid": "megmaradt sav",
+        "lye": "fölös lúg",
+        "ph": "pH",
+        "axis": "lúgcseppek",
+        "caption": "Az utolsó tíz csepp az 500. előtt és az első tíz utána, sósavban, fenolftaleinnel. Fent, ami megmaradt, cseppekben számolva; lent a pH, minden pont a pohár színében."
+      },
+      "play": {
+        "title": "Cseppről cseppre",
+        "hint": "Hagyja csepegni a lúgot. A csap eleinte gyorsan folyik, a végén cseppenként, és elzáródik, amint a festék fele átváltott. Ha még egyszer kinyitja, tovább folyik.",
+        "before": "Épp előtte",
+        "one": "+1 csepp",
+        "acid": "Sav",
+        "acids": {
+          "hydrochloric": "Sósav (erős)",
+          "acetic": "Ecetsav (gyenge)"
+        },
+        "indicator": "Festék",
+        "indicators": {
+          "phenolphthalein": "Fenolftalein",
+          "bromothymol": "Brómtimolkék",
+          "methyl_orange": "Metilnarancs"
+        },
+        "drops": "Lúgcseppek",
+        "drops_hint": "Egy csepp 0,05 mL. A lúg mindig ugyanolyan tömény, mint a sav.",
+        "volume": "Sav a pohárban",
+        "volume_hint": "Kétszer annyi savhoz kétszer annyi csepp kell. Minden változtatás friss pohárral kezdődik.",
+        "strength": "A sav és a lúg töménysége",
+        "strengths": {
+          "0": "0,1 mol/L",
+          "1": "10-szer hígabb",
+          "2": "100-szor hígabb"
+        },
+        "caption": "Balra a pohár abban a színben, amely a festéké ennél a pH-nál. Jobbra a pH a cseppek függvényében; a tengely melletti sáv minden pH-hoz megmutatja a színt. Függőleges szaggatott vonal: ugyanannyi lúg, mint sav.",
+        "ph_tile": "pH",
+        "share_tile": "Átváltott festék",
+        "step_tile": "A pH emelkedése a következő cseppel",
+        "lye_tile": "Lúg a pohárban",
+        "acid_tile": "Betöltött sav",
+        "counted_tile": "A színről leolvasott sav",
+        "counted_note": "amint a festék átvált",
+        "status": {
+          "start": "Még egy csepp lúg sem hullott: pH {{ph}}. Az első ennyivel emeli: {{step}}.",
+          "waiting": "{{n}}. csepp után: pH {{ph}}. A következő ennyivel emeli: {{step}}.",
+          "turning": "{{n}}. csepp után: pH {{ph}}, a festék {{share}} %-a átváltott. A következő csepp ennyivel emeli a pH-t: {{step}}.",
+          "sharp": "A(z) {{n}}. csepp volt az: a pH előtte {{from}}, utána {{to}}. A festékből addig {{before}} % váltott át, most {{after}} %.",
+          "gradual": "A(z) {{n}}. cseppel a festék fele átváltott. A tizede már a(z) {{begun}}. cseppnél: itt nem egyetlen csepp tette.",
+          "gradual_start": "A(z) {{n}}. cseppel a festék fele átváltott. Legalább a tizede már az első előtt: itt nem egyetlen csepp tette.",
+          "after": "{{n}}. csepp után: pH {{ph}}. A festék a(z) {{turned}}. cseppnél váltott át; a pohárban ennyi cseppre való sav volt: {{equal}}.",
+          "at_once": "Lúg nélkül is átváltott már a festék {{share}} %-a: ehhez a savhoz nem alkalmas.",
+          "after_at_once": "{{n}}. csepp után: pH {{ph}}. A festék már lúg nélkül átváltott; a pohárban ennyi cseppre való sav volt: {{equal}}."
+        }
+      },
+      "model": {
+        "intro": "A sav a vízben hidrogénionokat ad le: olyan hidrogénatomokat, amelyeknek hiányzik az elektronja, jelük H⁺. Minél több van belőlük egy literben, annál savasabb. A nátronlúg nátriumionokat (Na⁺) és hidroxidionokat (OH⁻) hoz. A H⁺ és az OH⁻ együtt vízzé válik. Így minden csepp lúg ugyanannyit vesz el a savból.",
+        "ph": "A pH nem az ionok mennyiségét adja meg, hanem a tízes hatványukat. Eggyel több: tízszer kevesebb H⁺.",
+        "ph_numbers": "A sósav pH-ja az elején 1,00. A 499. csepp után még megvan az ötszázad része, majdnem kétszer annyi vízben, és a pH csak 4,00.",
+        "balance": "Egy oldat egészében nem töltött: a pozitív és a negatív ionok kiegyenlítik egymást. A⁻ az, ami a savból a H⁺ nélkül marad, a sósavnál klorid, az ecetsavnál acetát.",
+        "parts": "Nátrium csak a lúggal jön. A vízben az OH⁻ és a H⁺ szorzata mindig K_w. A sósav minden H⁺-t lead, ekkor az utolsó tört 1; az ecetsav csak egy részét adja le.",
+        "jump": "Az 500. cseppel ugyanannyi lúg van a pohárban, mint sav: pH 7,00. Az 501. csepp már nem talál savat, amely kioltaná. 50 mL vízben mintegy ezerszeresére hígul, és még így is pH 10,00 lesz belőle. A 499. és az 501. csepp között a [H⁺] a milliomod részére esik.",
+        "half": "Ez Henderson és Hasselbalch egyenlete, a K_a más alakban. HA az a sav, amelynek még megvan a H⁺-ja. Ha ugyanannyi van vele, mint nélküle, a pH egyenlő a pK_a-val.",
+        "half_numbers": "Az ecetsav pK_a értéke 4,756. Az elején a pH-ja 2,88, nem 1,00: csak 1,3 %-a adta le a H⁺-ját. Félúton, a 250. csepp után a pH 4,76, és ott emeli egy csepp a legkevésbé, 0,0035-del. Az ilyen keverék neve puffer. Az 500. cseppel a pH 8,73, nem 7: acetát maradt, és az visszavesz egy kevés H⁺-t a víztől.",
+        "dye": "A festék maga is gyenge sav. H⁺-val egyik színe van, H⁺ nélkül másik; f a H⁺ nélküli rész. A fenolftalein két H⁺-t adhat le, és csak mindkettő nélkül rózsaszín. A brómtimolkéknél és a metilnarancsnál egy lépés számít, ott a zárójel elmarad.",
+        "dye_numbers": "pH 8,3-nál, ahol a táblázatok szerint a fenolftalein átváltása kezdődik, ebben a modellben 1 % rózsaszín, pH 10-nél 74 %. Ezért 0,1 mol/L mellett mindkét savat egyetlen cseppel megfesti. A metilnarancs már pH 3,47-nél félig átváltott. A sósavban ez a 497. cseppnél van, épp az ugrás előtt, az ecetsavban viszont már a 23. cseppnél.",
+        "count": "Erre való a titrálás: az átváltásig lehullott cseppek száma megmondja, milyen tömény volt a sav.",
+        "count_numbers": "501 darab 0,05 mL-es csepp itt 2,505 mmol savat jelent; 2,500 volt betöltve. Az egy fölös csepp 0,2 %. Összehasonlításul: a bolti ecet 100 mL-ében többnyire 5–6 g ecetsav van, nyolcszor-tízszer annyi, mint az itteni oldatban."
+      },
+      "computed": {
+        "system": "Itt semmi sem apró lépésekben számolódik. Minden cseppszámhoz egy egyenlet tartozik egy ismeretlennel, h = [H⁺], és ugyanaz érvényes az ugrás előtt, közben és utána.",
+        "root": "Az összes töltés együtt nulla. F együtt nő h-val, ezért pontosan egy megoldás van. Sósavnál az utolsó tört 1.",
+        "solved": "Felezéssel található meg: a számítógép pH −1 és pH 15 között veszi a közepet, F előjeléből látja, melyik oldalon van a megoldás, és újra felez, 56-szor.",
+        "table": "Az OpenStax „Chemistry 2e” című tankönyve ugyanezt a két poharat számolja ki, szakaszonként más közelítéssel. 38 értéke és az oldaléi legfeljebb 0,02-del térnek el; az ecetsavhoz pK_a 4,74-et vesz.",
+        "left_out": "Kimaradt a keveredés: egy igazi pohárban rózsaszín villan fel ott, ahol a csepp beleesik, amíg fel nem keverik. Kimaradt a levegő szén-dioxidja is, amely kissé savassá teszi a vizet, a 25 °C-tól eltérő hőmérséklet, a lúg, amelyet maga a festék fogyaszt, és az, hogy az ionok zavarják egymást; egy mérőműszer ezért kicsit más értékeket mutat. Hogy a festék a felénél számít átváltottnak, azt az oldal szabja meg: az első rózsaszín előbb is látható."
+      },
+      "sweet": {
+        "trick": "Minden csepp ugyanannyi savat vesz el, az első is, az utolsó is. A pH és a festék azonban nem ahhoz igazodik, mennyi hiányzik, hanem ahhoz, hányad részére esik a H⁺. Az elején egy csepp a sav ötszázad része. A végén ő minden, ami még maradt.",
+        "numbers": "Az első csepp 0,0017-del emeli a sósav pH-ját. A 499. csepp megfelezi, ami még maradt, és 0,30-dal emeli. Az 500. csepp elviszi a maradékot: egyszerre 3,00. Az 501. csepp már nem talál savat, és a lúgja még egyszer 3,00-dal emeli a pH-t. Utána újra nyugalom van. Százszor hígabb oldatokban kisebb az ugrás: ott az 501. csepp csak 7,00-ról 8,00-ra emeli a pH-t, és a fenolftalein csak lassanként lesz rózsaszín."
+      },
+      "symbols": {
+        "pH": "a savasság: 7 alatt savas, 7 fölött lúgos (25 °C-on)",
+        "H": "hidrogénionok egy literben, molban (1 mol 6,02·10²³ részecske)",
+        "Na": "a lúg nátriumionjai",
+        "OH": "hidroxidionok",
+        "A": "sav, amely leadta a H⁺-ját",
+        "c": "a lúg és a betöltött sav töménysége",
+        "n": "lúgcseppek",
+        "v": "egy csepp, 0,05 mL",
+        "V": "betöltött sav",
+        "Kw": "a víz ionszorzata, 25 °C-on 10⁻¹⁴",
+        "Ka": "milyen könnyen adja le a sav a H⁺-ját",
+        "pKa": "K_a úgy írva, mint a pH: −log₁₀ K_a",
+        "HA": "sav, amelynek még megvan a H⁺-ja",
+        "f": "a festék átváltott része",
+        "K12": "ugyanaz, mint K_a, a festék első és második H⁺-jára; a fenolftaleinnél pK 9,05 és 9,50",
+        "ca": "a sav töménysége, ezt keressük",
+        "nf": "cseppek a festék átváltásáig",
+        "F": "a töltés, amely megmaradna"
+      }
+    },
+    "checks": {
+      "cases": {
+        "titration": {
+          "before": {
+            "title": "Két cseppel kevesebb: pH 3,70",
+            "setting": "25 mL sósav, 0,1 mol/L; 498 csepp lúg, 24,9 mL.",
+            "reads": "OpenStax: a lúg ugyanannyi savat fogyaszt el; ami marad, azt az egész térfogattal osztjuk. Ez 0,01 mmol 49,9 mL-ben. A könyv táblázatában 3,70 áll.",
+            "why": "A pH-t ellenőrzi közvetlenül az ugrás előtt. A könyv kihagyja a víz saját ionjait; a különbség itt kevesebb, mint egy milliomod."
+          },
+          "after": {
+            "title": "Két cseppel több: pH 10,30",
+            "setting": "25 mL sósav, 0,1 mol/L; 502 csepp lúg, 25,1 mL.",
+            "reads": "OpenStax: az ugrás után a megmaradt lúg számít: pH = 14 + log [OH⁻]. Ez 0,01 mmol 50,1 mL-ben. A könyv táblázatában 10,30 áll.",
+            "why": "A pH-t ellenőrzi közvetlenül az ugrás után. Négy cseppel az első példa után 6,6-del magasabb."
+          },
+          "vinegar": {
+            "title": "Az ecetsav nem 7-nél végzi",
+            "setting": "25 mL ecetsav, 0,1 mol/L; 500 csepp lúg, 25 mL.",
+            "reads": "OpenStax: ha ugyanannyi a lúg, mint a sav, csak acetát marad, 0,05 mol/L. Ez H⁺-t vesz el a víztől: [OH⁻]² = (K_w/K_a)·0,05. A könyv pK_a 4,74-gyel számol, és 8,72-t kap.",
+            "why": "Azt ellenőrzi, hogy a gyenge sav ugrása magasabban van-e. Az oldal pK_a 4,756-ot vesz, ebből 8,73 lesz. A megengedett eltérés körülbelül háromszorosa annak, amennyit a könyv közelítése jelent."
+          },
+          "half": {
+            "title": "Félúton: pH 4,76",
+            "setting": "25 mL ecetsav, 0,1 mol/L; 250 csepp lúg, 12,5 mL.",
+            "reads": "OpenStax: az ecetsav fele acetáttá vált, a kettőből ugyanannyi van, a logaritmus nulla. Wikipédia: pK_a = 4,756.",
+            "why": "A görbe lapos szakaszát ellenőrzi. A sav magától is lead még egy kevés H⁺-t, ez 0,0005-del tolja el a pH-t."
+          },
+          "thin": {
+            "title": "Százszor hígabban: csak pH 8,00",
+            "setting": "25 mL sósav, 0,001 mol/L; 501 csepp ugyanolyan híg lúg.",
+            "reads": "Wikipédia: nagyon kevés savnál vagy lúgnál a víz saját ionjai is számítanak. OpenStax: 25 °C-on K_w = 10⁻¹⁴.",
+            "why": "Azt ellenőrzi, milyen kicsi lesz az ugrás híg oldatokban: ugyanaz a csepp fent 10,00-ra emeli a pH-t. A kerekítési hibáktól eltekintve pontos.",
+            "step": "Egy csepp lúg marad meg, d = 0,001·0,05/50,05 mol/L. A víz ugyanannyi H⁺-t ad hozzá, mint OH⁻-t. Ha x az összes OH⁻, akkor [H⁺] = x − d, és x·(x − d) = K_w. Ez másodfokú egyenlet."
+          },
+          "pink": {
+            "title": "Háromnegyed rózsaszín egy cseppel",
+            "setting": "25 mL sósav, 0,1 mol/L, fenolftalein; 501 csepp lúg.",
+            "reads": "Wikipédia: a fenolftalein színtelen, amíg van H⁺-ja, és mindkettő nélkül rózsaszín; pK_a értékei 9,05 és 9,50. A formák aránya a pH-t követi.",
+            "why": "A pohár színét ellenőrzi az 501. cseppnél: a festék 74 %-a rózsaszín, egy cseppel előbb szinte semmi sem volt az.",
+            "step": "Az egy lépés egyenlete kétszer egymás után: egy H⁺-val K₁/h-szor annyi festék van, mint kettővel, H⁺ nélkül pedig ennek K₂/h-szorosa. A H⁺ nélküli rész így K₁K₂/(h² + K₁h + K₁K₂)."
+          }
+        }
+      },
+      "symbols": {
+        "titration_pH": "az oldat savassága",
+        "titration_OH": "hidroxidionok",
+        "titration_Kw": "a víz ionszorzata, 10⁻¹⁴",
+        "titration_Ka": "az ecetsav savállandója, 10⁻⁴·⁷⁵⁶",
+        "titration_c": "a sav és a lúg töménysége az elején",
+        "titration_pKa": "az ecetsav −log₁₀ K_a értéke, 4,756",
+        "titration_A": "acetát",
+        "titration_HA": "ecetsav, amelynek még megvan a H⁺-ja",
+        "titration_x": "hidroxidionok a pohárban",
+        "titration_d": "megmaradt lúg",
+        "titration_f": "a festék rózsaszín része",
+        "titration_h": "hidrogénionok az 501. csepp után, 1,001·10⁻¹⁰",
+        "titration_K12": "a fenolftalein két savállandója, 10⁻⁹·⁰⁵ és 10⁻⁹·⁵⁰"
+      }
+    }
+  }
+}

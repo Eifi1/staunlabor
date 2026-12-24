@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "compost": {
+      "at": {
+        "heap": "Ein Haufen aus Grasschnitt und Laub, etwa einen Kubikmeter gross. In seinem Inneren steckt ein Thermometer, und man darf mit der Hand hineingreifen.",
+        "heat": "Innen ist es warm, nach ein paar Tagen sogar heiss, und an kühlen Tagen dampft der Haufen. Niemand heizt ihn: Bakterien und Pilze fressen das tote Gras und die Blätter, und bei ihrer Arbeit wird Wärme frei.",
+        "turn": "Nach einigen Wochen kühlt er ab. Setzt man ihn um, gräbt ihn also so um, dass der Rand nach innen kommt, wird er noch einmal warm."
+      },
+      "view_scene": "Der Komposthaufen im Schnitt und daneben seine Temperatur über zwölf Wochen",
+      "view_trick": "Die Wärme, die ein Quadratmeter Oberfläche erzeugt und verliert, über der Temperatur",
+      "scene": {
+        "day": "Tag {{n}}",
+        "food": "Futter: {{n}} %"
+      },
+      "chart": {
+        "axis_t": "Tage",
+        "axis_temp": "°C"
+      },
+      "trick": {
+        "caption": "Wie viel Wärme ein Haufen voller Futter je Quadratmeter seiner Oberfläche erzeugt, über der Temperatur seines Kerns: für einen Viertel, einen und vier Kubikmeter, in Luft von 15 °C. Gestrichelt, was ein Quadratmeter verliert, für jeden Haufen dieselbe Gerade. Wo sie eine Kurve trifft, bliebe der Haufen stehen, ginge ihm das Futter nie aus.",
+        "axis_t": "Temperatur (°C)",
+        "axis_w": "W/m²",
+        "loss": "Verlust",
+        "heap": "{{v}} m³"
+      },
+      "play": {
+        "title": "Aufsetzen und warten",
+        "hint": "Starten Sie die Zeit: Zwölf Wochen laufen im Zeitraffer. «Umsetzen» mischt den kühlen Rand in den Kern, so oft Sie wollen (höchstens sechsmal). Stellen Sie die Grösse des Haufens, die Luft und das Futter ein.",
+        "turn": "Umsetzen",
+        "volume": "Grösse des Haufens",
+        "volume_hint": "Ein runder Haufen; sein Rand von 15 cm bleibt so kühl wie die Luft. Ein Viertel Kubikmeter wird kaum warm, vier werden heisser und bleiben es länger. Die Marke: 1 m³ wie auf dieser Seite.",
+        "air": "Luft",
+        "air_hint": "So warm ist die Luft, und so warm ist der Haufen, wenn er aufgesetzt wird. Unter 5 °C fressen die Mikroben nicht. Die Marken: 5 °C und 15 °C wie auf dieser Seite.",
+        "food": "Futter",
+        "food_hint": "Welcher Anteil der Trockenmasse sich fressen lässt: im Grasschnitt viel, in Laub und Ästen weniger. Mit 30 % erreicht der Haufen 55 °C nicht. Die Marke: 50 % wie auf dieser Seite.",
+        "caption": "Links der Haufen im Schnitt, massstäblich: aussen der kühle Rand, innen der Kern, je wärmer, desto oranger, darin das Thermometer. Rechts die Temperatur des Kerns über zwölf Wochen und das übrige Futter auf der Skala rechts; was noch kommt, blass; gestrichelt 55 °C und die Luft, oben eine Marke für jedes Umsetzen.",
+        "peak_tile": "Am heissesten",
+        "peak_day_tile": "Am Tag",
+        "warm_tile": "Bis 50 °C",
+        "hot_tile": "Über 55 °C",
+        "most_tile": "Höchste Leistung",
+        "eaten_tile": "Gefressen",
+        "heat_tile": "Wärme",
+        "speeds": {
+          "1": "1 Tag pro Sekunde",
+          "3": "3 Tage pro Sekunde",
+          "7": "1 Woche pro Sekunde"
+        },
+        "status": {
+          "cold": "Bei {{air}} °C fressen die Mikroben nicht; unter {{least}} °C ruhen sie, und der Haufen bleibt kalt.",
+          "built": "Frisch aufgesetzt und so warm wie die Luft: {{t}} °C. Starten Sie die Zeit.",
+          "heating": "Die Mikroben fressen und heizen den Kern: {{t}} °C.",
+          "hot": "Heiss: {{t}} °C. Über 55 °C werden die Mikroben langsamer, so hält sich der Haufen von selbst unter 80 °C.",
+          "cooling": "Das Futter geht aus, der Kern kühlt ab: {{t}} °C, noch {{food}} % des Futters übrig.",
+          "turned": "Umgesetzt: Der Kern ist auf {{t}} °C abgekühlt, hat aber frisches Futter aus dem Rand.",
+          "done": "Nach zwölf Wochen: {{eaten}} % des Futters gefressen, {{heat}} kWh Wärme frei geworden."
+        }
+      },
+      "model": {
+        "intro": "Im Haufen leben Bakterien und Pilze. Sie fressen das tote Gras und die Blätter und verbrennen sie langsam mit dem Sauerstoff der Luft zu Kohlendioxid und Wasser, wie ein Ofen, nur kälter. Die Energie, die sie dabei gewinnen, wird zu Wärme.",
+        "food": "Wie schnell sie fressen, nimmt die Seite proportional zum Futter, das noch da ist (eine Kinetik erster Ordnung): Mason fand in seinem Überblick (2006), dass solche Modelle die Temperatur eines Haufens am besten treffen, besser als solche mit wachsenden Bakterienzahlen. Die Temperatur verändert die Rate um den Faktor f(T).",
+        "food_numbers": "Bei 55 °C fressen die Mikroben dieser Seite 5 % ihres Futters am Tag (k = 0.05 pro Tag, eine Annahme der Seite). Ein Kubikmeter enthält 100 kg Futter: 500 kg, davon 60 % Wasser, und die Hälfte der Trockenmasse fressbar.",
+        "cardinal": "Der Faktor f(T) ist das Modell der Kardinaltemperaturen von Rosso und Kollegen (1993): null unter T_min und über T_max, eins beim Optimum T_opt, dazwischen eine glatte Kurve. Richard und Walker (2006) fanden seine Werte beim Kompostieren am beständigsten.",
+        "cardinal_numbers": "Die Seite nimmt Masons Temperaturen für Kompost, 5, 55 und 80 °C. Bei 15 °C arbeiten die Mikroben mit einem Zehntel ihres Höchsttempos, bei 40 °C mit 0.78, bei 68.4 °C, dem heissesten Punkt des Haufens dieser Seite, noch mit 0.75.",
+        "heat": "Die Wärme, die sie dabei freisetzen, rechnet die Seite, als wäre das Futter Traubenzucker, der Baustein der Zellulose: dessen Brennwert geteilt durch seine Molmasse.",
+        "heat_numbers": "2805 kJ je Mol sind 15.6 MJ je Kilogramm Futter. Ein Mol braucht sechs Mol Sauerstoff: 14.6 kJ je Gramm Sauerstoff, nahe bei den 14.0 kJ, mit denen Kaiser (1996) rechnete. Der Haufen dieser Seite gibt höchstens 446 W ab und braucht dann 1.0 g Sauerstoff je Kilogramm organischer Masse in der Stunde, am unteren Ende dessen, was Haug in Kompost mass (unter 1 bis über 10 g).",
+        "heap": "Der Haufen ist ein runder Hügel. Wärme verliert er durch seine Oberfläche, erzeugt wird sie in seinem ganzen Inneren (Tom Richard, Cornell). Seine äussersten 15 cm bleiben so kühl wie die Luft; dort fressen die Mikroben nur langsam. Der Kern innen hat eine Temperatur.",
+        "loss": "Was der Kern verliert, wächst mit der Oberfläche A des Haufens und damit, wie viel wärmer er ist als die Luft. U fasst alles zusammen: den Dampf, die Luft, die durch den Haufen zieht, die Wärmeleitung durch den Rand. Keine gelesene Quelle nennt einen Wert für einen offenen Haufen; die Seite nimmt 1.5 W/(m²·K).",
+        "loss_numbers": "Ein Kubikmeter ist 0.78 m hoch und hat 3.84 m² Oberfläche; 53 % von ihm sind Kern. Ein halber Kubikmeter hat für jeden Kubikmeter 4.84 m², ein Viertel 6.09 m²: Je kleiner der Haufen, desto mehr Oberfläche hat er für sein Inneres.",
+        "turn": "Beim Umsetzen wird der Haufen durchmischt: Rand und Kern bekommen gleich viel vom übrigen Futter, und die Wärme des Kerns verteilt sich auf den ganzen Haufen; was in den Rand kommt, gibt sie an die Luft ab. So kühlt der Kern zuerst ab, hat aber frisches Futter.",
+        "turn_numbers": "Umgesetzt am Tag 21 kühlt der Kern dieser Seite von 52.0 auf 34.5 °C ab und wird noch einmal heiss, 58.3 °C am Tag 25. Statt 16.5 Tagen ist er 21.3 Tage über 55 °C, und nach zwölf Wochen sind 69 statt 61 % des Futters gefressen. Erst am Tag 60 umgesetzt, wird er nicht mehr 50 °C warm.",
+        "life": "Wo ein Komposthaufen mehr ist als das Modell: Nicht eine Sorte Mikroben arbeitet, sondern viele lösen einander ab, solche, die es mässig warm mögen, und solche, die die Hitze lieben (thermophile). Sie brauchen Sauerstoff: Ein zu dichter oder zu nasser Haufen erstickt, fault und riecht, und Umsetzen bringt auch Luft hinein. Ein echter Haufen verliert viel Wärme mit dem Dampf, umso mehr, je heisser er ist; darum bleiben grosse echte Haufen eher bei 60 bis 70 °C, wo die Seite vier Kubikmeter auf 74.9 °C bringt."
+      },
+      "computed": {
+        "system": "Das ganze Modell sind drei Differentialgleichungen erster Ordnung: für die Temperatur T des Kerns, sein Futter B_c und das Futter im Rand B_r. Die Wärmekapazität C des Kerns ist die seines Wassers und seiner Trockenmasse: 0.80 MJ/K für den Kern dieser Seite.",
+        "equations": "Der Kern wird wärmer um die Wärme, die die Mikroben machen, weniger dem Verlust durch die Oberfläche; das Futter im Kern schwindet mit der Rate bei der Temperatur des Kerns, das im Rand mit der Rate bei der Temperatur der Luft.",
+        "solved": "Weil f(T) die Gleichungen nichtlinear macht, rechnet die Seite in Zeitschritten: mit dem klassischen Runge-Kutta-Verfahren jede Stunde, zwölf Wochen lang, eine Probe alle sechs Stunden. Ein Umsetzen ist ein Sprung zwischen zwei Schritten. Zehnmal kleinere Schritte ändern die Temperatur um weniger als ein Millionstel Grad; dieselben Schritte rechnet der Browser.",
+        "left_out": "Weggelassen: der Sauerstoff (ein Haufen, dem die Luft ausgeht, wird langsamer, und Umsetzen bringt auch Luft); wie nass oder trocken der Haufen ist, ausser in seiner Wärmekapazität, und das Wasser, das als Dampf entweicht; dass der Verlust mit dem Dampf schneller wächst als die Temperatur; die vielen Arten von Mikroben mit eigenen Temperaturen; die schnell und langsam abbaubaren Teile des Futters; der Boden unter dem Haufen, Sonne und Regen; und dass es im Haufen nicht überall gleich warm ist."
+      },
+      "sweet": {
+        "trick": "Wärme entsteht im ganzen Haufen, verloren geht sie nur an seiner Oberfläche. Ein grosser Haufen hat hinter jedem Quadratmeter Oberfläche mehr Futter als ein kleiner und so mehr Wärme. Bis 55 °C heizt die Arbeit der Mikroben den Haufen immer schneller an; darüber werden sie langsamer, und bei 80 °C hören sie auf. So hält sich ein grosser Haufen von selbst knapp darunter, bis das Futter ausgeht.",
+        "numbers": "Im Bild treffen sich Gewinn und Verlust für einen Viertel Kubikmeter bei 44.1 °C, für einen bei 70.2 °C und für vier bei 75.5 °C. Der kleine Haufen frisst auf dem Weg dorthin sein Futter und erreicht nur 28.3 °C; der Haufen dieser Seite wird 68.4 °C heiss, nach 2.6 Tagen schon 50 °C, und bleibt 16.5 Tage über 55 °C."
+      },
+      "symbols": {
+        "B": "Futter, das noch da ist",
+        "t": "Zeit",
+        "k": "Anteil des Futters, den die Mikroben beim Optimum am Tag fressen",
+        "f": "Faktor der Temperatur, von null bis eins",
+        "T": "Temperatur des Kerns",
+        "Tcard": "die drei Kardinaltemperaturen: Minimum, Optimum, Maximum",
+        "P": "Wärme, die die Mikroben je Sekunde erzeugen",
+        "H": "Wärme je Kilogramm gefressenes Futter",
+        "Hc": "Brennwert von Traubenzucker",
+        "M": "Molmasse von Traubenzucker",
+        "L": "Wärme, die der Kern je Sekunde verliert",
+        "U": "Wärmeverlust je Quadratmeter und Kelvin",
+        "A": "Oberfläche des Haufens",
+        "Ta": "Temperatur der Luft",
+        "R": "Radius des Haufens",
+        "V": "Volumen des Haufens",
+        "Tturn": "Temperatur des Kerns nach dem Umsetzen",
+        "Vc": "Volumen des Kerns",
+        "Bcr": "Futter im Kern und im Rand vor dem Umsetzen",
+        "Bturn": "Futter im Kern nach dem Umsetzen",
+        "C": "Wärmekapazität des Kerns"
+      }
+    },
+    "checks": {
+      "cases": {
+        "compost": {
+          "cardinal": {
+            "title": "Drei Viertel Tempo bei 68.4 °C",
+            "setting": "Der Haufen dieser Seite: 1 m³ in Luft von 15 °C, die Hälfte der Trockenmasse Futter, frisch aufgesetzt.",
+            "reads": "Quiroz-Arita und Kollegen schreiben das Modell der Kardinaltemperaturen von Rosso und Kollegen als ihre Gleichung 2; Mason rechnete damit für Kompost mit 5, 59 und 85 °C und mit 5, 55 und 80 °C; Richard und Walker fanden seine Werte beim Kompostieren am beständigsten.",
+            "why": "Prüft den Faktor, mit dem die Seite die Mikroben am heissesten Punkt des Haufens arbeiten lässt: Rossos Formel von Hand bei 68.4 °C mit 5, 55 und 80 °C gibt 0.7461."
+          },
+          "oxygen": {
+            "title": "14.6 kJ je Gramm Sauerstoff",
+            "setting": "Der Haufen dieser Seite: 1 m³ in Luft von 15 °C, die Hälfte der Trockenmasse Futter, frisch aufgesetzt.",
+            "reads": "Chapman stellt zusammen, wie viel Wärme ein Gramm Sauerstoff beim Abbau freisetzt: 14.0 kJ bei Kaiser (1996), 15.94 kJ bei Zanoni und Mueller; ein Mol Traubenzucker braucht sechs Mol Sauerstoff. Wikipedia: Der Brennwert von Traubenzucker ist 2805 kJ/mol.",
+            "why": "Prüft die Wärme, die die Seite einem Kilogramm Futter gibt: 2805 kJ/mol über 6 · 32.0 g/mol sind 14.61 kJ je Gramm Sauerstoff, 4.4 % über Kaisers 14.0 kJ; erlaubt sind 15 %, so weit liegen die Werte bei Chapman auseinander."
+          },
+          "heatup": {
+            "title": "In 2.6 Tagen auf 50 °C",
+            "setting": "Der Haufen dieser Seite: 1 m³ in Luft von 15 °C, die Hälfte der Trockenmasse Futter, frisch aufgesetzt.",
+            "reads": "Cornell: Ein gut aufgesetzter Kompost wird in zwei bis drei Tagen 40 oder 50 °C warm; grosse Anlagen brauchen drei bis fünf Tage bis 60 bis 70 °C.",
+            "why": "Prüft, wie schnell der Haufen dieser Seite warm wird: 50 °C nach 2.60 Tagen, 3.9 % über der Mitte von zwei bis drei Tagen; erlaubt ist ein halber Tag. k und U sind dafür gewählt: Der Fall zeigt, dass sie es sind, und ist kein unabhängiger Test."
+          },
+          "hot": {
+            "title": "Am heissesten 68.4 °C",
+            "setting": "Der Haufen dieser Seite: 1 m³ in Luft von 15 °C, die Hälfte der Trockenmasse Futter, frisch aufgesetzt.",
+            "reads": "Wikipedia: Je nach Temperatur spricht man von Heissrotte, bei etwa 60 bis 70 °C. Cornell: Grosse Anlagen werden 60 bis 70 °C heiss.",
+            "why": "Prüft den heissesten Punkt des Haufens dieser Seite: 68.4 °C, 5.2 % über der Mitte von 60 bis 70 °C; erlaubt sind 7.7 %, die halbe Spanne. Das Modell verliert beim Erwärmen nicht mehr Dampf; grosse Haufen werden bei ihm heisser als 70 °C."
+          },
+          "course": {
+            "title": "Am dritten Tag 59.18 °C",
+            "setting": "Der Haufen dieser Seite: 1 m³ in Luft von 15 °C, die Hälfte der Trockenmasse Futter, frisch aufgesetzt.",
+            "reads": "Quiroz-Arita und Kollegen: Der Abbau ist eine Differentialgleichung erster Ordnung mit Faktoren für die Umgebung, der für die Temperatur nach Rosso. Mason: Am besten treffen Modelle die Temperatur, die das Futter in erster Ordnung abbauen, korrigiert für die Temperatur. Tom Richard: Der Verlust geht mit der Oberfläche, die Wärme mit dem Volumen.",
+            "why": "Prüft die Zeitschritte der Seite: Die Gleichungen von Hand mit dem Runge-Kutta-Verfahren alle sechs Minuten geben am dritten Tag 59.18 °C, die Seite mit Schritten von einer Stunde dasselbe bis auf 2·10⁻⁸.",
+            "step": "Keine Quelle schreibt die Wärmebilanz des Haufens so. Der Kern gewinnt die Wärme H·k·f(T)·B des gefressenen Futters und verliert U·A·(T − T_a) durch die Oberfläche; seine Wärmekapazität C macht daraus die Änderung seiner Temperatur."
+          },
+          "balance": {
+            "title": "942 MJ in zwölf Wochen",
+            "setting": "Der Haufen dieser Seite: 1 m³ in Luft von 15 °C, die Hälfte der Trockenmasse Futter, frisch aufgesetzt.",
+            "reads": "Mason: Die Modelle leiten die Wärme mit Wärmefaktoren aus dem Abbau ab. Wikipedia: Der Brennwert von Traubenzucker ist 2805 kJ/mol. Tom Richard: Der Verlust geht mit der Oberfläche.",
+            "why": "Prüft, dass die Seite keine Wärme verliert oder erfindet: Was das gefressene Futter freisetzt, 942 MJ, ist von Hand gerechnet, was durch die Oberfläche ging, was der Kern noch über der Lufttemperatur hält und was der Rand freigab; beide stimmen bis auf ein Milliardstel.",
+            "step": "Keine Quelle rechnet diese Bilanz. Sie folgt aus der Erhaltung der Energie: Die Wärme H je Kilogramm des gefressenen Futters geht entweder durch die Oberfläche hinaus, bleibt im Kern oder wird im Rand frei, der die Temperatur der Luft hat."
+          }
+        }
+      },
+      "symbols": {
+        "compost_f": "Faktor der Temperatur nach Rosso",
+        "compost_T": "Temperatur",
+        "compost_Tcard": "Kardinaltemperaturen: 5, 55 und 80 °C",
+        "compost_q": "Wärme je Gramm Sauerstoff",
+        "compost_Hc": "Brennwert von Traubenzucker, 2805 kJ/mol",
+        "compost_MO2": "Molmasse von Sauerstoff",
+        "compost_t50": "Tage bis 50 °C",
+        "compost_Tpeak": "höchste Temperatur des Kerns",
+        "compost_C": "Wärmekapazität des Kerns",
+        "compost_Tta": "Temperatur des Kerns und der Luft",
+        "compost_t": "Zeit",
+        "compost_H": "Wärme je Kilogramm Futter",
+        "compost_k": "Rate beim Optimum",
+        "compost_B": "Futter im Kern",
+        "compost_U": "Wärmeverlust je Quadratmeter und Kelvin",
+        "compost_A": "Oberfläche des Haufens",
+        "compost_Q": "frei gewordene Wärme",
+        "compost_Br": "Futter im Rand zu Beginn"
+      }
+    }
+  }
+}

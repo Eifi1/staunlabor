@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "lithium": {
+      "at": {
+        "charge": "Im Akku eines Telefons liegen zwei Stoffe aus feinen Schichten nebeneinander: Kobaltoxid und Graphit. Beide haben zwischen ihren Schichten Platz für Lithium. Hängt das Telefon am Ladegerät, wandert Lithium vom einen in den anderen.",
+        "use": "Ist das Telefon in Gebrauch, wandert es zurück. Für jedes Lithium-Ion, das innen hinübergeht, läuft aussen ein Elektron durch den Draht: Das ist der Strom, von dem das Telefon lebt.",
+        "slow": "Geladen wird zuerst schnell und gegen Ende immer langsamer. Hier lassen Sie eine solche Zelle laden und wieder leer werden, zehn Minuten in jeder Sekunde."
+      },
+      "view_scene": "Die Zelle im Schnitt: links Schichten aus Kobaltoxid, rechts aus Graphit, dazwischen Lithium-Ionen, darüber der Draht mit den Elektronen",
+      "view_chart": "Spannung und Strom während des ganzen Ladens oder Brauchens",
+      "view_trick": "Wie viel Lithium nach bis zu tausend Runden noch mitmacht, für drei verschiedene Verluste",
+      "scene": {
+        "cobalt": "Kobaltoxid",
+        "electrolyte": "Elektrolyt",
+        "graphite": "Graphit",
+        "charge": "Ladegerät",
+        "use": "Telefon"
+      },
+      "chart": {
+        "volts": "Spannung (V)",
+        "amps": "Strom (A)",
+        "limit": "Grenze {{v}} V",
+        "time": "Zeit ({{unit}})",
+        "caption": "Oben die Spannung, unten der Strom; der senkrechte Strich ist der Augenblick jetzt. Beim Laden bleibt der Strom gleich, bis die Spannung an ihrer Grenze steht, dann fällt er. Senkrecht gestrichelt: 80 % sind erreicht."
+      },
+      "trick": {
+        "lost": "{{n}} von {{all}} je Runde",
+        "rounds": "Runden aus Laden und Brauchen",
+        "caption": "Was vom wandernden Lithium noch mitmacht, wenn in jeder Runde derselbe Anteil ausbleibt. In diesem Modell sinkt damit auch, was der Akku fasst."
+      },
+      "play": {
+        "title": "Hinüber und zurück",
+        "hint": "Lassen Sie den Akku laden und dann leer werden. Am Ende schickt der Startknopf das Lithium wieder zurück. Ändern Sie Strom oder Widerstand, geht es vom jetzigen Ladestand aus weiter.",
+        "mode": "Der Akku wird",
+        "modes": {
+          "charge": "geladen",
+          "use": "gebraucht"
+        },
+        "current": "Strom",
+        "current_hint": "Beim Laden, was das Ladegerät höchstens liefert, beim Brauchen, was das Telefon zieht. Die Zelle fasst 4 Amperestunden: 4 A füllen sie rechnerisch in einer Stunde.",
+        "resistance": "Widerstand der Zelle",
+        "resistance_hint": "Alles, was den Strom in der Zelle bremst, in einer Zahl. Die Marke, 50 mΩ, ist angenommen. Mit dem Alter steigt der Widerstand.",
+        "caption": "Punkte mit Plus: Lithium-Ionen. Punkte mit Minus auf dem Draht: Elektronen. Zwanzig Ionen stehen für alle, die wandern; die anderen bleiben im Kobaltoxid.",
+        "level_tile": "Ladestand",
+        "lithium_tile": "Lithium hinübergewandert",
+        "ions_tile": "Ionen pro Sekunde",
+        "volts_tile": "Spannung aussen",
+        "rest_tile": "Spannung in Ruhe",
+        "eighty_tile": "80 % nach",
+        "eighty_use": "nur beim Laden",
+        "eighty_above": "schon darüber",
+        "end_tile": "Zu Ende nach",
+        "stored_tile": "Energie, wenn am vollsten",
+        "status": {
+          "steady": "Das Ladegerät drückt {{i}} A in die Zelle, das Lithium wandert in den Graphit. Nach {{limit}} min steht die Spannung an ihrer Grenze.",
+          "held": "Die Spannung steht an der Grenze von {{max}} V. Je voller die Zelle, desto weniger Strom fliesst noch: Fertig nach {{end}} min.",
+          "full": "Geladen: {{level}} %. Der Startknopf schickt das Lithium zurück.",
+          "use": "Das Lithium wandert zurück ins Kobaltoxid und treibt {{i}} A durch das Telefon. Nach {{end}} min ist Schluss.",
+          "empty": "Leer: Alles Lithium, das wandern kann, ist zurück im Kobaltoxid. Der Startknopf lädt wieder.",
+          "low": "Das Telefon schaltet ab, obwohl noch {{level}} % da sind: Bei {{i}} A fällt die Spannung an diesem Widerstand unter {{low}} V."
+        }
+      },
+      "model": {
+        "intro": "Beim Laden wandert Lithium. Rund ein Gramm davon zieht in der gezeigten Zelle als Ionen vom Kobaltoxid in den Graphit, und ebenso viele Elektronen schickt das Ladegerät aussen herum. Freiwillig ginge es nicht: Im Graphit ist das Lithium schlechter aufgehoben. Darum kehrt es beim Brauchen von selbst zurück und gibt die Energie wieder her. Die beiden Schichtstoffe bleiben dabei im Grunde, was sie sind.",
+        "history": "1980 zeigte John Goodenough, dass Kobaltoxid mit eingelagertem Lithium bis zu vier Volt liefern kann. 1985 baute Akira Yoshino damit die erste marktfähige Lithium-Ionen-Batterie, mit einem Kohlenstoff auf der anderen Seite statt reaktivem Lithium-Metall. Zusammen mit Stanley Whittingham erhielten sie 2019 den Nobelpreis für Chemie.",
+        "shelves": "Laden, von links nach rechts gelesen: Das Kobaltoxid gibt die Hälfte seines Lithiums als Ionen und Elektronen ab. Im Graphit findet je ein Ion mit einem Elektron zwischen sechs Kohlenstoffatomen Platz. Beim Brauchen läuft beides rückwärts.",
+        "shelves_note": "Im Elektrolyten, der Flüssigkeit dazwischen, kommen nur die Ionen voran, im Draht nur die Elektronen. Weil das Lithium zwischen den beiden Seiten hin und her schaukelt, heissen solche Akkus auf Englisch auch «rocking-chair batteries».",
+        "faraday": "Zu jedem Elektron im Draht gehört ein Lithium-Ion im Akku. Aus der Ladung folgt so, wie viel Lithium hinübergeht.",
+        "faraday_numbers": "Für die 4 Amperestunden der gezeigten Zelle, 14 400 Coulomb, sind das 1.04 g Lithium oder 9.0 · 10²² Ionen. Bei 4 A wechseln in jeder Sekunde 2.5 · 10¹⁹ Ionen die Seite.",
+        "gram": "Wie viel ein Gramm eines Stoffes aufnehmen kann, hängt daran, wie viel Gramm auf ein Mol Lithium kommen. Die 3.6 rechnet Coulomb in Milliamperestunden um.",
+        "gram_numbers": "Graphit braucht sechs Kohlenstoffatome je Ion, 72.1 g/mol: 372 mAh pro Gramm. Kobaltoxid brächte mit 97.87 g/mol 274 mAh pro Gramm, doch nur rund die Hälfte des Lithiums geht in der Praxis heraus, bei höherer Spannung leidet das Gefüge. Die Zelle braucht deshalb 29 g Kobaltoxid und 13 g Graphit, um ein Gramm Lithium schaukeln zu lassen.",
+        "volts": "In Ruhe ist die Spannung der Unterschied zwischen den beiden Seiten. Fliesst Strom, kommt der Widerstand dazu: beim Laden obendrauf, beim Brauchen geht er ab.",
+        "volts_numbers": "In diesem Modell steigt die Spannung in Ruhe von 3.27 V leer auf 4.10 V voll. Voll gibt die Zelle höchstens 15.1 Wh her. Auf die beiden Stoffe allein gerechnet wären das 361 Wh pro Kilogramm; ganze Zellen mit Hülle, Folien und Elektrolyt bringen es auf 160 bis 300.",
+        "charger": "Das Ladegerät liefert seinen Strom, bis die Spannung an der Grenze steht. Danach hält es die Spannung, und es fliesst nur noch, was der Rest des Unterschieds durch den Widerstand treibt.",
+        "charger_numbers": "Mit 4 A und 50 mΩ ist die Zelle von 10 auf 80 % nach 42 Minuten. Für den Rest braucht sie weitere 50. Doppelter Strom halbiert die Zeit nicht: Mit 8 A sind es 25 Minuten bis 80 % und 65 bis zum Schluss. Mit doppeltem Widerstand steht die Spannung schon nach 15 Minuten an der Grenze, und es dauert 130 Minuten."
+      },
+      "computed": {
+        "cell": "Gerechnet wird eine Zelle von 4 Amperestunden mit Kobaltoxid und Graphit. Angenommen sind ihre Grösse, ihr Widerstand, wie voll die Plätze an den beiden Enden sind, und die 3 V, bei denen das Telefon abschaltet. Die Spannungsgrenze von 4.1 V gehört zu der Zelle, aus der die Kurven stammen; viele Zellen gehen bis 4.2 V.",
+        "level": "Der Ladestand steigt oder fällt mit dem Strom. Mit ihm leeren sich die Plätze im Kobaltoxid von 95 auf 45 %, und die im Graphit füllen sich von 2 auf 87 %.",
+        "fits": "Die beiden Spannungen U₊ und U₋ sind Kurven, die an Messungen angepasst wurden. Sie stammen aus dem Programm Dualfoil von John Newman und stehen im Parametersatz «Marquis2019» des offenen Programms PyBaMM.",
+        "solved": "Solange der Strom gleich bleibt, ist der Verlauf eine Gerade. An der Spannungsgrenze rechnet die Seite in Schritten von 10 Sekunden nach Runge und Kutta, bis noch 3 % des ersten Stroms fliessen. Beim Brauchen ist Schluss, wenn die Zelle leer ist oder ihre Spannung unter 3 V fällt.",
+        "left_out": "Ein einziger Widerstand steht hier für alles. In Wirklichkeit braucht das Lithium Zeit, um sich in den Körnern und im Elektrolyten zu verteilen; eine echte Zelle kommt darum früher an die Grenze. Auch Kälte, Wärme, das Altern und die Steuerung im Telefon fehlen. Die Zeiten sind die des Modells, nicht die Ihres Telefons."
+      },
+      "sweet": {
+        "trick": "Das Kunststück ist nicht das Laden, sondern die Rückkehr. Fast jedes Ion muss in jeder Runde wieder heimfinden, über Jahre. Bleibt jedes Mal derselbe kleine Anteil aus, summiert sich das.",
+        "rounds": "Nach jeder Runde ist noch derselbe Bruchteil dabei wie nach der Runde davor, und die Bruchteile vervielfachen sich.",
+        "numbers": "Laut Wikipedia verlieren Lithium-Ionen-Akkus bei 25 °C in 1000 bis 2000 Runden etwa 20 %. Auf 1000 Runden gleichmässig verteilt wären das 2.2 von 10 000 Ionen je Runde. Wäre es eines von tausend, blieben nach 1000 Runden 37 %; bei einem von hundert wären es schon nach 100 Runden 37 %. Ein Teil des Lithiums bleibt zum Beispiel in einer dünnen Schicht hängen, die sich auf dem Graphit bildet."
+      },
+      "symbols": {
+        "LCO": "Lithium-Kobaltoxid, alle Plätze besetzt",
+        "Li": "Lithium-Ion",
+        "e": "Elektron",
+        "LiC6": "Graphit, alle Plätze besetzt",
+        "m": "Masse des Lithiums, das hinübergeht",
+        "Q": "Ladung; für die volle Zelle 14 400 C",
+        "M": "Masse von einem Mol Lithium, 6.94 g",
+        "F": "Faraday-Konstante, 96 485 C/mol: die Ladung von einem Mol Elektronen",
+        "q": "Ladung, die ein Gramm des Stoffes aufnimmt",
+        "Mf": "Masse des Stoffes, die auf ein Mol Lithium kommt",
+        "V": "Spannung an den Anschlüssen",
+        "U": "Spannung in Ruhe, ohne Strom",
+        "Up": "Spannung des Kobaltoxids gegen Lithium-Metall",
+        "Un": "Spannung des Graphits gegen Lithium-Metall",
+        "I": "Strom",
+        "R": "Widerstand der Zelle",
+        "IL": "Strom, den das Ladegerät höchstens liefert",
+        "Vmax": "Spannungsgrenze, hier 4.1 V",
+        "z": "Ladestand, von 0 bis 1",
+        "t": "Zeit",
+        "y": "besetzter Anteil der Plätze im Kobaltoxid",
+        "x": "besetzter Anteil der Plätze im Graphit",
+        "cN": "Anteil, der nach N Runden noch mitmacht",
+        "eps": "Anteil, der in jeder Runde ausbleibt",
+        "N": "Zahl der Runden"
+      }
+    },
+    "checks": {
+      "cases": {
+        "lithium": {
+          "graphite": {
+            "title": "Ein Gramm Graphit: 372 mAh",
+            "setting": "Ohne Einstellung: eine Zahl aus der Formel des Stoffes.",
+            "reads": "Wikipedia: Graphit voll Lithium, LiC₆, hat eine theoretische Kapazität von 372 mAh/g.",
+            "why": "Prüft Faradays Gesetz und die sechs Kohlenstoffatome je Ion: 96 485 / (3.6 · 72.066) = 371.9 mAh/g."
+          },
+          "cobalt": {
+            "title": "Ein Gramm Kobaltoxid: rund 140 mAh",
+            "setting": "Die leere Zelle der Seite am Ladegerät.",
+            "reads": "Li und Mitautoren (2025): theoretisch 274 mAh/g, in der Praxis, bei rund 4.2 V, 140 mAh/g.",
+            "why": "Prüft, dass in der Zelle die Hälfte des Lithiums wandert: 4000 mAh auf 29.2 g sind 136.9 mAh/g, 2.2 % unter dem gerundeten Wert der Quelle; erlaubt sind 3 %."
+          },
+          "gram": {
+            "title": "Ein Gramm Lithium: 13 901 C",
+            "setting": "Ohne Einstellung: gilt für jede Zelle.",
+            "reads": "Wikipedia: Jedes Gramm Lithium steht für Faradays Konstante geteilt durch 6.941, also 13 901 Coulomb.",
+            "why": "Prüft, wie viel Lithium die Seite zu einer Ladung angibt. Sie rechnet mit 6.94 g/mol und kommt auf 13 903 C."
+          },
+          "rest": {
+            "title": "Halb voll in Ruhe: 3.728 V",
+            "setting": "Die Zelle bei 50 %: 70 % der Plätze im Kobaltoxid und 44.5 % im Graphit besetzt.",
+            "reads": "PyBaMM, Parametersatz «Marquis2019»: die angepassten Kurven für Kobaltoxid und Graphit.",
+            "why": "Prüft die beiden Kurven, Glied für Glied ein zweites Mal hingeschrieben: 3.939 V − 0.211 V."
+          },
+          "three_percent": {
+            "title": "Schluss bei 3 % des Stroms",
+            "setting": "Das Laden der Seite: 4 A, 50 mΩ, von 10 % an.",
+            "reads": "Wikipedia: Üblicherweise wird das Laden bei 3 % des anfänglichen Ladestroms beendet.",
+            "why": "Prüft den Strom unmittelbar vor dem Ende: 0.12 A von 4 A."
+          },
+          "whole_charge": {
+            "title": "Einmal laden: 5499 s",
+            "setting": "Das Laden der Seite: 4 A, 50 mΩ, von 10 % an.",
+            "reads": "Wikipedia: erst gleicher Strom bei steigender Spannung, dann gleiche Spannung bei fallendem Strom, bis zu einem kleinsten Strom.",
+            "why": "Prüft die Zeitschritte der Seite gegen eine Summe über den Ladestand: 42.1 min bei gleichem Strom und 49.6 min an der Spannungsgrenze.",
+            "step": "Keine Quelle nennt diese Zeit. An der Grenze ist I = (V_max − U)/R, und dz/dt = I/Q; nach der Zeit aufgelöst ergibt das dt = R·Q/(V_max − U)·dz, über den Ladestand aufsummiert."
+          }
+        }
+      },
+      "symbols": {
+        "lithium_Iend": "Strom, bei dem das Laden endet",
+        "lithium_z012": "Ladestand am Anfang, an der Spannungsgrenze und am Ende",
+        "lithium_q": "Ladung, die ein Gramm des Stoffes aufnimmt",
+        "lithium_F": "Faraday-Konstante, 96 485 C/mol: die Ladung von einem Mol Elektronen",
+        "lithium_Mf": "Masse des Stoffes, die auf ein Mol Lithium kommt",
+        "lithium_Q": "Ladung",
+        "lithium_m": "Masse des Lithiums, das hinübergeht",
+        "lithium_M": "Masse von einem Mol Lithium, 6.94 g",
+        "lithium_U": "Spannung in Ruhe, ohne Strom",
+        "lithium_Up": "Spannung des Kobaltoxids gegen Lithium-Metall",
+        "lithium_Un": "Spannung des Graphits gegen Lithium-Metall",
+        "lithium_IL": "Strom, den das Ladegerät höchstens liefert",
+        "lithium_t": "Zeit",
+        "lithium_R": "Widerstand der Zelle",
+        "lithium_Vmax": "Spannungsgrenze, hier 4.1 V"
+      }
+    }
+  }
+}

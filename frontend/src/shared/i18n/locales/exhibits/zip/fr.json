@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "zip": {
+      "at": {
+        "slips": "Un poème est posé sur la table, où bien des choses figurent deux fois. Vous découpez chaque répétition et mettez à sa place un billet : reculer de tant, recopier tant de caractères.",
+        "back": "Qui suit les billets du début à la fin retrouve le poème, caractère par caractère. Rien ne manque ; simplement, plus rien n’y figure deux fois.",
+        "history": "Abraham Lempel et Jacob Ziv ont décrit de tels renvois en 1977, David Huffman les mots les plus courts pour ce qui est fréquent en 1952. Phil Katz a réuni les deux pour son programme PKZIP. La méthode s’appelle Deflate ; elle est à l’œuvre dans les fichiers zip et les images PNG."
+      },
+      "view_text": "Le texte, caractère par caractère : ce qu’un renvoi recopie est teinté, l’endroit d’où il copie est encadré en tirets",
+      "view_sizes": "Le texte et son fichier : les octets tel quel, avec les mots courts seuls, avec les renvois seuls, avec les deux",
+      "view_again": "Le fichier, compressé une à cinq fois",
+      "view_course": "Les octets du fichier en fonction des octets de texte lus",
+      "text": {
+        "caption": "Teinté : recopié par un renvoi ; une barre marque le début de chaque copie. Soutenu : le renvoi choisi. Tirets : l’endroit d’où il copie. « ␣ » est l’espace."
+      },
+      "file": {
+        "title": "Ce qui figure dans le fichier :",
+        "pointer": "Renvoi : reculer de {{back}} octets, recopier {{length}} octets",
+        "caption": "« ←5 ×18 » veut dire : reculer de 5 octets et recopier 18 octets à partir de là. Un appui montre l’endroit dans le texte. Une lettre comme é a deux octets ; si un renvoi la coupe en deux, l’octet isolé figure en hexadécimal entre ‹ ›.",
+        "back": "Décompressé à partir des bits du fichier :"
+      },
+      "sizes": {
+        "raw": "tel quel : {{n}} octets",
+        "words": "mots courts seuls : {{n}} octets",
+        "pointers": "renvois seuls : {{n}} octets",
+        "packed": "compressé : {{n}} octets",
+        "caption": "Chaque barre est aussi longue que ses octets. « Mots courts seuls » comprend la table des mots. Soutenu dans la barre du bas : la table, si le fichier a besoin de la sienne. L’enveloppe d’un fichier zip, avec nom et date, s’ajouterait à chaque fois."
+      },
+      "course": {
+        "axis_file": "octets dans le fichier",
+        "axis_text": "octets de texte lus",
+        "caption": "Trait plein : le fichier du texte ci-dessus. Il commence par sa table, s’il en a une. Tirets : le texte tel quel, un octet pour un octet."
+      },
+      "play": {
+        "title": "Un texte et son fichier",
+        "hint": "Écrivez un texte avec des répétitions ou choisissez-en un tout prêt. Lancé, il se recompose à partir du fichier ; « +1 » lit un morceau.",
+        "empty_again": "Vider",
+        "step": "Lire un morceau",
+        "source": "Ce qui est compressé",
+        "text": "Texte",
+        "text_hint": "Au plus {{most}} caractères. Ce que vous écrivez reste dans votre navigateur, ni enregistré ni envoyé.",
+        "back": "Portée d’un renvoi vers l’arrière",
+        "back_hint": "Tout à gauche, il n’y a pas de renvois. Deflate permet jusqu’à 32 768 octets.",
+        "bytes": "octets",
+        "packed_tile": "Compressé",
+        "bits_note": "{{bits}} bits",
+        "share_tile": "Part du texte",
+        "pointers_tile": "Renvois",
+        "copied_note": "recopient {{n}} octets",
+        "plain_tile": "Écrit en toutes lettres",
+        "sample": "Le ruisseau saute par-dessus la première pierre, le ruisseau saute par-dessus la deuxième pierre, le ruisseau saute par-dessus la troisième pierre, et sous la dernière pierre dort un poisson.",
+        "status": {
+          "empty": "Écrivez un texte à compresser.",
+          "start": "Il n’y a encore rien ici, seulement le fichier de {{n}} octets. On va maintenant le lire.",
+          "pointer": "Morceau {{i}} sur {{all}} : reculer de {{back}} octets et recopier {{length}} octets à partir de là.",
+          "letter": "Morceau {{i}} sur {{all}} : « {{a}} » figure dans le fichier même.",
+          "shorter": "{{raw}} octets tiennent en {{packed}}. Une fois décompressé, le texte est de nouveau le même.",
+          "longer": "Ce texte s’allonge : {{packed}} octets au lieu de {{raw}}. Il y a trop peu à économiser.",
+          "same": "Rien de gagné ici : {{packed}} octets avant comme après."
+        }
+      },
+      "sources": {
+        "text": "Votre propre texte",
+        "blah": "Blah blah blah",
+        "run": "La lettre a, 300 fois",
+        "letters": "120 lettres tirées au sort"
+      },
+      "credits": {
+        "blah": "L’exemple de l’explication de Deflate par Antaeus Feldspar (1997).",
+        "run": "Un a, puis deux renvois au caractère précédent : un renvoi recopie au plus 258 octets.",
+        "letters": "Chacune des 26 lettres avec la même probabilité, tirées une fois. Rien ne se répète ; on n’économise que parce que 26 lettres n’ont pas besoin de 8 bits."
+      },
+      "again": {
+        "title": "Et encore une fois ?",
+        "hint": "Le fichier compressé est compressé à nouveau, cinq fois de suite.",
+        "raw": "le texte : {{n}} octets",
+        "once": "compressé une fois : {{n}} octets",
+        "times": "compressé {{k}} fois : {{n}} octets",
+        "caption": "Chaque barre est le fichier de la barre du dessus, compressé une fois de plus.",
+        "first": "La première compression fait passer {{raw}} octets à {{once}}. Ensuite, il ne raccourcit plus ; après la cinquième fois, il y en a {{last}}.",
+        "later": "Ici, recommencer aide aussi : compressé une fois, il y a {{once}} octets ; {{k}} fois, {{least}}. En cinq fois, on ne descend pas plus bas. C’est l’exception.",
+        "never": "Aucune compression ne raccourcit ce texte : {{raw}} octets, après la cinquième fois {{last}}.",
+        "rare": "De tous les fichiers de {{raw}} octets, une méthode peut en raccourcir de {{saved}} octets moins d’un sur 10{{power}}, quelle que soit la méthode. Un texte avec des répétitions est l’un de ces rares.",
+        "rare_none": "De tous les fichiers d’une même longueur, une méthode peut en raccourcir d’un octet moins d’un sur 255, quelle que soit la méthode. Avec Deflate, celui-ci n’en fait pas partie."
+      },
+      "model": {
+        "intro": "Le fichier est une suite de bits. On y trouve des caractères écrits en toutes lettres et des renvois. Les uns et les autres sont des mots de code, et aucun n’est le début d’un autre ; il ne faut donc pas de blancs.",
+        "pointer": "Un renvoi coûte les bits de deux mots de code, un pour la longueur et un pour la distance, et quelques bits de plus qui précisent laquelle dans un groupe de longueurs ou de distances.",
+        "pointer_numbers": "Dans « Blah blah blah blah blah! », le renvoi coûte 7 + 1 + 5 + 1 = 14 bits. Il remplace 18 caractères, qui prendraient 144 bits. Et il empiète sur lui-même : 5 en arrière, 18 de long. Pendant la copie, ce dont on a besoin ensuite est toujours déjà là.",
+        "words": "La deuxième astuce : ce qui est fréquent reçoit des mots courts. Deflate a pour cela une table fixe, ou en construit une propre au texte, d’après Huffman. Comment naît son arbre, la page « Combien y a-t-il dans un message ? » le montre. La table propre doit aussi entrer dans le fichier ; pour des textes courts, elle coûte souvent plus qu’elle n’économise.",
+        "file": "Le fichier entier : 3 bits disent comment il est écrit, puis viennent la table, s’il a la sienne, tous les morceaux et un mot pour la fin.",
+        "file_numbers": "Dans la table fixe, un caractère courant coûte 8 bits et la fin 7. « Blah blah blah blah blah! » prend 3 + 7 · 8 + 14 + 7 = 80 bits, soit 10 octets au lieu de 25.",
+        "counting": "Aucune méthode ne raccourcit tout. Il y a 256ⁿ fichiers de n octets, mais bien moins qui soient plus courts de k octets. D’un fichier court, on ne peut tirer qu’un seul fichier long ; presque tous doivent donc repartir les mains vides.",
+        "counting_numbers": "Moins d’un fichier sur 255 peut être raccourci d’un octet, moins d’un sur 65 280 de deux. Les textes, les tableaux et les dessins font partie de ces rares parce que beaucoup s’y répète."
+      },
+      "symbols": {
+        "byte": "octets",
+        "b": "bits d’un renvoi",
+        "cL": "mot de code de la longueur",
+        "eL": "bits supplémentaires de la longueur",
+        "cD": "mot de code de la distance",
+        "eD": "bits supplémentaires de la distance",
+        "B": "bits du fichier entier",
+        "T": "bits de la table propre, sinon 0",
+        "bi": "bits du morceau i, caractère ou renvoi",
+        "m": "nombre de morceaux",
+        "E": "bits du mot de fin",
+        "n": "longueur du fichier",
+        "k": "plus court d’au moins autant",
+        "L": "longueur du renvoi",
+        "D": "distance vers l’arrière",
+        "F": "portée maximale d’un renvoi vers l’arrière",
+        "x": "l’octet à la place i du texte",
+        "l": "longueur possible",
+        "j": "compte les octets recopiés"
+      },
+      "computed": {
+        "system": "Il n’y a pas d’équation du mouvement à résoudre, seulement à chercher et à compter. À chaque place, la page cherche le plus long morceau qui figure déjà plus haut.",
+        "longest": "À la place i, on compte pour chaque distance les octets qui concordent. Le plus long morceau l’emporte, à égalité le plus proche ; à partir de 3 octets, il devient un renvoi.",
+        "text": "Puis la page écrit le fichier de plusieurs façons : avec la table fixe et avec la sienne, avec et sans renvois, et tel quel derrière un en-tête de 40 bits. La plus courte est retenue. Les bits sont de vrais bits : dans nos tests, la bibliothèque zlib les décompresse sans erreur.",
+        "left_out": "Laissés de côté : l’enveloppe du fichier zip avec nom, date et somme de contrôle ; la recherche plus habile des vrais programmes, dont les fichiers peuvent donc être un peu plus courts ; et les méthodes qui omettent quelque chose exprès, comme pour les images et les sons."
+      },
+      "sweet": {
+        "trick": "L’astuce : le fichier ne grandit que là où vient du nouveau. Là où le texte se répète, sa ligne est presque horizontale : dans la table fixe, un renvoi à la même distance ne coûte pas plus pour 10 caractères que pour 3.",
+        "again": "C’est pourquoi une deuxième fois n’aide le plus souvent pas. Presque plus rien ne figure deux fois dans le fichier, il a presque l’air tiré aux dés. Si on le compresse encore, il ne s’ajoute qu’un nouvel en-tête."
+      }
+    },
+    "checks": {
+      "cases": {
+        "zip": {
+          "blah": {
+            "title": "Blah blah : 18 caractères à partir de 5",
+            "setting": "Le texte « Blah blah blah blah blah! ».",
+            "reads": "Six caractères sont là, puis un renvoi : 5 en arrière, 18 de long (Feldspar).",
+            "why": "Vérifie la recherche du plus long morceau, même là où il empiète sur lui-même."
+          },
+          "file": {
+            "title": "Le même fichier : 80 bits",
+            "setting": "Le texte « Blah blah blah blah blah! ».",
+            "reads": "En-tête 3 bits, sept caractères de 8, renvoi 14, fin 7.",
+            "why": "Vérifie que chaque morceau coûte autant de bits que le dit la norme.",
+            "step": "D’après les tables de la RFC 1951 : la longueur 18 a le code 268 avec 7 bits et 1 supplémentaire, la distance 5 le code 4 avec 5 bits et 1 supplémentaire."
+          },
+          "run": {
+            "title": "300 fois a : 46 bits",
+            "setting": "Le texte de 300 lettres a.",
+            "reads": "En-tête 3, un a 8, renvoi de 258 octets 13, renvoi de 41 octets 15, fin 7.",
+            "why": "Vérifie la plus grande longueur qu’un renvoi puisse avoir et ce qui reste ensuite.",
+            "step": "La longueur 258 a son propre code de 8 bits, la longueur 41 le code 273 avec 7 bits et 3 supplémentaires ; la distance 1 coûte 5 bits les deux fois."
+          },
+          "longer": {
+            "title": "Trois lettres : 34 bits au lieu de 24",
+            "setting": "Le texte « xyz ».",
+            "reads": "En-tête 3, trois caractères de 8, fin 7 : le fichier a 5 octets, le texte 3.",
+            "why": "Vérifie que la page le montre quand compresser ne sert à rien.",
+            "step": "Sans répétition, il ne reste que des caractères. L’en-tête et la fin s’ajoutent toujours."
+          },
+          "rarity": {
+            "title": "15 octets de moins : un fichier sur 10³⁶",
+            "setting": "Le texte « Blah blah blah blah blah! », 25 octets, compressé 10.",
+            "reads": "Tous les fichiers de 25 octets divisés par tous ceux de 10 au plus, en puissance de dix.",
+            "why": "Vérifie ce qui est écrit à côté des barres de la deuxième carte. La page utilise une formule ; à la main, ce sont onze termes.",
+            "step": "Le principe des tiroirs : deux fichiers longs ne doivent pas donner le même court. Il peut donc y avoir au plus autant de fichiers raccourcissables qu’il y a de fichiers courts."
+          }
+        }
+      },
+      "symbols": {
+        "zip_L": "longueur du renvoi",
+        "zip_D": "distance vers l’arrière",
+        "zip_x": "l’octet à la place i",
+        "zip_B": "bits du fichier entier",
+        "zip_p": "puissance de dix : au plus un fichier sur 10 puissance x",
+        "zip_n": "octets du texte",
+        "zip_k": "plus court d’autant d’octets",
+        "zip_j": "compte les longueurs des fichiers courts"
+      }
+    }
+  }
+}

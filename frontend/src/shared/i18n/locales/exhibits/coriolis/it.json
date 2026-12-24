@@ -1,0 +1,113 @@
+{
+  "experiments": {
+    "coriolis": {
+      "at": {
+        "seats": "Una piattaforma rotonda gira lentamente; due persone siedono una di fronte all'altra sul bordo e si fanno rotolare una palla.",
+        "misses": "La palla devia e manca l'altro, anche se nessuno la spinge. A 6 giri al minuto un disco che scivola, lanciato dritto a 3 m/s, manca l'altro sedile di 86°; chi mira 50° avanti colpisce. Una palla che rotola ne richiede 43°."
+      },
+      "view": "La giostra dall'alto: i due sedili, la direzione del tiro tratteggiata e la traiettoria della palla",
+      "play": {
+        "title": "Mirare e tirare",
+        "hint": "Tiri una volta dritto verso l'altro sedile, poi passi a «Da fuori»: lì il disco va dritto.",
+        "sling_hint": "Oppure tiri indietro dal proprio sedile con il mouse o con il dito, come con una fionda: direzione e lunghezza danno la mira e la velocità, lasciare tira. Afferrare il bordo e spingere fa girare la giostra.",
+        "throw": "Tirare",
+        "aim_lead": "Mirare avanti",
+        "frame": "Vista",
+        "frames": {
+          "riding": "Girando insieme",
+          "outside": "Da fuori"
+        },
+        "body": "Che cosa si tira",
+        "bodies": {
+          "puck": "Disco che scivola",
+          "ball": "Palla che rotola"
+        },
+        "aim": "Mirare",
+        "aim_hint": "Quanto si mira accanto all'altro sedile, positivo in senso antiorario.",
+        "speed": "Velocità del tiro",
+        "rpm": "Rotazione della giostra",
+        "rpm_unit": "giri/min",
+        "rpm_hint": "Positivo: antiorario, visto dall'alto.",
+        "miss": "Mancato di",
+        "flight": "In volo",
+        "no_lead": "A questa velocità nessun tiro raggiunge l'altro sedile: si allontana girando troppo in fretta."
+      },
+      "model": {
+        "intro": "Visto da fuori, nessuna forza spinge il disco di lato. Lasciando la mano ha due velocità: il tiro e la velocità con cui il tiratore stesso viene portato in giro sul bordo.",
+        "puck": "Per questo, visto da fuori, va dritto – solo non dove il tiratore ha mirato.",
+        "riding": "Chi gira con la giostra vede la stessa traiettoria curva e la spiega con due forze apparenti che compaiono solo nel sistema rotante: la forza di Coriolis, di traverso al moto, e la forza centrifuga, verso l'esterno. Visto da fuori, non esiste nessuna delle due. Né una forza centripeta tira il disco verso l'interno: va dritto.",
+        "ball": "Una palla che rotola è ancora più strana: la piattaforma continua a girarle sotto, e l'attrito che la fa rotolare ne ruota la velocità di continuo – a 2/7 della rotazione della giostra. Vista da fuori, percorre un cerchio."
+      },
+      "symbols": {
+        "r0": "dove viene lasciata la palla",
+        "u": "il tiro, misurato sulla giostra",
+        "omega": "la rotazione della giostra",
+        "primed": "accelerazione, velocità e posizione come le misura chi gira",
+        "k": "quanto è difficile mettere in rotazione la palla: 2/5 per una sfera piena"
+      },
+      "sweet": {
+        "nobody": "Nessuno spinge la palla di lato. La curva nasce perché si gira insieme: mentre la palla è in viaggio, l'altro sedile va avanti. La stessa «forza» sulla Terra che ruota devia i venti che affluiscono verso una zona di bassa pressione e li fa girare intorno a essa.",
+        "ball": "E una palla che rotola non va dritta nemmeno vista da fuori: rotolando sulla piattaforma che gira, percorre un cerchio a 2/7 della rotazione della giostra."
+      },
+      "computed": {
+        "system": "Entrambe le traiettorie hanno una soluzione chiusa: il disco su una retta, la palla su un cerchio, entrambe viste da fuori e riportate indietro per chi gira. Dove la palla raggiunge di nuovo il bordo, e dove bisogna mirare per colpire, la pagina lo trova dimezzando. Il test confronta la traiettoria riportata del disco con un calcolo passo dopo passo con la forza di Coriolis e quella centrifuga."
+      },
+      "target": "Bersaglio"
+    },
+    "checks": {
+      "cases": {
+        "coriolis": {
+          "at_rest": {
+            "title": "Senza rotazione: il tiro come corda",
+            "setting": "La giostra è ferma (0 giri/min); il disco a 3 m/s, mirato 30° accanto all'altro sedile.",
+            "reads": "Il disco va dritto, dal proprio sedile lungo una corda fino al bordo. L'angolo al bordo tra corda e diametro è la metà dell'angolo al centro sullo stesso arco: il disco arriva 2 · 30° = 60° accanto all'altro sedile.",
+            "why": "Verifica in che verso gira la mira e dove la pagina trova il bordo: senza rotazione resta solo la geometria. La pagina trova il bordo dimezzando sessanta volte il tempo di volo; i due valori coincidono a meno di 10⁻⁹.",
+            "step": "Senza forze il disco va dritto (prima fonte). Il suo percorso e la linea verso l'altro sedile partono entrambi dal proprio sedile sul bordo; secondo Euclide l'angolo al centro, tra l'altro sedile e la fine del percorso, è il doppio (seconda fonte)."
+          },
+          "straight_puck": {
+            "title": "Il tiro dritto manca di 86°",
+            "setting": "6 giri/min, raggio 2 m; il disco a 3 m/s, mirato esattamente sull'altro sedile.",
+            "reads": "Visto da fuori il disco va dritto, con il tiro u e, di traverso, la velocità ΩR con cui il tiratore viene portato in giro. La sua corda è inclinata di δ rispetto al diametro e finisce 2δ prima dell'altro sedile, che nel frattempo è andato avanti di Ωt.",
+            "why": "Verifica entrambe le cose che deviano il tiro: il tiratore che gira con la giostra, δ = 22,7°, e la rotazione durante gli 1,13 s di volo. Insieme 86,3° in senso orario, come lo vede chi gira con la giostra.",
+            "step": "La prima fonte dà la velocità vista da fuori, v₀ = v + Ω × r: il tiro e, di traverso, ΩR, quindi tan δ = ΩR/u. Secondo Euclide la corda finisce 2δ prima dell'altro sedile ed è lunga 2R·cos δ, perché l'angolo inscritto in una semicirconferenza è retto; alla velocità √(u² + Ω²R²) il volo dura t. Chi gira con la giostra riporta indietro tutto di −Ωt (quarta fonte)."
+          },
+          "coriolis_push": {
+            "title": "La forza di Coriolis al rilascio",
+            "setting": "6 giri/min, raggio 2 m; il disco a 3 m/s dritto verso l'altro sedile, letto nel momento del tiro, girando con la giostra.",
+            "reads": "Chi gira con la giostra vede il disco accelerato di traverso al tiro, con 2Ωu: la forza di Coriolis per chilogrammo. Al momento del tiro la forza centrifuga punta verso l'esterno lungo la linea di tiro e di traverso non contribuisce nulla.",
+            "why": "Verifica il riportare indietro nella vista di chi gira con la giostra: 3,77 m/s² verso destra, come richiede una rotazione in senso antiorario. Letto sulla traiettoria della pagina come derivata seconda su tre passi di 1 ms; il metodo ha uno scarto di 7 · 10⁻⁷.",
+            "step": "La fonte dà l'equazione del moto in un sistema in rotazione uniforme; senza forze U = 0. Nel momento del tiro v′ è il tiro, perpendicolare a Ω, e r′ è il sedile, sulla linea di tiro: di traverso a essa resta solo 2Ωu."
+          },
+          "ball_turn": {
+            "title": "La palla che rotola gira a 2/7",
+            "setting": "6 giri/min, raggio 2 m; la palla che rotola, a 3 m/s dritta verso l'altro sedile, vista da fuori.",
+            "reads": "Rotolando, la palla deve tenere il passo con la piattaforma sotto di sé. L'attrito ne ruota così la velocità di continuo, con Ω/(1 + m r²/I), per una sfera piena 2/7 della rotazione: vista da fuori percorre un cerchio.",
+            "why": "Verifica il fattore del rotolamento: 10,29° al secondo invece dei 36° della giostra. Letto sulla direzione del primo e dell'ultimo tratto della traiettoria disegnata; su un cerchio ogni corda punta esattamente nella direzione che la palla ha a metà del suo arco."
+          },
+          "spiral": {
+            "title": "La spirale: un tiro che annulla la propria velocità",
+            "setting": "20 giri al minuto, raggio 2 m; il disco a 4.2 m/s, mirato 83° davanti all'altro sedile, visto girando con la giostra.",
+            "reads": "Il tiro punta quasi contro il moto del lanciatore: di traverso, u·sin α annulla quasi la velocità ΩR e resta u·cos α, con cui il disco, visto da fuori, attraversa lentamente il centro. La sua corda è lunga 2R·u·cos α/|v₀|, e a |v₀| il volo dura t.",
+            "why": "Verifica il tempo di volo quando il tiro annulla quasi la velocità del proprio sedile: 7.8 s, in cui la giostra compie 2.6 giri. Chi gira con essa vede una spirale che attraversa sei volte la linea tra i sedili.",
+            "step": "Visto da fuori, il disco va dritto (seconda fonte) con v₀ = u + Ω × r (prima fonte). Verso il centro avanza con u·cos α; la sua corda è inclinata di β rispetto al diametro, cos β = u·cos α/|v₀|, e per Euclide è lunga 2R·cos β, perché l'angolo in un semicerchio è retto. Divisa per |v₀| dà il tempo di volo t."
+          }
+        }
+      },
+      "symbols": {
+        "miss": "quanto accanto all'altro sedile arriva il tiro, positivo in senso antiorario",
+        "aim": "quanto si mira accanto all'altro sedile",
+        "lean": "inclinazione della traiettoria rispetto al diametro, vista da fuori",
+        "platform_rate": "la rotazione della giostra",
+        "platform_radius": "il raggio della giostra",
+        "throw": "velocità del tiro, misurata sulla giostra",
+        "flight": "tempo di volo fino al bordo",
+        "primed": "accelerazione, velocità e posizione come le misura chi gira",
+        "a_across": "accelerazione di traverso al tiro, come la misura chi gira",
+        "n_up": "la normale alla piattaforma, verso l'alto",
+        "heading_rate": "quanto velocemente ruota la direzione della palla, vista da fuori",
+        "speed_outside": "velocità del disco vista da fuori",
+        "platform_turns": "giri della giostra durante il volo"
+      }
+    }
+  }
+}

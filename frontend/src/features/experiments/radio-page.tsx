@@ -9,6 +9,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/radio";
 import { ExhibitFrame } from "./exhibit-frame";
 import { startsRunning, useRunning } from "./play";
 import { RunPauseButton, SoundSwitch } from "./play-controls";
@@ -74,6 +75,7 @@ export function RadioPage() {
   return (
     <ExhibitFrame
       exhibit="radio"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.radio.at.waves")}</p>

@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "hall": {
+      "at": {
+        "strip": "Durch einen dünnen Streifen fliesst Strom, von links nach rechts. An seiner oberen und seiner unteren Kante sitzt je ein Draht, beide führen zu einem Messgerät. Es zeigt null. Halten Sie einen Magneten an die Fläche, schlägt der Zeiger aus: Quer zum Strom ist eine Spannung entstanden, der Hall-Effekt.",
+        "play": "Vier Streifen liegen bereit, zwei aus Metall und zwei aus dem Halbleiter Germanium. Strom und Magnet sind bei allen gleich gerichtet, und doch schlägt der Zeiger bei zweien nach der anderen Seite aus. Welche sind es, und was läuft in ihnen?"
+      },
+      "view_scene": "Der Streifen von oben: die Ladungen darin, die geladenen Kanten, das Magnetfeld und das Messgerät von Kante zu Kante",
+      "view_chart": "Die Hall-Spannung über dem Magnetfeld für diesen Streifen und gestrichelt für den mit dem anderen Vorzeichen",
+      "view_kinds": "Zwei Streifen mit gleichem Strom: Positive Ladungen laufen nach rechts, negative nach links, beide werden zur oberen Kante geschoben",
+      "scene": {
+        "away": "Das Magnetfeld zeigt von Ihnen weg, ins Bild hinein (Kreuze)",
+        "towards": "Das Magnetfeld zeigt zu Ihnen, aus dem Bild heraus (Punkte)",
+        "none": "Kein Magnetfeld",
+        "electrons": "Elektronen laufen nach links, dem Strom entgegen",
+        "holes": "Löcher laufen nach rechts, mit dem Strom",
+        "current": "Strom",
+        "push_field": "schiebt das Magnetfeld",
+        "push_edge": "schieben die geladenen Kanten"
+      },
+      "chart": {
+        "up": "obere Kante gegen untere, in {{unit}}",
+        "along": "Magnetfeld in mT",
+        "copper": "Kupfer",
+        "zinc": "Zink",
+        "n_germanium": "n-Germanium",
+        "p_germanium": "p-Germanium",
+        "caption": "Kräftig: der eingelegte Streifen. Gestrichelt: der mit dem anderen Vorzeichen, bei gleichem Strom und gleicher Dicke. Der Ring steht beim eingestellten Magnetfeld."
+      },
+      "kinds": {
+        "positive": "Positive Ladungen",
+        "negative": "Negative Ladungen",
+        "current": "Strom",
+        "caption": "Gleicher Strom, gleiches Magnetfeld, ins Bild hinein. Der farbige Pfeil ist der Schub des Feldes: beide Male nach oben. Nur das Vorzeichen der Kanten unterscheidet sich."
+      },
+      "play": {
+        "title": "Den Magneten anlegen",
+        "hint": "Wechseln Sie den Streifen und schauen Sie auf den Zeiger. Wenden Sie dann den Magneten, und machen Sie den Streifen dünner.",
+        "caption": "Das Messgerät zeigt die obere Kante gegen die untere, sein Ausschlag gilt je Streifen und Dicke. Auf eine Ladung sind beide Schübe eingezeichnet, sie heben sich auf. Zahl und Tempo der Ladungen sind nicht die wirklichen.",
+        "turn": "Magnet wenden",
+        "strip": "Streifen",
+        "strips": {
+          "copper": "Kupfer",
+          "zinc": "Zink",
+          "n_germanium": "Germanium, n",
+          "p_germanium": "Germanium, p"
+        },
+        "field": "Magnetfeld",
+        "field_hint": "Über null zeigt das Feld von Ihnen weg, unter null zu Ihnen hin. Bei null ist der Magnet weg.",
+        "current": "Strom",
+        "current_hint": "Metall verträgt hier bis 20 A, Germanium bis 30 mA.",
+        "thickness": "Dicke des Streifens",
+        "thickness_hint": "Die Marke steht bei der Dicke, die es zu kaufen gibt. Dünner heisst: Dieselben Ampere drängen sich durch weniger Ladungen, und diese laufen schneller.",
+        "drift_tile": "Tempo der Ladungen",
+        "along_tile": "Einmal durch den Streifen",
+        "carriers_tile": "Bewegliche Ladungen",
+        "status": {
+          "none": "Ohne Magnetfeld laufen die Ladungen geradeaus. Beide Kanten sind gleich: {{u}}.",
+          "electrons_up": "Das Feld schiebt nach oben, und die obere Kante wird negativ: {{u}}. Also laufen hier negative Ladungen, dem Strom entgegen.",
+          "electrons_down": "Das Feld schiebt nach unten, und die obere Kante wird positiv: {{u}}. Unten sammeln sich also negative Ladungen, sie laufen dem Strom entgegen.",
+          "holes_up": "Das Feld schiebt nach oben, und die obere Kante wird positiv: {{u}}. Der Strom verhält sich also, als liefen positive Ladungen mit ihm.",
+          "holes_down": "Das Feld schiebt nach unten, und die obere Kante wird negativ: {{u}}. Unten sammelt sich also Positives, als liefen positive Ladungen mit dem Strom."
+        }
+      },
+      "model": {
+        "intro": "Ein Magnetfeld schiebt jede bewegte Ladung zur Seite, quer zu ihrem Weg und quer zum Feld. Im Streifen sammeln sich die Ladungen darum an einer Kante, und an der anderen fehlen sie. Die geladenen Kanten schieben zurück.",
+        "balance": "Es sammeln sich so viele, bis beide Schübe gleich stark sind: links der Schub der Kanten, rechts der des Magnetfelds. Danach laufen die Ladungen wieder geradeaus.",
+        "beam": "Ohne Kanten, frei im Glaskolben, biegt derselbe Schub den Weg der Elektronen zum Kreis:",
+        "current": "Der Strom ist die Ladung, die je Sekunde vorbeikommt: Anzahl mal Ladung mal Tempo mal Querschnitt.",
+        "voltage": "Setzt man das Tempo aus dem Strom ein, fällt die Breite heraus. Es bleiben Strom, Magnetfeld, Dicke und eine Zahl des Materials, der Hall-Koeffizient R. Er hat das Vorzeichen der Ladung.",
+        "few": "Je weniger Ladungen, desto schneller müssen sie für denselben Strom laufen, und desto grösser wird die Spannung. In 1 mm³ Kupfer tragen nach dieser Rechnung 1.2 · 10²⁰ Elektronen den Strom, in 1 mm³ des p-Germaniums nur 1.5 · 10¹² Löcher, rund 77 Millionen Mal weniger. Darum geben bei 250 mT 30 mA im Germanium 31 mV und 12 A in der Kupferfolie nur 9 µV.",
+        "holes": "Germanium lässt sich so herstellen, dass Elektronen übrig sind (n) oder fehlen (p). Wo eines fehlt, ist ein Loch. Rückt ein Nachbar hinein, ist das Loch eine Stelle weiter, in die andere Richtung. So wandern Löcher mit dem Strom. Dass ein Loch sich auch im Magnetfeld wie eine positive Ladung verhält, obwohl nur Elektronen da sind, erklärt erst die Quantenmechanik. Das gilt auch für Zink.",
+        "transistor": "Mit Löchern und Elektronen schalten auch Computer:",
+        "both": "Das Modell kennt je Streifen nur eine Sorte Ladung. In Zink laufen beide, und die Messung zeigt, was von beiden übrig bleibt. Erwärmt man p-Germanium genug, kippt sein Vorzeichen: Die Wärme macht immer mehr Elektronen frei, und weil sie beweglicher sind als die Löcher, überwiegen sie in der Messung, noch bevor sie gleich viele sind."
+      },
+      "computed": {
+        "system": "Es läuft keine Zeit. Die Spannung folgt direkt aus Strom, Feld, Dicke und Hall-Koeffizient; bis die Kanten geladen sind, vergeht ein Augenblick, den das Modell überspringt.",
+        "back": "Umgekehrt verrät die Spannung, was man nicht sehen kann: wie schnell die Ladungen laufen und wie viele es sind. In der Kupferfolie sind es bei 12 A 1.4 mm in der Sekunde, 24 s für 35 mm. Im p-Germanium sind es bei 30 mA 12.5 m in der Sekunde.",
+        "strips": "Die Zahlen für Germanium hat der Hersteller PHYWE an seinen Kristallen gemessen, die für Kupfer und Zink stehen in einer Tabelle der EPFL. Der Hersteller der Folien nennt 10 µV für Kupfer (bei 250 mT) und 7 µV für Zink (bei 300 mT); das Modell gibt 9.0 und 4.8 µV. Bei Metallen hängt der Wert von Quelle und Probe ab, das Vorzeichen nicht.",
+        "left_out": "Beim Kupfer kommen 1.4 Elektronen auf jedes Atom heraus. Auch dort ist das Bild von gleichen, freien Elektronen also nur ungefähr richtig. Weggelassen ist, was beim Messen stört: Sitzen die Drähte nicht genau gegenüber, zeigt das Gerät schon ohne Magnet etwas an, und warme Kontakte geben Spannungen, so gross wie die der Metalle."
+      },
+      "sweet": {
+        "trick": "Am Strom allein sieht man nicht, was läuft: Positive Ladungen nach rechts und negative nach links sind derselbe Strom. Das Magnetfeld schiebt beide zur selben Kante. Diese Kante nimmt das Vorzeichen dessen an, was da läuft, und das Messgerät zeigt es. In Kupfer ist es negativ: Dort laufen die Elektronen dem Strom entgegen.",
+        "history": "Edwin Hall fand die Spannung 1879 an einem Blatt Gold, achtzehn Jahre bevor das Elektron entdeckt wurde. Die Richtung des Stroms ist nur eine Abmachung, von Plus nach Minus. In den meisten Metallen laufen die Ladungen andersherum.",
+        "sensor": "Kennt man den Streifen, misst er umgekehrt das Magnetfeld. Solche Hall-Sensoren zählen die Umdrehungen von Rädern, etwa für das Antiblockiersystem im Auto, und merken in Telefonen, ob die Hülle mit ihrem kleinen Magneten zugeklappt ist. Meist sind sie aus Halbleitern: wenige Ladungen, viel Spannung.",
+        "inductor": "Ein Hall-Sensor misst auch ein ruhendes Feld. Eine Spule muss sich dafür bewegen:"
+      },
+      "symbols": {
+        "q": "Ladung eines Trägers, bei Elektronen negativ",
+        "E": "elektrisches Feld zwischen den Kanten",
+        "v": "Tempo der Ladungen längs des Streifens",
+        "B": "Magnetfeld",
+        "I": "Strom",
+        "n": "bewegliche Ladungen je Volumen",
+        "w": "Breite des Streifens",
+        "d": "Dicke des Streifens",
+        "U": "Hall-Spannung, von Kante zu Kante",
+        "R": "Hall-Koeffizient des Materials",
+        "e": "Ladung eines Elektrons ohne Vorzeichen, 1.602 · 10⁻¹⁹ C"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hall": {
+          "copper_foil": {
+            "title": "Kupferfolie: 10 µV",
+            "setting": "Kupfer, 18 µm dick, 12 A, 250 mT.",
+            "reads": "PHYWE, Anleitung zur Kupferfolie: Für 10 µV braucht es etwa 250 mT und etwa 12 A. Die Dicke steht dort als «18 mm», gemeint sind bei einer dünnen Folie Mikrometer.",
+            "why": "Prüft die Spannung und ihr Vorzeichen: −9.0 µV. Die Angaben des Herstellers sind rund, der Hall-Koeffizient stammt aus einer anderen Quelle; erlaubt sind 12 %."
+          },
+          "zinc_foil": {
+            "title": "Zinkfolie: 7 µV, andersherum",
+            "setting": "Zink, 25 µm dick, 12 A, 300 mT.",
+            "reads": "PHYWE, Anleitung zur Zinkfolie: Für 7 µV braucht es etwa 300 mT und 12 A; das Vorzeichen entspricht positiven Ladungen.",
+            "why": "Prüft vor allem das Vorzeichen. Die Seite gibt 4.8 µV: Der Hall-Koeffizient der EPFL-Tabelle ist um ein Drittel kleiner als der, den der Hersteller voraussetzt. Darum sind 35 % erlaubt."
+          },
+          "copper_carriers": {
+            "title": "Wie viele Elektronen im Kupfer?",
+            "setting": "Kupfer, wie es verkauft wird. Die Anzahl hängt nicht von Strom und Feld ab.",
+            "reads": "EPFL, Praktikumsanleitung H6: Aus R = −0.540 · 10⁻¹⁰ m³/C folgen 1.1 · 10²⁹ Ladungsträger je m³.",
+            "why": "Prüft den Weg vom Koeffizienten zur Anzahl: 1.156. Die Tabelle gibt nur zwei Ziffern, erlaubt sind 6 %."
+          },
+          "n_volts": {
+            "title": "n-Germanium: −43.2 mV",
+            "setting": "Germanium n, 1 mm dick, 30 mA, 300 mT.",
+            "reads": "PHYWE, Versuch P2530201: Je Tesla wächst die Spannung um 0.144 V, mit negativem Vorzeichen bei Elektronen.",
+            "why": "Prüft Einheiten und Vorzeichen bei 0.3 T. Der Koeffizient der Seite stammt aus derselben Messung, darum stimmt es genau."
+          },
+          "p_holes": {
+            "title": "p-Germanium: Wie viele Löcher?",
+            "setting": "Germanium p, wie es verkauft wird.",
+            "reads": "PHYWE, Versuch P2530101: 14.9 · 10²⁰ Löcher je m³.",
+            "why": "Prüft die Anzahl: 14.97. Die Quelle schneidet die Zahl ab, erlaubt sind 0.6 %."
+          },
+          "p_drift": {
+            "title": "p-Germanium: 12.5 m/s",
+            "setting": "Germanium p, 1 mm dick, 30 mA.",
+            "reads": "PHYWE, Versuch P2530101: Beweglichkeit 0.238 m²/(V·s), Widerstand 35.0 Ω auf 0.02 m. Wikipedia: Das Tempo ist Beweglichkeit mal elektrisches Feld.",
+            "why": "Prüft das Tempo auf einem anderen Weg, längs statt quer: 12.51 m/s. Die Beweglichkeit ist auf drei Ziffern gerundet, erlaubt sind 0.21 %.",
+            "step": "30 mA mal 35.0 Ω sind 1.05 V. Auf 0.02 m macht das 52.5 V/m, mal 0.238 m²/(V·s) ergibt 12.495 m/s."
+          }
+        }
+      },
+      "symbols": {
+        "hall_U": "Hall-Spannung, obere Kante gegen untere",
+        "hall_R": "Hall-Koeffizient",
+        "hall_I": "Strom",
+        "hall_B": "Magnetfeld",
+        "hall_d": "Dicke des Streifens",
+        "hall_n": "bewegliche Ladungen je Volumen",
+        "hall_e": "Ladung eines Elektrons ohne Vorzeichen",
+        "hall_v": "Tempo der Ladungen",
+        "hall_mu": "Beweglichkeit der Löcher",
+        "hall_R0": "Widerstand des Kristalls",
+        "hall_l": "Länge des Kristalls"
+      }
+    }
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "spinner": {
+      "at": {
+        "spinner": "Az ujjpörgettyű egy golyóscsapágy három súllyal körülötte. Középen fogjuk a hüvelykujjunk és egy másik ujjunk között, megpöccintjük, és csak pörög, pörög. Ha közben megfordítjuk a kezünket, hirtelen nekifeszül az ujjainknak.",
+        "page": "Itt Ön pöccinti meg, és nézi, hogyan fut ki: levegőben, ritka levegőben vagy levegő nélkül. Megadhatja, milyen nehezek a súlyok, milyen messze ülnek a tengelytől, és milyen gyorsan fordul meg a kéz."
+      },
+      "view_scene": "Három súlyú pörgettyű a hüvelykujj és egy másik ujj között, a kar balról érkezik; amíg a kéz megfordul, két nyíl mutatja, merre tolja az ujjakat",
+      "view_chart": "Fordulatszám az idő függvényében: először meredeken esik, aztán egyre lassabban a megállásig",
+      "view_trick": "Három futás egymás mellett: kétszer olyan gyorsan indítva a pörgettyű csak kicsivel fut tovább, kétszer olyan nehéz súlyokkal sokkal tovább",
+      "units": {
+        "seconds": "s",
+        "minutes": "perc",
+        "hours": "óra",
+        "rpm": "ford./perc"
+      },
+      "scene": {
+        "rpm": "{{n}} ford./perc",
+        "push": "Nyomás: {{g}} g 2 cm-en"
+      },
+      "chart": {
+        "axis": "Fordulat percenként",
+        "foot": "Idő, megáll {{time}} után",
+        "caption": "A pont a jelen pillanatot mutatja. Üres körök: Somogyi és mások mérése (2021), az ábrájukról leolvasva. Csak a kezdeti pörgettyűnél láthatók, levegőben és 17 kPa-on."
+      },
+      "trick": {
+        "start": "mint az elején: {{time}}",
+        "fast": "kétszer olyan gyorsan: {{time}}",
+        "heavy": "kétszer olyan nehéz súlyok: {{time}}",
+        "foot": "Idő másodpercben",
+        "caption": "A modell három futása levegőben. A nehezebb súlyok sokkal többet hoznak, mint egy erősebb pöccintés."
+      },
+      "play": {
+        "title": "Pöccintse meg",
+        "hint": "Fordítsa meg a kezet, amíg gyors. Aztán vegyen nehezebb súlyokat: mennyivel fut tovább?",
+        "caption": "Elölről és kicsit felülről nézve, a kar balról érkezik. A pörgettyű 12-szer lassabban van rajzolva, mint ahogy forog. Amíg a kéz megfordul, minden még négyszer lassabban megy. Minél hosszabbak a nyilak, annál erősebb a nyomás.",
+        "turn_over": "Kéz megfordítása",
+        "air": "Levegő",
+        "air_sea": "mint a szobában",
+        "air_thin": "ritka (17 kPa)",
+        "air_none": "nincs",
+        "start_rpm": "Pöccintés",
+        "start_rpm_hint": "Ilyen gyorsan forog az elején. Minden változtatás újra megpöccinti.",
+        "weight_g": "Egy súly tömege",
+        "weight_g_hint": "Három van belőle; a test további 15 g.",
+        "distance_mm": "A súlyok távolsága",
+        "distance_mm_hint": "A tengelytől egy súly közepéig. Kijjebb több lendületet őriznek, de a levegő is jobban fékezi őket.",
+        "bearing": "Súrlódás a csapágyban",
+        "bearing_hint": "1 a megmért csapágy, 0,5 fele olyan erősen fékez.",
+        "turn_s": "A megfordítás ideje",
+        "turn_s_hint": "Ennyi idő kell a kéznek egy fél fordulathoz.",
+        "stop": "Futási idő",
+        "turns": "Fordulatok a megállásig",
+        "energy": "A pöccintés energiája",
+        "inertia": "Tehetetlenségi nyomaték",
+        "bearing_share": "Ebből a csapágyé",
+        "air_share": "Ebből a levegőé",
+        "ratio": "Levegő és csapágy az elején, a fékek aránya",
+        "torque": "Forgatónyomaték a megfordításkor, az elején",
+        "status": {
+          "runs": "{{time}} után {{rpm}} ford./perc. Még {{left}} van hátra.",
+          "stands": "Áll, {{time}} és {{turns}} fordulat után.",
+          "push": "A kéz megfordul, és a pörgettyű olyan erősen nyom, mintha {{g}} g lógna egy 2 cm-es emelőn: az egyik ujjat előre tolja, a másikat hátra.",
+          "no_push": "A kéz megfordul, és semmi sem nyom: a pörgettyű áll."
+        }
+      },
+      "sweet": {
+        "answer": "Miért pörög olyan sokáig? Mert sok lendület van benne, és kevés dolog fogyasztja. A súlyok messze kint ülnek, ahol minden gramm a legtöbbet számít. A csapágyban pedig golyók gördülnek, és nem fém csúszik fémen: ennél a pörgettyűnél az állandó fékje olyan gyenge, mintha egyetlen gramm lógna egy egy milliméteres emelőn.",
+        "flick": "Az erősebb pöccintés keveset segít. Kétszer olyan gyorsan indítva a pörgettyű négyszer annyi energiát hordoz, de ebben a modellben csak 12 másodperccel fut tovább, 111-ig 99 helyett. A legtöbbet a levegő veszi el, mert az ellenállása a fordulatszám négyzetével nő. A kétszer olyan nehéz súlyok viszont 83 másodpercet hoznak, ha a csapágy ugyanolyan könnyen hordja őket, ahogy itt feltételezzük."
+      },
+      "model": {
+        "intro": "Hogy mennyire nehéz valamit forgásba hozni és újra megállítani, azt a tehetetlenségi nyomatéka, I mondja meg. Minden gramm a tengelytől mért távolsága négyzetével számít benne.",
+        "inertia": "Három súly és a könnyű test, amely itt egyenletes korong. A kezdeti pörgettyűnél ez 363 g cm². Ha a súlyok 28 helyett 22 mm-re vannak, a modellben 73 s után áll meg, 45 mm-nél 162 s után.",
+        "brakes": "Három fék: a csapágyé, amely mindig egyforma, a csapágyé, amely a fordulatszámmal nő, és a levegőé, amely a fordulatszám négyzetével nő. Az elején a levegő 1,9-szer olyan erősen fékez, mint a csapágy, a fordulatszám negyedénél már harmad olyan erősen sem. Ezért esik a görbe előbb meredeken, aztán laposan.",
+        "measured": "A három féket egy méréshez igazítottuk. Somogyi Anikó és három munkatársa motorral 110 rad/s-ra, azaz 1050 ford./percre gyorsított egy pörgettyűt, és egy kamrában hagyta kifutni: ötször levegőben és ötször 17 kPa-on, a légnyomás hatodán. A ritka levegőben körülbelül 40 s-mal tovább futott; a modellben ez 30. A modell minden leolvasott pontot 60 ford./percen belül eltalál. De levegőben az igazi pörgettyű már körülbelül 80 s után megállt, itt csak 99 után: a vége felé egy igazi csapágy erősebben fékez, mint amire a három szám képes.",
+        "exponential": "Gyakran olvasni, hogy a fordulatszám exponenciálisan csökken. Így volna, ha csak az a fék létezne, amely a fordulatszámmal nő, és akkor sosem állna meg egészen. Az a fék állítja meg, amely mindig egyforma marad.",
+        "energy": "A pöccintés energiája: 0,22 J, elég ahhoz, hogy az 51 g-os pörgettyűt 44 cm-rel megemelje. A modellben ennek 48 %-át a csapágy, 52 %-át a levegő veszi el.",
+        "hand_intro": "A pörgettyű nem az ellen tiltakozik, hogy elmozdítsák, hanem az ellen, hogy a tengelyét megdöntsék. Pontosan ez történik, amikor a kéz megfordul.",
+        "hand": "Ekkora a forgatónyomaték, ha a kéz egyenletesen fordul meg T idő alatt. Teljes fordulatszámnál és fél másodperc alatt ez 25 mN m, annyi, mint 128 g egy 2 cm-es emelőn. Az egész pörgettyű feleannyit sem nyom. A forgatónyomaték merőleges a pörgettyű tengelyére és a karra is. Ezért az ujjak a kar mentén érzik a nyomást: az egyiket előre tolja, a másikat hátra. Amikor a kéz visszafordul, fordítva van.",
+        "swivel": "Hogy ugyanez a nyomás mit tesz egy forgószéken, azt ez mutatja:",
+        "flywheel": "Hogy mennyi energia fér egy nagy kerékbe, azt ez mutatja:"
+      },
+      "computed": {
+        "system": "I-vel elosztva egyetlen egyenlet marad a szögsebességre, dω/dt = −(a + b ω + c ω²). Zárt megoldása van, az oldalnak ezért nem kellenek időlépések.",
+        "speed": "A szögsebesség t idő után. A kezdeti pörgettyűnél a = 0,28, b = 0,0128 és c = 0,00027. Ha D negatív, tanh helyén tan áll, D helyén |D|.",
+        "stop": "Az a pillanat, amikor ω nulla lesz. A fordulatokat és az energia részeit az oldal ezután 400 lépésben összegzi.",
+        "assumed": "A kutatók nem mérték meg a pörgettyűjük tömegét. Ez az oldal három, egyenként 12 g-os, 22 mm széles súlyt feltételez 28 mm-re a tengelytől, hozzá egy 15 g-os testet, és úgy futtatja ki, ahogy a megmért futott. Minden g-ban, J-ban és N m-ben megadott érték ezen a választáson múlik. Ha Ön más súlyokat vesz, a csapágy nyomatékai ugyanazok maradnak, bár egy igazi csapágy nagyobb terhelésnél kissé erősebben fékez. A levegő fékje a nyomással és a távolság harmadik hatványával nő.",
+        "left_out": "Kihagytuk az imbolygást és a zajt, a csapágy melegedését, a levegőt, amelyet a pörgettyű magával húz, és a rántást, amellyel egy kéz elkezdi és befejezi a fordulást. Az igazi kéz enged, és nem fordul egészen egyenletesen."
+      },
+      "symbols": {
+        "I": "tehetetlenségi nyomaték",
+        "m": "egy súly tömege",
+        "r": "egy súly sugara, 11 mm",
+        "d": "távolság a tengelytől egy súly közepéig",
+        "mK": "a test tömege, 15 g",
+        "omega": "szögsebesség; 1 ford./perc 0,105 rad/s",
+        "t": "a pöccintés óta eltelt idő",
+        "M0": "a csapágy mindig egyforma forgatónyomatéka",
+        "k1": "a csapágy fékje, amely ω-val nő",
+        "k2": "a levegő fékje, amely ω²-tel nő",
+        "E": "a forgás energiája",
+        "w0": "szögsebesség az elején",
+        "M": "a kézre ható forgatónyomaték",
+        "L": "perdület a tengely mentén, nagysága I ω",
+        "T": "az idő, amely alatt a kéz megfordul",
+        "a": "M₀ osztva I-vel",
+        "b": "k₁ osztva I-vel",
+        "c": "k₂ osztva I-vel",
+        "q": "összenyomott idő",
+        "D": "eldönti, hogy tanh vagy tan",
+        "ts": "futási idő a megállásig",
+        "qs": "q a megállás pillanatában"
+      }
+    },
+    "checks": {
+      "cases": {
+        "spinner": {
+          "longer": {
+            "title": "Ritka levegőben: körülbelül 40 s-mal tovább",
+            "setting": "Kezdeti pörgettyű, 1050 ford./perc, 17 kPa-os levegő.",
+            "reads": "Mennyivel fut tovább 17 kPa-on, mint levegőben, a mérés szerint.",
+            "why": "A modellt ahhoz a méréshez méri, amelyhez igazították: 30 s jön ki. A különbség a futás végén támad, ahol az igazi csapágy erősebben fékez."
+          },
+          "turned": {
+            "title": "A megállásig: 485 fordulat",
+            "setting": "Kezdeti pörgettyű, 1050 ford./perc, levegőben.",
+            "reads": "A szög az öt levegőben mért futás végén, körülbelül 3050 rad, az ábráról leolvasva.",
+            "why": "Az egész futás összegét ellenőrzi. A modell 474-et ad. Ez nem független, mert a fékjei ugyanabból a mérésből valók."
+          },
+          "inertia": {
+            "title": "A tehetetlenségi nyomaték: 363 g cm²",
+            "setting": "Három 12 g-os súly 28 mm-nél, 15 g-os test.",
+            "reads": "Korongok, a Steiner-tétellel a tengelyre átszámítva.",
+            "why": "Minden más ezen a számon múlik. Maguk a súlyok választottak, nem mértek."
+          },
+          "energy": {
+            "title": "A pöccintés energiája: 0,22 J",
+            "setting": "Kezdeti pörgettyű, 1050 ford./perc.",
+            "reads": "A tehetetlenségi nyomaték fele szorozva a szögsebesség négyzetével, 110 rad/s.",
+            "why": "Ez az a készlet, amelyen a csapágy és a levegő osztozik."
+          },
+          "hand": {
+            "title": "A kéz megfordul: 25 mN m",
+            "setting": "Kezdeti pörgettyű, 1050 ford./perc, fél fordulat 0,5 s alatt.",
+            "reads": "Perdület szorozva a kéz szögsebességével, a tengelyek merőlegesek.",
+            "why": "Az ujjakra ható nyomást ellenőrzi: ez a precesszió képlete, a forgatónyomatékra rendezve."
+          },
+          "bare": {
+            "title": "Egészen levegő nélkül: 140 s",
+            "setting": "Kezdeti pörgettyű, 1050 ford./perc, levegő nélkül.",
+            "reads": "Meddig fut, ha csak a csapágy fékez.",
+            "why": "Levegő nélkül a megoldás egy logaritmus. Az oldal képletének ugyanezt kell adnia.",
+            "step": "Levegő nélkül dω/dt = −(a + b ω). Ebből dt = −dω/(a + b ω), ω₀-tól 0-ig összegezve: t = ln(1 + b ω₀/a)/b. Ha a = 0,28 rad/s², b = 0,0128 1/s és ω₀ = 109,96 rad/s, ez 140,3 s."
+          }
+        }
+      },
+      "symbols": {
+        "spinner_t17": "futási idő 17 kPa-on és 101 kPa-on",
+        "spinner_N": "fordulatok a megállásig",
+        "spinner_I": "tehetetlenségi nyomaték",
+        "spinner_m": "egy súly tömege",
+        "spinner_r": "egy súly sugara",
+        "spinner_d": "a súlyok távolsága a tengelytől",
+        "spinner_mK": "a test tömege",
+        "spinner_E": "a forgás energiája",
+        "spinner_w0": "szögsebesség az elején",
+        "spinner_M": "a kézre ható forgatónyomaték",
+        "spinner_T": "az idő, amely alatt a kéz megfordul",
+        "spinner_ts": "futási idő a megállásig",
+        "spinner_a": "a csapágy állandó fékje, osztva I-vel",
+        "spinner_b": "a csapágy ω-val növő fékje, osztva I-vel"
+      }
+    }
+  }
+}

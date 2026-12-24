@@ -1,0 +1,193 @@
+{
+  "experiments": {
+    "curie": {
+      "at": {
+        "wheel": "Egy könnyű kerék nikkel- vagy gadolíniumperemmel szabadon forog a tengelyén. A perem legalsó darabja mellett mágnes ül; mindkét oldalról egyformán húzza a peremet, és a kerék áll.",
+        "heat": "Most egy láng melegíti a peremet közvetlenül a mágnes után; gadolíniumnál elég a langyos víz. Egy pillanat múlva a kerék forogni kezd, magától és mindig ugyanarra: hideg perem érkezik a mágneshez, a meleg továbbmegy, és körbe útján lehűl.",
+        "metals": "A nikkel 354 °C-on veszíti el a mágnességét, a gadolínium már 20 °C-on. Ezért az egyiknek láng kell, a másiknak csak egy fazék langyos víz."
+      },
+      "view_scene": "A kerék oldalról a mágnessel és a hőforrással, mellette a perem mágnesezettsége a hőmérséklete szerint",
+      "view_trick": "A mágnes forgatónyomatéka a fordulatszám szerint, és a csapágy ellenállása",
+      "scene": {
+        "magnet": "mágnes",
+        "flame": "láng",
+        "water": "víz",
+        "speed": "{{n}} ford./perc"
+      },
+      "chart": {
+        "curie": "Curie-pont",
+        "axis_t": "hőmérséklet (°C)",
+        "axis_m": "M a térben (kA/m)",
+        "mark_in": "● vissza a mágneshez",
+        "mark_out": "● ki a hőből"
+      },
+      "trick": {
+        "caption": "A mágnes forgatónyomatéka a fordulatszám szerint, mindkét skála logaritmikus: fent a gadolíniumgyűrű 40 °C-os vízben, alatta a nikkelgyűrű 700 °C-os lángban, mindkettő 0,22 T-nál. Szaggatottan az ellenállás, amely a fordulatszámmal nő. Ahol egy görbe metszi, ott forog a kerék egyenletesen.",
+        "axis_w": "szögsebesség (rad/s)",
+        "axis_tau": "forgatónyomaték (µN·m)",
+        "drag": "ellenállás b·ω",
+        "gadolinium": "gadolínium, víz 40 °C: {{n}} ford./perc",
+        "nickel": "nikkel, láng 700 °C: {{n}} ford./perc"
+      },
+      "play": {
+        "title": "Melegíteni és forogni hagyni",
+        "hint": "A kerék olyan gyorsan forog, ahogy egy idő után egyenletesen jár. Válassza ki a fémet, és állítsa be a hőt, a mágnest és a szobát.",
+        "metal": "Perem anyaga",
+        "metal_gadolinium": "gadolínium",
+        "metal_nickel": "nikkel",
+        "water": "Langyos víz",
+        "water_hint": "Milyen meleg a víz, amelybe a perem a mágnes mellett merül. A jel: 40 °C, mint Kishore és munkatársainál.",
+        "flame": "Láng",
+        "flame_hint": "Milyen forró lesz egy álló perem a lángban. Nagyjából 600 °C alatt a nikkelgyűrű csak vánszorog. A jelek: 600 °C és 700 °C.",
+        "field": "Mágnes",
+        "field_hint": "A mágnes legerősebb tere a peremnél. A jel: 0,22 T, a legtöbb, amit Kishore és munkatársai a gyűrűjükön mértek.",
+        "room": "Szoba",
+        "room_hint": "Milyen meleg a levegő, amely a peremet hűti. A gadolínium 20 °C-on veszíti el a mágnességét: hűvösebb szobában a pereme mágnesesebben tér vissza a mágneshez. A jel: 20 °C.",
+        "caption": "Balra a kerék oldalról, a perem kék, ahol a leghidegebb, és piros, ahol a legmelegebb; a színek állnak, miközben a perem átfut rajtuk. A nyilak a mágnes húzását mutatják a peremen. Jobbra a perem mágnesezettsége a mágnes teljes terében a hőmérséklete szerint, szaggatottan a Curie-pont; kékkel a perem, ahol visszaér a mágneshez, pirossal, ahol elhagyja a hőt.",
+        "speed_tile": "Fordulatszám",
+        "per_minute": "ford./perc",
+        "rest_tile": "Nyomaték álló helyzetben",
+        "in_tile": "Perem vissza a mágnesnél",
+        "out_tile": "Perem a hőből kilépve",
+        "power_tile": "Teljesítmény az ellenállás ellen",
+        "heat_tile": "Hő a perembe",
+        "eta_tile": "Hatásfok",
+        "carnot_tile": "Carnot-határ",
+        "status": {
+          "still": "A kerék áll: hőmérséklet-különbség nélkül a mágnes mindkét oldalról egyformán húzza a peremet.",
+          "creeps": "A kerék vánszorog, egy fordulat {{min}} perc alatt: a láng a peremet a mágnes mellett csak {{out}} °C-ra hozza, épphogy elég melegre ahhoz, hogy a mágnes kevésbé húzza.",
+          "gadolinium": "A kerék percenként {{rpm}} fordulatot tesz. A perem {{in}} °C-on érkezik a mágneshez, és {{out}} °C-on hagyja el a vizet: ez a kis különbség elég.",
+          "nickel": "A kerék percenként {{rpm}} fordulatot tesz. A perem {{in}} °C-on érkezik a mágneshez, és {{out}} °C-on hagyja el a lángot: ez a kis különbség elég."
+        }
+      },
+      "model": {
+        "intro": "A nikkelben és a gadolíniumban az atomok mágneses momentumai kölcsönösen egy irányba állítják egymást. A hő megzavarja őket, és a Curie-pontnál ez a kölcsönös rend már nem tart: fölötte csak egy külső tér mágnesezi a fémet, és gyengén. Pierre Weiss ezt 1907-ben átlagtérrel írta le: minden momentum a mágnes terében és egy olyan térben ül, amely olyan erős, mint maga a mágnesezettség.",
+        "mean_field": "A teljes mágnesezettség m hányada a Brillouin-függvényből, B_J-ből következik annak, amit a μ momentum energiában nyer a k_B·T hővel szemben: a B térből és az átlagtérből, amely m-mel nő. m mindkét oldalon áll; az oldal Newton-módszerrel keresi meg.",
+        "mean_field_numbers": "A nikkel (J = 1/2, atomonként 0,61 Bohr-magneton, teljesen 517 kA/m) 627 K-en, 354 °C-on veszíti el saját mágnesezettségét; hidegen 97 %-a megvan. A gadolínium (J = 7/2, 7,55 Bohr-magneton, teljesen 2118 kA/m) 293,2 K-en, 20 °C-on veszíti el: szobahőmérsékleten alig van sajátja, és csak a mágnes tere mágnesezi.",
+        "soft": "Egy lágy fém a térben nem mágneseződik teljesen: tartományai csak addig fordulnak, amíg belül nem marad tér, B − μ₀·N·M = 0. Csak ha a hő a saját mágnesezettségét ez alá nyomja, akkor szabja meg M-et az átlagtér. A perem hosszú, a térre merőleges rúdnak számít, N = 1/2.",
+        "soft_numbers": "A hideg nikkel 0,22 T-s térben 350 kA/m-t vesz fel, éppen amennyit a tér kíván; 200 °C-on még ugyanannyit. Csak melegebben nyomja a hő a mágnesezettségét ez alá. A gadolíniumperemnek 20 °C-on 227 kA/m van, a 40 °C-os vízben még 44 kA/m.",
+        "pull": "A mágnes a mágnesezett darabot oda húzza, ahol a tere erősebb, köbméterenként M·dB/ds erővel a perem mentén (Thompson és munkatársai). Az egész peremre összegezve ez adja a forgatónyomatékot. Ha a perem mindenütt ugyanolyan hőmérsékletű, az oldalak kioltják egymást. Ha ott, ahol a tér nő, mágnesesebb, mint ahol csökken, marad nyomaték: annak a huroknak a területe, amelyet a perem a tér és a mágnesezettség ábráján befut. A mágnes tere itt feltételezett, egy σ = 5 mm-es haranggörbe.",
+        "pull_numbers": "Ennek az oldalnak a gyűrűjén, Kishore és munkatársai vékony gadolíniumgyűrűjén (4,5 mm² keresztmetszet, 23,75 mm-re a tengelytől) a mágnes álló helyzetben 2,56 mN·m-rel húz: a hideg peremet a térbe, a vízben lévő perem pedig alig tart ellen.",
+        "heat": "A perem vékony, és egész keresztmetszetében egyetlen hőmérsékletű. A hőforrásban annak hőmérsékletéhez közelít, a levegőn a szobáéhoz, mindkétszer Newton törvénye szerint. Az időállandó nő azzal a hővel, amelyet a fém köbméterenként tárol, és a vastagságával, és csökken a h hőátadási tényezővel: levegőn 10, lángban 100, vízben 500 W/(m²·K), feltételezve.",
+        "heat_numbers": "A gadolíniumperem τ_h = 1,86 s alatt veszi fel a víz hőmérsékletét, és τ_a = 93 s-mal adja le hőjét a levegőnek; a nikkelperem a lángban 19,8 s-mal, a levegőn 198 s-mal.",
+        "speed": "A fordulatszámmal növekvő ellenállás (feltételezve, b = 1,5 µN·m·s, csapágy és levegő együtt) fékezi a kereket. Ott forog egyenletesen, ahol a mágnes nyomatéka egyenlő vele. Hőerőgépként τ·ω-t ad az ellenállásnak; a hőforrás azt a hőt adja a peremnek, amelyet a be- és kilépés között felvesz. E két hőmérséklet között egyetlen gép sem tud többet a Carnot-határnál.",
+        "speed_numbers": "Ennek az oldalnak a kereke percenként 29,5 fordulatot tesz, 3,09 rad/s. Pereme 35,5 °C-on érkezik a mágneshez, és 35,8 °C-on hagyja el a vizet: teljesen átmelegedett, és csak egyharmad fokot ingadozik, és ez elég. Az ellenállásnak 14,3 µW-ot ad abból a 0,196 W-ból, amelyet a víz ad neki: 0,0073 %, ahol Carnot 6,4 %-ot enged."
+      },
+      "computed": {
+        "system": "Egyenletesen forogva a peremnek minden helyen mindig ugyanaz a hőmérséklete. Mivel egy darab dt idő alatt v·dt-vel jut tovább, Newton törvényéből elsőrendű differenciálegyenlet lesz a perem mentén: a hőben T_h felé, a levegőn T_a felé.",
+        "loop": "Minden szakaszon a megoldás exponenciális; e_h és e_a azok a tényezők, amelyekkel a T_h-tól való távolság a hő fölött, illetve a T_a-tól való a levegőn zsugorodik. Mivel a peremnek egy kör után ugyanolyan hőmérsékletűnek kell lennie, a hurok bezárul, és a hőből kilépő hőmérséklet T_out.",
+        "solved": "A nyomaték az M·dB/ds integrálja a peremen, Simpson-szabállyal a hőforrás előtti, fölötti és utáni szakaszokon. Az oldal a fordulatszámot a gyorstól lefelé felezve keresi, amíg a nyomaték meghaladja az ellenállást, majd közötte tovább felez: így áll be egy hidegen elindított kerék, amely lassul, ahogy pereme átmelegszik. Ugyanezeket a képleteket számolja a böngésző.",
+        "left_out": "Kimaradt: a perem mentén áramló hő, és hogy nagy fordulatszámnál csak a felülete melegszik és hűl; a hő, amelyet maga a tér kelt a gadolíniumban; a hiszterézis; a fordulatszámmal növekvő hőveszteség; a tér pontos alakja, a küllők és a tengely. Az oldal a kereket egyenletes járásban mutatja: lépésről lépésre számolva e modell pereme egy körnél tovább megtartja meleg foltjait, ezek a hideg oldalon érnek vissza a mágneshez és ellene húznak, és a kerék sosem nyugszik meg. Egy valódi peremen a hővezetés ezt kiegyenlíti."
+      },
+      "sweet": {
+        "trick": "A mágnes csak mágnesezett fémet húz. A hő elveszi a mágnességet a mágnes melletti peremtől, a túloldali hideg perem megtartja: a térbe húzódik, a meleg nem tart ellen, és a kerék forog. Közben maga hoz hideg peremet, és elviszi a meleget. A kerék hőerőgép, amelynek munkaközege a perem: mágnesezett, amikor hidegen ér a térbe, és lemágnesezett, amikor melegen kilép belőle.",
+        "numbers": "Minél gyorsabban forog, annál rövidebb ideig áll minden darab a hőben, annál kisebb a különbsége, annál gyengébb a húzás: álló helyzetbeli 2,56 mN·m-ről a nyomaték addig csökken, amíg egyenlő nem lesz az ellenállással. Így a gadolíniumgyűrű percenként 29,5, a 700 °C-os lángban lévő nikkelgyűrű 45,4 fordulatot tesz. 600 °C-on a nikkelgyűrű percenként 11,4 fordulatot tesz, 580 °C-on már csak vánszorog: csak az a láng vesz el elég mágnesezettséget, amely a peremet jóval 250 °C fölé viszi."
+      },
+      "symbols": {
+        "m": "a teljes mágnesezettség hányada",
+        "BJ": "Brillouin-függvény",
+        "J": "a momentum impulzusmomentum-kvantumszáma",
+        "mu": "egy atom teljes mágneses momentuma",
+        "B": "a mágnes tere",
+        "kB": "Boltzmann-állandó",
+        "T": "hőmérséklet és Curie-pont",
+        "M": "a perem mágnesezettsége",
+        "M0": "teljes mágnesezettség, minden momentum egy irányban",
+        "N": "lemágnesezési tényező, 1/2",
+        "mu0": "mágneses állandó",
+        "tau": "forgatónyomaték",
+        "A": "a perem keresztmetszete",
+        "R": "sugár a perem közepéig",
+        "s": "út a perem mentén a mágnes közepétől",
+        "V": "a perem térfogata",
+        "B0": "a legerősebb tér a peremnél",
+        "sigma": "a tér szélessége",
+        "Tha": "a hőforrás és a szoba hőmérséklete",
+        "tauha": "időállandók a hőben és a levegőn",
+        "rhoc": "a fém által köbméterenként és kelvinenként felvett hő",
+        "VS": "fém minden négyzetméter felület alatt",
+        "h": "hőátadási tényező",
+        "t": "idő",
+        "omega": "szögsebesség",
+        "b": "ellenállás szögsebességenként",
+        "v": "a perem sebessége",
+        "Tinout": "a perem hőmérséklete a hőbe lépéskor és kilépéskor",
+        "eta": "hatásfok és Carnot-határ",
+        "L": "a perem hosszúsága a hőben, 10 mm",
+        "e": "tényezők: exp(−L/(v·τ_h)) és exp(−(2πR − L)/(v·τ_a))"
+      }
+    },
+    "checks": {
+      "cases": {
+        "curie": {
+          "exponent": {
+            "title": "Nikkel a Curie-pontnál: 0,51-es kitevő",
+            "setting": "Az oldal nikkelgyűrűje; tér nélkül leolvasva, 0,1 %-kal és 0,01 %-kal 627 K alatt.",
+            "reads": "Wikipédia: a Curie-hőmérséklet közelében a spontán mágnesezettség (T_C − T)^β szerint csökken; mérve a kitevő vasnál 0,34, nikkelnél 0,51. Az átlagtér-modellben β = 1/2.",
+            "why": "Az oldal átlagterét a nikkelen végzett méréshez méri: 0,4998 a 0,51-gyel szemben, 2,0 % eltérés, megengedett 5 %. Az átlagtér kihagyja a szomszédok ingadozásait; nikkelnél ez keveset számít."
+          },
+          "paramagnet": {
+            "title": "Gadolínium a Curie-pont fölött: 7,98 Bohr-magneton",
+            "setting": "Az oldal gadolíniuma 600 K-en, 0,01 T-ban, lemágnesezés nélkül.",
+            "reads": "Nigh, Legvold és Spedding (1963) egykristályokon atomonként 7,55 Bohr-magneton teljes momentumot, a paramágneses tartományban 7,98 effektív momentumot mért. Kishore és munkatársai: J = 7/2.",
+            "why": "Ott vizsgálja az oldalt, ahol csak a tér mágnesezi a gadolíniumot: az átlagtér 7,55-ből és J = 7/2-ből 8,56 effektív momentumot csinál, 7,3 %-kal a mérés fölött, megengedett 10 %. Ezért az oldalon a mágnes a meleg gadolíniumot inkább kissé túl erősen húzza."
+          },
+          "work": {
+            "title": "Munka fordulatonként 22 és 40 °C között: 3,5 J/kg",
+            "setting": "A gadolíniumgyűrű 40 °C-os vízben, 0,22 T, a szoba 22 °C.",
+            "reads": "Kishore és munkatársai (2019) a gadolínium mért görbéit integrálták a körfolyamaton 0 és 0,22 T, valamint 22 és 40 °C között: körülbelül 3,5 J/kg. Tantillo és munkatársai: a munka a két izoterma közötti terület, W = μ₀∮M dH.",
+            "why": "Az oldal fémét mért gadolíniumhoz méri: 3,73 J/kg, 6,5 %-kal több, megengedett 10 %. Közvetlenül 22 °C fölött az átlagtér a gadolíniumot kissé mágnesesebbé teszi a mértnél."
+          },
+          "carnot": {
+            "title": "Carnot 22 és 40 °C között: 5,8 %",
+            "setting": "A gadolíniumgyűrű 40 °C-os vízben, 0,22 T, a szoba 22 °C.",
+            "reads": "Kishore és munkatársai: egy 22 °C és 40 °C között működő hőerőgép Carnot-hatásfoka 5,8 %. Tantillo és munkatársai: η_Carnot = 1 − T_hideg/T_meleg.",
+            "why": "Ellenőrzi, hogy az oldal kelvinben számol: 1 − 295,15/313,15 = 5,75 %, két jegyre 5,8 %; 0,9 % eltérés, megengedett 1 %."
+          },
+          "torque": {
+            "title": "Nyomaték álló helyzetben: 2,56 mN·m",
+            "setting": "Az oldal kereke állva: gadolínium, víz 40 °C, 0,22 T, szoba 20 °C.",
+            "reads": "Thompson és munkatársai: a mágnesezett darabra ható erősűrűség (M·∇)B, a nyomaték ennek integrálja; belül a H − N·M tér marad. Wikipédia: hosszú henger tengelyére merőlegesen N = 1/2.",
+            "why": "Az oldal perem menti összegét a tér szerinti összeghez méri: álló helyzetben a perem minden szakasza ∫M dB, és együtt A·R·∫(M hideg − M meleg) dB marad B(L)-től B₀-ig.",
+            "step": "Egyetlen forrás sem számol ilyen kereket. A perem mentén a mágnesezettség a tér irányába mutat, és ahol nem folyik áram, ott (M·∇)B a perem mentén M·dB/ds; az R erőkarral és az A keresztmetszettel ebből lesz a nyomaték."
+          },
+          "cooling": {
+            "title": "Vissza a mágnesnél: 35,48 °C",
+            "setting": "Az oldal kereke percenként 29,5 fordulattal egyenletesen forogva.",
+            "reads": "Wikipédia: Newton lehűlési törvénye szerint a hőmérséklet dT/dt = −(T − T_környezet)/τ szerint változik, τ = m·c/(h·A); a hőátadási tényező levegőn 10–100, vízben 500–10 000 W/(m²·K).",
+            "why": "Az oldal zárt megoldását Runge–Kutta-lépésekhez méri, körről körre a perem mentén, amíg semmi sem változik.",
+            "step": "Egyetlen forrás sem számolja a peremet. Minden darab Newton törvényét követi, a vízben 40 °C felé τ_h-val, a levegőn 20 °C felé τ_a-val; egyenletes járásban egy kör után ismét ugyanolyan a hőmérséklete."
+          }
+        }
+      },
+      "symbols": {
+        "curie_M": "mágnesezettség",
+        "curie_T": "hőmérséklet és Curie-pont",
+        "curie_beta": "kritikus kitevő",
+        "curie_m": "a teljes mágnesezettség hányada ε₁-nél és ε₂-nél",
+        "curie_eps": "távolság a Curie-pont alatt, hányadként",
+        "curie_chi": "szuszceptibilitás μ₀M/B",
+        "curie_n": "atomok köbméterenként",
+        "curie_mu": "egy atom effektív és teljes momentuma",
+        "curie_constants": "mágneses állandó, Bohr-magneton, Boltzmann-állandó",
+        "curie_J": "impulzusmomentum-kvantumszám, 7/2",
+        "curie_W": "munka kilogrammonként és fordulatonként",
+        "curie_B": "a mágnes tere és legerősebb tere",
+        "curie_Tah": "a szoba és a hőforrás hőmérséklete",
+        "curie_rho": "sűrűség",
+        "curie_etaC": "Carnot-hatásfok",
+        "curie_Tah_k": "szoba és hőforrás kelvinben",
+        "curie_tau": "forgatónyomaték",
+        "curie_A": "a perem keresztmetszete",
+        "curie_R": "sugár a perem közepéig",
+        "curie_s": "út a perem mentén",
+        "curie_L": "a perem hosszúsága a vízben",
+        "curie_Trim": "egy peremdarab hőmérséklete",
+        "curie_tauh": "időállandók a vízben és a levegőn",
+        "curie_rhoc": "hő köbméterenként és kelvinenként",
+        "curie_VS": "fém minden négyzetméter felület alatt",
+        "curie_h": "hőátadási tényező"
+      }
+    }
+  }
+}

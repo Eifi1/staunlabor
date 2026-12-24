@@ -10,6 +10,7 @@ import { AvalancheComputed, AvalancheModel, AvalancheTrick } from "./avalanche-s
 import { kmh, SlopeView, SpeedChart } from "./avalanche-views";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/avalanche";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RestartButton, RunPauseButton } from "./play-controls";
@@ -62,6 +63,7 @@ export function AvalanchePage() {
   return (
     <ExhibitFrame
       exhibit="avalanche"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.avalanche.at.slab")}</p>

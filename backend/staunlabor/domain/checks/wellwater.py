@@ -8,7 +8,7 @@ The task named Wikipedia's articles only. The course book, Open-File Report 90-1
 and its exercise looked at as a picture: point T lies one square of 500 ft across and one up from the well.
 
 There is no time loop: the page draws the browser port (``simulate/wellwater.ts``), held to this engine by
-``engine-cases.json``. The expected values are the sources' formulas worked by hand here.
+``simulate/cases``. The expected values are the sources' formulas worked by hand here.
 """
 
 from __future__ import annotations

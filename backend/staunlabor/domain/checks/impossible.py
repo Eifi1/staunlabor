@@ -6,7 +6,7 @@ lines of sight cut with a plane (derived); and how much thicker the near end loo
 against the two distances (derived).
 
 There is no route: the page draws the browser port (``simulate/impossible.ts``), held to
-this engine by ``engine-cases.json``; what is measured here is the engine's
+this engine by ``simulate/cases``; what is measured here is the engine's
 :func:`figures`, the numbers the page shows. The expected values are worked out here by
 other means, never by the engine's functions.
 """

@@ -1,0 +1,199 @@
+{
+  "experiments": {
+    "racket": {
+      "at": {
+        "throw": "Se lanza al aire, girando, una raqueta de tenis, un móvil o un libro, y se vuelve a atrapar. Girando a lo largo o plano como un plato, baja tal como subió.",
+        "over": "Pero si gira de punta a punta, alrededor del eje que cruza su cara, casi siempre se atrapa con la otra cara arriba, aunque la mano nunca lo giró así.",
+        "space": "Sin peso, donde nadie lo atrapa, se da la vuelta una y otra vez: en 1985 el cosmonauta Vladímir Dzhanibékov lo vio en una tuerca de mariposa, en la misión que rescató la estación espacial Saliut 7."
+      },
+      "view_body": "El cuerpo lanzado, tal como gira",
+      "view_chart": "Las tres velocidades angulares a lo largo del tiempo",
+      "view_trick": "Los caminos del momento angular sobre su esfera, vistos desde el cuerpo",
+      "drawing": {
+        "momentum": "L: momento angular (discontinuo)",
+        "omega": "ω: velocidad angular"
+      },
+      "play": {
+        "title": "Lanzar y mirar",
+        "hint": "Elija el cuerpo y el eje alrededor del cual gira; cada cambio lo lanza de nuevo. El punto está en un extremo de ese eje: mientras el cuerpo gira tranquilo, se queda del lado al que apunta el momento angular; cuando pasa al otro lado, el cuerpo se ha dado la vuelta.",
+        "shape": "Cuerpo",
+        "shapes": {
+          "racket": "Raqueta",
+          "phone": "Móvil",
+          "book": "Libro",
+          "box": "Caja"
+        },
+        "axis": "Eje de giro según",
+        "axes": {
+          "1": "Largo",
+          "2": "Ancho",
+          "3": "Grosor"
+        },
+        "spin": "Giro",
+        "spin_hint": "Cuántas vueltas por segundo da el lanzamiento. Con un giro más rápido todo pasa más deprisa y nada más cambia. La marca: 2 vueltas/s como en esta página.",
+        "turns_unit": "vueltas/s",
+        "wobble": "Bamboleo del lanzamiento",
+        "wobble_hint": "Cuánto se aparta la velocidad angular del eje al lanzar, inclinada hacia el largo (hacia el ancho si gira a lo largo). Las marcas: 3° como en esta página y 0,001°, un lanzamiento casi perfecto.",
+        "length_m": "Largo de la caja",
+        "length_m_hint": "La arista más larga; el ancho queda al menos 0,5 cm más corto. La marca: 20 cm.",
+        "width_m": "Ancho de la caja",
+        "width_m_hint": "La arista intermedia, más corta que el largo y más larga que el grueso. La marca: 10 cm.",
+        "thickness_m": "Grueso de la caja",
+        "thickness_m_hint": "La arista más corta. La marca: 4 cm.",
+        "caption": "El cuerpo visto de frente, en diagonal. Discontinuo, el momento angular, fijo en el espacio; en color, la velocidad angular, que se desplaza dentro del cuerpo; el punto en el extremo del eje del lanzamiento tiene el color de su línea en el gráfico. El anverso y el reverso de la cara tienen colores distintos.",
+        "status": {
+          "steady": "Estable: el eje se bambolea alrededor del momento angular, a {{tilt}}° de él, pero nunca vuelca.",
+          "waiting": "Todavía gira tranquilo, pero el bamboleo crece: se da la vuelta a los {{first}} s.",
+          "over": "Vueltas dadas hasta ahora: {{n}}, la última a los {{last}} s. La siguiente llega cada {{between}} s."
+        }
+      },
+      "figures": {
+        "i1": "I₁ a lo largo",
+        "i2": "I₂ a lo ancho",
+        "i3": "I₃ a lo grueso",
+        "growth": "El bamboleo crece a",
+        "swing": "El bamboleo oscila cada",
+        "first": "Primera vuelta a los",
+        "between": "Después cada",
+        "turns": "Giros entre medias",
+        "catch": "Cara tras un giro",
+        "ideal": "Como mucho tras un giro",
+        "tilt": "Momento angular fuera del eje",
+        "flips": "Vueltas hasta ahora",
+        "none": "ninguna",
+        "middle_only": "solo a lo ancho",
+        "drift": "Energía, error numérico"
+      },
+      "chart": {
+        "hint": "Las tres velocidades angulares en el cuerpo, los últimos seis segundos. En cada vuelta, el giro alrededor del eje del lanzamiento pasa por cero y cambia de signo.",
+        "w1": "ω₁ a lo largo",
+        "w2": "ω₂ a lo ancho",
+        "w3": "ω₃ a lo grueso",
+        "omega": "Velocidad angular",
+        "time": "Tiempo"
+      },
+      "trick": {
+        "caption": "La esfera del momento angular, vista desde la raqueta: finos, los caminos alrededor de los ejes 1 y 3; en color, la separatriz por el eje 2; en grueso, el lanzamiento de esta página con su punto de partida; continuo delante, discontinuo detrás."
+      },
+      "model": {
+        "intro": "Un cuerpo rígido tiene tres ejes principales alrededor de los cuales puede girar sin bambolearse. Alrededor de cada uno tiene una inercia distinta: la menor a lo largo, el mango en la raqueta (eje 1), la mayor alrededor del eje que atraviesa su cara (eje 3), y entre ambas alrededor del eje que cruza su cara (eje 2).",
+        "moments": "La inercia de una caja alrededor de un eje a lo largo de una arista la fijan las otras dos aristas. El móvil es el iPhone 8 Plus de Wheatland y sus colegas, 202 g y 158,4 × 78,1 × 7,5 mm: 1,04, 4,23 y 5,25 · 10⁻⁴ kg·m², como en su tabla. El libro, 24 × 17 × 3 cm, y la caja pesan aquí 1 kg; la masa no cambia nada del movimiento. La raqueta es la Wilson T-2000 de Van Damme y sus colegas: 0,121, 1,638 y 1,748 · 10⁻² kg·m².",
+        "euler": "Las ecuaciones de Euler: ningún momento de fuerza actúa alrededor del centro de masa, y aun así las velocidades angulares alrededor de los tres ejes cambian, cada una impulsada por las otras dos.",
+        "kept": "Dos magnitudes se conservan: la energía de la rotación y el valor del momento angular; el propio momento angular queda fijo en el espacio.",
+        "axes": "Si el cuerpo gira casi solo alrededor de un eje, un pequeño bamboleo alrededor de los otros oscila de un lado a otro cuando ese es el eje menor o el mayor. Alrededor del eje intermedio crece.",
+        "linear": "Alrededor del eje intermedio: los dos paréntesis son positivos, así que el bamboleo crece exponencialmente, por pequeño que empiece.",
+        "linear_numbers": "La raqueta de esta página, con a = 12,54 y b = 0,063 según Van Damme y sus colegas, lanzada de punta a punta a 2 vueltas por segundo: λ = 11,2 por segundo, el bamboleo diez veces mayor cada 0,21 s.",
+        "elliptic": "Resueltas del todo, las velocidades angulares son las funciones elípticas de Jacobi; se repiten tras el período T. Así es para un lanzamiento del lado del mango, L² < 2I₂E; del otro lado I₁ e I₃ intercambian sus papeles.",
+        "elliptic_numbers": "El lanzamiento de esta página, a 3° del eje: k = 0,9985 y T = 1,54 s. Empieza donde ω₂ es mayor; tras T/4 = 0,38 s ω₂ pasa por cero, la raqueta se da la vuelta, y luego otra vez cada 0,77 s.",
+        "turns": "Entre dos vueltas, el mango gira alrededor del momento angular el ángulo Δφ (Mardešić y sus colegas). Cuanto menor el bamboleo, menor c, pero Δφ solo crece con el logaritmo de 1/c.",
+        "turns_numbers": "Con el lanzamiento de esta página hay 1,51 giros entre dos vueltas. Lanzada a solo 0,0001° del eje son 5,2, y cada bamboleo diez veces menor añade 0,83 giros: un lanzamiento casi perfecto gira tranquilo mucho tiempo y luego se da la vuelta de golpe, como la tuerca de Dzhanibékov. El libro, lanzado igual: 8,2 giros.",
+        "ideal": "¿Cuánto ha girado la cara cuando el mango ha dado una vuelta? Sobre la separatriz, de ε₀ a π − ε₀, π − 2ε₀ (Van Damme y sus colegas); ε₀ sale de su ecuación y es tanto menor cuanto mayor es a·b.",
+        "ideal_numbers": "Para la raqueta son 166,8°, casi media vuelta, para el móvil 163,8°, para el libro 154,2°. El lanzamiento de esta página empieza de otro modo: con él la cara ha girado 153° cuando el mango ha dado una vuelta."
+      },
+      "computed": {
+        "system": "Todo el modelo es un sistema de ocho ecuaciones de primer orden: las ecuaciones de Euler, el giro del cuerpo en el espacio como cuaternión q y el ángulo φ que el mango ha recorrido alrededor del momento angular.",
+        "system_reads": "ω cambia según Euler, q gira con ω, y φ crece tan deprisa como el eje 1 recorre el momento angular (el eje 2 si gira a lo largo).",
+        "solved": "Se resuelve con el método clásico de Runge-Kutta en pasos de un milisegundo, en el navegador como en el motor; tras cada paso q vuelve a tener longitud 1. La energía y el momento angular se conservan: tras 10 s y 13 vueltas la energía se aparta menos de 10⁻¹⁰. Las ecuaciones linealizadas alrededor de un eje son un problema de autovalores: sus autovalores ±λ o ±iΩ deciden si un bamboleo crece u oscila.",
+        "left_out": "Se dejan fuera el aire (Wheatland y sus colegas midieron que el momento angular y la energía de un móvil lanzado bajan en el vuelo un 3 y un 7 %, sobre todo por el aire), la trayectoria del centro de masa, que no cambia nada del giro, y toda deformación: un cuerpo flexible pierde energía hasta girar alrededor de su eje de mayor inercia, como le pasó al satélite Explorer 1."
+      },
+      "sweet": {
+        "trick": "Visto desde el cuerpo, el momento angular conserva su longitud, y con la energía queda fija una segunda magnitud. Así su punta corre sobre una esfera, por un camino en el que también la energía es la correcta. Alrededor de los ejes 1 y 3 esos caminos son anillos pequeños: el cuerpo se bambolea pero no vuelca. Por el eje 2 pasa la separatriz, y todo camino que empieza cerca del eje 2 rodea el cuerpo hasta el otro lado, donde el eje 2 apunta al revés. Esa es la vuelta.",
+        "numbers": "El lanzamiento de esta página (grueso) empieza a 0,22° del eje 2 y rodea la esfera del lado del mango; cada 0,77 s está en el otro eje 2."
+      },
+      "symbols": {
+        "I": "momentos principales de inercia a lo largo, a lo ancho y a lo grueso",
+        "m": "masa",
+        "lwd": "largo, ancho y grueso de la caja",
+        "omega": "velocidades angulares alrededor de los tres ejes, medidas en el cuerpo",
+        "omega_dot": "su cambio por segundo",
+        "E": "energía de la rotación",
+        "L": "valor del momento angular",
+        "lambda": "tasa de crecimiento del bamboleo",
+        "Omega": "velocidad de giro del lanzamiento, 2π por las vueltas por segundo",
+        "t": "tiempo desde el lanzamiento",
+        "T": "período de las velocidades angulares",
+        "K": "integral elíptica completa de primera especie",
+        "k": "módulo elíptico, cercano a 1 cuando el bamboleo es pequeño",
+        "a_rate": "frecuencia de la solución elíptica",
+        "phi": "ángulo que el eje 1 recorre alrededor del momento angular",
+        "psi": "ángulo que la cara ha girado alrededor del eje 1",
+        "ab": "números de forma según Van Damme y sus colegas",
+        "c": "distancia a la separatriz, pequeña con un bamboleo pequeño",
+        "dpsi": "giro de la cara mientras el mango da una vuelta",
+        "eps": "distancia a la media vuelta exacta, al principio y al final",
+        "I_matrix": "matriz de inercia en los ejes del cuerpo",
+        "q": "cuaternión: el giro del cuerpo al espacio"
+      }
+    },
+    "checks": {
+      "cases": {
+        "racket": {
+          "moments": {
+            "title": "Móvil, momento de inercia intermedio: 4,23 · 10⁻⁴ kg·m²",
+            "setting": "El móvil, un iPhone 8 Plus: 202 g, 158,4 × 78,1 × 7,5 mm, como una caja.",
+            "reads": "Wheatland y sus colegas: un móvil es aproximadamente una caja, alrededor del eje intermedio Ix = m·(h² + d²)/12; su tabla da 4,23 · 10⁻⁴ kg·m² para el iPhone 8 Plus.",
+            "why": "Comprueba los momentos de inercia con los que calcula la página frente a la tabla de la fuente. A mano: 0,202 kg · (0,1584² + 0,0075²) m² / 12 = 4,233 · 10⁻⁴ kg·m²; se admite la mitad de la última cifra de la tabla, 0,12 %."
+          },
+          "growth": {
+            "title": "El bamboleo crece: 11,16 por segundo",
+            "setting": "La raqueta, lanzada de punta a punta a 2 vueltas por segundo, a solo 0,0001° del eje.",
+            "reads": "Wheatland y sus colegas: alrededor del eje intermedio las pequeñas perturbaciones crecen como e^(λt), λ² = (Iz − Ix)(Ix − Iy)/(Iy·Iz)·ω₁², x el eje intermedio, y el menor y z el mayor.",
+            "why": "Comprueba el bucle temporal de la página frente a la aproximación lineal: su tasa a partir de ω₁ tras 0,4 y tras 0,8 s, ln(ω₁(0,8 s)/ω₁(0,4 s))/0,4 s. A mano: 4π · √((1,748 − 1,638)(1,638 − 0,121)/(0,121 · 1,748)) = 11,16 por segundo. El bucle crece como cosh λt y no del todo como e^(λt); junto con el propio bamboleo eso supone 3 · 10⁻⁵, se admiten 10⁻⁴."
+          },
+          "swing": {
+            "title": "Girando plano: el bamboleo oscila cada 0,506 s",
+            "setting": "El móvil, girando plano alrededor del eje que atraviesa su cara, 2 vueltas por segundo, a 0,0001°.",
+            "reads": "Wikipedia (Euler-Kreisel): si la peonza gira sobre todo alrededor de su eje 3, un pequeño bamboleo cumple ω̈₁ + k·ω₁ = 0 con k = (Θ₁ − Θ₃)/Θ₂ · (Θ₂ − Θ₃)/Θ₁ · ω₃²; si k es positivo, los movimientos son periódicos.",
+            "why": "Comprueba el período completo que la página muestra para el móvil girando plano frente a la oscilación del bamboleo linealizado, 2π/√k = 0,506 s, derivada en un paso. Con un bamboleo tan pequeño ambos difieren en 2 · 10⁻¹².",
+            "step": "La fuente da solo la ecuación ω̈₁ + k·ω₁ = 0. Sus soluciones son cos(√k·t) y sin(√k·t); se repiten cuando √k·t avanza 2π, es decir, tras T = 2π/√k."
+          },
+          "period": {
+            "title": "Período del lanzamiento: 1,539 s",
+            "setting": "El lanzamiento de esta página: la raqueta de punta a punta, 2 vueltas por segundo, a 3° del eje.",
+            "reads": "Wikipedia (Euler-Kreisel): con Θ₁ > Θ₂ > Θ₃ y L² < 2Θ₂E las velocidades angulares son funciones elípticas de Jacobi con la frecuencia a = √((Θ₂ − Θ₃)(2Θ₁E − L²)/(Θ₁Θ₂Θ₃)) y el módulo k; son periódicas con T = 4K/a, K la integral elíptica completa de primera especie.",
+            "why": "Comprueba el bucle temporal de la página: entre su primera y su tercera vuelta hay exactamente un período. A mano: a = 11,16 por segundo, k = 0,9985, K = 4,295 como suma, 4K/a = 1,539 s. Las vueltas del bucle, situadas linealmente dentro de sus pasos de un milisegundo, se apartan 1,5 · 10⁻⁹."
+          },
+          "turns": {
+            "title": "Lanzado casi perfecto: 8,17 giros",
+            "setting": "El libro, lanzado de punta a punta, 2 vueltas por segundo, a solo 0,0001° del eje.",
+            "reads": "Mardešić y sus colegas: para la tuerca de mariposa, que se voltea de golpe tras muchísimos giros, con a = Iy/Iz − 1, b = 1 − Iy/Ix y c = 2Iy·H/J² − 1 el ángulo del mango entre dos volteos es Δφ = ∫ (1 − b·cos²ψ)/√((a + b·cos²ψ)(c + b·cos²ψ)) dψ de −π/2 a π/2.",
+            "why": "Comprueba los giros entre dos vueltas que muestra la página frente a la integral de la fuente, calculada a mano con la regla de Simpson: c = 7,6 · 10⁻¹³, Δφ/2π = 8,17. La aproximación (1/√(ab))·[ln(4b/c) + 2 ln 2] de la misma fuente daría 8,42, porque en el libro a·b es solo 0,31."
+          },
+          "ideal": {
+            "title": "La mejor vuelta de la raqueta: 166,8°",
+            "setting": "La raqueta de esta página, la Wilson T-2000.",
+            "reads": "Van Damme y sus colegas: para la Wilson T-2000, 0,121, 1,638 y 1,748 · 10⁻² kg·m², la cara gira sobre la separatriz π − 2ε₀ = π(1 − 0,0732) mientras el mango da una vuelta; ε₀ sale sin aproximación de su ecuación 19.",
+            "why": "Comprueba el mejor giro de la cara que la página muestra para la raqueta frente a la tabla de la fuente: 180° · (1 − 0,0732) = 166,824°, la página 166,828°; se admite la mitad de la última cifra de la tabla, 5,4 · 10⁻⁵."
+          }
+        }
+      },
+      "symbols": {
+        "racket_Ix": "momento de inercia alrededor del eje intermedio",
+        "racket_m": "masa del móvil",
+        "racket_hd": "alto y grueso del móvil",
+        "racket_lambda": "tasa de crecimiento del bamboleo",
+        "racket_Ixyz": "momentos de inercia: x el eje intermedio, y el menor, z el mayor",
+        "racket_omega1": "giro alrededor del eje intermedio",
+        "racket_epsy": "pequeño bamboleo alrededor de otro eje",
+        "racket_t": "tiempo",
+        "racket_k_linear": "cuadrado de la frecuencia angular del bamboleo",
+        "racket_theta_spun": "momentos de inercia, Θ₃ alrededor del eje de giro",
+        "racket_omega3": "giro alrededor del eje de giro",
+        "racket_T_swing": "período del bamboleo",
+        "racket_T": "período de las velocidades angulares",
+        "racket_a_rate": "frecuencia de la solución elíptica",
+        "racket_kK": "módulo elíptico e integral elíptica completa de primera especie",
+        "racket_theta": "momentos principales de inercia, del mayor al menor",
+        "racket_EL": "energía de la rotación (J) y valor del momento angular (kg·m²/s)",
+        "racket_dphi": "ángulo del mango alrededor del momento angular entre dos volteos",
+        "racket_psi": "ángulo de la cara alrededor del mango",
+        "racket_Izyx": "momentos de inercia: z alrededor del mango, y a través de la cara, x perpendicular a la cara",
+        "racket_HJ": "energía de la rotación y valor del momento angular",
+        "racket_abc": "números de forma a, b y la distancia c a la separatriz",
+        "racket_dpsi": "giro de la cara durante una vuelta del mango",
+        "racket_eps0": "distancia a la media vuelta exacta",
+        "racket_ab": "números de forma: a = I₂/I₁ − 1, b = 1 − I₂/I₃"
+      }
+    }
+  }
+}

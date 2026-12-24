@@ -2,7 +2,7 @@
  * Buffon's needle's page against a mocked engine whose answer is the real
  * engine's (`src/test/experiments.ts`): an empty floor with the expected share
  * held back, a thousand needles dropped whose estimate of π is the one the
- * engine's drop of the same seed gives (`engine-cases.json`), one needle, a
+ * engine's drop of the same seed gives (`simulate/cases`), one needle, a
  * new throw, and a needle long enough to cross two lines.
  */
 import { beforeEach, describe, expect, it } from "vitest";
@@ -11,7 +11,7 @@ import { E, legends, mockExperiments, setSlider, showAnswer } from "@/test/exper
 import { renderWithProviders } from "@/test/render";
 import { formatNumber } from "@/shared/lib/format";
 import { NeedlePage } from "./needle-page";
-import cases from "./simulate/engine-cases.json";
+import cases from "./simulate/cases/needle.json";
 import { useTried } from "./tried";
 
 beforeEach(() => {
@@ -41,7 +41,7 @@ describe("Buffon's needle", () => {
     renderWithProviders(<NeedlePage />);
     await screen.findByRole("img", { name: E.needle.view });
     fireEvent.click(screen.getByRole("button", { name: drop(1000) }));
-    const engine = cases.needle.drops.find((d) => d.ratio === 1 && d.count === 1000 && d.seed === 1777);
+    const engine = cases.drops.find((d) => d.ratio === 1 && d.count === 1000 && d.seed === 1777);
     expect(engine).toBeDefined();
     expect(
       screen.getByText(

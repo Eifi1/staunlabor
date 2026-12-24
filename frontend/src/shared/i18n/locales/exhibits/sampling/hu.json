@@ -1,0 +1,148 @@
+{
+  "experiments": {
+    "sampling": {
+      "at": {
+        "numbers": "A hang a levegő rezgése. A számítógép csak számokban tudja megőrizni: egyenlő időközönként megméri, meddig lendült ki éppen a rezgés, és minden értéket leír. Ezt hívják mintavételnek. Később a számokból újra hangot csinál.",
+        "page": "Itt Ön választja meg a hangot, azt, hogy hányszor mérjük meg, és azt, hogy milyen finoman. Kezdetben egy 7000 hertzes füttyöt, vagyis másodpercenként 7000 rezgést mérünk meg másodpercenként 8000-szer. Ami visszajön, egészen más hang."
+      },
+      "view_scene": "Fent a lejátszott hang a mérés pillanataival, középen a számok, lent a belőlük készült hang",
+      "view_chart": "Melyik hang jön vissza az egyes lejátszott hangokra",
+      "view_trick": "Három különböző hang, amely ugyanazon a kilenc ponton megy át",
+      "play": {
+        "title": "Egy hang számokba foglalva",
+        "hint": "Indítsa el a hang emelkedését a ▶ gombbal, és figyelje, mi jön vissza. Bekapcsolt hanggal mindkettőt hallja.",
+        "hear_tone": "Eredeti",
+        "hear_back": "Számokból",
+        "sound_hint": "Az „Eredeti” a választott hangot játssza le, a „Számokból” azt, amelyik visszajött, a kerekítési hibával együtt. Amíg a hang emelkedik, a visszajövőt hallja, kerekítési hiba nélkül. Semmit sem veszünk fel.",
+        "tone": "Hang",
+        "tone_hint": "Rezgés másodpercenként. A jel a mintavételi frekvencia felénél áll, ha az rajta van a skálán.",
+        "rate": "Mintavételi frekvencia",
+        "rate_hint": "Ennyiszer mérjük meg a hangot másodpercenként. A jelek: 8000, mint a digitális telefonnál, és 44 100, mint a CD-n.",
+        "bits": "Pontosság",
+        "bits_hint": "Minden értéket ennyi nullával és egyessel írunk le. Eggyel több bit megkétszerezi a lépcsők számát. A jel 8 bitnél áll.",
+        "filter": "Szűrő a mérés előtt",
+        "filter_hint": "Elvesz mindent, ami a mintavételi frekvencia felénél vagy fölötte van. Itt ideális.",
+        "caption": "Két ezredmásodperc. Fent a lejátszott hang, a pontok a mérések. Alatta az első számok, lent pedig az összes számból készült hang. 4 vagy kevesebb bitnél a lépcsőket vonalak jelzik.",
+        "back": "Visszajön",
+        "limit": "A mintavételi frekvencia fele",
+        "per_cycle": "Mérés rezgésenként",
+        "levels": "Lépcsők",
+        "error": "A kerekítési hiba ennyivel mélyebben",
+        "bits_s": "Bit másodpercenként",
+        "status": {
+          "same": "{{tone}} Hz {{back}} Hz-ként jön vissza: minden rezgésre kettőnél több mérés jut.",
+          "edge": "Rezgésenként pontosan két mérés: ez a határ. Itt hegyre és völgyre esnek, és a {{tone}} Hz visszajön. Negyed rezgéssel később mérve minden érték nulla volna.",
+          "alias": "{{tone}} Hz-ből {{back}} Hz lesz: egy rezgésre kettőnél kevesebb mérés jut, és ugyanezekhez a számokhoz a mélyebb hang is illik.",
+          "still": "Minden mérés a rezgés ugyanazon pontjára esik. Mindig ugyanaz a szám jön ki, és semmi sem hallható.",
+          "removed": "A szűrő a mérés előtt elveszi a {{tone}} Hz-et. Semmi sem hallható, de hamis hang sem.",
+          "rounding": "A kerekítési hiba {{db}} dB-lel mélyebben van.",
+          "quarter": "Itt a mérések hegyre és völgyre esnek. Negyed rezgéssel később mérve minden érték nulla volna."
+        }
+      },
+      "scene": {
+        "played": "Lejátszva: {{hz}} Hz",
+        "filtered": "A szűrő elvette: {{hz}} Hz",
+        "numbers": "Számok: {{list}}",
+        "back": "Visszajön: {{hz}} Hz",
+        "silent": "Visszajön: semmi hallható",
+        "time": "{{ms}} ezredmásodperc"
+      },
+      "chart": {
+        "back": "visszajövő hang, kHz",
+        "played": "lejátszott hang, kHz",
+        "limit": "határ: {{khz}} kHz",
+        "caption": "Szaggatva: ilyen volna, ha minden hang helyesen jönne vissza. A vastag vonal azt mutatja, ami kijön. A mintavételi frekvencia felénél lefelé törik, nullánál újra felfelé, mint egy összehajtott papírcsík."
+      },
+      "sweet": {
+        "trick": "A számok csak azt mondják meg, hol tartott a rezgés a mérés pillanataiban, a köztes időről semmit. Ugyanazokon a pontokon sok hang átmegy, és a visszaalakításkor a legmélyebb győz. Másodpercenként 8000 mérésnél 1000, 7000 és 9000 Hz pontosan ugyanazokat a számokat adja.",
+        "answer": "Milyen gyakran tehát? A megőrizni kívánt legmagasabb hang minden rezgésében kétszernél többször. Ekkor a helyes hang egyben a legmélyebb, amelyik illik, és a kerekítést leszámítva változatlanul jön vissza."
+      },
+      "trick": {
+        "caption": "Egy ezredmásodperc, másodpercenként 8000 méréssel. Mindhárom hang ugyanazokon a pontokon megy át. A legfelső jön vissza."
+      },
+      "model": {
+        "intro": "A mérések egyenlő időközönként történnek. Egy tiszta hangból mindegyik a görbe egyetlen értékét őrzi meg.",
+        "same": "Ha a frekvenciából a mintavételi frekvencia egész többszöröseit vonjuk le, egyetlen mért érték sem változik: két mérés között ekkor csak egész rezgésekkel van több vagy kevesebb.",
+        "fold": "Az ilyen értékű hangok közül a legmélyebb jön vissza: a frekvencia távolsága a mintavételi frekvencia legközelebbi többszörösétől. Ha a kivonás negatív számot ad, csak az abszolút értéke számít, mert a koszinusz előre és hátra ugyanazokat az értékeket veszi fel. 8000 mérésnél 7000 Hz-ből 1000 Hz lesz, csaknem három oktávval mélyebb.",
+        "limit": "Változatlan marad az a hang, amely a mintavételi frekvencia fele alatt van. Ez Nyquist és Shannon mintavételi tétele egy tiszta hangra.",
+        "music": "A zene sok egyszerre szóló tiszta hang. Ha mind a határ alatt van, mind helyesen jön vissza. Egy fölötte lévő hang hamis hangként bukkan fel, és a számokon már nem látszik, hogy hamis. Ezért van a szűrő a mérés előtt, nem utána.",
+        "disc": "Az ember nagyjából 20 és 20 000 Hz között hall. Ehhez másodpercenként több mint 40 000 mérés kell. A CD 44 100-at használ, a határa tehát 22 050 Hz. A közte lévő 2050 Hz a szűrőnek kell, mert egyetlen valódi szűrő sem zár el egy csapásra. A G.711 szabvány szerinti digitális telefon 8000-szer mér, és 300-tól 3400 Hz-ig visz át.",
+        "bits": "Minden értéket a 2 a Q-adikon lépcső egyikére kerekítünk. Eggyel több bit felezi a lépcsőt, és a kerekítési hibát körülbelül 6 dB-lel lejjebb viszi. A szabály olyan hangra igaz, amely a teljes skálát kihasználja, és amelynek hibái egyenletesen oszlanak el a lépcsőn.",
+        "rounding": "Egy 997 Hz-es hang, másodpercenként 44 100 méréssel, 8 biten 50 dB-lel van a kerekítési hibája fölött, a CD 16 bitjén 98 dB-lel. Ha a hang pontosan beleillik a mintavételi frekvenciába, mint 1000 Hz a 8000-be, néhány szám ismétlődik, és a hiba eltér a szabálytól.",
+        "links": "Rokon kísérletek:"
+      },
+      "computed": {
+        "intro": "Itt nem mozgást oldunk meg. A mért értékek egy koszinuszgörbe pontjai, az első mérés hegyre esik. Ez csak akkor számít, ha a hang pontosan a mintavételi frekvencia felénél vagy annak egy többszörösénél van.",
+        "sinc": "Minden mérés helyére egy hullám kerül, amely ott olyan magas, mint a mért érték, az összes többi mérésnél pedig nulla. Összeadva sima görbét adnak az összes ponton át.",
+        "solved": "Tiszta hangnál ez az összeg az ilyen értékű legmélyebb hang. Az oldal ezt közvetlenül rajzolja meg. Csak azt összegzi, amit a kerekítés tesz hozzá, mindkét oldalon a 16 legközelebbi mérésen, lágyan elhalkítva. A decibelben mért távolsághoz az összes mérés hibáját összeadja, amíg a számok ismétlődni nem kezdenek.",
+        "left_out": "Kimaradt minden, ami nem egyenletes tiszta hang, és az a halk zaj, amelyet a hangtechnikában a kerekítés előtt hozzáadnak, hogy a hiba ne torzításként hallatsszon. A szűrő itt ideális. A telefon pedig a halk hangokat finomabb lépcsőkre osztja, mint a hangosakat, itt minden lépcső egyforma."
+      },
+      "symbols": {
+        "f": "a lejátszott hang frekvenciája",
+        "fs": "mintavételi frekvencia: mérések másodpercenként",
+        "n": "a mérés sorszáma: 0, 1, 2 …",
+        "N": "egy egész szám",
+        "fr": "a visszajövő hang frekvenciája",
+        "step": "egy lépcső magassága, ha a rezgés −1-től 1-ig tart",
+        "Q": "bitek értékenként",
+        "L": "mennyivel van a kerekítési hiba a hang alatt",
+        "x": "a számokból készült hang",
+        "t": "az első mérés óta eltelt idő",
+        "xn": "az n-edik mért érték"
+      }
+    },
+    "checks": {
+      "cases": {
+        "sampling": {
+          "fold": {
+            "title": "Hat tizedből négy lesz",
+            "setting": "6000 Hz, 10 000 mérés másodpercenként.",
+            "reads": "A mintavételi frekvencia 0,6-szeresén lévő hangnak ugyanazok az értékei, mint a 0,4-szeresén lévőnek: 4000 Hz.",
+            "why": "A hajtást ellenőrzi a mintavételi frekvencia felénél. Fordított irányban 6000 Hz jönne ki."
+          },
+          "whistle": {
+            "title": "A kezdeti fütty",
+            "setting": "7000 Hz, 8000 mérés másodpercenként.",
+            "reads": "Minden |f + N · fₛ| hangnak ugyanazok az értékei, és a legkisebb jön vissza: |7000 − 8000| = 1000 Hz.",
+            "why": "Azt a beállítást ellenőrzi, amellyel az oldal kezdődik."
+          },
+          "disc": {
+            "title": "A CD határa",
+            "setting": "44 100 mérés másodpercenként.",
+            "reads": "Egy CD legfeljebb 22 050 Hz-es hangokat őrizhet meg, a mintavételi frekvenciája felét.",
+            "why": "Azt a határt ellenőrzi, amely alatt egy hang helyesen jön vissza."
+          },
+          "sixteen": {
+            "title": "16 bit: 98 decibel",
+            "setting": "997 Hz, 44 100 mérés másodpercenként, 16 bit.",
+            "reads": "Teljes hangnál a kerekítési hiba a szabály szerint 98,09 dB-lel van mélyebben.",
+            "why": "A kerekítést valódi számokon ellenőrzi: az oldal 44 100 hibát ad össze, és 98,15 dB-t kap. 997 Hz-nél egy másodpercen belül egyik mérés sem esik a rezgés ugyanazon pontjára, mint egy másik."
+          },
+          "phone": {
+            "title": "A telefon bitekben",
+            "setting": "3400 Hz, 8000 mérés másodpercenként, 8 bit.",
+            "reads": "8000 mérés egyenként 8 bittel: 64 000 bit másodpercenként.",
+            "why": "Azt ellenőrzi, hány bit kell a hanghoz. A telefon másképp osztja el a 8 bit lépcsőit, mint ez az oldal, a mennyiség ugyanaz."
+          },
+          "one_bit": {
+            "title": "Egyetlen bit",
+            "setting": "997 Hz, 44 100 mérés másodpercenként, 1 bit.",
+            "reads": "Kevés lépcsőnél a hiba már nem oszlik el egyenletesen, és a szabály nem érvényes: 7,78 dB-t adna, valójában 6,44 dB.",
+            "why": "A kerekítést ott ellenőrzi, ahol az ökölszabály csődöt mond.",
+            "step": "Minden értékből +½ vagy −½ lesz. A hiba négyzete átlagosan ½ − 2/π + ¼ = 0,1134, a hangé ½. A 4,41-es arány 6,44 dB."
+          }
+        }
+      },
+      "symbols": {
+        "sampling_fr": "visszajövő hang",
+        "sampling_f": "lejátszott hang",
+        "sampling_fs": "mintavételi frekvencia",
+        "sampling_N": "egy egész szám",
+        "sampling_fg": "a mintavételi frekvencia fele",
+        "sampling_L": "mennyivel van a kerekítési hiba a hang alatt",
+        "sampling_Q": "bitek értékenként",
+        "sampling_R": "bit másodpercenként"
+      }
+    }
+  }
+}

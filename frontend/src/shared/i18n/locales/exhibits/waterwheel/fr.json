@@ -1,0 +1,128 @@
+{
+  "experiments": {
+    "waterwheel": {
+      "at": {
+        "wheel": "Tout autour d'une roue pendent des godets percés au fond. L'eau coule en haut et goutte en bas. On ouvre le robinet : le godet du haut s'alourdit, la roue bascule et se met à tourner.",
+        "never": "Tantôt elle tourne longtemps dans un sens, ralentit, cale, puis tourne dans l'autre – quand et combien de fois, sans aucune cadence. Elle ne se répète jamais."
+      },
+      "views": {
+        "wheel": "La roue à eau et ses godets, le robinet en haut",
+        "butterfly": "Le chemin de la roue dans l'espace de ses états : sa rotation contre la hauteur de la répartition de l'eau – le papillon de Lorenz",
+        "wheel_caption": "La roue",
+        "butterfly_caption": "Le papillon de Lorenz",
+        "axes": "Axes",
+        "axes_low": "eau plutôt en bas",
+        "axes_high": "eau plutôt en haut",
+        "axes_ccw": "sens antihoraire",
+        "axes_cw": "sens horaire",
+        "axes_steady": "Ici, la roue tournerait régulièrement"
+      },
+      "play": {
+        "title": "Ouvrir le robinet",
+        "hint": "Réglez le robinet sur peu d'eau, sur davantage, puis sur beaucoup, et regardez ce que fait la roue à chaque fois.",
+        "tap": "Robinet",
+        "tap_hint": "ρ : la quantité d'eau qui arrive, rapportée aux fuites et au frein.",
+        "brake": "Frein",
+        "brake_hint": "σ : la force du frein de l'axe, rapportée à l'inertie de la roue et aux fuites.",
+        "turn_hint": "Ou tournez avec la souris ou le doigt le levier du robinet et le bouton sur l'axe, le frein. En lâchant, la roue repart depuis le début.",
+        "regime_still": "Trop peu d'eau : les fuites l'emportent avant que le godet du haut soit assez lourd. La roue reste immobile.",
+        "regime_steady": "La roue tourne régulièrement dans un sens – lequel, c'est la première petite impulsion qui en décide.",
+        "regime_chaotic": "Chaos : la roue ne trouve aucune rotation régulière. Elle change de sens sans suivre de motif.",
+        "regime_pattern": "La roue change sans cesse de sens, mais selon un motif fixe qui se répète.",
+        "regime_starting": "En 200 secondes, la roue ne trouve ici pas encore de marche stable.",
+        "rate": "Rotation de la roue",
+        "rpm": "tr/min",
+        "hopf": "Instable dès un robinet de"
+      },
+      "model": {
+        "intro": "Ce qui compte, c'est la répartition de l'eau autour de la roue – plus précisément, à quelle distance son centre de gravité se trouve à côté de l'axe et au-dessus ou au-dessous. Avec cela et la rotation de la roue s'écrivent trois équations.",
+        "wheel": "La répartition de l'eau tourne avec la roue, l'eau arrive en haut et fuit partout ; la pesanteur fait tourner la roue quand l'eau est d'un côté, et l'axe freine.",
+        "lorenz": "Avec le temps en unités des fuites et convenablement mises à l'échelle, ce sont exactement les équations de Lorenz, tirées en 1963 d'un modèle de l'écoulement de l'air – avec b = 1 au lieu de 8/3.",
+        "hopf": "Au-dessus de ce débit, même la rotation régulière n'est plus stable : la roue change sans cesse de sens, le plus souvent de façon chaotique, à certains débits selon un motif fixe. Même en dessous, elle peut rester chaotique depuis le repos, alors que la rotation régulière tiendrait."
+      },
+      "symbols": {
+        "ab": "la répartition de l'eau : sur le côté, et haut contre bas",
+        "omega": "la rotation de la roue",
+        "k": "la vitesse de fuite des godets",
+        "q": "la quantité d'eau qui arrive en haut",
+        "nu": "le frein de l'axe",
+        "i": "le moment d'inertie de la roue",
+        "r": "le rayon de la roue",
+        "x": "la rotation en unités des fuites",
+        "yz": "la position du centre de gravité de l'eau, mise à l'échelle",
+        "sigma": "le frein rapporté à l'inertie et aux fuites",
+        "rho": "le débit rapporté au frein et aux fuites"
+      },
+      "sweet": {
+        "lorenz": "La rotation de la roue sur 200 secondes. En 1963, Lorenz cherchait un modèle simple du temps qu'il fait et trouva ces trois équations – et que d'infimes différences au départ rendent la prévision sans valeur au bout de peu de temps. La roue à eau est ce modèle à toucher.",
+        "chaotic": "En 200 secondes, la roue change ici {{reversals}} fois de sens, jamais à la même cadence.",
+        "pattern": "En 200 secondes, la roue change ici {{reversals}} fois de sens, une fois lancée à une cadence fixe : les intervalles entre les changements se répètent. Au-dessus du seuil du chaos aussi, il existe de tels débits.",
+        "starting": "En 200 secondes, la roue ne trouve ici pas encore de marche stable : ce temps ne montre pas si elle se calme plus tard.",
+        "steady": "À ce débit, une fois lancée, la roue tourne régulièrement à {{rpm}} tours par minute.",
+        "still": "À ce débit, la roue reste immobile."
+      },
+      "chart": {
+        "time": "Temps"
+      },
+      "computed": {
+        "system": "Trois équations du premier ordre, celles de Lorenz, par la méthode de Runge-Kutta, par pas d'un centième du temps de fuite. Remises à l'échelle, elles donnent la rotation de la roue et le remplissage de chaque godet. Le test calcule les propres équations de la roue en secondes et retrouve les mêmes nombres.",
+        "tau": "le temps en unités des fuites"
+      }
+    },
+    "checks": {
+      "cases": {
+        "waterwheel": {
+          "start": {
+            "title": "La première impulsion grandit",
+            "setting": "Robinet ρ = 28, frein σ = 10, comme à l’ouverture de la page : la roue à l’arrêt, pleine en haut, poussée d’un rien ; mesuré entre 1,5 s et 2,5 s.",
+            "reads": "Depuis le repos, une petite impulsion grandit selon la plus grande valeur propre des équations à roue immobile, (−1 − σ + √((1 − σ)² + 4ρσ))/2 par temps de fuite 1/K.",
+            "why": "Vérifie le robinet et le frein dans la boucle des pas de temps, tant que la roue est encore presque immobile : 2,37 par seconde, l’impulsion double toutes les 0,29 s. L’écart de 3 · 10⁻⁵ vient pour l’essentiel de la seconde part, celle qui s’amortit, pas encore tout à fait disparue après 1,5 s."
+          },
+          "steady": {
+            "title": "Peu d’eau : rotation régulière",
+            "setting": "Robinet ρ = 5, frein σ = 10 ; la roue partant du repos, relevé à la fin des 200 s que montre la page.",
+            "reads": "Au-dessus de ρ = 1, la roue peut tourner régulièrement, à x = √(b(ρ − 1)) en unités des fuites ; pour la roue à eau, b = 1.",
+            "why": "Vérifie les termes non linéaires et le b de la roue : 3,82 tr/min. Avec le b = 8/3 de Lorenz pour l’air, ce serait 6,24 tr/min.",
+            "step": "La première source donne la rotation régulière des équations de Lorenz pour tout b ; que b = 1 pour la roue à eau figure dans la seconde. Retour à la roue : rotation Ω = K·x, un tour vaut 2π."
+          },
+          "threshold": {
+            "title": "Le seuil du chaos",
+            "setting": "Frein σ = 15 au lieu de 10 ; relevé dans l’encadré « Instable dès un robinet de ».",
+            "reads": "Au-dessus de ρ_H = σ(σ + b + 3)/(σ − b − 1), même la rotation régulière n’est plus stable.",
+            "why": "Vérifie le seuil qu’indique la page, avec le b de la roue : 21,9 pour σ = 15. Avec le b = 8/3 de Lorenz, on y lirait 27,4.",
+            "step": "Les deux premières sources donnent le seuil pour tout b ; on y met le b = 1 de la roue à eau, tiré de la troisième."
+          },
+          "volume": {
+            "title": "Un volume d’états se contracte",
+            "setting": "Robinet ρ = 28, frein σ = 10 : une minuscule boîte d’états, large de 2 · 10⁻⁵, autour de l’état de la roue après 20 s, calculée 2,5 s de plus comme sur la page.",
+            "reads": "Les équations de Lorenz contractent tout volume d’états au même rythme, selon e^(−(σ + 1 + b)·K·t), où que se trouve la roue.",
+            "why": "Vérifie les trois amortissements à la fois, frein, fuites et le b de la roue, en plein chaos : après 2,5 s, il reste 0,248 % du volume. L’écart de 2 · 10⁻⁵ est l’erreur de la méthode de Runge-Kutta sur ces 50 pas.",
+            "step": "Les sources donnent la contraction pour tout b, dans le temps τ de Lorenz ; on y met le b = 1 de la roue à eau, tiré de la troisième, et τ = K·t."
+          },
+          "wheel": {
+            "title": "Les équations de la roue elle-même",
+            "setting": "Robinet ρ = 28, frein σ = 10, comme à l’ouverture de la page ; relevé après 12 s, passé les deux premiers changements de sens.",
+            "reads": "La répartition de l’eau tourne avec la roue, l’eau arrive en haut et fuit partout ; la pesanteur fait tourner la roue, l’axe freine. Calculé ici en secondes, pour une roue de 0,5 m de rayon et un frein de 1 N·m·s.",
+            "why": "Vérifie que les équations de Lorenz avec b = 1 sont bien la roue, conversion en tours comprise : 19,04 tr/min après 12 s. Tout autre rayon et tout autre frein ayant les mêmes σ et ρ donnent le même nombre.",
+            "step": "La source écrit le frein κ + Q_tot·R² et la pesanteur sur la roue inclinée g·sin α ; ici, ils s’appellent ν et g. L’inertie et le débit découlent de σ = ν/(K·I) et ρ = π·g·r·q/(ν·K²)."
+          }
+        }
+      },
+      "symbols": {
+        "wheel_growth": "taux de croissance de l’impulsion",
+        "wheel_leak": "taux de fuite des godets, 0,2 par seconde",
+        "wheel_sigma": "le frein rapporté à l’inertie et aux fuites, ν/(K·I)",
+        "wheel_rho": "le robinet : le débit rapporté au frein et aux fuites, π·g·r·q/(ν·K²)",
+        "wheel_b": "le troisième paramètre de Lorenz ; 1 pour la roue à eau",
+        "wheel_rpm": "la vitesse de rotation de la roue",
+        "wheel_rhoH": "le robinet à partir duquel la rotation régulière n’est plus stable",
+        "wheel_volume": "volume d’une petite boîte d’états",
+        "wheel_ab": "la répartition de l’eau : sur le côté, et haut contre bas",
+        "wheel_rate": "la rotation de la roue",
+        "wheel_inflow": "le débit qui arrive en haut",
+        "wheel_nu": "le frein de l’axe",
+        "wheel_radius": "le rayon de la roue"
+      }
+    }
+  }
+}

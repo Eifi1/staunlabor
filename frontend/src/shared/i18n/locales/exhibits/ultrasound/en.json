@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "ultrasound": {
+      "at": {
+        "click": "A probe lies on a block and sends a very short, very high tone into it. The tone is so high that no human hears it: ultrasound. Wherever the material changes, part of it comes back as an echo. A late echo comes from deep down, a strong one is drawn bright: so every click becomes one line of the picture.",
+        "page": "Slide the probe across the block and the picture grows. What is inside is made up: fat, tissue, a tube of blood, a piece of bone and thin wires. This is about the principle, not about an examination."
+      },
+      "view_scan": "At the top the probe on the block, below it the grey picture as far as it has been scanned, with the depth in millimetres; beside it the echoes of the present line; at the right two lenses on four pairs of wires, near the surface and deep down",
+      "view_trade": "Four bars hang down by different lengths: 2.5 MHz reaches 240 mm and shows 0.62 mm, 5 MHz 120 mm and 0.31 mm, 10 MHz 60 mm and 0.15 mm, 15 MHz 40 mm and 0.10 mm",
+      "scene": {
+        "fat": "fat",
+        "tissue": "tissue",
+        "blood": "blood",
+        "bone": "bone",
+        "trace": "echoes",
+        "upper": "Lens: upper wires",
+        "lower": "Lens: deep wires",
+        "gaps": "gap in the pair, mm"
+      },
+      "chart": {
+        "deep": "{{n}} mm deep",
+        "fine": "{{n}} mm fine",
+        "caption": "How deep the click reaches in average soft tissue if 60 dB may be lost there and back. Below it the smallest gap in depth that it still separates."
+      },
+      "play": {
+        "title": "Build up the picture",
+        "hint": "The probe moves across the block by itself, twelve lines a second. With the slider you move it by hand. “One click” shows a single click, slowed down some 40,000 times.",
+        "caption": "The block is made up, 60 mm wide and 75 mm deep. The frames in the picture show where the lenses look; they stretch the depth more than the width.",
+        "click": "One click",
+        "mhz": "Pitch of the click",
+        "mhz_hint": "The frequency in millions of oscillations a second. Higher: finer, but less deep.",
+        "line": "Place of the probe",
+        "line_hint": "Every line you slide the probe across joins the picture.",
+        "contact": "Between probe and skin",
+        "contacts": {
+          "gel": "Gel",
+          "air": "Air"
+        },
+        "open": "Cut the block open",
+        "open_note": "Draws in what is really inside the block.",
+        "detail_tile": "Smallest gap separated",
+        "reach_tile": "How deep the click reaches",
+        "reach_note": "at a loss of 60 dB, a rule of thumb",
+        "pulse_tile": "Length of the click",
+        "echo_tile": "Echo from the bottom after",
+        "pictures_tile": "Pictures a second",
+        "pictures_note": "at most, with 120 lines",
+        "status": {
+          "growing": "Click by click, one line is added.",
+          "none": "In the upper lens no pair has its upper and lower wire apart: the click is too long.",
+          "apart": "In the upper lens the two wires are apart from a gap of {{gap}} mm on.",
+          "deep": "The probe still receives echoes from the wires deep down too.",
+          "lost": "The probe no longer receives anything from the wires deep down.",
+          "air": "There is air between probe and skin: the way in and out again costs {{db}} dB, and the probe receives nothing from the block any more."
+        }
+      },
+      "sweet": {
+        "two": "The machine reads two things off every echo: when it comes and how strong it is. The time gives the depth, the strength gives the brightness. Line beside line, that makes a picture. In principle there is no more to it.",
+        "trade": "Why not simply take the highest tone? A high tone has short waves, so the click gets shorter and separates finer things. But tissue swallows high tones more. In this model the ratio stays the same: the reach is always some 390 times the smallest gap separated. Fine or deep, not both at once.",
+        "shadow": "The picture also shows what happened to the sound on its way. The bone throws back 41 % and swallows nearly all the rest: behind it, all is black. Blood swallows little: the tissue behind it is brighter, though it is no different there.",
+        "mri": "Without any sound, but with an echo too, another machine looks into the body:"
+      },
+      "model": {
+        "depth": "The sound goes there and back, so half the way belongs to the delay t. The machine reckons with the same speed of sound everywhere.",
+        "depth_numbers": "At 1540 m/s, the usual value for soft tissue, an echo from a depth of 10 cm is back after 130 microseconds. In our block it takes 97 microseconds from the bottom. Only then does the next click follow. With 120 lines, that allows at most 86 pictures a second.",
+        "step": "An echo arises where the impedance changes: density times the speed of sound. R is the share of the sound's energy that comes back if the sound meets the boundary head-on.",
+        "step_numbers": "From fat to tissue it is 1.4 %, from tissue to blood 0.014 %, from tissue to bone 41 %. The rest goes on and can give deeper echoes. “Tissue” has the impedance of muscle here.",
+        "gel": "From air to fat 99.9 % comes back. So even a gap of air between probe and skin, if wider than a wave, shuts the sound out: on the way in and out again 117 dB are lost. The gel fills the gap; it carries sound much as water does.",
+        "loss": "On its way the sound loses the same number of decibels with every centimetre, and more the higher the tone. The factor 2 stands for there and back.",
+        "loss_numbers": "10 dB means a tenth of the energy, 20 dB a hundredth. From a depth of 5 cm, 25 dB are missing at 5 MHz and 50 dB at 10 MHz: a hundred-thousandth is left. The machine amplifies late echoes accordingly, so that the same tissue is equally bright everywhere.",
+        "detail": "Two things one behind the other give two separate echoes if they lie at least half a click's length apart. Here the click has two waves; at 5 MHz it separates 0.31 mm.",
+        "steer": "A real probe has many small sources of sound side by side. If each clicks a little later than its neighbour, the sound leaves at a slant: the beam swings without anything moving.",
+        "steer_numbers": "With a spacing of 0.15 mm and 30° it is 0.05 microseconds from source to source. Our probe does not swing its beam, it is slid along.",
+        "bat": "An animal, too, finds its way by echoes, only in air and with much lower tones:"
+      },
+      "computed": {
+        "line": "For each of the 120 lines it is known which materials come at which depth. At every boundary the formula gives the echo, in between the loss is added up. From that the grey at every place follows directly, without time steps. In the picture every echo is as long as the smallest gap separated.",
+        "own": "The block, the strength of the wires, the faintest echo the probe still receives and the grain in the tissue are our choice. In real pictures the grain arises because countless tiny echoes overlap; here it is drawn by lot. Sideways the picture blurs with depth, because the beam is wider there.",
+        "left_out": "Left out is that sound runs a little slower in fat and much faster in bone. At 1450 m/s the 12 mm of fat would appear as 12.7 mm on a real machine. Echoes thrown aside at a slant, echoes that run to and fro several times, and noise are missing too."
+      },
+      "symbols": {
+        "z": "depth",
+        "c": "speed of sound",
+        "t": "time from the click to the echo",
+        "R": "share of the energy that comes back",
+        "Z1": "impedance before the boundary",
+        "Z2": "impedance behind the boundary",
+        "L": "loss there and back",
+        "alpha": "loss per centimetre and megahertz",
+        "f": "frequency of the click",
+        "Delta": "smallest gap in depth that is separated",
+        "N": "number of waves in a click",
+        "lambda": "wavelength",
+        "tau": "delay from one source to the next",
+        "d": "spacing of the sources",
+        "theta": "angle by which the beam swings"
+      }
+    },
+    "checks": {
+      "cases": {
+        "ultrasound": {
+          "step": {
+            "title": "From fat to muscle: 1.4 %",
+            "setting": "5 MHz, gel, the probe above the wires.",
+            "reads": "The share that the boundary between fat and tissue throws back.",
+            "why": "Checks the formula for the echo at a boundary. The source rounds to two digits, hence the tolerance."
+          },
+          "air": {
+            "title": "Air shuts out: 99.9 % comes back",
+            "setting": "5 MHz, air instead of gel.",
+            "reads": "The share that the boundary between air and fat throws back.",
+            "why": "Checks why gel is needed. The source reckons with average soft tissue, we with fat."
+          },
+          "clock": {
+            "title": "An echo from 7.5 cm: 97.5 microseconds",
+            "setting": "5 MHz, gel.",
+            "reads": "The time until the echo from the bottom of the block is back.",
+            "why": "Checks the way there and back. The source has 130 microseconds for 10 cm, rounded; three quarters of that."
+          },
+          "detail": {
+            "title": "At 5 MHz: 0.31 mm separated",
+            "setting": "5 MHz, gel, two waves a click.",
+            "reads": "The smallest gap in depth that is separated.",
+            "why": "Checks the half length of the click. The source rounds to two digits, hence the tolerance."
+          },
+          "reach": {
+            "title": "At 5 MHz: 12 cm deep",
+            "setting": "5 MHz, gel.",
+            "reads": "The depth from which an echo loses 60 dB there and back.",
+            "why": "Checks the loss per centimetre and megahertz, and that the way counts twice."
+          },
+          "gap": {
+            "title": "Through the gap of air and back: 117 dB",
+            "setting": "5 MHz, air instead of gel.",
+            "reads": "The loss at the skin, there and back.",
+            "why": "Checks that both boundaries of the gap and both directions are counted.",
+            "step": "The table of impedances gives, for each of the two boundaries, the share 1 − R that goes through. The two shares are multiplied, squared for the way back, and turned into decibels."
+          }
+        }
+      },
+      "symbols": {
+        "ultrasound_R": "share of the energy that comes back",
+        "ultrasound_Z1": "impedance before the boundary",
+        "ultrasound_Z2": "impedance behind the boundary",
+        "ultrasound_t": "time from the click to the echo",
+        "ultrasound_z": "depth",
+        "ultrasound_c": "speed of sound",
+        "ultrasound_Delta": "smallest gap in depth that is separated",
+        "ultrasound_N": "number of waves in a click",
+        "ultrasound_lambda": "wavelength",
+        "ultrasound_L": "loss there and back",
+        "ultrasound_alpha": "loss per centimetre and megahertz",
+        "ultrasound_f": "frequency of the click",
+        "ultrasound_R1": "share that comes back at the first boundary",
+        "ultrasound_R2": "share that comes back at the second boundary"
+      }
+    }
+  }
+}

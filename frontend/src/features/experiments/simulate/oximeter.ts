@@ -1,6 +1,6 @@
 /**
  * The clip on the finger, in the browser: the engine's oximeter (`pulse_oximetry.py`), ported
- * function for function and held to it by `engine-cases.json` (`simulate.test.ts`). The page asks
+ * function for function and held to it by `simulate/cases` (`simulate.test.ts`). The page asks
  * this file, not a route. What the model is and what it leaves out stands in the engine's docstring.
  */
 

@@ -1,0 +1,193 @@
+{
+  "experiments": {
+    "sleep": {
+      "at": {
+        "week": "Deux choses décident du moment où l’on s’endort : une pression de sommeil qui monte à l’état de veille et redescend dans le sommeil, et une horloge interne qui fixe à quelle pression on s’endort et à laquelle on se réveille. C’est ainsi qu’Alexander Borbély l’a décrit à Zurich en 1982.",
+        "play": "Ici s’écoule une semaine. Le deuxième jour, quelque chose s’intercale : une nuit blanche, une sieste, des gardes de nuit ou un vol à travers les fuseaux horaires. Regardez quand la courbe touche les deux seuils.",
+        "end": "Les nombres sont des moyennes de jeunes adultes. Personne ne dort exactement selon cette courbe, et ce n’est pas un conseil pour votre sommeil."
+      },
+      "view_front": "La pression de sommeil sur trois jours, entre le seuil d’endormissement et celui du réveil",
+      "view_week": "Le sommeil de la semaine, une ligne par jour",
+      "view_sleepy": "De combien la pression de sommeil dépasse le seuil d’endormissement ou reste dessous",
+      "view_length": "Combien de temps on dort, selon l’heure du coucher",
+      "front": {
+        "day": "Jour {{day}}",
+        "now": "Jour {{day}}, {{clock}}",
+        "pressure": "Pression de sommeil {{s}} %",
+        "upper": "ici on s’endort",
+        "lower": "ici on se réveille"
+      },
+      "week": {
+        "caption": "Toute la semaine, de minuit à minuit. Barres épaisses : sommeil. Barres fines : éveillé bien que la pression dépasse le seuil d’endormissement."
+      },
+      "sleepy": {
+        "axis_day": "jour",
+        "axis_points": "points au-dessus du seuil",
+        "over": "ici on s’endormirait",
+        "caption": "La pression de sommeil moins le seuil d’endormissement, tant qu’on est éveillé. Au-dessus de la ligne, on s’endormirait si rien ne nous tenait éveillé."
+      },
+      "length": {
+        "axis_bed": "au lit à (h)",
+        "axis_hours": "sommeil (heures)",
+        "caption": "Combien de temps on dort en se couchant après 16 à 40 heures de veille. Ligne : le modèle. Points : six hommes à Stockholm, qui ont dormi jusqu’à se réveiller d’eux-mêmes (Åkerstedt et Gillberg 1981, lu sur leur figure)."
+      },
+      "play": {
+        "title": "Une semaine de veille et de sommeil",
+        "hint": "Appuyez sur « 5 h », puis sur « 12 h », et comparez la pression et le seuil. « Lancer » fait défiler la semaine. Choisissez ensuite ce qui s’intercale le deuxième jour.",
+        "to_five": "5 h",
+        "to_noon": "12 h",
+        "what": "Le jour 2 s’intercale",
+        "whats": {
+          "usual": "rien",
+          "awake": "rester éveillé",
+          "nap": "sieste",
+          "shift": "garde de nuit",
+          "flight": "vol"
+        },
+        "speeds": {
+          "2": "1 s = 2 h",
+          "6": "1 s = 6 h",
+          "12": "1 s = 12 h"
+        },
+        "points": "pt",
+        "awake": "Rester éveillé",
+        "awake_hint": "On reste éveillé tant d’heures à partir du réveil du jour 2. Les repères : 24, jusqu’au lendemain matin ; 40, jusqu’au lendemain soir ; 64, deux nuits de suite.",
+        "nap_at": "Sieste à",
+        "nap_at_hint": "On s’allonge à cette heure. Avant 11 h 30 environ, cela ne marche pas ici : la pression est encore sous le seuil du réveil.",
+        "nap": "Durée",
+        "nap_hint": "On dort ce temps-là, sauf si la pression retombée réveille avant.",
+        "nights": "Gardes de nuit",
+        "nights_hint": "On travaille tant de nuits de 22 h à 6 h, puis on va droit au lit. L’horloge interne reste ici où elle est.",
+        "zones": "Fuseaux horaires",
+        "zones_hint": "Vers l’est plus, vers l’ouest moins. On atterrit le jour 2 à 12 h, heure locale ; ensuite l’horloge interne rattrape une heure par jour.",
+        "rise": "Montée τw",
+        "rise_hint": "Plus il est grand, plus la pression monte lentement à l’état de veille et plus on s’endort tard. Le repère : 18,18 heures. Les adolescents sont plus lents selon Hagenauer et Lee (2013).",
+        "fall": "Descente τs",
+        "fall_hint": "Plus il est grand, plus la pression baisse lentement dans le sommeil et plus on dort longtemps. Le repère : 4,2 heures.",
+        "swing": "Horloge interne A",
+        "swing_hint": "L’horloge interne élève et abaisse d’autant les deux seuils. À 0, il n’y a pas d’horloge et le sommeil dérive au fil de la semaine. Le repère : 12.",
+        "caption": "La pression de sommeil en pour cent sur trois jours. Teinté : sommeil. En haut le seuil d’endormissement, en bas celui du réveil ; l’horloge interne élève et abaisse les deux.",
+        "habit": "D’habitude : sommeil de {{bed}} à {{wake}}.",
+        "next": "Ensuite : le jour {{day}} de {{bed}} à {{wake}}.",
+        "usual_tile": "Sommeil habituel",
+        "next_tile": "Sommeil ensuite",
+        "mean_tile": "Sommeil par jour, cette semaine",
+        "sleepiest_tile": "Maximum au-dessus du seuil",
+        "misses_tile": "Écart aux mesures",
+        "status": {
+          "asleep": "Jour {{day}}, {{clock}} : endormi. La pression est descendue à {{s}} % ; on se réveille à {{mark}} %.",
+          "awake": "Jour {{day}}, {{clock}} : éveillé depuis {{awake}} h. La pression est à {{s}} %, on s’endort à {{mark}} %.",
+          "over": "Jour {{day}}, {{clock}} : éveillé depuis {{awake}} h, pression {{s}} %, seuil {{mark}} %. Soit {{over}} points au-dessus."
+        },
+        "wanders": "Sans heure fixe : chaque jour, on s’endort à une autre heure."
+      },
+      "model": {
+        "intro": "Le modèle suit une seule grandeur, la pression de sommeil S entre 0 et 1, ici en pour cent. Elle représente ce qui s’accumule à l’état de veille ; ce que c’est dans le cerveau, le modèle le laisse ouvert. Dans le sommeil, elle se voit aux ondes lentes de l’EEG.",
+        "awake": "À l’état de veille, la pression monte, vite d’abord, puis de plus en plus lentement : après le temps τw, près des deux tiers du chemin jusqu’à 1 sont faits.",
+        "asleep": "Dans le sommeil elle baisse, le plus vite au début : après le temps τs, il en reste un bon tiers.",
+        "pressure_numbers": "Pour de jeunes adultes, Serge Daan, Domien Beersma et Borbély ont trouvé en 1984 les temps 18,18 et 4,2 heures. Après 16 heures de veille, la pression est ici à 62 %, après 40 à 90 %, après 64 à 97 %. Elle ne peut guère monter plus haut : une seconde nuit blanche n’allonge presque plus le sommeil qui suit.",
+        "clock": "L’horloge interne continue de tourner même sans sommeil, un tour en 24 heures. Cinq sinus rendent son onde asymétrique : elle monte plus vite qu’elle ne descend.",
+        "clock_numbers": "Elle est au plus bas à 4 h 36 et au plus haut à 12 h 36 : huit heures de montée, seize de descente. L’heure t₀ = 8,6 est choisie sur cette page pour qu’on se réveille à 7 h.",
+        "thresholds": "L’horloge élève et abaisse ensemble deux seuils. Si la pression atteint par le bas le seuil supérieur, H, on s’endort ; si elle atteint par le haut le seuil inférieur, L, on se réveille.",
+        "threshold_numbers": "En moyenne, les seuils sont à 67 et 17 %, et l’horloge les déplace de 12 points vers le haut et vers le bas. On s’endort alors ici à 22 h 57 et on se réveille à 7 h, après 8,1 heures.",
+        "sleepy": "L’écart au seuil supérieur montre combien on a sommeil. Si M est inférieur à zéro, on reste éveillé tout seul ; à zéro, on s’endort ; au-dessus, seule autre chose nous tient éveillé.",
+        "sleepy_numbers": "Pendant la nuit blanche, M est au plus haut à 5 h 41, 18 points, et au plus bas à 11 h 46, 3 points. Puis il remonte, à 28 points à 23 h. Les six hommes de Stockholm aussi se disaient le plus fatigués entre 5 et 7 h.",
+        "disturbed": "Une sieste d’une heure à 15 h abaisse la pression : on ne s’endort alors qu’à 0 h 49. Après une garde de nuit jusqu’à 6 h, on dort 4,5 heures au lieu de 8,1. Après un vol de six fuseaux vers l’est, on ne s’endort qu’à 1 h 44 et on dort jusqu’à 11 h 20 ; vers l’ouest, dès 20 h 29, et à 2 h 32 on est réveillé.",
+        "wrong": "À deux endroits, le modèle se trompe à coup sûr. Beaucoup de gens ont sommeil en début d’après-midi et sont particulièrement éveillés le soir avant de dormir ; ici, le sommeil gagne régulièrement tout l’après-midi. Et Randy Gardner, qui s’est couché en 1964 après 264 heures sans sommeil, a dormi, selon ses propres mots, un peu plus de 14 heures ; le modèle le réveille, couché au petit matin, après un peu plus de cinq."
+      },
+      "computed": {
+        "system": "Tout le modèle est une équation différentielle du premier ordre pour S et une règle pour le changement. z vaut 0 à l’état de veille et 1 dans le sommeil.",
+        "equation": "À l’état de veille, S tend vers 1, dans le sommeil vers 0, chaque fois d’autant plus vite qu’il en est loin. Au seuil supérieur, z saute à 1, au seuil inférieur il revient à 0.",
+        "solved": "Entre deux seuils, les deux formules pour S sont valables ; aucun pas de temps n’est nécessaire. On ne cherche que l’instant où la courbe touche un seuil : d’abord par pas de six minutes, puis par dichotomie. La page calcule aussi les trois semaines qui précèdent celle montrée, pour que la semaine commence dans l’habitude. Le navigateur calcule les mêmes formules.",
+        "clockless": "Sans horloge interne, les seuils ne bougent pas, et un jour dure le temps du chemin de L₀ à H₀ et retour : 16,77 heures de veille et 5,76 de sommeil, 22,53 en tout.",
+        "misses": "Voilà de combien le sommeil du modèle s’écarte en moyenne des sept mesurés : la moyenne quadratique des écarts, 0,6 heure.",
+        "source": "L’article de Borbély de 1982 n’a pas été lu pour cette page, et de celui de 1984 seulement le résumé. Les équations se trouvent chez Skeldon, Dijk et Derks (2014), les nombres chez Hagenauer et Lee (2013) et chez Rajdev et autres (2013). Pour la troisième part de l’horloge, Skeldon et autres impriment 0,007 au lieu de 0,07 ; on se réveillerait alors près de cinq minutes plus tôt.",
+        "left_out": "Laissés de côté : la lumière, le café, le réveille-matin et la volonté ; les stades du sommeil ; les heures en avion ; le fait que l’horloge interne puisse se décaler un peu avec le travail de nuit ; et que pression et horloge s’influencent, ce dont il y a des indices."
+      },
+      "symbols": {
+        "S": "pression de sommeil, entre 0 et 1",
+        "S0": "pression de sommeil au réveil ou à l’endormissement",
+        "t": "temps écoulé depuis",
+        "tauw": "lenteur de la montée à l’état de veille",
+        "taus": "lenteur de la baisse dans le sommeil",
+        "taus_both": "lenteur de la montée et de la baisse",
+        "C": "état de l’horloge interne, environ entre −1 et 1",
+        "a": "part du k-ième sinus",
+        "hour": "heure du jour",
+        "t0": "heure à laquelle l’onde passe par zéro en montant",
+        "HL": "seuil d’endormissement et seuil du réveil",
+        "H0L0": "leurs moyennes, 0,67 et 0,17",
+        "A": "de combien l’horloge interne déplace les seuils",
+        "M": "somnolence : écart au seuil d’endormissement",
+        "z": "0 à l’état de veille, 1 dans le sommeil",
+        "T": "durée d’un jour sans horloge interne",
+        "Delta": "écart moyen aux mesures",
+        "D": "durée du sommeil dans le modèle après wᵢ heures de veille",
+        "Di": "durée de sommeil mesurée",
+        "w": "heures de veille avant le sommeil"
+      },
+      "sweet": {
+        "trick": "On n’a pas sommeil parce que la pression de sommeil est forte, mais parce qu’elle dépasse le seuil d’endormissement. Pendant une nuit blanche, la pression ne cesse de monter. Mais dès le petit matin, l’horloge interne relève le seuil, et plus vite que la pression ne monte. C’est pourquoi on redevient plus éveillé dans la matinée sans avoir dormi.",
+        "numbers": "À 5 h, après 22 heures de veille, la pression est à 73 % et le seuil à 55 % : 18 points au-dessus. À 12 h, la pression est montée à 82 %, mais le seuil à 79 % : plus que 3 points. Sur une échelle de 1 à 13, les hommes de Stockholm notaient leur fatigue à près de 11 au petit matin et à environ 6½ vers midi.",
+        "length": "La même horloge décide combien de temps on dort. Qui se couche à 7 h après la nuit se réveille au bout de 4,2 heures, moitié moins que d’habitude. Qui tient jusqu’à 19 h dort 11,0 heures. Et qui attend 23 h, 8,6 : une nuit perdue ne se rattrape pas heure pour heure."
+      }
+    },
+    "checks": {
+      "cases": {
+        "sleep": {
+          "sleepiest": {
+            "title": "Le plus fatigué entre 5 et 7 h",
+            "setting": "24 heures de veille à partir du réveil du jour 2 ; montré le jour 3 à 5 h 42.",
+            "reads": "Åkerstedt et Gillberg, 1981 (résumé) : la fatigue déclarée par six hommes variait nettement avec l’heure et était la plus forte entre 5 et 7 h du matin.",
+            "why": "Vérifie quand la fatigue de la page est la plus forte : à 5,7 h, à 5 % du milieu entre 5 et 7. Une heure de part et d’autre est admise, un sixième. Cela vérifie aussi t₀, que la page a choisi elle-même."
+          },
+          "morning": {
+            "title": "Au lit le matin : moitié moins de sommeil",
+            "setting": "24 heures de veille, puis au lit à 7 h ; montré au réveil à 11 h 12.",
+            "reads": "Åkerstedt et Gillberg, 1981 : la durée du sommeil variait fortement avec l’heure, la plus longue après un coucher le soir. Après un coucher le matin, elle était réduite à environ la moitié.",
+            "why": "Vérifie le sommeil après une nuit blanche par rapport au sommeil habituel : 4,2 heures sur 8,0, 0,52 au lieu de ½, 4,9 % d’écart. « Environ la moitié » est un mot, pas un nombre ; 20 % sont admis, soit 0,4 à 0,6."
+          },
+          "evening": {
+            "title": "Au lit à 19 h : un peu plus de 11 heures",
+            "setting": "36 heures de veille, puis au lit à 19 h ; montré peu avant le réveil du jour 4.",
+            "reads": "Åkerstedt et Gillberg, 1981, figure 3 : durée moyenne du sommeil de six hommes à sept heures de coucher. Le sommeil de 19 h était plus long que celui de 23 h, sans doute abrégé par l’éveil croissant du matin.",
+            "why": "Vérifie le plus long sommeil mesuré. On a lu sur la figure 672 minutes, 11,2 heures ; le modèle donne 11,05, soit 1,4 % de moins. Est admise l’erreur type tracée sur la figure, environ 40 minutes ou 6 %."
+          },
+          "engineers": {
+            "title": "3,3 heures de moins après la garde de nuit",
+            "setting": "Quatre gardes de nuit de 22 h à 6 h ; montré le jour 3 au réveil après la première.",
+            "reads": "Torsvall, Åkerstedt et Gillberg, 1981 : chez des conducteurs de locomotive de deux groupes d’âge, le sommeil de jour après le travail de nuit était plus court d’environ 3,3 heures que celui de nuit après le travail de jour.",
+            "why": "Vérifie ce que coûte une garde de nuit : le modèle donne 4,45 heures au lieu de 8,06, 3,6 de moins, à 9,3 % de la mesure. Leurs services finissaient à d’autres heures ; se coucher une heure plus tôt ou plus tard change environ 0,3 heure. 15 % sont admis."
+          },
+          "clockless": {
+            "title": "Sans horloge interne, le jour dure 22,5 heures",
+            "setting": "Horloge interne à 0, une semaine où rien ne s’intercale ; montré le jour 2 à l’endormissement.",
+            "reads": "Skeldon, Dijk et Derks, 2014 : la pression baisse exponentiellement dans le sommeil et tend vers une limite supérieure à l’état de veille ; le changement a lieu à deux seuils. Hagenauer et Lee, 2013 : 18,18 et 4,2 heures, seuils de 0,17 et 0,67 en moyenne.",
+            "why": "Vérifie tout le calcul de la page, recherche des seuils comprise, avec deux logarithmes à la main : 16,77 heures de veille et 5,76 de sommeil, 22,53 en tout. Exact aux arrondis près.",
+            "step": "Les sources donnent les courbes et les nombres, pas la durée du jour. De 0,17 à 0,67, la pression met 18,18·ln(0,83/0,33) heures, au retour 4,2·ln(0,67/0,17)."
+          },
+          "usual": {
+            "title": "La nuit habituelle : 8,06 heures",
+            "setting": "Une semaine où rien ne s’intercale ; montré au réveil du jour 3 à 7 h.",
+            "reads": "Daan, Beersma et Borbély, 1984 (résumé) : le sommeil commence quand S approche du seuil supérieur et finit au seuil inférieur ; tous deux varient avec l’horloge interne. Les parts de son onde se trouvent chez Rajdev et autres, 2013.",
+            "why": "Vérifie que la semaine de la page s’installe dans la bonne habitude : endormissement à 22 h 57, réveil à 7 h. À la main, cela découle des deux bouts de la nuit, sans calculer une semaine. 10⁻⁹ sont admis.",
+            "step": "Aucune source ne donne les heures. Aux deux bouts, la pression est sur un seuil ; une équation est la baisse de la nuit, l’autre la montée du jour. À elles deux, elles ne laissent qu’un couple b et w, trouvé par dichotomie."
+          }
+        }
+      },
+      "symbols": {
+        "sleep_M": "somnolence",
+        "sleep_S": "pression de sommeil",
+        "sleep_H": "seuil d’endormissement",
+        "sleep_hour": "heure du jour",
+        "sleep_D": "durée du sommeil après tant d’heures de veille",
+        "sleep_DN": "sommeil de nuit après le travail de jour",
+        "sleep_DT": "sommeil de jour après le travail de nuit",
+        "sleep_T": "durée d’un jour sans horloge interne",
+        "sleep_bw": "heure de l’endormissement et du réveil",
+        "sleep_HL": "seuil d’endormissement et seuil du réveil",
+        "sleep_taus": "lenteur de la montée et de la baisse"
+      }
+    }
+  }
+}

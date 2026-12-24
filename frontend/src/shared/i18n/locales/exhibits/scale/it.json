@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "scale": {
+      "at": {
+        "hang": "Una catena pende da un supporto sopra una bilancia; la sua estremità inferiore sfiora appena il piatto. La bilancia segna zero, perché il supporto regge tutta la catena.",
+        "fall": "Il supporto la lascia andare. La catena crolla su sé stessa e si ammucchia sul piatto; la lettura sale finché non atterra l’ultima maglia, poi torna di colpo al peso della catena.",
+        "question": "Lasciate cadere la catena, al rallentatore se volete: quanto segna la bilancia rispetto a ciò che vi è già sopra? E l’estremità superiore cade veloce quanto la pallina lasciata andare insieme a lei?"
+      },
+      "view_scene": "La catena sopra la bilancia con il suo mucchio, una pallina e il display; accanto, la lettura nel tempo",
+      "view_trick": "La lettura divisa tra il peso del mucchio e la frenata delle maglie in arrivo, secondo la parte di catena sul piatto",
+      "scene": {
+        "ball": "Pallina"
+      },
+      "chart": {
+        "axis_t": "Tempo (s)",
+        "axis_w": "Pesi della catena",
+        "reading": "Lettura",
+        "three": "3 × mucchio",
+        "pile": "Mucchio",
+        "beyond": "fino a {{n}} volte"
+      },
+      "trick": {
+        "axis_x": "Parte della catena sul piatto",
+        "axis_w": "Pesi della catena",
+        "pile": "Peso del mucchio",
+        "push": "Frenata",
+        "three": "3 × mucchio",
+        "caption": "Ciò che segna la bilancia, in pesi dell’intera catena, secondo la parte di catena già sul piatto: sotto il peso del mucchio, sopra la spinta che ferma le maglie in arrivo; a puntini il triplo del mucchio. Per la catena ideale la spinta è esattamente il doppio del mucchio."
+      },
+      "play": {
+        "title": "Lasciare andare",
+        "hint": "Lasciate cadere la catena, meglio al rallentatore. Ogni modifica riappende la catena.",
+        "length": "Lunghezza della catena",
+        "length_hint": "Dal supporto al piatto. Una catena più lunga cade più a lungo, e la lettura resta al triplo di ciò che è sopra. I segni: 1 m e gli 1,898 m di Hamm e Géminard.",
+        "mass": "Massa della catena",
+        "mass_hint": "Cambia i grammi, non il rapporto: 100 g segnano 300 g alla fine. I segni: 100 g e i 29,6 g di Hamm e Géminard.",
+        "chain": "Catena",
+        "ideal": "ideale",
+        "ball": "Catenella a sfere",
+        "caption": "A sinistra la catena al suo supporto sopra il piatto, il suo mucchio sul piatto, una pallina lasciata andare con l’estremità superiore e il display della bilancia in grammi. A destra la lettura in pesi dell’intera catena nel tempo, a trattini il mucchio, a puntini il triplo del mucchio.",
+        "fall_tile": "Ultima maglia dopo",
+        "early_tile": "Prima della pallina",
+        "end_tile": "Lettura all’ultima maglia",
+        "weights_tile": "In pesi della catena",
+        "speed_tile": "Velocità dell’ultima maglia",
+        "half_tile": "Metà atterrata: lettura su mucchio",
+        "rest_tile": "Dopo",
+        "status": {
+          "ready": "Pronta: {{length}} m di catena, {{mass}} g; il suo piede tocca il piatto, la bilancia segna 0 g.",
+          "falling": "Sul piatto ci sono {{pile}} g, la bilancia segna {{reading}} g: {{ratio}} volte tanto.",
+          "landed": "L’ultima maglia è atterrata: la bilancia ha segnato {{end}} g e ora segna {{rest}} g, il peso della catena."
+        }
+      },
+      "model": {
+        "intro": "Prima la catena ideale, come la presentano i manuali: perfettamente flessibile, inestensibile, μ chilogrammi al metro. Poi una catena vera, come l’hanno misurata Hamm e Géminard (2010).",
+        "free": "La parte appesa cade liberamente: quando la sua estremità superiore è scesa di x, tutta la catena appesa va alla velocità v, e x di catena è sul piatto.",
+        "push": "In un tempo Δt arriva un pezzo μ·v·Δt alla velocità v e si ferma. Il piatto gli toglie la sua quantità di moto μ·v·Δt·v e per farlo deve spingere con f = μ·v², oltre al peso del mucchio.",
+        "three": "In tutto la bilancia segna W, il peso del mucchio e la spinta (Hamm e Géminard, equazioni 1 e 2). Poiché v² = 2·g·x, la spinta è esattamente il doppio del mucchio e W il triplo, in ogni istante. L’ultima maglia atterra dopo T con W = 3·M·g; poi la lettura scende a M·g.",
+        "three_numbers": "Per la catena di questa pagina, 1 m e 100 g: dopo 0,226 s, metà del tempo di caduta, sul piatto ci sono 25 g e la bilancia segna 75 g. L’ultima maglia atterra dopo 0,452 s a 4,43 m/s; la bilancia segna 300 g, poi scende a 100 g.",
+        "real": "Una catena vera non si piega stretta quanto si vuole. Sul piatto si arrotola, e quel ricciolo tira la parte appesa: Hamm e Géminard hanno visto la loro catenella a sfere cadere più in fretta di una pallina d’acciaio lasciata andare con essa.",
+        "curl": "Della spinta μ·ẏ² che ferma le maglie, il piatto dà solo la parte γ; il resto lo dà il ricciolo come una trazione Γ sulla parte appesa (equazione 11), che la accelera oltre g (equazione 5). y è ciò che pende ancora; γ = 1 è la catena ideale.",
+        "reading": "La bilancia segna il peso del mucchio e la parte γ della spinta (equazione 7).",
+        "ball_numbers": "Per la loro catenella a sfere, 1,898 m e 29,6 g con maglie di 4,46 mm, hanno trovato γ = 0,83. Atterra dopo 0,585 s, 37,1 ms prima della pallina (misurato: 38 ms); la pallina è allora ancora a 21,9 cm dal piatto, l’11,6 % della catena (misurato: 12 %).",
+        "ball_reading": "La lettura parte da 2,66 volte il mucchio, è a 2,90 volte a metà e supera il triplo non appena il 60,5 % è sul piatto. I 5,5 pesi della catena che Hamm e Géminard hanno misurato al massimo, il modello li raggiunge 3,5 ms prima dell’ultima maglia, a 4,0 cm dal piatto; all’ultima maglia dà 14,8 m/s e 12,7 volte, più fine di quanto chiunque abbia misurato.",
+        "bound": "La catena non può spingere, quindi γ ≤ 1. Né può guadagnare energia cadendo: la sua energia E cambia di (γ − ½)·μ·ẏ³ (equazione 13), quindi γ ≥ ½.",
+        "bound_numbers": "Con γ = ½ l’energia si conserverebbe, e l’ultima maglia atterrerebbe già dopo 0,847 del tempo di caduta T. La pagina non offre questo limite: tutta l’energia finirebbe nelle ultime maglie."
+      },
+      "symbols": {
+        "v": "velocità della catena appesa, verso il basso",
+        "g": "accelerazione di gravità",
+        "x": "di quanto è scesa l’estremità superiore; tanta catena è sul piatto",
+        "f": "spinta del piatto che ferma le maglie in arrivo",
+        "mu": "massa della catena al metro",
+        "dt": "un tempo breve",
+        "M": "massa della catena",
+        "L": "lunghezza della catena",
+        "W": "lettura della bilancia, come forza",
+        "T": "tempo di caduta della catena ideale, quello di una pallina",
+        "Gamma": "trazione del ricciolo sulla parte appesa",
+        "gamma": "parte della spinta che dà il piatto",
+        "y": "lunghezza ancora appesa",
+        "ydot": "velocità e accelerazione dell’estremità superiore, contate verso l’alto",
+        "E": "energia della catena",
+        "ell": "lunghezza di una maglia, lungo la quale la trazione del ricciolo si spegne alla fine",
+        "a": "esponente, 2·(1 − γ)",
+        "t": "tempo dal rilascio finché pende ancora y"
+      },
+      "computed": {
+        "system": "Tutto il modello è un’equazione del secondo ordine per ciò che pende ancora, y. All’estremità superiore la trazione è nulla, e al ricciolo sparisce anch’essa quando sopra resta poco più di una maglia (Pantaleone 2019); la pagina la lascia spegnersi lungo una maglia ℓ, nella forma che Pantaleone ricava per una catena di bastoncini (ricavato).",
+        "equation": "Prendendo y come variabile, l’equazione è lineare in ẏ², un’equazione lineare del primo ordine, e la sua soluzione è chiusa: la catena di Hamm e Géminard, più lunga di ℓ, fermata quando la sua estremità superiore è a ℓ dal piatto. All’ultima maglia la trazione è nulla, e il piatto la ferma da solo.",
+        "time": "Il tempo segue dalla velocità come integrale.",
+        "solved": "La pagina somma l’integrale con la regola di Simpson su due tratti di 128 strisce ciascuno: dall’alto in una variabile che leviga la radice dell’inizio, in basso in una che leviga la punta al piatto. L’altezza in un istante la trova per bisezione. Per la catena ideale tutto è chiuso, y = L − g·t²/2. Senza lo spegnimento, la catenella a sfere atterrerebbe dopo 0,9397 del tempo di caduta, 37,5 ms prima (la forma chiusa di Pantaleone).",
+        "left_out": "Tralasciato: le maglie una per una (il piatto sente una grandinata di colpi; Hamm e Géminard l’hanno smorzata con il cotone); la forma e l’altezza del mucchio; la quantità di moto del ricciolo stesso; la molla e l’inerzia della bilancia, che rendono liscia una bilancia da cucina; l’aria; l’allungamento della catena prima del rilascio; il ritardo prima che il ricciolo tiri (Corbin e colleghi); una catena lasciata cadere da un’altezza."
+      },
+      "sweet": {
+        "trick": "La bilancia non solo regge: frena. Ogni maglia arriva con la velocità guadagnata in caduta libera, v² = 2·g·x, e si ferma sul piatto. Ogni secondo arrivano μ·v chilogrammi, ciascuno alla velocità v: è la spinta μ·v² = 2·μ·g·x, esattamente il doppio del peso che c’è già. Mucchio e spinta insieme: il triplo del mucchio.",
+        "numbers": "La catena di questa pagina: a metà, 25 g sul piatto e 50 g di spinta, 75 g in tutto; alla fine 100 g e 200 g, 300 g in tutto. La catenella a sfere di Hamm e Géminard cade più in fretta, e verso la fine la sua spinta supera il doppio."
+      }
+    },
+    "checks": {
+      "cases": {
+        "scale": {
+          "three_times": {
+            "title": "A metà caduta: il triplo del mucchio, 0,7355 N",
+            "setting": "La catena ideale di questa pagina, 1 m e 100 g, a metà del suo tempo di caduta, 0,2258 s.",
+            "reads": "Hamm e Géminard: la bilancia segna il peso della parte depositata e la spinta che ferma le maglie in arrivo, W = μ·g·x + μ·v²; in caduta libera x = g·t²/2 e v = g·t, quindi W = 3/2·μ·g²·t² = 3·w(t), in ogni istante il triplo del peso di ciò che è già sul piatto.",
+            "why": "Verifica la lettura che la pagina mostra in quell’istante contro 3/2·μ·g²·t² a mano: 0,7355 N, 75 g per i 25 g sul piatto."
+          },
+          "last_link": {
+            "title": "L’ultima maglia: 3·M·g, 88,8 g",
+            "setting": "La catena di Hamm e Géminard, 1,898 m e 29,6 g, come catena ideale.",
+            "reads": "Hamm e Géminard: dopo T = √(2L/g) l’ultima maglia tocca il piatto, la lettura raggiunge 3·M·g e poi scende subito a M·g. Una dimostrazione della Wesleyan University: quando l’estremità della catena colpisce la bilancia, questa segna il triplo della catena ferma.",
+            "why": "Verifica la lettura che la pagina mostra all’ultima maglia contro 3·M·g a mano: 0,8708 N, 88,8 g per 29,6 g di catena."
+          },
+          "ball_time": {
+            "title": "La loro catenella a sfere: 0,940 del tempo di caduta",
+            "setting": "La catenella a sfere di Hamm e Géminard: 1,898 m, 29,6 g, maglie di 4,46 mm, γ = 0,83.",
+            "reads": "Hamm e Géminard: ÿ = −g + (γ − 1)·ẏ²/y; con γ = 0,83 la caduta dura τ ≈ 0,94 del tempo di caduta libera, 36 ms in meno. Pantaleone dà questo tempo in forma chiusa (la sua equazione 9, con α = 1 − γ): 0,93973.",
+            "why": "Verifica il tempo di caduta della pagina contro la formula di Pantaleone a mano: 0,94042 contro 0,93973, lo 0,07 % di scarto. È ammesso mezzo per cento, le due cifre di Hamm e Géminard; la pagina spegne la trazione lungo l’ultima maglia, l’equazione 9 no."
+          },
+          "measured_early": {
+            "title": "Misurato: 38 ms prima della pallina",
+            "setting": "La catenella a sfere di Hamm e Géminard, come prima.",
+            "reads": "Hamm e Géminard: qualunque fosse il fondo, l’estremità libera è caduta più in fretta del previsto, di circa 38 ms, il 12 % della lunghezza della catena. Il loro sensore di forza risolve circa 2 ms.",
+            "why": "Verifica quanto prima della pallina atterra la catenella a sfere della pagina contro la misura: 37,1 ms contro 38 ms, il 2,4 % di scarto; ammesso il 5,3 %, i 2 ms del sensore."
+          },
+          "momentum": {
+            "title": "Newton per l’intera catena: 0,6160 N dopo 0,5 s",
+            "setting": "La catenella a sfere di Hamm e Géminard, 0,5 s dopo il rilascio.",
+            "reads": "Hamm e Géminard: la quantità di moto μ·y·ẏ della parte che cade cambia per il suo peso e per la forza al ricciolo, d/dt(μ·y·ẏ) = −μ·y·g + f; piatto e ricciolo insieme fermano le maglie in arrivo con μ·ẏ². Pantaleone: la tensione all’estremità libera è sempre nulla e sparisce quando sopra il perno resta poco più catena di una sfera.",
+            "why": "Verifica la lettura della pagina contro la seconda legge di Newton per l’intera catena: la parte appesa è calcolata con ÿ = −g − (1 − γ)·ẏ²/(y + ℓ) con Runge-Kutta a passi di 10 µs; dopo 0,5 s pendono ancora 0,601 m a 5,68 m/s, e M·g + μ·(ẏ² + y·ÿ) = 0,6160 N, 2,12 pesi della catena. Ricavato: lo spegnimento lungo una maglia è l’ipotesi della pagina.",
+            "step": "Nessuna fonte spegne la trazione lungo l’ultima maglia. Pantaleone dice che sparisce all’estremità libera e dà per una catena di bastoncini la forma F = α·λ·V²/(1 + γ′·m/M) con m/M = s/z; con una maglia ℓ al posto di s si ottiene Γ = (1 − γ)·μ·ẏ²·y/(y + ℓ), e inserito nell’equazione 3 di Hamm e Géminard, ÿ = −g − (1 − γ)·ẏ²/(y + ℓ)."
+          }
+        }
+      },
+      "symbols": {
+        "scale_W": "lettura della bilancia, come forza",
+        "scale_mu": "massa della catena al metro",
+        "scale_x": "catena sul piatto",
+        "scale_v": "velocità della catena appesa",
+        "scale_t": "tempo dal rilascio",
+        "scale_w": "peso della catena sul piatto",
+        "scale_T": "tempo di caduta libera sulla lunghezza della catena",
+        "scale_L": "lunghezza della catena",
+        "scale_M": "massa della catena",
+        "scale_tf": "tempo finché atterra l’ultima maglia",
+        "scale_alpha": "parte della spinta che il ricciolo dà come trazione",
+        "scale_gamma": "parte della spinta che dà il piatto",
+        "scale_gammafn": "funzione gamma",
+        "scale_dt": "quanto prima di una pallina atterra l’ultima maglia",
+        "scale_y": "lunghezza ancora appesa",
+        "scale_ydot": "velocità e accelerazione dell’estremità superiore, contate verso l’alto",
+        "scale_ell": "lunghezza di una maglia, 4,46 mm"
+      }
+    }
+  }
+}

@@ -1,0 +1,207 @@
+{
+  "experiments": {
+    "transistor": {
+      "at": {
+        "cut": "Qui c’è un transistor in sezione. In basso sta il silicio, sopra uno strato sottile che non conduce e su questo una piastra, il gate. Gli elettroni arrivano dalla source, a sinistra, e devono raggiungere il drain, a destra.",
+        "tap": "Applichi una tensione al gate e guardi formarsi un canale sotto di esso. Nel circuito del drain c’è una lampada. Si calcola con i dati del 2N7000, un transistor singolo molto diffuso.",
+        "pair": "Passi poi alla coppia: due transistor su un solo ingresso. Di coppie così sono fatti i chip dei computer."
+      },
+      "view_scene": "Un transistor in sezione: il gate, lo strato isolante, il canale con i suoi elettroni e la lampada",
+      "view_pair": "Due transistor uno sopra l’altro su un solo ingresso, con l’uscita tra i due",
+      "view_chart": "La corrente secondo la tensione sul transistor, con la retta della lampada e il punto in cui i due concordano",
+      "view_curve": "La tensione all’uscita della coppia secondo la tensione all’ingresso",
+      "view_trick": "Che cosa resta della corrente sotto la soglia, a passi di dieci",
+      "scene": {
+        "gate": "Gate",
+        "source": "Source",
+        "drain": "Drain",
+        "silicon": "Silicio",
+        "input": "Ingresso",
+        "output": "Uscita",
+        "open": "aperto",
+        "part": "mezzo aperto",
+        "shut": "chiuso"
+      },
+      "chart": {
+        "axis_i": "Corrente in mA",
+        "axis_v": "Tensione sul transistor in V",
+        "caption": "Curva marcata: che cosa lascia passare il transistor con il gate impostato; tenue, con altre quattro tensioni. Retta: che cosa lascia passare la lampada. Il punto sta su entrambe."
+      },
+      "curve": {
+        "axis_out": "Uscita in V",
+        "axis_in": "Ingresso in V",
+        "through": "attraverso, fino a {{ma}} mA",
+        "caption": "Spessa: l’uscita. Si ribalta a metà della tensione di alimentazione. Sottile, con una scala propria: la corrente che allora attraversa entrambi."
+      },
+      "trick": {
+        "axis_y": "che cosa resta, a passi di dieci",
+        "axis_x": "sotto la soglia, in mV",
+        "typical": "di solito: 70 mV per decimo",
+        "ideal": "al meglio: 60 mV",
+        "caption": "Ogni linea è un decimo di quella sopra. Tratteggiato: 200 mV sotto la soglia."
+      },
+      "play": {
+        "title": "Aprire il rubinetto",
+        "hint": "Porti lentamente la tensione del gate oltre 2,1 V e guardi il canale e la lampada.",
+        "kind": "Montaggio",
+        "kinds": {
+          "one": "Uno con lampada",
+          "pair": "Una coppia"
+        },
+        "shut": "Applicare 0 V",
+        "full": "Applicare 5 V",
+        "gate": "Tensione al gate",
+        "gate_hint": "Il segno a 2,1 V è la soglia: al di sopra si forma il canale.",
+        "input": "Tensione all’ingresso",
+        "input_hint": "I segni: da 2,1 V si apre quello in basso, a 2,5 V l’uscita si ribalta, da 2,9 V quello in alto è chiuso.",
+        "supply": "Tensione di alimentazione",
+        "supply_hint": "La tensione su lampada e transistor insieme.",
+        "load": "Resistenza della lampada",
+        "load_hint": "Calcolata come resistenza fissa. Una vera lampada a filamento ne ha molta meno da fredda che da calda.",
+        "caption_one": "A colori sotto il gate: lo strato isolante e, più sotto, il canale, più profondo dove il gate attira di più. I punti rappresentano elettroni. Il loro numero, la loro velocità e la profondità del canale sono solo accennati.",
+        "caption_pair": "Due transistor tra il positivo e la terra. Quello in basso si apre con tensione alta all’ingresso, quello in alto con tensione bassa. A destra la tensione all’uscita.",
+        "current": "Corrente",
+        "drain": "Tensione sul transistor",
+        "tap_heat": "Calore nel transistor",
+        "lamp_heat": "Potenza della lampada",
+        "gain": "Amplificazione",
+        "gain_note": "variazione al drain per variazione al gate",
+        "left": "Resto sotto la soglia",
+        "left_note": "al meglio, della corrente alla soglia",
+        "left_open": "sopra la soglia",
+        "out": "Uscita",
+        "through": "Attraverso entrambi",
+        "energy": "Una salita e discesa",
+        "energy_note": "per i due gate di una coppia successiva",
+        "status": {
+          "off": "Chiuso: {{gate}} V al gate non superano la soglia di 2,1 V. In questo modello non passa corrente.",
+          "saturated": "Mezzo aperto: {{ma}} mA. Il canale finisce prima del drain, ed è il gate a fissare la corrente. Sul transistor restano {{v}} V.",
+          "linear": "Aperto: {{ma}} mA. Il canale arriva fino al drain. Sul transistor restano {{v}} V, il resto va alla lampada.",
+          "high": "Con {{gate}} V all’ingresso è aperto solo quello in alto. L’uscita ha {{v}} V e non passa corrente.",
+          "low": "Con {{gate}} V all’ingresso è aperto solo quello in basso. L’uscita ha {{v}} V e non passa corrente.",
+          "both": "Con {{gate}} V entrambi sono un po’ aperti: {{ma}} mA li attraversano. L’uscita ha {{v}} V.",
+          "half": "Esattamente a metà dell’alimentazione l’uscita si ribalta; è mostrato il centro, {{v}} V. Li attraversano {{ma}} mA, più che in ogni altro punto.",
+          "under": "meno di {{ma}}"
+        }
+      },
+      "model": {
+        "intro": "Quanto più la tensione del gate supera la soglia, tanti più elettroni attira. Verso il drain il canale si assottiglia, perché là attira il drain stesso e al gate resta meno.",
+        "piece": "In ogni tratto del canale passa la stessa corrente: carica per velocità. Dove la carica è poca, deve andare più in fretta.",
+        "law": "Tutti i tratti sommati. Sotto la soglia non passa nulla. Sopra, la corrente cresce dapprima con la tensione del drain e poi resta uguale, appena il canale finisce prima del drain.",
+        "part": "Soglia e K vengono dai valori tipici della scheda tecnica. Un singolo pezzo può aprirsi già a 0,8 V o solo a 3 V. Per correnti forti la legge promette troppo: con 5 V al gate 1,08 A, mentre la curva della scheda mostra circa 0,8 A. Questa pagina resta sotto 200 mA.",
+        "lamp": "Nella lampada e nel transistor passa la stessa corrente. Quanto lascia passare la lampada dipende dalla tensione che le resta.",
+        "lamp_numbers": "Con 5 V di alimentazione e 50 Ω passano 32 mA con 2,6 V al gate, 89 mA con 3 V e 97 mA con 5 V. Più di 100 mA la lampada non lascia passare.",
+        "heat": "Mezzo aperto il transistor si scalda di più: fino a 125 mW, quanto riceve allora la lampada. Con 5 V al gate sono 13 mW, e la lampada riceve 474 mW. Per commutare, dunque, lo si apre del tutto o per niente. Mezzo aperto, invece, amplifica: attorno a 2,6 V al gate, la tensione del drain cambia poco più di sei volte quella del gate, in senso opposto.",
+        "pair_intro": "Nella coppia il transistor in alto è dell’altro tipo: si apre quando l’ingresso è molto sotto l’alimentazione di 5 V. Qui è l’esatta immagine speculare di quello in basso.",
+        "pair": "Entrambi lasciano passare la stessa corrente; da qui segue l’uscita. La formula vale dalla soglia fino a metà dell’alimentazione; oltre, vale la sua immagine speculare.",
+        "pair_numbers": "Tra 2,4 e 2,6 V all’ingresso l’uscita scende da 4,9 a 0,1 V. Allora li attraversano fino a 20 mA. Sotto 2,1 V e sopra 2,9 V uno dei due è sempre chiuso: a riposo, in questo modello, non passa corrente.",
+        "energy": "Quanto costa caricare una linea una volta alla tensione di alimentazione e scaricarla di nuovo. Tutto finisce in calore.",
+        "energy_numbers": "Due gate del 2N7000 fanno insieme 40 pF. A 5 V, una salita e discesa costa 1 nJ. Un miliardo di volte al secondo sarebbe 1 W. In un chip i gate sono molto più piccoli.",
+        "nand": "Quattro transistor formano una porta logica la cui uscita è bassa solo quando entrambi gli ingressi sono alti. Che cosa si può costruire con le porte logiche:"
+      },
+      "computed": {
+        "system": "Qui non scorre il tempo. Per ogni impostazione si cerca il punto in cui transistor e lampada lasciano passare la stessa corrente. È un’equazione di secondo grado.",
+        "depth": "Con quanta forza il gate attira ancora in ogni punto. Da qui il disegno ricava la profondità del canale e la densità degli elettroni.",
+        "solved": "Per la coppia l’uscita ha una formula in ogni tratto. Solo esattamente a metà dell’alimentazione il modello la lascia indeterminata; è mostrato il centro.",
+        "left_out": "Sono tralasciati la resistenza dei collegamenti, il riscaldamento, il diodo tra source e drain e il tempo che richiede la commutazione. Nei transistor veri la corrente sale ancora un poco anche con il canale strozzato. Nei minuscoli transistor dei chip di oggi gli elettroni sono spesso già alla velocità massima, e il quadrato non vale più."
+      },
+      "sweet": {
+        "trick": "Il gate non tocca il silicio. In mezzo c’è uno strato che non conduce. Ma il campo elettrico lo attraversa: la carica positiva del gate raduna elettroni sotto di sé, e dove ce ne sono abbastanza il silicio conduce. Se si toglie la tensione, il canale scompare. Si sono mossi solo elettroni.",
+        "numbers": "Per questo il gate non ha quasi bisogno di corrente. La scheda tecnica ammette al massimo 10 nA, a 15 V. Nella lampada passano 97 mA con 5 V al gate, quasi dieci milioni di volte tanto.",
+        "seep_intro": "Del tutto stagno, però, il rubinetto non è. Anche sotto la soglia alcuni elettroni riescono a passare, perché con il calore non si muovono tutti con la stessa forza.",
+        "seep": "Per ridurre la corrente a un decimo servono, a temperatura ambiente, almeno 60 mV in meno al gate. Lo stabilisce la temperatura.",
+        "seep_numbers": "Nei chip la soglia è spesso bassa, per esempio 0,2 V. Con 0 V al gate resta allora al meglio 1/2300 della corrente alla soglia, con i soliti 70 mV per decimo 1/720. È poco, ma con miliardi di transistor si somma: una ragione per cui un chip consuma corrente anche quando non fa nulla.",
+        "history": "Julius Lilienfeld chiese un brevetto per l’idea nel 1925; non riuscì a costruirla. Nel 1947 John Bardeen e Walter Brattain mostrarono ai Bell Labs un transistor di altro tipo, e nel 1960 vi funzionò il primo con il gate su ossido. Il primo microprocessore, l’Intel 4004 del 1971, aveva circa 2300 transistor; il chip di un telefono del 2023 ne ha 19 miliardi."
+      },
+      "symbols": {
+        "I": "corrente dal drain alla source",
+        "K": "forza del transistor, qui 0,256",
+        "VGS": "tensione del gate rispetto alla source",
+        "VT": "soglia, qui 2,1 V",
+        "VDS": "tensione del drain rispetto alla source",
+        "V": "tensione nel canale nel punto y",
+        "y": "punto nel canale, dalla source",
+        "L": "lunghezza del canale",
+        "U": "tensione di alimentazione",
+        "R": "resistenza della lampada",
+        "Vin": "tensione all’ingresso",
+        "Vout": "tensione all’uscita",
+        "a": "di quanto quello in basso supera la soglia",
+        "b": "di quanto quello in alto supera la soglia",
+        "E": "energia di una salita e discesa",
+        "C": "capacità dei gate collegati",
+        "IT": "corrente alla soglia",
+        "S": "tensione per un fattore 10",
+        "k": "costante di Boltzmann",
+        "T": "temperatura, 300 K",
+        "q": "carica dell’elettrone"
+      }
+    },
+    "checks": {
+      "cases": {
+        "transistor": {
+          "open": {
+            "title": "Aperto: si perdono 0,14 V",
+            "setting": "4,5 V al gate, 3,9 V di alimentazione e 50 Ω: così passano 75 mA.",
+            "reads": "La scheda tecnica del 2N7000 dà come tensione tipica 0,14 V con 4,5 V al gate e 75 mA.",
+            "why": "Verifica la legge su un componente vero. Dà 0,126 V, il 10 % in meno, perché manca la resistenza dei collegamenti. Questo valore non è servito a fissare K."
+          },
+          "pinched": {
+            "title": "Mezzo aperto: 20,5 mA",
+            "setting": "2,5 V al gate, 5 V di alimentazione, 50 Ω.",
+            "reads": "Il quadrato di 0,4 V per la metà di 0,256.",
+            "why": "Verifica la corrente quando il canale finisce prima del drain. La fonte conosce anche un piccolo aumento con la tensione del drain; qui è zero."
+          },
+          "lamp": {
+            "title": "Transistor e lampada d’accordo: 97,3 mA",
+            "setting": "5 V al gate, 5 V di alimentazione, 50 Ω.",
+            "reads": "Il canale sommato in 200 tratti, e la tensione dimezzata finché entrambi lasciano passare la stessa corrente.",
+            "why": "Verifica il punto in cui curva e retta si incontrano.",
+            "step": "La fonte dà l’equazione per un tratto del canale. La corrente della lampada è (U − V)/R; le due si uguagliano."
+          },
+          "pair": {
+            "title": "La coppia a 2,3 V: 4,97 V all’uscita",
+            "setting": "La coppia con 2,3 V all’ingresso.",
+            "reads": "Il transistor in basso lascia passare 5,1 mA. Quello in alto perde proprio la tensione con cui lascia passare anch’esso 5,1 mA.",
+            "why": "Verifica l’uscita finché è ancora alta, prima che si ribalti.",
+            "step": "La fonte dice quale dei due è strozzato in quale tratto. Uguagliando le due correnti si ottiene l’uscita."
+          },
+          "seep": {
+            "title": "0,2 V sotto la soglia: resta lo 0,044 %",
+            "setting": "1,9 V al gate.",
+            "reads": "A 300 K la corrente scende al meglio a un decimo ogni 60 mV, più esattamente 59,5 mV.",
+            "why": "Verifica che cosa resta sotto la soglia. 0,2 V sono poco più di tre di questi passi."
+          },
+          "energy": {
+            "title": "Una salita e discesa: 1 nJ",
+            "setting": "La coppia con 0 V all’ingresso.",
+            "reads": "La capacità per il quadrato della tensione: 40 pF per 25 V².",
+            "why": "Verifica l’energia della commutazione. La scheda tecnica dà 20 pF per un gate, misurati con 0 V al gate e 25 V al drain."
+          }
+        }
+      },
+      "symbols": {
+        "transistor_VDS": "tensione sul transistor",
+        "transistor_VGS": "tensione al gate",
+        "transistor_VT": "soglia, 2,1",
+        "transistor_K": "forza del transistor, 0,256",
+        "transistor_U": "tensione di alimentazione",
+        "transistor_R": "resistenza della lampada, 50",
+        "transistor_I": "corrente",
+        "transistor_V": "tensione nel canale",
+        "transistor_a": "transistor in basso sopra la soglia",
+        "transistor_b": "transistor in alto sopra la soglia",
+        "transistor_v": "tensione sul transistor in alto",
+        "transistor_Vout": "uscita",
+        "transistor_Vin": "ingresso",
+        "transistor_IT": "corrente alla soglia",
+        "transistor_S": "tensione per un fattore 10",
+        "transistor_kB": "costante di Boltzmann",
+        "transistor_T": "temperatura, 300",
+        "transistor_q": "carica dell’elettrone",
+        "transistor_E": "energia",
+        "transistor_C": "capacità di due gate, 40 pF"
+      }
+    }
+  }
+}

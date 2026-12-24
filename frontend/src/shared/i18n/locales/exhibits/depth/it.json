@@ -1,0 +1,184 @@
+{
+  "experiments": {
+    "depth": {
+      "at": {
+        "mirrors": "All’aperto c’è una lunga barra con un grande specchio a ogni estremità e due piccoli davanti ai Suoi occhi. Ogni occhio vede il paesaggio come appare dal grande specchio del suo lato: ora i Suoi occhi stanno a quasi tre metri l’uno dall’altro invece che a 65 mm.",
+        "model": "Attraverso gli specchi la profondità risalta come mai: gli alberi si staccano l’uno dall’altro, le case stanno l’una dietro l’altra. E tutto sembra piccolo – il paesaggio come un plastico, le case come giocattoli.",
+        "far": "Anche lontano, dove di solito il mondo è piatto come una quinta, colline e torri sembrano ancora in rilievo."
+      },
+      "view_plan": "La scena dall’alto, le distanze su scala logaritmica: le cose, tratteggiate dove le mette il cervello, le due linee di vista e in basso gli specchi e gli occhi",
+      "view_seen": "La scena di lato come la costruisce il cervello: ogni cosa dove sembra stare e grande quanto sembra, e Lei stesso a sinistra",
+      "plan": {
+        "base": "b = {{base}} m",
+        "reach_eyes": "Occhi: profondità fino a {{distance}}",
+        "reach_mirrors": "Specchi: fino a {{distance}}"
+      },
+      "seen": {
+        "label": "{{thing}}: a {{distance}}, altezza {{height}}",
+        "far": "{{thing}} {{distance}} →"
+      },
+      "kinds": {
+        "post": "Palo",
+        "tree": "Albero",
+        "house": "Casa",
+        "tower": "Campanile",
+        "mountain": "Montagna"
+      },
+      "the": {
+        "post": "il palo",
+        "tree": "l’albero",
+        "house": "la casa",
+        "tower": "il campanile",
+        "mountain": "la montagna"
+      },
+      "play": {
+        "title": "Guardare attraverso gli specchi",
+        "hint": "Guardi attraverso gli specchi o li allontani, e scelga una cosa della scena: nel disegno o con i pulsanti.",
+        "caption_plan": "Dall’alto: le cose dove si trovano; tratteggiate, dove le mette il cervello. Le distanze sono logaritmiche, gli specchi in basso non in scala.",
+        "caption_seen": "Di lato, come il cervello costruisce il mondo, tutto in una sola scala: Lei stesso a sinistra, nella Sua vera grandezza.",
+        "mirrors_on": "Guardare attraverso gli specchi",
+        "mirrors_off": "Togliere gli specchi",
+        "base": "Distanza tra i grandi specchi",
+        "base_hint": "Da 65 mm, la distanza tra i Suoi occhi, a 3 m. Così distanti i Suoi due occhi vedono la scena.",
+        "thing": "Osservato",
+        "distance": "Distanza: {{thing}}",
+        "distance_hint": "Quanto lontano da Lei sta la cosa osservata.",
+        "acuity": "Acuità stereoscopica",
+        "acuity_hint": "La più piccola differenza di angoli che vede ancora come profondità. Almeno l’80 % delle persone arriva a 30″."
+      },
+      "status": {
+        "alone": "Senza specchi vede il mondo com’è: {{thing}} sta a {{distance}} e ha un’altezza di {{height}}.",
+        "model": "Attraverso gli specchi {{thing}} sembra trovarsi solo a {{seen_distance}} e avere un’altezza di {{seen_height}} – il mondo come un plastico in scala 1 : {{scale}}."
+      },
+      "depth": {
+        "alone_yes": "In rilievo davanti all’orizzonte: sì.",
+        "alone_no": "In rilievo davanti all’orizzonte: no – troppo lontano per i Suoi occhi, piatto come una quinta.",
+        "both": "In rilievo davanti all’orizzonte: anche a occhio nudo.",
+        "mirrors": "In rilievo davanti all’orizzonte: solo attraverso gli specchi.",
+        "neither": "In rilievo davanti all’orizzonte: nemmeno attraverso gli specchi – troppo lontano."
+      },
+      "figures": {
+        "scale": "Scala 1 :",
+        "seen_distance": "Distanza apparente",
+        "seen_height": "Altezza apparente",
+        "angle": "Angolo delle linee di vista, specchi",
+        "eyes_angle": "Angolo, solo occhi",
+        "step": "Profondità minima, specchi",
+        "eyes_step": "Profondità minima, occhi",
+        "from_base": "In rilievo da una distanza tra gli specchi di",
+        "reach": "Profondità fino a, specchi",
+        "eyes_reach": "Profondità fino a, occhi"
+      },
+      "chart": {
+        "hint": "L’angolo tra le due linee di vista in funzione della distanza, entrambi gli assi logaritmici: attraverso gli specchi e a occhio nudo. È anche la differenza rispetto all’orizzonte lontano. Sotto l’acuità stereoscopica non si vede più profondità.",
+        "mirrors": "Attraverso gli specchi",
+        "eyes": "Solo occhi",
+        "acuity": "Acuità stereoscopica",
+        "angle": "Angolo delle linee di vista",
+        "distance": "Distanza"
+      },
+      "model": {
+        "intro": "Due occhi vedono una cosa da due direzioni. Dall’angolo tra le due linee di vista il cervello legge quanto è lontana; dalle differenze di questi angoli, che cosa sta davanti a che cosa. La pagina lo calcola in sei passi.",
+        "angle": "Le linee di vista da due punti di vista distanti b si incontrano sulla cosa con l’angolo γ: l’angolo sotto cui da lì si vede il tratto b. Per cose lontane vale b/D.",
+        "disparity": "La differenza di questi angoli tra due cose è la loro disparità: da essa il cervello legge la profondità. Cresce con b: gli specchi rendono ogni disparità b/e volte più grande.",
+        "seen": "Il cervello conosce solo la distanza e tra i propri occhi. Mette la cosa dove linee di vista distanti e si incontrerebbero con l’angolo γ: a D·e/b.",
+        "size": "Una cosa conserva la sua grandezza angolare. Alla distanza D_s dove il cervello la mette, è quindi alta solo h·e/b. Tutto insieme: le due immagini sono esattamente quelle che i Suoi occhi riceverebbero da un plastico del mondo in scala e/b.",
+        "reach": "Due angoli che differiscono di meno dell’acuità stereoscopica η non si distinguono più. Una cosa più lontana di D_max non si stacca più in rilievo dall’orizzonte.",
+        "step": "Quanto più vicina deve stare una seconda cosa per apparire davanti: dove il suo angolo è maggiore di η. La profondità minima visibile cresce con il quadrato della distanza e diminuisce con b.",
+        "numbers": "Con l’apparecchio, largo 3 m, la scala è 1 : 46. La casa, a 200 m e alta 12 m, sembra a 4,3 m e alta 26 cm; il campanile, a 800 m e alto 60 m, a 17 m e alto 1,3 m. Con un’acuità stereoscopica di 30″ la profondità arriva a 447 m a occhio nudo e a 20,6 km attraverso gli specchi."
+      },
+      "symbols": {
+        "gamma": "Angolo tra le due linee di vista",
+        "b": "Distanza tra i punti di vista: i grandi specchi, o senza di essi gli occhi",
+        "D": "Distanza della cosa",
+        "delta": "Disparità di due cose",
+        "D12": "Distanze delle due cose",
+        "D_s": "Distanza a cui il cervello mette la cosa",
+        "e": "Distanza tra i Suoi occhi, 65 mm",
+        "h_s": "Altezza che la cosa sembra avere",
+        "h": "Altezza vera della cosa",
+        "D_max": "Massima distanza a cui si vede ancora profondità",
+        "eta": "Acuità stereoscopica, la più piccola differenza di angoli visibile",
+        "dz": "Profondità minima visibile alla distanza D"
+      },
+      "sweet": {
+        "ruler": "Il trucco: il cervello misura le distanze con un righello di cui non conosce la lunghezza – prende sempre la distanza tra i propri occhi. Gli specchi lo scambiano con un righello di 3 m, 46 volte più lungo. Ogni angolo diventa grande come in un mondo 46 volte più piccolo.",
+        "model": "Per questo il cervello vede un plastico: la casa a 200 m si vede sotto gli stessi angoli di una casa giocattolo alta 26 cm, a 4,3 m da Lei – ed è proprio ciò che il cervello ne ricava. Hermann von Helmholtz costruì nel 1857 un tale apparecchio, il telestereoscopio, e scrisse che attraverso di esso il paesaggio appare «come un modello rimpicciolito».",
+        "far": "E la profondità arriva più lontano: a occhio nudo niente oltre 447 m si stacca dall’orizzonte, e il campanile a 800 m è piatto. Da 11,6 cm di distanza tra gli specchi risalta, la montagna a 10 km da 1,45 m. Con 3 m la profondità arriva a 20,6 km.",
+        "chart_hint": "Fin dove arriva la profondità in funzione della distanza tra gli specchi, entrambi gli assi logaritmici, per la Sua acuità stereoscopica. In orizzontale: le cose della Sua scena che i Suoi occhi da soli non separano dall’orizzonte; in verticale: la distanza tra i Suoi specchi.",
+        "reach": "Profondità fino a",
+        "base": "Distanza tra gli specchi",
+        "now": "ora"
+      },
+      "computed": {
+        "system": "Nessuna equazione del moto: nulla si muove. Per ogni cosa della scena la pagina calcola in forma chiusa l’angolo delle linee di vista, la distanza e la grandezza che il cervello ne ricava, la profondità minima visibile e fin dove arriva la profondità.",
+        "drawing": "Dall’alto le distanze sono disegnate su scala logaritmica, altrimenti 15 m e 10 km non entrerebbero in un’immagine; gli specchi e gli occhi in basso non sono in scala. Di lato tutto è disegnato in una sola scala, abbastanza ampia per la cosa osservata.",
+        "left_out": "Tralasciato: che gli specchi spostano anche ogni punto di vista un po’ all’indietro, del cammino della luce dal grande specchio all’occhio; la pagina misura le distanze dai punti di vista. Gli altri indizi di distanza e grandezza che il cervello soppesa – la foschia sulle cose lontane, la grandezza che si sa avere una casa, la messa a fuoco degli occhi – tirano contro l’immagine del plastico; quanto rimpicciolito qualcuno veda il mondo, il modello non lo dice. L’acuità stereoscopica dipende dalla persona, dalla luce, dal contrasto e dall’esercizio; qui è un solo numero. E le cose stanno dritte davanti; di lato gli angoli sono un po’ diversi."
+      }
+    },
+    "checks": {
+      "cases": {
+        "depth": {
+          "vergence": {
+            "title": "La casa attraverso gli specchi: 3094″",
+            "setting": "Gli specchi a 3 m l’uno dall’altro, la casa a 200 m.",
+            "reads": "Il diametro angolare di un cerchio alla distanza D è δ = 2 arctan(d/(2D)). Lo strumento ingrandisce artificialmente la distanza tra gli occhi dell’osservatore fino a quella dei grandi specchi.",
+            "why": "Verifica l’angolo su cui poggia tutto il resto: l’angolo delle linee di vista verso la casa, 3094″ o 0,859°.",
+            "step": "L’angolo con cui le due linee di vista si incontrano sulla cosa è l’angolo sotto cui dalla cosa si vede il tratto tra i punti di vista: il diametro angolare, con b = 3 m per d e D = 200 m."
+          },
+          "step": {
+            "title": "Solo occhi, 6 m: 8 cm",
+            "setting": "Senza specchi, acuità stereoscopica di 30″, il palo a 6 m.",
+            "reads": "Per la distanza media tra gli occhi di 6,5 cm, una distanza di 6 m e un’acuità stereoscopica tipica di mezzo primo d’arco, la profondità appena visibile è di 8 cm.",
+            "why": "Verifica la profondità minima visibile con l’esempio numerico della fonte: 7,95 cm secondo la sua formula; la pagina calcola con gli angoli esatti."
+          },
+          "farthest": {
+            "title": "Profondità a occhio nudo: fino a 447 m",
+            "setting": "Senza specchi, acuità stereoscopica di 30″, il campanile a 800 m.",
+            "reads": "Almeno l’80 % delle persone vede profondità con una disparità di 30 secondi d’arco. Gli occhi distano circa 6,5 cm. Per cose lontane l’angolo è δ ≈ d/D.",
+            "why": "Verifica fin dove arriva la visione stereoscopica senza specchi: 446,9 m. Oltre, la differenza tra le due immagini svanisce.",
+            "step": "Una cosa si stacca dall’orizzonte finché il suo angolo b/D è almeno l’acuità stereoscopica η: D_max = b/η = 0,065 m / (30 · π/648 000) = 446,9 m."
+          },
+          "reach": {
+            "title": "Profondità attraverso gli specchi: fino a 20,6 km",
+            "setting": "Gli specchi a 3 m l’uno dall’altro, acuità stereoscopica di 30″, la montagna a 10 km.",
+            "reads": "Quanto maggiore è la distanza tra i due grandi specchi, tanto più lontano lo strumento mostra le forme in rilievo delle cose.",
+            "why": "Verifica la portata con l’apparecchio: 20 626 m, 46 volte più lontano che a occhio nudo.",
+            "step": "Lo stesso passo con b = 3 m: D_max = b/η = 3 m / (30 · π/648 000) = 20 626 m."
+          },
+          "house": {
+            "title": "La casa come giocattolo: 26 cm",
+            "setting": "Gli specchi a 3 m l’uno dall’altro, la casa a 200 m, alta 12 m.",
+            "reads": "L’osservatore crede di vedere un modello rimpicciolito del paesaggio, le cui dimensioni stanno a quelle del paesaggio come la distanza tra gli occhi dell’osservatore sta alla distanza tra i due punti di ripresa. Attraverso il telestereoscopio il paesaggio appare come un modello rimpicciolito.",
+            "why": "Verifica la grandezza che il cervello dà alla casa: 12 m · 65 mm / 3 m = 0,26 m. La pagina la calcola dall’angolo, dalla distanza a cui il cervello mette la casa e dalla sua grandezza angolare."
+          },
+          "disparity": {
+            "title": "46 volte più disparità",
+            "setting": "Gli specchi a 3 m l’uno dall’altro, la casa a 200 m e il campanile a 800 m.",
+            "reads": "Con due fotocamere in piano, lo spostamento dello stesso punto tra le due immagini è d = k/z, dove k è la distanza tra le fotocamere per la distanza dall’obiettivo all’immagine. Disparità e distanza sono inversamente proporzionali.",
+            "why": "Verifica che gli specchi ingrandiscono la disparità tra la casa e il campanile di b/e = 46,15; la pagina calcola con gli angoli esatti, 46,15 a quattro cifre.",
+            "step": "Lo spostamento è proporzionale alla distanza tra le fotocamere, e così anche la differenza degli spostamenti di due punti. Con 3 m invece di 65 mm diventa 3/0,065 = 46,15 volte più grande."
+          }
+        }
+      },
+      "symbols": {
+        "depth_gamma": "angolo tra le due linee di vista",
+        "depth_b": "distanza tra i punti di vista",
+        "depth_D": "distanza della cosa",
+        "depth_dgamma": "acuità stereoscopica, in primi d’arco",
+        "depth_c": "primi d’arco in un radiante, 3437,75",
+        "depth_a": "distanza tra gli occhi, 6,5 cm",
+        "depth_z": "distanza dell’asta fissa o della cosa",
+        "depth_dz": "profondità appena visibile",
+        "depth_Dmax": "massima distanza a cui si vede profondità",
+        "depth_eta": "acuità stereoscopica, 30″",
+        "depth_hs": "altezza che la cosa sembra avere",
+        "depth_h": "altezza vera della cosa",
+        "depth_e": "distanza tra gli occhi, 65 mm",
+        "depth_delta": "disparità tra due cose attraverso gli specchi e con i soli occhi",
+        "depth_d": "spostamento di un punto tra le due immagini",
+        "depth_k": "distanza tra le fotocamere per la distanza dall’obiettivo all’immagine"
+      }
+    }
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "experiments": {
+    "descent": {
+      "at": {
+        "fog": "Dichter Nebel liegt über dem Land. Wo das Tal ist, sieht man nicht, nur das Gefälle unter den Füssen ist zu spüren. Also geht man einen Schritt bergab, spürt von neuem und geht weiter.",
+        "machine": "Hier wählen Sie, wie lang die Schritte sind. Zu kurze führen langsam ans Ziel, zu lange gar nicht. Im dritten Land ist die Höhe ein Fehler: Wer dort bergab geht, findet eine Gerade durch fünfzehn Punkte."
+      },
+      "view_map": "Das Land von oben mit Höhenlinien, im Nebel oder klar, dem bisherigen Weg und dem nächsten Schritt",
+      "view_height": "Die Höhe über der tiefsten Stelle nach jedem Schritt",
+      "view_data": "Fünfzehn Punkte aus Körpergrösse und Masse und die Gerade, für die der Ort auf der Karte steht",
+      "view_trick": "Dasselbe Tal im Schnitt, mit kurzen, langen und zu langen Schritten begangen",
+      "play": {
+        "title": "Bergab tasten",
+        "hint": "Starten Sie den Weg, oder gehen Sie einen Schritt nach dem andern. Ein Druck auf die Karte setzt den Start neu.",
+        "land": "Land",
+        "lands": {
+          "valley": "Langes Tal",
+          "hills": "Zwei Mulden",
+          "line": "Fehler einer Geraden"
+        },
+        "fog": "Nebel",
+        "fog_note": "Der Weg wird derselbe, ob Sie das Land sehen oder nicht.",
+        "one_step": "Ein Schritt",
+        "step": "Schrittweite η",
+        "step_hint": "So viele Male so lang wie das Gefälle steil ist wird der Schritt. Wo es flach ist, wird er von selbst kurz.",
+        "momentum": "Schwung β",
+        "momentum_hint": "Dieser Anteil des letzten Schritts wirkt im nächsten weiter, wie bei einer Kugel, die rollt.",
+        "stretch": "Querkrümmung des Tals",
+        "stretch_hint": "Längs ist die Krümmung 1. Bei 1 ist das Tal eine runde Schüssel, bei 20 eine lange Rinne.",
+        "start_x": "Start, nach rechts",
+        "start_y": "Start, nach oben",
+        "start_hint": "Von der Mitte der Karte aus gemessen.",
+        "start_mass": "Start: Masse bei 1.65 m",
+        "start_mass_hint": "So viel sagt die Gerade am Anfang für 1.65 m Körpergrösse voraus. Bei 0 weiss sie noch nichts.",
+        "start_more": "Start: mehr je 10 cm",
+        "start_more_hint": "So viel mehr sagt die Gerade am Anfang für je 10 cm mehr Körpergrösse voraus.",
+        "caption": "Von oben: je blauer, desto tiefer. Ring: der Start. Gestrichelt: der nächste Schritt. Kreuz: der Grund einer Mulde, im Nebel verborgen.",
+        "captions": {
+          "valley": "Wie viel stärker das Tal quer gekrümmt ist als längs, stellen Sie ein.",
+          "hills": "Rechts liegt die tiefe Mulde, links die flache.",
+          "line": "Nach rechts die Masse bei 1.65 m, von −16 bis 112 kg, nach oben das Mehr je 10 cm, von −34 bis 46 kg."
+        },
+        "steps_tile": "Schritte",
+        "height_tile": "Höhe hier",
+        "error_tile": "Fehler hier",
+        "slope_tile": "Gefälle hier",
+        "curve_tile": "Stärkste Krümmung am Grund",
+        "limit_tile": "Zu lang ab η",
+        "best_tile": "Bestes η ohne Schwung",
+        "deeper": "in der tiefen Mulde",
+        "status": {
+          "start": "Am Start ist das Land {{height}} hoch, das Gefälle beträgt {{slope}}. Der erste Schritt führt gerade bergab.",
+          "start_line": "Am Start sagt die Gerade {{mass}} kg bei 1.65 m und {{more}} kg mehr je 10 cm. Ihr Fehler ist {{height}} kg².",
+          "walking": "Schritt {{n}}: Höhe {{height}}, Gefälle {{slope}}.",
+          "walking_line": "Schritt {{n}}: Die Gerade sagt {{mass}} kg bei 1.65 m und {{more}} kg mehr je 10 cm. Fehler: {{height}} kg².",
+          "outside": "Schritt {{n}}: Der Ort liegt ausserhalb der Karte, auf der Höhe {{height}}.",
+          "valley": "Schritt {{n}}, am Talgrund: Es ist eben, weiter geht es nicht.",
+          "deep": "Schritt {{n}}, in der tiefen Mulde: Tiefer liegt nichts auf dieser Karte.",
+          "shallow": "Schritt {{n}}, in der flachen Mulde: Es ist eben, doch anderswo liegt das Land tiefer.",
+          "level": "Schritt {{n}}, auf ebenem Boden, ohne in einer Mulde zu sein: Kein Gefälle weist den Weg.",
+          "line": "Schritt {{n}}: Die Gerade passt so gut, wie eine Gerade kann: {{mass}} kg bei 1.65 m, {{more}} kg mehr je 10 cm. Fehler: {{height}} kg².",
+          "lost": "Schritt {{n}}, weit weg von der Karte; hier bricht die Rechnung ab. Die Schritte sind zu lang.",
+          "restless": "Auch nach {{n}} Schritten noch nicht in Ruhe; hier bricht die Rechnung ab."
+        },
+        "across": "quer zum Tal"
+      },
+      "chart": {
+        "height": "Nach rechts die Schritte, nach oben die Höhe über der tiefsten Stelle, in Zehnerpotenzen.",
+        "data": "Nach rechts die Körpergrösse in m, nach oben die Masse in kg. Punkte: gemessen. Dick: die Gerade, für die der Ort auf der Karte steht. Dünn: um so viel liegt sie daneben."
+      },
+      "trick": {
+        "short": "kommt an",
+        "long": "pendelt, kommt an",
+        "over": "pendelt hinaus",
+        "caption": "Dasselbe Tal im Schnitt, neun Schritte von jedem Ring aus. Darunter Schrittweite mal Krümmung: Unter 2 geht es hinein, über 2 hinaus."
+      },
+      "sweet": {
+        "trick": "Der Trick: Man muss das Land nicht sehen, das Gefälle unter den Füssen genügt. Für eine lernende Maschine ist der Ort auf der Karte ein Satz Zahlen und die Höhe ihr Fehler. Sie spürt, in welcher Richtung der Fehler kleiner wird, ändert alle Zahlen ein wenig dorthin und spürt von neuem.",
+        "length": "Nur die Schrittweite muss stimmen. Weil jeder Schritt so lang wird, wie das Gefälle steil ist, werden die Schritte gegen den Grund hin von selbst kürzer. Ist die Schrittweite aber zu gross, landet man drüben am Gegenhang höher als zuvor, wo es noch steiler ist, und der nächste Schritt wird noch länger.",
+        "hollow": "Den tiefsten Punkt verspricht das nicht. Der Weg endet, wo es eben ist, auch in der flachen Mulde. Von 1066 gleichmässig verteilten Startpunkten führen bei der Schrittweite 0.1 deren 637 in die tiefe Mulde, mit einem Schwung von 0.9 sind es 728."
+      },
+      "model": {
+        "intro": "Das Land ist eine Funktion f: Zu jedem Ort p auf der Karte gehört eine Höhe. Wer im Nebel steht, kennt an seinem Ort nur das Gefälle, seine Richtung und seine Steilheit. Daraus wird der nächste Schritt.",
+        "step": "Der neue Ort ist der alte, um η mal das Gefälle bergab verschoben. Der Gradient ∇f weist geradewegs bergauf, darum das Minus. Auf der Karte steht jeder Schritt senkrecht zur Höhenlinie.",
+        "parabola": "Wie lang darf ein Schritt sein? Am Grund sieht jede glatte Mulde im Schnitt fast wie eine Parabel aus. Bei einer Parabel ist das Gefälle Krümmung mal Abstand vom Grund, und die Frage lässt sich genau beantworten.",
+        "limit": "Jeder Schritt multipliziert den Abstand vom Grund mit derselben Zahl 1 − ηλ. Er schrumpft nur, wenn sie zwischen −1 und 1 liegt. Die Schrittweite muss also unter 2/λ bleiben. Ist die Zahl negativ, wechselt man bei jedem Schritt die Talseite.",
+        "limit_numbers": "Ein Tal hat zwei Krümmungen, am Anfang 1 längs und 10 quer. Die stärkere setzt die Grenze, hier 0.2: Genau dort pendelt man ohne Ende, bei 0.21 wird jeder Ausschlag 1.1-mal so weit wie der vorige. Die schwächere bestimmt das Tempo: 160 Schritte bei 0.05, 812 bei 0.01. Für beliebige Starts am besten ist 0.182, weil dann beide Abstände gleich schnell schrumpfen: 50 Schritte. Vom Start der Seite aus geht es mit 0.175 noch rascher, in 43.",
+        "momentum_intro": "In einer langen Rinne geht es quer schnell und längs langsam voran. Da hilft Schwung: Ein Teil des letzten Schritts bleibt erhalten, wie bei einer rollenden Kugel. Was sich quer aufhebt, summiert sich längs.",
+        "momentum": "v sammelt die Gefälle, die alten mit jedem Schritt um β schwächer. Mit β = 0 bleibt der gewöhnliche Schritt. Schwung lässt auch grössere Schrittweiten zu, bis (2 + 2β)/λ.",
+        "momentum_numbers": "Im Tal des Anfangs braucht es bei η = 0.05 statt 160 noch 71 Schritte mit einem Schwung von 0.5. Mit 0.9 sind es 183, denn zu viel Schwung pendelt lange nach. Bei den zwei Mulden rollt der Weg vom Start links mit 0.9 durch die flache hindurch in die tiefe. Darauf verlassen kann man sich nicht.",
+        "line_intro": "Nun das Lernen. Bekannt sind fünfzehn Körpergrössen und die mittlere Masse dazu, von Amerikanerinnen zwischen 30 und 39 Jahren. Eine Gerade soll aus der Grösse die Masse voraussagen. Sie hat zwei Zahlen, a und b, und jedes Paar davon ist ein Ort auf der Karte.",
+        "error": "Die Höhe des Landes: für jeden Punkt, um wie viel die Gerade danebenliegt, quadriert, davon die Hälfte des Mittelwerts. Quadriert zählt zu viel wie zu wenig, und grosse Fehler wiegen schwerer.",
+        "line_numbers": "Von 0 kg aus, also ohne jedes Vorwissen, kommt der Weg bei η = 0.1 nach 105 Schritten an, bei 0.9 schon nach 5: 62.04 kg bei 1.65 m und 6.13 kg mehr je 10 cm. Im quadratischen Mittel liegt die Gerade dann noch 0.7 kg daneben; eine gekrümmte Linie passte etwas besser. Diese Gerade liesse sich auch direkt ausrechnen. Für ein neuronales Netz gibt es eine solche Formel im Allgemeinen nicht.",
+        "floor": "Auf die Einheiten kommt es an. Hier zählt die Körpergrösse ab 1.65 m und in Schritten von 10 cm, und das Land ist fast rund: in einer Richtung 1.2-mal so stark gekrümmt wie in der andern. Zählte man vom Boden an und in Metern, wäre es 1145-mal, eine endlose Rinne.",
+        "many": "Ein neuronales Netz lernt nach demselben Muster, nur hat sein Land statt zwei Richtungen so viele, wie es Gewichte hat: beim Bilderkenner AlexNet von 2012 rund 60 Millionen. Die Gefälle in allen Richtungen berechnet die Backpropagation, Schicht für Schicht von hinten nach vorn. Dass der Weg in einer flachen Mulde enden kann, galt lange als grosser Nachteil. Yann LeCun, Yoshua Bengio und Geoffrey Hinton sehen darin bei vielen praktischen Aufgaben keinen.",
+        "history": "Augustin-Louis Cauchy schlug das Verfahren 1847 vor. Er wollte Gleichungen lösen, etwa für die Bahn eines Himmelskörpers mit ihren sechs Unbekannten. Er bemerkte schon, dass der Schritt klein genug sein muss, und wollte später mehr dazu schreiben. Diese Arbeit ist offenbar nie erschienen.",
+        "perceptron": "Eine Maschine, die ohne Gefälle auskommt und nur aus falschen Antworten lernt, zeigt ein anderes Exponat:"
+      },
+      "computed": {
+        "system": "Zeit vergeht hier keine, gezählt werden Schritte. Die Seite rechnet nach jeder Änderung den ganzen Weg auf einmal aus und zeigt ihn dann Schritt für Schritt. Die Gefälle sind als Formeln bekannt, hier zuerst die des Fehlers.",
+        "slopes": "Das Gefälle des Fehlers in den beiden Richtungen a und b. Jeder Punkt zieht mit seinem eigenen Fehler r an den beiden Zahlen: So lernt die Gerade aus dem, was sie falsch macht.",
+        "hills": "Das Land mit den zwei Mulden: eine weite, flache Schüssel, aus der zwei Glockenkurven herausgenommen sind. Tiefe, Ort und Weite sind erfunden: 2, (1.8; −0.6) und 0.9 rechts, 0.5, (−1.8; 0.5) und 0.7 links.",
+        "curvature": "Die stärkste und die schwächste Krümmung an einem Ort, aus den zweiten Ableitungen. Am Grund der tiefen Mulde kommt die stärkste auf 2.56, die Grenze liegt also bei 0.78.",
+        "end": "Angekommen ist der Weg, wenn das Gefälle und der verbliebene Schwung höchstens 0.001 betragen. Nach 2000 Schritten bricht die Rechnung ab, ebenso hundert halbe Kartenbreiten von der Mitte entfernt.",
+        "left_out": "Weggelassen ist, dass man die Schrittweite unterwegs anpassen kann; Cauchy bestimmte sie bei jedem Schritt neu. Netze messen das Gefälle zudem meist nur an einem Teil der Beispiele, was den Weg unruhig macht. Tal und Mulden sind erfunden und haben keine Einheit."
+      },
+      "symbols": {
+        "p": "Ort nach n Schritten",
+        "n": "Zahl der Schritte",
+        "eta": "Schrittweite",
+        "f": "Höhe des Landes, für eine Maschine ihr Fehler",
+        "grad": "Gradient: weist geradewegs bergauf, so gross wie die Steigung",
+        "x": "Abstand vom Grund nach n Schritten",
+        "lambda": "Krümmung des Landes: um so viel wächst das Gefälle je Längeneinheit",
+        "v": "angesammelte Gefälle, am Anfang null",
+        "beta": "Schwung: Anteil, der von Schritt zu Schritt bleibt",
+        "E": "Fehler der Geraden",
+        "a": "Masse, die die Gerade bei 1.65 m voraussagt",
+        "b": "Masse, die sie je 10 cm mehr voraussagt",
+        "ab": "die beiden Zahlen der Geraden",
+        "u": "Körpergrösse über 1.65 m, in Schritten von 10 cm",
+        "m": "mittlere Masse zu dieser Körpergrösse",
+        "N": "Zahl der Punkte, 15",
+        "r": "Fehler beim Punkt i: Voraussage weniger Messung",
+        "xy": "Ort auf der Karte, nach rechts und nach oben",
+        "t": "Tiefe der Glocke k",
+        "xk": "Mitte der Glocke k",
+        "w": "Weite der Glocke k",
+        "second": "zweite Ableitungen der Höhe nach rechts, nach oben und gemischt"
+      }
+    },
+    "checks": {
+      "cases": {
+        "descent": {
+          "limit": {
+            "title": "Der längste Schritt im Tal: 0.2",
+            "setting": "Langes Tal, quer 10-mal so stark gekrümmt, Schrittweite 0.21, kein Schwung.",
+            "reads": "Schrittweite mal Krümmung muss unter 2 bleiben, sonst wächst der Abstand vom Grund.",
+            "why": "Prüft die Grenze an der stärkeren der beiden Krümmungen. Eingestellt liegt der Schritt knapp darüber: Der Weg pendelt hinaus."
+          },
+          "heavy": {
+            "title": "Mit Schwung bis 0.38",
+            "setting": "Dasselbe Tal, Schwung 0.9, Schrittweite 0.37.",
+            "reads": "Mit Schwung β darf Schrittweite mal Krümmung bis 2 + 2β gehen.",
+            "why": "Prüft, dass der Schwung die Grenze verschiebt. Ohne ihn wäre 0.37 viel zu lang, so kommt der Weg an."
+          },
+          "best": {
+            "title": "Der beste Schritt: 0.8182 bleibt",
+            "setting": "Dasselbe Tal, Schrittweite 2/11, kein Schwung.",
+            "reads": "Beim besten Schritt schrumpft der Abstand vom Grund längs wie quer jedes Mal auf denselben Anteil.",
+            "why": "Prüft den gegangenen Weg selbst, über zehn Schritte gemittelt. Je länger das Tal, desto näher liegt der Anteil bei 1."
+          },
+          "line": {
+            "title": "Die gelernte Gerade: 6.1272 kg je 10 cm",
+            "setting": "Fehler einer Geraden, Start bei 0 kg, Schrittweite 0.9, kein Schwung.",
+            "reads": "Die Steigung der Geraden mit dem kleinsten Fehler, aus den Summen der fünfzehn Punkte.",
+            "why": "Prüft, dass der Weg bergab dieselbe Gerade findet wie die direkte Formel. Er kommt auf 6.1273, weil er kurz vor dem Grund anhält."
+          },
+          "left": {
+            "title": "Was an Fehler bleibt: 0.2497 kg²",
+            "setting": "Fehler einer Geraden, Start bei 0 kg, Schrittweite 0.1, kein Schwung.",
+            "reads": "Die Quelle teilt die Summe der Fehlerquadrate durch 13 und kommt auf 0.5762. Hier wird sie durch 30 geteilt.",
+            "why": "Prüft die Höhe des Landes an seiner tiefsten Stelle. Null wird sie nicht: Die Punkte liegen nicht genau auf einer Geraden."
+          },
+          "ten": {
+            "title": "Zehn Schritte längs: noch 2.0956",
+            "setting": "Langes Tal, Start 3.5 links vom Grund, Schrittweite 0.05, kein Schwung.",
+            "reads": "Längs ist die Krümmung 1, also bleiben von jedem Abstand nach einem Schritt 95 %.",
+            "why": "Prüft den Weg Schritt für Schritt gegen das fertige Produkt. Abgeleitet aus dem Faktor 1 − ηλ der Quelle.",
+            "step": "Die Quelle nennt den Faktor je Schritt, 1 − ηλ. Mit η = 0.05 und λ = 1 ist er 0.95; nach zehn Schritten bleibt 3.5 · 0.95¹⁰."
+          }
+        }
+      },
+      "symbols": {
+        "descent_etamax": "Schrittweite, ab der der Weg nicht mehr ankommt",
+        "descent_lambda": "stärkste Krümmung des Tals, längs für die zehn Schritte",
+        "descent_beta": "Schwung: Anteil, der von Schritt zu Schritt bleibt",
+        "descent_q": "Anteil des Abstands, der nach jedem Schritt bleibt",
+        "descent_kappa": "Verhältnis der beiden Krümmungen, 10",
+        "descent_lambdas": "stärkste und schwächste Krümmung",
+        "descent_b": "Masse mehr je Meter Körpergrösse",
+        "descent_h": "Körpergrösse i",
+        "descent_m": "mittlere Masse zu dieser Körpergrösse",
+        "descent_N": "Zahl der Punkte, 15",
+        "descent_E": "Fehler der Geraden",
+        "descent_s": "Streuung um die Gerade in der Quelle",
+        "descent_x": "Ort längs des Tals nach zehn Schritten und am Start",
+        "descent_eta": "Schrittweite"
+      }
+    }
+  }
+}

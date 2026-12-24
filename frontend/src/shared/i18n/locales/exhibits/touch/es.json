@@ -1,0 +1,184 @@
+{
+  "experiments": {
+    "touch": {
+      "at": {
+        "grid": "Bajo el vidrio de un teléfono hay dos capas de conductores finos y transparentes que se cruzan sin tocarse. Aquí son 12 columnas y 9 filas, a 5 mm unas de otras. En cada cruce hay un pequeño campo eléctrico.",
+        "finger": "Un dedo conduce la electricidad. Si se acerca lo bastante, lleva una parte de ese campo a tierra a través del cuerpo. El teléfono mide cuánto falta en cada cruce.",
+        "do": "Arrastre el dedo por el vidrio, también entre los hilos. Después póngale un guante, añada una gota de agua o un segundo dedo. La rejilla está simplificada: las medidas son las de un modelo, no las de un teléfono concreto."
+      },
+      "view_panel": "El vidrio desde arriba: los hilos cruzados, las medidas, los dedos y los lugares calculados",
+      "view_profile": "Las medidas a lo ancho del vidrio, con el lugar verdadero del dedo y el calculado",
+      "view_trick": "Un cruce de lado: sin dedo, con dedo y con un dedo enguantado",
+      "scene": {
+        "finger": "Dedo {{n}}",
+        "drop": "Gota"
+      },
+      "chart": {
+        "caption": "Las medidas a lo largo de la fila más cercana al dedo 1, o las de todas las columnas con «Solo filas y columnas». A trazos, el centro del dedo; en línea continua, el lugar calculado."
+      },
+      "trick": {
+        "free": "libre",
+        "bare": "dedo",
+        "gloved": "con guante",
+        "column": "columna",
+        "row": "fila",
+        "caption": "Un cruce de lado, los hilos abajo y el vidrio encima. De 13 líneas de campo, tres terminan en el dedo desnudo y una en el dedo con un guante de 1 mm. Son las partes del modelo, redondeadas: 23 % y 10 %. La forma de las líneas es solo orientativa."
+      },
+      "play": {
+        "title": "¿Dónde está el dedo?",
+        "hint": "Arrastre un dedo o la gota, o toque el vidrio. Con el teclado, selecciónelo y muévalo con las flechas.",
+        "glove_on": "Guante",
+        "drop_on": "Gota",
+        "again": "Medir de nuevo",
+        "read": "Se mide",
+        "reads": {
+          "crossings": "Cada cruce",
+          "lines": "Solo filas y columnas"
+        },
+        "fingers": "Dedos",
+        "glove": "Grosor del guante",
+        "glove_hint": "0 es el dedo desnudo. El guante se calcula como plástico.",
+        "threshold": "Umbral",
+        "threshold_hint": "Como parte de lo que da un dedo desnudo sobre un cruce. Más bajo, el vidrio siente también guantes más gruesos, pero toma antes el ruido por un dedo.",
+        "noise": "Ruido",
+        "noise_hint": "El error aleatorio de cada medida. Un cruce sin tocar tiene aquí 1000 fF (femtofaradios).",
+        "pitch": "Distancia entre los hilos",
+        "pitch_hint": "La yema se apoya en unos 8 mm. Si los hilos están más separados, el lugar es menos exacto.",
+        "cover": "Grosor del vidrio",
+        "cover_hint": "Cuanto más grueso el vidrio, más lejos queda el dedo de los hilos.",
+        "caption": "El vidrio desde arriba. Cuanto mayor un punto lleno, más campo falta en ese cruce; un anillo abierto indica que la capacidad ha subido. Con «Solo filas y columnas» hay en su lugar barras en el borde. A trazos, los dedos; con cruz, los lugares calculados.",
+        "share": "Señal de un dedo",
+        "share_note": "comparada con el dedo desnudo, sin ruido",
+        "most": "Medida mayor",
+        "readings": "Medidas por imagen",
+        "scan": "Tiempo por imagen",
+        "scan_note": "según tiempos de ejemplo de Microchip, 2010",
+        "status": {
+          "one": "Encontrado: el lugar calculado está a {{mm}} mm del centro del dedo.",
+          "two": "Los dos dedos encontrados. El menos exacto de los dos lugares está a {{mm}} mm del centro de su dedo.",
+          "half": "Solo se encuentra uno de los dos dedos.",
+          "under": "No se siente: el dedo da solo el {{share}} % de lo que da uno desnudo. El umbral está en el {{threshold}} %.",
+          "hidden": "Ningún lugar calculado está a menos de 4 mm de un dedo: el ruido, unos hilos demasiado separados entre sí o un vecino demasiado cercano pueden desplazarlo u ocultarlo.",
+          "extra": "Lugares calculados sin dedo: {{n}}.",
+          "ghosts": "Lugares calculados sin dedo: {{n}}. Las filas y columnas solas no revelan cuáles van juntas.",
+          "drop": "La gota sube la capacidad debajo de ella en vez de bajarla.",
+          "drop_lines": "La gota carga los hilos en el mismo sentido que un dedo."
+        }
+      },
+      "model": {
+        "intro": "En cada cruce, la columna y la fila forman un condensador diminuto. Cuando el teléfono envía un impulso de tensión a la columna, a través de él llega algo de carga a la fila. Se mide esa carga, no la presión.",
+        "left": "Lo que queda de un cruce, según la guía de diseño del fabricante Microchip: el camino a tierra por el dedo quita carga y, a la vez, el dedo une un poco la columna y la fila.",
+        "ways": "El camino a tierra pasa por tres condensadores en serie: yema, cuerpo y teléfono. Para el cuerpo y el teléfono suponemos 100 pF cada uno, el ejemplo de la guía. El puente se ha deducido aquí, para un conductor que está a medias sobre las columnas y a medias sobre las filas.",
+        "numbers": "Justo sobre un cruce faltan así 230 de 1000 fF. Un aparato pequeño con batería puede tener mucho menos de 100 pF respecto a tierra, dice la guía. Entonces el dedo quita menos: con 5 pF, solo 115 fF, y con un guante de 1 mm quedaría de ello el 57 % en vez del 39 %. Una gota de agua no tiene camino a tierra. Solo le queda el puente, y la capacidad sube: hasta 82 fF bajo una gota de 4 mm. Pero si el agua llega a otras partes del circuito, puede contar como un toque, dice la guía.",
+        "contact": "La yema como un disco de 8 mm de diámetro. El vidrio y el guante están entre ella y los hilos como dos capas.",
+        "contact_numbers": "A través de 1 mm de vidrio son 1,78 pF, y con un guante de 1 mm, un tercio de eso. Para los cruces de una rejilla, según la guía, esta fórmula no es aplicable, y no hay ninguna sencilla. Aquí solo representa cómo disminuye el efecto con el grosor.",
+        "spread": "Cómo se reparte el dedo entre los hilos es una suposición: una curva de campana tan ancha que un hilo a 5 mm aún recibe una décima parte. Esa proporción está en un ejemplo numérico de Microchip.",
+        "place": "El lugar es el centro de gravedad de las nueve medidas en torno a la mayor, calculado igual en las dos direcciones. Solo cuentan como toque si su suma alcanza el umbral.",
+        "place_numbers": "Sin ruido, el centro de gravedad falla en este modelo por menos de 0,12 mm en cada una de las dos direcciones. El hilo más cercano por sí solo fallaría hasta 2,5 mm; una fórmula más sencilla con tres medidas, que describe Microchip, aquí hasta 0,4 mm. Solo funciona porque la yema es más ancha que la distancia entre los hilos: con 10 mm entre ellos, también el centro de gravedad falla hasta 2,7 mm, y a medio camino entre dos hilos hasta un dedo desnudo queda por debajo del umbral del 50 %.",
+        "lines": "Es más sencillo medir cada hilo por separado respecto a tierra. El dedo lo cambia más, aquí en 751 fF, y bastan 21 medidas. Pero dos dedos dan dos columnas y dos filas, que se cruzan cuatro veces: dos de los cuatro lugares son fantasmas."
+      },
+      "computed": {
+        "system": "Aquí no corre el tiempo. Para cada imagen se calcula cada cruce, con un error aleatorio añadido, y en ellos se buscan los lugares. Lo que cambian varios dedos y la gota simplemente se suma.",
+        "noise": "Cuánto desplaza el ruido el lugar en una dirección, como media cuadrática de muchas imágenes.",
+        "noise_numbers": "Con 5 fF de ruido son unos 0,2 mm. Con 20 fF y sin dedo, el modelo anuncia un toque que no lo es una o dos veces en 100 imágenes; con el umbral en el 25 %, unas 50 veces.",
+        "scan": "Medir los 108 cruces lleva más que 21 hilos: con los tiempos de ejemplo de Microchip de 2010, 108 ms en vez de 8,4 ms. Microchip describe un camino intermedio: primero los hilos y luego solo los cruces de los tocados. Con dos dedos son cuatro, en total 12,4 ms.",
+        "left_out": "Se dejan fuera la forma y la resistencia de los hilos, la pantalla de debajo, la palma de la mano, el borde del vidrio y todo lo que hace el programa de un teléfono a lo largo de varias imágenes."
+      },
+      "sweet": {
+        "trick": "El vidrio no mide si algo aprieta, sino cuánto campo falta. Para eso tiene que acercarse algo conductor unido a tierra. El dedo con guante conduce igual de bien, pero está demasiado lejos: 1 mm de plástico cuenta tanto como 2 mm de vidrio.",
+        "numbers": "Detrás de 1 mm de vidrio, con un guante de 1 mm queda en este modelo el 39 % de la medida. Está por debajo del umbral del 50 % con el que empieza la página. A través de 0,2 mm el dedo aún se siente, con el 76 %. Algunos aparatos pueden hacerse más sensibles para guantes: con un umbral del 25 %, aquí funcionaría hasta 1,9 mm. A cambio, el vidrio toma antes el ruido por un dedo.",
+        "place": "También el lugar sale del campo que falta. La yema está siempre sobre varios hilos, y cada uno pierde más cuanto más cerca la tiene. De esas partes se calcula su centro con mucha más finura que la distancia entre los hilos."
+      },
+      "symbols": {
+        "left": "lo que queda del cruce",
+        "Cxy": "capacidad del cruce sin tocar, aquí 1 pF",
+        "Cf": "el camino a tierra por el dedo",
+        "Cxyt": "el puente que el dedo forma entre columna y fila",
+        "Ct": "parte de la yema sobre este cruce",
+        "Ch": "cuerpo respecto a tierra, aquí 100 pF",
+        "Cg": "teléfono respecto a tierra, aquí se suponen 100 pF",
+        "cxy": "parte de la yema sobre esta columna y sobre esta fila",
+        "C": "toda la yema frente a los hilos",
+        "Cb": "cuerpo y teléfono en serie, 50 pF",
+        "eps0": "constante eléctrica",
+        "A": "superficie de la yema",
+        "d": "grosor del vidrio",
+        "dg": "grosor del guante",
+        "eps": "permitividad del vidrio, aquí 4",
+        "epsg": "permitividad del guante, aquí 2",
+        "w": "parte que recibe un hilo",
+        "u": "distancia del hilo al centro del dedo, a lo ancho o a lo largo",
+        "p": "distancia entre los hilos",
+        "s": "anchura de la campana, 2,33 mm",
+        "x": "lugar calculado en una dirección",
+        "Si": "lo que falta en el cruce i",
+        "xi": "lugar del cruce i",
+        "sigmax": "incertidumbre del lugar",
+        "sigma": "ruido de una medida"
+      }
+    },
+    "checks": {
+      "cases": {
+        "touch": {
+          "plate": {
+            "title": "Una yema a través del plástico: 0,89 pF",
+            "setting": "Un dedo desnudo a través de 2 mm de vidrio. Con el doble de permitividad, cuentan tanto como el milímetro de plástico de la fuente.",
+            "reads": "La guía calcula con un disco de 8 mm: 0,89 pF.",
+            "why": "Comprueba la yema como condensador, del que depende también el guante. La fuente redondea la constante eléctrica."
+          },
+          "crossing": {
+            "title": "Justo sobre el cruce faltan 230 fF",
+            "setting": "Un dedo desnudo justo sobre un cruce, 1 mm de vidrio, sin ruido.",
+            "reads": "La ecuación 2-1 de la guía, a mano: quedan 4/5,272 = 0,759 pF, más el puente de 0,011 pF.",
+            "why": "Comprueba cuánto campo quita el dedo. La ecuación es la de la fuente; qué parte de la yema toca a un cruce es la suposición de esta página."
+          },
+          "glove": {
+            "title": "Con un guante de 1 mm queda un tercio de la yema",
+            "setting": "1 mm de vidrio y 1 mm de guante, el dedo sobre un cruce.",
+            "reads": "Dos capas en serie: 1/4 por el vidrio, 1/2 por el guante. Queda 1/4 de 3/4.",
+            "why": "Comprueba que el guante actúa solo como distancia. En el cruce queda algo más de un tercio de la medida, porque allí no baja en la misma proporción."
+          },
+          "wire": {
+            "title": "Un hilo bajo el dedo: de 0,5 a 1,0 pF",
+            "setting": "Solo filas y columnas, el dedo justo sobre un hilo.",
+            "reads": "Microchip da de 0,5 a 1,0 pF para un toque fuerte. Se compara con el centro, 0,75 pF.",
+            "why": "Comprueba el orden de magnitud del modelo con los valores de ejemplo de un fabricante. Encuentra 0,75 pF; que acierte el centro con tanta exactitud es casualidad."
+          },
+          "between": {
+            "title": "A 1 mm del hilo: calculado en 23,42 mm",
+            "setting": "El dedo en 23,5 mm, el hilo más cercano en 22,5 mm, sin ruido.",
+            "reads": "El centro de gravedad de las medidas de tres columnas, calculado a mano: 23,42 mm.",
+            "why": "Comprueba que el lugar es más fino que la rejilla. El centro de gravedad está a 0,08 mm del dedo; el hilo más cercano, a 1 mm.",
+            "step": "La fuente dice que se interpola entre los hilos. El centro de gravedad es aquí la manera de hacerlo; las partes salen de la ecuación de la guía y de la campana supuesta."
+          },
+          "ghosts": {
+            "title": "Dos dedos, cuatro lugares",
+            "setting": "Solo filas y columnas, dos dedos en las columnas 2 y 5 y las filas 3 y 7.",
+            "reads": "El ejemplo de Microchip: dos columnas tocadas y dos filas tocadas, cuatro cruces, dos de ellos toques de verdad.",
+            "why": "Comprueba por qué las filas y columnas solas no bastan para dos dedos."
+          }
+        }
+      },
+      "symbols": {
+        "touch_C": "yema frente al hilo",
+        "touch_eps0": "constante eléctrica, 8,85·10⁻¹²",
+        "touch_eps": "permitividad de la cubierta",
+        "touch_A": "superficie de la yema, 50,3",
+        "touch_d": "grosor de la cubierta",
+        "touch_S": "lo que falta en el cruce",
+        "touch_Cxy": "cruce sin tocar",
+        "touch_Cf": "el camino a tierra por el dedo",
+        "touch_Cxyt": "el puente por el dedo",
+        "touch_q": "lo que queda de la yema con guante",
+        "touch_dg": "grosor del guante",
+        "touch_epsg": "permitividad del guante",
+        "touch_dC": "cambio de un hilo bajo el dedo",
+        "touch_x": "lugar calculado",
+        "touch_Si": "lo que falta en la columna i",
+        "touch_xi": "lugar de la columna i",
+        "touch_n": "lugares encontrados",
+        "touch_nxy": "columnas tocadas y filas tocadas"
+      }
+    }
+  }
+}

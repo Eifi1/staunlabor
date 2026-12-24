@@ -10,6 +10,7 @@ import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
 import { EratosthenesComputed, EratosthenesModel, EratosthenesTrick } from "./eratosthenes-sections";
 import { EarthView, GirthView, type StickName, type World } from "./eratosthenes-views";
+import { CHECKS } from "./checks/eratosthenes";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RestartButton } from "./play-controls";
@@ -97,6 +98,7 @@ export function EratosthenesPage() {
   return (
     <ExhibitFrame
       exhibit="eratosthenes"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.eratosthenes.at.sticks")}</p>

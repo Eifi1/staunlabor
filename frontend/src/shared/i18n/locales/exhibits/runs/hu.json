@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "runs": {
+      "view_rows": "Az Ön sora és egy dobott sor, mezőről mezőre: fej és írás két színnel, mindkét sor leghosszabb sorozata bekeretezve, amint a válasz látható",
+      "face": {
+        "heads": "F",
+        "tails": "Í"
+      },
+      "at": {
+        "rows": "Egy táblán két sor áll, mindkettő száz pénzfeldobásból, F a fejnek, Í az írásnak. Az egyiket érmével dobták, a másikat valaki kitalálta, aki egy dobott sort akart utánozni.",
+        "guess": "Melyiket dobták? Ha megkérdezik, melyik sor tűnik véletlennek, a legtöbben azt választják, amelyik gyakrabban vált. Pedig elég egy pillantás a megfelelő helyre.",
+        "class": "A kísérlet az osztályteremből származik: T. Varga tanár az osztály egyik felével 200-szor feldobatott egy érmét, a másik felével 200 dobást találtatott ki, majd a lapokat többnyire helyesen szétválogatta, ahogy Révész Pál 1978-ban elmeséli."
+      },
+      "play": {
+        "title": "Két sor",
+        "hint": "Írjon fejjel és írással egy sort úgy, ahogy dobáskor kijöhetne. Az oldal mellé dob egy valódit. Visszavonhatja az utolsó dobást, törölheti a sorát, és újra dobathat az oldallal.",
+        "heads": "Fej",
+        "tails": "Írás",
+        "undo": "Utolsó dobás vissza",
+        "clear": "Sor törlése",
+        "new_throw": "Új dobás",
+        "mine": "Az Ön sora",
+        "thrown": "Dobott",
+        "caption": "Fent az Ön sora, lent egy, az oldal érméjével dobott sor; a szaggatott mező a következő dobása. Bekeretezve mindkét sor leghosszabb sorozata, amint a válasz látható.",
+        "left": "Még {{left}} dobás a {{tosses}}-ból.",
+        "full": "Az Ön sora megtelt.",
+        "tosses": "Dobás soronként",
+        "tosses_hint": "Az oldal 100-zal kezd; Varga osztálya 200-szor dobott.",
+        "figures": {
+          "mine_longest": "Az Ön leghosszabb sorozata",
+          "mine_switches": "Az Ön váltásai",
+          "thrown_longest": "Dobott: leghosszabb sorozat",
+          "thrown_switches": "Dobott: váltások",
+          "longer": "Dobott sorok hosszabb sorozattal",
+          "as_many": "Dobott sorok ennyi váltással"
+        },
+        "verdict": {
+          "empty": "Az Ön sora még üres.",
+          "mine_thrown": "Az Ön leghosszabb sorozata {{run}} dobás hosszú: Varga szabálya, egy legalább hatos sorozat, dobottnak tartaná a sorát.",
+          "mine_made": "Az Ön leghosszabb sorozata csak {{run}} dobás hosszú: Varga szabálya, egy legalább hatos sorozat, kitaláltnak tartaná a sorát.",
+          "thrown_thrown": "A dobott sorban van egy {{run}} hosszú sorozat: a szabály felismeri.",
+          "thrown_made": "A dobott sorban csak {{run}} hosszú a leghosszabb sorozat: itt a szabály téved, mint az összes {{tosses}} dobásos dobott sor {{chance}} %-ánál.",
+          "switches": "Az Ön sora {{switches}}-szor vált {{pairs}} párban, vagyis {{share}} %-ban. A dobott sorok nagyjából 50 %-ban váltanak; aki dobásokat talál ki, többnyire nagyjából {{person}} %-ban."
+        }
+      },
+      "stand": {
+        "title": "Hol állnak a sorok",
+        "hint": "Az ilyen hosszú dobott sorok esélyei, pontosan kiszámítva: balra a leghosszabb sorozat, jobbra a váltások. Dobasson és számoltasson meg az oldallal egyszerre ezer sort.",
+        "run": "1000 sor dobása",
+        "series_thrown": "Dobott, pontos",
+        "series_person": "Aki 60 %-ban vált",
+        "series_rows": "Az oldal dobta",
+        "mark_mine": "Az Öné",
+        "mark_thrown": "Dobott",
+        "axis_share": "A sorok aránya (%)",
+        "axis_longest": "Leghosszabb sorozat (dobás)",
+        "axis_switches": "Váltások",
+        "six": "Dobott: legalább 6-os sorozat",
+        "six_person": "Aki 60 %-ban vált: legalább 6-os sorozat",
+        "mean": "Leghosszabb sorozat átlagosan",
+        "count": "Dobott sorok",
+        "six_rows": "Ebből legalább 6-os sorozattal",
+        "mean_rows": "Ezek leghosszabb sorozata átlagosan"
+      },
+      "model": {
+        "intro": "Schilling (1990) a leghosszabb sorozatot nem úgy számolja meg, hogy végigmegy mind a 2ⁿ soron, hanem felbontással: az a sor, amelyben soha nem követ egymást x-nél több fej, Í-vel, FÍ-vel, FFÍ-vel … vagy x fejjel és egy Í-vel kezdődik, utána pedig ismét egy ilyen, csak rövidebb sor következik.",
+        "recursion": "A_n(x) megszámolja azokat az n dobásos sorokat, amelyekben soha nem követ egymást x-nél több fej. n = x-ig ez mind a 2ⁿ, felette a lehetséges kezdetek szerinti összeg. A nyolc dobásos 256 sorból 208-ban nincs háromnál hosszabb fejsorozat: 0,8125.",
+        "either": "Fejnél vagy írásnál csak az számít, hogy két szomszéd egyforma-e vagy különböző: n dobás n − 1 párt ad, és egy x dobásos sorozat x − 1 egyforma pár egymás után. Hogy az első dobás fej vagy írás, nem számít.",
+        "shift": "A fejből vagy írásból álló leghosszabb sorozat n dobásban ezért ugyanúgy oszlik el, mint a leghosszabb fejsorozat eggyel kevesebb dobásban, eggyel eltolva (Schilling 2. egyenlete). 100 dobásban átlagosan 6,98 hosszú, leggyakrabban 6 (26,4 %); egy dobott sorban 80,7 %-os eséllyel van legalább 6-os sorozat.",
+        "typical": "A jellemző hossz csak a dobások logaritmusával nő, és σ szórása alig függ n-től. Fejre vagy írásra 200 dobásban Schilling közelítése 7,97-et ad, pontosan számolva 7,98: „körülbelül nyolc”, ahogy írja.",
+        "switches": "Valódi érmével minden pár fele eséllyel egyforma és fele eséllyel különböző, a többi pártól függetlenül. A váltások száma ezért binomiális eloszlású (Schilling párjaiból levezetve).",
+        "binomial": "100 dobásban egy dobott sor átlagosan 49,5-ször vált, 4,97-es szórással. Aki 60 %-ban vált, átlagosan 59,4-re jut.",
+        "alternation": "Falk és Konold (1997) egy sort a váltások arányával, P(A)-val mér, sorozatainak r számából. Dobott soroknál ez 0,5 körül van; akinek véletlen sort kell leírnia, sok vizsgálatban 0,6 körülre jut, 1. táblázatukban 0,56 és 0,61 közé.",
+        "person": "Egy személy, aki csak gyakrabban vált, egyébként véletlenszerűen ír, olyan, mint egy érme, amelynek párjai a = 0,6 eséllyel különbözők. Rá ugyanaz a felbontás érvényes, az esélyekkel súlyozva megszámlálás helyett (levezetve).",
+        "weighted": "100 dobásban egy ilyen személy a sorok 45,6 %-ában még ír legalább hatos sorozatot, leghosszabb sorozata átlagosan 5,60 hosszú. Varga osztályában a gyerekek kerülték a négynél hosszabb sorozatokat, Schilling hallgatói alig írtak ötnél hosszabbat: az emberek még jobban kerülik a hosszú sorozatokat, mint amit gyakori váltásuk egymagában megmagyaráz."
+      },
+      "computed": {
+        "system": "Az oldal az esélyeket pontosan számolja, nem dobálással: a leghosszabb sorozat minden x hosszára a felbontást, amíg 10⁻¹⁵-nél kevesebb marad. A váltásokat binomiálisan számolja, a leggyakoribb számtól mindkét irányba.",
+        "recursion": "Ha Schilling összegéből levonjuk p-szer ugyanazt az egy párral korábbi összeget, egyetlen tag marad (levezetve): páronként egy kivonás x + 1 összeadandó helyett. Schilling egész számaihoz képest az eltérés kisebb, mint 10⁻¹³.",
+        "draw": "A dobásokat a Mulberry32 adja, egy 32 bites egész számokon dolgozó véletlengenerátor, amely a böngészőben bitre pontosan ugyanazt adja, mint Pythonban: az i-edik dobás fej, ha az u_i szám fél alatt van. Az oldal első sora az 1990-es kezdőértékből származik, Schilling cikkének évéből; minden új dobás a következőt veszi, és az ezer sor ennél a kezdőértéknél kezdődik.",
+        "left_out": "Nincs számolva: egy valódi érme nem esik pontosan fele-fele arányban, és aki dob, saját szokásokat hoz. Aki dobásokat talál ki, a fejet és az írást is egyensúlyban tartja, és kerüli a mintákat, nemcsak a hosszú sorozatokat. Amit Ön ír, nem tárolódik: az oldal ott méri meg, ahol áll."
+      },
+      "sweet": {
+        "trick": "Aki véletlent talál ki, túl gyakran vált, és túl korán szakítja meg a sorozatokat. Az érmének nincs emlékezete: öt fej után a hatodik pontosan olyan valószínű, mint bármely más dobás, és mivel száz dobásban mintegy ötven sorozat kezdődik, könnyen hatos lesz közülük valamelyik.",
+        "numbers": "100 dobásban egy dobott sorban 80,7 %-os eséllyel van legalább hatos sorozat, 200-ban 96,5 %-os eséllyel: ezért volt elég Vargának egy pillantás 200 dobásnál. Aki fele helyett 60 %-ban vált, 100 dobásban 45,6 %-ra, 200-ban 71,2 %-ra jut."
+      },
+      "trick": {
+        "thrown": "Dobott",
+        "person": "Aki 60 %-ban vált",
+        "axis_chance": "Legalább 6-os sorozat esélye (%)",
+        "axis_tosses": "Dobások a sorban",
+        "caption": "Minél hosszabb a sor, annál biztosabb, hogy van benne hatos sorozat: 100 dobásnál öt dobott sorból négyben, 200-nál szinte mindben."
+      },
+      "symbols": {
+        "A": "azon n dobásos sorok száma, amelyekben nincs x-nél hosszabb fejsorozat",
+        "F": "annak esélye, hogy n dobásban a leghosszabb fejsorozat legfeljebb x hosszú",
+        "n": "dobások a sorban",
+        "x": "egy sorozat hossza, dobásban",
+        "j": "fejek az első Í előtt",
+        "Fprime": "annak esélye, hogy a fejből vagy írásból álló leghosszabb sorozat legfeljebb x hosszú",
+        "L": "a fejből vagy írásból álló leghosszabb sorozat n dobásban",
+        "ER": "a leghosszabb fejsorozat átlagos hossza n dobásban",
+        "gamma": "Euler-állandó, 0,5772",
+        "sigma": "a leghosszabb sorozat szórása, dobásban",
+        "S": "a fej és írás közötti váltások száma",
+        "s": "a váltások egy adott száma",
+        "a": "annak esélye, hogy egy dobás eltér az előzőtől",
+        "Sbar": "a váltások átlagos száma",
+        "sigmaS": "a váltások szórása",
+        "PA": "a váltások aránya a párok között",
+        "r": "a sorozatok száma a sorban",
+        "Q": "annak esélye, hogy m pár soha nem tartalmaz x-nél több egyformát egymás után",
+        "m": "a párok száma",
+        "p": "annak esélye, hogy egy pár egyforma",
+        "Qk": "ugyanez az esély az első k párra",
+        "k": "párok eddig",
+        "w": "az i-edik dobás: 1 fejnél, 0 írásnál",
+        "u": "a véletlengenerátor i-edik száma"
+      }
+    },
+    "checks": {
+      "cases": {
+        "runs": {
+          "eight": {
+            "title": "Nyolc dobás: 208 a 256-ból",
+            "setting": "Kilenc dobásos sorok: a fejből vagy írásból álló leghosszabb sorozat kilenc dobásban úgy oszlik el, mint a leghosszabb fejsorozat nyolcban.",
+            "reads": "Schilling: minden kedvező sor Í-vel, FÍ-vel, FFÍ-vel vagy FFFÍ-vel kezdődik, és olyan sorral folytatódik, amelyben legfeljebb három fej követi egymást, tehát A_n(3) = A_{n−1}(3) + A_{n−2}(3) + A_{n−3}(3) + A_{n−4}(3). Nyolc dobásnál 208/2⁸ = 0,8125 az esélye, hogy a leghosszabb fejsorozat legfeljebb három. Fejre vagy írásra F′_n(x) = F_{n−1}(x − 1).",
+            "why": "Schilling saját, kézzel megszámolható példáján ellenőrzi az oldal számítását: 1, 2, 4, 8, 15, 29, 56, 108, 208."
+          },
+          "no_six": {
+            "title": "100 dobás hatos sorozat nélkül: 19,3 %",
+            "setting": "100 dobásos sorok, az oldal első dobott sora.",
+            "reads": "Schilling (1) rekurziója egész számokban, A_99(4), osztva 2⁹⁹-nel, a (2) egyenletével fejre vagy írásra. Révész elmeséli Varga szabályát: az ötnél hosszabb sorozatot tartalmazó lapok a dobásból származnak.",
+            "why": "Azt az esélyt ellenőrzi, amellyel Varga szabálya egy 100 dobásos dobott sort kitaláltnak tartana: A_99(4)/2⁹⁹ = 0,193179, 15 jegyre egyezően."
+          },
+          "typical": {
+            "title": "200 dobás: a leghosszabb sorozat átlagosan 7,98",
+            "setting": "200 dobásos sorok.",
+            "reads": "Schilling: E R_n = log₂(n/2) + γ/ln 2 − 1/2 + r₁(n) + ε₁(n), r₁ kisebb 0,000016-nál, ε₁ nagy n-re nullához tart. 200 dobásnál a leghosszabb fejsorozat átlagosan körülbelül hét, a fejből vagy írásból álló a (2) szerint körülbelül nyolc.",
+            "why": "Az oldal átlagát Schilling 199 dobásra vett közelítéséhez plusz egyhez méri: 7,969 a pontos 7,977-tel szemben. A közelítés nem ismeri ε₁(200)-at; az eltérés egy ezred."
+          },
+          "schilling": {
+            "title": "Schilling dobott sora: leghosszabb sorozat 8",
+            "setting": "Schilling két 200 dobásos sora: fent a kitalált, lent a dobott.",
+            "reads": "Schilling két 200 dobásos sort közöl, az egyik valóban dobott, a másik kitalált. A valódi az 1-es, leghosszabb sorozata nyolc fej, kétszer; a 2-esben a leghosszabb csak öt fej.",
+            "why": "A forrásbeli soron ellenőrzi, hogyan méri az oldal a sort: egyetlen rosszul olvasott dobás a nyolcasból hetest vagy kilencest csinálna. A kitaláltban csak öt van."
+          },
+          "person": {
+            "title": "Aki 60 %-ban vált: hatos sorozat 45,6 %-ban",
+            "setting": "100 dobásos sorok.",
+            "reads": "Falk és Konold: n − 1 átmenet, r − 1 váltás, P(A) = (r − 1)/(n − 1); a kedvelt, 0,6 körüli érték sok vizsgálatban stabil (1. táblázat: Bakan 0,59, Rapoport és Budescu 0,59). Hozzá Schilling felbontása, az esélyekkel súlyozva.",
+            "why": "A személy görbéjét ellenőrzi a diagramokban: dobásról dobásra a futó sorozaton át törtekkel számolva, nem az oldal felbontásával, 0,455621 adódik.",
+            "step": "Egyetlen forrás sem számol olyan személlyel, aki csak gyakrabban vált. A lépés: minden pár 3/5 eséllyel különböző, a többitől függetlenül; a futó sorozat minden váltásnál egyre esik vissza, különben eggyel nő, és a hatos sorozat esélye az, ami 99 pár után már nincs hat alatt."
+          },
+          "thousand": {
+            "title": "1000 dobott sor: 807 hatos sorozattal",
+            "setting": "100 dobásos sorok, 1000 sor az oldal első kezdőértékétől.",
+            "reads": "Schilling (1) rekurziója és (2) egyenlete: a legalább hatos sorozat esélye 100 dobásban 1 − A_99(4)/2⁹⁹ = 0,80682.",
+            "why": "Az oldal véletlengenerátorát ellenőrzi: 1000 sorból 807-ben van legalább hatos sorozat. Az arány szórása 0,0125; három szórás 4,6 %, megengedett 5 %."
+          }
+        }
+      },
+      "symbols": {
+        "runs_Fprime": "annak esélye, hogy n dobásban a fejből vagy írásból álló leghosszabb sorozat legfeljebb x hosszú",
+        "runs_F": "annak esélye, hogy n dobásban a leghosszabb fejsorozat legfeljebb x hosszú",
+        "runs_A": "azon n dobásos sorok száma, amelyekben nincs x-nél hosszabb fejsorozat",
+        "runs_L": "a fejből vagy írásból álló leghosszabb sorozat n dobásban",
+        "runs_EL": "a fejből vagy írásból álló leghosszabb sorozat átlaga n dobásban",
+        "runs_ER": "a leghosszabb fejsorozat átlaga n dobásban",
+        "runs_gamma": "Euler-állandó, 0,5772",
+        "runs_L1": "a leghosszabb sorozat Schilling 1. sorában, a dobottban",
+        "runs_L2": "a leghosszabb sorozat Schilling 2. sorában, a kitaláltban",
+        "runs_pi": "annak esélye, hogy i pár után r hosszú sorozat fut",
+        "runs_r": "a futó sorozat hossza, dobásban",
+        "runs_a": "annak esélye, hogy egy dobás eltér az előzőtől",
+        "runs_Phat": "a legalább hatos sorozatú dobott sorok aránya",
+        "runs_N6": "az ilyen sorok száma 1000 közül"
+      }
+    }
+  }
+}

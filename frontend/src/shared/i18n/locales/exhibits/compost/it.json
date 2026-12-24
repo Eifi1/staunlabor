@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "compost": {
+      "at": {
+        "heap": "Un cumulo di erba tagliata e foglie, di circa un metro cubo. Dentro è infilato un termometro, e ci si può infilare la mano.",
+        "heat": "Dentro è tiepido, dopo qualche giorno persino caldo, e nei giorni freschi il cumulo fuma. Nessuno lo riscalda: batteri e funghi mangiano l’erba e le foglie morte, e il loro lavoro libera calore.",
+        "turn": "Dopo alcune settimane si raffredda. Se lo si rivolta, così che il bordo finisca dentro, si scalda ancora una volta."
+      },
+      "view_scene": "Il cumulo di compost in sezione e, accanto, la sua temperatura in dodici settimane",
+      "view_trick": "Il calore che un metro quadrato di superficie produce e perde, in funzione della temperatura",
+      "scene": {
+        "day": "Giorno {{n}}",
+        "food": "Cibo: {{n}} %"
+      },
+      "chart": {
+        "axis_t": "giorni",
+        "axis_temp": "°C"
+      },
+      "trick": {
+        "caption": "Quanto calore produce un cumulo pieno di cibo per ogni metro quadrato della sua superficie, in funzione della temperatura del nucleo: per un quarto, uno e quattro metri cubi, con l’aria a 15 °C. Tratteggiato, ciò che perde un metro quadrato, la stessa retta per ogni cumulo. Dove incontra una curva, il cumulo si fermerebbe se il cibo non finisse mai.",
+        "axis_t": "temperatura (°C)",
+        "axis_w": "W/m²",
+        "loss": "perdita",
+        "heap": "{{v}} m³"
+      },
+      "play": {
+        "title": "Ammucchiare e aspettare",
+        "hint": "Avviate l’orologio: dodici settimane scorrono accelerate. «Rivolta» mescola il bordo fresco nel nucleo, tutte le volte che volete (al massimo sei). Regolate la grandezza del cumulo, l’aria e il cibo.",
+        "turn": "Rivolta",
+        "volume": "Grandezza del cumulo",
+        "volume_hint": "Un cumulo tondo; il suo bordo di 15 cm resta fresco come l’aria. Un quarto di metro cubo si scalda appena, quattro diventano più caldi e lo restano più a lungo. Il segno: 1 m³ come in questa pagina.",
+        "air": "Aria",
+        "air_hint": "Così calda è l’aria, e così caldo è il cumulo quando lo si ammucchia. Sotto i 5 °C i microbi non mangiano. I segni: 5 °C e 15 °C come in questa pagina.",
+        "food": "Cibo",
+        "food_hint": "La parte della sostanza secca che si può mangiare: molta nell’erba tagliata, meno nelle foglie e nei rametti. Con il 30 % il cumulo non arriva a 55 °C. Il segno: 50 % come in questa pagina.",
+        "caption": "A sinistra il cumulo in sezione, in scala: fuori il bordo fresco, dentro il nucleo, tanto più arancione quanto più caldo, con il termometro. A destra la temperatura del nucleo in dodici settimane e il cibo rimasto sulla scala di destra; ciò che deve ancora venire, sbiadito; tratteggiati 55 °C e l’aria, in alto un segno per ogni rivoltamento.",
+        "peak_tile": "Massima",
+        "peak_day_tile": "Al giorno",
+        "warm_tile": "Fino a 50 °C",
+        "hot_tile": "Sopra 55 °C",
+        "most_tile": "Potenza massima",
+        "eaten_tile": "Mangiato",
+        "heat_tile": "Calore",
+        "speeds": {
+          "1": "1 giorno al secondo",
+          "3": "3 giorni al secondo",
+          "7": "1 settimana al secondo"
+        },
+        "status": {
+          "cold": "A {{air}} °C i microbi non mangiano; sotto i {{least}} °C riposano, e il cumulo resta freddo.",
+          "built": "Appena ammucchiato e tiepido come l’aria: {{t}} °C. Avviate l’orologio.",
+          "heating": "I microbi mangiano e scaldano il nucleo: {{t}} °C.",
+          "hot": "Caldo: {{t}} °C. Sopra i 55 °C i microbi rallentano; così il cumulo si tiene da solo sotto gli 80 °C.",
+          "cooling": "Il cibo finisce, il nucleo si raffredda: {{t}} °C, resta il {{food}} % del cibo.",
+          "turned": "Rivoltato: il nucleo si è raffreddato a {{t}} °C, ma ha cibo fresco dal bordo.",
+          "done": "Dopo dodici settimane: mangiato il {{eaten}} % del cibo, liberati {{heat}} kWh di calore."
+        }
+      },
+      "model": {
+        "intro": "Nel cumulo vivono batteri e funghi. Mangiano l’erba e le foglie morte e le bruciano lentamente con l’ossigeno dell’aria in anidride carbonica e acqua, come una stufa, solo più fredda. L’energia che ne ricavano diventa calore.",
+        "food": "La pagina prende la velocità con cui mangiano proporzionale al cibo che resta (cinetica del primo ordine): nella sua rassegna (2006) Mason trovò che tali modelli colgono la temperatura di un cumulo meglio di quelli con un numero crescente di batteri. La temperatura cambia il tasso del fattore f(T).",
+        "food_numbers": "A 55 °C i microbi di questa pagina mangiano il 5 % del loro cibo al giorno (k = 0,05 al giorno, un’ipotesi della pagina). Un metro cubo contiene 100 kg di cibo: 500 kg, di cui il 60 % acqua, e metà della sostanza secca commestibile.",
+        "cardinal": "Il fattore f(T) è il modello delle temperature cardinali di Rosso e colleghi (1993): zero sotto T_min e sopra T_max, uno all’ottimo T_opt, una curva liscia nel mezzo. Richard e Walker (2006) trovarono i suoi valori i più stabili nel compostaggio.",
+        "cardinal_numbers": "La pagina prende le temperature di Mason per il compost, 5, 55 e 80 °C. A 15 °C i microbi lavorano a un decimo della loro velocità massima, a 40 °C a 0,78, e a 68,4 °C, il punto più caldo del cumulo di questa pagina, ancora a 0,75.",
+        "heat": "Il calore che liberano la pagina lo calcola come se il cibo fosse glucosio, il mattone della cellulosa: il suo potere calorifico diviso per la sua massa molare.",
+        "heat_numbers": "2805 kJ per mole sono 15,6 MJ per chilogrammo di cibo. Una mole richiede sei moli di ossigeno: 14,6 kJ per grammo di ossigeno, vicino ai 14,0 kJ con cui calcolava Kaiser (1996). Il cumulo di questa pagina cede al massimo 446 W e consuma allora 1,0 g di ossigeno per chilogrammo di sostanza organica all’ora, all’estremo basso di ciò che Haug misurò nel compost (da meno di 1 a più di 10 g).",
+        "heap": "Il cumulo è una collinetta tonda. Perde calore dalla sua superficie, mentre lo produce in tutto il suo interno (Tom Richard, Cornell). I suoi 15 cm più esterni restano freschi come l’aria; lì i microbi mangiano solo lentamente. Il nucleo all’interno ha una sola temperatura.",
+        "loss": "Ciò che il nucleo perde cresce con la superficie A del cumulo e con quanto è più caldo dell’aria. U riassume tutto: il vapore, l’aria che attraversa il cumulo, la conduzione del calore attraverso il bordo. Nessuna fonte letta dà un valore per un cumulo aperto; la pagina prende 1,5 W/(m²·K).",
+        "loss_numbers": "Un metro cubo è alto 0,78 m e ha 3,84 m² di superficie; il 53 % è nucleo. Mezzo metro cubo ha 4,84 m² per ogni metro cubo, un quarto 6,09 m²: più piccolo è il cumulo, più superficie ha per il suo interno.",
+        "turn": "Rivoltando il cumulo lo si mescola: bordo e nucleo ricevono parti uguali del cibo rimasto, e il calore del nucleo si distribuisce su tutto il cumulo; ciò che finisce nel bordo lo cede all’aria. Così il nucleo prima si raffredda, ma ha cibo fresco.",
+        "turn_numbers": "Rivoltato il giorno 21, il nucleo di questa pagina si raffredda da 52,0 a 34,5 °C e torna caldo, 58,3 °C il giorno 25. Invece di 16,5 giorni resta 21,3 giorni sopra i 55 °C, e dopo dodici settimane è mangiato il 69 % del cibo invece del 61 %. Rivoltato solo il giorno 60, non arriva più a 50 °C.",
+        "life": "Dove un cumulo di compost è più del modello: non lavora un solo tipo di microbo, ma molti che si danno il cambio, quelli che amano un calore moderato e quelli che amano il caldo (termofili). Hanno bisogno di ossigeno: un cumulo troppo denso o troppo bagnato soffoca, marcisce e puzza, e rivoltarlo porta dentro anche aria. Un cumulo vero perde molto calore con il vapore, tanto più quanto è caldo; perciò i grandi cumuli veri restano più vicini a 60-70 °C, dove la pagina porta quattro metri cubi a 74,9 °C."
+      },
+      "computed": {
+        "system": "Tutto il modello sono tre equazioni differenziali del primo ordine: per la temperatura T del nucleo, il suo cibo B_c e il cibo del bordo B_r. La capacità termica C del nucleo è quella della sua acqua e della sua sostanza secca: 0,80 MJ/K per il nucleo di questa pagina.",
+        "equations": "Il nucleo si scalda del calore che fanno i microbi, meno la perdita dalla superficie; il cibo del nucleo cala con il tasso alla temperatura del nucleo, quello del bordo con il tasso alla temperatura dell’aria.",
+        "solved": "Poiché f(T) rende le equazioni non lineari, la pagina le calcola a passi: con il metodo classico di Runge-Kutta ogni ora, per dodici settimane, un campione ogni sei ore. Un rivoltamento è un salto tra due passi. Passi dieci volte più piccoli cambiano la temperatura di meno di un milionesimo di grado; il browser fa gli stessi passi.",
+        "left_out": "Tralasciati: l’ossigeno (un cumulo che resta senz’aria rallenta, e rivoltarlo porta anche aria); quanto il cumulo è umido o secco, salvo nella sua capacità termica, e l’acqua che se ne va come vapore; che la perdita con il vapore cresce più in fretta della temperatura; i molti tipi di microbi con le loro temperature; le parti del cibo che si decompongono in fretta e lentamente; il suolo sotto il cumulo, il sole e la pioggia; e che il cumulo non è ugualmente caldo dappertutto."
+      },
+      "sweet": {
+        "trick": "Il calore nasce in tutto il cumulo, ma si perde solo alla sua superficie. Un cumulo grande ha dietro ogni metro quadrato di superficie più cibo di uno piccolo, e quindi più calore. Fino a 55 °C il lavoro dei microbi scalda il cumulo sempre più in fretta; sopra rallentano, e a 80 °C si fermano. Così un cumulo grande si tiene da solo poco sotto, finché il cibo finisce.",
+        "numbers": "Nell’immagine guadagno e perdita si incontrano per un quarto di metro cubo a 44,1 °C, per uno a 70,2 °C e per quattro a 75,5 °C. Il cumulo piccolo mangia il suo cibo strada facendo e arriva solo a 28,3 °C; quello di questa pagina sale a 68,4 °C, già 50 °C dopo 2,6 giorni, e resta 16,5 giorni sopra i 55 °C."
+      },
+      "symbols": {
+        "B": "cibo che resta",
+        "t": "tempo",
+        "k": "parte del cibo che i microbi mangiano al giorno all’ottimo",
+        "f": "fattore della temperatura, da zero a uno",
+        "T": "temperatura del nucleo",
+        "Tcard": "le tre temperature cardinali: minima, ottima, massima",
+        "P": "calore che i microbi producono al secondo",
+        "H": "calore che dà un chilogrammo di cibo mangiato",
+        "Hc": "potere calorifico del glucosio",
+        "M": "massa molare del glucosio",
+        "L": "calore che il nucleo perde al secondo",
+        "U": "perdita per metro quadrato e kelvin",
+        "A": "superficie del cumulo",
+        "Ta": "temperatura dell’aria",
+        "R": "raggio del cumulo",
+        "V": "volume del cumulo",
+        "Tturn": "temperatura del nucleo dopo il rivoltamento",
+        "Vc": "volume del nucleo",
+        "Bcr": "cibo nel nucleo e nel bordo prima del rivoltamento",
+        "Bturn": "cibo nel nucleo dopo il rivoltamento",
+        "C": "capacità termica del nucleo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "compost": {
+          "cardinal": {
+            "title": "Tre quarti di velocità a 68,4 °C",
+            "setting": "Il cumulo di questa pagina: 1 m³ con l’aria a 15 °C, metà della sostanza secca cibo, appena ammucchiato.",
+            "reads": "Quiroz-Arita e colleghi scrivono il modello delle temperature cardinali di Rosso e colleghi come loro equazione 2; Mason lo usò per il compost con 5, 59 e 85 °C e con 5, 55 e 80 °C; Richard e Walker trovarono i suoi valori i più stabili nel compostaggio.",
+            "why": "Verifica il fattore con cui la pagina fa lavorare i microbi nel punto più caldo del cumulo: la formula di Rosso a mano a 68,4 °C con 5, 55 e 80 °C dà 0,7461."
+          },
+          "oxygen": {
+            "title": "14,6 kJ per grammo di ossigeno",
+            "setting": "Il cumulo di questa pagina: 1 m³ con l’aria a 15 °C, metà della sostanza secca cibo, appena ammucchiato.",
+            "reads": "Chapman raccoglie quanto calore libera un grammo di ossigeno nella decomposizione: 14,0 kJ in Kaiser (1996), 15,94 kJ in Zanoni e Mueller; una mole di glucosio richiede sei moli di ossigeno. Wikipedia: il potere calorifico del glucosio è 2805 kJ/mol.",
+            "why": "Verifica il calore che la pagina dà a un chilogrammo di cibo: 2805 kJ/mol diviso 6 · 32,0 g/mol fa 14,61 kJ per grammo di ossigeno, il 4,4 % sopra i 14,0 kJ di Kaiser; è ammesso il 15 %, quanto distano i valori in Chapman."
+          },
+          "heatup": {
+            "title": "A 50 °C in 2,6 giorni",
+            "setting": "Il cumulo di questa pagina: 1 m³ con l’aria a 15 °C, metà della sostanza secca cibo, appena ammucchiato.",
+            "reads": "Cornell: un compost ben fatto si scalda a 40 o 50 °C in due o tre giorni; i grandi impianti impiegano da tre a cinque giorni per arrivare a 60-70 °C.",
+            "why": "Verifica quanto in fretta si scalda il cumulo di questa pagina: 50 °C dopo 2,60 giorni, il 3,9 % sopra il centro di due-tre giorni; è ammesso mezzo giorno. k e U sono stati scelti per questo: il caso mostra che lo sono, non è una prova indipendente."
+          },
+          "hot": {
+            "title": "Massima di 68,4 °C",
+            "setting": "Il cumulo di questa pagina: 1 m³ con l’aria a 15 °C, metà della sostanza secca cibo, appena ammucchiato.",
+            "reads": "Wikipedia: secondo la temperatura si parla di compostaggio a caldo, a circa 60-70 °C. Cornell: i grandi impianti arrivano a 60-70 °C.",
+            "why": "Verifica il punto più caldo del cumulo di questa pagina: 68,4 °C, il 5,2 % sopra il centro di 60-70 °C; è ammesso il 7,7 %, metà dell’intervallo. Il modello non perde più vapore scaldandosi; con esso i grandi cumuli superano i 70 °C."
+          },
+          "course": {
+            "title": "59,18 °C il terzo giorno",
+            "setting": "Il cumulo di questa pagina: 1 m³ con l’aria a 15 °C, metà della sostanza secca cibo, appena ammucchiato.",
+            "reads": "Quiroz-Arita e colleghi: la decomposizione è un’equazione differenziale del primo ordine con fattori per l’ambiente, quello della temperatura secondo Rosso. Mason: colgono meglio la temperatura i modelli che decompongono il cibo al primo ordine, corretti per la temperatura. Tom Richard: la perdita va con la superficie, il calore con il volume.",
+            "why": "Verifica i passi di tempo della pagina: le equazioni a mano con il metodo di Runge-Kutta ogni sei minuti danno 59,18 °C il terzo giorno, la pagina con passi di un’ora lo stesso fino a 2·10⁻⁸.",
+            "step": "Nessuna fonte scrive così il bilancio termico del cumulo. Il nucleo guadagna il calore H·k·f(T)·B del cibo mangiato e perde U·A·(T − T_a) dalla superficie; la sua capacità termica C ne fa la variazione della sua temperatura."
+          },
+          "balance": {
+            "title": "942 MJ in dodici settimane",
+            "setting": "Il cumulo di questa pagina: 1 m³ con l’aria a 15 °C, metà della sostanza secca cibo, appena ammucchiato.",
+            "reads": "Mason: i modelli ricavano il calore dalla decomposizione con quozienti termici. Wikipedia: il potere calorifico del glucosio è 2805 kJ/mol. Tom Richard: la perdita va con la superficie.",
+            "why": "Verifica che la pagina non perda né inventi calore: ciò che libera il cibo mangiato, 942 MJ, è a mano ciò che è uscito dalla superficie, ciò che il nucleo tiene ancora sopra la temperatura dell’aria e ciò che il bordo ha liberato; i due coincidono fino a un miliardesimo.",
+            "step": "Nessuna fonte calcola questo bilancio. Segue dalla conservazione dell’energia: il calore H per chilogrammo del cibo mangiato o esce dalla superficie, o resta nel nucleo, o si libera nel bordo, che è alla temperatura dell’aria."
+          }
+        }
+      },
+      "symbols": {
+        "compost_f": "fattore di temperatura di Rosso",
+        "compost_T": "temperatura",
+        "compost_Tcard": "temperature cardinali: 5, 55 e 80 °C",
+        "compost_q": "calore per grammo di ossigeno",
+        "compost_Hc": "potere calorifico del glucosio, 2805 kJ/mol",
+        "compost_MO2": "massa molare dell’ossigeno",
+        "compost_t50": "giorni fino a 50 °C",
+        "compost_Tpeak": "temperatura massima del nucleo",
+        "compost_C": "capacità termica del nucleo",
+        "compost_Tta": "temperatura del nucleo e dell’aria",
+        "compost_t": "tempo",
+        "compost_H": "calore per chilogrammo di cibo",
+        "compost_k": "tasso all’ottimo",
+        "compost_B": "cibo nel nucleo",
+        "compost_U": "perdita per metro quadrato e kelvin",
+        "compost_A": "superficie del cumulo",
+        "compost_Q": "calore liberato",
+        "compost_Br": "cibo nel bordo all’inizio"
+      }
+    }
+  }
+}

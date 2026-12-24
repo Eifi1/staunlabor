@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/goggles";
 import { ExhibitFrame } from "./exhibit-frame";
 import { GogglesComputed, GogglesModel, GogglesTrick } from "./goggles-sections";
 import { MissChart, SceneView, type Flight } from "./goggles-views";
@@ -94,6 +95,7 @@ export function GogglesPage() {
   return (
     <ExhibitFrame
       exhibit="goggles"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.goggles.at.goggles")}</p>

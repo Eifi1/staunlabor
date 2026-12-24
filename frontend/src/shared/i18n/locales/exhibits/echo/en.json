@@ -1,0 +1,200 @@
+{
+  "experiments": {
+    "echo": {
+      "at": {
+        "tube": "A long tube lies outdoors, open at both ends. You stand at one opening and clap, shout or whistle into it.",
+        "echo": "The sound runs through the tube to the other end, is thrown back there and comes out again after a moment. What comes back is not quite what you put in.",
+        "question": "How long is the sound on its way, and what does the tube do to it?"
+      },
+      "view_tube": "The tube from the side, the sound in it slowed down",
+      "view_trace": "Call and echo over time",
+      "view_spectrum": "Spectrum of the call and of the echo",
+      "view_arrival": "When each frequency comes back",
+      "view": {
+        "you": "You",
+        "open": "open"
+      },
+      "caption": "On the left the opening you stand at, on the right the open end. The band is the plane wave of your call ({{call}}); the dots are parts of the cross mode, each at its own speed and the stronger the louder it comes back. Time runs {{slow}} times slower.",
+      "play": {
+        "title": "A call into the tube",
+        "hint": "Clap, shout or whistle: the sound runs through the tube and back, much slowed down. Below, the echo over time and its spectrum. Change the length, the width and the temperature.",
+        "calls": {
+          "clap": "Clap",
+          "shout": "Shout",
+          "whistle": "Whistle"
+        },
+        "place": "Where you call into the opening",
+        "places": {
+          "rim": "At the rim",
+          "middle": "In the middle"
+        },
+        "length": "Length of the tube",
+        "length_hint": "The page starts at 50 m. Twice as long, twice as late.",
+        "diameter": "Diameter",
+        "diameter_hint": "The page starts at 40 cm. The wider the tube, the lower the cross mode starts, and the more highs the open end lets out.",
+        "air": "Air temperature",
+        "air_hint": "The page starts at 20 °C. In warm air sound travels faster: at 30 °C the echo from 50 m comes back after 0.2865 s.",
+        "frequency": "Frequency for the figures",
+        "frequency_hint": "The figures below are for this frequency; the page starts at 250 Hz. The mark shows where the cross mode starts.",
+        "delay": "Echo after",
+        "cutoff": "Cross mode from",
+        "walls": "Loss at the walls",
+        "end": "Loss at the open end",
+        "together": "Echo quieter by",
+        "cross": "Cross mode back after",
+        "status": {
+          "clap": "After {{delay}} s a dull knock comes back, {{db}} dB below the clap.",
+          "tone": "After {{delay}} s the echo comes back, at its loudest {{db}} dB quieter.",
+          "sweep": "Above {{fc}} Hz the sound also comes back in the cross mode, the later the nearer to {{fc}} Hz: the tube whistles on.",
+          "middle": "Called in the middle, the call does not excite the cross mode: nothing whistles on.",
+          "narrow": "The cross mode starts only at {{fc}} Hz, above the sound of the calls: nothing whistles on."
+        }
+      },
+      "trace": {
+        "call": "Call",
+        "echo": "Echo",
+        "level": "Level",
+        "time": "Time after the call",
+        "caption": "The largest swing in stretches of 3.9 ms, in dB below the call's largest, cut off at −80 dB. Dashed the call, solid the echo."
+      },
+      "spectrum": {
+        "call": "Call",
+        "plane": "Echo, plane wave",
+        "cross": "Echo, cross mode",
+        "level": "Level",
+        "frequency": "Frequency",
+        "caption": "How strong each frequency is in the call and how strong it comes back, in dB below the call's strongest. A tone has lines, its fundamental and overtones, drawn as dots. The cross mode only above its cut-off."
+      },
+      "arrival": {
+        "plane": "plane wave",
+        "cross": "cross mode",
+        "back": "Back after",
+        "frequency": "Frequency",
+        "caption": "The page's tube: the plane wave comes back after 0.291 s at every frequency, the cross mode only from 503 Hz on, and the later the nearer to 503 Hz. Cut off at 2 s at the top."
+      },
+      "model": {
+        "intro": "The page takes a tube 50 m long and 40 cm across, in air at 20 °C; how long and how wide a real echo tube is varies from one to the next. The sound runs to the open end, is thrown back there and runs back.",
+        "delay": "Sound travels in dry air at c, the faster the warmer. The echo needs 2L/c for the way there and back: in the page's tube 343.2 m/s and 0.291 s, on a day at 30 °C 349.0 m/s and 0.2865 s.",
+        "walls_intro": "At the wall the air rubs in a thin layer, and there it swaps heat with the wall. Both take energy from the sound. Kirchhoff worked it out in 1868.",
+        "walls": "The amplitude falls along the tube as e^(−αx). α grows with the square root of the frequency: four times the frequency, twice the damping; a tube half as wide damps twice as much. The wave is slowed by as much. In the page's tube the walls take 2.02 dB from the echo at 250 Hz and 4.04 dB at 1 kHz.",
+        "end_intro": "At the open end the wave is thrown back, its pressure turned over. Low notes come back almost whole; of high ones a part leaves into the open.",
+        "end": "Levine and Schwinger worked out the reflection at the open end of a thin-walled tube in 1948; Silva and colleagues fitted this formula to their values in 2009. For small ka, |R| ≈ 1 − (ka)²/2, and the wave seems to turn round 0.6133 radii beyond the end. The values reach up to where the first symmetric cross mode sets in; above it the page keeps the formula.",
+        "end_numbers": "In the page's tube ka = 0.92 at 250 Hz: the open end takes 2.89 dB from the echo, the walls 2.02 dB, 4.91 dB together, and the wave turns round 0.53 radii beyond the end. At 1 kHz the end takes 15.0 dB. That is why the echo sounds duller than the call.",
+        "cross_intro": "Besides the plane wave a wide tube carries cross modes: sound that runs slantwise from wall to wall. The first starts at a cut-off frequency, and just above it it makes only slow headway along the tube.",
+        "cross": "j′₁₁ = 1.84118 is the first zero of the derivative of J₁. In the page's tube the cross mode starts at 503 Hz, in a tube 10 cm wide at 2011 Hz, in one 5 cm wide at 4023 Hz. Along the tube it travels at the group velocity v_g, the slower the nearer f lies to f_c.",
+        "sweep": "So the parts of a clap come back one after another: 838 Hz after 0.364 s, 675 Hz after 0.437 s, 581 Hz after 0.583 s, 519 Hz after 1.165 s. One hears a note falling towards 503 Hz. A whistle at 1 kHz comes back twice: as a plane wave after 0.291 s, in the cross mode 46 ms later.",
+        "choices": "Three things the page assumes itself; none of its sources gives them. Called at the opening's rim, the cross mode gets as much as the plane wave at every frequency above f_c, in the middle nothing, for on the axis it does not move. The far end throws it back as it does the plane wave at the cross mode's wave number along the tube: whole at the cut-off, as Rienstra and Hirschberg write, and like the plane wave far above it. And the walls take as much from it per second as from the plane wave."
+      },
+      "computed": {
+        "system": "The page needs no time loop. For each frequency the way through the tube and back is a closed formula: plane wave and cross mode, each with the damping by the walls, the delay and the reflection at the end. The echo is the call's spectrum times this way.",
+        "trip": "The way there and back for each frequency: the plane wave and, with the share s, the cross mode, which has the wave number k_z along the tube and is damped by α/q per metre.",
+        "inverse": "Back into time: the positive frequencies, doubled except at naught, summed up; the real part is the sound.",
+        "transform": "The page computes the spectrum at 8193 frequencies from 0 to 4096 Hz, 0.5 Hz apart, and brings it back into time with a fast Fourier transform over 16384 points: 8192 values a second, 2 s long, the call 0.15 s in. What of the cross mode would arrive later than 1.65 s after the call is faded out from 1.35 s on, so nothing runs round the end to the beginning. Shown is the largest swing in each stretch of 32 values, 3.9 ms.",
+        "calls": "The calls are the page's own shapes: the clap a click of 0.12 ms whose sound reaches up to about 2 kHz (down to 1/e at 1.88 kHz); the shout the vowel a at 200 Hz, its overtones strongest at 800 and 1600 Hz, near the two formants of a man's voice at 850 and 1610 Hz; the whistle a tone of 1 kHz with a weak octave.",
+        "causal": "The echo does not come early: up to 5 ms before the delay it stays more than 80 dB below the knock, for the open end's formula is causal.",
+        "left_out": "Left out: the near opening (the echo is the wave as it arrives there again; further echoes it throws back the page does not follow); every cross mode but the first, and how a cross mode is really excited and thrown back; the damping in the air itself; that the air's viscosity grows with the temperature; a rough or bent tube, wind and the ear. The page does not let you hear the echo."
+      },
+      "sweet": {
+        "trick": "The trick: for sound the tube is a filter and a prism at once. The open end lets the highs out, and the walls damp them more than the lows: the echo sounds dull. Above the cross mode's cut-off, moreover, every frequency travels at its own speed, the slower the nearer the cut-off.",
+        "numbers": "So the parts of a clap come back one after another, the high ones first, those near 503 Hz last: the clap turns into a falling whistle. A tube 5 cm across does not whistle on; its cross mode would start only at 4023 Hz."
+      },
+      "symbols": {
+        "c": "speed of sound",
+        "theta": "temperature of the air",
+        "tE": "delay of the echo",
+        "L": "length of the tube",
+        "alpha": "damping by the walls, per metre",
+        "a": "radius of the tube",
+        "f": "frequency",
+        "nu": "kinematic viscosity of the air, 1.5·10⁻⁵ m²/s",
+        "gamma": "ratio of the specific heats, 1.4",
+        "Pr": "Prandtl number of the air, 0.72",
+        "R": "reflection at the open end: pressure thrown back over pressure arriving",
+        "k": "wave number, 2πf/c",
+        "fit": "numbers of the fitted formula: 1.2266 and 0.504",
+        "delta": "end correction: how far beyond the end the wave seems to turn round",
+        "fc": "cut-off of the first cross mode",
+        "j11": "first zero of the derivative of J₁",
+        "d": "diameter of the tube",
+        "vg": "group velocity of the cross mode along the tube",
+        "H": "way there and back: echo over call, at each frequency",
+        "s": "share of the call in the cross mode: 1 at the rim, 0 in the middle",
+        "q": "the cross mode's group velocity over c",
+        "kz": "wave number of the cross mode along the tube",
+        "p": "sound of the echo",
+        "C": "spectrum of the call",
+        "fn": "n-th frequency",
+        "df": "spacing of the frequencies, 0.5 Hz",
+        "wn": "weight: 1 at n = 0, else 2",
+        "N": "number of points, 16384",
+        "t": "time"
+      }
+    },
+    "checks": {
+      "cases": {
+        "echo": {
+          "delay": {
+            "title": "The echo on a hot day: 0.2865 s",
+            "setting": "The page's tube, 50 m long, in air at 30 °C.",
+            "reads": "For dry air at θ degrees Celsius, c ≈ 331.32 m/s · √(1 + θ/273.15).",
+            "why": "Checks the speed of sound and the delay. By hand: c = 331.32 · √(1 + 30/273.15) = 349.04 m/s, 2 · 50 m/349.04 m/s = 0.2865 s. The page computes with 331.3 m/s at 0 °C, 6·10⁻⁵ off.",
+            "step": "The source gives the speed, not the delay. The step: the echo runs the tube there and back, the path 2L at c."
+          },
+          "wall": {
+            "title": "The walls at 1 kHz: 4.6535·10⁻³ per metre",
+            "setting": "The page's tube, 40 cm wide, at 1 kHz.",
+            "reads": "In a tube of cross-section A and perimeter L_p the amplitude of a plane wave falls as e^(−αx), with α = (L_p/(2Ac))·√(πfν)·(1 + (γ − 1)/√(ν/a)); for air γ = 1.4, ν/a = 0.72 and ν = 1.5·10⁻⁵ m²/s. This is Kirchhoff's result.",
+            "why": "Checks the damping by the walls. By hand, with L_p/A = 2/a for a round tube: α = (1/(0.2 · 343.2)) · √(π · 1000 · 1.5·10⁻⁵) · (1 + 0.4/√0.72) = 4.6535·10⁻³ per metre."
+          },
+          "reflection": {
+            "title": "A low note at the open end: 1 − |R| = (ka)²/2",
+            "setting": "The page's narrowest tube, 5 cm wide, at 50 Hz.",
+            "reads": "At low frequencies |R| = 1 − β(ka)² + o(ka)², with β = 1/2 for an unflanged tube. The fitted formula is R(ω) = −(1 − jka/α)^−(ν+1) with α = 1.2266 and ν = 0.504, for the time dependence exp(−jωt).",
+            "why": "Checks how much of a low note the open end lets out. By hand: ka = 2π · 50/343.2 · 0.025 = 0.02289, (ka)²/2 = 2.619·10⁻⁴. The page's formula has β = 0.49982, and the next term grows as (ka)⁴: 7.5·10⁻⁴ off together."
+          },
+          "end": {
+            "title": "The end correction: 0.6133 radii",
+            "setting": "The page's narrowest tube, 5 cm wide, at 50 Hz.",
+            "reads": "At low frequencies the length correction is L/a = η = 0.6133 for an unflanged tube, after Levine and Schwinger. A tube acts acoustically as though it were somewhat longer than it is.",
+            "why": "Checks where the wave seems to turn round beyond the end. By hand: 0.6133 · 0.025 m = 15.33 mm. The page's formula gives 0.61308 radii at low notes, 3.6·10⁻⁴ less."
+          },
+          "cutoff": {
+            "title": "The cross mode starts at 502.84 Hz",
+            "setting": "The page's tube, 40 cm wide; the figures at 600 Hz, just above the cut-off.",
+            "reads": "The smallest eigenvalue after the plane wave's is j′₁₁ = 1.84118; a mode travels when the frequency lies above f_c = j′c₀/(2πa), and along the tube at the group velocity k/ω. For a round waveguide the same number holds: ω_c = c · 1.8412/r.",
+            "why": "Checks from which frequency on the cross mode travels. By hand: 1.84118 · 343.2/(2π · 0.2) = 502.84 Hz. The page finds j′₁₁ itself, by halving."
+          },
+          "damping": {
+            "title": "The echo at 250 Hz: 4.91 dB quieter",
+            "setting": "The page's tube at 250 Hz.",
+            "reads": "The walls damp by Kirchhoff's α per metre; the open end throws back |R| = |1 − jka/1.2266|^−1.504, the fitted formula.",
+            "why": "Checks how much quieter the plane wave comes back. By hand: 8.686 · 2 · 50 m · α = 2.02 dB at the walls, −20 · log₁₀|R| = 2.89 dB at the end, 4.91 dB together.",
+            "step": "No source adds the two. The step: over the path 2L the amplitude falls by the factor e^(−2Lα), at the end by |R|; in decibels the two losses add, with 20 · log₁₀(e) = 8.686 dB per neper."
+          }
+        }
+      },
+      "symbols": {
+        "echo_tE": "delay of the echo",
+        "echo_L": "length of the tube",
+        "echo_c": "speed of sound",
+        "echo_theta": "temperature of the air",
+        "echo_alpha": "damping by the walls, per metre",
+        "echo_Lp": "perimeter of the tube",
+        "echo_A": "cross-section of the tube",
+        "echo_f": "frequency",
+        "echo_nu": "kinematic viscosity of the air",
+        "echo_gamma": "ratio of the specific heats",
+        "echo_aT": "thermal diffusivity of the air",
+        "echo_a": "radius of the tube",
+        "echo_R": "reflection at the open end",
+        "echo_beta": "factor before (ka)²",
+        "echo_k": "wave number",
+        "echo_delta": "end correction: how far beyond the end the wave seems to turn round",
+        "echo_eta": "end correction in radii",
+        "echo_fc": "cut-off of the first cross mode",
+        "echo_j11": "first zero of the derivative of J₁",
+        "echo_loss": "how much quieter the plane wave comes back"
+      }
+    }
+  }
+}

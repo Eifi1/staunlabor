@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "moth": {
+      "at": {
+        "black": "A nyírfaaraszoló éjjeli lepke, világos, fekete pettyekkel. 1848-ban Manchesterben élő feketét fogtak, ritkaságot. Nem egészen ötven évvel később ott állítólag 98 % volt fekete. Egyetlen lepke sem váltott színt: a feketéknek több utóduk volt.",
+        "birds": "Nappal mozdulatlanul ül ágakon és törzseken. Zuzmós kérgen a világos alig tűnik fel, kormos kérgen a sötét, a madarak pedig azt eszik meg, amit látnak. Amikor a levegő tisztább lett, minden megfordult: Caldy Commonnál, Liverpool közelében 1959-ben a befogott lepkék 93 %-a még sötét volt, 1998-ban 12 %-a.",
+        "play": "Itt száz lepke ül egy törzsön, és minden év egy nemzedék. Ön dönti el, mennyit ér a jó álcázás, mikor tisztul ki a levegő, és hány világos lepke érkezik vidékről."
+      },
+      "view_bark": "Száz lepke egy törzsön, sötétek és világosak, a kéreg kormos vagy tiszta",
+      "view_course": "A sötét lepkék aránya 1848-tól 2048-ig, a Caldy Common-i számlálásokkal",
+      "view_race": "A sötét lepkék aránya az évek során, egyszer domináns, egyszer recesszív sötét változattal",
+      "scene": {
+        "sooty": "{{year}}: kormos kéreg",
+        "clean": "{{year}}: tiszta kéreg",
+        "dark": "sötét: {{n}} a 100-ból"
+      },
+      "chart": {
+        "axis_dark": "sötét lepkék (%)",
+        "axis_year": "év",
+        "sooty": "kormos levegő",
+        "clean": "tiszta levegő"
+      },
+      "race": {
+        "axis_years": "évek",
+        "dominant": "domináns:",
+        "recessive": "recesszív:",
+        "half": "a fele {{years}} év után"
+      },
+      "play": {
+        "title": "Két évszázad a törzsön",
+        "hint": "Hagyja futni az éveket, hatot másodpercenként, vagy ugorjon a „+10 év” gombbal. A kormos törzsön a világos lepkék tűnnek fel, 1974-től a sötétek. Állítsa utána az érkezőket nullára, és kezdje elölről: így is visszatérnek a világos lepkék?",
+        "one": "+1 év",
+        "ten": "+10 év",
+        "reveal": "A rejtett világos gén megmutatása",
+        "reveal_hint": "Sárga pont minden sötét lepkén, amely a gén világos változatát is hordozza. A madarak ebből semmit sem látnak.",
+        "year": "Év",
+        "sooty": "A sötétek utódai kormos levegőben",
+        "sooty_hint": "Ennyi, ha ugyanannyi világos lepkének 100 van. A 100 azt jelenti: nincs különbség. A jel: 150, Haldane 1924-es értéke.",
+        "clean": "A sötétek utódai tiszta levegőben",
+        "clean_hint": "Ennyi, ha ugyanannyi világos lepkének 100 van. 85-tel a modell közel jár a számlálásokhoz.",
+        "newcomers": "Vidékről érkezők évente",
+        "newcomers_hint": "Száz lepkéből ennyi jön évente olyan helyről, amely sosem volt kormos. A modellben mind világos.",
+        "clears": "Tiszta levegő ettől az évtől",
+        "clears_hint": "A modellben a levegő egy csapásra kitisztul. A valóságban ez sok évig tartott.",
+        "start": "Sötét lepkék 1848-ban",
+        "start_hint": "Akkor senki sem számolta meg őket. A jel: 1 %, Haldane feltevése.",
+        "caption_bark": "Száz lepke, minden százalékra egy. A jól álcázottakat itt is nehéz észrevenni, ez szándékos. A szabadban nem ülnek ilyen sűrűn.",
+        "caption_course": "A sötét lepkék aránya, a választott évig vastagon rajzolva. Szürke háttér: a kormos évek. Pontok: amennyit 1959 és 1998 között Caldy Commonnál, Liverpool közelében számoltak.",
+        "dark_tile": "Sötét lepkék",
+        "genes_tile": "Világos változat a gén összes példánya között",
+        "hidden_tile": "Sötétek rejtett világos változattal",
+        "peak_tile": "A sötétek legnagyobb aránya",
+        "half_tile": "Évek 1848-tól, míg a fele sötét lesz",
+        "back_tile": "Tiszta évek, míg újra a felénél kevesebb",
+        "misfit_tile": "Távolság a számlálásoktól, százalékpont",
+        "status": {
+          "rising": "{{year}}, kormos levegő: a lepkék {{dark}} %-a sötét, és az arányuk nő.",
+          "level": "{{year}}, kormos levegő: a lepkék {{dark}} %-a sötét. Évről évre már alig változik valami.",
+          "thinning": "{{year}}, kormos levegő: a lepkék {{dark}} %-a sötét, és az arányuk csökken. A világosak érkezése többet nyom a latban, mint a sötétek álcája.",
+          "waiting": "{{year}}, tiszta levegő, a lepkék {{dark}} %-a mégis sötét. A gén példányainak {{genes}} %-a világos, de a lepkéknek csak {{pale}} %-a.",
+          "falling": "{{year}}, tiszta levegő: a lepkék {{dark}} %-a még sötét, és az arányuk csökken.",
+          "gone": "{{year}}, tiszta levegő: a sötét lepke ritkaság, {{dark}} %.",
+          "still": "{{year}}: a lepkék {{dark}} %-a sötét. A sötéteknek és a világosaknak ugyanannyi utóduk van, és senki sem érkezik: ez így marad, amíg a levegő nem változik."
+        }
+      },
+      "model": {
+        "intro": "A színről ebben a modellben egyetlen gén dönt. Minden lepke két példányt hordoz belőle, egyet az anyjától, egyet az apjától, és két változat van, egy sötét és egy világos. Egyetlen sötét példány az egész lepkét sötétté teszi: a sötét változat domináns, a világos recesszív. Hogy a példányok hogyan öröklődnek, azt a „Mendel borsói” című oldal mutatja meg.",
+        "seen": "Egy lepke csak két világos példánnyal világos. Ha a lepkék a színre való tekintet nélkül párosodnak, ennek p-szer p a valószínűsége. Az összes többi sötét.",
+        "step": "Így változik a sötét változat aránya egy év, vagyis egy nemzedék alatt. Egy világos lepke minden utódára egy sötétnek w utóda jut. Ha w = 1, q marad, ami volt; ha w nagyobb, q nő, ha kisebb, csökken.",
+        "haldane": "A számítás J. B. S. Haldane-é. 1924-ben feltette, hogy Manchesterben 1848-ban talán a lepkék 1 %-a volt sötét, ötven nemzedékkel később pedig 99 %-a. Arra jutott, hogy a sötéteknek 50 %-kal több utóduk kellett, hogy legyen. Ez jóval erősebb kiválogatódás volt, mint amennyit addig az evolúciónak tulajdonítottak. Évről évre számolva 43 % is elég, 50 %-kal pedig 45 év kell. Az 1 % és a 99 % azonban becslés volt, nem számlálás.",
+        "hidden": "A sötét lepkéknek ekkora része hordoz világos példányt is. Senki sem látja rajtuk, de továbbadják.",
+        "hidden_numbers": "Ha a lepkék 9 %-a világos, akkor az összes példány 30 %-a világos, és a sötét lepkék 46 %-a hordoz egyet közülük. Tíz világos példányból hét láthatatlanul sötét lepkékben van.",
+        "floor": "Kormos levegőben eddig a maradékig csökken a világos lepkék aránya, ha minden évben m részük tiszta vidékről érkezik. Az érkezők akkor éppen azt pótolják, amit a kiválogatódás elvesz.",
+        "floor_numbers": "3 % érkezővel és w = 1,5-del ez 9 %. Caldy Commonnál 1959 és 1970 között évente a lepkék 6–11 %-a volt világos. Érkezők nélkül ebben a modellben 1974-ben 0,1 %-nál kevesebb volna, és 2048-ban a tiszta levegő ellenére még 99,8 % volna sötét.",
+        "birds": "Tényleg a madarak azok? Michael Majerus hat nyáron át éjjelente 4864 lepkét engedett el Cambridge melletti kertjében, ahol tiszta volt a levegő. Négy órával napkelte után a sötétek 29 %-a és a világosak 21 %-a hiányzott. Kilenc madárfajt látott lepkét enni. A halála után, 2012-ben megjelent kiértékelés szerint a sötéteknek 9 %-kal kisebb az esélyük túlélni a napot, 3–16 % bizonytalansággal.",
+        "dispute": "Ezt vita előzte meg. Bernard Kettlewell az 1950-es években megmutatta, hogy a madarak gyakrabban kapják el a feltűnő lepkéket. Kísérleteinek joggal rótták fel, hogy egyszerre túl sok lepkét tettek a fatörzsekre. Hogy csalt volna, ahogy később egy könyv állította, azt a 2012-es szerzők alaptalannak tartják. Majerus el akarta kerülni ezeket a hibákat, és ugyanazt a különbséget találta. A törzsek sem annyira képtelen helyek: a fákon talált 135 lepkéből 48 a törzsön ült.",
+        "real": "Odakint a dolog kuszább, mint itt. Vannak félsötét köztes alakok, és a korom sem volt mindenütt egyforma vastag. Hogy a lepkék és hernyóik milyen messzire vándorolnak, azt csak nagyjából tudni, és nyitott kérdés, hogy a sötéteknek az álcázáson kívül más is segített-e. Azt, hogy a főszerep a madaraké volt, jól igazoltnak tartják."
+      },
+      "computed": {
+        "system": "Az egész modell egyetlen szám, a sötét változat q aránya, és egy szabály, amely ebből a következő évi arányt adja. A böngészője 200-szor alkalmazza egymás után, 1848-tól 2048-ig.",
+        "year": "Előbb a kiválogatódás, aztán az érkezők, akik a sötét példányok arányát m-ed részével csökkentik. Kormos levegőben w egyik értéke érvényes, tisztában a másik.",
+        "curve": "Az éves lépésekből sima görbe is csinálható, vagyis a szabályból differenciálegyenlet, és azt kézzel is meg lehet oldani. Ez jól beválik, amíg a sötét és a világos lepkéknek majdnem ugyanannyi utóduk van. Itt nagy a különbség: ha 1 %-ból ötven év alatt 99 % kell, a görbe 49 %-kal több utódot kíván, az éves lépések csak 43 %-kal többet.",
+        "misfit": "Mennyire illik egy beállítás a 40 Caldy Common-i számláláshoz? A mind a 40 eltérés négyzetes közepe, százalékpontban.",
+        "fit": "A kezdeti értékekkel ez 2,4 százalékpont, érkezők nélkül 46. Ez nem jóslat: az érkezőket, az 1974-es évet és a 85 utódot úgy választottuk, hogy a görbe közel menjen a pontokhoz, és más értékek majdnem ilyen jól illenek, például 2,5 %, 1973 és 83. Az ehhez hasonló számlálássorokból a sötétek hátrányát helytől és időtől függően 8–35 %-ra becsülték; itt 15 %.",
+        "left_out": "Kimaradt a véletlen, amely dönt, ha csak maroknyi állat van (ezt a „Véletlen az öröklődésben” című oldal mutatja meg), a köztes alakok, amelyek a számlálásokban a világosaknál szerepelnek, az erdők közti különbségek, a sötét lepkék az érkezők között, és minden, ami a színen kívül használ vagy árt."
+      },
+      "sweet": {
+        "eyes": "Egy faj néhány évtized alatt megváltozhat, ha a különbség sokat számít, és ha látszik. A madarak ugyanis lepkéket esznek, nem géneket. A sötét példány minden lepkén meglátszik, amely hordozza, és az első naptól segíti. A sötét mellett ülő világos példányt senki sem látja.",
+        "race": "Hogy ez mennyit számít, azt egy összehasonlítás mutatja kormos levegőben: ezer példányból egy sötét, és a sötét lepkéknek 50 %-kal több utóduk van. 16 év után a lepkék fele sötét. Ha a sötét változat recesszív volna, előbb két ritka példánynak kellene egy lepkében találkoznia. A feléig akkor 2020 év telne el.",
+        "caption": "A sötét lepkék aránya ezerből egy sötét példánytól számítva, érkezők nélkül. Az időtengelyen minden lépés tízszer olyan hosszú, mint az előző.",
+        "back": "Ezért a visszaút nem az odaút megfordítva. Tiszta levegőben a világos változat van előnyben, de ahol szinte minden lepke sötét, ott szinte mindig rejtve van. Érkezők nélkül a világos lepkék ebben a modellben csak több mint két évszázad múlva térnének vissza. A sötét változat viszont nem tud elrejtőzni: ha ritka és hátrányban van, aránya a kezdeti értékekkel minden évben több mint egy hatodával csökken."
+      },
+      "symbols": {
+        "D": "a sötét lepkék aránya",
+        "p": "a világos változat aránya a gén összes példánya között, p = 1 − q",
+        "q": "a sötét változat aránya",
+        "q1": "a sötét változat aránya egy évvel később",
+        "qn": "a sötét változat aránya az n-edik évben",
+        "w": "egy sötét lepke utódai egy világos egy-egy utódára",
+        "h": "a világos példányt is hordozó sötétek aránya",
+        "pR": "a megmaradó világos lepkék aránya",
+        "m": "az évente érkező lepkék aránya, mind világos",
+        "A": "távolság a számlálásoktól",
+        "Z": "a sötét lepkék számlált aránya ugyanabban az évben"
+      }
+    },
+    "checks": {
+      "cases": {
+        "moth": {
+          "year": {
+            "title": "Egy év kiválogatódás kézzel",
+            "setting": "1 % sötét lepke 1848-ban, 150 utód 100-ra, nincs érkező; az 1849-es év.",
+            "reads": "Cook és Turner 2020 így írja le Haldane szabályát: ha minden világos példányra 1 + s sötét jut a következő nemzedékbe, akkor qₙ-ből (1 + s)qₙ/[1 + s·qₙ(2 − qₙ)] lesz.",
+            "why": "Az éves lépést ellenőrzi, amelyen minden más áll. 1 % sötét lepkéből 1,49 % lesz."
+          },
+          "fifty": {
+            "title": "Haldane ötven nemzedéke",
+            "setting": "1 % sötét lepke 1848-ban, 150 utód 100-ra, nincs érkező; az 1898-as év.",
+            "reads": "Cook és Turner 2020: Haldane 1 %-ot tett fel 1848-ra és 99 %-ot 50 nemzedékkel később, évente eggyel. A sötéteknek 50 %-kal több utóduk kellett, hogy legyen, mint a világosaknak.",
+            "why": "Azt ellenőrzi, hány év kell 1-ről 99 %-ra. Itt 45, mert újraszámolva ötvenhez 43 %-kal több utód is elég. A cél elmosódott: a 98 % már 35 év után megvan. 15 % megengedett."
+          },
+          "hidden": {
+            "title": "Tízből négy mindkettőt hordozza",
+            "setting": "Kormos levegő annyi érkezővel, hogy a lepkék 94,2 %-a sötét; az 1959-es év.",
+            "reads": "Cook és Turner 2020: amikor a Wirralon a lepkék 94,2 %-a sötét volt, a sötétek mintegy 40 %-a világos példányt is hordozott, ha a világos változat arányát a világos lepkék arányának gyökeként becsüljük.",
+            "why": "A rejtett világos példányokat ellenőrzi. 5,8 % gyöke 24,1 %, ebből 38,8 % adódik. A forrás tízesre kerekített számot ad; fél tízes megengedett, 12,5 %."
+          },
+          "floor": {
+            "title": "A világosak sosem tűnnek el egészen",
+            "setting": "150 utód 100-ra, évi 3 % érkező; 1973, az utolsó kormos év.",
+            "reads": "Cook és Turner 2020 az érkezők nélküli évre adja meg a szabályt. Érkezőkkel a sötét példányok 1 − m része marad.",
+            "why": "Az érkezők által fenntartott világos maradékot ellenőrzi 125 kormos év után: 9 %.",
+            "step": "A sötét példányok aránya akkor marad ugyanannyi, ha w + (1 − w)p² = (1 − m)w. Ebből p² = m·w/(w − 1)."
+          },
+          "half": {
+            "title": "1985: még valamivel több mint a fele",
+            "setting": "A kezdeti értékek; az 1985-ös év.",
+            "reads": "Grant és Clarke 1999, 1. táblázat, Caldy Common 1985: júniusban 189 sötét és 144 egyéb lepke, júliusban 271 és 256.",
+            "why": "A csökkenés közepét ellenőrzi az 1980-as évek legnagyobb számlálásán, 460 a 860-ból. Egy ilyen arányt a véletlen 1,7 százalékponttal szór; ennek kétszerese megengedett, 6,4 %. A modellt ezekhez a számlálásokhoz illesztettük."
+          },
+          "quarter": {
+            "title": "1991: még egy negyed",
+            "setting": "A kezdeti értékek; az 1991-es év.",
+            "reads": "Clarke, Clarke és Grant 1993: az 1991-ben a Liverpool melletti Wirralon fogott 933 lepkének már csak 25,8 %-a volt sötét.",
+            "why": "A modellt hat évvel később ellenőrzi. Egy ilyen arányt a véletlen 1,4 százalékponttal szór; ennek kétszerese megengedett, 11 %. Ez a számlálás is azok közé tartozik, amelyekhez a modellt illesztettük."
+          }
+        }
+      },
+      "symbols": {
+        "moth_q0": "a sötét változat aránya 1848-ban, 1 − √0,99",
+        "moth_q1": "a sötét változat aránya egy évvel később",
+        "moth_s": "a sötét lepkék előnye, s = w − 1 = 0,5",
+        "moth_D1": "a sötét lepkék aránya 1849-ben",
+        "moth_Dn": "a sötét lepkék aránya n év után",
+        "moth_n": "évek 1848 óta; az elsőt keressük, amelyre igaz",
+        "moth_h": "a világos példányt is hordozó sötétek aránya",
+        "moth_p": "a világos változat aránya az összes példány között",
+        "moth_pR": "a megmaradó világos lepkék aránya",
+        "moth_m": "az évente érkező lepkék aránya",
+        "moth_w": "egy sötét lepke utódai egy világos egy-egy utódára",
+        "moth_Z": "a sötét lepkék számlált aránya"
+      }
+    }
+  }
+}

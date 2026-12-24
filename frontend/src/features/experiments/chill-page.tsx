@@ -11,6 +11,7 @@ import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
 import { ChillComputed, ChillModel, ChillTrick } from "./chill-sections";
 import { FaceView, PathView } from "./chill-views";
+import { CHECKS } from "./checks/chill";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeldAnswer, useHeld, type Held } from "./held";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
@@ -66,6 +67,7 @@ export function ChillPage() {
   return (
     <ExhibitFrame
       exhibit="chill"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.chill.at.report")}</p>

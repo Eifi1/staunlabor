@@ -1,0 +1,199 @@
+{
+  "experiments": {
+    "cartpole": {
+      "view": "Un chariot sur un rail, vu de côté : sur lui se dressent un, deux ou trois segments articulés l'un sur l'autre, avec un poids à chaque extrémité.",
+      "at": {
+        "cart": "Sur un chariot qui roule le long d'un rail se dressent un, deux ou trois segments articulés l'un sur l'autre. Laissés à eux-mêmes, ils basculent aussitôt. Un régulateur mesure leurs angles et déplace le chariot sous eux, comme une main tient un balai en équilibre sur le bout d'un doigt.",
+        "push": "Il rattrape une poussée. Quand les segments pendent, il les fait monter en les balançant et les rattrape en haut. Si le régulateur est trop lent ou agit trop tard, ils tombent : plus il y a de segments, plus il doit agir vite et tôt.",
+        "here": "Un classique de l'automatique. Ici les segments mesurent 20 cm et portent chacun 100 g. L'entraînement accélère le chariot d'au plus 20 m/s², environ 2 g, jusqu'à au plus 2 m/s, et le rail mesure 1 m. Les valeurs sont choisies, non mesurées."
+      },
+      "play": {
+        "title": "Le chariot et ses segments",
+        "hint": "Choisissez les segments, la fréquence d'échantillonnage et le retard du régulateur. Poussez, éteignez le régulateur, laissez-le les faire monter – ou tirez sur le poids du haut.",
+        "swing": "Faire monter",
+        "nudge": "Pousser",
+        "on": "Régulateur en marche",
+        "off": "Régulateur arrêté",
+        "upright": "Redresser",
+        "links": "Segments",
+        "caption": "En tirets, la verticale au-dessus du chariot ; aux bouts du rail, les butées. On peut tirer le poids du haut à la souris ou au doigt.",
+        "rate": "Fréquence d'échantillonnage du régulateur",
+        "rate_hint": "Combien de fois par seconde le régulateur mesure et donne un nouvel ordre ; entre-temps l'entraînement garde le dernier.",
+        "latency": "Retard",
+        "latency_hint": "Le temps qu'un ordre met de la mesure à l'entraînement, arrondi à des pas entiers. Le régulateur le connaît et en tient compte."
+      },
+      "links": {
+        "1": "Un segment",
+        "2": "Deux segments",
+        "3": "Trois segments"
+      },
+      "status": {
+        "holding": "Le régulateur maintient les segments en haut.",
+        "swinging": "Le régulateur fait monter les segments.",
+        "off": "Le régulateur est arrêté : l'entraînement freine le chariot, les segments tombent librement.",
+        "fell": "Tombé : un segment a basculé au-delà de l'horizontale, et le régulateur a abandonné.",
+        "lost": "Perdu : les segments se sont trop écartés de leur trajectoire, et le régulateur a abandonné.",
+        "rail": "Au bout du rail : le chariot a heurté la butée et s'est arrêté ; le régulateur a abandonné."
+      },
+      "verdict": {
+        "holds": "Avec cette fréquence et ce retard, le régulateur rattrape la poussée.",
+        "falls": "Avec cette fréquence et ce retard, les segments tombent après la poussée."
+      },
+      "figures": {
+        "angle": "Segment {{n}}, depuis la verticale",
+        "cart": "Chariot, depuis le milieu",
+        "samples": "Retard en pas d'échantillonnage",
+        "eigen": "Plus grande valeur propre de la boucle fermée, module",
+        "least": "Plus petite fréquence sans retard",
+        "most": "Plus grand retard à cette fréquence"
+      },
+      "motion": {
+        "angle": "Segment {{n}}",
+        "angles": "Angle depuis la verticale",
+        "cart": "Chariot",
+        "time": "Temps",
+        "caption": "Les dix dernières secondes : les angles des segments sur l'axe de gauche, la position du chariot en tirets sur celui de droite."
+      },
+      "map": {
+        "latency": "Retard",
+        "rate": "Fréquence d'échantillonnage",
+        "here": "ici",
+        "caption": "Sous le bord de chaque surface, le régulateur rattrape la poussée ; au-dessus, les segments tombent. Calculé pour 15 fréquences de 2 à 200 Hz ; entre elles, le bord est tracé en ligne droite."
+      },
+      "model": {
+        "intro": "Chaque segment est une tige légère avec un poids au bout ; θₖ est son angle depuis la verticale, positif vers la droite. L'entraînement est rigide : le régulateur impose l'accélération a du chariot, et les segments ne le repoussent pas.",
+        "lagrange": "Les équations de Lagrange des segments sur le chariot accéléré. μₖ est la masse sur et au-dessus du segment k, μₖⱼ celle au-dessus du plus haut des deux ; C contient les forces centrifuges. Tant que le chariot n'accélère pas, l'énergie des segments se conserve.",
+        "top": "Près de la verticale, les équations deviennent linéaires et leurs solutions croissent comme e^(λt) :",
+        "poles": "Pour un segment λ = √(g/l) = 7,00 par seconde, pour deux segments égaux 12,94 et 5,36, pour trois 17,56, 10,61 et 4.52. Le taux le plus rapide croît avec chaque segment : une petite inclinaison est multipliée par e en 143 ms avec un segment, en 77 ms avec deux, en 57 ms avec trois.",
+        "sample": "Le régulateur ne mesure qu'à ses instants d'échantillonnage et garde son ordre jusqu'au suivant. Sur un pas T, l'état z, la position du chariot, les angles et leurs vitesses, passe alors exactement au suivant :",
+        "hold": "Φ et Γ viennent d'une seule exponentielle de matrice ; A et B sont les équations linéaires près de la verticale.",
+        "lqr_intro": "Le régulateur est linéaire-quadratique : il choisit ses ordres pour qu'une somme d'écarts et d'accélérations soit la plus petite possible. Les poids selon la règle de Bryson : le chariot doit rester dans 50 cm et 2 m/s, chaque segment dans 0,2 rad et 2 rad/s, l'ordre dans 20 m/s².",
+        "lqr": "L'équation de Riccati discrète pour P et, à partir d'elle, le gain K ; l'ordre est u = −K·z.",
+        "late_intro": "Quand un ordre atteint l'entraînement d pas après la mesure, les d ordres en route font partie de l'état, et le régulateur planifie avec eux. Le résultat est le même gain, appliqué à l'état qu'il attend d pas plus tard :",
+        "late": "Les valeurs propres de la boucle fermée sont alors celles sans retard, plus d fois zéro : le retard n'en pousse aucune hors du cercle unité. Ce qui fait échouer un régulateur en retard, c'est l'entraînement. Il doit rattraper une poussée qui a grandi plus longtemps, et il lui faut pour cela plus d'accélération et plus de rail qu'il n'en a.",
+        "swing_intro": "Un segment, le régulateur le fait monter par son énergie, d'après Åström et Furuta : le chariot pompe de l'énergie jusqu'à atteindre celle du haut.",
+        "energy": "Tant que E est inférieure à E₀, le chariot bouge de façon que l'énergie croisse ; elle varie de −m·a·l·θ̇·cos θ. L'accélération est limitée à 8 m/s². Un rappel vers le milieu (kₓ = 10/s², kᵥ = 5/s) garde le chariot sur son rail ; Åström et Furuta n'en avaient pas besoin, leur chariot n'avait pas de bout de rail. À moins de 0,35 rad (20°) de la verticale, le régulateur du haut prend le relais. À 100 Hz et 10 ms, il rattrape le segment après 1,62 s, et le chariot reste dans 31 cm.",
+        "path_intro": "Deux et trois segments ne se laissent pas pomper ainsi. Comme chez Graichen, Treuer et Zeitz (deux segments) et chez Glück, Eder et Kugi (trois), le chariot suit une trajectoire calculée d'avance : son accélération est une courte série de sinus dont les coefficients sont choisis pour que les segments partent pendants au repos et arrivent dressés au repos, le chariot de retour au milieu.",
+        "path": "Un problème aux limites pour les coefficients pᵢ. Pour deux segments, la trajectoire dure 2,0 s et demande au plus 12,6 m/s², 1,76 m/s et 42 cm de rail ; pour trois 2,5 s, 12,2 m/s², 1,70 m/s et 30 cm. Glück et ses collègues font monter leur triple pendule haut de 1,23 m en 3,5 s ; le temps d'un pendule croît avec la racine de sa longueur.",
+        "track": "Une trajectoire seule manque son but : près de la verticale, chaque petite erreur grandit. Un second régulateur maintient les segments sur la trajectoire. Il calcule l'équation de Riccati à rebours le long de la trajectoire, en partant du régulateur du haut, et ajoute sa correction à l'accélération prévue ; à la fin de la trajectoire, le régulateur du haut prend le relais.",
+        "left_out": "Hors du modèle : le frottement dans les articulations et l'air, la masse des tiges et du chariot (l'entraînement le déplace quoi qu'il porte), un entraînement qui cède ou glisse, et le bruit des mesures. Le régulateur voit l'état exactement, seulement en retard. Les trajectoires de montée ne valent que pour les segments de cette page."
+      },
+      "symbols": {
+        "theta": "Angle du segment k depuis la verticale, positif vers la droite",
+        "a": "Accélération du chariot, imposée par l'entraînement",
+        "mu": "Masse sur et au-dessus d'un segment",
+        "l": "Longueur d'un segment",
+        "g": "Accélération de la pesanteur, 9,80665",
+        "c": "Matrice des forces centrifuges",
+        "upright": "Les équations près de la verticale : inertie, pesanteur, entraînement",
+        "lambda": "Taux de croissance d'une inclinaison",
+        "z": "État : position du chariot, angles, leurs vitesses",
+        "u": "Ordre du régulateur, une accélération",
+        "T": "Pas d'échantillonnage, 1/f",
+        "ab": "Les équations linéaires z′ = A·z + B·a",
+        "qr": "Poids des écarts et de l'ordre",
+        "p": "Solution de l'équation de Riccati",
+        "k": "Gain du régulateur",
+        "d": "Retard en pas d'échantillonnage",
+        "e": "Énergie du segment et énergie en haut",
+        "k_e": "Gain de la loi d'énergie",
+        "centre": "Rappel du chariot vers le milieu",
+        "xv": "Position et vitesse du chariot",
+        "m": "Masse d'un poids",
+        "p_i": "Coefficients de la trajectoire",
+        "h_i": "Ordres des termes en sinus",
+        "T_s": "Durée de la montée",
+        "phi_j": "Les équations le long de la trajectoire, sur un pas",
+        "star": "État et accélération sur la trajectoire",
+        "omega": "Vitesses angulaires des segments",
+        "held": "Accélération que l'entraînement garde sur le pas",
+        "f": "Matrice de la boucle fermée, avec les ordres en route",
+        "rho": "Module de la plus grande valeur propre"
+      },
+      "computed": {
+        "system": "L'état complet : position et vitesse du chariot, angles et vitesses angulaires. Entre deux échantillons, l'entraînement garde l'accélération ordonnée d pas plus tôt, limitée à ses 2 m/s.",
+        "stepped": "Calculé par la méthode classique de Runge-Kutta, en pas égaux d'au plus 1 ms. Quand le chariot atteint une butée, il s'arrête net ; cela fait tourner les segments de M⁻¹·b·v.",
+        "riccati": "L'équation de Riccati est résolue par doublement : chaque pas double l'horizon, et après quelques dizaines P est fixé. Le module de la plus grande valeur propre dit si la boucle fermée est stable :",
+        "gelfand": "La formule de Gelfand : la matrice est élevée au carré trente fois et ramenée chaque fois à la norme un. Si ρ est inférieur à un, toute petite poussée s'éteint dans le modèle linéaire.",
+        "paths": "Les trajectoires de montée sont calculées une fois à l'avance. Les 2,0 ou 2,5 s sont coupées en 16 morceaux, et le début de chaque morceau devient une inconnue de plus (tir multiple). La méthode de Gauss-Newton avec l'amortissement de Levenberg et Marquardt résout pour les coefficients et les morceaux, d'abord avec un petit poids sur les coefficients qui choisit une trajectoire douce. Elle part d'angles qui vont en ligne droite de pendants à dressés, sans accélération.",
+        "map": "La carte de même : pour 15 fréquences, le retard est divisé par deux jusqu'à ce que la poussée soit tout juste rattrapée ; chaque verdict est une course de 5 s. Le verdict pour votre réglage, le navigateur le calcule lui-même."
+      },
+      "trick": {
+        "intro": "La même poussée coûte plus au chariot à chaque segment. L'accélération que le régulateur ordonne après la poussée, à 100 Hz et 10 ms de retard :",
+        "accel": "Accélération du chariot",
+        "time": "Temps après la poussée",
+        "caption": "Une poussée de 0,005 N·s sur le poids du haut : un poids libre de 100 g partirait à 5 cm/s.",
+        "why": "Un segment, le chariot le rattrape avec 4,1 m/s² et 1,9 cm de rail, deux avec 14,7 m/s² et 5,2 cm, trois seulement avec les 20 m/s² complets de l'entraînement et 15,8 cm. L'entraînement n'en a pas plus. C'est pourquoi un segment supporte un cinquième de seconde de retard à 100 Hz, deux 120 ms, trois seulement 10 ms. Sans retard, il suffit de 2 mesures par seconde pour un segment, de 5,1 pour deux, de 22,5 pour trois."
+      }
+    },
+    "checks": {
+      "cases": {
+        "cartpole": {
+          "pole": {
+            "title": "Un segment tombe avec √(g/l)",
+            "setting": "Un segment de 20 cm, dressé sur le chariot.",
+            "reads": "Près de la verticale, θ̈ = (g/l)·sin θ devient θ̈ = (g/l)·θ. La solution croît comme e^(λt) avec λ = √(9,80665/0,2) = 7,0024 par seconde.",
+            "why": "Vérifie l'équation d'un segment et les valeurs propres du calcul : la page rejoint la formule au dernier bit.",
+            "step": "Wikipédia écrit le pendule dressé θ̈ = (g/ℓ)·sin θ. Pour de petits angles sin θ ≈ θ, et θ = e^(λt) donne λ² = g/ℓ."
+          },
+          "double": {
+            "title": "Deux segments tombent plus vite",
+            "setting": "Deux segments égaux de 20 cm et 100 g, dressés sur le chariot.",
+            "reads": "Le double pendule pendant, à masses et longueurs égales, oscille à ω = ω₀·√(2 ∓ √2), ω₀² = g/L. Tête en bas, cela devient λ = ω₀·√(2 + √2) = 12,9387 par seconde pour le mouvement le plus rapide.",
+            "why": "Vérifie les équations couplées de deux segments et leur matrice de masse : la page rejoint la formule au dernier bit.",
+            "step": "La source traite le double pendule pendant. Tête en bas, la pesanteur écarte les angles au lieu de les ramener : g devient −g, et ω² devient −λ²."
+          },
+          "hold": {
+            "title": "Un pas d'échantillonnage, maintenu",
+            "setting": "Un segment ; le régulateur mesure 10 fois par seconde, sans retard.",
+            "reads": "Sur un pas T = 0,1 s, une inclinaison θ est multipliée par Φ_θθ = cosh(√(g/l)·T) = cosh(0,70024) = 1.2553.",
+            "why": "Vérifie l'exponentielle de matrice dont viennent Φ et Γ : la page rejoint la forme fermée à 3 · 10⁻¹⁵ près.",
+            "step": "Pour un segment θ̇ = ω et ω̇ = (g/l)·θ. La série de e^(AT) de cette partie se somme en cosh(λT), sinh(λT)/λ, λ·sinh(λT) et cosh(λT) avec λ = √(g/l)."
+          },
+          "riccati": {
+            "title": "Le gain, répété à la main",
+            "setting": "Un segment ; le régulateur mesure 100 fois par seconde, sans retard.",
+            "reads": "L'équation de Riccati, répétée 2000 fois depuis P = Q, avec A et B issus d'une série de l'exponentielle à elle, donne pour l'inclinaison F_θ = −118,68 m/s² par rad. Si le segment penche de 0,01 rad, le chariot file dessous à 1,19 m/s².",
+            "why": "Vérifie le doublement par lequel la page résout l'équation : page et calcul à la main s'accordent à 10⁻¹⁴ près.",
+            "step": "La source écrit l'équation comme une différence. Répétée ainsi, le calcul perd par les arrondis la part du chariot dans P après environ 600 pas et aboutit à une solution qui ne tient pas le chariot. On la répète donc avec F inséré, P ← (A − BF)ᵀP(A − BF) + FᵀRF + Q, la même équation. L'angle de Wikipédia compte dans l'autre sens, d'où le signe de ẍ."
+          },
+          "energy": {
+            "title": "L'énergie croît comme le calculent Åström et Furuta",
+            "setting": "Un segment en train de monter, à 2,5 rad de la verticale et tournant à 4 rad/s ; le chariot au repos au milieu.",
+            "reads": "E − E₀ = m·g·l·(½·(θ̇/ω₀)² + cos θ − 1) = −0,3213 J. La loi plafonne à 8 m/s² et, avec le signe de θ̇·cos θ, ordonne u = 8 m/s². L'énergie varie alors de −m·u·l·θ̇·cos θ = 0,5127 W.",
+            "why": "Vérifie la loi de montée et que les équations de la page changent l'énergie comme le dit la source : à 2 · 10⁻⁹ près, aussi près qu'une différence sur ±10 µs le permet."
+          },
+          "swing": {
+            "title": "Les trajectoires arrivent en haut",
+            "setting": "Trois segments pendent au milieu ; le régulateur les fait monter.",
+            "reads": "Les trajectoires enregistrées, recalculées depuis le repos pendant par pas de 1 ms, déposent deux et trois segments dressés : le plus grand angle depuis la verticale à la fin est inférieur à 10⁻⁵°.",
+            "why": "Vérifie que les conditions aux limites sont vraiment remplies et que les trajectoires s'accordent aux équations de la page : pendants au repos au début, dressés au repos à la fin, le chariot de retour au repos au milieu.",
+            "step": "Glück, Eder et Kugi écrivent les conditions aux limites pour trois segments : η(0) = [π π π], η̇(0) = 0, η(T) = [0 0 0], η̇(T) = 0, le chariot au repos en zéro au début et à la fin. Pour deux segments valent les mêmes avec deux angles ; l'article de Graichen et ses collègues (2007) n'a pas pu être lu, Käpernick et Graichen le décrivent."
+          }
+        }
+      },
+      "symbols": {
+        "cp_theta": "Inclinaison depuis la verticale",
+        "cp_l": "Longueur d'un segment, 0.2",
+        "cp_lambda": "Taux de croissance de l'inclinaison",
+        "cp_omega": "Fréquences du double pendule pendant",
+        "cp_omega0": "Fréquence d'un segment, √(g/L)",
+        "cp_ad": "Les équations sur un pas maintenu",
+        "cp_a": "Les équations linéaires près de la verticale",
+        "cp_t": "Pas d'échantillonnage, 0.1",
+        "cp_ab": "Les équations sur un pas d'échantillonnage",
+        "cp_qr": "Poids selon Bryson",
+        "cp_p": "Solution de l'équation de Riccati",
+        "cp_f": "Gain ; son terme pour l'inclinaison",
+        "cp_e": "Énergie du segment, énergie en haut",
+        "cp_u": "Accélération du chariot",
+        "cp_m": "Masse du poids, 0.1",
+        "cp_theta_rate": "Angle depuis la verticale et sa vitesse",
+        "cp_k": "Gain de la loi d'énergie",
+        "cp_eta": "Angles des trois segments",
+        "cp_y": "Position du chariot",
+        "cp_transition": "Durée de la montée"
+      }
+    }
+  }
+}

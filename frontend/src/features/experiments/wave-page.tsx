@@ -9,6 +9,7 @@ import { useChartHue } from "@/shared/state/palette-store";
 import type { WaveFigures, WaveRequest } from "@/shared/types";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
+import { CHECKS } from "./checks/wave";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
@@ -61,6 +62,7 @@ export function WavePage() {
   return (
     <ExhibitFrame
       exhibit="wave"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.wave.at.row")}</p>

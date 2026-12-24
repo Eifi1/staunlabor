@@ -11,6 +11,7 @@ import { AntibodyComputed, AntibodyModel, AntibodyTrick } from "./antibody-secti
 import { GrowthChart, SceneView } from "./antibody-views";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/antibody";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { IconAction, RestartButton, RunPauseButton } from "./play-controls";
@@ -81,6 +82,7 @@ export function AntibodyPage() {
   return (
     <ExhibitFrame
       exhibit="antibody"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.antibody.at.antibody")}</p>

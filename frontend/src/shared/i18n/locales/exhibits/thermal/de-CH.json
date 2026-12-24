@@ -1,0 +1,182 @@
+{
+  "experiments": {
+    "thermal": {
+      "at": {
+        "table": "Vor einer Wärmebildkamera stehen ein schwarz und ein weiss gestrichener Becher, ein blank polierter Becher aus Stahl und ein Glas, alle mit demselben heissen Wasser gefüllt. Halten Sie Ihre Hand neben einen von ihnen.",
+        "screen": "Auf dem Bildschirm leuchten die gestrichenen Becher und das Glas heiss, der weisse so hell wie der schwarze. Der Stahlbecher ist genauso heiss und sieht doch fast aus wie der Raum – nur Ihre Hand leuchtet warm in ihm."
+      },
+      "objects": {
+        "black": "Schwarzer Becher",
+        "metal": "Stahlbecher",
+        "white": "Weisser Becher",
+        "glass": "Glas",
+        "hand": "Hand"
+      },
+      "in_text": {
+        "black": "Der schwarze Becher",
+        "metal": "Der Stahlbecher",
+        "white": "Der weisse Becher",
+        "glass": "Das Glas"
+      },
+      "play": {
+        "title": "Der Tisch vor der Kamera",
+        "hint": "Schalten Sie die Kamera ein, tippen Sie auf einen Becher oder die Hand, und machen Sie Wasser und Raum wärmer oder kälter.",
+        "camera": "Wärmebildkamera an",
+        "camera_hint": "Raten Sie zuerst, welcher Becher im Wärmebild am hellsten leuchtet.",
+        "off": "Kamera aus – zum Einschalten tippen",
+        "off_view": "Die Wärmebildkamera ist ausgeschaltet",
+        "guess": "Die Kamera ist aus. Welcher Becher leuchtet im Wärmebild am hellsten: der schwarze, der weisse, der aus Stahl oder das Glas?",
+        "target": "Was die Kamera misst",
+        "water": "Temperatur des Wassers",
+        "water_hint": "Alle vier Gefässe haben sie; Eiswasser hat 0 °C.",
+        "room": "Temperatur des Raums",
+        "room_hint": "Wände, Tisch und Luft: das, was ein Becher spiegelt.",
+        "eye_view": "Der Tisch, wie das Auge ihn sieht: ein schwarzer Becher, ein Stahlbecher, ein weisser Becher und ein Glas, alle mit Wasser von {{water}} °C, und eine Hand daneben",
+        "heat_view": "Das Wärmebild: schwarzer Becher {{black}} °C, Stahlbecher {{metal}} °C, weisser Becher {{white}} °C, Glas {{glass}} °C, Hand {{hand}} °C, Raum {{room}} °C",
+        "caption_heat": "Was die Kamera zeigt, in Falschfarben von dunkel (kalt) bis hell (warm). Die Skala reicht wie bei einer Kamera vom Kältesten bis zum Wärmsten im Bild; der Raum hat {{room}} °C. Das Fadenkreuz misst, was Sie angetippt haben.",
+        "caption_off": "Die Kamera ist aus. Tippen Sie auf das Bild oder schalten Sie sie mit dem Schalter ein.",
+        "caption_eye": "Derselbe Tisch, wie Sie ihn sehen. Im blanken Stahl spiegelt sich die Hand auch für das Auge.",
+        "status_cup": "{{cup}} ist {{true}} °C warm, die Kamera zeigt {{seen}} °C; wo sich Ihre Hand darin spiegelt, {{mirror}} °C.",
+        "status_hand": "Ihre Hand ist {{true}} °C warm, die Kamera zeigt {{seen}} °C."
+      },
+      "figures": {
+        "emissivity": "Emissionsgrad ε",
+        "true": "Wirkliche Temperatur",
+        "seen": "Die Kamera zeigt",
+        "mirror": "Wo sich die Hand spiegelt",
+        "water_peak": "Am hellsten: Wasser",
+        "hand_peak": "Am hellsten: Haut",
+        "room_peak": "Am hellsten: Raum",
+        "hand_share": "Licht der Haut im Band der Kamera",
+        "black_exitance": "Schwarzer Körper bei Hauttemperatur",
+        "skin_exitance": "Ihre Haut sendet"
+      },
+      "curves": {
+        "title": "Das Licht, das die Kamera zählt",
+        "hint": "Plancks Kurven für das Wasser und den Raum, dazu das Licht dessen, was Sie angetippt haben. Die Kamera zählt nur, was zwischen 8 und 14 µm liegt: die Fläche.",
+        "radiance": "Strahldichte",
+        "wavelength": "Wellenlänge",
+        "black_body": "Schwarzer Körper bei {{t}} °C",
+        "band": "Was die Kamera davon zählt",
+        "sent": {
+          "black": "Licht des schwarzen Bechers",
+          "metal": "Licht des Stahlbechers",
+          "white": "Licht des weissen Bechers",
+          "glass": "Licht des Glases",
+          "hand": "Licht der Hand"
+        }
+      },
+      "model": {
+        "intro": "Eine Wärmebildkamera misst keine Temperatur. Sie zählt Licht, das das Auge nicht sieht, langwelliges Infrarot zwischen 8 und 14 µm, und zeigt die Temperatur, die ein schwarzer Körper bräuchte, um gleich viel davon zu senden.",
+        "planck": "Wie hell ein schwarzer Körper bei jeder Wellenlänge leuchtet, sagt Plancks Gesetz. Bei 34 °C, so warm wie Haut, fallen 38 % seines Lichts in das Band der Kamera.",
+        "stefan": "Über alle Wellenlängen zusammen sendet eine Fläche M = εσT⁴ (Stefan und Boltzmann; σ folgt aus Plancks Gesetz). Ein schwarzer Körper bei 34 °C sendet 505 W je Quadratmeter, Haut mit ε = 0.98 sendet 495 W. Der Emissionsgrad ε ist der Anteil am Licht eines schwarzen Körpers, den eine Fläche sendet: Farbe hat um 0.9, ob weiss oder schwarz, Glas 0.95, polierter Stahl 0.075.",
+        "wien": "Am hellsten leuchtet ein Körper bei λ_max = b/T: Haut bei 34 °C bei 9.4 µm, Wasser bei 60 °C bei 8.7 µm, der Raum bei 21 °C bei 9.9 µm, alle mitten im Band der Kamera. Eine Glühwendel bei 2500 K leuchtet am hellsten bei 1.2 µm, weit darunter.",
+        "camera": "Was eine Fläche der Kamera schickt, ist zu ε ihr eigenes Licht und zu 1 − ε, was sie von ihrer Umgebung spiegelt, vom Raum oder von der Hand vor ihr: Licht, das sie nicht aufnimmt, wirft sie zurück.",
+        "apparent": "Die Kamera sucht die Temperatur T_S, bei der ein schwarzer Körper gleich viel Licht in ihr Band sendet, und zeigt sie. Bei Wasser von 60 °C und 21 °C im Raum sind das 56.6 °C für beide gestrichenen Becher, 58.3 °C für das Glas und 24.4 °C für den Stahlbecher. Wo sich Ihre Hand im Stahl spiegelt, zeigt sie 35.9 °C – mehr als für die Hand selbst, 33.8 °C, weil der Becher sein eigenes Licht dazugibt."
+      },
+      "symbols": {
+        "b_lambda": "Strahldichte eines schwarzen Körpers je Wellenlänge",
+        "lambda": "Wellenlänge",
+        "t": "absolute Temperatur",
+        "h": "Plancksches Wirkungsquantum",
+        "c": "Lichtgeschwindigkeit",
+        "k": "Boltzmann-Konstante",
+        "m": "abgestrahlte Leistung je Fläche, über alle Wellenlängen",
+        "epsilon": "Emissionsgrad: Anteil am Licht eines schwarzen Körpers",
+        "sigma": "Stefan-Boltzmann-Konstante",
+        "lambda_max": "Wellenlänge, bei der ein schwarzer Körper am hellsten leuchtet",
+        "b": "Wiensche Konstante",
+        "l": "Strahldichte, die die Kamera von der Fläche erhält, im Band",
+        "l_b": "Strahldichte eines schwarzen Körpers im Band der Kamera",
+        "l_u": "Strahldichte dessen, was die Fläche spiegelt: Raum oder Hand",
+        "t_s": "scheinbare Temperatur: was die Kamera anzeigt"
+      },
+      "sweet": {
+        "light": "Der Trick: Die Kamera sieht Licht, nicht Wärme. Ein Becher mit kleinem ε sendet wenig eigenes Licht und spiegelt dafür viel; er zeigt der Kamera vor allem, was um ihn herum ist. Darum wirkt der heisse Stahlbecher kühl, und Ihre Hand leuchtet in ihm. Ob eine Farbe dem Auge weiss oder schwarz erscheint, sagt über ihr ε im Infrarot nichts: Beide haben um 0.9.",
+        "room": "Ist das Wasser so warm wie der Raum, sieht die Kamera keinen Unterschied, wie auch immer die Becher glänzen: Was ein Becher spiegelt, ist dann genauso hell wie das, was ihm an eigenem Licht fehlt. Stellen Sie das Wasser auf die Temperatur des Raums, und alle Becher verschwinden im Bild, bis auf das Spiegelbild Ihrer Hand.",
+        "chart_hint": "Was die Kamera von einem Becher mit Wasser von {{water}} °C im Raum von {{room}} °C zeigt, gegen seinen Emissionsgrad: links ein vollkommener Spiegel, der nur zeigt, was er spiegelt, rechts ein schwarzer Körper, der seine wirkliche Temperatur zeigt. Die Punkte sind die Becher auf dem Tisch."
+      },
+      "trick": {
+        "room": "Spiegelt den Raum",
+        "hand": "Spiegelt Ihre Hand",
+        "seen": "Die Kamera zeigt",
+        "emissivity": "Emissionsgrad ε",
+        "mark_metal": "Stahl",
+        "mark_paint": "Farbe"
+      },
+      "computed": {
+        "system": "Hier wird nichts Schritt für Schritt in der Zeit gerechnet; was die Kamera sieht, folgt aus geschlossenen Formeln. Plancks Gesetz über das Band der Kamera summiert die Seite mit einer Reihe, deren Glieder rasch kleiner werden, bis sie unter 10⁻¹⁸ des ersten liegen. Die scheinbare Temperatur findet sie, indem sie ein Intervall von 100 bis 1000 K sechzigmal halbiert.",
+        "data": "Die Emissionsgrade stammen aus Tabellen: Farbe, auch weisse, 0.9, glattes Glas 0.95, reines Wasser 0.96 und Haut 0.97 bis 0.999, hier 0.98, aus der Tabelle der Wikipedia; polierter rostfreier Stahl 0.075 aus der Engineering ToolBox. Die Tabellen nennen Werte über alle Wellenlängen; die Rechnung nimmt sie für das Band der Kamera. h, c und k sind die exakten Werte des SI.",
+        "check": "Die Tests der Seite summieren Plancks Gesetz ein zweites Mal Schritt für Schritt über das Band und vergleichen mit der Reihe. Sie prüfen, dass ein schwarzer Körper seine eigene Temperatur zeigt und ein vollkommener Spiegel die des Raums, und dass jeder Becher gleich aussieht, wenn alles gleich warm ist. Gerechnet wird in Ihrem Browser, mit denselben Formeln wie im Rechenkern der Seite.",
+        "left_out": "Weggelassen: dass sich ε mit der Wellenlänge ändert und mit dem Winkel, unter dem man eine Fläche sieht – am Rand eines Bechers spiegelt sie mehr; ob ein Spiegelbild scharf ist oder verschwommen – eine gestrichene Fläche spiegelt ebenso viel, aber verwischt; die Luft zwischen Kamera und Becher; die Wand des Bechers, deren Aussenseite kühler ist als das Wasser, je nach Stoff verschieden; und die Einstellung der Kamera: Sie nimmt hier ε = 1 an, wie eine Kamera, der noch niemand gesagt hat, woraus die Dinge sind."
+      }
+    },
+    "checks": {
+      "cases": {
+        "thermal": {
+          "sigma": {
+            "title": "Stefan und Boltzmann aus Planck",
+            "setting": "Ein schwarzer Körper bei 34 °C, so warm wie Haut.",
+            "reads": "Ein schwarzer Körper sendet M° = σT⁴, mit σ = 2π⁵k⁴/(15c²h³); CODATA nennt σ = 5.670 374 419 × 10⁻⁸ W/(m²·K⁴), exakt.",
+            "why": "Prüft das σ, das die Seite aus h, c und k berechnet: 504.68 W/m² bei 34 °C. Ein vergessenes π oder eine Konstante in der falschen Potenz gäbe einen ganz anderen Wert."
+          },
+          "wien": {
+            "title": "Wo Haut am hellsten leuchtet",
+            "setting": "Ein schwarzer Körper bei 34 °C.",
+            "reads": "Wiens Verschiebungsgesetz λ_peak = b/T; CODATA nennt b = 2.897 771 955 × 10⁻³ m·K, exakt.",
+            "why": "Prüft die Nullstelle von x = 5(1 − e⁻ˣ), aus der die Seite b berechnet: 9.434 µm. Wer das Maximum je Frequenz nähme statt je Wellenlänge, käme auf 16.6 µm."
+          },
+          "median": {
+            "title": "Die Hälfte des Lichts",
+            "setting": "Ein schwarzer Körper bei 34 °C, sein Licht unterhalb von 4107 µm·K / T = 13.37 µm.",
+            "reads": "Die Tabelle der Perzentile: Die Hälfte des Lichts eines schwarzen Körpers liegt bei Wellenlängen unter 4107/T µm.",
+            "why": "Prüft die Reihe, mit der die Seite Plancks Gesetz über ein Band summiert: 0.49996 statt 0.5, innerhalb der vier Stellen der Tabelle. Die Hälfte des Lichts der Haut liegt jenseits von 13.4 µm."
+          },
+          "band": {
+            "title": "Der Anteil im Band der Kamera",
+            "setting": "Ein schwarzer Körper bei 34 °C, das Band von 8 bis 14 µm.",
+            "reads": "Plancks Gesetz je Wellenlänge: B_λ(λ, T) = (2hc²/λ⁵) · 1/(e^(hc/(λkT)) − 1).",
+            "why": "Prüft den Anteil, den die Seite nennt: 38.05 % des Lichts der Haut fallen ins Band. Die Reihe der Seite und die Summe hier teilen nichts als die Naturkonstanten.",
+            "step": "Plancks Gesetz wird von 8 bis 14 µm in 2000 Schritten summiert (Mittelpunktsregel) und durch alles Licht je Raumwinkel geteilt, σT⁴/π, mit σ = 2π⁵k⁴/(15c²h³) aus der Herleitung von Stefan und Boltzmann."
+          },
+          "polished": {
+            "title": "Der Stahlbecher im Wärmebild",
+            "setting": "Polierter Stahl (ε = 0.075) bei 60 °C, der Raum bei 21 °C, das Band von 8 bis 14 µm.",
+            "reads": "Was eine Wärmebildkamera empfängt, hat zwei Teile: die Wärmestrahlung der Fläche, abhängig von Temperatur und Emissionsgrad, und die Strahlung, die sie aus der Umgebung spiegelt. Spiegelnde Metallflächen haben einen kleinen Emissionsgrad, polierter rostfreier Stahl 0.075.",
+            "why": "Prüft, was die Kamera der Seite für den Stahlbecher zeigt: 24.42 °C. Wer statt des Lichts die Temperaturen mischte, 0.075 · 60 + 0.925 · 21, käme auf 23.9 °C.",
+            "step": "Die Fläche sendet ε·L(T) und spiegelt (1 − ε)·L(T_Raum): Was sie nicht aufnimmt, wirft sie zurück. Beide L sind Plancks Gesetz, über das Band summiert; die scheinbare Temperatur ist die eines schwarzen Körpers mit derselben Summe, gefunden durch vierzigmaliges Halbieren eines Intervalls."
+          },
+          "mirror": {
+            "title": "Die Hand im Stahlbecher",
+            "setting": "Wie beim Stahlbecher, dazu eine Hand von 34 °C (ε = 0.98) vor ihm.",
+            "reads": "Haut hat einen Emissionsgrad von 0.97 bis 0.999. An einem Würfel mit einer polierten Seite zeigt das Wärmebild klar das Spiegelbild einer warmen Hand.",
+            "why": "Prüft den warmen Fleck im Stahlbecher: 35.93 °C, wärmer als die Hand selbst im Bild, weil der Becher sein eigenes Licht dazugibt.",
+            "step": "Wie beim Stahlbecher, nur spiegelt er die Hand: ihr eigenes Licht ε_H·L(T_Hand) und das des Raums, das sie spiegelt, (1 − ε_H)·L(T_Raum)."
+          }
+        }
+      },
+      "symbols": {
+        "thermal_M": "Strahlung eines schwarzen Körpers je Fläche, über alle Wellenlängen",
+        "thermal_sigma": "Stefan-Boltzmann-Konstante",
+        "thermal_T": "absolute Temperatur",
+        "thermal_hck": "Plancksches Wirkungsquantum, Lichtgeschwindigkeit, Boltzmann-Konstante",
+        "thermal_lambda_peak": "Wellenlänge, bei der ein schwarzer Körper am hellsten leuchtet",
+        "thermal_b": "Wiensche Konstante",
+        "thermal_x": "hc/(λkT) am hellsten Punkt, 4.965…",
+        "thermal_lambda_50": "Wellenlänge, unter der die Hälfte des Lichts liegt",
+        "thermal_B": "Plancks Strahldichte je Wellenlänge",
+        "thermal_eta": "Anteil des Lichts im Band der Kamera",
+        "thermal_lambda": "Wellenlänge",
+        "thermal_L": "Strahldichte, die die Kamera von der Fläche erhält",
+        "thermal_LB": "Strahldichte eines schwarzen Körpers im Band",
+        "thermal_LH": "Strahldichte der Hand: ihr eigenes Licht und das des Raums, das sie spiegelt",
+        "thermal_eps": "Emissionsgrad der Fläche",
+        "thermal_T_cup": "Temperatur der Fläche",
+        "thermal_TR": "Temperatur des Raums",
+        "thermal_TS": "scheinbare Temperatur: was die Kamera zeigt",
+        "thermal_epsH": "Emissionsgrad der Haut",
+        "thermal_TH": "Temperatur der Hand"
+      }
+    }
+  }
+}

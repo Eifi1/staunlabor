@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/parallax";
 import { ExhibitFrame } from "./exhibit-frame";
 import { ParallaxComputed, ParallaxModel, ParallaxTrick } from "./parallax-sections";
 import { dateText, figureText, ReachView, SkyView } from "./parallax-views";
@@ -95,6 +96,7 @@ export function ParallaxPage() {
   return (
     <ExhibitFrame
       exhibit="parallax"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.parallax.at.thumb")}</p>

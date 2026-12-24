@@ -1,0 +1,194 @@
+{
+  "experiments": {
+    "rfid": {
+      "at": {
+        "card": "On the left stands a reader: a loop of wire that carries a current changing direction very quickly. From the right comes a card with a chip and a coil. It has no battery. And yet its chip comes on as soon as it is near enough.",
+        "play": "Move the card closer and tilt it. Take its capacitor away, or give the reader more current. How far does it reach then?"
+      },
+      "view_scene": "The reader’s loop, the field on its axis and the card before it; top right the card from the front",
+      "view_chart": "The field over the distance, with the strength this card needs",
+      "view_answer": "Four bits of the answer: what the card switches and what the reader notices of it",
+      "view_trick": "How much current times turns it takes up to a metre, with the same loop and with the best one for each distance",
+      "scene": {
+        "reader": "reader",
+        "reach": "works up to {{cm}} cm"
+      },
+      "chart": {
+        "up": "field in A/m",
+        "along": "distance in cm",
+        "need": "this card needs {{field}} A/m",
+        "caption": "The field on the axis of the loop. Shaded: enough for the chip. The dot is the card."
+      },
+      "answer": {
+        "switch": "The card connects a resistor and takes it away again",
+        "voltage": "Voltage on the loop, change drawn {{n}} times as large",
+        "silent": "The card is silent",
+        "steady": "Voltage on the loop: always equally high",
+        "caption": "Four bits, parted by lines. Four pulses fill either the first or the second half of a bit. The change is drawn as a change in height."
+      },
+      "trick": {
+        "same": "the same loop, radius 5 cm",
+        "best": "the best loop for each distance",
+        "now": "the reader here: {{n}} A",
+        "up": "current times turns in A",
+        "caption": "This much current times turns wakes the card at this distance. Each mark on the left means a hundred times as much."
+      },
+      "play": {
+        "title": "Hold up the card",
+        "hint": "The card glides to the reader and back. If you move it yourself, it stays where it is. Watch when the chip comes on.",
+        "caption": "The arrows show how strong the field on the axis is; from 4 A/m on they grow no longer. It changes direction and back 13.56 million times a second. In the shaded zone this card works.",
+        "circuit": "The card",
+        "circuits": {
+          "tuned": "with a capacitor",
+          "bare": "without a capacitor"
+        },
+        "distance": "Distance",
+        "distance_hint": "From the middle of the loop to the middle of the card. The mark: this far the chip works.",
+        "tilt": "Tilt",
+        "tilt_hint": "At 0° the card faces the loop flat, at 90° it stands edge-on.",
+        "amp_turns": "Current times turns",
+        "amp_turns_hint": "Current in the loop, times the number of its turns. The marks: the start and eight times that.",
+        "loop": "Radius of the loop",
+        "loop_hint": "Half the width of the loop in the reader. A larger one is weaker in its middle, but its field falls off more slowly. With enough current it reaches further.",
+        "tuned": "Tuning of the card",
+        "tuned_hint": "The rhythm in which the card swings by itself. The marks: 13.56 MHz, the rhythm of the reader, and 15 MHz, as a maker suggests for cards.",
+        "field_tile": "Field at the card",
+        "need_tile": "Field it needs",
+        "induced_tile": "Voltage in the coil",
+        "gain_tile": "Gain without regulator",
+        "chip_tile": "Voltage at the chip",
+        "power_tile": "Power at the chip",
+        "reach_tile": "Reach",
+        "answer_tile": "Answer in the reader",
+        "over": "The standard allows 7.5 A/m at most",
+        "no_field": "stands edge-on",
+        "nowhere": "works nowhere",
+        "silent_note": "the chip is off",
+        "status": {
+          "edge": "The card stands edge-on. The field passes it by, and no voltage arises in its coil.",
+          "never": "Too weak: held like this, the chip does not start even in the middle of the loop.",
+          "awake": "The chip runs on energy from the field and answers. Held like this, it works up to {{reach}} cm.",
+          "silent": "Here the field is too weak and the chip stays off. It starts only when the card comes within {{reach}} cm."
+        }
+      },
+      "model": {
+        "intro": "The reader sends a current through a loop of wire. It changes direction and back 13.56 million times a second, and the magnetic field round the loop changes with it. This field gives the card its energy.",
+        "field": "This is how strong the field is on the axis of the loop. Close to the loop it changes little. Far out almost only the distance counts: twice as far away an eighth is left.",
+        "field_numbers": "The reader here has a loop of 5 cm radius and 0.4 A times turns. In its middle this makes 4 A/m, at 4 cm still 1.9 and at 20 cm only 0.06. The standard for such cards asks for fields between 1.5 and 7.5 A/m.",
+        "induced": "A field that changes makes a voltage in a coil. It grows with the frequency, the number of turns and the area. Tilt the card, and less of the field passes through it. The field is given here as an rms value; the square root of 2 turns it into the peak value of the voltage.",
+        "induced_numbers": "In the middle of the loop 8.3 V arise in the four turns of this card at the peak, at 15 cm 0.26 V. The chip here needs 3 V. Tilted by 60° the card works only up to 6.0 cm. How energy gets from coil to coil without a wire is also shown by:",
+        "tuned": "This much of the coil’s voltage reaches the chip. Coil and capacitor like to swing in a rhythm of their own, as a playground swing does. If it is close to the reader’s, the voltage builds up, and the chip gets more than arises in the coil.",
+        "tuned_numbers": "With 32 pF the card is tuned to 15 MHz. The chip then gets 2.8 times as much and works up to 8.5 cm, without the capacitor only up to 4.8 cm. Tuned to exactly 13.56 MHz it would be 3.2 times and 9.1 cm. A radio finds its station the same way:",
+        "answer_intro": "The card sends no signal of its own. Instead it connects a resistor beside its chip and takes it away again. So it loads the field now more, now less, and the reader feels that in its own loop.",
+        "answer": "By this share the voltage on the loop shifts. M says how closely the two coils are linked. Far away M falls like the field, with the third power of the distance. The answer needs the way twice, so it falls with the sixth: twice as far away one sixty-fourth is left.",
+        "answer_numbers": "At 4 cm it is 0.18 per cent, at the edge of the reach 0.09, about a thousandth. The reader recognises it by its quick pattern: eight pulses would be a whole bit, and 106,000 bits come in a second. Here too a small change in a field gives away what is in front of it:",
+        "near": "All this happens close to the loop. A radio wave of this frequency is 22 m long, and only from about 3.5 m on does what runs off as a wave prevail. Radio tags that are read over metres use higher frequencies and such waves."
+      },
+      "computed": {
+        "system": "The page uses the formulas above. There are no steps in time. The reach follows from the first formula, solved for the distance.",
+        "regulator": "Close to the reader the chip would get too much. A regulator then lets more current through until exactly 3 V are left. This equation says which conductance G it sets for that. It turns the surplus into heat: 41 mW in the middle of the loop instead of 4.5 mW at the edge of the reach.",
+        "chosen": "Chosen for this page are the loop and its current, the card’s coil (four turns, 76 by 45 mm) and a chip of 1000 Ω that runs from 3 V on. Real chips differ widely, and the reach with them. Finkenzeller gives about 7 cm for a common reader; the standard is meant for 10 cm at most.",
+        "left_out": "The model takes the field of the axis over the whole card. Computed exactly it differs by up to a quarter, and the reach would be 8.1 instead of 8.5 cm. The current in the reader stays the same in the model, even when the card takes energy from it. Metal, a hand or a second card are missing. What card and reader say to each other, and how they protect it, the page does not show."
+      },
+      "sweet": {
+        "trick": "Why does it not reach across the whole room? Because more current helps so little. Eight times the current takes the card here from 8.5 to 19.1 cm, and in the middle of the loop it would make 32 A/m, far more than the standard allows.",
+        "best": "A larger loop helps more. For every distance there is one that gets by with the least current: its radius is 1.4 times the distance. Then the current needed grows only as fast as the distance itself.",
+        "numbers": "At 10 cm it takes 0.27 instead of 0.58 A times turns, at a metre 2.7 instead of 417. With the small loop that would take a million times the power used here. But the large loop would be 2.8 m wide, and in it the card’s answer would be over 2000 times weaker than here at the edge of the reach. Finkenzeller measured how much hangs on the answer: with a small battery that allows the card a signal of its own, the same reader read it at a full 50 cm instead of 7."
+      },
+      "symbols": {
+        "H": "field on the axis of the loop, rms value",
+        "NI": "current in the loop times the number of its turns, rms value",
+        "a": "radius of the loop",
+        "x": "distance of the card from the middle of the loop",
+        "u": "voltage that arises in the card’s coil, peak value",
+        "f": "frequency: 13.56 MHz",
+        "N2": "number of turns of the card: 4",
+        "S": "area of the coil in the card",
+        "mu0": "magnetic constant, 4π · 10⁻⁷",
+        "alpha": "angle by which the card is tilted",
+        "U": "voltage at the chip, peak value",
+        "R2": "resistance of the coil in the card",
+        "L2": "inductance of the coil in the card: how much it resists changes of the current",
+        "R": "resistance of the chip",
+        "C": "capacitance of the capacitor",
+        "j": "imaginary unit: takes into account that current and voltage do not peak at the same moment",
+        "f0": "frequency the card is tuned to",
+        "q": "answer: change of the voltage on the loop, as a share of it",
+        "M": "mutual inductance: how closely loop and card are linked, for one turn in the reader",
+        "L1": "inductance of the loop in the reader, for one turn",
+        "Z2": "resistance of the whole card to the alternating current, without and with the extra resistor",
+        "G": "conductance the regulator sets: 1 divided by the resistance",
+        "omega": "angular frequency of the reader"
+      }
+    },
+    "checks": {
+      "cases": {
+        "rfid": {
+          "field": {
+            "title": "38 cm before a loop",
+            "setting": "Loop of 10 cm radius, 0.43 A times turns, card at 38 cm.",
+            "reads": "Lee (Microchip, 2003) works it out: 44.9 nT at 38 cm take 0.43 A times turns.",
+            "why": "Checks the formula for the field: 44.5 nT. The source rounds to 0.43; a hundredth is allowed."
+          },
+          "best_loop": {
+            "title": "The best loop",
+            "setting": "Card at 8 cm, loop of 11.3 cm radius.",
+            "reads": "Lee (Microchip, 2003): the best radius is √2 times the distance wanted.",
+            "why": "Searches all loops for the one that needs the least current, and finds 11.3 cm."
+          },
+          "induced": {
+            "title": "The voltage in the card",
+            "setting": "Card in the middle of the loop, flat to it, 4 A/m.",
+            "reads": "Lee (Microchip, 2003): the voltage is 2π times frequency, turns, area and field.",
+            "why": "Checks what arises in the coil: 8.29 V at the peak. The gain from the tuning is computed separately."
+          },
+          "capacitor": {
+            "title": "A capacitor for 15 MHz",
+            "setting": "The page’s card, tuned to 15 MHz.",
+            "reads": "Infineon (2026): the frequency from inductance and capacitance. A card should be in the range of 15 MHz.",
+            "why": "Checks the tuning: 32.2 pF go with 3.5 µH."
+          },
+          "limits": {
+            "title": "From the standard’s strongest field to its weakest",
+            "setting": "0.75 A times turns in the loop of 5 cm radius, card at 6.94 cm.",
+            "reads": "Rohde & Schwarz: the field lies between 1.5 and 7.5 A/m. With it the formula of the loop after Lee.",
+            "why": "In the middle of the loop the field is the strongest allowed. The case checks where it has fallen to the weakest.",
+            "step": "The field falls to a fifth where (1 + x²/a²)^(3/2) = 5. This gives x = 1.387 · a, so 6.94 cm for a radius of 5 cm."
+          },
+          "answer": {
+            "title": "The answer at 4 cm",
+            "setting": "The page’s card at 4 cm.",
+            "reads": "Atmel (2005): when the card connects a resistor, the load on the reader changes. With it the formulas of Lee and the inductance of a loop after Wikipedia.",
+            "why": "Checks the answer in a second way: 1793 millionths of the voltage.",
+            "step": "Both circuits are solved as two equations, with a fixed current in the reader. Halving first finds the conductance at which the chip has 3 V. Then 400 Ω are added, and the two voltages on the loop are subtracted from each other."
+          }
+        }
+      },
+      "symbols": {
+        "rfid_B": "magnetic flux density at the card",
+        "rfid_C": "capacitance of the capacitor",
+        "rfid_G": "conductance the regulator sets: 1 divided by the resistance",
+        "rfid_H": "field on the axis of the loop, rms value",
+        "rfid_I1": "current in the loop of the reader",
+        "rfid_L1": "inductance of the loop in the reader, for one turn",
+        "rfid_L2": "inductance of the coil in the card: how much it resists changes of the current",
+        "rfid_M": "mutual inductance: how closely loop and card are linked, for one turn in the reader",
+        "rfid_N2": "number of turns of the card: 4",
+        "rfid_NI": "current in the loop times the number of its turns",
+        "rfid_R2": "resistance of the coil in the card",
+        "rfid_S": "area of the coil in the card",
+        "rfid_U": "voltage at the chip",
+        "rfid_V1": "voltage on the loop in the reader, without and with the extra resistor",
+        "rfid_a": "radius of the loop",
+        "rfid_f": "frequency: 13.56 MHz",
+        "rfid_f0": "frequency the card is tuned to",
+        "rfid_i2": "current in the coil of the card",
+        "rfid_mu0": "magnetic constant, 4π · 10⁻⁷",
+        "rfid_omega": "angular frequency of the reader",
+        "rfid_q": "answer: change of the voltage on the loop, as a share of it",
+        "rfid_u": "voltage that arises in the card’s coil, peak value",
+        "rfid_x": "distance of the card from the middle of the loop"
+      }
+    }
+  }
+}

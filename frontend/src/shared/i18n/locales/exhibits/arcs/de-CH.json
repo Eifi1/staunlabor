@@ -1,0 +1,199 @@
+{
+  "experiments": {
+    "arcs": {
+      "at": {
+        "nozzles": "Im Boden sitzen Düsen in einer Reihe, jede schräg auf das Becken der nächsten gerichtet. Das Wasser verlässt sie so glatt, dass jeder Strahl wie ein gebogener Glasstab über den Weg springt.",
+        "pieces": "Dann schneidet ein Ventil den Strahl in kurze Stücke. Jedes Stück fliegt für sich durch die Luft, und doch zeichnet es denselben Bogen wie eben noch der ganze Strahl.",
+        "question": "Fliegt ein kurzes Stück weniger weit als der ganze Strahl, weiter oder genau gleich weit? Und warum bleibt der Strahl überhaupt so glatt?"
+      },
+      "view_scene": "Die Düse und das nächste Becken von der Seite, mit dem Strahl oder seinen Stücken im Flug",
+      "view_chart": "Wie lange ein Strahl ganz bleibt, über dem Durchmesser der Düse, und wie lange dieser Strahl fliegt",
+      "view_trick": "Wasser, das in gleichen Zeitabständen die Düse verlassen hat, auf seinem Bogen",
+      "play": {
+        "title": "Den Strahl schneiden",
+        "hint": "Wählen Sie, ob das Ventil offen bleibt oder den Strahl in Stücke schneidet, und stellen Sie Druckhöhe, Winkel und Düse ein. Gestrichelt: der Bogen des ganzen Strahls. Der Ring: der Schwerpunkt des jüngsten Stücks.",
+        "valve": "Ventil",
+        "valve_steady": "Offen",
+        "valve_pieces": "Stücke",
+        "head": "Druckhöhe",
+        "head_hint": "Der Druck an der Düse, als Höhe einer Wassersäule. Das Wasser verlässt die Düse so schnell, wie es aus dieser Höhe frei fallen würde: aus 1 m mit 4.43 m/s. Kein Bogen steigt über diese Höhe.",
+        "angle": "Winkel",
+        "angle_hint": "Wie steil die Düse zielt. Bei 45° fliegt das Wasser am weitesten, doppelt so weit, wie die Druckhöhe hoch ist; unter 30° und 60° landet es gleich weit.",
+        "nozzle": "Düse",
+        "nozzle_hint": "Der Durchmesser der Düse. Ein dünner Strahl zerfällt früher in Tropfen. Die Marken: 8 mm wie auf dieser Seite und die dünnste Düse, deren Strahl hier noch ganz landet.",
+        "open": "Ventil offen",
+        "open_hint": "Wie lange das Ventil für ein Stück offen bleibt. Bei 0.1 s ist ein Stück an der Düse 44 cm lang.",
+        "caption": "Gestrichelt der Bogen des ganzen Strahls, darüber die Druckhöhe. Der Strahl ist dicker gezeichnet, als er ist.",
+        "head_line": "Druckhöhe",
+        "lands": "Weite",
+        "range": "Weite",
+        "apex": "Höchster Punkt",
+        "flight": "Flugzeit",
+        "piece": "Stück an der Düse",
+        "piece_apex": "Stück oben",
+        "thicker": "Oben dicker",
+        "re": "Re an der Düse",
+        "re_note": "im Rohr turbulent über {{limit}}",
+        "re_straw": "Re im Röhrchen",
+        "re_straw_note": "laminar unter {{limit}}",
+        "breakup": "Ganz während",
+        "drop": "Tropfen",
+        "whole_from": "Ganz ab Düse",
+        "status": {
+          "steady": "Der ganze Strahl landet {{range}} m weit, nach {{flight}} s. Er kommt ganz an: In Tropfen zerfiele er erst nach {{breakup}} s.",
+          "pieces": "Jedes Stück, an der Düse {{piece}} cm lang, landet {{range}} m weit – genau dort, wo der ganze Strahl landet.",
+          "drops": "Nach {{t}} s, {{share}} % seines Flugs, zerfällt der Strahl in Tropfen von {{drop}} mm. Auch die Tropfen landen {{range}} m weit."
+        }
+      },
+      "chart": {
+        "caption": "Wie lange ein Strahl ganz bleibt, über dem Durchmesser der Düse; die Linie ist die Flugzeit dieses Strahls. Wo die Kurve darüber liegt, landet er ganz.",
+        "flight": "Flugzeit",
+        "whole_from": "ganz ab",
+        "axis_nozzle": "Düse bis",
+        "axis_time": "ganz während (s)"
+      },
+      "trick": {
+        "caption": "Wasser, das in gleichen Zeitabständen die Düse verlassen hat: Jedes Teilchen fliegt seinen eigenen Wurf, alle auf demselben Bogen. Oben, wo sie langsam sind, rücken sie zusammen. Farbig: ein Stück.",
+        "fast": "an der Düse",
+        "slow": "oben {{speed}}, {{times}}-mal so dick"
+      },
+      "model": {
+        "intro": "In einem freien Strahl hat das Wasser den Druck der Luft; die Oberflächenspannung fügt entlang eines glatten Strahls überall gleich wenig hinzu. Also schiebt kein Wasserteilchen das andere: Jedes fliegt für sich wie ein geworfener Stein, und ein Stück ist nur eine Auswahl von Teilchen.",
+        "torricelli": "Torricelli: Das Wasser verlässt die Düse so schnell, wie es aus der Druckhöhe h frei fallen würde.",
+        "path": "Jedes Teilchen fliegt waagrecht gleichförmig und fällt dabei wie im freien Fall: eine Parabel.",
+        "range": "Zurück auf der Höhe der Düse landet es nach der Flugzeit T bei der Weite R; am höchsten ist es nach der halben Flugzeit.",
+        "range_numbers": "Aus 1 m Druckhöhe verlässt das Wasser die 8-mm-Düse mit 4.43 m/s, 0.22 L/s. Bei 45° landet es nach 0.64 s 2.00 m weit, doppelt so weit, wie die Druckhöhe hoch ist, und weiter als unter jedem anderen Winkel; der Bogen ist 0.50 m hoch. Unter 30° und unter 60° landet es gleich weit, 1.73 m.",
+        "thicker": "Durch jeden Querschnitt des Strahls fliesst gleich viel Wasser, und oben ist es langsamer (Bernoulli): Dort ist der Strahl dicker.",
+        "thicker_numbers": "Oben fliegt das Wasser nur noch mit 3.13 m/s, dem waagrechten Teil seiner Geschwindigkeit; der Radius des Strahls ist dort 4.76 statt 4 mm, 1.19-mal so viel wie an der Düse. Ein Stück von 0.1 s ist an der Düse 44 cm lang und oben nur noch 31 cm.",
+        "centre": "Der Schwerpunkt eines Stücks ist der Mittelwert seiner Teilchen. Das Stück ist entlang des Bogens gebogen, darum liegt er ein wenig darunter, auf einer eigenen Parabel.",
+        "centre_numbers": "Die Oberflächenspannung rundet die Enden eines Stücks und kann es in Tropfen zerreissen, aber sie wirkt innen: Den Schwerpunkt bewegt allein die Schwerkraft, wie einen Stein. Für ein Stück von 0.1 s fliegt er 4.1 mm unter dem Bogen des Strahls.",
+        "reynolds": "Die Reynolds-Zahl vergleicht Trägheit und Zähigkeit: an der Düse und in den Röhrchen eines Beruhigungstanks davor.",
+        "reynolds_numbers": "An der Düse ist Re rund 35 300; in einem langen Rohr flösse das Wasser schon über etwa 2000 turbulent. Glatt bleibt der Strahl, weil das Wasser davor beruhigt wird: in engen Röhrchen, in denen Re unter etwa 500 bleibt, wie es Fullers Patent einer laminaren Düse beschreibt. Danach tritt es durch eine dünne Öffnung aus, ohne langes Rohr, in dem es wieder wirbeln könnte. Angenommen ist ein Tank von 15 cm Durchmesser voller Röhrchen von 5 mm: Darin ist Re = 63.",
+        "rayleigh": "Rayleigh: Ein Strahl ist instabil. Eine Welle auf ihm wächst, am schnellsten bei der Wellenlänge λ ≈ 9.02·a, bis sie ihn in Tropfen schnürt; jeder Tropfen hat das Wasser einer Wellenlänge.",
+        "breakup": "Die Welle wächst in jeder Zeitspanne √(ρD³/σ)·(1 + 3Z) um den Faktor e. Sie beginnt bei der kleinsten Welle, die eine Wasseroberfläche von selbst hat, der thermischen δ₀, und der Strahl zerfällt, wenn sie so gross ist wie sein Radius.",
+        "breakup_numbers": "Kooij und Kollegen fanden 2025 an glatten Strahlen bis 4 mm: Ob die Düse rau oder poliert war, änderte nichts, der Anfang ist die thermische Welle der Oberfläche, für Wasser 0.45 Å. Für die 8-mm-Düse ist ln(a₀/δ₀) = 18.3, und die Welle wächst alle 0.084 s um den Faktor e: Der Strahl bleibt 1.54 s ganz, 2.4-mal so lang, wie er fliegt, gerade 6.82 m weit. Das hängt nur von der Düse ab, nicht von der Geschwindigkeit. Ganz landet er hier ab 4.5 mm; ein 2-mm-Strahl zerfällt nach 0.18 s, nach 28 % seines Flugs, in Tropfen von 3.8 mm. Die Wellen der 8-mm-Düse sind 36 mm lang, ihre Tropfen 15 mm gross."
+      },
+      "computed": {
+        "system": "Das ganze Modell sind zwei Gleichungen: Jedes Wasserteilchen ist ein Wurf, zweimal integriert, und die Welle auf dem Strahl wächst nach einer linearen Gleichung erster Ordnung, exponentiell, wie ein Bestand mit fester Wachstumsrate.",
+        "equations": "Nur die Schwerkraft beschleunigt ein Teilchen. Die Welle wächst mit der Rate Ω, also zerfällt der Strahl nach ln(a₀/δ₀) Zeitspannen 1/Ω.",
+        "solved": "Beides ist geschlossen gelöst. Die Seite setzt jedes Teilchen Bild für Bild nach seinem Alter an seinen Ort; Tropfen sind Teilchen im Abstand einer Wellenlänge. Die dünnste Düse, deren Strahl noch ganz landet, sucht sie durch fortgesetztes Halbieren zwischen 1 und 20 mm.",
+        "left_out": "Weggelassen: die Luft, die ein kurzes Stück etwas stärker bremst als den Strahl, dessen Körper hinter der Spitze sie kaum berührt; das Öffnen und Schliessen des Ventils, das bei einem echten einen langsameren, sprühenden Schwanz lässt; wie sich die Enden eines Stücks runden und zurückziehen, was seine Teilchen bewegt, aber nicht seinen Schwerpunkt; dass sich der Strahl unterwegs staucht und streckt, was das Wachsen der Welle ändert (die Zerfallszeit ist die eines geraden Strahls aus derselben Düse); Wellen von Pumpe und Leitungen, die den Strahl nur verkürzen; Wirbel aus einer Düse ohne Beruhigung, die ihn viel früher zerreissen."
+      },
+      "sweet": {
+        "trick": "In einem freien Strahl hat das Wasser den Druck der Luft: Kein Teilchen schiebt das nächste, jedes fliegt für sich wie ein geworfener Stein, und wohin, steht fest, sobald es die Düse verlässt. Das Ventil wählt nur aus, welche Teilchen fliegen, nicht wie. Darum zeichnet ein Stück genau den Bogen des ganzen Strahls.",
+        "numbers": "Die Teilchen verlassen die Düse in gleichen Abständen, aber oben, wo sie nur noch 3.13 statt 4.43 m/s schnell sind, rücken sie zusammen: Der Strahl wird dort 1.19-mal so dick, ein Stück von 44 cm wird 31 cm kurz. Und weil auch die Oberflächenspannung nur innen wirkt, fliegt der Schwerpunkt eines Stücks seine Parabel selbst dann noch, wenn es in Tropfen zerfällt."
+      },
+      "symbols": {
+        "v0": "Geschwindigkeit an der Düse",
+        "g": "Fallbeschleunigung",
+        "h": "Druckhöhe: der Druck an der Düse als Höhe einer Wassersäule",
+        "xy": "Ort des Teilchens, waagrecht und senkrecht ab der Düse",
+        "t": "Zeit, seit das Teilchen die Düse verlassen hat",
+        "theta": "Winkel der Düse über der Waagrechten",
+        "R": "Weite auf der Höhe der Düse",
+        "H": "Höhe des Bogens über der Düse",
+        "T": "Flugzeit zurück auf die Höhe der Düse",
+        "Q": "Wasser pro Sekunde durch die Düse",
+        "a": "Radius des Strahls, an der Düse a₀",
+        "v": "Geschwindigkeit des Wassers an dieser Stelle",
+        "centre": "Schwerpunkt des Stücks",
+        "dt": "Zeit, die das Ventil für ein Stück offen ist",
+        "tau": "Alter der Mitte des Stücks",
+        "Re": "Reynolds-Zahl",
+        "D": "Durchmesser der Düse",
+        "nu": "kinematische Zähigkeit des Wassers",
+        "DT": "Durchmesser des Beruhigungstanks",
+        "d": "Durchmesser eines Röhrchens",
+        "omega": "Wachstumsrate einer Welle",
+        "k": "Wellenzahl: 2π durch die Wellenlänge",
+        "sigma": "Oberflächenspannung des Wassers",
+        "rho": "Dichte des Wassers",
+        "bessel": "modifizierte Bessel-Funktionen",
+        "lambda": "Wellenlänge der am schnellsten wachsenden Welle",
+        "drop": "Durchmesser eines Tropfens",
+        "tb": "Zeit, bis der Strahl zerfällt",
+        "delta0": "thermische Welle der Oberfläche, der Anfang",
+        "Z": "Ohnesorge-Zahl: Zähigkeit gegen Trägheit und Oberflächenspannung",
+        "kB": "Boltzmann-Konstante",
+        "Troom": "Temperatur des Wassers",
+        "mu": "Zähigkeit des Wassers",
+        "delta": "Höhe der Welle",
+        "Omega": "Wachstumsrate der schnellsten Welle"
+      }
+    },
+    "checks": {
+      "cases": {
+        "arcs": {
+          "range": {
+            "title": "Die Weite: 2.00 m, doppelt die Druckhöhe",
+            "setting": "Der Strahl dieser Seite: 1 m Druckhöhe, 45°, Düse 8 mm.",
+            "reads": "Wikipedia: Auf ebenem Boden fliegt ein Wurf d = v²·sin(2θ)/g weit, am weitesten bei 45°. Torricelli: Aus einer Öffnung unter der Höhe h strömt das Wasser mit v = √(2gh), so schnell wie ein Körper, der aus dieser Höhe frei fällt.",
+            "why": "Prüft die Weite, bei der die Seite das nächste Becken zeichnet: v = 4.4287 m/s, d = v²/g = 2h = 2.000 m."
+          },
+          "thicker": {
+            "title": "Oben 1.19-mal so dick",
+            "setting": "Der Strahl dieser Seite, an der höchsten Stelle seines Bogens.",
+            "reads": "Bush: Durch jeden Querschnitt fliesst gleich viel, Q = πa²U₀ = πr²U(z), und nach Bernoulli wächst die Geschwindigkeit mit der Fallhöhe z; ohne Oberflächenspannung (We → ∞) ist r/a = (1 + 2gz/U₀²)^(−1/4). Er schreibt es für einen Strahl, der senkrecht fällt.",
+            "why": "Prüft, wie dick die Seite den Strahl oben zeichnet: bei 45° r/a = (1 − sin²45°)^(−1/4) = 2^(1/4) = 1.1892.",
+            "step": "Bush schreibt es für einen Strahl, der senkrecht fällt. Entlang des Bogens gelten dieselben zwei Bilanzen, gleich viel Wasser durch jeden Querschnitt und Bernoulli; oben ist die Fallhöhe z = −H = −v²·sin²θ/(2g), also r/a = (1 − sin²θ)^(−1/4) = 1/√cos θ."
+          },
+          "sag": {
+            "title": "Der Schwerpunkt eines Stücks: 4.086 mm unter dem Bogen",
+            "setting": "Ein Stück von 0.1 s aus dem Strahl dieser Seite, mitten über dem höchsten Punkt.",
+            "reads": "Wikipedia: Jedes Teilchen ist bei x(t) = v₀t·cos θ, y(t) = v₀t·sin θ − ½gt², auf dem Bogen y = tan θ·x − g/(2v₀²cos²θ)·x². Ein Körper bewegt sich, als wäre seine ganze Masse im Schwerpunkt vereinigt.",
+            "why": "Prüft den Abstand des Schwerpunkts unter dem Bogen, g·Δt²/24 auf der Seite, gegen 10 000 gleich schwere Teilchen, die über die 0.1 s gleichmässig die Düse verlassen haben, von Hand gemittelt: 4.086 mm.",
+            "step": "Keine Quelle gibt den Schwerpunkt eines Stücks. Er ist der Mittelwert seiner Teilchen; diese haben die Düse gleichmässig über die Zeit Δt verlassen, also wird die Bahn über ihre Alter gemittelt: Der Mittelwert von t² ist τ² + Δt²/12, und der Schwerpunkt liegt g·Δt²/24 unter dem Bogen."
+          },
+          "wavelength": {
+            "title": "Rayleighs schnellste Welle: 36.06 mm",
+            "setting": "Die Düse dieser Seite, 8 mm, also 4 mm Radius.",
+            "reads": "Wikipedia: Eine Welle mit der Wellenzahl k wächst mit ω² = σk/(ρa²)·I₁(ka)/I₀(ka)·(1 − k²a²); am schnellsten bei λmax ≈ 9.02·a. Bush: kR₀ = 0.697.",
+            "why": "Prüft die Wellenlänge der Tropfen auf der Seite gegen das Maximum der Wachstumsrate, von Hand gesucht: ka = 0.69702, λ = 2π · 4 mm / 0.69702 = 36.057 mm. Die Seite rechnet mit den 9.02 der Quellen, 36.08 mm: 0.06 % daneben, erlaubt sind 0.1 %, denn 9.02 und 0.697 haben drei Stellen."
+          },
+          "breakup": {
+            "title": "Ganz auf 6.82 m",
+            "setting": "Der Strahl dieser Seite: Düse 8 mm, 4.43 m/s.",
+            "reads": "Kooij und Kollegen: Ein ungestörter Strahl zerfällt nach L/D = ln(D/(2δ₀))·We^(1/2)·(1 + 3Z), mit We = ρDV²/γ und der Ohnesorge-Zahl Z = μ/√(2ρRγ); der Anfang ist die thermische Welle δ₀ = √(k_B·T/(√8·π²·γ)), für Wasser 0.5 Å. Wasser bei 20 °C: 72.8 mN/m, 1.0016 mPa·s, 0.9982071 g/cm³.",
+            "why": "Prüft, wie lange die Seite den Strahl ganz lässt: δ₀ = 0.446 Å bei 20 °C, We = 2151, Z = 0.0013, also L = 8 mm · 18.31 · 46.38 · 1.0039 = 6.82 m, gerade gemessen; bei 4.43 m/s sind das 1.54 s."
+          },
+          "growth": {
+            "title": "Ein Strahl von 1 cm: 0.12 s für den Faktor e",
+            "setting": "Eine Düse von 1 cm.",
+            "reads": "Bush: Aus der grössten Wachstumsrate folgt die charakteristische Zerfallszeit 2.91·√(ρR₀³/σ); ein Wasserstrahl von 1 cm Durchmesser hat etwa 1/8 s.",
+            "why": "Prüft die Zeitspanne der Seite, √(ρD³/σ)·(1 + 3Z) = 0.1175 s, gegen Bushs 0.1205 s: 2.5 % daneben, erlaubt sind 3 %, denn Kooijs Skalengesetz setzt √8 = 2.83 statt des Maximums 2.91 (2.8 % weniger), und die Zähigkeit gibt 0.4 % dazu."
+          }
+        }
+      },
+      "symbols": {
+        "arcs_d": "Weite des Wurfs",
+        "arcs_v": "Geschwindigkeit an der Düse",
+        "arcs_h": "Druckhöhe",
+        "arcs_r": "Radius des Strahls bei z",
+        "arcs_a": "Radius des Strahls an der Düse",
+        "arcs_z": "Fallhöhe unter der Düse, oben negativ",
+        "arcs_U0": "Geschwindigkeit an der Düse",
+        "arcs_mean": "Schwerpunkt des Stücks",
+        "arcs_N": "Zahl der Teilchen",
+        "arcs_tk": "Alter des k-ten Teilchens",
+        "arcs_sag": "Abstand des Schwerpunkts unter dem Bogen",
+        "arcs_dt": "Zeit, die das Ventil offen ist",
+        "arcs_omega": "Wachstumsrate der Welle",
+        "arcs_sigma": "Oberflächenspannung",
+        "arcs_k": "Wellenzahl",
+        "arcs_rho": "Dichte des Wassers",
+        "arcs_bessel": "modifizierte Bessel-Funktionen",
+        "arcs_lambda": "Wellenlänge der schnellsten Welle",
+        "arcs_L": "Länge, nach der der Strahl zerfällt",
+        "arcs_D": "Durchmesser der Düse, R ihr Radius",
+        "arcs_delta0": "thermische Welle am Anfang",
+        "arcs_We": "Weber-Zahl",
+        "arcs_Z": "Ohnesorge-Zahl",
+        "arcs_kT": "Boltzmann-Konstante mal Temperatur",
+        "arcs_mu": "Zähigkeit des Wassers",
+        "arcs_tB": "Bushs Zerfallszeit",
+        "arcs_te": "Zeit, in der die Welle auf der Seite um den Faktor e wächst",
+        "arcs_R0": "Radius des Strahls"
+      }
+    }
+  }
+}

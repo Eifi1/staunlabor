@@ -1,0 +1,191 @@
+{
+  "experiments": {
+    "jump": {
+      "at": {
+        "tap": "Da un rubinetto un getto d’acqua liscio cade su una lastra piana e orizzontale. L’acqua scorre in uno strato sottile e limpido in ogni direzione, veloce come un ruscello.",
+        "ring": "A qualche centimetro dal getto sale d’un tratto a un anello: fuori è profonda qualche millimetro e scorre ormai solo lentamente. Lo stesso si vede nel lavello sotto ogni rubinetto.",
+        "try": "Aprite e chiudete il rubinetto, mettete una parete intorno alla lastra, aggiungete detersivo per piatti all’acqua. Perché il risalto sta proprio lì?"
+      },
+      "view_scene": "Il getto e l’acqua sulla lastra, di lato e dall’alto",
+      "view_trick": "La quantità di moto della pellicola e la spinta dell’acqua profonda in funzione della distanza dal getto",
+      "scene": {
+        "side": "Di lato",
+        "top": "Dall’alto"
+      },
+      "play": {
+        "title": "Aprire il rubinetto",
+        "hint": "Regolate il rubinetto, il liquido e il bordo; i punti galleggiano con l’acqua. «Metà portata» e «Doppia portata» chiudono il rubinetto a metà e lo aprono al doppio. Con una parete stabilite quanto è profonda l’acqua fuori.",
+        "half": "Metà portata",
+        "double": "Doppia portata",
+        "liquid": "Liquido",
+        "liquid_water": "Acqua",
+        "liquid_soapy": "Acqua con detersivo",
+        "liquid_glycol": "Soluzione di glicole",
+        "liquid_glycerine": "Acqua con glicerina",
+        "edge": "Bordo",
+        "edge_open": "Aperto",
+        "edge_wall": "Parete",
+        "flow": "Portata",
+        "flow_hint": "Quanto esce dal rubinetto: 3 L/min riempiono un litro in 20 s. Il segno: 3 L/min, come in questa pagina.",
+        "nozzle": "Apertura del rubinetto, raggio",
+        "nozzle_hint": "Quanto è spesso il getto all’uscita dal rubinetto. Cadendo diventa più veloce e più sottile. Il segno: 4 mm, come in questa pagina.",
+        "fall": "Altezza del rubinetto",
+        "fall_hint": "A che altezza sta il rubinetto sopra la lastra. Il segno: 20 cm, come in questa pagina.",
+        "depth": "Altezza della parete",
+        "depth_hint": "Con una parete intorno alla lastra l’acqua fuori è profonda quanto la parete è alta; senza parete quanto la trattiene il suo bordo aperto, 3,83 mm per l’acqua. Il segno: 6 mm.",
+        "caption": "In alto, di lato: la lastra, larga 30 cm, con l’acqua disegnata {{taller}} volte più alta; l’altezza del rubinetto non è in scala. In basso, dall’alto: la pellicola sottile dentro, l’acqua profonda fuori, l’anello in mezzo. I punti galleggiano con l’acqua, {{slower}} volte più lenti.",
+        "radius": "Anello a",
+        "before": "Pellicola prima",
+        "after": "Profondità dopo",
+        "fast": "Velocità prima",
+        "slow": "Velocità dopo",
+        "froude_before": "Numero di Froude prima",
+        "froude_after": "Numero di Froude dopo",
+        "belanger": "Bélanger: più profonda di",
+        "watson": "Senza tensione superficiale",
+        "inviscid": "Senza attrito",
+        "bhagat": "Secondo Bhagat e colleghi",
+        "status": {
+          "jump": "Il getto arriva a {{u}} m/s. L’acqua scorre verso l’esterno spessa {{h1}} mm a {{v1}} cm/s e salta a {{r}} cm dal getto fino a {{H}} mm: {{ratio}} volte più profonda e altrettante volte più lenta.",
+          "drowned": "L’acqua fuori, {{H}} mm, è troppo profonda: arriva fino al getto, e non si forma nessuna pellicola sottile.",
+          "shallow": "L’acqua fuori, {{H}} mm, è troppo bassa per fermare la pellicola: corre sottile e veloce fino al bordo.",
+          "beyond": "Il risalto starebbe solo a {{r}} cm dal getto, oltre il bordo della lastra: la pellicola corre sottile fino al bordo."
+        }
+      },
+      "trick": {
+        "caption": "Forza per centimetro di anello in funzione della distanza dal getto, fino al bordo della lastra: la quantità di moto che porta la pellicola (continua), la stessa senza attrito (tratteggiata) e la spinta dell’acqua profonda. Dove la quantità di moto scende fino alla spinta, sta l’anello.",
+        "axis_r": "Distanza dal getto (cm)",
+        "axis_f": "mN per cm di anello",
+        "film": "Slancio della pellicola",
+        "frictionless": "senza attrito",
+        "push": "Spinta",
+        "ring": "Anello {{r}} cm"
+      },
+      "sweet": {
+        "trick": "La pellicola porta slancio verso l’esterno; l’acqua profonda fuori spinge contro con il suo peso. Vicino al getto la pellicola è molto più forte e spinge il risalto lontano. Ma l’attrito sul fondo la frena, e il suo slancio cala in fretta. Dove è sceso fino alla spinta, sta il risalto: più dentro la pellicola lo spingerebbe fuori, più fuori l’acqua profonda lo spingerebbe dentro. Lì la pellicola è ancora più veloce delle onde su di essa, l’acqua profonda più lenta: nessuna onda può risalire verso l’interno dal risalto.",
+        "numbers": "In questa pagina lo slancio scende fino alla spinta dell’acqua profonda 3,83 mm a 5,49 cm dal getto. Senza attrito calerebbe solo come 1/r e arriverebbe a 24,4 cm, ben oltre il bordo della lastra: è l’attrito che porta il risalto così vicino."
+      },
+      "model": {
+        "intro": "Il getto cade dal rubinetto, diventa più veloce e più sottile e si allarga sulla lastra come una pellicola sottile. L’attrito sul fondo frena la pellicola da sotto; l’acqua profonda fuori la trattiene. Watson (1964) ha calcolato la pellicola con la teoria dello strato limite; le equazioni qui sono le sue, come le riportano De Cock e colleghi e Bush e Aristoff (2003).",
+        "jet": "Bush e Aristoff: Bernoulli e la conservazione della portata dal rubinetto alla lastra; la tensione superficiale preme un po’ di più nel getto più sottile. Poiché a compare da entrambe le parti, la pagina ricalcola a finché non cambia più.",
+        "jet_numbers": "In questa pagina l’acqua lascia il rubinetto a 0,99 m/s e arriva dopo 20 cm a 2,21 m/s; il getto si assottiglia da 4 a 2,68 mm di raggio.",
+        "film_intro": "Sulla lastra cresce dal fondo uno strato limite in cui l’attrito frena l’acqua; sopra scorre ancora veloce come il getto. In r₀ lo strato limite ha raggiunto la superficie, e più fuori l’attrito frena tutta la pellicola.",
+        "layer": "Vicino al getto: lo strato limite cresce con la radice della distanza. La pellicola è spessa quanto serve all’acqua del getto su un anello sempre più largo, e più spessa ancora dello spostamento dello strato limite. c = 1,402 è la costante di Watson.",
+        "similar": "Più fuori la pellicola ha ovunque la stessa forma, solo stirata: la velocità in superficie cala come r³ e la pellicola torna a ispessirsi. La pagina calcola r₀ e l a partire da c.",
+        "film_numbers": "In questa pagina lo strato limite riempie tutta la pellicola in r₀ = 22,4 mm. All’anello, a 5,49 cm dal getto, la pellicola è spessa 0,32 mm; l’acqua scorre in media a 45,3 cm/s e in superficie a 73,6 cm/s, e impiega 53 ms dal getto all’anello.",
+        "balance": "Al risalto: lo slancio che la pellicola porta per metro di anello bilancia la pressione dell’acqua profonda, lo slancio che questa porta via e il tiro della tensione superficiale sul gradino curvo (Bush e Aristoff). Senza quel tiro è la condizione di Watson. Trascura la pressione della pellicola sottile stessa, perché h è molto più piccolo di H.",
+        "balance_numbers": "Con il bordo aperto l’acqua fuori è profonda 3,83 mm, e l’anello sta a 5,49 cm; senza il tiro della tensione superficiale, che qui aggiunge il 7 % alla pressione, a 5,60 cm. Con una parete di 6 mm rientra a 4,07 cm. Il doppio dell’acqua, 6 L/min, lo spinge a 9,52 cm, la metà lo lascia a 3,14 cm; altezza e apertura del rubinetto lo cambiano appena: su tutta la corsa dei cursori resta tra 4,90 e 5,77 cm.",
+        "froude": "Il numero di Froude confronta la velocità dell’acqua con quella delle onde sulla sua superficie: prima del risalto è maggiore di 1, dopo minore. Bélanger (1841) dà il rapporto delle profondità per un risalto in un canale, senza attrito e con flusso uniforme.",
+        "froude_numbers": "Prima dell’anello Fr = 8,1, dopo 0,20. Bélanger darebbe con Fr = 8,1 un flusso 10,9 volte più profondo; l’acqua è 12,0 volte più profonda. La pellicola scorre più veloce in alto che in basso e porta perciò il 26 % di slancio in più di quanto dica la sua media. La pellicola raggiungerebbe il numero di Froude 1 solo a 10,3 cm.",
+        "dispute": "Quale forza fissa l’anello? Bhagat, Jha, Linden e Wilson (2018) lo hanno trovato della stessa misura su un pavimento, su una parete e sotto un soffitto, e ne hanno concluso: la tensione superficiale, non la gravità. Duchesne, Andersen e Bohr (2019) hanno mostrato che la loro nuova equazione dell’energia è sbagliata: la tensione superficiale agisce solo attraverso la pressione di una superficie curva. Duchesne e Limat (2022) hanno unito le due cose: se la profondità fuori è fissata essa stessa dalla tensione superficiale, come a un bordo aperto, il bilancio di Watson dà esattamente la legge di Bhagat e colleghi; se l’acqua profonda scorre lontano, quella più antica di Bohr, Dimon e Putkaradze (1993).",
+        "bhagat": "Bhagat, Wilson e Linden (2020): il loro raggio da tensione superficiale, viscosità e gravità, e la profondità dietro il risalto che trattiene un bordo aperto.",
+        "bhagat_numbers": "Per 3 L/min d’acqua la loro formula dà 5,51 cm, il bilancio di Watson al bordo aperto 5,49 cm. Con una parete di 6 mm la loro formula resta a 5,51 cm, perché non conosce alcuna profondità fuori; l’anello di Watson rientra a 4,07 cm.",
+        "soap": "Il detersivo quasi dimezza la tensione superficiale, da 72 a 37 mN/m. Al bordo aperto l’acqua è allora profonda solo 2,75 mm, e l’anello cresce del 21 % fino a 6,65 cm. Dietro una parete di 6 mm il detersivo cambia solo il tiro sul gradino: 4,11 invece di 4,07 cm. Bush e Aristoff hanno visto crescere un anello di circa un quinto anche dietro la loro parete; lì il risalto diventava anche meno ripido, cosa che il gradino improvviso di questa pagina trascura."
+      },
+      "computed": {
+        "system": "Nella pellicola valgono le equazioni dello strato limite: inerzia contro attrito, senza pressione, con u verso l’esterno e w verso l’alto. Watson suppone che la pellicola abbia ovunque lo stesso profilo, solo stirato. Per il profilo f resta allora un’equazione differenziale ordinaria del secondo ordine; moltiplicata per f′ si integra una volta, in un’equazione del primo ordine a variabili separabili.",
+        "profile": "Sul fondo l’acqua aderisce, f(0) = 0; in superficie nulla la tira, f′(1) = 0, e lì f = 1. La costante c fa sì che la pellicola abbia esattamente lo spessore h.",
+        "profile_numbers": "Così il profilo porta 0,615 della portata che porterebbe la velocità della superficie su tutto lo spessore, e 0,476 del suo slancio: la superficie corre 1,63 volte più veloce della media. L’integrale dà c = 1,402.",
+        "solved": "La pagina cerca l’anello dove la spinta incrocia lo slancio della pellicola dal basso verso l’alto: in 600 passi di ugual rapporto dal getto fino a 2 m, dall’esterno verso l’interno, poi dimezzando 100 volte. Calcola il getto in basso con l’equazione di Bush e Aristoff finché a non cambia più. I punti sull’acqua avanzano secondo il tempo che l’acqua impiega a raggiungere il loro posto: il volume fino a lì diviso per la portata, senza passi temporali.",
+        "left_out": "Tralasciati: l’impatto dentro il getto; una pellicola che diventa turbolenta con molta acqua; la salita inclinata dopo il risalto e il vortice sotto, al posto dei quali Watson mette un gradino improvviso; l’attrito dell’acqua profonda verso il bordo, che in Bohr, Dimon e Putkaradze fissa la profondità; l’acqua che trabocca dalla parete; una vasca inclinata; un anello che si spezza in angoli."
+      },
+      "symbols": {
+        "U": "velocità del getto in basso e al rubinetto",
+        "a": "raggio del getto in basso e dell’apertura del rubinetto",
+        "Z": "altezza del rubinetto sopra la lastra",
+        "g": "accelerazione di gravità",
+        "sigma": "tensione superficiale",
+        "rho": "densità del liquido",
+        "Q": "portata",
+        "B": "parentesi dell’equazione di Bernoulli",
+        "delta": "spessore dello strato limite",
+        "c": "costante di Watson",
+        "nu": "viscosità cinematica",
+        "r": "distanza dal getto",
+        "h": "spessore della pellicola",
+        "Us": "velocità alla superficie della pellicola",
+        "l": "lunghezza dalla soluzione di Watson",
+        "r0": "dove lo strato limite raggiunge la superficie",
+        "u": "velocità nella pellicola, verso l’esterno",
+        "z": "altezza sopra il fondo",
+        "H": "profondità dell’acqua fuori",
+        "R": "raggio dell’anello",
+        "Fr": "numero di Froude, Fr₁ prima del risalto",
+        "ubar": "velocità media della pellicola",
+        "h12": "profondità prima e dopo il risalto",
+        "RST": "lunghezza da portata, densità, viscosità e tensione superficiale",
+        "Qstar": "portata rispetto a quella da cui conta la gravità",
+        "w": "velocità nella pellicola, verso l’alto",
+        "f": "profilo della pellicola: velocità rispetto a quella in superficie",
+        "lambda": "costante di separazione"
+      }
+    },
+    "checks": {
+      "cases": {
+        "jump": {
+          "jet": {
+            "title": "Il getto in basso: 2,68 mm di raggio",
+            "setting": "Il rubinetto della pagina: 3 L/min da un’apertura di 4 mm di raggio, 20 cm sopra la lastra; acqua.",
+            "reads": "Bush e Aristoff: Bernoulli e la conservazione della portata, Q = πR_N²U₀ = πa²U, danno U/U₀ = [1 + 2gZ/U₀² + 2σ/(ρU₀²)(1/R_N − 1/a)]^(1/2) e a/R_N la stessa parentesi alla −1/4; i raggi misurati concordavano entro l’errore di misura. L’acqua secondo Bhagat e colleghi: 1000 kg/m³, 72 mN/m.",
+            "why": "Verifica il getto con cui calcola la pagina: lascia il rubinetto a 0,995 m/s e arriva a 2,21 m/s; a ricalcolato a mano finché resta fermo: 2,68 mm."
+          },
+          "boundary": {
+            "title": "Strato limite attraverso la pellicola: 22,42 mm",
+            "setting": "Il rubinetto della pagina, acqua.",
+            "reads": "De Cock e colleghi: r₀ è dove lo strato limite porta tutta la portata in ingresso, r₀ = 0,3155·(QR²/ν)^(1/3). Bush e Aristoff: lo strato limite raggiunge la superficie in r_v = 0,315·a·Re^(1/3).",
+            "why": "Verifica dove la pagina passa dalla pellicola vicino al getto a quella più fuori: 0,3155 · (5·10⁻⁵ m³/s · (2,68 mm)² / 1,002·10⁻⁶ m²/s)^(1/3) = 22,42 mm, con Re = 18 600. La pagina calcola il fattore da c = 1,402, 0,31556; la fonte stampa quattro cifre, è ammesso 5·10⁻⁴. Bush e Aristoff scrivono «Re = Qa/ν»; si intende Q/(aν): solo così 0,315·a·Re^(1/3) è una lunghezza e uguale alla formula di De Cock."
+          },
+          "watson": {
+            "title": "Watson, una parete di 6 mm: 4,16 cm",
+            "setting": "Il rubinetto della pagina, acqua, una parete di 6 mm intorno alla lastra; senza tensione superficiale (Bo → ∞).",
+            "reads": "Bush e Aristoff: per r > r_v la velocità in superficie è minore di quella del getto, e il raggio segue da (R_j g H² a²/Q²)(1 + 2/Bo) + a²/(2π² R_j H) = 0,01676·[(R_j/a)³ Re⁻¹ + 0,1826]⁻¹; senza il termine in Bo è l’equazione di Watson. Presuppone H/h ≫ 1 e un flusso uniforme dopo il risalto. Nel loro esperimento una parete regolabile fissa la profondità.",
+            "why": "Verifica l’anello senza tensione superficiale, risolto a mano dall’equazione della fonte per bisezione: 4,16 cm. La fonte stampa le sue costanti a quattro cifre, la pagina le calcola da c = 1,402; è ammesso 10⁻³."
+          },
+          "curvature": {
+            "title": "Con il tiro della tensione superficiale: 5,49 cm",
+            "setting": "Il rubinetto della pagina, acqua, bordo aperto: 3,83 mm di profondità.",
+            "reads": "Bush e Aristoff: a un risalto improvviso di altezza H la tensione superficiale tira l’anello con F_c = −2πσH; Bo = ρgR_jH/σ è il numero di Bond del risalto. Bhagat e colleghi: dietro il risalto l’acqua è profonda √(2γ/(ρg)); Mohajer e Li hanno misurato 3,83 mm per l’acqua.",
+            "why": "Verifica l’anello della pagina con l’equazione della fonte con il termine in Bo, risolta a mano per bisezione: 5,49 cm invece di 5,60 cm senza di esso, perché 2/Bo aggiunge il 7 % alla pressione."
+          },
+          "belanger": {
+            "title": "Bélanger all’anello: 10,94 volte più profonda",
+            "setting": "Il rubinetto della pagina, acqua, bordo aperto.",
+            "reads": "Wikipedia: il numero di Froude del flusso prima del risalto è Fr₁ = v₁/√(gh₁); con esso l’equazione di Bélanger è h₂/h₁ = (√(1 + 8Fr₁²) − 1)/2. De Cock e colleghi: la pellicola è spessa h = 2π²ν(r³ + l³)/(3√3Qr), con l = 0,5673·(QR²/ν)^(1/3).",
+            "why": "Verifica il rapporto di Bélanger che mostra la pagina: all’anello a 5,49 cm la pellicola è spessa 0,320 mm e scorre in media a 45,3 cm/s, Fr₁ = 8,08, e Bélanger dà 10,94. L’acqua è 12,0 volte più profonda: la pellicola porta più slancio di quanto dica la sua media.",
+            "step": "Bélanger vale per un canale con flusso uniforme. La pagina prende come v₁ la velocità media della pellicola all’anello, Q/(2πR_j h₁), con h₁ dalla pellicola di Watson."
+          },
+          "puddle": {
+            "title": "Bhagat e colleghi: 5,51 cm",
+            "setting": "Il rubinetto della pagina, acqua, bordo aperto.",
+            "reads": "Bhagat, Wilson e Linden (2020): R = 0,2705·R_ST·(√(Q*⁻² + 2Q*⁻¹) − Q*⁻¹)^(1/4) con R_ST = Q^(3/4)ρ^(1/4)/(ν^(1/4)γ^(1/4)), Q* = Q/(5,78·Q_c) e Q_c = γ²/(νρ²g). Bhagat e colleghi (2018): il risalto si forma dove tensione superficiale e attrito bilanciano lo slancio della pellicola, e la gravità non ha alcun ruolo; le loro misure stanno a R/R₀ ≈ 0,289 ± 0,015. Duchesne e Limat (2022): se la profondità fuori è fissata dalla tensione superficiale, la condizione al risalto porta di nuovo esattamente a questa legge.",
+            "why": "Confronta due teorie, non una formula due volte: la formula di Bhagat e colleghi dà 5,51 cm, il bilancio di Watson con la profondità di un bordo aperto 5,49 cm. È ammesso il 5 %, la dispersione delle misure del 2018 attorno al loro 0,289."
+          }
+        }
+      },
+      "symbols": {
+        "jump_U": "velocità del getto in basso e al rubinetto",
+        "jump_a": "raggio del getto in basso e dell’apertura del rubinetto",
+        "jump_Z": "altezza del rubinetto sopra la lastra",
+        "jump_sigma": "tensione superficiale",
+        "jump_rho": "densità del liquido",
+        "jump_Q": "portata",
+        "jump_r0": "dove lo strato limite raggiunge la superficie",
+        "jump_Rjet": "raggio del getto sulla lastra",
+        "jump_nu": "viscosità cinematica",
+        "jump_Re": "numero di Reynolds del getto",
+        "jump_Rj": "raggio del risalto",
+        "jump_H": "profondità dopo il risalto",
+        "jump_Bo": "numero di Bond del risalto",
+        "jump_h12": "profondità prima e dopo il risalto",
+        "jump_Fr": "numero di Froude prima del risalto",
+        "jump_v1": "velocità media prima del risalto",
+        "jump_l": "lunghezza dalla soluzione di Watson",
+        "jump_Rbhagat": "raggio del risalto secondo Bhagat e colleghi",
+        "jump_RST": "lunghezza da portata, densità, viscosità e tensione superficiale",
+        "jump_Qstar": "portata rispetto a Q_c",
+        "jump_Qc": "portata da cui conta la gravità",
+        "jump_gamma": "tensione superficiale"
+      }
+    }
+  }
+}

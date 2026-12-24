@@ -3,7 +3,7 @@
  * crossing wires under glass, what a finger takes from each crossing, and the place read back.
  *
  * The page asks this port, never a route. It is held to the engine by `simulate.test.ts` over
- * `engine-cases.json`; the physics and its sources are explained there, not here.
+ * `simulate/cases`; the physics and its sources are explained there, not here.
  */
 
 import { uniforms } from "./wander";

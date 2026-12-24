@@ -1,0 +1,231 @@
+{
+  "experiments": {
+    "whisper": {
+      "at": {
+        "dishes": "Zwei grosse Schalen, jede 1.6 m breit, stehen sich im Freien gegenüber, 40 m voneinander entfernt. Vor der Mitte jeder Schale markiert ein Ring ihren Brennpunkt.",
+        "whisper": "Flüstern Sie in die eine Schale, den Mund am Ring. Wer an der anderen das Ohr an den Ring hält, versteht jedes Wort; ohne die Schalen hörte man auf diese Entfernung nichts. Gehen Sie mit dem Mund ein paar Zentimeter vom Ring weg, und das Flüstern wird viel leiser."
+      },
+      "view": "Die beiden Schalen im Schnitt durch ihre Achse, links mit dem Mund, rechts mit dem Ohr, dazwischen die Strahlen; der Mund lässt sich ziehen",
+      "mouth": "Mund",
+      "mouth_at": "{{aside}} cm seitlich, {{forward}} cm vor dem Brennpunkt",
+      "play": {
+        "title": "In die Schale flüstern",
+        "hint": "Ziehen Sie den Mund an den Ring der linken Schale und wieder weg, wählen Sie ein Geräusch und den Abstand. Was misst das Ohr rechts?",
+        "sound": "Geräusch",
+        "sounds": {
+          "whisper": "Flüstern",
+          "speech": "Sprechen",
+          "hum": "Summen"
+        },
+        "sound_is": "{{hz}} Hz, {{level}} dB in 1 m vor dem Mund, Wellenlänge {{wave}} cm.",
+        "distance": "Abstand der Brennpunkte",
+        "distance_hint": "Vom Mund zum Ohr, beide im Brennpunkt. Die Seite beginnt mit 40 m.",
+        "dishes": "Schalen aufgestellt",
+        "dishes_hint": "Ohne die Schalen kommt nur an, was durch die offene Luft geht.",
+        "aside": "Mund seitlich",
+        "aside_hint": "Wie weit der Mund neben dem Brennpunkt steht, quer zur Achse. Sie können ihn auch in der Zeichnung ziehen oder mit den Pfeiltasten schieben.",
+        "forward": "Mund vor und zurück",
+        "forward_hint": "Wie weit der Mund vor dem Brennpunkt steht, zur fernen Schale hin; negativ heisst dahinter, zur eigenen Schale hin.",
+        "sound_hint": "Spielt einen reinen Ton in der Höhe des Geräuschs, so laut, wie er beim fernen Ohr ankommt.",
+        "volume": "Lautstärke",
+        "caption": "Die beiden Schalen im Schnitt, jede massstäblich; die Strecke dazwischen ist verkürzt. Die Strahlen vom Mund sind farbig, wenn die ferne Schale sie zum Ohr spiegelt, und grau, wenn sie sie verfehlen. Das helle Band zeigt, wie weit der Schall wirklich auseinanderläuft. Die gestrichelten Ringe markieren die Brennpunkte.",
+        "mouth_label": "Mund",
+        "ear_label": "Ohr",
+        "shortened": "verkürzt",
+        "status_on": "Am fernen Ohr mit den Schalen: realistisch {{real}} dB, ideal {{ideal}} dB; ohne sie {{real_open}} dB.",
+        "status_off": "Ohne die Schalen: {{real_open}} dB am fernen Ohr, ohne die Dämpfung der Luft {{ideal_open}} dB.",
+        "below": "Ohne die Schalen liegt das unter der Hörschwelle von 0 dB.",
+        "missed": "Kein Strahl trifft die ferne Schale – die Wellen aber laufen auseinander, und ein Teil kommt doch an.",
+        "verdict": "Das Flüstern kommt lauter an: realistisch mit {{whisper}} dB, ideal mit {{whisper_ideal}} dB; das Summen nur mit {{hum}} dB, ideal mit {{hum_ideal}} dB – obwohl das Flüstern am Mund {{quieter}} dB leiser ist. Jede Schale gewinnt beim Flüstern ideal {{gain_whisper}} dB, beim Summen {{gain_hum}} dB."
+      },
+      "figures": {
+        "with": "Mit Schalen, ideal",
+        "open": "Ohne Schalen, ideal",
+        "real_with": "Mit Schalen, realistisch",
+        "real_open": "Ohne Schalen, realistisch",
+        "aim": "Verlust, weil der Mund neben dem Brennpunkt steht",
+        "caught": "Strahlen an der fernen Schale",
+        "losses": "Was die realistische Schätzung abzieht",
+        "loss_point": "Mund und Ohr als Punkt: Wirkungsgrad {{point}} statt {{ideal}}, beide Schalen",
+        "loss_ear": "Ohr 2 cm neben dem Brennpunkt",
+        "loss_air": "Dämpfung der Luft bei 20 °C und 50 % Feuchte"
+      },
+      "meter": {
+        "real_with": "Realistisch, mit Schalen",
+        "real_open": "Realistisch, ohne",
+        "ideal_with": "Ideal, mit Schalen",
+        "ideal_open": "Ideal, ohne",
+        "view": "Pegel am fernen Ohr: realistisch {{real_with}} mit Schalen und {{real_open}} ohne, ideal {{ideal_with}} mit Schalen und {{ideal_open}} ohne"
+      },
+      "change": {
+        "title": "Die Schalen ändern",
+        "hint": "Breiter, tiefer, besser gebaut.",
+        "diameter": "Durchmesser",
+        "diameter_hint": "Eine doppelt so breite Schale gewinnt das Vierfache, 6 dB.",
+        "depth": "Tiefe",
+        "depth_hint": "Vom Scheitel zur Ebene des Rands. Eine tiefere Schale hat ihren Brennpunkt näher am Scheitel. Erlaubt ist ein Sechzehntel bis ein Viertel der Breite.",
+        "efficiency": "Wirkungsgrad der Öffnung",
+        "efficiency_hint": "Welchen Teil ihrer Fläche eine Schale wirklich nutzt. Bei Parabolantennen sind 0.55 bis 0.70 üblich; die Seite nimmt 0.55. Ein Mund schickt viel Schall an der Schale vorbei.",
+        "focal": "Brennweite",
+        "gain": "Gewinn je Schale beim Flüstern, ideal",
+        "rayleigh": "Strahl so breit wie die Schale bis",
+        "far": "Friis' Formel gilt ab",
+        "point": "Wirkungsgrad für Mund und Ohr als Punkt",
+        "real_gain": "Gewinn der fernen Schale beim Flüstern, realistisch"
+      },
+      "model": {
+        "intro": "Jede Schale ist ein Paraboloid, im Schnitt durch ihre Achse eine Parabel. Ihre Breite D und ihre Tiefe s geben den Brennpunkt: Bei den Schalen der Seite, 1.6 m breit und 32 cm tief, liegt er 50 cm vor dem Scheitel, 18 cm vor der Ebene des Rands.",
+        "focus": "Die Schale im Schnitt, vom Scheitel aus gemessen, und ihre Brennweite aus Breite und Tiefe.",
+        "reflection": "An der Schale wird ein Strahl gespiegelt wie an einem ebenen Spiegel, der sie dort berührt. Bei einer Parabel verlässt so jeder Strahl aus dem Brennpunkt die Schale parallel zur Achse, und die ferne Schale spiegelt die parallelen Strahlen wieder in ihren Brennpunkt.",
+        "waves": "Nach den Strahlen allein wäre der ferne Brennpunkt ein Punkt, der alles hört. Schall ist aber eine Welle: Eine Schale sammelt, was auf ihre Öffnung fällt, in einen Fleck von etwa einer Wellenlänge. Wie viel sie gegenüber einem Ohr in der offenen Luft gewinnt, gibt die Formel für Parabolantennen; die Seite wendet sie auf Schall an.",
+        "gain": "Der Gewinn einer Schale: das Quadrat ihrer Breite, in Wellenlängen gemessen, mal π², mal den Wirkungsgrad ihrer Öffnung.",
+        "gain_numbers": "Mit e = 0.55 gewinnt eine Schale der Seite beim Flüstern, 4000 Hz mit 8.6 cm langen Wellen, das 1890-Fache, 32.8 dB. Beim Sprechen, 500 Hz und 68.6 cm, das 29.5-Fache, 14.7 dB. Beim Summen, 100 Hz mit 3.43 m langen Wellen, länger als die Schale breit ist, fast nichts: 0.7 dB.",
+        "friis": "Friis' Formel gibt, welcher Teil des Schalls aus dem Mund beim Ohr ankommt, die Schalen als Sender und Empfänger. Mit G = 1 ist es die offene Luft, Mund und Ohr allein; das Verhältnis der beiden ist G·G.",
+        "level_numbers": "Auf 40 m kommt das Flüstern, 30 dB in 1 m vor dem Mund, ohne die Schalen mit −2.0 dB an, unter der Hörschwelle; mit den Schalen mit 63.5 dB, 65.5 dB mehr. Das Sprechen, 55 dB in 1 m, kommt mit 52.4 dB statt 23.0 dB an, das Summen, ebenso laut, mit 24.4 dB statt 23.0 dB.",
+        "near": "Nahe bei den Schalen bleibt der Strahl so breit wie die Schale. Dort würde Friis' Formel dem Ohr mehr Schall bringen, als der Strahl trägt; die Seite nimmt stattdessen, was er trägt: Das Ohr erhält höchstens den Anteil e² des Schalls aus dem Mund.",
+        "near_numbers": "Friis' Formel gilt ab 2D²/λ: beim Flüstern ab 59.7 m, beim Sprechen schon ab 7.5 m. Bis A/λ, beim Flüstern 23.4 m, bleibt der Strahl so breit wie die Schale; näher kommt das Flüstern immer mit 68.1 dB an, wie nah auch immer. Dazwischen rechnet die Seite mit Friis' Formel.",
+        "open": "In der offenen Luft verteilt sich der Schall auf eine Kugel: im doppelten Abstand ein Viertel der Leistung, 6 dB weniger. Mit den Schalen fällt der Pegel weiter weg ebenso, 6 dB bei jedem doppelten Abstand: Auf 80 m kommt das Flüstern noch mit 57.5 dB an.",
+        "real": "Das ist die ideale Schätzung. Für eine realistische zieht die Seite drei benannte Verluste ab. Erstens sind Mund und Ohr keine Antennen: Die Seite nimmt beide als Punkt, der in alle Richtungen gleich sendet oder hört. Ein Teil des Schalls geht dann am Rand der Schale vorbei, und die Öffnung ist zum Rand hin schwächer beleuchtet. Zweitens hält kein Kopf das Ohr genau in den Brennpunkt, und die Schalen sind nie genau aufeinander ausgerichtet: Die Seite nimmt an, das Ohr sei 2 cm daneben; das kostet bei der fernen Schale so viel wie 2 cm beim Mund an der nahen. Drittens dämpft die Luft, nach ISO 9613-1, an einem angenommenen Tag mit 20 °C und 50 % Feuchte.",
+        "point": "Der Wirkungsgrad einer Schale mit einem Punkt im Brennpunkt: der Anteil der Kugel, den die Schale fasst, U/(1 + U), mal wie gleichmässig die Öffnung beleuchtet ist. Er hängt nur von der Form ab: 0.38 für die Schalen der Seite, 0.48 für die tiefste, die die Seite erlaubt.",
+        "real_level": "Der realistische Pegel: die offene Luft, weniger die Dämpfung der Luft, mehr den Gewinn beider Schalen mit e_P statt e, die ferne um das Ohr 2 cm neben dem Brennpunkt verkleinert. Nahe bei den Schalen gilt die Grenze des Strahls auch hier, mit e_P.",
+        "real_numbers": "Für das Flüstern auf 40 m kostet der Punkt statt der Antenne 3.2 dB, das Ohr 2 cm neben dem Brennpunkt 3.3 dB und die Luft, mit 0.030 dB pro Meter, 1.2 dB: Es kommt realistisch mit 55.8 dB an statt ideal mit 63.5 dB, ohne die Schalen mit −3.2 dB. Das Sprechen kommt realistisch mit 49.0 dB an, das Summen mit 22.9 dB, so laut wie ohne die Schalen: Für seine langen Wellen tun die Schalen realistisch nichts. Die Antwort bleibt: Das Flüstern kommt 33 dB lauter an als das Summen.",
+        "practice": "Ein Lehrbuch der Tonaufnahme verspricht einer Parabolschale von 1 m Durchmesser über 1 kHz etwa 15 dB. Die realistische Schätzung gibt einer solchen Schale bei 1 kHz 14.9 dB, darüber aber mehr, bei 4 kHz 23.8 dB. Echte Schalen bleiben dort womöglich darunter: Auch die realistische Zahl ist eher zu hoch als zu tief."
+      },
+      "symbols": {
+        "e_p": "Wirkungsgrad der Schale für einen Punkt im Brennpunkt, der in alle Richtungen gleich sendet oder hört",
+        "u_ratio": "Mass für die Tiefe der Schale: Radius durch doppelte Brennweite, im Quadrat",
+        "l_real": "Realistischer Pegel am fernen Ohr",
+        "alpha": "Dämpfung der Luft nach ISO 9613-1, bei 20 °C und 50 % Feuchte",
+        "eta_mouth": "Anteil, den der Mund neben dem Brennpunkt noch zur fernen Schale schickt",
+        "eta_ear": "Dasselbe für das Ohr 2 cm neben dem fernen Brennpunkt",
+        "g0": "Gewinn einer gleichmässig beleuchteten Öffnung, (πD/λ)²",
+        "x": "Abstand vom Scheitel, entlang der Achse",
+        "y": "Abstand von der Achse",
+        "f": "Brennweite",
+        "d_dish": "Durchmesser der Schale",
+        "s": "Tiefe der Schale, vom Scheitel zur Ebene des Rands",
+        "u": "Richtung des einfallenden Strahls",
+        "u_out": "Richtung des gespiegelten Strahls",
+        "n": "Senkrechte auf die Schale am Auftreffpunkt",
+        "g": "Gewinn einer Schale gegenüber der offenen Luft",
+        "e": "Wirkungsgrad der Öffnung",
+        "lambda": "Wellenlänge",
+        "c": "Schallgeschwindigkeit, 343 m/s",
+        "nu": "Frequenz des Geräuschs",
+        "share": "Anteil der Leistung aus dem Mund, der beim Ohr ankommt",
+        "g_tr": "Gewinn der sendenden und der empfangenden Schale",
+        "d": "Abstand vom Mund zum Ohr",
+        "delta_l": "Wie viel lauter die Schalen es machen",
+        "a": "Fläche der Öffnung, πD²/4",
+        "rayleigh": "Bis hier bleibt der Strahl so breit wie die Schale",
+        "l_d": "Pegel im Abstand d",
+        "l_1": "Pegel in 1 m vor dem Mund",
+        "eta": "Anteil der Stärke des Strahls, der noch zur fernen Schale geht",
+        "q": "Punkt der Schale",
+        "w": "Gewicht des Punkts: sein Abstand von der Achse, für die Fläche seines Rings",
+        "delta": "Umweg über Q, gegenüber dem Weg aus dem Brennpunkt",
+        "mq": "Weg vom Mund M zum Punkt Q",
+        "x_q": "Lage von Q entlang der Achse, vom Brennpunkt aus",
+        "k": "Wellenzahl"
+      },
+      "computed": {
+        "system": "Die Seite braucht keine Zeitschleife: Strahlen, Pegel und das Zielen sind geschlossene Formeln und eine Summe, gerechnet in Ihrem Browser mit denselben Formeln wie im Rechenkern der Seite.",
+        "rays": "Die Strahlen: im Schnitt durch die Achse, vom Mund aus gleichmässig über die Winkel zur nahen Schale verteilt. Ein Strahl läuft geradeaus, bis er eine Schale trifft – wo eine Gerade die Parabel schneidet, eine quadratische Gleichung –, und wird dort gespiegelt; nach der fernen Schale läuft er zum Ohr, oder er verfehlt sie.",
+        "aim": "Und wenn der Mund neben dem Brennpunkt steht? Dann sind die Wege vom Mund über die Schale bis zu einer Ebene quer zur Achse nicht mehr alle gleich lang, und die Wellen kommen nicht mehr im Gleichtakt bei der fernen Schale an. Die Seite summiert die Wellen über die Öffnung der Schale, 32 Ringe mal 32 Speichen, die Öffnung gleichmässig ausgeleuchtet.",
+        "aim_reads": "Der Anteil der Stärke, den der Strahl noch zur fernen Schale schickt: 1 im Brennpunkt, wo alle Umwege null sind. Er verkleinert den Gewinn der nahen Schale; die ferne sammelt weiter.",
+        "spot": "Beim Flüstern sinkt η 1.9 cm neben dem Brennpunkt auf die Hälfte und 4.3 cm daneben fast auf nichts, −33 dB: Der Fleck ist etwa eine Wellenlänge breit. Beim Sprechen sinkt η erst 15.5 cm daneben auf die Hälfte, beim Summen 25 cm daneben nur um 0.3 dB. Steht der Mund weit daneben, sammelt die ferne Schale noch, was direkt durch die Luft zu ihr kommt: Die Schalen machen es nie leiser als die offene Luft.",
+        "drawing": "Die Zeichnung: Die Strecke zwischen den Schalen ist verkürzt, die Schalen sind massstäblich. Die Strahlen zeigen, wohin unendlich kurze Wellen gingen. Auf 40 m verfehlt schon 1 cm neben dem Brennpunkt die Hälfte der Strahlen die ferne Schale, beim Flüstern sinkt der Pegel dabei aber nur um 0.8 dB: Die Wellen laufen auseinander. Das helle Band zeigt, wie weit, mit der Halbwertsbreite λ/D des Strahls einer gleichmässig ausgeleuchteten Parabolantenne; es ist gezeichnet, nicht gerechnet.",
+        "sound": "Der Ton: ein reiner Sinuston in der Höhe des Geräuschs, so laut wie der realistische Pegel beim fernen Ohr. 70 dB spielen mit voller Lautstärke, je 20 dB weniger mit einem Zehntel des Ausschlags, unter 0 dB nichts. Ein Flüstern ist in Wahrheit ein Rauschen über mehrere Kilohertz.",
+        "left_out": "Weggelassen, auch in der realistischen Schätzung: der Boden und jedes andere Echo – die Schalen stehen im leeren Raum; der Schatten des Kopfs über einen Teil des gesammelten Schalls, über das Ohr neben dem Brennpunkt hinaus; Fehler in der Form der Schalen; dass ein Mund mehr nach vorn schickt als zur Seite; dass Sprache nicht ein einziger Ton ist; die Schwankungen des Pegels nahe einer Schale, die die Seite glättet; wie laut ein Pegel klingt, was von der Tonhöhe abhängt. Die 2 cm für das Ohr und das Wetter sind Annahmen, keine Messungen."
+      },
+      "sweet": {
+        "trick": "Der Trick: Eine Schale gewinnt mit dem Quadrat ihrer Breite, in Wellenlängen gemessen. Ein Flüstern ist ein Zischen mit kurzen Wellen, ein paar Zentimeter lang; ein Summen hat Wellen, die länger sind, als die Schale breit ist. Darum trägt die Strecke das leise Flüstern und nicht das laute Summen.",
+        "numbers": "Achtmal so hoch, 64-mal so viel Gewinn je Schale. Das Flüstern, am Mund 25 dB leiser als das Summen, kommt auf 40 m ideal 39 dB lauter an, realistisch 33 dB.",
+        "spot": "Der Preis ist ein Fleck, der nur eine Wellenlänge breit ist: Beim Flüstern muss der Mund auf ein, zwei Zentimeter genau am Brennpunkt sein. Dem Summen ist es gleich, wo der Mund steht – es gewinnt ja auch nichts."
+      },
+      "chart": {
+        "lift": "Gewinn gegenüber offener Luft",
+        "ideal": "Ideal",
+        "real": "Realistisch",
+        "friis": "Friis' Formel allein",
+        "pitch": "Frequenz",
+        "caption": "Wie viel lauter die beiden Schalen es auf {{distance}} m machen, über der Frequenz, der Mund im Brennpunkt: ideal und realistisch, mit einem Punkt für Mund und Ohr und dem Ohr 2 cm neben dem Brennpunkt. Gestrichelt Friis' Formel: Wo der Strahl so breit wie die Schale bleibt, liegt sie über der idealen Linie.",
+        "level": "Pegel am fernen Ohr",
+        "aside": "Mund neben dem Brennpunkt",
+        "whisper_ideal": "Flüstern, ideal",
+        "aside_caption": "Der realistische Pegel am fernen Ohr, wenn der Mund quer zur Achse neben den Brennpunkt rückt, für jedes Geräusch beim eingestellten Abstand; gestrichelt das Flüstern, ideal."
+      }
+    },
+    "checks": {
+      "cases": {
+        "whisper": {
+          "parallel": {
+            "title": "Vom Brennpunkt parallel zur Achse",
+            "setting": "Die Schalen der Seite; ein Strahl aus dem Brennpunkt der nahen Schale, 40° neben der Richtung zu ihrem Scheitel.",
+            "reads": "Eine Kugelwelle aus einer Punktquelle im Brennpunkt wird zu einer ebenen Welle gespiegelt, die als paralleles Bündel entlang der Achse läuft.",
+            "why": "Prüft die Spiegelung an der nahen Schale, wie die Seite sie zeichnet: Der Strahl trifft die Schale 36 cm neben der Achse und läuft danach parallel zu ihr, bis auf Rundungsfehler."
+          },
+          "focus": {
+            "title": "Die ferne Schale sammelt im Brennpunkt",
+            "setting": "Die Schalen der Seite; ein Strahl parallel zur Achse, 48 cm neben ihr, auf die ferne Schale zu.",
+            "reads": "Jeder Strahl parallel zur Achse der Schale wird in einen Punkt gespiegelt, den Brennpunkt. Seine Lage geben Radius und Tiefe der Schale: 4FD = R², F die Brennweite, D die Tiefe vom Scheitel zur Ebene des Rands, R der Radius.",
+            "why": "Prüft, wo der Strahl nach der fernen Schale die Achse kreuzt: 50 cm vor ihrem Scheitel, aus dem Radius von 80 cm und der Tiefe von 32 cm. Dort hält der Zuhörer das Ohr hin."
+          },
+          "gain": {
+            "title": "Der Gewinn einer Schale",
+            "setting": "Die Schalen der Seite, 1.6 m breit, mit dem Wirkungsgrad 0.55; das Flüstern mit 4000 Hz.",
+            "reads": "Der Gewinn einer Parabolantenne ist G = (πd/λ)²·e_A, d ihr Durchmesser, λ die Wellenlänge, e_A der Wirkungsgrad ihrer Öffnung; üblich sind 0.55 bis 0.70.",
+            "why": "Prüft den Gewinn, den die Seite für eine Schale nennt: 32.76 dB, das 1890-Fache, bei 8.6 cm langen Wellen, 343 m/s geteilt durch 4000 Hz. Die Quelle spricht von Radiowellen; die Seite wendet die Formel auf Schall an."
+          },
+          "level": {
+            "title": "Wie viel lauter mit den Schalen",
+            "setting": "Die Schalen der Seite, 40 m auseinander; Sprechen mit 500 Hz, der Mund im Brennpunkt.",
+            "reads": "Friis' Formel gibt den Anteil der Leistung, der beim Empfänger ankommt: P_r/P_t = G_t·G_r·(λ/(4πd))², sofern der Abstand mindestens 2a²/λ beträgt, a die grösste Abmessung der Antennen.",
+            "why": "Prüft den Unterschied der beiden Pegel, die die Seite am fernen Ohr anzeigt: 29.41 dB. Beim Sprechen gilt Friis' Formel ab 7.5 m; die 40 m liegen weit darüber.",
+            "step": "Zweimal Friis' Formel über denselben Abstand: mit den Schalen G_t = G_r = G = 29.5, ohne sie, Mund und Ohr allein, G = 1. Der Faktor (λ/(4πd))² kürzt sich weg; das Verhältnis ist G·G, in Dezibel 10·log₁₀(G·G)."
+          },
+          "open_air": {
+            "title": "Doppelter Abstand: 6 dB weniger, und die Luft dämpft",
+            "setting": "Das Flüstern ohne Schalen, einmal 20 m und einmal 40 m entfernt, an einem Tag mit 20 °C und 50 % Feuchte.",
+            "reads": "Der Schalldruck einer Kugelwelle aus einer Punktquelle sinkt auf die Hälfte, wenn sich der Abstand verdoppelt; in Dezibel sind das 6.02 dB. Dazu dämpft die Luft nach ISO 9613-1 um a·d, a aus der Frequenz, der Temperatur, der Feuchte und dem Luftdruck.",
+            "why": "Prüft den realistischen Pegel ohne Schalen, den die Seite aus dem Pegel in 1 m rechnet: auf 40 m 6.61 dB weniger als auf 20 m, 6.02 dB aus dem Abstand und 0.59 dB aus der Luft auf den 20 m dazwischen, 0.030 dB pro Meter bei 4000 Hz."
+          },
+          "practice": {
+            "title": "Was eine Schale in der Praxis bringt",
+            "setting": "Eine Schale von 1 m Durchmesser, so geformt wie die der Seite, 20 cm tief; ein Ton von 1000 Hz, das Ohr 2 cm neben dem Brennpunkt.",
+            "reads": "Eine typische Parabolschale von 1 m Durchmesser richtet Schallwellen, die länger als 30 cm sind, also unter 1 kHz, kaum aus; für höhere Frequenzen ist ein Gewinn von etwa 15 dB zu erwarten.",
+            "why": "Prüft die realistische Schätzung, wo eine Quelle eine Zahl nennt: Die Seite gibt einer solchen Schale bei 1 kHz 14.9 dB. Darüber steigt ihr Gewinn weiter, auf 20.3 dB bei 2 kHz und 23.8 dB bei 4 kHz, während die Quelle bei etwa 15 dB bleibt: Bei der Tonhöhe des Flüsterns ist auch die realistische Zahl wohl eher zu hoch.",
+            "step": "Die Quelle, ein Lehrbuch der Tonaufnahme, spricht von einem Mikrofon im Brennpunkt; die Seite setzt das Ohr an seine Stelle. Ihr Gewinn ist der Wirkungsgrad eines Punkts, e_P = 0.38 für diese Form, mal (πD/λ)², mal was das Ohr 2 cm neben dem Brennpunkt kostet. Erlaubt ist ein Zehntel, 1.5 dB, weil die Quelle «etwa» sagt."
+          }
+        }
+      },
+      "symbols": {
+        "whisper_xy": "Punkt der Parabel, x entlang der Achse vom Scheitel aus",
+        "whisper_f": "Brennweite",
+        "whisper_focus": "Brennpunkt",
+        "whisper_tilt": "Winkel des gespiegelten Strahls gegen die Achse",
+        "whisper_F": "Brennweite",
+        "whisper_depth": "Tiefe der Schale, vom Scheitel zur Ebene des Rands",
+        "whisper_R": "Radius der Schale",
+        "whisper_G": "Gewinn der Schale gegenüber einem Strahler, der in alle Richtungen gleich sendet",
+        "whisper_d": "Durchmesser der Schale",
+        "whisper_lambda": "Wellenlänge",
+        "whisper_eA": "Wirkungsgrad der Öffnung",
+        "whisper_c": "Schallgeschwindigkeit",
+        "whisper_nu": "Frequenz",
+        "whisper_share": "Anteil der gesendeten Leistung, der beim Empfänger ankommt",
+        "whisper_Gtr": "Gewinn des Senders und des Empfängers",
+        "whisper_dist": "Abstand zwischen Sender und Empfänger",
+        "whisper_dL": "Unterschied der Pegel",
+        "whisper_I": "Intensität des Schalls",
+        "whisper_alpha": "Dämpfung der Luft",
+        "whisper_pressure": "Luftdruck und Bezugsdruck, 101.325 kPa",
+        "whisper_temperature": "Temperatur der Luft und Bezugstemperatur, 293.15 K",
+        "whisper_relax": "Relaxationsfrequenzen von Sauerstoff und Stickstoff, aus Temperatur, Feuchte und Druck",
+        "whisper_Greal": "Realistischer Gewinn der Schale",
+        "whisper_eP": "Wirkungsgrad für einen Punkt im Brennpunkt",
+        "whisper_etaO": "Anteil, der mit dem Ohr 2 cm neben dem Brennpunkt bleibt"
+      }
+    }
+  }
+}

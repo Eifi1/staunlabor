@@ -1,0 +1,146 @@
+{
+  "experiments": {
+    "snake": {
+      "at": {
+        "row": "Soixante dés, lancés et posés en une longue rangée : un serpent. Partez de l’un des six premiers, lisez ses points et avancez d’autant de dés. Lisez les points là où vous êtes et avancez encore, jusqu’à ce que le pas suivant dépasse la fin : c’est votre dernier dé.",
+        "other": "Quelqu’un d’autre part d’un autre des six premiers et compte de la même façon. Presque toujours, il finit sur votre dernier dé.",
+        "trick": "Ainsi, un magicien peut nommer votre dernier dé sans savoir d’où vous êtes parti : il compte lui-même à partir du premier dé."
+      },
+      "view": "La rangée de dés posée en serpent, de la tête en haut à gauche, chaque dé avec ses points ; les sauts des chemins en arcs, le dernier dé de chaque chemin cerclé, le dé où tous les chemins se rejoignent mis en évidence",
+      "play": {
+        "title": "Lancer et compter",
+        "hint": "Cochez les dés d’où partent les chemins, parmi les {{count}} premiers, ou cliquez-les dans la rangée ; chaque chemin est tracé saut par saut. « Nouvelle rangée » lance la rangée suivante ; dix, cent ou mille rangées de plus comptent combien de fois les chemins finissent sur le même dé. Les mêmes rangées tombent chaque fois de la même façon.",
+        "starts": "Départ sur le dé",
+        "all": "Les {{count}}",
+        "new": "Nouvelle rangée",
+        "throw": "Lancer {{batch}} rangées",
+        "caption": "Rangée {{row}} de la série : {{dice}} dés depuis la tête en haut à gauche, les départs sur les {{count}} premiers. Arcs : les sauts de chaque chemin ; cerclés : les derniers dés ; mis en évidence : là où tous les chemins se rejoignent. Schématique.",
+        "status_one": "Rangée {{row}} : le chemin parti du dé {{start}} finit sur le dé {{last}}.",
+        "status_met": "Rangée {{row}} : les chemins partis des dés {{starts}} se rejoignent sur le dé {{meet}} et finissent tous sur le dé {{last}}.",
+        "status_apart": "Rangée {{row}} : les chemins partis des dés {{starts}} finissent sur {{count}} dés différents : {{lasts}}.",
+        "expected": "Calculé exactement pour une rangée de cette longueur : la probabilité que les chemins partis des dés cochés finissent sur le même dé, et que ceux partis des {{count}} départs le fassent tous."
+      },
+      "figures": {
+        "rows": "Rangées lancées",
+        "together": "Rangées avec un seul dernier dé",
+        "share": "Part des rangées (%)",
+        "chance": "Probabilité, ces départs (%)",
+        "all": "Probabilité, les {{count}} départs (%)"
+      },
+      "length": {
+        "title": "La longueur de la rangée",
+        "hint": "La probabilité que les chemins finissent sur le même dé, en fonction du nombre de dés de la rangée : depuis les dés cochés, et depuis les {{count}} départs. En tirets : la rangée réglée.",
+        "these": "Dés cochés",
+        "all": "Les {{count}} départs",
+        "dice": "Dés dans la rangée",
+        "value": "Finir sur un seul dé (%)",
+        "now": "cette rangée"
+      },
+      "change": {
+        "title": "Modifier le serpent",
+        "hint": "Allongez ou raccourcissez la rangée, ou prenez d’autres dés. Une rangée plus longue garde ses dés et en reçoit de nouveaux à la queue.",
+        "dice": "Dés dans la rangée",
+        "die": "Dé",
+        "die_option": "d{{sides}}",
+        "status": "Un chemin avance de {{mean}} dés en moyenne ; les chemins partent des {{count}} premiers dés."
+      },
+      "model": {
+        "intro": "Deux chemins qui tombent sur le même dé lisent ensuite les mêmes points : ils continuent ensemble, jusqu’au même dernier dé. Tout ce qui compte, c’est donc qu’ils se rejoignent avant la fin de la rangée.",
+        "step": "Un chemin avance d’autant que montre son dé, en moyenne de la moyenne des faces : 3,5 dés pour un dé à six faces.",
+        "hop": "Jusqu’à ce qu’ils se rejoignent, c’est le chemin de derrière qui fait le saut suivant. Il tombe sur l’un des six dés devant lui, chacun aussi probable que les autres, et le chemin de devant se tient sur l’un d’eux : chacun de ces sauts le rejoint avec la probabilité 1/6, quoi qu’il se soit passé avant.",
+        "landing": "La probabilité qu’un chemin tombe sur un dé donné se stabilise vite à un sur le pas moyen : un chemin tombe sur deux dés sur sept.",
+        "numbers": "Dans une rangée de soixante dés, deux chemins font à eux deux environ 2 · 60/3,5 ≈ 34 sauts, chacun avec sa probabilité de 1/6. Les chemins partis des dés 1 et 5 finissent sur le même dé avec une probabilité de 99,6 %, les six avec 99,1 %. Dans une rangée de vingt, les six n’y parviennent qu’avec 58,8 % ; dans une rangée de trente, avec 83,8 %.",
+        "fade": "Assez loin dans la rangée, chaque dé de plus multiplie la probabilité de rester séparés par le même facteur : 0,908 avec des dés à six faces, elle diminue donc de moitié tous les 7,2 dés."
+      },
+      "symbols": {
+        "step": "pas moyen : de combien de dés un chemin avance en moyenne",
+        "a": "points que montre un dé",
+        "s": "faces du dé",
+        "hop": "probabilité qu’un saut tombe sur le dé de l’autre chemin",
+        "u": "probabilité que le chemin parti du premier dé tombe sur le dé n",
+        "n": "place du dé dans la rangée",
+        "q": "probabilité que les chemins ne finissent pas tous sur le même dé",
+        "N": "dés dans la rangée",
+        "alpha": "taux auquel cette probabilité diminue, par dé",
+        "C": "un facteur fixé par les départs"
+      },
+      "computed": {
+        "system": "Rien ici ne bouge selon une équation différentielle. La page calcule la probabilité exactement, avec une chaîne de Markov sur les écarts entre les chemins (la chaîne à saute-mouton de Lagarias, Rains et Vanderbei) : son état est l’avance de chaque chemin sur le dernier, et le nombre de dés qu’il reste devant celui de tête.",
+        "chain": "Pour deux chemins : le dernier avance de a = 1 … s, chacun avec la probabilité 1/s. Sur le dé de l’autre : ils ne font plus qu’un. En deçà : l’écart diminue. Au-delà : l’autre est maintenant derrière, et celui de tête a moins de dés devant lui ; un saut au-delà de la fin de la rangée laisse les chemins séparés pour de bon, ce que compte le dernier terme.",
+        "q": "probabilité que les deux chemins ne tombent jamais sur le même dé",
+        "d": "écart : de combien de dés le chemin de tête est en avance",
+        "m": "dés qu’il reste devant le chemin de tête",
+        "a": "points du dé sur lequel se tient le dernier chemin",
+        "s": "faces du dé",
+        "many": "Avec plus de chemins, l’état est l’ensemble de leurs écarts : au plus 2⁵ = 32 ensembles pour six départs avec des dés à six faces, 2¹¹ pour douze. Un dé sur lequel aucun chemin ne s’est encore tenu est un lancer neuf et équitable, donc la chaîne est exacte. La probabilité de rester séparés est calculée telle quelle, et non comme un moins la probabilité de se rejoindre : elle garde ainsi ses chiffres là où elle est minuscule.",
+        "random": "Les rangées viennent d’un générateur aléatoire à graine (Mulberry32, sur des nombres entiers de 32 bits). La rangée k de la série est lancée avec la graine plus k, ses dés dans l’ordre. La même graine donne la même rangée dans votre navigateur, dans le moteur de la page et dans ses tests.",
+        "face": "Le i-ème nombre du générateur devient les points du i-ème dé.",
+        "ai": "points du dé i",
+        "ui": "i-ème nombre du générateur aléatoire, de 0 à moins de 1",
+        "check": "Les tests de la page lancent toutes les rangées possibles de quelques dés et comptent, en nombres entiers, combien de fois les chemins finissent ensemble ; ils confrontent la chaîne aux tables de l’article pour des cartes de valeur 1 à 10, et les rangées lancées à la probabilité exacte, à trois erreurs types près. Le calcul se fait dans votre navigateur, avec les mêmes formules que dans le moteur de la page.",
+        "left_out": "Laissé de côté : des dés qui ne tombent pas équitablement ou qui sont posés dans le désordre, et un visiteur qui se trompe en comptant. Et un vrai jeu de cartes, dont les cartes ne sont pas indépendantes les unes des autres comme des dés : pour 52 cartes, l’article trouve une différence de moins d’un pour cent."
+      },
+      "sweet": {
+        "trick": "L’astuce : c’est un tour de cartes, celui de Martin Kruskal. Un spectateur choisit en secret l’une des premières cartes d’un jeu mélangé et avance dans le jeu selon la valeur des cartes ; le magicien compte aussi, à partir de la première carte, et nomme la dernière carte du spectateur. Il a raison parce que les deux chemins se rejoignent presque toujours. Partir de la première carte est son meilleur choix.",
+        "magician": "Le magicien a raison (%)",
+        "landing": "Chemin du dé 1 finissant sur le dernier dé (%)",
+        "factor": "Rester séparés, facteur par dé",
+        "halving": "Diminue de moitié tous les … dés",
+        "cards": "Avec des dés à dix faces, une rangée de 52 tient lieu d’un jeu de 52 cartes de valeur 1 à 10 : le magicien s’y trompe dans 15,1 % des cas, comme l’ont calculé Lagarias, Rains et Vanderbei. Avec des dés à six faces dans une rangée de soixante, il a raison dans 99,7 % des cas : plus les pas sont courts, plus tôt les chemins se rejoignent.",
+        "chart_hint": "La probabilité que le magicien se trompe, en fonction de la longueur de la rangée, en échelle logarithmique, pour chaque dé. Des droites : la probabilité diminue du même facteur à chaque dé, d’autant plus lentement que le dé est grand.",
+        "misses": "Le magicien se trompe",
+        "halves": "Elle diminue de moitié tous les 3,4 dés avec quatre faces, tous les 7,2 avec six, 12,4 avec huit, 19,0 avec dix et 27,0 avec douze : à peu près comme le carré du nombre de faces.",
+        "last": "Et le chemin parti du premier dé ne finit exactement sur le dernier dé de la rangée que deux fois sur sept : en comptant depuis la tête, on dépasse le plus souvent la queue. Coupez la rangée après votre dernier dé et recomptez depuis un autre départ : le compte tombe alors juste à la fin chaque fois que le nouveau chemin rejoint l’ancien – presque toujours."
+      }
+    },
+    "checks": {
+      "cases": {
+        "snake": {
+          "landing": {
+            "title": "Un chemin tombe sur deux dés sur sept",
+            "setting": "Une rangée de soixante dés à six faces ; le chemin parti du premier dé.",
+            "reads": "Un dé montre 3,5 points en moyenne : un chemin avance donc de 3,5 dés par saut et, loin dans la rangée, tombe sur un dé donné avec la probabilité 1/3,5 = 2/7.",
+            "why": "Vérifie la probabilité de la page que le chemin parti du premier dé tombe sur le dernier dé de la rangée : 0,2857142873 au soixantième dé, 5,5 milliardièmes au-dessus de 2/7. Un saut mal compté ou une face oubliée la déplacerait.",
+            "step": "Les sources donnent la moyenne d’un dé, 3,5, et le théorème du renouvellement : le nombre attendu d’arrivées entre t et t + h tend vers h/μ, μ le pas moyen. Avec h = 1, c’est la probabilité de tomber sur un dé, 1/3,5."
+          },
+          "cards": {
+            "title": "Le tour de cartes avec des cartes de 1 à 10",
+            "setting": "Une rangée de 52 dés à dix faces : un jeu de 52 cartes de valeurs aléatoires de 1 à 10.",
+            "reads": "Le magicien compte depuis la première carte, le spectateur depuis l’une des dix premières, choisie au hasard. Lagarias, Rains et Vanderbei ont calculé exactement combien de fois ils finissent sur des cartes différentes : 0,150944.",
+            "why": "Vérifie toute la chaîne contre un chiffre calculé ailleurs : la page donne 0,1509440, à une demi-unité près du dernier chiffre de la table."
+          },
+          "rows": {
+            "title": "Dix mille rangées",
+            "setting": "Soixante dés à six faces, chemins partis des dés 1 et 2, 10 000 rangées à partir de la graine 1975.",
+            "reads": "La chaîne à saute-mouton pour deux chemins donne la probabilité qu’ils finissent sur le même dé : p = 99,650 %. La part de R rangées que lance la page se disperse autour de p avec l’erreur type √(p·(1 − p)/R).",
+            "why": "Vérifie les rangées que lance la page : dans 9973 des 10 000, les chemins finissent ensemble, 99,73 %, 1,4 erreur type au-dessus de p. Trois sont permises, 0,18 % de p. Un générateur qui favoriserait certaines faces échouerait ici.",
+            "step": "La chaîne à saute-mouton de l’article avance le pion de derrière de la valeur d’une carte, chacune avec la probabilité 1/B, jusqu’à ce que les deux partagent une carte ; pour deux chemins dans une rangée de soixante dés, elle donne p. Une rangée compte 1 là où les chemins finissent ensemble, sinon 0 : moyenne p, dispersion √(p·(1 − p)) ; la part de R rangées a l’erreur type √(p·(1 − p)/R). Elle s’écarte de plus de trois seulement environ trois fois sur mille."
+          },
+          "rate": {
+            "title": "À quelle vitesse diminue la probabilité de rester séparés",
+            "setting": "Dés à six faces, deux chemins, une longue rangée.",
+            "reads": "La probabilité de rester séparés diminue comme exp(−αN). L’article encadre α entre α⁺ = 0,0901 et α⁻ = 0,1192, les racines de ses deux équations pour B = 6.",
+            "why": "Vérifie la probabilité loin dans la rangée : l’α de la page, 0,0961, se trouve entre les bornes. Une chaîne qui ferait se rejoindre les chemins trop souvent ou trop rarement tomberait en dehors.",
+            "step": "Théorème 4.1 : la probabilité diminue comme exp(−αN). (4.13) la place entre P⁺ et P⁻, qui d’après le théorème 4.2 diminuent comme exp(−α⁺N) et exp(−α⁻N) ; α se trouve donc entre α⁺ et α⁻. Le cas prend leur milieu, 0,1047, et permet la moitié de leur écart, 13,9 %."
+          }
+        }
+      },
+      "symbols": {
+        "snake_mu": "le pas moyen : de combien de dés un chemin avance en moyenne",
+        "snake_eyes": "points que montre un dé, de 1 à 6",
+        "snake_renewal": "nombre attendu de dés sur lesquels le chemin tombe jusqu’au dé t",
+        "snake_die": "place du dé dans la rangée",
+        "snake_miss": "probabilité que le magicien nomme la mauvaise dernière carte",
+        "snake_q": "probabilité que les chemins partis des cartes 1 et j sur 52 finissent sur des cartes différentes",
+        "snake_start": "la carte d’où part le spectateur, l’une des dix premières",
+        "snake_share": "part des R rangées où les chemins finissent sur le même dé",
+        "snake_together": "rangées où les chemins finissent sur le même dé",
+        "snake_rows": "rangées lancées",
+        "snake_p": "probabilité que les chemins finissent sur le même dé",
+        "snake_error": "erreur type de la part",
+        "snake_alpha": "taux auquel diminue la probabilité de rester séparés, par dé",
+        "snake_bounds": "les bornes de l’article pour ce taux, pour B = 6"
+      }
+    }
+  }
+}

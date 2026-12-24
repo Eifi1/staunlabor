@@ -13,7 +13,7 @@ and 1,476 in German, 1,476 on Robertson, Sanders, Seymour and Thomas's page), so
 the page says "well over a thousand".
 
 The page runs the browser port (``simulate/fourcolours.ts``), held to this
-engine by ``engine-cases.json``.
+engine by ``simulate/cases``.
 """
 
 from __future__ import annotations

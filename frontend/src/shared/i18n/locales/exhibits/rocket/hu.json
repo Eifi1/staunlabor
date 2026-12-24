@@ -1,0 +1,204 @@
+{
+  "experiments": {
+    "rocket": {
+      "at": {
+        "build": "Egy üres, 1,5 literes, szárnyakkal és orral ellátott műanyag palack fejjel lefelé áll egy indítóállványon. A nyakán át egy kevés víz kerül bele, aztán egy biciklipumpa addig pumpál bele levegőt, amíg a nyomásmérő 4 bar túlnyomást nem mutat.",
+        "launch": "Egy rántás a kioldón elengedi a palackot: a víz kilövell a nyakán, és a rakéta sziszegve több tíz méter magasra száll. Víz nélkül csak a levegő süvít ki, és nem jut messzire; majdnem tele alig emelkedik fel.",
+        "question": "A fizikaórák és a nyári táborok klasszikusa: mennyi víz adja a legmagasabb repülést?"
+      },
+      "view": "A vízirakéta: a palack közelről {{water}} ml vízzel, mellette a repülése, most {{height}} m magasan.",
+      "play": {
+        "title": "Tölteni, pumpálni, indítani",
+        "hint": "Állítsa be a víz mennyiségét és a nyomást, majd nyomja meg az „Indítás” gombot. Lassítva látja, ahogy a víz kilövell, és utána a levegő lökését.",
+        "launch": "Indítás",
+        "again": "Vissza az állványra",
+        "fill": "Víz",
+        "fill_hint": "A palack vízzel töltött része: most {{ml}} ml. A többi levegő, amely kinyomja a vizet.",
+        "pressure": "Nyomás",
+        "pressure_hint": "Mennyivel emeli a pumpa a palackban lévő levegő nyomását a külső fölé, ahogy a nyomásmérő mutatja.",
+        "ready": "Az állványon: {{ml}} ml víz {{bar}} bar nyomáson.",
+        "phase": {
+          "water": "A víz kilövell.",
+          "air": "A víz kiment; a maradék levegő egy lökéssel távozik.",
+          "rise": "Már semmi sem tol: a rakéta csak a lendületével emelkedik.",
+          "fall": "A csúcsra érve visszaesik."
+        },
+        "landed": "{{time}} s után landolt; a legmagasabb pontja {{height}} m volt.",
+        "time": "Idő",
+        "height": "Magasság",
+        "speed": "Sebesség",
+        "peak": "Legmagasabb pont",
+        "water": "Víz a fedélzeten",
+        "gauge": "Nyomás a palackban",
+        "caption": "Balra a palack közelről, jobbra a repülése egy {{top}} m-ig terjedő skálán."
+      },
+      "chart": {
+        "height": "Legmagasabb pont",
+        "fill": "Víz a palackban",
+        "pulse": "a levegő lökésével",
+        "bare": "a levegő lökése nélkül",
+        "best": "a legmagasabb: {{fill}} %",
+        "here": "az Ön töltése",
+        "caption": "Minden töltés egyszer elrepítve, az Ön nyomásán. A rakéta {{best}} % vízzel száll a legmagasabbra, {{height}} m-re. A víz utáni levegőlökés nélkül ez {{bare}} % és {{bare_height}} m volna.",
+        "dv": "Sebesség",
+        "ideal": "Csak a víz, gravitáció és levegő nélkül",
+        "first": "Ciolkovszkij az első sugárral",
+        "last": "Ciolkovszkij az utolsó sugárral",
+        "most": "{{fill}} %-ig a levegő mindet kinyomja",
+        "trick_caption": "Amit a víz egymagában ad a rakétának, gravitáció és légellenállás nélkül, és Ciolkovszkij egyenletének két korlátja: a gyors első és a lassú utolsó sugárral számolva."
+      },
+      "change": {
+        "title": "A rakéta átépítése",
+        "hint": "Másik palack, másik nyak, nehezebb rakéta, másik forma, és hogyan viselkedik a levegő tágulás közben.",
+        "volume": "Palack",
+        "volume_hint": "Mennyi fér a palackba.",
+        "nozzle": "Nyak",
+        "nozzle_hint": "A nyak nyílása, amelyen a víz kilövell: legfeljebb a palack szélességének harmada.",
+        "dry": "Üres tömeg",
+        "dry_hint": "Az üres rakéta: palack, szárnyak és orr.",
+        "diameter": "Átmérő",
+        "diameter_hint": "Milyen széles a palack: ettől függ a légellenállás.",
+        "drag": "Légellenállási tényező C_d",
+        "drag_hint": "Mennyire áramvonalas a rakéta: orral és szárnyakkal ellátott palackrakétánál 0,5 körül.",
+        "exponent": "Kitevő n",
+        "exponent_hint": "Hogyan tágul a levegő: 1,4 kívülről jövő hő nélkül (adiabatikusan), 1, ha a palack melegen tartja (izotermikusan). A nedves levegő a kettő között van.",
+        "spent": "Ilyen telén a levegő már a külső nyomásra tágult, mielőtt a víz kiment volna: {{left}} g víz ballasztként repül vele."
+      },
+      "figures": {
+        "jet": "Első sugár",
+        "thrust": "Tolóerő induláskor",
+        "burn": "A víz kint ennyi idő után",
+        "burnout": "Sebesség, víz kint",
+        "top": "Sebesség a lökés után",
+        "apogee": "Legmagasabb pont",
+        "flight": "Repülési idő",
+        "most": "Legnagyobb töltés, amely kiürül"
+      },
+      "model": {
+        "intro": "A pumpált levegő a rugó, a víz a tömeg, amelyet a rakéta lefelé ellök magától. Három egyenlet írja le a vizet a palack nyakában.",
+        "jet": "Bernoulli a palackban lévő vízfelszín és a sugár között: a túlnyomás teljes egészében a víz mozgásává válik. A palackon belüli víz lassú mozgását elhanyagoljuk.",
+        "adiabatic": "A levegő tágul, miközben a víz kimegy, túl gyorsan ahhoz, hogy hőt vegyen fel a palacktól: a nyomása csökken, és vele a sugár. Száraz levegőre n = 1,4.",
+        "thrust": "A sugár másodpercenként ρAu kilogrammot visz el u sebességgel: ez a tolóerő, a túlnyomás kétszerese a nyak felületén.",
+        "numbers": "4 bar mellett a víz 28,3 m/s-mal hagyja el a 22 mm-es nyakat, és a tolóerő 304 N: a félig töltött rakéta 346 m/s²-tel gyorsul, a nehézségi gyorsulás 35-szörösével. 0,105 s után a víz kint van; a rakéta ekkor 35,2 m/s-mal halad, és még csak 1,7 m magasan jár. A maradék levegő még 16 ms-ig tol, és 2,3 m/s-ot ad hozzá. Ezután a rakéta csak a lendületével emelkedik 37,3 m-ig, 2,5 s után ér a csúcsra, és 5,6 s után landol.",
+        "rocket": "Ciolkovszkij rakétaegyenlete: gravitáció és légellenállás nélkül minden gramm víz, amely u sebességgel távozik, u·dm/m-et ad a rakétának. Állandó u mellett ez a tömegarány logaritmusa; itt u csökken, ahogy a levegő tágul, és az összeg minden grammon végigmegy.",
+        "limit": "A félig töltött palacknál a víz egymagában így 36,6 m/s-ot ad. A gyors első sugárral számolva 59,4 m/s volna, a lassú utolsóval 28,0 m/s: Ciolkovszkij egyenlete a határ, és a valóság a két változata között van. A gravitáció és a légellenállás abban a tized másodpercben 1,4 m/s-ot vesz el belőle."
+      },
+      "symbols": {
+        "u": "A vízsugár sebessége",
+        "p": "A levegő nyomása a palackban",
+        "pa": "Külső légnyomás",
+        "rho": "A víz sűrűsége",
+        "V": "A levegő térfogata a palackban",
+        "start": "Nyomás és levegőtérfogat induláskor",
+        "n": "A tágulás kitevője: 1,4 adiabatikus, 1 izotermikus",
+        "F": "Tolóerő",
+        "A": "A nyak keresztmetszete",
+        "dv": "Sebességnövekmény",
+        "masses": "A rakéta tömege vízzel és víz nélkül",
+        "y": "Magasság",
+        "v": "A rakéta sebessége",
+        "m": "A rakéta tömege vízzel és levegővel",
+        "g": "Nehézségi gyorsulás",
+        "rho_air": "A külső levegő sűrűsége",
+        "cd": "Légellenállási tényező",
+        "AR": "A palack keresztmetszete",
+        "mdot": "Másodpercenként kiáramló levegő",
+        "star": "Nyomás, sűrűség és hangsebesség a nyakban",
+        "gamma": "A levegő hőkapacitásainak aránya, 1,4",
+        "hc": "Magasság, amelyet a rakéta a tolóerő után még nyer",
+        "vb": "Sebesség a tolás végén",
+        "M": "Az üres rakéta tömege a maradék levegővel",
+        "psi": "Légellenállás tömegegységenként",
+        "fmax": "A víz legnagyobb hányada, amelyet a levegő teljesen kinyom"
+      },
+      "computed": {
+        "system": "Három szakasz, mindegyik közönséges differenciálegyenletek rendszere, lépésről lépésre a klasszikus Runge–Kutta-módszerrel megoldva: 0,1 ms-onként, amíg a rakéta tol, utána 5 ms-onként. Ahol egy szakasz véget ér, ott a lépést elvágjuk, 60-szori felezéssel.",
+        "water": "A víz: a levegő térfogata annyival nő, amennyi a nyakon kimegy; a tolóerő felfelé húzza a rakétát, a súlya és a légellenállás lefelé, és a tömege a vízzel együtt csökken. Amíg a tolóerő nem haladja meg a súlyt, az állványon marad.",
+        "air": "A levegő lökése: a maradék levegő addig áramlik ki a nyakon, amíg a nyomása a külső fölött van. A külső 1,89-szerese fölött a nyakban eléri a hangsebességet, és nem lesz gyorsabb (fojtott áramlás); alatta a külső nyomásra tágul.",
+        "coast": "Ezután a rakéta csak a lendületével emelkedik, a súlya és a légellenállás ellenében. Erre a szakaszra zárt megoldás létezik: a magasság, amelyet még nyer.",
+        "check": "A lépések ellenőrizve vannak: az idő, amíg a víz kimegy, a levegőtérfogatra vett integrállal szemben, egy milliárdod pontossággal; a víz tolása gravitáció és levegő nélkül Ciolkovszkij összegével szemben; az emelkedés a fenti zárt megoldással szemben.",
+        "left_out": "Kimaradt: a palackon belüli víz lassú mozgása; a víz tehetetlensége és a látszólagos gravitáció a gyorsuló palackban, amelyek nagyrészt kiejtik egymást; hogy a végén levegő és víz keverten távozik, ami tolóerőbe kerül, miközben más elhanyagolt hatások hozzáadnak valamennyit: a levegőlökéssel a modell Fischer és munkatársai négy mért repüléséből háromnál 4 %-on belül marad, a negyediknél 11 %-kal alatta, nélküle mind a négynél 10–24 %-kal alatta; a lecsapódó vízgőz köde; az indítóállvány, a nyomás alatt táguló palack, a szél és a ferde indítás. A rakéta függőlegesen száll fel és függőlegesen esik vissza, ejtőernyő nélkül."
+      },
+      "sweet": {
+        "why": "Miért nem a lehető legtöbb víz? A víz a tömeg, amelyet a rakéta kidob, és több víz több tolóerőt ad, amíg a levegő nyom. De minden milliliter víz helyet vesz el a levegőtől: kevés levegőnél a nyomás gyorsan esik, a sugár lelassul, és az utolsó víz a rakétával repül ahelyett, hogy tolná.",
+        "water": "Egy bizonyos töltés fölött a levegő már a külső nyomásra tágult, mielőtt a víz kiment volna. 4 barnál ez 68 %; ami ezen felül kerül bele, ballasztként repül vele.",
+        "most": "A levegő addig nyomja ki az összes vizet, amíg az indulási nyomásról a külső nyomásra többel tud tágulni, mint amennyi helyet a víz elfoglal.",
+        "pulse": "A víz egymagában, gravitáció és levegő nélkül, 38 % víznél ad a legtöbbet, 38,8 m/s-ot. Az utána még kiáramló levegő ott segít a legtöbbet, ahol kevés víz volt: vele a rakéta 4 barnál 28 % vízzel száll a legmagasabbra, 43,8 m-re; nélküle ez 38 % és 36,4 m volna. Egy harmad, a hüvelykujjszabály, 43,4 m-re emelkedik, kevesebb mint 1 %-kal a legjobb alatt: a maximum széles. Víz nélkül a rakéta a levegővel egymagában 13,6 m-re emelkedik, 80 %-kal csak 3,1 m-re."
+      }
+    },
+    "checks": {
+      "cases": {
+        "rocket": {
+          "flight": {
+            "title": "Egy mért repülés",
+            "setting": "Fischer és munkatársai 1. indítása: 1 l, 350 ml víz, 3,5 bar abszolút az ő 1 bar külső nyomásukkal szemben (2,5 bar túlnyomás), 143 g üresen, 8 cm széles. A cikkük többi részéből átvéve: a 9 mm-es fúvókájuk, C_d = 0,6 és n = 1,35.",
+            "reads": "Mérve, a videón az indítóállvány melletti mérőrúdhoz viszonyítva leolvasva: 17,5 ± 0,5 m.",
+            "why": "Az egész modellt egy valódi repüléshez méri: az oldal 17,4 m-t ad, 0,3 %-kal kevesebbet. 5 % megengedett: maga a mérés 3 %-ra pontos, a fúvóka, a C_d és az n pedig feltételezett. A levegőlökés nélkül a modell 15,5 m-t adna, 11 %-kal kevesebbet, így az eset a levegőlökést is ellenőrzi."
+          },
+          "burn": {
+            "title": "Amíg a víz kimegy",
+            "setting": "Mint fent; lépésről lépésre számolva, amíg a levegő az egész palackot kitölti.",
+            "reads": "p·Vⁿ = p₀·V₀ⁿ és Bernoulli sugara mellett az égési idő a t_b = (1/A)·√(ρ/2)·∫ dV/√(p₀V₀ⁿV⁻ⁿ − p_a) integrál V₀-tól a palack térfogatáig.",
+            "why": "Az oldal időbeli lépéseit ellenőrzi egy levegőtérfogatra vett integrállal szemben: 0,105 s, egy milliárdod pontossággal. A rosszul táguló levegő (adiabatikus helyett izotermikus) más időt adna."
+          },
+          "reference": {
+            "title": "Egy közzétett számítás",
+            "setting": "Fischer és munkatársai rakétája: 1 l, 0,35 l víz, 3 bar abszolút (2 bar túlnyomás), 9 mm-es fúvóka, 125 g üresen, 8 cm széles, C_d = 1, nedves levegő n = 1,35-tel.",
+            "reads": "Ugyanezen egyenletek Runge–Kutta-megoldásuk: v_b ≈ 15,32 m/s, amikor a víz kiment, 2,71 m magasan.",
+            "why": "Az egész vízfázist ellenőrzi egy idegen számítással szemben: az oldal 15,27 m/s-ot ad 2,70 m-en, 0,34 %-kal lassabbat. A forrás 1,013 bar helyett 1 bar külső nyomással, g = 9,81-gyel és 20 °C-on 2,3 g helyett 1,8 g levegővel számol; ezért egy százalék megengedett."
+          },
+          "tsiolkovsky": {
+            "title": "Ciolkovszkij rakétaegyenlete",
+            "setting": "Az oldal palackja gravitáció és légellenállás nélkül számolva, csak a vízzel.",
+            "reads": "Külső erők nélkül −m·dv = v_e·dm; állandó v_e mellett ebből Δv = v_e·ln(m₀/m_f).",
+            "why": "Az oldal időbeli lépéseit ellenőrzi egy vízre vett összeggel szemben: 36,60 m/s, egy milliárdod pontossággal. Mivel a sugár lassul, ez Ciolkovszkij első sugárral (59,4 m/s) és utolsó sugárral (28,0 m/s) számolt értéke közé esik.",
+            "step": "A forrás v_e-t állandónak veszi. Itt v_e a nyomással csökken: minden gramm víz dv = u·dm/m-et ad azzal az u-val, amellyel távozik, tehát Δv = ∫ u·dm/m a vízre, dm = ρ·dV-vel, u Bernoulliból, a nyomás p·Vⁿ-ből."
+          },
+          "coast": {
+            "title": "Emelkedés tolóerő nélkül",
+            "setting": "Az oldal palackja a levegőlökés végétől a legmagasabb pontig.",
+            "reads": "ψv² légellenállással, ψ = ρ_L·C_d·A_R/(2M), a rakéta a tolás után még h_c = (1/(2ψ))·ln(1 + ψ·v²/g) magasságot nyer.",
+            "why": "Az 5 ms-os lépéseket ellenőrzi a zárt megoldással szemben: 37,29 m, egy milliárdod pontossággal. M az üres rakéta a maradék levegővel. Egy rossz előjelű vagy ½-es szorzó nélküli légellenállás kiderülne."
+          },
+          "best": {
+            "title": "A legjobb töltés",
+            "setting": "Az oldal palackja 4 baron; azt a töltést keressük, amellyel a legmagasabbra száll.",
+            "reads": "Hüvelykujjszabályként a palack egyharmada, egy széles maximumon belül; a pontos értéket legjobb kipróbálni.",
+            "why": "A modellt a hüvelykujjszabályhoz méri: a legmagasabb 33,3 % helyett 28,5 %-nál, 15 % eltérés. A levegőlökés nélkül 38 % volna; az egyharmad a kettő között van, és csak 0,8 %-kal száll alacsonyabbra a legjobbnál. Hüvelykujjszabály minden palackra és nyomásra: egyötödnyi eltérés megengedett."
+          }
+        }
+      },
+      "symbols": {
+        "rocket_hmes": "Mért legmagasabb pont",
+        "rocket_hmax": "A modell legmagasabb pontja",
+        "rocket_Pa": "Külső légnyomás",
+        "rocket_rho": "A víz sűrűsége",
+        "rocket_ve": "A sugár sebessége",
+        "rocket_y": "A rakéta magassága",
+        "rocket_Ae": "A fúvóka keresztmetszete",
+        "rocket_tb": "Égési idő, amíg a víz kimegy",
+        "rocket_V": "Levegőtérfogat a palackban",
+        "rocket_V0": "Levegőtérfogat induláskor",
+        "rocket_Vb": "A palack térfogata",
+        "rocket_p0": "Nyomás induláskor",
+        "rocket_n": "A tágulás kitevője",
+        "rocket_v": "A rakéta sebessége",
+        "rocket_D": "Légellenállási tényező ½·ρ_L·C_d·A_R",
+        "rocket_M": "Az üres rakéta tömege",
+        "rocket_mair": "A palackban lévő levegő tömege",
+        "rocket_dv": "Sebességnövekmény",
+        "rocket_m0": "Tömeg vízzel",
+        "rocket_mf": "Tömeg víz nélkül",
+        "rocket_u": "A sugár sebessége, amikor a dm tömeg távozik",
+        "rocket_m": "A rakéta tömege",
+        "rocket_hc": "A tolás után még nyert magasság",
+        "rocket_psi": "Légellenállás tömegegységenként",
+        "rocket_vmax": "Sebesség a tolás végén",
+        "rocket_rhoair": "A külső levegő sűrűsége",
+        "rocket_cd": "Légellenállási tényező",
+        "rocket_AR": "A rakéta keresztmetszete",
+        "rocket_fill": "A palack vízzel töltött hányada"
+      }
+    }
+  }
+}

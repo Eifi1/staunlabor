@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/predator";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RestartButton, RunPauseButton, SpeedToggle } from "./play-controls";
@@ -72,6 +73,7 @@ export function PredatorPage() {
   return (
     <ExhibitFrame
       exhibit="predator"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.predator.at.woods")}</p>

@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "heatpipe": {
+      "at": {
+        "pipe": "Ön előtt egy 30 cm hosszú, hosszában felvágott rézcső fekszik. Balról egy számítógépchip fűti, jobbról bordák hűtik, vékony lemezek a levegőben. A csőben nincs levegő, csak egy korty víz és a gőze. A fal belső oldalán van a kanóc, finom rézszálakból készült filc.",
+        "play": "Emelje meg a forró véget. Ekkor a víznek felfelé kell visszajutnia a chiphez. Mekkora dőléstől nem bírja már a kanóc?"
+      },
+      "view_scene": "Felvágott cső a chip és a bordák között: a gőz középen áramlik a hűvös vég felé, a víz a kanócban kúszik vissza",
+      "view_drop": "Két sáv: a hőmérséklet-különbség a hőcső mentén és a rézrúd mentén",
+      "view_limit": "A cső által szállított legnagyobb hő a dőlés függvényében",
+      "view_measured": "Hat határ: a modellé a mértek függvényében",
+      "scene": {
+        "chip": "chip",
+        "vapour": "gőz",
+        "water": "víz a kanócban",
+        "fins": "hűtőbordák"
+      },
+      "drop": {
+        "pipe": "Hőcső: {{k}} K",
+        "dry": "Hőcső: kiszáradt, a forró vég egyre forróbb",
+        "rod": "Ugyanolyan vastag rézrúd: {{k}} K",
+        "caption": "Ekkora hőmérséklet-különbség kell a chip hőjének, hogy végigjusson a csövön vagy a rúdon. Egy kelvin (K) különbség ugyanannyi, mint egy Celsius-fok. A hőcsőnél mindenütt a fekve, a középső részén mért értékkel számolunk; a kanóc a két végen ezen felül is elvesz valamennyit."
+      },
+      "limit": {
+        "up": "Hő (W)",
+        "along": "Dőlés fokban (pozitív: a chip fent)",
+        "most": "ennyit bír",
+        "now": "a chip hője",
+        "caption": "Ha a pont a vonal fölött van, a kanóc kiszárad."
+      },
+      "measured": {
+        "up": "Határ a modellben, W",
+        "along": "Mért határ, W",
+        "equal": "a kettő egyenlő",
+        "fitted": "az illesztéshez használt",
+        "tested": "az ellenőrzéshez",
+        "caption": "Két cső határai fekve és függőlegesen, az Auburn Egyetemen mérve. Közülük négyet a modell nem ismert."
+      },
+      "play": {
+        "title": "Víz körforgásban",
+        "hint": "Döntse meg a csövet, vagy növelje a hőt. Minden szám erre a modellre érvényes, amely két megmért csövet ír le.",
+        "caption": "A pontok csak az utat mutatják: a gőz és a víz sebessége a valóságban más. A cső a hosszához képest négyszer olyan vastagra van rajzolva, mint amilyen.",
+        "pipes": {
+          "wide": "9,5 mm-es cső",
+          "thin": "6,35 mm-es cső"
+        },
+        "positions": {
+          "level": "fekve",
+          "above": "chip fent",
+          "below": "chip lent"
+        },
+        "heat": "A chip hője",
+        "heat_hint": "Mennyi hőt ad le a chip másodpercenként. 1 watt (W) az 1 joule másodpercenként.",
+        "tilt": "Dőlés",
+        "tilt_hint": "90°-nál a cső függőlegesen áll, a chip fent van; −90°-nál a chip lent van.",
+        "temp": "A cső hőmérséklete",
+        "temp_hint": "A meleg víz hígabb, könnyebben átjut a kanócon.",
+        "limit_tile": "Legfeljebb",
+        "pipe_tile": "Különbség a hőcső mentén",
+        "rod_tile": "Különbség a rézrúdban",
+        "flow_tile": "Elpárolgó víz",
+        "round_tile": "Az összes víz egy köre",
+        "dry_tile": "Kiszárad ettől",
+        "no_drop": "kiszáradt: nincs állandó érték",
+        "never_dry": "semmilyen dőlésnél",
+        "always_dry": "minden dőlésnél száraz",
+        "status": {
+          "wet": "A cső {{heat}} W hőt szállít, és a hossza mentén a hőmérséklet csak körülbelül {{pipe}} K-nel csökken. Egy ugyanolyan vastag rézrúdnak {{rod}} K kellene. Ebben a helyzetben a kanóc {{limit}} W hőt bírna.",
+          "dry": "Túl sok: a chip {{heat}} W hőt ad le, a kanóc viszont csak {{limit}} W hőhöz elegendő vizet hoz vissza. A forró vég kiszárad, és a chip egyre forróbb lesz."
+        }
+      },
+      "model": {
+        "intro": "A víznek sok hő kell a párolgáshoz. Ez a hő azután a gőzben van, és ott szabadul fel, ahol a gőz újra vízzé válik. Mivel a csőben nincs levegő, a víz jóval 100 °C alatt is elpárolog, és a gőz magától áramlik a hűvös vég felé.",
+        "carry": "A hő a másodpercenként elpárolgó víz szorozva azzal a hővel, amely egy kilogramm elpárologtatásához kell. 40 W-hoz 60 °C-on másodpercenként 17 milligramm elég.",
+        "pull": "A vizet a kanóc hozza vissza. Finom pórusai úgy szívnak, mint egy szivacs: minél szűkebbek, annál erősebben. Ha a chip magasabban van, ebből lejön a víz súlya. Ha alacsonyabban, a súly segít.",
+        "darcy": "A megmaradó nyomás tolja át a vizet a pórusokon. Minél hosszabb az út és minél sűrűbben folyik a víz, annál kevesebb érkezik meg. Ha a chipnél több párolog el, mint amennyi megérkezik, a kanóc kiszárad.",
+        "warm": "Melegen a cső többre képes: fekve legfeljebb 34 W 20 °C-on, 63 W 60 °C-on és 88 W 100 °C-on. Ez főleg azért van, mert a víz 100 °C-on 3,6-szer olyan híg, mint 20 °C-on.",
+        "bird": "Ennél a kísérletnél is egy zárt edényben párolog és csapódik le egy folyadék, és ezzel egy madarat tart mozgásban:"
+      },
+      "computed": {
+        "limit": "Mindez együtt adja a legnagyobb hőt, amellyel a kanóc lépést tart. Ez zárt képlet; az oldal minden változtatásnál újraszámolja.",
+        "fitted": "A csövek léteznek: 2020-ban mérték meg őket egy mesterszakos dolgozathoz az Auburn Egyetemen. Hogy a kanóc milyen finom, ott nem volt ismert. Ezért két szám illesztett, a vastag csőhöz fekve, illetve függőlegesen, forró végével fent: a pórusok sugara, 36 mikrométer, és az, hogy a víz milyen könnyen jut át rajtuk. Négy további mérést a modell 13 %-on belül eltalál.",
+        "rough": "A csőben lévő hőmérséklet-különbséget a modell nem számítja ki. A vastag cső mért vezetőképességét veszi, fekve, a határán: 80 000 W/(m·K), a rézének 205-szöröse. Ott csak 1,5 °C-ot mértek, két, egyenként 0,5 °C pontosságú érzékelő különbségeként; az érték tehát nagyjából a felével is eltérhet. A szerző a hitelesített érzékelőit körülbelül 0,1 °C pontosnak becsüli. Függőlegesen a réz 142-szerese volt, ha a forró vég lent volt, és 56-szorosa, ha fent.",
+        "left_out": "Kimaradt az út a chiptől a csőbe és a csőből a levegőbe; a hőnek ott is hőmérséklet-különbség kell. Ugyanígy kimaradt az a különbség, amely a két végen a nedves kanócon való átjutáshoz kell: a mérés csak a középső részre vonatkozott. Hiányzik a gőz súrlódása, amely a nyomás legfeljebb 4 %-a, és más határok is, például amikor a víz forrni kezd a kanócban."
+      },
+      "sweet": {
+        "answer": "Így jut ki a hő a számítógépből: a chipnél víz párolog el, és magával viszi. A cső másik végén a gőz újra vízzé válik, és átadja a hőt a bordáknak, onnan pedig a levegő viszi el. Szivattyú nem kell, a kanóc visszaszívja a vizet.",
+        "trick": "A trükk a párolgás. Egy gramm víz ilyenkor annyi hőt visz magával, mint nagyjából 560 gramm, amely egy fokkal melegszik, és maga nem lesz forróbb. Ezért elég a vastag csőben 2,7 gramm víz, és útközben alig kell hőmérséklet-különbség.",
+        "rod": "A rézben viszont nem áramlik víz, a hő csak továbbadódik. Minél több hőnek kell átjutnia, annál nagyobb hőmérséklet-különbség kell: 334 K 40 W-hoz egy 9,5 mm vastag rúdban, a cső mentén nagyjából 1,6 K. 1,6 K-nel a rúd csak 0,2 W-ot szállítana.",
+        "price": "Az ára a helyzet. A modellben 60 °C-on a vastag cső fekve 63 W-ot bír, ha a chip lent van, 113 W-ot, ha fent, csak 14 W-ot. 40 W-nál 28 foknál vége. 38 cm-nél magasabbra ez a kanóc egyáltalán nem tudná felemelni a vizet.",
+        "wire": "Hogy a réz a fémek között azért nagyon jól vezet, ez a kísérlet mutatja meg:"
+      },
+      "symbols": {
+        "Q": "a másodpercenként átáramló hő",
+        "Qmax": "a legnagyobb hő, amelyet a kanóc bír",
+        "flow": "a másodpercenként elpárolgó víz",
+        "mmax": "a víz, amelyet a kanóc másodpercenként legfeljebb hoz",
+        "h": "a víz párolgáshője, 60 °C-on 2,36 MJ/kg",
+        "dp": "a vizet a kanócon áttoló nyomás",
+        "sigma": "a víz felületi feszültsége",
+        "r": "a kanóc pórusainak sugara, 36 µm",
+        "rho": "a víz sűrűsége",
+        "g": "nehézségi gyorsulás, 9,81 m/s²",
+        "L": "a cső hossza",
+        "phi": "dőlés, pozitív, ha a forró vég van fent",
+        "kappa": "a kanóc áteresztőképessége, a pórusaira vonatkoztatva",
+        "a": "a kanóc pórusainak keresztmetszete",
+        "mu": "a víz viszkozitása",
+        "way": "átlagos út a forró végtől a hűvösig",
+        "lambda": "hővezető képesség, a rézé 390 W/(m·K)",
+        "A": "a rúd keresztmetszete",
+        "dT": "hőmérséklet-különbség ezen az úton"
+      }
+    },
+    "checks": {
+      "cases": {
+        "heatpipe": {
+          "wide_below": {
+            "title": "Vastag cső, a chip lent: 141,6 W",
+            "setting": "9,5 mm-es cső, függőlegesen, a forró vég lent, 88,2 °C.",
+            "reads": "C. Gomes mesterszakos dolgozata, Auburn Egyetem 2020, 6-2. táblázat: ez a cső 141,6 W-nál kezdett kiszáradni. A dolgozat 8 % bizonytalanságot ad meg.",
+            "why": "Azt ellenőrzi, mennyit segít a nehézségi erő. A modellt csak e cső két másik helyzetéhez illesztettük; itt 147,7 W-ot ad, 4 %-kal többet. A megengedett eltérés 8 %."
+          },
+          "thin_level": {
+            "title": "Vékony cső, fekve: 16,4 W",
+            "setting": "6,35 mm-es cső, fekve, 28,1 °C.",
+            "reads": "Ugyanaz a táblázat: a vékony cső fekve 16,4 W-ig jutott.",
+            "why": "Megmutatja, hol a legdurvább a modell: 18,5 W, 13 %-kal több. A határt lépésenkénti fűtés közben, szemre olvasták le. A megengedett eltérés 15 %."
+          },
+          "thin_below": {
+            "title": "Vékony cső, a chip lent: 38,4 W",
+            "setting": "6,35 mm-es cső, függőlegesen, a forró vég lent, 38,3 °C.",
+            "reads": "Ugyanaz a táblázat: a nehézségi erő segítségével a vékony cső 38,4 W-ig jutott.",
+            "why": "Olyan csövön ellenőrzi a modellt, amelyhez semmit sem illesztettünk: 38,2 W. A megengedett eltérés a mérés 8 %-a."
+          },
+          "thin_above": {
+            "title": "Vékony cső, a chip fent: 5,6 W",
+            "setting": "6,35 mm-es cső, függőlegesen, a forró vég fent, 26,4 °C.",
+            "reads": "Ugyanaz a táblázat: a nehézségi erő ellenében a vékony cső már 5,6 W-nál feladta.",
+            "why": "Azt ellenőrzi, mennyi marad a szívásból, ha a víznek a teljes hosszon fel kell jutnia: 5,4 W. A megengedett eltérés 8 %."
+          },
+          "rod": {
+            "title": "A rézrúdnak 334 K kellene",
+            "setting": "40 W, 9,5 mm vastag, fekve, 60 °C.",
+            "reads": "Wikipédia, „Thermal conduction”: a rúdon átjutó hő a vezetőképesség, a keresztmetszet és a hőmérséklet-különbség szorzata, osztva a hosszal.",
+            "why": "Azt az összehasonlítást ellenőrzi, amelyre az oldal épül.",
+            "step": "Az út a középső rész és a két vég fele-fele, 23,2 cm. A rúd keresztmetszete 71,3 mm². 40 W szorozva 0,232 m-rel, osztva 390 W/(m·K)-nel és a keresztmetszettel, 334 K."
+          },
+          "flow": {
+            "title": "Másodpercenként 17 milligramm víz",
+            "setting": "40 W, 9,5 mm-es cső, fekve, 60 °C.",
+            "reads": "Wikipédia, „Latent heat”: a hő a tömeg szorozva az anyag látens hőjével. És a dolgozat, 3-1. táblázat: 2359 kJ/kg a 60 °C-os vízre.",
+            "why": "Azt ellenőrzi, milyen kevés víz elég egy chip hőjének elszállításához.",
+            "step": "40 W az 40 joule másodpercenként. Osztva grammonként 2359 joule-lal, ez 0,017 gramm."
+          }
+        }
+      },
+      "symbols": {
+        "heatpipe_Q": "a másodpercenként átáramló hő",
+        "heatpipe_Qmax": "a legnagyobb hő, amelyet a kanóc bír",
+        "heatpipe_flow": "a másodpercenként elpárolgó víz",
+        "heatpipe_h": "a víz párolgáshője, 60 °C-on 2,36 MJ/kg",
+        "heatpipe_sigma": "a víz felületi feszültsége",
+        "heatpipe_r": "a kanóc pórusainak sugara, 36 µm",
+        "heatpipe_rho": "a víz sűrűsége",
+        "heatpipe_g": "nehézségi gyorsulás, 9,81 m/s²",
+        "heatpipe_L": "a cső hossza",
+        "heatpipe_phi": "dőlés, pozitív, ha a forró vég van fent",
+        "heatpipe_kappa": "a kanóc áteresztőképessége, a pórusaira vonatkoztatva",
+        "heatpipe_a": "a kanóc pórusainak keresztmetszete",
+        "heatpipe_mu": "a víz viszkozitása",
+        "heatpipe_way": "átlagos út a forró végtől a hűvösig",
+        "heatpipe_lambda": "hővezető képesség, a rézé 390 W/(m·K)",
+        "heatpipe_A": "a rúd keresztmetszete",
+        "heatpipe_dT": "a két vég hőmérséklet-különbsége"
+      }
+    }
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "experiments": {
+    "coil": {
+      "at": {
+        "track": "Un percorso di due rampe, a sinistra e a destra, che si incurvano verso l'alto da un tratto piano in mezzo. Attorno al tratto piano c'è una bobina di filo, e un piccolo carrello vi fa passare attraverso un magnete. Un amperometro digitale, da −100 a +100 mA, mostra ciò che il carrello induce mentre attraversa la bobina rotolando — e nulla finché un pulsante è premuto.",
+        "buttons": "Due pulsanti accendono la bobina, uno per ciascun verso. Premendo il primo quando il carrello entra nella bobina e il secondo appena ha superato il centro, il carrello sale più in alto sull'altra rampa a ogni passaggio, finché non raggiunge la cima di entrambe."
+      },
+      "play": {
+        "title": "Ai pulsanti",
+        "hint": "Tenga premuto + mentre il carrello entra nella bobina, e − appena ha superato il centro. Troppo difficile a piena velocità? Lo rallenti, oppure lasci premere la regola e osservi quando lo fa.",
+        "let_go": "Lasciare andare il carrello",
+        "aim": "Obiettivo: porti il carrello fino a entrambe le bandierine.",
+        "done": "Fatto: il carrello ha raggiunto entrambe le bandierine.",
+        "plus": "Pulsante +, tira il carrello nella bobina",
+        "minus": "Pulsante −, spinge il carrello fuori dalla bobina",
+        "plus_caption": "In entrata",
+        "minus_caption": "In uscita",
+        "last_peak": "Ultimo punto di inversione",
+        "goal": "Cima di una rampa",
+        "tops": "Cime raggiunte",
+        "time": "Tempo",
+        "autopilot": "Automatico: tempismo perfetto",
+        "autopilot_hint": "Lasci premere la regola e guardi quando lo fa.",
+        "keys": "Da tastiera: tenga premuto + o ← per il più, − o → per il meno.",
+        "start": "Partenza: a questa distanza a sinistra della bobina",
+        "start_hint": "{{top}} cm: in cima alla rampa; {{half}} cm: a metà altezza."
+      },
+      "meter": {
+        "label": "L'amperometro, in milliampere",
+        "caption": "Ciò che induce il carrello",
+        "buttons_label": "La corrente dei pulsanti nella bobina, in milliampere",
+        "buttons_caption": "Ciò che spingono i pulsanti"
+      },
+      "track": {
+        "label": "Il percorso visto di lato: due rampe, la bobina al centro, il carrello con il suo magnete"
+      },
+      "change": {
+        "title": "Modifichi l'exhibit",
+        "hint": "I valori reali dell'exhibit non sono pubblicati; questi sono quelli di un montaggio da tavolo che corrisponde a ciò che vede un visitatore. Ogni modifica fa ripartire il carrello.",
+        "supply": "Batteria",
+        "turns": "Spire",
+        "turns_hint": "Lo stesso filo: più spire, più resistenza, quindi meno corrente — eppure ogni passaggio guadagna all'incirca lo stesso.",
+        "mass": "Massa del carrello",
+        "rolling": "Resistenza al rotolamento",
+        "closed": "L'amperometro resta collegato tra una pressione e l'altra",
+        "closed_hint": "All'exhibit è così: la lettura si muove quando il carrello passa rotolando, e quella corrente frena un poco il carrello.",
+        "radius": "Raggio della rampa",
+        "radius_hint": "Ogni rampa è un arco di questo raggio, che parte orizzontale dal tratto piano: più è piccolo, più la rampa sale ripida e in alto sulla stessa lunghezza.",
+        "mass_hint": "Fino a 20 kg: un carrello pesante rallenta appena nella bobina."
+      },
+      "model": {
+        "flux_intro": "Tutto comincia da una curva: quanta parte del campo del magnete attraversa le spire della bobina, con il carrello in un dato punto.",
+        "flux": "Il flusso del magnete attraverso tutte le spire: massimo con il magnete al centro della bobina, piccolo lontano da essa. Il magnete è trattato come un punto; per questo l'errore è di pochi punti percentuali.",
+        "coupling": "Quanto rapidamente cambia quel flusso mentre il carrello avanza: positivo entrando da sinistra, zero al centro, negativo uscendo. Questa sola curva svolge due compiti.",
+        "induced": "Il primo compito: la tensione che il magnete in movimento induce nella bobina. È ciò che muove l'amperometro quando nessuno preme — un'oscillazione in entrata, quella opposta in uscita.",
+        "force": "Il secondo compito: la spinta che la bobina dà al carrello quando scorre corrente. Poiché k cambia segno al centro, anche la corrente deve cambiare segno lì — ecco perché ci sono due pulsanti, e perché “+ in entrata, − in uscita” funziona in qualunque verso vada il carrello.",
+        "circuit": "Il circuito della bobina: la tensione del pulsante spinge la corrente contro la resistenza del filo e contro la tensione che il carrello stesso induce.",
+        "motion": "Il carrello: la spinta della bobina, la gravità lungo il percorso curvo e la resistenza al rotolamento — che cresce in curva, dove il percorso deve anche far curvare il carrello, di v²/R.",
+        "energy": "L'energia della batteria va nella velocità e nell'altezza del carrello, nel calore del filo, nel campo proprio della bobina e nella resistenza al rotolamento. Il motore di calcolo tiene questo bilancio, e torna fino a una parte su un milione."
+      },
+      "symbols": {
+        "psi": "flusso concatenato, il flusso del magnete attraverso tutte le spire",
+        "x": "la posizione del carrello, dal centro della bobina",
+        "mu0": "la costante magnetica",
+        "moment": "l'intensità del magnete (il suo momento di dipolo)",
+        "turns": "il numero di spire",
+        "length": "la lunghezza della bobina",
+        "radius": "il raggio della bobina",
+        "k": "accoppiamento: volt per metro al secondo, e newton per ampere",
+        "e": "la tensione indotta",
+        "v": "la velocità del carrello",
+        "force": "la spinta della bobina sul carrello",
+        "i": "la corrente nella bobina",
+        "inductance": "l'induttanza della bobina",
+        "u": "la tensione del pulsante: +U, 0 o −U",
+        "resistance": "la resistenza del filo",
+        "mass": "la massa del carrello",
+        "g": "l'accelerazione di gravità",
+        "alpha": "la pendenza del percorso: zero nel tratto piano, s/R sull'arco di una rampa",
+        "rolling": "resistenza al rotolamento, una frazione del peso",
+        "tau": "la costante di tempo della bobina",
+        "gain": "la massima energia che un passaggio può dare",
+        "full_current": "la corrente con un pulsante premuto",
+        "supply": "la tensione della batteria",
+        "top_speed": "la velocità oltre la quale nessun passaggio guadagna più nulla",
+        "arc": "la distanza percorsa sull'arco, dalla fine del tratto piano",
+        "ramp_radius": "il raggio delle rampe"
+      },
+      "sweet": {
+        "timing": "La bobina è veloce e la Sua mano è lenta. La corrente segue un pulsante in circa {{tau}} ms; il carrello impiega circa {{between}} ms dal momento di premere + al momento di premere −. Il gioco non è la bobina, è la mano.",
+        "tau": "Quanto rapidamente la corrente segue un pulsante: dopo una costante di tempo ha percorso circa due terzi della strada verso il valore finale.",
+        "gain": "Energia guadagnata in un passaggio",
+        "late": "Ritardo della mano sul pulsante −",
+        "reading": "Come leggere la curva: commutare in tempo guadagna di più; con 20 ms di ritardo si ottengono ancora circa due terzi; con 30 ms di ritardo il carrello non arriva mai in cima; con circa 60 ms di ritardo, l'attrazione che resta frena il carrello. Questi valori valgono per il montaggio predefinito.",
+        "gain_bound": "Il massimo che un passaggio può dare: tirare il carrello da lontano fino al centro guadagna I·Ψ(0), spingerlo di nuovo fuori altrettanto. La tensione indotta e la resistenza al rotolamento ne prendono una parte.",
+        "top_speed": "Per quanto bene Lei prema, c'è una velocità massima. Il carrello stesso induce nella bobina una corrente che lo frena, tanto più forte quanto più va veloce. A questa velocità quel freno toglie a un passaggio quanto la batteria può dare al massimo, anche premendo il più per tutta l'entrata e il meno per tutta l'uscita; oltre, toglie di più. La formula trascura l'induttanza della bobina; con essa il limite sta circa il 7 % più in alto."
+      },
+      "figures": {
+        "tau": "Costante di tempo",
+        "between": "Tra i pulsanti",
+        "current": "Corrente, pulsante premuto",
+        "coasting": "Corrente, a ruota libera",
+        "gain": "Miglior guadagno per passaggio",
+        "speed": "Velocità per la cima",
+        "vmax": "Velocità massima"
+      },
+      "computed": {
+        "system": "Insieme sono tre equazioni differenziali: dicono quanto rapidamente cambiano la posizione del carrello, la sua velocità e la corrente nella bobina, ciascuna attraverso le altre — k(x) accoppia la meccanica e il circuito. Il sistema non ha una soluzione in forma chiusa, perciò il motore di calcolo lo fa avanzare nel tempo passo per passo con il metodo classico di Runge–Kutta (RK4): ogni {{step}} ms, {{steps}} passi per ogni secondo. Il Suo browser esegue esattamente gli stessi passi mentre Lei gioca.",
+        "circuit": "Da solo, il circuito è il sistema del primo ordine del corso: dopo la pressione di un pulsante, la corrente sale verso U/R con la costante di tempo L/R. Il moto del carrello è un sistema del secondo ordine — posizione e velocità —, spinto dalla bobina e tirato dalla gravità sulle rampe.",
+        "dot": "un punto indica quanto rapidamente la grandezza cambia nel tempo: ẋ = dx/dt",
+        "fade": "sotto {{fade}} mm/s la resistenza al rotolamento entra gradualmente, perché un carrello fermo non ha una direzione a cui opporsi",
+        "alpha": "la pendenza del percorso dove si trova il carrello: zero nel tratto piano, s/R su una rampa",
+        "kappa": "la curvatura del percorso: zero nel tratto piano, 1/R su una rampa — dove la curva preme il carrello sul percorso di v²/R in più"
+      }
+    },
+    "checks": {
+      "cases": {
+        "coil": {
+          "rl_rise": {
+            "title": "La corrente sale",
+            "setting": "Pulsante + premuto, il carrello in cima a una rampa, lontano dalla bobina; letto dopo quattro costanti di tempo.",
+            "reads": "Collegata a una tensione, la corrente in una bobina sale solo lentamente, con la costante di tempo τ = L/R.",
+            "why": "Verifica il circuito della pagina: 94 mA dopo 5 ms, 96 mA alla fine."
+          },
+          "wheeler": {
+            "title": "L'induttanza della bobina",
+            "setting": "1600 spire, 60 mm di diametro medio, 50 mm di lunghezza.",
+            "reads": "La formula di Wheeler del 1928, in pollici e microhenry, precisa all'1 %.",
+            "why": "Verifica l'induttanza: i 118,1 mH della pagina vengono dalla forma SI della stessa formula; quella di Wheeler, così come è stampata, dà 117,8 mH. Lo 0,28 % rientra nel suo stesso uno per cento, perché il suo 9 e il suo 10 sono arrotondati."
+          },
+          "flux_centre": {
+            "title": "Il flusso del magnete nella bobina",
+            "setting": "Il magnete, Ø 20 × 10 mm e 1,3 T, al centro della bobina.",
+            "reads": "Ogni spira abbraccia una parte del flusso del piccolo magnete; sommato spira per spira su tutte le 1600.",
+            "why": "Verifica la curva Ψ(x), da cui vengono la tensione e la forza: la somma sulle spire coincide con la formula chiusa della pagina a meno di 10⁻⁷.",
+            "step": "La prima fonte dà il campo di una spira sul suo asse, la seconda che la mutua induttanza è la stessa nei due versi: il flusso del magnete attraverso la spira è il suo momento per quel campo per ampere. La terza scrive lo stesso per una bobina."
+          },
+          "charge": {
+            "title": "La carica, la stessa a ogni velocità",
+            "setting": "Senza pulsanti e senza resistenza al rotolamento, lasciato andare da metà altezza di una rampa; contata fino al centro della bobina.",
+            "reads": "Attraverso l'amperometro passa la variazione di flusso divisa per la resistenza, a qualunque velocità vada il carrello.",
+            "why": "Verifica la legge di Faraday sul ciclo dei passi temporali: 888 µC. Lo scarto dello 0,1 %: al centro la bobina trattiene ancora L·i/R, e la pagina disegna 200 volte al secondo.",
+            "step": "La fonte dà la carica di una bobina esploratrice senza induttanza. Con l'induttanza vale lo stesso, purché la corrente sia nulla all'inizio e alla fine; al centro lo è quasi."
+          },
+          "period": {
+            "title": "Senza bobina: un'altalena su archi",
+            "setting": "Bobina aperta, senza resistenza al rotolamento, lasciato andare da metà altezza di una rampa; il tempo di andata e ritorno.",
+            "reads": "Su ogni arco il carrello oscilla per mezzo periodo come un pendolo di lunghezza R; fra l'uno e l'altro attraversa due volte il tratto piano alla velocità della discesa.",
+            "why": "Verifica il percorso e il ciclo dei passi temporali: 2,71554 s a cinque decimali.",
+            "step": "La prima fonte dà il moto su un arco di circonferenza, con β = 0 per un corpo che scivola invece di rotolare; la seconda il suo periodo per qualsiasi ampiezza."
+          },
+          "brake": {
+            "title": "Il freno della bobina",
+            "setting": "Un carrello cento volte più pesante, 15 kg, perché rallenti appena; bobina chiusa, senza resistenza al rotolamento, lasciato andare da metà rampa. Misurato fino alla prima inversione a destra.",
+            "reads": "La tensione indotta k·v spinge una corrente che frena con k²v²/R; in un passaggio (1/R)·∫k²v dx, con la velocità v data dalla sola discesa.",
+            "why": "Verifica il freno di Lenz, che ferma prima il carrello in corsa: 1,10 mJ attraverso la bobina, misurati come l'altezza che manca al carrello pesante dall'altra parte.",
+            "step": "Le fonti danno la forza frenante di un magnete in una bobina e la potenza di un conduttore in moto; sommate lungo il percorso, con la velocità ricavata dall'energia, danno la perdita di un passaggio."
+          },
+          "energy_account": {
+            "title": "Il bilancio energetico torna",
+            "setting": "Dieci secondi premendo secondo la regola: + in entrata, − in uscita.",
+            "reads": "Ciò che dà la batteria diventa calore nel filo, perdita per rotolamento, scintille al rilascio, l'urto al finecorsa, moto e altezza del carrello ed energia nel campo della bobina.",
+            "why": "Verifica tutto insieme: 953 mJ dalla batteria, ritrovati a meno di 4 · 10⁻⁷.",
+            "step": "Le fonti danno l'energia nel campo di una bobina e la corrente nel circuito; il bilancio si limita a sommare le voci."
+          }
+        }
+      },
+      "symbols": {
+        "R": "la resistenza della bobina",
+        "a_in": "il raggio della bobina, in pollici",
+        "b_in": "la lunghezza della bobina, in pollici",
+        "n": "spire",
+        "Psi": "flusso attraverso tutte le spire",
+        "dipole": "il momento magnetico del magnete",
+        "a": "il raggio medio di una spira",
+        "z": "la distanza di una spira dal magnete, lungo l'asse",
+        "Br": "la rimanenza del magnete",
+        "V": "il volume del magnete",
+        "Q": "carica attraverso l'amperometro",
+        "R_arc": "il raggio degli archi delle rampe",
+        "l": "lunghezza del tratto piano",
+        "v0": "velocità nel tratto piano",
+        "dE": "energia persa in un passaggio",
+        "coupling": "accoppiamento dΨ/dx: volt per m/s, newton per ampere",
+        "x": "la posizione del carrello",
+        "W": "perdite: rotolamento, scintille, finecorsa",
+        "Emech": "l'energia cinetica e potenziale del carrello",
+        "h0": "altezza da cui viene lasciato il carrello",
+        "hx": "altezza della pista in x"
+      }
+    }
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "experiments": {
+    "snake": {
+      "at": {
+        "row": "Sechzig Würfel, geworfen und zu einer langen Reihe gelegt: eine Schlange. Beginnen Sie auf einem der ersten sechs, lesen Sie die Augenzahl ab und zählen Sie um so viele Würfel weiter. Dort lesen Sie wieder ab und zählen weiter, bis der nächste Schritt über das Ende hinausginge: Das ist Ihr letzter Würfel.",
+        "other": "Jemand anders beginnt auf einem anderen der ersten sechs und zählt genauso. Fast immer endet er auf Ihrem letzten Würfel.",
+        "trick": "So kann ein Zauberkünstler Ihren letzten Würfel nennen, ohne zu wissen, wo Sie begonnen haben: Er zählt selbst vom ersten Würfel an."
+      },
+      "view": "Die Reihe der Würfel als Schlange gelegt, vom Kopf oben links an, jeder Würfel mit seiner Augenzahl; die Sprünge der Wege als Bögen, der letzte Würfel jedes Wegs umringt, der Würfel, auf dem sich alle Wege treffen, hervorgehoben",
+      "play": {
+        "title": "Werfen und zählen",
+        "hint": "Kreuzen Sie die Würfel an, auf denen die Wege beginnen, unter den ersten {{count}}, oder klicken Sie sie in der Reihe an; jeder Weg wird Sprung für Sprung gezeichnet. «Neue Reihe» wirft die nächste Reihe; zehn, hundert oder tausend Reihen mehr zählen aus, wie oft die Wege auf demselben Würfel enden. Dieselben Reihen fallen jedes Mal gleich.",
+        "starts": "Start auf Würfel",
+        "all": "Alle {{count}}",
+        "new": "Neue Reihe",
+        "throw": "{{batch}} Reihen werfen",
+        "caption": "Reihe {{row}} des Laufs: {{dice}} Würfel vom Kopf oben links an, die Starts auf den ersten {{count}}. Bögen: die Sprünge jedes Wegs; umringt: die letzten Würfel; hervorgehoben: wo sich alle Wege treffen. Schematisch.",
+        "status_one": "Reihe {{row}}: Der Weg von Würfel {{start}} endet auf Würfel {{last}}.",
+        "status_met": "Reihe {{row}}: Die Wege von den Würfeln {{starts}} treffen sich auf Würfel {{meet}} und enden alle auf Würfel {{last}}.",
+        "status_apart": "Reihe {{row}}: Die Wege von den Würfeln {{starts}} enden auf {{count}} verschiedenen Würfeln: {{lasts}}.",
+        "expected": "Genau berechnet für eine Reihe dieser Länge: die Wahrscheinlichkeit, dass die Wege von den angekreuzten Würfeln auf demselben Würfel enden, und dass es die Wege von allen {{count}} Starts tun."
+      },
+      "figures": {
+        "rows": "Geworfene Reihen",
+        "together": "Reihen mit einem letzten Würfel",
+        "share": "Anteil der Reihen (%)",
+        "chance": "Wahrscheinlichkeit, diese Starts (%)",
+        "all": "Wahrscheinlichkeit, alle {{count}} Starts (%)"
+      },
+      "length": {
+        "title": "Die Länge der Reihe",
+        "hint": "Die Wahrscheinlichkeit, dass die Wege auf demselben Würfel enden, gegen die Zahl der Würfel in der Reihe: von den angekreuzten Würfeln und von allen {{count}} Starts. Gestrichelt: die eingestellte Reihe.",
+        "these": "Angekreuzte Würfel",
+        "all": "Alle {{count}} Starts",
+        "dice": "Würfel in der Reihe",
+        "value": "Auf einem Würfel enden (%)",
+        "now": "diese Reihe"
+      },
+      "change": {
+        "title": "Die Schlange ändern",
+        "hint": "Machen Sie die Reihe länger oder kürzer, oder nehmen Sie andere Würfel. Eine längere Reihe behält ihre Würfel und bekommt am Schwanz neue dazu.",
+        "dice": "Würfel in der Reihe",
+        "die": "Würfel",
+        "die_option": "W{{sides}}",
+        "status": "Ein Weg springt im Mittel {{mean}} Würfel weit; die Wege beginnen auf den ersten {{count}} Würfeln."
+      },
+      "model": {
+        "intro": "Zwei Wege, die auf demselben Würfel landen, lesen von da an dieselben Augenzahlen ab: Sie gehen gemeinsam weiter, zum selben letzten Würfel. Es kommt also nur darauf an, ob sie sich treffen, bevor die Reihe zu Ende ist.",
+        "step": "Ein Weg springt so weit, wie sein Würfel zeigt, im Mittel um den Durchschnitt der Seiten: 3.5 Würfel bei einem sechsseitigen Würfel.",
+        "hop": "Bis sie sich treffen, springt der hintere Weg als Nächster. Er landet auf einem der sechs Würfel vor ihm, jeder gleich wahrscheinlich, und auf einem davon steht der vordere Weg: Jeder solche Sprung trifft ihn mit der Wahrscheinlichkeit 1/6, was auch vorher geschah.",
+        "landing": "Die Wahrscheinlichkeit, dass ein Weg auf einem bestimmten Würfel landet, pendelt sich rasch auf eins durch den mittleren Sprung ein: Ein Weg landet auf zwei von sieben Würfeln.",
+        "numbers": "In einer Reihe von sechzig Würfeln machen zwei Wege zusammen etwa 2 · 60/3.5 ≈ 34 Sprünge, jeder mit seiner Wahrscheinlichkeit von 1/6. Die Wege von den Würfeln 1 und 5 enden mit einer Wahrscheinlichkeit von 99.6 % auf demselben Würfel, alle sechs mit 99.1 %. In einer Reihe von zwanzig tun es alle sechs nur mit 58.8 %, in einer von dreissig mit 83.8 %.",
+        "fade": "Weit genug hinten in der Reihe multipliziert jeder weitere Würfel die Wahrscheinlichkeit, getrennt zu bleiben, mit demselben Faktor: 0.908 bei sechsseitigen Würfeln, sie halbiert sich also alle 7.2 Würfel."
+      },
+      "symbols": {
+        "step": "mittlerer Sprung: um wie viele Würfel ein Weg im Mittel weitergeht",
+        "a": "Augenzahl eines Würfels",
+        "s": "Seiten des Würfels",
+        "hop": "Wahrscheinlichkeit, dass ein Sprung auf dem Würfel des anderen Wegs landet",
+        "u": "Wahrscheinlichkeit, dass der Weg vom ersten Würfel auf Würfel n landet",
+        "n": "Platz des Würfels in der Reihe",
+        "q": "Wahrscheinlichkeit, dass die Wege nicht alle auf demselben Würfel enden",
+        "N": "Würfel in der Reihe",
+        "alpha": "Rate, mit der diese Wahrscheinlichkeit fällt, pro Würfel",
+        "C": "ein Faktor, den die Starts festlegen"
+      },
+      "computed": {
+        "system": "Hier bewegt sich nichts nach einer Differentialgleichung. Die Seite berechnet die Wahrscheinlichkeit genau, mit einer Markow-Kette über die Abstände zwischen den Wegen (der Bocksprung-Kette von Lagarias, Rains und Vanderbei): Ihr Zustand ist, wie weit jeder Weg vor dem hintersten steht und wie viele Würfel der vorderste noch vor sich hat.",
+        "chain": "Für zwei Wege: Der hintere springt um a = 1 … s, jedes mit der Wahrscheinlichkeit 1/s. Auf den Würfel des anderen: Sie sind eins. Davor: Der Abstand schrumpft. Darüber hinaus: Nun ist der andere hinten, und der vordere hat weniger Würfel vor sich; ein Sprung über das Ende der Reihe hinaus lässt die Wege für immer getrennt, das zählt der letzte Term.",
+        "q": "Wahrscheinlichkeit, dass die beiden Wege nie auf demselben Würfel landen",
+        "d": "Abstand: um wie viele Würfel der vordere Weg vorne steht",
+        "m": "Würfel, die der vordere Weg noch vor sich hat",
+        "a": "Augenzahl des Würfels, auf dem der hintere Weg steht",
+        "s": "Seiten des Würfels",
+        "many": "Mit mehr Wegen ist der Zustand die Menge ihrer Abstände: höchstens 2⁵ = 32 Mengen für sechs Starts mit sechsseitigen Würfeln, 2¹¹ für zwölf. Ein Würfel, auf dem noch kein Weg stand, ist ein frischer, gerechter Wurf, darum ist die Kette genau. Die Wahrscheinlichkeit, getrennt zu bleiben, wird selbst berechnet, nicht als eins minus die Wahrscheinlichkeit, sich zu treffen: So behält sie ihre Stellen, auch wo sie winzig ist.",
+        "random": "Die Reihen zieht ein Zufallsgenerator mit Startwert (Mulberry32, aus ganzen Zahlen mit 32 Bit). Reihe k des Laufs wird mit dem Startwert plus k geworfen, ihre Würfel der Reihe nach. Derselbe Startwert gibt in Ihrem Browser, im Rechenkern der Seite und in ihren Tests dieselbe Reihe.",
+        "face": "Aus der i-ten Zahl des Generators wird die Augenzahl des i-ten Würfels.",
+        "ai": "Augenzahl von Würfel i",
+        "ui": "i-te Zahl des Zufallsgenerators, von 0 bis unter 1",
+        "check": "Die Tests der Seite werfen jede mögliche Reihe aus wenigen Würfeln und zählen in ganzen Zahlen aus, wie oft die Wege gemeinsam enden; sie halten die Kette an die Tabellen der Arbeit für Karten mit den Werten 1 bis 10 und die geworfenen Reihen an die genaue Wahrscheinlichkeit, innerhalb von drei Standardfehlern. Gerechnet wird in Ihrem Browser, mit denselben Formeln wie im Rechenkern der Seite.",
+        "left_out": "Weggelassen: Würfel, die nicht gerecht fallen oder nicht der Reihe nach gelegt sind, und wer sich verzählt. Und ein echtes Kartenspiel, dessen Karten nicht unabhängig voneinander sind wie Würfel: Für 52 Karten findet die Arbeit einen Unterschied von weniger als einem Prozent."
+      },
+      "sweet": {
+        "trick": "Der Trick: Es ist ein Kartentrick, der von Martin Kruskal. Ein Zuschauer wählt heimlich eine der ersten Karten eines gemischten Spiels und zählt nach den Werten der Karten durch das Spiel; der Zauberkünstler zählt auch, von der ersten Karte an, und nennt die letzte Karte des Zuschauers. Er liegt richtig, weil sich die beiden Wege fast immer treffen. Mit der ersten Karte zu beginnen, ist seine beste Wahl.",
+        "magician": "Zauberkünstler liegt richtig (%)",
+        "landing": "Weg von Würfel 1 endet auf dem letzten Würfel (%)",
+        "factor": "Getrennt bleiben, Faktor pro Würfel",
+        "halving": "Halbiert sich alle … Würfel",
+        "cards": "Mit zehnseitigen Würfeln steht eine Reihe von 52 für ein Spiel von 52 Karten mit den Werten 1 bis 10: Dort irrt sich der Zauberkünstler in 15.1 % der Fälle, wie Lagarias, Rains und Vanderbei genau berechnet haben. Mit sechsseitigen Würfeln in einer Reihe von sechzig liegt er in 99.7 % der Fälle richtig: Je kürzer die Sprünge, desto früher treffen sich die Wege.",
+        "chart_hint": "Die Wahrscheinlichkeit, dass sich der Zauberkünstler irrt, gegen die Länge der Reihe, logarithmisch, für jeden Würfel. Gerade Linien: Die Wahrscheinlichkeit fällt mit jedem Würfel um denselben Faktor, umso langsamer, je grösser der Würfel.",
+        "misses": "Zauberkünstler irrt sich",
+        "halves": "Sie halbiert sich alle 3.4 Würfel mit vier Seiten, alle 7.2 mit sechs, 12.4 mit acht, 19.0 mit zehn und 27.0 mit zwölf: ungefähr wie das Quadrat der Seitenzahl.",
+        "last": "Und der Weg vom ersten Würfel endet nur zwei von sieben Malen genau auf dem letzten Würfel der Reihe: Wer vom Kopf an zählt, schiesst meist über den Schwanz hinaus. Schneiden Sie die Reihe nach Ihrem letzten Würfel ab und zählen Sie von einem anderen Start aus neu: Nun geht es genau am Ende auf, wann immer der neue Weg den alten trifft – fast immer."
+      }
+    },
+    "checks": {
+      "cases": {
+        "snake": {
+          "landing": {
+            "title": "Ein Weg landet auf zwei von sieben Würfeln",
+            "setting": "Eine Reihe von sechzig sechsseitigen Würfeln; der Weg vom ersten Würfel.",
+            "reads": "Ein Würfel zeigt im Mittel 3.5 Augen. Ein Weg geht also 3.5 Würfel pro Sprung weiter und landet weit hinten in der Reihe mit der Wahrscheinlichkeit 1/3.5 = 2/7 auf einem bestimmten Würfel.",
+            "why": "Prüft die Wahrscheinlichkeit der Seite, dass der Weg vom ersten Würfel auf dem letzten Würfel der Reihe landet: 0.2857142873 beim sechzigsten Würfel, 5.5 Milliardstel über 2/7. Ein falsch gezählter Sprung oder eine fehlende Seite würde sie verschieben.",
+            "step": "Die Quellen geben das Mittel eines Würfels, 3.5, und den Erneuerungssatz: Die erwartete Zahl der Landungen zwischen t und t + h strebt gegen h/μ, μ der mittlere Sprung. Mit h = 1 ist das die Wahrscheinlichkeit, auf einem Würfel zu landen, 1/3.5."
+          },
+          "cards": {
+            "title": "Der Kartentrick mit Karten von 1 bis 10",
+            "setting": "Eine Reihe von 52 zehnseitigen Würfeln: ein Spiel von 52 Karten mit zufälligen Werten von 1 bis 10.",
+            "reads": "Der Zauberkünstler zählt von der ersten Karte an, der Zuschauer von einer der ersten zehn, zufällig gewählt. Lagarias, Rains und Vanderbei haben genau berechnet, wie oft sie auf verschiedenen Karten enden: 0.150944.",
+            "why": "Prüft die ganze Kette an einer anderswo berechneten Zahl: Die Seite gibt 0.1509440, innerhalb einer halben Einheit der letzten Stelle der Tabelle."
+          },
+          "rows": {
+            "title": "Zehntausend Reihen",
+            "setting": "Sechzig sechsseitige Würfel, Wege von den Würfeln 1 und 2, 10 000 Reihen ab dem Startwert 1975.",
+            "reads": "Die Bocksprung-Kette für zwei Wege gibt die Wahrscheinlichkeit, dass sie auf demselben Würfel enden: p = 99.650 %. Der Anteil von R Reihen, die die Seite wirft, streut um p mit dem Standardfehler √(p·(1 − p)/R).",
+            "why": "Prüft die Reihen, die die Seite wirft: In 9973 der 10 000 enden die Wege gemeinsam, 99.73 %, 1.4 Standardfehler über p. Erlaubt sind drei, 0.18 % von p. Ein Generator, der einzelne Seiten bevorzugte, fiele hier durch.",
+            "step": "Die Bocksprung-Kette der Arbeit rückt den hinteren Stein um den Wert einer Karte vor, jeden mit der Wahrscheinlichkeit 1/B, bis beide auf einer Karte stehen; für zwei Wege in einer Reihe von sechzig Würfeln gibt sie p. Eine Reihe zählt 1, wo die Wege gemeinsam enden, sonst 0: Mittel p, Streuung √(p·(1 − p)); der Anteil von R Reihen hat den Standardfehler √(p·(1 − p)/R). Weiter als drei liegt er nur in etwa drei von tausend Läufen daneben."
+          },
+          "rate": {
+            "title": "Wie schnell die Wahrscheinlichkeit fällt, getrennt zu bleiben",
+            "setting": "Sechsseitige Würfel, zwei Wege, eine lange Reihe.",
+            "reads": "Die Wahrscheinlichkeit, getrennt zu bleiben, fällt wie exp(−αN). Die Arbeit schränkt α ein zwischen α⁺ = 0.0901 und α⁻ = 0.1192, den Wurzeln ihrer zwei Gleichungen für B = 6.",
+            "why": "Prüft die Wahrscheinlichkeit weit hinten in der Reihe: Das α der Seite, 0.0961, liegt zwischen den Schranken. Eine Kette, die die Wege zu oft oder zu selten treffen liesse, fiele heraus.",
+            "step": "Satz 4.1: Die Wahrscheinlichkeit fällt wie exp(−αN). (4.13) legt sie zwischen P⁺ und P⁻, die nach Satz 4.2 wie exp(−α⁺N) und exp(−α⁻N) fallen; also liegt α zwischen α⁺ und α⁻. Der Fall nimmt ihre Mitte, 0.1047, und erlaubt die halbe Spanne, 13.9 %."
+          }
+        }
+      },
+      "symbols": {
+        "snake_mu": "der mittlere Sprung: um wie viele Würfel ein Weg im Mittel weitergeht",
+        "snake_eyes": "Augenzahl eines Würfels, 1 bis 6",
+        "snake_renewal": "erwartete Zahl der Würfel, auf denen der Weg bis Würfel t landet",
+        "snake_die": "Platz des Würfels in der Reihe",
+        "snake_miss": "Wahrscheinlichkeit, dass der Zauberkünstler die falsche letzte Karte nennt",
+        "snake_q": "Wahrscheinlichkeit, dass die Wege von den Karten 1 und j von 52 auf verschiedenen Karten enden",
+        "snake_start": "die Karte, auf der der Zuschauer beginnt, eine der ersten zehn",
+        "snake_share": "Anteil der R Reihen, in denen die Wege auf demselben Würfel enden",
+        "snake_together": "Reihen, in denen die Wege auf demselben Würfel enden",
+        "snake_rows": "geworfene Reihen",
+        "snake_p": "Wahrscheinlichkeit, dass die Wege auf demselben Würfel enden",
+        "snake_error": "Standardfehler des Anteils",
+        "snake_alpha": "Rate, mit der die Wahrscheinlichkeit, getrennt zu bleiben, fällt, pro Würfel",
+        "snake_bounds": "die Schranken der Arbeit für diese Rate, für B = 6"
+      }
+    }
+  }
+}

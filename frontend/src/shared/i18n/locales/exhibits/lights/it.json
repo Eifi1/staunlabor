@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "lights": {
+      "at": {
+        "ring": "Sette lampade stanno in cerchio, sotto ciascuna un tasto. Un tasto commuta la propria lampada e le due accanto: ciò che era acceso si spegne, ciò che era spento si accende.",
+        "goal": "Le lampade partono da uno schema qualsiasi, e lo scopo è accenderle tutte e sette o spegnerle tutte e sette.",
+        "guess": "Prima di premere: di quanti tasti ha bisogno la partenza, e conta l’ordine in cui li preme?"
+      },
+      "view_board": "Le lampade e i loro tasti, in cerchio o in griglia",
+      "view_trick": "Sette lampade con cinque tasti premuti, sei con quattro, e quante volte viene commutata ogni lampada",
+      "key_one": "Tasto {{k}}, premuto una volta",
+      "key_other": "Tasto {{k}}, premuto {{count}} volte",
+      "play": {
+        "title": "Lampade e tasti",
+        "hint": "Tocchi un tasto: la sua lampada e quelle accanto si commutano. Il numero su un tasto conta quante volte è stato premuto.",
+        "caption_ring": "Fuori le lampade, numerate dall’alto, dentro ogni tasto sotto la sua lampada; un tasto indicato mostra le tre lampade che commuta. Riquadrati: i tasti che raggiungono lo scopo con meno pressioni.",
+        "caption_grid": "Ogni casella è una lampada con il suo tasto; un tasto commuta la sua casella e quelle sopra, sotto, a sinistra e a destra. Riquadrati: i tasti che raggiungono lo scopo con meno pressioni.",
+        "shape": "Tavola",
+        "shapes": {
+          "ring": "Cerchio",
+          "grid": "Griglia"
+        },
+        "goal": "Scopo",
+        "goals": {
+          "on": "tutte accese",
+          "off": "tutte spente"
+        },
+        "size_ring": "Lampade nel cerchio",
+        "size_ring_hint": "Da 3 a 30. Se il loro numero è divisibile per tre, si può risolvere solo un quarto delle partenze.",
+        "size_grid": "Lampade per lato",
+        "size_grid_hint": "Da 2 × 2 a 9 × 9. Con 5 × 5 si può risolvere un quarto delle partenze.",
+        "show": "Mostra i tasti",
+        "show_hint": "Riquadra il minor numero di tasti che raggiunge lo scopo.",
+        "solve": "Risolvi",
+        "again": "Di nuovo",
+        "new": "Nuova partenza",
+        "lit": "Lampade accese",
+        "of": "su {{n}}",
+        "fewest": "Meno pressioni fino allo scopo",
+        "other": "verso «{{goal}}»: {{k}}",
+        "made": "Pressioni finora",
+        "odd": "tasti premuti un numero dispari di volte: {{k}}",
+        "ways": "Scelte di tasti fino allo scopo",
+        "rank": "rango {{r}}",
+        "share": "Partenze risolvibili",
+        "starts": "{{some}} su {{all}}",
+        "status": {
+          "done_on": "Tutte le {{n}} lampade accese. Pressioni: {{made}}.",
+          "done_off": "Tutte le {{n}} lampade spente. Pressioni: {{made}}.",
+          "open_one": "{{lit}} lampade accese su {{n}}. Lo scopo è a una pressione.",
+          "open_other": "{{lit}} lampade accese su {{n}}. Lo scopo è a {{fewest}} pressioni.",
+          "stuck": "{{lit}} lampade accese su {{n}}: da qui nessuna scelta di tasti raggiunge lo scopo. Su questa tavola si può risolvere solo il {{share}} % delle partenze."
+        }
+      },
+      "trick": {
+        "seven": "Sette lampade",
+        "six": "Sei lampade",
+        "caption": "A sinistra: i cinque tasti colorati premuti una volta ciascuno; il numero su una lampada conta quante volte viene commutata, e solo un numero dispari la cambia. A destra: quattro tasti premuti, ogni lampada commutata due volte, nulla cambia."
+      },
+      "sweet": {
+        "trick": "Un tasto non guarda le lampade, le commuta. Conta quindi solo quante volte ogni lampada viene commutata, e di questo solo se è pari o dispari. Un tasto premuto due volte riporta le sue lampade com’erano; le stesse pressioni in qualsiasi ordine commutano ogni lampada lo stesso numero di volte. Conta solo quali tasti sono stati premuti un numero dispari di volte.",
+        "numbers": "Con sette lampade, i cinque tasti diversi dai due che stanno a due posti di distanza da una lampada, da una parte e dall’altra, commutano quella lampada tre volte e ognuna delle altre due volte: cambia solo lei. Ogni lampada si può correggere da sola, quindi ognuna delle 128 partenze si può risolvere, in un solo modo. Con sei lampade, i tasti 1, 2, 4 e 5 commutano ogni lampada due volte e non cambiano nulla; nessuna lampada si può cambiare da sola, e solo 16 delle 64 partenze si possono risolvere."
+      },
+      "model": {
+        "intro": "Una lampada accesa vale 1, una spenta 0, e commutare aggiunge 1, con 1 + 1 = 0: aritmetica con due valori, modulo 2. Così Anderson e Feil hanno risolto la griglia 5 × 5 (Mathematics Magazine, 1998); il cerchio di sette funziona allo stesso modo.",
+        "adding": "Dopo le pressioni, le lampade sono la partenza più lo schema di ogni tasto tante volte quante è stato premuto. La somma non dipende dall’ordine, e uno schema sommato due volte non fa nulla: ogni tasto conta una volta o per niente.",
+        "boards": "Nel cerchio (a sinistra) una lampada è commutata dal proprio tasto e dai due accanto, tutto intorno al cerchio; nella griglia (a destra) dal proprio e da fino a quattro vicini, senza i tasti oltre il bordo. In ogni caso A è simmetrica: il tasto j commuta la lampada i esattamente quando il tasto i commuta la lampada j.",
+        "goal": "I tasti da premere risolvono N equazioni con due valori: il cambiamento dalla partenza allo scopo, g tutto a uno per «tutte accese» e tutto a zero per «tutte spente».",
+        "goal_numbers": "La prima partenza della pagina, dal seme 5: le lampade 3 e 5 accese. I tasti 2, 4 e 6 accendono tutte e sette; gli altri quattro, 1, 3, 5 e 7, le spengono tutte.",
+        "count": "r, il rango di A, è il numero di tasti che agiscono indipendentemente l’uno dall’altro; d = N − r scelte di tasti indipendenti non cambiano nulla, gli schemi silenziosi. Perciò delle 2^N partenze solo 2^r si possono risolvere, una quota di 2^−d, e ciascuna con 2^d scelte di tasti.",
+        "test": "Una partenza si può risolvere esattamente quando ogni schema silenzioso copre un numero pari delle lampade che devono cambiare (teorema 1 di Anderson e Feil, poiché A è simmetrica): ogni tasto commuta un numero pari delle lampade di uno schema silenzioso, quindi un numero dispari non si può mai correggere.",
+        "grid_numbers": "5 × 5: rango 23, due schemi silenziosi e la loro somma; 2²³ = 8 388 608 delle 33 554 432 partenze si possono risolvere, un quarto, ciascuna in quattro modi. La configurazione f di Anderson e Feil richiede 6 pressioni, il minimo dei suoi quattro modi; da «tutte accese» a «tutte spente» ne servono 15, tante quante la partenza più difficile (Jaap's Puzzle Page). Con 4 × 4 d = 4, un sedicesimo delle partenze; con 9 × 9 d = 8, una su 256, e da «tutte accese» a «tutte spente» ci sono 256 modi.",
+        "ring": "In un cerchio d vale 2 quando il numero di lampade è divisibile per tre, e zero altrimenti (Sitaraman 2016): allora i tasti premuti e non premuti secondo 1, 1, 0, 1, 1, 0, …, e lo stesso schema ruotato, non cambiano nulla.",
+        "ring_numbers": "Sette lampade: tutte le 128 partenze si possono risolvere, ciascuna in un modo. Sei lampade: 16 delle 64, ciascuna in quattro modi. Trenta lampade: di nuovo un quarto.",
+        "complement": "Premere tutti i tasti di un cerchio commuta ogni lampada tre volte, cioè tutte. In un cerchio dove ogni partenza ha un solo modo, i tasti verso «tutte accese» sono quindi esattamente quelli tralasciati verso «tutte spente», e le loro pressioni sommano n.",
+        "complement_numbers": "Delle 128 partenze con sette lampade, 1, 7, 21, 35, 35, 21, 7 e 1 richiedono da 0 a 7 pressioni verso «tutte accese». Se vale l’uno o l’altro scopo, come all’exhibit, nessuna ne richiede più di tre, in media 2,41."
+      },
+      "computed": {
+        "system": "Nessun passo di tempo e nessuna equazione differenziale: N equazioni con due valori, risolte di nuovo dopo ogni pressione.",
+        "reduce": "Eliminazione di Gauss-Jordan modulo 2 su A accanto alla matrice identità: E è A ridotta, R registra i passi. Dove R·(g + s₀) è zero nelle righe oltre il rango, una soluzione preme i tasti pivot che indica e lascia stare i tasti liberi.",
+        "fewest": "Le meno pressioni: ognuna delle 2^d combinazioni di schemi silenziosi viene sommata a turno, e si tiene quella con meno tasti.",
+        "solved": "La tavola più onerosa, 9 × 9: 81 equazioni, l’eliminazione di 81 righe di 162 valori e 256 combinazioni da confrontare.",
+        "starts": "Una nuova partenza accende ogni lampada con pari probabilità, da Mulberry32 e da un seme, così ogni partenza è probabile quanto un’altra: con 5 × 5 se ne può risolvere circa una su quattro. La prima partenza della pagina viene dal seme 5; «Nuova partenza» prende il successivo.",
+        "left_out": "Tralasciato: i tasti e le lampade dell’exhibit stessi (un tasto che si inceppa, una lampada che si guasta); altre tavole (un toro, una griglia esagonale, una rete qualsiasi) e lampade con più di due stati; un metodo che una persona possa seguire a mano, come inseguire le luci riga per riga giù per la griglia."
+      },
+      "symbols": {
+        "s": "le lampade dopo le pressioni, 1 accesa, 0 spenta",
+        "s0": "le lampade alla partenza",
+        "A": "gli schemi dei tasti affiancati: 1 dove il tasto j commuta la lampada i",
+        "x": "i tasti premuti un numero dispari di volte, 1 ciascuno",
+        "i": "il posto di una lampada nel cerchio, contato tutto intorno",
+        "rc": "la riga e la colonna di una lampada nella griglia",
+        "g": "lo scopo: tutto 1 per «tutte accese», tutto 0 per «tutte spente»",
+        "N": "lampade, tante quanti i tasti",
+        "r": "il rango di A",
+        "d": "schemi silenziosi indipendenti, N − r",
+        "v": "uno schema silenzioso: tasti che insieme non cambiano nessuna lampada",
+        "n": "lampade nel cerchio",
+        "x10": "i tasti verso «tutte accese» e verso «tutte spente»",
+        "one": "ogni tasto una volta",
+        "count": "il numero di tasti premuti",
+        "R": "i passi dell’eliminazione, come matrice",
+        "E": "A ridotta",
+        "p": "la colonna dell’i-esimo pivot",
+        "xstar": "i meno tasti",
+        "c": "se lo schema silenzioso k viene sommato, 0 o 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "lights": {
+          "quarter": {
+            "title": "5 × 5: un quarto delle partenze",
+            "setting": "La griglia 5 × 5, scopo «tutte spente», la configurazione g di Anderson e Feil.",
+            "reads": "Anderson e Feil: l’eliminazione di Gauss-Jordan dà una matrice di rango 23 con due variabili libere; una configurazione è vincibile se e solo se è perpendicolare ai due vettori n1 e n2, quindi delle 2²⁵ configurazioni solo un quarto è vincibile.",
+            "why": "Verifica l’eliminazione della pagina sul rango dell’articolo: 2²³ delle 2²⁵ partenze, il 25 %. Neanche la pagina può risolvere g, come dice l’articolo."
+          },
+          "four_ways": {
+            "title": "La f di Anderson e Feil: 6 pressioni",
+            "setting": "La griglia 5 × 5, scopo «tutte spente», la configurazione f di Anderson e Feil.",
+            "reads": "Anderson e Feil: le quattro strategie vincenti di una configurazione vincibile b sono Rb, Rb + n1, Rb + n2 e Rb + n1 + n2; per f stampano Rf e i due vettori.",
+            "why": "Verifica le meno pressioni della pagina sui vettori stampati nell’articolo, sommati a mano: Rf preme 6 tasti, Rf + n1 14, gli altri due 12 ciascuno."
+          },
+          "ring_seven": {
+            "title": "Sette lampade: tutte le 128 partenze",
+            "setting": "Il cerchio di sette, la prima partenza della pagina.",
+            "reads": "Sitaraman: un anello di lunghezza n è completamente risolvibile se e solo se n ≢ 0 (mod 3); completamente risolvibile significa che ogni configurazione di lampadine ha un’unica scelta di interruttori che le spegne tutte.",
+            "why": "Verifica il rango della pagina per le sette lampade dell’exhibit: 7 non è multiplo di 3, quindi tutte le 2⁷ = 128 partenze, ciascuna in un modo."
+          },
+          "ring_six": {
+            "title": "Sei lampade: 16 delle 64 partenze",
+            "setting": "Il cerchio di sei, scopo «tutte accese», solo la lampada 1 accesa.",
+            "reads": "Sitaraman: in un anello uno schema che non cambia nulla deve essere 1, 1, 0, 1, 1, 0, …, il che è possibile esattamente quando n è divisibile per tre. Appunti di seminario dell’Università Ben Gurion: se δ è la dimensione del nucleo, si possono raggiungere 2^(|V| − δ) configurazioni.",
+            "why": "Verifica il rango della pagina per sei lampade: si possono risolvere 16 partenze, un quarto; la partenza della pagina, una lampada accesa, non è tra queste.",
+            "step": "Nessuna fonte conta le partenze delle sei lampade. Lo schema 110110 e le sue rotazioni 011011 e 101101, insieme al non premere nulla, sono quattro scelte di tasti che non cambiano nulla, e due qualsiasi delle tre danno insieme la terza: δ = 2. Quindi 2^(6 − 2) = 16 delle 64 partenze."
+          },
+          "nine": {
+            "title": "9 × 9: 256 modi da «tutte accese» a «tutte spente»",
+            "setting": "La griglia 9 × 9, tutte le lampade accese, scopo «tutte spente».",
+            "reads": "La tabella di Anderson e Feil dà la dimensione dello spazio nullo per griglie n × n, 8 per 9 × 9; dove è zero, ogni configurazione è vincibile in un solo modo. OEIS A075462 conta le soluzioni del problema «tutte accese»: 256 per 9 × 9.",
+            "why": "Verifica i modi della pagina sulla sua tavola più onerosa: 2⁸ = 256, l’8 della tabella come numero."
+          },
+          "fifteen": {
+            "title": "5 × 5: da «tutte accese» a «tutte spente» in 15",
+            "setting": "La griglia 5 × 5, tutte le lampade accese, scopo «tutte spente».",
+            "reads": "OEIS A075464: il minor numero di pressioni che risolve il problema «tutte accese» su un quadrato n × n, 15 per 5 × 5. Jaap's Puzzle Page: nessuna posizione richiede più di 15 pressioni.",
+            "why": "Verifica le meno pressioni della pagina, il migliore di quattro modi, sulle 15 pubblicate."
+          }
+        }
+      },
+      "symbols": {
+        "lights_r": "rango della matrice della griglia 5 × 5",
+        "lights_N": "lampade della griglia",
+        "lights_x": "una scelta di tasti che risolve f",
+        "lights_Rf": "la soluzione stampata nell’articolo",
+        "lights_n12": "i due vettori dell’articolo, schemi silenziosi",
+        "lights_count": "numero di tasti premuti",
+        "lights_n": "lampade nel cerchio",
+        "lights_v": "tasti che insieme non cambiano nulla",
+        "lights_delta": "dimensione del nucleo: schemi silenziosi indipendenti",
+        "lights_null": "spazio nullo della matrice della griglia 9 × 9",
+        "lights_a": "meno pressioni da «tutte accese» a «tutte spente» su una griglia n × n"
+      }
+    }
+  }
+}

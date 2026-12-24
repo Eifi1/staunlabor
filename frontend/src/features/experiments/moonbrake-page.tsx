@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/moonbrake";
 import { ExhibitFrame } from "./exhibit-frame";
 import { MoonbrakeComputed, MoonbrakeModel, MoonbrakeTrick } from "./moonbrake-sections";
 import { DistanceChart, SceneView, kmText, turnText } from "./moonbrake-views";
@@ -72,6 +73,7 @@ export function MoonbrakePage() {
   return (
     <ExhibitFrame
       exhibit="moonbrake"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.moonbrake.at.moon")}</p>

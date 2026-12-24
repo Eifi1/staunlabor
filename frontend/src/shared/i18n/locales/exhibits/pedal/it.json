@@ -1,0 +1,224 @@
+{
+  "experiments": {
+    "pedal": {
+      "at": {
+        "bike": "Una bicicletta su un cavalletto; la ruota posteriore fa girare un generatore. Con degli interruttori gli si collegano un riscaldatore a immersione in una tazza d’acqua, una lampadina o una lampada LED.",
+        "heavy": "Se non è acceso niente, i pedali girano quasi a vuoto. Accendete il riscaldatore e diventano pesanti di colpo: solo la corrente nel generatore frena.",
+        "question": "Quanto si pedala prima che l’acqua bolla? E quanto costa la stessa energia dalla presa?"
+      },
+      "view_scene": "La bicicletta sul cavalletto con il ciclista, il generatore, la tazza e le lampade",
+      "view_chart": "La potenza ai pedali in funzione della cadenza, con la potenza dei tre ciclisti",
+      "view_trick": "Quanto ci mette la tazza a bollire: tre ciclisti e un bollitore",
+      "play": {
+        "title": "Pedalare e far bollire",
+        "hint": "Scegliete chi pedala, o impostate voi la cadenza, e accendete il riscaldatore e le lampade. Lasciate scorrere il tempo accelerato e guardate l’acqua.",
+        "riders": "Pedalare forte come",
+        "riders_hint": "Secondo Wikipedia («Human power»): un operaio regge 75 W per un turno di otto ore, una persona allenata da 50 a 150 W per un’ora, un ciclista professionista 440 W per un’ora.",
+        "rider": {
+          "labourer": "Operaio, 75 W",
+          "fit": "Allenato, 100 W",
+          "cyclist": "Ciclista professionista, 440 W"
+        },
+        "minute": "Un minuto al secondo",
+        "new_cup": "Nuova tazza",
+        "rated": "Lampade a 12 V",
+        "heater": "Riscaldatore nella tazza",
+        "heater_hint": "1,2 Ω: ciò che riceve scalda l’acqua.",
+        "bulb": "Lampadina, 60 W a 12 V",
+        "bulb_hint": "Un filamento, 2,4 Ω fissi.",
+        "led": "Lampada LED, 9 W a 12 V",
+        "led_hint": "Più o meno luminosa come la lampadina; qui 16 Ω fissi.",
+        "cadence": "Cadenza",
+        "cadence_hint": "Quante volte girano i pedali al minuto. Il generatore gira 30 volte più veloce.",
+        "rpm_unit": "giri/min",
+        "water": "Acqua nella tazza",
+        "water_hint": "Da 15 °C. Il segno: 2,5 dl, una tazza.",
+        "caption": "La bicicletta sul cavalletto, semplificata: la ruota posteriore fa girare il generatore (G), la cui tensione arriva a tutto ciò che è acceso. La freccia sul pedale è la forza media.",
+        "force": "Forza su un pedale",
+        "power": "Potenza ai pedali",
+        "volts": "Tensione",
+        "efficiency": "Di cui agli utilizzatori",
+        "water_now": "Acqua ora",
+        "clock": "Tempo",
+        "boil": "Bolle dopo",
+        "boil_never": "mai",
+        "socket": "Lo stesso calore dalla presa",
+        "hour_kcal": "Cibo all’ora",
+        "hour_rp": "Un’ora di pedalata vale",
+        "rappen": "ct.",
+        "status": {
+          "still": "I pedali sono fermi.",
+          "pace": "{{rpm}} giri/min, {{force}} N su ogni pedale: {{power}} W.",
+          "who": {
+            "labourer": "Questo un operaio lo regge per un turno.",
+            "fit": "Questo una persona allenata lo regge per un’ora.",
+            "cyclist": "Questo lo regge per un’ora solo un ciclista professionista.",
+            "nobody": "Questo non lo regge nessuno a lungo."
+          },
+          "capped": "Così il generatore non prende di più: anche a {{rpm}} giri/min sono solo {{power}} W.",
+          "free": "Non è acceso niente: senza corrente frena solo l’attrito del generatore.",
+          "boils": "Il riscaldatore riceve {{heat}} W: l’acqua bolle dopo {{time}}, e le gambe bruciano per questo {{kcal}} kcal.",
+          "never": "Il riscaldatore riceve {{heat}} W, troppo poco: l’acqua non supera mai {{hottest}} °C, dove cede tanto calore quanto ne riceve.",
+          "boiled": "L’acqua bolle, dopo {{time}}.",
+          "lamps": "Le lampade ricevono il {{share}} % della loro potenza nominale."
+        },
+        "time": {
+          "s": "{{s}} s",
+          "ms": "{{min}} min {{s}} s",
+          "hm": "{{h}} h {{min}} min"
+        }
+      },
+      "chart": {
+        "caption": "La potenza che chiedono i pedali a ogni cadenza: con ciò che è acceso (curva) e senza niente (tratteggiata). In orizzontale i tre ciclisti; dove la loro linea incrocia la curva, pedalano. Il punto è la cadenza attuale.",
+        "axis_rpm": "Cadenza in giri/min",
+        "axis_power": "Potenza in W"
+      },
+      "trick": {
+        "caption": "Quanto ci mettono 2,5 dl d’acqua a 15 °C a bollire: con il solo riscaldatore per i tre ciclisti, e con un bollitore da 2000 W alla presa. L’asse del tempo è logaritmico.",
+        "kettle": "Bollitore, 2000 W"
+      },
+      "model": {
+        "intro": "Dalla gamba all’acqua la potenza passa per tre stazioni: i pedali, il generatore e gli utilizzatori. Ciò che si perde per strada diventa calore nella trasmissione, nell’avvolgimento del generatore e nei suoi cuscinetti.",
+        "rider": "La potenza ai pedali è la loro coppia per la loro velocità angolare; la forza su un pedale è questa coppia divisa per la lunghezza della pedivella, in media su un giro.",
+        "rider_numbers": "I ciclisti secondo Wikipedia («Human power»): un operaio regge 75 W per un turno di otto ore, una persona allenata da 50 a 150 W per un’ora (la pagina prende 100 W), un ciclista professionista 440 W per un’ora. I muscoli trasformano circa un quarto del cibo in lavoro, il resto in calore. La pedivella è lunga 170 mm, la lunghezza più comune.",
+        "generator_intro": "Il generatore è una macchina a corrente continua a magnete permanente. La catena e un rullo lo fanno girare 30 volte più veloce dei pedali e trasmettono il 95 % della potenza (supposto). Girando produce una tensione proporzionale alla velocità; quando passa una corrente, frena in proporzione alla corrente. Senza corrente nessuna frenata, solo attrito.",
+        "generator": "La tensione del generatore, la corrente nell’avvolgimento e negli utilizzatori, la tensione ai morsetti e la coppia che serve all’albero. k è insieme volt per velocità angolare e newton-metri per ampere.",
+        "balance": "Ciò che arriva all’albero va negli utilizzatori, nell’avvolgimento come calore e nell’attrito dei cuscinetti.",
+        "loads": "Gli utilizzatori stanno uno accanto all’altro alla stessa tensione, e ognuno prende V²/R. Una lampada da 12 V ha la resistenza con cui a 12 V prende la sua potenza nominale.",
+        "loads_numbers": "Supposti: k = 0,06 V·s, un avvolgimento di 0,15 Ω, 0,02 N·m di attrito, un riscaldatore di 1,2 Ω. Se una persona allenata pedala 100 W, i pedali girano a 59 giri/min con 95 N; il generatore dà 9,9 V e 8,2 A, il riscaldatore riceve 81 W, l’81 % della potenza. A 60 giri/min servono 3,7 N sul pedale senza utilizzatori, 97 N con il riscaldatore. La lampadina ai suoi 12 V chiede 72 W ai pedali, quanto un operaio regge per un turno; la lampada LED 14 W, di cui 4 W solo per l’attrito del generatore.",
+        "cup_intro": "La tazza: 2,5 dl d’acqua da 15 °C. Per arrivare a 100 °C le serve calore in proporzione alla massa e all’aumento di temperatura. Per strada cede calore alla stanza, tanto più quanto più è calda (legge di raffreddamento di Newton).",
+        "heat": "Il calore che serve all’acqua per bollire se non si perde niente.",
+        "newton": "Il calore del riscaldatore, meno ciò che la tazza cede alla stanza, scalda l’acqua. È la legge di raffreddamento di Newton con un riscaldatore: la tazza non tende alla temperatura della stanza, ma a T_R + P_h/hA (derivato).",
+        "cup_numbers": "Sono 88,9 kJ. La tazza cede 0,5 W per kelvin sopra i 20 °C della stanza (supposto); la sua costante di tempo è di 34,9 minuti. Con 40 W o meno non bolle mai. Con la persona allenata bolle dopo 24,7 minuti, con l’operaio dopo 39,2, con il ciclista professionista dopo 4,3.",
+        "money_intro": "Cibo e denaro: ciò che rendono le gambe costa quattro volte tanto in cibo. Quanto costa la stessa energia dalla presa lo dice il prezzo dell’elettricità; la pagina prende la mediana dell’ElCom per il 2027, 26,5 centesimi al chilowattora per un’economia domestica tipica con 4500 kWh all’anno.",
+        "money": "Il cibo per una potenza P per un tempo t, se i muscoli ne trasformano un quarto in lavoro; e quanto costa un’energia W dalla presa."
+      },
+      "computed": {
+        "system": "A parte l’orologio, niente è simulato passo per passo: a ogni cadenza tensione, corrente e potenze seguono da formule chiuse. Scegliendo un ciclista, la potenza è data e si cerca la cadenza; la potenza all’albero è quadratica nella velocità di rotazione.",
+        "cadence": "La velocità del generatore alla quale prende la potenza P_s all’albero: la radice positiva dell’equazione di secondo grado, scritta in modo che con poca potenza non si perdano cifre.",
+        "cup": "La temperatura della tazza come soluzione dell’equazione del primo ordine, e il tempo fino all’ebollizione.",
+        "solved": "L’orologio scorre accelerato. Ogni fotogramma prosegue con la soluzione chiusa dalla temperatura che l’acqua ha in quel momento, anche se la cadenza o gli utilizzatori cambiano strada facendo.",
+        "left_out": "Tralasciati: la spinta irregolare della pedalata (la forza è mediata); la fatica (ogni ciclista regge la sua potenza per le sue ore, che sia un minuto o otto ore); il filamento freddo, la cui resistenza è molto più piccola; il driver di una lampada LED, che mantiene la sua potenza in un intervallo di tensioni; l’evaporazione, che raffredda più in fretta una tazza calda; l’ebollizione stessa (l’acqua resta a 100 °C); le perdite del bollitore oltre a quelle della tazza; l’induttanza dell’avvolgimento, le spazzole e il ferro."
+      },
+      "sweet": {
+        "trick": "La corrente della presa costa poco perché le gambe sono deboli. Una persona allenata pedala 100 W per un’ora, e 81 W arrivano al riscaldatore. Per un chilowattora dovrebbe pedalare 12,3 ore; dalla presa costa 26,5 centesimi. Un’ora di pedalata vale 2,2 centesimi.",
+        "numbers": "Un bollitore da 2000 W fa bollire la tazza in 45 s; tanta potenza la danno al riscaldatore 25 persone allenate insieme. Un’economia domestica svizzera usa 4500 kWh all’anno, 513 W in media, giorno e notte: servirebbero poco più di sei persone allenate a pedalare giorno e notte. E più si va piano, più calore perde la tazza per strada: l’operaio ci mette 39 minuti e 168 kcal, il ciclista professionista 4,3 minuti e 108 kcal."
+      },
+      "symbols": {
+        "P": "potenza ai pedali",
+        "tau_c": "coppia ai pedali",
+        "omega_c": "velocità angolare dei pedali",
+        "n": "cadenza",
+        "F": "forza media su un pedale",
+        "L": "lunghezza della pedivella",
+        "E": "tensione che produce il generatore",
+        "k": "costante del generatore",
+        "omega": "velocità angolare del generatore",
+        "G": "rapporto: giri del generatore per giro dei pedali",
+        "I": "corrente",
+        "R": "resistenza dell’avvolgimento",
+        "RL": "resistenza degli utilizzatori insieme",
+        "V": "tensione ai morsetti",
+        "tau": "coppia all’albero del generatore",
+        "tau_f": "attrito del generatore",
+        "eta_d": "rendimento della trasmissione, 0,95",
+        "Ri": "resistenza di un utilizzatore",
+        "Pi": "potenza di un utilizzatore",
+        "PN": "potenza nominale di una lampada a 12 V",
+        "Q": "calore fino all’ebollizione",
+        "m": "massa dell’acqua",
+        "c": "capacità termica specifica dell’acqua, 4184 J/(kg·K)",
+        "Tb": "punto di ebollizione, 100 °C",
+        "T0": "temperatura dell’acqua all’inizio",
+        "T": "temperatura dell’acqua",
+        "t": "tempo",
+        "Ph": "potenza del riscaldatore",
+        "hA": "perdita di calore della tazza per kelvin sopra la stanza",
+        "TR": "temperatura della stanza",
+        "Ef": "cibo",
+        "eta_m": "rendimento dei muscoli, un quarto",
+        "K": "prezzo dalla presa",
+        "W": "energia",
+        "Ps": "potenza all’albero del generatore",
+        "a": "fattore del termine quadratico",
+        "Tinf": "temperatura a cui tende la tazza",
+        "tau_b": "costante di tempo della tazza",
+        "tb": "tempo fino all’ebollizione"
+      }
+    },
+    "checks": {
+      "cases": {
+        "pedal": {
+          "cup_heat": {
+            "title": "La tazza fino all’ebollizione: 88,91 kJ",
+            "setting": "La tazza della pagina: 2,5 dl d’acqua da 15 °C.",
+            "reads": "L’acqua ha una capacità termica specifica molto alta: 4184 J/(kg·K) a 20 °C. La capacità termica specifica è il calore che bisogna fornire a un’unità di massa per alzarne la temperatura di un’unità.",
+            "why": "Verifica il calore con cui conta la pagina. A mano: 0,25 kg · 4184 J/(kg·K) · 85 K = 88 910 J."
+          },
+          "boil_time": {
+            "title": "A 60 giri/min: bolle dopo 1409,0 s",
+            "setting": "La tazza della pagina, il solo riscaldatore, i pedali a 60 giri/min: il riscaldatore riceve 84,22 W.",
+            "reads": "Legge di raffreddamento di Newton per un corpo di una sola temperatura: dT/dt = −(hA/C)·(T − T_env), con la costante di tempo τ = mc/(hA). La sua soluzione è T(t) = T_env + (T(0) − T_env)·e^(−t/τ).",
+            "why": "Verifica la formula chiusa della pagina contro l’equazione stessa, risolta a mano passo per passo: Runge-Kutta classico ogni 50 ms, il passaggio per 100 °C letto nell’ultimo passo su una retta. Entrambi danno 1409,0 s, 23,5 minuti.",
+            "step": "Nessuna fonte conta con un riscaldatore. Esso aggiunge la sua potenza P_h: m·c·dT/dt = P_h − hA·(T − T_R). È la legge di Newton con T_env = T_R + P_h/hA: la tazza tende a quella temperatura invece che a quella della stanza."
+          },
+          "food": {
+            "title": "Un’ora a 100 W: 344,17 kcal",
+            "setting": "Una persona allenata pedala 100 W per un’ora.",
+            "reads": "Un adulto in buona forma fornisce di solito in media tra 50 e 150 W di potenza meccanica per un’ora. Il rendimento dei muscoli può arrivare al 56 % nei primi 30 secondi, poi scende in media al 25 % su molti minuti. Una chilocaloria è esattamente 4184 J.",
+            "why": "Verifica il cibo che la pagina attribuisce alle gambe. A mano: 100 W · 3600 s / 0,25 / 4184 J = 344,17 kcal."
+          },
+          "socket": {
+            "title": "Lo stesso calore dalla presa: 0,6545 centesimi",
+            "setting": "Il calore per la tazza della pagina, 88 910 J, al prezzo dell’elettricità del 2027.",
+            "reads": "Un’economia domestica tipica (4500 kWh all’anno, profilo di consumo H4) paga nel 2027 una mediana di 26,5 centesimi al chilowattora. Un chilowattora sono 3,6 MJ.",
+            "why": "Verifica il prezzo che indica la pagina. A mano: 88 910 J / 3 600 000 J/kWh · 26,5 ct./kWh = 0,6545 centesimi."
+          },
+          "generator": {
+            "title": "A 60 giri/min con il riscaldatore: 103,70 W",
+            "setting": "Il solo riscaldatore, i pedali a 60 giri/min.",
+            "reads": "Un motore in funzione genera una forza controelettromotrice proporzionale alla velocità, K_e = V/ω. K_T è la coppia divisa per la corrente d’armatura; in unità SI le due hanno la stessa unità, 1 N·m/A = 1 V·s. Effetto Joule: P = I·V = I²·R = V²/R. La potenza è coppia per velocità angolare, P = τ·ω. Le biciclette da corsa moderne hanno un rendimento meccanico superiore al 95 %.",
+            "why": "Verifica la potenza ai pedali, da cui la pagina ricava la forza e il ciclista. A mano: ω = 30 · 2π/s = 188,50 rad/s, E = 11,310 V, I = 8,378 A, τ = 0,5227 N·m, 98,52 W all’albero, diviso 0,95 fa 103,70 W ai pedali.",
+            "step": "Le fonti danno le costanti e le leggi una per una. Messe insieme per un generatore su una resistenza: I = k·ω/(R + R_h), all’albero τ = k·I + τ_f. I valori della macchina e la trasmissione sono le ipotesi della pagina."
+          },
+          "pedal_force": {
+            "title": "100 W a 59 giri/min: 95,37 N su un pedale",
+            "setting": "Una persona allenata pedala 100 W, il solo riscaldatore; i pedali girano a 58,898 giri/min.",
+            "reads": "La potenza è coppia per velocità angolare, P = τ·ω; con la velocità in giri al minuto bisogna moltiplicare per 2π radianti al giro. Le pedivelle sono per lo più lunghe 170 mm.",
+            "why": "Verifica la forza che mostra la pagina. A mano: 100 W / (2π · 58,898/60 s) / 0,17 m = 95,37 N, in media su un giro."
+          }
+        }
+      },
+      "symbols": {
+        "pedal_Q": "calore fino all’ebollizione",
+        "pedal_m": "massa dell’acqua",
+        "pedal_c": "capacità termica specifica dell’acqua",
+        "pedal_T0": "temperatura dell’acqua all’inizio",
+        "pedal_Tb": "punto di ebollizione",
+        "pedal_T": "temperatura dell’acqua",
+        "pedal_t": "tempo",
+        "pedal_Ph": "potenza del riscaldatore",
+        "pedal_hA": "perdita di calore della tazza per kelvin",
+        "pedal_TR": "temperatura della stanza",
+        "pedal_tb": "tempo fino all’ebollizione",
+        "pedal_food": "cibo",
+        "pedal_P": "potenza ai pedali",
+        "pedal_eta_m": "rendimento dei muscoli",
+        "pedal_K": "prezzo dalla presa",
+        "pedal_E": "tensione del generatore",
+        "pedal_k": "costante del generatore",
+        "pedal_omega": "velocità angolare del generatore",
+        "pedal_I": "corrente",
+        "pedal_R": "resistenza dell’avvolgimento",
+        "pedal_Rh": "resistenza del riscaldatore",
+        "pedal_torque": "coppia all’albero",
+        "pedal_tau_f": "attrito del generatore",
+        "pedal_eta_d": "rendimento della trasmissione",
+        "pedal_F": "forza media su un pedale",
+        "pedal_omega_c": "velocità angolare dei pedali",
+        "pedal_n": "cadenza",
+        "pedal_L": "lunghezza della pedivella"
+      }
+    }
+  }
+}

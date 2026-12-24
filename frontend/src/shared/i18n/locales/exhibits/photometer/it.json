@@ -1,0 +1,209 @@
+{
+  "experiments": {
+    "photometer": {
+      "at": {
+        "bench": "Su una rotaia due lampade si fronteggiano. Tra di esse sta un foglio bianco con una macchia d’unto, che scorre lungo la rotaia e si può guardare dai due lati.",
+        "spot": "Se il foglio è più vicino a una lampada, la macchia si vede: più scura della carta dal lato di quella lampada, più chiara dall’altro. Fatelo scorrere finché scompare. Lì arriva la stessa luce dalle due lampade, e le distanze dicono quanto sono intense.",
+        "disc": "Davanti alla lampada di sinistra si può far girare veloce un disco con settori aperti. Attenua quella lampada, e la macchia ricompare. Con una macchia così, nell’Ottocento si confrontavano lampade e candele."
+      },
+      "view_scene": "Il foglio visto da sinistra e da destra, e il banco con le due lampade e il foglio",
+      "view_chart": "Quanto risalta la macchia vista da sinistra e da destra, a seconda di dove sta il foglio sul banco",
+      "view_trick": "Quanto appaiono chiari il foglio e la macchia da un lato, in funzione del rapporto tra la luce davanti e quella dietro",
+      "scene": {
+        "left_view": "Da sinistra",
+        "right_view": "Da destra",
+        "darker": "{{n}} % più scura",
+        "brighter": "{{n}} % più chiara",
+        "gone": "invisibile"
+      },
+      "chart": {
+        "caption": "Quanto risalta la macchia, vista da sinistra (linea continua) e da destra (tratteggio), a seconda di dove sta il foglio sul banco, in scala logaritmica. Tratteggiata in orizzontale la soglia dell’occhio: sotto, la macchia non si vede. Ombreggiato il tratto in cui non si vede da nessun lato; la linea verticale è il vostro foglio.",
+        "threshold": "soglia dell’occhio",
+        "left": "da sinistra",
+        "right": "da destra",
+        "axis_x": "posto del foglio sul banco",
+        "axis_c": "contrasto della macchia"
+      },
+      "trick": {
+        "caption": "Quanto appaiono chiari il foglio e la macchia da un lato, in funzione del rapporto tra la luce davanti e quella dietro, entrambi in scala logaritmica: la carta rimanda di più, la macchia lascia passare di più. Tratteggiata la stessa luce dai due lati, dove le curve si incrociano.",
+        "paper": "carta",
+        "spot": "macchia",
+        "equal": "stessa luce",
+        "behind": "più luce da dietro",
+        "behind_seen": "macchia più chiara",
+        "front": "più luce davanti",
+        "front_seen": "macchia più scura",
+        "axis_ratio": "luce davanti : dietro",
+        "axis_b": "chiarezza"
+      },
+      "play": {
+        "title": "Far scorrere e confrontare",
+        "hint": "Fate scorrere il foglio finché la macchia scompare dai due lati, e scegliete le lampade. Il disco attenua la lampada di sinistra. «Bilanciare» mette il foglio dove arriva la stessa luce dai due lati.",
+        "balance": "Bilanciare",
+        "disc": "Disco davanti alla lampada di sinistra",
+        "discs": {
+          "none": "nessuno",
+          "half": "½ aperto",
+          "quarter": "¼ aperto"
+        },
+        "left": "Lampada di sinistra",
+        "right": "Lampada di destra",
+        "lamps": {
+          "candle": "candela, 1 cd",
+          "hefner": "lampada Hefner, 0,92 cd",
+          "bulb25": "lampadina 25 W, 15,9 cd",
+          "bulb40": "lampadina 40 W, 35,8 cd",
+          "bulb60": "lampadina 60 W, 63,7 cd"
+        },
+        "position": "Distanza dalla lampada di sinistra",
+        "position_hint": "Dove sta il foglio sul banco, lungo 1,2 m da lampada a lampada. Il segno: il mezzo.",
+        "grease": "Diffusione nella macchia",
+        "grease_hint": "Quanta della diffusione della carta l’unto lascia nella macchia: meno ne resta, più la macchia è trasparente. Il segno: un quinto, come suppone la pagina.",
+        "threshold": "Soglia dell’occhio",
+        "threshold_hint": "Il contrasto più piccolo che l’occhio vede ancora. I segni: 0,27 % per l’occhio migliore in laboratorio, 1 % come in questa pagina, e 2 %.",
+        "caption": "In alto il foglio visto da sinistra e da destra, la macchia tanto più scura o più chiara quanto calcola la pagina; in basso il banco di lato, con le due lampade, il foglio e le sue distanze. A colori sulla rotaia, il tratto in cui la macchia non si vede da nessun lato.",
+        "status": {
+          "gone": "La macchia è scomparsa dai due lati. Secondo le distanze la lampada di destra è {{found}} volte più intensa di quella di sinistra; in realtà {{true}} volte.",
+          "gone_disc": "La macchia è scomparsa dai due lati. Secondo le distanze e il disco la lampada di destra è {{found}} volte più intensa di quella di sinistra; in realtà {{true}} volte.",
+          "more_left": "Da sinistra arriva {{n}} volte la luce che arriva da destra.",
+          "more_right": "Da destra arriva {{n}} volte la luce che arriva da sinistra.",
+          "left_darker": "Da sinistra la macchia appare più scura della carta del {{n}} %.",
+          "left_brighter": "Da sinistra la macchia appare più chiara della carta del {{n}} %.",
+          "left_gone": "Da sinistra non si vede.",
+          "right_darker": "Da destra appare più scura del {{n}} %.",
+          "right_brighter": "Da destra appare più chiara del {{n}} %.",
+          "right_gone": "Da destra non si vede."
+        },
+        "left_lx_tile": "Luce da sinistra",
+        "right_lx_tile": "Luce da destra",
+        "c_left_tile": "Macchia da sinistra",
+        "c_right_tile": "Macchia da destra",
+        "stretch_tile": "Invisibile su",
+        "error_tile": "Letto a ±",
+        "never": "mai visibile",
+        "found_tile": "Destra : sinistra, letto",
+        "true_tile": "Destra : sinistra, vero"
+      },
+      "model": {
+        "intro": "La pagina calcola quanto appaiono chiari il foglio e la macchia da ciascun lato, e dove l’occhio non vede più la differenza. Tre passi: la luce delle lampade sul foglio, ciò che carta e macchia ne rimandano e ne lasciano passare, e la più piccola differenza che l’occhio nota.",
+        "light_intro": "Una lampada piccola rispetto alla sua distanza illumina un foglio rivolto verso di essa con la sua intensità divisa per il quadrato della distanza (Wikipedia, «Candela»). Il disco davanti alla lampada di sinistra lascia passare la luce solo per parte del tempo; se gira abbastanza veloce, l’occhio vede la media. È la legge di Talbot: la chiarezza cala nel rapporto t/(t + t′) (Encyclopædia Britannica, 1911).",
+        "light": "L’illuminamento da sinistra è la parte aperta del disco per l’intensità della lampada di sinistra divisa per il quadrato della sua distanza; quello da destra è l’intensità della lampada di destra divisa per il quadrato del resto del tragitto.",
+        "light_numbers": "Sul banco di questa pagina due lampadine da 25 W stanno a 1,2 m. Ciascuna dà almeno 200 lm (Wikipedia, «Lumen»), in modo uguale in tutte le direzioni 15,9 cd; una candela ha circa 1 cd, una lampada Hefner 0,92 cd. Con il foglio a 40 cm dalla lampada di sinistra arrivano 99,5 lx da sinistra e 24,9 lx da destra, quattro volte meno.",
+        "sheet_intro": "La carta è un feltro di fibre di cellulosa e aria. La luce si diffonde dove passa dalle une all’altra, perché i loro indici di rifrazione sono diversi (Hubbe e colleghi, 2008). L’unto, con un indice vicino a quello delle fibre, riempie l’aria tra di esse: la macchia diffonde meno. La pagina prende un foglio come lo strato di Kubelka e Munk, che diffonde con S e assorbe con K, entrambi per massa, e pesa W per area.",
+        "sheet": "Ciò che un foglio rimanda (R) e ciò che lascia passare (T), senza nulla dietro, dipende solo dalla sua diffusione S·W e dal suo assorbimento K·W. Senza assorbimento R = S·W/(S·W + 1), e il resto passa.",
+        "sheet_numbers": "La carta pesa 80 g/m² come la carta da ufficio (Wikipedia), diffonde 300 cm²/g e assorbe 3 cm²/g, entro i valori della pasta kraft sbiancata di latifoglie (Hubbe e colleghi). Rimanda il 69,3 % e lascia passare il 28,3 %. Nella macchia l’unto lascia un quinto della diffusione, un’ipotesi, perché nessuna fonte ha misurato una macchia d’unto: rimanda il 31,7 % e lascia passare il 65,9 %. Entrambe assorbono dal 2,3 al 2,4 %.",
+        "seen_intro": "Carta e macchia sono opache. Ciascuna appare da un lato tanto chiara quanta luce manda da quel lato: ciò che rimanda della lampada da quel lato e ciò che lascia passare dell’altra. Quanto risalta la macchia lo misura il suo contrasto di Weber, la differenza divisa per la chiarezza della carta (Wikipedia, «Weber–Fechner law»).",
+        "seen": "Vista da sinistra, il contrasto è la chiarezza della macchia divisa per quella della carta, meno uno. Conta solo quante volte più luce arriva da sinistra, ρ; da destra vale lo stesso con 1/ρ.",
+        "null": "Il contrasto è nullo dove la macchia guadagna in luce lasciata passare ciò che perde in luce rimandata. Se la macchia assorbe quanto la carta, ciò avviene esattamente con la stessa luce dai due lati.",
+        "null_numbers": "Con più luce davanti la macchia appare più scura, con più luce dietro più chiara: illuminata solo da dietro, il 133 % più chiara, solo davanti il 54 % più scura. Poiché la macchia assorbe lo 0,018 % in più della carta, scompare vista da sinistra e vista da destra in due punti, a 0,14 mm l’uno dall’altro sul banco di questa pagina. Con la stessa luce i due lati appaiono esattamente uguali, qualunque cosa assorba la carta: per questo si girava lo schermo e si prendeva il punto medio dei due punti (Encyclopædia Britannica, 1911), oppure due specchi mostravano i due lati insieme.",
+        "eye_intro": "L’occhio non vede più la macchia quando il suo contrasto scende sotto una soglia. Per la chiarezza è dell’1–2 % a chiarezza media (Wikipedia in tedesco, «Weber-Fechner-Gesetz»); la pagina prende l’1 %. Nelle prove di laboratorio di Blackwell e Taylor, occhi allenati vedevano un grande disco alla luce del giorno già dallo 0,272 % (secondo Crumey, 2014).",
+        "eye": "La macchia non si vede da nessun lato finché entrambi i contrasti restano sotto c. Poiché il contrasto è un rapporto tra due rette in ρ, C = ±c dà i limiti ρ± in forma chiusa; da destra vale lo stesso con 1/ρ.",
+        "eye_numbers": "Sul banco di questa pagina la macchia non si vede da 596,1 a 603,9 mm, su 7,7 mm attorno al mezzo. Chi legge in un punto qualsiasi lì ha il rapporto delle lampade con una precisione da −2,5 a +2,6 %. Con una soglia del 2 % sono 15,6 mm e circa il 5 %, con lo 0,272 % soltanto 2,0 mm e lo 0,66 %.",
+        "read": "Le distanze danno il rapporto delle lampade: la parte aperta del disco per il quadrato del rapporto delle distanze. Letto in un punto in cui la luce sta nel rapporto ρ, sbaglia del fattore ρ."
+      },
+      "computed": {
+        "system": "Qui nulla cambia nel tempo: la pagina calcola formule chiuse, nel browser le stesse del motore. A ogni rapporto di luce ρ corrisponde esattamente un punto del banco, perché la luce da sinistra cala con la distanza e quella da destra cresce.",
+        "place": "Il punto in cui la luce da sinistra è ρ volte quella da destra: la lunghezza del banco divisa per uno più la radice di ρ per il rapporto delle lampade diviso per la parte aperta del disco. Così il mezzo, i due zeri e gli estremi del tratto invisibile diventano punti della rotaia.",
+        "numbers": "Aperto a metà, il disco sposta il mezzo a 49,7 cm, aperto per un quarto a 40,0 cm. Una candela e una lampadina da 25 W danno la stessa luce a 24,05 cm, una candela e una da 60 W a 13,4 cm; il tratto invisibile si riduce a 4,9 e 3,0 mm, la sua precisione in percentuale resta la stessa. Una lampadina da 60 W dà quattro volte la luce di una da 25 W: l’equilibrio è a 40,0 cm. Se l’unto lascia metà della diffusione, il tratto è lungo 18,5 mm.",
+        "left_out": "Lasciato fuori: che le lampade hanno una grandezza e non illuminano allo stesso modo in ogni direzione (Encyclopædia Britannica, 1911); lampade di colore diverso, che l’occhio non può uguagliare con la sola chiarezza (Wikipedia in tedesco: affidabile solo se le due sorgenti hanno all’incirca lo stesso colore); la luce delle pareti della stanza; la lucentezza della carta e due facce diverse; che la soglia dell’occhio cresce molto nella penombra; che uno sfarfallio forte appare più chiaro della media di Talbot (Grünbaum, 1898); e che lo strato di Kubelka e Munk è pensato per fogli che lasciano passare poca luce (Hubbe e colleghi), a differenza della macchia."
+      },
+      "sweet": {
+        "trick": "Ogni punto del foglio si vede nella luce di entrambe le lampade: quella rimandata dal proprio lato e quella lasciata passare dall’altro. La carta rimanda di più, la macchia lascia passare di più. Ciò che la macchia perde nell’una lo guadagna nell’altra, e con la stessa luce dai due lati si compensa: è chiara quanto la carta intorno, dai due lati insieme. L’occhio giudica male quanto è chiara una cosa, ma bene se due superfici vicine sono ugualmente chiare; per questo trova quel punto a pochi per cento.",
+        "numbers": "Nella figura: la macchia perde 37,6 punti percentuali della luce davanti e guadagna 37,6 punti percentuali della luce dietro. Con più luce davanti sta sotto la carta, con più luce dietro sopra; con la stessa luce le curve si incrociano."
+      },
+      "symbols": {
+        "E": "illuminamento da sinistra e da destra",
+        "I": "intensità della lampada di sinistra e di quella di destra",
+        "x": "distanza del foglio dalla lampada di sinistra",
+        "L": "lunghezza del banco, da lampada a lampada",
+        "s": "parte aperta del disco",
+        "t": "tempo aperto e tempo chiuso",
+        "R": "parte che un foglio rimanda",
+        "T": "parte che un foglio lascia passare",
+        "S": "diffusione per massa",
+        "K": "assorbimento per massa",
+        "W": "massa del foglio per area",
+        "C": "contrasto di Weber della macchia, vista da sinistra",
+        "RTp": "carta: rimandato e lasciato passare",
+        "RTs": "macchia: rimandato e lasciato passare",
+        "rho": "luce da sinistra divisa per luce da destra",
+        "rho0": "rapporto di luce a cui la macchia scompare vista da sinistra",
+        "c": "soglia dell’occhio",
+        "rhopm": "rapporti di luce agli estremi del tratto invisibile",
+        "ratio": "rapporto delle lampade, letto dalle distanze"
+      }
+    },
+    "checks": {
+      "cases": {
+        "photometer": {
+          "equal_light": {
+            "title": "Candela contro lampadina: 24,05 cm",
+            "setting": "Una candela a sinistra, una lampadina da 25 W a destra, a 1,2 m; il foglio dove entrambe danno la stessa luce.",
+            "reads": "Encyclopædia Britannica (1911): se due luci di intensità A e B danno illuminamenti uguali alle distanze a e b, allora A : B = a² : b². Wikipedia: quando la macchia non si vede da nessun lato, l’illuminamento dei due lati è uguale. Una candela ha circa 1 cd, 1 cd distribuita in modo uguale fa 4π lm, e una lampadina da 25 W dà almeno 200 lm.",
+            "why": "Controlla che la macchia scompaia dove le lampade danno la stessa luce secondo la legge dell’inverso del quadrato: 200 lm sono 15,9 cd, e a/(1,2 m − a) = 1/√15,9 dà 0,24051 m. La macchia assorbe lo 0,018 % in più della carta e scompare, vista da sinistra, a 0,05 mm da lì. Ammesso: 0,1 %."
+          },
+          "talbot": {
+            "title": "Disco aperto a metà: 49,71 cm",
+            "setting": "Due lampadine da 25 W, a 1,2 m, e davanti a quella di sinistra un disco aperto metà del tempo.",
+            "reads": "Encyclopædia Britannica (1911), legge di Talbot: un raggio interrotto regolarmente per intervalli t′ e lasciato passare per t vede ridotta la sua chiarezza apparente nel rapporto t/(t + t′); lo fa un disco rotante con settori aperti. Wikipedia: più lungo il buio, più debole la luce.",
+            "why": "Controlla il mezzo quando la lampada di sinistra conta solo per metà: ½·I/a² = I/b² dà a = 1,2 m/(1 + √2) = 0,49706 m. Ammesso: 10⁻¹²."
+          },
+          "sheet": {
+            "title": "La carta rimanda il 69,32 %",
+            "setting": "La carta della pagina: 80 g/m², diffusione 300 cm²/g, assorbimento 3 cm²/g.",
+            "reads": "Hubbe e colleghi (2008): R∞ = 1 + K/S − √((K/S)² + 2K/S) e R₀ = (e^q − 1)/(e^q/R∞ − R∞) con q = S·W·(1/R∞ − R∞), R₀ per un solo foglio su un nero perfetto; la pasta kraft sbiancata di latifoglie diffonde da 250 a 400 cm²/g e assorbe da 1 a 10 cm²/g. Wikipedia: la carta da ufficio ha 80 g/m².",
+            "why": "Controlla ciò che rimanda la carta, nella forma esponenziale invece di quella iperbolica della pagina: K/S = 0,01, R∞ = 0,8682, q = 0,6805, R₀ = 0,6932. Ammesso: 10⁻¹²."
+          },
+          "art": {
+            "title": "La macchia: A(R, T) = 0,1000",
+            "setting": "La macchia della pagina: un quinto della diffusione della carta, quindi K/S = 0,05.",
+            "reads": "Wikipedia (Dahm): la funzione ART A(R, T) = ((1 − R)² − T²)/R è la stessa per un campione di un numero qualsiasi di strati uguali; per strati infinitesimi vale circa 2a/r. Wikipedia (Kubelka–Munk): quindi è uguale a 2K/S.",
+            "why": "Controlla ciò che la macchia rimanda e lascia passare, le due cose insieme: ((1 − 0,3175)² − 0,6588²)/0,3175 = 0,1000 = 2·0,05. Ammesso: 10⁻⁹.",
+            "step": "La fonte scrive «circa»: per uno strato di parti a e r, (2 − a − 2r)·a/r è 2a/r a meno di termini che diventano piccoli con a e r stessi. Quando gli strati diventano infinitamente sottili, a e r diventano K·dx e S·dx, quei termini spariscono, e resta esattamente 2K/S."
+          },
+          "turn_round": {
+            "title": "Girato e mediato: 24,051 cm",
+            "setting": "Come sopra: una candela contro una lampadina da 25 W, a 1,2 m.",
+            "reads": "Encyclopædia Britannica (1911): regolare prima dal lato di una sorgente, poi girare lo schermo e regolare dal lato dell’altra; prendere la media delle due posizioni, di solito molto vicine, e le quantità di luce stanno come i quadrati delle distanze delle sorgenti da quel punto.",
+            "why": "Controlla il punto medio dei due punti in cui la macchia scompare da sinistra e da destra: distano 0,09 mm, e il loro punto medio cade su 0,24051 m a meno di 10⁻⁸. Ammesso: 10⁻⁶."
+          },
+          "weber": {
+            "title": "Invisibile su 7,70 mm",
+            "setting": "Il banco della pagina con due lampadine da 25 W, il foglio nel mezzo, un occhio con soglia dell’1 %.",
+            "reads": "Wikipedia: per la chiarezza la frazione di Weber è da 0,01 a 0,02 a chiarezza media. Wikipedia: il contrasto di Weber è C = ΔB/B. Wikipedia: la carta unta riflette male la luce ma ne lascia passare relativamente molta. Hubbe e colleghi: R₀ di un foglio su nero.",
+            "why": "Controlla il tratto in cui la macchia non si vede da nessun lato: ρ da 0,9747 a 1,0260, sul banco da 596,15 a 603,85 mm. Ammesso: 10⁻⁹.",
+            "step": "Nessuna fonte dà questo tratto. Vista da sinistra, la macchia è (R_s·ρ + T_s)/(R_p·ρ + T_p) − 1 più chiara della carta; posto uguale a ±c, è una retta in ρ. R viene dal R₀ di Hubbe, T dalla funzione ART; da destra vale 1/ρ, e con due lampade uguali ρ = ((L − x)/x)² nel punto x."
+          }
+        }
+      },
+      "symbols": {
+        "photometer_IA": "intensità della lampada A",
+        "photometer_IB": "intensità della lampada B",
+        "photometer_a": "distanza del foglio dalla lampada A (sinistra)",
+        "photometer_b": "distanza del foglio dalla lampada B (destra)",
+        "photometer_L": "lunghezza del banco, da lampada a lampada",
+        "photometer_t": "tempo in cui il disco è aperto",
+        "photometer_tp": "tempo in cui il disco è chiuso",
+        "photometer_I": "intensità di ciascuna delle due lampade",
+        "photometer_Rinf": "ciò che rimanda una pila infinitamente spessa",
+        "photometer_R0": "ciò che rimanda un solo foglio su nero",
+        "photometer_K": "assorbimento per massa",
+        "photometer_S": "diffusione per massa",
+        "photometer_W": "massa del foglio per area",
+        "photometer_q": "un passo della formula",
+        "photometer_A": "funzione ART",
+        "photometer_R": "parte che il foglio rimanda",
+        "photometer_T": "parte che il foglio lascia passare",
+        "photometer_a12": "i due punti in cui la macchia scompare vista da sinistra e da destra",
+        "photometer_abar": "il loro punto medio",
+        "photometer_C": "contrasto di Weber della macchia, vista da sinistra",
+        "photometer_c": "soglia dell’occhio",
+        "photometer_RTp": "carta: rimandato e lasciato passare",
+        "photometer_RTs": "macchia: rimandato e lasciato passare",
+        "photometer_rho": "luce da sinistra divisa per luce da destra",
+        "photometer_E": "illuminamento da sinistra e da destra",
+        "photometer_x": "distanza del foglio dalla lampada di sinistra"
+      }
+    }
+  }
+}

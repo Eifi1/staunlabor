@@ -12,7 +12,7 @@ values. Wikipedia's table ("Calcium carbonate": 47 mg/L under ordinary air at 25
 so the table is no check. The Swiss classes of hardness are the water trade's.
 
 There is no time loop: the page draws the browser port
-(``simulate/limescale.ts``), held to this engine by ``engine-cases.json``. The
+(``simulate/limescale.ts``), held to this engine by ``simulate/cases``. The
 values by hand come from the cube root with Davies's correction for the ions,
 never from the engine's charge balance.
 """

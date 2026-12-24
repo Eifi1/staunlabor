@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "decay": {
+      "at": {
+        "box": "Cien dados en una caja. Láncelos todos, saque cada dado que muestre un seis y vuelva a lanzar el resto. Y otra vez.",
+        "fall": "Nadie sabe qué dado se irá a continuación. Y, sin embargo, la caja se vacía siempre igual: tras algo menos de cuatro tiradas falta más o menos la mitad, tras algo menos de ocho, tres cuartos.",
+        "atoms": "Así se desintegra una muestra radiactiva. Cada átomo se va por su cuenta, al azar, y aun así la muestra se reduce a la mitad siempre en el mismo tiempo: su periodo de semidesintegración, o semivida."
+      },
+      "view": "La caja vista desde arriba: los dados que siguen dentro, con la cara de su última tirada; en color, los que saca esta tirada",
+      "play": {
+        "title": "Lanzar los dados",
+        "hint": "Lance una vez o hasta que la caja quede vacía. En color están los dados que saca la última tirada; en la siguiente ya no están. «Dados nuevos» empieza una nueva serie con otros números aleatorios; la misma serie cae siempre igual.",
+        "once": "Lanzar",
+        "until": "Lanzar hasta vaciar",
+        "all": "Hasta el final",
+        "again": "Todos de vuelta a la caja",
+        "new": "Dados nuevos",
+        "caption": "{{dice}} dados ({{die}}), serie {{run}}, esquemático.",
+        "waiting": "{{dice}} dados esperan en la caja.",
+        "status": "Tirada {{throw}}: salen {{out}}, quedan {{left}} en la caja.",
+        "done_one": "La caja queda vacía tras {{throws}} tirada. Un dado permaneció {{stay}} tiradas de media.",
+        "done_other": "La caja queda vacía tras {{throws}} tiradas. Un dado permaneció {{stay}} tiradas de media.",
+        "expected": "Continua: el número esperado, la ley de la desintegración; a trazos: una dispersión por encima y por debajo."
+      },
+      "figures": {
+        "throws": "Tiradas",
+        "left": "En la caja",
+        "out": "Salen en la última tirada",
+        "stay": "Tiradas por dado, de media",
+        "expected_left": "Esperados en la caja",
+        "expected_spread": "Dispersión esperada σₖ",
+        "half_life": "Semivida (tiradas)"
+      },
+      "chart": {
+        "hint": "Los dados en la caja tras cada tirada. En cuanto la respuesta está a la vista, se añaden el número esperado y su banda.",
+        "count": "Dados en la caja",
+        "expected": "Esperado",
+        "upper": "Esperado + σₖ",
+        "lower": "Esperado − σₖ",
+        "half": "Mitad",
+        "dice": "Dados",
+        "throws": "Tiradas",
+        "trick_hint": "La fracción que sigue en la caja, para el dado que ha elegido: los dados, un punto tras cada tirada, y la curva que daría tomar p como tasa.",
+        "law": "Dados, (1 − p)ᵏ",
+        "continuous": "Tasa p, e^(−p·t)",
+        "share": "Fracción en la caja (%)"
+      },
+      "change": {
+        "title": "Llenar la caja",
+        "hint": "Más o menos dados, otro dado, más caras que sacan un dado. Cada cambio devuelve todos los dados a la caja.",
+        "die": "Dado",
+        "die_option": "d{{sides}}",
+        "dice": "Dados en la caja",
+        "dice_hint": "Cuántos dados hay en la caja al principio.",
+        "marked": "Caras que sacan el dado",
+        "marked_hint": "Cuántas caras de un dado lo sacan: las más altas; en un d6 con una cara, el seis.",
+        "status": "Un dado sale cuando muestra {{faces}}: p = {{p}} por tirada.",
+        "faces_one": "{{face}}",
+        "faces_two": "{{a}} o {{b}}",
+        "faces_range": "de {{from}} a {{to}}"
+      },
+      "model": {
+        "intro": "Un dado no tiene memoria: cuántas veces se haya lanzado no cambia nada en su próxima tirada. Por eso cada tirada lo trata igual, y todo lo demás se sigue de un solo número, la probabilidad de que salga.",
+        "chance": "Un dado de s caras sale cuando muestra una de m de ellas: en el dado de la exposición, una de seis, p = 1/6 = 0,167.",
+        "law": "Cada tirada deja en la caja, de media, cinco sextos de los dados; k tiradas, por tanto, (5/6)ᵏ. Es la ley de la desintegración radiactiva, exacta en cada tirada entera, con la constante de desintegración λ = ln(6/5) = 0,182 por tirada.",
+        "half_life": "Tras tantas tiradas se ha ido, de media, la mitad de los dados: 3,80 con los seises, haya cien dados en la caja o diez. Tras el doble queda una cuarta parte.",
+        "spread": "Una tirada de cien dados saca de media 16,7, con una dispersión de 3,7: la distribución binomial. Los dados que siguen en la caja se dispersan igual: tras cuatro tiradas, 48,2, más o menos 5,0.",
+        "limit": "Si se lanza cada vez más a menudo, cada vez con menor probabilidad, los pasos se convierten en esta ecuación diferencial, la ley de una muestra radiactiva cuyos átomos pueden desintegrarse en cualquier instante. Su solución es la curva que pasa por los puntos de los dados."
+      },
+      "symbols": {
+        "p": "probabilidad de que un dado salga en una tirada",
+        "m": "caras que lo sacan",
+        "s": "caras del dado",
+        "mean": "dados en la caja tras k tiradas, de media",
+        "n0": "dados al principio",
+        "k": "tiradas",
+        "lambda": "constante de desintegración",
+        "per_throw": "por tirada",
+        "throws": "tiradas",
+        "e": "número de Euler, 2,718…",
+        "half": "semivida",
+        "sigma": "dispersión de los dados que saca una tirada",
+        "n": "dados lanzados",
+        "sigma_k": "dispersión de los dados en la caja tras k tiradas",
+        "rate": "rapidez con que baja el número de dados",
+        "t": "tiempo, contado en tiradas"
+      },
+      "computed": {
+        "system": "Aquí nada se mueve según una ecuación diferencial: el azar decide sobre cada dado, y la página calcula lo que hace de media, tirada a tirada.",
+        "steps": "Cada tirada quita a la media la fracción p. La varianza recibe la dispersión de la nueva tirada, p·(1 − p) por los dados lanzados, además de la antigua, que se reduce por (1 − p)² (la ley de la varianza total).",
+        "variance": "varianza de los dados en la caja tras k tiradas",
+        "random": "Las tiradas mismas salen de un generador aleatorio con semilla (Mulberry32, con números enteros de 32 bits). Tirada a tirada, los dados que siguen en la caja toman, por orden, el siguiente número. La misma semilla da las mismas tiradas en su navegador, en el motor de la página y en sus pruebas; «Dados nuevos» toma la siguiente.",
+        "face": "El número u se convierte en la cara a. Un dado sale cuando a es una de las m más altas; en un d6 con una cara, el seis.",
+        "a": "cara que muestra el dado",
+        "u": "número del generador aleatorio, de 0 a menos de 1",
+        "check": "Las pruebas de la página vuelven a calcular el número esperado con fracciones exactas y la dispersión con la distribución binomial de los dados que siguen dentro. En series de mil dados comprueban que los dados siguen la curva dentro de cuatro dispersiones. Se calcula en su navegador, con las mismas fórmulas que en el motor de la página.",
+        "left_out": "Se omite: dados que no caen de forma justa o se quedan de canto; una mano que cuenta mal. Y el tiempo entre tiradas: un dado solo puede salir en una tirada, un átomo en cualquier instante. Los dados son un modelo de la desintegración, no una muestra."
+      },
+      "sweet": {
+        "memory": "El truco: un dado no sabe cuánto tiempo lleva en la caja. Por eso cada tirada saca, de media, la misma fracción de lo que queda, y una fracción fija por paso da una exponencial: tras 3,80 tiradas falta la mitad, tras otras 3,80 la mitad del resto, queden los dados que queden en la caja. Un dado permanece de media seis tiradas, contando la última.",
+        "rate": "Un acertijo: si se toma 1/6 como tasa, dN/dt = −N/6, la semivida sale 6·ln 2 = 4,16 tiradas. Los dados dicen 3,80. Solo se van en una tirada, todos a la vez, no poco a poco entre medias: cinco sextos por tirada equivalen a una tasa de ln(6/5) = 0,182, algo más que 1/6 = 0,167. Cuanto menor es la probabilidad por tirada, más se acercan las dos: en un d20 con una cara, 13,51 frente a 13,86 tiradas.",
+        "half": "Semivida de los dados (tiradas)",
+        "continuous": "Con p como tasa (tiradas)",
+        "life": "Tiradas por dado, de media",
+        "empty": "Hasta que se van {{dice}} dados (tiradas)",
+        "band": "¿Y el azar? El número de dados crece con N₀, su dispersión solo con √N₀. Tras una semivida la banda mide ±√N₀/2: 5 dados de 100, 15,8 de 1000. Por eso una caja de mil dados sigue la curva y una de diez salta a su alrededor. Una muestra radiactiva tiene un número inimaginable de átomos; su curva es lisa.",
+        "empty_text": "Vaciar la caja del todo lleva mucho más que una semivida, y apenas depende del número de dados: cien se han ido todos tras 29 tiradas de media, mil solo 12,6 tiradas más tarde."
+      }
+    },
+    "checks": {
+      "cases": {
+        "decay": {
+          "half_life": {
+            "title": "La semivida de los dados",
+            "setting": "Cien dados; salen los seises.",
+            "reads": "Tras t tiradas quedan (5/6)ᵗ·N₀ dados; queda la mitad en τ = ln(2)/ln(6/5) ≈ 3,80 tiradas.",
+            "why": "Comprueba la semivida que da la página: 3,8018 tiradas, calculada allí con el logaritmo de 1 − 1/6, aquí con el de 6/5. La fuente pone al lado la respuesta equivocada: con 1/6 como tasa, 6·ln 2 = 4,16."
+          },
+          "four_throws": {
+            "title": "Tras cuatro tiradas",
+            "setting": "Cien dados; salen los seises; cuatro tiradas.",
+            "reads": "Tras t tiradas quedan de media (5/6)ᵗ·N₀ dados: tras cuatro, 100·625/1296 = 48,23.",
+            "why": "Comprueba el número esperado, que la página calcula tirada a tirada con el factor 5/6, frente a la fracción exacta."
+          },
+          "three_half_lives": {
+            "title": "Tres semividas",
+            "setting": "Cien dados; salen los seises; la curva tras tres semividas, 11,4 tiradas.",
+            "reads": "Tras tres semividas queda 1/2³ = 1/8: 12,5 de 100 dados.",
+            "why": "Comprueba que la curva que la página dibuja entre las tiradas, N₀·e^(−λt), encaja con su semivida: a 3 · 3,80 tiradas muestra 12,5 dados."
+          },
+          "spread": {
+            "title": "La banda tras cuatro tiradas",
+            "setting": "Cien dados; salen los seises; cuatro tiradas.",
+            "reads": "Cada dado sigue en la caja tras cuatro tiradas con la probabilidad q⁴ = (5/6)⁴, hagan lo que hagan los demás. Por eso el número que queda es binomial, con la dispersión √(N₀·q⁴·(1 − q⁴)) = 5,00 dados.",
+            "why": "Comprueba la banda, que la página calcula de otro modo: tirada a tirada, cada una con su propia dispersión √(N·p·(1 − p)). Ambos caminos deben dar la misma anchura, 4,997 dados.",
+            "step": "Las fuentes dan la varianza n·p·(1 − p) de la distribución binomial y la ley de la varianza total. Un dado permanece cuatro tiradas en la caja con q⁴, así que los dados que quedan son binomiales con n = N₀ y la probabilidad q⁴: varianza N₀·q⁴·(1 − q⁴). La página, en cambio, calcula tirada a tirada: de N dados, la siguiente tirada saca un número binomial, varianza N·p·q, y de media quedan q·N. La varianza total tras la tirada es, por tanto, p·q·⟨N⟩ + q²·Var(N)."
+          },
+          "stay": {
+            "title": "Cuánto dura un dado",
+            "setting": "Mil dados; salen los seises; semilla 1907.",
+            "reads": "Un dado necesita de media 1/p = 6 tiradas hasta su primer seis. La media de N dados se dispersa en torno a 6 con el error estándar (√(1 − p)/p)/√N, para mil dados 0,173 tiradas.",
+            "why": "Comprueba los dados que lanza la página: los mil permanecen de media 6,017 tiradas, 0,1 errores estándar por encima de 6. Se permiten tres, el 8,66 % de 6. Un generador aleatorio que favoreciera o evitara el seis fallaría aquí.",
+            "step": "Las fuentes dan la media 1/p y la varianza (1 − p)/p² de la distribución geométrica, las tiradas hasta el primer seis, y el error estándar σ/√N de la media de N dados. La media se aleja más de tres errores estándar solo en unas tres series de cada mil; esa es la desviación permitida, 3·√30/√1000/6 = 8,66 %."
+          },
+          "six_or_one": {
+            "title": "El seis o el uno",
+            "setting": "Cien dados; dos de las seis caras sacan el dado.",
+            "reads": "Si los dados salen con un seis o un uno, p = 2/6 = 1/3, y tras τ tiradas queda (2/3)^τ: la mitad en τ = ln 2/ln(3/2) = 1,71 tiradas.",
+            "why": "Comprueba la semivida para otro dado, como lo propone la fuente. La página saca las caras más altas, aquí el cinco y el seis; para la semivida solo cuenta cuántas son.",
+            "step": "La fuente pregunta por esta semivida sin darla. El paso es el mismo que con los seises: una tirada deja en la caja 1 − 1/3 = 2/3 de los dados, así que (2/3)^τ = 1/2 en τ = ln 2/ln(3/2). Eso es ln 2/λ con λ = ln(3/2), tal como lo escribe la ley de la desintegración."
+          }
+        }
+      },
+      "symbols": {
+        "decay_tau": "semivida, en tiradas",
+        "decay_n0": "dados al principio",
+        "decay_left": "dados tras t tiradas",
+        "decay_throws": "tiradas",
+        "decay_curve": "dados sobre la curva de desintegración en el instante t",
+        "decay_half": "semivida",
+        "decay_spread": "dispersión de los dados en la caja tras k tiradas",
+        "decay_k": "tiradas",
+        "decay_p": "probabilidad de que un dado salga en una tirada",
+        "decay_q": "probabilidad de que siga en la caja",
+        "decay_life": "tiradas de un dado hasta la que lo saca",
+        "decay_stay": "su media sobre N dados",
+        "decay_dice": "número de dados",
+        "decay_standard_error": "error estándar de esa media"
+      }
+    }
+  }
+}

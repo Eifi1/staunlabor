@@ -1,0 +1,128 @@
+{
+  "experiments": {
+    "kaleidoscope": {
+      "at": {
+        "mirrors": "Due specchi verticali sono uniti lungo un bordo, come le copertine di un libro, e poggiano su un goniometro sul pavimento. Tra loro c’è un blocco colorato, e Lei guarda dentro da davanti.",
+        "close": "Chiuda gli specchi, e il blocco si moltiplica: più sono chiusi, più volte. Le immagini stanno su un cerchio intorno alla cerniera e, con il blocco sulla linea mediana, formano una figura regolare: un quadrato a 90°, un esagono a 60°.",
+        "between": "Si fermi a un angolo che non sta un numero intero di volte nel cerchio, 100° per esempio, e basta spostare il blocco per cambiare il conteggio: tre immagini vicino a uno specchio, quattro nel mezzo."
+      },
+      "view": "I due specchi visti dall’alto, il blocco tra loro, le sue immagini intorno alla cerniera e le linee di vista dell’occhio verso di esse",
+      "play": {
+        "title": "Chiuda gli specchi",
+        "hint": "Trascini l’estremità di uno specchio per aprirli o chiuderli, trascini il blocco e sposti l’occhio lungo il davanti. Ogni immagine porta il numero delle sue riflessioni; le linee tratteggiate sono dove l’occhio la cerca.",
+        "angle": "Angolo tra gli specchi",
+        "angle_hint": "Come si legge sul goniometro vicino alla cerniera, in gradi interi. 180°, 120°, 90°, 72°, 60°, 45°, 40°, 36°, 30°, 24° e 20° stanno un numero intero di volte nel cerchio.",
+        "block": "Blocco, dallo specchio di sinistra",
+        "block_hint": "L’angolo del blocco intorno alla cerniera, contato dallo specchio di sinistra. La sua distanza dalla cerniera non cambia il conteggio; lo trascini nel disegno per avvicinarlo o allontanarlo.",
+        "eye": "Occhio, dallo specchio di sinistra",
+        "eye_hint": "Dove sta Lei, ai bordi anteriori degli specchi, come angolo intorno alla cerniera dallo specchio di sinistra.",
+        "paths": "Percorsi della luce",
+        "paths_hint": "Disegna, per ogni immagine che l’occhio vede, il percorso della luce dal blocco all’occhio, riflessa da specchio a specchio.",
+        "caption": "Dall’alto: gli specchi si incontrano alla cerniera, il blocco tra loro, l’occhio ai loro bordi anteriori. Dietro gli specchi, le immagini, ciascuna con il numero di riflessioni della sua luce; sbiadite, quelle che l’occhio non vede dal suo posto.",
+        "even_one": "{{count}} immagine: 360°/α = {{parts}} è pari, quindi una in meno, ovunque stia il blocco.",
+        "even_other": "{{count}} immagini: 360°/α = {{parts}} è pari, quindi una in meno, ovunque stia il blocco.",
+        "odd": "{{images}} immagini: 360°/α = {{parts}} è dispari, quindi altrettante; con il blocco sulla linea mediana, una in meno.",
+        "odd_middle": "{{images}} immagini: 360°/α = {{parts}} è dispari, e con il blocco sulla linea mediana una in meno, perché l’ultima copia cade su un’altra immagine.",
+        "between": "Qui {{images}} immagini: 360°/α = {{parts}} non è intero, e il conteggio dipende da dove sta il blocco: {{fewest}} o {{most}}.",
+        "seen_all": "Dal suo posto, l’occhio le vede tutte.",
+        "seen_some": "Dal suo posto, l’occhio ne vede {{seen}}; lo sposti lungo il davanti per trovare le altre."
+      },
+      "figures": {
+        "images": "Immagini",
+        "seen": "Viste dall’occhio",
+        "parts": "360°/α",
+        "most": "Riflessioni al massimo"
+      },
+      "model": {
+        "intro": "Visto dall’alto, ogni specchio è una retta che passa per la cerniera. La sua immagine di un punto sta proprio dall’altra parte della retta, tanto dietro quanto il punto è davanti: alla stessa distanza dalla cerniera, all’angolo riflesso.",
+        "reflect": "Uno specchio che passa per la cerniera all’angolo β porta un punto all’angolo φ in 2β − φ, alla stessa distanza r dalla cerniera. Lo specchio di sinistra sta a β = 0, quello di destra a β = α.",
+        "turn": "Prima lo specchio di sinistra, poi quello di destra: −φ, poi 2α − (−φ). Due riflessioni sono una rotazione intorno alla cerniera del doppio dell’angolo tra gli specchi.",
+        "images": "Perciò ogni immagine sta sul cerchio che passa per il blocco, a un numero intero di queste rotazioni dal blocco stesso (+θ, dopo un numero pari di riflessioni: il blocco ruotato) o dalla sua prima immagine speculare (−θ, dopo un numero dispari: il blocco capovolto, con sinistra e destra scambiate).",
+        "unfold": "Quali di esse ci sono? Disponga ciò che ogni specchio mostra: una copia del settore tra gli specchi, capovolta, accanto; in quella copia la successiva, e così via intorno alla cerniera. La copia del blocco nel k-esimo settore dietro uno specchio è l’immagine la cui luce La raggiunge dopo k riflessioni, l’ultima in quello specchio. Esiste finché il suo settore sta a meno di mezzo giro dietro lo specchio; più in là starebbe dietro la retta dello specchio stesso, dove lo specchio non la vede.",
+        "there": "Le copie che sono immagini, nel disegno disposto: a meno di mezzo giro dietro lo specchio di sinistra (sotto 0°) o dietro quello di destra (sopra α).",
+        "count": "Se 360°/α è un numero intero pari, le copie si chiudono dopo un giro, e l’ultima, proprio dietro la cerniera, è raggiunta da entrambi i lati: un’unica immagine, vista in entrambi gli specchi insieme. Perciò c’è un’immagine in meno delle parti del cerchio, ovunque stia il blocco: tre a 90°, cinque a 60°, sette a 45°, undici a 30°.",
+        "odd": "Se 360°/α è dispari, come a 72°, un quinto del cerchio, ci sono tante immagini quante parti, cinque; con il blocco sulla linea mediana una in meno, quattro, perché l’ultima copia sta allora esattamente a mezzo giro, su un’altra immagine. Se 360°/α non è intero, il conteggio è uno di due vicini: a 100°, tre con il blocco a non più di 20° da uno specchio, quattro in mezzo.",
+        "eye": "Dal suo posto forse non le vede tutte. Lei vede un’immagine lungo la retta che porta a essa, e la luce arriva lungo quella retta ripiegata tra gli specchi, altrettanto lunga, ma solo finché la retta compie meno di mezzo giro intorno alla cerniera. A 72°, con il blocco a 20° dallo specchio di sinistra, un occhio sulla linea mediana ne vede quattro delle cinque; la quinta solo da non più di 16° dallo specchio di sinistra."
+      },
+      "symbols": {
+        "phi": "Angolo di un punto intorno alla cerniera, dallo specchio di sinistra",
+        "phi_out": "Angolo della sua immagine speculare",
+        "beta": "Angolo dello specchio intorno alla cerniera",
+        "r": "Distanza dalla cerniera, del punto e della sua immagine",
+        "phi_twice": "Angolo dell’immagine dopo lo specchio di sinistra e poi quello di destra",
+        "alpha": "Angolo tra gli specchi",
+        "phi_k": "Angolo di un’immagine intorno alla cerniera",
+        "k": "Numero intero di rotazioni di 2α",
+        "theta": "Angolo del blocco dallo specchio di sinistra",
+        "phi_unfolded": "Angolo della copia del blocco nel disegno disposto",
+        "N": "Numero di immagini, senza contare il blocco stesso"
+      },
+      "sweet": {
+        "unfold": "Il trucco: disponga gli specchi aperti. Ognuno mostra una copia del settore tra loro, e le copie stanno intorno alla cerniera come le fette di una torta, ciascuna con la sua copia del blocco. Le immagini sono le copie entro mezzo giro da uno dei due specchi.",
+        "closed": "Se l’angolo sta un numero pari di volte nel cerchio, le fette si chiudono esattamente, e l’ultima, proprio dietro la cerniera, è raggiunta da entrambi i lati. È un’unica immagine, vista insieme nella giunzione tra i due specchi: perciò 360°/α − 1 immagini, non 360°/α.",
+        "between": "Altrove le fette non si chiudono, e il conteggio è uno di due vicini, a seconda di dove sta il blocco: a 100°, tre o quattro; a 50°, sette o otto.",
+        "chart_hint": "Il minimo e il massimo di immagini che il blocco può avere tra gli specchi, in funzione dell’angolo tra loro, e 360°/α − 1, che entrambi raggiungono dove 360°/α è intero e pari.",
+        "chart": {
+          "most": "Massimo",
+          "fewest": "Minimo",
+          "rule": "360°/α − 1",
+          "images": "Immagini",
+          "angle": "Angolo tra gli specchi"
+        }
+      },
+      "computed": {
+        "system": "Nessun ciclo temporale: la pagina elenca le copie del blocco, 2kα ± θ, una dopo l’altra dietro ogni specchio, finché una sta a mezzo giro o più. Le copie nello stesso posto intorno alla cerniera sono un’unica immagine. Il conteggio, i posti e le riflessioni sono esatti, per ogni angolo e ogni posizione del blocco.",
+        "sight": "Per ogni immagine, la retta dall’occhio a essa attraversa le copie degli specchi; ogni attraversamento è una riflessione sullo specchio di cui è la copia. Ripiegata in quei punti, la retta è il percorso della luce: i test tengono ogni piega alla legge della riflessione e la lunghezza del percorso a quella della retta. L’occhio sta ai bordi anteriori degli specchi, quindi ogni riflessione cade su uno specchio. Il calcolo avviene nel suo browser, con le stesse formule del motore del sito.",
+        "left_out": "Tralasciato: la terza dimensione; il blocco e l’occhio sono visti dall’alto, alla stessa altezza. Il blocco è un punto: uno vero ha una dimensione, e vicino a uno specchio o dietro la cerniera le sue immagini si toccano e si sovrappongono. Gli specchi sono perfetti e sottili: non perdono luce, mentre uno specchio vero ne prende qualche percento a ogni riflessione e le immagini più lontane si scuriscono; e la cerniera non ha larghezza."
+      }
+    },
+    "checks": {
+      "cases": {
+        "kaleidoscope": {
+          "right": {
+            "title": "Ad angolo retto: tre immagini",
+            "setting": "Specchi a 90°, il blocco a 30° dallo specchio di sinistra.",
+            "reads": "Due specchi ad angolo retto formano tre immagini: due da una riflessione ciascuna, la terza da entrambi gli specchi. N = 360°/90° − 1 = 3.",
+            "why": "Verifica il primo conteggio oltre quello di un solo specchio, con l’immagine dietro l’angolo, raggiunta attraverso entrambi gli specchi e contata una volta."
+          },
+          "sixty": {
+            "title": "A 60°: cinque immagini",
+            "setting": "Specchi a 60°, il blocco a 20° dallo specchio di sinistra.",
+            "reads": "N = 360°/θ − 1, θ l’angolo tra gli specchi: 360°/60° − 1 = 5.",
+            "why": "Verifica il conteggio su cui la pagina pone la domanda: sei parti del cerchio, cinque immagini, il blocco stesso la sesta."
+          },
+          "eighth": {
+            "title": "A 45°: sette immagini",
+            "setting": "Specchi a 45°, il blocco a 15° dallo specchio di sinistra.",
+            "reads": "Se 360°/θ è un numero intero pari, n = 360°/θ − 1: 360°/45° − 1 = 7.",
+            "why": "Verifica il conteggio a quattro riflessioni di profondità."
+          },
+          "twelfth": {
+            "title": "A 30°: undici immagini",
+            "setting": "Specchi a 30°, il blocco a 10° dallo specchio di sinistra.",
+            "reads": "Se 360°/θ è un numero intero pari, n = 360°/θ − 1: 360°/30° − 1 = 11.",
+            "why": "Verifica il più stretto dei quattro angoli, a sei riflessioni di profondità, dove una copia in più o in meno si noterebbe subito."
+          },
+          "odd": {
+            "title": "A 72°: una parte dispari del cerchio",
+            "setting": "Specchi a 72°, il blocco a 24° dallo specchio di sinistra, fuori dalla linea mediana.",
+            "reads": "Se 360°/θ è un numero intero dispari e l’oggetto è fuori dalla bisettrice dell’angolo, n = 360°/θ: 360°/72° = 5.",
+            "why": "Verifica il caso dispari della regola: tante immagini quante parti del cerchio, non una di meno, finché il blocco sta fuori dalla linea mediana."
+          },
+          "turned": {
+            "title": "Due riflessioni: una rotazione di 2α",
+            "setting": "Specchi a 60°, il blocco a 20° dallo specchio di sinistra; l’immagine la cui luce tocca prima lo specchio di sinistra, poi quello di destra.",
+            "reads": "Riflettere rispetto a un asse e poi a un altro è una rotazione del doppio dell’angolo tra loro: da θ = 20° a θ + 2α = 140° intorno alla cerniera.",
+            "why": "Verifica dove sta un’immagine, non solo quante ce ne sono: sul cerchio che passa per il blocco, ruotata di 120° rispetto a esso."
+          }
+        }
+      },
+      "symbols": {
+        "kaleidoscope_N": "numero di immagini, senza contare l’oggetto stesso",
+        "kaleidoscope_alpha": "angolo tra gli specchi",
+        "kaleidoscope_phi": "angolo dell’immagine intorno alla cerniera, dallo specchio di sinistra",
+        "kaleidoscope_theta": "angolo del blocco dallo specchio di sinistra"
+      }
+    }
+  }
+}

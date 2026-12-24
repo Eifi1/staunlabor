@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "cruising": {
+      "at": {
+        "car": "Un'auto elettrica viaggia a velocità costante su una strada piana. L'aria le viene incontro anche se non c'è vento: è il vento di marcia.",
+        "forces": "Due forze la trattengono. Gli pneumatici vengono impastati di continuo sotto il carico, e l'aria va spinta da parte. Il motore compensa entrambe; solo per questo la velocità resta uguale.",
+        "bar": "Lei sceglie la velocità. La barra sotto mostra dove va la corrente per 100 km: negli pneumatici, nell'aria, in perdite nella trazione e in tutto ciò che funziona accanto."
+      },
+      "play": {
+        "title": "Guidare e vedere chi prende la corrente",
+        "hint": "Vada prima a 50, poi a 120. «Parità» imposta la velocità a cui aria e pneumatici prendono lo stesso, «Meno corrente» la più parca per il tragitto.",
+        "caption": "Strada e aria scorrono veloci quanto l'auto le incontra. Con più area di resistenza l'auto è disegnata più alta.",
+        "equal": "Parità",
+        "best": "Meno corrente",
+        "speed": "Velocità",
+        "speed_hint": "Costante, su strada piana.",
+        "wind": "Vento da davanti",
+        "wind_hint": "Sotto zero il vento viene da dietro.",
+        "drag": "Area di resistenza all'aria",
+        "drag_hint": "Superficie frontale per coefficiente aerodinamico. 0,65 m² sono comuni per un'automobile; più alta e squadrata vuol dire di più.",
+        "mass": "Massa con conducente",
+        "mass_hint": "Preme sugli pneumatici. Per l'aria non cambia nulla.",
+        "aux": "Potenza accanto",
+        "aux_hint": "Luci, computer, riscaldamento, raffreddamento. 0,5 kW sono supposti; in una giornata fredda l'auto scalda con di più.",
+        "status": {
+          "pushes": "Il vento è più veloce dell'auto e la spinge. La trattengono solo gli pneumatici.",
+          "still": "Il vento la accompagna a {{speed}} km/h: intorno all'auto l'aria è ferma e la trattengono solo gli pneumatici.",
+          "tyres": "A {{speed}} km/h gli pneumatici prendono il {{tyres}} % del lavoro alle ruote, l'aria il {{air}} %.",
+          "equal": "A {{speed}} km/h aria e pneumatici prendono lo stesso. Più veloci, prevale l'aria.",
+          "air": "A {{speed}} km/h l'aria prende il {{air}} % del lavoro alle ruote, gli pneumatici il {{tyres}} %."
+        },
+        "total_tile": "Corrente per 100 km",
+        "minutes_tile": "Tempo per 100 km",
+        "wheels_tile": "Potenza alle ruote",
+        "wind_tile": "Di cui per il vento",
+        "equal_tile": "Aria e pneumatici pari a",
+        "best_tile": "Meno corrente a",
+        "best_none": "Più piano, meno ne serve",
+        "bar": "Corrente per 100 km:",
+        "car": "Auto",
+        "air_ahead": "Aria da davanti",
+        "air_behind": "Aria da dietro",
+        "part": {
+          "tyres": "Pneumatici",
+          "air": "Aria",
+          "drive": "Perdita di trazione",
+          "aux": "Accanto"
+        }
+      },
+      "chart": {
+        "caption": "Corrente per 100 km a ogni velocità, dal basso: pneumatici, aria, perdita nella trazione, accanto. La linea sta alla Sua velocità.",
+        "speed": "velocità in km/h",
+        "energy": "kWh per 100 km"
+      },
+      "trick": {
+        "caption": "Le due forze sull'auto dell'inizio, senza vento. Il cerchio segna la parità.",
+        "force": "forza in N",
+        "tyres": "Pneumatici: uguale a ogni velocità",
+        "air": "Aria: velocità doppia, forza quadrupla"
+      },
+      "view_scene": "Un'auto di lato con l'aria che le passa sopra e una barra: dove va la corrente per 100 km",
+      "view_chart": "Grafico: la corrente per 100 km secondo la velocità, in quattro parti impilate",
+      "view_trick": "Grafico: la forza degli pneumatici e quella dell'aria secondo la velocità",
+      "model": {
+        "intro": "Il lavoro è forza per cammino. Su 100 km ogni forza di 36 N costa un kilowattora alle ruote. Basta quindi conoscere le forze.",
+        "tyres": "La forza degli pneumatici è una parte fissa del peso, qui un centesimo. La velocità non compare.",
+        "air": "La forza dell'aria cresce con il quadrato della sua velocità contro l'auto. Il vento da davanti si aggiunge alla velocità propria.",
+        "air_numbers": "A velocità doppia l'auto incontra a ogni metro la stessa quantità d'aria, ma deve darle velocità doppia, e questo è il quadruplo del lavoro. Per l'aria l'auto dell'inizio richiede su 100 km 2,1 kWh a 50 km/h e 8,4 a 100 km/h; per gli pneumatici 4,9 entrambe le volte.",
+        "way": "La corrente per un metro di strada: le due forze, divise per la parte della corrente che arriva alle ruote, più ciò che funziona accanto. Questo costa secondo il tempo: più piano si va, più ne serve.",
+        "way_numbers": "In questo modello l'auto dell'inizio richiede per 100 km 9,5 kWh a 50 km/h, 21,0 a 120 km/h e 23,5 a 130 km/h. Il viaggio dura allora 120, 50 e 46 minuti.",
+        "power": "La potenza è forza per velocità. Per questo l'aria richiede otto volte la potenza a velocità doppia: quattro volte il lavoro in metà tempo.",
+        "wind": "A 100 km/h contro un vento di 30 km/h la forza dell'aria è la stessa che a 130 km/h senza vento. Il vento costa allora all'auto dell'inizio 7,0 kWh in più su 100 km. Da dietro lo stesso vento ne risparmia solo 5,2: tra andata e ritorno non si compensa."
+      },
+      "computed": {
+        "intro": "A velocità costante non c'è nulla da seguire passo per passo: tutto sta in formule. Ne derivano due velocità.",
+        "equal": "La parità: qui le due forze sono uguali. Un'auto pesante la raggiunge più tardi, una alta e squadrata prima.",
+        "best": "La velocità con meno corrente per il tragitto: più veloci, l'aria aggiunge più di quanto si risparmia su ciò che funziona accanto. Si cerca tra i km/h interi e poi dimezzando.",
+        "best_numbers": "Con 0,5 kW accanto è a 29 km/h, con 3 kW a 53. Se non funziona nulla accanto, non esiste: più piano si va, meno ne serve. Che le auto vere ce l'abbiano è stato misurato: a 5 °C in piano una Renault ZOE richiedeva il minimo a 37 km/h in modalità economica e a 50 in quella normale (Mamala e altri, 2023).",
+        "measured": "I costruttori lasciano rotolare le auto e comunicano all'agenzia ambientale statunitense EPA quali forze le frenano. Per una Toyota Corolla dell'elenco del 2025 il modello dà a 100 km/h il 2,9 % in meno di quanto comunicato, per l'automobile mediana dell'elenco il 6 %. Per quell'auto mediana la parità è a 80 km/h, per l'auto dell'inizio a 76.",
+        "assumed": "Sono supposti l'auto dell'inizio (1800 kg, 0,65 m², pneumatici con un centesimo del peso, 0,5 kW accanto) e che alle ruote arrivi sempre l'82,5 % della corrente. È il centro di quanto indica il ministero statunitense dell'energia per la trazione elettrica: dal 15 al 20 % di perdita.",
+        "left_out": "Mancano le accelerazioni e le frenate, con la corrente che allora ritorna, le salite, le curve, la pioggia, il vento laterale e la perdita nella ricarica. Inoltre gli pneumatici veri richiedono un po' di più a velocità maggiore: nei modelli del 2019 la parte che non viene dall'aria (pneumatici, più un po' di attrito dei freni) cresceva di circa il 30 % da 24 a 105 km/h. E un motore a benzina non entra in questo modello, perché le sue perdite dipendono molto dal carico."
+      },
+      "sweet": {
+        "trick": "Guidare veloci consuma così tanto perché con la velocità l'aria diventa più cara e gli pneumatici quasi no. Andando piano la voce grossa sono gli pneumatici, e un po' di velocità in più si nota appena. Oltre la parità si paga soprattutto aria.",
+        "numbers": "Sull'auto dell'inizio gli pneumatici tirano sempre con 177 N. L'aria preme con 75 N a 50 km/h e con 302 N a 100, e a 76 km/h le due sono uguali. A 120 km/h il 71 % del lavoro alle ruote va nell'aria: non tutto.",
+        "wind": "Per l'aria non conta ciò che segna il tachimetro, ma quanto velocemente incontra l'auto. Imposti un vento da dietro di 30 km/h e vada a 30: i tratti restano fermi.",
+        "real": "Un'auto più pesante costa lo stesso tanto in più a ogni velocità: 500 kg costano 1,7 kWh su 100 km. Una più alta si nota poco in città e molto in autostrada: 1 m² invece di 0,65 costa 1,4 kWh in più a 50 km/h e 7,9 in più a 120 km/h."
+      },
+      "symbols": {
+        "FR": "forza degli pneumatici contro la marcia",
+        "cR": "coefficiente di rotolamento, qui 0,010",
+        "m": "massa dell'auto con conducente",
+        "g": "accelerazione di gravità, 9,81 m/s²",
+        "FL": "forza dell'aria contro la marcia",
+        "rho": "densità dell'aria, 1,2041 kg/m³ a 20 °C",
+        "cwA": "area di resistenza: coefficiente per superficie frontale",
+        "v": "velocità dell'auto",
+        "w": "vento da davanti, negativo da dietro",
+        "E": "corrente dalla batteria, come energia",
+        "s": "cammino",
+        "eta": "parte della corrente che arriva alle ruote, 0,825",
+        "PN": "potenza di ciò che funziona accanto",
+        "PL": "potenza contro l'aria",
+        "vequal": "velocità a cui aria e pneumatici costano lo stesso",
+        "vbest": "velocità con meno corrente per il tragitto"
+      }
+    },
+    "checks": {
+      "cases": {
+        "cruising": {
+          "tonne": {
+            "title": "Una tonnellata su ruote: 98,1 N",
+            "setting": "Un'auto di 1000 kg.",
+            "reads": "Un centesimo del peso trattiene l'auto come forza degli pneumatici.",
+            "why": "Verifica la forza degli pneumatici. A mano: 1000 kg · 9,81 m/s² · 0,01 = 98,1 N."
+          },
+          "eightfold": {
+            "title": "Velocità doppia, potenza ottupla",
+            "setting": "160 km/h contro 80 km/h, senza vento.",
+            "reads": "La potenza contro l'aria cresce con il cubo della velocità.",
+            "why": "Verifica il cubo. La fonte dà 10 e 80 cavalli, otto volte tanto."
+          },
+          "headwind": {
+            "title": "A cento contro il vento: 14,2 kW",
+            "setting": "100 km/h contro un vento di 30 km/h.",
+            "reads": "Per la forza conta la somma delle due velocità, per la potenza in più la sola velocità dell'auto.",
+            "why": "Verifica come entra il vento. A mano con la formula della fonte: 14,175 kW."
+          },
+          "equal": {
+            "title": "Aria e pneumatici pari: 76 km/h",
+            "setting": "L'auto dell'inizio.",
+            "reads": "Le due forze uguagliate e risolte per la velocità.",
+            "why": "Verifica la parità. A mano: i 176,58 N degli pneumatici danno 21,24 m/s, cioè 76,5 km/h.",
+            "step": "Le due formule sono nelle fonti. Uguagliate, ½·ρ·c_w·A·v² = c_r·m·g, e risolte per v danno la velocità."
+          },
+          "thrifty": {
+            "title": "Meno corrente con il riscaldamento: 53 km/h",
+            "setting": "L'auto dell'inizio con 3 kW accanto, senza vento.",
+            "reads": "Senza vento la velocità con meno corrente per il tragitto è una radice cubica.",
+            "why": "Verifica la ricerca della pagina, che fa a meno di questa formula. A mano: 52,84 km/h.",
+            "step": "Il consumo per tratto è rotolamento + aria + riscaldamento/v. È minimo dove la derivata è zero: ρ·c_w·A·v/η = P/v², quindi v³ = η·P/(ρ·c_w·A) con η = 0,825."
+          },
+          "coasting": {
+            "title": "Un'auto che rotola libera: 478,5 N",
+            "setting": "Una Toyota Corolla di 1531 kg a 100 km/h.",
+            "reads": "Il costruttore comunica tre coefficienti: uno fisso, uno per la velocità e uno per la velocità al quadrato.",
+            "why": "Verifica le due forze insieme su un'auto misurata. La pagina dà 464,7 N, il 2,9 % in meno, perché le manca la parte di mezzo; è ammesso il 5 %. L'area di resistenza di 0,677 m² viene dalla stessa riga dell'elenco."
+          }
+        }
+      },
+      "symbols": {
+        "cruising_FR": "forza degli pneumatici contro la marcia",
+        "cruising_cR": "coefficiente di rotolamento",
+        "cruising_m": "massa dell'auto con conducente",
+        "cruising_g": "accelerazione di gravità",
+        "cruising_PL": "potenza contro l'aria",
+        "cruising_rho": "densità dell'aria",
+        "cruising_cwA": "area di resistenza all'aria",
+        "cruising_v": "velocità dell'auto",
+        "cruising_w": "vento da davanti",
+        "cruising_vequal": "velocità alla parità",
+        "cruising_vbest": "velocità con meno corrente",
+        "cruising_eta": "parte della corrente che arriva alle ruote",
+        "cruising_PN": "potenza di ciò che funziona accanto",
+        "cruising_F": "forza che frena l'auto che rotola libera",
+        "cruising_A": "coefficiente fisso dell'elenco",
+        "cruising_B": "coefficiente per la velocità",
+        "cruising_C": "coefficiente per la velocità al quadrato"
+      }
+    }
+  }
+}

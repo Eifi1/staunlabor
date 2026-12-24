@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "airbag": {
+      "at": {
+        "crash": "Une voiture percute un mur rigide, comme dans un essai de choc. Un mannequin y est assis. Vous voyez l’impact trente fois ralenti : l’avant se replie, l’habitacle derrière lui reste entier.",
+        "hold": "Vous choisissez de combien l’avant se froisse, si la ceinture est lâche et ce qui retient le mannequin : une ceinture, une ceinture avec un airbag, ou rien du tout.",
+        "g": "La force d’un freinage se donne en g. 1 g signifie : la vitesse change aussi vite qu’en chute libre. À 16 g, la ceinture appuie avec 16 fois le poids du corps."
+      },
+      "view_scene": "Une voiture avec un mannequin percute un mur",
+      "view_speed": "La vitesse de la voiture et du mannequin au fil du temps",
+      "view_g": "Le freinage de la voiture et du mannequin au fil du temps",
+      "view_trick": "Le freinage du mannequin selon la course de déformation, avec ceinture, avec airbag et sans rien",
+      "play": {
+        "title": "Contre le mur, trente fois ralenti",
+        "hint": "Laissez la voiture percuter le mur et changez la course de déformation, la ceinture et la vitesse. Chaque changement la ramène au début.",
+        "caption": "La voiture, les distances et le mannequin sont dessinés à la même échelle ; l’arrière manque. Les deux barres du bas montrent la distance parcourue par la voiture et le mannequin depuis le contact.",
+        "car": "Voiture",
+        "person": "Mannequin",
+        "clock": "{{ms}} ms",
+        "kmh": "Vitesse",
+        "kmh_hint": "La vitesse à laquelle la voiture percute le mur.",
+        "crumple": "Course de déformation",
+        "crumple_hint": "Ce que l’avant perd en longueur. Lors d’un essai à 57 km/h, une voiture de 2025 s’est raccourcie d’environ 45 cm.",
+        "slack": "Ceinture lâche",
+        "slack_hint": "La distance dont le mannequin avance avant que la ceinture ne retienne. Sans ceinture, ce curseur ne compte pas.",
+        "hold": "Ce qui retient le mannequin",
+        "holds": {
+          "belt": "ceinture",
+          "bag": "ceinture et airbag",
+          "none": "rien",
+          "belt_note": "La ceinture cède de 15 cm et freine régulièrement.",
+          "bag_note": "L’airbag aide à arrêter le mannequin, la ceinture peut donc céder davantage. Ensemble, ils utilisent 25 cm de l’habitacle.",
+          "none_note": "Le mannequin vole sur 30,5 cm jusqu’au volant et y est arrêté en 6 cm."
+        },
+        "status": {
+          "start": "La voiture heurte le mur et ralentit. Le mannequin n’est freiné que lorsque quelque chose le retient.",
+          "held": "Le mannequin est à l’arrêt. Il a été freiné à {{g}} g, aussi fort que lors d’un arrêt depuis la pleine vitesse sur {{way}} cm.",
+          "none": "Le mannequin a heurté le volant à {{u}} km/h et a été freiné à {{g}} g, aussi fort que lors d’un arrêt depuis la pleine vitesse sur {{way}} cm."
+        },
+        "person_tile": "Freinage du mannequin",
+        "car_tile": "Freinage de l’habitacle",
+        "way_tile": "Arrêt aussi dur sur",
+        "caught_tile": "Vitesse par rapport à la voiture quand quelque chose retient",
+        "stop_tile": "Le mannequin est à l’arrêt après",
+        "fall_tile": "Aussi vite après une chute de"
+      },
+      "chart": {
+        "time": "temps en ms",
+        "speed": "vitesse en km/h",
+        "g": "freinage en g",
+        "crumple": "déformation en cm",
+        "speed_caption": "Plus la ligne descend doucement, plus l’arrêt est doux. Là où le mannequin est plus rapide que la voiture, il avance dans l’habitacle.",
+        "g_caption": "Le même mouvement vu comme freinage : une barre basse et longue enlève autant de vitesse qu’une barre haute et courte."
+      },
+      "sweet": {
+        "trick": "Le mannequin dispose de deux distances successives pour s’arrêter : la course de déformation de la voiture et celle que la ceinture lui laisse dans l’habitacle. Au début de cette page, elles font ensemble 45 + 15 = 60 cm. Plus la distance est longue, plus l’arrêt est doux. Mais la zone de déformation n’est pleinement utile qu’à celui qui est relié à la voiture.",
+        "caption": "La force du freinage du mannequin selon la déformation de la voiture. Le point montre votre réglage.",
+        "slack": "Une ceinture lâche gaspille de la distance. Avec seulement 5 cm de jeu, le mannequin vole encore 30 cm sans être freiné, car tant que la ceinture ne retient pas, la voiture freine sans lui. De la distance, il reste 35 cm au lieu de 60, et 16 g deviennent 28.",
+        "none": "Sans ceinture, le mannequin vole presque aussi longtemps que la voiture freine. Il atteint le volant après 53 ms ; la voiture est à l’arrêt après 65. La course de déformation est alors presque perdue : ce sont 131 g avec 45 cm, et ce seraient 161 g avec 5 cm.",
+        "bag": "L’airbag doit donc être prêt en 50 ms environ. Il s’allume quelque 15 ms après l’impact et il est plein après 50 ms. Il complète la ceinture et ne la remplace pas : selon une estimation de la NHTSA, l’agence américaine de la sécurité routière, le risque de mourir dans un choc frontal baisse de 61 % avec ceinture et airbag, de 50 % avec la ceinture seule et de 34 % avec l’airbag seul."
+      },
+      "model": {
+        "intro": "D’abord la voiture. Elle doit perdre toute sa vitesse sur la distance dont son avant se raccourcit.",
+        "car": "Le freinage est le carré de la vitesse divisé par le double de la distance. Une déformation deux fois plus longue le réduit de moitié.",
+        "car_numbers": "Depuis 50 km/h et sur 45 cm, cela fait 21,9 g. Avec un avant qui ne céderait que de 5 cm, ce seraient 197 g. L’impact équivaut à une chute de 9,8 m de haut.",
+        "momentum": "On peut dire la même chose avec le temps. La force multipliée par le temps est la quantité de mouvement à enlever. Qui allonge le temps a besoin de moins de force. La voiture est à l’arrêt après 65 ms, le mannequin ceinturé après 86 ms, avec un airbag après 101 ms.",
+        "impulse": "La force moyenne multipliée par la durée est égale à la masse multipliée par la vitesse.",
+        "slack_intro": "Maintenant le mannequin. Jusqu’à ce que la ceinture retienne ou que le volant arrive, rien ne le freine. Pendant ce temps, la voiture prend du retard sur lui.",
+        "slack": "Il vole librement pendant ce temps, et voilà ensuite sa vitesse par rapport à la voiture. Cela vaut tant que la distance libre est plus courte que la course de déformation. Sinon, la voiture est déjà à l’arrêt et il percute à pleine vitesse.",
+        "slack_numbers": "Sans ceinture, il y a 30,5 cm jusqu’au volant. Le mannequin le heurte à 41 km/h, car la voiture a déjà perdu beaucoup de vitesse à ce moment.",
+        "person": "Au-dessus du sol, le mannequin parcourt s + d + p jusqu’à l’arrêt. Il en vole 2√(ds) sans être freiné. Sur le reste, il doit perdre toute sa vitesse.",
+        "person_numbers": "Avec une ceinture bien tendue, cela fait 60 cm et 16,4 g, avec un airbag 70 cm et 14,1 g. Avec 10 cm de jeu, les deux utilisent les mêmes 25 cm de l’habitacle, et ce sont 35,7 g.",
+        "early": "Si la distance p est si courte que le mannequin est déjà aussi lent que la voiture avant l’arrêt de celle-ci, il fait le reste avec elle. C’est alors cette formule qui vaut. Il en est ainsi sans ceinture : d est cinq fois plus long que p, et le mannequin est freiné six fois plus fort que la voiture."
+      },
+      "computed": {
+        "system": "Ce ne sont que des formules fermées ; rien n’est approché pas à pas. Pour chaque instant, la page calcule où en sont la voiture et le mannequin. Voici la distance du mannequin pendant qu’il est freiné.",
+        "way": "D’abord un vol libre jusqu’au temps t₁, puis un freinage régulier jusqu’à l’arrêt.",
+        "test": "Le modèle est trop doux. Lors d’un essai de la NHTSA en 2025, un Nissan Murano a percuté un mur à 56,66 km/h. Son avant s’est raccourci de 44,7 cm ; aux portes, on a mesuré ensuite une différence de 3 mm au plus. La poitrine du mannequin conducteur, avec ceinture et airbag, a été freinée à 46,5 g au plus. Le modèle donne 18,1 g. Il freine aussi fort du début à la fin, et aucun choc réel n’est aussi régulier.",
+        "assumed": "La distance jusqu’au volant, 30,5 cm, a été mesurée sur ce mannequin. Les 15 cm dont cède une ceinture et les 6 cm au volant suivent un exemple de calcul de la Georgia State University. Les 25 cm avec airbag sont une hypothèse.",
+        "left_out": "Sont laissés de côté : le rebond de la voiture, le prétensionneur, qui tend la ceinture dans les premières millisecondes, la tête, qui bouge pour elle-même, et le fait que l’airbag répartit la pression sur une grande surface. Ce qu’une personne supporte, cette page ne le dit pas."
+      },
+      "symbols": {
+        "a": "freinage de la voiture",
+        "v": "vitesse à l’impact",
+        "s": "course de déformation",
+        "F": "force moyenne sur le mannequin",
+        "T": "durée jusqu’à son arrêt",
+        "m": "masse du mannequin",
+        "t1": "temps jusqu’à ce que quelque chose retienne le mannequin",
+        "u": "vitesse du mannequin par rapport à la voiture à cet instant",
+        "d": "distance libre dans l’habitacle",
+        "ap": "freinage du mannequin",
+        "p": "distance dans l’habitacle sur laquelle le mannequin est freiné",
+        "x": "distance du mannequin depuis le contact",
+        "t": "temps depuis le contact"
+      }
+    },
+    "checks": {
+      "cases": {
+        "airbag": {
+          "foot": {
+            "title": "S’arrêter sur un pied : 30 g",
+            "setting": "48,3 km/h (30 miles par heure), déformation 30,5 cm (un pied), ceinture tendue.",
+            "reads": "Dans un exemple de calcul de la Georgia State University, une voiture s’arrête depuis 30 miles par heure sur un pied ; le freinage est d’environ 30 g.",
+            "why": "Vérifie le freinage de la voiture. La page trouve 30,09 g ; la source arrondit."
+          },
+          "stretch": {
+            "title": "Un demi-pied de ceinture en plus : 20 g",
+            "setting": "La même voiture ; la ceinture cède de 15 cm.",
+            "reads": "Si la ceinture s’allonge d’un demi-pied, le freinage du conducteur descend à 20 g.",
+            "why": "Vérifie que la déformation et la course de la ceinture s’ajoutent. La page trouve 20,16 g : un demi-pied fait 15,24 cm, elle compte avec 15."
+          },
+          "unbelted": {
+            "title": "Sans ceinture : cinq fois plus",
+            "setting": "La même voiture, rien ne retient le mannequin.",
+            "reads": "Sans ceinture, la distance d’arrêt est d’environ un cinquième de celle avec une ceinture qui ne s’étire pas, et la force moyenne environ cinq fois plus grande. Cinq fois 30 g font 150 g.",
+            "why": "Vérifie le choc contre le volant quand la voiture est déjà à l’arrêt. La page trouve 150,3 g."
+          },
+          "fall": {
+            "title": "50 km/h : comme une chute de 10 m",
+            "setting": "50 km/h.",
+            "reads": "Lors d’une chute de 10 m de haut, on atteint une vitesse d’à peu près 50 km/h.",
+            "why": "Vérifie la hauteur de chute. La page trouve 9,84 m ; la source dit « à peu près »."
+          },
+          "slack": {
+            "title": "5 cm de jeu : il reste 35 cm",
+            "setting": "50 km/h, 45 cm de déformation, la ceinture lâche de 5 cm.",
+            "reads": "Toute la distance du mannequin au-dessus du sol, moins la partie qu’il vole sans être freiné.",
+            "why": "Vérifie ce que coûte la ceinture lâche. À la main : 45 + 5 + 15 − 2 · √(45 · 5) = 65 − 30 = 35 cm.",
+            "step": "Aucune source n’écrit la formule ainsi. Tant que rien ne retient, la voiture prend un retard de ½at². Après 2√(ds)/v, c’est la distance libre d. Pendant ce temps, le mannequin vole 2√(ds). Il reste pour le freinage s + d + p moins cette distance."
+          },
+          "early": {
+            "title": "Sans ceinture avec 45 cm de déformation : 131 g",
+            "setting": "50 km/h, 45 cm de déformation, rien ne retient le mannequin.",
+            "reads": "En heurtant le volant, le mannequin perd sa vitesse par rapport à la voiture, et la voiture continue de freiner.",
+            "why": "Vérifie le cas où le mannequin arrive à la vitesse de la voiture avant qu’elle ne soit à l’arrêt. À la main : par rapport à la voiture 41,16 km/h, sur 6,1 cm 109,3 g ; plus les 21,9 g de la voiture.",
+            "step": "Aucune source n’écrit la formule ainsi. Vu de la voiture, le mannequin s’arrête depuis u sur la distance p, ce qui demande u²/(2p). La voiture elle-même est freinée à a. Ensemble, cela fait a · (1 + d/p)."
+          }
+        }
+      },
+      "symbols": {
+        "airbag_a": "freinage de la voiture",
+        "airbag_v": "vitesse à l’impact",
+        "airbag_s": "course de déformation",
+        "airbag_p": "ce dont cèdent la ceinture ou le volant",
+        "airbag_ap": "freinage du mannequin",
+        "airbag_h": "hauteur de chute",
+        "airbag_g": "accélération de la chute libre",
+        "airbag_w": "distance sur laquelle le mannequin est freiné",
+        "airbag_d": "distance libre dans l’habitacle",
+        "airbag_u": "vitesse du mannequin par rapport à la voiture"
+      }
+    }
+  }
+}

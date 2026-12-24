@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/meteor";
 import { ExhibitFrame } from "./exhibit-frame";
 import { MeteorComputed, MeteorModel, MeteorTrick } from "./meteor-sections";
 import { SkyView, WearChart } from "./meteor-views";
@@ -74,6 +75,7 @@ export function MeteorPage() {
   return (
     <ExhibitFrame
       exhibit="meteor"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.meteor.at.crumb")}</p>

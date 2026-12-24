@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "lightningrod": {
+      "at": {
+        "storm": "Sur beaucoup de toits se dressent des tiges de métal reliées à la terre. Elles n'éloignent pas la foudre. Elles la captent et mènent son courant dans le sol sans passer par la maison. Mais jusqu'où protègent-elles ?",
+        "page": "Ici, vous faites rouler une boule sur une maison. Son centre est la pointe de l'éclair juste avant qu'il ne frappe. Dressez des tiges et voyez où la boule touche encore le toit."
+      },
+      "view_scene": "Une maison à toit plat vue de côté, avec des tiges ; la foudre descend, autour de sa pointe une boule qui touche quelque chose",
+      "view_chart": "Quelle part des éclairs frappe le toit, selon la distance de saut",
+      "play": {
+        "title": "La boule roule sur la maison",
+        "hint": "Faites rouler la boule et regardez le rouge : là, la foudre frappe le toit. Essayez ensuite avec deux tiges, puis avec un éclair faible.",
+        "pair": "Deux tiges aux bords",
+        "weak": "Éclair faible",
+        "radius": "Distance de saut de la foudre",
+        "radius_hint": "C'est la portée du dernier saut, et c'est le rayon de la boule. Plus l'éclair est fort, plus il va loin. Sont marqués les quatre niveaux de la norme : 20, 30, 45 et 60 m.",
+        "rods": "Tiges sur le toit",
+        "rods_hint": "Une seule est au milieu. Deux ou plus se répartissent régulièrement d'un bord à l'autre.",
+        "rod": "Hauteur des tiges",
+        "house": "Hauteur de la maison",
+        "leader": "Où descend la foudre",
+        "leader_hint": "Mesuré depuis le milieu de la maison. Le toit va de −15 à 15 m.",
+        "caption": "Coupe d'une maison à toit plat de 30 m de large. En tirets, la boule autour de la pointe de l'éclair ; en gras, son dernier saut. En bleu, ce que la boule n'atteint jamais ; en rouge, le toit qu'elle touche. Le zigzag au-dessus est inventé.",
+        "current_tile": "Courant de l'éclair",
+        "needed_tile": "Hauteur nécessaire",
+        "needed_note": "pour que la boule ne touche pas le toit",
+        "needed_none": "aucune tige dressée",
+        "needed_never": "Aucune hauteur ne suffit : le milieu est trop loin du bord",
+        "share_tile": "Frappent le toit",
+        "catch_tile": "Largeur de captage",
+        "catch_note": "de cette bande, les éclairs vont à la maison ou aux tiges",
+        "status": {
+          "rod": "Cet éclair frappe une tige.",
+          "edge": "Cet éclair frappe le bord du toit.",
+          "roof": "Cet éclair frappe le toit plat.",
+          "ground": "Cet éclair frappe le sol à côté de la maison.",
+          "safe": "Dans ce modèle, aucun éclair aussi fort ou plus fort n'arrive au toit lui-même.",
+          "open": "Parmi les éclairs aussi forts qui vont à la maison ou aux tiges, environ {{share}} % frappent le toit lui-même dans ce modèle.",
+          "few": "Parmi les éclairs aussi forts qui vont à la maison ou aux tiges, moins de 1 % frappent le toit lui-même dans ce modèle.",
+          "bare": "Sans tige, tout éclair qui va à la maison frappe le toit."
+        }
+      },
+      "scene": {
+        "radius": "Distance de saut : {{r}} m"
+      },
+      "chart": {
+        "axis": "% des éclairs vers maison et tiges qui frappent le toit",
+        "across": "distance de saut en m",
+        "caption": "Voilà combien frappent le toit si partout descendent autant d'éclairs de même force, avec les tiges que vous avez choisies. À gauche les éclairs faibles, à droite les forts. I à IV sont les niveaux de la norme."
+      },
+      "sweet": {
+        "trick": "L'astuce : un éclair fort est plus facile à capter qu'un faible. Le fort saute loin, sa boule est grande et reste posée sur les tiges. Le faible doit s'approcher davantage. Sa boule est petite et s'enfonce entre les tiges.",
+        "numbers": "En chiffres : deux tiges de 3 m aux bords du toit sont à 30 m l'une de l'autre. Une boule de 45 m s'enfonce de 2,6 m entre elles et ne touche pas le toit. Une boule de 20 m s'enfoncerait de 6,8 m. Elle se pose sur le toit, et environ 13 % de ces éclairs faibles le frappent dans le modèle. Avec une troisième tige au milieu, ce n'est plus que 1,5 m, et le toit est libre.",
+        "study": "Des calculs plus détaillés le disent aussi : c'est le bord qui compte. Pour un bâtiment de 40 m sur 40 m et 10 m de haut, une étude de la TU Ilmenau est arrivée en 2022 à 61 % d'éclairs captés avec une tige au milieu, et à plus de 99 % avec des fils tout le long du bord du toit."
+      },
+      "model": {
+        "leader": "La foudre descend le plus souvent du nuage sous la forme d'un précurseur peu lumineux, par pas d'environ 50 m. Ce n'est qu'à la toute fin que se décide ce qu'elle frappe : quand sa pointe est assez près d'un objet, elle saute le reste d'un coup. La portée de ce dernier saut s'appelle la distance de saut.",
+        "ball": "Tout ce que la foudre peut maintenant atteindre se trouve dans une boule autour de sa pointe. Le modèle suppose qu'elle descend tout droit et frappe la première chose que touche cette boule. Les spécialistes la font donc rouler en pensée sur un bâtiment et parlent de méthode de la sphère roulante. Là où la boule ne va pas se trouve l'espace protégé.",
+        "current": "Plus le courant de l'éclair est fort, plus il saute loin. La formule est une approximation tirée d'observations. D'après elle, 20 m correspondent à un courant de 2,9 kA. Un éclair négatif moyen de 30 kA arriverait à 91 m, plus que le curseur ne le permet ici.",
+        "sag": "Entre deux tiges, la boule s'enfonce. Si les tiges sont plus hautes que cette profondeur, elle ne touche pas le toit entre elles.",
+        "sag_numbers": "C'est pourquoi une tige de plus aide souvent mieux qu'une tige plus haute : la moitié de la distance ne donne qu'un quart environ de la profondeur.",
+        "reach": "C'est à cette distance du pied d'une pointe que la boule touche de nouveau la surface qui la porte. Son ombre va jusque-là. La formule vaut tant que la pointe est plus basse que le rayon de la boule.",
+        "attract": "La tige attire-t-elle la foudre ? Dans ce modèle, seulement parce qu'elle rend la maison plus haute : deux tiges de 3 m aux bords élargissent la bande d'où viennent les éclairs du niveau III de 87 à 93 m, soit de 8 %.",
+        "after": "Capter n'est que le début. Le courant doit aller par des fils dans la terre, et il s'y étale. Selon le service météorologique des États-Unis, ce courant dans le sol est la première cause de morts et de blessures par la foudre ; il est d'autant plus dangereux que les points où un corps touche le sol sont éloignés. MétéoSuisse recommande donc, en terrain découvert quand la foudre tombe, de s'accroupir, pieds joints et avec le moins de contact possible avec le sol, et de ne pas s'allonger.",
+        "car": "Les autorités suisses conseillent de s'abriter dans un bâtiment ou une voiture pendant un orage. Pourquoi une enveloppe de métal garde la foudre dehors, la cage le montre :",
+        "thunder": "Et pourquoi l'éclair est aussitôt fini, mais pas le tonnerre :"
+      },
+      "levels": {
+        "caption": "Les quatre niveaux de la norme IEC 62305-1. Le niveau I est le plus strict : sa boule est la plus petite.",
+        "level": "Niveau",
+        "radius": "Rayon de la boule",
+        "current": "Courant minimal",
+        "share": "Éclairs plus forts"
+      },
+      "computed": {
+        "section": "Le calcul se fait dans une coupe à travers les tiges. Le toit plat a 30 m de large. Rien n'est simulé pas à pas, tout découle de cercles et de triangles.",
+        "rest": "C'est ici que la pointe s'arrête si elle descend à l'endroit x. Pour chaque point des tiges, du toit et du sol situé à moins de r, on calcule à quelle hauteur la boule le touche. La plus grande valeur l'emporte : c'est là que la foudre frappe.",
+        "share": "La part du toit : la largeur d'où les éclairs vont au toit lui-même, divisée par la largeur d'où ils vont à la maison ou aux tiges. On suppose qu'il en descend partout autant, tous de même force.",
+        "left_out": "Beaucoup de choses manquent : la troisième dimension, car à côté d'une rangée de tiges la boule s'enfonce davantage ; les éclairs qui se ramifient ou viennent de côté et frappent aussi les murs ; et tout ce qui suit l'impact, c'est-à-dire les fils, la mise à la terre et les étincelles dans la maison.",
+        "real": "La boule elle-même n'est qu'un modèle. Des spécialistes signalent des traces d'impact à environ un mètre des endroits qu'elle touche. Et elle dit où la foudre peut frapper, pas avec quelle probabilité. Cette page n'est donc pas un plan pour une maison."
+      },
+      "symbols": {
+        "r": "distance de saut, rayon de la boule",
+        "I": "courant maximal de l'éclair, en milliers d'ampères",
+        "p": "de combien la boule s'enfonce entre les tiges",
+        "d": "distance entre les deux tiges",
+        "a": "portée de l'ombre",
+        "t": "hauteur de la pointe au-dessus de la surface",
+        "y": "hauteur de la pointe de l'éclair au-dessus du sol quand la boule touche",
+        "x": "endroit où descend la foudre",
+        "ti": "endroit et hauteur d'un point de tige, de toit ou de sol",
+        "s": "part des éclairs qui frappent le toit lui-même",
+        "broof": "largeur d'où les éclairs vont au toit lui-même",
+        "b": "largeur de captage : d'où les éclairs vont à la maison ou aux tiges"
+      }
+    },
+    "checks": {
+      "cases": {
+        "lightningrod": {
+          "sag": {
+            "title": "Entre deux tiges : 2,57 m de profondeur",
+            "setting": "Boule de 45 m, deux tiges de 3 m, à 30 m l'une de l'autre.",
+            "reads": "Le tableau d'un fabricant de protections contre la foudre donne, pour 30 m d'écart et un rayon de 45 m, un enfoncement de 2,57 m.",
+            "why": "Vérifie de combien la boule descend entre deux tiges, et donc si des tiges de 3 m suffisent."
+          },
+          "dense": {
+            "title": "Trois tiges contre les éclairs faibles : 1,46 m",
+            "setting": "Boule de 20 m, trois tiges de 3 m, à 15 m l'une de l'autre.",
+            "reads": "Le même tableau donne, pour 15 m d'écart et un rayon de 20 m, un enfoncement de 1,46 m.",
+            "why": "Vérifie à la fois la répartition des tiges et la plus petite boule : la troisième tige tient même les éclairs du niveau I loin du toit."
+          },
+          "single": {
+            "title": "Une seule tige : pointe à 16,3 m",
+            "setting": "Boule de 60 m, maison de 6 m, au milieu une tige de 10,4 m.",
+            "reads": "Le tableau de l'association allemande d'électrotechnique (VDE) donne, pour un objet haut de 6 m dont le bord est à 15 m de la tige, au niveau IV une pointe à 16,3 m du sol.",
+            "why": "Vérifie la protection du bord du toit : la boule est posée au sol à côté de la maison et s'appuie à la fois sur le bord et sur la tige."
+          },
+          "current": {
+            "title": "Distance de saut de 60 m : 16 kA",
+            "setting": "Boule de 60 m, deux tiges de 3 m.",
+            "reads": "La norme attribue au niveau IV un rayon de 60 m et un courant minimal de 16 kA.",
+            "why": "Vérifie la formule entre courant et distance de saut. Elle donne 15,7 kA ; la norme arrondit à des nombres entiers."
+          },
+          "catch": {
+            "title": "Une maison sans tige : 86,6 m de captage",
+            "setting": "Boule de 45 m, maison de 10 m, aucune tige.",
+            "reads": "La formule de la VDE dit à quelle distance d'un objet haut la boule touche le sol.",
+            "why": "Vérifie combien de sol la maison couvre à côté d'elle. Tous les pourcentages reposent sur cette valeur.",
+            "step": "Avec une hauteur de 10 m et un rayon de 45 m, la formule donne 28,3 m. Des deux côtés du toit large de 30 m, cela fait 86,6 m."
+          },
+          "slip": {
+            "title": "À travers les tiges : 4,8 %",
+            "setting": "Boule de 30 m, deux tiges de 3 m sur une maison de 10 m.",
+            "reads": "La même formule dit jusqu'où va l'ombre d'une tige sur le toit, et jusqu'où va celle de la maison et de la tige au sol.",
+            "why": "Vérifie la part des éclairs qui frappent le toit lui-même : au niveau II, c'est encore une bande étroite au milieu.",
+            "step": "Chaque tige couvre 13,08 m de toit. Sur 30 m, 3,85 m restent ouverts. Maison et tige ont ensemble 13 m de haut et couvrent le sol sur 24,72 m ; avec le toit, la largeur de captage est de 79,44 m. 3,85 divisé par 79,44 donne 4,8 %."
+          }
+        }
+      },
+      "symbols": {
+        "lightningrod_p": "enfoncement de la boule",
+        "lightningrod_r": "rayon de la boule",
+        "lightningrod_d": "distance entre les tiges",
+        "lightningrod_H": "hauteur nécessaire de la pointe au-dessus du sol",
+        "lightningrod_A": "distance du bord du toit à la tige",
+        "lightningrod_h": "hauteur de la maison",
+        "lightningrod_I": "courant maximal de l'éclair",
+        "lightningrod_b": "largeur de captage",
+        "lightningrod_B": "largeur du toit",
+        "lightningrod_a": "ombre d'une pointe de cette hauteur",
+        "lightningrod_t": "hauteur d'une tige au-dessus du toit",
+        "lightningrod_T": "hauteur de la maison et de la tige ensemble",
+        "lightningrod_s": "part des éclairs qui frappent le toit"
+      }
+    }
+  }
+}

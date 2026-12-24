@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "forest": {
+      "at": {
+        "forest": "Egy erdő felülről: egy rács minden helyén vagy áll egy fa, vagy nem, véletlenszerűen. A sűrűség megmondja, a helyek mekkora részén áll fa.",
+        "fire": "Gyújtsa meg az erdőt a bal szélén. A tűz fáról fára terjed, mindig a szomszédokra, és hamut hagy maga után. Ritka erdőben hamar megáll.",
+        "crossing": "Ültessen kicsit sűrűbben, és a tűz hirtelen végigfut a túlsó szélig. Hol billen át az erdő?"
+      },
+      "view": "Az erdő felülről, a bal szélén meggyújtva: zölden a fák, pirosan az égők, szürkén a hamu; az üres helyek üresen maradnak",
+      "density": "Sűrűség",
+      "density_axis": "Sűrűség (%)",
+      "play": {
+        "title": "Az erdő meggyújtása",
+        "hint": "Ültesse be az erdőt a választott sűrűséggel és oldalhosszal, négy- vagy hatszomszédos rácson, és gyújtsa meg a bal szélét. Ugyanabból a kezdőértékből egy sűrűbb erdő megtart minden fát, és újakat kap; az „Új erdő” egy másikat ültet. Ugyanaz az erdő mindig ugyanúgy nő.",
+        "light": "Szél meggyújtása",
+        "again": "Újra meggyújt",
+        "out": "Leégetés",
+        "new": "Új erdő",
+        "lattice": "Szomszédok",
+        "square": "Négy (négyzetes)",
+        "triangular": "Hat (háromszöges)",
+        "size": "Helyek oldalanként",
+        "caption": "Egy {{size}} × {{size}} helyes erdő, benne fák száma: {{count}}, a bal szélén meggyújtva. Vázlatos.",
+        "waiting": "Az erdő áll. Gyújtsa meg a bal szélét.",
+        "burning": "{{step}}. lépés: a fák közül {{burnt}} leégett vagy ég, összesen: {{count}}.",
+        "crossed": "A tűz átfutott az erdőn: lépések száma: {{steps}}, a fák {{share}} %-át érte el.",
+        "died": "A tűz kialudt, lépések száma: {{steps}}, a fák {{share}} %-a égett le; a jobb szélt nem érte el.",
+        "expected": "Erre az erdőre számolva: a sűrűség, amelytől kezdve átég. Alatta a tűz kialszik; épp fölötte végigfut rajta."
+      },
+      "figures": {
+        "trees": "Fák",
+        "burnt": "Leégett (a fák %-a)",
+        "steps": "Lépések",
+        "own": "Átég ettől (%)"
+      },
+      "chance": {
+        "title": "Az átégés valószínűsége",
+        "hint": "Minden méretből {{forests}} erdő közül az átégő erdők aránya a sűrűség függvényében: minél nagyobb az erdő, annál meredekebb a lépcső a p_c küszöb körül. Szaggatott: a beállított sűrűség.",
+        "size": "{{size}} × {{size}}",
+        "value": "Átégett erdők (%)",
+        "now": "ez az erdő",
+        "half": "A {{size}} × {{size}} helyes erdők fele ettől a sűrűségtől ég át: {{half}} %; a végtelen rács küszöbe: {{pc}} %."
+      },
+      "model": {
+        "intro": "Minden helyen p valószínűséggel áll fa, bármi is áll a szomszédain. A tűz akkor jut át, ha szomszédos fák lánca összeköti a bal szélt a jobbal: hogy az erdő leég-e, az geometria kérdése, a fák összefüggésének kérdése.",
+        "planted": "Minden helyet p valószínűséggel ültetnek be, így egy L × L helyes erdőben átlagosan p·L² fa áll.",
+        "by_hand": "Egy 2 × 2 helyes erdő kézzel is megszámolható: négy szomszéddal a tűz pontosan akkor jut át, ha a felső vagy az alsó sor tele van.",
+        "two": "Egy mínusz annak valószínűsége, hogy egyik sor sincs tele: a küszöbön 57,9 %, a felénél 7/16. Hat szomszéddal az átló segít: 3p² − 2p³.",
+        "threshold": "Egy végtelen erdőben van egy éles sűrűség: alatta minden facsoport véges, és a tűz mindig kialszik; fölötte egy fákból álló lánc a végtelenig ér. Ez a p_c perkolációs küszöb.",
+        "pc": "Négy szomszéddal (négyzetrács) 0,592746, sok jegyre megmérve, de zárt alakban ismeretlen; hattal (háromszögrács) pontosan egy fél.",
+        "finite": "Egy véges erdőnek nincs éles sűrűsége: annak valószínűsége, hogy átég, S-görbén emelkedik p_c körül. Minél nagyobb az erdő, annál meredekebb az S.",
+        "width": "Az S-görbe szélessége az oldalhossz hatványaként csökken, ν = 4/3 kitevővel: valahányszor az oldal megduplázódik, nagyjából 0,6-szorosára. A 8 és a 32 helyes oldalú erdők mutatják.",
+        "cardy": "És pontosan a küszöbön? Ott egy négyzet alakú erdő olyan valószínűséggel ég át, amely növekedtével a feléhez tart: Cardy képlete, amelyet Langlands, Pouliot és Saint-Aubin ugyanennek a rácsnak egymillió helyes négyzetén igazolt."
+      },
+      "symbols": {
+        "p": "sűrűség: annak valószínűsége, hogy egy helyen fa áll",
+        "N": "az erdő fái, átlagosan",
+        "L": "helyek egy oldal mentén",
+        "P2": "annak valószínűsége, hogy egy 2 × 2 helyes erdő átég",
+        "pc_square": "perkolációs küszöb négy szomszéddal (négyzetrács)",
+        "pc_triangle": "perkolációs küszöb hat szomszéddal (háromszögrács)",
+        "w": "az S-görbe szélessége: azoknak a sűrűségeknek a szórása, amelyeknél az L oldalú erdők először átégnek",
+        "nu": "a korrelációs hossz kritikus kitevője, síkban 4/3",
+        "PL": "annak valószínűsége, hogy egy L × L helyes, hatszomszédos erdő átég"
+      },
+      "computed": {
+        "system": "Itt semmi sem mozog differenciálegyenlet szerint. Az erdőt egy kezdőértékes véletlengenerátor ülteti, a tüzet pedig lépésről lépésre számoljuk.",
+        "tree": "Az i-edik helyen akkor áll fa, ha a véletlenszáma a sűrűség alatt van. Így ugyanabból a kezdőértékből egy sűrűbb erdő megtart minden fát, és újakat kap.",
+        "ui": "a véletlengenerátor i-edik száma, 0-tól 1 alá",
+        "p": "sűrűség",
+        "i": "a hely, soronként a bal felső saroktól számolva",
+        "fire": "A tűz szélességi keresés: a bal szél fái a 0. lépésben égnek, és minden fa az első szomszédja utáni lépésben kap lángra. Egy fa egy lépésig ég; utána hamu.",
+        "step": "Egy fa lépése eggyel nagyobb a szomszédai legkisebb lépésénél: a bal széltől induló legrövidebb fa-láncának hossza.",
+        "ti": "a lépés, amelyben az i-edik fa lángra kap",
+        "steps": "lépés",
+        "E": "a bal szél fái",
+        "Ni": "az i-edik hely szomszédai: négy vagy hat",
+        "own": "A grafikonhoz minden sűrűségnél sok erdő kell. Minden erdőnek saját átégési sűrűsége van: az a legkisebb sűrűség, amelynél fáinak egy lánca összeköti a széleket. Az oldal behatolással találja meg: a bal széltől mindig a legkisebb véletlenszámú szomszédos helyre lépve, amíg el nem éri a jobb szélt; a közben vett legnagyobb szám az.",
+        "share": "Egy erdő p sűrűségnél átég, ha saját átégési sűrűsége p alatt van. Így N erdő átégő aránya egyszerre ismert minden sűrűségre.",
+        "pstar": "a k-adik erdő átégési sűrűsége",
+        "C": "szomszédos helyek lánca a bal széltől a jobbig",
+        "R": "az L oldalú erdők p sűrűségnél átégő aránya",
+        "N": "erdők",
+        "random": "Az erdők egy kezdőértékes véletlengenerátorból jönnek (Mulberry32, 32 bites egészeken); egy sorozat k-adik erdője a kezdőérték plusz k értékből. Ugyanaz a kezdőérték ugyanazt az erdőt adja az Ön böngészőjében, az oldal motorjában és tesztjeiben.",
+        "check": "Az oldal tesztjei a legfeljebb 4 × 4 helyes erdők minden ültetését kipróbálják, összesen 65 536-ot, és megszámolják, hány ég át; a tüzet egy második számítással, az átégési sűrűségeket egy második módszerrel vetik össze. A számítás az Ön böngészőjében fut, ugyanazokkal a képletekkel, mint az oldal motorjában.",
+        "left_out": "Kimarad: a szél és a lejtők, amelyek egy irányba hajtják a tüzet; fák, amelyek egy lépésnél tovább égnek, vagy egy szomszédnál messzebbről kapnak lángra; tűz, amely kialszik egy fában anélkül, hogy elégetné; és újranövő fák, mint más erdőtűzmodellekben. A tűz idejét lépésekben számoljuk, nem percekben."
+      },
+      "sweet": {
+        "own": "A trükk: minden erdőnek saját sűrűsége van, amelynél átbillen. Tolja fel lassan a csúszkát: az erdő megtartja a fáit és újakat kap, és egy sűrűségnél bezárul az első lánc széltől szélig. A tűz, amely az imént még kialudt, most végigfut rajta. Egyetlen fa eldöntheti.",
+        "hex": "A hatszomszédos rácson az erdő a Hex játék táblája, egy rombusz: vagy a fák kötik össze a bal és a jobb szélt, vagy az üres helyek a felsőt és az alsót, soha nem mindkettő és soha egyik sem. Fél sűrűségnél a fák és a hézagok egyenrangúak, így minden ilyen tábla pontosan fele eséllyel ég át, bármilyen kicsi.",
+        "hex_reads": "A p sűrűségű fák 1 − p sűrűségű hézagok, és a hosszú átlója körül megfordított tábla felcseréli a két szélpárt. p = 1/2-nél a két oldal egyenlő: egy fél, pontosan megszámolva a legfeljebb 4 × 4-es táblákra.",
+        "small": "A négyzetrácsnak nincs ilyen tükre. A küszöbön kis erdői gyakrabban égnek át, mint fele arányban: 2 × 2 57,9 %-kal, 3 × 3 56,7 %-kal, 4 × 4 55,6 %-kal, növekedve közelítve a feléhez.",
+        "small_title": "Pontosan megszámolva, sűrűség: {{density}} %",
+        "exact": "{{size}} × {{size}} átég (%)",
+        "longest": "És a tűz a küszöb közelében, kicsit fölötte ég a leghosszabban: ott az első átvezető láncok hosszúak és kanyargósak. A 32 × 32-es erdőkben a leghosszabb tüzek négy szomszéddal 64 %, hattal 54 % sűrűségnél égnek; jóval fölötte a tűz egyenesen átfut.",
+        "chart_hint": "Minden sűrűségnél {{forests}} erdő, egyenként {{size}} × {{size}} hely: a tűz égésének lépései és az elért fák aránya a sűrűség függvényében.",
+        "steps": "A tűz lépései",
+        "burnt": "Leégett fák (%)"
+      }
+    },
+    "checks": {
+      "cases": {
+        "forest": {
+          "square": {
+            "title": "Ahol az erdők fele átég, négy szomszéd",
+            "setting": "1000 erdő, egyenként 32 × 32 hely a négyzetrácson, az 1957-es kezdőértéktől.",
+            "reads": "Newman és Ziff szerint a végtelen négyzetrács küszöbe: p_c = 0,59274621. Az oldal erdőinek fele e közelében ég át; mediánjuk a √(π/2)·σ/√N standard hibával szóródik.",
+            "why": "Egyszerre ellenőrzi az ültetést, a tűz szomszédait és az átégési sűrűségeket: az 1000 erdő mediánja 0,5905, 0,38 %-kal p_c alatt. Megengedett: három standard hiba, 0,80 %. Egy szomszéddal több vagy kevesebb messzire tolná.",
+            "step": "A források a végtelen rácsra adják meg p_c-t. Minden 32 × 32-es erdő a saját sűrűségénél ég át, a medián körül σ ≈ 0,04 szórással (mérve 0,0386); N = 1000 mediánjának standard hibája √(π/2)·σ/√N = 0,0016, mint normális minták mediánjáé. A véges erdő kicsit eltolja a mediánt; három standard hiba ennek is teret ad."
+          },
+          "cardy": {
+            "title": "A küszöbön egy négyzet alakú erdő fele eséllyel ég át",
+            "setting": "1000 erdő, egyenként 32 × 32 hely a négyzetrácson, p_c = 0,59274621 sűrűségnél, az 1957-es kezdőértéktől.",
+            "reads": "Cardy képlete megadja, milyen valószínűséggel szel át egy küszöbön lévő klaszter egy téglalapot; négyzetre ez 1/2. Langlands, Pouliot és Saint-Aubin 0,5001-et mért egy 1000 × 1000 helyes négyzeten.",
+            "why": "A pontosan a küszöbön átégő arányt ellenőrzi: az 1000 erdő 52,1 %-a, 4,2 %-kal a fele fölött. Megengedett: egy arány három standard hibája, 9,5 %.",
+            "step": "Cardy oldalaránya, r = K(1 − k²)/2K(k²), akkor 1, ha k = 3 − 2√2 (itt felezéssel megkeresve), így η = ((1 − k)/(1 + k))² = 1/2, és (8) 1/2-et ad. Egy erdő 1-et számít, ha átég, különben 0-t: N arányának standard hibája √(1/(4N)) = 1,6 százalékpont. A képlet nagy négyzetekre érvényes; 32 × 32-nél az arány kissé fölötte van."
+          },
+          "triangular": {
+            "title": "Ahol az erdők fele átég, hat szomszéd",
+            "setting": "1000 erdő, egyenként 32 × 32 hely a háromszögrácson, az 1957-es kezdőértéktől.",
+            "reads": "Minden teljesen háromszögelt rács, köztük a háromszögrács, csúcsküszöbe 1/2. Az oldal erdőinek fele e közelében ég át.",
+            "why": "A hatszomszédos rácsot ellenőrzi: az 1000 erdő mediánja 0,4995, 0,11 %-kal a fele alatt. Megengedett: három standard hiba, 0,95 %.",
+            "step": "Mint négy szomszédnál: N = 1000 erdő mediánjának, mindegyik σ ≈ 0,04 szórással (mérve 0,0389), standard hibája √(π/2)·σ/√N = 0,0016."
+          },
+          "hex": {
+            "title": "A Hex-tábla a felénél",
+            "setting": "Egy 4 × 4 helyes erdő a háromszögrácson, egy Hex-tábla, 1/2 sűrűségnél: mind a 65 536 ültetés megszámolva.",
+            "reads": "A Hex-táblán, bárhogy is van kitöltve, pontosan egy játékos kötötte össze a két szélét: a fák balról jobbra vagy a hézagok fentről lefelé, soha nem mindkettő és soha egyik sem.",
+            "why": "Pontosan ellenőrzi a hat szomszédot: a 65 536 ültetésből 32 768 ég át, a fele az utolsó számjegyig. A két átlós szomszéd nélkül ugyanez a tábla csak az ültetések 33,9 %-ában égne át.",
+            "step": "1/2 sűrűségnél egy fa ugyanolyan valószínű, mint egy hézag, és a hosszú átlója körül megfordított tábla felcseréli a bal–jobb szélpárt a fent–lent párral; így a fák ugyanolyan gyakran égnek át, mint ahogy a hézagok összekötik a felső és az alsó szélt, és a Hex-tétel szerint a kettő összege egy."
+          },
+          "two_by_two": {
+            "title": "Egy 2 × 2-es erdő, kézzel megszámolva",
+            "setting": "Egy 2 × 2 helyes erdő a négyzetrácson, p_c = 0,59274621 sűrűségnél.",
+            "reads": "A balról jobbra átjutás valószínűsége az összes átégő ültetés összege, mindegyik a k fájának megfelelő p^k·(1 − p)^(n² − k) súllyal.",
+            "why": "A pontos számlálást veti össze a kézivel: mindkét úton 57,93 %. Egy számlálás, amely átengedné a tüzet egy sarkon, 3p² − 2p³ = 63,8 %-ot adna.",
+            "step": "Négy szomszéddal egy 2 × 2-es erdő akkor ég át, ha a felső vagy az alsó sora tele van, mindkettő p² valószínűséggel: egy mínusz annak valószínűsége, hogy egyik sem, 1 − (1 − p²)² = 2p² − p⁴."
+          }
+        }
+      },
+      "symbols": {
+        "forest_pc": "a végtelen rács perkolációs küszöbe",
+        "forest_middle": "az a sűrűség, amelynél az N erdő fele átég: átégési sűrűségeik mediánja",
+        "forest_sigma": "az erdők átégési sűrűségeinek szórása",
+        "forest_N": "erdők",
+        "forest_error": "a medián standard hibája",
+        "forest_pi": "annak valószínűsége, hogy egy klaszter a küszöbön oldaltól oldalig átszeli a téglalapot",
+        "forest_eta": "a téglalap négy sarkának kettősviszonya",
+        "forest_r": "a téglalap oldalaránya, négyzetnél 1",
+        "forest_k": "az elliptikus integrálok modulusa",
+        "forest_K": "teljes elsőfajú elliptikus integrál",
+        "forest_P": "annak valószínűsége, hogy a tűz átfut az erdőn",
+        "forest_p": "sűrűség: annak valószínűsége, hogy egy helyen fa áll",
+        "forest_A": "azok az ültetések, amelyekben egy fákból álló lánc összeköti a bal és a jobb szélt",
+        "forest_trees": "egy ültetés fái",
+        "forest_PL": "annak valószínűsége, hogy egy L oldalú Hex-táblán a fák összekötik a bal és a jobb szélt"
+      }
+    }
+  }
+}

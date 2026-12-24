@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "antibody": {
+      "at": {
+        "antibody": "Gli anticorpi sono proteine del sangue che si attaccano a un punto preciso di un germe. Perché uno si attacchi, la sua punta deve corrispondere a quel punto, come una chiave a una serratura.",
+        "cells": "Li producono le cellule B, un tipo di globuli bianchi. Ogni cellula B può produrre un’unica specie di anticorpo e la porta sulla sua superficie. Miliardi di queste cellule circolano nel Suo sangue. Da dove prendono la chiave per un germe che ieri non esisteva nemmeno?",
+        "page": "Qui, a sinistra, c’è un germe con una serratura casuale. Una cellula dopo l’altra vi prova la sua chiave."
+      },
+      "view_scene": "A sinistra un germe con sporgenze di lunghezza diversa; contro di esso la chiave di una cellula con intagli di profondità diversa; a destra la discendenza della cellula la cui chiave entra; in basso i segmenti di gene della cellula",
+      "view_growth": "Quante cellule adatte ci sono dopo quanti giorni, al primo incontro con il germe e al secondo",
+      "view_chance": "Quanto è probabile che tra tante cellule almeno una sia adatta, per chiavi con quattro, cinque e sei intagli",
+      "scene": {
+        "germ": "Germe",
+        "cell": "Cellula {{number}}",
+        "copies": "Cellule: {{copies}}",
+        "heavy": "Segmenti di gene, catena pesante",
+        "light": "catena leggera"
+      },
+      "growth": {
+        "axis": "Cellule con la chiave adatta",
+        "first": "primo incontro",
+        "second": "secondo incontro",
+        "days": "giorni",
+        "caption": "Ogni tratto verso l’alto vuol dire dieci volte tante, perciò raddoppiare qui è una retta. In alto sono abbastanza. Se al secondo incontro aspettano già più cellule adatte, la retta comincia più in alto."
+      },
+      "chance": {
+        "axis": "Almeno una chiave entra, in %",
+        "cells": "tante cellule",
+        "caption": "Calcolato in questo modello, per 4, 5 e 6 intagli. A ogni intaglio in più servono dieci volte tante cellule, e allora anche qui una entra quasi di sicuro."
+      },
+      "play": {
+        "title": "Cerchi la chiave giusta",
+        "hint": "Provi prima singole cellule, poi lasci correre la ricerca. Quando una chiave entra, la sua cellula si divide.",
+        "caption": "Durante la ricerca l’immagine mostra solo due cellule al secondo; vengono provate tutte. Un punto pieno sulla chiave vuol dire: questo intaglio è profondo quanto la sporgenza è lunga. A destra sono disegnate al massimo 400 cellule.",
+        "one": "Prova una cellula",
+        "many": "Prova centomila cellule",
+        "another": "Nuovo germe",
+        "days": "Giorni dal riscontro",
+        "days_hint": "Si può spostare appena una chiave entra. Il tempo scorre di un giorno al secondo.",
+        "cuts": "Intagli nella chiave",
+        "cuts_hint": "Ogni intaglio ha una di dieci profondità. Con cinque intagli entra una chiave su centomila, più o meno raro come un anticorpo qualsiasi che corrisponde a un punto qualsiasi.",
+        "division": "Da una divisione alla successiva",
+        "division_hint": "I segni: da 4 a 8 ore per cellule B che si dividono in fretta.",
+        "needed": "Cellule che bastano",
+        "needed_hint": "Quante cellule adatte servono. Un’ipotesi di questa pagina, non un numero misurato.",
+        "memory": "Quante volte più cellule la seconda volta",
+        "memory_hint": "Quante cellule adatte sono rimaste dal primo incontro e aspettano. Anche questa è un’ipotesi.",
+        "tiles": {
+          "keys": "Chiavi diverse",
+          "fits": "Adatte finora",
+          "share": "Probabilità di almeno un riscontro",
+          "half": "Cellule per una probabilità del 50 %",
+          "sure": "Cellule per una probabilità del 99 %",
+          "blood": "Adatte tra 2 miliardi",
+          "first": "Abbastanza al primo incontro dopo",
+          "second": "Abbastanza al secondo incontro dopo",
+          "saved": "Guadagnato"
+        },
+        "status": {
+          "none": "Il germe è qui. Ci sono {{keys}} chiavi diverse, e una entra.",
+          "search": "Cellule provate: {{cells}}. Nessuna chiave entra ancora. Nel {{share}} % dei casi una sarebbe già entrata.",
+          "growing": "La chiave della cellula {{first}} entra. La cellula si divide. Cellule dopo {{days}} giorni: {{copies}}.",
+          "enough": "La cellula {{first}} era adatta, e dopo {{days}} giorni ci sono {{needed}} cellule: abbastanza. Al secondo incontro ci vogliono {{second}} giorni."
+        }
+      },
+      "model": {
+        "intro": "Tre passi: il caso fabbrica chiavi prima che ci sia un germe. Il germe sceglie quella che entra. La cellula scelta si moltiplica.",
+        "pieces_intro": "Nel genoma non c’è posto per ereditare un gene apposta per ogni chiave. L’essere umano ha invece segmenti di gene in sette scatole, e ogni cellula B ne estrae uno da cinque di esse. Un anticorpo è fatto di due specie di catene: quella pesante dai segmenti V, D e J e quella leggera da un V e un J. La leggera esiste in due tipi, kappa (κ) e lambda (λ).",
+        "pieces": "Tante sono le coppie possibili di una catena pesante e una leggera. I segmenti si sommano quando si ereditano, ma si moltiplicano quando si combinano: 162 segmenti danno quasi 2,5 milioni di coppie.",
+        "joints": "E questa è solo la parte minore. Dove due segmenti si uniscono, alcune lettere del DNA vanno perse e altre si aggiungono a caso. Lì nasce la maggior parte della varietà. Quale forma dia alla fine un gene, questa pagina non può calcolarlo. Perciò estrae a sorte la forma stessa: una chiave con intagli di dieci profondità ciascuno, tutte ugualmente probabili.",
+        "chance": "La probabilità che una chiave qualsiasi entri. Con cinque intagli è una su 100 000. All’incirca così i ricercatori stimano la probabilità che un anticorpo qualsiasi afferri un punto qualsiasi. Per questo qui la chiave ha cinque intagli.",
+        "none": "La probabilità che tra n cellule non ce ne sia nemmeno una adatta. Diminuisce un poco a ogni cellula e diventa minima quando sono tante.",
+        "none_numbers": "Con 69 315 cellule è una su due, con 460 515 in 99 casi su 100 almeno una è adatta. Nel sangue di una persona ci sono da 2 a 4 miliardi di cellule B. Se ognuna portasse una chiave estratta da poco, già tra 2 miliardi ne entrerebbero circa 20 000. In realtà molte cellule sono copie l’una dell’altra, quindi quelle diverse sono meno.",
+        "copies_intro": "Una sola cellula adatta non protegge ancora; ne servono molte. È il germe stesso a far partire tutto: la cellula la cui chiave fa presa si divide, e tutta la discendenza eredita la stessa chiave. Si chiama selezione clonale. È una scelta tra differenze casuali, come per i batteri che sopravvivono a un farmaco:",
+        "copies": "Il numero delle cellule adatte raddoppia a ogni tempo di divisione T.",
+        "days": "Tanto ci vuole perché N₀ cellule diventino M. Se la seconda volta ne aspettano k volte tante, i primi raddoppi non servono più. Quanto tempo si risparmia non dipende da quante ne servono alla fine.",
+        "days_numbers": "Da una cellula a un milione ci sono 20 raddoppi. A 8 ore per divisione in questo modello sono 6,6 giorni, a 4 ore 3,3. Se aspettano 100 cellule invece di una, sono 4,4 giorni invece di 6,6. Il milione e il centinaio sono ipotesi. Che la seconda volta sia più rapida è ben accertato; su questo si basano le vaccinazioni.",
+        "better": "Si aggiunge una cosa che il modello tralascia: mentre le cellule si dividono, i geni della loro chiave cambiano insolitamente spesso. La maggior parte dei cambiamenti nuoce o non serve a nulla. Le cellule che si attaccano meglio prevalgono, e dopo molti giri gli anticorpi si legano circa mille volte più saldamente che all’inizio."
+      },
+      "computed": {
+        "draws": "Ogni cellula viene davvero estratta a sorte: un numero casuale per gli intagli, uno per i segmenti di gene. Qui i due non sono collegati. La pagina passa una cellula dopo l’altra finché una chiave è giusta in tutti gli intagli.",
+        "enough": "Tante cellule servono perché con la probabilità q almeno una sia adatta, arrotondate per eccesso a cellule intere.",
+        "assumed": "Vengono da fonti il numero dei segmenti di gene (un massimo; altri elenchi ne contano un po’ meno), la probabilità stimata di circa una su centomila e il tempo di divisione di cellule che si dividono in fretta. Sono ipotesi i cinque intagli con dieci profondità, quante cellule bastano e quante aspettano la seconda volta.",
+        "left_out": "Tralasciati: che una chiave può entrare meglio o peggio; che un germe ha molti punti da afferrare; che le cellule che attaccherebbero il proprio corpo vengono scartate prima; che alcuni segmenti escono più spesso; la rincorsa prima della prima divisione, l’aiuto delle cellule T e le cellule che muoiono o smettono di dividersi. I giorni della pagina sono perciò i più brevi possibili e non prevedono quanto dura una malattia."
+      },
+      "sweet": {
+        "trick": "Il trucco: il corpo non conosce il germe, e non ne ha bisogno. Fabbrica chiavi in anticipo, alla cieca e in numero enorme. Poi aspetta di vedere quale entra e copia solo quella.",
+        "numbers": "Una singola chiave non entra quasi mai, una su 100 000. Con mezzo milione di chiavi è il contrario: sarebbe un caso raro se non ne entrasse nessuna. Il quasi mai diventa quasi sempre, solo grazie al numero.",
+        "lock": "Senza alcuna intenzione, una chiave così entra in una serratura per la quale nessuno l’ha fatta. Come una serratura vera riconosce quella giusta:"
+      },
+      "symbols": {
+        "pairs": "numero delle coppie possibili di una catena pesante e una leggera",
+        "heavy": "segmenti di gene della catena pesante: 51, 25 e 6",
+        "kappa": "segmenti di gene della catena leggera, tipo kappa: 40 e 5",
+        "lambda": "segmenti di gene della catena leggera, tipo lambda: 31 e 4",
+        "chance": "probabilità che una chiave casuale entri",
+        "cuts": "numero degli intagli",
+        "none": "probabilità che nessuna delle n cellule sia adatta",
+        "cells": "numero delle cellule provate",
+        "clone": "cellule con la chiave adatta al tempo t",
+        "start": "cellule adatte all’inizio",
+        "time": "tempo dall’incontro",
+        "division": "tempo da una divisione alla successiva",
+        "until": "tempo finché sono abbastanza",
+        "enough": "numero delle cellule che bastano",
+        "saved": "tempo guadagnato al secondo incontro",
+        "memory": "quante volte più cellule aspettano al secondo incontro",
+        "cells_for": "numero delle cellule che servono",
+        "wanted": "probabilità voluta che almeno una sia adatta"
+      }
+    },
+    "checks": {
+      "cases": {
+        "antibody": {
+          "pieces": {
+            "title": "162 segmenti, 2,5 milioni di coppie",
+            "setting": "La pagina com’è all’inizio. I regolatori qui non contano.",
+            "reads": "L’elenco dei segmenti di gene utilizzabili dell’essere umano, al massimo: V 51, D 25, J 6 per la catena pesante; V 40 e J 5 per kappa, V 31 e J 4 per lambda. Si estraggono a caso un V, un D e un J per la catena pesante e un V e un J per la leggera.",
+            "why": "Verifica tra quante coppie estrae la pagina. Deve tornare all’unità.",
+            "step": "Catene pesanti: 51 · 25 · 6 = 7650. Catene leggere: 40 · 5 + 31 · 4 = 324, perché una catena leggera è o kappa o lambda. Moltiplicato: 2 478 600. La fonte dà i segmenti; la moltiplicazione è il nostro passo."
+          },
+          "none": {
+            "title": "Trecentomila cellule, e nessuna adatta",
+            "setting": "Cinque intagli, 300 000 cellule provate.",
+            "reads": "La probabilità che un punto sfugga al sistema immunitario è (1 − p) elevato al numero delle chiavi, circa e elevato a meno p per quel numero. La probabilità p per una coppia qualsiasi è stimata a circa 10⁻⁵.",
+            "why": "Verifica la probabilità su cui poggia tutta la pagina: e⁻³ = 0,0498, cioè 5 casi su 100. La pagina mostra l’altro lato, il 95,0 %. Calcola senza l’approssimazione della fonte, perciò i due differiscono di un centomillesimo e mezzo."
+          },
+          "enough": {
+            "title": "Quante chiavi bastano",
+            "setting": "Cinque intagli, 46 052 cellule provate.",
+            "reads": "Il 99 % dei germi con 10 punti da afferrare ciascuno deve essere riconosciuto da almeno un anticorpo. Ne seguono, secondo p, da 5 · 10⁴ a 5 · 10⁵ chiavi diverse; per p = 10⁻⁵ è il numero più piccolo.",
+            "why": "Verifica la via inversa: da una probabilità voluta al numero delle cellule. In ogni singolo punto basta allora il 37 %, perché il germe ne ha dieci. La pagina calcola 46 052; la fonte arrotonda a una cifra, perciò è ammesso un decimo."
+          },
+          "draws": {
+            "title": "Un milione di cellule, estratte davvero",
+            "setting": "Quattro intagli, un milione di cellule provate.",
+            "reads": "Con la probabilità p per ogni chiave, un punto sfugge a tutte le n chiavi con (1 − p) elevato a n: le chiavi sono estratte indipendentemente l’una dall’altra.",
+            "why": "Verifica l’estrazione stessa e non solo la formula. Il caso disperde un numero così di circa 10; è ammesso il triplo.",
+            "step": "Con quattro intagli entra una chiave su 10 000. Tra un milione estratte indipendentemente se ne aspettano in media 1 000 000 / 10 000 = 100 adatte."
+          },
+          "doubling": {
+            "title": "Due giorni, sei divisioni",
+            "setting": "8 ore da una divisione alla successiva, la cellula adatta è trovata, 2 giorni dopo.",
+            "reads": "Il germe fa moltiplicare proprio la cellula che gli corrisponde, e tutta la discendenza è uguale. Le cellule B che si dividono in fretta impiegano da 4 a 8 ore per divisione.",
+            "why": "Verifica la crescita, contata divisione per divisione.",
+            "step": "48 ore sono sei volte 8 ore: 2, 4, 8, 16, 32, 64 cellule. Le fonti danno il moltiplicarsi e il tempo di divisione; che tutte le cellule si dividano insieme lo suppone il modello."
+          },
+          "saved": {
+            "title": "Quanto risparmiano cento cellule in attesa",
+            "setting": "8 ore da una divisione alla successiva, 100 volte più cellule la seconda volta.",
+            "reads": "A un secondo incontro con lo stesso germe il sistema immunitario lo riconosce e risponde più in fretta e con più forza. Le cellule B che si dividono in fretta impiegano da 4 a 8 ore per divisione.",
+            "why": "Verifica il tempo che la memoria fa guadagnare in questo modello. La fonte dice solo che è più rapido, non di quanto.",
+            "step": "La seconda volta non servono i raddoppi da 1 a 100: log₂ 100 = 6,64 da 8 ore, cioè 53,2 ore o 2,21 giorni."
+          }
+        }
+      },
+      "symbols": {
+        "antibody_K": "numero delle coppie possibili",
+        "antibody_P0": "probabilità che nessuna cellula sia adatta",
+        "antibody_p": "probabilità che una chiave entri",
+        "antibody_n": "numero delle cellule provate",
+        "antibody_R": "numero delle chiavi che bastano",
+        "antibody_pe": "probabilità che un punto sfugga",
+        "antibody_F": "numero medio delle chiavi adatte",
+        "antibody_N": "cellule dopo il tempo t",
+        "antibody_t": "tempo dall’incontro",
+        "antibody_T": "tempo da una divisione alla successiva",
+        "antibody_dt": "tempo guadagnato",
+        "antibody_k": "quante volte più cellule aspettano"
+      }
+    }
+  }
+}

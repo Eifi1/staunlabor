@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "uncertainty": {
+      "at": {
+        "slit": "Ein Laser leuchtet durch einen Spalt auf einen Schirm. Mit einer Schraube lässt sich der Spalt schliessen, von einigen Millimetern bis auf Haaresbreite.",
+        "wider": "Zuerst geschieht, was man erwartet: Der Fleck auf dem Schirm wird schmaler. Dann kehrt es um. Je enger der Spalt, desto weiter fächert das Licht auf.",
+        "you": "Hier schliessen Sie den Spalt selbst, für Licht, für Elektronen oder für Moleküle. Suchen Sie den schmalsten Fleck."
+      },
+      "view_scene": "Von oben: Eine Welle kommt von links, geht durch den Spalt in einer Platte und läuft als Bündel zum Schirm; rechts der Schirm von vorn und die Helligkeit als Kurve",
+      "view_chart": "Die Breite des Flecks über der Breite des Spalts: eine Kurve, die erst fällt und dann steigt, mit einem Punkt für den jetzigen Spalt",
+      "view_trick": "Drei Rechtecke mit gleicher Fläche: breit und niedrig, halb so breit und doppelt so hoch, ein Viertel so breit und viermal so hoch",
+      "scene": {
+        "light": "Rotes Licht, Wellenlänge {{wave}}",
+        "electron": "Elektronen, Wellenlänge {{wave}}",
+        "c70": "Moleküle C70, Wellenlänge {{wave}}",
+        "slit": "Spalt",
+        "screen": "Schirm"
+      },
+      "chart": {
+        "shadow": "Schatten",
+        "fan": "Fächer",
+        "axis_spot": "Fleck in {{unit}}",
+        "axis_slit": "Spalt in {{unit}}",
+        "caption": "Wie breit der Fleck bei welchem Spalt ist; der Punkt ist jetzt. Von rechts kommend folgt die Kurve erst dem Schatten, dann dem Fächer der Welle. Beide Achsen gehen in gleichen Verhältnissen: 1, 10, 100."
+      },
+      "play": {
+        "title": "Den Spalt schliessen",
+        "hint": "Schliessen Sie den Spalt langsam und achten Sie auf den Fleck rechts. Wo ist er am schmalsten? Wechseln Sie dann zu den Molekülen.",
+        "best": "Schmalster Fleck",
+        "traveller": "Durch den Spalt fliegen",
+        "travellers": {
+          "light": "Rotes Licht",
+          "electron": "Elektronen",
+          "c70": "Moleküle aus 70 Kohlenstoffatomen (C70)"
+        },
+        "caption": "Von oben. Im farbigen Bündel läuft die Hälfte von allem, was durch den Spalt kommt. Quer zum Strahl ist das Bild massstäblich, der Massstab steht links; längs ist es stark gekürzt. Die Helligkeit rechts ist auf ihre hellste Stelle bezogen.",
+        "slit": "Breite des Spalts",
+        "slit_hint": "So genau ist festgelegt, wo etwas durchkommt.",
+        "distance": "Abstand zum Schirm",
+        "distance_hint": "Weiter weg hat der Fächer mehr Platz, um breit zu werden.",
+        "half": "Hälfte landet auf",
+        "shadow": "Ohne Welle",
+        "shadow_note": "der blosse Schatten: der halbe Spalt",
+        "angle": "Richtung offen bis",
+        "sideways": "Das ist quer",
+        "status": {
+          "shadow": "Der Spalt ist {{slit}} breit, die Hälfte landet auf {{half}}. Hier bestimmt der Schatten: Ein engerer Spalt macht den Fleck schmaler.",
+          "best": "Der Spalt ist {{slit}} breit, die Hälfte landet auf {{half}}. Schmaler wird der Fleck bei diesem Abstand kaum mehr, ob Sie öffnen oder schliessen.",
+          "fan": "Der Spalt ist {{slit}} breit, die Hälfte landet auf {{half}}. Hier bestimmt die Welle: Je enger der Spalt, desto breiter der Fleck."
+        }
+      },
+      "model": {
+        "intro": "Wir rechnen mit einer ebenen Welle, die gerade auf den Spalt trifft. Auch zu Elektronen und Molekülen gehört eine Welle. Wo sie stark ist, landen viele, wo sie schwach ist, wenige.",
+        "wave": "Je grösser der Impuls, also Masse mal Tempo, desto kürzer die Welle. Auch Licht hat einen Impuls.",
+        "wave_numbers": "Unser rotes Licht hat 650 nm. Elektronen, die 600 V durchlaufen haben, haben 50 pm, und ein Molekül C70 bei 200 m/s 2.4 pm. Ein Pikometer (pm) ist ein Milliardstel eines Millimeters.",
+        "dark": "Neben der hellen Mitte wird es dort zum ersten Mal dunkel, wo der Weg von einem Rand des Spalts eine ganze Wellenlänge länger ist als vom anderen. Dann findet jedes Stück der Welle ein anderes, das es auslöscht. Das gilt für einen Schirm weit weg.",
+        "dark_numbers": "Bei einem Spalt von 0.1 mm liegt diese Stelle für unser rotes Licht 13 mm neben der Mitte, wenn der Schirm 2 m weit weg steht. Zwischen den beiden ersten dunklen Stellen landen 90 % von allem.",
+        "product": "Wer unter diesem Winkel fliegt, hat quer zum Strahl den Impuls Δp. Die Wellenlänge fällt heraus: Spaltbreite mal Querimpuls ist immer h, für alles, was fliegt.",
+        "product_numbers": "Ein Molekül C70 wiegt 840 atomare Masseneinheiten. Hinter einem Spalt von 0.07 µm reicht sein Quertempo bis zur ersten dunklen Stelle gerade einmal 6.8 mm/s, bei 200 m/s nach vorn. Bei halb so breitem Spalt wäre es das Doppelte.",
+        "kennard": "Die allgemeine Regel bewies Earle Kennard 1927, im selben Jahr, in dem Werner Heisenberg den Gedanken veröffentlichte. Sie misst beide Breiten als Standardabweichung, und kleiner als die Hälfte von ħ wird ihr Produkt nie.",
+        "kennard_slit": "Genau erreicht wird die Grenze von einer Welle in Glockenform. Hinter einem Spalt mit scharfen Rändern taugt dieses Mass nicht: Dort wächst die Standardabweichung ohne Ende, je weiter aussen man noch mitzählt. Darum rechnen wir mit der ersten dunklen Stelle. Das Produkt ist dann h, 12.6-mal so gross wie die Grenze, weil es anders misst.",
+        "vienna": "Mit den Molekülen ist das gemessen: Olaf Nairz, Markus Arndt und Anton Zeilinger schickten 2001 in Wien C70 aus einem heissen Ofen durch einen verstellbaren Spalt. Hinter 1.4 µm war der Strahl 17 µm breit, hinter dem viel engeren Spalt von 0.07 µm wuchs er auf 43 µm. Unsere Welle allein ergibt für den engen Spalt 40 µm, auf halber Höhe der Kurve gemessen wie dort. Das Tempo von 200 m/s haben wir gewählt, und der Spalt war nur auf 0.03 µm genau bekannt.",
+        "near": "Was zwei Spalte tun, und wie ein Muster aus einzelnen Treffern wächst, zeigen:"
+      },
+      "symbols": {
+        "lambda": "Wellenlänge",
+        "h": "Planck-Konstante, 6.626 · 10⁻³⁴ J·s",
+        "p": "Impuls nach vorn",
+        "a": "Breite des Spalts",
+        "theta": "Winkel von der Mitte zur ersten dunklen Stelle",
+        "dp": "Querimpuls, der zur ersten dunklen Stelle führt",
+        "sx": "Standardabweichung des Orts",
+        "sp": "Standardabweichung des Impulses in derselben Richtung",
+        "hbar": "Planck-Konstante geteilt durch 2π",
+        "I": "Helligkeit am Schirm; 1 ist das Licht vor dem Spalt",
+        "CS": "Fresnel-Integrale: Flächen unter cos(πt²/2) und sin(πt²/2) von 0 an",
+        "u": "die beiden Ränder des Spalts, vom Ort x aus gesehen",
+        "N": "Fresnel-Zahl: gross heisst Schatten, klein heisst Fächer",
+        "x": "Ort am Schirm, von der Mitte aus",
+        "L": "Abstand vom Spalt zum Schirm",
+        "abest": "Spalt mit dem schmalsten Fleck",
+        "bbest": "Streifen, auf dem dann die Hälfte landet"
+      },
+      "computed": {
+        "system": "Es gibt hier nichts, was sich in der Zeit entwickelt, also auch keine Differentialgleichung zu lösen. Jedes Stück des Spalts schickt eine Welle zum Schirm, und an jeder Stelle zählen wir alle zusammen. Die Summe ist in einer Formel bekannt.",
+        "fresnel": "Eine einzige Formel für Schatten und Fächer, für jeden Abstand. Weit hinter einem engen Spalt wird daraus das Muster mit der dunklen Stelle bei a·sin θ = λ.",
+        "half": "Als Breite des Flecks nehmen wir den Streifen um die Mitte, auf dem die Hälfte von allem landet. Dazu zählen wir die Helligkeit von der Mitte nach aussen zusammen, bis die Hälfte erreicht ist.",
+        "best": "Der schmalste Fleck liegt dort, wo Schatten und Fächer etwa gleich viel ausmachen. Die beiden Zahlen haben wir durch Probieren gefunden.",
+        "best_numbers": "Für rotes Licht und 2 m sind das ein Spalt von 1.57 mm und ein Streifen von 0.57 mm. Für die Elektronen und 1 m sind es 9.8 µm und 3.5 µm, für die Moleküle und 1.33 m 2.4 µm und 0.9 µm.",
+        "left_out": "Weggelassen ist, dass ein wirklicher Strahl schon etwas aufgefächert ankommt, dass nicht alles darin gleich schnell fliegt und dass auch der Detektor eine Breite hat, in Wien rund 10 µm. Darum war der Strahl in Wien nie so schmal wie hier. Weggelassen sind auch die Dicke des Spalts, die Anziehung seiner Wände und die Schwerkraft."
+      },
+      "sweet": {
+        "answer": "Weil eine Welle erst durch ihre Breite eine Richtung bekommt. Durch den Spalt kommt ein Stück Welle, so breit wie der Spalt. Schräg nach vorn löscht es sich erst dort aus, wo der eine Rand eine ganze Wellenlänge hinter dem anderen herläuft. Ein breites Stück erreicht das schon bei einem winzigen Winkel, seine Richtung liegt also fast fest. Ein schmales braucht dafür einen grossen Winkel und läuft bis dahin in viele Richtungen zugleich. Ein genauer Ort heisst darum: eine ungenaue Richtung.",
+        "caption": "Drei Spalte, jeder halb so breit wie der vorige. Nach rechts: wo etwas durchkommt. Nach oben: der Querimpuls bis zur ersten dunklen Stelle. Die Fläche ist jedes Mal h.",
+        "everything": "Das ist kein Fehler des Spalts, und ein feineres Gerät hilft nicht. Nach der Quantentheorie gehört zu allem, was fliegt, eine Welle, und kein Zustand legt Ort und Impuls in derselben Richtung beide beliebig genau fest.",
+        "one_hit": "Gemeint ist, was sich voraussagen lässt. Ist ein Molekül einmal weit aussen gelandet, kann man im Nachhinein ausrechnen, wie schnell es quer geflogen sein müsste, wenn es geradeaus flog. Wo das nächste landet, weiss man damit nicht.",
+        "football": "Beim Fussball merkt das niemand. Wäre der Ort eines Balls von 430 g auf einen Tausendstelmillimeter festgelegt, liesse die Regel für sein Tempo eine so kleine Unsicherheit zu, dass er seit dem Urknall nicht einmal um die Breite eines Atoms verrutscht wäre."
+      }
+    },
+    "checks": {
+      "cases": {
+        "uncertainty": {
+          "band": {
+            "title": "Das helle Band hinter 0.5 mm ist 2.6 mm breit",
+            "setting": "Rotes Licht, Spalt 0.5 mm, Schirm in 1 m.",
+            "reads": "Von der ersten dunklen Stelle links bis zur ersten rechts, nach der Formel für einen fernen Schirm.",
+            "why": "Prüft den Winkel des Fächers. Die Quelle rechnet dasselbe mit 0.6 µm vor und kommt auf 2.4 mm; unser Licht hat 0.65 µm."
+          },
+          "product": {
+            "title": "Spalt mal Querimpuls ist h",
+            "setting": "Elektronen, Spalt 0.6 µm, Schirm in 1 m.",
+            "reads": "Die Breite des Spalts mal der Querimpuls, der zur ersten dunklen Stelle führt, in Einheiten von h.",
+            "why": "Prüft die Kernaussage der Seite. Die dunkle Stelle wird in der berechneten Welle gesucht, nicht aus der Formel genommen."
+          },
+          "half": {
+            "title": "Auf halber Höhe gemessen sind es 0.89 h",
+            "setting": "Moleküle C70, Spalt 0.07 µm, Schirm in 1.33 m: der engste Spalt aus Wien.",
+            "reads": "Die ganze Breite der Kurve dort, wo sie halb so hoch ist wie in der Mitte, umgerechnet in Querimpuls mal Spalt.",
+            "why": "Prüft die Form der Kurve. Die Quelle nennt 0.89; genauer ist es 0.886."
+          },
+          "vienna": {
+            "title": "In Wien war der Strahl 43 µm breit",
+            "setting": "Moleküle C70 mit 200 m/s, Spalt 0.07 µm, Schirm in 1.33 m.",
+            "reads": "Die Breite der Kurve auf halber Höhe, gemessen und gerechnet.",
+            "why": "Vergleicht mit einer Messung. Erlaubt sind 43 %, weil der Spalt nur auf ± 0.03 µm bekannt war; das Tempo ist unsere Wahl, und in der gemessenen Breite steckt auch die des Detektors."
+          },
+          "middle": {
+            "title": "90 % landen zwischen den ersten dunklen Stellen",
+            "setting": "Rotes Licht, Spalt 0.1 mm, Schirm in 2 m.",
+            "reads": "Der Anteil des Lichts im hellen Band der Mitte.",
+            "why": "Prüft, dass kein Licht verloren geht und die erste dunkle Stelle ein gutes Mass ist.",
+            "step": "Die Quelle sagt nur «das meiste». Die Fläche unter sinc² zwischen den ersten Nullstellen ist 90.3 % der ganzen."
+          },
+          "narrowest": {
+            "title": "Der schmalste Fleck: 0.57 mm",
+            "setting": "Rotes Licht, Spalt 1.57 mm, Schirm in 2 m.",
+            "reads": "Der Streifen, auf dem die Hälfte des Lichts landet: Die Wellen aller Stücke des Spalts werden einzeln zusammengezählt.",
+            "why": "Prüft die Mitte zwischen Schatten und Fächer, wo die einfache Formel für den fernen Schirm nicht mehr stimmt.",
+            "step": "Der Spalt wird in 300 Stücke geteilt. Jede Welle kommt mit ihrem eigenen Weg an; die Summe, quadriert, ist die Helligkeit."
+          }
+        }
+      },
+      "symbols": {
+        "uncertainty_a": "Breite des Spalts",
+        "uncertainty_lambda": "Wellenlänge",
+        "uncertainty_dp": "Querimpuls, der zur ersten dunklen Stelle führt",
+        "uncertainty_h": "Planck-Konstante, 6.626 · 10⁻³⁴ J·s",
+        "uncertainty_x": "Ort am Schirm, von der Mitte aus",
+        "uncertainty_L": "Abstand vom Spalt zum Schirm",
+        "uncertainty_d": "Breite des hellen Bands",
+        "uncertainty_b": "Breite der Kurve auf halber Höhe",
+        "uncertainty_dphalf": "Querimpuls über diese Breite",
+        "uncertainty_q": "Anteil zwischen den ersten dunklen Stellen",
+        "uncertainty_s": "Winkel, gemessen in λ/a",
+        "uncertainty_I": "Helligkeit; 1 ist das Licht vor dem Spalt",
+        "uncertainty_half": "Streifen, auf dem die Hälfte landet",
+        "uncertainty_xi": "Ort im Spalt, von der Mitte aus",
+        "uncertainty_m": "Masse des Moleküls, 840 u",
+        "uncertainty_v": "Tempo des Moleküls"
+      }
+    }
+  }
+}

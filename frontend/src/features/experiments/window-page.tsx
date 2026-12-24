@@ -7,6 +7,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/window";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeldAnswer, useHeld, type Held } from "./held";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
@@ -43,6 +44,7 @@ export function WindowPage() {
   return (
     <ExhibitFrame
       exhibit="window"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.window.at.dive")}</p>

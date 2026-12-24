@@ -10,6 +10,7 @@ import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
 import { ConcreteComputed, ConcreteModel, ConcreteTrick } from "./concrete-sections";
 import { CourseChart, SceneView, isDry, wallAt } from "./concrete-views";
+import { CHECKS } from "./checks/concrete";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RestartButton, RunPauseButton, SpeedToggle } from "./play-controls";
@@ -71,6 +72,7 @@ export function ConcretePage() {
   return (
     <ExhibitFrame
       exhibit="concrete"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.concrete.at.cube")}</p>

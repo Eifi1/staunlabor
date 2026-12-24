@@ -16,7 +16,7 @@ end corrections. Neither he nor any source read gives the tone of a bottle
 nearly full; the page's tone there is the neck's wave (derived, and said).
 
 There is no time loop: the page draws the browser port (``simulate/bottles.ts``),
-held to this engine by ``engine-cases.json``; what is measured here is the
+held to this engine by ``simulate/cases``; what is measured here is the
 engine's :func:`figures`, the numbers the page shows. The expected values are
 the sources' formulas worked by hand, never the engine's own functions.
 """

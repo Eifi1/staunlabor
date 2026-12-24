@@ -2,7 +2,7 @@
  * The forest fire against a mocked engine whose answer is the real engine's
  * (`src/test/experiments.ts`): the exhibit's forest of 50 × 50 at 55 %
  * standing unlit, its crossing density and the chart held back, the fire that
- * dies as the engine burns it (`engine-cases.json`), a denser forest whose fire
+ * dies as the engine burns it (`simulate/cases`), a denser forest whose fire
  * crosses letting the answer out, a new forest and the six-neighbour grid, and
  * a check case's "Set it up".
  */
@@ -12,7 +12,7 @@ import { E, legends, mockExperiments, setSlider, showAnswer } from "@/test/exper
 import { renderWithProviders } from "@/test/render";
 import { formatNumber } from "@/shared/lib/format";
 import { ForestPage } from "./forest-page";
-import cases from "./simulate/engine-cases.json";
+import cases from "./simulate/cases/forest.json";
 import { plant } from "./simulate/forest";
 import { useTried } from "./tried";
 
@@ -29,7 +29,7 @@ const caption = (size: number, count: number) => fill(P.caption, { size, count }
 
 /** The engine's fire in the exhibit's forest at `density`. */
 const engineFire = (density: number) => {
-  const found = cases.forest.fires.find((f) => f.size === 50 && f.seed === 1957 && f.density === density);
+  const found = cases.fires.find((f) => f.size === 50 && f.seed === 1957 && f.density === density);
   expect(found).toBeDefined();
   return found!.fire;
 };

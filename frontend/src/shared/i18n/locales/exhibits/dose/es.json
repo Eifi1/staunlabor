@@ -1,0 +1,185 @@
+{
+  "experiments": {
+    "dose": {
+      "at": {
+        "stand": "Aquí transcurre un día: una taza de café de filtro con 90 mg de cafeína a las 07:00, 13:00 y 19:00, a la cama a las 23:00. Dos barras muestran lo que aún espera en el estómago y lo que está en el cuerpo.",
+        "play": "Ajuste cuántas tazas bebe, cuán fuertes son, cuándo llega la primera y cuánto se separan; además su masa, su semivida y su hora de dormir.",
+        "end": "Todas las cifras son promedios de adultos sanos y varían mucho. La página calcula solo la cantidad, no el efecto, y no da ninguna recomendación: ni sobre café, ni sueño, ni medicamentos."
+      },
+      "view_body": "La taza, el estómago y el cuerpo a la hora actual",
+      "view_course": "La cafeína en la sangre a lo largo del día, con las tazas y la hora de dormir",
+      "view_trick": "Lo que queda de una taza, hora tras hora después de beberla",
+      "body": {
+        "clock": "{{clock}}",
+        "cups": "{{drunk}} de {{cups}} tazas",
+        "cup": "Taza: llegan {{mg}} mg",
+        "stomach": "En el estómago: {{mg}} mg",
+        "body": "En el cuerpo: {{mg}} mg",
+        "level": "{{level}} mg por litro de sangre",
+        "over": "más de 100 mg",
+        "under": "menos de 100 mg"
+      },
+      "course": {
+        "bed": "a la cama",
+        "quiet": "menos de 100 mg desde las {{clock}}",
+        "axis_clock": "Hora",
+        "axis_level": "Cafeína en la sangre (mg/L)",
+        "now": "{{clock}}: {{level}} mg/L",
+        "caption": "La línea es el modelo, el punto la hora actual; cada taza aparece abajo. Vertical discontinua: la hora de dormir. La curva discontinua: el mismo día, bebido cada día."
+      },
+      "trick": {
+        "axis_after": "Horas tras la taza",
+        "axis_share": "Fracción de la taza",
+        "yours": "Su semivida {{half}} h, degradación {{rate}} por hora",
+        "caption": "La línea continua es su semivida; los puntos marcan la mitad, un cuarto, un octavo de la taza. Discontinuas: 3,5 horas como en fumadores y 11,5 horas como al final del embarazo."
+      },
+      "play": {
+        "title": "Beber y degradar",
+        "hint": "«Iniciar» pone en marcha el reloj, «A la hora de dormir» salta a la cama, «Día habitual» restablece las tres tazas. Busque la última taza que deje menos de 100 mg a las 23:00.",
+        "to_bed": "A la hora de dormir",
+        "as_usual": "Día habitual",
+        "caption": "La taza, el estómago y el cuerpo: las barras son fracciones del mayor valor del día, para poder compararlas.",
+        "cups": "Tazas",
+        "cups_hint": "Tantas tazas bebe ese día, desde la primera siempre con la misma separación. Cero tazas también vale.",
+        "mg": "Cafeína por taza",
+        "mg_hint": "Esta cantidad de cafeína hay en una taza. La marca: 90 mg, una taza de café de filtro. Según los contenidos de la tabla de la EFSA, un espresso de 30 ml tiene unos 40 mg; una taza de té negro de 200 ml, unos 44 mg.",
+        "first": "Primera taza a las",
+        "first_hint": "A esta hora bebe la primera taza.",
+        "every": "Separación de las tazas",
+        "every_hint": "Tantas horas hay entre dos tazas. Cuanto más juntas, más se acumula.",
+        "mass": "Masa corporal",
+        "mass_hint": "La cafeína se reparte en el agua del cuerpo, 0,671 litros por kilogramo. La marca: 70 kg. La misma taza alcanza un nivel más alto en un cuerpo más ligero.",
+        "half": "Semivida",
+        "half_hint": "En este tiempo se degrada la mitad. Las marcas: 4 horas de media, 3,5 en fumadores, 6 en los no fumadores del mismo estudio, 11,5 al final del embarazo.",
+        "bed": "A la cama a las",
+        "bed_hint": "A esta hora se acuesta. La marca: 23:00.",
+        "peak_tile": "Máximo tras",
+        "high_tile": "Nivel más alto",
+        "bed_level_tile": "Nivel al acostarse",
+        "bed_tile": "En el cuerpo al acostarse",
+        "share_tile": "De la última taza",
+        "awake_tile": "Más de 100 mg durante",
+        "piles_tile": "Más día tras día",
+        "water_tile": "Agua corporal",
+        "speeds": {
+          "1": "1 s = 1 h",
+          "3": "1 s = 3 h",
+          "10": "1 s = 10 h"
+        },
+        "status": {
+          "dry": "{{clock}}: sin café ese día, nada de cafeína en el cuerpo.",
+          "before": "{{clock}}: todavía no ha bebido nada. La primera taza llega a las {{first}}.",
+          "over": "{{clock}}: {{mg}} mg en el cuerpo, más de lo que aporta una taza de {{wakeful}} mg. A la cama a las {{bed}}.",
+          "under": "{{clock}}: {{mg}} mg en el cuerpo, menos de lo que aporta una taza de {{wakeful}} mg. A la cama a las {{bed}}.",
+          "bed": "{{bed}}, hora de dormir: {{mg}} mg en el cuerpo, {{level}} mg por litro de sangre, {{share}} % de la última taza."
+        }
+      },
+      "model": {
+        "intro": "El modelo cuenta miligramos, nada más. En él el cuerpo es un único recipiente de agua, con el estómago delante: lo que estaba en la taza espera allí y luego pasa a la sangre. Lo despierto que esté alguien no aparece en ninguna de estas ecuaciones.",
+        "system": "Del estómago la cafeína pasa a la sangre; del cuerpo se degrada, ambas cosas en proporción a lo que hay en ese momento. Dos ecuaciones de primer orden, una tras otra.",
+        "rates": "La semivida de adultos sanos es de unas 4 horas, en un rango de 2 a 8; la cafeína se reparte en 0,671 litros de agua corporal por kilogramo, y el 99 % de una taza llega a la sangre. La tasa de absorción no se mide aquí, sino que se elige para que el máximo caiga a los 45 minutos, el centro de los 30 a 120 comunicados. Con la tasa de 0,33 por minuto, también comunicada, llegaría ya a los 14 minutos.",
+        "numbers": "La tasa de degradación se deduce de la semivida; el agua corporal, de la masa.",
+        "numbers_said": "Para 70 kilogramos son 46,97 litros de agua, y con 4 horas desaparece 0,173 de lo que hay por hora.",
+        "curve": "Las dos ecuaciones juntas dan dos curvas exponenciales que se restan: la rápida llena, la lenta vacía. El eslabón intermedio de una cadena de desintegración tiene la misma forma.",
+        "curve_numbers": "De una taza con 90 mg llegan 89 mg. El nivel sube durante 45 minutos hasta 1,67 mg por litro; entonces hay 81 de los 89 mg en el cuerpo, el resto ya está degradado.",
+        "peak": "El máximo está donde entra justo tanto como se degrada. El nivel es entonces toda la taza en el agua del cuerpo, menos lo que ya se ha ido.",
+        "peak_numbers": "Con 0,173 y 4,52 por hora son 0,75 horas, es decir 45 minutos, y 1,67 mg por litro. Quien pesa 50 kilogramos llega con la misma taza a 2,33 mg por litro: menos agua, más concentración.",
+        "sum": "Como ambas ecuaciones son lineales, cada taza cuenta por sí sola: el nivel es la suma de las tazas, cada una desde su propia hora. Si el mismo día se repite a diario, a cada taza se le suma el resto de todos los días anteriores: una serie geométrica.",
+        "sum_numbers": "Las tres tazas del día dan el nivel más alto a las 19:45 con 2,49 mg por litro. Bebidas así cada día, el nivel a las 23:00 solo es un 1,6 % más alto que el primer día; con una semivida de 11,5 horas, en cambio, un 31 %.",
+        "sleep": "¿Cuánto es demasiado para el sueño? La EFSA informa de que dosis únicas de unos 100 mg poco antes de acostarse pueden retrasar el inicio del sueño y acortarlo en algunos adultos; dosis menores, al parecer, no. Por eso la página marca la hora hasta la que sigue habiendo en el cuerpo tanto como una taza de 100 mg: ese día es hasta las 20:49, y a las 23:00 quedan 68 mg, la mitad de la taza de las 19:00. Lo que eso significa para una persona concreta no lo dice ninguna de estas cifras."
+      },
+      "computed": {
+        "system": "Todo el modelo son dos ecuaciones diferenciales de primer orden, una tras otra. Como las tasas son fijas, se resuelven de forma cerrada, sin pasos de tiempo; cada taza se calcula por separado y se suma. Esto vale mientras la cinética sea lineal: se ha comunicado hasta 10 mg por kilogramo, unos 700 mg para un adulto.",
+        "body": "Las mismas dos curvas exponenciales dan también lo que hay en total en el cuerpo: estómago y sangre juntos. Para el día que se repite a diario, cada curva se suma sobre todos los días anteriores; es una serie geométrica y tiene suma cerrada.",
+        "solved": "Solo se buscan dos horas en vez de calcularse: el máximo del día, que cae en una de las tazas, y la hora en que el cuerpo baja de 100 mg. Entre dos tazas la cantidad solo baja, así que el último tramo se divide por la mitad cincuenta veces. Como prueba se calcularon ambas ecuaciones en pasos pequeños (Runge-Kutta): los valores coinciden con las fórmulas en nueve cifras. El navegador calcula las mismas fórmulas.",
+        "sources": "Se leyeron el dictamen de la EFSA sobre la cafeína en la versión de la consulta pública de enero de 2015 y una revisión de acceso abierto de 2026. La versión final en la editorial responde con 403 a los lectores automáticos, y el capítulo del Institute of Medicine de 2001 está tras una verificación antibots; ninguno se eludió ni se leyó.",
+        "left_out": "Omitidos: los metabolitos, que actúan por sí mismos; el hígado, el cerebro y el intestino como compartimentos propios; el tiempo que tarda la cafeína en repartirse; un estómago lleno, que frena la absorción; niños, recién nacidos con semividas de hasta 100 horas y enfermos. Y sobre todo el efecto: la habituación, la presión de sueño y el reloj interno no aparecen en ninguna ecuación de esta página."
+      },
+      "sweet": {
+        "trick": "La degradación no retira los mismos miligramos cada hora, sino siempre la misma fracción. Por eso tras cuatro horas se ha ido la mitad, tras ocho queda un cuarto, tras doce un octavo: la curva cae cada vez más despacio y nunca llega del todo a cero. Una taza, en cambio, se absorbe en poco más de una hora: beber es rápido, deshacerse de ello es lento.",
+        "numbers": "De la taza de las 19:00 queda el 50 % a las 23:00, el 25 % a las 03:00, el 12,5 % a las 07:00 y el 6,2 % a las 11:00. Con una semivida de 3,5 horas como en fumadores, a las 23:00 solo queda un cuarto; con 11,5 horas como al final del embarazo, el 79 %."
+      },
+      "symbols": {
+        "A": "cafeína que aún espera en el estómago",
+        "c": "cafeína por litro de sangre",
+        "ka": "tasa de absorción: fracción del estómago que pasa por hora",
+        "ke": "tasa de degradación: fracción del cuerpo que desaparece por hora",
+        "V": "agua corporal en la que se reparte la cafeína",
+        "t": "tiempo desde la taza",
+        "thalf": "semivida: en este tiempo se ha ido la mitad",
+        "m": "masa corporal",
+        "F": "fracción de la taza que llega a la sangre",
+        "D": "cafeína en una taza",
+        "tmax": "tiempo de la taza al máximo",
+        "cmax": "nivel más alto tras una taza",
+        "c1": "nivel tras una sola taza",
+        "ti": "hora a la que se bebe la taza",
+        "cinf": "nivel cuando el mismo día se bebe a diario",
+        "mt": "cafeína en todo el cuerpo, estómago y sangre juntos",
+        "q": "fracción de una taza que queda tras 24 horas"
+      }
+    },
+    "checks": {
+      "cases": {
+        "dose": {
+          "plasma": {
+            "setting": "Tres tazas de 90 mg a las 07:00, 13:00 y 19:00, 70 kg, semivida 4 horas; mostrado a las 19:45, en el nivel más alto.",
+            "title": "Medido: de 2 a 10 mg por litro",
+            "reads": "Wikipedia: el nivel de cafeína en plasma suele estar entre 2 y 10 mg/L en quienes beben café. La EFSA: la cafeína se absorbe por completo y el volumen de distribución es de 0,671 L/kg de masa corporal.",
+            "why": "Comprueba toda la cadena —taza, agua corporal, absorción, degradación— frente a valores medidos en sangre. La página llega a 2,49 mg por litro, un 58 % por debajo del centro de 6, pero dentro del rango comunicado; se permite su media anchura, el 67 %. Un error en el volumen de distribución o en la dosis saltaría enseguida."
+          },
+          "peak": {
+            "setting": "Una taza de 90 mg a las 07:00, 70 kg, semivida 4 horas; mostrado a las 07:45.",
+            "title": "Máximo tras 30 a 120 minutos",
+            "reads": "La EFSA: la cafeína se absorbe rápidamente (tmax 30-120 min) y por completo. La tabla de Liu y Xu da de 30 a 60 minutos hasta el máximo, una semivida de unas 4 horas y una tasa de absorción de unos 0,33 por minuto, con la que el 99 % llega en unos 45 minutos.",
+            "why": "Comprueba el tiempo de la taza al máximo. La página muestra 45 minutos, un 40 % por debajo del centro de la ventana, 75; se permite su media anchura, el 60 %. La tasa de absorción de la página se elige justo para que salga esto: se comprueba que esté dentro de la ventana comunicada, no de dónde procede."
+          },
+          "cmax": {
+            "setting": "Una taza de 90 mg a las 07:00, 70 kg, semivida 4 horas; mostrado a las 07:45, en el máximo.",
+            "title": "El máximo: 1,67 mg por litro",
+            "reads": "Wikipedia sobre el modelo de un compartimento: la eliminación de primer orden es dC/dt = −k·C, con solución C = C₀·e^(−k·t). Wikipedia sobre la ecuación de Bateman: para una cadena A → B → C, N_B = λ_A/(λ_B − λ_A)·N_A0·(e^(−λ_A t) − e^(−λ_B t)).",
+            "why": "Derivado en un paso: en el máximo la derivada es cero, así que entra justo tanto como se degrada; el nivel es entonces toda la taza en el agua del cuerpo por e^(−k_e·t_max). A mano son 1,67 mg por litro, y la página lo acierta con doce cifras. Un signo o un factor equivocado en las dos exponenciales se vería aquí.",
+            "step": "La derivada igualada a cero: en el máximo k_a·A = k_e·V·c, así que A(t_max) = (k_e/k_a)·V·c(t_max). Sustituyendo A = F·D·e^(−k_a·t), las dos exponenciales se cancelan y queda c_max = F·D/V · e^(−k_e·t_max): toda la taza en el agua del cuerpo, menos lo degradado en ese tiempo. El máximo está en t_max = ln(k_a/k_e)/(k_a − k_e)."
+          },
+          "bedtime": {
+            "setting": "Una taza de 90 mg a las 16:00, 70 kg, semivida 4 horas; mostrado a las 23:00.",
+            "title": "Tras siete horas quedan 26,5 mg",
+            "reads": "La EFSA: la cafeína tiene una semivida plasmática de unas 4 horas, con un rango de unas 2 a 8 horas; la cinética es lineal hasta 10 mg/kg. Y: dosis únicas de unos 100 mg poco antes de acostarse retrasan el inicio del sueño y lo acortan; dosis menores de 100 mg al parecer no.",
+            "why": "Comprueba lo que queda en el cuerpo a las 23:00 de una taza de las 16:00 frente a la semivida sola: 89 mg por 2^(−7/4) = 26,5 mg. La página muestra 27,5 mg, un 4,0 % más, porque la taza se cuenta desde la hora en que se bebe pero solo pasa en la hora siguiente; la curva extrapolada hacia atrás da k_a/(k_a − k_e) = 1,040 de la dosis. Se permite el 4,5 %, y aquí los 100 mg quedaron atrás hace rato."
+          },
+          "smoker": {
+            "setting": "Una taza de 90 mg a las 16:00, 70 kg, semivida 3,5 horas como en fumadores; mostrado a las 23:00.",
+            "title": "Fumadores: 0,56 de los no fumadores",
+            "reads": "Liu y Xu: el aclaramiento medio fue de 2,0 ± 0,8 en fumadores frente a 1,5 ± 0,7 mL·kg⁻¹·min⁻¹ en no fumadores, y la semivida bajó de 6,0 a 3,5 horas. La EFSA da una media de unas 4 horas, rango de 2 a 8.",
+            "why": "Comprueba la diferencia entre las dos semividas comunicadas con la misma taza: 2^(−7/3,5) frente a 2^(−7/6), es decir 0,561. La página llega a 0,572, un 1,9 % más: el mismo desfase de antes, mayor con la semivida más corta (1,046 frente a 1,026). Se permite el 2,2 %. Una semivida intercambiada se vería enseguida."
+          },
+          "repeats": {
+            "setting": "Tres tazas de 90 mg a las 07:00, 13:00 y 19:00, 70 kg, semivida 11,5 horas como al final del embarazo; mostrado a las 23:00.",
+            "title": "Cada día otra vez: 1,308 veces",
+            "reads": "La EFSA: semivida de unas 4 horas, rango de 2 a 8, y cinética lineal hasta 10 mg/kg. Wikipedia: la eliminación de primer orden es dC/dt = −k·C, con solución C = C₀·e^(−k·t).",
+            "why": "Derivado: tras 24 horas queda q = 2^(−24/11,5) = 0,236 de una taza; todos los días anteriores juntos dan 1 + q + q² + … = 1/(1 − q) = 1,308. La página lo acierta salvo 2·10⁻⁹, el resto en el estómago; se permite 10⁻⁷. Si faltara un día en la serie, aquí habría otra cifra.",
+            "step": "De una taza queda q = e^(−k_e·24) = 2^(−24/t½) tras 24 horas. Si el mismo día se bebe a diario, a cada taza se le suma el resto de todos los días anteriores: 1 + q + q² + …, y para q < 1 esa suma vale 1/(1 − q). Con 11,5 horas q = 0,2355 y la suma 1,30783."
+          }
+        }
+      },
+      "symbols": {
+        "dose_c": "cafeína por litro de sangre",
+        "dose_F": "fracción de la taza que llega a la sangre",
+        "dose_D": "cafeína en una taza",
+        "dose_V": "agua corporal, 0,671 L por kilogramo",
+        "dose_ka": "tasa de absorción desde el estómago",
+        "dose_ke": "tasa de degradación en el cuerpo",
+        "dose_ti": "hora a la que se bebe la taza",
+        "dose_tmax": "tiempo de la taza al máximo",
+        "dose_cmax": "nivel más alto tras una taza",
+        "dose_m": "cafeína en el cuerpo",
+        "dose_dt": "tiempo desde la taza",
+        "dose_thalf": "semivida",
+        "dose_mrn": "cafeína en el cuerpo en fumadores y no fumadores",
+        "dose_trn": "sus dos semividas, 3,5 y 6 horas",
+        "dose_q": "fracción de una taza que queda tras 24 horas",
+        "dose_k": "número de días anteriores, 0, 1, 2, …"
+      }
+    }
+  }
+}

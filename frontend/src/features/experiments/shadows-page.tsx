@@ -6,6 +6,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard, type Tile } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/shadows";
 import { ExhibitFrame } from "./exhibit-frame";
 import { PreviewPending, type PreviewProps } from "./preview-mode";
 import { ShadowsBuild, ShadowsComputed, ShadowsModel, ShadowsTrick } from "./shadows-sections";
@@ -93,6 +94,7 @@ export function ShadowsPage() {
   return (
     <ExhibitFrame
       exhibit="shadows"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.shadows.at.lamps")}</p>

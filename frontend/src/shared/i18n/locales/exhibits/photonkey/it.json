@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "photonkey": {
+      "at": {
+        "photons": "Anna invia a Ben una chiave segreta, una serie casuale di zeri e uni. Ogni cifra sta in una sola particella di luce, un fotone: nella direzione in cui vibra.",
+        "crosses": "Per questo Anna ha due croci di filtri, + per orizzontale e verticale, × per le due oblique. Ben non sa quale lei prenda e sceglie la sua a caso. Dopo, i due dicono apertamente quale croce avevano, ma non quale cifra. Se era la stessa, tengono la cifra.",
+        "you": "Lei sta in mezzo e ascolta. Legga un fotone e lo rispedisca. Alla fine Anna e Ben confrontano ad alta voce una parte delle cifre, e allora si vede se ha lasciato tracce."
+      },
+      "view_scene": "Un fotone in viaggio da Anna a Ben passando per la spia, con i filtri e le cifre; sotto, i bit confrontati",
+      "view_table": "Tabella degli ultimi fotoni: filtro e bit di Anna, della spia e di Ben, e che cosa ne è stato",
+      "view_errors": "Quota di bit errati secondo l’angolo del filtro spia: cresce per +, cala per ×, in media sempre 25 %",
+      "view_left": "Che cosa resta della chiave secondo la quota di bit errati: da 100 % a nulla all’11 %",
+      "scene": {
+        "anna": "Anna",
+        "listener": "Spia",
+        "ben": "Ben",
+        "bit": "Bit {{bit}}",
+        "passes": "lascia passare",
+        "dropped": "Croci diverse: il bit si scarta.",
+        "same": "Stessa croce, stesso bit.",
+        "wrong": "Stessa croce, eppure bit diversi!"
+      },
+      "table": {
+        "anna_filter": "Anna: croce",
+        "anna_bit": "Anna: bit",
+        "listener_filter": "Spia: filtro",
+        "listener_bit": "Spia: bit",
+        "ben_filter": "Ben: croce",
+        "ben_bit": "Ben: bit",
+        "result": "Confronto",
+        "caption": "Gli ultimi otto fotoni, il più recente a destra. Su fondo grigio quelli per cui Anna e Ben avevano la stessa croce. ✓: stesso bit, ✗: bit diverso, punto: scartato."
+      },
+      "errors": {
+        "upright": "bit con +",
+        "slanted": "bit con ×",
+        "mean": "tutti insieme",
+        "axis": "Angolo del filtro spia rispetto a +",
+        "caption": "Quanti dei bit tenuti sono errati se la spia legge ogni fotone, secondo l’angolo del suo filtro. 0° è +, 45° è ×."
+      },
+      "left": {
+        "axis": "Quota di bit errati",
+        "limit": "11 %: fine",
+        "all": "tutto ascoltato",
+        "caption": "Quale quota dei bit resta come chiave segreta, secondo la dimostrazione di Shor e Preskill. Con il 5 % di errori è ancora il 43 %, dall’11 % in su nulla."
+      },
+      "play": {
+        "title": "Ascoltare sulla linea",
+        "hint": "Legga il prossimo fotone con + o con ×, o lo lasci passare. Oppure ne invii molti e lasci lavorare la spia secondo le Sue impostazioni.",
+        "burst": "{{photons}} in una volta",
+        "caption": "La doppia freccia mostra come vibra il fotone: orizzontale o obliqua verso l’alto a destra significa 0, verticale o obliqua verso l’alto a sinistra significa 1. Le caselle sono i bit confrontati ad alta voce: un segno di spunta se uguali, una croce su rosso se diversi.",
+        "hand": "Il prossimo fotone",
+        "hands": {
+          "upright": "leggere con +",
+          "slanted": "leggere con ×",
+          "pass": "lasciar passare"
+        },
+        "filter": "Filtro della spia",
+        "filters": {
+          "coin": "+ o × a testa o croce",
+          "fixed": "angolo fisso"
+        },
+        "filter_deg": "Angolo del suo filtro",
+        "filter_deg_hint": "0° è la croce +, 45° la croce ×. Il segno, 22,5°, sta giusto in mezzo.",
+        "read_pct": "Fotoni ascoltati",
+        "read_pct_hint": "Quale quota dei fotoni legge la spia. Gli altri li lascia intatti.",
+        "compared": "Bit confrontati ad alta voce",
+        "compared_hint": "Tanti dei bit tenuti Anna e Ben se li dicono apertamente. Dopo non sono più segreti; la chiave si fa con gli altri.",
+        "noise_pct": "Errori della linea",
+        "noise_pct_hint": "Tanti bit su cento li capovolge la linea stessa. Il segno, 11 %, è il limite per una chiave segreta.",
+        "theory": "Secondo la teoria",
+        "error": "Errati tra i bit tenuti",
+        "once": "Tutti i bit confrontati uguali: una volta su",
+        "tries": "casi",
+        "learned": "Che cosa sa di ogni bit tenuto",
+        "bit": "bit",
+        "key_left": "Resta come chiave",
+        "status": {
+          "none": "Nessun fotone è ancora in viaggio.",
+          "waiting": "Inviati: {{sent}}. Anna e Ben non hanno ancora mai avuto la stessa croce.",
+          "clean": "Confrontati: {{compared}}, nessuna differenza. Se qualcuno legge ogni fotone, ciò accade al massimo in un caso su {{odds}}.",
+          "caught": "Confrontati: {{compared}}, diversi: {{wrong}}. Questa linea non commette errori propri, quindi qualcuno ha ascoltato. La chiave viene gettata.",
+          "high": "Confrontati: {{compared}}, diversi: {{wrong}}, cioè {{rate}} %. È più dell’11 %: la chiave viene gettata, che la colpa sia della linea o della spia.",
+          "low": "Confrontati: {{compared}}, diversi: {{wrong}}, cioè {{rate}} %. Non si vede se sia stata la linea o la spia. Anna e Ben suppongono il peggio e accorciano la chiave."
+        }
+      },
+      "model": {
+        "intro": "Un filtro pone al fotone una domanda con due risposte possibili: per il lungo o di traverso? Dopo, il fotone vibra come ha risposto; ciò che c’era prima è perduto.",
+        "pass": "La probabilità che un fotone esca lungo il filtro. Se la croce è messa giusta, la risposta è certa. Se è spostata di 45°, è un testa o croce.",
+        "sift": "Anna e Ben scelgono le croci in modo indipendente, quindi in media hanno la stessa per un fotone su due. Senza spia e senza errori della linea questi bit concordano tutti.",
+        "quarter": "La quota di errati tra i bit tenuti se la spia legge ogni fotone. Il primo addendo vale per i bit con +, il secondo per i bit con ×; insieme danno lo stesso a ogni angolo (dedotto). Se una moneta decide tra + e ×, è ugualmente un quarto.",
+        "unseen": "La probabilità che n bit confrontati concordino tutti benché ogni fotone sia stato letto.",
+        "unseen_numbers": "Con 20 bit sono 3 casi su 1000, con 72 bit ormai uno su un miliardo. Del tutto escluso non è mai.",
+        "noise": "Una linea vera commette anche errori propri, e da un bit errato nessuno vede da dove venga. Anna e Ben suppongono il peggio: tutti gli errori sono della spia. Correggono gli errori e accorciano la chiave finché lei non ne sa quasi più nulla.",
+        "left": "Questa quota dei bit resta come chiave segreta, secondo la dimostrazione di Peter Shor e John Preskill (2000). All’11 % di errori è zero.",
+        "fibre": "Nel vetro la maggior parte dei fotoni va persa. Nel 2018 un gruppo attorno all’Università di Ginevra ha riferito di una chiave simile attraverso 421 km di fibra ottica in bobine, con un metodo affine. Con una perdita di 71,9 decibel arriva un fotone su poco più di 15 milioni; è rimasto all’incirca un bit segreto ogni quattro secondi. Un amplificatore non aiuta: dovrebbe copiare un fotone sconosciuto, e la meccanica quantistica lo esclude.",
+        "history": "Charles Bennett e Gilles Brassard proposero il metodo nel 1984; da loro si chiama BB84. Nella letteratura Anna, Ben e la spia si chiamano Alice, Bob ed Eve. Nell’ottobre 2007 il Canton Ginevra protesse con un apparecchio della ditta ID Quantique la linea usata per lo spoglio delle elezioni federali svizzere."
+      },
+      "computed": {
+        "draws": "Non servono passi di tempo. Per ogni fotone si estraggono otto numeri casuali: il bit di Anna, la sua croce, se la spia legge, la sua moneta, la sua risposta, la croce di Ben, la risposta di lui e se la linea capovolge il bit. Il generatore casuale ha un seme (Mulberry32), perciò ogni fotone si può ricalcolare da solo.",
+        "both": "Spia e linea insieme: un bit è errato se esattamente una delle due lo ha capovolto.",
+        "first": "Qui si confrontano i primi bit tenuti. In realtà si estraggono a sorte quando tutti i fotoni sono arrivati, altrimenti la spia lascerebbe in pace proprio quelli. Inoltre 20 bit danno solo una stima approssimativa della quota di errori; una chiave vera richiede serie molto più lunghe.",
+        "left_out": "È tralasciato che le sorgenti di luce vere inviano a volte due fotoni insieme; allora la spia può tenerne uno. Quella di qui inoltre misura ogni fotone subito. La dimostrazione di Shor e Preskill le concede tutto ciò che la meccanica quantistica permette, ma presuppone una sorgente perfetta. Che cosa accada in una misura il modello non lo dice, solo con quale frequenza venga ogni risposta.",
+        "genuine": "La conversazione che segue può sentirla chiunque, ma nessuno deve poterla falsificare. Altrimenti la spia si spaccerebbe con ciascuno per l’altro, come la falsaria di «Un segreto concordato davanti a tutti». Là un calcolo difficile protegge la chiave, qui la misura."
+      },
+      "sweet": {
+        "trick": "La spia deve indovinare. Da un fotone non si vede se è stato inviato con + o con ×, e può leggerlo una volta sola. Una volta su due prende la croce sbagliata; dopo, il fotone vibra nella direzione di lei e non in quella di Anna. Se ora Ben chiede con la croce di Anna, nella metà di questi casi ottiene il bit errato. In tutto è, in media, un quarto.",
+        "between": "E se tiene il filtro in mezzo? A 22,5° legge giusti addirittura 85 bit su 100, con una delle croci solo 75. Non le serve a nulla: la risposta di Ben ai fotoni di lei è altrettanto incerta, e di nuovo un quarto è errato. Se gira il filtro verso +, risparmia i bit con + e guasta tanto di più quelli con ×.",
+        "price": "Leggere dunque ha un prezzo. Un fotone letto le rivela in media al massimo mezzo bit e rende errato un bit tenuto su quattro. Se ne legge solo uno su dieci, è errato appena un bit su quaranta; con 20 bit confrontati ciò passa inosservato in sei casi su dieci. In compenso non sa quasi nulla."
+      },
+      "symbols": {
+        "P": "probabilità di uscire lungo il filtro",
+        "alpha": "direzione in cui vibra il fotone",
+        "beta": "angolo del filtro",
+        "e": "quota di errati tra i bit tenuti",
+        "phi": "angolo del suo filtro rispetto a +",
+        "U": "probabilità che non appaia alcuna differenza",
+        "n": "numero di bit confrontati",
+        "r": "quota dei bit che resta come chiave",
+        "h": "entropia: quanto è incerto un bit errato con la quota e",
+        "q": "quota che la spia capovolge",
+        "f": "quota che la linea capovolge",
+        "p": "quota dei fotoni che lei legge"
+      }
+    },
+    "checks": {
+      "cases": {
+        "photonkey": {
+          "half": {
+            "title": "Stessa croce: un fotone su due",
+            "setting": "Nessuno ascolta, una linea senza errori.",
+            "reads": "Ben ottiene bit utili solo da metà dei fotoni, quelli per cui ha indovinato la croce giusta.",
+            "why": "Verifica la scelta delle croci su fotoni estratti. Su 40 000 se ne tiene il 50,0 %."
+          },
+          "quarter": {
+            "title": "Ogni fotone letto con +: un quarto errato",
+            "setting": "La spia legge ogni fotone, il suo filtro fisso a 0°.",
+            "reads": "Se qualcuno legge e sostituisce tutti i fotoni con la stessa croce, un quarto dei bit che Ben legge con la croce di Anna è errato.",
+            "why": "Verifica l’ascolto fotone per fotone. Su circa 20 000 bit tenuti il 24,6 % è errato, un quarto entro il gioco del caso."
+          },
+          "learned": {
+            "title": "Che cosa scopre: al massimo mezzo bit",
+            "setting": "La spia legge ogni fotone, + o × a testa o croce.",
+            "reads": "Nessuna misura fatta prima che la croce sia annunciata dà in media più di mezzo bit per fotone.",
+            "why": "Verifica quanto frutta l’ascolto. A mano: con la croce giusta scopre un bit intero, con quella sbagliata nulla; le due cose sono ugualmente frequenti."
+          },
+          "seventytwo": {
+            "title": "72 bit: una volta su un miliardo",
+            "setting": "La spia legge ogni fotone, si confrontano 72 bit.",
+            "reads": "Per scoprire una spia con la probabilità 0,999999999 bisogna confrontare 72 bit.",
+            "why": "Verifica la possibilità di passare inosservata. A mano: (3/4)⁷² = 1,01·10⁻⁹. È ammesso il 2 %, perché la fonte arrotonda a bit interi."
+          },
+          "limit": {
+            "title": "Dall’11 % di errori niente più chiave",
+            "setting": "Nessuno ascolta, la linea capovolge l’11 % dei bit.",
+            "reads": "Il metodo funziona finché è errato meno dell’11 % dei bit; lì 1 − 2h(e) arriva a zero.",
+            "why": "Verifica la formula di ciò che resta della chiave. La pagina ne cerca lo zero e trova 0,1100."
+          },
+          "between": {
+            "title": "Il filtro giusto in mezzo: di nuovo un quarto",
+            "setting": "La spia legge ogni fotone, il suo filtro fisso a 22,5°.",
+            "reads": "Un singolo fotone attraversa un filtro con la probabilità cos²(α − β), altrimenti viene assorbito.",
+            "why": "Verifica che nessun angolo la salvi. A mano: c = cos² 22,5° = 0,8536, quindi 1 − 0,7286 − 0,0214 = 0,25.",
+            "step": "A 22,5° il suo filtro è ugualmente inclinato rispetto alle due croci. Il bit di Ben è giusto se entrambi i filtri rispondono bene, c², o entrambi male, (1 − c)². Ciò che resta è errato."
+          }
+        }
+      },
+      "symbols": {
+        "photonkey_k": "quota dei fotoni che si tengono",
+        "photonkey_e": "quota di errati tra i bit tenuti",
+        "photonkey_I": "che cosa scopre di un bit tenuto, in bit",
+        "photonkey_U": "probabilità che non appaia alcuna differenza",
+        "photonkey_n": "numero di bit confrontati",
+        "photonkey_h": "entropia: quanto è incerto un bit errato con la quota e",
+        "photonkey_c": "probabilità che un filtro risponda bene",
+        "photonkey_phi": "angolo del filtro rispetto alla croce"
+      }
+    }
+  }
+}

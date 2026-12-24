@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "rotor": {
+      "at": {
+        "motor": "Pumps, fans and machine tools often hold a motor without sliding contacts. In its middle sits a wheel of metal bars joined to one another at both ends. It touches nothing but its bearings: no wire leads into it.",
+        "coils": "Around the wheel stand coils, bolted down. Alternating current flows through each of them, in each a little later than in the one before.",
+        "you": "Here you see the field that comes of it. You load the wheel, swap two wires and take coils away."
+      },
+      "view_scene": "On the left the motor from the front: coils on a ring, in the middle an arrow for the field and the wheel with one coloured bar; on the right the currents in the coils and the speeds",
+      "view_torque": "The motor’s torque at every speed, the load and the present point",
+      "view_kinds": "The torque with three, two and one coil: only with one is it nought at rest",
+      "scene": {
+        "currents": "Currents in the coils",
+        "field": "Field: {{n}}/min",
+        "swings": "Field: only to and fro",
+        "wheel": "Wheel: {{n}}/min",
+        "pulls": "Motor pulls: {{n}} Nm",
+        "brakes": "Load brakes: {{n}} Nm",
+        "slowed": "slowed down 25 times"
+      },
+      "chart": {
+        "axis_speed": "Speed of the wheel, turns/min",
+        "load": "dashed: load",
+        "torque_caption": "How hard the motor pulls at every speed, backwards on the left, forwards on the right. The dot is the wheel now. It settles where the curve falls steeply and crosses the load.",
+        "kind_3": "3 coils",
+        "kind_2": "2 coils",
+        "kind_1": "1 coil",
+        "kinds_caption": "The same coils with equally strong currents: once all three, once two at right angles, once only one. With one alone the torque at rest is nought."
+      },
+      "play": {
+        "title": "Coils, field and wheel",
+        "hint": "Compare the field’s arrow with the wheel’s coloured bar. Then raise the load, swap two wires, or leave only one coil.",
+        "push": "Push",
+        "coils": "Coils with a current",
+        "three": "Three",
+        "two": "Two",
+        "one": "One",
+        "wires": "Wires",
+        "wires_right": "In order",
+        "wires_swapped": "Two swapped",
+        "caption": "Thin, the field of each coil; thick, their sum; the dashed line is the path of the arrow’s tip. The large coloured dot is one bar of the wheel: it falls behind the arrow, faster under load.",
+        "load": "Load",
+        "load_hint": "A brake that always holds equally hard. The right-hand mark, 65.9 Nm, is the rated load: what the motor of our textbook exercise is meant to pull all day.",
+        "most": "Strength of the motor: breakdown torque",
+        "most_hint": "The largest torque it can give with three coils. With fewer coils it is smaller, because the field is weaker.",
+        "slip": "Lag at the strongest pull: breakdown slip",
+        "slip_hint": "This far does the wheel lag when the motor pulls hardest. If the bars conduct less well, the value is larger: the motor starts more strongly, but lags further under load.",
+        "field": "Field turns",
+        "field_swings": "only swings",
+        "wheel": "Wheel, running",
+        "too_heavy": "load too great",
+        "lag": "Lag (slip)",
+        "start": "Pull at rest",
+        "strongest": "Strongest pull",
+        "run_up": "Run-up takes",
+        "run_up_note": "from rest to 95 % of its final speed, not slowed down",
+        "run_up_none": "does not start by itself",
+        "status": {
+          "against": "The field now goes against the wheel and brakes it.",
+          "hums": "The field only swings to and fro, and the wheel stands. Push it, several times if it is loaded.",
+          "one_heavy": "One coil alone manages no more than {{most}} Nm. With this load not even pushing helps.",
+          "starts": "At rest the motor pulls harder than the load brakes: the wheel starts.",
+          "stays": "The wheel stands: from rest the motor pulls with only {{start}} Nm, and the load holds harder. Once under way it would carry it.",
+          "heavy": "The wheel stands. This motor manages no more than {{most}} Nm at any speed.",
+          "free": "Without a load the wheel catches up with the field entirely in this calculation. A real wheel always has some friction and stays a little behind.",
+          "run": "The wheel makes {{n}} turns a minute, {{less}} fewer than the field. At this lag the motor pulls exactly as hard as the load brakes.",
+          "run_only": "The wheel makes {{n}} turns a minute, {{less}} below the mains’ 3000, and carries the load. From rest it would not get going like this.",
+          "faster": "The motor pulls harder than the load brakes: the wheel speeds up.",
+          "slower": "The load brakes harder than the motor pulls: the wheel slows down."
+        }
+      },
+      "model": {
+        "sum_intro": "A coil’s field always points along its axis. With the alternating current it grows, shrinks and reverses, but it does not turn. If three coils stand a third of the circle apart, and each one’s current comes a third of a cycle later, the sum is something new.",
+        "sum": "Every coil adds its field along its own axis, each in its own time. The sum is equally strong at every instant, one and a half times one coil alone, and turns once a cycle.",
+        "sum_numbers": "At 50 cycles a second that is 3000 turns a minute. Swap two wires, and the currents come in the opposite order and the field goes the other way round. Two coils at right angles do as well, if the second current comes a quarter of a cycle later; their field is as strong as a single coil’s.",
+        "halves_intro": "One coil alone makes no turning field. But its swinging can just as well be written as two turning fields that go against each other.",
+        "halves": "Two arrows of half the length turn equally fast in opposite directions. Across the coil they cancel; along the coil exactly its to and fro is left. On a standing wheel both act equally, in either direction: it stays where it is.",
+        "slip_intro": "As the field goes past the wheel, it drives a current in its bars, as in a generator. On a current in a magnetic field a force acts, and it draws the wheel after the field. If the wheel were as fast, nothing would go past any more: no current, no force. That is why it has to lag.",
+        "slip": "The slip says what part of the field’s speed the wheel lacks: 0 means equally fast, 1 means standing still. More pairs of poles, that is more sets of coils around the ring, make the field slower.",
+        "slip_numbers": "With one, two and three pairs of poles the field turns 3000, 1500 and 1000 times a minute at 50 Hz. Under the rated load the wheel here makes 2900 turns, a slip of 3.3 %. Real motors, says the German Wikipedia, mostly have 1 to 8 %.",
+        "kloss": "Max Kloss’s formula. At first the torque grows with the lag, at the breakdown slip it is greatest, and beyond that it falls again: the current in the bars still gets stronger, but comes more and more too late.",
+        "kloss_numbers": "With the numbers of the start the motor pulls with 132 Nm at most, at rest with only 32 Nm. A load in between it carries once it is running, but cannot start. If the load gets greater than the breakdown torque, the wheel comes to a stop. With a breakdown slip of 40 % it would pull with 91 Nm at rest, but have 11 % of slip under the rated load instead of 3.3 %.",
+        "real": "Real cage motors start more strongly than this formula. In the model it is about half the rated load at rest; for a common American design Wikipedia gives 75 to 275 %. Their bars are shaped so that the fast alternating current at the start uses only the edge and finds more resistance there.",
+        "homopolar": "The force on a current in a magnetic field, without any turning field, is shown by",
+        "coins": "There too a moving magnetic field sweeps along metal it does not touch:"
+      },
+      "computed": {
+        "steps": "The currents and the field are worked out directly for every instant. The wheel’s speed follows step by step from its momentum, in steps of at most half a thousandth of a second.",
+        "motion": "What the motor pulls beyond what the load brakes makes the wheel faster. The more inertia the wheel has, the more slowly this happens. A standing wheel is held by the load until the motor is stronger.",
+        "chosen": "Breakdown torque and breakdown slip come from a solved exercise of the University of Rostock. Its motor has two pairs of poles and makes 1450 turns a minute; here it has one pair, so that field and drawing keep step. Our choice is the moment of inertia of 0.05 kg·m²: that the run-up to 95 % of the final speed takes 0.33 s with the page’s first settings hangs on it.",
+        "left_out": "Left out: that iron can be magnetised only so far; the losses in the coils; the jolting currents as the motor is switched on; and the shaking of a motor with only one coil. In a real one the currents in the running wheel weaken the half field that turns backwards; here it stays equally strong."
+      },
+      "sweet": {
+        "trick": "Nothing in the motor shoves the wheel along. All that turns is the magnetic field: the coils are strong one after the other, and so the maximum travels in a circle, as a wave runs round a stadium although everyone stays in place. The field raises a current in the wheel itself and draws it along by that. This works only while the wheel is slower than the field: it always has to lag a little, and more under load.",
+        "wires": "Three coils have another advantage: at every instant their currents add up to nought. What flows in through one wire comes back through the others. So three wires are enough, and no fourth is needed for the way back.",
+        "one": "With one coil alone everything cancels at rest. But once the wheel turns, the half field it goes along with pulls harder than the other: it is sped up further, whichever way it was pushed. That is why motors of this kind need, on an ordinary socket, help to start, often a second winding with a capacitor.",
+        "history": "Galileo Ferraris demonstrated a model with two coils at right angles in 1885 and published it in 1888. Independently of him Nikola Tesla had such a motor in 1887 and was granted patents on it in 1888. The wheel of joined bars, the cage rotor, was invented in 1889 by Mikhail Dolivo-Dobrovolsky."
+      },
+      "symbols": {
+        "B": "field of all coils together",
+        "Bhat": "largest field of a single coil",
+        "t": "time",
+        "s": "slip: the share by which the wheel is slower than the field",
+        "sk": "breakdown slip: the slip at the strongest pull",
+        "Mk": "breakdown torque: the greatest torque",
+        "M": "torque of the motor",
+        "J": "moment of inertia of the wheel, 0.05",
+        "f": "frequency of the alternating current, 50 Hz",
+        "k": "number of the coil: 0, 1, 2",
+        "ek": "arrow of length 1 along the axis of coil k",
+        "phi": "angle the current has gone through since its peak, 2πft",
+        "ephi": "arrow of length 1, turned by the angle φ away from the coil’s axis",
+        "n0": "speed of the field",
+        "n": "speed of the wheel",
+        "p": "number of pairs of poles, here 1",
+        "omega": "angular velocity of the wheel",
+        "ML": "torque of the load"
+      }
+    },
+    "checks": {
+      "cases": {
+        "rotor": {
+          "field": {
+            "title": "Three coils: a field of 1.5",
+            "setting": "Three coils, the wires in order, a load of 10 Nm, the motor of the start; reckoned a tenth of a cycle after the first coil’s peak.",
+            "reads": "Together the field is one and a half times as strong as the largest of a single coil.",
+            "why": "Checks that the three fields are added up rightly. The value is the same at every instant."
+          },
+          "rated": {
+            "title": "Under the rated load 3.3 % are missing",
+            "setting": "Three coils, a load of 65.9 Nm, breakdown torque 131.8 Nm, breakdown slip 12.4 %, the wheel already running.",
+            "reads": "For the motor with 1450 turns a minute, the Rostock exercise gives 3.3 % of rated slip and 12.4 % of breakdown slip.",
+            "why": "Checks where the wheel settles under load. By hand: 0.124 · (2 − √3) = 3.32 %. The exercise rounds to one place."
+          },
+          "start": {
+            "title": "At rest: 32.29 Nm",
+            "setting": "Three coils, a load of 33 Nm, breakdown torque 131.8 Nm, breakdown slip 12.4 %, from rest. This load is just too great: the wheel stays where it is.",
+            "reads": "At rest the slip is 1. For that the Rostock exercise gives a starting torque of 32.29 Nm.",
+            "why": "Checks the curve at its beginning. By hand 32.19 Nm, because the breakdown slip is rounded to 12.4 % here."
+          },
+          "curve": {
+            "title": "A point of the curve: 146.4 Nm",
+            "setting": "Three coils, breakdown torque 182.6 Nm, breakdown slip 10 %; reckoned at a slip of 20 %, 2400 turns a minute. “Set it up” sets the motor and a load of 60 Nm.",
+            "reads": "The Darmstadt solution gives a table of the curve for this motor; at 20 % of slip it has 146.4 Nm.",
+            "why": "Checks the curve beyond its peak. By hand 2 · 182.6/2.5 = 146.1 Nm; the solution reckoned with a rounded 183 Nm."
+          },
+          "one": {
+            "title": "One coil alone: 12.7 Nm at most",
+            "setting": "One coil, a load of 12 Nm, breakdown torque with three coils 131.8 Nm, breakdown slip 12.4 %, the wheel already running.",
+            "reads": "Of two half fields one pulls along and the other brakes. What is left is the difference.",
+            "why": "Checks the reckoning with two opposite fields. By hand 14.64 · (1 − 0.132) = 12.72 Nm.",
+            "step": "Each half field has a third of the strength that three coils reach together, and the torque grows with the square of the field: a ninth. If the wheel’s slip against the one is s, against the other it is 2 − s."
+          },
+          "run_up": {
+            "title": "The run-up without a load: 0.262 s",
+            "setting": "Three coils, no load, breakdown torque 131.8 Nm, breakdown slip 12.4 %, from rest to a slip of 5 %.",
+            "reads": "Without a load all of the torque speeds the wheel up. The time to 95 % of the field’s speed can then be worked out by hand.",
+            "why": "Checks the running calculation over the whole run-up. With our moment of inertia it is 0.262 s.",
+            "step": "Without a load, J·ω₀ times the slip’s decrease per second equals the torque. Divide by Kloss’s formula and add up from slip 1 to 0.05: one part gives a square, the other a logarithm."
+          }
+        }
+      },
+      "symbols": {
+        "rotor_B": "field of all coils together",
+        "rotor_Bhat": "largest field of a single coil",
+        "rotor_s": "slip: the share by which the wheel is slower than the field",
+        "rotor_sk": "breakdown slip: the slip at the strongest pull",
+        "rotor_Mk": "breakdown torque: the greatest torque",
+        "rotor_M": "torque of the motor",
+        "rotor_J": "moment of inertia of the wheel, 0.05",
+        "rotor_MN": "rated load as a torque, half the breakdown torque",
+        "rotor_MA": "torque at rest",
+        "rotor_t": "time for the run-up",
+        "rotor_omega0": "angular velocity of the field",
+        "rotor_s1": "slip at the end of the run-up, 0.05"
+      }
+    }
+  }
+}

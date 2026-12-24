@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "packing": {
+      "at": {
+        "tray": "Between two panes lie many balls of the same size in a single layer. Shaking throws them about. When they come to rest, many of them lie in rows again.",
+        "play": "Shake the balls here. Let the shaking stop suddenly once, and fade slowly another time. When do more balls have six neighbours?",
+        "metal": "In a piece of copper the atoms are ordered in much the same way, only in very many layers on top of each other. There, too, are grains, boundaries between them and empty places."
+      },
+      "view_tray": "The tray from the front: balls with six neighbours coloured by the direction of their rows, the others inside grey",
+      "view_order": "The share of balls with six neighbours over how long the shaking fades",
+      "view_stacks": "The same balls stacked twice: straight on top of each other and in the hollows",
+      "legend": {
+        "six": "six neighbours",
+        "other": "not six",
+        "edge": "at the edge"
+      },
+      "chart": {
+        "axis_share": "with six neighbours (%)",
+        "axis_fade": "fading (s)",
+        "caption": "Dots: twenty attempts of the model each at strength 2; the line joins their means. Rings: your own attempts, the last one filled."
+      },
+      "stacks": {
+        "squares": "on top",
+        "rows": "in the hollows",
+        "share": "{{share}} % covered",
+        "caption": "Forty-eight equal balls, stacked twice. On the left the height in ball widths, below the share of the area that the pattern covers if it goes on for ever."
+      },
+      "play": {
+        "title": "Shake and let come to rest",
+        "hint": "The tray is shaken at full strength for a second, then the shaking fades. You set how slowly. A click on a ball takes it out.",
+        "shake": "Shake",
+        "stop": "Stop at once",
+        "take": "Take one out",
+        "lay": "Lay by hand:",
+        "squares": "On top",
+        "rows": "In the hollows",
+        "fade": "Fading",
+        "fade_hint": "How long the shaking takes to die down. At 0 s it stops at a stroke.",
+        "strength": "Strength A",
+        "strength_hint": "In ball widths: so high above the floor a single ball would be on average.",
+        "caption": "The same colour means that the rows run alike. Grey are balls inside that do not have exactly six neighbours. At the edge there is no room for six.",
+        "six_tile": "With six neighbours",
+        "grain_tile": "Largest grain",
+        "grain_note": "balls of one direction",
+        "covered_tile": "Covered inside",
+        "balls_tile": "Balls",
+        "status": {
+          "hard": "The tray is being shaken at full strength.",
+          "fade": "The shaking is fading.",
+          "rest": "The balls are coming to rest.",
+          "some": "{{six}} of {{inner}} balls inside have six neighbours, that is {{share}} %.",
+          "all": "Every one of the {{inner}} balls inside has six neighbours.",
+          "none": "None of the {{inner}} balls inside has six neighbours."
+        }
+      },
+      "sweet": {
+        "trick": "Nothing pulls the balls together, and none of them knows the pattern. Each only falls to a lower place if one is free. A ball lies low in the hollow between two others. If all of them lie in hollows, each one inside has six neighbours: that is the pattern. Equal circles cannot be laid more closely in the plane.",
+        "slow": "The shaking lifts balls out of poor places again. If it fades slowly, one single large grain mostly grows in the model. If it stops suddenly, several pieces of the pattern remain, each turned differently, and the balls between them no longer find a good place. That is how cracks arise.",
+        "gap": "Lay the balls in the hollows, take one out and shake at strength 0.5: in the model a ball from above soon drops into the hole, and is now missing further up."
+      },
+      "model": {
+        "intro": "Seen from the front each ball is a circle. In the pattern a hexagon belongs to each circle, and the hexagons fill the plane with nothing left over.",
+        "rows": "The circle fills 90.7 % of its hexagon. Axel Thue published a proof in 1890 that nothing is denser; the first rigorous one is credited to László Fejes Tóth, 1942.",
+        "squares": "Straight on top of each other it would be only 78.5 %. In the model such squares break up even under weak shaking.",
+        "psi": "This is how the page reads the direction of the rows. From a ball each neighbour stands at an angle θ. In an undisturbed pattern the six angles are 60° apart; multiplied by six they all point the same way. That direction gives the ball its colour.",
+        "grains": "Neighbours with nearly the same direction form a grain. At the boundaries between grains the rows do not fit together. In 1947 Lawrence Bragg and John Nye presented rafts of soap bubbles, which show grains, boundaries and gaps as well, as a picture of the atoms in a metal.",
+        "space": "In space such layers lie on each other, each in the hollows of the one below. Each ball then touches twelve others: six in its own layer, three above and three below. Reckoned here is a cube to which four balls belong.",
+        "kepler": "Johannes Kepler supposed in 1611 that nothing in space is denser. Thomas Hales announced a proof in 1998; in 2014 one that computer programs had checked step by step was finished too. Left to themselves balls in space do not get so far: packed at random they fill about 64 % at most.",
+        "density": "Copper and gold are built like this. The cube’s side a is measured with X-rays. With the mass m of an atom the metal’s density follows from it.",
+        "metals": "Copper has a = 361.5 pm; that gives 8.93 g/cm³, and NIST’s table states 8.96. Gold has a = 407.9 pm; that gives 19.28, and the table states 19.32. A picometre (pm) is a billionth of a millimetre.",
+        "atoms": "But atoms are not hard balls: they attract each other, and they vibrate. Nor does every metal pack them so closely. In iron at room temperature, reckoned as balls, they fill only 68 %."
+      },
+      "computed": {
+        "rule": "The model follows no flights and no knocks; it draws places by lot. In each round every ball tries a small random step. If the new place is taken, it stays where it is. Down and sideways it may always go, up only with a probability:",
+        "chance": "The higher the step and the weaker the shaking, the more rarely it succeeds. Without shaking nothing goes up any more.",
+        "history": "This rule appeared in 1953, by Nicholas Metropolis, Arianna and Marshall Rosenbluth, Augusta and Edward Teller, and right away for hard discs in a plane. Their computer at Los Alamos took about three minutes a round for 224 discs. This page does 3000 rounds a second with 195 balls, if your device keeps up.",
+        "steps": "An attempt has 3000 rounds at full strength; then the strength falls evenly to naught, and 1500 rounds without shaking follow. Neighbours are balls whose centres are less than 1.35 ball widths apart. Balls at the edge and on top are not counted.",
+        "table": "In twenty attempts each at strength 2, begun from balls laid on top of each other, on average 38, 61, 72, 78 and 84 % of the balls inside had six neighbours, with 0, 1, 2, 4 and 8 s of fading. Single attempts differ widely from that: at 4 s it was 54 to 87 %.",
+        "left_out": "Friction, rolling and bouncing are missing, and the seconds are the picture’s, not a real tray’s. For hard discs that lose no energy this rule gives the same as following every knock (Michael Engel and others, 2013).",
+        "steel": "Real balls lose energy at each knock. In 2006 Pedro Reis, Rohit Ingale and Mark Shattuck shook steel balls of 1.19 mm on a level plate. Once the balls covered more than 71.9 % of the area they ordered in hexagons, nearly as computed hard discs do. A tipped tray like this one they did not test."
+      },
+      "symbols": {
+        "eta": "share of the area covered",
+        "d": "diameter of a ball",
+        "psi": "direction of the rows round a ball, as a pointer",
+        "n": "number of neighbours",
+        "theta": "angle at which a neighbour stands",
+        "i": "imaginary unit, here the sign for a turn",
+        "eta3": "share of the space filled",
+        "r": "radius of a ball",
+        "rho": "density of the metal",
+        "m": "mass of an atom",
+        "a": "side of the cube with four atoms",
+        "P": "probability that the step succeeds",
+        "h": "height of the step, in ball widths",
+        "A": "strength of the shaking, in ball widths"
+      }
+    },
+    "checks": {
+      "cases": {
+        "packing": {
+          "rows": {
+            "title": "Laid in the hollows: 90.7 % covered",
+            "setting": "All 195 balls lie in rows, each in the hollow between two. Compared is the share covered inside.",
+            "reads": "So much of the plane equal circles cover in the densest arrangement.",
+            "why": "Checks how the page measures the share covered. It gives 90.5 %: its window is not exactly a whole number of rows high. 0.5 % is allowed."
+          },
+          "squares": {
+            "title": "Straight on top: 78.5 % covered",
+            "setting": "All 195 balls lie straight on top of each other. Compared is the share covered inside.",
+            "reads": "To each circle belongs a square as wide as itself.",
+            "why": "Checks the same measurement on the looser arrangement. Here each ball has only four neighbours. 0.2 % is allowed.",
+            "step": "The circle has the area π·(d/2)², its square d². The squares fill the plane, so the share is the same everywhere."
+          },
+          "gap": {
+            "title": "One ball missing: six others notice",
+            "setting": "The balls lie in the hollows, one in the middle is taken out. Counted is how many others no longer have six neighbours for it.",
+            "reads": "Round each place lie six others.",
+            "why": "Checks how the page counts neighbours. In a metal such an empty place is called a vacancy.",
+            "step": "In rows each ball inside has six neighbours. Being neighbours goes both ways: if the ball is missing, it is missing to just these six."
+          },
+          "space": {
+            "title": "Kepler’s conjecture: 74.05 % of space",
+            "setting": "Four balls in a cube whose face diagonal is four radii long. The tray does not show it.",
+            "reads": "Equal balls cannot be packed in space more densely than this.",
+            "why": "Checks the cube that the metals’ density is reckoned with, too, against the number in the literature."
+          },
+          "copper": {
+            "title": "Copper: 8.96 g/cm³ in the table",
+            "setting": "Four copper atoms in a cube with a side of 361.5 pm. The tray does not show it.",
+            "reads": "Four atomic masses, divided by the volume of the cube.",
+            "why": "Checks that in copper four atoms really belong to such a cube. The reckoning gives 8.93, 0.3 % less. 0.5 % is allowed."
+          },
+          "alone": {
+            "title": "One ball alone: as high on average as the strength",
+            "setting": "A single ball, shaken at strength 0.5, over 200,000 rounds. The tray does not show it.",
+            "reads": "The rule visits each height h as often as e to the power −h/A says. The mean of that is A.",
+            "why": "Checks the rule of the shaking and the chance behind it. 5 % is allowed, for every random sequence gives a slightly different mean.",
+            "step": "For one ball alone the energy is only its height, and A stands in the place of kT. The tray, with 13 ball widths of room, is so high that the lid makes no difference."
+          }
+        }
+      },
+      "symbols": {
+        "packing_eta": "share of the area covered",
+        "packing_d": "diameter of a ball",
+        "packing_eta3": "share of the space filled",
+        "packing_rho": "density of the metal",
+        "packing_m": "mass of an atom",
+        "packing_a": "side of the cube with four atoms",
+        "packing_A": "strength of the shaking, in ball widths",
+        "packing_N": "number of balls that miss a neighbour for it",
+        "packing_hmean": "mean height above the floor, in ball widths"
+      }
+    }
+  }
+}

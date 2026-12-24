@@ -1,0 +1,191 @@
+{
+  "experiments": {
+    "vacuum": {
+      "at": {
+        "jar": "An electric bell rings under a glass jar, clearly heard. A pump draws the air out, and the ringing grows fainter and fainter until it can hardly be heard – while the hammer is still seen striking the gong. Let the air back in, and it is loud again.",
+        "boyle": "Around 1660 Robert Boyle hung a watch on a thread in his glass receiver. Pumped out, no one could hear it tick any more, not even with an ear to the glass, and yet its second hand kept moving. A bell held by a stick pressed against the glass, by contrast, hardly sounded quieter.",
+        "here": "Here you pump yourself, choose what the bell stands on, and see how far off it can still be heard."
+      },
+      "view_scene": "The glass jar in section, with the bell on its mount, the air and the sound",
+      "view_chart": "How loud the bell is outside, over the pressure in the jar",
+      "view_trick": "What the bell sends into the air, what the glass passes on and the air's own loss, over the pressure",
+      "scene": {
+        "pressure": "Pressure",
+        "heard": "heard up to",
+        "pump": "Pump"
+      },
+      "play": {
+        "title": "Pump out and listen",
+        "hint": "Run the pump: the bell grows quieter, the hammer goes on striking. Choose what it stands on, or set the pressure directly. Let the air back in, and it is loud again.",
+        "vent": "Let air in",
+        "mount": "The bell stands",
+        "mount_foam": "on foam",
+        "mount_stick": "on a stick at the glass",
+        "pressure": "Air in the jar",
+        "pressure_hint": "The pressure still left in the jar, from full air (101,325 Pa) down to 0.1 Pa. The marks: a tenth and a hundredth of full air.",
+        "sound_hint": "A 2 kHz tone, as loud as the bell can still be heard outside.",
+        "caption": "The glass jar in section, much simplified: the bell with its hammer on its mount, the air left as dots (one for each ninetieth of full air), the sound inside and outside drawn as strong as it is.",
+        "level": "Against full air",
+        "heard": "Heard up to",
+        "air": "Through the air",
+        "mount_tile": "Through the mount",
+        "impedance": "Air's impedance",
+        "speed": "Speed of sound",
+        "glass": "The glass holds back",
+        "loss": "Loss in the air",
+        "free_path": "Mean free path",
+        "crossing": "Mount carries more below",
+        "status": {
+          "full": "Full air: the bell can be heard up to {{r}} away.",
+          "pumped": "{{p}} left: {{db}} dB quieter than in full air, heard up to {{r}}.",
+          "floor": "{{p}} left: the mount now carries more sound outside than the air – the bell will not get much quieter than {{db}} dB. Heard up to {{r}}.",
+          "rarefied": "Below {{pc}} the air is no longer a continuous gas for this tone; there the page draws the path through the air dashed."
+        }
+      },
+      "chart": {
+        "caption": "How loud the bell is outside, against full air, over the pressure in the jar, pumped out from left to right: through the air alone (thin), through the mount alone (dashed) and both together (thick); grey where the air is no longer a continuous gas. The dot is the pressure now.",
+        "axis_pressure": "Pressure in Pa",
+        "axis_level": "Level in dB",
+        "air_line": "Air",
+        "mount_line": "Mount",
+        "rarefied": "no continuum"
+      },
+      "trick": {
+        "caption": "What pumping out costs: what the bell sends into the air (10 dB for each tenth), what the glass passes of it outside (10 dB more), the air's own loss, and all together; grey where the air is no longer a continuous gas.",
+        "bell": "bell → air",
+        "glass": "air → glass → outside",
+        "loss": "loss",
+        "both": "together"
+      },
+      "model": {
+        "intro": "Pumping makes the air thinner but not slower: pressure and density fall together, and the speed of sound depends only on their ratio. What falls is the air's impedance: how hard it pushes back when it is pushed.",
+        "air": "The air's density falls with the pressure, its speed of sound does not. Their product, the impedance, therefore falls as the pressure.",
+        "air_numbers": "In full air at 20 °C that is 1.204 kg/m³ and 343.2 m/s, an impedance of 413 Pa·s/m; at a tenth of the air 41.3 Pa·s/m, at the same 343.2 m/s.",
+        "bell": "The bell: its metal vibrates as the hammer strikes it, whatever air surrounds it. Moving with velocity v, it pushes on the air with z·v and sends the power A·z·v² into it: the share z/z₀ of what it sends into full air.",
+        "glass": "The glass, a thin wall between the thin air inside and the full air outside, passes the share τ of the sound that meets it (derived from Tiwari's transmission through three media, for a thin wall). As ω·M is much larger than z₀, τ too falls as z.",
+        "glass_numbers": "6 mm of glass weigh 15.1 kg/m²; at the bell's 2 kHz, ω·M is 230 times 2·z₀. Met at right angles, the glass holds back 47.2 dB in full air, 57.2 dB at a tenth of the air. Hauksbee found as early as 1705 that the glass between bell and ear was a great obstruction to the sound.",
+        "together": "Both together: what arrives outside falls as the square of the pressure, 20 dB for each tenth; on top comes the air's own loss.",
+        "together_numbers": "A tenth of the air: 20.0 dB quieter; a hundredth: 40.0 dB. A bell heard up to 27.4 m away in full air is heard only up to 2.7 m at a tenth of the air.",
+        "hauksbee": "In 1705 Francis Hauksbee did the reverse and forced air into a brass vessel with a bell inside: with no air added it was heard 30 yards off in the open field, with twice the air 60, with three times 90 yards. The sound pressure outside grows as the air inside and falls with distance as 1/r: the same law, read from the other side.",
+        "loss": "The air also damps the sound itself, by internal friction and heat conduction, the more so the thinner it is. ISO 9613-1 gives a part for it that grows with f² and falls with the pressure; the page takes it over the 10 cm from the bell to the glass.",
+        "loss_numbers": "In full air that is 0.00006 dB, at 100 Pa 0.06 dB, at 10 Pa 0.65 dB. The standard vouches for its formula up to 10 Hz/Pa, so for the bell down to 200 Pa; below that it is a continuous gas's loss, carried on.",
+        "rarefied": "When is the air no longer a continuous gas? When the molecules fly so far between two collisions that the tone hardly carries them along. Fischer and Marques measure this by the rarefaction parameter R: for large R the continuous gas's calculation agrees with Greenspan's measurements, between R = 1 and 10 it damps about 23 % too much, below that it holds only roughly.",
+        "rarefied_numbers": "For the bell's 2 kHz tone, R = 10 at 2.3 Pa. The mean free path is then 2.9 mm, the wavelength 17.2 cm, 59 times as long; in full air it is 65 nm, at a ten-thousandth of the air 0.65 mm. Below that the page draws the path through the air dashed.",
+        "mount": "The mount: what the bell passes through it to the glass and the base does not depend on the air inside. A stiff stick passes everything. On soft foam the bell is a mass on a spring: far above its natural frequency it passes only the share α₄ of its shaking.",
+        "mount_numbers": "For the stick the page assumes it carries as much outside as the full air, as with Boyle's bell, which hardly grew quieter when pumped out: the bell grows only 3.0 dB quieter and is heard up to 19.4 m. The foam, assumed with a natural frequency of 25 Hz and damping 0.1, passes 0.0025 at 2 kHz, 52.0 dB below full air: below 255 Pa it carries more than the air, and the bell stays audible up to 6.9 cm."
+      },
+      "computed": {
+        "system": "The whole is a chain of shares, not a motion: what arrives outside is the sum of two paths, through the air and through the mount, both reckoned against full air and added as powers.",
+        "whole": "The level outside against full air: the path through the air and the one through the mount, added as powers, P_m = 1 for the stick and α₄² for the foam. How far off the bell is heard falls with the sound pressure, from Hauksbee's 30 yards in full air.",
+        "solved": "Nothing is simulated step by step: each pressure gives its numbers from closed formulas; where the mount carries more than the air the page finds by halving in the logarithm of the pressure. The page's pump lowers the pressure steadily in steps of ten; that is only the drawing, not a computed pump.",
+        "left_out": "Left out: the echoes in the jar – here the sound meets the glass once, and that the walls swallow more of it as the air thins is not computed; the glass as a flat wall met at right angles, without its own vibrations and without the base as a path of its own; the tone as a single frequency, without overtones and without the hammer's rattle; the cooling as the air is pumped out. Assumed are the bell's 2 kHz, its 10 cm to the glass, the 6 mm of glass, the foam and the stick. Hauksbee's “small shrill Sound” of the last remains is not explained by this model."
+      },
+      "sweet": {
+        "trick": "Thin air still carries sound well; the speed of sound does not depend on the pressure at all. But the bell can hardly push thin air, and thin air can hardly push the glass. So every tenth of the air costs 10 dB twice: once at the bell, once at the glass.",
+        "numbers": "With a tenth of the air the bell is 20 dB quieter, with a hundredth 40 dB. The air's own loss counts only at a few Pa: at 2.3 Pa, where the air is no longer a continuous gas for the bell's tone, it takes 2.8 dB over the 10 cm to the glass – while the two steps cost 93 dB there."
+      },
+      "symbols": {
+        "rho": "density of the air in the jar",
+        "p": "pressure in the jar",
+        "Rs": "specific gas constant of dry air",
+        "T": "temperature, 20 °C",
+        "c": "speed of sound",
+        "gamma": "ratio of the air's heat capacities, 7/5",
+        "z": "impedance of the air in the jar",
+        "pb": "sound pressure in front of the vibrating metal",
+        "v": "velocity of the vibrating metal",
+        "P": "power the bell sends into the air",
+        "A": "vibrating area of the bell",
+        "full": "the same in full air",
+        "tau": "share of the sound the glass passes outside",
+        "omega": "angular frequency of the tone, 2π·f",
+        "M": "mass of the glass per square metre",
+        "Lair": "level by the path through the air, against full air",
+        "tau0": "the glass's share in full air",
+        "alpha": "loss in the air, nepers per metre; α₀ in full air",
+        "d": "path from the bell to the glass, 10 cm",
+        "p0": "pressure of full air, 101,325 Pa",
+        "reference": "the standard's reference pressure and temperature, 101,325 Pa and 293.15 K",
+        "f": "frequency of the tone, 2 kHz",
+        "R": "rarefaction parameter",
+        "mu": "viscosity of the air",
+        "ell": "the molecules' mean free path",
+        "alpha4": "share of the shaking the mount passes on",
+        "D": "damping ratio of the mount",
+        "eta": "ratio of the tone's frequency to the natural frequency",
+        "fn": "natural frequency of the bell on its mount",
+        "L": "level outside against full air",
+        "Pm": "the mount's share, as power against full air",
+        "r": "how far off the bell is heard",
+        "r0": "how far in full air: 30 yards, 27.4 m"
+      }
+    },
+    "checks": {
+      "cases": {
+        "vacuum": {
+          "twenty_db": {
+            "title": "A tenth of the air: −20 dB",
+            "setting": "The page's bell, the jar pumped out to a tenth of the air, 10.13 kPa: the path through the air.",
+            "reads": "UCLA: the bell grows quieter because the impedance no longer matches between the air and the bell and between the air and the glass; the air's impedance is proportional to the square root of pressure times density. Wikipedia: at constant temperature the pressure has no effect on the speed of sound; the sound power through an area is P = A·p²/(ρc), the impedance z₀ = ρc. Tiwari: the transmission through three media.",
+            "why": "Checks how the page computes the path through the air: a tenth of the pressure is a tenth of the impedance, at the bell 10·lg 0.1 = −10 dB and at the glass another −10 dB, −20 dB in all. The page shows −20.0005 dB; the glass itself and the loss over 10 cm make up 0.0005 dB, a thousandth is allowed.",
+            "step": "No source states the 20 dB for each tenth. Vibrating with velocity v, the metal pushes with p = z·v and sends P = A·p²/z = A·z·v², so z/z₀ of what it sends into full air. By Tiwari's three media, for a thin wall, the glass passes τ = 4·z·z₀/((z + z₀)² + (ω·M)²), for ω·M ≫ z₀ again proportional to z. Together (z/z₀)², and z falls as the pressure."
+          },
+          "hauksbee": {
+            "title": "Hauksbee's bell: a third of the air, 10 yards",
+            "setting": "The page's bell on foam, the jar pumped out to a third of the air, 33.8 kPa: how far off it is heard.",
+            "reads": "Hauksbee 1705: with no air added the bell was just audible at 30 yards; with one more atmosphere as audible at 60 yards as it was before at 30, with a second heard at 90 yards. Wikipedia: the sound pressure of a spherical wave falls as 1/r.",
+            "why": "Checks the page's law against a measurement: with three times the air Hauksbee heard his bell three times as far, so with a third of the air a third as far: 30 yards · 30/90 = 10 yards = 9.144 m. The page hears the bell up to 9.144 m; the foam adds 0.0016 %. His distances come in steps of 30 yards; half a step at 90 yards is allowed, 17 %."
+          },
+          "glass": {
+            "title": "The glass in full air: 47.23 dB",
+            "setting": "The page's jar in full air: what 6 mm of glass hold back of the bell's tone, met at right angles.",
+            "reads": "Tiwari, lecture 35: for a thin wall between equal media the transmission loss is TL = 10·lg(1 + (M·ω/(2ρ₁c₁))²), M = ρ₂·l, the limp mass law. Hauksbee 1705: the glass between bell and ear was a great obstruction to its sound. Air at 20 °C: 1.2041 kg/m³ and 343.2 m/s; soda–lime container glass: 2.52 g/cm³.",
+            "why": "Checks the page's glass against the mass law by hand: M = 2520 kg/m³ · 6 mm = 15.12 kg/m², ω = 2π · 2000 Hz, M·ω/(2ρc) = 229.9, 10·lg(1 + 229.9²) = 47.23 dB. The air's rounded values make up 0.002 %, 0.01 % is allowed."
+          },
+          "free_path": {
+            "title": "Mean free path in full air: 65.3 nm",
+            "setting": "The page's jar in full air, 101.325 kPa and 20 °C: how far a molecule flies between two collisions.",
+            "reads": "Wikipedia: in air at ambient pressure it is 64 to 68 nm; from the viscosity ℓ = (μ/p)·√(π·R_s·T/2), with R_s = 287 J/(kg·K) for air. The air's viscosity is μ = 2.791·10⁻⁷·T^0.7355 Pa·s.",
+            "why": "Checks the page's mean free path against the source's table: the page computes 65.3 nm, the table gives 64 to 68 nm. It is compared with their middle, 66 nm; their span is allowed, 2 nm either way, 3.0 %."
+          },
+          "transition": {
+            "title": "Where the air stops being a continuum: 2.83 dB",
+            "setting": "The page's jar at 2.288 Pa, where R = p/(μ·ω) falls to 10 for the 2 kHz tone: the loss in the air over the 10 cm from the bell to the glass.",
+            "reads": "ISO 9613-1: α = 8.686·f²·[1.84·10⁻¹¹·(p_a/p_r)⁻¹·(T/T₀)^½ + …] dB/m, with p_r = 101.325 kPa and T₀ = 293.15 K; its accuracy holds up to 10 Hz/Pa. Fischer and Marques: R = p₀/(μ₀·ω) is the rarefaction parameter; between R = 1 and 10 the continuous gas's calculation damps about 23 % too much.",
+            "why": "Checks the page's loss at its edge by hand: μ = 18.21 µPa·s, p = 10·μ·2π·2000 Hz = 2.288 Pa, α = 1.84·10⁻¹¹ · (101,325/2.288) · 2000² = 3.26 Np/m, over 10 cm 8.686 · 0.326 = 2.83 dB. The standard uses 8.686, the page 20/ln 10; that makes 0.0013 %, 0.002 % is allowed. At 2000 Hz and 2.3 Pa the page is far beyond the standard's 10 Hz/Pa; by Fischer and Marques the calculation still holds there to about a quarter."
+          },
+          "pad": {
+            "title": "Foam: −52.02 dB",
+            "setting": "The page's bell on foam, the jar pumped out to 1 Pa: what still gets outside through the mount alone.",
+            "reads": "German Wikipedia: the magnification function of a single-mass oscillator under base excitation is α₄ = √((1 + 4D²η²)/((1 − η²)² + 4D²η²)), with the damping D and the ratio η of the exciting to the natural frequency. English Wikipedia: elastomer and cork pads have natural frequencies of 3 to 40 Hz.",
+            "why": "Checks the page's floor by hand: η = 2000/25 = 80, D = 0.1, α₄ = √(257/(6399² + 256)) = 0.002505, 20·lg α₄ = −52.02 dB. At 1 Pa the air carries 55 dB less than the foam; the deviation is 0.00002 %, 0.001 % is allowed."
+          }
+        }
+      },
+      "symbols": {
+        "vacuum_L": "level outside against full air",
+        "vacuum_z": "impedance of the air in the jar; z₀ in full air",
+        "vacuum_tau": "share the glass passes; τ₀ in full air",
+        "vacuum_p": "pressure in the jar",
+        "vacuum_p0": "pressure of full air",
+        "vacuum_r": "how far off the bell is heard",
+        "vacuum_r0": "how far in full air: Hauksbee's 30 yards",
+        "vacuum_TL": "what the glass holds back (transmission loss)",
+        "vacuum_M": "mass of the glass per square metre",
+        "vacuum_omega": "angular frequency of the tone",
+        "vacuum_rhoc": "impedance of full air",
+        "vacuum_ell": "mean free path",
+        "vacuum_mu": "viscosity of the air",
+        "vacuum_Rs": "specific gas constant of air",
+        "vacuum_T": "temperature",
+        "vacuum_dL": "loss on the way from the bell to the glass",
+        "vacuum_pr": "the standard's reference pressure, 101,325 Pa",
+        "vacuum_f": "frequency of the tone",
+        "vacuum_d": "path from the bell to the glass",
+        "vacuum_alpha4": "share of the shaking the foam passes on",
+        "vacuum_eta": "ratio of the tone's frequency to the natural frequency",
+        "vacuum_D": "damping ratio of the foam"
+      }
+    }
+  }
+}

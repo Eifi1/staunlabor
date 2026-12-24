@@ -1,0 +1,187 @@
+{
+  "experiments": {
+    "barcode": {
+      "at": {
+        "till": "Unter dem Strichcode einer Packung stehen Ziffern, meist dreizehn. Kann die Kasse die Striche nicht lesen, tippt jemand die Ziffern ab. Dabei passiert leicht ein Fehler. Die Kasse kann ihn bemerken, ohne das Produkt zu kennen.",
+        "page": "Hier machen Sie die Fehler selbst: Ändern Sie eine Ziffer, vertauschen Sie zwei Nachbarn, oder tippen Sie die Nummer einer Packung aus Ihrer Küche ein. Unter den Strichen steht, was die Kasse rechnet. Ihre Eingabe bleibt in Ihrem Browser.",
+        "history": "Der Strichcode auf unseren Packungen stammt vom amerikanischen UPC ab. Die erste Ware mit UPC, die eine Ladenkasse einlas, war eine Packung Kaugummi: am 26. Juni 1974 in Troy im US-Bundesstaat Ohio. Der UPC hat zwölf Ziffern, und auch dort passt die letzte auf."
+      },
+      "view_bars": "Strichcode mit seinen dreizehn Ziffern; darunter, wie oft jede zählt, und die Summe",
+      "view_steps": "Tabelle: um wie viel ein Fehler von 1 bis 9 die letzte Stelle der Summe verschiebt",
+      "view_pairs": "Tafel aller Paare von Ziffern; umrandet sind jene, deren Vertauschen die Regel nicht bemerkt",
+      "digit": "{{place}}. Ziffer: {{digit}}",
+      "sum_even": "Summe {{sum}} = {{tens}} · 10",
+      "sum_over": "Summe {{sum}} = {{tens}} · 10 + {{over}}",
+      "mend_one": "Jede dieser Ziffern, allein eingesetzt, liesse die Summe aufgehen:",
+      "mend_none": "Die Summe geht auf: Ein Fehler ist nicht zu sehen.",
+      "play": {
+        "title": "An der Kasse",
+        "hint": "Tippen Sie auf eine Ziffer, oder lassen Sie mit «Vertippen» den Zufall einen Fehler machen.",
+        "slip": "Vertippen",
+        "restart": "Wie gedruckt",
+        "number": "Nummer",
+        "numbers": {
+          "pen": "Stift",
+          "book": "Buch",
+          "ahv": "AHV-Nummer",
+          "own": "Eigene"
+        },
+        "captions": {
+          "pen": "Die Nummer eines Stifts.",
+          "book": "Die Nummer eines Buches, eine ISBN.",
+          "ahv": "Eine erfundene AHV-Nummer, hier als Strichcode gezeichnet.",
+          "own": "Ihre eigene Nummer."
+        },
+        "legend": "Gelb sind die Striche der zuletzt berührten Ziffern, rot die Ziffern, die von der gedruckten Nummer abweichen.",
+        "first": "Die erste Ziffer hat keine eigenen Striche. Sie steckt in der Wahl der Muster A und B in der linken Hälfte.",
+        "own": "Dreizehn Ziffern",
+        "own_hint": "Von einer Packung oder einem Buch. Hat eine Nummer nur zwölf Ziffern, setzen Sie eine 0 davor.",
+        "tap": "Antippen heisst",
+        "taps": {
+          "one": "Ziffer +1",
+          "swap": "Mit der rechten tauschen"
+        },
+        "mend": "Wo könnte der Fehler sein?",
+        "mend_note": "Zeigt für jede Stelle die Ziffer, mit der die Summe aufginge.",
+        "sum": "Summe",
+        "over": "Zu viel",
+        "over_note": "über dem Vielfachen von zehn darunter",
+        "last": "Passende letzte Ziffer",
+        "last_note": "zu den ersten zwölf",
+        "status": {
+          "missing": "So viele Ziffern fehlen noch: {{n}}.",
+          "twelve": "Zu diesen zwölf Ziffern gehört als dreizehnte: {{digit}}.",
+          "equal": "Die beiden Ziffern sind gleich. Vertauscht bleibt die Nummer, wie sie war.",
+          "fine": "Die Summe ist {{sum}}, ein Vielfaches von zehn. Die Kasse nimmt die Nummer an.",
+          "wrong": "Die Summe ist {{sum}}, kein Vielfaches von zehn. So kann die Nummer nicht stimmen.",
+          "caught": "Bemerkt! Die Summe ist {{sum}}, kein Vielfaches von zehn. Die Kasse weist die Nummer zurück.",
+          "missed": "Nicht bemerkt! Die Nummer ist falsch, aber die Summe ist {{sum}}, ein Vielfaches von zehn."
+        }
+      },
+      "rules": {
+        "title": "Was rutscht durch?",
+        "hint": "Wählen Sie eine Regel. Umrandet sind die Paare, deren Vertauschen sie nicht bemerkt.",
+        "rule": "Regel",
+        "names": {
+          "plain": "Einfache Summe",
+          "ean": "Strichcode",
+          "luhn": "Karten",
+          "isbn": "Alte ISBN",
+          "iban": "IBAN"
+        },
+        "left": "linke Ziffer",
+        "right": "rechte Ziffer",
+        "caption": "Alle Paare von Nachbarn. 16 heisst: links 1, rechts 6; vertauscht wird daraus 61. Blass sind Paare gleicher Ziffern.",
+        "text": {
+          "plain": "Zum Vergleich: Alle Ziffern werden einfach zusammengezählt, und die letzte ergänzt auf ein Vielfaches von zehn.",
+          "ean": "Die Ziffern zählen abwechselnd einmal und dreimal. Beim Stift ist die Summe {{sum}} = {{times}} · 10.",
+          "luhn": "Jede zweite Ziffer wird verdoppelt; wird daraus eine zweistellige Zahl, zählen deren Ziffern. Beispiel 17893729974: Summe {{sum}} = {{times}} · 10.",
+          "isbn": "Die zehn Stellen zählen 10-mal, 9-mal und so weiter bis einmal; geteilt wird durch elf. Beispiel 0-306-40615-2: Summe {{sum}} = {{times}} · 11.",
+          "iban": "Die ganze Nummer wird durch 97 geteilt. Beispiel GB82 WEST 1234 5698 7654 32: Es bleibt {{rest}}, wie es sein muss. Durchgegangen sind die Ziffern einer Schweizer IBAN."
+        },
+        "digit_tile": "Eine falsche Ziffer",
+        "digit_note": "davon bemerkt",
+        "swap_tile": "Vertauschte Nachbarn",
+        "swap_note": "davon bemerkt, gleiche nicht gezählt",
+        "two_tile": "Zwei falsche Ziffern",
+        "two_note": "davon bemerkt",
+        "random_tile": "Zufällige Nummern",
+        "random_note": "davon gehen durch"
+      },
+      "steps": {
+        "error": "Fehler; beim Vertauschen der Unterschied",
+        "count1": "zählt einmal",
+        "count3": "zählt dreimal",
+        "count2": "vertauscht",
+        "moved": "So weit rückt die letzte Stelle der Summe"
+      },
+      "sweet": {
+        "last": "Die letzte Ziffer sagt nichts über das Produkt. Sie ist so gewählt, dass eine Summe aufgeht: Die Ziffern zählen abwechselnd einmal und dreimal, und herauskommen muss ein Vielfaches von zehn. Kommt etwas anderes heraus, ist mindestens eine Ziffer falsch.",
+        "three": "Eine falsche Ziffer verschiebt die Summe um ihren Fehler oder um das Dreifache davon. Drei und zehn haben keinen gemeinsamen Teiler. Darum ist auch das Dreifache eines Fehlers von 1 bis 9 nie ein Vielfaches von zehn, und eine einzelne falsche Ziffer fällt immer auf. Mit dem Doppelten ginge das nicht: Ein Fehler von 5 bliebe unbemerkt, denn 2 · 5 = 10.",
+        "caption": "Bei 0 merkt die Kasse nichts. Das kommt nur einmal vor: wenn sich zwei vertauschte Nachbarn um 5 unterscheiden.",
+        "swap": "Warum zählt man nicht einfach alle Ziffern zusammen? Weil dann jedes Vertauschen unbemerkt bliebe: Die Summe wäre dieselbe. Mit einmal und dreimal verschiebt es sie um das Doppelte des Unterschieds der beiden Ziffern. So fallen 80 von 90 Paaren auf. Die anderen zehn unterscheiden sich um 5, wie 3 und 8 in der Nummer des Stifts.",
+        "where": "Die Kasse weiss so, dass etwas nicht stimmt, aber nicht, wo. An jeder der dreizehn Stellen gibt es genau eine andere Ziffer, mit der die Summe aufginge. Wie Prüfziffern auch die Stelle verraten, zeigt «Ein Fehler, der sich selbst verrät»."
+      },
+      "model": {
+        "intro": "Eine Artikelnummer (EAN, heute GTIN-13) hat dreizehn Ziffern. Zwölf stehen für das Produkt, die dreizehnte ist die Prüfziffer.",
+        "sum": "Die Ziffern zählen abwechselnd einmal und dreimal, die letzte einmal. Zusammen muss es ein Vielfaches von zehn geben. Beim Stift kommen die ersten zwölf auf 89, also ist die letzte Ziffer 1.",
+        "digit": "Eine Ziffer, die um d danebenliegt, verschiebt die Summe um d oder um 3d. Für ein d von 1 bis 9, nach oben oder nach unten, ist das nie ein Vielfaches von zehn.",
+        "swap": "Sind zwei Nachbarn a und b vertauscht, zählt die eine zweimal mehr und die andere zweimal weniger. Das gibt genau dann ein Vielfaches von zehn, wenn a und b gleich sind oder sich um 5 unterscheiden. Zwei Ziffern mit einer dritten dazwischen zählen gleich oft. Sind sie vertauscht, bemerkt es die Regel nie.",
+        "two": "Sind zwei beliebige Ziffern falsch, können sich die beiden Verschiebungen aufheben. Das geschieht bei einem von neun solchen Fehlern. Von ganz zufällig getippten Nummern geht eine von zehn durch.",
+        "often": "Die Regel zielt auf die häufigsten Fehler. Jacobus Verhoeff ordnete für seine Arbeit von 1969 mehr als 12 000 Fehler in sechsstelligen Nummern. Bei 79 % war eine einzige Ziffer falsch, bei 10 % waren zwei Nachbarn vertauscht.",
+        "bars": "Der Strichcode besteht aus 95 gleich breiten Streifen, dunkel oder hell. An den Enden und in der Mitte stehen feste Marken. Dazwischen gehören je sieben Streifen zu einer Ziffer: zwei dunkle Striche und zwei helle Lücken. In der linken Hälfte gibt es für jede Ziffer zwei Muster, A mit ungerade vielen dunklen Streifen und B mit gerade vielen. Rechts gilt ein drittes, C: das Muster A mit Hell und Dunkel vertauscht.",
+        "first": "Zwölf Ziffern haben so ihre eigenen Striche. Die erste steckt in der Wahl der Muster links: ABAABB steht für die 4 des Stifts. Bei einer 0 steht links überall A, wie im amerikanischen Strichcode mit zwölf Ziffern. Ganz links steht immer ein A, ganz rechts immer ein C. Daran erkennt das Lesegerät, ob es die Nummer verkehrt herum liest."
+      },
+      "computed": {
+        "all": "Die Seite schätzt die Anteile nicht. Sie geht für jede Regel an jeder Stelle alle Fehler durch: 90 Arten, eine Ziffer durch eine andere zu ersetzen, und 90 Arten, zwei ungleiche Nachbarn zu vertauschen. Die übrigen Ziffern sind dabei gleichgültig, denn es kommt nur darauf an, um wie viel sich die Summe verschiebt.",
+        "isbn": "Bücher hatten früher zehnstellige Nummern. Deren Stellen zählen 10-mal, 9-mal und so weiter, und die Summe muss ein Vielfaches von elf sein. Elf ist eine Primzahl, und keine zwei Stellen zählen gleich oft. Darum fällt jede einzelne falsche Ziffer auf und jedes Vertauschen zweier Ziffern. Der Preis: Die letzte Stelle muss manchmal zehn sein, und dann steht dort ein X.",
+        "iban": "Bei einer IBAN rücken die ersten vier Zeichen ans Ende, und Buchstaben werden zu Zahlen, A zu 10 bis Z zu 35. Die lange Zahl Z muss beim Teilen durch 97 den Rest 1 lassen. Auch 97 ist eine Primzahl. Von zufälligen Nummern geht nur etwa eine von 97 durch, dafür braucht es zwei Prüfziffern.",
+        "luhn": "Viele Kartennummern tragen die Prüfziffer von Hans Peter Luhn, einem Forscher bei IBM. Er verdoppelt jede zweite Ziffer und zählt von 14 die 1 und die 4. So fällt auch ein Fehler von 5 auf, und von den vertauschten Nachbarn bleiben nur 09 und 90 unbemerkt.",
+        "left_out": "Weggelassen sind fehlende und überzählige Ziffern; sie verraten sich durch die Länge. Ein Lesegerät prüft ausserdem, ob die Striche selbst zu einem Muster passen. Und eine Summe, die aufgeht, sagt nur, dass die Nummer richtig gebildet ist: nicht, dass es sie gibt, und nicht, dass sie auf der richtigen Packung steht."
+      },
+      "symbols": {
+        "S": "Summe, die die Kasse bildet",
+        "x": "die dreizehn Ziffern von links nach rechts",
+        "k": "eine ganze Zahl",
+        "dS": "so viel verschiebt der Fehler die Summe",
+        "w": "wie oft die Ziffer zählt",
+        "d": "um so viel liegt die Ziffer daneben",
+        "ab": "die beiden vertauschten Ziffern",
+        "x10": "die zehn Stellen von links nach rechts; X steht für 10",
+        "Z": "die Zahl, die aus der umgestellten IBAN entsteht"
+      }
+    },
+    "checks": {
+      "cases": {
+        "barcode": {
+          "pen": {
+            "title": "Neunundachtzig fehlt eins",
+            "setting": "Der Stift, wie gedruckt.",
+            "reads": "Die ersten zwölf Ziffern 4 0 0 6 3 8 1 3 3 3 9 3, abwechselnd einmal und dreimal gezählt, geben 89. Bis 90 fehlt 1, und das ist die letzte Ziffer.",
+            "why": "Prüft, ob die Seite die richtigen Ziffern dreifach zählt. Sie zeigt die Summe mit der letzten Ziffer: 90."
+          },
+          "swap": {
+            "title": "Ein Fehler, den die Kasse nicht sieht",
+            "setting": "Das Buch, die 6 und die 1 vertauscht.",
+            "reads": "Richtig zählen 6 und 1 zusammen 3 · 6 + 1 = 19, vertauscht 3 · 1 + 6 = 9. Die Summe fällt um 10, von 100 auf 90, und geht wieder auf.",
+            "why": "Prüft die Lücke der Regel: zwei Nachbarn, die sich um 5 unterscheiden."
+          },
+          "missed": {
+            "title": "Zehn von neunzig",
+            "setting": "Die Regel des Strichcodes.",
+            "reads": "Von den 100 Paaren haben 10 gleiche Ziffern. Von den übrigen 90 unterscheiden sich 10 um 5. Unbemerkt bleibt also jedes neunte Paar, 11.1 %.",
+            "why": "Prüft das Durchgehen aller Paare. Die Seite zeigt den bemerkten Teil: 88.9 %."
+          },
+          "isbn": {
+            "title": "Zwölf mal elf",
+            "setting": "Die Regel der alten ISBN mit ihrem Beispiel 0-306-40615-2.",
+            "reads": "Die Ziffern 0 3 0 6 4 0 6 1 5 2 zählen 10-, 9-, 8-mal und so weiter bis einmal: 0 + 27 + 0 + 42 + 24 + 0 + 24 + 3 + 10 + 2 = 132 = 12 · 11.",
+            "why": "Prüft die Gewichte der zehnstelligen Buchnummer an einem veröffentlichten Beispiel."
+          },
+          "iban": {
+            "title": "Es bleibt eins",
+            "setting": "Die Regel der IBAN mit ihrem Beispiel GB82 WEST 1234 5698 7654 32.",
+            "reads": "Aus der IBAN wird 3214282912345698765432161182. Stückweise durch 97 geteilt bleiben 70, dann 29, dann 24 und am Ende 1.",
+            "why": "Prüft das Umstellen, die Zahlen für die Buchstaben und das Teilen an einem veröffentlichten Beispiel mit erfundenem Konto."
+          },
+          "ahv": {
+            "title": "Die Prüfziffer der AHV-Nummer",
+            "setting": "Die erfundene AHV-Nummer: 756, dann 1 bis 9.",
+            "reads": "7 + 15 + 6 + 3 + 2 + 9 + 4 + 15 + 6 + 21 + 8 + 27 = 123. Bis 130 fehlen 7, also endet die Nummer mit 7.",
+            "why": "Prüft, ob dieselbe Regel auch für die Schweizer Versichertennummer aufgeht.",
+            "step": "Die Quelle sagt, dass die AHV-Nummer ein gültiger EAN-13-Code ist, und rechnet kein Beispiel vor. Die Ziffern 1 bis 9 sind frei gewählt, die Rechnung ist die des Strichcodes."
+          }
+        }
+      },
+      "symbols": {
+        "barcode_S12": "Summe der ersten zwölf Ziffern, einmal und dreimal gezählt",
+        "barcode_dS": "so viel verschiebt das Vertauschen die Summe",
+        "barcode_q": "Anteil der vertauschten Paare, die unbemerkt bleiben",
+        "barcode_S10": "Summe der zehn gewichteten Stellen",
+        "barcode_r": "Rest beim Teilen durch 97",
+        "barcode_Z": "die Zahl, die aus der umgestellten IBAN entsteht",
+        "barcode_p": "letzte Ziffer der Nummer"
+      }
+    }
+  }
+}

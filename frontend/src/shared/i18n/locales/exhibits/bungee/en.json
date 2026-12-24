@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "bungee": {
+      "at": {
+        "bridge": "A bridge over a river. A rope of rubber cords is tied to the railing and to a jumper's feet; until the jumper has fallen as far as it is long, it hangs in a loop beside them.",
+        "jump": "The jumper lets go. First they fall freely, then the rope goes taut, stretches, brakes them and throws them back up, less each time, until they hang still.",
+        "question": "Choose the jumper, the rope's length, its cords and the bridge's height, and let them jump: how far down, is the bridge high enough, how hard does the rope pull? And at first, do they really fall only as fast as a stone?"
+      },
+      "view_scene": "The bridge from the side with the rope and the jumper, beside it the speed and the rope's pull over time",
+      "view_fall": "The jumper's acceleration while the rope is slack, over the depth",
+      "view_trick": "The pull at the lowest point over the length the rope is stretched to",
+      "scene": {
+        "rope": "rope's length",
+        "lowest": "lowest point",
+        "stone": "stone",
+        "depth": "depth below the bridge (m)"
+      },
+      "chart": {
+        "axis_t": "time (s)",
+        "speed": "speed (m/s), down",
+        "pull": "pull (weights)"
+      },
+      "fall": {
+        "axis_y": "depth, share of the rope's length",
+        "axis_a": "acceleration (g)",
+        "end": "{{g}} g at the rope's end",
+        "heavy": "rope as heavy as the jumper",
+        "caption": "The jumper's acceleration in g while the rope is slack, over their depth down to the rope's length (Heck and colleagues, equations 7 and 10): solid this jump, dashed the same cords cut so long that the rope weighs as much as the jumper. Without the rope's mass it would be 1 g throughout, a stone's free fall."
+      },
+      "trick": {
+        "axis_s": "rope at the lowest point, share of its length",
+        "axis_n": "pull in body weights",
+        "mit": "MIT, 200 lb: {{n}}",
+        "riffi": "record cord: {{n}}",
+        "now": "this jump: {{n}}",
+        "caption": "The rope's pull at the lowest point in body weights over the length it is stretched to: 2·(L + x)/x for a rope without mass of its own. With its rope's mass this jump lies a little above. With them MIT's example, 200 lb on four cords, and the record cord from Wikipedia, 249.9 m stretched to 610 m."
+      },
+      "play": {
+        "title": "Jump",
+        "hint": "Start the jump, in slow motion if you like. Every change puts the jumper back on the bridge.",
+        "jumper": "Jumper",
+        "jumper_hint": "Their mass. A heavier jumper falls further, but less than in proportion, and feels a gentler jerk: 100 kg reach 43.2 m and feel 3.79 times their weight. The mark: 75 kg.",
+        "rope": "Rope's length",
+        "rope_hint": "Unstretched. The same cords cut longer fall further but pull almost as hard: 10 m with 4.15 times the weight, 40 m with 4.27 times. The mark: 20 m.",
+        "cords": "Rubber cords",
+        "cords_hint": "Cords to the US military standard, each 800 N times its length and 0.208 kg a metre: more cords, stiffer and heavier. A single cord holds 75 kg with 2.79 times the weight, but only at 71.3 m. The mark: 4.",
+        "height": "Bridge's height",
+        "height_hint": "Above the water; the rope must be much shorter. The mark: 50 m, as in MIT's example.",
+        "mass": "Rope's mass",
+        "mass_on": "counted",
+        "mass_off": "left out",
+        "caption": "Left, the bridge from the side with the depth in metres, the water below, the rope in a loop while slack and straight once it pulls, its length and the lowest point dashed; while the rope is slack a stone falls alongside. Right, the speed (down positive) and the rope's pull in body weights over the first 30 s.",
+        "lowest_tile": "Lowest point",
+        "clear_tile": "Left to the water",
+        "pull_tile": "Greatest pull",
+        "weights_tile": "In body weights",
+        "end_tile": "At the rope's end",
+        "earlier_tile": "Earlier than a stone",
+        "mass_tile": "Rope's mass",
+        "rebound_tile": "First rebound to",
+        "hang_tile": "Hangs at last at",
+        "status": {
+          "water": "Too long: the jumper would go down to {{lowest}} m and dive {{depth}} m into the water. Shorten the rope, or take more cords.",
+          "ready": "Ready: {{kg}} kg on {{cords}} cords of {{rope}} m ({{mass}} kg of rope), {{height}} m above the water.",
+          "falling": "The rope still hangs slack, and the jumper falls at {{g}} g: faster than a stone, for the falling rope pulls them along.",
+          "free": "The rope still hangs slack. Without its mass the jumper falls freely like a stone, at 1 g.",
+          "stretching": "The rope is taut and stretches: it pulls with {{n}} times the weight.",
+          "bouncing": "It throws the jumper back. The lowest point was {{lowest}} m, the pull there {{pull}} times the weight; every rebound is lower.",
+          "hanging": "They hang still at {{hang}} m."
+        }
+      },
+      "model": {
+        "intro": "The model follows the jumper in three parts: they fall while the rope is slack; the straight rope stretches like a spring that only pulls; and it throws them back, the rubber losing some energy each time.",
+        "cords": "The rope is twisted from n cords of US military shock cord (MIL-C-5651D). A cord's spring constant times its length, kL, is 800 to 1500 N (MIT's example takes 800 N), and it weighs 14 lb per 100 ft. So the rope pulls as a spring k and weighs m: a longer one of the same cords is softer and heavier.",
+        "cords_numbers": "Four cords of 20 m: k = 160 N/m, 3.2 kN stretch the rope to twice its length, and it weighs 16.7 kg, μ = 0.222 for a jumper of 75 kg.",
+        "fall": "While the rope is slack it hangs in a loop: one side hangs still from the bridge down to the bend, the other falls with the jumper, and its links come to rest in the bend, which sinks at half the speed. Heck, Uylings and Kędzierska (2010) reckon so: the jumper speeds up faster than g, the more so the heavier the rope and the further they have fallen.",
+        "speed": "Solved, this gives their speed at every depth. At the rope's end they also have the energy the rope lost in falling, m·g·L/4, and fall at a(L).",
+        "speed_numbers": "For this page's jump 1.117 g at the rope's end: the jumper gets there after 2.002 s, 17.5 ms before a stone, at 20.3 m/s instead of 19.8. With a rope as heavy as the jumper it is 1.625 g; the students' wooden block on a chain 5.44 times as heavy fell at 7.42 g at the end.",
+        "energy": "Once the rope is taut it stretches by x until the jumper stops. Without air and without losses on the way down the whole height of the fall is then in the rope's stretch: the jumper's, L + x, and the rope's own.",
+        "energy_numbers": "For this page's jump x = 19.3 m: the lowest point is 39.3 m below the bridge, the rope stretched to 196 % of its length, and 10.7 m are left to the water. Without the rope's mass it would be 38.9 m. A jumper of 100 kg reaches 43.2 m: a third heavier, but only 1.21 times the stretch.",
+        "pull": "There the rope pulls with k·x. Divided by M·g, only how far it is stretched is left: how hard the jerk is, the stretch alone shows.",
+        "pull_numbers": "Here 3.08 kN, 4.19 times the jumper's weight. Less was measured: at the hips of ten jumpers 2.7 g on average, 3.0 g at most (Fehren, Stallkamp and Nicol, 1998), on ropes unknown; the model loses nothing on the way down.",
+        "hang": "In the end the jumper hangs where the rope carries their weight, and small bounces there last T_p.",
+        "hang_numbers": "Here 24.6 m below the bridge, a small bounce 4.30 s. The first rebound throws the jumper up to 7.4 m below the bridge, far above the rope's end."
+      },
+      "symbols": {
+        "k": "the rope's spring constant",
+        "n": "number of cords",
+        "kL": "a cord's spring constant times its length",
+        "L": "the rope's unstretched length",
+        "m": "the rope's mass",
+        "lambda": "a cord's mass per metre",
+        "a": "the jumper's acceleration, down",
+        "g": "gravitational acceleration",
+        "mu": "the rope's mass over the jumper's",
+        "v": "the jumper's speed, down",
+        "y": "depth below the bridge",
+        "M": "the jumper's mass",
+        "aL": "acceleration at the rope's end",
+        "x": "the rope's stretch at the lowest point",
+        "T": "the rope's pull",
+        "xh": "the stretch when the jumper hangs still",
+        "Tp": "period of a small bounce",
+        "ydot": "speed and acceleration, down",
+        "tL": "the moment the rope is first taut",
+        "c": "the rope's damping as it contracts",
+        "zeta": "damping ratio, assumed 0.1"
+      },
+      "computed": {
+        "system": "The whole model is one second-order equation for the depth y: until the rope is first taut, Heck and colleagues' equation; after that the rope pulls while it is longer than L, and otherwise the jumper falls freely.",
+        "equation": "Rubber gives back less than it took: as it contracts the rope pulls weaker by c·|v|, with ζ = 0.1 (assumed), and in full as it stretches. So the first fall loses nothing, and every rebound is lower.",
+        "solved": "It is solved by the Runge–Kutta method in steps of 1 ms. The moment the rope first goes taut and every turning point are found within their step by halving it; there the acceleration jumps. The browser computes the same steps.",
+        "left_out": "Left out: the air's drag, which already brakes noticeably at 20 m/s; the rope's mass once it is straight, and its loop after the first fall; rubber's real curve, which is not straight and depends on the speed and the temperature; the jump off, the jumper's size, their swing and the harness."
+      },
+      "sweet": {
+        "trick": "How hard the rope pulls at the bottom, how far it is stretched alone tells. The height of the fall, L + x, is in the stretch, ½·k·x², and from that the pull is k·x = 2·M·g·(L + x)/x. Stretched to twice its length a rope pulls with 4 times the weight, to three times with 3 times. The same cords cut longer stretch in the same proportion: they fall further but jerk no harder. Only more cords or a lighter jumper make it harder.",
+        "numbers": "MIT's example, 200 lb on four cords of 20 m: 41.48 m down, 207 % of the length, 3436 N, 3.86 times the weight. The record cord from Wikipedia, 249.9 m stretched to 610 m, to 244 %: 3.39 times, if its mass is left out."
+      }
+    },
+    "checks": {
+      "cases": {
+        "bungee": {
+          "mit": {
+            "title": "200 lb on four cords: 41.48 m",
+            "setting": "A jumper of 200 lb (90.7 kg) on four cords of 20 m, kL 3200 N together, the rope's mass left out; the bridge 50 m high.",
+            "reads": "MIT's example: shock cords to the US military standard have kL of about 800 to 1500 N, jumpers twist three to five of them together, and one should expect the rope to stretch to about 210 % of its length; without air drag, losses and the rope's mass. TU Delft: once taut, ½·k·(r − l)² is added to the potential energy; slack, the rope carries nothing.",
+            "why": "Checks the lowest point the page's run finds, Runge–Kutta in steps of 1 ms, against the energy by hand: x = 21.48 m, 41.48 m below the bridge, 207 % of the length, 8.5 m above the water."
+          },
+          "same": {
+            "title": "150 lb on three cords: just as deep",
+            "setting": "A jumper of 150 lb (68.0 kg) on three cords of 20 m, otherwise as in MIT's example.",
+            "reads": "MIT's example asks whether the form of the answer shows that 150 lb on three cords and 250 lb on five go as deep as 200 lb on four.",
+            "why": "Checks the page's run for 150 lb on three cords against the lowest point of 200 lb on four, by hand: each cord takes 50 lb, kL/(m·g) is the same and so is the stretch, 41.48 m."
+          },
+          "pull": {
+            "title": "The greatest pull: 3436 N",
+            "setting": "As in MIT's example: 200 lb on four cords of 20 m, the rope's mass left out.",
+            "reads": "MIT's example, part B: what is the peak force on the 200 lb person on four cords? TU Delft: the rope is a spring of constant k that carries only in tension. Measured on ten jumpers: 2.7 g on average, 3.0 g at most (Fehren and colleagues).",
+            "why": "Checks the rope's pull the page's run finds at the lowest point against (kL/L)·x by hand: 160 N/m · 21.48 m = 3436 N, 3.86 times the weight. The net force the person feels is smaller by their weight; the measurements lie below, for the model loses nothing on the way down."
+          },
+          "heavy": {
+            "title": "A rope as heavy as its jumper: 1.625 g",
+            "setting": "A jumper of 50 kg on four cords of 60 m that weigh 50.0 kg together, the mass counted; the bridge 220 m high.",
+            "reads": "Heck and colleagues: the acceleration at the moment the block has fallen as far as the elastic is long is a = g·(1 + μ·(4 + μ)/8), μ the ratio of the elastic's and the block's masses. A military shock cord weighs 14 lb per 100 ft.",
+            "why": "Checks the acceleration the page's run finds at the moment the rope goes taut against equation 1 by hand: μ = 1.00005, 1 + 5/8 = 1.625 g."
+          },
+          "earlier": {
+            "title": "At the rope's end after 2.0021 s, 17.5 ms before a stone",
+            "setting": "The page's jump: 75 kg on four cords of 20 m, 16.7 kg of rope.",
+            "reads": "Heck and colleagues: equation 10 gives v² over the depth y. For the time of the fall they give only its limits: √(2L/g) without the rope's mass, 0.847·√(2L/g) for the chain alone.",
+            "why": "Checks the time after which the page's run finds the rope taut against equation 10 integrated by hand (the midpoint rule, 20,000 steps): 2.0021 s, 17.5 ms before a stone's 2.0196 s.",
+            "step": "No source gives the time itself. With v from equation 10, dt = dy/v; after y = L·u², dy = 2L·u·du, the integrand is smooth."
+          }
+        }
+      },
+      "symbols": {
+        "bungee_x": "stretch at the lowest point",
+        "bungee_kL": "spring constant times unstretched length",
+        "bungee_L": "the rope's unstretched length",
+        "bungee_m": "the jumper's mass",
+        "bungee_T": "the rope's pull",
+        "bungee_aL": "acceleration at the rope's end",
+        "bungee_mu": "the rope's mass over the jumper's",
+        "bungee_n": "number of cords",
+        "bungee_lambda": "a cord's mass per metre",
+        "bungee_M": "the jumper's mass",
+        "bungee_tL": "time to the rope's end",
+        "bungee_y": "depth below the bridge",
+        "bungee_v": "the jumper's speed"
+      }
+    }
+  }
+}

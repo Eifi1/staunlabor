@@ -1,0 +1,114 @@
+{
+  "experiments": {
+    "peg": {
+      "at": {
+        "peg": "Un péndulo oscila delante de una pared. Bajo su punto de suspensión hay un clavo: cada vez que el hilo pasa por la vertical, el clavo lo atrapa y la bola sigue en un círculo más pequeño alrededor del clavo.",
+        "height": "El camino es otro, la altura no: la bola sube exactamente hasta la línea desde la que se soltó. Con el clavo lo bastante bajo ya no puede – da la vuelta completa o el hilo se afloja."
+      },
+      "refused": "El clavo tiene que estar entre la suspensión y la bola.",
+      "view": "El péndulo, el clavo y, en trazos, la altura desde la que se soltó la bola; el clavo se puede mover con el dedo",
+      "play": {
+        "title": "Soltar el péndulo",
+        "hint": "Arrastre el clavo hacia arriba o hacia abajo, o elija abajo uno de los tres casos.",
+        "drag_hint": "O tome la bola con el ratón o con el dedo, apártela y suéltela.",
+        "let_go": "Soltar",
+        "outcome_same_height": "En el clavo la bola sube exactamente tan alto como al otro lado.",
+        "outcome_slack": "Demasiado impulso para el círculo pequeño, demasiado poco para dar la vuelta: el hilo se afloja.",
+        "outcome_over_the_top": "Impulso suficiente: la bola da la vuelta alrededor del clavo.",
+        "events": {
+          "caught": "El clavo atrapa el hilo.",
+          "released": "El hilo se suelta del clavo.",
+          "slack": "El hilo se afloja: la bola vuela libre.",
+          "taut": "El hilo se tensa de un tirón.",
+          "over_the_top": "Vuelta completa: el hilo se enrolla en el clavo.",
+          "wound": "En el vuelo, el hilo ha pasado por encima del clavo: queda enrollado en él."
+        }
+      },
+      "figures": {
+        "height": "Altura de partida",
+        "radius": "Círculo pequeño",
+        "loop": "Necesario para dar la vuelta",
+        "slack": "Se afloja a la altura",
+        "reached": "Alcanzada en el clavo, calculada"
+      },
+      "change": {
+        "title": "Cambiar el objeto expuesto",
+        "hint": "Cada cambio vuelve a soltar la bola.",
+        "start": "Amplitud al soltar",
+        "peg": "Profundidad del clavo",
+        "peg_hint": "A qué distancia por debajo de la suspensión está el clavo.",
+        "length": "Longitud del hilo"
+      },
+      "model": {
+        "intro": "El hilo siempre tira de través al movimiento de la bola. La desvía, pero no realiza trabajo: todo el movimiento de la bola procede solo de su caída.",
+        "energy": "Por eso su velocidad depende solo de cuánto está por debajo de su altura de partida – sea cual sea el círculo. Arriba, donde da la vuelta, vuelve a estar a esa altura.",
+        "pull": "Un hilo solo puede tirar. Por encima del clavo tiene que mantener la bola en su círculo, y la gravedad ayuda; si allí la bola va demasiado lenta, el hilo tendría que empujar – se afloja y la bola vuela libre hasta que el hilo vuelve a tensarse."
+      },
+      "symbols": {
+        "v": "la velocidad de la bola",
+        "z": "su altura sobre el punto más bajo",
+        "h": "la altura desde la que se soltó",
+        "g": "aceleración de la gravedad, 9,81 m/s²",
+        "f": "el tirón del hilo",
+        "r": "el radio del círculo pequeño: la longitud del hilo menos la profundidad del clavo",
+        "phi": "el ángulo alrededor del clavo, medido desde abajo",
+        "z_slack": "la altura a la que el hilo se afloja"
+      },
+      "sweet": {
+        "height": "El camino cambia, la altura no: la energía recuerda de dónde vino la bola. Así mostró Galileo que una bola que baja por una rampa vuelve a subir igual de alto por cualquier rampa opuesta.",
+        "loop": "Da la vuelta al clavo si se soltó desde al menos dos radios y medio del círculo pequeño: arriba aún debe ir tan rápido que el hilo tire.",
+        "slack": "Entre ambos casos, el hilo se afloja a esta altura.",
+        "now": "Aquí la bola se soltó a {{h}} cm sobre el punto más bajo; para dar la vuelta harían falta {{loop}} cm.",
+        "cases": {
+          "same_height": "Misma altura",
+          "slack": "Hilo flojo",
+          "over_the_top": "Vuelta completa"
+        }
+      },
+      "computed": {
+        "system": "Tres movimientos, una ecuación cada uno: el péndulo alrededor de la suspensión, el más corto alrededor del clavo y el vuelo libre mientras el hilo está flojo. El motor avanza con el método de Runge-Kutta de milisegundo en milisegundo y busca cada cambio – el clavo atrapa, el hilo se suelta, se afloja, se tensa – dentro de su paso, partiéndolo por la mitad, para que ocurra exactamente donde corresponde.",
+        "gravity": "la gravedad, que actúa sola en el vuelo libre"
+      }
+    },
+    "checks": {
+      "cases": {
+        "peg": {
+          "same_height": {
+            "title": "Igual de alto a ambos lados",
+            "setting": "Hilo de 1 m, clavo 50 cm por debajo de la suspensión, soltado a 30°; durante seis segundos.",
+            "reads": "El hilo tira de través al movimiento y no realiza trabajo: en el clavo, la bola vuelve a subir hasta la altura L(1 − cos θ₀) desde la que se soltó.",
+            "why": "Comprueba que el clavo, al atrapar el hilo, conserva la velocidad de la bola y no su velocidad angular: 13,3975 cm de altura. La página lee la bola cada milisegundo, y el punto de retorno cae entre dos lecturas: de ahí la desviación de 2 · 10⁻⁷."
+          },
+          "period": {
+            "title": "El periodo sobre dos círculos",
+            "setting": "Como arriba: hilo de 1 m, clavo 50 cm abajo, soltado a 30°; medido desde la primera hasta la cuarta vez que el clavo atrapa el hilo.",
+            "reads": "A la ida, la bola oscila medio periodo con el hilo entero; a la vuelta, medio alrededor del clavo, cada uno con su propia amplitud.",
+            "why": "Comprueba las dos ecuaciones del movimiento y los cambios entre ellas, que la página busca dentro de su paso: 1,755778 s, con una precisión de 10⁻⁹. Aquí K se suma como integral, no mediante la media aritmético-geométrica que usa el motor de cálculo.",
+            "step": "La primera fuente da ω = √(g/L); la segunda, la ecuación del péndulo en el tiempo ω·t y su periodo 4K; la tercera, K. Medio periodo en segundos es, por tanto, 2√(ℓ/g)·K(sin(α/2)): una vez con ℓ = L y α = θ₀, otra con ℓ = r y la amplitud φ₀ que alcanza la misma altura alrededor del clavo."
+          },
+          "loop": {
+            "title": "A partir de qué profundidad la bola da la vuelta",
+            "setting": "Hilo de 1 m, soltado desde la horizontal, el clavo 60 cm abajo: en el límite. El límite se busca partiendo por la mitad entre 55 y 65 cm.",
+            "reads": "En lo alto del círculo pequeño el hilo aún tiene que tirar. Con la velocidad que da la altura de partida, eso significa h ≥ 5r/2; desde la horizontal, h = 1 m, así que r ≤ 40 cm, con el clavo al menos 60 cm abajo.",
+            "why": "Comprueba la vuelta completa en el propio bucle de pasos de tiempo, no la fórmula de la página: a partir de 59,99999 cm. Con el clavo apenas más arriba, el hilo solo estaría flojo arriba un instante, menos que un paso; la página no lo ve, de ahí la desviación de 2 · 10⁻⁷.",
+            "step": "La fuente da el tirón del hilo, mg(3cos θ − 2cos θ_m), para un péndulo con punto de retorno en θ_m. Alrededor del clavo el radio es r, y en lugar de cos θ_m entra la altura de partida: 1 − h/r. Arriba, con cos θ = −1, el tirón es mg(2h/r − 5)."
+          },
+          "slack": {
+            "title": "Dónde se afloja el hilo",
+            "setting": "Hilo de 1 m, clavo 55 cm abajo, soltado desde la horizontal: el caso «Hilo flojo».",
+            "reads": "El hilo se afloja donde su tirón se anula: v²/r + g·cos φ = 0. Con la velocidad que da la altura de partida, eso ocurre a la altura (r + 2h)/3.",
+            "why": "Comprueba dónde hace empezar la página el vuelo libre: 81,6667 cm sobre el punto más bajo, con una precisión de 10⁻⁹, porque la página busca el momento dentro de su paso.",
+            "step": "La fuente da el tirón mg(3cos θ − 2cos θ_m) para un péndulo con punto de retorno en θ_m. Alrededor del clavo, en lugar de cos θ_m entra la altura de partida: 1 − h/r. Igualado a cero, da cos φ = 2(1 − h/r)/3, y la altura r(1 − cos φ) = (r + 2h)/3."
+          }
+        }
+      },
+      "symbols": {
+        "r_small": "radio del círculo pequeño: la longitud del hilo menos la profundidad del clavo",
+        "phi_peg": "ángulo alrededor del clavo, medido desde abajo",
+        "phi0_peg": "amplitud alrededor del clavo",
+        "pull": "tirón del hilo",
+        "depth": "profundidad del clavo bajo la suspensión"
+      }
+    }
+  }
+}

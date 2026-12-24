@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard, type Tile } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/tree";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RunPauseButton } from "./play-controls";
@@ -47,6 +48,7 @@ export function TreePage() {
   return (
     <ExhibitFrame
       exhibit="tree"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.tree.at.tree")}</p>

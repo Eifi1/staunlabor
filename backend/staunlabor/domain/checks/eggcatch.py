@@ -6,7 +6,7 @@ paper's energy under a straight line, and the way the longest listed egg toss as
 The paper's page at the publisher answered with an error on the day; its text was read from the same article's PDF (CC BY) in
 Fermat's Library. No source fetched states the page's sum of two springs, so the page's forces differ from the one-spring
 formulas by the egg's own flattening, and the tolerances say by how much. There is no time loop: the page asks the browser
-port (``simulate/eggcatch.ts``), held to this engine by ``engine-cases.json``.
+port (``simulate/eggcatch.ts``), held to this engine by ``simulate/cases``.
 """
 
 from __future__ import annotations

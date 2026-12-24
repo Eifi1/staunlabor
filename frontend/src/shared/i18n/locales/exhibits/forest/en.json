@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "forest": {
+      "at": {
+        "forest": "A forest seen from above: on each place of a grid a tree stands or not, by chance. The density says what share of the places hold a tree.",
+        "fire": "Light the forest along its left edge. The fire spreads from tree to tree, always to the neighbours, and leaves ash behind. In a thin forest it soon stops.",
+        "crossing": "Plant a little more densely and the fire suddenly runs through to the far edge. Where does the forest tip over?"
+      },
+      "view": "The forest from above, lit along its left edge: green the trees, red the trees burning, grey the ash; the empty places stay blank",
+      "density": "Density",
+      "density_axis": "Density (%)",
+      "play": {
+        "title": "Light the forest",
+        "hint": "Plant the forest with the density and side you choose, on a grid of four or six neighbours, and light its left edge. A denser forest from the same seed keeps every tree and gains others; “New forest” plants another. The same forest grows the same way every time.",
+        "light": "Light the edge",
+        "again": "Light again",
+        "out": "Burn out",
+        "new": "New forest",
+        "lattice": "Neighbours",
+        "square": "Four (square)",
+        "triangular": "Six (triangular)",
+        "size": "Places per side",
+        "caption": "A forest of {{size}} × {{size}} places with {{count}} trees, lit along its left edge. Schematic.",
+        "waiting": "The forest stands. Light its left edge.",
+        "burning": "Step {{step}}: {{burnt}} of {{count}} trees burnt or burning.",
+        "crossed": "The fire crossed the forest: it burnt for {{steps}} steps and took {{share}} % of the trees.",
+        "died": "The fire died after {{steps}} steps, with {{share}} % of the trees burnt; it did not reach the right edge.",
+        "expected": "Computed for this forest: the density from which on it crosses. Below it the fire dies; from just above it, it runs through."
+      },
+      "figures": {
+        "trees": "Trees",
+        "burnt": "Burnt (% of the trees)",
+        "steps": "Steps",
+        "own": "Crosses from (%)"
+      },
+      "chance": {
+        "title": "The crossing chance",
+        "hint": "The share of {{forests}} forests of each size that the fire crosses, against the density: the larger the forest, the steeper the step around the threshold p_c. Dashed: the density as set.",
+        "size": "{{size}} × {{size}}",
+        "value": "Forests crossed (%)",
+        "now": "this forest",
+        "half": "Half of the forests of {{size}} × {{size}} cross from {{half}} % on; the threshold of the endless grid is {{pc}} %."
+      },
+      "model": {
+        "intro": "Each place holds a tree with the chance p, whatever its neighbours hold. The fire gets across when a chain of neighbouring trees joins the left edge to the right one: whether the forest burns down is a question of geometry, of how the trees hang together.",
+        "planted": "Each place is planted with the chance p, so a forest of L × L places holds p·L² trees on average.",
+        "by_hand": "A forest of 2 × 2 places can be counted by hand: with four neighbours, the fire gets across exactly when the top row or the bottom row is full.",
+        "two": "One minus the chance that neither row is full: at the threshold 57.9 %, at one half 7/16. With six neighbours the diagonal helps: 3p² − 2p³.",
+        "threshold": "In an endless forest there is a sharp density: below it every cluster of trees is finite and the fire always dies; above it a chain of trees runs out to infinity. It is the percolation threshold p_c.",
+        "pc": "With four neighbours (the square grid) it lies at 0.592746, measured to many digits but known in no closed form; with six (the triangular grid) at exactly one half.",
+        "finite": "A finite forest has no sharp density: the chance that it crosses rises along an S-curve around p_c. The larger the forest, the steeper the S.",
+        "width": "The S-curve’s width shrinks as a power of the side, with the exponent ν = 4/3: each time the side doubles, to about 0.6 of it. The forests of 8 and of 32 places per side show it.",
+        "cardy": "And right at the threshold? There a square forest crosses with a chance that tends to one half as it grows: Cardy’s formula, which Langlands, Pouliot and Saint-Aubin confirmed on a square of a million places of this very grid."
+      },
+      "symbols": {
+        "p": "density: the chance that a place holds a tree",
+        "N": "trees in the forest, on average",
+        "L": "places along a side",
+        "P2": "chance that a forest of 2 × 2 places crosses",
+        "pc_square": "percolation threshold with four neighbours (the square grid)",
+        "pc_triangle": "percolation threshold with six neighbours (the triangular grid)",
+        "w": "width of the S-curve: the spread of the densities at which forests of side L first cross",
+        "nu": "critical exponent of the correlation length, 4/3 in the plane",
+        "PL": "chance that a forest of L × L places with six neighbours crosses"
+      },
+      "computed": {
+        "system": "Nothing here moves by a differential equation. The forest is planted by a seeded random generator, and the fire is counted step by step.",
+        "tree": "Place i holds a tree when its random number is below the density. So a denser forest from the same seed keeps every tree and gains others.",
+        "ui": "i-th number of the random generator, from 0 to below 1",
+        "p": "density",
+        "i": "the place, counted row by row from the top left",
+        "fire": "The fire is a breadth-first search: the trees of the left edge burn in step 0, and every tree catches in the step after its first neighbour does. A tree burns for one step; then it is ash.",
+        "step": "A tree’s step is one more than the lowest step among its neighbours: the length of its shortest chain of trees from the left edge.",
+        "ti": "step in which tree i catches fire",
+        "steps": "steps",
+        "E": "the trees of the left edge",
+        "Ni": "the neighbours of place i: four, or six",
+        "own": "The chart needs many forests at every density. Each forest has a crossing density of its own: the least density at which a chain of its trees joins the edges. The page finds it by invasion: from the left edge, always into the neighbouring place with the lowest random number, until the right edge is reached; the largest number taken is it.",
+        "share": "A forest crosses at the density p when its own crossing density lies below p. So the share of N forests that cross is known at every density at once.",
+        "pstar": "crossing density of forest k",
+        "C": "a chain of neighbouring places from the left edge to the right",
+        "R": "share of the forests of side L that cross at the density p",
+        "N": "forests",
+        "random": "The forests come from a seeded random generator (Mulberry32, on 32-bit whole numbers); forest k of a run from the seed plus k. The same seed gives the same forest in your browser, in the page’s engine and in its tests.",
+        "check": "The page’s tests try every planting of forests up to 4 × 4 places, 65 536 of them, and count how many cross; they hold the fire to a second computation and the crossing densities to a second method. It is computed in your browser, with the same formulas as in the page’s engine.",
+        "left_out": "Left out: wind and slopes, which drive a fire one way; trees that burn longer than a step or catch from farther than a neighbour; a fire that dies in a tree without burning it; and trees that grow again, as in other forest-fire models. The fire’s time is counted in steps, not in minutes."
+      },
+      "sweet": {
+        "own": "The trick: every forest has a density of its own at which it tips over. Push the slider up slowly: the forest keeps its trees and gains others, and at one density the first chain from edge to edge closes. The fire that died a moment ago now runs right through. One tree can make the difference.",
+        "hex": "On the grid with six neighbours the forest is the board of the game Hex, a rhombus: either the trees join left and right, or the empty places join top and bottom, never both and never neither. At the density one half, trees and gaps are alike, so every such board crosses with exactly one chance in two, however small.",
+        "hex_reads": "Trees at the density p are gaps at the density 1 − p, and the board turned over its long diagonal swaps the two pairs of edges. At p = 1/2 both sides are equal: one half, counted exactly for boards up to 4 × 4.",
+        "small": "The square grid has no such mirror. At the threshold its small forests cross more often than half: 2 × 2 with 57.9 %, 3 × 3 with 56.7 %, 4 × 4 with 55.6 %, closing in on one half as they grow.",
+        "small_title": "Counted exactly at {{density}} %",
+        "exact": "{{size}} × {{size}} crosses (%)",
+        "longest": "And the fire burns longest close to the threshold, a little above it: there the first chains across are long and winding. In forests of 32 × 32 the longest fires burn at a density of 64 % with four neighbours and 54 % with six; well above, the fire runs straight across.",
+        "chart_hint": "{{forests}} forests of {{size}} × {{size}} at each density: the steps the fire burns, and the share of the trees it takes, against the density.",
+        "steps": "Steps the fire burns",
+        "burnt": "Trees burnt (%)"
+      }
+    },
+    "checks": {
+      "cases": {
+        "forest": {
+          "square": {
+            "title": "Where half the forests cross, four neighbours",
+            "setting": "1000 forests of 32 × 32 places on the square grid, from the seed 1957.",
+            "reads": "Newman and Ziff put the threshold of the endless square grid at p_c = 0.59274621. Half of the page’s forests should cross near it; their middle scatters by the standard error √(π/2)·σ/√N.",
+            "why": "Checks the planting, the fire’s neighbours and the crossing densities together: the middle of the 1000 forests lies at 0.5905, 0.38 % below p_c. Allowed: three standard errors, 0.80 %. A neighbour too many or too few would move it far.",
+            "step": "The sources give p_c for the endless grid. Each forest of 32 × 32 crosses at a density of its own, scattered by σ ≈ 0.04 about the middle (0.0386 measured); the middle of N = 1000 has the standard error √(π/2)·σ/√N = 0.0016, as for the median of normal samples. A finite forest shifts the middle a little; three standard errors allow for that."
+          },
+          "cardy": {
+            "title": "At the threshold, a square forest crosses with one half",
+            "setting": "1000 forests of 32 × 32 places on the square grid at the density p_c = 0.59274621, from the seed 1957.",
+            "reads": "Cardy’s formula gives the chance that a cluster at the threshold crosses a rectangle; for a square it is 1/2. Langlands, Pouliot and Saint-Aubin measured 0.5001 on a square of 1000 × 1000 sites.",
+            "why": "Checks the share that crosses right at the threshold: 52.1 % of the 1000 forests, 4.2 % above one half. Allowed: three standard errors of a share, 9.5 %.",
+            "step": "Cardy’s aspect ratio r = K(1 − k²)/2K(k²) is 1 at k = 3 − 2√2 (found here by halving), so η = ((1 − k)/(1 + k))² = 1/2 and (8) gives 1/2. A forest counts 1 when it crosses, else 0: the share of N has the standard error √(1/(4N)) = 1.6 points. The formula holds for large squares; at 32 × 32 the share lies a little above."
+          },
+          "triangular": {
+            "title": "Where half the forests cross, six neighbours",
+            "setting": "1000 forests of 32 × 32 places on the triangular grid, from the seed 1957.",
+            "reads": "Every fully triangulated grid, the triangular one among them, has the site threshold 1/2. Half of the page’s forests should cross near it.",
+            "why": "Checks the grid of six neighbours: the middle of the 1000 forests lies at 0.4995, 0.11 % below one half. Allowed: three standard errors, 0.95 %.",
+            "step": "As with four neighbours: the middle of N = 1000 forests, each scattered by σ ≈ 0.04 (0.0389 measured), has the standard error √(π/2)·σ/√N = 0.0016."
+          },
+          "hex": {
+            "title": "The Hex board at one half",
+            "setting": "A forest of 4 × 4 places on the triangular grid, a Hex board, at the density 1/2: all 65 536 plantings counted.",
+            "reads": "On a Hex board, however it is filled, exactly one player has joined their two edges: trees from left to right, or gaps from top to bottom, never both and never neither.",
+            "why": "Checks the six neighbours exactly: 32 768 of the 65 536 plantings cross, one half to the last digit. Without its two diagonal neighbours the same board would cross in only 33.9 % of the plantings.",
+            "step": "At the density 1/2 a tree is as likely as a gap, and the board turned over its long diagonal swaps left and right with top and bottom; so the trees cross as often as the gaps join top and bottom, and by the hex theorem the two add up to one."
+          },
+          "two_by_two": {
+            "title": "A forest of 2 × 2, counted by hand",
+            "setting": "A forest of 2 × 2 places on the square grid at the density p_c = 0.59274621.",
+            "reads": "The chance of a crossing from left to right is the sum over every planting that crosses, each weighted with p^k·(1 − p)^(n² − k) for its k trees.",
+            "why": "Checks the exact count against the hand: 57.93 % both ways. A count that let the fire jump across a corner would give 3p² − 2p³ = 63.8 %.",
+            "step": "With four neighbours a 2 × 2 forest crosses when its top row or its bottom row is full, each with the chance p²: one minus the chance that neither is, 1 − (1 − p²)² = 2p² − p⁴."
+          }
+        }
+      },
+      "symbols": {
+        "forest_pc": "percolation threshold of the endless grid",
+        "forest_middle": "density at which half of the N forests cross: the middle of their crossing densities",
+        "forest_sigma": "spread of the forests’ crossing densities",
+        "forest_N": "forests",
+        "forest_error": "standard error of the middle",
+        "forest_pi": "chance that a cluster at the threshold crosses the rectangle from side to side",
+        "forest_eta": "cross-ratio of the rectangle’s four corners",
+        "forest_r": "aspect ratio of the rectangle, 1 for a square",
+        "forest_k": "modulus of the elliptic integrals",
+        "forest_K": "complete elliptic integral of the first kind",
+        "forest_P": "chance that the forest crosses",
+        "forest_p": "density: the chance that a place holds a tree",
+        "forest_A": "the plantings in which a chain of trees joins left and right",
+        "forest_trees": "trees in a planting",
+        "forest_PL": "chance that the trees join left and right on a Hex board of side L"
+      }
+    }
+  }
+}

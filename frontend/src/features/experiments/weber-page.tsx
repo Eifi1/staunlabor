@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/weber";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { PreviewPending, type PreviewProps } from "./preview-mode";
@@ -51,6 +52,7 @@ export function WeberPage() {
   return (
     <ExhibitFrame
       exhibit="weber"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.weber.at.card")}</p>

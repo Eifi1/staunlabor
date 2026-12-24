@@ -1,0 +1,184 @@
+{
+  "experiments": {
+    "depth": {
+      "at": {
+        "mirrors": "Draussen steht ein langer Balken mit einem grossen Spiegel an jedem Ende und zwei kleinen vor Ihren Augen. Jedes Auge sieht die Landschaft so, wie sie vom grossen Spiegel seiner Seite aus erscheint: Ihre Augen stehen nun fast drei Meter auseinander statt 65 mm.",
+        "model": "Durch die Spiegel tritt die Tiefe hervor wie nie: Bäume lösen sich voneinander, Häuser stehen hintereinander. Und alles wirkt klein – die Landschaft wie ein Modell, die Häuser wie Spielzeug.",
+        "far": "Auch weit weg, wo die Welt sonst flach wie eine Kulisse daliegt, wirken Hügel und Türme noch räumlich."
+      },
+      "view_plan": "Die Szene von oben, die Entfernungen auf logarithmischer Skala: die Dinge, gestrichelt dort, wo das Gehirn sie hinsetzt, die beiden Sehlinien, unten die Spiegel und die Augen",
+      "view_seen": "Die Szene von der Seite, wie das Gehirn sie baut: jedes Ding dort und so gross, wie es scheint, links Sie selbst",
+      "plan": {
+        "base": "b = {{base}} m",
+        "reach_eyes": "Augen: Tiefe bis {{distance}}",
+        "reach_mirrors": "Spiegel: bis {{distance}}"
+      },
+      "seen": {
+        "label": "{{thing}}: {{distance}} weit weg, {{height}} hoch",
+        "far": "{{thing}} {{distance}} →"
+      },
+      "kinds": {
+        "post": "Zaunpfahl",
+        "tree": "Baum",
+        "house": "Haus",
+        "tower": "Kirchturm",
+        "mountain": "Berg"
+      },
+      "the": {
+        "post": "der Zaunpfahl",
+        "tree": "der Baum",
+        "house": "das Haus",
+        "tower": "der Kirchturm",
+        "mountain": "der Berg"
+      },
+      "play": {
+        "title": "Durch die Spiegel schauen",
+        "hint": "Schauen Sie durch die Spiegel oder schieben Sie sie auseinander, und wählen Sie ein Ding der Szene: in der Zeichnung oder mit den Knöpfen.",
+        "caption_plan": "Von oben: die Dinge, wo sie stehen; gestrichelt, wo das Gehirn sie hinsetzt. Die Entfernungen sind logarithmisch, die Spiegel unten nicht massstäblich.",
+        "caption_seen": "Von der Seite, wie das Gehirn die Welt baut, alles in einem Massstab: links Sie selbst, in Ihrer wahren Grösse.",
+        "mirrors_on": "Durch die Spiegel schauen",
+        "mirrors_off": "Spiegel weg",
+        "base": "Abstand der grossen Spiegel",
+        "base_hint": "Von 65 mm, dem Abstand Ihrer Augen, bis 3 m. So weit auseinander sehen Ihre beiden Augen die Szene.",
+        "thing": "Angeschaut",
+        "distance": "Entfernung: {{thing}}",
+        "distance_hint": "Wie weit das angeschaute Ding von Ihnen weg steht.",
+        "acuity": "Stereosehschärfe",
+        "acuity_hint": "Der kleinste Winkelunterschied, den Sie noch als Tiefe sehen. 30″ schaffen mindestens 80 % der Menschen."
+      },
+      "status": {
+        "alone": "Ohne Spiegel sehen Sie die Welt, wie sie ist: {{thing}} steht {{distance}} weit weg und ist {{height}} hoch.",
+        "model": "Durch die Spiegel scheint {{thing}} nur {{seen_distance}} weit weg und {{seen_height}} hoch – die Welt als Modell im Massstab 1 : {{scale}}."
+      },
+      "depth": {
+        "alone_yes": "Räumlich vor dem Horizont: ja.",
+        "alone_no": "Räumlich vor dem Horizont: nein – für Ihre Augen zu weit weg, flach wie eine Kulisse.",
+        "both": "Räumlich vor dem Horizont: auch mit blossen Augen.",
+        "mirrors": "Räumlich vor dem Horizont: erst durch die Spiegel.",
+        "neither": "Räumlich vor dem Horizont: auch durch die Spiegel nicht – zu weit weg."
+      },
+      "figures": {
+        "scale": "Massstab 1 :",
+        "seen_distance": "Scheint weit weg",
+        "seen_height": "Scheint hoch",
+        "angle": "Winkel der Sehlinien, Spiegel",
+        "eyes_angle": "Winkel, Augen allein",
+        "step": "Kleinste Tiefe, Spiegel",
+        "eyes_step": "Kleinste Tiefe, Augen",
+        "from_base": "Räumlich ab Spiegelabstand",
+        "reach": "Tiefe bis, Spiegel",
+        "eyes_reach": "Tiefe bis, Augen"
+      },
+      "chart": {
+        "hint": "Der Winkel zwischen den beiden Sehlinien über der Entfernung, beide Achsen logarithmisch: durch die Spiegel und mit blossen Augen. Er ist zugleich der Unterschied zum fernen Horizont. Unter der Stereosehschärfe ist keine Tiefe mehr zu sehen.",
+        "mirrors": "Durch die Spiegel",
+        "eyes": "Augen allein",
+        "acuity": "Stereosehschärfe",
+        "angle": "Winkel der Sehlinien",
+        "distance": "Entfernung"
+      },
+      "model": {
+        "intro": "Zwei Augen sehen ein Ding aus zwei Richtungen. Aus dem Winkel zwischen den beiden Sehlinien liest das Gehirn, wie weit weg es ist; aus den Unterschieden dieser Winkel, was vor was steht. Die Seite rechnet es in sechs Schritten.",
+        "angle": "Die Sehlinien von zwei Blickpunkten im Abstand b treffen sich am Ding unter dem Winkel γ: dem Winkel, unter dem man von dort aus die Strecke b sieht. Für ferne Dinge ist er b/D.",
+        "disparity": "Der Unterschied dieser Winkel zwischen zwei Dingen ist ihre Disparität: Aus ihr liest das Gehirn die Tiefe. Sie wächst mit b: Die Spiegel machen jede Disparität b/e-mal grösser.",
+        "seen": "Das Gehirn kennt nur den Abstand e seiner eigenen Augen. Es setzt das Ding dorthin, wo sich Sehlinien im Abstand e unter dem Winkel γ träfen: bei D·e/b.",
+        "size": "Ein Ding behält seine Winkelgrösse. In der Entfernung D_s, in die das Gehirn es setzt, ist es damit nur h·e/b hoch. Alles zusammen: Die beiden Bilder sind genau die, welche Ihre Augen von einem Modell der Welt im Massstab e/b bekämen.",
+        "reach": "Zwei Winkel, die sich um weniger als die Stereosehschärfe η unterscheiden, lassen sich nicht mehr auseinanderhalten. Ein Ding, das weiter weg ist als D_max, hebt sich räumlich nicht mehr vom Horizont ab.",
+        "step": "Wie viel näher ein zweites Ding stehen muss, damit es davor erscheint: dort, wo sein Winkel um η grösser ist. Die kleinste sichtbare Tiefe wächst mit dem Quadrat der Entfernung und sinkt mit b.",
+        "numbers": "Mit dem Gerät, 3 m breit, ist der Massstab 1 : 46. Das Haus, 200 m weit weg und 12 m hoch, scheint 4.3 m weit weg und 26 cm hoch; der Kirchturm, 800 m weit weg und 60 m hoch, 17 m weit weg und 1.3 m hoch. Bei einer Stereosehschärfe von 30″ reicht die Tiefe mit blossen Augen bis 447 m, durch die Spiegel bis 20.6 km."
+      },
+      "symbols": {
+        "gamma": "Winkel zwischen den beiden Sehlinien",
+        "b": "Abstand der Blickpunkte: der grossen Spiegel, ohne Spiegel der Augen",
+        "D": "Entfernung des Dings",
+        "delta": "Disparität zweier Dinge",
+        "D12": "Entfernungen der beiden Dinge",
+        "D_s": "Entfernung, in die das Gehirn das Ding setzt",
+        "e": "Abstand Ihrer Augen, 65 mm",
+        "h_s": "Höhe, die das Ding zu haben scheint",
+        "h": "Wahre Höhe des Dings",
+        "D_max": "Grösste Entfernung, auf die man noch Tiefe sieht",
+        "eta": "Stereosehschärfe, der kleinste sichtbare Winkelunterschied",
+        "dz": "Kleinste sichtbare Tiefe in der Entfernung D"
+      },
+      "sweet": {
+        "ruler": "Der Trick: Das Gehirn misst Entfernungen mit einem Lineal, dessen Länge es nicht kennt – es nimmt immer den Abstand der eigenen Augen. Die Spiegel tauschen es gegen ein Lineal von 3 m aus, 46-mal länger. Jeder Winkel wird so gross wie in einer 46-mal kleineren Welt.",
+        "model": "Darum sieht das Gehirn ein Modell: Das Haus in 200 m erscheint unter denselben Winkeln wie ein Spielzeughaus, 26 cm hoch, 4.3 m vor Ihnen – und genau das macht das Gehirn daraus. Hermann von Helmholtz baute 1857 ein solches Gerät, das Telestereoskop, und schrieb, durch es erscheine die Landschaft «wie ein verkleinertes Modell».",
+        "far": "Und die Tiefe reicht weiter: Mit blossen Augen hebt sich nichts hinter 447 m vom Horizont ab, der Kirchturm in 800 m ist flach. Ab 11.6 cm Spiegelabstand tritt er hervor, der Berg in 10 km ab 1.45 m. Mit 3 m reicht die Tiefe bis 20.6 km.",
+        "chart_hint": "Wie weit die Tiefe reicht, über dem Abstand der Spiegel, beide Achsen logarithmisch, für Ihre Stereosehschärfe. Waagrecht: die Dinge Ihrer Szene, die Ihre Augen allein nicht vom Horizont trennen; senkrecht: Ihr Spiegelabstand.",
+        "reach": "Tiefe bis",
+        "base": "Abstand der Spiegel",
+        "now": "jetzt"
+      },
+      "computed": {
+        "system": "Keine Bewegungsgleichung: Es bewegt sich nichts. Für jedes Ding der Szene rechnet die Seite in geschlossener Form den Winkel der Sehlinien, die Entfernung und Grösse, die das Gehirn daraus macht, die kleinste sichtbare Tiefe und wie weit die Tiefe reicht.",
+        "drawing": "Von oben sind die Entfernungen logarithmisch gezeichnet, sonst passten 15 m und 10 km nicht in ein Bild; die Spiegel und die Augen unten sind nicht massstäblich. Von der Seite ist alles in einem Massstab gezeichnet, so weit, dass das angeschaute Ding Platz hat.",
+        "left_out": "Weggelassen: dass die Spiegel jeden Blickpunkt auch etwas nach hinten versetzen, um den Weg des Lichts vom grossen Spiegel bis ins Auge; die Seite misst die Entfernungen von den Blickpunkten aus. Die anderen Hinweise auf Entfernung und Grösse, die das Gehirn mitwägt – der Dunst über fernen Dingen, die Grösse, die ein Haus bekanntlich hat, das Scharfstellen der Augen –, ziehen gegen das Bild des Modells; wie stark jemand die Welt geschrumpft sieht, sagt das Modell nicht. Die Stereosehschärfe hängt von der Person, vom Licht, vom Kontrast und von der Übung ab; hier ist sie eine Zahl. Und die Dinge stehen geradeaus; seitlich sind die Winkel ein wenig anders."
+      }
+    },
+    "checks": {
+      "cases": {
+        "depth": {
+          "vergence": {
+            "title": "Das Haus durch die Spiegel: 3094″",
+            "setting": "Die Spiegel 3 m auseinander, das Haus 200 m weit weg.",
+            "reads": "Der Winkeldurchmesser eines Kreises in der Entfernung D ist δ = 2 arctan(d/(2D)). Das Instrument vergrössert den Augenabstand des Beobachters künstlich auf den Abstand der grossen Spiegel.",
+            "why": "Prüft den Winkel, auf dem alles Weitere steht: den Winkel der Sehlinien zum Haus, 3094″ oder 0.859°.",
+            "step": "Der Winkel, unter dem sich die beiden Sehlinien am Ding treffen, ist der Winkel, unter dem man vom Ding aus die Strecke zwischen den Blickpunkten sieht: der Winkeldurchmesser, mit b = 3 m für d und D = 200 m."
+          },
+          "step": {
+            "title": "Augen allein, 6 m: 8 cm",
+            "setting": "Ohne Spiegel, Stereosehschärfe 30″, der Zaunpfahl 6 m weit weg.",
+            "reads": "Bei einem mittleren Augenabstand von 6.5 cm, 6 m Entfernung und einer typischen Stereosehschärfe von einer halben Bogenminute ist die eben sichtbare Tiefe 8 cm.",
+            "why": "Prüft die kleinste sichtbare Tiefe am Rechenbeispiel der Quelle: 7.95 cm nach ihrer Formel; die Seite rechnet mit den genauen Winkeln."
+          },
+          "farthest": {
+            "title": "Tiefe mit blossen Augen: bis 447 m",
+            "setting": "Ohne Spiegel, Stereosehschärfe 30″, der Kirchturm 800 m weit weg.",
+            "reads": "Mindestens 80 % der Menschen sehen Tiefe bei einer Disparität von 30 Bogensekunden. Die Augen stehen etwa 6.5 cm auseinander. Für ferne Dinge ist der Winkel δ ≈ d/D.",
+            "why": "Prüft, wie weit das räumliche Sehen ohne Spiegel reicht: 446.9 m. Dahinter verschwindet der Unterschied der beiden Bilder.",
+            "step": "Ein Ding hebt sich vom Horizont ab, solange sein Winkel b/D mindestens die Stereosehschärfe η ist: D_max = b/η = 0.065 m / (30 · π/648 000) = 446.9 m."
+          },
+          "reach": {
+            "title": "Tiefe durch die Spiegel: bis 20.6 km",
+            "setting": "Die Spiegel 3 m auseinander, Stereosehschärfe 30″, der Berg 10 km weit weg.",
+            "reads": "Je grösser der Abstand der beiden grossen Spiegel ist, desto weiter hinaus in die Ferne zeigt das Instrument die körperlichen Formen der Dinge.",
+            "why": "Prüft die Reichweite mit dem Gerät: 20 626 m, 46-mal so weit wie mit blossen Augen.",
+            "step": "Derselbe Schritt mit b = 3 m: D_max = b/η = 3 m / (30 · π/648 000) = 20 626 m."
+          },
+          "house": {
+            "title": "Das Haus als Spielzeug: 26 cm",
+            "setting": "Die Spiegel 3 m auseinander, das Haus 200 m weit weg, 12 m hoch.",
+            "reads": "Der Beschauer glaubt ein verkleinertes Modell der Landschaft zu sehen, dessen Masse sich zu denen der Landschaft verhalten wie der Augenabstand des Beobachters zum Abstand der beiden Standorte. Durch das Telestereoskop erscheint die Landschaft wie ein verkleinertes Modell.",
+            "why": "Prüft die Grösse, die das Gehirn dem Haus gibt: 12 m · 65 mm / 3 m = 0.26 m. Die Seite rechnet sie über den Winkel, die Entfernung, in die das Gehirn das Haus setzt, und seine Winkelgrösse."
+          },
+          "disparity": {
+            "title": "46-mal mehr Disparität",
+            "setting": "Die Spiegel 3 m auseinander, das Haus 200 m und der Kirchturm 800 m weit weg.",
+            "reads": "Bei zwei Kameras auf gleicher Höhe ist der Versatz desselben Punkts zwischen den beiden Bildern d = k/z, wobei k der Abstand der Kameras mal der Abstand vom Objektiv zum Bild ist. Disparität und Entfernung sind umgekehrt proportional.",
+            "why": "Prüft, dass die Spiegel die Disparität zwischen Haus und Kirchturm um b/e = 46.15 vergrössern; die Seite rechnet mit den genauen Winkeln, 46.15 auf vier Stellen.",
+            "step": "Der Versatz ist proportional zum Abstand der Kameras, also auch der Unterschied der Versätze zweier Punkte. Mit 3 m statt 65 mm wird er 3/0.065 = 46.15-mal grösser."
+          }
+        }
+      },
+      "symbols": {
+        "depth_gamma": "Winkel zwischen den beiden Sehlinien",
+        "depth_b": "Abstand der Blickpunkte",
+        "depth_D": "Entfernung des Dings",
+        "depth_dgamma": "Stereosehschärfe, in Bogenminuten",
+        "depth_c": "Bogenminuten in einem Radiant, 3437.75",
+        "depth_a": "Abstand der Augen, 6.5 cm",
+        "depth_z": "Entfernung des festen Stabs oder Dings",
+        "depth_dz": "eben sichtbare Tiefe",
+        "depth_Dmax": "grösste Entfernung, auf die man Tiefe sieht",
+        "depth_eta": "Stereosehschärfe, 30″",
+        "depth_hs": "Höhe, die das Ding zu haben scheint",
+        "depth_h": "wahre Höhe des Dings",
+        "depth_e": "Abstand der Augen, 65 mm",
+        "depth_delta": "Disparität zweier Dinge durch die Spiegel und mit den Augen allein",
+        "depth_d": "Versatz eines Punkts zwischen den beiden Bildern",
+        "depth_k": "Abstand der Kameras mal Abstand vom Objektiv zum Bild"
+      }
+    }
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "uncertainty": {
+      "at": {
+        "slit": "Un laser éclaire un écran à travers une fente. Une vis permet de fermer la fente, de quelques millimètres jusqu’à l’épaisseur d’un cheveu.",
+        "wider": "Au début, il se passe ce qu’on attend : la tache sur l’écran se rétrécit. Puis tout s’inverse. Plus la fente est étroite, plus la lumière s’ouvre en éventail.",
+        "you": "Ici, vous fermez vous-même la fente, pour de la lumière, des électrons ou des molécules. Cherchez la tache la plus fine."
+      },
+      "view_scene": "Vu d’en haut : une onde arrive de la gauche, traverse la fente d’une plaque et continue en faisceau jusqu’à l’écran ; à droite, l’écran de face et sa luminosité en courbe",
+      "view_chart": "La largeur de la tache selon la largeur de la fente : une courbe qui descend puis remonte, avec un point pour la fente actuelle",
+      "view_trick": "Trois rectangles de même aire : large et bas, deux fois moins large et deux fois plus haut, quatre fois moins large et quatre fois plus haut",
+      "scene": {
+        "light": "Lumière rouge, longueur d’onde {{wave}}",
+        "electron": "Électrons, longueur d’onde {{wave}}",
+        "c70": "Molécules C70, longueur d’onde {{wave}}",
+        "slit": "Fente",
+        "screen": "Écran"
+      },
+      "chart": {
+        "shadow": "ombre",
+        "fan": "éventail",
+        "axis_spot": "Tache en {{unit}}",
+        "axis_slit": "Fente en {{unit}}",
+        "caption": "Largeur de la tache pour chaque fente ; le point est la situation actuelle. En venant de la droite, la courbe suit d’abord l’ombre, puis l’éventail de l’onde. Les deux axes avancent en rapports égaux : 1, 10, 100."
+      },
+      "play": {
+        "title": "Fermer la fente",
+        "hint": "Fermez la fente lentement et observez la tache à droite. Où est-elle la plus fine ? Passez ensuite aux molécules.",
+        "best": "Tache la plus fine",
+        "traveller": "À travers la fente passent",
+        "travellers": {
+          "light": "Lumière rouge",
+          "electron": "Électrons",
+          "c70": "Molécules de 70 atomes de carbone (C70)"
+        },
+        "caption": "Vu d’en haut. Le faisceau coloré contient la moitié de tout ce qui passe la fente. En travers, le dessin est à l’échelle, indiquée à gauche ; en longueur, il est très raccourci. La luminosité à droite est rapportée à son point le plus clair.",
+        "slit": "Largeur de la fente",
+        "slit_hint": "C’est la précision avec laquelle le lieu du passage est fixé.",
+        "distance": "Distance de l’écran",
+        "distance_hint": "Plus loin, l’éventail a plus de place pour s’élargir.",
+        "half": "La moitié arrive sur",
+        "shadow": "Sans onde",
+        "shadow_note": "la simple ombre : la moitié de la fente",
+        "angle": "Direction ouverte jusqu’à",
+        "sideways": "Soit de côté",
+        "status": {
+          "shadow": "La fente mesure {{slit}}, la moitié arrive sur {{half}}. Ici, l’ombre décide : une fente plus étroite rend la tache plus fine.",
+          "best": "La fente mesure {{slit}}, la moitié arrive sur {{half}}. À cette distance, la tache ne devient guère plus fine, que vous ouvriez ou fermiez.",
+          "fan": "La fente mesure {{slit}}, la moitié arrive sur {{half}}. Ici, l’onde décide : plus la fente est étroite, plus la tache est large."
+        }
+      },
+      "model": {
+        "intro": "Nous calculons avec une onde plane qui arrive droit sur la fente. Les électrons et les molécules ont aussi une onde. Là où elle est forte, il en arrive beaucoup ; là où elle est faible, peu.",
+        "wave": "Plus la quantité de mouvement, masse fois vitesse, est grande, plus l’onde est courte. La lumière en a une aussi.",
+        "wave_numbers": "Notre lumière rouge a 650 nm. Des électrons accélérés par 600 V ont 50 pm, et une molécule C70 à 200 m/s, 2,4 pm. Un picomètre (pm) est un milliardième de millimètre.",
+        "dark": "À côté du milieu clair, il fait sombre pour la première fois là où le chemin depuis un bord de la fente est plus long d’une longueur d’onde entière que depuis l’autre. Chaque morceau de l’onde en trouve alors un autre qui l’annule. Cela vaut pour un écran éloigné.",
+        "dark_numbers": "Avec une fente de 0,1 mm, cet endroit se trouve pour notre lumière rouge à 13 mm du milieu si l’écran est à 2 m. Entre les deux premiers endroits sombres arrivent 90 % du tout.",
+        "product": "Ce qui vole sous cet angle a la quantité de mouvement Δp en travers du faisceau. La longueur d’onde disparaît : largeur de la fente fois quantité de mouvement latérale font toujours h, pour tout ce qui vole.",
+        "product_numbers": "Une molécule C70 pèse 840 unités de masse atomique. Derrière une fente de 0,07 µm, sa vitesse latérale jusqu’au premier endroit sombre n’est que de 6,8 mm/s, pour 200 m/s vers l’avant. Avec une fente deux fois moins large, ce serait le double.",
+        "kennard": "La règle générale fut démontrée par Earle Kennard en 1927, l’année même où Werner Heisenberg publia l’idée. Elle mesure les deux largeurs par leur écart-type, et leur produit n’est jamais inférieur à la moitié de ħ.",
+        "kennard_slit": "La limite est exactement atteinte par une onde en forme de cloche. Derrière une fente aux bords nets, cette mesure ne convient pas : l’écart-type y croît sans fin à mesure que l’on compte plus loin. Nous prenons donc le premier endroit sombre. Le produit vaut alors h, 12,6 fois la limite, parce qu’il mesure autrement.",
+        "vienna": "Avec les molécules, cela a été mesuré : en 2001, Olaf Nairz, Markus Arndt et Anton Zeilinger ont envoyé à Vienne des C70 d’un four chaud à travers une fente réglable. Derrière 1,4 µm, le faisceau mesurait 17 µm ; derrière la fente bien plus étroite de 0,07 µm, il s’élargissait à 43 µm. Notre onde seule donne 40 µm pour la fente étroite, mesurés à mi-hauteur de la courbe comme là-bas. Nous avons choisi la vitesse de 200 m/s, et la fente n’était connue qu’à 0,03 µm près.",
+        "near": "Ce que font deux fentes, et comment un motif naît d’impacts isolés, se voit ici :"
+      },
+      "symbols": {
+        "lambda": "longueur d’onde",
+        "h": "constante de Planck, 6,626 · 10⁻³⁴ J·s",
+        "p": "quantité de mouvement vers l’avant",
+        "a": "largeur de la fente",
+        "theta": "angle du milieu au premier endroit sombre",
+        "dp": "quantité de mouvement latérale qui mène au premier endroit sombre",
+        "sx": "écart-type du lieu",
+        "sp": "écart-type de la quantité de mouvement dans la même direction",
+        "hbar": "constante de Planck divisée par 2π",
+        "I": "luminosité sur l’écran ; 1 est la lumière devant la fente",
+        "CS": "intégrales de Fresnel : aires sous cos(πt²/2) et sin(πt²/2) à partir de 0",
+        "u": "les deux bords de la fente, vus du lieu x",
+        "N": "nombre de Fresnel : grand signifie ombre, petit éventail",
+        "x": "lieu sur l’écran, à partir du milieu",
+        "L": "distance de la fente à l’écran",
+        "abest": "fente donnant la tache la plus fine",
+        "bbest": "bande sur laquelle arrive alors la moitié"
+      },
+      "computed": {
+        "system": "Rien n’évolue ici dans le temps, il n’y a donc pas d’équation différentielle à résoudre. Chaque morceau de la fente envoie une onde vers l’écran, et en chaque lieu nous les additionnons toutes. La somme est connue en une formule.",
+        "fresnel": "Une seule formule pour l’ombre et l’éventail, à toute distance. Loin derrière une fente étroite, elle devient le motif avec l’endroit sombre à a·sin θ = λ.",
+        "half": "Comme largeur de la tache, nous prenons la bande autour du milieu sur laquelle arrive la moitié du tout. Pour cela, nous additionnons la luminosité du milieu vers l’extérieur jusqu’à la moitié.",
+        "best": "La tache la plus fine se trouve là où l’ombre et l’éventail comptent à peu près autant. Nous avons trouvé les deux nombres par essais.",
+        "best_numbers": "Pour la lumière rouge et 2 m, c’est une fente de 1,57 mm et une bande de 0,57 mm. Pour les électrons et 1 m, 9,8 µm et 3,5 µm ; pour les molécules et 1,33 m, 2,4 µm et 0,9 µm.",
+        "left_out": "Nous laissons de côté qu’un vrai faisceau arrive déjà un peu ouvert, que tout n’y vole pas à la même vitesse et que le détecteur a lui aussi une largeur, à Vienne environ 10 µm. C’est pourquoi le faisceau de Vienne n’a jamais été aussi fin qu’ici. Sont aussi omis l’épaisseur de la fente, l’attraction de ses parois et la pesanteur."
+      },
+      "sweet": {
+        "answer": "Parce qu’une onde ne tient sa direction que de sa largeur. Par la fente passe un morceau d’onde aussi large qu’elle. En biais vers l’avant, il ne s’annule que là où un bord a une longueur d’onde entière de retard sur l’autre. Un morceau large y parvient déjà sous un angle minuscule : sa direction est presque fixée. Un morceau étroit a besoin d’un grand angle, et jusque-là il part dans beaucoup de directions à la fois. Un lieu exact signifie donc une direction inexacte.",
+        "caption": "Trois fentes, chacune deux fois moins large que la précédente. En largeur : l’endroit du passage. En hauteur : la quantité de mouvement latérale jusqu’au premier endroit sombre. L’aire vaut h chaque fois.",
+        "everything": "Ce n’est pas un défaut de la fente, et un appareil plus fin n’y change rien. Selon la théorie quantique, tout ce qui vole a une onde, et aucun état ne fixe à la fois le lieu et la quantité de mouvement dans la même direction aussi exactement qu’on veut.",
+        "one_hit": "Il s’agit de ce qu’on peut prédire. Une fois qu’une molécule est arrivée loin du milieu, on peut calculer après coup à quelle vitesse latérale elle a dû voler, si elle a volé tout droit. On ne sait pas pour autant où arrivera la suivante.",
+        "football": "Avec un ballon de football, personne ne le remarque. Si le lieu d’un ballon de 430 g était fixé au millième de millimètre, la règle permettrait pour sa vitesse une incertitude si petite que depuis le Big Bang il n’aurait pas glissé de la largeur d’un atome."
+      }
+    },
+    "checks": {
+      "cases": {
+        "uncertainty": {
+          "band": {
+            "title": "La bande claire derrière 0,5 mm mesure 2,6 mm",
+            "setting": "Lumière rouge, fente de 0,5 mm, écran à 1 m.",
+            "reads": "Du premier endroit sombre à gauche au premier à droite, d’après la formule pour un écran éloigné.",
+            "why": "Vérifie l’angle de l’éventail. La source fait le même calcul avec 0,6 µm et trouve 2,4 mm ; notre lumière a 0,65 µm."
+          },
+          "product": {
+            "title": "Fente fois quantité de mouvement latérale font h",
+            "setting": "Électrons, fente de 0,6 µm, écran à 1 m.",
+            "reads": "La largeur de la fente fois la quantité de mouvement latérale qui mène au premier endroit sombre, en unités de h.",
+            "why": "Vérifie l’idée centrale de la page. L’endroit sombre est cherché dans l’onde calculée, il n’est pas pris dans la formule."
+          },
+          "half": {
+            "title": "Mesuré à mi-hauteur, c’est 0,89 h",
+            "setting": "Molécules C70, fente de 0,07 µm, écran à 1,33 m : la fente étroite de Vienne.",
+            "reads": "La largeur totale de la courbe là où elle est deux fois moins haute qu’au milieu, convertie en quantité de mouvement latérale fois fente.",
+            "why": "Vérifie la forme de la courbe. La source donne 0,89 ; plus précisément, c’est 0,886."
+          },
+          "vienna": {
+            "title": "À Vienne, le faisceau mesurait 43 µm",
+            "setting": "Molécules C70 à 200 m/s, fente de 0,07 µm, écran à 1,33 m.",
+            "reads": "La largeur de la courbe à mi-hauteur, mesurée et calculée.",
+            "why": "Compare avec une mesure. 43 % sont admis, car la fente n’était connue qu’à ± 0,03 µm ; la vitesse est notre choix, et la largeur mesurée contient aussi celle du détecteur."
+          },
+          "middle": {
+            "title": "90 % arrivent entre les premiers endroits sombres",
+            "setting": "Lumière rouge, fente de 0,1 mm, écran à 2 m.",
+            "reads": "La part de la lumière dans la bande claire du milieu.",
+            "why": "Vérifie qu’aucune lumière ne se perd et que le premier endroit sombre est une bonne mesure.",
+            "step": "La source dit seulement « la plus grande partie ». L’aire sous sinc² entre ses premiers zéros est 90,3 % du total."
+          },
+          "narrowest": {
+            "title": "La tache la plus fine : 0,57 mm",
+            "setting": "Lumière rouge, fente de 1,57 mm, écran à 2 m.",
+            "reads": "La bande sur laquelle arrive la moitié de la lumière : les ondes de tous les morceaux de la fente sont additionnées une à une.",
+            "why": "Vérifie la zone entre ombre et éventail, où la formule simple pour un écran éloigné ne vaut plus.",
+            "step": "La fente est découpée en 300 morceaux. Chaque onde arrive par son propre chemin ; la somme, au carré, est la luminosité."
+          }
+        }
+      },
+      "symbols": {
+        "uncertainty_a": "largeur de la fente",
+        "uncertainty_lambda": "longueur d’onde",
+        "uncertainty_dp": "quantité de mouvement latérale qui mène au premier endroit sombre",
+        "uncertainty_h": "constante de Planck, 6,626 · 10⁻³⁴ J·s",
+        "uncertainty_x": "lieu sur l’écran, à partir du milieu",
+        "uncertainty_L": "distance de la fente à l’écran",
+        "uncertainty_d": "largeur de la bande claire",
+        "uncertainty_b": "largeur de la courbe à mi-hauteur",
+        "uncertainty_dphalf": "quantité de mouvement latérale sur cette largeur",
+        "uncertainty_q": "part entre les premiers endroits sombres",
+        "uncertainty_s": "angle, mesuré en λ/a",
+        "uncertainty_I": "luminosité ; 1 est la lumière devant la fente",
+        "uncertainty_half": "bande sur laquelle arrive la moitié",
+        "uncertainty_xi": "lieu dans la fente, à partir du milieu",
+        "uncertainty_m": "masse de la molécule, 840 u",
+        "uncertainty_v": "vitesse de la molécule"
+      }
+    }
+  }
+}

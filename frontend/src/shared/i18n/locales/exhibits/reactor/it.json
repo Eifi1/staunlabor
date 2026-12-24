@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "reactor": {
+      "at": {
+        "core": "Quando un neutrone colpisce un nucleo di uranio-235, questo può spezzarsi. Si liberano calore e due o tre nuovi neutroni. Se in media esattamente uno di essi spezza il nucleo seguente, la catena si mantiene da sé e la lampada arde tranquilla.",
+        "play": "Le barre di controllo inghiottono neutroni. Le estragga un poco, in modo che a 1000 neutroni ne seguano 1001, e osservi la lampada. Poi ripeta senza i ritardatari. Qui chiamiamo così i pochi neutroni che arrivano tardi, in media 13 secondi dopo la fissione.",
+        "oklo": "La natura ci ha preceduti: a Oklo, nel Gabon, circa 1,7 miliardi di anni fa ci furono reazioni a catena nel minerale di uranio. Avevano bisogno di acqua sotterranea, che rallenta i neutroni. Quando evaporava, la reazione si fermava: mezz’ora in funzione, due ore e mezza di pausa, ancora e ancora."
+      },
+      "scene": {
+        "power": "potenza",
+        "free": "neutroni liberi",
+        "waiting": "nuclei in attesa"
+      },
+      "chart": {
+        "axis_power": "Potenza, in multipli dell’inizio",
+        "ago": "{{s}} s fa",
+        "now": "adesso",
+        "caption": "Gli ultimi due minuti sull’orologio del modello; in verticale, a passi di dieci volte. Linea continua: la potenza. Tratteggiata: i nuclei che daranno ancora un ritardatario."
+      },
+      "times": {
+        "axis_time": "Secondi perché la potenza raddoppi",
+        "axis_next": "Neutroni che seguono a 1000",
+        "late": "con ritardatari: {{s}} s",
+        "bare": "senza: {{s}} s",
+        "snap": "da {{next}}"
+      },
+      "play": {
+        "title": "Barre, neutroni, potenza",
+        "hint": "Il cursore muove le barre e dice quanti neutroni seguono a 1000. Confronti la stessa posizione con e senza ritardatari.",
+        "rods_in": "Fino in fondo",
+        "rods_out": "Un po’ fuori",
+        "mode": "La catena procede",
+        "modes": {
+          "late": "Con ritardatari",
+          "none": "Senza ritardatari",
+          "warm": "Con loro, e il calore frena"
+        },
+        "rods": "A 1000 neutroni ne seguono",
+        "rods_hint": "Più le barre sono fuori, più sono. Segni: 1000, l’equilibrio, e poco più di 1006,5. Da lì in poi bastano da soli i neutroni immediati.",
+        "caption": "Sezione del nocciolo del reattore: barre di combustibile nell’acqua e, in mezzo, le barre di controllo appese dall’alto. Un punto sta per moltissimi neutroni o nuclei. Barre e percorsi sono solo un’immagine, non in scala.",
+        "power_tile": "Potenza, volte l’inizio",
+        "waiting_tile": "Nuclei in attesa, volte l’inizio",
+        "no_waiting": "nessuno",
+        "now_tile": "Seguono a 1000 subito",
+        "late_tile": "Seguono a 1000 in ritardo",
+        "doubles_late": "Con ritardatari raddoppia ogni",
+        "doubles_none": "Senza di loro raddoppia ogni",
+        "halves_late": "Con ritardatari si dimezza ogni",
+        "halves_none": "Senza di loro si dimezza ogni",
+        "never": "mai",
+        "status": {
+          "late_even": "A 1000 neutroni ne seguono 1000: la catena si mantiene e, a lungo andare, la potenza resta uguale.",
+          "late_up": "A 1000 neutroni ne seguono {{next}}, ma subito solo {{now}}. La catena deve aspettare i ritardatari: a lungo andare la potenza raddoppia ogni {{t}} s.",
+          "snapped": "A 1000 neutroni ne seguono {{next}}, di cui {{now}} subito. La catena non aspetta più: la potenza raddoppia ogni {{t}} s.",
+          "late_down": "A 1000 neutroni ne seguono solo {{next}}. A ogni movimento delle barre la potenza risponde con un salto rapido, poi i nuclei in attesa dettano il ritmo: a lungo andare si dimezza ogni {{t}} s.",
+          "none_even": "A 1000 neutroni ne seguono 1000, tutti subito. La potenza resta dov’è finché nessuno tocca le barre.",
+          "none_up": "A 1000 neutroni ne seguono {{next}}, tutti subito. La potenza raddoppia ogni {{t}} s.",
+          "none_down": "A 1000 neutroni ne seguono solo {{next}}, tutti subito. La potenza si dimezza ogni {{t}} s.",
+          "warm": "Anche il calore frena: la potenza tende a {{power}} volte l’inizio e lì rimane.",
+          "cold": "Così in fondo le barre inghiottono troppo: anche più fredda, la catena non si mantiene più e si spegne.",
+          "away": "Fuori controllo: {{t}} s dopo l’ultima modifica, mille volte l’inizio. Qui il modello si ferma.",
+          "out": "Spenta: {{t}} s dopo l’ultima modifica, meno di un millesimo dell’inizio. Qui il modello si ferma."
+        }
+      },
+      "model": {
+        "intro": "Contiamo per generazioni: i neutroni spezzano nuclei, e i neutroni che ne escono sono la generazione seguente. Nell’uranio-235 una fissione ne libera in media 2,43. La maggior parte va persa: sfuggono, oppure qualcosa li inghiotte, per esempio le barre. Quanti ne seguono in media a uno si chiama fattore di moltiplicazione k.",
+        "chain": "Dopo g generazioni il numero di neutroni è stato moltiplicato g volte per k. In un reattore che prima rallenta i suoi neutroni, una generazione dura circa un decimillesimo di secondo. Se arrivassero tutti subito, con k = 1,001 già dopo mezzo secondo sarebbero 148 volte tanti.",
+        "late": "Non tutti arrivano subito. Lo 0,65 % proviene da frammenti della fissione che devono prima decadere a loro volta. In termini tecnici si chiamano neutroni ritardati; qui, ritardatari. In media hanno 13 secondi di ritardo.",
+        "split": "Questo è il guinzaglio: i soli neutroni immediati, a sinistra, devono essere meno di uno per ciascuno. Allora senza i ritardatari la catena si estingue, e deve aspettarli. Da poco più di k = 1,0065 non aspetta più. Nel funzionamento normale non si lascia mai che un reattore si avvicini a questo limite, scrive il manuale del Dipartimento dell’Energia degli Stati Uniti.",
+        "kinetics": "Sopra, la potenza: vive dei neutroni immediati e di ciò che forniscono i nuclei in attesa. Sotto, i nuclei in attesa in sei gruppi: il più rapido con un tempo di dimezzamento di 0,23 secondi, il più lento di quasi 56. Tutto è contato in multipli dell’inizio.",
+        "waiting": "In equilibrio, per ogni neutrone libero aspettano circa 850 di questi nuclei, se una generazione dura un decimillesimo di secondo. Per questo, con le barre fino in fondo, la potenza scende dapprima quasi di colpo a poco meno di un quarto e poi solo lentamente.",
+        "brake": "Il secondo guinzaglio, nell’opzione «il calore frena»: se un reattore è costruito in modo che con più calore seguano meno neutroni, si frena da sé. La potenza si assesta dove il calore toglie ciò che le barre hanno dato. Con i nostri valori ipotizzati a = 0,005 e τ = 5 s, per k = 1,001 questo avviene a 1,2 volte l’inizio.",
+        "real": "Non tutti i reattori si frenano così. Se ha più acqua o grafite di quanta ne serva per rallentare i neutroni, il calore può anche spingerlo."
+      },
+      "computed": {
+        "system": "Otto grandezze dipendono l’una dall’altra: potenza, calore e sei gruppi di nuclei in attesa. Il Suo browser le calcola a passi di due millesimi di secondo con il metodo di Runge e Kutta. L’intero nocciolo è qui un solo punto.",
+        "inhour": "A lungo andare la potenza cresce o cala come e elevato a s·t. Per ogni posizione delle barre questa equazione ha sette soluzioni, e prevale la più grande; il computer la cerca per bisezione. Non scende mai sotto −0,0124 al secondo: con i ritardatari, a lungo andare la potenza non si dimezza più in fretta che ogni 56 secondi.",
+        "jump": "Prima la potenza fa un salto, perché i neutroni immediati rispondono in centesimi di secondo e i nuclei in attesa non ancora. Con k = 1,001 salta a 1,18 volte.",
+        "ends": "A mille volte l’inizio il modello si ferma, perché un nocciolo reale sarebbe cambiato da tempo. Si ferma anche a un millesimo: così in basso contano sorgenti di neutroni che non conosce.",
+        "left_out": "Non sono calcolati: dove nel nocciolo succede qualcosa; il caso, che regna finché i neutroni sono pochi; il plutonio, che ha meno ritardatari; e lo xeno, che inghiotte neutroni.",
+        "afterheat": "Manca anche il calore di decadimento. Quando la catena è spenta, i frammenti continuano a decadere: subito dopo lo spegnimento, secondo lo stesso manuale, questo dà ancora circa il 5–6 % della potenza, e circa l’1 % un’ora dopo. Per questo un reattore va raffreddato anche allora."
+      },
+      "sweet": {
+        "trick": "Le barre si regolano in modo che i neutroni immediati da soli non bastino. Se a 1000 ne seguono 1001, subito sono solo 994,5. La catena si estinguerebbe se non si aggiungessero i 6,5 ritardatari. Deve aspettarli ogni volta.",
+        "leash": "Così, a lungo andare, la potenza raddoppia ogni 38 secondi invece che ogni 0,07. È abbastanza lento per correggere le barre. A 1005 però restano solo 0,9 secondi, e poco oltre 1006,5 il guinzaglio si spezza del tutto: da lì bastano gli immediati.",
+        "caption": "Entrambe le linee secondo il modello; in verticale, a passi di dieci volte. I punti valgono per 1001. Tratteggiata: da qui la catena non ha più bisogno dei ritardatari, e le linee si avvicinano."
+      },
+      "symbols": {
+        "Ng": "neutroni dopo g generazioni",
+        "N0": "neutroni all’inizio",
+        "k": "neutroni che in media seguono a uno",
+        "g": "numero di generazioni",
+        "beta": "quota dei ritardatari fra tutti i neutroni, 0,0065",
+        "betai": "quota del gruppo i",
+        "lambdai": "costante di decadimento del gruppo i",
+        "n": "potenza, in multipli dell’inizio",
+        "ci": "nuclei in attesa del gruppo i, in multipli dell’inizio",
+        "t": "tempo",
+        "rho": "reattività: quanto la catena è lontana dall’equilibrio",
+        "Lambda": "durata di una generazione, 0,0001 s",
+        "rho0": "reattività fissata dalle barre",
+        "w": "calore del nocciolo, in multipli dell’inizio",
+        "a": "quanta reattività costa il calore dell’inizio, 0,005",
+        "tau": "quanto impiega il nocciolo a scaldarsi, 5 s",
+        "s": "quanto in fretta cresce la potenza a lungo andare",
+        "T2": "tempo per raddoppiare o dimezzarsi",
+        "nplus": "potenza dopo il salto",
+        "nbefore": "potenza prima"
+      },
+      "view_scene": "Il nocciolo del reattore in sezione: barre di combustibile, barre di controllo, neutroni liberi e nuclei in attesa; accanto, una lampada che brilla di più con la potenza",
+      "view_chart": "Potenza e nuclei in attesa negli ultimi due minuti",
+      "view_times": "Tempo in cui la potenza raddoppia, con e senza ritardatari, rispetto ai neutroni che seguono a 1000"
+    },
+    "checks": {
+      "cases": {
+        "reactor": {
+          "generations": {
+            "title": "5000 generazioni: 148 volte tanti",
+            "setting": "Senza ritardatari, 1001 a 1000, dopo mezzo secondo.",
+            "reads": "Manuale del Dipartimento dell’Energia degli Stati Uniti: il numero di neutroni dopo n generazioni è N₀·kⁿ. Wikipedia: in un reattore termico un neutrone immediato vive circa 10⁻⁴ s.",
+            "why": "Verifica l’andamento senza ritardatari. È ammesso mezzo per cento: a mano si va di generazione in generazione, la pagina calcola in modo continuo.",
+            "step": "In 0,5 s stanno 5000 generazioni da 0,0001 s, quindi 1,001⁵⁰⁰⁰."
+          },
+          "period": {
+            "title": "14 secondi invece di 0,45",
+            "setting": "Non all’oggetto esposto: reattività 0,0022, una generazione di 0,001 s.",
+            "reads": "Wikipedia, da Glasstone e Sesonske: senza neutroni ritardati il periodo sarebbe di 0,45 s, con essi è di 14 s.",
+            "why": "Verifica quanto in fretta cresce la potenza a lungo andare con i ritardatari. È ammesso il 10 %: la fonte non dice quali gruppi ha preso."
+          },
+          "jump": {
+            "title": "Il salto a 1,44 volte",
+            "setting": "Con ritardatari, 1002,004 a 1000, cioè una reattività di 0,002.",
+            "reads": "Wikipedia: la potenza salta da P₀ a P₀·β/(β − ρ); a 200 pcm, a circa 1,44 volte.",
+            "why": "Verifica il primo istante, prima che i nuclei in attesa rispondano. È ammesso un millesimo: la pagina somma β da sei gruppi.",
+            "step": "Un pcm è un centomillesimo, 200 pcm sono 0,002. A mano con β = 0,0065."
+          },
+          "delay": {
+            "title": "In media 13 secondi di ritardo",
+            "setting": "Nessuna regolazione: i sei gruppi dell’uranio-235.",
+            "reads": "Manuale del Dipartimento dell’Energia degli Stati Uniti: tempi di dimezzamento e quote dei sei gruppi, una seconda tabella accanto a quella con cui calcola la pagina.",
+            "why": "Verifica il ritardo dei ritardatari con un’altra fonte. È ammesso l’1 %, perché le tabelle sono arrotondate diversamente.",
+            "step": "Ogni gruppo ritarda in media del suo tempo di dimezzamento diviso per ln 2, pesato con la sua quota."
+          },
+          "shutdown": {
+            "title": "Non più in fretta di 80 secondi",
+            "setting": "Con ritardatari, barre fino in fondo: 980 a 1000.",
+            "reads": "Wikipedia: molto sotto l’equilibrio il gruppo più lento detta il ritmo; il periodo tende a −1/λ₁, circa −80 s per l’uranio-235. Nei reattori a grafite o ad acqua lo si osserva anche.",
+            "why": "Verifica quanto lentamente si spegne la catena: il tempo in cui a lungo andare la potenza cala a 1/e. È ammesso il 3 %, perché le barre del modello non arrivano infinitamente in fondo."
+          },
+          "brake": {
+            "title": "Il calore tiene la potenza a 1,2 volte",
+            "setting": "Con ritardatari, il calore frena, 1001 a 1000, dopo 40 s.",
+            "reads": "Manuale del Dipartimento dell’Energia degli Stati Uniti: più potenza scalda il nocciolo, il che abbassa la reattività e frena la salita o la inverte. La formula ne è dedotta.",
+            "why": "Verifica dove si assesta la catena frenata. È ammesso il 2 %: dopo 40 s i gruppi lenti sono ancora in cammino.",
+            "step": "A riposo il calore è uguale alla potenza e la reattività è zero: 0,000999 = 0,005·(P/P₀ − 1)."
+          }
+        }
+      },
+      "symbols": {
+        "reactor_N": "neutroni dopo g generazioni",
+        "reactor_N0": "neutroni all’inizio",
+        "reactor_k": "neutroni che seguono a uno",
+        "reactor_g": "numero di generazioni",
+        "reactor_rho": "reattività",
+        "reactor_l": "vita di un neutrone",
+        "reactor_T": "periodo: tempo in cui la potenza cresce di e volte",
+        "reactor_betai": "quota del gruppo i fra tutti i neutroni",
+        "reactor_lambdai": "costante di decadimento del gruppo i",
+        "reactor_P": "potenza dopo",
+        "reactor_P0": "potenza all’inizio",
+        "reactor_beta": "quota dei ritardatari",
+        "reactor_delay": "ritardo medio",
+        "reactor_half": "tempo di dimezzamento del gruppo i",
+        "reactor_lambda1": "costante di decadimento del gruppo più lento",
+        "reactor_Tdown": "tempo in cui la potenza cala a 1/e",
+        "reactor_a": "quanto costa in reattività il calore dell’inizio"
+      }
+    }
+  }
+}

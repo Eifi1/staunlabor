@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "sewing": {
+      "at": {
+        "seam": "Eine Nähmaschine, aufgeschnitten. Die Nadel sticht ihren Faden durch den Stoff und zieht sich auf derselben Seite wieder heraus. Darunter liegt eine Spule mit einem zweiten Faden, um sie herum dreht sich ein Haken. Am Ende halten beide Fäden den Stoff zusammen.",
+        "play": "Drehen Sie am Handrad und verfolgen Sie die Schlaufe, die der Haken der Nadel abnimmt. Setzen Sie dann die Spule auf eine feste Achse und versuchen Sie es noch einmal.",
+        "real": "Die ersten solchen Maschinen trugen die Spule in einem Schiffchen durch die Schlaufe. Allen B. Wilson liess 1852 in den USA einen Haken patentieren, der die Schlaufe um eine ruhende Spule führt; so arbeiten viele Maschinen noch heute."
+      },
+      "view_machine": "Die Nähmaschine im Schnitt: Stoff, Nadel, Haken und Spule mit den beiden Fäden",
+      "view_seam": "Ein Stück Naht im Schnitt, massstäblich",
+      "view_loop": "Die Schlaufe auf ihrem Weg um die Spule, in vier Bildern",
+      "scene": {
+        "needle": "Nadelfaden",
+        "bobbin": "Spulenfaden",
+        "hook": "Haken",
+        "wheel": "Handrad",
+        "stitches": "Stiche: {{n}}",
+        "through": "zu {{share}} % hindurch",
+        "fixed": "Spule auf fester Achse",
+        "needle_uses": "Nadelfaden: {{mm}} mm je Stich",
+        "bobbin_uses": "Spulenfaden: {{mm}} mm je Stich"
+      },
+      "play": {
+        "title": "Am Handrad drehen",
+        "hint": "«1 Stich» dreht das Handrad weiter, bis der nächste Stich sitzt. Mit dem Regler drehen Sie von Hand, vor und zurück.",
+        "once": "1 Stich",
+        "bobbin_lies": "Die Spule liegt",
+        "loose": "lose im Haken",
+        "on_axle": "auf fester Achse",
+        "wheel": "Stellung des Handrads",
+        "wheel_hint": "0° ist die Nadel ganz oben, 180° ganz unten. Der Haken nimmt den Faden bei 200°.",
+        "pull": "Zug des Nadelfadens",
+        "pull_hint": "Verglichen mit dem Spulenfaden: Bei 100 % ziehen beide gleich.",
+        "stitch": "Stichlänge",
+        "cloth": "Dicke des Stoffs",
+        "bobbin": "Faden auf der Spule",
+        "rate": "Tempo der Maschine",
+        "rate_unit": "Stiche/min",
+        "rate_hint": "Nur für die Zahlen: Das Bild läuft viel langsamer.",
+        "needle_thread": "Nadelfaden je Stich",
+        "bobbin_thread": "Spulenfaden je Stich",
+        "ratio": "Faden für 1 m Naht",
+        "seam": "Naht mit einer Spule",
+        "passes": "So oft durchs Nadelöhr hinab",
+        "eye_speed": "Faden im Nadelöhr, im Mittel",
+        "hook_turn": "Eine Umdrehung des Hakens",
+        "caption": "Vom Nadelfaden ist der Teil vor der Spule ausgezogen, der dahinter gestrichelt. Getönt ist, was von der Spule schon durch die Schlaufe gegangen ist. Abstände und Stichlänge sind hier nicht massstäblich.",
+        "seam_caption": "20 mm Naht im Schnitt, massstäblich nach Ihren Reglern; nur die Fäden sind immer gleich dick gezeichnet.",
+        "status": {
+          "needle": "Die Nadel ist mit ihrem Faden unterwegs; der Haken hat ihn noch nicht.",
+          "loop": "Der Haken führt die Schlaufe um die Spule.",
+          "tight": "Die ganze Spule ist hindurch. Der Fadenhebel holt die Schlaufe zurück und zieht den Stich fest.",
+          "feed": "Der Stich sitzt, der Stoff rückt eine Stichlänge weiter.",
+          "fixed": "Die Spule sitzt auf einer festen Achse. Drehen Sie weiter.",
+          "stuck": "Die Schlaufe hängt an der Achse und kommt nicht um die Spule herum: kein Stich."
+        },
+        "crossing": {
+          "top": "In diesem Modell liegt der Nadelfaden jetzt gerade auf dem Stoff, nur von den Schlingen des Spulenfadens gehalten.",
+          "above": "Die Fäden kreuzen sich näher an der Oberseite.",
+          "middle": "Die Fäden kreuzen sich in der Mitte des Stoffs.",
+          "below": "Die Fäden kreuzen sich näher an der Unterseite.",
+          "foot": "In diesem Modell liegt der Spulenfaden jetzt gerade unter dem Stoff, nur von den Schlingen des Nadelfadens gehalten."
+        }
+      },
+      "model": {
+        "intro": "In der fertigen Naht bleibt jeder Faden auf seiner Seite und taucht nur an den Einstichen in den Stoff, bis er den anderen trifft. Hier läuft er dabei gerade: der Länge nach auf dem Stoff, senkrecht in ihm.",
+        "stitch": "Ein Stich braucht von jedem Faden die Stichlänge und zweimal den Weg bis zur Kreuzung. Bei 2.5 mm Stichlänge, 1 mm Stoff und einer Kreuzung in der Mitte sind das je 3.5 mm.",
+        "ratio": "Beide Fäden zusammen brauchen für jeden Meter Naht gleich viel, wo immer sie sich kreuzen: 2.8 m mit den Werten des Starts. Kurze Stiche und dicker Stoff brauchen mehr.",
+        "crossing": "Ziehen beide Fäden gleich stark, kreuzen sie sich in der Mitte. Zieht der Nadelfaden stärker, holt er die Kreuzung nach oben.",
+        "crossing_assumed": "Dass sich die Kreuzung gleichmässig verschiebt und bei halb so viel Zug mehr oder weniger die Oberfläche erreicht, ist angenommen. Bei einer echten Maschine hängt es von Faden, Stoff und Nadel ab.",
+        "passes": "Für jede Schlaufe zieht die Maschine rund 11 cm Faden durch das Nadelöhr hinab und holt fast alles wieder herauf; im Stoff bleiben nur 3.5 mm. Jedes Stück Faden geht darum mit den Werten des Starts etwa 33-mal hinab, ehe es in der Naht liegt.",
+        "bobbin": "Die Spule reicht, bis ihr Faden aufgebraucht ist; jeder Stich nimmt sich davon seinen Teil.",
+        "bobbin_numbers": "Mit 50 m Faden auf der Spule kommt man 35.7 m weit, das sind rund 14 300 Stiche. Eine grössere Spule hielte länger, doch sie muss bei jedem Stich durch die Schlaufe, und diese müsste mitwachsen."
+      },
+      "computed": {
+        "system": "Es gibt keinen Zeitschritt: Aus der Stellung des Handrads folgt alles andere. Der Haken dreht sich zweimal, während sich das Handrad einmal dreht; bei 200° nimmt seine Spitze den Faden, bei 380°, also 20° in der nächsten Umdrehung, ist die Schlaufe um die Spule herum.",
+        "loop": "Die Schlaufe sind zwei gerade Fadenstücke vom Stichloch zur Hakenspitze, eines vor, eines hinter der Spule. Am längsten sind sie, wenn der Haken unten steht.",
+        "through": "Die Linie vom Stichloch zum Haken schneidet die runde Spulenkapsel; was jenseits liegt, ist schon hindurch. Steht der Haken unten, ist es genau die Hälfte.",
+        "drawing": "Höhe des Stichlochs, Festziehen und Vorschub sind für die Zeichnung gewählt. Den Zusammenhang selbst entscheidet nur, ob die Schlaufe einmal ganz um die Spule kommt.",
+        "left_out": "Weggelassen sind: Dicke und Dehnung der Fäden; dass sie den Stoff zusammendrücken; die Reibung; Maschinen mit schwingendem Haken oder Schiffchen, bei denen die Bewegung anders abläuft, die Schlaufe aber ebenso um die Spule kommt.",
+        "capstan": "Wie viel Reibung ein paar Windungen Faden oder Seil ausmachen, zeigt eine andere Seite:"
+      },
+      "sweet": {
+        "trick": "Damit sich zwei Fäden so umeinander winden wie hier, muss einer mit seinem Ende um den anderen herumkommen. Beim Nähen von Hand geht dafür die ganze Nadel durch den Stoff. Die Maschine macht es umgekehrt: Sie lässt das Ende des unteren Fadens, die ganze Spule, durch die Schlaufe des oberen gehen. Darum darf die Spule an nichts befestigt sein; ihre Kapsel wird nur lose am Mitdrehen gehindert.",
+        "caption": "Vier Augenblicke auf dem Weg des Hakens. Getönt und als Zahl: der Teil der Spule, der schon durch die Schlaufe gegangen ist. Ganz rechts läuft der Spulenfaden durch die Schlaufe.",
+        "ends": "Ein Knoten entsteht dabei nicht. Die Fäden sind nur umeinander gewunden, eine ganze Windung je Stich. Haben beide freie Enden, lässt sich einer der Länge nach wieder herausziehen; im Stoff hält sie die Reibung.",
+        "chain": "Ohne zweiten Faden geht es auch: Beim einfachen Kettenstich wird jede Schlaufe durch die vorige gezogen. Dafür löst ein Zug am richtigen Ende die ganze Naht auf, bei Säcken mit Schüttgut ein Vorteil. Auch zwei Fäden lassen sich mit Schlaufen allein verketten, ohne Spule.",
+        "eye": "Der Preis der losen Spule ist die lange Schlaufe: Derselbe Faden läuft immer wieder durch das Nadelöhr hinab und hinauf, ehe er in der Naht bleibt."
+      },
+      "symbols": {
+        "l": "Nadelfaden und Spulenfaden in einem Stich",
+        "s": "Stichlänge",
+        "h": "Dicke des Stoffs",
+        "d": "Tiefe der Kreuzung unter der Oberseite",
+        "sum": "beide Fäden in einem Stich",
+        "dh": "Tiefe der Kreuzung als Anteil der Dicke: 0 oben, 1 unten",
+        "TN": "Zug des Nadelfadens",
+        "TS": "Zug des Spulenfadens",
+        "n": "wie oft ein Stück Faden durch das Nadelöhr hinabgeht",
+        "D": "Faden, der für eine Schlaufe durch das Nadelöhr hinabgeht",
+        "lN": "Nadelfaden in einem Stich",
+        "L": "Länge der Naht, für die eine Spule reicht",
+        "B": "Faden auf der Spule",
+        "lS": "Spulenfaden in einem Stich",
+        "phi": "Stellung des Handrads, 0° mit der Nadel ganz oben",
+        "alpha": "Drehung des Hakens, seit er den Faden hat",
+        "lambda": "Länge eines der beiden Fadenstücke, in Halbmessern der Spulenkapsel",
+        "H": "Höhe des Stichlochs über der Mitte der Spule, in Halbmessern: 1.7",
+        "A": "Anteil der Spule, der durch die Schlaufe gegangen ist",
+        "alphabeta": "Richtungen, in denen die Linie den Rand der Spulenkapsel trifft"
+      }
+    },
+    "checks": {
+      "cases": {
+        "sewing": {
+          "passes": {
+            "title": "Fünfzigmal hinab, fünfzigmal hinauf",
+            "setting": "Stichlänge 1/16 Zoll (1.59 mm), Stoff 0.5 mm dick, die Kreuzung in der Mitte.",
+            "reads": "Beim Nähen von eher dünnem oder leichtem Stoff mit sechzehn Stichen je Zoll geht jedes Teilchen des Fadens ungefähr hundertmal durch das Nadelöhr, fünfzigmal hinab und fünfzigmal hinauf, bevor es in der Naht liegt.",
+            "why": "Prüft den Faden je Stich und die Länge der Schlaufe zusammen. Die Seite rechnet 54.8; die Dicke des Stoffs nennt die Quelle nicht, sie ist hier gewählt.",
+            "step": "Die Schlaufe braucht 4½ Zoll oder 114.3 mm Faden, der Stich behält davon s + h = 2.09 mm. So viele Male passt das eine ins andere."
+          },
+          "eye_speed": {
+            "title": "Faden durchs Nadelöhr: 19 Meter in der Sekunde",
+            "setting": "Tempo 5000 Stiche in der Minute.",
+            "reads": "Bei 5000 Stichen in der Minute gehen 45 000 Zoll Faden in der Minute durch das Nadelöhr, das sind 750 Zoll in der Sekunde.",
+            "why": "Prüft das mittlere Tempo des Fadens. Von Hand: 750 · 25.4 mm = 19.05 m in der Sekunde, hinab und hinauf gezählt."
+          },
+          "hook_turn": {
+            "title": "Eine Umdrehung des Hakens: 1/113 Sekunde",
+            "setting": "Tempo 3400 Stiche in der Minute.",
+            "reads": "In einer Maschine mit dem Verhältnis 2 zu 1 dreht sich der Haken zweimal je Umdrehung der Hauptwelle; bei 3400 Umdrehungen in der Minute bleibt dem Fadenhebel nur 1/113 Sekunde, eine Umdrehung des Hakens.",
+            "why": "Prüft, dass sich der Haken zweimal je Stich dreht. Von Hand: 60/(2 · 3400) s = 8.82 ms, gerundet 1/113 s."
+          },
+          "ratio": {
+            "title": "2.5 Meter Faden für einen Meter Naht",
+            "setting": "7 Stiche je Zentimeter (1.43 mm), Stoff 0.36 mm dick.",
+            "reads": "Ein Steppstich braucht 2.5 cm Faden je Zentimeter Naht, je zur Hälfte Nadel- und Unterfaden, bei 7 Stichen je Zentimeter.",
+            "why": "Prüft die Grössenordnung des Fadens je Naht. Die Quelle nennt keine Dicke; 0.36 mm ist die, mit der das Modell ihren Wert trifft.",
+            "step": "Beide Fäden brauchen je Stich 2(s + h). Geteilt durch s sind das 2(1 + 0.36 · 0.7) = 2.504."
+          },
+          "twist": {
+            "title": "Eine ganze Windung je Stich",
+            "setting": "Das Handrad nach acht Stichen, die Spule lose.",
+            "reads": "Bei jedem Stich umschlingt der obere Faden den unteren, immer im gleichen Sinn. Ohne den Stoff sähe man die Fäden gleichmässig umeinander gewunden, eine ganze Windung je Stich.",
+            "why": "Prüft, dass die Spule bei jedem Stich genau einmal durch die Schlaufe geht: acht Stiche, acht Windungen."
+          },
+          "axle": {
+            "title": "Auf fester Achse: kein Stich",
+            "setting": "Dasselbe Handrad, die Spule auf fester Achse.",
+            "reads": "Die Spulenkapsel muss frei liegen, nicht an einer Achse befestigt, damit der obere Faden ganz um die Spule herumkommt und den Unterfaden fasst.",
+            "why": "Prüft den Gegenfall: Auf einer Achse zählt die Seite keine einzige Windung.",
+            "step": "Die Quelle sagt, dass die Kapsel frei sein muss. Der Schritt: Ist sie es nicht, kommt die Schlaufe nie ganz herum, und die Zahl der Windungen bleibt 0."
+          }
+        }
+      },
+      "symbols": {
+        "sewing_n": "wie oft ein Stück Faden durch das Nadelöhr hinabgeht",
+        "sewing_D": "Faden für eine Schlaufe",
+        "sewing_s": "Stichlänge",
+        "sewing_h": "Dicke des Stoffs",
+        "sewing_v": "mittleres Tempo des Fadens im Nadelöhr",
+        "sewing_f": "Stiche in der Sekunde",
+        "sewing_t": "Dauer einer Umdrehung des Hakens",
+        "sewing_R": "Länge beider Fäden für eine Länge Naht",
+        "sewing_W": "Windungen der beiden Fäden umeinander",
+        "sewing_N": "Zahl der Stiche"
+      }
+    }
+  }
+}

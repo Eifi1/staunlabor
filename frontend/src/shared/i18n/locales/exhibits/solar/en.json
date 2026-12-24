@@ -1,0 +1,199 @@
+{
+  "experiments": {
+    "solar": {
+      "at": {
+        "row": "An element of a mobile carries four solar cells side by side and a little electric motor that turns it. The cells are wired in series: their voltages add up, and the same current flows through all of them.",
+        "shade": "Shine a lamp on the cells and the element turns. Hold a card over a single cell and it slows down and stops, although three cells still lie in the full light.",
+        "question": "Why does a single shaded cell stop the whole row? And what helps against it?"
+      },
+      "view_scene": "The lamp over the row of four solar cells, the cards over the cells, their voltages and the motor with the mobile's arm",
+      "view_curve": "The row's current–voltage curve, the motor's line and where they cross",
+      "view_trick": "The motor's speed against the covered share of one cell, without and with bypass diodes",
+      "play": {
+        "title": "Lamp, cells and motor",
+        "hint": "Move the lamp nearer or farther, cover cells, switch bypass diodes in: the motor runs where the row's curve and its own line cross.",
+        "caption": "The row with the light above it: under each cell its voltage, red when it is driven backwards. A tap lays a card on a cell or takes it off. The arm turns twenty times slower than the motor.",
+        "light": "Light",
+        "lamp": "Lamp",
+        "sun": "Sun",
+        "distance": "Lamp's distance",
+        "distance_hint": "From 25 cm to 1 m. The irradiance falls with the square of the distance; the mark shows how far away the motor still starts.",
+        "cells": "Cover",
+        "cell": "Cell {{n}}",
+        "cells_hint": "Lay a card on the cell or take it off; how much it covers is set by the slider below.",
+        "cover": "Covered share",
+        "cover_hint": "How much of its cell each card covers. Under the card the cell makes no current.",
+        "bypass": "Bypass diodes",
+        "bypass_hint": "A Schottky diode across each cell, the other way round: it conducts as soon as the cell would be driven more than 0.4 V backwards.",
+        "uncover": "Uncover all",
+        "motor_rpm": "{{rpm}} rpm",
+        "rpm_unit": "rpm",
+        "irradiance": "Irradiance",
+        "current": "Current",
+        "volts": "Voltage",
+        "speed": "Speed",
+        "power": "Power into the motor",
+        "best": "Row's best power",
+        "efficiency": "A cell's efficiency",
+        "fill": "Fill factor",
+        "heat": "Heat in a cell",
+        "start": "Motor starts within",
+        "status": {
+          "turns": "The motor turns at {{rpm}} rpm: the row gives it {{ma}} mA at {{volts}} V.",
+          "stands": "The motor stands still: the row gives only {{ma}} mA, and it needs {{need}} mA to start.",
+          "reverse": "Cell {{n}} makes only {{light}} mA from its light; the others drive the row's current backwards through it at {{volts}} V, and it heats up with {{mw}} mW.",
+          "diode": "Cell {{n}} makes only {{light}} mA from its light; its bypass diode carries {{ma}} mA past it.",
+          "enough": "Cell {{n}} makes {{light}} mA from its light, still enough for the motor's current."
+        }
+      },
+      "curve": {
+        "caption": "The row's curve, dashed the same row without cards, and the motor's line: where they cross, it runs (the dot). The ring is the best power the row could give.",
+        "axis_v": "Voltage (V)",
+        "axis_i": "Current (mA)",
+        "motor": "Motor"
+      },
+      "trick": {
+        "caption": "The motor's speed with one cell 0 to 100 % covered, the lamp at 30 cm: without bypass diodes and with them.",
+        "axis_cover": "covered (%)",
+        "axis_rpm": "rpm",
+        "without": "without diodes",
+        "with": "with diodes"
+      },
+      "sweet": {
+        "trick": "In series the same current flows through every cell. But a cell makes only as much current as its light gives. If the row asks for more, the shaded cell is driven backwards: the others push the current through its shunt, and what they spend on it turns to heat in the cell instead of work in the motor. The weakest cell sets the current of the whole row.",
+        "numbers": "With the lamp at 30 cm the motor turns at 1301 rpm. With a quarter of one cell covered it is 942, with half of it 530, with nine tenths it stands. A bypass diode carries the current past the shaded cell: then only that cell's voltage is missing, and the motor never turns slower than 1152 rpm."
+      },
+      "model": {
+        "intro": "Each cell is a current source whose current grows with the light, in parallel with a diode, with one resistance in series and one in parallel. Four such cells in series drive a DC motor.",
+        "cell": "The cell gives the current its light makes, less what flows back through its diode and its shunt; the diode sees the cell's voltage plus the drop across the series resistance.",
+        "cell_numbers": "A commercial silicon cell (PVEducation): 35 mA/cm² short-circuit current in the sun, I₀ = 10⁻¹² A/cm², 1.3 Ω·cm² in series and 1000 Ω·cm² in parallel, n = 1, kT/q = 25.85 mV at 300 K. Each cell measures 10 cm² (assumed): 350 mA of light current in the sun, R_s = 0.13 Ω, R_sh = 100 Ω.",
+        "light": "The light current grows in proportion to the irradiance and falls with the covered share; the open-circuit voltage grows only with its logarithm.",
+        "quality": "The fill factor says what part of the product of open-circuit voltage and short-circuit current the cell really gives at its best point, the efficiency what part of the light on its area.",
+        "quality_numbers": "In the sun a cell gives 0.627 V open and 350 mA short-circuited, with a fill factor of 0.757: 16.6 % efficient. Silicon reaches at most about 32 % by Shockley and Queisser; a cell from the shop gets a little over half of that.",
+        "row": "In series the same current flows through all cells, and their voltages add up. A bypass diode does not let its cell's voltage fall below −0.4 V: from there on the diode carries the rest of the current past the cell.",
+        "row_numbers": "A covered cell cannot make the row's current: it is driven backwards and takes power in instead of giving it, the hot spot. Covered whole, the lamp at 30 cm, the three others drive only 17.5 mA through it, at −1.75 V. Covered by half it heats up with 114 mW.",
+        "lamp": "The lamp, a 50 W halogen spot, throws its light into a cone of 36°; 30 % of its power arrives as light the cells use as they use sunlight (both assumed). The irradiance falls with the square of the distance.",
+        "motor": "The motor needs its back EMF k·ω and the drop across its winding. It turns steadily where its torque k·I just carries the friction and the load's drag b·ω.",
+        "motor_numbers": "Assumed: k = 4 mV·s, R = 4 Ω, τ_f = 0.2 mN·m, b = 4 µN·m·s. Standing still, the motor is a resistance of 4 Ω; it starts once the current passes 50 mA, and turning, its line rises with R + k²/b = 8 Ω. The row gives 50 mA from 144 W/m², so the lamp may stand up to 58.1 cm away; at 22.1 cm it gives as much light as the sun."
+      },
+      "computed": {
+        "system": "The model is a single equation for the current I: the four cells' voltages at that current add up to the voltage the motor needs at that current.",
+        "equation": "On the left the sum falls with the current, on the right the motor's line rises: there is exactly one crossing.",
+        "lambert": "A cell's voltage at a given current in closed form, with Lambert's W function (Wikipedia, “Theory of solar cells”). Its argument here is far too large for a floating-point number, so W is found from its logarithm L, by Newton's method.",
+        "solved": "Halving finds the crossing: the interval for I is halved until it gets no smaller. The row's short-circuit current likewise; the best point is found from 200 samples and then the root of the power's derivative. The basics are in the numerics lesson.",
+        "left_out": "Left out: the cells' temperature (the open-circuit voltage falls as they warm up), the lamp's spectrum beyond the assumed share, light falling unevenly on a cell, a cell's breakdown in reverse (far beyond this row's few volts), a real diode's knee, the motor's inductance and inertia (its steady speed is drawn), and a starting friction larger than the running one."
+      },
+      "symbols": {
+        "I": "current through the cell (and the row)",
+        "IL": "light current: the current the light makes in the cell",
+        "I0": "the diode's saturation current in the dark",
+        "V": "voltage across the cell",
+        "Rs": "the cell's series resistance",
+        "Rsh": "the cell's parallel (shunt) resistance",
+        "n": "the diode's ideality factor",
+        "VT": "thermal voltage kT/q, 25.85 mV at 300 K",
+        "Jsc": "short-circuit current density in the sun",
+        "A": "a cell's area",
+        "E": "irradiance on the cells",
+        "c": "covered share of the cell",
+        "Voc": "a cell's open-circuit voltage",
+        "FF": "fill factor",
+        "Pmax": "the cell's largest power, at its best point",
+        "Isc": "a cell's short-circuit current",
+        "eta": "efficiency",
+        "Vi": "voltage of the i-th cell with its diode",
+        "VF": "the bypass diode's forward voltage, 0.4 V",
+        "etaL": "usable share of the lamp's power, 0.3",
+        "PL": "the lamp's electrical power, 50 W",
+        "Omega": "solid angle of the light's cone",
+        "d": "the lamp's distance from the cells",
+        "theta": "half the cone's opening angle, 18°",
+        "k": "motor constant: back EMF per angular speed, torque per ampere",
+        "omega": "the motor's angular speed",
+        "R": "resistance of the motor's winding",
+        "tau_f": "the motor's friction torque",
+        "b": "load coefficient: the load's torque per angular speed",
+        "ViI": "voltage of the i-th cell at the current I",
+        "W": "Lambert's W function: the solution w of w·e^w = x",
+        "w": "the value of W",
+        "L": "logarithm of W's argument"
+      }
+    },
+    "checks": {
+      "cases": {
+        "solar": {
+          "open_circuit": {
+            "title": "Open-circuit voltage in the sun: 0.62760 V",
+            "setting": "The sun, no cell covered: a cell makes 350 mA of light current.",
+            "reads": "An equation for V_OC is found by setting the net current to zero in the solar cell equation: V_OC = (nkT/q)·ln(I_L/I_0 + 1). At 300 K, kT/q = 25.85 mV. Commercial cells have short-circuit currents between about 28 and 35 mA/cm²; the saturation current of 10⁻¹² A/cm² is the source's example, 1000 Ω·cm² its shunt resistance for commercial cells.",
+            "why": "Checks the cell's diode. By hand: 25.85 mV · ln(0.35 A / 10⁻¹¹ A + 1) = 0.62760 V. The page gives 0.62713 V: the shunt takes 6.3 mA of the 350 mA, 0.47 mV less; 0.1 % is allowed."
+          },
+          "doubling": {
+            "title": "Twice the light: 17.92 mV more",
+            "setting": "The lamp at 25 cm instead of 35.36 cm, no cell covered: twice the light.",
+            "reads": "V_OC increases logarithmically with light intensity: V'_OC = V_OC + (nkT/q)·ln X; a doubling of the light intensity (X = 2) causes an 18 mV rise. At low light levels the effect of the shunt resistance becomes increasingly important. The short-circuit current depends linearly on light intensity. To double the illumination, reduce the distance to 0.7 (√½). A cone with apex angle 2θ subtends the solid angle Ω = 2π(1 − cos θ).",
+            "why": "Checks how the cell answers the light. By hand: 25.85 mV · ln 2 = 17.92 mV. The page gives 18.49 mV, 3.2 % more: at less light the shunt takes a larger share of the current; 5 % is allowed."
+          },
+          "fill_factor": {
+            "title": "Fill factor in the sun: 0.7568",
+            "setting": "The sun, no cell covered.",
+            "reads": "Green's empirical expressions: FF_0 = (v_oc − ln(v_oc + 0.72))/(v_oc + 1), with the normalised open-circuit voltage v_oc = V_OC/(nkT/q); with the series resistance FF_s = FF_0·(1 − 1.1·r_s) + r_s²/5.4, valid for r_s < 0.4 and v_oc > 10; with both resistances FF = FF_s·(1 − (v_oc + 0.7)/v_oc · FF_s/r_sh), the resistances over R_CH = V_OC/I_SC.",
+            "why": "Checks the power at the best point. By hand: v_oc = 24.279, FF_0 = 0.8331, r_s = 0.0725, FF_s = 0.7676, r_sh = 55.77, FF = 0.7568. The page looks for the best point on its curve and finds 0.7573; Green's expressions are approximations, 1 % is allowed."
+          },
+          "weakest": {
+            "title": "One cell half covered: 111.86 mA short-circuited",
+            "setting": "The lamp at 30 cm, cell 4 half covered: three cells with 189.7 mA of light current, one with 94.8 mA.",
+            "reads": "For cells in series the current through them is the same and the total voltage is the sum of the cells' voltages; the current of the combination is the lowest current. The point of intersection where the voltages add to zero (V1 + V2 = 0) is the short-circuit current of the series combination. Each cell follows I = I_L − I_0·(e^((V + I·R_s)/(nkT/q)) − 1) − (V + I·R_s)/R_sh.",
+            "why": "Checks how the page adds the row's voltages. By hand: each cell's voltage by halving from its equation, then the current at which 3·V_lit + V_half = 0, halving again: 111.86 mA. The page computes with Lambert's W function and finds the same. That is 17.0 mA more than the half cell's 94.8 mA: so much the others drive through its shunt."
+          },
+          "motor_point": {
+            "title": "In the sun: 2334.4 rpm",
+            "setting": "The sun, no cell covered.",
+            "reads": "The current through a motor is I = (V_applied − V_cemf)/R_armature. A running motor generates a back EMF proportional to its speed, K_e = V/ω; K_T is the torque divided by the armature current, both in V·s. In series the same current flows through the cells, and their voltages add up.",
+            "why": "Checks the operating point the page shows. By hand from the other end: the voltage V halved until the current a cell gives at V/4 equals what the motor draws at V: 2.156 V, 294.5 mA, 2334.4 rpm. The page halves over the current and finds the same.",
+            "step": "No source joins the cells to the motor. Turning steadily, the motor's torque k·I carries the friction and the load, k·I − τ_f = b·ω; with I = (V − k·ω)/R this gives I = (V + k·τ_f/b)/(R + k²/b). Where this current equals the row's, the motor runs."
+          },
+          "start": {
+            "title": "The motor starts within 58.11 cm",
+            "setting": "The lamp at 58 cm, no cell covered: the motor just turns.",
+            "reads": "The current through a motor is I = (V_applied − V_cemf)/R_armature; K_T is the torque divided by the armature current. Each cell follows its equation, and its light current depends linearly on light intensity. Illumination falls with the square of the distance, and a cone with apex angle 2θ subtends the solid angle Ω = 2π(1 − cos θ).",
+            "why": "Checks how far away the motor still starts. By hand: 50 mA through the standing 4 Ω motor give 0.2 V, 0.05 V across each cell; for that a cell needs 50.6 mA of light current, so 144.5 W/m², and the lamp stands at 58.11 cm.",
+            "step": "No source says when a motor on solar cells starts. Standing, it has no back EMF and is a resistance R; it starts once its torque k·I passes the friction τ_f, so from I = τ_f/k. The row must give this current at V = I·R."
+          }
+        }
+      },
+      "symbols": {
+        "solar_Voc": "a cell's open-circuit voltage",
+        "solar_kTq": "thermal voltage at 300 K",
+        "solar_n": "ideality factor",
+        "solar_IL": "a cell's light current",
+        "solar_I0": "a cell's saturation current",
+        "solar_Voc2": "open-circuit voltage at X times the light",
+        "solar_nkTq": "ideality factor times thermal voltage",
+        "solar_X": "factor of the light intensity",
+        "solar_E": "irradiance on the cells",
+        "solar_d": "the lamp's distance",
+        "solar_FF": "fill factor: with both resistances, without them, with the series resistance",
+        "solar_voc_norm": "normalised open-circuit voltage",
+        "solar_r": "series and shunt resistance over V_OC/I_SC",
+        "solar_R_cell": "the cell's series or shunt resistance",
+        "solar_Isc": "a cell's short-circuit current",
+        "solar_Vcells": "voltage of a lit cell and of the half-covered one",
+        "solar_V": "voltage across a cell",
+        "solar_I": "current through the row",
+        "solar_R": "a cell's series and shunt resistance",
+        "solar_Irow": "current a cell gives at a quarter of the voltage",
+        "solar_Vmotor": "voltage at the motor",
+        "solar_k": "motor constant",
+        "solar_omega": "the motor's angular speed",
+        "solar_Rm": "resistance of the motor's winding",
+        "solar_tau_f": "the motor's friction torque",
+        "solar_b": "load coefficient",
+        "solar_U": "voltage across a cell's diode",
+        "solar_IL_sun": "a cell's light current in the sun, 350 mA",
+        "solar_lamp": "the lamp's usable power, 15 W",
+        "solar_Omega": "solid angle of the light's cone"
+      }
+    }
+  }
+}

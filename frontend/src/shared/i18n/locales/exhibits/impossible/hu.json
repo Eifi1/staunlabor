@@ -1,0 +1,149 @@
+{
+  "experiments": {
+    "impossible": {
+      "view_eye": "A három gerenda, ahogy a szem látja",
+      "view_aside": "Ugyanazok a gerendák oldalról, két látóvonallal a szem felé",
+      "to_eye": "a szem felé",
+      "at": {
+        "beams": "Három egyforma hosszú gerenda háromszöget alkot, és minden sarkában derékszögben állnak egymáshoz. Így látszik. Egyenes gerendákból azonban nincs olyan háromszög, amelynek három derékszöge van.",
+        "look": "Mégis meg van építve. Fordítsa el egy kicsit: két sarok valódi, a harmadik csak nézőpont kérdése. Ott két vég van egymás mögött, 173 cm-re egymástól, messzebb, mint amilyen hosszú egy 100 cm-es gerenda.",
+        "found": "1934-ben a svéd Oscar Reutersvärd kockákból rajzolt ilyen háromszöget. 1958-ban Lionel Penrose és fia, Roger írta le, nem tudva az övéről. 1968-ban Richard Gregory fából épített egyet, az ausztráliai Perthben pedig áll egy, amely 13,5 m magas."
+      },
+      "play": {
+        "title": "Körbejárni a háromszöget",
+        "hint": "Húzza az első képet oldalra, vagy hagyja, hogy a szem körbejárja.",
+        "spot": "A jó helyre",
+        "caption_eye": "Amit a szem lát. Ha a két vég a képen szétválik, szaggatott vonal köti össze őket; a ferde vágásnak saját színe van.",
+        "caption_aside": "Ugyanazok a gerendák egy rögzített helyről, oldalról. Szaggatva a két végtől a szemhez vezető látóvonalak.",
+        "turn_deg": "Oldalra",
+        "turn_deg_hint": "Mennyit ment a szem oldalra a gerendák körül. 0°-nál a jó helyen áll, 180°-nál pont mögötte.",
+        "tilt_deg": "Felfelé",
+        "tilt_deg_hint": "Mennyit emelkedett a szem; 0° alatt alulról néz.",
+        "distance_m": "A szem távolsága",
+        "distance_m_hint": "A két vég közötti középpontig. Közelről az elülső vég vastagabbnak látszik a hátsónál; a kép itt mindig egyformán nagyított.",
+        "thick_cm": "A gerendák vastagsága",
+        "thick_cm_hint": "A gerendák négyzetes keresztmetszetűek, és saroktól sarokig 100 cm hosszúak.",
+        "gap": "Rés a képen",
+        "apart": "A két vég valódi távolsága",
+        "off": "Eltérés az egyenestől",
+        "corner": "Az első valódi sarok a képen",
+        "corner_note": "a térben 90°",
+        "thicker": "Az elülső vég ennyivel látszik vastagabbnak",
+        "room": "Mozgástér az egyenes mellett",
+        "room_note": "amíg a rés olyan széles, mint egy gerenda",
+        "status": {
+          "closed": "Zárva: innen olyan háromszöget lát, amely nem létezhet.",
+          "thicker": "Csak az elülső vég {{percent}} %-kal vastagabbnak látszik a hátsónál.",
+          "behind": "Pont hátulról a két vég ismét egy egyenesen van. Itt azonban az első gerenda vége takarja a harmadikat.",
+          "almost": "Majdnem: a képen a két vég {{gap}} cm-re van egymástól, kevesebbre, mint egy gerenda vastagsága.",
+          "open": "Nyitva: a képen a két vég {{gap}} cm-re van egymástól."
+        }
+      },
+      "model": {
+        "intro": "Három egyenes gerenda, amely páronként három sarokban találkozik, egy síkban fekszik. Ott minden háromszög szögei együtt 180°-ot adnak, és egynél több derékszög nem fér bele.",
+        "angles": "Három derékszög együtt 270° volna, azaz 90°-kal több a kelleténél.",
+        "built": "A térben mást lehet: egy kocka három élét, egyiket a másik után. Mindegyik merőleges a másik kettőre, de az út nem vezet vissza. A kiindulással szemközti csúcsban ér véget.",
+        "diagonal": "A két vég egy kocka szemközti csúcsa, egy testátlónyira egymástól: 100 cm-es gerendáknál 173 cm-re.",
+        "gap": "Ha a szem ezen az átlón néz végig, a két vég a képen egybeesik. θ szöggel mellette, messziről nézve, g-vel nyílnak szét: 10°-nál 30 cm-rel.",
+        "thicker": "Az egyenesen az egyik vég közelebb van a másiknál, ezért vastagabbnak látszik: 60 m-ről 2,9 %-kal, 4 m-ről 55 %-kal. A kép tehát csak nagy távolságból egészen pontos.",
+        "cut": "A képen az első gerendának a harmadik előtt kell állnia, bár ott messzebb van. Ezért a harmadik vége ferdén be van vágva, pontosan az átló mentén: messziről, az egyenesen állva a vágás nem látszik, csak egy finom él marad.",
+        "others": "Nem mindenki építi nyitottan. Francis Tabary szobrai zártak, és elég nagy területről lehetetlennek látszanak, bár nem mindenhonnan.",
+        "kin": "Két rokon ugyanebből az egyetlen nézőpontból él:"
+      },
+      "computed": {
+        "place": "A számítás a nézésből indul: a szem D távolságra áll a két vég közötti középponttól, és oda néz. Időbeli lefolyás nincs, minden kép zárt képlet.",
+        "project": "Minden pont ott látszik, ahol a látóvonala metszi a középponton átmenő síkot. Ami közelebb van a szemhez, nagyobbnak látszik.",
+        "gap": "A két végre alkalmazva ez közelről is megadja a rést. Nagy D esetén a fenti egyszerű képlet marad.",
+        "order": "Hogy melyik lap melyiket takarja, azt nem találgatjuk: három sík négy bemélyedés nélküli tömbre osztja a gerendákat, és a szem oldalán lévő tömb mindig később kerül a képre.",
+        "left_out": "Kimarad a fény és az árnyék, a pupilla és a másik szem. Mindegyik elárulhatná, mi van elöl és mi hátul; az ilyen modelleket ezért egy szemmel a legjobb nézni. A 100 cm-es hossz választott érték."
+      },
+      "sweet": {
+        "cube": "A gerendák egy kocka három éle. Aki pontosan a testátló mentén néz, két szemközti csúcsot ugyanott lát. Két, egymástól 173 cm-re lévő végből a képen egyetlen sarok lesz.",
+        "numbers": "Mellette a rés azonnal kinyílik: egy fok után 3 cm, tíz után 30 cm. 60 m-ről a szem 4,2 m-re állhat az egyenestől, amíg a rés olyan széles lesz, mint egy 12 cm-es gerenda, 4 m-ről csak 26 cm-re.",
+        "brain": "A lehetetlen dolgot tehát nem lehet megépíteni, de olyat igen, amely annak látszik. Ami a képen összeér, azt összetartozónak vesszük. Asztaloknál és házaknál ez beválik. Aki ismeri a trükköt, az is látja a háromszöget."
+      },
+      "trick": {
+        "gap": "Rés a képen",
+        "off": "Eltérés az egyenestől",
+        "thick": "Egy gerenda vastagsága",
+        "here": "Az Ön szeme",
+        "caption": "A rés a képen {{distance}} m távolságból, aszerint, mennyire tér el a szem az átlótól. Hátulról a szöget az egyenes másik végétől számoljuk."
+      },
+      "symbols": {
+        "angles": "Egy háromszög három szöge",
+        "PQ": "A két vég, amely a képen egy sarok legyen",
+        "L": "Egy gerenda hossza saroktól sarokig",
+        "axes": "A három gerenda iránya, egymásra merőlegesek, hosszuk 1",
+        "g": "A két vég közötti rés a képen, a középpontjukon átmenő síkban mérve",
+        "theta": "A szem felé mutató irány és az átló közötti szög",
+        "psi": "A szem elfordulása oldalra",
+        "nu": "A szem elfordulása felfelé",
+        "sPQ": "A gerenda látszó vastagsága a hátsó (P) és az elülső végen (Q)",
+        "D": "A szem távolsága a két vég közötti középponttól",
+        "h": "A két vég távolságának fele, 0,866 L",
+        "p": "A pont helye a képen, a középponttól",
+        "r": "A pont helye a térben, a középponttól",
+        "rperp": "r nézési irányra merőleges része",
+        "u": "Irány a középponttól a szem felé, hossza 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "impossible": {
+          "diagonal": {
+            "title": "A két vég: 173,2 cm-re egymástól",
+            "setting": "100 cm-es gerendák, a szem a jó helyen.",
+            "reads": "A kocka testátlója √3-szor olyan hosszú, mint az éle.",
+            "why": "Azt ellenőrzi, mekkora a gerendák valódi rése ott, ahol a kép zárt."
+          },
+          "corner": {
+            "title": "90°-ból 60° lesz",
+            "setting": "A szem a jó helyen, 60 m-re.",
+            "reads": "Az átló mentén nézve a három tengely a képen 120°-ot zár be. Két találkozó gerenda ezért 60°-ot.",
+            "why": "Azt ellenőrzi, hogy a kép 60°-os szögű háromszög. Egy fok megengedett, mert a forrás a végtelen távolból való nézetre gondol."
+          },
+          "behind": {
+            "title": "Hátulról: ismét egy egyenesen",
+            "setting": "A szem 180°-kal körbement.",
+            "reads": "Egy egyenesnek két oldala van: Perthben is csak két ilyen hely van.",
+            "why": "Azt ellenőrzi, hogy a rés pontosan hátulról is eltűnik."
+          },
+          "ten": {
+            "title": "Tíz fokkal mellette: 30,08 cm rés",
+            "setting": "A szem 60 m-re és 10°-kal oldalra.",
+            "reads": "Két látóvonal a szemtől a két végig, elmetszve a középpontjukon átmenő síkkal.",
+            "why": "A rés képletét olyan számítással ellenőrzi, amely nem ismeri a képletet.",
+            "step": "A forrás csak az egyetlen helyet nevezi meg, számot nem. A szem és a végek koordinátákat kapnak, minden E + k·(X − E) látóvonalat elmetszünk a nézési irányra merőleges síkkal; a két metszéspont távolsága a rés."
+          },
+          "near": {
+            "title": "Közelről, ferdén: 103,9 cm rés",
+            "setting": "A szem 4 m-re, 30°-kal oldalra és 20°-kal feljebb.",
+            "reads": "Két látóvonal a szemtől a két végig, elmetszve a középpontjukon átmenő síkkal.",
+            "why": "Egyszerre ellenőrzi mindkét elfordulást és a közelséget, ahol a távolra szóló egyszerű képlet 100,7 cm-t adna.",
+            "step": "A forrás csak az egyetlen helyet nevezi meg, számot nem. A szem és a végek koordinátákat kapnak, minden E + k·(X − E) látóvonalat elmetszünk a nézési irányra merőleges síkkal; a két metszéspont távolsága a rés."
+          },
+          "thicker": {
+            "title": "4 m-ről: az elülső vég 55 %-kal vastagabb",
+            "setting": "A szem a jó helyen, de csak 4 m-re.",
+            "reads": "Az egyforma vastag gerendák a távolságukkal fordított arányban látszanak nagynak.",
+            "why": "Azt ellenőrzi, mennyire pontos még közelről a zárt kép.",
+            "step": "A forrás megadja az átlót, 1,732 m. Fele a középpont előtt, fele mögötte van: a hátsó vég 4,866 m-re, az elülső 3,134 m-re van, és 4,866/3,134 = 1,553."
+          }
+        }
+      },
+      "symbols": {
+        "impossible_PQ": "A két vég, amely a képen egy sarok legyen",
+        "impossible_L": "Egy gerenda hossza saroktól sarokig",
+        "impossible_g": "A két vég közötti rés a képen, a középpontjukon átmenő síkban mérve",
+        "impossible_D": "A szem távolsága a két vég közötti középponttól",
+        "impossible_h": "A két vég távolságának fele, 0,866 L",
+        "impossible_phi": "A valódi sarok szöge a képen",
+        "impossible_S": "Ahol a P vagy Q véghez vezető látóvonal metszi a kép síkját",
+        "impossible_E": "A szem helye",
+        "impossible_X": "A vég, P vagy Q",
+        "impossible_M": "A két vég közötti középpont",
+        "impossible_k": "A szemtől a végig vezető út azon hányada, ahol a síkot elérjük"
+      }
+    }
+  }
+}

@@ -8,7 +8,6 @@ Runge–Kutta (``tests/unit/ode.py``); the jets to the throw they are.
 from __future__ import annotations
 
 import itertools
-import json
 import math
 from dataclasses import replace
 
@@ -241,7 +240,7 @@ def test_a_run_refuses_a_plug_it_has_no_hole_for_and_times_it_cannot_take():
 
 
 def test_the_browser_s_cases_cross_every_branch_the_page_can_reach():
-    stored = json.loads(load_script("write-experiments-cases.py").TARGET.read_text(encoding="utf-8"))["vessel"]
+    stored = load_script("write-experiments-cases.py").stored()["vessel"]
     ends = [c["run"]["level_m"]["values"][-1] for c in stored]
     holes = [c["vessel"]["holes_m"] for c in stored]
     assert any(end == hs[0] for end, hs in zip(ends, holes, strict=True)), "a tube run down to its lowest hole"

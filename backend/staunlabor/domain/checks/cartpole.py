@@ -6,7 +6,7 @@ and Furuta's rate of the energy, and the stored swing-up paths against their
 end conditions.
 
 The page asks the browser port (``simulate/cartpole.ts``, ``cartpole-run.ts``,
-``cartpole-swing.ts``), held to this engine by ``engine-cases.json``; what is
+``cartpole-swing.ts``), held to this engine by ``simulate/cases``; what is
 measured here is the engine the port copies. The expected values are this
 module's own: its own series for the matrix exponential, its own iteration of
 the Riccati equation, its own energy.

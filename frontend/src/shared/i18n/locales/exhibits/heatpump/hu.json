@@ -1,0 +1,174 @@
+{
+  "experiments": {
+    "heatpump": {
+      "at": {
+        "house": "Odakint −7 °C van, a szoba melege mégis onnan jön. A ház előtti készülék levegőt fúj hideg csövekre, és meleg vizet küld a fűtésbe. Ehhez áram kell neki, de kevesebb, mint amennyi hőt ad.",
+        "ring": "A csövekben hűtőközeg kering. Odakint még a levegőnél is hidegebb, és forr; közben hőt vesz fel. A kompresszor addig nyomja össze a gőzt, amíg melegebb nem lesz a fűtővíznél. Bent cseppfolyóssá válik, és leadja a hőt. Egy szelep engedi vissza.",
+        "fridge": "Ilyen készüléke valószínűleg Önnek is van: a hűtőszekrény a belsejéből szedi ki a hőt, és hátul a konyhának adja le. Váltson át, és nézze meg, mennyi marad belőle a konyhának."
+      },
+      "view_scene": "A hőszivattyú a hideg és a meleg oldal között: a hidegből vett hő, az áram és a leadott hő sávokként, köztük a hűtőközeg körfolyamata",
+      "view_chart": "Hő egy kilowattóra áramból, ha a hideg oldal −20 és 15 °C között van, mért értékekkel",
+      "view_trick": "Tíz kilowattóra hő és a hozzá való áram: padlófűtéssel, radiátorokkal, fűtőszállal",
+      "scene": {
+        "electricity": "áram",
+        "squeeze": "összenyom",
+        "let_go": "kitágul",
+        "boils": "forr",
+        "condenses": "lecsapódik",
+        "house": {
+          "cold": "kinti levegő",
+          "warm": "fűtővíz",
+          "drawn": "a levegőből",
+          "out": "a házba",
+          "back": "{{n}} kWh a falakon át újra kimegy"
+        },
+        "fridge": {
+          "cold": "a hűtőben",
+          "warm": "rács hátul",
+          "drawn": "belülről",
+          "out": "a konyhába",
+          "back": "{{n}} kWh a falon és az ajtón át visszajut"
+        }
+      },
+      "play": {
+        "title": "Hőt emelni",
+        "hint": "Állítsa be, milyen hideg van kint, és milyen meleg víz kell a fűtéshez. Vagy csináljon a hőszivattyúból hűtőszekrényt.",
+        "caption": "A sávok: ami egy kilowattóra árammal áramlik, mind azonos léptékben. A körben a teli cseppek folyadék, a karikák gőz. Szaggatva: ami visszaáramlik, ha mindkét oldal ugyanolyan meleg marad.",
+        "place": "A készülék",
+        "house": {
+          "name": "Házat fűt",
+          "cold": "Kinti levegő",
+          "cold_hint": "A −7 °C és a 7 °C a hőszivattyúk szabványának mérési pontja.",
+          "warm": "Fűtővíz",
+          "warm_hint": "Ilyen melegen indul a víz a fűtésbe. Sok padlófűtésnek elég 35 °C; az 55 °C itt a radiátorokat jelenti.",
+          "gain_tile": "Hő a háznak",
+          "status": "1 kWh áram {{drawn}} kWh hőt emel ki a {{cold}} °C-os levegőből. A házba {{heat}} kWh jut."
+        },
+        "fridge": {
+          "name": "Hűtőszekrényként hűt",
+          "cold": "A hűtőben",
+          "cold_hint": "A hűtőben 4 °C körül, a fagyasztóban −18 °C körül.",
+          "warm": "Rács hátul",
+          "warm_hint": "Ilyen meleg van a hűtőszekrény mögött; 35 °C feltevés.",
+          "gain_tile": "A konyhának marad",
+          "status": "1 kWh áram {{drawn}} kWh hőt hoz ki, hátul {{heat}} kWh jön le. A konyhának 1 kWh marad, mert {{drawn}} kWh visszajut, akár csukva az ajtó, akár nyitva."
+        },
+        "share": "Rész a lehetségesből",
+        "share_hint": "Mennyire közelíti meg a készülék a fizika határát. A 38% 26 megmért hőszivattyúhoz illik, a 100%-ot egy sem éri el.",
+        "cop_tile": "Hő egy kWh áramból",
+        "limit_tile": "Ennél több nem lehet",
+        "lift_tile": "Hőmérséklet-különbség",
+        "ten_tile": "Áram 10 kWh hőhöz",
+        "low_tile": "Nyomás, ahol forr",
+        "high_tile": "Nyomás, ahol lecsapódik",
+        "squeeze_tile": "Nyomásarány"
+      },
+      "chart": {
+        "caption": "A vonal: az Ön választotta víz, a karika az Ön beállítása. Szaggatva: 35 és 55 °C-os víz. Pontok: 19–26 hőszivattyú mért értékeinek mediánja a svájci WPZ vizsgálóközpontban, teli 35 °C-nál, üres 55 °C-nál.",
+        "axis_heat": "kWh hő egy kWh áramból",
+        "axis_cold": "hideg oldal (°C)"
+      },
+      "trick": {
+        "caption": "Háromszor 10 kWh hő, kint −7 °C, a lehetséges 38%-ával számolva. Balra a konnektorból jövő rész, jobbra a levegőből jövő.",
+        "floor": "Padlófűtés, 35 °C: {{n}} kWh áram",
+        "radiators": "Radiátorok, 55 °C: {{n}} kWh áram",
+        "rod": "Fűtőszál: {{n}} kWh áram"
+      },
+      "sweet": {
+        "trick": "Nem a hőért fizetünk, hanem a magasságért. Hő a hideg levegőben is van bőven: a −7 °C-os levegő 266 fokkal van az abszolút nulla fok fölött. Magától azonban csak lejtőn lefelé folyik, a melegből a hidegbe. Felfelé emelni kell, és minél nagyobb a hőmérséklet-különbség, annál több munkába kerül minden kilowattóra.",
+        "numbers": "Ezért illik olyan jól a padlófűtés a hőszivattyúhoz: nagy felülete már 35 °C-os vízzel is melegít. Az 55 °C-os radiátorok, ha kint −7 °C van, 42 helyett 62 fok különbséget kívánnak, és ebben a modellben ugyanaz a hő 39%-kal több áramba kerül: 10 kWh hőhöz 3,6 helyett 5,0 kWh kell.",
+        "kitchen": "A hűtőszekrénynél a konyha semmit sem nyer az emelésen. Amit hátul lead, azt nagyrészt előbb a konyhától vette el, mert a falakon és az ajtón át mindig jut be hő. Ami marad, az jött a konnektorból. Ezért a nyitott hűtőszekrény sem hűti tartósan a konyhát, hanem fűti."
+      },
+      "model": {
+        "intro": "Egy kilowattóra áramot követünk. Q a hő, W a munka, a w index a meleg, a c a hideg oldalt jelöli.",
+        "balance": "Az energia nem vész el: a meleg oldalon az jön ki, ami a hidegből jött, és hozzá a munka. Hogy ez hányszor több hő, mint áram, azt teljesítménytényezőnek hívják.",
+        "limit_intro": "Mennyi hőt emelhet fel egy kilowattóra? A határt a termodinamika második főtétele szabja meg. A hőmérséklet itt kelvinben számít, az abszolút nulla foktól.",
+        "limit": "A hőt elosztjuk a hőmérsékletével: a meleg oldalon ebből nem jöhet ki kevesebb, mint amennyi a hidegen bement. Ebből adódik a lehető legnagyobb teljesítménytényező, amely Sadi Carnot nevét viseli.",
+        "limit_numbers": "−7 °C-ról 35 °C-ra ez 308,15 K osztva 42 K-nel: legfeljebb 7,34 kWh hő kilowattóránként.",
+        "share": "Ezt egyetlen készülék sem éri el: a kompresszor súrlódik, a szelepnél munka vész el, és mindkét csőnél hőmérsékletesés kell, hogy a hő egyáltalán áramoljon. Mindez itt egyetlen g számban van.",
+        "share_numbers": "A g = 0,38 a WPZ vizsgálóközpont méréseihez van igazítva: nyolc mérési ponton a medián készülék a határ 0,36–0,41 részét érte el. −7 °C és 35 °C mellett ez 2,79 kWh hő, ebből 1,79 kWh a levegőből. Az egyes készülékek ott 2,2 és 3,6 között voltak.",
+        "refrigerant": "Hogy a hő magától menjen át a levegőből a hűtőközegbe, annak hidegebbnek kell lennie a levegőnél, bent pedig melegebbnek a víznél. Mindkettőről a nyomás gondoskodik: kis nyomáson a folyadék már alacsony hőmérsékleten forr, nagy nyomáson a gőz csak magas hőmérsékleten csapódik le. Itt propánnal és mindkét oldalon feltételezett 5 fok távolsággal számolunk.",
+        "refrigerant_numbers": "Ha kint −7 °C van, a propán tehát −12 °C-on forr 3,2 bar nyomáson, és 40 °C-on csapódik le 13,7 bar nyomáson. A kompresszor 4,2-szeresére emeli a nyomást. Az 55 °C-os radiátorokhoz 21,2 bar kell, 6,6-szeres.",
+        "fridge_intro": "A hűtőszekrény ugyanez a készülék, csak mindkét oldala a konyhában van. Ha belül ugyanolyan hideg marad, annyi hő jut vissza, amennyit kihoz.",
+        "fridge": "A konyhának a különbség marad: pontosan az áram. Ez minden teljesítménytényezőre igaz, csukott és nyitott ajtónál is; nyitott ajtóval a készülék csak tovább jár."
+      },
+      "computed": {
+        "intro": "Nincs mit szimulálni: minden szám egy képletből következik. Egy kívánt hőhöz azt kérdezzük, mennyi áramba kerül.",
+        "work": "Egy Q hőhöz szükséges áram a hőmérséklet-különbséggel nő. 10 kWh-hoz −7 °C-ról 35 °C-ra 3,6 kWh kell.",
+        "measured": "A mért értékek a WPZ vizsgálóközpont 2026. május 29-i táblázatából valók, az EN 14511 szabvány 2011-es és 2013-as kiadása szerinti részből: 26 levegő-víz hőszivattyú, pontonként a mediánjuk. Egyetlen g értékkel az oldal mind a nyolc pontot 8%-on belül eltalálja. Ha levegő és víz helyett a hűtőközeg hőmérsékletei között számolunk, a rész nagyobb, 0,43–0,52.",
+        "pressure": "A propán nyomását az amerikai NIST intézet táblázata adja meg 5 fokonként. Két pont között a logaritmusa 1/T függvényében majdnem egyenes, így olvassuk le.",
+        "left_out": "Kimaradt: a kinti készülék dere, kivéve ami a mérésekben benne van; a visszafogottan járó készülékek; a fűtés szivattyúi és a zuhany meleg vize; hogy a készülék egyáltalán mennyi hőt tud adni; és az év enyhe és hideg napjaival. Hogy a hűtőszekrény is a lehetséges 38%-át éri el, feltevés; ami a konyhának marad, nem függ tőle."
+      },
+      "symbols": {
+        "Qw": "a melegen kijövő hő",
+        "Qc": "hő a hideg oldalról",
+        "W": "munka, itt az áram",
+        "cop": "teljesítménytényező: hő az áramhoz képest",
+        "Tw": "a meleg oldal abszolút hőmérséklete",
+        "Tc": "a hideg oldal abszolút hőmérséklete",
+        "max": "a lehető legnagyobb teljesítménytényező",
+        "g": "a lehetségesnek a készülék által elért része",
+        "Qw_fridge": "a hő, amelyet a hűtőszekrény hátul lead",
+        "Qc_fridge": "a hő, amelyet belülről kihoz, és amely a konyhából visszajut",
+        "ps": "az a nyomás, amelyen a propán forr és lecsapódik",
+        "T": "a propán abszolút hőmérséklete",
+        "T12": "a táblázat két hőmérséklete alatta és fölötte",
+        "p12": "a hozzájuk tartozó nyomások"
+      }
+    },
+    "checks": {
+      "cases": {
+        "heatpump": {
+          "textbook": {
+            "title": "0-ról 35 °C-ra: legfeljebb 8,8",
+            "setting": "0 °C a hideg oldalon, 35 °C-os víz.",
+            "reads": "A lehető legnagyobb teljesítménytényező a meleg hőmérséklet osztva a különbséggel, mindkettő kelvinben. A forrás 308 K-nel és 273 K-nel számol.",
+            "why": "A Carnot-féle határt ellenőrzi. Kézzel: 308/(308 − 273) = 8,8. Az oldal 308,15 K-nel számol, és 8,804 jön ki."
+          },
+          "frost": {
+            "title": "Mérve −7 °C-on, 35 °C-os vízzel: 2,85",
+            "setting": "−7 °C-os levegő, 35 °C-os víz, a lehetséges 38%-a.",
+            "reads": "A WPZ vizsgálóközpont táblázatában szereplő 26 hőszivattyú mediánja. A mediánt mi képeztük; a táblázat minden készüléket külön ad meg.",
+            "why": "A modellt ellenőrzi fagyos napon. A 0,38 a táblázat mind a nyolc pontjához van igazítva, ezért ez nem jóslat. Az oldal 2,79-et számol, 2,2%-kal kevesebbet."
+          },
+          "radiators": {
+            "title": "Mérve 7 °C-on, 55 °C-os vízzel: 2,80",
+            "setting": "7 °C-os levegő, 55 °C-os víz, a lehetséges 38%-a.",
+            "reads": "Az ezen a ponton megmért 24 hőszivattyú mediánja.",
+            "why": "A modellt ott ellenőrzi, ahol a legrosszabbul illik. Az oldal 2,60-at számol, 7,2%-kal kevesebbet: egyetlen rész minden pontra egyszerűsítés."
+          },
+          "boils": {
+            "title": "Propán −12 °C-on: 3,23 bar",
+            "setting": "−7 °C-os levegő; a propán 5 fokkal lejjebb forr.",
+            "reads": "A propán gőznyomása −12 °C-on a NIST Chemistry WebBook szerint.",
+            "why": "A leolvasást ellenőrzi a táblázat két pontja, −15 és −10 °C között. Az oldal 3,2297 bart számol."
+          },
+          "condenses": {
+            "title": "Propán 43 °C-on: 14,67 bar",
+            "setting": "38 °C-os víz; a propán 5 fokkal feljebb csapódik le.",
+            "reads": "A propán gőznyomása 43 °C-on a NIST Chemistry WebBook szerint.",
+            "why": "A leolvasást ellenőrzi a meleg végen, 40 és 45 °C között."
+          },
+          "kitchen": {
+            "title": "Ami a konyhának marad: 1 kWh",
+            "setting": "A hűtőszekrény belül 4 °C-kal, hátul 35 °C-kal, minden veszteség nélkül.",
+            "reads": "Fűtésnél a melegen kijövő hő számít, hűtésnél a hidegből kihozott. A két teljesítménytényező pontosan 1-gyel tér el: ez az áram.",
+            "why": "A konyha mérlegét ellenőrzi. A lépés: a kihozott hő a konyhából visszajut, tehát a különbség marad. Kézzel: 308,15/31 − 277,15/31 = 1.",
+            "step": "Minden kWh áramra hátul T_w/(T_w − T_c) jön ki, belül T_c/(T_w − T_c) tűnik el. A kivont hő a konyhából visszaszivárog; a különbség marad, pontosan 1."
+          }
+        }
+      },
+      "symbols": {
+        "heatpump_max": "a lehető legnagyobb teljesítménytényező",
+        "heatpump_cop": "teljesítménytényező",
+        "heatpump_g": "rész a lehetségesből",
+        "heatpump_Tw": "a meleg oldal hőmérséklete",
+        "heatpump_Tc": "a hideg oldal hőmérséklete",
+        "heatpump_ps": "a propán gőznyomása",
+        "heatpump_Qw": "a hátul kijövő hő",
+        "heatpump_Qc": "a belülről kihozott hő",
+        "heatpump_W": "áram"
+      }
+    }
+  }
+}

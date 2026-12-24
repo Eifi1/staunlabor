@@ -1,0 +1,138 @@
+{
+  "experiments": {
+    "spring": {
+      "at": {
+        "weight": "Un poids est suspendu à un long ressort hélicoïdal. On le tire un peu vers le bas et on le lâche : il monte et descend.",
+        "trade": "Peu à peu ce mouvement vertical faiblit, et le poids se met à tourner dans un sens puis dans l’autre – jusqu’à ce qu’il ne fasse plus que tourner, sans monter ni descendre. Puis le mouvement vertical revient, encore et encore. Avec le ressort de cette page, l’aller et retour dure 27,3 s.",
+        "nuts": "Quatre écrous sur des bras, sur les côtés du poids, se vissent vers l’intérieur ou l’extérieur. À un seul endroit le mouvement vertical se change entièrement en rotation."
+      },
+      "view": "Le poids sur son ressort, vu de face, avec les quatre bras et leurs écrous",
+      "play": {
+        "title": "Tirer et tourner le poids",
+        "hint": "Tirez le poids vers le bas ou le haut, et poussez-le de côté pour le tourner ; lâché, il oscille. Ou choisissez un départ. Les barres montrent quelle part de l’énergie se trouve dans le mouvement vertical et dans la rotation.",
+        "let_go": "Lâcher :",
+        "starts": {
+          "down": "Tiré vers le bas",
+          "twisted": "Tourné",
+          "fast": "Mode le plus rapide",
+          "slow": "Mode le plus lent"
+        },
+        "energy": "Énergie du mouvement vertical et de la rotation",
+        "bobbing": "Mouvement vertical",
+        "twisting": "Rotation"
+      },
+      "figures": {
+        "bobbing": "Période du mouvement vertical seul",
+        "twisting": "Période de la rotation seule",
+        "tuned": "Accordé à",
+        "beat": "Aller et retour",
+        "share": "Part qui passe dans la rotation"
+      },
+      "change": {
+        "title": "Modifier l’objet",
+        "hint": "Les écrous fixent la paresse avec laquelle le poids tourne : plus à l’extérieur il tourne plus lentement, plus à l’intérieur plus vite. Ce n’est que s’il tourne aussi vite qu’il monte et descend que le mouvement vertical passe entièrement dans la rotation.",
+        "nuts": "Distance des écrous à l’axe",
+        "nuts_hint": "À 20,0 mm le ressort est accordé.",
+        "damping": "Amortissement"
+      },
+      "model": {
+        "intro": "Le ressort agit deux fois : étiré, il ramène le poids ; tordu, il le fait tourner en retour. Mais un ressort hélicoïdal se tord aussi un peu quand on l’étire, et inversement – ce couplage relie les deux oscillations.",
+        "equation": "Les deux équations du mouvement telles que Berg et Marshall les écrivent : chaque oscillation pour elle-même, et le couplage ε par lequel l’étirement fait tourner le poids et la torsion le tire. Ici z compte vers le bas.",
+        "inertia": "Le moment d’inertie du poids : celui du corps et celui des quatre écrous, chacun comme un point à sa distance de l’axe. C’est là qu’on règle l’objet.",
+        "modes": "Deux mouvements où mouvement vertical et rotation gardent un même rythme : les modes propres. Leurs pulsations sont les racines de cette équation ; tout autre mouvement est une somme des deux.",
+        "beat": "Tiré vers le bas, le poids est à peu près pour moitié dans chaque mode propre. Ils se décalent lentement puis se retrouvent ; pendant ce temps l’énergie passe une fois dans la rotation et revient au mouvement vertical."
+      },
+      "symbols": {
+        "z": "de combien le poids se trouve sous sa position de repos",
+        "theta": "de combien il est tourné",
+        "m": "la masse du poids, avec un tiers de celle du ressort",
+        "I": "son moment d’inertie par rapport à l’axe vertical",
+        "k": "la raideur du ressort contre l’étirement",
+        "delta": "la raideur du ressort contre la torsion",
+        "epsilon": "le couplage entre étirement et torsion",
+        "I0": "le moment d’inertie du corps sans les écrous",
+        "mn": "la masse d’un écrou, 10 g",
+        "r": "la distance des écrous à l’axe",
+        "omega": "les pulsations des deux modes propres, la plus rapide d’abord",
+        "alone": "les pulsations du mouvement vertical seul et de la rotation seule",
+        "beat": "le temps pendant lequel l’énergie passe une fois dans la rotation et revient",
+        "c": "le couplage, rapporté à la masse et au moment d’inertie"
+      },
+      "sweet": {
+        "modes": "Accordé, le poids tourne seul exactement aussi vite qu’il monte et descend seul. Alors seulement tout passe – après un demi-battement le poids ne monte ni ne descend plus et ne fait que tourner.",
+        "beat": "Avec les écrous à {{r}} mm, l’énergie passe une fois dans la rotation et revient en {{beat}} s, et environ {{share}} % arrivent dans la rotation.",
+        "detuned": "Désaccordé, jamais tout ne passe, seulement cette part : d’autant moins que les deux rythmes sont éloignés, comparés au couplage.",
+        "tuned": "Tout passe avec les écrous à {{tuned}} mm. À 35 mm, seule la moitié environ arrive dans la rotation, 48 %, et le mouvement vertical revient déjà après 19,9 s."
+      },
+      "chart": {
+        "energy": "Part de l’énergie",
+        "time": "Temps",
+        "share": "Part qui passe dans la rotation",
+        "nuts": "Distance des écrous"
+      },
+      "computed": {
+        "system": "Quatre équations du premier ordre : le déplacement, la torsion et leurs vitesses, écrites ici sans l’amortissement. Le moteur de calcul les résout par la méthode de Runge-Kutta, par pas d’une milliseconde ; la page fait de même avec les mêmes pas, quelques dizaines par image."
+      }
+    },
+    "checks": {
+      "cases": {
+        "spring": {
+          "fast_mode": {
+            "title": "Le mode le plus rapide",
+            "setting": "Le ressort de la page, écrous à 20 mm, sans amortissement ; « Mode le plus rapide » : tourné de 1 rad et tiré autant que le demande l’éq. (28).",
+            "reads": "Dans un mode propre, le poids monte, descend et tourne au même rythme, et rien ne passe de l’un à l’autre. Sa pulsation ω₁ est la plus grande racine de l’éq. (7), sa période 2π/ω₁.",
+            "why": "Vérifie la boucle temporelle de la page, le couplage ε/2 dans les deux équations et le départ selon l’éq. (28) : 2,574328 s. Si le couplage était faux, le mode se déferait et la période ne tiendrait pas.",
+            "step": "La première source donne les équations du mouvement, la deuxième ω₁ et ω₂, la troisième le rapport z₀/θ₀ d’un mode propre. À une pulsation ω correspond la période 2π/ω."
+          },
+          "slow_mode": {
+            "title": "Le mode le plus lent",
+            "setting": "Le même ressort, « Mode le plus lent » : tourné de 1 rad et poussé vers le haut autant que le demande l’éq. (29).",
+            "reads": "Le second mode propre : mouvement vertical et rotation au même rythme, couplés en sens inverse. Sa pulsation ω₂ est la plus petite racine de l’éq. (7), sa période 2π/ω₂.",
+            "why": "Vérifie la même chose sur le mode le plus lent : 2,842581 s. Avec le plus rapide, il fixe les deux racines, donc aussi le battement.",
+            "step": "Comme pour le mode le plus rapide, avec ω₂ et l’éq. (29)."
+          },
+          "beat": {
+            "title": "Aller et retour",
+            "setting": "Le même ressort, « Tiré vers le bas » ; la tuile « Aller et retour ».",
+            "reads": "L’énergie va et vient au battement des deux modes propres, ω_B = ω₁ − ω₂ : une fois dans la rotation et retour en 2π/ω_B.",
+            "why": "Vérifie la formule de la page pour les deux pulsations contre l’éq. (7) telle qu’imprimée, avec ε²/mI sous la racine : 27,27920 s.",
+            "step": "La première source donne ω₁ et ω₂, la seconde ω_B = ω₁ − ω₂ comme pulsation de battement ; à elle correspond le temps 2π/ω_B."
+          },
+          "measured": {
+            "title": "Aussi vite que mesuré",
+            "setting": "Le même ressort : le pendule même de Berg et Marshall, m, k, δ et I tels que mesurés, ε tiré de leur mesure ; « Tiré vers le bas ».",
+            "reads": "Berg et Marshall ont mesuré ω_B = 0,232 rad/s sur leur pendule : l’énergie passe dans la rotation et revient en 2π/ω_B = 27,08 s.",
+            "why": "Vérifie le modèle sur un vrai pendule : 27,28 s calculées, à 0,7 % de la mesure. Leur ε a été obtenu avec ω = 2,31 rad/s mesuré, alors que k/m donne 2,33 rad/s ; les deux restent dans leurs ±0,02 rad/s. 2 % sont admis."
+          },
+          "energy": {
+            "title": "L’énergie se conserve",
+            "setting": "Le même ressort, « Tiré vers le bas », 2 cm ; après 60 s, 60 000 pas.",
+            "reads": "Sans amortissement l’énergie reste la même, mouvement et tension ensemble. Au départ, c’est l’étirement seul, ½k·z₀² = 0,56 mJ.",
+            "why": "Vérifie la boucle temporelle et que le couplage dans les deux équations correspond à son énergie ½εzθ : 0,560000 mJ au départ et après 60 s, égales à 10⁻¹⁰ près.",
+            "step": "La source donne le lagrangien L = T − V avec V = ½kz² + ½δθ² + ½εzθ ; l’énergie est T + V."
+          }
+        }
+      },
+      "symbols": {
+        "spring_T1": "période du mode le plus rapide",
+        "spring_T2": "période du mode le plus lent",
+        "spring_omega12": "pulsations des deux modes propres",
+        "spring_omega2": "pulsation du mode le plus lent",
+        "spring_omega_z": "pulsation du mouvement vertical seul, au carré",
+        "spring_omega_theta": "pulsation de la rotation seule, au carré",
+        "spring_epsilon": "couplage entre étirement et torsion",
+        "spring_z0": "déplacement au départ, vers le bas",
+        "spring_theta0": "torsion au départ",
+        "spring_T_beat": "temps pour passer une fois dans la rotation et revenir",
+        "spring_omega_B": "pulsation de battement",
+        "spring_omega_B_measured": "pulsation de battement mesurée",
+        "spring_E": "énergie du poids et du ressort",
+        "spring_z": "déplacement vers le bas",
+        "spring_theta": "torsion",
+        "spring_k": "raideur du ressort contre l’étirement",
+        "spring_delta": "raideur du ressort contre la torsion",
+        "spring_pull": "de combien le poids est tiré vers le bas au départ"
+      }
+    }
+  }
+}

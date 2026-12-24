@@ -11,7 +11,7 @@ The collaboration's own wiki answers a script with a check for bots and was
 left alone.
 
 The page runs the browser port (``simulate/turing.ts``), held to this engine by
-``engine-cases.json``; there the champion of five cards is walked, all
+``simulate/cases``; there the champion of five cards is walked, all
 47,176,870 steps, and here its laps are added.
 """
 

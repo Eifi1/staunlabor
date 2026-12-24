@@ -19,7 +19,7 @@ abstract only and is cited for no number.
 
 What is measured is the engine's :func:`~staunlabor.domain.experiments.turing_patterns.figures`,
 its ring and its steps, the numbers the page shows through its port
-(``simulate/zebra.ts``, held to the engine by ``engine-cases.json``). The
+(``simulate/zebra.ts``, held to the engine by ``simulate/cases``). The
 expected values are the sources' formulas worked by hand, the marginal
 reaction rates from Khudhair et al.'s Jacobian, not the engine's.
 """

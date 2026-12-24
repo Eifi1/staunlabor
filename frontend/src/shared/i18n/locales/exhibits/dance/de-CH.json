@@ -1,0 +1,192 @@
+{
+  "experiments": {
+    "dance": {
+      "at": {
+        "build": "Eine Kunststoffplatte wird mit einem Stück Leder gerieben und dann auf eine Kupferplatte mit Rand gelegt, wenige Zentimeter über dem Kupfer. Im Spalt liegen kleine Kügelchen aus Styropor.",
+        "dance": "Kaum liegt die Platte auf, springen die Kügelchen los: hinauf zur Platte, hinunter zum Kupfer, viele Male pro Sekunde. Mit der Zeit werden sie langsamer, eines nach dem anderen bleibt liegen, und nach einigen Sekunden ist alles still.",
+        "beads": "Die Seite rechnet mit 25 Kügelchen von 1.2 bis 1.8 mm Radius unter einer Platte von 20 × 20 cm, 3 cm über dem Kupfer."
+      },
+      "view": "Die Kunststoffplatte über dem Kupfer von der Seite, dazwischen die Kügelchen, nach ihrer Ladung gefärbt",
+      "play": {
+        "title": "Die Platte reiben",
+        "hint": "Die Platte ist gerieben und liegt auf. Die Kügelchen sind nach ihrer Ladung gefärbt, je kräftiger, desto mehr. «Reiben» lädt die Platte neu auf; die Ladung, die Grösse der Kügelchen und den Spalt stellen Sie daneben ein.",
+        "rub": "Reiben",
+        "plastic": "Kunststoffplatte",
+        "copper": "Kupfer, geerdet",
+        "supply_short": "Netzgerät",
+        "positive": "positiv geladen",
+        "negative": "negativ geladen",
+        "plate": "Ladung der Platte",
+        "rate": "Runden pro Sekunde",
+        "caption": "Kügelchen und Platten sind nach ihrer Ladung gefärbt. Darunter die letzten {{seconds}} s: die Ladung der Platte und die Runden pro Sekunde aller Kügelchen; gestrichelt die Ladung, bei der das kleinste Kügelchen gerade noch abhebt.",
+        "trace": "Die Ladung der Platte und die Runden pro Sekunde in den letzten {{seconds}} s; ab {{lift}} nC hebt das kleinste Kügelchen ab",
+        "weak": "Zu wenig Ladung: Kein Kügelchen hebt ab. Das kleinste braucht {{first}} nC auf der Platte.",
+        "over": "Nach {{time}} s ist der Tanz vorbei: Alle Kügelchen liegen still.",
+        "held_status": "Am Netzgerät verliert die Platte nichts: {{dancing}} von {{total}} Kügelchen tanzen weiter.",
+        "dancing": "{{dancing}} von {{total}} Kügelchen tanzen.",
+        "plate_mode": "Die Platte",
+        "plates": {
+          "rubbed": "gerieben",
+          "held": "am Netzgerät"
+        },
+        "air": "Luft",
+        "air_hint": "Ohne Luft hüpfen die Kügelchen wie im Vakuum: schneller, und weiter, bis die Platte weniger Ladung trägt.",
+        "time": "Zeit",
+        "field": "Feld zwischen den Platten",
+        "current": "Strom",
+        "charge": "Ladung nach dem Reiben",
+        "charge_hint": "Hier 100 nC auf 20 × 20 cm. Je mehr Ladung, desto stärker das Feld; über 1062.5 nC schlüge ein Funke durch die Luft.",
+        "radius": "Grösse der Kügelchen (Radius)",
+        "radius_hint": "Der mittlere Radius; die Kügelchen sind bis zu {{spread}} % kleiner und grösser. Grössere brauchen ein stärkeres Feld, um abzuheben.",
+        "gap": "Spalt",
+        "gap_hint": "Vom Kupfer bis zur Unterseite der Platte. Ein weiterer Spalt heisst längere Wege beim selben Feld."
+      },
+      "figures": {
+        "title": "Was der Aufbau ergibt",
+        "hint": "Für die Ladung, die Grösse und den Spalt, die Sie oben eingestellt haben, und das mittlere Kügelchen.",
+        "field": "Feld nach dem Reiben",
+        "bead": "Ladung eines Kügelchens",
+        "lift": "Ladung, die es anhebt",
+        "across": "Erster Flug zur Platte",
+        "rate": "Runden pro Sekunde, Ladung gehalten",
+        "current": "Strom eines Kügelchens",
+        "stop": "Ladung, bei der es aufhört",
+        "still": "Tanz vorbei nach",
+        "left": "Bleibt auf der Platte",
+        "verdict": "Nein. Auf der Platte bleiben {{left}} nC von {{start}} nC, {{share}} %. Ein ruhendes Kügelchen hebt erst ab, wenn die Platte mindestens {{first}} nC trägt: Darum tanzt nichts mehr, auch wenn man die Platte neu auflegt. Erst neues Reiben bringt den Tanz zurück.",
+        "verdict_weak": "Hier tanzt nichts: Ein ruhendes Kügelchen hebt erst ab, wenn die Platte mindestens {{first}} nC trägt."
+      },
+      "model": {
+        "intro": "Die geriebene Platte trägt eine Ladung Q. Im Kupfer darunter, das geerdet ist, sammelt sich gleich viel Ladung mit umgekehrtem Vorzeichen. Dazwischen herrscht ein gleichmässiges Feld.",
+        "field": "Das Feld im Spalt: die Ladung der Platte, auf ihre Fläche verteilt. Beim Exponat 100 nC auf 20 × 20 cm, 282 kV/m.",
+        "charge": "Ein Kügelchen, das eine Platte berührt, nimmt Ladung von ihr auf: π²/6-mal so viel, wie auf einem gleich grossen Stück Platte sitzt. So rechnete Maxwell für eine leitende Kugel auf einer Ebene. Das mittlere Kügelchen trägt beim Exponat 116 pC.",
+        "lift": "Auf dem Kupfer trägt es die Ladung des Kupfers und wird nach oben gedrückt. Weil die Ebene es dabei noch festhält, ist dieser Druck nur 83 % von q·E. Es hebt ab, sobald er sein Gewicht übertrifft: das mittlere Kügelchen ab 90 kV/m, also 31.9 nC auf der Platte.",
+        "flight": "Im Flug ist es eine Ladung im Feld: Auf das Kügelchen wirken q·E, sein Gewicht und der Luftwiderstand. Vom Kupfer kommend ist q negativ, und es fliegt hinauf; von der Platte kommend ist q positiv, und es fliegt hinunter.",
+        "touch": "Bei jeder Berührung behält es den Anteil e seiner Geschwindigkeit, angenommen die Hälfte, und tauscht seine Ladung gegen die der berührten Platte. Die Kunststoffplatte gibt dabei her, was das Kügelchen mitnimmt; am Kupfer liefert die Erde nach.",
+        "current": "Jede Runde trägt 2q von der Platte zum Kupfer. Bei f Runden pro Sekunde ist das ein Strom, und was er davonträgt, fehlt der Platte.",
+        "stop": "Ohne Luft hüpft ein Kügelchen so lange, bis q·E unter den Anteil (1 − e²)/(1 + e²) seines Gewichts fällt: Den Rest bringt der Schwung, den es von Runde zu Runde mitnimmt. Das mittlere Kügelchen hört ohne Luft bei 63.6 kV/m auf, mit Luft schon bei 69.1 kV/m, beides unter den 90 kV/m, die es aus der Ruhe anheben.",
+        "foam": "Was die Seite für Styropor annimmt: Die Formeln gelten für leitende Kugeln, Styropor aber isoliert. Die Seite nimmt an, dass ein Feuchtigkeitsfilm auf seiner Oberfläche die Ladung während der Berührung ganz aufnimmt, und dass die Kunststoffplatte dort, wo ein Kügelchen sie berührt, Ladung abgibt wie ein Leiter. Echtes Styropor lädt sich langsamer und weniger auf: Es hüpft seltener, und sein Tanz dauert länger als hier gerechnet."
+      },
+      "symbols": {
+        "E": "das Feld zwischen den Platten",
+        "Q": "die Ladung der Kunststoffplatte",
+        "eps0": "die elektrische Feldkonstante",
+        "A": "die Fläche der Platte",
+        "q": "die Ladung eines Kügelchens: positiv wie die Platte, nachdem es sie berührt hat, negativ, nachdem es das Kupfer berührt hat",
+        "r": "der Radius des Kügelchens",
+        "F0": "der Druck des Feldes auf ein liegendes Kügelchen",
+        "zeta": "die Summe 1 + 1/2³ + 1/3³ + …, rund 1.202",
+        "m": "die Masse des Kügelchens",
+        "g": "die Erdbeschleunigung",
+        "rho": "die Dichte des Styropors",
+        "v": "die Geschwindigkeit des Kügelchens, nach oben positiv",
+        "t": "die Zeit",
+        "rhoL": "die Dichte der Luft",
+        "cd": "der Luftwiderstandsbeiwert einer Kugel",
+        "e": "der Anteil der Geschwindigkeit, der bei einer Berührung bleibt",
+        "vv": "die Geschwindigkeit vor und nach der Berührung",
+        "qq": "die Ladung des Kügelchens vor und nach der Berührung",
+        "dQ": "um so viel ändert sich die Ladung der Kunststoffplatte, wenn ein Kügelchen sie berührt",
+        "I": "der Strom, den ein Kügelchen trägt",
+        "dt": "die Dauer einer Runde",
+        "f": "die Runden pro Sekunde",
+        "Ec": "das Feld, bei dem ein hüpfendes Kügelchen aufhört"
+      },
+      "computed": {
+        "system": "Zwischen zwei Berührungen ist die Kraft auf ein Kügelchen fest: Seine Ladung, das Feld und sein Gewicht ändern sich nicht. Mit einem Luftwiderstand, der mit dem Quadrat der Geschwindigkeit wächst, hat dieser Flug eine exakte Lösung. Die Seite rechnet damit von Berührung zu Berührung: Sie sucht das Kügelchen, das als nächstes eine Platte erreicht, rechnet bis zu diesem Moment und wendet die Berührung an.",
+        "exact": "Mit der Kraft strebt die Geschwindigkeit gegen die Endgeschwindigkeit V, und der Weg ist ein Logarithmus. Gegen die Kraft gilt dasselbe mit tan statt tanh, bis das Kügelchen umkehrt. Ohne Luft wird daraus der gewöhnliche Wurf.",
+        "u": "die Geschwindigkeit in Einheiten von V, zu Beginn u₀",
+        "V": "die Endgeschwindigkeit, bei der Luftwiderstand und Kraft gleich sind",
+        "a": "die Kraft pro Masse, aus q·E/m und g",
+        "k": "der Luftwiderstand pro Meter Weg, ρ_L·c_d·π·r²/(2m)",
+        "y": "die Höhe des Kügelchens über dem Kupfer, zu Beginn y₀",
+        "touches": "Berührt ein Kügelchen die Kunststoffplatte, sinkt deren Ladung, und alle anderen fliegen von diesem Moment an im schwächeren Feld weiter. Am Kupfer ändert sich nur das berührende Kügelchen. Wäre der Hüpfer nach einem Rückprall am Kupfer kürzer als 0.1 ms, bleibt das Kügelchen liegen.",
+        "check": "Die Tests der Seite halten jeden Flug gegen die Bewegungsgleichung, Schritt für Schritt gerechnet (Runge-Kutta), und die Rechnung in Ihrem Browser Bild für Bild gegen die des Rechenkerns der Seite.",
+        "left_out": "Weggelassen: dass die Ladungen der fliegenden Kügelchen das Feld verändern und einander abstossen; ihre Bewegung zur Seite und ihre Zusammenstösse; der Rand der Platte; ihre Form, Stücke statt Kugeln, und ihr Drehen; die Kraft nahe einer Platte, die im Flug als q·E und beim liegenden Kügelchen als F₀ gerechnet wird; Ladung, die durch die Luft abfliesst. Die Werte sind ein Beispiel: Styropor mit 20 kg/m³, e = 0.5 und ein Luftwiderstandsbeiwert von 0.47."
+      },
+      "sweet": {
+        "shuttle": "Der Trick: Jedes Kügelchen ist ein Taxi für Ladung. Am Kupfer lädt es sich negativ auf und fliegt zur Platte, dort lädt es sich positiv auf und fliegt zurück. Jede Runde bringt 2q von der Platte ins Kupfer. Hielte ein Netzgerät die Ladung fest, wären es 890 Runden pro Sekunde für alle 25 Kügelchen zusammen, ein Strom von 0.21 µA.",
+        "square": "Doppelte Ladung heisst doppelt so viel pro Runde und doppelt so viele Runden: viermal der Strom. Darum fällt die Ladung nicht wie beim Zerfall in gleichen Zeiten auf die Hälfte. Beim Exponat ist die erste Hälfte nach einer halben Sekunde weg, die nächste Hälfte braucht eine ganze Sekunde.",
+        "stop": "Und der Tanz hört auf, bevor die Platte leer ist: Ein hüpfendes Kügelchen nimmt Schwung von Runde zu Runde mit und kommt noch hinauf, wo das Feld es aus der Ruhe nicht mehr anheben könnte. Beim Exponat ist nach 4.5 s und 651 Runden Schluss, und 22.2 nC bleiben auf der Platte, gut ein Fünftel. Das kleinste Kügelchen bräuchte 28.5 nC, um wieder abzuheben, das grösste 34.9 nC. Die grossen hören zuerst auf, die kleinen zuletzt.",
+        "foam": "Echte Styroporkügelchen nehmen ihre Ladung langsamer und nicht ganz auf. Sie hüpfen darum seltener und tragen weniger; ihr Tanz dauert länger als hier gerechnet, verläuft aber gleich: erst wild, dann langsamer, und still, bevor die Platte leer ist."
+      },
+      "chart": {
+        "hint": "Die Runden pro Sekunde des mittleren Kügelchens über der Ladung der Platte, wenn ein Netzgerät sie festhält. Aus der Ruhe beginnt es erst beim Abheben; schon hüpfend macht es weiter bis zum Aufhören. Für Ihren Aufbau, {{travel}} mm Flugweg.",
+        "rest": "aus der Ruhe",
+        "hopping": "schon hüpfend",
+        "rate": "Runden pro Sekunde",
+        "charge": "Ladung der Platte",
+        "lift": "hebt ab",
+        "stop": "hört auf"
+      }
+    },
+    "checks": {
+      "cases": {
+        "dance": {
+          "charge": {
+            "title": "Die Ladung eines Kügelchens",
+            "setting": "Das Exponat: 100 nC auf 20 × 20 cm; das mittlere Kügelchen, 1.5 mm Radius, auf dem Kupfer, wenn die Platte aufgelegt wird.",
+            "reads": "Eine leitende Kugel vom Radius r, die eine Ebene mit der Flächenladung σ₀ berührt, trägt q = (2/3)·π³·r²·σ₀: π²/6-mal die Ladung, die bei σ₀ auf ihrer eigenen Oberfläche sässe (Maxwells Lösung).",
+            "why": "Prüft die Ladung, mit der die Seite rechnet: 116.27 pC. Ein Faktor 4π zu viel oder zu wenig oder ein doppeltes ε₀ fiele hier auf. Unter der Platte trägt das geerdete Kupfer so viel Ladung pro Fläche wie die Platte: σ₀ = Q/A."
+          },
+          "lift": {
+            "title": "Das Abheben aus der Ruhe",
+            "setting": "Das Exponat; die kleinste Ladung der Platte, bei der das mittlere Kügelchen vom Kupfer abhebt.",
+            "reads": "Die Kraft auf eine leitende Kugel, die eine Ebene berührt, ist c·a²·E² mit c = ζ(3) + 1/6; abheben kann sie, sobald diese Kraft ihr Gewicht (4/3)·π·ρ·g·a³ trägt.",
+            "why": "Prüft, wann die Seite ein Kügelchen loslässt: bei 31.86 nC auf der Platte. Rechnete sie mit q·E statt mit der Kraft bei der Berührung, höbe es schon bei 29.1 nC ab.",
+            "step": "Die erste Quelle rechnet in Gauss-Einheiten: Aus 4πρga/(3c) wird in SI ρga/(3c·ε₀). Die zweite Quelle gibt dieselbe Formel in SI mit c = 1.368. Die Ladung der Platte für dieses Feld ist ε₀·A·E₁; ζ(3) ist hier als Reihe summiert."
+          },
+          "across": {
+            "title": "Der erste Flug",
+            "setting": "Die Platte am Netzgerät mit 100 nC; das mittlere Kügelchen, aus der Ruhe auf dem Kupfer bis zur ersten Berührung der Platte.",
+            "reads": "Ein Körper, der aus der Ruhe gegen einen Luftwiderstand mit dem Quadrat der Geschwindigkeit fällt, legt in der Zeit t den Weg (v∞²/g)·ln cosh(g·t/v∞) zurück, mit der Endgeschwindigkeit v∞ = √(2mg/(ρ·C_D·A)).",
+            "why": "Prüft die Flüge der Seite mit Luftwiderstand: 23.26 ms für 27 mm. Ein Fehler im Luftwiderstand oder in der Kraft des Feldes verschöbe diese Zeit.",
+            "step": "Im Feld wirkt statt des Gewichts die feste Kraft q·E − m·g nach oben: Die Gleichung bleibt dieselbe, mit a = q·E/m − g an der Stelle von g. Nach der Zeit aufgelöst: t = (v∞/a)·arcosh(e^(a·s/v∞²))."
+          },
+          "current": {
+            "title": "Der Strom eines hüpfenden Kügelchens",
+            "setting": "Die Platte am Netzgerät mit 100 nC, ohne Luft; das mittlere Kügelchen, sobald sich seine Runden wiederholen.",
+            "reads": "Eine Scheibe, die zwischen zwei Platten hin und her fliegt, trägt in jeder Runde 2q: Ihr Strom ist I = 2q/(t₊ + t₋). Die Flugzeiten folgen aus den quadratischen Gleichungen mit den Geschwindigkeiten des eingeschwungenen Zustands.",
+            "why": "Prüft die Runden der Seite ohne Luft: 9.335 nA, 40.1 Runden pro Sekunde. Eine falsche Restitution oder eine falsche Flugzeit änderte den Strom.",
+            "step": "Die Quelle rechnet mit einer flachen Scheibe an der Spannung V über den Abstand d. Hier ist es eine Kugel mit Maxwells Ladung, die den Weg s = d − 2r fliegt: q·V wird zu q·E·s und d zu s."
+          },
+          "stop": {
+            "title": "Wann ein hüpfendes Kügelchen aufhört",
+            "setting": "Ohne Luft, die Platte am Netzgerät; die kleinste Ladung, bei der das mittlere Kügelchen die Platte Runde um Runde noch erreicht.",
+            "reads": "Die Scheibe hört auf, wenn sie oben mit der Geschwindigkeit null ankäme: q·V_c = (1 − η²)/(1 + η²)·m·g·d.",
+            "why": "Prüft das Aufhören der Seite: bei 22.51 nC, unter den 31.86 nC, die das Kügelchen aus der Ruhe anheben. Ohne den Schwung von Runde zu Runde hörte es schon bei 29.1 nC auf.",
+            "step": "q·V wird zu q·E·s und d zu s; s kürzt sich. Mit Maxwells q = (2/3)·π³·ε₀·E·r² nach dem Feld aufgelöst; die Ladung der Platte ist ε₀·A·E_c."
+          }
+        }
+      },
+      "symbols": {
+        "dance_q": "Ladung des Kügelchens",
+        "dance_r": "Radius der Kugel",
+        "dance_sigma": "Ladung pro Fläche der Ebene",
+        "dance_Q": "Ladung der Platte",
+        "dance_A": "Fläche der Platte",
+        "dance_E1": "Feld, bei dem die Kugel abhebt",
+        "dance_c": "Zahl der Quelle für die Kraft bei der Berührung",
+        "dance_rho": "Dichte der Kugel",
+        "dance_eps0": "elektrische Feldkonstante",
+        "dance_zeta": "die Summe 1 + 1/2³ + 1/3³ + …",
+        "dance_Q1": "Ladung der Platte für dieses Feld",
+        "dance_s": "Flugweg vom Kupfer zur Platte",
+        "dance_t": "Flugzeit",
+        "dance_vinf": "Endgeschwindigkeit",
+        "dance_accel": "Beschleunigung durch Feld und Gewicht",
+        "dance_m": "Masse des Kügelchens",
+        "dance_rho_air": "Dichte der Luft",
+        "dance_cd": "Luftwiderstandsbeiwert",
+        "dance_E": "Feld zwischen den Platten",
+        "dance_I": "Strom eines Kügelchens",
+        "dance_tpm": "Flugzeiten hinauf und hinunter",
+        "dance_v0": "Geschwindigkeiten beim Abflug unten und oben",
+        "dance_apm": "Beschleunigungen hinauf und hinunter",
+        "dance_eta": "Anteil der Geschwindigkeit, der bei einer Berührung bleibt",
+        "dance_Ec": "Feld, bei dem das Hüpfen aufhört",
+        "dance_Qc": "Ladung der Platte für dieses Feld"
+      }
+    }
+  }
+}

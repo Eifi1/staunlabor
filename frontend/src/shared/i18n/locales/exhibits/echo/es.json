@@ -1,0 +1,200 @@
+{
+  "experiments": {
+    "echo": {
+      "at": {
+        "tube": "Un tubo largo está al aire libre, abierto por los dos extremos. Usted está en una de las aberturas y da palmadas, grita o silba dentro.",
+        "echo": "El sonido recorre el tubo hasta el otro extremo, allí es devuelto y sale de nuevo al cabo de un momento. Lo que vuelve no es del todo lo que usted metió.",
+        "question": "¿Cuánto tiempo viaja el sonido, y qué le hace el tubo?"
+      },
+      "view_tube": "El tubo de lado, con el sonido dentro a cámara lenta",
+      "view_trace": "Llamada y eco a lo largo del tiempo",
+      "view_spectrum": "Espectro de la llamada y del eco",
+      "view_arrival": "Cuándo vuelve cada frecuencia",
+      "view": {
+        "you": "Usted",
+        "open": "abierto"
+      },
+      "caption": "A la izquierda la abertura donde está usted, a la derecha el extremo abierto. La banda es la onda plana de su llamada ({{call}}); los puntos son partes del modo transversal, cada una a su propia velocidad y tanto más intensa cuanto más fuerte vuelve. El tiempo corre {{slow}} veces más despacio.",
+      "play": {
+        "title": "Una llamada al tubo",
+        "hint": "Dé una palmada, grite o silbe: el sonido recorre el tubo de ida y vuelta, muy ralentizado. Debajo, el eco a lo largo del tiempo y su espectro. Cambie la longitud, la anchura y la temperatura.",
+        "calls": {
+          "clap": "Palmada",
+          "shout": "Grito",
+          "whistle": "Silbido"
+        },
+        "place": "Dónde llama usted en la abertura",
+        "places": {
+          "rim": "En el borde",
+          "middle": "En el centro"
+        },
+        "length": "Longitud del tubo",
+        "length_hint": "La página empieza en 50 m. El doble de largo, el doble de tarde.",
+        "diameter": "Diámetro",
+        "diameter_hint": "La página empieza en 40 cm. Cuanto más ancho el tubo, más grave empieza el modo transversal y más agudos deja salir el extremo abierto.",
+        "air": "Temperatura del aire",
+        "air_hint": "La página empieza en 20 °C. En aire cálido el sonido va más rápido: a 30 °C el eco de 50 m vuelve a los 0,2865 s.",
+        "frequency": "Frecuencia de las cifras",
+        "frequency_hint": "Las cifras de abajo valen para esta frecuencia; la página empieza en 250 Hz. La marca muestra dónde empieza el modo transversal.",
+        "delay": "Eco a los",
+        "cutoff": "Modo transversal desde",
+        "walls": "Pérdida en las paredes",
+        "end": "Pérdida en el extremo abierto",
+        "together": "Eco más bajo en",
+        "cross": "Modo transversal de vuelta a los",
+        "status": {
+          "clap": "A los {{delay}} s vuelve un golpe sordo, {{db}} dB por debajo de la palmada.",
+          "tone": "A los {{delay}} s vuelve el eco, en su punto más fuerte {{db}} dB más bajo.",
+          "sweep": "Por encima de {{fc}} Hz el sonido vuelve también en el modo transversal, tanto más tarde cuanto más cerca de {{fc}} Hz: el tubo sigue silbando.",
+          "middle": "Llamando en el centro, la llamada no excita el modo transversal: nada sigue silbando.",
+          "narrow": "El modo transversal empieza solo a {{fc}} Hz, por encima del sonido de las llamadas: nada sigue silbando."
+        }
+      },
+      "trace": {
+        "call": "Llamada",
+        "echo": "Eco",
+        "level": "Nivel",
+        "time": "Tiempo tras la llamada",
+        "caption": "La mayor oscilación en tramos de 3,9 ms, en dB por debajo de la mayor de la llamada, cortada abajo en −80 dB. A trazos la llamada, continuo el eco."
+      },
+      "spectrum": {
+        "call": "Llamada",
+        "plane": "Eco, onda plana",
+        "cross": "Eco, modo transversal",
+        "level": "Nivel",
+        "frequency": "Frecuencia",
+        "caption": "Cuán fuerte está cada frecuencia en la llamada y cuán fuerte vuelve, en dB por debajo de la más fuerte de la llamada. Un tono tiene líneas, su fundamental y sus armónicos, dibujadas como puntos. El modo transversal solo por encima de su frecuencia de corte."
+      },
+      "arrival": {
+        "plane": "onda plana",
+        "cross": "modo transversal",
+        "back": "De vuelta a los",
+        "frequency": "Frecuencia",
+        "caption": "El tubo de la página: la onda plana vuelve a los 0,291 s en todas las frecuencias, el modo transversal solo desde 503 Hz, y tanto más tarde cuanto más cerca de 503 Hz. Cortado arriba en 2 s."
+      },
+      "model": {
+        "intro": "La página toma un tubo de 50 m de largo y 40 cm de diámetro, en aire a 20 °C; lo largo y ancho que es un tubo de eco real varía de uno a otro. El sonido llega al extremo abierto, allí es devuelto y regresa.",
+        "delay": "El sonido viaja en aire seco a c, más rápido cuanto más cálido. El eco necesita 2L/c para la ida y la vuelta: en el tubo de la página 343,2 m/s y 0,291 s, en un día a 30 °C 349,0 m/s y 0,2865 s.",
+        "walls_intro": "Junto a la pared el aire roza en una capa delgada, y allí intercambia calor con la pared. Ambas cosas quitan energía al sonido. Kirchhoff lo calculó en 1868.",
+        "walls": "La amplitud cae a lo largo del tubo como e^(−αx). α crece con la raíz de la frecuencia: cuatro veces la frecuencia, el doble de amortiguación; un tubo la mitad de ancho amortigua el doble. La onda se frena en la misma medida. En el tubo de la página las paredes quitan al eco 2,02 dB a 250 Hz y 4,04 dB a 1 kHz.",
+        "end_intro": "En el extremo abierto la onda es devuelta, con su presión invertida. Las notas graves vuelven casi enteras; de las agudas una parte sale al aire libre.",
+        "end": "Levine y Schwinger calcularon en 1948 la reflexión en el extremo abierto de un tubo de pared delgada; Silva y sus colegas ajustaron en 2009 esta fórmula a sus valores. Para ka pequeño, |R| ≈ 1 − (ka)²/2, y la onda parece dar la vuelta 0,6133 radios más allá del extremo. Los valores llegan hasta donde empieza el primer modo transversal simétrico; por encima la página mantiene la fórmula.",
+        "end_numbers": "En el tubo de la página ka = 0,92 a 250 Hz: el extremo abierto quita al eco 2,89 dB, las paredes 2,02 dB, 4,91 dB en total, y la onda da la vuelta 0,53 radios más allá del extremo. A 1 kHz el extremo quita 15,0 dB. Por eso el eco suena más apagado que la llamada.",
+        "cross_intro": "Además de la onda plana, un tubo ancho lleva modos transversales: sonido que va en diagonal de pared a pared. El primero empieza en una frecuencia de corte, y justo por encima avanza solo despacio a lo largo del tubo.",
+        "cross": "j′₁₁ = 1,84118 es el primer cero de la derivada de J₁. En el tubo de la página el modo transversal empieza a 503 Hz, en un tubo de 10 cm de ancho a 2011 Hz, en uno de 5 cm a 4023 Hz. A lo largo del tubo viaja con la velocidad de grupo v_g, tanto más lenta cuanto más cerca está f de f_c.",
+        "sweep": "Por eso las partes de una palmada vuelven una tras otra: 838 Hz a los 0,364 s, 675 Hz a los 0,437 s, 581 Hz a los 0,583 s, 519 Hz a los 1,165 s. Se oye una nota que baja hacia 503 Hz. Un silbido de 1 kHz vuelve dos veces: como onda plana a los 0,291 s, en el modo transversal 46 ms después.",
+        "choices": "Tres cosas las supone la página por sí misma; ninguna de sus fuentes las da. Llamando en el borde de la abertura, el modo transversal recibe en cada frecuencia por encima de f_c tanto como la onda plana; en el centro nada, porque en el eje no oscila. El extremo lejano lo devuelve como a la onda plana con el número de onda del modo a lo largo del tubo: entero en la frecuencia de corte, como escriben Rienstra y Hirschberg, y muy por encima como la onda plana. Y las paredes le quitan por segundo tanto como a la onda plana."
+      },
+      "computed": {
+        "system": "La página no necesita ningún bucle en el tiempo. Para cada frecuencia, el camino por el tubo de ida y vuelta es una fórmula cerrada: onda plana y modo transversal, cada uno con la amortiguación por las paredes, el retardo y la reflexión en el extremo. El eco es el espectro de la llamada por este camino.",
+        "trip": "La ida y vuelta para cada frecuencia: la onda plana y, con la parte s, el modo transversal, que tiene a lo largo del tubo el número de onda k_z y se amortigua α/q por metro.",
+        "inverse": "De vuelta al tiempo: las frecuencias positivas, duplicadas salvo en cero, sumadas; la parte real es el sonido.",
+        "transform": "La página calcula el espectro en 8193 frecuencias de 0 a 4096 Hz, separadas 0,5 Hz, y lo devuelve al tiempo con una transformada rápida de Fourier de 16384 puntos: 8192 valores por segundo, 2 s de duración, la llamada a los 0,15 s. Lo que del modo transversal llegaría más tarde de 1,65 s tras la llamada se desvanece a partir de 1,35 s, para que nada dé la vuelta del final al principio. Se muestra la mayor oscilación en cada tramo de 32 valores, 3,9 ms.",
+        "calls": "Las llamadas son formas propias de la página: la palmada, un chasquido de 0,12 ms cuyo sonido llega hasta unos 2 kHz (caído a 1/e a 1,88 kHz); el grito, la vocal a sobre 200 Hz, sus armónicos más fuertes a 800 y 1600 Hz, cerca de los dos formantes de una voz masculina a 850 y 1610 Hz; el silbido, un tono de 1 kHz con una octava débil.",
+        "causal": "El eco no llega antes de tiempo: hasta 5 ms antes del retardo queda más de 80 dB por debajo del golpe, porque la fórmula del extremo abierto es causal.",
+        "left_out": "Se deja fuera: la abertura cercana (el eco es la onda cuando llega allí de nuevo; los ecos siguientes que ella devuelve la página no los sigue); todos los modos transversales salvo el primero, y cómo se excita y se devuelve de verdad un modo transversal; la amortiguación en el propio aire; que la viscosidad del aire crece con la temperatura; un tubo rugoso o curvado, el viento y el oído. La página no deja oír el eco."
+      },
+      "sweet": {
+        "trick": "El truco: para el sonido, el tubo es a la vez filtro y prisma. El extremo abierto deja salir los agudos, y las paredes los amortiguan más que los graves: el eco suena apagado. Además, por encima del corte del modo transversal, cada frecuencia viaja a su propia velocidad, tanto más lenta cuanto más cerca del corte.",
+        "numbers": "Así las partes de una palmada vuelven una tras otra, primero las agudas, al final las cercanas a 503 Hz: la palmada se convierte en un silbido que baja. Un tubo de 5 cm de diámetro no sigue silbando; su modo transversal empezaría solo a 4023 Hz."
+      },
+      "symbols": {
+        "c": "velocidad del sonido",
+        "theta": "temperatura del aire",
+        "tE": "retardo del eco",
+        "L": "longitud del tubo",
+        "alpha": "amortiguación por las paredes, por metro",
+        "a": "radio del tubo",
+        "f": "frecuencia",
+        "nu": "viscosidad cinemática del aire, 1,5·10⁻⁵ m²/s",
+        "gamma": "cociente de los calores específicos, 1,4",
+        "Pr": "número de Prandtl del aire, 0,72",
+        "R": "reflexión en el extremo abierto: presión devuelta entre presión que llega",
+        "k": "número de onda, 2πf/c",
+        "fit": "números de la fórmula ajustada: 1,2266 y 0,504",
+        "delta": "corrección de extremo: cuánto más allá del extremo parece dar la vuelta la onda",
+        "fc": "frecuencia de corte del primer modo transversal",
+        "j11": "primer cero de la derivada de J₁",
+        "d": "diámetro del tubo",
+        "vg": "velocidad de grupo del modo transversal a lo largo del tubo",
+        "H": "ida y vuelta: eco entre llamada, en cada frecuencia",
+        "s": "parte de la llamada en el modo transversal: 1 en el borde, 0 en el centro",
+        "q": "velocidad de grupo del modo transversal entre c",
+        "kz": "número de onda del modo transversal a lo largo del tubo",
+        "p": "sonido del eco",
+        "C": "espectro de la llamada",
+        "fn": "n-ésima frecuencia",
+        "df": "separación de las frecuencias, 0,5 Hz",
+        "wn": "peso: 1 en n = 0, si no 2",
+        "N": "número de puntos, 16384",
+        "t": "tiempo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "echo": {
+          "delay": {
+            "title": "El eco en un día caluroso: 0,2865 s",
+            "setting": "El tubo de la página, de 50 m de largo, en aire a 30 °C.",
+            "reads": "Para aire seco a θ grados Celsius, c ≈ 331,32 m/s · √(1 + θ/273,15).",
+            "why": "Comprueba la velocidad del sonido y el retardo. A mano: c = 331,32 · √(1 + 30/273,15) = 349,04 m/s, 2 · 50 m/349,04 m/s = 0,2865 s. La página calcula con 331,3 m/s a 0 °C, 6·10⁻⁵ de diferencia.",
+            "step": "La fuente da la velocidad, no el retardo. El paso: el eco recorre el tubo de ida y vuelta, el camino 2L a la velocidad c."
+          },
+          "wall": {
+            "title": "Las paredes a 1 kHz: 4,6535·10⁻³ por metro",
+            "setting": "El tubo de la página, de 40 cm de ancho, a 1 kHz.",
+            "reads": "En un tubo de sección A y perímetro L_p, la amplitud de una onda plana cae como e^(−αx), con α = (L_p/(2Ac))·√(πfν)·(1 + (γ − 1)/√(ν/a)); para el aire γ = 1,4, ν/a = 0,72 y ν = 1,5·10⁻⁵ m²/s. Es el resultado de Kirchhoff.",
+            "why": "Comprueba la amortiguación por las paredes. A mano, con L_p/A = 2/a para un tubo redondo: α = (1/(0,2 · 343,2)) · √(π · 1000 · 1,5·10⁻⁵) · (1 + 0,4/√0,72) = 4,6535·10⁻³ por metro."
+          },
+          "reflection": {
+            "title": "Una nota grave en el extremo abierto: 1 − |R| = (ka)²/2",
+            "setting": "El tubo más estrecho de la página, de 5 cm de ancho, a 50 Hz.",
+            "reads": "A bajas frecuencias |R| = 1 − β(ka)² + o(ka)², con β = 1/2 para un tubo sin brida. La fórmula ajustada es R(ω) = −(1 − jka/α)^−(ν+1) con α = 1,2266 y ν = 0,504, para la dependencia temporal exp(−jωt).",
+            "why": "Comprueba cuánto de una nota grave deja salir el extremo abierto. A mano: ka = 2π · 50/343,2 · 0,025 = 0,02289, (ka)²/2 = 2,619·10⁻⁴. La fórmula de la página tiene β = 0,49982, y el término siguiente crece con (ka)⁴: en total 7,5·10⁻⁴ de diferencia."
+          },
+          "end": {
+            "title": "La corrección de extremo: 0,6133 radios",
+            "setting": "El tubo más estrecho de la página, de 5 cm de ancho, a 50 Hz.",
+            "reads": "A bajas frecuencias la corrección de longitud es L/a = η = 0,6133 para un tubo sin brida, según Levine y Schwinger. Un tubo actúa acústicamente como si fuera algo más largo de lo que es.",
+            "why": "Comprueba dónde parece dar la vuelta la onda más allá del extremo. A mano: 0,6133 · 0,025 m = 15,33 mm. La fórmula de la página da 0,61308 radios en notas graves, 3,6·10⁻⁴ menos."
+          },
+          "cutoff": {
+            "title": "El modo transversal empieza a 502,84 Hz",
+            "setting": "El tubo de la página, de 40 cm de ancho; las cifras a 600 Hz, justo por encima del corte.",
+            "reads": "El menor valor propio después del de la onda plana es j′₁₁ = 1,84118; un modo se propaga cuando la frecuencia está por encima de f_c = j′c₀/(2πa), y a lo largo del tubo con la velocidad de grupo k/ω. Para una guía de ondas redonda vale el mismo número: ω_c = c · 1,8412/r.",
+            "why": "Comprueba a partir de qué frecuencia se propaga el modo transversal. A mano: 1,84118 · 343,2/(2π · 0,2) = 502,84 Hz. La página halla j′₁₁ por sí misma, dividiendo el intervalo a la mitad."
+          },
+          "damping": {
+            "title": "El eco a 250 Hz: 4,91 dB más bajo",
+            "setting": "El tubo de la página a 250 Hz.",
+            "reads": "Las paredes amortiguan según Kirchhoff con α por metro; el extremo abierto devuelve |R| = |1 − jka/1,2266|^−1,504, la fórmula ajustada.",
+            "why": "Comprueba cuánto más bajo vuelve la onda plana. A mano: 8,686 · 2 · 50 m · α = 2,02 dB en las paredes, −20 · log₁₀|R| = 2,89 dB en el extremo, 4,91 dB en total.",
+            "step": "Ninguna fuente suma las dos. El paso: en el camino 2L la amplitud cae por el factor e^(−2Lα), en el extremo por |R|; en decibelios las dos pérdidas se suman, con 20 · log₁₀(e) = 8,686 dB por néper."
+          }
+        }
+      },
+      "symbols": {
+        "echo_tE": "retardo del eco",
+        "echo_L": "longitud del tubo",
+        "echo_c": "velocidad del sonido",
+        "echo_theta": "temperatura del aire",
+        "echo_alpha": "amortiguación por las paredes, por metro",
+        "echo_Lp": "perímetro del tubo",
+        "echo_A": "sección del tubo",
+        "echo_f": "frecuencia",
+        "echo_nu": "viscosidad cinemática del aire",
+        "echo_gamma": "cociente de los calores específicos",
+        "echo_aT": "difusividad térmica del aire",
+        "echo_a": "radio del tubo",
+        "echo_R": "reflexión en el extremo abierto",
+        "echo_beta": "factor delante de (ka)²",
+        "echo_k": "número de onda",
+        "echo_delta": "corrección de extremo: cuánto más allá del extremo parece dar la vuelta la onda",
+        "echo_eta": "corrección de extremo en radios",
+        "echo_fc": "frecuencia de corte del primer modo transversal",
+        "echo_j11": "primer cero de la derivada de J₁",
+        "echo_loss": "cuánto más baja vuelve la onda plana"
+      }
+    }
+  }
+}

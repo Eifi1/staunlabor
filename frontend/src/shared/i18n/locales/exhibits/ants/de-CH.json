@@ -1,0 +1,185 @@
+{
+  "experiments": {
+    "ants": {
+      "at": {
+        "bridge": "Zwischen dem Nest einer Ameisenkolonie und ihrem Futter gabelt sich eine Brücke in zwei Arme: Der eine ist 12.5 cm lang, der andere doppelt so lang. Am Anfang laufen die Ameisen über beide.",
+        "play": "Hier laufen sie als Modell, eine nach der anderen. Starten Sie die Minuten und schauen Sie zu, welchen Arm sie wählen. Stellen Sie ein, wie lang der zweite Arm ist und wie viele Ameisen pro Minute kommen, oder legen Sie den kurzen Arm erst nach 30 Minuten dazu.",
+        "end": "Keine Ameise misst die Wege. Nach wenigen Minuten laufen trotzdem fast alle über den kürzeren, meistens jedenfalls."
+      },
+      "view_bridge": "Die Doppelbrücke von oben mit den Ameisen und ihren Spuren",
+      "view_minutes": "Der Anteil des kurzen Arms in jeder Minute",
+      "view_runs": "Hundert Versuche nach dem Anteil des kurzen Arms, neben denen von Goss und Kollegen",
+      "view_trick": "Die Wahrscheinlichkeit für den kurzen Arm über seinen Anteil an den Spuren, für n = 1, 2 und 4",
+      "bridge": {
+        "clock": "{{t}} min",
+        "nest": "Nest",
+        "food": "Futter",
+        "later": "ab Minute 30",
+        "chance_short": "kurz: {{p}} %",
+        "chance_left": "links: {{p}} %"
+      },
+      "minutes": {
+        "axis": "Minute"
+      },
+      "runs": {
+        "bin": "{{from}}–{{to}} %",
+        "yours": "Ihr Versuch",
+        "axis": "Anteil des kurzen Arms, letzte 10 Minuten",
+        "model": "Modell: {{n}} Versuche",
+        "goss": "Umrandet: Goss und Kollegen, {{n}} Versuche"
+      },
+      "trick": {
+        "caption": "Wie wahrscheinlich die nächste Ameise den kurzen Arm nimmt, über seinen Anteil an 200 Spuren hinter der Gabelung. Gestrichelt: so wahrscheinlich, wie sein Anteil gross ist. Mit n = 1 bleibt ein Vorsprung, wie er ist; ab n = 2 liegt die Kurve rechts der Mitte über der Linie, und ein Vorsprung wächst. Fett: Ihr n.",
+        "axis_share": "Anteil des kurzen Arms an den Spuren",
+        "axis_chance": "Wahrscheinlichkeit für den kurzen Arm"
+      },
+      "play": {
+        "title": "Laufen und markieren",
+        "hint": "«Starten» lässt die Minuten laufen, «Neuer Versuch» dieselbe Kolonie noch einmal mit neuem Zufall, «Ans Ende» springt ans Ende des Versuchs. Oben wählen Sie, ob der kurze Arm von Anfang an da ist und wie stark die Ameisen der Spur folgen.",
+        "again": "Neuer Versuch",
+        "to_end": "Ans Ende",
+        "late": "Der kurze Arm",
+        "late_off": "von Anfang an",
+        "late_on": "nach 30 Minuten",
+        "exponent": "Spur folgen",
+        "speeds": {
+          "10": "Zehnfach",
+          "30": "Dreissigfach",
+          "120": "2 min pro Sekunde"
+        },
+        "long": "Langer Arm",
+        "long_hint": "Der kurze Arm ist 12.5 cm lang wie bei Goss und Kollegen. Die Marken: gleich lang, und doppelt so lang wie bei ihnen, 25 cm.",
+        "rate": "Ameisen",
+        "rate_unit": "pro min",
+        "rate_hint": "So viele Ameisen verlassen pro Minute das Nest. Die Marke: eine pro Sekunde, etwa so viele, wie Goss und Kollegen auf der Brücke zeichnen.",
+        "share_tile": "Kurz, letzte 10 min",
+        "decided_tile": "Entschieden ab",
+        "minute_unit": "min",
+        "lead_tile": "Vorsprung kurz",
+        "ratio_tile": "Längenverhältnis r",
+        "won_tile": "Von 100 kurz",
+        "goss_tile": "Goss: 13 von 14",
+        "caption": "Versuch {{n}}. Unten das Nest, oben das Futter; links der kurze Arm, rechts der lange. Je mehr Ameisen einen Arm hinter einer Gabelung markiert haben, desto kräftiger ist er dort gefärbt; die Zahlen sind diese Spuren. An den Gabelungen steht, wie wahrscheinlich die nächste Ameise den kurzen Arm nimmt.",
+        "caption_minutes": "In jeder Minute: welcher Anteil der Ameisen über den kurzen Arm ging, auf dem Hin- und dem Rückweg. Gestrichelt: die Hälfte.",
+        "caption_runs": "Dieselbe Kolonie hundertmal, jedes Mal mit neuem Zufall, sortiert nach dem Anteil des kurzen Arms in den letzten zehn Minuten. Umrandet, wo der lange Arm wie bei ihnen 25 cm misst: die Versuche von Goss und Kollegen (1989) mit echten Ameisen. Sind beide Arme gleich lang, zählt der linke.",
+        "status": {
+          "arm_short": "den kurzen Arm",
+          "arm_left": "den linken Arm",
+          "start": "Die Brücke ist leer. Die erste Ameise nimmt {{arm}} mit 50 %: Noch hat niemand markiert.",
+          "waiting": "Minute {{m}}: Noch gibt es nur den langen Arm, und alle Ameisen markieren ihn. Nach 30 Minuten kommt der kurze dazu.",
+          "walking": "Minute {{m}}: {{share}} % der Ameisen dieser Minute gingen über {{arm}}. Am Nest nimmt ihn die nächste mit {{p}} %.",
+          "won": "Entschieden ab Minute {{d}}: In den letzten zehn Minuten gingen {{share}} % über {{arm}}.",
+          "lost": "Diesmal hat der Zufall gewonnen: Ab Minute {{d}} blieb die Kolonie beim anderen Arm, zuletzt gingen nur {{share}} % über {{arm}}.",
+          "undecided": "Nach dem Versuch: {{share}} % über {{arm}} in den letzten zehn Minuten. Die Kolonie hat sich nicht auf einen Arm festgelegt.",
+          "trapped": "Nach einer Stunde: Zuletzt gingen nur {{share}} % über {{arm}}. Die Spur auf dem langen Arm hält die Kolonie fest."
+        }
+      },
+      "model": {
+        "intro": "Das Modell folgt jeder Ameise einzeln. Sie verlässt das Nest, wählt an der Gabelung einen Arm, markiert ihn mit einer Duftspur, läuft mit 2 cm/s hinüber, markiert die Gabelung beim Futter, kehrt um, wählt dort wieder und läuft heim. Keine Ameise kennt die Längen; jede achtet nur darauf, wie viele vor ihr hinter der Gabelung markiert haben. Eine echte Ameise ist mehr als das: Sie irrt, kehrt um und sucht; im Modell steckt davon nur der Zufall ihrer Wahl.",
+        "choice": "An einer Gabelung nimmt eine Ameise den kurzen Arm mit der Wahrscheinlichkeit P. A und B zählen die Spuren hinter der Gabelung auf dem kurzen und dem langen Arm; k ist eine Schwelle, unter der die Spur wenig zählt, und n sagt, wie stark eine Ameise der stärkeren Spur folgt.",
+        "choice_numbers": "Für Argentinische Ameisen passen k = 20 und n = 2 zu den Versuchen (Deneubourg und Kollegen, nach Dorigo und Kollegen). Bei gleich vielen Spuren ist P = 50 %. Nach der ersten Minute dieser Seite trägt am Nest der kurze Arm 77 Spuren und der lange 30: Die nächste Ameise nimmt den kurzen mit 79.0 %.",
+        "marks": "Die Spuren hinter der Gabelung j auf dem kurzen Arm: die Ameisen, die dort auf ihn abgebogen sind, und die, die über ihn dort angekommen sind. Eine Spur verfliegt im Modell nicht.",
+        "marks_numbers": "Ob eine Spur in der Stunde eines Versuchs merklich verfliegt, ist bei echten Ameisen offen; Dorigo und Kollegen vernachlässigen es. In den 30 Minuten dieser Seite gehen Ameisen 3594 Mal über die Brücke.",
+        "lead": "Wer über den kurzen Arm geht, kommt nach Tₛ am Futter an, über den langen erst Δt später. So lange markieren nur die Ameisen vom kurzen Arm das Ende ihres Arms beim Futter, und die ersten, die umkehren, finden dort seine Spur vor.",
+        "lead_numbers": "Mit 2 cm/s braucht eine Ameise über den kurzen Arm 6.25 s, über den langen 12.5 s: Δt = 6.25 s. Bevor die erste Ameise vom langen Arm das Futter erreicht, trägt dort der kurze 10 Spuren und der lange 2 von Ameisen, die auf ihn umgekehrt sind; die nächste nimmt den kurzen mit 65 %, am Nest erst mit 57 %.",
+        "many": "Sind es viel mehr Spuren als k, zählt nur noch der Anteil x des kurzen Arms. Mit n = 1 ist P = x: Ein Vorsprung bleibt, wie er ist. Mit n = 2 ist P grösser als x, sobald x über die Hälfte steigt: Ein Vorsprung wächst, bis fast alle einen Arm nehmen.",
+        "many_numbers": "Bei x = 0.6 nimmt mit n = 2 die nächste Ameise den Arm mit 69 %. Mit n = 1 legt sich die Kolonie nie fest: Von 100 Versuchen mit gleichen Armen enden 80 zwischen 40 und 60 %, keiner mit vier Fünfteln auf einem Arm. Mit n = 2 gewinnt jeder der gleichen Arme 50 Mal, 48 Mal davon mit vier Fünfteln oder mehr.",
+        "late": "Kommt der kurze Arm erst später dazu, trägt der lange schon M Spuren und der kurze keine. Die erste Ameise, der der kurze Arm offensteht, nimmt ihn mit P₃₀.",
+        "late_numbers": "Nach 30 Minuten trägt der lange Arm am Nest 3576 Spuren: 1800 Ameisen sind hinausgegangen, 1776 schon zurück. Die erste nimmt den kurzen Arm mit 3.09·10⁻⁵, eine von 32 300, und in allen 100 Versuchen geht zuletzt weniger als ein Fünftel über ihn. Goss und Kollegen sahen das auch: In 14 von 18 Versuchen ging weniger als 40 % über den kurzen Arm, in keinem mehr als 80 %.",
+        "goss": "Goss und Kollegen (1989) liessen eine Kolonie Argentinischer Ameisen über eine Brücke mit einem 12.5 cm und einem 25 cm langen Arm laufen: In 13 von 14 Versuchen nahmen danach 80 bis 100 % den kurzen, im übrigen 60 bis 80 %. Das Modell schafft das bei einer Ameise pro Sekunde in 67 von 100 Versuchen, 28 % seltener; in 30 endet es auf dem langen Arm. Echte Ameisen finden den kurzen Weg also verlässlicher, als die Spur allein erklärt."
+      },
+      "computed": {
+        "system": "Die Zeit läuft in Vierteln einer Sekunde; in jedem Viertel geht eine Ameise einen halben Zentimeter. Zuerst markieren alle Ameisen, die eine Gabelung erreichen; dann wählen die am Futter in der Reihenfolge ihrer Ankunft, dann die, die das Nest verlassen.",
+        "ticks": "Die i-te Ameise verlässt das Nest im Viertel tᵢ; über einen Arm braucht sie zₐ ganze Viertel. Alle auf einem Arm gehen gleich schnell, also kommen sie in der Reihenfolge an, in der sie losgingen.",
+        "solved": "Der Zufall kommt aus einem festen Zufallsgenerator (Mulberry32), der mit 1989 beginnt, dem Jahr von Goss und Kollegen; «Neuer Versuch» beginnt mit der nächsten Zahl. Der Generator rechnet mit ganzen 32-Bit-Zahlen und die Wahl nur mit Summen, Produkten und einem Bruch: Darum gibt der Browser Ameise für Ameise dieselben Wege wie die Python-Engine.",
+        "share": "Was zählt, ist der Anteil S des kurzen Arms an allen Gängen der letzten zehn Minuten; nach ihm fällt ein Versuch in ein Fünftel b, wie Goss und Kollegen ihre Versuche sortiert haben.",
+        "runs": "Die hundert Versuche beginnen mit 1989, 1990 und so fort; Versuch 2 dieser Seite endet auf dem langen Arm. Mit 10 Ameisen pro Minute enden 46 von 100 mit vier Fünfteln auf dem kurzen, mit 120 sind es 72, mit einem 37.5 cm langen Arm 74; mit n = 4 sind es 66.",
+        "left_out": "Weggelassen: Ameisen, die sich irren, umkehren oder die Spur verlieren; ein Strom, der mit wenigen Kundschafterinnen beginnt und anschwillt; der Weg hinter den Gabelungen und die Zeit am Futter; wie die Arme von der Gabelung abgehen; Spuren, die verfliegen oder hin und zurück verschieden stark sind; Gedränge auf der Brücke.",
+        "living": "Eine echte Kolonie ist mehr als diese Regel: Ihre Ameisen irren, kehren um und suchen neue Wege, und der Strom beginnt mit wenigen. Dass die Ameisen von Goss und Kollegen den kurzen Weg verlässlicher fanden als das Modell, zeigt, dass die Spur allein nicht alles erklärt."
+      },
+      "sweet": {
+        "trick": "Der Trick liegt in der Zeit, nicht in der Länge: Wer über den kurzen Arm geht, ist früher am Futter und früher zurück. Darum ist das Ende des kurzen Arms beim Futter zuerst markiert, und die ersten Ameisen, die umkehren, nehmen eher ihn. Jede Spur lockt die nächste Ameise etwas mehr an, als sie stärker ist: Mit n = 2 wächst ein kleiner Vorsprung, bis fast alle einen Arm nehmen.",
+        "numbers": "Der kurze Arm ist am Futter 6.25 s früher markiert. Doch der Zufall der ersten Wahl am Nest wächst genauso: In 30 von 100 Versuchen gewinnt der lange Arm. Kommt der kurze erst später, ist die Spur des langen schon zu stark."
+      },
+      "symbols": {
+        "P": "Wahrscheinlichkeit, dass die nächste Ameise den kurzen Arm nimmt",
+        "AB": "Spuren hinter der Gabelung auf dem kurzen und dem langen Arm",
+        "k": "Schwelle: k = 20 Spuren",
+        "n": "wie stark die Ameisen der stärkeren Spur folgen; 2 für Argentinische Ameisen",
+        "Aj": "Spuren auf dem kurzen Arm hinter der Gabelung j bis zur Zeit t",
+        "Nout": "Ameisen, die bis t an der Gabelung j auf den kurzen Arm abgebogen sind",
+        "Nin": "Ameisen, die bis t über den kurzen Arm an der Gabelung j angekommen sind",
+        "j": "die Gabelung: am Nest oder am Futter",
+        "t": "Zeit seit Beginn",
+        "Ta": "Zeit über den Arm a",
+        "a": "der Arm: s der kurze, ℓ der lange",
+        "L": "Länge des kurzen und des langen Arms",
+        "v": "Tempo einer Ameise, 2 cm/s",
+        "dt": "Vorsprung der Ameisen vom kurzen Arm am Futter",
+        "x": "Anteil des kurzen Arms an den Spuren hinter der Gabelung",
+        "P30": "Wahrscheinlichkeit für den kurzen Arm, als er nach 30 Minuten dazukommt",
+        "M": "Spuren auf dem langen Arm am Nest nach 30 Minuten",
+        "ti": "Viertelsekunde, in der die i-te Ameise das Nest verlässt",
+        "i": "Nummer der Ameise, ab 0",
+        "f": "Ameisen pro Minute",
+        "za": "Viertelsekunden über den Arm a",
+        "La": "Länge des Arms a",
+        "tau": "ein Zeitschritt",
+        "S": "Anteil des kurzen Arms an den Gängen der letzten zehn Minuten",
+        "KN": "Gänge über den kurzen Arm und alle Gänge in der Minute m",
+        "b": "Fünftel, in das der Versuch fällt: 0 für 0–20 % bis 4 für 80–100 %"
+      }
+    },
+    "checks": {
+      "cases": {
+        "ants": {
+          "choice": {
+            "title": "Nach einer Minute: 79.0 % für den kurzen Arm",
+            "setting": "Die Brücke dieser Seite, Versuch 1, nach der ersten Minute.",
+            "reads": "Dorigo und Kollegen (1999): Die (m + 1)-te Ameise nimmt den oberen Arm mit P = (U + k)^h/((U + k)^h + (L + k)^h); mit k ≈ 20 und h ≈ 2 stimmten die Simulationen mit den Versuchen überein. Perna und Kollegen: dieselbe Funktion nach Deneubourg, mit einem Exponenten von etwa 2.",
+            "why": "Prüft die Wahl am Nest, wie die Seite sie zeigt: Nach einer Minute trägt der kurze Arm dort 77 Spuren, der lange 30, und von Hand ist 97²/(97² + 50²) = 0.790. Dieselbe Rechnung, also exakt."
+          },
+          "equal": {
+            "title": "Gleiche Arme: jeder in der Hälfte der Versuche",
+            "setting": "Beide Arme 12.5 cm, sonst wie diese Seite; die hundert Versuche.",
+            "reads": "Dorigo, Birattari und Stützle (2006): Durch zufällige Schwankungen trägt nach einiger Zeit eine der Brücken mehr Spur und zieht mehr Ameisen an. Deneubourg und Kollegen wiederholten den Versuch und sahen jede der beiden Brücken in etwa 50 % der Fälle benutzt.",
+            "why": "Prüft, wie oft in den hundert Versuchen der linke Arm gewinnt: 50 von 100. Hundert Versuche streuen um etwa 5; erlaubt sind 20 %, zweimal diese Streuung."
+          },
+          "goss": {
+            "title": "13 von 14 bei Goss, 67 von 100 im Modell",
+            "setting": "Die Brücke dieser Seite: 12.5 und 25 cm, eine Ameise pro Sekunde; die hundert Versuche.",
+            "reads": "Dorigo, Bonabeau und Theraulaz (2000) nach Goss und Kollegen (1989): die Verteilung des Anteils der Ameisen auf dem kürzeren Arm über 14 Versuche mit einem doppelt so langen Arm; Balken stehen bei 60–80 % und 80–100 %. Deutsche Wikipedia: Am Anfang nehmen die Ameisen beide Wege etwa gleich oft, doch die auf dem kürzeren kehren schneller zurück.",
+            "why": "Prüft, wie oft der kurze Arm mit vier Fünfteln oder mehr gewinnt: im Modell in 67 von 100 Versuchen, bei Goss in 13 von 14, 92.9 %; das Modell liegt 27.8 % darunter. 14 Versuche lassen mit 95 % Sicherheit einen wahren Anteil ab 66 % zu, darum sind 28.8 % erlaubt. Die echten Ameisen finden den kurzen Weg verlässlicher."
+          },
+          "linear": {
+            "title": "Mit n = 1 legt sich keine Kolonie fest",
+            "setting": "Beide Arme 12.5 cm, n = 1; die hundert Versuche.",
+            "reads": "Perna und Kollegen: Mit a = 1 reagieren die Ameisen linear, im Verhältnis zur Spur. Am Anfang nahmen die Ameisen beide Zweige ähnlich oft, am Ende einen; einen einzigen Zweig zu wählen, ist nur möglich, wenn die Wahl s-förmig ist, also bei a > 1.",
+            "why": "Prüft, wie viele der hundert Versuche zuletzt vier Fünftel oder mehr auf einem Arm haben: keiner; 80 enden zwischen 40 und 60 %. Erlaubt wären 5 der 100."
+          },
+          "trapped": {
+            "title": "Der späte kurze Arm: eine Ameise von 32 300",
+            "setting": "Die Brücke dieser Seite, der kurze Arm erst nach 30 Minuten.",
+            "reads": "Dorigo, Bonabeau und Theraulaz (2000) nach Goss und Kollegen: Wird der kurze Arm 30 Minuten nach dem langen gelegt, wird er nicht gewählt, und die Kolonie bleibt auf dem langen gefangen. Dorigo und Kollegen (1999): Die Spur ist proportional zu den Ameisen, die den Arm benutzt haben; in der Stunde eines Versuchs verfliegt sie kaum.",
+            "why": "Prüft, mit welcher Wahrscheinlichkeit die erste Ameise den neuen Arm nimmt: Bis Minute 30 sind 1800 Ameisen über den langen Arm hinaus- und 1776 zurückgegangen, M = 3576, und von Hand ist 20²/(20² + 3596²) = 3.09·10⁻⁵. Dieselbe Rechnung, also exakt.",
+            "step": "Keine Quelle rechnet diese Wahrscheinlichkeit aus. Es ist die Formel der Wahl mit A = 0 für den neuen Arm und B = M für den alten; M zählt jede Ameise, die die Gabelung am Nest über den langen Arm verlassen oder erreicht hat."
+          }
+        }
+      },
+      "symbols": {
+        "ants_P": "Wahrscheinlichkeit für den kurzen Arm",
+        "ants_AB": "Spuren hinter der Gabelung auf dem kurzen und dem langen Arm",
+        "ants_k": "Schwelle, 20 Spuren",
+        "ants_n": "Exponent der Wahl, 2",
+        "ants_WA": "Versuche, in denen der linke Arm gewinnt",
+        "ants_W": "Versuche, 100",
+        "ants_q": "Anteil der Versuche mit 80–100 % auf dem kurzen Arm",
+        "ants_G80": "Versuche von Goss mit 80–100 % auf dem kurzen Arm, 13",
+        "ants_G": "Versuche von Goss, 14",
+        "ants_W04": "Versuche, die zuletzt mit vier Fünfteln oder mehr auf einem Arm enden",
+        "ants_P30": "Wahrscheinlichkeit für den kurzen Arm, als er nach 30 Minuten dazukommt",
+        "ants_M": "Spuren auf dem langen Arm am Nest nach 30 Minuten"
+      }
+    }
+  }
+}

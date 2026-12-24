@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "eggcatch": {
+      "at": {
+        "egg": "Un œuf cru lancé contre un mur casse. Si deux personnes tendent un drap sans le serrer sur son chemin, il reste entier, même s’il arrive aussi vite.",
+        "page": "Ici, vous choisissez ce qui arrête l’œuf : un mur, un drap ou deux mains qui reculent avec lui. Vous réglez sa vitesse et la distance sur laquelle le drap ou les mains cèdent."
+      },
+      "view_scene": "Un œuf arrive de la gauche contre un mur, dans un drap ou dans deux mains ; une barre montre la force sur la coquille, une ligne la distance d’arrêt",
+      "view_chart": "La force maximale sur l’œuf selon la distance d’arrêt : plus elle est longue, plus la force est faible",
+      "view_trick": "La force au cours du temps pour trois arrêts : haute et brève, ou basse et longue, les aires sont égales",
+      "scene": {
+        "force": "force {{n}} N",
+        "limit": "casse à {{n}} N",
+        "way": "distance : {{n}} cm"
+      },
+      "chart": {
+        "axis": "force maximale en N",
+        "foot": "distance d’arrêt en cm",
+        "limit": "ici l’œuf casse : {{n}} N",
+        "caption": "La force maximale pour ce lancer, selon la distance sur laquelle le drap ou les mains cèdent. Le point montre votre arrêt. Une flèche au bord supérieur signifie que la force dépasse le diagramme."
+      },
+      "trick": {
+        "axis": "force en N",
+        "foot": "temps depuis le contact en millisecondes",
+        "short": "drap, {{cm}} cm : {{n}} N",
+        "sheet": "drap, {{cm}} cm : {{n}} N",
+        "hands": "mains, {{cm}} cm : {{n}} N",
+        "caption": "Le même lancer, arrêté trois fois. Les trois aires sont égales : c’est la quantité de mouvement de l’œuf. Avec le mur, l’aire n’aurait que 0,8 ms de large pour 1119 N de haut."
+      },
+      "play": {
+        "title": "Attrapez l’œuf",
+        "hint": "Lancez d’abord contre le mur, puis dans le drap. Jusqu’où peut-on raccourcir la distance avant que l’œuf y casse aussi ?",
+        "caption": "Vue de côté. À l’écran, le vol dure toujours une seconde, et l’arrêt se déroule au même rythme. La distance est à l’échelle, l’œuf est dessiné plus grand.",
+        "enough": "Distance minimale",
+        "catcher": "Ce qui arrête l’œuf",
+        "wall": "Mur",
+        "sheet": "Drap",
+        "hands": "Mains",
+        "give": "Distance d’arrêt",
+        "give_hint": "C’est ce que cèdent le drap ou les mains pour ce lancer.",
+        "give_wall": "Le mur ne cède pas.",
+        "speed": "Vitesse de l’œuf",
+        "speed_hint": "C’est la vitesse à laquelle il arrive. 10 m/s font 36 km/h, comme après une chute de 5,1 m.",
+        "mass": "Masse de l’œuf",
+        "mass_hint": "Dans l’expérience, les œufs pesaient 59 g en moyenne.",
+        "break": "Force qui casse l’œuf",
+        "break_hint": "Dans l’expérience, c’était 45,2 N en moyenne, tantôt plus, tantôt moins.",
+        "force": "Force maximale pour l’arrêter entier",
+        "stop": "Temps pour l’arrêter entier",
+        "decel": "Décélération maximale",
+        "least_sheet": "Distance minimale dans le drap",
+        "least_hands": "Distance minimale avec les mains",
+        "most": "Vitesse maximale que supporte cet arrêt",
+        "momentum": "Quantité de mouvement de l’œuf",
+        "energy": "Énergie de l’œuf",
+        "shell": "Énergie que la coquille peut absorber",
+        "drop": "Chute sur un sol dur qui le casse tout juste",
+        "status": {
+          "flies": "L’œuf vole à {{v}} m/s, soit {{kmh}} km/h.",
+          "slows": "L’œuf est en train de s’arrêter.",
+          "whole": "Entier ! La force a atteint au plus {{force}} N. Cet œuf résiste jusqu’à {{limit}} N.",
+          "broken": "Cassé. Cet œuf résiste jusqu’à {{limit}} N. Pour l’arrêter entier, il aurait fallu {{force}} N."
+        }
+      },
+      "sweet": {
+        "answer": "Comment attraper un œuf cru ? En lui donnant de la distance. Mur ou drap, tous deux doivent prendre la même énergie à l’œuf. Sur une distance double, la moitié de la force suffit. À 10 m/s, il faut à l’œuf 13 cm dans le drap de ce modèle pour que la force reste sous 45,2 N. Le mur ne lui donne que ce dont l’œuf lui-même se laisse aplatir, une fraction de millimètre.",
+        "hands": "Le mieux, c’est que les mains reculent avec l’œuf et freinent avec la même force du début à la fin. Un drap tire d’abord peu, et le plus fort à la fin : il lui faut donc une distance double. Aux mains, 6,5 cm suffisent. Qui plie les genoux en retombant d’un saut utilise la même chose : moins de force sur plus de distance.",
+        "record": "Le livre Guinness a mentionné un lancer de 1978 : 98,51 m jusqu’à celui qui devait le rattraper, et ce fut réussi. Calculé sans air, l’œuf est arrivé à 31 m/s au moins, soit 112 km/h. S’il l’a rattrapé avec les mains, elles ont dû, d’après ce modèle, l’accompagner sur 63 cm. L’air freine l’œuf en chemin, cela a donc aussi pu être moins."
+      },
+      "model": {
+        "intro": "Un œuf en vol porte de l’énergie cinétique. Pour l’arrêter, il faut que quelque chose absorbe cette énergie : une force, le long d’une distance.",
+        "energy": "À gauche l’énergie de l’œuf, à droite ce qu’absorbent le drap ou les mains. Dans le drap, la force croît régulièrement jusqu’à sa valeur maximale F, en moyenne seule la moitié agit, d’où n = 1. Si les mains freinent toujours avec la même force, n = 2. À 10 m/s et sur 40 cm, cela fait 14,7 N dans le drap et 7,4 N dans les mains.",
+        "speed": "La vitesse compte au carré : aller deux fois plus vite demande quatre fois plus de distance. À 20 m/s, il faut 52 cm dans le drap.",
+        "momentum": "La même chose, vue du côté du temps. Chaque arrêt prend à l’œuf la même quantité de mouvement, ici 0,59 N s. S’il dure plus longtemps, la force est plus faible : 63 ms dans le drap, 80 ms dans les mains, 0,8 ms contre le mur.",
+        "shell_intro": "Que supporte un œuf ? Des chercheurs du MIT ont comprimé trente œufs couchés sur le côté entre deux plaques (publié en 2025). Ils ont cassé à 45,2 N, avec une dispersion de 5,5 N, et étaient alors plus plats de 0,213 mm.",
+        "shell": "Voilà l’énergie que la coquille absorbe avant de casser : 4,8 mJ. Le lancer à 10 m/s apporte 2,95 J, un peu plus de 600 fois plus. Contre le mur, il faudrait 1119 N, 25 fois ce que l’œuf supporte. Sur un sol dur, il casse dans ce modèle après une chute de 8,3 mm seulement. Les chercheurs ont trouvé 8,9 mm dans leur simulation. Les vrais œufs varient : sur vingt lâchés couchés sur le côté à chaque hauteur, un a cassé depuis 8 mm et neuf depuis 10 mm.",
+        "spread": "Les œufs ne sont pas tous aussi solides. À un œuf qui supporte 5,5 N de plus, 12 cm suffisent dans le drap ; à un œuf qui supporte 5,5 N de moins, il en faut 15.",
+        "brakes": "Une vitesse double demande quatre fois plus de distance, sur la route aussi :",
+        "bungee": "Une personne, arrêtée par une longue corde élastique :"
+      },
+      "computed": {
+        "system": "L’œuf cède lui aussi, comme un ressort très raide. Ce ressort et ce qui arrête l’œuf se partagent l’énergie.",
+        "force": "La force maximale sur la coquille. Si s = 0, il ne reste que le ressort de l’œuf, et c’est le mur. Avec quelques centimètres de distance, il ne compte presque plus.",
+        "motion": "Le mouvement pendant l’arrêt. Contre le mur et dans le drap, c’est un quart d’oscillation sinusoïdale. Avec les mains, l’œuf s’aplatit d’abord jusqu’à appuyer sur elles avec F, puis il ralentit régulièrement. La page le calcule avec des formules toutes faites, sans pas de temps.",
+        "assumed": "Sont supposés les 40 cm de distance du début, la force du drap qui croît régulièrement et la force toujours égale des mains. Les chercheurs ont appuyé sur l’œuf avec des plaques plates. Un tissu et une main épousent la coquille et répartissent la force sur une plus grande surface, ce que ce modèle ne compte pas.",
+        "left_out": "Sont laissés de côté le poids de l’œuf, 0,6 N, et la masse du drap et des mains, que l’œuf doit d’abord mettre en mouvement. De vraies mains doivent donc déjà reculer quand l’œuf arrive. Il manque aussi ce qui se passe après l’arrêt : un drap qui agirait entièrement comme un ressort renverrait l’œuf."
+      },
+      "symbols": {
+        "m": "masse de l’œuf",
+        "v": "vitesse à laquelle il arrive",
+        "F": "force maximale sur l’œuf",
+        "s": "distance sur laquelle le drap ou les mains cèdent",
+        "n": "1 pour le drap, 2 pour les mains",
+        "Ft": "force sur l’œuf à l’instant t",
+        "t": "temps depuis le contact",
+        "T": "durée de l’arrêt",
+        "E": "énergie que la coquille absorbe avant de casser",
+        "FB": "force qui casse l’œuf",
+        "k": "raideur de l’œuf, 212 N/mm",
+        "D": "ce dont l’œuf est plus plat quand il casse",
+        "x": "chemin de l’œuf depuis le contact",
+        "Fx": "force après le chemin x"
+      }
+    },
+    "checks": {
+      "cases": {
+        "eggcatch": {
+          "drop": {
+            "title": "Chute sur un sol dur : 8,9 mm",
+            "setting": "Œuf du début contre le mur, 0,4 m/s.",
+            "reads": "De cette hauteur, l’œuf casse en tombant sur un sol dur : son énergie E divisée par son poids.",
+            "why": "Vérifie l’œuf lui-même avec la simulation des chercheurs qui ont aussi mesuré la force. Le modèle donne 8,3 mm, car il prend l’œuf entier pour un seul ressort. Les vrais œufs varient : depuis 9 mm, la plupart ont tenu."
+          },
+          "shell": {
+            "title": "Ce qu’absorbe la coquille : 4,8 mJ",
+            "setting": "Œuf du début.",
+            "reads": "L’aire sous la droite de la force et de l’aplatissement.",
+            "why": "Tout dépend de ce petit nombre : le reste de l’énergie doit être absorbé par ce qui arrête l’œuf."
+          },
+          "shock": {
+            "title": "Chute de 1 m, arrêtée sur 10 cm : 10 g",
+            "setting": "Mains, 4,43 m/s comme après une chute de 1 m, 10 cm de distance.",
+            "reads": "La hauteur de chute divisée par la distance d’arrêt donne la décélération en g.",
+            "why": "Une règle simple sans masse ni vitesse. Elle vaut pour un freinage régulier, donc pour les mains."
+          },
+          "impulse": {
+            "title": "L’arrêt des mains dure 80 ms",
+            "setting": "Mains, 10 m/s, 40 cm de distance.",
+            "reads": "La quantité de mouvement divisée par la force donne le temps.",
+            "why": "Vérifie le temps avec la force : ensemble, ils doivent donner la quantité de mouvement.",
+            "step": "Une force constante met le temps t = m v/F pour la quantité de mouvement m v. De l’énergie vient F = m v²/(2 s), donc t = 2 s/v = 2 · 0,4 m/(10 m/s) = 80 ms."
+          },
+          "sheet": {
+            "title": "Dans le drap : 14,75 N",
+            "setting": "Drap, 10 m/s, 40 cm de distance.",
+            "reads": "La masse fois le carré de la vitesse, divisée par la distance.",
+            "why": "C’est la force dont parle la page. Que l’œuf lui-même cède un peu n’y change presque rien.",
+            "step": "Si la force croît régulièrement avec la distance, le drap absorbe F s/2. C’est l’énergie ½ m v². Donc F = m v²/s = 0,059 kg · 100 m²/s² / 0,4 m = 14,75 N."
+          },
+          "record": {
+            "title": "Le lancer de 98,51 m : 63 cm",
+            "setting": "Mains, 31,1 m/s, 64 cm de distance.",
+            "reads": "Voilà de combien les mains doivent reculer au moins.",
+            "why": "Un arrêt réussi doit aussi être possible dans le modèle. 63 cm se font avec les bras tendus.",
+            "step": "Sans air, un lancer va le plus loin à 45°, d = v²/g. L’énergie est donc ½ m v² = ½ m g d = 28,5 J. La coquille en absorbe 4,8 mJ. Les mains absorbent le reste avec 45,2 N : 28,5 J / 45,2 N = 63 cm."
+          }
+        }
+      },
+      "symbols": {
+        "eggcatch_h": "hauteur de chute",
+        "eggcatch_FB": "force qui casse l’œuf",
+        "eggcatch_k": "raideur de l’œuf",
+        "eggcatch_m": "masse de l’œuf",
+        "eggcatch_g": "accélération de la pesanteur",
+        "eggcatch_E": "énergie que la coquille absorbe",
+        "eggcatch_D": "aplatissement auquel l’œuf casse",
+        "eggcatch_a": "décélération",
+        "eggcatch_s": "distance d’arrêt",
+        "eggcatch_t": "durée de l’arrêt",
+        "eggcatch_v": "vitesse à laquelle l’œuf arrive",
+        "eggcatch_F": "force maximale sur l’œuf",
+        "eggcatch_d": "portée du lancer"
+      }
+    }
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "experiments": {
+    "strobe": {
+      "at": {
+        "wheel": "A wheel with spokes spins in the dark, lit only by a lamp that flashes briefly. With a knob you set how often it flashes.",
+        "still": "At some flash rates the wheel stands still, at others it creeps slowly backwards or forwards – all the while it turns forwards at the same speed.",
+        "film": "Films show the same when a coach's wheels seem to run backwards: a camera, too, takes only single pictures."
+      },
+      "view": "The wheel in the dark as it stood at the last flash",
+      "play": {
+        "title": "The wheel under the flashing lamp",
+        "hint": "Change the flash rate and watch which way the wheel seems to turn. It turns forwards all the time, clockwise.",
+        "flash": "Flash rate",
+        "flash_hint": "How often the lamp flashes a second. The ticks under the scale show where the spokes stand still.",
+        "mark": "Mark one spoke",
+        "mark_hint": "Colours one spoke. Then the wheel looks the same again only after a whole turn.",
+        "caption": "The wheel in the dark as it stood at the last flash. The picture stays until the next flash comes: the drawing does not blink.",
+        "view_label": "{{flash}} flashes/s · {{rpm}} rpm",
+        "still_at": "The spokes stand still at",
+        "mark_still_at": "The marked spoke stands still at"
+      },
+      "status": {
+        "spokes_still": "The spokes stand still.",
+        "spokes_forwards": "The spokes seem to turn forwards, at {{rpm}} turns a minute.",
+        "spokes_backwards": "The spokes seem to turn backwards, at {{rpm}} turns a minute.",
+        "spokes_undecided": "Half a spoke a flash: forwards or backwards – the eye cannot decide.",
+        "mark_still": "The marked spoke stands still.",
+        "mark_forwards": "The marked spoke seems to go round forwards, at {{rpm}} turns a minute.",
+        "mark_backwards": "The marked spoke seems to go round backwards, at {{rpm}} turns a minute.",
+        "mark_undecided": "The marked spoke moves half a turn a flash: its direction is undecided."
+      },
+      "figures": {
+        "step": "Turn from flash to flash",
+        "seen_step": "Step seen per flash",
+        "seen": "Speed seen",
+        "seen_turn": "One turn seen in",
+        "mark": "Marked spoke, seen"
+      },
+      "units": {
+        "rpm": "rpm"
+      },
+      "change": {
+        "title": "Change the wheel",
+        "hint": "Let the wheel turn faster or slower and give it more or fewer spokes.",
+        "rpm": "Speed of the wheel",
+        "rpm_hint": "Turns a minute, forwards, clockwise.",
+        "spokes": "Spokes",
+        "spokes_hint": "How many spokes alike the wheel has."
+      },
+      "model": {
+        "intro": "In the dark the eye sees the wheel only at the moment of a flash. In between, it turns on steadily, unseen.",
+        "step": "From one flash to the next the wheel turns by this angle: the part of a turn that falls into the time between two flashes.",
+        "seen": "The k spokes look alike, so the wheel looks the same again after a k-th of a turn. The eye takes each spoke for the nearest one of the flash before: it sees only the step left over once whole spokes are taken away, between half a spoke back and half a spoke on. If f′ is negative, the wheel seems to turn backwards.",
+        "still": "The wheel stands still when it turns on by exactly one, two, three … spokes between two flashes, that is when k·f = n·f_s.",
+        "mark": "A marked spoke is there only once: its picture repeats only after a whole turn, and the same formula holds with k = 1."
+      },
+      "symbols": {
+        "dphi": "Turn of the wheel from flash to flash",
+        "f": "Speed of the wheel, turns a second",
+        "fs": "Flash rate, flashes a second",
+        "fseen": "Speed of the spokes as seen; negative: backwards",
+        "k": "Number of spokes alike",
+        "n": "the whole number nearest k·f/f_s: whole spokes a flash",
+        "kf": "Spokes passing one place each second",
+        "fmark": "Speed of the marked spoke as seen",
+        "m": "the whole number nearest f/f_s: whole turns a flash"
+      },
+      "sweet": {
+        "behind": "The trick: at 30.5 flashes a second the wheel turns 59.0° from flash to flash – nearly one spoke, as the spokes stand 60° apart. At the next flash every spoke stands 0.98° behind where its neighbour stood. Since they all look alike, the eye sees the same spoke moved back a little: the wheel creeps backwards at 5 turns a minute, one turn in 12 s, though it turns forwards 300 times a minute.",
+        "still": "At 30 flashes a second the wheel moves on exactly one spoke and stands still, and so at 15, 10 and 7.5 Hz, where it moves on two, three and four spokes. The marked spoke gives it away: at 30 Hz it jumps on by a spoke at every flash and goes round at the true 300 turns a minute. It stands still only at 5 Hz, one flash a turn.",
+        "fast": "Above 60 flashes a second, twice as many as spokes pass a place each second (30), every spoke is less than half a spoke further on at the next flash: the eye sees the true turn, 300 turns a minute. At 60 Hz exactly it is half a spoke – forwards or backwards, the eye cannot decide. Just below, at 59.9 Hz, the wheel seems to turn fast backwards.",
+        "strip": "The wheel at five flashes in a row, one spoke marked in colour",
+        "flash": "Flash {{n}}",
+        "strip_caption": "Five flashes in a row, at your settings. The coloured spoke shows how far the wheel really turns: {{step}}° a flash. The others look as if they had turned by {{seen}}°.",
+        "strip_undecided": "Five flashes in a row, at your settings. The coloured spoke shows how far the wheel really turns: {{step}}° a flash. That is half a spoke: the others could as well have moved on as back."
+      },
+      "chart": {
+        "hint": "The speed your wheel is seen to turn at, against the flash rate: solid the spokes, dashed the marked spoke. Where a curve crosses naught the picture stands still; the upright line is your flash rate.",
+        "spokes": "Spokes",
+        "mark": "Marked spoke",
+        "seen": "Speed seen",
+        "flash": "Flash rate",
+        "now": "now"
+      },
+      "computed": {
+        "system": "There is no differential equation to solve here: the wheel turns steadily, and the turn seen is a closed formula. It is the aliasing of signal processing: the flashes sample the turn, and what happens between two samples stays unseen.",
+        "drawing": "The drawing lets the wheel turn on steadily in your browser and shows it only where it stood at a flash. It does not blink: the picture stays until the next flash moves it, so the screen does not flicker. If the lamp flashes more often than the screen can show new pictures, the screen shows the latest flash each time.",
+        "check": "The page's tests find the nearest spoke directly, spoke by spoke, for wheels of 1 to 12 spokes at many speeds and flash rates, and compare it with the formula; they check that the picture's turn seen differs from the true one by whole flash rates. It is computed in your browser, with the same formulas as the site's engine.",
+        "left_out": "Left out: the eye beyond the nearest spoke. At exactly half a spoke a flash there is no nearest one, and the direction is undecided. Where a picture comes back only after two or more flashes and the lamp flashes fast, the eye sees the pictures on top of each other – twice as many spokes, standing still – instead of the motion the formula gives. Also: that a real flash lasts some microseconds and the wheel blurs a little in it; a wheel that speeds up or slows down."
+      }
+    },
+    "checks": {
+      "cases": {
+        "strobe": {
+          "still": {
+            "title": "One flash a turn: standing still",
+            "setting": "A wheel with a single spoke, 60 turns a second (3600 rpm), 60 flashes a second.",
+            "reads": "An object turning 60 times a second, lit by 60 flashes a second, is at the same place of its turn at every flash and seems to stand still.",
+            "why": "Checks that the page does not see whole turns between two flashes: 0 instead of 60 turns a second."
+          },
+          "backwards": {
+            "title": "61 flashes: backwards once a second",
+            "setting": "As above, but 61 flashes a second.",
+            "reads": "At 61 flashes a second the object is lit a little earlier in its turn each time; only after 61 flashes is it seen in the same place again. It seems to turn backwards once a second.",
+            "why": "Checks the direction and the speed of the turn seen: −1 turn a second, backwards, though it turns forwards."
+          },
+          "twelve_spokes": {
+            "title": "Twelve spokes on film",
+            "setting": "A wheel with twelve spokes alike, two turns a second (120 rpm), 24 flashes a second like the frames of a film.",
+            "reads": "A wheel with 12 spokes turns twice a second and is filmed at 24 frames a second: the spokes stand in the same place in every frame, and the wheel seems to stand still.",
+            "why": "Checks that the page does not tell spokes alike apart: the wheel turns only a twelfth of a turn a flash, but there the next spoke then stands."
+          },
+          "four_spokes": {
+            "title": "Four spokes: from 9 o'clock to 11:30",
+            "setting": "A wheel with four spokes, 300 rpm, 24 flashes a second: 75° from flash to flash.",
+            "reads": "If one spoke is at 12 o'clock at the first flash and at the second the spoke from 9 o'clock has moved to 11:30, the wheel seems to turn backwards. The eye links spokes that look alike and stand close together.",
+            "why": "Checks which spoke the eye takes for the same one: the nearest, 15° short of 12 o'clock, not the actual one, 75° on. The step seen is −15° a flash.",
+            "step": "The first source gives the spoke's way on the dial, from 9 o'clock to 11:30: two and a half hours, 2.5 · 30° = 75°. The second says that the eye takes the nearest spoke alike. The spokes stand 90° apart, so the nearest stands at 75° − 90° = −15°."
+          },
+          "marked": {
+            "title": "The marked spoke",
+            "setting": "The wheel with twelve spokes on film, one of them marked.",
+            "reads": "Each spoke standing in one place in a frame is a different one in the next frame; only because the spokes look alike does nobody notice.",
+            "why": "Checks that the page counts the marked spoke as the same only after a whole turn, not after a twelfth: while the spokes stand still, it goes round at the true 2 turns a second.",
+            "step": "The second source says that in the next frame another spoke stands in the same place: the next one, a twelfth of a turn on. So the marked spoke moves on by a twelfth a frame, at 24 frames a second 24/12 = 2 turns a second."
+          },
+          "alias": {
+            "title": "The alias of the turn",
+            "setting": "The wheel as the page starts: six spokes, 300 rpm, 30.5 flashes a second.",
+            "reads": "A complex oscillation, such as a turn, sampled has the alias frequencies f + N·f_s; a reversal of direction is a negative frequency. The eye takes the nearest spoke, so the alias nearest naught.",
+            "why": "Checks the page's formula where it starts: of all the alias frequencies 30 + N·30.5 Hz, −0.5 Hz lies nearest naught; divided by the six spokes: −0.0833 turns a second, 5 a minute backwards. Here the alias is found by trying, the page rounds.",
+            "step": "The first source gives the alias frequencies of a complex oscillation, f + N·f_s, the second reads a negative frequency as a turn backwards, the third says that the eye takes the nearest spoke. The picture of the six spokes alike repeats 6 · 5 = 30 times a second; of its alias frequencies the smallest is taken and divided by the six spokes."
+          }
+        }
+      },
+      "symbols": {
+        "strobe_f": "Speed, turns a second",
+        "strobe_fs": "Flash rate, or frames a second",
+        "strobe_fseen": "Speed seen; negative: backwards",
+        "strobe_n": "the whole number nearest k·f/f_s",
+        "strobe_k": "Number of spokes alike",
+        "strobe_dphi": "Turn of the wheel from flash to flash",
+        "strobe_dphi_seen": "Step seen from flash to flash",
+        "strobe_fmark": "Speed of the marked spoke as seen",
+        "strobe_falias": "Alias frequencies of the spokes' picture",
+        "strobe_kf": "Frequency of the picture: spokes passing one place each second",
+        "strobe_N": "whole number choosing the alias"
+      }
+    }
+  }
+}

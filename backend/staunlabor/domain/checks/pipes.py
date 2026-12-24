@@ -15,7 +15,7 @@ choice of the lowest resonance in its window is the engine's (``jump`` and
 ``range`` are ``derived``).
 
 There is no time loop: the page draws the browser port (``simulate/pipes.ts``),
-held to this engine by ``engine-cases.json``, and what is measured here is the
+held to this engine by ``simulate/cases``, and what is measured here is the
 engine the port copies: :func:`mode_hz`, :func:`jet_m_s` and :func:`speaking`.
 """
 

@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "shadows": {
+      "at": {
+        "lamps": "Trois lampes se tiennent côte à côte, une rouge, une verte et une bleue. Ensemble, elles éclairent un mur blanc en blanc.",
+        "hand": "Tenez la main devant : elle projette trois ombres, une pour chaque lampe. Aucune n’est noire : elles sont jaune, magenta et cyan, et là où deux se superposent, rouge, verte ou bleue. Ce n’est que là où les trois se recouvrent que c’est noir."
+      },
+      "wall_view": "Le mur vu de face avec les ombres des trois lampes ; l’anneau marque l’endroit que vous lisez",
+      "plan_view": "Les trois lampes, la main et le mur vus d’en haut, avec l’ombre de chaque lampe",
+      "chart_view": "Le diagramme de chromaticité : le bord des couleurs spectrales, le triangle des trois lampes, les couleurs sur le mur et l’endroit choisi",
+      "play": {
+        "title": "Trois lampes et une main",
+        "hint": "Faites glisser une lampe ou la main dans la vue d’en haut, baissez une lampe avec son curseur et touchez le mur pour lire un endroit.",
+        "caption": "À gauche, le mur vu de face, large de 70 cm ; à droite, vu d’en haut : chaque lampe, ses rayons passant à côté de la main jusqu’au mur, en haut les couleurs du mur à la hauteur des lampes, le crochet marquant la partie montrée à gauche. Les lampes sont les trois couleurs de l’écran lui-même, il montre donc chaque mélange tel qu’il est calculé.",
+        "chart_caption": "Le diagramme de chromaticité (CIE 1931) : tout mélange des trois lampes se trouve dans le triangle en pointillés, le rouge, le vert et le bleu à ses sommets, le jaune, le cyan et le magenta sur ses côtés, le blanc à l’intérieur. L’anneau est l’endroit choisi.",
+        "red": "Lampe rouge",
+        "green": "Lampe verte",
+        "blue": "Lampe bleue",
+        "brightness_hint": "Sa lumière en pour cent de la pleine ; 0 % est éteint.",
+        "ten_cm": "10 cm",
+        "labels": {
+          "wall": "Mur",
+          "lamps": "Lampes, vues d’en haut"
+        },
+        "shapes": {
+          "hand": "Main",
+          "rod": "Barre"
+        },
+        "lamp_names": {
+          "red": "rouge",
+          "green": "vert",
+          "blue": "bleu"
+        },
+        "reach_some": "La lumière qui atteint cet endroit : {{lamps}}.",
+        "reach_none": "Aucune lampe n’atteint cet endroit.",
+        "partly": "Dans la pénombre, en partie : {{lamps}}.",
+        "together": "Ensemble : {{colour}}.",
+        "colours": {
+          "white": "blanc",
+          "cyan": "cyan (bleu-vert)",
+          "magenta": "magenta (pourpre)",
+          "yellow": "jaune",
+          "red": "rouge",
+          "green": "vert",
+          "blue": "bleu",
+          "black": "noir"
+        },
+        "screen": "À l’écran : rouge {{r}}, vert {{g}}, bleu {{b}} sur 255."
+      },
+      "figures": {
+        "red": "Lumière rouge",
+        "green": "Lumière verte",
+        "blue": "Lumière bleue",
+        "luminance": "Luminosité",
+        "scale": "Ombre, agrandie",
+        "apart": "De l’ombre rouge à la bleue",
+        "penumbra": "Pénombre",
+        "x": "Chromaticité x",
+        "y": "Chromaticité y"
+      },
+      "change": {
+        "title": "Main ou barre, lampes et distance",
+        "hint": "Placez une barre devant le mur au lieu de la main, rendez les lampes plus grandes ou plus petites et rapprochez la main du mur.",
+        "shape": "Devant le mur",
+        "lamp": "Diamètre des lampes",
+        "lamp_hint": "Une lampe ponctuelle (0 cm) donne des ombres nettes, une grande une large pénombre.",
+        "distance": "Distance de la main au mur",
+        "distance_hint": "Au moins 20 cm devant chaque lampe. Plus elle est près du mur, plus les ombres sont petites et rapprochées."
+      },
+      "chart": {
+        "red": "Lampe rouge",
+        "green": "Lampe verte",
+        "blue": "Lampe bleue",
+        "light": "Lumière",
+        "along": "Le long du mur",
+        "strip": "Les couleurs du mur le long de la même ligne"
+      },
+      "model": {
+        "intro": "Une ombre est la partie du mur que la lumière d’une lampe n’atteint pas. Vue depuis une lampe ponctuelle, la main couvre sur le mur sa propre forme, agrandie : le théorème de Thalès.",
+        "cast": "Un point de la main à la distance d du mur projette son ombre là où le rayon venant de la lampe et passant par lui touche le mur. L’ombre est L/(L − d) fois plus grande que la main : ici 1,21 fois, les lampes à 2 m et la main à 35 cm du mur ; les ombres de la lampe rouge et de la lampe bleue sont à 8,5 cm l’une de l’autre.",
+        "penumbra": "Une lampe de diamètre D n’est cachée qu’en partie à chaque bord de l’ombre : là se trouve une pénombre de largeur p. La page calcule pour chaque endroit quelle part de la lampe ronde se trouve derrière la main ; avec des lampes de 2 cm, la pénombre est large de 4,2 mm.",
+        "adds": "La lumière s’additionne (Grassmann) : ce que l’œil fait de deux lumières au même endroit est la somme de ce qu’il fait de chacune. Là où la main arrête la lumière bleue, il reste le rouge et le vert – ensemble, du jaune. L’ombre de la lampe rouge reçoit du vert et du bleu, du cyan ; celle de la verte du rouge et du bleu, du magenta.",
+        "sum": "Les lampes sont ici les trois couleurs primaires de l’écran (sRGB) ; chacune éclaire l’un de ses trois canaux. Un endroit reçoit de chaque lampe sa luminosité b fois la part s que la main laisse libre.",
+        "chart": "Luminosité et chromaticité : la matrice de la norme sRGB convertit les trois canaux en composantes trichromatiques X, Y, Z de la CIE. Y est la luminosité ; le mur pleinement éclairé a Y = 1. La chromaticité x, y donne la teinte sans la luminosité ; un mélange se trouve sur la droite entre ses composantes.",
+        "curve": "L’écran ne reçoit pas la lumière C elle-même, mais la valeur V selon la courbe de la norme sRGB : moitié moins de lumière s’affiche comme 188 sur 255, pas 128."
+      },
+      "symbols": {
+        "xs": "où l’ombre d’un point se trouve sur le mur",
+        "xl": "où se tient la lampe, le long du mur",
+        "xo": "où se trouve le point de la main, le long du mur",
+        "l": "distance de la lampe au mur",
+        "d": "distance de la main au mur",
+        "p": "largeur de la pénombre",
+        "lamp": "diamètre de la lampe",
+        "rgb": "lumière dans les trois canaux de l’écran, 1 la pleine",
+        "b": "luminosité de la lampe, part de sa pleine lumière",
+        "s": "part de la lampe que la main laisse libre",
+        "xyz": "composantes trichromatiques de la CIE ; Y la luminosité, 1 le mur blanc",
+        "xy": "chromaticité, la teinte sans la luminosité",
+        "c": "lumière d’un canal, linéaire, de 0 à 1",
+        "v": "valeur que reçoit l’écran, de 0 à 1 (fois 255)"
+      },
+      "sweet": {
+        "missing": "Le truc : une ombre n’est pas sombre ici. Il ne lui manque que la lumière d’une lampe ; les deux autres continuent de l’éclairer. Chaque ombre a donc la couleur des deux autres lampes ensemble, et là où deux ombres se recouvrent, la couleur de la seule lampe qui reste.",
+        "bright": "Les ombres ne sont pas non plus aussi claires les unes que les autres. L’œil voit le vert bien plus clair que le rouge et le bleu : l’ombre jaune a 93 % de la luminosité du mur, la cyan 79 %, la magenta seulement 28 %. Là où deux ombres se recouvrent, le vert laisse 72 %, le rouge 21 % et le bleu 7 %.",
+        "dim": "Baissez la lampe verte à un quart et l’ombre jaune devient orange : rouge 255, vert 137, bleu 0 à l’écran, et sa chromaticité passe de x = 0,419 à 0,533, vers le rouge, sur la droite entre le rouge et le vert.",
+        "chart_hint": "La lumière de chaque lampe le long du mur à la hauteur des lampes, en pour cent de sa pleine lumière, sur la partie du mur vue de face ; en dessous, les couleurs du mur le long de la même ligne. Là où une courbe tombe à zéro se trouve l’ombre de cette lampe."
+      },
+      "computed": {
+        "system": "La page calcule chaque endroit du mur séparément. Pour chaque lampe, elle cherche où le rayon allant de l’endroit au milieu de la lampe touche le plan de la main. Vue depuis l’endroit, la lampe ronde y est un disque de rayon D/2 · d/L ; la partie de ce disque qui tombe dans le contour de la main est exactement la partie de la lampe que la main cache. La page calcule exactement l’aire d’un disque dans un polygone, arête par arête.",
+        "colours": "Les lampes sont les couleurs primaires de la norme sRGB (IEC 61966-2-1), dans laquelle votre écran calcule aussi. La lumière est additionnée linéairement, puis traduite en valeurs de l’écran par la courbe de la norme, et en luminosité et chromaticité par sa matrice.",
+        "check": "Les tests de la page vérifient l’aire du disque à l’aide de segments circulaires, la pénombre par sa largeur D·d/(L − d), chaque mélange par la formule de mélange de la CIE et la courbe par ses constantes. Le calcul se fait dans votre navigateur, avec les mêmes formules que dans le moteur de calcul du site.",
+        "left_out": "Laissé de côté : les vraies couleurs des lampes (une lampe rouge, verte ou bleue est plus saturée que les couleurs d’un écran – le vert spectral à 530 nm est hors de son triangle – et le blanc n’apparaît que si les trois sont accordées) ; l’affaiblissement de la lumière avec la distance à la lampe et avec l’angle (ici chaque lampe éclaire le mur uniformément) ; la lumière renvoyée par la pièce et par la main, qui éclaircit un peu les ombres ; la profondeur de la main (son contour est plat et parallèle au mur) ; et ce que l’œil fait d’une couleur à côté d’une autre – le contraste fait paraître une ombre plus colorée qu’elle ne l’est mesurée."
+      }
+    },
+    "checks": {
+      "cases": {
+        "shadows": {
+          "curve": {
+            "title": "La courbe de l’écran",
+            "setting": "La main comme au départ, la lampe verte à 50 % ; l’endroit sur le mur clair, en haut à droite.",
+            "reads": "La norme sRGB traduit la lumière C en valeur V : 12,92·C jusqu’à 0,0031308, au-delà 1,055·C^(1/2,4) − 0,055.",
+            "why": "Vérifie que la page fait passer la lumière par la courbe, et non linéairement : la moitié de la lumière verte devient 0,7354 – 188 sur 255 –, pas 0,5."
+          },
+          "white": {
+            "title": "Les trois ensemble : blanc",
+            "setting": "La main comme au départ, toutes les lampes à fond ; l’endroit sur le mur clair.",
+            "reads": "Le rouge, le vert et le bleu ensemble donnent du blanc ; le point blanc de la norme sRGB (D65) se trouve à x = 0,3127 et y = 0,3290.",
+            "why": "Vérifie que les trois lampes ensemble donnent le blanc de l’écran : x = 0,31272 d’après la matrice de la norme, aux quatre chiffres qu’elle donne."
+          },
+          "luminance": {
+            "title": "L’ombre jaune : claire à 93 %",
+            "setting": "La barre à 1 m devant le mur, toutes les lampes à fond ; l’endroit au milieu de l’ombre de la lampe bleue, qui est ici isolée.",
+            "reads": "Là où le rouge et le vert se rencontrent, c’est jaune ; la luminosité d’un mélange est la somme des luminosités de ses composantes : Y = 0,2126 + 0,7152.",
+            "why": "Vérifie que la lumière des lampes s’additionne et que la page pondère correctement la luminosité : 0,9278 du mur clair, là où une moyenne des trois canaux donnerait deux tiers."
+          },
+          "orange": {
+            "title": "Le vert à un quart : orange",
+            "setting": "La barre à 1 m devant le mur, la lampe verte à 25 % ; l’endroit dans l’ombre de la lampe bleue.",
+            "reads": "La chromaticité d’un mélange à partir des chromaticités x, y et des luminances L de ses composantes : x_mix = (x₁/y₁·L₁ + x₂/y₂·L₂)/(L₁/y₁ + L₂/y₂).",
+            "why": "Vérifie le mélange quand une lampe est baissée : x = 0,5325, du jaune (0,419) vers le rouge. Le tableau de la norme a quatre chiffres, d’où une tolérance de 5·10⁻⁴."
+          },
+          "position": {
+            "title": "Où l’ombre commence",
+            "setting": "La barre (4 cm de large) à 1 m devant le mur, la lampe bleue à 2 m du mur et 20 cm à droite du milieu ; l’endroit au bord gauche de son ombre.",
+            "reads": "Projection centrale depuis la lampe : un point à la distance x₃ de la lampe arrive sur un plan à la distance f à f/x₃ fois sa position latérale.",
+            "why": "Vérifie où la page projette l’ombre : le bord de la barre à −2 cm, vu de la lampe à +20 cm, arrive à −24 cm, où la moitié de la lampe est cachée.",
+            "step": "Depuis la lampe, le bord de la barre est à 22 cm à gauche et à 1 m, le mur à 2 m : f/x₃ = 2, donc 44 cm à gauche de la lampe, à −24 cm. Pour une lampe ronde, exactement la moitié y est cachée, par symétrie."
+          },
+          "penumbra": {
+            "title": "La pénombre",
+            "setting": "La barre à 1 m devant le mur, les lampes de 5 cm ; l’endroit au bord gauche de l’ombre de la lampe bleue.",
+            "reads": "Une lampe étendue projette une pénombre, où seule une partie d’elle est cachée ; plus la lampe est large, plus l’ombre est floue.",
+            "why": "Vérifie la largeur de la pénombre que la page calcule : 5 cm de pleinement éclairé à pleinement dans l’ombre.",
+            "step": "Le bord de la barre projette sa propre ombre depuis chaque point de la lampe ; depuis les deux bords de la lampe, elles sont à D·d/(L − d) l’une de l’autre (la même projection, f/x₃) : 5 cm · 1 m/1 m = 5 cm."
+          }
+        }
+      },
+      "symbols": {
+        "shd_v": "valeur que reçoit l’écran",
+        "shd_c": "lumière d’un canal, linéaire",
+        "shd_x": "chromaticité x",
+        "shd_xyz": "composantes trichromatiques de la CIE",
+        "shd_y": "luminosité du mélange, le mur clair 1",
+        "shd_yrg": "luminosité de la lampe rouge et de la verte",
+        "shd_xmix": "chromaticité du mélange",
+        "shd_xy12": "chromaticités des deux lumières",
+        "shd_l12": "luminances des deux lumières",
+        "shd_image": "bord de l’ombre, latéralement depuis la lampe",
+        "shd_point": "bord de la barre, latéralement depuis la lampe",
+        "shd_f": "distance du mur à la lampe",
+        "shd_x3": "distance de la barre à la lampe",
+        "shd_p": "largeur de la pénombre",
+        "shd_lamp": "diamètre de la lampe",
+        "shd_d": "distance de la barre au mur",
+        "shd_l": "distance de la lampe au mur"
+      }
+    }
+  }
+}

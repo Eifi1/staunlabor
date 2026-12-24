@@ -1,0 +1,221 @@
+{
+  "experiments": {
+    "adder": {
+      "at": {
+        "switches": "Auf einem Brett sitzen acht Kippschalter in zwei Reihen zu vier. Jede Reihe ist eine Zahl: Der Schalter ganz rechts zählt 1, die nächsten 2, 4 und 8. Unten stehen fünf Lampen, und sie zeigen die Summe.",
+        "carry": "Dazwischen gibt es nichts, was Zahlen kennt, nur einfache Gatter. Jedes schaut auf zwei Drähte und entscheidet, ob sein Ausgang Strom führt. Treffen in einer Stelle zwei Einsen zusammen, geht ein Übertrag an die nächste. Hier können Sie ihm zusehen.",
+        "real": "Auch ein Prozessor addiert mit solchen Gattern, nur mit 32 oder 64 Stellen statt vier, unvorstellbar viel schneller und mit Abkürzungen für den Übertrag, die hier fehlen."
+      },
+      "view_row": "Zwei Reihen mit je vier Schaltern, darunter vier Stellen, der Draht für den Übertrag und fünf Lampen",
+      "view_place": {
+        "five": "Eine Stelle von innen: fünf Gatter zwischen drei Drähten links und zwei Ausgängen rechts",
+        "nand": "Eine Stelle von innen: neun NAND-Gatter zwischen drei Drähten links und zwei Ausgängen rechts"
+      },
+      "view_count": "Keiner, einer, zwei oder drei Drähte an, darunter Übertrag und Lampe als Binärzahl",
+      "view_circuits": "Drei Stromkreise mit je zwei Schaltern und einer Lampe: hintereinander, nebeneinander und als Treppenhauslicht",
+      "view_runs": "Zwei gewürfelte Binärzahlen untereinander, darunter ein Balken für jeden Übertrag und die Lampen",
+      "row": {
+        "ninth": "Neunter Schalter, eins dazu: {{state}}",
+        "switch": "Zahl {{number}}, Schalter für {{value}}: {{state}}",
+        "place": "Stelle {{value}} öffnen",
+        "not_counted": "zählt nicht"
+      },
+      "gate": {
+        "xor": "XOR",
+        "and": "AND",
+        "or": "OR"
+      },
+      "count": {
+        "wires": "Drähte an",
+        "carry": "Übertrag",
+        "lamp": "Lampe",
+        "binary": "zusammen"
+      },
+      "circuits": {
+        "and": "beide nötig",
+        "or": "einer genügt",
+        "xor": "genau einer"
+      },
+      "play": {
+        "title": "Acht Schalter, fünf Lampen",
+        "hint": "Legen Sie Schalter um und verfolgen Sie den Übertrag von rechts nach links. Ein Klick auf eine Stelle zeigt, was darin steckt.",
+        "again": "Noch einmal",
+        "step": "Einen Schritt weiter",
+        "caption": "Oben die Zahlen A und B, unten die Lampen, dazwischen die vier Stellen; ihre Punkte zeigen, wie viele ihrer drei Drähte an sind. Orange führt Strom.",
+        "caption_signed": "Dieselben Schalter und Lampen, anders gelesen: Die Stelle ganz links zählt −8, und die fünfte Lampe zählt nicht mit.",
+        "place_caption": {
+          "five": "Die Stelle {{value}} von innen. =1: genau einer der beiden Eingänge ist an. &: beide sind an. ≥1: mindestens einer ist an. c kommt von rechts, c′ geht nach links weiter.",
+          "nand": "Die Stelle {{value}} aus lauter gleichen Gattern. Jedes ist nur dann aus, wenn beide Eingänge an sind; der kleine Kreis bedeutet «nicht»."
+        },
+        "status": {
+          "running": "Schritt {{step}}: Die Lampen zeigen gerade {{value}}.",
+          "sum": "{{sum}} = {{total}}.",
+          "over": "{{sum}} = {{total}}. Ohne die fünfte Lampe stünde da {{shown}}.",
+          "signed": "Mit Vorzeichen gelesen: {{sum}} = {{total}}. Die vier Lampen haben recht.",
+          "signed_over": "Mit Vorzeichen gelesen: {{sum}} = {{total}}. Vier Stellen reichen aber nur von −8 bis 7, und die Lampen zeigen {{shown}}."
+        },
+        "longest": "1111 + 0001",
+        "negate": "Aus B wird −B",
+        "clear": "Alle aus",
+        "signed": "Mit Vorzeichen lesen",
+        "signed_hint": "Dieselben Drähte, die linke Stelle zählt −8. So stehen vier Schalter für −8 bis 7.",
+        "place": "Offene Stelle",
+        "build": "Eine Stelle besteht aus",
+        "builds": {
+          "five": "fünf Gattern",
+          "nand": "neun NAND"
+        },
+        "steps": "Schritte",
+        "steps_note": "seit dem letzten Umlegen",
+        "carries": "Überträge",
+        "carries_note": "Stellen, die eins weitergeben",
+        "gates": "Gatter",
+        "gates_note": {
+          "five": "fünf je Stelle",
+          "nand": "neun je Stelle"
+        }
+      },
+      "wide": {
+        "title": "Und mit 64 Stellen?",
+        "hint": "Machen Sie die Reihe breiter und würfeln Sie neue Zahlen. Wie weit läuft der längste Übertrag?",
+        "again": "Neue Zahlen",
+        "rows": "A, B, die Überträge und die Summe",
+        "caption": "Eine volle Zelle ist eine 1. Jeder Balken ist ein Übertrag: Er entsteht, wo beide Zahlen eine 1 haben, und läuft nach links, solange genau eine 1 da ist. Dick ist der längste.",
+        "width": "Stellen",
+        "width_hint": "Wie viele Schalter jede Zahl hat.",
+        "status": "Der längste Übertrag läuft über {{longest}} Stellen. Die grösste Zahl an diesen Schaltern: {{largest}}.",
+        "status_none": "Diese beiden Zahlen lösen keinen Übertrag aus. Die grösste Zahl an diesen Schaltern: {{largest}}.",
+        "longest": "Längster Übertrag",
+        "longest_note": "in Stellen, diese zwei Zahlen",
+        "mean": "Im Mittel",
+        "mean_note": "über alle Zahlenpaare",
+        "gates": "Gatter",
+        "steps": "Schritte, höchstens",
+        "steps_note": "ein Gatter nach dem anderen"
+      },
+      "chart": {
+        "worst": "schlimmster Fall",
+        "mean": "Mittel über alle Zahlenpaare",
+        "axis_run": "längster Übertrag (Stellen)",
+        "axis_places": "Stellen",
+        "caption": "Wie weit der längste Übertrag läuft: im schlimmsten Fall durch alle Stellen, im Mittel nur durch wenige. Senkrecht die gewählte Breite."
+      },
+      "model": {
+        "intro": "Ein Schalter kennt nur an und aus, also 1 und 0. Damit daraus Zahlen werden, zählt jeder Schalter doppelt so viel wie sein rechter Nachbar:",
+        "value": "Der Wert einer Zahl ist die Summe der Stellen, deren Schalter an ist. 0110 ist 4 + 2 = 6.",
+        "half_intro": "Zwei Ziffern ergeben zusammen 0, 1 oder 2. Zwei Gatter schreiben das binär auf; man nennt sie einen Halbaddierer:",
+        "half": "Die Lampe brennt, wenn genau eine der beiden Ziffern 1 ist. Sind es beide, bleibt sie dunkel, und die 2 geht als Übertrag an die nächste Stelle.",
+        "full": "Von rechts kommt noch ein Übertrag dazu. Ein zweiter Halbaddierer nimmt ihn auf, und ein ODER reicht weiter, was einer von beiden überträgt.",
+        "full_numbers": "Beide Halbaddierer übertragen nie zugleich: Ist g = 1, dann ist x = 0. So steht in s und c′ immer die Anzahl der Einsen, 0 bis 3, als Binärzahl.",
+        "nand": "Ein einziger Gattertyp genügt. Ein NAND ist nur dann aus, wenn beide Eingänge an sind, und vier davon ergeben ein XOR.",
+        "nand_numbers": "Zwei XOR aus je vier NAND und ein neuntes für den Übertrag bilden die ganze Stelle; vier Stellen brauchen so 36 Gatter statt 20.",
+        "row": "In der Reihe wird der Übertrag jeder Stelle zum dritten Draht der nächsten. Der letzte, die fünfte Lampe, zählt 16.",
+        "row_numbers": "5 + 11 = 16, hier überträgt jede Stelle. Ohne die fünfte Lampe zeigen die vier anderen 0: Sie zählen wie ein Kilometerzähler, nach 15 kommt wieder 0.",
+        "delay": "Jedes Gatter braucht einen Schritt. Mit fünf Gattern je Stelle führt der längste Weg in der ersten Stelle durch drei Gatter und in jeder weiteren durch zwei.",
+        "delay_numbers": "Das sind 9 Schritte bei vier und 65 bei 32 Stellen; mit neun NAND je Stelle sind es bei vier Stellen 12. 1111 + 0001 braucht mit fünf Gattern je Stelle 8, und unterwegs zeigen die Lampen 14, 12, 8 und 0, bevor 16 dasteht. Wer das Ergebnis abliest, muss also den schlimmsten Fall abwarten. Prozessoren bestimmen die Überträge darum mit zusätzlichen Gattern im Voraus (Weinberger und Smith, 1958).",
+        "signed": "Für negative Zahlen braucht es keine neue Schaltung. Man lässt nur die höchste Stelle negativ zählen, und −B entsteht, wenn man alle Schalter von B umlegt und 1 addiert.",
+        "signed_numbers": "1111 ist so −1, denn 1111 + 0001 gibt 0000. Für 7 − 3 rechnet die Reihe 0111 + 1100 + 1 und zeigt 4. Bei 7 + 1 zeigt sie −8: Die 8 hat mit vier Stellen keinen Platz mehr.",
+        "mean": "Ein Übertrag entsteht, wo beide Ziffern 1 sind, und läuft weiter, wo es genau eine ist. Die Chance für eine Kette von v Stellen halbiert sich darum mit jeder weiteren.",
+        "mean_numbers": "Im Mittel über alle Zahlenpaare läuft der längste Übertrag bei 4 Stellen durch 1.2, bei 40 durch 4.62 und bei 64 durch 5.3 Stellen. Doppelt so viele Stellen kosten im Mittel etwa eine mehr. So rechneten es Burks, Goldstine und von Neumann 1946 für ihren geplanten Rechner mit 40 Stellen aus.",
+        "history": "Leibniz veröffentlichte das Rechnen mit 0 und 1 im Jahr 1703. Mit seinem ersten Beispiel, 110 + 111 = 1101, beginnt diese Seite. 1937 zeigte Claude Shannon in seiner Abschlussarbeit am MIT, dass Schaltkreise den Regeln der Logik gehorchen, und entwarf damit einen elektrischen Addierer aus Relais. Um dieselbe Zeit baute George Stibitz auf dem Küchentisch einen für eine Stelle, aus ausgedienten Relais."
+      },
+      "computed": {
+        "system": "Hier wird nichts integriert. Der Zustand ist eine Liste von Nullen und Einsen, eine für jedes Gatter. In jedem Schritt schauen alle Gatter gleichzeitig auf ihre Eingänge, wie sie eben noch waren:",
+        "step": "Ändert sich nichts mehr, ist die Reihe in Ruhe. Weil kein Draht zurückführt, kommt sie immer dorthin, auch wenn Sie unterwegs noch einen Schalter umlegen.",
+        "wide": "Die breiteren Zahlen kommen aus einem einfachen Zufallsgenerator, jede Ziffer mit gleicher Chance 0 oder 1. Der Mittelwert ist nicht gewürfelt, sondern mit der Formel für p über alle Zahlenpaare berechnet.",
+        "left_out": "Weggelassen: Spannungen, und dass verschiedene Gatter verschieden lang brauchen; die Abkürzungen für den Übertrag; der Takt, der wartet, bis die Lampen stimmen; das Multiplizieren. Ein Schritt dauert hier 0.6 Sekunden, damit man ihn sieht."
+      },
+      "sweet": {
+        "count": "Eine Stelle weiss nicht, was sie rechnet. Sie zählt nur, wie viele ihrer drei Drähte an sind, und schreibt diese Anzahl binär hin: rechts die Lampe, links der Übertrag. Bei einem oder drei Drähten brennt die Lampe, ab zwei geht der Übertrag weiter. Alles andere besorgt die Reihe.",
+        "count_caption": "Umrahmt ist, was die offene Stelle {{value}} gerade zählt, sobald die Reihe in Ruhe ist.",
+        "wiring": "Und die Gatter selbst sind Schalter. Zwei hintereinander lassen nur Strom durch, wenn beide zu sind. Zwei nebeneinander, wenn einer zu ist. Das dritte kennen Sie aus dem Treppenhaus: Unten und oben ein Schalter, und jeder von beiden ändert das Licht.",
+        "wiring_caption": "a und b stehen wie in der offenen Stelle. Im Treppenhaus brennt das Licht, wenn die beiden Schalter verschieden stehen.",
+        "relay": "Es fehlt nur noch, dass ein Stromkreis den Schalter des nächsten umlegt. Das kann ein Relais, ein Schalter mit einem Elektromagneten, und heute ein Transistor. Mehr als die Anzahl gerade oder ungerade braucht übrigens auch «Alle Lampen an» nicht, und an ihr erkennt «Ein Fehler, der sich selbst verrät» den Fehler."
+      },
+      "symbols": {
+        "A": "Wert der Zahl A",
+        "aj": "Ziffer an der Stelle j, 0 oder 1; j = 0 ist ganz rechts",
+        "n": "Zahl der Stellen",
+        "ab": "die beiden Ziffern dieser Stelle, 0 oder 1",
+        "x": "1, wenn genau eine der beiden 1 ist",
+        "g": "1, wenn beide 1 sind",
+        "xor": "XOR, das ausschliessende Oder: 1, wenn die beiden verschieden sind",
+        "c": "Übertrag, der von rechts kommt",
+        "s": "Lampe dieser Stelle",
+        "c1": "Übertrag an die nächste Stelle",
+        "or": "ODER: 1, wenn mindestens eines der beiden 1 ist",
+        "nand": "NAND: 0 nur dann, wenn beide 1 sind, sonst 1",
+        "h": "Ausgang des ersten der vier NAND",
+        "AB": "die beiden Zahlen an den Schaltern",
+        "c0": "neunter Schalter: eins dazu oder nicht",
+        "cn": "letzter Übertrag, die fünfte Lampe",
+        "S": "Zahl an den Lampen unter den Stellen",
+        "T": "höchstens nötige Schritte mit fünf Gattern je Stelle, ein Gatter ein Schritt",
+        "Apm": "Wert derselben Ziffern, mit Vorzeichen gelesen",
+        "Bbar": "B mit allen Schaltern umgelegt",
+        "mod": "gleich bis auf Vielfache von 2 hoch n, die der letzte Übertrag trägt",
+        "an": "längster Übertrag in Stellen, im Mittel über alle Paare von Zahlen mit n Stellen",
+        "pn": "Chance, dass ein Übertrag durch v oder mehr Stellen läuft; 0, wenn v grösser ist als n",
+        "v": "Länge eines Übertrags in Stellen",
+        "y": "Ausgang des Gatters i, 0 oder 1",
+        "uw": "seine beiden Eingänge: Schalter oder Ausgänge anderer Gatter",
+        "f": "seine Regel: AND, OR, XOR oder NAND",
+        "k": "Schritt"
+      }
+    },
+    "checks": {
+      "cases": {
+        "adder": {
+          "leibniz": {
+            "title": "Leibniz, 1703: 101 + 1011",
+            "setting": "A = 5, B = 11.",
+            "reads": "Leibniz schreibt 5 + 11 in Nullen und Einsen untereinander und erhält 10000, also 16.",
+            "why": "Prüft die ganze Reihe an einem gedruckten Beispiel, in dem jede Stelle überträgt. Leibniz setzte unter jede einen Punkt."
+          },
+          "shannon": {
+            "title": "Shannons Regel für eine Stelle",
+            "setting": "Alle acht Stellungen der drei Drähte; eingestellt ist die letzte, alle drei an.",
+            "reads": "Nach Shannon ist die Summenziffer 1, wenn genau eine oder alle drei Ziffern 1 sind, und der Übertrag 1, wenn es zwei oder drei sind. In allen acht Fällen trifft das zu.",
+            "why": "Prüft eine einzelne Stelle vollständig; mehr Stellungen als diese acht gibt es nicht."
+          },
+          "nine_nand": {
+            "title": "Eine Stelle aus neun NAND",
+            "setting": "Eine Stelle besteht aus: neun NAND.",
+            "reads": "Vier NAND für jedes XOR und eines für den Übertrag, zusammen neun (Wikipedia).",
+            "why": "Prüft den zweiten Aufbau: Gezählt werden die Gatter nur, wenn er in allen acht Stellungen richtig zählt und wirklich nur NAND enthält."
+          },
+          "sixty_five": {
+            "title": "32 Stellen: 65 Schritte",
+            "setting": "32 Stellen.",
+            "reads": "Drei Gatter in der ersten Stelle und zwei in jeder der 31 weiteren sind 65 (Wikipedia).",
+            "why": "Prüft den Lauf des Übertrags: Die Seite legt den ungünstigsten Schalter um und zählt die Schritte bis zur Ruhe, ohne die Formel zu benutzen."
+          },
+          "minus_one": {
+            "title": "−1 + 3 = 2",
+            "setting": "A = 1111, B = 0011, mit Vorzeichen gelesen.",
+            "reads": "1111 + 0011 gibt 10010. Lässt man die fünfte Stelle weg, bleibt 0010, also 2 (Wikipedia).",
+            "why": "Prüft das Lesen mit Vorzeichen: Ohne Vorzeichen stünde da 15 + 3 = 18."
+          },
+          "average": {
+            "title": "40 Stellen: im Mittel 4.62",
+            "setting": "40 Stellen.",
+            "reads": "Burks, Goldstine und von Neumann nennen für den längsten Übertrag bei 40 Stellen den Mittelwert 4.62.",
+            "why": "Prüft die Kurve der zweiten Karte an der Zahl aus dem Bericht von 1946. Die Seite rechnet 4.619; der Bericht gibt zwei Nachkommastellen an."
+          }
+        }
+      },
+      "symbols": {
+        "adder_two": "als Binärzahl gelesen",
+        "adder_abc": "die beiden Ziffern der Stelle und der Übertrag von rechts",
+        "adder_s": "Lampe der Stelle",
+        "adder_c1": "Übertrag an die nächste Stelle",
+        "adder_wires": "die beiden Eingänge eines Gatters, 0 oder 1",
+        "adder_nand": "NAND: nicht beide",
+        "adder_T": "höchstens nötige Schritte",
+        "adder_n": "Zahl der Stellen",
+        "adder_an": "längster Übertrag in Stellen, im Mittel über alle Zahlenpaare",
+        "adder_pn": "Chance, dass ein Übertrag durch v oder mehr Stellen läuft"
+      }
+    }
+  }
+}

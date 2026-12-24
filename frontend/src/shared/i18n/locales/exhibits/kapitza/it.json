@@ -1,0 +1,130 @@
+{
+  "experiments": {
+    "kapitza": {
+      "at": {
+        "rod": "Un'asta rigida con un peso all'estremità pende da un perno. Raddrizzata e lasciata andare, cade – come qualsiasi matita messa in piedi sulla punta.",
+        "motor": "Poi si accende il motore: scuote il perno su e giù di un centimetro, circa 40 volte al secondo. Ora l'asta resta in piedi a testa in giù. Se la si spinge, oscilla e si raddrizza di nuovo."
+      },
+      "view": "L'asta sul perno scosso, il peso all'estremità; tratteggiata, la verticale verso l'alto",
+      "play": {
+        "title": "Raddrizzare e scuotere",
+        "hint": "Raddrizzi l'asta, prima senza motore, poi con il motore. La spinga o tiri il peso di lato.",
+        "upright": "Raddrizzare",
+        "nudge": "Spingere",
+        "motor": "Motore",
+        "motor_hint": "Scuote il perno su e giù",
+        "drag_hint": "Il peso si può tenere con il mouse o con il dito e poi lasciare.",
+        "frequency": "Frequenza del motore",
+        "amplitude": "Corsa del perno (su e giù)",
+        "presets_label": "Impostazioni:",
+        "presets": {
+          "fast": "Veloce e fine",
+          "slow": "Lento e ampio",
+          "swing": "Far oscillare"
+        },
+        "holds": "Scossa così velocemente, l'asta resta in piedi in alto.",
+        "falls": "Scossa così, l'asta cade dall'alto.",
+        "swings": "Scossa così, persino l'asta appesa si mette a oscillare sempre di più.",
+        "off": "Senza motore, l'asta cade dall'alto."
+      },
+      "figures": {
+        "angle": "Angolo dalla verticale in alto",
+        "least": "Frequenza minima, esatta",
+        "kapitza": "Frequenza minima secondo Kapitza",
+        "gap": "Differenza",
+        "wobble": "Oscillazione in alto, periodo",
+        "multiplier": "Moltiplicatore di Floquet più grande (modulo)"
+      },
+      "change": {
+        "title": "Modificare l'oggetto esposto",
+        "hint": "L'asta continua da dove si trova.",
+        "length": "Lunghezza dell'asta",
+        "damping": "Smorzamento"
+      },
+      "model": {
+        "intro": "Muovendosi con il perno, il peso sente, oltre alla gravità, l'accelerazione del perno: ora più pesante, ora più leggero, 40 volte al secondo. Mediate sulle scosse rapide, queste forze non si annullano.",
+        "motion": "L'equazione del moto dell'asta: gravità e scosse la girano verso il basso, lo smorzamento la frena. Il perno si trova a a·cos ωt sotto la sua posizione media.",
+        "potential": "Il potenziale mediato di Kapitza: all'energia di altezza si aggiunge una parte dovuta alle scosse, massima quando l'asta è orizzontale e minima quando è verticale – in basso come in alto.",
+        "bound": "In alto questo potenziale è una valle non appena a²ω² supera 2gl: per l'asta di 20 cm scossa di 1 cm, da 31,5 Hz. Attorno all'alto l'asta oscilla allora lentamente con la pulsazione Ω."
+      },
+      "symbols": {
+        "theta": "l'angolo dell'asta dalla verticale in basso (π: a testa in giù)",
+        "g": "accelerazione di gravità, 9,81 m/s²",
+        "a": "la corsa del perno",
+        "omega": "la pulsazione del motore, 2π volte la sua frequenza",
+        "l": "la lunghezza dell'asta fino al peso",
+        "c": "lo smorzamento",
+        "u": "il potenziale mediato del moto lento",
+        "m": "la massa del peso",
+        "big_omega": "la pulsazione dell'oscillazione lenta attorno all'alto"
+      },
+      "computed": {
+        "system": "Due equazioni del primo ordine, angolo e velocità angolare, con il metodo di Runge-Kutta, a passi di un centesimo di periodo del motore, mai più lunghi di 1 ms. Se l'asta resta in alto lo dice un secondo calcolo, senza aspettare: vicino all'alto l'equazione è lineare con coefficiente periodico (equazione di Mathieu). Secondo Floquet, ogni periodo fa allora lo stesso a ogni piccolo scostamento: lo moltiplica per una matrice fissa M. Il motore di calcolo trova M seguendo due scostamenti per un periodo, in 1000 passi; i suoi autovalori, i moltiplicatori di Floquet, decidono. La frequenza minima la trova con 40 bisezioni.",
+        "floquet": "Un periodo del motore trasforma lo scostamento dall'alto con la matrice M. Se entrambi gli autovalori di M stanno nel cerchio unitario, ogni piccolo scostamento resta piccolo: ciò accade esattamente quando il valore assoluto della traccia è minore di 1 più il determinante. Il determinante è e^(−cT), minore di 1 con lo smorzamento.",
+        "phi": "il piccolo scostamento dalla verticale in alto",
+        "t": "un periodo del motore, 1/f",
+        "m": "la matrice di monodromia: ciò che un periodo fa dello scostamento"
+      },
+      "chart": {
+        "gravity": "Gravità",
+        "shaking": "Scosse",
+        "sum": "Insieme",
+        "potential": "Potenziale per massa",
+        "angle": "Angolo dal basso"
+      },
+      "sweet": {
+        "potential": "Il trucco: le scosse rapide si mediano in un potenziale aggiuntivo con il minimo in alto. La gravità da sola ha lì una collina; con scosse abbastanza forti la somma ne fa una conca in cui l'asta resta (a 180°, al centro).",
+        "approach": "Il limite di Kapitza è il primo termine di un'approssimazione in a/l. I moltiplicatori di Floquet danno il limite esatto: senza smorzamento è più alto dello 0,002 % per a/l = 0,01, dello 0,055 % per 0,05, dello 0,86 % per 0,2 – più piccola è la corsa rispetto all'asta, più Kapitza è preciso.",
+        "band": "E appesa? L'asta oscilla da sé a {{own}} Hz. Se il motore scuote circa due volte più in fretta, tra {{low}} e {{high}} Hz, l'oscillazione cresce da sola (risonanza parametrica) – provi «Far oscillare».",
+        "no_band": "E appesa? L'asta oscilla da sé a {{own}} Hz. Con questa corsa e questo smorzamento nemmeno la frequenza doppia la fa oscillare sempre di più."
+      }
+    },
+    "checks": {
+      "cases": {
+        "kapitza": {
+          "bound": {
+            "title": "Il limite di Kapitza con corsa piccola",
+            "setting": "Asta 20 cm, corsa 2 mm (a/l = 0,01), senza smorzamento; motore a 160 Hz, appena sopra il limite, asta a 2° dall'alto.",
+            "reads": "In alto l'asta è stabile quando la velocità massima del perno, aω, supera √(2gl), la velocità dopo una caduta libera lunga quanto l'asta. Risolto per la frequenza: 157,61 Hz.",
+            "why": "Verifica il calcolo di Floquet e la bisezione della pagina dove l'approssimazione di Kapitza è quasi esatta: il limite esatto è più alto di 2,2 · 10⁻⁵, di (7/32)(a/l)², il termine successivo dell'approssimazione."
+          },
+          "mathieu": {
+            "title": "Il limite esatto con corsa ampia",
+            "setting": "Asta 20 cm, corsa 4 cm (a/l = 0,2), senza smorzamento; motore a 8,5 Hz, asta a 2° dall'alto.",
+            "reads": "Vicino all'alto il moto segue l'equazione di Mathieu. La sua regione stabile comincia alla curva a₀(q), di cui la fonte dà la serie fino a q⁸. Ne risulta: 7,9478 Hz, dove l'approssimazione di Kapitza dice 7,88 Hz.",
+            "why": "Verifica la matrice di monodromia dove l'approssimazione di Kapitza sbaglia dello 0,86 %: la pagina coincide con la serie a 7,5 · 10⁻⁷, tanto quanto è precisa la serie troncata dopo q⁸.",
+            "step": "Con ωt = 2z l'equazione di un piccolo scostamento φ dall'alto, φ″ = (g + aω²·cos ωt)/l · φ, diventa l'equazione di Mathieu con λ = −4g/(lω²) e q = 2a/l. Il bordo della regione stabile è λ = a₀(q); risolto per ω: ω² = 4g/(l·|a₀(q)|)."
+          },
+          "wobble": {
+            "title": "L'oscillazione lenta attorno all'alto",
+            "setting": "L'asta della pagina, 20 cm, corsa 1 cm, 40 Hz, senza smorzamento; lasciata a 2° dall'alto, per 10 s.",
+            "reads": "Attorno all'alto l'asta oscilla lentamente, con Ω² = a²ω²/(2l²) − g/l: un periodo di 1,1486 s, mentre il motore scuote 46 volte.",
+            "why": "Verifica il ciclo temporale della pagina: letta una volta per periodo del motore, come con uno stroboscopio, l'asta oscilla in 1,1483 s, a 3,0 · 10⁻⁴ da Kapitza. La sua media trascura termini in (a/l)² e (Ω/ω)², entrambi di qualche decimillesimo."
+          },
+          "swing_up": {
+            "title": "L'oscillazione che cresce da appesa",
+            "setting": "Asta 20 cm, corsa 1 cm (q = 0,1), senza smorzamento; motore a 2,23 Hz, asta appesa, spostata di 5°.",
+            "reads": "Da appesa il piccolo moto segue di nuovo l'equazione di Mathieu. Tra le curve b₁(q) e a₁(q) sta la sua prima regione instabile: l'oscillazione cresce quando il motore scuote tra 2,1264 e 2,3511 Hz, una banda di 0,22469 Hz attorno al doppio della frequenza propria.",
+            "why": "Verifica il calcolo di Floquet per il basso, entrambi i bordi insieme: la pagina coincide con la larghezza della banda a 3 · 10⁻¹².",
+            "step": "Con ωt = 2z l'equazione di un piccolo spostamento φ dal basso, φ″ = −(g + aω²·cos ωt)/l · φ, diventa l'equazione di Mathieu con λ = 4g/(lω²) e q = −2a/l. Poiché a₁(−q) = b₁(q), i bordi sono λ = a₁(|q|) e λ = b₁(|q|); risolto per ω: ω² = 4g/(l·λ)."
+          }
+        }
+      },
+      "symbols": {
+        "kap_a": "la corsa del perno",
+        "kap_omega": "la pulsazione del motore",
+        "kap_l": "la lunghezza dell'asta",
+        "kap_f": "la frequenza minima del motore",
+        "kap_lambda": "il parametro a di Mathieu (a nella fonte, qui λ per distinguerlo dalla corsa)",
+        "kap_q": "il parametro q di Mathieu",
+        "kap_z": "il tempo nella misura di Mathieu, ωt/2",
+        "kap_w": "il piccolo scostamento dall'alto o dal basso",
+        "kap_period": "periodo dell'oscillazione attorno all'alto",
+        "kap_Omega": "pulsazione dell'oscillazione attorno all'alto",
+        "kap_band": "larghezza della banda in cui l'asta appesa oscilla sempre di più",
+        "kap_a0": "il valore caratteristico di Mathieu dove comincia la regione stabile",
+        "kap_a1b1": "i valori caratteristici di Mathieu tra cui sta la prima regione instabile"
+      }
+    }
+  }
+}

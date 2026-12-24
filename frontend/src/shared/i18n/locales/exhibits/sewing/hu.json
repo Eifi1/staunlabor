@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "sewing": {
+      "at": {
+        "seam": "Egy felvágott varrógép. A tű átszúrja a fonalát a szöveten, és ugyanazon az oldalon húzódik vissza. Alul egy orsó fekszik a második fonallal, körülötte egy hurokfogó forog. A végén a két fonal összetartja a szövetet.",
+        "play": "Forgassa a kézikereket, és kövesse a hurkot, amelyet a hurokfogó átvesz a tűtől. Utána tegye az orsót rögzített tengelyre, és próbálja meg újra.",
+        "real": "Az első ilyen gépek egy hajóban vitték át az orsót a hurkon. Allen B. Wilson 1852-ben szabadalmaztatott az USA-ban egy hurokfogót, amely a hurkot a nyugvó orsó körül vezeti; sok gép ma is így dolgozik."
+      },
+      "view_machine": "A varrógép metszetben: szövet, tű, hurokfogó és orsó a két fonallal",
+      "view_seam": "Egy darab varrat metszetben, méretarányosan",
+      "view_loop": "A hurok útja az orsó körül, négy képen",
+      "scene": {
+        "needle": "tűfonal",
+        "bobbin": "orsófonal",
+        "hook": "hurokfogó",
+        "wheel": "kézikerék",
+        "stitches": "Öltések: {{n}}",
+        "through": "{{share}}% már átment",
+        "fixed": "orsó rögzített tengelyen",
+        "needle_uses": "Tűfonal: {{mm}} mm öltésenként",
+        "bobbin_uses": "Orsófonal: {{mm}} mm öltésenként"
+      },
+      "play": {
+        "title": "A kézikerék forgatása",
+        "hint": "Az „1 öltés” addig forgatja a kézikereket, amíg elkészül a következő öltés. A csúszkával kézzel forgathatja, előre és vissza.",
+        "once": "1 öltés",
+        "bobbin_lies": "Az orsó",
+        "loose": "lazán a hurokfogóban",
+        "on_axle": "rögzített tengelyen",
+        "wheel": "A kézikerék állása",
+        "wheel_hint": "0°-nál a tű legfelül van, 180°-nál legalul. A hurokfogó 200°-nál veszi át a fonalat.",
+        "pull": "A tűfonal húzása",
+        "pull_hint": "Az orsófonalhoz képest: 100%-nál mindkettő egyformán húz.",
+        "stitch": "Öltéshossz",
+        "cloth": "A szövet vastagsága",
+        "bobbin": "Fonal az orsón",
+        "rate": "A gép sebessége",
+        "rate_unit": "öltés/perc",
+        "rate_hint": "Csak a számokhoz: a kép sokkal lassabban fut.",
+        "needle_thread": "Tűfonal öltésenként",
+        "bobbin_thread": "Orsófonal öltésenként",
+        "ratio": "Fonal 1 m varrathoz",
+        "seam": "Varrat egy orsóval",
+        "passes": "Ennyiszer le a tű fokán át",
+        "eye_speed": "Fonal a tű fokában, átlagosan",
+        "hook_turn": "A hurokfogó egy fordulata",
+        "caption": "A tűfonal orsó előtti része folytonos, a mögötte lévő szaggatott vonal. Színezve az, ami az orsóból már átment a hurkon. A távolságok és az öltéshossz itt nem méretarányosak.",
+        "seam_caption": "20 mm varrat metszetben, a csúszkák szerint méretarányosan; csak a fonalak rajza mindig egyforma vastag.",
+        "status": {
+          "needle": "A tű úton van a fonalával; a hurokfogó még nem vette át.",
+          "loop": "A hurokfogó az orsó köré vezeti a hurkot.",
+          "tight": "Az egész orsó átment. A fonalemelő visszahúzza a hurkot, és meghúzza az öltést.",
+          "feed": "Az öltés kész, a szövet egy öltéshosszal továbblép.",
+          "fixed": "Az orsó rögzített tengelyen ül. Forgassa tovább.",
+          "stuck": "A hurok fennakad a tengelyen, és nem tudja megkerülni az orsót: nincs öltés."
+        },
+        "crossing": {
+          "top": "Ebben a modellben a tűfonal most egyenesen fekszik a szöveten, csak az orsófonal hurkai tartják.",
+          "above": "A fonalak közelebb a felső oldalhoz kereszteződnek.",
+          "middle": "A fonalak a szövet közepén kereszteződnek.",
+          "below": "A fonalak közelebb az alsó oldalhoz kereszteződnek.",
+          "foot": "Ebben a modellben az orsófonal most egyenesen fut a szövet alatt, csak a tűfonal hurkai tartják."
+        }
+      },
+      "model": {
+        "intro": "A kész varratban mindkét fonal a maga oldalán marad, és csak a tűszúrásoknál merül a szövetbe, a másik fonalig. Itt egyenesen fut: hosszában a szöveten, függőlegesen benne.",
+        "stitch": "Egy öltéshez mindkét fonalból az öltéshossz kell, és kétszer az út a kereszteződésig. 2,5 mm-es öltésnél, 1 mm-es szövetnél és középső kereszteződésnél ez 3,5 mm mindegyikből.",
+        "ratio": "A két fonalból együtt minden méter varrathoz ugyanannyi kell, bárhol kereszteződnek: a kezdeti értékekkel 2,8 m. Rövid öltéshez és vastag szövethez több kell.",
+        "crossing": "Ha a két fonal egyforma erősen húz, középen kereszteződnek. Ha a tűfonal erősebben húz, feljebb viszi a kereszteződést.",
+        "crossing_assumed": "Hogy a kereszteződés egyenletesen tolódik el, és feleannyival nagyobb vagy kisebb húzásnál éri el a felületet, feltevés. Valódi gépnél a fonaltól, a szövettől és a tűtől függ.",
+        "passes": "A gép minden hurokhoz mintegy 11 cm fonalat visz le a tű fokán át, és szinte az egészet vissza is húzza; a szövetben csak 3,5 mm marad. A kezdeti értékekkel ezért minden fonaldarab körülbelül 33-szor megy le, mire a varratba kerül.",
+        "bobbin": "Az orsó addig tart, amíg el nem fogy a fonala; minden öltés elveszi belőle a magáét.",
+        "bobbin_numbers": "50 m fonallal az orsón 35,7 m-ig jutunk, ez mintegy 14 300 öltés. Nagyobb orsó tovább tartana, de minden öltésnél át kell mennie a hurkon, és a huroknak vele kellene nőnie."
+      },
+      "computed": {
+        "system": "Nincs időlépés: a kézikerék állásából minden más következik. A hurokfogó kétszer fordul, míg a kézikerék egyszer; 200°-nál a hegye átveszi a fonalat, 380°-nál, vagyis a következő fordulat 20°-ánál a hurok már megkerülte az orsót.",
+        "loop": "A hurok két egyenes fonaldarab a tű lyukától a hurokfogó hegyéig, az egyik az orsó előtt, a másik mögötte. Akkor a leghosszabbak, amikor a hurokfogó alul áll.",
+        "through": "A lyuktól a hurokfogóig húzott egyenes elmetszi a kerek orsótokot; ami rajta túl van, az már átment. Ha a hurokfogó alul áll, ez pontosan a fele.",
+        "drawing": "A lyuk magassága, a meghúzás és a továbbítás a rajzhoz választott érték. Hogy a fonalak összekapcsolódnak-e, csak azon múlik, hogy a hurok egyszer teljesen megkerüli-e az orsót.",
+        "left_out": "Kimaradt: a fonalak vastagsága és nyúlása; hogy összenyomják a szövetet; a súrlódás; a lengő hurokfogós vagy hajós gépek, amelyek másképp mozognak, de a hurkot ugyanúgy az orsó köré viszik.",
+        "capstan": "Hogy néhány menet fonal vagy kötél mennyi súrlódást jelent, azt egy másik oldal mutatja:"
+      },
+      "sweet": {
+        "trick": "Ahhoz, hogy két fonal úgy csavarodjon egymás köré, mint itt, az egyiknek a végével meg kell kerülnie a másikat. Kézi varrásnál ezért megy át az egész tű a szöveten. A gép fordítva csinálja: az alsó fonal végét, az egész orsót viszi át a felső fonal hurkán. Ezért nem szabad az orsót semmihez rögzíteni; a tokját csak lazán akadályozzák meg abban, hogy együtt forogjon.",
+        "caption": "Négy pillanat a hurokfogó útján. Színezve és számmal: az orsónak az a része, amely már átment a hurkon. A jobb szélen az orsófonal átfut a hurkon.",
+        "ends": "Csomó nem keletkezik. A fonalak csak egymás köré tekerednek, öltésenként egy teljes fordulattal. Ha mindkettőnek szabad a vége, az egyik hosszában kihúzható; a szövetben a súrlódás tartja őket.",
+        "chain": "Második fonal nélkül is megy: az egyszerű láncöltésnél minden hurkot az előzőn húznak át. Ekkor viszont a megfelelő végénél meghúzva az egész varrat felbomlik, ami az ömlesztett árus zsákoknál előny. Két fonal is összeláncolható csupán hurkokkal, orsó nélkül.",
+        "eye": "A laza orsó ára a hosszú hurok: ugyanaz a fonal újra meg újra le- és felfut a tű fokán át, mire a varratban marad."
+      },
+      "symbols": {
+        "l": "tűfonal és orsófonal egy öltésben",
+        "s": "öltéshossz",
+        "h": "a szövet vastagsága",
+        "d": "a kereszteződés mélysége a felső oldal alatt",
+        "sum": "a két fonal együtt egy öltésben",
+        "dh": "a kereszteződés mélysége a vastagság részeként: 0 felül, 1 alul",
+        "TN": "a tűfonal húzása",
+        "TS": "az orsófonal húzása",
+        "n": "hányszor megy le egy fonaldarab a tű fokán át",
+        "D": "fonal, amely egy hurokhoz lemegy a tű fokán át",
+        "lN": "tűfonal egy öltésben",
+        "L": "varrathossz, amelyre egy orsó elég",
+        "B": "fonal az orsón",
+        "lS": "orsófonal egy öltésben",
+        "phi": "a kézikerék állása, 0°, amikor a tű legfelül van",
+        "alpha": "a hurokfogó elfordulása, mióta nála van a fonal",
+        "lambda": "az egyik fonaldarab hossza, az orsótok sugarában mérve",
+        "H": "a tű lyukának magassága az orsó közepe fölött, sugárban: 1,7",
+        "A": "az orsó hurkon átment része",
+        "alphabeta": "irányok, amelyekben az egyenes az orsótok peremét metszi"
+      }
+    },
+    "checks": {
+      "cases": {
+        "sewing": {
+          "passes": {
+            "title": "Ötvenszer le, ötvenszer fel",
+            "setting": "Öltéshossz 1/16 hüvelyk (1,59 mm), a szövet 0,5 mm vastag, a kereszteződés középen.",
+            "reads": "Viszonylag vékony vagy könnyű anyag varrásakor, hüvelykenként tizenhat öltéssel, a fonal minden részecskéje körülbelül százszor megy át a tű fokán, ötvenszer le és ötvenszer fel, mielőtt a varratba kerül.",
+            "why": "Az öltésenkénti fonalat és a hurok hosszát együtt ellenőrzi. Az oldal 54,8-et kap; a szövet vastagságát a forrás nem adja meg, itt választott érték.",
+            "step": "A hurokhoz 4½ hüvelyk, azaz 114,3 mm fonal kell, ebből az öltés s + h = 2,09 mm-t tart meg. Ennyiszer van meg az egyik a másikban."
+          },
+          "eye_speed": {
+            "title": "Fonal a tű fokán át: 19 méter másodpercenként",
+            "setting": "Sebesség: 5000 öltés percenként.",
+            "reads": "Percenként 5000 öltésnél percenként 45 000 hüvelyk fonal megy át a tű fokán, vagyis másodpercenként 750 hüvelyk.",
+            "why": "A fonal átlagos sebességét ellenőrzi. Kézzel: 750 · 25,4 mm = 19,05 m másodpercenként, le- és felfelé számolva."
+          },
+          "hook_turn": {
+            "title": "A hurokfogó egy fordulata: 1/113 másodperc",
+            "setting": "Sebesség: 3400 öltés percenként.",
+            "reads": "A 2 az 1-hez áttételű gépben a hurokfogó kétszer fordul a főtengely minden fordulatára; percenként 3400 fordulatnál a fonalemelőnek csak 1/113 másodperc jut, a hurokfogó egy fordulata.",
+            "why": "Azt ellenőrzi, hogy a hurokfogó öltésenként kétszer fordul. Kézzel: 60/(2 · 3400) s = 8,82 ms, kerekítve 1/113 s."
+          },
+          "ratio": {
+            "title": "2,5 méter fonal egy méter varrathoz",
+            "setting": "Centiméterenként 7 öltés (1,43 mm), a szövet 0,36 mm vastag.",
+            "reads": "A zárt öltéshez a varrat minden centiméterére 2,5 cm fonal kell, fele tűfonal, fele alsó fonal, centiméterenként 7 öltésnél.",
+            "why": "A fonalfogyasztás nagyságrendjét ellenőrzi. A forrás nem ad vastagságot; 0,36 mm az, amellyel a modell eltalálja az értékét.",
+            "step": "A két fonalból öltésenként 2(s + h) kell. Elosztva s-sel ez 2(1 + 0,36 · 0,7) = 2,504."
+          },
+          "twist": {
+            "title": "Öltésenként egy teljes fordulat",
+            "setting": "A kézikerék nyolc öltés után, az orsó laza.",
+            "reads": "Minden öltésnél a felső fonal átfogja az alsót, mindig ugyanabban az irányban. A szövet nélkül látni lehetne, hogy a fonalak egyenletesen egymás köré tekerednek, öltésenként egy teljes fordulattal.",
+            "why": "Azt ellenőrzi, hogy az orsó öltésenként pontosan egyszer megy át a hurkon: nyolc öltés, nyolc fordulat."
+          },
+          "axle": {
+            "title": "Rögzített tengelyen: nincs öltés",
+            "setting": "Ugyanaz a kézikerék, az orsó rögzített tengelyen.",
+            "reads": "Az orsótoknak szabadon kell lebegnie, nem lehet tengelyhez rögzítve, hogy a felső fonal teljesen megkerülhesse az orsót, és belekapaszkodjon az alsó fonalba.",
+            "why": "Az ellenkező esetet ellenőrzi: tengelyen az oldal egyetlen fordulatot sem számol.",
+            "step": "A forrás azt mondja, hogy a toknak szabadnak kell lennie. A lépés: ha nem az, a hurok sosem kerüli meg teljesen, és a fordulatok száma 0 marad."
+          }
+        }
+      },
+      "symbols": {
+        "sewing_n": "hányszor megy le egy fonaldarab a tű fokán át",
+        "sewing_D": "fonal egy hurokhoz",
+        "sewing_s": "öltéshossz",
+        "sewing_h": "a szövet vastagsága",
+        "sewing_v": "a fonal átlagos sebessége a tű fokában",
+        "sewing_f": "öltés másodpercenként",
+        "sewing_t": "a hurokfogó egy fordulatának ideje",
+        "sewing_R": "a két fonal hossza egységnyi varrathosszra",
+        "sewing_W": "a két fonal fordulatai egymás körül",
+        "sewing_N": "az öltések száma"
+      }
+    }
+  }
+}

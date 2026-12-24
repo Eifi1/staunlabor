@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "pixels": {
+      "at": {
+        "file": "Une photo est faite de points, et chacun a sa clarté sous forme de nombre. Mais un JPEG n’écrit pas ces nombres. Il découpe l’image en petits carrés, écrit chacun comme une somme d’ondes et laisse de côté ce qui se remarque à peine.",
+        "page": "Vous voyez ici, à gauche du trait, l’image telle qu’elle était et, à droite, ce qui en revient. Réglez la qualité, ou composez l’image onde par onde. Cette page a dessiné elle-même les images, en niveaux de gris. Elle ne demande pas les vôtres.",
+        "history": "Nasir Ahmed, T. Raj Natarajan et K. R. Rao ont décrit cette décomposition en ondes en janvier 1974. Depuis 1992, elle est au cœur de la norme JPEG, le format le plus répandu pour les photos sur le web."
+      },
+      "view_picture": "L’image : à gauche du trait avant, à droite après",
+      "view_waves": "Un bloc avant, ses 64 ondes et le bloc après",
+      "view_edge": "Bord net et rampe : la force de leurs sept ondes comparée à celle d’une seule demi-oscillation",
+      "curtain": "Trait entre avant et après",
+      "block": "Bloc en colonne {{column}}, ligne {{row}} ; les flèches choisissent le suivant",
+      "before": "avant",
+      "after": "après",
+      "waves_axis": "onde, selon le nombre de ses demi-oscillations",
+      "play": {
+        "title": "Moins d’ondes, moins de nombres",
+        "hint": "Tirez le trait de côté et d’autre, et touchez un endroit de l’image : son bloc apparaît dessous avec ses ondes.",
+        "run": "Onde par onde",
+        "picture": "Image",
+        "pictures": {
+          "lake": "Lac",
+          "face": "Visage",
+          "letters": "Lettres",
+          "one": "Un bloc"
+        },
+        "which": "Bloc",
+        "blocks": {
+          "wikipedia": "Wikipédia",
+          "wallace": "Wallace",
+          "edge": "Bord net",
+          "ramp": "Rampe"
+        },
+        "caption": "{{width}} points de large. À gauche du trait avant, à droite après. Le bloc montré dessous est encadré.",
+        "caption_block": "Un seul bloc de 8 points sur 8. À gauche du trait avant, à droite après.",
+        "caption_waves": "Les 64 ondes de ce bloc, les plus lentes en haut à gauche. Il en reste : {{left}}. Les pâles manquent.",
+        "way": "Comment économiser",
+        "ways": {
+          "quality": "Arrondir",
+          "waves": "Ôter les rapides"
+        },
+        "quality": "Qualité",
+        "quality_hint": "À 50, les pas sont ceux du tableau d’exemple de la norme. Des valeurs plus petites arrondissent davantage, des plus grandes moins.",
+        "waves": "Ondes par bloc",
+        "waves_hint": "Dans l’ordre où un fichier les écrit : en zigzag, des lentes aux rapides.",
+        "share": "Nombres restants",
+        "share_note": "sur 64 par bloc",
+        "size": "Place",
+        "size_note": "par rapport à 8 bits par point",
+        "size_none": "compté seulement pour des nombres arrondis",
+        "bits": "Bits",
+        "bits_note": "sans l’en-tête du fichier",
+        "error": "Erreur moyenne",
+        "error_note": "niveaux de gris par point, sur 255",
+        "status": {
+          "rounded": "Après l’arrondi, {{share}} % des nombres ne sont pas nuls. L’image a besoin de {{size}} % de sa place.",
+          "waves": "De chaque bloc, les {{waves}} premières des 64 ondes sont là, les plus lentes d’abord. Cela fait {{share}} % des nombres.",
+          "mean": "De chaque bloc, il n’y a que la moyenne : l’onde 0, qui n’oscille pas.",
+          "all": "Les 64 ondes sont là, et chaque point a retrouvé exactement son niveau de gris. Décomposer seul ne perd rien."
+        }
+      },
+      "sweet": {
+        "slow": "Dans une photo, deux points voisins sont le plus souvent presque aussi clairs l’un que l’autre. L’essentiel se trouve donc dans les ondes lentes, et les rapides sont presque nulles. Un bord net, lui, a aussi besoin des rapides.",
+        "caption": "À gauche, huit points côte à côte. À droite, la force de leurs ondes, en pour cent de celle d’une seule demi-oscillation : avec le bord, celle qui en a sept reste forte ; avec la rampe, elle disparaît presque.",
+        "eye": "À cela s’ajoute l’œil : il voit mal les motifs fins et faibles. Un fichier peut donc les arrondir davantage. Le tableau d’exemple de la norme repose sur des essais avec l’œil ; ses pas vont de 10 à 121. Ce qui est plus petit qu’un demi-pas devient nul.",
+        "noughts": "Et les zéros ne coûtent presque rien. Si tous les nombres restants d’un bloc sont nuls, un seul mot de code de quatre bits le dit.",
+        "numbers": "C’est ainsi que notre lac tient, à la qualité 50, dans 10,6 % de sa place : sur les 64 nombres d’un bloc, il en reste 10 en moyenne. Le visage a besoin de 6,9 %. Les lettres ont besoin de 21,0 %, deux fois plus que le lac, et un voile de faux gris les entoure pourtant. Pour l’écriture et les dessins au trait, mieux vaut donc un format qui n’arrondit rien, comme PNG."
+      },
+      "model": {
+        "intro": "L’image est faite de niveaux de gris, de 0 pour le noir à 255 pour le blanc, un par point ; cela fait 8 bits. Elle est découpée en blocs de 8 points sur 8, et chaque bloc est calculé à part.",
+        "forward": "Chaque bloc devient 64 forces, une par onde. Une onde a u demi-oscillations en largeur et v vers le bas. Sa force dit à quel point le bloc lui ressemble.",
+        "round": "Chaque force est divisée par son pas et arrondie à un nombre entier. C’est ici seulement que quelque chose se perd. On écrit n ; à la lecture, on multiplie de nouveau par q.",
+        "inverse": "Additionnées, les 64 ondes rendent le bloc. Sans arrondi, c’est exactement l’ancien ; avec, seulement à peu près.",
+        "squares": "La somme des carrés ne change pas. Une erreur dans les ondes, comptée en carrés, est donc dans l’image exactement aussi grande que sur le papier. Laisser de côté une onde faible fait ainsi peu de mal.",
+        "edge": "Dans une ligne de huit points, un bord net a une onde à sept demi-oscillations qui vaut encore 20 % de celle qui n’en a qu’une. Avec une rampe entre les deux mêmes gris, c’est 0,8 %.",
+        "bits": "Les nombres entiers d’un bloc se lisent en zigzag, des ondes lentes aux rapides. Les zéros se retrouvent ainsi ensemble à la fin. Les nombres fréquents reçoivent des mots de code courts, les rares des longs ; la page « Combien y a-t-il dans un message ? » montre pourquoi cela économise."
+      },
+      "computed": {
+        "pictures": "Les images sont calculées, pas photographiées : montagnes, nuages et vagues faits de nombres au hasard qui sortent toujours pareils, avec un grain fin comme celui d’un appareil photo. Chacune a 192 points sur 144, soit 432 blocs. Une vraie photo peut demander plus de place ou moins.",
+        "steps": "La qualité étire ou resserre le tableau d’exemple de la norme, comme le fait le programme de l’Independent JPEG Group. À 75, les pas sont deux fois plus petits. La norme dit que l’image est alors en général presque impossible à distinguer de l’original. Notre lac a besoin pour cela de 16,5 % de sa place.",
+        "error": "L’erreur moyenne compte de combien de niveaux de gris un point s’écarte. Elle ne dit pas à quel point cela gêne : la même erreur se voit plus vite dans un ciel lisse que dans le fouillis des sapins.",
+        "colour": "Pour les photos en couleur, Gregory Wallace, qui a présenté la méthode en 1991, a donné une règle empirique : avec 1,5 à 2 bits par point, l’image est en général impossible à distinguer de l’original. Sans compression, il en faut 24, soit douze à seize fois plus.",
+        "left_out": "La couleur est laissée de côté : un fichier l’écrit comme deux images de plus, le plus souvent plus grossières. Laissés de côté aussi, l’en-tête du fichier avec ses tableaux et les autres variantes de la norme. Les bits sont comptés tels qu’ils figurent dans un fichier JPEG simple."
+      },
+      "symbols": {
+        "S": "force d’une onde",
+        "s": "niveau de gris d’un point, de 0 à 255",
+        "s2": "niveau de gris qui revient",
+        "uv": "demi-oscillations de l’onde en largeur et vers le bas, de 0 à 7",
+        "xy": "colonne et ligne du point dans le bloc, de 0 à 7",
+        "C": "1/√2 pour l’onde 0, sinon 1",
+        "n": "nombre entier écrit dans le fichier",
+        "q": "pas de cette onde",
+        "R": "force arrondie",
+        "S17": "force des ondes à une et à sept demi-oscillations",
+        "one": "bord net",
+        "two": "rampe régulière",
+        "Q": "pas dans le tableau d’exemple",
+        "G": "qualité, de 1 à 100",
+        "p": "échelle du tableau en pour cent",
+        "e": "erreur moyenne, en niveaux de gris",
+        "N": "nombre de points"
+      }
+    },
+    "checks": {
+      "cases": {
+        "pixels": {
+          "mean": {
+            "title": "Le premier nombre est la moyenne",
+            "setting": "Le bloc de Wikipédia, seulement sa moyenne.",
+            "reads": "Les 64 niveaux de gris font ensemble 4869. Divisés par 8 et diminués de 8 · 128, ils donnent −415,375 ; Wikipédia imprime −415,38.",
+            "why": "Vérifie la décomposition sur un exemple publié. Un test compare les 63 autres nombres."
+          },
+          "error": {
+            "title": "Quatre niveaux de gris et sept huitièmes",
+            "setting": "Le bloc de Wikipédia, qualité 50.",
+            "reads": "Les 64 points s’écartent ensemble de 312 niveaux de gris, 4,875 en moyenne.",
+            "why": "Vérifie d’un coup l’arrondi et la recomposition : un seul point faux donnerait un autre nombre."
+          },
+          "bits": {
+            "title": "512 bits deviennent 34",
+            "setting": "Le bloc de Gregory Wallace, qualité 50.",
+            "reads": "Mot de code et nombre : 3 + 2 pour le premier, 5 + 2 pour le −2, trois fois 2 + 1, puis 5 + 1, encore une fois 2 + 1, et 4 pour la fin.",
+            "why": "Vérifie le compte des bits. Wallace arrive à 31 parce qu’il imprime un nombre comme 0 : −7,1 divisé par 14 fait −0,51, qui s’arrondit à −1.",
+            "step": "Les mots de code figurent dans les sources. Le nombre en plus et ses 3 bits sont notre ajout."
+          },
+          "squares": {
+            "title": "Décomposer ne perd rien",
+            "setting": "Le bloc de Wikipédia avec les 64 ondes.",
+            "reads": "Les carrés des 64 niveaux de gris, chacun diminué de 128, font 200 537. Les carrés des 64 forces donnent la même somme.",
+            "why": "Vérifie que les ondes ont la bonne mesure : une onde mal étirée changerait la somme.",
+            "step": "La source dit que les ondes sont perpendiculaires entre elles. Si chacune a de plus la longueur un, la somme des carrés ne change pas, comme dans le théorème de Pythagore."
+          },
+          "step": {
+            "title": "La qualité 75 réduit les pas de moitié",
+            "setting": "Le lac, qualité 75.",
+            "reads": "À 75, le tableau est resserré à 200 − 2 · 75 = 50 %. Le pas 16 de la moyenne devient 8.",
+            "why": "Vérifie ce que veut dire le curseur. Avec des pas réduits de moitié, dit la norme, l’image est en général presque impossible à distinguer de l’original."
+          },
+          "edge": {
+            "title": "Un bord a besoin aussi de l’onde la plus rapide",
+            "setting": "Le bloc avec le bord net, les 64 ondes.",
+            "reads": "L’onde à sept demi-oscillations vaut encore 19,9 % de celle qui n’en a qu’une. C’est la tangente de π/16.",
+            "why": "Vérifie les ondes rapides, presque nulles dans les images lisses, et explique pourquoi les lettres demandent plus de place.",
+            "step": "Pour quatre points sombres et quatre clairs dans une ligne, les forces des ondes impaires diminuent comme 1/sin(uπ/16). Et sin(7π/16) est cos(π/16)."
+          }
+        }
+      },
+      "symbols": {
+        "pixels_S00": "force de l’onde 0, la moyenne",
+        "pixels_e": "erreur moyenne, en niveaux de gris",
+        "pixels_B": "bits du bloc",
+        "pixels_s": "niveau de gris d’un point",
+        "pixels_S": "force d’une onde",
+        "pixels_q": "pas de l’onde 0 à la qualité 75",
+        "pixels_S17": "force des ondes à une et à sept demi-oscillations",
+        "pixels_s2": "niveau de gris qui revient"
+      }
+    }
+  }
+}

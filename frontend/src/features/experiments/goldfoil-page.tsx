@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/goldfoil";
 import { ExhibitFrame } from "./exhibit-frame";
 import { GoldfoilComputed, GoldfoilModel, GoldfoilTrick } from "./goldfoil-sections";
 import { SceneView, ScreenView } from "./goldfoil-views";
@@ -91,6 +92,7 @@ export function GoldfoilPage() {
   return (
     <ExhibitFrame
       exhibit="goldfoil"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.goldfoil.at.leaf")}</p>

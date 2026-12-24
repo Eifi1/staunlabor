@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "stairs": {
+      "at": {
+        "clap": "A diez metros del pie de una escalera de piedra larga y empinada, dé una sola palmada. No vuelve un eco simple, sino un gorjeo corto: un tono que cae de agudo a grave en menos de una quinta parte de segundo.",
+        "steps": "Cada escalón devuelve la palmada, cada uno un poco más tarde que el de abajo. Tantos ecos tan seguidos el oído no los oye uno a uno, sino como un tono.",
+        "pyramid": "La más famosa es la escalera de la pirámide de Chichén Itzá, en México: 92 escalones, cada uno de unos 26 cm de fondo y de alto; su eco recuerda el canto del quetzal. Ya en 1693 Christiaan Huygens oyó un tono en el rumor de una fuente junto a una escalera del jardín de Chantilly."
+      },
+      "view_scene": "La escalera de lado, quien da la palmada, la palmada en camino y los ecos de los escalones",
+      "view_chart": "El eco en el tiempo: la palmada, los ecos de los escalones y su tono",
+      "view_trick": "El tono de dos escalones según el ángulo con que se ven",
+      "scene": {
+        "steps": "{{steps}} escalones, {{tread}} cm de fondo, {{riser}} cm de alto"
+      },
+      "chart": {
+        "caption": "Arriba, la palmada y los ecos, uno por escalón; abajo, el tono de cada dos ecos vecinos, uno dividido por su separación, y encima, más claro, el doble de su frecuencia. A trazos: escalones vistos a la altura del oído y a lo largo de la escalera.",
+        "axis_time": "tiempo tras la palmada, hasta",
+        "axis_hz": "tono (Hz)",
+        "clap": "palmada",
+        "level_line": "a la altura del oído",
+        "slope_line": "a lo largo de la escalera"
+      },
+      "trick": {
+        "caption": "Cada punto es un par de escalones vecinos de la escalera de arriba; la curva, la regla: el escalón proyectado sobre la línea de visión. Cuanto más alto se ven los escalones, más largo el rodeo y más grave el tono. En la esquina, un escalón en grande, la línea de visión a trazos, el rodeo en grueso.",
+        "projected": "rodeo T·cos θ + H·sin θ",
+        "level": "a la altura del oído",
+        "slope": "a lo largo de la escalera",
+        "axis_angle": "ángulo sobre la altura del oído",
+        "axis_hz": "tono (Hz)"
+      },
+      "play": {
+        "title": "Dar una palmada y escuchar",
+        "hint": "«Palmada» envía el golpe a la escalera; a cámara lenta los ecos vuelven escalón a escalón. Con «Sonido» se oye en tiempo real.",
+        "clap": "Palmada",
+        "caption": "El círculo grande es la palmada en camino; los arcos pequeños, los ecos de los escalones de vuelta. En color, los escalones cuyo eco ya ha vuelto.",
+        "sound_hint": "La palmada y sus ecos, con los tiempos de la página.",
+        "steps": "Escalones",
+        "steps_hint": "Chichén Itzá: 92",
+        "tread_m": "Huella, el fondo de un escalón",
+        "tread_m_hint": "Chichén Itzá 26,2 cm, Chantilly 45,9 cm",
+        "riser_m": "Contrahuella, la altura de un escalón",
+        "riser_m_hint": "Chichén Itzá 26,4 cm",
+        "distance_m": "Distancia al pie de la escalera",
+        "distance_m_hint": "Bilsen: 10 m",
+        "ear_m": "Altura de las manos y el oído",
+        "ear_m_hint": "Bilsen: 1,8 m",
+        "first": "Primer eco",
+        "span": "El gorjeo dura",
+        "from": "Tono al principio",
+        "to": "Tono al final",
+        "gap": "Un eco de media cada",
+        "level": "Escalones a la altura del oído, c/2T",
+        "slope": "A lo largo de la escalera",
+        "status": {
+          "ready": "Una palmada: el primer eco llega tras {{first}} ms desde el pie de la escalera, el último tras {{last}} ms desde el escalón {{steps}}.",
+          "out": "La palmada va camino de la escalera.",
+          "foot": "El escalón 1, al pie de la escalera, responde tras {{t}} ms.",
+          "step": "El escalón {{k}} responde tras {{t}} ms, {{gap}} ms después del de abajo: {{hz}} Hz.",
+          "done": "Los {{steps}} escalones han respondido: el tono cayó de {{from}} a {{to}} Hz, en {{span}} ms."
+        }
+      },
+      "model": {
+        "intro": "La palmada es un golpe corto. Cada escalón lo devuelve; así calcula Bilsen (2006) la pirámide, como una sucesión de reflexiones, cada escalón un punto, un escalón más atrás y más arriba que el anterior.",
+        "path": "El camino del oído al punto del escalón k + 1: k huellas más atrás, k contrahuellas más arriba, por Pitágoras; k = 0 es el pie de la escalera, en el suelo.",
+        "arrival": "El eco ha vuelto cuando el sonido ha recorrido el camino de ida y vuelta, a 343 m/s como en Bilsen, aire a 20 °C.",
+        "pitch": "Dos ecos separados τ se oyen como un tono de frecuencia 1/τ, el tono de repetición (Bilsen 1966); la serie lleva también los múltiplos m/τ.",
+        "numbers": "En la pirámide desde 10 m, con el oído a 1,8 m: el primer eco llega tras 59,2 ms, el último tras 236,1 ms. Entre ambos el tono cae de 795 a 471 Hz, en 176,8 ms, un eco de media cada 1,94 ms. Bilsen, con escalones de 26,3 cm, calcula de 796 a 471 Hz en 177 ms.",
+        "far_intro": "Por qué cae: vistos de lejos, dos escalones vecinos están casi en la misma dirección. El camino al de arriba es más largo en el escalón proyectado sobre la línea de visión (deducido).",
+        "far": "Si se ven los escalones con el ángulo θ sobre la altura del oído, el rodeo es T·cos θ + H·sin θ, el doble de ida y vuelta; el tono es la velocidad del sonido dividida por ese rodeo doble.",
+        "limits": "A la altura del oído solo cuenta la huella; a lo largo de la escalera, toda la pendiente; entre ambos cae el tono.",
+        "limits_numbers": "En la pirámide, 26,2 cm de huella, 52,4 cm de ida y vuelta, dan 654,6 Hz; a lo largo de la escalera de 45° la pendiente de 37,2 cm da 461,1 Hz. Los escalones bajo el oído se ven desde arriba y su rodeo es más corto que la huella: por eso el gorjeo empieza en 795 Hz, por encima de c/2T.",
+        "harmonics": "Lubman (1998) calculó con c/T y c/√(T² + H²), 1310 y 922 Hz: el camino una vez, no de ida y vuelta. Es el doble de la frecuencia, el segundo armónico, que una serie de ecos iguales también lleva. En el sonograma de la grabación Bilsen halló del segundo al cuarto armónico y nada de la fundamental misma; según él, se oye de todos modos la fundamental."
+      },
+      "computed": {
+        "system": "Sin pasos de tiempo: cada eco tiene su tiempo en forma cerrada. La página vuelve a calcular el camino y el tiempo de cada escalón en cuanto se mueve un control, y de ellos los tonos.",
+        "sum": "Lo que llega al oído, como suma: la palmada y los N ecos, cada uno un golpe igual de fuerte.",
+        "solved": "Con «Sonido», la página reproduce exactamente esta suma: un breve chasquido de ruido para la palmada y una copia más débil en cada llegada, en tiempo real. El tono que se oye lo hace solo la separación de las copias.",
+        "left_out": "Se deja fuera: lo fuerte que es cada eco, pues cada escalón dispersa distinto según la frecuencia y el ángulo (Declercq y colegas lo calculan como difracción); el timbre de la palmada; el eco del suelo ante la escalera; la temperatura y el viento; manos y oído como un solo punto; escalones gastados, su anchura, las barandillas."
+      },
+      "sweet": {
+        "trick": "Cada escalón está más lejos que el de abajo, pero solo en la parte del escalón que cae en la dirección de la mirada. Abajo, a la altura del oído, es la huella; más arriba también la contrahuella cae en la dirección de la mirada, y el rodeo crece hasta toda la pendiente. Más rodeo es más tiempo entre dos ecos, es decir, un tono más grave: el eco cae.",
+        "numbers": "En la pirámide, 26,2 cm de ida y vuelta son 1,53 ms, o sea 655 Hz; la pendiente de 37,2 cm, 2,17 ms, o sea 461 Hz. En Chantilly Huygens oyó un tono constante, 370 Hz según Bilsen, de escalones de 17 pulgadas de fondo."
+      },
+      "symbols": {
+        "r": "camino del oído al punto del escalón k",
+        "x": "distancia del oído al pie de la escalera",
+        "y": "altura del oído sobre el suelo",
+        "T": "huella, el fondo de un escalón",
+        "H": "contrahuella, la altura de un escalón",
+        "k": "número del escalón, contado desde 0 al pie",
+        "N": "número de escalones",
+        "t": "tiempo tras el cual vuelve el eco del escalón k",
+        "c": "velocidad del sonido",
+        "f": "tono de dos ecos vecinos",
+        "m": "número del armónico",
+        "theta": "ángulo con que se ven los escalones sobre la altura del oído",
+        "f_far": "tono de dos escalones vistos de lejos",
+        "phi": "ángulo de pendiente de la escalera",
+        "s": "presión sonora en el oído a lo largo del tiempo",
+        "delta": "un golpe corto (un impulso de Dirac)",
+        "a": "fuerza de un eco frente a la palmada",
+        "t_now": "tiempo tras la palmada"
+      }
+    },
+    "checks": {
+      "cases": {
+        "stairs": {
+          "bilsen": {
+            "title": "La pirámide de Bilsen, primer tono: 796,38 Hz",
+            "setting": "92 escalones de 26,3 cm de fondo y de alto; el pie a 9,959 m delante del oído, el oído a 1,841 m: el escalón 0 de Bilsen, a la altura del oído y a 11,8 m, es el octavo de la página.",
+            "reads": "Bilsen: los escalones van numerados de −7 a 84, el 0 a la altura del oído. El camino al escalón n es S(n) = √((11,8 + n·0,263)² + (n·0,263)²); a 343 m/s el eco vuelve tras T(n) = 2·S(n)/343; dos ecos distan τ(n) = T(n + 1) − T(n), la fundamental es 1/τ(n), sus armónicos m/τ(n). Cae de 796 a 471 Hz en 177 ms. El oído está a 1,8 m de altura, a 10 m del pie. Wikipedia: el tono de repetición es el inverso del retardo, RP = 1/T.",
+            "why": "Comprueba el tono de los dos primeros ecos, del suelo y del escalón de encima, frente a las ecuaciones de Bilsen a mano: 796,38 Hz, su 796. Permitido: 10⁻⁹."
+          },
+          "bilsen_end": {
+            "title": "La pirámide de Bilsen, último tono: 471,32 Hz",
+            "setting": "La pirámide de Bilsen como arriba: 92 escalones de 26,3 cm, el oído a 1,841 m, a 9,959 m del pie.",
+            "reads": "Bilsen: el camino al escalón n es S(n) = √((11,8 + n·0,263)² + (n·0,263)²), n de −7 a 84; el eco vuelve tras T(n) = 2·S(n)/343, la fundamental es 1/(T(n + 1) − T(n)). Cae de 796 a 471 Hz en 177 ms.",
+            "why": "Comprueba el tono de los dos escalones más altos, n = 83 y 84, frente a las ecuaciones de Bilsen a mano: 471,32 Hz, su 471. Permitido: 10⁻⁹."
+          },
+          "span": {
+            "title": "La pirámide de Bilsen: un gorjeo de 176,84 ms",
+            "setting": "La pirámide de Bilsen como arriba: 92 escalones de 26,3 cm, el oído a 1,841 m, a 9,959 m del pie.",
+            "reads": "Bilsen: el eco del escalón n vuelve tras T(n) = 2·S(n)/343. La fundamental cae de 796 a 471 Hz en un lapso de 177 ms, que es la suma de todos los retardos individuales.",
+            "why": "Comprueba cuánto dura el gorjeo, del pie al escalón más alto: T(84) − T(−7), la suma de los 91 retardos, 176,84 ms, los 177 ms de Bilsen. Permitido: 10⁻⁹."
+          },
+          "lubman": {
+            "title": "El final de Lubman: 922,19 Hz, el doble de la frecuencia",
+            "setting": "La escalera de la página: los escalones de Lubman, de 26,2 cm de fondo y 26,4 cm de alto.",
+            "reads": "Lubman: el tiempo entre ecos es proporcional a la huella T, la frecuencia aproximadamente f = c/T, c unos 343 m/s; en el límite es proporcional a la hipotenusa de huella y contrahuella. Medido: huella de 26,2 cm, que da unos 1310 Hz al principio; contrahuella de 26,4 cm, una hipotenusa de 37,3 cm y 922 Hz al final. Bilsen: el sonograma muestra energía en el segundo, tercer y cuarto armónico de una fundamental deslizante y ausente.",
+            "why": "Comprueba el segundo armónico de la página a lo largo de la escalera, 2·c/(2·√(T² + H²)), frente al c/√(T² + H²) de Lubman a mano: 922,19 Hz. Lubman cuenta el camino una vez, el eco lo recorre de ida y vuelta: sus frecuencias son el doble de la fundamental. Su hipotenusa es 37,19 cm, no 37,3 cm; con ella salen sus 922 Hz. Permitido: 10⁻¹²."
+          },
+          "chantilly": {
+            "title": "Chantilly: 373,6 Hz frente a 369,8 Hz medidos",
+            "setting": "Los escalones de Huygens, 17 pulgadas de 27 mm, 45,9 cm de fondo; diez escalones, lo demás como en la página.",
+            "reads": "Huygens (1693): cada ruido de la fuente vuelve al oído desde cada escalón tanto más tarde cuanto más lejos está, en el tiempo que el aire tarda en recorrer el ancho de un escalón de ida y vuelta; lo midió en 17 pulgadas. Bilsen: en su grabación de 1993 los primeros 9 ecos de escalones llegan en 24,337 ms, separados de media 2,704 ms; con 459 mm y 340 m/s calcula 2,7 ms y 370 Hz. Wikipedia: a 20 °C el sonido va a unos 343 m/s.",
+            "why": "Comprueba el tono de escalones vistos de frente, c/(2T), frente a la grabación: 1/2,704 ms son 369,8 Hz, la página da 373,6 Hz, un 1,0 % más. Permitido: 2 %, pues Bilsen calcula con 340 m/s y la página con 343 m/s, un 0,9 % más, y la pulgada de Huygens con 27 mm."
+          },
+          "far_field": {
+            "title": "De lejos: 524,84 Hz del escalón sobre la línea de visión",
+            "setting": "La escalera de la página desde 50 m: los dos escalones más altos a 77 m.",
+            "reads": "Bilsen: el camino a un escalón por Pitágoras, el eco de vuelta tras el doble del camino a 343 m/s, el tono el inverso de la separación de dos ecos. Lubman: en el límite, el tiempo entre ecos es proporcional a la hipotenusa de huella y contrahuella.",
+            "why": "Comprueba el último tono de la página frente a la regla del truco, el escalón proyectado sobre la línea de visión al punto medio entre los dos escalones: 524,84 Hz. Permitido: 3·10⁻⁵, pues la regla omite términos del orden de (L/r)², aquí (0,37 m/77 m)² = 2·10⁻⁵.",
+            "step": "Ninguna fuente da la regla así. Si dos puntos separados un escalón (T, H) están lejos en la dirección θ sobre la altura del oído, el camino al de arriba es más largo en la proyección del escalón sobre esa dirección: T·cos θ + H·sin θ. De ida y vuelta es el doble, así que f = c/(2·(T·cos θ + H·sin θ)); para θ = 0, la huella de Lubman; a lo largo de la escalera, su hipotenusa."
+          }
+        }
+      },
+      "symbols": {
+        "stairs_S": "camino del oído al escalón n",
+        "stairs_n": "número del escalón según Bilsen, 0 a la altura del oído",
+        "stairs_Tn": "tiempo tras el cual vuelve el eco del escalón n",
+        "stairs_tau": "separación de dos ecos",
+        "stairs_fm": "armónico m-ésimo del tono",
+        "stairs_m": "número del armónico",
+        "stairs_dt": "duración del gorjeo",
+        "stairs_c": "velocidad del sonido",
+        "stairs_T": "huella, el fondo de un escalón",
+        "stairs_H": "contrahuella, la altura de un escalón",
+        "stairs_f": "tono",
+        "stairs_flevel": "tono de escalones vistos de frente",
+        "stairs_theta": "ángulo sobre la altura del oído"
+      }
+    }
+  }
+}

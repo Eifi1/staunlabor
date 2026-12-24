@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "changeblind": {
+      "at": {
+        "street": "Deux images d’une rangée de maisons alternent. Elles sont identiques, à une fenêtre près : elle manque sur la seconde. Entre les images, l’écran reste vide un instant, comme si vous aviez cligné des yeux.",
+        "do": "Cherchez la fenêtre qui apparaît et disparaît, et touchez-la. Supprimez ensuite le clignement et cherchez encore. Vous pouvez aussi laisser chercher le modèle : il montre quelles fenêtres il compare.",
+        "private": "Les images n’alternent que lorsque vous démarrez, et s’arrêtent quand vous voulez. Vos temps restent sur cette page : rien n’est enregistré, rien n’est envoyé. Un passage est une expérience, pas un test de votre personne."
+      },
+      "view_street": "Trois maisons aux nombreuses fenêtres ; l’une d’elles apparaît et disparaît",
+      "view_chance": "Probabilité que le modèle ait trouvé la fenêtre après tant d’alternances, avec mémoire et sans",
+      "view_measured": "Temps de recherche mesurés, en barres : 0,9 seconde sans image vide, 4,7 et 10,9 secondes avec",
+      "chart": {
+        "remembers": "retient où il a déjà cherché",
+        "forgets": "l’oublie et prend chaque fois des fenêtres au hasard",
+        "axis": "alternances d’une image à l’autre"
+      },
+      "trick": {
+        "no_blink": "Sans image vide entre les deux",
+        "central": "Avec image vide : une chose que la plupart mentionnent",
+        "marginal": "Avec image vide : une chose que personne ne mentionne",
+        "caption": "Rensink, O’Regan et Clark 1997 : temps moyen avant que quelqu’un nomme le changement sur une photographie."
+      },
+      "run": {
+        "title": "Quelle fenêtre manque ?",
+        "hint": "Démarrez et touchez la fenêtre qui apparaît et disparaît. Au clavier : flèches et Entrée. À côté du départ, vous pouvez laisser chercher le modèle.",
+        "start": "Départ",
+        "stop": "Arrêt",
+        "show": "Montrer",
+        "model": "Laisser chercher le modèle",
+        "between": "Entre les images",
+        "blink": "un clignement",
+        "no_blink": "rien",
+        "caption": "Les deux images en alternance. À la fin, le cadre épais montre la fenêtre. Quand le modèle cherche, les fenêtres comparées ont un cadre fin et celles déjà vues un point.",
+        "with_tile": "Avec clignement",
+        "without_tile": "Sans clignement",
+        "finds": "temps médian, trouvailles : {{n}}",
+        "status": {
+          "idle": "Prêt. Chaque départ apporte une nouvelle rangée de maisons.",
+          "running": "Les images alternent. Une fenêtre apparaît et disparaît.",
+          "missed": "Cet endroit ne change pas. Cherchez encore.",
+          "model_on": "Le modèle cherche. Il ne compare que les fenêtres encadrées.",
+          "model_flash": "Le modèle attend l’éclair.",
+          "found": "Trouvée en {{seconds}} s, soit {{alternations}} alternances. Le modèle en demande ici {{mean}} en moyenne. Regardez encore : maintenant, on ne peut plus la manquer.",
+          "flashed": "Trouvée en {{seconds}} s. Sans clignement, un seul endroit scintille, et il attire le regard.",
+          "model_found": "Le modèle l’a trouvée en {{seconds}} s, après avoir comparé {{looked}} fenêtres.",
+          "model_flashed": "Le modèle l’a dès la première alternance, après {{seconds}} s : il est fait ainsi, car un seul endroit scintille.",
+          "late": "Une minute est passée. La fenêtre encadrée apparaît et disparaît.",
+          "shown": "La fenêtre encadrée apparaît et disparaît. Une fois qu’on le sait, il est difficile de la manquer."
+        }
+      },
+      "play": {
+        "title": "Peu à la fois",
+        "hint": "Un modèle de la recherche : à chaque clignement il compare quelques fenêtres, puis passe aux suivantes. Un nouveau réglage met fin à la recherche en cours plus haut.",
+        "caption": "Escaliers : probabilité que la fenêtre soit trouvée. Traits sous l’axe : vos propres trouvailles avec clignement.",
+        "status": "Le modèle trouve la fenêtre en moyenne après {{mean}} alternances ou {{seconds}} s, au plus tard après {{latest}} alternances.",
+        "things": "Fenêtres dans la rangée de maisons",
+        "things_hint": "Plus de fenêtres, recherche plus longue.",
+        "held": "Fenêtres en tête à la fois",
+        "held_hint": "On en a mesuré environ 5, avec de simples rectangles.",
+        "shown": "Une image reste",
+        "shown_hint": "Le clignement ajoute 80 ms.",
+        "mean_tile": "Recherche moyenne",
+        "forgetful_tile": "Sans mémoire",
+        "per_tile": "Temps par fenêtre",
+        "blinks_tile": "Clignements"
+      },
+      "model": {
+        "intro": "Quand quelque chose disparaît sous nos yeux, il y a là comme un éclair, et cet éclair attire le regard. Si l’écran est vide entre les deux, tout scintille à la fois et aucun endroit n’appelle plus. Il ne reste qu’à comparer l’image morceau par morceau. Par-dessus l’image vide, on ne retient que peu de choses. Notre modèle calcule combien de temps dure une telle recherche.",
+        "pace": "Une alternance dure aussi longtemps qu’une image reste, plus le clignement. Si l’on y compare h fenêtres, chacune coûte la h-ième partie de ce temps.",
+        "chance": "Aucune fenêtre n’est comparée deux fois, et celle qui manque a autant de chances d’être la première que la dernière. La probabilité croît donc du même pas à chaque alternance, jusqu’à atteindre 1.",
+        "numbers": "Avec 48 fenêtres, dont 5 à la fois, le modèle trouve la fenêtre en moyenne après 5,3 alternances ou 3,4 s, au plus tard après 10 alternances ou 6,4 s. Chaque fenêtre coûte 128 ms. Avec 24 fenêtres, il faut 1,9 s en moyenne.",
+        "forgets": "Pour comparer, un modèle qui oublie où il a cherché et prend chaque fois h fenêtres quelconques. Il peut retomber sur les mêmes et n’est jamais sûr d’avoir fini.",
+        "memory": "Avec 48 fenêtres, le modèle oublieux demande en moyenne 9,6 alternances ou 6,1 s. Les expériences de Rensink avec des rectangles indiquent que nous retenons les endroits déjà fouillés. Cela ne veut pas dire que nous savons encore ce qui s’y trouvait.",
+        "scene": "Personne ne connaît le nombre de choses sur les photographies de l’expérience de 1997. En remontant le calcul avec notre modèle et 5 choses à la fois, les 17,1 alternances mesurées correspondent à une image de 166 choses. C’est un chiffre du modèle, pas un compte.",
+        "assumed": "Le 5 vient d’expériences avec de simples rectangles ; pour des fenêtres dessinées, il est supposé. Et l’on ne cherche pas dans l’ordre : on regarde d’abord ce que l’on juge important."
+      },
+      "symbols": {
+        "T": "temps d’une image à la suivante",
+        "ts": "durée d’une image",
+        "tb": "durée de l’écran vide",
+        "tau": "temps par fenêtre",
+        "h": "fenêtres retenues à la fois",
+        "N": "fenêtres dans la rangée de maisons",
+        "k": "nombre d’alternances",
+        "P": "probabilité que la fenêtre soit trouvée après k alternances",
+        "Pz": "la même probabilité pour le modèle oublieux",
+        "kbar": "alternances jusqu’à la trouvaille, en moyenne",
+        "kz": "la même chose pour le modèle oublieux",
+        "r": "rang auquel vient la fenêtre manquante"
+      },
+      "computed": {
+        "mean": "La fenêtre manquante peut venir à n’importe quel rang. Au rang r, elle tombe dans l’alternance r divisé par h, arrondi vers le haut. La moyenne sur tous les rangs est la recherche moyenne.",
+        "drawn": "La rangée de maisons est tirée au sort : lesquelles des 60 places ont une fenêtre, son aspect et celle qui manque. L’ordre dans lequel le modèle cherche l’est aussi. Il y a donc des places vides partout ; un trou à lui seul ne trahit pas la fenêtre.",
+        "clock": "Au départ, une image reste 560 ms et l’écran vide 80 ms, comme dans la deuxième expérience de 1997. Cela fait 1,6 clignement par seconde. Les règles d’accessibilité des pages web admettent au plus trois flashs en une seconde.",
+        "left_out": "Absents du modèle : l’intérêt plus grand que nous portons à certaines choses, la direction du regard, les fenêtres voisines que l’on peut voir comme un groupe, l’erreur et la fatigue. Votre temps contient aussi le trajet du doigt jusqu’à la fenêtre."
+      },
+      "sweet": {
+        "trick": "Si l’on manque la fenêtre, ce n’est pas parce qu’elle serait petite ou indistincte. C’est parce que le clignement cache son éclair. D’ordinaire, tout changement soudain attire le regard. Sans cet appel, on ne voit un changement que là où se porte l’attention, et elle ne suffit qu’à peu de choses.",
+        "numbers": "Ronald Rensink, Kevin O’Regan et James Clark l’ont mesuré en 1997 avec 48 photographies en couleurs. Sans image vide, le changement était nommé en moyenne après 0,9 s. Avec 80 ms d’image vide, il fallait 4,7 s pour des choses que la plupart mentionnent en décrivant la photo, et 10,9 s pour des choses que personne ne mentionne. Si un mot disait d’avance de quoi il s’agissait, on allait bien plus vite : le changement était donc toujours visible.",
+        "phi": "Là aussi, la pause entre deux images décide de ce que l’on voit :",
+        "stroop": "Là aussi l’attention commande, et là aussi vous vous mesurez vous-même :"
+      }
+    },
+    "checks": {
+      "cases": {
+        "changeblind": {
+          "marginal": {
+            "title": "Ce que personne ne mentionne : 10,9 s",
+            "setting": "Les valeurs de départ de la page : 640 ms d’image à image.",
+            "reads": "17,1 alternances de 640 ms chacune.",
+            "why": "Vérifie qu’une alternance dure sur la page autant que dans l’expérience de 1997. La source arrondit les deux chiffres, d’où le petit écart."
+          },
+          "central": {
+            "title": "Ce que la plupart mentionnent : 4,7 s",
+            "setting": "Les valeurs de départ de la page.",
+            "reads": "7,3 alternances de 640 ms chacune.",
+            "why": "Vérifie la même conversion sur le second chiffre de la source."
+          },
+          "rate": {
+            "title": "128 ms par fenêtre",
+            "setting": "Les valeurs de départ de la page : 5 fenêtres à la fois.",
+            "reads": "La durée d’une alternance, divisée par le nombre de choses retenues.",
+            "why": "Vérifie la règle de Rensink, qui lui a donné le nombre de choses retenues à partir du temps de recherche."
+          },
+          "mean": {
+            "title": "24 fenêtres : 2,92 alternances",
+            "setting": "24 fenêtres, 5 à la fois.",
+            "reads": "La moyenne sur les 24 rangs où peut venir la fenêtre manquante.",
+            "why": "Vérifie la recherche moyenne sur une liste que l’on peut écrire à la main.",
+            "step": "La source décrit une recherche qui s’arrête à la trouvaille et retient les endroits. Il vient donc 5 fenêtres à chacune des alternances 1, 2, 3 et 4, et les 4 dernières à la 5e. Cela fait 70, divisé par 24."
+          },
+          "forgets": {
+            "title": "Sans mémoire : 12 alternances",
+            "setting": "48 fenêtres, 4 à la fois.",
+            "reads": "Chaque alternance touche juste avec la même probabilité, 4 sur 48.",
+            "why": "Vérifie le modèle oublieux sur la somme de toutes les durées possibles de la recherche.",
+            "step": "Le premier succès à l’alternance k a la probabilité p·(1 − p) à la puissance k − 1. Multipliée par k et sommée sur tous les k, elle donne 1/p, ici 48/4."
+          },
+          "blinks": {
+            "title": "Moins de trois flashs par seconde",
+            "setting": "Les valeurs de départ de la page.",
+            "reads": "Un clignement toutes les 0,64 s.",
+            "why": "Vérifie que la page reste sous la limite de trois flashs par seconde.",
+            "step": "Un écran vide par alternance : le nombre par seconde est 1 divisé par la durée d’une alternance, 1,5625. Si les images restent plus longtemps, il y en a moins."
+          }
+        }
+      },
+      "symbols": {
+        "changeblind_t": "temps jusqu’à la trouvaille",
+        "changeblind_k": "alternances jusqu’à la trouvaille, mesurées",
+        "changeblind_T": "temps d’une image à la suivante",
+        "changeblind_tau": "temps par fenêtre",
+        "changeblind_h": "fenêtres retenues à la fois",
+        "changeblind_kbar": "alternances jusqu’à la trouvaille, en moyenne",
+        "changeblind_kz": "la même chose pour le modèle oublieux",
+        "changeblind_p": "probabilité de toucher juste en une alternance",
+        "changeblind_i": "numéro de l’alternance",
+        "changeblind_f": "clignements par seconde"
+      }
+    }
+  }
+}

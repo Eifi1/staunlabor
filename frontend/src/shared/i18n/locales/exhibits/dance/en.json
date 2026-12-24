@@ -1,0 +1,192 @@
+{
+  "experiments": {
+    "dance": {
+      "at": {
+        "build": "A plastic plate is rubbed with a piece of leather and then laid on a copper plate with a rim, a few centimetres above the copper. In the gap lie small beads of polystyrene foam.",
+        "dance": "As soon as the plate is down, the beads start to jump: up to the plate, down to the copper, many times a second. In time they slow down, one after another stays down, and after a few seconds all is still.",
+        "beads": "The page computes 25 beads of 1.2 to 1.8 mm radius under a plate of 20 × 20 cm, 3 cm above the copper."
+      },
+      "view": "The plastic plate over the copper from the side, the beads between them, coloured by their charge",
+      "play": {
+        "title": "Rub the plate",
+        "hint": "The plate is rubbed and laid on. The beads are coloured by their charge, the stronger the more. “Rub” charges the plate again; set the charge, the beads' size and the gap beside it.",
+        "rub": "Rub",
+        "plastic": "plastic plate",
+        "copper": "copper, earthed",
+        "supply_short": "supply",
+        "positive": "charged positive",
+        "negative": "charged negative",
+        "plate": "Charge on the plate",
+        "rate": "Round trips a second",
+        "caption": "Beads and plates are coloured by their charge. Below, the last {{seconds}} s: the charge on the plate and the round trips a second of all beads; dashed, the charge at which the smallest bead still just lifts off.",
+        "trace": "The charge on the plate and the round trips a second over the last {{seconds}} s; from {{lift}} nC the smallest bead lifts off",
+        "weak": "Too little charge: no bead lifts off. The smallest needs {{first}} nC on the plate.",
+        "over": "After {{time}} s the dance is over: all beads lie still.",
+        "held_status": "On the supply the plate loses nothing: {{dancing}} of {{total}} beads dance on.",
+        "dancing": "{{dancing}} of {{total}} beads are dancing.",
+        "plate_mode": "The plate",
+        "plates": {
+          "rubbed": "rubbed",
+          "held": "on a supply"
+        },
+        "air": "Air",
+        "air_hint": "Without air the beads hop as in a vacuum: faster, and on until the plate holds less charge.",
+        "time": "Time",
+        "field": "Field between the plates",
+        "current": "Current",
+        "charge": "Charge after rubbing",
+        "charge_hint": "Here 100 nC on 20 × 20 cm. The more charge, the stronger the field; above 1062.5 nC a spark would break through the air.",
+        "radius": "Size of the beads (radius)",
+        "radius_hint": "The middle radius; the beads are up to {{spread}} % smaller and larger. Larger ones need a stronger field to lift off.",
+        "gap": "Gap",
+        "gap_hint": "From the copper to the plate's underside. A wider gap means longer flights in the same field."
+      },
+      "figures": {
+        "title": "What the build gives",
+        "hint": "For the charge, the size and the gap you set above, and the middle bead.",
+        "field": "Field after rubbing",
+        "bead": "Charge of a bead",
+        "lift": "Charge that lifts it",
+        "across": "First flight to the plate",
+        "rate": "Round trips a second, charge held",
+        "current": "Current of one bead",
+        "stop": "Charge at which it stops",
+        "still": "Dance over after",
+        "left": "Left on the plate",
+        "verdict": "No. {{left}} nC of {{start}} nC stay on the plate, {{share}} %. A bead at rest lifts off only when the plate holds at least {{first}} nC: so nothing dances any more, even if the plate is laid on again. Only rubbing it again brings the dance back.",
+        "verdict_weak": "Nothing dances here: a bead at rest lifts off only when the plate holds at least {{first}} nC."
+      },
+      "model": {
+        "intro": "The rubbed plate holds a charge Q. In the copper under it, which is earthed, as much charge gathers with the opposite sign. Between the two there is an even field.",
+        "field": "The field in the gap: the plate's charge spread over its area. At the exhibit 100 nC on 20 × 20 cm, 282 kV/m.",
+        "charge": "A bead that touches a plate takes charge from it: π²/6 times as much as sits on a piece of the plate as large as the bead's surface. That is Maxwell's result for a conducting sphere on a plane. At the exhibit the middle bead holds 116 pC.",
+        "lift": "On the copper it holds the copper's charge and is pushed upwards. Because the plane still holds it back, this push is only 83 % of q·E. It lifts off as soon as the push outweighs it: the middle bead from 90 kV/m, that is 31.9 nC on the plate.",
+        "flight": "In flight it is a charge in the field: q·E, its weight and the air's drag act on the bead. Coming from the copper q is negative, and it flies up; coming from the plate q is positive, and it flies down.",
+        "touch": "At every touch it keeps the share e of its speed, assumed to be half, and exchanges its charge for that of the plate it touches. The plastic plate gives up what the bead takes away; at the copper the earth makes up for it.",
+        "current": "Each round trip carries 2q from the plate to the copper. At f round trips a second that is a current, and what it carries away the plate lacks.",
+        "stop": "Without air a bead hops on until q·E falls below the share (1 − e²)/(1 + e²) of its weight: the rest comes from the momentum it carries from one round trip to the next. Without air the middle bead stops at 63.6 kV/m, with air already at 69.1 kV/m, both below the 90 kV/m that lift it from rest.",
+        "foam": "What the page assumes for polystyrene: the formulas hold for conducting spheres, but foam insulates. The page assumes that a film of moisture on its surface takes the whole charge while it touches, and that the plastic plate gives up charge like a conductor where a bead touches it. Real foam charges more slowly and less: it hops less often, and its dance lasts longer than computed here."
+      },
+      "symbols": {
+        "E": "the field between the plates",
+        "Q": "the plastic plate's charge",
+        "eps0": "the electric constant",
+        "A": "the plate's area",
+        "q": "a bead's charge: positive like the plate once it has touched it, negative once it has touched the copper",
+        "r": "the bead's radius",
+        "F0": "the field's push on a bead lying on a plate",
+        "zeta": "the sum 1 + 1/2³ + 1/3³ + …, about 1.202",
+        "m": "the bead's mass",
+        "g": "the acceleration of gravity",
+        "rho": "the density of the foam",
+        "v": "the bead's speed, upwards positive",
+        "t": "time",
+        "rhoL": "the density of air",
+        "cd": "a sphere's drag coefficient",
+        "e": "the share of its speed a bead keeps at a touch",
+        "vv": "the speed before and after the touch",
+        "qq": "the bead's charge before and after the touch",
+        "dQ": "how much the plastic plate's charge changes when a bead touches it",
+        "I": "the current one bead carries",
+        "dt": "the time of one round trip",
+        "f": "the round trips a second",
+        "Ec": "the field at which a hopping bead stops"
+      },
+      "computed": {
+        "system": "Between two touches the force on a bead is fixed: its charge, the field and its weight do not change. With an air drag that grows as the square of the speed, this flight has an exact solution. The page computes with it from touch to touch: it finds the bead that reaches a plate next, computes up to that moment and applies the touch.",
+        "exact": "With the force, the speed tends to the terminal speed V, and the distance is a logarithm. Against the force the same holds with tan in place of tanh, until the bead turns back. Without air it becomes the ordinary throw.",
+        "u": "the speed in units of V, at the start u₀",
+        "V": "the terminal speed, at which drag and force are equal",
+        "a": "the force per mass, from q·E/m and g",
+        "k": "the drag per metre travelled, ρ_L·c_d·π·r²/(2m)",
+        "y": "the bead's height over the copper, at the start y₀",
+        "touches": "When a bead touches the plastic plate, its charge falls, and from that moment all the others fly on in the weaker field. At the copper only the touching bead changes. If the hop after a rebound on the copper would last less than 0.1 ms, the bead stays down.",
+        "check": "The page's tests hold every flight to the equation of motion, computed step by step (Runge–Kutta), and the computation in your browser, frame by frame, to that of the site's engine.",
+        "left_out": "Left out: that the charges of the flying beads change the field and repel one another; their motion sideways and their collisions; the plate's edge; their shape, pieces rather than spheres, and their spin; the force near a plate, which is computed as q·E in flight and as F₀ for a bead lying down; charge that leaks away through the air. The values are an example: foam of 20 kg/m³, e = 0.5 and a drag coefficient of 0.47."
+      },
+      "sweet": {
+        "shuttle": "The trick: each bead is a taxi for charge. At the copper it charges negative and flies to the plate, there it charges positive and flies back. Each round trip carries 2q from the plate into the copper. If a supply held the charge, it would be 890 round trips a second for all 25 beads together, a current of 0.21 µA.",
+        "square": "Twice the charge means twice as much per round trip and twice as many round trips: four times the current. That is why the charge does not halve in equal times as in a decay. At the exhibit the first half is gone after half a second, the next half takes a whole second.",
+        "stop": "And the dance stops before the plate is empty: a hopping bead carries momentum from one round trip to the next and still gets up where the field could no longer lift it from rest. At the exhibit it is over after 4.5 s and 651 round trips, and 22.2 nC stay on the plate, a good fifth. The smallest bead would need 28.5 nC to lift off again, the largest 34.9 nC. The large ones stop first, the small ones last.",
+        "foam": "Real foam beads take their charge more slowly and not in full. So they hop less often and carry less; their dance lasts longer than computed here, but it runs the same way: wild at first, then slower, and still before the plate is empty."
+      },
+      "chart": {
+        "hint": "The middle bead's round trips a second over the plate's charge, with a supply holding it. From rest it starts only at the lift-off; already hopping it goes on until it stops. For your build, {{travel}} mm of flight.",
+        "rest": "from rest",
+        "hopping": "already hopping",
+        "rate": "Round trips a second",
+        "charge": "Charge on the plate",
+        "lift": "lifts off",
+        "stop": "stops"
+      }
+    },
+    "checks": {
+      "cases": {
+        "dance": {
+          "charge": {
+            "title": "The charge of a bead",
+            "setting": "The exhibit: 100 nC on 20 × 20 cm; the middle bead, 1.5 mm in radius, on the copper as the plate is laid on.",
+            "reads": "A conducting sphere of radius r touching a plane with the surface charge σ₀ holds q = (2/3)·π³·r²·σ₀: π²/6 times the charge its own surface would hold at σ₀ (Maxwell's solution).",
+            "why": "Checks the charge the page computes with: 116.27 pC. A factor of 4π too many or too few, or ε₀ twice, would show here. Under the plate the earthed copper holds as much charge per area as the plate: σ₀ = Q/A."
+          },
+          "lift": {
+            "title": "Lifting off from rest",
+            "setting": "The exhibit; the least charge on the plate at which the middle bead leaves the copper.",
+            "reads": "The force on a conducting sphere touching a plane is c·a²·E² with c = ζ(3) + 1/6; it can lift off as soon as this force carries its weight (4/3)·π·ρ·g·a³.",
+            "why": "Checks when the page lets a bead go: at 31.86 nC on the plate. Were it computing with q·E instead of the force at the touch, the bead would lift off at 29.1 nC already.",
+            "step": "The first source computes in Gaussian units: 4πρga/(3c) becomes ρga/(3c·ε₀) in SI. The second source gives the same formula in SI with c = 1.368. The plate's charge for this field is ε₀·A·E₁; ζ(3) is summed here as a series."
+          },
+          "across": {
+            "title": "The first flight",
+            "setting": "The plate on a supply with 100 nC; the middle bead, from rest on the copper to its first touch of the plate.",
+            "reads": "A body falling from rest against an air drag that goes as the square of the speed covers (v∞²/g)·ln cosh(g·t/v∞) in the time t, with the terminal speed v∞ = √(2mg/(ρ·C_D·A)).",
+            "why": "Checks the page's flights with air drag: 23.26 ms for 27 mm. A slip in the drag or in the field's force would shift this time.",
+            "step": "In the field, the fixed force q·E − m·g upwards acts in place of the weight: the equation stays the same, with a = q·E/m − g in place of g. Solved for the time: t = (v∞/a)·arcosh(e^(a·s/v∞²))."
+          },
+          "current": {
+            "title": "The current of a hopping bead",
+            "setting": "The plate on a supply with 100 nC, without air; the middle bead, once its round trips repeat.",
+            "reads": "A disk flying back and forth between two plates carries 2q every round trip: its current is I = 2q/(t₊ + t₋). The flight times follow from the quadratic equations with the speeds of the steady state.",
+            "why": "Checks the page's round trips without air: 9.335 nA, 40.1 round trips a second. A wrong restitution or a wrong flight time would change the current.",
+            "step": "The source computes with a flat disk at the voltage V across the gap d. Here it is a sphere with Maxwell's charge flying the distance s = d − 2r: q·V becomes q·E·s and d becomes s."
+          },
+          "stop": {
+            "title": "When a hopping bead stops",
+            "setting": "Without air, the plate on a supply; the least charge at which the middle bead still reaches the plate round after round.",
+            "reads": "The disk stops when it would arrive at the top with no speed: q·V_c = (1 − η²)/(1 + η²)·m·g·d.",
+            "why": "Checks the page's stop: at 22.51 nC, below the 31.86 nC that lift the bead from rest. Without the momentum from one round trip to the next it would stop at 29.1 nC already.",
+            "step": "q·V becomes q·E·s and d becomes s; s cancels. With Maxwell's q = (2/3)·π³·ε₀·E·r² solved for the field; the plate's charge is ε₀·A·E_c."
+          }
+        }
+      },
+      "symbols": {
+        "dance_q": "charge of the bead",
+        "dance_r": "radius of the sphere",
+        "dance_sigma": "charge per area of the plane",
+        "dance_Q": "charge on the plate",
+        "dance_A": "area of the plate",
+        "dance_E1": "field at which the sphere lifts off",
+        "dance_c": "the source's number for the force at the touch",
+        "dance_rho": "density of the sphere",
+        "dance_eps0": "electric constant",
+        "dance_zeta": "the sum 1 + 1/2³ + 1/3³ + …",
+        "dance_Q1": "charge on the plate for this field",
+        "dance_s": "flight from the copper to the plate",
+        "dance_t": "flight time",
+        "dance_vinf": "terminal speed",
+        "dance_accel": "acceleration from field and weight",
+        "dance_m": "mass of the bead",
+        "dance_rho_air": "density of air",
+        "dance_cd": "drag coefficient",
+        "dance_E": "field between the plates",
+        "dance_I": "current of one bead",
+        "dance_tpm": "flight times up and down",
+        "dance_v0": "speeds leaving the bottom and the top",
+        "dance_apm": "accelerations up and down",
+        "dance_eta": "share of the speed kept at a touch",
+        "dance_Ec": "field at which the hopping stops",
+        "dance_Qc": "charge on the plate for this field"
+      }
+    }
+  }
+}

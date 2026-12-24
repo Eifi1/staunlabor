@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "babble": {
+      "at": {
+        "book": "Nyisson ki egy könyvet bárhol, és másoljon ki három betűt. Nyissa ki máshol, keresse meg ugyanazt a hármat, és írja le azt a betűt, amely ott utánuk jön. És így tovább, mindig az utolsó hárommal. Ami kijön, azt senki sem írta, és mégis úgy hangzik, mint egy nyelv.",
+        "page": "Itt egy kocka lapoz Ön helyett. A könyv a Grimm testvérek négy meséje, németül vagy angolul. Ön dönti el, hány betűt néz vissza a kocka: egyet sem, hármat vagy legfeljebb nyolcat.",
+        "history": "Így írta le Claude Shannon 1948-ban, az „A Mathematical Theory of Communication” című munkájában. Két megelőző betűvel ezt kapta: IN NO IST LAT WHEY CRATICT FROURE BIRS. Andrej Markov már 1913-ban végigszámolta Puskin „Anyegin”-jének első 20 000 betűjét: hányszor követ magánhangzót újabb magánhangzó, és hányszor mássalhangzó."
+      },
+      "view_paper": "A lap az utoljára sorsolt sorokkal; alatta oszlopokként az esélyek, amelyekkel az utolsó jel kijött",
+      "view_trick": "Diagram: minél nagyobb a memória, annál több szó van meg a szövegben is, és öt betűtől nő a másolt rész",
+      "odds": {
+        "even": "Minden jelnek ugyanakkora az esélye",
+        "alone": "Hányszor szerepel az egyes jel a szövegben",
+        "after": "Ami a szövegben „{{before}}” után jön"
+      },
+      "play": {
+        "title": "A kocka ír",
+        "hint": "Állítsa be, hány betűt néz vissza a kocka, és olvasson. A „+1” gombbal egyetlenegyszer dob.",
+        "step": "Egy betű sorsolása",
+        "shuffle": "Új sorsolás",
+        "restart": "Üres lap",
+        "text": "Számlálva ebben",
+        "texts": {
+          "german": "Mesék, német",
+          "english": "Mesék, angol",
+          "abra": "Egy szó"
+        },
+        "sources": {
+          "german": "A számlálás alapja {{signs}} jel: „Hänsel und Grethel”, „Rothkäppchen”, „Dornröschen” és „Der Froschkönig”, 1857-es német helyesírással.",
+          "english": "A számlálás alapja {{signs}} jel: „Hänsel and Grethel”, „Little Red-Cap”, „Little Briar-Rose” és „The Frog-King”, Margaret Hunt 1884-es fordításában.",
+          "abra": "A számlálás alapja {{signs}} jel: „abrakadabra” és egy szóköz. Ez kézzel is ellenőrizhető."
+        },
+        "memory": "Betűk visszafelé",
+        "memory_hint": "A kocka memóriája: a következő betű ennyi megelőző betűtől függ.",
+        "even": "Minden jel egyformán",
+        "even_note": "A kocka csak az ábécét ismeri, a szöveget nem.",
+        "caption": "Bekeretezve: amit a kocka nézett. Sárga: ami kijött. Aláhúzva: a választott szövegben nem szereplő szavak. Színes háttér: legalább 20 egymás utáni jel másolva. A ␣ a szóköz.",
+        "status": {
+          "running": "A kocka ír. Állítsa meg, ha egy dobást közelről szeretne megnézni.",
+          "blank": "A lap üres, a kocka készen áll.",
+          "start": "„{{before}}” másolt rész, a szöveg egyik szókezdetétől. Innentől a kocka dönt.",
+          "even": "Ez jött ki: „{{sign}}”, egy a {{places}} egyforma esélyű jel közül.",
+          "alone": "Ez jött ki: „{{sign}}”. A szöveg {{places}} helyéből {{number}} helyen áll.",
+          "drawn": "Ez jött ki: „{{sign}}”. A szövegben {{places}} helyből {{number}} helyen követi ezt: „{{before}}”.",
+          "settled": "A szövegben „{{before}}” után mindig „{{sign}}” jön, mind a {{places}} helyen. A kockának nem volt választása.",
+          "once": "„{{before}}” csak egyszer szerepel a szövegben, és ott „{{sign}}” követi. A kockának nem volt választása."
+        },
+        "open": "A kocka lapjai",
+        "open_note": "Ennyi lapja volna egy szabályos kockának, amely ugyanennyit hagy nyitva: {{bits}} bit.",
+        "settled": "Nincs választás",
+        "settled_note": "a szöveg helyeinek ekkora részén csak egy jel lehetséges",
+        "known": "Ismert szavak",
+        "known_note": "a sorsolt szavak ekkora része a szövegben is megvan",
+        "copied": "Másolt",
+        "copied_note": "a lap ekkora része, legalább 20 egymás utáni jel"
+      },
+      "trick": {
+        "known": "Ismert szavak",
+        "copied": "Másolt",
+        "memory": "Betűk visszafelé"
+      },
+      "sweet": {
+        "words": "Ha a kocka nem néz vissza, betűhalmazt dob. Ha három betűt néz vissza, angol szavai közül négyből nagyjából három a mesékben is megvan, a németek közül háromból kettő. A többi csak úgy hangzik: „anxietly”, „unhapped”, „thatever”. Némelyik ismeretlen szó mégis létezik, mint a „spoken”; csak éppen a négy mesében nem fordul elő.",
+        "caption": "Egyenként 20 000 sorsolt jelen mérve, százalékban. Folytonos vonal: német, szaggatott: angol. Másoltnak számít, ami legalább 20 jel hosszan pontosan így áll a szövegben.",
+        "copy": "Négy betűnél tíz szóból nagyjából kilenc ismert, és szinte semmi sincs másolva. A több memória nem okosabbá, csak hűségesebbé teszi a kockát: hat betűnél a lap több mint negyede másolat, legalább 20 jeles darabokban, nyolcnál csaknem kilenc tizede. Ilyen rövid szövegben egy nyolcbetűs sor többnyire csak egyszer fordul elő, és akkor nincs mit sorsolni.",
+        "sentence": "Tud-e tehát a véletlen mondatot írni? Ez a kocka szavakat és rövid fordulatokat talál el. Ahol egy hosszú rész igazi mondatként olvasható, ott főleg másolt. Hogy egy mondat mit jelent, egyik táblázatában sincs benne."
+      },
+      "model": {
+        "intro": "Az oldal megszámolja, melyik jel melyik betűk után jön a szövegben. A nagybetűk, a vesszők és a pontok elmaradnak; a betűk és a szóköz maradnak. A német szövegben a ß helyén ss áll.",
+        "odds": "Az x jel esélye a w betűk után: a w-t tartalmazó helyek ekkora részén jön utána x.",
+        "odds_numbers": "Az angol szövegben a „the” 821 helyen áll. Ezek közül 486 helyen szóköz jön utána, ez 59 %. A q után mindig u jön.",
+        "chain": "A következő betű így csak az utolsó néhánytól függ. Az ilyen sort Markov-láncnak nevezik. Markov számlálásában magánhangzót csak az esetek 13 %-ában követett újabb magánhangzó, mássalhangzót 66 %-ában.",
+        "open": "Mennyit hagynak nyitva átlagosan a megelőző betűk, bitben. Egy s lapú szabályos kocka ugyanennyit hagy nyitva.",
+        "open_numbers": "Ha a kocka csak a német szöveg ábécéjét ismeri, 29 lapja van. Ha tudja, hányszor fordul elő az egyes jel, 16,9 marad, egy megelőző betűvel 8,6, hárommal 3,2, nyolccal pedig 1,2.",
+        "shannon": "Shannon 1951-ben a szóközzel együtt vett angolra 4,03 bitet talált, ha csak a gyakoriság számít, 3,32-t egy megelőző betűvel és 3,1-et kettővel. A négy angol mese 4,01-et, 3,12-t és 2,32-t ad. Ez nem a teljes angol nyelv: a mesék szókincse kicsi, és egy rövid szöveg kevés esetet ismer.",
+        "many": "Ennyi m jelből álló sor lehetséges A különböző jellel.",
+        "many_numbers": "29 jellel 707 281 négyes sor van. A német szövegnek csak 36 213 helye van, és 5775 különböző négyes csoport fordul elő benne. Minden további betűvel a táblázat 29-szer akkora lesz, és szinte mindenütt üres.",
+        "words": "Shannon egész szavakat is sorsolt, mindegyiket az előző szó szerint: THE HEAD AND IN FRONTAL ATTACK ON AN ENGLISH WRITER THAT THE CHARACTER OF THIS POINT.",
+        "today": "A mai nyelvi modellek is darabról darabra folytatnak egy szöveget, és esélyek szerint választják a következőt. Az esélyeket azonban nem táblázatból keresik ki: egy sokkal több szövegen tanított hálózat számítja ki őket, olyan kezdetekre is, amelyek még sehol sem szerepeltek."
+      },
+      "computed": {
+        "draw": "A kocka a szöveg minden olyan helye közül, ahol w áll, kiválaszt egyet, mindegyiket ugyanakkora eséllyel. Leírja az ott következő jelet. Shannon ugyanezt tette a könyvvel.",
+        "ring": "Ehhez a szöveg gyűrűvé záródik: a vége után az eleje jön. Így minden helyről van tovább. Hosszú távon a memória és a következő betű minden sora olyan gyakran fordul elő, mint magában a szövegben.",
+        "same": "Ha elmozdítja a csúszkát, a kocka ugyanazokkal a véletlen számokkal írja újra a lapot. Az „Új sorsolás” másokat vesz.",
+        "left_out": "Kimaradtak az írásjelek, a néhány betűn túli nyelvtan és minden jelentés. Hogy 20 egymás utáni jel számít másoltnak, ennek az oldalnak a választása; más határral a görbe eltolódik."
+      },
+      "symbols": {
+        "pxw": "annak esélye, hogy w után x jön",
+        "nwx": "hányszor jön x a szövegben w után",
+        "nw": "hányszor áll w a szövegben",
+        "F": "amennyit egy jel átlagosan nyitva hagy",
+        "pwx": "a szöveg helyeinek része, ahol w áll és x követi",
+        "s": "az ugyanennyit nyitva hagyó szabályos kocka lapjainak száma",
+        "M": "a lehetséges sorok száma",
+        "A": "a különböző jelek száma",
+        "m": "a sor hossza",
+        "j": "a kiválasztott hely sorszáma, 0-tól számolva",
+        "u": "véletlen szám 0-tól 1 alatt"
+      }
+    },
+    "checks": {
+      "cases": {
+        "babble": {
+          "even": {
+            "title": "Egy 27 lapú kocka",
+            "setting": "Angol mesék, minden jel egyformán.",
+            "reads": "26 betű és a szóköz 27 jel. Ha mind egyformán valószínű, mindegyik log₂ 27 = 4,755 bitet hagy nyitva; Shannon táblázatában 4,76 áll.",
+            "why": "Az ábécét ellenőrzi: Shannon mind a 27 jele előfordul a mesékben."
+          },
+          "letters": {
+            "title": "Gyakori és ritka betűk",
+            "setting": "Angol mesék, egy betű sem visszafelé.",
+            "reads": "Minden jel annyiszor számít, ahányszor előfordul. Shannon a szóközzel vett angolra 4,03 bitet kapott, a négy mese 4,01-et ad.",
+            "why": "A gyakoriságokat ellenőrzi: négy mese majdnem úgy osztja el a betűket, mint Shannon táblázata."
+          },
+          "pairs": {
+            "title": "Egy betű visszafelé",
+            "setting": "Angol mesék, egy betű visszafelé.",
+            "reads": "Ha az előző betű ismert, Shannonnál 3,32 bit marad nyitva. A mesék valamivel kevesebbet hagynak nyitva, 3,12-t.",
+            "why": "A párokat ellenőrzi. Az eltérés nagyobb, mint az egyes betűknél, mert a négy mese rövid szöveg, kis szókinccsel."
+          },
+          "e": {
+            "title": "Milyen gyakran jön ki az e",
+            "setting": "Angol mesék, egy betű sem visszafelé.",
+            "reads": "Shannon 0,12 eséllyel sorsolta az E-t, ez az aránya az angolban. A mesékben a betűk 13,3 %-a e, a szóközök nélkül számolva.",
+            "why": "A leggyakoribb betűt veti össze azzal a számmal, amellyel maga Shannon sorsolt."
+          },
+          "abra": {
+            "title": "Abrakadabra kézzel",
+            "setting": "Egy szó, egy betű visszafelé.",
+            "reads": "Csak az a után van választás: kétszer b, egyszer-egyszer k, d és a szóköz. Az a 12 helyből 5 helyen áll. Ez együtt 0,80 bit.",
+            "why": "A számlálást ellenőrzi egy olyan szövegen, amelyet egy pillantással át lehet tekinteni.",
+            "step": "A forrás az előző betű szerinti sorsolást írja le. A szó és a számítás ezé az oldalé: az a után az esélyek ⅖, ⅕, ⅕ és ⅕, a többi hét helyen nincs választás."
+          },
+          "fork": {
+            "title": "Egyetlen elágazás",
+            "setting": "Egy szó, két betű visszafelé.",
+            "reads": "Két megelőző betű csak „ra” után hagy választást: k vagy a szóköz, egyszer-egyszer. Ez 12 helyből 2 helyet érint, egyenként egy bittel, átlagosan egyhatod bit.",
+            "why": "Azt ellenőrzi, hogy több memória kevesebbet hagy nyitva. Öt betűtől már semmi sem marad nyitva, és a kocka csak másol.",
+            "step": "A forrás a két előző betű szerinti sorsolást írja le. A szó és a számítás ezé az oldalé."
+          }
+        }
+      },
+      "symbols": {
+        "babble_F": "amennyit egy jel átlagosan nyitva hagy; az alsó szám eggyel nagyobb a megelőző betűk számánál",
+        "babble_p": "az x jel aránya a szövegben",
+        "babble_pwx": "a helyek része, ahol w áll és x követi",
+        "babble_pxw": "annak esélye, hogy w után x jön",
+        "babble_q": "az e aránya a betűk között",
+        "babble_ne": "az e betűk száma a szövegben",
+        "babble_n": "a szöveg betűinek száma, szóközök nélkül"
+      }
+    }
+  }
+}

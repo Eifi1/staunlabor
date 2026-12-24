@@ -1,0 +1,185 @@
+{
+  "experiments": {
+    "vortex": {
+      "at": {
+        "tank": "Egy lapos kádban víz áramlik, és keresztben egy kerek rúd áll benne. Finom csíkok a vízben mutatják, hogyan áramlik a rúd körül és mögötte tovább.",
+        "rod": "Lassan a víz újra összezárul a rúd mögött. Kicsit gyorsabban két, egymással ellentétesen forgó örvény áll meg ott. Még gyorsabban felváltva balra és jobbra leválnak, és két eltolt sorban úsznak tova: ez az örvénysor.",
+        "why": "Hogy milyen gyakran válik le egy örvény, szinte csak a sebességtől és a rúd vastagságától függ. Ugyanezek az örvények szólaltatják meg a drótokat a szélben, és rajzolódnak ki a felhőkben a szigetek mögött."
+      },
+      "view": {
+        "speed": "U = {{u}} cm/s",
+        "rod": "D = {{d}} cm",
+        "label_attached": "A kád felülről, Re = {{re}}: a víz összezárul a rúd mögött.",
+        "label_eddies": "A kád felülről, Re = {{re}}: a rúd mögött két álló örvény, {{length}} cm hosszú.",
+        "label_stable": "A kád felülről, Re = {{re}}: örvények válnak le felváltva, és két sorban úsznak tova.",
+        "label_transition": "A kád felülről, Re = {{re}}: örvények válnak le felváltva, és két sorban úsznak tova.",
+        "label_irregular": "A kád felülről, Re = {{re}}: örvények válnak le felváltva, és két sorban úsznak tova."
+      },
+      "play": {
+        "title": "A rúd az áramlásban",
+        "hint": "Állítsa be az áramlást és a rúd vastagságát, vagy vegyen olajat víz helyett. Számolja meg az egyik oldalon elúszó örvényeket, és olvassa le mellettük az időt; az „Újraszámolás” elölről kezdi. A „Küszöbre” gomb az áramlást pontosan oda állítja, ahol az első örvények leválnak.",
+        "to_onset": "Küszöbre",
+        "count_again": "Újraszámolás",
+        "liquid": "Folyadék",
+        "liquids": {
+          "water": "Víz",
+          "oil": "Napraforgóolaj"
+        },
+        "liquid_in": {
+          "water": "vízben",
+          "oil": "napraforgóolajban"
+        },
+        "speed": "Áramlás",
+        "speed_hint": "A jel azt mutatja, milyen sebességtől válnak le örvények erről a rúdról ebben a folyadékban: Re = 47-nél.",
+        "diameter": "A rúd vastagsága",
+        "diameter_hint": "Az oldal 2 cm-rel kezd (a jel).",
+        "caption": "A kád felülről, a víz balról áramlik. A rúd mögött az álló örvények vagy az örvénysor, a két oldal örvényei két színnel, minden spirál a maga örvényének forgásirányában. Rúdvastagságokban rajzolva: a vékony rúd ugyanolyan nagynak látszik, mint a vastag.",
+        "status": {
+          "attached": "Re = {{re}}: a víz összezárul a rúd mögött; álló örvények csak Re = {{separation}}-tól keletkeznek.",
+          "eddies": "Re = {{re}}: a rúd mögött két, ellentétesen forgó örvény áll, {{length}} rúdvastagság hosszú. Leválásuk {{liquid}} {{onset}} cm/s-tól kezdődne.",
+          "stable": "Re = {{re}}: az örvények felváltva válnak le mindkét oldalon, és két sorban úsznak tova, simán és szabályosan (Roshko stabil tartománya).",
+          "transition": "Re = {{re}}: az örvények felváltva válnak le; Re = 150 és 300 között a sor nyugtalanná válik (Roshko átmeneti tartománya).",
+          "irregular": "Re = {{re}}: az örvények felváltva válnak le, magukban már turbulensek; a sor megmarad (Roshko szabálytalan tartománya)."
+        }
+      },
+      "figures": {
+        "re": "Reynolds-szám Re",
+        "above": "Örvények fent",
+        "below": "Örvények lent",
+        "since": "Számolás ideje",
+        "eddies": "Az örvények hossza",
+        "street": "A sor sebessége",
+        "f": "Leválási frekvencia f",
+        "period": "Periódus",
+        "st": "Strouhal-szám St",
+        "lambda": "Távolság egy sorban λ",
+        "h": "A sorok távolsága h",
+        "gamma": "Cirkuláció Γ"
+      },
+      "answer": {
+        "sheds": "Mindkét oldalról másodpercenként {{f}}-szer válik le egy örvény, {{period}} s-onként; a két oldalt együtt számolva {{half}} s-onként egy. A Strouhal-szám {{st}}: f = St·U/D.",
+        "none": "Itt semmi sem válik le: az áramlásnak {{liquid}} legalább {{onset}} cm/s-mal kellene a rúd mellett elhaladnia."
+      },
+      "chart": {
+        "roshko": "Roshko (az oldal)",
+        "quoted": "a legtöbbet idézett képlet",
+        "strouhal": "Strouhal-szám St",
+        "reynolds": "Reynolds-szám Re",
+        "here": "az Ön rúdja",
+        "caption": "A Strouhal-szám a Reynolds-szám függvényében: Roshko egyenesei, 150 és 300 között egyenessel összekötve, és szaggatottan a legtöbbet idézett képlet. Re = 47 alatt semmi sem válik le."
+      },
+      "model": {
+        "intro": "Ami a rúd mögött történik, egyetlen számon múlik, a Reynolds-számon: sebesség szorozva a vastagsággal, osztva a folyadék viszkozitásával. A 20 °C-os víz 1,00 mm²/s, a finomítatlan, 25 °C-os napraforgóolaj 53,5 mm²/s, 53-szor annyi: ugyanannak a rúdnak ugyanabban az áramlásban olajban 53-szor kisebb a Reynolds-száma.",
+        "reynolds": "A Reynolds-szám az áramlás sebessége szorozva a rúd átmérőjével, osztva a kinematikai viszkozitással; ez a dinamikai viszkozitás osztva a sűrűséggel.",
+        "eddies_intro": "Re = 6,29 alatt az áramlás a rúd mögött újra összezárul (Sen, Mittal és Biswas 2009). Fölötte leválik a rúdról, és mögötte két, egymással szemben forgó örvény áll meg. Hosszuk Re-vel arányosan nő; az oldal arra az egyenesre teszi, amely onnan Re = 40-nél 2,28 rúdvastagságon halad át, Linnick és Fasel számítása szerint.",
+        "eddies": "Az álló örvények hossza, a rúd hátoldalától mérve, egyenletesen nő a Reynolds-számmal, amíg Re_c = 47-nél le nem válnak: Re = 20-nál 0,93 rúdvastagság, ahogy Coutanceau és Bouard mérte, közvetlenül a küszöb előtt 2,75.",
+        "street_intro": "Re ≈ 47-től az örvények már nem állnak meg (Jackson 1987; Provansal, Mathis és Boyer 1987): felváltva leválnak, előbb az egyik, aztán a másik oldalon, és elúsznak. Hogy milyen gyakran, azt a Strouhal-szám mondja meg.",
+        "strouhal": "Mindkét oldal másodpercenként f örvényt választ le: a Strouhal-szám szorozva a sebesség és a vastagság hányadosával. Ha St állandó volna, kétszer gyorsabb áramlás kétszer olyan gyakran, kétszer vastagabb rúd feleannyiszor választana le.",
+        "roshko": "Roshko egyenesei (NACA Report 1191, 1954), szélcsatornában drótok mögött végzett mérésekből: a stabil tartományban Re = 150-ig St gyorsan nő, a szabálytalanban 300-tól alig. A kettő között Roshko „instabilnak” nevezi a Strouhal-számot; az oldal itt egyenessel köti össze a két egyenesét. Ez 0,116-ot ad a küszöbnél, 0,182-t 150-nél, 0,203-at 300-nál és 0,212-t 10 000-nél, ahol mérései véget érnek, és az oldal is.",
+        "karman_intro": "A két oldal örvényei ellentétesen forognak. Von Kármán 1911-ben megmutatta, hogy két sor ilyen pontörvény csak akkor stabil, ha fél távolsággal el vannak tolva, és távolságaik meghatározott arányban állnak. Az ilyen örvénysor lemarad a vízhez képest.",
+        "karman": "A sorok h távolságra vannak egymástól, egy sor örvényei λ-ra; a sor csak h/λ = 0,281-nél stabil (Lamb, 156. §). Ekkor V = Γ/(2√2·λ) sebességgel marad le a vízhez képest, Γ egy örvény cirkulációja.",
+        "page_street": "Kim és Wu kerek rudak mögött azt mérték, hogy a sor az áramlás 0,81-szeresével halad el a rúd mellett, szinte minden Reynolds-számnál ugyanúgy. Egy sor örvényei ekkor λ = u_s/f távolságra vannak, és Kármán sorának Γ = 2√2·λ·(U − u_s) cirkuláció kell, hogy ennyit lemaradjon (levezetett).",
+        "numbers": "Kezdetben egy 2 cm vastag rúd 5 cm/s-os vízben: Re = 997, St = 0,209, f = 0,523 Hz. Mindkét oldalról 1,91 s-onként válik le egy örvény; a két oldalt együtt számolva 0,96 s-onként egy. A sor 4,05 cm/s-mal úszik tova, egy sor örvényei 7,74 cm-re (3,87 rúdvastagságra) vannak egymástól, a sorok 2,17 cm-re; minden örvény 20,8 cm²/s-mal forog. Ugyanez a rúd vízben 2,36 mm/s-tól választ le örvényeket, olajban csak 12,57 cm/s-tól; olajban 5 cm/s-nál (Re = 18,7) két 0,84 rúdvastagság hosszú örvény áll mögötte, 20 cm/s-nál (Re = 74,8) pedig másodpercenként 1,52-szer választ le."
+      },
+      "computed": {
+        "system": "Minden zárt alakban számolódik, időlépések nélkül: a Reynolds-szám, a tartomány, az álló örvények hossza, Roshko Strouhal-száma és a sor méretei. Csak a leválás fázisa mozog. Ez a kezdet óta eltelt periódusokat számolja, és minden képkockán f-szer az eltelt idővel nő, így új sebességnél a sor ott folytatódik, ahol éppen van.",
+        "phase": "A k-adik örvény a k/2 fázisnál válik le, páros k a felső oldalon, páratlan lent, x₀ = 1,5 rúdvastagságnyira a rúd közepe mögött, és periódusonként λ-val halad tovább; a sorok h távolságra vannak.",
+        "count": "A számolás azokat az örvényeket veszi, amelyek az „Újraszámolás” óta elhagyták a leválás helyét: fent minden egész periódusnál, lent fél periódussal később. Öt felső örvény után az oldal magától megmutatja a frekvenciát.",
+        "left_out": "Kihagyva, és kimondva: hogyan alakulnak ki az örvények, a rúd közvetlen mögötti tartomány és hossza (a rajz 1,5 rúdvastagsága a saját választása); hogy a sorok lefelé szélesednek és az örvények szétesnek (Roshko: Kármán aránya csak a rúd közelében érvényes); az örvények belsejében lévő turbulencia Re ≈ 300 fölött; a ferde és háromdimenziós leválás nagyjából 180 és 260 között; a kád falai és feneke; az ellenállás zuhanása jóval 10 000 fölött."
+      },
+      "sweet": {
+        "trick": "A Strouhal-szám alig változik: Re = 300 és 10 000 között 0,203 és 0,212 közt marad. Ezért a rúd mindig akkor választ le egy örvénypárt, amikor a víz alig kevesebb mint öt rúdvastagságnyit áramlott el mellette (Re = 1000-nél 4,78), bármilyen gyors és bármilyen vastag. Kétszer gyorsabb áramlás valamivel több mint kétszer olyan gyakran választ le.",
+        "numbers": "Csak a küszöb közelében függ erősebben a viszkozitástól: Re = 47-nél 0,116, 150-nél 0,182. Mivel a frekvencia ilyen hűen követi a sebességet, áramlást lehet mérni vele, ahogy maga Roshko tette, és ahogy ma az örvényes áramlásmérők teszik.",
+        "quoted": "A legtöbbet idézett képlet, St = 0,198·(1 − 19,7/Re), kezdetben 0,194-et ad; Roshko egyenese, amellyel az oldal számol, 7,8 %-kal magasabban van. Ennyire térnek el a források: hengeres testekre a német Wikipédia 0,18 és 0,22 közötti értéket ad."
+      },
+      "symbols": {
+        "Re": "Reynolds-szám",
+        "U": "az áramlás sebessége",
+        "D": "a rúd átmérője",
+        "nu": "kinematikai viszkozitás",
+        "mu": "dinamikai viszkozitás",
+        "rho": "a folyadék sűrűsége",
+        "L": "az álló örvények hossza",
+        "Res": "Reynolds-szám, amelytől az áramlás leválik a rúdról",
+        "Rec": "Reynolds-szám, amelytől az örvények leválnak",
+        "f": "örvények másodpercenként egy oldalon",
+        "St": "Strouhal-szám",
+        "h": "a két sor távolsága",
+        "lambda": "az örvények távolsága egy sorban",
+        "V": "sebesség, amellyel a sor lemarad a vízhez képest",
+        "Gamma": "egy örvény cirkulációja",
+        "us": "sebesség, amellyel a sor elhalad a rúd mellett",
+        "c": "az áramlás hányada, amellyel a sor halad",
+        "phi": "fázis: a leválás periódusai a kezdet óta",
+        "k": "egy örvény sorszáma",
+        "xy": "a k-adik örvény helye a rúd közepétől",
+        "x0": "a hely, ahol egy örvény leválik"
+      }
+    },
+    "checks": {
+      "cases": {
+        "vortex": {
+          "onset": {
+            "title": "Re = 47-től: olajban 12,568 cm/s-tól",
+            "setting": "Napraforgóolaj, a rúd 2 cm vastag, az áramlás pontosan a küszöbön.",
+            "reads": "A Reynolds-szám Re = U·L/ν, ahol ν = μ/ρ. Kör keresztmetszetű henger nyomában, ha a vonatkoztatási hossz az átmérő (d), az alsó határ, amelytől örvények válnak le, Re ≈ 47. Finomítatlan napraforgóolaj 25 °C-on: sűrűség 918,8 kg/m³, viszkozitás 0,04914 kg/(m·s).",
+            "why": "Azt ellenőrzi, hol indítja az oldal az örvényeket. Kézzel: ν = 0,04914/918,8 = 5,3483·10⁻⁵ m²/s, U = 47 · ν/0,02 m = 0,12568 m/s."
+          },
+          "eddies": {
+            "title": "Az álló örvények Re = 20-nál: 0,93 rúdvastagság",
+            "setting": "Napraforgóolaj, a rúd 2 cm vastag, az áramlás olyan gyors, hogy Re = 20.",
+            "reads": "Sen, Mittal és Biswas szerint a leválás Re_s = 6,29-tól kezdődik; a buborék hossza Re-vel arányosan nő. Feldman és Gulberg táblázata: Re = 20-nál l/d = 0,93 mért (Coutanceau és Bouard) és 0,93–0,95 számított; Re = 40-nél 2,13–2,35, Linnick és Fasel 2,28.",
+            "why": "Az oldal egyenesét olyan pontban ellenőrzi, amelyen nem fektették át. Re_s = 6,29-tól Re = 40-nél 2,28-on át halad, és Re = 20-nál 2,28 · 13,71/33,71 = 0,927-et ad, 0,3 %-kal a mérés alatt. Megengedett 3 %: ennyire szóródik a táblázat öt értéke Re = 20-nál, plusz a mérés utolsó jegye."
+          },
+          "stable": {
+            "title": "Roshko stabil tartománya: olajban 1,52 Hz",
+            "setting": "Napraforgóolaj, a rúd 2 cm vastag, az áramlás 20 cm/s: Re = 74,8.",
+            "reads": "Roshko a leválási frekvenciát n₁ (a henger egyik oldaláról) Strouhal-számként S = n₁d/U₀ vagy F = n₁d²/ν alakban írja. A stabil tartományban, 50 < R < 150, az F = 0,212·R − 4,5 egyenes illeszkedik, ennek megfelelően S = 0,212·(1 − 21,2/R).",
+            "why": "Az oldal Strouhal-számát Roshko másik alakjában ellenőrzi. Kézzel: R = 0,2 · 0,02/5,3483·10⁻⁵ = 74,79, F = 0,212 · 74,79 − 4,5 = 11,356, f = 11,356 · ν/d² = 1,5183 Hz; az oldal 1,5191 Hz-et számol. Megengedett 10⁻³: Roshko kerekített, 0,212 · 21,2 = 4,494 és nem 4,5."
+          },
+          "question": {
+            "title": "Az oldal kérdése: 0,523 Hz",
+            "setting": "Víz, a rúd 2 cm vastag, az áramlás 5 cm/s, ahogy az oldal kezdődik.",
+            "reads": "Roshko szabálytalan tartománya, 300 < R < 2000: F = 0,212·R − 2,7, ennek megfelelően S = 0,212·(1 − 12,7/R); R = 10 000-ig meghosszabbítva legfeljebb 4 %-kal tér el legjobb egyenesétől. Víz 20 °C-on: 1,0016 mPa·s és 0,9982071 g/cm³.",
+            "why": "Az oldal kérdésére adott választ ellenőrzi. Kézzel: ν = 1,0016·10⁻³/998,2071 = 1,0034·10⁻⁶ m²/s, R = 996,6, F = 0,212 · 996,6 − 2,7 = 208,58, f = 208,58 · ν/d² = 0,5232 Hz: mindkét oldalon 1,91 s-onként egy örvény. Megengedett 10⁻³, mint fent (0,212 · 12,7 = 2,692 és nem 2,7)."
+          },
+          "spread": {
+            "title": "A legtöbbet idézett képlet: 0,194, az oldal 0,209",
+            "setting": "Ahogy az oldal kezdődik: víz, a rúd 2 cm vastag, 5 cm/s, Re = 997.",
+            "reads": "Ez a képlet általában 250 < Re_d < 200 000 között érvényes: St = 0,198·(1 − 19,7/Re_d), ahol St = f·d/U. A német Wikipédia: hengeres testekre a Reynolds-számok széles tartományában Sr = 0,18–0,22.",
+            "why": "Megmutatja, mennyire térnek el a források. Kézzel: 0,198 · (1 − 19,7/996,6) = 0,1941; Roshko egyenese, amellyel az oldal számol, 0,2093-at ad, 7,8 %-kal többet. Megengedett 10 %, maguknak a forrásoknak a szórása: 0,18 és 0,22 között, egytized 0,2 mindkét oldalán."
+          },
+          "circulation": {
+            "title": "Egy örvény cirkulációja: 20,8 cm²/s",
+            "setting": "Ahogy az oldal kezdődik: víz, a rúd 2 cm vastag, 5 cm/s.",
+            "reads": "Kim és Wu: az örvénysor v_st = c·U sebességgel halad, kerek rudakra c ≈ 0,81, frekvenciája f = v_st/λ. Kármán pontörvény-modellje szerint v_st/U = 1 − (κ/2Uλ)·tanh(πh/λ). Lamb: az eltolt kettős sor csak b/a = 0,281-nél stabil.",
+            "why": "Az oldal által megadott örvényerősséget ellenőrzi. Kézzel, f = 0,52323 Hz-cel: λ = 0,81 · 5/0,52323 = 7,740 cm, κ = 2 · 5 · 7,740 · 0,19/tanh(0,281π) = 20,78 cm²/s; az oldal 20,80 cm²/s-ot számol. Megengedett 2·10⁻³: Lamb 0,281-e három jegyre kerekített, tanh(0,281π) = 0,70781, nem 1/√2 = 0,70711.",
+            "step": "A források Kármán sorának sebességét adják; az oldal ezt a cirkulációra oldja meg. A stabil távolságnál tanh(πh/λ) = 1/√2, így κ = 2√2·λ·(U − v_st)."
+          }
+        }
+      },
+      "symbols": {
+        "vortex_Uc": "a leglassabb áramlás, amelyben a rúd örvényeket választ le",
+        "vortex_Rec": "Reynolds-szám a küszöbön",
+        "vortex_nu": "kinematikai viszkozitás",
+        "vortex_D": "a rúd átmérője",
+        "vortex_mu": "dinamikai viszkozitás",
+        "vortex_rho": "sűrűség",
+        "vortex_L": "az álló örvények hossza",
+        "vortex_Re": "Reynolds-szám",
+        "vortex_Res": "Reynolds-szám, amelytől az áramlás leválik",
+        "vortex_f": "egy oldal leválási frekvenciája",
+        "vortex_F": "Roshko dimenziótlan frekvenciája",
+        "vortex_R": "Reynolds-szám (Roshko jelölése)",
+        "vortex_U": "az áramlás sebessége",
+        "vortex_d": "a rúd átmérője",
+        "vortex_St": "Strouhal-szám",
+        "vortex_vst": "sebesség, amellyel az örvénysor elhalad a rúd mellett",
+        "vortex_kappa": "egy örvény cirkulációja",
+        "vortex_lambda": "az örvények távolsága egy sorban",
+        "vortex_h": "a sorok távolsága",
+        "vortex_c": "az áramlás hányada, amellyel a sor halad"
+      }
+    }
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "experiments": {
+    "photometer": {
+      "at": {
+        "bench": "Sobre un riel, dos lámparas se miran de frente. Entre ellas hay un papel blanco con una mancha de grasa, que se desliza por el riel y se puede mirar desde ambos lados.",
+        "spot": "Si el papel está más cerca de una lámpara, la mancha se ve: más oscura que el papel del lado de esa lámpara, más clara del otro. Deslícelo hasta que desaparezca. Allí llega la misma luz de ambas lámparas, y las distancias dicen cuán intensas son.",
+        "disc": "Delante de la lámpara izquierda se puede poner a girar un disco con sectores abiertos. Atenúa esa lámpara, y la mancha vuelve a aparecer. Con una mancha así se comparaban lámparas con velas en el siglo XIX."
+      },
+      "view_scene": "El papel visto desde la izquierda y desde la derecha, y el banco con las dos lámparas y el papel",
+      "view_chart": "Cuánto destaca la mancha vista desde la izquierda y desde la derecha, según dónde esté el papel en el banco",
+      "view_trick": "Cuán claros se ven el papel y la mancha desde un lado, frente a la razón entre la luz de delante y la de detrás",
+      "scene": {
+        "left_view": "Desde la izquierda",
+        "right_view": "Desde la derecha",
+        "darker": "{{n}} % más oscura",
+        "brighter": "{{n}} % más clara",
+        "gone": "invisible"
+      },
+      "chart": {
+        "caption": "Cuánto destaca la mancha, vista desde la izquierda (continua) y desde la derecha (discontinua), según dónde esté el papel en el banco, en escala logarítmica. En horizontal discontinua, el umbral del ojo: por debajo la mancha no se ve. Sombreado, el tramo donde no se ve desde ningún lado; la línea vertical, su papel.",
+        "threshold": "umbral del ojo",
+        "left": "desde la izquierda",
+        "right": "desde la derecha",
+        "axis_x": "lugar del papel en el banco",
+        "axis_c": "contraste de la mancha"
+      },
+      "trick": {
+        "caption": "Cuán claros se ven el papel y la mancha desde un lado, frente a la razón entre la luz de delante y la de detrás, ambas en escala logarítmica: el papel devuelve más, la mancha deja pasar más. Discontinua, la misma luz de ambos lados, donde las curvas se cruzan.",
+        "paper": "papel",
+        "spot": "mancha",
+        "equal": "misma luz",
+        "behind": "más luz de detrás",
+        "behind_seen": "mancha más clara",
+        "front": "más luz de delante",
+        "front_seen": "mancha más oscura",
+        "axis_ratio": "luz de delante : de detrás",
+        "axis_b": "claridad"
+      },
+      "play": {
+        "title": "Deslizar y comparar",
+        "hint": "Deslice el papel hasta que la mancha desaparezca desde ambos lados, y elija las lámparas. El disco atenúa la lámpara izquierda. «Equilibrar» pone el papel donde llega la misma luz de ambos lados.",
+        "balance": "Equilibrar",
+        "disc": "Disco ante la lámpara izquierda",
+        "discs": {
+          "none": "ninguno",
+          "half": "½ abierto",
+          "quarter": "¼ abierto"
+        },
+        "left": "Lámpara izquierda",
+        "right": "Lámpara derecha",
+        "lamps": {
+          "candle": "vela, 1 cd",
+          "hefner": "lámpara Hefner, 0,92 cd",
+          "bulb25": "bombilla de 25 W, 15,9 cd",
+          "bulb40": "bombilla de 40 W, 35,8 cd",
+          "bulb60": "bombilla de 60 W, 63,7 cd"
+        },
+        "position": "Distancia a la lámpara izquierda",
+        "position_hint": "Dónde está el papel en el banco, que mide 1,2 m de lámpara a lámpara. La marca: el centro.",
+        "grease": "Dispersión en la mancha",
+        "grease_hint": "Cuánto de la dispersión del papel deja la grasa en la mancha: cuanto menos, más clara la mancha. La marca: una quinta parte, como supone la página.",
+        "threshold": "Umbral del ojo",
+        "threshold_hint": "El menor contraste que el ojo aún ve. Las marcas: 0,27 % para el mejor ojo en el laboratorio, 1 % como en esta página, y 2 %.",
+        "caption": "Arriba, el papel visto desde la izquierda y desde la derecha, la mancha tanto más oscura o más clara como calcula la página; abajo, el banco de lado, con las dos lámparas, el papel y sus distancias. En color sobre el riel, el tramo donde la mancha no se ve desde ningún lado.",
+        "status": {
+          "gone": "La mancha ha desaparecido desde ambos lados. Según las distancias, la lámpara derecha brilla {{found}} veces más que la izquierda; en realidad, {{true}} veces.",
+          "gone_disc": "La mancha ha desaparecido desde ambos lados. Según las distancias y el disco, la lámpara derecha brilla {{found}} veces más que la izquierda; en realidad, {{true}} veces.",
+          "more_left": "Desde la izquierda llega {{n}} veces más luz que desde la derecha.",
+          "more_right": "Desde la derecha llega {{n}} veces más luz que desde la izquierda.",
+          "left_darker": "Desde la izquierda la mancha se ve un {{n}} % más oscura que el papel.",
+          "left_brighter": "Desde la izquierda la mancha se ve un {{n}} % más clara que el papel.",
+          "left_gone": "Desde la izquierda no se ve.",
+          "right_darker": "Desde la derecha se ve un {{n}} % más oscura.",
+          "right_brighter": "Desde la derecha se ve un {{n}} % más clara.",
+          "right_gone": "Desde la derecha no se ve."
+        },
+        "left_lx_tile": "Luz desde la izquierda",
+        "right_lx_tile": "Luz desde la derecha",
+        "c_left_tile": "Mancha desde la izquierda",
+        "c_right_tile": "Mancha desde la derecha",
+        "stretch_tile": "Invisible en",
+        "error_tile": "Lectura a ±",
+        "never": "nunca se ve",
+        "found_tile": "Derecha : izquierda, leída",
+        "true_tile": "Derecha : izquierda, real"
+      },
+      "model": {
+        "intro": "La página calcula cuán claros se ven el papel y la mancha desde cada lado, y dónde el ojo ya no ve la diferencia. Tres pasos: la luz de las lámparas sobre el papel, lo que el papel y la mancha devuelven y dejan pasar, y la menor diferencia que el ojo nota.",
+        "light_intro": "Una lámpara pequeña frente a su distancia ilumina una hoja que la mira con su intensidad dividida por el cuadrado de la distancia (Wikipedia, «Candela»). El disco ante la lámpara izquierda deja pasar la luz solo parte del tiempo; si gira bastante rápido, el ojo ve la media. Es la ley de Talbot: el brillo baja en la razón t/(t + t′) (Encyclopædia Britannica, 1911).",
+        "light": "La iluminancia desde la izquierda es la parte abierta del disco por la intensidad de la lámpara izquierda dividida por el cuadrado de su distancia; la de la derecha, la intensidad de la lámpara derecha dividida por el cuadrado del resto del camino.",
+        "light_numbers": "En el banco de esta página hay dos bombillas de 25 W a 1,2 m. Cada una da al menos 200 lm (Wikipedia, «Lumen»), por igual en todas las direcciones 15,9 cd; una vela tiene cerca de 1 cd, una lámpara Hefner 0,92 cd. Con el papel a 40 cm de la lámpara izquierda llegan 99,5 lx desde la izquierda y 24,9 lx desde la derecha, cuatro veces menos.",
+        "sheet_intro": "El papel es un fieltro de fibras de celulosa y aire. La luz se dispersa donde pasa de unas al otro, porque sus índices de refracción son distintos (Hubbe y colegas, 2008). La grasa, de índice cercano al de las fibras, llena el aire entre ellas: la mancha dispersa menos. La página toma una hoja como la capa de Kubelka y Munk, que dispersa con S y absorbe con K, ambas por masa, y pesa W por área.",
+        "sheet": "Lo que una hoja devuelve (R) y lo que deja pasar (T), sin nada detrás, depende solo de su dispersión S·W y su absorción K·W. Sin absorción, R = S·W/(S·W + 1), y el resto pasa.",
+        "sheet_numbers": "El papel pesa 80 g/m² como el papel de oficina (Wikipedia), dispersa 300 cm²/g y absorbe 3 cm²/g, dentro de los valores de la pasta kraft blanqueada de frondosas (Hubbe y colegas). Devuelve el 69,3 % y deja pasar el 28,3 %. En la mancha, la grasa deja una quinta parte de la dispersión, una suposición, pues ninguna fuente midió una mancha de grasa: devuelve el 31,7 % y deja pasar el 65,9 %. Ambos absorben del 2,3 al 2,4 %.",
+        "seen_intro": "Papel y mancha son mates. Cada uno se ve desde un lado tan claro como la luz que envía a ese lado: lo que devuelve de la lámpara de ese lado y lo que deja pasar de la otra. Cuánto destaca la mancha lo mide su contraste de Weber, la diferencia dividida por la claridad del papel (Wikipedia, «Weber–Fechner law»).",
+        "seen": "Vista desde la izquierda, el contraste es la claridad de la mancha dividida por la del papel, menos uno. Solo cuenta cuántas veces más luz llega de la izquierda, ρ; desde la derecha vale lo mismo con 1/ρ.",
+        "null": "El contraste es nulo donde la mancha gana en luz que deja pasar lo que pierde en luz devuelta. Si la mancha absorbe tanto como el papel, eso ocurre justo con la misma luz de ambos lados.",
+        "null_numbers": "Con más luz de delante la mancha se ve más oscura, con más de detrás más clara: iluminada solo por detrás, un 133 % más clara; solo por delante, un 54 % más oscura. Como la mancha absorbe un 0,018 % más que el papel, desaparece vista desde la izquierda y desde la derecha en dos lugares, a 0,14 mm uno de otro en el banco de esta página. Con la misma luz, ambos lados se ven exactamente iguales, absorba lo que absorba el papel: por eso se daba la vuelta a la pantalla y se tomaba el punto medio de los dos lugares (Encyclopædia Britannica, 1911), o dos espejos mostraban ambos lados a la vez.",
+        "eye_intro": "El ojo deja de ver la mancha cuando su contraste queda bajo un umbral. Para la claridad es del 1 al 2 % con una claridad media (Wikipedia en alemán, «Weber-Fechner-Gesetz»); la página toma el 1 %. En los ensayos de laboratorio de Blackwell y Taylor, ojos entrenados veían un disco grande a la luz del día ya desde el 0,272 % (según Crumey, 2014).",
+        "eye": "La mancha no se ve desde ningún lado mientras ambos contrastes queden bajo c. Como el contraste es un cociente de dos rectas en ρ, C = ±c da los límites ρ± en forma cerrada; desde la derecha vale lo mismo con 1/ρ.",
+        "eye_numbers": "En el banco de esta página la mancha no se ve de 596,1 a 603,9 mm, en 7,7 mm alrededor del centro. Quien lea en cualquier punto de ahí tiene la razón de las lámparas con una precisión de −2,5 a +2,6 %. Con un umbral del 2 % son 15,6 mm y cerca del 5 %, con el 0,272 % solo 2,0 mm y 0,66 %.",
+        "read": "Las distancias dan la razón de las lámparas: la parte abierta del disco por el cuadrado de la razón de las distancias. Leída en un lugar donde la luz está en la razón ρ, se equivoca en el factor ρ."
+      },
+      "computed": {
+        "system": "Aquí nada cambia con el tiempo: la página calcula fórmulas cerradas, en el navegador las mismas que en el motor. A cada razón de luz ρ le corresponde exactamente un lugar del banco, porque la luz de la izquierda disminuye con la distancia y la de la derecha aumenta.",
+        "place": "El lugar donde la luz de la izquierda es ρ veces la de la derecha: la longitud del banco dividida por uno más la raíz de ρ por la razón de las lámparas dividida por la parte abierta del disco. Así el centro, los dos ceros y los extremos del tramo invisible se vuelven lugares del riel.",
+        "numbers": "Medio abierto, el disco lleva el centro a 49,7 cm; abierto un cuarto, a 40,0 cm. Una vela y una bombilla de 25 W dan la misma luz a 24,05 cm, una vela y una de 60 W a 13,4 cm; el tramo invisible se reduce a 4,9 y 3,0 mm, su precisión en porcentaje sigue igual. Una bombilla de 60 W da cuatro veces la luz de una de 25 W: el equilibrio está a 40,0 cm. Si la grasa deja la mitad de la dispersión, el tramo mide 18,5 mm.",
+        "left_out": "Se deja fuera: que las lámparas tienen tamaño y no brillan igual en todas las direcciones (Encyclopædia Britannica, 1911); lámparas de distinto color, que el ojo no puede igualar solo por la claridad (Wikipedia en alemán: fiable solo si ambas fuentes tienen más o menos el mismo color); la luz de las paredes de la sala; el brillo del papel y dos caras distintas; que el umbral del ojo crece mucho con poca luz; que un parpadeo fuerte parece más claro que la media de Talbot (Grünbaum, 1898); y que la capa de Kubelka y Munk está pensada para hojas que dejan pasar poca luz (Hubbe y colegas), a diferencia de la mancha."
+      },
+      "sweet": {
+        "trick": "Cada punto del papel se ve con la luz de ambas lámparas: la devuelta de su propio lado y la que deja pasar del otro. El papel devuelve más, la mancha deja pasar más. Lo que la mancha pierde en una lo gana en la otra, y con la misma luz de ambos lados se compensa: es tan clara como el papel que la rodea, desde ambos lados a la vez. El ojo juzga mal cuán claro es algo, pero bien si dos superficies contiguas son igual de claras; por eso encuentra ese lugar con unos pocos por ciento.",
+        "numbers": "En la figura: la mancha pierde 37,6 puntos porcentuales de la luz de delante y gana 37,6 puntos porcentuales de la luz de detrás. Con más luz de delante queda por debajo del papel, con más de detrás por encima; con la misma luz las curvas se cruzan."
+      },
+      "symbols": {
+        "E": "iluminancia desde la izquierda y desde la derecha",
+        "I": "intensidad de la lámpara izquierda y de la derecha",
+        "x": "distancia del papel a la lámpara izquierda",
+        "L": "longitud del banco, de lámpara a lámpara",
+        "s": "parte abierta del disco",
+        "t": "tiempo abierto y tiempo cerrado",
+        "R": "parte que una hoja devuelve",
+        "T": "parte que una hoja deja pasar",
+        "S": "dispersión por masa",
+        "K": "absorción por masa",
+        "W": "masa de la hoja por área",
+        "C": "contraste de Weber de la mancha, vista desde la izquierda",
+        "RTp": "papel: devuelto y dejado pasar",
+        "RTs": "mancha: devuelto y dejado pasar",
+        "rho": "luz de la izquierda dividida por luz de la derecha",
+        "rho0": "razón de luz con la que la mancha desaparece desde la izquierda",
+        "c": "umbral del ojo",
+        "rhopm": "razones de luz en los extremos del tramo invisible",
+        "ratio": "razón de las lámparas, leída de las distancias"
+      }
+    },
+    "checks": {
+      "cases": {
+        "photometer": {
+          "equal_light": {
+            "title": "Vela frente a bombilla: 24,05 cm",
+            "setting": "Una vela a la izquierda, una bombilla de 25 W a la derecha, a 1,2 m; el papel donde ambas dan la misma luz.",
+            "reads": "Encyclopædia Britannica (1911): si dos luces de intensidades A y B dan iluminaciones iguales a las distancias a y b, entonces A : B = a² : b². Wikipedia: cuando la mancha no se ve desde ningún lado, la iluminancia de ambos lados es igual. Una vela tiene cerca de 1 cd, 1 cd repartida por igual son 4π lm, y una bombilla de 25 W da al menos 200 lm.",
+            "why": "Comprueba que la mancha desaparece donde las lámparas dan la misma luz según la ley del cuadrado inverso: 200 lm son 15,9 cd, y a/(1,2 m − a) = 1/√15,9 da 0,24051 m. La mancha absorbe un 0,018 % más que el papel y desaparece, vista desde la izquierda, a 0,05 mm de allí. Permitido: 0,1 %."
+          },
+          "talbot": {
+            "title": "Disco medio abierto: 49,71 cm",
+            "setting": "Dos bombillas de 25 W, a 1,2 m, y ante la izquierda un disco abierto la mitad del tiempo.",
+            "reads": "Encyclopædia Britannica (1911), ley de Talbot: un rayo interrumpido regularmente durante intervalos t′ y dejado pasar durante t ve reducido su brillo aparente en la razón t/(t + t′); lo logra un disco giratorio con sectores abiertos. Wikipedia: cuanto más larga la oscuridad, más débil la luz.",
+            "why": "Comprueba el centro cuando la lámpara izquierda cuenta solo la mitad: ½·I/a² = I/b² da a = 1,2 m/(1 + √2) = 0,49706 m. Permitido: 10⁻¹²."
+          },
+          "sheet": {
+            "title": "El papel devuelve el 69,32 %",
+            "setting": "El papel de la página: 80 g/m², dispersión 300 cm²/g, absorción 3 cm²/g.",
+            "reads": "Hubbe y colegas (2008): R∞ = 1 + K/S − √((K/S)² + 2K/S) y R₀ = (e^q − 1)/(e^q/R∞ − R∞) con q = S·W·(1/R∞ − R∞), R₀ para una hoja sola sobre un negro perfecto; la pasta kraft blanqueada de frondosas dispersa de 250 a 400 cm²/g y absorbe de 1 a 10 cm²/g. Wikipedia: el papel de oficina tiene 80 g/m².",
+            "why": "Comprueba lo que devuelve el papel, en la forma exponencial en vez de la hiperbólica de la página: K/S = 0,01, R∞ = 0,8682, q = 0,6805, R₀ = 0,6932. Permitido: 10⁻¹²."
+          },
+          "art": {
+            "title": "La mancha: A(R, T) = 0,1000",
+            "setting": "La mancha de la página: una quinta parte de la dispersión del papel, así que K/S = 0,05.",
+            "reads": "Wikipedia (Dahm): la función ART A(R, T) = ((1 − R)² − T²)/R es la misma para una muestra de cualquier número de capas iguales; para capas infinitesimales vale cerca de 2a/r. Wikipedia (Kubelka–Munk): por tanto es igual a 2K/S.",
+            "why": "Comprueba lo que la mancha devuelve y deja pasar, ambas cosas juntas: ((1 − 0,3175)² − 0,6588²)/0,3175 = 0,1000 = 2·0,05. Permitido: 10⁻⁹.",
+            "step": "La fuente escribe «cerca de»: para una capa de partes a y r, (2 − a − 2r)·a/r es 2a/r salvo términos que se hacen pequeños con a y r. Cuando las capas se vuelven infinitamente finas, a y r pasan a K·dx y S·dx, esos términos desaparecen y queda exactamente 2K/S."
+          },
+          "turn_round": {
+            "title": "Girado y promediado: 24,051 cm",
+            "setting": "Como arriba: una vela frente a una bombilla de 25 W, a 1,2 m.",
+            "reads": "Encyclopædia Britannica (1911): ajustar primero desde el lado de una fuente, luego girar la pantalla y ajustar desde el lado de la otra; tomar la media de las dos posiciones, que suelen estar muy juntas, y las cantidades de luz son como los cuadrados de las distancias a ese punto.",
+            "why": "Comprueba el punto medio de los dos lugares donde la mancha desaparece desde la izquierda y desde la derecha: están a 0,09 mm, y su punto medio da 0,24051 m con una diferencia de 10⁻⁸. Permitido: 10⁻⁶."
+          },
+          "weber": {
+            "title": "Invisible en 7,70 mm",
+            "setting": "El banco de la página con dos bombillas de 25 W, el papel en el centro, un ojo con un umbral del 1 %.",
+            "reads": "Wikipedia: para la claridad, la fracción de Weber es de 0,01 a 0,02 con una claridad media. Wikipedia: el contraste de Weber es C = ΔB/B. Wikipedia: el papel graso refleja mal la luz pero deja pasar relativamente mucha. Hubbe y colegas: R₀ de una hoja sobre negro.",
+            "why": "Comprueba el tramo donde la mancha no se ve desde ningún lado: ρ de 0,9747 a 1,0260, en el banco de 596,15 a 603,85 mm. Permitido: 10⁻⁹.",
+            "step": "Ninguna fuente da este tramo. Vista desde la izquierda, la mancha es (R_s·ρ + T_s)/(R_p·ρ + T_p) − 1 más clara que el papel; igualado a ±c, es una recta en ρ. R sale del R₀ de Hubbe, T de la función ART; desde la derecha vale 1/ρ, y con dos lámparas iguales ρ = ((L − x)/x)² en el lugar x."
+          }
+        }
+      },
+      "symbols": {
+        "photometer_IA": "intensidad de la lámpara A",
+        "photometer_IB": "intensidad de la lámpara B",
+        "photometer_a": "distancia del papel a la lámpara A (izquierda)",
+        "photometer_b": "distancia del papel a la lámpara B (derecha)",
+        "photometer_L": "longitud del banco, de lámpara a lámpara",
+        "photometer_t": "tiempo que el disco está abierto",
+        "photometer_tp": "tiempo que el disco está cerrado",
+        "photometer_I": "intensidad de cada una de las dos lámparas",
+        "photometer_Rinf": "lo que devuelve una pila infinitamente gruesa",
+        "photometer_R0": "lo que devuelve una hoja sola sobre negro",
+        "photometer_K": "absorción por masa",
+        "photometer_S": "dispersión por masa",
+        "photometer_W": "masa de la hoja por área",
+        "photometer_q": "un paso de la fórmula",
+        "photometer_A": "función ART",
+        "photometer_R": "parte que la hoja devuelve",
+        "photometer_T": "parte que la hoja deja pasar",
+        "photometer_a12": "los dos lugares donde la mancha desaparece desde la izquierda y desde la derecha",
+        "photometer_abar": "su punto medio",
+        "photometer_C": "contraste de Weber de la mancha, vista desde la izquierda",
+        "photometer_c": "umbral del ojo",
+        "photometer_RTp": "papel: devuelto y dejado pasar",
+        "photometer_RTs": "mancha: devuelto y dejado pasar",
+        "photometer_rho": "luz de la izquierda dividida por luz de la derecha",
+        "photometer_E": "iluminancia desde la izquierda y desde la derecha",
+        "photometer_x": "distancia del papel a la lámpara izquierda"
+      }
+    }
+  }
+}

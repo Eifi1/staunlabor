@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "nim": {
+      "at": {
+        "table": "Trois tas d’allumettes sont posés sur la table. On joue à deux, chacun son tour. Celui dont c’est le tour prend dans un seul tas autant d’allumettes qu’il veut, mais au moins une. Celui qui prend la dernière gagne.",
+        "play": "Ici, vous jouez contre la page. Elle ne fait pas d’erreur. On peut pourtant la battre : avec 3, 4 et 5 allumettes, celui qui commence peut gagner s’il prend chaque fois le bon nombre. Affichez les groupes, et vous verrez comment faire."
+      },
+      "view_heaps": "Les tas sous forme de rangées d’allumettes",
+      "view_map": "Toutes les tailles des tas A et B : rempli là où les quatre tas ensemble sont sûrs, et un anneau là où en est la partie",
+      "scene": {
+        "heap": "Tas {{heap}}, allumettes : {{n}}",
+        "marked": "Marquées pour être prises : {{n}}",
+        "heap_axis": "allumettes dans le tas {{heap}}"
+      },
+      "map": {
+        "caption": "Quels tas A et B sont sûrs avec {{c}} dans C et {{d}} dans D. À chaque A convient exactement un B. Anneau : votre partie."
+      },
+      "trick": {
+        "before": "Avant le coup : 3, 4 et 5. Les quatre et les un ont un partenaire, le deux est seul.",
+        "after": "Après le coup : 1, 4 et 5. Chaque groupe a un partenaire.",
+        "view_before": "Tas de 3, 4 et 5 allumettes en groupes, deux allumettes du premier tas marquées",
+        "view_after": "Tas de 1, 4 et 5 allumettes en groupes"
+      },
+      "play": {
+        "title": "Jouez contre la page",
+        "hint": "Touchez une allumette : elle est marquée avec toutes celles à sa droite. Puis prenez-les. Au clavier : flèches et touche Entrée.",
+        "take": "Prendre",
+        "hint_button": "Bon coup",
+        "groups": "Afficher les groupes",
+        "groups_hint": "Range chaque tas en huit, quatre, deux et un.",
+        "caption": "On prend par la droite : un toucher marque une allumette et toutes celles à sa droite.",
+        "caption_groups": "En bas : dans combien de tas le groupe se trouve. Sur fond coloré : un nombre impair, donc un groupe sans partenaire.",
+        "sum": "Somme de Nim",
+        "sum_note": "les groupes sans partenaire, additionnés",
+        "good": "Bons coups",
+        "this_start": "Ce départ",
+        "guess": "Qui commence et ne fait que deviner gagne une partie sur",
+        "guess_note": "en moyenne, contre cette page ; chaque coup permis également probable",
+        "guess_never": "jamais : à partir d’ici, la page gagne toujours",
+        "guess_rare": "moins d’une sur {{n}}",
+        "last": "La dernière allumette",
+        "lasts": {
+          "wins": "gagne",
+          "loses": "perd"
+        },
+        "first": "Qui commence",
+        "firsts": {
+          "you": "Moi",
+          "page": "La page"
+        },
+        "size": "Tas {{heap}}",
+        "fourth_hint": "À 0, on joue avec trois tas.",
+        "status": {
+          "your_turn": "C’est à vous.",
+          "page_takes": "La page prend {{n}} dans le tas {{heap}}.",
+          "page_took": "La page a pris {{n}} dans le tas {{heap}}. C’est à vous.",
+          "good": "Un bon coup : {{n}} dans le tas {{heap}}.",
+          "none": "Il n’y a pas de bon coup ici. Seule une erreur de l’adversaire aiderait maintenant, et la page n’en fait pas.",
+          "end": {
+            "wins_you": "Vous avez pris la dernière allumette et gagné.",
+            "wins_page": "La page a pris la dernière allumette et gagné.",
+            "loses_you": "Vous avez dû prendre la dernière allumette et perdu.",
+            "loses_page": "La page a dû prendre la dernière allumette. Vous avez gagné."
+          }
+        }
+      },
+      "model": {
+        "intro": "Avec deux tas, l’astuce saute aux yeux : s’ils sont égaux, on imite chaque coup de l’autre dans l’autre tas. Ainsi, on prend aussi la dernière allumette. Avec plus de tas, cela marche de la même façon, sauf que ce ne sont pas des tas entiers qui se font face, mais des groupes.",
+        "groups": "Tout tas jusqu’à 15 se partage d’une seule manière en au plus un huit, un quatre, un deux et un un. C’est son nombre dans le système binaire.",
+        "sum": "Deux groupes égaux s’annulent. Restent les groupes présents dans un nombre impair de tas. Additionnés, ils donnent la somme de Nim. Pour 3, 4 et 5, elle vaut 2.",
+        "leaving": "Si la somme de Nim est 0, la position est dite sûre, pour celui qui la laisse. L’autre doit maintenant changer un seul tas. Au moins un groupe disparaît ou apparaît alors dans ce seul tas, et son partenaire manque. D’une position sûre, aucun coup ne mène donc à une position sûre.",
+        "move": "Depuis toute autre position, en revanche, il y a un bon coup. On cherche le plus grand groupe sans partenaire et on choisit un tas qui le contient. Il y disparaît, et l’on arrange les groupes plus petits pour que tout s’apparie. Le tas diminue à coup sûr, car les petits groupes réunis font toujours moins que le grand.",
+        "so": "Il en va ainsi jusqu’à la fin : l’un laisse toujours une position sûre, l’autre jamais. La table vide est aussi une position sûre, et elle arrive forcément, puisque chaque coup enlève des allumettes. Avec trois tas, il y a soit aucun bon coup, soit un, soit trois.",
+        "misere": "On joue souvent à l’inverse : celui qui prend la dernière allumette perd. Presque la même règle vaut alors. Seulement, quand le bon coup ne laisserait que des tas d’une allumette, il faut en laisser un nombre impair au lieu d’un nombre pair.",
+        "history": "Charles Bouton, de l’université Harvard, a publié en 1901 le nom de Nim et la preuve. L’origine du jeu est incertaine. En 1940, à l’Exposition universelle de New York, se trouvait une machine qui y jouait, le Nimatron. Qui la battait recevait une pièce portant l’inscription « Nim Champ ».",
+        "beyond": "Nim est plus qu’un seul jeu. Roland Sprague et Patrick Grundy ont trouvé en 1936 et 1939, indépendamment l’un de l’autre : tout jeu à deux où chacun dispose des mêmes coups, où rien n’est caché, qui a toujours une fin et où perd celui qui ne peut plus jouer se comporte comme un seul tas de Nim.",
+        "others": "Apparentés, car là aussi le pair et l’impair décident, ou une règle simple :"
+      },
+      "computed": {
+        "system": "Aucune équation différentielle ici. La page partage les tas en groupes, essaie chaque coup permis et garde ceux qui laissent une position sûre.",
+        "count": "Voilà combien de départs sûrs il y a avec trois tas, si chacun contient au moins une allumette et moins de 2ⁿ et que l’ordre ne compte pas. Pour des tas jusqu’à 15, il y en a 35 sur 680.",
+        "share": "C’est la part des départs sûrs : 5,1 % jusqu’à 15 allumettes. Qui connaît la règle et commence peut donc forcer la victoire dans 645 cas sur 680, avec trois tas remplis au hasard, chacun de ces départs étant également probable.",
+        "guess": "Qui ne fait que deviner joue chaque coup permis aussi souvent. Sa chance est la moyenne des chances après chaque coup et la réponse de la page. Avec 3, 4 et 5, il gagne en moyenne une partie sur 11 340.",
+        "reply": "S’il y a plusieurs bons coups, la page joue celui qui prend le moins d’allumettes. S’il n’y en a pas, elle prend une allumette dans le plus grand tas, pour que la partie dure et que vous puissiez encore vous tromper.",
+        "left_out": "Laissés de côté : des tas plus nombreux et plus grands, pour lesquels la même règle vaut, les jeux avec un maximum par coup, et la façon dont les gens devinent vraiment. Personne ne tire ses coups au sort. La règle et sa preuve ont été lues dans l’article de Bouton, l’histoire dans Wikipédia."
+      },
+      "symbols": {
+        "h": "allumettes d’un tas",
+        "digits": "1 si le tas contient un huit, un quatre, un deux ou un un, sinon 0",
+        "X": "somme de Nim",
+        "heaps": "allumettes des quatre tas",
+        "xor": "additionner sans retenue : les groupes égaux s’annulent",
+        "after": "allumettes du même tas après le bon coup",
+        "S": "nombre de départs sûrs",
+        "n": "nombre de groupes : chaque tas contient moins de 2ⁿ allumettes",
+        "p": "part des départs sûrs",
+        "W": "chance de gagner en ne faisant que deviner",
+        "Z": "nombre de coups permis, égal au nombre d’allumettes",
+        "Wi": "chance après le coup i et la réponse de la page"
+      },
+      "sweet": {
+        "trick": "Ne regardez pas les tas, regardez les paires. Rangez chaque tas en huit, quatre, deux et un. Si chaque groupe a son partenaire dans un autre tas, tout coup défait une paire. Et celui qui vient ensuite peut refermer les paires.",
+        "answer": "Peut-on donc toujours gagner ? Pas depuis chaque départ. Mais qui peut gagner est décidé avant le premier coup : s’il manque un partenaire à un groupe, c’est celui qui commence, sinon l’autre. S’il ne fait ensuite aucune erreur, aucun coup de l’adversaire ne peut plus l’arrêter."
+      }
+    },
+    "checks": {
+      "cases": {
+        "nim": {
+          "sum": {
+            "title": "3, 4 et 5 donnent 2",
+            "setting": "Tas de 3, 4 et 5 ; le nombre figure sous « Somme de Nim ».",
+            "reads": "Wikipédia (en anglais), Nim : la somme de Nim des tas 3, 4 et 5 est 2.",
+            "why": "Vérifie l’addition sans retenue. Les quatre et les un sont présents deux fois et s’annulent, le deux reste. Exactement égal."
+          },
+          "move": {
+            "title": "L’exemple de Bouton : prendre dix",
+            "setting": "Tas de 7, 5 et 12 ; appuyez sur « Bon coup ».",
+            "reads": "Bouton, 1901 : dans le tas de douze, il faut en laisser deux, donc en prendre dix.",
+            "why": "Vérifie le bon coup sur l’exemple par lequel Bouton expliquait sa règle. Exactement égal."
+          },
+          "count": {
+            "title": "35 départs perdus",
+            "setting": "Tas de 5, 9 et 12, l’un des 35.",
+            "reads": "Bouton, 1901 : avec trois tas de moins de 16, il y a (2³ − 1)(2⁴ − 1)/3 positions sûres. Il donne la liste des 35.",
+            "why": "Vérifie la règle sur les 680 départs à trois tas jusqu’à 15 contre la formule de Bouton. Exactement égal."
+          },
+          "trying": {
+            "title": "Essayé sans la règle : 64 positions",
+            "setting": "Tas de 2, 5 et 7, l’une des 64.",
+            "reads": "Wikipédia (en anglais), Nim : qui commence peut gagner si et seulement si la somme de Nim n’est pas 0.",
+            "why": "Vérifie la règle sans s’en servir : pour les 512 positions à trois tas de 0 à 7, chaque partie est essayée jusqu’au bout. Dans 64, celui dont c’est le tour perd, et la règle en donne autant."
+          },
+          "misere": {
+            "title": "Quand la dernière perd : quatre au lieu de cinq",
+            "setting": "Tas de 1, 1 et 5, la dernière allumette perd ; appuyez sur « Bon coup ».",
+            "reads": "Bouton, 1901 : de 1, 1 et n, on laisse dans ce jeu 1, 1 et 1.",
+            "why": "Vérifie le seul endroit où la règle change. Sinon, on prendrait les cinq. Exactement égal."
+          },
+          "guess": {
+            "title": "Deviner réussit dans une partie sur quatre",
+            "setting": "Tas de 1, 1 et 2 ; le nombre figure sous « Ce départ ».",
+            "reads": "Wikipédia (en anglais), Nim : avec une somme de Nim supérieure à 0, celui dont c’est le tour peut gagner, sinon l’autre.",
+            "why": "Vérifie la somme sur toutes les parties pour un départ où l’on peut les écrire. Exactement égal.",
+            "step": "Il y a quatre coups. Seul celui qui prend les deux du troisième tas laisse 1 et 1 et gagne ; après tout autre coup, la page gagne."
+          }
+        }
+      },
+      "symbols": {
+        "nim_X": "somme de Nim",
+        "nim_xor": "additionner sans retenue",
+        "nim_z": "allumettes que l’on prend",
+        "nim_S": "nombre de départs sûrs",
+        "nim_n": "nombre de groupes, ici 4",
+        "nim_V": "nombre de positions où celui dont c’est le tour perd",
+        "nim_abc": "allumettes des trois tas, de 0 à 7 chacun",
+        "nim_m": "allumettes du grand tas",
+        "nim_W": "chance de gagner en ne faisant que deviner",
+        "nim_Z": "nombre de coups permis",
+        "nim_G": "coups après lesquels on gagne"
+      }
+    }
+  }
+}

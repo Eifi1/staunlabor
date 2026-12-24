@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "capstan": {
+      "at": {
+        "post": "En el muelle hay un noray de acero. Un barco tira de su amarra, la amarra rodea el noray, y usted sostiene el otro extremo en la mano.",
+        "turns": "Sin ninguna vuelta tendría que tirar tan fuerte como el barco. Dé vuelta tras vuelta alrededor del noray: con cada una necesita la misma fracción menos, y tras tres vueltas su mano sujeta lo que tira más de cien veces más fuerte.",
+        "ease": "Afloje un poco y la cuerda resbala, y entonces la misma tracción ya no basta para detenerla. Atraer el barco alrededor del noray fijo, en cambio, apenas lo logra."
+      },
+      "view_scene": "El noray visto desde arriba con la cuerda, el barco y la mano",
+      "view_along": "La tensión a lo largo de la cuerda",
+      "view_trick": "La parte de la tracción del barco que necesita la mano, según las vueltas",
+      "play": {
+        "title": "Enrollar, sujetar, aflojar",
+        "hint": "Enrolle la cuerda alrededor del noray de cuarto en cuarto de vuelta (−¼ y +¼), elija la cuerda y el noray, y ajuste con qué fuerza tira el barco y sujeta su mano. «Justo lo necesario» da tantos cuartos de vuelta como hacen falta para sujetar; si la cuerda ya resbala, hacen falta más. «Empezar de nuevo» vuelve a colocar la cuerda con una vuelta.",
+        "less": "Un cuarto de vuelta menos",
+        "more": "Un cuarto de vuelta más",
+        "enough": "Justo lo necesario",
+        "pair": "Cuerda y noray",
+        "pairs": {
+          "euler": "μ = 1/3 de Euler",
+          "climbing": "Cuerda de escalada sobre acero",
+          "wire": "Cable de acero sobre noray de acero",
+          "hmpe": "Amarra de HMPE sobre acero",
+          "custom": "Coeficiente propio"
+        },
+        "turns": "Vueltas",
+        "turns_hint": "Cuántas veces rodea la cuerda el noray. Con media vuelta vuelve hacia el barco. Las marcas: una vuelta como al principio, y tres.",
+        "mu": "Coeficiente de rozamiento estático μ",
+        "mu_hint": "Cuánto se agarra la cuerda al noray. Quien mueve este control elige un coeficiente propio; el de deslizamiento es entonces el 93 % de él. Las marcas: 0,10 la amarra, 0,15 el cable de acero, 0,25 la cuerda de escalada sobre acero.",
+        "load": "Tracción del barco",
+        "load_hint": "Con qué fuerza tira el barco de su amarra. La marca: 20 kN como en esta página, tanto como el peso de 2 toneladas.",
+        "hand": "Tracción de su mano",
+        "hand_hint": "Con qué fuerza sujeta su mano el extremo de la cuerda. La marca: 200 N como en esta página, tanto como el peso de 20 kg.",
+        "radius": "Radio del noray",
+        "radius_hint": "Qué grueso es el noray. No cambia nada en lo que sujeta, solo en cuánto aprieta la cuerda sobre él. La marca: 15 cm como en esta página.",
+        "caption": "Desde arriba: a la izquierda el agua con el barco, a la derecha el muelle con el noray. Cada vuelta está dibujada un poco más afuera para poder contarlas; la cuerda es tan gruesa y tan oscura como tensa está. Cuando la cuerda corre, corren rayas con ella.",
+        "moving": {
+          "rest": "sujeta",
+          "out": "resbala",
+          "in": "entra"
+        },
+        "boat_short": "Barco",
+        "hand_short": "Mano",
+        "turns_short": "Vueltas: {{n}}",
+        "status": {
+          "holds": "La cuerda sujeta: con {{turns}} vueltas bastarían {{hold}}, su mano da {{hand}}. El resto, {{friction}}, lo absorbe el rozamiento en el noray.",
+          "holds_alone": "La cuerda sujeta: su mano tira tan fuerte como el barco o más. Atraerlo solo podría con {{haul}}.",
+          "out": "La cuerda resbala hacia el barco: su mano solo la detiene con {{catch}}, o con {{turns}} vueltas.",
+          "out_never": "La cuerda resbala hacia el barco: su mano solo la detiene con {{catch}}; diez vueltas no bastan para ello.",
+          "in": "Su mano atrae el barco: con {{hand}} tira más fuerte de lo que sujetan juntos el barco y el rozamiento."
+        },
+        "per_turn": "Por vuelta",
+        "factor": "Multiplicación",
+        "hold": "Sujetar requiere",
+        "catch": "Detener requiere",
+        "haul": "Atraer requiere",
+        "turns_hold": "Vueltas para sujetar",
+        "friction": "Rozamiento en el noray",
+        "press": "Presión sobre el noray"
+      },
+      "chart": {
+        "caption": "La tensión a lo largo de la cuerda, en escala logarítmica: a la izquierda donde sale hacia el barco, a la derecha donde sale hacia la mano, en vueltas. Donde actúa el rozamiento es una recta, donde la cuerda reposa, plana. A trazos: lo más bajo que podría caer la tensión. La línea: su mano.",
+        "axis_turns": "vueltas",
+        "axis_tension": "tensión",
+        "hand_line": "mano"
+      },
+      "trick": {
+        "caption": "Qué parte de la tracción del barco le queda a la mano, según las vueltas, en escala logarítmica: una recta para cada cuerda, porque cada vuelta divide por el mismo factor. Los puntos: las medias vueltas y vueltas enteras de la tabla de Euler. Gruesa: la cuerda elegida.",
+        "axis_share": "parte para la mano"
+      },
+      "sweet": {
+        "trick": "Cada vuelta divide la tracción que necesita la mano por el mismo factor. Por eso no disminuye en la misma cantidad vuelta tras vuelta, sino en las mismas veces: lo que una vuelta hace 4,81 veces más ligero, tres vueltas lo hacen 111 veces más ligero.",
+        "numbers": "Con la cuerda de escalada sobre acero, tras tres vueltas 200 N sujetan los 20 kN del barco. Con el 1/3 de Euler una vuelta divide por 8,12 y tres por 535; con el cable de acero sobre el noray de acero por 2,57 y 16,9, con la amarra resbaladiza por 1,87 y 6,6."
+      },
+      "model": {
+        "intro": "Donde la cuerda rodea el noray, aprieta sobre él: un trozo corto, doblado en el pequeño ángulo dθ, es apretado contra el noray con T·dθ por las tensiones de sus dos extremos. A lo largo de la cuerda, el rozamiento puede sujetar como mucho μ veces eso.",
+        "piece": "De trozo en trozo la tensión cambia por eso como mucho en la fracción μ·dθ (Euler 1769, §§ 7–9): una ecuación de primer orden cuya solución es una exponencial.",
+        "capstan": "La ecuación del cabrestante, según Euler y Eytelwein: sobre todo el ángulo φ, 2π por vuelta, la tensión crece por el factor e^(μφ). El radio del noray no aparece en ella.",
+        "capstan_numbers": "Por vuelta eso es e^(2πμ): con la cuerda de escalada sobre acero (μ = 0,25) 4,81, con el 1/3 de Euler 8,12, con el cable de acero sobre el noray de acero (0,15) 2,57, con la amarra de HMPE (0,10) 1,87. Tres vueltas lo convierten en 111, 535, 16,9 y 6,6.",
+        "range_intro": "Mientras la cuerda reposa, el rozamiento puede actuar en ambos sentidos. La mano sujeta el barco mientras su tracción quede entre dos límites:",
+        "range": "Por debajo, el barco tira de la cuerda alrededor del noray hacia sí; por encima, la mano atrae el barco; entre ambos, el noray sujeta lo que haga falta (Euler, § 9).",
+        "range_numbers": "Para media vuelta con su 1/3, Euler calculó 0,35092 y 2,84965 veces la carga: sujetar requiere algo más de un tercio, levantar casi el triple. En esta página una vuelta de cuerda de escalada necesita 4158 N para sujetar los 20 kN del barco y 96,2 kN para atraerlo.",
+        "turns": "Cuántas vueltas hacen falta para que la mano sujete con T_H la carga T_L: el logaritmo de su cociente, dividido por lo que aporta una vuelta.",
+        "turns_numbers": "Para 20 kN con 200 N, un cociente de 100, la cuerda de escalada necesita 2,93 vueltas. Con tres vueltas ya bastan 180 N.",
+        "sliding_intro": "Una vez que la cuerda corre, desliza, y el coeficiente de deslizamiento μ_k es menor que el estático μ_s: Kane (2007) midió doce cuerdas de escalada sobre anillas de acero con 0,23 a 0,29 en estático y 0,22 a 0,27 en deslizamiento; de media el rozamiento de deslizamiento fue el 93 % del estático.",
+        "sliding": "Para detener una cuerda que corre la mano necesita por eso más de lo que necesitó para sujetarla, y la diferencia crece con el ángulo.",
+        "sliding_numbers": "Tres vueltas de cuerda de escalada (0,25 en estático, 0,23 en deslizamiento) sujetan los 20 kN con 180 N. Si la cuerda resbala, solo se detiene con 262 N, un 46 % más; con 200 N hacen falta entonces 3,25 vueltas.",
+        "press": "Con qué fuerza aprieta la cuerda sobre un metro de noray: la tensión dividida por el radio. Un noray grueso no sujeta mejor; solo reparte la misma presión sobre más cuerda.",
+        "press_numbers": "Donde llegan los 20 kN del barco, la cuerda aprieta sobre un noray de 15 cm de radio con 1333 N por centímetro, sobre uno de 30 cm con 667 N."
+      },
+      "computed": {
+        "system": "A lo largo de la cuerda es una sola ecuación de primer orden, dT/dθ = −μ·T desde el extremo del barco, donde T = T_L. Si se corta la cuerda en K trozos iguales y cada trozo quita la fracción μ·Δθ de la tensión a su comienzo, eso es el método de Euler:",
+        "steps": "Cuantos más trozos, más se acerca el producto a la exponencial, la solución exacta.",
+        "steps_numbers": "Tres vueltas de cuerda de escalada: en 12 trozos, de un cuarto de vuelta cada uno, a la mano le quedaría el 0,25 % de la tracción del barco, en 100 trozos el 0,80 %, en 1000 trozos el 0,888 %; exactamente es el 0,898 %.",
+        "solved": "La página calcula con la solución exacta, sin pasos. Que la cuerda sujete, resbale o entre depende de lo que hacía antes: una cuerda en reposo empieza a resbalar solo por debajo de la tracción de sujeción, una que corre vuelve a pararse solo por encima de la tracción de detención. El navegador calcula lo mismo que el servidor.",
+        "left_out": "Se deja fuera: el peso de la cuerda (Euler muestra en los §§ 15–24 que una cuerda pesada sujeta la carga por sí sola tras suficientes vueltas); su alargamiento y su rigidez, que cambian el cociente para una cuerda rígida sobre un noray delgado (Grandgeorge, Sano y Reis, 2022); vueltas que se montan unas sobre otras; un coeficiente que cambia con la carga y la velocidad; lo rápido que corre una cuerda que resbala."
+      },
+      "symbols": {
+        "T": "tensión de la cuerda",
+        "theta": "ángulo a lo largo de la cuerda; dθ un trozo corto de él",
+        "N": "fuerza con la que un trozo de cuerda aprieta sobre el noray",
+        "mu": "coeficiente de rozamiento estático de la cuerda sobre el noray",
+        "TL": "tracción en el extremo del barco",
+        "TH": "tracción en el extremo de la mano",
+        "phi": "ángulo total que la cuerda rodea el noray",
+        "n": "número de vueltas",
+        "TLH": "tracción en el barco y en la mano",
+        "TS": "tracción que detiene una cuerda que corre",
+        "mus": "coeficiente de rozamiento estático",
+        "muk": "coeficiente de rozamiento de deslizamiento",
+        "q": "presión de la cuerda sobre el noray por metro",
+        "r": "radio del noray",
+        "Tk": "tensión tras el k-ésimo trozo",
+        "dtheta": "ángulo de un trozo",
+        "K": "número de trozos"
+      }
+    },
+    "checks": {
+      "cases": {
+        "capstan": {
+          "euler_table": {
+            "title": "Tabla de Euler, 4½ vueltas: 80,7 N sujetan 1000 kN",
+            "setting": "La suposición de Euler μ = 1/3, cuatro vueltas y media; el barco tira con 1000 kN, la mano con una doceava milésima parte, 83,3 N.",
+            "reads": "La tensión en el otro extremo es P·e^(−λγ), γ el ángulo total; una fuerza mayor mantiene el peso P en reposo hasta que supera P·e^(λγ). Euler supone, como ocurre ordinariamente, λ = 1/3, y calcula una tabla: con cuatro vueltas y media basta 0,000081 P. Si P pesara 1000 libras, 81/1000 de libra, la duodécima parte de una libra, bastaría para impedir que descienda.",
+            "why": "Comprueba la tracción de sujeción de la página con la fórmula y la tabla de Euler. A mano: 1 000 000 N · e^(−9π/3) = 80,7 N; Euler: 0,000081 · 1 000 000 N = 81 N."
+          },
+          "euler_half": {
+            "title": "Media vuelta: levantar requiere 2,84965 veces la carga",
+            "setting": "El μ = 1/3 de Euler, media vuelta, 1000 N en la cuerda; la mano tira con 2850 N y la atrae por poco.",
+            "reads": "Para media vuelta y λ = 1/3, con π = 3,14159, los dos límites del contrapeso Q son 0,35092 P y 2,84965 P: si Q es más ligero, P desciende; si es más pesado, P sube.",
+            "why": "Comprueba el límite superior, la tracción para atraer. A mano: 1000 N · e^(π/3) = 2849,65 N, el 2,84965 P de Euler."
+          },
+          "bollard": {
+            "title": "Cable de acero sobre noray de acero, tres vueltas: 5,9 %",
+            "setting": "Un cable de acero sobre un noray de acero (μ = 0,15), tres vueltas; el barco tira con 20 kN, la mano con 1200 N.",
+            "reads": "Un cable de acero colocado sobre un noray de barco también de acero (μ_H ≈ 0,15) necesita para sujetar, con tres vueltas completas (α = 6π = 1080°), en el mejor caso solo un 5,9 % de la fuerza F_z; el resto lo hace el rozamiento estático.",
+            "why": "Comprueba la parte que la mano tiene que sujetar. A mano: e^(−0,15 · 6π) = 0,0592, el 5,9 % de la fuente."
+          },
+          "samson": {
+            "title": "Amarra, octava vuelta: de 100 t a 0,66 t",
+            "setting": "Una amarra de HMPE sobre acero (μ = 0,10), ocho vueltas; la carga es el peso de 100 t, la mano al final tira con 6500 N.",
+            "reads": "Las cuerdas de Samson sobre un tambor de acero: AmSteel-Blue tiene μ = 0,10; en la octava vuelta T1 = 100 toneladas se convierte en T2 = 0,7 toneladas. Una cuerda con un coeficiente mayor quita más carga con el mismo número de vueltas.",
+            "why": "Comprueba la tracción de sujeción para una carga pesada. A mano: 980 665 N · e^(−0,10 · 16π) = 6435 N, el peso de 0,656 t, redondeado las 0,7 toneladas de la fuente."
+          },
+          "nimitz": {
+            "title": "Cinco vueltas con μ = 0,6: un factor de 153 552 935",
+            "setting": "Un coeficiente propio μ = 0,6, cinco vueltas; la carga es el peso de dos portaaviones de 97 000 t cada uno, la mano tira con el peso de 1,3 kg.",
+            "reads": "El factor 153 552 935 de cinco vueltas alrededor de un cabrestante con un coeficiente de rozamiento de 0,6 significa, en teoría, que un niño pequeño podría sujetar (pero no mover) el peso de dos superportaaviones de la clase Nimitz, de 97 000 toneladas cada uno; para el niño sería solo algo más de 1 kg.",
+            "why": "Comprueba el factor e^(μφ) con números grandes. A mano: e^(0,6 · 10π) = 153 552 935; 194 000 000 kg divididos por él son 1,26 kg."
+          },
+          "catch": {
+            "title": "Estático y deslizamiento, tres vueltas: 1,458 veces más",
+            "setting": "La cuerda de escalada sobre acero (0,25 en estático, 0,23 en deslizamiento), tres vueltas; el barco tira con 20 kN, la mano con 200 N.",
+            "reads": "La ecuación del cabrestante vale con el coeficiente estático o el de deslizamiento; si el cociente de las tensiones queda fuera de e^(−μφ) a e^(μφ), la cuerda resbala. Kane midió cuerdas de escalada sobre anillas de acero con unos 0,25 en estático y 0,23 en deslizamiento; de media el rozamiento de deslizamiento fue el 93 % del estático, parecido al 90 % que se indica para cables de acero.",
+            "why": "Comprueba cuánto más hace falta para detener una cuerda que corre que para sujetar una en reposo. A mano: e^((0,25 − 0,23) · 6π) = 1,458; 180 N sujetan, 262 N detienen.",
+            "step": "Ninguna fuente da el cociente. Sujetar requiere T_L·e^(−μ_s·φ) (rozamiento estático), detener T_L·e^(−μ_k·φ) (rozamiento de deslizamiento); al dividir queda e^((μ_s − μ_k)·φ)."
+          }
+        }
+      },
+      "symbols": {
+        "capstan_Q": "fuerza en el otro extremo de la cuerda (el contrapeso de Euler)",
+        "capstan_P": "peso de la carga",
+        "capstan_lambda": "coeficiente de rozamiento (la λ de Euler)",
+        "capstan_gamma": "ángulo total de la cuerda alrededor del poste",
+        "capstan_Qmax": "mayor fuerza que aún no levanta la carga",
+        "capstan_Fhz": "fuerza que sujeta y fuerza que tira",
+        "capstan_muH": "coeficiente de rozamiento estático",
+        "capstan_alpha": "ángulo abrazado",
+        "capstan_T12": "tensión antes y después de las vueltas",
+        "capstan_mu": "coeficiente de rozamiento",
+        "capstan_theta": "ángulo de las vueltas",
+        "capstan_Tlh": "tracción a la que la cuerda resbala, y tracción que sujeta",
+        "capstan_phi": "ángulo total de la cuerda",
+        "capstan_musk": "coeficientes de rozamiento estático y de deslizamiento"
+      }
+    }
+  }
+}

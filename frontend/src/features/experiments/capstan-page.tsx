@@ -9,6 +9,7 @@ import { BuildPending } from "./build-pending";
 import { CapstanComputed, CapstanModel, CapstanTrick } from "./capstan-sections";
 import { AlongChart, pullText, SceneView, turnsText } from "./capstan-views";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/capstan";
 import { ExhibitFrame } from "./exhibit-frame";
 import { startsRunning } from "./play";
 import { RestartButton } from "./play-controls";
@@ -87,6 +88,7 @@ export function CapstanPage() {
   return (
     <ExhibitFrame
       exhibit="capstan"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.capstan.at.post")}</p>

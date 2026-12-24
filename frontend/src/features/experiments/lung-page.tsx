@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/lung";
 import { ExhibitFrame } from "./exhibit-frame";
 import { LungComputed, LungModel, LungTrick } from "./lung-sections";
 import { SceneView, SpeedChart } from "./lung-views";
@@ -68,6 +69,7 @@ export function LungPage() {
   return (
     <ExhibitFrame
       exhibit="lung"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.lung.at.tube")}</p>

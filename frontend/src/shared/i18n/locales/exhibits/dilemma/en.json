@@ -1,0 +1,207 @@
+{
+  "experiments": {
+    "dilemma": {
+      "at": {
+        "game": "Two players decide at the same moment, without talking: cooperate or cheat. If both cooperate, each gets 3 points; if both cheat, 1 each. Whoever cheats while the other cooperates gets 5 points, the other none.",
+        "dilemma": "Whatever the other does, cheating pays more in this round. But if both cheat, both are worse off than if they had cooperated. That is the dilemma.",
+        "repeated": "Here the game is played not once but round after round, and each side sees what the other did last. Play a strategy yourself, then let seven strategies meet, as in Robert Axelrod's computer tournaments around 1980."
+      },
+      "view_game": "The game's rounds: your moves on top, the other side's below",
+      "view_table": "The tournament: each strategy's points a round against each",
+      "view_wins": "Games won and points a round of each strategy",
+      "view_duel": "Two of “{{name}}” after a single mistake",
+      "strategy": {
+        "allc": "Always cooperate",
+        "alld": "Always cheat",
+        "tft": "Tit for tat",
+        "gtft": "Generous tit for tat",
+        "wsls": "Pavlov",
+        "grim": "Grim",
+        "random": "Random"
+      },
+      "code": {
+        "allc": "ALLC",
+        "alld": "ALLD",
+        "tft": "TFT",
+        "gtft": "GTFT",
+        "wsls": "WSLS",
+        "grim": "GRIM",
+        "random": "RAND"
+      },
+      "about": {
+        "allc": "Always cooperates, whatever happens.",
+        "alld": "Always cheats, whatever happens.",
+        "tft": "Cooperates first, then does what the other side did the round before.",
+        "gtft": "Like tit for tat, but after being cheated it still cooperates {{g}} % of the time.",
+        "wsls": "Win-stay, lose-shift: after a good round (temptation or reward) it repeats its move, after a bad one (punishment or sucker's payoff) it switches.",
+        "grim": "Cooperates only after a round in which both cooperated: once anyone has cheated, it cheats from then on, for ever without mistakes.",
+        "random": "Tosses a coin each round."
+      },
+      "short": {
+        "C": "C",
+        "D": "D"
+      },
+      "play": {
+        "title": "Play against a strategy",
+        "hint": "Choose your opponent, then “Cooperate” or “Cheat”, round after round. After each round the game goes on with the chance set below; when it ends, you do not know.",
+        "cooperate": "Cooperate",
+        "defect": "Cheat",
+        "new": "New game",
+        "opponent": "Opponent",
+        "you": "You",
+        "empty": "No round played yet",
+        "caption": "The latest rounds: your moves on top, the opponent's below, green C to cooperate, red D to cheat (defect); a ring marks a move that went wrong. Under each move its points.",
+        "mistake": "Mistakes per move",
+        "mistake_hint": "How often a move goes wrong: meant to cooperate, played as a cheat, or the other way round, yours and the opponent's alike. The marks: 1 and 5 %, the examples' mistakes.",
+        "rounds": "Rounds on average",
+        "rounds_hint": "After each round the game goes on with chance w, so it lasts 1/(1 − w) rounds on average. The marks: 3 rounds, from which tit for tat resists every intruder, and Axelrod's second tournament, w = 0.99654, 289 rounds on average.",
+        "mine_tile": "Your points",
+        "theirs_tile": "Opponent's points",
+        "rounds_tile": "Rounds",
+        "my_mean": "Your points a round",
+        "their_mean": "Opponent's a round",
+        "status": {
+          "start": "Play the first move.",
+          "played": "Round {{n}}, score: you {{you}}, the opponent {{them}}.",
+          "over": "The game ended with round {{n}}. Score: you {{you}}, the opponent {{them}}.",
+          "slip_mine": "Your last move went wrong.",
+          "slip_theirs": "The opponent's last move went wrong."
+        }
+      },
+      "tour": {
+        "title": "Tournament and population",
+        "hint": "Each strategy plays each, itself included, with the mistakes and game length set above, and gets so many points a round on average. Then each grows in a population in proportion to its points, generation after generation.",
+        "taking_part": "Taking part",
+        "temptation": "Temptation T",
+        "temptation_hint": "What cheating a cooperator earns; reward 3, punishment 1 and sucker's payoff 0 stay. The marks: Axelrod's 5, and 4.5, at which Pavlov holds on even with mistakes.",
+        "generations": "Generations",
+        "mean": "Mean",
+        "place": "Place",
+        "rank": "{{rank}}",
+        "table_caption": "What the row's strategy gets a round against the column's, darker for more; a triangle where it got more than its opponent, so won the game. On the right its mean over all and its place in the tournament. ALLC always cooperate, ALLD always cheat, TFT tit for tat, GTFT generous tit for tat, WSLS Pavlov, GRIM grim, RAND random.",
+        "status_first": "First: “{{name}}” with {{score}} points a round.",
+        "status_alld": "“Always cheat” loses not a single game and ranks {{place}} of {{of}}.",
+        "share_axis": "Share in %",
+        "generation_axis": "Generation",
+        "chart_caption": "The strategies' shares of the population, from equal shares, generation after generation.",
+        "status_leader": "Generation {{g}}: “{{name}}” leads with {{share}} %.",
+        "status_gone": "“Always cheat” has died out from generation {{g}} (below a thousandth).",
+        "status_kept": "“Always cheat” keeps {{share}} %."
+      },
+      "trick": {
+        "never_behind": "Whoever always cheats gets at least as many points as the opponent in every single game: never the sucker's payoff, and the opponent never the temptation. Tit for tat, by contrast, never gets more than its opponent. And yet in the page's tournament it comes second, and “always cheat” sixth of 7.",
+        "why": "Points are not given for wins. Whoever strikes back leaves the cheat only the punishment after the first round, 1 point a round; among themselves the nice ones get 3, round after round. Against tit for tat the cheat gets 1.01 points a round, tit for tat against itself 3.00.",
+        "wins_caption": "Each strategy in the page's tournament, without mistakes and 289 rounds long on average: to the right the games it won (more points than its opponent), upwards its points a round.",
+        "wins_axis": "games won",
+        "score_axis": "points a round",
+        "mistakes": "With mistakes the picture changes. A single mistake makes two tit for tats strike back in turn until the next mistake; two Pavlovs both cheat for one round and then cooperate again. With a mistake in a hundred moves “always cheat” even wins the tournament, with 2.35 points a round, but dies out in the population from generation 56; after 200 generations Pavlov holds 99.7 %.",
+        "duels_caption": "Two of the same strategy, 16 rounds without chance; in the fourth round a move goes wrong (ring)."
+      },
+      "model": {
+        "intro": "Each round is the same small table: the reward R when both cooperate, the punishment P when both cheat; whoever cheats alone gets the temptation T, the other the sucker's payoff S. Axelrod and Hamilton gave the conditions in 1981, and the numbers their tournaments were played with.",
+        "rules": "Cheating pays in every single round (T > R and P > S), both cheating is worse than both cooperating (R > P), and taking turns to exploit earns less than cooperating (2R > T + S).",
+        "strategies": "Each of the seven strategies is a first move and four chances to cooperate: after each of the four possible last rounds, its own move first. Tit for tat is (1, 0, 1, 0), Pavlov (1, 0, 0, 1), grim (1, 0, 0, 0), random ½ throughout.",
+        "generous": "How often generous tit for tat still cooperates after being cheated: as often as possible without a cheat getting more against it than against tit for tat (Molander 1985, Nowak and Sigmund). With Axelrod's numbers a third.",
+        "trembling": "A mistake turns a move round with chance ε: the chance x to cooperate becomes x′.",
+        "long_intro": "After each round the game goes on with chance w; the n-th round happens with chance wⁿ⁻¹. Summed, that gives:",
+        "long": "On the left, tit for tat against itself gets R every round; on the right, the cheat against tit for tat gets T once and P ever after.",
+        "stable": "Tit for tat resists every intruder if neither the cheat nor alternating cheating and cooperating gets more against it than it gets against itself (Axelrod and Hamilton 1981, their equation 1).",
+        "stable_numbers": "With Axelrod's numbers that means w ≥ 2/3: a game must last 3 rounds on average at least. At w = ½ the cheat gets exactly 3 points a round against tit for tat, as much as tit for tat against itself. Against Pavlov it gets (T + P)/2 = 3 a round, exactly the reward Pavlov gets against itself.",
+        "ecology_intro": "The population: each strategy grows in proportion to its points against the whole population. Above the mean it gains, below it loses.",
+        "ecology": "A strategy's new share: the old one times its points against the population, divided by the mean of all (Axelrod's ecological analysis, the replicator dynamics).",
+        "mistakes_numbers": "Without mistakes “always cheat” dies out from generation 20, random from 18; the five nice ones share the rest. With a mistake in a hundred moves, striking back costs tit for tat dearly: Pavlov drives it out and holds 99.7 % after 200 generations. But since the cheat gets exactly R against Pavlov, more with mistakes, grim, which turns cheat after a mistake, takes over afterwards: 99.99 % after 1000 generations. At a temptation of 4.5 Pavlov stays."
+      },
+      "symbols": {
+        "T": "temptation: cheating alone",
+        "R": "reward: both cooperate",
+        "P": "punishment: both cheat",
+        "S": "sucker's payoff: cooperating alone",
+        "g": "chance to cooperate after being cheated",
+        "x": "chance to cooperate, as meant",
+        "xp": "the same, as played",
+        "eps": "chance that a move goes wrong",
+        "w": "chance of another round",
+        "p": "share of strategy i",
+        "pstar": "its share in the next generation",
+        "V": "its points a round against the population",
+        "Vbar": "mean of all points in the population",
+        "a": "points a round of strategy i against j",
+        "ubar": "points a round, on average over the game",
+        "pi0": "chances of the four states in the first round",
+        "M": "transition matrix from one round to the next",
+        "I": "identity matrix",
+        "u": "points in the four states",
+        "xi": "share of strategy i",
+        "fi": "its points against the population",
+        "phi": "mean of all points"
+      },
+      "computed": {
+        "system": "A game of two strategies is a Markov chain over four states, the last round's moves: both cooperate, only I, only the other, both cheat. From the start and the transition matrix the whole game's expected points follow exactly:",
+        "chain": "The sum over all rounds, weighted by w to the round, is a geometric series of matrices; its value is an inverse, so four linear equations.",
+        "solved": "The page solves them by Gaussian elimination without exchanging rows (the matrix is diagonally dominant): 28 pairs for the whole tournament. Each generation is then a step of the rule above, and that is an Euler step of the replicator equation:",
+        "euler": "An Euler step of length 1/φ of the replicator equation is exactly the rule of the generations.",
+        "seeded": "Your game and the duels draw their random numbers from a seeded generator (Mulberry32), as the three doors and the dice do: round i takes the four numbers from 4i on, the opponent's choice, its mistake, your mistake and whether the game goes on. So the same game gives the same chances in the browser and on the server. None of it is stored.",
+        "left_out": "Left out: strategies with a longer memory, that learn or count rounds (with a known last round only “always cheat” is stable); mistakes of seeing rather than of doing; mutations that bring a strategy back once it died out; a finite population with its chance drift."
+      }
+    },
+    "checks": {
+      "cases": {
+        "dilemma": {
+          "invade": {
+            "title": "The cheat against tit for tat, w = ½: 3 points a round",
+            "setting": "No mistakes, another round with ½ after each, 2 rounds on average; Axelrod's numbers.",
+            "reads": "When tit for tat plays another tit for tat, it gets R each move, a total of R/(1 − w). Always defect playing with tit for tat gets T on the first move and P thereafter, so it cannot invade if R/(1 − w) ≥ T + wP/(1 − w). No strategy can invade tit for tat if and only if w ≥ (T − R)/(T − P) and w ≥ (T − R)/(R − S).",
+            "why": "Checks the page's whole game at the edge of the first condition, w = (5 − 3)/(5 − 1) = ½. By hand: (1 − ½)·(5 + ½·1/(1 − ½)) = 2.5 + 0.5 = 3 points a round, exactly R, as much as tit for tat against itself."
+          },
+          "echo": {
+            "title": "Two tit for tats with mistakes: 2.25 points a round",
+            "setting": "A mistake in 20 moves, 10 000 rounds on average.",
+            "reads": "If two tit for tats play and one defects by mistake, the other retaliates, which leads to alternating cooperation and defection. With noise, in an infinitely repeated game, tit for tat gets only (R + S + T + P)/4 a round against itself.",
+            "why": "Checks the page's exact solution with mistakes against the mean of the four states: (3 + 0 + 5 + 1)/4 = 2.25. The source means an endless game; at 10 000 rounds on average the start still tells, 0.035 % above."
+          },
+          "repair": {
+            "title": "Two Pavlovs with a mistake in a hundred: 2.95",
+            "setting": "A mistake in 100 moves, 10 000 rounds on average.",
+            "reads": "A mistake by one of two Pavlovs triggers a single round of punishment, then both return to cooperation. With errors of probability ε, Pavlov gets R + ε(T + 2P + S − 4R) a round against itself, terms of order ε² ignored.",
+            "why": "Checks the exact solution against the source's first order: 3 + 0.01·(5 + 2 + 0 − 12) = 2.95. The second order is 0.04 % here."
+          },
+          "exploited": {
+            "title": "The cheat against Pavlov: 3 points a round",
+            "setting": "No mistakes, 10 000 rounds on average.",
+            "reads": "Pavlov is exploited by always defect in every second round, tit for tat is not. Always defect gets (P + T)/2 a round against it; if (P + T)/2 is more than R, it drives Pavlov out.",
+            "why": "Checks the page against the source's formula: (1 + 5)/2 = 3, exactly R. With Axelrod's numbers the cheat against Pavlov stands exactly on the edge. The game opens with T; at 10 000 rounds on average it is 3.3·10⁻⁵ above."
+          },
+          "generous": {
+            "title": "Generous tit for tat forgives a third",
+            "setting": "Axelrod's numbers 5, 3, 1, 0.",
+            "reads": "Molander calculated that when, following a defection, one cooperates with probability g(R, P, T, S) = min{1 − (T − R)/(R − S), (R − P)/(T − P)}, the generous strategies get the highest score with each other possible without letting stingy ones do better against them than tit for tat does. After Nowak and Sigmund it is called GTFT.",
+            "why": "Checks the page's strategy against the formula: min{1 − 2/3, 2/4} = 1/3. For 5, 3, 1, 0 the source says “25%”; its own formula gives a third."
+          },
+          "one_shot": {
+            "title": "A single round: “always cheat” grows to 21.6 %",
+            "setting": "No mistakes, a single round (w = 0), all seven in equal shares, one generation.",
+            "reads": "Each strategy's share p* in the next population is p·V/V̄, with V its score and V̄ the mean of all; whoever scores above the mean increases. In the prisoner's dilemma played only once, always defecting is an evolutionarily stable strategy.",
+            "why": "Checks the page's generations by hand: five of the seven open by cooperating. The cheat gets (5·5 + 1 + 3)/7 = 29/7, the five (5·3 + 0 + 1.5)/7 = 16.5/7 each, random 22.75/7; the mean is 134.25/49. A seventh becomes 29/134.25 = 21.6 %."
+          }
+        }
+      },
+      "symbols": {
+        "dilemma_u": "the cheat's points a round against tit for tat",
+        "dilemma_u_tft": "tit for tat's points a round against itself",
+        "dilemma_u_wsls": "Pavlov's points a round against itself",
+        "dilemma_u_alld": "the cheat's points a round against Pavlov",
+        "dilemma_w": "chance of another round",
+        "dilemma_T": "temptation",
+        "dilemma_R": "reward",
+        "dilemma_P": "punishment",
+        "dilemma_S": "sucker's payoff",
+        "dilemma_eps": "chance that a move goes wrong",
+        "dilemma_g": "chance to cooperate after being cheated",
+        "dilemma_pstar": "the cheat's share after one generation",
+        "dilemma_p": "its share before",
+        "dilemma_V": "its points against the population",
+        "dilemma_Vbar": "mean of all points"
+      }
+    }
+  }
+}

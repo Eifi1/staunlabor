@@ -1,0 +1,182 @@
+{
+  "experiments": {
+    "bicycle": {
+      "view": "A bicycle seen from behind and to one side on a gridded floor: it leans and steers, its rear wheel's track behind it.",
+      "at": {
+        "push": "A rider sits stiffly on a bicycle, hands off the handlebar; it is pushed off and rolls on, and nobody steers. A push from the side starts it falling. But the handlebar turns by itself towards the side it falls to: the wheels run back under the bicycle, and it rights itself.",
+        "speed": "This works only within a band of speeds. Too slow, the bicycle wobbles more and more and falls over. Much faster, it catches itself at first but then lies down very slowly to one side.",
+        "here": "What rolls here is the reference bicycle of the literature. It carries the mass of a rider who sits stiffly and does not touch the handlebar: here too, nobody steers."
+      },
+      "play": {
+        "title": "The bicycle, from behind and to one side",
+        "hint": "Choose the speed and push the bicycle. It leans, the handlebar turns with it – does it catch itself?",
+        "push": "Push",
+        "upright": "Set upright",
+        "bike": "Bicycle",
+        "caption": "Dashed: the vertical; on the ground, the rear wheel's track. The balls are the centres of mass of the rear frame and the handlebar, sized by their mass; on the reference bicycle the rider is in the large one.",
+        "speed": "Speed of the bicycle",
+        "speed_hint": "{{kmh}} km/h",
+        "ready": "It rolls upright and straight ahead. Push it.",
+        "rolling": "Pushed: it leans, and the handlebar turns with it.",
+        "fallen": "Fallen over: the lean has reached 30° or the steer 45°. The small-angle computation does not reach that far."
+      },
+      "bikes": {
+        "benchmark": "Reference bicycle, stiff rider",
+        "skate": "Skate bicycle without spin or trail"
+      },
+      "verdict": {
+        "steers": "At {{speed}} m/s the bicycle catches itself: every small lean dies away.",
+        "falls": "At {{speed}} m/s the bicycle falls over: it wobbles more and more, or tips over at once.",
+        "topples": "At {{speed}} m/s it catches itself at first, then slowly lies down to one side."
+      },
+      "figures": {
+        "lean": "Lean",
+        "steer": "Steer angle",
+        "time": "Time of the slowest motion",
+        "from": "Catches itself from",
+        "to": "Catches itself up to"
+      },
+      "chart": {
+        "hint": "Every small motion of the bicycle grows or shrinks like e^(λt). The real parts of the four λ against the speed: where all lie below zero, in the shaded band, the bicycle catches itself.",
+        "weave": "Weave",
+        "capsize": "Capsize",
+        "castering": "Castering of the front wheel",
+        "band": "catches itself",
+        "rate": "Real part of λ",
+        "speed": "Speed",
+        "here": "here",
+        "caption": "Shown from −10 to 10 per second, as in the literature; at high speed the castering lies lower."
+      },
+      "model": {
+        "intro": "The bicycle here is four rigid parts: rear wheel, rear frame with the stiff rider, handlebar with fork, and front wheel, joined by three frictionless hinges. The wheels roll without slipping. Rolling upright and straight ahead at a constant speed is one of its motions; what is computed are small departures from it: the lean φ and the steer angle δ.",
+        "motion": "Two coupled equations for lean and steer. M holds the inertia, K₀ gravity, K₂ the centrifugal pull in a turn and the wheels' gyroscopic forces, C₁ the forces that depend on the rates of turning. All four matrices follow from 25 masses, lengths and moments of inertia of the bicycle.",
+        "eigen": "Equations like these have solutions that grow or shrink like e^(λt). Put in, they leave one equation of the fourth degree for λ.",
+        "characteristic": "Its four roots λ are the rates of the bicycle's four motions. If a real part is positive, a motion grows; if all are negative, every small lean dies away.",
+        "modes": "The motions have names. The weave, a steering to and fro about the heading, is damped on the reference bicycle from 4.29 m/s (15.5 km/h). The capsize, a slow leaning into an ever tighter turn, grows from 6.02 m/s (21.7 km/h). In between, the bicycle catches itself. The third motion, the front wheel castering in behind its steer axis, is fast and always damped. Below 0.68 m/s it does not even wobble: it falls like a stick.",
+        "time": "The time of the slowest motion: in it, the motion shrinks to 1/e or grows e-fold. At 5 m/s it is the capsize, damped in 3.1 s; at 7 m/s it grows e-fold in 9.7 s. At 5 m/s the weave swings to and fro in 1.41 s.",
+        "spin_intro": "The wheels spin and act as gyroscopes. They enter the equations through two numbers only:",
+        "spin": "A wheel's spin about its axle, divided by the speed. On the reference bicycle 0.4 kg·m at the rear and 0.8 kg·m at the front.",
+        "skate": "For a long time the wheels' gyroscopic effect or the trail was held to be why a bicycle catches itself. Kooijman and colleagues showed in 2011 that neither is needed. Take away only the wheels' spin from the reference bicycle, and it catches itself at no speed. But a bicycle built otherwise, on skates, without spin and without trail, with the handlebar's light mass lower than the frame's and ahead of the steer axis, catches itself from 2.84 m/s on. They built such a bicycle, and after a push it rolled upright again.",
+        "left_out": "Not in the model: tyres that slip or give, a frame that flexes, play and friction in the head tube, air and rolling resistance (the speed stays constant), a rider who moves, the fast shimmy of the front wheel, and large angles. A bicycle with no rider at all has other masses and so another band; the equations are the same."
+      },
+      "symbols": {
+        "phi": "lean of the rear frame, positive to the right",
+        "delta": "steer angle, positive to the right",
+        "v": "speed",
+        "g": "gravity, 9.81 on the reference bicycle",
+        "m": "mass matrix",
+        "c1": "matrix of the forces that depend on the rates of turning, times v",
+        "k0": "stiffness from gravity, times g",
+        "k2": "stiffness from the centrifugal pull and the gyroscopes, times v²",
+        "q0": "a motion's lean and steer at the start",
+        "lambda": "a motion's rate: its real part says growing or shrinking, its imaginary part the angular frequency",
+        "t": "time",
+        "tau": "time of the slowest motion",
+        "s": "spin of the rear and the front wheel, divided by the speed",
+        "i_axle": "a wheel's moment of inertia about its axle",
+        "r": "wheel radius",
+        "psi": "heading",
+        "c": "trail",
+        "w": "wheelbase",
+        "lambda_s": "tilt of the steer axis from the vertical",
+        "xy": "where the rear wheel touches the ground",
+        "a": "coefficients of the fourth-degree equation"
+      },
+      "computed": {
+        "system": "The computation works with the lean, the steer and their rates, and beside them the heading ψ and the point where the rear wheel touches the ground. A push sets the lean rate to 0.5 rad/s. The classical Runge–Kutta method steps a millisecond at a time, in the browser as on the server. At 30° of lean or 45° of steer the computation stops: there the bicycle has fallen.",
+        "track": "The heading turns with the steer angle and its change, and the rear wheel rolls along it: that is the track on the ground.",
+        "roots": "The page finds the four roots by Durand and Kerner's method, which improves all of them at once. Whether a speed is self-stable is decided by Routh and Hurwitz's conditions on the five coefficients, without computing a root; the page finds the band's edges by halving an interval of 0.01 m/s fifty times.",
+        "routh": "All four roots have a negative real part exactly when these inequalities hold, with a₄ > 0."
+      },
+      "trick": {
+        "intro": "The bicycle steers into its fall. Pushed to the right at 5 m/s, it leans 6.0° to the right within 0.36 s, and the handlebar turns with it from the start, to the right as well, up to 6.6° after 0.40 s. The wheels run a curve back under the centre of mass, the centrifugal pull rights the bicycle, and the lean dies away. Then it rolls on upright in a new direction, 17° off the old one after 20 s.",
+        "lean": "Lean",
+        "steer": "Steer angle",
+        "angle": "Angle",
+        "time": "Time",
+        "caption": "After a push at {{speed}} m/s, positive to the right; the computation stops when the bicycle falls.",
+        "gyro": "The handlebar turns with the lean for several reasons at once: the weight on the front wheel, which touches the ground behind the steer axis, the mass of handlebar and front wheel ahead of the axis, and the front wheel's gyroscope. How they play together depends on the build. Switch off the wheels' spin below, or move the trail: without spin the reference bicycle's band vanishes entirely; without trail a narrow one is left, from 2.93 to 3.13 m/s."
+      },
+      "change": {
+        "title": "Change the bicycle",
+        "hint": "Take the wheels' spin away, or move the steer axis so that the front wheel touches the ground further behind or ahead of it. The band in the chart changes with it.",
+        "spin": "Wheels with spin",
+        "spin_hint": "Off, the wheels carry no spin about their axles, as if an equal wheel turned the other way with each; the rest of their inertia stays.",
+        "trail": "Trail",
+        "trail_hint": "How far behind the point where the steer axis meets the ground the front wheel stands; negative ahead of it.",
+        "band": "Catches itself: {{band}}.",
+        "s_r": "Rear spin per speed, S_R",
+        "s_f": "Front spin per speed, S_F"
+      },
+      "band": {
+        "none": "at no speed up to 10 m/s",
+        "from": "from {{from}} m/s, as fast as the slider goes",
+        "between": "from {{from}} to {{to}} m/s"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bicycle": {
+          "weave": {
+            "title": "The edge of the weave",
+            "setting": "The reference bicycle of the literature with all 25 values from its Table 1; the speed at 4.4 m/s, just above, and a push.",
+            "reads": "Below this speed the weave grows, above it dies away. The source gives the edge to 14 digits: 4.29238253634111 m/s.",
+            "why": "Tests the matrices from the 25 values, the fourth-degree equation and the search for the band's edge: the page meets the source to 2 · 10⁻¹⁵."
+          },
+          "capsize": {
+            "title": "The edge of the capsize",
+            "setting": "The reference bicycle; the speed at 6.5 m/s, above the edge, and a push.",
+            "reads": "Above this speed the capsize grows slowly: its root passes through zero at 6.02426201538837 m/s, by the source's table.",
+            "why": "Tests the band's upper edge, where Routh and Hurwitz's conditions fail at the last coefficient: the page meets the source to 3 · 10⁻¹⁶."
+          },
+          "slowest": {
+            "title": "The capsize at 5 m/s",
+            "setting": "The reference bicycle at 5 m/s, and a push.",
+            "reads": "At 5 m/s the capsize is the slowest motion: its root is −0.32286642900409 per second, by the source's table. A lean shrinks to 1/e in 3.1 s.",
+            "why": "Tests a single root, not only its sign: Durand and Kerner's method meets it to 10⁻¹⁵."
+          },
+          "matrix": {
+            "title": "One entry of K₂, by hand",
+            "setting": "The reference bicycle at 5 m/s.",
+            "reads": "K₂φδ = ((S_T − m_T·z_T)/w)·cos λ, with S_T = 0.12/0.3 + 0.28/0.35 = 1.2 kg·m, m_T·z_T = −80.95 kg·m, w = 1.02 m and λ = π/10. That gives 76.597345895732 kg; the source prints 76.59734589573222.",
+            "why": "Tests the appendix's formulas through which the wheels' spin enters the equations: the page and the hand computation agree to the last bit."
+          },
+          "no_spin": {
+            "title": "No spin, no band",
+            "setting": "The reference bicycle, its wheels without spin (I_Ryy = I_Fyy = 0), at 5 m/s, and a push.",
+            "reads": "Kooijman and colleagues set the reference bicycle's gyroscopic terms to zero and find that it catches itself at no speed. The page searches from 0 to 10 m/s and finds 0 m/s at which it does.",
+            "why": "Tests that the spin enters the equations through S_R and S_F alone, and that without it there the whole band from 4.29 to 6.02 m/s is gone."
+          },
+          "skate": {
+            "title": "The skate bicycle without spin or trail",
+            "setting": "The skate bicycle from the paper's supplement: wheelbase 1 m, steer axis tilted 5°, no trail; the rear frame 10 kg, 1.2 m ahead of the rear skate's contact and 40 cm up, the handlebar 1 kg at 1.02 m and 20 cm; the reference bicycle's gravity, 9.81 m/s², which the table does not give. At 3.5 m/s, and a push.",
+            "reads": "From 2.8 m/s on, all four roots have a negative real part, and so it stays at every higher speed.",
+            "why": "Tests the same formulas on a quite different bicycle, without wheels that spin and without trail: the page finds 2.841 m/s; the source rounds to a tenth, which allows 1.8 %."
+          }
+        }
+      },
+      "symbols": {
+        "bike_matrices": "the bicycle's mass, damping and stiffness matrices from its 25 values",
+        "bike_lambda": "root: a motion's rate",
+        "bike_v": "speed",
+        "bike_g": "gravity of the reference bicycle, 9.81",
+        "bike_lw": "root of the weave",
+        "bike_vw": "speed from which the weave dies away",
+        "bike_lc": "root of the capsize",
+        "bike_vc": "speed from which the capsize grows",
+        "bike_tau": "time in which the capsize shrinks to 1/e",
+        "bike_k2": "entry of K₂: lean torque per steer angle, times v²",
+        "bike_st": "spin of both wheels per speed",
+        "bike_mz": "total mass times the height of its centre, positive downward",
+        "bike_w": "wheelbase",
+        "bike_tilt": "tilt of the steer axis from the vertical",
+        "bike_iyy": "the wheels' moments of inertia about their axles",
+        "bike_r": "the wheels' radii",
+        "bike_m": "masses of rear wheel, rear frame, handlebar and front wheel",
+        "bike_z": "heights of the rear frame's and the handlebar's centres, positive downward",
+        "bike_s": "spin of the rear and the front wheel per speed",
+        "bike_vmin": "least speed from which the bicycle catches itself"
+      }
+    }
+  }
+}

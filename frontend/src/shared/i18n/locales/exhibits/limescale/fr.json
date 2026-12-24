@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "limescale": {
+      "at": {
+        "rain": "La pluie n’apporte pas de pierre. Dans le sol, les racines et de minuscules êtres vivants rejettent du dioxyde de carbone (CO₂). La pluie en prend une partie et devient un peu acide. Elle dissout ainsi de la pierre dans le calcaire en dessous, et l’eau claire n’en laisse rien voir.",
+        "fork": "Puis les chemins se séparent. Une goutte arrive dans une grotte, une autre dans la bouilloire. Aux deux endroits, l’eau perd du CO₂ et ne peut plus retenir autant de pierre. Dans la grotte pousse une stalagmite, dans la bouilloire une croûte.",
+        "try": "Lâchez une goutte. Réglez la quantité de CO₂ dans le sol et dans la grotte, ou enlevez tout le sol. Le modèle laisse partout assez de temps à l’eau ; en réalité, il se dépose le plus souvent moins."
+      },
+      "view_scene": "Une montagne en coupe : sol, calcaire, à gauche une grotte avec ses concrétions, à droite un robinet au-dessus d’une bouilloire entartrée ; en haut à droite, la pierre dissoute dans un litre",
+      "view_trick": "La pierre dissoute selon le CO₂ de l’air, une courbe pour la montagne et une pour la bouilloire, avec les trois lieux de la goutte",
+      "scene": {
+        "soil": "Sol : {{n}} % de CO₂",
+        "bare": "pas de sol",
+        "rock": "calcaire, {{t}} °C",
+        "cave": "{{n}} % de CO₂",
+        "leaves": "reste ici",
+        "in_rock": "dissous (roche)",
+        "in_cave": "retenu (grotte)",
+        "in_kettle": "ret. (bouilloire)"
+      },
+      "trick": {
+        "stone": "mg de pierre par litre",
+        "axis": "% de CO₂ dans l’air (chaque puissance de dix, même largeur)",
+        "ground": "à {{t}} °C",
+        "kettle_curve": "à {{t}} °C",
+        "at_soil": "sol {{n}}",
+        "at_cave": "grotte {{n}}",
+        "at_kettle": "bouilloire {{n}}",
+        "caption": "Combien de pierre un litre retient, à 10 °C dans la montagne et à 90 °C dans la bouilloire. Il y a 2 % de CO₂ dans le sol, 0,1 % dans la grotte et 0,042 % au-dessus de la bouilloire, comme dehors. Vers la grotte, on suit la courbe ; vers la bouilloire, la ligne en tirets."
+      },
+      "play": {
+        "title": "Le chemin d’une goutte",
+        "hint": "Laissez tomber la goutte et voyez en haut à droite combien de pierre porte un litre.",
+        "no_soil": "Sans sol",
+        "with_soil": "Avec sol",
+        "soil": "CO₂ dans l’air du sol",
+        "soil_hint": "Tout à gauche, il y en a autant que dans l’air dehors : la roche nue.",
+        "ground": "Température dans la montagne",
+        "ground_hint": "Roche et grotte. L’eau froide dissout plus de calcaire que l’eau tiède.",
+        "cave": "CO₂ dans la grotte",
+        "cave_hint": "Mieux une grotte est aérée, moins elle contient de CO₂.",
+        "kettle": "Température dans la bouilloire",
+        "kettle_hint": "Jusqu’à 90 °C : les mesures sur lesquelles repose le modèle s’arrêtent là.",
+        "caption": "À gauche la grotte, à droite la bouilloire ; le nombre dit combien de pierre un litre y laisse au plus. Les barres montrent ce qui est dissous dans un litre. Les concrétions et la croûte ne sont pas à l’échelle.",
+        "rock_tile": "Pierre dans l’eau",
+        "hard_tile": "Dureté due au calcaire",
+        "ph_tile": "pH dans la roche",
+        "tip_tile": "Stalagmite, en 100 ans",
+        "litre_tile": "Croûte d’un litre",
+        "year_tile": "Croûte en un an, 1 L par jour",
+        "classes": {
+          "0": "très douce",
+          "1": "douce",
+          "2": "moyennement dure",
+          "3": "assez dure",
+          "4": "dure",
+          "5": "très dure"
+        },
+        "status": {
+          "both": "Un litre emporte {{rock}} mg de pierre de la montagne, soit {{fh}} °fH : {{kind}}. Il en laisse au plus {{cave}} mg dans la grotte et au plus {{kettle}} mg dans la bouilloire.",
+          "no_cave": "Un litre emporte {{rock}} mg de pierre, {{fh}} °fH : {{kind}}. La grotte a à peine moins de CO₂ que le sol, ou même plus : aucune stalagmite n’y pousse. Dans la bouilloire restent au plus {{kettle}} mg.",
+          "bare": "Sans sol, un litre n’emporte que {{rock}} mg de pierre, {{fh}} °fH : {{kind}}. Rien ne se dépose dans la grotte, aucune stalagmite n’y pousse. Dans la bouilloire restent au plus {{kettle}} mg."
+        }
+      },
+      "model": {
+        "intro": "Le calcaire est surtout du carbonate de calcium, CaCO₃. L’eau sans CO₂ n’en dissout presque pas. Avec du CO₂, la pierre se défait en particules chargées, des ions, qui se répartissent dans l’eau.",
+        "dissolve": "Lue vers la droite, la pierre se dissout : dans le sol et dans la roche. Lue vers la gauche, elle se reforme et le CO₂ s’échappe : dans la grotte et dans la bouilloire.",
+        "air": "L’air dehors contient 0,042 % de CO₂. Dans la roche au-dessus de la grotte de Milandre, dans le Jura suisse, on a mesuré 0,3 à 3,7 % ; dans la grotte même, selon la saison, aussi peu que dehors ou jusqu’à 3 %.",
+        "constants": "Quatre étapes, quatre équilibres : le CO₂ entre dans l’eau, cède un H⁺, puis un second, et le calcium et le carbonate forment la pierre. Les quatre nombres dépendent de la température.",
+        "cube": "Presque tout le carbonate est devenu HCO₃⁻, deux pour chaque calcium. En emboîtant les quatre étapes, il reste une racine cubique. C’est une approximation ; la page calcule plus exactement.",
+        "cube_numbers": "Huit fois plus de CO₂ porte donc environ deux fois plus de pierre : à 10 °C, 129 mg par litre à 0,25 % et 273 mg à 2 %.",
+        "hardness": "La Suisse mesure la dureté de l’eau en degrés français (°fH). 10 mg de calcaire par litre font 1 °fH. 273 mg font 27 °fH, « assez dure » sur l’échelle suisse. Dans une vraie eau du robinet, le magnésium compte aussi.",
+        "kettle": "Deux choses agissent dans la bouilloire : l’eau cède son CO₂ à l’air, et l’eau chaude retient moins de calcaire que l’eau froide. Dans ce modèle, chacune seule laisserait environ 70 des 273 mg, les deux ensemble 22. Un litre par jour fait ainsi en un an une croûte de 92 g au plus. Le vinaigre la dissout : son acide change le carbonate en CO₂, qui s’échappe.",
+        "growth": "Voilà à quelle vitesse croît la pointe d’une stalagmite, d’après Dreybrodt et Romanov. Ce qui compte, c’est le calcium que l’eau apporte en plus de ce qu’elle peut retenir dans l’air de la grotte. t est la température en °C.",
+        "growth_numbers": "À 10 °C et avec 180 mg de trop par litre, c’est 0,28 mm par an, un mètre en quelque 3600 ans si tout restait pareil. Pour une eau semblable, Dreybrodt donne 0,2 à 2 mm par an ; de telles valeurs ont aussi été observées dans des grottes."
+      },
+      "computed": {
+        "system": "Ici, rien n’est calculé à petits pas. On cherche un seul nombre, l’acidité de l’eau. Tous les ions en découlent, avec le CO₂.",
+        "balance": "L’eau dans son ensemble n’est pas chargée : à gauche les charges positives, à droite les négatives. Une petite part du calcium tient à un HCO₃⁻ ou à un carbonate.",
+        "activity": "Les ions se retiennent les uns les autres, chacun compte donc un peu moins que un. Sans cette correction, d’après Debye et Hückel, on trouverait trop peu de pierre dissoute.",
+        "solved": "L’ordinateur coupe en deux, cinquante fois, l’intervalle entre pH 3 et pH 12, jusqu’à ce que les charges s’équilibrent. Puis il recalcule la correction et recommence, 14 fois.",
+        "checked": "Les constantes sont celles de Plummer et Busenberg, qui ont exploité en 1982 quelque 350 mesures nouvelles entre 0 et 90 °C. Avec les mêmes constantes, le programme PHREEQC du Service géologique des États-Unis donne la même chose à 0,1 % près jusqu’à 50 °C et à 0,7 % près jusqu’à 90 °C.",
+        "left_out": "On laisse surtout de côté le temps : une bouilloire ne bout que quelques minutes, et une part du calcaire reste dans le thé. L’eau dans la roche est souvent coupée de l’air du sol et dissout alors moins. Sont aussi laissés de côté le magnésium, le gypse et tout le reste dans l’eau, et le fait que l’air d’une cuisine contient plus de CO₂ que l’air dehors."
+      },
+      "sweet": {
+        "trick": "L’eau retient autant de pierre que son CO₂ le permet. Le sol lui en donne beaucoup, et dans la roche elle dissout ce qu’elle peut retenir. Là où le CO₂ s’échappe dans l’air, la pierre se dépose de nouveau. Stalagmite et croûte sont donc la même matière, venue de la même montagne : du carbonate de calcium.",
+        "numbers": "Sous l’air du dehors, un litre retient 69 mg à 10 °C. Un sol à 2 % de CO₂ en fait 273 mg. Dans la grotte, à 0,1 %, il peut encore retenir 94 mg, dans la bouilloire à 90 °C seulement 22 mg. Ce qu’il y a entre les deux devient pierre."
+      },
+      "symbols": {
+        "CaCO3": "carbonate de calcium, le calcaire",
+        "CO2": "dioxyde de carbone dissous dans l’eau",
+        "Ca": "ion calcium",
+        "HCO3": "ion hydrogénocarbonate",
+        "CO3": "ion carbonate",
+        "H": "ion hydrogène, ce qui est acide",
+        "OH": "ion hydroxyde",
+        "CaHCO3": "calcium lié à un HCO₃⁻",
+        "brackets": "quantité de la substance dans un litre",
+        "P": "pression du CO₂ dans l’air ; 1 % fait 0,01 atm",
+        "KH": "combien de CO₂ l’eau prend",
+        "K12": "avec quelle facilité le premier et le second H⁺ sont cédés",
+        "KC": "produit de solubilité du calcaire",
+        "c": "calcium dissous, autant que de calcaire dissous",
+        "W": "croissance de la pointe",
+        "alpha": "à quelle vitesse la pierre se dépose du film d’eau",
+        "cc": "calcium dans l’eau qui goutte, et ce qu’elle peut retenir dans l’air de la grotte",
+        "gamma": "combien compte un ion",
+        "z": "charge de l’ion, 1 ou 2",
+        "size": "taille de l’ion dans l’eau",
+        "I": "force ionique : tous les ions, chacun fois sa charge au carré, divisé par 2",
+        "A": "un nombre propre à l’eau, 0,51 à 25 °C",
+        "B": "un nombre propre à l’eau, 0,33 à 25 °C",
+        "b": "un petit nombre en plus, non nul pour le calcium seulement"
+      }
+    },
+    "checks": {
+      "cases": {
+        "limescale": {
+          "manual": {
+            "title": "Un litre à 25 °C : 166 mg",
+            "setting": "1 % de CO₂ dans le sol, 25 °C dans la montagne.",
+            "reads": "Manuel de PHREEQC, exemple 3 : de l’eau pure avec de la calcite et du CO₂ à 0,01 atm dissout 1,657 mmol de calcite dans un kilogramme. Une mmol pèse 100,087 mg.",
+            "why": "Vérifie la pierre dissoute face à un programme que d’autres ont écrit. Ses constantes sont un peu différentes ; cela fait 0,6 %."
+          },
+          "acidity": {
+            "title": "La même eau : pH 7,29",
+            "setting": "1 % de CO₂ dans le sol, 25 °C dans la montagne.",
+            "reads": "Manuel de PHREEQC, exemple 3, tableau 16 : pH 7,292.",
+            "why": "Vérifie l’acidité, dont découlent tous les ions. On admet 0,015 ; l’écart est de 0,005."
+          },
+          "cube": {
+            "title": "Avec la racine cubique : 268 mg",
+            "setting": "2 % de CO₂ dans le sol, 10 °C dans la montagne.",
+            "reads": "Dreybrodt : la quantité de calcaire croît avec la racine cubique du CO₂. Les nombres de K_H, K_1, K_2 et K_C sont ceux de Plummer et Busenberg, γ vient de l’équation de Davies.",
+            "why": "Vérifie la pierre dans l’eau sans le bilan des charges de la page. À la main manquent le carbonate et les paires ; cela fait 1,9 %.",
+            "step": "On a [Ca²⁺]·[CO₃²⁻] = K_C, et [CO₃²⁻] découle de K_H, K_1, K_2 et P. À chaque calcium reviennent deux HCO₃⁻. D’où 4c³·γ₁²·γ₂ = K_H·K_1·K_C·P/K_2."
+          },
+          "growth": {
+            "title": "La stalagmite : 0,27 mm par an",
+            "setting": "2 % de CO₂ dans le sol, 0,1 % dans la grotte, 10 °C.",
+            "reads": "Dreybrodt et Romanov, équations 3 et 5 : à 10 °C, α = 1,32·10⁻⁵ cm/s ; 1,168·10⁹ convertit en centimètres par an.",
+            "why": "Vérifie la croissance dans la grotte. L’écart de 2 % vient des deux quantités, calculées ici à la main.",
+            "step": "La racine cubique donne 2,68 mmol par litre pour le sol et 0,92 pour la grotte. La différence est de 1,76·10⁻⁶ mol/cm³. Cela fait 0,0271 cm par an."
+          },
+          "year": {
+            "title": "Un an de thé : 91 g de croûte",
+            "setting": "2 % de CO₂ dans le sol, 10 °C dans la montagne, 90 °C dans la bouilloire ; un litre par jour.",
+            "reads": "Wikipédia : l’eau chaude dissout moins de calcaire, et chauffer chasse le CO₂ ; les deux font déposer du calcaire.",
+            "why": "Vérifie la bouilloire. C’est le plus qui puisse se déposer si l’eau a assez de temps.",
+            "step": "La racine cubique donne 268 mg pour le sol et 18 mg pour 90 °C et 0,042 % de CO₂. La différence fois 365 litres fait 91 g."
+          }
+        }
+      },
+      "symbols": {
+        "limescale_m": "calcaire dissous",
+        "limescale_pH": "à quel point l’eau est acide",
+        "limescale_c": "calcium dissous",
+        "limescale_KH": "CO₂ dans l’eau pour chaque atmosphère",
+        "limescale_K12": "constantes des deux étapes de l’acide carbonique",
+        "limescale_KC": "produit de solubilité de la calcite",
+        "limescale_P": "pression du CO₂, 0,02",
+        "limescale_gamma": "combien comptent un ion à une charge et un ion à deux charges",
+        "limescale_W": "croissance de la pointe",
+        "limescale_alpha": "vitesse du dépôt à 10 °C",
+        "limescale_cc": "calcium dans l’eau qui goutte et à l’équilibre dans la grotte",
+        "limescale_M": "croûte en un an"
+      }
+    }
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "experiments": {
+    "billiards": {
+      "at": {
+        "table": "Sobre el paño de una mesa de billar hay dos bolas del mismo tamaño y el mismo peso. El taco lanza la bola blanca contra la bola de color, a la que golpea de lado.",
+        "rules": "Los jugadores conocen dos reglas sobre adónde va la bola blanca. Golpeada en el centro, de modo que se desliza sin efecto, sale en ángulo recto con la bola de color. Golpeada más arriba, de modo que rueda, sigue primero por esa línea y luego se curva hacia delante: tras un golpe a media bola deja su propia línea con unos 30°.",
+        "coriolis": "Por qué se curva lo calculó Gaspard-Gustave Coriolis en 1835, en un libro dedicado al juego del billar."
+      },
+      "table_view": "La mesa vista desde arriba: la bola blanca llega desde la izquierda y golpea la bola de color. A trazos: la línea de la bola blanca y las líneas a 90° y a 30°.",
+      "cue_view": "La bola blanca vista desde atrás: el punto marca dónde la golpea el taco",
+      "trick_view": "Las velocidades tras el golpe: la propia de la bola blanca a lo largo de la tangente, v₀, la que le daría su efecto, w₀, y adónde llevan cinco séptimos de una y dos séptimos de la otra, v_f",
+      "play": {
+        "title": "La mesa",
+        "hint": "Arrastre el asa sobre la línea de la bola de color para ajustar el corte, elija dónde golpea el taco y tire. La velocidad y el paño se ajustan más abajo.",
+        "shoot": "Tirar",
+        "caption": "El camino de la bola blanca es grueso mientras se desliza y fino en cuanto rueda; el punto marca dónde empieza a rodar. A trazos desde el punto de golpe: la tangente, a 90° del camino de la bola de color, y la línea a 30° de su propia línea.",
+        "stroke": "Dónde golpea el taco",
+        "strokes": {
+          "draw": "Retroceso",
+          "stun": "Seco",
+          "follow": "Seguida"
+        },
+        "tip": "Altura de la punta del taco sobre el centro",
+        "tip_hint": "En radios de la bola. Por encima del centro da efecto hacia delante, por debajo efecto hacia atrás. A 0,4, dos quintos del radio, la bola rueda desde el principio. La página toma este efecto como el efecto en el golpe.",
+        "cut": "Ángulo de corte",
+        "cut_hint": "Entre la línea de la bola blanca y la línea que une ambos centros en el golpe. 0° es un golpe lleno, 30° un golpe a media bola.",
+        "phase": {
+          "ready": "Lista, con un corte de {{cut}}°. Tire.",
+          "coming": "La bola blanca va hacia la bola de color.",
+          "sliding": "Golpe. La bola blanca se desliza sobre el paño.",
+          "rolling": "Ambas bolas siguen rodando en línea recta.",
+          "done": "Hecho: las bolas están quietas o han salido de la imagen."
+        },
+        "verdict": {
+          "stop": "La bola blanca se queda clavada: golpeó llena y sin efecto, dio toda su velocidad a la bola de color y no se quedó con nada.",
+          "full": "Con un golpe lleno, la bola blanca no conserva velocidad propia, solo su efecto. El paño lo convierte en rodadura: avanza o retrocede en línea recta a {{speed}} m/s, dos séptimos de lo que llevaba su efecto.",
+          "stun": "Un ángulo recto: sin efecto, la bola blanca sigue la tangente y se separa de la bola de color con {{between}}°. Sobre el paño solo se frena.",
+          "follow": "Más cerrado: la bola blanca se desliza primero por la tangente, en ángulo recto con la bola de color, y luego su efecto la curva {{bend}}° hacia delante. Se separa de la bola de color con {{between}}° y deja su propia línea con {{cue}}°.",
+          "draw": "Más abierto: la bola blanca se desliza primero por la tangente y luego su efecto hacia atrás la curva {{bend}}° hacia atrás. Se separa de la bola de color con {{between}}° y deja su propia línea con {{cue}}°."
+        }
+      },
+      "figures": {
+        "cut": "Ángulo de corte φ",
+        "fraction": "Fracción de bola",
+        "spin": "Efecto en el golpe, R·ω/v",
+        "cue": "Bola blanca respecto a su línea, θ",
+        "between": "Entre las dos bolas",
+        "bend": "Curvada mientras se desliza",
+        "stopped": "Se queda clavada.",
+        "slide": "La bola blanca se desliza durante",
+        "roll": "La bola blanca rueda desde",
+        "speed": "La bola blanca sigue rodando a",
+        "target_roll": "La bola de color rueda desde",
+        "stun_roll": "Golpeada en el centro, rueda desde"
+      },
+      "chart": {
+        "hint": "Adónde va la bola blanca con cada corte: sin efecto, rodando y con el taco donde usted lo ha puesto. Sin efecto sigue la tangente, 90° − φ; rodando se queda cerca de 30° en un amplio margen.",
+        "stun": "Sin efecto",
+        "rolling": "Rodando",
+        "yours": "Su golpe",
+        "angle": "Bola blanca respecto a su línea θ",
+        "cut": "Ángulo de corte φ",
+        "now": "su corte"
+      },
+      "change": {
+        "title": "Cambiar el tiro",
+        "hint": "La velocidad y el paño cambian cuánto tiempo y cuánto trecho se desliza la bola blanca, pero no adónde va al final.",
+        "speed": "Velocidad de la bola blanca en el golpe",
+        "speed_hint": "Con qué fuerza se tira la bola blanca. Al doble de velocidad, la curva es cuatro veces más larga.",
+        "friction": "Rozamiento de deslizamiento sobre el paño, μ",
+        "friction_hint": "Entre bola y paño, de 0,15 a 0,4, típicamente {{typical}}. El doble de rozamiento, la mitad de curva."
+      },
+      "model": {
+        "intro": "La página calcula dos bolas iguales sobre un paño horizontal en dos pasos: el golpe y luego la carrera sobre el paño. Cada uno tiene una solución cerrada; nada se calcula paso a paso.",
+        "hit": "En el golpe, las bolas solo se empujan a lo largo de la línea que une sus centros: se toman como lisas y perfectamente elásticas. Así, la bola de color toma la velocidad de la bola blanca a lo largo de esa línea, y la bola blanca conserva la parte transversal, a lo largo de la tangente. Su efecto lo conserva entero: unas bolas lisas no pueden transmitir ninguno.",
+        "tip": "El efecto viene del taco. Golpeada a la altura h sobre el centro, la bola gira además de avanzar. Con h = 2R/5 su giro corresponde a su velocidad y rueda desde el principio; por debajo del centro gira hacia atrás.",
+        "slip": "Sobre el paño, el punto de contacto de la bola resbala mientras su giro no corresponda a su velocidad. El rozamiento actúa contra el resbalamiento: frena el centro de la bola y cambia su giro, ambos en la dirección del propio resbalamiento, de modo que este se reduce sin girar.",
+        "parabola": "Una fuerza de tamaño y dirección constantes, como sobre una piedra lanzada: el camino es una parábola, como mostró Coriolis en 1835. Dura Δt; después la bola sigue rodando en línea recta.",
+        "final": "Hacia dónde sigue rodando: cinco séptimos de la velocidad que tenía tras el golpe, más dos séptimos de la velocidad que le daría su efecto. El rozamiento μ se cancela.",
+        "rolling": "Para una bola blanca que rueda en el golpe, de aquí sale su ángulo θ respecto a su propia línea (Wallace y Schroeder). Es como mucho 33,7°, con un corte de 28,1°, y se mantiene entre 27,3° y 33,7° desde un cuarto hasta tres cuartos de bola: la regla de los 30° de los jugadores.",
+        "stun": "Una bola que se desliza sin efecto – la bola de color tras el golpe, o una bola golpeada en el centro – rueda tras la distancia d y conserva cinco séptimos de su velocidad."
+      },
+      "symbols": {
+        "vO": "velocidad de la bola de color tras el golpe",
+        "vC": "velocidad de la bola blanca tras el golpe, a lo largo de la tangente",
+        "v": "velocidad de la bola blanca en el golpe",
+        "phi": "ángulo de corte, entre la línea de la bola blanca y la línea de los centros",
+        "R": "radio de la bola",
+        "omega": "giro de la bola",
+        "h": "altura de la punta del taco sobre el centro de la bola",
+        "u": "resbalamiento del punto de contacto sobre el paño",
+        "w": "velocidad que el giro solo daría a la bola rodando",
+        "mu": "rozamiento de deslizamiento entre bola y paño",
+        "g": "aceleración de la gravedad",
+        "dt": "cuánto tiempo se desliza la bola",
+        "u0": "resbalamiento justo después del golpe",
+        "vf": "velocidad en cuanto rueda",
+        "v0": "velocidad justo después del golpe",
+        "w0": "velocidad que le daría el giro justo después del golpe",
+        "theta": "ángulo de la bola blanca rodando respecto a su propia línea",
+        "d": "distancia hasta que rueda",
+        "p": "posición del centro de la bola",
+        "p0": "posición en el golpe",
+        "t": "tiempo desde el golpe",
+        "u0hat": "dirección del resbalamiento, la misma todo el tiempo"
+      },
+      "sweet": {
+        "intro": "El truco es el resbalamiento en el punto de contacto. El rozamiento tira en contra en una dirección fija hasta que desaparece, y con qué acaba la bola blanca queda fijado ya en el golpe: cinco séptimos de su velocidad y dos séptimos de lo que le daría su efecto.",
+        "view_hint": "A trazos: la velocidad de la bola blanca tras el golpe, v₀, y la de su efecto, w₀, ambas en unidades de su velocidad en el golpe. Continuas: cinco séptimos de una y dos séptimos de la otra, puestas una tras otra. La flecha v_f muestra hacia dónde sigue rodando.",
+        "now": "Aquí la bola blanca sale del golpe por la tangente a {{v0}} m/s, y su efecto la llevaría a {{w0}} m/s por su antigua línea; un signo menos significa hacia atrás. Cinco séptimos de lo uno y dos séptimos de lo otro: sigue rodando a {{vf}} m/s, a {{cue}}° de su línea.",
+        "stun": "Sin efecto no hay nada que sumar: la bola blanca se queda en la tangente, en ángulo recto con la bola de color, y se frena hasta cinco séptimos. Rodando, los dos séptimos del efecto apuntan por la antigua línea y tiran del camino hacia delante; con retroceso apuntan hacia atrás.",
+        "speed": "Ni la velocidad ni el paño aparecen en los cinco y dos séptimos. Un tiro más fuerte o un paño más liso solo estiran la curva: aquí la bola blanca se desliza durante {{slide}} s y rueda a partir de {{roll}} cm. Una bola golpeada en el centro a {{speed}} m/s se desliza {{stun}} cm antes de rodar.",
+        "approach": "En el camino del taco a la bola de color, el paño también convierte poco a poco cualquier efecto en rodadura. Por eso los jugadores golpean algo más abajo para un tiro seco desde lejos. La página omite ese tramo y toma el efecto que da el taco como el efecto en el golpe."
+      },
+      "computed": {
+        "system": "Aquí nada se resuelve paso a paso. La carrera de cada bola tiene una forma cerrada: mientras se desliza, su centro se mueve con aceleración constante; después, en línea recta a velocidad constante.",
+        "position": "Dónde está el centro en el instante t tras el golpe, mientras la bola se desliza; a partir de Δt avanza en línea recta a v_f.",
+        "drawing": "Así calcula la página la posición de ambas bolas en cada imagen. La carrera de la bola blanca hasta la bola de color se dibuja a la velocidad del golpe; lo que el paño le hace ahí se omite.",
+        "data": "Las bolas son de pool, de 57,15 mm (2,25 pulgadas) de diámetro. El rozamiento de deslizamiento del paño es 0,2, el valor típico que da Alciatore (de 0,15 a 0,4).",
+        "check": "Las pruebas de la página contrastan el cálculo con las fuentes: el ángulo recto del tiro seco y los 33,67° tras un golpe a media bola con las demostraciones técnicas de Alciatore, y el ángulo más abierto, 33,75°, hallado por bisección; el ángulo de una bola con retroceso con su fórmula para cualquier efecto; la distancia hasta rodar con sus 12/49 y los de Coriolis; y cuánto dura la curva, leído solo de las posiciones calculadas. Se calcula en su navegador, con las mismas fórmulas que el motor de la página.",
+        "left_out": "Se omite: el rozamiento entre las bolas, que desvía un poco la bola de color de la línea de los centros; las pequeñas pérdidas de las bolas en el golpe; el efecto lateral; la inclinación del taco y la velocidad que conserva; la resistencia a la rodadura, de modo que las bolas siguen rodando hasta salir de la imagen; las bandas; y el camino del taco a la bola de color."
+      }
+    },
+    "checks": {
+      "cases": {
+        "billiards": {
+          "stun": {
+            "title": "El ángulo recto: 90°",
+            "setting": "Un corte de 40°, el taco en el centro: sin efecto en el golpe; 2 m/s, paño 0,2.",
+            "reads": "Dos bolas lisas de igual masa, una en reposo: tras el golpe, una se mueve solo a lo largo de la tangente y la otra solo a lo largo de la línea de los centros. Sus caminos son perpendiculares (Alciatore, TP 3.1; la tangente en el glosario de Wikipedia).",
+            "why": "Comprueba el ángulo entre los caminos de las dos bolas cuando ambas ruedan: 90°, aunque la bola blanca se desliza primero."
+          },
+          "half_ball": {
+            "title": "La regla de los 30°: 33,67°",
+            "setting": "Un golpe a media bola, un corte de 30°; el taco dos quintos del radio por encima del centro, de modo que la bola blanca rueda en el golpe.",
+            "reads": "Una bola blanca que rueda deja su línea con θ, donde tan θ = sen φ·cos φ/(sen² φ + 2/5) y φ = arcsen(1 − f) para la fracción de bola f (Wallace y Schroeder; Alciatore, TP 3.3).",
+            "why": "Comprueba adónde va la bola blanca rodando de la página tras un golpe a media bola: a 33,67° de su línea."
+          },
+          "widest": {
+            "title": "El ángulo más abierto: 33,75°",
+            "setting": "Rodando, un corte de 28,13°.",
+            "reads": "El ángulo de la bola blanca rodando es máximo donde sen φ = √2/3, con un corte de 28,126°: 33,749° (Alciatore, TP 3.3).",
+            "why": "Comprueba el mayor ángulo que alcanza la bola blanca de la página entre todos los cortes, hallado por bisección entre 10° y 50°: 33,749°."
+          },
+          "draw": {
+            "title": "Cinco séptimos y dos séptimos",
+            "setting": "Un golpe a media bola, el taco dos quintos del radio por debajo del centro: retroceso.",
+            "reads": "La bola blanca acaba con cinco séptimos de su velocidad tras el golpe y dos séptimos de lo que le daría su efecto, sea cual sea el paño (Alciatore, TP A.4; Coriolis 1835): tan θ = 5v·sen φ·cos φ/(5v·sen² φ − 2Rω).",
+            "why": "Comprueba una bola blanca con retroceso, que vuelve: a 109,11° de su línea."
+          },
+          "roll": {
+            "title": "Hasta que rueda: 49,95 cm",
+            "setting": "Un golpe lleno a 2 m/s, paño 0,2: la bola de color sale a 2 m/s sin efecto, como una bola golpeada en el centro.",
+            "reads": "Una bola que se desliza sin efecto rueda tras d = 12·v²/(49·μ·g) (Alciatore, TP 4.1; en Coriolis, 24/49·W₀²/(2fg)).",
+            "why": "Comprueba cuánto se desliza la bola de color de la página antes de rodar: 49,95 cm."
+          },
+          "bend": {
+            "title": "El final de la parábola: 0,2523 s",
+            "setting": "El comienzo de la página: un golpe a media bola, rodando, 2 m/s, paño 0,2.",
+            "reads": "El resbalamiento mantiene su dirección, así que el camino es una parábola (Coriolis 1835) durante Δt = 2u₀/(7μg); para una bola blanca que rueda, Δt = (2v·sen φ/(7μg))·√(cos² φ + (sen φ − 1/sen φ)²) (Alciatore, TP A.4).",
+            "why": "Comprueba dónde deja de curvarse el camino calculado, leído solo de sus posiciones: 0,2523 s tras el golpe."
+          }
+        }
+      },
+      "symbols": {
+        "billiards_phi": "ángulo de corte",
+        "billiards_theta": "ángulo de la bola blanca respecto a su línea en cuanto rueda",
+        "billiards_f": "fracción de bola",
+        "billiards_v": "velocidad de la bola blanca en el golpe",
+        "billiards_vC": "velocidad de la bola blanca tras el golpe",
+        "billiards_vO": "velocidad de la bola de color tras el golpe",
+        "billiards_R": "radio de la bola",
+        "billiards_omega": "giro de la bola blanca, en torno al eje transversal a su línea",
+        "billiards_omega0": "giro justo después del golpe",
+        "billiards_r": "del punto de contacto hasta el centro",
+        "billiards_mu": "rozamiento de deslizamiento entre bola y paño",
+        "billiards_d": "distancia hasta que rueda",
+        "billiards_dt": "cuánto tiempo se curva el camino",
+        "billiards_u0": "resbalamiento del punto de contacto tras el golpe",
+        "billiards_vf": "velocidad en cuanto rueda",
+        "billiards_v0": "velocidad tras el golpe"
+      }
+    }
+  }
+}

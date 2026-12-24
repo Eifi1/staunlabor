@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "siphon": {
+      "at": {
+        "hose": "Egy kis tartály magasabban áll, és egy tömlő vezet ki a vízből a peremen át, kívül mélyebbre a víz felszínénél. Amíg üres, nem történik semmi.",
+        "full": "Ha egyszer teljesen megtöltjük, a víz szivattyú nélkül folyik: előbb felfelé a peremen át, aztán le a vödörbe. Így ürítenek akváriumot és boroshordót. Az eszköz neve szivornya.",
+        "here": "Itt magasabbra vezetheti a tömlőt, mint amit egy szoba enged, és az egészet ritka levegőbe viheti. Egyszer csak elszakad a víz."
+      },
+      "view_scene": "Egy tartály, a peremén átvezetett tömlő és alatta egy vödör",
+      "view_chart": "A víz nyomása a tömlő mentén",
+      "view_wall": "A teli tömlő, tetőpontján fallal, amelyet a víz mindkét oldalról nyom",
+      "view_cup": "Pitagorasz pohara, háromszor metszetben",
+      "scene": {
+        "air": "Levegő {{v}} kPa",
+        "limit": "Levegő tart: {{v}} m",
+        "crest": "Tető {{v}} kPa"
+      },
+      "play": {
+        "title": "Át a peremen",
+        "hint": "A tömlő először üres. Töltse meg, aztán mozgassa a tetőpontot, a kifolyót és a tengerszint feletti magasságot.",
+        "caption": "Balra a tetőpont magassága a vízfelszín fölött, jobbra a kifolyó mélysége alatta. A magas tömlőket összenyomva rajzoltuk. Szaggatottan: ilyen magasan tartja a levegő a nyugvó vizet, mielőtt a tetőponton felforrna.",
+        "fill": "Megtöltés",
+        "crest": "Tetőpont a víz fölött",
+        "crest_hint": "Teli tartálynál mérve. A jelek: 1,52 m, mint Hughes és Gurung kísérletében, és 10 m.",
+        "fall": "Kifolyó a víz alatt",
+        "fall_hint": "Ennyivel van a külső vég a teli tartály felszíne alatt. Negatív: fölötte van.",
+        "altitude": "Tengerszint feletti magasság",
+        "altitude_hint": "A levegő nyomását adja meg. A jelek: a Säntis, egy 2502 m-es svájci hegy, és 11 887 m (39 000 láb), ahol Hughes és Gurung az első forrást látta az alacsony nyomású kamrában.",
+        "status": {
+          "empty": "A tömlő nincs megtöltve. Benne a víz olyan magasan áll, mint a tartályban, és semmi sem folyik.",
+          "runs": "Folyik: {{flow}} l/min a {{rise}} m magas tetőponton át. Ott a víz nyomása még {{crest}} kPa.",
+          "boils": "A tetőponton a víz forr. Még {{flow}} l/min jut át rajta, utána gőzön át hull.",
+          "parts": "A víz elszakadt. A tetőpontig {{rise}} m van, a levegő itt csak {{limit}} m vizet tart.",
+          "level": "A felszín és a kifolyó egy magasságban van: megáll. A tömlő tele marad, lejjebb tartva tovább folyik.",
+          "back": "A kifolyó magasabban van a víz felszínénél. A víz visszafolyt a tartályba, a tömlő üres.",
+          "dry": "A felszín a tömlő szájáig süllyedt. A tömlő levegőt szív, és vége."
+        },
+        "flow_tile": "Átfolyás",
+        "speed_tile": "Sebesség a tömlőben",
+        "ideal_tile": "Súrlódás nélkül ennyi volna",
+        "crest_tile": "Nyomás a tetőponton",
+        "air_tile": "A levegő nyomása",
+        "limit_tile": "Ennyi nyugvó vizet tart a levegő"
+      },
+      "chart": {
+        "caption": "A víz nyomása, a vákuumtól számítva. Felső szaggatott vonal: a levegő. Alsó: 3,2 kPa, itt forr a 25 °C-os víz.",
+        "axis_pressure": "Nyomás (kPa)",
+        "boils": "itt forr",
+        "inlet": "nyílás a tartályban",
+        "crest": "tetőpont",
+        "outlet": "kifolyó",
+        "empty": "A tömlő nincs tele"
+      },
+      "wall": {
+        "tank": "a tartályból",
+        "outlet": "a kifolyóból",
+        "sea": "a tengernél: {{tank}} − {{out}} = {{rest}} kPa",
+        "thin": "9000 m-en: {{tank}} − {{out}} = {{rest}} kPa",
+        "caption": "Képzeletbeli fal a tetőponton, a tömlő tele, a víz nyugszik. Ha kihúzzuk, a különbség kifelé tolja a vizet."
+      },
+      "cup": {
+        "holds": "tart",
+        "starts": "megindul",
+        "drains": "majdnem kiürül",
+        "caption": "A pohár közepén szivornya rejtőzik. Ha a bor a tetőpontja fölé emelkedik, magától megtölti."
+      },
+      "sweet": {
+        "trick": "A nehézségi erő viszi át. Képzeljen a tetőpontra egy falat: a víz mindkét oldalról nyomja, de minden méter magasság 9,8 kPa-t elvesz. Mivel a kifolyó mélyebben van a vízfelszínnél, az ő oldalán kevesebb marad. Ezért a tartály vize tolja tovább, felfelé is.",
+        "air": "A levegő mindkét végét egyformán nyomja, és kiesik a különbségből: az 3,91 kPa a tengernél és 9000 m-en is. A vizet tehát nem hajthatja. De összetartja: a nyomása nélkül a közönséges víz a tetőponton felforrna, és az oszlop elszakadna.",
+        "dispute": "Régóta vitatják: a levegő tolja fel a vizet, vagy a víz húzza magát, mint egy lánc? A gondosan gáztalanított víz valóban összetart. Boatwright, Hughes és Barry 2015-ben 15 m-es tetőponton vezette át, ahol a levegő csak 9,94 m-t tart. Fordítva: a közönséges szivornya akkor is tovább folyik, ha nem túl nagy légbuborék választja el benne a vizet.",
+        "cup": "Pitagorasz pohara maga tölti meg a szivornyáját: a tetőpontja alá töltve tart, aki mohóbban tölt, szinte mindent elveszít. Alexandriai Hérón az 1. században írt le ilyen edényt. Pitagorasz neve csak újabban kapcsolódott hozzá."
+      },
+      "model": {
+        "intro": "Mindkét végre ugyanaz a levegő nyom. A vízfelszín és a kifolyó között ezért csak a magasságkülönbség számít. Hogy a tömlő közben milyen magasra emelkedik, Bernoulli szerint mindegy.",
+        "free": "Súrlódás nélkül a víz olyan gyors lenne, mintha szabadon esne a felszíntől a kifolyóig: 40 cm-nél 2,80 m/s.",
+        "friction_intro": "A 12 mm átmérőjű tömlő erősen fékez. Súrlódása a hosszával nő, ezért magas tetőponton át mégis lassabban folyik a víz.",
+        "friction": "A magasságkülönbség mindkettőt fedezi: a víz mozgását és a súrlódást az egész tömlőn.",
+        "factor": "Balra a sima áramlás, jobbra az örvénylő Blasius szerint. A modell a nagyobbikat veszi. Kezdetben a Reynolds-szám 17 300: örvénylik.",
+        "crest_intro": "A tetőponton a legkisebb a nyomás. Ha a gőznyomásig csökken, a víz felforr, pedig csak 25 °C-os.",
+        "crest": "A levegő nyomásából három dolog vonódik le: a magasság, a mozgás és a súrlódás az emelkedő részben. Kezdetben 101,3 kPa-ból 94,3 marad.",
+        "limit": "Ilyen magasan tartja a levegő a nyugvó vizet: a tengernél 10,04 m, a 2502 m-es svájci Säntisen 7,31 m. Az áramló víz kicsit hamarabb forr.",
+        "numbers": "Az oldal kezdetén a víz 2,80 helyett 1,30 m/s-mal folyik, ez percenként 8,8 liter, és a nyílás fölötti 4 liter 33 másodperc alatt kifolyik. 8 m-es tetőpontnál már csak 2,6 liter percenként, 9,84 m-nél pedig a tengernél felforr.",
+        "chamber": "Hughes és Gurung 2014-ben 1,52 m-es szivornyát tett egy alacsony nyomású kamrába. A földön percenként 5,6 liter folyt, a modell szerint 5,9. Emelkedés közben az átfolyás alig változott, míg 39 000 lábnál kis vízesés jelent meg a tetőpont mögött. 40 000 és 41 000 láb között az oszlop elszakadt. A modellben az első 38 600, a második 40 800 lábnál történik, kb. 12,4 km-en.",
+        "beyond": "A vízesésnél az átfolyás kevésbé egyezik: 40 000 lábnál percenként 4,1 litert mértek, a modell 3,3-at ad. A tömlőjük hosszát sem adják meg. A modell a magasságokból számítja."
+      },
+      "computed": {
+        "speed": "Mivel a súrlódási tényező maga is a sebességtől függ, az oldal ötvenszer felezi az intervallumot, amíg a magasság és a felhasznált rész egyezik. A tömlő hossza a függőleges út fel és le.",
+        "level": "A magasságkülönbség csökken, ahogy a tartály ürül, és vele a sebesség is. A számítás 0,05 másodperces lépésekben halad.",
+        "boils_intro": "Ha a tetőponton forr, a kifolyó már nem számít. Csak annyi jut át, amennyit a levegő az emelkedő részen a tetőpontig felemel.",
+        "boils": "Ami a levegő nyomásából a gőz és a magasság után marad, az hajtja a vizet a tetőpontig. Ez a számítás a sajátunk, Hughesnál és Gurungnál nem szerepel.",
+        "sources": "A tetőpont egyenlete és a határ Hughesnál és Gurungnál (Scientific Reports, 2014), valamint Boatwrightnál, Hughesnál és Barrynál (uo., 2015) áll, ott súrlódás nélkül. A súrlódási tényezők, a gőznyomás és a pohár a Wikipédiában található. A levegő nyomása az amerikai standard légköré. A tartály feltételezett: 200 cm², a tömlő szája 20 cm-rel a felszín alatt.",
+        "left_out": "Kihagytuk: a közönséges vízből kiváló gázt, amely a tetőponton gyűlik, és hamarabb megszakítja a magas szivornyát; a gáztalanított vizet, amely jóval magasabbra jut; a nyílás és a kanyarok ellenállását; a megtöltést; a levegőt, amely a kifolyónál kissé erősebben nyom, mint a vízfelszínen."
+      },
+      "symbols": {
+        "v0": "sebesség súrlódás nélkül",
+        "g": "nehézségi gyorsulás",
+        "h": "a kifolyó mélysége a vízfelszín alatt",
+        "v": "sebesség a tömlőben",
+        "f": "súrlódási tényező",
+        "L": "a tömlő hossza",
+        "L1": "az emelkedő rész hossza",
+        "D": "a tömlő belső átmérője",
+        "Re": "Reynolds-szám",
+        "rho": "a víz sűrűsége",
+        "eta": "a víz viszkozitása",
+        "p": "a víz nyomása a tetőponton",
+        "p0": "a levegő nyomása",
+        "pv": "a víz gőznyomása",
+        "H": "a tetőpont magassága a vízfelszín fölött",
+        "Hmax": "a nyugvó víz legnagyobb magassága",
+        "t": "idő",
+        "a": "a tömlő keresztmetszete",
+        "A": "a tartály területe"
+      }
+    },
+    "checks": {
+      "cases": {
+        "siphon": {
+          "free": {
+            "title": "Súrlódás nélkül: 2,80 m/s",
+            "setting": "Tetőpont 50 cm-rel a felszín fölött, kifolyó 40 cm-rel alatta.",
+            "reads": "Csak a magasságkülönbség számít, a tetőpont magassága nem.",
+            "why": "A Bernoulli szerinti sebességet ellenőrzi. Kézzel: √(2 · 9,81 · 0,4) = 2,80 m/s."
+          },
+          "metered": {
+            "title": "Mérve: percenként 5,6 liter",
+            "setting": "Hughes és Gurung tömlője: 12 mm, tetőpont 1,52 m, különbség 40 cm.",
+            "reads": "Az átfolyás a sebességből és a keresztmetszetből, a sebesség súrlódással.",
+            "why": "A súrlódást egy méréssel veti össze. Az oldal 5,9-et ad, 6%-kal többet. A szerzők nem adják meg a tömlő hosszát, itt a magasságokból számítjuk; csapjaik és az áramlásmérő hiányoznak."
+          },
+          "highest": {
+            "title": "99,8 kPa-nál a levegő 9,94 m-t tart",
+            "setting": "A levegő Boatwright, Hughes és Barry kísérletének napján; az oldal 9,8 m-es tetőpontra áll.",
+            "reads": "A levegő nyomása mínusz a gőznyomás, osztva egy köbméter víz súlyával.",
+            "why": "A közönséges víz határát ellenőrzi. Az oldal 9,88 m-t ad, 0,6%-kal kevesebbet. Az ő gáztalanított vizük magasabban is átfolyt."
+          },
+          "waterfall": {
+            "title": "A vízesés a tömlőben: 11 887 m",
+            "setting": "Ugyanaz a tömlő egyre ritkább levegőben; azt a magasságot keressük, ahonnan a tetőponton forr.",
+            "reads": "A levegő nyomása éppen elég a gőzre, a magasságra, a mozgásra és a súrlódásra.",
+            "why": "Az első forrást ellenőrzi: 39 000 lábnál volt épp látható; az oldal 11 758 m-t, 38 600 lábat talál."
+          },
+          "parts": {
+            "title": "Az oszlop elszakad: 12 344 m körül",
+            "setting": "Ugyanaz a tömlő még magasabban; az oldal 41 000 lábra, 12 497 m-re áll.",
+            "reads": "A levegő már a nyugvó vizet sem tartja meg a tetőpontig.",
+            "why": "A szakadást ellenőrzi: 40 000 és 41 000 láb között történt, itt a közepét vesszük. Az oldal 12 441 m-t, 40 800 lábat talál."
+          },
+          "smooth": {
+            "title": "Magas és lassú: 8,1 cm/s",
+            "setting": "Tetőpont 9 m, a kifolyó csak 3 cm-rel a felszín alatt.",
+            "reads": "Sima áramlásnál egyedül a viszkozitás szabja meg a tempót: Hagen és Poiseuille törvénye.",
+            "why": "A sima áramlást ellenőrzi. Az oldal 8,0 cm/s-ot ad, 1%-kal kevesebbet, mert a víz mozgását is számolja.",
+            "step": "A sima áramlás súrlódási tényezője 64/Re. Ha ezt a tömlő nyomásveszteségébe írjuk, és azt ρ·g·h-val tesszük egyenlővé, v = ρ·g·h·D²/(32·η·L) marad. Ha h = 3 cm, D = 12 mm és L = 18,23 m, ez 8,1 cm/s."
+          }
+        }
+      },
+      "symbols": {
+        "siphon_v0": "sebesség súrlódás nélkül",
+        "siphon_g": "nehézségi gyorsulás",
+        "siphon_h": "a kifolyó mélysége a vízfelszín alatt",
+        "siphon_v": "sebesség a tömlőben",
+        "siphon_f": "súrlódási tényező",
+        "siphon_L": "a tömlő hossza",
+        "siphon_L1": "az emelkedő rész hossza",
+        "siphon_D": "a tömlő belső átmérője",
+        "siphon_rho": "a víz sűrűsége",
+        "siphon_eta": "a víz viszkozitása",
+        "siphon_p0": "a levegő nyomása",
+        "siphon_pv": "a víz gőznyomása",
+        "siphon_H": "a tetőpont magassága a vízfelszín fölött",
+        "siphon_Hmax": "a nyugvó víz legnagyobb magassága",
+        "siphon_Q": "átfolyás",
+        "siphon_z": "tengerszint feletti magasság"
+      }
+    }
+  }
+}

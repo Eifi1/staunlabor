@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "caesar": {
+      "at": {
+        "wheel": "Dos anillos con el alfabeto, uno sobre otro; el interior gira. Con la D del anillo interior bajo la a del exterior, cada letra se convierte en la que está tres posiciones más allá: así dicen que cifraba César sus cartas.",
+        "write": "Quien conoce el desplazamiento lee el texto cifrado en un momento. Quien no lo conoce ve una sopa de letras, pero una en la que cada letra aparece tan a menudo como en el texto claro, solo que con otro nombre.",
+        "crack": "Aquí la página descifra su texto solo a partir de esas frecuencias. Acórtelo hasta que la página se equivoque: ¿cuánto texto hace falta?"
+      },
+      "view_wheel": "El disco de César: fuera el texto claro, dentro el cifrado, girado según el desplazamiento",
+      "view_profile": "Con qué frecuencia aparece cada letra en el texto cifrado, con las proporciones de la lengua",
+      "view_chi": "χ² para cada uno de los 26 desplazamientos",
+      "play": {
+        "title": "El disco y el texto cifrado",
+        "hint": "Escriba un texto propio o tome el comienzo del libro. La página lo desplaza y luego busca el desplazamiento solo a partir de las frecuencias de sus letras, con tantas letras como usted le deje.",
+        "language": "Lengua",
+        "languages": {
+          "de": "Alemán",
+          "en": "Inglés",
+          "fr": "Francés",
+          "es": "Español",
+          "it": "Italiano"
+        },
+        "text": "Texto claro",
+        "text_hint": "Ä, ö, ü pasan a ae, oe, ue y ß a ss; los demás acentos se quitan. Espacios, cifras y signos de puntuación se quedan como están y no cuentan.",
+        "source": "Comienzo del libro: {{source}}, según el Proyecto Gutenberg (dominio público).",
+        "sample": "Comienzo del libro",
+        "all": "Todas las letras",
+        "shift": "Desplazamiento",
+        "shift_hint": "Cuánto está girado el anillo interior: 3 era el desplazamiento de César; 0 deja el texto como está.",
+        "used": "Letras para descifrar",
+        "used_hint": "Solo las primeras tantas letras del texto cifrado entran en el recuento.",
+        "cipher": "Texto cifrado",
+        "read": "Desplazado {{shift}} hacia atrás",
+        "caption": "Fuera el texto claro, dentro el cifrado: cada letra está sobre aquella en la que se convierte. En color la letra más frecuente de la lengua y su pareja; en el centro, el desplazamiento.",
+        "profile_caption": "Barras: con qué frecuencia aparece cada letra entre las contadas del texto cifrado. Puntos: las proporciones de la lengua, movidas según el desplazamiento supuesto. Donde coinciden, el desplazamiento está encontrado.",
+        "chi_caption": "χ² para cada desplazamiento de 0 a 25: cuanto menor, mejor encajan las letras devueltas con la lengua. La barra más corta es la conjetura; el triángulo, el desplazamiento verdadero.",
+        "status": {
+          "right": "Con {{n}} letras, χ² apunta al desplazamiento {{guess}}: correcto, el texto está descifrado.",
+          "wrong": "Con {{n}} letras, χ² apunta al desplazamiento {{guess}}: incorrecto, es {{shift}}. Demasiado poco texto.",
+          "tie": "Con {{n}} letras, los desplazamientos {{tied}} encajan igual de bien; el recuento no puede decidir (el correcto sería {{shift}}).",
+          "empty": "El texto no tiene ninguna letra que la página pueda contar."
+        },
+        "figures": {
+          "letters": "Letras contadas",
+          "guess": "Desplazamiento supuesto",
+          "chi": "χ² de la conjetura",
+          "rule": "Por la letra más frecuente"
+        }
+      },
+      "run": {
+        "title": "¿Cuánto texto hace falta?",
+        "hint": "La página sortea textos al azar con las proporciones de letras de la lengua, letra a letra, y descifra cada uno de nuevo tras cada letra. La curva muestra qué proporción se descifra bien con cuántas letras.",
+        "run": "Descifrar 1000 textos",
+        "empty": "Aún no hay textos. Pulse «Descifrar 1000 textos».",
+        "axis_letters": "letras",
+        "axis_share": "descifrados bien (%)",
+        "series": "χ² sobre todas las letras",
+        "even": "la mitad",
+        "nine": "nueve de cada diez",
+        "count": "Textos descifrados",
+        "even_from": "La mitad desde letras",
+        "nine_from": "Nueve de diez desde letras",
+        "at_used": "Bien con {{n}} letras",
+        "sample_text": "Así es el primer texto al azar:"
+      },
+      "trick": {
+        "chi": "χ² sobre todas las letras",
+        "top": "solo la letra más frecuente",
+        "axis_letters": "letras",
+        "axis_share": "descifrados bien (%)",
+        "nine": "nueve de cada diez",
+        "caption": "Proporción de 1000 textos alemanes al azar cuyo desplazamiento se encuentra, frente a su longitud: con χ² sobre las 26 letras y solo con la más frecuente."
+      },
+      "model": {
+        "intro": "Las letras se convierten en números, a = 0 hasta z = 25, y el disco cuenta módulo 26: lo que pasa de la z vuelve a empezar en la a (Wikipedia, «Caesar cipher»).",
+        "wheel": "Cifrar avanza cada letra k posiciones; descifrar, k hacia atrás. Dos desplazamientos son uno por su suma: cifrar dos veces no ayuda.",
+        "fold": "Antes, el texto se lleva a las 26 letras: ä, ö, ü pasan a ae, oe, ue y ß a ss, como cuenta la tabla alemana de frecuencias; los demás acentos se quitan (é a e, ñ a n). Espacios, cifras y signos de puntuación se quedan como están y ni se desplazan ni se cuentan.",
+        "shares": "Las proporciones p_j de las letras: el alemán según Beutelspacher («Kryptologie», 2005), como las recoge la Wikipedia alemana, e 17,40 %, n 9,78 %, i 7,55 %; con ß como ss, una e es el 17,29 % de todas las letras. El inglés según Lewand, y el francés, el español y el italiano como los recoge la Wikipedia inglesa, sus letras con acento sumadas a la letra base.",
+        "chi": "Para cada uno de los 26 desplazamientos k se devuelve el texto cifrado y se compara su recuento con el esperado: la χ² de Pearson. Gana la menor desviación; dos iguales hasta una billonésima son un empate. El comienzo de la novela de Kafka (334 letras) queda así descifrado a partir de su octava letra, con cualquier desplazamiento.",
+        "chance": "¿Con qué frecuencia sale bien? Un texto al azar de n letras se sortea letra a letra según las proporciones, cada una independiente de la anterior: sin palabras, sin pares de letras. Una sola letra es siempre una e para χ²: eso acierta con la probabilidad p_e, un 17,29 % en alemán.",
+        "run": "La proporción de textos bien descifrados entre T textos al azar; un empate entre varios desplazamientos cuenta como cara o cruz. Los textos alemanes se descifran la mitad de las veces desde 5 letras y nueve de cada diez desde 14 (10 000 textos; los primeros 1000 lo logran desde 13, y 99 de cada 100 desde 34). Para nueve de cada diez, el inglés necesita 17 letras, el francés y el español 14, el italiano 11 (1000 textos cada uno).",
+        "keys": "El desplazamiento solo tiene 26 claves, y 25 de ellas cambian algo; una sustitución cualquiera, cada letra por otra cualquiera, tiene 26! ≈ 4,03 · 10²⁶. La distancia de unicidad de Shannon dice a partir de cuántas letras, en promedio, solo una clave da todavía un texto con sentido (Wikipedia, «Unicity distance»):",
+        "unicity": "Con la redundancia del inglés, D = 3,2 bits por letra, son 1,47 letras para el desplazamiento y 27,6 para la sustitución cualquiera. Quien lee palabras descifra un desplazamiento con pocas letras; el recuento necesita más, porque solo ve cuántas veces aparece una letra, no dónde."
+      },
+      "computed": {
+        "system": "No hay pasos de tiempo: el recuento, χ² para los 26 desplazamientos, el menor. Para los textos al azar, de nuevo tras cada letra, y para ello con un atajo:",
+        "shortcut": "χ² ordena los desplazamientos igual que S_k, que cuenta con los pesos w_j. Cuando la letra i llega por (c + 1)-ésima vez, cada S_k crece en (2c + 1)/w: 26 sumas por letra en vez de 676.",
+        "draw": "Cada letra sale de un número al azar u entre 0 y 1 del generador Mulberry32, el texto t de la semilla de la página más t, su i-ésima letra del i-ésimo sorteo: estirado a la suma W de los pesos y redondeado hacia abajo, cae en la primera letra cuya suma acumulada W_j lo supera. El navegador sortea los mismos textos que el servidor, bit a bit.",
+        "data": "Los comienzos de los libros son de dominio público, según el Proyecto Gutenberg: Kafka, «Die Verwandlung» (1915); Austen, «Pride and Prejudice» (1813); Proust, «Du côté de chez Swann» (1913); Cervantes, «Don Quijote» (1605); Collodi, «Le avventure di Pinocchio» (1883).",
+        "left_out": "Se omite: el orden de las letras, pares y palabras que una persona usa y el recuento no; textos cuyas proporciones quedan lejos de las de su lengua, como listas de nombres o textos sin e; otros alfabetos; cifrados con más de un desplazamiento."
+      },
+      "sweet": {
+        "trick": "Un desplazamiento solo cambia el nombre de las letras; cuántas veces aparece cada una se mantiene. Las barras del texto cifrado son las de la lengua, movidas según el desplazamiento. χ² coloca las proporciones de la lengua sobre el recuento en cada una de las 26 posiciones y toma aquella en que mejor encajan, con todas las letras, también las raras: una letra donde la lengua espera una q o una x cuesta mucho.",
+        "numbers": "Guiarse solo por la letra más frecuente no basta ni de lejos. Con 10 letras, esa regla encuentra el desplazamiento de un texto alemán una de cada tres veces, la mitad de las veces solo desde 21 letras, y con 100 letras aún falla una de cada ocho. χ² sobre todas las letras acierta el 82 % de las veces con 10 letras, nueve de cada diez desde 13 y siempre desde 87."
+      },
+      "symbols": {
+        "x": "número de una letra del texto claro, a = 0 hasta z = 25",
+        "y": "número de una letra del texto cifrado",
+        "k": "desplazamiento, de 0 a 25",
+        "ED": "cifrar y descifrar con el desplazamiento k",
+        "chi": "χ² de Pearson del texto cifrado devuelto k posiciones, frente a la lengua",
+        "C": "cuántas veces aparece la letra i en el texto cifrado contado",
+        "n": "letras contadas",
+        "p": "proporción de la letra j en la lengua",
+        "khat": "el desplazamiento supuesto, el de menor χ²",
+        "P": "proporción de textos de n letras cuyo desplazamiento se encuentra",
+        "T": "número de textos al azar",
+        "K": "los desplazamientos con la menor χ² en el texto t, varios en un empate",
+        "pe": "proporción de la letra más frecuente, la e en alemán",
+        "U": "distancia de unicidad, en letras",
+        "N": "número de claves: 26 para el desplazamiento, 26! para la sustitución cualquiera",
+        "D": "redundancia de la lengua por letra",
+        "S": "la suma que ordena los desplazamientos como χ²",
+        "w": "peso de la letra j: su proporción en milésimas de punto porcentual",
+        "W": "suma de todos los pesos",
+        "i": "la letra recién sorteada",
+        "c": "cuántas veces había salido antes",
+        "u": "número al azar entre 0 y 1",
+        "Wj": "suma acumulada de los pesos hasta la letra j"
+      }
+    },
+    "checks": {
+      "cases": {
+        "caesar": {
+          "wheel": {
+            "title": "El ejemplo de Wikipedia: 35 de 35 letras",
+            "setting": "Inglés, la frase de Wikipedia con todas las letras, desplazamiento 23.",
+            "reads": "Wikipedia cifra con un desplazamiento de 3 a la izquierda, equivalente a uno de 23 a la derecha: THE QUICK BROWN FOX JUMPS OVER THE LAZY DOG se convierte en QEB NRFZH YOLTK CLU GRJMP LSBO QEB IXWV ALD. Como fórmula, E_n(x) = (x + n) mod 26, con A → 0 hasta Z → 25.",
+            "why": "Comprueba el disco de la página letra a letra frente al texto cifrado de la fuente: un error de sentido, o al pasar de la Z, afectaría a la mayoría de las 35 letras."
+          },
+          "worked_key": {
+            "title": "El ejemplo de Practical Cryptography: clave 7",
+            "setting": "Inglés, el texto del ejemplo descifrado, desplazamiento 7.",
+            "reads": "Practical Cryptography descifra un texto de 162 letras con cada una de las 25 claves posibles y calcula para cada una χ²(C, E) = Σ (C_i − E_i)²/E_i, C_i contado, E_i esperado. Con la clave 7 es 33,67; con todas las demás, más de 460: la clave era 7.",
+            "why": "Comprueba que la menor χ² de la página cae en la misma clave. La página cuenta con las proporciones inglesas de Lewand, que también usa la calculadora de la fuente, y obtiene χ² = 30,7 con la clave 7 en lugar de 33,67, y 1631,1 con la clave 0 en lugar de 1634,09: la tabla del ejemplo difiere en las últimas cifras, la clave no."
+          },
+          "one_letter": {
+            "title": "Una letra: descifrado el 17,29 % de las veces",
+            "setting": "Alemán, 10 000 textos al azar desde la semilla de la página, 1 letra contada.",
+            "reads": "Beutelspacher, según la Wikipedia alemana: E 17,40 %, N 9,78 %, I 7,55 % … ẞ 0,31 %, las diéresis contadas como ae, oe y ue, la ß como carácter propio. Practical Cryptography: χ²(C, E) = Σ (C_i − E_i)²/E_i.",
+            "why": "Comprueba el generador de azar y el recuento de la página en un caso que se resuelve a mano. Una proporción de 10 000 textos varía un 6,6 % con tres desviaciones típicas; la página obtiene un 17,66 %, un 2,1 % de diferencia.",
+            "step": "Con una sola letra, χ² es mínima donde la letra se lee como la más frecuente de la lengua; el texto queda descifrado justo cuando su letra es una e. Con ß como ss: 17,40/(100,31 − 0,31 + 2 · 0,31) = 17,40/100,62 = 0,17293."
+          },
+          "three_letters": {
+            "title": "Tres letras: descifrado el 35,75 % de las veces",
+            "setting": "Alemán, 10 000 textos al azar desde la semilla de la página, 3 letras contadas.",
+            "reads": "Las mismas proporciones según Beutelspacher, la misma χ² según Practical Cryptography; Wikipedia: un ordenador compara la distribución observada de las letras con la esperada, por ejemplo con el estadístico chi cuadrado.",
+            "why": "Comprueba el atajo de la página, que lleva χ² adelante tras cada letra mediante S_k, frente a la propia χ², escrita sobre las 26 letras. La página obtiene un 36,14 %, un 1,1 % de diferencia; tres desviaciones típicas de 10 000 textos son un 4,0 %.",
+            "step": "Tres letras pueden caer de 3276 maneras, como recuento. Cada una se pondera con su probabilidad 3!/∏C_i! · ∏p_i^C_i, se calcula χ² para los 26 desplazamientos y se cuenta si la menor está en el correcto, un empate repartido: en total 0,3575."
+          },
+          "unicity": {
+            "title": "Sustitución cualquiera: 27,6 letras",
+            "setting": "Inglés.",
+            "reads": "Wikipedia: la distancia de unicidad esperada es U = H(k)/D, H(k) la entropía de las claves, D la redundancia en bits por carácter. Una sustitución simple tiene 26! = 4,0329 × 10^26 = 2^88,4 claves, H(k) = log₂(26!) = 88,4 bits; para el inglés D = 3,2, así que U = 88,4/3,2 = 28.",
+            "why": "Comprueba la fórmula con la que la página da al desplazamiento, con sus 26 claves, 1,47 letras, en la cifra de la fuente: log₂(26!)/3,2 = 27,62 frente a 88,4/3,2 = 27,625. El 88,4 de la fuente está redondeado a la décima, así que se permite 6 · 10⁻⁴."
+          }
+        }
+      },
+      "symbols": {
+        "caesar_E": "letra cifrada",
+        "caesar_x": "número de la letra del texto claro, A = 0 hasta Z = 25",
+        "caesar_n": "desplazamiento a la derecha",
+        "caesar_chi": "χ² de Pearson de un descifrado",
+        "caesar_Ci": "cuántas veces se cuenta la letra i",
+        "caesar_Ei": "cuántas veces se espera en la lengua",
+        "caesar_khat": "la clave con la menor χ²",
+        "caesar_P": "proporción de textos de n letras cuyo desplazamiento se encuentra",
+        "caesar_pE": "proporción de la E en alemán, con ß contada como ss",
+        "caesar_pi": "proporción de la letra i en alemán",
+        "caesar_K": "los desplazamientos con la menor χ²",
+        "caesar_U": "distancia de unicidad, en letras",
+        "caesar_H": "entropía de las claves",
+        "caesar_D": "redundancia del inglés por letra"
+      }
+    }
+  }
+}

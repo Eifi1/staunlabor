@@ -10,6 +10,7 @@ import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
 import { DarkmatterComputed, DarkmatterModel, DarkmatterTrick } from "./darkmatter-sections";
 import { CurveChart, GalaxyView } from "./darkmatter-views";
+import { CHECKS } from "./checks/darkmatter";
 import { ExhibitFrame } from "./exhibit-frame";
 import { startsRunning, useRunning } from "./play";
 import { RestartButton, RunPauseButton } from "./play-controls";
@@ -57,6 +58,7 @@ export function DarkmatterPage() {
   return (
     <ExhibitFrame
       exhibit="darkmatter"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.darkmatter.at.galaxy")}</p>

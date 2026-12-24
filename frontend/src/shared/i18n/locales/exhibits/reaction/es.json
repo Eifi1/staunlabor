@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "reaction": {
+      "at": {
+        "dish": "En un vaso de precipitados se agita un líquido transparente con un colorante disuelto. Es rojo. De pronto se vuelve azul, luego rojo otra vez, despacio, y unos minutos después azul de nuevo, por sí solo, una y otra vez, durante mucho tiempo.",
+        "layer": "Vertido como capa fina en una placa plana, el mismo líquido hace más: desde puntos sueltos se extienden anillos azules que desaparecen donde dos se encuentran. Donde un anillo se rompe, sus extremos se enrollan en espirales. Un clásico de la clase de química."
+      },
+      "play": {
+        "title": "El vaso agitado",
+        "hint": "Ajuste el factor f y observe el color y las dos concentraciones de abajo: ¿se calma el vaso o sigue cambiando?",
+        "view": "El vaso de lado, el líquido coloreado según la parte de catalizador oxidado",
+        "caption": "Rojo: el catalizador reducido. Azul: oxidado.",
+        "clock": "{{min}} min",
+        "speed_60": "Un minuto por segundo",
+        "speed_240": "Cuatro minutos por segundo",
+        "f": "Factor f",
+        "f_hint": "Cuánto bromuro forma el paso lento por cada ion de catalizador que vuelve a reducir: el freno de la reacción.",
+        "regime_flashing": "Sigue cambiando: rojo, un destello azul, rojo otra vez despacio; la mezcla en reposo es inestable.",
+        "regime_starting": "La mezcla en reposo es inestable, pero por poco: la oscilación crece tan despacio que no destella dos veces en 25 minutos.",
+        "regime_resting_red": "Se calma y se queda roja: la mezcla en reposo es estable, el catalizador reducido.",
+        "regime_resting_blue": "Se calma y se queda azul: la mezcla en reposo es estable, el catalizador oxidado."
+      },
+      "figures": {
+        "growth": "Mayor parte real de los autovalores",
+        "low": "Cambia desde f =",
+        "high": "Cambia hasta f =",
+        "period": "Se vuelve azul cada"
+      },
+      "chart": {
+        "x": "HBrO₂ (x)",
+        "z": "Catalizador oxidado (z)",
+        "amount": "Cantidad, escalada",
+        "time": "Tiempo",
+        "growth": "Mayor parte real de los autovalores",
+        "f": "Factor f"
+      },
+      "layer": {
+        "title": "La capa fina",
+        "hint": "Toque la placa para oxidar un punto. Arrastre a través de una onda azul para borrar una parte, y observe sus extremos.",
+        "view": "La capa fina en su placa redonda, vista desde arriba",
+        "caption": "Cada celda calculada: un toque inicia una onda, arrastrar borra.",
+        "fresh": "Capa nueva"
+      },
+      "model": {
+        "intro": "El bromato oxida el ácido malónico en medio ácido, y un catalizador, la ferroína, roja reducida y azul oxidada, transporta electrones por el camino. Field y Noyes redujeron el mecanismo a cinco pasos: el Oregonator. El HBrO₂ se multiplica a sí mismo y oxida el catalizador. El catalizador oxidado vuelve a reducirse con el ácido malónico, y eso libera bromuro, que destruye el HBrO₂. El freno llega tarde, y la reacción oscila.",
+        "equations": "El bromuro es rápido y se fija en su valor estacionario (Tyson y Fife). Quedan dos ecuaciones: el HBrO₂ crece por sí solo y se destruye en proporción al catalizador oxidado; el catalizador sigue al HBrO₂ y vuelve a reducirse.",
+        "scales": "Las escalas salen de las constantes de velocidad y las concentraciones de Field: ε = 0,00992, q = 0,0000762, y un τ son 50 s. El factor f es el mando.",
+        "rest": "La mezcla tiene un estado de reposo: z igual a x, y x la raíz positiva de una ecuación cuadrática.",
+        "eigen": "Si la mezcla puede quedarse allí lo decide la jacobiana en el estado de reposo: su traza T y su determinante D dan los dos autovalores.",
+        "edges": "D es positivo para todo f. Así que decide T: donde es positivo, toda pequeña desviación crece y la mezcla no puede quedarse en reposo: oscila. Con los números de Field eso ocurre entre f = 0,505 y f = 2,397, donde un par de autovalores complejos cruza el eje imaginario (Hopf). Cuanto más lento el paso orgánico, más ancho el intervalo, hacia 0,5 < f < 1 + √2. En f = 1 ambos autovalores son reales y positivos: la desviación crece enseguida, la mayor a 96 por τ.",
+        "left": "Se deja fuera: el ritmo propio del bromuro. Con los números de Field no es mucho más rápido que el catalizador, y las tres ecuaciones completas oscilan un 4 % más despacio, cada 7,74 τ en vez de 7,45. También se deja fuera: la cantidad total de catalizador (z no está limitado por ella), los reactivos que se gastan en horas y el aire sobre el vaso."
+      },
+      "computed": {
+        "step": "Euler implícito: cada paso toma las velocidades en su final. Multiplicado por x₁ + q, es una ecuación cúbica en x₁ con exactamente una raíz positiva, que el método de Newton encuentra desde arriba.",
+        "stiff": "Las ecuaciones son rígidas: en la rama baja x se ajusta hasta 180 000 veces más rápido de lo que cambia z. Runge-Kutta solo se mantendría estable allí con pasos por debajo de 1,5·10⁻⁵ τ. Euler implícito es estable con cualquier paso y toma 2,5·10⁻⁴ τ; solo es de primer orden, así que su periodo sale 1,2·10⁻⁴ corto.",
+        "layer": "La capa fina: la misma reacción en cada una de 100 × 100 celdas, a 0,4 de distancia, con x y z extendiéndose a los cuatro vecinos, ambos igual de rápido. Cada paso de 0,03 τ primero extiende y luego reacciona, de forma implícita como en el vaso.",
+        "layer_left": "La capa tiene sus propios números: ε = 0,05, q = 0,002 y f = 2,5, más allá de su límite superior, para que repose hasta que se oxide un punto. Con el ε de Field los frentes serían aún más abruptos y necesitarían una malla mucho más fina. Se deja fuera: la profundidad de la capa, el aire encima, las burbujas; las ondas no están a escala ni en el espacio ni en el tiempo."
+      },
+      "sweet": {
+        "intro": "El truco está en los autovalores en el estado de reposo. Donde el mayor tiene parte real positiva, la mezcla no puede reposar: toda desviación diminuta crece hasta recorrer el gran bucle: un destello azul, rojo lento, un destello.",
+        "unstable": "En f = {{f}} la mayor parte real es {{re}} por τ: la mezcla en reposo es inestable, y el vaso se vuelve azul cada {{period}} minutos.",
+        "slow": "En f = {{f}} la mayor parte real es solo {{re}} por τ: inestable, pero la oscilación crece demasiado despacio para destellar dos veces en los 25 minutos mostrados.",
+        "stable": "En f = {{f}} la mayor parte real es {{re}} por τ: toda desviación se apaga, y el vaso reposa.",
+        "loop": "El bucle mismo es química: el HBrO₂ se fabrica a sí mismo, rápido; el catalizador sigue despacio (ε es pequeño); y el bromuro que lo frena llega solo cuando el catalizador vuelve a reducirse: tarde."
+      },
+      "symbols": {
+        "x": "HBrO₂, escalado",
+        "z": "el catalizador oxidado, escalado",
+        "f": "el factor: bromuro por ion de catalizador reducido",
+        "eps": "cuánto más lento es el catalizador que el HBrO₂",
+        "q": "el peso del paso propio del bromuro",
+        "tau": "tiempo, escalado",
+        "t": "tiempo",
+        "ab": "bromato y ácido malónico",
+        "XZ": "HBrO₂ y el catalizador oxidado",
+        "k": "las constantes de velocidad de los cinco pasos",
+        "rest": "el estado de reposo",
+        "lambda": "un autovalor",
+        "TD": "traza y determinante de la jacobiana",
+        "ab_j": "lo rápido que x responde a un cambio de x y de z",
+        "h": "el paso",
+        "x0": "el estado antes del paso",
+        "x1": "el estado después",
+        "R": "la velocidad de reacción del HBrO₂",
+        "laplace": "la difusión entre celdas",
+        "u": "x o z en la celda i, j",
+        "delta": "la distancia entre celdas"
+      }
+    },
+    "checks": {
+      "cases": {
+        "reaction": {
+          "rates": {
+            "title": "Las ecuaciones de velocidad tal como se publicaron",
+            "setting": "Factor f = 1, como abre la página; una mezcla con 0,1 mM de HBrO₂ y 1 mM de catalizador oxidado, un paso de Euler implícito de 10⁻⁹ τ.",
+            "reads": "Las velocidades de acción de masas de Field y Noyes: d[X]/dt = k₁AY − k₂XY + k₃AX − 2k₄X², con el bromuro Y en su valor estacionario, donde d[Y]/dt = 0.",
+            "why": "Comprueba a la vez el escalado, las constantes de velocidad de Field y la reducción a dos ecuaciones: 1,436·10⁻⁴ mol/(l·s) por ambos caminos. La velocidad del paso es la de su final, 5·10⁻⁸ más allá.",
+            "step": "La primera fuente da las ecuaciones de velocidad, la segunda y la tercera el escalado y los números de Field, la cuarta el valor estacionario del bromuro en forma escalada. Aquí dY/dt = 0 se despeja a mano para Y, Y = ½·f·k_c·B·Z/(k₁A + k₂X), y la velocidad escalada del motor de cálculo se convierte de vuelta con X = x·k₃A/(2k₄) y t = τ/(k_c·B)."
+          },
+          "resting": {
+            "title": "Más allá del límite superior la mezcla reposa",
+            "setting": "Factor f = 3; el vaso desde su estado de reposo, empujado, leído al final de los 25 minutos que muestra la página.",
+            "reads": "En reposo ambas ecuaciones se detienen: z = x y x(1 − x) = f·x(x − q)/(x + q), así que x² + (f + q − 1)x − q(1 + f) = 0.",
+            "why": "Comprueba que el estado de reposo del bucle temporal es el de las ecuaciones: x = 1,524·10⁻⁴, rojo. El empujón se ha apagado; los 4·10⁻¹³ son redondeo.",
+            "step": "La fuente da las dos ecuaciones; con ambas velocidades a cero queda la ecuación cuadrática, resuelta con la fórmula habitual."
+          },
+          "growth": {
+            "title": "Una pequeña desviación crece con el autovalor",
+            "setting": "Factor f = 2,3, justo dentro del límite superior; el estado de reposo empujado en 10⁻⁷, calculado como en la página, leído en los dos primeros máximos.",
+            "reads": "Cerca del estado de reposo una desviación crece como e^(Re λ·τ), λ = (T ± √(T² − 4D))/2 a partir de la traza y el determinante de la jacobiana; aquí el par es complejo, así que Re λ = T/2.",
+            "why": "Comprueba la jacobiana con el bucle temporal: 2,873 por τ a mano, 2,863 en el bucle. Los 3,5·10⁻³ son la amortiguación propia de Euler implícito sobre una desviación que gira, h·(Im²λ − Re²λ)/2 por τ.",
+            "step": "La primera fuente da las ecuaciones, la segunda los autovalores de una matriz 2×2, la tercera que un par complejo que cruza cero es el límite. La jacobiana se calcula a mano en el estado de reposo (z = x): T = a − 1 y D = −a − b, a y b como en la página."
+          },
+          "edge": {
+            "title": "Donde termina el cambio",
+            "setting": "Como abre la página, k_c = 1/(M·s); leído en el recuadro «Cambia hasta f =».",
+            "reads": "En el límite la parte real del par complejo pasa por cero: la traza T se anula. Eliminando f con el estado de reposo, T = 0 se convierte en 2x³ − (1 − ε + 2q)x² + 2q(1 − q)x + (1 − ε)q² = 0.",
+            "why": "Comprueba el límite que da la página por un segundo camino: el motor de cálculo biseca T en f, esta comprobación resuelve la cúbica en x y la convierte de vuelta en f. 2,3965 por ambos caminos.",
+            "step": "Las fuentes dicen que los límites son puntos de Hopf, donde la parte real de un par complejo cruza cero. Con z = x y f = (1 − x)(x + q)/(x − q) del estado de reposo, T = 0 es la cúbica de arriba; su menor raíz por encima de q es el límite superior."
+          },
+          "limit": {
+            "title": "El límite de un paso orgánico lento",
+            "setting": "No en la página: k_c una millonésima del de Field, así que ε es 10⁻⁸.",
+            "reads": "Para k_c → 0 el intervalo de inestabilidad se acerca a 0,5 < f < 1 + √2.",
+            "why": "Comprueba el límite en su caso límite: 2,4135 frente a 1 + √2 = 2,4142. El límite de la fuente también hace tender q a cero; la q de Field de 7,6·10⁻⁵ mantiene el límite 3,1·10⁻⁴ más bajo."
+          },
+          "period": {
+            "title": "Azul cada 6,2 minutos",
+            "setting": "Factor f = 1, como abre la página; el último intervalo entre dos destellos en los 25 minutos que muestra la página.",
+            "reads": "Las dos ecuaciones de Field con sus números, calculadas con un Euler implícito propio de la comprobación a 10⁻³ y 5·10⁻⁴ τ y extrapoladas a paso cero: 2·T(h/2) − T(h).",
+            "why": "Comprueba el periodo que da la página, y su paso: 6,2065 minutos extrapolado, 6,2057 en la página. Euler implícito es de primer orden y sale 1,2·10⁻⁴ corto con el paso de la página.",
+            "step": "Las fuentes dan las ecuaciones, los números de Field y τ = k_c·B·t, así que un τ son 50 s. Ninguna fuente da el periodo con estos números; se calcula aquí y se extrapola."
+          }
+        }
+      },
+      "symbols": {
+        "reaction_X": "HBrO₂",
+        "reaction_Y": "bromuro",
+        "reaction_Z": "el catalizador oxidado",
+        "reaction_AB": "bromato y ácido malónico",
+        "reaction_k": "las constantes de velocidad de los pasos",
+        "reaction_f": "el factor f",
+        "reaction_t": "tiempo",
+        "reaction_x": "HBrO₂, escalado",
+        "reaction_z": "el catalizador oxidado, escalado",
+        "reaction_q": "el peso del paso propio del bromuro",
+        "reaction_eps": "cuánto más lento es el catalizador que el HBrO₂",
+        "reaction_lambda": "un autovalor de la jacobiana en reposo",
+        "reaction_TD": "su traza y su determinante",
+        "reaction_kc": "la constante de velocidad del paso orgánico",
+        "reaction_period": "el periodo",
+        "reaction_h": "el paso",
+        "reaction_tau": "tiempo, escalado"
+      }
+    }
+  }
+}

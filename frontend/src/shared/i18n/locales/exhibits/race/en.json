@@ -1,0 +1,142 @@
+{
+  "experiments": {
+    "race": {
+      "at": {
+        "tracks": "Several tracks run from the same start down to the same finish, each a different curve. A ball sits at the top of each; one lever lets them all go at the same moment.",
+        "which": "The straight one is the shortest — and not the first. The fastest dips below the finish and climbs to it at the end. On another track, a curved valley, balls let go from different heights all reach the bottom at the same time."
+      },
+      "curves": {
+        "line": "Straight line",
+        "cycloid": "Cycloid",
+        "circle": "Circular arc",
+        "parabola": "Parabola",
+        "hyperbola": "Steep start",
+        "hump": "Hump on the way"
+      },
+      "balls": {
+        "solid": "Solid ball",
+        "hollow": "Hollow ball",
+        "sliding": "Sliding block"
+      },
+      "play": {
+        "title": "Let them go",
+        "hint": "Start the race and watch where each ball is. As each ball arrives, its place and its time appear, the engine's. At the flag each track ends, and the ball flies on into a padded pit, where all six end up together.",
+        "start": "Start",
+        "view": "Six tracks from one start to one finish, a ball on each",
+        "auto": "Auto: race again and again",
+        "auto_hint": "The race starts again a moment after the last ball arrives."
+      },
+      "motion": {
+        "hint": "Each ball's velocity and acceleration, as arrows from one point and as numbers: x to the right, y up. On its track gravity speeds a ball along it and the track turns it; in the air every ball falls with g alone, all the arrows alike; in the pit each knock against the lining or another ball is a jolt far off the scale — the mean over 5 ms, drawn dashed, its size in the table.",
+        "velocity": "Velocity",
+        "acceleration": "Acceleration",
+        "velocity_label": "Every ball's velocity as an arrow from one point",
+        "acceleration_label": "Every ball's acceleration as an arrow from one point",
+        "table": "Every ball's time, speed and acceleration",
+        "track": "Track",
+        "time": "Time"
+      },
+      "change": {
+        "title": "Change the exhibit",
+        "hint": "The exhibit's real size is not published; a table-top track is assumed. Every change starts the race again.",
+        "drop": "Drop to the finish",
+        "run": "Run to the finish",
+        "run_hint": "Past π/2 times the drop the cycloid dips below the finish. Shorter than 1.1 times the drop, the hump would throw a ball off its crest and the circular arc would curl back over its own start, so the run stops there.",
+        "ball": "What runs"
+      },
+      "valley": {
+        "title": "The valley where everyone arrives together",
+        "hint": "Four balls let go at once from different heights, on a cycloid valley and, beside it, on a circular bowl with the same curvature at the bottom.",
+        "let_go": "Let go",
+        "cycloid": "Cycloid valley",
+        "circle": "Circular bowl",
+        "to_bottom": "To the bottom, from anywhere",
+        "bowl_from": "Bowl, from {{height}} cm"
+      },
+      "model": {
+        "intro": "Nothing but gravity drives the balls, and the track only steers them. So the speed at every point follows from the height alone.",
+        "speed": "How fast the ball is, a height h below the start: whatever the track did on the way. A rolling ball feels only g′ of gravity along the track — the rest goes into its spin.",
+        "time": "A track's time: its length, piece by piece, over the speed on each piece. The fastest track is not the shortest, but the one that gets fast early.",
+        "cycloid": "The cycloid, the curve a point on a rolling wheel's rim draws: through the start and the finish it is the fastest track of all (Bernoulli, 1696), and its time has a closed form.",
+        "line": "The straight line, for comparison: the shortest track, and a slow one.",
+        "valley": "On a cycloid valley every ball reaches the bottom after the same time, whatever height it starts from (Huygens, 1659: the tautochrone). On a circular bowl a ball that starts higher arrives later — a pendulum swings slower the wider it swings."
+      },
+      "symbols": {
+        "v": "the ball's speed",
+        "h": "how far below the start it is",
+        "g_share": "the gravity a rolling ball feels along the track",
+        "k": "how much of the ball's mass sits far from its centre: 2/5 solid, 2/3 hollow, 0 sliding",
+        "time": "the track's time, from start to finish",
+        "ds": "a short piece of the track",
+        "r": "the radius of the wheel that draws the cycloid",
+        "theta": "how far that wheel has turned",
+        "theta_b": "how far it has turned at the finish",
+        "run": "how far along the finish is",
+        "drop": "how far below the start the finish is",
+        "bowl": "the bowl's radius",
+        "phi0": "the angle a ball starts from on the bowl",
+        "elliptic": "the complete elliptic integral of the first kind"
+      },
+      "computed": {
+        "system": "No time is stepped here: the speed at every height is known, so each track's time is one integral along it. At the start the speed is zero and the integrand blows up; writing p = u² takes that out, and the trapezoid rule over 1440 steps sums it to a part in ten million. The same sum, kept as it goes, is each ball's timetable for the animation.",
+        "p": "how far along the track, from 0 at the start to 1 at the finish",
+        "r": "the point of the track at p",
+        "u": "the square root of p, which smooths the start"
+      },
+      "sweet": {
+        "shortest": "The straight line is the shortest track and takes {{line}} s; the cycloid, longer, takes {{cycloid}} s. What wins is speed early: a track that drops steeply at first has the ball fast for most of the way.",
+        "dips": "For this finish the fastest track goes {{below}} cm below the finish and climbs the last part: the speed gained by going lower is worth the climb.",
+        "no_dip": "For this finish the cycloid does not need to dip below the finish; make the run longer than π/2 times the drop and it will.",
+        "galileo": "Galileo thought in 1638 that the circle was the fastest; it is close, at {{circle}} s, but the cycloid beats it.",
+        "same_speed": "Every ball crosses the finish equally fast, {{speed}} m/s: its speed depends only on the height it has fallen, never on the track. The race is decided by the time alone.",
+        "throw_up": "Past the flag each ball flies on the way its track points at the end: the cycloid's upwards — it climbs to the finish from below it, and was faster still at its lowest — the line's downwards. In the pit they bounce, roll and knock into each other until all six lie together at the bottom.",
+        "throw_down": "Past the flag each ball flies on the way its track points at the end — for this finish even the cycloid's downwards, since it does not dip below the finish. In the pit they bounce, roll and knock into each other until all six lie together at the bottom.",
+        "rolling": "A rolling ball is slower on every track by the same factor, {{factor}}, than a block sliding without friction — so the order never changes, and the cycloid is the fastest for any ball."
+      }
+    },
+    "checks": {
+      "cases": {
+        "race": {
+          "line": {
+            "title": "The line: the inclined plane",
+            "setting": "A solid ball, 50 cm down and 120 cm along to the finish.",
+            "reads": "On the straight track the ball rolls with a fixed acceleration g′·H/L, from rest: L = ½·a·T².",
+            "why": "Checks the sum over ds/v by which the page computes every track, in its simplest case: 0.982374 s. After the page's substitution the summand is constant here, so the sum is right but for rounding.",
+            "step": "The first source gives a rolling ball’s acceleration on an incline, g·sin θ/(1 + 2/5), with sin θ = H/L; the second the distance from rest, L = ½·a·T², with L² = D² + H²; the third the solid ball’s moment of inertia, 2/5·m·r²."
+          },
+          "cycloid": {
+            "title": "The cycloid: the fastest track",
+            "setting": "As above: a solid ball, 50 cm down, 120 cm along.",
+            "reads": "On the cycloid x = r(φ − sin φ), y = r(1 − cos φ) the rolling circle’s angle runs evenly with time: φ = t·√(g′/r). At the finish it is φ_B.",
+            "why": "Checks the fastest track and how the page lays its cycloid through the finish: 0.747261 s. Near the cusp at the start 1 − cos φ loses digits, hence 3 · 10⁻¹¹.",
+            "step": "The first source works a body sliding without friction under g. The rolling ball feels only g′ = g/(1 + 2/5) along any track, which the second gives; so ω = √(g′/r). φ_B is the angle at which the cycloid’s run and drop stand as 120 to 50."
+          },
+          "tautochrone": {
+            "title": "The cycloid valley: as long from anywhere",
+            "setting": "The page’s valley, radius 30 cm, a solid ball; read at the highest, let go 59 cm above the bottom.",
+            "reads": "In a cycloid valley a ball needs π·√(r/g′) to the bottom, wherever it is let go.",
+            "why": "Checks the time table by which the page runs the balls in the valley: 0.650151 s from 59 cm too. The page’s sum over 1440 steps is 7 · 10⁻⁸ off, an error that falls with the square of the step.",
+            "step": "The first source gives the time for a body sliding without friction under g; the rolling ball feels g′ = g/(1 + 2/5), which the second gives."
+          },
+          "bowl": {
+            "title": "The circular bowl beside it: wider is slower",
+            "setting": "The circular bowl beside the valley, radius 1.2 m, four times the cycloid’s radius; the solid ball from 59 cm up.",
+            "reads": "In the bowl the ball swings like a pendulum of length R under g′; it needs a quarter of its period to the bottom, √(R/g′)·K(sin(φ₀/2)).",
+            "why": "Checks the bowl by which the page shows that only the cycloid brings them all in together: 0.696484 s from 59 cm, later than in the valley. K is summed here as an integral; the page’s sum is 5 · 10⁻⁸ off.",
+            "step": "The first source gives the pendulum’s period, 4K in units of √(R/g′), the second K, the third g′ = g/(1 + 2/5) for the rolling ball. The bowl has the radius 4r, the cycloid’s curvature at its bottom, and the ball starts at the same height h as in the valley: cos φ₀ = 1 − h/R."
+          }
+        }
+      },
+      "symbols": {
+        "T_race": "time from the start to the finish",
+        "T_bottom": "time to the bottom",
+        "D_run": "run to the finish",
+        "H_drop": "drop to the finish",
+        "phi_B": "the rolling circle’s angle at the finish",
+        "r_cycloid": "radius of the circle that draws the cycloid",
+        "R_bowl": "radius of the circular bowl",
+        "phi0_bowl": "starting angle in the bowl, from the bottom"
+      }
+    }
+  }
+}

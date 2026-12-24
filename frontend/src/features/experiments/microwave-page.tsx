@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/microwave";
 import { ExhibitFrame } from "./exhibit-frame";
 import { MicrowaveComputed, MicrowaveModel, MicrowaveTrick } from "./microwave-sections";
 import { PlateView, RingsChart } from "./microwave-views";
@@ -82,6 +83,7 @@ export function MicrowavePage() {
   return (
     <ExhibitFrame
       exhibit="microwave"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.microwave.at.plate")}</p>

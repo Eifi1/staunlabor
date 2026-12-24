@@ -1,0 +1,192 @@
+{
+  "experiments": {
+    "rattleback": {
+      "at": {
+        "stone": "Une pierre allongée au fond lisse et arrondi est posée sur une table, comme une barque retournée. Faites-la tourner dans un sens : elle continue de tourner tranquillement jusqu’à ce que le frottement la freine.",
+        "back": "Faites-la tourner dans l’autre sens : elle se met bientôt à tanguer, d’un bout à l’autre. Elle tourne de plus en plus lentement, s’immobilise un instant – et repart dans le sens opposé.",
+        "tap": "Tapotez-la à un bout : elle se met à tourner d’elle-même ; tapotée sur le côté, dans l’autre sens. Combien de tours fait-elle avant de repartir en sens inverse ?"
+      },
+      "view_stone": "La pierre sur la table, vue en biais d’en haut",
+      "view_trick": "La rotation au fil du temps, lancée dans un sens et dans l’autre",
+      "play": {
+        "title": "La pierre sur la table",
+        "hint": "Faites-la tourner dans le sens antihoraire ou horaire, ou tapotez-la à un bout ou sur le côté. Observez dans quel sens elle tourne au bout d’un moment.",
+        "ccw": "Antihoraire",
+        "cw": "Horaire",
+        "end": "Taper un bout",
+        "side": "Taper le côté",
+        "spin": "Rotation au lancer",
+        "turns_unit": "tours/s",
+        "spin_hint": "La page commence à 0,50 tours/s, 0,1·√(g/a) ; le repère l’indique. Au plus deux fois plus vite : lancée plus vite, la pierre pencherait plus loin que ne va le modèle de son fond.",
+        "skew": "Biais ξ de la courbure",
+        "skew_hint": "De combien la courbure du fond est tournée par rapport aux axes de la masse. La page commence à −1,72°, la pierre de Garcia et Hubbard. À 0°, la pierre n’a pas de sens préféré ; à +1,72°, c’est son image miroir.",
+        "height": "Hauteur a du centre de masse au-dessus du point le plus bas",
+        "height_hint": "La page commence à 1 cm, un jouet. Quatre fois plus haute et de même forme, tout se passe deux fois moins vite ; le nombre de tours reste le même.",
+        "caption": "Dessinée comme la moitié inférieure d’un ellipsoïde avec la courbure du modèle ; les points sont ses deux masselottes, la rouge à un bout. Le tangage est dessiné aussi grand qu’il est.",
+        "senses": {
+          "ccw": "dans le sens antihoraire",
+          "cw": "dans le sens horaire",
+          "none": "encore à peine"
+        },
+        "status": {
+          "rest": "La pierre est immobile. Faites-la tourner, ou tapotez-la.",
+          "spinning": "Elle tourne {{sense}} : {{turns}} tours jusqu’ici.",
+          "back": "Après {{turns}} tours et {{seconds}} s, elle est repartie en sens inverse ; elle tourne maintenant {{sense}}.",
+          "tapped_end": "Tapotée à un bout : elle tangue dans la longueur et tourne {{sense}}, {{spin}} tours/s.",
+          "tapped_side": "Tapotée sur le côté : elle roule d’un côté à l’autre et tourne {{sense}}, {{spin}} tours/s."
+        }
+      },
+      "figures": {
+        "spin": "Rotation",
+        "turns": "Tours depuis le lancer",
+        "tilt": "Inclinaison",
+        "since": "Depuis le lancer",
+        "pitch": "Tangage, dans la longueur",
+        "roll": "Roulis, de côté"
+      },
+      "chart": {
+        "hint": "La rotation depuis le lancer, et la part de l’énergie qui est dans le tangage et le roulis. Quand la rotation passe par zéro, presque toute l’énergie y est.",
+        "spin": "Rotation",
+        "rocking": "Part dans le tangage",
+        "time": "Temps depuis le lancer",
+        "back": "retour"
+      },
+      "trick": {
+        "wrong": "Antihoraire, modèle complet",
+        "wrong_gh": "Antihoraire, Garcia et Hubbard",
+        "right": "Horaire, modèle complet",
+        "right_gh": "Horaire, Garcia et Hubbard",
+        "spin": "Rotation",
+        "time": "Temps",
+        "caption": "La pierre de la page lancée à 0,50 tours/s, dans le sens antihoraire (rouge) et horaire (bleu) : le modèle complet en trait plein, la formule de Garcia et Hubbard en tirets. Après le retour, le modèle ralentit de nouveau, car c’est maintenant l’autre oscillation qui croît ; la formule l’omet."
+      },
+      "sweet": {
+        "trick": "Le truc : la rotation et le tangage sont couplés, parce que la masse est de biais par rapport à la courbure. Lancée dans un sens, la pierre relance son tangage dans la longueur à chaque roulement ; le tangage croît, prend l’énergie de la rotation et la pousse à travers zéro dans le sens opposé. Lancée dans l’autre sens, elle nourrit son roulis, de côté, qui fait de même, mais 5,72 fois plus lentement sur la pierre de la page : le carré du rapport entre la vitesse de son tangage et celle de son roulis.",
+        "numbers": "Lancée dans le sens antihoraire, la pierre de la page repart en sens inverse après 1,37 tour, au bout de 3,58 s ; dans le sens horaire, seulement après 10,9 tours, au bout de 25,9 s, 7,2 fois plus tard. Une vraie pierre perd sa rotation par frottement bien avant : elle semble avoir un sens préféré. La pierre miroir (ξ = +1,72°) préfère l’autre ; sans biais, elle ne repart jamais en sens inverse."
+      },
+      "model": {
+        "intro": "La page calcule la pierre de Garcia et Hubbard telle que Kondo et Nakanishi la tabulent, son centre de masse à 1 cm au-dessus du point le plus bas. Là, son fond est courbé en travers avec un rayon de 1,56 cm et en long avec 27,8 cm ; ces deux directions sont tournées de ξ = −1,72° par rapport aux axes de sa masse. Ses moments d’inertie par rapport au point de contact valent α = 13,04 et β = 1,522 fois M·a², par rapport à la verticale γ = 12,28 fois M·a².",
+        "surface": "Près du point le plus bas, le fond est un paraboloïde. Là où la pierre touche la table, la normale à sa surface est verticale : cela fixe le point de contact r à partir de la verticale u, tous deux dans les axes propres de la pierre.",
+        "motion_intro": "La pierre roule sans glisser et sans pertes : seules la pesanteur et la poussée de la table agissent sur elle, et la poussée disparaît des équations parce que le point de contact ne glisse pas.",
+        "motion": "La verticale est fixe dans l’espace ; dans les axes de la pierre, elle tourne donc en sens contraire. La seconde équation est le théorème du moment cinétique par rapport au centre de masse, dont la poussée de la table a été éliminée par la condition de roulement ; la masse se simplifie.",
+        "modes_intro": "Sans rotation et avec une faible amplitude, la pierre oscille de deux façons : dans la longueur, d’un bout à l’autre (tangage), et de côté (roulis). La pierre de la page tangue 7,17 fois par seconde et roule 3,00 fois. À cause du biais, aucun des deux mouvements ne tourne exactement autour d’un axe de la pierre : l’axe du tangage est à 17,0° de l’axe transversal, celui du roulis à 2,0° de l’axe longitudinal.",
+        "modes": "Linéarisé autour du repos. α et β sont les moments d’inertie par rapport au point de contact divisés par M·a² ; Γ contient les deux courbures, tournées de ξ + 90°. Les deux valeurs propres de la matrice H = J^(−1/2)·(Γ − 1)·J^(−1/2)·g/a sont les carrés des deux pulsations.",
+        "torque_intro": "Le biais fait que chaque oscillation pousse sur la rotation, les deux en sens opposés. Walker l’a vu en 1895 : la direction de plus faible courbure ne coïncide avec aucun axe de la masse. En moyenne sur une oscillation, le tangage pousse avec K_p par unité d’énergie, le roulis avec K_r : sur la pierre de la page 0,553 et 0,0968, 5,72 fois plus.",
+        "torque": "Les deux s’annulent sans biais (ξ = 0), avec des moments d’inertie égaux (α = β) ou avec un fond également courbé dans les deux directions (θ = φ) : il faut les trois.",
+        "averaged": "En moyenne sur de nombreuses oscillations : une rotation n > 0 fait croître l’énergie du tangage et décroître celle du roulis, une rotation n < 0 l’inverse ; ce que gagnent les oscillations, la rotation le perd.",
+        "gh_intro": "Lancée dans le sens antihoraire, la pierre de la page nourrit son tangage, qui freine la rotation jusqu’à l’arrêter, puis l’inverse. En omettant le roulis, Garcia et Hubbard l’ont résolu : la rotation décroît comme une tangente hyperbolique, de n_i à travers zéro vers −n₀ ; n₀ est la rotation qui porterait toute l’énergie.",
+        "gh": "Le temps jusqu’au retour, et les tours jusque-là. N est l’intégrale de la rotation jusqu’à t_r, déduite ici ; les sources ne l’écrivent pas.",
+        "numbers": "Lancée dans le sens antihoraire à 0,498 tours/s (0,1·√(g/a)), avec un léger tremblement de la main, la formule donne 3,45 s et 1,33 tour ; le modèle complet repart en sens inverse après 3,58 s et 1,37 tour. Dans le sens horaire, le roulis prend le relais : la formule donne 26,6 s et 11,0 tours, le modèle 25,9 s et 10,9. Seul le logarithme dépend du tremblement : dix fois plus petit, la pierre fait 1,3 tour de plus."
+      },
+      "computed": {
+        "system": "Sept nombres décrivent la pierre en mouvement : la verticale u et la vitesse angulaire ω dans les axes de la pierre, et l’angle ψ = ∫n dt dont elle a tourné. À chaque pas, le point de contact découle de u, et ω̇ d’un système linéaire de trois équations, résolu par la règle de Cramer ; sa matrice est l’inertie par rapport au point de contact.",
+        "steps": "Runge-Kutta classique, avec des pas d’au plus 0,02·√(a/g) : 0,64 ms sur la pierre de la page.",
+        "checked": "Kondo et Nakanishi ont utilisé des pas dix fois plus courts. Avec ceux de la page, leurs deux simulations repartent en sens inverse après 112,1 et 809,9 unités de temps, les leurs après ≈ 112 et ≈ 810. L’énergie, que rien n’enlève dans le modèle, se conserve à trois cent-millionièmes près jusqu’au premier retour.",
+        "linear": "Les deux oscillations découlent sous forme fermée des valeurs et vecteurs propres de la matrice symétrique 2×2 H ; d’elles, K_p, K_r et la formule de Garcia et Hubbard.",
+        "left_out": "Omis : toute perte (le frottement au point de contact, l’air, la souplesse de la table), si bien qu’ici la pierre repart en sens inverse encore et encore, là où une vraie s’arrête après une ou deux fois ; le glissement ; le fond au-delà de son paraboloïde, si bien qu’une rotation reste sous 0,2·√(g/a) et l’oscillation sous 45° environ ; et où la pierre se déplace sur la table : le dessin garde le point de contact au milieu."
+      },
+      "symbols": {
+        "z": "coordonnée vers le bas, dans les axes de la pierre",
+        "a": "hauteur du centre de masse au-dessus du point le plus bas",
+        "p": "point du fond : ses deux coordonnées horizontales",
+        "Q": "matrice des courbures, fois a",
+        "theta": "a divisé par le plus petit rayon de courbure, en travers",
+        "phi": "a divisé par le plus grand rayon de courbure, en long",
+        "R": "rotation de l’angle ξ",
+        "xi": "biais : la courbure tournée par rapport aux axes d’inertie",
+        "r_perp": "point de contact vu du centre de masse, ses coordonnées horizontales",
+        "u": "la verticale vers le haut, vecteur unitaire dans les axes de la pierre",
+        "omega": "vitesse angulaire dans les axes de la pierre",
+        "I": "tenseur d’inertie par rapport au centre de masse",
+        "M": "masse de la pierre",
+        "r": "du centre de masse au point de contact",
+        "r_dot": "sa variation dans les axes de la pierre",
+        "g": "accélération de la pesanteur",
+        "omega_perp": "composantes horizontales de ω",
+        "alpha_beta": "moments d’inertie par rapport au point de contact divisés par M·a², en travers et en long",
+        "Gamma": "les courbures inverses, tournées de ξ + 90°",
+        "H": "composantes de la matrice H",
+        "omega_pr": "pulsations du tangage et du roulis",
+        "K": "poussée du tangage ou du roulis sur la rotation, par unité d’énergie",
+        "n": "rotation autour de la verticale, n = u·ω, positive dans le sens antihoraire",
+        "I_eff": "moment d’inertie par rapport à la verticale, environ γ·M·a²",
+        "E_pr": "énergie dans le tangage et dans le roulis, moyennée",
+        "n_i": "rotation au lancer",
+        "n_0": "la rotation qui porterait toute l’énergie",
+        "K_fed": "K_p ou K_r, selon l’oscillation que nourrit la rotation",
+        "t_r": "temps jusqu’au retour",
+        "N": "tours jusque-là",
+        "A": "moment d’inertie par rapport au point de contact divisé par M",
+        "b": "membre de droite de l’équation du mouvement divisé par M",
+        "one": "matrice identité",
+        "y": "les sept nombres : u, ω et ψ",
+        "h": "pas de temps",
+        "k": "les quatre pentes d’un pas"
+      }
+    },
+    "checks": {
+      "cases": {
+        "rattleback": {
+          "pitch": {
+            "title": "Tangage : 1,44·√(g/a)",
+            "setting": "La pierre de la page, tapotée à un bout : a = 1 cm, forme et masse de Garcia et Hubbard.",
+            "reads": "Kondo et Nakanishi : ω_x et ω_y oscillent à la fréquence du tangage, ω_p ≈ 1,44 ω̃ (fig. 5a), ω̃ = √(g/a). Les pulsations sont les racines des valeurs propres de la matrice H.",
+            "why": "Vérifie le tangage linéarisé sur lequel repose toute l’explication. À la main : 1,44 · √(9,80665/0,01)/(2π) = 1,44 · 31,316/6,2832 = 7,177 Hz."
+          },
+          "roll": {
+            "title": "Roulis : 0,602·√(g/a)",
+            "setting": "La pierre de la page, tapotée sur le côté.",
+            "reads": "Kondo et Nakanishi : là où la rotation négative s’inverse, ω_x et ω_y oscillent à la fréquence du roulis, ω_r ≈ 0,602 ω̃ (fig. 5b).",
+            "why": "Vérifie la seconde oscillation, plus lente : lancée dans le sens horaire, la pierre repart d’autant plus tard que ω_r est petit à côté de ω_p. À la main : 0,602 · 31,316/6,2832 = 3,000 Hz."
+          },
+          "torque": {
+            "title": "La poussée du tangage sur la rotation : K_p = 0,553",
+            "setting": "La pierre de la page, tapotée à un bout : le tangage la pousse dans le sens horaire.",
+            "reads": "K_p = −½·sin 2ξ·(1/β − 1/α)·(1/φ − 1/θ)·ω_p²/(ω_p² − ω_r²) ; le jeu de paramètres GH donne K_p = 0,553 et K_r = 0,0967. Walker, 1895 : la particularité tient à ce que la direction de plus faible courbure au point de contact ne coïncide avec aucun axe de symétrie de la masse.",
+            "why": "Vérifie combien le biais couple le tangage et la rotation : sans lui, K_p serait nul. À la main : −½ · sin(−3,44°) · (1/1,522 − 1/13,04) · (1/0,036 − 1/0,6429) · 2,070/(2,070 − 0,362) = 0,553."
+          },
+          "wrong_way": {
+            "title": "Antihoraire : retour après 112 unités de temps",
+            "setting": "La pierre de la page, lancée dans le sens antihoraire à 0,1·√(g/a) = 0,498 tours/s, avec un tremblement de 0,01·√(g/a) le long du tangage.",
+            "reads": "Kondo et Nakanishi : la fig. 5(a-1) montre la rotation passer du positif au négatif à t ≈ 112 t̃ ; leur simulation part de n_i = 0,1 ω̃ et |ω_xy0| = 0,01 ω̃, intégrée par Runge-Kutta d’ordre quatre, l’unité de temps t̃ = √(a/g).",
+            "why": "Vérifie toute la simulation, les équations du mouvement et les pas de la page : elle doit repartir aussi tard que la leur. À la main : 112 · √(0,01/9,80665) s = 112 · 0,031933 s = 3,576 s ; la source donne le temps à une unité près."
+          },
+          "right_way": {
+            "title": "Horaire : retour seulement après 810 unités de temps",
+            "setting": "La pierre de la page, lancée dans le sens horaire à 0,498 tours/s, avec le tremblement le long du roulis.",
+            "reads": "Kondo et Nakanishi : la fig. 5(b-1) montre la rotation passer du négatif au positif à t ≈ 810 t̃ ; leur simulation part de n_i = −0,1 ω̃ et |ω_xy0| = 0,01 ω̃.",
+            "why": "Vérifie le sens lent, où le roulis prend le relais de la rotation : 7,2 fois plus tard. À la main : 810 · 0,031933 s = 25,87 s ; la source donne le temps à dix unités près."
+          },
+          "energy": {
+            "title": "L’énergie au retour : la même qu’au lancer",
+            "setting": "La pierre de la page, lancée dans le sens antihoraire jusqu’à ce que la rotation s’inverse.",
+            "reads": "Kondo et Nakanishi : n₀ découle de γn₀²/2 = ½(αω_x0² + βω_y0² + γω_z0²), l’énergie potentielle nulle en u = (0, 0, −1). Toute dissipation est ignorée : seules agissent la poussée de la table et la pesanteur. Le vecteur propre du tangage est à ψ_p ≈ −17°.",
+            "why": "Vérifie l’énergie de la page et que les pas la conservent : au retour, elle est toute passée dans le tangage, mais rien n’en est perdu. À la main, en unités de M·g·a : ½(13,04 · 0,009563² + 1,522 · 0,002924² + 12,28 · 0,1²) = 0,06200.",
+            "step": "La source donne l’énergie au lancer. Qu’elle soit encore la même au retour découle de ce que rien ne l’enlève : le point de contact ne glisse pas, la poussée de la table ne travaille donc pas, et la pesanteur est dans l’énergie potentielle."
+          }
+        }
+      },
+      "symbols": {
+        "rattleback_fp": "fréquence du tangage, dans la longueur",
+        "rattleback_omega_p": "pulsation du tangage",
+        "rattleback_g": "accélération de la pesanteur",
+        "rattleback_a": "hauteur du centre de masse au-dessus du point le plus bas",
+        "rattleback_H": "composantes de la matrice H",
+        "rattleback_fr": "fréquence du roulis, de côté",
+        "rattleback_omega_r": "pulsation du roulis",
+        "rattleback_Kp": "poussée du tangage sur la rotation, par unité d’énergie",
+        "rattleback_xi": "biais de la courbure par rapport aux axes d’inertie",
+        "rattleback_alpha_beta": "moments d’inertie par rapport au point de contact divisés par M·a², en travers et en long",
+        "rattleback_theta_phi": "a divisé par les rayons de courbure, en travers et en long",
+        "rattleback_omega_pr": "pulsations du tangage et du roulis",
+        "rattleback_tr": "temps jusqu’au retour",
+        "rattleback_t_unit": "unité de temps",
+        "rattleback_E": "énergie au-dessus du repos",
+        "rattleback_M": "masse",
+        "rattleback_omega0": "vitesse angulaire au lancer, dans les axes de la pierre",
+        "rattleback_gamma": "moment d’inertie par rapport à la verticale divisé par M·a²",
+        "rattleback_psi_p": "direction de l’axe du tangage par rapport à l’axe transversal"
+      }
+    }
+  }
+}

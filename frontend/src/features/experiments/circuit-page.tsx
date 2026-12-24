@@ -9,6 +9,7 @@ import type { CircuitRequest } from "@/shared/types";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { CircuitBuild, CircuitComputed, CircuitModel, CircuitTrick } from "./circuit-sections";
 import { CAPACITOR_HUE, COIL_HUE, CircuitView, TwinView } from "./circuit-views";
+import { CHECKS } from "./checks/circuit";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { sameBuild, settingNumber, useCheckSetting, useTakeCheckRequest, type CheckSetting } from "./check-setting";
@@ -69,6 +70,7 @@ export function CircuitPage() {
   return (
     <ExhibitFrame
       exhibit="circuit"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.circuit.at.build")}</p>

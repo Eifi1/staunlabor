@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "laser": {
+      "at": {
+        "box": "Zwischen zwei Spiegeln sitzen Atome. Der linke Spiegel wirft alles Licht zurück, der rechte lässt einen Teil hinaus. Eine Pumpe führt den Atomen Energie zu, sie regt sie an. Ein angeregtes Atom gibt die Energie als Lichtblitz wieder ab, als ein Photon.",
+        "play": "Beginnen Sie mit schwachem Pumpen: ein Glimmen nach allen Seiten. Pumpen Sie dann stark und warten Sie ein paar Sekunden. Ersetzen Sie zum Schluss den rechten Spiegel durch blosses Glas.",
+        "real": "Den ersten Laser zündete Theodore Maiman am 16. Mai 1960, mit einem Rubin. Laserpointer, deren Strahlung eine gewisse Stärke überschreitet, können schwere Augenschäden verursachen, schreibt das Bundesamt für Gesundheit. Erlaubt sind in der Schweiz nur solche der Klasse 1, und nur in Innenräumen."
+      },
+      "scene": {
+        "full": "100 %",
+        "part": "{{r}} %",
+        "pump": "Pumpe",
+        "beam": "Strahl"
+      },
+      "chart": {
+        "axis_pump": "Pumpen p, pro Lebensdauer",
+        "beam": "Photonen im Strahl, pro Lebensdauer",
+        "excited": "angeregte Atome",
+        "threshold": "Schwelle",
+        "none": "keine Schwelle: zu wenig Atome",
+        "caption": "Beide Linien nach den Ratengleichungen, für den eingestellten Spiegel. Voller Punkt: Ihre Einstellung. Offener Punkt: im Kasten gezählt, über die letzten fünf Lebensdauern. Gestrichelt: so viele angeregte Atome verlangt der Spiegel."
+      },
+      "modes": {
+        "axis_photons": "Photonen n im Strahl zwischen den Spiegeln",
+        "axis_times": "Pumpen, in Vielfachen der Schwelle",
+        "usual": "üblicher Laser",
+        "box": "unser Kasten",
+        "lamp": "Glühlampe, 2800 K",
+        "half": "n = 1: die Hälfte gerufen"
+      },
+      "play": {
+        "title": "Atome zwischen zwei Spiegeln",
+        "hint": "Stellen Sie ein, wie stark gepumpt wird und wie viel Licht der rechte Spiegel zurückwirft. Der Kasten würfelt jedes Atom und jedes Photon einzeln.",
+        "weak": "Schwach pumpen",
+        "strong": "Stark pumpen",
+        "mirror_pick": "Rechter Spiegel",
+        "mirrors": {
+          "glass": "Blosses Glas, 4 %",
+          "half": "50 %",
+          "good": "80 %"
+        },
+        "pump": "Pumpen p",
+        "pump_hint": "So oft regt die Pumpe ein ruhendes Atom im Schnitt an, während ein angeregtes ohne fremdes Licht angeregt bliebe (seine Lebensdauer, im Bild drei Sekunden). Die Marke ist die Schwelle.",
+        "mirror": "Der rechte Spiegel wirft zurück",
+        "mirror_hint": "Der Rest geht hinaus: Er ist der Strahl. 4 % wirft schon blosses Glas zurück.",
+        "caption": "Volle Punkte sind angeregte Atome, leere ruhende. Ein roter Strich ist ein Photon: waagrecht im Strahl, schräg eines, das seitlich entkommt. Gerufene fliegen neben dem, das sie rief, darum die Bündel. Zeitlupe, nicht massstäblich.",
+        "excited_tile": "Angeregte Atome, jetzt",
+        "excited_note": "nötig wären {{need}}",
+        "inside_tile": "Photonen im Strahl zwischen den Spiegeln, jetzt",
+        "called_tile": "Davon gerufen, im Schnitt",
+        "beam_tile": "Hinaus pro Lebensdauer, gerechnet",
+        "counted_tile": "Hinaus pro Lebensdauer, gezählt",
+        "threshold_tile": "Schwelle: Pumpen p*",
+        "status": {
+          "off": "Die Pumpe steht: Es kommt keine Energie mehr nach. Was noch leuchtet, klingt ab.",
+          "never": "Dieser Spiegel lässt zu viel hinaus: Er verlangt {{need}} angeregte Atome, im Kasten sind {{all}}. Wie stark Sie auch pumpen, es wird kein Laser.",
+          "below": "Unter der Schwelle: Am Spiegel geht mehr Licht verloren, als gerufene Photonen dazubringen. Vom Licht im Strahl sind im Schnitt {{share}} % gerufen.",
+          "above": "Über der Schwelle: Vom Licht im Strahl sind im Schnitt {{share}} % gerufen. Was Sie stärker pumpen, geht zum grössten Teil in den Strahl."
+        }
+      },
+      "model": {
+        "intro": "Ein angeregtes Atom hat zwei Wege. Es blitzt von selbst, irgendwann und in irgendeine Richtung. Oder ein vorbeifliegendes Photon ruft es: Dann gibt das Atom ein zweites Photon ab, mit derselben Farbe, in dieselbe Richtung und im Takt des ersten. In der Physik heisst das stimulierte Emission; Einstein hat sie 1916 vorausgesagt.",
+        "called": "Je mehr Photonen einer Art schon da sind, desto eher kommt das nächste dazu. Bei einem einzigen ruft es im Schnitt gleich viele herbei, wie von selbst kommen: Die Hälfte ist gerufen. Bei hundert sind es 99 von 100.",
+        "axis": "Die Spiegel wählen aus. Nur Licht, das genau hin und her läuft, kommt an denselben Atomen wieder vorbei. Schräges Licht ist nach einem Mal weg. Darum entsteht ein Strahl und nicht ein Leuchten nach allen Seiten.",
+        "rates": "Die Bilanz im Kasten, pro Lebensdauer. Oben die Atome: Die Pumpe regt ruhende an, angeregte blitzen von selbst oder werden gerufen. Unten das Licht im Strahl: gerufene Photonen, ein Rinnsal von selbst gekommener, und was der Spiegel hinauslässt.",
+        "mirror": "Die Schwelle: Auf dem Weg hin und zurück muss gleich viel Licht dazukommen, wie der Spiegel hinauslässt. Wirft er die Hälfte zurück, braucht es in unserem Kasten 34.7 angeregte Atome, bei 80 % nur 11.2. Blosses Glas verlangt 161, und es sind nur 120 da.",
+        "pump": "So stark muss die Pumpe laufen, damit so viele Atome angeregt bleiben, obwohl sie von selbst blitzen. Beim halben Spiegel ist p* = 0.41.",
+        "clamped": "Über der Schwelle bleibt die Zahl der angeregten Atome fast stehen. Stiege sie weiter, würde das Licht immer schneller mehr, und das ruft die Atome sofort wieder ab. Von p = 0.5 auf 1.5 wächst sie beim halben Spiegel nur von 31 auf 34, der Strahl aber von 16 auf 97 Photonen pro Lebensdauer.",
+        "picture": "Die fliegenden Striche sind ein Bild. Was die Theorie liefert, sind Häufigkeiten: wie oft ein Atom blitzt, wie viele Photonen am Messgerät ankommen. Wo ein einzelnes Photon unterwegs ist, sagt sie nicht."
+      },
+      "computed": {
+        "system": "Der Kasten hat 24 Spalten zu 5 Atomen. In jedem Schritt rückt jedes Photon eine Spalte weiter, und jedes Atom würfelt. Die Linien im Diagramm kommen aus den beiden Ratengleichungen, der Kasten nur aus den Würfeln.",
+        "steady": "Ändert sich nichts mehr, sind beide Seiten der Bilanz null. Daraus folgt eine quadratische Gleichung für die Zahl der Photonen; dies ist ihre positive Lösung.",
+        "dice": "Weit über der Schwelle treffen sich Würfel und Gleichung: Bei p = 1 und halbem Spiegel sagt die Gleichung 55 Photonen pro Lebensdauer, der Kasten gab in unserem Testlauf 53. Nahe der Schwelle weicht er stärker ab, denn seine Photonen kommen in Schüben: Bei p = 0.6 gab er in einem Testlauf ein Fünftel weniger.",
+        "lamp": "So viele Photonen einer Art enthält das Licht eines glühenden Körpers. Für einen Glühfaden von 2800 K und Rot von 632.8 nm sind es 0.0003: Nur etwa eines von 3400 Photonen ist gerufen.",
+        "tube": "So viele sind es in einem echten Laser. Ein Helium-Neon-Laser von 1 mW mit 30 cm zwischen den Spiegeln, von denen einer 1 % hinauslässt, hält gut 600 Millionen, verteilt auf wenige Arten.",
+        "assumed": "Angenommen sind die Zahlen des Kastens: Ein Photon ruft jedes hundertste angeregte Atom, an dem es vorbeikommt, eine Lebensdauer dauert drei Rundläufe des Lichts, 6 von 100 Blitzen gehen von selbst in den Strahl. In üblichen Lasern sind es weit weniger, etwa einer von hunderttausend bis einer von hundert Millionen.",
+        "left_out": "Nicht gerechnet sind Verluste im Kasten, Licht, das ruhende Atome verschlucken, mehrere Lichtarten zugleich, die Welle selbst und wie sich der Strahl weitet. Auch nicht, dass viele Festkörperlaser beim Einschalten zuerst flackern. Und Maimans Rubin arbeitet anders als unser Kasten: Seine Atome fallen in den Grundzustand zurück und können das Licht dort wieder schlucken."
+      },
+      "sweet": {
+        "trick": "In einer Lampe blitzt jedes Atom für sich, wann und wohin es will. Im Laser ist fast jedes Photon gerufen, von einem, das schon da war: dieselbe Farbe, dieselbe Richtung, derselbe Takt. Das ist der Unterschied.",
+        "jump": "Damit es dazu kommt, muss jedes Photon im Schnitt mindestens einen Nachfolger haben, bevor es durch den Spiegel verloren geht. Darunter bleibt es beim Glimmen, darüber wächst das Licht, bis die Pumpe nicht mehr nachkommt.",
+        "caption": "Beide Achsen in Zehnerschritten, berechnet für Laser, denen die Atome nicht ausgehen. Üblicher Laser: Einer von zehn Millionen Blitzen geht von selbst in den Strahl. Zwischen halber und doppelter Schwelle springt n dort von 1 auf 10 Millionen. Unser kleiner Kasten hat nur einen weichen Knick."
+      },
+      "symbols": {
+        "s": "Anteil des Lichts im Strahl, der gerufen ist",
+        "n": "Photonen im Strahl zwischen den Spiegeln",
+        "N": "angeregte Atome",
+        "M": "alle Atome im Kasten, 120",
+        "p": "wie oft ein ruhendes Atom pro Lebensdauer angeregt wird",
+        "b": "Anteil der Blitze, die von selbst in den Strahl gehen, 0.06",
+        "k": "wie viel vom Licht der Spiegel pro Lebensdauer hinauslässt",
+        "t": "Zeit, gezählt in Lebensdauern eines angeregten Atoms",
+        "R": "Anteil, den der rechte Spiegel zurückwirft",
+        "q": "Chance, dass ein vorbeifliegendes Photon ein angeregtes Atom ruft, 0.01",
+        "Nth": "angeregte Atome an der Schwelle",
+        "pth": "Pumpen an der Schwelle",
+        "A": "Abkürzung: die Hälfte von k·(p + 1) − b·p·M",
+        "h": "Planck-Konstante, 6.626·10⁻³⁴ J·s",
+        "c": "Lichtgeschwindigkeit",
+        "lambda": "Wellenlänge des Lichts",
+        "kB": "Boltzmann-Konstante, 1.381·10⁻²³ J/K",
+        "T": "Temperatur des Glühfadens",
+        "P": "Leistung des Strahls",
+        "L": "Abstand der Spiegel",
+        "n_mode": "Photonen einer Art, also derselben Farbe und Richtung"
+      },
+      "view_scene": "Der Kasten: Atome zwischen zwei Spiegeln, Photonen laufen hin und her, rechts tritt der Strahl aus",
+      "view_chart": "Photonen im Strahl und angeregte Atome, über der Stärke des Pumpens",
+      "view_modes": "Photonen im Strahl über der Stärke des Pumpens, für einen üblichen Laser und unseren Kasten, dazu eine Glühlampe"
+    },
+    "checks": {
+      "cases": {
+        "laser": {
+          "mirror": {
+            "title": "Halber Spiegel: 34.7 angeregte Atome",
+            "setting": "Rechter Spiegel 50 %, Pumpen 0.4, knapp unter der Schwelle.",
+            "reads": "Wikipedia: An der Schwelle gleicht der Gewinn eines Rundlaufs alle Verluste aus, R₁·R₂·exp(2gl)·exp(−2αl) = 1.",
+            "why": "Prüft, was der Spiegel von den Atomen verlangt. Bis auf Rundungsfehler exakt.",
+            "step": "Im Kasten ist R₁ = 1 und α = 0. Der Gewinn auf einem Weg, g·l, ist die Zahl der angeregten Atome mal ein Hundertstel. Aus 0.5·exp(0.02·N) = 1 folgt N = ln 2/0.02."
+          },
+          "balance": {
+            "title": "26.5 Photonen halten die Waage",
+            "setting": "Rechter Spiegel 50 %, Pumpen 1.",
+            "reads": "Saldutti, Yu und Mørk: die Ratengleichungen für angeregte Teilchen und Photonen. Wikipedia: Im Vier-Niveau-Laser ist das untere Niveau praktisch leer.",
+            "why": "Prüft die Zahl der Photonen, wenn sich nichts mehr ändert. Bis auf Rundungsfehler exakt.",
+            "step": "Das untere Niveau ist leer, also fällt das Verschlucken weg. Beide Gleichungen null gesetzt und nach N aufgelöst: Links steht, was das Licht verlangt, rechts, was die Pumpe übrig lässt. Durch Halbieren gesucht, wo beide gleich sind."
+          },
+          "clamped": {
+            "title": "Mehr Pumpen, kaum mehr angeregte Atome",
+            "setting": "Rechter Spiegel 80 %, Pumpen 1.5, rund das Fünfzehnfache der Schwelle.",
+            "reads": "Saldutti, Yu und Mørk: Leuchtet der Laser, bleibt die Zahl der angeregten Teilchen beim Schwellenwert stehen. Hier sind das ln(1/0.8)/0.02 = 11.16.",
+            "why": "Prüft, dass die Atome über der Schwelle nicht mehr werden. Erlaubt ist 1 %: Die Regel gilt genau nur für sehr viele Photonen."
+          },
+          "dice": {
+            "title": "Der gewürfelte Kasten gegen die Gleichung",
+            "setting": "Rechter Spiegel 50 %, Pumpen 1; 30 Lebensdauern gezählt, nach 8 zum Einschwingen.",
+            "reads": "Dieselben Ratengleichungen: Was der Spiegel pro Lebensdauer hinauslässt, ist k·n.",
+            "why": "Prüft die Würfel, die Sie im Bild sehen, gegen die Rechnung von Hand. Erlaubt sind 10 %, denn gewürfelte Zahlen streuen.",
+            "step": "Pro Rundlauf bleibt der Anteil R, eine Lebensdauer sind drei Rundläufe: k = 3·ln 2 = 2.08. Mal 26.5 Photonen sind das 55.2 pro Lebensdauer."
+          },
+          "lamp": {
+            "title": "Eine Glühlampe: 0.0003 Photonen",
+            "setting": "Nicht am Kasten: ein Glühfaden von 2800 K, rotes Licht von 632.8 nm.",
+            "reads": "Wikipedia, Plancksches Gesetz: Die mittlere Energie einer Lichtart ist, ohne die Nullpunktsenergie, ε/(exp(ε/kT) − 1), mit ε für ein Photon.",
+            "why": "Prüft die Zahl, mit der die Seite Lampe und Laser vergleicht. Bis auf Rundungsfehler exakt."
+          },
+          "tube": {
+            "title": "Ein echter Laser: 634 Millionen Photonen",
+            "setting": "Nicht am Kasten: Helium-Neon-Laser, 1 mW, 632.8 nm, 30 cm zwischen den Spiegeln, einer lässt 1 % hinaus.",
+            "reads": "Wikipedia: Handelsübliche Helium-Neon-Laser sind meist 15 bis 50 cm lang und geben 0.5 bis 50 mW ab; der Auskoppelspiegel lässt etwa 1 % durch.",
+            "why": "Prüft die Grössenordnung in einem echten Laser. Erlaubt ist 1 %: Von Hand gehen 1 % pro Rundlauf auf einmal verloren, die Seite rechnet stetig.",
+            "step": "Ein Photon bleibt im Schnitt 100 Rundläufe zu 0.6 m, also 0.2 Mikrosekunden. In dieser Zeit gibt der Laser 2·10⁻¹⁰ J ab, geteilt durch 3.14·10⁻¹⁹ J pro Photon."
+          }
+        }
+      },
+      "symbols": {
+        "laser_Nth": "angeregte Atome an der Schwelle",
+        "laser_N": "angeregte Atome",
+        "laser_R": "Anteil, den der rechte Spiegel zurückwirft",
+        "laser_q": "Chance, dass ein vorbeifliegendes Photon ein angeregtes Atom ruft, 0.01",
+        "laser_n": "Photonen im Strahl zwischen den Spiegeln",
+        "laser_k": "wie viel vom Licht der Spiegel pro Lebensdauer hinauslässt",
+        "laser_b": "Anteil der Blitze, die von selbst in den Strahl gehen, 0.06",
+        "laser_p": "wie oft ein ruhendes Atom pro Lebensdauer angeregt wird",
+        "laser_M": "alle Atome im Kasten, 120",
+        "laser_B": "Photonen im Strahl pro Lebensdauer",
+        "laser_h": "Planck-Konstante",
+        "laser_c": "Lichtgeschwindigkeit",
+        "laser_lambda": "Wellenlänge des Lichts",
+        "laser_kB": "Boltzmann-Konstante",
+        "laser_T": "Temperatur des Glühfadens",
+        "laser_P": "Leistung des Strahls",
+        "laser_L": "Abstand der Spiegel",
+        "laser_n_mode": "Photonen einer Art, also derselben Farbe und Richtung"
+      }
+    }
+  }
+}

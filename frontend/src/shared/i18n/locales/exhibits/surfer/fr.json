@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "surfer": {
+      "at": {
+        "web": "Onze pages web, de A à K, et des liens entre elles. Un surfeur commence sur l’une d’elles. Il ne lit rien : il lance les dés pour choisir le lien qu’il suit. De temps en temps, il s’ennuie et saute sur une page quelconque.",
+        "count": "On compte où il arrive. Chaque anneau montre quelle part de son temps il passe à la longue sur la page ; le remplissage, ce qu’il en a été jusqu’ici. Cette part est le poids de la page, son PageRank.",
+        "play": "Vous pouvez poser et enlever des liens, laisser le surfeur ne jamais sauter ou sauter toujours, et aider la dernière page à passer devant avec une ferme de liens. La méthode est celle de 1998 ; un moteur actuel tient compte de bien davantage."
+      },
+      "view_web": "Le réseau : les pages en anneaux aussi grands que leur part, les liens en flèches, et le surfeur dessus",
+      "view_shares": "Les parts des pages en barres, calculées et comptées jusqu’ici",
+      "view_near": "Ce qui est encore faux dans les parts, selon les clics du surfeur et selon les tours du calcul",
+      "view_votes": "Les liens vers chaque page et sa part, la page la plus importante en haut",
+      "view_boredom": "Les parts des pages selon la probabilité de suivre un lien",
+      "page_label": "Page {{page}}, part {{share}} %",
+      "farm_page_label": "Page de la ferme {{page}}, part {{share}} %",
+      "play": {
+        "title": "Au hasard dans le réseau",
+        "hint": "Lancez le surfeur. Ou touchez deux pages l’une après l’autre : le lien de la première à la seconde est posé ou enlevé.",
+        "step": "Un clic de plus",
+        "again": "Nouveaux tirages",
+        "network": "Réseau",
+        "networks": {
+          "eleven": "Onze pages",
+          "three": "Trois pages",
+          "ring": "Six en cercle"
+        },
+        "speed": "Clics par seconde",
+        "speeds": {
+          "2": "2",
+          "50": "50",
+          "5000": "5000"
+        },
+        "caption_web": "L’aire d’un anneau est la part de la page, le remplissage le parcours jusqu’ici. Plus un lien est épais, plus il transporte.",
+        "caption_shares": "Contour : la part à la longue, calculée. Plein : combien de fois le surfeur y est allé jusqu’ici.",
+        "caption_near": "Ce qui, dans les parts, se trouve encore sur de mauvaises pages. En tirets : 1/√n. Pour un chiffre de plus, il faut au surfeur cent fois plus de clics, au calcul, avec d = 0,85, environ 14 tours de plus.",
+        "d": "Probabilité d de suivre un lien",
+        "d_hint": "Sinon, le surfeur s’ennuie et saute. En 1998, d valait d’ordinaire 0,85. À 1, il ne saute plus que des impasses, à 0 à chaque fois.",
+        "farm": "Ferme de liens pour {{page}}, pages",
+        "farm_hint": "Autant de nouvelles pages ne renvoient qu’à {{page}}, et {{page}} ne renvoie plus qu’à elles.",
+        "links_back": "Liens comme au début",
+        "farm_page": "page de la ferme {{k}}",
+        "status": {
+          "chosen": "{{page}} est choisie. Touchez une seconde page pour poser ou enlever le lien vers elle.",
+          "start": "Tirée au sort pour commencer : {{page}}.",
+          "link": "Clic {{n}} : lien suivi de {{from}} à {{to}}.",
+          "jump": "Clic {{n}} : saut de {{from}} à {{to}}.",
+          "run": "Après {{n}} clics, {{wrong}} % des parts se trouvent encore sur de mauvaises pages."
+        }
+      },
+      "figures": {
+        "clicks": "Clics",
+        "jumps": "dont sauts : {{n}}",
+        "wrong": "Encore mal réparti",
+        "first": "En tête : page {{page}}",
+        "back": "De retour là, en moyenne après",
+        "back_unit": "clics",
+        "looked": "Page {{page}}",
+        "place": "rang {{place}}, liens vers elle : {{links}}",
+        "rounds": "Tours jusqu’à moins de 0,1 % d’erreur",
+        "rounds_never": "plus de 200 ou jamais"
+      },
+      "near": {
+        "axis": "clics ou tours",
+        "surfer": "surfeur, selon les clics",
+        "rounds": "calcul, selon les tours"
+      },
+      "votes": {
+        "links": "liens vers la page",
+        "share": "part"
+      },
+      "boredom": {
+        "axis": "probabilité d de suivre un lien"
+      },
+      "sweet": {
+        "who": "Ce qui compte n’est pas combien de liens mènent à une page, mais d’où ils viennent. Dans le réseau de onze pages tel qu’il est au début, un seul lien mène à C, et six mènent à E. Pourtant C a 34,3 % et E seulement 8,1 % : ce seul lien vient de B, la page la plus importante, et B n’en a pas d’autre avec lequel C devrait partager.",
+        "caption_votes": "À gauche, chaque marque est un lien vers la page. À droite, sa part, avec les liens et le d réglés plus haut, sans ferme de liens.",
+        "try": "Essayez plus haut : un nouveau lien de B à K fait monter K de 1,6 à 13,3 %, à égalité avec C, qui doit maintenant partager. Un lien de J à K ne mène K qu’à 2,3 %.",
+        "boredom": "Sans l’ennui, cela ne marcherait pas. B et C ne renvoient que l’une à l’autre : qui y arrive y reste. À d = 1, le surfeur passe à la longue tout son temps sur ces deux pages, et l’on n’apprend plus rien des neuf autres. À d = 0, il saute à chaque fois et toutes les pages se valent. La valeur de 1998 est entre les deux.",
+        "caption_boredom": "La part de chaque page, de « s’ennuie toujours » à gauche à « jamais » à droite. Les trois plus grandes portent leur lettre ; la ligne verticale est le d réglé."
+      },
+      "model": {
+        "intro": "Une page est importante si des pages importantes y renvoient. Cela semble tourner en rond, car leur poids aussi se trouve dans les liens. Le surfeur rompt le cercle : à la longue, il passe sur chaque page une part fixe du temps, et ces parts se tiennent ainsi :",
+        "share": "Il arrive sur la page i de deux façons : par un saut, qui touche chacune des N pages aussi souvent, ou par un lien d’une page j, qui partage également sa part entre ses liens. Une page sans lien compte comme si elle renvoyait à toutes. Ensemble, les parts font 1.",
+        "c": "Pour C dans le réseau de onze pages : 1,6 % viennent des sauts, tout le reste de B, qui n’a que ce lien et transmet 85 % de sa part.",
+        "ends": "Deux choses arrêteraient un surfeur qui ne suit que des liens. Une impasse comme A n’a pas d’issue ; de là, il saute toujours. Un piège, ce sont des pages qui ne renvoient que l’une à l’autre, comme B et C ; seul l’ennui en fait sortir. Le rapport de 1999 l’appelle « rank sink », un évier pour le poids.",
+        "back": "Il faut en moyenne autant de clics pour qu’il revienne sur la même page : 2,6 pour B, 62 pour G.",
+        "farm": "Une ferme de liens, ce sont m pages qui ne renvoient qu’à une page cible, et la cible qu’à elles. Dans un réseau sans impasse, à d = 0,85, elle multiplie par 3,6 ce qui vient de l’extérieur et ajoute 0,46 · m/N. Dans le réseau de onze pages, six pages de ferme font monter K de 1,6 à 21,4 %, devant B. C’est pourquoi les moteurs de recherche doivent reconnaître de tels groupes.",
+        "written": "L’article de 1998 écrit 1 − d sans le N. Tous les nombres sont alors N fois plus grands, 4,23 au lieu de 0,384 pour B, et font ensemble N, et non 1 comme il le dit. Le texte appelle aussi d la probabilité de s’ennuyer ; d’après la formule, c’est 1 − d. Ici, on calcule avec des parts dont la somme est 1.",
+        "history": "Sergey Brin et Larry Page ont décrit la méthode à l’Université Stanford en 1998 ; son nom, PageRank, joue sur Page et sur « web page », la page web. Pour 26 millions de pages, une station de travail moyenne mettait quelques heures. L’idée est plus ancienne : en 1895, Edmund Landau proposait un tel calcul pour trouver le vainqueur d’un tournoi d’échecs.",
+        "today": "La part ne dit rien du sujet d’une page. Le moteur de 1998 regardait déjà aussi les mots cherchés, leur proximité et le texte des liens. Aujourd’hui, elle n’est qu’un critère parmi beaucoup d’autres."
+      },
+      "symbols": {
+        "x_i": "part de la page i, entre 0 et 1",
+        "d": "probabilité de suivre un lien, ici 0,85",
+        "N": "nombre de pages",
+        "j": "chaque page j qui a un lien vers la page i",
+        "L_j": "nombre de liens sur la page j",
+        "x_abc": "parts des pages A, B et C",
+        "T_i": "clics jusqu’au retour sur la page i, en moyenne",
+        "y": "part de la page cible",
+        "x": "ce qui vient de l’extérieur à la page cible, sa portion des sauts comprise",
+        "m": "nombre de pages de la ferme",
+        "vec": "toutes les parts, écrites l’une sous l’autre",
+        "G": "tableau des passages : de la page j dans la colonne à la page i dans la ligne",
+        "S": "portion qui va de j à i : 1 sur le nombre de liens de j si l’un d’eux mène à i, sinon 0 ; si j n’a pas de lien, 1/N",
+        "k": "numéro du tour",
+        "e_k": "portion des parts encore sur de mauvaises pages après k tours",
+        "n": "nombre de clics",
+        "n_i": "visites sur la page i"
+      },
+      "computed": {
+        "system": "Ici, aucun temps ne s’écoule : les parts sont un système d’équations linéaires avec une inconnue par page. Pour 23 pages au plus, il est résolu exactement, par élimination.",
+        "eigen": "On cherche les parts qu’un clic de plus ne change plus : le vecteur propre du tableau G pour la valeur propre 1.",
+        "rounds": "Pour un vrai réseau, l’élimination coûte trop. On commence avec des parts égales et chaque page transmet la sienne par ses liens, tour après tour. Ce qui est encore faux diminue chaque fois au moins du facteur d : avec les onze pages, c’est moins d’un millième après 29 tours. Dans le rapport de 1999, environ 52 tours ont suffi pour 322 millions de liens ; 0,85⁵² vaut 0,0002.",
+        "run": "Le surfeur tire un nombre au hasard par clic. Son compte s’approche lentement des parts : après 100 clics, 9 % sont faux en moyenne, après 10 000 encore 0,9 %.",
+        "never": "À d = 1, le calcul par tours n’aboutit jamais : B et C échangent leurs parts chaque fois, sans fin. On montre là la limite quand d tend vers 1, la moyenne sur un long temps.",
+        "left_out": "Laissés de côté : les mots cherchés, les liens qui comptent plus que d’autres et les pages qui vont et viennent. Et personne ne clique ainsi ; le surfeur est une image pour le calcul."
+      }
+    },
+    "checks": {
+      "cases": {
+        "surfer": {
+          "eleven": {
+            "title": "Onze pages : B a 38,4 %",
+            "setting": "Onze pages, d = 0,85.",
+            "reads": "Le dessin de Wikipédia est accompagné de la solution exacte sous forme de fraction : 222 822 800 sur 579 662 461.",
+            "why": "Vérifie les parts, avec l’impasse A, qui compte comme un lien vers toutes les pages."
+          },
+          "half": {
+            "title": "Plus souvent d’ennui : E a 15,2 %",
+            "setting": "Onze pages, d = 0,5.",
+            "reads": "La même source donne la solution pour tout d. Pour E, c’est cette fraction.",
+            "why": "Vérifie comment les parts dépendent de d. À d = 0,85, E a 8,1 %."
+          },
+          "three": {
+            "title": "Trois pages, jamais d’ennui : A a 40 %",
+            "setting": "Trois pages, d = 1.",
+            "reads": "Page, Brin, Motwani et Winograd dessinent trois pages avec les parts 0,4, 0,2 et 0,4.",
+            "why": "Vérifie le calcul sans sauts. Il est fait ici avec d = 1 − 10⁻⁹, ce qui ne se remarque que loin après la virgule."
+          },
+          "farm": {
+            "title": "Ferme de six pages : F a 41,7 %",
+            "setting": "Six pages en cercle et six pages de ferme pour F, d = 0,85.",
+            "reads": "Le manuel de Leskovec, Rajaraman et Ullman : la ferme multiplie ce qui vient de l’extérieur par 1/(1 − d²) et ajoute d/(1 + d) · m/N.",
+            "why": "Vérifie la ferme de liens. Sans elle, F aurait 16,7 %, comme chacune des six pages.",
+            "step": "Le manuel omet la portion des sauts qui touche la page cible, car elle ne compte pas dans un grand réseau. Ici, elle en fait partie. Avec t = (1 − d)/N, A a la part t, B a t(1 + d), et ainsi de suite jusqu’à E. Avec ce que E transmet et le t propre à F, x = t(1 + d + … + d⁵) = (1 − d⁶)/N."
+          },
+          "rate": {
+            "title": "Chaque tour laisse 85 % de l’erreur",
+            "setting": "Onze pages, d = 0,85.",
+            "reads": "Haveliwala et Kamvar démontrent que la deuxième valeur propre du tableau est au plus d en valeur absolue. À la longue, l’erreur diminue de ce facteur à chaque tour.",
+            "why": "Vérifie les tours. Comme B et C échangent sans cesse leurs parts, c’est ici exactement d. On compare l’erreur après 60 tours à celle après 59."
+          },
+          "run": {
+            "title": "100 000 clics : 38,5 % sur B",
+            "setting": "Onze pages, d = 0,85, les premiers tirages de la page, 100 000 clics.",
+            "reads": "Brin et Page : la probabilité que le surfeur aléatoire visite une page est son PageRank.",
+            "why": "Vérifie les tirages avec la part calculée. Avec autant de clics, le compte se disperse d’environ 0,12 point de pourcentage ; un peu plus du triple est admis."
+          }
+        }
+      },
+      "symbols": {
+        "surfer_xB": "part de la page B",
+        "surfer_xE": "part de la page E",
+        "surfer_xABC": "parts des trois pages",
+        "surfer_d": "probabilité de suivre un lien",
+        "surfer_y": "part de la page cible F",
+        "surfer_x": "ce qui vient de l’extérieur à F, sa propre portion des sauts comprise",
+        "surfer_m": "nombre de pages de la ferme, 6",
+        "surfer_N": "nombre de toutes les pages, 12",
+        "surfer_e": "portion des parts qui est fausse après k tours",
+        "surfer_lambda": "deuxième valeur propre du tableau des passages",
+        "surfer_nB": "visites sur B",
+        "surfer_n": "clics, 100 000"
+      }
+    }
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "experiments": {
+    "bone": {
+      "at": {
+        "rod": "Une tige de métal sort d’une boîte. Un haut-parleur à l’intérieur la fait trembler au rythme de la musique, mais qui se tient à côté n’entend presque rien.",
+        "bite": "Mordez le bout de la tige : soudain la musique est forte, au milieu de la tête. Bouchez-vous en plus les oreilles, et les notes graves surtout deviennent plus fortes encore.",
+        "why": "La tige ne bouge que de fractions de micromètre. Son petit bout pousse à peine l’air, mais par les dents elle secoue tout le crâne, et l’oreille interne vibre avec lui."
+      },
+      "view_scene": "La boîte avec la tige et une tête qui écoute ou mord, avec le niveau au-dessus du seuil d’audition",
+      "view_chart": "Le niveau au-dessus du seuil d’audition à chaque son, par l’air, par les dents et les oreilles bouchées",
+      "view_trick": "La part d’une onde sonore qui passe d’un matériau à un autre, selon le rapport de leurs impédances",
+      "scene": {
+        "speaker": "Haut-parleur",
+        "above": "au-dessus du seuil d’audition",
+        "below": "sous le seuil d’audition",
+        "at": "au seuil d’audition"
+      },
+      "chart": {
+        "caption": "De combien chaque voie dépasse le seuil d’audition, à chaque son de la page, pour la tige telle que vous l’avez réglée. En tirets, le seuil ; la ligne verticale, votre son.",
+        "threshold": "Seuil",
+        "air": "Air",
+        "teeth": "Dents",
+        "plugged": "Oreilles bouchées",
+        "axis_f": "Son (Hz)",
+        "axis_db": "dB au-dessus du seuil"
+      },
+      "trick": {
+        "caption": "Quelle part d’une onde sonore passe d’un matériau à un autre, en dB, selon le rapport de leurs impédances : tout si elles sont égales, de moins en moins à mesure qu’elles s’écartent. Marqués : acier vers eau, air vers eau, acier vers air.",
+        "steel_water": "Acier → eau",
+        "air_water": "Air → eau",
+        "steel_air": "Acier → air",
+        "axis_ratio": "Rapport des impédances",
+        "axis_db": "transmis (dB)"
+      },
+      "play": {
+        "title": "Écouter et mordre",
+        "hint": "Choisissez la voie vers l’oreille : par l’air, par les dents qui mordent la tige, ou en plus les oreilles bouchées. « Tout juste audible » règle le mouvement de la tige pour que la voie choisie soit exactement au seuil d’audition.",
+        "just": "Tout juste audible",
+        "way": "Voie vers l’oreille",
+        "ways": {
+          "air": "Air",
+          "teeth": "Dents",
+          "plugged": "Oreilles bouchées"
+        },
+        "paths": {
+          "air": "Par l’air",
+          "teeth": "Par les dents",
+          "plugged": "Par les dents, oreilles bouchées"
+        },
+        "frequency": "Son",
+        "frequency_hint": "La hauteur à laquelle vibre la tige. Les tables des seuils d’audition vont de 250 à 4000 Hz. Repères : 500 Hz, comme sur cette page, et 1000 Hz.",
+        "amplitude": "Mouvement du bout",
+        "amplitude_hint": "De combien le bout de la tige va et vient, en nanomètres, millionièmes de millimètre. Le repère : 100 nm, comme sur cette page.",
+        "diameter": "Épaisseur de la tige",
+        "diameter_hint": "Plus le bout est épais, plus il pousse d’air ; aux dents, cela ne change rien. Le repère : 8 mm.",
+        "distance": "Distance à l’oreille",
+        "distance_hint": "À quelle distance votre oreille est du bout de la tige quand vous écoutez par l’air. Le repère : 30 cm.",
+        "caption": "À gauche la boîte avec le haut-parleur et la tige, à droite votre tête : à distance quand vous écoutez par l’air, les anneaux forts là où le son s’entend ; en mordant, avec la voie vers l’oreille interne en tirets ; avec un bouchon quand les oreilles sont bouchées. En haut à droite, le niveau au-dessus ou sous le seuil d’audition.",
+        "status": {
+          "air_quiet": "À {{cm}} cm arrivent {{spl}} dB, {{margin}} dB sous le seuil d’audition : vous n’entendez rien.",
+          "air_heard": "À {{cm}} cm arrivent {{spl}} dB, {{margin}} dB au-dessus du seuil d’audition : vous entendez la tige.",
+          "teeth_quiet": "Par les dents, la tige pousse avec {{force}} N, {{margin}} dB sous le seuil d’audition : encore rien à entendre.",
+          "teeth_heard": "Par les dents, la tige pousse le crâne avec {{force}} N : {{margin}} dB au-dessus du seuil d’audition.",
+          "plugged_quiet": "Les oreilles bouchées ajoutent {{occlusion}} dB, mais on reste {{margin}} dB sous le seuil d’audition.",
+          "plugged_heard": "Les oreilles bouchées ajoutent {{occlusion}} dB : {{margin}} dB au-dessus du seuil d’audition.",
+          "just": "Juste au seuil d’audition : par cette voie, la tige est tout juste audible."
+        },
+        "spl_tile": "Son à l’oreille",
+        "force_tile": "Force sur les dents",
+        "air_tile": "Air, au-dessus du seuil",
+        "teeth_tile": "Dents, au-dessus du seuil",
+        "plugged_tile": "Oreilles bouchées, au-dessus du seuil",
+        "air_nm_tile": "Audible dans l’air dès",
+        "teeth_nm_tile": "Audible par les dents dès",
+        "power_tile": "Puissance dans l’air"
+      },
+      "model": {
+        "intro": "La page compare trois voies de la tige à l’oreille interne, chacune comme niveau au-dessus de son seuil d’audition : par l’air jusqu’à une oreille à quelque distance, par les dents qui mordent la tige, et en plus les oreilles bouchées. Le haut-parleur maintient le mouvement de la tige, quoi qui appuie dessus.",
+        "air_intro": "Le bout de la tige est un petit disque qui pousse l’air devant lui en va-et-vient. Petit devant la longueur d’onde, il agit comme une source sphérique simple (Leach) : la pression acoustique croît avec la fréquence et avec l’air que le bout déplace chaque seconde, et décroît avec la distance.",
+        "source": "La pression acoustique à la distance r est la pulsation fois la masse volumique de l’air fois le débit déplacé, divisé par 4π·r ; le débit est l’aire du bout fois sa vitesse, en valeur efficace.",
+        "air_level": "Le niveau est vingt fois le logarithme décimal de la pression rapportée à 20 µPa. On soustrait le seuil d’audition de l’ISO 389-7 pour les sons purs, entendus des deux oreilles de face, lu entre les valeurs de sa table.",
+        "air_numbers": "La tige de cette page a 8 mm d’épaisseur, son bout bouge de 100 nm à 500 Hz. À 30 cm arrivent −5,0 dB ; le seuil d’audition y est de 4,4 dB : 9,4 dB en dessous, rien à entendre.",
+        "power": "La puissance que le bout envoie dans l’air croît avec le carré du nombre d’onde et du débit (Wikibooks, pour une petite sphère). Ici, 0,34 pW, des millionièmes de millionième de watt.",
+        "teeth_intro": "Si l’on mord la tige, la tête doit suivre. Elle repousse avec son impédance mécanique, la force divisée par la vitesse. Pour le crâne, Håkansson et ses collègues (2020) l’ont mesurée par des ancrages osseux, la médiane 1931 N·s/m à 250 Hz et encore 119 N·s/m à 4 kHz. La page prend les dents comme le crâne lui-même. Le seuil est la force que l’ISO 389-3 donne pour l’os derrière l’oreille ; aux dents il est à peu près le même sous 1 kHz (Stenfelt et Håkansson, 1999).",
+        "teeth": "La force est l’impédance du crâne fois la vitesse de la tige. Son niveau est vingt fois le logarithme décimal de la force rapportée à 1 µN, et on soustrait la force seuil de l’ISO 389-3, lue entre les valeurs de sa table.",
+        "teeth_numbers": "À 500 Hz, le crâne repousse avec 743 N·s/m : la tige pousse avec 0,165 N, 104,4 dB au-dessus de 1 µN ; le seuil est à 58,0 dB, 46,4 dB en dessous. Les dents ont ainsi 55,8 dB d’avance sur l’air : par l’air, la tige devrait bouger 616 fois plus pour être tout juste entendue.",
+        "plug_intro": "Les oreilles bouchées rendent plus fort le son venu de l’os, surtout les graves : les parois du conduit auditif vibrent et y envoient du son, que le bouchon retient (Wikipedia, « Occlusion effect »). Aazh et ses collègues (2005) ont trouvé 27,1 dB de plus à 250 Hz et 4,7 dB à 2 kHz (d’après Wang, Stenfelt et leurs collègues, 2022). La page trace une droite entre les deux dans le logarithme de la fréquence jusqu’à zéro à 3,09 kHz ; au-dessus, rien.",
+        "plug": "Les oreilles bouchées, l’effet d’occlusion O(f) s’ajoute au niveau par les dents : 27,1 dB à 250 Hz, 7,47 dB de moins par octave, jamais sous zéro.",
+        "plug_numbers": "À 500 Hz, cela fait 19,6 dB : 66,0 dB au-dessus du seuil d’audition.",
+        "media_intro": "Derrière, il y a l’impédance, la facilité avec laquelle un matériau cède à une onde sonore : la masse volumique fois la vitesse du son. Quand une onde rencontre un matériau d’une autre impédance, l’essentiel est renvoyé (Moore).",
+        "media": "La part de l’intensité qui passe vaut quatre fois le produit des deux impédances divisé par le carré de leur somme : tout si elles sont égales, de moins en moins à mesure qu’elles s’écartent, pareil dans les deux sens.",
+        "media_numbers": "L’air à 20 °C a 413,3 Pa·s/m, l’eau 1,48 MPa·s/m et les tissus mous à peu près autant (Physclips) : de l’air à l’eau passent 0,112 %, 29,5 dB de moins. L’acier, 7700 kg/m³ à 6000 m/s (Wikipedia), cède à l’air 0,0036 %, 44,5 dB de moins, et à l’eau 12 %."
+      },
+      "computed": {
+        "system": "Rien ici ne change avec le temps : la page calcule des formules fermées, les mêmes dans le navigateur que dans le moteur de calcul. Les seuils d’audition et l’impédance viennent de tables ; entre deux valeurs, la page lit sur une droite dans le logarithme de la fréquence, l’impédance aussi dans le logarithme de sa valeur.",
+        "between": "Une valeur y de table entre les valeurs à f_k et f_k+1 est sur la droite dans le logarithme de la fréquence. Comme chaque niveau croît de 20 dB pour un mouvement dix fois plus grand, le mouvement qui rend une voie tout juste audible est celui réglé fois 10 puissance moins un vingtième de son niveau au-dessus du seuil.",
+        "numbers": "À 1 kHz, on entend la tige de cette page par l’air à 30 cm dès un mouvement de 58,8 nm, par les dents dès 0,088 nm, 666 fois moins. Le petit bout porte mieux les aigus dans l’air : à 4 kHz, on entend aussi la tige de la page dans l’air, 36,5 dB au-dessus du seuil.",
+        "left_out": "Laissé de côté : que le haut-parleur cède quand la tête appuie sur la tige ; les résonances de la tige et le son qu’émettent ses côtés et la boîte ; la souplesse des dents et la pression de la morsure ; les échos et le bruit de la salle, qui couvre les sons faibles (un musée n’est jamais silencieux) ; qu’un bouchon amortisse aussi la voie par l’air (avec bouchon, la page ne montre que l’os) ; les quelques dB entre une oreille et deux. Le coude sur la tige avec un doigt dans l’oreille n’est pas calculé : aucune source n’a été trouvée."
+      },
+      "sweet": {
+        "trick": "Le son ne passe d’un matériau à un autre que là où les deux cèdent pareil, où leurs impédances s’accordent. L’acier et l’air ne s’accordent pas : l’air s’écarte simplement du petit bout de la tige au lieu de se laisser comprimer. La tête, elle, ne s’écarte pas. Mordez, et la tige secoue le crâne, et l’oreille interne, logée dans le crâne, vibre avec. À l’inverse, le son de l’air entre à peine dans la tête : c’est pourquoi l’oreille a besoin de l’oreille moyenne, et pourquoi la conduction osseuse est d’ordinaire la voie la plus faible (Stenfelt et Goode, 2005).",
+        "numbers": "Sur l’image : de l’acier de la tige vers l’air passerait 0,0036 % d’une onde, de l’air vers l’eau 0,112 %, de l’acier vers l’eau déjà 12 %."
+      },
+      "symbols": {
+        "p": "pression acoustique à l’oreille, valeur efficace",
+        "omega": "pulsation, 2π·f",
+        "rho0": "masse volumique de l’air, 1,2041 kg/m³ à 20 °C",
+        "U": "débit que déplace le bout",
+        "r": "distance du bout de la tige à l’oreille",
+        "a": "rayon de la tige",
+        "v": "vitesse du bout, valeur efficace",
+        "d": "de combien le bout va et vient",
+        "Lp": "niveau de pression acoustique",
+        "Tf": "seuil d’audition dans l’air (ISO 389-7)",
+        "f": "fréquence du son",
+        "dL": "niveau au-dessus du seuil d’audition",
+        "W": "puissance qui va dans l’air",
+        "c": "vitesse du son dans l’air, 343,21 m/s",
+        "k": "nombre d’onde",
+        "F": "force sur les dents, valeur efficace",
+        "Z": "impédance mécanique du crâne",
+        "LF": "niveau de force",
+        "retfl": "force seuil sur l’os (ISO 389-3)",
+        "O": "effet d’occlusion, ce qu’ajoutent les oreilles bouchées",
+        "T": "part de l’intensité qui passe",
+        "Z12": "impédances des deux matériaux",
+        "rho": "masse volumique d’un matériau",
+        "y": "une valeur de table : seuil d’audition ou force seuil",
+        "fk": "fréquences des valeurs voisines",
+        "dstar": "mouvement qui rend une voie tout juste audible"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bone": {
+          "air_heard": {
+            "title": "Tout juste audible dans l’air : 58,8 nm",
+            "setting": "La tige de la page à 1 kHz, de 8 mm, l’oreille à 30 cm, par l’air ; son mouvement réglé pour qu’on l’entende tout juste.",
+            "reads": "Leach (Wikibooks) : si ka est inférieur à ½, un petit radiateur agit comme une source sphérique simple, p = ω·ρ₀·U₀/(4π·r). Wikipedia : l’air à 20 °C a une masse volumique de 1,2041 kg/m³. ISO 389-7 : le seuil d’audition des sons purs, entendus des deux oreilles de face, est de 2,4 dB à 1000 Hz.",
+            "why": "Vérifie le mouvement dès lequel la page entend la tige dans l’air : 2,4 dB au-dessus de 20 µPa font 26,4 µPa ; à 30 cm il faut pour cela un débit de 1,31·10⁻⁸ m³/s, sur le bout de 8 mm 0,261 mm/s : 58,8 nm de va-et-vient. Admis : 10⁻⁹."
+          },
+          "teeth_heard": {
+            "title": "Tout juste audible par les dents : 0,0883 nm",
+            "setting": "La tige de la page à 1 kHz, mordue ; son mouvement réglé pour qu’on l’entende tout juste.",
+            "reads": "ISO 389-3 : la force seuil sur l’os derrière l’oreille est de 42,5 dB au-dessus de 1 µN à 1000 Hz. Håkansson et ses collègues : l’impédance mécanique est la force divisée par la vitesse ; au crâne, sa médiane à 1 kHz est de 340 N·s/m. Stenfelt et Håkansson : les dents et l’os derrière l’oreille sont à peu près aussi sensibles sous 1 kHz.",
+            "why": "Vérifie le mouvement dès lequel la page entend la tige par les dents : 42,5 dB au-dessus de 1 µN font 133 µN ; contre 340 N·s/m cela fait 0,392 µm/s : 0,0883 nm de va-et-vient. Admis : 10⁻⁹."
+          },
+          "occlusion": {
+            "title": "Oreilles bouchées à 500 Hz : 19,63 dB de plus",
+            "setting": "La tige de la page à 500 Hz, mordue, les oreilles bouchées.",
+            "reads": "Wang, Stenfelt et leurs collègues d’après Aazh et ses collègues : le conduit auditif fermé, le son venu de l’os augmente de 27,1 dB à 0,25 kHz et de 4,7 dB à 2,0 kHz. ISO 389-3 : à cause de cet effet, on ne met un bouchon qu’au-dessus de 2000 Hz. Wikipedia : aux basses fréquences, conduit fermé, le son qu’émettent ses parois domine.",
+            "why": "Vérifie ce que la page ajoute pour les oreilles bouchées à 500 Hz contre la droite entre les deux points, à la main. Admis : 10⁻¹².",
+            "step": "Aucune source ne donne de valeur entre les deux points. La page trace une droite dans le logarithme de la fréquence : 22,4 dB sur trois octaves font 7,47 dB par octave, donc 27,1 − 7,47 = 19,63 dB à 500 Hz, une octave au-dessus de 250 Hz."
+          },
+          "power": {
+            "title": "Dans l’air : 0,343 pW",
+            "setting": "La tige de la page à 500 Hz, par l’air.",
+            "reads": "Wikibooks (aéroacoustique) : une sphère qui vibre, de rayon a, avec le débit Q rayonne W = Q²·k²·Z₀/(4π·(1 + k²·a²)). Leach : un radiateur dont ka est inférieur à ½ agit comme une telle sphère.",
+            "why": "Vérifie la puissance que la page envoie dans l’air contre une sphère du rayon de la tige : Q = 1,12·10⁻⁸ m³/s, k·a = 0,0366, W = 3,43·10⁻¹³ W. La page omet 1 + k²·a² = 1,0013 et prend ρ₀·c = 413,26 au lieu de 413,3 Pa·s/m : 0,12 % de plus. Admis : 0,5 %."
+          },
+          "air_water": {
+            "title": "De l’air à l’eau : 0,112 %",
+            "setting": "La tige de la page ; le tour montre la part.",
+            "reads": "Moore : d’un matériau d’impédance Z₁ vers un d’impédance Z₂ passe la part 4·Z₁·Z₂/(Z₁ + Z₂)² de l’intensité ; de l’air à l’eau seulement environ 4/3500, près de 30 dB de moins. Physclips : l’eau a 1,48 MPa·s/m, les tissus mous à peu près autant. Wikipedia : l’air à 20 °C a 413,3 Pa·s/m.",
+            "why": "Vérifie la part que le tour montre de l’air à l’eau : 4 · 413,3 · 1,48·10⁶ / (1,48·10⁶ + 413,3)² = 0,001116, 29,5 dB de moins. Admis : 10⁻¹²."
+          },
+          "steel_air": {
+            "title": "De l’acier à l’air : 0,0036 %",
+            "setting": "La tige de la page ; le tour montre la part.",
+            "reads": "Moore : la même formule. Wikipedia : un acier typique de 7700 kg/m³ transmet les ondes de pression à 6000 m/s ; son impédance est donc de 46,2 MPa·s/m.",
+            "why": "Vérifie la part que le tour montre de l’acier de la tige vers l’air : 4 · 46,2·10⁶ · 413,3 / (46,2·10⁶ + 413,3)² = 3,58·10⁻⁵, 44,5 dB de moins. Admis : 10⁻¹²."
+          }
+        }
+      },
+      "symbols": {
+        "bone_p": "pression acoustique à l’oreille",
+        "bone_omega": "pulsation",
+        "bone_rho0": "masse volumique de l’air",
+        "bone_U": "débit du bout de la tige",
+        "bone_r": "distance à l’oreille",
+        "bone_a": "rayon de la tige",
+        "bone_v": "vitesse du bout de la tige",
+        "bone_d": "mouvement du bout de la tige",
+        "bone_Tf": "seuil d’audition dans l’air (ISO 389-7)",
+        "bone_F": "force sur les dents",
+        "bone_Z": "impédance mécanique du crâne",
+        "bone_retfl": "force seuil (ISO 389-3)",
+        "bone_O": "effet d’occlusion",
+        "bone_f": "fréquence",
+        "bone_W": "puissance dans l’air",
+        "bone_Q": "débit",
+        "bone_k": "nombre d’onde",
+        "bone_Z0": "impédance de l’air",
+        "bone_c": "vitesse du son",
+        "bone_T": "part transmise de l’intensité",
+        "bone_Z12": "impédances des deux matériaux",
+        "bone_rho": "masse volumique"
+      }
+    }
+  }
+}

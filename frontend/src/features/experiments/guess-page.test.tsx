@@ -2,7 +2,7 @@
  * How many in the jar against a mocked engine whose answer is the real
  * engine's (`src/test/experiments.ts`): the jar with every sweet drawn and the
  * count held back, the reader's guess against the count, people asked at a
- * press as the engine asks them (`engine-cases.json`), the answer let out on
+ * press as the engine asks them (`simulate/cases`), the answer let out on
  * asking, and a check case's "Set it up".
  */
 import { beforeEach, describe, expect, it } from "vitest";
@@ -11,7 +11,7 @@ import { E, legends, mockExperiments, showAnswer } from "@/test/experiments";
 import { renderWithProviders } from "@/test/render";
 import { formatNumber } from "@/shared/lib/format";
 import { GuessPage } from "./guess-page";
-import cases from "./simulate/engine-cases.json";
+import cases from "./simulate/cases/guess.json";
 import { useTried } from "./tried";
 
 beforeEach(() => {
@@ -45,7 +45,7 @@ function sweetsIn(svg: Element): number {
 
 /** The engine's crowd at the exhibit's jar from the exhibit's seed: the middles of its first `n`. */
 function middlesOf(n: number) {
-  const run = cases.guess.runs.find((r) => r.count === 659 && r.seed === 1906)!;
+  const run = cases.runs.find((r) => r.count === 659 && r.seed === 1906)!;
   return run.middles[run.prefixes.indexOf(n)];
 }
 

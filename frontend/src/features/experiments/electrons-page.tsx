@@ -10,6 +10,7 @@ import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
 import { ElectronsComputed, ElectronsModel, ElectronsTrick } from "./electrons-sections";
 import { BARS, ChanceChart, FilmView, SetupView, type Batches } from "./electrons-views";
+import { CHECKS } from "./checks/electrons";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RestartButton, RunPauseButton } from "./play-controls";
@@ -104,6 +105,7 @@ export function ElectronsPage() {
   return (
     <ExhibitFrame
       exhibit="electrons"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.electrons.at.dot")}</p>

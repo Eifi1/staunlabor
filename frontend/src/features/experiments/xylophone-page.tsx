@@ -8,6 +8,7 @@ import { WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
 import { HIGHEST_PLAYED_HZ, useGlidingTones, type Voice } from "./doppler-sound";
+import { CHECKS } from "./checks/xylophone";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
@@ -142,6 +143,7 @@ export function XylophonePage() {
   return (
     <ExhibitFrame
       exhibit="xylophone"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.xylophone.at.run")}</p>

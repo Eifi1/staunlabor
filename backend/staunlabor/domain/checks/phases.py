@@ -18,7 +18,7 @@ gives the page's 50.5 minutes. The eclipse limits are German Wikipedia's
 "about 17°" and the 173.3 days.
 
 There is no time loop: the page draws the browser port
-(``simulate/phases.ts``), held to this engine by ``engine-cases.json``; what is
+(``simulate/phases.ts``), held to this engine by ``simulate/cases``; what is
 measured here is the engine's :func:`figures`, the numbers the page shows. The
 expected values are the sources' figures, or their formulas worked by hand with
 their own numbers, never the engine's closed forms.

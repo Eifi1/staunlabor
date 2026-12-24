@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "enzyme": {
+      "at": {
+        "helper": "Enzymes are the helpers of the living cell: large molecules that do one job and are then ready for the next. This one, invertase, splits table sugar into glucose and fructose. Each helper in the picture is one place on the enzyme, with room for exactly one piece of sugar.",
+        "play": "Double the sugar, again and again, and watch how much faster it gets each time. Then add fructose: it fits the same hands but is not split.",
+        "real": "How much sugar this enzyme needs was measured by Leonor Michaelis and Maud Menten in Berlin in 1913. How fast a single helper is they could not know; in the picture a piece takes one second on average."
+      },
+      "view_helpers": "The helpers with empty hands, with sugar or with fructose, and the pieces drifting about them",
+      "view_rate": "How many pieces a helper splits a second, over the amount of sugar",
+      "view_time": "How long a helper takes for one piece, with twice the sugar each time",
+      "view_jar": "How much sugar is split in the five solutions of 1913, over the minutes, computed and measured",
+      "scene": {
+        "clock": "{{s}} s in the picture",
+        "split": "split: {{n}}"
+      },
+      "chart": {
+        "axis_rate": "pieces per helper and second",
+        "axis_sugar": "sugar (mM)",
+        "limit": "hands always full",
+        "caption": "Curve: what one helper splits. Slanting dashes: twice the sugar, always twice as fast. Full dot: your sugar; open dot: twice as much; cross: counted in the picture. With fructose, the thin line shows the same without it."
+      },
+      "time": {
+        "work": "with sugar in hand",
+        "wait": "without sugar"
+      },
+      "jar": {
+        "axis_share": "split (%)",
+        "axis_time": "minutes"
+      },
+      "play": {
+        "title": "Sugar, helpers and one that gets in the way",
+        "hint": "Set the helpers to work, and double the sugar with “Sugar ×2”. Every change starts the count again. The sugar stays the same: what is split is replaced at once.",
+        "halve": "Sugar ÷2",
+        "double": "Sugar ×2",
+        "sugar": "Sugar S",
+        "sugar_hint": "In millimoles per litre: 1 mM of table sugar is 0.34 g in a litre. The mark: 16.7 mM, where the enzyme without fructose works half as fast as it can.",
+        "fructose": "Fructose F",
+        "fructose_hint": "It takes up the hands, is not split and leaves again after a while. The mark: 58.8 mM, where the same speed takes twice the sugar.",
+        "helpers": "Helpers",
+        "helpers_hint": "How many places of the enzyme the picture shows. Twice as many split twice as much.",
+        "caption": "A hexagon and a pentagon together are a piece of table sugar, the pentagon alone is fructose. One free piece drifts for every 2 mM, at least one. Who grabs when is computed by the model; where the pieces drift is the picture's choice.",
+        "rate_tile": "All together, computed",
+        "counted_tile": "All together, counted",
+        "counted_note": "{{n}} pieces in {{s}} s",
+        "doubled_tile": "With twice the sugar",
+        "half_tile": "Half of top speed at",
+        "wait_tile": "Without sugar, per piece",
+        "work_tile": "With sugar, per piece",
+        "speeds": {
+          "1": "Single",
+          "10": "Tenfold"
+        },
+        "status": {
+          "alone": "A helper has sugar in its hands {{busy}} % of the time; {{empty}} % of the time they are empty.",
+          "rival": "A helper has sugar in its hands {{busy}} % of the time; {{blocked}} % fructose takes them up, {{empty}} % they are empty.",
+          "more": "Twice the sugar: {{gain}} times as fast.",
+          "full": "More sugar hardly helps now: twice as much would be only {{gain}} times as fast. Twice as many helpers would be twice as fast."
+        }
+      },
+      "model": {
+        "intro": "A place on the enzyme is empty or holds one piece of sugar, never two. The pieces meet empty places by chance, the more often the more of them there are. What a place has caught it splits, or it lets it go again unsplit.",
+        "scheme": "Enzyme and sugar come together. Then they part again, or the sugar is split and the place is free for the next piece.",
+        "steady": "Soon as many places are filled each second as become free. Briggs and Haldane introduced this assumption in 1925; Michaelis and Menten had assumed that catching and letting go balance each other. Both lead to the same law.",
+        "law": "This is Michaelis and Menten's law. With little sugar the speed v grows with it. With much sugar it approaches k_cat·E₀: then nearly every place is taken. At S = K_m it is half of that.",
+        "law_numbers": "For invertase and table sugar Michaelis and Menten found 16.7 mM, which is 5.7 g in a litre. There a helper has sugar in its hands half the time. For nine tenths of the time it takes nine times the sugar, 150 mM.",
+        "doubling": "This is how much faster it goes with twice the sugar: almost twice with very little, a third faster at S = K_m, hardly faster with a great deal.",
+        "time": "The same law as the time one place takes per piece split: first with sugar, then without. The sugar S stands only in the second part.",
+        "clock": "How large k_cat was for their invertase Michaelis and Menten could not say: nobody could count the enzyme then. The picture takes 1 a second for it. Real enzymes lie far apart: in a table of six on Wikipedia k_cat runs from 0.14 a second (chymotrypsin) to 400,000 (carbonic anhydrase).",
+        "rival": "Fructose fits the same place. It makes K_m larger; the top speed stays, for enough sugar crowds it out.",
+        "rival_numbers": "K_F is 58.8 mM, also from 1913. With that much fructose a helper at 16.7 mM of sugar has sugar in its hands a third of the time instead of half, at 512 mM 94 instead of 97 %. The enzyme makes its rival itself: it is one half of every piece split. The other half, glucose, gets in the way too, but less (91 mM).",
+        "fails": "The law holds as long as there is much more sugar than enzyme. Computed without the assumption, at 16.7 mM: with one place to a thousand pieces at most 49.96 % of the places are taken at a time, 50 % by the law. With one to ten it is 47.5 %, with as many places as pieces only 33 %. How often a piece is let go unsplit is our assumption here; with another it would be 31 to 38 % there."
+      },
+      "computed": {
+        "system": "Each place in the picture changes by chance: empty, taken, empty again. What is drawn is when the next change of any place comes, and then which one it is.",
+        "pause": "u is a random number between 0 and 1. The more that can happen, the shorter the pause until the next event.",
+        "counted": "24 helpers, counted for 2000 seconds, split 0.4999 pieces a second each at 16.7 mM; the law says 0.5. Whoever counts briefly sees the chance in it: with the setting this page starts at, the first minute brings 68 pieces, where the law has 77 on average.",
+        "jars": "In 1913 no sugar was added. Michaelis and Menten made up five solutions with different amounts of sugar and measured how much of it was split as time went on. The sugar runs out, and its two halves pile up and get in the way. This too can be computed without time steps:",
+        "integral": "t is the time until the amount P is split. C/K_m stands for how much enzyme there is and how good it is, taken together. For this constant Michaelis and Menten found about the same value in all five solutions, 0.0454 a minute on average.",
+        "jar_caption": "The dots were measured by Michaelis and Menten, the lines are computed, all with the same constant. The number at a line: the sugar at the start.",
+        "jar_numbers": "The 29 measurements in the picture lie 1.8 percentage points off the lines on average (root mean square). The comparison is not quite independent: the constant comes from the same measurements. Two late ones, after 1052 and 1372 minutes, are not shown.",
+        "assumed": "Two numbers of the picture are assumed: of two pieces caught one is let go unsplit on average, and fructose stays for a second on average. They do not change the law, since K_m and K_F are fixed. Only the percentages further up, computed without the law’s assumption, depend on the first.",
+        "left_out": "Left out: warmth and acidity, which change both numbers of an enzyme; the water used up in the splitting; glucose in the picture of the helpers; enzymes with several places that influence one another. And a living cell is more than a glass with one enzyme and one sugar: it is densely packed and controls how much its enzymes do."
+      },
+      "sweet": {
+        "trick": "Two times belong to every piece split: one without sugar, until the helper catches another, and one with sugar in its hands. More sugar shortens only the first. Twice the sugar, empty hands for half as long; the work itself takes as long as before.",
+        "numbers": "At 2 mM a helper in the picture waits 8.35 seconds for a piece it works on for one second. Nearly all of it is waiting, so twice the sugar is 1.81 times as fast. At 256 mM it waits only 0.07 seconds, and twice the sugar is just 1.03 times as fast. It never gets faster than one piece a second. From then on only more helpers get more done.",
+        "caption": "A helper's time per piece split, on average and without fructose. Each row has twice the sugar of the one above."
+      },
+      "symbols": {
+        "scheme_E": "an empty place on the enzyme",
+        "scheme_S": "a piece of table sugar",
+        "scheme_X": "the place with the piece of sugar in it",
+        "scheme_P": "the two halves: glucose and fructose",
+        "k1": "how easily sugar and an empty place come together",
+        "k1m": "how often a second a place lets the piece go unsplit",
+        "kcat": "how often a second a taken place splits",
+        "E0": "all the enzyme's places, empty and taken",
+        "X": "places taken by sugar",
+        "S": "sugar in the solution",
+        "v": "speed: sugar split per second",
+        "Km": "Michaelis constant: the sugar at which the speed is half the highest",
+        "T": "a place's time per piece split, on average",
+        "F": "fructose in the solution",
+        "KF": "the fructose that doubles K_m",
+        "dt": "time until the next change of any place",
+        "u": "random number from 0 to 1",
+        "R": "how often a second anything happens, all places together",
+        "t": "time since the start",
+        "S0": "sugar at the start",
+        "P": "sugar split",
+        "C": "top speed, k_cat·E₀",
+        "Ks": "the constants of sugar, fructose and glucose: 16.7, 58.8 and 91 mM"
+      }
+    },
+    "checks": {
+      "cases": {
+        "enzyme": {
+          "half": {
+            "title": "Half as fast at 16.7 mM",
+            "setting": "16.7 mM of sugar, 12 helpers, no fructose.",
+            "reads": "Wikipedia: the Michaelis constant is the concentration at which the speed is half the highest. Johnson and Goody: Michaelis and Menten found 16.7 mM for table sugar.",
+            "why": "Checks that a helper of the page has sugar in its hands exactly half the time there. Exact but for rounding."
+          },
+          "rival": {
+            "title": "With fructose a third is left",
+            "setting": "16.7 mM of sugar, 58.8 mM of fructose, 12 helpers.",
+            "reads": "Johnson and Goody: v = C·S/(S + K_S(1 + F/K_F + G/K_G)), with K_S = 16.7 mM and K_F = 58.8 mM. Wikipedia: a competitor changes only K_m, the top speed stays.",
+            "why": "Checks the fructose in the way: 16.7/(16.7 + 2·16.7) = 1/3, where it would be half without it. Exact but for rounding."
+          },
+          "turned": {
+            "title": "5.175 seconds for one piece",
+            "setting": "4 mM of sugar, 12 helpers, no fructose.",
+            "reads": "Johnson and Goody: turned over, the law reads 1/v = 1/(C·Φ) + k/(C·Φ·S). For a place that splits one piece a second that is 1 + 16.7/4 seconds.",
+            "why": "Checks the page's two times together: one second with sugar, 4.175 without. Exact but for rounding."
+          },
+          "counted": {
+            "title": "Counted in the picture: half a piece a second",
+            "setting": "16.7 mM of sugar, 24 helpers, no fructose; counted for 2000 seconds.",
+            "reads": "Wikipedia: v = k_cat·e₀·a/(K_m + a); k_cat is the limiting number of molecules an enzyme molecule converts per unit of time. At a = K_m and k_cat = 1 a second that is ½ a second for each place.",
+            "why": "Checks the helpers drawn by chance against the law. With some 24,000 pieces the number scatters by about 0.65 % at most; three times that is allowed, 2 %."
+          },
+          "scarce": {
+            "title": "The law holds where enzyme is scarce",
+            "setting": "16.7 mM of sugar, 12 helpers, no fructose; computed with one place to a thousand pieces of sugar.",
+            "reads": "Wikipedia: Briggs and Haldane assumed that the number of places taken does not change while one measures. Johnson and Goody: because there is so much less enzyme than sugar, except for the first instant.",
+            "why": "Checks the assumption: computed without it, at most 49.96 % of the places are taken at a time, 50 % by the law. Until the places have filled, the sugar falls by just under two thousandths; three are allowed.",
+            "step": "No source gives the number. From the scheme follow dS/dt = −k₁·E·S + k₋₁·X and dX/dt = k₁·E·S − (k₋₁ + k_cat)·X with E = E₀ − X. The check runs these two equations in small steps (Runge–Kutta) until X no longer grows."
+          },
+          "middle": {
+            "title": "Measured in 1913: 69 % after 125 minutes",
+            "setting": "83 mM of sugar, 12 helpers, no fructose; compared with the solution of 1913 that began at 83 mM.",
+            "reads": "Michaelis and Menten's table in Johnson and Goody: in the solution with 83 mM, 69.0 % was split after 125 minutes. Their constant is 0.0454 ± 0.0032 a minute on average.",
+            "why": "Checks the lines in the picture of the five solutions at the middle measurement of the middle solution: computed, it takes 126.0 minutes. Allowed is what their constant scatters from measurement to measurement, 7 %."
+          }
+        }
+      },
+      "symbols": {
+        "enzyme_v": "share of the top speed",
+        "enzyme_S": "sugar in the solution",
+        "enzyme_Km": "Michaelis constant, 16.7 mM",
+        "enzyme_F": "fructose in the solution",
+        "enzyme_KF": "the constant of fructose, 58.8 mM",
+        "enzyme_T": "a place's time per piece split",
+        "enzyme_kcat": "pieces a taken place splits a second, 1 in the picture",
+        "enzyme_n": "pieces counted",
+        "enzyme_N": "helpers",
+        "enzyme_t": "time",
+        "enzyme_X": "places taken by sugar",
+        "enzyme_E0": "all places, here a thousandth of the sugar",
+        "enzyme_S0": "sugar at the start",
+        "enzyme_P": "sugar split",
+        "enzyme_KG": "the constant of glucose, 91 mM"
+      }
+    }
+  }
+}

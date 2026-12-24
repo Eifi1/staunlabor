@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/powerline";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { PowerlineComputed, PowerlineModel, PowerlineTrick } from "./powerline-sections";
@@ -55,6 +56,7 @@ export function PowerlinePage() {
   return (
     <ExhibitFrame
       exhibit="powerline"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.powerline.at.line")}</p>

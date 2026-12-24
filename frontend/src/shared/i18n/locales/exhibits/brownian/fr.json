@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "brownian": {
+      "at": {
+        "microscope": "Un microscope au-dessus d’une goutte de lait dilué. Dans l’image flottent de minuscules gouttelettes de graisse. Elles ne restent pas immobiles : elles tremblent sur place et s’en vont lentement, chacune dans sa propre direction.",
+        "nothing": "Rien de ce qu’on pourrait voir ne les pousse. Aucune gouttelette n’en suit une autre, et aucune n’arrive jamais nulle part.",
+        "warm": "Dans du lait chaud, les gouttelettes tremblent plus fort, et les petites plus que les grandes."
+      },
+      "view": "Le champ du microscope : des gouttelettes de graisse dans l’eau, l’une avec sa trace, une échelle en dessous",
+      "play": {
+        "title": "À travers le microscope",
+        "hint": "Les gouttelettes tremblent en temps réel, pendant 20 secondes ; l’une trace son chemin. « Nouvelles gouttelettes » lance une nouvelle série avec d’autres nombres aléatoires ; la même série tremble chaque fois de la même façon.",
+        "end": "Jusqu’à la fin",
+        "new": "Nouvelles gouttelettes",
+        "scale": "{{length}} µm",
+        "caption": "Champ de {{field}} µm de large, {{drawn}} gouttelettes de {{radius}} µm de rayon dans de l’eau à {{celsius}} °C, série {{run}}, à l’échelle. Une gouttelette qui quitte l’image revient de l’autre côté.",
+        "waiting": "Les gouttelettes attendent. Lancez la série.",
+        "moving": "Les gouttelettes tremblent.",
+        "done": "Les {{seconds}} secondes sont écoulées : une gouttelette s’est typiquement déplacée de {{spread}} µm, mesuré dans chaque direction.",
+        "expected": "En pointillé : la droite 2·D·t. Le carré moyen croît régulièrement, la distance seulement comme la racine du temps : quatre fois plus longtemps, c’est deux fois plus loin."
+      },
+      "figures": {
+        "time": "Temps",
+        "measured": "Mesuré ⟨x²⟩",
+        "spread": "Distance typique √⟨x²⟩",
+        "diffusion": "Coefficient de diffusion D",
+        "viscosity": "Viscosité η de l’eau",
+        "expected": "Attendu 2·D·t"
+      },
+      "chart": {
+        "hint": "⟨x²⟩ en fonction du temps, moyenné sur les {{droplets}} gouttelettes de la série et les deux directions, pas seulement sur celles de l’image.",
+        "measured": "Mesuré",
+        "line": "2·D·t",
+        "squares": "Carré moyen de la distance ⟨x²⟩",
+        "time": "Temps",
+        "heat_hint": "D pour la gouttelette que vous avez réglée, en fonction de la température : tel qu’il est, et tel qu’il serait si seul k_B·T augmentait et que l’eau restait aussi visqueuse qu’à 20 °C.",
+        "full": "D, l’eau devient plus fluide",
+        "heat": "k_B·T seul",
+        "diffusion": "Coefficient de diffusion D",
+        "celsius": "Température"
+      },
+      "change": {
+        "title": "Gouttelette et eau",
+        "hint": "Une autre gouttelette ou une eau plus chaude. La série recommence avec les mêmes nombres aléatoires : vous ne voyez ainsi que ce que votre changement change.",
+        "radius": "Rayon de la gouttelette",
+        "radius_hint": "De 0,2 à 2 µm. Un micromètre est un millième de millimètre.",
+        "celsius": "Température de l’eau",
+        "celsius_hint": "De 10 à 90 °C : c’est l’étendue du tableau des viscosités mesurées auquel la formule est comparée.",
+        "status": "D = {{diffusion}} µm²/s : après une seconde, une gouttelette s’est typiquement déplacée de {{second}} µm, mesuré dans chaque direction."
+      },
+      "model": {
+        "intro": "L’eau est faite de molécules qui ne sont jamais immobiles. Elles heurtent la gouttelette de tous les côtés, et jamais aussi fort de tous les côtés à la fois. Ce qui reste, c’est une poussée dans une direction au hasard, encore et encore : une marche aléatoire. En 1905, Einstein a calculé où elle mène en moyenne.",
+        "squares": "Dans chaque direction, le carré moyen de la distance au départ croît régulièrement avec le temps. La distance elle-même ne croît donc que comme la racine du temps : quatre fois plus longtemps, deux fois plus loin.",
+        "diffusion": "Le coefficient de diffusion : la poussée de la chaleur, k_B·T, divisée par le frein que l’eau oppose à une sphère, 6π·η·r (Stokes). La gouttelette de l’exposition, de 0,5 µm de rayon, a D = 0,43 µm²/s dans de l’eau à 20 °C. Elle se déplace typiquement de 0,93 µm en une seconde, de 4,1 µm en 20 secondes.",
+        "viscosity": "La viscosité de l’eau dépend fortement de sa température : 1,31 mPa·s à 10 °C, 0,32 mPa·s à 90 °C. La formule de Vogel, Fulcher et Tammann rejoint les valeurs mesurées entre les deux à 0,6 % près.",
+        "history": "Robert Brown a décrit ce tremblement en 1827, en observant au microscope du pollen dans l’eau. Jean Perrin a confirmé l’explication d’Einstein par l’expérience en 1908 ; en 1926, il a reçu le prix Nobel de physique pour ses travaux sur la structure discontinue de la matière."
+      },
+      "symbols": {
+        "squares": "carré moyen de la distance au départ, moyenné sur de nombreuses gouttelettes",
+        "x": "distance au départ dans une direction",
+        "D": "coefficient de diffusion",
+        "t": "temps depuis le départ",
+        "kB": "constante de Boltzmann, 1,380649·10⁻²³ J/K",
+        "T": "température absolue de l’eau",
+        "eta": "viscosité de l’eau",
+        "r": "rayon de la gouttelette",
+        "A": "constante de la formule pour l’eau, 0,02939 mPa·s",
+        "B": "constante de la formule pour l’eau, 507,88 K",
+        "C": "constante de la formule pour l’eau, 149,3 K"
+      },
+      "computed": {
+        "system": "Ici, aucune équation différentielle n’est résolue pas à pas : la page tire elle-même la marche aléatoire au sort. Chaque gouttelette fait un pas toutes les 0,05 s, en x et en y chaque fois une distance aléatoire de loi normale.",
+        "step": "Un pas : la position jusqu’ici plus un nombre aléatoire ξ fois l’ampleur d’un pas, √(2·D·Δt), 0,21 µm pour la gouttelette de l’exposition. Ainsi, le carré moyen croît de 2·D·Δt à chaque pas, exactement en moyenne.",
+        "xj": "position après j pas, dans une direction",
+        "dt": "temps entre deux images, 0,05 s",
+        "xi": "nombre aléatoire de loi normale centrée réduite : moyenne 0, variance 1",
+        "random": "Les nombres aléatoires viennent par paires de la méthode polaire de Marsaglia : un point tiré dans le carré de −1 à 1 jusqu’à ce qu’il tombe dans le cercle de rayon 1, puis étiré. Les points sont tirés par un générateur aléatoire avec une graine (Mulberry32, à partir d’entiers de 32 bits). La même graine donne les mêmes gouttelettes dans votre navigateur, dans le noyau de calcul de la page et dans ses tests ; « Nouvelles gouttelettes » prend la suivante. Le rayon et la température ne font qu’étirer les pas : les chemins gardent leur forme.",
+        "measured": "La mesure fait la moyenne sur les N = 500 gouttelettes de la série, en x et en y, pas seulement sur les 40 de l’image. La moyenne fluctue autour de la droite 2·D·t, typiquement de 1/√N de sa valeur, ici 4,5 %.",
+        "mean": "carré moyen mesuré de la distance",
+        "n": "nombre de gouttelettes de la série",
+        "xy": "distance de la gouttelette i à son départ, en x et en y",
+        "error": "erreur type de la moyenne mesurée",
+        "check": "Les tests de la page recalculent D avec la constante de Boltzmann, comparent la formule de la viscosité aux six lignes du tableau, vérifient que les nombres aléatoires ont une moyenne 0 et une variance 1, et comparent la série à la droite. Le calcul se fait dans votre navigateur, avec les mêmes formules que dans le noyau de calcul de la page.",
+        "left_out": "Laissé de côté : l’élan de la gouttelette, car elle oublie une poussée en moins d’une microseconde, même la plus grande dans l’eau la plus froide ; sa lente remontée, qui va à travers l’image vers la lamelle ; les gouttelettes qui se touchent ou touchent le verre ; le fait que le lait est plus visqueux que l’eau pure ; la profondeur de champ, par laquelle de vraies gouttelettes sortent de l’image. Dans l’image, une gouttelette qui en sort revient de l’autre côté ; la mesure compte tout son chemin."
+      },
+      "sweet": {
+        "root": "L’astuce : les poussées s’annulent en grande partie. Ce qui emporte une gouttelette vers la droite la ramène plus tard, tout aussi au hasard. Seuls les carrés des pas s’additionnent sûrement, et c’est pourquoi la distance croît comme la racine du temps. Pour aller deux fois plus loin, une gouttelette a besoin de quatre fois plus de temps.",
+        "after": "Après {{seconds}} s",
+        "warm": "Plus chaud, c’est surtout plus fluide. De 10 à 90 °C, k_B·T n’augmente que de 28 %, mais la viscosité de l’eau devient 4,1 fois plus petite : D devient 5,3 fois plus grand. Et la plus petite gouttelette, 0,2 µm, a dix fois le D de la plus grande, 2 µm ; elle va √10 = 3,2 fois plus loin."
+      }
+    },
+    "checks": {
+      "cases": {
+        "brownian": {
+          "viscosity": {
+            "title": "L’eau à 20 °C",
+            "setting": "Une gouttelette de 0,5 µm dans de l’eau à 20 °C.",
+            "reads": "La formule de Vogel, Fulcher et Tammann, η = A·e^(B/(T − C)), doit rejoindre la mesure : 1,0016 mPa·s à 20 °C.",
+            "why": "Vérifie la viscosité avec laquelle la page calcule : la formule donne 1,0035 mPa·s, 0,19 % de plus. On admet 0,6 %, le plus grand écart de la formule au tableau entre 10 et 90 °C (0,57 % à 90 °C)."
+          },
+          "stokes_einstein": {
+            "title": "La gouttelette de l’exposition",
+            "setting": "Rayon 0,5 µm, eau à 20 °C.",
+            "reads": "D = k_B·T/(6π·η·r) avec la viscosité mesurée 1,0016 mPa·s : 0,4288 µm²/s.",
+            "why": "Vérifie le coefficient de diffusion, qui règle tout ce que montre l’image : la page calcule 0,4279 µm²/s, 0,19 % de moins, autant que sa viscosité est trop élevée."
+          },
+          "warm": {
+            "title": "L’eau chaude",
+            "setting": "Rayon 0,5 µm, eau à 70 °C contre 20 °C.",
+            "reads": "Avec les viscosités mesurées, 0,40355 et 1,0016 mPa·s, D à 70 °C vaut (343,15/293,15)·(1,0016/0,40355) = 2,905 fois sa valeur à 20 °C.",
+            "why": "Vérifie que la chaleur agit surtout par la viscosité : la température seule ne donnerait que 1,17 fois. La page calcule 2,910 ; on admet 1,2 %, les 0,6 % de deux viscosités."
+          },
+          "small": {
+            "title": "Petite contre grande",
+            "setting": "Rayon 0,2 µm contre 2 µm, eau à 20 °C.",
+            "reads": "D est inversement proportionnel au rayon : la plus petite gouttelette a dix fois celui de la plus grande.",
+            "why": "Vérifie le rayon dans la formule : une erreur qui prendrait r² ou √r donnerait 100 ou 3,16 au lieu de 10."
+          },
+          "run": {
+            "title": "La série de l’exposition",
+            "setting": "Rayon 0,5 µm, 20 °C, 500 gouttelettes, 20 s, graine 1905.",
+            "reads": "On attend ⟨x²⟩ = 2·D·t = 2 · 0,4288 µm²/s · 20 s = 17,15 µm², avec le D tiré de la viscosité mesurée.",
+            "why": "Vérifie les gouttelettes que la page fait trembler : leur ⟨x²⟩ après 20 s vaut 17,27 µm², 0,7 % au-dessus de la droite. On admet trois erreurs types, 13,4 %. Un générateur aléatoire de mauvaise variance ou un pas au mauvais facteur échouerait ici.",
+            "step": "La source donne ⟨x²⟩ = 2·D·t. Chacun des 2N carrés x² et y² de N gouttelettes vaut 2·D·t fois une variable du khi carré à un degré de liberté, de moyenne 1 et de variance 2. Leur moyenne a donc la variance 2/(2N) et l’erreur type 1/√N de la droite, 4,47 % pour 500 gouttelettes. Une série ne s’en écarte de plus de trois erreurs types qu’environ trois fois sur mille : on admet 3/√500 = 13,4 %."
+          }
+        }
+      },
+      "symbols": {
+        "brownian_eta": "viscosité de l’eau",
+        "brownian_a": "constante de la formule pour l’eau, 0,02939 mPa·s",
+        "brownian_b": "constante de la formule pour l’eau, 507,88 K",
+        "brownian_c": "constante de la formule pour l’eau, 149,3 K",
+        "brownian_temperature": "température absolue de l’eau",
+        "brownian_diffusion": "coefficient de diffusion",
+        "brownian_boltzmann": "constante de Boltzmann",
+        "brownian_radius": "rayon de la gouttelette",
+        "brownian_small": "rayon de la plus petite gouttelette, 0,2 µm",
+        "brownian_large": "rayon de la plus grande gouttelette, 2 µm",
+        "brownian_diffusion_at": "coefficient de diffusion à 70 °C et à 20 °C",
+        "brownian_temperature_at": "température absolue, 343,15 K et 293,15 K",
+        "brownian_eta_at": "viscosité mesurée à 20 °C et à 70 °C",
+        "brownian_measured": "carré moyen mesuré de la distance après le temps t",
+        "brownian_droplets": "nombre de gouttelettes de la série",
+        "brownian_xy": "distance de la gouttelette i à son départ, en x et en y",
+        "brownian_time": "temps depuis le départ",
+        "brownian_error": "erreur type de la moyenne mesurée"
+      }
+    }
+  }
+}

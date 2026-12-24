@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "epidemic": {
+      "at": {
+        "school": "Egy bentlakásos iskola Angliában, 1978 januárjában: 763 fiú, és egyikük behurcolja az influenzát. Öt nap múlva 225-en fekszenek ágyban, a hatodikon 298-an, aztán egyre kevesebben, és két hét múlva vége. 512-en voltak betegek.",
+        "board": "Itt az iskola egy 763 pontból álló tábla, minden fiú egy pont. Indítsa el a napokat: pirosra vált, aki beteg, szürkére, aki már átesett rajta. Állítsa be, mennyire ragályos az influenza, meddig fertőz egy beteg, és hányan vannak beoltva.",
+        "end": "A végén számolja meg a kék pontokat: néhányan sosem kapták el, pedig az influenza végigment az egész iskolán."
+      },
+      "view_school": "Az iskola 763 pontként, amelyeket az influenza átszínez",
+      "view_course": "Fogékonyak, betegek és immunisak a napok során, az 1978-ban ágyban fekvő fiúkkal",
+      "view_trick": "A megbetegedettek aránya R₀ függvényében, a nyájimmunitás küszöbe mellett",
+      "school": {
+        "day": "{{day}} nap"
+      },
+      "course": {
+        "axis_days": "nap",
+        "axis_boys": "fiú",
+        "turn": "N/R₀ = {{n}}",
+        "caption": "A napok során: kékkel, aki még elkaphatja, pirossal a betegek, szürkével az immunisak. A pontok az ágyban fekvő fiúk 1978. január 22-től február 4-ig. Az N/R₀ szaggatott vonal alatt a betegek száma csökken."
+      },
+      "trick": {
+        "caption": "Pirossal, hányan voltak betegek a végére, R₀ függvényében; szaggatottan a nyájimmunitás küszöbe, 1 − 1/R₀, ahol a hullám megfordul. A hullám túllő a küszöbön, de sosem 100 %-ig. A pontok: az Ön R₀-ja.",
+        "axis_r0": "R₀",
+        "caught": "megbetegedett",
+        "herd": "nyájimmunitás 1 − 1/R₀",
+        "marked": "{{n}} %"
+      },
+      "play": {
+        "title": "Megfertőződni és meggyógyulni",
+        "hint": "Az „Indítás” elindítja a napokat. A „Mint 1978-ban” úgy állítja be az influenzát, ahogy végigment az iskolán; „A végére” a hullám végére ugrik. Állítsa be, mennyire ragályos, meddig fertőz egy beteg, és hányan vannak beoltva.",
+        "school": "Mint 1978-ban",
+        "to_end": "A végére",
+        "r0": "Fertőzés R₀",
+        "r0_hint": "Átlagosan ennyi embert fertőz meg egy beteg, amíg mindenki elkaphatja. Influenzánál többnyire 2–3. A jelek: 1, alatta nincs hullám, és 3,77, mint az iskolában.",
+        "days": "Fertőző",
+        "days_unit": "nap",
+        "days_hint": "Átlagosan ennyi napig fertőz egy beteg. Ez azt változtatja meg, milyen gyorsan fut a hullám, azt nem, hány embert ér el. A jel: 2,26 nap, mint az iskolában.",
+        "vaccinated": "Beoltva",
+        "vaccinated_hint": "A többi 762 fiú ekkora része kezdettől immunis; az oltást teljesen hatásosnak vesszük. R₀ = 3,77 mellett 73,4 %-tól már nincs hullám. A jel: a fele.",
+        "caption": "Az iskola, minden fiú egy pont: kék, aki elkaphatja, piros, aki beteg, szürke, aki átesett rajta, zöld karika, aki be van oltva. Hányan vannak, azt a modell számolja; hogy kik, azt a rajz véletlenszerűen választja.",
+        "peak_tile": "Egyszerre legfeljebb beteg",
+        "peak_day_tile": "Napon",
+        "caught_tile": "Megbetegedett",
+        "never_tile": "Sosem beteg",
+        "counted_tile": "1978-ban betegnek számolt",
+        "herd_tile": "Nyájimmunitás ettől",
+        "beds_tile": "Eltérés az ágyaktól",
+        "speeds": {
+          "1": "1 nap másodpercenként",
+          "3": "3 nap másodpercenként",
+          "10": "10 nap másodpercenként"
+        },
+        "status": {
+          "none": "Az első beteg átlagosan csak {{r}} embert fertőz meg: nincs hullám; néhányan elkapják, aztán vége. Ennél az R₀-nál {{herd}} % beoltott elég.",
+          "year": "Egy év után sincs vége: {{i}} beteg, és a hullám még mindig nő.",
+          "over": "Vége {{over}} nap után: {{caught}} volt beteg, {{never}} soha, pedig az influenza végigment az egész iskolán.",
+          "start": "Egy fiú beteg, {{s}} kaphatja el. Átlagosan {{r}} embert fertőz meg: hullám jön.",
+          "growing": "{{day}} nap után: {{i}} beteg, még {{s}} fogékony. Minden beteg átlagosan {{r}} embert fertőz meg: a hullám nő.",
+          "falling": "{{day}} nap után: {{i}} beteg, már csak {{s}} fogékony, kevesebb, mint N/R₀ = {{rho}}. Minden beteg átlagosan már csak {{r}} embert fertőz meg: a hullám apad."
+        }
+      },
+      "model": {
+        "intro": "A modell három csoportra osztja az iskolát: S, aki elkaphatja; I, aki beteg és fertőz; R, aki immunis, meggyógyult vagy be van oltva. Mindenki mindenkivel egyforma gyakran találkozik, és egy beteg minden találkozása egy fogékonnyal ugyanakkora eséllyel fertőz. Kermack és McKendrick (1927) munkájára megy vissza. Hogy egy élőlény hogyan fertőződik meg és gyógyul meg, abban csak két számként szerepel: mennyire ragályos, és meddig.",
+        "sir": "Naponta β·S·I/N kapja el: egy beteg β emberrel találkozik, és közülük S/N rész kaphatja el. Naponta a betegek γ része gyógyul meg. A három együtt N marad.",
+        "sir_numbers": "Az iskolára N = 763; kezdetben egy beteg, és 762 kaphatja el. R₀ = 3,77 és D = 2,26 nap mellett β = 1,668 és γ = 0,442 naponta.",
+        "r0": "Az R₀ alapreprodukciós szám megmondja, hány embert fertőz meg egy beteg, amíg mindenki elkaphatja: naponta β-t, D napon át.",
+        "r0_numbers": "Influenzára a német Wikipédia többnyire 2–3-at ad meg. Az iskolához 3,77 illik a legjobban: egy bentlakásos iskolában a fiúk gyakrabban találkoznak, mint az emberek egy városban (Avilov és munkatársai).",
+        "grow": "A betegek száma nő, amíg R₀·S/N 1 fölött van: ilyenkor mindenki több mint egy embert fertőz meg, mielőtt meggyógyul. Kezdetben szinte mindenki elkaphatja, és a számuk exponenciálisan nő; t_d időnként megduplázódik.",
+        "grow_numbers": "Az iskolában az első beteg átlagosan 3,77 embert fertőz meg, és 0,567 nap, mintegy 14 óra múlva ketten vannak.",
+        "herd": "A hullám akkor fordul meg, amikor már csak ρ = N/R₀ kaphatja el. Ekkor a p_c rész immunis: ez a nyájimmunitás küszöbe. Ha ennyit előre beoltanak, a hullám el sem indul.",
+        "herd_numbers": "R₀ = 3,77 mellett a hullám akkor fordul meg, amikor még 202 fiú fogékony és 73,5 % immunis. R₀ = 2 mellett a fele is elég, R₀ = 10 mellett 90 % kell. Az iskolában a 762 egészséges 73,4 %-át kellene beoltani: 74 %-nál az első beteg kevesebb mint egy embert fertőz meg, és nincs hullám.",
+        "peak": "Ha az I egyenletét elosztjuk az S egyenletével, integrálható (német Wikipédia): I + S − ρ·ln S a hullám alatt végig ugyanannyi. A csúcson S = ρ, és ebből következik, hányan betegek egyszerre legfeljebb.",
+        "peak_numbers": "Az iskolában ez 292, a 6,35. napon. A 6. napon, január 27-én a modellben 287 beteg van; aznap 298-at számoltak ágyban, a két hét legtöbbjét.",
+        "final": "A végén már senki sem beteg. A sosem fertőzöttek s∞ aránya a kezdetben fogékonyak s₀ arányából és a már immunisak r₀ arányából következik (angol Wikipédia). Sosem nulla: a hullám véget ér, mielőtt mindenki megbetegedne.",
+        "final_numbers": "Az iskolában 744-en kapják el, 97,5 %, és 19-en soha. Ha a többi 762 fele be van oltva, csak 292-en betegszenek meg, és 90 be nem oltott egészséges marad.",
+        "school": "A rajz pontjai az ágyban fekvő fiúk, napról napra 1978. január 22-től február 4-ig. A British Medical Journal 1978. március 4-i „Influenza in a boarding school” közleménye ábrán mutatja őket; az itteni számok az „outbreaks” R-csomag róla leolvasott értékei."
+      },
+      "computed": {
+        "system": "Az egész modell két elsőrendű differenciálegyenlet, S-re és I-re; R az N maradéka. Az S·I szorzat köti össze őket, és nincs zárt alakú megoldásuk, ezért az oldal kis lépésekben számol.",
+        "step": "A klasszikus Runge–Kutta-módszer: egy h lépésen belüli négy meredekségből lesz a következő állapot.",
+        "solved": "Századnapos lépések az egyetlen betegtől addig, amíg egy fiú milliomodánál kevesebb beteg, legalább két hétig és legfeljebb egy évig. A csúcsot a körülötte lévő három lépésen átmenő parabola helyezi el. Ellenőrzésül: tízszer kisebb lépésekkel tíz nap alatt a nyolcadik jegy előtt semmi sem változik, és I + S − ρ·ln S kilenc jegyre ugyanaz marad. A böngésző ugyanezeket a lépéseket számolja.",
+        "fit": "Az iskolához illesztve: R₀ és D úgy választva, hogy I és az ágyban számolt fiúk közti eltérések négyzetei együtt a legkisebbek legyenek.",
+        "fit_numbers": "Egy beteggel január 21-én, ahogy Grinsztajn és munkatársai számolnak, és R₀-t és D-t századokra kerekítve ez R₀ = 3,77 és D = 2,26 nap; a modell átlagosan 17,2 fiúval tér el az ágyaktól. Saját, más hibamodellel végzett illesztésük R₀ = 3,23-at adott, 2,75 és 3,84 között; az ő átlagaikkal a modell 31,8-cal tér el.",
+        "left_out": "Kimarad: ki kivel találkozik (a modellben mindenki mindenkivel egyforma gyakran, az iskola viszont házakra volt osztva); a napok, mielőtt egy fertőzött maga is fertőz; hogy az ágyban fekvő betegeket elkülönítették az iskolai élettől; a már immunis fiúk, vagy akik ágyba kerülés nélkül betegedtek meg; és a véletlen: az első beteg meggyógyulhat, mielőtt bárkit megfertőzne.",
+        "living": "Ahol az iskola több, mint a modell: az ágyakhoz illesztve a 763-ból 744-et betegít meg; az iskola 512-t számolt, kétharmadot. Egyetlen modell sem, amely az ágyakat eltalálja, találta el ezt a számot is, írta M. Y. Li 2023-ban, „járványügyi rejtély”. Avilov és munkatársai (2024) mindkettőt eltalálják három helyett hat szakasszal és sok fiúval, aki kezdettől kimarad: már immunis, vagy a házában védve van."
+      },
+      "sweet": {
+        "trick": "Egy járvány nem azért ér véget, mert senki sem maradt, hanem mert a betegek túl kevés olyat találnak, akit még megfertőzhetnek. Amint N/R₀-nál kevesebben kaphatják el, minden beteg átlagosan kevesebb mint egy embert fertőz meg: a betegek fogynak, és meggyógyulnak, mielőtt az utolsókat megtalálnák. A német Wikipédia: „Kiderül, hogy egy járvány végén inkább a fertőzöttekből van hiány, mint a fogékonyakból.”",
+        "numbers": "A hullám túllő a nyájimmunitás küszöbén, mert a fordulónál még sokan betegek. R₀ = 3,77 mellett 73,5 % immunisnál fordul meg, és a végére 97,5 % volt beteg. R₀ = 2 mellett ez 50 % és 80 %: egyötödük sosem kapja el."
+      },
+      "symbols": {
+        "S": "fogékonyak: akik még elkaphatják",
+        "I": "betegek és fertőzők",
+        "R": "immunisak: meggyógyultak vagy beoltottak",
+        "N": "az iskola összes fiúja, 763",
+        "beta": "fertőzések, amelyeket egy beteg naponta továbbadna, ha mindenki elkaphatná",
+        "gamma": "a betegek naponta meggyógyuló része, 1/D",
+        "t": "idő",
+        "R0": "alapreprodukciós szám",
+        "D": "napok, ameddig egy beteg átlagosan fertőz",
+        "S0": "fogékonyak kezdetben",
+        "td": "megduplázódási idő kezdetben",
+        "rho": "fogékonyak száma, amelynél a hullám megfordul",
+        "pc": "az immunisak aránya a nyájimmunitáshoz",
+        "Imax": "a legtöbb egyidejű beteg",
+        "I0": "betegek kezdetben: egy",
+        "sr_inf": "arányok a végén: sosem fertőzött, immunis",
+        "sr_0": "arányok kezdetben: fogékony, immunis (beoltott)",
+        "y": "az állapot n lépés után: S és I",
+        "k": "egy lépés négy meredeksége",
+        "h": "lépésköz",
+        "B": "ágyban fekvő fiúk a k-adik napon",
+        "day": "napok 1978. január 21. után"
+      }
+    },
+    "checks": {
+      "cases": {
+        "epidemic": {
+          "peak": {
+            "title": "292 beteg egyszerre",
+            "setting": "Az iskola influenzája: R₀ = 3,77, 2,26 napig fertőz, senki sincs beoltva.",
+            "reads": "Német Wikipédia: I + S − ρ·ln S ugyanannyi marad; a legtöbb beteg S = ρ-nál van, és R(0) = 0 mellett I_max = N − ρ + ρ·ln(ρ/S₀). Angol Wikipédia: az egyenletrendszer és R₀ = β/γ.",
+            "why": "Az oldal által mutatott hullámcsúcsot ellenőrzi a forrás képletével: ρ = 763/3,77 = 202,39, I_max = 292,3. Megengedett: 10⁻⁷."
+          },
+          "threshold": {
+            "title": "A hullám 73,5 % immunisnál fordul meg",
+            "setting": "Az iskola influenzája: R₀ = 3,77, 2,26 napig fertőz, senki sincs beoltva.",
+            "reads": "Német Wikipédia: a betegek fogyni kezdenek, amint S ρ = N/R₀ alá esik. Angol Wikipédia: a nyájimmunitáshoz az immunisak p_c = 1 − 1/R₀ aránya kell.",
+            "why": "Azt ellenőrzi, hányan immunisak az oldalon, amikor a hullám a legmagasabb: 1 − 1/3,77 = 0,7347. A csúcs századnapos lépések közé esik; megengedett: 10⁻⁵."
+          },
+          "final": {
+            "title": "Félig beoltva: 11,8 % sosem beteg",
+            "setting": "Az iskola influenzája, a többi 762 fiú fele beoltva.",
+            "reads": "Angol Wikipédia: s∞ = s₀·e^(−R₀·(r∞ − r₀)), a Lambert-féle W-függvénnyel megoldva. Egy járvány többnyire nem azért ér véget, mert nincs kit megfertőzni.",
+            "why": "Azt ellenőrzi, hányat mutat az oldal a végén sosem betegnek, kézzel számolt W-függvénnyel: az iskola 11,8 %-a, 90 fiú. Megengedett: 10⁻⁶."
+          },
+          "doubling": {
+            "title": "Két beteg 0,567 nap után",
+            "setting": "Az iskola influenzája: R₀ = 3,77, 2,26 napig fertőz, senki sincs beoltva.",
+            "reads": "Német Wikipédia: kezdetben a betegek exponenciálisan nőnek A = α·γ ütemben, és A = ln 2/t_d a t_d megduplázódási idővel; ha kezdetben nincs beteg, α = S₀/ρ − 1.",
+            "why": "Azt ellenőrzi, mikor mutat az oldal két beteget: ln 2/((762/202,39 − 1)/2,26) = 0,567 nap. Az első fiú már fertőz, amíg ketten lesznek, és közben a fogékonyak kicsit fogynak; ezért tér el az oldal 0,1 %-kal. Megengedett: 1 %."
+          },
+          "school": {
+            "title": "Január 27.: 298 helyett 287 ágyban",
+            "setting": "Az iskola influenzája, a 6. napon, 1978. január 27-én.",
+            "reads": "Grinsztajn és munkatársai: 763 tanuló, 512 betegedett meg, január 22-től február 4-ig; egy fertőzött fiú indította el a járványt. Január 27-én 298-an feküdtek ágyban. Az előző naptól egy beteggel számolnak.",
+            "why": "Az oldal által január 27-re mutatott betegeket veti össze a számoltakkal: 286,9 a 298-cal szemben, 3,7 % eltérés. Megengedett: 6 %, ennyivel tér el átlagosan az illesztés a 14 naptól, 17,2 a 298-ból."
+          },
+          "textbook": {
+            "title": "744 beteg, mint a tankönyvekben",
+            "setting": "Az iskola influenzája: R₀ = 3,77, 2,26 napig fertőz, senki sincs beoltva.",
+            "reads": "M. Y. Li: a tankönyvek illesztett modelljei közel 730 beteget jósolnak, 96 %-ot; a BMJ 512-t ad meg, 67 %-ot. Avilov és munkatársai: a kezdetben immunisak nélküli SIR-modellek közel 100 %-ra jutnak.",
+            "why": "Azt ellenőrzi, hányat mutat az oldal a végén megbetegedettnek: 744, 1,9 %-kal a „közel 730” fölött. Megengedett: 3 %; a „közel” nem szám, és a tankönyvek a számlálás más másolataihoz illesztenek. Az iskola 512-jét a modell nem találja el."
+          }
+        }
+      },
+      "symbols": {
+        "epidemic_Imax": "a legtöbb egyidejű beteg",
+        "epidemic_N": "az iskola összes fiúja, 763",
+        "epidemic_rho": "fogékonyak száma, amelynél a hullám megfordul",
+        "epidemic_S0": "fogékonyak kezdetben, 762",
+        "epidemic_R0": "alapreprodukciós szám",
+        "epidemic_Stop": "fogékonyak, amikor a legtöbben betegek",
+        "epidemic_pc": "az immunisak aránya a nyájimmunitáshoz",
+        "epidemic_sinf": "arányok a végén: sosem fertőzött, immunis",
+        "epidemic_s0r0": "arányok kezdetben: fogékony, immunis (beoltott)",
+        "epidemic_W": "Lambert-féle W-függvény, főága",
+        "epidemic_td": "megduplázódási idő kezdetben",
+        "epidemic_A": "növekedési ütem kezdetben",
+        "epidemic_alpha": "S₀/ρ − 1",
+        "epidemic_gamma": "gyógyulási ütem, 1/D",
+        "epidemic_D": "napok, ameddig egy beteg átlagosan fertőz",
+        "epidemic_I6": "betegek a modellben a 6. napon, január 27-én",
+        "epidemic_B6": "ágyban fekvő fiúk 1978. január 27-én",
+        "epidemic_Sinf": "sosem fertőzöttek a végén"
+      }
+    }
+  }
+}

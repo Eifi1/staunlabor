@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "couette": {
+      "at": {
+        "cylinders": "Dos cilindros están uno dentro del otro, el interior de 8 cm de diámetro, el exterior, de vidrio, de 10 cm. En la rendija de 1 cm entre ellos hay 30 cm de agua con finas escamas que muestran cómo fluye.",
+        "turn": "Gire despacio el cilindro interior: el agua gira suave. A partir de cierta velocidad se rompe en anillos apilados uno sobre otro, cada uno más o menos tan alto como ancha es la rendija, que giran por turnos hacia dentro y hacia fuera.",
+        "outer": "Si el cilindro exterior gira en el mismo sentido, al menos 0,64 veces tan rápido como el interior, los anillos no aparecen. Tampoco si el interior está quieto y solo gira el exterior."
+      },
+      "view_front": "Los cilindros de frente",
+      "view_gap": "La rendija, cortada a lo largo del eje",
+      "view_plane": "El umbral en el plano de los dos números de Reynolds",
+      "view_trick": "El momento angular del agua a través de la rendija",
+      "play": {
+        "title": "Los cilindros y la rendija",
+        "hint": "Gire más rápido el cilindro interior hasta que aparezcan anillos, o gire el exterior con él o en contra. «Al umbral» pone el interior justo a la velocidad a la que empiezan los anillos.",
+        "to_onset": "Al umbral",
+        "along": "Exterior con él",
+        "inner": "Cilindro interior",
+        "inner_hint": "La página empieza en 1,5 vueltas por minuto, bajo el umbral. La marca muestra el umbral para el cilindro exterior tal como está.",
+        "outer": "Cilindro exterior",
+        "outer_hint": "Negativo: en contra del interior. La marca a la derecha de cero es el límite de Rayleigh, η² veces la velocidad del interior: por encima el agua es estable incluso sin viscosidad.",
+        "radius": "Radio del cilindro interior",
+        "radius_hint": "El exterior mide 5 cm de radio. Una rendija estrecha necesita más vueltas: con 4,95 cm, 160 por minuto; con 2,5 cm, solo 1,05.",
+        "rpm_unit": "rpm",
+        "re_inner": "Re interior",
+        "re_outer": "Re exterior",
+        "onset_rpm": "Umbral interior",
+        "ring": "Altura de anillo",
+        "count": "Anillos",
+        "eta": "Razón de radios η",
+        "caption": "A la izquierda, los cilindros de frente, los anillos a través del agua; a la derecha, la rendija cortada a lo largo del eje: arriba, la velocidad del agua a través de la rendija; debajo, un par de anillos, las flechas en su sentido de giro. Bajo el umbral, a trazos, donde estarían los anillos. La página dibuja los anillos enseguida y con toda su fuerza; cuánto crecen, el modelo lineal no lo dice.",
+        "status": {
+          "inner_still": "El cilindro interior está quieto: no hay anillos, por rápido que gire el exterior.",
+          "rayleigh": "Interior {{inner}} rpm, el exterior gira con él al menos {{line}} veces tan rápido: estable según Rayleigh, sin anillos.",
+          "below": "Interior {{inner}} rpm, bajo el umbral de {{onset}} rpm: el agua gira suave.",
+          "rings": "Interior {{inner}} rpm, sobre el umbral de {{onset}} rpm: {{count}} anillos, cada uno de {{ring}} mm de alto."
+        }
+      },
+      "plane": {
+        "caption": "Hacia la derecha, el número de Reynolds del cilindro exterior; hacia arriba, el del interior. Sobre la línea hay anillos; a trazos, la línea de Rayleigh Re₁ = Re₂/η, a cuya derecha el agua sería estable incluso sin viscosidad. El punto es su ajuste, relleno si hay anillos; el círculo, el umbral con el exterior quieto.",
+        "rayleigh": "Rayleigh",
+        "rings": "anillos",
+        "axis_outer": "Re₂ (exterior) →",
+        "axis_inner": "↑ Re₁ (interior)"
+      },
+      "trick": {
+        "caption": "El momento angular por unidad de masa, r·v, a través de la rendija, en múltiplos de su valor en el cilindro interior: con el exterior quieto disminuye hacia fuera; sobre la línea de Rayleigh (el exterior a 0,64 veces la velocidad del interior) se mantiene igual; a la misma velocidad aumenta.",
+        "axis_l": "r·v / valor interior",
+        "axis_r": "interior → exterior",
+        "still": "exterior quieto",
+        "line": "0,64 veces",
+        "along": "igual de rápido"
+      },
+      "model": {
+        "intro": "Los cilindros de la página miden 8 y 10 cm de diámetro, el agua tiene 30 cm de altura y a 20 °C una viscosidad cinemática de 1,00 mm²/s; las medidas son supuestas, el museo no da ninguna. Girado despacio, el agua gira alrededor del eje, y la viscosidad reparte la velocidad a través de la rendija así:",
+        "profile": "El flujo de Couette: se adhiere a ambas paredes y resuelve las ecuaciones de Navier-Stokes para un flujo de giro estacionario. A media rendija, el interior a 3 y el exterior a 1,5 vueltas por minuto, el agua corre a 1,00 cm/s.",
+        "reynolds_intro": "Que aparezcan anillos no depende de la velocidad y la viscosidad por separado, sino de números sin unidad:",
+        "reynolds": "Los números de Reynolds de las dos paredes: la velocidad de la pared por el ancho de la rendija entre la viscosidad. En el módulo η = 0,8 y la rendija mide 1 cm.",
+        "rayleigh_intro": "El argumento de Rayleigh, sin viscosidad: si dos anillos de agua intercambian su lugar, cada uno conserva su momento angular. Si el momento angular disminuye hacia fuera, el intercambio libera energía y el flujo se vuelca.",
+        "rayleigh": "El criterio de Rayleigh: estable exactamente cuando el cuadrado del momento angular por unidad de masa crece hacia fuera en todas partes. Con el exterior quieto disminuye en todas partes. Si el exterior gira en el mismo sentido al menos η² = 0,64 veces tan rápido como el interior, no disminuye en ninguna parte. En sentidos opuestos, solo el agua dentro del radio donde está quieta viola la regla: con giros opuestos iguales, dentro de 4,42 cm.",
+        "viscosity": "Con viscosidad eso no basta: un anillo que se mueve hacia fuera cede momento angular a sus vecinos. Anillos pequeños, u(r)·cos(kz) transversal y v̂(r)·cos(kz) alrededor del eje, solo crecen cuando el momento angular decreciente los impulsa más de lo que la viscosidad los frena. Justo en el umbral se quedan quietos; entonces, con longitudes en anchos de rendija y velocidades en ν/d (en la forma de Chandrasekhar):",
+        "linear": "Las ecuaciones linealizadas de los anillos en el umbral; D* = d/dx + 1/x. El agua se adhiere a ambas paredes. Para cada número de onda k solo tienen solución con ciertos números de Reynolds del cilindro interior.",
+        "onset": "El umbral: el menor de esos números de Reynolds sobre todos los números de onda, al número de Reynolds del exterior. Cada anillo mide media longitud de onda; N de ellos caben en el agua.",
+        "numbers": "En el módulo, con el exterior quieto: Re₁ = 94,73 con k_c·d = 3,133, es decir 2,27 vueltas por minuto; cada anillo de 1,00 cm, 30 uno sobre otro. Si el exterior gira con él a 2 vueltas por minuto, empiezan solo a 3,91; si gira en contra a 2, a 3,17, y los anillos miden 0,87 cm, empujados hacia el cilindro interior. Una rendija ancha (η = 0,5) necesita solo Re₁ = 68,19; una estrecha (η = 0,99), 412,0.",
+        "thin_intro": "Cuando la rendija es estrecha frente al radio, Taylor (1923) resumió el umbral en un número:",
+        "thin": "El número de Taylor de la rendija estrecha. Para giros en el mismo sentido su umbral está en 1708; en la rendija de η = 0,99, el exterior a 365 vueltas por minuto (μ = 0,900 en el umbral), la página encuentra 1708,3."
+      },
+      "computed": {
+        "system": "Se calcula en su navegador, con los mismos pasos que en el motor de cálculo de la página. Las ecuaciones de sexto orden se convierten en seis de primer orden. Tres soluciones parten de la pared interior con u = u' = v̂ = 0 y uno de los demás valores igual a uno; el método clásico de Runge-Kutta las lleva a través de la rendija en 80 pasos.",
+        "shooting": "Una mezcla de las tres soluciones se adhiere también a la pared exterior solo donde este determinante es cero. Es un problema de valores propios: el umbral es su menor valor propio.",
+        "search": "Para cada número de onda la página busca el menor número de Reynolds por encima del límite de Rayleigh en el que el determinante cambia de signo: con pasos que crecen cada vez la mitad, luego con la regula falsi (variante de Illinois). Sobre el número de onda, el método de Brent halla el mínimo. El doble de pasos cambia el umbral en menos de una millonésima.",
+        "drawing": "Las líneas de corriente del corte son curvas de nivel de la función de corriente x·u(x)·sin(kz) de la solución hallada. La página dibuja los anillos con toda su fuerza desde el umbral; cuánto crecen de verdad y cuánto tardan, el cálculo lineal no lo dice.",
+        "left_out": "Omitido: los extremos de los cilindros, donde se forman los primeros anillos y que desplazan un poco los demás; anillos que no son iguales en toda la vuelta: anillos ondulados a mayor velocidad y espirales, que aparecen primero cuando los cilindros giran fuertemente en sentidos opuestos, algo antes que los anillos (Esser y Grossmann); las propias escamas."
+      },
+      "sweet": {
+        "trick": "El truco: decide el momento angular del agua. Debe crecer hacia fuera; si no, anillos de agua rápidos de dentro y lentos de fuera intercambian su lugar: se forman anillos que fluyen por turnos hacia fuera y hacia dentro. Con el exterior quieto, el momento angular disminuye hacia fuera hasta cero; sin viscosidad, cualquier velocidad traería anillos. La viscosidad los retiene hasta Re₁ = 94,73.",
+        "numbers": "Si el cilindro exterior gira con él al menos 0,64 veces tan rápido (η² con η = 0,8), el momento angular no disminuye en ninguna parte: los anillos no aparecen mientras gire con él. Esser y Grossmann resumen el umbral con el exterior quieto en una fórmula; para η = 0,5 da 70,25, la página calcula 68,19."
+      },
+      "symbols": {
+        "v": "velocidad del agua alrededor del eje",
+        "r": "distancia al eje",
+        "Omega12": "velocidad angular del cilindro interior, del exterior",
+        "R12": "radio del cilindro interior, del exterior",
+        "A": "primer coeficiente de Couette",
+        "B": "segundo coeficiente de Couette",
+        "Re12": "número de Reynolds del cilindro interior, del exterior",
+        "d": "ancho de la rendija",
+        "nu": "viscosidad cinemática del agua",
+        "eta": "razón de radios",
+        "mu": "razón de las velocidades angulares",
+        "Phi": "discriminante de Rayleigh",
+        "Omega": "velocidad angular del agua a la distancia r",
+        "uv": "velocidad de los anillos transversal y alrededor del eje, en ν/d",
+        "x": "distancia al eje en anchos de rendija",
+        "D": "derivada respecto a x; D* = d/dx + 1/x",
+        "k": "número de onda a lo largo del eje, en 1/d",
+        "x12": "las paredes en anchos de rendija: η/(1 − η) y 1/(1 − η)",
+        "Rec": "número de Reynolds del cilindro interior en el umbral",
+        "kc": "número de onda en el umbral, en 1/d",
+        "h": "altura de un anillo",
+        "H": "altura del agua",
+        "N": "número de anillos",
+        "Ta": "número de Taylor de la rendija estrecha, su valor en el umbral",
+        "y": "los seis valores de una solución",
+        "g": "magnitud auxiliar (DD* − k²)u",
+        "F": "lado derecho de las seis ecuaciones",
+        "j": "número de la solución, de 1 a 3"
+      }
+    },
+    "checks": {
+      "cases": {
+        "couette": {
+          "profile": {
+            "title": "El flujo de Couette: 1,0016 cm/s a media rendija",
+            "setting": "Interior 3, exterior 1,5 vueltas por minuto, el cilindro interior de 4 cm de radio.",
+            "reads": "Si el cilindro interior gira con Ω₁ y el exterior con Ω₂, la velocidad alrededor del eje es v_θ = A·r + B/r con A = Ω₁(μ − η²)/(1 − η²), B = Ω₁R₁²(1 − μ)/(1 − η²), μ = Ω₂/Ω₁, η = R₁/R₂.",
+            "why": "Comprueba el perfil de velocidad de la página con la fórmula de la fuente. A mano en r = 4,5 cm: A = −0,12217 1/s, B = 6,9813·10⁻⁴ m²/s, v = 0,010016 m/s."
+          },
+          "rayleigh": {
+            "title": "La línea de Rayleigh: el exterior a 0,64 veces el interior",
+            "setting": "El cilindro interior de 4 cm de radio a 3, el exterior a 1,92 vueltas por minuto.",
+            "reads": "Sin viscosidad, un flujo de giro es estable exactamente cuando Φ = (1/r³)·d(r·v_θ)²/dr es cero o positivo en todas partes. Para el flujo de Couette: estable para μ > η²; el cilindro exterior debe girar en el mismo sentido más de η² veces tan rápido como el interior.",
+            "why": "Comprueba el límite de Rayleigh de la página: con η = 0,8, el exterior a 1,92 vueltas por minuto mantiene estable el interior hasta 1,92/0,64 = 3 vueltas por minuto."
+          },
+          "counter": {
+            "title": "En sentidos opuestos: solo dentro de 4,4173 cm",
+            "setting": "Interior 3, exterior −3 vueltas por minuto (en sentidos opuestos, μ = −1).",
+            "reads": "Si los cilindros giran en sentidos opuestos (μ < 0), el criterio de Rayleigh solo se viola por dentro: Φ < 0 para η < r/R₂ < η₀, η₀ = η·√((1 + |μ|)/(η² + |μ|)).",
+            "why": "Comprueba el radio donde el agua está quieta. A mano: η₀ = 0,8·√(2/1,64) = 0,88345, por 5 cm: 4,4173 cm.",
+            "step": "La página calcula el radio donde Ω(r) = A + B/r² se anula: r = √(−B/A). Como Φ = 4A·Ω(r) y A es negativo en sentidos opuestos, Φ es negativo exactamente donde Ω es positivo: dentro de ese radio. La fuente da su posición como η₀."
+          },
+          "wide_gap": {
+            "title": "Rendija ancha: Esser y Grossmann 70,25, la página 68,19",
+            "setting": "El cilindro interior de 2,5 cm de radio (η = 0,5), el exterior quieto, el interior en el umbral.",
+            "reads": "Los números de Reynolds son Rᵢ = ωᵢ·rᵢ·d/ν. El número de Reynolds crítico con el cilindro exterior en reposo es, aproximadamente, R₁,c(η) = (1/α²)·(1 + η)²/(2η·√((1 − η)(3 + η))) con α = 0,1556. Para η → 0 obtienen η·R₁,c = 11,9; la teoría lineal de estabilidad, unos 11.",
+            "why": "Comprueba el umbral de la página con una aproximación independiente. A mano: 41,303 · 2,25/√1,75 = 70,25; la página calcula 68,19, un 2,9 % menos. La fórmula no es un ajuste a la teoría lineal: solo una constante se ajusta en la rendija estrecha. Se permite un 8,2 %, lo que ella misma se desvía para η → 0 (11,9 frente a 11)."
+          },
+          "narrow_gap": {
+            "title": "Rendija estrecha: el 1708 de Taylor",
+            "setting": "El cilindro interior de 4,95 cm de radio (η = 0,99), el exterior a 365 vueltas por minuto, el interior en el umbral (μ = 0,900).",
+            "reads": "Si la rendija es pequeña frente al radio medio, el número de Taylor es Ta = −(2AΩ₁R₂⁴/ν²)(1 − η)⁴(1 + μ). Para giros en el mismo sentido el umbral está en Ta_c = 1708; para μ → 1, con más precisión en 1707,76·[1 − 0,00761·((1 − μ)/(1 + μ))²]. Bian y colegas: el mínimo Ta_c ≈ 1708 está en los números de onda ±3,117.",
+            "why": "Comprueba el umbral de la página, que calcula cualquier rendija, en el límite de la rendija estrecha. A mano con μ = 0,900: 1707,76 · (1 − 0,00761·(0,1/1,9)²) = 1707,72; la página encuentra 1708,3.",
+            "step": "La fórmula vale para una rendija infinitamente estrecha; la de la página es el 1 % del radio. La página introduce su umbral en el número de Taylor; lo que omite la rendija estrecha es del orden de 1 − η, por eso se permite un 1 %."
+          },
+          "ring_height": {
+            "title": "Cada anillo tan alto como la rendija: 0,504 mm",
+            "setting": "Como arriba: η = 0,99, la rendija de 0,5 mm, el exterior a 365 vueltas por minuto, el interior en el umbral.",
+            "reads": "En el límite de rendija estrecha y velocidades casi iguales, el mínimo Ta_c ≈ 1708 se alcanza en exactamente dos números de onda, α = ±α_c ≈ ±3,117, de acuerdo con los resultados clásicos.",
+            "why": "Comprueba la altura de los anillos. A mano: π · 0,5 mm/3,117 = 0,5039 mm; la página encuentra 0,5040 mm.",
+            "step": "Un anillo mide media longitud de onda: h = λ/2 = π·d/α_c. La fuente solo da el número de onda; como para el número de Taylor, se permite un 1 %."
+          }
+        }
+      },
+      "symbols": {
+        "couette_v": "velocidad alrededor del eje",
+        "couette_r": "distancia al eje",
+        "couette_A": "primer coeficiente de Couette",
+        "couette_B": "segundo coeficiente de Couette",
+        "couette_Omega12": "velocidad angular del cilindro interior, del exterior",
+        "couette_R12": "radio del cilindro interior, del exterior",
+        "couette_mu": "razón Ω₂/Ω₁",
+        "couette_eta": "razón de radios R₁/R₂",
+        "couette_Phi": "discriminante de Rayleigh",
+        "couette_n12": "vueltas por minuto del cilindro interior, del exterior",
+        "couette_rn": "radio donde el agua está quieta",
+        "couette_eta0": "ese radio entre R₂",
+        "couette_Omega": "velocidad angular del agua en r",
+        "couette_Rec": "número de Reynolds crítico con el exterior quieto",
+        "couette_alpha": "constante, ajustada en la rendija estrecha",
+        "couette_Re1": "número de Reynolds del cilindro interior",
+        "couette_d": "ancho de la rendija",
+        "couette_nu": "viscosidad cinemática",
+        "couette_Ta": "número de Taylor de la rendija estrecha",
+        "couette_Tac": "su valor en el umbral",
+        "couette_h": "altura de un anillo",
+        "couette_lambda": "longitud de onda a lo largo del eje: un par de anillos",
+        "couette_alphac": "número de onda crítico, en 1/d"
+      }
+    }
+  }
+}

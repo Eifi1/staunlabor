@@ -1,0 +1,200 @@
+{
+  "experiments": {
+    "echo": {
+      "at": {
+        "tube": "Un lungo tubo giace all’aperto, aperto alle due estremità. Lei sta a una delle aperture e vi batte le mani, grida o fischia dentro.",
+        "echo": "Il suono percorre il tubo fino all’altra estremità, lì viene rimandato e dopo un momento esce di nuovo. Ciò che torna non è proprio ciò che Lei vi ha messo.",
+        "question": "Per quanto tempo viaggia il suono, e che cosa gli fa il tubo?"
+      },
+      "view_tube": "Il tubo di lato, con il suono dentro al rallentatore",
+      "view_trace": "Richiamo ed eco nel tempo",
+      "view_spectrum": "Spettro del richiamo e dell’eco",
+      "view_arrival": "Quando torna ogni frequenza",
+      "view": {
+        "you": "Lei",
+        "open": "aperto"
+      },
+      "caption": "A sinistra l’apertura dove si trova Lei, a destra l’estremità aperta. La banda è l’onda piana del Suo richiamo ({{call}}); i punti sono parti del modo trasversale, ciascuna alla propria velocità e tanto più marcata quanto più forte torna. Il tempo scorre {{slow}} volte più lentamente.",
+      "play": {
+        "title": "Un richiamo nel tubo",
+        "hint": "Batta le mani, gridi o fischi: il suono percorre il tubo andata e ritorno, molto rallentato. Sotto, l’eco nel tempo e il suo spettro. Cambi la lunghezza, la larghezza e la temperatura.",
+        "calls": {
+          "clap": "Battere le mani",
+          "shout": "Gridare",
+          "whistle": "Fischiare"
+        },
+        "place": "Dove Lei chiama nell’apertura",
+        "places": {
+          "rim": "Al bordo",
+          "middle": "Al centro"
+        },
+        "length": "Lunghezza del tubo",
+        "length_hint": "La pagina comincia a 50 m. Lungo il doppio, il doppio più tardi.",
+        "diameter": "Diametro",
+        "diameter_hint": "La pagina comincia a 40 cm. Più il tubo è largo, più in basso comincia il modo trasversale, e più acuti lascia uscire l’estremità aperta.",
+        "air": "Temperatura dell’aria",
+        "air_hint": "La pagina comincia a 20 °C. Nell’aria calda il suono va più veloce: a 30 °C l’eco da 50 m torna dopo 0,2865 s.",
+        "frequency": "Frequenza delle cifre",
+        "frequency_hint": "Le cifre qui sotto valgono per questa frequenza; la pagina comincia a 250 Hz. Il segno mostra dove comincia il modo trasversale.",
+        "delay": "Eco dopo",
+        "cutoff": "Modo trasversale da",
+        "walls": "Perdita alle pareti",
+        "end": "Perdita all’estremità aperta",
+        "together": "Eco più debole di",
+        "cross": "Modo trasversale di ritorno dopo",
+        "status": {
+          "clap": "Dopo {{delay}} s torna un colpo sordo, {{db}} dB sotto il battito di mani.",
+          "tone": "Dopo {{delay}} s torna l’eco, nel suo punto più forte {{db}} dB più debole.",
+          "sweep": "Sopra {{fc}} Hz il suono torna anche nel modo trasversale, tanto più tardi quanto più vicino a {{fc}} Hz: il tubo continua a fischiare.",
+          "middle": "Chiamato al centro, il richiamo non eccita il modo trasversale: nulla continua a fischiare.",
+          "narrow": "Il modo trasversale comincia solo a {{fc}} Hz, sopra il suono dei richiami: nulla continua a fischiare."
+        }
+      },
+      "trace": {
+        "call": "Richiamo",
+        "echo": "Eco",
+        "level": "Livello",
+        "time": "Tempo dopo il richiamo",
+        "caption": "La massima oscillazione in tratti di 3,9 ms, in dB sotto la massima del richiamo, tagliata in basso a −80 dB. Tratteggiato il richiamo, continua l’eco."
+      },
+      "spectrum": {
+        "call": "Richiamo",
+        "plane": "Eco, onda piana",
+        "cross": "Eco, modo trasversale",
+        "level": "Livello",
+        "frequency": "Frequenza",
+        "caption": "Quanto è forte ogni frequenza nel richiamo e quanto forte torna, in dB sotto la più forte del richiamo. Un suono tenuto ha righe, la fondamentale e le armoniche, disegnate come punti. Il modo trasversale solo sopra la sua frequenza di taglio."
+      },
+      "arrival": {
+        "plane": "onda piana",
+        "cross": "modo trasversale",
+        "back": "Di ritorno dopo",
+        "frequency": "Frequenza",
+        "caption": "Il tubo della pagina: l’onda piana torna dopo 0,291 s a tutte le frequenze, il modo trasversale solo da 503 Hz, e tanto più tardi quanto più vicino a 503 Hz. Tagliato in alto a 2 s."
+      },
+      "model": {
+        "intro": "La pagina prende un tubo lungo 50 m e largo 40 cm, in aria a 20 °C; quanto sia lungo e largo un vero tubo dell’eco varia dall’uno all’altro. Il suono va fino all’estremità aperta, lì viene rimandato e torna indietro.",
+        "delay": "Il suono viaggia nell’aria secca con la velocità c, tanto più in fretta quanto più fa caldo. L’eco impiega 2L/c per andata e ritorno: nel tubo della pagina 343,2 m/s e 0,291 s, in una giornata a 30 °C 349,0 m/s e 0,2865 s.",
+        "walls_intro": "Lungo la parete l’aria sfrega in uno strato sottile, e lì scambia calore con la parete. Entrambe le cose tolgono energia al suono. Kirchhoff lo calcolò nel 1868.",
+        "walls": "L’ampiezza cala lungo il tubo come e^(−αx). α cresce con la radice della frequenza: quattro volte la frequenza, il doppio dello smorzamento; un tubo largo la metà smorza il doppio. L’onda viene rallentata altrettanto. Nel tubo della pagina le pareti tolgono all’eco 2,02 dB a 250 Hz e 4,04 dB a 1 kHz.",
+        "end_intro": "All’estremità aperta l’onda viene rimandata, con la pressione invertita. Le note gravi tornano quasi intere; delle acute una parte esce all’aperto.",
+        "end": "Levine e Schwinger calcolarono nel 1948 la riflessione all’estremità aperta di un tubo a parete sottile; Silva e colleghi adattarono nel 2009 questa formula ai loro valori. Per ka piccolo, |R| ≈ 1 − (ka)²/2, e l’onda sembra invertirsi 0,6133 raggi oltre l’estremità. I valori arrivano fin dove comincia il primo modo trasversale simmetrico; oltre, la pagina mantiene la formula.",
+        "end_numbers": "Nel tubo della pagina ka = 0,92 a 250 Hz: l’estremità aperta toglie all’eco 2,89 dB, le pareti 2,02 dB, 4,91 dB in tutto, e l’onda si inverte 0,53 raggi oltre l’estremità. A 1 kHz l’estremità toglie 15,0 dB. Per questo l’eco suona più sordo del richiamo.",
+        "cross_intro": "Oltre all’onda piana, un tubo largo porta modi trasversali: suono che va di sbieco da parete a parete. Il primo comincia a una frequenza di taglio, e appena sopra avanza lungo il tubo solo lentamente.",
+        "cross": "j′₁₁ = 1,84118 è il primo zero della derivata di J₁. Nel tubo della pagina il modo trasversale comincia a 503 Hz, in un tubo largo 10 cm a 2011 Hz, in uno largo 5 cm a 4023 Hz. Lungo il tubo viaggia con la velocità di gruppo v_g, tanto più lenta quanto più f è vicina a f_c.",
+        "sweep": "Le parti di un battito di mani tornano quindi una dopo l’altra: 838 Hz dopo 0,364 s, 675 Hz dopo 0,437 s, 581 Hz dopo 0,583 s, 519 Hz dopo 1,165 s. Si sente una nota che scende verso 503 Hz. Un fischio di 1 kHz torna due volte: come onda piana dopo 0,291 s, nel modo trasversale 46 ms più tardi.",
+        "choices": "Tre cose la pagina le assume da sé; nessuna delle sue fonti le dà. Chiamato al bordo dell’apertura, il modo trasversale riceve a ogni frequenza sopra f_c tanto quanto l’onda piana; al centro nulla, perché sull’asse non oscilla. L’estremità lontana lo rimanda come l’onda piana al numero d’onda del modo lungo il tubo: per intero alla frequenza di taglio, come scrivono Rienstra e Hirschberg, e molto più sopra come l’onda piana. E le pareti gli tolgono al secondo quanto all’onda piana."
+      },
+      "computed": {
+        "system": "La pagina non ha bisogno di alcun ciclo nel tempo. Per ogni frequenza il cammino nel tubo andata e ritorno è una formula chiusa: onda piana e modo trasversale, ciascuno con lo smorzamento delle pareti, il ritardo e la riflessione all’estremità. L’eco è lo spettro del richiamo per questo cammino.",
+        "trip": "Andata e ritorno per ogni frequenza: l’onda piana e, con la quota s, il modo trasversale, che lungo il tubo ha il numero d’onda k_z ed è smorzato di α/q per metro.",
+        "inverse": "Di nuovo nel tempo: le frequenze positive, raddoppiate tranne a zero, sommate; la parte reale è il suono.",
+        "transform": "La pagina calcola lo spettro in 8193 frequenze da 0 a 4096 Hz, distanti 0,5 Hz, e lo riporta nel tempo con una trasformata rapida di Fourier su 16384 punti: 8192 valori al secondo, lunga 2 s, il richiamo a 0,15 s. Ciò che del modo trasversale arriverebbe più tardi di 1,65 s dopo il richiamo viene sfumato da 1,35 s, perché nulla passi dalla fine all’inizio. Si mostra la massima oscillazione in ogni tratto di 32 valori, 3,9 ms.",
+        "calls": "I richiami sono forme proprie della pagina: il battito di mani, un clic di 0,12 ms il cui suono arriva fino a circa 2 kHz (sceso a 1/e a 1,88 kHz); il grido, la vocale a su 200 Hz, le sue armoniche più forti a 800 e 1600 Hz, vicino alle due formanti di una voce maschile a 850 e 1610 Hz; il fischio, un suono di 1 kHz con un’ottava debole.",
+        "causal": "L’eco non arriva troppo presto: fino a 5 ms prima del ritardo resta più di 80 dB sotto il colpo, perché la formula dell’estremità aperta è causale.",
+        "left_out": "Tralasciato: l’apertura vicina (l’eco è l’onda quando vi arriva di nuovo; gli echi successivi che essa rimanda la pagina non li segue); tutti i modi trasversali tranne il primo, e come un modo trasversale venga davvero eccitato e rimandato; lo smorzamento nell’aria stessa; che la viscosità dell’aria cresce con la temperatura; un tubo ruvido o curvo, il vento e l’orecchio. La pagina non fa sentire l’eco."
+      },
+      "sweet": {
+        "trick": "Il trucco: per il suono il tubo è insieme filtro e prisma. L’estremità aperta lascia uscire gli acuti, e le pareti li smorzano più dei gravi: l’eco suona sordo. Sopra il taglio del modo trasversale, inoltre, ogni frequenza viaggia alla propria velocità, tanto più lenta quanto più vicina al taglio.",
+        "numbers": "Così le parti di un battito di mani tornano una dopo l’altra, prima le acute, per ultime quelle vicine a 503 Hz: il battito diventa un fischio che scende. Un tubo di 5 cm di diametro non continua a fischiare; il suo modo trasversale comincerebbe solo a 4023 Hz."
+      },
+      "symbols": {
+        "c": "velocità del suono",
+        "theta": "temperatura dell’aria",
+        "tE": "ritardo dell’eco",
+        "L": "lunghezza del tubo",
+        "alpha": "smorzamento dovuto alle pareti, per metro",
+        "a": "raggio del tubo",
+        "f": "frequenza",
+        "nu": "viscosità cinematica dell’aria, 1,5·10⁻⁵ m²/s",
+        "gamma": "rapporto dei calori specifici, 1,4",
+        "Pr": "numero di Prandtl dell’aria, 0,72",
+        "R": "riflessione all’estremità aperta: pressione rimandata su pressione in arrivo",
+        "k": "numero d’onda, 2πf/c",
+        "fit": "numeri della formula adattata: 1,2266 e 0,504",
+        "delta": "correzione d’estremità: quanto oltre l’estremità l’onda sembra invertirsi",
+        "fc": "frequenza di taglio del primo modo trasversale",
+        "j11": "primo zero della derivata di J₁",
+        "d": "diametro del tubo",
+        "vg": "velocità di gruppo del modo trasversale lungo il tubo",
+        "H": "andata e ritorno: eco su richiamo, a ogni frequenza",
+        "s": "quota del richiamo nel modo trasversale: 1 al bordo, 0 al centro",
+        "q": "velocità di gruppo del modo trasversale divisa per c",
+        "kz": "numero d’onda del modo trasversale lungo il tubo",
+        "p": "suono dell’eco",
+        "C": "spettro del richiamo",
+        "fn": "n-esima frequenza",
+        "df": "distanza tra le frequenze, 0,5 Hz",
+        "wn": "peso: 1 per n = 0, altrimenti 2",
+        "N": "numero di punti, 16384",
+        "t": "tempo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "echo": {
+          "delay": {
+            "title": "L’eco in una giornata calda: 0,2865 s",
+            "setting": "Il tubo della pagina, lungo 50 m, in aria a 30 °C.",
+            "reads": "Per aria secca a θ gradi Celsius, c ≈ 331,32 m/s · √(1 + θ/273,15).",
+            "why": "Verifica la velocità del suono e il ritardo. A mano: c = 331,32 · √(1 + 30/273,15) = 349,04 m/s, 2 · 50 m/349,04 m/s = 0,2865 s. La pagina calcola con 331,3 m/s a 0 °C, 6·10⁻⁵ di scarto.",
+            "step": "La fonte dà la velocità, non il ritardo. Il passo: l’eco percorre il tubo andata e ritorno, il cammino 2L alla velocità c."
+          },
+          "wall": {
+            "title": "Le pareti a 1 kHz: 4,6535·10⁻³ per metro",
+            "setting": "Il tubo della pagina, largo 40 cm, a 1 kHz.",
+            "reads": "In un tubo di sezione A e perimetro L_p l’ampiezza di un’onda piana cala come e^(−αx), con α = (L_p/(2Ac))·√(πfν)·(1 + (γ − 1)/√(ν/a)); per l’aria γ = 1,4, ν/a = 0,72 e ν = 1,5·10⁻⁵ m²/s. È il risultato di Kirchhoff.",
+            "why": "Verifica lo smorzamento dovuto alle pareti. A mano, con L_p/A = 2/a per un tubo rotondo: α = (1/(0,2 · 343,2)) · √(π · 1000 · 1,5·10⁻⁵) · (1 + 0,4/√0,72) = 4,6535·10⁻³ per metro."
+          },
+          "reflection": {
+            "title": "Una nota grave all’estremità aperta: 1 − |R| = (ka)²/2",
+            "setting": "Il tubo più stretto della pagina, largo 5 cm, a 50 Hz.",
+            "reads": "Alle basse frequenze |R| = 1 − β(ka)² + o(ka)², con β = 1/2 per un tubo senza flangia. La formula adattata è R(ω) = −(1 − jka/α)^−(ν+1) con α = 1,2266 e ν = 0,504, per la dipendenza dal tempo exp(−jωt).",
+            "why": "Verifica quanto di una nota grave lascia uscire l’estremità aperta. A mano: ka = 2π · 50/343,2 · 0,025 = 0,02289, (ka)²/2 = 2,619·10⁻⁴. La formula della pagina ha β = 0,49982, e il termine successivo cresce come (ka)⁴: in tutto 7,5·10⁻⁴ di scarto."
+          },
+          "end": {
+            "title": "La correzione d’estremità: 0,6133 raggi",
+            "setting": "Il tubo più stretto della pagina, largo 5 cm, a 50 Hz.",
+            "reads": "Alle basse frequenze la correzione di lunghezza è L/a = η = 0,6133 per un tubo senza flangia, secondo Levine e Schwinger. Un tubo si comporta acusticamente come se fosse un po’ più lungo di quanto è.",
+            "why": "Verifica dove l’onda sembra invertirsi oltre l’estremità. A mano: 0,6133 · 0,025 m = 15,33 mm. La formula della pagina dà 0,61308 raggi alle note gravi, 3,6·10⁻⁴ in meno."
+          },
+          "cutoff": {
+            "title": "Il modo trasversale comincia a 502,84 Hz",
+            "setting": "Il tubo della pagina, largo 40 cm; le cifre a 600 Hz, appena sopra il taglio.",
+            "reads": "Il più piccolo autovalore dopo quello dell’onda piana è j′₁₁ = 1,84118; un modo si propaga quando la frequenza supera f_c = j′c₀/(2πa), e lungo il tubo con la velocità di gruppo k/ω. Per una guida d’onda rotonda vale lo stesso numero: ω_c = c · 1,8412/r.",
+            "why": "Verifica da quale frequenza il modo trasversale si propaga. A mano: 1,84118 · 343,2/(2π · 0,2) = 502,84 Hz. La pagina trova j′₁₁ da sé, dimezzando l’intervallo."
+          },
+          "damping": {
+            "title": "L’eco a 250 Hz: 4,91 dB più debole",
+            "setting": "Il tubo della pagina a 250 Hz.",
+            "reads": "Le pareti smorzano secondo Kirchhoff di α per metro; l’estremità aperta rimanda |R| = |1 − jka/1,2266|^−1,504, la formula adattata.",
+            "why": "Verifica di quanto l’onda piana torna più debole. A mano: 8,686 · 2 · 50 m · α = 2,02 dB alle pareti, −20 · log₁₀|R| = 2,89 dB all’estremità, 4,91 dB in tutto.",
+            "step": "Nessuna fonte somma le due. Il passo: sul cammino 2L l’ampiezza cala del fattore e^(−2Lα), all’estremità di |R|; in decibel le due perdite si sommano, con 20 · log₁₀(e) = 8,686 dB per neper."
+          }
+        }
+      },
+      "symbols": {
+        "echo_tE": "ritardo dell’eco",
+        "echo_L": "lunghezza del tubo",
+        "echo_c": "velocità del suono",
+        "echo_theta": "temperatura dell’aria",
+        "echo_alpha": "smorzamento dovuto alle pareti, per metro",
+        "echo_Lp": "perimetro del tubo",
+        "echo_A": "sezione del tubo",
+        "echo_f": "frequenza",
+        "echo_nu": "viscosità cinematica dell’aria",
+        "echo_gamma": "rapporto dei calori specifici",
+        "echo_aT": "diffusività termica dell’aria",
+        "echo_a": "raggio del tubo",
+        "echo_R": "riflessione all’estremità aperta",
+        "echo_beta": "fattore davanti a (ka)²",
+        "echo_k": "numero d’onda",
+        "echo_delta": "correzione d’estremità: quanto oltre l’estremità l’onda sembra invertirsi",
+        "echo_eta": "correzione d’estremità in raggi",
+        "echo_fc": "frequenza di taglio del primo modo trasversale",
+        "echo_j11": "primo zero della derivata di J₁",
+        "echo_loss": "di quanto l’onda piana torna più debole"
+      }
+    }
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "album": {
+      "at": {
+        "album": "Un álbum con 680 huecos para cromos de fútbol. Los cromos vienen en sobres de cinco, todos distintos; cuáles tocan es cuestión de azar, y cada cromo es tan frecuente como cualquier otro.",
+        "buy": "Los primeros sobres llenan el álbum deprisa. Pero pronto casi cada sobre solo trae cromos que ya están pegados.",
+        "question": "¿Cuántos sobres hacen falta hasta que el álbum está lleno? ¿Y cuántos por persona si diez amigos intercambian sus repetidos?"
+      },
+      "view": "La página del álbum, una casilla por cromo: {{filled}} de {{places}} huecos llenos. Los cromos de la última ronda, recuadrados; bajo la página, el último sobre, sus repetidos con trazo discontinuo.",
+      "play": {
+        "title": "Abrir sobres",
+        "hint": "Abra un sobre, diez o todos hasta llenar el álbum. Elija cuántos cromos tiene el álbum, cuántos trae un sobre y cuántos coleccionistas intercambian: entonces cada uno abre un sobre por ronda, y cada repetido va a quien le falta.",
+        "open_one": "Abrir un sobre por persona",
+        "open_ten": "Abrir diez sobres por persona",
+        "end": "Hasta el final",
+        "new": "Nuevo álbum",
+        "caption": "Tras {{rounds}} sobres por persona. Esquemático.",
+        "start": "Un álbum vacío. Abra el primer sobre.",
+        "status_alone": "Sobre {{rounds}}: {{filled}} de {{places}} cromos en el álbum, {{doubles}} repetidos.",
+        "status_group": "Ronda {{rounds}}: los {{collectors}} álbumes están llenos al {{percent}} %; sobran {{doubles}} cromos.",
+        "full_alone": "Lleno tras {{rounds}} sobres: {{stickers}} cromos comprados para {{places}} huecos, {{doubles}} de ellos repetidos.",
+        "full_group": "Los {{collectors}} álbumes, llenos tras {{rounds}} sobres por persona; sobran {{doubles}} cromos.",
+        "expected": "Con trazo discontinuo en el gráfico: la parte llena en promedio sobre muchas colecciones, y la línea en los sobres por persona que hacen falta en promedio hasta que todos los álbumes están llenos."
+      },
+      "setting": {
+        "stickers": "Cromos en el álbum",
+        "packet": "Cromos por sobre",
+        "collectors": "Coleccionistas que intercambian",
+        "collectors_hint": "1: usted colecciona solo. Más: usted y sus amigos compran sobres e intercambian hasta que todos los álbumes están llenos.",
+        "price": "Precio de un sobre"
+      },
+      "figures": {
+        "rounds": "Sobres por persona",
+        "filled": "Lleno (%)",
+        "missing": "Huecos aún vacíos",
+        "doubles": "Repetidos, sobrantes",
+        "cost": "Coste por persona",
+        "expected": "En promedio hasta lleno: sobres por persona",
+        "sd": "Dispersión solo (±)",
+        "expected_cost": "Coste esperado por persona"
+      },
+      "chart": {
+        "title": "Lleno frente a comprado",
+        "hint": "La parte llena de los álbumes tras cada sobre por persona, frente a los sobres por persona. En cuanto sale la respuesta: la media de muchas colecciones, con trazo discontinuo.",
+        "album": "Álbum {{album}}: «Nuevo álbum» toma el siguiente.",
+        "run": "Este álbum",
+        "mean": "En promedio",
+        "packets": "Sobres por persona",
+        "value": "Lleno (%)",
+        "expected": "promedio hasta lleno"
+      },
+      "symbols": {
+        "n": "cromos en el álbum",
+        "k": "cromos por sobre, todos distintos",
+        "h_n": "el n-ésimo número armónico, 1 + 1/2 + … + 1/n",
+        "m": "coleccionistas que intercambian",
+        "e_t": "cromos sueltos comprados hasta llenar el álbum, en promedio",
+        "gamma": "la constante de Euler-Mascheroni, 0,5772",
+        "var_t": "varianza de los cromos comprados hasta llenar el álbum",
+        "h2_n": "la suma de los inversos de los cuadrados, 1 + 1/4 + … + 1/n²",
+        "e_p": "sobres comprados hasta llenar el álbum, en promedio",
+        "j": "el número de cromos que faltan a la vez en un término de la suma",
+        "f_p": "parte llena de los álbumes tras p sobres por persona, en promedio",
+        "p": "sobres comprados por persona",
+        "b_p": "copias de un cromo en los m·p sobres del grupo",
+        "e_r": "sobres por persona hasta que todos los álbumes están llenos, en promedio",
+        "r": "rondas: sobres por persona",
+        "b_r": "probabilidad de que un cromo tenga m copias tras r rondas",
+        "short": "probabilidad de que el álbum aún no esté lleno tras t sobres",
+        "t": "sobres comprados"
+      },
+      "model": {
+        "intro": "Comprados de uno en uno, cada cromo igual de probable: al principio casi todos son nuevos; cuando faltan pocos, casi todos son repetidos. Con i − 1 cromos distintos en el álbum, el siguiente es nuevo con la probabilidad (n − i + 1)/n; por eso el i-ésimo nuevo se hace esperar n/(n − i + 1) cromos en promedio.",
+        "singles": "Sumado: n veces el número armónico H_n. Para 680 cromos son 4828 cromos comprados de uno en uno, más de siete veces los que caben en el álbum.",
+        "variance": "Las esperas son independientes entre sí, así que sus varianzas también se suman. Para 680 cromos, la cifra varía en ± 869 cromos: la suerte cuenta mucho.",
+        "packets": "Un sobre trae cinco cromos distintos, nunca el mismo dos veces. Eso cambia poco, pero algo: para su álbum de 660, S. Sardy e Y. Velenik (Universidad de Ginebra, 2010) dan, con esta suma, 930,84 sobres de cinco (W. Stadje, 1990). Para 680 cromos: 963 sobres, ± 173.",
+        "share": "¿Cuán lleno está el álbum tras p sobres? Cada cromo está en un sobre con la probabilidad k/n, independientemente de los demás sobres; tras p sobres aún falta con (1 − k/n)^p. Con amigos, un cromo cuenta en tantos álbumes como copias tenga, como mucho m: esas copias siguen una distribución binomial, exactamente.",
+        "friends": "Hasta que los m álbumes están llenos, la página toma la probabilidad de que cada cromo tenga m copias como el producto de las probabilidades de cada cromo, como si llegaran independientemente unos de otros. Cada cromo por separado lo cuenta exactamente; que un sobre traiga exactamente k cromos lo deja fuera. Solo, eso queda un 0,06 % por debajo del cálculo exacto, en los álbumes más pequeños por debajo del 0,9 %; por eso, solo, la página calcula exactamente, y así únicamente con amigos. Diez coleccionistas de 680 cromos necesitan 311 sobres cada uno en lugar de 963.",
+        "tail": "La probabilidad de no haber terminado tras t sobres es como mucho n veces la probabilidad de que falte un cromo concreto. Con 680 cromos y más del doble de la media, 1926 sobres: aproximadamente un coleccionista de cada 2200."
+      },
+      "computed": {
+        "system": "Aquí nada se mueve según una ecuación diferencial: la página calcula con una cadena de Márkov. Su estado es el número c de cromos distintos en el álbum. Un sobre trae j nuevos con la probabilidad hipergeométrica de abajo. Calculada hacia atrás desde el álbum lleno, la cadena da cuántos sobres faltan en promedio desde c, y su varianza: la espera hasta el siguiente sobre con algo nuevo, más lo que trae. Calculada hacia delante, sobre a sobre, da toda la distribución, y de ella la probabilidad de no haber terminado tras tantos sobres.",
+        "chain": "Desde c cromos distintos, un sobre de k trae j nuevos cuando j de sus cromos están entre los n − c que faltan y los otros k − j entre los c pegados. La espera media E_c se sigue de los estados posteriores.",
+        "p_j": "probabilidad de que un sobre traiga j cromos nuevos",
+        "e_c": "sobres que faltan desde c cromos, en promedio",
+        "c": "cromos distintos en el álbum",
+        "j": "cromos nuevos que trae un sobre",
+        "n": "cromos en el álbum",
+        "k": "cromos por sobre",
+        "random": "Los sobres salen de un generador de números aleatorios con valor inicial (Mulberry32, con números enteros de 32 bits). El sobre i toma k números desde la posición k·i; el j-ésimo elige un hueco entre los cromos que aún no están en el sobre. Con amigos, en la ronda r cada coleccionista abre uno, los sobres m·r a m·r + m − 1. El mismo valor inicial da los mismos sobres en su navegador, en el núcleo de cálculo de la página y en sus pruebas; «Nuevo álbum» toma el siguiente.",
+        "draw": "Un número u elige, entre los n − j cromos que aún no están en el sobre y en su orden, el de la posición ⌊(n − j)·u⌋ + 1.",
+        "s": "posición del cromo elegido entre los restantes",
+        "left": "cromos que aún no están en el sobre",
+        "u": "número del generador aleatorio, de 0 a menos de 1",
+        "check": "Las pruebas de la página calculan la cadena una segunda vez en fracciones exactas y la contrastan con n·H_n, con la varianza y con la suma de Sardy y Velenik; la probabilidad de no haber terminado, con la inclusión-exclusión sobre los cromos que faltan; y el producto con amigos, con 400 colecciones sorteadas. Se calcula en su navegador, con las mismas fórmulas que en el núcleo de cálculo de la página.",
+        "left_out": "Se omite: los cromos raros – Sardy y Velenik contaron los cromos de muchas cajas y no encontraron nada en contra de que todos sean igual de frecuentes; las cajas de cromos todos distintos; pedir a la editorial los últimos cromos que faltan, que su nota tiene en cuenta y este modelo no; el intercambio que no sale bien (cada uno cambia solo sus propios repetidos por lo que le falta); y los coleccionistas que se rinden."
+      },
+      "sweet": {
+        "last": "El truco es el último cromo. Cuando solo falta uno, cada sobre lo trae con la probabilidad k/n: en promedio eso lleva n/k sobres, 136 para el álbum de 680, más que toda la primera mitad del álbum, que necesita 94 sobres en promedio.",
+        "last_reads": "Si falta un cromo, cada sobre lo trae con la probabilidad k/n, sea lo que sea lo anterior: una espera geométrica de n/k sobres en promedio.",
+        "e_last": "sobres para el último cromo, en promedio",
+        "n": "cromos en el álbum",
+        "k": "cromos por sobre",
+        "friends": "Intercambiar ayuda porque los repetidos de unos son los huecos de otros. Diez coleccionistas necesitan 311 sobres cada uno en lugar de 963, más de dos tercios menos. Menos de n/k sobres por persona nunca es posible: hacen falta tantos para que cada álbum reciba cromos suficientes.",
+        "ten": "Sardy y Velenik lo calculan: diez amigos compran 100 sobres cada uno, 5000 cromos juntos para un álbum de 660, y aun así, algo más de una cuarta parte de las veces, a los diez les falta al menos un cromo. La página calcula un 28 %.",
+        "chart_hint": "Sobres por persona hasta que todos los álbumes están llenos, frente al número de coleccionistas que intercambian, para el álbum elegido; con trazo discontinuo, el mínimo n/k.",
+        "each": "Sobres por persona",
+        "floor": "Mínimo n/k",
+        "value": "Sobres por persona",
+        "collectors": "Coleccionistas m",
+        "figures": "{{stickers}} cromos, {{packet}} por sobre",
+        "alone": "Solo, en promedio",
+        "group": "Con {{collectors}} coleccionistas, cada uno",
+        "half": "La primera mitad solo",
+        "last_tile": "El último cromo solo",
+        "twice": "Más del doble de la media (%)",
+        "tail": "Y la mala suerte forma parte: aproximadamente un coleccionista de cada 2200 necesita más del doble de sobres que la media para el álbum de 680."
+      }
+    },
+    "checks": {
+      "cases": {
+        "album": {
+          "fifty": {
+            "title": "Cincuenta cromos, comprados de uno en uno",
+            "setting": "Un álbum de 50 cromos; cada cromo comprado por separado.",
+            "reads": "Wikipedia: con 50 cupones hacen falta en promedio 50·(1 + 1/2 + … + 1/50) = 224,9603 compras, n veces el número armónico H_n, unas 225.",
+            "why": "Comprueba la cadena de la página en su caso más simple: con un cromo por sobre, cada sobre trae como mucho uno nuevo, y la cadena se convierte en la suma de las esperas."
+          },
+          "fifty_spread": {
+            "title": "La dispersión con cincuenta",
+            "setting": "Un álbum de 50 cromos; cada cromo comprado por separado.",
+            "reads": "Las esperas hasta el primer, el segundo, … cromo nuevo son independientes y geométricas; sus varianzas suman n²·H_n^(2) − n·H_n. Para 50 cromos: una desviación estándar de 61,95 compras.",
+            "why": "Comprueba cómo calcula la página la varianza: a partir de la varianza de la espera hasta un sobre con algo nuevo y la de lo que trae. Un error ahí se notaría aquí."
+          },
+          "packets": {
+            "title": "Sardy y Velenik: 660 cromos en sobres de cinco",
+            "setting": "Un álbum de 660 cromos, sobres de cinco distintos, colección en solitario.",
+            "reads": "La nota de Sardy y Velenik (Universidad de Ginebra, 2010) da para su álbum la suma de W. Stadje: 930,84 sobres. Comprados de uno en uno serían 4666,3 cromos, 933,27 sobres: que un sobre nunca traiga el mismo cromo dos veces ahorra 2,4 sobres.",
+            "why": "Comprueba la cadena con sobres frente a un cálculo muy distinto: una suma con signos alternos sobre todos los grupos de cromos que pueden faltar, aquí en fracciones exactas."
+          },
+          "table": {
+            "title": "Un álbum tras 699 sobres",
+            "setting": "660 cromos, sobres de cinco, en solitario; 699 sobres abiertos.",
+            "reads": "La tabla de Sardy y Velenik: en promedio 550 cromos distintos tras 233 sobres, 640 tras 466, 657 tras 699 y 660 tras 932. Cada cromo está en un sobre con 5/660 y falta tras p sobres con (1 − 5/660)^p.",
+            "why": "Comprueba la parte llena que la página dibuja con trazo discontinuo: tras 699 sobres hay en promedio 656,76 cromos pegados; la nota redondea a cromos enteros, así que se admite medio cromo. Sus dos primeras cifras están redondeadas de forma más gruesa: 547,8 y 640,9."
+          },
+          "exhibit": {
+            "title": "El álbum de la exposición: 680 cromos",
+            "setting": "680 cromos, sobres de cinco, en solitario.",
+            "reads": "La misma suma que la de Sardy y Velenik, con 680 cromos en lugar de 660: 963,16 sobres en promedio.",
+            "why": "Comprueba la cifra por la que pregunta la exposición con la misma suma independiente.",
+            "step": "La fuente escribe la suma para 660 cromos; para 680, donde allí pone 660 va 680. Nada más cambia: la derivación (Stadje 1990) vale para cualquier n y cualquier k."
+          },
+          "twice": {
+            "title": "Mala suerte: más del doble de sobres",
+            "setting": "680 cromos, sobres de cinco, en solitario; más de 1926 sobres, el doble de la media.",
+            "reads": "Si tras t sobres aún falta un cromo, falta al menos uno concreto. Un cromo concreto falta con (1 − k/n)^t, así que la probabilidad es como mucho n·(1 − k/n)^t: 0,0456 % para 680 cromos y 1926 sobres.",
+            "why": "Comprueba la distribución que la página calcula hacia delante, sobre a sobre, muy lejos en su cola: 0,0456 % frente a exactamente 0,0456 %, la cota un 0,022 % más alta. Cuenta dos veces un álbum al que le faltan dos cromos; aquí son unos 2 de cada 10 000 de los no terminados. Se admite una milésima.",
+            "step": "Las fuentes toman un cupón por compra: uno concreto falta tras T compras con (1 − 1/n)^T, y la probabilidad de que falte alguno es como mucho n veces mayor (la cota de la unión). Con sobres de k cromos distintos, un cromo concreto está en un sobre con k/n, independientemente de los demás sobres: falta tras t sobres con (1 − k/n)^t; el resto sigue igual."
+          }
+        }
+      },
+      "symbols": {
+        "album_ET": "compras hasta que están todos los cromos, en promedio",
+        "album_n": "cromos en el álbum",
+        "album_H": "el n-ésimo número armónico, 1 + 1/2 + … + 1/n",
+        "album_H2": "la suma de los inversos de los cuadrados, 1 + 1/4 + … + 1/n²",
+        "album_sigma": "desviación estándar de las compras",
+        "album_EP": "sobres hasta llenar el álbum, en promedio",
+        "album_j": "cromos que faltan a la vez, en un término de la suma",
+        "album_F": "cromos distintos en el álbum tras p sobres, en promedio",
+        "album_p": "sobres abiertos",
+        "album_short": "probabilidad de que el álbum no esté lleno tras t sobres",
+        "album_k": "cromos por sobre",
+        "album_t": "sobres comprados"
+      }
+    }
+  }
+}

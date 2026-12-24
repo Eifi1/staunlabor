@@ -12,7 +12,7 @@ Illinois physicists' "roughly 1/6 of the ice" for −18 °C the page finds an ei
 quote beside the hand calculation, not its expected value.
 
 There is no time loop: the page draws the browser port (``simulate/saltice.ts``), held
-to this engine by ``engine-cases.json``.
+to this engine by ``simulate/cases``.
 """
 
 from __future__ import annotations

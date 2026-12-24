@@ -1,0 +1,192 @@
+{
+  "experiments": {
+    "secretary": {
+      "at": {
+        "queue": "Cien candidatos llegan uno tras otro, en orden aleatorio. Tras cada uno debe decidir al momento: aceptar o rechazar. Rechazado es rechazado, y aceptar a uno termina la ronda. Usted solo ve cómo se compara el candidato con los anteriores.",
+        "rule": "Solo gana con el mejor de todos. Quien acepta demasiado pronto se pierde al mejor que aún está por llegar; quien espera demasiado ya lo ha rechazado. Si hasta el último no llega ninguno mejor, tiene que aceptar al último.",
+        "guess": "Estime antes de empezar: ¿a cuántos de los cien conviene solo observar antes de aceptar a uno, y con qué frecuencia se consigue entonces al mejor?"
+      },
+      "view_queue": "Los candidatos en el orden en que llegan y, debajo, los vistos hasta ahora según su puesto",
+      "view_chart": "La probabilidad de la regla frente al número de candidatos solo observados",
+      "view_places": "Con qué frecuencia la regla obtuvo cada puesto en muchas rondas",
+      "view_trick": "La probabilidad de dar con el mejor frente a la proporción de solo observados, con la diagonal",
+      "view": {
+        "looked": "Solo observados: {{n}}",
+        "better": "mejor",
+        "worse": "peor"
+      },
+      "play": {
+        "title": "Uno tras otro",
+        "hint": "Cada candidato muestra solo cómo se compara con los anteriores. Acepte a uno, rechácelo o deje jugar a la regla: solo observar a los primeros y luego aceptar al primero que sea mejor que todos los anteriores.",
+        "goal": "Se gana con",
+        "goals": {
+          "best": "el mejor",
+          "two": "uno de los dos mejores"
+        },
+        "best_rule": "Mejor regla",
+        "applicants": "Candidatos",
+        "applicants_hint": "Cuántos llegan, de 2 a 1000; los umbrales conservan su proporción. Otro número da un orden nuevo.",
+        "look": "Solo observar: los primeros",
+        "look_hint": "A tantos solo observa la regla; después acepta al primer candidato que sea mejor que todos los anteriores.",
+        "look_two": "Solo el mejor hasta",
+        "look_two_hint": "Hasta este candidato inclusive, la regla solo acepta a un mejor hasta ahora; después, también a un segundo mejor.",
+        "again": "Otra vez",
+        "new": "Nueva ronda",
+        "take": "Aceptar",
+        "pass": "Rechazar",
+        "looked": "Solo observados",
+        "chance_best": "Probabilidad de dar con el mejor",
+        "chance_two": "Probabilidad de dar con uno de los dos mejores",
+        "best_look": "Mejor regla: solo observar",
+        "best_look_two": "a partir del candidato {{s}}, también el segundo mejor",
+        "best_chance_best": "Mejor regla: probabilidad de dar con el mejor",
+        "best_chance_two": "Mejor regla: probabilidad de dar con uno de los dos mejores",
+        "limit": "Para muchísimos candidatos",
+        "reach_last": "Se esperó hasta el último",
+        "caption_best": "Cada candidato, un círculo, en el orden en que llegan; con fondo gris, los solo observados. En color, uno que era el mejor hasta ahora al llegar; con contorno, el actual; con contorno de color, el aceptado; una estrella al final, el mejor. Debajo, los vistos hasta ahora del mejor al peor, con el actual marcado.",
+        "caption_two": "Cada candidato, un círculo, en el orden en que llegan; con fondo gris, los solo observados; en línea discontinua, el umbral a partir del cual la regla acepta también a un segundo mejor. En color, un mejor hasta ahora; más pálido, un segundo mejor; con contorno de color, el aceptado; una estrella al final, el mejor. Debajo, los vistos hasta ahora según su puesto.",
+        "status": {
+          "best_so_far": "Candidato {{k}} de {{n}}: el mejor hasta ahora.",
+          "place": "Candidato {{k}} de {{n}}: puesto {{x}} entre los {{k}} vistos hasta ahora.",
+          "last": "El último: tiene que aceptarlo.",
+          "rule_takes": "La regla lo aceptaría.",
+          "rule_passes": "La regla lo rechazaría.",
+          "taken_you": "Ha aceptado al candidato {{k}}: puesto {{place}} de {{n}}.",
+          "taken_rule": "La regla ha aceptado al candidato {{k}}: puesto {{place}} de {{n}}.",
+          "won_best": "El mejor de todos – ¡ha ganado!",
+          "won_second": "El segundo mejor: ha ganado con uno de los dos mejores.",
+          "lost": "El mejor era el candidato {{best}}."
+        }
+      },
+      "chart": {
+        "limit": "para muchísimos",
+        "best": "mejor regla:",
+        "axis_look": "solo observados, hasta",
+        "axis_best": "probabilidad de dar con el mejor (%)",
+        "axis_two": "probabilidad de dar con uno de los dos mejores (%)",
+        "caption_best": "La probabilidad de dar con el mejor frente al número de candidatos solo observados: el punto, la regla actual; en vertical discontinua, la mejor regla; en horizontal discontinua, el límite para muchísimos, 1/e.",
+        "caption_two": "La probabilidad de dar con uno de los dos mejores frente al número de candidatos solo observados, con el segundo umbral tal como está ajustado: el punto, la regla actual; en vertical discontinua, la mejor regla; en horizontal discontinua, el límite para muchísimos."
+      },
+      "rounds": {
+        "title": "Muchas rondas",
+        "hint": "Una ronda es azar. Mil rondas, jugadas a partir de esta con la regla de arriba, muestran con qué frecuencia obtiene cada puesto, junto a las probabilidades exactas.",
+        "run": "+1000 rondas",
+        "empty": "Todavía no se ha jugado ninguna ronda. Pulse «+1000 rondas».",
+        "caption": "Con qué frecuencia la regla obtuvo cada puesto, en porcentaje de las rondas; en línea discontinua sobre las dos primeras barras, las probabilidades exactas de dar con el mejor y con el segundo mejor.",
+        "count": "Rondas",
+        "best": "Con el mejor",
+        "two": "Con uno de los dos mejores",
+        "last": "Hasta el último",
+        "exact": "exactamente {{p}} %",
+        "rest": "11+",
+        "axis_place": "puesto del aceptado",
+        "axis_share": "rondas (%)"
+      },
+      "trick": {
+        "diagonal": "probabilidad = proporción",
+        "axis_share": "solo observados, proporción hasta",
+        "axis_chance": "probabilidad de dar con el mejor",
+        "caption": "La probabilidad de dar con el mejor frente a la proporción de solo observados: puntos para 10 candidatos, la línea fina para 100, la gruesa para muchísimos (−x·ln x). En discontinua, la diagonal, donde probabilidad y proporción son iguales: la curva gruesa la toca en su punto más alto, en 1/e."
+      },
+      "sweet": {
+        "trick": "El mejor llega en algún momento, con la misma probabilidad en cada posición. Si llega en la posición k, la regla lo acepta exactamente cuando el mejor de los k − 1 anteriores estaba entre los solo observados. Quien observa a muy pocos pone el listón demasiado bajo y acepta demasiado pronto; quien observa a demasiados ya ha rechazado al mejor con demasiada frecuencia.",
+        "numbers": "Para muchísimos candidatos, la probabilidad es −x·ln x, x la proporción de solo observados. Su máximo está donde la derivada −ln x − 1 es cero, en ln x = −1, y allí la probabilidad es −x·(−1) = x. Por eso, dos veces el mismo número: observar el 37 %, el mejor en el 37 % de los casos."
+      },
+      "model": {
+        "intro": "El problema tal como lo formula Ferguson: n candidatos, n conocido; se pueden ordenar sin empates del mejor al peor; llegan en orden aleatorio, cada uno de los n! órdenes igual de probable; cada uno se acepta o se rechaza para siempre, y para decidir solo cuenta cómo se compara con los anteriores. El objetivo es el mejor de todos. Si hasta el último no llega ninguno, se acepta el último, como en el juego de papelitos de Gardner; eso no cambia en nada la probabilidad de dar con el mejor.",
+        "chance": "La regla solo observa a los primeros r − 1 y luego acepta al primero que sea mejor que todos los anteriores. El mejor llega en la posición k con 1/n, y la regla lo acepta si el mejor de los k − 1 anteriores estaba entre los primeros r − 1 (Ferguson, ec. 3).",
+        "numbers": "De 100 candidatos, 10 solo observados: 23,5 %. 37 observados: 37,1 %, no se puede más. El máximo es plano: todo de 25 a 49 queda por encima del 35 %.",
+        "threshold": "Observar a un candidato más compensa mientras la suma desde r + 1 sea mayor que 1; la mejor regla acepta a partir de la primera posición en la que ya no lo es (ec. 4 de Ferguson).",
+        "table": "Tres candidatos: observar a uno y luego aceptar, 1/2. Ocho: observar a 3, 41,0 %. Once, tantas candidatas como examinó Johannes Kepler cuando buscaba una segunda esposa: aceptar a partir de la quinta, y Kepler se quedó con la quinta (Ferguson 1989). Veinte: observar a 7, 38,4 %. Mil: 368, 36,82 %.",
+        "limit": "Para muchísimos candidatos, la suma se convierte en una integral, x la proporción de solo observados (Ferguson 1989). En el máximo, x = 1/e, y la probabilidad también es 1/e.",
+        "limit_numbers": "1/e = 36,79 %. Con un número finito de candidatos, la mejor probabilidad queda por encima: con 100, en el 37,1 %; con 1000, en el 36,82 %. De 100, observando de una cuarta parte a la mitad, se mantiene por encima de ln 2/2 = 34,7 % (Wikipedia alemana).",
+        "two_intro": "Si también gana el segundo mejor, compensa aceptar más adelante también a un segundo mejor hasta ahora. Lo que vale aceptar depende solo del puesto entre los vistos hasta ahora (Ferguson, §2.2 y ejercicio 3).",
+        "worth": "Lo que vale aceptar al k-ésimo si es el mejor o el segundo mejor hasta ahora: la probabilidad de que sea uno de los dos mejores de todos. Si solo gana el mejor, w_k(1) = k/n y w_k(2) = 0.",
+        "two_numbers": "De 100 candidatos, observar a 34, luego aceptar a un mejor hasta ahora y, a partir del 67.º, también a un segundo mejor: 57,96 %. Para muchísimos, 57,36 %, con y = 2/3 y x = 0,3470 de la ecuación de Ferguson (él imprime ,3475; la probabilidad, ,574, es correcta). La regla simple con 37 da con uno de los dos mejores en el 51,0 %, y con el segundo mejor solo, para muchísimos, en 1/e² = 13,5 % (Wikipedia alemana)."
+      },
+      "computed": {
+        "system": "Los puestos entre los vistos hasta ahora no dependen unos de otros: el k-ésimo es con 1/k el mejor de los primeros k, con 1/k el segundo mejor, y así sucesivamente (Ferguson). Una regla acepta en la posición k los puestos 1 a a_k: ninguno mientras solo observa, luego 1, más tarde 2, en el último todos.",
+        "product": "La regla llega al k-ésimo con el producto de las probabilidades de no aceptar antes, y luego lo acepta con 1/k por cada puesto permitido, cada uno con su valor.",
+        "backward": "La mejor regla, hacia atrás: seguir tras el k-ésimo vale C_k, la media sobre los puestos del siguiente del mayor entre aceptar y seguir. Se acepta donde aceptar vale al menos tanto como seguir.",
+        "solved": "Ambas son sumas sobre las n posiciones, sin pasos de tiempo; la página y el servidor calculan las mismas sumas. Si solo gana el mejor, el cálculo hacia atrás da exactamente la ec. 4 de Ferguson, y ambos objetivos están comprobados frente a todos los órdenes de hasta seis candidatos.",
+        "rounds": "Una ronda baraja los puestos 1 a n según Fisher y Yates, con los números aleatorios de Mulberry32 y una semilla, en el navegador bit a bit igual que en el servidor. La primera ronda de la página tiene la semilla 1960, el año de la columna de Gardner; mil rondas son las de las semillas a partir de la ronda actual.",
+        "left_out": "Se deja fuera: candidatos que dicen que no o a los que se puede volver a llamar (Kepler volvió a preguntar a la cuarta, y ella dijo que no); un número que no se conoce de antemano; el valor de los propios candidatos, cuando se conoce su distribución (entonces se puede conseguir más, según Gilbert y Mosteller); costes por observar."
+      },
+      "symbols": {
+        "P": "probabilidad de conseguir al mejor",
+        "n": "número de candidatos",
+        "r": "primer candidato que se puede aceptar",
+        "k": "posición del candidato en el orden",
+        "r1": "umbral de la mejor regla",
+        "x": "proporción de solo observados",
+        "t": "proporción de los candidatos hasta la posición",
+        "e": "número de Euler, 2,71828",
+        "w": "valor de aceptar al k-ésimo con el puesto x entre los vistos hasta ahora",
+        "place": "puesto entre los vistos hasta ahora",
+        "Prule": "probabilidad de que la regla alcance el objetivo",
+        "a": "puestos que la regla acepta en la posición k",
+        "j": "posición anterior a k",
+        "C": "valor de seguir tras el k-ésimo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "secretary": {
+          "three": {
+            "title": "Tres candidatos: 1/2",
+            "setting": "Tres candidatos, el primero solo observado, se gana con el mejor.",
+            "reads": "La Wikipedia alemana enumera los seis órdenes de las calidades 1, 2, 3: el primero se rechaza, el segundo se acepta si es mejor que el primero, si no, el tercero. El mejor llega en (1,3,2), (2,3,1) y (2,1,3), en 3 de 6 casos: 1/2. Tabla de Ferguson: n = 3, r₁ = 2, ,500.",
+            "why": "Comprueba la probabilidad de la página, sumada posición a posición, frente al recuento a mano de los seis órdenes."
+          },
+          "kepler": {
+            "title": "Las once de Kepler: a partir de la quinta",
+            "setting": "Once candidatos, la mejor regla: cuatro solo observados.",
+            "reads": "Ferguson 1989: de las once candidatas que examinó Johannes Kepler, acabó decidiéndose por la quinta, y para n = 11 la probabilidad tiene su máximo en r = 5. Ec. 4 de Ferguson: r₁ es el menor r para el que la suma de 1/(k − 1) de k = r + 1 a n es como mucho 1.",
+            "why": "Comprueba el cálculo hacia atrás de la página frente a la ecuación 4 en fracciones: sumada desde k = 6 da 0,8456, desde k = 5, 1,0956, luego r₁ = 5."
+          },
+          "hundred": {
+            "title": "Cien candidatos: 37,1043 %",
+            "setting": "Cien candidatos, 37 solo observados, se gana con el mejor.",
+            "reads": "Ferguson 1989, ec. 2.1: la probabilidad de dar con el mejor es φ_n(r) = ((r − 1)/n)·Σ 1/(j − 1), j de r a n; para n grande lo mejor es esperar hasta haber entrevistado a cerca del 37 %, y también se gana en cerca del 37 %. Wikipedia llama a la solución la regla del 37 %.",
+            "why": "Comprueba la probabilidad de la página, calculada posición a posición como producto, frente a la suma de Ferguson en fracciones; su valor máximo entre los cien r está en r = 38: 0,371043."
+          },
+          "limit": {
+            "title": "Mil candidatos: cerca de 1/e",
+            "setting": "Mil candidatos, la mejor regla: 368 solo observados.",
+            "reads": "Ferguson 1989, ecs. 2.2 y 2.3: cuando n tiende a infinito, la suma se convierte en la integral x·∫ dt/t de x a 1 = −x·log x, con el mejor x = 1/e = ,367879 y la mejor probabilidad 1/e. Su libro: se deja pasar un e⁻¹ = 36,8 % y se gana con cerca de e⁻¹.",
+            "why": "Comprueba la mejor probabilidad de la página con 1000 candidatos, 0,368196, frente al límite: un 0,086 % por encima; se permite una milésima, el paso 1/n con que la suma se acerca a la integral."
+          },
+          "two_best": {
+            "title": "Uno de los dos mejores: 57,9561 %",
+            "setting": "Cien candidatos, se gana con uno de los dos mejores: 34 solo observados, a partir del 67.º también un segundo mejor.",
+            "reads": "Ejercicio 3 de Ferguson (según Gilbert y Mosteller): la mejor regla solo observa hasta r − 1, acepta de r a s − 1 a un mejor hasta ahora y, a partir de s, a un mejor o segundo mejor. La probabilidad de dar con el mejor es ((r − 1)/n)·[Σ 1/(k − 1) de r a s − 1 + (s − 2)·Σ 1/((k − 1)(k − 2)) de s a n], la de dar con el segundo mejor ((r − 1)/n)·[(1/(n − 1))·Σ (n − k)/(k − 1) + (s − 2)·Σ 1/((k − 1)(k − 2))]. Para muchísimos: y = 2/3, la probabilidad ,574.",
+            "why": "Comprueba el cálculo hacia atrás de la página frente a las dos sumas de Ferguson, calculadas en fracciones para cada par r ≤ s: el mejor par es r = 35, s = 67, con 0,579561."
+          },
+          "rounds": {
+            "title": "Mil rondas: 372 veces el mejor",
+            "setting": "Cien candidatos, 37 solo observados: 1000 rondas desde la primera semilla de la página, 1960.",
+            "reads": "Regla N_r de Ferguson: rechazar a los primeros r − 1 y luego aceptar al siguiente que sea el mejor hasta ahora. Su probabilidad es ((r − 1)/n)·Σ 1/(k − 1), para r = 38 de 100: 0,371043.",
+            "why": "Comprueba las rondas jugadas de la página frente a la probabilidad exacta: 372 de 1000 quedan un 0,26 % por encima; se permiten tres errores estándar de √(0,371·0,629/1000) = 0,0153 cada uno, el 12,4 % de la probabilidad."
+          }
+        }
+      },
+      "symbols": {
+        "secretary_P": "probabilidad de conseguir al mejor con la regla",
+        "secretary_n": "número de candidatos",
+        "secretary_r": "primer candidato que se puede aceptar",
+        "secretary_k": "posición del candidato",
+        "secretary_r1": "umbral de la mejor regla",
+        "secretary_phi": "probabilidad de Ferguson de dar con el mejor",
+        "secretary_j": "posición del candidato",
+        "secretary_x": "proporción de solo observados, límite de r/n",
+        "secretary_t": "proporción hasta la posición j, límite de j/n",
+        "secretary_s": "primer candidato en el que también se acepta un segundo mejor",
+        "secretary_P2": "probabilidad de dar con uno de los dos mejores",
+        "secretary_hat": "proporción de las rondas con el mejor",
+        "secretary_W": "rondas con el mejor",
+        "secretary_R": "número de rondas",
+        "secretary_sigma": "error estándar de la proporción"
+      }
+    }
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "experiments": {
+    "ticking": {
+      "at": {
+        "flasher": "Un lampeggiatore, come la freccia di un’auto. Una batteria riempie piano un serbatoio. Quando è abbastanza pieno, la lampada si accende e lo svuota; quando è abbastanza vuoto, si spegne, e tutto ricomincia.",
+        "play": "Nessuno dà il tempo. Cambi la batteria, la resistenza e le soglie finché il ticchettio si ferma: ci sono due modi. Mandi poi impulsi dall’esterno, come il nodo senoatriale nel cuore."
+      },
+      "view_scene": "A sinistra un serbatoio che si riempie e si svuota, sopra una lampada lampeggiante, a destra la tensione nel tempo tra due soglie",
+      "view_swing": "A sinistra la velocità rispetto allo spostamento, a destra lo spostamento nel tempo, entrambi per l’equazione di van der Pol",
+      "view_goals": "Verso dove tende la tensione a lampada spenta e a lampada accesa, per diverse resistenze",
+      "scene": {
+        "on": "si accende: {{v}} V",
+        "off": "si spegne: {{v}} V",
+        "lamp": "luce",
+        "pulse": "impulsi",
+        "battery": "batteria {{v}} V",
+        "last": "gli ultimi {{s}} s"
+      },
+      "play": {
+        "title": "Il lampeggiatore",
+        "hint": "Un condensatore come serbatoio, una batteria, due resistenze, un interruttore con due soglie. I valori sono inventati, non vengono da un’auto.",
+        "caption": "La tensione nel serbatoio sale fino alla soglia superiore e scende fino a quella inferiore. Se la lampada lampeggia più di tre volte al secondo, qui è disegnata con luce uniforme.",
+        "supply": "Batteria",
+        "supply_hint": "La tensione fino a cui il serbatoio vuole riempirsi.",
+        "fill": "Resistenza di riempimento",
+        "fill_hint": "Più è grande, più lentamente si riempie il serbatoio.",
+        "store": "Grandezza del serbatoio",
+        "store_hint": "Grande il doppio significa che tutto dura il doppio.",
+        "upper": "Soglia superiore",
+        "upper_hint": "Qui la lampada si accende.",
+        "lower": "Soglia inferiore",
+        "lower_hint": "Qui la lampada si spegne.",
+        "pulses": "Impulsi dall’esterno",
+        "pulses_hint": "Una breve spinta accende subito la lampada spenta se il serbatoio è sopra la soglia inferiore.",
+        "pulse_rate": "Impulsi al minuto",
+        "pulse_rate_hint": "Il segno indica il ritmo proprio del lampeggiatore.",
+        "tile_rate": "Ritmo proprio",
+        "tile_rate_note": "Norma per le frecce: da {{a}} a {{b}}. Cuore a riposo: da {{c}} a {{d}}.",
+        "tile_paced": "Con impulsi",
+        "tile_dark": "Spenta",
+        "tile_lit": "Accesa",
+        "never": "non finisce mai",
+        "tile_goal": "Meta da accesa",
+        "tile_goal_note": "deve stare sotto {{v}} V",
+        "tile_least": "Resistenza minima",
+        "tile_least_note": "al di sotto resta accesa",
+        "status": {
+          "ticks": "Ticchetta da sé: {{n}} volte al minuto, ogni volta {{dark}} s spenta e {{lit}} s accesa.",
+          "fast": "Ticchetta {{n}} volte al minuto. È troppo veloce per contarle.",
+          "dark": "Nessun ticchettio: il serbatoio si riempie al massimo fino a {{v}} V e non supera la soglia superiore. La lampada resta spenta.",
+          "lit": "Nessun ticchettio: la batteria riempie così in fretta che il serbatoio non scende sotto {{v}} V. La lampada resta accesa.",
+          "both": "Nessun ticchettio: entrambi gli stati possono durare. Se è spenta resta spenta, se è accesa resta accesa.",
+          "both_pulses": "Nessun ticchettio: un impulso accende la lampada, che poi resta accesa.",
+          "led": "Gli impulsi guidano: la lampada si accende a ogni impulso, {{n}} volte al minuto.",
+          "mixed": "Gli impulsi non guidano: la lampada si accende circa {{n}} volte al minuto, circa {{own}} delle quali da sé.",
+          "missed": "La lampada risponde solo a circa {{n}} impulsi su {{all}} al minuto. Gli altri arrivano quando è ancora accesa o il serbatoio è ancora troppo vuoto."
+        }
+      },
+      "swing": {
+        "title": "Da rotonda a brusca",
+        "hint": "Un’equazione che sa fare entrambe le cose: oscillare come un pendolo e scattare come il lampeggiatore.",
+        "caption": "Dentro la fascia chiara l’oscillazione è spinta, fuori è frenata. La linea spessa è la traiettoria in cui tutto finisce, quella sottile la Sua partenza.",
+        "mu": "Intensità μ",
+        "mu_hint": "Quanto è spinta e frenata. A 0 non accade nessuna delle due cose.",
+        "start": "Partenza a",
+        "start_hint": "Si lascia andare da questo spostamento.",
+        "round": "Rotonda",
+        "jerky": "Brusca",
+        "phase": "Velocità e spostamento",
+        "time": "Spostamento nel tempo",
+        "tile_period": "Durata di un’oscillazione",
+        "tile_size": "Spostamento alla meta",
+        "tile_own": "ogni partenza conserva il suo",
+        "tile_between": "Tempo tra −1 e 1",
+        "tile_between_note": "un terzo se l’oscillazione è rotonda",
+        "status": {
+          "free": "Senza spinta né freno ogni oscillazione conserva la sua ampiezza, qui {{last}}.",
+          "arrived": "Partita da {{start}}, finisce a uno spostamento di {{last}}. Lo fa da qualunque partenza.",
+          "growing": "Cresce ancora: lo spostamento è a {{last}}, la meta a {{goal}}.",
+          "shrinking": "Si riduce ancora: lo spostamento è a {{last}}, la meta a {{goal}}."
+        }
+      },
+      "goals": {
+        "dark": "meta da spenta",
+        "lit": "meta da accesa",
+        "on": "si accende",
+        "off": "si spegne",
+        "stays": "resta accesa",
+        "ticks": "ticchetta",
+        "axis": "resistenza di riempimento, kΩ",
+        "caption": "Il lampeggiatore di sopra con 12 V. Ticchetta finché entrambe le mete stanno fuori dalla fascia colorata, una sopra e una sotto."
+      },
+      "model": {
+        "intro": "Nel serbatoio c’è una tensione. Tende sempre verso una meta, all’inizio in fretta e poi sempre più piano.",
+        "filling": "Più la meta è lontana, più in fretta cambia la tensione. Il tempo τ dice quanto è pigro il serbatoio.",
+        "goals": "A lampada spenta la meta è la batteria. A lampada accesa una parte scorre via attraverso di essa, mentre la batteria continua a riempire. La meta è allora più bassa e il serbatoio più svelto.",
+        "numbers": "Per il lampeggiatore di sopra le mete sono 12 V e 3 V, le soglie 8 V e 4 V. Resta spento 0,52 s e acceso 0,30 s, in tutto 0,82 s: 73 volte al minuto.",
+        "period": "Un ciclo dura quanto il percorso dalla soglia inferiore a quella superiore e ritorno. Entrambe le parti crescono con il serbatoio: serbatoio doppio, ritmo dimezzato.",
+        "condition": "La meta da accesa deve stare sotto la soglia inferiore, quella da spenta sopra la soglia superiore. Altrimenti la tensione si ferma prima, e non ticchetta nulla.",
+        "heart": "Anche nel nodo senoatriale del cuore la tensione delle cellule sale piano fino a una soglia; allora scattano e ricominciano. Altre cellule del cuore sanno farlo, ma più lentamente. L’impulso del nodo senoatriale le raggiunge prima che siano pronte da sé, e perciò è lui a dare il ritmo.",
+        "pulses": "Nel modello è lo stesso: impulsi a 90 al minuto guidano il lampeggiatore, che da solo arriverebbe a 73. Impulsi a 60 al minuto non lo guidano. Si accende allora 90 volte al minuto, 60 delle quali da sé, e il ritmo diventa irregolare.",
+        "pol_intro": "Negli anni Venti Balthasar van der Pol trovò un’equazione che porta dall’oscillazione rotonda a quella che scatta. Chiamò quest’ultima oscillazione di rilassamento. Nel 1928 lui e J. van der Mark costruirono un modello elettrico del cuore con tre di questi oscillatori.",
+        "pol": "Senza la parte centrale è un pendolo. La parte centrale spinge finché x è tra −1 e 1 e frena al di fuori. Perciò le oscillazioni piccole crescono, le grandi si riducono e tutte finiscono nella stessa. In matematica si chiama ciclo limite.",
+        "limits": "Se μ è piccolo, un’oscillazione dura quanto quella del pendolo. Se μ è grande, la durata cresce con μ: un lento strisciare si alterna a salti improvvisi.",
+        "pol_numbers": "Lo spostamento alla meta è sempre quasi 2. Con μ = 0,1 un’oscillazione dura 6,29, con μ = 10 già 19,1; lì il valore semplice 1,61·μ è ancora troppo piccolo di 2,9. L’oscillazione rotonda passa un terzo del tempo tra −1 e 1, quella brusca con μ = 10 solo il 7 %.",
+        "real": "Il modello mostra solo ciò che hanno in comune. Nelle auto di un tempo una lamina bimetallica che si scaldava e si raffreddava interrompeva la corrente; oggi lo fa un oscillatore di rilassamento nella centralina, e il clic viene spesso dall’altoparlante. Una cellula del cuore non è un condensatore con un interruttore: ha vari tipi di canali nella membrana, e i nervi la rendono più veloce o più lenta.",
+        "more": "Exhibit affini:"
+      },
+      "computed": {
+        "system": "Il lampeggiatore ha due stati, spento e acceso. In ciascuno vale un’equazione lineare del primo ordine, che si risolve esattamente.",
+        "exact": "La distanza dalla meta si riduce della stessa quota in tempi uguali. Così si calcola quando si raggiunge la soglia successiva, e il computer salta da un evento all’altro: una soglia o un impulso.",
+        "solved": "Come il lampeggiatore risponde agli impulsi si conta su 240 di essi. L’equazione di van der Pol non ha una soluzione simile; è calcolata con il metodo classico di Runge-Kutta a passi di 0,005. Le durate concordano con la tabella di J. A. Zonneveld (1966).",
+        "left_out": "Sono tralasciati il tempo che serve all’interruttore stesso, il circuito della lampada e tutto ciò che fa invecchiare e variare i componenti. I veri orologi di questo tipo non sono mai del tutto regolari."
+      },
+      "sweet": {
+        "trick": "Non serve nessuno che dia il tempo. Servono un apporto costante, un serbatoio e due soglie. Il trucco: nessuno dei due stati deve arrivare dove è diretto. Quello spento vuole arrivare a 12 V ed è interrotto a 8 V, quello acceso vuole arrivare a 3 V ed è interrotto a 4 V.",
+        "numbers": "Se uno stato arriva, il ticchettio è finito. Con una batteria da 8 V il serbatoio non supera mai la soglia superiore: resta spento. Con 50 kΩ o meno la batteria riempie così in fretta che non scende più sotto 4 V: resta acceso.",
+        "slower": "Riempire più in fretta fa quindi ticchettare più in fretta solo fino a un certo punto. Il massimo è a circa 65 kΩ, 75 volte al minuto. A 52 kΩ si è già scesi a 61, perché la lampada impiega 0,62 s a svuotare il serbatoio."
+      },
+      "symbols": {
+        "tau": "tempo in cui la distanza dalla meta scende al 37 %",
+        "v": "tensione nel serbatoio",
+        "g": "meta della tensione",
+        "t": "tempo",
+        "Vs": "tensione della batteria",
+        "R": "resistenza di riempimento",
+        "r": "resistenza da cui il serbatoio si svuota a lampada accesa",
+        "C": "capacità del serbatoio",
+        "gd": "meta da spenta",
+        "gl": "meta da accesa",
+        "taud": "τ da spenta",
+        "taul": "τ da accesa",
+        "T": "durata di un ciclo",
+        "hi": "soglia superiore",
+        "lo": "soglia inferiore",
+        "x": "spostamento",
+        "mu": "intensità di spinta e freno",
+        "Tp": "durata di un’oscillazione, nell’unità di tempo dell’equazione",
+        "h": "tempo fino all’evento successivo",
+        "tpol": "tempo, nell’unità dell’equazione"
+      }
+    },
+    "checks": {
+      "cases": {
+        "ticking": {
+          "dark": {
+            "title": "0,520 s spento",
+            "setting": "12 V, 75 kΩ, 10 µF, soglie a 4 e 8 V, nessun impulso.",
+            "reads": "Wikipedia: il tempo dalla soglia inferiore a quella superiore è RC per il logaritmo del rapporto tra le distanze dalla tensione della batteria.",
+            "why": "Verifica quanto a lungo il lampeggiatore è spento: 0,75 s per ln 2."
+          },
+          "period": {
+            "title": "0,822 s per un ciclo",
+            "setting": "Come sopra: 12 V, 75 kΩ, 10 µF, soglie a 4 e 8 V.",
+            "reads": "Il tempo da spento e quello da acceso, ciascuno fino alla sua soglia.",
+            "why": "Verifica il ciclo intero, con il tempo da acceso.",
+            "step": "La fonte calcola solo il riempimento. A lampada accesa entrambe le resistenze sono collegate al serbatoio: meta 12 V · 25/100 = 3 V, τ = 18,75 kΩ · 10 µF = 0,1875 s. La stessa soluzione dà 0,1875 s · ln 5 = 0,302 s."
+          },
+          "stuck": {
+            "title": "Da 50 kΩ in giù resta acceso",
+            "setting": "12 V, 50 kΩ per riempire, 25 kΩ da acceso, soglia inferiore 4 V.",
+            "reads": "La meta da accesa sta esattamente sulla soglia inferiore.",
+            "why": "Verifica la resistenza minima, sotto la quale non ticchetta più.",
+            "step": "La fonte dice a parole che la lampada non si spegne mai se R è troppo piccola. Il limite è dove V_s·r/(R + r) raggiunge la soglia inferiore: 12 · 25/(R + 25) = 4 dà R = 50 kΩ."
+          },
+          "led": {
+            "title": "90 impulsi guidano un ritmo di 73",
+            "setting": "Il lampeggiatore a 73 al minuto, più 90 impulsi al minuto.",
+            "reads": "Se ogni impulso arriva prima della soglia propria, il ritmo è quello degli impulsi.",
+            "why": "Verifica che l’orologio più veloce guida, come il nodo senoatriale nel cuore.",
+            "step": "La fonte lo descrive per il cuore: il più veloce fa scattare i più lenti prima che siano pronti da sé. Qui arriva un impulso ogni 0,667 s, e il lampeggiatore da solo impiegherebbe 0,822 s. Quindi si accende 90 volte al minuto."
+          },
+          "jerky": {
+            "title": "μ = 10: un’oscillazione dura 19,078",
+            "setting": "L’equazione di van der Pol con μ = 10.",
+            "reads": "La tabella di Zonneveld dà 19,07837 per 10.",
+            "why": "Verifica la durata dell’oscillazione brusca con un calcolo del 1966."
+          },
+          "round": {
+            "title": "μ = 0,5: un’oscillazione dura 6,381",
+            "setting": "L’equazione di van der Pol con μ = 0,5.",
+            "reads": "La serie per μ piccolo, qui fino alla quarta potenza.",
+            "why": "Verifica la durata dell’oscillazione quasi rotonda: poco più di 2π."
+          }
+        }
+      },
+      "symbols": {
+        "ticking_Td": "tempo da spento",
+        "ticking_R": "resistenza di riempimento",
+        "ticking_C": "capacità del serbatoio",
+        "ticking_Vs": "tensione della batteria",
+        "ticking_hi": "soglia superiore",
+        "ticking_lo": "soglia inferiore",
+        "ticking_T": "durata di un ciclo o di un’oscillazione",
+        "ticking_taud": "lentezza da spenta, RC",
+        "ticking_taul": "lentezza da accesa",
+        "ticking_gl": "meta da accesa",
+        "ticking_r": "resistenza da cui il serbatoio si svuota a lampada accesa",
+        "ticking_n": "cicli al minuto",
+        "ticking_mu": "intensità di spinta e freno"
+      }
+    }
+  }
+}

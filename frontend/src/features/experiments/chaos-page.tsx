@@ -10,6 +10,7 @@ import { formatPowerOfTen } from "@eifi1/ui-kit";
 import { useChartHue } from "@/shared/state/palette-store";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
+import { CHECKS } from "./checks/chaos";
 import { ExhibitFrame } from "./exhibit-frame";
 import { BuildPending } from "./build-pending";
 import { sameBuild, settingNumber, useCheckSetting, useTakeCheckRequest, type CheckSetting } from "./check-setting";
@@ -108,6 +109,7 @@ export function ChaosPage() {
   return (
     <ExhibitFrame
       exhibit="chaos"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.chaos.at.pendulum")}</p>

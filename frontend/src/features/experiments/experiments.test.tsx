@@ -483,7 +483,7 @@ describe("the area", () => {
   it("shows all of what stands at the exhibit, with nothing folded away", async () => {
     renderWithProviders(<SpherePage />);
     expect(await screen.findByText(E.sphere.at.sphere)).toBeVisible();
-    for (const paragraph of Object.values(E.sphere.at)) expect(screen.getByText(paragraph)).toBeVisible();
+    for (const paragraph of Object.values<string>(E.sphere.at)) expect(screen.getByText(paragraph)).toBeVisible();
     expect(document.querySelector("details")).toBeNull();
   });
 });
@@ -514,8 +514,8 @@ describe("the check of the calculations", () => {
     const none = "orrery" as Exhibit;
     renderWithProviders(
       <>
-        <CheckStatus exhibit={none} />
-        <CheckSection exhibit={none} />
+        <CheckStatus exhibit={none} hasCases={false} />
+        <CheckSection exhibit={none} checks={{ cases: [], formulas: {} }} />
       </>,
     );
     expect(await screen.findByText(E.checks.status.unchecked)).toBeInTheDocument();

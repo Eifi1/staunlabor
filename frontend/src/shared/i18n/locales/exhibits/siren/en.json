@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "siren": {
+      "notes": "C,C♯,D,D♯,E,F,F♯,G,G♯,A,A♯,B",
+      "at": {
+        "disc": "In front of you a disc with rings of holes turns. Hold the nozzle to a ring: a jet of air blows through the holes as they pass, and the disc whistles. Turn it faster, and the tone rises.",
+        "chord": "Four rings have 24, 30, 36 and 48 holes. Blow at all four at once and you hear a major chord. Is it still a major chord when the disc turns twice as fast?"
+      },
+      "view_disc": "The disc from the front with its rings of holes; blown at: {{holes}} holes",
+      "view_spectrum": "Above, how far the nozzle stands open over time; below, the tone's lines over the frequency",
+      "view_trick": "The four rings' tones over the speed, both axes logarithmic: four parallel straight lines",
+      "play": {
+        "title": "Blow the siren",
+        "hint": "Choose a ring or drag the nozzle from ring to ring, and turn the disc faster or slower. What becomes of the chord?",
+        "caption": "The disc from the front, drawn {{slow}} times slower than it turns. At the top the nozzle on its ring; it lights up as far as a hole opens it. Inside, Seebeck's ring with unequal gaps.",
+        "blow": "Nozzle on",
+        "ring": "{{holes}} holes",
+        "seebeck_ring": "{{holes}} (Seebeck)",
+        "chord": "Chord: all four",
+        "speed": "Speed",
+        "speed_hint": "Turns a minute. Seebeck's discs turned 6 to 12 times a second, 360 to 720 a minute; the page starts at 660.",
+        "sound_hint": "Plays the lines of the rings blown at as pure sine tones, each as strong as its share of the strongest, from {{low}} to {{high}} Hz.",
+        "volume": "Volume",
+        "tone": "Tone",
+        "turns": "Turns a second",
+        "lower": "Lower tone's line, as a share of the higher's",
+        "status": {
+          "one": "{{hz}} Hz: {{note}}, {{cents}} cents",
+          "seebeck": "{{hz}} Hz ({{note}}) and, an octave lower, the pattern's repeat, {{low}} Hz ({{below}})",
+          "chord": "{{notes}}: {{low}} to {{high}} Hz"
+        },
+        "verdict": "A major chord at every speed. Each ring whistles holes times turns, and the four always stand in the ratio 24 : 30 : 36 : 48, that is 4 : 5 : 6 : 8. Turn the disc faster and all four tones rise by the same factor; twice as fast, each is an octave higher.",
+        "third": "Major third, 30 : 24",
+        "fifth": "Fifth, 36 : 24",
+        "ratio": "Octave, 48 : 24"
+      },
+      "spectrum": {
+        "time": "Above, the puffs over {{ms}} ms",
+        "axis": "Frequency (Hz)",
+        "caption": "Above, how far the nozzle stands open, over two repeats of the pattern; below, the tone's lines, each as tall as its share of the strongest, in its ring's colour. Dashed, the spectrum of a single puff: the lines stand under it."
+      },
+      "change": {
+        "title": "Change the disc",
+        "hint": "How wide hole and nozzle are, and how unequal the gaps on Seebeck's ring.",
+        "hole": "Hole's width, share of the spacing",
+        "hole_hint": "The page takes a fifth, as Seebeck's holes about 2° across every 10°. At a half, hole and land are equally wide.",
+        "nozzle": "Nozzle's width, share of the spacing",
+        "nozzle_hint": "A tenth on the page. At 0 each puff is a rectangle; with hole and nozzle each half the spacing, a triangle.",
+        "shift": "Seebeck's ring: every second gap shorter by",
+        "shift_hint": "As a share of the spacing. Seebeck's 9½° and 10½° are 5 %, 9° and 11° are 10 %, 5° and 7° a sixth.",
+        "open": "Puff, share of the time",
+        "lower": "Seebeck's ring: lower tone's line"
+      },
+      "model": {
+        "intro": "Each hole that passes the nozzle lets a short puff of air through. A ring of N holes on a disc turning n times a second lets N · n puffs through a second: that is the tone's frequency. The ring of 24 holes at 11 turns a second gives 264 puffs, a tone of 264 Hz.",
+        "tone": "The tone's frequency: holes times turns a second. The E 57 siren with 9 ports wails at 420 Hz at 2800 turns a minute, and so does the ring of 36 holes at 700.",
+        "rings": "The rings stand at radii in the ratio of their holes, so the holes stand equally far apart on every ring. At 11 turns a second the four rings give 264, 330, 396 and 528 Hz.",
+        "chord": "Two rings together sound in the ratio of their holes, at every speed. 4 : 5 : 6 is a major triad in just intonation, and with the octave: C, E, G and the next C. The just major third 5 : 4 measures 386.3 cents, the just fifth 3 : 2 702.0 cents; on a piano they are 400 and 700.",
+        "puff": "What a puff looks like is up to the hole and the nozzle. The page takes both as slits with straight edges: the hole a of the spacing between two holes wide, the nozzle b. As the hole slides over the nozzle it opens steadily, stays open and closes again. On the page's disc the hole is a fifth of the spacing wide and the nozzle a tenth, as with Seebeck: his holes about 2° across every 10°, his glass tube “a little narrower than the holes”.",
+        "lines": "The puffs repeat with every hole, so the tone holds only multiples of f, the harmonics. How strong the k-th is, the puff's shape says: on the page's disc 0.37, 0.28, 0.17 and 0.07 for the first four, and the fifth is missing altogether, because exactly five holes' widths fit a spacing. With a nozzle narrower than anything each puff becomes a rectangle; with hole and nozzle each half the spacing, a triangle with only odd harmonics.",
+        "seebeck": "The innermost ring is Seebeck's: 18 holes, but every second gap 10 % shorter and the next 10 % longer, as on his ring of gaps of 9° and 11°. The pattern repeats only after two holes: at 11 turns, besides the lines at 198 Hz and its multiples, lines now stand at 99 Hz and its odd multiples.",
+        "pairs": "The lines of Seebeck's ring, at multiples of half the frequency. With the page's hole and nozzle the line at 99 Hz has only 17.5 % of the strength of the line at 198 Hz; with gaps 5 % unequal (Seebeck's 9½° and 10½°) it is 8.5 %, with a sixth (5° and 7°) 31.8 %.",
+        "ear": "What did Seebeck hear? On the rings with unequal gaps both tones at once, an octave apart: on 9½° and 10½° the higher one stronger, on 9° and 11° the lower one a little stronger, on 5° and 7° the lower one very much stronger – though its line is far weaker than the higher one's. The repeat is in the odd lines above it too: the one at 297 Hz is more than twice as strong as the one at 99 Hz. Ohm held against this that a tone is heard only where a line stands. What the ear makes of the lines, the page does not compute."
+      },
+      "symbols": {
+        "f": "frequency of the tone, puffs a second",
+        "N": "number of holes in the ring",
+        "n": "the disc's turns a second",
+        "f_N": "tone of the ring of N holes",
+        "A_k": "strength of the k-th line, as a share of the puff fully open",
+        "k": "number of the line: 1 the fundamental, 2 the first overtone …",
+        "a": "hole's width, as a share of the spacing between two holes",
+        "b": "nozzle's width, likewise",
+        "f_k": "frequency of the k-th line",
+        "A_m": "strength of the m-th line of Seebeck's ring",
+        "m": "number of the line, in halves of the frequency",
+        "G": "spectrum of a single puff: max(a, b) · sinc(πνa) · sinc(πνb), ν in cycles per spacing",
+        "eps": "every second gap shorter by this share of the spacing, the next longer",
+        "f_m": "frequency of the m-th line",
+        "q": "number of the tone in semitones, counted from C0; A4 is 69",
+        "c": "how far from the nearest note",
+        "rpm_unit": "rpm"
+      },
+      "computed": {
+        "system": "The page needs no time loop: tone, lines and names are closed forms, computed in your browser with the same formulas as in the page's engine. The lines are the Fourier series of how far the nozzle stands open: a trapezoid for each hole.",
+        "note": "A tone's name: q counts the semitones from C0, A4 at 440 Hz being 69. The nearest whole number gives the note, the rest in hundredths the cents. 264 Hz is C4 and 15.6 cents higher, 330 Hz E4 and 2.0 cents higher.",
+        "sound": "The sound: a sine for each line, as strong as its share of the strongest, a ring's first eight lines, sixteen of Seebeck's ring. The speaker plays them from 20 to 4000 Hz.",
+        "drawing": "The drawing turns 40 times slower than the disc: otherwise several holes would pass the nozzle in each frame, and the eye would see only a blur. The nozzle lights up as far as it stands open.",
+        "left_out": "Left out: the round shapes of hole and nozzle, which open and close more gently than straight edges; how a puff becomes sound in the room, the room itself and how loud the ear hears each line; how much air a puff carries; the disc speeding up and slowing down."
+      },
+      "sweet": {
+        "trick": "The trick: a tone here is a count, puffs a second. Turn the disc faster and all four counts grow by the same factor, so their ratios stay 24 : 30 : 36 : 48. The ear hears ratios as intervals: the chord stays a major chord, only higher.",
+        "numbers": "At 5 turns a second the chord sounds at 120, 150, 180 and 240 Hz, at 22 at 528, 660, 792 and 1056 Hz, an octave above the chord at 11: each time 4 : 5 : 6 : 8.",
+        "sources": "August Seebeck in Dresden set 12 to 120 holes in discs of cardboard in 1841, turned them 6 to 12 times a second and blew at them through a glass tube. The siren had its name from Charles Cagniard de la Tour, who built an improved one in 1819."
+      },
+      "trick": {
+        "turns": "Turns a second, logarithmic",
+        "caption": "The four rings' tones over the speed, both axes logarithmic: four parallel straight lines. Their distance is the interval, the same at every speed."
+      }
+    },
+    "checks": {
+      "cases": {
+        "siren": {
+          "ports": {
+            "title": "The E 57: 420 Hz",
+            "setting": "The ring of 36 holes at 700 turns a minute: four times as many holes as the E 57 has ports, a quarter of its speed.",
+            "reads": "A siren's pitch in hertz is its turns a second times its number of ports. The E 57 siren with 9 ports wails at 420 Hz at 2800 turns a minute.",
+            "why": "Checks the basic formula on a real siren: 9 × 2800/60 = 420 Hz. The page's ring of 36 holes hits the same tone at 700 turns a minute – only the puffs a second count."
+          },
+          "tone": {
+            "title": "The page's tone: 264 Hz",
+            "setting": "The ring of 24 holes at 11 turns a second, the page's start.",
+            "reads": "A siren's pitch is the frequency of the puffs of air through the openings of a rotating disc. Seebeck's discs usually turned 6 to 12 times a second, blown at through a glass tube a little narrower than the holes.",
+            "why": "By hand: 24 holes times 11 turns are 264 puffs a second, a tone of 264 Hz."
+          },
+          "chord": {
+            "title": "The major third: 5 : 4",
+            "setting": "All four rings at once, at 22 turns a second, twice the start's speed.",
+            "reads": "In just intonation a major chord is tuned to the ratio 4 : 5 : 6. A siren disc with rings of 24, 27, 30, 32, 36, 40, 45 and 48 holes plays a major scale: divided by 24, 1, 9/8, 5/4, 4/3, 3/2, 5/3, 15/8, 2.",
+            "why": "Checks that the interval does not depend on the speed: at 22 turns too, the ring of 30 holes sounds exactly 5/4 as high as the ring of 24, 660 Hz against 528 Hz."
+          },
+          "pulse": {
+            "title": "A narrow nozzle: rectangular puffs",
+            "setting": "The ring of 24 holes, the holes a fifth of the spacing wide, the nozzle narrower than anything.",
+            "reads": "A rectangular pulse wave of duty cycle d and height A has the Fourier series A·d + (2A/π) · Σ (1/n) · sin(πnd) · cos(nωt).",
+            "why": "Checks the lines: with a nozzle narrower than anything each puff is a rectangle with d = 0.2, and the third line has (2/π) · sin(0.6π)/3 = 0.2018."
+          },
+          "triangle": {
+            "title": "Half as wide: triangular puffs",
+            "setting": "The ring of 24 holes, hole and nozzle each half the spacing wide.",
+            "reads": "A mechanical siren's sound is a triangle wave: the openings widen and close steadily, and the sound has harmonics at the odd multiples of the fundamental. A triangle wave has only odd harmonics; their amplitudes fall with the square of their number.",
+            "why": "Checks the puff's shape: hole and nozzle each half as wide open the nozzle in triangles with no pause between them. The second line is missing, the third has 1/9 of the first's strength."
+          },
+          "seebeck": {
+            "title": "Seebeck's ring: the lower tone's line is weak",
+            "setting": "Seebeck's ring of 18 holes, every second gap 10 % shorter and the next 10 % longer, as his 9° and 11°; the page's hole and nozzle.",
+            "reads": "Seebeck set four rings on one disc: 18 holes every 20°, 36 every 10°, 36 alternately 9½° and 10½° apart and 36 alternately 9° and 11°. The last two gave both tones at once, an octave apart. On the ring of 9° and 11° he took the lower to be a little stronger than the higher; his holes were about 2° across.",
+            "why": "Checks the lines of a pattern that repeats only after two holes: the lower tone's line has only 17.5 % of the higher tone's strength – and yet Seebeck heard the lower one a little stronger.",
+            "step": "The page computes the lines from a single puff's spectrum and the factor |cos(πm(1 − ε)/2)| for a pattern's two holes. The case computes them without either: it lays the puffs as trapezoids on the pattern's two spacings and sums their Fourier coefficients over 100,000 points. Seebeck gives what he heard, not the lines."
+          }
+        }
+      },
+      "symbols": {
+        "siren_f": "frequency of the tone, puffs a second",
+        "siren_N": "number of holes in the ring, for the E 57 its ports",
+        "siren_n": "turns a second",
+        "siren_f30": "tone of the ring of 30 holes",
+        "siren_f24": "tone of the ring of 24 holes",
+        "siren_An": "strength of the n-th line, as a share of the puff fully open",
+        "siren_line": "number of the line: 1 the fundamental, 2 the first overtone …",
+        "siren_d": "duty cycle: a puff's share of the time, here the hole's width",
+        "siren_Am": "strength of the m-th line of Seebeck's ring",
+        "siren_m": "number of the line, in halves of the higher tone's frequency",
+        "siren_g": "how far the nozzle stands open, x spacings after the pattern's first hole",
+        "siren_x": "the disc's travel past the nozzle, in spacings between two holes"
+      }
+    }
+  }
+}

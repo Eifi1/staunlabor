@@ -10,6 +10,7 @@ import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
 import { EscapementComputed, EscapementModel, EscapementTrick } from "./escapement-sections";
 import { SceneView, SwingChart, type Turn } from "./escapement-views";
+import { CHECKS } from "./checks/escapement";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RestartButton, RunPauseButton, SpeedToggle } from "./play-controls";
@@ -104,6 +105,7 @@ export function EscapementPage() {
   return (
     <ExhibitFrame
       exhibit="escapement"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.escapement.at.movement")}</p>

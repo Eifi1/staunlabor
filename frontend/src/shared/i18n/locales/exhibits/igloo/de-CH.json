@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "igloo": {
+      "at": {
+        "house": "Inuit in der zentralen Arktis Kanadas bauten für den Winter Häuser aus Schnee: Blöcke aus hart gewehtem Schnee, zu einer Kuppel gesetzt. Geheizt wurde mit einer Lampe, in der Robbenfett brannte. Wie kann es in einem Haus aus Schnee warm sein, ohne dass es schmilzt?",
+        "page": "Hier steht ein solches Haus aufgeschnitten vor Ihnen, draussen sind es −40 °C. Sie bestimmen, wer darin sitzt, wie stark die Lampe brennt und wie dick die Wand ist."
+      },
+      "view_scene": "Ein aufgeschnittenes Schneehaus: Menschen und eine Lampe unter der Kuppel, eine Schneewand, die nach aussen kälter wird, rechts der vertiefte Eingang",
+      "view_chart": "Temperatur im Raum und an der Innenseite der Wand, je nach Dicke der Wand",
+      "play": {
+        "title": "Das Schneehaus heizen",
+        "hint": "Löschen Sie zuerst die Lampe. Machen Sie dann das grosse Feuer und sehen Sie der Wand beim Schmelzen zu. Versuchen Sie es auch mit einer sehr dicken Wand: Wird es drinnen wärmer?",
+        "lamp_off": "Lampe aus",
+        "big_fire": "Grosses Feuer",
+        "lamp": "Wärme der Lampe",
+        "lamp_hint": "600 W entsprechen 1.3 kg Robbenfett am Tag. Das grosse Feuer gibt 1500 W.",
+        "people": "Menschen im Haus",
+        "wall": "Dicke der Wand",
+        "outside": "Luft draussen",
+        "density": "Dichte des Schnees",
+        "density_hint": "Je dichter der Schnee, desto weniger Luft steckt darin. Markiert sind hart gewehter Schnee mit 400 kg/m³ und blankes Eis mit 917 kg/m³.",
+        "floor": "Durchmesser innen",
+        "caption": "Schnitt durch das Haus. Blau ist kälter als null Grad, orange wärmer, je kräftiger, desto weiter davon weg. Gestrichelt ist, wo die Wand vor dem Schmelzen begann. Der Eingang liegt tiefer als der Boden, und oben ist ein Luftloch; beide sind nur gezeichnet, nicht gerechnet.",
+        "heat_tile": "Wärme von Menschen und Lampe",
+        "heat_note": "die Lampe verbrennt {{fat}} kg Robbenfett am Tag",
+        "loss_tile": "Verlust durch die Wand",
+        "loss_note": "für jedes Grad Unterschied",
+        "holds_tile": "Dickste Wand, die hält",
+        "holds_note": "eine dickere schmilzt innen",
+        "holds_all": "Bei dieser Wärme bleibt jede Wand gefroren",
+        "melt_tile": "Schmilzt am Tag",
+        "melt_note": "so schnell wie gerade jetzt",
+        "status": {
+          "nobody": "Niemand heizt: In diesem Modell ist es drinnen so kalt wie draussen.",
+          "cold": "Drinnen sind es {{air}} °C. Das sind {{warmer}} Grad mehr als draussen, aber immer noch Frost. Die Wand bleibt gefroren.",
+          "warm": "Drinnen sind es {{air}} °C, {{warmer}} Grad mehr als draussen. Die Wand bleibt gefroren.",
+          "melting": "Die Wand schmilzt: Ihre Innenseite steht bei 0 °C, der Raum bei {{air}} °C. Wärmer wird er mit dieser Heizung nicht.",
+          "settled": "Von der Wand sind noch {{left}} cm da. Nun geht so viel Wärme hinaus, wie hereinkommt, und im Modell schmilzt kaum noch etwas."
+        }
+      },
+      "scene": {
+        "outside": "draussen {{value}} °C",
+        "wall": "Wand innen {{value}} °C",
+        "left": "Wand {{value}} cm",
+        "day": "Tag {{value}}"
+      },
+      "chart": {
+        "air": "Luft im Raum",
+        "wall": "Innenseite der Wand",
+        "across": "Dicke der Wand in cm",
+        "caption": "So warm wird es mit Ihrer Heizung bei verschieden dicken Wänden. Die Punkte sind Ihr Haus. Rechts von der gepunkteten Linie schmilzt die Wand: Ihre Innenseite bleibt bei 0 °C, und auch der Raum wird nicht mehr wärmer."
+      },
+      "sweet": {
+        "trick": "Der Kniff: Schnee kann nicht wärmer werden als 0 °C. Darum hilft eine dickere Wand nur, bis ihre Innenseite diese Grenze erreicht. Danach fliesst jede Wärme, die zu viel ist, ins Schmelzen und nicht in den Raum.",
+        "numbers": "In Zahlen, bei −40 °C draussen, zwei Menschen und einer Lampe von 600 W: Hinter 10 cm Schnee sind es im Modell −6.1 °C, hinter 15 cm 4.5 °C. Hinter 20 cm sind es 8.2 °C, und hinter 60 cm sind es immer noch 8.2 °C.",
+        "stop": "Und warum schmilzt das Haus nicht ganz? Eine dünnere Wand lässt mehr Wärme hinaus. Mit dem grossen Feuer schrumpft die 15 cm dicke Wand im Modell in einer Woche auf 7.4 cm. Dann entweicht alles, was Menschen und Lampe liefern, und das Schmelzen hört auf."
+      },
+      "model": {
+        "air": "Schnee macht keine Wärme. Er lässt sie nur langsam hinaus. Hart gewehter Schnee von 400 kg/m³ besteht zu 56 % aus Luft, und die Eiskörner halten sie fest. Ruhende Luft leitet Wärme schlecht.",
+        "conductivity": "So gut leitet Schnee die Wärme, je nach Dichte. Die Formel ist an 488 Messungen angepasst; einzelne Proben weichen um 0.1 davon ab. Für 400 kg/m³ gibt sie 0.25, für Eis etwa achtmal so viel. Ein gleich gebautes Haus aus blankem Eis verlöre dreimal so viel Wärme: Bei −40 °C draussen wären es drinnen etwa −25 °C.",
+        "balance": "Im Haus wird es so lange wärmer, bis durch die Wand gleich viel Wärme hinausgeht, wie Menschen und Lampe abgeben.",
+        "flow": "Der Wärmestrom ist der Unterschied der Temperaturen, geteilt durch alles, was ihn bremst: die Luft innen an der Wand, den Schnee und die Luft aussen an der Wand. Der Schnee bremst am meisten.",
+        "people": "Ein Mensch gibt hier 145 W ab, so viel, wie er bei 3000 kcal am Tag umsetzt. Zwei Menschen allein machen das Haus nur 14.5 Grad wärmer als draussen: Bei −40 °C bleiben etwa −25 °C. Über null kommt der Raum im Modell erst mit der Lampe. In einem Versuch mit zwei Schneehäusern in Resolute im Norden Kanadas schätzten die Forscher den Beitrag eines Menschen auf 8 bis 14 % der nötigen Wärme.",
+        "melting": "Kommt mehr Wärme herein, als bei 0 °C an der Innenseite hinausgeht, so bleibt die Innenseite bei 0 °C, und der Rest schmilzt Schnee.",
+        "most": "So warm wird der Raum dann höchstens. Die Dicke der Wand kommt in der Formel nicht mehr vor.",
+        "glaze": "In Wirklichkeit tropft das Wasser nicht einfach weg. Es zieht in den Schnee ein und gefriert dort zu Eis. Das macht die Wand fester, aber sie dämmt schlechter. Deshalb hängte man auch Felle auf: Zwischen Fell und Wand bleibt es kälter. Berichten zufolge stieg die Temperatur im Raum damit von 1 bis 3 °C auf 10 bis 20 °C.",
+        "entrance": "Warme Luft steigt, kalte sinkt. Darum liegt der Eingang tiefer als der Boden, und geschlafen wird auf einer erhöhten Fläche. Das Modell kennt nur eine einzige Raumtemperatur. Gemessen wurden grosse Unterschiede: im ersten Haus der Tabelle 54 Grad zwischen Eingang und Dach.",
+        "vent": "Eine Flamme braucht frische Luft und kann giftiges Kohlenmonoxid abgeben. Das Handbuch des Antarktisprogramms der USA verlangt darum ein Luftloch vom Durchmesser eines Tennisballs in der Decke, bevor in einem Schneeunterstand ein Kocher brennt. Forscher nannten 1959 die Gefahr einer Vergiftung in schlecht gelüfteten Schneehäusern ernst, besonders wenn die Wände innen vereist sind. Die Häuser in Resolute hatten ein Loch von 8 cm.",
+        "thermos": "Noch besser als Luft hält fast nichts die Wärme zurück:",
+        "cellar": "Auch der Boden hält Wärme lange fest:"
+      },
+      "measured": {
+        "caption": "Gemessen in vier bewohnten Schneehäusern, 1928 und 1944 veröffentlicht. Ein Strich heisst: nicht gemessen.",
+        "house": "Haus",
+        "outside": "draussen",
+        "door": "Eingang",
+        "platform": "Schlafplatz",
+        "middle": "Raummitte",
+        "roof": "unter dem Dach",
+        "stefansson": "mit Heizung",
+        "bare": "ohne Felle",
+        "rooms": "mehrere Räume, vier Lampen",
+        "skins": "klein, mit Fellen, zwei Lampen"
+      },
+      "computed": {
+        "shell": "Das bremst der Schnee. Das Haus ist als halbe Kugel gerechnet, und seine Wand wird nach aussen grösser. Darum bringt jeder weitere Zentimeter etwas weniger als der vorige.",
+        "films": "Die Luft an der Wand bremst auch ein wenig. Gerechnet ist mit Werten für gewöhnliche Hauswände: 0.13 m²·K/W innen und 0.04 m²·K/W aussen, jeweils geteilt durch die Fläche.",
+        "melt": "So schnell wird die Wand dünner. Was zu viel ist, schmilzt Schnee, und um 1 kg zu schmelzen, braucht es 334 kJ. Je näher die Wand der Dicke kommt, die hält, desto langsamer geht es, wie bei einer Tasse Tee, die abkühlt. Angenommen ist, dass das Wasser verschwindet und der Raum gleich gross bleibt.",
+        "real": "Mit der Wirklichkeit verglichen: Aus den Messungen in Resolute ergeben sich für das kleinere Haus rund 30 W für jedes Grad Unterschied, das Modell kommt auf 23 W. Echte Schneehäuser brauchen also mehr Heizung, als hier steht, dieses rund ein Drittel mehr. Mit so viel mehr Verlust bliebe auch der Raum vom Anfang unter null.",
+        "left_out": "Weggelassen sind das Luftloch, die Tür und undichte Fugen, der Wind und die Schichtung der Luft. Auch der Boden fehlt: Er hielt ein leeres Schneehaus in Resolute 5 Grad wärmer als die Luft draussen. Und das Modell weiss nicht, ob eine so dünne Wand noch steht.",
+        "myth": "Oft liest man, allein die Körperwärme heize ein Iglu auf bis zu 16 °C, bei −45 °C draussen. Die Zahl stammt aus einer Studienarbeit von 2003. Dort waren es aber draussen −12 °C, und die Haut eines unbekleideten Menschen wurde fest auf 37 °C gehalten."
+      },
+      "symbols": {
+        "k": "Wärmeleitfähigkeit des Schnees",
+        "rho": "Dichte des Schnees",
+        "Q": "Wärme von Menschen und Lampe in jeder Sekunde",
+        "Ti": "Temperatur der Luft im Raum",
+        "Ta": "Temperatur der Luft draussen",
+        "Ria": "Widerstand der Luft an der Wand, innen und aussen",
+        "Ri": "Widerstand der Luft innen an der Wand",
+        "Rs": "Widerstand des Schnees",
+        "Tmax": "höchste Temperatur des Raums, wenn die Wand schmilzt",
+        "r1": "Radius innen",
+        "r2": "Radius aussen",
+        "d": "Dicke der Wand",
+        "t": "Zeit",
+        "Q0": "Wärme, die bei 0 °C an der Innenseite durch die Wand geht",
+        "rho_kg": "Dichte des Schnees",
+        "L": "Schmelzwärme von Eis",
+        "A": "Fläche der Wand innen"
+      }
+    },
+    "checks": {
+      "cases": {
+        "igloo": {
+          "snow": {
+            "title": "Hart gewehter Schnee leitet mit 0.25 W/(m·K)",
+            "setting": "Schnee von 400 kg/m³.",
+            "reads": "Die Formel aus 488 Messungen gibt die Wärmeleitfähigkeit aus der Dichte.",
+            "why": "Prüft, wie gut die Wand dämmt. Alle Temperaturen der Seite hängen daran.",
+            "step": "0.138 − 1.01 · 0.4 + 3.233 · 0.16 = 0.2513."
+          },
+          "ice": {
+            "title": "Blankes Eis: 2.2 W/(m·K)",
+            "setting": "Eine Wand aus Eis, 917 kg/m³.",
+            "reads": "Die Autoren der Formel nennen für Eis etwa 2.2 W/(m·K) und schreiben, die Formel komme dem Wert nahe.",
+            "why": "Prüft das Ende des Reglers. Die Formel ist für Schnee gemacht und gibt für Eis 1.93, also 12 % weniger."
+          },
+          "resolute": {
+            "title": "Das Haus in Resolute: 30 W für jedes Grad",
+            "setting": "3.05 m Durchmesser, 14.7 cm Schnee von 416 kg/m³, draussen −30 °C.",
+            "reads": "Aus den Messungen in Resolute ergaben sich 2.24 W durch jeden Quadratmeter Wand und für jedes Grad Unterschied; das kleinere Haus hatte 13.41 m² Wand.",
+            "why": "Prüft das Modell an einem echten Haus. Es verliert weniger als das echte, denn es kennt weder Fugen noch feuchten Schnee, und auch die Leitfähigkeit von Schnee gleicher Dichte schwankt stark. In diesem Haus hingen zudem einen Teil der Zeit Felle vor der Wand.",
+            "step": "2.24 · 13.41 = 30.0 W für jedes Grad."
+          },
+          "alone": {
+            "title": "Zwei Menschen allein: 14.5 Grad wärmer",
+            "setting": "Keine Lampe, 15 cm Schnee, 3 m Durchmesser, draussen −40 °C.",
+            "reads": "Ein Mensch setzt 3000 kcal am Tag um. Die Quellen geben auch, wie stark Schnee und Luft an der Wand die Wärme bremsen.",
+            "why": "Prüft die ganze Rechnung von der Wärme bis zur Temperatur im Raum.",
+            "step": "Zwei Menschen geben 291 W. Der Schnee bremst mit 38.4 Tausendsteln K/W, die Luft innen mit 9.2 und die Luft aussen mit 2.3, zusammen 49.9. 291 · 0.0499 = 14.5 Grad."
+          },
+          "most": {
+            "title": "Höchstens 16.5 °C hinter einer schmelzenden Wand",
+            "setting": "Zwei Menschen, das grosse Feuer von 1500 W, 40 cm Schnee.",
+            "reads": "Für die Luft innen an einer Wand wird mit 0.13 m²·K/W gerechnet.",
+            "why": "Prüft die Obergrenze: Sie hängt nur von der Wärme und der Fläche ab, nicht von der Dicke.",
+            "step": "Menschen und Feuer geben 1791 W, die Wand hat innen 14.14 m². 0.13 · 1791 / 14.14 = 16.5 °C über der Wand, und die steht bei 0 °C."
+          },
+          "holds": {
+            "title": "Die dickste Wand, die hält: 16.8 cm",
+            "setting": "Zwei Menschen, eine Lampe von 600 W, draussen −40 °C.",
+            "reads": "Dieselben Quellen wie bei den zwei Menschen allein.",
+            "why": "Prüft, wo das Schmelzen aufhört. Die Seite sucht die Dicke schrittweise, hier ist die Gleichung aufgelöst.",
+            "step": "Bei 0 °C innen müssen 891 W durch 40 Grad Unterschied hinaus. Schnee und Luft aussen dürfen also zusammen nur mit 44.9 Tausendsteln K/W bremsen. Das tut eine Wand von 16.8 cm."
+          }
+        }
+      },
+      "symbols": {
+        "igloo_k": "Wärmeleitfähigkeit",
+        "igloo_rho": "Dichte des Schnees",
+        "igloo_G": "Wärmeverlust für jedes Grad Unterschied",
+        "igloo_q": "Wärmeverlust für jeden Quadratmeter und jedes Grad",
+        "igloo_A": "Fläche der Wand innen",
+        "igloo_DT": "wie viel wärmer es drinnen ist",
+        "igloo_Q": "Wärme von Menschen und Lampe",
+        "igloo_Ri": "Widerstand der Luft innen",
+        "igloo_Rs": "Widerstand des Schnees",
+        "igloo_Ra": "Widerstand der Luft aussen",
+        "igloo_T": "Temperatur im Raum",
+        "igloo_d": "Dicke der Wand",
+        "igloo_Ta": "Temperatur draussen"
+      }
+    }
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "experiments": {
+    "tuningfork": {
+      "at": {
+        "fork": "Un grand diapason en acier, aux branches d’un demi-mètre de long et de quatre centimètres d’épaisseur, se tient sur sa tige. Il vibre environ 130 fois par seconde.",
+        "strike": "Frappé avec un maillet dur, il sonne métallique : à la fondamentale s’ajoutent des harmoniques aigus qui ne s’accordent pas avec elle. Ils s’éteignent vite, et il reste un son pur.",
+        "turn": "Qui tourne le diapason sonore autour de sa tige près de l’oreille l’entend fort dans certaines directions et presque pas dans d’autres."
+      },
+      "view_fork": "Le diapason de côté, avec la flexion de chaque mode",
+      "view_field": "Le diapason vu d’en haut, avec son champ sonore",
+      "view_spectrum": "Les trois sons à l’oreille",
+      "view_trick": "Comment les trois sons s’éteignent après un coup dur",
+      "play": {
+        "title": "Le diapason à l’oreille",
+        "hint": "Touchez une branche pour la frapper à cet endroit, ou choisissez un maillet. Puis tournez le diapason face à l’oreille et cherchez les directions silencieuses.",
+        "mallet": "Maillet",
+        "mallets": {
+          "soft": "Caoutchouc (doux)",
+          "hard": "Métal (dur)"
+        },
+        "strike": "Frapper",
+        "quiet": "Vers la direction la plus silencieuse",
+        "at": "Point de frappe, part de la branche depuis la fourche",
+        "at_hint": "La page commence à la pointe. Le repère à 78,3 % est le nœud du son métallique : frappé là, il manque.",
+        "length": "Longueur des branches",
+        "length_hint": "La page commence à 50 cm, 4 cm d’épaisseur : 130,0 Hz. Deux fois plus long sonne quatre fois plus grave ; 128 Hz demandent 50,4 cm.",
+        "distance": "Distance de l’oreille",
+        "distance_hint": "Mesurée depuis le milieu entre les branches. Les repères : 5 cm, tout près de l’oreille, et 70 cm, une longueur de bras.",
+        "turn": "Rotation du diapason face à l’oreille",
+        "turn_hint": "0° : l’oreille est sur la ligne passant par les deux branches ; 90° : en travers. Le repère à 45° est exactement entre les deux.",
+        "fundamental": "Fondamentale",
+        "clang": "Son métallique",
+        "times": "{{ratio}} fois la fondamentale",
+        "decay": "Temps de décroissance, fondamentale",
+        "decay_clang": "Temps de décroissance, son métallique",
+        "pure": "Pur après",
+        "kr": "k·r de la fondamentale",
+        "at_ear": "Fondamentale à l’oreille",
+        "quietest": "Direction la plus silencieuse",
+        "caption": "À gauche, le diapason de côté, à l’échelle : sur chaque branche la flexion de chaque mode, aussi large qu’il vibre maintenant, très exagérée (la fondamentale en gras) ; cercles : les nœuds du son métallique et du troisième mode. À droite, le diapason vu d’en haut, l’oreille à droite : l’intensité de la fondamentale (surface) et du son métallique (tirets) dans chaque direction à la distance de l’oreille, rapportée à la direction des branches ; le point : la fondamentale à l’oreille.",
+        "sound_hint": "Joue les trois sons aussi fort qu’ils sont maintenant à l’oreille ; un son au-dessus de 4 kHz reste muet.",
+        "status": {
+          "ringing": "{{t}} s après le coup : le son métallique {{clang}} dB, le troisième mode {{third}} dB par rapport à la fondamentale. Pur dès {{pure}} s.",
+          "pure": "{{t}} s après le coup : pur. On n’entend plus que la fondamentale, {{hz}} Hz ; les harmoniques sont plus de 40 dB en dessous.",
+          "ear": "L’oreille à {{r}}, le diapason tourné de {{turn}}° : la fondamentale {{db}} dB par rapport à la direction des branches."
+        }
+      },
+      "spectrum": {
+        "axis_db": "dB",
+        "caption": "Chaque barre aussi haute que le mode sonne maintenant à l’oreille, par rapport à la fondamentale au moment du coup dans la direction des branches ; dessous, sa fréquence en Hz. En tirets : 40 dB sous la fondamentale. Quand les deux harmoniques sont en dessous, le son compte comme pur."
+      },
+      "trick": {
+        "axis_db": "dB",
+        "pure": "pur après {{s}} s",
+        "caption": "Frappé fort à la pointe et entendu à 5 cm dans la direction des branches : l’intensité de chaque mode durant les trois premières secondes. En décibels, chacun tombe en ligne droite, d’autant plus raide qu’il vibre haut. En tirets : à partir d’ici les deux harmoniques sont plus de 40 dB sous la fondamentale."
+      },
+      "model": {
+        "intro": "Le diapason de la page est en acier (200 GPa, 7900 kg/m³), ses branches mesurent 50 cm de long et 4 cm d’épaisseur. Chaque branche est une poutre, encastrée à la fourche et libre à la pointe ; dans les modes qu’on entend, les deux branches bougent toujours l’une contre l’autre.",
+        "beam": "L’équation des poutres d’Euler et Bernoulli : la rigidité en flexion ramène la branche, sa masse la maintient en mouvement. À la fourche elle n’a ni déplacement ni pente ; à la pointe, ni moment fléchissant ni effort tranchant.",
+        "tones": "Seules certaines valeurs β_n·L permettent à une vibration de remplir les quatre conditions, et chacune vibre à sa propre fréquence. Pour une branche rectangulaire d’épaisseur b dans le sens de la vibration, I/A = b²/12.",
+        "roots": "Les premières solutions sont β₁L = 1,8751, β₂L = 4,6941 et β₃L = 7,8548. Les harmoniques se trouvent donc à 6,267 et 17,547 fois la fondamentale, pas au double et au triple comme sur une corde ; la vieille règle 25/4 = 6¼ est 0,27 % en dessous. Sur le diapason de la page, cela donne 130,0 Hz, 815,0 Hz et 2282 Hz. Des branches deux fois plus longues sonnent quatre fois plus grave ; 128 Hz demandent 50,4 cm.",
+        "shape": "La flexion de chaque mode le long de la branche, ξ de la fourche à la pointe. Son carré vaut 1 en moyenne sur la branche ; sa pointe vibre de ±2.",
+        "nodes": "Le deuxième mode, le son métallique, a un nœud à 0,783 de la branche, 0,217 avant la pointe ; le troisième en a deux, à 0,504 et 0,868.",
+        "strike_intro": "Un coup pousse la branche en un point ξ₀. Chaque mode en reçoit autant qu’il se déplace lui-même à cet endroit, fois la part de l’impulsion à sa fréquence. La force du maillet monte et descend comme une demi-onde sinusoïdale de durée T (supposé : 0,05 ms pour le métal, 2 ms pour le caoutchouc).",
+        "strike": "L’énergie de chaque mode après le coup. S est le module de la transformée de Fourier de la demi-sinusoïde divisé par son impulsion (dérivé). Un coup bref donne S presque 1 à chaque mode ; un coup long manque les aigus.",
+        "decay_intro": "Frappé fort à la pointe, chaque mode reçoit presque la même énergie. Frappé doucement, le son métallique reste 27,1 dB et le troisième mode 51,7 dB sous la fondamentale. Frappé sur le nœud, le son métallique manque ; frappé au milieu de la branche, il reçoit 6,4 dB de plus que la fondamentale.",
+        "decay": "Chaque mode perd à chaque aller-retour la même part de son énergie ; le facteur de qualité Q dit combien peu. Les diapasons ont un facteur de qualité d’environ 1000 ; que tous leurs modes aient le même est supposé. Pendant le temps τ l’amplitude tombe à 1/e : 2,45 s pour la fondamentale, 0,39 s pour le son métallique, 0,14 s pour le troisième mode. Chaque seconde, ils perdent 3,5, 22,2 et 62,3 dB.",
+        "field_intro": "Dans sa fondamentale, le diapason est un quadripôle linéaire : chaque branche pousse l’air devant elle comme un dipôle, et les deux dipôles vibrent l’un contre l’autre sur la même ligne (Russell 2000).",
+        "field": "La pression acoustique à la distance r et sous l’angle θ par rapport à la ligne passant par les deux branches, sous la forme de Russell. La page la divise par sa valeur dans la direction des branches. Que chaque harmonique, dont les branches vibrent aussi l’une contre l’autre, rayonne de même avec son propre k est dérivé.",
+        "limits": "Près du diapason (k·r petit), la pression varie comme 3cos²θ − 1 : elle s’annule à 54,7° et vaut, en travers des branches, la moitié de sa valeur dans leur direction, 6,0 dB de moins. Loin (k·r grand), elle varie comme cos²θ : silence en travers des branches. L’explication souvent lue avec 45° vaut pour un quadripôle latéral, pas pour le diapason.",
+        "quiet": "La direction la plus silencieuse, dérivée : avec u = 1 − 3cos²θ, le crochet de Russell multiplié par r² vaut u·(g + i·kr) − h ; son module est minimal en u*. Pour tout k·r, u* est entre −2 et 1.",
+        "numbers": "Le diapason de la page, l’oreille à 5 cm : k·r = 0,119, silence à 54,6°, là 71 dB de moins que dans la direction des branches. À 70 cm, une longueur de bras, k·r = 1,67, la direction la plus silencieuse à 54,2° et 11,4 dB de moins, en travers 4,9 dB de moins : pour ce diapason grave, une longueur de bras reste proche. À 2 m, k·r = 4,76, elle est à 73,4° et 14,2 dB plus bas ; plus on s’éloigne, plus elle se rapproche de 90°."
+      },
+      "computed": {
+        "system": "La page n’a pas besoin de boucle temporelle : la flexion de la branche est une somme de ses formes propres, chacune un oscillateur amorti que le coup met en mouvement.",
+        "modal": "Chaque forme propre obéit à sa propre équation d’oscillation du second ordre, amortie par le facteur de qualité Q et entraînée par la force du maillet au point de frappe. Comme le carré de chaque forme vaut 1 en moyenne sur la branche, seule sa valeur en ξ₀ figure à droite.",
+        "solved": "Les formes sont les fonctions propres de l’équation des poutres, leurs valeurs propres les racines β_n·L. La page les cherche par pas de 0,25 par un changement de signe de cos x + 1/cosh x, puis divise l’intervalle par deux jusqu’à ce qu’il ne puisse plus l’être ; les nœuds des formes de même, par pas de 0,01 de la branche. Après le coup, chaque forme vibre à sa fréquence et s’éteint comme e^(−t/τ), sous forme fermée.",
+        "drawing": "Tout est calculé dans votre navigateur, avec les mêmes formules que le moteur de la page. Les flexions sur les branches sont très exagérées. Le son joue chaque mode comme une sinusoïde, aussi fort qu’il est maintenant à l’oreille ; le volume est réglé de même à toute distance, pour que seules la direction et la décroissance comptent.",
+        "left_out": "Omis : comment chaque mode cède son énergie à l’air et comment l’oreille la pondère (la page montre l’énergie, et le son la joue telle quelle) ; la souplesse de la fourche et de la tige, et la main ; les modes au-dessus du troisième, ceux transversaux au plan du diapason et ceux où les deux branches vibrent dans le même sens ; des amplitudes si grandes que les branches se raidissent, et l’octave que donne la tige posée sur une table ; la taille du diapason dans le champ sonore, calculé comme un point, alors que sur un grand diapason les branches ne sont plus proches l’une de l’autre pour les harmoniques ; et l’air entre les branches, où une tête pourrait se trouver."
+      },
+      "sweet": {
+        "trick": "L’astuce : chaque mode perd à chaque aller-retour la même part de son énergie. Un harmonique qui va et vient 6,27 fois plus souvent perd donc son énergie 6,27 fois plus vite. En décibels, tous tombent en ligne droite, les aigus en pente raide ; reste la fondamentale.",
+        "numbers": "Frappés fort à la pointe, les trois commencent presque aussi forts. Après une seconde, la fondamentale a perdu 3,5 dB, le son métallique 22,2 dB, le troisième mode 62,3 dB. Après 2,14 s, les deux harmoniques sont plus de 40 dB sous la fondamentale : le son est pur. Frappé doucement, dès 0,69 s."
+      },
+      "symbols": {
+        "E": "module d’Young de l’acier",
+        "I": "moment quadratique de la branche",
+        "w": "déplacement de la branche",
+        "x": "position le long de la branche, depuis la fourche",
+        "mu": "masse linéique de la branche, ρ fois sa section",
+        "t": "temps",
+        "L": "longueur de la branche",
+        "betaL": "n-ième solution de la condition, sans unité",
+        "fn": "fréquence du n-ième mode",
+        "b": "épaisseur de la branche dans le sens de la vibration",
+        "rho": "masse volumique de l’acier",
+        "phi": "forme du n-ième mode",
+        "xi": "position le long de la branche en part de sa longueur",
+        "sigma": "nombre qui laisse la pointe libre",
+        "En": "énergie du n-ième mode après le coup",
+        "xi0": "point de frappe en part de la branche depuis la fourche",
+        "S": "part de l’impulsion à la fréquence f",
+        "f": "fréquence",
+        "T": "durée du contact du maillet",
+        "an": "amplitude du n-ième mode",
+        "tau": "temps pendant lequel l’amplitude tombe à 1/e",
+        "Q": "facteur de qualité",
+        "omega": "pulsation du n-ième mode, 2π·f_n",
+        "p": "pression acoustique",
+        "Aq": "intensité de la source",
+        "r": "distance au milieu entre les branches",
+        "theta": "angle par rapport à la ligne passant par les deux branches",
+        "k": "nombre d’onde",
+        "i": "unité imaginaire",
+        "c": "vitesse du son, 343 m/s",
+        "thetaq": "direction la plus silencieuse, entre 0° et 90°",
+        "uq": "valeur de 1 − 3cos²θ où la pression est minimale",
+        "gh": "grandeurs auxiliaires tirées de k·r",
+        "q": "amplitude de la n-ième forme dans le temps",
+        "F": "force du maillet"
+      }
+    },
+    "checks": {
+      "cases": {
+        "tuningfork": {
+          "fundamental": {
+            "title": "La fondamentale du diapason : 130,047 Hz",
+            "setting": "Le diapason de la page : acier, branches de 50 cm de long et 4 cm d’épaisseur, frappé fort à la pointe.",
+            "reads": "Selon le modèle de poutre d’Euler–Bernoulli, la fréquence fondamentale d’un diapason est f = α²/(2πL²)·√(EI/(ρA)), α ≈ 1,875 la plus petite solution positive de cos α · cosh α = −1 ; I/A vaut b²/12 pour des branches de section rectangulaire de largeur b dans le sens du mouvement. Les premières racines sont β₁L = 0,596864π, β₂L = 1,49418π … L’acier A36 a un module d’Young de 200 GPa ; la masse volumique de l’acier se situe le plus souvent entre 7750 et 8050 kg/m³.",
+            "why": "Vérifie la fondamentale de la page avec la formule de la source, la racine tabulée et le milieu de la plage de masse volumique, 7900 kg/m³. À la main : (0,596864π)²/(2π · 0,5²) · 0,04 · √(200·10⁹/(12 · 7900)) = 130,047 Hz."
+          },
+          "clang": {
+            "title": "Le son métallique : 6,267 fois la fondamentale",
+            "setting": "Le diapason de la page, frappé fort à la pointe : fondamentale et son métallique presque aussi forts.",
+            "reads": "Les racines sont β₁L = 0,596864π et β₂L = 1,49418π. Russell : le deuxième mode d’une barre libre-libre est à 2,78 fois la fondamentale, celui d’une barre encastrée-libre à 6,26 fois. Rossing, Russell et Brown : les modes symétriques peuvent se modéliser par le mouvement de deux poutres en porte-à-faux.",
+            "why": "Vérifie que le son métallique n’est pas un multiple entier de la fondamentale : les fréquences vont comme les carrés des racines. À la main : (1,49418/0,596864)² = 6,26693 ; Russell tronque à 6,26."
+          },
+          "node": {
+            "title": "Le nœud du son métallique : 0,783 de la branche",
+            "setting": "Frappé fort, exactement sur le nœud du son métallique : le son métallique manque.",
+            "reads": "La forme d’un mode est ŵ_n = A₁[(cosh β_n x − cos β_n x) + (cos β_n L + cosh β_n L)/(sin β_n L + sinh β_n L) · (sin β_n x − sinh β_n x)]. Russell : le deuxième mode a un nœud à environ un quart de la longueur de la branche depuis l’extrémité libre ; un choc à cet endroit excite la fondamentale mais pas le deuxième mode.",
+            "why": "Vérifie où la page dessine le nœud du son métallique et où un coup l’omet : à 0,78344 de la branche depuis la fourche, 0,217 avant la pointe, le « environ un quart » de Russell.",
+            "step": "La forme de la source avec β₂L = 1,49418π est positive au milieu de la branche et négative à la pointe ; entre les deux elle s’annule, trouvée en divisant 60 fois par deux. Aucune source ne donne cet endroit en chiffres ; Russell le donne approximativement."
+          },
+          "decay": {
+            "title": "La vitesse à laquelle la fondamentale s’éteint : 2,448 s",
+            "setting": "Le diapason de la page, frappé fort à la pointe.",
+            "reads": "L’enveloppe de l’oscillation décroît comme e^(−t/τ), avec τ = 2Q/ω_N. Les diapasons ont des facteurs de qualité d’environ 1000. Quand on frappe le diapason, peu d’énergie va dans les harmoniques ; ils s’éteignent aussi d’autant plus vite, laissant une sinusoïde pure à la fondamentale.",
+            "why": "Vérifie que la page prend le temps de l’amplitude, non celui de l’énergie, deux fois plus court. À la main : 2 · 1000/(2π · 130,047 Hz) = 2,4476 s."
+          },
+          "quiet_near": {
+            "title": "Près du diapason : silence vers 54°",
+            "setting": "Branches de 27,63 cm, donc 426 Hz comme le diapason de Russell, l’oreille à 5 cm : k·r = 0,390 ; le diapason tourné de 54°.",
+            "reads": "L’équation (4) de Russell pour la pression d’un quadripôle linéaire, deux dipôles opposés sur une ligne : p(r,θ) = (A/r)[(1 − 3cos²θ)(ik/r − 1/r² + k²/3) − k²/3]. Pour r = 0,05 m d’une source de 426 Hz, k·r = 0,39, les minima ne sont pas à 45°, comme les donnerait un quadripôle latéral ; le premier est à environ 54°.",
+            "why": "Vérifie la direction la plus silencieuse de la page avec le chiffre de Russell : la page trouve 53,81°, Russell donne « environ 54° » ; un demi-degré est admis."
+          },
+          "across": {
+            "title": "En travers des branches : environ 5 dB de moins",
+            "setting": "Comme ci-dessus, le diapason tourné de 90° : l’oreille en travers des branches.",
+            "reads": "Russell : à k·r = 0,39 il y a quatre maxima, deux dans le plan du diapason et deux perpendiculaires ; ceux perpendiculaires au plan, à 90° et 270°, sont environ 5 dB plus faibles que ceux à 0° et 180°.",
+            "why": "Vérifie de combien le diapason est plus silencieux en travers de ses branches que dans leur direction : la page trouve 5,43 dB, Russell donne « environ 5 dB » ; un demi-décibel, 10 %, est admis."
+          }
+        }
+      },
+      "symbols": {
+        "tuningfork_f1": "fondamentale du diapason",
+        "tuningfork_betaL": "solution de cosh βL · cos βL + 1 = 0",
+        "tuningfork_L": "longueur de la branche",
+        "tuningfork_E": "module d’Young",
+        "tuningfork_I": "moment quadratique de la branche",
+        "tuningfork_rho": "masse volumique",
+        "tuningfork_A": "section de la branche",
+        "tuningfork_b": "épaisseur de la branche dans le sens de la vibration",
+        "tuningfork_fn": "fréquence du n-ième mode",
+        "tuningfork_w2": "forme du deuxième mode",
+        "tuningfork_beta2": "nombre d’onde du deuxième mode, β₂L divisé par L",
+        "tuningfork_x": "position le long de la branche, depuis la fourche",
+        "tuningfork_tau": "temps pendant lequel l’amplitude tombe à 1/e",
+        "tuningfork_Q": "facteur de qualité",
+        "tuningfork_omega": "pulsation de la fondamentale",
+        "tuningfork_p": "pression acoustique",
+        "tuningfork_Aq": "intensité de la source",
+        "tuningfork_r": "distance au milieu du diapason",
+        "tuningfork_theta": "angle par rapport à la ligne passant par les deux branches",
+        "tuningfork_k": "nombre d’onde",
+        "tuningfork_thetaq": "direction la plus silencieuse",
+        "tuningfork_dL": "différence de niveau"
+      }
+    }
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "experiments": {
+    "mobile": {
+      "at": {
+        "rods": "A un filo è appesa un’asta, alle sue estremità sono appese altre due aste, e a queste delle foglie o ancora un’asta. Ogni asta è una piccola bilancia, e l’insieme è un mobile.",
+        "you": "Lei rende le foglie più pesanti o più leggere e sposta i fili finché tutte e quattro le aste sono orizzontali. Nei rompicapi è il contrario: i fili sono fissi e Lei cerca i pesi."
+      },
+      "view_scene": "Il mobile visto di lato: quattro aste, cinque foglie e l’inclinazione di ogni asta",
+      "view_answers": "Quali aste si inclinano quando una foglia pesa 1 g in più",
+      "drawing": {
+        "rod": "Asta {{n}}",
+        "more": "{{leaf}} +1 g"
+      },
+      "play": {
+        "title": "Il mobile",
+        "hint": "Renda più pesante una foglia e poi riporti in equilibrio le aste, meglio dal basso verso l’alto.",
+        "caption": "Il punto è il centro di massa dei carichi alle estremità, insieme con l’asta stessa. Quando tutto è fermo, sta in verticale sotto il filo. La linea tratteggiata segna l’orizzontale.",
+        "which_leaf": "Foglia",
+        "leaf": "Peso della foglia {{leaf}}",
+        "which_rod": "Asta, contando dall’alto",
+        "thread": "Filo dell’asta {{rod}}, dall’estremità sinistra",
+        "thread_hint": "Qui si trova il filo che regge quest’asta. Si può spostare fino a 1 cm dalle estremità.",
+        "bail": "Altezza delle staffe",
+        "bail_hint": "Ogni asta è appesa a una staffa rigida. Il filo è annodato a questa altezza sopra l’asta.",
+        "own": "Peso delle aste",
+        "own_hint": "Con 0 le aste non pesano nulla. Altrimenti ogni asta conta nel suo punto medio.",
+        "balance": "Equilibrare",
+        "more": "Foglia {{leaf}}: +1 g",
+        "puzzle": "Rompicapo",
+        "left": "A sinistra, asta {{rod}}",
+        "right": "A destra, asta {{rod}}",
+        "tilt": "Inclinazione, asta {{rod}}",
+        "down_left": "più bassa a sinistra",
+        "down_right": "più bassa a destra",
+        "level_at": "Orizzontale a",
+        "level_note": "dall’estremità sinistra",
+        "total": "Carico del filo più alto",
+        "status": {
+          "level": "Tutte e quattro le aste sono orizzontali. Il filo più alto regge {{total}} g.",
+          "tilted": "Aste orizzontali: {{done}} su 4. La più inclinata è l’asta {{rod}}: {{tilt}}°.",
+          "puzzle": "Rompicapo {{n}} di {{of}}: i fili restano fermi, trovi le cinque foglie in grammi interi. Aste orizzontali: {{done}} su 4.",
+          "solved": "Rompicapo {{n}} di {{of}} risolto: tutte e quattro le aste sono orizzontali."
+        }
+      },
+      "sweet": {
+        "answer": "Si comincia dal basso. Un’asta sta orizzontale quando il peso per la distanza dal filo è uguale dalle due parti. Per questo basta sapere che cosa è appeso alle sue estremità. Quando le aste in basso sono a posto, per quella successiva contano come un solo peso. Alexander Calder, che costruiva così i suoi mobiles, lo disse lui stesso: cominciava dal più piccolo e saliva.",
+        "weight": "Un filo trasmette soltanto peso. Se l’asta sotto è storta, o come il carico vi è distribuito, quella sopra non lo viene a sapere. Perciò un grammo spostato dalla foglia D alla foglia E inclina solo l’asta 4. Un grammo in più sulla foglia E inclina invece tutte le aste che le stanno sopra: l’asta 4 di 16,7°, l’asta 3 di 10,8° e l’asta 1 di 14,4°. L’asta 2, sull’altro ramo, non si muove.",
+        "caption": "Il mobile di questa pagina, orizzontale, poi una foglia più pesante di 1 g: ecco di quanto si inclina ogni asta. Rispondono solo le aste sopra la foglia."
+      },
+      "model": {
+        "intro": "Prima una sola asta, che di suo non pesa nulla. Alle estremità due carichi tirano verso il basso, in mezzo la regge il filo. È una leva.",
+        "lever": "L’asta sta orizzontale quando il carico di sinistra per la sua distanza dal filo è uguale al carico di destra per la sua distanza. Con 2 g a sinistra, 4 g a destra e una lunghezza di 18 cm, il filo sta a 12 cm dall’estremità sinistra: più vicino al carico maggiore.",
+        "sums": "I carichi si sommano dalle foglie fino al soffitto. A destra dell’asta più alta è appeso tutto ciò che regge l’asta 3, non importa come vi è distribuito.",
+        "tilt_intro": "Se il filo non è al posto giusto, l’asta si inclina. Gira finché il centro di massa dei suoi carichi sta in verticale sotto il filo.",
+        "tilt": "Più il centro di massa è lontano dal filo, più l’asta si inclina. Più in alto sopra l’asta è annodato il filo, meno si inclina.",
+        "bail": "La staffa rende il mobile tollerante. Con un grammo in più sulla foglia E l’asta più alta si inclina di 37,6° con staffe di 2 cm, di 14,4° con 6 cm e di soli 7,3° con 12 cm. Una bilancia fine ha bisogno del contrario: il suo centro di massa sta solo poco sotto l’asse di rotazione. Se stesse sopra, l’asta si ribalterebbe. Chi curva le aste verso il basso ottiene lo stesso senza staffa.",
+        "forks": "Per lo stesso motivo anche queste forchette non cadono dal bicchiere:"
+      },
+      "computed": {
+        "order": "La pagina calcola prima l’asta 4, poi l’asta 3, l’asta 2 e infine l’asta 1. A ogni asta serve solo il carico delle aste sotto di lei, perciò basta un passaggio, senza tentativi.",
+        "own": "Ecco il posto del filo quando anche l’asta pesa qualcosa. Il suo peso agisce nel punto medio e attira il filo verso di sé. Con 0,1 g per centimetro l’asta 2 sta orizzontale con il filo a 11,3 cm invece che a 12 cm.",
+        "energy": "È l’energia potenziale di tutto il mobile, a meno di una quantità fissa. In ogni termine compare l’inclinazione di una sola asta. Perciò ogni asta trova da sola la sua posizione più bassa, e ce n’è una sola.",
+        "level": "Qui un’asta conta come orizzontale fino a un’inclinazione di 0,5°. Questo limite è una scelta. Ogni rompicapo ha esattamente una soluzione in grammi interi da 1 a 9.",
+        "left_out": "Non si considerano l’oscillazione fino alla quiete, la rotazione delle aste attorno ai fili, le correnti d’aria, l’attrito nei nodi, il peso di fili e staffe e la flessione delle aste. Nel disegno le parti possono sovrapporsi. In un mobile vero non devono toccarsi."
+      },
+      "symbols": {
+        "l": "carico all’estremità sinistra",
+        "r": "carico all’estremità destra",
+        "L": "lunghezza dell’asta",
+        "p": "posto del filo, dall’estremità sinistra",
+        "l1": "carico a sinistra dell’asta più alta",
+        "r1": "carico a destra dell’asta più alta",
+        "m": "pesi delle foglie da A a E",
+        "theta": "inclinazione dell’asta, positiva con l’estremità destra in basso",
+        "x": "distanza del centro di massa dal filo, lungo l’asta verso destra",
+        "h": "altezza della staffa",
+        "own": "peso dell’asta stessa",
+        "E": "energia potenziale",
+        "g": "accelerazione di gravità",
+        "M": "carico del filo dell’asta i, asta compresa",
+        "xi": "distanza del centro di massa dal filo per l’asta i",
+        "thetai": "inclinazione dell’asta i"
+      }
+    },
+    "checks": {
+      "cases": {
+        "mobile": {
+          "lever": {
+            "title": "Il filo dell’asta 2: 12 cm",
+            "setting": "Il mobile della pagina, asta 2 con 2 g a sinistra e 4 g a destra.",
+            "reads": "Carico per distanza è uguale dalle due parti, e le due distanze insieme fanno 18 cm.",
+            "why": "Verifica la legge della leva su una sola asta."
+          },
+          "bottom_up": {
+            "title": "Costruito dal basso: 32 cm",
+            "setting": "Le foglie da A a E pesano 1, 2, 3, 4 e 5 g.",
+            "reads": "I carichi delle aste in basso sommati, poi la legge della leva sull’asta più alta.",
+            "why": "Verifica che ogni asta conti tutto ciò che è appeso sotto di lei.",
+            "step": "L’asta 2 regge 1 + 2 = 3 g. L’asta 4 regge 4 + 5 = 9 g, quindi l’asta 3 regge 3 + 9 = 12 g. All’asta più alta, lunga 40 cm, sono appesi 3 g a sinistra e 12 g a destra. Per la legge della leva 3·p = 12·(40 − p)."
+          },
+          "gram": {
+            "title": "Un grammo in più sulla foglia E: 16,7°",
+            "setting": "Il mobile della pagina, foglia E con 2 g invece di 1 g.",
+            "reads": "Misurato sull’asta orizzontale, il centro di massa sta 1,8 cm accanto al filo e 6 cm sotto la punta della staffa.",
+            "why": "Verifica l’inclinazione di un’asta che non è in equilibrio.",
+            "step": "Il filo sta a 3 cm dall’estremità sinistra dell’asta di 12 cm. A sinistra sono appesi 3 g, a destra 2 g a una distanza di 9 cm. Il centro di massa sta (2·9 − 3·3)/5 = 1,8 cm a destra del filo. Sta in verticale sotto il filo, quindi tan θ = 1,8/6."
+          },
+          "bail": {
+            "title": "Staffe più alte: 7,3°",
+            "setting": "Foglia E con 2 g, tutte le staffe alte 12 cm.",
+            "reads": "Un grammo a 20 cm di distanza, diviso per il carico di 13 g e l’altezza di 12 cm.",
+            "why": "Verifica che una staffa alta renda il mobile meno sensibile.",
+            "step": "Senza il grammo in più l’asta più alta è in equilibrio. Il grammo agisce 20 cm a destra del filo e sposta il centro di massa di 1·20/13 = 1,54 cm. Allora tan θ = 1,54/12."
+          },
+          "heavy_rod": {
+            "title": "Un’asta che pesa: 11,3 cm",
+            "setting": "Il mobile della pagina, le aste pesano 0,1 g per centimetro.",
+            "reads": "Il centro di massa di 2 g all’estremità sinistra, 4 g a destra e 1,8 g nel mezzo.",
+            "why": "Verifica che sia contata anche l’asta stessa.",
+            "step": "L’asta 2 è lunga 18 cm e pesa 1,8 g, contati nel punto medio a 9 cm. Sta orizzontale quando il filo è sopra il centro di massa: (4·18 + 1,8·9)/(2 + 4 + 1,8)."
+          },
+          "lowest": {
+            "title": "La posizione più bassa: 41,6°, sinistra in basso",
+            "setting": "Il mobile della pagina, foglia C con 5 g invece di 2 g.",
+            "reads": "L’inclinazione alla quale i carichi dell’asta 3 stanno insieme più in basso, trovata cercando.",
+            "why": "Verifica l’inclinazione per un’altra via, senza la formula dell’angolo.",
+            "step": "A sinistra sono appesi 5 g, a 16 cm dal filo, a destra 4 g, a 8 cm dal filo, entrambi 6 cm sotto la punta della staffa. Per ogni angolo si somma peso per altezza. Il valore più piccolo è a −41,6°."
+          }
+        }
+      },
+      "symbols": {
+        "mobile_p": "posto del filo, dall’estremità sinistra",
+        "mobile_l": "carico all’estremità sinistra",
+        "mobile_r": "carico all’estremità destra",
+        "mobile_L": "lunghezza dell’asta",
+        "mobile_theta": "inclinazione dell’asta",
+        "mobile_x": "distanza del centro di massa dal filo",
+        "mobile_h": "altezza della staffa",
+        "mobile_m": "peso dell’asta",
+        "mobile_E": "energia potenziale dei carichi dell’asta 3",
+        "mobile_g": "accelerazione di gravità"
+      }
+    }
+  }
+}

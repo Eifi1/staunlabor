@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "strider": {
+      "parts": {
+        "a": "pivot à côté de l’axe",
+        "b": "corps à articulation du haut",
+        "c": "corps à genou",
+        "d": "corps à articulation extérieure",
+        "e": "articulation du haut à extérieure",
+        "f": "articulation extérieure à talon",
+        "g": "genou à talon",
+        "h": "talon à pied",
+        "i": "genou à pied",
+        "j": "manivelle à articulation du haut",
+        "k": "manivelle à genou",
+        "l": "pivot sous l’axe",
+        "m": "manivelle"
+      },
+      "at": {
+        "leg": "Une manivelle tourne régulièrement en rond. Une patte de dix tiges y est accrochée, reliées seulement par des articulations. Pas de moteur dans le genou, pas de commande : la place du pied découle uniquement de la position de la manivelle et des longueurs des tiges.",
+        "play": "Choisissez sur combien de pattes repose le corps, et rendez une tige un peu plus longue ou plus courte. Regardez ensuite le pied : glisse-t-il encore à plat sur le sol ? Se lève-t-il encore ? La manivelle fait-elle seulement le tour ?",
+        "real": "Les longueurs sont celles de l’artiste néerlandais Theo Jansen. Ses Strandbeesten, de grandes figures en tubes de plastique, marchent sur la plage poussées par le vent ; selon Wikipédia, elles avancent bien mieux sur le sable qu’elles ne le feraient sur des roues. Cette page ne calcule que le mouvement des tiges, ni le sable ni le vent."
+      },
+      "view_walker": "Le corps avec sa manivelle et ses pattes, de profil, marchant sur le sol",
+      "view_chart": "La hauteur de chaque pied au-dessus du sol pendant un tour de manivelle",
+      "view_trick": "Des pas de temps égaux sur le cercle de la manivelle et sur la trajectoire du pied",
+      "play": {
+        "title": "Régler une patte",
+        "hint": "Choisissez une pièce et changez sa longueur. Sur le dessin, elle est mise en évidence avec sa lettre.",
+        "legs": "Pattes",
+        "part": "Pièce",
+        "holy": "Longueurs de Jansen",
+        "length": "Longueur de {{part}}",
+        "length_hint": "Jusqu’à 8 % plus courte ou plus longue que chez Jansen ; le trait indique sa longueur. Essayez k avec 63,1 et avec 59 cm.",
+        "crank": "Angle de la manivelle",
+        "crank_hint": "Tournée à la main, la manivelle cesse d’avancer seule. À 0°, elle pointe vers la droite ; elle tourne dans le sens inverse des aiguilles d’une montre.",
+        "way": "Trajet :",
+        "advance": "Trajet par tour",
+        "wobble": "La hanche monte et descend de",
+        "hip": "Hanche au-dessus du sol, au plus",
+        "ground": "Pied au sol, part du tour",
+        "lift": "Hauteur de la trajectoire du pied",
+        "width": "Largeur de la trajectoire du pied",
+        "down": "Pieds au sol, au moins",
+        "caption": "En trait fort la première patte, en trait pâle les autres ; chaque couleur correspond à une manivelle, qui meut deux pattes symétriques. En tirets, la trajectoire du premier pied vue du corps. Un point au pied : à moins de 1 cm du sol. Dans le modèle, le corps reste toujours horizontal.",
+        "status": {
+          "sticks": "La manivelle se bloque : partie de 0°, elle va jusqu’à {{deg}}°, puis les tiges ne se rejoignent plus.",
+          "never": "Avec ces longueurs, la patte ne peut pas être assemblée dans la position de départ (0°) : les tiges ne se rejoignent pas.",
+          "alone": "Une seule patte ne mène nulle part : pendant que son pied revient, le corps descend, jusqu’à {{wobble}} cm, et après un tour il est revenu au départ.",
+          "walks": "Sur {{legs}} pattes, le corps avance de {{advance}} cm par tour, et sa hanche monte et descend de {{wobble}} cm.",
+          "back": "Cette marche ne mène pas en avant : le pied qui descend le plus bas à chaque instant repousse le corps en arrière, de {{advance}} cm par tour au total. La hanche monte et descend de {{wobble}} cm."
+        }
+      },
+      "chart": {
+        "caption": "Un tour de manivelle : là où une ligne touche le bas, ce pied porte. En tirets, les pattes symétriques ; la ligne verticale est la manivelle à cet instant.",
+        "sticks": "Pas de tour complet",
+        "axis_turn": "angle de la première manivelle",
+        "axis_height": "hauteur du pied en cm"
+      },
+      "trick": {
+        "crank": "Manivelle",
+        "foot": "Pied",
+        "caption": "Longueurs de Jansen, un point tous les 15° de la manivelle. Plein : le pied est à moins de 1 cm au-dessus de son point le plus bas."
+      },
+      "sweet": {
+        "trick": "La manivelle décrit un cercle, partout à la même vitesse. Les tiges déforment ce cercle : en bas, la trajectoire du pied devient presque droite, en haut une bosse. Pendant 43 % du tour, le pied reste à moins de 1 cm au-dessus de son point le plus bas et parcourt 57 cm, vers l’arrière vu du corps. Comme il est posé au sol, c’est le corps qui avance.",
+        "handover": "43 %, c’est plus d’un tiers. Trois manivelles décalées de 120° suffisent donc : avant qu’un pied ne se lève, le suivant est déjà posé. Avec les pattes symétriques, il y en a six, et au moins deux pieds sont toujours au sol. Dans le modèle, la hanche oscille alors de moins d’un millimètre, sur quatre pattes de 1,4 cm.",
+        "wheel": "Jansen compare lui-même sa patte à une roue, dont l’axe avance aussi sur une droite horizontale. Mais une roue dont l’axe serait à la même hauteur, 92 cm, avancerait de 577 cm par tour, le corps sur six pattes de 142 cm seulement. La manivelle tourne donc environ quatre fois plus. En échange, le pied n’a pas besoin d’une piste continue : il se pose, se lève et passe par-dessus ce qui se trouve entre deux."
+      },
+      "model": {
+        "intro": "Deux points sont connus, une tige part de chacun, et les deux tiges sont reliées à leur extrémité. Où est l’articulation ? Là où deux cercles se coupent. La patte entière consiste en cinq intersections de ce genre.",
+        "meet": "Depuis le premier point, on avance de la distance p vers le second, puis de la distance q perpendiculairement. Le plus et le moins correspondent aux deux points d’intersection, l’un à gauche, l’autre à droite.",
+        "chain": "Au départ, on connaît le pivot fixe du corps et le maneton de la manivelle. De j et b résulte l’articulation du haut, de k et c le genou, de e et d l’articulation extérieure, de f et g le talon, de h et i le pied. Des deux points d’intersection, on prend chaque fois celui du dessin de Jansen.",
+        "sticks": "Si ce qui est sous la racine est négatif, les tiges sont trop courtes à elles deux, ou l’une est trop longue pour l’autre : les cercles ne se coupent pas. La manivelle ne va alors pas plus loin. Avec k plus longue de 2 % seulement, 63,1 au lieu de 61,9 cm, cela arrive après 186,5°. Avec 59 cm, 5 % de moins, elle tourne encore, mais le pied ne se lève que de 9 au lieu de 22,5 cm, et le trajet par tour tombe de 142 à 92 cm.",
+        "foot": "Avec les longueurs de Jansen, la trajectoire du pied mesure 67,9 cm de large et 22,5 cm de haut. Ses nombres sont des proportions ; la page les lit comme des centimètres.",
+        "hip": "Le corps reste horizontal et repose sur le pied qui descend le plus bas à cet instant. C’est à cette hauteur au-dessus du sol que se trouve sa hanche, l’axe de la manivelle.",
+        "hip_numbers": "La hanche est au plus à 91,8 cm du sol. Sur une patte, elle descend de 22,5 cm, sur deux pattes symétriques de 2,2 cm, sur quatre de 1,4 cm, sur six de 0,8 mm.",
+        "way": "Le pied le plus bas est immobile au sol. S’il recule un peu, vu du corps, le corps avance d’autant. Additionné sur un tour, cela donne le trajet.",
+        "way_numbers": "Sur six pattes, il est de 142 cm. La marche n’est pas tout à fait régulière : même si la manivelle tourne régulièrement, le corps est par moments 9 % plus rapide et par moments 13 % plus lent qu’en moyenne."
+      },
+      "computed": {
+        "freedom": "Pourquoi une seule manivelle suffit-elle ? Huit pièces, corps compris, sont reliées par dix articulations. Chacune des sept pièces mobiles aurait trois libertés dans le plan, et chaque articulation en retire deux. Il en reste une : l’angle de la manivelle. Chaque triangle rigide compte pour une pièce.",
+        "steps": "Un tour est calculé en 720 pas d’un demi-degré, avec les cinq intersections à chaque pas. La trajectoire, la hanche et le trajet en découlent ; les forces n’interviennent pas.",
+        "lengths": "Jansen n’a pas calculé ces longueurs, il les a fait évoluer. Il le décrit ainsi : l’ordinateur a produit 1500 pattes aux tiges tirées au hasard, les 100 qui marchaient le mieux ont pu se reproduire, et ainsi de suite sur de nombreuses générations. Il appelle le résultat ses nombres sacrés.",
+        "left_out": "Laissés de côté : le poids, les forces et le vent ; le fait qu’avec des longueurs très modifiées un talon ou un genou pourrait aussi toucher le sol ; le basculement du corps quand trop peu de pieds sont posés assez loin l’un de l’autre ; le glissement d’un deuxième pied qui va à une autre vitesse au sol ; le sable, qui cède ; l’épaisseur des tiges et le jeu des articulations.",
+        "linkage": "Des tiges qui ne font que tourner peuvent même tracer une droite :"
+      },
+      "symbols": {
+        "rs": "longueurs des deux tiges",
+        "D": "distance entre les deux points connus",
+        "p": "distance en direction du second point",
+        "q": "distance perpendiculaire",
+        "H": "hauteur de la hanche au-dessus du sol",
+        "yn": "hauteur du pied n à partir de l’axe de la manivelle ; négative vers le bas",
+        "n": "numéro de la patte",
+        "phi": "angle de la manivelle",
+        "W": "trajet du corps par tour",
+        "dx": "recul du pied le plus bas, vu du corps",
+        "nstar": "la patte dont le pied descend le plus bas",
+        "F": "nombre de libertés",
+        "N": "nombre de pièces, corps compris",
+        "G": "nombre d’articulations"
+      }
+    },
+    "checks": {
+      "cases": {
+        "strider": {
+          "first_rod": {
+            "title": "La première tige : 114,45°",
+            "setting": "Les tiges de Jansen sur un corps dont le pivot est à 38 cm de l’axe, à 11° ; la manivelle à 272,16°.",
+            "reads": "Les auteurs résolvent la patte avec des vecteurs, boucle par boucle, et impriment les angles de toutes les tiges. La tige j est à 114,45°.",
+            "why": "Vérifie la première intersection de deux cercles et que le bon des deux points est choisi. L’autre donnerait une patte dont l’articulation du haut serait sous le corps."
+          },
+          "last_rod": {
+            "title": "La dernière tige : 104,18°",
+            "setting": "La même position : le pivot à 38 cm et 11°, la manivelle à 272,16°.",
+            "reads": "Dans le même tableau, la tige h, de la pointe du pied au talon, est à 104,18°.",
+            "why": "Vérifie toute la chaîne : le pied vient en dernier, et une erreur dans n’importe quelle articulation avant lui décalerait cet angle."
+          },
+          "step_height": {
+            "title": "La hauteur du pas : 39,41 cm",
+            "setting": "La même patte pendant un tour entier.",
+            "reads": "Les auteurs indiquent pour leur patte une hauteur de pas de 39,41 cm.",
+            "why": "Vérifie la trajectoire sur tout le tour. La page trouve 39,63 cm. La trajectoire a en haut une pointe aiguë, facile à manquer avec de grands pas d’angle ; les auteurs ne disent pas quelle était la finesse des leurs. Avec le corps de Jansen, pivot à 38,8 cm, il n’y a que 22,5 cm."
+          },
+          "path_width": {
+            "title": "La largeur de la trajectoire : 67,91 cm",
+            "setting": "Une patte avec les treize nombres de Jansen.",
+            "reads": "Les sources donnent les longueurs et la construction à la règle et au compas, triangle par triangle.",
+            "why": "Vérifie la trajectoire avec les longueurs de Jansen par un second chemin : ici par les angles, sur la page par les coordonnées.",
+            "step": "Dans chaque triangle, trois côtés sont connus ; la loi des cosinus donne l’angle, et l’angle le sommet suivant. Cinq triangles mènent au pied, et chaque quart de degré de la manivelle à la largeur de sa trajectoire."
+          },
+          "quiet_hip": {
+            "title": "La hanche tranquille : 0,078 cm",
+            "setting": "Six pattes aux longueurs de Jansen : trois manivelles décalées de 120°, deux pattes symétriques sur chacune.",
+            "reads": "Jansen écrit que l’axe d’une roue décrit une droite horizontale, et que son animal de plage ne tangue pas davantage.",
+            "why": "Vérifie la façon dont les pattes se relaient : un mauvais décalage ou une patte mal retournée ferait osciller la hanche bien davantage.",
+            "step": "La source ne donne pas de nombre. Il découle ici de la construction : la hauteur des six pieds à chaque quart de degré, le plus bas d’entre eux, puis sa valeur la plus haute et la plus basse sur un tour."
+          }
+        }
+      },
+      "symbols": {
+        "strider_u": "flèche de longueur 1 dans la direction θ",
+        "strider_tj": "direction de la tige j",
+        "strider_tb": "direction de la tige b",
+        "strider_G": "pivot du corps, depuis l’axe",
+        "strider_E": "position du talon",
+        "strider_K": "position du genou",
+        "strider_th": "direction de la tige h, du pied au talon",
+        "strider_ti": "direction de la tige i, du pied au genou",
+        "strider_S": "hauteur de la trajectoire du pied",
+        "strider_y": "hauteur du pied",
+        "strider_phi": "angle de la manivelle",
+        "strider_B": "largeur de la trajectoire du pied",
+        "strider_x": "position du pied dans le sens de la marche",
+        "strider_dH": "de combien la hanche monte et descend",
+        "strider_H": "hauteur de la hanche au-dessus du sol",
+        "strider_yn": "hauteur du pied n à partir de l’axe"
+      }
+    }
+  }
+}

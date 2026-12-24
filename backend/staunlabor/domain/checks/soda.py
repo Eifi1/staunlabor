@@ -8,7 +8,7 @@ and to the University of Florida's table, which stand on other measurements. The
 g/L is a measurement with an error of 0.4, and so is its hollows' size, which the engine takes.
 
 The page draws the browser port (``simulate/soda.ts``), held to this engine by
-``engine-cases.json``. The expected values are the sources' numbers or their formulas worked
+``simulate/cases``. The expected values are the sources' numbers or their formulas worked
 by hand, never the engine's.
 """
 

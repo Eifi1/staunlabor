@@ -1,0 +1,199 @@
+{
+  "experiments": {
+    "fluorescence": {
+      "at": {
+        "room": "In einem dunklen Raum hängt ein weisses Hemd, daneben stehen ein Glas Tonic Water und eine bedruckte Note. Darüber hängt eine Schwarzlichtlampe: Ihr Licht ist ultraviolett, und kein Auge sieht es. Trotzdem leuchten Hemd, Getränk und Druck.",
+        "play": "Ändern Sie die Farbe der Lampe und achten Sie darauf, was aufleuchtet und was dunkel bleibt. Jedes Ding hat seine eigene Farbe, gleich welche Lampe es zum Leuchten bringt.",
+        "dyes": "Im Hemd steckt ein optischer Aufheller, im Tonic Water Chinin. Die Note ist erfunden; gedruckt ist sie mit zwei Farbstoffen, wie sie in gelben und rosa Textmarkern vorkommen können."
+      },
+      "view_scene": "Ein dunkler Raum mit einer Lampe, darunter ein Hemd, ein Glas Tonic Water und eine Note mit gelbem und rosa Druck",
+      "view_spectrum": "Zwei Kurven über der Wellenlänge: welches Licht der Farbstoff schluckt und welches er aussendet, dazu die Lampe",
+      "view_levels": "Die Energie eines Lichtquants der Lampe als Pfeil nach oben, die Stufen der Wärme und das ausgesandte Licht als Pfeil nach unten",
+      "view_shirt": "Wie viel Licht das Hemd am Tag zurückgibt, über der Wellenlänge, ohne, mit wenig und mit mehr Aufheller",
+      "scene": {
+        "lamp": "Lampe: {{nm}} nm",
+        "unseen": "ultraviolett, unsichtbar",
+        "shirt": "Hemd",
+        "tonic": "Tonic Water",
+        "yellow": "Gelb",
+        "pink": "Rosa"
+      },
+      "chart": {
+        "lamp": "Lampe",
+        "axis": "Wellenlänge in nm",
+        "takes": "schluckt dieses Licht",
+        "sends": "sendet dieses Licht aus",
+        "caption": "Zwei Messungen am selben Farbstoff, jede für sich auf gleiche Höhe gebracht. Trifft die Lampe die graue Fläche, leuchtet er. Seine eigene Farbe liegt rechts davon, im Röteren. Das Grau im Streifen unten ist Ultraviolett."
+      },
+      "levels": {
+        "axis": "Energie in eV",
+        "lamp": "Lampe",
+        "own": "eigenes Licht",
+        "warmth": "Wärme {{ev}}",
+        "passes": "wird kaum geschluckt",
+        "caption": "Der Weg eines Lichtquants: hinauf mit der Energie der Lampe, in kleinen Stufen etwas hinunter, das wird Wärme, und mit dem Rest hinaus als Licht. Die Stufen sind angedeutet; ein Teil von ihnen gehört in Wirklichkeit ans untere Ende."
+      },
+      "play": {
+        "title": "Eine Lampe, vier Farbstoffe",
+        "hint": "Wählen Sie ein Ding und eine Lampe, ziehen Sie den Regler oder lassen Sie die Lampe durch alle Farben laufen. Kann grünes Licht das Hemd zum Leuchten bringen?",
+        "thing": "Betrachtet wird",
+        "things": {
+          "shirt": "Hemd",
+          "tonic": "Tonic Water",
+          "yellow": "Gelb der Note",
+          "pink": "Rosa der Note"
+        },
+        "lamp": "Lampe",
+        "lamps": {
+          "nm365": "Schwarzlicht",
+          "nm450": "Blau",
+          "nm532": "Grün",
+          "nm630": "Rot"
+        },
+        "wavelength": "Wellenlänge der Lampe",
+        "wavelength_hint": "Unter etwa 380 nm sieht das Auge fast nichts mehr. Die Marken sind die vier Lampen oben.",
+        "caption": "Gezeichnet wie durch einen Filter, der das Licht der Lampe zurückhält: Hell ist nur, was von selbst leuchtet. Wie hell, folgt der Rechnung; die Farben sind am Bildschirm nur angenähert. Unterstrichen ist, was Sie gewählt haben.",
+        "taken": "Geschluckt vom Licht der Lampe",
+        "back": "Von 100 Lichtquanten kommen zurück",
+        "lamp_quantum": "Ein Lichtquant der Lampe",
+        "own_quantum": "Ein Quant des eigenen Lichts, im Mittel",
+        "peak": "Am hellsten leuchtet es bei",
+        "heat": "Von der geschluckten Energie wird Wärme",
+        "dark_note": "leuchtet hier nicht",
+        "colours": {
+          "shirt": "blaues",
+          "tonic": "blaues",
+          "yellow": "grüngelbes",
+          "pink": "gelbes"
+        },
+        "status": {
+          "dark": "{{name}}: Licht von {{nm}} nm wird kaum geschluckt, nur zu {{taken}} %. Es bleibt dunkel.",
+          "glows": "{{name}}: Von 100 Lichtquanten der Lampe kommen {{back}} als {{colour}} Licht zurück.",
+          "poorer": "Jedes hat im Mittel {{loss}} eV weniger Energie als eines der Lampe; der Rest wärmt den Farbstoff.",
+          "even": "Sie haben im Mittel fast gleich viel Energie wie die der Lampe.",
+          "bluer": "{{share}} von 100 der ausgesandten sind blauer als die Lampe: Was ihnen fehlte, gab die Wärme des Farbstoffs dazu."
+        }
+      },
+      "model": {
+        "intro": "Licht kommt in einzelnen Portionen, den Lichtquanten. Wie viel Energie eine Portion hat, hängt nur von der Farbe ab. So kleine Energien zählt man in Elektronvolt (eV): was ein Elektron gewinnt, wenn es ein Volt durchläuft.",
+        "quantum": "Je kürzer die Wellenlänge, desto mehr Energie hat ein Lichtquant. Blaues hat mehr als rotes, ultraviolettes noch mehr.",
+        "way": "Schluckt ein Molekül des Farbstoffs ein Lichtquant, so hebt dessen Energie ein Elektron an. Das Molekül zittert danach und gibt dieses Zittern sofort als Wärme an die Umgebung ab. Erst dann fällt das Elektron zurück, und was übrig ist, geht als neues Lichtquant hinaus. Das heisst Fluoreszenz, und der Abstand der beiden Farben Stokes-Verschiebung.",
+        "loss": "Links, was einem Lichtquant im Mittel verloren geht. Rechts der Anteil der geschluckten Energie, der als Wärme bleibt: Dazu zählen auch die geschluckten Quanten, für die gar keines zurückkommt.",
+        "numbers": "Das Tonic Water unter der Schwarzlichtlampe von 365 nm: Ein Quant der Lampe hat 3.40 eV, eines des blauen Leuchtens im Mittel 2.66 eV. Dazwischen liegen 0.73 eV. Weil zudem nur 55 von 100 geschluckten Quanten zurückkommen, werden 57 % der Energie zu Wärme.",
+        "taken": "Wie viel Licht geschluckt wird, folgt dem Gesetz von Beer und Lambert. Für jedes geschluckte Quant kommt höchstens eines zurück, beim Tonic Water 0.546, beim Gelb 0.97.",
+        "same": "Meist kommt das Licht erst, wenn das Molekül auf der untersten angeregten Stufe angekommen ist. Woher es dorthin kam, spielt dann keine Rolle mehr: Die Lampe entscheidet, ob ein Ding leuchtet und wie hell, aber nicht, in welcher Farbe. Das ist die Regel von Michael Kasha aus dem Jahr 1950. Sie hat Ausnahmen, etwa das Azulen.",
+        "bluer": "Röter ist das Licht nur im Mittel. Ein Molekül, das schon vorher zitterte, kann diese Wärme mitgeben. Trifft die Lampe den Rand dessen, was ein Farbstoff schluckt, fällt das auf: Das Rosa der Note unter 575 nm sendet in diesem Modell 53 von 100 Quanten blauer aus, als die Lampe leuchtet, und im Mittel sind beide fast gleich. Besondere Pigmente machen sogar aus unsichtbarem Infrarot sichtbares Licht; sie sind hier nicht gerechnet.",
+        "lasts": "Geht die Lampe aus, ist das Leuchten sofort vorbei. Übliche Farbstoffe brauchen 0.5 bis 20 Milliardstel Sekunden; in dieser Zeit kommt Licht 15 cm bis 6 m weit. Leuchtsterne an der Zimmerdecke glimmen dagegen minuten- bis stundenlang: Dort bleibt die Energie in Fehlstellen eines Kristalls hängen. Das heisst Phosphoreszenz.",
+        "banknote": "Echte Banknoten nutzen das Leuchten und das Dunkelbleiben. Ihr Papier enthält keinen Aufheller und bleibt im Schwarzlicht dunkel, während gewöhnliches Papier oft blau aufleuchtet. In vielen Ländern sind darauf Zeichen gedruckt, die nur im Schwarzlicht erscheinen.",
+        "history": "George Gabriel Stokes beschrieb 1852, wie Flussspat und viele andere Stoffe unsichtbares Licht in sichtbares verwandeln. Nach dem Flussspat, englisch fluor-spar, nannte er es Fluoreszenz.",
+        "photoeffect": "Dass die Farbe zählt und nicht die Stärke des Lichts, zeigt auch dieses Exponat:",
+        "quantumdot": "Hier entscheidet nicht der Stoff über die Farbe des Leuchtens, sondern die Grösse seiner Körner:",
+        "glowstick": "Und hier kommt die Energie nicht aus einer Lampe, sondern aus der Chemie:"
+      },
+      "computed": {
+        "spectra": "Was jeder Farbstoff schluckt und aussendet, ist gemessen, nicht berechnet: Die Spektren stammen aus der Sammlung PhotochemCAD, 1995 aufgenommen und hier über je 5 nm gemittelt. Das Hemd steht für Cumarin 1, das als Aufheller für Textilien und Waschmittel verwendet wird, das Tonic Water für Chininsulfat in verdünnter Schwefelsäure, das Gelb für Fluorescein und das Rosa für Rhodamin B, beide in Alkohol.",
+        "mean": "Die mittlere Energie eines ausgesandten Quants: über alle Farben des Leuchtens gemittelt, jede so stark gezählt, wie oft sie vorkommt.",
+        "day": "Für das Hemd am Tag nimmt die Seite das Normlicht D65 der Internationalen Beleuchtungskommission (CIE), von 300 bis 700 nm.",
+        "shirt": "Links das Licht, das der Stoff zurückwirft, soweit der Aufheller es nicht schluckt. Rechts das eigene Leuchten: alle geschluckten Quanten zusammen, nach der Farbe des Leuchtens verteilt und mit dem verglichen, was dort an Tageslicht ankommt.",
+        "assumed": "Zwei Werte sind gewählt. In der dunklen Kammer hat jedes Ding so viel Farbstoff, dass bei seiner besten Farbe nur ein Tausendstel des Lichts durchkommt. Und «leuchtet» heisst: mindestens 5 % des Lampenlichts werden geschluckt.",
+        "left_out": "Nicht gerechnet ist, dass ein Farbstoff sein eigenes Licht zum Teil wieder schluckt und dadurch noch etwas röter leuchtet, dass er im Gewebe, in der Tinte oder im Getränk etwas anders leuchtet als in diesen Lösungen und dass er mit der Zeit ausbleicht. Beim Hemd geht zudem kein Leuchten im Stoff verloren: Es liegt eher zu hoch."
+      },
+      "sweet": {
+        "trick": "Manche Dinge leuchten im Schwarzlicht, weil ein Farbstoff in ihnen das unsichtbare Licht schluckt und einen Teil der Energie als sichtbares Licht wieder hergibt. Ein Teil bleibt als Wärme zurück, darum ist das neue Licht im Mittel röter: Aus Ultraviolett wird Blau, aus Blau wird Grün, aus Grün wird Gelb. Umgekehrt geht es bei diesen Farbstoffen nicht: Grünes Licht bringt weder Hemd noch Tonic Water zum Leuchten.",
+        "shirt": "Auch im Tageslicht steckt Ultraviolett. Ein weisses Hemd ohne Aufheller wirft im Modell 89 % des Lichts zurück, bei jeder Farbe. Schluckt der Aufheller bei seiner besten Farbe die Hälfte des Lichts, kommen im Blau bei 435 nm schon 101 % zurück, bei neun Zehnteln 115 %: mehr Blau, als dort auf das Hemd fällt.",
+        "caption": "Wie viele Lichtquanten das Hemd verlassen, gemessen an denen, die bei derselben Wellenlänge darauf fallen, in diesem Modell. «Wenig» schluckt bei der besten Farbe die Hälfte des Lichts, «mehr» neun Zehntel. Links fehlt das Violett, das der Aufheller schluckt.",
+        "real": "Eine Studie von 2026 mass an gebleichter Baumwolle mit zwei anderen Aufhellern zwischen etwa 400 und 450 nm ebenfalls mehr als 100 %. Das zusätzliche Blau gleicht den gelblichen Stich aus, den gewaschener Stoff sonst hat.",
+        "limits": "Licht aus dem Nichts ist das nicht. Zählt man das Ultraviolett mit, verlassen weniger Quanten das Hemd, als darauf fallen. Und heller als weiss ist es nur im Blauen: Die Helligkeit, die das Auge über alle Farben empfindet, steigt im Modell bloss von 89 auf 91 %."
+      },
+      "symbols": {
+        "E": "Energie eines Lichtquants",
+        "h": "Planck-Konstante, 6.626·10⁻³⁴ J·s",
+        "c": "Lichtgeschwindigkeit, 299 792 458 m/s",
+        "lambda": "Wellenlänge des Lichts",
+        "dE": "Energie, die einem Quant im Mittel verloren geht",
+        "EL": "Energie eines Quants der Lampe",
+        "Ebar": "mittlere Energie eines ausgesandten Quants",
+        "W": "Anteil der geschluckten Energie, der Wärme wird",
+        "Phi": "Quantenausbeute: ausgesandte Quanten pro geschlucktes",
+        "S": "Anteil des Lichts, der geschluckt wird",
+        "A": "Extinktion: wie stark der Farbstoff diese Farbe schluckt",
+        "n": "ausgesandte Quanten pro Quant der Lampe",
+        "ek": "Häufigkeit der Farbe Nummer k im eigenen Licht",
+        "lambdak": "Wellenlänge der Farbe Nummer k",
+        "Fk": "Licht, das bei der Farbe k das Hemd verlässt, gemessen am auffallenden",
+        "R": "Anteil, den weisser Stoff zurückwirft, 0.888",
+        "Sk": "Anteil, den der Aufheller bei der Farbe k schluckt",
+        "Nk": "Lichtquanten des Tageslichts bei der Farbe k"
+      },
+      "shirt": {
+        "up": "Zurückkommendes Licht in %",
+        "along": "Wellenlänge in nm",
+        "falls": "so viel, wie darauf fällt",
+        "none": "ohne: {{peak}} %",
+        "some": "wenig: {{peak}} %",
+        "more": "mehr: {{peak}} %"
+      }
+    },
+    "checks": {
+      "cases": {
+        "fluorescence": {
+          "black_light": {
+            "title": "Ein Quant Schwarzlicht: 3.397 eV",
+            "setting": "Das Tonic Water unter 365 nm.",
+            "reads": "Wikipedia: Als hellste Stelle von Schwarzlichtlampen werden meist 365 nm genannt.",
+            "why": "Prüft die Energie, von der aus die Seite rechnet. Bis auf Rundungsfehler exakt.",
+            "step": "6.62607·10⁻³⁴ J·s · 299 792 458 m/s / 365·10⁻⁹ m = 5.442·10⁻¹⁹ J, geteilt durch 1.602177·10⁻¹⁹ J pro eV."
+          },
+          "tonic_blue": {
+            "title": "Tonic Water leuchtet blau, um 460 nm",
+            "setting": "Das Tonic Water unter 350 nm.",
+            "reads": "Wikipedia: Chinin schluckt am meisten um 350 nm und leuchtet am hellsten um 460 nm.",
+            "why": "Prüft die Farbe gegen eine andere Quelle als das Spektrum der Seite. Dieses hat seine Spitze bei 450 nm, 2 % darunter; erlaubt sind 3 %, weil «um 460» gerundet ist."
+          },
+          "shirt_blue": {
+            "title": "Aufheller leuchten zwischen 420 und 470 nm",
+            "setting": "Das Hemd unter 355 nm.",
+            "reads": "Wikipedia: Optische Aufheller schlucken meist Licht von 340 bis 370 nm und senden typischerweise solches von 420 bis 470 nm aus.",
+            "why": "Prüft, ob der Farbstoff im Hemd ein typischer Aufheller ist. Verglichen wird mit der Mitte des Bereichs, 445 nm; erlaubt ist seine halbe Breite."
+          },
+          "pink_quantum": {
+            "title": "Das mittlere Quant des Rosa: 2.136 eV",
+            "setting": "Das Rosa der Note unter 532 nm.",
+            "reads": "PhotochemCAD: das Leuchten von Rhodamin B in Alkohol, 561 Messwerte von 520 bis 800 nm.",
+            "why": "Prüft, ob die Mittelung über 5 nm etwas verfälscht. Die Seite kommt auf 2.139 eV; erlaubt sind 0.5 %, weil sie das äusserste Rot weglässt.",
+            "step": "Jeder der 561 Messwerte mal h·c/λ bei seiner Wellenlänge, alles zusammengezählt und durch die Summe der Messwerte geteilt: 2.1357 eV."
+          },
+          "yellow_best": {
+            "title": "Gelb bei seiner besten Farbe: 97 von 100",
+            "setting": "Das Gelb der Note unter 500 nm.",
+            "reads": "PhotochemCAD: Fluorescein schluckt am stärksten bei 500 nm, und für ein geschlucktes Quant kommen 0.97 zurück. Wikipedia: Die Extinktion ist der negative Logarithmus des Anteils, der nicht geschluckt wird.",
+            "why": "Prüft, wie die Seite Schlucken und Leuchten verknüpft. Bis auf Rundungsfehler exakt.",
+            "step": "Die Seite nimmt bei der besten Farbe die Extinktion 3: 1 − 10⁻³ = 0.999, mal 0.97 gibt 0.969."
+          },
+          "cotton": {
+            "title": "Mehr Blau als auffällt: 400 bis 450 nm",
+            "setting": "Das Hemd; geprüft wird die Kurve mit mehr Aufheller im Abschnitt «Der Trick».",
+            "reads": "Eine Studie in Scientific Reports von 2026: Baumwolle mit zwei Aufhellern gab zwischen etwa 400 und 450 nm mehr als 100 % zurück.",
+            "why": "Prüft, wo das Hemd am meisten zurückgibt: auf der Seite bei 435 nm. Verglichen wird mit der Mitte des gemessenen Bereichs, 425 nm; erlaubt ist seine halbe Breite."
+          }
+        }
+      },
+      "symbols": {
+        "fluorescence_E": "Energie eines Lichtquants",
+        "fluorescence_h": "Planck-Konstante, 6.626·10⁻³⁴ J·s",
+        "fluorescence_c": "Lichtgeschwindigkeit, 299 792 458 m/s",
+        "fluorescence_lambda": "Wellenlänge des Lichts",
+        "fluorescence_top": "Wellenlänge, bei der das Leuchten am stärksten ist",
+        "fluorescence_e": "wie viele Quanten bei der Wellenlänge λ ausgesandt werden",
+        "fluorescence_Ebar": "mittlere Energie eines ausgesandten Quants",
+        "fluorescence_Nk": "Messwert Nummer k: gezählte Quanten",
+        "fluorescence_lambdak": "Wellenlänge des Messwerts Nummer k",
+        "fluorescence_n": "ausgesandte Quanten pro Quant der Lampe",
+        "fluorescence_Phi": "Quantenausbeute: ausgesandte Quanten pro geschlucktes",
+        "fluorescence_A": "Extinktion: wie stark der Farbstoff diese Farbe schluckt",
+        "fluorescence_topF": "Wellenlänge, bei der das Hemd am meisten zurückgibt",
+        "fluorescence_F": "Licht, das das Hemd verlässt, gemessen am auffallenden"
+      }
+    }
+  }
+}

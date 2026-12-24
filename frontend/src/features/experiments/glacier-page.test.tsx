@@ -7,6 +7,7 @@
  */
 import { beforeEach, describe, expect, it } from "vitest";
 import { act, fireEvent, screen, waitFor } from "@testing-library/react";
+import type { Words } from "@/test/catalogue";
 import { E, legends, mockExperiments, setSlider } from "@/test/experiments";
 import { renderWithProviders } from "@/test/render";
 import { GlacierPage, GlacierPreview } from "./glacier-page";
@@ -26,7 +27,7 @@ const pick = (name: string) => act(() => fireEvent.click(screen.getByRole("radio
 async function setUp(title: string) {
   const buttons = await screen.findAllByRole("button", { name: E.checks.set_up });
   expect(buttons).toHaveLength(6);
-  const at = Object.values(E.checks.cases.glacier).findIndex((c) => c.title === title);
+  const at = Object.values<Words>(E.checks.cases.glacier).findIndex((c) => c.title === title);
   act(() => fireEvent.click(buttons[at]));
 }
 

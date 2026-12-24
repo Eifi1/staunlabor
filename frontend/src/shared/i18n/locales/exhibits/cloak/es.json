@@ -1,0 +1,200 @@
+{
+  "experiments": {
+    "cloak": {
+      "at": {
+        "tank": "En un depósito con la pared del fondo a rayas hay seis varillas de vidrio que parecen iguales. Se ven bien: sus bordes brillan, y a través de cada varilla las rayas de detrás aparecen desplazadas, más estrechas o más anchas, incluso invertidas.",
+        "pour": "Al verter un líquido transparente, cinco de las varillas desaparecen hasta donde están sumergidas, como si nunca hubieran estado allí. Solo una sigue viéndose. Las cinco son de vidrio de borosilicato como el Pyrex, y el líquido tiene su índice de refracción; la sexta es de vidrio de ventana corriente.",
+        "colour": "Pero vidrio y líquido son iguales en un solo color. Con luz blanca, mirando de cerca, queda un leve borde de color."
+      },
+      "view_tank": "El depósito de frente con las seis varillas ante la pared a rayas, arriba en el aire, abajo en el líquido",
+      "view_rays": "Visto desde arriba: rayos del ojo a través de una varilla de vidrio de borosilicato y otra de vidrio de ventana hasta la pared del fondo",
+      "view_trick": "Lo que refleja una cara de vidrio con incidencia normal, según el índice de refracción del líquido",
+      "tank": {
+        "air": "Aire",
+        "liquid": "Líquido"
+      },
+      "rays": {
+        "boro": "Vidrio de borosilicato",
+        "soda": "Vidrio de ventana",
+        "wall": "Pared del fondo",
+        "eye": "desde el ojo"
+      },
+      "trick": {
+        "caption": "Lo que refleja una cara con incidencia normal, según el índice de refracción del líquido, en escala logarítmica: vidrio de borosilicato (continua) y vidrio de ventana (discontinua). Donde el líquido alcanza el índice del vidrio, la curva se desploma. Marcados el agua y el aceite comestible; la línea vertical es su líquido.",
+        "water": "Agua",
+        "oil": "Aceite",
+        "axis_n": "Índice del líquido",
+        "axis_r": "reflejado por cara"
+      },
+      "play": {
+        "title": "Verter un líquido",
+        "hint": "Elija un líquido o ajuste su índice de refracción, y vea qué varillas desaparecen. «Igualar» da al líquido el índice del vidrio de borosilicato con la luz elegida.",
+        "match": "Igualar",
+        "light": "Luz",
+        "lights": {
+          "white": "blanca",
+          "one": "un color"
+        },
+        "liquid": "Líquido",
+        "liquids": {
+          "air": "Aire, 1,0003",
+          "water": "Agua, 1,333",
+          "oil": "Aceite comestible, 1,47",
+          "glycerol": "Glicerina, 1,4729",
+          "boro": "como el borosilicato, 1,4713",
+          "soda": "como el vidrio de ventana, 1,520",
+          "custom": "propio"
+        },
+        "index": "Índice del líquido",
+        "index_hint": "En la línea amarilla del sodio, 589 nm, como lo mide un refractómetro. Las marcas: agua, vidrio de borosilicato y vidrio de ventana.",
+        "wavelength": "Longitud de onda",
+        "wavelength_hint": "El color de la luz. Las marcas: azul (F, 486 nm), amarillo (D, 589 nm) y rojo (C, 656 nm).",
+        "acuity": "Agudeza visual",
+        "acuity_hint": "El ángulo más pequeño que el ojo distingue a 50 cm. Las marcas: 0,13′, la precisión con que el ojo alinea dos líneas, y 1′, agudeza normal.",
+        "caption": "El depósito de frente: arriba las varillas en el aire, abajo en el líquido, ante las rayas de la pared del fondo. Cinco varillas son de vidrio de borosilicato, la cuarta desde la izquierda es de vidrio de ventana. Cada raya se dibuja donde el rayo que atraviesa la varilla llega a la pared.",
+        "rays_caption": "Desde arriba: rayos paralelos del ojo (abajo) a través de una varilla de borosilicato y otra de vidrio de ventana hasta la pared del fondo, con luz blanca en rojo, verde y azul.",
+        "status": {
+          "boro_seen": "Las varillas de borosilicato se ven: las rayas aparecen desplazadas en el {{n}} % de su anchura.",
+          "boro_edges": "Las varillas de borosilicato casi han desaparecido: solo en los bordes, en el {{n}} % de su anchura, se desplazan las rayas.",
+          "boro_gone": "Las varillas de borosilicato han desaparecido.",
+          "soda_seen": "La varilla de vidrio de ventana se ve ({{n}} % de su anchura).",
+          "soda_edges": "De la varilla de vidrio de ventana solo se ven los bordes ({{n}} % de su anchura).",
+          "soda_gone": "La varilla de vidrio de ventana ha desaparecido."
+        },
+        "n_liquid_tile": "Índice del líquido",
+        "n_boro_tile": "Índice del borosilicato",
+        "r_boro_tile": "Reflejado por cara, borosilicato",
+        "r_soda_tile": "Reflejado por cara, vidrio de ventana",
+        "share_boro_tile": "Visible, borosilicato",
+        "share_soda_tile": "Visible, vidrio de ventana",
+        "m_boro_tile": "Ancho de las rayas, borosilicato",
+        "m_soda_tile": "Ancho de las rayas, vidrio de ventana",
+        "cross_tile": "Iguales a",
+        "cross_none": "en ningún color visible"
+      },
+      "model": {
+        "intro": "La página calcula lo que una varilla hace con la luz: lo que refleja su superficie, cómo desvía los rayos hacia la pared del fondo, dónde nota el ojo las rayas desplazadas y cómo dependen del color los índices de refracción. En todo cuenta solo la razón entre los índices del vidrio y del líquido.",
+        "fresnel_intro": "Cuando la luz pasa de una sustancia de índice n₁ a otra de índice n₂, una parte se refleja. Cuánto, lo dicen las ecuaciones de Fresnel (Wikipedia, «Fresnel equations»): con incidencia normal, alrededor del 4 % para el vidrio en el aire.",
+        "r0": "La parte reflejada con incidencia normal es el cuadrado de la diferencia de los dos índices dividida por su suma. Solo depende del salto del índice y es nula donde no lo hay.",
+        "angled": "Con incidencia oblicua, la parte depende de la dirección de vibración de la luz, s perpendicular y p paralela al plano de incidencia; la luz corriente toma la media. El ángulo en la segunda sustancia sale de la ley de Snell; más allá del ángulo límite todo se refleja.",
+        "r_numbers": "El vidrio de borosilicato, aquí el BOROFLOAT 33 de Schott con 1,4713 a 589 nm, refleja un 3,6 % por cara en el aire, un 0,24 % en el agua, quince veces menos, un 0,00002 % en aceite comestible de 1,47 y nada en un líquido de su mismo índice. El vidrio de ventana (1,520) refleja un 0,43 % en el agua.",
+        "ray_intro": "Una varilla vertical es un círculo en sección. Un rayo del ojo lejano que pasa a la distancia b del eje llega a la superficie con el ángulo θᵢ, se refracta según la ley de Snell y sale de la varilla por el otro lado con los mismos ángulos.",
+        "ray": "Al entrar, el rayo se desvía θᵢ − θₜ, y al salir otro tanto. Solo cuenta m, el índice del vidrio dividido por el del líquido: con m = 1 pasa recto.",
+        "wall": "Donde el rayo llega a la pared del fondo, a la distancia d tras el eje, frente al punto sin varilla: ahí las rayas aparecen desplazadas Δy. El ojo nota un desplazamiento que, desde su distancia E, abarca al menos su ángulo de resolución α.",
+        "wall_numbers": "A 50 cm, un ojo de agudeza normal distingue un minuto de arco (Wikipedia, «Visual acuity»): 0,16 mm en la pared del fondo, 5 cm tras las varillas de 10 mm de grosor. En el agua, las rayas tras una varilla de borosilicato se ven desplazadas en el 98 % de su anchura, en aceite comestible solo en los bordes, en el 13 %, en glicerina en el 17 %, y en un líquido de su mismo índice en ninguna parte.",
+        "lens_intro": "Cerca de su eje, la varilla es una lente convergente, en sección una lente esférica; en un líquido más denso se vuelve divergente (Wikipedia, «Lens»).",
+        "lens": "La distancia focal de una lente esférica, medida desde su centro (Wikipedia, «Ball lens»), con la razón m de los índices para una lente en un líquido. A través del centro de la varilla las rayas parecen M veces más anchas, invertidas donde M es negativo.",
+        "lens_numbers": "Una varilla de borosilicato tiene en el aire 7,8 mm de distancia focal, las rayas invertidas y reducidas a 0,19; en el agua 26,6 mm, invertidas y 1,14 veces más anchas. En el líquido en que desaparece el borosilicato, la varilla de vidrio de ventana tiene 78 mm de distancia focal: a través de ella las rayas parecen 2,78 veces más anchas, y se ve en el 95,0 % de su anchura.",
+        "colour_intro": "Todo índice depende del color. La página da a cada sustancia los dos términos de Cauchy (Wikipedia, «Cauchy's equation»), ajustados a su índice en una línea y a la diferencia entre la línea azul F y la roja C, la que también pide el número de Abbe (Wikipedia, «Abbe number»).",
+        "colour": "El índice es A más B dividido por el cuadrado de la longitud de onda. B sale de la diferencia entre azul y rojo, A del índice n₀ en la línea λ₀ en que se da.",
+        "crossing": "Vidrio y líquido tienen el mismo índice solo en la longitud de onda en que se cruzan sus dos curvas.",
+        "colour_numbers": "Vidrio de borosilicato: n_d = 1,47140 y n_F − n_C = 0,00714 según Schott, número de Abbe 66; vidrio de ventana: 1,520 y 0,00877 (Wikipedia, «Soda–lime glass»). Los líquidos dispersan más los colores: la página les da a todos el número de Abbe 56, supuesto según el agua con 55,8 (Daimon y Masumura, 2007) y los líquidos de inmersión de Cargille con 56,3 a 57,1. Igualado en amarillo, el líquido tiene en azul 0,0009 más que el vidrio, en verde 0,0003 más y en rojo 0,0004 menos: los bordes se siguen viendo en el 6,6 % de la anchura en azul, en el 0,9 % en verde, en el 1,2 % en rojo y en el 17 % en azul intenso a 436 nm. El aceite comestible de 1,47 iguala al vidrio a 451 nm, en el azul; la glicerina en ningún color visible."
+      },
+      "computed": {
+        "system": "Aquí nada cambia con el tiempo: la página calcula fórmulas cerradas y sigue cada rayo por separado, las mismas en el navegador que en el motor. Para la imagen envía rayo tras rayo por cada varilla, con luz blanca en rojo, verde y azul, y pinta cada raya donde el rayo llega a la pared, oscurecida por lo que reflejan las dos caras.",
+        "share": "Cuánto se ve de la varilla: del eje al borde el desplazamiento crece. La página busca por bisección la distancia b* en que alcanza el umbral del ojo; desde ahí hasta el borde la varilla se ve.",
+        "numbers": "Un ojo que alinea dos líneas con 0,13′ de precisión (Wikipedia, «Visual acuity») ve la varilla de vidrio de ventana en el líquido del borosilicato en el 99,4 % de su anchura en vez del 95,0 %; el borosilicato sigue desaparecido con luz amarilla.",
+        "left_out": "Se omiten: los extremos de las varillas y la luz que las recorre a lo largo; la luz reflejada de un lado a otro dentro de la varilla; las paredes planas del depósito, que solo desplazan un haz paralelo; la perspectiva del ojo (los rayos se toman paralelos); el desenfoque de las rayas; suciedad, rayaduras y burbujas en el vidrio; y que el índice de un líquido cambia con la temperatura, de modo que un ajuste vale solo a una temperatura."
+      },
+      "sweet": {
+        "trick": "Un cuerpo transparente solo se ve en su límite: allí refleja algo de luz y desvía el resto, de modo que lo que hay detrás aparece desplazado. Ambas cosas vienen del salto del índice de refracción en el límite, no del vidrio mismo. Si el líquido tiene el índice del vidrio, no hay salto: la luz pasa como si solo hubiera líquido. Eso vale exactamente para un solo color, porque vidrio y líquido refractan los colores de distinta manera.",
+        "numbers": "En la imagen: una cara de borosilicato refleja un 3,6 % en el aire, un 0,24 % en el agua, un 0,00002 % en aceite comestible y nada en su propio líquido; en el eje logarítmico la curva se desploma ahí. El vidrio de ventana solo cae en 1,520."
+      },
+      "symbols": {
+        "R0": "parte reflejada con incidencia normal",
+        "n12": "índices de refracción de las dos sustancias",
+        "Rsp": "parte reflejada, vibración perpendicular (s) y paralela (p) al plano de incidencia",
+        "R": "parte reflejada con luz corriente",
+        "theta": "ángulo de incidencia y ángulo en la segunda sustancia, desde la normal",
+        "b": "distancia del rayo al eje de la varilla",
+        "r": "radio de la varilla",
+        "m": "índice del vidrio dividido por el del líquido",
+        "ngl": "índice del vidrio y del líquido",
+        "D": "desviación del rayo por la varilla",
+        "dy": "desplazamiento de las rayas en la pared del fondo",
+        "d": "distancia del eje de la varilla a la pared del fondo",
+        "E": "distancia del ojo a la varilla",
+        "alpha": "ángulo más pequeño que distingue el ojo",
+        "f": "distancia focal de la varilla, desde su eje",
+        "M": "cuántas veces más anchas parecen las rayas a través del centro",
+        "n": "índice de refracción a la longitud de onda λ",
+        "lambda": "longitud de onda",
+        "A": "primer término de Cauchy",
+        "B": "segundo término de Cauchy",
+        "nFC": "índice en la línea azul F y en la roja C",
+        "n0": "índice con que se da una sustancia, y su línea",
+        "V": "número de Abbe",
+        "lstar": "longitud de onda en que vidrio y líquido son iguales",
+        "ABg": "términos de Cauchy del vidrio",
+        "ABl": "términos de Cauchy del líquido",
+        "bstar": "distancia desde la que el desplazamiento alcanza el umbral",
+        "s": "parte visible de la anchura"
+      }
+    },
+    "checks": {
+      "cases": {
+        "cloak": {
+          "air": {
+            "title": "Vidrio en el aire: 3,632 % por cara",
+            "setting": "Las varillas en el aire, luz en la línea amarilla del sodio (589 nm).",
+            "reads": "Wikipedia: con incidencia normal R₀ = |(n₁ − n₂)/(n₁ + n₂)|²; para el vidrio común (n₂ ≈ 1,5) en el aire (n₁ = 1) alrededor del 4 %, el 8 % para las dos caras de un cristal. Schott: el BOROFLOAT 33 tiene el índice 1,47133 a 589,3 nm (valores de referencia). Wikipedia: el aire tiene 1,000293 a 589,29 nm.",
+            "why": "Comprueba lo que refleja una cara del borosilicato en el aire, con el índice medido por Schott en vez de la curva de la página: ((1,47133 − 1,000293)/(1,47133 + 1,000293))² = 0,036320. La curva de la página queda 6·10⁻⁶ por encima del valor de Schott a 589,3 nm. Permitido: 10⁻⁴."
+          },
+          "water": {
+            "title": "Vidrio en el agua: 0,2433 % por cara",
+            "setting": "Las varillas en el agua (1,333), luz a 589 nm.",
+            "reads": "Wikipedia: R₀ = |(n₁ − n₂)/(n₁ + n₂)|². Schott: el BOROFLOAT 33 tiene el índice 1,47133 a 589,3 nm. Wikipedia: el agua tiene 1,333 a 589,29 nm.",
+            "why": "Comprueba el salto entre vidrio y agua: ((1,47133 − 1,333)/(1,47133 + 1,333))² = 0,0024332, quince veces menos que en el aire. Los 6·10⁻⁶ de la página son 4·10⁻⁵ de ese salto, el doble en R₀. Permitido: 2·10⁻⁴."
+          },
+          "lens": {
+            "title": "La varilla en el agua: f = 26,59 mm",
+            "setting": "Una varilla de borosilicato de 10 mm de grosor en el agua; luz a 589 nm.",
+            "reads": "Wikipedia: una lente esférica de diámetro D e índice n tiene la distancia focal efectiva EFL = nD/(4(n − 1)) y la distancia focal posterior BFL = EFL − D/2, es decir, medida desde su centro. Wikipedia: en un medio de índice mayor, el comportamiento de una lente se invierte.",
+            "why": "Comprueba la varilla como lente cerca de su eje: n = 1,47133/1,333 = 1,10377, EFL = 1,10377 · 10 mm/(4 · 0,10377) = 26,59 mm. La página calcula con su propio índice, desviado 6·10⁻⁵ del salto desde 1. Permitido: 2·10⁻⁴.",
+            "step": "La fuente da la esfera en el aire. En una sección por el eje, un rayo en la varilla sigue el mismo círculo que en una esfera por su centro, y en un líquido la refracción solo depende de la razón de los índices: n_g/n_w ocupa el lugar de n."
+          },
+          "cauchy": {
+            "title": "Azul intenso, 435,8 nm: 1,48026 por 1,48015",
+            "setting": "Luz de un color, 435,8 nm, la longitud de onda más corta de la tabla de Schott.",
+            "reads": "Schott: el BOROFLOAT 33 tiene el índice 1,48015 a 435,8 nm, n_d (587,6 nm) = 1,47140 y n_F − n_C = 71,4·10⁻⁴ (valores de referencia). Wikipedia: normalmente bastan dos términos, n(λ) = A + B/λ². Wikipedia: el número de Abbe es (n_d − 1)/(n_F − n_C) con las líneas F, d y C.",
+            "why": "Comprueba los colores de la página con un valor medido que no usa: dos términos ajustados a n_d y n_F − n_C dan 1,48026, Schott mide 1,48015. En los seis valores de Schott, los dos términos se desvían como mucho 1,06·10⁻⁴, aquí. Permitido: 10⁻⁴ relativo."
+          },
+          "christiansen": {
+            "title": "El aceite comestible iguala al vidrio a 451,0 nm",
+            "setting": "Aceite comestible (1,47 a 589 nm, número de Abbe 56) y vidrio de borosilicato.",
+            "reads": "Wikipedia: el líquido se elige de modo que las curvas de dispersión coincidan en una longitud de onda; en ella la celda se comporta como un disco homogéneo. Wikipedia: n(λ) = A + B/λ². Wikipedia: el aceite vegetal tiene 1,47. Schott: n_d = 1,47140, n_F − n_C = 71,4·10⁻⁴.",
+            "why": "Comprueba con qué color vidrio y aceite son iguales: A_g = 1,46057 y B_g = 0,0037389 µm² para el vidrio, A_l = 1,45734 y B_l = 0,0043950 µm² para el aceite; las curvas se cruzan a 451,0 nm. Permitido: 10⁻⁹.",
+            "step": "Ninguna fuente da el cruce como fórmula: igualando los dos índices como A + B/λ² resulta 1/λ² = (A_l − A_g)/(B_g − B_l). B sale para cada sustancia de n_F − n_C, para el aceite de su número de Abbe supuesto de 56 como (n_D − 1)/56."
+          },
+          "vanish": {
+            "title": "En su propio líquido: nada que ver",
+            "setting": "Un líquido con el índice del borosilicato a 589 nm, 1,47134.",
+            "reads": "Wikipedia: cuando dos sustancias del mismo índice están en contacto, la luz pasa de una a otra sin reflexión ni refracción; en un experimento casero popular, una varilla de vidrio se vuelve casi invisible en un líquido transparente de índice ajustado. Wikipedia: R₀ = |(n₁ − n₂)/(n₁ + n₂)|².",
+            "why": "Comprueba que sin salto del índice ninguna raya se desplaza: la varilla se ve en el 0 % de su anchura y no refleja nada. Permitido: 10⁻¹²."
+          }
+        }
+      },
+      "symbols": {
+        "cloak_R0": "parte reflejada por cara, incidencia normal",
+        "cloak_ng": "índice de refracción del vidrio",
+        "cloak_na": "índice de refracción del aire",
+        "cloak_nw": "índice de refracción del agua",
+        "cloak_EFL": "distancia focal, desde el centro",
+        "cloak_Drod": "diámetro de la varilla",
+        "cloak_nrel": "índice del vidrio dividido por el del agua",
+        "cloak_n": "índice de refracción a la longitud de onda λ",
+        "cloak_lambda": "longitud de onda",
+        "cloak_A": "primer término de Cauchy",
+        "cloak_B": "segundo término de Cauchy",
+        "cloak_nFC": "índice en la línea azul F y en la roja C",
+        "cloak_nd": "índice en la línea amarilla d",
+        "cloak_ABg": "términos de Cauchy del vidrio",
+        "cloak_ABl": "términos de Cauchy del aceite",
+        "cloak_nD": "índice del aceite en la línea D del sodio",
+        "cloak_V": "número de Abbe del aceite",
+        "cloak_nl": "índice de refracción del líquido",
+        "cloak_D": "desviación de un rayo"
+      }
+    }
+  }
+}

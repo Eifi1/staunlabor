@@ -1,0 +1,204 @@
+{
+  "experiments": {
+    "ticking": {
+      "at": {
+        "flasher": "An indicator, as on a car. A battery slowly fills a store. Once it is full enough the lamp goes on and empties it; once it is empty enough the lamp goes off, and all begins anew.",
+        "play": "Nobody sets the beat. Change the battery, the resistor and the thresholds until the ticking stops: there are two ways. Then send pulses from outside, as the sinus node does in the heart."
+      },
+      "view_scene": "On the left a store that fills and empties, above it an indicator lamp, on the right the voltage over time between two thresholds",
+      "view_swing": "On the left speed against displacement, on the right the displacement over time, both for van der Pol's equation",
+      "view_goals": "Where the voltage heads for with the lamp dark and with it lit, for different resistors",
+      "scene": {
+        "on": "goes on: {{v}} V",
+        "off": "goes off: {{v}} V",
+        "lamp": "light",
+        "pulse": "pulses",
+        "battery": "battery {{v}} V",
+        "last": "the last {{s}} s"
+      },
+      "play": {
+        "title": "The indicator",
+        "hint": "A capacitor for a store, a battery, two resistors, a switch with two thresholds. The values are made up, not taken from a car.",
+        "caption": "The voltage in the store rises to the upper threshold and falls to the lower one. If the lamp flickers faster than three times a second, it is drawn evenly bright here.",
+        "supply": "Battery",
+        "supply_hint": "The voltage the store tries to fill up to.",
+        "fill": "Filling resistor",
+        "fill_hint": "The larger, the more slowly the store fills.",
+        "store": "Size of the store",
+        "store_hint": "Twice the size means everything takes twice as long.",
+        "upper": "Upper threshold",
+        "upper_hint": "Here the lamp goes on.",
+        "lower": "Lower threshold",
+        "lower_hint": "Here the lamp goes off.",
+        "pulses": "Pulses from outside",
+        "pulses_hint": "A short push switches the dark lamp on at once if the store is above the lower threshold.",
+        "pulse_rate": "Pulses a minute",
+        "pulse_rate_hint": "The mark shows the indicator's own beat.",
+        "tile_rate": "Its own beat",
+        "tile_rate_note": "Rule for indicators: {{a}} to {{b}}. Heart at rest: {{c}} to {{d}}.",
+        "tile_paced": "With pulses",
+        "tile_dark": "Dark",
+        "tile_lit": "Lit",
+        "never": "never ends",
+        "tile_goal": "Goal while lit",
+        "tile_goal_note": "must lie below {{v}} V",
+        "tile_least": "Smallest resistor",
+        "tile_least_note": "below it stays lit",
+        "status": {
+          "ticks": "It ticks by itself: {{n}} times a minute, each time {{dark}} s dark and {{lit}} s lit.",
+          "fast": "It ticks {{n}} times a minute. That is too fast to count along.",
+          "dark": "No ticking: the store fills to {{v}} V at most and does not get over the upper threshold. It stays dark.",
+          "lit": "No ticking: the battery refills so fast that the store does not fall below {{v}} V. It stays lit.",
+          "both": "No ticking: both states can last. Dark stays dark, lit stays lit.",
+          "both_pulses": "No ticking: a pulse switches the lamp on, and then it stays lit.",
+          "led": "The pulses lead: the lamp goes on at every pulse, {{n}} times a minute.",
+          "mixed": "The pulses do not lead: the lamp goes on some {{n}} times a minute, some {{own}} of them by itself.",
+          "missed": "The lamp answers only some {{n}} of {{all}} pulses a minute. The others come while it is still lit or the store is still too empty."
+        }
+      },
+      "swing": {
+        "title": "From round to jerky",
+        "hint": "One equation that can do both: swing like a pendulum and tip like the indicator.",
+        "caption": "Inside the pale stripe the swing is driven, outside it is braked. The thick line is the path on which everything ends, the thin one is your start.",
+        "mu": "Strength μ",
+        "mu_hint": "How strongly it is driven and braked. At 0 neither happens.",
+        "start": "Start at",
+        "start_hint": "It is let go this far out.",
+        "round": "Round",
+        "jerky": "Jerky",
+        "phase": "Speed against displacement",
+        "time": "Displacement over time",
+        "tile_period": "Time for one swing",
+        "tile_size": "Displacement at the goal",
+        "tile_own": "each start keeps its own",
+        "tile_between": "Time between −1 and 1",
+        "tile_between_note": "a third if the swing is round",
+        "status": {
+          "free": "Without drive and brake every swing keeps its size, here {{last}}.",
+          "arrived": "From a start at {{start}} it ends at a displacement of {{last}}. It does so from any start.",
+          "growing": "It is still growing: the displacement is at {{last}}, the goal at {{goal}}.",
+          "shrinking": "It is still shrinking: the displacement is at {{last}}, the goal at {{goal}}."
+        }
+      },
+      "goals": {
+        "dark": "goal in the dark",
+        "lit": "goal while lit",
+        "on": "goes on",
+        "off": "goes off",
+        "stays": "stays lit",
+        "ticks": "ticks",
+        "axis": "filling resistor, kΩ",
+        "caption": "The indicator from above with 12 V. It ticks as long as both goals lie outside the coloured band, one above and one below."
+      },
+      "model": {
+        "intro": "There is a voltage in the store. It always heads for a goal, fast at first and then ever more slowly.",
+        "filling": "The further away the goal, the faster the voltage changes. The time τ says how sluggish the store is.",
+        "goals": "In the dark the goal is the battery. With the lamp lit some of it runs off through the lamp while the battery goes on filling. The goal then lies lower, and the store is quicker.",
+        "numbers": "For the indicator above the goals are 12 V and 3 V, the thresholds 8 V and 4 V. It is dark for 0.52 s and lit for 0.30 s, together 0.82 s: 73 times a minute.",
+        "period": "One beat lasts as long as the way from the lower threshold to the upper one and back. Both parts grow with the store: twice the store, half the beat.",
+        "condition": "The goal while lit must lie below the lower threshold, and the goal in the dark above the upper one. Otherwise the voltage comes to rest before, and nothing ticks.",
+        "heart": "In the heart's sinus node, too, the voltage of the cells rises slowly to a threshold, then they fire and begin anew. Other cells in the heart can do so as well, but more slowly. The sinus node's pulse reaches them before they are ready themselves, and so it sets the beat.",
+        "pulses": "It is the same in the model: pulses at 90 a minute lead the indicator, which would come to 73 on its own. Pulses at 60 a minute do not lead it. It then goes on 90 times a minute, 60 of them by itself, and the beat becomes uneven.",
+        "pol_intro": "In the 1920s Balthasar van der Pol found an equation that leads from the round swing to the tipping one. He called the tipping kind a relaxation oscillation. In 1928 he and J. van der Mark built an electrical model of the heart from three such oscillators.",
+        "pol": "Without the middle part it is a pendulum. The middle part drives while x is between −1 and 1, and brakes outside. So small swings grow, large ones shrink, and all end at the same one. In mathematics it is called a limit cycle.",
+        "limits": "If μ is small, one swing takes as long as the pendulum's. If μ is large, the time grows with μ: slow creeping takes turns with sudden jumps.",
+        "pol_numbers": "The displacement at the goal is always nearly 2. At μ = 0.1 one swing takes 6.29, at μ = 10 already 19.1; there the simple value 1.61·μ is still 2.9 too small. The round swing spends a third of its time between −1 and 1, the jerky one at μ = 10 only 7%.",
+        "real": "The model shows only what they share. In older cars a bimetal strip that warmed and cooled broke the current; today a relaxation oscillator in the control unit does it, and the clicking often comes from the loudspeaker. A heart cell is no capacitor with a switch: it has several kinds of channels in its skin, and nerves make it quicker or slower.",
+        "more": "Related exhibits:"
+      },
+      "computed": {
+        "system": "The indicator has two states, dark and lit. In each a linear equation of first order holds, and that one can be solved exactly.",
+        "exact": "The distance to the goal shrinks by the same share in equal times. So one can work out when the next threshold is reached, and the computer jumps from event to event: a threshold or a pulse.",
+        "solved": "How the indicator answers pulses is counted over 240 of them. Van der Pol's equation has no such solution; it is computed with the classical Runge–Kutta method in steps of 0.005. The times agree with J. A. Zonneveld's table (1966).",
+        "left_out": "Left out are the time the switch itself needs, the lamp's own circuit, and all that makes parts age and drift. Real clocks of this kind never tick quite evenly."
+      },
+      "sweet": {
+        "trick": "No one has to set the beat. It takes a steady supply, a store and two thresholds. The trick: neither of the two states may arrive where it is heading. The dark one wants to reach 12 V and is interrupted at 8 V, the lit one wants to reach 3 V and is interrupted at 4 V.",
+        "numbers": "If a state does arrive, the ticking is over. With an 8 V battery the store never gets over the upper threshold: it stays dark. With 50 kΩ or less the battery refills so fast that the store no longer gets below 4 V: it stays lit.",
+        "slower": "So filling faster means ticking faster only up to a point. It is fastest at about 65 kΩ, 75 times a minute. At 52 kΩ it is down to 61, because the lamp needs 0.62 s to empty the store."
+      },
+      "symbols": {
+        "tau": "time in which the distance to the goal shrinks to 37%",
+        "v": "voltage in the store",
+        "g": "the voltage's goal",
+        "t": "time",
+        "Vs": "voltage of the battery",
+        "R": "filling resistor",
+        "r": "resistor the store runs out through while lit",
+        "C": "capacitance of the store",
+        "gd": "goal in the dark",
+        "gl": "goal while lit",
+        "taud": "τ in the dark",
+        "taul": "τ while lit",
+        "T": "time for one beat",
+        "hi": "upper threshold",
+        "lo": "lower threshold",
+        "x": "displacement",
+        "mu": "strength of drive and brake",
+        "Tp": "time for one swing, in the equation's unit of time",
+        "h": "time to the next event",
+        "tpol": "time, in the equation's unit"
+      }
+    },
+    "checks": {
+      "cases": {
+        "ticking": {
+          "dark": {
+            "title": "0.520 s dark",
+            "setting": "12 V, 75 kΩ, 10 µF, thresholds at 4 and 8 V, no pulses.",
+            "reads": "Wikipedia: the time from the lower to the upper threshold is RC times the logarithm of the ratio of the distances to the battery's voltage.",
+            "why": "Checks how long the indicator is dark: 0.75 s times ln 2."
+          },
+          "period": {
+            "title": "0.822 s for one beat",
+            "setting": "As above: 12 V, 75 kΩ, 10 µF, thresholds at 4 and 8 V.",
+            "reads": "The dark time and the lit time, each up to its threshold.",
+            "why": "Checks the whole beat, with the lit time.",
+            "step": "The source works out only the filling. While lit both resistors hang on the store: goal 12 V · 25/100 = 3 V, τ = 18.75 kΩ · 10 µF = 0.1875 s. The same solution gives 0.1875 s · ln 5 = 0.302 s."
+          },
+          "stuck": {
+            "title": "From 50 kΩ down it stays lit",
+            "setting": "12 V, 50 kΩ to fill, 25 kΩ while lit, lower threshold 4 V.",
+            "reads": "The goal while lit lies exactly on the lower threshold.",
+            "why": "Checks the smallest resistor, below which it no longer ticks.",
+            "step": "The source says in words that the lamp never goes off if R is too small. The limit is where V_s·r/(R + r) reaches the lower threshold: 12 · 25/(R + 25) = 4 gives R = 50 kΩ."
+          },
+          "led": {
+            "title": "90 pulses lead a beat of 73",
+            "setting": "The indicator with 73 a minute, and 90 pulses a minute.",
+            "reads": "If every pulse comes before its own threshold, the beat is the pulses'.",
+            "why": "Checks that the quicker clock leads, as the sinus node does in the heart.",
+            "step": "The source describes it in the heart: the quicker one sets off the slower ones before they are ready themselves. Here a pulse comes every 0.667 s, and the indicator alone would need 0.822 s. So it goes on 90 times a minute."
+          },
+          "jerky": {
+            "title": "μ = 10: one swing takes 19.078",
+            "setting": "Van der Pol's equation with μ = 10.",
+            "reads": "Zonneveld's table gives 19.07837 for 10.",
+            "why": "Checks the time of the jerky swing against a computation of 1966."
+          },
+          "round": {
+            "title": "μ = 0.5: one swing takes 6.381",
+            "setting": "Van der Pol's equation with μ = 0.5.",
+            "reads": "The series for small μ, here up to the fourth power.",
+            "why": "Checks the time of the nearly round swing: a little longer than 2π."
+          }
+        }
+      },
+      "symbols": {
+        "ticking_Td": "dark time",
+        "ticking_R": "filling resistor",
+        "ticking_C": "capacitance of the store",
+        "ticking_Vs": "voltage of the battery",
+        "ticking_hi": "upper threshold",
+        "ticking_lo": "lower threshold",
+        "ticking_T": "time for one beat or one swing",
+        "ticking_taud": "sluggishness in the dark, RC",
+        "ticking_taul": "sluggishness while lit",
+        "ticking_gl": "goal while lit",
+        "ticking_r": "resistor the store runs out through while lit",
+        "ticking_n": "beats a minute",
+        "ticking_mu": "strength of drive and brake"
+      }
+    }
+  }
+}

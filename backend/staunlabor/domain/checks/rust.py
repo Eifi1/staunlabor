@@ -10,7 +10,7 @@ chosen a millimetre deep and grows with that depth: the case shows the order of 
 more. The fits for zinc and steel were read in the Nippon Steel report itself, in full.
 
 There is no time loop: the page draws the browser port (``simulate/rust.ts``), held to
-this engine by ``engine-cases.json``. The expected values are worked here from the
+this engine by ``simulate/cases``. The expected values are worked here from the
 sources' numbers, never by the engine's functions.
 """
 

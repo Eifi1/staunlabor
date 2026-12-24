@@ -1,0 +1,197 @@
+{
+  "experiments": {
+    "tensegrity": {
+      "at": {
+        "prism": "Sobre la mesa hay una pequeña torre: tres palos de madera de 17,8 cm que no se tocan en ningún punto. Dos triángulos de hilo de pescar unen sus extremos, y otras tres cuerdas van del pie de cada palo a la punta del siguiente.",
+        "turn": "Gire la parte de arriba y vuelve atrás; suéltela, y queda como antes. Ate las tres cuerdas laterales un milímetro más largas, y los mismos palos se derrumban en un revoltijo flojo.",
+        "question": "¿Por qué la parte de arriba queda girada 150°, y de dónde viene la rigidez si solo cuerdas sujetan los palos?"
+      },
+      "view_scene": "El prisma: tres palos, dos triángulos de cuerdas de los extremos, tres cuerdas laterales",
+      "view_chart": "El par de la mano en función del giro",
+      "view_trick": "La longitud de la cuerda lateral en función del giro",
+      "view_modes": "Los 18 valores propios de la matriz de rigidez",
+      "scene": {
+        "hand": "mano {{torque}} mN·m",
+        "twist": "giro {{deg}}°"
+      },
+      "chart": {
+        "axis_twist": "giro de arriba",
+        "axis_torque": "par de la mano (mN·m)",
+        "caption": "El par que necesita una mano para sostener la parte de arriba en cada giro: nulo a 150°, de vuelta hacia allí por ambos lados, tanto más empinado cuanto más tensas las cuerdas. Sombreado: donde todas las cuerdas cuelgan flojas. La escala llega hasta los pares a 135° y 165°; más allá la curva sale del marco."
+      },
+      "trick": {
+        "tied": "atada a",
+        "axis_twist": "giro de arriba",
+        "axis_length": "cuerda lateral (mm)",
+        "caption": "La longitud de la cuerda lateral en función del giro, con la longitud de los palos fija y las cuerdas de los extremos justo tensas: la más corta a 150°. A trazos, la longitud a la que está atada; donde la curva queda por debajo, la cuerda cuelga floja y la parte de arriba gira libremente."
+      },
+      "modes": {
+        "loose": "1 mm floja",
+        "fits": "justa",
+        "tight": "1 mm más corta",
+        "axis": "valor propio (N/m)",
+        "caption": "Los 18 valores propios de la matriz de rigidez para sus palos, con las cuerdas laterales atadas un milímetro demasiado largas, justas y un milímetro más cortas; los nulos contados a la izquierda, el del giro (el séptimo) dibujado más grande. Solo la tracción lo levanta del cero."
+      },
+      "play": {
+        "title": "Girar, tensar, soltar",
+        "hint": "Arrastre de lado el triángulo de arriba, o mueva el giro, para girar la parte de arriba con la mano; «Soltar» la deja volver sola. Las cuerdas laterales atadas más cortas tiran más; atadas más largas, el prisma se afloja.",
+        "caption": "El prisma visto un poco desde arriba, o desde arriba del todo: los palos empujan (rojo), las cuerdas tiran (azul, más gruesas cuanto más tiran), una cuerda floja cuelga a trazos. El arco verde es el empuje de la mano sobre la parte de arriba.",
+        "let_go": "Soltar",
+        "view": "Vista",
+        "view_side": "De lado",
+        "view_top": "Desde arriba",
+        "twist": "Giro de arriba",
+        "twist_hint": "Medido a lo largo de un palo, de su pie a su punta. Contado desde el prisma recto, cuyas cuerdas laterales están verticales, son 120° menos.",
+        "tighten": "Cuerdas laterales atadas más cortas",
+        "tighten_hint": "Que la longitud justa: más es más tenso, bajo cero más flojo. Las cuerdas de los extremos siguen en 76,2 mm.",
+        "strut": "Longitud de los palos",
+        "strut_hint": "El modelo de Burkhardt tiene 7 pulgadas, 177,8 mm. Con 111,9 mm las cuerdas laterales salen tan largas como las de los extremos: nueve cuerdas iguales.",
+        "status": {
+          "rest": "Se sostiene a 150°: las cuerdas laterales tiran con {{side}} N, los palos empujan con {{strut}} N.",
+          "fits": "Justa: se sostiene a 150°, pero sin tracción en las cuerdas un pequeño giro no cuesta nada, y se tambalea.",
+          "loose": "Floja: de {{lo}}° a {{hi}}° todas las cuerdas cuelgan flojas, y ahí la parte de arriba gira libremente.",
+          "held": "Sostenida a {{twist}}°: la mano necesita {{torque}} mN·m, el prisma empuja de vuelta hacia 150°.",
+          "held_free": "Sostenida a {{twist}}°: todas las cuerdas cuelgan flojas, la mano no siente nada.",
+          "touch": "Aquí los palos se cruzarían: un prisma real se atasca."
+        },
+        "twist_tile": "Giro",
+        "height_tile": "Altura",
+        "side_tile": "Cuerda lateral tira",
+        "end_tile": "Cuerda de extremo tira",
+        "strut_tile": "Palo empuja",
+        "torque_tile": "Par de la mano",
+        "stiffness_tile": "Rigidez frente al giro",
+        "mode_tile": "Valor propio del giro",
+        "mode_note": "{{n}} de los 18 valores propios nulos",
+        "gap_tile": "Separación entre palos",
+        "free_tile": "Gira libre, a cada lado",
+        "free_note": "de {{lo}}° a {{hi}}°"
+      },
+      "model": {
+        "intro": "Burkhardt describe el prisma sobre un cilindro: las esquinas del triángulo de abajo a 0°, 120° y 240° sobre un círculo de radio r, las de arriba giradas θ y más altas en h. Cada palo va de un pie a la esquina de arriba del mismo nombre, cada cuerda lateral de ahí a la esquina de arriba anterior.",
+        "chord": "La longitud de una cuerda geométrica entre dos puntos de un cilindro de radio r, a partir de su diferencia de altura y de ángulo.",
+        "side_intro": "Con la longitud s de los palos fija, la cuerda geométrica del palo da la altura, y de ella sale la cuerda lateral, 120° atrás:",
+        "side": "La cuerda lateral con el giro θ: la más corta donde sin(θ − π/3) = 1, a θ = 150°.",
+        "side_numbers": "Los palos de 7 pulgadas y las cuerdas de los extremos de 3 pulgadas de Burkhardt (r = 43,99 mm) dan 157,82 mm, 6,2135 pulgadas. Atada a esa longitud, la cuerda lateral sostiene el prisma a 150°: cualquier giro tendría que estirarla.",
+        "force_intro": "Qué fuerzas lo sostienen ahí, Tibert y Pellegrino lo escriben en densidades de fuerza, la fuerza de cada elemento dividida por su longitud: en cada esquina se equilibran.",
+        "balance": "En cada esquina las densidades de fuerza por las direcciones de los elementos suman cero; en vertical, un palo y una cuerda lateral se reparten la altura, así que sus densidades de fuerza son iguales y opuestas; en horizontal, un prisma estable exige q_l² = 3·q_b·q_t.",
+        "force_numbers": "Con triángulos iguales, las cuerdas laterales llevan √3 veces la densidad de fuerza de las cuerdas de los extremos, los palos −√3: el único estado de autotensión que dan Aloui et al. Atadas 1 mm más cortas, las cuerdas laterales tiran con 3,41 N, las de los extremos con 0,95 N, y los palos empujan con 3,84 N: 21,6, 12,5 y −21,6 N/m.",
+        "stretch_intro": "De dónde viene la tracción: las cuerdas laterales están atadas más cortas que la longitud justa, el nailon se estira, y el prisma se asienta en el radio en que la energía de las cuerdas es mínima.",
+        "stretch": "Una cuerda tira en proporción a su estiramiento, una floja nada; el prisma toma el radio en que la energía de las cuerdas ya no baja.",
+        "stretch_numbers": "Un hilo de nailon de 0,5 mm (2,93 GPa) tiene EA = 575 N. Las cuerdas se estiran un 0,6 %, el radio crece de 43,99 a 44,07 mm, y el prisma mide 156,1 mm de alto.",
+        "hand_intro": "Una mano que gira la parte de arriba siente lo rápido que sube la energía de las cuerdas con el giro:",
+        "hand": "El par contra el que sostiene la mano: nulo a 150° y de vuelta hacia allí por ambos lados; su pendiente ahí, la rigidez frente al giro, crece con la tracción T.",
+        "hand_numbers": "Llevada a 140°, la mano necesita 50,2 mN·m y la parte de arriba sube 1,2 mm; llevada a 160°, 50,2 mN·m en el otro sentido, y baja 0,9 mm. A 120° hacen falta 0,42 N·m, con las cuerdas laterales tirando con 13,3 N. La rigidez es de 0,218 N·m por radián, 3,8 mN·m por grado. A 165° los palos pasan a 1,6 mm uno del otro.",
+        "loose": "Atadas demasiado largas, todas las cuerdas cuelgan flojas en un tramo de giros: un milímetro de más, de 132,3° a 167,7°, y la parte de arriba se bambolea 17,7° a cada lado."
+      },
+      "computed": {
+        "system": "El prisma como un solo sistema: seis esquinas con tres coordenadas cada una, 18 incógnitas, y doce elementos. Su rigidez es la matriz de rigidez tangente de Guest:",
+        "matrix": "Cada elemento aporta su rigidez axial, menos su densidad de fuerza, a lo largo de su dirección, y su densidad de fuerza en todas las direcciones (su matriz de tensiones). Los valores propios λ de la matriz son las rigideces del prisma, sus vectores propios las maneras en que se mueve.",
+        "maxwell_intro": "Cuántos valores propios nulos esperar lo dice la regla de Maxwell, ampliada por Calladine (en la tesis de Tibert):",
+        "maxwell": "Tres veces las esquinas, menos los elementos y los seis movimientos de conjunto, es igual a los mecanismos menos los estados de autotensión. Para el prisma, cero: un estado de autotensión, luego un mecanismo – la parte de arriba gira y baja a la vez, sin estirar al principio ningún elemento.",
+        "solved": "Calculado en el navegador: el radio partiendo cien veces por la mitad el intervalo de ∂E/∂r entre las cuerdas de los extremos justo tensas y los palos tumbados; dónde se detiene la parte de arriba, por bisección sobre el signo del par; los 18 valores propios con las rotaciones de Jacobi, cada una de las cuales anula un término fuera de la diagonal, barrido tras barrido.",
+        "modes_numbers": "El prisma de Burkhardt atado 1 mm más corto: seis valores propios nulos (el prisma moviéndose en bloque), el del giro 73,4 N/m, los de las cuerdas desde 5,08 kN/m, los de los palos 5,66 MN/m. Sin tracción también el del giro es nulo, siete en total; un milímetro flojo, nueve.",
+        "left_out": "Se deja fuera: la gravedad (unos gramos frente a newtons de tracción); el acortamiento de los propios palos en la forma; nudos y armellas; la forma de un prisma flojo, que sus cuerdas no fijan (la página dibuja sus triángulos con la longitud de sus cuerdas); giros que rompen la simetría de orden tres; lo rápido que vuelve la parte de arriba."
+      },
+      "sweet": {
+        "trick": "El «truco» de Burkhardt: con la longitud de los palos fija, al girar la parte de arriba los extremos de cada cuerda lateral primero se acercan y luego vuelven a alejarse. Atada a la longitud más corta, a 150°, la parte de arriba no puede girar sin estirar una cuerda: así las cuerdas sujetan los palos donde están.",
+        "numbers": "Cerca de 150° la longitud de la cuerda apenas cambia: un milímetro de más deja girar la parte de arriba 17,7° a cada lado. Por eso hay que atarla más corta: la tracción endurece el único movimiento que las longitudes solas no detienen, 0,218 N·m por radián con 3,41 N."
+      },
+      "symbols": {
+        "l": "longitud de una cuerda geométrica",
+        "dz": "diferencia de altura",
+        "r": "radio del círculo de los triángulos",
+        "dtheta": "diferencia de ángulo",
+        "t": "longitud de una cuerda lateral",
+        "s": "longitud de un palo",
+        "theta": "giro de arriba, a lo largo de un palo",
+        "q": "densidad de fuerza, fuerza entre longitud (tracción positiva)",
+        "x": "posición de una esquina",
+        "qsl": "densidad de fuerza de un palo y de una cuerda lateral",
+        "qbt": "densidad de fuerza de las cuerdas de los extremos de abajo y de arriba",
+        "T": "tracción de una cuerda",
+        "EA": "rigidez axial del hilo, módulo por sección",
+        "l0": "longitud de una cuerda sin estirar",
+        "E": "energía de las cuerdas",
+        "M": "par de la mano",
+        "k": "rigidez frente al giro a 150°",
+        "K": "matriz de rigidez, 18 por 18",
+        "a": "dirección de un elemento en sus dos esquinas",
+        "g": "rigidez axial de un elemento, y esta menos su densidad de fuerza",
+        "S": "matriz de tensiones de un elemento",
+        "lambda": "un valor propio, una rigidez",
+        "v": "un vector propio, una manera de moverse",
+        "j": "esquinas, 6",
+        "b": "elementos, 12",
+        "m": "mecanismos",
+        "ss": "estados de autotensión"
+      }
+    },
+    "checks": {
+      "cases": {
+        "tensegrity": {
+          "burkhardt": {
+            "title": "El modelo de Burkhardt: la cuerda lateral de 6,2135 pulgadas",
+            "setting": "Palos de 7 pulgadas, cuerdas de los extremos de 3 pulgadas, las cuerdas laterales atadas justas.",
+            "reads": "Burkhardt: minimizar s² + 2r² cos θ − 2r² cos(2π/3 − θ); la solución es θ = 5π/6 = 150°. En su experimento s = 7 y u = 3, así que r² = 3 y t² = 49 − 6√3 = 38,6077: t = 6,2135 pulgadas (158 mm). Atada en este mínimo, la estructura es estable: el «truco».",
+            "why": "Comprueba la cuerda lateral de la página frente a la cifra de la fuente: √(49 − 6√3) = 6,2135 pulgadas = 157,82 mm. La misma fórmula por otra mano: exacto."
+          },
+          "twist": {
+            "title": "Soltada a 120°, de vuelta a 150°",
+            "setting": "El modelo de Burkhardt atado 1 mm más corto, la parte de arriba sostenida a 120°, luego soltada.",
+            "reads": "Burkhardt: θ = 5π/6 = 150°. Wikipedia: los triángulos de las puntas y de los pies de las barras están girados entre sí 5π/6 radianes (150 grados). Tibert y Pellegrino: contado desde el cable lateral vertical, la barra es más larga en θ = π(1/2 − j/v), 30° para v = 3, j = 1.",
+            "why": "Comprueba dónde se detiene el prisma de la página: biseca sobre el par de la mano desde 120° y llega a 150,000°, donde la cuerda lateral es más corta. Los 30° de la revisión desde el prisma recto y los 120° que allí abarca un palo dan los mismos 150°."
+          },
+          "equal": {
+            "title": "Nueve cuerdas iguales: palos 1,468 veces más largos",
+            "setting": "Palos de 1,468 veces las cuerdas de los extremos, 111,86 mm, las cuerdas laterales atadas justas.",
+            "reads": "Tibert y Pellegrino: un prisma triangular con nueve cables de longitud 1; la optimización de Pellegrino da barras de 1,468, frente al valor teórico √(1 + 2/√3) ≈ 1,4679; la relajación dinámica de Motro convergió a 1,468.",
+            "why": "Comprueba la geometría de la página frente a dos búsquedas de forma numéricas: con palos de 1,468 las cuerdas laterales de la página salen 1,00016 veces las de los extremos, las nueve iguales. 1,468 está redondeado en su última cifra, lo que permite 7,3·10⁻⁴; la desviación de 1,6·10⁻⁴ es ese redondeo."
+          },
+          "self_stress": {
+            "title": "La autotensión: √3 a 1",
+            "setting": "El modelo de Burkhardt atado 1 mm más corto, soltado.",
+            "reads": "Aloui et al.: el Triplex tiene un único estado de autotensión, w₁[−√3, −√3, −√3, √3, √3, √3, 1, 1, 1, 1, 1, 1]: tres barras, tres cables laterales, seis cables horizontales. Tibert y Pellegrino: el equilibrio vertical da q_s = −q_l, y un prisma estable exige q_l² − 3q_b q_t = 0.",
+            "why": "Comprueba las fuerzas con que se asienta el prisma de la página: la densidad de fuerza de las cuerdas laterales entre la de las cuerdas de los extremos, 21,6/12,5 N/m = 1,7321 = √3. El cálculo nunca la fija: se sigue del estiramiento de las cuerdas y del radio de mínima energía."
+          },
+          "no_prestress": {
+            "title": "Sin tracción, el giro no cuesta nada",
+            "setting": "El modelo de Burkhardt, las cuerdas laterales atadas exactamente justas, soltado.",
+            "reads": "Tibert, según Calladine: 3j − b − c = m − s. Aloui et al.: el prisma tiene un único estado de autotensión. Tibert: sin pretensado, la estructura no tiene rigidez en esa dirección. Guest: para cualquier mecanismo, la matriz de rigidez material no da rigidez alguna.",
+            "why": "Con 6 esquinas, 12 elementos y 6 movimientos de conjunto, m − s = 0: un estado de autotensión, luego un mecanismo. Sin tracción, el séptimo valor propio de la matriz de rigidez debe ser nulo; el de la página es 1,2·10⁻¹⁰ N/m, redondeo en una matriz cuyo mayor es 5,7 MN/m. Derivado: ninguna fuente cuenta los valores propios del prisma.",
+            "step": "Ninguna fuente cuenta los valores propios del prisma. La regla de Maxwell ampliada por Calladine da m − s = 18 − 12 − 6 = 0, Aloui et al. un estado de autotensión, luego un mecanismo; a lo largo de un mecanismo la parte material de Guest no da nada, y sin tracción también la matriz de tensiones es nula: el séptimo valor propio es nulo."
+          },
+          "prestress": {
+            "title": "Atado 1 mm más corto: el giro a 73,42 N/m",
+            "setting": "El modelo de Burkhardt atado 1 mm más corto, soltado.",
+            "reads": "Guest: K = AĜAᵀ + S, ĝ = g − t̂; a lo largo de un mecanismo la parte material no da nada y la fuerza es solo S·m; si Q = DᵀSD es definida positiva, todo mecanismo tiene rigidez positiva. Tibert: con pretensado, la rigidez es proporcional a él.",
+            "why": "Comprueba el séptimo valor propio frente a la matriz de tensiones a lo largo del mecanismo, a mano: la parte de arriba gira, la altura sigue a los palos, menos el giro y la subida del conjunto; 3·3,41 N·√3·(44,07 mm)²/157,75 mm = 0,2181 N·m entre 2,971·10⁻³ m²: 73,42 N/m. El mecanismo se mezcla un poco con el estiramiento de las cuerdas: 1,7·10⁻⁵. Derivado.",
+            "step": "Ninguna fuente escribe el valor propio del giro del prisma. A lo largo del mecanismo m (la parte de arriba girando un radián, la altura siguiendo a los palos) solo actúa la matriz de tensiones de Guest: mᵀSm es la tracción de las cuerdas por la segunda derivada de sus longitudes, 3·T·√3·r²/t, la rigidez frente al giro. Dividida entre mᵀm, menos el giro y la subida del conjunto, es el valor propio: (3√3·T·r²/t)/((3/2)(r² + (dh/dθ)²))."
+          }
+        }
+      },
+      "symbols": {
+        "tensegrity_t": "longitud de la cuerda lateral",
+        "tensegrity_s": "longitud de un palo",
+        "tensegrity_r": "radio del círculo de los triángulos",
+        "tensegrity_u": "longitud de una cuerda de extremo",
+        "tensegrity_theta": "giro de arriba, a lo largo de un palo",
+        "tensegrity_v": "esquinas de cada polígono de extremo, 3",
+        "tensegrity_jj": "cuántas esquinas están desplazados los extremos de un palo, 1",
+        "tensegrity_ql": "densidad de fuerza de las cuerdas laterales",
+        "tensegrity_qb": "densidad de fuerza de las cuerdas de extremo de abajo",
+        "tensegrity_qt": "densidad de fuerza de las cuerdas de extremo de arriba",
+        "tensegrity_qs": "densidad de fuerza de los palos",
+        "tensegrity_j": "esquinas, 6",
+        "tensegrity_b": "elementos, 12",
+        "tensegrity_m": "mecanismos",
+        "tensegrity_ss": "estados de autotensión",
+        "tensegrity_lambda7": "séptimo valor propio de la matriz de rigidez",
+        "tensegrity_T": "tracción de las cuerdas laterales",
+        "tensegrity_h": "altura del prisma",
+        "tensegrity_mvec": "el mecanismo: el movimiento de las esquinas por un radián de giro",
+        "tensegrity_S": "matriz de tensiones"
+      }
+    }
+  }
+}

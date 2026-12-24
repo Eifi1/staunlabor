@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "album": {
+      "at": {
+        "album": "An album with 680 places for football stickers. The stickers come in packets of five, all different; which ones is chance, and every sticker is as common as any other.",
+        "buy": "The first packets fill the album fast. Soon, though, nearly every packet brings only stickers already glued in.",
+        "question": "How many packets until the album is full? And how many each, if ten friends swap their doubles?"
+      },
+      "view": "The album's page, a square for each sticker: {{filled}} of {{places}} places filled. The last round's stickers ringed; under the page the last packet, its doubles dashed.",
+      "play": {
+        "title": "Open packets",
+        "hint": "Open one packet, ten, or every packet up to the full album. Choose how many stickers the album has, how many come in a packet and how many collectors swap: then each opens one packet a round, and every double goes to whoever lacks it.",
+        "open_one": "Open one packet each",
+        "open_ten": "Open ten packets each",
+        "end": "To the end",
+        "new": "New album",
+        "caption": "After {{rounds}} packets each. Schematic.",
+        "start": "An empty album. Open the first packet.",
+        "status_alone": "Packet {{rounds}}: {{filled}} of {{places}} stickers in the album, {{doubles}} doubles.",
+        "status_group": "Round {{rounds}}: the {{collectors}} albums are {{percent}} % full; {{doubles}} stickers are left over.",
+        "full_alone": "Full after {{rounds}} packets: {{stickers}} stickers bought for {{places}} places, {{doubles}} of them doubles.",
+        "full_group": "All {{collectors}} albums full after {{rounds}} packets each; {{doubles}} stickers are left over.",
+        "expected": "Dashed in the chart: the share filled on average over many collections, and the line at the packets each it takes on average until every album is full."
+      },
+      "setting": {
+        "stickers": "Stickers in the album",
+        "packet": "Stickers per packet",
+        "collectors": "Collectors who swap",
+        "collectors_hint": "1: you collect alone. More: you and friends buy packets and swap until every album is full.",
+        "price": "Price of a packet"
+      },
+      "figures": {
+        "rounds": "Packets each",
+        "filled": "Filled (%)",
+        "missing": "Places still empty",
+        "doubles": "Doubles, left over",
+        "cost": "Cost each",
+        "expected": "On average until full: packets each",
+        "sd": "Spread alone (±)",
+        "expected_cost": "Expected cost each"
+      },
+      "chart": {
+        "title": "Filled against bought",
+        "hint": "The share of the albums filled after each packet each, against the packets each. Once the answer is out: the mean of many collections, dashed.",
+        "album": "Album {{album}}: “New album” takes the next.",
+        "run": "This album",
+        "mean": "On average",
+        "packets": "Packets each",
+        "value": "Filled (%)",
+        "expected": "mean until full"
+      },
+      "symbols": {
+        "n": "stickers in the album",
+        "k": "stickers per packet, all different",
+        "h_n": "the n-th harmonic number, 1 + 1/2 + … + 1/n",
+        "m": "collectors who swap",
+        "e_t": "single stickers bought until the album is full, on average",
+        "gamma": "the Euler–Mascheroni constant, 0.5772",
+        "var_t": "variance of the stickers bought until the album is full",
+        "h2_n": "the sum of the reciprocal squares, 1 + 1/4 + … + 1/n²",
+        "e_p": "packets bought until the album is full, on average",
+        "j": "the number of stickers missing together in a term of the sum",
+        "f_p": "share of the albums filled after p packets each, on average",
+        "p": "packets bought, each",
+        "b_p": "copies of one sticker in the group's m·p packets",
+        "e_r": "packets each until every album is full, on average",
+        "r": "rounds: packets each",
+        "b_r": "chance that a sticker has m copies after r rounds",
+        "short": "chance that the album is still not full after t packets",
+        "t": "packets bought"
+      },
+      "model": {
+        "intro": "Bought one at a time, every sticker as likely as any other: at first nearly every one is new; with only a few missing, nearly every one is a double. With i − 1 different stickers in the album, the next one is new with the chance (n − i + 1)/n, so the i-th new one takes n/(n − i + 1) stickers on average.",
+        "singles": "Added up: n times the harmonic number H_n. For 680 stickers that is 4828 stickers bought one at a time, more than seven times as many as fit into the album.",
+        "variance": "The waits are independent of one another, so their variances add up too. For 680 stickers the count scatters by ± 869 stickers: luck counts for a lot.",
+        "packets": "A packet brings five different stickers, never the same one twice. That changes little, but something: for their album of 660, S. Sardy and Y. Velenik (University of Geneva, 2010) give 930.84 packets of five from this sum (W. Stadje, 1990). For 680 stickers: 963 packets, give or take 173.",
+        "share": "How full is the album after p packets? Each sticker is in a packet with the chance k/n, independently of the other packets; after p packets it is still missing with (1 − k/n)^p. With friends, a sticker counts in as many albums as it has copies, at most m: those copies are binomially distributed, exactly.",
+        "friends": "Until all m albums are full, the page takes the chance that every sticker has m copies as the product of each sticker's own chance, as if they came independently of one another. Each sticker on its own it counts exactly; that a packet holds exactly k stickers it leaves out. Alone, that is 0.06 % below the exact count, for the smallest albums under 0.9 %; so alone the page counts exactly, and this way only with friends. Ten collectors of 680 stickers need 311 packets each instead of 963.",
+        "tail": "The chance to be still not done after t packets is at most n times the chance that one particular sticker is missing. For 680 stickers and more than twice the mean, 1926 packets: about one collector in 2200."
+      },
+      "computed": {
+        "system": "Nothing here moves by a differential equation: the page counts with a Markov chain. Its state is the number c of different stickers in the album. A packet brings j new ones with the hypergeometric chance below. Worked backwards from the full album, the chain gives how many packets are still to come from c on average, and their variance: the wait for the next packet with anything new, plus what it brings. Worked forwards, packet by packet, it gives the whole distribution, and from it the chance to be still not done after so many packets.",
+        "chain": "From c different stickers, a packet of k brings j new ones when j of its stickers are among the n − c missing and the other k − j among the c glued in. The mean wait E_c follows from the states after it.",
+        "p_j": "chance that a packet brings j new stickers",
+        "e_c": "packets still to come from c stickers, on average",
+        "c": "different stickers in the album",
+        "j": "new stickers a packet brings",
+        "n": "stickers in the album",
+        "k": "stickers per packet",
+        "random": "The packets come from a random number generator with a seed (Mulberry32, with whole 32-bit numbers). Packet i takes k numbers from place k·i; the j-th chooses a place among the stickers not yet in the packet. With friends, in round r each collector opens one, packets m·r to m·r + m − 1. The same seed gives the same packets in your browser, in the site's engine and in its tests; “New album” takes the next.",
+        "draw": "A number u chooses among the n − j stickers not yet in the packet, in their order, the one at place ⌊(n − j)·u⌋ + 1.",
+        "s": "place of the chosen sticker among those left",
+        "left": "stickers not yet in the packet",
+        "u": "number from the random number generator, from 0 to below 1",
+        "check": "The page's tests work the chain a second time in exact fractions and hold it to n·H_n, to the variance and to Sardy and Velenik's sum; the chance to be still not done to inclusion and exclusion over the stickers missing; and the product with friends to 400 drawn collections. It is computed in your browser, with the same formulas as in the site's engine.",
+        "left_out": "Left out: rare stickers – Sardy and Velenik counted the stickers of many boxes and found nothing against all of them being equally common; boxes of stickers all different; ordering the last missing stickers from the publisher, which their note counts in and this model does not; swapping that does not work out (each one swapping only their own doubles for what they lack); and collectors who give up."
+      },
+      "sweet": {
+        "last": "The trick is the last sticker. With only one missing, every packet brings it with the chance k/n: on average that takes n/k packets, 136 for the album of 680 – more than the whole first half of the album, which takes 94 packets on average.",
+        "last_reads": "With one sticker missing, each packet holds it with the chance k/n, whatever came before: a geometric wait of n/k packets on average.",
+        "e_last": "packets for the last sticker, on average",
+        "n": "stickers in the album",
+        "k": "stickers per packet",
+        "friends": "Swapping helps because one collector's doubles are another's gaps. Ten collectors need 311 packets each instead of 963, more than two thirds fewer. Fewer than n/k packets each is never possible: that many it takes for every album to get enough stickers at all.",
+        "ten": "Sardy and Velenik work it out: ten friends buy 100 packets each, 5000 stickers together for an album of 660 – and still, slightly more than a quarter of the time, at least one sticker is missing for all ten. The page computes 28 %.",
+        "chart_hint": "Packets each until every album is full, against the number of collectors who swap, for the album as set; dashed, the floor n/k.",
+        "each": "Packets each",
+        "floor": "Floor n/k",
+        "value": "Packets each",
+        "collectors": "Collectors m",
+        "figures": "{{stickers}} stickers, {{packet}} per packet",
+        "alone": "Alone, on average",
+        "group": "With {{collectors}} collectors, each",
+        "half": "The first half alone",
+        "last_tile": "The last sticker alone",
+        "twice": "More than twice the mean (%)",
+        "tail": "And bad luck is part of it: about one collector in 2200 needs more than twice as many packets as on average for the album of 680."
+      }
+    },
+    "checks": {
+      "cases": {
+        "album": {
+          "fifty": {
+            "title": "Fifty stickers, bought one at a time",
+            "setting": "An album of 50 stickers; every sticker bought on its own.",
+            "reads": "Wikipedia: with 50 coupons it takes on average 50·(1 + 1/2 + … + 1/50) = 224.9603 draws, n times the harmonic number H_n, about 225.",
+            "why": "Tests the page's chain at its simplest: with one sticker a packet, each packet brings at most one new one, and the chain becomes the sum of the waits."
+          },
+          "fifty_spread": {
+            "title": "The spread with fifty",
+            "setting": "An album of 50 stickers; every sticker bought on its own.",
+            "reads": "The waits for the first, the second, … new sticker are independent and geometric; their variances add up to n²·H_n^(2) − n·H_n. For 50 stickers: a standard deviation of 61.95 draws.",
+            "why": "Tests how the page works out the variance: from the variance of the wait for a packet with anything new and that of what it brings. A slip there would show here."
+          },
+          "packets": {
+            "title": "Sardy and Velenik: 660 stickers in packets of five",
+            "setting": "An album of 660 stickers, packets of five different ones, collected alone.",
+            "reads": "The note of Sardy and Velenik (University of Geneva, 2010) gives W. Stadje's sum for their album: 930.84 packets. Bought one at a time it would be 4666.3 stickers, 933.27 packets: that a packet never holds the same sticker twice saves 2.4 packets.",
+            "why": "Tests the chain with packets against a quite different computation: a sum with alternating signs over every set of stickers that can be missing, here in exact fractions."
+          },
+          "table": {
+            "title": "An album after 699 packets",
+            "setting": "660 stickers, packets of five, alone; 699 packets opened.",
+            "reads": "Sardy and Velenik's table: on average 550 different stickers after 233 packets, 640 after 466, 657 after 699 and 660 after 932. Each sticker is in a packet with 5/660 and missing after p packets with (1 − 5/660)^p.",
+            "why": "Tests the share filled that the page draws as its dashed curve: after 699 packets 656.76 stickers are glued in on average; the note rounds to whole stickers, so half a sticker is allowed. Its first two figures are rounded more coarsely: 547.8 and 640.9."
+          },
+          "exhibit": {
+            "title": "The exhibit's album: 680 stickers",
+            "setting": "680 stickers, packets of five, alone.",
+            "reads": "The same sum as Sardy and Velenik's, with 680 stickers in place of 660: 963.16 packets on average.",
+            "why": "Tests the figure the exhibit asks about with the same independent sum.",
+            "step": "The source writes the sum out for 660 stickers; for 680, 680 stands where 660 stands there. Nothing else changes: the derivation (Stadje 1990) holds for any n and any k."
+          },
+          "twice": {
+            "title": "Bad luck: more than twice as many packets",
+            "setting": "680 stickers, packets of five, alone; more than 1926 packets, twice the mean.",
+            "reads": "If a sticker is still missing after t packets, then at least one particular one is. One particular sticker is missing with (1 − k/n)^t, so the chance is at most n·(1 − k/n)^t: 0.0456 % for 680 stickers and 1926 packets.",
+            "why": "Tests the distribution the page works forwards packet by packet, far out in its tail: 0.0456 % against exactly 0.0456 %, the bound 0.022 % higher. It counts an album missing two stickers twice; here those are some 2 in 10 000 of the unfinished ones. A part in a thousand is allowed.",
+            "step": "The sources take one coupon per draw: a particular one is missing after T draws with (1 − 1/n)^T, and the chance that any is missing is at most n times as much (the union bound). With packets of k different stickers, a particular sticker is in a packet with k/n, independently of the other packets: it is missing after t packets with (1 − k/n)^t; the rest stays the same."
+          }
+        }
+      },
+      "symbols": {
+        "album_ET": "draws until every sticker is there, on average",
+        "album_n": "stickers in the album",
+        "album_H": "the n-th harmonic number, 1 + 1/2 + … + 1/n",
+        "album_H2": "the sum of the reciprocal squares, 1 + 1/4 + … + 1/n²",
+        "album_sigma": "standard deviation of the draws",
+        "album_EP": "packets until the album is full, on average",
+        "album_j": "stickers missing together, in a term of the sum",
+        "album_F": "different stickers in the album after p packets, on average",
+        "album_p": "packets opened",
+        "album_short": "chance that the album is not full after t packets",
+        "album_k": "stickers per packet",
+        "album_t": "packets bought"
+      }
+    }
+  }
+}

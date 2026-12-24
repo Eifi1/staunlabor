@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "thermos": {
+      "at": {
+        "flask": "Una bottiglia di vetro dentro un’altra, fuse insieme al collo. Dentro c’è del tè, versato a 95 °C; all’inizio l’orologio segna sei ore dopo. Fuori c’è la stanza.",
+        "gap": "Tra i vetri c’è un’intercapedine di 5 mm. Può svuotarla con una pompa e può argentarne le pareti.",
+        "you": "Basta una delle due? Le provi una alla volta, poi insieme. Dopo versi acqua fredda."
+      },
+      "view_scene": "La bottiglia in sezione con le tre vie del calore e, accanto, la temperatura della bevanda in un giorno",
+      "view_trick": "La temperatura del tè dopo sei ore secondo la pressione dell’aria nell’intercapedine, per vetro nudo e argentato",
+      "scene": {
+        "radiation": "Irraggiamento: {{n}} W",
+        "gas": "Aria in mezzo: {{n}} W",
+        "neck": "Collo e tappo: {{n}} W",
+        "total": "In tutto: {{n}} W"
+      },
+      "chart": {
+        "axis_t": "Ore dal riempimento",
+        "bare": "Aria e vetro nudo",
+        "empty": "solo svuotata",
+        "silver": "solo argentata",
+        "both": "svuotata e argentata",
+        "yours": "la Sua bottiglia"
+      },
+      "trick": {
+        "axis_temp": "Tè dopo 6 ore (°C)",
+        "axis_p": "Pressione dell’aria in mezzo (Pa), più vuoto a destra",
+        "silver": "argentato",
+        "glass": "vetro nudo",
+        "caption": "A sinistra l’intercapedine è piena d’aria, all’estrema destra ne resta un centomilionesimo. Da una tacca all’altra esce il 99 % di ciò che resta."
+      },
+      "play": {
+        "title": "Chiudere tre vie",
+        "hint": "Faccia entrare aria nell’intercapedine o tolga l’argento. La curva mostra sempre l’intero giorno dal riempimento, il punto l’ora.",
+        "caption": "Le frecce mostrano dove va il calore; più sono larghe, più ce n’è. I puntini nell’intercapedine sono aria, lo strato grigio è argento. A destra, lo stesso contenuto in quattro bottiglie; la linea orizzontale pallida è la stanza.",
+        "empty": "Intercapedine svuotata",
+        "silvered": "Pareti argentate",
+        "pour_cold": "Acqua fredda",
+        "pour_hot": "Tè caldo",
+        "drink": "Bevanda al riempimento",
+        "drink_hint": "Le tacche: 4 °C dal frigorifero e 95 °C, appena bollito.",
+        "room": "Stanza",
+        "pressure": "Pressione nell’intercapedine",
+        "pressure_hint": "A destra la pressione dell’aria intorno a noi, all’estrema sinistra un centomilionesimo.",
+        "neck": "Collo e tappo",
+        "neck_hint": "Quanto calore aggira l’intercapedine per ogni grado di differenza. La tacca, 35 mW/K, corrisponde a un buon thermos del negozio.",
+        "six": "Dopo 6 ore",
+        "day": "Dopo 24 ore",
+        "flow": "Flusso di calore al riempimento",
+        "wall": "Parete esterna al riempimento",
+        "status": {
+          "same": "Bevanda e stanza hanno la stessa temperatura: non passa calore.",
+          "out": {
+            "radiation": "Il calore esce soprattutto per irraggiamento attraverso l’intercapedine: {{share}} %.",
+            "gas": "Il calore esce soprattutto tramite l’aria nell’intercapedine: {{share}} %.",
+            "neck": "Il calore esce soprattutto aggirando l’intercapedine, per collo e tappo: {{share}} %."
+          },
+          "in": {
+            "radiation": "Il calore entra soprattutto per irraggiamento attraverso l’intercapedine: {{share}} %.",
+            "gas": "Il calore entra soprattutto tramite l’aria nell’intercapedine: {{share}} %.",
+            "neck": "Il calore entra soprattutto aggirando l’intercapedine, per collo e tappo: {{share}} %."
+          }
+        }
+      },
+      "model": {
+        "intro": "Il calore va dal caldo al freddo. Da questa bottiglia ha tre vie d’uscita: attraverso l’aria nell’intercapedine, come irraggiamento attraverso di essa, e aggirandola per il collo e il tappo.",
+        "gas": "L’aria conduce il calore da parete a parete. Il denominatore tiene conto di quanto è rarefatta: diventa grande solo quando non resta quasi più aria. È una formula approssimata di Lasance.",
+        "gas_numbers": "Meno molecole portano meno calore, ma volano più lontano prima di urtarsi. Le due cose si compensano. Tolto il 99 % dell’aria, il resto conduce ancora più del 99 % di prima. Solo quando una molecola arriva all’altra parete senza urti conta ognuna che manca. A un centomillesimo dell’aria, 1 Pa, vola in media 6,5 mm, più dell’intercapedine: allora conduce ancora il 18 %.",
+        "convection": "In questa intercapedine l’aria quasi non può circolare: è troppo stretta. Calcoliamo senza correnti.",
+        "radiation": "Ogni parete irraggia calore, anche attraverso il nulla. Due pareti uguali ne scambiano tanto meno quanto più piccola è la loro emissività ε.",
+        "radiation_numbers": "Il vetro irraggia quasi quanto è possibile: ε = 0,91. L’argento lucido ha 0,02. A parità di temperature, le pareti argentate lasciano passare 83 volte meno.",
+        "camera": "Quanto poco irraggia il metallo lucido si vede anche qui:",
+        "neck": "La terza via aggira l’intercapedine. Qui calcoliamo con un solo numero G per collo e tappo.",
+        "neck_numbers": "Appena riempita, la bottiglia completa perde 2,9 W. Di questi, 2,6 W passano per collo e tappo, nove decimi. Con G doppio, dopo sei ore il tè è a 69 °C invece di 80. Se di lì non uscisse nulla, sarebbe a 93 °C.",
+        "cold": "La bottiglia non sa se deve tenere caldo o freddo. Frena soltanto il calore, in entrambe le direzioni. L’acqua a 4 °C è a 7 °C dopo sei ore e a 13 °C dopo un giorno. A quel punto tè e acqua hanno percorso quasi la stessa parte della strada verso la temperatura della stanza: 59 e 58 %.",
+        "dewar": "Il chimico e fisico James Dewar costruì recipienti così per l’ossigeno liquido. Nel 1893 riferì: nel vuoto spinto evapora solo un quinto di ciò che evapora in aria. Con l’argento sul vetro ne evapora ancora nettamente meno.",
+        "mug": "E così si raffredda il caffè in una tazza aperta:"
+      },
+      "symbols": {
+        "PL": "flusso di calore attraverso l’aria nell’intercapedine",
+        "A": "area della parete interna: 0,0500 m²",
+        "k0": "conducibilità termica dell’aria densa: 0,0262",
+        "d": "larghezza dell’intercapedine: 5 mm",
+        "T": "temperatura della bevanda, assoluta",
+        "Tw": "temperatura della parete esterna, assoluta",
+        "C": "costante dell’approssimazione: 7,6 · 10⁻⁵",
+        "TL": "temperatura dell’aria, presa pari a 300 K",
+        "p": "pressione dell’aria nell’intercapedine",
+        "PS": "flusso di calore per irraggiamento",
+        "sigma": "costante di Stefan-Boltzmann: 5,67 · 10⁻⁸",
+        "eps": "emissività delle due pareti: 1 irraggia il massimo possibile",
+        "PH": "flusso di calore per collo e tappo",
+        "G": "quanto lasciano passare collo e tappo: 0,035",
+        "Ta": "temperatura della stanza, assoluta",
+        "m": "massa della bevanda: 0,9 kg",
+        "c": "capacità termica dell’acqua: 4184",
+        "t": "tempo dal riempimento",
+        "h": "passaggio dalla parete esterna all’aria della stanza: 10, ipotizzato"
+      },
+      "computed": {
+        "wall": "Ciò che attraversa l’intercapedine, la parete esterna deve cederlo alla stanza. Si scalda quanto basta perché le due cose siano uguali. Senza vuoto né argento sono 63 °C all’inizio, con entrambi 21 °C.",
+        "cooling": "I tre flussi insieme raffreddano la bevanda, oppure la scaldano. Lo calcoliamo a passi di cinque minuti con il metodo di Runge e Kutta.",
+        "fitted": "Il numero G di collo e tappo non è calcolato, ma adattato. Il produttore Thermos promette per una bottiglia d’acciaio da 0,9 l: l’acqua a 95 °C, dopo sei ore in una stanza a 20 °C, è ancora almeno a 80 °C. Con 35 mW/K la nostra bottiglia ci arriva appena. Questo numero contiene quindi tutto ciò che quella bottiglia perde in altro modo. Per l’acqua a 4 °C promette al massimo 9 °C; con lo stesso numero otteniamo 7 °C.",
+        "left_out": "Sono trascurati lo spessore e il calore delle pareti, la curvatura dell’intercapedine, gli strati nella bevanda, l’apertura e il versare, e il vapore. Il tè è calcolato come acqua."
+      },
+      "sweet": {
+        "answer": "In questo modello, con un’intercapedine di 5 mm, il vuoto da solo porta il tè, dopo sei ore, da 33 a 40 °C, l’argento da solo a 43 °C. Insieme: 80 °C, e ancora 51 °C dopo un giorno. Quale aiuti di più da solo dipende dall’intercapedine: con 3 mm l’argento da solo arriverebbe solo a 36 °C, il vuoto da solo resterebbe a 40 °C. Le vie sono affiancate. Se se ne chiude una sola, il calore passa per l’altra, e più di prima. Solo quando sono chiuse entrambe resta quasi soltanto il collo.",
+        "pump": "E mezza vuota non basta. Se dalla bottiglia argentata si toglie il 99 % dell’aria, si resta a 43 °C. L’intercapedine deve essere così vuota che le molecole quasi non si incontrino più tra loro, ma solo con le pareti. A un centomillesimo dell’aria sono 67 °C, a un milionesimo 78 °C."
+      }
+    },
+    "checks": {
+      "cases": {
+        "thermos": {
+          "silver": {
+            "title": "Tra pareti argentate: 0,31 W",
+            "setting": "95 °C in una stanza a 20 °C, intercapedine svuotata e argentata: l’inizio della pagina.",
+            "reads": "Due grandi pareti affacciate scambiano radiazione. Più piccolo è ε, meno ce n’è.",
+            "why": "Verifica l’argento. A mano 0,313 W al riempimento, con i 20,6 °C della parete esterna calcolati dalla pagina."
+          },
+          "glass": {
+            "title": "Tra pareti di vetro nudo: 16,6 W",
+            "setting": "Svuotata ma senza argento; il resto come all’inizio.",
+            "reads": "La stessa formula con l’emissività del vetro, 0,91.",
+            "why": "Verifica che il vuoto da solo non ferma l’irraggiamento. A mano 16,6 W al riempimento, con i 53,2 °C della parete esterna calcolati dalla pagina."
+          },
+          "thin": {
+            "title": "L’aria rarefatta conduce ancora il 31 %",
+            "setting": "2 Pa d’aria nell’intercapedine argentata.",
+            "reads": "Conta solo la pressione per la larghezza. L’elenco dà 0,00800 invece di 0,0260 W/(m·K) per 1 mm a 10,1 Pa; equivale a 5 mm a 2,03 Pa.",
+            "why": "L’elenco è calcolato con la stessa formula approssimata: si verifica che la pagina la applichi bene, non l’aria stessa. A mano: 0,00800/0,0260 = 30,8 %."
+          },
+          "promise": {
+            "title": "Ancora 80 °C dopo sei ore",
+            "setting": "95 °C in una stanza a 20 °C, intercapedine svuotata e argentata: l’inizio della pagina.",
+            "reads": "Il produttore promette almeno 80 °C per una bottiglia d’acciaio da 0,9 l.",
+            "why": "Non è una prova indipendente: il valore di collo e tappo è scelto perché risulti questo. Arrotondato a 35 mW/K dà 79,9 °C."
+          },
+          "cold": {
+            "title": "Acqua fredda: 7 °C dopo sei ore",
+            "setting": "Acqua a 4 °C, il resto come all’inizio.",
+            "reads": "La legge di raffreddamento di Newton, qui per il riscaldamento. Il produttore promette al massimo 9 °C.",
+            "why": "Verifica l’altra direzione con lo stesso numero per collo e tappo. A mano 7,1 °C.",
+            "step": "Nessuna fonte dà questo valore. Per piccole differenze anche l’irraggiamento cresce con la differenza: 4·σ·T³ per grado. Basta così un solo tasso K."
+          },
+          "day": {
+            "title": "Ancora 51 °C dopo un giorno",
+            "setting": "95 °C in una stanza a 20 °C, intercapedine svuotata e argentata: l’inizio della pagina.",
+            "reads": "Lo stesso calcolo con un solo tasso, per 24 ore.",
+            "why": "Verifica l’intero giorno a passi di cinque minuti. A mano 50,9 °C, sulla pagina 50,8 °C.",
+            "step": "T̄ è il punto medio tra la stanza e il tè verso metà del tempo, 68 °C. Qui l’irraggiamento conta così poco che la scelta quasi non incide."
+          }
+        }
+      },
+      "symbols": {
+        "thermos_PS": "flusso di calore per irraggiamento",
+        "thermos_A": "area della parete interna: 0,0500 m²",
+        "thermos_sigma": "costante di Stefan-Boltzmann: 5,67 · 10⁻⁸",
+        "thermos_T": "temperatura della bevanda, assoluta",
+        "thermos_Tw": "temperatura della parete esterna, assoluta",
+        "thermos_eps": "emissività delle due pareti: 1 irraggia il massimo possibile",
+        "thermos_k0": "conducibilità termica dell’aria densa: 0,0262",
+        "thermos_C": "costante dell’approssimazione: 7,6 · 10⁻⁵",
+        "thermos_TL": "temperatura dell’aria, presa pari a 300 K",
+        "thermos_p": "pressione dell’aria nell’intercapedine",
+        "thermos_d": "larghezza dell’intercapedine: 5 mm",
+        "thermos_m": "massa della bevanda: 0,9 kg",
+        "thermos_c": "capacità termica dell’acqua: 4184",
+        "thermos_t": "tempo dal riempimento",
+        "thermos_PL": "flusso di calore attraverso l’aria nell’intercapedine",
+        "thermos_PH": "flusso di calore per collo e tappo",
+        "thermos_Ta": "temperatura della stanza, assoluta",
+        "thermos_G": "quanto lasciano passare collo e tappo: 0,035",
+        "thermos_k": "conducibilità termica dell’aria rarefatta",
+        "thermos_T0": "temperatura al riempimento, assoluta",
+        "thermos_K": "quanto lasciano passare tutte le vie insieme",
+        "thermos_Tm": "temperatura media di bevanda e stanza, assoluta"
+      }
+    }
+  }
+}

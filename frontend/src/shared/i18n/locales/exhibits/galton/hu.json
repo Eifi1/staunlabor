@@ -1,0 +1,143 @@
+{
+  "experiments": {
+    "galton": {
+      "at": {
+        "funnel": "Fent egy tölcsér tele golyókkal, alatta tizenkét sor szög, lent tizenhárom rekesz. A golyók egyenként indulnak, és minden szögnél balra vagy jobbra pattannak.",
+        "heap": "Senki sem tudja megmondani, merre megy egy golyó. Mégis minden alkalommal ugyanaz a kupac nő lent: középen magas, a szélek felé lapos, egy harang.",
+        "tilt": "Ha a deszka ferdén áll, a harang oldalra csúszik. De harang marad."
+      },
+      "view": "A Galton-deszka: fent a tölcsér, alatta a szögek, lent a rekeszek a leesett golyókkal",
+      "play": {
+        "title": "A golyók leejtése",
+        "hint": "Ejtse le a golyókat: egymás után gurulnak át a szögeken, mindegyik minden szögnél balra vagy jobbra. Az „Új golyók” új futást indít más véletlen számokkal; ugyanaz a futás mindig ugyanúgy hullik.",
+        "drop": "Leejtés",
+        "all": "Mind egyszerre",
+        "new": "Új golyók",
+        "again": "Vissza a tölcsérbe",
+        "caption": "{{rows}} sor, {{bins}} rekesz, a(z) {{run}}. futás {{balls}} golyóval, vázlatosan. Az oszlopok az egyes rekeszekben lévő golyók.",
+        "waiting": "A golyók készen állnak a tölcsérben.",
+        "falling": "A golyók hullanak.",
+        "done": "Mind a(z) {{balls}} golyó leesett. A kupac közepe a rekeszskálán: {{mean}}.",
+        "expected": "Szaggatottan: a kupac, amelyet az utak alapján várni lehet."
+      },
+      "figures": {
+        "landed": "Leesett",
+        "mean": "A futás közepe (rekesz)",
+        "spread": "A futás szórása (rekesz)",
+        "expected_mean": "Várt közép n·p",
+        "expected_spread": "Várt szórás σ"
+      },
+      "change": {
+        "title": "A deszka átépítése",
+        "hint": "Több vagy kevesebb sor, ferde deszka, több golyó. Minden változtatás visszateszi a golyókat a tölcsérbe.",
+        "rows": "Sorok",
+        "rows_hint": "Hány sor szög van a deszkán; eggyel több rekesze van, mint sora.",
+        "p": "Jobbra eső hányad",
+        "p_hint": "Milyen gyakran megy egy golyó egy szögnél jobbra: vízszintes deszkán 0,5, jobbra döntötten több.",
+        "balls": "Golyók",
+        "balls_hint": "Hány golyóból áll egy futás.",
+        "status": "{{rows}} sor, {{bins}} rekesz, {{paths}} út a deszkán át."
+      },
+      "model": {
+        "intro": "Az a golyó, amely n sorban k-szor megy jobbra, a k-adik rekeszbe esik, bármilyen sorrendben. A rekeszeket balról számoljuk, 0-tól n-ig.",
+        "paths": "Ennyi út vezet a k-adik rekeszbe: tizenkét sornál egy-egy a két szélre, és a 4096-ból 924 középre.",
+        "binomial": "Minden út, amely k lépést tesz jobbra, ugyanolyan valószínű, pᵏ·(1 − p)ⁿ⁻ᵏ. Az utak számával szorozva ez a rekesz hányada: a binomiális eloszlás.",
+        "moments": "A kupac közepe és szélessége rekeszekben: tizenkét sornál vízszintes deszkán a 6. rekesz és 1,73 rekesz.",
+        "normal": "Sok sornál a binomiális eloszlás tetszőlegesen megközelíti az ugyanolyan közepű és szélességű normális görbét (de Moivre és Laplace): a harangot."
+      },
+      "symbols": {
+        "paths": "a k-adik rekeszbe vezető utak száma",
+        "n": "a sorok száma",
+        "k": "rekesz, balról 0-tól számolva; ennyiszer ment a golyó jobbra",
+        "share": "a golyók hányada a k-adik rekeszben",
+        "p": "jobbra eső hányad minden szögnél",
+        "mu": "a kupac közepe",
+        "sigma": "a kupac szórása",
+        "e": "Euler-féle szám, 2,718…"
+      },
+      "computed": {
+        "system": "Itt semmi sem mozog differenciálegyenlet szerint: a véletlen dönt, az oldal pedig azt számolja, mit tesz átlagosan. A hányadokat soronként számolja, ahogy a golyók hullanak.",
+        "rows": "Ami egy szöghöz ér, p hányadban jobbra, 1 − p hányadban balra megy tovább: a következő sor minden rekesze p-t kap a balra fölötte lévőtől és 1 − p-t a fölötte lévőtől. Ez a Pascal-háromszög szabálya súlyokkal; ha mindkét súly egy, az utakat számolja.",
+        "pj": "a golyók hányada, amely j sor után a k-adik helyre ér",
+        "j": "a sorok, amelyeken a golyók már áthullottak",
+        "random": "Magukat a golyókat egy kezdőértékkel indított véletlenszám-generátor sorsolja (Mulberry32, 32 bites egész számokból): az i-edik golyó az i·n-től i·n + n − 1-ig terjedő számokat kapja, soronként egyet, és jobbra megy, ahol a száma kisebb p-nél. Ugyanaz a kezdőérték ugyanazokat a golyókat adja az Ön böngészőjében, az oldal számítómotorjában és a tesztjeiben; az „Új golyók” a következőt veszi. A golyók repülése csak rajz.",
+        "check": "Az oldal tesztjei minden legfeljebb 24 soros deszka hányadait pontos törtekkel újraszámolják, és ellenőrzik a közepet és a szórást. Egy 5000 golyós futásban minden rekesz a várt számától négy szóráson belül marad. Minden az Ön böngészőjében számolódik, ugyanazokkal a képletekkel, mint az oldal számítómotorjában.",
+        "left_out": "Kimaradt: hogyan szabja meg a dőlés vagy a szögek alakja p-t, mert az oldal p-t adottnak veszi, minden szögnél ugyanannak; a két szöget átugró vagy egymásnak ütköző golyók, amelyek egy valódi deszkán szélesebbé teszik a kupacot; a megtelő rekeszek."
+      },
+      "sweet": {
+        "paths": "A trükk: minden egyes golyó tiszta véletlen, a kupac viszont nem. Azt az utak száma dönti el. Tizenkét soron 4096 út vezet át, mind egyformán valószínű: egyetlen egy mindkét szélső rekeszbe, 924 a középsőbe. Ezért esik a golyók majdnem negyede középre, 22,6 %, és csak minden 4096. egy szélső rekeszbe.",
+        "middle": "A három középső rekeszbe esik a golyók 61 %-a, a két szélen lévő három-három rekeszbe együtt csak 3,9 %. A közép a 6. rekesznél van, a szórás 1,73 rekesz.",
+        "all": "Utak {{rows}} soron át",
+        "peak": "Utak a(z) {{bin}}. rekeszbe",
+        "edge": "Utak a szélre",
+        "normal": "Több sornál a harang szélesebb lesz, de lassabban, mint a deszka: a szórás a sorok számának négyzetgyökével nő, kétszer annyi sornál csak 1,41-szeresére, 1,73-ról 2,45 rekeszre. És egyre jobban megközelíti a normális görbét; 24 sornál a középső rekesz már csak 1,0 %-kal van alatta."
+      },
+      "chart": {
+        "hint": "Az Ön által épített deszka minden rekeszének hányada, és az ugyanolyan közepű és szórású normális görbe.",
+        "binomial": "a rekesz hányada",
+        "normal": "normális görbe",
+        "share": "Hányad",
+        "bin": "Rekesz"
+      }
+    },
+    "checks": {
+      "cases": {
+        "galton": {
+          "eight_rows": {
+            "title": "Nyolc sor, a középső rekesz",
+            "setting": "Nyolc sor, vízszintes (p = 0,5).",
+            "reads": "Nyolc sor középső rekeszébe a 2⁸ = 256 útból C(8, 4) = 70 vezet, mindegyik 1/256 valószínűséggel.",
+            "why": "A soronként számolt hányadokat veti össze a zárt képlettel: 70/256 = 0,2734375, pontosan."
+          },
+          "paths": {
+            "title": "Az utak középre",
+            "setting": "Tizenkét sor, mint a kiállítás deszkáján.",
+            "reads": "A k-adik rekeszbe vezető utak száma az n!/(k!·(n − k)!) binomiális együttható.",
+            "why": "A trükkben szereplő számot ellenőrzi: 924 út a középső rekeszbe, itt faktoriálisokkal, az oldalon összeadásokkal a Pascal-háromszögben számolva."
+          },
+          "tilted_mean": {
+            "title": "Ferde deszka: a közép",
+            "setting": "Tizenkét sor, tíz pattanásból hét jobbra (p = 0,7).",
+            "reads": "A binomiális eloszlás közepe n·p = 12 · 0,7 = 8,4.",
+            "why": "Ellenőrzi, hogy az oldal hányadainak ferde deszkán is helyes a közepe: Σ k·P(k) = 8,4 rekesz."
+          },
+          "tilted_spread": {
+            "title": "Ferde deszka: a szórás",
+            "setting": "Tizenkét sor, p = 0,7.",
+            "reads": "A variancia n·p·(1 − p) = 12 · 0,7 · 0,3 = 2,52; a szórás ennek gyöke, 1,59 rekesz.",
+            "why": "A kupac szélességét ellenőrzi: Σ (k − μ)²·P(k) = 2,52, 10⁻¹² pontossággal."
+          },
+          "seeded_run": {
+            "title": "A kiállítás futása",
+            "setting": "Tizenkét sor, vízszintes, 500 golyó, kezdőérték 1874.",
+            "reads": "A várt közép n·p = 6. N golyó közepe a σ/√N standard hibával szóródik körülötte, itt √3/√500 = 0,077 rekesz.",
+            "why": "Az oldal által leejtett golyókat ellenőrzi: közepük, 5,876, 1,6 standard hibányira van 6-tól. Három megengedett, 6 3,87 %-a. Egy véletlenszám-generátor, amely az egyik oldalt előnyben részesítené, itt elbukna.",
+            "step": "A források megadják egy golyó n·p közepét és σ = √(n·p·(1 − p)) szórását, valamint N golyó közepének σ/√N standard hibáját. Egy futás közepe csak nagyjából ezer futásból háromban tér el háromnál több standard hibával; ez a megengedett eltérés, 3·√3/(√500·6) = 3,87 %."
+          },
+          "de_moivre": {
+            "title": "24 sor és a normális görbe",
+            "setting": "24 sor, vízszintes, a középső rekesz.",
+            "reads": "Az n·p = 12 közepű és n·p·q = 6 varianciájú normális görbe magassága középen 1/√(2π·6) = 0,16287.",
+            "why": "Azt ellenőrzi, mennyire közelíti meg az oldal harangja a normális görbét: a középső rekesz 0,16118, 1,036 %-kal kevesebb.",
+            "step": "De Moivre és Laplace csak azt mondja, hogy az arány 1-hez tart. Hogy milyen gyorsan, azt a középső binomiális együttható sora mondja meg: n = 2m sornál a középső rekesz C(2m, m)/4ᵐ = (1 − 1/(8m) + 1/(128m²) + …)/√(πm), és 1/√(πm) éppen a normális görbe magassága. Tehát 1/(8m) − 1/(128m²) − … értékkel alatta van; az első tag megengedett, m = 12-nél 1/(8m) = 1,042 %."
+          }
+        }
+      },
+      "symbols": {
+        "galton_share": "a golyók hányada a k-adik rekeszben",
+        "galton_rows": "a sorok száma",
+        "galton_bin": "rekesz, balról 0-tól számolva",
+        "galton_p": "jobbra eső hányad minden szögnél",
+        "galton_mean": "az eloszlás közepe",
+        "galton_paths": "a k-adik rekeszbe vezető utak száma",
+        "galton_variance": "az eloszlás varianciája, rekesz a négyzeten",
+        "galton_run_mean": "egy futás közepe",
+        "galton_balls": "egy futás golyóinak száma",
+        "galton_ball_bin": "az i-edik golyó rekesze",
+        "galton_standard_error": "egy futás közepének standard hibája",
+        "galton_q": "balra eső hányad, 1 − p",
+        "galton_half": "a sorok számának fele, n/2"
+      }
+    }
+  }
+}

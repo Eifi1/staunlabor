@@ -12,9 +12,7 @@ refusals; and the checks' figures held to their words.
 from __future__ import annotations
 
 import itertools
-import json
 import math
-from pathlib import Path
 
 import pytest
 
@@ -26,12 +24,12 @@ from staunlabor.domain.experiments import (
     saltice_ice_per_salt,
     saltice_line_c,
 )
+from tests.unit.written_files import words_of
 
 pytestmark = pytest.mark.unit
 
 #: The page's words, English.
-LOCALE = Path(__file__).parents[3] / "frontend/src/shared/i18n/locales/en.json"
-SAID = json.loads(LOCALE.read_text(encoding="utf-8"))["experiments"]["saltice"]["sweet"]
+SAID = words_of("en")["experiments"]["saltice"]["sweet"]
 #: Tiefbauamt Graubünden, TBA-Info 67 (2006): "10 bis 15 Gramm Salz pro Quadratmeter Strasse".
 GRISONS_G_M2 = (10, 15)
 #: Wisconsin–Green Bay's chart: the pavement, °F, and how long the melting takes there.

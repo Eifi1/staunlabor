@@ -1,0 +1,108 @@
+{
+  "experiments": {
+    "well": {
+      "at": {
+        "funnel": "Ein weiter Trichter, aussen fast flach, gegen die Mitte immer steiler. Eine Kugel, am Rand angestossen, kreist lange um das Loch in der Mitte.",
+        "faster": "Mit jeder Runde kreist sie tiefer und schneller, zuletzt in einem Wirbel, bis sie hineinfällt."
+      },
+      "view_top": "Der Trichter von oben: Höhenlinien alle 2 cm, das Loch, die Kugel und ihre Spur",
+      "view_side": "Der Trichter im Schnitt von der Seite, mit der Kugel auf ihrer Höhe",
+      "play": {
+        "title": "Anstossen und kreisen lassen",
+        "hint": "«Kreisbahn» stösst die Kugel genau so schnell an, dass sie ohne Reibung im Kreis bliebe. Mit Reibung sinkt sie Runde für Runde; das Diagramm vergleicht jede Runde mit Kepler.",
+        "launch": "Anstossen",
+        "circle": "Kreisbahn",
+        "push": "Tempo des Anstosses",
+        "aim": "Richtung",
+        "aim_hint": "Gegen die Richtung des Rands, positiv zum Loch hin.",
+        "resistance": "Rollwiderstand",
+        "resistance_hint": "Der Anteil der Kraft, mit der die Wand drückt, der die Kugel bremst. 0 heisst: keine Reibung.",
+        "laps": "Runden",
+        "last_lap": "Letzte Runde",
+        "distance": "Abstand zur Mitte",
+        "speed_now": "Tempo",
+        "dropped": "Ins Loch gefallen, nach {{t}} s und {{laps}} Runden.",
+        "out": "Über den Rand hinausgerollt: zu schnell oder zu steil nach aussen angestossen."
+      },
+      "chart": {
+        "lap": "Runde der Kugel",
+        "kepler": "Kreisbahn nach Kepler",
+        "period": "Umlaufzeit",
+        "radius": "Mittlerer Abstand der Runde",
+        "caption": "Jede Runde der Kugel neben der Umlaufzeit eines Kreises in diesem Abstand"
+      },
+      "model": {
+        "intro": "Die Kugel rollt auf der Wand des Trichters. Wie bei einem Planeten zählt, wie stark es sie zur Mitte zieht – hier ist es die Neigung der Wand.",
+        "wall": "Die Wand des Trichters: je näher an der Mitte, desto tiefer, und ihre Neigung nimmt nach aussen mit 1/r² ab.",
+        "circle": "Auf einem Kreis liefert die Neigung die Kraft zur Mitte – mit 1/r², wie die Schwerkraft der Sonne. Das 5/7 kommt vom Rollen: Ein Teil jedes Schubs bringt die Kugel ins Drehen.",
+        "kepler": "Daraus folgt Keplers drittes Gesetz: Das Quadrat der Umlaufzeit wächst mit der dritten Potenz des Abstands.",
+        "resistance": "Der Rollwiderstand bremst die Kugel mit einem kleinen Teil der Kraft, mit der die Wand gegen sie drückt."
+      },
+      "symbols": {
+        "z": "die Höhe der Wand, gemessen von der Höhe, der sie sich nach aussen nähert",
+        "r": "der Abstand von der Mitte",
+        "k": "die Form des Trichters",
+        "v": "das Tempo der Kugel",
+        "g": "die Erdbeschleunigung",
+        "t": "die Umlaufzeit",
+        "f": "die bremsende Kraft",
+        "c": "der Rollwiderstand",
+        "n": "die Kraft, mit der die Wand gegen die Kugel drückt"
+      },
+      "sweet": {
+        "kepler": "Je tiefer, desto schneller – wie Merkur gegenüber Neptun. Am Start, zwölfmal so weit von der Mitte wie der Rand des Lochs, dauert eine Runde 5.1 s, am Loch nur 0.12 s: 42-mal weniger. Das ist Keplers drittes Gesetz, und der Trichter hält es ein, weil seine Neigung nach aussen abnimmt wie die Schwerkraft der Sonne: Jede Runde der Kugel trifft die Umlaufzeit ihres Kreises auf 3 % genau.",
+        "faster": "Die Reibung bremst die Kugel – und doch wird sie schneller. Sie verliert Energie, sinkt auf einen tieferen Kreis, und dort ist das Kreistempo höher. Vom Kreis am Start fällt sie nach 46 s und 75 Runden ins Loch, 42 davon in den letzten 10 Sekunden, zuletzt mehr als dreimal so schnell wie am Start. Auch ein Satellit, den die dünne Luft bremst, sinkt und wird dabei schneller.",
+        "rosette": "Hier hört der Vergleich auf. Ohne Reibung und nicht genau im Kreis angestossen – mit 0.30 m/s statt 0.44 m/s – schliesst sich die Bahn nicht zu einer Ellipse wie die eines Planeten: Ihr nächster Punkt zur Mitte wandert jede Runde um 40° weiter. Die steile Wand und ihre Krümmung reden mit."
+      },
+      "computed": {
+        "system": "Die Kugel rollt, ohne zu gleiten; ihr Drehen zählt als 2/5 zusätzliche Trägheit, so dass jeder Schub entlang der Wand sie zu 5/7 bewegt. Die Bewegungsgleichungen auf der Fläche, in Abstand und Winkel, werden mit Runge–Kutta in Schritten von einer Millisekunde gelöst. Der Rollwiderstand wirkt gegen die ganze Kraft, mit der die Wand drückt, auch gegen den Teil, der die Kugel auf ihrer gekrümmten Bahn hält. Der Test prüft Energie und Drehimpuls ohne Reibung, die Kreisbahn und die Zeit bis zum Loch gegen eine unabhängige Rechnung aus der Energie der Kreise.",
+        "left_out": "Weggelassen: das Drehen der Kugel um die Senkrechte zur Wand, ihre Grösse gegenüber der Krümmung der Wand, die Luft. Eine Münze, die auf ihrem Rand rollt und sich neigt, ist ein anderes Problem."
+      }
+    },
+    "checks": {
+      "cases": {
+        "well": {
+          "kepler_period": {
+            "title": "Keplers drittes Gesetz im Trichter",
+            "setting": "Ohne Rollwiderstand, bei 36 cm mit dem Tempo der Kreisbahn angestossen, 0.4411 m/s («Kreisbahn»); gemessen die erste Runde.",
+            "reads": "Auf der Kreisbahn hält die Neigung der Wand die Kugel mit (5/7)·g·k/r² zur Mitte: ein umgekehrtes Quadrat wie die Schwerkraft eines Sterns. Darum gilt Keplers T² = 4π²r³/(GM), mit (5/7)·g·k an der Stelle von GM.",
+            "why": "Prüft die Bewegung zur Mitte hin und den Anteil 5/7 der rollenden Kugel: 5.127873 s für die Runde. Gleitend, ohne die 5/7, wäre sie schneller.",
+            "step": "Die erste Quelle gibt Keplers Gesetz für eine Anziehung GM/r² pro Kilogramm. Die zweite gibt, dass eine rollende Vollkugel am Hang nur g·sin α/(1 + 2/5) spürt, 5/7 des Gleitens, mit dem Trägheitsmoment 2/5·m·r² der Vollkugel aus der dritten. Auf dem Kreis hält dieser Teil die Kugel: (v²/r)·cos α = (5/7)·g·sin α, und mit tan α = k/r² ist das v²/r = (5/7)·g·k/r²."
+          },
+          "equal_areas": {
+            "title": "Gleiche Flächen in gleichen Zeiten",
+            "setting": "Ohne Rollwiderstand, bei 36 cm mit 0.30 m/s längs des Rands angestossen, langsamer als die Kreisbahn; gelesen nach 20 s.",
+            "reads": "Die Wand drückt in der Ebene durch die Achse, die Schwere zieht senkrecht: Nichts dreht die Kugel um die Achse. So bleibt r²·φ̇ gleich, das Doppelte der Fläche, die die Linie zur Mitte in einer Sekunde überstreicht.",
+            "why": "Prüft die Gleichung für den Umlauf, auf einer Rosette, die weit nach innen und wieder hinaus führt: Nach 20 s sind es 0.108 m²/s, auf 10⁻¹⁰ genau, wie beim Anstoss 0.36 m mal 0.30 m/s.",
+            "step": "Die Quelle leitet Keplers zweites Gesetz aus dem erhaltenen Drehimpuls her. Hier ist es der Drehimpuls um die Achse, mit dem Drall der rollenden Kugel (7/5)·r²·φ̇ pro Kilogramm; der Faktor 7/5 bleibt fest, also bleibt r²·φ̇."
+          },
+          "energy": {
+            "title": "Die Energie bleibt erhalten",
+            "setting": "Wie oben: ohne Rollwiderstand, bei 36 cm mit 0.30 m/s angestossen; nach 20 s, 20 000 Schritten.",
+            "reads": "Ohne Verluste bleibt die Summe aus Bewegung, Drehung und Höhe gleich; die Drehung der Vollkugel trägt 2/5 dessen, was die Bewegung trägt.",
+            "why": "Prüft die Zeitschleife über eine Rosette, die sich jede Runde weiterdreht: −0.209407 J/kg beim Anstoss und nach 20 s, auf 10⁻¹⁰ gleich."
+          },
+          "brake": {
+            "title": "Was der Rollwiderstand kostet",
+            "setting": "Rollwiderstand 0.002 wie auf der Seite, bei 36 cm auf der Kreisbahn angestossen; gelesen über den ersten Schritt.",
+            "reads": "Der Rollwiderstand bremst mit C·N gegen die Bewegung; das kostet C·N·v pro Sekunde. N, der Druck der Wand, ist der Anteil des Gewichts quer zur Wand und dazu, was die Kugel auf ihrem Kreis hält.",
+            "why": "Prüft die Bremse und den Druck der Wand, aus dem sie kommt: 8.6625 mW pro Kilogramm. Schon in der ersten Millisekunde wird die Kugel ein wenig langsamer und die Bremse mit ihr, und unter 1 mm/s blendet die Seite den Widerstand aus: zusammen 2 · 10⁻⁵ Abweichung.",
+            "step": "Die erste Quelle gibt den Rollwiderstand C·N. Die zweite rechnet die überhöhte Kurve: N·sin θ = mv²/r und N·cos θ = mg. Quer zur Wand zusammengezählt geben beide N = mg·cos α + (mv²/r)·sin α; die Haftreibung der rollenden Kugel liegt in der Wand und trägt quer zu ihr nichts bei."
+          }
+        }
+      },
+      "symbols": {
+        "T_lap": "Zeit für eine Runde",
+        "r_well": "Abstand der Kugel von der Mitte",
+        "GM": "Stärke der Anziehung eines Sterns: Gravitationskonstante mal Masse",
+        "k_funnel": "Form des Trichters: Die Wand liegt bei z = −k/r",
+        "phidot": "Winkelgeschwindigkeit um die Mitte",
+        "r0_well": "Abstand beim Anstoss",
+        "v0_push": "Tempo des Anstosses",
+        "P_loss": "Verlust pro Sekunde",
+        "C_rr": "Rollwiderstand: Anteil des Drucks der Wand, der bremst",
+        "alpha_wall": "Neigung der Wand"
+      }
+    }
+  }
+}

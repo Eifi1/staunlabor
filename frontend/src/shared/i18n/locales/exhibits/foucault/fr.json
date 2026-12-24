@@ -1,0 +1,110 @@
+{
+  "experiments": {
+    "foucault": {
+      "at": {
+        "swing": "Un pendule lourd au bout d'un long câble oscille calmement pendant des heures. Rien ne le pousse de côté – et pourtant, au bout d'une heure, son plan d'oscillation pointe dans une autre direction.",
+        "pins": "Une couronne de quilles se tient au sol ; elles tombent l'une après l'autre quand le plan passe. À Winterthour, il tourne de 11,1° par heure, dans le sens horaire : un tour complet en 32,5 heures."
+      },
+      "view": "Le pendule vu d'en haut : le plan d'oscillation en pointillé, la trace de la boule et la couronne de quilles",
+      "play": {
+        "title": "Laisser tourner la Terre",
+        "hint": "En accéléré, on voit le plan avancer et les quilles tomber. Choisissez un autre lieu, et le rythme change.",
+        "places_label": "Lieu :",
+        "places": {
+          "winterthur": "Winterthour",
+          "pole": "Pôle Nord",
+          "equator": "Équateur",
+          "sydney": "Sydney"
+        },
+        "speed": "Accéléré",
+        "speeds": {
+          "1": "Temps réel",
+          "60": "1 min par s",
+          "600": "10 min par s",
+          "3600": "1 h par s"
+        },
+        "latitude": "Latitude",
+        "latitude_hint": "Positive au nord, négative au sud.",
+        "hours": "Écoulé",
+        "turned": "Plan tourné",
+        "rate": "Par heure",
+        "never": "À l'équateur, le plan ne tourne pas.",
+        "full_turn": "Ici, un tour complet dure {{hours}} heures."
+      },
+      "change": {
+        "title": "Modifier l'objet exposé",
+        "hint": "La longueur et l'amplitude changent la cadence de l'oscillation, pas la vitesse à laquelle le plan tourne.",
+        "length": "Longueur du pendule",
+        "amplitude": "Amplitude"
+      },
+      "model": {
+        "intro": "Le sol tourne avec la Terre. Qui s'y tient voit donc le pendule dévié par une force qui n'apparaît que dans le référentiel tournant : la force de Coriolis.",
+        "coriolis": "La boule est ramenée vers le centre et déviée par la force de Coriolis en travers de son mouvement – vers la droite au nord.",
+        "latitude": "La vitesse à laquelle le sol tourne sous le pendule dépend de la latitude : au pôle avec toute la rotation de la Terre, à l'équateur pas du tout."
+      },
+      "symbols": {
+        "xy": "la position de la boule au-dessus du sol",
+        "omega0": "la pulsation de l'oscillation",
+        "omega_z": "la vitesse à laquelle le sol tourne sous le pendule",
+        "omega": "la rotation de la Terre, un tour par jour sidéral",
+        "phi": "la latitude"
+      },
+      "sweet": {
+        "floor": "Le pendule ne tourne pas avec le sol : à Winterthour, le sol tourne sous son plan à {{rate}}° par heure. C'est ainsi que Foucault montra à Paris en 1851 que la Terre tourne, sans regarder le ciel.",
+        "period": "Une oscillation dure ici {{period}} s ; le plan tourne sans s'en soucier. Un pendule plus court montre la même chose, pourvu qu'il oscille assez longtemps."
+      },
+      "chart": {
+        "rate": "Rotation par heure",
+        "latitude": "Latitude",
+        "here": "Ici"
+      },
+      "computed": {
+        "system": "Pour de petites amplitudes, l'équation est linéaire et a une solution fermée : une oscillation dont le plan tourne avec le sol. La page peut ainsi montrer n'importe quelle heure tout de suite, sans calculer pas à pas ; le test la confronte à un calcul pas à pas sur cent oscillations.",
+        "zeta": "la position de la boule sous forme de nombre complexe",
+        "a": "l'amplitude au lâcher",
+        "omega_p": "la pulsation de l'oscillation dans le référentiel tournant"
+      }
+    },
+    "checks": {
+      "cases": {
+        "foucault": {
+          "winterthur": {
+            "title": "À Winterthour : 11,1° par heure",
+            "setting": "Winterthour, 47,5° nord ; le pendule long de 12 m, écarté de 50 cm. Relevé au premier point de retour après une heure.",
+            "reads": "Le plan d’oscillation tourne par rapport au sol à Ω·sin φ, dans le sens horaire au nord : 360° · sin φ par tour de la Terre par rapport aux étoiles.",
+            "why": "Vérifie l’oscillation dessinée elle-même, pas seulement le nombre à côté : là où la boule rebrousse chemin après une heure, le plan est tourné de 11,09° dans le sens horaire. L’écart de 2 · 10⁻⁸ est le huitième chiffre de la rotation de la Terre avec laquelle calcule la page, 7,2921150 · 10⁻⁵ par seconde.",
+            "step": "La première source donne la vitesse de rotation Ω·sin λ, la deuxième son sens : horaire au nord. Pour Ω, on prend un tour de la Terre par rapport aux étoiles, 86 164,0989 s (troisième source)."
+          },
+          "pole": {
+            "title": "Au pôle Nord : un tour par rotation de la Terre",
+            "setting": "Au pôle Nord, 90° nord ; pour le reste, comme à Winterthour.",
+            "reads": "Au pôle, le pendule garde son plan par rapport aux étoiles, et la Terre tourne entièrement en dessous : un tour en un tour de la Terre par rapport aux étoiles.",
+            "why": "Vérifie la rotation de la Terre avec laquelle calcule la page : un tour en 23,934 h, compté par rapport aux étoiles et non par rapport au Soleil.",
+            "step": "Au pôle, la Terre tourne sous le pendule avec tout son Ω (première source), un tour complet par rapport aux étoiles en 86 164,0989 s (deuxième source)."
+          },
+          "south": {
+            "title": "À Sydney : dans l’autre sens",
+            "setting": "Sydney, 33,9° sud ; pour le reste, comme à Winterthour.",
+            "reads": "Au sud de l’équateur, sin φ est négatif : le plan tourne dans le sens antihoraire.",
+            "why": "Vérifie le signe de la latitude dans le nombre « Par heure » de la page : −8,39°, soit 8,39° par heure dans le sens antihoraire.",
+            "step": "La première source compte dans le sens horaire, et les latitudes au sud comme négatives. Pour le jour, on prend comme ci-dessus un tour de la Terre par rapport aux étoiles (deuxième source)."
+          },
+          "period": {
+            "title": "La cadence de l’oscillation",
+            "setting": "Winterthour, le pendule long de 12 m ; mesuré du lâcher jusqu’au point de retour après une heure, sur toutes les demi-oscillations entre les deux.",
+            "reads": "Un pendule de faible amplitude oscille avec T = 2π√(L/g), quelles que soient sa masse et son amplitude.",
+            "why": "Vérifie la longueur et la pesanteur dans l’oscillation dessinée : 6,9504 s. La rotation de la Terre ne la modifie que de 2 · 10⁻⁹."
+          }
+        }
+      },
+      "symbols": {
+        "plane_rate": "la vitesse à laquelle le plan d’oscillation tourne par rapport au sol, positive dans le sens horaire",
+        "earth_rate": "rotation de la Terre par rapport aux étoiles",
+        "latitude": "latitude, négative au sud",
+        "stellar_day": "un tour de la Terre par rapport aux étoiles",
+        "full_turn": "temps d’un tour complet du plan d’oscillation",
+        "foucault_length": "longueur du pendule"
+      }
+    }
+  }
+}

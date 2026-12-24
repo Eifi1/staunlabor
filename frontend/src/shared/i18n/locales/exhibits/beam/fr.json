@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "beam": {
+      "at": {
+        "bulb": "Une ampoule de verre de 16 cm de diamètre contient un peu de gaz. À sa base, un canon à électrons tire de côté un fin faisceau d’électrons. Là où les électrons heurtent le gaz, il luit : le faisceau devient visible. Sans rien à proximité, il file droit jusqu’au verre.",
+        "magnet": "Approchez un aimant du verre : le faisceau se courbe. De quel côté ? Retournez l’aimant et approchez-le de nouveau.",
+        "coils": "De chaque côté de l’ampoule se dresse une grande bobine. Avec du courant, le faisceau s’enroule en un cercle fermé : plus de courant, un cercle plus petit ; plus de tension au canon, un plus grand. Tournez l’ampoule, et le cercle devient une hélice."
+      },
+      "view": "L’ampoule de verre entre ses deux bobines, avec le canon à électrons, l’échelle et le faisceau lumineux",
+      "play": {
+        "title": "Courber le faisceau",
+        "hint": "Montez la tension et le courant des bobines, tournez l’ampoule et approchez l’aimant du verre : faites-le glisser sur l’ampoule ou touchez l’endroit voulu.",
+        "voltage": "Tension au canon",
+        "voltage_hint": "Accélère les électrons. Quatre fois la tension, deux fois la vitesse.",
+        "current": "Courant dans les bobines",
+        "current_hint": "Le même courant parcourt les deux bobines, dans le même sens. Pas de courant, pas de champ.",
+        "tilt": "Ampoule tournée",
+        "tilt_hint": "Tourne l’ampoule autour de son axe vertical, de sorte que le canon tire en partie le long du champ des bobines. Vue de biais, l’hélice apparaît.",
+        "view": "Vue",
+        "view_front": "De face",
+        "view_side": "De biais",
+        "magnet": "Aimant contre le verre",
+        "magnet_hint": "Un aimant droit tenu devant l’ampoule, un pôle vers le verre. Faites-le glisser sur l’ampoule, ou touchez l’endroit voulu.",
+        "flip": "Retourner l’aimant",
+        "gap": "Aimant à distance du verre",
+        "gap_hint": "Du verre au pôle proche de l’aimant. Loin, il ne courbe presque plus le faisceau.",
+        "grip": "Aimant",
+        "grip_at": "depuis le centre de l’ampoule x = {{x}} cm, y = {{y}} cm",
+        "north_in": "Pôle nord vers le verre",
+        "south_in": "Pôle sud vers le verre",
+        "caption": "L’ampoule dans une pièce sombre, le faisceau lumineux. Les points blancs sont des électrons, très ralentis, qui quittent le canon à intervalles de temps égaux. L’échelle qui monte du canon donne le diamètre d’un cercle en centimètres ; la lettre sur l’aimant est le pôle tourné vers vous.",
+        "status_circle": "Un cercle fermé de {{d}} cm de diamètre.",
+        "status_open": "Le cercle ferait {{d}} cm : le faisceau heurte le verre avant.",
+        "status_straight": "Pas de champ : le faisceau file droit jusqu’au verre.",
+        "status_helix": "Une hélice : des spires de {{d}} cm de diamètre, chacune {{p}} cm plus loin le long du champ.",
+        "status_magnet": "{{pole}}, à {{gap}} cm. Sous l’aimant, dans le plan du faisceau, son champ vaut {{mt}} mT.",
+        "speed": "Vitesse",
+        "field": "Champ des bobines",
+        "radius": "Rayon",
+        "pitch": "Pas",
+        "magnet_field": "Aimant, dessous",
+        "period": "Un tour",
+        "verdict": "Pas plus longtemps : à {{low}} V comme à {{high}} V, un électron fait un tour en {{time}} ns. Le plus rapide parcourt le plus grand cercle dans le même temps."
+      },
+      "model": {
+        "intro": "À la base de l’ampoule, le canon chauffe une cathode. La tension U attire les électrons qui en sortent à travers un trou de l’anode, et ils poursuivent leur vol avec son énergie.",
+        "energy": "L’énergie de la tension devient mouvement. À 200 V, les électrons parcourent 8388 km par seconde, 2,8 % de la vitesse de la lumière. La relativité peut être omise : elle agrandirait le cercle de 0,01 %, de 0,015 % à 300 V.",
+        "force": "La force magnétique est perpendiculaire au mouvement : elle dévie l’électron, mais ne l’accélère jamais. Dans un champ uniforme à travers le faisceau, il parcourt donc un cercle, d’autant plus grand qu’il est rapide, d’autant plus petit que le champ est fort.",
+        "coils": "Deux bobines écartées de leur rayon, parcourues par le même courant, créent entre elles un champ uniforme (Helmholtz). Les bobines de la page, de 130 spires chacune et de 15 cm de rayon, donnent 0,779 mT par ampère, 1,169 mT à 1,5 A.",
+        "uneven": "Uniforme, mais pas tout à fait : le long de l’axe des bobines, le champ est 2,5 % plus faible à 6 cm du centre, 5,4 % dans les plans des bobines. La page prend le champ du centre pour toute l’ampoule.",
+        "radius": "Les deux ensemble donnent le cercle. À 200 V et 1,5 A, il a 4,08 cm de rayon, 8,2 cm de diamètre. Quatre fois la tension le rend deux fois plus grand, deux fois le courant deux fois plus petit. Dans l’ampoule, il se ferme jusqu’à 13 cm de diamètre ; à 1 A, à partir de 230 V, le faisceau heurte le verre avant.",
+        "helix": "Tourné, le canon tire en partie le long du champ. Cette part de la vitesse, le champ la laisse intacte ; le reste tourne. Le cercle devient une hélice : l’ampoule tournée de 10°, ses spires ont 4,02 cm de rayon, chacune 4,45 cm plus loin.",
+        "magnet": "L’aimant est pris comme deux pôles à ses extrémités, distants de 6 cm, avec un moment de 6 A·m² (supposé : un barreau puissant en néodyme). Le champ d’un pôle nord s’en éloigne, celui d’un pôle sud y converge, chacun faiblissant avec le carré de la distance. Tenu à 1 cm du verre au-dessus du faisceau, l’aimant y produit 1,49 mT, plus que les bobines. Le pôle proche a le plus de poids : retourné, l’aimant courbe le faisceau de l’autre côté."
+      },
+      "symbols": {
+        "e": "Charge élémentaire",
+        "u": "Tension au canon",
+        "m": "Masse de l’électron",
+        "v": "Vitesse des électrons",
+        "f": "Force sur un électron",
+        "b": "Champ magnétique",
+        "r": "Rayon du cercle",
+        "mu0": "Constante magnétique",
+        "n": "Spires de chaque bobine",
+        "i": "Courant dans les bobines",
+        "r_coil": "Rayon des bobines, et leur écartement",
+        "em": "Charge de l’électron divisée par sa masse",
+        "r_h": "Rayon des spires de l’hélice",
+        "p": "Pas : de combien l’hélice avance en un tour",
+        "beta": "Angle dont le canon est tourné hors du plan des bobines",
+        "b_m": "Champ de l’aimant",
+        "q": "Intensité de pôle",
+        "x": "Position de l’électron",
+        "x_poles": "Positions du pôle nord et du pôle sud",
+        "moment": "Moment magnétique de l’aimant",
+        "ell": "Distance entre les pôles",
+        "v_vec": "Vitesse de l’électron, avec sa direction",
+        "t": "Temps",
+        "b_coils": "Champ des bobines, celui du centre",
+        "h": "Pas de temps",
+        "omega": "La vitesse à laquelle le champ fait tourner l’électron",
+        "period": "Durée d’un tour"
+      },
+      "computed": {
+        "system": "La page calcule le faisceau pas à pas : la position et la vitesse de l’électron, six nombres, à travers le champ des bobines et celui de l’aimant à la fois, dans votre navigateur, selon les mêmes règles que le moteur de la page.",
+        "motion": "Seule la force magnétique change la vitesse, et la vitesse la position. Runge–Kutta classique, chaque pas un 240ᵉ de tour dans le champ où il commence, au plus 2 mm.",
+        "step": "Dans le seul champ des bobines, tous les pas sont égaux, et le sommet d’un cercle est son 120ᵉ pas. Le faisceau s’arrête là où il touche le verre, là où il heurte l’arrière du canon après un tour fermé (au réglage de la page, après 220 pas), ou après 6000 pas si un aimant l’a capturé.",
+        "check": "La force magnétique ne travaille pas, l’électron doit donc rester aussi rapide que le canon l’a lancé. Dans chaque faisceau que dessine la page, c’est le cas, à 10⁻⁸ près.",
+        "left_out": "Omis : le gaz, dans lequel les électrons qui le font luire perdent un peu d’énergie, et l’élargissement du faisceau ; l’inégalité du champ à travers l’ampoule et le champ terrestre ; la forme réelle de l’aimant, dont les pôles se trouvent un peu en retrait de ses extrémités ; la relativité."
+      },
+      "sweet": {
+        "trick": "L’astuce : chaque cercle dure le même temps. Un électron plus rapide parcourt un cercle plus grand, plus grand dans la même proportion qu’il est plus rapide, et il est donc de retour au canon tout aussi vite.",
+        "period": "Un tour : la circonférence divisée par la vitesse. La vitesse se simplifie ; seul reste le champ.",
+        "numbers": "À 1,5 A, un électron fait un tour en 30,6 ns : à 100 V sur un cercle de 5,8 cm de diamètre, à 300 V sur un cercle de 10,0 cm. Les points le montrent : quelle que soit la tension, il y en a autant sur le cercle.",
+        "weigh": "Et le cercle pèse l’électron. De la tension, du champ et du rayon du cercle découle sa charge divisée par sa masse. Lu sur le cercle de la page : 1,75882001·10¹¹ C/kg ; CODATA donne 1,75882000838·10¹¹ C/kg.",
+        "em": "L’énergie due à la tension et le cercle dû au champ, résolus pour e/m."
+      },
+      "chart": {
+        "radius": "Rayon du cercle",
+        "period": "Un tour",
+        "voltage": "Tension au canon",
+        "caption": "À 1,5 A : le rayon du cercle croît comme la racine carrée de la tension ; la durée d’un tour reste la même."
+      }
+    },
+    "checks": {
+      "cases": {
+        "beam": {
+          "charge_to_mass": {
+            "title": "Le cercle redonne e/m",
+            "setting": "200 V et 1,5 A, l’ampoule non tournée ; le diamètre du cercle lu sur le faisceau calculé, du trou du canon à son sommet.",
+            "reads": "La mesure au tube à faisceau filiforme : l’énergie e·U = ½·m·v² et le cercle e·v·B = m·v²/r donnent e/m = 2U/(r²B²). CODATA 2022 donne 1,758 820 008 38·10¹¹ C/kg.",
+            "why": "Vérifie tout le faisceau d’un coup : la vitesse due à la tension, la rotation dans le champ et les pas. Le cercle calculé donne e/m à 2,7·10⁻¹⁰ près."
+          },
+          "helmholtz": {
+            "title": "Le champ entre les bobines",
+            "setting": "2 A dans les deux bobines, chacune de 130 spires et de 15 cm de rayon, écartées de 15 cm.",
+            "reads": "Deux bobines de n spires et de rayon R, écartées de leur rayon, parcourues par le courant I : entre elles, au centre, B = (4/5)^(3/2)·μ₀·n·I/R.",
+            "why": "Vérifie le champ que la page calcule comme somme des champs des deux bobines sur leur axe : 1,5586 mT. La source prend μ₀ égal à 4π·10⁻⁷, la page la valeur de CODATA 2022 : 1,3·10⁻¹⁰ d’écart."
+          },
+          "radius": {
+            "title": "Le cercle à 100 V et 1 A",
+            "setting": "100 V au canon, 1 A dans les bobines : un champ de 0,779 mT.",
+            "reads": "Une charge qui se déplace à travers un champ magnétique uniforme parcourt un cercle de rayon r = m·v/(|q|·B).",
+            "why": "Vérifie le rayon qu’indique la page : 4,33 cm.",
+            "step": "La vitesse vient de la tension : e·U = ½·m·v², donc v = √(2·(e/m)·U). Le champ vient des bobines, comme dans le cas précédent."
+          },
+          "pitch": {
+            "title": "Un tour d’hélice",
+            "setting": "L’ampoule tournée de 10°, 200 V et 1,5 A ; de combien le faisceau calculé a avancé le long du champ après un tour.",
+            "reads": "Le long du champ, le mouvement est uniforme, à travers lui un cercle : ensemble, une hélice. Un tour dure T = 2π·r/v⊥.",
+            "why": "Vérifie l’hélice que dessine la page : 4,45 cm par tour.",
+            "step": "À travers le champ, la vitesse v·cos β fait un tour en T = 2π·m/(e·B), quelle que soit sa grandeur. Pendant ce temps, la vitesse le long du champ, v·sin β, porte le faisceau p = v·sin β·T plus loin."
+          },
+          "dipole": {
+            "title": "De loin, l’aimant est un dipôle",
+            "setting": "L’aimant, pôle nord vers le verre, à 30 cm de celui-ci, les bobines éteintes ; son champ au trou du canon.",
+            "reads": "D’assez loin, tout aimant est un dipôle magnétique : deux pôles rapprochés, leur intensité accrue de sorte que leur produit reste le même. Son champ est B = (μ₀/4π)·(3r(m·r)/r⁵ − m/r³).",
+            "why": "Vérifie l’aimant de la page, deux pôles distants de 6 cm : à 39 cm, son champ est celui du dipôle à 1,2 % près, ce que garde un aimant de longueur finie."
+          },
+          "no_work": {
+            "title": "L’aimant ne travaille pas",
+            "setting": "200 V et 1,5 A, le pôle sud de l’aimant à 1 cm du verre : le faisceau s’enroule serré et file jusqu’au verre.",
+            "reads": "La force magnétique change la direction du mouvement d’une charge, mais ne fournit aucun travail : v·(v × B) est nul.",
+            "why": "Vérifie les pas : au verre, l’électron est encore aussi rapide qu’à la sortie du canon, à 1,5·10⁻⁹ près."
+          }
+        }
+      },
+      "symbols": {
+        "beam_em": "charge de l’électron divisée par sa masse",
+        "beam_U": "tension au canon",
+        "beam_r": "rayon du cercle",
+        "beam_B": "champ magnétique",
+        "beam_n": "spires de chaque bobine",
+        "beam_I": "courant dans les bobines",
+        "beam_R": "rayon des bobines",
+        "beam_mu0": "constante magnétique",
+        "beam_m": "masse de l’électron",
+        "beam_v": "vitesse de l’électron",
+        "beam_e": "charge élémentaire",
+        "beam_p": "pas de l’hélice",
+        "beam_beta": "angle dont l’ampoule est tournée",
+        "beam_T": "durée d’un tour",
+        "beam_moment": "moment magnétique",
+        "beam_rvec": "position depuis le centre de l’aimant",
+        "beam_F": "force magnétique",
+        "beam_vvec": "vitesse de l’électron, avec sa direction"
+      }
+    }
+  }
+}

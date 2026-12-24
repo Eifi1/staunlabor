@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "needle": {
+      "at": {
+        "floor": "Egy padló párhuzamos vonalakkal, mind egyforma távolságra, mellette egy doboz tű, pontosan olyan hosszúak, mint ez a távolság. Ön ledob egy marék tűt, és megszámolja, hány fekszik keresztben egy vonalon.",
+        "pi": "Ossza el a tűk számának kétszeresét azoknak a számával, amelyek egy vonalon keresztben fekszenek: körülbelül 3,14 jön ki, a π, a kör száma, pedig sehol nincs kör. Minél több a tű, annál közelebb – de csak lassan.",
+        "buffon": "A kérdés Buffontól származik. 1733-ban megkérdezte a párizsi Tudományos Akadémiát, mekkora eséllyel esik egy deszkapadlóra ejtett tű keresztben két deszka közötti résre."
+      },
+      "view": "A padló felülről: párhuzamos vonalak és a rá ejtett tűk, színesen azok, amelyek keresztben fekszenek egy vonalon",
+      "play": {
+        "title": "Tűk ledobása",
+        "hint": "Dobjon le egy tűt a másik után, vagy tízet, százat, ezret egyszerre: mindegyik véletlenszerűen esik, helyét és irányát a dobás kezdőértékéből húzza. Színesen: a vonalon keresztben fekvő tűk. Az „Összeszedés” kiüríti a padlót egy új dobáshoz.",
+        "drop_one": "Egy tű ledobása",
+        "drop_other": "{{batch}} tű ledobása",
+        "pick_up": "Összeszedés",
+        "caption": "{{run}}. dobás, felülről nézve, vázlatos. Színesen: a vonalon keresztben fekvő tűk.",
+        "drawn": "Az utolsó {{drawn}} van megrajzolva.",
+        "waiting": "A padló üres. Dobjon le tűket.",
+        "none_one": "{{needles}} tű, még egyik sem fekszik keresztben egy vonalon.",
+        "none_other": "{{needles}} tű, még egyik sem fekszik keresztben egy vonalon.",
+        "status_one": "{{needles}} tűből: π ≈ {{estimate}}.",
+        "status_other": "{{needles}} tűből: π ≈ {{estimate}}.",
+        "expected": "Szaggatottan a diagramon: a π, fölötte és alatta a várható szórás."
+      },
+      "figures": {
+        "needles": "Tűk N",
+        "crossings": "Metszések C",
+        "share": "Vonalon keresztben (%)",
+        "estimate": "A π becslése",
+        "expected_share": "Várhatóan keresztben P (%)",
+        "expected_spread": "Várható szórás ±σ"
+      },
+      "chart": {
+        "hint": "A π becslése minden tű után, tíz tűtől kezdve, a tűk számának függvényében (logaritmikus). Amint a válasz látható: a π szaggatottan, és mindkét oldalán a várható szórás, amely a tűk számának négyzetgyökével szűkül.",
+        "estimate": "Becslés",
+        "pi": "π",
+        "upper": "π + σ",
+        "lower": "π − σ",
+        "needles": "Tűk N",
+        "value": "A π becslése",
+        "trick_hint": "Száz tűre vetítve, a tű hosszának függvényében, vonaltávolságokban: a legalább egy vonalon keresztben fekvő tűk, és az összes megszámolt metszés. Egy távolságig a kettő egyenlő; azon túl a keresztben fekvő tűk a százhoz közelítenek, a metszések pedig tovább nőnek a hosszal.",
+        "share": "Vonalon keresztben fekvő tűk",
+        "mean": "Metszések",
+        "per_needle": "100 tűre",
+        "ratio": "Tűhossz l/d"
+      },
+      "change": {
+        "title": "A tűk megváltoztatása",
+        "hint": "Rövidebb vagy hosszabb tűk. A tűk ott maradnak, ahová estek, és a közepük körül nőnek vagy zsugorodnak: ugyanaz a dobás, más tűkkel.",
+        "ratio": "Tűhossz l/d",
+        "ratio_hint": "A tű hossza vonaltávolságokban: 1-nél olyan hosszú, mint a vonalak távolsága; egy hosszabb tű több vonalat is metszhet.",
+        "short": "A tű hossza {{ratio}} vonaltávolság: legfeljebb egy vonalat metsz.",
+        "long": "A tű hossza {{ratio}} vonaltávolság: legfeljebb {{most}} vonalat metszhet, és minden metszés számít."
+      },
+      "model": {
+        "intro": "Egy tű akkor fekszik keresztben egy vonalon, ha a közepe elég közel van egyhez: közelebb, mint a hossza felének és a vonalakkal bezárt szöge szinuszának szorzata. A közép bárhová eshet két vonal közé, a tű bármely irányba mutathat, mindegyik ugyanolyan valószínű.",
+        "buffon": "Minden helyre és minden irányra átlagolva ez annak a valószínűsége, hogy egy, a távolságnál nem hosszabb tű keresztben fekszik egy vonalon: a távolsággal egyenlő hosszú tűre 2/π, 63,7 %, majdnem háromból kettő.",
+        "estimate": "Megfordítva: N tű C metszéssel kiadja a π-t. A távolsággal egyenlő hosszú tűkkel ez a tűk kétszerese osztva a metszésekkel.",
+        "long": "A távolságnál hosszabb tű több vonalat is metszhet. Ekkor ez annak a valószínűsége, hogy legalább egyet metsz (Buffon hosszú tűje): 83,7 % a kétszeres távolságú tűre.",
+        "mean": "Metszésenként számolva bármilyen hosszú tű átlagosan ennyi vonalat metsz: kétszeres távolságnál 1,27-et. Ezért számol az oldal minden metszést, és ezért érvényes a becslés hosszú tűkre is (Barbier, 1860).",
+        "spread": "A metszések úgy szóródnak, mint egy pénzérme dobásai, és így a becslés is: a távolsággal egyenlő hosszú tűknél 2,37/√N-nel, száz tű után 0,24-dal, ezer után 0,075-tel. Ez az elsőrendű szórás; kevés tűnél a becslés jobban szóródik, és átlagosan a π fölött van."
+      },
+      "symbols": {
+        "P": "annak valószínűsége, hogy egy tű keresztben fekszik egy vonalon",
+        "l": "a tű hossza",
+        "d": "a vonalak távolsága",
+        "N": "a ledobott tűk száma",
+        "C": "megszámolt metszések: minden vonal, amelyen egy tű keresztben fekszik",
+        "arccos": "arkusz koszinusz: az a szög, amelynek koszinusza d/l",
+        "k_mean": "metszések tűnként, átlagosan",
+        "sigma": "a becslés várható szórása N tű után, egy szórásnyi"
+      },
+      "computed": {
+        "system": "Itt semmi sem mozog differenciálegyenlet szerint: a véletlen dönt, és az oldal számol. Minden tű a közepét és az irányát egy kezdőértékes véletlenszám-generátortól kapja (Mulberry32, 32 bites egész számokon): ugyanaz a kezdőérték ugyanazokat a tűket adja az Ön böngészőjében, az oldal számítómagjában és a tesztjeiben; az „Összeszedés” a következőt veszi.",
+        "direction": "Az irányhoz nem kell π: az oldal egy pontot húz a −1-től 1-ig terjedő négyzetben, amíg az az egységnyi sugarú körbe nem esik, és a tű arra mutat, ahol a pont van. Így a π a számlálásból jön ki, anélkül hogy beletették volna a dobásba.",
+        "ab": "a −1-től 1-ig terjedő négyzetben véletlenszerűen húzott pont, megtartva, amint az egységkörbe esik",
+        "theta": "a tű szöge a vonalakkal",
+        "count": "Egy tű annyi vonalat metsz, ahány egész szám van két vége magassága között, vonaltávolságokban mérve: egyet sem, egyet, vagy hosszú tűnél többet.",
+        "k": "a tű által metszett vonalak",
+        "y": "a tű közepének magassága, vonaltávolságokban",
+        "h": "a tű vonalakra merőleges kiterjedésének fele, vonaltávolságokban",
+        "band": "A sáv: egy tű metszései s-sel szóródnak; rövid tűnél s² = P(1 − P), hosszúnál az oldal szögtartományról szögtartományra számolja ki. Az N tűből számolt becslés ekkor ennyivel szóródik, elsőrendben.",
+        "s": "egy tű metszéseinek szórása, egy szórásnyi",
+        "check": "Az oldal tesztjei a hosszú tű s-ét kétszázezer szögre vett összeggel és százezer tűvel vetik össze, egy dobás tűit pedig tűről tűre a számítómagéval. A számítás az Ön böngészőjében fut, ugyanazokkal a képletekkel, mint az oldal számítómagja.",
+        "left_out": "Kimaradt: tűk, amelyek pattannak, gurulnak vagy egymásra esnek; saját szélességű vonalak; egy kéz, amely nem véletlenszerűen dob. A rajz a padló szélén levágja a tűket, a számlálás nem."
+      },
+      "sweet": {
+        "ring": "A trükk: hajlítson egy tűt gyűrűvé, amely olyan széles, mint a vonalak távolsága. Bárhová esik, pontosan kétszer metszi a vonalakat, és a hossza π·d. Egy egyenes tű darabonként számolja a metszéseit, minden darab ugyanolyan eséllyel metsz, mint bármely másik, így a metszések a hosszal nőnek: kettő π·d-nél, 2l/(πd) egy l hosszú tűnél. Innen jön a π.",
+        "slow": "És hogy miért ilyen lassú: a metszések számuk négyzetgyökével szóródnak, így a szórás csak a tűk számának négyzetgyökével csökken. A π minden további jegye százszor annyi tűbe kerül: a szórás száz tű után 0,24, tízezer után 0,024.",
+        "lazzarini": "1901-ben Mario Lazzarini 3408 tűről számolt be, a távolság 5/6-ának megfelelő hosszúakról, és 1808 metszésről: π ≈ 355/113 = 3,1415929, ami csak a hetedik tizedesjegyben hibás. Az ilyen becsületes tűk 3408 darabnál 0,051-dal szóródnak; az övéi 190 000-szer közelebb estek. 3408 = 213 × 16, olyan szám, amelynél a 355/113 egyáltalán kijöhet; nagy valószínűséggel akkor hagyta abba, amikor kijött – ha egyáltalán dobott. Ilyen közel becsületesen nagyjából 120 billió tűvel lehetne jutni.",
+        "guess": "Lazzarini 355/113-a",
+        "spread": "Szórás 3408 tűnél ±σ",
+        "miss": "Eltérése a π-től"
+      }
+    },
+    "checks": {
+      "cases": {
+        "needle": {
+          "buffon": {
+            "title": "A távolsággal egyenlő hosszú tűk",
+            "setting": "A kiállítás tűi, olyan hosszúak, mint a vonalak távolsága: 100 000 darab, az 1777-es kezdőértékből.",
+            "reads": "Egy, a d távolságnál (a forrásban t) nem hosszabb tű p = (2/π)·(l/d) valószínűséggel fekszik keresztben egy vonalon; l = d esetén ez 2/π = 0,63662.",
+            "why": "Egyszerre ellenőrzi az oldal által ledobott tűket, a közepüket, irányukat és metszéseiket: a 100 000-ből 63 691 fekszik keresztben egy vonalon, ez 0,63691-es arány, 0,05 %-kal 2/π fölött. Egy irányt előnyben részesítő generátor vagy egy rosszul megszámolt metszés itt elbukna.",
+            "step": "A forrás adja a p valószínűséget. Hogy N tűből hány fekszik keresztben egy vonalon, az binomiális eloszlású N·p·(1 − p) varianciával, így az arány √(p(1 − p)/N) = 0,0015-tel szóródik p körül. Ebből hármat engedünk meg, p 0,72 %-át: egy dobás csak nagyjából ezerből háromszor esik messzebb."
+          },
+          "long": {
+            "title": "Kétszer olyan hosszú tűk",
+            "setting": "A távolság kétszeresének megfelelő hosszú tűk, ugyanaz a 100 000 az 1777-es kezdőértékből.",
+            "reads": "Egy, a távolságnál hosszabb tű P = (2/π)·arccos(d/l) + (2/π)·(l/d)·(1 − √(1 − (d/l)²)) valószínűséggel fekszik keresztben legalább egy vonalon; l = 2d esetén ez 2/3 + (4/π)·(1 − √3/2) = 0,83725.",
+            "why": "Ellenőrzi a hosszú tűket, amelyek két vonalat is metszhetnek: a 100 000-ből 83 730 fekszik keresztben legalább egy vonalon, 0,006 % eltéréssel. Az oldal értéke a forrás első alakját használja, arkusz szinusszal; az ellenőrzés a másodikat számolja, arkusz koszinusszal.",
+            "step": "Mint a távolsággal egyenlő hosszú tűknél: hogy egy tű legalább egy vonalon keresztben fekszik-e, az egy igen vagy nem P valószínűséggel, így N tű aránya √(P(1 − P)/N)-nel szóródik. Ebből hármat engedünk meg, P 0,42 %-át."
+          },
+          "noodle": {
+            "title": "Minden metszés megszámolva",
+            "setting": "A távolság kétszeresének megfelelő hosszú tűk, ugyanaz a 100 000 az 1777-es kezdőértékből; minden vonal számít, amelyet egy tű metsz.",
+            "reads": "Metszésenként számolva egy ℓ hosszú tű, egyenes vagy hajlított (egy metélt), átlagosan 2ℓ/(πD) vonalat metsz, bármilyen hosszú; ℓ = 2D esetén ez 4/π = 1,27324.",
+            "why": "Ez teszi lehetővé, hogy az oldal hosszú tűkből is megbecsülje a π-t: 100 000 tűből 127 350 metszés, tűnként 1,2735, 0,02 % eltéréssel.",
+            "step": "A távolság kétszeresének megfelelő hosszú tű a vonalakra merőlegesen legfeljebb két távolságnyira terjed ki, így egyet sem, egyet vagy kettőt metsz (hármat csak egy kiterjedés nélküli halmazon). Számának négyzete így legfeljebb a szám kétszerese, varianciája legfeljebb 2μ − μ² = 0,925, ahol μ = 4/π. N tű átlaga σ/√N-nel szóródik; ebből hármat engedünk meg, μ 0,72 %-át."
+          },
+          "lazzarini": {
+            "title": "Lazzarini 355/113-a",
+            "setting": "A távolság 5/6-ának megfelelő hosszú tűk, 3408 darab, ahogy Lazzarini 1901-ben beszámolt róla.",
+            "reads": "A távolság 5/6-ának megfelelő tűkkel n tű és x metszés π ≈ (5/3)·n/x-et ad. Ahhoz, hogy 355/113-at jelentsen, x = 113·n/213 metszésre volt szüksége: n = 3408 = 213 × 16 esetén x = 1808.",
+            "why": "Ellenőrzi az oldal 2lN/(dC) becslését a forráséval: 2 · (5/6) · 3408/1808 = 355/113 = 3,1415929, az utolsó jegyig. A „Beállítás” 3408 ilyen hosszú tűt dob le az oldal saját kezdőértékéből; ezek nem 1808-ra esnek."
+          },
+          "spread": {
+            "title": "Mennyire szóródnak Lazzarini tűi",
+            "setting": "A távolság 5/6-ának megfelelő hosszú tűk, 3408 darab.",
+            "reads": "Az 1/π becslésének, N_n/(2Ln)-nek, n darab L < 1 hosszú tűből, 1 szélességű deszkákon, az átlagos négyzetes hibája (π − 2L)/(2Lnπ²); a π becslése ennek reciproka.",
+            "why": "Ellenőrzi az oldal által rajzolt sávot: egy szórásnyi a π mindkét oldalán, Lazzarini 3408 tűjénél 0,0506, az oldalon egy tű metszéseinek varianciájából ugyanannyi, mint a forrásból, kerekítésig. Az ő 355/113-a 2,7·10⁻⁷-re van a π-től, 190 000-szer közelebb.",
+            "step": "A reciprok: f = a·A^b esetén a szórás σ_f ≈ |f·b·σ_A/A|; b = −1, f = π és A = 1/π mellett σ_f = π²·σ_A = π·√((π − 2L)/(2Ln)) = 0,0506. Ez elsőrendben érvényes: száz tűnél a becslés 3 %-kal jobban szóródik, ezernél 0,3 %-kal; 3408-nál a sáv elég közel van."
+          },
+          "scatter": {
+            "title": "Tíz tűből álló sorozatok",
+            "setting": "A kiállítás 100 000 tűje az 1777-es kezdőértékből, 10 000 tízes sorozatra vágva.",
+            "reads": "Hogy n tűből hány fekszik keresztben egy vonalon, az binomiális eloszlású: varianciája n·p·(1 − p), tíz, a távolsággal egyenlő hosszú tűre 2,3134.",
+            "why": "Ellenőrzi, hogy a tűk egymástól függetlenül esnek, amire a sáv épül: az összecsomósodó vagy váltakozó tűk sorozatról sorozatra másként szóródnának. A sorozatok varianciája 2,3541, 1,8 %-kal több.",
+            "step": "Egy M sorozatból mért variancia maga is szóródik: Var[S²] = (σ⁴/M)·(κ − 1 + 2/(M − 1)), a binomiális eloszlás κ = 3 + (1 − 6pq)/(npq) = 2,83 csúcsosságával tíz tűre. Három szórásnyit engedünk meg, σ² 4,06 %-át."
+          }
+        }
+      },
+      "symbols": {
+        "needle_p": "annak valószínűsége, hogy egy tű keresztben fekszik egy vonalon",
+        "needle_l": "a tű hossza",
+        "needle_d": "a vonalak távolsága (a forrásban t)",
+        "needle_N": "a tűk száma",
+        "needle_sigma_p": "a keresztben fekvők arányának szórása, egy standard hiba",
+        "needle_P": "annak valószínűsége, hogy egy hosszú tű legalább egy vonalon keresztben fekszik",
+        "needle_mu": "metszések tűnként, átlagosan",
+        "needle_sigma_mu": "az átlagos metszések szórása, egy standard hiba",
+        "needle_n": "ledobott tűk",
+        "needle_x": "metszések közöttük",
+        "needle_Nn": "metszések n tű között",
+        "needle_L": "a tű hossza, deszkaszélességekben",
+        "needle_sigma_pi": "a π becslésének szórása",
+        "needle_sigma_inv": "az 1/π becslésének szórása",
+        "needle_sigma2": "a keresztben fekvő tűk varianciája egy sorozatban",
+        "needle_run": "tűk egy sorozatban",
+        "needle_q": "annak valószínűsége, hogy egy tű egyetlen vonalat sem metsz, 1 − p",
+        "needle_S2": "a sorozatokból mért variancia",
+        "needle_M": "a sorozatok száma",
+        "needle_kappa": "a binomiális eloszlás csúcsossága"
+      }
+    }
+  }
+}

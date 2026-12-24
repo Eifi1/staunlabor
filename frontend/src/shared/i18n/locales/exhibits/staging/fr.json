@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "staging": {
+      "at": {
+        "pad": "Une fusée de 100 tonnes se dresse sur le pas de tir. Elle contient 88 tonnes de carburant, un peu moins de 10 tonnes de réservoirs et de moteurs, et seulement 2 tonnes de ce qui doit monter : la charge utile.",
+        "flight": "Au bout de quelques minutes déjà, elle se défait : la partie du bas a brûlé tout son carburant et reste en arrière, puis la suivante. Ce qui ressemble à un accident est prévu.",
+        "you": "Construisez la fusée avec un à quatre étages et regardez quelle vitesse elle atteint. Ou prenez la Saturn V du premier alunissage et faites-lui garder ses réservoirs vides."
+      },
+      "view_scene": "La fusée avec ses étages et leur carburant ; à côté, une échelle de vitesse avec des repères pour l’orbite et la Lune",
+      "view_chart": "La plus grande charge utile jusqu’à l’orbite avec un, deux, trois, quatre étages ou autant qu’on veut",
+      "view_trick": "La vitesse de la Saturn V, une fois en larguant ses étages et une fois avec tous les réservoirs vides à bord",
+      "scene": {
+        "orbit": "orbite",
+        "moon": "vers la Lune"
+      },
+      "play": {
+        "title": "Construire les étages et décoller",
+        "hint": "Choisissez la fusée et si elle largue ses réservoirs vides. Les curseurs changent la charge utile, le poids à vide et le jet.",
+        "caption": "Dans la fusée, ce sont les surfaces qui comptent : en couleur le carburant, en gris réservoirs et moteurs, en haut la charge utile. L’échelle montre la vitesse qu’atteindrait la fusée sans pesanteur ni air ; ce que ceux-ci coûtent est compris dans les repères. Le déroulement n’est pas à l’échelle du temps.",
+        "rocket": "La fusée",
+        "one": "1 étage",
+        "two": "2 étages",
+        "three": "3 étages",
+        "four": "4 étages",
+        "saturn": "Saturn V",
+        "drop": "Larguer les étages vides",
+        "drop_hint": "Désactivé, chaque réservoir vide reste sur la fusée jusqu’à la fin.",
+        "payload": "Charge utile",
+        "payload_hint": "Ce qui doit arriver, sur 100 t au décollage.",
+        "structure": "Poids à vide d’un étage",
+        "structure_hint": "Réservoirs et moteurs, en part de l’étage plein.",
+        "exhaust": "Jet d’échappement",
+        "exhaust_hint": "La vitesse à laquelle le gaz sort à l’arrière. Le kérosène atteint environ 3,4 km/s, un peu plus de 3,5 km/s dans le vide avec les meilleurs moteurs, l’hydrogène environ 4,5 km/s.",
+        "saturn_note": "La Saturn V d’Apollo 11 avec les poids du tableau de la NASA. Ses valeurs sont fixes.",
+        "status_short": "{{v}} km/s : il manque {{gap}} km/s pour l’orbite.",
+        "status_orbit": "{{v}} km/s : assez pour l’orbite, mais pas pour la Lune.",
+        "status_moon": "{{v}} km/s : assez pour partir vers la Lune.",
+        "status_saturn": "{{v}} km/s dans ce calcul, un peu moins que les 12,6 du repère. En réalité elle a volé vers la Lune en 1969 : le premier étage est calculé ici avec son jet au niveau du sol, et ce jet est plus rapide en altitude.",
+        "total_tile": "Vitesse",
+        "kept_tile": "avec tous les réservoirs à bord",
+        "launch_tile": "Poids au décollage",
+        "fuel_tile": "dont carburant",
+        "payload_tile": "dont charge utile",
+        "dropped_tile": "jeté en route"
+      },
+      "chart": {
+        "axis": "Charge utile jusqu’à l’orbite, sur 100 t",
+        "stages": "nombre d’étages",
+        "caption": "Le nombre de tonnes qui atteignent l’orbite au plus, avec le poids à vide et le jet que vous avez choisis. ∞ représente un réservoir qui se jette lui-même à mesure qu’il se vide."
+      },
+      "trick": {
+        "flown": "étages largués : {{n}} km/s",
+        "kept": "tout gardé : {{n}} km/s",
+        "caption": "La Saturn V avec le même carburant, calculée une fois comme elle a volé et une fois sans rien larguer. Les segments sont ses trois étages."
+      },
+      "sweet": {
+        "trick": "Le dernier carburant doit accélérer tout ce qui est encore là. Si les réservoirs vides restent sur la fusée, il pousse surtout des réservoirs vides. S’ils sont jetés, le même carburant pousse bien moins de poids et le rend bien plus rapide. C’est pourquoi les fusées se défont.",
+        "numbers": "Notre fusée avec 2 tonnes de charge utile atteint d’une seule pièce 7,3 km/s, trop peu pour les 9,4 km/s jusqu’à l’orbite. Avec le même carburant réparti sur deux étages, elle atteint 10,1 km/s, avec trois 10,9 et avec quatre 11,2. Chaque étage de plus apporte moins, et chacun est un moteur de plus qui doit s’allumer.",
+        "saturn": "Pour la Saturn V, jeter fait passer de 7,7 à 11,8 km/s. Avec tous ses réservoirs à bord, elle n’aurait, dans ce calcul, même pas atteint l’orbite, encore moins la Lune.",
+        "single": "La fusée d’une seule pièce n’est pas tout à fait exclue : avec de l’hydrogène et 10 % de poids à vide, elle monterait dans ce modèle 2,6 tonnes sur 100, et deux étages en monteraient 7,8. Mais l’hydrogène demande de grands réservoirs lourds. À ce jour, aucune fusée à un seul étage n’a atteint l’orbite depuis la Terre."
+      },
+      "model": {
+        "intro": "Une fusée pousse du gaz vers l’arrière et se trouve poussée vers l’avant. La vitesse qu’elle gagne ne dépend que de la rapidité du gaz et du nombre de fois qu’elle devient plus légère.",
+        "burn": "C’est l’équation de la fusée de Constantin Tsiolkovski. Le logarithme croît lentement : devenir dix fois plus léger ne donne que le double de devenir un peu plus de trois fois plus léger.",
+        "burn_numbers": "C’est pourquoi la vitesse ne vient qu’à la fin. Dans notre fusée d’une seule pièce, la première moitié du carburant donne 2,0 km/s, la seconde 5,3 km/s : elle pousse une fusée bien plus légère.",
+        "goal": "Rester sur une orbite basse demande environ 7,8 km/s ; chaque kilogramme porte alors 30 mégajoules d’énergie cinétique. Pendant la montée, la pesanteur et l’air consomment encore 1,5 à 2 km/s. La page compte 9,4 km/s en tout, et 3,2 km/s de plus pour le chemin de la Lune.",
+        "limit": "Qui ne jette rien garde réservoirs et moteurs jusqu’au bout. Même sans aucune charge utile, il y a donc une vitesse à ne pas dépasser.",
+        "limit_numbers": "Avec 10 % de poids à vide et un jet de 3,4 km/s, c’est 7,8 km/s, trop peu. Il faudrait moins de 6,3 % de poids à vide pour que la fusée d’une seule pièce monte, et encore sans charge utile.",
+        "stages": "Avec des étages, le calcul recommence à chaque fois, avec une fusée plus petite, libérée du fardeau de l’ancienne. Les vitesses s’additionnent. Si tous les étages sont semblables, le mieux est que chacun apporte autant.",
+        "stages_numbers": "Dans notre fusée à trois étages, chacun emporte plus loin 0,27 fois son poids de départ et donne 3,6 km/s, en tout 10,9 km/s."
+      },
+      "computed": {
+        "intro": "Il n’y a rien à simuler : chaque nombre découle de l’équation de la fusée. Lue à l’envers, elle dit quelle charge utile un but permet au plus.",
+        "most": "Si la parenthèse est négative, rien n’arrive. Avec 10 % de poids à vide et 3,4 km/s, c’est 0 avec un étage, 2,8 avec deux, 3,6 avec trois et 3,9 avec quatre, sur 100 tonnes. Plus de 4,6 tonnes est impossible, même avec autant d’étages qu’on veut.",
+        "saturn": "Les étages de la Saturn V sont différents ; chacun est donc calculé à part. On obtient 3,3, 4,6 et 4,0 km/s, en tout 11,8 km/s.",
+        "data": "Les poids et le carburant brûlé viennent du tableau de la NASA pour Apollo 11 : 2938 tonnes au décollage, dont 90 % de carburant qui a brûlé, et 46 tonnes de charge utile. Ce qui restait dans un réservoir est compté avec ce qui a été largué. Les vitesses du jet sont des valeurs nominales ; pour le premier étage, celle au niveau du sol.",
+        "left_out": "Le vol lui-même est laissé de côté. La pesanteur et l’air comptent du même nombre pour chaque fusée, alors qu’une fusée faible lutte plus longtemps contre la pesanteur. Ne sont pas calculés les propulseurs latéraux qui brûlent en même temps, ni le carburant qu’un étage garde pour atterrir. Des étages tous semblables sont une simplification.",
+        "water": "Comment naît le recul lui-même, c’est ce que montre",
+        "orbit": "Pourquoi il faut être si rapide là-haut, c’est ce que montre"
+      },
+      "symbols": {
+        "v": "vitesse que gagne la fusée",
+        "ve": "vitesse du jet d’échappement",
+        "m0": "poids avant la combustion",
+        "m1": "poids après la combustion",
+        "ln": "logarithme naturel",
+        "eps": "poids à vide : part du réservoir et des moteurs dans l’étage plein",
+        "p": "part du poids de départ que chaque étage emporte plus loin",
+        "n": "nombre d’étages",
+        "pi": "charge utile, en part de tout le poids de départ",
+        "vk": "vitesse du jet de l’étage k",
+        "mk": "poids de la fusée quand l’étage k s’allume",
+        "fk": "carburant que brûle l’étage k"
+      }
+    },
+    "checks": {
+      "cases": {
+        "staging": {
+          "three": {
+            "title": "Trois étages : 4,83 fois le jet",
+            "setting": "Trois étages semblables, 11,1 % de poids à vide, 0,1 % de charge utile, jet de 3,4 km/s.",
+            "reads": "Chaque étage est fait de 80 % de carburant et de 10 % de poids à vide ; les 10 % restants sont la fusée au-dessus. Elle devient donc cinq fois plus légère, trois fois de suite.",
+            "why": "Vérifie l’addition des étages. À la main : 3 · 3,4 · ln 5 = 16,42 km/s."
+          },
+          "single": {
+            "title": "D’une seule pièce : 2,19 fois",
+            "setting": "Un étage, 11,1 % de poids à vide, 0,1 % de charge utile, jet de 3,4 km/s.",
+            "reads": "La même charge utile et le même poids à vide, mais rien n’est largué. Il reste 11,2 % du poids de départ.",
+            "why": "Vérifie la fusée d’une seule pièce : 7,44 km/s, pas même la moitié de ce que donnent trois étages. La source arrondit le facteur à 2,19."
+          },
+          "saturn": {
+            "title": "Saturn V : assez pour la Lune ?",
+            "setting": "La Saturn V d’Apollo 11 avec les poids de la NASA.",
+            "reads": "Jusqu’à l’orbite, on compte 9,4 km/s, de là vers la Lune 3,2 km/s, en tout 12,6.",
+            "why": "Vérifie le calcul sur une fusée qui a volé. La page donne 11,8 km/s, 6 % de moins : le jet du premier étage est pris à sa valeur au sol, et l’orbite de la source est plus haute que celle d’Apollo 11."
+          },
+          "moon_burn": {
+            "title": "La poussée vers la Lune, mesurée",
+            "setting": "Le troisième étage de la Saturn V, rallumé depuis l’orbite.",
+            "reads": "La NASA donne la vitesse avant et après : 7,79 et 10,83 km/s. Entre-temps la fusée est montée de 143 km ; sans cette montée, elle aurait gagné 3,16 km/s.",
+            "why": "Vérifie l’équation de la fusée là où l’air ne freine pas. L’étape : la montée est décomptée par l’énergie. La page donne 3,10 km/s, 2 % de moins.",
+            "step": "Sans la montée, l’énergie aurait été la même : v² = v₂² + 2·GM·(1/r₁ − 1/r₂), avec r₁ et r₂ avant et après l’allumage. On en retranche la vitesse d’avant l’allumage."
+          },
+          "most": {
+            "title": "La plus grande charge utile avec deux étages",
+            "setting": "Deux étages, 10 % de poids à vide, jet de 3,4 km/s, 2,81 % de charge utile.",
+            "reads": "Chaque étage donne la moitié de 9,4 km/s. Il reste ensuite une part de e^(−4,7/3,4) = 0,251, où se trouvent aussi réservoir et moteurs.",
+            "why": "Vérifie la formule lue à l’envers : ((0,251 − 0,1)/0,9)² = 2,81 %. Avec cette charge utile, la fusée doit atteindre exactement 9,4 km/s.",
+            "step": "De la masse m d’un étage avec tout ce qu’il porte, il reste m·e^(−Δv/vₑ) une fois le carburant brûlé. S’il pèse à vide un dixième de l’étage et de son carburant réunis, il porte la part (e^(−Δv/vₑ) − 0,1)/0,9 ; deux étages pareils en portent le carré."
+          },
+          "split": {
+            "title": "Deux étages se partagent le travail à moitié",
+            "setting": "Deux étages semblables, 2 % de charge utile.",
+            "reads": "La source dit : des étages semblables doivent donner des vitesses semblables. À la main, tous les partages ont été essayés par millièmes ; c’est la moitié qui emporte le plus de charge utile.",
+            "why": "Vérifie que la page donne aux étages la meilleure taille. La valeur est la part de la vitesse qu’apporte le premier étage."
+          }
+        }
+      },
+      "symbols": {
+        "staging_v": "vitesse que gagne la fusée",
+        "staging_ve": "vitesse du jet d’échappement",
+        "staging_m0": "poids avant la combustion",
+        "staging_m1": "poids après la combustion",
+        "staging_eps": "poids à vide : part du réservoir et des moteurs dans l’étage plein",
+        "staging_p": "part du poids de départ que chaque étage emporte plus loin",
+        "staging_n": "nombre d’étages",
+        "staging_pi": "charge utile, en part de tout le poids de départ",
+        "staging_vk": "vitesse du jet de l’étage k",
+        "staging_mk": "poids de la fusée quand l’étage k s’allume",
+        "staging_fk": "carburant que brûle l’étage k"
+      }
+    }
+  }
+}

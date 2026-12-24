@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "towershape": {
+      "at": {
+        "tower": "La torre Eiffel è larga alla base e sempre più snella verso l’alto. I suoi spigoli non sono diritti: si incurvano verso l’interno.",
+        "wind": "Nel 1885 Gustave Eiffel spiegò la forma con il vento. Il vento preme su tutta la torre, e in basso si raccoglie tutto ciò che ha premuto più in alto.",
+        "page": "Qui è Lei a curvare le gambe di una torre. È larga 10 m in alto e 107 m in basso, come quella vera, ma le sue gambe sono ancora diritte. Cerchi la forma che lascia alle diagonali tra le gambe il meno possibile da portare."
+      },
+      "view_tower": "Una torre nel vento, tagliata a una certa altezza, con la forza del vento come freccia e le gambe prolungate",
+      "view_profile": "A sinistra il contorno della torre e la curva coricata del momento flettente, a destra la parte del vento portata dalle gambe",
+      "view_trick": "Due telai nel vento: uno con le gambe verticali, uno con le gambe che puntano alla freccia del vento",
+      "scene": {
+        "wind": "Vento {{force}} MN",
+        "meeting": "Incontro",
+        "cut": "Taglio {{level}} m",
+        "caption": "La freccia grossa riunisce tutto il vento sopra il taglio. I tratteggi prolungano le gambe. Più è spessa la croce al taglio, più portano le diagonali."
+      },
+      "chart": {
+        "tower": "Torre",
+        "moment": "Momento flettente",
+        "share": "Parte delle gambe",
+        "caption": "A sinistra il momento flettente del vento è coricato su un fianco e disegnato in basso largo quanto la torre. A destra, per ogni altezza, quanto vento porta l’inclinazione delle gambe."
+      },
+      "trick": {
+        "trellis": "Diagonali {{share}} %",
+        "caption": "A sinistra le gambe sono verticali e le diagonali reggono tutto il vento. A destra le gambe prolungate si incontrano sulla freccia del vento e le diagonali non hanno nulla da fare."
+      },
+      "play": {
+        "title": "Curvi la torre",
+        "hint": "Cambi la curvatura e osservi quanto resta alle diagonali. Poi sposti il taglio.",
+        "straight": "Gambe diritte",
+        "drawn": "Curva del vento",
+        "shape": "Torre",
+        "shape_own": "La Sua",
+        "shape_eiffel": "Torre Eiffel",
+        "level": "Altezza del taglio",
+        "level_hint": "Misurata dal piede della torre. Conta tutto il vento al di sopra.",
+        "bow": "Curvatura delle gambe",
+        "bow_hint": "A 0 le gambe sono diritte, sopra si incurvano verso l’interno, sotto verso l’esterno.",
+        "top": "Larghezza in alto",
+        "base": "Larghezza in basso",
+        "tip": "Sopra la punta",
+        "tip_off": "nulla",
+        "tip_on": "resto della curva",
+        "wind": "Vento",
+        "wind_even": "uguale ovunque",
+        "wind_growing": "più forte in alto",
+        "mean": "Diagonali, tutta la torre",
+        "lean": "Gambe al taglio",
+        "force": "Vento sopra il taglio",
+        "trellis": "Diagonali al taglio",
+        "centre": "Il vento agisce, sopra il taglio",
+        "apex": "Le gambe si incontrerebbero, sopra il taglio",
+        "never": "Qui le gambe sono verticali.",
+        "leg": "Forza verticale in ogni gamba",
+        "status": {
+          "upright": "A {{level}} m le gambe sono quasi verticali. Lì reggono il vento le diagonali.",
+          "free": "A {{level}} m l’inclinazione delle gambe porta tutto il vento. Lì le diagonali non hanno nulla da fare.",
+          "less": "A {{level}} m l’inclinazione delle gambe porta il {{share}} % del vento. Il restante {{rest}} % lo reggono le diagonali.",
+          "more": "A {{level}} m le gambe sono troppo inclinate: spingono contro con il {{share}} % della forza del vento. Il {{rest}} % di troppo lo trattengono le diagonali."
+        }
+      },
+      "model": {
+        "intro": "In questo modello il vento preme sulla torre come su una parete chiusa. Si taglia la torre a una certa altezza e ci si chiede che cosa vi produce il vento al di sopra. Spinge di lato la parte superiore e cerca di ribaltarla. Quanto forte la ribalta si chiama momento flettente: forza per distanza.",
+        "wind": "La forza F somma la pressione del vento su tutta la larghezza sopra il taglio. Nel momento M ogni pezzo conta tanto di più quanto più è in alto sopra il taglio. Perciò M cresce verso il basso sempre più in fretta.",
+        "legs": "Il ribaltamento lo assorbono le due gambe: una è compressa, l’altra tirata. Se sono inclinate, spingono anche di lato, contro il vento. Ciò che ancora manca devono reggerlo le diagonali tra le gambe.",
+        "trellis": "D è ciò che resta alle diagonali se si incrociano proprio al taglio. È zero quando le gambe prolungate si incontrano all’altezza in cui agisce la forza del vento.",
+        "straight": "Con le gambe diritte i prolungamenti si incontrano troppo in alto. A 60 m di altezza il vento agisce 77 m sopra il taglio, ma le gambe si incontrerebbero solo dopo 238 m. Così portano il 33 % del vento. Su tutta la torre resta alle diagonali il 68 %.",
+        "curve": "Una sola forma soddisfa la regola a ogni altezza: la curva esponenziale. A ogni metro verso il basso si allarga della stessa proporzione, qui raddoppia ogni 79 m. Il momento flettente del vento è allora la stessa curva, solo in un’altra scala. Il vento agisce 114 m sopra ogni taglio, e la parte verticale della forza in ogni gamba è la stessa a tutte le altezze, 38,1 MN. Un meganewton (MN) equivale al peso di circa 100 tonnellate.",
+        "tip": "Questa curva non ha fine in alto. Se la si taglia, manca il vento sul resto: allora alle diagonali resta in media il 38 %. Con «resto della curva» quel vento mancante preme sulla punta, e il conto torna esatto. Senza, aiuta una curvatura più forte, di 3,8, ma resta il 20 %.",
+        "real": "La torre vera segue bene il vento in basso, ma non in alto. Se il vento è più forte in alto, le gambe ne portano circa dall’80 al 115 % sui 109 m più bassi, a seconda del taglio. A 200 m è solo il 20 %. Lassù dieci campate una sopra l’altra hanno la stessa inclinazione, quindi lo spigolo è diritto.",
+        "truss": "Come aste e diagonali si dividono un carico:"
+      },
+      "computed": {
+        "sums": "La pagina calcola dall’alto in basso: per ogni pezzo il suo vento si aggiunge alla forza, e la sua forza per la distanza al momento. La Sua torre ha 60 pezzi, quella vera le sue 29 campate. La pressione del vento è quella usata da Eiffel: 300 kg su ogni metro quadrato, oppure 200 kg al piede e 400 kg in punta.",
+        "own": "La forma della Sua torre tra le due larghezze. Con b = 0 è diritta. Con b = 2,37 è, per 10 e 107 m, esattamente la curva esponenziale, e in basso le gambe sono inclinate 10,7 volte più che in alto.",
+        "table": "La torre vera è una tabella nel lavoro di Weidman e Pinelis: altezza e inclinazione delle 29 campate, fornite dalla società che gestisce la torre. Dal punto più basso al più alto sono 270 m.",
+        "left_out": "Nel modello mancano il peso della torre, che comprime inoltre tutte le gambe, i vuoti del traliccio, le piattaforme, gli archi e le raffiche. Una parte del vento passa attraverso il traliccio, perciò qui le forze sono troppo grandi. Eiffel trattò come pareti chiuse la metà superiore e la zona della prima piattaforma, il resto con superfici contate più volte. Inoltre qui la torre è piatta, con due gambe invece di quattro."
+      },
+      "sweet": {
+        "answer": "Perché la torre Eiffel si incurva verso l’interno? Eiffel lo spiegò con il vento, che flette la torre molto più in basso che in alto. Le gambe possono portare questo carico con la loro inclinazione se la torre si allarga verso il basso come cresce il momento flettente: piano in alto, sempre più in fretta in basso.",
+        "aim": "Il trucco di Eiffel è una regola di disegno. Dal taglio si prolungano le gambe diritte verso l’alto. Se si incontrano sulla linea della forza del vento, non hanno bisogno tra loro di diagonali contro il vento. Così si risparmia ferro e si offre meno superficie al vento.",
+        "real": "Se si corica il momento flettente della torre vera, in basso combacia abbastanza bene: a 60 m di altezza la torre è larga 56 m, la curva coricata 50 m. A 200 m sono 16 e 4 m. In cima non ha ancora premuto alcun vento, quindi la curva parte da zero. La torre invece finisce con una piattaforma e lì è larga 10 m.",
+        "history": "Eiffel presentò la regola a Parigi il 30 marzo 1885, quattro anni prima che la torre fosse finita. La torre non è nata da una formula: gli ingegneri lavoravano con disegni ed esperienza. Che alla regola corrisponda la curva esponenziale lo hanno mostrato Patrick Weidman e Iosif Pinelis nel 2004. I due leggono la torre vera in modo diverso da questa pagina: tracciano una curva per la metà superiore e un’altra per quella inferiore. Secondo loro in alto segue all’incirca la regola, mentre in basso la torre fu costruita più larga per sicurezza. Questa pagina misura tutta la torre con un solo vento.",
+        "arch": "Anche un arco trae la sua forma dal carico che porta:"
+      },
+      "symbols": {
+        "F": "forza del vento sopra il taglio",
+        "M": "momento flettente del vento al taglio",
+        "p": "pressione del vento",
+        "f": "metà della larghezza della torre",
+        "x": "profondità del taglio sotto la punta",
+        "t": "profondità di un pezzo sopra il taglio",
+        "D": "forza che resta alle diagonali, di traverso alla torre",
+        "slope": "inclinazione delle gambe: metri verso l’esterno per ogni metro verso il basso",
+        "A": "metà della larghezza in punta",
+        "gamma": "aumento della larghezza su un metro, in proporzione",
+        "f0": "metà della larghezza in alto",
+        "f1": "metà della larghezza in basso",
+        "b": "curvatura delle gambe",
+        "H": "altezza della torre"
+      }
+    },
+    "checks": {
+      "cases": {
+        "towershape": {
+          "scale": {
+            "title": "Momento flettente al piede: 4,078 · 10⁹ N·m",
+            "setting": "Larga 10 m in alto, 107 m in basso, curva del vento con il resto sopra la punta, taglio al piede.",
+            "reads": "Il momento flettente al taglio.",
+            "why": "Verifica la somma dall’alto in basso con la formula chiusa della fonte. Essa dice anche che torre e momento sono la stessa curva."
+          },
+          "meeting": {
+            "title": "Il vento agisce 113,8 m sopra il taglio",
+            "setting": "La stessa torre, tagliata a 100 m di altezza.",
+            "reads": "L’altezza sopra il taglio a cui agisce la forza del vento.",
+            "why": "Verifica la regola di Eiffel: a questa altezza devono incontrarsi anche le gambe prolungate."
+          },
+          "fit": {
+            "title": "0,89 % più larga a ogni metro",
+            "setting": "La Sua torre con la curva del vento.",
+            "reads": "L’aumento γ della larghezza su un metro.",
+            "why": "Verifica se la curva di questa pagina si avvicina alla torre vera. La fonte adatta la sua curva a tutti i vertici, la pagina unisce solo i due estremi. La differenza è dell’1,5 %."
+          },
+          "panels": {
+            "title": "La torre vera: larga 106,92 m in basso",
+            "setting": "Torre Eiffel, taglio al piede.",
+            "reads": "La larghezza al taglio.",
+            "why": "Verifica la tabella copiata: la larghezza segue anche da altezza e inclinazione delle 29 campate."
+          },
+          "straight": {
+            "title": "Le gambe diritte portano il 32,8 %",
+            "setting": "Gambe diritte, nulla sopra la punta, taglio al piede.",
+            "reads": "La parte del vento portata dall’inclinazione delle gambe.",
+            "why": "Verifica questa parte su una forma che si può calcolare a mano.",
+            "step": "Il contorno è un trapezio. Il suo baricentro è 97,6 m sopra il piede, e lì agisce il vento. Le gambe si incontrerebbero 297,6 m sopra il piede. L’uno diviso per l’altro dà 0,328."
+          },
+          "growing": {
+            "title": "Vento crescente su gambe diritte: 42,2 MN",
+            "setting": "Gambe diritte, nulla sopra la punta, vento più forte in alto, taglio al piede.",
+            "reads": "La forza del vento sopra il taglio.",
+            "why": "Verifica il vento che aumenta con l’altezza.",
+            "step": "La pressione cala in modo uniforme da 400 kg al metro quadrato in punta a 200 kg al piede. Moltiplicata per la larghezza e sommata pezzo per pezzo dall’alto in basso dà 42,2 MN."
+          }
+        }
+      },
+      "symbols": {
+        "towershape_F": "forza del vento sopra il taglio",
+        "towershape_M": "momento flettente del vento al taglio",
+        "towershape_p": "pressione del vento",
+        "towershape_f": "metà della larghezza della torre",
+        "towershape_x": "profondità del taglio sotto la punta",
+        "towershape_slope": "inclinazione delle gambe: metri verso l’esterno per ogni metro verso il basso",
+        "towershape_gamma": "aumento della larghezza su un metro, in proporzione",
+        "towershape_f0": "metà della larghezza in alto",
+        "towershape_f1": "metà della larghezza in basso",
+        "towershape_H": "altezza della torre",
+        "towershape_centre": "altezza sopra il taglio a cui agisce il vento",
+        "towershape_hi": "altezza della campata i",
+        "towershape_alphai": "inclinazione della campata i rispetto al suolo",
+        "towershape_g": "accelerazione di gravità, 9,81"
+      }
+    }
+  }
+}

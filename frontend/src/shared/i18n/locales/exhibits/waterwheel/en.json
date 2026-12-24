@@ -1,0 +1,128 @@
+{
+  "experiments": {
+    "waterwheel": {
+      "at": {
+        "wheel": "Cups with a hole in the bottom hang all round a wheel. Water pours in at the top and drips out below. Turn the tap on and the top cup grows heavy, the wheel tips away and starts to turn.",
+        "never": "Now it turns one way for a long time, slows, stalls, and turns the other way – when, and how often, keeps no beat. It never repeats."
+      },
+      "views": {
+        "wheel": "The waterwheel with its cups, the tap above",
+        "butterfly": "The wheel's path through the space of its states: its rate against the height of the water's spread – Lorenz's butterfly",
+        "wheel_caption": "The wheel",
+        "butterfly_caption": "Lorenz's butterfly",
+        "axes": "Axes",
+        "axes_low": "water lower down",
+        "axes_high": "water higher up",
+        "axes_ccw": "anticlockwise",
+        "axes_cw": "clockwise",
+        "axes_steady": "Here the wheel would turn steadily"
+      },
+      "play": {
+        "title": "Turn the tap on",
+        "hint": "Set the tap to a little water, to more and to a lot, and watch what the wheel does each time.",
+        "tap": "Tap",
+        "tap_hint": "ρ: how much water flows in, measured against the leaks and the brake.",
+        "brake": "Brake",
+        "brake_hint": "σ: how hard the axle brakes, measured against the wheel's inertia and the leaks.",
+        "turn_hint": "Or turn the tap's lever and the knob on the axle, the brake, with the mouse or a finger. Letting go starts the wheel from the start.",
+        "regime_still": "Too little water: the leaks carry it off before the top cup grows heavy enough. The wheel stands.",
+        "regime_steady": "The wheel turns steadily one way – which way, the first small nudge decides.",
+        "regime_chaotic": "Chaos: the wheel finds no steady turning. It changes direction without following a pattern.",
+        "regime_pattern": "The wheel keeps changing direction, but in a fixed pattern that repeats.",
+        "regime_starting": "In 200 seconds the wheel here finds no settled run yet.",
+        "rate": "Wheel's speed",
+        "rpm": "rpm",
+        "hopf": "Unsteady from a tap of"
+      },
+      "model": {
+        "intro": "What counts is how the water is spread round the wheel – more precisely, how far its centre of mass lies to the side of the axle and above or below it. With that and the wheel's rate three equations can be written.",
+        "wheel": "The water's spread turns with the wheel, water flows in at the top and leaks out everywhere; gravity turns the wheel when the water lies to one side, and the axle brakes.",
+        "lorenz": "With time in units of the leaks and suitably scaled they are exactly Lorenz's equations, which he drew from a model of the air's flow in 1963 – with b = 1 instead of 8/3.",
+        "hopf": "Above this inflow even steady turning is no longer stable: the wheel keeps changing direction, mostly chaotically, at some inflows in a fixed pattern. Even below it the wheel can stay chaotic from rest, though steady turning would hold."
+      },
+      "symbols": {
+        "ab": "how the water is spread: to the side, and top against bottom",
+        "omega": "the wheel's rate",
+        "k": "how fast the cups leak",
+        "q": "how much water flows in at the top",
+        "nu": "the axle's brake",
+        "i": "the wheel's moment of inertia",
+        "r": "the wheel's radius",
+        "x": "the rate in units of the leaks",
+        "yz": "where the water's centre of mass lies, suitably scaled",
+        "sigma": "the brake against inertia and leaks",
+        "rho": "the inflow against brake and leaks"
+      },
+      "sweet": {
+        "lorenz": "The wheel's speed over 200 seconds. In 1963 Lorenz looked for a simple model of the weather and found these three equations – and that tiny differences at the start make the forecast worthless after a short while. The waterwheel is that model to touch.",
+        "chaotic": "In 200 seconds the wheel here turns back {{reversals}} times, never to the same beat.",
+        "pattern": "In 200 seconds the wheel here turns back {{reversals}} times, once started to a fixed beat: the gaps between the reversals repeat. Above the threshold of chaos there are such inflows too.",
+        "starting": "In 200 seconds the wheel here finds no settled run yet: whether it calms down later, this time does not show.",
+        "steady": "At this inflow the wheel, once started, turns steadily at {{rpm}} turns a minute.",
+        "still": "At this inflow the wheel stands still."
+      },
+      "chart": {
+        "time": "Time"
+      },
+      "computed": {
+        "system": "Three first-order equations, Lorenz's, with the Runge–Kutta method in steps of a hundredth of the leaks' time. Turned back, they give the wheel's rate and how full each cup is. The test computes the wheel's own equations in seconds and finds the same numbers.",
+        "tau": "time in units of the leaks"
+      }
+    },
+    "checks": {
+      "cases": {
+        "waterwheel": {
+          "start": {
+            "title": "The first nudge grows",
+            "setting": "Tap ρ = 28, brake σ = 10, as the page opens: the wheel from rest, full at the top, nudged by a hair; measured between 1.5 s and 2.5 s.",
+            "reads": "From rest a small nudge grows at the larger eigenvalue of the equations at the standing wheel, (−1 − σ + √((1 − σ)² + 4ρσ))/2 per leak time 1/K.",
+            "why": "Checks tap and brake in the time loop while the wheel has hardly moved: 2.37 per second, the nudge doubling every 0.29 s. The 3 · 10⁻⁵ off comes mostly from the second, dying share, not quite gone at 1.5 s."
+          },
+          "steady": {
+            "title": "A little water: steady turning",
+            "setting": "Tap ρ = 5, brake σ = 10; the wheel from rest, read at the end of the 200 s the page shows.",
+            "reads": "Above ρ = 1 the wheel can turn steadily, at x = √(b(ρ − 1)) in units of the leaks; for the waterwheel b = 1.",
+            "why": "Checks the nonlinear terms and the wheel's b: 3.82 rpm. With Lorenz's b = 8/3 for the air it would be 6.24 rpm.",
+            "step": "The first source gives the steady turning of Lorenz's equations for any b; that b = 1 for the waterwheel is in the second. Back to the wheel: rate Ω = K·x, one turn is 2π."
+          },
+          "threshold": {
+            "title": "The threshold of chaos",
+            "setting": "Brake σ = 15 instead of 10; read off the tile “Unsteady from a tap of”.",
+            "reads": "Above ρ_H = σ(σ + b + 3)/(σ − b − 1) even steady turning is no longer stable.",
+            "why": "Checks the threshold the page names, with the wheel's b: 21.9 at σ = 15. With Lorenz's b = 8/3 it would read 27.4.",
+            "step": "The first two sources give the threshold for any b; put in is the waterwheel's b = 1 from the third."
+          },
+          "volume": {
+            "title": "A volume of states shrinks",
+            "setting": "Tap ρ = 28, brake σ = 10: a tiny box of states, 2 · 10⁻⁵ wide, round the wheel's state after 20 s, run on for 2.5 s as the page runs it.",
+            "reads": "Lorenz's equations draw every volume of states together at the same pace, e^(−(σ + 1 + b)·K·t), wherever the wheel is.",
+            "why": "Checks the three dampings at once, brake, leaks and the wheel's b, in the middle of the chaos: after 2.5 s, 0.248 % of the volume is left. The 2 · 10⁻⁵ off is the Runge–Kutta method's error over these 50 steps.",
+            "step": "The sources give the shrinking for any b, in Lorenz's time τ; put in are the waterwheel's b = 1 from the third and τ = K·t."
+          },
+          "wheel": {
+            "title": "The wheel's own equations",
+            "setting": "Tap ρ = 28, brake σ = 10, as the page opens; read after 12 s, past the first two reversals.",
+            "reads": "The water's spread turns with the wheel, water flows in at the top and leaks out everywhere; gravity turns the wheel, the axle brakes. Computed here in seconds, for a wheel of 0.5 m radius and a brake of 1 N·m·s.",
+            "why": "Checks that Lorenz's equations with b = 1 are the wheel, turning into rpm included: 19.04 rpm after 12 s. Any other radius and brake with the same σ and ρ give the same number.",
+            "step": "The source writes the brake as κ + Q_tot·R² and gravity on the tilted wheel as g·sin α; here they are ν and g. Inertia and inflow follow from σ = ν/(K·I) and ρ = π·g·r·q/(ν·K²)."
+          }
+        }
+      },
+      "symbols": {
+        "wheel_growth": "the nudge's growth rate",
+        "wheel_leak": "the cups' leak rate, 0.2 a second",
+        "wheel_sigma": "the brake against inertia and leaks, ν/(K·I)",
+        "wheel_rho": "the tap: inflow against brake and leaks, π·g·r·q/(ν·K²)",
+        "wheel_b": "Lorenz's third parameter; 1 for the waterwheel",
+        "wheel_rpm": "the wheel's speed",
+        "wheel_rhoH": "the tap above which steady turning is no longer stable",
+        "wheel_volume": "volume of a small box of states",
+        "wheel_ab": "how the water is spread: to the side, and top against bottom",
+        "wheel_rate": "the wheel's rate",
+        "wheel_inflow": "inflow at the top",
+        "wheel_nu": "the axle's brake",
+        "wheel_radius": "the wheel's radius"
+      }
+    }
+  }
+}

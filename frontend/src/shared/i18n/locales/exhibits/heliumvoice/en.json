@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "heliumvoice": {
+      "at": {
+        "voice": "Someone breathes in helium, speaks, and sounds like a cartoon character. The voice seems much higher. Yet a choir singer with helium still hits the same note as before.",
+        "page": "Here you mix the gas into a computed breath, helium or the heavy sulphur hexafluoride, and hear and see what changes in the voice and what does not.",
+        "danger": "Please do not try this. Inhaling helium on purpose is harmful: it displaces oxygen, which rapidly leads to unconsciousness and, if it goes on, to death, writes the Australian Competition and Consumer Commission (ACCC). The European Industrial Gases Association (EIGA) warns of sulphur hexafluoride as well."
+      },
+      "view_tract": "Two identical vocal tracts, with air above and the mixed breath below",
+      "view_spectrum": "The spectrum of the voice at the lips",
+      "view_trick": "How much higher the space answers, against the share of the gas",
+      "gases": {
+        "helium": "Helium",
+        "sf6": "Sulphur hexafluoride"
+      },
+      "tract": {
+        "air": "Air, {{speed}} m/s",
+        "breath": "{{share}} % {{gas}}, {{speed}} m/s",
+        "folds": "Vocal folds",
+        "lips": "Lips"
+      },
+      "play": {
+        "title": "Mix the breath",
+        "hint": "Choose the gas and its share, the vowel and the pitch. Switch the sound on and change between air and the mixture.",
+        "gas": "Gas in the breath",
+        "share": "Share of the gas",
+        "share_hint": "The rest is air. At 0 % you speak as always.",
+        "vowel": "Vowel",
+        "pitch": "Pitch",
+        "pitch_hint": "How often the vocal folds beat in a second. In this model the gas does not change it.",
+        "status": {
+          "air": "Air alone: the vocal folds beat {{pitch}} times a second, and harmonic no. {{n}} is the loudest.",
+          "moved": "The vocal folds beat {{pitch}} times a second, as in air. The space above them answers at {{ratio}} times the frequency: the loudest is now harmonic no. {{n}} instead of no. {{before}}.",
+          "same": "The vocal folds beat {{pitch}} times a second, as in air. The space above them answers at {{ratio}} times the frequency; harmonic no. {{n}} is still the loudest."
+        },
+        "speed": "Sound in the breath",
+        "ratio": "Speed compared with air",
+        "f1": "First formant F1",
+        "f2": "Second formant F2",
+        "walls": "F1 with soft walls",
+        "acts": "Sounds like a tract of",
+        "sound_hint": "The computed vowel, every harmonic up to 8 kHz.",
+        "heard": "Listen to",
+        "heard_air": "with air",
+        "heard_breath": "with the mixture",
+        "caption": "The same mouth twice, slowed down 1000 times: both pairs of vocal folds beat together. After each beat a crest of pressure runs to the lips and back, faster in the light gas, slower in the heavy one. Dots: air and the gas mixed in."
+      },
+      "spectrum": {
+        "caption": "What leaves the lips: each line is a harmonic of the voice, the curve their envelope, dashed the same in air. F1 to F3 are the three lowest resonances. More gas shifts the envelope, not the lines."
+      },
+      "trick": {
+        "axis": "Share of the gas, %",
+        "caption": "How far all the resonances shift, against the share of the gas. Dashed: as in air. The dot: half helium, half air."
+      },
+      "sweet": {
+        "trick": "The trick: a voice has two parts, and the gas changes only one. The vocal folds set the harmonics, and their beat depends on muscle and tissue. Mouth and throat choose which harmonics become loud. In helium they strengthen higher ones: the note stays the same, but it sounds thin and squeaky.",
+        "child": "With half helium and half air the resonances lie 1.37 times as high, as if the vocal tract, 17.1 cm long, were only 12.5 cm. Children have shorter vocal tracts: in an American study the two lowest formants of their a lay 1.31 and 1.29 times as high as men's. So helium sounds a little like a child's mouth with an adult's pitch.",
+        "share": "A little helium does little: a tenth raises the resonances by 5 %, and only 83 % doubles them. As long as there is air in it, its heavy particles make the mixture sluggish. With sulphur hexafluoride it is the other way round: a tenth already lowers them by 19 %.",
+        "vowels": "How the shape of a tube makes vowels out of a buzz:",
+        "bottles": "A bottle has a note of its own, too:"
+      },
+      "model": {
+        "intro": "The vocal folds beat and give off a tone with many harmonics, all whole multiples of the pitch. The space from there to the lips, the vocal tract, has resonances of its own, the formants: harmonics near them come out loud. This picture is called source and filter.",
+        "gas_intro": "First the gas. Sound is jostling passed on from particle to particle, and at the same temperature light particles are faster.",
+        "speed": "This is how fast sound runs in an ideal gas, here always at 37 °C, body temperature.",
+        "speeds": "That gives 353 m/s in air, 1036 m/s in pure helium and 139 m/s in pure sulphur hexafluoride, 2.94 and 0.39 times as fast.",
+        "mixture": "In a mixture, mass and heat capacity count by shares. Half helium, half air weighs 16.5 g per mole instead of 29 g; sound runs at 484 m/s.",
+        "room_intro": "Then the space. The vocal tract here is one man's, measured by MRI (Story), a chain of 44 pieces. Which resonance it is in depends only on how many waves fit in, that is, on frequency over the speed of sound.",
+        "shift": "So the gas shifts all resonances by the same factor, as if the tract were shorter or longer in the same proportion. For the a, half helium raises F1 from 677 to 929 Hz. At a pitch of 120 Hz the eighth harmonic is then the loudest instead of the sixth.",
+        "walls_intro": "In reality the wall is not hard. Throat and cheeks give way, and that raises above all the lowest resonance. Fant and Lindqvist gave a formula for this in 1968, written here so that F1 is the value with hard walls.",
+        "walls": "For the i this matters a lot: in air 265 Hz becomes 320 Hz, with half helium 363 Hz becomes 408 Hz. So F1 rises only 1.28 times instead of 1.37 times. This page's spectrum and sound use hard walls.",
+        "measured": "Measurements come mainly from divers, who breathe much helium and little oxygen under pressure. Their formants rose, but not all by the same factor. In one study the pitch rose too; its authors put that down to the effort to speak clearly rather than to physics."
+      },
+      "computed": {
+        "search": "The resonances are sought once for each vowel in air, in steps of 10 Hz and then by halving. Any other gas only multiplies them. No time loop is needed; the crests in the drawing are a picture, not part of the calculation.",
+        "sound": "This is how strong each harmonic is at the lips: source times tract times radiation, as in Klatt's speech synthesis of 1980. Only T depends on the gas.",
+        "private": "Your browser makes the sound from these strengths, up to 8 kHz. Nothing is recorded, stored or sent.",
+        "left_out": "Left out: water vapour and carbon dioxide in the breath; that the share falls while one speaks; that one shapes the mouth differently on hearing oneself so; that the resonances grow wider or narrower in the gas; the nose; waves across the tract, which matter at high frequencies. That the vocal folds beat alike is an assumption: the lighter gas loads them a little less and could change their beat slightly."
+      },
+      "symbols": {
+        "c": "speed of sound in the breath",
+        "gamma": "ratio of the heat capacities, at constant pressure over at constant volume",
+        "R": "gas constant, 8.314",
+        "T": "temperature, 310.15 K",
+        "M": "mass of one mole of the mixture",
+        "x": "share of the gas, 0 to 1",
+        "masses": "molar mass of air and of the gas",
+        "C": "heat capacity of the mixture at constant pressure",
+        "heats": "the same for air and for the gas",
+        "Fn": "n-th resonance in the mixture",
+        "FnL": "n-th resonance in air",
+        "cL": "speed of sound in air",
+        "L": "length of the vocal tract",
+        "Lp": "length it sounds like",
+        "F1w": "lowest resonance with walls that give",
+        "F1": "lowest resonance with hard walls",
+        "Fw": "resonance of the closed tract with its walls in air",
+        "gammaL": "γ of air",
+        "ah": "strength of harmonic h",
+        "h": "number of the harmonic",
+        "f0": "pitch, beats of the vocal folds per second",
+        "S": "source, the vocal folds",
+        "Tract": "effect of the vocal tract",
+        "Rad": "radiation from the lips"
+      }
+    },
+    "checks": {
+      "cases": {
+        "heliumvoice": {
+          "helium": {
+            "title": "Sound in pure helium: 1036 m/s",
+            "setting": "Helium, 100 %.",
+            "reads": "In an ideal gas c = √(γRT/M); γ is 5/3 for a monatomic gas. Helium: 4.002602 g/mol.",
+            "why": "Checks the speed on which everything depends. By hand at 310.15 K: √(5/3 · 8.314 · 310.15 / 0.004002602) = 1036.2 m/s."
+          },
+          "sf6": {
+            "title": "Sound in sulphur hexafluoride: 138 m/s",
+            "setting": "Sulphur hexafluoride, 100 %.",
+            "reads": "Sound runs through this gas at about 134 m/s at room temperature.",
+            "why": "Checks the heavy gas, whose heat capacity the page takes from NIST. It gives 138.8 m/s, 0.7 % more; 1.5 % is allowed, since the source rounds and does not say which room temperature.",
+            "step": "The speed of sound grows with the square root of the temperature: 134 m/s · √(310.15/293.15) = 137.8 m/s, taking room temperature as 20 °C."
+          },
+          "diver": {
+            "title": "A diver's breath: 2.7 times as fast",
+            "setting": "Helium, 97.5 %.",
+            "reads": "In a mixture of 97.5 % helium and 2.5 % oxygen, sound runs 2.7 times as fast as in air.",
+            "why": "Checks a mixture against a publication on divers' voices. The page gives 2.72, for its rest is air instead of oxygen. 2 % is allowed, which is how exact the rounded 2.7 is."
+          },
+          "half": {
+            "title": "Half helium, half air: 484 m/s",
+            "setting": "Helium, 50 %.",
+            "reads": "The molar mass of a mixture is M = Σ xᵢMᵢ; dry air has 28.9647 g/mol. Further, γ = C/(C − R) and c = √(γRT/M).",
+            "why": "Checks the mixing. Averaging the speeds instead of the masses would give 695 m/s.",
+            "step": "Half of each: M = 16.48 g/mol. The heat capacities 5/2 R and 7/2 R average to 3 R, so γ = 3/2. That gives √(1.5 · 8.314 · 310.15 / 0.01648) = 484.4 m/s."
+          },
+          "walls": {
+            "title": "Soft walls in the i: 325 Hz",
+            "setting": "Helium, 0 %, that is, air; vowel i.",
+            "reads": "For this man's i Story computed F1 = 325 Hz, with losses, those of yielding walls included. The resonance of the closed tract in air is about 180 Hz.",
+            "why": "Checks the formula for the walls on a vowel where it matters a lot. With hard walls the page gives 265 Hz, with soft ones 320 Hz, 1.5 % below Story. 5 % is allowed, since he includes further losses.",
+            "step": "In air, Fant's formula, solved for the value with hard walls, becomes √(F1² + 180²): √(265² + 180²) = 320 Hz, to be compared with Story's 325 Hz."
+          },
+          "shift": {
+            "title": "The i with half helium: 415 Hz",
+            "setting": "Helium, 50 %; vowel i.",
+            "reads": "Fant and Lindqvist's formula gives a formant in the helium mixture from the one in air, the speeds of sound, γ, the pressure and the walls' resonance of about 180 Hz.",
+            "why": "Checks that the lowest resonance rises less than 1.37 times. The page gives 408 Hz, 1.8 % lower, because it starts from its own value in air. 5 % is allowed.",
+            "step": "With Story's 325 Hz in air, the same pressure both times, c/c_L = 1.372 and γ = 1.5 instead of 1.4: 1.372 · √(325² + (1.5/(1.4 · 1.372²) − 1) · 180²) = 415 Hz."
+          }
+        }
+      },
+      "symbols": {
+        "heliumvoice_c": "speed of sound in the breath",
+        "heliumvoice_gamma": "ratio of the heat capacities",
+        "heliumvoice_R": "gas constant",
+        "heliumvoice_T": "temperature",
+        "heliumvoice_M": "mass of one mole",
+        "heliumvoice_c0": "speed of sound at room temperature",
+        "heliumvoice_T0": "room temperature, 293.15 K",
+        "heliumvoice_cL": "speed of sound in air",
+        "heliumvoice_ML": "molar mass of air",
+        "heliumvoice_MH": "molar mass of helium",
+        "heliumvoice_fa": "lowest resonance in air",
+        "heliumvoice_fh": "lowest resonance in the mixture",
+        "heliumvoice_F1": "lowest resonance with hard walls",
+        "heliumvoice_Fw": "resonance of the closed tract, about 180 Hz",
+        "heliumvoice_gammaL": "γ of air"
+      }
+    }
+  }
+}

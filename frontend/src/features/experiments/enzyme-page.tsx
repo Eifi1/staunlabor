@@ -10,6 +10,7 @@ import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
 import { EnzymeComputed, EnzymeModel, EnzymeTrick } from "./enzyme-sections";
 import { HelpersView, RateView } from "./enzyme-views";
+import { CHECKS } from "./checks/enzyme";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RestartButton, RunPauseButton, SpeedToggle } from "./play-controls";
@@ -65,6 +66,7 @@ export function EnzymePage() {
   return (
     <ExhibitFrame
       exhibit="enzyme"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.enzyme.at.helper")}</p>

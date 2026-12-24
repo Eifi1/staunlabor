@@ -1,0 +1,185 @@
+{
+  "experiments": {
+    "yeast": {
+      "at": {
+        "flask": "En 1913, T. Carlson publicó cómo crece la levadura en mosto, medida hora a hora: 9,6 unidades al principio, 661,8 tras 18 horas. Primero cada hora añadía más que la anterior, luego menos, y al final casi nada.",
+        "play": "Aquí hay un matraz con esta levadura, un punto por cada dos unidades. Ajuste lo rápido que crece, cuánta cabe en el matraz y cuánta hay al principio, y compare su curva con las mediciones de Carlson.",
+        "end": "Después, coseche: cada hora la misma cantidad. ¿Cuánta puede sacar sin que el matraz se vacíe?"
+      },
+      "view_flask": "El matraz con la levadura como puntos",
+      "view_course": "La levadura en el matraz a lo largo de las horas, con las mediciones de Carlson",
+      "view_pace": "Lo que vuelve a crecer por hora según la cantidad en el matraz, con la cosecha",
+      "view_trick": "Lo rápido que crece una unidad de levadura según la cantidad en el matraz",
+      "flask": {
+        "hour": "Hora {{hour}}",
+        "amount": "{{n}} unidades",
+        "grows": "crece {{n}} / h",
+        "taken": "cosecha {{n}} / h"
+      },
+      "course": {
+        "axis_hours": "horas",
+        "axis_amount": "levadura (unidades)",
+        "harvest": "cosecha {{n}} por hora",
+        "watershed": "por debajo se vacía: {{n}}",
+        "caption": "La línea es el modelo, el punto grueso la hora actual; los puntos pequeños los midió Carlson. A trazos y empinada: la misma levadura sin límite; a trazos y horizontal: lo que cabe en el matraz."
+      },
+      "pace": {
+        "axis_amount": "levadura en el matraz (unidades)",
+        "axis_growth": "crecimiento por hora",
+        "caption": "Cuánto vuelve a crecer por hora según la cantidad en el matraz: lo máximo, cuando está medio lleno. Los puntos pequeños son las horas de Carlson. Con cosecha: donde la colina supera su línea, aumenta; donde no, disminuye; si la línea pasa por encima de la cima, el matraz se vacía."
+      },
+      "trick": {
+        "axis_amount": "levadura en el matraz (unidades)",
+        "axis_growth": "crecimiento por unidad y hora",
+        "free": "sin límite: siempre r = {{r}}",
+        "caption": "Lo rápido que crece una unidad de levadura según la cantidad en el matraz: la recta del modelo y las 18 horas de Carlson como puntos, cada una ln(N₂/N₁) sobre la media de sus dos cantidades. A trazos: la misma levadura sin límite."
+      },
+      "play": {
+        "title": "Crecer y cosechar",
+        "hint": "«Empezar» hace correr las horas, «Al final» salta a donde ya nada cambia o el matraz está vacío. «Como en 1913» vuelve a la levadura de Carlson, sin cosecha. Busque la mayor cosecha que se sostiene.",
+        "as_1913": "Como en 1913",
+        "to_end": "Al final",
+        "per_hour": "por h",
+        "rate": "Crecimiento r",
+        "rate_hint": "Lo rápido que crece la levadura mientras el matraz está casi vacío: en esta parte de sí misma por hora. La marca: 0,5355, la levadura de Carlson según Pearl.",
+        "capacity": "En el matraz caben K",
+        "capacity_hint": "La máxima levadura que puede haber, en las unidades de Carlson. Las marcas: 665 según Pearl, y 432, el 65 %, como con el 1,2 % de alcohol añadido por Richards.",
+        "start": "Al principio",
+        "start_hint": "Cuánta levadura entra en el matraz en la hora 0. También puede ser más que K: entonces disminuye. La marca: 9,9, la curva de Pearl; Carlson midió 9,6.",
+        "harvest": "Cosecha H",
+        "harvest_hint": "Cuánta saca cada hora, de forma continua y siempre la misma, mientras quede algo.",
+        "from": "Cosecha desde la hora",
+        "from_hint": "La cosecha empieza a esta hora. La marca: 18, la última medición de Carlson, con el matraz casi lleno. Pruebe también a empezar pronto.",
+        "caption": "El matraz, un punto por cada dos unidades de levadura. Cuántos son lo calcula el modelo; dónde flotan lo elige el dibujo.",
+        "doubled_tile": "Primera duplicación",
+        "turn_tile": "Medio lleno tras",
+        "most_tile": "Crecimiento máximo",
+        "settles_tile": "Se estabiliza en",
+        "empty_tile": "Vacío en la hora",
+        "misses_tile": "Desvío de las mediciones",
+        "free_tile": "Matraces llenos sin límite tras 18 h",
+        "speeds": {
+          "1": "1 s = 1 h",
+          "3": "1 s = 3 h",
+          "10": "1 s = 10 h"
+        },
+        "status": {
+          "start": "{{n}} unidades de levadura en el matraz. Tras {{doubled}} horas hay el doble.",
+          "growing": "Hora {{hour}}: {{n}} unidades; cada hora se añaden {{grown}}, y cada vez más.",
+          "slowing": "Hora {{hour}}: {{n}} unidades, más de medio lleno. Aún se añaden {{grown}} por hora, y cada vez menos.",
+          "full": "Hora {{hour}}: {{n}} unidades, el {{share}} % de lo que cabe en el matraz. Ya casi no crece nada.",
+          "above": "Hora {{hour}}: {{n}} unidades, más de las {{k}} que caben en el matraz. Disminuye hasta que caben.",
+          "lasting": "Hora {{hour}}: {{n}} unidades. Se cosechan {{taken}} por hora, vuelven a crecer {{grown}}. Se sostiene: al final quedan {{settles}}.",
+          "emptying": "Hora {{hour}}: {{n}} unidades. Se cosechan {{taken}} por hora y solo vuelven a crecer {{grown}}. No se sostiene: en la hora {{empty}} el matraz está vacío.",
+          "empty": "El matraz está vacío desde la hora {{empty}}. Donde ya no hay levadura, no vuelve a crecer."
+        }
+      },
+      "model": {
+        "intro": "El modelo no cuenta células sueltas, sino la cantidad N en el matraz, en las unidades de Carlson. Él centrifugó la levadura y midió su volumen y su masa; según Raymond Pearl, que reimprimió los números en 1925, son proporcionales con gran exactitud al número de células. Lo que el azúcar, el calor y el alcohol hacen con la levadura está en dos números: lo rápido que crece mientras hay poca (r) y cuánta cabe en el matraz (K).",
+        "free": "Mientras hay sitio de sobra, la levadura crece en proporción a su cantidad: el doble de levadura da el doble de levadura nueva. Entonces se duplica una y otra vez en el mismo tiempo t₂.",
+        "free_numbers": "Para la levadura de Carlson, Pearl halló r = 0,5355 por hora; así, t₂ = 1,29 horas. Si siguiera igual, tras 18 horas habría 229 matraces llenos en vez de uno.",
+        "logistic": "La ecuación logística, planteada en 1838 por Pierre-François Verhulst, frena esto con la parte 1 − N/K, el sitio aún libre: 1 en el matraz vacío, ½ medio lleno, cero en N = K. Entonces ya no se añade nada.",
+        "alcohol": "¿De dónde viene el límite? Probablemente no de que se acabe el azúcar. La levadura convierte el azúcar en alcohol, y este, según Richards (1928) y Gause (1934), mata las yemas jóvenes cuando aún queda azúcar; Klem (1933) discrepó: con tan poco alcohol no vio ningún efecto. Con un 1,2 % de alcohol añadido, Richards obtuvo solo el 65 % de levadura. Aquí sería K = 432.",
+        "curve": "La solución es una curva en S: primero casi como sin límite, con la mayor pendiente a medio matraz, tras el tiempo t½, y luego cada vez más plana hacia K.",
+        "curve_numbers": "En este cálculo, la levadura de Carlson necesita 1,32 horas para la primera duplicación, 2,05 de un cuarto a la mitad, y desde la mitad ya no vuelve a duplicarse. El matraz está medio lleno tras 7,8 horas; entonces se añaden 89 unidades por hora. Carlson midió 93,4 en la mejor hora, la octava, y 2,2 en la última.",
+        "harvest": "Quien saca H cada hora lo resta del crecimiento. Este es máximo con el matraz medio lleno, r·K/4. Más que eso no se puede cosechar a la larga.",
+        "harvest_numbers": "Para la levadura de Carlson son 89,0 por hora. Cosechando desde la hora 18, 89 aún se sostiene por poco: la cantidad baja despacio hasta 338. Una unidad más, 90, y el matraz está vacío en la hora 122,8; con 100, en la hora 44,2.",
+        "levels": "Por debajo hay dos cantidades en las que vuelve a crecer justo H. A la superior, N₊, la cantidad regresa por sí sola. Por debajo de la inferior, N₋, crece menos de lo que se cosecha, y se agota.",
+        "levels_numbers": "Con una cosecha de 50 son 552,6 y 112,4. Por eso también importa cuándo se empieza: en la hora 5 hay 120 unidades, y la misma cosecha se sostiene; en la hora 4 solo 76, y el matraz está vacío en la hora 6,8.",
+        "stock": "Con cosecha, la ecuación describe más bien una población de peces que un matraz; allí r·K/4 se llama rendimiento máximo sostenible. En un matraz real el alcohol se quedaría, y la levadura no volvería a crecer así. También en la pesca ese rendimiento se considera peligroso: tras un mal año, con la misma captura, la población sigue menguando."
+      },
+      "computed": {
+        "system": "Todo el modelo es una ecuación diferencial de primer orden para N. Como r, K y H son fijos, se resuelve de forma cerrada, sin pasos de tiempo: hasta la cosecha con la curva en S, y desde entonces así:",
+        "solution": "u es la cantidad medida desde K/2, s el tiempo desde que empezó la cosecha. Si H es mayor que r·K/4, w² se hace negativo y la tangente hiperbólica pasa a ser una tangente: entonces ya no hay cantidad en la que se detenga.",
+        "solved": "El matraz está vacío en u = −K/2; también esa hora se deduce de la fórmula. Como prueba, se calculó la misma ecuación en pasos pequeños (Runge-Kutta): las cantidades coinciden en diez cifras. El navegador calcula las mismas fórmulas.",
+        "misses": "Lo que la curva se aparta en promedio de las 19 mediciones de Carlson: la media cuadrática de las distancias.",
+        "fit_numbers": "Con los números de Pearl son 3,6 unidades; él da 3,59. Un ajuste propio por mínimos cuadrados, K = 663,0, r = 0,5470 y 9,1 unidades al principio, llega a 3,2. Con los controles puede buscarlo usted.",
+        "source": "El trabajo de Carlson en sí no se ha leído aquí, solo la reimpresión de Pearl de 1925. Allí la ecuación pone 66,5 en vez de 665, y «días» en vez de horas; pero la tabla está calculada con 665, y otros que reimprimen los números de Carlson dan horas.",
+        "left_out": "Se deja fuera: las primeras horas, en las que la levadura recién sembrada a menudo apenas crece; los días siguientes, en los que las células mueren; el azúcar y el alcohol como magnitudes propias; las células sueltas y el azar. La levadura viva es más que dos números: si cambian el mosto, el calor o la cepa, cambian r y K."
+      },
+      "sweet": {
+        "trick": "Nadie frena la levadura; ella misma se quita el sitio. Cuanta más hay, más despacio crece cada unidad, y lo hace siguiendo una recta: desde r en el matraz vacío hasta cero en el lleno. Al principio el ritmo es alto y la levadura poca; al final, al revés. El producto de ambos, el crecimiento, es máximo en el medio.",
+        "numbers": "Las mediciones de Carlson siguen la recta: en la tercera hora una unidad crecía a 0,49 por hora; en la octava, con el matraz medio lleno, aún a 0,31; en la última, a 0,003. Al principio es donde más se dispersan los puntos: con tan poca levadura, un pequeño error de medida pesa mucho."
+      },
+      "symbols": {
+        "N": "levadura en el matraz, en las unidades de Carlson",
+        "N0": "levadura al principio",
+        "r": "tasa de crecimiento mientras hay poca levadura",
+        "t": "tiempo desde el principio",
+        "t2": "tiempo de duplicación sin límite",
+        "K": "lo máximo que cabe en el matraz",
+        "thalf": "tiempo hasta que el matraz está medio lleno",
+        "H": "cosecha: lo que se saca por hora",
+        "Hmax": "mayor cosecha que se sostiene",
+        "Nplus": "cantidad en la que se estabiliza",
+        "Nminus": "cantidad por debajo de la cual se agota",
+        "u": "cantidad medida desde K/2: N − K/2",
+        "u0": "lo mismo cuando empieza la cosecha",
+        "s": "tiempo desde que empezó la cosecha",
+        "w": "distancia de las dos cantidades N₊ y N₋ a K/2",
+        "tau": "magnitud auxiliar que crece con el tiempo",
+        "Delta": "distancia media de la curva a las mediciones",
+        "C": "medición de Carlson en la hora h",
+        "h": "hora de la medición, de 0 a 18"
+      }
+    },
+    "checks": {
+      "cases": {
+        "yeast": {
+          "pearl": {
+            "title": "506,9 tras diez horas",
+            "setting": "La levadura de Carlson con los números de Pearl: K = 665, r = 0,5355 por hora, 9,9 al principio, sin cosecha; tras 10 horas.",
+            "reads": "Pearl, 1925: la curva lisa es y = 66,5/(1 + e^(4,1896 − 0,5355x)), y la cantidad de levadura, x el tiempo en días. Su tabla: en 10, observado 513,3, calculado 506,9; desviación cuadrática media 3,59. Lomen y Lovelock dan las mismas mediciones en horas.",
+            "why": "Comprueba la curva de la página con la tabla del propio Pearl. Con el 66,5 impreso saldría 50,7: una errata por 665. Se admite media última cifra, 0,05 de 506,9."
+          },
+          "steepest": {
+            "title": "La mejor hora de Carlson: 93,4",
+            "setting": "La levadura de Carlson con los números de Pearl: K = 665, r = 0,5355 por hora, 9,9 al principio, sin cosecha; tras 8 horas.",
+            "reads": "Las mediciones de Carlson en la tabla de Pearl: 257,3 tras 7 y 350,7 tras 8 horas, 93,4 más. En ninguna otra hora se añadió tanto.",
+            "why": "Comprueba el modelo con la propia medición: en esta hora la curva gana 87,8, un 5,9 % menos. En promedio se aparta 3,59 de una medición, 5,1 en una diferencia de dos; se admite el doble, 10,9 %."
+          },
+          "doubling": {
+            "title": "El doble tras unas 1,3 horas",
+            "setting": "La levadura de Carlson con los números de Pearl: K = 665, r = 0,5355 por hora, 9,9 al principio, sin cosecha; al principio.",
+            "reads": "Wikipedia: lo que crece a ritmo constante se duplica en un tiempo fijo: el logaritmo natural de 2 dividido por la tasa. En la ecuación logística eso es el comienzo, r·P.",
+            "why": "Comprueba la primera duplicación que muestra la página con ln 2/0,5355 = 1,294 horas. Tarda 1,323 horas, un 2,2 % más, porque el matraz no está del todo vacío: al principio está ocupado el 1,5 % del sitio, al final el 3,0 %. Más no puede frenarse; se admite el 3 %."
+          },
+          "fastest": {
+            "title": "Como máximo 89 por hora",
+            "setting": "La levadura de Carlson con los números de Pearl: K = 665, r = 0,5355 por hora, 9,9 al principio, sin cosecha; tras 7,8 horas, medio lleno.",
+            "reads": "Wikipedia: la máxima cosecha sostenida es un cuarto de la capacidad por la tasa de crecimiento, H = K·r/4. Se halla donde la población crece más rápido, a la mitad de la capacidad.",
+            "why": "Comprueba el crecimiento que muestra la página con el matraz medio lleno: 665·0,5355/4 = 89,03 por hora. Nunca vuelve a crecer más, así que es también la mayor cosecha que se sostiene. Exacto salvo redondeo."
+          },
+          "settles": {
+            "title": "Cosecha 50: quedan 552,6",
+            "setting": "La levadura de Carlson con los números de Pearl, desde la hora 18 una cosecha de 50 por hora; mostrada en la hora 48.",
+            "reads": "Wikipedia: con una cosecha constante H, dN/dt = rN(1 − N/K) − H; en equilibrio vuelve a crecer tanto como se cosecha. Por debajo del rendimiento máximo sostenible se alcanza una población estable si el comienzo era bastante grande.",
+            "why": "Comprueba hasta dónde baja la cantidad de la página tras una larga cosecha con el equilibrio a mano: 332,5·(1 + √(1 − 50/89,03)) = 552,6. Calculado 102 horas después del comienzo.",
+            "step": "La fuente da el equilibrio, no su solución. rN(1 − N/K) = H es una ecuación cuadrática para N con las soluciones K/2·(1 ± √(1 − 4H/(rK))); en la mayor crece menos si la cantidad sube y más si baja: es la estable."
+          },
+          "emptied": {
+            "title": "Cosecha 100: vacío en la hora 44,2",
+            "setting": "La levadura de Carlson con los números de Pearl, desde la hora 18 una cosecha de 100 por hora; mostrada cuando empieza.",
+            "reads": "Wikipedia: si de una población se extrae constantemente más que el rendimiento máximo sostenible, disminuye hasta extinguirse. La ecuación es dN/dt = rN(1 − N/K) − H.",
+            "why": "Comprueba la hora en que la página muestra el matraz vacío con una suma a mano: cada unidad tarda 1/(H − crecimiento) horas en irse; de las 662,2 de la hora 18 hasta cero, 26,2 horas en total. Se admite 10⁻⁹.",
+            "step": "Ninguna fuente da la hora. De dN/dt = rN(1 − N/K) − H se sigue dt = dN/(rN(1 − N/K) − H); sumado sobre N de 662,2 a cero (regla de Simpson con 2000 pasos) da el tiempo."
+          }
+        }
+      },
+      "symbols": {
+        "yeast_N": "levadura en el matraz, en las unidades de Carlson",
+        "yeast_K": "lo máximo que cabe en el matraz",
+        "yeast_r": "tasa de crecimiento mientras hay poca levadura",
+        "yeast_t2": "tiempo de duplicación sin límite",
+        "yeast_Hmax": "mayor cosecha que se sostiene",
+        "yeast_H": "cosecha: lo que se saca por hora",
+        "yeast_Nplus": "cantidad en la que se estabiliza",
+        "yeast_N10": "levadura tras 10 horas",
+        "yeast_C78": "mediciones de Carlson tras 7 y 8 horas",
+        "yeast_N78": "lo mismo en el modelo",
+        "yeast_t0": "hora en la que el matraz está vacío",
+        "yeast_N18": "levadura cuando empieza la cosecha, en la hora 18"
+      }
+    }
+  }
+}

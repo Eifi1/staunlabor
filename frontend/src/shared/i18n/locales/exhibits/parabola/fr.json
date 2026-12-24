@@ -1,0 +1,142 @@
+{
+  "experiments": {
+    "parabola": {
+      "at": {
+        "vessel": "Un récipient rond rempli d'eau est posé sur un plateau tournant. Quand il tourne, l'eau baisse au centre et monte le long de la paroi, d'autant plus qu'il tourne vite.",
+        "dry": "Pour le récipient standard – 30 cm de large, rempli sur 10 cm – le centre s'assèche à 126 tours par minute."
+      },
+      "refused": "L'eau doit tenir dans le récipient : la hauteur de remplissage doit être inférieure à sa hauteur.",
+      "play": {
+        "title": "Faire tourner le plateau",
+        "hint": "Réglez la vitesse. Le récipient suit aussitôt, l'eau prend son temps – en accéléré, on la voit rattraper son retard.",
+        "stop": "Arrêter le plateau",
+        "to_dry": "Juste jusqu'au fond sec : {{rpm}} tr/min",
+        "frame": "Vue d'en haut",
+        "frames": {
+          "outside": "De l'extérieur",
+          "turning": "En tournant avec"
+        },
+        "rate": "Vitesse du plateau",
+        "rpm": "tr/min",
+        "rate_hint": "Tours par minute.",
+        "spills": "À cette vitesse, l'eau monte par-dessus le bord : elle déborde.",
+        "water": "Vitesse de l'eau",
+        "centre": "Hauteur au centre",
+        "rim": "Hauteur au bord",
+        "tau": "Temps de mise en rotation"
+      },
+      "views": {
+        "side": "Le récipient en coupe : l'eau sous sa surface creusée, en pointillé son niveau au repos, et le foyer de la cuvette en tant que miroir",
+        "top": "Le récipient vu d'en haut : des repères sur le bord tournent avec le récipient, des particules dans l'eau avec l'eau",
+        "side_caption": "En coupe, de côté",
+        "top_caption_outside": "D'en haut, vu de l'extérieur",
+        "top_caption_turning": "D'en haut, en tournant avec le récipient : les particules montrent le retard de l'eau"
+      },
+      "change": {
+        "title": "Modifier l'objet exposé",
+        "hint": "Un récipient plus large ou moins d'eau s'assèche plus tôt ; un récipient bas déborde plus tôt.",
+        "radius": "Rayon du récipient",
+        "fill": "Hauteur au repos",
+        "height": "Hauteur du récipient"
+      },
+      "model": {
+        "intro": "Quand l'eau tourne avec le récipient comme un corps solide, sa surface est partout perpendiculaire à la somme de la pesanteur et de la force centrifuge. Celle-ci croît avec la distance à l'axe : la surface devient de plus en plus raide vers l'extérieur.",
+        "surface": "Il en résulte un paraboloïde : la hauteur croît avec le carré de la distance à l'axe.",
+        "volume": "L'eau reste la même. Le centre descend donc exactement autant que le bord monte : de ω²R²/(4g).",
+        "dry": "À partir de cette vitesse, le centre touche le fond. Plus vite, une tache sèche s'y ouvre et grandit avec la vitesse."
+      },
+      "symbols": {
+        "z": "la hauteur de la surface au-dessus du fond",
+        "r": "la distance à l'axe",
+        "z0": "la hauteur au centre",
+        "omega": "la vitesse angulaire : 2π fois les tours par seconde",
+        "g": "accélération de la pesanteur, 9,81 m/s²",
+        "h": "la hauteur de remplissage au repos",
+        "radius": "le rayon du récipient",
+        "dry": "la vitesse angulaire à laquelle le centre s'assèche",
+        "f": "la distance focale de la cuvette en tant que miroir"
+      },
+      "sweet": {
+        "equal": "À {{rpm}} tours par minute, le centre descend de {{drop}} cm – et le bord monte d'exactement autant. Les deux courbes s'écartent symétriquement jusqu'à ce que le centre atteigne le fond.",
+        "dry": "Le centre est sec : à partir de {{rpm}} tours par minute, l'eau ne forme plus qu'un anneau.",
+        "mirror": "Une cuvette tournante de liquide réfléchissant est un miroir de télescope : la lumière qui tombe verticalement se réunit au foyer. La vitesse règle la distance focale – un tour en 8,5 s le place à 9 m de haut.",
+        "spin_up": "Si l'on met le plateau en marche depuis l'arrêt à cette vitesse, l'eau met environ {{tau}} s à en atteindre les deux tiers :"
+      },
+      "chart": {
+        "rim": "Hauteur au bord",
+        "centre": "Hauteur au centre",
+        "height": "Hauteur",
+        "rate": "Vitesse",
+        "you": "Maintenant",
+        "vessel": "Plateau tournant",
+        "time": "Temps"
+      },
+      "figures": {
+        "dry": "Sec à partir de",
+        "spill": "Déborde à partir de",
+        "focus": "Distance focale"
+      },
+      "computed": {
+        "system": "Le temps que met l'eau à suivre le récipient : le fond l'entraîne à travers une mince couche limite (d'après Greenspan et Howard, une couche d'Ekman au fond). La page fait suivre à la vitesse de l'eau celle du récipient avec ce temps, environ une demi-minute pour le récipient standard, et dessine la surface comme si l'eau tournait d'un bloc. C'est un modèle de la durée, pas de l'écoulement pendant ce temps.",
+        "omega_v": "la vitesse angulaire du récipient",
+        "tau": "le temps de mise en rotation",
+        "nu": "la viscosité de l'eau, 10⁻⁶ m²/s",
+        "big_omega": "la plus grande des deux vitesses angulaires"
+      }
+    },
+    "checks": {
+      "cases": {
+        "parabola": {
+          "centre": {
+            "title": "Le centre descend",
+            "setting": "Récipient Ø 30 cm, 30 cm de haut, rempli sur 10 cm ; plateau tournant à 90 tours par minute.",
+            "reads": "Si l’eau tourne d’un bloc, sa surface est un paraboloïde. Comme l’eau n’augmente pas, le centre descend de ω²R²/(4g) sous la hauteur de remplissage.",
+            "why": "Vérifie à la fois la forme et le volume : au centre, il reste 4,91 cm des 10 cm d’eau."
+          },
+          "dry_rate": {
+            "title": "À partir de quand le centre s’assèche",
+            "setting": "Le même récipient ; plateau tournant à 126 tours par minute, juste sous la limite.",
+            "reads": "Le centre atteint le fond quand il est descendu de toute la hauteur de remplissage : à ω₁ = (2/R)·√(h·g).",
+            "why": "Vérifie la limite à laquelle la page passe de la cuvette à l’anneau : ω₁ = 13,20 par seconde, 126,1 tours par minute."
+          },
+          "dry_rim": {
+            "title": "Sec au centre : le bord",
+            "setting": "Le même récipient ; plateau tournant à 160 tours par minute, au-delà de la limite de 126.",
+            "reads": "Quand le centre est sec, l’eau forme un anneau autour d’une tache sèche de rayon δ. La surface est le même paraboloïde, abaissé ; au bord, elle se trouve à α·(R² − δ²) de haut.",
+            "why": "Vérifie le second cas de la page, où c’est la tache sèche, et non la profondeur au centre, qui maintient le volume : 25,38 cm au bord. La page calcule R·ω·√(h/g), ici le chemin passe par δ ; les deux concordent à l’arrondi près.",
+            "step": "La source donne le rayon δ de la tache sèche et la surface z = α·(r² − δ²) ; au bord, r = R."
+          },
+          "mirror": {
+            "title": "La cuvette comme miroir",
+            "setting": "Le même récipient ; plateau tournant à 7 tours par minute, un tour en 8,6 s.",
+            "reads": "Une cuvette profonde de D jusqu’à la distance r réunit la lumière qui tombe verticalement en f = r²/(4D). L’eau a D = α·r², donc f = 1/(4α) = g/(2ω²), quelle que soit la taille du récipient.",
+            "why": "Vérifie la distance focale qu’affiche la page : 9,13 m au-dessus du point le plus bas de la cuvette."
+          },
+          "spin_up": {
+            "title": "L’eau suit avec retard",
+            "setting": "Le même récipient ; plateau tournant mis en marche depuis l’arrêt à 90 tours par minute, l’eau au repos. Relevé après un temps de mise en rotation, au pas de calcul de la page, 10 ms.",
+            "reads": "Le fond entraîne l’eau à travers une mince couche limite. Après le temps de mise en rotation τ = h/√(ν·ω_v), il lui manque encore la fraction 1/e de la vitesse du récipient.",
+            "why": "Vérifie la boucle des pas de temps et le temps de mise en rotation de la page : après 32,58 s, l’eau tourne à 63,2 % de la vitesse du récipient, à 56,9 des 90 tours par minute.",
+            "step": "La source traite un cylindre fermé de hauteur 2L, avec une couche d’Ekman en bas et une en haut. Par symétrie, son plan médian ne porte aucune contrainte de cisaillement, comme une surface libre plane : l’eau de profondeur h en est la moitié inférieure, L = h. La source traite de petits changements ; la page fait suivre les grands de la même façon, avec Ω la plus grande des deux vitesses."
+          }
+        }
+      },
+      "symbols": {
+        "surface_height": "la hauteur de la surface au-dessus du fond",
+        "axis_distance": "distance à l’axe",
+        "steepness": "la pente du paraboloïde",
+        "centre_depth": "la profondeur de l’eau sur l’axe",
+        "vessel_rate": "la vitesse angulaire du récipient",
+        "fill_depth": "la hauteur de remplissage au repos",
+        "vessel_radius": "le rayon du récipient",
+        "dry_rate": "la vitesse angulaire à laquelle le centre s’assèche",
+        "rim_height": "la hauteur de la surface au bord",
+        "dry_radius": "rayon de la tache sèche",
+        "focus": "distance focale de la cuvette en tant que miroir",
+        "dish_depth": "la profondeur de la cuvette jusqu’à la distance r",
+        "water_rate": "la vitesse angulaire de l’eau",
+        "nu": "la viscosité de l’eau, 10⁻⁶ m²/s"
+      }
+    }
+  }
+}

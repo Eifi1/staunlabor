@@ -10,6 +10,7 @@ import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
 import { CoreComputed, CoreModel, CoreTrick } from "./core-sections";
 import { EarthView, TimesChart } from "./core-views";
+import { CHECKS } from "./checks/core";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RestartButton, RunPauseButton } from "./play-controls";
@@ -56,6 +57,7 @@ export function CorePage() {
   return (
     <ExhibitFrame
       exhibit="core"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.core.at.quake")}</p>

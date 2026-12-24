@@ -1,0 +1,202 @@
+{
+  "experiments": {
+    "fourcolours": {
+      "at": {
+        "map": "Sobre la mesa hay un mapa blanco de Suiza con sus 26 cantones. Pinte cada cantón. Dos cantones con una frontera común no pueden tener el mismo color, y hay que arreglarse con los menos colores posibles.",
+        "page": "Aquí pinta usted, o la página pinta por usted. Sin previsión no le bastan cuatro colores: queda un cantón para el que ya no hay color libre. Además de Suiza hay dos mapas pequeños para cavilar y tantos mapas al azar como quiera.",
+        "history": "La pregunta es antigua. En 1852 Francis Guthrie coloreó un mapa de los condados de Inglaterra, le bastaron cuatro colores y preguntó si era siempre así. La respuesta se hizo esperar hasta 1976. La misma tarea se esconde en los calendarios de exámenes: dos exámenes a los que debe ir la misma persona no pueden ser a la vez. Pero ahí no siempre bastan cuatro turnos."
+      },
+      "view_map": "Mapa cuyos países usted pinta",
+      "view_schwyz": "Schwyz en el centro y alrededor sus siete vecinos en tres colores",
+      "view_before": "Barras para cada cantón en dos órdenes: cuántos de sus vecinos ya están pintados",
+      "country_painted": "{{name}}, color {{colour}}",
+      "country_white": "{{name}}, aún sin pintar",
+      "country": "País {{n}}",
+      "cantons": {
+        "ZH": "Zúrich",
+        "BE": "Berna",
+        "LU": "Lucerna",
+        "UR": "Uri",
+        "SZ": "Schwyz",
+        "OW": "Obwalden",
+        "NW": "Nidwalden",
+        "GL": "Glaris",
+        "ZG": "Zug",
+        "FR": "Friburgo",
+        "SO": "Soleura",
+        "BS": "Basilea-Ciudad",
+        "BL": "Basilea-Campiña",
+        "SH": "Schaffhausen",
+        "AR": "Appenzell Rodas Exteriores",
+        "AI": "Appenzell Rodas Interiores",
+        "SG": "San Galo",
+        "GR": "Grisones",
+        "AG": "Argovia",
+        "TG": "Turgovia",
+        "TI": "Tesino",
+        "VD": "Vaud",
+        "VS": "Valais",
+        "NE": "Neuchâtel",
+        "GE": "Ginebra",
+        "JU": "Jura"
+      },
+      "before": {
+        "listed": "En el orden de la Constitución federal",
+        "peeled": "En un orden inteligente"
+      },
+      "play": {
+        "title": "El mapa",
+        "hint": "Elija un color y toque los países. Si toca otra vez con el mismo color, se quita. En el mapa de Suiza, los países son los cantones.",
+        "paint": "Que pinte la página",
+        "wipe": "Borrar el mapa",
+        "another": "Sortear otro mapa",
+        "map": "Mapa",
+        "maps": {
+          "swiss": "Suiza",
+          "ring": "Anillo",
+          "twelve": "Doce países",
+          "drawn": "Al azar"
+        },
+        "captions": {
+          "swiss": "Los 26 cantones, compuestos de hexágonos y sin enclaves separados. Los cantones pequeños están dibujados más grandes de lo que son. Fronteras según la Oficina Federal de Topografía swisstopo.",
+          "ring": "Un país en el centro y cinco alrededor.",
+          "twelve": "Doce países; el duodécimo rodea a todos los demás. Cada uno tiene exactamente cinco vecinos.",
+          "drawn": "Países inventados, crecidos a partir de casillas al azar."
+        },
+        "brushes": "Color para pintar",
+        "brush": "Color {{k}}",
+        "way": "Cómo pinta la página",
+        "ways": {
+          "listed": "Uno tras otro",
+          "unlucky": "En un orden desfavorable",
+          "peeled": "En un orden inteligente",
+          "search": "Volviendo atrás"
+        },
+        "way_hints": {
+          "listed": "País por país según su número; los cantones, como en la Constitución federal. Cada uno recibe el primer color que no tenga ningún vecino. No se vuelve atrás.",
+          "unlucky": "La misma regla, pero en el peor de 300 órdenes sorteados.",
+          "peeled": "La misma regla. Antes, la página quita del mapa una y otra vez el país con menos vecinos. Luego pinta al revés.",
+          "search": "Si ya no encaja ningún color, la página deshace el último país y prueba allí el siguiente. Al final el mapa está pintado o se han probado todos los caminos."
+        },
+        "colours": "Colores disponibles",
+        "countries": "Países",
+        "net": "Mostrar la red",
+        "net_hint": "Un punto por cada país, una línea por cada frontera común",
+        "borders": "Pares de vecinos",
+        "borders_note": "entre {{n}} países",
+        "most": "Más vecinos",
+        "most_others": "{{a}} (+{{n}})",
+        "used": "Colores",
+        "used_note": "en el mapa",
+        "possible": "Maneras de pintar este mapa sin errores con {{colours}} colores: {{ways}}.",
+        "status": {
+          "start": "Todavía no hay nada pintado.",
+          "clash": "El mismo color a ambos lados de una frontera: {{a}} y {{b}}.",
+          "clashes": "El mismo color a ambos lados de {{n}} fronteras, por ejemplo: {{a}} y {{b}}.",
+          "going": "Pintados: {{n}} de {{all}}. Colores: {{k}}.",
+          "back": "Pintados: {{n}} de {{all}}. Deshechos: {{back}}.",
+          "stuck": "Atasco en {{a}}: los vecinos ya tienen los {{colours}} colores. Pintados: {{n}}.",
+          "failed": "Probados todos los caminos: con {{colours}} colores este mapa no se puede pintar.",
+          "done": "Conseguido: {{all}} países, {{k}} colores, ningún vecino igual.",
+          "fewer": "También se puede con menos colores.",
+          "fewest": "Con menos colores este mapa no se puede pintar."
+        }
+      },
+      "model": {
+        "intro": "Al pintar, de un mapa solo importa quién limita con quién. Ponga un punto en cada país y una los vecinos a través de su frontera. Surge así una red cuyas líneas no necesitan cruzarse. Dos países que solo se tocan en un punto no cuentan como vecinos.",
+        "rule": "La regla: los vecinos reciben colores distintos.",
+        "ring": "Este es el número de maneras de pintar un anillo de m países con k colores. Con siete países y dos colores es cero, como con cualquier número impar. Un anillo impar necesita, pues, tres colores, y un país en su centro que los toque a todos, un cuarto.",
+        "exclaves": "Un país debe ser de una sola pieza; si no, cuatro colores no siempre bastan. Por eso el mapa de Suiza de la página omite todos los territorios separados. Así se pierde una frontera: Obwalden y Uri solo se tocan en Engelberg. Las fronteras dentro de un lago cuentan. La más corta es la de Jura y Neuchâtel, unos 260 metros.",
+        "euler": "La fórmula de Euler para una red sin cruces, de una sola pieza y con al menos tres países. Cada área tiene al menos tres líneas en su borde, y cada línea tiene dos lados. Por eso un país tiene de media menos de seis vecinos.",
+        "six_five": "Siempre hay, pues, un país con cinco vecinos como máximo. Quítelo, y para el resto vale lo mismo. Pintando luego al revés, cada país encuentra como máximo cinco vecinos pintados, y bastan seis colores. Percy Heawood mostró en 1890 que también bastan cinco: si cinco vecinos tienen cinco colores, en una parte del mapa se pueden intercambiar dos colores de modo que uno quede libre.",
+        "four": "Para cuatro este razonamiento no alcanza, pues hay mapas en los que cada país tiene cinco vecinos, como el de los doce países. En 1879 Alfred Kempe creyó tener una demostración también para cuatro. Once años después Heawood halló en ella un error. Solo en 1976 Kenneth Appel y Wolfgang Haken demostraron que cuatro bastan siempre: su ordenador comprobó uno a uno bastante más de mil mapas parciales. Una demostración posterior se arregla con 633. También ella necesita el ordenador."
+      },
+      "computed": {
+        "maps": "Cada mapa está en una hoja de 23 por 17 hexágonos. Dos países son vecinos si dos de sus hexágonos comparten un lado. Los países al azar crecen cada uno desde una casilla sorteada hasta llenar la hoja. Así cada uno queda de una sola pieza.",
+        "greedy": "La regla sin volver atrás: siempre el primer color que no tenga ningún vecino pintado. Su número supera como máximo en uno la cantidad de vecinos pintados.",
+        "orders": "Importa el orden. Para el mapa de Suiza, la regla necesita cinco colores en el orden de la Constitución y seis en el desfavorable. Nunca necesita siete allí; lo muestra una búsqueda completa en las pruebas de la página. En el orden inteligente son cuatro. Con los doce países tampoco este ayuda: allí la regla necesita cinco.",
+        "search": "Volviendo atrás, también allí bastan cuatro. La búsqueda solo abre un color nuevo cuando todos los anteriores están en el mapa, pues con los colores intercambiados la imagen es en el fondo la misma. Probados todos los caminos, queda demostrado que los colores no alcanzan. Con tres colores Suiza fracasa ya en el sexto cantón, Obwalden: sus vecinos Berna, Lucerna y Nidwalden tienen los tres.",
+        "count": "Para contar, la página va de oeste a este. De los países pintados solo recuerda los que tienen vecinos sin pintar, y de estos, solo cuáles son del mismo color. Un país nuevo toma uno de los g colores presentes allí que no tenga ningún vecino, o uno de los k − g restantes. Para Suiza resultan 6 314 112 maneras con cuatro colores y ninguna con tres.",
+        "left_out": "No se tratan: países de varias piezas, para los que cuatro colores no siempre bastan; el mar, que aquí no es un país; y los mapas en otras superficies. En un flotador, un mapa puede necesitar siete colores."
+      },
+      "symbols": {
+        "uv": "dos países",
+        "f": "número del color de un país",
+        "sim": "tienen una frontera común",
+        "m": "número de países del anillo",
+        "k": "número de colores disponibles",
+        "Pm": "número de maneras de pintar el anillo",
+        "n": "número de países",
+        "e": "número de pares de vecinos, de líneas de la red",
+        "a": "número de áreas entre las líneas, contando la exterior",
+        "d": "vecinos de un país de media",
+        "vi": "el país al que le toca el turno i",
+        "b": "número de sus vecinos ya pintados",
+        "W": "número de maneras hasta aquí, antes y después del país nuevo",
+        "g": "número de colores en los países que aún tienen vecinos sin pintar"
+      },
+      "sweet": {
+        "three": "Tres colores son pocos para Suiza. Se ve en un anillo: alrededor de Schwyz hay siete cantones, y cada uno limita con el siguiente. Dos colores alternados no cuadran con siete; el anillo necesita un tercero. Schwyz toca los siete y necesita el cuarto.",
+        "schwyz_caption": "Schwyz (SZ) y sus siete vecinos, esquemático.",
+        "order": "Que basten cuatro es cuestión de orden. En el de la Constitución federal, a Argovia le toca en el puesto diecinueve. Seis de sus vecinos ya están pintados, en cuatro colores, y hace falta un quinto. En el orden inteligente ningún cantón encuentra más de tres vecinos pintados. De cuatro colores siempre queda entonces uno libre.",
+        "before_caption": "Altura de la barra: vecinos ya pintados. Hasta la línea discontinua, en tres, uno de cuatro colores queda libre con seguridad; por encima, solo con suerte.",
+        "every": "En cualquier mapa cuyos países sean de una sola pieza hay un orden en el que ningún país encuentra más de cinco vecinos pintados. Así, seis colores bastan siempre, y con un ardid también cinco. Que siempre se puede con cuatro se demostró en 1976 con ordenador."
+      }
+    },
+    "checks": {
+      "cases": {
+        "fourcolours": {
+          "ring": {
+            "title": "Cinco alrededor: 120 maneras",
+            "setting": "Mapa «Anillo», cuatro colores, volviendo atrás.",
+            "reads": "Un país y cinco alrededor: 4 · ((4 − 2)⁵ − (4 − 2)) = 4 · 30 = 120 maneras (Wikipedia).",
+            "why": "Comprueba el recuento de maneras en un caso que se puede calcular a mano."
+          },
+          "twelve": {
+            "title": "Doce países: 240 maneras",
+            "setting": "Mapa «Doce países», cuatro colores, volviendo atrás.",
+            "reads": "La red de este mapa es la de un icosaedro. Con cuatro colores hay 240 maneras (OEIS A218514).",
+            "why": "Comprueba el recuento en un mapa donde cada país tiene cinco vecinos."
+          },
+          "edges": {
+            "title": "No caben más de 30 fronteras",
+            "setting": "Mapa «Doce países», en un orden inteligente, seis colores.",
+            "reads": "Con doce países son posibles como máximo 3 · 12 − 6 = 30 pares de vecinos (Wikipedia). Este mapa los alcanza.",
+            "why": "Comprueba que la página encuentra los vecinos correctos en los hexágonos.",
+            "step": "La fuente da un límite superior. Se alcanza cuando cada área de la red tiene exactamente tres líneas en su borde, y así está hecho este mapa."
+          },
+          "schwyz": {
+            "title": "Suiza necesita cuatro",
+            "setting": "Mapa «Suiza», cuatro colores, volviendo atrás.",
+            "reads": "Un país con un anillo de un número impar de vecinos necesita cuatro colores (Wikipedia, con el ejemplo de Nevada). Schwyz tiene siete vecinos (Wikipedia).",
+            "why": "Comprueba que con tres colores no queda ninguna manera y con cuatro, al menos una.",
+            "step": "Los siete vecinos limitan entre sí en círculo: Zúrich, San Galo, Glaris, Uri, Nidwalden, Lucerna, Zug y otra vez Zúrich. Siete es impar, así que hacen falta al menos cuatro colores, y ningún mapa necesita más de cuatro."
+          },
+          "bern": {
+            "title": "Berna tiene once vecinos",
+            "setting": "Mapa «Suiza», cinco colores, uno tras otro.",
+            "reads": "El cantón de Berna limita con 3 cantones al norte, 3 al oeste, 4 al este y 1 al sur, 11 en total (Wikipedia).",
+            "why": "Comprueba el mapa dibujado en el cantón con más vecinos."
+          },
+          "peeled": {
+            "title": "Tres vecinos, luego cuatro colores",
+            "setting": "Mapa «Suiza», en un orden inteligente, siete colores disponibles.",
+            "reads": "Si ningún país encuentra más de d vecinos pintados, la regla necesita como máximo d + 1 colores (Wikipedia). En el orden inteligente, d = 3.",
+            "why": "Comprueba que, de siete colores disponibles, la página solo necesita cuatro.",
+            "step": "La fuente da un límite superior: como máximo cuatro. No son menos, pues para Suiza tres colores no bastan de ningún modo."
+          }
+        }
+      },
+      "symbols": {
+        "fourcolours_P": "número de maneras de pintar el mapa con k colores",
+        "fourcolours_k": "número de colores",
+        "fourcolours_e": "número de pares de vecinos",
+        "fourcolours_n": "número de países",
+        "fourcolours_chi": "menor número de colores que basta",
+        "fourcolours_dB": "vecinos del cantón de Berna",
+        "fourcolours_d": "mayor número de vecinos ya pintados",
+        "fourcolours_F": "colores que necesita la regla"
+      }
+    }
+  }
+}

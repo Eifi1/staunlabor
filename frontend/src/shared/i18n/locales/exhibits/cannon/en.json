@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "cannon": {
+      "view": "The stack close up, at the balls' own size: the wire, the floor and the balls where the drop has them, squashed into each other while they touch",
+      "climb_view": "The whole climb: each ball as a dot, and a mark where the top ball turned",
+      "at": {
+        "balls": "Three rubbery balls, about 10, 7 and 5 cm across, are threaded on a steel wire that stands upright from the floor, the biggest at the bottom.",
+        "drop": "Lift them together, stacked, and let go. The big ball hits the floor and the small one on top shoots up the wire, far higher than you dropped it from."
+      },
+      "play": {
+        "title": "At the wire",
+        "hint": "Drag the stack up in the drawing and let go, or set the height and press Drop: the small ball's climb is marked on the right, and the forces of the impact appear below.",
+        "hint_auto": "One ball, then two, then three and on up to the whole stack, each from the same height: watch the top ball's climb grow.",
+        "height": "Height of the bottom ball",
+        "drop": "Drop",
+        "drag": "Or drag the stack up in the drawing and let go.",
+        "slow": "Slow motion at the impact",
+        "slow_hint": "The balls touch for about ten thousandths of a second; slowed a hundred times, you see them squash into each other.",
+        "auto": "Auto: one ball, then more",
+        "auto_hint": "Drops the bottom ball alone, then the bottom two, and so on up to the whole stack, over and over.",
+        "launch": "Top ball leaves at",
+        "apex": "Top ball's highest point",
+        "times": "Climb over the drop",
+        "of_one": "Last drop: one ball from {{height}} m.",
+        "of_other": "Last drop: {{count}} balls from {{height}} m."
+      },
+      "forces": {
+        "title": "The forces at the impact",
+        "contact": "Contact",
+        "peak": "Highest force",
+        "squash": "Squashed by",
+        "duration": "Lasts",
+        "impulse": "Impulse",
+        "force": "Force",
+        "time": "Time from the first touch",
+        "floor_contact": "Floor – {{ball}}",
+        "ball_contact": "{{lower}} – {{upper}}"
+      },
+      "change": {
+        "title": "Change the stack",
+        "hint": "The exhibit's balls are about 10, 7 and 5 cm across and made of an elastomer; here up to five stack, a fourth and a fifth starting at 3.5 and 2.5 cm. How springy and how stiff they are is a guess, and yours to change.",
+        "count": "How many balls",
+        "balls_one": "{{count}} ball",
+        "balls_other": "{{count}} balls",
+        "flip": "Turn the stack over",
+        "ball_bottom": "Bottom ball",
+        "ball_middle": "Middle ball",
+        "ball_top": "Top ball",
+        "ball_n": "Ball {{n}} from the bottom",
+        "gap": "Gap between the balls",
+        "gap_hint": "Touching, the balls' contacts overlap and the cannon is weak; a few millimetres apart, the hits come one after another.",
+        "youngs": "Stiffness of the elastomer (Young's modulus)",
+        "youngs_hint": "A guess: soft rubber is 1 to 10 MPa. It sets how hard and how briefly the balls press, and changes the climb only a little.",
+        "floor_e": "Bounce on the floor",
+        "e_hint": "The share of the closing speed a contact gives back: 1 loses nothing, an elastomer ball about 0.85. The damping's formula holds it to 2 % from 0.85 up; lower, it gives back less: a fifth less at 0.3.",
+        "ball_e": "Bounce between two balls"
+      },
+      "model": {
+        "intro": "Each ball moves by Newton's second law, all of them at once: gravity and the air pull on it, and the contact below pushes it up while the contact above pushes it down. The balls touch only where they squash into each other.",
+        "motion": "Ball i's mass times its acceleration is its weight, the air's drag and the two contact forces — one equation per ball, solved together.",
+        "hertz": "Two balls pressed into each other by an overlap δ push apart with Hertz's force, which grows with δ to the power one and a half. The damping in the brackets takes energy away while they close and part, so that a contact gives back e of its closing speed.",
+        "stiffness": "How stiff a contact is follows from the elastomer's Young's modulus and Poisson's ratio and from the two radii; the floor counts as rigid.",
+        "textbook": "The textbook's shortcut: each hit instantaneous and over before the next, no losses, and each ball far lighter than the one below. Then each ball leaves at this speed, which gives 3v for two balls, 7v for three and 31v for five — and a ball leaving at 7v climbs 49 times the height it fell, one leaving at 31v 961 times.",
+        "real": "Real balls stay below that: their masses are not far apart, every contact loses some energy, and squashed balls touch for milliseconds, so touching balls press on each other all at once rather than one after another."
+      },
+      "computed": {
+        "system": "The equations of all balls as one system, each ball's height and speed, stepped with Runge–Kutta: every half millisecond while the balls fly free, every 10 microseconds while a contact is closed or about to close."
+      },
+      "symbols": {
+        "y": "ball i's height",
+        "m": "its mass",
+        "g": "gravity",
+        "rho": "the air's density",
+        "cd": "a sphere's drag coefficient",
+        "a": "its cross-section",
+        "f": "the force in the contact under ball i",
+        "delta": "how far the two squash into each other",
+        "ddelta": "how fast they do, now and when they first touched",
+        "e": "how much of the closing speed a contact gives back",
+        "k": "the contact's stiffness",
+        "young": "the elastomer's Young's modulus",
+        "nu": "its Poisson's ratio, 0.5 for rubber",
+        "r": "the two balls' radii",
+        "v": "the stack's speed at the floor",
+        "uk": "ball k's speed leaving",
+        "n": "the number of balls",
+        "hh": "the top ball's climb, and the height the stack fell",
+        "u": "ball i's speed",
+        "kdrag": "the drag's strength for a ball of that size and weight",
+        "dt": "the step"
+      },
+      "sweet": {
+        "climb_one": "Dropped alone from {{height}} m, a ball climbs back {{times}} times that.",
+        "climb_other": "Dropped stacked from {{height}} m, the top ball of {{count}} climbs {{times}} times that, to {{apex}} m.",
+        "level_one": "{{count}} ball",
+        "level_other": "{{count}} balls",
+        "speeds": "The stack meets the floor at {{impact}} m/s and the top ball leaves at {{launch}} m/s. With instantaneous hits one after another it would leave at {{sequential}} m/s; without losses as well, at {{ideal}} m/s; with each ball far lighter than the one below, at {{textbook}} m/s.",
+        "overlap": "The difference between the first two is the squash. Touching balls do not hit one after another: the middle ball already presses into the bottom one while that one is still squashing into the floor, and the top ball presses on both. Pushed down from above while it is trying to spring back, the bottom ball hands on less.",
+        "forces": "The floor pushes back with up to {{force}} kN — about {{weight}} times the bottom ball's weight — while the ball squashes by {{squash}} mm, for about {{duration}} thousandths of a second.",
+        "gap": "Hold the balls a few millimetres apart and the contacts come one after another: the climb nearly reaches what instantaneous hits would give. Try the gap.",
+        "masses": "The textbook's {{factor}}v needs each ball much lighter than the one below. These weigh {{masses}} g.",
+        "five": "With five balls — the exhibit's three and two more of 3.5 and 2.5 cm on top — the textbook's 31v would send the top one 961 times as high as the stack fell: from a metre, nearly a kilometre. Computed, it climbs to 9.5 m from a metre, where three reach 4.0 m, and to 36.8 m from 3 m (three: 13.5 m); with nothing lost in the contacts (e = 1), to 19.7 m from a metre. Masses each about a third of the one below, contacts that overlap and lose, and the air braking the light top ball take nearly all of it.",
+        "energy": "Still, {{share}} % of the energy the whole stack hit the floor with leaves in the smallest ball.",
+        "flip": "Turn the stack over and it is no cannon: the big ball on top climbs back less than it fell, the light balls below only cushioning it.",
+        "name": "Why a cannon: physics books call it the Galilean cannon, because the small ball is shot straight up out of the stack as if out of a barrel. Nothing in it is fired sideways.",
+        "assumed": "What is assumed: solid balls of 1100 kg/m³, the elastomer's stiffness and how springy it is, contacts that follow Hertz's law with damping that gives back a fixed share of the closing speed, a rigid floor. Hertz's law is for small dents; the bottom ball squashes by a fifth of its radius. The wire's friction and the balls' spin are left out."
+      }
+    },
+    "checks": {
+      "cases": {
+        "cannon": {
+          "impact": {
+            "title": "How fast the stack meets the floor",
+            "setting": "The exhibit: three balls of 10, 7 and 5 cm, dropped from 1 m; the bottom one's speed at the floor.",
+            "reads": "The air brakes with the square of the speed. So the bottom ball falls by the formulas of a fall with drag, not quite as fast as in a vacuum.",
+            "why": "Checks the fall everything begins with: 4.4202 m/s. The page steps the fall and finds the floor by halving; the two agree to 10⁻¹⁴."
+          },
+          "floor_peak": {
+            "title": "One ball meets the floor: the largest force",
+            "setting": "Only the bottom ball, 10 cm, 3 MPa, from 1 m; the floor gives everything back (e = 1).",
+            "reads": "The dent is deepest when the ball's energy of motion and its weight's work on the way in are all in it. There the floor pushes hardest: K·δ^(3/2).",
+            "why": "Checks Hertz's stiffness for a ball and the floor: 1325 N at a dent of 10.7 mm, as the table of forces shows it.",
+            "step": "The first source gives the force of a sphere on a plane, the floor rigid (E₂ endless). The second gives the energy in the dent, (2/5)·K·δ^(5/2), and the energy balance, to which the weight's work m·g·δ is added here."
+          },
+          "floor_time": {
+            "title": "How long the ball stays on the floor",
+            "setting": "As above: only the bottom ball, no loss, from 1 m.",
+            "reads": "The strike lasts until the dent has filled and emptied again. Since Hertz's contact grows stiffer with depth, the duration depends only weakly on the speed, as v^(−1/5).",
+            "why": "Checks the duration in the table of forces: 7.113 ms by hand, 7.12 ms on the page, which counts in steps of 10 µs.",
+            "step": "The first source gives the duration of two balls' strike with the reduced mass µ. The floor is endlessly heavy and endlessly large: µ = m, and e·r^½ becomes the K of the ball on the plane from the second."
+          },
+          "floor_impulse": {
+            "title": "The floor turns the momentum round",
+            "setting": "As above: only the bottom ball, no loss, from 1 m.",
+            "reads": "The ball arrives with m·v and leaves with m·v. The floor gives both, 2·m·v, and what the weight takes during the strike besides: m·g·τ.",
+            "why": "Checks how the page sums the force over the strike: 5.1319 N·s, the weight 0.8 % of it.",
+            "step": "The first source gives that the impulse is the change of momentum. The floor and the weight act on the ball; without loss it leaves as fast as it came, so the floor's impulse is 2mv plus m·g times the duration from the second."
+          },
+          "five_ideal": {
+            "title": "Five balls, one hit after another, without loss",
+            "setting": "Five balls of 10, 7, 5, 3.5 and 2.5 cm dropped from 1 m; the speed the page gives for hits one after another without losses.",
+            "reads": "The bottom ball comes back off the floor as fast as it arrived. Each ball above then meets the one below head-on, alone and elastically, and leaves as the formula for a one-dimensional elastic collision says.",
+            "why": "Checks the textbook's model the page sets against the computed launch: 37.704 m/s, 8.5 times the speed at the floor. The textbook's 31 times needs each ball far lighter than the one below; these each weigh about a third of it.",
+            "step": "The source gives the velocities after one elastic collision of two bodies. The floor, endlessly heavy, sends the bottom ball back at v. Each ball above is still falling at v when the one below, leaving at u_{k−1}, meets it; it leaves at u_k = (2m_{k−1}u_{k−1} + (m_{k−1} − m_k)v)/(m_{k−1} + m_k), four times over, bottom to top."
+          }
+        }
+      },
+      "symbols": {
+        "v_impact": "the ball's speed at the floor",
+        "K_floor": "ball and floor's stiffness, by Hertz",
+        "F_floor": "the floor's largest force",
+        "youngs": "the rubber's Young's modulus",
+        "nu_poisson": "Poisson's ratio, 0.5 for rubber",
+        "J_impulse": "the impulse the floor passes on",
+        "cannon_A_cross": "the ball's cross-section",
+        "cannon_c_drag": "a smooth sphere's drag coefficient, 0.47",
+        "cannon_h_drop": "the height the ball falls from",
+        "cannon_rho_air": "the air's density",
+        "cannon_v_inf": "terminal speed: where the air brakes as hard as the weight pulls",
+        "cannon_u_k": "ball k's speed leaving, upward, one hit after another",
+        "cannon_m_k": "ball k's mass, counted from the bottom"
+      }
+    }
+  }
+}

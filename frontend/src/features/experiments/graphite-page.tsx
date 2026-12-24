@@ -9,6 +9,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard, type Tile } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/graphite";
 import { ExhibitFrame } from "./exhibit-frame";
 import { GraphiteComputed, GraphiteModel, GraphiteTrick } from "./graphite-sections";
 import { BoxView, ExhibitView, ForcesChart, RestsChart, type Scene } from "./graphite-views";
@@ -96,6 +97,7 @@ export function GraphitePage() {
   return (
     <ExhibitFrame
       exhibit="graphite"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.graphite.at.box")}</p>

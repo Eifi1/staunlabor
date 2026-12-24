@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "flywheel": {
+      "at": {
+        "train": "Egy vonat beér a megállóba, és fékez. A szokásos fékekben minden energiája hővé válik. Fél perccel később újra elindul, és majdnem ugyanannyi energiára van szüksége még egyszer.",
+        "wheel": "Itt a vonat a motorjaival fékez. Ezek közben áramot adnak, és az áram felpörget egy gyűrűt a vágány mellett. A gyűrű légüres házban forog, hogy a levegő ne fékezze. Amikor a vonat elindul, a gyűrű generátort hajt, és táplálja a motorokat.",
+        "you": "Ön választja meg, miből van a gyűrű, milyen nehéz és mekkora, és milyen vonat jön. Találjon egy kereket, amely az egész fékezést felfogja."
+      },
+      "view_scene": "Fent a vonat a vágányon, alatta egy sáv, amely mutatja, hol van éppen az energiája, jobbra a gyűrű a házában",
+      "view_limit": "A gyűrű kilogrammonkénti energiája a pereme sebessége szerint, a mostani állással, a megengedett határral és a szakadás helyével",
+      "view_materials": "Egyetlen görbe négy anyaghoz, rajta egy-egy kereszt ott, ahol a belőle készült gyűrű elszakad: elsőként a rozsdamentes acél, utolsóként a szénszál",
+      "scene": {
+        "energy": "A vonat energiája: {{n}} MJ",
+        "moving": "a mozgásban: {{n}} MJ",
+        "wheel": "a kerékben: {{n}} MJ",
+        "brakes": "a fékek hője: {{n}} MJ",
+        "lost": "útközben elveszett: {{n}} MJ",
+        "train": "{{v}} km/h, {{m}} t",
+        "turns": "{{n}} 1/perc"
+      },
+      "chart": {
+        "axis_rim": "A perem sebessége, m/s",
+        "tears": "elszakad: {{v}} m/s",
+        "limit_caption": "Mennyit tartalmaz egy kilogramm gyűrű a pereme sebessége szerint. A pont a mostani állás, a kör a megengedett határ, a keresztnél a gyűrű elszakad."
+      },
+      "play": {
+        "title": "Kapja el a vonatot",
+        "hint": "Hagyja fékezni a vonatot, és nézze, mikor telik meg a kerék. Aztán cserélje a rozsdamentes acélt ugyanannyi szénszálra.",
+        "fit": "Méretre szabás",
+        "material": "A gyűrű anyaga",
+        "materials": {
+          "steel": "Rozsdamentes acél",
+          "aluminium": "Alumínium",
+          "maraging": "Különlegesen erős acél",
+          "carbon": "Szénszál"
+        },
+        "caption": "A vonat fékez, rövid ideig áll, majd csak azzal indul el, ami a kerékben van; utána jön a következő. A képen a kerék 200-szor lassabban forog a számítottnál, és a megállás rövidebb.",
+        "ring": "A gyűrű tömege",
+        "ring_hint": "Kétszer akkora tömegbe kétszer annyi fér.",
+        "radius": "A gyűrű sugara",
+        "radius_hint": "Azonos tömegnél a nagyobb gyűrűbe nem fér több. Csak lassabban forog.",
+        "tension": "Megengedett feszültség",
+        "tension_hint": "A szilárdság százalékában. 100 %-nál a gyűrű elszakad; az addig hiányzó rész a tartalék a szakadásig.",
+        "train": "A vonat tömege",
+        "train_hint": "Minden utassal együtt.",
+        "speed": "Sebesség fékezés előtt",
+        "speed_hint": "Kétszer akkora sebességnél a vonat négyszer annyi energiát hoz.",
+        "train_energy": "A vonat energiája",
+        "stored": "Ebből legfeljebb a kerékben",
+        "rpm": "Fordulatszám ekkor",
+        "burst": "A gyűrű elszakad",
+        "per_kg": "Kg-onként a szakadásig",
+        "needed": "Az egész megálláshoz kell",
+        "length": "A gyűrű hossza",
+        "length_note": "a tengely mentén, a fal a sugár 1/10-e",
+        "status": {
+          "fits": "A kerék az egész fékezést felfogja: ekkor percenként {{rpm}} fordulatot tesz, szilárdságának {{strain}} %-án. Csupán ezzel a vonat újra {{back}} km/h-ra gyorsul.",
+          "full": "A kerék megtelt, miután a fékezés {{taken}} %-át felvette. A többit a fékek hővé alakítják. Csak a kerékből a vonat mindössze {{back}} km/h-ra gyorsul.",
+          "edge": "Tartalék nélkül: megtelve a gyűrű épp a szakadás határán van."
+        }
+      },
+      "model": {
+        "intro": "Vékony gyűrűvel számolunk: teljes tömege a peremén van. Az agynak és a küllőknek ebben a modellben nincs tömegük.",
+        "energy": "A forgó gyűrűben annyi energia van, mint ugyanakkora tömegben, amely a perem sebességével egyenesen repül.",
+        "tension": "A gyűrű minden darabja egyenesen menne tovább. Csak a két szomszédja tartja a körön, ezért az egész gyűrű húzás alatt áll. Ez a feszültség a sebesség négyzetével nő.",
+        "tension_numbers": "A sugár nem szerepel benne. Egy vékony rozsdamentes acélgyűrű akkor szakad el, amikor a pereme eléri a 251 m/s-ot, akár kicsi, akár nagy. A kicsi ehhez csak többet fordul.",
+        "per_kg": "Ha a kettőt összetesszük, a sebesség kiesik. Kilogrammonként a gyűrűben a feszültség fele van, osztva a sűrűséggel. Ha a feszültség eléri a szilárdságot, a gyűrű annyira tele van, amennyire lehet.",
+        "per_kg_numbers": "A rozsdamentes acél 505 MPa-t bír, és köbméterenként 8000 kg: ez kilogrammonként 32 kJ. A szénszál és gyanta kompozitja 1240 MPa-t bír köbméterenként 1580 kg mellett: 392 kJ. Ilyen erős csak a szálak mentén, ezért tekerik őket körbe.",
+        "shape": "Más alakokra ugyanez érvényes, csak más szám áll előtte.",
+        "shape_numbers": "A vékony gyűrűnél K = 0,5, az egyenletes vastagságú korongnál 0,606. Ugyanabból az acélból egy korongban tehát kilogrammonként 21 %-kal több van. K = 1 fölé egyetlen alak sem jut.",
+        "standing": "A várakozó kerék is veszít energiát a csapágyaiban: feltesszük, hogy egyenlő idők alatt mindig ugyanakkora hányadot.",
+        "standing_numbers": "A mechanikus csapágyazású kerekek két óra alatt 20–50 %-ot veszíthetnek. 50 %-nál egy megállás fél perce kevesebb mint 0,3 %-ba kerül, nyolc óra múlva viszont már csak 6 % marad. A legjobb berendezésekkel napi 5 % is elérhető. Az ilyen kerék percekre jó, hetekre aligha.",
+        "bus": "Svájcban 1953 és 1960 között két busz járt lendkerékkel a fedélzetén Yverdon és Grandson között. A megállókban árammal pörgették fel újra. Egy 1,6 m átmérőjű korong pereme percenként 3000 fordulatnál mintegy 900 km/h-val halad. Az oldal rozsdamentes acéljából készült vékony gyűrű ott épp a szakadás határán lenne, egy belőle készült korong csak a határ 41 %-án.",
+        "lake": "Egy egész város áramához mást használnak:"
+      },
+      "symbols": {
+        "E": "energia a gyűrűben",
+        "I": "a gyűrű tehetetlenségi nyomatéka",
+        "omega": "szögsebesség",
+        "m": "a gyűrű tömege",
+        "r": "a gyűrű sugara",
+        "v": "a perem sebessége",
+        "sigma": "feszültség a gyűrűben, legfeljebb a szilárdsága",
+        "rho": "az anyag sűrűsége",
+        "K": "alaktényező: a vékony gyűrűnél 0,5",
+        "Et": "energia t idő után",
+        "E0": "energia kezdetben",
+        "q": "a T idő alatt elvesző hányad",
+        "T": "az idő, amelyre q vonatkozik",
+        "t": "a várakozás ideje",
+        "ER": "energia a gyűrűben fékezés közben",
+        "ERfull": "energia a gyűrűben a megállóban",
+        "eta": "egy úton megérkező hányad: 0,922",
+        "M": "a vonat tömege",
+        "u0": "a vonat sebessége fékezés előtt",
+        "u": "a vonat sebessége most",
+        "a": "a szilárdság megengedett hányada",
+        "u1": "a vonat sebessége, amikor a kerék üres"
+      },
+      "computed": {
+        "system": "Itt nincs szükség differenciálegyenletre: ez az energia könyvelése. A vonat egyenletesen, 1 m/s²-tel fékez, és ugyanígy indul el. Az energiája minden pillanatban a mozgásban, a kerékben vagy a fékekben van, vagy útközben elveszett.",
+        "in": "Fékezéskor a vonat által leadott energia η hányada érkezik a gyűrűbe, amíg a megengedett feszültséget el nem éri.",
+        "out": "Induláskor még egyszer ugyanakkora hányad vész el. A maradékból adódik a sebesség.",
+        "numbers": "Oda-vissza 85 %-kal számolunk: ezt az értéket adja meg a Wikipédia a nagyvákuumban, mágneses csapágyakon futó kerekekre. Hogy a két út ugyanannyiba kerül, a mi feltevésünk. Egy 200 t-s vonat 38 km/h-ról 11,1 MJ-t hoz. Egy 100 kg-os szénszálas gyűrűbe az egész fékezés belefér, és a kerék 35 km/h-ra gyorsítja vissza a vonatot. Ugyanez a gyűrű rozsdamentes acélból, félig terhelve, 15 % után megtelik; 651 kg kellene.",
+        "left_out": "Kimaradt az agy, a küllők, a csapágyak és a ház, a gyűrű falának vastagsága, a sok megállás utáni anyagfáradás, a pörgettyűerők és a vonat menetellenállása. A mi kerekünk állóból indul, és mindent lead. Fele fordulatszámnál még az energia negyede benne van, és ezt a maradékot ugyanolyan gyorsan csak egyre nagyobb forgatónyomatékkal lehetne kivenni. A számítás a szakadásig megy. A lágy rozsdamentes acél azonban már 207 MPa-tól maradandóan nyúlik, a szilárdsága felénél is kevesebbnél; egy valódi keréknek ez alatt kellene maradnia."
+      },
+      "sweet": {
+        "answer": "Egy kilogrammba a szilárdság fele fér, osztva a sűrűséggel. Több nem, bármekkora is a gyűrű, és bármilyen gyorsan forog. Minden gyűrű ugyanazon a görbén van: azonos peremsebesség azonos energiát jelent kilogrammonként. Az anyag csak azt dönti el, meddig lehet rajta feljutni, mielőtt a gyűrű elszakad.",
+        "caption": "Kilogrammonkénti energia kJ-ban a perem sebessége szerint. A keresztnél elszakad az adott anyagból készült vékony gyűrű.",
+        "light": "A nehézség nem segít. Egy ugyanakkora, de kétszer olyan sűrű anyagból készült gyűrűben azonos sebességnél ugyan kétszer annyi energia van, de kétszer akkora erővel húzza is saját magát. Az alumínium itt alig erősebb a rozsdamentes acélnál, mégis csak valamivel több mint harmadannyit nyom, és kilogrammonként több mint háromszor annyi fér bele. A szénszálba tizenkétszer annyi.",
+        "real": "A megépített berendezések messze ez alatt maradnak: a Wikipédia példaként kilogrammonként 40 kJ-t említ, nagyjából tizedét annak, ami a mi szénszálas gyűrűnkbe legfeljebb belefér. Az ő kerekükhöz tartalék kell a szakadásig, és az agy, a motor meg a ház is nyom valamit."
+      }
+    },
+    "checks": {
+      "cases": {
+        "flywheel": {
+          "train": {
+            "title": "Egy 200 t-s vonat 11 MJ-t hoz",
+            "setting": "100 kg rozsdamentes acél, 200 t 38 km/h-ról: az oldal kezdete.",
+            "reads": "A vonat mozgási energiája. A forrás fordítva mondja: ennyit tárol egy kerék a vágány mellett, és ez elég, hogy ezt a vonatot erre a sebességre gyorsítsa.",
+            "why": "Azt ellenőrzi, mennyit hoz a vonat. Kézzel: 11,14 MJ; a forrás 11-re kerekít, és azt írja: „approximately”."
+          },
+          "steel": {
+            "title": "A rozsdamentes acél kilogrammonként 31,6 kJ-nál szakad",
+            "setting": "100 kg rozsdamentes acél, a szilárdság 100 %-áig engedve.",
+            "reads": "Alaktényező szorozva a szilárdsággal, osztva a sűrűséggel: a vékony gyűrű határa.",
+            "why": "Azt ellenőrzi, mennyi fér bele legfeljebb. Kézzel: 0,5 · 505/8 = 31,56 kJ/kg."
+          },
+          "carbon": {
+            "title": "A szénszál csak kilogrammonként 392 kJ-nál szakad",
+            "setting": "100 kg szénszál, a szilárdság 100 %-áig engedve.",
+            "reads": "Ugyanaz a képlet a szénszál és gyanta kompozitjának értékeivel.",
+            "why": "Azt ellenőrzi, hogy a szilárdság és a sűrűség hányadosa dönt. Kézzel: 0,5 · 1240/1,58 = 392,4 kJ/kg."
+          },
+          "bus": {
+            "title": "A busz kereke: a peremén 900 km/h",
+            "setting": "0,8 m sugár, rozsdamentes acél 100 %-ig: megtelve ez a gyűrű percenként 2999-et fordul, majdnem pontosan úgy, mint a busz kereke.",
+            "reads": "A perem minden fordulattal megteszi a teljes kerületet.",
+            "why": "A fordulatszám és a peremsebesség kapcsolatát ellenőrzi. Kézzel: 251,3 m/s, vagyis 905 km/h; a forrás szerint „etwa 900” (körülbelül 900)."
+          },
+          "whole": {
+            "title": "Rozsdamentes acél az egész megálláshoz: 651 kg",
+            "setting": "651 kg-os gyűrű, 50 %-ig engedve; a kezdeti vonat.",
+            "reads": "Ami a gyűrűbe érkezik, osztva azzal, ami egy kilogrammba a megengedett feszültségnél belefér.",
+            "why": "A „Méretre szabás” gombot ellenőrzi. Kézzel: 10,27 MJ/15,78 kJ/kg = 651 kg.",
+            "step": "A források az alaktényezőt, a szilárdságot és az oda-vissza 85 %-ot adják meg. Itt mindkét út ugyanannyiba kerül, így odafelé √0,85 érkezik meg. Fele feszültség fele energiát jelent."
+          },
+          "back": {
+            "title": "A kerékből vissza 35 km/h-ra",
+            "setting": "100 kg szénszál, egyébként mint kezdetben: az egész fékezés belefér.",
+            "reads": "Az energia 85 %-a tér vissza. A sebesség az energia négyzetgyökével nő.",
+            "why": "Az egész futást ellenőrzi a fékezéstől a továbbgurulásig. Kézzel: 38 · 0,922 = 35,03 km/h.",
+            "step": "A forrás csak az energia hányadát adja meg. A ½·M·u₁² = 0,85 · ½·M·u₀² egyenletből a tömeg kiesik."
+          }
+        }
+      },
+      "symbols": {
+        "flywheel_E": "a vonat mozgási energiája",
+        "flywheel_Em": "a gyűrű energiája kilogrammonként",
+        "flywheel_sigma": "az anyag szilárdsága",
+        "flywheel_n": "fordulat másodpercenként",
+        "flywheel_M": "a vonat tömege",
+        "flywheel_u0": "a vonat sebessége fékezés előtt",
+        "flywheel_K": "alaktényező: a vékony gyűrűnél 0,5",
+        "flywheel_rho": "az anyag sűrűsége",
+        "flywheel_v": "a perem sebessége",
+        "flywheel_r": "a gyűrű sugara",
+        "flywheel_m": "a gyűrű tömege",
+        "flywheel_eta": "egy úton megérkező hányad: 0,922",
+        "flywheel_a": "a szilárdság megengedett hányada",
+        "flywheel_u1": "a vonat sebessége, amikor a kerék üres"
+      }
+    }
+  }
+}

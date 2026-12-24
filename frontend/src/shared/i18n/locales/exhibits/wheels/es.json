@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "wheels": {
+      "at": {
+        "ride": "Un triciclo con ruedas cuadradas está sobre una carretera hecha de baches todos iguales. Usted pedalea y rueda suavemente sobre ellos: los ejes se mantienen a la misma altura todo el camino, y usted con ellos.",
+        "flat": "Sobre suelo llano, el mismo paseo sería un traqueteo: el cuadrado vuelca de esquina en esquina y con cada lado sube y baja."
+      },
+      "view": "El triciclo en la carretera, visto de lado",
+      "play": {
+        "title": "El triciclo en la carretera de baches",
+        "hint": "Empuje el triciclo con el ratón o con el dedo, o déjelo rodar. Cambie la rueda y la carretera, y active el rastro del eje.",
+        "wheel": "Rueda",
+        "shapes": {
+          "triangle": "Triángulo",
+          "square": "Cuadrado",
+          "pentagon": "Pentágono",
+          "hexagon": "Hexágono"
+        },
+        "road": "Carretera",
+        "roads": {
+          "catenary": "Baches",
+          "flat": "Llana"
+        },
+        "trace": "Rastro del eje",
+        "trace_hint": "Dibuja el camino del eje delantero y, en discontinuo, la altura a la que se mantiene sobre los baches.",
+        "caption": "Las dos ruedas ruedan sin deslizar, cada una en su punto de la carretera; el cuadro va de un eje al otro. Un punto marca una esquina de la rueda.",
+        "stuck": "Un triángulo se quedaría atascado: su esquina se hunde hasta {{cut}} cm en el bache siguiente antes de llegar a su valle. El dibujo deja pasar la rueda y colorea lo que queda dentro de la carretera.",
+        "level": "El eje se mantiene a la misma altura, {{height}} cm sobre los valles: el triciclo rueda suavemente.",
+        "level_stuck": "El eje se mantendría a la misma altura, {{height}} cm sobre los valles, si el triángulo no se atascara en los baches.",
+        "bobs": "El eje sube y baja {{bob}} cm con cada lado: el triciclo traquetea.",
+        "along": "Recorrido del eje delantero",
+        "axle": "Altura del eje delantero",
+        "turn": "Giro de la rueda delantera",
+        "bob": "Subida y bajada del eje",
+        "cut": "Esquina dentro de la carretera"
+      },
+      "change": {
+        "title": "Cambiar la rueda",
+        "hint": "Haga las ruedas más grandes o más pequeñas. Los baches crecen con ellas: cada rueda tiene su propia carretera.",
+        "inradius": "Eje a lado",
+        "inradius_hint": "Del eje al centro de un lado, a; en el cuadrado, la mitad del lado."
+      },
+      "figures": {
+        "side": "Lado",
+        "corner": "Eje a esquina",
+        "bump_length": "Longitud de un bache",
+        "bump_height": "Altura de un bache",
+        "arc": "Arco de un bache",
+        "flat_bob": "Subida y bajada en suelo llano",
+        "valley": "Ángulo en un valle"
+      },
+      "model": {
+        "intro": "Una rueda que no desliza gira en cada instante alrededor del punto donde toca la carretera. Para que el eje avance horizontal, ese punto tiene que estar justo debajo de él, y dos cosas tienen que encajar: hasta dónde llega la rueda por debajo del eje y a qué profundidad está allí la carretera.",
+        "reach": "Hasta dónde llega un lado en vertical por debajo del eje cuando la rueda está girada φ desde la posición en que ese lado está plano abajo: a cuando está plano, más cuanto más se inclina la rueda hacia una esquina.",
+        "road": "La carretera: un bache con la forma de una catenaria invertida, la curva de una cadena colgante. Se mide desde la altura del eje, x desde el centro del bache; allí la carretera está a una distancia a por debajo del eje, más hacia fuera, más abajo.",
+        "roll": "Sin deslizar, se desenrolla tanto lado como carretera se recorre: en el lado, a·tan φ desde su centro hasta el punto de contacto; en la carretera, el arco a·sinh(x/a) desde la cima. Así tan φ = sinh(x/a), y entonces la rueda llega exactamente tan abajo como está la carretera: a/cos φ = a·cosh(x/a). El eje se mantiene a la misma altura.",
+        "cut": "Un bache termina donde su arco mide medio lado. Allí la carretera sube con un ángulo de 180°/n, y dos baches se encuentran en un valle exactamente con el ángulo que la rueda tiene en una esquina: la esquina encaja mientras baja el lado siguiente. Para todo polígono con la misma a es la misma catenaria, solo cortada más corta cuantos más lados tiene.",
+        "flat": "Sobre suelo llano la rueda se apoya en una esquina y vuelca sobre ella: el eje recorre un arco de circunferencia alrededor de esa esquina, entre a, cuando un lado está plano, y R, cuando la esquina está justo debajo. Sube y baja R − a, exactamente lo que mide de alto un bache."
+      },
+      "symbols": {
+        "r": "hasta dónde llega la rueda en vertical por debajo del eje",
+        "a": "del eje al centro de un lado (radio inscrito); en el cuadrado, la mitad del lado",
+        "phi": "giro de la rueda desde la posición con un lado plano abajo",
+        "y": "altura de la carretera medida desde el eje; negativa: por debajo",
+        "x": "punto de la carretera, desde el centro del bache",
+        "s": "longitud del arco desde la cima del bache hasta el punto x",
+        "x1": "media longitud de un bache, de la cima al valle",
+        "n": "número de lados de la rueda",
+        "h": "altura del eje sobre el suelo llano",
+        "R": "del eje a una esquina (radio circunscrito)",
+        "xE": "punto de la esquina sobre la que se apoya la rueda"
+      },
+      "sweet": {
+        "reach": "El truco está en la propia rueda: hasta dónde llega por debajo del eje depende de cuánto está inclinada. Con un lado plano abajo son {{inradius}} cm; apoyada en una esquina, {{corner}} cm. Por eso, sobre suelo llano, el eje sube y baja {{bob}} cm con cada lado.",
+        "road": "La carretera de baches compensa justo eso: donde la rueda llega más abajo, la carretera está más baja, exactamente lo mismo. Cada bache mide {{height}} cm de alto, lo que el eje subiría y bajaría sobre suelo llano, y {{length}} cm de largo. Su arco mide {{arc}} cm: exactamente un lado de la rueda.",
+        "same": "Con el triángulo las cuentas salen igual, pero la rueda no cabe en su carretera: antes de que una esquina llegue a su valle, lo sobrepasa y se hunde {{cut}} cm en el bache siguiente. Un triángulo de verdad se quedaría atascado allí. A partir de cuatro lados, nada de la rueda se acerca más a la carretera que el lado sobre el que rueda."
+      },
+      "chart": {
+        "hint": "Su rueda sobre dos baches: hasta dónde llega por debajo del eje, a qué altura está la carretera debajo, y la suma de ambas, la altura del eje, que se mantiene igual. En discontinuo: el eje de la misma rueda sobre suelo llano.",
+        "reach": "Rueda bajo el eje",
+        "road": "Carretera",
+        "axle": "Eje sobre los baches",
+        "flat": "Eje sobre suelo llano",
+        "height": "Altura sobre los valles",
+        "along": "Recorrido"
+      },
+      "computed": {
+        "system": "Aquí no hay ninguna ecuación diferencial que resolver: todo es geometría, en fórmulas cerradas. Para cada posición del eje, la página calcula sobre qué bache se apoya la rueda, cuánto de su lado se ha desenrollado ya, cuánto ha girado y a qué altura está su eje. Que el eje se mantenga a la misma altura es un resultado, no una suposición: la altura sale de la altura de la carretera y de la posición del lado, y sobre cualquier otra curva variaría.",
+        "drawing": "El dibujo coloca cada rueda por separado sobre la carretera, la delantera donde usted empuja el triciclo, la trasera un poco detrás, y tiende el cuadro entre sus ejes. Cuando el triciclo rueda, avanza de forma uniforme, como si alguien pedaleara de forma uniforme. Si una rueda corta la carretera lo comprueba la página arista por arista: para cada lado recto busca, sobre cada bache, el punto donde más se le acerca.",
+        "check": "Las pruebas de la página comprueban, para ruedas de 3 a 12 lados, que el eje se mantiene a la misma altura sobre los baches con una precisión de 10⁻¹⁴, que el arco de un bache, medido a lo largo de la carretera dibujada, es tan largo como un lado, y que a partir de cuatro lados nada de la rueda corta la carretera. Se calcula en su navegador, con las mismas fórmulas que el motor de cálculo del sitio.",
+        "left_out": "Se omite: todo salvo la geometría. La rueda nunca desliza, la rueda y la carretera no ceden, y el ritmo es un pedaleo uniforme, no un cálculo de fuerzas. A ritmo uniforme la rueda gira más deprisa sobre una cima que en un valle (el cuadrado, en un valle, solo al 71 %), y las piernas en los pedales tendrían que compensarlo. Y las ruedas deben ir al compás de la carretera, con un lado sobre una cima o una esquina en un valle; una rueda colocada fuera de compás no encaja en ninguna parte."
+      }
+    },
+    "checks": {
+      "cases": {
+        "wheels": {
+          "road": {
+            "title": "La carretera para el cuadrado",
+            "setting": "El cuadrado de la página, de 40 cm de lado (20 cm del eje al lado), sobre sus baches.",
+            "reads": "Una rueda cuadrada rueda suavemente si el suelo está formado por catenarias invertidas de forma regular, del tamaño y la curvatura adecuados. Para el cuadrado de lado 2 es la catenaria y = −cosh x, cortada en x = ±sinh⁻¹ 1; para un polígono, y = −A·cosh(x/A) con A = r, el radio inscrito.",
+            "why": "Comprueba la carretera que dibuja la página: un bache va de −a·sinh⁻¹ 1 a +a·sinh⁻¹ 1, así que mide 2 · 20 cm · ln(1 + √2) = 35,25 cm. A mano, sinh⁻¹ 1 se escribe ln(1 + √2); la página calcula arsinh(tan 45°).",
+            "step": "La fuente da el cuadrado de lado 2, es decir, a = 1. Todas las catenarias son la misma curva, solo ampliada: para a = 20 cm es y = −a·cosh(x/a), cortada en x = ±a·sinh⁻¹ 1, como dice la segunda fórmula de la fuente con A = r = a."
+          },
+          "arc": {
+            "title": "Un arco tan largo como un lado",
+            "setting": "El cuadrado de la página sobre sus baches.",
+            "reads": "Como cada tramo de catenaria de la carretera mide exactamente lo mismo que un lado del cuadrado, las esquinas ruedan siempre sobre los puntos más bajos de la carretera y los centros de los lados sobre los más altos.",
+            "why": "Comprueba que la rueda rueda sin deslizar: la página mide el arco de la carretera dibujada sobre un bache, de valle a valle, como suma de muchas cuerdas cortas, sin fórmula para el arco, solo con las alturas. Mide 40 cm, como un lado, con una precisión de 10⁻⁹."
+          },
+          "level": {
+            "title": "El eje se mantiene a la misma altura",
+            "setting": "El cuadrado de la página sobre sus baches.",
+            "reads": "Esté donde esté la rueda en la carretera, su centro está siempre a la misma distancia sobre la mesa. La circunferencia circunscrita de un cuadrado pasa por sus cuatro vértices; su radio es R = ℓ/√2.",
+            "why": "Comprueba la altura del eje en muchos puntos a lo largo de dos baches, tal como la página coloca la rueda: incluso el punto que más se aparta está a 28,28 cm, con una precisión de 10⁻¹².",
+            "step": "Con una esquina en un valle, la esquina está justo debajo del eje, a la distancia del radio circunscrito R = ℓ/√2 = 40 cm/√2 = 28,28 cm. Según la primera fuente, esa distancia es la misma en todas partes."
+          },
+          "flat": {
+            "title": "En suelo llano: sube y baja",
+            "setting": "El cuadrado de la página sobre suelo llano.",
+            "reads": "El centro de la circunferencia inscrita es el centro del cuadrado, su radio r = ℓ/2. La circunferencia circunscrita pasa por los cuatro vértices; su radio es R = ℓ/√2.",
+            "why": "Comprueba cuánto sube y baja el eje sobre suelo llano mientras rueda un lado: 28,28 cm − 20 cm = 8,28 cm. Exactamente esa es la altura de los baches de la carretera.",
+            "step": "Con un lado plano en el suelo, el eje está a la altura del radio inscrito ℓ/2; al volcar la rueda sobre una esquina, esa esquina queda una vez justo debajo del eje, a la distancia del radio circunscrito ℓ/√2. La diferencia es la subida y bajada: ℓ/√2 − ℓ/2 = (√2 − 1)·a."
+          },
+          "hexagon": {
+            "title": "La carretera para el hexágono",
+            "setting": "Un hexágono, a 20 cm del eje al centro de un lado, sobre sus baches.",
+            "reads": "Para un n-ágono regular la carretera es la catenaria y = −A·cosh(x/A) con A = r = R·cot(π/n), r el radio inscrito, cada lado de longitud 2R. Sin deslizar, los arcos de rueda y carretera entre puntos de contacto correspondientes son iguales. La longitud de arco de la catenaria es s = a·sinh(x/a). Las ruedas pueden ser cualquier polígono regular salvo un triángulo.",
+            "why": "Comprueba que la página corta bien la carretera para cualquier polígono: un bache del hexágono mide a·ln 3 = 21,97 cm, menos que los 23,09 cm de un lado, porque la carretera es curva.",
+            "step": "Medio lado mide R = a·tan 30° = a/√3 y rueda sobre medio bache: a·sinh(x₁/a) = a/√3. Así x₁ = a·sinh⁻¹(1/√3) = a·ln(1/√3 + 2/√3) = a·ln √3, y el bache entero mide 2x₁ = a·ln 3."
+          },
+          "triangle": {
+            "title": "El triángulo se atasca",
+            "setting": "Un triángulo, a 20 cm del eje al centro de un lado, sobre sus baches; el triciclo donde una esquina está más hundida en un bache.",
+            "reads": "El movimiento es suave en el sentido de que el centro sigue una recta; con el triángulo equilátero, sin embargo, no podría construirse un modelo real, porque los vértices se quedarían «atascados» en los surcos. Las ruedas pueden ser cualquier polígono regular salvo un triángulo.",
+            "why": "Comprueba cuánto se hunde la esquina del triángulo en el bache siguiente: 1,90 cm, casi una décima parte de a. La página busca el punto más hondo arista por arista en toda la rueda; a mano solo se sigue el camino de la esquina delantera, punto a punto a lo largo de medio bache.",
+            "step": "El eje se mantiene 2a sobre los valles (el radio circunscrito del triángulo); la rueda está girada φ, con tan φ = sinh(x/a) a partir de la longitud de arco de la catenaria. La esquina delantera está entonces a −30° − φ, a 2a del eje. El bache siguiente tiene su cima en 2x₁ con a·sinh(x₁/a) = a·√3, medio lado, así que x₁ = a·ln(√3 + 2); está a 2a − a·cosh((x − 2x₁)/a) sobre los valles. Lo más que la esquina llega a hundirse por debajo es el corte."
+          }
+        }
+      },
+      "symbols": {
+        "wheels_y": "altura de la carretera, medida desde el eje",
+        "wheels_x": "punto de la carretera, desde el centro de un bache",
+        "wheels_a": "del eje al centro de un lado (radio inscrito)",
+        "wheels_bump": "longitud de un bache a lo largo de la carretera",
+        "wheels_arc": "longitud del arco de un bache",
+        "wheels_side": "lado de la rueda",
+        "wheels_axle": "altura del eje sobre los valles",
+        "wheels_R": "del eje a una esquina (radio circunscrito)",
+        "wheels_r": "del eje al centro de un lado (radio inscrito)",
+        "wheels_bob": "subida y bajada del eje sobre suelo llano",
+        "wheels_x1": "media longitud de un bache, de la cima al valle",
+        "wheels_cut": "cuánto se hunde la esquina en el bache siguiente",
+        "wheels_corner_pos": "posición de la esquina delantera",
+        "wheels_phi": "giro de la rueda desde la posición con un lado plano abajo"
+      }
+    }
+  }
+}

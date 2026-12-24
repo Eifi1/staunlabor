@@ -1,0 +1,138 @@
+{
+  "experiments": {
+    "spring": {
+      "at": {
+        "weight": "Egy súly lóg egy hosszú csavarrugón. Kicsit lehúzzuk és elengedjük: fel-le mozog.",
+        "trade": "Lassan a fel-le mozgás gyengül, és a súly elkezd ide-oda fordulni – míg végül már csak fordul, és egyáltalán nem mozog fel-le. Aztán a fel-le mozgás visszatér, újra meg újra. Ennek az oldalnak a rugójával egy oda-vissza 27,3 s.",
+        "nuts": "A súly oldalán lévő karokon négy anya csavarható befelé és kifelé. Csak egyetlen helyen alakul át a fel-le mozgás teljesen forgássá."
+      },
+      "view": "A súly a rugóján, elölről, a négy karral és az anyákkal",
+      "play": {
+        "title": "Húzza meg és fordítsa el a súlyt",
+        "hint": "Húzza a súlyt lefelé vagy felfelé, és tolja oldalra, hogy elfordítsa; elengedve rezeg. Vagy válasszon egy indítást. A sávok mutatják, mennyi energia van éppen a fel-le mozgásban és a forgásban.",
+        "let_go": "Elengedés:",
+        "starts": {
+          "down": "Lehúzva",
+          "twisted": "Elfordítva",
+          "fast": "Gyorsabb sajátrezgés",
+          "slow": "Lassabb sajátrezgés"
+        },
+        "energy": "Energia a fel-le mozgásban és a forgásban",
+        "bobbing": "Fel-le mozgás",
+        "twisting": "Forgás"
+      },
+      "figures": {
+        "bobbing": "A fel-le mozgás periódusa önmagában",
+        "twisting": "A forgás periódusa önmagában",
+        "tuned": "Hangolva",
+        "beat": "Oda-vissza",
+        "share": "Ebből a forgásba jut"
+      },
+      "change": {
+        "title": "Az eszköz módosítása",
+        "hint": "Az anyák szabják meg, milyen lomhán fordul a súly: kijjebb lassabban, beljebb gyorsabban. Csak ha ugyanolyan gyorsan fordul, mint ahogy fel-le mozog, megy át a fel-le mozgás teljesen forgásba.",
+        "nuts": "Az anyák távolsága a tengelytől",
+        "nuts_hint": "20,0 mm-nél a rugó hangolva van.",
+        "damping": "Csillapítás"
+      },
+      "model": {
+        "intro": "A rugó kétszer hat: megnyújtva visszahúzza a súlyt, elcsavarva visszafordítja. Egy csavarrugó azonban nyújtáskor kicsit el is csavarodik, és fordítva – ez a csatolás köti össze a két rezgést.",
+        "equation": "A két mozgásegyenlet, ahogy Berg és Marshall felírja: mindkét rezgés önmagában, és az ε csatolás, amellyel a nyúlás fordítja a súlyt, a csavarodás pedig húzza. Itt z lefelé számít.",
+        "inertia": "A súly tehetetlenségi nyomatéka: a testé és a négy anyáé, mindegyik pontként a tengelytől mért távolságában. Itt lehet az eszközön állítani.",
+        "modes": "Két mozgás, amelyben a fel-le mozgás és a forgás egy ütemben marad: a sajátrezgések. Körfrekvenciáik ennek az egyenletnek a gyökei; minden más mozgás a kettő összege.",
+        "beat": "Lehúzva a súly nagyjából fele-fele arányban van a két sajátrezgésben. Ezek lassan elcsúsznak egymástól, majd újra összetalálkoznak; ezalatt az energia egyszer átmegy a forgásba, és vissza a fel-le mozgásba."
+      },
+      "symbols": {
+        "z": "mennyivel van a súly a nyugalmi helyzete alatt",
+        "theta": "mennyire van elfordítva",
+        "m": "a súly tömege, a rugó tömegének egyharmadával",
+        "I": "tehetetlenségi nyomatéka a függőleges tengelyre",
+        "k": "a rugóállandó nyújtással szemben",
+        "delta": "a rugóállandó csavarással szemben",
+        "epsilon": "a nyújtás és a csavarás közti csatolás",
+        "I0": "a test tehetetlenségi nyomatéka anyák nélkül",
+        "mn": "egy anya tömege, 10 g",
+        "r": "az anyák távolsága a tengelytől",
+        "omega": "a két sajátrezgés körfrekvenciája, előbb a gyorsabb",
+        "alone": "a fel-le mozgás és a forgás körfrekvenciája önmagában",
+        "beat": "az idő, amely alatt az energia egyszer átmegy a forgásba és vissza",
+        "c": "a csatolás, a tömegre és a tehetetlenségi nyomatékra vonatkoztatva"
+      },
+      "sweet": {
+        "modes": "Hangolva a súly önmagában pontosan olyan gyorsan fordul, mint ahogy önmagában fel-le mozog. Csak ekkor megy át minden – fél lebegés után a súly már nem mozog fel-le, csak fordul.",
+        "beat": "Ha az anyák {{r}} mm-en vannak, az energia {{beat}} s alatt megy át egyszer a forgásba és vissza, és körülbelül {{share}} %-a érkezik meg a forgásba.",
+        "detuned": "Elhangolva soha nem megy át minden, csak ez a hányad: annál kevesebb, minél messzebb van egymástól a két ütem a csatoláshoz képest.",
+        "tuned": "Minden átmegy, ha az anyák {{tuned}} mm-en vannak. 35 mm-nél már csak körülbelül a fele érkezik meg a forgásba, 48 %, és a fel-le mozgás már 19,9 s után visszatér."
+      },
+      "chart": {
+        "energy": "Az energia hányada",
+        "time": "Idő",
+        "share": "A forgásba jutó hányad",
+        "nuts": "Az anyák távolsága"
+      },
+      "computed": {
+        "system": "Négy elsőrendű egyenlet: a kitérés, a csavarodás és sebességeik, itt csillapítás nélkül felírva. A számítómag Runge–Kutta-módszerrel oldja meg őket egy milliszekundumos lépésekben; az oldal ugyanezt teszi ugyanilyen lépésekkel, képkockánként néhány tucatot."
+      }
+    },
+    "checks": {
+      "cases": {
+        "spring": {
+          "fast_mode": {
+            "title": "A gyorsabb sajátrezgés",
+            "setting": "Az oldal rugója, az anyák 20 mm-en, csillapítás nélkül; „Gyorsabb sajátrezgés”: 1 rad-dal elfordítva, és annyira lehúzva, amennyit a (28) egyenlet kér.",
+            "reads": "Egy sajátrezgésben a súly egy ütemben mozog fel-le és fordul, és semmi sem vándorol át. Körfrekvenciája, ω₁, a (7) egyenlet nagyobbik gyöke, periódusa 2π/ω₁.",
+            "why": "Ellenőrzi az oldal időhurkát, az ε/2 csatolást mindkét egyenletben és a (28) szerinti indítást: 2,574328 s. Ha a csatolás hibás volna, a rezgésforma szétesne, és a periódus nem stimmelne.",
+            "step": "Az első forrás adja a mozgásegyenleteket, a második ω₁-et és ω₂-t, a harmadik egy sajátrezgés z₀/θ₀ arányát. Egy ω körfrekvenciához 2π/ω periódus tartozik."
+          },
+          "slow_mode": {
+            "title": "A lassabb sajátrezgés",
+            "setting": "Ugyanaz a rugó, „Lassabb sajátrezgés”: 1 rad-dal elfordítva, és annyira feltolva, amennyit a (29) egyenlet kér.",
+            "reads": "A második sajátrezgés: fel-le mozgás és forgás egy ütemben, fordított csatolással. Körfrekvenciája, ω₂, a (7) egyenlet kisebbik gyöke, periódusa 2π/ω₂.",
+            "why": "Ugyanezt ellenőrzi a lassabb rezgésen: 2,842581 s. A gyorsabbal együtt rögzíti mindkét gyököt, így a lebegést is.",
+            "step": "Mint a gyorsabb sajátrezgésnél, ω₂-vel és a (29) egyenlettel."
+          },
+          "beat": {
+            "title": "Oda-vissza",
+            "setting": "Ugyanaz a rugó, „Lehúzva”; az „Oda-vissza” csempe.",
+            "reads": "Az energia a két sajátrezgés lebegésével vándorol, ω_B = ω₁ − ω₂: egyszer a forgásba és vissza 2π/ω_B alatt.",
+            "why": "Ellenőrzi az oldal képletét a két körfrekvenciára a (7) egyenlet nyomtatott alakjával szemben, ε²/mI-vel a gyök alatt: 27,27920 s.",
+            "step": "Az első forrás adja ω₁-et és ω₂-t, a második ω_B = ω₁ − ω₂-t mint lebegési frekvenciát; ehhez 2π/ω_B idő tartozik."
+          },
+          "measured": {
+            "title": "Olyan gyors, mint a mérés",
+            "setting": "Ugyanaz a rugó: Berg és Marshall saját ingája, m, k, δ és I a mért értékekkel, ε a mérésükből; „Lehúzva”.",
+            "reads": "Berg és Marshall ingáján ω_B = 0,232 rad/s-ot mért: az energia 2π/ω_B = 27,08 s alatt megy át a forgásba és vissza.",
+            "why": "Valódi ingán ellenőrzi a modellt: 27,28 s számolva, 0,7 %-kal a mérés mellett. Az ε-jukat a mért ω = 2,31 rad/s-mal határozták meg, míg k/m 2,33 rad/s-ot ad; mindkettő belefér a ±0,02 rad/s-ukba. 2 % a megengedett."
+          },
+          "energy": {
+            "title": "Az energia megmarad",
+            "setting": "Ugyanaz a rugó, „Lehúzva”, 2 cm; 60 s, azaz 60 000 lépés után.",
+            "reads": "Csillapítás nélkül az energia változatlan marad, mozgás és feszültség együtt. Kezdetben csak a nyúlás, ½k·z₀² = 0,56 mJ.",
+            "why": "Ellenőrzi az időhurkot, és hogy a csatolás mindkét egyenletben illik az ½εzθ energiájához: 0,560000 mJ kezdetben és 60 s után, 10⁻¹⁰ pontossággal egyenlő.",
+            "step": "A forrás adja az L = T − V Lagrange-függvényt, V = ½kz² + ½δθ² + ½εzθ; az energia T + V."
+          }
+        }
+      },
+      "symbols": {
+        "spring_T1": "a gyorsabb sajátrezgés periódusa",
+        "spring_T2": "a lassabb sajátrezgés periódusa",
+        "spring_omega12": "a két sajátrezgés körfrekvenciája",
+        "spring_omega2": "a lassabb sajátrezgés körfrekvenciája",
+        "spring_omega_z": "a fel-le mozgás körfrekvenciája önmagában, négyzetre emelve",
+        "spring_omega_theta": "a forgás körfrekvenciája önmagában, négyzetre emelve",
+        "spring_epsilon": "a nyújtás és a csavarás közti csatolás",
+        "spring_z0": "kitérés az induláskor, lefelé",
+        "spring_theta0": "elfordulás az induláskor",
+        "spring_T_beat": "az idő egyszer a forgásba és vissza",
+        "spring_omega_B": "lebegési frekvencia",
+        "spring_omega_B_measured": "mért lebegési frekvencia",
+        "spring_E": "a súly és a rugó energiája",
+        "spring_z": "kitérés lefelé",
+        "spring_theta": "elfordulás",
+        "spring_k": "rugóállandó nyújtással szemben",
+        "spring_delta": "rugóállandó csavarással szemben",
+        "spring_pull": "mennyire van a súly induláskor lehúzva"
+      }
+    }
+  }
+}

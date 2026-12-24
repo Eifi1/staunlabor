@@ -11,6 +11,7 @@ import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setti
 import type { Angles } from "./differential-motion";
 import { DifferentialComputed, DifferentialModel, DifferentialTrick } from "./differential-sections";
 import { SceneView } from "./differential-views";
+import { CHECKS } from "./checks/differential";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RestartButton, RunPauseButton } from "./play-controls";
@@ -87,6 +88,7 @@ export function DifferentialPage() {
   return (
     <ExhibitFrame
       exhibit="differential"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.differential.at.bend")}</p>

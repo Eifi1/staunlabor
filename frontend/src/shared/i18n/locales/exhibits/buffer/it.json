@@ -1,0 +1,143 @@
+{
+  "experiments": {
+    "buffer": {
+      "at": {
+        "glasses": "Tre bicchieri da un litro ciascuno, tutti alla temperatura del corpo. Nel primo c’è acqua pura. Negli altri due è sciolto bicarbonato, tanto quanto nel sangue. Cattura l’acido, e ne nasce anidride carbonica. Una miscela così si chiama tampone.",
+        "drip": "Fate cadere lo stesso acido in tutti e tre. L’acqua è acida dopo una goccia. Il bicchiere con il coperchio resiste di più, quello con i polmoni più di tutti: lì l’anidride carbonica se ne va, come quando si espira.",
+        "model": "Quanto una cosa è acida lo dice il pH: più è basso, più è acida. Alla temperatura del corpo l’acqua è neutra a 6,81; sotto è acida. Il sangue ha di norma da 7,35 a 7,45. I bicchieri sono calcolati e contengono solo questo tampone; il sangue vero ne ha anche altri."
+      },
+      "view_scene": "Tre bicchieri, ognuno sotto un contagocce: acqua, un tampone con coperchio e lo stesso con polmoni, ciascuno nel colore del suo pH; sotto, il pH dei tre secondo le gocce",
+      "view_trick": "Quanto acido accoglie un litro per unità di pH, secondo il pH: con coperchio una collina a 6,1, con polmoni una curva che sale",
+      "scene": {
+        "water": "Acqua",
+        "lid": "con coperchio",
+        "lungs": "con polmoni"
+      },
+      "chart": {
+        "neutral": "neutro",
+        "axis": "gocce di acido"
+      },
+      "trick": {
+        "axis_acid": "mmol di acido per litro e unità di pH",
+        "blood": "sangue",
+        "lid": "con coperchio",
+        "lungs": "con polmoni",
+        "caption": "Quanto acido accoglie un litro, calcolato per un’intera unità di pH. I punti: il sangue a pH 7,40, senza e con polmoni. Tratteggiato a 6,1: lì il tampone sotto il coperchio è più forte."
+      },
+      "play": {
+        "title": "Goccia per goccia",
+        "hint": "Lasciate cadere l’acido, lo stesso in tutti e tre i bicchieri. Poi cambiate il respiro e guardate quale bicchiere risponde.",
+        "one": "+1 goccia",
+        "sprint": "Dopo lo sprint",
+        "caption": "Ogni segno è una millimole in un litro: bianco il bicarbonato, scuro l’anidride carbonica, un più l’acido libero. Il colore mostra il pH: rosso acido, verde neutro, blu al di sopra.",
+        "drops": "Gocce di acido",
+        "drops_hint": "Ogni goccia porta 0,05 mmol di acido nel litro: 0,05 mL di un acido da 1 mol/L.",
+        "breath": "Anidride carbonica nel sangue",
+        "breath_hint": "La sua pressione, in millimetri di mercurio. Con un respiro tranquillo è circa 40. Respirare in fretta la abbassa, trattenere il respiro la alza. Il coperchio è stato chiuso a 40.",
+        "status": {
+          "start": "Ancora niente acido. L’acqua è neutra, pH {{water}}; i due tamponi stanno a {{lid}}.",
+          "breath": "Ancora niente acido, eppure il bicchiere con i polmoni sta a pH {{lungs}} invece di {{lid}}: lo fa il solo respiro.",
+          "neither": "Gocce: {{n}}. L’acqua è acida, pH {{water}}. I tamponi non ancora: {{lid}} con coperchio, {{lungs}} con polmoni.",
+          "lid": "Gocce: {{n}}. Sotto il coperchio è acido dalla goccia {{lid_drop}}, pH {{lid}}. Con i polmoni il pH è ancora a {{lungs}}; diventerebbe acido alla goccia {{lungs_drop}}.",
+          "both": "Gocce: {{n}}. Ora è acido anche con i polmoni, dalla goccia {{lungs_drop}}: pH {{lungs}}, con coperchio {{lid}}.",
+          "spent": "Gocce: {{n}}. Il bicarbonato è esaurito e tutti e tre sono acidi: acqua {{water}}, con coperchio {{lid}}, con polmoni {{lungs}}."
+        },
+        "acid_tile": "Acido in ogni bicchiere",
+        "bicarbonate_tile": "Bicarbonato rimasto, con polmoni",
+        "dioxide_tile": "Anidride carbonica sotto il coperchio",
+        "hydrogen_tile": "Ioni idrogeno, con polmoni",
+        "lid_tile": "Acido per unità di pH, con coperchio",
+        "lungs_tile": "Acido per unità di pH, con polmoni"
+      },
+      "model": {
+        "intro": "L’acido cede ioni idrogeno, H⁺. Nell’acqua pura restano liberi, e ne bastano pochi per renderla acida. Il bicarbonato, HCO₃⁻, li lega: ne nascono acqua e anidride carbonica, CO₂. Il pH dipende allora solo da quanto c’è dell’uno e dell’altra.",
+        "ph": "Il pH segue il rapporto tra bicarbonato e anidride carbonica disciolta. Dieci volte più bicarbonato lo alza di 1. Quanta anidride carbonica è disciolta lo decide la sua pressione.",
+        "ph_numbers": "Il sangue ha 24 mmol/L di bicarbonato. A 40 mmHg è disciolto 1,2 mmol/L di anidride carbonica. Il rapporto è 20 a 1, il pH 7,40.",
+        "lid": "Con coperchio: ogni millimole di acido toglie un bicarbonato sopra e aggiunge un’anidride carbonica sotto.",
+        "lid_numbers": "Dopo 100 gocce, 5 mmol/L, restano 19 mmol/L di bicarbonato e ci sono già 6,2 mmol/L di anidride carbonica: pH 6,59. Il pH scende sotto il punto neutro con la goccia 59.",
+        "lungs": "Con polmoni: sopra l’acido toglie altrettanto. Sotto non cambia nulla, perché la nuova anidride carbonica viene espirata.",
+        "lungs_numbers": "Dopo 200 gocce questo bicchiere è ancora a 7,17; è neutro solo alla goccia 357. Dopo 480 il bicarbonato è esaurito e il pH precipita. Anche il solo respiro sposta il pH: a 7,70 con metà della pressione, a 7,10 con il doppio.",
+        "capacity": "La capacità tampone dice quanto acido accoglie un litro, calcolato per un’intera unità di pH. Con coperchio è massima dove h è uguale a K, a pH 6,1. Con polmoni conta solo quanto bicarbonato è rimasto.",
+        "capacity_numbers": "A pH 7,40 sono 2,6 mmol/L con coperchio e 55 mmol/L con polmoni. Sotto pH 6,65 il coperchio sarebbe in vantaggio, perché lì con i polmoni restano solo 4 dei 24 mmol/L di bicarbonato.",
+        "sprint": "«Dopo lo sprint» imposta 273 gocce e 31,4 mmHg. La pressione è misurata; l’acido, 13,7 mmol/L, è scelto in modo che risulti il pH misurato di 7,14. Lo stesso acido porta l’acqua a 1,86 e il bicchiere con il coperchio a 5,94. A 40 mmHg, cioè senza il respiro più forte di dopo, con i polmoni sarebbe 7,04. Il lattato nel sangue è salito al massimo a 16,4 mmol/L. Se fosse tutto acido, il modello darebbe 7,01: il corpo sopporta più di questo bicchiere.",
+        "proteins": "Il sangue vero infatti ha altri tamponi, soprattutto l’emoglobina. In un campione di sangue fanno la parte maggiore: lì il sangue intero accoglie da 31 a 38 mmol/L per unità di pH. È il respiro a rendere così forte il bicarbonato. I reni regolano poi il resto, in ore o giorni."
+      },
+      "computed": {
+        "system": "Qui non si calcola a passi di tempo. A ogni numero di gocce corrisponde, per ogni bicchiere, un’equazione per h = [H⁺]. Vale anche quando il bicarbonato è esaurito, dove le formule qui sopra falliscono.",
+        "charges": "Le cariche si bilanciano, tutte nella stessa unità. A sinistra sta ciò che resta del sodio una volta tolto l’acido, e l’H⁺; a destra il bicarbonato e l’OH⁻ dell’acqua. Con coperchio (1) resta uguale la somma di bicarbonato e anidride carbonica, con polmoni (2) resta uguale l’anidride carbonica.",
+        "solved": "Con i polmoni è un’equazione di secondo grado, come nell’acqua, dove manca il bicarbonato. Con il coperchio la soluzione si trova dimezzando 56 volte. Il prodotto ionico dell’acqua a 37 °C, 10⁻¹³·⁶², è letto tra i valori della tabella per 30 e 40 °C.",
+        "left_out": "Sono tralasciati gli altri tamponi del sangue, i reni e il tempo che richiedono il mescolamento e il respiro. Davanti all’acido il corpo respira da sé più forte; qui il respiro lo regolate voi. Sono tralasciati anche l’acqua portata dalle gocce, il 3 % dopo 600, e il carbonato, meno di un centesimo del bicarbonato."
+      },
+      "sweet": {
+        "trick": "Quando una millimole di acido entra nel litro, di 24 mmol di bicarbonato ne restano 23, quasi lo stesso. Ma sotto il coperchio l’anidride carbonica sale da 1,2 a 2,2 mmol. Il pH segue il rapporto tra i due e scende da 7,40 a 7,12. I polmoni espirano la nuova anidride carbonica. Resta a 1,2 mmol, e il pH scende solo a 7,38.",
+        "numbers": "Sotto il coperchio sarebbe un tampone scelto male: è più forte a pH 6,1, e il sangue ne dista 1,3 unità. Con i polmoni, a pH 7,40, accoglie 21 volte più acido.",
+        "body": "Dopo uno sprint il sangue diventa dunque più acido, ma non acido. 13 uomini hanno pedalato a tutta per un minuto; dieci minuti dopo il pH era sceso in media a 7,14. È nettamente meno del solito, ma ancora sopra il neutro. I polmoni hanno aiutato: la pressione dell’anidride carbonica era intanto scesa a 31 mmHg."
+      },
+      "symbols": {
+        "pH": "misura di quanto una cosa è acida: più è basso, più è acida",
+        "B": "bicarbonato; indice 1 con coperchio, 2 con polmoni",
+        "C": "anidride carbonica disciolta",
+        "s": "quanta anidride carbonica si scioglie per pressione, 0,03",
+        "p": "pressione dell’anidride carbonica mantenuta dai polmoni",
+        "p0": "pressione dell’anidride carbonica alla chiusura del coperchio, 40",
+        "c0": "bicarbonato all’inizio, 24",
+        "a": "acido aggiunto",
+        "beta": "capacità tampone, acido per unità di pH; 1 con coperchio, 2 con polmoni",
+        "T": "bicarbonato e anidride carbonica insieme, 25,2",
+        "K": "costante di dissociazione dell’anidride carbonica disciolta, 10⁻⁶·¹",
+        "h": "concentrazione degli ioni idrogeno",
+        "Kw": "prodotto ionico dell’acqua a 37 °C"
+      }
+    },
+    "checks": {
+      "cases": {
+        "buffer": {
+          "blood": {
+            "title": "Sangue a riposo: pH 7,40",
+            "setting": "Niente acido, 40 mmHg di anidride carbonica.",
+            "reads": "Wikipedia: il pH è 6,1 più il logaritmo decimale del rapporto tra bicarbonato e anidride carbonica, di cui si sciolgono 0,03 mmol/L per mmHg. 24 a 1,2 è 20 a 1.",
+            "why": "Verifica che il tampone stia al pH del sangue. La formula tralascia gli ioni dell’acqua, che si notano solo alla quinta cifra decimale."
+          },
+          "lid": {
+            "title": "100 gocce sotto il coperchio: pH 6,59",
+            "setting": "100 gocce, 5 mmol/L di acido; il bicchiere con il coperchio.",
+            "reads": "Wikipedia dà la formula del pH, OpenStax la reazione: il bicarbonato cattura l’acido e nasce anidride carbonica.",
+            "why": "Verifica il bicchiere da cui non esce nulla.",
+            "step": "Ogni millimole di acido trasforma una millimole di bicarbonato in una di anidride carbonica. Da 24 e 1,2 si passa a 19 e 6,2 mmol/L."
+          },
+          "lungs": {
+            "title": "200 gocce con polmoni: pH 7,17",
+            "setting": "200 gocce, 10 mmol/L di acido, 40 mmHg; il bicchiere con i polmoni.",
+            "reads": "Wikipedia dà la formula del pH. OpenStax: espirando, i polmoni regolano quanta anidride carbonica c’è nel sangue.",
+            "why": "Verifica il bicchiere da cui esce l’anidride carbonica. Il doppio dell’acido del caso precedente, e il pH resta più alto.",
+            "step": "Il bicarbonato scende da 24 a 14 mmol/L. L’anidride carbonica resta a 1,2, perché la sua pressione è mantenuta."
+          },
+          "capacity_lid": {
+            "title": "Capacità tampone con coperchio: 2,6 mmol/L",
+            "setting": "Niente acido; il bicchiere con il coperchio a pH 7,40.",
+            "reads": "Wikipedia, secondo Van Slyke: 2,303 per la quantità di tampone per K·h/(K + h)². Con un rapporto di 20 a 1 la frazione è 20/21². Bellelli dà 2,5 per il bicarbonato in un campione di sangue.",
+            "why": "Verifica quanto è debole il tampone senza polmoni. La pagina conta anche gli ioni dell’acqua, circa un millesimo."
+          },
+          "capacity_lungs": {
+            "title": "Capacità tampone con polmoni: 55 mmol/L",
+            "setting": "Niente acido, 40 mmHg; il bicchiere con i polmoni.",
+            "reads": "Wikipedia: la capacità tampone è l’acido per variazione di pH. OpenStax: l’espirazione regola l’anidride carbonica.",
+            "why": "Verifica il fattore 21 che portano i polmoni.",
+            "step": "Se l’anidride carbonica resta uguale, pH = costante + log₁₀(c₀ − a). Derivato rispetto ad a e capovolto dà ln 10 · (c₀ − a), all’inizio 2,303 · 24."
+          },
+          "sprint": {
+            "title": "Dopo uno sprint vero: 74 nmol/L",
+            "setting": "328 gocce, 16,4 mmol/L di acido, 31,4 mmHg; il bicchiere con i polmoni.",
+            "reads": "In 13 uomini, dieci minuti dopo uno sprint di un minuto, Merrells e altri hanno misurato in media pH 7,14, 74 nmol/L di ioni idrogeno e 31,4 mmHg, e al massimo 16,4 mmol/L di lattato.",
+            "why": "Confronta il modello con il corpo. Prendendo tutto il lattato come acido, la pagina calcola 98 invece di 74 nmol/L di ioni idrogeno, un terzo di troppo: le manca l’emoglobina, e non tutto l’acido dev’essere nel sangue. Gli ioni misurati variano di circa un sesto."
+          }
+        }
+      },
+      "symbols": {
+        "buffer_pH": "misura di quanto una cosa è acida",
+        "buffer_beta": "capacità tampone, acido per litro e unità di pH",
+        "buffer_H": "concentrazione degli ioni idrogeno"
+      }
+    }
+  }
+}

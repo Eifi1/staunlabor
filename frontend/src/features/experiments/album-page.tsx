@@ -12,6 +12,7 @@ import { AlbumComputed, AlbumModel, AlbumTrick, type Setting } from "./album-sec
 import { AlbumView, EXPECTED_HUE, FILL_HUE, type Opened } from "./album-views";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/album";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeldAnswer, useHeld, type Held } from "./held";
 import { useRunning } from "./play";
@@ -116,6 +117,7 @@ export function AlbumPage() {
   return (
     <ExhibitFrame
       exhibit="album"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.album.at.album")}</p>

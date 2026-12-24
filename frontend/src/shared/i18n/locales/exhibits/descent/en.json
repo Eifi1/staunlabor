@@ -1,0 +1,192 @@
+{
+  "experiments": {
+    "descent": {
+      "at": {
+        "fog": "Thick fog lies over the land. Where the valley is cannot be seen, only the slope under one’s feet can be felt. So one takes a step downhill, feels again and goes on.",
+        "machine": "Here you choose how long the steps are. Steps too short get there slowly, steps too long not at all. In the third land the height is an error: whoever goes downhill there finds a straight line through fifteen points."
+      },
+      "view_map": "The land from above with contour lines, in fog or clear, the way so far and the next step",
+      "view_height": "The height above the lowest place after each step",
+      "view_data": "Fifteen points of height and mass and the straight line the place on the map stands for",
+      "view_trick": "The same valley in section, walked with short, long and too long steps",
+      "play": {
+        "title": "Feeling the way down",
+        "hint": "Start the walk, or take one step at a time. A press on the map sets a new start.",
+        "land": "Land",
+        "lands": {
+          "valley": "Long valley",
+          "hills": "Two hollows",
+          "line": "Error of a line"
+        },
+        "fog": "Fog",
+        "fog_note": "The way is the same whether you see the land or not.",
+        "one_step": "One step",
+        "step": "Step size η",
+        "step_hint": "The step is this many times as long as the slope is steep. Where it is flat, the step gets short by itself.",
+        "momentum": "Momentum β",
+        "momentum_hint": "This share of the last step carries on into the next, as with a ball that rolls.",
+        "stretch": "Curvature across the valley",
+        "stretch_hint": "Along the valley the curvature is 1. At 1 the valley is a round bowl, at 20 a long trough.",
+        "start_x": "Start, to the right",
+        "start_y": "Start, upwards",
+        "start_hint": "Measured from the middle of the map.",
+        "start_mass": "Start: mass at 1.65 m",
+        "start_mass_hint": "What the line predicts at the start for a height of 1.65 m. At 0 it knows nothing yet.",
+        "start_more": "Start: more per 10 cm",
+        "start_more_hint": "How much more the line predicts at the start for every 10 cm of height.",
+        "caption": "From above: the bluer, the lower. Ring: the start. Dashed: the next step. Cross: the bottom of a hollow, hidden in fog.",
+        "captions": {
+          "valley": "You set how much more strongly the valley is curved across than along.",
+          "hills": "The deep hollow is on the right, the shallow one on the left.",
+          "line": "To the right the mass at 1.65 m, from −16 to 112 kg, upwards the increase per 10 cm, from −34 to 46 kg."
+        },
+        "steps_tile": "Steps",
+        "height_tile": "Height here",
+        "error_tile": "Error here",
+        "slope_tile": "Slope here",
+        "curve_tile": "Strongest curvature at the bottom",
+        "limit_tile": "Too long from η",
+        "best_tile": "Best η without momentum",
+        "deeper": "in the deep hollow",
+        "status": {
+          "start": "At the start the land is {{height}} high and the slope is {{slope}}. The first step leads straight downhill.",
+          "start_line": "At the start the line says {{mass}} kg at 1.65 m and {{more}} kg more per 10 cm. Its error is {{height}} kg².",
+          "walking": "Step {{n}}: height {{height}}, slope {{slope}}.",
+          "walking_line": "Step {{n}}: the line says {{mass}} kg at 1.65 m and {{more}} kg more per 10 cm. Error: {{height}} kg².",
+          "outside": "Step {{n}}: the place lies off the map, at a height of {{height}}.",
+          "valley": "Step {{n}}, at the bottom of the valley: it is level, there is no way further down.",
+          "deep": "Step {{n}}, in the deep hollow: nothing on this map lies lower.",
+          "shallow": "Step {{n}}, in the shallow hollow: it is level, yet elsewhere the land lies lower.",
+          "level": "Step {{n}}, on level ground without being in a hollow: no slope shows the way.",
+          "line": "Step {{n}}: the line fits as well as a straight line can: {{mass}} kg at 1.65 m, {{more}} kg more per 10 cm. Error: {{height}} kg².",
+          "lost": "Step {{n}}, far off the map; the reckoning stops here. The steps are too long.",
+          "restless": "Not at rest even after {{n}} steps; the reckoning stops here."
+        },
+        "across": "across the valley"
+      },
+      "chart": {
+        "height": "To the right the steps, upwards the height above the lowest place, in powers of ten.",
+        "data": "To the right the height in m, upwards the mass in kg. Dots: measured. Thick: the line the place on the map stands for. Thin: how far it misses."
+      },
+      "trick": {
+        "short": "arrives",
+        "long": "swings, arrives",
+        "over": "swings out",
+        "caption": "The same valley in section, nine steps from each ring. Below, step size times curvature: under 2 it goes inwards, over 2 outwards."
+      },
+      "sweet": {
+        "trick": "The trick: there is no need to see the land, the slope under one’s feet is enough. For a machine that learns, the place on the map is a set of numbers and the height is its error. It feels in which direction the error gets smaller, moves all its numbers a little that way and feels again.",
+        "length": "Only the step size has to be right. As every step is as long as the slope is steep, the steps get shorter by themselves towards the bottom. But if the step size is too large, one lands on the opposite slope higher than before, where it is steeper still, and the next step gets longer still.",
+        "hollow": "This does not promise the lowest point. The way ends where it is level, in the shallow hollow too. Of 1066 evenly spread starting points, 637 lead to the deep hollow at a step size of 0.1, and with a momentum of 0.9 it is 728."
+      },
+      "model": {
+        "intro": "The land is a function f: to every place p on the map belongs a height. Whoever stands in the fog knows only the slope at that place, its direction and its steepness. The next step is made from it.",
+        "step": "The new place is the old one, moved downhill by η times the slope. The gradient ∇f points straight uphill, hence the minus. On the map every step is at right angles to the contour line.",
+        "parabola": "How long may a step be? At its bottom, almost every smooth hollow looks like a parabola in section. On a parabola the slope is the curvature times the distance from the bottom, and the question can be answered exactly.",
+        "limit": "Every step multiplies the distance from the bottom by the same number 1 − ηλ. It shrinks only if that lies between −1 and 1. So the step size has to stay below 2/λ. If the number is negative, one changes sides of the valley with every step.",
+        "limit_numbers": "A valley has two curvatures, at the start 1 along and 10 across. The stronger sets the limit, here 0.2: exactly there one swings without end, at 0.21 every swing is 1.1 times as wide as the last. The weaker sets the pace: 160 steps at 0.05, 812 at 0.01. For any start the best is 0.182, because both distances then shrink equally fast: 50 steps. From the page’s own start 0.175 is quicker still, with 43.",
+        "momentum_intro": "In a long trough one gets on quickly across and slowly along. Momentum helps there: part of the last step is kept, as with a rolling ball. What cancels out across adds up along.",
+        "momentum": "v collects the slopes, the old ones weaker by β with every step. With β = 0 the ordinary step remains. Momentum also allows larger step sizes, up to (2 + 2β)/λ.",
+        "momentum_numbers": "In the valley at the start, η = 0.05 takes 71 steps with a momentum of 0.5 instead of 160. With 0.9 it takes 183, because too much momentum goes on swinging for long. With the two hollows, the way from the start on the left rolls through the shallow one into the deep one with 0.9. One cannot rely on that.",
+        "line_intro": "Now the learning. Fifteen heights are known and the mean mass for each, of American women aged 30 to 39. A straight line is to predict the mass from the height. It has two numbers, a and b, and every pair of them is a place on the map.",
+        "error": "The height of the land: for each point, how far the line misses it, squared, and half the mean of that. Squared, too much counts like too little, and large errors weigh more.",
+        "line_numbers": "From 0 kg, that is without knowing anything, the way arrives after 105 steps at η = 0.1 and after only 5 at 0.9: 62.04 kg at 1.65 m and 6.13 kg more per 10 cm. The line then still misses by 0.7 kg in the root mean square; a curved line would fit somewhat better. This line could also be worked out directly. For a neural network there is in general no such formula.",
+        "floor": "The units matter. Here the height counts from 1.65 m and in steps of 10 cm, and the land is almost round: curved 1.2 times as strongly one way as the other. Counted from the floor and in metres it would be 1145 times, an endless trough.",
+        "many": "A neural network learns by the same pattern, except that its land has not two directions but as many as it has weights: about 60 million in AlexNet, which recognised pictures in 2012. The slopes in all directions are worked out by backpropagation, layer by layer from the back to the front. That the way can end in a shallow hollow was long thought a major drawback. Yann LeCun, Yoshua Bengio and Geoffrey Hinton argue that in many practical problems it is not.",
+        "history": "Augustin-Louis Cauchy proposed the method in 1847. He wanted to solve equations, for instance for the orbit of a heavenly body with its six unknowns. He already noted that the step has to be small enough, and meant to write more about it later. That paper does not seem to exist.",
+        "perceptron": "A machine that manages without a slope and learns only from wrong answers is shown by another exhibit:"
+      },
+      "computed": {
+        "system": "No time passes here, steps are counted. After every change the page works out the whole way at once and then shows it step by step. The slopes are known as formulas, here first those of the error.",
+        "slopes": "The slope of the error in the two directions a and b. Every point pulls at the two numbers with its own error r: this is how the line learns from what it gets wrong.",
+        "hills": "The land with the two hollows: a wide, shallow bowl with two bell curves taken out of it. Depth, place and width are made up: 2, (1.8, −0.6) and 0.9 on the right, 0.5, (−1.8, 0.5) and 0.7 on the left.",
+        "curvature": "The strongest and the weakest curvature at a place, from the second derivatives. At the bottom of the deep hollow the strongest comes to 2.56, so the limit is 0.78.",
+        "end": "The way has arrived when the slope and the momentum left are at most 0.001. The reckoning stops after 2000 steps, and also a hundred half map widths from the middle.",
+        "left_out": "Left out is that the step size can be adapted on the way; Cauchy determined it anew at every step. Networks also mostly measure the slope on only part of the examples, which makes the way unsteady. The valley and the hollows are made up and have no unit."
+      },
+      "symbols": {
+        "p": "place after n steps",
+        "n": "number of steps",
+        "eta": "step size",
+        "f": "height of the land, for a machine its error",
+        "grad": "gradient: points straight uphill, as large as the slope",
+        "x": "distance from the bottom after n steps",
+        "lambda": "curvature of the land: how much the slope grows per unit of length",
+        "v": "slopes collected, zero at the start",
+        "beta": "momentum: share kept from step to step",
+        "E": "error of the line",
+        "a": "mass the line predicts at 1.65 m",
+        "b": "mass it predicts more per 10 cm",
+        "ab": "the two numbers of the line",
+        "u": "height above 1.65 m, in steps of 10 cm",
+        "m": "mean mass at this height",
+        "N": "number of points, 15",
+        "r": "error at point i: prediction less measurement",
+        "xy": "place on the map, to the right and upwards",
+        "t": "depth of bell k",
+        "xk": "middle of bell k",
+        "w": "width of bell k",
+        "second": "second derivatives of the height to the right, upwards and mixed"
+      }
+    },
+    "checks": {
+      "cases": {
+        "descent": {
+          "limit": {
+            "title": "The longest step in the valley: 0.2",
+            "setting": "Long valley, curved 10 times as strongly across, step size 0.21, no momentum.",
+            "reads": "Step size times curvature has to stay below 2, or the distance from the bottom grows.",
+            "why": "Checks the limit on the stronger of the two curvatures. Set up, the step is just above it: the way swings out."
+          },
+          "heavy": {
+            "title": "With momentum up to 0.38",
+            "setting": "The same valley, momentum 0.9, step size 0.37.",
+            "reads": "With momentum β, step size times curvature may go up to 2 + 2β.",
+            "why": "Checks that momentum shifts the limit. Without it 0.37 would be far too long; with it the way arrives."
+          },
+          "best": {
+            "title": "The best step: 0.8182 is left",
+            "setting": "The same valley, step size 2/11, no momentum.",
+            "reads": "With the best step the distance from the bottom shrinks to the same share each time, along and across.",
+            "why": "Checks the way as walked, averaged over ten steps. The longer the valley, the closer the share is to 1."
+          },
+          "line": {
+            "title": "The line learnt: 6.1272 kg per 10 cm",
+            "setting": "Error of a line, start at 0 kg, step size 0.9, no momentum.",
+            "reads": "The slope of the line with the smallest error, from the sums over the fifteen points.",
+            "why": "Checks that the way downhill finds the same line as the direct formula. It arrives at 6.1273, because it stops just short of the bottom."
+          },
+          "left": {
+            "title": "The error that is left: 0.2497 kg²",
+            "setting": "Error of a line, start at 0 kg, step size 0.1, no momentum.",
+            "reads": "The source divides the sum of the squared errors by 13 and gets 0.5762. Here it is divided by 30.",
+            "why": "Checks the height of the land at its lowest place. It does not become zero: the points do not lie exactly on a line."
+          },
+          "ten": {
+            "title": "Ten steps along: 2.0956 left",
+            "setting": "Long valley, start 3.5 to the left of the bottom, step size 0.05, no momentum.",
+            "reads": "Along the valley the curvature is 1, so 95 % of every distance is left after a step.",
+            "why": "Checks the way step by step against the finished product. Derived from the source’s factor 1 − ηλ.",
+            "step": "The source gives the factor for each step, 1 − ηλ. With η = 0.05 and λ = 1 it is 0.95; after ten steps 3.5 · 0.95¹⁰ is left."
+          }
+        }
+      },
+      "symbols": {
+        "descent_etamax": "step size from which on the way no longer arrives",
+        "descent_lambda": "strongest curvature of the valley, for the ten steps the one along it",
+        "descent_beta": "momentum: share kept from step to step",
+        "descent_q": "share of the distance left after each step",
+        "descent_kappa": "ratio of the two curvatures, 10",
+        "descent_lambdas": "strongest and weakest curvature",
+        "descent_b": "mass more per metre of height",
+        "descent_h": "height i",
+        "descent_m": "mean mass at this height",
+        "descent_N": "number of points, 15",
+        "descent_E": "error of the line",
+        "descent_s": "scatter about the line in the source",
+        "descent_x": "place along the valley after ten steps and at the start",
+        "descent_eta": "step size"
+      }
+    }
+  }
+}

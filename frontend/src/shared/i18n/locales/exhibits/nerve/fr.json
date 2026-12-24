@@ -1,0 +1,187 @@
+{
+  "experiments": {
+    "nerve": {
+      "at": {
+        "touch": "Un contact au bout du doigt : avant que vous ne le sentiez, le message doit parcourir environ un mètre, par le bras et la moelle épinière jusqu’au cerveau. Il voyage comme une impulsion électrique le long de fibres nerveuses, les longs prolongements de cellules nerveuses isolées. Sa vitesse dépend de la fibre.",
+        "play": "Voici un morceau d’une telle fibre. Stimulez son extrémité d’un bref choc de tension et regardez l’impulsion la parcourir ; une électrode enregistre comment la tension monte et retombe à sa place. Choisissez l’épaisseur de la fibre et si la myéline l’enveloppe, et stimulez une seconde fois peu après la première.",
+        "life": "L’impulsion n’est pas un courant qui traverse la fibre comme un fil : sa paroi ouvre un instant des canaux à sodium et à potassium, et cela la renouvelle de proche en proche. Chaque fibre est ici calculée avec la membrane du calmar que Hodgkin et Huxley ont mesurée en 1952 ; une fibre humaine est plus chaude et a d’autres canaux."
+      },
+      "view_fibre": "La fibre de côté, avec la tension le long de la fibre",
+      "view_trace": "La tension à l’électrode au cours du temps",
+      "view_trick": "La vitesse selon le diamètre, avec et sans myéline",
+      "play": {
+        "title": "Stimuler et laisser courir",
+        "hint": "Laissez courir le temps, ralenti mille fois : sous le seuil la tension retombe, au-dessus c’est toujours la même impulsion qui court. En haut, vous choisissez l’une de trois fibres.",
+        "fibre": "Fibre",
+        "fibres": {
+          "squid": "Calmar",
+          "pain": "Fibre de la douleur",
+          "touch": "Fibre du toucher"
+        },
+        "myelin": "Myéline",
+        "myelin_off": "sans",
+        "myelin_on": "avec",
+        "diameter": "Diamètre",
+        "diameter_hint": "La fibre entière, avec la myéline gaine comprise : sans myéline de 0,2 µm à 1 mm, avec myéline de 1 à 20 µm. Les repères sont la fibre de la douleur et le calmar, avec myéline la fibre du toucher.",
+        "strength": "Stimulus",
+        "strength_hint": "De combien l’extrémité stimulée de la fibre, sa première demi-unité d’espace, est soulevée d’un coup. Le repère est le seuil.",
+        "second": "Second stimulus",
+        "second_off": "aucun",
+        "second_on": "aussi fort",
+        "delay": "Après",
+        "delay_hint": "Combien de temps après le premier vient le second stimulus, aussi fort.",
+        "speeds": {
+          "slow": "4000 fois plus lent",
+          "medium": "1000 fois plus lent",
+          "fast": "250 fois plus lent"
+        },
+        "caption": "La fibre de côté : en haut, la tension le long de la fibre maintenant ; en bas, la fibre, colorée là où elle est excitée ; à gauche l’extrémité stimulée, le point est l’électrode.",
+        "speed_tile": "Vitesse",
+        "path_tile": "Pour 1 m",
+        "threshold_tile": "Seuil",
+        "spike_tile": "Impulsion à l’électrode",
+        "node_tile": "De nœud en nœud",
+        "space_tile": "Unité d’espace ℓ",
+        "length_tile": "Morceau montré",
+        "status": {
+          "start": "Prêt : un stimulus de {{s}} mV ; le seuil est à {{thr}} mV.",
+          "below": "Le stimulus de {{s}} mV reste sous le seuil de {{thr}} mV : la tension retombe, et aucune impulsion ne court.",
+          "running": "{{t}} ms : l’impulsion court vers l’électrode.",
+          "arrived": "Après {{t}} ms, l’impulsion est à l’électrode. Elle court à {{v}} m/s ; un mètre, du doigt au cerveau, elle le parcourt en {{path}} ms.",
+          "second": "Le second stimulus, après {{d}} ms, déclenche une seconde impulsion.",
+          "refractory": "Le second stimulus, après {{d}} ms, vient trop tôt : la fibre se remet encore de la première impulsion, et aucune seconde ne court."
+        }
+      },
+      "fibre": {
+        "axis_mv": "mV au-dessus du repos",
+        "stimulus": "Stimulus",
+        "electrode": "Électrode",
+        "length": "{{mm}} mm de fibre"
+      },
+      "trace": {
+        "caption": "La tension à l’électrode au cours du temps ; les triangles sont les stimuli.",
+        "axis_ms": "ms"
+      },
+      "trick": {
+        "axis_um": "Diamètre en µm",
+        "axis_speed": "m/s",
+        "c_fibres": "Fibres C",
+        "bare": "sans myéline",
+        "sheathed": "avec myéline",
+        "squid": "Calmar, mesuré",
+        "caption": "La vitesse selon le diamètre, les deux axes logarithmiques : sans myéline elle croît comme la racine, avec myéline en proportion. En tirets, les 5,6 m/s par µm que Boyd et Kalu ont mesurés dans des nerfs cutanés du chat ; le cadre, les fibres C ; l’anneau, les 21,2 m/s du calmar ; le point, votre fibre."
+      },
+      "model": {
+        "intro": "La paroi d’une fibre nerveuse est une fine peau qui sépare des charges. Elle porte des canaux à sodium et à potassium qui s’ouvrent et se ferment selon la tension. Hodgkin et Huxley les ont mesurés en 1952 sur l’axone géant du calmar et les ont mis en quatre équations. Ici, u est l’écart de la tension au-dessus de sa valeur de repos.",
+        "membrane": "La paroi agit comme un condensateur C_M, et trois courants la rechargent : par les canaux à sodium, par les canaux à potassium et une petite fuite. Chacun pousse u vers son équilibre E, d’autant plus fort que plus de canaux sont ouverts. Des canaux à sodium, la part m³h est ouverte ; des canaux à potassium, n⁴.",
+        "membrane_numbers": "Hodgkin et Huxley : C_M = 1 µF/cm², ḡ_Na = 120, ḡ_K = 36 et ḡ_l = 0,3 mS/cm², E_Na = 115, E_K = −12 et E_l = 10,613 mV au-dessus du repos. Au repos, m = 0,053, h = 0,596 et n = 0,318, et aucun courant ne passe.",
+        "gates": "Chaque porte m, h et n s’ouvre et se ferme à des taux α et β qui dépendent de u : m s’ouvre vite à l’excitation et laisse entrer le sodium, qui élève u encore ; h se ferme plus lentement et y met fin ; n s’ouvre lentement, laisse sortir le potassium et ramène u. La chaleur accélère tous les taux, d’un facteur trois tous les 10 °C.",
+        "gates_numbers": "Les taux de Hodgkin et Huxley valent à 6,3 °C. La page calcule à 18,5 °C, comme ils ont eux-mêmes calculé l’impulsion qui court : φ = 3,82.",
+        "cable": "Sans myéline, une partie du courant qui entre dans l’impulsion continue à l’intérieur de la fibre vers l’avant et charge la paroi devant elle jusqu’à ce qu’elle se déclenche à son tour. C’est l’équation du câble de Hodgkin et Huxley : la facilité avec laquelle le courant avance dépend du rayon a et de la résistance R₂ de l’intérieur de la fibre.",
+        "cable_numbers": "Si l’on mesure la longueur en unité d’espace ℓ = √(a/(2R₂C_M)·1 ms), l’équation est la même pour toute épaisseur : l’épaisseur ne fait qu’étirer la longueur. Pour la fibre de Hodgkin et Huxley, a = 238 µm et R₂ = 35,4 Ω·cm, ℓ = 5,80 mm ; pour une fibre de 1 µm, 0,266 mm.",
+        "speed": "Ainsi l’impulsion parcourt dans chaque fibre autant d’unités d’espace par milliseconde, et la vitesse croît comme la racine de l’épaisseur : quatre fois plus épaisse, deux fois plus rapide. Le nombre K ne dépend que de la membrane.",
+        "speed_numbers": "La chaîne de la page donne K = 10,30 par ms et 18,61 m/s pour la fibre de Hodgkin et Huxley ; ils ont trouvé 10,47 et calculé 18,8 m/s, et 21,2 m/s ont été mesurés dans cette fibre. Une fibre de 1 µm conduit à 0,853 m/s, aussi vite que les fibres C qui signalent la douleur et la chaleur.",
+        "myelin": "Avec la myéline, la fibre est épaissement enveloppée presque partout, et il n’y a de canaux que dans les étroites lacunes, les nœuds de Ranvier. La page prend la gaine pour un isolant parfait : le courant passe à l’intérieur de nœud en nœud et ne charge que leur petite paroi. Les nœuds sont à environ 100 diamètres de fibre les uns des autres (Ford et ses collègues d’après Rushton), l’axone en mesure 0,6 d’après Rushton, et un nœud a environ 1 µm de large.",
+        "myelin_numbers": "Alors κ = 424 par ms, le même pour toute épaisseur : de nœud en nœud, l’impulsion met toujours 15,1 µs, et dans une fibre deux fois plus épaisse les nœuds sont deux fois plus espacés. Une fibre du toucher de 10 µm conduit à 66,2 m/s, une de 20 µm deux fois plus vite."
+      },
+      "computed": {
+        "system": "La fibre est une chaîne de 100 tronçons, chacun un morceau de membrane avec u, m, h et n ; les extrémités sont fermées. Sans myéline, un tronçon mesure un dixième de l’unité d’espace ; avec myéline, c’est un nœud. En tout, 400 équations différentielles du premier ordre.",
+        "step": "Un pas en deux temps : d’abord les portes bougent comme si u restait immobile ; c’est exact, une exponentielle décroissante. Puis u, par Euler implicite, avec la conductance des nouvelles portes.",
+        "solved": "Par Euler implicite, chaque nouvel u dépend de ses voisins : une équation à trois bandes que la méthode de Thomas résout d’un seul balayage. Cela reste stable quel que soit le couplage des nœuds, avec des pas de 5 µs. Un stimulus soulève d’un coup la première demi-unité d’espace : 5 tronçons ou 10 nœuds. Le navigateur calcule les mêmes pas.",
+        "measure": "La vitesse : quand l’impulsion dépasse la moitié de sa hauteur, 50 mV, au 30e et au 70e tronçon, placé sur une droite entre deux pas.",
+        "threshold": "Le seuil est le stimulus le plus faible après lequel une impulsion atteint le 70e tronçon, coupé en deux onze fois entre 0 et 40 mV : 18,0 mV sans myéline, 18,4 mV avec. Au-dessus vient toujours la même impulsion, juste au-dessus ou à 100 mV. Pour contrôle : avec des tronçons et des pas deux fois plus courts, l’impulsion court à 18,69 m/s, plus près des 18,8 de Hodgkin et Huxley.",
+        "left_out": "Laissé de côté : la petite charge et la fuite de la gaine elle-même ; le bout d’axone sous les bords de la gaine ; la résistance du liquide extérieur ; les pompes qui ramènent les ions en quelques minutes. Et chaque fibre a ici la membrane du calmar à 18,5 °C.",
+        "living": "Là où une fibre vivante est plus que le modèle : un être humain est plus chaud, ses nœuds ont des canaux bien plus denses et différents, et les fibres fines myélinisées sont plus lentes que ne le calcule le modèle : Rushton a trouvé que la myéline ne vaut la peine qu’à partir d’une certaine épaisseur ; dans le modèle, elle vaut toujours la peine. Que la fibre du toucher soit 18 % plus rapide que la mesure de Boyd et Kalu n’est donc pas à corriger, mais ce que donnent ensemble deux hypothèses simplifiées."
+      },
+      "sweet": {
+        "trick": "Sans myéline, l’impulsion doit charger toute la paroi devant elle. Une fibre plus épaisse conduit mieux le courant, mais elle a aussi plus de paroi : la vitesse ne croît que comme la racine du diamètre. Avec la myéline, l’impulsion ne charge que les nœuds. Le saut de l’un au suivant dure autant dans chaque fibre, et dans une fibre plus épaisse ils sont plus espacés : la vitesse croît avec le diamètre lui-même.",
+        "numbers": "À 10 µm, la fibre myélinisée conduit à 66,2 m/s, sans myéline à 2,70 m/s seulement, 24,5 fois plus lentement. Pour un mètre du doigt au cerveau, la fibre du toucher met 15,1 ms, la fibre de la douleur de 1 µm sans myéline 1,17 s. Boyd et Kalu ont mesuré 5,6 m/s par µm dans des nerfs cutanés du chat ; le modèle est 18 % au-dessus."
+      },
+      "symbols": {
+        "u": "tension au-dessus du repos",
+        "C": "capacité de la paroi par surface",
+        "g": "conductances des canaux, tous ouverts, par surface",
+        "E": "équilibres du sodium, du potassium et de la fuite, au-dessus du repos",
+        "gates": "portes, chacune entre 0 et 1 : ouverture du sodium, fermeture du sodium, ouverture du potassium",
+        "t": "temps",
+        "rates": "taux d’ouverture et de fermeture de la porte, à 6,3 °C",
+        "phi": "facteur de température",
+        "T": "température",
+        "a": "rayon de la fibre",
+        "R2": "résistance spécifique de l’intérieur de la fibre",
+        "x": "position le long de la fibre",
+        "I": "courant par les canaux, par surface",
+        "theta": "vitesse de l’impulsion",
+        "K": "nombre de la membrane pour l’impulsion qui court",
+        "d": "diamètre de l’axone",
+        "uk": "tension au nœud k",
+        "kappa": "couplage de deux voisins",
+        "D": "diamètre de la fibre entière, gaine comprise",
+        "L": "distance entre deux nœuds",
+        "w": "largeur d’un nœud",
+        "m_inf": "valeur vers laquelle tend la porte à u fixé",
+        "dt": "pas",
+        "sk": "nombre de voisins : 1 aux extrémités, 2 ailleurs",
+        "G": "somme des conductances après les nouvelles portes",
+        "J": "somme des conductances fois leurs équilibres",
+        "u_new": "tension après le pas",
+        "dx": "longueur d’un tronçon",
+        "t_marks": "instants où l’impulsion passe le 30e et le 70e tronçon"
+      }
+    },
+    "checks": {
+      "cases": {
+        "nerve": {
+          "velocity": {
+            "title": "Leur fibre : 18,61 au lieu de 18,8 m/s",
+            "setting": "La fibre de Hodgkin et Huxley : 476 µm d’épaisseur, sans myéline, un stimulus de 40 mV.",
+            "reads": "Hodgkin et Huxley 1952 : l’impulsion qui court demande K = 10,47 par ms ; d’où θ = √(K·a/(2R₂C_M)). Leur fibre avait a = 238 µm et R₂ = 35,4 Ω·cm, soit 18,8 m/s.",
+            "why": "Vérifie la vitesse que montre la page par rapport à leur calcul : (10470 · 0,0238/(2 · 35,4 · 10⁻⁶))^½ cm/s = 18,76 m/s. Des tronçons d’un dixième de ℓ et des pas de 5 µs font courir l’impulsion un peu moins vite : 0,8 % d’écart. Tolérance : 2 %."
+          },
+          "measured": {
+            "title": "Mesuré : 21,2 m/s",
+            "setting": "La fibre de Hodgkin et Huxley : 476 µm d’épaisseur, sans myéline, un stimulus de 40 mV.",
+            "reads": "Hodgkin et Huxley 1952 : la vitesse trouvée expérimentalement dans cette fibre était de 21,2 m/s.",
+            "why": "Vérifie le modèle par rapport à la mesure : 18,61 contre 21,2 m/s, 12 % trop lent. Leur propre calcul, 18,8 m/s, était 11 % en dessous ; tolérance : 15 %."
+          },
+          "spike": {
+            "title": "Une impulsion de 90,3 mV",
+            "setting": "La fibre de Hodgkin et Huxley : 476 µm d’épaisseur, sans myéline, un stimulus de 40 mV.",
+            "reads": "Hodgkin et Huxley 1952, tableau 4 : l’impulsion qui court, calculée à 18,5 °C, a une hauteur de 90,5 mV.",
+            "why": "Vérifie la hauteur de l’impulsion à l’électrode : 90,29 contre 90,5 mV, 0,2 % d’écart. Les pas de 5 µs écrêtent un peu le sommet ; tolérance : 2 %."
+          },
+          "rise": {
+            "title": "Au plus raide, 421 V/s",
+            "setting": "La fibre de Hodgkin et Huxley : 476 µm d’épaisseur, sans myéline, un stimulus de 40 mV.",
+            "reads": "Hodgkin et Huxley 1952, tableau 4 : l’impulsion qui court, calculée, monte au plus vite à 431 V/s.",
+            "why": "Vérifie la montée la plus raide à l’électrode : 420,7 contre 431 V/s, 2,4 % en dessous. Moyennée sur un pas de 5 µs, la partie la plus raide paraît plus plate ; tolérance : 5 %."
+          },
+          "myelin": {
+            "title": "Fibre du toucher : 66 au lieu de 56 m/s",
+            "setting": "Une fibre du toucher de 10 µm avec myéline, un stimulus de 40 mV.",
+            "reads": "Boyd et Kalu 1979 : dans les nerfs cutanés du chat, le rapport de la vitesse en m/s au diamètre total en µm vaut 5,6 pour les grosses fibres (Aβ). Rushton 1951 : avec myéline, la vitesse croît en proportion de D, l’axone mesure près de 0,6 D. Ford et ses collègues 2015 : L/D d’environ 100. Wikipédia : un nœud de Ranvier mesure environ un micromètre.",
+            "why": "Vérifie la chaîne de nœuds par rapport à la mesure : 66,2 contre 5,6 · 10 = 56 m/s, 18 % trop rapide. Le modèle met la membrane du calmar à 18,5 °C dans les nœuds d’un chat et prend la myéline pour un isolant parfait ; tolérance : un quart."
+          },
+          "pain": {
+            "title": "Fibre de la douleur : 0,85 m/s",
+            "setting": "Une fibre de la douleur de 1 µm sans myéline, un stimulus de 40 mV.",
+            "reads": "Wikipédia en anglais : les fibres C, de 0,2 à 1,5 µm, sans myéline, conduisent à 0,5 à 2,0 m/s. Rushton 1951 : sans myéline, la vitesse croît comme √D.",
+            "why": "Vérifie la fibre de 1 µm par rapport à la plage des fibres C : 0,853 m/s, 32 % sous son milieu de 1,25 m/s. Toute la plage est admise, 60 % autour du milieu."
+          }
+        }
+      },
+      "symbols": {
+        "nerve_theta": "vitesse de l’impulsion",
+        "nerve_K": "nombre de la membrane pour l’impulsion qui court",
+        "nerve_a": "rayon de la fibre",
+        "nerve_R2": "résistance spécifique de l’intérieur de la fibre",
+        "nerve_C": "capacité de la paroi par surface",
+        "nerve_theta_m": "vitesse mesurée dans la fibre",
+        "nerve_umax": "hauteur de l’impulsion au-dessus du repos",
+        "nerve_rise": "montée la plus raide de l’impulsion",
+        "nerve_D": "diamètre de la fibre entière",
+        "nerve_theta_C": "vitesse d’une fibre C"
+      }
+    }
+  }
+}

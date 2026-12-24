@@ -29,7 +29,7 @@ describe("the pole star that will not stay", () => {
   it("draws the scene and the stars' turns, every equation explained, the year 2000 at first", async () => {
     renderWithProviders(<PrecessionPage />);
     const view = await scene();
-    for (const star of Object.values(P.stars)) expect(view).toHaveTextContent(star);
+    for (const star of Object.values<string>(P.stars)) expect(view).toHaveTextContent(star);
     // Two pulls on the bulge.
     expect(view.querySelectorAll("[marker-end]")).toHaveLength(2);
     // Seven rows with bars, four of them twice; Deneb and Kochab never come within 5° and have rings alone.

@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "daylength": {
+      "at": {
+        "clocks": "Les horloges atomiques le montrent : la Terre ne tourne pas tout à fait régulièrement. Pour un tour, compté comme un jour moyen avec sa nuit, elle met tantôt un peu plus, tantôt un peu moins de temps, jusqu'à un millième de seconde environ au fil de l'année. D'un point le plus haut du Soleil au suivant, la durée varie bien davantage, jusqu'à une demi-minute environ. La raison en est une autre : l'orbite de la Terre et son axe incliné. Il ne s'agit pas non plus ici des heures de lumière.",
+        "page": "Ici, vous laissez passer une année et réglez la force des vents. Essayez aussi de couper tout à fait le vent : le sol récupère alors toute la rotation."
+      },
+      "view_scene": "La Terre vue d'au-dessus du pôle Nord, entourée de l'air qui la devance ; à côté, deux barres de même longueur : la rotation que l'air a en plus et le sol en moins",
+      "view_chart": "De combien le jour est plus long ou plus court au fil de l'année",
+      "view_causes": "Ce qui change le jour, d'un centième à mille microsecondes",
+      "play": {
+        "title": "Une année de vent",
+        "hint": "Laissez passer l'année et regardez les deux barres : ce que l'air reçoit manque au sol. Puis renforcez le vent ou coupez-le.",
+        "calm": "Sans vent",
+        "nino": "El Niño 2016",
+        "strength": "Force de tous les vents",
+        "strength_hint": "En pour cent d'une année ordinaire. 0 % veut dire que l'air tourne partout exactement avec le sol. Sont marqués 100 % et 132 %, autant que pendant El Niño de janvier 2016.",
+        "day": "Jour de l'année",
+        "day_hint": "1 est le 1er janvier, 365 le 31 décembre. Est marqué le 7 août, jour le plus court d'une année ordinaire.",
+        "caption": "Vu d'au-dessus du pôle Nord. La vitesse de rotation n'est qu'évoquée, et l'avance de l'air (orange) est très exagérée. Le point rouge est un lieu au sol. À droite, la rotation que l'air a en plus et le sol en moins, en 10²⁶ kg·m²/s.",
+        "wind_tile": "Le vent, en un seul nombre",
+        "wind_note": "d'ouest en est, à l'équateur",
+        "longer_tile": "Jour par rapport à la moyenne",
+        "calm_tile": "Jour par rapport au calme",
+        "clock_tile": "La Terre retarde de",
+        "clock_note": "depuis le 1er janvier ; négatif : elle avance",
+        "status": {
+          "longer": "{{date}} : le jour dure {{ms}} ms de plus que la moyenne d'une année ordinaire. Après un tour, un lieu à l'équateur a {{cm}} cm de retard.",
+          "shorter": "{{date}} : le jour dure {{ms}} ms de moins que la moyenne d'une année ordinaire. Après un tour, un lieu à l'équateur a {{cm}} cm d'avance.",
+          "same": "{{date}} : le jour est aussi long que la moyenne d'une année ordinaire.",
+          "calm": "Pas de vent sur toute la Terre : l'air tourne avec le sol, qui a reçu sa rotation. Le jour dure {{ms}} ms de moins que la moyenne d'une année ordinaire."
+        }
+      },
+      "scene": {
+        "air": "Air : {{value}}",
+        "ground": "Sol : {{value}}",
+        "rest": "l'air tourne avec le sol",
+        "over_mean": "Jour : {{ms}} ms par rapport à la moyenne",
+        "over_calm": "{{ms}} ms par rapport au calme"
+      },
+      "chart": {
+        "axis": "ms, par rapport à la moyenne d'une année ordinaire",
+        "caption": "La durée du jour au fil de l'année, en millisecondes de plus ou de moins que la moyenne d'une année ordinaire. En tirets, l'année ordinaire, dès que vous changez le vent ; le point rouge est le jour choisi. Une année donnée se déroule autrement."
+      },
+      "sweet": {
+        "trick": "L'astuce : la rotation ne disparaît pas, elle change seulement de propriétaire. Pour filer plus vite vers l'est, l'air doit prendre appui sur le sol et les montagnes, et le sol en est un peu ralenti. L'air est léger, mais il court. C'est pourquoi il change le jour bien plus qu'un séisme ou un lac de barrage, où beaucoup de masse ne se déplace que peu.",
+        "numbers": "En chiffres : du 7 août au 24 novembre, le jour d'une année ordinaire s'allonge de 0,98 ms, surtout parce que le courant-jet de l'hémisphère Nord est bien plus fort en hiver qu'en été. El Niño de janvier 2016 a ajouté 0,81 ms. Le lac plein des Trois-Gorges compte plus de dix mille fois moins."
+      },
+      "trick": {
+        "season": "D'août à novembre, surtout le vent : {{value}} µs",
+        "nino": "El Niño, janvier 2016 : {{value}} µs",
+        "tides": "Frein des marées, en un an : {{value}} µs",
+        "melt": "Fonte des glaces, en un an : {{value}} µs",
+        "quake": "Séisme de Sumatra, 2004 : {{value}} µs",
+        "dam": "Lac des Trois-Gorges, plein : {{value}} µs",
+        "caption": "De combien le jour s'allonge (+) ou se raccourcit (−), en microsecondes, millionièmes de seconde. Chaque trait de l'axe vaut dix fois le précédent. En orange, ce qui vient surtout du vent. Le premier nombre est calculé ici d'après des durées du jour mesurées, les autres viennent de leurs sources ; ceux du séisme et du barrage sont calculés, non mesurés."
+      },
+      "model": {
+        "intro": "L'air et le sol tournent ensemble autour de l'axe de la Terre et partagent un moment cinétique, c'est-à-dire une réserve de rotation. En quelques semaines ou mois, presque rien n'y entre du dehors. Si l'air devance le sol, cette part manque au sol.",
+        "store": "Le moment cinétique que l'air a de plus que s'il allait avec le sol, le sol l'a en moins : ensemble, cela fait zéro.",
+        "wind": "Tous les vents écrits comme un seul : l'air comme une coquille mince qui tourne tout entière plus vite que le sol, de u à l'équateur.",
+        "wind_numbers": "Dans la moyenne d'une année ordinaire, cela fait 6,4 m/s, début août 4,7 et fin novembre 7,4. Ce vent se calcule, il ne se sent pas : en altitude, dans le courant-jet, l'air est bien plus rapide, et au sol des tropiques il souffle même de l'est, comme alizé.",
+        "day": "Si le sol tourne plus lentement, le jour s'allonge dans la même proportion.",
+        "day_numbers": "1 m/s de plus allonge le jour de 0,37 ms, tout le vent moyen de 2,36 ms. C'est un 37-millionième du jour. C'est si peu parce que l'air ne pèse qu'un millionième environ de la Terre.",
+        "mass": "Une masse déplacée change aussi le jour, comme une patineuse qui ramène les bras : si la masse se rapproche de l'axe, le jour raccourcit. D'après le calcul de la NASA, le séisme de Sumatra de 2004 l'a raccourci de 2,68 millionièmes de seconde, trop peu pour être mesuré.",
+        "leap": "Les petites choses s'additionnent : une milliseconde par jour fait une seconde après 1000 jours. Comme le jour dure depuis des décennies le plus souvent un peu plus de 86 400 secondes, et pas seulement à cause du vent, 27 secondes intercalaires ont été ajoutées depuis 1972. En octobre 2026, la Conférence générale des poids et mesures a décidé qu'à partir du 20 mai 2027 les horloges et la Terre peuvent s'écarter jusqu'à une heure.",
+        "moon": "Sur des décennies, on pense que c'est le noyau de la Terre qui change le jour de quelques millisecondes, et sur des siècles la Lune le freine :"
+      },
+      "computed": {
+        "system": "Aucune équation différentielle ne se déroule ici : le jour et la force du vent donnent directement la durée du jour, d'où suivent le vent et le moment cinétique.",
+        "season": "De tant de millisecondes le jour est plus long que sans vent : la moyenne, une onde qui revient chaque année et une autre chaque demi-année, le tout multiplié par la force des vents.",
+        "clock": "Voilà le retard de la Terre depuis le 1er janvier : jour après jour, la somme de ce que le jour a de plus que la moyenne. Cette somme se calcule à la main. Dans une année ordinaire, elle oscille de 49 millisecondes, et la Terre a le plus de retard le 5 juin. Une année sans vent lui donnerait 0,86 seconde d'avance.",
+        "backwards": "D'où viennent les nombres : la moyenne du moment cinétique a été tirée par Rosen et Salstein de données météorologiques de 1976 à 1980. Les deux ondes sont la durée mesurée du jour elle-même. La semestrielle contient aussi une marée d'environ 0,17 ms ; cette page attribue tout au vent. Le vent au fil de l'année est donc ici calculé à rebours à partir du jour, et non l'inverse. Que les deux concordent a été mesuré indépendamment.",
+        "left_out": "Sont laissés de côté le noyau de la Terre, qui ne suit guère des changements si rapides, les courants marins, les ondes de marée de deux et quatre semaines et le poids changeant de l'air et de l'eau. Le temps qu'il fait telle ou telle semaine manque aussi. Certaines années, le jour peut varier jusqu'à 2 ms. Ce n'est pas une prévision."
+      },
+      "symbols": {
+        "I": "moment d'inertie de la croûte et du manteau terrestres, 7,04 · 10³⁷ kg·m²",
+        "domega": "variation de la vitesse de rotation du sol",
+        "M": "moment cinétique de l'air par rapport au sol",
+        "m": "masse de l'air, 5,148 · 10¹⁸ kg",
+        "a": "rayon de la Terre, 6371 km",
+        "u": "le vent unique qui représente tous les autres, à l'équateur d'ouest en est",
+        "dT": "variation de la durée du jour",
+        "T": "durée du jour, 86 400 s",
+        "omega": "vitesse de rotation de la Terre",
+        "dI": "variation du moment d'inertie par la masse déplacée",
+        "dTd": "de combien le jour d est plus long que sans vent",
+        "s": "force des vents, 1 dans une année ordinaire",
+        "d": "jour de l'année, 1 le 1er janvier",
+        "U": "retard de la Terre depuis le 1er janvier"
+      }
+    },
+    "checks": {
+      "cases": {
+        "daylength": {
+          "mean": {
+            "title": "Tout le vent d'une année : 2,35 ms",
+            "setting": "Une année ordinaire, vent à 100 %.",
+            "reads": "Si le moment cinétique moyen de l'air passait tout entier au sol, la durée du jour changerait de 1,68 · 10⁻²⁹ seconde fois 1,4 · 10²⁶.",
+            "why": "Vérifie la réserve que l'air et le sol partagent. À la main, 2,352 ms, que la source écrit 2,3 ; la page donne 2,356, car la source arrondit son facteur à trois chiffres."
+          },
+          "wind": {
+            "title": "2,7 m/s par milliseconde",
+            "setting": "3 février, vent à 100 %.",
+            "reads": "Si tout l'air tourne comme une coquille rigide, 2,7 m/s à l'équateur correspondent à chaque milliseconde.",
+            "why": "Vérifie comment le moment cinétique devient un vent. La page donne 2,72."
+          },
+          "august": {
+            "title": "Le jour le plus court : 0,63 ms de moins",
+            "setting": "7 août, vent à 100 %.",
+            "reads": "L'onde annuelle est la plus haute le 3 février, la semestrielle le 8 mai.",
+            "why": "Vérifie que les deux ondes sont bien placées dans le calendrier. Le 7 août, toutes deux sont presque au plus bas.",
+            "step": "Le 7 août tombe 185 jours après le 3 février et 91 après le 8 mai. Mis dans les deux ondes et additionné, cela donne −0,63 ms."
+          },
+          "calm": {
+            "title": "Une année sans vent : 0,86 s d'avance",
+            "setting": "31 décembre, sans vent depuis le 1er janvier.",
+            "reads": "Sans vent, chaque jour est plus court de toute la moyenne.",
+            "why": "Vérifie l'horloge qui additionne jour après jour. À la main 856 ms, sur la page 858.",
+            "step": "Du 1er janvier au 31 décembre passent 364 jours. Chacun est plus court de 1,68 · 10⁻²⁹ · 1,4 · 10²⁶ seconde, en tout 856 ms."
+          },
+          "ground": {
+            "title": "Un jour sans vent : 1,09 m plus loin",
+            "setting": "1er janvier, sans vent.",
+            "reads": "À l'équateur, le sol se déplace à 465,2 m/s.",
+            "why": "Vérifie l'avance d'un lieu après un tour. À la main 1,094 m, sur la page 1,096.",
+            "step": "Pendant les 2,352 ms dont le jour est plus court, l'équateur parcourt 1,094 m à 465,2 m/s."
+          },
+          "clock": {
+            "title": "De combien l'horloge de la Terre oscille en un an",
+            "setting": "5 juin, vent à 100 % : quand la Terre a le plus de retard.",
+            "reads": "Une formule de l'U.S. Naval Observatory décrit comment l'horloge de la Terre avance et retarde avec les saisons : 59,5 ms d'un extrême à l'autre.",
+            "why": "Vérifie la somme sur l'année à l'aide d'une autre description. La page donne 48,8 ms, soit 18 % de moins : les deux ne reposent pas sur les mêmes mesures."
+          }
+        }
+      },
+      "symbols": {
+        "daylength_dT": "variation de la durée du jour",
+        "daylength_T": "durée du jour",
+        "daylength_M": "moment cinétique moyen de l'air par rapport au sol",
+        "daylength_I": "moment d'inertie de la croûte et du manteau",
+        "daylength_omega": "vitesse de rotation de la Terre",
+        "daylength_k": "vent par milliseconde",
+        "daylength_u": "vent à l'équateur, un seul pour tous",
+        "daylength_dTa": "jour par rapport à la moyenne de l'année",
+        "daylength_U": "retard de la Terre",
+        "daylength_n": "jours passés, 364",
+        "daylength_b": "retard du sol à l'équateur après un tour",
+        "daylength_v": "vitesse du sol à l'équateur",
+        "daylength_S": "oscillation de l'horloge de la Terre sur l'année",
+        "daylength_alpha": "part de l'année sous forme d'angle"
+      }
+    }
+  }
+}

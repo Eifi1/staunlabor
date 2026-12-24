@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "worldmap": {
+      "at": {
+        "wall": "Vor Ihnen hängt eine Weltkarte. Oben links liegt Grönland, und es sieht so gross aus wie Afrika. Beide sind richtig abgezeichnet, die Küsten stimmen. Trotzdem ist etwas faul: Afrika ist in Wahrheit 14-mal so gross.",
+        "you": "Nehmen Sie Grönland in die Hand und schieben Sie es über die Karte. Es bleibt immer dasselbe Stück Land, nur die Karte macht etwas anderes daraus. Dann wechseln Sie die Karte. Sie haben drei zur Wahl, und jede macht einen anderen Fehler."
+      },
+      "view_map": "Eine Weltkarte mit den Küsten der Erde, darauf ein farbiges Stück Land, das sich verschieben lässt, und gestrichelt sein wahrer Ort",
+      "view_trick": "Links eine Kugel mit einem Dreieck, das drei rechte Winkel hat, rechts ein flaches Dreieck mit gleich langen Seiten und dreimal 60 Grad",
+      "scene": {
+        "zurich": "Zürich",
+        "los_angeles": "Los Angeles",
+        "ball": "Auf der Kugel: {{sum}}",
+        "flat": "Flach: {{sum}}"
+      },
+      "play": {
+        "title": "Ein Land verschieben",
+        "hint": "Das farbige Stück lässt sich ziehen. Auf der Erdkugel bleibt es dabei genau gleich, nur sein Bild auf der Karte ändert sich. Alle drei Karten gehören zur gleich grossen Erdkugel.",
+        "map": "Karte",
+        "maps": {
+          "mercator": "Mercator",
+          "equal_earth": "Equal Earth",
+          "winkel": "Winkel"
+        },
+        "piece": "Stück Land",
+        "pieces": {
+          "greenland": "Grönland",
+          "africa": "Afrika",
+          "south_america": "Südamerika",
+          "australia": "Australien"
+        },
+        "show": "Dazu zeigen",
+        "shows": {
+          "none": "Nichts",
+          "circles": "Kreise",
+          "flight": "Flug"
+        },
+        "equator": "Zum Äquator",
+        "home": "Zurück",
+        "captions": {
+          "none": "Gestrichelt: wo das Stück wirklich liegt. Mercators Karte ist bei 84° Nord und 60° Süd abgeschnitten.",
+          "circles": "Auf der Kugel sind alle diese Flecken gleich grosse Kreise mit 500 km Radius. Die Karte macht verschieden grosse Kreise oder Ellipsen daraus.",
+          "flight": "Farbig der kürzeste Weg von Zürich nach Los Angeles, gestrichelt der Weg mit immer gleichem Kompasskurs."
+        },
+        "lat": "Breite der Mitte",
+        "lat_hint": "Wie weit nördlich (plus) oder südlich (minus) vom Äquator die Mitte des Stücks liegt. Es geht so weit, wie das ganze Stück auf Mercators Karte Platz hat.",
+        "lon": "Länge der Mitte",
+        "lon_hint": "Wie weit östlich (plus) oder westlich (minus) von Greenwich die Mitte liegt. Auf Mercators Karte ändert das weder Grösse noch Form.",
+        "million_km2": "Mio. km²",
+        "true_area": "Wahre Fläche",
+        "drawn_area": "Gezeichnete Fläche",
+        "growth": "Gezeichnet durch wahr",
+        "stretch": "Verzerrung in der Mitte",
+        "africa_drawn": "Mal in Afrika, auf dieser Karte",
+        "africa_true": "Mal in Afrika, in Wahrheit",
+        "status": {
+          "size": "{{piece}}: hier {{times}}-mal so gross gezeichnet wie in Wahrheit.",
+          "size_true": "{{piece}}: hier in der richtigen Grösse gezeichnet.",
+          "shape_true": "In seiner Mitte stimmt die Form.",
+          "shape": "In seiner Mitte zieht die Karte in die eine Richtung {{times}}-mal so stark wie quer dazu.",
+          "fits": "In das Afrika dieser Karte passt es {{here}}-mal, in Wahrheit {{real}}-mal.",
+          "flight": "Der kürzeste Flug ist {{great}} km lang, der mit festem Kompasskurs {{rhumb}} km."
+        }
+      },
+      "sweet": {
+        "trick": "Gehen Sie in Gedanken vom Nordpol geradeaus zum Äquator. Biegen Sie dort im rechten Winkel ab, gehen Sie ein Viertel um die Erde, und biegen Sie wieder im rechten Winkel ab, zurück zum Pol. Alle drei Strecken sind gleich lang, rund 10 000 km, und alle drei Ecken sind rechte Winkel. Zusammen macht das 270°. Auf einem Blatt geben drei gleich lange Strecken aber immer dreimal 60°. Eine Karte, auf der alle Längen stimmen, müsste also 60° und 90° zugleich zeigen. Das kann sie nicht.",
+        "caption": "Links das Dreieck auf der Kugel mit drei rechten Winkeln, rechts das einzige flache Dreieck mit drei gleich langen Seiten dieser Länge.",
+        "why": "Das ist kein Fehler der Zeichner. Carl Friedrich Gauss hat bewiesen, dass sich eine gekrümmte Fläche wie die Kugel nicht flach machen lässt, ohne sie irgendwo zu dehnen. Jede Karte muss darum wählen. Mercators Karte hält die Winkel richtig und bläst dafür die Flächen auf. Die Karte Equal Earth hält die Flächen richtig und verzieht die Formen. Winkels Karte macht von beidem etwas falsch und nichts ganz schlimm. Alles zugleich stimmt nur auf dem Globus."
+      },
+      "model": {
+        "intro": "Eine Weltkarte ist eine Vorschrift: Sie gibt jedem Ort der Kugel einen Platz auf dem Blatt. Mercators Vorschrift stellt alle Meridiane senkrecht und gleich weit auseinander. Auf der Kugel laufen sie aber am Pol zusammen. Im Norden werden die Länder dadurch in die Breite gezogen. Damit die Formen trotzdem stimmen, zieht Mercator sie gleich stark in die Höhe.",
+        "mercator": "So liest man Mercators Karte: Nach rechts zählt die geografische Länge, nach oben eine Höhe, die gegen den Pol immer schneller wächst. Am Pol selbst wird sie unendlich, darum ist jede solche Karte irgendwo abgeschnitten.",
+        "scale": "So stark vergrössert Mercators Karte an einem Ort: die Längen mit k, in jede Richtung gleich, die Flächen also mit k mal k. Es kommt nur auf die Breite an.",
+        "scale_numbers": "Auf 60° Nord sind die Längen verdoppelt und die Flächen vervierfacht. Grönland liegt noch weiter oben und kommt 16.6-mal zu gross heraus. Afrika liegt am Äquator und wird nur 1.1-mal zu gross. So wird aus 14 zu 1 beinahe ein Unentschieden, Grönland ist auf der Karte sogar etwas grösser. Schiebt man es an den Äquator, ist es nur noch 1 % zu gross.",
+        "equal": "Diese Bedingung hält jede Fläche richtig, wenn die Breitenkreise auf der Karte waagrecht liegen: Was die Karte in die eine Richtung dehnt, muss sie in die andere stauchen. Mercators Karte verletzt sie, die Karte Equal Earth erfüllt sie überall.",
+        "equal_numbers": "Dafür zahlt sie mit der Form. Am Äquator zieht sie alles 1.35-mal so stark in die Höhe wie in die Breite, und mitten in Grönland dehnt sie in die eine Richtung 3.8-mal so stark wie quer dazu. Nur auf dem mittleren Meridian bei 40.4° stimmt beides.",
+        "winkel": "Oswald Winkel suchte einen Mittelweg und nahm das Mittel aus zwei anderen Karten. Er wollte die Fehler bei Flächen, Richtungen und Abständen klein halten. Grönland ist auf seiner Karte 1.9-mal so gross wie in Wahrheit, Afrika nur 0.85-mal. Es passt dort also 6.3-mal hinein.",
+        "flight": "Auch Wege verbiegt die Karte. Wer von Zürich nach Los Angeles fliegt, sieht auf dem Bildschirm einen grossen Bogen nach Norden. Auf der Kugel ist genau dieser Bogen der kürzeste Weg.",
+        "great": "So lang ist der kürzeste Weg zwischen zwei Orten auf der Kugel. Er liegt auf dem Kreis um den Erdmittelpunkt, der durch beide geht.",
+        "rhumb": "So lang ist der Weg, auf dem die Kompassnadel immer gleich steht. Auf Mercators Karte ist er eine gerade Linie, ihre Richtung gibt den Kurs.",
+        "flight_numbers": "Der kürzeste Weg ist 9534 km lang und führt bis 63° Nord, über den Süden Grönlands. Die gerade Linie auf Mercators Karte ist 10 746 km lang, also 1212 km mehr.",
+        "which": "Welche Karte ist nun die beste? Das hängt von der Frage ab. Zum Steuern nach dem Kompass ist Mercators Karte gemacht, zum Vergleichen von Flächen taugt sie nicht. Für kleine Gebiete ist der Fehler winzig: Auch die Schweizer Landeskarte ist winkeltreu wie Mercators, ihr Zylinder liegt aber schief und geht von Bern aus statt vom Äquator."
+      },
+      "computed": {
+        "land": "Die Küsten stammen aus den gemeinfreien Daten von Natural Earth, stark ausgedünnt. Jedes Stück merkt sich seine Küste von der Mitte aus: wie weit jeder Punkt weg ist und in welcher Richtung von Norden.",
+        "moved": "Liegt die Mitte an einem neuen Ort, wird jeder Punkt gleich weit und in gleicher Richtung von dort wieder abgetragen. Das ist die neue Breite, die Länge folgt ebenso. Auf der Kugel bleibt das Stück damit starr.",
+        "ellipse": "Was die Karte mit einem kleinen Kreis macht, steht in ihren vier Steigungen. Der Kreis wird zu einer Ellipse, deren Halbachsen die grösste und die kleinste Dehnung sind. Ihr Produkt sagt, wievielmal grösser die Fläche wird. Man nennt sie nach Nicolas Auguste Tissot.",
+        "area": "Die gezeichnete Fläche misst die Seite aus den gezeichneten Punkten, mit dem Massstab der Erdkugel, zu der die Karte gehört. Die wahre Fläche rechnet sie auf der Kugel aus Dreiecken zwischen der Mitte und der Küste zusammen.",
+        "left_out": "Die Erde ist hier eine Kugel von 6371 km Radius, ihre Abplattung fehlt. Die Küsten sind grob, viele kleine Inseln fehlen. Darum passt Grönland hier 13.9-mal in Afrika, nach den üblichen Flächenangaben sind es 14.0. Wind und Luftstrassen kennt der Flug nicht."
+      },
+      "symbols": {
+        "xy": "Platz auf dem Blatt, nach rechts und nach oben, in Radien der Erdkugel, zu der die Karte gehört",
+        "lam": "geografische Länge",
+        "phi": "geografische Breite",
+        "k": "Vergrösserung der Längen",
+        "s": "Vergrösserung der Flächen",
+        "d": "Länge des kürzesten Wegs",
+        "c": "Winkel zwischen den beiden Orten, vom Erdmittelpunkt aus gesehen",
+        "phi12": "Breiten von Zürich und Los Angeles",
+        "lam12": "Längen von Zürich und Los Angeles",
+        "R": "Radius der Erde, 6371 km",
+        "l": "Länge des Wegs mit festem Kurs",
+        "beta": "Kurs, der Winkel gegen Norden",
+        "y12": "Höhen der beiden Orte auf Mercators Karte",
+        "phi_new": "neue Breite eines Küstenpunkts",
+        "phi0": "Breite der Mitte des Stücks",
+        "delta": "Abstand des Punkts von der Mitte, als Winkel vom Erdmittelpunkt aus",
+        "alpha": "Richtung des Punkts von der Mitte aus, gegen Norden gemessen",
+        "M": "Dehnung der Karte an diesem Ort, nach Osten und nach Norden",
+        "ab": "grösste und kleinste Dehnung, die Halbachsen der Ellipse"
+      }
+    },
+    "checks": {
+      "cases": {
+        "worldmap": {
+          "scale": {
+            "title": "Der Massstab bei 35°",
+            "setting": "Mercators Karte, die Mitte Grönlands auf 35° Nord.",
+            "reads": "1 / cos 35° = 1 / 0.8191520 = 1.2207746.",
+            "why": "Prüft, wie stark Mercators Karte die Längen vergrössert, am durchgerechneten Beispiel aus Snyders Handbuch."
+          },
+          "area": {
+            "title": "Grönlands Mitte, 11.7-mal zu gross",
+            "setting": "Mercators Karte, Grönland an seinem Ort, die Mitte auf 73° Nord.",
+            "reads": "1 / cos² 73° = 1 / 0.2924² = 11.70.",
+            "why": "Prüft die Vergrösserung der Fläche an einem Ort. Ganz Grönland kommt auf 16.6, weil der Norden der Insel noch viel stärker wächst als ihre Mitte."
+          },
+          "africa": {
+            "title": "Vierzehnmal Grönland",
+            "setting": "Die Karte Equal Earth, Grönland an seinem Ort.",
+            "reads": "30 370 000 km² / 2 166 086 km² = 14.02. Die Seite hat 13.9.",
+            "why": "Prüft die Küsten und die Fläche auf der Kugel gegen die üblichen Flächenangaben. 2 % sind erlaubt, weil die Küsten grob sind und kleine Inseln fehlen."
+          },
+          "stretch": {
+            "title": "Der Preis der richtigen Fläche",
+            "setting": "Die Karte Equal Earth, die Mitte Grönlands auf dem Äquator bei 0° Länge.",
+            "reads": "a / b = 1.161 / 0.862 = 1.347, gerundet 1.35.",
+            "why": "Prüft die Verzerrung der flächentreuen Karte an der Stelle, für die die Quelle sie nennt."
+          },
+          "great": {
+            "title": "Der kürzeste Weg nach Los Angeles",
+            "setting": "Winkels Karte mit dem Flug.",
+            "reads": "cos c = 0.0742, c = 85.74°; 6371 km · 85.74° · π / 180° = 9534 km.",
+            "why": "Prüft den kürzesten Weg mit einer zweiten Formel, dem Kosinussatz auf der Kugel."
+          },
+          "rhumb": {
+            "title": "Immer derselbe Kurs",
+            "setting": "Mercators Karte mit dem Flug.",
+            "reads": "13.52° nach Süden, der Kurs 81.96° neben Süden: 6371 km · 13.52° · π / 180° / cos 81.96° = 10 746 km.",
+            "why": "Prüft den Weg, der auf Mercators Karte gerade ist. Gerechnet wird mit ungerundeten Winkeln."
+          }
+        }
+      },
+      "symbols": {
+        "worldmap_k": "Vergrösserung der Längen",
+        "worldmap_phi": "geografische Breite",
+        "worldmap_s": "Vergrösserung der Flächen",
+        "worldmap_d": "Länge des kürzesten Wegs",
+        "worldmap_c": "Winkel zwischen den beiden Orten, vom Erdmittelpunkt aus gesehen",
+        "worldmap_phi12": "Breiten von Zürich und Los Angeles",
+        "worldmap_R": "Radius der Erde, 6371 km",
+        "worldmap_l": "Länge des Wegs mit festem Kurs",
+        "worldmap_a": "grösste Dehnung",
+        "worldmap_b": "kleinste Dehnung",
+        "worldmap_v": "Verzerrung, die grösste durch die kleinste Dehnung",
+        "worldmap_n": "wie oft Grönland in Afrika passt",
+        "worldmap_AA": "Fläche Afrikas",
+        "worldmap_AG": "Fläche Grönlands",
+        "worldmap_dlam": "Unterschied der beiden Längen",
+        "worldmap_dphi": "Unterschied der beiden Breiten",
+        "worldmap_beta": "Winkel des Kurses gegen Nord oder Süd"
+      }
+    }
+  }
+}

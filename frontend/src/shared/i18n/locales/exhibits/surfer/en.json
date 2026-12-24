@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "surfer": {
+      "at": {
+        "web": "Eleven web pages, A to K, and links between them. On one of them a surfer begins. They read nothing: they throw dice to choose the link to follow. Now and then they get bored and jump to any page at all.",
+        "count": "What is counted is where they land. Each ring shows what part of their time they spend on that page in the long run, the filling how it has been so far. This share is the page's weight, its PageRank.",
+        "play": "You can put in links and take them out, let the surfer never jump or always, and help the last page to the front with a link farm. The method is the one of 1998; a search engine today looks at much more."
+      },
+      "view_web": "The web: pages as rings as large as their share, links as arrows, the surfer on them",
+      "view_shares": "The pages' shares as bars, reckoned and counted so far",
+      "view_near": "How wrong the shares still are, over the surfer's clicks and over the rounds of reckoning",
+      "view_votes": "Links to each page and its share, the most important page on top",
+      "view_boredom": "The pages' shares over the probability of following a link",
+      "page_label": "Page {{page}}, share {{share}} %",
+      "farm_page_label": "Farm page {{page}}, share {{share}} %",
+      "play": {
+        "title": "Through the web at random",
+        "hint": "Let the surfer run. Or press two pages one after the other: the link from the first to the second is put in or taken out.",
+        "step": "One click on",
+        "again": "New throws",
+        "network": "Web",
+        "networks": {
+          "eleven": "Eleven pages",
+          "three": "Three pages",
+          "ring": "Six in a ring"
+        },
+        "speed": "Clicks per second",
+        "speeds": {
+          "2": "2",
+          "50": "50",
+          "5000": "5000"
+        },
+        "caption_web": "A ring's area is the page's share, its filling the run so far. The thicker a link, the more it carries.",
+        "caption_shares": "Outline: the share in the long run, reckoned. Filled: how often the surfer has been there so far.",
+        "caption_near": "How much of the shares still lies on the wrong pages. Dashed: 1/√n. For one more digit the surfer needs a hundred times as many clicks, the reckoning at d = 0.85 some 14 rounds more.",
+        "d": "Probability d of following a link",
+        "d_hint": "Otherwise the surfer is bored and jumps. In 1998 d was usually 0.85. At 1 they only jump out of dead ends, at 0 every time.",
+        "farm": "Link farm for {{page}}, pages",
+        "farm_hint": "So many new pages link only to {{page}}, and {{page}} now links only to them.",
+        "links_back": "Links as at the start",
+        "farm_page": "farm page {{k}}",
+        "status": {
+          "chosen": "{{page}} is chosen. Press a second page to put in the link to it or take it out.",
+          "start": "Drawn for the start: {{page}}.",
+          "link": "Click {{n}}: followed the link from {{from}} to {{to}}.",
+          "jump": "Click {{n}}: jumped from {{from}} to {{to}}.",
+          "run": "After {{n}} clicks, {{wrong}} % of the shares still lie on the wrong pages."
+        }
+      },
+      "figures": {
+        "clicks": "Clicks",
+        "jumps": "jumps among them: {{n}}",
+        "wrong": "Still on the wrong pages",
+        "first": "In front: page {{page}}",
+        "back": "Back there, on average after",
+        "back_unit": "clicks",
+        "looked": "Page {{page}}",
+        "place": "place {{place}}, links to it: {{links}}",
+        "rounds": "Rounds until under 0.1 % is wrong",
+        "rounds_never": "more than 200, or never"
+      },
+      "near": {
+        "axis": "clicks or rounds",
+        "surfer": "the surfer, by clicks",
+        "rounds": "the reckoning, by rounds"
+      },
+      "votes": {
+        "links": "links to the page",
+        "share": "share"
+      },
+      "boredom": {
+        "axis": "probability d of following a link"
+      },
+      "sweet": {
+        "who": "What counts is not how many links lead to a page but where they come from. In the web of eleven pages as it stands at the start, a single link leads to C, and six lead to E. Yet C has 34.3 % and E only 8.1 %: the one link comes from B, the most important page, and B has no second one for C to share with.",
+        "caption_votes": "Left: each mark is a link to the page. Right: its share, with the links and the d set above, without the link farm.",
+        "try": "Try it above: a new link from B to K lifts K from 1.6 to 13.3 %, level with C, which now has to share. A link from J to K takes K only to 2.3 %.",
+        "boredom": "Without boredom it would not work. B and C link only to each other: whoever gets there stays. At d = 1 the surfer in the long run spends all their time on these two pages, and nothing more can be learnt about the other nine. At d = 0 they jump every time, and all pages are alike. The value of 1998 lies in between.",
+        "caption_boredom": "Each page's share from “always bored” on the left to “never” on the right. The three largest are named; the upright line is the d set above."
+      },
+      "model": {
+        "intro": "A page matters if pages that matter link to it. That sounds like going round in a circle, for their weight lies in links too. The surfer breaks the circle: in the long run they are on each page a fixed part of the time, and these shares hang together like this:",
+        "share": "They get to page i in two ways: by a jump, which hits each of the N pages equally often, or by a link from a page j, which divides its share evenly among its links. A page without links counts as if it linked to all. Together the shares add up to 1.",
+        "c": "For C in the web of eleven pages: 1.6 % come from jumps, all the rest from B, which has only this one link and hands on 85 % of its share.",
+        "ends": "Two things would stop a surfer who only follows links. A dead end like A has no way out; from there they always jump. A trap is a set of pages that link only to each other, like B and C; only boredom gets them out. The report of 1999 calls it a “rank sink”.",
+        "back": "It takes so many clicks on average until they are back on the same page: 2.6 for B, 62 for G.",
+        "farm": "A link farm is m pages that link only to one target page, while the target links only to them. In a web without dead ends, at d = 0.85, it amplifies what comes from outside 3.6 times and adds 0.46 · m/N. In the web of eleven pages six farm pages lift K from 1.6 to 21.4 %, ahead of B. That is why search engines have to recognise such groups.",
+        "written": "The paper of 1998 has 1 − d without the N. Written so, all numbers are N times as large, 4.23 instead of 0.384 for B, and add up to N, not to 1 as it says there. The text also calls d the probability of getting bored; by the formula that is 1 − d. Here we reckon with shares that add up to 1.",
+        "history": "Sergey Brin and Larry Page described the method at Stanford University in 1998; its name, PageRank, plays on Page and on “web page”. For 26 million pages a medium-sized workstation took a few hours. The idea is older: in 1895 Edmund Landau proposed such a reckoning to find the winner of a chess tournament.",
+        "today": "The share says nothing about what a page is about. Even the search engine of 1998 also looked at the words asked for, how near they stand to each other and the text of the links. Today it is only one of many criteria."
+      },
+      "symbols": {
+        "x_i": "share of page i, between 0 and 1",
+        "d": "probability of following a link, here 0.85",
+        "N": "number of pages",
+        "j": "every page j with a link to page i",
+        "L_j": "number of links on page j",
+        "x_abc": "shares of the pages A, B and C",
+        "T_i": "clicks until the return to page i, on average",
+        "y": "share of the target page",
+        "x": "what comes to the target page from outside, its part of the jumps included",
+        "m": "number of farm pages",
+        "vec": "all shares, written one below the other",
+        "G": "table of the transitions: from page j in the column to page i in the row",
+        "S": "the part that goes from j to i: 1 over the number of links on j if one of them leads to i, else 0; if j has no links, 1/N",
+        "k": "number of the round",
+        "e_k": "part of the shares still on the wrong pages after k rounds",
+        "n": "number of clicks",
+        "n_i": "visits to page i"
+      },
+      "computed": {
+        "system": "No time runs here; the shares are a system of linear equations with one unknown for each page. For 23 pages at most it is solved exactly, by elimination.",
+        "eigen": "Wanted are the shares that one more click no longer changes: the eigenvector of the table G for the eigenvalue 1.",
+        "rounds": "For a real web elimination is too much work. One begins with equal shares and lets every page hand its own on along its links, round after round. What is still wrong shrinks each time by the factor d at least: with the eleven pages it is less than a thousandth after 29 rounds. In the report of 1999 some 52 rounds were enough for 322 million links; 0.85⁵² is 0.0002.",
+        "run": "The surfer throws a random number for each click. Their count nears the shares slowly: after 100 clicks 9 % lie wrong on average, after 10,000 still 0.9 %.",
+        "never": "At d = 1 the reckoning in rounds never gets there: B and C swap their shares every time, for ever. What is shown there is the limit as d goes to 1, the average over a long time.",
+        "left_out": "Left out: the words searched for, links that count more than others, and pages that come and go. And nobody clicks like this; the surfer is a picture for the reckoning."
+      }
+    },
+    "checks": {
+      "cases": {
+        "surfer": {
+          "eleven": {
+            "title": "Eleven pages: B has 38.4 %",
+            "setting": "Eleven pages, d = 0.85.",
+            "reads": "The drawing in Wikipedia comes with the exact solution as a fraction: 222,822,800 over 579,662,461.",
+            "why": "Checks the shares, with the dead end A, which counts as a link to every page."
+          },
+          "half": {
+            "title": "Bored more often: E has 15.2 %",
+            "setting": "Eleven pages, d = 0.5.",
+            "reads": "The same source gives the solution for any d. For E it is this fraction.",
+            "why": "Checks how the shares depend on d. At d = 0.85 E has 8.1 %."
+          },
+          "three": {
+            "title": "Three pages, never bored: A has 40 %",
+            "setting": "Three pages, d = 1.",
+            "reads": "Page, Brin, Motwani and Winograd draw three pages with the shares 0.4, 0.2 and 0.4.",
+            "why": "Checks the reckoning without jumps. It runs here with d = 1 − 10⁻⁹, which shows only far behind the decimal point."
+          },
+          "farm": {
+            "title": "Link farm of six pages: F has 41.7 %",
+            "setting": "Six pages in a ring and six farm pages for F, d = 0.85.",
+            "reads": "The textbook by Leskovec, Rajaraman and Ullman: the farm amplifies what comes from outside by 1/(1 − d²) and adds d/(1 + d) · m/N.",
+            "why": "Checks the link farm. Without it F would have 16.7 %, as much as each of the six pages.",
+            "step": "The textbook drops the part of the jumps that hits the target page, since it does not count in a large web. Here it belongs in. With t = (1 − d)/N, A has the share t, B has t(1 + d) and so on up to E. With what E hands on and its own t, x becomes t(1 + d + … + d⁵) = (1 − d⁶)/N."
+          },
+          "rate": {
+            "title": "Each round leaves 85 % of the error",
+            "setting": "Eleven pages, d = 0.85.",
+            "reads": "Haveliwala and Kamvar prove that the second eigenvalue of the table is at most d in size. In the long run the error shrinks by this factor every round.",
+            "why": "Checks the rounds. Since B and C keep swapping their shares, it is exactly d here. The error after 60 rounds is compared with the one after 59."
+          },
+          "run": {
+            "title": "100,000 clicks: 38.5 % of them on B",
+            "setting": "Eleven pages, d = 0.85, the page's first throws, 100,000 clicks.",
+            "reads": "Brin and Page: the probability that the random surfer visits a page is its PageRank.",
+            "why": "Checks the throws against the reckoned share. With so many clicks the count scatters by some 0.12 percentage points; a good three times that is allowed."
+          }
+        }
+      },
+      "symbols": {
+        "surfer_xB": "share of page B",
+        "surfer_xE": "share of page E",
+        "surfer_xABC": "shares of the three pages",
+        "surfer_d": "probability of following a link",
+        "surfer_y": "share of the target page F",
+        "surfer_x": "what comes to F from outside, its own part of the jumps included",
+        "surfer_m": "number of farm pages, 6",
+        "surfer_N": "number of all pages, 12",
+        "surfer_e": "part of the shares that lies wrong after k rounds",
+        "surfer_lambda": "second largest eigenvalue of the table of transitions",
+        "surfer_nB": "visits to B",
+        "surfer_n": "clicks, 100,000"
+      }
+    }
+  }
+}

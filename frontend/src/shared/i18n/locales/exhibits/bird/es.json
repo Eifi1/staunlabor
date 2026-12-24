@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "bird": {
+      "at": {
+        "toy": "Un pájaro de vidrio está sobre un soporte delante de un vaso de agua: abajo una esfera como cuerpo, encima un cuello largo y una cabeza con fieltro, pico y sombrero. En el cuerpo hay un líquido rojo. Basta con mojarle el pico una vez, y empieza.",
+        "dips": "El líquido rojo sube despacio por el cuello, el pájaro se inclina hacia delante, cae, mete el pico en el vaso y vuelve a levantarse. Luego todo empieza de nuevo: durante horas, sin pila y sin muelle."
+      },
+      "view_rising": "El pájaro bebedor se levanta; el líquido rojo está a {{column}} cm en el cuello, a {{tip}} cm se inclina",
+      "view_dipping": "El pájaro bebedor ha caído hacia delante y mete el pico en el agua",
+      "view_still": "El pájaro bebedor está quieto; el líquido rojo está a {{column}} cm, para inclinarse necesitaría {{tip}} cm",
+      "play": {
+        "title": "El pájaro en la habitación",
+        "hint": "Ajuste la temperatura y la humedad del aire. El pájaro asiente al ritmo que marca el agua que se evapora de su cabeza.",
+        "air": "Temperatura del aire",
+        "air_hint": "El cuerpo del pájaro está tan caliente como el aire.",
+        "humidity": "Humedad relativa",
+        "humidity_hint": "Cuanto más seco el aire, más deprisa se evapora el agua del fieltro.",
+        "caption": "El pájaro que midieron Güémez y sus colegas: un cuello de 6,68 cm, una cabeza de 1,41 cm por dentro. La columna está dibujada a escala; la marca roja indica dónde inclina al pájaro, {{tip}} cm sobre el nivel del cuerpo.",
+        "works": "El pájaro bebe cada {{interval}} s, {{dips}} veces por minuto.",
+        "still": "El pájaro está quieto. En este aire la cabeza mojada se enfría como mucho a {{wet}} °C: eso sube el líquido {{column}} cm, y para inclinarse necesita {{tip}} cm."
+      },
+      "figures": {
+        "head": "Cabeza",
+        "body": "Cuerpo",
+        "pressure": "Diferencia de presión",
+        "column": "Columna en el cuello",
+        "dips": "Inclinaciones por minuto",
+        "still": "quieto",
+        "wet": "Temperatura de bulbo húmedo",
+        "carnot": "Límite de Carnot"
+      },
+      "chart": {
+        "dips": "Inclinaciones por minuto",
+        "humidity": "Humedad relativa",
+        "model": "Calculado a {{air}} °C",
+        "measured": "Medido a {{air}} °C",
+        "here": "usted está aquí",
+        "dips_hint": "Con qué frecuencia se inclina el pájaro, frente a la humedad, a la temperatura elegida. A trazos, lo que midieron Güémez y sus colegas en su habitación, de un 52 a un 96 % aproximadamente: en aire húmedo su pájaro se inclinaba con menos frecuencia de lo que dice el cálculo.",
+        "column": "Columna",
+        "colder": "Cabeza más fría que el cuerpo",
+        "tips": "se inclina",
+        "needs": "necesario",
+        "column_hint": "La columna que sostiene la diferencia de presión cuando la cabeza está más fría que el cuerpo, hasta la temperatura de bulbo húmedo. La línea horizontal es la columna que inclina al pájaro; la vertical, cuánto más fría debe estar la cabeza para ello."
+      },
+      "sweet": {
+        "intro": "El truco está en el líquido del pájaro. El diclorometano hierve ya a unos 40 °C, y cerca de la temperatura ambiente su presión de vapor cambia mucho: a {{air}} °C, {{slope}} kPa por grado. Basta con que la cabeza esté un poco más fría que el cuerpo para que el vapor más caliente de abajo empuje el líquido centímetros cuello arriba.",
+        "now": "A {{air}} °C y {{humidity}} % la evaporación puede enfriar la cabeza hasta {{wet}} °C, {{depression}} °C por debajo del aire. Eso sostendría una columna de {{most}} cm. Pero el pájaro se inclina ya a {{tip}} cm, cuando su cabeza está {{need}} °C más fría que su cuerpo.",
+        "now_still": "A {{air}} °C y {{humidity}} % la evaporación solo puede enfriar la cabeza hasta {{wet}} °C, {{depression}} °C por debajo del aire. Eso sostiene una columna de {{most}} cm. Para inclinarse a {{tip}} cm la cabeza tendría que estar {{need}} °C más fría que el cuerpo: el pájaro está quieto.",
+        "carnot": "Como máquina térmica entre el aire y la cabeza mojada, el pájaro podría convertir en trabajo como mucho el {{carnot}} % del calor que pasa por él: el límite de Carnot. Pero solo aprovecha una diferencia de {{need}} °C, y con ella sería como mucho el {{working}} %."
+      },
+      "model": {
+        "intro": "El pájaro bebedor es una máquina térmica. En su vidrio no hay aire, solo diclorometano, un líquido que hierve a unos 40 °C, y su vapor. El lado caliente de la máquina es el aire, que calienta el cuerpo; el frío, la cabeza mojada, que enfría el agua al evaporarse.",
+        "air": "Cuánto puede enfriarse la cabeza lo dice la temperatura de bulbo húmedo: la temperatura de un termómetro mojado en una corriente de aire. El cálculo sigue el manual de meteorología de Stull. El aire lleva r gramos de vapor de agua por kilogramo de aire seco, según la presión de vapor e de su agua; el aire saturado lleva tanto como permite la presión de vapor de saturación e_s.",
+        "air_reads": "La presión de vapor de saturación crece mucho con la temperatura; la humedad φ dice qué parte de ella hay en el aire, y de ahí se sigue cuánta agua lleva.",
+        "wet_bulb": "En el fieltro mojado el aire toma agua hasta saturarse, y se enfría al hacerlo: cada gramo más le cuesta 1/β grados. Donde ambas cosas cuadran está la temperatura de bulbo húmedo T_w. A 22,5 °C y 50 % es de 15,8 °C; en aire saturado es la temperatura del propio aire.",
+        "vapour": "Dentro del pájaro la presión de vapor depende solo de la temperatura. La ecuación de Antoine con las constantes del NIST para el diclorometano da 51,8 kPa a 22,5 °C y 57,3 kPa a 25 °C.",
+        "antoine": "El logaritmo de la presión de vapor cae con el inverso de la temperatura: un poco más frío, bastante menos presión.",
+        "column": "Si la cabeza está más fría que el cuerpo, la presión de vapor es menor arriba que abajo, y la diferencia sostiene una columna del líquido, z por encima de su nivel en el cuerpo. El pájaro que midieron Güémez y sus colegas empieza cada vez con el cuello medio lleno, z_0 = 3,34 cm, y se inclina cuando el líquido ha llenado media cabeza, z_1 = 7,4 cm: para ello hacen falta 438 y 968 Pa, y la cabeza debe estar 0,21 y luego 0,47 °C más fría que el cuerpo.",
+        "evaporation": "El agua del fieltro se evapora según la ley de Fick, en proporción al vapor que le falta al aire para saturarse. La constante es medida: Güémez y sus colegas pesaron su pájaro, que perdía 0,0644 mg de agua por segundo, al 50 % y, así lo supone el cálculo, a los 22,5 °C de su habitación.",
+        "fick": "El aire más seco y más caliente toma agua más deprisa: la evaporación crece con la parte que falta, 1 − φ, y con la densidad del vapor saturado.",
+        "cooling": "La evaporación enfría la cabeza con toda su fuerza mientras está tan caliente como el aire, y ya nada a T_w, donde el aire calienta el fieltro tan deprisa como el agua lo enfría; entre ambos, el cálculo toma una recta. Así la cabeza se enfría como un té según la ley de enfriamiento de Newton, solo que hacia la temperatura de bulbo húmedo, con la constante de tiempo τ: 220 s a 22,5 °C y 50 %.",
+        "interval": "El pájaro se inclina cuando la cabeza alcanza T_1, y queda en el agua cerca de un segundo hasta levantarse. A 22,5 °C y 50 % se inclina cada 9,8 s, 6,1 veces por minuto; Güémez y sus colegas midieron 9 y 10 s.",
+        "heat": "Cada inclinación quita a la cabeza el calor Q, 1,22 J a 22,5 °C y 50 %; sale con 0,54 mg de agua evaporada. Ninguna máquina puede convertir en trabajo más que la parte η_C, el límite de Carnot entre el aire y el bulbo húmedo: aquí el 2,3 %.",
+        "left_out": "Lo que el cálculo deja fuera: al inclinarse, el pájaro se abanica la cabeza. Güémez y sus colegas hallaron que la pausa crece con la humedad más deprisa que según Fick, y lo atribuyen a esa corriente: al 65 % su pájaro se inclinaba cada 19,5 s, el calculado cada 13,9 s; al 85 %, cada 76 frente a 35 s. A 22,5 °C el pájaro calculado se queda quieto desde algo más del 96 %. Faltan también un ventilador, el balanceo y el rozamiento del eje, el vapor caliente que sube a la cabeza al inclinarse, el enfriamiento del cuerpo, la presión del aire (la del nivel del mar) y el vaso que un día se vacía."
+      },
+      "symbols": {
+        "es": "presión de vapor de saturación del agua",
+        "T": "temperatura del aire y del cuerpo",
+        "bca": "constantes de Stull: b = 1,631 1/kPa, c = 17,67, α = 243,5 °C",
+        "r": "razón de mezcla: gramos de vapor de agua por kilogramo de aire seco",
+        "epsilon": "cociente de las masas molares del agua y del aire, 622 g/kg",
+        "e": "presión de vapor del agua en el aire",
+        "P": "presión del aire, 101,325 kPa al nivel del mar",
+        "phi": "humedad relativa, como fracción",
+        "rs": "razón de mezcla del aire saturado a T_w",
+        "beta": "constante psicrométrica de Stull, 0,40224 g/(kg·K)",
+        "Tw": "temperatura de bulbo húmedo: lo más fría que llega a estar la cabeza mojada",
+        "p": "presión de vapor del diclorometano",
+        "ABC": "constantes de Antoine del NIST: A = 4,53691, B = 1327,016, C_A = −20,474",
+        "Th": "temperatura en la cabeza",
+        "rho": "densidad del diclorometano, 1336 kg/m³",
+        "g": "aceleración de la gravedad",
+        "z": "altura de la columna sobre el nivel del cuerpo",
+        "z01": "columna al levantarse y al inclinarse",
+        "L": "longitud del cuello, 6,68 cm",
+        "d": "diámetro interior de la cabeza, 1,41 cm",
+        "mdot": "agua que se evapora por segundo",
+        "measured": "la medida de Güémez y sus colegas: 0,0644 mg/s al 50 % y 22,5 °C",
+        "C": "capacidad calorífica efectiva de la cabeza, 4,75 J/K",
+        "Lv": "calor de vaporización del agua tal como lo toman Güémez y sus colegas, 2257 J/g",
+        "t": "tiempo desde que el pájaro se levantó",
+        "t1": "tiempo desde que se levanta hasta que se inclina",
+        "tau": "constante de tiempo con la que se enfría la cabeza",
+        "T01": "temperatura en la cabeza al levantarse y al inclinarse",
+        "T0": "temperatura en la cabeza al levantarse",
+        "interval": "tiempo de una inclinación a la siguiente",
+        "td": "tiempo que el pájaro inclinado bebe, cerca de 1 s",
+        "Q": "calor que la cabeza cede en cada inclinación",
+        "eta": "límite de Carnot: la mayor parte del calor que puede convertirse en trabajo",
+        "TK": "temperatura del aire en kelvin"
+      },
+      "computed": {
+        "system": "Todo se calcula en forma cerrada, sin pasos de tiempo. La ecuación de primer orden para la temperatura de la cabeza tiene una solución que cae exponencialmente hacia la temperatura de bulbo húmedo; de ella se sigue el tiempo hasta que el pájaro se inclina.",
+        "solution": "La distancia de la cabeza a la temperatura de bulbo húmedo se reduce a algo más de un tercio en cada constante de tiempo τ.",
+        "halving": "Solo se busca la temperatura de bulbo húmedo: el cálculo divide sesenta veces por la mitad un intervalo de 40 °C por debajo del aire, hasta que la ecuación psicrométrica cuadra.",
+        "drawing": "En cada instante la temperatura de la cabeza da, por la ecuación de Antoine, la diferencia de presión y con ella la columna que muestra el dibujo. El inclinarse, caer y volver del pájaro la página solo lo dibuja: el cálculo dice cuándo se inclina, no cómo se balancea."
+      }
+    },
+    "checks": {
+      "cases": {
+        "bird": {
+          "wet_bulb": {
+            "title": "El ejemplo de Stull: 13,7 °C a 20 °C y 50 %",
+            "setting": "El aire a 20 °C y 50 % de humedad, al nivel del mar.",
+            "reads": "La aproximación de Stull para la temperatura de bulbo húmedo a partir de la temperatura y la humedad del aire al nivel del mar, hallada como ajuste; para 20 °C y 50 % Stull calcula 13,7 °C. En su rango se desvía entre −1 y +0,65 °C, de media menos de 0,3 °C.",
+            "why": "Comprueba la temperatura de bulbo húmedo que la página busca con la ecuación psicrométrica: 13,71 °C, un 0,11 % por encima de la aproximación de Stull. Una β errónea, kelvin en vez de Celsius en e_s o la presión de vapor en vez de la razón de mezcla se desviarían grados. Se admite un 2,2 %, el error medio de Stull de 0,3 °C."
+          },
+          "vapour": {
+            "title": "El vapor del diclorometano a 25 °C: 57,3 kPa",
+            "setting": "El aire y el cuerpo del pájaro a 25 °C.",
+            "reads": "log₁₀ P = A − B/(T + C), P en bar, T en kelvin, con las constantes del NIST para el diclorometano: A = 4,53691, B = 1327,016, C = −20,474, de 233 a 313 K. Wikipedia da 57,3 kPa a 25 °C y el punto de ebullición 39,6 °C.",
+            "why": "Comprueba la ecuación de Antoine, sobre la que descansan cada columna y cada temperatura de la cabeza: 57,27 kPa, un 0,06 % por debajo de las tres cifras de la fuente. Las mismas constantes ponen el punto de ebullición en 40,2 °C; a 35 °C dan 83,95 kPa, un 5 % más que los 79,99 kPa que Wikipedia da de otra fuente: en el extremo caliente de los deslizadores el vapor es algo demasiado fuerte."
+          },
+          "column": {
+            "title": "La columna que sostiene la cabeza más fría: 96,3 cm",
+            "setting": "El aire de la habitación, 22,5 °C al 50 %.",
+            "reads": "La diferencia de presión entre cabeza y cuerpo es −ρ_I·g·z, z la altura del líquido en el cuello sobre su nivel en el cuerpo (Güémez y sus colegas); la presión de vapor según Antoine, la temperatura de bulbo húmedo según la ecuación psicrométrica de Stull.",
+            "why": "Comprueba lo lejos de su límite que trabaja el pájaro: una cabeza a la temperatura de bulbo húmedo, 15,76 °C, sostendría 96,3 cm, y el pájaro se inclina ya a 7,4 cm. Una g olvidada, gramos en vez de kilogramos en ρ o el aire en vez del bulbo húmedo en la cabeza darían otra columna.",
+            "step": "La temperatura de bulbo húmedo resuelve r_w − β·(T − T_w) = r con r = ε·e/(P − e) y e = φ·e_s(T), buscada de nuevo a mano; luego z = (p(T) − p(T_w))/(ρ_I·g), p de la ecuación de Antoine."
+          },
+          "carnot": {
+            "title": "El límite de Carnot entre el aire y el bulbo húmedo: 2,3 %",
+            "setting": "El aire de la habitación, 22,5 °C al 50 %.",
+            "reads": "El rendimiento de una máquina de Carnot es η = 1 − T_C/T_H, ambas temperaturas absolutas. El mayor trabajo que puede dar el agua que bebe el pájaro se calcula con la diferencia entre el termómetro seco y el mojado, con el límite de Carnot y la psicrometría.",
+            "why": "Comprueba el límite que da la página: 2,28 %, el bulbo húmedo como lado frío y el aire como caliente, ambos en kelvin. En Celsius serían un 30 %; la temperatura a la que el pájaro se inclina como lado frío daría solo un 0,16 %."
+          },
+          "heat": {
+            "title": "El calor por inclinación: 1,26 J medidos",
+            "setting": "El pájaro en el aire de la habitación, 22,5 °C al 50 %.",
+            "reads": "C·ΔT = −Δm_E·Δh_v^E, C la capacidad calorífica efectiva de la cabeza; para agua al 50 % Güémez y sus colegas midieron C·ΔT = −1,30 ± 0,07 J y −1,22 ± 0,06 J, −1,26 J de media, y de ahí C = 4,75 J/K.",
+            "why": "Comprueba cuánto se enfría la cabeza en cada inclinación, a partir del cuello del pájaro y de la ecuación de Antoine: 0,256 °C, donde Güémez y sus colegas calcularon 0,266 °C a partir de los 4,2 cm que midieron de subida. Por su C son 1,22 J, un 3,4 % menos que 1,26 J. Se admite un 8 %, lo que abarcan sus dos medidas en torno a la media."
+          },
+          "interval": {
+            "title": "La pausa al 65 %: 19,5 s medidos",
+            "setting": "El pájaro a 22,5 °C y 65 % de humedad.",
+            "reads": "Según Fick el agua se evapora en proporción a 100 − H, pero el pájaro que se inclina se aparta de ello: hasta un 75 % aproximadamente Güémez y sus colegas hallaron que la pausa crece como (100 − H)^−1,82, y lo atribuyen a la corriente de aire. Medido al 65 %: 19,5 ± 0,5 s.",
+            "why": "Comprueba el cálculo donde más deja fuera: se inclina cada 13,9 s, un 29 % demasiado a menudo. Del 50 al 65 % su pausa se hace 1,42 veces más larga, la medida aproximadamente el doble; la corriente de aire del pájaro que se inclina, que marca la diferencia, no está en el cálculo. Se admite un 35 %."
+          }
+        }
+      },
+      "symbols": {
+        "bird_Tw": "temperatura de bulbo húmedo",
+        "bird_T": "temperatura del aire",
+        "bird_RH": "humedad relativa en tanto por ciento",
+        "bird_P": "presión de vapor del diclorometano",
+        "bird_TK": "temperatura",
+        "bird_ABC": "constantes de Antoine del NIST",
+        "bird_z": "columna sobre el nivel del cuerpo",
+        "bird_p": "presión de vapor del diclorometano según Antoine",
+        "bird_rhoI": "densidad del diclorometano",
+        "bird_rw": "razón de mezcla del aire saturado a T_w",
+        "bird_r": "razón de mezcla del aire",
+        "bird_beta": "constante psicrométrica",
+        "bird_eta": "límite de Carnot",
+        "bird_TC": "lado frío: el bulbo húmedo",
+        "bird_TH": "lado caliente: el aire",
+        "bird_C": "capacidad calorífica efectiva de la cabeza",
+        "bird_dT": "enfriamiento de la cabeza por inclinación",
+        "bird_dm": "agua evaporada por inclinación",
+        "bird_dh": "calor de vaporización del agua",
+        "bird_T01": "temperatura en la cabeza al levantarse y al inclinarse",
+        "bird_tau": "tiempo de una inclinación a la siguiente",
+        "bird_H": "humedad relativa en tanto por ciento",
+        "bird_kappa": "factor medido",
+        "bird_beta_fit": "exponente medido"
+      }
+    }
+  }
+}

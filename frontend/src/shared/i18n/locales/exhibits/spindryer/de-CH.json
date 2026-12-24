@@ -1,0 +1,190 @@
+{
+  "experiments": {
+    "spindryer": {
+      "at": {
+        "machine": "Eine Waschmaschine schleudert. Fast alle Wäsche liegt rundum an der Wand der Trommel. Nur ein nasses Tuch klebt auf einer Seite, und gegenüber liegt nichts, was ihm die Waage hält. Mit jeder Umdrehung zieht es die Trommel in alle Richtungen herum.",
+        "play": "Stellen Sie ein, wie schwer das Tuch ist, wie schnell die Trommel dreht und ob sie fest im Gehäuse sitzt oder an Federn hängt. Wann bleibt die Maschine stehen, und wann geht sie los?"
+      },
+      "view_scene": "Die Waschmaschine von vorn auf dem Boden: die Trommel mit dem nassen Tuch, gestrichelt der Platz am Anfang",
+      "view_chart": "Die Kraft am Gehäuse über der Drehzahl, fest eingebaut und an Federn, mit der Grenze, die die Füsse halten",
+      "view_trick": "Drei Trommeln, langsam, im eigenen Takt und schnell: wo die Trommel und wo der gemeinsame Schwerpunkt ist",
+      "scene": {
+        "rpm": "{{rpm}} Touren",
+        "place": "am Platz",
+        "left": "{{cm}} cm nach links",
+        "right": "{{cm}} cm nach rechts"
+      },
+      "chart": {
+        "up": "Kraft am Gehäuse in N",
+        "along": "Umdrehungen in der Minute",
+        "bolted": "fest eingebaut",
+        "springs": "an Federn",
+        "hold": "die Füsse halten {{n}} N",
+        "caption": "Was am Gehäuse ankommt, wenn die Trommel gleichmässig dreht. Über der gestrichelten Linie rutschen die Füsse. Der Punkt ist die Maschine jetzt."
+      },
+      "trick": {
+        "rpm": "{{rpm}} Touren",
+        "centre": "Schwerpunkt: {{mm}} mm",
+        "caption": "Das Tuch ist immer rechts, die Trommel dreht im Gegenuhrzeigersinn. Kreuz: die Achse in Ruhe. Farbiger Punkt: der gemeinsame Schwerpunkt; darunter, auf welchem Kreis er läuft. Die Abstände sind stark vergrössert."
+      },
+      "play": {
+        "title": "Schleudern",
+        "hint": "Lassen Sie die Trommel hochlaufen, einmal an Federn und einmal fest eingebaut. In der Zeitlupe sehen Sie, wie das Tuch die Trommel herumzieht.",
+        "caption": "Gestrichelt: der Platz am Anfang. Der Ausschlag der Trommel ist viermal so gross gezeichnet, wie er ist, höchstens bis zum Rand. Dreht sie schnell, verschwimmt das Tuch zum Ring.",
+        "mount": "Wie sitzt die Trommel?",
+        "mounts": {
+          "springs": "an Federn",
+          "bolted": "fest eingebaut"
+        },
+        "rpm": "Drehzahl beim Schleudern",
+        "rpm_unit": "U/min",
+        "rpm_hint": "So schnell dreht die Trommel, sobald der Motor sie hochgefahren hat, 100 Touren mehr in jeder Sekunde. Die Marke: der eigene Takt der Trommel an ihren Federn.",
+        "lump": "Tuch auf einer Seite",
+        "lump_hint": "Die nasse Wäsche, der gegenüber nichts die Waage hält. Die Marke: 0.5 kg, wie in einer Studie zu Waschmaschinen.",
+        "friction": "Reibung der Füsse",
+        "friction_hint": "Wie viel vom Gewicht die Füsse seitlich halten können: bei 0.3 drei Zehntel. Die Marke ist angenommen.",
+        "damping": "Dämpfung",
+        "damping_hint": "Wie stark die Dämpfer die Trommel bremsen. Bei 1 schwingt sie nach einem Stoss gar nicht mehr hin und her. Vergleichen Sie die Marken 0.1 und 0.7.",
+        "stiffness": "Härte der Federn",
+        "stiffness_hint": "Alle Federn zusammen: so viel Kraft braucht es, um die Trommel zu verschieben. Weichere Federn machen den eigenen Takt langsamer.",
+        "figures": "Bei gleichmässig {{rpm}} U/min",
+        "pull_tile": "Zug des Tuchs",
+        "kg_tile": "So viel wiegen",
+        "force_tile": "Kraft am Gehäuse",
+        "hold_tile": "Die Füsse halten",
+        "slips_tile": "Rutscht zuerst bei",
+        "never": "rutscht bis 1600 U/min nie",
+        "swing_tile": "Ausschlag der Trommel",
+        "own_tile": "Eigener Takt der Trommel",
+        "no_springs": "ohne Federn keiner",
+        "dry_tile": "Druck aufs Wasser, mal Gewicht",
+        "moisture_tile": "Wasser bleibt in der Wäsche",
+        "not_listed": "Die Quelle nennt Werte von 1000 bis 1600 U/min",
+        "status": {
+          "still": "Die Maschine steht still. Starten Sie sie.",
+          "even": "Nichts liegt einseitig: Die Trommel läuft ruhig.",
+          "faster": "Die Trommel wird schneller. Die Maschine steht.",
+          "slower": "Die Trommel wird langsamer. Die Maschine steht.",
+          "own": "Die Trommel dreht nahe an ihrem eigenen Takt und schwingt weiter aus als bei schnellem Schleudern. Die Maschine steht.",
+          "walks": "Die Füsse rutschen: Das Tuch schiebt zeitweise stärker, als sie halten.",
+          "jumps": "Das Tuch zieht stärker, als die Maschine wiegt. Eine echte würde jetzt springen; im Modell rutscht sie nur.",
+          "stands": "Die Maschine steht: {{force}} N kommen am Gehäuse an, {{hold}} N halten die Füsse.",
+          "wall": "Die Maschine ist {{wall}} cm gewandert und steht an der Wand."
+        }
+      },
+      "model": {
+        "intro": "Im Modell hat die Maschine zwei Teile: das Gehäuse mit 26.8 kg und die Trommel mit Bottich, Wäsche und Gewichten, zusammen 40 kg. Ein Tuch von 0.5 kg klebt 25 cm neben der Achse an der Wand, die übrige Wäsche liegt gleichmässig verteilt.",
+        "pull": "Damit das Tuch auf seiner Kreisbahn bleibt, muss die Trommel es ständig nach innen ziehen. Ebenso stark zieht das Tuch die Trommel nach aussen. Doppelt so schnell heisst viermal so stark.",
+        "pull_numbers": "Bei 1400 Touren sind das 2687 N, so viel wie das Gewicht von 274 kg. Die ganze Maschine wiegt 66.8 kg.",
+        "slip": "Die Kraft am Gehäuse dreht sich mit. Sie schiebt die Maschine zur Seite, und wenn sie nach oben zeigt, hebt sie sie auch an, so dass die Füsse weniger Halt haben. Im ungünstigsten Moment einer Umdrehung halten die Füsse gerade noch, solange diese Ungleichung gilt.",
+        "slip_numbers": "Bei einer Reibung von 0.3 halten die Füsse 188 N. Ist die Trommel fest eingebaut, ist die Grenze ab 371 Touren überschritten. Frühe Maschinen hatten keine Federung. Laut Wikipedia schleuderten sie mit 300 Touren und wackelten trotzdem oft. Unser Tuch zieht bei 300 Touren mit 123 N.",
+        "way": "Wohin die Maschine geht, hängt vom Drehsinn ab. Mit fest eingebauter Trommel geht sie im Modell dorthin, wohin auch ein Rad mit diesem Drehsinn rollen würde, bei 600 Touren 2.8 cm in der Sekunde. An Federn kann es umgekehrt sein: Mit 2 kg auf einer Seite geht sie bei 140 Touren denselben Weg wie das Rad, bei 160 den anderen.",
+        "springs": "Heute hängt die Trommel in Federn, und Dämpfer bremsen ihre Bewegung. Sie darf also ausweichen und kreist selbst ein wenig. Am Gehäuse kommt nur an, was Federn und Dämpfer weitergeben.",
+        "swing": "So weit schwingt die Trommel aus. Entscheidend ist, wie nahe die Drehzahl am eigenen Takt der Trommel liegt. Stimmen beide überein, ist r gleich 1 und der Ausschlag gross. Dreht sie viel schneller, bleibt nur der erste Bruch übrig, und der hängt nicht mehr von der Drehzahl ab.",
+        "swing_numbers": "Federn mit 10 kN/m und 40 kg ergeben einen eigenen Takt von 151 Schwingungen in der Minute. Bei gleichmässig 151 Touren schwingt die Trommel 15.6 mm aus, bei 1400 Touren nur 3.2 mm. Die Maschine fährt deshalb zügig über diese Stelle hinweg, im Modell werden es so höchstens 13 mm. Solche kritischen Drehzahlen gibt es auch hier:",
+        "share": "So viel vom Zug des Tuchs kommt am Gehäuse an. Dreht die Trommel viel schneller als ihr eigener Takt, ist es nur noch ein kleiner Teil.",
+        "share_numbers": "Die Dämpfer helfen und schaden zugleich. Bei einer Dämpfung von 0.1 kommen bei 151 Touren 159 N an, bei 1400 Touren 67 N. Bei 0.7 sind es bei 151 Touren nur 38 N, bei 1400 Touren aber 407 N, und die Maschine rutscht schon ab 641 Touren. Auf andere Art beruhigt ein mitschwingendes Gewicht:",
+        "centre": "Trommel und Tuch haben einen gemeinsamen Schwerpunkt. Nur die Kraft aus Federn und Dämpfern führt ihn im Kreis herum. Kommt wenig Kraft am Gehäuse an, ist also auch sein Kreis klein.",
+        "concrete": "Viele Frontlader tragen laut Wikipedia einen Betonklotz von 25 kg. Er macht die Trommel träge. Ohne ihn wären es hier 15 statt 40 kg, und die Trommel würde bei 1400 Touren 8.6 mm weit ausschwingen statt 3.2 mm.",
+        "dry": "Darum schleudert man überhaupt: So viel Mal stärker als mit seinem eigenen Gewicht drückt das Wasser nach aussen, durch die Löcher der Trommel hinaus.",
+        "dry_numbers": "Bei 1400 Touren ist es das 548-Fache. Laut Wikipedia bleiben bei 1000 Touren 60 % Wasser in der Wäsche, bei 1400 um 50 % und bei 1600 noch 45 %, bezogen auf das Gewicht der trockenen Wäsche. Dazwischen zieht diese Seite gerade Linien.",
+        "sorting": "Die Maschine wehrt sich auch selbst. Ab 60 Touren bleibt die Wäsche bei jeder Umdrehung an der Wand. Laut Wikipedia drehen manche Geräte vor dem Schleudern zuerst mit 100, dann mit 75 Touren und lesen am Motor ab, wie ungleich die Wäsche liegt. Dann lockern sie sie auf und versuchen es noch einmal. Ist die Unwucht zu gross, schleudern sie langsamer oder brechen ab."
+      },
+      "computed": {
+        "system": "Die Maschine wird Schritt für Schritt gerechnet, 2000 Schritte für jede Sekunde. x und y sagen, wo die Trommel im Gehäuse steht, V, wie schnell das Gehäuse rutscht.",
+        "equations": "Die ersten beiden Zeilen: Das Tuch treibt die Trommel, die Federn ziehen sie zurück, die Dämpfer bremsen sie. Die dritte: Dieselben Federn und Dämpfer schieben am Gehäuse, die Füsse halten dagegen. Die vierte: Mehr als diese Reibung schaffen die Füsse nicht. Solange die Drehzahl steigt, kommt in den ersten beiden Zeilen ein kleines Glied dazu.",
+        "solved": "Die Schwingung der Trommel rechnet das Runge-Kutta-Verfahren. Die Reibung wird in jedem Schritt abgezogen; sie kann das Gehäuse anhalten, aber nicht in die andere Richtung schieben. Der Motor legt in jeder Sekunde 100 Touren zu. Die Kurven und die Zahlen neben dem Bild gelten für gleichmässige Drehung und eine Maschine, die steht; sie kommen direkt aus den Formeln.",
+        "left_out": "Die Dämpfung von 0.1, die Reibung von 0.3 und das Tempo des Motors sind angenommen. Das Gehäuse kann hier nur seitwärts rutschen. Eine echte Maschine dreht sich auch auf ihren Füssen, und dafür genügt schon eine kleinere Drehzahl; sie kann also früher losgehen. Zieht das Tuch stärker, als die Maschine wiegt, würde eine echte Maschine springen, hier mit fester Trommel ab 692 Touren. Das Modell lässt sie am Boden. Die Trommel schlägt nie am Gehäuse an, das Tuch bleibt gleich schwer, und echte Dämpfer reiben eher."
+      },
+      "sweet": {
+        "trick": "Trommel und Tuch zusammen haben ihren Schwerpunkt nicht in der Achse, sondern ein wenig daneben, auf der Seite des Tuchs. Sitzt die Achse fest, muss das Gehäuse diesen Schwerpunkt ständig im Kreis herumreissen. Hängt die Trommel weich, darf die Achse nachgeben. Dreht sie schnell, bleibt der Schwerpunkt fast stehen, und die Trommel kreist um ihn.",
+        "numbers": "Bei 1400 Touren läuft der Schwerpunkt mit fest eingebauter Trommel auf einem Kreis von 3.1 mm Radius, an Federn nur noch auf 0.08 mm. Am Gehäuse kommen statt 2687 N noch 67 N an, und die Füsse halten 188 N. Auf dem Weg dorthin gibt es aber eine Stelle, an der die Federn schaden: Bei 151 Touren sind es 159 N statt 31 N. Liegt mehr Wäsche auf einer Seite, reicht das nicht: Mit 2 kg rutscht die Maschine im Modell beim Hochfahren auch an Federn und landet gut 4 cm neben ihrem Platz.",
+        "resonance": "Was geschieht, wenn der Takt genau stimmt, zeigt auch:"
+      },
+      "symbols": {
+        "F": "Zug des Tuchs an der Trommel",
+        "mu": "Masse des Tuchs",
+        "R": "Radius der Trommel",
+        "omega": "Drehgeschwindigkeit: 1400 Touren sind 147 rad/s",
+        "FT": "Kraft, die am Gehäuse ankommt",
+        "friction": "Reibung der Füsse auf dem Boden",
+        "W": "Gewicht der ganzen Maschine",
+        "M": "Masse des Gehäuses",
+        "m": "Masse der Trommel mit Bottich, Wäsche und Gewichten",
+        "g": "Fallbeschleunigung",
+        "X": "Ausschlag der Trommel",
+        "r": "Drehzahl geteilt durch den eigenen Takt",
+        "omega_n": "eigener Takt der Trommel an den Federn",
+        "k": "Härte aller Federn zusammen",
+        "zeta": "Dämpfung; ab 1 schwingt die Trommel nicht mehr hin und her",
+        "s": "Radius des Kreises, auf dem der gemeinsame Schwerpunkt läuft",
+        "z": "Druck aufs Wasser, in Vielfachen seines Gewichts",
+        "xy": "Ort der Trommel im Gehäuse, nach rechts und nach oben",
+        "V": "Tempo des Gehäuses auf dem Boden",
+        "theta": "Winkel, unter dem das Tuch gerade steht",
+        "c": "Stärke der Dämpfer",
+        "Rf": "Reibung, mit der die Füsse dagegenhalten"
+      }
+    },
+    "checks": {
+      "cases": {
+        "spindryer": {
+          "pull": {
+            "title": "Der Zug des Tuchs bei 1400 Touren",
+            "setting": "0.5 kg Tuch, Trommel fest eingebaut, Reibung 0.3, 1400 Touren.",
+            "reads": "Wikipedia: Kraft gleich Unwucht mal Quadrat der Drehgeschwindigkeit, Unwucht gleich Masse mal Abstand von der Achse.",
+            "why": "Prüft die Kraft, um die sich alles dreht: 2687 N. Ist die Trommel fest eingebaut, kommt sie ganz am Gehäuse an."
+          },
+          "dry": {
+            "title": "715-mal so schwer",
+            "setting": "0.5 kg Tuch, an Federn mit 10 kN/m, Dämpfung 0.1, Reibung 0.3, 1600 Touren.",
+            "reads": "Wikipedia (de): In einer Trommel von 50 cm wird das Wasser bei 1600 Touren mit dem 715-Fachen seiner Gewichtskraft aus der Wäsche gepresst.",
+            "why": "Prüft den Druck aufs Wasser: 715.7. Die Quelle rundet auf 715; erlaubt sind 0.2 %."
+          },
+          "own": {
+            "title": "Der eigene Takt: 151 in der Minute",
+            "setting": "0.5 kg Tuch, an Federn mit 10 kN/m, Dämpfung 0.1, Reibung 0.3, 151 Touren.",
+            "reads": "Nguyen, Nguyen und Choi (2014) rechnen mit 10 kN/m und 40 kg. Sie schreiben, dass Waschmaschinen ihre erste Resonanz etwa bei 100 bis 200 Touren haben.",
+            "why": "Prüft, wo die Trommel sich aufschaukelt: bei 151 Touren, mitten im genannten Bereich."
+          },
+          "swing": {
+            "title": "So weit schwingt die Trommel bei 300 Touren",
+            "setting": "0.5 kg Tuch, an Federn mit 10 kN/m, Dämpfung 0.1, Reibung 0.3, 300 Touren.",
+            "reads": "Dieselbe Arbeit, Gleichung 13: der Ausschlag aus Masse, Abstand, eigenem Takt und Dämpfung.",
+            "why": "Prüft den schrittweise gerechneten Lauf: Nach 20 Sekunden bei gleichmässig 300 Touren schwingt die Trommel 4.15 mm aus, wie die Formel sagt."
+          },
+          "share": {
+            "title": "Starke Dämpfer geben viel Kraft weiter",
+            "setting": "0.5 kg Tuch, an Federn mit 10 kN/m, Dämpfung 0.7, 1000 Touren. Reibung 0.8, damit die Maschine steht.",
+            "reads": "Dieselbe Arbeit, Gleichung 10: der Anteil der Kraft, der am Gehäuse ankommt; dazu der Zug des Tuchs nach Wikipedia.",
+            "why": "Prüft die Kehrseite der Dämpfung bei schneller Drehung: 291 N kommen an."
+          },
+          "slip": {
+            "title": "Ab 371 Touren rutscht sie",
+            "setting": "0.5 kg Tuch, Trommel fest eingebaut, Reibung 0.3, 400 Touren.",
+            "reads": "COMSOL: Eine Waschmaschine beginnt zu wandern, wenn die Reibung, die der Boden höchstens gibt, gerade aufgebraucht ist.",
+            "why": "Prüft den schrittweise gerechneten Lauf: Durch Halbieren wird die kleinste Drehzahl gesucht, bei der sich das Gehäuse rührt, 370.6. Der Lauf trifft den ungünstigsten Winkel nur auf einen Schritt genau; erlaubt sind 0.1 %.",
+            "step": "Die Kraft F zeigt um den Winkel θ über die Waagrechte. Die Füsse halten, solange F cos θ ≤ μ(W + F sin θ) ist, also F(cos θ − μ sin θ) ≤ μW. Die Klammer wird höchstens √(1 + μ²). Das gibt F = μW/√(1 + μ²) = 188 N, und aus F = m_u R ω² folgt die Drehzahl."
+          }
+        }
+      },
+      "symbols": {
+        "spindryer_F": "Zug des Tuchs an der Trommel",
+        "spindryer_mu": "Masse des Tuchs",
+        "spindryer_R": "Radius der Trommel",
+        "spindryer_omega": "Drehgeschwindigkeit: 1400 Touren sind 147 rad/s",
+        "spindryer_FT": "Kraft, die am Gehäuse ankommt",
+        "spindryer_friction": "Reibung der Füsse auf dem Boden",
+        "spindryer_W": "Gewicht der ganzen Maschine",
+        "spindryer_m": "Masse der Trommel mit Bottich, Wäsche und Gewichten",
+        "spindryer_g": "Fallbeschleunigung",
+        "spindryer_X": "Ausschlag der Trommel",
+        "spindryer_r": "Drehzahl geteilt durch den eigenen Takt",
+        "spindryer_k": "Härte aller Federn zusammen",
+        "spindryer_zeta": "Dämpfung; ab 1 schwingt die Trommel nicht mehr hin und her",
+        "spindryer_z": "Druck aufs Wasser, in Vielfachen seines Gewichts",
+        "spindryer_n": "Drehzahl der Trommel"
+      }
+    }
+  }
+}

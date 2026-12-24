@@ -1,0 +1,202 @@
+{
+  "experiments": {
+    "misjudge": {
+      "at": {
+        "figures": "Zwei Längen stehen nebeneinander, dazu ein wenig Beiwerk: Pfeilspitzen, zusammenlaufende Schienen oder Kreise. Eine Länge ist vorgegeben, die andere lässt sich verstellen.",
+        "do": "Stellen Sie die zweite Länge so ein, dass beide gleich aussehen, und legen Sie dann das Lineal an. Wiederholen Sie es ein paar Mal, auch mit der Figur ohne Beiwerk, und schauen Sie, auf welcher Seite Ihre Fehler liegen.",
+        "private": "Ihre Einstellungen bleiben auf dieser Seite: Nichts wird gespeichert, nichts gesendet. Es ist ein Spiel mit dem Augenmass, kein Sehtest."
+      },
+      "view": {
+        "arrows": "Eine waagrechte Linie mit drei Pfeilspitzen, die sie in zwei Längen teilen",
+        "plain": "Eine waagrechte Linie mit drei kurzen senkrechten Strichen, die sie in zwei Längen teilen",
+        "rails": "Zwei nach oben zusammenlaufende Schienen, dazwischen oben und unten je ein waagrechter Strich",
+        "circles": "Zwei Scheiben, die linke von kleinen Kreisen umgeben, die rechte von grossen",
+        "ruler": "Ein Lineal, nach dem Versuch mit beiden Längen als Balken",
+        "tries": "Alle Versuche auf einer Achse von 20 % zu kurz bis 30 % zu lang, je Figur eine Zeile",
+        "model": "Eine Linie mit drei Pfeilspitzen und darunter ihre zwei Längen in Prozent"
+      },
+      "kind": {
+        "arrows": "Pfeilspitzen",
+        "plain": "Ohne Beiwerk",
+        "rails": "Schienen",
+        "circles": "Kreise"
+      },
+      "ruler": {
+        "match": "Vorgabe: {{n}}",
+        "other": "Ihre Länge: {{n}}"
+      },
+      "run": {
+        "title": "Stellen Sie gleich",
+        "hint": "Eine Länge ist vorgegeben, die andere stellen Sie mit dem Schieber ein. Solange Sie einstellen, verrät die Seite nur die Zahl Ihrer Länge.",
+        "figure": "Figur",
+        "pick_arrows": "Pfeile",
+        "pick_plain": "Ohne",
+        "pick_rails": "Schienen",
+        "pick_circles": "Kreise",
+        "tell": "Lineal anlegen",
+        "next": "Nächster Versuch",
+        "clear": "Versuche löschen",
+        "length": "Ihre Länge",
+        "length_hint": "Am Anfang ist sie abwechselnd zu lang und zu kurz.",
+        "caption_arrows": "Links die Vorgabe, rechts Ihre Länge, jeweils von Spitze zu Spitze.",
+        "caption_plain": "Links die Vorgabe, rechts Ihre Länge, jeweils von Strich zu Strich.",
+        "caption_rails": "Oben die Vorgabe, unten Ihre Länge.",
+        "caption_circles": "Links die Vorgabe, rechts stellen Sie den Durchmesser der Scheibe ein.",
+        "caption_tries": "Jeder Punkt ist ein Versuch: links von null zu kurz, rechts zu lang. Das helle Band ist der 95-%-Bereich des Mittelwerts. Was über den Rand geht, steht am Rand.",
+        "status": {
+          "set_arrows": "Stellen Sie die rechte Länge so ein, dass sie gleich lang aussieht wie die linke.",
+          "set_plain": "Stellen Sie die rechte Länge so ein, dass sie gleich lang aussieht wie die linke.",
+          "set_rails": "Stellen Sie den unteren Strich so ein, dass er gleich lang aussieht wie der obere.",
+          "set_circles": "Stellen Sie die rechte Scheibe so ein, dass sie gleich gross aussieht wie die linke.",
+          "long": "Um {{error}} % zu lang.",
+          "short": "Um {{error}} % zu kurz.",
+          "exact": "Genau getroffen.",
+          "again": "Ein einzelner Versuch kann Zufall sein: Machen Sie noch einen.",
+          "directed": "Im Mittel aus {{n}} Versuchen: {{mean}} % ± {{band}} %. Die Null liegt ausserhalb: Ihr Fehler hat eine Richtung.",
+          "open": "Im Mittel aus {{n}} Versuchen: {{mean}} % ± {{band}} %. Die Null liegt innerhalb: Das kann noch Zufall sein.",
+          "full": "Zehn Versuche mit dieser Figur sind genug. Wählen Sie eine andere oder löschen Sie die Versuche."
+        }
+      },
+      "play": {
+        "title": "Was das Modell einstellt",
+        "hint": "Ein Modell nur für die Pfeilspitzen: Das Auge nimmt als Ende der Linie die Mitte dessen, was um das Ende herum gezeichnet ist. Alle Längen sind Prozent der linken Länge.",
+        "caption": "Diese beiden Längen hält das Modell für gleich. Kreise: der Bereich, über den es mittelt. Punkte: wo es die Enden sieht.",
+        "angle": "Winkel der Pfeilflügel",
+        "angle_hint": "Bei 180° stehen die Flügel senkrecht, darüber klappen sie auf die andere Seite.",
+        "wing": "Länge der Pfeilflügel",
+        "wing_hint": "Vermessen wurde bis 31 %.",
+        "sigma": "Weite des Mittelns",
+        "sigma_hint": "Aus Messungen an vier Personen, im Mittel 9.14 %.",
+        "weight": "Gewicht der Enden",
+        "weight_hint": "Wie viele Verschiebungen eines Endes zusammen den Fehler ausmachen, höchstens 4. Bei vier Personen im Mittel 2.83.",
+        "scatter": "Streuung der Versuche",
+        "scatter_hint": "Angenommen, nicht gemessen.",
+        "tries": "Zahl der Versuche",
+        "error_tile": "Fehler",
+        "shift_tile": "Verschiebung eines Endes",
+        "shift_note": "von der Spitze zur Mitte",
+        "reach_tile": "Reichweite der Flügel",
+        "band_tile": "Unsicherheit des Mittels",
+        "band_note": "± im 95-%-Bereich",
+        "status": {
+          "none": "Ohne Richtung: Für das Modell liegen die Enden dort, wo sie sind.",
+          "longer": "Das Modell stellt die rechte Länge um {{error}} % zu lang ein.",
+          "shorter": "Das Modell stellt die rechte Länge um {{error}} % zu kurz ein.",
+          "clear": "Der 95-%-Bereich nach {{n}} Versuchen reicht von {{low}} bis {{high}} %: Wiederholen hilft nicht, die Null bleibt draussen.",
+          "open": "Der 95-%-Bereich nach {{n}} Versuchen reicht von {{low}} bis {{high}} %: So wenige Versuche zeigen die Richtung noch nicht sicher."
+        }
+      },
+      "chart": {
+        "error": "Fehler, % der Länge",
+        "wing": "Länge der Flügel, % der Linie",
+        "angle": "Winkel der Flügel, °",
+        "short": "kurze Flügel, 5 %",
+        "long": "lange Flügel, 25 %",
+        "caption_wing": "Längere Flügel täuschen mehr, aber nur bis zu etwa einem Fünftel der Linie: Was weiter weg liegt, zählt im Modell kaum mehr.",
+        "caption_angle": "Der Fehler im Modell je nach Winkel. Bei 180°, mit senkrechten Flügeln, ist er null; darüber kehrt er sich um."
+      },
+      "model": {
+        "intro": "Um das Ende einer Linie zu finden, muss das Auge es von dem trennen, was daneben gezeichnet ist. Eine Gruppe um Aleksandr Bulatov in Kaunas nahm 2009 an, dass das nicht ganz gelingt: Als Ende gilt die Mitte von allem, was in einem kleinen, unscharfen Fenster um die Spitze liegt. Pfeilflügel ziehen diese Mitte auf ihre Seite.",
+        "centre": "Man läuft die Flügel entlang und mittelt, wie weit jeder Punkt in Richtung der Linie von der Spitze weg liegt. Punkte nahe der Spitze zählen viel, ferne wenig.",
+        "error": "Drei Pfeilspitzen begrenzen die zwei Längen. Links rücken die Enden für das Auge auseinander, rechts zusammen. Wer beide gleich sehen will, stellt die rechte zu lang ein, um höchstens vier solche Verschiebungen.",
+        "numbers": "Zu Beginn stehen die Mittelwerte von vier Personen, deren Einstellungen die Gruppe mit dem Modell nachgerechnet hat. Damit rückt ein Ende um 3.4 % der Länge, und der Fehler ist 9.8 %. Rechnet man mit den Zahlen jeder Person einzeln, so kommen 7.9 bis 13.5 % heraus. In einem zweiten Versuch der Gruppe, mit Flügeln von 12.5 % und einem Winkel von 120°, lag der Fehler bei etwa 11 %; das Modell gibt dort mit den Startwerten nur 6.9 %.",
+        "scale": "Bei längeren Linien wurde auch das Fenster weiter: Für drei verschiedene Längen war es immer 8 bis 11 % der Linie breit. Deshalb rechnet die Seite in Prozent. Die Figur der Messung war klein, etwa ein Grad gross, mit einem Auge im Dunkeln gesehen und ohne Linie zwischen den Spitzen. Dass die Zahlen auch an Ihrem Bildschirm gelten, ist eine Annahme.",
+        "band": "Wie genau man einen Mittelwert kennt, hängt davon ab, wie stark die Versuche streuen und wie viele es sind.",
+        "repeats": "Mit einer angenommenen Streuung von 4 % ist das Mittel aus fünf Versuchen auf ± 5.0 % bekannt, das aus zehn auf ± 2.9 %. Der Bereich wird enger, aber er schliesst sich um den falschen Wert. Zufall lässt sich wegmitteln, eine Täuschung nicht.",
+        "debate": "Über das Warum wird gestritten. Richard Gregory las die Pfeilspitzen als Ecken von Räumen: Die eine Figur gleicht einer fernen, die andere einer nahen Kante, und das Gehirn rechnet die Entfernung ein. Catherine Howe und Dale Purves halten Erfahrung mit solchen Bildern ebenfalls für den Grund, Ecken aber für kaum beteiligt. In den Messungen aus Kaunas täuschten auch drei Gruppen blosser Punkte, bei kurzen Flügeln etwa gleich stark, obwohl Punkte keine Ecken zeigen.",
+        "others": "Für Schienen und Kreise rechnet das Modell nichts. Bei den Schienen sagen die einen, der obere Strich wirke weiter weg und darum länger; andere verweisen auf den kleineren Abstand zu den Schienen. Bei den Kreisen stehen der Vergleich mit den Nachbarn und die Wirkung naher Umrisse zur Wahl."
+      },
+      "symbols": {
+        "tau": "Verschiebung eines Endes",
+        "w": "Länge eines Pfeilflügels",
+        "sigma": "Weite des Fensters, über das gemittelt wird",
+        "c": "Kosinus des halben Winkels: der Anteil eines Flügels, der in Richtung der Linie zeigt",
+        "alpha": "Winkel zwischen den zwei Flügeln einer Spitze, in Grad",
+        "erf": "Fehlerfunktion: die Fläche unter einer Glockenkurve",
+        "u": "Abstand eines Punktes von der Spitze, dem Flügel entlang",
+        "g": "wie viel dieser Punkt zählt",
+        "F": "Fehler: um welchen Anteil die rechte Länge zu lang eingestellt wird",
+        "A": "Gewicht: wie viele Verschiebungen den Fehler ausmachen, 1 bis 4",
+        "D": "halbe Breite des 95-%-Bereichs, wie die Streuung ein Anteil der Länge",
+        "s": "Streuung der Versuche, ein Anteil der Länge",
+        "n": "Zahl der Versuche",
+        "t": "Wert aus der Tabelle der t-Verteilung, bei fünf Versuchen 2.776",
+        "lines": "Linienlängen"
+      },
+      "computed": {
+        "closed": "Die beiden Integrale lassen sich ausrechnen. Übrig bleibt eine geschlossene Formel; das Bild und die Kurven folgen den Schiebern daher sofort.",
+        "yours": "Ihr Fehler ist der Unterschied der beiden Längen, geteilt durch die Vorgabe. Ab zwei Versuchen rechnet die Seite Mittelwert und Streuung aus und daraus den 95-%-Bereich. Eine Differentialgleichung kommt nicht vor.",
+        "left_out": "Nicht im Modell: warum das Auge überhaupt mittelt, die Linie zwischen den Spitzen, wohin Sie gerade blicken und dass man mit der Übung besser werden kann. Menschen unterscheiden sich stark; Ihr Wert darf weit neben dem des Modells liegen."
+      },
+      "sweet": {
+        "trick": "Für die Pfeilspitzen erklärt es das Modell so: Man verschätzt sich, weil das Auge ein Ende nicht für sich allein sieht. Die Spitze verschmilzt mit dem, was daneben steht, und gemessen wird von einer Mitte zur anderen. Der Fehler ist deshalb keine Unachtsamkeit. Er hat eine Richtung, und auch wer die Täuschung kennt, sieht sie weiter.",
+        "turn": "Im Modell geben die Flügel die Richtung vor. Stehen sie senkrecht, so ziehen sie nach keiner Seite, und der Fehler ist null. Klappen sie um, so wird aus zu lang zu kurz, um gleich viel.",
+        "measured": "Wie gross der Fehler ausfällt, hängt an der Zeichnung und an den Menschen. Bei den Pfeilspitzen fanden Segall, Campbell und Herskovits 1963 in 16 Gruppen aus verschiedenen Ländern mittlere Fehler von 1.4 bis 20.3 %. Bei den Kreisen fanden Knol und andere 2015 höchstens 10 %, und in einem Drittel ihrer 27 Zeichnungen keine nachweisbare Täuschung. Von 59 Personen, die Axelrod und andere in einer Arbeit von 2017 alle drei Figuren einstellen liessen, täuschte sich jede bei jeder: im Mittel am stärksten bei den Pfeilspitzen, dann bei den Kreisen, am schwächsten bei den Schienen.",
+        "tiles": "Auch dort sieht man schief, was gerade ist:",
+        "room": "Auch dort liest das Auge Entfernung, wo keine ist:",
+        "samegrey": "Dasselbe mit Helligkeit, und auch dort stellen Sie nach Augenmass gleich:",
+        "weber": "Wie klein ein Unterschied sein darf, damit man ihn noch sieht:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "misjudge": {
+          "observer": {
+            "title": "Eine der vier Personen: 13.5 %",
+            "setting": "Flügel 31.25 %, Winkel 90°, Weite 9.77 %, Gewicht 3.66: die Zahlen der Person UL.",
+            "reads": "Die Formel der Quelle, mit ihren Zahlen in Bogenminuten.",
+            "why": "Prüft die Formel des Modells mit der Fehlerfunktion einer anderen Rechnung."
+          },
+          "four": {
+            "title": "Das Mittel der vier Personen: 9.8 %",
+            "setting": "Die Startwerte der Seite.",
+            "reads": "Die beiden Integrale hinter der Formel, Punkt für Punkt zusammengezählt.",
+            "why": "Prüft, dass die geschlossene Formel wirklich das Mittel über die Flügel ist. Die Startwerte der Seite sind gerundet, daher die kleine Abweichung."
+          },
+          "turned": {
+            "title": "Umgeklappte Flügel: 9.8 % zu kurz",
+            "setting": "Winkel 270° statt 90°, sonst die Startwerte.",
+            "reads": "Derselbe Betrag mit umgekehrtem Vorzeichen.",
+            "why": "Prüft, dass die Täuschung mit den Flügeln die Seite wechselt.",
+            "step": "Der halbe Winkel ist 135° statt 45°. Sein Kosinus hat denselben Betrag und das andere Vorzeichen; in der Formel steht er einmal für sich und sonst nur im Quadrat."
+          },
+          "short": {
+            "title": "Winzige Flügel: die halbe Reichweite",
+            "setting": "Flügel 1 % der Linie, sonst die Startwerte.",
+            "reads": "Gewicht mal halbe Reichweite der Flügel.",
+            "why": "Prüft das eine Ende der Formel, wo alle Punkte der Flügel gleich viel zählen.",
+            "step": "Ist der Flügel viel kürzer als das Fenster, so ist g überall 1, und die Mitte der Flügel liegt auf halbem Weg: w·c/2. Der Rest ist im Verhältnis ein Quadrat von w/σ und macht hier 0.25 % aus."
+          },
+          "long": {
+            "title": "Lange Flügel: das Fenster allein zählt",
+            "setting": "Flügel 35 % der Linie, sonst die Startwerte.",
+            "reads": "Die Länge der Flügel fällt heraus; es bleiben Fenster und Winkel.",
+            "why": "Prüft das andere Ende der Formel, wo längere Flügel nichts mehr ändern.",
+            "step": "Ist der Flügel viel länger als das Fenster, so geht die Exponentialfunktion gegen 0 und die Fehlerfunktion gegen 1. Übrig bleibt A·σ·√(2/π)·c/(1 + c²)."
+          },
+          "repeats": {
+            "title": "Zehn Versuche: ± 2.9 %",
+            "setting": "10 Versuche mit 4 % Streuung, sonst die Startwerte.",
+            "reads": "Der t-Wert für zehn Versuche mal die Streuung, geteilt durch die Wurzel aus zehn.",
+            "why": "Prüft, wie eng Wiederholen den Bereich um das Mittel macht.",
+            "step": "Die Quellen nennen für zehn Versuche, also neun Freiheitsgrade, den Wert 2.262. Die Streuung eines Mittels ist die eines Versuchs, geteilt durch die Wurzel aus der Zahl der Versuche."
+          }
+        }
+      },
+      "symbols": {
+        "misjudge_F": "Fehler: um welchen Anteil die rechte Länge zu lang eingestellt wird",
+        "misjudge_A": "Gewicht: wie viele Verschiebungen den Fehler ausmachen",
+        "misjudge_sigma": "Weite des Fensters, über das gemittelt wird",
+        "misjudge_c": "Kosinus des halben Winkels zwischen den Flügeln",
+        "misjudge_w": "Länge eines Pfeilflügels",
+        "misjudge_alpha": "Winkel zwischen den zwei Flügeln einer Spitze",
+        "misjudge_erf": "Fehlerfunktion",
+        "misjudge_u": "Abstand eines Punktes von der Spitze, dem Flügel entlang",
+        "misjudge_D": "halbe Breite des 95-%-Bereichs",
+        "misjudge_t": "Wert aus der Tabelle der t-Verteilung",
+        "misjudge_s": "Streuung der Versuche",
+        "misjudge_n": "Zahl der Versuche"
+      }
+    }
+  }
+}

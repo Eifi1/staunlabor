@@ -1,0 +1,197 @@
+{
+  "experiments": {
+    "parrondo": {
+      "at": {
+        "coins": "Sur la table se trouvent les pièces de deux jeux. Au jeu A, vous lancez une pièce qui tombe sur face un tout petit peu moins souvent que sur pile : face gagne un jeton, pile en coûte un.",
+        "each": "Au jeu B, vous comptez d’abord vos jetons. Si leur nombre est divisible par trois, vous lancez une mauvaise pièce qui ne gagne qu’un lancer sur dix, sinon une bonne qui en gagne trois sur quatre. Le jeu B aussi perd à la longue, comme le jeu A.",
+        "turns": "Jouez maintenant à tour de rôle : deux fois A, deux fois B, et on recommence. Ou laissez une pièce équilibrée choisir avant chaque manche. Deux jeux perdants en font un gagnant."
+      },
+      "view_scene": "Les joueurs au-dessus de leurs jetons, et leur répartition entre les restes de la division par trois",
+      "view_chart": "Le capital moyen au fil des manches",
+      "view_trick": "Combien de fois le jeu B lance sa mauvaise pièce, séquence par séquence",
+      "scene": {
+        "round": "Manche {{n}} sur {{of}}",
+        "next_A": "Maintenant : jeu A",
+        "next_B": "Maintenant : jeu B",
+        "next_R": "Maintenant : A ou B, la pièce choisit",
+        "done": "Toutes les manches jouées",
+        "capital": "Jetons",
+        "remainder": "Reste ÷ 3"
+      },
+      "play": {
+        "title": "Deux jeux, beaucoup de joueurs",
+        "hint": "Choisissez la séquence dans laquelle les deux jeux sont joués et laissez jouer. « Toutes les manches » les joue d’un coup jusqu’au bout, « Nouveaux lancers » donne à chaque joueur de nouveaux lancers. En rouge, les capitaux auxquels le jeu B lance la mauvaise pièce.",
+        "pattern": "Séquence des jeux",
+        "patterns": {
+          "A": "Toujours A",
+          "B": "Toujours B",
+          "AB": "En alternance : A B",
+          "AABB": "Deux de chaque : A A B B",
+          "AAABB": "A A A B B",
+          "ABB": "A B B",
+          "ABABB": "A B A B B, la meilleure",
+          "random": "Au hasard, moitié-moitié"
+        },
+        "short": {
+          "A": "le jeu A seul",
+          "B": "le jeu B seul",
+          "AB": "la séquence A B",
+          "AABB": "la séquence A A B B",
+          "AAABB": "la séquence A A A B B",
+          "ABB": "la séquence A B B",
+          "ABABB": "la séquence A B A B B",
+          "random": "l’alternance au hasard"
+        },
+        "per_s": "{{n}}/s",
+        "epsilon": "Handicap ε de chaque pièce",
+        "epsilon_hint": "De combien chaque pièce gagne moins souvent : le jeu A avec ½ − ε, le jeu B avec 1/10 − ε ou 3/4 − ε. Les repères : 0,005 comme chez Harmer et Abbott, et 0,012, à partir duquel deux fois A, deux fois B ne gagne plus en 100 manches.",
+        "rounds": "Manches",
+        "rounds_hint": "Combien de manches joue chaque joueur. Le repère : 100 manches, comme chez Harmer et Abbott.",
+        "players": "Joueurs",
+        "players_hint": "Combien de joueurs jouent en même temps, chacun avec ses propres lancers. Plus ils sont nombreux, plus leur moyenne se rapproche du capital attendu. Le repère : 1000, comme au début.",
+        "caption": "Chaque barre compte les joueurs qui ont autant de jetons ; en rouge, les capitaux divisibles par trois, auxquels le jeu B lance la mauvaise pièce. En bleu pointillé, le capital moyen attendu ; en violet, la moyenne des joueurs. À droite, la part des joueurs dont le capital laisse le reste 0, 1 ou 2 dans la division par trois ; le trait bleu est la part attendue, en pointillé un tiers.",
+        "all": "Toutes les manches",
+        "redraw": "Nouveaux lancers",
+        "status": {
+          "round": "Manche {{n}} sur {{of}} : les {{players}} joueurs ont en moyenne {{mean}} jetons, on en attend {{expected}} ; {{ahead}} % sont gagnants.",
+          "wins": "À la longue, {{pattern}} gagne {{rate}} jeton par manche : le jeu B ne fait que {{bad}} % de ses lancers avec la mauvaise pièce, moins que les {{even}} % où ils s’équilibreraient, et gagne plus que A ne perd.",
+          "loses_b": "À la longue, {{pattern}} perd {{rate}} jeton par manche : le jeu B fait {{bad}} % de ses lancers avec la mauvaise pièce, plus que les {{even}} % où ils s’équilibreraient.",
+          "loses_a": "À la longue, {{pattern}} perd {{rate}} jeton par manche : le jeu B ne fait que {{bad}} % de ses lancers avec la mauvaise pièce, moins de {{even}} %, mais gagne moins que A ne perd.",
+          "a_only": "À la longue, {{pattern}} perd {{rate}} jeton par manche, deux fois ε.",
+          "fair": "À la longue, {{pattern}} ne gagne ni ne perd."
+        },
+        "rate": "Gain par manche à la longue",
+        "mean": "Attendu après {{n}} manches",
+        "rate_b": "Jeu B seul, par manche",
+        "bad": "B lance la mauvaise pièce",
+        "no_b": "pas de jeu B",
+        "even": "Équilibre à",
+        "critical": "Gagne à la longue jusqu’à ε",
+        "critical_rounds": "Gagne après {{n}} manches jusqu’à ε",
+        "never": "ne gagne jamais",
+        "forget": "Départ oublié après",
+        "rounds_unit": "manches"
+      },
+      "chart": {
+        "caption": "Le capital moyen au fil des manches, à partir de zéro : en bleu l’attendu pour la séquence choisie, en pointillé pour A seul et B seul, en violet la moyenne des joueurs jusqu’à la manche actuelle.",
+        "rounds": "manches",
+        "axis": "Jetons",
+        "a": "A",
+        "b": "B",
+        "random": "Hasard"
+      },
+      "trick": {
+        "caption": "La part des lancers du jeu B faits à la longue avec la mauvaise pièce, pour chaque séquence avec l’ε choisi plus haut. En pointillé, la part où les lancers de B s’équilibreraient ; à droite, le gain par manche. Une séquence ne peut gagner qu’à gauche de la ligne.",
+        "even": "équilibre : {{share}}",
+        "gain": "par manche"
+      },
+      "model": {
+        "intro": "À chaque manche, on gagne ou on perd un jeton. Pour les pièces, seul compte le reste que laisse votre capital dans la division par trois.",
+        "games": "Le jeu A lance une pièce qui gagne avec p_A. Le jeu B regarde d’abord le capital X : s’il est divisible par trois, il lance la mauvaise pièce, sinon la bonne (Harmer et Abbott, 1999, avec les nombres de Parrondo).",
+        "games_numbers": "Avec ε = 0,005, le jeu A gagne avec 0,495, le jeu B avec 0,095 ou 0,745. Le jeu A seul perd 2ε = 0,01 jeton par manche, un en 100 manches.",
+        "chain_intro": "Comme seul le reste compte, trois nombres suffisent : la probabilité d’être au reste 0, 1 ou 2 après n manches. Une manche les déplace par une matrice, et le gain attendu de la manche en découle.",
+        "chain": "Depuis le reste 0, un gain mène au reste 1, une perte au reste 2 ; depuis le reste 2, un gain mène au reste 0. Chaque colonne de la matrice est un reste d’où l’on joue, chaque ligne un reste où l’on arrive.",
+        "alone_intro": "Le jeu B seul ne lance pas sa mauvaise pièce dans un tiers des manches. Depuis un multiple de trois, il perd presque toujours et tombe au reste 2 ; de là, la bonne pièce le ramène presque toujours. À la longue, les restes s’établissent ainsi :",
+        "alone": "Avec ε = 0, le jeu B est sur un multiple de trois dans 5/13 des manches, plus d’un tiers, et gagne ainsi exactement la moitié des manches : il est équitable (Parrondo, Harmer et Abbott, 2000).",
+        "alone_numbers": "Avec ε = 0,005, le jeu B lance la mauvaise pièce dans 38,36 % des manches et perd 0,0087 jeton par manche, 1,39 en 100 manches.",
+        "key": "Un jeu dont les pièces ne dépendent que du reste gagne à la longue si le produit de ses chances de gagner sur les trois restes dépasse celui de ses chances de perdre, et perd s’il est plus petit (Key, Klosek et Abbott, 2002). Pour le jeu B, avec ε = 0, les deux valent 9/160.",
+        "key_numbers": "Avec ε = 0,005, c’est 0,0527 contre 0,0588 : le jeu B perd. Si une pièce équilibrée choisit A ou B avant chaque manche, c’est 0,1134 contre 0,1018 : le jeu mélangé gagne.",
+        "rate": "À la longue, une séquence gagne par manche ce que perdent ses manches de A et gagnent ses manches de B. Les manches de B dépendent de la part b où B lance la mauvaise pièce : en dessous de b*, elles gagnent.",
+        "rate_numbers": "Avec ε = 0,005, b* vaut 37,69 %, et le jeu B seul est au-dessus avec 38,36 %. Deux fois A, deux fois B ramène b à 34,67 % : les manches de B gagnent 0,0393 jeton, celles de A en perdent 0,01, et la séquence gagne 0,0147 jeton par manche, 1,39 en 100 manches.",
+        "mixed": "Si une pièce équilibrée choisit A ou B avant chaque manche, on gagne avec la moyenne des deux chances. Avec ε = 0, on n’est alors sur un multiple de trois que dans 245/709 = 34,6 % des manches, et le jeu gagne 18/709 = 0,0254 jeton par manche (Parrondo, Harmer et Abbott, 2000 ; Ethier et Lee, 2019).",
+        "mixed_numbers": "Avec ε = 0,005, l’alternance au hasard gagne 0,0157 jeton par manche, 1,29 en 100 manches.",
+        "patterns": "Toute séquence ne gagne pas : A B, A B, … perd à la longue 0,0067 jeton par manche avec ε = 0,005, et avec ε = 0 c’est le seul mélange qui reste équitable. A A A B B gagne 2,05 jetons en 100 manches, A B B avec ε = 0 gagne 2416/35601 = 0,0679 par manche, et la meilleure de toutes est A B A B B avec 0,0757 (Dinis, 2008). Deux fois A, deux fois B gagne à la longue jusqu’à ε = 0,0124, après 100 manches jusqu’à 0,0121 ; Harmer et Abbott ont lu « environ 0,012 ».",
+        "ratchet": "Juan Parrondo a inventé ces jeux en 1996 comme image d’un cliquet brownien : des particules dans un potentiel en dents de scie qu’on allume et qu’on éteint montent, alors que chacun des deux états, seul, les fait descendre. Le jeu B est la dent de scie où les capitaux s’amassent ; le jeu A l’éteint, et les capitaux s’étalent des deux côtés jusqu’à ce que B les rattrape."
+      },
+      "computed": {
+        "system": "Le calcul porte sur les trois probabilités des restes, non sur des joueurs isolés : chaque manche est une multiplication par la matrice de son jeu, et le capital que tous les joueurs attendent en moyenne est la somme des gains attendus. Une séquence de L jeux se répète, et avec elle le produit T de ses matrices.",
+        "eigen": "À la longue, les restes au début de chaque cycle se trouvent là où T ne les change plus : au vecteur propre de T pour la valeur propre 1. Avec trois états, chacune de ses composantes est un mineur principal de I − T. Les deux autres valeurs propres disent à quelle vitesse le départ est oublié.",
+        "eigen_numbers": "Avec ε = 0,005, chaque manche laisse le facteur 0,661 de l’influence du départ pour deux fois A, deux fois B : après 11 manches, il en reste un centième. Pour le jeu B seul, le facteur est 0,872, et il faut 34 manches.",
+        "crowd": "Les joueurs tirent avec leur propre générateur aléatoire (Mulberry32), le joueur j à partir de la graine plus j. À chaque manche, chacun tire deux nombres : le premier choisit le jeu là où la séquence est au hasard, le second lance la pièce. Les deux sont tirés dans chaque séquence, si bien que toutes les séquences rencontrent les mêmes lancers. « Nouveaux lancers » avance la graine du nombre de joueurs.",
+        "solved": "Tout le reste, la page le calcule exactement, sans simulation : le capital attendu manche après manche, les restes à la longue, le gain par manche et, en coupant l’intervalle en deux encore et encore, l’ε auquel une séquence cesse de gagner. Les joueurs montrent combien les capitaux isolés se dispersent autour de cette moyenne. Le navigateur calcule la même chose que le serveur.",
+        "left_out": "Laissés de côté : les jeux dont les pièces dépendent des derniers résultats plutôt que du capital (Parrondo, Harmer et Abbott, 2000) ; d’autres diviseurs que trois et d’autres pièces ; un joueur qui choisit le jeu selon son capital, ce qui ne ferait plus deux jeux mais un troisième ; le cliquet continu lui-même ; des mises de plus d’un jeton, et la ruine d’un joueur."
+      },
+      "sweet": {
+        "trick": "Le jeu B n’est mauvais que parce qu’il se tend à lui-même un piège : depuis un multiple de trois, il descend presque toujours d’une marche, et la bonne pièce le ramène devant la mauvaise. Les manches de A secouent le capital hors de ce piège. Ensuite, B se trouve moins souvent devant la mauvaise pièce, et ses lancers gagnent plus que ceux de A ne perdent.",
+        "numbers": "Avec ε = 0,005, le jeu B seul fait 38,4 % de ses lancers avec la mauvaise pièce ; ils s’équilibreraient à 37,7 %. Deux fois A, deux fois B ramène la part à 34,7 %, l’alternance au hasard à 34,5 %, A B B à 30,7 % et A B A B B à 28,8 %. Seule A B reste au-dessus avec 38,0 % et perd."
+      },
+      "symbols": {
+        "pA": "chance de gagner du jeu A par manche",
+        "pB": "chance de gagner du jeu B au capital X",
+        "p12": "chance de gagner de la mauvaise et de la bonne pièce du jeu B",
+        "X": "capital en jetons",
+        "unit": "jetons",
+        "eps": "handicap de chaque pièce",
+        "sn": "probabilités des restes 0, 1, 2 après n manches",
+        "Pg": "matrice d’une manche du jeu g",
+        "r": "reste du capital dans la division par trois",
+        "gn": "gain attendu de la manche n",
+        "pi": "probabilités des restes à la longue",
+        "mu": "gain par manche à la longue",
+        "sAB": "parts des manches de A et de B",
+        "b": "part des lancers de B avec la mauvaise pièce",
+        "bstar": "part où les lancers de B s’équilibrent",
+        "pmix": "chance de gagner quand une pièce équilibrée choisit le jeu",
+        "pimix": "probabilités des restes à la longue quand une pièce choisit le jeu",
+        "T": "matrice d’un cycle entier de la séquence",
+        "L": "nombre de jeux de la séquence",
+        "minor": "I − T sans la ligne ni la colonne i",
+        "lambda": "les deux autres valeurs propres de T"
+      }
+    },
+    "checks": {
+      "cases": {
+        "parrondo": {
+          "alone": {
+            "title": "Le jeu B seul : la mauvaise pièce dans 5/13 des manches",
+            "setting": "Le jeu B seul, sans handicap (ε = 0), 100 manches.",
+            "reads": "En raison des règles mêmes du jeu B, la probabilité d’être sur un multiple de trois dépasse 1/3. La distribution stationnaire du reste de la division par trois avec ε = 0 est π0 = 5/13, π1 = 2/13, π2 = 6/13. Que le jeu soit équitable, π0·p1 + (π1 + π2)·p2 = 1/2 le montre.",
+            "why": "Vérifie les restes à la longue, tirés des mineurs principaux de la page, contre les fractions de la source : 5/13 = 0,3846, et non un tiers."
+          },
+          "switched": {
+            "title": "Alternés au hasard : 245/709",
+            "setting": "A ou B, choisi par une pièce équilibrée avant chaque manche, sans handicap, 100 manches.",
+            "reads": "Quand la pièce A entre en jeu, la distribution stationnaire change : en alternant A et B au hasard, π0′ = 245/709, π1′ = 180/709, π2′ = 284/709. Le jeu n’est plus équitable, car π0′ = 0,346 est plus proche de 1/3 que π0 = 0,385 ; la bonne pièce est jouée plus souvent qu’avant.",
+            "why": "Vérifie les restes à la longue du jeu mélangé contre la source : 245/709 = 0,3456."
+          },
+          "steady": {
+            "title": "Le jeu B avec ε = 0,005 : la mauvaise pièce dans 0,3836 des manches",
+            "setting": "Le jeu B seul, ε = 0,005, 100 manches.",
+            "reads": "Harmer et Abbott montrent par simulation qu’avec M = 3 et ε = 0,005, le jeu B aussi perd presque sûrement. La matrice de transition de la chaîne de Markov montre qu’à la longue la pièce 2, la mauvaise, est lancée dans 0,3836 des manches, la pièce 3 dans 0,6164.",
+            "why": "Vérifie la part de la mauvaise pièce avec handicap contre les quatre chiffres de la source : la page donne 0,383612."
+          },
+          "best": {
+            "title": "La meilleure séquence, A B A B B : 0,0757 jeton par manche",
+            "setting": "A B A B B, encore et encore, sans handicap, 100 manches.",
+            "reads": "Dinis (2008) a trouvé que la séquence A B A B B a le plus grand gain par manche à la longue, à savoir µ(ABABB) = 3613392/47747645 ≈ 0,0756769.",
+            "why": "Vérifie le gain par manche à la longue, tiré des restes au début de chaque cycle, contre la fraction exacte d’Ethier et Lee."
+          },
+          "two_two": {
+            "title": "Deux fois A, deux fois B, 100 manches : 1,37 sur la fig. 3",
+            "setting": "A A B B, encore et encore, ε = 0,005, 100 manches à partir de zéro.",
+            "reads": "Harmer et Abbott jouent deux fois A, deux fois B, et ainsi de suite : on se met à gagner. Leur fig. 3 montre les séquences [a, b] avec ε = 0,005 sur 100 parties, en moyenne sur 50 000 séries ; la ligne [2,2] se termine à 1,37.",
+            "why": "Vérifie le capital attendu après 100 manches, calculé exactement, contre la simulation lue : 1,39 contre 1,37. Un dixième est permis : trois erreurs types de leurs 50 000 séries et la lecture."
+          },
+          "critical": {
+            "title": "Deux fois A, deux fois B gagne jusqu’à ε = 0,012",
+            "setting": "A A B B, ε = 0,012, 100 manches : tout juste encore gagnant.",
+            "reads": "Quand ε augmente, le gain baisse jusqu’à une valeur critique, environ 0,012 (l’encart de la fig. 3), à laquelle alterner les jeux ne donne plus d’espérance de gain. L’encart montre le résultat après la 100e partie.",
+            "why": "Vérifie l’ε auquel le capital attendu après 100 manches s’annule, cherché en coupant l’intervalle en deux : 0,01206 contre « environ 0,012 ». 5 % sont permis, un dixième de l’écart entre les graduations."
+          }
+        }
+      },
+      "symbols": {
+        "parrondo_pi0": "part des manches sur un multiple de trois, avec la mauvaise pièce",
+        "parrondo_pi12": "parts des manches aux restes 1 et 2",
+        "parrondo_p12": "chance de gagner de la mauvaise et de la bonne pièce",
+        "parrondo_pi0mix": "part des manches sur un multiple de trois quand une pièce choisit le jeu",
+        "parrondo_pmix": "chance de gagner au reste 0 et aux autres quand une pièce choisit le jeu",
+        "parrondo_M": "diviseur selon lequel le jeu B choisit sa pièce",
+        "parrondo_eps": "handicap de chaque pièce",
+        "parrondo_mu": "gain par manche à la longue",
+        "parrondo_X100": "capital moyen après 100 manches, à partir de zéro",
+        "parrondo_epsc": "handicap auquel la séquence cesse de gagner"
+      }
+    }
+  }
+}

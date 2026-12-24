@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "terrella": {
+      "at": {
+        "globe": "A small metal globe with a magnet inside stands in a large glass sphere filled with thin gas.",
+        "stream": "At the press of a button a voltage sends electrons at the globe, an artificial solar wind. Where they meet the gas near the globe it glows: round the poles, an aurora in miniature.",
+        "magnet": "Change the magnetic field at the north pole, and the glow moves with it."
+      },
+      "play": {
+        "title": "Electrons on the terrella",
+        "hint": "The electrons come from the left. Make the magnet stronger or weaker, the electrons faster or slower, and tilt the magnet: where do they strike now?",
+        "side_view": "The globe from the side with the magnet's field lines, Störmer's forbidden ring and the electrons flying in; {{struck}} strikes",
+        "pole_view": "The strikes seen from above the north pole and from below the south pole",
+        "caption": "Left, from the side: the electrons from the left, the field lines in colour, Störmer's forbidden ring dashed. Right, the strikes seen from above the north pole and from below the south pole, with the circles at 30° and 60° latitude and Störmer's latitude dashed. The electrons fly far slower than they really do.",
+        "north": "North pole",
+        "south": "South pole",
+        "restart": "Start again",
+        "field": "Magnetic field at the globe's equator",
+        "field_hint": "The page starts at 34 mT. A stronger magnet pushes the strikes towards the poles.",
+        "energy": "Electrons' energy",
+        "energy_hint": "The page starts at 1 keV, some 19 000 km a second. Slower electrons are turned more.",
+        "tilt": "Magnet's tilt",
+        "tilt_hint": "Positive leans the north pole towards the electrons, negative away from them.",
+        "status": {
+          "flying": "{{sent}} electrons on their way, no strike yet.",
+          "struck": "{{struck}} of {{sent}} electrons have struck the globe, none nearer the equator than {{lowest}}° latitude. Störmer's limit lies at {{limit}}°.",
+          "open": "{{struck}} of {{sent}} electrons have struck the globe, the lowest at {{lowest}}° latitude. The magnet is so weak that Störmer closes no latitude."
+        },
+        "gyro": "Gyroradius at the equator",
+        "stormer": "Störmer length",
+        "limit": "Störmer's limit",
+        "lowest": "Lowest strike",
+        "sent": "Electrons",
+        "struck": "Strikes"
+      },
+      "chart": {
+        "label": "The {{count}} strikes by their magnetic latitude",
+        "axis": "Magnetic latitude: south on the left, north on the right",
+        "caption": "How many electrons strike at which magnetic latitude, in bands of 3°; dashed, Störmer's limit in the north and in the south."
+      },
+      "model": {
+        "intro": "A magnetic field pushes an electron sideways, never forwards or backwards: it changes its direction, not its speed. The page follows every electron along its path.",
+        "path": "The direction of flight turns along the way, the more the stronger the field across the path and the smaller the momentum. At 1 keV, γ = 1.002: hardly any relativity yet.",
+        "dipole_intro": "Outside the globe, the magnet inside acts like a dipole at its centre.",
+        "dipole": "A dipole's field. At the globe's equator its strength is B₀, at its poles twice that. The page gives the magnet by B₀: 34 mT is a moment of 42.5 A·m².",
+        "gyro_intro": "In an even field an electron would run on a circle.",
+        "gyro": "The gyroradius, the radius of that circle. At 1 keV and 34 mT it is 3.1 mm at the globe's equator and half that at its poles.",
+        "stormer_intro": "Carl Størmer worked out where charged particles from far away can get to in a dipole's field. The length that decides it now bears his name.",
+        "stormer": "The Störmer length, and Störmer's limit: an electron from far away never comes nearer the centre than r at the magnetic latitude λ. The forbidden region is a ring round the equator. On the page C_st = 20 cm, four times the globe's radius; the ring reaches 8.3 cm out at the equator and meets the globe at 42.3° latitude.",
+        "rings": "So the electrons strike the globe only north and south of Störmer's latitude. Of the page's first 3000 electrons 40 strike, 19 in the north and 21 in the south, all between 43.6° and 64.5° latitude; the rest fly on. As they all come from the same side, they land in patches within these bands.",
+        "tilt": "Lean the magnet 30° towards the electrons and 7 of 3000 strike, all in the north between 68° and 71°; lean it away and 9 strike, all in the south. A weak magnet with fast electrons (5 mT, 5 keV) closes nothing: then 402 of 3000 strike, down to the equator."
+      },
+      "computed": {
+        "system": "The page computes in globe radii and the field in units of B₀. Then a path depends on one number only, κ = a/r_g0, the globe's radius in gyroradii at the equator (15.9 at 1 keV and 34 mT), and on the magnet's tilt.",
+        "boris": "A step after Boris, as in plasma physics' particle codes: the direction is turned, then the electron moves on by h. With no electric field the step is a pure turn; the speed stays the same to the last digits.",
+        "step": "The step h is the shorter of two: the direction turns by at most 0.1 rad a step, and h is at most 2 % of the distance from the centre. The turn uses the mean h̄ of the last step and this one. With this step's length alone, Störmer's conserved quantity drifted away until electrons struck where Störmer forbids.",
+        "integral": "Störmer's conserved quantity: the angular momentum about the magnet's axis, the field's share included. The steps keep it to half a percent at every strike.",
+        "stream": "The electrons start 16 globe radii left of the centre, all with the same energy, their direction at most 5.7° off the stream's, from a window across the stream that grows with the Störmer length. Electrons from farther out do not reach the globe; the page does not send them. Each electron draws its random numbers from a seed of its own, so the n-th electron always flies the same.",
+        "left_out": "Left out: the gas, its glow and the discharge that gives the electrons their energy (here they are simply given it, not accelerated by a field); the electric field and the space charge of the electrons and ions; collisions, which turn them aside in the real glass sphere; that the magnet in a real globe is no point. Assumed, as the build is not published: a globe 10 cm across, 34 mT at its equator, electrons of 1 keV."
+      },
+      "sweet": {
+        "trick": "The trick: the field rings the globe's equator with a region no electron from outside can enter. Only near the poles, where the field lines run into the globe, do they get through.",
+        "numbers": "The stronger the magnet and the slower the electrons, the longer the Störmer length and the nearer the poles the limit: 50.8° at 60 mT, 58.3° with electrons of 0.25 keV; at 17 mT and 1 keV only 24.9°.",
+        "energy": "{{kev}} keV",
+        "latitude": "Störmer's limit",
+        "field": "Magnetic field at the equator",
+        "yours": "Your magnet",
+        "caption": "Störmer's limit over the magnet's strength, for electrons of 0.25, 1 and 5 keV; upright, your setting."
+      },
+      "symbols": {
+        "v_hat": "the electron's direction of flight, a unit vector",
+        "s": "distance along the path",
+        "q": "the electron's charge, −e",
+        "p": "the electron's momentum",
+        "B": "magnetic field",
+        "gamma": "Lorentz factor",
+        "m": "the electron's mass",
+        "v": "speed",
+        "c": "speed of light",
+        "EK": "kinetic energy",
+        "mu0": "magnetic constant",
+        "r": "place, from the globe's centre",
+        "M": "the magnet's magnetic moment",
+        "B0": "field at the globe's equator",
+        "a": "the globe's radius",
+        "rg": "gyroradius",
+        "B_abs": "strength of the field across the path",
+        "Cst": "Störmer length",
+        "rg0": "gyroradius in the field B₀",
+        "r_abs": "distance from the centre",
+        "lambda": "magnetic latitude",
+        "u": "direction of flight before and after the turn",
+        "x": "place, in globe radii",
+        "b": "field at x, in units of B₀",
+        "kappa": "the globe's radius in gyroradii at the equator, a/r_g0",
+        "h": "length of the step",
+        "h_bar": "mean of the last step and this one",
+        "p_phi": "angular momentum about the magnet's axis, the field's share included",
+        "rho": "distance from the magnet's axis",
+        "v_phi": "share of the direction of flight round the axis"
+      }
+    },
+    "checks": {
+      "cases": {
+        "terrella": {
+          "gyroradius": {
+            "title": "The gyroradius at the equator: 3.138 mm",
+            "setting": "The page as it starts: 34 mT at the globe's equator, electrons of 1 keV.",
+            "reads": "For relativistic particles r_c = p⊥/(|q|·B) = γ·m·v⊥/(|q|·B), γ the Lorentz factor; this holds also for slow ones. The kinetic energy is the total energy γ·m·c² minus the rest energy m·c². The electron's mass: 9.1093837139 · 10⁻³¹ kg.",
+            "why": "Checks the gyroradius the page shows and makes κ of. By hand: γ = 1 + 1 keV/(m·c²) = 1.00196, v = c·√(1 − 1/γ²) = 18.728 Mm/s, r = γ·m·v/(e·B) = 3.138 mm."
+          },
+          "dipole": {
+            "title": "The field on the globe at 50° latitude: 56.49 mT",
+            "setting": "The magnet leant 30° towards the electrons; the field on the globe at 50° magnetic latitude.",
+            "reads": "A dipole's field is B = μ₀/(4π)·[3r(m·r)/r⁵ − m/r³]; with the moment along the z-axis, more simply H = |m|/(4π·r³)·(2·cos θ·r̂ + sin θ·θ̂).",
+            "why": "Checks the field every step of every path uses, at a place off every axis. By hand: at the equator B₀ = μ₀M/(4πa³) = 34 mT, at θ = 40° from the pole B = B₀·√(4·cos²40° + sin²40°) = 34 mT · 1.6614 = 56.49 mT."
+          },
+          "stormer": {
+            "title": "The Störmer length: 19.96 cm",
+            "setting": "The page as it starts.",
+            "reads": "The factor C_st = √(M·q·μ₀/(4π·γ·m·v)) has the dimensions of length and is called the Störmer length; it sets how far the forbidden region reaches.",
+            "why": "Checks the page's Störmer length. By hand: M = 4π·a³·B₀/μ₀ = 42.5 A·m², γ·m·v = 1.7093 · 10⁻²³ kg·m/s, C_st = √(42.5 · 1.602 · 10⁻¹⁹ · 10⁻⁷/(1.7093 · 10⁻²³)) m = 19.96 cm, four times the globe's radius."
+          },
+          "ring": {
+            "title": "The lowest strike: 43.59° against Störmer's 42.28°",
+            "setting": "The page as it starts; its first 3000 electrons.",
+            "reads": "A particle arriving from a large distance can never enter an inner forbidden region whose boundary is r = C_st·cos²λ/(1 + √(1 + cos³λ)), λ the magnetic latitude and r the distance from the dipole's centre.",
+            "why": "Checks the paths against Störmer's theory: no strike lies nearer the equator than Störmer's latitude, and the lowest of the first 3000 electrons' 40 strikes lies 1.3° above it (3.1 %). 5 % are allowed, upwards only.",
+            "step": "The boundary meets the globe where r = a: C_st·cos²λ/(1 + √(1 + cos³λ)) = a, with C_st = 19.96 cm and a = 5 cm solved by halving, λ = 42.28°. That the lowest strike comes close to this latitude from above the source does not write; it gives the boundary."
+          },
+          "speed": {
+            "title": "The speed at the end of the longest flight: 18.728 Mm/s",
+            "setting": "The page as it starts; the longest flight of its first 3000 electrons, 3161 steps.",
+            "reads": "In a static magnetic field with no electric field the Lorentz force is always perpendicular to the path, so the particle's speed is constant. The Boris step: u′ = u + (u + u × h) × s, h = q′·B, s = 2h/(1 + h²), q′ = Δt·q/(2m).",
+            "why": "Checks that the page's steps do not change the speed: after 3161 steps it is off by 4 · 10⁻¹⁴, the rounding of the last digits. By hand: v = c·√(1 − 1/γ²) = 18.728 Mm/s.",
+            "step": "With no electric field the step works (v_{k+1/2} − v_{k−1/2})/Δt = q/m·(v_{k+1/2} + v_{k−1/2})/2 × B: the change is perpendicular to the sum of the two velocities, so |v_{k+1/2}|² − |v_{k−1/2}|² = (v_{k+1/2} − v_{k−1/2})·(v_{k+1/2} + v_{k−1/2}) = 0. The source does not write this out; it gives the step."
+          }
+        }
+      },
+      "symbols": {
+        "terrella_rc": "gyroradius",
+        "terrella_gamma": "Lorentz factor",
+        "terrella_m": "the electron's mass",
+        "terrella_v": "the electron's speed",
+        "terrella_q": "the electron's charge",
+        "terrella_B": "magnetic field",
+        "terrella_EK": "kinetic energy",
+        "terrella_c": "speed of light",
+        "terrella_mu0": "magnetic constant",
+        "terrella_M": "the magnet's magnetic moment",
+        "terrella_a": "the globe's radius",
+        "terrella_theta": "angle from the magnet's pole",
+        "terrella_B0": "field at the globe's equator",
+        "terrella_Cst": "Störmer length",
+        "terrella_lambda": "magnetic latitude",
+        "terrella_vk": "velocity before and after a step",
+        "terrella_dt": "time step"
+      }
+    }
+  }
+}

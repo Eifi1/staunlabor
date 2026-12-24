@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "drum": {
+      "at": {
+        "membrane": "Eine runde Membran, 30 cm im Durchmesser, ist straff über einen Ring gespannt. Sie schwingt über hundertmal pro Sekunde, viel zu schnell für das Auge: Man sieht nur ein Flimmern.",
+        "lamp": "Im Dunkeln beleuchtet sie nur eine Blitzlampe, deren Takt Sie einstellen. Blitzt sie fast so oft, wie die Membran schwingt, scheint die Membran langsam zu schwingen; blitzt sie genau so oft, erstarrt sie. Dann sieht man ihr Muster: Ringe und Speichen, die stillstehen.",
+        "strike": "Mit einem Schlägel angeschlagen, schwingt die Membran in vielen Formen zugleich. Lässt sie sich dann auch einfrieren?"
+      },
+      "view_top": "Die Membran von oben",
+      "view_mesh": "Die Membran schräg von der Seite",
+      "view_ladder": "Die Töne der Membran gegen die ganzen Vielfachen des tiefsten",
+      "view_trick": "Wie schnell jede Schwingung scheint, wenn die Lampe im tiefsten Ton blitzt",
+      "play": {
+        "title": "Die Membran unter der Blitzlampe",
+        "hint": "Wählen Sie eine Schwingungsform, oder tippen Sie auf die Membran, um sie dort anzuschlagen. Bringen Sie die Lampe nahe an den Ton: Die Bewegung wird langsam und steht schliesslich still.",
+        "excitation": "Anregung",
+        "excitations": {
+          "mode": "Eine Form",
+          "strike": "Angeschlagen"
+        },
+        "mode": "Schwingungsform (Durchmesser, Kreise)",
+        "in_time": "Im Takt blitzen",
+        "slower": "1 Hz langsamer",
+        "lamp": "Blitze pro Sekunde",
+        "lamp_hint": "Die Seite beginnt bei 217 Hz. Tippen Sie eine Zahl ein, um genau zu treffen. Die Marke zeigt den Ton der gewählten Form: Blitzt die Lampe so oft, halb oder ein Drittel so oft, steht die Form still.",
+        "tension": "Spannung",
+        "tension_hint": "Die Seite beginnt bei 400 N pro Meter Rand. Viermal so viel verdoppelt jeden Ton; die Lampe bleibt, wo sie ist.",
+        "strike_at": "Anschlagstelle, Abstand von der Mitte",
+        "strike_hint": "In der Mitte angeschlagen, schwingen nur die Ringe. Die Marke bei 43.6 % ist der Knotenkreis der Form (0, 2): Dort angeschlagen, fehlt sie.",
+        "tone": "Ton der Form",
+        "ratio": "Mal der tiefsten",
+        "seen": "Scheinbare Schwingung",
+        "still": "steht still",
+        "speed": "Wellengeschwindigkeit",
+        "none": "keine Form",
+        "caption": "Gezeichnet, wie die Blitze die Membran zeigen: Das Bild bleibt bis zum nächsten Blitz stehen. Rot hebt sie sich, blau senkt sie sich, gestrichelt die Knotenlinien. Die Auslenkung ist stark überhöht.",
+        "status": {
+          "mode": "Form ({{m}}, {{n}}) mit {{hz}} Hz, die Lampe blitzt {{lamp}}-mal pro Sekunde: Die Membran scheint {{seen}}-mal pro Sekunde zu schwingen.",
+          "still": "Form ({{m}}, {{n}}) mit {{hz}} Hz, die Lampe blitzt {{lamp}}-mal pro Sekunde: Die Membran steht still.",
+          "struck": "Angeschlagen bei {{at}} % des Radius. Still steht: {{still}}. Die tiefsten anderen Formen scheinen mit {{others}} Hz zu schwingen."
+        }
+      },
+      "ladder": {
+        "axis": "Ton / tiefster",
+        "caption": "Die Töne der 17 tiefsten Formen als Vielfache des tiefsten; gestrichelt die ganzen Vielfachen, bei denen die Obertöne einer Saite liegen. Rot die gewählte Form. Angeschlagen ist jeder Strich so hoch, wie stark die Form schwingt (quadratisches Mittel über die Membran, die stärkste voll)."
+      },
+      "trick": {
+        "axis_seen": "scheinbar / tiefster",
+        "axis_tone": "Ton / tiefster",
+        "caption": "Wie schnell jede Schwingung zu schwingen scheint, wenn die Lampe im Takt des tiefsten Tons blitzt, als Anteil an ihm; nach rechts ihr Ton als Vielfaches des tiefsten. Hohl: die Obertöne einer Saite, alle bei null. Gefüllt: die Töne der Membran. Gestrichelt: die Zacken, auf denen jeder Ton liegt."
+      },
+      "model": {
+        "intro": "Die Membran der Seite misst 30 cm im Durchmesser, wiegt 0.25 kg pro Quadratmeter und ist mit 400 N pro Meter Rand gespannt. Wellen laufen auf ihr mit 40 m/s.",
+        "wave": "Eine ideale Membran hat keine eigene Steifigkeit; nur die Spannung zieht sie zurück, und am Rand ist sie festgehalten. Ihre kleine Auslenkung gehorcht der Wellengleichung, und die Wellen laufen mit der Wurzel aus Spannung durch Masse pro Fläche.",
+        "modes_intro": "In Polarkoordinaten getrennt, gibt es Schwingungen, die ihre Form behalten: die Schwingungsformen. Die Form (m, n) hat m Knotendurchmesser und n Knotenkreise, den Rand mitgezählt.",
+        "modes": "Jede Form schwingt mit ihrer eigenen Frequenz. Damit der Rand stillsteht, muss j_mn eine Nullstelle der Bessel-Funktion J_m sein, die n-te.",
+        "bessel": "Die Bessel-Funktion als Potenzreihe. Die Seite summiert sie, bis ein Glied die Summe nicht mehr ändert.",
+        "zeros": "Ihre ersten Nullstellen: j₀₁ = 2.405, j₁₁ = 3.832, j₂₁ = 5.136, j₀₂ = 5.520. Darum stehen die Töne der Membran im Verhältnis 1 : 1.593 : 2.136 : 2.295 : 2.653 : 2.917, keine ganzen Zahlen wie bei einer Saite. Auf der Membran der Seite sind das 102.1, 162.6, 218.0 und 234.3 Hz für die ersten vier. Die Seite zeigt die 17 Formen unter dem Fünffachen des tiefsten Tons.",
+        "rings": "Die inneren Knotenkreise liegen bei j_mk/j_mn des Radius: der Ring der Form (0, 2) bei 0.436, der der Form (1, 2) bei 0.546. Die m Knotendurchmesser teilen den Kreis in 2m gleiche Stücke. Viermal so viel Spannung verdoppelt jeden Ton.",
+        "lamp": "Das Auge sieht die Membran nur bei den Blitzen. Eine Schwingung mit der Frequenz f, f_s-mal pro Sekunde beleuchtet, sieht von Blitz zu Blitz genau so aus wie eine mit f − n·f_s, für jede ganze Zahl n. Eine stehende Schwingung hat keine Richtung; das Auge sieht die langsamste.",
+        "strobe": "Die scheinbare Frequenz. Am Start schwingt die Form (2, 1) mit 217.96 Hz, und die Lampe blitzt 217-mal: Die Membran scheint 0.96-mal pro Sekunde zu schwingen. Sie steht still, wenn f ein ganzes Vielfaches von f_s ist: bei 217.96 Hz, bei der Hälfte, 108.98 Hz, und bei einem Drittel, 72.65 Hz.",
+        "strike_intro": "Ein Schlag mit dem Schlägel stösst die Membran an einer Stelle an. Jede Form bekommt davon so viel, wie sie dort selbst ausschlägt, geteilt durch ihre Norm und ihren Ton, und schwingt von null an als Sinus. Das folgt aus der Orthogonalität der Formen; die Quellen der Seite schreiben es so nicht.",
+        "strike": "Wie stark jede Form nach dem Schlag schwingt; der Winkel zählt vom Durchmesser durch die Anschlagstelle. Gemessen als quadratisches Mittel über die Membran: In der Mitte angeschlagen, schwingen nur die Ringe (m = 0), im Verhältnis 1 : 0.66 : 0.53 : 0.46. Bei 0.436 des Radius fehlt die Form (0, 2). Auf halbem Radius schwingt (1, 1) mit 99 % von (0, 1)."
+      },
+      "computed": {
+        "system": "Die Seite braucht keine Zeitschleife: Töne, Formen und Bild sind geschlossene Formeln, gerechnet in Ihrem Browser mit denselben Formeln wie im Rechenkern der Seite.",
+        "eigen": "Die Formen sind die Eigenfunktionen des Laplace-Operators auf der Kreisscheibe, null am Rand; ihre Eigenwerte sind (j_mn/a)². Jede Form ist ein ungedämpfter Schwinger mit eigener Kreisfrequenz.",
+        "series": "Die Bessel-Funktion wird als Potenzreihe summiert, jedes Glied aus dem vorigen; auf dem Bereich der Seite hält sie Bessels Rekursion J_(m−1) + J_(m+1) = (2m/x)·J_m auf 10⁻¹² genau ein. Ihre Nullstellen sucht die Seite in Schritten von 0.25 nach einem Vorzeichenwechsel und halbiert dann das Intervall, bis es sich nicht mehr halbieren lässt.",
+        "drawing": "Gezeichnet wird die Membran beim letzten Blitz; bis zum nächsten bleibt das Bild stehen. Blitzt die Lampe öfter, als der Bildschirm Bilder zeigt, sieht man den jüngsten Blitz. Die Auslenkung ist stark überhöht: Eine Form allein ist an ihrer höchsten Stelle voll gefärbt. Angeschlagen zählen die grössten Ausschläge aller Formen, quadratisch addiert; die seltenen Stellen darüber bleiben voll gefärbt.",
+        "left_out": "Weggelassen: jede Dämpfung (angeschlagen schwingt die Membran hier ewig); die Luft über und unter der Membran, die sie mitbewegen muss, und ihre eigene Steifigkeit, die beide die Töne einer echten Trommel verschieben; Ausschläge so gross, dass sich die Spannung ändert; das Nachgeben des Rings; die Dauer eines Blitzes; nach einem Schlag alle Formen über dem Fünffachen des tiefsten Tons; und wie das Exponat seine Membran antreibt."
+      },
+      "sweet": {
+        "trick": "Der Trick: Die Lampe friert eine Schwingung ein, wenn die Schwingung zwischen zwei Blitzen eine ganze Zahl von Malen hin und her geht. Die Obertöne einer Saite sind ganze Vielfache ihres Grundtons: Blitzt die Lampe im Grundton, stehen alle still, und die ganze Saite erstarrt.",
+        "numbers": "Die Töne des Trommelfells sind keine ganzen Vielfachen: 1.593, 2.136, 2.295 … mal der tiefste. Blitzt die Lampe im tiefsten Ton, steht nur er still. Die Form (1, 1) scheint dann 41.5-mal pro Sekunde zu schwingen, (2, 1) 13.8-mal, (0, 2) 30.2-mal: Die angeschlagene Membran zittert weiter. Stillstellen lässt sich immer nur eine Form."
+      },
+      "symbols": {
+        "u": "Auslenkung der Membran",
+        "t": "Zeit",
+        "c": "Wellengeschwindigkeit",
+        "a": "Radius der Membran, bis zum Rand",
+        "phi": "Winkel um die Mitte",
+        "T": "Spannung, Kraft pro Meter Rand",
+        "sigma": "Masse pro Fläche",
+        "m": "Zahl der Knotendurchmesser",
+        "n": "Zahl der Knotenkreise, der Rand mitgezählt",
+        "Jm": "Bessel-Funktion erster Art der Ordnung m",
+        "jmn": "n-te Nullstelle von J_m",
+        "r": "Abstand von der Mitte",
+        "fmn": "Ton der Form (m, n)",
+        "x": "Argument der Funktion",
+        "k": "Nummer des Glieds",
+        "fseen": "scheinbare Frequenz",
+        "f": "Frequenz der Schwingung",
+        "fs": "Blitze pro Sekunde",
+        "ns": "ganze Zahl, die f/f_s am nächsten liegt",
+        "bmn": "Ausschlag der Form (m, n) nach dem Schlag, bis auf die Stärke des Schlags",
+        "rho0": "Anschlagstelle: Abstand von der Mitte als Anteil des Radius",
+        "Nmn": "Quadrat der Form, über die Scheibe vom Radius 1 summiert",
+        "eps": "Integral über den Winkel: π ohne, π/2 mit Knotendurchmessern",
+        "shape": "Schwingungsform (m, n)",
+        "kmn": "Wellenzahl der Form, die Wurzel ihres Eigenwerts",
+        "q": "Ausschlag der Form über die Zeit",
+        "omega": "Kreisfrequenz der Form"
+      }
+    },
+    "checks": {
+      "cases": {
+        "drum": {
+          "first_zero": {
+            "title": "Die erste Nullstelle von J₀: 2.40483",
+            "setting": "Die Form (0, 1), die Membran wie am Start.",
+            "reads": "Die Bessel-Funktion erster Art lässt sich als Potenzreihe schreiben: J_α(x) = Σ (−1)^m/(m!·Γ(m + α + 1))·(x/2)^(2m+α). Die ersten Nullstellen von J₀ liegen ungefähr bei 2.40483, 5.52008 und 8.65373.",
+            "why": "Prüft die Reihe und die Suche der Seite: Die erste Nullstelle, die sie durch Halbieren findet, ist die tabellierte, auf fünf Stellen."
+          },
+          "fundamental": {
+            "title": "Der tiefste Ton: 102.064 Hz",
+            "setting": "Die Form (0, 1) auf der Membran der Seite: Radius 15 cm, 400 N pro Meter Rand, 0.25 kg pro Quadratmeter.",
+            "reads": "Die Wellengeschwindigkeit ist c = √(N*_rr/(ρh)): die Spannung am Rand pro Meter durch die Masse pro Fläche, Dichte mal Dicke. Die Formen schwingen mit den Kreisfrequenzen ω_mn = α_mn·c/a, α_mn die Nullstellen von J_m; die Quelle gibt α₀₁ = 2.40483.",
+            "why": "Prüft den tiefsten Ton der Seite gegen die Formeln der Quelle. Von Hand: c = √(400/0.25) = 40 m/s, f = ω/(2π) = 2.40483 · 40/(2π · 0.15) = 102.064 Hz."
+          },
+          "ratio_11": {
+            "title": "Der zweite Ton: 1.593-mal der tiefste",
+            "setting": "Die Form (1, 1): ein Knotendurchmesser und der Rand.",
+            "reads": "Die Quelle gibt α₁₁ = 3.83171 und α₀₁ = 2.40483; die Frequenzen verhalten sich wie die Nullstellen. Russell: Die Frequenz der Form (1,1) ist 1.593-mal die der Form (0,1).",
+            "why": "Prüft, dass der zweite Ton kein ganzes Vielfaches des tiefsten ist; darin unterscheidet sich die Trommel von der Saite. Von Hand: 3.83171/2.40483 = 1.59334."
+          },
+          "ratio_02": {
+            "title": "Der Ring: 2.295-mal der tiefste Ton",
+            "setting": "Die Form (0, 2): kein Durchmesser, ein Ring und der Rand.",
+            "reads": "Die Quelle gibt α₀₂ = 5.52008. Russell: Die Frequenz der Form (0,2) ist 2.295-mal die der Form (0,1).",
+            "why": "Prüft den Ton der Form mit einem Ring. Von Hand: 5.52008/2.40483 = 2.29541."
+          },
+          "nodal_ring": {
+            "title": "Der Knotenkreis der Form (0, 2): 0.436 des Radius",
+            "setting": "Die Form (0, 2); gestrichelt ihr innerer Knotenkreis.",
+            "reads": "Die Form (0, 2) hat zwei Knotenkreise: den Rand und einen im Abstand 0.436·a von der Mitte, a der Radius (Russell). Ihre Form ist J₀(α₀₂·r/a), und die Nullstellen sind die von J₀.",
+            "why": "Prüft die Knotenlinien der Zeichnung: Der innere Kreis liegt bei α₀₁/α₀₂ = 2.40483/5.52008 = 0.43565 des Radius.",
+            "step": "Die Form J₀(α₀₂·r/a) ist innen dort null, wo ihr Argument die erste Nullstelle von J₀ erreicht: α₀₂·r/a = α₀₁, also r/a = α₀₁/α₀₂. Keine der Quellen schreibt diesen Quotienten; Russell gibt sein Ergebnis, 0.436."
+          },
+          "strobe": {
+            "title": "Unter der Lampe: 0.96-mal pro Sekunde",
+            "setting": "Die Seite, wie sie beginnt: die Form (2, 1), die Lampe 217-mal pro Sekunde.",
+            "reads": "Abgetastet hat eine reelle Schwingung die Aliasfrequenzen |f + N·f_s|; die übliche Rekonstruktion gibt die kleinste davon. Ein Gegenstand, der sich 60-mal pro Sekunde dreht und 60-mal pro Sekunde angeblitzt wird, scheint stillzustehen.",
+            "why": "Prüft, wie schnell die Membran am Start unter der Lampe zu schwingen scheint. Von Hand: f₂₁ =5.13562 · 40/(2π · 0.15) = 217.9625 Hz; von allen |217.9625 + N · 217| Hz ist 0.9625 Hz das kleinste. Die gerundete Nullstelle der Quelle verschiebt das um 10⁻⁴ Hz.",
+            "step": "Die erste Quelle gibt die Aliasfrequenzen einer reellen Schwingung und dass die Rekonstruktion die kleinste nimmt; die zweite, dass ein Bild, das bei jedem Blitz gleich aussieht, stillsteht. Die Schwingung einer Form, cos(2π·f·t), ist bei den Blitzen dieselbe wie die mit der kleinsten Aliasfrequenz; das Auge setzt die Bilder zu dieser langsamen Schwingung zusammen."
+          }
+        }
+      },
+      "symbols": {
+        "drum_J0": "Bessel-Funktion nullter Ordnung",
+        "drum_j01": "erste Nullstelle von J₀",
+        "drum_f01": "tiefster Ton der Membran",
+        "drum_omega": "Kreisfrequenz der Form",
+        "drum_alpha": "Nullstelle der Bessel-Funktion, wie die Quelle sie angibt",
+        "drum_c": "Wellengeschwindigkeit",
+        "drum_a": "Radius der Membran",
+        "drum_T": "Spannung pro Meter Rand",
+        "drum_sigma": "Masse pro Fläche",
+        "drum_fmn": "Ton der Form (m, n)",
+        "drum_r": "Radius des inneren Knotenkreises",
+        "drum_fseen": "scheinbare Frequenz",
+        "drum_N": "ganze Zahl",
+        "drum_fs": "Blitze pro Sekunde"
+      }
+    }
+  }
+}

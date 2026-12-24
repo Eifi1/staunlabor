@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "sinking": {
+      "at": {
+        "stand": "Vous êtes debout sur une plateforme, une main sur un poteau, et vous fermez les yeux. La plateforme descend.",
+        "feel": "Le départ, vous le sentez : un instant vous êtes plus léger et vous descendez. Tandis que la plateforme continue de descendre, vous ne sentez bientôt plus rien. Et quand elle s’arrête, il vous semble que vous montez.",
+        "here": "Cette page ne calcule qu’avec l’organe de l’équilibre de l’oreille interne. Vous choisissez de combien la plateforme descend, avec quelle force elle démarre et freine, et à quelle vitesse elle va au plus."
+      },
+      "view": "La plateforme de côté : la personne dessus et, en pointillé, où elle se sent les yeux fermés",
+      "view_depth": "{{cm}} cm plus bas",
+      "view_true": "réel",
+      "view_felt": "ressenti",
+      "eyes": {
+        "closed": "Fermés",
+        "open": "Ouverts"
+      },
+      "play": {
+        "title": "La plateforme",
+        "hint": "Appuyez sur « Descendre ». La silhouette en pointillé se tient là où vous vous sentez, les yeux fermés ; les flèches montrent où l’on va vraiment et où l’on croit aller.",
+        "caption": "De côté, à l’échelle ; en pointillé, où vous vous sentez",
+        "start": "Descendre",
+        "reset": "Remonter",
+        "eyes": "Yeux",
+        "drop": "Profondeur",
+        "drop_hint": "De combien la plateforme descend.",
+        "accel": "Démarrage et freinage",
+        "accel_hint": "Avec quelle force elle démarre et freine. Sous 0,067 m/s², l’oreille interne ne le remarque pas.",
+        "top": "Vitesse maximale",
+        "top_hint": "La vitesse à laquelle elle descend une fois partie.",
+        "ready": "La plateforme est en haut. Appuyez sur « Descendre ».",
+        "now": "Réellement : {{true}}. Ressenti : {{felt}}.",
+        "unnoticed": "Le démarrage reste sous le seuil de 0,067 m/s² : les yeux fermés, vous ne sentez rien de tout le trajet.",
+        "seeing": "Les yeux ouverts, vous voyez que vous descendez : ce que vous ressentez est ce qui se passe vraiment."
+      },
+      "directions": {
+        "down": "vers le bas",
+        "up": "vers le haut",
+        "still": "immobile"
+      },
+      "figures": {
+        "time": "Temps",
+        "speed": "Vitesse de la plateforme",
+        "felt": "Vitesse ressentie",
+        "force": "Force spécifique",
+        "felt_stop": "Ressentie à l’arrêt, vers le haut",
+        "lowest": "Point le plus bas ressenti"
+      },
+      "chart": {
+        "hint": "La vitesse de la plateforme et la vitesse ressentie, positives vers le haut. Dans la bande ombrée, la vitesse ressentie est sous la limite de 2,1 cm/s : là, vous ne sentez rien.",
+        "time": "Temps",
+        "speed": "Vitesse, positive vers le haut",
+        "true": "plateforme",
+        "felt": "ressentie",
+        "band": "sous la limite",
+        "now": "maintenant"
+      },
+      "model": {
+        "intro": "L’organe de l’équilibre de l’oreille interne ne mesure aucune vitesse. Ses otolithes, de petites pierres de calcaire posées sur des cils sensoriels, sentent comme un accéléromètre la force spécifique : avec quelle force vous êtes soutenu, par kilogramme.",
+        "force": "Au repos et pendant une descente régulière, elle vaut g, comme sur un sol ferme. Quand la plateforme démarre vers le bas, vous devenez plus léger ; quand elle freine, plus lourd. Ce qui s’écarte de g, le cerveau le prend pour une accélération du corps.",
+        "force_numbers": "À 0,3 m/s², elle vaut 9,51 au lieu de 9,81 m/s² au démarrage, 3,1 % de moins, et 10,11 m/s² au freinage.",
+        "threshold": "Trop peu passe inaperçu. Assises bien droites dans le noir, des personnes testées ont remarqué un mouvement vers le bas dès 0,067 m/s² et vers le haut dès 0,065 m/s², chacun un aller-retour de l’accélération en une seconde. La page prend 0,067 m/s² pour le démarrage et le freinage et laisse de côté tout ce qui est en dessous.",
+        "leak": "Le cerveau additionne l’accélération ressentie en une vitesse ressentie, mais celle-ci ne tient pas : elle s’écoule avec une constante de temps d’environ deux secondes. Ce temps a été mesuré pour l’inclinaison que l’on ressent dans une accélération latérale prolongée ; que la montée et la descente s’écoulent aussi vite, la page le suppose.",
+        "solution": "Tant que l’accélération reste la même, cela se résout exactement : ce qui était ressenti s’écoule, et l’accélération construit sa propre vitesse ressentie, au plus â·τ.",
+        "numbers": "La plateforme de la page démarre pendant 0,33 s puis descend à 0,1 m/s. Ressentis ensuite : 0,092 m/s, 92 % de cette vitesse. Pendant la descente régulière, cela passe sous la limite en 2,9 s ; quand elle commence à freiner après 6,0 s, il reste 0,0054 m/s.",
+        "stop": "Le freinage est une accélération vers le haut. Il construit une vitesse ressentie vers le haut, presque à partir de zéro. Quand la plateforme s’arrête, ce sont 0,088 m/s vers le haut, presque autant qu’elle descendait. Pendant les 2,8 s suivantes, vous sentez que vous montez.",
+        "way": "À la fin, le chemin ressenti vers le haut est aussi long que celui vers le bas. Des 60 cm, vous en ressentez 19 au plus, et après l’arrêt vous remontez, d’après votre sensation, jusqu’à votre point de départ.",
+        "noticed": "Quand la page dit-elle « immobile » ? Quand la vitesse ressentie est sous 2,1 cm/s : à cette vitesse allait le mouvement le plus faible que les personnes testées ont tout juste remarqué. Cette limite, la page la choisit ; elle n’est pas mesurée."
+      },
+      "symbols": {
+        "f": "force spécifique : avec quelle force vous êtes soutenu, par kilogramme",
+        "g": "accélération de la pesanteur, 9,81 m/s²",
+        "a": "accélération de la plateforme, positive vers le haut",
+        "a_hat": "accélération ressentie",
+        "a_s": "seuil, 0,067 m/s²",
+        "v_hat": "vitesse ressentie, positive vers le haut",
+        "t": "temps",
+        "tau": "constante de temps, 2 s",
+        "v0": "vitesse ressentie au début du tronçon",
+        "t_phase": "temps depuis le début du tronçon",
+        "v_stop": "vitesse ressentie à l’arrêt",
+        "t_a": "durée du démarrage : vitesse maximale divisée par l’accélération",
+        "t_c": "durée de la descente régulière",
+        "z_hat": "chemin ressenti",
+        "v_n": "limite sous laquelle on ne sent rien",
+        "T": "durée du mouvement d’essai, 1 s",
+        "z": "hauteur de la plateforme",
+        "v": "vitesse de la plateforme",
+        "a_t": "accélération de la plateforme et accélération ressentie, fixes dans chaque tronçon"
+      },
+      "sweet": {
+        "turn": "Le truc : l’oreille interne ne sent pas la vitesse, seulement son changement, et le cerveau oublie une vitesse ressentie en quelques secondes. Si la plateforme descend régulièrement assez longtemps, sa descente est oubliée. Alors le freinage se ressent comme un départ vers le haut.",
+        "short": "Si elle s’arrête après un court trajet, la descente est encore ressentie : le freinage ne fait que l’annuler, et vous ne sentez guère de montée.",
+        "chart_hint": "La vitesse ressentie vers le haut au moment de l’arrêt, en fonction de la profondeur, à {{accel}} m/s² et {{top}} m/s au plus. Plus la plateforme descend longtemps régulièrement, plus vous semblez monter ensuite."
+      },
+      "trick": {
+        "stop": "ressentie vers le haut à l’arrêt",
+        "top": "vitesse maximale de la plateforme",
+        "speed": "Vitesse",
+        "drop": "Profondeur",
+        "here": "votre plateforme"
+      },
+      "computed": {
+        "system": "En un seul système : la hauteur et la vitesse de la plateforme, la vitesse ressentie et le chemin ressenti. L’accélération est fixe dans chaque tronçon : démarrage, descente régulière, freinage, arrêt.",
+        "exact": "Chaque tronçon a donc une solution exacte, une équation du premier ordre au second membre fixe ; la page ne calcule rien pas à pas. Si le trajet est trop court pour la vitesse maximale, la plateforme freine déjà à √(a·H).",
+        "left_out": "Laissé de côté : la pression sous les pieds, qui suit elle aussi la force spécifique et est prise ici avec l’oreille interne, un seul sens avec un seul seuil ; les articulations et la main sur le poteau, le bruit et le courant d’air. En réalité, le seuil dépend de la manière dont le mouvement se déroule et de sa durée (une secousse se sent plus tôt), et varie d’une personne à l’autre. La constante de temps a été mesurée pour l’inclinaison latérale, pas pour la montée et la descente."
+      }
+    },
+    "checks": {
+      "cases": {
+        "sinking": {
+          "specific_force": {
+            "title": "Au démarrage : 9,51 m/s²",
+            "setting": "La plateforme de la page : 0,6 m de profondeur, démarrage et freinage à 0,3 m/s², 0,1 m/s au plus ; yeux fermés.",
+            "reads": "Les accéléromètres mesurent la force spécifique, l’accélération par rapport à la chute libre : 9,8 m/s² au repos. De même, les otolithes ressentent la pesanteur comme une accélération vers le haut.",
+            "why": "Vérifie ce que ressent l’oreille interne de la page : quand la plateforme démarre vers le bas avec a, elle n’est plus accélérée que de g − a par rapport à la chute libre. Un mauvais signe vous rendrait plus lourd au démarrage."
+          },
+          "threshold": {
+            "title": "Le seuil : 0,067 m/s²",
+            "setting": "La plateforme démarre à 0,06 m/s², juste sous le seuil.",
+            "reads": "Assis bien droit dans le noir, le seuil était de 0,065 m/s² pour un mouvement vers le haut et de 0,067 m/s² vers le bas, pour un aller-retour de l’accélération en une seconde. Couché, le long du corps, des mesures plus anciennes trouvaient 0,154 m/s².",
+            "why": "Vérifie le seuil à partir duquel la page ressent le démarrage : la plus petite accélération qu’elle remarque, cherchée en coupant l’intervalle en deux 60 fois."
+          },
+          "leak": {
+            "title": "La vitesse ressentie s’écoule en 2 s",
+            "setting": "La plateforme de la page ; mesurée 1 s et 3 s après le début de la descente régulière.",
+            "reads": "La constante de temps de l’illusion somatogravique, l’inclinaison que l’on ressent dans une accélération prolongée, est de l’ordre de deux secondes. Selon Mayne, l’inclinaison ressentie est la partie lente du signal des otolithes, et le mouvement ressenti la partie rapide ; sur un chariot, le mouvement ressenti se comportait ainsi.",
+            "why": "Vérifie à quelle vitesse la page oublie la descente ressentie : en τ, elle doit tomber à un e-ième. Avec 20 s au lieu de 2 s, vous sentiriez descendre pendant tout le trajet.",
+            "step": "La partie lente et la partie rapide se partagent le signal des otolithes ; la page donne aux deux la même constante de temps, 2 s. Mesuré : τ = Δt / ln(v̂₁/v̂₂) sur Δt = 2 s."
+          },
+          "start": {
+            "title": "Ressentie après le démarrage : 0,092 m/s",
+            "setting": "La plateforme de la page.",
+            "reads": "Qui se tient dans un ascenseur sent qu’il descend dès que l’ascenseur démarre vers le bas. Le cerveau additionne l’accélération estimée au fil du temps en vitesse et en chemin.",
+            "why": "Vérifie le démarrage à la main : 0,3 m/s² pendant 0,33 s, qui s’écoulent en route, donnent 92 % des 0,1 m/s réels.",
+            "step": "Une accélération fixe a, à travers dv̂/dt = a − v̂/τ depuis zéro : v̂ = a·τ·(1 − e^(−t_a/τ)) = 0,3 · 2 · (1 − e^(−1/6)) m/s."
+          },
+          "stop": {
+            "title": "Ressentie à l’arrêt : 0,088 m/s vers le haut",
+            "setting": "La plateforme de la page.",
+            "reads": "La vitesse elle-même ne se sent pas avec l’organe de l’équilibre, seulement son changement, comme accélération ou force sur le corps. La direction d’un mouvement vers le haut ou vers le bas est elle aussi difficile à sentir.",
+            "why": "Vérifie à la main la réponse à la question de la page : le freinage construit vers le haut autant que le démarrage vers le bas, mais du démarrage il ne reste presque rien après 6 s.",
+            "step": "La vitesse ressentie après le démarrage s’écoule pendant la descente régulière et le freinage, t_c + t_a = 6,0 s ; le freinage construit a·τ·(1 − e^(−t_a/τ)) : v̂ = 0,0921 · (1 − e^(−6,0/2)) m/s."
+          }
+        }
+      },
+      "symbols": {
+        "sinking_f": "force spécifique au démarrage",
+        "sinking_g": "accélération de la pesanteur, 9,81 m/s²",
+        "sinking_a": "accélération de la plateforme au démarrage et au freinage",
+        "sinking_as": "seuil",
+        "sinking_ahat": "accélération ressentie",
+        "sinking_tau": "constante de temps",
+        "sinking_dt": "temps entre les deux mesures, 2 s",
+        "sinking_v12": "vitesse ressentie à la première et à la seconde mesure",
+        "sinking_vstart": "vitesse ressentie après le démarrage",
+        "sinking_ta": "durée du démarrage",
+        "sinking_vmax": "vitesse maximale, 0,1 m/s",
+        "sinking_vstop": "vitesse ressentie à l’arrêt, vers le haut",
+        "sinking_tc": "durée de la descente régulière",
+        "sinking_H": "profondeur, 0,6 m"
+      }
+    }
+  }
+}

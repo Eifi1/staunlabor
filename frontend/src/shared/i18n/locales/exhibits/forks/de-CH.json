@@ -1,0 +1,145 @@
+{
+  "experiments": {
+    "forks": {
+      "at": {
+        "setup": "Zwei Gabeln sind mit ihren Zinken ineinandergesteckt, zwischen den Zinken klemmt ein Zahnstocher. Seine Spitze liegt auf dem Rand eines Glases.",
+        "hangs": "Die Gabeln hängen neben dem Glas in der Luft und bleiben dort. Stösst man sie an, schaukeln sie und kommen zurück.",
+        "burn": "Man kann sogar das Stück des Zahnstochers über dem Glas abbrennen, bis zum Rand: Die Gabeln hängen weiter."
+      },
+      "view": "Das Glas von der Seite, der Zahnstocher auf seinem Rand und die beiden Gabeln, die daran hängen; die Kreise an der Verbindung der Gabeln und an den Griffenden lassen sich ziehen",
+      "play": {
+        "title": "Gabeln aufhängen",
+        "hint": "Ziehen Sie den Kreis an den Griffenden, um den Winkel der Gabeln zu ändern, und den an der Verbindung, um die Gabeln am Zahnstocher zu verschieben, oder nehmen Sie die Regler. Dann stossen Sie sie an.",
+        "angle": "Winkel der Gabeln unter dem Zahnstocher",
+        "angle_hint": "Bei 0° liegen die Gabeln in der Linie des Zahnstochers, bei 90° hängen sie rechtwinklig zu ihm, darüber hinaus zeigen sie vom Glas weg; unter 0° zeigen die Griffe nach oben.",
+        "crossing": "Gabeln vom Rand aus",
+        "crossing_hint": "Wie weit draussen die Gabeln den Zahnstocher halten; der Rest seiner {{length}} cm liegt über dem Glas.",
+        "grip_handles": "Griffenden: Die Pfeiltasten ändern den Winkel der Gabeln",
+        "grip_joint": "Verbindung der Gabeln: Die Pfeiltasten verschieben sie am Zahnstocher",
+        "nudge": "Anstossen",
+        "still": "Zur Ruhe",
+        "burn": "Abbrennen",
+        "fresh": "Neuer Zahnstocher",
+        "caption": "Von der Seite, in der Neigung, in der es ruht. Die beiden Gabeln liegen hintereinander, ihre Griffe führen links und rechts am Glas vorbei. Der Punkt ist, sobald Sie es ausprobiert haben, der gemeinsame Schwerpunkt von Gabeln und Zahnstocher; die gestrichelte Linie ist die Senkrechte durch den Rand.",
+        "holds": "Es hält: Die Gabeln hängen am Rand.",
+        "leans": "Es hängt nur, wenn der Rand den Zahnstocher mit einer Haftreibungszahl von mindestens {{mu}} hält: In Ruhe ist er um {{tilt}}° geneigt, und nur die Reibung hält ihn vom Abrutschen ab.",
+        "tips": "Es kippt: Der Schwerpunkt liegt über dem Zahnstocher. Keine Neigung bringt ihn unter den Rand, solange der Zahnstocher darauf liegt – die Gabeln drehen sich um und fallen.",
+        "where": "Der Schwerpunkt hängt {{depth}} cm unter dem Rand, genau unter der Stelle, wo der Zahnstocher aufliegt – in der Luft neben dem Glas.",
+        "tilt": "Neigung, aussen nach unten",
+        "reach": "Gabeln ragen über den Rand hinaus",
+        "back": "Griffe reichen hinter den Rand zurück",
+        "depth": "Schwerpunkt unter dem Rand",
+        "period": "Dauer einer kleinen Schwingung",
+        "friction": "Nötige Haftreibung am Rand, μ"
+      },
+      "model": {
+        "intro": "Von der Seite gesehen sind Gabeln und Zahnstocher ein starrer Körper, der auf einem einzigen Punkt ruht: dort, wo der Zahnstocher auf dem Rand liegt. Jedes Teil wird von diesem Punkt aus verortet, längs des Zahnstochers nach aussen (x) und quer dazu, nach oben, solange er waagrecht liegt (z). Jede Gabel ist ein Kopf (ein Klotz) und ein Griff (ein Stab) in einer Linie; die beiden liegen hintereinander.",
+        "centre": "Der gemeinsame Schwerpunkt ist der Mittelwert der Schwerpunkte der Teile, jeder mit seiner Masse gewichtet: zwei Gabeln zu je {{fork}} g und ein Zahnstocher von {{pick}} g, zusammen {{total}} g.",
+        "rest": "Am Rand aufgehängt, dreht sich der Körper, bis sein Schwerpunkt genau unter dem Rand liegt, auf dem Lot durch ihn; das bestimmt die Neigung des Zahnstochers. Hängen kann er nur, solange der Schwerpunkt unter dem Zahnstocher liegt (z_S < 0). Hier liegt er {{depth}} cm unter dem Rand, und der Zahnstocher liegt fast waagrecht, sein äusseres Ende {{tilt}}° höher.",
+        "inertia": "Das Trägheitsmoment um den Rand: das eigene jedes Teils um seinen Schwerpunkt, dazu seine Masse mal das Quadrat seines Abstands vom Rand (Steiner).",
+        "period": "Angestossen, schwingt der Körper als physikalisches Pendel um den Rand: je tiefer sein Schwerpunkt unter dem Rand, desto steifer; je grösser sein Trägheitsmoment, desto langsamer. Hier dauert eine Schwingung {{period}} s.",
+        "friction": "Nur die Reibung hält den Zahnstocher davon ab, auf dem Rand entlangzurutschen, und je schräger er liegt, desto mehr Reibung braucht es. Hier genügt {{mu}}, fast nichts. Eine gemessene Reibung von Holz auf Glas wurde nicht gefunden; ab {{level}} sagt die Seite darum nicht «Es hält», sondern wie fest der Rand halten muss."
+      },
+      "symbols": {
+        "r_s": "wo der gemeinsame Schwerpunkt liegt, vom Rand aus",
+        "m_i": "Masse eines Teils: Kopf oder Griff einer Gabel, der Zahnstocher",
+        "r_i": "wo der Schwerpunkt dieses Teils liegt, vom Rand aus",
+        "theta0": "Neigung des Zahnstochers in Ruhe, aussen nach unten",
+        "xz_s": "der Schwerpunkt längs des Zahnstochers und quer dazu",
+        "d": "Abstand des Schwerpunkts vom Rand",
+        "i_o": "Trägheitsmoment um den Rand",
+        "i_i": "eigenes Trägheitsmoment eines Teils um seinen Schwerpunkt",
+        "dist_i": "Abstand des Schwerpunkts dieses Teils vom Rand",
+        "t_period": "Dauer einer kleinen Schwingung",
+        "m": "Masse von Gabeln und Zahnstocher",
+        "g": "Fallbeschleunigung",
+        "mu": "Haftreibungszahl zwischen Zahnstocher und Rand",
+        "theta": "Neigung des Zahnstochers, aussen nach unten",
+        "a": "wie weit der Stoss ihn nach jeder Seite schwingen lässt",
+        "t": "Zeit seit dem Stoss"
+      },
+      "computed": {
+        "system": "Hier wird nichts Schritt für Schritt gerechnet: Die Seite bestimmt Schwerpunkt, Ruhelage und Schwingungsdauer direkt, in Ihrem Browser, mit denselben Formeln wie im Rechenkern der Seite. Ein Stoss lässt die Gabeln {{nudge}}° nach jeder Seite ihrer Ruhelage schwingen; eine so kleine Schwingung ist ein Kosinus:",
+        "swing": "Die Neigung nach einem Stoss: die Ruhelage plus ein Kosinus mit der Schwingungsdauer des physikalischen Pendels.",
+        "check": "Die Tests der Seite halten den Schwerpunkt gegen den gewichteten Mittelwert der Teile, die Neigung gegen das Lot durch den Rand, die Ruhelage gegen ein Minimum der Lageenergie, die Schwingungsdauer gegen die Formel des physikalischen Pendels und gegen eine mit Runge-Kutta Schritt für Schritt gerechnete Schwingung, und den abgebrannten Zahnstocher gegen eine negative Masse.",
+        "left_out": "Weggelassen: das Rutschen des Zahnstochers auf dem Rand (die Seite sagt, wie viel Reibung es braucht, ihn zu halten); die Rundung des Rands; das Abklingen der Schwingung – hier schwingt es, bis Sie es zur Ruhe bringen; das Drehen um die Senkrechte und das Schaukeln zur Seite, die eine Seitenansicht nicht sieht; Glas und Tisch im Weg der Griffe. Die Gabel ist eine Tafelgabel ZWILLING Nova, wie der Hersteller sie angibt, 20.5 cm und 38 g; dass ihre Masse gleichmässig über die Länge verteilt und ihr Kopf ein Klotz von 6 cm Länge und 1 cm Höhe ist, ist angenommen, ebenso der Zahnstocher: 6.5 cm und 0.13 g, Birke, 2 mm dick."
+      },
+      "sweet": {
+        "below": "Der Trick: Die Gabeln reichen zum Glas zurück und nach unten. Ihre Zinken ragen {{reach}} cm über den Rand hinaus, die Griffenden ebenso weit hinter ihn zurück, {{drop}} cm tiefer: Die Mitte jeder Gabel hängt unter dem Rand. So liegt der gemeinsame Schwerpunkt in der Luft neben dem Glas, {{depth}} cm unter dem einen Punkt, auf dem alles ruht, und es hängt daran wie ein Pendel. Nach welcher Seite man es auch neigt, der Schwerpunkt steigt, und es schwingt zurück.",
+        "burn": "Den Zahnstocher bis zum Rand abzubrennen, nimmt seine {{inside}} cm über dem Glas weg, {{mg}} mg von {{total}} g. Der Schwerpunkt rückt um {{shift}} µm, die Neigung um {{dtilt}}° – viel zu wenig, um es zu sehen.",
+        "down": "Hängen die Gabeln stattdessen senkrecht nach unten, 90° unter dem Zahnstocher, neigen sie ihn um {{tilt}}°, aussen nach unten; dann muss der Rand ihn mit einer Haftreibungszahl von {{mu}} halten. Zeigen die Griffe nach oben, liegt der Schwerpunkt über dem Zahnstocher, und keine Neigung bringt ihn unter den Rand: Die Gabeln fallen."
+      },
+      "chart": {
+        "hint": "Die Höhe des Schwerpunkts über dem Rand gegen die Neigung des Zahnstochers, für die Gabeln, wie Sie sie eingestellt haben, und mit den Griffen {{up}}° nach oben. Es ruht, wo die Kurve am tiefsten liegt: Ein Tal hält, ein Hügel kippt.",
+        "as_set": "Wie eingestellt",
+        "up": "Griffe {{up}}° nach oben",
+        "tilt": "Neigung des Zahnstochers, aussen nach unten",
+        "height": "Schwerpunkt über dem Rand"
+      }
+    },
+    "checks": {
+      "cases": {
+        "forks": {
+          "centre": {
+            "title": "Der gemeinsame Schwerpunkt",
+            "setting": "Der Aufbau der Seite: die Verbindung der Gabeln 5 cm vom Rand, die Gabeln 60° unter dem Zahnstocher.",
+            "reads": "Jede Gabel hat, ihre Masse gleichmässig verteilt, ihren Schwerpunkt in der Mitte, 10.25 cm von den Zinken; der Zahnstocher in seiner Mitte. Der gemeinsame Schwerpunkt ist der Mittelwert der drei, jeder mit seiner Masse gewichtet: R = Σ mᵢrᵢ / Σ mᵢ.",
+            "why": "Prüft die Summe der Seite über Köpfe und Griffe der Gabeln, jedes ein eigenes Teil, gegen zwei ganze, gleichmässige Gabeln: Der Schwerpunkt liegt 8.862 cm vom Rand."
+          },
+          "rest_tilt": {
+            "title": "Die Neigung in Ruhe",
+            "setting": "Der Aufbau der Seite, in Ruhe.",
+            "reads": "Am Rand aufgehängt, liegt der Schwerpunkt auf dem Lot durch ihn. Um θ gedreht, liegt der Schwerpunkt waagrecht x·cos θ + z·sin θ vom Rand; das ist null bei tan θ = x/(−z).",
+            "why": "Prüft die Neigung, in der die Seite die Gabeln zeichnet: −0.787°, das äussere Ende ein wenig höher; ein falsches Vorzeichen zeigte sie andersherum geneigt.",
+            "step": "Die Quellen sagen: Der Schwerpunkt eines aufgehängten Körpers liegt auf dem Lot durch den Aufhängepunkt, unter ihm. Der Zahnstocher dreht sich um den Rand, bis der waagrechte Abstand des Schwerpunkts vom Rand null ist."
+          },
+          "stable": {
+            "title": "Ein Tal, kein Hügel",
+            "setting": "Die Gabeln hängen senkrecht nach unten, 90° unter dem Zahnstocher, die Verbindung 5 cm draussen.",
+            "reads": "Die Lageenergie ist das Gewicht mal die Höhe des Schwerpunkts. Um den Rand gedreht, behält der Schwerpunkt seinen Abstand d: Seine Höhe ist −d·cos(θ − θ₀), am tiefsten in der Ruhelage, und dort ist V'' = m·g·d.",
+            "why": "Prüft, dass die Ruhelage der Seite ein Minimum der Lageenergie ist, aus dem ein Stoss zurückgetrieben wird: Die Krümmung in der Ruhelage, als zweite Differenz aus den Höhen der Seite, ist m·g·d = 0.0850 N·m/rad. Ein Schwerpunkt über dem Rand gäbe dieselbe Zahl negativ.",
+            "step": "Die Quelle nennt ein Gleichgewicht stabil, wo die zweite Ableitung der Lageenergie positiv ist. V(θ) = m·g·h(θ), und h = −d·cos(θ − θ₀) für einen Körper, der sich um einen festen Punkt im Abstand d von seinem Schwerpunkt dreht."
+          },
+          "period": {
+            "title": "Die kleine Schwingung",
+            "setting": "Der Aufbau der Seite, angestossen.",
+            "reads": "Ein starrer Körper, der um einen Drehpunkt schwingt, ist ein physikalisches Pendel: T = 2π·√(I_O/(m·g·r⊕)), r⊕ der Abstand seines Schwerpunkts vom Drehpunkt. Jede Gabel ist ein dünner Stab um sein Ende an der Verbindung, m·ℓ²/3, mit dem Satz von Steiner zum Rand verschoben; der Zahnstocher ein dünner Stab um seine Mitte, ebenso verschoben.",
+            "why": "Prüft die Schwingungsdauer, mit der die Seite die Gabeln schwingen lässt, aus den eigenen Trägheitsmomenten der Teile, gegen ganze Stäbe um ihr Ende: 0.7186 s.",
+            "step": "Die Quellen geben die Schwingungsdauer, die Trägheitsmomente des dünnen Stabs um sein Ende und um seine Mitte, das der Platte um ihre Mitte und den Satz von Steiner. Die Höhe des Kopfs, die ein dünner Stab nicht hat, kommt aus dem (h² + w²)/12 der Platte gegen das w²/12 des Stabs: m_k·h²/12 mehr."
+          },
+          "burnt": {
+            "title": "Bis zum Rand abgebrannt",
+            "setting": "Der Aufbau der Seite, der Zahnstocher bis zum Rand abgebrannt.",
+            "reads": "Das Stück über dem Glas, 1.5 cm des Zahnstochers, 30 mg, wird als negative Masse in seiner Mitte abgezogen: R' = (m·R − m_in·r_in)/(m − m_in).",
+            "why": "Prüft den abgebrannten Zahnstocher der Seite: Der Schwerpunkt rückt um 35.0 µm, vor allem nach unten, weg vom Zahnstocher, dessen Stück fehlt. Zu wenig, um etwas Sichtbares zu ändern.",
+            "step": "Die Quelle zählt ein Loch als negative Masse. Abgebrannt ist der Zahnstocher der ganze, weniger sein Stück über dem Glas, ein gleichmässiger Stab von 1.5 cm, dessen Mitte 0.75 cm innerhalb des Rands liegt."
+          }
+        }
+      },
+      "symbols": {
+        "forks_R": "der gemeinsame Schwerpunkt, vom Rand aus",
+        "forks_mi": "Masse einer Gabel oder des Zahnstochers",
+        "forks_ri": "wo ihr Schwerpunkt liegt, vom Rand aus",
+        "forks_d": "Abstand des Schwerpunkts vom Rand",
+        "forks_theta0": "Neigung des Zahnstochers in Ruhe, aussen nach unten",
+        "forks_xz": "der Schwerpunkt längs des Zahnstochers und quer dazu",
+        "forks_V": "Lageenergie",
+        "forks_m": "Masse von Gabeln und Zahnstocher, 76.13 g",
+        "forks_h": "Höhe des Schwerpunkts über dem Rand",
+        "forks_theta": "Neigung des Zahnstochers",
+        "forks_IO": "Trägheitsmoment um den Rand",
+        "forks_Icm": "Trägheitsmoment eines Teils um seinen eigenen Schwerpunkt",
+        "forks_a": "Abstand der beiden Achsen",
+        "forks_Iend": "Trägheitsmoment einer Gabel um ihre Zinken",
+        "forks_mf": "Masse einer Gabel, 38 g",
+        "forks_l": "Länge einer Gabel, 20.5 cm",
+        "forks_Icenter": "Trägheitsmoment des Zahnstochers um seine Mitte",
+        "forks_mt": "Masse des Zahnstochers, 0.13 g",
+        "forks_L": "Länge des Zahnstochers, 6.5 cm",
+        "forks_Rb": "der Schwerpunkt nach dem Abbrennen",
+        "forks_min": "Masse des Zahnstocherstücks über dem Glas",
+        "forks_rin": "wo dessen Mitte liegt, 0.75 cm innerhalb des Rands"
+      }
+    }
+  }
+}

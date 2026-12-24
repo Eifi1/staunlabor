@@ -1,0 +1,197 @@
+{
+  "experiments": {
+    "rust": {
+      "at": {
+        "bucket": "Egy horganyzott vödrön keskeny karc fut a vasig. Évekig áll az esőben, és a karc alig rozsdásodik. A cink ott már nem takarja a vasat, mégis védi.",
+        "tin": "A konzervdobozt ón borítja, amelyet a víz alig támad meg. Ha kívül megkarcoljuk és vizesen hagyjuk, a karcban gyorsabban rozsdásodik, mint a csupasz vas tenné. Két bevonat, két karc: mit csinál másképp a cink?"
+      },
+      "view_scene": "Megkarcolt acéllemez egy vízcsepp alatt, metszetben",
+      "view_chart": "Mennyit veszít a vas és a cink a csepp mentén",
+      "view_trick": "Mennyi elektront ad a vas és a cink az egyes potenciálokon",
+      "coats": {
+        "none": "nincs",
+        "zinc": "cink",
+        "tin": "ón"
+      },
+      "waters": {
+        "rain": "eső",
+        "tap": "csapvíz",
+        "sea": "tengervíz"
+      },
+      "chart": {
+        "axis_loss": "veszteség (mm évente)",
+        "axis_along": "távolság a közepétől (mm)",
+        "iron": "vas",
+        "zinc": "cink",
+        "caption": "Mennyit veszít a csepp alatti fém, amíg a csepp rajta áll. Szaggatott: csupasz vas. Az ón saját veszteségét nem számoljuk."
+      },
+      "trick": {
+        "axis_potential": "potenciál (V)",
+        "axis_current": "leadott elektronok (A/m²)",
+        "oxygen": "ennyit vesz fel az oxigén",
+        "alone": "vas egyedül",
+        "beside": "ugyanaz a vas cink mellett",
+        "zinc": "cink",
+        "caption": "Minél magasabb a potenciál, annál több elektront ad le a fém; minden jobbra következő szám százszoros mennyiség. Egyedül mindegyik fém ott áll be, ahol a vonala a szaggatottat metszi. Összekötve a cink mindkettőt a maga alacsony potenciálján tartja, és ott a vas szinte semmit sem ad le."
+      },
+      "play": {
+        "title": "Karcoljuk meg a lemezt",
+        "hint": "Válassza ki a bevonatot és a vizet, és szélesítse a karcot. Minden változtatás új lemezzel indul. Az óra másodpercenként nyolc napot halad, amíg a csepp ott áll: addig, míg valami át nem lyukad, legfeljebb egy évig.",
+        "coat": "Bevonat",
+        "water": "A csepp",
+        "scratch": "A karc szélessége",
+        "scratch_hint": "Ennyi vas szabad a csepp közepén. A csepp 20 mm széles és 1 mm mély.",
+        "scratch_none": "Bevonat nélkül a vas az egész csepp alatt csupasz.",
+        "sheet": "acéllemez",
+        "days": "{{days}} nap után",
+        "caption": "A lemez metszetben, a mélységek ötször akkorák, mint a szélességek: a cink 0,085 mm, a lemez 0,5 mm vastag. A vízben: a fém felé tartó oxigén (O₂) és az oldódó fém ionjai (ónnál ez a vas). A lemez alatt: az elektronok (e⁻) útja a fémben. A pontok száma és sebessége rajz, nem számítás.",
+        "mm_year": "mm évente",
+        "years": "év",
+        "iron_tile": "A karcban a vas vesztesége",
+        "times_tile": "A csupasz vashoz képest",
+        "zinc_tile": "A cink vesztesége a karc szélén",
+        "widest_tile": "Védett eddig a szélességig",
+        "widest_over_tile": "Még ennél a szélességnél is védett",
+        "air_tile": "A cink a szabadban kb. ennyit bír",
+        "middle_tile": "Potenciál középen",
+        "status": {
+          "bare": "Ebben a modellben a csupasz vas évente {{rate}} mm-t veszít, a csepp alatt mindenütt és mindhárom vízben ugyanannyit.",
+          "protected": "Ebben a modellben a karcban a vas szinte semmit sem veszít, pedig csupasz: az elektronokat a cink adja. A karc szélén ez a cinknek évi {{zinc}} mm-be kerül.",
+          "too_wide": "Ebben a modellben a karc túl széles ehhez a vízhez: a víz túl rosszul vezet, a cink hatása nem ér el a közepéig. Ott a vas a csupasz vas veszteségének {{share}} %-át veszti.",
+          "tin": "Ebben a modellben a karcban a vas a legrosszabb helyen évi {{rate}} mm-t veszít, {{times}}-szer annyit, mint a csupasz: az ón továbbadja az elektronokat az oxigénnek, és a vasnak kell adnia őket.",
+          "zinc_through": "A számítás szerint {{days}} nap álló víz alatt a cink a peremen elfogyott, és a karc szélesedik. A valóságban a rozsda és a cink hártyája lassítja ezt.",
+          "hole": "A számítás szerint {{days}} nap álló víz alatt a lemez kilyukadt. A valóságban a rozsda lassítja ezt."
+        }
+      },
+      "model": {
+        "intro": "A rozsdásodás elektronkereskedelem. A vízben lévő oxigén felveszi őket, egy fémnek pedig le kell adnia: atomjai ionként a vízbe mennek, a fém oldódik. A vasionokból, a vízből és az oxigénből lesz aztán a rozsda. Mivel a lemez vezeti az elektronokat, a leadó fémnek nem ott kell lennie, ahol az oxigén felveszi őket. Két fémből és egy dróttal köztük így lesz elem:",
+        "reactions": "A vas és a cink atomonként két elektront ad le, egy oxigénmolekula négyet vesz fel. A mérlegnek ki kell jönnie: amennyi elektront az oxigén felvesz, annyit kell a fémeknek leadniuk.",
+        "limit_intro": "Itt az oxigén szabja meg az ütemet. A levegőből az álló vízen át kell eljutnia a fémig.",
+        "limit": "Minél mélyebb a csepp, annál hosszabb az út, és annál kevesebb oxigén érkezik. Annál több elektron nem kel el, mint amennyit az fel tud venni.",
+        "faraday": "Minden feloldott atomhoz két elektron tartozik. A felületre jutó áramból így mélység lesz, amennyivel a fém idővel fogy (Faraday törvénye).",
+        "limit_numbers": "Egy 1 mm mély cseppen át 25 °C-on 0,20 A/m²-nyi oxigén érkezik. A csupasz vas alatta évi 0,23 mm-t veszítene, ha a csepp mindig ott állna. A csepp mélysége választott érték: fele ekkora mélység kétszeres sebességet jelentene.",
+        "tafel_intro": "Hogy melyik fém adja az elektronokat, azt a potenciál dönti el: a lemez feszültsége a vízhez képest. A cinket és a vasat fém köti össze, ezért egymáshoz közel majdnem azonos a potenciáljuk.",
+        "tafel": "A potenciál kis változása megsokszorozza, mennyit ad le a fém (Tafel-egyenlet). Minden fémnek saját E₀-ja van, amelyen egyedül, tengervízben beáll.",
+        "tafel_numbers": "Tengervízben a cink −1,00 V-on, a vas −0,65 V-on áll be, egy összehasonlító elektródhoz mérve. Az ónnál az oldal −0,32 V-tal számol; a forrása nem nevezi meg az elektródot, ezért ez az érték bizonytalanabb. Egy acélgyártó ötszázalékos sós vízben meghatározott értékeivel a vas a cink potenciálján mintegy 37 000-szer kevesebbet ad le, mint egyedül. Az oldal ezeket az értékeket az esőre és a csapvízre is használja; ez feltevés.",
+        "water_intro": "Az áram a vízen át folyik vissza, ionok viszik. A víz sokkal rosszabbul vezet, mint a fém. Ezért a cinktől távolodva a potenciál egyre feljebb kúszik, és a vasnak magának egyre többet kell leadnia.",
+        "water": "A csepp mentén a potenciál ott görbül, ahol a fém több vagy kevesebb elektront ad le, mint amennyit az oxigén azon a helyen felvesz.",
+        "reach": "A cinktől ilyen messze emelkedik a potenciál arra az értékre, amelyen a vas egyedül beáll: ez a védelem hatótávolsága egy peremtől. A jobban vezető vagy mélyebb víz messzebbre viszi.",
+        "reach_numbers": "1 mm eső alatt ez 1,7 mm, csapvíz alatt 13 mm, tengervíz alatt 132 mm. Eső alatt legfeljebb 2,4 mm széles karc van jól védve, a veszteség századánál kevesebbel. Kísérletek városi levegőn 2 mm-ig, tengerparti ipari levegőn 5 mm-ig találtak teljes védelmet. Hogy az oldal ilyen közel jár, a választott mélységen múlik: vékonyabb vízréteg kevésbé messzire véd.",
+        "areas": "Az ónnál fordítva van. Az oxigén az ónon is felvesz elektronokat, de az ón alig oldódik. Mindegyiknek a keskeny karcból kell jönnie, amíg a víz elég jól vezet.",
+        "areas_numbers": "Ezért egy 2 mm-es karc a 20 mm-es csepp alatt tengervízben tízszer olyan gyorsan rozsdásodik, mint a csupasz vas, esőben a szélén 2,3-szer: ott a karc csak a legközelebbi ónt éri el. Ebben a modellben a só csak így gyorsít. A valóságban a védőrétegeket is megtámadja.",
+        "air": "A szabadban minden sokkal lassabb, mert ott a fém csak időnként nedves, és a cinken védő cink-karbonát hártya nő. Az Empa adatai szerint a cink ma egy nemzetközi hálózat mérőhelyein évente mintegy 7 g-ot veszít négyzetméterenként; ezt szabványos mintákon, például titáncinken mérték, nem horganyzott acélon. A vastag acélon szokásos 85 µm-es bevonat így 87 évig tartana. A Neuchâtel melletti Chaumont tiszta levegőjén az acél négyzetméterenként 30 g-ot veszít, ez évi 4 µm; ipari területeken 100–150 g-ot."
+      },
+      "computed": {
+        "system": "A csepp minden pontjához egy potenciált keresünk. Az oldal a karc közepétől a peremig 200 sávra osztja, és mindegyikben ugyanazt a mérleget követeli meg.",
+        "cells": "Ami a két szomszédos sávból a vízen át befolyik, kiegyenlíti a különbséget aközött, amit a fém ad, és amit az oxigén elvesz. Középen és a peremen hiányzik az egyik szomszéd: ott semmi sem folyik.",
+        "solved": "Mivel az áram ilyen meredeken nő a potenciállal, az oldal Newton lépéseivel közelíti a megoldást, amíg már semmi sem változik. Az áram időben állandó; a mélység egyszerűen a napokkal nő. Amit a diagram és a számok veszteségként mutatnak, mindkét irányban 1 mm-re átlagolt érték, mert a modell a csepp mélységénél finomabban nem érvényes.",
+        "left_out": "Néhány dolog kimaradt: a rozsda és a cink hártyája, amelyek mindkettőt lassítják; az oldott ionok, amelyektől az eső és a csapvíz idővel jobban vezet, így ott a védelem a számítottnál messzebbre érhet; hogy a csepp peremére több oxigén jut, mint a közepére; és a forma, amelyet a marás a lemeznek ad. Az ónról feltesszük, hogy egyáltalán nem oldódik. A doboz belsejében, savas étellel és levegő nélkül a modell nem érvényes."
+      },
+      "sweet": {
+        "trick": "A cink nemcsak fedőként véd, hanem adományozóként is. Könnyebben adja le az elektronjait, mint a vas, és azok a fémen át a karcba is eljutnak. Ott az oxigén most a cink elektronjait veszi fel, a vas pedig megtartja a sajátjait. Cserébe a cink oldódik, főleg a peremen. Amíg van belőle elérhető közelségben, a vas megmenekül. Így dolgoznak a hajótestre szerelt cinktömbök is.",
+        "tin": "Az ón a vas másik oldalán áll: nehezebben adja le az elektronjait. Sértetlenül jó fedő. Megkarcolva gyűjtőfelületté válik, ahol sokkal több oxigén vesz fel elektronokat, és ezeket annak a kevés vasnak kell megfizetnie, amely szabadon van."
+      },
+      "symbols": {
+        "Fe": "vasatom a lemezben, vasion a vízben",
+        "Zn": "cinkatom a bevonatban, cinkion a vízben",
+        "e": "elektron",
+        "O2": "a vízben oldott oxigén",
+        "OH": "hidroxidion",
+        "iO": "a felületegységre jutó áram, amelyet az oxigén fel tud venni",
+        "F": "Faraday-állandó, 96 485",
+        "D": "milyen gyorsan terjed az oxigén a vízben, 1,9·10⁻⁹",
+        "c": "a felszínen oldott oxigén, 0,267",
+        "d": "a csepp mélysége, 0,001",
+        "s": "mennyivel lett vékonyabb a fém",
+        "i": "a fém által leadott áram felületegységenként",
+        "t": "idő",
+        "M": "moláris tömeg: vas 0,0558, cink 0,0654",
+        "rho": "sűrűség: vas 7874, cink 7140",
+        "iE": "a fém által az E potenciálon leadott áram felületegységenként",
+        "i0": "áram felületegységenként E₀-nál: vas 0,18, cink 0,25",
+        "alpha": "mért meredekség: vas 0,38, cink 1,2",
+        "E": "a fém potenciálja a vízhez képest",
+        "E0": "a fém potenciálja egyedül, tengervízben",
+        "Rg": "gázállandó, 8,314",
+        "T": "hőmérséklet, 298",
+        "kappa": "vezetőképesség: eső 0,0008, csapvíz 0,05, tengervíz 4,8",
+        "x": "hely a csepp mentén",
+        "L": "a védelem hatótávolsága a cink peremétől",
+        "dE": "a vas és a cink önálló potenciálja közti különbség, 0,36",
+        "iFe": "a karcban lévő vas árama felületegységenként",
+        "B": "a csepp szélessége, 0,020",
+        "b": "a karc szélessége",
+        "a": "egy sáv szélessége, 0,00005",
+        "Ek": "potenciál a k-adik sávban"
+      }
+    },
+    "checks": {
+      "cases": {
+        "rust": {
+          "faraday": {
+            "title": "1 µA/cm² évente 11,6 µm vasat mar el",
+            "setting": "Bevonat nélküli lemez.",
+            "reads": "King Fahd University of Petroleum & Minerals: vasnál 1 µA/cm² évi 0,457 ezredhüvelyknek felel meg. Egy ezredhüvelyk 25,4 µm.",
+            "why": "Azt ellenőrzi, hogyan lesz az oldalon az áramból mélység. A forrás 7,86 g/cm³, az oldal 7,874 sűrűséggel számol. Megengedett eltérés 0,3 %."
+          },
+          "bare": {
+            "title": "Csupasz vas a csepp alatt: évi 0,23 mm",
+            "setting": "Bevonat nélküli lemez tengervíz alatt.",
+            "reads": "Okada, Nishihara és Matsumoto (Nippon Steel): a katód áramát az odaérkező oxigén szabja meg, molekulánként négy elektronnal; hozzá képletük az oldott oxigénre és a terjedés értéke. DoITPoMS, Cambridge: a fém ennél többet nem veszíthet.",
+            "why": "Azt a veszteséget ellenőrzi, amelyhez az oldal minden mást hasonlít.",
+            "step": "1 mm vízre egyik forrás sem számolja ki. Az oxigén útja itt a csepp választott mélysége, a többi Faraday törvénye."
+          },
+          "beside_zinc": {
+            "title": "Cink mellett a veszteség 28 milliomod része marad",
+            "setting": "Cink 2 mm-es karccal, tengervíz alatt.",
+            "reads": "Okada, Nishihara és Matsumoto: cinkre α = 1,2 és 0,25 A/m², acélra α = 0,38 és 0,18 A/m², ötszázalékos sós vízben. Tájékoztató az asti.com.au oldalon: tengervízben a cink −1,0 V, a lágyacél −0,65 V.",
+            "why": "A csepp menti megoldást egy kézzel is számolható eseten ellenőrzi. Megengedett eltérés 3 %, mert a tengervíznek is van ellenállása.",
+            "step": "Ha a víz nagyon jól vezet, az egész csepp potenciálja azonos. Ekkor 18 mm cink adja az elektronokat 20 mm csepphez; ebből következik a potenciál, abból pedig a vas árama."
+          },
+          "tin": {
+            "title": "Ónnál a karc tízszer olyan gyorsan rozsdásodik",
+            "setting": "Ón 2 mm-es karccal, tengervíz alatt.",
+            "reads": "DoITPoMS, Cambridge: az ón a legtöbb vizes oldatban nem lép reakcióba; ha a réteg megsérül, a doboz acélja korrodál. Tájékoztató az asti.com.au oldalon: minél nagyobb a katód felülete az anódéhoz képest, annál gyorsabb a korrózió.",
+            "why": "Azt ellenőrzi, hogy jól vezető vízben csak a felületek számítanak. Megengedett eltérés 0,5 %.",
+            "step": "A szorzót egyik forrás sem adja meg. Az oxigén a 20 mm mentén mindenütt ugyanannyi elektront vesz fel, és ebből csak 2 mm a vas, amely adni tud."
+          },
+          "width": {
+            "title": "Eső: a cink kb. 2 mm-es karcokat véd",
+            "setting": "Cink 2 mm-es karccal, eső alatt.",
+            "reads": "American Galvanizers Association: városi levegőn a legfeljebb 2 mm széles csupasz helyek teljesen védettek, egy másik vizsgálatban tengerparti ipari levegőn 5 mm-ig. Ticino kanton: az eső vezetőképessége éves átlagban 5–12 µS/cm; az oldal 8-cal számol.",
+            "why": "Az oldal hatótávolságát, 2,4 mm-t, szabadtéri kísérletekkel veti össze. A csepp választott mélységén múlik; az egyezés csak a nagyságrendet mutatja. Megengedett eltérés 25 %."
+          },
+          "air": {
+            "title": "85 µm cink a szabadban: 87 év",
+            "setting": "Horganyzott lemez.",
+            "reads": "Empa, a svájci szövetségi oldalon: a cink ma minden mérőhelyen már csak mintegy 7 g-ot veszít négyzetméterenként. Galvanizers Association: 7 mm vastag acélra 85 µm az előírás, és az Egyesült Királyságban és Írországban gyakran 60–100 évig véd. Wikipédia: sűrűség 7,14 g/cm³.",
+            "why": "Azt ellenőrzi, meddig tart a bevonat állandó veszteség mellett. A mérés egy évre szól; nedves vagy sós helyen gyorsabb."
+          }
+        }
+      },
+      "symbols": {
+        "rust_s": "mennyivel lett vékonyabb a fém",
+        "rust_i": "a fém által leadott áram felületegységenként",
+        "rust_t": "idő",
+        "rust_M": "moláris tömeg: vas 0,0558, cink 0,0654",
+        "rust_F": "Faraday-állandó, 96 485",
+        "rust_rho": "sűrűség: vas 7874, cink 7140",
+        "rust_iO": "a felületegységre jutó áram, amelyet az oxigén fel tud venni",
+        "rust_D": "milyen gyorsan terjed az oxigén a vízben, 1,9·10⁻⁹",
+        "rust_c": "a felszínen oldott oxigén, 0,267",
+        "rust_d": "a csepp mélysége, 0,001",
+        "rust_E": "a fém potenciálja a vízhez képest",
+        "rust_iFe": "a karcban lévő vas árama felületegységenként",
+        "rust_iM": "a cink és a vas árama felületegységenként az E potenciálon",
+        "rust_q": "a vas vesztesége a csupasz vaséhoz képest",
+        "rust_B": "a csepp szélessége",
+        "rust_b": "a karc szélessége",
+        "rust_iMid": "a vas árama felületegységenként a karc közepén",
+        "rust_ta": "évek, amíg a bevonat elfogy",
+        "rust_sZn": "a cink vastagsága",
+        "rust_rhoZn": "a cink sűrűsége",
+        "rust_v": "évente elvesztett cink a szabadban"
+      }
+    }
+  }
+}

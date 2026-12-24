@@ -1,0 +1,197 @@
+{
+  "experiments": {
+    "hanoi": {
+      "at": {
+        "tower": "Sobre una tabla hay tres varillas. En la de la izquierda hay cinco discos perforados, por tamaño, el mayor abajo: una torre.",
+        "least": "Toda la torre debe pasar a otra varilla, un disco cada vez, y nunca un disco mayor puede quedar sobre uno menor. Se puede en 31 movimientos, no en menos.",
+        "legend": "Édouard Lucas sacó el juego en 1883 con ocho discos y le inventó una leyenda: en un templo de Benarés, unos brahmanes trasladaban una torre de 64 discos de oro, y cuando terminaran, el mundo se acabaría."
+      },
+      "view_scene": "Las tres varillas con los discos",
+      "view_counter": "El camino más corto como contador, en binario y en código Gray",
+      "view_chart": "El tiempo del camino más corto según el número de discos",
+      "view_trick": "El camino más corto en tres partes",
+      "peg": "Varilla {{peg}}, {{discs}} discos",
+      "play": {
+        "title": "Mover la torre",
+        "hint": "Toque una varilla y su disco superior se levanta; luego toque la varilla adonde debe ir. O arrastre el disco. La reproducción muestra el camino más corto desde la posición en que está la torre.",
+        "step": "Un movimiento",
+        "caption": "La tabla de frente, las varillas A, B y C; el disco más pequeño es el número 1. Arriba a la izquierda, los movimientos hechos y los mínimos desde el inicio.",
+        "counter": "Movimientos {{made}} · mínimo {{least}}",
+        "discs": "Discos",
+        "discs_hint": "El objeto expuesto tiene 5; el juego de Lucas de 1883 tenía 8. Un número nuevo vuelve a poner la torre en la varilla A.",
+        "tempo": "Velocidad de reproducción",
+        "tempo_unit": "mov./s",
+        "tempo_hint": "Cuántos movimientos del camino más corto pasan por segundo.",
+        "made_tile": "Movimientos hechos",
+        "least_tile": "Mínimo, desde el inicio",
+        "left_tile": "Faltan al menos",
+        "left_note": "hasta la varilla {{peg}}",
+        "positions_tile": "Posiciones",
+        "status": {
+          "start": "Toque una varilla para levantar su disco superior.",
+          "empty": "En la varilla {{peg}} no hay ningún disco.",
+          "larger": "El disco {{disc}} no puede ir sobre el disco {{under}}: nunca hay uno mayor sobre uno menor.",
+          "lifted": "El disco {{disc}} está levantado. ¿A qué varilla debe ir?",
+          "watching": "El camino más corto avanza: faltan {{left}} movimientos hasta la varilla {{peg}}.",
+          "on_way": "En el camino más corto: movimiento {{step}} de {{least}}, faltan {{left}} hasta la varilla {{peg}}.",
+          "off_way": "Fuera del camino más corto: faltan al menos {{left}} movimientos hasta la varilla {{peg}}.",
+          "solved_least": "Hecho en {{made}} movimientos: por el camino más corto, y solo existe este.",
+          "solved_more": "La torre está en la varilla {{peg}} tras {{made}} movimientos; el camino más corto desde el inicio pide {{least}}.",
+          "solved": "La torre está en la varilla {{peg}} tras {{made}} movimientos."
+        }
+      },
+      "counter": {
+        "binary": "binario",
+        "gray": "Gray",
+        "step": "Paso {{step}} de {{least}} del camino más corto",
+        "off": "Fuera del camino más corto: ningún paso",
+        "caption": "El camino más corto como contador: el paso en que está la torre, en binario y en código Gray, una casilla por disco, el mayor a la izquierda. Rodeado está el disco que mueve el próximo movimiento: en binario su 0 pasa a 1 y cada 1 a su derecha pasa a 0; en código Gray solo cambia su bit."
+      },
+      "count": {
+        "title": "¿Cuánto tarda una torre más alta?",
+        "hint": "Un movimiento por segundo, sin errores ni pausas.",
+        "discs": "Discos",
+        "discs_hint": "5 en el objeto expuesto, 8 en el juego de Lucas, 64 en la leyenda.",
+        "status": "Discos: {{n}}. Movimientos: {{moves}}. A un movimiento por segundo: {{time}}.",
+        "units": {
+          "seconds": "s",
+          "minutes": "min",
+          "hours": "h",
+          "days": "días",
+          "years": "años",
+          "billion_years": "mil millones de años"
+        },
+        "beyond": {
+          "minute": "Más de un minuto.",
+          "hour": "Más de una hora.",
+          "day": "Más de un día.",
+          "year": "Más de un año.",
+          "universe": "Es {{times}} veces el tiempo que existe el universo."
+        }
+      },
+      "chart": {
+        "caption": "El tiempo del camino más corto a un movimiento por segundo, en una escala de potencias de diez: una recta, porque cada disco lo duplica. A trazos, un minuto, una hora, un día, un año y la edad del universo, cada uno con la primera torre que tarda más; el punto es la torre elegida.",
+        "minute": "1 minuto: desde {{discs}} discos",
+        "hour": "1 hora: desde {{discs}}",
+        "day": "1 día: desde {{discs}}",
+        "year": "1 año: desde {{discs}}",
+        "universe": "Edad del universo: desde {{discs}}",
+        "axis_discs": "Discos",
+        "axis_time": "Tiempo"
+      },
+      "trick": {
+        "away": "{{n}} discos a B: {{moves}} mov.",
+        "largest": "el mayor a C: 1 mov.",
+        "back": "{{n}} discos encima: {{moves}} mov.",
+        "sum": "{{below}} + 1 + {{below}} = {{least}} movimientos para {{n}} discos",
+        "caption": "El camino más corto en tres partes, para la torre que se juega arriba: la torre sobre el disco mayor se traslada dos veces, el mayor una."
+      },
+      "sweet": {
+        "trick": "El truco: el disco mayor solo puede moverse cuando todos los demás están en la tercera varilla; solo entonces está arriba y su destino libre. La torre que tiene encima debe irse entera y luego volver entera, sobre él. Así cada disco añadido abajo duplica los movimientos, y se suma uno.",
+        "numbers": "Para cinco discos: 15 movimientos de ida, uno para el mayor, 15 de vuelta, 31 en total. Para 64 discos son 18 446 744 073 709 551 615 movimientos."
+      },
+      "model": {
+        "intro": "Una posición es en qué varilla está cada disco; en cada varilla están de todos modos por tamaño. Con n discos hay así 3ⁿ posiciones, 243 para cinco.",
+        "least": "Para mover el disco mayor, la torre de los n − 1 menores debe estar en la tercera varilla: se va, el mayor se mueve una vez, vuelve. Con menos movimientos no se puede, y tan pocos solo los hace este único camino.",
+        "least_numbers": "Tres discos piden así 7 movimientos, cuatro 15, cinco 31, los ocho de Lucas 255, diez 1023.",
+        "disc_intro": "Qué disco se mueve y cuándo lo dice solo el número del movimiento, escrito en binario.",
+        "disc": "En el movimiento m se mueve el disco cuyo número es uno más que las veces que m puede dividirse por dos: el lugar del 1 más bajo de m. El disco k se mueve 2ⁿ⁻ᵏ veces, la primera en el movimiento 2ᵏ⁻¹, luego cada 2ᵏ movimientos.",
+        "pegs": "De qué varilla a cuál, con operaciones de bits sobre m y m − 1: así para un número impar de discos; para uno par se intercambian las varillas 1 y 2.",
+        "position": "Dónde está el disco k tras m movimientos: se ha movido tantas veces, cada vez una varilla más en el círculo, el mayor hacia atrás (de A a C), cada uno menor en sentido contrario al de debajo.",
+        "disc_numbers": "Con cinco discos el menor se mueve en uno de cada dos movimientos, 16 de 31, el mayor una sola vez, en el movimiento 16. En el movimiento 216 de ocho discos, 11011000 en binario, el disco 4 va de C a B.",
+        "gray": "En el código Gray, de un número al siguiente solo cambia un bit: justo el del disco que se mueve.",
+        "anywhere_intro": "Desde cada posición hay exactamente un camino más corto hasta una torre entera en una varilla elegida. Su longitud se obtiene desde el disco mayor hacia abajo:",
+        "anywhere": "Si el disco k ya está en su destino z, no necesita nada. Si no, se mueve una vez, y los menores van antes a la tercera varilla y después sobre él: 2ᵏ⁻¹ movimientos, y el destino de los menores es la tercera varilla. La página toma el más cercano de los dos destinos B y C.",
+        "anywhere_numbers": "Con el disco menor en C, el segundo y el mayor en B, el tercero y el cuarto en A, faltan 13 movimientos hasta la torre en B y 18 hasta C.",
+        "time": "A un movimiento por segundo, el camino más corto dura 2ⁿ − 1 segundos; un año tiene 365,25 días, el universo tiene 13 787 millones de años.",
+        "time_numbers": "Ocho discos tardan 4,25 minutos, «más de cuatro», como escribió Lucas. 64 discos tardan 584 500 millones de años, 42,4 veces lo que existe el universo. Ya con 59 discos se tardaría más."
+      },
+      "computed": {
+        "system": "Aquí no se integra nada ni se sortea nada: la página guarda la varilla de cada disco y cuenta movimientos enteros. Un movimiento está permitido si el disco levantado va a una varilla vacía o sobre uno mayor.",
+        "step": "Una posición está en el camino más corto desde el inicio si los movimientos de vuelta al inicio y los que faltan hasta el destino Z suman 2ⁿ − 1; el camino ha avanzado entonces tanto como dista del inicio. Con cinco discos, 32 de las 243 posiciones están en él.",
+        "solved": "La reproducción toma en cada compás el primer movimiento del camino más corto desde la posición en que está la torre, también en medio de un intento propio. 2⁶⁴ − 1 tiene más cifras de las que guarda un número de coma flotante: la página cuenta los movimientos con enteros de cualquier longitud.",
+        "left_out": "Quedan fuera las manos: aquí un movimiento dura un segundo. Tampoco calcula la página variantes con más varillas o con movimientos solo entre varillas vecinas."
+      },
+      "symbols": {
+        "T": "mínimo de movimientos para n discos",
+        "n": "número de discos",
+        "m": "número del movimiento en el camino más corto",
+        "k": "disco, 1 el menor",
+        "nu": "cuántas veces m puede dividirse por dos",
+        "Nk": "cuántas veces se mueve el disco k",
+        "x": "varilla que deja el disco: 0 = A, 1 = B, 2 = C",
+        "y": "varilla a la que va",
+        "bits": "Y bit a bit, O bit a bit",
+        "pk": "varilla del disco k tras m movimientos; menos si n − k es par",
+        "floor": "redondeado hacia abajo a un entero",
+        "g": "código Gray de m",
+        "xor": "O exclusivo bit a bit",
+        "L": "mínimo de movimientos que llevan los discos 1 a k a la varilla z",
+        "pk_now": "varilla en que está el disco k",
+        "z": "destino de los discos 1 a k",
+        "tn": "tiempo del camino más corto, un movimiento por segundo",
+        "a": "un año juliano",
+        "AU": "edad del universo",
+        "p": "posición: la varilla de cada disco",
+        "s": "paso en el camino más corto",
+        "Lp": "mínimo de movimientos de p a la torre entera en la varilla X",
+        "Z": "destino: la más cercana de las varillas B y C"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hanoi": {
+          "five": {
+            "title": "Cinco discos: 31 movimientos",
+            "setting": "La torre de la página: cinco discos en la varilla A.",
+            "reads": "Con cada disco más el número de movimientos se duplica, más uno: dos discos piden 3, tres 7, cuatro 15, cinco 31. Para n discos son al menos 2ⁿ − 1.",
+            "why": "Comprueba el mínimo de movimientos que da la página. A mano, con la regla de Lucas: 1, 2 · 1 + 1 = 3, 7, 15, 31."
+          },
+          "four_discs": {
+            "title": "Cuatro discos, movimiento a movimiento: 15 de 15",
+            "setting": "Cuatro discos en la varilla A.",
+            "reads": "Cuatro discos piden 15 movimientos: disco 1 de A a B, disco 2 de A a C, disco 1 de B a C, disco 3 de A a B, y así hasta el disco 1 de B a C.",
+            "why": "Comprueba el camino que muestra la reproducción: cada uno de los 15 movimientos que hace la página desde el inicio es el de la lista."
+          },
+          "move_216": {
+            "title": "Movimiento 216 con ocho discos: los ocho en su sitio",
+            "setting": "Ocho discos, hechos 216 movimientos del camino más corto.",
+            "reads": "216 es 11011000 en binario, y bit a bit esto dice dónde está cada disco: 8 y 7 en la varilla de destino, 6, 3, 2 y 1 en la de inicio, 5 y 4 en la del medio.",
+            "why": "Comprueba cómo la página halla una posición solo a partir del número del movimiento: los ocho discos están donde los pone el ejemplo resuelto. El movimiento 216 lleva el disco 4 de la varilla de destino a la del medio."
+          },
+          "lucas_eight": {
+            "title": "Los ocho discos de Lucas: más de cuatro minutos",
+            "setting": "Ocho discos, un movimiento por segundo.",
+            "reads": "A un movimiento por segundo, una torre de ocho discos tarda más de cuatro minutos.",
+            "why": "Comprueba el tiempo que da la página. A mano: 255 movimientos, 255 s, 4,25 minutos."
+          },
+          "brahma": {
+            "title": "64 discos: 585 000 millones de años",
+            "setting": "64 discos, un movimiento por segundo.",
+            "reads": "A un movimiento por segundo, los 64 discos tardan al menos 2⁶⁴ − 1 segundos, o 585 000 millones de años, unas 42 veces la edad del universo.",
+            "why": "Comprueba el tiempo de la leyenda. A mano: 18 446 744 073 709 551 615 s divididos por 365,25 · 86 400 s son 584 500 millones de años. Lucas escribió en 1883 «más de cinco mil millones de siglos»."
+          },
+          "anywhere": {
+            "title": "Desde una posición mezclada: faltan 13 movimientos",
+            "setting": "Disco 1 en C, discos 2 y 5 en B, 3 y 4 en A.",
+            "reads": "Desde cada posición hay exactamente un camino más corto para llevar todos los discos a una de las tres varillas. Antes de que pueda moverse el disco de abajo de una torre, todos los de encima deben estar en el destino intermedio.",
+            "why": "Comprueba los movimientos que la página llama «faltan al menos» frente a una búsqueda que recorre movimiento a movimiento las 243 posiciones desde esta: 13 movimientos hasta la torre en B, 18 hasta C.",
+            "step": "Ninguna fuente da el número como fórmula. Desde el disco mayor hacia abajo: si ya está en el destino, no necesita nada. Si no, se mueve una vez, y los menores deben ir antes a la tercera varilla y después sobre él: 2ᵏ⁻¹ movimientos para el disco k, y su destino es entonces la tercera varilla."
+          }
+        }
+      },
+      "symbols": {
+        "hanoi_T": "mínimo de movimientos para n discos",
+        "hanoi_n": "número de discos",
+        "hanoi_m": "número del movimiento en el camino más corto",
+        "hanoi_k": "disco que se mueve en el movimiento m, 1 el menor",
+        "hanoi_nu": "cuántas veces m puede dividirse por dos",
+        "hanoi_t": "tiempo, un movimiento por segundo",
+        "hanoi_a": "un año juliano, 365,25 días",
+        "hanoi_L": "mínimo de movimientos que llevan los discos 1 a k a la varilla z",
+        "hanoi_pk": "varilla en que está el disco k: 0 = A, 1 = B, 2 = C",
+        "hanoi_z": "destino de los discos 1 a k"
+      }
+    }
+  }
+}

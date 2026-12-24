@@ -1,0 +1,200 @@
+{
+  "experiments": {
+    "acoustic": {
+      "at": {
+        "arrays": "Two arrays of small loudspeakers face each other, one above, one below. Both send the same tone of 40 kHz, far too high to hear.",
+        "beads": "With tweezers one puts small beads of polystyrene foam into the space between. They stay in the air, one above the other, evenly spaced 4.3 mm apart, half a wavelength.",
+        "quieter": "Turn the sound down and they sink a little, and at last they fall. A water drop needs far more sound than a foam bead; how large a small bead is, on the other hand, makes no difference."
+      },
+      "view_scene": "The column between the two loudspeaker arrays with the standing wave and the beads, beside it a bead's energy",
+      "view_trick": "The sound's push round a node and the weight of the beads",
+      "play": {
+        "title": "Louder, softer, heavier",
+        "hint": "Set the level, the tone, the bead and the air. “Just enough” sets the softest level that still carries the bead.",
+        "enough": "Just enough",
+        "material": "Bead of",
+        "materials": {
+          "eps": "Polystyrene foam (21.5 kg/m³)",
+          "water": "Water (1000 kg/m³)",
+          "sugar": "Sugar (1500 kg/m³)",
+          "silica": "Fused silica (2200 kg/m³)",
+          "iridium": "Iridium (22,560 kg/m³)"
+        },
+        "level": "Level",
+        "level_hint": "How loud it is at the wave's loud places. 150 dB, as at the start, is as loud as a jet engine 1 m away, only too high to hear.",
+        "frequency": "Tone",
+        "frequency_hint": "The frequency of both arrays. TinyLev works at 40 kHz, the frequency of most small ultrasonic transducers. The higher the tone, the closer the nodes.",
+        "diameter": "Bead diameter",
+        "diameter_hint": "Gor'kov's sum holds up to a radius of a tenth of the wavelength, at 40 kHz up to 1.7 mm across. Larger than half a wavelength, a bead fits between no two loud places.",
+        "temp": "Air temperature",
+        "temp_hint": "In warm air sound runs faster and the wavelength grows: at 40 kHz from 8.28 mm at 0 °C to 8.87 mm at 40 °C.",
+        "caption": "To scale, from the side: the loudspeaker arrays above and below, 40 mm apart; between them, how far the pressure swings (band) and how it swings now (line, much slowed down); the nodes dashed. On the right a bead's energy at the same height: it stays in its hollows.",
+        "energy": "The bead's energy",
+        "energy_axis": "higher →",
+        "spacing_short": "λ/2 =",
+        "amplitude": "Pressure at the loud places",
+        "threshold": "Needed to float",
+        "threshold_note": "{{pa}} Pa",
+        "carry": "Carrying force over weight",
+        "wavelength": "Wavelength",
+        "sag": "Below the node",
+        "trap": "Trembles at",
+        "weight": "Weight less buoyancy",
+        "share": "Radius over wavelength",
+        "share_note": "Gor'kov holds up to 0.1",
+        "falls_note": "falls",
+        "status": {
+          "floats": "{{n}} beads float, each {{sag}} µm below a node and {{spacing}} mm above one another. The sound could carry {{carry}} times their weight.",
+          "falls": "Too soft: the sound carries at most {{share}} % of the weight, and the beads fall. From {{db}} dB they float.",
+          "too_big": "Too large: a bead {{d}} mm across is wider than half a wavelength, {{half}} mm, and fits between no two loud places. It falls.",
+          "rough": "Its radius is more than a tenth of the wavelength: here Gor'kov's sum holds only roughly."
+        }
+      },
+      "trick": {
+        "caption": "The sound's push on the 1 mm foam bead at 150 dB round a node (dashed): upwards below it, downwards above, strongest an eighth of a wavelength away. Where it equals the weight the bead hangs (dot); a water drop's weight it reaches nowhere.",
+        "axis_push": "Push upwards",
+        "node": "node",
+        "eighth": "λ/8",
+        "below": "← below",
+        "above": "above →",
+        "foam_line": "Foam",
+        "water_line": "Water"
+      },
+      "model": {
+        "intro": "Two arrays of small loudspeakers send the same tone towards each other. Their waves run through one another and add up to a standing wave: in some places the pressure swings strongly, in others not at all. A small bead feels this as a push towards the nearest quiet place.",
+        "wave": "The standing wave between the arrays: the pressure swings at the tone's frequency, most in the middle and not at all at the nodes, a quarter wavelength from it and then every half wavelength. The speed of sound depends only on the air's temperature.",
+        "wave_numbers": "At 20 °C sound runs at 343.2 m/s; at 40 kHz a wavelength is 8.58 mm long and the nodes are 4.29 mm apart. At 25 °C it is 8.65 mm, as TinyLev states.",
+        "level": "The level in decibels measures the rms pressure at the loud places, its amplitude over √2, against 20 µPa, the threshold of hearing.",
+        "level_numbers": "150 dB are 894 Pa amplitude and 632 Pa rms: as loud as a jet engine 1 m away, which Wikipedia gives as 630 Pa and 150 dB – only 40 kHz cannot be heard.",
+        "potential_intro": "Where the pressure swings strongly, a bead's energy is high; where the air flows strongly to and fro, it is low. Gor'kov (1962) put both into one expression that depends only on the pressure and the flow where the bead is, as long as it is much smaller than the wavelength.",
+        "potential": "Gor'kov's energy of a small bead of radius a: the pressure's swing raises it, the air's flow lowers it. f₁ says how much stiffer the bead is than the air (1 for a solid bead), f₂ how much denser.",
+        "force": "The push is the slope of this energy. In the standing wave it points from both sides towards the nearest node, swings with sin(2kz) twice as often as the pressure, and is strongest an eighth of a wavelength from the node.",
+        "force_numbers": "For the 1 mm foam bead at 150 dB, Φ = 0.79, almost 5 % less than a dense bead's 5/6, because it is only 18 times as dense as the air. The sound pushes it with at most 1.29 µN; it has a mass of 11.3 µg, and its weight less the air's buoyancy is 0.104 µN.",
+        "sag": "The weight pulls the bead below its node until the push is as large. It cannot go lower than an eighth of a wavelength: there the push is largest, and if it is too weak there, the bead falls.",
+        "sag_numbers": "At 150 dB the foam bead hangs 55 µm below its node; the sound could carry 12.3 times its weight. At 40 kHz the limit is 1.07 mm below the node.",
+        "threshold": "The softest sound that carries a bead: push and weight both grow with its volume, so its diameter does not appear.",
+        "threshold_numbers": "At 40 kHz foam needs 255 Pa (139.1 dB), a water drop 1743 Pa (155.8 dB), fused silica 2586 Pa (159.2 dB) and iridium 8281 Pa (169.3 dB). The higher the tone, the less it takes: foam at 100 kHz 135.1 dB, at 20 kHz 142.1 dB.",
+        "tremble": "Pushed out of its place, the bead swings about it like a mass on a spring. The spring is the slope of the push there; the lower the bead hangs, the softer it is.",
+        "tremble_numbers": "At 150 dB the foam bead swings 65 times a second, a water drop at 160 dB 30 times, 266 µm below its node."
+      },
+      "computed": {
+        "system": "No time steps: the bead hangs where push and weight are equal, F_max · sin(2kδ) = W, a single equation solved with the arcsine. Pushed, it swings about that place, a motion of second order.",
+        "motion": "The bead's motion up and down: the sound's push less the weight. Near the equilibrium this is a mass on a spring of stiffness K, swinging at Ω.",
+        "solved": "The page computes everything in closed form: the wavelength, the largest push, the place below the node, the softest level and the swing, without following the motion step by step. The wave is shown much slowed down: no screen shows 40,000 swings a second.",
+        "left_out": "Left out: that a real device's wave is focused and strongest in the middle, and the forces across the axis that hold the beads in the row; beads with a radius over a tenth of the wavelength, for which Gor'kov's sum holds only roughly; a bead's own give; the air's viscosity and the swing's damping; the flow that strong sound drives; the wave's distortion at high levels; how the beads disturb the wave and one another."
+      },
+      "sweet": {
+        "trick": "The sound always pushes a bead towards the nearest quiet place, upwards from below and downwards from above. Such places come only every half wavelength, so that is how far apart the beads float – each a little below its place, where the push carries its weight.",
+        "numbers": "At 150 dB and 40 kHz the sound carries a foam bead 12.3 times over, a water drop of the same size only 26 %: it falls. To float it needs 155.8 dB, almost seven times the pressure foam needs."
+      },
+      "symbols": {
+        "p1": "pressure swing of the standing wave",
+        "p0": "pressure amplitude at the loud places",
+        "z": "height above the middle between the arrays",
+        "k": "wavenumber",
+        "omega": "angular frequency of the tone, 2π·f",
+        "lambda": "wavelength",
+        "f": "frequency of the tone",
+        "c": "speed of sound in the air",
+        "gamma": "ratio of the air's heat capacities, 1.4",
+        "R": "gas constant",
+        "M": "molar mass of air",
+        "T": "temperature of the air",
+        "L": "level",
+        "U": "Gor'kov's energy of the bead",
+        "a": "radius of the bead",
+        "means": "means of the squared pressure and the squared flow over one swing",
+        "rho0": "density of the air",
+        "kappa": "compressibility of the bead and of the air",
+        "rhotilde": "density of the bead over the air's",
+        "f12": "shares for pressure and flow",
+        "F": "the sound's push on the bead, counted upwards",
+        "Phi": "contrast factor",
+        "Eac": "energy density of the wave",
+        "W": "weight of the bead less the air's buoyancy",
+        "rhop": "density of the bead",
+        "V": "volume of the bead",
+        "g": "gravitational acceleration",
+        "delta": "distance of the bead below its node",
+        "Fmax": "largest push, an eighth of a wavelength from the node",
+        "pmin": "smallest amplitude that carries the bead",
+        "Omega": "angular frequency at which the bead swings",
+        "K": "stiffness of the spring the sound forms",
+        "m": "mass of the bead",
+        "zn": "height of the node",
+        "epsilon": "displacement from the equilibrium"
+      }
+    },
+    "checks": {
+      "cases": {
+        "acoustic": {
+          "spacing": {
+            "title": "TinyLev at 25 °C: beads 4.33 mm apart",
+            "setting": "The tone of 40 kHz in air at 25 °C; the 1 mm foam bead at 150 dB.",
+            "reads": "The speed of sound in dry air as an ideal gas with γ = 1.4; the standing wave's nodes a quarter wavelength from the loud place and then every half wavelength, the beads each the same distance below.",
+            "why": "Checks the beads' spacing, the page's question. By hand: √(1.4 · 287.055 · 298.15 K) = 346.15 m/s, over 2 · 40 kHz gives 4.327 mm; TinyLev's 8.65 mm halved are 4.33 mm."
+          },
+          "review": {
+            "title": "A water drop at 20 kHz: 2466 Pa",
+            "setting": "A water drop (1000 kg/m³) 1 mm across, the tone 20 kHz, the air at 20 °C.",
+            "reads": "The smallest pressure at which the sound's push carries the weight of a small, dense sphere; its radius cancels out.",
+            "why": "Checks the softest sound that carries a water drop. By hand with the page's air: 2465.7 Pa. The review takes 343 m/s and 1.2 kg/m³ and gets 2458 Pa, its “≈2460 Pa”. The page adds the buoyancy and f₂ = 0.998; together they make 6 hundred-thousandths."
+          },
+          "push": {
+            "title": "The largest push on the foam bead: 1.285 µN",
+            "setting": "The 1 mm foam bead at 150 dB and 40 kHz, the air at 20 °C.",
+            "reads": "Gor'kov's potential of a small bead, here in the plane standing wave; the push is its negative slope.",
+            "why": "Checks the push that holds the beads, and the contrast factor of a light bead. By hand: Bruus's potential with f₁ = 1 and f₂ = 0.918, differentiated numerically an eighth of a wavelength below the node, gives 1.285 µN."
+          },
+          "sag": {
+            "title": "A water drop at 170 dB: 25.9 µm below the node",
+            "setting": "A water drop 1 mm across at 170 dB and 40 kHz, the air at 20 °C.",
+            "reads": "Near the node the sound acts like a spring of stiffness K; the weight stretches it by mg/K.",
+            "why": "Checks how far below its node a bead hangs. By hand: 4 · 1.204 · 1000 · 343.23² · 9.807 / (5 · 732.2² · 8944²) = 25.9 µm. The page takes the arcsine instead of the spring, and buoyancy and contrast; it differs by 1.2 ten-thousandths."
+          },
+          "tremble": {
+            "title": "Fused silica at 170 dB swings at 66 Hz",
+            "setting": "A fused silica bead (2200 kg/m³) 1 mm across at 170 dB and 40 kHz, the air at 20 °C.",
+            "reads": "Without damping a pushed sphere swings about the node like a harmonic oscillator, and its frequency grows with the pressure amplitude.",
+            "why": "Checks the bead's swing. By hand: √(5 · 732.2² · 8944² / (4 · 1.204 · 2200 · 343.23²)) / 2π = 66.0 Hz. The page's bead hangs 57 µm below the node, where the spring is softer; it swings at 65.8 Hz, 0.2 % less."
+          },
+          "edge": {
+            "title": "Only just carried: an eighth of a wavelength below the node",
+            "setting": "The 1 mm foam bead at 40 kHz, the level a millionth of a decibel above the softest that carries it, 139.09 dB.",
+            "reads": "Below the node the push grows as sin(2kδ) and is largest at 2kδ = π/2; if it just equals the weight there, the bead hangs there.",
+            "why": "Checks the limit at which the beads fall. By hand: 343.23 m/s / (8 · 40 kHz) = 1.073 mm; a millionth of a decibel above it the bead hangs 0.04 % higher.",
+            "step": "No source names the eighth of a wavelength. Bruus's push 4πΦka³E_ac·sin(2kz) is largest where sin(2kδ) = 1, so at δ = π/(4k) = λ/8; any softer and it carries the weight nowhere."
+          }
+        }
+      },
+      "symbols": {
+        "acoustic_lambda": "wavelength",
+        "acoustic_c": "speed of sound in the air",
+        "acoustic_f": "frequency of the tone",
+        "acoustic_gamma": "ratio of heat capacities",
+        "acoustic_Rstar": "specific gas constant of air, R/M",
+        "acoustic_T": "temperature of the air",
+        "acoustic_zn": "height of the n-th node",
+        "acoustic_pmin": "smallest pressure amplitude that carries the sphere",
+        "acoustic_rho0": "density of the air",
+        "acoustic_rhop": "density of the sphere",
+        "acoustic_g": "gravitational acceleration",
+        "acoustic_k": "wavenumber",
+        "acoustic_U": "potential of the acoustic radiation force",
+        "acoustic_a": "radius of the sphere",
+        "acoustic_f12": "monopole and dipole coefficients",
+        "acoustic_kappa0": "compressibility of the air, 1/(ρ₀c₀²)",
+        "acoustic_means": "time averages of the incident wave's squared pressure and squared velocity",
+        "acoustic_F": "acoustic radiation force",
+        "acoustic_Phi": "contrast factor",
+        "acoustic_Eac": "energy density of the wave",
+        "acoustic_dz": "distance of the sphere below the node",
+        "acoustic_mK": "mass of the sphere and stiffness of the acoustic spring",
+        "acoustic_Omega": "angular frequency of the oscillation",
+        "acoustic_pa": "pressure amplitude",
+        "acoustic_delta": "distance below the node",
+        "acoustic_WF": "weight over the largest push"
+      }
+    }
+  }
+}

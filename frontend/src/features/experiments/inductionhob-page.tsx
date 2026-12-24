@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/inductionhob";
 import { ExhibitFrame } from "./exhibit-frame";
 import { InductionhobComputed, InductionhobModel, InductionhobTrick } from "./inductionhob-sections";
 import { CurrentChart, SceneView } from "./inductionhob-views";
@@ -94,6 +95,7 @@ export function InductionhobPage() {
   return (
     <ExhibitFrame
       exhibit="inductionhob"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.inductionhob.at.hob")}</p>

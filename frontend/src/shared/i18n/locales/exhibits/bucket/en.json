@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "bucket": {
+      "view_scene": "The pin in its box from the side, the vessel on it in section, and the sound as rings",
+      "view_chart": "The level at 1 m over the tone, for the pin alone and the vessel open and with a lid",
+      "view_trick": "How well a face hands its motion on as sound, over ka",
+      "at": {
+        "pin": "A metal pin sticks out of a box. A driver makes it tremble up and down to the music, at 440 Hz by less than a thousandth of a millimetre. Hold an ear beside it, and you hear almost nothing.",
+        "vessel": "Set a cup, a jar or a bucket on its tip by the bottom, and the music sounds loud and clear from the vessel. Its bottom moves with the pin and becomes a loudspeaker's membrane.",
+        "question": "Why does the larger bottom make so much difference? And why does an open bucket sound thinner in the bass than one with a lid?"
+      },
+      "play": {
+        "title": "Set it on and listen",
+        "hint": "Set a vessel on the pin and choose the tone. The levels are at 1 m, averaged over every direction; the pin moves just as fast with a vessel as without.",
+        "put_on": "Set on",
+        "take_off": "Take off",
+        "vessel": "Vessel",
+        "vessels": {
+          "cup": "Cup",
+          "jar": "Jar",
+          "bucket": "Bucket"
+        },
+        "top": "Top",
+        "open": "open",
+        "lid": "lid",
+        "hz": "Tone",
+        "hz_hint": "The frequency the pin plays, from 50 Hz to 10 kHz. The mark: 440 Hz, the A the page starts at.",
+        "across": "Bottom across",
+        "across_hint": "The wider the bottom, the more air it pushes. The marks: cup 6 cm, jar 8 cm, bucket 24 cm.",
+        "depth": "Depth",
+        "depth_hint": "How far the sound from the bottom's inside travels to the mouth. The marks: cup 9 cm, jar 12 cm, bucket 25 cm; 0 is a flat plate.",
+        "speed": "Pin's speed",
+        "speed_hint": "How fast the pin moves up and down at most: the amplifier's volume. The mark: 2 mm/s, as at the start.",
+        "caption": "The box with the driver, the pin and, set on, the vessel in section with its bottom on the tip. The rings show the sound, the stronger the louder it is at 1 m; the trembling is much exaggerated.",
+        "pin_short": "Pin",
+        "level_short": "At 1 m: {{db}} dB",
+        "status": {
+          "alone": "The pin alone at {{hz}} Hz: {{pin}} dB at 1 m.",
+          "on": "With the vessel: {{vessel}} dB instead of {{pin}} dB, {{gain}} dB louder."
+        },
+        "pin_tile": "Pin alone",
+        "vessel_tile": "With the vessel",
+        "gain_tile": "Louder by",
+        "closed_tile": "With a lid",
+        "open_tile": "Open",
+        "low_tile": "Louder, deep down",
+        "corner_tile": "Open as loud as closed",
+        "swing_tile": "The pin's swing",
+        "area_tile": "Bottom over tip",
+        "ka_tile": "ka of the bottom",
+        "sound_hint": "A sine at the chosen tone, as loud as it sounds at 1 m: 70 dB at full volume, the pin alone stays silent. Silent above 4 kHz."
+      },
+      "chart": {
+        "caption": "The level at 1 m over the tone, from 50 Hz to 10 kHz: the pin alone and, set on, the vessel open and with a lid (the one not chosen dashed); the dot at the chosen tone, the dotted line at 0 dB.",
+        "axis_db": "dB at 1 m",
+        "axis_hz": "Hz",
+        "pin_line": "pin",
+        "open_line": "open",
+        "closed_line": "lid"
+      },
+      "trick": {
+        "caption": "How well a face hands its motion on as sound, r over ka, both on log scales: a piston in a wall (dashed), a face in the open with its back closed (half of it) and the open bucket. The dots: the pin's tip and the open bucket's bottom at 440 Hz.",
+        "pin_dot": "pin",
+        "bottom_dot": "bucket",
+        "wall_line": "in a wall"
+      },
+      "model": {
+        "intro": "A loudspeaker pushes air to and fro. Whether that becomes sound depends on how large the pushing face is against the wavelength: a small face mostly pushes the air aside instead of sending it off as a wave.",
+        "power": "The power a face S gives the air as it moves to and fro with the speed U. r is its radiation resistance over ρcS (Aarts 2026): the part of the motion that leaves as sound.",
+        "wall": "For a circular piston of radius a in a wall (Aarts 2026, Eq. 15): r grows with (ka)² while ka is small and reaches 1 above ka ≈ 1, overshooting near ka ≈ 2.5. k is the wavenumber, 2π over the wavelength.",
+        "wall_numbers": "At 440 Hz the pin's tip, 3 mm across, has ka = 0.012, the bucket's bottom, 24 cm across, ka = 0.97: in a wall it would hand its motion on as sound with r = 0.40.",
+        "open_intro": "Neither the pin nor the vessel stands in a wall. A face whose back is closed, the tip on its pin or the bottom of a vessel with a lid, radiates into the whole space and has half the resistance it would have in a wall at low tones (Aarts: the pipe against the piston).",
+        "half": "In the open, its back closed: half. Exact at low tones; at ka = 1 it is 11 % under Aarts' pipe, and where a face beams its sound ahead, up to 3 dB too low.",
+        "short": "An open vessel: the bottom's inside pushes the air in the vessel the other way, and it leaves at the mouth, the path d further on. Two opposite sources all but cancel at low tones, the acoustic short circuit. d is the depth h and the plate's own edge, 8a/(3π) (Soares and Debut 2023).",
+        "short_numbers": "For the bucket d = 35.2 cm. Open and with a lid it is equally loud at 294 Hz; above, open is louder, below quieter: by 8.7 dB at 100 Hz, by 14.6 dB at 50 Hz. A flat plate with no depth is Mellow and Kärkkäinen's disc oscillating in free space.",
+        "level": "The level at 1 m: the sound power over 1 pW in decibels, spread over a sphere of 1 m radius (Wikipedia, \"Sound power\": L_W = L_p + 10·log₁₀(A_S/A₀)).",
+        "level_numbers": "At 440 Hz and 2 mm/s the pin alone comes to −17.7 dB, under the 0 dB of the threshold of hearing at 1 kHz. With the open bucket it is 60.3 dB, 78.0 dB more: 63 million times the power.",
+        "gain": "At low tones and with a lid, only the ratio of the widths is left of the gain: the area grows with its square, r with the square of ka, so the power with the fourth power.",
+        "gain_numbers": "The bucket, 80 times as wide as the tip, gains 76.1 dB this way, the jar 57.0 dB, the cup 52.0 dB. Twice as wide is 12.0 dB louder."
+      },
+      "computed": {
+        "system": "Everything is a closed form: no time loop, no differential equation. The one function no pocket calculator knows is the Bessel function J₁ in the piston's resistance.",
+        "bessel": "Bessel's integral, taken by the midpoint rule in N points. For this periodic integrand it is exact to the last digits with N = ⌊x⌋ + 40.",
+        "solved": "Below ka = 1 the page takes r's series instead, Σ (−1)^(m+1)·(ka)^(2m)/(m!·(m+1)!), so 1 − J₁(2ka)/(ka) loses no digits; likewise the series of 1 − sin(kd)/(kd) below kd = 0.1. The browser works the chart's curves out afresh at every change.",
+        "left_out": "Left out: the driver. The pin moves the bottom at its own speed, as if the vessel weighed nothing; a real driver slows under the vessel's mass, and the gain is smaller. Likewise the bottom's bending, the walls and the hand, the air in the vessel as a tube with resonances of its own, the box under the pin, the room's echoes and how the ear weighs the tones."
+      },
+      "sweet": {
+        "trick": "The area counts twice. A bottom 80 times as wide as the tip pushes 6400 times as much air at the same speed. And it hands it on better: under a small face the air simply slips aside, a large one has to push it away. So r grows with the area too, and the power with the fourth power of the width.",
+        "numbers": "At 440 Hz the tip has r = 3.7·10⁻⁵, the open bucket 0.36: 9800 times as much. Times 6400 for the area makes 63 million, 78.0 dB."
+      },
+      "symbols": {
+        "Pi": "radiated sound power",
+        "rho": "air's density, 1.2041 kg/m³ at 20 °C",
+        "c": "speed of sound, 343 m/s at 20 °C",
+        "S": "the moving face's area",
+        "U": "the face's speed (amplitude)",
+        "r": "radiation resistance over ρcS",
+        "rwall": "r of a circular piston in a wall",
+        "J1": "Bessel function of the first kind, order one",
+        "k": "wavenumber, 2π over the wavelength",
+        "a": "the face's radius",
+        "f": "tone, the frequency",
+        "rclosed": "r of a face in the open, its back closed",
+        "ropen": "r of an open vessel's bottom",
+        "d": "path from the bottom's back round to its front",
+        "h": "the vessel's depth",
+        "L": "level at 1 m, over every direction",
+        "P0": "reference power, 1 pW",
+        "DL": "the vessel's gain at low tones",
+        "D": "the bottom across",
+        "ds": "the pin's tip across",
+        "x": "the Bessel function's argument, 2ka",
+        "tau": "variable of integration",
+        "N": "number of points"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bucket": {
+          "pin": {
+            "title": "The pin alone as a monopole: −17.70 dB",
+            "setting": "The pin alone at 440 Hz and 2 mm/s, its tip 3 mm across.",
+            "reads": "A monopole of source strength Q makes the pressure field p = Q/(4πr)·e^(i(ωt − kr)) and radiates the power Π = |Q|²/(8πρc); a piston of area S vibrating with the velocity U has Q = iωρSU, in a baffle with a factor of 2. The pipe has half the resistance of the piston, because it radiates into the full space and the piston into a half space only. The reference power is 1 pW, and L_W = L_p + 10·log₁₀(A_S/A₀). Air at 20 °C: about 343 m/s and 1.2041 kg/m³.",
+            "why": "Checks the pin's level alone against a monopole radiating into the whole space. By hand: Π = (2π·440 Hz · 1.2041 kg/m³ · 7.07 mm² · 2 mm/s)²/(8π · 1.2041 kg/m³ · 343 m/s) = 2.13·10⁻¹³ W, and 10·log₁₀(0.213) − 10·log₁₀(4π) = −6.71 − 10.99 = −17.70 dB."
+          },
+          "ka_one": {
+            "title": "The bottom in a wall at ka = 1: 0.4233",
+            "setting": "The bucket with a lid at 454.9 Hz, where its bottom has ka = 1.",
+            "reads": "The rigid circular piston of the same radius in an infinite baffle radiates into a half space; for it Zp/ρc = 1 − J₁(2ka)/(ka) − i·H₁(2ka)/(ka), H₁ the Struve function. At ka = 1, Z/ρc = 0.238 − 0.558 i for the pipe, 0.316 − 0.575 i for the cap and 0.423 − 0.647 i for the piston. J_α(x) = Σ (−1)^m/(m!·Γ(m + α + 1))·(x/2)^(2m+α), Γ the gamma function.",
+            "why": "Checks the page's Bessel integral against the series. By hand: J₁(2) = 1 − 1/2 + 1/12 − 1/144 + 1/2880 − … = 0.5767248, so r = 0.4232752; Aarts rounds it to 0.423."
+          },
+          "closed_face": {
+            "title": "With a lid against Aarts' pipe: 11 % under",
+            "setting": "The bucket with a lid at 454.9 Hz, ka = 1.",
+            "reads": "The resistances approach 1 for all three, but the pipe and the cap follow each other closely; at ka = 1, Z/ρc = 0.238 − 0.558 i for the pipe, 0.316 − 0.575 i for the cap and 0.423 − 0.647 i for the piston. At low tones Z/ρc ≈ ¼·(ka)² for the pipe and ½·(ka)² for the piston: the pipe has half the resistance, because it radiates into the full space and the piston into a half space only; the cap radiates into the full space as well and has the same low-frequency resistance as the pipe within 4 %.",
+            "why": "Checks how far the half of the piston the page takes for a face in the open with its back closed lies from a radiator into the whole space at ka = 1. The page: 0.4233/2 = 0.2116, 11 % under the pipe; allowed is as far as the cap and the pipe lie apart there: 0.316/0.238 − 1 = 33 %."
+          },
+          "free_disc": {
+            "title": "The disc oscillating in free space: 6.76·10⁻⁹",
+            "setting": "A flat plate with no depth, 4 cm across, open, at 50 Hz.",
+            "reads": "At low frequencies, the radiation impedance of a rigid disc in free space is Z_R = 2ρcS·((8/27π²)·(ka)⁴ + i·(4/3π)·ka), and the radiated power Π = ½·Re(Z)·U² = (ka)⁴·ρcS·(8/27π²)·U². A dipole can also be described by a pair of nearby monopoles radiating in phase opposition, separated by a small distance d, provided that d ≪ λ.",
+            "why": "Checks the page's short circuit at the limit a source knows: with no depth d = 8a/(3π), and ½·(ka)²·(kd)²/6 is exactly (16/27π²)·(ka)⁴. By hand at ka = 0.01832: 6.76·10⁻⁹; allowed is 10⁻³ for the next terms, of the order (ka)² = 3.4·10⁻⁴."
+          },
+          "two_sources": {
+            "title": "The open bucket at 100 Hz: −8.68 dB",
+            "setting": "The bucket open at 100 Hz, against the same with a lid.",
+            "reads": "A monopole of source strength Q makes the pressure field p = Q/(4πr)·e^(i(ωt − kr)) and radiates Π = |Q|²/(8πρc); a piston of area S with the velocity U has Q = iωρSU. A dipole can also be described by a pair of nearby monopoles radiating in phase opposition, separated by a small distance d, provided that d ≪ λ. At low frequencies a rigid disc in free space radiates Π = (ka)⁴·ρcS·(8/27π²)·U².",
+            "why": "Checks the short circuit against two opposite monopoles, averaged over every direction. By hand: ½·∫₀^π |1 − e^(i·kd·cos θ)|² sin θ dθ in 20 000 rings, with d = 25 cm + 8·12 cm/(3π) = 35.2 cm and kd = 0.6445, gives 0.1356 of one monopole alone, −8.68 dB.",
+            "step": "No source gives the pair's power for every kd. The fields Q/(4πr) of the two, d apart, added and squared and averaged over the sphere, give 2·(1 − sin(kd)/(kd)) times one alone; that is the ratio of open to lid when the lid leaves one monopole."
+          },
+          "low_gain": {
+            "title": "Deep down, 80 times as wide: 76.12 dB",
+            "setting": "The bucket with a lid against the pin alone, at 50 Hz.",
+            "reads": "The first term is the radiation mass M₀ = 8/3π; the second gives the radiation resistance ½·(ka)². At low tones Z/ρc ≈ ¼·(ka)² for the pipe and ½·(ka)² for the piston; the pipe has half the resistance, because it radiates into the full space. A monopole radiates Π = |Q|²/(8πρc), a piston of area S with the velocity U has Q = iωρSU.",
+            "why": "Checks the bucket's gain at low tones against the ratio of the widths. By hand: 40·log₁₀(240 mm/3 mm) = 76.12 dB; at the bottom's ka = 0.11 the series' next term takes (ka)²/6 = 0.2 % of its power, 0.009 dB.",
+            "step": "No source gives the gain. With r = ¼·(ka)² for both faces, Π = ½·ρcSU²·r goes with S·a², the fourth power of the width; at the same speed the ratio is (D/d_s)⁴, in decibels 40·log₁₀(D/d_s)."
+          }
+        }
+      },
+      "symbols": {
+        "bucket_Pi": "radiated sound power",
+        "bucket_Q": "the monopole's source strength",
+        "bucket_omega": "angular frequency, 2π·440 Hz",
+        "bucket_rho": "air's density",
+        "bucket_c": "speed of sound",
+        "bucket_S": "the moving face's area",
+        "bucket_U": "the face's speed (amplitude)",
+        "bucket_L": "level at 1 m",
+        "bucket_r": "radiation resistance over ρcS",
+        "bucket_ka": "wavenumber times radius",
+        "bucket_J1": "Bessel function of the first kind, order one",
+        "bucket_x": "J₁'s argument",
+        "bucket_m": "the series' index",
+        "bucket_rpipe": "resistance of Aarts' pipe at ka = 1",
+        "bucket_rcap": "resistance of Aarts' cap at ka = 1",
+        "bucket_ratio": "the pair's power over one monopole's alone",
+        "bucket_kd": "wavenumber times the sources' distance",
+        "bucket_d": "distance between the two sources",
+        "bucket_theta": "angle from the sources' axis",
+        "bucket_DL": "the bucket's gain",
+        "bucket_D": "the bottom across",
+        "bucket_ds": "the tip across"
+      }
+    }
+  }
+}

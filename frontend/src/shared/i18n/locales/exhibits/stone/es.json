@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "stone": {
+      "at": {
+        "column": "Una columna redonda de granito, de ocho toneladas y casi cuatro metros de alto, se alza sobre un zócalo. Debajo, una bomba empuja agua hacia una cavidad poco profunda, y el agua brota por todo el contorno bajo la piedra.",
+        "push": "Ponga la mano en el borde y empuje: la columna empieza a girar, apenas al principio y luego claramente. Si la suelta, sigue girando durante minutos.",
+        "dry": "Si la bomba se para, la piedra queda sobre la piedra. Entonces ni muchas manos mueven la columna."
+      },
+      "view_scene": "La columna vista desde arriba y en corte sobre su zócalo, con la película de agua y la presión debajo",
+      "view_chart": "Lo rápido que gira la columna a lo largo del tiempo",
+      "view_trick": "La fuerza en el borde que frena la columna, según la velocidad del borde",
+      "scene": {
+        "above": "desde arriba",
+        "rpm": "{{n}} rpm",
+        "film": "película {{mm}} mm, ampliada",
+        "dry": "piedra sobre piedra"
+      },
+      "chart": {
+        "axis_t": "minutos desde el último empujón",
+        "axis_rpm": "rpm"
+      },
+      "trick": {
+        "caption": "La fuerza en el borde que frena la columna, según la velocidad de su borde, en potencias de diez: arriba piedra sobre piedra, igual a cualquier velocidad; a trazos, su mano; abajo sobre agua, creciendo desde cero con la velocidad. El punto: la columna tras el empujón.",
+        "axis_v": "velocidad en el borde (m/s)",
+        "axis_f": "fuerza en el borde (N)",
+        "dry": "piedra sobre piedra: {{kn}} kN",
+        "hand": "su mano: {{n}} N",
+        "water": "sobre agua: {{n}} N"
+      },
+      "play": {
+        "title": "Empujar y mirar",
+        "hint": "«Empujar» empuja a lo largo del borde con su fuerza durante cinco segundos, y el tiempo corre tan rápido como elija. «Apagar bomba» deja la columna sobre el zócalo. Ajuste la columna, la cavidad, la bomba y su fuerza.",
+        "push": "Empujar",
+        "pump_off": "Apagar bomba",
+        "pump_on": "Encender bomba",
+        "mass": "Masa de la columna",
+        "mass_hint": "Lo que pesa la columna de granito; su altura se deduce de la masa y del pie. La marca: 8 t, como en esta página.",
+        "radius": "Radio del pie",
+        "radius_hint": "Lo ancha que se apoya la columna en el zócalo. La marca: 0,5 m, un metro de diámetro.",
+        "pocket": "Cavidad",
+        "pocket_hint": "Hasta dónde llega la cavidad del zócalo, en porcentaje del radio. Con el 53 % la bomba necesita la menor potencia para una película de espesor dado (Hamrock).",
+        "flow": "Bomba",
+        "flow_hint": "Cuánta agua empuja la bomba bajo la columna. Más agua engrosa la película, pero solo con la raíz cúbica: ocho veces más para el doble. La marca: 20 L/min, como en esta página.",
+        "force": "Su fuerza en el borde",
+        "force_hint": "Con qué fuerza empuja su mano a lo largo del borde, durante cinco segundos. La marca: 100 N, más o menos el peso de 10 kg.",
+        "caption": "A la izquierda, la columna desde arriba, a trazos la cavidad debajo, con una marca que gira con ella y la flecha de su mano mientras empuja. A la derecha, la columna sobre su zócalo en corte: en azul la película de agua, dibujada mucho más gruesa de lo que es, y debajo la presión a lo ancho del pie, plana sobre la cavidad y bajando hacia el borde.",
+        "chart_caption": "Lo rápido que gira la columna, según los minutos desde el último empujón: empujada, luego soltada y cada vez más lenta. A trazos mientras aún no ha empujado: lo que haría un empujón ahora.",
+        "film_tile": "Película de agua",
+        "carry_tile": "Presión en la cavidad",
+        "lift_tile": "Presión para levantarla",
+        "pump_tile": "Potencia de la bomba",
+        "pushed_tile": "Tras el empujón",
+        "rpm_unit": "rpm",
+        "tau_tile": "Constante de tiempo",
+        "turns_tile": "Vueltas después",
+        "dry_tile": "Sin agua haría falta",
+        "speeds": {
+          "1": "Tiempo real",
+          "10": "Diez veces",
+          "60": "1 min por segundo"
+        },
+        "status": {
+          "dry": "Sin agua, la piedra descansa sobre la piedra. Sus {{force}} N en el borde contra {{dry}} kN de rozamiento: la columna no se mueve.",
+          "braking": "La bomba se ha parado y la piedra roza sobre la piedra: la columna se detiene en el acto.",
+          "floating": "La columna flota sobre {{film}} mm de agua; {{bar}} bar en la cavidad la sostienen. Dele un empujón.",
+          "pushing": "Su mano empuja con {{force}} N: {{rpm}} rpm, y va en aumento.",
+          "running": "Sigue girando: {{rpm}} rpm. Tarda {{tenth}} min en bajar a una décima parte."
+        }
+      },
+      "model": {
+        "intro": "La columna se apoya en un cojinete hidrostático: una bomba empuja agua a la cavidad del zócalo, y el agua sale hacia fuera entre el pie plano de la columna y el reborde del zócalo. Las fórmulas son las de un cojinete así con cavidad circular, tal como Hamrock (NASA, 1991) las deduce de la ecuación de Reynolds para películas delgadas. Las fuentes en las que una bola de granito gira sobre agua se basan en el mismo cojinete (Snoeijer y van der Weele, 2014).",
+        "profile": "En la cavidad, profunda frente a la película, la presión es la misma en todas partes. Sobre el reborde baja hacia fuera, de forma logarítmica, hasta igualar la del aire en el borde.",
+        "load": "Sumada sobre todo el pie, esta presión sostiene el peso. De ahí sale la presión en la cavidad, sin importar cuánta agua fluya ni lo viscosa que sea.",
+        "load_numbers": "La columna de esta página pesa 8 t, 78,5 kN, sobre un pie de 0,5 m de radio; de granito (2750 kg/m³) mide 3,70 m de alto. La cavidad necesita 1,76 bar por encima del aire, 1,0 bar de media sobre el pie.",
+        "lift": "Antes de que fluya el agua, el pie descansa sobre el reborde del zócalo y solo empuja la cavidad: para levantar la columna, su presión sola debe sostener el peso.",
+        "lift_numbers": "Aquí son 3,56 bar, algo más del doble de lo que luego la sostiene.",
+        "film": "El grosor de la película lo decide la bomba: por una rendija delgada el agua fluye con el cubo de su grosor. La película se ajusta de modo que sale justo el agua bombeada manteniendo la presión que sostiene la columna.",
+        "film_numbers": "20 L/min mantienen una película de 0,132 mm. Una columna el doble de pesada con la misma bomba baja más, a 0,105 mm, y necesita 3,53 bar: el cojinete se regula solo. Tres veces más agua solo sube la película a 0,190 mm.",
+        "pump": "La potencia de la bomba es la presión de la cavidad por el caudal. Para una película de espesor dado, esta potencia es mínima cuando la cavidad ocupa el 53 % del radio (Hamrock); así es la cavidad aquí.",
+        "pump_numbers": "Para la columna de esta página son 58,8 W; con tres veces más agua, 176 W.",
+        "drag": "Cuando la columna gira, su pie arrastra el agua: en la película, la velocidad del agua crece uniformemente desde cero en el zócalo hasta ω·r en el pie. Su viscosidad la frena con un momento que crece con el giro y es nulo en reposo (Hamrock; la cavidad profunda apenas aporta).",
+        "drag_numbers": "Aquí c = 0,686 N·m por rad/s. Tras el empujón, la columna gira a 0,250 rad/s, su borde se mueve a 12,5 cm/s y el agua la frena en el borde con 0,34 N.",
+        "dry": "Sin agua, el pie descansa sobre el reborde del zócalo, presionado por igual, y la piedra roza con la piedra. El rozamiento la retiene como a un cojinete de collar (Mechanics Map), con f ≈ 0,6 para granito sobre granito (Snoeijer y van der Weele), gire o no.",
+        "dry_numbers": "Son 18,6 kN·m: en el borde habría que empujar con 37,1 kN, más de cien mil veces más fuerte que contra el agua. Si la columna gira cuando la bomba se para, se detiene en menos de una cincuentésima de segundo."
+      },
+      "computed": {
+        "system": "El giro es una ecuación diferencial de primer orden: el momento de inercia de la columna, el de un cilindro macizo, por su aceleración angular es el momento de su mano menos el de la película. Snoeijer y van der Weele plantean la misma ecuación para una rueda de granito sobre una película de agua, sin la mano.",
+        "motion": "Mientras la mano empuja, el giro tiende a ω∞; después, a cero. Ambos de forma exponencial, con la misma constante de tiempo τ, el momento de inercia dividido por c.",
+        "numbers": "Aquí I = 1000 kg·m² y τ = 24,3 min. 100 N durante 5 s llevan la columna a 0,250 rad/s, 2,38 vueltas por minuto, una vuelta en 25,2 s. Diez minutos después de soltarla aún gira a 0,165 rad/s, a los 56 min a una décima parte, y en total da todavía 57,9 vueltas.",
+        "solved": "La ecuación se resuelve exactamente: la página no da pasos de tiempo, sino que pone el tiempo en la solución, y el navegador calcula las mismas fórmulas. Sin agua, el rozamiento frena con un momento fijo, y el giro baja uniformemente hasta cero.",
+        "left_out": "Se omite: la inercia del agua, que se frena en la película y así succiona un poco la columna (con la corrección de Armengol y colaboradores que dan Snoeijer y van der Weele, tomaría aquí el 0,64 % del peso, con tres veces más agua el 2,7 %); el agua que sale por el borde llevándose parte del giro; el aire, un pie no del todo plano, un perno en el centro y el vaciado de la película cuando la bomba se para. En una bola de granito de un metro sobre 0,3 mm de agua, Snoeijer y van der Weele estimaron la constante de tiempo en unos 400 s y midieron 220 s: el frenado real es más fuerte que el de la película sola, más o menos el doble."
+      },
+      "sweet": {
+        "trick": "El agua sostiene la columna con presión, no con contacto. Lo único que aún frena es el agua de la película al cizallarse, y frena tanto más cuanto más rápido gira la columna; en reposo no frena nada. Por eso cualquier fuerza, por pequeña que sea, la pone en marcha, y por eso sigue girando tanto tiempo. Piedra sobre piedra, en cambio, el rozamiento la retiene con toda su fuerza antes de que nada se mueva.",
+        "numbers": "En la imagen, piedra sobre piedra harían falta 37,1 kN en el borde, iguales a cualquier velocidad. Su mano empuja con 100 N. Sobre agua, la película frena la columna, a los 12,5 cm/s tras el empujón, con 0,34 N: más de cien mil veces menos."
+      },
+      "symbols": {
+        "p": "presión del agua bajo el pie, por encima de la del aire",
+        "pr": "presión en la cavidad, por encima de la del aire",
+        "r": "distancia al centro",
+        "ri": "radio de la cavidad",
+        "R": "radio del pie",
+        "W": "peso de la columna",
+        "M": "masa de la columna",
+        "g": "aceleración de la gravedad",
+        "plift": "presión que levanta la columna al principio",
+        "Q": "caudal de la bomba",
+        "h": "grosor de la película de agua",
+        "eta": "viscosidad del agua, 1,00 mPa·s",
+        "P": "potencia de la bomba",
+        "T": "momento de frenado de la película",
+        "omega": "velocidad angular de la columna",
+        "c": "momento de la película por unidad de velocidad angular",
+        "Mf": "momento del rozamiento, piedra sobre piedra",
+        "f": "coeficiente de rozamiento de granito sobre granito, 0,6",
+        "I": "momento de inercia de la columna",
+        "F": "fuerza de su mano en el borde",
+        "t": "tiempo",
+        "omegas": "velocidad angular al principio y aquella a la que tiende",
+        "tau": "constante de tiempo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "stone": {
+          "weight": {
+            "title": "La presión sostiene 78 453 N",
+            "setting": "La columna de la página: 8 t sobre un pie de 0,5 m de radio, la cavidad el 53 % de él, 20 L/min.",
+            "reads": "Hamrock: en la cavidad la presión es p_r en todas partes si es más de diez veces más profunda que la película; sobre el reborde p = p_r·ln(r/r_o)/ln(r_i/r_o). Toda la presión sostiene la carga: w_z = π·r_i²·p_r + ∫p·2πr·dr = π·p_r·(r_o² − r_i²)/(2·ln(r_o/r_i)).",
+            "why": "Comprueba la presión que la página dibuja bajo el pie: sumada anillo a anillo con la regla de Simpson, da 8000 kg · 9,80665 m/s² = 78 453 N. Se admite 10⁻⁹."
+          },
+          "lift": {
+            "title": "Para levantarla: 3,56 bar",
+            "setting": "La columna de la página, la bomba recién arrancada.",
+            "reads": "Hamrock: la presión en la cavidad sube hasta que, sobre el área de la cavidad, justo levanta la carga, la presión de despegue; el despegue ocurre cuando (presión de despegue)·π·r_i² = w_z.",
+            "why": "Comprueba la presión de despegue que muestra la página: 78 453 N sobre los 0,2206 m² de la cavidad, 355 606 Pa, algo más del doble de los 1,76 bar que luego sostienen la columna."
+          },
+          "film": {
+            "title": "La película: 0,1318 mm",
+            "setting": "La columna de la página con la bomba a 20 L/min.",
+            "reads": "Hamrock: el caudal es q = π·h_o³·p_r/(6·η₀·ln(r_o/r_i)); con un caudal constante, el cojinete sostiene más cuanto más delgada es la película: se autorregula. Snoeijer y van der Weele: la viscosidad del agua es 1,00 · 10⁻³ Pa·s.",
+            "why": "Comprueba el grosor de la película que muestra la página frente a la ecuación despejada para h, con la presión que da la carga: (6 · 0,001 · 0,000333 · 0,6349 / (π · 176 381))^(1/3) = 0,1318 mm."
+          },
+          "pocket": {
+            "title": "La cavidad: el 53 % del radio",
+            "setting": "La columna de la página, la cavidad al 53 % del radio.",
+            "reads": "Hamrock: derivando la potencia de bombeo respecto al radio de la cavidad e igualando a cero se obtiene ln(r_o/r_i) = ¼·(r_o²/r_i² − 1), así que r_i/r_o = 0,53: la menor potencia de bombeo.",
+            "why": "Comprueba la cavidad que el motor de cálculo halla para la menor potencia con una película dada, por bisección hasta la última cifra: 0,5335. Hamrock da dos cifras, 0,53; se admite el 1 %, la desviación es del 0,7 %."
+          },
+          "spin_down": {
+            "title": "Diez minutos después del empujón: 0,1654 rad/s",
+            "setting": "La columna de la página, empujada en el borde con 100 N durante 5 s y luego soltada.",
+            "reads": "Hamrock: si la velocidad del agua crece uniformemente a través de la película y la cavidad no cuenta, la película frena con t_q = π·η₀·ω·(r_o⁴ − r_i⁴)/(2·h_o). Snoeijer y van der Weele: este momento frena el giro según T = I·dω/dt con I = ½·M·R², y el giro decae exponencialmente.",
+            "why": "Comprueba el giro que muestra la página diez minutos después de soltarla frente a la ecuación resuelta a mano con el método de Runge-Kutta, en pasos de 0,01 s mientras empuja y de 1 s después: 0,1654 rad/s. Se admite 10⁻⁹.",
+            "step": "Ninguna fuente incluye la mano que empuja. Su momento F·R se suma al de la película, I·dω/dt = F·R − c·ω, mientras empuja; después vale la ecuación de las fuentes."
+          },
+          "dry": {
+            "title": "Sin agua: 37 143 N en el borde",
+            "setting": "La columna de la página, la bomba apagada: piedra sobre piedra.",
+            "reads": "Mechanics Map: con presión uniforme y coeficiente de rozamiento uniforme, un cojinete de collar anular retiene con M = (2/3)·μ_k·F·(R_o³ − R_i³)/(R_o² − R_i²). Snoeijer y van der Weele: sin lubricante, la razón sería f ≈ 0,6 para granito sobre granito.",
+            "why": "Comprueba la fuerza en el borde que da la página sin agua: (2/3) · 0,6 · 78 453 N · 0,5918 m / 0,5 m = 37 143 N, más de cien mil veces los 0,34 N con que frena el agua."
+          }
+        }
+      },
+      "symbols": {
+        "stone_M": "masa de la columna",
+        "stone_pr": "presión en la cavidad",
+        "stone_r": "distancia al centro",
+        "stone_ri": "radio de la cavidad",
+        "stone_R": "radio del pie",
+        "stone_plift": "presión de despegue",
+        "stone_h": "grosor de la película",
+        "stone_Q": "caudal de la bomba",
+        "stone_eta": "viscosidad del agua",
+        "stone_riR": "radios de la cavidad y del pie",
+        "stone_I": "momento de inercia de la columna",
+        "stone_omega": "velocidad angular",
+        "stone_t": "tiempo",
+        "stone_F": "fuerza de la mano en el borde",
+        "stone_Ff": "fuerza en el borde contra el rozamiento",
+        "stone_Mf": "momento del rozamiento",
+        "stone_f": "coeficiente de rozamiento de granito sobre granito"
+      }
+    }
+  }
+}

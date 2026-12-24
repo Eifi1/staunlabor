@@ -1,0 +1,192 @@
+{
+  "experiments": {
+    "photoeffect": {
+      "at": {
+        "tube": "In einer luftleeren Röhre steht eine Metallplatte, ihr gegenüber ein Sammler. Licht fällt auf die Platte. Schlägt es Elektronen heraus, fliegen sie hinüber, und das Messgerät zeigt einen Strom.",
+        "play": "Beginnen Sie mit der hellen roten Lampe: nichts. Nehmen Sie dann die ultraviolette, die hunderttausendmal schwächer ist. Suchen Sie danach die Farbe, bei der es anfängt, und bremsen Sie die Elektronen, bis keines mehr ankommt.",
+        "real": "Mit einer Zinkplatte hat es Wilhelm Hallwachs im 19. Jahrhundert beobachtet: Frisch geputzt und negativ geladen, verlor sie unter ultraviolettem Licht ihre Ladung."
+      },
+      "scene": {
+        "current": "Strom: {{i}}",
+        "brake": "Bremse: {{u}} V",
+        "light": "{{nm}} nm",
+        "unseen": "{{nm}} nm, unsichtbar",
+        "plate": "Platte",
+        "collector": "Sammler"
+      },
+      "energy": {
+        "axis": "Energie in eV",
+        "inside": "in der Platte",
+        "between": "zwischen Platte und Sammler",
+        "caption": "Der Pfeil ist die Energie eines Lichtquants, die Stufe der Preis fürs Verlassen der Platte. Die Bremsspannung setzt eine Rampe darauf. Ist der Pfeil höher als die Stufe, fliegt das schnellste Elektron auf dieser Höhe weiter, bis zum Sammler oder bis an die Rampe."
+      },
+      "chart": {
+        "axis_current": "Strom am Sammler",
+        "axis_brake": "Bremsspannung U in V",
+        "nothing": "Dieses Licht löst nichts aus der Platte.",
+        "caption": "Dick das eingestellte Licht, dünn dasselbe Licht halb so stark: halb so viel Strom, aber beide enden bei derselben Spannung U₀. Das Ende folgt aus Einsteins Gleichung, die Form der Kurve ist unsere Annahme."
+      },
+      "line": {
+        "axis_volts": "Spannung U₀, die alle Elektronen stoppt, in V",
+        "axis_frequency": "Frequenz des Lichts in THz",
+        "sodium": "Natrium, gemessen 1916",
+        "zinc": "Zink, gerechnet"
+      },
+      "play": {
+        "title": "Eine Platte, ein Licht und eine Bremse",
+        "hint": "Wählen Sie ein Metall und eine der beiden Lampen, oder stellen Sie Farbe und Leistung des Lichts selbst ein. Die Bremsspannung treibt die Elektronen zur Platte zurück.",
+        "red": "Helles Rot",
+        "uv": "Schwaches UV",
+        "metal": "Metall der Platte",
+        "metals": {
+          "caesium": "Cäsium",
+          "sodium": "Natrium",
+          "zinc": "Zink",
+          "copper": "Kupfer"
+        },
+        "colour": "Wellenlänge λ",
+        "colour_hint": "Die Farbe des Lichts: 700 nm ist tiefes Rot, 400 nm Violett, darunter liegt das unsichtbare Ultraviolett. Die Marke ist die Grenze dieses Metalls: Nur kürzere Wellen lösen Elektronen.",
+        "power": "Leistung P",
+        "power_hint": "So viel Licht fällt auf einen Quadratzentimeter der Platte. Zehnmal so viel Leistung sind zehnmal so viele Lichtquanten, jedes so gross wie zuvor.",
+        "brake": "Bremsspannung U",
+        "brake_hint": "Um so viele Volt ist der Sammler negativer als die Platte. Ein Elektron kommt nur an, wenn seine Energie dafür reicht.",
+        "work": "Austrittsarbeit W",
+        "work_hint": "So viel Energie kostet es ein Elektron, die Platte zu verlassen, in Elektronvolt (eV). Ein eV gewinnt ein Elektron, wenn es ein Volt durchläuft.",
+        "caption": "Zeitlupe, nicht massstäblich: Eine kleine Welle steht für ein Lichtquant, ein Punkt für ein Elektron. Im Modell löst höchstens jedes fünfzigste Quant ein Elektron; im Bild sind es weit mehr, damit man etwas sieht.",
+        "quantum_tile": "Ein Lichtquant",
+        "quanta_tile": "Quanten auf die Platte",
+        "current_tile": "Strom am Sammler",
+        "stop_tile": "Stoppt alle: U₀",
+        "speed_note": "die schnellsten: {{v}} km/s",
+        "edge_tile": "Grenze des Metalls",
+        "wait_tile": "So lange bräuchte eine Welle",
+        "status": {
+          "none": "Ein Lichtquant bringt {{quantum}} eV, ein Elektron braucht {{work}} eV. Es kommt keines heraus, und mehr Licht dieser Farbe ändert daran nichts.",
+          "enough": "Ein Lichtquant bringt {{quantum}} eV, {{over}} eV mehr, als ein Elektron zum Verlassen der Platte braucht.",
+          "arrive": "Elektronen erreichen den Sammler.",
+          "turned": "Elektronen kommen heraus, aber die Bremsspannung holt alle zurück.",
+          "edge": "Hier liegt die Grenze: Ein Lichtquant bringt gerade so viel, wie ein Elektron braucht, {{work}} eV."
+        }
+      },
+      "model": {
+        "intro": "Gemessen ist dreierlei. Jedes Metall hat eine Grenze: Licht mit längeren Wellen löst keine Elektronen. Mehr Licht derselben Farbe löst mehr Elektronen, aber keine schnelleren. Und sie kommen fast sofort, in weniger als einer Milliardstelsekunde. Einstein erklärte das 1905 so: Licht gibt seine Energie in Portionen ab, den Quanten.",
+        "quantum": "Die Energie eines Quants hängt nur von der Farbe ab. Violettes Licht hat eine höhere Frequenz als rotes, also grössere Quanten.",
+        "ev": "Für so kleine Energien nimmt man das Elektronvolt (eV): was ein Elektron gewinnt, wenn es ein Volt durchläuft. Ein Quant des roten Lichts von 650 nm hat 1.91 eV, eines des ultravioletten von 253.7 nm 4.89 eV.",
+        "einstein": "Ein Quant gibt seine Energie an ein Elektron ab. W kostet das Verlassen des Metalls, K bleibt den schnellsten. Ist h·f kleiner als W, kommt keines heraus.",
+        "edge": "Das ist die Grenze. Für Zink mit 4.3 eV liegt sie bei 288 nm, im Ultraviolett, für Natrium mit 2.28 eV bei 544 nm, im Grün, für Cäsium mit 2.1 eV bei 590 nm, im Gelb.",
+        "stopping": "Eine Bremsspannung nimmt jedem Elektron Energie ab. Bei U₀ kommen auch die schnellsten nicht mehr an. Zeichnet man U₀ über der Frequenz, so gibt es eine Gerade, und ihre Steigung h/e ist für jedes Metall gleich.",
+        "count": "So viele Quanten treffen pro Sekunde auf die Platte. Doppelt so viel Licht derselben Farbe sind doppelt so viele Quanten, jedes gleich gross.",
+        "lamps": "Die rote Lampe schickt pro Sekunde 3.3·10¹⁷ Quanten auf das Zink, jedes mit 1.91 statt der nötigen 4.3 eV: Es kommt nichts. Die ultraviolette schickt 1.3·10¹², rund 260 000-mal weniger, jedes mit 4.89 eV. Löst davon, wie wir annehmen, etwa jedes 2900ste ein Elektron, so sind das 440 Millionen Elektronen pro Sekunde, ein Strom von 70.5 Billionstel Ampere (pA).",
+        "standing": "Ist damit bewiesen, dass Licht aus Teilchen besteht? Streng genommen nicht: Solche Versuche liessen sich im Prinzip auch mit einer genügend vollständigen Theorie der Materie erklären, ohne Portionen im Licht selbst. Erst Messungen, wie Photonen zusammen eintreffen, haben in den 1970er- und 1980er-Jahren Quanteneffekte des Lichts nachgewiesen.",
+        "daily": "In Solarzellen und Kameras stösst Licht ebenfalls Elektronen an, doch dort bleiben sie im Halbleiter. Auch dort muss ein Quant genug mitbringen, mindestens die sogenannte Bandlücke."
+      },
+      "computed": {
+        "system": "Quant, Grenze, U₀ und Geschwindigkeit folgen aus Einsteins Gleichung und den festgelegten Werten von h, c und e. Wie viele Elektronen kommen und wie die Bremsspannung sie aussiebt, ist geschätzt.",
+        "current": "Der Strom am Sammler: Quanten pro Sekunde, mal dem Anteil, der ein Elektron löst, mal seiner Ladung. Nahe der Grenze wächst dieser Anteil mit dem Quadrat der übrigen Energie. Die Klammer zählt in Elektronvolt; die Bremsspannung rechnen wir so, als wäre die Stufe um e·U höher.",
+        "yield": "Der Faktor y ist angenommen: ein Tausendstel pro Quadrat-Elektronvolt. Er hängt stark von der Oberfläche ab. Ein Handbuch für Elektronenquellen nennt bei 266 nm und starkem elektrischem Feld 0.014 % der Quanten für Kupfer und 0.62 % für Magnesium. Die Ströme der Seite sind darum Beispiele, keine Vorhersagen.",
+        "wait": "Käme die Energie des Lichts gleichmässig verteilt an, müsste ein Elektron warten, bis auf die Fläche seines Atoms genug gefallen ist. Mit einem Atom von 0.1 nm Breite geschätzt, wären das für Zink unter der schwachen ultravioletten Lampe 1.9 Stunden, unter der roten 0.07 Sekunden, und auch Rot müsste genügen. Gemessen ist weniger als eine Milliardstelsekunde.",
+        "flight": "So fliegen die Elektronen im Bild durch das gleichmässige Bremsfeld, wie ein hochgeworfener Stein: hinüber oder zurück.",
+        "surface": "Die Austrittsarbeit gehört zur Oberfläche, nicht nur zum Metall. Für Natrium steht hier 2.28 eV, in einer anderen Tabelle 2.75, und Millikans frisch geschnittenes Natrium hatte 1.82.",
+        "left_out": "Nicht gerechnet sind die Kontaktspannung zwischen zwei verschiedenen Metallen, die Wärme der Elektronen, die die Grenze etwas verwischt, das Licht, das die Platte zurückwirft, und zwei Quanten auf ein Elektron, was mit sehr starken Lasern vorkommt."
+      },
+      "sweet": {
+        "trick": "Es kommt auf die einzelne Portion an, nicht auf die Summe. Helles rotes Licht bringt sehr viele Quanten, aber jedes ist zu klein, und ein Elektron spart sie nicht zusammen. Vom ultravioletten kommen wenige, doch jedes allein genügt.",
+        "numbers": "Zink verlangt 4.3 eV. Ein rotes Quant von 650 nm bringt 1.91, ein ultraviolettes von 253.7 nm 4.89.",
+        "caption": "Punkte: Millikans Natrium von 1916, aus seinen Kurven abgelesen, dazu die Kontaktspannung von 2.51 V, die er mass. Linien: Steigung h/e, für Natrium ab der Grenze, die er fand, für Zink ab 288 nm.",
+        "millikan": "Robert Millikan fand 1916 für Natrium 4.124·10⁻¹⁵ Volt pro Hertz und gab dafür ein halbes Prozent Unsicherheit an; h/e ist 4.136·10⁻¹⁵. Einsteins Gleichung, schrieb er, sage in jedem Fall genau das Beobachtete voraus. Die Theorie dahinter, Licht in Portionen, schien ihm im selben Aufsatz trotzdem «gänzlich unhaltbar». Einstein erhielt den Physik-Nobelpreis 1921 besonders für dieses Gesetz."
+      },
+      "symbols": {
+        "E": "Energie eines Lichtquants",
+        "h": "Planck-Konstante, 6.626·10⁻³⁴ J·s",
+        "f": "Frequenz des Lichts",
+        "c": "Lichtgeschwindigkeit, 299 792 458 m/s",
+        "lambda": "Wellenlänge des Lichts",
+        "K": "Energie der schnellsten Elektronen vor der Platte",
+        "hf": "Energie eines Lichtquants",
+        "W": "Austrittsarbeit: was das Verlassen des Metalls kostet",
+        "lambda0": "längste Wellenlänge, die noch Elektronen löst",
+        "U0": "Bremsspannung, die alle Elektronen stoppt",
+        "e": "Ladung eines Elektrons, ohne Vorzeichen, 1.602·10⁻¹⁹ C",
+        "f0": "Frequenz an der Grenze, W/h",
+        "n": "Quanten pro Sekunde",
+        "P": "Leistung des Lichts auf der Platte",
+        "I": "Strom am Sammler",
+        "y": "Ausbeute, angenommen 0.001",
+        "U": "eingestellte Bremsspannung",
+        "t": "Wartezeit, wäre das Licht gleichmässig verteilt",
+        "S": "Lichtleistung pro Fläche",
+        "a": "Breite eines Atoms, 0.1 nm",
+        "s": "Ort zwischen Platte (0) und Sammler (1)",
+        "K_one": "Energie dieses Elektrons an der Platte",
+        "tau": "Zeit, gezählt in der Flugzeit eines ungebremsten Elektrons von 1 eV"
+      },
+      "view_scene": "Die Röhre: Lichtquanten fliegen von der Lampe zur Metallplatte, freie Elektronen von der Platte zum Sammler",
+      "view_energy": "Die Energie eines Lichtquants neben der Stufe, die ein Elektron beim Verlassen der Platte überwinden muss",
+      "view_current": "Der Strom am Sammler über der Bremsspannung, für das eingestellte Licht und für halb so viel",
+      "view_millikan": "Die Spannung, die alle Elektronen stoppt, über der Frequenz des Lichts, mit Millikans Messpunkten von 1916"
+    },
+    "checks": {
+      "cases": {
+        "photoeffect": {
+          "zinc_edge": {
+            "title": "Zink ab 288.3 nm",
+            "setting": "Zink (4.3 eV), Licht von 288 nm, 100 mW, keine Bremsspannung.",
+            "reads": "Wikipedia: K = hν − W, und W = hν₀. HyperPhysics: Zink 4.3 eV. NIST: h = 4.135 667 696·10⁻¹⁵ eV/Hz. Also λ₀ = hc/W = 288.34 nm.",
+            "why": "Prüft die Grenze, an der die Elektronen anfangen. Bis auf die abgeschnittenen Ziffern von h exakt."
+          },
+          "green": {
+            "title": "Ein Quant grünes Licht: 3.58·10⁻¹⁹ J",
+            "setting": "Licht von 555 nm, 100 mW, auf Zink.",
+            "reads": "Wikipedia: Bei grünem Licht von 555 nm hat jedes Photon die Energie E = hf = 3.58·10⁻¹⁹ J.",
+            "why": "Prüft die Energie eines Quants, aus der alles andere folgt. Die Quelle nennt drei Stellen."
+          },
+          "slope": {
+            "title": "Millikans Steigung: 4.124·10⁻¹⁵ V/Hz",
+            "setting": "Natrium (2.28 eV), Licht von 433.9 und von 253.5 nm, 0.001 mW.",
+            "reads": "Millikan 1916: Die Steigung der Geraden für Natrium ist 4.124·10⁻¹⁵, die Unsicherheit höchstens etwa 1 zu 200, also 0.5 %.",
+            "why": "Prüft gegen eine Messung, wie stark U₀ mit der Frequenz wächst: zwei Spannungen der Seite, geteilt durch den Unterschied der Frequenzen. Erlaubt sind Millikans eigene 0.5 %."
+          },
+          "line_2535": {
+            "title": "Millikans kürzeste Welle: 3.03 V",
+            "setting": "Millikans frisches Natrium (1.8156 eV), Licht von 253.5 nm, 0.001 mW.",
+            "reads": "Millikan 1916: Bei der Linie 2535 Å endete der Strom bei 0.52 V, dazu kommt die gemessene Kontaktspannung von 2.51 V. Seine Grenze lag bei 43.9·10¹³ Hz.",
+            "why": "Prüft U₀ selbst gegen eine Messung, nicht nur die Steigung. Erlaubt sind 2 %: Spannung und Grenze sind aus seinen Kurven abgelesen."
+          },
+          "current": {
+            "title": "70.5 Billionstel Ampere",
+            "setting": "Zink (4.3 eV), Licht von 253.7 nm, 0.001 mW, keine Bremsspannung.",
+            "reads": "Wikipedia: Quantenausbeute ist (Strom/Elementarladung)/(Lichtleistung/Energie eines Photons). Rao und Dowell: Nahe der Grenze ist sie proportional zu (hν − W)².",
+            "why": "Prüft, wie die Seite Quanten und Elektronen zählt. Bis auf die abgeschnittenen Ziffern von h exakt.",
+            "step": "Beide Regeln zusammen, mit unserer Annahme von einem Tausendstel pro eV²: 10⁻⁶ W geteilt durch 4.887 eV sind 1.277·10¹² Quanten pro Sekunde, davon 0.587² Tausendstel, mal die Ladung eines Elektrons: 7.05·10⁻¹¹ A."
+          },
+          "wave_wait": {
+            "title": "Eine Welle bräuchte 6889 Sekunden",
+            "setting": "Zink (4.3 eV), Licht von 253.7 nm, 0.001 mW.",
+            "reads": "NPTEL-Vorlesung, Beispiel 8: Auf ein Atom von 10⁻⁸ cm Durchmesser fallen 10⁻¹⁶ cm² des Lichtbündels; die nötige Energie, geteilt durch diese Leistung, ist die Wartezeit nach der Wellentheorie.",
+            "why": "Prüft die Schätzung, an der die Wellenvorstellung scheitert: Gemessen ist weniger als eine Milliardstelsekunde. Bis auf Rundungsfehler exakt.",
+            "step": "Das Beispiel rechnet mit 1 mW auf 0.1 cm² und 10 eV. Hier sind es 0.001 mW auf 1 cm², also 0.01 W/m², und 4.3 eV für Zink: 6.89·10⁻¹⁹ J geteilt durch 10⁻²² W."
+          }
+        }
+      },
+      "symbols": {
+        "photoeffect_lambda0": "längste Wellenlänge, die noch Elektronen löst",
+        "photoeffect_h": "Planck-Konstante",
+        "photoeffect_c": "Lichtgeschwindigkeit",
+        "photoeffect_W": "Austrittsarbeit des Metalls",
+        "photoeffect_E": "Energie eines Lichtquants",
+        "photoeffect_f": "Frequenz des Lichts",
+        "photoeffect_lambda": "Wellenlänge des Lichts",
+        "photoeffect_U0": "Bremsspannung, die alle Elektronen stoppt",
+        "photoeffect_e": "Elementarladung",
+        "photoeffect_V0": "abgelesene Spannung, bei der der Strom endet",
+        "photoeffect_UK": "Kontaktspannung zwischen den beiden Metallen",
+        "photoeffect_I": "Strom am Sammler",
+        "photoeffect_P": "Leistung des Lichts",
+        "photoeffect_y": "Ausbeute, angenommen 0.001",
+        "photoeffect_t": "Wartezeit",
+        "photoeffect_S": "Lichtleistung pro Fläche, 0.01 W/m²",
+        "photoeffect_a": "Breite eines Atoms, 0.1 nm"
+      }
+    }
+  }
+}

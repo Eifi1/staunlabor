@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "avalanche": {
+      "at": {
+        "slab": "En una ladera descansa una placa de nieve: nieve cohesionada sobre una capa fina y débil. Así puede quedarse semanas. Entonces basta una carga pequeña, por ejemplo una persona con esquís, y una fractura recorre la capa.",
+        "try": "Usted ajusta la inclinación de la ladera y el grosor de la placa, y deja que la capa se rompa. ¿Se queda la nieve o se va?",
+        "sober": "Las avalanchas matan: en Suiza, una media de 24 personas al año desde 1936/37 y 21 en los últimos 20 años (dato de 2026). Esta página muestra un modelo. No sirve para decidir en la montaña; para eso están el boletín de avalanchas y una buena formación:"
+      },
+      "view_scene": "Una ladera en sección con la placa de nieve sobre su capa débil y, como barras, el tirón ladera abajo y lo que la sujeta",
+      "view_chart": "La velocidad de la avalancha a lo largo de su recorrido",
+      "view_trick": "Con qué rapidez acelera una placa sobre la capa rota, según la inclinación",
+      "play": {
+        "title": "Dejar que la capa se rompa",
+        "hint": "Deje que se rompa la capa débil. Compare 29 y 31 grados.",
+        "gentle": "A 29°",
+        "steep": "A 31°",
+        "big": "Avalancha grande",
+        "slope": "Inclinación",
+        "slope_hint": "La marca está en 30 grados.",
+        "slab": "Grosor de la placa",
+        "slab_hint": "Medido perpendicular a la ladera. Las placas que desencadenaron personas tenían de media medio metro de grosor en la fractura.",
+        "friction": "Rozamiento tras la rotura",
+        "friction_hint": "El coeficiente de rozamiento de la capa rota. En 34 ensayos de campo estuvo entre 0,52 y 0,68, con una media de 0,57 (marca).",
+        "size": "Rozamiento en marcha",
+        "small": "avalancha pequeña",
+        "large": "avalancha grande",
+        "caption": "Las longitudes y los ángulos están a escala; la nieve se dibuja más gruesa. La línea bajo la placa es la capa débil; al romperse desaparece la cohesión y solo sujeta el rozamiento.",
+        "rest_tile": "El rozamiento solo sujeta hasta",
+        "holds_tile": "Sujeción entre tirón antes de romperse",
+        "start_tile": "Aceleración al principio",
+        "top_tile": "Velocidad máxima",
+        "end_tile": "En una ladera sin fin",
+        "beyond_tile": "Recorrido tras el pie",
+        "status": {
+          "ready": "La capa aguanta: cohesión y rozamiento juntos son {{n}} veces el tirón. Deje que se rompa.",
+          "weak": "El tirón es mayor que cohesión y rozamiento juntos: en el modelo esta capa se rompe sola.",
+          "cracking": "La fractura recorre la capa: la cohesión desaparece, el rozamiento queda.",
+          "stays": "La placa se hunde un poco y se queda: la ladera tiene {{slope}}° y el rozamiento solo sujeta hasta {{rest}}°.",
+          "slides": "{{v}} km/h. La ladera supera los {{rest}}°: el rozamiento solo no sujeta la placa.",
+          "landed": "A los {{t}} s la avalancha se detiene, {{m}} m más allá del pie de la ladera. Alcanzó {{v}} km/h."
+        }
+      },
+      "scene": {
+        "pull": "Tirón ladera abajo {{kpa}} kPa",
+        "grip": "Rozamiento {{kpa}} kPa",
+        "glue": "Cohesión {{kpa}} kPa"
+      },
+      "film": {
+        "faster": "Cámara rápida: {{k}} veces más rápido",
+        "slower": "Cámara lenta: {{k}} veces más lento"
+      },
+      "chart": {
+        "axis_way": "recorrido de la avalancha en m",
+        "axis_speed": "velocidad en km/h",
+        "foot": "pie de la ladera",
+        "end": "en una ladera sin fin",
+        "stays": "La placa se queda.",
+        "caption": "La velocidad de la nieve en cada punto. A trazos, la que mantendría en una ladera sin fin; punteado, el pie de la ladera, donde el terreno empieza a allanarse."
+      },
+      "trick": {
+        "axis_slope": "inclinación",
+        "axis_start": "aceleración tras la rotura en m/s²",
+        "slides": "se va",
+        "stays": "se queda",
+        "half": "mitad de los casos",
+        "loose": "nieve polvo suelta: desde unos 40°",
+        "caption": "Por encima de la línea cero la placa se va; por debajo se queda. La banda es el rozamiento medido, la línea su media, el anillo su ladera. La barra: la mitad de 617 avalanchas desencadenadas por personas en Suiza estaba entre 36 y 40 grados; el trazo es su mediana, 38 grados."
+      },
+      "model": {
+        "intro": "El modelo toma la ladera como un plano inclinado, la placa como una sola pieza encima y, entre ambas, una capa fina y débil.",
+        "forces": "El peso de la placa, repartido: una parte tira ladera abajo, la otra aprieta la placa contra la capa. Cuanto más inclinada la ladera, mayor la primera y menor la segunda.",
+        "glued": "Mientras la capa está entera sujetan dos cosas: la cohesión entre sus granos de hielo y el rozamiento, que crece con la presión.",
+        "glued_numbers": "En la placa de la página, de 0,5 m a 38 grados, cohesión y rozamiento juntos son 2,4 veces el tirón. Con 2 m de nieve a 45 grados ya no bastan en el modelo. La cohesión de 1 kPa es un ejemplo; las capas reales son muy distintas, incluso en una misma ladera.",
+        "cracked": "Tras la rotura ya no hay cohesión. El peso, el grosor y la densidad se cancelan: solo cuenta si la ladera es más inclinada que el ángulo de rozamiento.",
+        "cracked_numbers": "Alec van Herwijnen y Joachim Heierli filmaron en 34 ensayos de campo cómo bloques de nieve se deslizaban o se detenían tras la rotura. El coeficiente estuvo entre 0,52 y 0,68; son ángulos de 27,5 a 34,2 grados, con una media de 29,7 grados.",
+        "run_intro": "Cuando la placa se va, pronto se rompe en bloques. La página la deja deslizar entera 20 m; a partir de ahí calcula nieve que fluye, según el planteamiento del suizo Adolf Voellmy de 1955.",
+        "start": "Lo que queda de la aceleración de la gravedad al restar el rozamiento. Con esta fórmula los investigadores leyeron el coeficiente en sus películas.",
+        "flow": "La resistencia de la nieve que fluye, como parte de su peso: un rozamiento seco y una parte que crece con el cuadrado de la velocidad.",
+        "end": "Cuando la resistencia iguala al tirón, la avalancha ya no acelera. Una nieve cuatro veces más gruesa va el doble de rápido.",
+        "run_numbers": "La placa de la página llega así a 50 km/h y se detiene a los 25 s, 50 m más allá del pie de la ladera. Con 2 m de nieve y el rozamiento de una avalancha grande son 100 km/h a los 12 s, y 104 como máximo. Para las avalanchas grandes de nieve seca, investigadores del SLF, el instituto suizo de avalanchas, dan de 50 a 200 km/h. Las avalanchas de nieve en polvo, que este modelo no conoce, alcanzan 300 km/h según el SLF."
+      },
+      "computed": {
+        "system": "El recorrido de la avalancha sale de dos ecuaciones diferenciales de primer orden, una para la velocidad y otra para el camino. La ladera mide 200 m; después se allana de manera uniforme a lo largo de 50 m hasta quedar horizontal.",
+        "motion": "La nieve acelera mientras la ladera es bastante inclinada, y en el llano ambas resistencias la frenan hasta que se detiene.",
+        "solved": "Los primeros 20 m son un movimiento de aceleración constante y se escriben con una fórmula. Después el navegador usa el método de Runge y Kutta en pasos de un veinteavo de segundo, hasta que la velocidad es cero.",
+        "left_out": "Se deja fuera: cómo empieza la fractura y hasta dónde llega; que la placa también está sujeta por los lados y por arriba; la nieve que la avalancha arrastra o deja; su nube de polvo; hondonadas, árboles y rocas. La longitud de la ladera y los 20 m son supuestos de la página. Los valores del rozamiento en marcha están ajustados al alcance de avalanchas reales, no predichos."
+      },
+      "sweet": {
+        "trick": "La rotura quita a la placa la cohesión y queda el rozamiento. El rozamiento y el tirón crecen ambos con el peso. Por eso, tras la rotura, ya no importa lo gruesa o pesada que sea la placa: solo cuenta si la ladera es más empinada que el ángulo de rozamiento de la capa rota.",
+        "numbers": "Con el coeficiente medio, el límite está en 29,7 grados. A 29 grados la placa solo se hunde un poco, a menudo con un «whumpf» sordo; a 31 grados se va, primero despacio y luego a hasta 41 km/h.",
+        "steeper": "Hacia arriba este modelo no conoce límite. Las laderas reales más bien sí: la nieve polvo suelta se desliza sola desde unos 40 grados, en porciones pequeñas. Probablemente sea una razón por la que las laderas muy inclinadas llevan menos a menudo una placa gruesa. Además cuenta por dónde anda la gente: aquí se cuentan avalanchas que las propias personas desencadenaron.",
+        "real": "Los 30 grados no son una garantía. En un estudio más antiguo de 205 avalanchas de placa, la nieve se rompió ya desde 25 grados; la nieve húmeda puede salir con aún menos pendiente, y una fractura que empieza en el llano puede desencadenar la ladera inclinada de encima."
+      },
+      "symbols": {
+        "tau": "tirón de la placa ladera abajo, por superficie",
+        "sigma": "presión de la placa sobre la capa",
+        "rho": "densidad de la nieve, 200 kg/m³",
+        "g": "aceleración de la gravedad, 9,81 m/s²",
+        "h": "grosor de la placa, perpendicular a la ladera",
+        "psi": "inclinación de la ladera",
+        "c": "cohesión de la capa entera, 1000 Pa",
+        "mu": "coeficiente de rozamiento de la capa, 0,57 de media",
+        "a": "aceleración de la placa tras la rotura",
+        "Sf": "resistencia dividida por el peso",
+        "muf": "coeficiente de rozamiento de la nieve que fluye, 0,300 en avalanchas pequeñas y 0,155 en grandes",
+        "v": "velocidad",
+        "xi": "coeficiente de la rugosidad del suelo, 1000 m/s²",
+        "vend": "velocidad en una ladera sin fin",
+        "s": "camino a lo largo del suelo",
+        "t": "tiempo",
+        "psis": "inclinación del suelo en el punto s"
+      }
+    },
+    "checks": {
+      "cases": {
+        "avalanche": {
+          "rest": {
+            "title": "El límite medio: cerca de 30 grados",
+            "setting": "Una ladera de 30 grados, el coeficiente medio de 0,57.",
+            "reads": "El rozamiento de la capa rota es unas 0,6 veces la presión, lo que equivale a un ángulo de rozamiento cercano a 30 grados. La inclinación mínima para una avalancha no depende, pues, de la resistencia de la capa, sino de este rozamiento. El SLF indica al menos 30 grados para las avalanchas de placa.",
+            "why": "Comprueba la respuesta de la página. A mano: arctan 0,57 = 29,7 grados. A 30 grados la placa apenas se va, muy despacio."
+          },
+          "roughest": {
+            "title": "La capa más áspera medida: 34 grados",
+            "setting": "Una ladera de 34 grados, el coeficiente más alto, 0,68.",
+            "reads": "Los coeficientes medidos iban de 0,52 a 0,68, es decir, ángulos de 28 a 34 grados. Justo por debajo del ángulo de rozamiento una fractura da un «whumpf»; justo por encima, una avalancha.",
+            "why": "Comprueba el extremo superior: arctan 0,68 = 34,2 grados. A 34 grados esta placa aún se queda, mientras que la media se va desde 29,7 grados."
+          },
+          "start": {
+            "title": "La placa arranca: 1,63 m/s²",
+            "setting": "La placa de la página a 38 grados, justo tras la rotura.",
+            "reads": "La aceleración de la placa es a = g·(sin θ − μ·cos θ), con θ como inclinación.",
+            "why": "Comprueba cómo arranca la nieve. A mano: 9,81 · (0,6157 − 0,57 · 0,7880) = 1,63 m/s², un sexto de la caída libre."
+          },
+          "intact": {
+            "title": "Antes de romperse: 2,39 veces más sujeción que tirón",
+            "setting": "La placa de la página, de 0,5 m a 38 grados, con la capa aún entera.",
+            "reads": "La resistencia al corte de la capa débil es τp = c + μ·σn, con la presión σn = ρ·g·h·cos θ; el tirón de la placa es τg = ρ·g·h·sin θ. h se mide perpendicular a la ladera.",
+            "why": "Comprueba que la placa se queda si no hay rotura. A mano: (1000 + 0,57 · 773) / 604 = 2,39."
+          },
+          "foot": {
+            "title": "Al pie de la ladera: 13,8 m/s",
+            "setting": "La placa de la página a 38 grados, con el rozamiento de una avalancha pequeña.",
+            "reads": "La resistencia de un fluido de Voellmy es Sf = μ·cos ψ + U²/(ξ·h); lo que lo impulsa, S0 = sin ψ. Las directrices suizas toman μ = 0,300 para avalanchas pequeñas y 0,155 para grandes; su modelo se calculó con ξ = 1000 m/s².",
+            "why": "Comprueba el cálculo paso a paso con la solución exacta: 13,8 m/s, 50 km/h. Ninguna de las fuentes da la velocidad medida de una avalancha así.",
+            "step": "Un paso desde la fuente: en una ladera uniforme la ecuación es lineal en v². Tras los primeros 20 m, v² se acerca a su valor final ξ·h·(sin ψ − μ·cos ψ) como una exponencial del camino."
+          },
+          "thicker": {
+            "title": "Cuatro veces más gruesa, el doble de rápida",
+            "setting": "Una placa de 2 m en vez de 0,5 m a 38 grados, en una ladera sin fin.",
+            "reads": "La velocidad al final de la ladera crece con la raíz cuadrada del grosor de la fractura: U ∝ √h0.",
+            "why": "Comprueba lo que hace el grosor en marcha: √(2/0,5) = 2, es decir, 99 en vez de 50 km/h. No cambia si la placa se va o no."
+          }
+        }
+      },
+      "symbols": {
+        "avalanche_rest": "inclinación hasta la que sujeta solo el rozamiento",
+        "avalanche_mu": "coeficiente de rozamiento de la capa rota",
+        "avalanche_a": "aceleración de la placa tras la rotura",
+        "avalanche_psi": "inclinación de la ladera",
+        "avalanche_n": "sujeción dividida por el tirón",
+        "avalanche_c": "cohesión de la capa entera",
+        "avalanche_rho": "densidad de la nieve",
+        "avalanche_h": "grosor de la placa, perpendicular a la ladera",
+        "avalanche_v": "velocidad al pie de la ladera",
+        "avalanche_vend": "velocidad en una ladera sin fin",
+        "avalanche_v1": "velocidad tras los primeros 20 m",
+        "avalanche_muf": "coeficiente de rozamiento de la nieve que fluye",
+        "avalanche_xi": "coeficiente de la rugosidad del suelo",
+        "avalanche_s": "camino desde que se deshace hasta el pie de la ladera",
+        "avalanche_ratio": "relación entre las dos velocidades",
+        "avalanche_g": "aceleración de la gravedad, 9,81"
+      }
+    }
+  }
+}

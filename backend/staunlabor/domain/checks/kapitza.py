@@ -5,7 +5,7 @@ of drives that swings the hanging rod up against Mathieu's first resonance.
 
 The page asks the browser port (``simulate/kapitza.ts``: ``leastFrequencyHz``,
 ``swingUpBandHz``, ``rhs``, ``rk4``, ``stepFor``), held to this engine by
-``engine-cases.json``; what is measured here is the engine the port copies.
+``simulate/cases``; what is measured here is the engine the port copies.
 Landau and Lifshitz (*Mechanics*, §30, problem 1) could not be read for these
 cases (no copy open to read); Butikov's paper states the bound and the slow
 rates, Fowler's notes, which follow Landau's §30, the bound again; the exact

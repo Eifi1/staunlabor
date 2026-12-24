@@ -10,6 +10,7 @@ import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
 import { ElectrolysisComputed, ElectrolysisModel, ElectrolysisTrick } from "./electrolysis-sections";
 import { EnergyView, TubesView } from "./electrolysis-views";
+import { CHECKS } from "./checks/electrolysis";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RestartButton, RunPauseButton, SpeedToggle } from "./play-controls";
@@ -69,6 +70,7 @@ export function ElectrolysisPage() {
   return (
     <ExhibitFrame
       exhibit="electrolysis"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.electrolysis.at.tubes")}</p>

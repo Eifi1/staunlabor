@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "twopoint": {
+      "at": {
+        "points": "Due punte smussate toccano la pelle nello stesso momento. Se sono lontane, si sentono due punti. Avvicinandole, a un certo momento si fondono in uno, anche se restano due.",
+        "page": "Qui sceglie un punto del corpo e la distanza tra le punte. La pagina disegna le fibre nervose della pelle e dice se quella distanza è bastata, in media, a sedici adulti misurati.",
+        "home": "In due si può fare anche senza schermo, con una graffetta piegata a U e un righello: una persona chiude gli occhi, l’altra appoggia ora una punta, ora entrambe, con delicatezza, senza premere e non sul viso. La pagina stessa non misura e non salva nulla."
+      },
+      "view_skin": "La pelle vista dall’alto con le sue fibre nervose e due punte",
+      "view_places": "Distanza necessaria in undici zone del corpo",
+      "view_body": "Due corpi fatti di dischi, secondo la pelle e secondo le fibre del tatto",
+      "places": {
+        "fingertip": "Polpastrello",
+        "palm": "Palmo",
+        "forehead": "Fronte",
+        "sole": "Pianta del piede",
+        "hand_back": "Dorso della mano",
+        "foot_back": "Dorso del piede",
+        "forearm": "Avambraccio",
+        "lower_back": "Zona lombare",
+        "thigh": "Coscia",
+        "shoulder": "Spalla",
+        "calf": "Polpaccio"
+      },
+      "scene": {
+        "gap": "Distanza {{gap}} mm",
+        "one": "Regola, qui: un punto",
+        "two": "Regola, qui: due punti",
+        "caption": "La pelle vista dall’alto; i puntini sono fibre nervose per i dettagli fini. A colori: la fibra più vicina a ogni punta. Cerchiate: le fibre in mezzo che restano calme. La scala cambia con la zona e la distanza."
+      },
+      "chart": {
+        "axis": "distanza tra le punte in mm",
+        "caption": "Barre: la distanza necessaria misurata, a colori dove basta la Sua (tratteggiata). Trattino verticale: da qui la regola dice sempre due."
+      },
+      "body": {
+        "hands": "Palmi",
+        "face": "Viso",
+        "by_skin": "secondo la pelle",
+        "by_fibres": "secondo le fibre",
+        "caption": "Due corpi fatti di dischi. A sinistra ogni disco è grande quanto la pelle di quella parte, a destra quanto il numero delle sue fibre del tatto. Le mani sono solo i palmi, i piedi solo le piante."
+      },
+      "play": {
+        "title": "Appoggi le due punte",
+        "hint": "Avvicini le punte finché si fondono in un punto. Poi scelga un’altra zona con la stessa distanza.",
+        "elsewhere": "Toccare accanto",
+        "place": "Zona",
+        "gap": "Distanza tra le punte",
+        "gap_hint": "Passi uguali sul cursore sono multipli uguali.",
+        "measured": "Misurato: distanza necessaria",
+        "sure": "Regola: sempre due da",
+        "spacing": "Distanza tra le fibre",
+        "density": "Fibre per cm²",
+        "needed": "Necessario, in distanze tra fibre",
+        "places": "Basta in tante delle 11 zone",
+        "status": {
+          "enough": "{{place}}, {{gap}} mm: in media è bastato alle persone misurate per sentire due punti.",
+          "too_close": "{{place}}, {{gap}} mm: in media era troppo poco perché le persone misurate sentissero due punti; servivano {{needed}} mm.",
+          "always": "La regola del modello qui dice sempre due.",
+          "never": "La regola del modello qui non dice mai due.",
+          "some": "La regola del modello qui dice due nel {{share}} % dei tocchi."
+        }
+      },
+      "model": {
+        "intro": "I dettagli fini li segnala soprattutto uno dei quattro tipi di fibre del tatto, quelle a lento adattamento di tipo I. Ognuna segnala soltanto che qualcosa preme sulla sua piccola macchia di pelle. Sul polpastrello queste macchie distano in media 1,2 mm l’una dall’altra, nella zona lombare 7,5 mm.",
+        "density": "Quante di queste fibre terminano su un centimetro quadrato se formano una griglia quadrata. Sul polpastrello sono 69, nella zona lombare 1,8.",
+        "rule": "I manuali dicono: due punti si sentono come due quando tra i luoghi stimolati ne resta uno calmo. In questo modello ogni punta stimola solo la fibra più vicina. Se le punte sono più vicine tra loro delle fibre, in mezzo non ce ne sta nessuna calma. Se distano il doppio delle fibre, ce n’è sempre una.",
+        "chance": "La parte dei tocchi che secondo la regola danno due punti quando le punte cadono in un luogo qualsiasi. A una distanza e mezza tra fibre è la metà.",
+        "sure": "Da questa distanza in poi la regola dice sempre due: 2,4 mm sul polpastrello, 7,1 mm nel palmo.",
+        "compare": "Sono stati misurati 2,5 mm sul polpastrello e 7,5 mm nel palmo, vicino alla regola. Ma i valori non sono così esatti; in parte può essere un caso. In tutte le altre zone serve più di quanto chiede la regola: sulla fronte 11,5 invece di 4,7 mm, sul polpaccio 37,5 invece di 14,5 mm, 2,6 volte tanto.",
+        "more": "Con le due punte insieme, dunque, è servito ovunque almeno quanto chiede la regola. Quando le punte toccavano la pelle una dopo l’altra, nello stesso lavoro sono bastati circa 4,5 mm nel palmo; per questo caso la regola non vale. Il modello non spiega perché braccio, gamba e fronte richiedano di più."
+      },
+      "computed": {
+        "grid": "Le fibre formano una griglia quadrata e le punte cadono su una delle sue righe. La fibra k si trova a (k + u)·s, contato dal centro tra le punte. Lo spostamento u è, dopo ogni nuovo tocco, un numero a caso tra 0 e 1.",
+        "nearest": "Il numero della fibra più vicina alla punta sinistra (meno) e alla destra (più); le parentesi arrotondano per difetto. Se i numeri differiscono di due o più, in mezzo una fibra resta calma.",
+        "sources": "Le distanze necessarie sono medie di sedici adulti, di 23 anni in media (Mancini e altri, 2014), lette da un grafico a barre al mezzo millimetro. Le distanze tra le fibre sono stime (Corniani e Saal, 2020), lette anch’esse da una figura. Per il dorso della mano prendiamo il valore del braccio, per il dorso del piede quello della gamba. Per il palmo il testo dello stesso lavoro dà 10 fibre per cm², qui sono 7,9; con 10 la regola chiederebbe 6,3 invece di 7,1 mm.",
+        "disputed": "La prova stessa è discussa. In uno studio del 2013 le persone distinguevano due punte da una meglio che tirando a caso anche quando le due punte erano accostate. Probabilmente due punte stimolano la pelle più o meno forte di una sola, e questo si nota senza sentire due luoghi.",
+        "left_out": "È tralasciato che le fibre si ramificano, si sovrappongono e sono distribuite in modo irregolare; inoltre la pressione, l’età, l’esercizio e gli altri tre tipi di fibre del tatto. Altre misure danno altri valori: una del 1968 ha circa 43 mm sulla schiena, dove qui stanno 24,5 mm."
+      },
+      "sweet": {
+        "answer": "Con quanta finezza sente la pelle? Dipende molto dalla zona: in questa misura sul polpastrello sono bastati 2,5 mm, mentre il polpaccio ne ha richiesti 37,5, quindici volte tanto. Di solito il tatto è fine dove le fibre sono fitte; la fronte fa eccezione.",
+        "body": "Il corpo distribuisce le fibre del tatto in modo diseguale. I due palmi sono il 2,5 % della pelle, ma secondo una stima vi termina il 14 % di tutte le fibre del tatto. Il viso ne ha il 20 % sul 4,5 % della pelle. Il tronco ha il 30 % della pelle e solo il 18 % delle fibre.",
+        "brain": "È famosa una figura umana deformata in modo simile, l’homunculus: la mappa del corpo nella corteccia cerebrale. Anche lì mani e viso sono enormi, persino più di quanto spieghino le loro fibre da sole. La ricerca più recente disegna questa mappa in modo meno semplice dell’immagine nota.",
+        "weber": "La prova delle due punte è nota dal libro di Ernst Heinrich Weber sul tatto, del 1834. Porta il suo nome anche la legge dietro questo esperimento:",
+        "feel": "Che cos’altro sentono i polpastrelli:"
+      },
+      "symbols": {
+        "n": "fibre per i dettagli fini su una superficie",
+        "s": "distanza da una fibra alla successiva",
+        "P": "parte dei tocchi che danno due punti",
+        "d": "distanza tra le due punte",
+        "d2": "distanza da cui la regola dice sempre due",
+        "k": "numero della fibra più vicina, a sinistra e a destra",
+        "u": "spostamento della griglia sotto le punte, in distanze tra fibre"
+      }
+    },
+    "checks": {
+      "cases": {
+        "twopoint": {
+          "tip_density": {
+            "title": "Polpastrello: circa 70 fibre per cm²",
+            "setting": "Polpastrello, punte a 3 mm.",
+            "reads": "Quante fibre per i dettagli fini terminano su un centimetro quadrato.",
+            "why": "Verifica la distanza tra le fibre sul polpastrello. È stata letta da una figura; la densità sta nel testo dello stesso lavoro."
+          },
+          "palm_spacing": {
+            "title": "Palmo: una fibra ogni 3,53 mm",
+            "setting": "Palmo, punte a 3 mm.",
+            "reads": "La distanza da una fibra alla successiva.",
+            "why": "Verifica con un altro lavoro il valore di 3,55 mm letto da una figura."
+          },
+          "tip_gap": {
+            "title": "Polpastrello: servono 2,5 mm",
+            "setting": "Polpastrello, punte a 2,4 mm.",
+            "reads": "La distanza da cui la regola dice sempre due.",
+            "why": "Verifica la regola dove le fibre sono più fitte. In quasi tutte le altre zone sta molto sotto la misura, come mostrano le barre."
+          },
+          "forearm_chance": {
+            "title": "Avambraccio, 10 mm: 57 tocchi su 100",
+            "setting": "Avambraccio, punte a 10 mm.",
+            "reads": "La parte dei tocchi che secondo la regola danno due punti.",
+            "why": "Verifica contando la formula per questa parte.",
+            "step": "La fonte dà la regola a parole: due punti solo con due luoghi stimolati separati. Si pongono le fibre sotto le punte in 20 000 posizioni, ogni volta si cercano le due più vicine e si conta il tocco quando un’altra sta in mezzo."
+          },
+          "palms": {
+            "title": "Palmi: il 15 % delle fibre del tatto",
+            "setting": "I numeri stanno sotto il disegno dei due corpi.",
+            "reads": "La parte delle fibre del tatto che terminano nei due palmi.",
+            "why": "Verifica la somma di tutte le parti del corpo. La fonte arrotonda; la sua stessa tabella dà il 14,4 %."
+          },
+          "six_times": {
+            "title": "Palmi: sei volte più fitti",
+            "setting": "I numeri stanno sotto il disegno dei due corpi.",
+            "reads": "Quante volte più fibre del tatto hanno i palmi rispetto a quanto spetterebbe alla loro pelle.",
+            "why": "Verifica insieme pelle e fibre.",
+            "step": "La tabella della fonte ha 90 fibre per cm² nel palmo e 15 come media di tutta la pelle; 90 diviso 15 fa 6."
+          }
+        }
+      },
+      "symbols": {
+        "twopoint_n": "fibre per i dettagli fini su una superficie",
+        "twopoint_s": "distanza da una fibra alla successiva",
+        "twopoint_d": "distanza tra le due punte",
+        "twopoint_P": "parte dei tocchi che danno due punti",
+        "twopoint_d2": "distanza da cui la regola dice sempre due",
+        "twopoint_f": "parte dei palmi in tutte le fibre del tatto",
+        "twopoint_q": "densità di fibre del palmo rispetto a tutta la pelle"
+      }
+    }
+  }
+}

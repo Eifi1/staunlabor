@@ -9,6 +9,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/islands";
 import { ExhibitFrame } from "./exhibit-frame";
 import { IslandsComputed, IslandsModel, IslandsTrick } from "./islands-sections";
 import { CurvesView, MapView, TimeView } from "./islands-views";
@@ -69,6 +70,7 @@ export function IslandsPage() {
   return (
     <ExhibitFrame
       exhibit="islands"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.islands.at.island")}</p>

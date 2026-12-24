@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "drift": {
+      "at": {
+        "flies": "1956-ban Peter Buri egy kísérletet közölt 107 üveg ecetmuslicával. Mindegyikben 16 élt, nyolc nőstény és nyolc hím, és minden légy egy szemszíngén két különböző példányát hordozta: egyet a fehérhez, egyet a piroshoz. Hogy melyik van meg egy légyben, az nem segít neki, és nem is árt.",
+        "play": "Minden üveg utódaiból 16-ot vett ki, ahogy éppen jöttek, azok utódaiból megint 16-ot, 19 nemzedéken át. Itt Ön futtatja a nemzedékeket, és nézi, mi lesz a piros példánnyal. Ön dönti el, hány légy él egy üvegben, és milyen gyakori a példány az elején.",
+        "end": "19 nemzedék után Buri üvegei közül 30-ban már nem volt meg a piros példány, 28 másikban pedig már csak az volt. Senki sem válogatott."
+      },
+      "view_shelf": "A polc a 107 üveggel, mindegyik annyira töltve, amilyen gyakori benne a piros példány",
+      "view_flies": "Az 1. üveg legyei a szemükkel",
+      "view_paths": "A piros példány aránya minden üvegben a nemzedékek során",
+      "view_both": "A mindkét példányt még tartalmazó üvegek száma a nemzedékek során, Buri számlálásával",
+      "view_trick": "Az átlagos arány és a keveredés húsz nemzedéken át",
+      "shelf": {
+        "generation": "{{g}}. nemzedék",
+        "lost": "piros nélkül: {{n}}",
+        "both": "vegyes: {{n}}",
+        "taken": "csak piros: {{n}}"
+      },
+      "flies": {
+        "copies": "1. üveg: {{m}} példányból {{k}} piros"
+      },
+      "paths": {
+        "axis_generation": "nemzedék",
+        "axis_share": "piros példányok (%)",
+        "bottles": "üvegek"
+      },
+      "both": {
+        "axis_bottles": "üvegek mindkét példánnyal"
+      },
+      "trick": {
+        "axis": "százalék",
+        "mean": "a piros példány átlagos aránya",
+        "size": "keveredés, {{n}} légy",
+        "caption": "Feléről indulva számolva: az átlagos arány (piros) megmarad, a keveredés (kék) csökken, annál gyorsabban, minél kevesebb a légy. Keveredés: milyen gyakran különbözik egy üvegből húzott két példány? A pontok Buri 107 üvege 16-16 léggyel, pirossal az átlagos arányuk, szürkével a keveredésük.",
+        "flies": "{{n}} légy"
+      },
+      "play": {
+        "title": "Nemzedékről nemzedékre",
+        "hint": "Az „Indítás” futtatja a nemzedékeket, az „Új dobás” más kockákat vesz, „A végére” addig megy, míg minden üveg el nem dőlt. A „Mint Buri” 16 legyet és a felét állítja be. Keresse meg, hány légynél fekszik a szaggatott vonal Buri pontjain.",
+        "again": "Új dobás",
+        "as_buri": "Mint Buri",
+        "to_end": "A végére",
+        "speed": "Nemzedék másodpercenként",
+        "animals": "Légy egy üvegben",
+        "animals_hint": "Ennyi légy kerül egy üvegbe minden nemzedékben. Mindegyik a gén két példányát hordozza. A jelek: 16, mint Burinál, és 9.",
+        "share": "Piros példány az elején",
+        "share_hint": "Az aránya minden üvegben az elején, egész példányokra kerekítve, legalább egy. A jel: a fele, mint Burinál. Próbálja ki az 1 %-ot is.",
+        "caption_shelf": "A 107 üveg: mindegyik annyira van töltve, amekkora benne a piros példány aránya. Üres: eltűnt. Tele: már csak az van. Bal felül, vastagon: az 1. üveg.",
+        "caption_flies": "Az 1. üveg közelről. Piros szem: két piros példány. Világospiros: egy. Fehér: egy sem.",
+        "caption_paths": "A piros példány aránya, üvegenként egy vonal, az 1. üveg vastagon. Kék: eltűnt. Piros: már csak az van. Jobbra: hány üveg áll most melyik magasságban.",
+        "caption_both": "Hány üvegben van meg még mindkét példány. A vonal: az Ön üvegei. Szaggatva: amit a modell átlagosan vár. A pontok: Buri számlálása, akkor látszik, ha a piros példány a fele, mint nála.",
+        "generations": "nemz.",
+        "takes_over_tile": "Esély, hogy mindent átvesz",
+        "decided_tile": "Átlagosan eldől",
+        "decided_taken_tile": "… ha mindent átvesz",
+        "decided_lost_tile": "… ha eltűnik",
+        "both_tile": "Várható: vegyes üvegek",
+        "mixed_tile": "Keveredés most",
+        "kept_tile": "Nemzedékenként elvesző keveredés",
+        "status": {
+          "start": "Minden üvegben {{m}} példányból {{k}} piros. Még semmi sem dőlt el.",
+          "running": "{{g}}. nemzedék: a piros példány {{lost}} üvegből eltűnt, {{taken}} üvegben már csak az van, {{both}} üvegben mindkettő.",
+          "done": "{{g}} nemzedék után minden üveg eldőlt: {{lost}} a piros példány nélkül, {{taken}} már csak azzal. A véletlen most már semmin sem változtat.",
+          "capped": "{{g}} nemzedék után a számítás megáll: {{lost}} üveg a piros példány nélkül, {{taken}} csak azzal, {{both}} mindkettővel."
+        }
+      },
+      "model": {
+        "intro": "A modell Sewall Wright és Ronald Fisher nevét viseli. Egy N legyet tartalmazó üvegben a génnek 2N példánya van, mert minden légy kettőt hordoz. A következő nemzedék minden példányát az előző összes példányából húzzuk, mindegyiket azonos eséllyel, majd visszatesszük. Egy szülői példány tehát többször is sorra kerülhet, egy másik egyszer sem. Ennél több nincs benne, és főleg semmi előny egyik színnek sem.",
+        "draw": "Ha ma a 2N példányból k piros, ennyi a valószínűsége, hogy a következő nemzedékben j lesz az: ennyi húzás x találati eséllyel. Ha x = 0 vagy x = 1, nincs többé miről sorsot húzni.",
+        "draw_numbers": "16 léggyel, feléről indulva csak minden hetedik üvegben, 14 %-ban lesz a következő nemzedékben megint pontosan 16 a 32-ből.",
+        "throw": "Átlagosan az arány olyan marad, amilyen. Egy-egy üveg azonban minden alkalommal nagyjából s-sel eltér tőle, fel vagy le: minél kevesebb a légy, annál jobban. És nem fordul vissza, hanem legközelebb az új arányból húz.",
+        "throw_numbers": "Feléről indulva ez 16 léggyel 8,8 százalékpont, 100 léggyel 3,5.",
+        "hardy": "Egy óriási populációban s elenyészően kicsi lesz. Ekkor x nemzedékről nemzedékre ugyanaz marad, és a legyek Hardy és Weinberg szabálya szerint oszlanak meg: két piros példánnyal, egy-egy különbözővel, két fehérrel. Ha x = ½, ez egynegyed, fél és egynegyed.",
+        "mixed": "H a keveredés: annak esélye, hogy egy üvegből húzott két példány különbözik, az összes üvegre átlagolva, H = 2x(1 − x). Minden nemzedékben elvész belőle az 1/2N rész. Ez annak az esélye, hogy két új példány ugyanattól a szülői példánytól származik.",
+        "mixed_numbers": "16 léggyel ez nemzedékenként 3,1 %, 9 léggyel 5,6 %. Kevésnek hangzik, de sosem áll meg.",
+        "takes_over": "Egyszer eljön, hogy egy üveg minden példánya egyetlen kezdeti példánytól származik. Erre mindegyiknek ugyanannyi esélye volt. A piros példány tehát pontosan akkora eséllyel vesz át mindent, amekkora az aránya az elején.",
+        "newcomer": "Egy új, mutációval keletkezett példány eleinte egyetlen darab. 16 légy között az esetek 3,1 %-ában vesz át mindent, és ehhez átlagosan 61 nemzedék kell. A többiben átlagosan 6,5 után megint eltűnik. Ezt is mutatja a csúszka 1 %-nál.",
+        "time": "Átlagosan ennyi nemzedék kell, amíg a piros példány mindent átvesz, ha átveszi. Az idő a legyek számával nő. Egyetlen új példányra egy nagy populációban 4N lesz belőle.",
+        "time_numbers": "Feléről indulva ez 16 léggyel 44,4 nemzedék, 100 léggyel 277,3. A véletlen nagy populációkban is hat, csak lassan.",
+        "effective": "Buri üvegei gyorsabbak voltak a modellnél. 16 léggyel az azt várja, hogy 19 nemzedék után a 107 üvegből 82-ben még megvan mindkét példány; valójában 49 volt. 9 léggyel 50-et vár. Egy valódi üvegben egyes legyeknek sok utóda van, másoknak egy sem. Buri becslése szerint 32 példányból csak 17,86 volt hatásos, 56 %. A biológusok ezt effektív populációméretnek nevezik.",
+        "wild": "A természetben több is van: kiválogatódás, új mutációk, bevándorlók. A véletlen ott látszik leginkább, ahol egy populáció egykor kicsi volt. Minden ma élő európai bölény 12 állattól származik, és genetikailag nagyon hasonlítanak egymásra. A modellben egyetlen, 12 állatból álló nemzedék a keveredésnek csak 4 %-ába kerül. Ha viszont 50 nemzedéken át csak 12 marad, 88 % elvész."
+      },
+      "computed": {
+        "dice": "Az üvegek kockáit az Ön böngészője dobja. Minden üveg minden példányához húz egy számot 0 és 1 között; ha az kisebb x-nél, az új példány piros. 16 léggyel ez nemzedékenként legfeljebb 3424 dobás. A számok egy rögzített kezdetű generátorból jönnek: az „Újrakezdés” ugyanazt a menetet mutatja még egyszer, az „Új dobás” egy másikat.",
+        "handed_on": "A szaggatott vonalhoz nem kell kocka. w az üvegeknek az a része, amelyben k piros példány van. Minden nemzedék a P valószínűségekkel osztja szét az összes j között; ami 0-hoz vagy 2N-hez ér, ott marad.",
+        "times": "Az átlagos idők: eltelik egy nemzedék, és onnantól annyi van hátra, amennyi az elért helyről indulva. Ez minden k-ra egy egyenletet ad, együtt, kiküszöböléssel megoldva.",
+        "times_numbers": "A háttérben álló képlet úgy számol, mintha az idő lépcsők nélkül folyna. Maguk a húzások valamivel gyorsabbak: 16 léggyel 42,7 nemzedék 44,4 helyett, 100 léggyel 275,0 a 277,3 helyett.",
+        "source": "Buri dolgozatát ehhez az oldalhoz elolvastuk. A pontok a 7. és a 13. táblázatában állnak; a keveredést a 13. táblázatból számoltuk ki. Volt egy második sorozata is, 105 nagyobb üveggel. Ott lassabban ment: 19 nemzedék után 43 dőlt el, 13 a piros példány nélkül, 30 már csak azzal. A modell 11 léggyel 44-et vár.",
+        "left_out": "Kimaradt: a kiválogatódás (Buri nem talált egyértelműt), új mutációk, kívülről jött legyek, változó légyszámú üvegek, a két nem, és hogy egy légy két példánya két szülőtől jön."
+      },
+      "sweet": {
+        "trick": "A véletlen egyik színnek sem kedvez. Ezért az összes üvegre átlagolva az arány ott marad, ahol volt. Egy-egy üvegben azonban semmi sem hozza vissza, ha már eltért, és a két végről nincs visszaút: ami már nincs meg, azt senki sem örökítheti tovább. Így minden üveg a két vég egyikén köt ki, minél kevesebb a légy, annál hamarabb.",
+        "numbers": "Buri üvegei mindkettőt mutatják. Átlagos arányuk mind a 19 nemzedékben 46,9 és 50,6 % között volt. A keveredés közben 50-ről 16,2 %-ra esett. A modell 9 léggyel 16,9 %-ra jut, 16-tal 27,4 %-ra, 100-zal 45,5 %-ra."
+      },
+      "symbols": {
+        "N": "legyek egy üvegben",
+        "k": "piros példányok ma",
+        "j": "piros példányok a következő nemzedékben",
+        "x": "a piros példányok aránya",
+        "Pkj": "annak valószínűsége, hogy k piros példányból j lesz",
+        "xnext": "arány a következő nemzedékben, átlagosan",
+        "s": "ennyivel tér el többnyire egy üveg (szórás)",
+        "xx": "a két piros példányt hordozó legyek aránya",
+        "xy": "egy-egy különbözővel",
+        "yy": "két fehérrel",
+        "Hg": "keveredés g nemzedék után",
+        "H0": "keveredés az elején",
+        "g": "a nemzedékek száma",
+        "Pall": "esély, hogy a piros példány mindent átvesz",
+        "x0": "a piros példányok aránya az elején",
+        "T": "a nemzedékek átlagos száma, amíg mindent átvesz",
+        "w": "a k piros példányt tartalmazó üvegek része a g. nemzedékben",
+        "Tk": "a nemzedékek átlagos száma, amíg az üveg eldől, k piros példányból indulva"
+      }
+    },
+    "checks": {
+      "cases": {
+        "drift": {
+          "four": {
+            "title": "Négy példány, tizenhat lehetőség",
+            "setting": "2 légy egy üvegben, a példányok fele piros; 1 nemzedék után.",
+            "reads": "A Wikipédia négy baktériumon, amelyek egy nagy telepből élnek túl: mindegyik ½ eséllyel hordozza a változatot, és a 16 lehetséges kombináció mindegyike egyformán valószínű, 1/16.",
+            "why": "Egyetlen húzást ellenőriz. A 16 kombinációból kettő egyszínű, mind a négy piros vagy mind a négy fehér. 16-ból 14-ben, 87,5 %-ban még megvan mindkét példány."
+          },
+          "spread": {
+            "title": "Mennyire sodródnak szét az üvegek",
+            "setting": "9 légy egy üvegben, a példányok fele piros; 19 nemzedék után.",
+            "reads": "Az arány varianciájára az összes üveg között Buri Wright nyomán ezt adja: q₀(1 − q₀)[1 − (1 − 1/2Ne)ⁿ]. 2Ne = 18 mellett 17. táblázatában a 19. nemzedékre 0,166 áll; ő 0,170-et mért.",
+            "why": "Azt ellenőrzi, hogy az eloszlás helyesen adódik-e tovább 19 nemzedéken át. Az oldal e képlet nélkül számol, és 0,1656-ot kap. A variancia a H keveredésből ¼ − H/2. A táblázat utolsó jegyének fele megengedett."
+          },
+          "buri": {
+            "title": "49 üveg mindkét példánnyal",
+            "setting": "9 légy egy üvegben, a példányok fele piros; 19 nemzedék után.",
+            "reads": "Buri, 13. táblázat: 19 nemzedék után 107 üvegéből 30-ban már csak a fehér, 28-ban már csak a piros példány volt meg; mindegyik 16 léggyel és felerészben indult. 32 génből 17,86-ot becsül hatásosnak.",
+            "why": "A modellt magán a kísérleten ellenőrzi. 9 léggyel, vagyis 18 példánnyal 50,2 vegyes üveget vár. Egy ilyen számot már a véletlen is 5,2-vel szór; ennek kétszerese, 21 % megengedett. 16 léggyel 82 lenne, messze mellé."
+          },
+          "fifth": {
+            "title": "Az ötöd ötből egyszer nyer",
+            "setting": "10 légy egy üvegben, a példányok 20 %-a piros, 20-ból 4; az elején.",
+            "reads": "Wikipédia: kiválogatódás nélkül annak valószínűsége, hogy egy változat végül mindent átvesz, egyszerűen a pillanatnyi gyakorisága. Példa: ha A 20 %, a pedig 80 %, akkor a 80 % eséllyel győz.",
+            "why": "Az oldal esélyét ellenőrzi, amelyet nem az arányból vesz, hanem a húzásokból számol ki: 19 egyenlet, egy-egy minden még el nem dőlt piros példányszámra."
+          },
+          "newcomer": {
+            "title": "Egy új példánynak 200 nemzedék kell",
+            "setting": "50 légy egy üvegben, a példányok 1 %-a piros, 100-ból egy; az elején.",
+            "reads": "A Wikipédia Kimura és Ohta (1969) nyomán: egy végül győztes új mutációnak ehhez átlagosan 4Ne nemzedék kell.",
+            "why": "Az átlagos időt ellenőrzi a legritkább esetben. 4 · 50 = 200, maguk a húzások 196,7-et igényelnek. A szabály elenyészően ritka példányra és lépcsők nélküli időre szól; ez itt 1,6 %, 2 % megengedett."
+          },
+          "half": {
+            "title": "Feléről a csupa pirosig",
+            "setting": "16 légy egy üvegben, a példányok fele piros; az elején.",
+            "reads": "Wikipédia: közelítőleg átlagosan T = −4Ne(1 − p)·ln(1 − p)/p nemzedék kell, amíg egy p arányú semleges változat mindent átvesz.",
+            "why": "Az átlagos időt Buri esetében ellenőrzi. 64 · ln 2 = 44,4, maguk a húzások 42,7-et igényelnek. A közelítés lépcsők nélkül folyatja az időt, ez nem egészen két nemzedék; ilyen kis populációban 3,7 %, 5 % megengedett."
+          }
+        }
+      },
+      "symbols": {
+        "drift_b1": "azon üvegek aránya, amelyekben egy nemzedék után még megvan mindkét példány",
+        "drift_sigma2": "a piros arány varianciája az összes üveg között",
+        "drift_x0": "a piros példányok aránya az elején",
+        "drift_N": "legyek egy üvegben",
+        "drift_g": "a nemzedékek száma",
+        "drift_B19": "üvegek, amelyekben 19 nemzedék után még megvan mindkét példány",
+        "drift_b19": "ugyanez arányként, ahogy a modell várja",
+        "drift_P": "esély, hogy a piros példány mindent átvesz",
+        "drift_T": "a nemzedékek átlagos száma, amíg mindent átvesz"
+      }
+    }
+  }
+}

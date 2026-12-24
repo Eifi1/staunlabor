@@ -12,7 +12,7 @@ Wikipedia's "104° and 140°" (IRIS has the same) is not what the model's rays l
 out, 98 to 144, and the page gives both.
 
 The page draws the browser port (``simulate/core.ts``), held to this engine by
-``engine-cases.json``. The expected values are the sources' numbers, never the
+``simulate/cases``. The expected values are the sources' numbers, never the
 engine's.
 """
 

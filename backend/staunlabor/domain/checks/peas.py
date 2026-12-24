@@ -13,7 +13,7 @@ to that copy is given.
 What is measured is the engine's
 :func:`~staunlabor.domain.experiments.mendel_peas.chances` and
 :func:`~staunlabor.domain.experiments.mendel_peas.figures`, which the page shows through
-its port (``simulate/peas.ts``, held to the engine by ``engine-cases.json``). The
+its port (``simulate/peas.ts``, held to the engine by ``simulate/cases``). The
 expected values are the sources', worked by hand.
 """
 

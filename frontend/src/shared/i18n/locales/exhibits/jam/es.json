@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "jam": {
+      "at": {
+        "ring": "Una carretera en anillo de un solo carril, de 900 m de largo, con 20 coches. No hay accidentes, ni obras, ni accesos. Todos salen a la misma distancia unos de otros y a 135 km/h. Poco después, el primer coche está parado.",
+        "play": "Usted decide cuántos coches circulan, con qué frecuencia alguien se entretiene y a qué velocidad se puede ir como máximo. Entretenerse significa aquí que, durante un segundo, un coche va 27 km/h más despacio de lo que podría. También puede parar un segundo el coche con borde; lo que pasa después se ve mejor si nadie más se entretiene.",
+        "real": "Estos coches son un modelo. El experimento también se ha hecho con coches de verdad: en Japón, 22 coches circularon por un anillo de 230 m, lo más uniformemente posible, a unos 30 km/h. Al cabo de un tiempo, varios tuvieron que detenerse del todo. El atasco tenía cinco coches y retrocedía a unos 20 km/h (Sugiyama y otros, 2008)."
+      },
+      "view_ring": "La carretera en anillo vista desde arriba con todos sus coches",
+      "view_time": "Dónde ha estado cada coche en los últimos cien segundos",
+      "view_trick": "Coches por hora según cuántos circulan por el anillo",
+      "play": {
+        "title": "Una carretera en anillo sin obstáculos",
+        "hint": "Deje correr el tráfico hasta que se pare el primer coche.",
+        "another": "Otra vez",
+        "brake": "Uno se para",
+        "cars": "Coches en el anillo",
+        "cars_hint": "Hasta la marca, todos tienen sitio para la velocidad máxima, siempre que nadie se entretenga.",
+        "dawdle": "Entretenerse",
+        "dawdle_hint": "Con qué frecuencia un coche va durante un segundo 27 km/h más despacio de lo que podría.",
+        "top": "Velocidad máxima",
+        "top_hint": "Quien va más despacio necesita menos espacio por delante.",
+        "caption": "Los coches parados tienen un color propio. Se circula en el sentido de las agujas del reloj. En la raya de arriba a la izquierda, el anillo está cortado para la imagen de abajo.",
+        "standing_tile": "Parados ahora",
+        "first_tile": "Primera parada a los",
+        "none_yet": "ninguna aún",
+        "long_standing_tile": "Parados, a la larga",
+        "speed_tile": "Velocidad media, a la larga",
+        "calm_tile": "Velocidad media si nadie se entretiene",
+        "flow_tile": "Coches por un punto, a la larga",
+        "back_tile": "Un atasco retrocede a",
+        "status": {
+          "calm": "Nadie se entretiene y todos tienen sitio: a la larga, todos van a {{speed}} km/h. Si un coche se para un momento, la perturbación se desvanece.",
+          "tight": "Nadie se entretiene, pero hay demasiados coches para {{top}} km/h. A la larga, van de media a {{speed}} km/h.",
+          "fluid": "A la larga, casi nunca hay un coche parado. Van de media a {{speed}} km/h.",
+          "jam": "A la larga, de media {{standing}} de los {{cars}} coches están parados, y nada bloquea la carretera. Si nadie se entretuviera, podrían ir de media a {{calm}} km/h."
+        }
+      },
+      "scene": {
+        "clock": "{{clock}} min",
+        "standing": "parados: {{n}} de {{cars}}",
+        "speed": "{{speed}} km/h de media"
+      },
+      "chart": {
+        "axis_time": "tiempo en s",
+        "axis_place": "lugar en el anillo, sentido de la marcha →",
+        "stands": "parado",
+        "drives": "circula",
+        "marked": "coche con borde",
+        "backwards": "así de rápido retrocede un atasco",
+        "caption": "Cada fila es un segundo, la más reciente abajo. Un coche que circula baja hacia la derecha, un atasco hacia la izquierda: va en contra del sentido de la marcha."
+      },
+      "trick": {
+        "axis_cars": "coches en el anillo",
+        "axis_flow": "coches por hora por un punto",
+        "calm": "nadie se entretiene",
+        "dawdling": "se entretienen el {{dawdle}} % del tiempo",
+        "caption": "El punto es su ajuste. A la derecha del pico, cuantos más coches hay en el anillo, menos pasan."
+      },
+      "sweet": {
+        "hand_on": "El atasco nace de pequeños retrasos que ya no se compensan. Si un coche va un momento más despacio, el hueco que lleva detrás se encoge. Si es lo bastante grande, el siguiente no nota nada. Si es justo, también tiene que frenar, luego el de detrás, y la perturbación pasa de coche en coche hacia atrás. Si por el camino otros se entretienen, crece hasta que alguien se para.",
+        "room": "En el modelo se puede calcular cuánto sitio basta, porque aquí cualquier coche puede pararse en un segundo. Los de verdad no pueden y necesitan mucho más. A 135 km/h, un coche recorre 37,5 m en un segundo. Eso es lo que tiene que haber libre delante de él, más 7,5 m para el propio coche: 45 m en total. En 900 m caben, pues, 20 coches, pero sin ningún margen. Si nadie se entretiene, todos van a 135 km/h. Si todos se entretienen el 30 % del tiempo, van de media a solo 73 km/h, y 4 de los 20 están parados.",
+        "tips": "Con más coches aún no pasan más. Si se entretienen el 30 % del tiempo, por un punto pasan unos 1400 coches por hora con 10 en el anillo, unos 1600 con 20 y otra vez unos 1400 con 40. El máximo está hacia los 15.",
+        "help": "¿Ayuda una velocidad máxima más baja? Ponga 24 coches y baje de 135 a 81 km/h. De media quedan parados 2,3 coches en vez de 6,6, y la velocidad media solo baja de 60 a 57 km/h. En el modelo, el tráfico se vuelve, pues, más tranquilo, pero no más rápido. Más rápido va con menos coches o si la gente se entretiene menos."
+      },
+      "model": {
+        "intro": "Kai Nagel y Michael Schreckenberg publicaron el modelo en 1992. La carretera está hecha de casillas y el tiempo avanza en pasos de un segundo. En cada paso valen las mismas reglas para todos los coches a la vez.",
+        "rules": "Primero: ir uno más rápido, pero nunca más de lo permitido ni más allá del coche de delante. Segundo: con la probabilidad p, ir uno más despacio, es decir, entretenerse. Tercero: avanzar.",
+        "scale": "Una casilla mide 7,5 m, el sitio que ocupa un coche en un atasco. Una casilla por segundo son 27 km/h; cinco casillas, 135 km/h. El anillo tiene 120 casillas. Entretenerse representa todo lo que hace que la gente conduzca de forma irregular.",
+        "edge": "Sin entretenerse. Cada coche necesita su propia casilla y, por delante, tantas libres como recorre en un segundo. Si está ocupada una parte mayor de las casillas, ya no todos pueden ir a la velocidad máxima. A cinco casillas por segundo es una sexta parte, aquí 20 de 120 casillas.",
+        "flow": "También sin entretenerse: tantos coches pasan por un punto cada segundo. En una carretera vacía cuenta cuántos coches hay; en una llena, cuántas casillas están libres.",
+        "stop": "Si, sin que nadie se entretenga, uno de 20 coches se para un segundo, cada uno de los demás también tiene que pararse una vez, uno tras otro, de delante hacia atrás. Después todos van de nuevo a 135 km/h. Con 15 coches, ningún otro tiene que pararse. Con 24 coches, desde entonces siempre hay exactamente uno parado: la parada da vueltas al anillo sin fin, hacia atrás, a 27 km/h.",
+        "back": "Entreteniéndose. De un atasco solo puede salir el primer coche. Cada segundo lo consigue con la probabilidad 1 − p. Entonces el siguiente es el primero, una casilla más atrás. Así, la cabeza del atasco retrocede, sea corto o largo.",
+        "measured": "Con p = 0,3 son 18,9 km/h; con p = 0,5, solo 13,5 km/h. En autopistas se han medido unos 15 km/h (según Nagel y Schreckenberg) y unos 20 km/h (según Sugiyama y otros).",
+        "exact": "Cuántos coches pasan cuando la gente se entretiene solo se sabe con exactitud para una velocidad máxima de una casilla por segundo, y en una carretera sin fin. Para una velocidad máxima mayor hay que hacer funcionar el modelo."
+      },
+      "computed": {
+        "system": "Aquí no hay ninguna ecuación diferencial. Lugar, tiempo y velocidad son números enteros, y el navegador aplica las reglas a cada coche, segundo a segundo.",
+        "means": "Los valores a la larga son medias de todos los coches durante 6000 segundos; los 600 segundos anteriores no cuentan. Para la curva del truco son 1500 segundos por punto.",
+        "chance": "Un número aleatorio decide si un coche se entretiene; cada coche recibe uno propio cada segundo. El mismo valor inicial da siempre el mismo recorrido, se mire a la velocidad que se mire. «Otra vez» toma el siguiente valor.",
+        "left_out": "Se dejan fuera: adelantar, más carriles, los accesos, los camiones y mirar más allá del coche de delante. En el modelo, cualquier coche puede pararse en un segundo; los de verdad no. Tampoco el número de coches acierta más que a grandes rasgos: para un carril de autopista, Nagel y Schreckenberg dan como máximo unos 2000 por hora; en su modelo, entreteniéndose el 50 % del tiempo, son como máximo unos 1150. Y dónde está el pico de la curva depende también de lo largo que sea el anillo."
+      },
+      "symbols": {
+        "v": "velocidad de un coche en casillas por segundo",
+        "vmax": "velocidad máxima en casillas por segundo",
+        "d": "casillas libres hasta el coche de delante",
+        "p": "probabilidad de entretenerse en un segundo",
+        "x": "casilla en la que está el coche",
+        "rhoc": "mayor parte de casillas ocupadas con la que todos van a la velocidad máxima",
+        "rho": "parte de las casillas que están ocupadas",
+        "J": "coches que pasan por un punto cada segundo",
+        "w": "velocidad con la que retrocede un atasco",
+        "l": "longitud de una casilla, 7,5 m",
+        "tau": "duración de un paso, 1 s",
+        "vbar": "velocidad media en casillas por paso",
+        "N": "número de coches",
+        "T": "número de pasos contados",
+        "vk": "velocidad del coche k en el paso t"
+      }
+    },
+    "checks": {
+      "cases": {
+        "jam": {
+          "edge": {
+            "title": "Sitio para todos: una sexta parte",
+            "setting": "20 coches, nadie se entretiene, 135 km/h; uno se para un momento al principio.",
+            "reads": "A cinco casillas por segundo puede estar ocupada una sexta parte de las casillas.",
+            "why": "Comprueba hasta cuántos coches una perturbación se desvanece del todo. Se busca el mayor número con el que, a los diez minutos, todos van de nuevo a la velocidad máxima."
+          },
+          "crowded": {
+            "title": "40 coches sin entretenerse",
+            "setting": "40 coches, nadie se entretiene, 135 km/h.",
+            "reads": "Un tercio de las casillas está ocupado y dos tercios están libres. Cuenta el valor menor.",
+            "why": "Comprueba cuántos coches pasan en una carretera llena."
+          },
+          "coasting": {
+            "title": "Casi solo en la carretera",
+            "setting": "5 coches, se entretienen el 50 % del tiempo, 135 km/h.",
+            "reads": "Quien se entretiene uno de cada dos segundos avanza de media media casilla menos de lo permitido. Nagel y Schreckenberg lo equiparan a unos 120 km/h.",
+            "why": "Comprueba el efecto de entretenerse y la conversión de casillas a metros."
+          },
+          "exact": {
+            "title": "El único número exacto al entretenerse",
+            "setting": "60 coches, se entretienen el 50 % del tiempo, 27 km/h.",
+            "reads": "La mitad de las casillas está ocupada, y una de cada dos veces alguien se entretiene.",
+            "why": "Comprueba el azar en el modelo. La fórmula vale para una carretera sin fin, el recorrido es aleatorio y el anillo corto; por eso el valor puede desviarse un 2 %."
+          },
+          "stop": {
+            "title": "Una parada retrocede",
+            "setting": "24 coches, nadie se entretiene, 135 km/h; uno se para un momento al principio.",
+            "reads": "Sin azar, el patrón se desplaza una casilla hacia atrás en cada paso.",
+            "why": "Comprueba a qué velocidad da la vuelta al anillo la parada, por el lugar del coche parado al cabo de un minuto."
+          },
+          "ring": {
+            "title": "El atasco en el anillo de verdad",
+            "setting": "20 coches, se entretienen el 30 % del tiempo, 135 km/h.",
+            "reads": "En siete de cada diez segundos sale un coche por delante.",
+            "why": "Compara la velocidad del atasco con la medida, unos 20 km/h. Que los coches se entretengan aquí el 30 % del tiempo lo ha elegido esta página."
+          }
+        }
+      },
+      "symbols": {
+        "jam_rhoc": "mayor parte de casillas ocupadas con la que todos van a la velocidad máxima",
+        "jam_vmax": "velocidad máxima en casillas por segundo",
+        "jam_J": "coches que pasan por un punto",
+        "jam_rho": "parte de las casillas que están ocupadas",
+        "jam_vbar": "velocidad media en casillas por segundo",
+        "jam_p": "probabilidad de entretenerse en un segundo",
+        "jam_w": "velocidad con la que retrocede un atasco",
+        "jam_l": "longitud de una casilla",
+        "jam_tau": "duración de un paso"
+      }
+    }
+  }
+}

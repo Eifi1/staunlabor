@@ -1,0 +1,143 @@
+{
+  "experiments": {
+    "buffer": {
+      "at": {
+        "glasses": "Three glasses of one litre each, all as warm as the body. The first holds pure water. In the other two bicarbonate is dissolved, as much as in blood. It catches acid, and carbon dioxide comes of it. A mixture like this is called a buffer.",
+        "drip": "Let the same acid drip into all three. The water is sour after one drop. The glass with the lid holds out longer, the one with the lungs longest: there the carbon dioxide escapes, as it does when you breathe out.",
+        "model": "How sour something is, the pH says: the lower, the sourer. At body heat water is neutral at 6.81, and below that it is sour. Blood normally has 7.35 to 7.45. The glasses are computed and hold this one buffer only; real blood has others too."
+      },
+      "view_scene": "Three glasses, each under a dropper: water, a buffer under a lid and the same with lungs, each in the colour of its pH; below, the pH of the three over the drops",
+      "view_trick": "How much acid a litre takes per step of pH, over the pH: with the lid a hill at 6.1, with lungs a rising curve",
+      "scene": {
+        "water": "Water",
+        "lid": "with a lid",
+        "lungs": "with lungs"
+      },
+      "chart": {
+        "neutral": "neutral",
+        "axis": "drops of acid"
+      },
+      "trick": {
+        "axis_acid": "mmol of acid per litre and step of pH",
+        "blood": "blood",
+        "lid": "with a lid",
+        "lungs": "with lungs",
+        "caption": "How much acid a litre takes, reckoned for a whole step of pH. The dots: blood at pH 7.40, without and with lungs. Dashed at 6.1: there the buffer under the lid is strongest."
+      },
+      "play": {
+        "title": "Drop by drop",
+        "hint": "Let the acid drip, the same into all three glasses. Then change the breath and see which glass answers.",
+        "one": "+1 drop",
+        "sprint": "After the sprint",
+        "caption": "Each mark is one millimole in a litre: white bicarbonate, dark carbon dioxide, a plus free acid. The colour shows the pH: red sour, green neutral, blue above.",
+        "drops": "Drops of acid",
+        "drops_hint": "Each drop brings 0.05 mmol of acid into the litre: 0.05 mL of an acid of 1 mol/L.",
+        "breath": "Carbon dioxide in the blood",
+        "breath_hint": "Its pressure, in millimetres of mercury. In quiet breathing it is about 40. Fast breathing lowers it, a held breath raises it. The lid was closed at 40.",
+        "status": {
+          "start": "No acid yet. The water is neutral, pH {{water}}; both buffers stand at {{lid}}.",
+          "breath": "No acid yet, and still the glass with lungs stands at pH {{lungs}} instead of {{lid}}: the breath alone does that.",
+          "neither": "Drops: {{n}}. The water is sour, pH {{water}}. The buffers are not yet: {{lid}} with a lid, {{lungs}} with lungs.",
+          "lid": "Drops: {{n}}. Under the lid it has been sour since drop {{lid_drop}}, pH {{lid}}. With lungs the pH still stands at {{lungs}}; it would turn sour at drop {{lungs_drop}}.",
+          "both": "Drops: {{n}}. Now it is sour with lungs too, since drop {{lungs_drop}}: pH {{lungs}}, with a lid {{lid}}.",
+          "spent": "Drops: {{n}}. The bicarbonate is used up, and all three are sour: water {{water}}, with a lid {{lid}}, with lungs {{lungs}}."
+        },
+        "acid_tile": "Acid in each glass",
+        "bicarbonate_tile": "Bicarbonate left, with lungs",
+        "dioxide_tile": "Carbon dioxide under the lid",
+        "hydrogen_tile": "Hydrogen ions, with lungs",
+        "lid_tile": "Acid per step of pH, with a lid",
+        "lungs_tile": "Acid per step of pH, with lungs"
+      },
+      "model": {
+        "intro": "Acid gives off hydrogen ions, H⁺. In pure water they stay free, and a few are enough to turn it sour. Bicarbonate, HCO₃⁻, binds them, and they become water and carbon dioxide, CO₂. The pH then depends only on how much there is of the two.",
+        "ph": "The pH follows the ratio of bicarbonate to dissolved carbon dioxide. Ten times as much bicarbonate raises it by 1. How much carbon dioxide is dissolved is set by its pressure.",
+        "ph_numbers": "Blood has 24 mmol/L of bicarbonate. At 40 mmHg, 1.2 mmol/L of carbon dioxide is dissolved. The ratio is 20 to 1, the pH 7.40.",
+        "lid": "With a lid: every millimole of acid takes a bicarbonate away at the top and adds a carbon dioxide at the bottom.",
+        "lid_numbers": "After 100 drops, 5 mmol/L, 19 mmol/L of bicarbonate are left and there are already 6.2 mmol/L of carbon dioxide: pH 6.59. The pH falls below the neutral point with drop 59.",
+        "lungs": "With lungs: at the top the acid takes away as much as before. At the bottom nothing changes, since the new carbon dioxide is breathed out.",
+        "lungs_numbers": "After 200 drops this glass still stands at 7.17; it is neutral only at drop 357. After 480 the bicarbonate is used up and the pH plunges. The breath alone shifts the pH too: to 7.70 at half the pressure, to 7.10 at twice it.",
+        "capacity": "The buffer capacity says how much acid a litre takes, reckoned for a whole step of pH. With a lid it is largest where h equals K, at pH 6.1. With lungs all that counts is how much bicarbonate is left.",
+        "capacity_numbers": "At pH 7.40 it is 2.6 mmol/L with a lid and 55 mmol/L with lungs. Below pH 6.65 the lid would have the advantage, as with lungs only 4 of the 24 mmol/L of bicarbonate are left there.",
+        "sprint": "“After the sprint” sets 273 drops and 31.4 mmHg. The pressure was measured; the acid, 13.7 mmol/L, is chosen so that the measured pH of 7.14 comes out. The same acid takes the water to 1.86 and the glass with the lid to 5.94. At 40 mmHg, that is without the stronger breathing afterwards, it would be 7.04 with lungs. The lactate in the blood rose to 16.4 mmol/L at most. Were all of that acid, the model would come to 7.01: the body stands more than this glass.",
+        "proteins": "For real blood has other buffers, haemoglobin above all. In a blood sample they do most of the work: whole blood there takes 31 to 38 mmol/L per step of pH. Only breathing makes the bicarbonate so strong. The kidneys adjust it further, over hours to days."
+      },
+      "computed": {
+        "system": "Nothing is computed in steps of time here. To every number of drops belongs, for each glass, one equation for h = [H⁺]. It still holds when the bicarbonate is used up, where the formulas above fail.",
+        "charges": "The charges balance, all reckoned in the same unit. On the left stand what is left of the sodium once the acid is taken off, and the H⁺; on the right the bicarbonate and the water’s OH⁻. With a lid (1) the sum of bicarbonate and carbon dioxide stays the same, with lungs (2) the carbon dioxide does.",
+        "solved": "With lungs this is a quadratic equation, and so it is in water, where the bicarbonate is missing. With a lid the solution is found by halving 56 times. Water's ion product at 37 °C, 10⁻¹³·⁶², is read off between the table’s values for 30 and 40 °C.",
+        "left_out": "Left out are the blood’s other buffers, the kidneys, and the time that mixing and breathing take. The body breathes harder by itself when there is acid; here you set the breath. Also left out are the water the drops bring, 3% after 600, and carbonate, less than a hundredth of the bicarbonate."
+      },
+      "sweet": {
+        "trick": "When a millimole of acid enters the litre, 23 of 24 mmol of bicarbonate are left, almost as much as before. But under the lid the carbon dioxide rises from 1.2 to 2.2 mmol. The pH follows the ratio of the two and falls from 7.40 to 7.12. The lungs breathe the new carbon dioxide out. It stays at 1.2 mmol, and the pH falls only to 7.38.",
+        "numbers": "Under the lid this would be a badly chosen buffer: it is strongest at pH 6.1, and blood lies 1.3 steps off. With the lungs it takes 21 times as much acid at pH 7.40.",
+        "body": "So after a sprint blood turns sourer, but not sour. 13 men cycled flat out for a minute; ten minutes later the pH had fallen to 7.14 on average. That is clearly less than usual, but still above neutral. The lungs helped: by then the pressure of the carbon dioxide had fallen to 31 mmHg."
+      },
+      "symbols": {
+        "pH": "a measure of how sour something is: the lower, the sourer",
+        "B": "bicarbonate; index 1 with a lid, 2 with lungs",
+        "C": "dissolved carbon dioxide",
+        "s": "how much carbon dioxide dissolves per pressure, 0.03",
+        "p": "pressure of the carbon dioxide that the lungs keep",
+        "p0": "pressure of the carbon dioxide when the lid was closed, 40",
+        "c0": "bicarbonate at the start, 24",
+        "a": "acid added",
+        "beta": "buffer capacity, acid per step of pH; 1 with a lid, 2 with lungs",
+        "T": "bicarbonate and carbon dioxide together, 25.2",
+        "K": "dissociation constant of dissolved carbon dioxide, 10⁻⁶·¹",
+        "h": "concentration of the hydrogen ions",
+        "Kw": "ion product of water at 37 °C"
+      }
+    },
+    "checks": {
+      "cases": {
+        "buffer": {
+          "blood": {
+            "title": "Blood at rest: pH 7.40",
+            "setting": "No acid, 40 mmHg of carbon dioxide.",
+            "reads": "Wikipedia: the pH is 6.1 plus the logarithm to base ten of the ratio of bicarbonate to carbon dioxide, of which 0.03 mmol/L dissolve per mmHg. 24 to 1.2 is 20 to 1.",
+            "why": "Checks that the buffer stands at the pH of blood. The formula leaves out the water’s own ions, which make a difference only in the fifth decimal place."
+          },
+          "lid": {
+            "title": "100 drops under the lid: pH 6.59",
+            "setting": "100 drops, 5 mmol/L of acid; the glass with the lid.",
+            "reads": "Wikipedia gives the formula for the pH, OpenStax the reaction: bicarbonate catches the acid, and carbon dioxide comes of it.",
+            "why": "Checks the glass from which nothing escapes.",
+            "step": "Every millimole of acid turns a millimole of bicarbonate into one of carbon dioxide. 24 and 1.2 become 19 and 6.2 mmol/L."
+          },
+          "lungs": {
+            "title": "200 drops with lungs: pH 7.17",
+            "setting": "200 drops, 10 mmol/L of acid, 40 mmHg; the glass with lungs.",
+            "reads": "Wikipedia gives the formula for the pH. OpenStax: by breathing out, the lungs control how much carbon dioxide is in the blood.",
+            "why": "Checks the glass from which the carbon dioxide escapes. Twice as much acid as in the case before, and the pH stays higher.",
+            "step": "The bicarbonate falls from 24 to 14 mmol/L. The carbon dioxide stays at 1.2, as its pressure is kept."
+          },
+          "capacity_lid": {
+            "title": "Buffer capacity with a lid: 2.6 mmol/L",
+            "setting": "No acid; the glass with the lid at pH 7.40.",
+            "reads": "Wikipedia, after Van Slyke: 2.303 times the amount of buffer times K·h/(K + h)². At a ratio of 20 to 1 the fraction is 20/21². Bellelli gives 2.5 for the bicarbonate in a blood sample.",
+            "why": "Checks how weak the buffer is without lungs. The page counts the water’s ions too, about a thousandth."
+          },
+          "capacity_lungs": {
+            "title": "Buffer capacity with lungs: 55 mmol/L",
+            "setting": "No acid, 40 mmHg; the glass with lungs.",
+            "reads": "Wikipedia: the buffer capacity is the acid per change of pH. OpenStax: breathing out controls the carbon dioxide.",
+            "why": "Checks the factor of 21 that the lungs bring.",
+            "step": "If the carbon dioxide stays the same, pH = constant + log₁₀(c₀ − a). Differentiated by a and turned over, that gives ln 10 · (c₀ − a), at the start 2.303 · 24."
+          },
+          "sprint": {
+            "title": "After a real sprint: 74 nmol/L",
+            "setting": "328 drops, 16.4 mmol/L of acid, 31.4 mmHg; the glass with lungs.",
+            "reads": "In 13 men, ten minutes after a sprint of one minute, Merrells and others measured a mean of pH 7.14, 74 nmol/L of hydrogen ions and 31.4 mmHg, and at most 16.4 mmol/L of lactate.",
+            "why": "Compares the model with the body. Taking all the lactate as acid, the page reckons 98 instead of 74 nmol/L of hydrogen ions, a third too many: it has no haemoglobin, and not all the acid need be in the blood. The measured ions scatter by about a sixth."
+          }
+        }
+      },
+      "symbols": {
+        "buffer_pH": "a measure of how sour something is",
+        "buffer_beta": "buffer capacity, acid per litre and step of pH",
+        "buffer_H": "concentration of the hydrogen ions"
+      }
+    }
+  }
+}

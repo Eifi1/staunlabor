@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "stone": {
+      "at": {
+        "column": "Egy kerek gránitoszlop, nyolc tonna súlyú és csaknem négy méter magas, áll egy talapzaton. Alatta egy szivattyú vizet nyom egy sekély mélyedésbe, és a víz körben kibuggyan a kő alól.",
+        "push": "Tegye a kezét a peremére, és toljon: az oszlop forogni kezd, előbb alig, aztán jól láthatóan. Ha elengedi, tovább forog, perceken át.",
+        "dry": "Ha a szivattyú leáll, kő ül a kövön. Akkor sok kéz sem mozdítja meg az oszlopot."
+      },
+      "view_scene": "Az oszlop felülről és metszetben a talapzatán, a vízhártyával és az alatta lévő nyomással",
+      "view_chart": "Milyen gyorsan forog az oszlop az idő múlásával",
+      "view_trick": "A peremen az oszlopot fékező erő a perem sebességének függvényében",
+      "scene": {
+        "above": "felülről",
+        "rpm": "{{n}} fordulat/perc",
+        "film": "hártya {{mm}} mm, nagyítva",
+        "dry": "kő a kövön"
+      },
+      "chart": {
+        "axis_t": "percek az utolsó lökés óta",
+        "axis_rpm": "fordulat/perc"
+      },
+      "trick": {
+        "caption": "A peremen az oszlopot fékező erő a perem sebességének függvényében, tízes hatványokban: fent kő a kövön, minden sebességnél ugyanaz; szaggatottan az Ön keze; lent vízen, nulláról a sebességgel nőve. A pont: az oszlop a lökés után.",
+        "axis_v": "sebesség a peremen (m/s)",
+        "axis_f": "erő a peremen (N)",
+        "dry": "kő a kövön: {{kn}} kN",
+        "hand": "az Ön keze: {{n}} N",
+        "water": "vízen: {{n}} N"
+      },
+      "play": {
+        "title": "Meglökni és nézni",
+        "hint": "A „Meglökés” öt másodpercig tolja a peremet az Ön erejével, és az idő olyan gyorsan telik, ahogy választja. A „Szivattyú ki” leülteti az oszlopot a talapzatra. Állítsa be az oszlopot, a mélyedést, a szivattyút és az erejét.",
+        "push": "Meglökés",
+        "pump_off": "Szivattyú ki",
+        "pump_on": "Szivattyú be",
+        "mass": "Az oszlop tömege",
+        "mass_hint": "Ennyit nyom a gránitoszlop; a magassága a tömegből és a talpból adódik. A jel: 8 t, mint ezen az oldalon.",
+        "radius": "A talp sugara",
+        "radius_hint": "Ilyen szélesen áll az oszlop a talapzaton. A jel: 0,5 m, egy méter átmérő.",
+        "pocket": "Mélyedés",
+        "pocket_hint": "Meddig ér a talapzat mélyedése, a sugár százalékában. 53 %-nál kell a szivattyúnak a legkisebb teljesítmény adott vastagságú hártyához (Hamrock).",
+        "flow": "Szivattyú",
+        "flow_hint": "Ennyi vizet nyom a szivattyú az oszlop alá. Több víz vastagabb hártyát ad, de csak köbgyökösen: nyolcszor annyi a kétszereshez. A jel: 20 L/min, mint ezen az oldalon.",
+        "force": "Az Ön ereje a peremen",
+        "force_hint": "Ilyen erősen tolja a keze a peremet, öt másodpercig. A jel: 100 N, nagyjából 10 kg súlya.",
+        "caption": "Balra az oszlop felülről, alatta szaggatottan a mélyedés, egy vele forgó jellel és az Ön kezének nyilával, amíg tol. Jobbra az oszlop a talapzaton metszetben: kékkel a vízhártya, sokkal vastagabbra rajzolva, mint amilyen, alatta pedig a nyomás a talp mentén, a mélyedés fölött lapos, a perem felé csökkenő.",
+        "chart_caption": "Milyen gyorsan forog az oszlop az utolsó lökés óta eltelt percekben: meglökve, aztán elengedve és lassulva. Szaggatott, amíg még nem lökött: mit tenne most egy lökés.",
+        "film_tile": "Vízhártya",
+        "carry_tile": "Nyomás a mélyedésben",
+        "lift_tile": "Nyomás a felemeléshez",
+        "pump_tile": "A szivattyú teljesítménye",
+        "pushed_tile": "A lökés után",
+        "rpm_unit": "fordulat/perc",
+        "tau_tile": "Időállandó",
+        "turns_tile": "Fordulatok utána",
+        "dry_tile": "Víz nélkül kellene",
+        "speeds": {
+          "1": "Valós idő",
+          "10": "Tízszeres",
+          "60": "1 perc másodpercenként"
+        },
+        "status": {
+          "dry": "Víz nélkül kő ül a kövön. Az Ön {{force}} N ereje a peremen {{dry}} kN súrlódással szemben: az oszlop meg sem moccan.",
+          "braking": "A szivattyú leállt, és kő súrlódik a kövön: az oszlop azonnal megáll.",
+          "floating": "Az oszlop {{film}} mm víz fölött lebeg; a mélyedésben {{bar}} bar tartja. Lökje meg.",
+          "pushing": "Az Ön keze {{force}} N erővel tol: {{rpm}} fordulat/perc, és egyre több.",
+          "running": "Tovább forog: {{rpm}} fordulat/perc. Ennek tizedére {{tenth}} perc alatt lassul."
+        }
+      },
+      "model": {
+        "intro": "Az oszlop hidrosztatikus csapágyon áll: egy szivattyú vizet nyom a talapzat mélyedésébe, és a víz az oszlop sík talpa és a talapzat pereme között kifelé folyik. A képletek egy ilyen, kör alakú mélyedésű csapágyéi, ahogy Hamrock (NASA, 1991) a vékony hártyák Reynolds-egyenletéből levezeti őket. Azok a szökőkutak, amelyekben egy gránitgömb forog a vízen, ugyanezen a csapágyon alapulnak (Snoeijer és van der Weele, 2014).",
+        "profile": "A mélyedésben, amely a hártyához képest mély, a nyomás mindenütt ugyanaz. A perem fölött kifelé csökken, logaritmikusan, míg a szélén a levegőével lesz egyenlő.",
+        "load": "Az egész talpra összegezve ez a nyomás tartja a súlyt. Ebből adódik a mélyedés nyomása, függetlenül attól, mennyi víz folyik, és mennyire viszkózus.",
+        "load_numbers": "Az oldal oszlopa 8 t, 78,5 kN súlyú, 0,5 m sugarú talpon; gránitból (2750 kg/m³) 3,70 m magas. A mélyedésben 1,76 bar túlnyomás kell, a talpon átlagosan 1,0 bar.",
+        "lift": "Mielőtt víz folyna, a talp a talapzat peremén ül, és csak a mélyedés nyom: hogy felemelje az oszlopot, ennek a nyomásnak egymagában kell a súlyt tartania.",
+        "lift_numbers": "Itt ez 3,56 bar, jó kétszerese annak, ami utána tartja az oszlopot.",
+        "film": "A hártya vastagságáról a szivattyú dönt: egy vékony résen a víz a rés vastagságának köbével folyik át. A hártya ott áll be, ahol épp a szivattyúzott víz folyik ki, miközben megtartja az oszlopot tartó nyomást.",
+        "film_numbers": "20 L/min 0,132 mm-es hártyát tart fenn. Egy kétszer olyan nehéz oszlop ugyanazon a szivattyún mélyebbre süllyed, 0,105 mm-re, és 3,53 bar kell neki: a csapágy önmagát szabályozza. Háromszor annyi víz a hártyát csak 0,190 mm-re emeli.",
+        "pump": "A szivattyú teljesítménye a mélyedés nyomása szorozva az átfolyással. Adott vastagságú hártyánál ez akkor a legkisebb, ha a mélyedés a sugár 53 %-át foglalja el (Hamrock); itt is így van.",
+        "pump_numbers": "Az oldal oszlopánál ez 58,8 W, háromszor annyi vízzel 176 W.",
+        "drag": "Amikor az oszlop forog, a talpa magával viszi a vizet: a hártyában a víz sebessége egyenletesen nő a talapzaton lévő nullától a talpon lévő ω·r-ig. A viszkozitása olyan forgatónyomatékkal fékez, amely a forgással nő, és nyugalomban nulla (Hamrock; a mély mélyedés alig ad hozzá valamit).",
+        "drag_numbers": "Itt c = 0,686 N·m rad/s-onként. A lökés után az oszlop 0,250 rad/s-mal forog, a pereme 12,5 cm/s-mal halad, és a víz a peremen 0,34 N erővel fogja vissza.",
+        "dry": "Víz nélkül a talp a talapzat peremén fekszik, egyenletesen nyomva, és kő súrlódik a kövön. A súrlódás úgy tartja, mint egy gyűrűs talpcsapágyat (Mechanics Map), gránit és gránit között f ≈ 0,6 értékkel (Snoeijer és van der Weele), akár forog, akár nem.",
+        "dry_numbers": "Ez 18,6 kN·m: a peremen 37,1 kN erővel kellene tolni, több mint százezerszer erősebben, mint a víz ellenében. Ha az oszlop forog, amikor a szivattyú leáll, egy ötvened másodpercen belül megáll."
+      },
+      "computed": {
+        "system": "A forgás egy elsőrendű differenciálegyenlet: az oszlop, egy tömör henger tehetetlenségi nyomatéka szorozva a szöggyorsulásával egyenlő az Ön keze forgatónyomatékával, mínusz a hártyáéval. Snoeijer és van der Weele ugyanezt az egyenletet írja fel egy vízhártyán forgó gránitkerékre, kéz nélkül.",
+        "motion": "Amíg a kéz tol, a forgás ω∞ felé tart, utána nulla felé. Mindkettő exponenciálisan, ugyanazzal a τ időállandóval, a tehetetlenségi nyomaték osztva c-vel.",
+        "numbers": "Itt I = 1000 kg·m² és τ = 24,3 perc. 100 N 5 másodpercen át 0,250 rad/s-ra gyorsítja az oszlopot, percenként 2,38 fordulatra, egy fordulat 25,2 s alatt. Tíz perccel az elengedés után még 0,165 rad/s-mal forog, 56 perc után a tizedével, és összesen még 57,9-et fordul.",
+        "solved": "Az egyenlet pontosan megoldható: az oldal nem lépked az időben, hanem az időt a megoldásba helyettesíti, és a böngésző ugyanezeket a képleteket számolja. Víz nélkül a súrlódás állandó forgatónyomatékkal fékez, és a forgás egyenletesen csökken nulláig.",
+        "left_out": "Kimaradt: a víz tehetetlensége, amely a hártyában lassul, és így kissé leszívja az oszlopot (Armengol és munkatársai korrekciójával, amelyet Snoeijer és van der Weele közöl, itt a súly 0,64 %-át venné el, háromszor annyi víznél 2,7 %-át); a peremen a forgás egy részével távozó víz; a levegő, a nem egészen sík talp, egy csap középen és a hártya kifolyása, amikor a szivattyú leáll. Egy egyméteres gránitgömbön, 0,3 mm vízen Snoeijer és van der Weele az időállandót nagyjából 400 s-ra becsülte, és 220 s-ot mért: a valódi fékezés erősebb a puszta hártyáénál, nagyjából kétszer olyan erős."
+      },
+      "sweet": {
+        "trick": "A víz nyomással tartja az oszlopot, nem érintéssel. Ami még fékez, az csak a hártyában nyírt víz, és annál jobban fékez, minél gyorsabban forog az oszlop; nyugalomban egyáltalán nem fékez. Ezért bármilyen kicsi erő mozgásba hozza, és ezért forog olyan sokáig. Kő a kövön viszont a súrlódás teljes erővel tartja, már mielőtt bármi megmozdulna.",
+        "numbers": "A képen kő a kövön 37,1 kN kellene a peremen, minden sebességnél ugyanannyi. Az Ön keze 100 N erővel tol. Vízen a hártya a lökés utáni 12,5 cm/s-nál 0,34 N erővel fogja vissza az oszlopot: több mint százezerszer kevesebbel."
+      },
+      "symbols": {
+        "p": "a víz nyomása a talp alatt, a levegőé fölött",
+        "pr": "a nyomás a mélyedésben, a levegőé fölött",
+        "r": "távolság a középponttól",
+        "ri": "a mélyedés sugara",
+        "R": "a talp sugara",
+        "W": "az oszlop súlya",
+        "M": "az oszlop tömege",
+        "g": "nehézségi gyorsulás",
+        "plift": "az oszlopot először felemelő nyomás",
+        "Q": "a szivattyú átfolyása",
+        "h": "a vízhártya vastagsága",
+        "eta": "a víz viszkozitása, 1,00 mPa·s",
+        "P": "a szivattyú teljesítménye",
+        "T": "a hártya fékező forgatónyomatéka",
+        "omega": "az oszlop szögsebessége",
+        "c": "a hártya forgatónyomatéka egységnyi szögsebességre",
+        "Mf": "a súrlódás forgatónyomatéka, kő a kövön",
+        "f": "gránit és gránit súrlódási együtthatója, 0,6",
+        "I": "az oszlop tehetetlenségi nyomatéka",
+        "F": "az Ön kezének ereje a peremen",
+        "t": "idő",
+        "omegas": "a kezdeti szögsebesség és az, amely felé tart",
+        "tau": "időállandó"
+      }
+    },
+    "checks": {
+      "cases": {
+        "stone": {
+          "weight": {
+            "title": "A nyomás 78 453 N-t tart",
+            "setting": "Az oldal oszlopa: 8 t, 0,5 m sugarú talpon, a mélyedés ennek 53 %-a, 20 L/min.",
+            "reads": "Hamrock: a mélyedésben a nyomás mindenütt p_r, ha több mint tízszer olyan mély, mint a hártya; a perem fölött p = p_r·ln(r/r_o)/ln(r_i/r_o). A teljes nyomás tartja a terhet: w_z = π·r_i²·p_r + ∫p·2πr·dr = π·p_r·(r_o² − r_i²)/(2·ln(r_o/r_i)).",
+            "why": "Ellenőrzi a nyomást, amelyet az oldal a talp alá rajzol: gyűrűről gyűrűre, a Simpson-szabállyal összegezve 8000 kg · 9,80665 m/s² = 78 453 N-t ad. Megengedett: 10⁻⁹."
+          },
+          "lift": {
+            "title": "A felemeléshez: 3,56 bar",
+            "setting": "Az oldal oszlopa, a szivattyú épp elindult.",
+            "reads": "Hamrock: a mélyedés nyomása addig nő, amíg a mélyedés területén éppen megemeli a terhet, ez az emelőnyomás; a felemelkedés akkor következik be, ha (emelőnyomás)·π·r_i² = w_z.",
+            "why": "Ellenőrzi az emelőnyomást, amelyet az oldal mutat: 78 453 N a mélyedés 0,2206 m²-ére, 355 606 Pa, jó kétszerese az 1,76 barnak, amely utána tartja az oszlopot."
+          },
+          "film": {
+            "title": "A hártya: 0,1318 mm",
+            "setting": "Az oldal oszlopa 20 L/min-es szivattyún.",
+            "reads": "Hamrock: az átfolyás q = π·h_o³·p_r/(6·η₀·ln(r_o/r_i)); állandó átfolyásnál a csapágy annál többet tart, minél vékonyabb a hártya: önszabályozó. Snoeijer és van der Weele: a víz viszkozitása 1,00 · 10⁻³ Pa·s.",
+            "why": "Ellenőrzi a hártya vastagságát, amelyet az oldal mutat, a h-ra megoldott egyenlettel szemben, a teherből adódó nyomással: (6 · 0,001 · 0,000333 · 0,6349 / (π · 176 381))^(1/3) = 0,1318 mm."
+          },
+          "pocket": {
+            "title": "A mélyedés: a sugár 53 %-a",
+            "setting": "Az oldal oszlopa, a mélyedés a sugár 53 %-ánál.",
+            "reads": "Hamrock: a szivattyúzási teljesítményt a mélyedés sugara szerint deriválva és nullával egyenlővé téve ln(r_o/r_i) = ¼·(r_o²/r_i² − 1), tehát r_i/r_o = 0,53: a legkisebb szivattyúzási teljesítmény.",
+            "why": "Ellenőrzi a mélyedést, amelyet a számítómotor adott hártyánál a legkisebb teljesítményhez talál, felezéssel az utolsó jegyig: 0,5335. Hamrock két jegyet ad, 0,53; 1 % megengedett, az eltérés 0,7 %."
+          },
+          "spin_down": {
+            "title": "Tíz perccel a lökés után: 0,1654 rad/s",
+            "setting": "Az oldal oszlopa, 5 s-ig 100 N erővel meglökve a peremen, aztán elengedve.",
+            "reads": "Hamrock: ha a víz sebessége egyenletesen nő a hártyán át, és a mélyedés nem számít, a hártya t_q = π·η₀·ω·(r_o⁴ − r_i⁴)/(2·h_o) nyomatékkal fékez. Snoeijer és van der Weele: ez a nyomaték T = I·dω/dt szerint fékezi a forgást, I = ½·M·R², és a forgás exponenciálisan csillapodik.",
+            "why": "Ellenőrzi a forgást, amelyet az oldal tíz perccel az elengedés után mutat, a kézzel, Runge–Kutta-módszerrel megoldott egyenlettel szemben, a tolás alatt 0,01 s-os, utána 1 s-os lépésekben: 0,1654 rad/s. Megengedett: 10⁻⁹.",
+            "step": "Egyik forrás sem számol a toló kézzel. Ennek F·R nyomatéka hozzáadódik a hártyáéhoz, I·dω/dt = F·R − c·ω, amíg tol; utána a források egyenlete érvényes."
+          },
+          "dry": {
+            "title": "Víz nélkül: 37 143 N a peremen",
+            "setting": "Az oldal oszlopa, a szivattyú kikapcsolva: kő a kövön.",
+            "reads": "Mechanics Map: egyenletes nyomásnál és állandó súrlódási együtthatónál egy gyűrű alakú talpcsapágy M = (2/3)·μ_k·F·(R_o³ − R_i³)/(R_o² − R_i²) nyomatékkal tart. Snoeijer és van der Weele: kenőanyag nélkül az arány gránit és gránit között f ≈ 0,6 volna.",
+            "why": "Ellenőrzi a peremen szükséges erőt, amelyet az oldal víz nélkül megad: (2/3) · 0,6 · 78 453 N · 0,5918 m / 0,5 m = 37 143 N, több mint százezerszerese a 0,34 N-nak, amellyel a víz fékez."
+          }
+        }
+      },
+      "symbols": {
+        "stone_M": "az oszlop tömege",
+        "stone_pr": "nyomás a mélyedésben",
+        "stone_r": "távolság a középponttól",
+        "stone_ri": "a mélyedés sugara",
+        "stone_R": "a talp sugara",
+        "stone_plift": "emelőnyomás",
+        "stone_h": "a hártya vastagsága",
+        "stone_Q": "a szivattyú átfolyása",
+        "stone_eta": "a víz viszkozitása",
+        "stone_riR": "a mélyedés és a talp sugara",
+        "stone_I": "az oszlop tehetetlenségi nyomatéka",
+        "stone_omega": "szögsebesség",
+        "stone_t": "idő",
+        "stone_F": "a kéz ereje a peremen",
+        "stone_Ff": "a súrlódás elleni erő a peremen",
+        "stone_Mf": "a súrlódás forgatónyomatéka",
+        "stone_f": "gránit és gránit súrlódási együtthatója"
+      }
+    }
+  }
+}

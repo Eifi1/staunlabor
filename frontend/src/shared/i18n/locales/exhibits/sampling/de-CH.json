@@ -1,0 +1,148 @@
+{
+  "experiments": {
+    "sampling": {
+      "at": {
+        "numbers": "Ein Ton ist eine Schwingung der Luft. Ein Computer kann sie nur in Zahlen festhalten: Er misst in gleichen Abständen, wie weit sie gerade ausschlägt, und schreibt jeden Wert auf. Das heisst Abtasten. Aus den Zahlen macht er später wieder einen Ton.",
+        "page": "Hier wählen Sie den Ton, wie oft er gemessen wird und wie fein. Am Anfang wird ein Pfeifen von 7000 Hertz, also 7000 Schwingungen in der Sekunde, 8000-mal in der Sekunde gemessen. Zurück kommt ein ganz anderer Ton."
+      },
+      "view_scene": "Oben der gespielte Ton mit den Augenblicken, in denen gemessen wird, darunter die Zahlen, unten der Ton, der aus ihnen entsteht",
+      "view_chart": "Welcher Ton für jeden gespielten Ton zurückkommt",
+      "view_trick": "Drei verschiedene Töne, die durch dieselben neun Punkte gehen",
+      "play": {
+        "title": "Einen Ton in Zahlen fassen",
+        "hint": "Lassen Sie den Ton mit ▶ steigen und schauen Sie, was zurückkommt. Mit eingeschaltetem Ton hören Sie beides.",
+        "hear_tone": "Original",
+        "hear_back": "Aus Zahlen",
+        "sound_hint": "«Original» spielt den gewählten Ton, «Aus Zahlen» den zurückgekommenen samt Rundungsfehler. Während der Ton steigt, hören Sie den zurückkommenden ohne Rundungsfehler. Nichts wird aufgenommen.",
+        "tone": "Ton",
+        "tone_hint": "Schwingungen in der Sekunde. Markiert ist die halbe Abtastrate, sofern sie auf der Skala liegt.",
+        "rate": "Abtastrate",
+        "rate_hint": "So oft wird der Ton in der Sekunde gemessen. Markiert sind 8000, wie beim digitalen Telefon, und 44 100, wie auf der CD.",
+        "bits": "Genauigkeit",
+        "bits_hint": "Mit so vielen Nullen und Einsen wird jeder Wert geschrieben. Ein Bit mehr verdoppelt die Zahl der Stufen. Markiert sind 8 Bit.",
+        "filter": "Filter vor dem Messen",
+        "filter_hint": "Nimmt alles weg, was bei der halben Abtastrate oder darüber liegt. Hier ist er ideal.",
+        "caption": "Zwei Tausendstelsekunden. Oben der gespielte Ton, die Punkte sind die Messungen. Darunter die ersten Zahlen, unten der Ton, der aus allen Zahlen entsteht. Bei 4 Bit und weniger sind die Stufen als Linien gezeichnet.",
+        "back": "Zurück kommt",
+        "limit": "Halbe Abtastrate",
+        "per_cycle": "Messungen je Schwingung",
+        "levels": "Stufen",
+        "error": "Rundungsfehler tiefer um",
+        "bits_s": "Bit in der Sekunde",
+        "status": {
+          "same": "{{tone}} Hz kommen als {{back}} Hz zurück: Auf jede Schwingung fallen mehr als zwei Messungen.",
+          "edge": "Genau zwei Messungen je Schwingung: Das ist die Grenze. Hier treffen sie Berg und Tal, und {{tone}} Hz kommen zurück. Eine Viertelschwingung später gemessen, wären alle Werte null.",
+          "alias": "Aus {{tone}} Hz werden {{back}} Hz: Auf jede Schwingung fallen weniger als zwei Messungen, und zu denselben Zahlen passt auch der tiefere Ton.",
+          "still": "Jede Messung trifft dieselbe Stelle der Schwingung. Es kommt immer dieselbe Zahl heraus, und zu hören ist nichts.",
+          "removed": "Der Filter nimmt {{tone}} Hz vor dem Messen weg. Zu hören ist nichts, aber auch kein falscher Ton.",
+          "rounding": "Der Rundungsfehler liegt {{db}} dB tiefer.",
+          "quarter": "Hier treffen die Messungen Berg und Tal. Eine Viertelschwingung später gemessen, wären alle Werte null."
+        }
+      },
+      "scene": {
+        "played": "Gespielt: {{hz}} Hz",
+        "filtered": "Vom Filter weggenommen: {{hz}} Hz",
+        "numbers": "Zahlen: {{list}}",
+        "back": "Zurück kommt: {{hz}} Hz",
+        "silent": "Zurück kommt: nichts Hörbares",
+        "time": "{{ms}} Tausendstelsekunden"
+      },
+      "chart": {
+        "back": "Ton, der zurückkommt, kHz",
+        "played": "gespielter Ton, kHz",
+        "limit": "Grenze: {{khz}} kHz",
+        "caption": "Gestrichelt: So wäre es, wenn jeder Ton richtig zurückkäme. Die dicke Linie zeigt, was herauskommt. An der halben Abtastrate knickt sie nach unten, bei null wieder nach oben, wie ein gefalteter Papierstreifen."
+      },
+      "sweet": {
+        "trick": "Die Zahlen sagen nur, wo die Schwingung in den Augenblicken der Messung war, nichts über die Zeit dazwischen. Durch dieselben Punkte passen viele Töne, und beim Zurückverwandeln gewinnt der tiefste von ihnen. Misst man 8000-mal in der Sekunde, so geben 1000, 7000 und 9000 Hz genau dieselben Zahlen.",
+        "answer": "Wie oft also? Mehr als zweimal je Schwingung des höchsten Tons, den man behalten will. Dann ist der richtige Ton zugleich der tiefste, der passt, und kommt unverändert zurück, bis auf das Runden."
+      },
+      "trick": {
+        "caption": "Eine Tausendstelsekunde, 8000-mal in der Sekunde gemessen. Alle drei Töne gehen durch dieselben Punkte. Zurück kommt der oberste."
+      },
+      "model": {
+        "intro": "Gemessen wird in gleichen Abständen. Von einem reinen Ton bleibt zu jeder Messung ein Wert der Kurve.",
+        "same": "Zieht man von der Frequenz ganze Vielfache der Abtastrate ab, ändert sich kein einziger Messwert: Zwischen zwei Messungen liegen dann nur ganze Schwingungen mehr oder weniger.",
+        "fold": "Zurück kommt der tiefste aller Töne mit diesen Messwerten: der Abstand der Frequenz zum nächsten Vielfachen der Abtastrate. Kommt beim Abziehen eine negative Zahl heraus, zählt nur ihr Betrag, denn ein Kosinus hat vorwärts und rückwärts dieselben Werte. Aus 7000 Hz werden bei 8000 Messungen 1000 Hz, fast drei Oktaven tiefer.",
+        "limit": "Unverändert bleibt ein Ton, der unter der halben Abtastrate liegt. Das ist der Abtastsatz von Nyquist und Shannon für einen reinen Ton.",
+        "music": "Musik besteht aus vielen reinen Tönen zugleich. Liegen alle unter der Grenze, kommen alle richtig zurück. Ein Ton darüber erscheint als falscher Ton, und den Zahlen ist nicht mehr anzusehen, dass er falsch ist. Deshalb sitzt der Filter vor dem Messen, nicht danach.",
+        "disc": "Menschen hören ungefähr von 20 bis 20 000 Hz. Dafür braucht es mehr als 40 000 Messungen in der Sekunde. Die CD nimmt 44 100, ihre Grenze liegt also bei 22 050 Hz. Die 2050 Hz dazwischen braucht der Filter, denn kein wirklicher Filter sperrt schlagartig. Das digitale Telefon nach der Norm G.711 misst 8000-mal und überträgt 300 bis 3400 Hz.",
+        "bits": "Jeder Wert wird auf eine von 2 hoch Q Stufen gerundet. Ein Bit mehr halbiert die Stufe und legt den Rundungsfehler rund 6 dB tiefer. Die Regel gilt für einen Ton, der die ganze Skala ausnützt und dessen Fehler sich gleichmässig über die Stufe verteilen.",
+        "rounding": "Ein Ton von 997 Hz, 44 100-mal in der Sekunde gemessen, liegt mit 8 Bit 50 dB über seinem Rundungsfehler, mit den 16 Bit der CD 98 dB. Passt der Ton genau in die Abtastrate, wie 1000 Hz in 8000, wiederholen sich wenige Zahlen, und der Fehler weicht von der Regel ab.",
+        "links": "Verwandte Exponate:"
+      },
+      "computed": {
+        "intro": "Hier wird keine Bewegung gelöst. Die Messwerte sind Punkte einer Cosinuskurve, die erste Messung trifft einen Berg. Das ist nur dann wichtig, wenn der Ton genau auf der halben Abtastrate oder einem Vielfachen davon liegt.",
+        "sinc": "An die Stelle jeder Messung tritt eine Welle, die dort so hoch ist wie der Messwert und bei allen anderen Messungen null. Zusammengezählt ergeben sie eine glatte Kurve durch alle Punkte.",
+        "solved": "Für einen reinen Ton ist diese Summe der tiefste Ton mit diesen Messwerten. Ihn zeichnet die Seite direkt. Nur was das Runden dazugibt, wird aufsummiert, über die 16 nächsten Messungen auf jeder Seite und weich ausgeblendet. Für den Abstand in Dezibel zählt sie die Fehler aller Messungen zusammen, bis sich die Zahlen wiederholen.",
+        "left_out": "Weggelassen ist alles, was kein gleichmässiger reiner Ton ist, und das leise Rauschen, das man in der Tontechnik vor dem Runden zugibt, damit der Fehler nicht als Verzerrung zu hören ist. Der Filter ist hier ideal. Und das Telefon stuft leise Töne feiner ab als laute, hier sind alle Stufen gleich."
+      },
+      "symbols": {
+        "f": "Frequenz des gespielten Tons",
+        "fs": "Abtastrate: Messungen in der Sekunde",
+        "n": "Nummer der Messung: 0, 1, 2 …",
+        "N": "eine ganze Zahl",
+        "fr": "Frequenz des Tons, der zurückkommt",
+        "step": "Höhe einer Stufe, wenn die Schwingung von −1 bis 1 reicht",
+        "Q": "Bits je Messwert",
+        "L": "Abstand des Rundungsfehlers zum Ton",
+        "x": "der Ton, der aus den Zahlen entsteht",
+        "t": "Zeit seit der ersten Messung",
+        "xn": "der n-te Messwert"
+      }
+    },
+    "checks": {
+      "cases": {
+        "sampling": {
+          "fold": {
+            "title": "Sechs Zehntel werden vier Zehntel",
+            "setting": "6000 Hz, 10 000 Messungen in der Sekunde.",
+            "reads": "Ein Ton bei 0.6 der Abtastrate hat dieselben Messwerte wie einer bei 0.4: 4000 Hz.",
+            "why": "Prüft das Falten an der halben Abtastrate. Ein Fehler in der Richtung ergäbe 6000 Hz."
+          },
+          "whistle": {
+            "title": "Das Pfeifen vom Anfang",
+            "setting": "7000 Hz, 8000 Messungen in der Sekunde.",
+            "reads": "Alle Töne |f + N · fₛ| haben dieselben Messwerte, zurück kommt der kleinste: |7000 − 8000| = 1000 Hz.",
+            "why": "Prüft die Einstellung, mit der die Seite beginnt."
+          },
+          "disc": {
+            "title": "Die Grenze der CD",
+            "setting": "44 100 Messungen in der Sekunde.",
+            "reads": "Eine CD kann Töne bis 22 050 Hz festhalten, die Hälfte ihrer Abtastrate.",
+            "why": "Prüft die Grenze, unter der ein Ton richtig zurückkommt."
+          },
+          "sixteen": {
+            "title": "16 Bit: 98 Dezibel",
+            "setting": "997 Hz, 44 100 Messungen in der Sekunde, 16 Bit.",
+            "reads": "Bei einem vollen Ton liegt der Rundungsfehler nach der Regel 98.09 dB tiefer.",
+            "why": "Prüft das Runden an wirklichen Zahlen: Die Seite zählt 44 100 Fehler zusammen und kommt auf 98.15 dB. Bei 997 Hz trifft keine Messung einer Sekunde dieselbe Stelle der Schwingung wie eine andere."
+          },
+          "phone": {
+            "title": "Das Telefon in Bit",
+            "setting": "3400 Hz, 8000 Messungen in der Sekunde, 8 Bit.",
+            "reads": "8000 Messungen zu 8 Bit sind 64 000 Bit in der Sekunde.",
+            "why": "Prüft, wie viele Bits der Ton braucht. Das Telefon stuft seine 8 Bit anders ab als diese Seite, die Menge ist dieselbe."
+          },
+          "one_bit": {
+            "title": "Ein einziges Bit",
+            "setting": "997 Hz, 44 100 Messungen in der Sekunde, 1 Bit.",
+            "reads": "Bei wenigen Stufen verteilt sich der Fehler nicht mehr gleichmässig, und die Regel stimmt nicht mehr: Sie gäbe 7.78 dB, wirklich sind es 6.44 dB.",
+            "why": "Prüft das Runden dort, wo die Faustregel versagt.",
+            "step": "Aus jedem Wert wird +½ oder −½. Der Fehler zum Quadrat ist im Mittel ½ − 2/π + ¼ = 0.1134, der Ton zum Quadrat ½. Das Verhältnis 4.41 sind 6.44 dB."
+          }
+        }
+      },
+      "symbols": {
+        "sampling_fr": "Ton, der zurückkommt",
+        "sampling_f": "gespielter Ton",
+        "sampling_fs": "Abtastrate",
+        "sampling_N": "eine ganze Zahl",
+        "sampling_fg": "halbe Abtastrate",
+        "sampling_L": "Abstand des Rundungsfehlers zum Ton",
+        "sampling_Q": "Bits je Messwert",
+        "sampling_R": "Bits in der Sekunde"
+      }
+    }
+  }
+}

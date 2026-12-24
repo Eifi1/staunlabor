@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard, type Tile } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/retrograde";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { IconAction, RestartButton, RunPauseButton } from "./play-controls";
@@ -61,6 +62,7 @@ export function RetrogradePage() {
   return (
     <ExhibitFrame
       exhibit="retrograde"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.retrograde.at.wander")}</p>

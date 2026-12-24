@@ -1,0 +1,187 @@
+{
+  "experiments": {
+    "wellwater": {
+      "at": {
+        "place": "Néhol lyukat fúrnak a földbe, és a víz szivattyú nélkül kiszökik. Az ilyen kutat artézinek nevezik, a franciaországi Artois vidékéről.",
+        "page": "Itt egy kitalált völgyet lát metszetben: az agyag alatt vízzel teli homokréteg, amely balra, a dombnál a felszínre bukkan. Helyezze el a kútját, és nyissa meg a csapot. A szomszédnak is van kútja, szivattyú nélkül."
+      },
+      "view_land": "A völgy metszete: balra a domb az esővel, az agyag alatt a homokréteg két kúttal, és a nyomásvonal",
+      "view_chart": "Mennyit ad még a szomszéd kútja, attól függően, mennyit vesz ki Ön",
+      "view_hose": "Egy tömlő az esővizes hordóból egy mélyedésbe le, majd újra fel; az alacsonyabb végén kiszökik a víz",
+      "scene": {
+        "rain": "Eső",
+        "clay": "Agyag",
+        "sand": "Homok",
+        "head": "nyomásvonal",
+        "mine": "Az Öné: {{q}} l/s",
+        "next": "Szomszéd: {{q}} l/s"
+      },
+      "play": {
+        "title": "Fúrjon egy kutat",
+        "hint": "Tolja el a kutat, és vegyen ki többet vagy kevesebbet. A „Csap teljesen nyitva” éppen annyit vesz, amennyi magától jön, de legfeljebb 60 l/s-ot.",
+        "to_open": "Csap teljesen nyitva",
+        "to_start": "Kezdet",
+        "sand": "A homok",
+        "sands": {
+          "fine": "finom",
+          "middle": "közepes",
+          "coarse": "durva"
+        },
+        "place": "A kútja helye",
+        "place_hint": "Távolság a bal oldali dombtól, ahol az eső a homokba jut. A jel: a szomszéd kútja 6,75 km-nél.",
+        "take": "Kivett víz",
+        "take_hint": "Ennyi litert vesz ki másodpercenként. Ha magától kevesebb jön, szivattyú segít.",
+        "caption": "Folytonos: a nyomásvonal. Ilyen magasan állna most a víz egy csőben az egyes helyeken. Szaggatott: kutak nélkül. A magasságok erősen nagyítva, a kutak a valósnál jóval vastagabbak.",
+        "status": {
+          "limit": "A kút itt szivattyúval sem ad többet, mint {{limit}} l/s: a kútnál a nyomásvonal a homok tetejéig süllyedt.",
+          "self": "{{q}} l/s magától jön fel, szivattyú nélkül. Legfeljebb {{free}} lenne.",
+          "pump": "{{q}} l/s-hoz szivattyú kell: a víz {{m}} m-rel a talaj alatt áll.",
+          "shut": "A csap zárva. Egy csőben a víz {{m}} m-rel a talaj fölött állna; nyitva a kút {{free}} l/s-ot adna.",
+          "low": "Itt magától semmi sem jön fel: a víz {{m}} m-rel a talaj alatt áll.",
+          "next": "A szomszédnál {{q}} l/s folyik; az Ön kútja nélkül {{alone}} lenne.",
+          "dry": "A szomszéd kútja már nem folyik; az Öné nélkül {{alone}} l/s-ot adna."
+        },
+        "over": "Víz a talaj fölött",
+        "free": "Magától legfeljebb",
+        "next": "A szomszédnál",
+        "stops": "A szomszédé elapad ettől",
+        "limit": "Szivattyúval legfeljebb",
+        "deep": "Mélység a homokig",
+        "speed": "A víz sebessége",
+        "a_year": "m/év",
+        "years": "Út a dombtól",
+        "year": "év"
+      },
+      "chart": {
+        "caption": "Mennyi marad a szomszédnak attól függően, mennyit vesz ki Ön. Szaggatottan: mikortól kell szivattyú, és mikortól nem folyik az ő kútja, ha elfér a képen. A pont: most.",
+        "pump": "innen szivattyú",
+        "dry": "a szomszédé elapad",
+        "axis_next": "A szomszéd kútja, l/s",
+        "axis_mine": "Az Ön által kivett víz, l/s"
+      },
+      "hose": {
+        "barrel": "Esővizes hordó",
+        "height": "eddig áll a víz",
+        "hose": "Tömlő",
+        "open": "nyitott vég",
+        "caption": "A tömlő a homokréteg, a fala az agyag, a hordó a domb."
+      },
+      "model": {
+        "intro": "A dombnál az eső a homokba szivárog, és kitölti a szemcsék közti réseket. A völgy alatt fölötte is, alatta is agyag van, azon pedig a víz alig jut át. Nem tud kitérni, így nyomás alatt áll.",
+        "line": "A nyomásvonal: ilyen magasra emelkedik a víz egy homokig leérő csőben. A dombnál 60 m-en áll. A homokon átszivárogva a víz súrlódik a szemcséken, és a vonal süllyed, itt kilométerenként 2 m-t.",
+        "flowing": "Ahol a nyomásvonal a talaj fölött van, ott a kút magától folyik. Ezen az oldalon ez 2,2 és 6,9 km között van így, miközben a szomszéd kútja is folyik. A legmélyebb ponton, 5 km-nél kutak nélkül 20 m-rel a talaj fölött van. Mellette, a dombok alatt ugyanannyi víz van, de fel kell szivattyúzni.",
+        "darcy": "Darcy törvénye: minél meredekebb a nyomásvonal, és minél áteresztőbb a homok, annál gyorsabban szivárog a víz. Csak a szemcsék közti réseken jut át, ez itt a homok negyede. Bennük négyszer olyan gyors, mintha ugyanannyi víz a teljes keresztmetszeten folyna át.",
+        "years": "A választott számokkal ez évi 25 m. A dombtól 5 km-ig a víz 198 évig megy, ha senki sem szivattyúz; durva homokban 40, finomban 990 évig. A természet hasonlóan lassú: az Egyesült Államok Földtani Szolgálata már a napi 0,3 m-t is gyorsnak nevezi, a hosszú, mély utakra pedig évtizedeket vagy évezredeket ad meg.",
+        "cone": "Aki vizet vesz ki, körben lesüllyeszti a nyomásvonalat, leginkább magánál a kútnál: tölcsér keletkezik. Kétszer annyi víz, kétszer olyan mély. A képletet Günther Thiem írta le 1906-ban.",
+        "neighbour": "A tölcsér lapos és széles. 10 l/s a saját kútnál 8,8 m-rel süllyeszti a vonalat, az 1,75 km-re lévő szomszédnál még mindig 1,5 m-rel. Az ő kútja csak azért folyik, mert ott a vonal alig van a talaj fölött. Közepes homokban egymagában 5,1 l/s-ot ad. Ha Ön 5 km-nél teljesen megnyitja a csapot, neki 1,4 marad; 30,7 l/s-tól semmi. A kútja nem üres: a víz most a talaj alatt áll, és neki is szivattyú kell.",
+        "franklin": "A valóságban is így történt. A virginiai Franklin közelében 1941-ben mintegy 183 m mélyre fúrtak, és a víz 2 m-rel a talaj fölött állt. A közeli kutakban az Egyesült Államok Földtani Szolgálata szerint (1999) 46 és több mint 61 m közötti mélységben áll.",
+        "to_siphon": "Itt is mintha magától folyna felfelé a víz:",
+        "to_vessel": "Hogyan hajtja a víz magassága a sugarat:",
+        "to_limescale": "Mit visz magával a víz útközben a kőzetből:"
+      },
+      "computed": {
+        "image": "A két tölcsér együtt: egyszerűen mindkettőt levonjuk a nyomásvonalból, egymástól függetlenül. A dombnál az eső a magasságán tartja a vizet. Ezt egy képzelt második kúttal számoljuk, amely ugyanolyan messze van a domb mögött, és annyi vizet ad be, amennyit az igazi kivesz. Így a dombnál semmi sem süllyed, és végül minden kivett víz onnan jön.",
+        "neighbour": "A szomszéd kútja nyitva áll. Annyit ad, hogy a nyomásvonal ott éppen a talajig süllyedjen. Ha az Ön tölcsére már mélyebbre húzta, nem ad semmit.",
+        "chosen": "A völgy kitalált, és minden száma választott: a dombok, a nyomásvonal esése, 20 m homok negyedrésznyi réssel, 30 cm átmérőjű kutak. A homok 0,0001 m/s-ot enged át, a durva ötször annyit, a finom ötödannyit; ez a homokra megadott tartományba esik. A völgy legmélyebb pontján 78 m agyagon kell átfúrni.",
+        "left_out": "Elhagytuk: mennyi idő, míg a tölcsér megállapodik, és a vizet, amelyet a réteg addig a készletéből ad; azt, hogy az agyag azért egy keveset átenged; a súrlódást a csőben és a kút falán; azt, hogy a szivattyúzás útközben gyorsítja a vizet; és főleg azt, hogy az eső nem pótol akármennyit. Itt a domb annyit ad, amennyit csak akarunk; a valóságban ott is süllyed a víz, ha többet veszünk ki, mint amennyi esik."
+      },
+      "sweet": {
+        "hose": "Töltsön meg egy tömlőt a lejtő tetején álló esővizes hordóból, és tartsa a másik végét lejjebb: a víz kiszökik, akkor is, ha a tömlő közben egy mélyedésen megy át. Senki sem szivattyúz. A hordóban magasabban álló víz nyomja.",
+        "valley": "Pontosan így működik a kút a völgyben. Az agyagrétegek közti homok a tömlő, a fúrt lyuk a nyitott vég, a dombnál pedig a víz magasabban áll, mint a völgy alja. Csakhogy a víz a homokban sokkal jobban súrlódik, mint egy tömlőben; ezért süllyed a nyomásvonal a távolsággal.",
+        "rain": "Honnan jön hát a víz? Az esőből, de nem abból, amely az Ön kútjára esik, és nem is a maiból. Ebben a völgyben, közepes homokkal és szivattyúzás nélkül, mintegy 200 éve esett le a dombon, 5 km-rel odébb. És mindenkié ugyanaz a víz: aki sokat vesz ki, a szomszédtól is elveszi."
+      },
+      "symbols": {
+        "h0": "a nyomásvonal magassága kutak nélkül",
+        "H": "a víz magassága a dombnál",
+        "i": "a nyomásvonal esése, méter méterenként",
+        "x": "távolság a dombtól",
+        "v": "a víz sebessége a résekben",
+        "K": "a homok áteresztőképessége",
+        "n": "a rések aránya a homokban",
+        "t": "a dombtól megtett út ideje",
+        "s": "a nyomásvonal süllyedése",
+        "Q": "kivett víz",
+        "T": "az egész réteg áteresztőképessége",
+        "R": "távolság, ahol már semmi sem süllyed",
+        "r": "távolság a kúttól",
+        "b": "a homokréteg vastagsága",
+        "h": "a nyomásvonal magassága a két kúttal",
+        "Qj": "a j. kútból kivett víz (1: az Öné, 2: a szomszédé)",
+        "xj": "a j. kút távolsága a dombtól",
+        "Q12": "az Ön kútjából kivett és a szomszédé által adott víz",
+        "x2": "a szomszéd kútjának távolsága a dombtól",
+        "z2": "a talaj magassága a szomszédnál",
+        "g12": "süllyedés a szomszédnál az Ön kútjából másodpercenként kivett köbméterenként",
+        "g22": "ugyanez a saját kútjára"
+      }
+    },
+    "checks": {
+      "cases": {
+        "wellwater": {
+          "exercise": {
+            "title": "Egy feladat a tanfolyamból: 0,866 m",
+            "setting": "Kút 5 km-nél, kivétel 10 l/s, közepes homok.",
+            "reads": "Thiem képlete a süllyedésre a kúttól adott távolságban.",
+            "why": "Az oldal képletét az Egyesült Államok Földtani Szolgálatának számaival ellenőrzi: napi 9090 köbláb, a kúttól 707 lábra. A forrás 2,84 lábat ad, a képlet 2,83-at; a maradék kerekítés. A gomb az oldal kezdetét állítja be, nem a feladatot."
+          },
+          "double": {
+            "title": "Kétszer annyi víz, kétszer olyan mély",
+            "setting": "Kút 6,5 km-nél, kivétel 40 l/s, közepes homok.",
+            "reads": "A süllyedés a kivett vízzel egyenes arányban nő.",
+            "why": "Az oldal kútját 20 és 40 l/s-nál ellenőrzi. Mindkétszer már semmi sem folyik a szomszédnál, különben az ő része is hozzáadódna."
+          },
+          "hill": {
+            "title": "Minden a dombról jön: 10 l/s",
+            "setting": "Kút 5 km-nél, kivétel 10 l/s, közepes homok.",
+            "reads": "Amennyit a kút a dombnál pluszban beszív, a domb teljes hosszán összeadva.",
+            "why": "A domb mögötti második kút gondolatát ellenőrzi: ami bejön, annak éppen a kivett víznek kell lennie.",
+            "step": "A forrás megadja a képzelt kutat, de a beáramlást nem számolja ki. Itt Darcy törvényéből következik a vonal utáni első méteren, a domb mentén 400 darabban összeadva."
+          },
+          "free": {
+            "title": "A csap teljesen nyitva: 22,4 l/s",
+            "setting": "Kút 5 km-nél, kivétel 22 l/s, közepes homok.",
+            "reads": "Mindkét kút magától folyik, és mindegyik elvesz valamit a másiktól.",
+            "why": "Azt ellenőrzi, mennyi jön szivattyú nélkül. Az oldal egyszerre oldja meg a két egyenletet, itt felváltva igazítjuk őket, míg semmi sem változik.",
+            "step": "Egyik olvasott forrás sem adja meg két nyitott kút hozamát. Thiem képletéből következik mindkettőre: mindegyiknél a talajig süllyed a nyomásvonal, és a süllyedések összeadódnak."
+          },
+          "neighbour": {
+            "title": "A szomszéd szárazon marad: 30,7 l/s",
+            "setting": "Kút 5 km-nél, kivétel 30,8 l/s, közepes homok.",
+            "reads": "Az a kivétel, amelynél az Ön tölcsére a szomszédnál éppen a talajig húzza a nyomásvonalat.",
+            "why": "Azt ellenőrzi, mikortól nem ad semmit a szomszéd kútja. Ott 4,66 m nyomás van tartalékban, 1,75 km-re.",
+            "step": "Thiem képletét a kivételre rendeztük. Annak a távolságnak a helyén, ahol már semmi sem süllyed, a domb mögötti képzelt kút távolsága áll."
+          },
+          "years": {
+            "title": "A víz útja: 198 év",
+            "setting": "Kút 5 km-nél, kivétel 10 l/s, közepes homok.",
+            "reads": "A távolság osztva a homok réseiben mért sebességgel.",
+            "why": "Azt ellenőrzi, milyen idős a víz 5 km-nél, ha senki sem szivattyúz. Ha elfelejtjük, hogy csak a réseken folyik át, négyszer ennyi jön ki.",
+            "step": "A forrás megadja a résekben lévő sebességet: a felületegységre jutó áramlás osztva a rések arányával. Itt ez az áramlás az áteresztőképesség szorozva az eséssel, az idő pedig a távolság osztva a sebességgel."
+          }
+        }
+      },
+      "symbols": {
+        "wellwater_i": "a nyomásvonal esése, méter méterenként",
+        "wellwater_x": "távolság a dombtól",
+        "wellwater_K": "a homok áteresztőképessége",
+        "wellwater_n": "a rések aránya a homokban",
+        "wellwater_t": "a dombtól megtett út ideje",
+        "wellwater_s": "a nyomásvonal süllyedése",
+        "wellwater_Q": "kivett víz",
+        "wellwater_T": "az egész réteg áteresztőképessége",
+        "wellwater_R": "távolság, ahol már semmi sem süllyed",
+        "wellwater_r": "távolság a kúttól",
+        "wellwater_Q12": "az Ön kútjából kivett és a szomszédé által adott víz",
+        "wellwater_z2": "a talaj magassága a szomszédnál",
+        "wellwater_y": "hely a domb vonala mentén",
+        "wellwater_h12": "a nyomásvonal magassága a két kútnál, nélkülük",
+        "wellwater_z12": "a talaj magassága a két kútnál",
+        "wellwater_x12": "a két kút távolsága a dombtól",
+        "wellwater_rw": "a kutak sugara",
+        "wellwater_Lambda": "mennyire hat az egyik kút a másiknál",
+        "wellwater_Q1": "az Ön kútjából kivett víz",
+        "wellwater_h2": "a nyomásvonal magassága a szomszédnál, kutak nélkül"
+      }
+    }
+  }
+}

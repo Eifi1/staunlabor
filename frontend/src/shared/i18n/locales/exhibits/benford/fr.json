@@ -1,0 +1,202 @@
+{
+  "experiments": {
+    "benford": {
+      "view_digits": "Les nombres de la liste comme des points sur une règle logarithmique de 1 à 10, et dessous la part de chaque chiffre en barre à côté de la loi",
+      "at": {
+        "table": "Un écran affiche de longues listes : les populations des 237 pays du monde, les 355 constantes de la physique, les puissances de deux, les numéros des maisons d’une rue.",
+        "count": "Comptez par quel chiffre commencent les nombres. On s’attendrait à ce que chacun des neuf chiffres vienne en tête aussi souvent. Pourtant, près d’un nombre sur trois commence par 1, et à peine un sur vingt par 9.",
+        "history": "L’astronome Simon Newcomb l’a remarqué en 1881 aux premières pages usées de ses tables de logarithmes. En 1938, le physicien Frank Benford a compté 20 229 nombres tirés de vingt sources."
+      },
+      "play": {
+        "title": "Compter les premiers chiffres",
+        "hint": "Choisissez une liste. En haut, chaque nombre est un point sur une règle de 1 à 10 ; en bas, la part de chaque chiffre à côté de la loi. Convertissez les nombres dans une autre unité, ou comptez le deuxième chiffre.",
+        "list": "Liste",
+        "lists": {
+          "countries": "Population de 237 pays (ONU, 2023)",
+          "constants": "355 constantes de la nature (CODATA 2022)",
+          "benford": "Les 20 tables de Benford (1938)",
+          "powers": "Puissances de deux 1, 2, 4, 8 …",
+          "houses": "Numéros des maisons d’une rue",
+          "stick": "Un bâton, cassé encore et encore"
+        },
+        "group": "Table de Benford",
+        "place": "Chiffre compté",
+        "first": "Premier",
+        "second": "Deuxième",
+        "powers": "Puissances de deux",
+        "powers_hint": "On compte de 2⁰ à 2ⁿ⁻¹. Des 96 premières, 29 commencent par 1.",
+        "houses": "Maisons dans la rue",
+        "houses_hint": "Les numéros de 1 à N. Avec 999 maisons, un numéro sur neuf commence par 1 ; avec 1999, plus d’un sur deux.",
+        "breaks": "Cassures par bâton",
+        "breaks_hint": "Mille bâtons d’un mètre, chacun cassé autant de fois en un point au hasard ; on garde chaque fois un morceau.",
+        "factor": "Tous les nombres fois",
+        "factor_hint": "Comme dans une autre unité : de mètres en pieds, c’est fois 3,28084. Après un facteur 10, les chiffres se répètent.",
+        "new_sticks": "Casser de nouveaux bâtons",
+        "caption": "En haut, chaque nombre comme un point sur une règle logarithmique de 1 à 10 : la bande d’un chiffre est aussi large que sa part selon la loi. En bas, la part de chaque premier chiffre (barres) et la loi (traits).",
+        "caption_second": "En haut, chaque nombre comme un point sur la règle logarithmique, les dixièmes de chaque premier chiffre en graduations. En bas, la part de chaque deuxième chiffre (barres) et la loi (traits).",
+        "caption_exact": "En tirets, les parts exactes pour un bâton cassé autant de fois.",
+        "shares_only": "Benford n’a donné que des parts, pas les nombres eux-mêmes.",
+        "verdict": {
+          "mean": "La moyenne de Benford sur ses 20 tables : une moyenne de parts, aucun test possible.",
+          "fits": "Compatible avec la loi : {{numbers}} nombres, χ² = {{chi2}} reste sous le seuil de {{limit}}. Des nombres qui suivent la loi s’en écartent autant dans {{chance}} % des cas.",
+          "strays": "Pas compatible : {{numbers}} nombres, χ² = {{chi2}} dépasse le seuil de {{limit}}. Des nombres qui suivent la loi s’en écartent autant dans seulement {{chance}} % des cas.",
+          "far": "Loin de la loi : {{numbers}} nombres, χ² = {{chi2}} dépasse de loin le seuil de {{limit}}. Des nombres qui suivent la loi s’en écartent autant dans moins d’un cas sur mille."
+        },
+        "figures": {
+          "numbers": "Nombres comptés",
+          "share": "Part des {{digit}} (loi {{law}} %)",
+          "exact": "Exact, cassé {{breaks}}× : part des {{digit}}",
+          "chi2": "χ²",
+          "limit": "Seuil à 5 %",
+          "p": "Probabilité de s’écarter autant"
+        }
+      },
+      "groups": {
+        "A": "A · Surfaces de rivières (335)",
+        "B": "B · Populations, États-Unis (3259)",
+        "C": "C · Constantes physiques (104)",
+        "D": "D · Articles de journal (100)",
+        "E": "E · Chaleurs massiques (1389)",
+        "F": "F · Perte de pression dans un courant d’air (703)",
+        "G": "G · Perte de puissance dans un courant d’air (690)",
+        "H": "H · Masses moléculaires (1800)",
+        "I": "I · Débits de rivières (159)",
+        "J": "J · Masses atomiques (91)",
+        "K": "K · n⁻¹, √n … (5000)",
+        "L": "L · Données de conception de générateurs (560)",
+        "M": "M · Reader’s Digest (308)",
+        "N": "N · Données de coût, béton (741)",
+        "O": "O · Tensions de rayons X (707)",
+        "P": "P · American League 1936 (1458)",
+        "Q": "Q · Rayonnement du corps noir (1165)",
+        "R": "R · Adresses postales (342)",
+        "S": "S · n¹, n² … n! (900)",
+        "T": "T · Taux de mortalité (418)",
+        "mean": "Moyenne des 20 tables"
+      },
+      "model": {
+        "intro": "Tout nombre s’écrit s · 10ⁿ avec s entre 1 et 10 : ses chiffres sont dans s, la puissance de dix dit seulement où va la virgule. Sur une règle logarithmique, le tronçon de 1 à 2 occupe déjà 30,1 % de la décade, celui de 9 à 10 seulement 4,6 %. Newcomb écrivait en 1881 : toutes les mantisses des logarithmes sont également probables.",
+        "first": "La part du premier chiffre d est la largeur de sa bande sur la règle logarithmique : 30,1 % de 1, 17,6 % de 2, jusqu’à 4,6 % de 9, 6,6 fois moins que de 1. Newcomb a donné exactement cette table à quatre décimales en 1881, Benford la même formule en 1938.",
+        "ruler": "Un nombre commence par d quand son logarithme sans sa partie entière est entre log₁₀ d et log₁₀(d + 1). La page lit pourtant les chiffres comme une personne, dans le nombre écrit, à 15 chiffres : 9,999999999999998 y est écrit 10,0000000000000 et commence par 1, bien que son logarithme soit inférieur à 1.",
+        "second_intro": "Le deuxième chiffre suit lui aussi la règle : la bande de chaque premier chiffre se partage en dix morceaux qui rétrécissent vers la droite.",
+        "second": "La part du deuxième chiffre b est la somme de ses morceaux sous les neuf premiers chiffres : 12,0 % de 0, 8,5 % de 9. Il est réparti bien plus également que le premier ; Newcomb l’a donné aussi.",
+        "unit_intro": "Pourquoi justement cette règle ? Une longueur en mètres ou en pieds, un prix en francs ou en euros : une loi des premiers chiffres valable dans toute unité ne doit pas changer quand on multiplie tous les nombres par le même facteur c.",
+        "unit": "Multiplier par c décale chaque logarithme de log₁₀ c. Seule une répartition également dense tout le long de la règle reste la même à chaque décalage. Hill (1995) l’énonce comme un théorème : une loi des chiffres ne dépend pas de l’unité si et seulement si elle est la loi logarithmique.",
+        "houses": "Les numéros de maison, eux, n’ont pas d’unité, et leur part de 1 oscille avec la longueur de la rue : avec 999 maisons, un numéro sur neuf commence par 1 ; avec 1999, il y en a 1111, 55,6 %, presque 5/9. Hill cite précisément cette oscillation entre 1/9 et 5/9.",
+        "stick_intro": "D’où viennent des listes réparties également sur de nombreuses puissances de dix ? Des produits : un bâton d’un mètre est cassé en un point au hasard et on en garde un morceau, qu’on casse à nouveau, et ainsi de suite. Sa longueur est le produit des parts gardées, son logarithme une somme qui s’étale davantage à chaque cassure.",
+        "stick": "Cassée une fois, la longueur est uniforme, et chaque chiffre vient en tête dans 1/9 des cas. Le logarithme de k parts suit une loi gamma : cassés deux fois, 24,1 % des bâtons commencent par 1, trois fois 30,07 %, dix fois 30,10 %, comme le veut la loi.",
+        "test_intro": "Qu’une liste suive la loi, c’est un test qui le dit, car même des nombres qui la suivent exactement s’en écartent par hasard dans une liste finie.",
+        "test": "Le χ² de Pearson additionne les écarts des parts, pondérés par le nombre N de nombres. Avec huit degrés de liberté pour le premier chiffre, le seuil est 15,51 : au-delà, on n’arrive par hasard que dans 5 % des cas. Les 237 pays restent en dessous avec 10,33, les 3259 populations de Benford sont loin au-dessus avec 118,6, bien que 33,9 % de 1 paraissent proches de la loi : plus il y a de nombres, plus le test est fin.",
+        "fraud": "Ceux qui contrôlent des comptabilités ou des résultats d’élections s’en servent pour repérer des listes suspectes. Mais un écart n’est pas une preuve : une liste honnête échoue aussi dans 5 % des cas, comme les deuxièmes chiffres des pays avec 18,05 au-dessus de 16,92. Et bien des listes ne suivent pas la loi d’emblée, comme les numéros de maison ou les prix fixés par des personnes."
+      },
+      "computed": {
+        "system": "La page recompte chaque liste dès que vous changez quelque chose : chaque nombre est multiplié par le facteur, écrit à 15 chiffres et son premier ou deuxième chiffre est compté. Pour le bâton, elle calcule en plus les parts exactes, pour le test la probabilité du χ².",
+        "exact": "Les parts exactes du bâton cassé (dérivé) : −ln L suit une loi gamma, et les bandes d’un chiffre se répètent à chaque décade. La page additionne les probabilités G sur les décades jusqu’à ce qu’il reste moins de 10⁻¹⁸.",
+        "chance": "La probabilité du χ² est la fonction gamma incomplète supérieure régularisée : en série sous h + 1, en fraction continue au-dessus, avec Γ exacte, puisque h est entier ou demi-entier. La page cherche le seuil à 5 % par dichotomie : 15,51 pour le premier chiffre, 16,92 pour le deuxième.",
+        "draw": "Les bâtons sont cassés par Mulberry32, un générateur de nombres aléatoires sur des entiers de 32 bits qui donne dans le navigateur les mêmes bits qu’en Python. Chaque bâton a 50 nombres aléatoires à lui : une cassure de plus ne fait donc que raccourcir chaque bâton.",
+        "left_out": "Non calculé : les listes avec un plancher ou un plafond, qui brisent la loi ; les arrondis ; les tests faits pour les petites listes, comme celui de Kolmogorov et Smirnov. La table de Benford est telle qu’il l’a imprimée : la moyenne de ses lignes donne 12,3 % de 3 et 4,8 % de 9, là où il a imprimé 12,4 et 4,7."
+      },
+      "sweet": {
+        "trick": "La loi ne mesure pas les nombres, mais leurs logarithmes. Là où des nombres se répartissent également sur de nombreuses puissances de dix, 30,1 % tombent dans la large bande du un. Et seule cette répartition survit à un changement d’unité : il décale tout le long de la règle, et une répartition égale reste égale.",
+        "numbers": "Convertissez la liste dans une autre unité : les populations restent entre 22,8 et 37,1 % de 1 quel que soit le facteur, autant que 237 nombres s’écartent par hasard. Un bâton cassé une fois saute de 11,1 % en mètres à 55,6 % en demi-mètres ; plus il est cassé, plus la courbe se calme."
+      },
+      "trick": {
+        "law": "Loi",
+        "countries": "Pays",
+        "stick": "Bâton, cassé {{breaks}}×",
+        "axis_ones": "Part des 1 (%)",
+        "axis_factor": "Facteur (tous les nombres fois)",
+        "caption": "La part des 1 quand tous les nombres sont multipliés par un facteur de 1 à 10 : plate pour la loi seule."
+      },
+      "symbols": {
+        "P": "part des nombres de premier chiffre d",
+        "d": "premier chiffre, de 1 à 9",
+        "x": "un nombre de la liste",
+        "s": "sa significande : les chiffres, la virgule après le premier",
+        "n": "nombre entier, la puissance de dix",
+        "D1": "premier chiffre de x",
+        "P2": "part des nombres de deuxième chiffre b",
+        "a": "premier chiffre, de 1 à 9",
+        "b": "deuxième chiffre, de 0 à 9",
+        "c": "facteur par lequel tous les nombres sont multipliés : une autre unité",
+        "t": "position sur la règle, de 1 à 10",
+        "fN": "part des numéros de 1 à N qui commencent par 1",
+        "N": "maisons dans la rue",
+        "k_houses": "nombre entier",
+        "L": "longueur du bâton après k cassures",
+        "U": "part gardée à la j-ième cassure, uniforme entre 0 et 1",
+        "k": "nombre de cassures",
+        "y": "seuil pour −ln L_k",
+        "chi2": "statistique de test de Pearson",
+        "N_numbers": "nombre de nombres comptés",
+        "phat": "part comptée du chiffre d",
+        "p": "probabilité que des nombres qui suivent la loi s’en écartent au moins autant",
+        "f": "degrés de liberté : nombre de chiffres moins un",
+        "G": "probabilité que −ln L dépasse y",
+        "gamma": "décalage dû au facteur : log₁₀ c sans sa partie entière",
+        "j": "numéro de la décade",
+        "Q": "fonction gamma incomplète supérieure régularisée",
+        "h": "moitié des degrés de liberté",
+        "z": "moitié du χ²",
+        "Gamma": "fonction gamma",
+        "Lr": "longueur du bâton r",
+        "u": "nombre aléatoire i de Mulberry32",
+        "r": "numéro du bâton, de 0 à 999"
+      }
+    },
+    "checks": {
+      "cases": {
+        "benford": {
+          "nine": {
+            "title": "Un neuf en tête : 4,58 %",
+            "setting": "La liste des pays, premier chiffre.",
+            "reads": "Newcomb : toutes les mantisses des logarithmes sont également probables ; sa table donne 0,0458 pour un 9 en tête. Benford : 0,047 observé, à comparer avec log 10/9 = 0,046 ; F_a = log((a + 1)/a).",
+            "why": "Vérifie la loi de la page à l’endroit le plus étroit de la règle : la bande de 9 à 10, calculée avec des logarithmes naturels, 0,045757."
+          },
+          "second": {
+            "title": "Le zéro en deuxième chiffre : 11,97 %",
+            "setting": "La liste des pays, deuxième chiffre.",
+            "reads": "Newcomb donne 0,1197 pour un 0 en deuxième position. Hill, équation (2) : Prob(deuxième chiffre significatif = d) = Σ_{k=1}^{9} log₁₀(1 + (10k + d)⁻¹).",
+            "why": "Vérifie la loi du deuxième chiffre : les neuf morceaux de a,0 à a,1 sur la règle, calculés un par un et additionnés, 0,119679."
+          },
+          "powers": {
+            "title": "96 puissances de deux : 29 avec un 1",
+            "setting": "Les puissances de deux de 2⁰ à 2⁹⁵.",
+            "reads": "Wikipédia : les 96 premiers chiffres de tête de 2ⁿ (1, 2, 4, 8, 1, 3, 6, 1, …) suivent la loi de plus près que des suites aléatoires ; 29 d’entre eux sont un 1, 30,2 %.",
+            "why": "Vérifie comment la page lit les chiffres : compté à la main en nombres entiers, 29 ; une puissance mal lue donnerait 28 ou 30."
+          },
+          "houses": {
+            "title": "Numéros de 1 à 1999 : presque 5/9",
+            "setting": "Une rue de 1999 maisons.",
+            "reads": "Hill : la part des entiers de premier chiffre 1 n’a pas de limite ; elle oscille sans cesse entre 1/9 et 5/9.",
+            "why": "Vérifie le comptage de la page à un bout de l’oscillation : 1 + 10 + 100 + 1000 = 1111 numéros sur 1999 commencent par 1, 0,04 % au-dessus de 5/9 ; un millième est admis."
+          },
+          "two_breaks": {
+            "title": "Cassé deux fois : 24,13 % de 1",
+            "setting": "Mille bâtons, chacun cassé deux fois.",
+            "reads": "Wikipédia : le produit de deux nombres uniformes sur [0, 1] a la fonction de répartition F(z) = z − z log z ; le produit de n d’entre eux suit une loi gamma en −log z.",
+            "why": "Vérifie les parts exactes du bâton, que la page calcule par la loi gamma, contre la fonction de répartition du produit : 0,241348.",
+            "step": "Aucune source ne compte les premiers chiffres du produit. Le pas : la longueur commence par 1 quand elle est entre 10⁻ⁿ et 2 · 10⁻ⁿ mètre, soit F(2 · 10⁻ⁿ) − F(10⁻ⁿ), sommé sur tous les n."
+          },
+          "limit": {
+            "title": "Le seuil du test : 15,51",
+            "setting": "La liste des pays, premier chiffre : huit degrés de liberté.",
+            "reads": "Wikipédia, la table des valeurs du χ² d’après Fisher et Yates : 15,51 à 8 degrés de liberté pour p = 0,05.",
+            "why": "Vérifie le seuil avec lequel la page juge : la dichotomie sur sa probabilité du χ² donne 15,5073 ; la table a deux décimales, un demi-centième est admis."
+          }
+        }
+      },
+      "symbols": {
+        "benford_P": "part des nombres de premier chiffre d",
+        "benford_P2": "part des nombres de deuxième chiffre b",
+        "benford_a": "premier chiffre, de 1 à 9",
+        "benford_D1": "premier chiffre du nombre x",
+        "benford_n": "exposant de la puissance de deux",
+        "benford_fN": "part des numéros de 1 à N qui commencent par 1",
+        "benford_F": "probabilité que le bâton cassé deux fois mesure au plus z",
+        "benford_z": "longueur du bâton",
+        "benford_chi8": "χ² à huit degrés de liberté"
+      }
+    }
+  }
+}

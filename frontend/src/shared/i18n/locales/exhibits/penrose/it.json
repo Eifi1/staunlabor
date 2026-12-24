@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "penrose": {
+      "at": {
+        "pieces": "Davanti a voi ci sono tessere di due forme: l’aquilone, un quadrilatero con gli angoli di 72°, 72°, 72° e 144°, e la freccia, con 36°, 72°, 36° e 216°. Entrambe hanno le stesse due lunghezze dei lati; quella lunga è 1,618 volte quella corta.",
+        "lay": "Con esse si può posare un pavimento che continua senza vuoti all’infinito, ma mai in modo che uno spostamento lo faccia coincidere con sé stesso. Qui il pezzo non cresce a mano: ogni tessera viene tagliata in aquiloni e frecce più piccoli, ancora e ancora.",
+        "count": "Dopo ogni taglio, contate gli aquiloni e le frecce."
+      },
+      "view_patch": "Il pezzo di pavimento di aquiloni e frecce, visto dall’alto",
+      "play": {
+        "title": "Tagliare e contare",
+        "hint": "Cominciate con il sole o la stella e tagliate passo dopo passo. Ogni taglio rende ogni tessera 1,618 volte più piccola; il contorno resta.",
+        "start": "Inizio",
+        "starts": {
+          "sun": "Sole (5 aquiloni)",
+          "star": "Stella (5 frecce)"
+        },
+        "cut": "Tagliare",
+        "join": "Ricomporre",
+        "steps": "Tagli",
+        "steps_hint": "La pagina comincia con il sole tagliato tre volte. Fino a sette tagli: allora sono 9870 mezze tessere.",
+        "marks": "Sulle tessere",
+        "marks_of": {
+          "none": "Niente",
+          "arcs": "Archi",
+          "halves": "Metà"
+        },
+        "figure": "Segnare i vertici",
+        "figures": {
+          "none": "Nessuno",
+          "sun": "Sole",
+          "star": "Stella",
+          "ace": "Asso",
+          "deuce": "Due",
+          "jack": "Fante",
+          "queen": "Regina",
+          "king": "Re"
+        },
+        "zoom": "Ingrandimento",
+        "zoom_hint": "Ingrandisce il centro. Dopo sette tagli ogni tessera è 1/29 della sua grandezza iniziale.",
+        "caption_none": "Sul bordo ci sono mezze tessere; contano per metà.",
+        "caption_arcs": "Gli archi di Penrose: due su ogni tessera, e devono proseguire attraverso ogni spigolo. Così impongono le regole di posa; i tagli le rispettano da soli.",
+        "caption_halves": "Tratteggiati, gli assi: ogni tessera è fatta di due triangoli, e la pagina taglia triangoli, non tessere.",
+        "kites": "Aquiloni",
+        "darts": "Frecce",
+        "ratio": "Aquiloni per freccia",
+        "rim": "Metà sul bordo",
+        "side": "Lato, rispetto all’inizio",
+        "share": "Superficie degli aquiloni",
+        "vertices": "Vertici interni",
+        "ringed": "Di cui {{name}}",
+        "status": {
+          "sun": "Il sole: cinque aquiloni con le punte al centro, ancora nessuna freccia.",
+          "star": "La stella: cinque frecce con le punte al centro, ancora nessun aquilone.",
+          "cut": "Tagli: {{steps}}. {{kites}} aquiloni e {{darts}} frecce, {{ratio}} aquiloni per freccia (φ = {{phi}})."
+        }
+      },
+      "trick": {
+        "sun": "Dal sole",
+        "star": "Dalla stella",
+        "axis_ratio": "Aquiloni per freccia",
+        "axis_cuts": "Tagli",
+        "caption": "Aquiloni per freccia dopo ogni taglio: dal sole dall’alto, dalla stella dal basso, entrambi verso φ = 1,618."
+      },
+      "model": {
+        "intro": "Entrambe le tessere sono fatte di due triangoli, che portano il nome di Raphael Robinson: l’aquilone di due acuti (36°, 72°, 72°) accostati lungo il suo asse, la freccia di due ottusi (36°, 36°, 108°). In entrambe, lati lunghi e corti stanno nel rapporto della sezione aurea.",
+        "golden": "La sezione aurea: il numero il cui quadrato supera di uno il numero stesso.",
+        "tiles": "L’aquilone ha gli angoli di 72°, 72°, 72° e 144°, la freccia di 36°, 72°, 36° e 216°. Con il lato lungo L, l’aquilone ha l’area 0,5878·L², la freccia 0,3633·L².",
+        "areas": "L’area dell’aquilone è φ volte quella della freccia.",
+        "cut": "Un taglio divide ogni triangolo in triangoli più piccoli, ciascuno 1/φ della grandezza: un mezzo aquilone in due mezzi aquiloni e una mezza freccia, una mezza freccia in un mezzo aquilone e una mezza freccia. I due mezzi aquiloni nati da un mezzo aquilone formano insieme un aquilone intero.",
+        "substitution": "I mezzi aquiloni e le mezze frecce dopo il taglio successivo, a partire da quelli di prima.",
+        "fibonacci": "Dopo n tagli: la potenza n-esima della matrice, tutti numeri di Fibonacci. Il sole comincia con dieci mezzi aquiloni, la stella con dieci mezze frecce.",
+        "limit": "A ogni taglio entrambi i numeri crescono di circa φ² volte, 2,618 volte, e il loro rapporto si avvicina sempre più a φ.",
+        "eigen": "Il vettore (φ, 1) la matrice lo allunga soltanto, di φ². Perciò il rapporto tra mezzi aquiloni e mezze frecce tende a φ, che si cominci dal sole o dalla stella.",
+        "vertices": "Dove le tessere si incontrano, i loro angoli fanno 360°. All’interno ci sono solo sette modi per farlo, ciascuno con un soprannome: sole (5 aquiloni), stella (5 frecce), asso (2 aquiloni, 1 freccia), due (2 e 2), fante (3 e 2), regina (4 e 1) e re (2 e 3). Nell’incavo di ogni freccia entrano esattamente due aquiloni: formano un asso. Dopo cinque tagli del sole, 681 vertici si trovano all’interno, tutti di questi sette tipi. Al centro sole e stella si alternano: dopo un taglio lì c’è una stella, dopo due di nuovo un sole."
+      },
+      "computed": {
+        "system": "La pagina non ha bisogno di un ciclo temporale: taglia triangoli, fino a sette volte, nel vostro browser con gli stessi passi del motore di calcolo della pagina. Un mezzo aquilone è dato dalla sua testa A, dal suo vertice laterale B e dalla sua coda C, una mezza freccia dal suo incavo P, dalla sua punta Q e dalla sua ala R.",
+        "cut": "I nuovi vertici: p e w dividono i lati di un mezzo aquilone, s il lato lungo di una mezza freccia. Ne nascono la mezza freccia (p, A, w) e i mezzi aquiloni (B, w, p) e (B, w, C); dalla mezza freccia il mezzo aquilone (Q, P, s) e la mezza freccia (s, R, P).",
+        "exact": "Ogni vertice è una somma di multipli interi delle dieci direzioni del sole, distanti 36°. Poiché anche 1/φ si può scrivere così, la pagina calcola solo con numeri interi e ritrova esattamente lo stesso vertice; solo per disegnare diventa x e y.",
+        "vertices": "Per ogni vertice la pagina somma gli angoli dei triangoli che vi si trovano, a passi di 36°. Se fanno 360°, il vertice è interno, e il numero di aquiloni e frecce che vi si trovano ne fissa il tipo. Sul bordo fanno meno.",
+        "eigen": "I numeri obbediscono a una ricorsione lineare: ogni taglio moltiplica il vettore delle mezze tessere per la stessa matrice. Il suo autovalore maggiore, φ², fissa la crescita, il suo autovettore (φ, 1) il rapporto; il minore, 1/φ², fa restringere la distanza da esso.",
+        "left_out": "Tralasciato: un pavimento posato a mano, con i suoi vicoli ciechi (posato solo secondo le regole, un pezzo può bloccarsi; i tagli posano bene ogni tessera); i rombi, la terza forma di Penrose, e le griglie di De Bruijn di cinque famiglie di rette parallele, un’altra via verso le stesse tassellature; e ogni tassellatura che non parta dal sole o dalla stella."
+      },
+      "sweet": {
+        "trick": "Ogni mezzo aquilone diventa due mezzi aquiloni e una mezza freccia, ogni mezza freccia un mezzo aquilone e una mezza freccia. Così k mezzi aquiloni e d mezze frecce diventano 2k + d e k + d. Dal sole sono 10, 20, 50, 130, 340, 890 mezzi aquiloni, ogni numero un numero di Fibonacci per dieci.",
+        "numbers": "Il rapporto tra due numeri di Fibonacci consecutivi tende alla sezione aurea. Dopo cinque tagli del sole ci sono 445 aquiloni e 275 frecce, 1,6182 aquiloni per freccia, solo lo 0,009 % sopra φ; ogni taglio in più riduce la distanza di 6,85 volte. Dalla stella il rapporto si avvicina dal basso: 1,6176 dopo cinque tagli.",
+        "never": "Per questo il disegno non si ripete mai: un pavimento che uno spostamento fa coincidere con sé stesso è fatto di celle identiche, e il rapporto tra le sue tessere è quello di una cella, una frazione di numeri interi. φ non è una tale frazione."
+      },
+      "symbols": {
+        "phi": "sezione aurea, 1,618…",
+        "AK": "area di un aquilone",
+        "AD": "area di una freccia",
+        "L": "lato lungo delle tessere (in qualsiasi unità di lunghezza)",
+        "kn": "mezzi aquiloni dopo n tagli",
+        "dn": "mezze frecce dopo n tagli",
+        "n": "numero di tagli",
+        "M": "matrice di sostituzione: la colonna 1 è ciò che diventa un mezzo aquilone, la colonna 2 una mezza freccia",
+        "F": "numeri di Fibonacci: 1, 1, 2, 3, 5, 8, …",
+        "phi2": "crescita per taglio, l’autovalore maggiore di M",
+        "ratio": "mezzi aquiloni per mezza freccia",
+        "ABC": "mezzo aquilone: testa, vertice laterale, coda",
+        "PQR": "mezza freccia: incavo, punta, ala",
+        "pws": "i nuovi vertici",
+        "z": "un vertice come numero complesso, il centro in zero, il primo lato lungo 1",
+        "abcd": "numeri interi",
+        "zeta": "il passo di 36°, di modulo 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "penrose": {
+          "sun_five": {
+            "title": "Sole, tagliato cinque volte: 89/55",
+            "setting": "Il sole, tagliato cinque volte.",
+            "reads": "Wikipedia: il numero di aquiloni e frecce dopo l’n-esima iterazione è fissato dalla potenza n-esima della matrice di sostituzione, con i numeri di Fibonacci F_(2n+1), F_(2n) e F_(2n−1); il rapporto tra aquiloni e frecce si avvicina quindi alla sezione aurea. Un aquilone si scompone in due aquiloni e due mezze frecce, una freccia in un aquilone e due mezze frecce. Il sole è uno dei due vertici attorno ai quali una tassellatura può avere simmetria di ordine cinque.",
+            "why": "Verifica il conteggio della pagina: i suoi tagli, calcolati triangolo per triangolo, danno 890 mezzi aquiloni e 550 mezze frecce. A mano: il sole sono dieci mezzi aquiloni, M⁵ ne fa 10·F₁₁ = 890 e 10·F₁₀ = 550; 890/550 = 89/55 = 1,6181818. Una mezza tessera in più o in meno lo sposterebbe di 2·10⁻³."
+          },
+          "star_five": {
+            "title": "Stella, tagliata cinque volte: 55/34",
+            "setting": "La stella, tagliata cinque volte.",
+            "reads": "Wikipedia: il numero di aquiloni e frecce dopo l’n-esima iterazione è fissato dalla potenza n-esima della matrice di sostituzione, con numeri di Fibonacci. La stella è l’altro vertice attorno al quale una tassellatura può avere simmetria di ordine cinque.",
+            "why": "Verifica lo stesso dalla stella, che comincia con dieci mezze frecce: M⁵ ne fa 10·F₁₀ = 550 mezzi aquiloni e 10·F₉ = 340 mezze frecce, 55/34 = 1,6176471, questa volta sotto φ. Una mezza freccia in più o in meno lo sposterebbe di 3·10⁻³."
+          },
+          "golden": {
+            "title": "Tagliato sette volte, attraverso i rombi di De Bruijn: φ",
+            "setting": "Il sole, tagliato sette volte.",
+            "reads": "De Bruijn: da una tassellatura di rombi nasce una tassellatura di aquiloni e frecce; il rombo spesso diventa una freccia e due mezzi aquiloni, quello sottile due mezzi aquiloni. Austin: per ogni rombo sottile ci sono τ ≈ 1,618 rombi spessi, la sezione aurea. Wikipedia: in ogni tassellatura abbastanza grande il rapporto tra aquiloni e frecce si avvicina alla sezione aurea.",
+            "why": "Verifica il rapporto nel pezzo più grande della pagina, 6100 mezzi aquiloni su 3770 mezze frecce, 1,6180371, contro φ = 1,6180340. Sta 3,1·10⁻⁶ sopra, 1,9·10⁻⁶ di φ, come dice la formula di Binet per F₁₅/F₁₄; è ammesso 10⁻⁵. Una mezza tessera in più o in meno lo sposterebbe di 2·10⁻⁴.",
+            "step": "Nessuna delle fonti calcola gli aquiloni per freccia a partire dai rombi. Il passo: ogni rombo spesso dà una freccia e un aquilone (due metà), ogni sottile un aquilone. Con τ spessi per ogni sottile ci sono τ + 1 aquiloni per τ frecce, cioè 1 + 1/τ = τ aquiloni per freccia, perché τ² = τ + 1."
+          },
+          "area": {
+            "title": "Aquilone su freccia: φ",
+            "setting": "Il sole, come comincia.",
+            "reads": "Wikipedia: lati lunghi e corti stanno nel rapporto φ = (1 + √5)/2; l’area del triangolo di Robinson più grande sta a quella del più piccolo come φ : 1, e quindi anche quella dell’aquilone a quella della freccia. L’aquilone ha gli angoli di 72°, 72°, 72° e 144°, la freccia di 36°, 72°, 36° e 216°.",
+            "why": "Verifica i vertici della pagina: le aree, calcolate come somme di triangoli a partire dai vertici esatti, sono 0,5878 e 0,3633 con il lato lungo 1, il loro rapporto 1,6180340, φ a meno di 10⁻¹⁴."
+          },
+          "seven": {
+            "title": "Sette tipi di vertice",
+            "setting": "Il sole, tagliato cinque volte.",
+            "reads": "Wikipedia, secondo Gardner: ci sono solo sette modi in cui le tessere possono incontrarsi in un vertice; stella e sole hanno simmetria di ordine cinque, gli altri un asse di simmetria.",
+            "why": "Verifica i tagli contro le regole di posa: la pagina distingue i 681 vertici interni solo per gli angoli che vi si incontrano, senza conoscere i nomi dei tipi, e trova esattamente sette tipi. Un taglio sbagliato ne porterebbe un ottavo."
+          },
+          "ace": {
+            "title": "Due aquiloni in ogni incavo",
+            "setting": "Il sole, tagliato cinque volte.",
+            "reads": "Wikipedia, secondo Gardner: le regole spesso impongono quale tessera va dove; così il vertice concavo di ogni freccia è necessariamente occupato da due aquiloni. Conway chiamò questa figura un asso.",
+            "why": "Verifica le regole dove impongono una tessera: dopo cinque tagli 265 incavi si trovano all’interno, e in tutti i 265 ci sono esattamente due aquiloni e nient’altro. Un incavo con la coda di un aquilone sarebbe il rombo proibito e renderebbe la quota 264/265, 4·10⁻³ di scarto."
+          }
+        }
+      },
+      "symbols": {
+        "penrose_kn": "mezzi aquiloni dopo n tagli",
+        "penrose_dn": "mezze frecce dopo n tagli",
+        "penrose_F": "numeri di Fibonacci: 1, 1, 2, 3, 5, …",
+        "penrose_k": "aquiloni",
+        "penrose_d": "frecce",
+        "penrose_thick": "rombi spessi",
+        "penrose_thin": "rombi sottili",
+        "penrose_tau": "sezione aurea (τ in Austin)",
+        "penrose_AK": "area di un aquilone",
+        "penrose_AD": "area di una freccia",
+        "penrose_phi": "sezione aurea, 1,618…",
+        "penrose_alpha": "angoli delle tessere in un vertice",
+        "penrose_ways": "tipi di vertice all’interno",
+        "penrose_notches": "incavi delle frecce all’interno",
+        "penrose_filled": "di cui con due aquiloni e nient’altro"
+      }
+    }
+  }
+}

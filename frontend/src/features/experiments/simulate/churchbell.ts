@@ -1,7 +1,7 @@
 /**
  * The church bell's partials and its strike note, ported from
  * `backend/staunlabor/domain/experiments/bell_partials.py` and held to it by
- * `engine-cases.json` (`simulate.test.ts`). The engine's docstring says what is
+ * `simulate/cases` (`simulate.test.ts`). The engine's docstring says what is
  * modelled, from which measurements, and what is left out.
  */
 

@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "reaction": {
+      "at": {
+        "dish": "In einem Becherglas wird eine klare Flüssigkeit mit einem gelösten Farbstoff gerührt. Sie ist rot. Plötzlich wird sie blau, dann langsam wieder rot – und ein paar Minuten später wieder blau, von selbst, immer wieder, lange Zeit.",
+        "layer": "Als dünne Schicht in eine flache Schale gegossen, tut dieselbe Flüssigkeit mehr: Von einzelnen Stellen laufen blaue Ringe aus und verschwinden, wo zwei sich treffen. Wo ein Ring unterbrochen ist, rollen sich seine Enden zu Spiralen ein. Ein Klassiker der Chemievorlesung."
+      },
+      "play": {
+        "title": "Das gerührte Becherglas",
+        "hint": "Stellen Sie den Faktor f ein und beobachten Sie die Farbe und die zwei Konzentrationen darunter: Kommt das Becherglas zur Ruhe, oder wechselt es weiter?",
+        "view": "Das Becherglas von der Seite, die Flüssigkeit gefärbt nach dem Anteil des oxidierten Katalysators",
+        "caption": "Rot: der Katalysator reduziert. Blau: oxidiert.",
+        "clock": "{{min}} min",
+        "speed_60": "Eine Minute pro Sekunde",
+        "speed_240": "Vier Minuten pro Sekunde",
+        "f": "Faktor f",
+        "f_hint": "Wie viel Bromid der langsame Schritt für jedes Katalysator-Ion bildet, das er zurück reduziert: die Bremse der Reaktion.",
+        "regime_flashing": "Es wechselt weiter: rot, ein blauer Blitz, langsam wieder rot – die ruhende Mischung ist instabil.",
+        "regime_starting": "Die ruhende Mischung ist instabil, aber nur knapp: Die Schwingung wächst so langsam, dass sie in 25 Minuten nicht zweimal aufblitzt.",
+        "regime_resting_red": "Es kommt zur Ruhe und bleibt rot: Die ruhende Mischung ist stabil, der Katalysator reduziert.",
+        "regime_resting_blue": "Es kommt zur Ruhe und bleibt blau: Die ruhende Mischung ist stabil, der Katalysator oxidiert."
+      },
+      "figures": {
+        "growth": "Grösster Realteil der Eigenwerte",
+        "low": "Wechselt ab f =",
+        "high": "Wechselt bis f =",
+        "period": "Wird blau alle"
+      },
+      "chart": {
+        "x": "HBrO₂ (x)",
+        "z": "Oxidierter Katalysator (z)",
+        "amount": "Menge, skaliert",
+        "time": "Zeit",
+        "growth": "Grösster Realteil der Eigenwerte",
+        "f": "Faktor f"
+      },
+      "layer": {
+        "title": "Die dünne Schicht",
+        "hint": "Tippen Sie in die Schale, um eine Stelle zu oxidieren. Ziehen Sie quer über eine blaue Welle, um einen Teil davon zu löschen, und beobachten Sie ihre Enden.",
+        "view": "Die dünne Schicht in ihrer runden Schale, von oben",
+        "caption": "Jede Zelle gerechnet: Tippen startet eine Welle, Ziehen löscht.",
+        "fresh": "Frische Schicht"
+      },
+      "model": {
+        "intro": "Bromat oxidiert in Säure Malonsäure, und ein Katalysator – Ferroin, rot wenn reduziert, blau wenn oxidiert – trägt dabei Elektronen weiter. Field und Noyes haben den Mechanismus auf fünf Schritte verkürzt: den Oregonator. HBrO₂ vermehrt sich selbst und oxidiert den Katalysator. Der oxidierte Katalysator wird von der Malonsäure zurück reduziert, und dabei wird Bromid frei, das HBrO₂ zerstört. Die Bremse kommt spät, und die Reaktion schwingt.",
+        "equations": "Bromid ist schnell und wird auf seinen stationären Wert gesetzt (Tyson und Fife). Es bleiben zwei Gleichungen: HBrO₂ wächst von selbst und wird im Verhältnis zum oxidierten Katalysator zerstört; der Katalysator folgt dem HBrO₂ und wird zurück reduziert.",
+        "scales": "Die Massstäbe kommen aus Fields Geschwindigkeitskonstanten und Konzentrationen: ε = 0.00992, q = 0.0000762, und ein τ sind 50 s. Der Faktor f ist der Knopf.",
+        "rest": "Die Mischung hat einen Ruhezustand: z gleich x, und x die positive Wurzel einer quadratischen Gleichung.",
+        "eigen": "Ob die Mischung dort bleiben kann, entscheidet die Jacobi-Matrix im Ruhezustand: Ihre Spur T und ihre Determinante D ergeben die zwei Eigenwerte.",
+        "edges": "D ist bei jedem f positiv. Also entscheidet T: Wo es positiv ist, wächst jede kleine Abweichung, und die Mischung kann nicht ruhen – sie schwingt. Bei Fields Zahlen gilt das zwischen f = 0.505 und f = 2.397, wo ein Paar komplexer Eigenwerte die imaginäre Achse kreuzt (Hopf). Je langsamer der organische Schritt, desto breiter der Bereich, hin zu 0.5 < f < 1 + √2. Bei f = 1 sind beide Eigenwerte reell und positiv: Die Abweichung wächst sofort, die grössere mit 96 pro τ.",
+        "left": "Weggelassen: das eigene Tempo des Bromids. Bei Fields Zahlen ist es nicht viel schneller als der Katalysator, und die vollen drei Gleichungen schwingen 4 % langsamer, alle 7.74 τ statt 7.45. Ebenfalls weggelassen: die Gesamtmenge des Katalysators (z ist nicht durch sie begrenzt), die über Stunden verbrauchten Stoffe und die Luft über dem Becherglas."
+      },
+      "computed": {
+        "step": "Implizites Euler-Verfahren: Jeder Schritt nimmt die Raten an seinem Ende. Mit x₁ + q multipliziert ist das eine kubische Gleichung in x₁ mit genau einer positiven Wurzel, die das Newton-Verfahren von oben findet.",
+        "stiff": "Die Gleichungen sind steif: Auf dem unteren Ast stellt sich x bis zu 180 000-mal schneller ein, als z sich ändert. Runge-Kutta bliebe dort nur bei Schritten unter 1.5·10⁻⁵ τ stabil. Das implizite Euler-Verfahren ist bei jedem Schritt stabil und nimmt 2.5·10⁻⁴ τ; es ist nur erster Ordnung, darum ist seine Periode 1.2·10⁻⁴ zu kurz.",
+        "layer": "Die dünne Schicht: dieselbe Reaktion in jeder von 100 × 100 Zellen, 0.4 auseinander, x und z breiten sich zu den vier Nachbarn aus, beide gleich schnell. Jeder Schritt von 0.03 τ breitet zuerst aus und reagiert dann, implizit wie im Becherglas.",
+        "layer_left": "Die Schicht hat eigene Zahlen: ε = 0.05, q = 0.002 und f = 2.5, jenseits ihrer oberen Grenze, damit sie ruht, bis eine Stelle oxidiert wird. Mit Fields ε wären die Fronten noch steiler und bräuchten ein viel feineres Gitter. Weggelassen: die Tiefe der Schicht, die Luft darüber, Blasen; die Wellen sind weder in Raum noch Zeit massstäblich."
+      },
+      "sweet": {
+        "intro": "Der Trick steckt in den Eigenwerten im Ruhezustand. Wo der grössere einen positiven Realteil hat, kann die Mischung nicht ruhen: Jede winzige Abweichung wächst, bis sie die grosse Schleife läuft – ein blauer Blitz, langsames Rot, ein Blitz.",
+        "unstable": "Bei f = {{f}} ist der grössere Realteil {{re}} pro τ: Die ruhende Mischung ist instabil, und das Becherglas wird alle {{period}} Minuten blau.",
+        "slow": "Bei f = {{f}} ist der grössere Realteil nur {{re}} pro τ: instabil, aber die Schwingung wächst zu langsam, um in den gezeigten 25 Minuten zweimal aufzublitzen.",
+        "stable": "Bei f = {{f}} ist der grössere Realteil {{re}} pro τ: Jede Abweichung klingt ab, und das Becherglas ruht.",
+        "loop": "Die Schleife selbst ist Chemie: HBrO₂ vermehrt sich, schnell; der Katalysator folgt langsam (ε ist klein); und das Bromid, das es bremst, kommt erst, wenn der Katalysator zurück reduziert wird – spät."
+      },
+      "symbols": {
+        "x": "HBrO₂, skaliert",
+        "z": "der oxidierte Katalysator, skaliert",
+        "f": "der Faktor: Bromid pro zurück reduziertem Katalysator-Ion",
+        "eps": "wie viel langsamer der Katalysator ist als HBrO₂",
+        "q": "das Gewicht des eigenen Schritts des Bromids",
+        "tau": "Zeit, skaliert",
+        "t": "Zeit",
+        "ab": "Bromat und Malonsäure",
+        "XZ": "HBrO₂ und der oxidierte Katalysator",
+        "k": "die Geschwindigkeitskonstanten der fünf Schritte",
+        "rest": "der Ruhezustand",
+        "lambda": "ein Eigenwert",
+        "TD": "Spur und Determinante der Jacobi-Matrix",
+        "ab_j": "wie schnell x auf eine Änderung von x und von z antwortet",
+        "h": "der Schritt",
+        "x0": "der Zustand vor dem Schritt",
+        "x1": "der Zustand danach",
+        "R": "die Reaktionsrate von HBrO₂",
+        "laplace": "die Ausbreitung zwischen den Zellen",
+        "u": "x oder z in der Zelle i, j",
+        "delta": "der Abstand der Zellen"
+      }
+    },
+    "checks": {
+      "cases": {
+        "reaction": {
+          "rates": {
+            "title": "Die Ratengleichungen wie veröffentlicht",
+            "setting": "Faktor f = 1, wie die Seite öffnet; eine Mischung mit 0.1 mM HBrO₂ und 1 mM oxidiertem Katalysator, ein Schritt des impliziten Euler-Verfahrens von 10⁻⁹ τ.",
+            "reads": "Die Massenwirkungsraten von Field und Noyes: d[X]/dt = k₁AY − k₂XY + k₃AX − 2k₄X², mit dem Bromid Y auf seinem stationären Wert, wo d[Y]/dt = 0.",
+            "why": "Prüft die Skalierung, Fields Geschwindigkeitskonstanten und die Verkürzung auf zwei Gleichungen zugleich: 1.436·10⁻⁴ mol/(l·s) auf beiden Wegen. Die Rate des Schritts ist die an seinem Ende, 5·10⁻⁸ weiter.",
+            "step": "Die erste Quelle gibt die Ratengleichungen, die zweite und dritte die Skalierung und Fields Zahlen, die vierte den stationären Wert des Bromids in skalierter Form. Hier wird dY/dt = 0 von Hand nach Y aufgelöst, Y = ½·f·k_c·B·Z/(k₁A + k₂X), und die skalierte Rate des Rechenkerns mit X = x·k₃A/(2k₄) und t = τ/(k_c·B) zurückgerechnet."
+          },
+          "resting": {
+            "title": "Jenseits der oberen Grenze ruht die Mischung",
+            "setting": "Faktor f = 3; das Becherglas aus seinem Ruhezustand, angestossen, abgelesen am Ende der 25 Minuten, die die Seite zeigt.",
+            "reads": "In Ruhe stehen beide Gleichungen still: z = x und x(1 − x) = f·x(x − q)/(x + q), also x² + (f + q − 1)x − q(1 + f) = 0.",
+            "why": "Prüft, dass der Ruhezustand der Zeitschleife der der Gleichungen ist: x = 1.524·10⁻⁴, rot. Der Anstoss ist abgeklungen; die 4·10⁻¹³ sind Rundung.",
+            "step": "Die Quelle gibt die zwei Gleichungen; beide Raten null gesetzt, bleibt die quadratische Gleichung, mit der üblichen Formel gelöst."
+          },
+          "growth": {
+            "title": "Eine kleine Abweichung wächst mit dem Eigenwert",
+            "setting": "Faktor f = 2.3, knapp innerhalb der oberen Grenze; der Ruhezustand um 10⁻⁷ angestossen, gerechnet wie auf der Seite, abgelesen an den ersten zwei Maxima.",
+            "reads": "Nahe am Ruhezustand wächst eine Abweichung wie e^(Re λ·τ), λ = (T ± √(T² − 4D))/2 aus Spur und Determinante der Jacobi-Matrix; hier ist das Paar komplex, also Re λ = T/2.",
+            "why": "Prüft die Jacobi-Matrix an der Zeitschleife: 2.873 pro τ von Hand, 2.863 in der Schleife. Die 3.5·10⁻³ sind die eigene Dämpfung des impliziten Euler-Verfahrens für eine drehende Abweichung, h·(Im²λ − Re²λ)/2 pro τ.",
+            "step": "Die erste Quelle gibt die Gleichungen, die zweite die Eigenwerte einer 2×2-Matrix, die dritte, dass ein komplexes Paar, das null kreuzt, die Grenze ist. Die Jacobi-Matrix ist von Hand im Ruhezustand (z = x) ausgerechnet: T = a − 1 und D = −a − b, a und b wie auf der Seite."
+          },
+          "edge": {
+            "title": "Wo das Wechseln aufhört",
+            "setting": "Wie die Seite öffnet, k_c = 1/(M·s); abgelesen an der Kachel «Wechselt bis f =».",
+            "reads": "An der Grenze geht der Realteil des komplexen Paars durch null: Die Spur T verschwindet. Mit f über den Ruhezustand eliminiert wird T = 0 zu 2x³ − (1 − ε + 2q)x² + 2q(1 − q)x + (1 − ε)q² = 0.",
+            "why": "Prüft die Grenze, die die Seite nennt, auf einem zweiten Weg: Der Rechenkern halbiert T in f, diese Prüfung löst die kubische Gleichung in x und rechnet sie in f zurück. 2.3965 auf beiden Wegen.",
+            "step": "Die Quellen sagen, die Grenzen sind Hopf-Punkte, wo der Realteil eines komplexen Paars null kreuzt. Mit z = x und f = (1 − x)(x + q)/(x − q) aus dem Ruhezustand ist T = 0 die kubische Gleichung oben; ihre kleinste Wurzel über q ist die obere Grenze."
+          },
+          "limit": {
+            "title": "Die Grenze eines langsamen organischen Schritts",
+            "setting": "Nicht auf der Seite: k_c ein Millionstel von Fields, also ε gleich 10⁻⁸.",
+            "reads": "Für k_c → 0 nähert sich der Bereich der Instabilität 0.5 < f < 1 + √2.",
+            "why": "Prüft die Grenze in ihrem Grenzfall: 2.4135 gegen 1 + √2 = 2.4142. Der Grenzfall der Quelle lässt auch q gegen null gehen; Fields q von 7.6·10⁻⁵ hält die Grenze 3.1·10⁻⁴ tiefer."
+          },
+          "period": {
+            "title": "Blau alle 6.2 Minuten",
+            "setting": "Faktor f = 1, wie die Seite öffnet; die letzte Lücke zwischen zwei Blitzen in den 25 Minuten, die die Seite zeigt.",
+            "reads": "Fields zwei Gleichungen bei seinen Zahlen, gerechnet mit einem eigenen impliziten Euler-Verfahren der Prüfung bei 10⁻³ und 5·10⁻⁴ τ und auf Schritt null extrapoliert: 2·T(h/2) − T(h).",
+            "why": "Prüft die Periode, die die Seite nennt, und ihren Schritt: 6.2065 Minuten extrapoliert, 6.2057 auf der Seite. Das implizite Euler-Verfahren ist erster Ordnung und läuft beim Schritt der Seite 1.2·10⁻⁴ zu kurz.",
+            "step": "Die Quellen geben die Gleichungen, Fields Zahlen und τ = k_c·B·t, also ist ein τ 50 s. Keine Quelle gibt die Periode bei diesen Zahlen; sie ist hier gerechnet und extrapoliert."
+          }
+        }
+      },
+      "symbols": {
+        "reaction_X": "HBrO₂",
+        "reaction_Y": "Bromid",
+        "reaction_Z": "der oxidierte Katalysator",
+        "reaction_AB": "Bromat und Malonsäure",
+        "reaction_k": "die Geschwindigkeitskonstanten der Schritte",
+        "reaction_f": "der Faktor f",
+        "reaction_t": "Zeit",
+        "reaction_x": "HBrO₂, skaliert",
+        "reaction_z": "der oxidierte Katalysator, skaliert",
+        "reaction_q": "das Gewicht des eigenen Schritts des Bromids",
+        "reaction_eps": "wie viel langsamer der Katalysator ist als HBrO₂",
+        "reaction_lambda": "ein Eigenwert der Jacobi-Matrix im Ruhezustand",
+        "reaction_TD": "ihre Spur und Determinante",
+        "reaction_kc": "die Geschwindigkeitskonstante des organischen Schritts",
+        "reaction_period": "die Periode",
+        "reaction_h": "der Schritt",
+        "reaction_tau": "Zeit, skaliert"
+      }
+    }
+  }
+}

@@ -12,7 +12,7 @@ import { act, fireEvent, screen, waitFor } from "@testing-library/react";
 import { E, legends, mockExperiments, sliderText } from "@/test/experiments";
 import { renderWithProviders } from "@/test/render";
 import { BirthdayPage, BirthdayPreview } from "./birthday-page";
-import cases from "./simulate/engine-cases.json";
+import cases from "./simulate/cases/birthday.json";
 import { useTried } from "./tried";
 
 const B = E.birthday;
@@ -51,7 +51,7 @@ describe("the birthday paradox", () => {
     press(P.ten_more);
     press(P.one_more);
     expect(status()).toBe(fill(P.status.none_pair, { people: 21 }));
-    const first = cases.birthday.kinds[0].matches.find((m) => m.seed === 1939)!.match!;
+    const first = cases.kinds[0].matches.find((m) => m.seed === 1939)!.match!;
     expect([first.people, first.day, first.earlier]).toEqual([25, 296, [2]]);
     press(P.to_match);
     await waitFor(() => expect(status()).toBe(fill(P.status.match_pair, { who: 25, date: "23 October", earlier: 3 })));

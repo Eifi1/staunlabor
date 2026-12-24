@@ -10,7 +10,7 @@ scan, Huffman's from the scan English Wikipedia links, page by page as images
 reading on screen; Wikipedia, English and German, from the wikitext.
 
 There is no time loop: the page plays the browser port (``simulate/entropy.ts``),
-held to this engine by ``engine-cases.json``; what is measured here is what
+held to this engine by ``simulate/cases``; what is measured here is what
 the page shows, the engine's :func:`code_of`, :func:`text_figures` and
 :func:`blocks`. The expected values are the sources' printed ones, or their
 sums worked from the printed words, never the engine's code.

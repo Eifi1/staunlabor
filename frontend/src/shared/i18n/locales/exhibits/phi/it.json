@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "phi": {
+      "at": {
+        "look": "Davanti a Lei è buio, tranne due piccole luci. Prima lampeggia quella di sinistra, poi quella di destra e, dopo un secondo di buio, il contrario. Intanto guardi la croce, non una delle luci.",
+        "find": "Imposti di quanto la seconda luce arriva più tardi. Con certi tempi probabilmente non vedrà due luci, ma una sola che salta dall’altra parte. Cerchi dove comincia e dove finisce.",
+        "own": "Fra i due punti non si accende mai nulla: il movimento lo mette Lei. La curva sotto l’immagine è un modello. Le Sue risposte restano su questa pagina e non vengono né salvate né inviate."
+      },
+      "view_scene": "Un campo scuro con due piccole luci affiancate che lampeggiano una dopo l’altra, e sotto una croce da guardare",
+      "view_chart": "Con quale forza il modello segnala un movimento a seconda di quanto più tardi arriva la seconda luce, con i tre tempi di Wertheimer e le Sue risposte",
+      "view_trick": "Tre ritardi affiancati: a 0 ms le due metà della cellula si annullano, a 80 ms prevale una, a 300 ms resta poco",
+      "chart": {
+        "model": "forza nel modello",
+        "window": "movimento nel modello",
+        "wertheimer": "Wertheimer: 30, 56, 180 ms",
+        "own": "ciò che ha visto Lei",
+        "axis": "di quanto la seconda luce arriva più tardi, in ms",
+        "caption": "Con quale forza risponde la cellula nel modello; 100 % è la risposta più forte per lampi di questa durata. Il punto è la Sua impostazione. Le Sue risposte stanno sopra come segni."
+      },
+      "trick": {
+        "together": "insieme",
+        "moves": "movimento",
+        "after": "una dopo l’altra",
+        "there": "prima sinistra, poi destra",
+        "back": "prima destra, poi sinistra",
+        "caption": "In alto i due lampi, il sinistro sopra il destro. Sotto, ciò che segnalano le due metà della cellula nel modello, con lampi di 40 ms. Conta la differenza delle aree, in percentuale della più forte."
+      },
+      "words": {
+        "together": "Entrambe insieme",
+        "moves": "Una luce che salta",
+        "after": "Una dopo l’altra"
+      },
+      "play": {
+        "title": "Sinistra, destra, sinistra",
+        "hint": "Avvii, guardi la croce e scelga ciò che vede. Poi cambi il ritardo e guardi di nuovo.",
+        "start": "Accendere le luci",
+        "stop": "Fermare",
+        "forget": "Cancellare le mie risposte",
+        "caption": "Due luci che non lasciano mai il loro posto. Gli anelli le mostrano solo finché nulla lampeggia.",
+        "safety": "In nessun secondo ci sono più di due lampi, e le luci sono piccole. Può fermarle in qualsiasi momento.",
+        "you_see": "Che cosa vede?",
+        "delay": "La seconda luce arriva più tardi di",
+        "delay_hint": "Dall’inizio del primo lampo all’inizio del secondo. I segni a 30, 80 e 180 ms invitano al confronto.",
+        "flash": "Durata di un lampo",
+        "flash_hint": "Per quanto tempo brilla ogni luce. Se è più lunga del ritardo, per un po’ brillano entrambe.",
+        "apart": "Distanza fra le luci",
+        "apart_hint": "In percentuale della larghezza dell’immagine. Il modello non conosce la distanza: qui solo il Suo occhio mostra che cosa cambia.",
+        "cell": "Memoria della cellula τ",
+        "cell_hint": "Con quale lentezza risponde la cellula nel modello e per quanto tempo ricorda una luce. Gli 80 ms sono scelti perché i limiti si accordino con i tempi di Wertheimer.",
+        "strength_tile": "Forza del movimento",
+        "pause_tile": "Pausa buia in mezzo",
+        "from_tile": "Movimento da",
+        "until_tile": "Movimento fino a",
+        "best_tile": "Più forte a",
+        "rate_tile": "Altrettante immagini al secondo",
+        "status": {
+          "yours": "Lei ha visto: {{own}}. Il modello dice: {{model}}.",
+          "together": "In questo modello si vedono entrambe insieme: {{s}} ms sono troppo pochi.",
+          "moves": "In questo modello salta una sola luce quando la seconda arriva {{s}} ms più tardi.",
+          "after": "In questo modello si vedono due luci, una dopo l’altra: dopo {{s}} ms resta troppo poco della prima."
+        }
+      },
+      "model": {
+        "intro": "Come si accorge un occhio che qualcosa si muove? Un modello noto viene da Bernhard Hassenstein e Werner Reichardt. Una cellula confronta due punti vicini: che cosa c’era qui un attimo fa, e che cosa c’è là adesso? I punti si chiamano qui 1 e 2.",
+        "lag": "Ogni punto risponde alla sua luce x con lentezza, tramite y. Un secondo stadio, altrettanto lento, ne conserva una copia tardiva z. Che siano ugualmente lenti è un’ipotesi.",
+        "compare": "La cellula moltiplica la copia del punto 1 per la risposta del punto 2 e sottrae l’inverso. Sommato lungo un passaggio, dà la forza S. Positivo significa: prima 1, poi 2.",
+        "short": "Per lampi molto brevi ne resta una legge semplice. Con s = 0 la forza è zero, è massima con s = τ e poi svanisce.",
+        "numbers": "Il modello vede movimento dove S raggiunge almeno due terzi del suo valore più forte. τ = 80 ms e i due terzi sono scelti, non misurati. Con lampi di 40 ms il movimento va allora da 31 a 178 ms. Per le misure di Max Wertheimer del 1912 l’archivio dell’Università di Würzburg indica tre tempi: a 30 ms entrambe le luci insieme, a circa 56 ms movimento, a 180 ms più nessuno. Il modello è più forte solo a 83 ms, una volta e mezza il tempo di Wertheimer. L’archivio non dice se i suoi tempi contino da inizio a inizio; qui sono letti così.",
+        "distance": "Il modello non conosce la distanza fra le luci. Adolf Korte trovò nel 1915 che una via più lunga richiede più tempo. Burt e Sperling trovarono il contrario nel 1981. Gepshtein e Kubovy videro entrambe le cose nel 2007: la regola di Korte per i salti veloci, l’altra per quelli lenti.",
+        "real": "Con un’alternanza rapida gli osservatori di Wertheimer videro anche altro: un movimento senza che si muovesse alcun oggetto. Lo chiamò phi puro. Il modello non fa questa distinzione. E nei salti ampi intervengono probabilmente stadi superiori della visione, non una singola cellula."
+      },
+      "computed": {
+        "system": "I due stadi lenti e la somma si risolvono in forma chiusa. Per lampi di durata d:",
+        "closed": "La forza con il ritardo s, da tre volte la stessa funzione G. Se le due luci brillano insieme, le parti si annullano.",
+        "solved": "Il ritardo migliore sta dove S smette di crescere, i due limiti dove S ne vale due terzi. Entrambi si trovano dimezzando ripetutamente. Lampi più lunghi richiedono una pausa più breve, come dice una delle regole di Korte: con lampi di 40 ms nel modello è migliore una pausa di 43 ms, con 150 ms i lampi devono sovrapporsi di 28 ms.",
+        "screen": "Uno schermo con 60 immagini al secondo ne mostra una nuova solo ogni 17 ms. Perciò le luci si accendono e si spengono fino a un’immagine più tardi di quanto impostato.",
+        "left_out": "Sono tralasciati la distanza, la luminosità, la grandezza e la forma delle luci, il phi puro e l’attenzione."
+      },
+      "sweet": {
+        "trick": "Due luci una dopo l’altra lasciano nell’occhio una traccia simile a quella di una sola che si è spostata: prima qui, poco dopo là. La cellula del modello verifica proprio questo. Ricorda per poco ciò che c’era a sinistra e lo confronta con ciò che c’è ora a destra. La sua seconda metà fa il contrario e viene sottratta. Se le due luci arrivano insieme, le metà si annullano. Se la seconda arriva troppo tardi, la prima è quasi dimenticata. In mezzo, la cellula segnala movimento.",
+        "film": "Da quando in poi, dunque, le immagini ferme si muovono? In questo modello, con lampi di 40 ms, quando la successiva arriva da 31 a 178 ms dopo l’ultima, cioè con 5,6 fino a 32 immagini al secondo. Secondo Wikipedia, 10–12 immagini al secondo si percepiscono ancora una per una, e di più come movimento. Il modello segnala dunque movimento già a ritmi più lenti: i suoi limiti sono scelti secondo le due luci di Wertheimer, non secondo il cinema. Un film al cinema ne mostra 24, una ogni 42 ms. I suoi passi però sono piccoli, e non li distinguiamo da un movimento reale. Un salto ampio come questo viene elaborato in altro modo.",
+        "strobe": "Che cosa fanno brevi lampi di una ruota che gira davvero:"
+      },
+      "symbols": {
+        "x": "luce in un punto, 1 accesa, 0 spenta",
+        "y": "risposta del punto",
+        "z": "copia tardiva della risposta",
+        "tau": "memoria della cellula",
+        "t": "tempo",
+        "S": "forza del movimento segnalato",
+        "y12": "risposte dei punti 1 e 2",
+        "z12": "le loro copie tardive",
+        "s": "ritardo, da inizio a inizio",
+        "d": "durata di un lampo",
+        "G": "funzione ausiliaria",
+        "u": "tempo inserito in G"
+      }
+    },
+    "checks": {
+      "cases": {
+        "phi": {
+          "together": {
+            "title": "Entrambe insieme: 30 ms",
+            "setting": "La seconda luce arriva 30 ms dopo la prima. Si verifica il riquadro «Movimento da».",
+            "reads": "Università di Würzburg su Wertheimer (1912): a 30 ms si vedono entrambe insieme.",
+            "why": "Verifica il limite inferiore. In base a questo e a quello superiore sono stati scelti τ e i due terzi, come numeri tondi; perciò è ammesso uno scarto del 6 %."
+          },
+          "after": {
+            "title": "Nessun movimento più: 180 ms",
+            "setting": "La seconda luce arriva 180 ms dopo la prima. Si verifica il riquadro «Movimento fino a».",
+            "reads": "Università di Würzburg su Wertheimer (1912): a 180 ms non si vede movimento.",
+            "why": "Verifica il limite superiore. Anche questo è servito a scegliere i due numeri."
+          },
+          "movement": {
+            "title": "Il movimento: 56 ms",
+            "setting": "La seconda luce arriva 56 ms dopo la prima. Si verifica il riquadro «Più forte a».",
+            "reads": "Università di Würzburg su Wertheimer (1912): a circa 56 ms si vede movimento.",
+            "why": "Qui si vede che cosa il modello non sa fare: è più forte solo a 83 ms, una volta e mezza tanto. Questo tempo non è servito a scegliere i numeri. È ammessa la metà."
+          },
+          "nothing": {
+            "title": "Due luci insieme: nulla",
+            "setting": "Le due luci lampeggiano nello stesso istante.",
+            "reads": "Wikipedia: i due prodotti della cellula vengono sottratti l’uno dall’altro.",
+            "why": "Verifica che la cellula abbia bisogno di un ordine. Un errore in una delle metà lascerebbe qui un resto.",
+            "step": "I due punti rispondono allo stesso modo, quindi anche i due prodotti sono uguali e la loro differenza è zero."
+          },
+          "stepped": {
+            "title": "La stessa cellula, passo per passo",
+            "setting": "La seconda luce arriva 180 ms dopo la prima. Si verifica il riquadro «Forza del movimento».",
+            "reads": "Wikipedia: il segnale viene ritardato, moltiplicato per quello dell’altro punto, e i risultati vengono sottratti.",
+            "why": "Verifica la formula chiusa: 66 % della risposta più forte, appena sotto i due terzi.",
+            "step": "I due stadi lenti vengono seguiti a passi di mezzo millesimo di secondo e i prodotti sommati, a 180 ms e al ritardo migliore."
+          },
+          "long_flash": {
+            "title": "I lampi lunghi devono sovrapporsi",
+            "setting": "Ogni luce brilla 150 ms. Si verifica il ritardo migliore meno la durata del lampo.",
+            "reads": "Wikipedia sulle regole di Korte: lampi più lunghi richiedono intervalli più brevi.",
+            "why": "Verifica che la durata del lampo entri correttamente: con 40 ms è migliore una pausa di 43 ms, con 150 ms una sovrapposizione di 28 ms.",
+            "step": "La cellula viene calcolata passo per passo per ogni ritardo da 40 a 199 ms. La risposta più forte arriva a 122 ms, 28 ms prima che finisca il primo lampo."
+          }
+        }
+      },
+      "symbols": {
+        "phi_S": "forza del movimento segnalato",
+        "phi_s": "ritardo, da inizio a inizio",
+        "phi_best": "ritardo con la risposta più forte",
+        "phi_y": "risposte dei punti 1 e 2",
+        "phi_z": "le loro copie tardive",
+        "phi_t": "tempo",
+        "phi_d": "durata di un lampo"
+      }
+    }
+  }
+}

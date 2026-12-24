@@ -1,0 +1,185 @@
+{
+  "experiments": {
+    "spiralpass": {
+      "at": {
+        "ball": "Un ballon de football américain est pointu aux deux bouts. En le lâchant, le lanceur le fait tourner autour de son grand axe, en général environ 600 fois par minute. Il vole alors la pointe en avant, et la pointe s'abaisse avec la trajectoire. Sans cette rotation, il se met en travers et culbute.",
+        "you": "Ici, vous choisissez la vitesse, l'angle et la rotation. À côté de votre ballon vole toujours le même lancer sans rotation. Vous pouvez aussi enlever l'air et voir ce qu'il fait."
+      },
+      "view_scene": "Le lancer vu de côté : le ballon et sa pointe à neuf endroits de la trajectoire, avec la trajectoire sans rotation et celle sans air",
+      "view_nose": "Vue dans le sens du vol : le parcours de la pointe autour de la trajectoire",
+      "view_chart": "Portée du lancer selon la rotation, avec la rotation minimale en tirets",
+      "view_trick": "Quatre positions de la pointe autour de la trajectoire, chacune avec une flèche vers l'extérieur et une dans le sens horaire",
+      "scene": {
+        "yours": "avec votre rotation : {{m}} m",
+        "yours_still": "votre ballon, sans rotation : {{m}} m",
+        "still": "sans rotation : {{m}} m",
+        "airless": "sans air : {{m}} m",
+        "time": "{{t}} s"
+      },
+      "nose": {
+        "above": "haut",
+        "right": "droite",
+        "caption": "La pointe vue par le lanceur. La croix est la trajectoire, les anneaux donnent l'angle entre les deux."
+      },
+      "chart": {
+        "axis": "Portée, m",
+        "foot": "Rotation, tours par minute",
+        "needed": "minimum {{n}}",
+        "caption": "Portée de votre lancer pour chaque rotation ; le point est la vôtre. Le minimum vaut pour la vitesse au départ."
+      },
+      "trick": {
+        "push": "L'air pousse la pointe vers l'extérieur",
+        "turn": "En rotation, elle cède de côté",
+        "caption": "Vue dans le sens du vol d'un ballon qui tourne dans le sens horaire. S'il tourne dans l'autre sens, la pointe aussi."
+      },
+      "play": {
+        "title": "Lancez avec et sans rotation",
+        "hint": "Enlevez la rotation et observez la pointe. Cherchez ensuite la plus faible rotation qui la garde en avant. Qu'est-ce qui change sans air ?",
+        "caption": "Les trajectoires sont à l'échelle, les ballons dessinés plus grands. Le point marque la pointe qui est devant au départ.",
+        "with_spin": "Avec rotation",
+        "no_spin": "Sans rotation",
+        "air": "Air",
+        "with_air": "avec air",
+        "without_air": "sans air",
+        "spin": "Rotation",
+        "spin_hint": "Tours autour du grand axe par minute. Une bonne passe en a environ 600.",
+        "speed": "Vitesse au départ",
+        "speed_hint": "Plus le ballon est rapide, plus il lui faut de rotation.",
+        "launch": "Angle au départ",
+        "launch_hint": "L'inclinaison du départ. Une trajectoire raide se courbe davantage.",
+        "tilt": "Pointe au-dessus de la trajectoire",
+        "tilt_hint": "De combien la pointe est trop haute au départ. Un lancer imprécis oscille.",
+        "range": "Portée",
+        "still": "Même lancer sans rotation",
+        "greatest": "Pointe hors trajectoire, au plus",
+        "needed": "Rotation minimale",
+        "needed_note": "à la vitesse du départ",
+        "slow": "Cercles de la pointe",
+        "slow_note": "au début, au-dessus du minimum",
+        "lean": "Centre des cercles, à côté de la trajectoire",
+        "nose_drag": "Résistance de l'air, pointe devant",
+        "side_drag": "Résistance de l'air, de travers",
+        "at_start": "au départ",
+        "status": {
+          "airless": "Sans air, rien ne tourne le ballon : la pointe garde sa direction, à {{landing}}° de la trajectoire à l'arrivée. Portée : {{m}} m.",
+          "ahead": "La pointe reste devant, à {{deg}}° au plus de la trajectoire. Portée : {{m}} m.",
+          "strays": "La pointe s'écarte jusqu'à {{deg}}° de la trajectoire. Portée : {{m}} m.",
+          "tumbles": "Le ballon culbute : sa pointe s'écarte jusqu'à {{deg}}° de la trajectoire. Portée : {{m}} m."
+        }
+      },
+      "sweet": {
+        "push": "Voler la pointe en avant n'est pas stable. Dès que la pointe s'écarte un peu de la trajectoire, l'air l'écarte davantage. Pour le lancer du début, mais sans rotation, le ballon est en travers après 0,4 seconde dans ce modèle. En travers, l'air le freine quatre fois plus à la même vitesse.",
+        "circle": "Que fait donc la rotation ? Un ballon qui tourne vite autour de son grand axe cède à la poussée de l'air à angle droit, comme une toupie. Poussée vers le haut, la pointe va à droite ; poussée à droite, elle descend. Elle tourne ainsi autour de la trajectoire au lieu de basculer, environ une fois par seconde pour le lancer du début.",
+        "follow": "Pendant ce temps, la trajectoire s'incline sans cesse vers le bas. C'est pourquoi le centre des cercles se trouve un peu à sa droite, à 3,5° au début. Là, l'air pousse juste de sorte que la pointe s'abaisse avec la trajectoire. Le même air qui renverse le ballon sans rotation le guide quand il tourne. Sans air, il garderait la direction du départ et arriverait la pointe en haut.",
+        "amount": "Pour que la pointe tourne régulièrement à la vitesse du début, il faut environ 440 tours par minute dans ce modèle. Comme le ballon ralentit, 360 environ suffisent dans ce lancer pour qu'elle ne s'écarte pas de plus de 30° de la trajectoire. Plus de 440 ne fait rien gagner : 450 donnent 50,8 m, 1000 seulement 49,4 m. Un ballon qui tourne très vite est raide et suit moins bien la trajectoire. Très peu de rotation est même pire qu'aucune : 100 tours donnent 40,5 m, aucune rotation 42,8 m.",
+        "arrow": "Une flèche s'y prend autrement : ses plumes sont à l'arrière, et par elles l'air la redresse. D'où lui vient son élan, on le voit dans :"
+      },
+      "model": {
+        "intro": "Dans le modèle agissent sur le ballon son poids, la résistance de l'air et un couple de l'air qui écarte la pointe de la trajectoire.",
+        "torque": "Le couple de l'air croît comme le carré de la vitesse et s'annule quand le ballon vole exactement la pointe en avant ou exactement en travers. Le coefficient 0,165 vient d'une soufflerie et a été mesuré jusqu'à 50° ; pour le ballon qui culbute, la page l'utilise aussi au-delà.",
+        "turn": "Le couple change le moment cinétique, et le grand axe tourne autour de celui-ci. Avec beaucoup de rotation, les deux pointent presque dans la même direction. La pointe se déplace alors là où pointe le couple : à angle droit de la poussée de l'air.",
+        "needed": "Il faut au moins cette rotation pour qu'un petit écart reste petit. À 27,4 m/s, ce sont 437 tours par minute, à 20 m/s 319 : le minimum croît comme la vitesse. Comme le ballon ralentit, il lui en faut moins en vol qu'au départ.",
+        "lean": "Voilà de combien le centre des cercles est écarté de la trajectoire. Ici, l'air abaisse la pointe exactement aussi vite que la trajectoire s'incline. Plus de rotation agrandit l'angle, plus de vitesse le réduit beaucoup.",
+        "drag": "La soufflerie a donné 0,19 la pointe en avant et 0,775 en moyenne en travers. Le passage de l'un à l'autre est le choix de cette page ; il reste proche des points mesurés à 30°, 45° et 60°.",
+        "rugby": "Pour le ballon de rugby, selon Dzielski et Blackburn, les mêmes équations valent avec d'autres nombres : un coup de pied qui le fait tourner autour de son grand axe vole aussi la pointe en avant.",
+        "to_gyroscope": "Comment une roue qui tourne cède à angle droit se voit de près dans :",
+        "to_golfball": "Ce que l'air fait à une balle ronde, on le voit dans :"
+      },
+      "computed": {
+        "steps": "Tout le vol est calculé par pas de deux millièmes de seconde avec la règle de Runge et Kutta : lieu, vitesse, moment cinétique et direction de la pointe à la fois, aussi pour de grands angles. Pour de petits angles, il existe une formule ; elle donne la rotation minimale et les cercles.",
+        "circles": "Avec assez de rotation, la pointe fait deux mouvements circulaires à la fois : un lent autour de la trajectoire et un tremblement rapide. Pour le lancer du début, ce sont 0,95 et 5,1 cercles par seconde. Si l'expression sous la racine devient négative, l'écart grandit.",
+        "numbers": "Le ballon pèse 410 g et a 17,3 cm d'épaisseur. Ses moments d'inertie sont mesurés : 0,00194 kg m² autour du grand axe et 0,00321 kg m² en travers. L'air pèse 1,225 kg par mètre cube.",
+        "disputed": "Deux articles divergent sur les cercles : Price, Moss et Gay (2020) donnent 2,52 rad/s, Dzielski et Blackburn (2022) 5,96 rad/s. Cette page suit le second et son coefficient de soufflerie ; le couple du premier n'est que la moitié.",
+        "left_out": "Sont omises toutes les forces en travers de la trajectoire : une vraie passe d'un lanceur droitier dévie un peu à droite. Manquent aussi le vent, la hauteur de la main, l'amortissement et la lente perte de rotation. Un ballon qui culbute subit de ce fait plus de résistance et de portance ; sa portée n'est donc qu'approximative."
+      },
+      "symbols": {
+        "tau": "couple de l'air",
+        "tau_vec": "couple de l'air, comme vecteur",
+        "rho": "masse volumique de l'air",
+        "v": "vitesse du ballon",
+        "S": "section du ballon, π d²/4",
+        "d": "épaisseur du ballon",
+        "C": "coefficient du couple",
+        "delta": "angle entre la pointe et la trajectoire",
+        "L": "moment cinétique",
+        "axis": "direction de la pointe, longueur 1",
+        "It": "moment d'inertie en travers du grand axe",
+        "Is": "moment d'inertie autour du grand axe",
+        "t": "temps",
+        "omega": "rotation en vitesse angulaire",
+        "k": "couple de l'air par radian d'écart",
+        "beta": "angle entre le centre des cercles et la trajectoire",
+        "g": "accélération de la pesanteur, 9,81 m/s²",
+        "phi": "angle de la trajectoire au-dessus de l'horizontale",
+        "F": "résistance de l'air",
+        "CD": "coefficient de traînée",
+        "Omega": "vitesse angulaire des deux mouvements circulaires",
+        "h": "moment cinétique de la rotation, divisé par le moment d'inertie transversal",
+        "M": "couple par radian, divisé par le moment d'inertie transversal"
+      }
+    },
+    "checks": {
+      "cases": {
+        "spiralpass": {
+          "airless": {
+            "title": "Sans air : 66,4 m",
+            "setting": "27,4 m/s, 30°, 600 tours par minute, sans air.",
+            "reads": "La portée de la longue passe que donnent Price, Moss et Gay sans résistance de l'air.",
+            "why": "Vérifie les pas de temps sur la parabole. La source prend une durée arrondie ; exactement, ce sont 66,3 m."
+          },
+          "slow": {
+            "title": "La pointe fait 0,95 cercle par seconde",
+            "setting": "27,4 m/s, 30°, 600 tours par minute, avec air.",
+            "reads": "Le lent des deux mouvements circulaires, 5,958 rad/s chez Dzielski et Blackburn.",
+            "why": "Vérifie d'un coup le couple, les moments d'inertie et la formule."
+          },
+          "lean": {
+            "title": "À 3,5° de la trajectoire",
+            "setting": "27,4 m/s, 30°, 600 tours par minute, avec air.",
+            "reads": "L'angle entre le centre des cercles et la trajectoire, 0,0617 rad chez Dzielski et Blackburn.",
+            "why": "Ici, l'air abaisse la pointe aussi vite que la trajectoire s'incline."
+          },
+          "least": {
+            "title": "Au moins 437 tours par minute",
+            "setting": "27,4 m/s, 30°, 440 tours par minute, avec air.",
+            "reads": "La plus faible rotation avec laquelle la pointe, à la vitesse du départ, tourne encore au lieu de basculer.",
+            "why": "Vérifie la limite que la page trace entre culbuter et tourner.",
+            "step": "La source exige h² > 4M et donne M = 191. À la limite, h = 2√191 = 27,64. Fois I_t/I_s = 1,6546, cela fait 45,7 rad/s, soit 437 tours par minute."
+          },
+          "broadside": {
+            "title": "En travers, l'air freine avec 8,35 N",
+            "setting": "27,4 m/s, 30°, sans rotation, avec air.",
+            "reads": "La résistance de l'air du ballon en travers à la vitesse du départ.",
+            "why": "Le coefficient est la moyenne des deux valeurs mesurées en soufflerie, 0,78 et 0,77.",
+            "step": "La force est le coefficient fois ½ · masse volumique · vitesse² · section : 0,775 · ½ · 1,225 kg/m³ · (27,4 m/s)² · π · (0,1727 m)²/4 = 8,35 N. Les sources donnent le coefficient et l'épaisseur ; la masse volumique de l'air est choisie par cette page."
+          },
+          "kept": {
+            "title": "Sans air : à 60° de la trajectoire",
+            "setting": "27,4 m/s, 30°, 600 tours par minute, sans air.",
+            "reads": "L'angle entre la pointe et la trajectoire à l'arrivée.",
+            "why": "Vérifie que seul l'air guide le ballon.",
+            "step": "Sans air, le grand axe reste fixe, 30° vers le haut. La parabole finit aussi raide qu'elle commence, 30° vers le bas. Ensemble, cela fait 60°."
+          }
+        }
+      },
+      "symbols": {
+        "spiralpass_beta": "angle entre le centre des cercles et la trajectoire",
+        "spiralpass_g": "accélération de la pesanteur, 9,81 m/s²",
+        "spiralpass_phi": "angle de la trajectoire au-dessus de l'horizontale",
+        "spiralpass_v": "vitesse du ballon",
+        "spiralpass_h": "moment cinétique de la rotation divisé par I_t",
+        "spiralpass_M": "couple par radian divisé par I_t",
+        "spiralpass_It": "moment d'inertie en travers du grand axe",
+        "spiralpass_Is": "moment d'inertie autour du grand axe",
+        "spiralpass_F": "résistance de l'air",
+        "spiralpass_CD": "coefficient de traînée",
+        "spiralpass_rho": "masse volumique de l'air",
+        "spiralpass_S": "section du ballon, π d²/4",
+        "spiralpass_delta": "angle entre la pointe et la trajectoire",
+        "spiralpass_R": "portée",
+        "spiralpass_f": "cercles lents par seconde",
+        "spiralpass_n": "rotation minimale, tours par minute"
+      }
+    }
+  }
+}

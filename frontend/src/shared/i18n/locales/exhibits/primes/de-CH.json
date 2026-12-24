@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "primes": {
+      "at": {
+        "table": "Auf der Tafel stehen die Zahlen von 1 bis 100. Nehmen Sie die 2 und streichen Sie ihre Vielfachen: 4, 6, 8 und so weiter, also jede zweite Zahl. Dann die 3 und jede dritte. Die 4 ist schon weg, darum folgt die 5: Man nimmt immer die nächste Zahl, die noch steht.",
+        "left": "Übrig bleiben die Primzahlen. Das sind die Zahlen ab 2, die sich nur durch 1 und durch sich selbst teilen lassen. Weiter hinten werden sie seltener. Auf der zweiten Karte stellen Sie selbst eine Liste von Primzahlen zusammen, und die Seite findet immer eine, die darauf fehlt.",
+        "history": "Beschrieben hat das Verfahren Nikomachos von Gerasa im frühen 2. Jahrhundert. Er schrieb es Eratosthenes zu, der auch die Erde vermass (Exponat «Wie gross ist die Erde?»). Programme sieben noch heute so, lange Zahlenreihen in Stücken. Riesige Primzahlen, wie sie das Exponat «Ein Geheimnis, vor aller Ohren vereinbart» braucht, findet man anders: Man prüft einzelne Zahlen."
+      },
+      "view_table": "Zahlentafel, die gestrichenen Zahlen farbig, die sicheren Primzahlen golden",
+      "view_list": "Die Zahl aus dem Produkt plus 1 als Balken, einmal für jede Primzahl der Liste und für jede gefundene",
+      "view_tiles": "31 Felder dreimal, belegt mit Zweiern, Dreiern und Fünfern; jedes Mal bleibt eines frei",
+      "play": {
+        "title": "Das Sieb",
+        "hint": "Klicken Sie auf eine Zahl, und alle ihre Vielfachen werden gestrichen. Oder lassen Sie das Sieb der Reihe nach laufen.",
+        "next": "Nächste Zahl nehmen",
+        "caption": "Golden: sicher Primzahlen. Farbig: gestrichen, mit je einer Farbe für 2, 3, 5 und 7 und Grau für den Rest; kräftig ist, was zuletzt wegfiel. Eine lange Tafel geht rechts daneben weiter.",
+        "status": {
+          "start": "Noch ist nichts gestrichen.",
+          "struck": "Vielfache von {{k}} gestrichen, neu dabei: {{count}}.",
+          "none": "Vielfache von {{k}}: Alle waren schon gestrichen.",
+          "beyond": "Schon das Doppelte von {{k}} steht nicht mehr auf der Tafel.",
+          "next": "Als Nächstes: {{next}}.",
+          "done": "Fertig. Übrig sind genau die Primzahlen bis {{highest}}: {{count}}."
+        },
+        "highest": "Zahlen bis",
+        "columns": "Zahlen pro Zeile",
+        "columns_hint": "Bei 6 pro Zeile stehen alle Primzahlen ab 5 in nur zwei Spalten.",
+        "pick": "Eine Zahl wählen",
+        "strike": "Vielfache streichen",
+        "left": "Übrig",
+        "left_note": "ab 2, nicht gestrichen",
+        "sure": "Sicher Primzahlen",
+        "sure_note": "übrig und kleiner als {{below}}",
+        "sure_all": "alle, die übrig sind",
+        "twins": "Zwillinge",
+        "twins_note": "Paare sicherer Primzahlen mit Abstand 2",
+        "guess": "Geschätzt",
+        "guess_note": "Primzahlen bis {{highest}}, ohne zu sieben"
+      },
+      "list": {
+        "title": "Eine fehlt immer",
+        "hint": "Stellen Sie eine Liste von Primzahlen zusammen. Die Seite multipliziert sie alle und zählt 1 dazu.",
+        "choose": "Ihre Liste",
+        "prime": "{{number}} ist selbst eine Primzahl und fehlt auf der Liste.",
+        "split": "{{number}} = {{factors}}. Nicht auf der Liste: {{found}}.",
+        "add": "{{p}} auf die Liste setzen",
+        "full": "Mit {{p}} würde das Produkt für diese Seite zu gross. Euklids Überlegung gilt weiter.",
+        "caption": "Oben die Rechnung. Blaue Balken: Teilt man das Ergebnis durch eine Primzahl der Liste, bleibt 1 übrig, das Stück ganz rechts. Goldene Balken: Durch diese Primzahlen geht es auf.",
+        "back": "Anfangsliste"
+      },
+      "sweet": {
+        "list": "Nehmen Sie irgendeine Liste von Primzahlen, so lang Sie wollen. Multiplizieren Sie alle und zählen Sie 1 dazu. Teilt man das Ergebnis durch eine Zahl der Liste, bleibt immer 1 übrig.",
+        "tiles_caption": "2 · 3 · 5 + 1 = 31. Zweier, Dreier und Fünfer füllen 30 Felder genau, das letzte bleibt jedes Mal frei.",
+        "so": "Keine Primzahl der Liste teilt also das Ergebnis. Jede Zahl ab 2 ist aber selbst eine Primzahl oder durch eine teilbar. Diese steht nicht auf der Liste. Darum ist keine Liste vollständig: Die Primzahlen hören nie auf.",
+        "not_always": "Das Ergebnis selbst muss keine Primzahl sein. 2 · 3 · 5 · 7 · 11 · 13 + 1 ergibt 30 031, und das ist 59 · 509. Neu sind dann die 59 und die 509.",
+        "euclid": "So schloss Euklid um 300 v. Chr. (Elemente, Buch IX, Satz 20). Er führte es an drei Primzahlen vor, gemeint sind beliebig viele. Die grösste bekannte Primzahl ist 2 hoch 136 279 841, minus 1. Sie hat 41 024 320 Stellen und wurde im Oktober 2024 gefunden (Stand Dezember 2026). Auch über ihr liegen noch unendlich viele."
+      },
+      "model": {
+        "intro": "Eine Zahl, die sich in zwei kleinere Faktoren zerlegen lässt, ist ein Vielfaches von beiden und wird darum gestrichen. Eine Primzahl ist kein Vielfaches einer anderen Zahl ab 2 und bleibt stehen. Die 1 zählt nicht zu den Primzahlen.",
+        "root": "Zerlegt man n in zwei Faktoren, ist der kleinere höchstens so gross wie die Wurzel aus n. Wer mit allen Primzahlen bis zur Wurzel aus N gesiebt hat, ist darum fertig.",
+        "root_numbers": "Bis 100 genügen 2, 3, 5 und 7. Sie streichen der Reihe nach 49, 16, 6 und 3 Zahlen, und 25 bleiben übrig. Die 11 findet nichts mehr: Jedes ihrer Vielfachen bis 100 hat schon eine kleinere Zahl gestrichen. Bis 1000 reichen elf Primzahlen, die letzte ist 31.",
+        "six": "Bei sechs Zahlen pro Zeile entstehen Streifen. In den Spalten 2, 4 und 6 stehen Vielfache von 2, in der Spalte 3 Vielfache von 3. Ab 5 bleiben für Primzahlen nur die erste und die fünfte Spalte.",
+        "twins": "Zwei Primzahlen mit Abstand 2 heissen Zwillinge, etwa 17 und 19. Ab 5 und 7 stehen sie immer links und rechts von einem Vielfachen von 6. Bis 100 gibt es 8 solche Paare, bis 1000 sind es 35. Ob auch die Zwillinge nie aufhören, weiss niemand (Stand Dezember 2026).",
+        "product": "Das ist die Zahl aus dem Trick, das Produkt plus 1. Durch jede Primzahl der Liste geteilt, lässt sie den Rest 1.",
+        "mullin": "Beginnt man mit der 2 allein und setzt immer die kleinste gefundene Primzahl dazu, entsteht die Folge 2, 3, 7, 43, 13, 53, 5, 6 221 671. Sie geht endlos weiter. Ob jede Primzahl einmal darin vorkommt, ist offen.",
+        "density": "In der Gegend von x ist im Mittel etwa jede (ln x)-te Zahl eine Primzahl. Zählt man das von 0 bis x zusammen, ergibt sich li(x). Die Formel x / ln x ist einfacher; bei 100 trifft sie sogar besser, ab 1000 weniger gut.",
+        "thin": "Bis 100 ist jede vierte Zahl eine Primzahl, bis zu einer Milliarde noch etwa jede zwanzigste. Eine Stelle mehr, und der mittlere Abstand in der Gegend wächst um etwa 2.3, denn ln 10 ≈ 2.3. Dass das Verhältnis von Zahl und Formel dabei gegen 1 geht, bewiesen Hadamard und de la Vallée Poussin 1896, jeder für sich."
+      },
+      "table": {
+        "x": "bis",
+        "count": "Primzahlen",
+        "every": "eine von",
+        "caption": "Gezählt und geschätzt. Bis zu einer Million zählt die Seite selbst, die Zahl für eine Milliarde ist veröffentlicht (OEIS A006880)."
+      },
+      "computed": {
+        "system": "Die Tafel ist eine Liste von 1 bis N. Nimmt man eine Zahl k, geht die Seite in Schritten von k weiter und notiert bei jeder Zahl, die noch steht, dass k sie gestrichen hat. Geteilt wird dabei nie.",
+        "multiples": "Diese Zahlen fallen mit k weg, soweit sie noch stehen. Sie beginnen beim Doppelten, k selbst bleibt.",
+        "sure": "Golden wird eine Zahl, sobald sie sicher ist. Steht sie noch und ist sie kleiner als das Quadrat der nächsten Zahl, hätte ein kleinerer Faktor sie längst gestrichen.",
+        "series": "So rechnet die Seite li(x) aus. Die Glieder werden bald winzig; sie nimmt 199 davon.",
+        "factors": "Das Ergebnis aus dem Produkt zerlegt die Seite durch Probieren: erst die 2, dann alle ungeraden Zahlen bis zur Wurzel. Darum endet die Liste, bevor das Produkt eine Billion erreicht. Für Zahlen mit Hunderten von Stellen wäre dieser Weg viel zu lang.",
+        "left_out": "Weggelassen: das Sieben in Stücken, die Prüfverfahren für einzelne grosse Zahlen, die längsten Lücken zwischen Primzahlen und Ulams Spirale, in der sie sich auf Schrägen häufen."
+      },
+      "symbols": {
+        "n": "eine Zahl der Tafel, die keine Primzahl ist",
+        "ab": "ihre zwei Faktoren, a der kleinere",
+        "N": "die letzte Zahl der Tafel",
+        "p": "eine Primzahl ab 5",
+        "m": "Nummer eines Vielfachen von 6: 1, 2, 3 …",
+        "pi": "die Primzahlen der Liste, i von 1 bis n",
+        "q": "ihr Produkt plus 1",
+        "mod": "Rest beim Teilen",
+        "count": "Zahl der Primzahlen bis x",
+        "ln": "natürlicher Logarithmus",
+        "li": "Integral von 1/ln t von 0 bis x",
+        "k": "die Zahl, die man nimmt",
+        "V": "ihre Vielfachen auf der Tafel, ohne k selbst",
+        "gamma": "Eulers Konstante, 0.5772",
+        "j": "Nummer des Glieds"
+      }
+    },
+    "checks": {
+      "cases": {
+        "primes": {
+          "hundred": {
+            "title": "Bis 100: 25 Primzahlen",
+            "setting": "Zahlen bis 100, gesiebt mit 2, 3, 5 und 7.",
+            "reads": "Unter 100 gibt es 25 Primzahlen (OEIS A006880). Das Sieb darf aufhören, sobald das Quadrat der nächsten Zahl über 100 liegt: 11 · 11 = 121.",
+            "why": "Prüft, ob nach vier Runden genau die Primzahlen übrig sind."
+          },
+          "thousand": {
+            "title": "Bis 1000: 168 Primzahlen",
+            "setting": "Zahlen bis 1000, gesiebt mit den elf Primzahlen bis 31.",
+            "reads": "Unter 1000 gibt es 168 Primzahlen (OEIS A006880).",
+            "why": "Prüft die grösste Tafel der Seite, mit elf Runden statt vier."
+          },
+          "twins": {
+            "title": "Bis 1000: 35 Zwillinge",
+            "setting": "Zahlen bis 1000, sechs pro Zeile, fertig gesiebt.",
+            "reads": "Unter 1000 gibt es 35 Paare von Primzahlen mit Abstand 2 (OEIS A007508).",
+            "why": "Prüft, ob die richtigen Zahlen stehen bleiben und nicht nur richtig viele."
+          },
+          "integral": {
+            "title": "Geschätzt statt gezählt",
+            "setting": "Zahlen bis 1000, noch nicht gesiebt.",
+            "reads": "Bei 1000 liegt li(x) um 10 über den 168 gezählten Primzahlen, auf Ganze gerundet (Wikipedia).",
+            "why": "Prüft die Kachel «Geschätzt». Erlaubt ist die Rundung der Tabelle, also ein halbes Stück."
+          },
+          "euclid": {
+            "title": "59 fehlte auf der Liste",
+            "setting": "Liste 2, 3, 5, 7, 11, 13.",
+            "reads": "2 · 3 · 5 · 7 · 11 · 13 + 1 = 30 031 = 59 · 509 (Wikipedia). Die kleinere der beiden ist 59.",
+            "why": "Prüft den Fall, in dem das Ergebnis selbst keine Primzahl ist."
+          },
+          "mullin": {
+            "title": "Von der 2 bis zur 6 221 671",
+            "setting": "Liste 2, 3, 7, 43, 13, 53, 5.",
+            "reads": "Setzt man von der 2 aus immer die kleinste gefundene Primzahl dazu, ist die achte 6 221 671 (OEIS A000945).",
+            "why": "Prüft die ganze Kette: Ein Fehler unterwegs führt zu anderen Zahlen."
+          }
+        }
+      },
+      "symbols": {
+        "primes_count": "Zahl der Primzahlen bis x",
+        "primes_twins": "Zahl der Paare von Primzahlen mit Abstand 2 bis x",
+        "primes_li": "Integral von 1/ln t von 0 bis x",
+        "primes_q": "Produkt der Liste plus 1"
+      }
+    }
+  }
+}

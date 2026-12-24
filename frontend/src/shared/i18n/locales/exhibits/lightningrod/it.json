@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "lightningrod": {
+      "at": {
+        "storm": "Su molti tetti ci sono aste di metallo collegate alla terra. Non tengono lontano il fulmine. Lo captano e ne portano la corrente nel suolo senza passare per la casa. Ma fin dove arriva la loro protezione?",
+        "page": "Qui fa rotolare una sfera su una casa. Il suo centro è la punta del fulmine appena prima che colpisca. Metta delle aste e guardi dove la sfera tocca ancora il tetto."
+      },
+      "view_scene": "Una casa dal tetto piano vista di lato, con delle aste; il fulmine scende, e intorno alla sua punta una sfera che tocca qualcosa",
+      "view_chart": "Quale parte dei fulmini colpisce il tetto, secondo la distanza di salto",
+      "play": {
+        "title": "La sfera rotola sulla casa",
+        "hint": "Faccia rotolare la sfera e osservi il rosso: lì il fulmine colpisce il tetto. Provi poi con due aste, e dopo con un fulmine debole.",
+        "pair": "Due aste ai bordi",
+        "weak": "Fulmine debole",
+        "radius": "Distanza di salto del fulmine",
+        "radius_hint": "Fin qui arriva l'ultimo salto, e questo è il raggio della sfera. Più forte è il fulmine, più lontano va. Sono segnati i quattro livelli della norma: 20, 30, 45 e 60 m.",
+        "rods": "Aste sul tetto",
+        "rods_hint": "Una sola sta al centro. Due o più si distribuiscono in modo uguale da un bordo all'altro.",
+        "rod": "Altezza delle aste",
+        "house": "Altezza della casa",
+        "leader": "Dove scende il fulmine",
+        "leader_hint": "Misurato dal centro della casa. Il tetto va da −15 a 15 m.",
+        "caption": "Sezione di una casa con un tetto piano largo 30 m. Tratteggiata la sfera intorno alla punta del fulmine, spesso il suo ultimo salto. Blu è ciò che la sfera non raggiunge mai, rosso il tetto che tocca. Lo zigzag in alto è inventato.",
+        "current_tile": "Corrente del fulmine",
+        "needed_tile": "Altezza necessaria",
+        "needed_note": "perché la sfera non tocchi il tetto",
+        "needed_none": "nessuna asta messa",
+        "needed_never": "Nessuna altezza basta: il centro è troppo lontano dal bordo",
+        "share_tile": "Colpiscono il tetto",
+        "catch_tile": "Larghezza di captazione",
+        "catch_note": "da questa striscia i fulmini vanno alla casa o alle aste",
+        "status": {
+          "rod": "Questo fulmine colpisce un'asta.",
+          "edge": "Questo fulmine colpisce il bordo del tetto.",
+          "roof": "Questo fulmine colpisce il tetto piano.",
+          "ground": "Questo fulmine colpisce il suolo accanto alla casa.",
+          "safe": "In questo modello nessun fulmine così forte o più forte arriva al tetto stesso.",
+          "open": "Dei fulmini così forti che vanno alla casa o alle aste, in questo modello circa il {{share}} % colpisce il tetto stesso.",
+          "few": "Dei fulmini così forti che vanno alla casa o alle aste, in questo modello meno dell'1 % colpisce il tetto stesso.",
+          "bare": "Senza asta ogni fulmine che va alla casa colpisce il tetto."
+        }
+      },
+      "scene": {
+        "radius": "Distanza di salto: {{r}} m"
+      },
+      "chart": {
+        "axis": "% dei fulmini su casa e aste che colpiscono il tetto",
+        "across": "distanza di salto in m",
+        "caption": "Tanti colpiscono il tetto se ovunque scendono altrettanti fulmini della stessa forza, con le aste che ha scelto. A sinistra i fulmini deboli, a destra quelli forti. Da I a IV sono i livelli della norma."
+      },
+      "sweet": {
+        "trick": "Il trucco: il fulmine forte è più facile da captare di quello debole. Il forte salta lontano, la sua sfera è grande e resta appoggiata sulle aste. Il debole deve avvicinarsi di più. La sua sfera è piccola e affonda tra le aste.",
+        "numbers": "In numeri: due aste di 3 m ai bordi del tetto distano 30 m. Una sfera di 45 m affonda tra loro di 2,6 m e non tocca il tetto. Una di 20 m affonderebbe di 6,8 m. Si appoggia sul tetto, e nel modello lo colpisce circa il 13 % di questi fulmini deboli. Con una terza asta al centro sono solo 1,5 m, e il tetto è libero.",
+        "study": "Lo dicono anche calcoli più dettagliati: conta il bordo. Per un edificio di 40 m per 40 m alto 10 m, uno studio della TU Ilmenau è arrivato nel 2022 al 61 % di fulmini captati con un'asta al centro, e a oltre il 99 % con fili lungo tutto il bordo del tetto."
+      },
+      "model": {
+        "leader": "Il fulmine scende dalla nuvola per lo più come un precursore poco luminoso, a passi di circa 50 m. Solo alla fine si decide che cosa colpisce: quando la sua punta è abbastanza vicina a un oggetto, salta il resto in un colpo solo. Fin dove arriva quest'ultimo salto si chiama distanza di salto.",
+        "ball": "Tutto ciò che il fulmine può ora raggiungere sta in una sfera intorno alla sua punta. Il modello suppone che scenda in verticale e colpisca la prima cosa che questa sfera tocca. Perciò gli esperti la fanno rotolare con la mente su un edificio e parlano di metodo della sfera rotolante. Dove la sfera non arriva c'è lo spazio protetto.",
+        "current": "Più forte è la corrente del fulmine, più lontano salta. La formula è un'approssimazione ricavata da osservazioni. Secondo essa 20 m corrispondono a una corrente di 2,9 kA. Un fulmine negativo medio di 30 kA arriverebbe a 91 m, più di quanto il cursore qui permetta.",
+        "sag": "Tra due aste la sfera affonda. Se le aste sono più alte di questa profondità, non tocca il tetto tra di loro.",
+        "sag_numbers": "Per questo un'asta in più spesso aiuta più di una più alta: metà distanza significa solo circa un quarto della profondità.",
+        "reach": "A questa distanza dal piede di una punta la sfera tocca di nuovo la superficie su cui essa sta. Fin lì arriva la sua ombra. La formula vale finché la punta è più bassa del raggio della sfera.",
+        "attract": "L'asta attira il fulmine? In questo modello solo perché rende la casa più alta: due aste di 3 m ai bordi allargano la striscia da cui vengono i fulmini del livello III da 87 a 93 m, dell'8 %.",
+        "after": "Captare è solo l'inizio. La corrente deve andare nella terra attraverso dei fili, e lì si allarga. Secondo il servizio meteorologico degli Stati Uniti questa corrente nel suolo è la causa più frequente di morti e ferite da fulmine; è tanto più pericolosa quanto più distanti sono i punti in cui un corpo tocca il suolo. MeteoSvizzera raccomanda perciò, in campo aperto durante i fulmini, di accovacciarsi con i piedi uniti e il minor contatto possibile con il suolo, e di non sdraiarsi.",
+        "car": "Le autorità svizzere consigliano di cercare riparo in un edificio o in auto durante un temporale. Perché un involucro di metallo tiene fuori il fulmine lo mostra la gabbia:",
+        "thunder": "E perché il fulmine finisce subito, ma il tuono no:"
+      },
+      "levels": {
+        "caption": "I quattro livelli della norma IEC 62305-1. Il livello I è il più severo: la sua sfera è la più piccola.",
+        "level": "Livello",
+        "radius": "Raggio della sfera",
+        "current": "Corrente minima",
+        "share": "Fulmini più forti"
+      },
+      "computed": {
+        "section": "Si calcola in una sezione attraverso le aste. Il tetto piano è largo 30 m. Niente è simulato passo per passo, tutto segue da cerchi e triangoli.",
+        "rest": "Qui si ferma la punta se scende nel punto x. Per ogni punto di aste, tetto e suolo più vicino di r si calcola a quale altezza la sfera lo tocca. Vince il valore più alto: lì cade il fulmine.",
+        "share": "La quota del tetto: la larghezza da cui i fulmini vanno al tetto stesso, divisa per la larghezza da cui vanno alla casa o alle aste. Si suppone che ovunque ne scendano altrettanti, tutti ugualmente forti.",
+        "left_out": "Manca molto: la terza dimensione, perché accanto a una fila di aste la sfera affonda di più; i fulmini che si ramificano o vengono di lato e colpiscono anche i muri; e tutto ciò che segue, cioè fili, messa a terra e scintille dentro la casa.",
+        "real": "Anche la sfera stessa è solo un modello. Gli esperti riferiscono di tracce di fulmini a circa un metro dai punti che tocca. E dice dove un fulmine può cadere, non con quale probabilità. Perciò questa pagina non è un progetto per una casa."
+      },
+      "symbols": {
+        "r": "distanza di salto, raggio della sfera",
+        "I": "corrente massima del fulmine, in migliaia di ampere",
+        "p": "quanto affonda la sfera tra le aste",
+        "d": "distanza tra le due aste",
+        "a": "portata dell'ombra",
+        "t": "altezza della punta sopra la superficie",
+        "y": "altezza della punta del fulmine dal suolo quando la sfera tocca",
+        "x": "punto in cui scende il fulmine",
+        "ti": "posizione e altezza di un punto di asta, tetto o suolo",
+        "s": "quota dei fulmini che colpiscono il tetto stesso",
+        "broof": "larghezza da cui i fulmini vanno al tetto stesso",
+        "b": "larghezza di captazione: da cui i fulmini vanno alla casa o alle aste"
+      }
+    },
+    "checks": {
+      "cases": {
+        "lightningrod": {
+          "sag": {
+            "title": "Tra due aste: 2,57 m di profondità",
+            "setting": "Sfera di 45 m, due aste di 3 m, distanti 30 m.",
+            "reads": "La tabella di un produttore di protezioni contro i fulmini indica, per 30 m di distanza e un raggio di 45 m, un abbassamento di 2,57 m.",
+            "why": "Verifica quanto scende la sfera tra due aste, e quindi se bastano aste di 3 m."
+          },
+          "dense": {
+            "title": "Tre aste contro i fulmini deboli: 1,46 m",
+            "setting": "Sfera di 20 m, tre aste di 3 m, a 15 m l'una dall'altra.",
+            "reads": "La stessa tabella indica, per 15 m di distanza e un raggio di 20 m, un abbassamento di 1,46 m.",
+            "why": "Verifica insieme la distribuzione delle aste e la sfera più piccola: la terza asta tiene lontani dal tetto anche i fulmini del livello I."
+          },
+          "single": {
+            "title": "Una sola asta: punta a 16,3 m",
+            "setting": "Sfera di 60 m, casa di 6 m, al centro un'asta di 10,4 m.",
+            "reads": "La tabella dell'associazione tedesca di elettrotecnica (VDE) indica, per un oggetto alto 6 m il cui bordo dista 15 m dall'asta, al livello IV una punta a 16,3 m dal suolo.",
+            "why": "Verifica la protezione del bordo del tetto: la sfera sta al suolo accanto alla casa e si appoggia insieme al bordo e all'asta."
+          },
+          "current": {
+            "title": "Distanza di salto di 60 m: 16 kA",
+            "setting": "Sfera di 60 m, due aste di 3 m.",
+            "reads": "La norma assegna al livello IV un raggio di 60 m e una corrente minima di 16 kA.",
+            "why": "Verifica la formula tra corrente e distanza di salto. Dà 15,7 kA; la norma arrotonda a numeri interi."
+          },
+          "catch": {
+            "title": "Una casa senza asta: 86,6 m di captazione",
+            "setting": "Sfera di 45 m, casa di 10 m, nessuna asta.",
+            "reads": "La formula della VDE dice a quale distanza da un oggetto alto la sfera tocca il suolo.",
+            "why": "Verifica quanto suolo la casa copre accanto a sé. Su questo valore si basano tutte le percentuali.",
+            "step": "Con un'altezza di 10 m e un raggio di 45 m la formula dà 28,3 m. Ai due lati del tetto largo 30 m fa 86,6 m."
+          },
+          "slip": {
+            "title": "Tra le aste: 4,8 %",
+            "setting": "Sfera di 30 m, due aste di 3 m su una casa di 10 m.",
+            "reads": "La stessa formula dice fin dove arriva l'ombra di un'asta sul tetto e fin dove quella di casa e asta al suolo.",
+            "why": "Verifica la quota dei fulmini che colpiscono il tetto stesso: al livello II è ancora una striscia stretta al centro.",
+            "step": "Ogni asta copre 13,08 m di tetto. Di 30 m ne restano aperti 3,85. Casa e asta insieme sono alte 13 m e coprono il suolo per 24,72 m; con il tetto la larghezza di captazione è 79,44 m. 3,85 diviso 79,44 fa 4,8 %."
+          }
+        }
+      },
+      "symbols": {
+        "lightningrod_p": "abbassamento della sfera",
+        "lightningrod_r": "raggio della sfera",
+        "lightningrod_d": "distanza tra le aste",
+        "lightningrod_H": "altezza necessaria della punta dal suolo",
+        "lightningrod_A": "distanza del bordo del tetto dall'asta",
+        "lightningrod_h": "altezza della casa",
+        "lightningrod_I": "corrente massima del fulmine",
+        "lightningrod_b": "larghezza di captazione",
+        "lightningrod_B": "larghezza del tetto",
+        "lightningrod_a": "ombra di una punta di questa altezza",
+        "lightningrod_t": "altezza di un'asta sopra il tetto",
+        "lightningrod_T": "altezza di casa e asta insieme",
+        "lightningrod_s": "quota dei fulmini che colpiscono il tetto"
+      }
+    }
+  }
+}

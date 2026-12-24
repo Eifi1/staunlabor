@@ -12,7 +12,7 @@ there, with its table. It gives no turnover number, since the enzyme could not b
 counted then, so the picture's clock is in units of it and the page says so.
 
 The page draws the browser port (``simulate/enzyme.ts``), held to this engine by
-``engine-cases.json``; the equations without the steady state are the engine's
+``simulate/cases``; the equations without the steady state are the engine's
 alone. The expected values are the sources' formulas and readings by hand.
 """
 

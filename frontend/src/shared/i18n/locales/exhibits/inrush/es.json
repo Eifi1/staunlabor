@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "inrush": {
+      "at": {
+        "bulb": "Una bombilla cuyo hilo de tungsteno se ha vuelto más fino en un punto. En el modelo, ese punto aún aguantaría la luz continua. Pulse «Encender» y obsérvelo con la lupa.",
+        "play": "Ajuste cuánto diámetro falta allí e intente encender la misma lámpara sin dañarla: con una tensión que sube despacio o con un hilo que ya está caliente."
+      },
+      "view_scene": "Una bombilla y, a su lado, bajo una lupa, el punto fino de su hilo, ambos con el color de su calor",
+      "view_chart": "Arriba la corriente, abajo la temperatura del hilo y del punto fino, desde el encendido",
+      "view_limit": "Lo caliente que se pone un punto al que le falta cada vez más diámetro: al encender y con luz continua",
+      "scene": {
+        "current": "Corriente",
+        "wire": "Hilo",
+        "spot": "punto fino",
+        "parted": "fundido"
+      },
+      "chart": {
+        "current": "Corriente",
+        "heat": "Temperatura",
+        "melts": "El tungsteno se funde:",
+        "spot": "punto fino",
+        "wire": "resto del hilo",
+        "dashed": "a trazos: con luz continua",
+        "time": "tiempo hasta",
+        "caption": "La corriente es mayor en el primer instante y baja mientras el hilo se calienta. El punto fino se adelanta al resto del hilo."
+      },
+      "limit": {
+        "start": "al encender",
+        "steady": "con luz continua",
+        "heat": "Temperatura más alta",
+        "melts": "el tungsteno se funde",
+        "thinner": "parte del diámetro que falta",
+        "caption": "La lámpara de 100 vatios del modelo, encendida en frío. Donde una línea llega al punto de fusión, la lámpara se funde."
+      },
+      "play": {
+        "title": "Encender",
+        "hint": "Una lámpara para 120 V. El tiempo corre muy ralentizado; el control del tiempo se detiene en cualquier momento.",
+        "caption": "A la izquierda la lámpara, a la derecha su punto fino, ampliado. Aquí el tiempo pasa {{times}} veces más despacio.",
+        "switch_on": "Encender",
+        "lamp": "Lámpara",
+        "thinner": "Punto fino: falta",
+        "thinner_hint": "La parte del diámetro que falta en ese punto. La marca indica desde dónde se funde con este arranque.",
+        "ramp": "La tensión sube en",
+        "ramp_hint": "0 significa toda la tensión de golpe, como con un interruptor corriente.",
+        "start": "Hilo antes de encender",
+        "start_hint": "293 K son 20 °C. Hacia 800 K un hilo empieza a ponerse al rojo.",
+        "time": "Tiempo desde el encendido",
+        "time_hint": "Muestra cada momento por separado.",
+        "current_tile": "Corriente máxima",
+        "current_note": "{{times}} veces la corriente con luz continua, {{a}} A",
+        "resistance_tile": "Resistencia a 20 °C",
+        "resistance_note": "con luz continua {{ohm}} Ω",
+        "peak_tile": "Punto fino como máximo",
+        "steady_tile": "Punto fino con luz continua",
+        "limit_tile": "Lo que puede faltar con este arranque",
+        "limit_note": "con luz continua {{share}}",
+        "lit_tile": "90 % de la luz tras",
+        "never_lit": "se fundió antes",
+        "wear_tile": "El punto fino se evapora más rápido",
+        "wear_note": "en su momento más caliente, {{times}} veces más rápido que el hilo con luz continua",
+        "life_tile": "Duración con luz continua",
+        "status": {
+          "off": "La corriente está cortada, el hilo está a {{k}} K.",
+          "running": "La corriente está encendida.",
+          "rising": "Tras {{ms}} ms la corriente es de {{a}} A. El hilo está a {{wire}} K, el punto fino a {{spot}} K.",
+          "melted": "Fundida tras {{ms}} ms: el punto fino se derrite cuando el resto del hilo está solo a {{wire}} K.",
+          "would_hold": "Con luz continua estaría a {{spot}} K y aguantaría.",
+          "never_holds": "También se derretiría con luz continua.",
+          "even": "El hilo tiene el mismo grosor en todas partes y aguanta. Con luz continua está a {{wire}} K.",
+          "held": "La lámpara aguanta: el punto fino llega como máximo a {{peak}} K, y a {{spot}} K con luz continua."
+        }
+      },
+      "model": {
+        "intro": "Un metal frío conduce mejor que uno caliente. En el tungsteno, el metal del filamento, la diferencia es muy grande.",
+        "resistance": "La resistencia crece algo más rápido que la temperatura, contada desde el cero absoluto. El exponente está ajustado a mediciones.",
+        "wire": "La corriente calienta el hilo, su brillo lo enfría. Lo que sobra lo calienta más, hasta que ambos se igualan.",
+        "numbers": "La lámpara de 100 vatios del modelo tiene 9,2 Ω en frío y 144 Ω en caliente. Por eso en el primer instante pasan 13,0 A en lugar de 0,83 A, 15,6 veces más, y calientan con 1558 W. Tras 10 ms aún es 2,4 veces más. Con luz continua el hilo está a 2814 K.",
+        "spot_intro": "Por el punto fino pasa la misma corriente que por todo el hilo. Allí tiene menos sitio: calienta más, y hay menos metal que calentar.",
+        "spot": "Si queda la parte d del diámetro, el calentamiento es 1/d² veces mayor, el metal es d² veces el del hilo y la superficie que brilla, d veces la suya. Con d = 0,9 el punto se calienta al principio 1,5 veces más rápido.",
+        "steady": "Con luz continua el punto fino está solo un poco más caliente que el resto del hilo: con d = 0,9 son 3054 K en lugar de 2814 K.",
+        "wear": "El tungsteno caliente se evapora. Con solo un poco más de calor lo hace mucho más rápido, y el punto fino se vuelve aún más fino.",
+        "wear_numbers": "Si en un punto falta el 5 %, con luz continua está a 2929 K y se evapora 3,6 veces más rápido que el resto del hilo. Si siguiera igual de caliente, en el modelo duraría 0,95/3,6, es decir, el 26 % de la vida de ese hilo; en realidad se calienta más cuanto más fino se vuelve. Al encender en frío llega por un momento a 3151 K y entonces se evapora 34 veces más rápido que el resto del hilo con luz continua. Eso pasa pronto: en el modelo, un encendido solo lo desgasta tanto de más como algo menos de medio segundo encendida. Así que se afina sobre todo con luz continua. Cuando es bastante fino, se derrite en el siguiente encendido.",
+        "real": "El modelo supone un punto fino de algunos milímetros de largo. En 21 ms el calor avanza cerca de un milímetro por el tungsteno; un punto más corto lo enfrían sus vecinos y aguanta más. Que los puntos finos se funden al encender lo describe también la Wikipedia alemana; los números de aquí son del modelo, no medidos.",
+        "glow": "Por qué el hilo se pone primero rojo y luego blanco lo muestra otro objeto:"
+      },
+      "computed": {
+        "system": "Dos ecuaciones avanzan juntas: la temperatura del hilo fija la corriente, y la corriente calienta el punto fino. Cuando este se funde, el circuito queda abierto y el hilo se enfría.",
+        "step": "El paso de tiempo es corto mientras algo se calienta rápido: el hilo y el punto fino ganan como mucho unos 8 K en un paso.",
+        "solved": "Se calcula con el método clásico de Runge-Kutta. Lo fino que puede ser el punto como máximo se halla dividiendo por dos dieciséis veces. La longitud, el grosor y la temperatura de los hilos de las cuatro lámparas proceden de un artículo de D. C. Agrawal (2017), según datos de General Electric.",
+        "left_out": "Se dejan fuera el calor que avanza por el hilo, el gas de la bombilla, los cables de entrada y el arco que puede seguir cuando el hilo se rompe. Aquí la tensión es constante. En la red oscila; si se enciende en su cresta, la corriente del primer instante es aún √2 veces mayor."
+      },
+      "sweet": {
+        "trick": "Con luz continua el hilo caliente limita la corriente, para toda la lámpara y también para el punto fino. Al encender, el resto del hilo aún está frío y deja pasar mucha corriente. El punto fino ya está caliente y aun así recibe la corriente de una lámpara fría.",
+        "numbers": "Por eso sobrepasa su temperatura posterior. Si falta el 10 % del diámetro, se funde en el modelo tras 21 ms a 3695 K, cuando el resto del hilo está solo a 1849 K. Al encender en frío puede faltar como máximo el 9,6 %, con luz continua el 30 %. Una lámpara puede, pues, brillar con un punto fino y no sobrevivir al siguiente encendido.",
+        "gentle": "Ayuda evitar la corriente grande. Si la tensión sube durante medio segundo, el mismo punto llega solo a 3061 K; si el hilo está antes a 800 K, a 3291 K. Aguanta ambas cosas."
+      },
+      "symbols": {
+        "R": "resistencia del hilo",
+        "R0": "resistencia a 20 °C",
+        "T": "temperatura del hilo",
+        "T0": "temperatura ambiente, 293 K",
+        "m": "masa del hilo",
+        "c": "calor específico del tungsteno, que crece con la temperatura",
+        "V": "tensión, 120 V",
+        "sigma": "constante de Stefan-Boltzmann",
+        "epsilon": "emisividad: cuánto brilla el tungsteno comparado con un cuerpo negro",
+        "delta": "parte de la superficie que irradia hacia fuera; el resto de la espiral se ilumina a sí misma",
+        "A": "superficie del hilo",
+        "t": "tiempo",
+        "d": "diámetro del punto fino dividido por el del hilo",
+        "Ts": "temperatura del punto fino",
+        "I": "corriente, la misma en todo el hilo",
+        "Rs": "resistencia que tendría todo el hilo a la temperatura del punto fino",
+        "w": "cuántas veces más rápido se evapora el punto fino",
+        "H": "calor de vaporización del tungsteno, 774 kJ/mol",
+        "Rgas": "constante de los gases",
+        "h": "paso de tiempo",
+        "te": "tiempo mostrado",
+        "rate": "calentamiento más rápido en ese momento"
+      }
+    },
+    "checks": {
+      "cases": {
+        "inrush": {
+          "cold": {
+            "title": "En frío, un quinceavo de la resistencia",
+            "setting": "100 W, hilo uniforme, frío, tensión completa.",
+            "reads": "Wikipedia (en): una lámpara de 100 vatios para 120 V tiene 144 Ω encendida y unos 9,5 Ω en frío.",
+            "why": "Comprueba el salto de la corriente: 15,6 veces frente a 15,2 veces. Se admite un 5 %, pues la fuente redondea."
+          },
+          "burns": {
+            "title": "El hilo está a 2814 K",
+            "setting": "100 W, hilo uniforme, frío, tensión completa.",
+            "reads": "D. C. Agrawal (2017), tabla IIb: 2814 K con luz continua, el 88 % de la superficie irradia hacia fuera.",
+            "why": "Comprueba que calentamiento y brillo son iguales a la temperatura de la fuente: 2814 K en ambos lados."
+          },
+          "lit": {
+            "title": "Brillante tras 0,13 s",
+            "setting": "100 W, hilo uniforme, frío, tensión completa.",
+            "reads": "General Electric, citado por Agrawal: el 90 % de la luz llega de media tras 0,13 s.",
+            "why": "Comprueba el calentamiento con una medición: 0,11 s en el modelo. Se admite un 20 %; al modelo le faltan el gas y los cables."
+          },
+          "lit_large": {
+            "title": "La lámpara grande tarda 0,67 s",
+            "setting": "1000 W, hilo uniforme, frío, tensión completa.",
+            "reads": "La misma tabla: 0,67 s para la lámpara de 1000 vatios.",
+            "why": "Comprueba el modelo donde peor acierta: 0,54 s. Se admite un 25 %."
+          },
+          "service": {
+            "title": "Un 1 % más fino cuesta un cuarto de la vida",
+            "setting": "100 W, falta el 1 % del diámetro, frío, tensión completa.",
+            "reads": "Wikipedia (en): una variación del diámetro de solo el 1 % reduce la vida útil un 25 %.",
+            "why": "Comprueba lo rápido que se evapora el punto fino: 23 % en el modelo. Se admite un 10 % de desviación de la regla."
+          },
+          "spot": {
+            "title": "Un 10 % más fino: un 8,5 % más caliente",
+            "setting": "100 W, falta el 10 % del diámetro, frío, tensión completa.",
+            "reads": "Agrawal: la resistencia crece como T elevado a 1,214, el brillo como T elevado a 4 y la emisividad como T elevado a 1,0748.",
+            "why": "Comprueba la temperatura del punto fino con luz continua: 1,085 veces la del hilo por ambos caminos.",
+            "step": "La fuente no habla de puntos finos. Si el punto está r veces más caliente, la corriente lo calienta r^1,214/d² veces más y brilla d·r^5,0748 veces más. Hallado dividiendo por dos hasta que ambos se igualan."
+          }
+        }
+      },
+      "symbols": {
+        "inrush_R": "resistencia del hilo caliente",
+        "inrush_R0": "resistencia a 20 °C",
+        "inrush_T": "temperatura del hilo",
+        "inrush_T0": "temperatura ambiente, 293 K",
+        "inrush_V": "tensión, 120 V",
+        "inrush_sigma": "constante de Stefan-Boltzmann",
+        "inrush_epsilon": "emisividad del tungsteno",
+        "inrush_delta": "parte de la superficie que irradia hacia fuera",
+        "inrush_A": "superficie del hilo",
+        "inrush_t90": "tiempo hasta el 90 % de la luz",
+        "inrush_d": "diámetro del punto fino dividido por el del hilo",
+        "inrush_w": "cuántas veces más rápido se evapora el punto fino",
+        "inrush_r": "temperatura del punto fino dividida por la del hilo"
+      }
+    }
+  }
+}

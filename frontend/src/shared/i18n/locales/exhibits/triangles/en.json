@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "triangles": {
+      "at": {
+        "lamp": "A lamp with a small bulb stands in front of a wall, here 2 m from it. The wall is painted with a pattern of equilateral triangles, here each 40 cm along every side.",
+        "hold": "You hold a cardboard triangle in the light: equilateral, right-angled, long and thin, or obtuse. Its shadow falls on the wall, mostly skewed and distorted.",
+        "any": "Tilt it, turn it and move it until its shadow covers one of the wall's triangles exactly. It works with each of the four, the long, thin one too."
+      },
+      "view_scene": "The lamp, the triangle and the wall from the side and above",
+      "view_wall": "The wall from the front, with the shadow",
+      "view_map": "Which triangle shapes this lamp's light can throw as equilateral ones",
+      "scene": {
+        "lamp": "Lamp",
+        "wall": "Wall"
+      },
+      "map": {
+        "corner": "{{corner}} 180°"
+      },
+      "play": {
+        "title": "Holding the triangle in the light",
+        "hint": "Tilt and turn the plane you hold the triangle in, and move it towards the lamp or the wall. The page lays the triangle into that plane where it best covers the plane's cut of the light.",
+        "find": "Find the pose",
+        "flat": "Hold it flat",
+        "triangle": "Triangle",
+        "triangles": {
+          "equilateral": "Equilateral",
+          "right": "Right-angled",
+          "thin": "Thin",
+          "obtuse": "Obtuse"
+        },
+        "tilt": "Tilt",
+        "tilt_hint": "Positive tips the top edge towards the wall. At 0° the plane is parallel to the wall.",
+        "turn": "Turn",
+        "turn_hint": "Positive turns the right edge towards the lamp.",
+        "distance": "Plane's distance from the lamp",
+        "distance_hint": "Where the plane crosses the perpendicular from the lamp to the wall.",
+        "lamp": "Lamp's distance from the wall",
+        "lamp_hint": "The nearer the lamp is to the wall, the wider its light fans out.",
+        "miss": "Largest miss",
+        "spread": "Light's fan θ",
+        "mid": "Midpoint of AB in the shadow",
+        "cross": "Cross-ratio in the shadow",
+        "caption": "Left, the lamp, its light to the corners of the wall's triangle (lines), where the plane cuts that light (dashed), your triangle and its shadow. Right, the wall from the front: the triangle in front of the lamp outlined, the shadow with its corners A, B, C and the way (dashed) to the corners they should cover.",
+        "cut": {
+          "sides": "The plane cuts a triangle of {{cut}} cm from the light; yours measures {{held}} cm.",
+          "none": "The plane misses the light to corner {{corner}} of the wall's triangle."
+        },
+        "poses": {
+          "none": "From this lamp there is no pose in which this triangle's shadow covers.",
+          "one": "From this lamp there is one pose in which its shadow covers.",
+          "some": "From this lamp there are {{n}} poses in which its shadow covers.",
+          "at": "Pose {{k}} of {{n}}."
+        },
+        "status": {
+          "covers": "The shadow covers the wall's triangle: no corner is 5 mm off.",
+          "misses": "The shadow misses the wall's triangle by up to {{miss}} cm.",
+          "behind": "The triangle reaches behind the lamp and throws no whole shadow.",
+          "wall": "The triangle goes through the wall."
+        }
+      },
+      "trick": {
+        "caption": "Each dot is a triangle shape with angles in whole multiples of 5°: at the top the angle at A is large, on the left the one at B, on the right the one at C, the equilateral triangle in the middle. Filled where the light of the lamp {{lamp}} m from the wall can be cut in it: {{possible}} of {{all}}. Dashed, an angle equal to the fan θ = {{theta}}°; dotted, a right angle. The rings are the four cardboard triangles, the one held filled."
+      },
+      "sweet": {
+        "trick": "The light keeps only straight lines. Each corner of your triangle throws its shadow where its ray meets the wall; when the three corners lie on the three rays to the corners of one of the wall's triangles, the shadow covers that triangle. What is near the lamp grows large, what is near the wall hardly at all: held at a slant, a triangle is stretched one way and barely the other.",
+        "numbers": "The long, thin triangle, 15 cm wide and 60 cm long, covers when it stands almost along the light: tilted 70.9°, its tip 1.32 m and its short side 0.755 m from the lamp, or tilted 84.1° the other way, its tip only 15.9 cm from the lamp. Not every shape works: from 2 m the light to two corners fans out by θ = 11.4°, and a corner held at the lamp has exactly that angle. The map finds every shape with at most one angle below θ, 583 of 595, and none with two. The obtuse triangle with 120° and two 30° angles works only once the lamp is at least 0.74 m from the wall; from 0.5 m only the equilateral one finds a pose."
+      },
+      "model": {
+        "intro": "The lamp is a point, H from the wall. A point of your triangle, z in front of the lamp (along the perpendicular to the wall) and (x, y) to the side, throws its shadow where the line from the lamp through it meets the wall. By the intercept theorem:",
+        "shadow": "What is nearer the lamp grows, by the factor H/z. Held halfway to the wall, the shadow is twice the size: at the page's start it is 30 cm wide and misses the wall's triangle by up to 56.3 cm.",
+        "lines": "Straight lines stay straight, and a triangle becomes a triangle again. Lengths, angles and even ratios of lengths change as soon as the triangle stands at a slant. Only the cross-ratio of four points on a line is kept, on the side AB for instance of A, B, its midpoint M and the quarter point Q:",
+        "cross": "The cross-ratio: 3 on the cardboard and 3 again in the shadow, however the triangle stands. The segments count with their sign, positive in one direction along the line.",
+        "midpoint": "The midpoint, on the other hand, does not stay the midpoint. Its shadow divides the side's shadow in the ratio of the depths z of its ends, a step from the shadow's formula. With the thin triangle's tip held 15.9 cm from the lamp, the shadow of AB's midpoint lies 82.6 % of the way from A, in the other pose 36.4 %.",
+        "pose_intro": "When does the shadow cover? Exactly when each corner lies on the ray to the matching corner on the wall, s₁, s₂ and s₃ from the lamp. The triangle's sides join these points, and the law of cosines gives three equations for the three distances:",
+        "pose": "The perspective-three-point problem (P3P): given the sides a, b, c and the angles α, β, γ between the rays at the lamp, find the distances. Grunert reduced it in 1841 to an equation of the fourth degree; it has at most four real solutions, mostly two.",
+        "grunert": "So there are mostly two poses: the thin, the right-angled and the obtuse triangle have two each from 2 m. The equilateral one has four: flat on the wall, where it is its own shadow, and three tilted by 13.2°, in which two corners stay on the wall and the third stands 1.934 m from the lamp. With the lamp in front of the triangle's middle, the three rays are equally far apart, by the angle θ:",
+        "spread": "The light's fan, the angle between the rays to two corners, from the law of cosines in the triangle lamp–corner–corner. The nearer the lamp stands to the wall, the wider the light fans out.",
+        "numbers": "From 2 m, θ = 11.4°; from 1 m, 22.5°; from 0.5 m, 42.6°; and from 4 m, 5.7°."
+      },
+      "computed": {
+        "system": "The page needs no time loop: it computes everything in your browser, in the same steps as the page's engine. For the poses it walks along the third equation. With corners 1 and 2 on their rays, c apart, an angle φ describes every possibility; the second equation gives two distances of corner 3 for it, and of the first a remainder r(φ) is left:",
+        "walk": "The page walks through φ in 2000 steps, for both signs, and halves every interval in which the remainder changes sign until it cannot be halved any further. Two solutions closer together than a step are missed; that only happens at the edge of what is possible, where two poses merge.",
+        "fit_intro": "So that you only have to hold the plane, the page lays the triangle into it itself: where it covers the plane's cut of the light best, any corner on any, and the front or the back towards the light.",
+        "fit": "The turn ϑ that makes the sum of the squared distances between the corners least, and that sum E: the Procrustes problem in the plane, solved in closed form. Of the six ways to match the corners and the two sides, the page takes the one with the least E.",
+        "left_out": "Left out: the lamp's size (a point, so sharp shadows); the cardboard's thickness; the hand in the light; the sizes of the museum's triangles, which its description does not give (the page takes 40 cm for the wall's). A pose counts only if every corner lies between the lamp and the wall and the plane is tilted or turned by 89° at most."
+      },
+      "symbols": {
+        "xy_wall": "the point's shadow on the wall, from the middle of the triangle there",
+        "xy": "the point across the perpendicular from the lamp to the wall",
+        "z": "the point in front of the lamp, along the perpendicular",
+        "H": "from the lamp to the wall",
+        "AB": "two corners of your triangle",
+        "MQ": "the midpoint of AB and the quarter point from A",
+        "signed": "segments on the line, with their sign",
+        "t": "where the midpoint's shadow lies on AB's shadow, as a share from A",
+        "zAB": "the depths of A and B in front of the lamp",
+        "s": "the corners' distances from the lamp, along their rays",
+        "abc": "the triangle's sides, a = |BC|, b = |CA|, c = |AB|",
+        "angles": "the angles at the lamp between the rays to corners 2 and 3, 1 and 3, 1 and 2",
+        "theta": "the fan, the angle between the rays to two corners",
+        "R": "from the middle of the wall's triangle to a corner",
+        "side": "the side of the wall's triangles, 40 cm",
+        "phi": "the angle at corner 1 in the triangle lamp–corner 1–corner 2",
+        "r": "the first equation's remainder",
+        "x_held": "the corners of your triangle, from their centroid",
+        "y_cut": "the corners of the cut, from their centroid",
+        "vartheta": "your triangle's turn in the plane",
+        "E": "the sum of the squared distances between the corners"
+      }
+    },
+    "checks": {
+      "cases": {
+        "triangles": {
+          "parallel": {
+            "title": "Parallel to the wall: a cut of 0.20 m",
+            "setting": "The page's start: the thin triangle held flat, the plane 1 m from the lamp, the lamp 2 m from the wall.",
+            "reads": "Two rays from a point S, cut by two parallels: the segments on the parallels are in the ratio of the distances from S, |AC|/|BD| = |SA|/|SB|; with more rays this holds for every segment on the parallels. The image plane lies a distance f in front of the center of perspectivity.",
+            "why": "Checks where the plane cuts the light. By hand: 0.40 m · 1 m/2 m = 0.20 m. A cut at the wrong distance or of the wrong size would show here."
+          },
+          "grunert": {
+            "title": "The tip 0.15894 m from the lamp, from Grunert's equation",
+            "setting": "The thin triangle, 15, 60 and 60 cm, in its second pose, its tip towards the lamp; the lamp 2 m from the wall.",
+            "reads": "Grunert (1841) puts s₂ = u·s₁ and s₃ = v·s₁ into the three laws of cosines and gets an equation of the fourth degree in v with the coefficients A₄ to A₀; for each solution v, (8) gives u and (5) gives s₁. Haralick and his co-authors write the coefficients out.",
+            "why": "Checks the page's poses against an equation other than the one it walks along. By hand: cos α = cos β = cos γ = 0.98026; the equation has the solution v = 4.75, then u = 4.75 and s₁ = 0.15894 m."
+          },
+          "two_poses": {
+            "title": "The right-angled triangle: two poses",
+            "setting": "The right-angled triangle, 30, 40 and 50 cm, in its first pose; the lamp 2 m from the wall.",
+            "reads": "The equation of the fourth degree can have as many as four real solutions; mostly it gives two.",
+            "why": "Checks that the page misses no pose and invents none. By hand: the equation's solutions v > 0 counted whose three distances are positive and end short of the wall: two."
+          },
+          "four_poses": {
+            "title": "The equilateral triangle tilted: one corner 1.93382 m from the lamp",
+            "setting": "The equilateral triangle, 40 cm, in its third pose, tilted by 13.2°; the lamp 2 m from the wall.",
+            "reads": "The three laws of cosines of the P3P problem, Y² + Z² − YZp = b′² and so on, with p = 2 cos α. Up to four real solutions.",
+            "why": "Checks that the page finds all four poses, not only the flat one on the wall. By hand: ℓ = 2.01329 m, cos θ = 0.98026, s₁ = 0.96053 · 2.01329 m = 1.93382 m.",
+            "step": "With two corners on the wall, s₂ = s₃ = ℓ, the side between them squared is 2ℓ²(1 − cos θ), and the law of cosines for s₁ becomes s₁² − 2ℓ·cos θ·s₁ − ℓ²(1 − 2cos θ) = 0: s₁ = ℓ (flat on the wall) or s₁ = (2cos θ − 1)·ℓ."
+          },
+          "cross_ratio": {
+            "title": "The cross-ratio is kept: 3",
+            "setting": "The thin triangle in its second pose, as in the second case.",
+            "reads": "The cross-ratio (A, B; C, D) = (AC·BD)/(BC·AD) of four points on a line, the segments signed, is kept by a central projection; lengths and their ratios are not.",
+            "why": "Checks the shadow of the side AB with its midpoint M and its quarter point Q. By hand: (½ · (−¾))/((−½) · ¼) = 3, on the cardboard as on the wall."
+          },
+          "midpoint": {
+            "title": "The midpoint does not stay the midpoint: at 0.82609 of the way",
+            "setting": "The thin triangle in its second pose, as in the second case.",
+            "reads": "A central projection does not keep ratios; only the cross-ratio is kept. A point (x̄, ȳ, z̄) falls on the picture plane at (x̄/(1 − z̄/d), ȳ/(1 − z̄/d)).",
+            "why": "Checks the shadow of AB's midpoint. By hand, with Grunert's distances from the second case: 0.75498/(0.15894 + 0.75498) = 0.82609.",
+            "step": "From the projection's formula: the point A + t·(B − A) throws its shadow t·z_B/((1 − t)·z_A + t·z_B) of the way from A' to B', the midpoint so at z_B/(z_A + z_B). The depths are z = s·H/ℓ, with the same factor for all three rays."
+          }
+        }
+      },
+      "symbols": {
+        "tri_cut": "the side of the plane's cut of the light",
+        "tri_side": "the side of the wall's triangles",
+        "tri_d": "from the lamp to the plane",
+        "tri_H": "from the lamp to the wall",
+        "tri_uv": "the distances of corners 2 and 3 over that of corner 1",
+        "tri_A": "Grunert's coefficients, from the sides and the angles",
+        "tri_K": "(a² − c²)/b²",
+        "tri_s1": "corner 1's distance from the lamp",
+        "tri_abc": "the triangle's sides, a = |BC|, b = |CA|, c = |AB|",
+        "tri_angles": "the angles at the lamp between the rays",
+        "tri_N": "the number of poses",
+        "tri_s": "the corners' distances from the lamp",
+        "tri_ell": "from the lamp to a corner of the wall's triangle",
+        "tri_theta": "the angle between the rays to two corners",
+        "tri_AB": "two corners of the triangle",
+        "tri_MQ": "AB's midpoint and its quarter point from A",
+        "tri_primes": "their shadows",
+        "tri_signed": "segments on the line, with their sign",
+        "tri_t": "the midpoint's shadow, as a share of the way from A' to B'",
+        "tri_z": "the depths of A and B in front of the lamp",
+        "tri_sAB": "the distances of A and B from the lamp"
+      }
+    }
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "brakes": {
+      "at": {
+        "cars": "Dos coches iguales circulan uno al lado del otro, uno a 50 y el otro a 60 km/h. Los dos conductores ven una pelota en la carretera en el mismo momento y en el mismo lugar, y los dos frenan tan fuerte como la carretera lo permite. La pelota está donde el coche más lento consigue detenerse por poco.",
+        "reaction": "Hasta que el conductor frena, el coche sigue rodando sin perder velocidad. El Centro suizo de prevención de accidentes (BFU) calcula con un tiempo de reacción normal de unos 2 segundos; esta página también empieza así.",
+        "wheels": "Una rueda frenada gira más despacio de lo que avanza el coche. Si se frena demasiado, deja de girar del todo y solo resbala. Un sistema antibloqueo (ABS) lo evita, y el coche sigue obedeciendo al volante."
+      },
+      "view_scene": "Dos coches en la carretera con su distancia de reacción y su distancia de frenado",
+      "view_speed": "La velocidad de los dos coches a lo largo del camino",
+      "view_grip": "La adherencia según el deslizamiento en cuatro carreteras",
+      "view_trick": "Los cuadrados de las velocidades 50 y 60 y lo que queda entre ellos",
+      "play": {
+        "title": "Los dos frenan en el mismo momento",
+        "hint": "Haga circular los dos coches y cambie la velocidad, el tiempo de reacción y la carretera. Cada cambio los devuelve al principio.",
+        "caption": "Cada línea da la velocidad al principio y distancia de reacción + distancia de frenado = camino hasta ahora. La línea discontinua muestra dónde queda parado el coche más lento. Las distancias están a escala; los coches se dibujan más grandes.",
+        "now": "ahora {{v}} km/h",
+        "here": "aquí aún {{v}} km/h",
+        "reaction_way": "Distancia de reacción",
+        "braking_way": "Distancia de frenado",
+        "slow": "Velocidad del primer coche",
+        "slow_hint": "El más lento de los dos.",
+        "more": "El segundo va más rápido",
+        "more_hint": "Cuánto más rápido va el segundo coche.",
+        "reaction": "Tiempo de reacción",
+        "reaction_hint": "Desde que ve hasta que frena, igual para los dos conductores. El BFU calcula con unos 2 s.",
+        "road": "Carretera",
+        "roads": {
+          "dry": "seca",
+          "wet": "mojada",
+          "snow": "nieve",
+          "ice": "hielo"
+        },
+        "brakes": "Ruedas",
+        "kinds": {
+          "abs": "con ABS",
+          "locked": "bloqueadas",
+          "abs_note": "En este modelo el ABS mantiene siempre el mejor deslizamiento. Uno real oscila a su alrededor.",
+          "locked_note": "Las ruedas están quietas desde el primer momento y resbalan. Así el coche tampoco obedece al volante."
+        },
+        "status": {
+          "drive": "Los dos conductores ven la pelota en el mismo momento y en el mismo lugar.",
+          "rest": "Donde queda parado el coche que iba a {{slow}} km/h, tras {{way}} m, el segundo aún va a {{rest}} km/h.",
+          "unbraked": "Donde queda parado el coche que iba a {{slow}} km/h, tras {{way}} m, el segundo conductor todavía no ha frenado. Su coche va a {{rest}} km/h."
+        },
+        "rest_tile": "El segundo coche donde se para el primero",
+        "floor_tile": "Lo mismo sin tiempo de reacción",
+        "further_tile": "Cuánto más lejos llega el segundo",
+        "ratio_tile": "Frenado del segundo comparado con el primero",
+        "slows_tile": "Desaceleración",
+        "slip_tile": "Deslizamiento de las ruedas"
+      },
+      "chart": {
+        "way": "Camino en m",
+        "speed": "Velocidad en km/h",
+        "from": "a {{v}} km/h",
+        "speed_caption": "La velocidad a lo largo del camino. Primero no cambia, mientras el conductor reacciona. Luego baja, al principio poco y en los últimos metros de golpe. El anillo muestra a qué velocidad va el segundo coche donde se para el primero.",
+        "slip": "Deslizamiento en %",
+        "grip": "Adherencia",
+        "grip_caption": "Cuánto se agarra un neumático según lo que resbala: a la izquierda la rueda gira libre, a la derecha está bloqueada. La línea discontinua marca el mejor deslizamiento. El punto lleno muestra con qué deslizamiento frenan ahora las ruedas."
+      },
+      "sweet": {
+        "trick": "Un freno le quita al coche la misma energía en cada metro, no la misma velocidad. La energía crece con el cuadrado de la velocidad: 50 × 50 son 2500, 60 × 60 son 3600. La distancia de frenado del primer coche gasta 2500. En ese mismo tramo de frenado el segundo también pierde 2500, y le quedan 1100. Eso es el cuadrado de 33: aún va a 33 km/h, no a 10.",
+        "caption": "A la izquierda, el cuadrado de 60 con el de 50 dentro. El borde que sobra es tan grande como el cuadrado de la derecha, de lado 33.",
+        "reaction": "A eso se suma el tiempo de reacción. En 2 s el segundo coche recorre 5,6 m más que el primero antes de frenar, y esos metros le faltan al final. Así 33 km/h se convierten en 50. Con 1 s de reacción serían 42.",
+        "double": "De ahí el título de esta página: el doble de rápido, cuatro veces más lejos. A 100 km/h la distancia de frenado en seco es de 39,3 m; a 50 km/h, de 9,8 m. La distancia de reacción solo se duplica. Por eso, con 2 s de reacción, la distancia total de detención se hace dos veces y media más larga: 94,9 m en lugar de 37,6."
+      },
+      "model": {
+        "intro": "La distancia de detención tiene dos partes. En la primera el coche aún no nota nada: el conductor ve, decide y pisa el freno.",
+        "reaction": "La distancia de reacción es velocidad por tiempo de reacción. Con 2 s son 27,8 m a 50 km/h y 33,3 m a 60 km/h.",
+        "energy_intro": "En la segunda parte el coche entrega su energía de movimiento a los frenos y los neumáticos. La carretera puede retenerlo como mucho con la adherencia μ por su peso.",
+        "energy": "La energía de movimiento es igual a la fuerza de frenado por la distancia de frenado. La masa se cancela, y la distancia de frenado crece con el cuadrado de la velocidad.",
+        "energy_numbers": "En una carretera seca el BFU calcula para un coche con una adherencia de 1,0, como esta página. A 50 km/h eso da 9,8 m de frenado y 37,6 m de detención; a 60 km/h, 14,2 m y 47,5 m. Con 1,2 veces la velocidad, la distancia de frenado es 1,44 veces mayor.",
+        "rest_intro": "¿A qué velocidad va entonces el segundo coche donde se para el primero? A su energía se le resta lo que el freno le ha quitado hasta allí.",
+        "rest": "El cuadrado de la velocidad que queda es la diferencia de los dos cuadrados más una parte por el tiempo de reacción. La fórmula vale si el segundo coche ya está frenando allí; si no, sigue a toda velocidad.",
+        "rest_numbers": "Sin tiempo de reacción, la carretera desaparece de la cuenta: tanto en asfalto como en hielo quedan 33 de los 60 km/h, solo que en hielo el lugar está mucho más lejos. A 50 km/h la distancia de frenado es de 12,0 m en mojado, 32,8 m en nieve y 98,4 m en hielo. Y donde se para un coche que iba a 30 km/h, tras 20,2 m, un conductor a 50 km/h con 2 s de reacción todavía no ha frenado.",
+        "slip_intro": "¿De dónde viene la adherencia? Un neumático solo frena si resbala un poco. Cuánto, lo dice el deslizamiento.",
+        "slip": "El deslizamiento compara lo rápido que rueda la rueda con la velocidad del coche. Con 0 la rueda gira libre; con 1, es decir, 100 %, está quieta.",
+        "grip": "La «Magic Formula» de Hans B. Pacejka describe neumáticos medidos con cuatro números. Su forma no tiene ninguna razón física especial; simplemente se ajusta bien.",
+        "grip_numbers": "Con los números usados aquí, el neumático se agarra mejor con un 18 % de deslizamiento en seco y un 9 % en mojado; otra fuente da para el mejor deslizamiento entre un 8 y un 25 % aproximadamente. En nieve y hielo el máximo plano de estas curvas está más arriba, en 31 y 39 %. En este modelo las ruedas bloqueadas necesitan un 9 % más de distancia de frenado en seco y un 29 % más en mojado.",
+        "antilock": "Un ABS suelta el freno de una rueda que está a punto de bloquearse y vuelve a apretarlo, en algunos sistemas 15 veces por segundo. Su mayor ventaja es que el coche sigue obedeciendo al volante: un neumático bloqueado no transmite fuerza lateral. Un ABS real no siempre acorta la distancia de frenado. En seco también puede alargarse, y en grava suelta o nieve incluso bastante. En este modelo eso no ocurre."
+      },
+      "computed": {
+        "system": "Para cada momento la página calcula hasta dónde ha llegado cada coche. Mientras el conductor reacciona, es velocidad por tiempo; después la velocidad baja de manera uniforme. Son fórmulas cerradas; nada se aproxima paso a paso.",
+        "way": "El camino durante el frenado, hasta que el coche se para.",
+        "best": "El mejor deslizamiento. El seno es máximo donde su ángulo llega a π/2. De ahí sale φ, y el deslizamiento que le corresponde se busca partiendo por la mitad.",
+        "left_out": "Se omiten: el breve tiempo hasta que el freno actúa del todo; las oscilaciones de un ABS real; que la adherencia cambia con la velocidad, la carga, la temperatura y el desgaste; el aquaplaning; la resistencia del aire y las pendientes. La página no calcula lo que ocurre en un choque.",
+        "cautious": "Otros calculan con más prudencia. En mojado el BFU usa 0,75 en lugar del 0,82 de esta página y obtiene 13,1 m de frenado a 50 km/h. En la reconstrucción de accidentes, 0,7 es un valor de base habitual; con él son 14 m en lugar de 9,8."
+      },
+      "symbols": {
+        "sr": "distancia de reacción",
+        "sb": "distancia de frenado",
+        "v": "velocidad al principio",
+        "t": "tiempo de reacción",
+        "m": "masa del coche",
+        "mu": "adherencia entre neumático y carretera",
+        "g": "aceleración de la gravedad",
+        "vr": "velocidad del segundo coche donde se para el primero",
+        "v1": "velocidad del primer coche",
+        "v2": "velocidad del segundo coche",
+        "kappa": "deslizamiento, de 0 a 1",
+        "omega": "velocidad angular de la rueda",
+        "R": "radio de la rueda",
+        "phi": "magnitud intermedia que crece con el deslizamiento",
+        "B": "lo empinado que empieza la curva",
+        "C": "forma de la curva",
+        "D": "adherencia máxima",
+        "E": "curvatura cerca del máximo",
+        "x": "camino desde el momento en que el conductor ve la pelota",
+        "tau": "tiempo desde ese momento",
+        "best": "mejor deslizamiento"
+      }
+    },
+    "checks": {
+      "cases": {
+        "brakes": {
+          "fifty": {
+            "title": "A 50 km/h: 37,6 m hasta pararse",
+            "setting": "Carretera seca, 2 s de reacción, el primer coche a 50 km/h.",
+            "reads": "Para 50 km/h la tabla del BFU da 27,8 m de reacción, 9,8 m de frenado y 37,6 m de detención. Supone un coeficiente de rozamiento de 1,0 y un tiempo de reacción de 2 segundos.",
+            "why": "Comprueba toda la distancia de detención con la tabla del centro suizo. La página obtiene 37,613 m; la tabla está redondeada a 0,1 m."
+          },
+          "sixty": {
+            "title": "A 60 km/h: 14,2 m de frenado",
+            "setting": "Carretera seca, el segundo coche a 60 km/h.",
+            "reads": "Distancia de frenado de un turismo en calzada seca a 60 km/h: 14,2 m.",
+            "why": "Comprueba la distancia de frenado del coche más rápido. La página obtiene 14,163 m; la tabla está redondeada a 0,1 m."
+          },
+          "hundred": {
+            "title": "El doble de rápido: 39,3 m",
+            "setting": "50 contra 100 km/h en carretera seca.",
+            "reads": "La tabla del BFU da una distancia de frenado de 39,3 m para 100 km/h y de 9,8 m para 50 km/h.",
+            "why": "Comprueba que el doble de velocidad cuadruplica la distancia de frenado. La página obtiene 39,341 m."
+          },
+          "thirty": {
+            "title": "30 contra 50: aún sin frenar",
+            "setting": "El primer coche a 30, el segundo a 50 km/h, 2 s de reacción.",
+            "reads": "Donde un coche que iba a 30 km/h se detiene tras una frenada a fondo, el coche que va a 50 km/h está todavía en la fase de reacción.",
+            "why": "Comprueba que allí al segundo coche no le falta nada de velocidad. El primero se para tras 20,2 m; el segundo no frena hasta los 27,8 m."
+          },
+          "ice": {
+            "title": "Sin tiempo de reacción, en hielo: 33 km/h",
+            "setting": "50 contra 60 km/h en hielo, tiempo de reacción 0.",
+            "reads": "La distancia de frenado es la velocidad al cuadrado dividida entre dos veces la aceleración de la gravedad por el coeficiente de rozamiento.",
+            "why": "Comprueba que la carretera desaparece sin tiempo de reacción. A mano: √(60² − 50²) = √1100 = 33,166 km/h.",
+            "step": "Ninguna fuente escribe así la fórmula. El segundo coche frena a lo largo de la distancia de frenado del primero, v₁²/(2μg). En ella el cuadrado de su velocidad pierde 2μg por esa distancia, es decir, justo v₁². Queda v₂² − v₁²."
+          },
+          "locked": {
+            "title": "Bloqueadas en mojado: 0,64",
+            "setting": "Carretera mojada, ruedas bloqueadas: 100 % de deslizamiento.",
+            "reads": "La Magic Formula, con los números para asfalto mojado: B = 12, C = 2,3, D = 0,82, E = 1.",
+            "why": "Comprueba la adherencia al final de la curva. A mano: 0,82 · sin(2,3 · arctan(arctan 12)) = 0,6372."
+          }
+        }
+      },
+      "symbols": {
+        "brakes_s": "distancia de detención",
+        "brakes_sb": "distancia de frenado",
+        "brakes_v": "velocidad al principio",
+        "brakes_t": "tiempo de reacción",
+        "brakes_mu": "adherencia entre neumático y carretera",
+        "brakes_g": "aceleración de la gravedad",
+        "brakes_s1": "distancia de detención del primer coche",
+        "brakes_v1": "velocidad del primer coche",
+        "brakes_v2": "velocidad del segundo coche",
+        "brakes_vr": "velocidad del segundo coche donde se para el primero",
+        "brakes_B": "lo empinado que empieza la curva",
+        "brakes_C": "forma de la curva",
+        "brakes_D": "adherencia máxima"
+      }
+    }
+  }
+}

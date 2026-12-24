@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "sorting": {
+      "at": {
+        "deck": "Zwanzig Karten mit den Zahlen 1 bis 20 liegen gemischt in einer Reihe. Vier Methoden sortieren denselben Stapel nebeneinander, und jede darf nur eines: zwei Karten vergleichen und erfahren, welche die grössere ist. Gezählt werden diese Vergleiche.",
+        "methods": "Bubblesort vergleicht immer zwei Nachbarn und tauscht sie, wenn sie falsch liegen. Insertionsort schiebt jede Karte nach links, bis sie passt, wie Karten in der Hand. Mergesort halbiert den Stapel, sortiert beide Hälften und führt sie zusammen. Quicksort nimmt die letzte Karte als Trennkarte und legt die kleineren davor.",
+        "guess": "Schätzen Sie vor dem Start: Welche Methode ist zuerst fertig, und wie viele Vergleiche braucht die langsamste?"
+      },
+      "view_race": "Vier Felder mit denselben Karten als Balken, eines pro Methode",
+      "view_trick": "Wie viel ein Vergleich im Mittel verrät, gegen die Zahl der Karten",
+      "methods": {
+        "bubble": "Bubblesort",
+        "insertion": "Insertionsort",
+        "merge": "Mergesort",
+        "quick": "Quicksort"
+      },
+      "play": {
+        "title": "Vier Methoden, ein Stapel",
+        "hint": "Jeder Schritt ist ein Vergleich, in allen vier Feldern zugleich; farbig die zwei Karten, die eben verglichen wurden. «+1» macht einen einzigen Schritt.",
+        "caption": "Jede Karte ein Balken, so hoch wie ihre Zahl: oben Bubblesort und Insertionsort, unten Mergesort und Quicksort. Die Zahl rechts zählt die Vergleiche, ✓ heisst fertig; farbig die zwei zuletzt verglichenen Karten, ganz farbig ein sortiertes Feld.",
+        "order": "Stapel",
+        "orders": {
+          "shuffled": "gemischt",
+          "sorted": "sortiert",
+          "reversed": "umgekehrt"
+        },
+        "pace": "Tempo",
+        "paces": {
+          "40": "Langsam",
+          "15": "Mittel",
+          "5": "Schnell"
+        },
+        "cards": "Karten im Stapel",
+        "cards_hint": "Von 2 bis 100. Eine andere Zahl gibt einen neuen Stapel derselben Art.",
+        "again": "Nochmals",
+        "new": "Neu mischen",
+        "step": "+1",
+        "bits": "Bits in der Reihenfolge",
+        "orders_note": "{{orders}} mögliche Reihenfolgen",
+        "bound": "Mindestens nötig beim schlimmsten Stapel",
+        "wrong": "Paare in falscher Reihenfolge",
+        "mean": "{{method}} im Mittel",
+        "worst": "höchstens {{most}}",
+        "status": {
+          "ready": "{{n}} Karten, {{wrong}} Paare in falscher Reihenfolge. Bereit.",
+          "none": "Nach {{k}} Vergleichen ist noch keine Methode fertig.",
+          "some": "Nach {{k}} Vergleichen fertig: {{done}}.",
+          "over": "Alle fertig. Am schnellsten {{first}} mit {{fewest}} Vergleichen, am langsamsten {{last}} mit {{most}}."
+        }
+      },
+      "many": {
+        "title": "Viele Karten",
+        "hint": "Die Mittelwerte über alle Reihenfolgen, für bis zu einer Milliarde Karten, und wie lange sie bei einer Geschwindigkeit dauern.",
+        "cards": "Karten",
+        "cards_hint": "Von 2 bis zu einer Milliarde; Marken bei 20 und bei einer Million.",
+        "speed": "Vergleiche",
+        "per_second": "pro s",
+        "speed_hint": "Von Hand etwa einer pro Sekunde, ein Computer rund hundert Millionen (beides angenommen).",
+        "status": "{{n}} Karten bei {{v}} Vergleichen pro Sekunde: Bubblesort braucht {{slow}}, Mergesort {{fast}}.",
+        "note": "{{q}} Vergleiche, {{b}} Bit je Vergleich",
+        "bound": "Untergrenze im Mittel",
+        "bound_note": "log₂ n! = {{q}} Vergleiche"
+      },
+      "units": {
+        "us": "µs",
+        "ms": "ms",
+        "s": "s",
+        "min": "min",
+        "h": "h",
+        "d": "Tage",
+        "y": "Jahre"
+      },
+      "trick": {
+        "axis_cards": "Karten",
+        "axis_bits": "Bit je Vergleich",
+        "caption": "Wie viel ein Vergleich im Mittel verrät, log₂ n! geteilt durch die mittlere Zahl der Vergleiche, von 2 Karten bis zu einer Milliarde; gestrichelt ein ganzes Bit."
+      },
+      "sweet": {
+        "trick": "Jeder Vergleich ist eine Ja-Nein-Frage und verrät höchstens ein Bit. Zwanzig Karten können auf 20! = 2.43·10¹⁸ Arten liegen; um sie auseinanderzuhalten, braucht es log₂ 20! = 61.1 Bits, also im Mittel mindestens 61.1 Vergleiche und beim schlimmsten Stapel 62. Schnell ist, wer Fragen stellt, deren Antwort offen ist.",
+        "numbers": "Mergesort vergleicht die vordersten Karten zweier sortierter Hälften, und die Antwort ist fast immer offen: 0.96 Bit je Vergleich bei 20 Karten, 0.99 bei einer Million. Bubblesort vergleicht immer wieder Nachbarn, die schon richtig liegen, und jeder Tausch behebt nur eines der im Mittel 95 falschen Paare: 0.34 Bit bei 20 Karten, 0.000037 bei einer Million. Insertionsort liegt bei 0.55 und fällt ebenso gegen null; Quicksort fällt für sehr viele Karten gegen 1/(2 ln 2) = 0.72."
+      },
+      "model": {
+        "intro": "Gezählt werden nur die Vergleiche zweier Karten; Tauschen und Verschieben kosten hier nichts. Jede Methode ist so geschrieben, wie die englische Wikipedia sie als Pseudocode gibt.",
+        "bound": "Ein Stapel aus n verschiedenen Karten kann auf n! Arten liegen, und jeder Vergleich hat nur zwei Antworten: Nach C Vergleichen lassen sich höchstens 2^C Fälle unterscheiden. Also braucht der schlimmste Stapel mindestens ⌈log₂ n!⌉ Vergleiche und die Stapel im Mittel mindestens log₂ n! (englische Wikipedia, «Comparison sort»).",
+        "bound_numbers": "Zwanzig Karten: 20! = 2.43·10¹⁸ Reihenfolgen, 61.1 Bits, also beim schlimmsten Stapel 62 Vergleiche. Ein einzelner Stapel kann Glück haben: Den ersten Stapel der Seite sortiert Mergesort mit 61.",
+        "stirling": "Für viele Karten zählt Stirlings Formel die Bits: etwa n·log₂ n, weniger n·log₂ e.",
+        "stirling_numbers": "Für eine Million Karten mindestens 18 488 885 Vergleiche, wie in der Tabelle der englischen Wikipedia. Bis 1000 Karten summiert die Seite die Logarithmen, darüber nimmt sie Stirlings Reihe.",
+        "bubble": "Bubblesort: Auf einem umgekehrten Stapel vergleicht und tauscht er jedes Paar, n(n − 1)/2 Mal, öfter läuft keine Anweisung (deutsche Wikipedia, «Bubblesort»). Jeder Tausch behebt genau ein falsch liegendes Paar; im Mittel liegen n(n − 1)/4 Paare falsch.",
+        "bubble_mean": "Jeder Durchgang nimmt jeder Karte eine grössere von links weg. Es braucht also so viele Durchgänge, wie eine Karte höchstens grössere links von sich hat, und einen ohne Tausch; gegenüber n(n − 1)/2 spart Bubblesort nur die letzten D(D − 1)/2 Vergleiche. Die Zähler links der Karten sind unabhängig und gleich verteilt, daraus folgt D (hergeleitet).",
+        "bubble_numbers": "Zwanzig Karten: höchstens 190, im Mittel 181.0 Vergleiche und 95 Tausche. Der erste Stapel der Seite braucht alle 190: Die 2 liegt zuhinterst, 18 grössere Karten links von ihr, und sie rückt pro Durchgang nur einen Platz nach vorn.",
+        "insertion": "Insertionsort: Jedes falsch liegende Paar kostet einen Tausch, I im Ganzen, und jede Karte fragt einmal mehr, ausser sie wandert bis an den Anfang, weil sie die kleinste bisher ist (L Karten). Im Mittel n(n − 1)/4 + n − H_n Vergleiche (hergeleitet; die mittleren Tausche aus der deutschen Wikipedia).",
+        "insertion_numbers": "Zwanzig Karten: im Mittel 111.4 Vergleiche, höchstens 190. Der erste Stapel: 88 falsche Paare, 19 Karten einzuschieben, nur die 1 wandert an den Anfang, also 88 + 19 − 1 = 106.",
+        "merge": "Mergesort: Zwei sortierte Hälften werden zusammengeführt, indem man ihre vordersten Karten vergleicht und die kleinere nimmt; ist eine Hälfte aufgebraucht, folgt der Rest ohne Frage. Höchstens n·l − 2^l + 1 Vergleiche (deutsche Wikipedia, «Mergesort»); im Mittel kostet das Zusammenführen von a und b Karten a + b weniger die Karten, die am Ende übrig bleiben (hergeleitet).",
+        "merge_numbers": "Zwanzig Karten: höchstens 69, im Mittel 63.5. Sechzehn: im Mittel 45.689, wie in der Tabelle der deutschen Wikipedia.",
+        "quick": "Quicksort: Jede Teilung vergleicht alle Karten eines Abschnitts mit seiner letzten, n − 1 Vergleiche, und die Trennkarte landet an einer zufälligen Stelle. Das gibt die Rekursion der englischen Wikipedia; gelöst 2(n + 1)·H_n − 4n, für sehr viele Karten etwa 2n·ln n = 1.39·n·log₂ n.",
+        "quick_numbers": "Zwanzig Karten: im Mittel 71.1. Auf einem schon sortierten Stapel ist die Trennkarte jedes Mal die grösste: 19 + 18 + … + 1 = 190 Vergleiche. Sortiert brauchen Bubblesort und Insertionsort je 19, Mergesort 40."
+      },
+      "computed": {
+        "system": "Die vier Methoden laufen Schritt für Schritt auf dem Stapel der Seite, jeder Vergleich, jeder Tausch und jede verschobene Karte. Das Rennen zeigt sie im Gleichschritt, ein Vergleich pro Feld und Schritt; die Mittelwerte über alle Reihenfolgen sind Formeln und Summen.",
+        "time": "Wie lange es dauert: die mittlere Zahl der Vergleiche, geteilt durch die Vergleiche pro Sekunde.",
+        "bits": "Wie viel ein Vergleich im Mittel verrät: die Bits der Reihenfolge, geteilt durch die mittlere Zahl der Vergleiche.",
+        "solved": "Keine Zeitschritte und keine Differentialgleichung, nur Schritte und Summen. Eine Million Karten bei hundert Millionen Vergleichen pro Sekunde: Bubblesort 83.3 Minuten, Insertionsort 41.7, Mergesort 0.187 Sekunden, Quicksort 0.248. Von Hand, ein Vergleich pro Sekunde: zwanzig Karten mit Bubblesort 3.0 Minuten, mit Mergesort 64 Sekunden; eine Million mit Bubblesort 15 844 Jahre, mit Mergesort 216 Tage.",
+        "deck": "Der Stapel wird nach Fisher und Yates gemischt, die Zufallszahlen aus Mulberry32 und einem Startwert. Der erste Stapel der Seite kommt aus 1945, dem Jahr, in dem John von Neumann Mergesort erfand (englische Wikipedia, «Merge sort»); «Neu mischen» nimmt den nächsten Startwert.",
+        "left_out": "Weggelassen: Sortieren ohne Vergleiche, etwa Karten nach ihrer Zahl in Fächer zu legen, das an die Schranke nicht gebunden ist; was Tauschen, Speicher und Zwischenspeicher eines Computers kosten; gleiche Karten; andere Trennkarten und Hoares Teilung; die Mischformen, die heute in Gebrauch sind (Timsort, Introsort)."
+      },
+      "symbols": {
+        "n": "Zahl der Karten",
+        "C": "Zahl der Vergleiche",
+        "Cbar": "mittlere Zahl der Vergleiche über alle Reihenfolgen",
+        "Cmax": "Vergleiche beim schlimmsten Stapel",
+        "e": "Eulersche Zahl",
+        "S": "mittlere Zahl der Tausche",
+        "D": "Durchgänge, die Bubblesort sich spart",
+        "d": "Zählindex der gesparten Durchgänge",
+        "P": "Wahrscheinlichkeit über alle Reihenfolgen",
+        "I": "falsch liegende Paare",
+        "L": "Karten, die bis an den Anfang wandern",
+        "H": "harmonische Zahl, 1 + 1/2 + … + 1/n",
+        "l": "Stufen des Halbierens, ⌈log₂ n⌉",
+        "M": "mittlere Vergleiche beim Zusammenführen",
+        "ab": "Karten der beiden Hälften",
+        "i": "Karten links der Trennkarte",
+        "t": "Dauer",
+        "v": "Vergleiche pro Sekunde",
+        "b": "Bit je Vergleich"
+      }
+    },
+    "checks": {
+      "cases": {
+        "sorting": {
+          "reversed": {
+            "title": "Zwanzig umgekehrt: Bubblesort 190",
+            "setting": "Zwanzig Karten, umgekehrt gelegt, mit Bubblesort.",
+            "reads": "Deutsche Wikipedia: Auf der umgekehrt sortierten Liste führt Bubblesort n·(n − 1)/2 Vertauschungen aus, und da es nur Paare tauscht, die es vorher verglichen hat, mindestens ebenso viele Vergleiche; öfter als ½(n² − n) Mal kann keine Anweisung laufen.",
+            "why": "Prüft die gezählten Vergleiche der Seite gegen die Formel: 20·19/2 = 190; jeder Durchgang tauscht alles, was er vergleicht."
+          },
+          "sorted": {
+            "title": "Zwanzig sortiert: Quicksort 190",
+            "setting": "Zwanzig Karten, schon sortiert, mit Quicksort.",
+            "reads": "Englische Wikipedia: Lomutos Teilung nimmt das letzte Element als Trennkarte, und auf einer schon geordneten Liste wird die Teilung die schlechteste, O(n²). Eine Teilung von n Elementen macht n − 1 Vergleiche; im ungünstigsten Fall bleiben Teile von 0 und n − 1 Elementen.",
+            "why": "Prüft Quicksort der Seite auf seinem schlimmsten Stapel: 19 + 18 + … + 1 = 190, so viel wie Bubblesort auf dem umgekehrten.",
+            "step": "Keine Quelle gibt die Zahl. Auf einem sortierten Stapel ist die letzte Karte jedes Abschnitts die grösste: Die Teilung vergleicht alle anderen mit ihr, n − 1 Vergleiche, und lässt einen Abschnitt von n − 1 Karten übrig. Zusammen (n − 1) + (n − 2) + … + 1 = n(n − 1)/2."
+          },
+          "merge_mean": {
+            "title": "Sechzehn Karten: Mergesort im Mittel 45.689",
+            "setting": "Sechzehn Karten, Mergesort im Mittel über alle Reihenfolgen.",
+            "reads": "Deutsche Wikipedia: Zwei sortierte Folgen derselben Länge l₀ zusammenzuführen braucht im Mittel 2·l₀²/(l₀ + 1) Vergleiche; ihre Tabelle gibt für einen ganzen Mergesort-Lauf von 16 Elementen im Mittel 45,689 und höchstens 49 Vergleiche.",
+            "why": "Prüft den Mittelwert der Seite, Stufe für Stufe aus allen Zusammenführungen summiert, gegen die Formel der Quelle in Brüchen: 2·(2·(2·1 + 8/3) + 32/5) + 128/9 = 45.68889, die 45.689 der Tabelle."
+          },
+          "quick_mean": {
+            "title": "Zwanzig Karten: Quicksort im Mittel 71.105066",
+            "setting": "Zwanzig Karten, Quicksort im Mittel über alle Reihenfolgen.",
+            "reads": "Englische Wikipedia: Die Teilung macht n − 1 Vergleiche, und die Trennkarte liegt an einer zufälligen Stelle, also C(n) = n − 1 + (2/n)·Σ C(i), i von 0 bis n − 1; gelöst C(n) ≈ 2n ln n ≈ 1.39·n·log₂ n.",
+            "why": "Prüft die geschlossene Formel der Seite, 2(n + 1)·H_n − 4n, gegen die Rekursion der Quelle, zwanzig Schritte in Brüchen: 71.105066."
+          },
+          "twenty": {
+            "title": "Zwanzig Karten: mindestens 62",
+            "setting": "Die zwanzig Karten der Seite.",
+            "reads": "Englische Wikipedia: Ein Verfahren, das nach höchstens f(n) Schritten fertig ist, kann nicht mehr als 2^f(n) Fälle unterscheiden, also 2^f(n) ≥ n!, gleichbedeutend f(n) ≥ log₂(n!); ihre Tabelle gibt für 20 Elemente ⌈log₂(n!)⌉ = 62.",
+            "why": "Prüft die Untergrenze der Seite in ganzen Zahlen: 20! = 2 432 902 008 176 640 000 liegt zwischen 2⁶¹ und 2⁶², also 62."
+          },
+          "million": {
+            "title": "Eine Million Karten: mindestens 18 488 885",
+            "setting": "Viele Karten: eine Million.",
+            "reads": "Englische Wikipedia, dieselbe Tabelle: Für n = 1 000 000 ist ⌈log₂(n!)⌉ = 18 488 885, gut angenähert durch n·log₂ n − n/ln 2.",
+            "why": "Prüft Stirlings Reihe, die die Seite ab 1001 Karten nimmt, gegen die Tabelle: dieselbe ganze Zahl."
+          }
+        }
+      },
+      "symbols": {
+        "sorting_n": "Zahl der Karten",
+        "sorting_Cmax": "Vergleiche beim schlimmsten Stapel",
+        "sorting_C": "Zahl der Vergleiche",
+        "sorting_V": "mittlere Vergleiche beim Zusammenführen zweier Folgen",
+        "sorting_l0": "Länge jeder der beiden Folgen",
+        "sorting_S": "mittlere Vergleiche eines ganzen Mergesort-Laufs",
+        "sorting_Cn": "mittlere Vergleiche von Quicksort für n Karten",
+        "sorting_i": "Karten links der Trennkarte",
+        "sorting_f": "Vergleiche, nach denen ein Verfahren sicher fertig ist"
+      }
+    }
+  }
+}

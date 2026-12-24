@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "pluck": {
+      "at": {
+        "string": "Sobre una caja larga hay una cuerda de acero tensada, de la cejuela al puente. Un traste se desliza por debajo y la aprieta; entonces solo suena la parte entre el traste y el puente. Acortada a dos tercios, suena una quinta más aguda; a la mitad, una octava.",
+        "pluck": "Aparte la cuerda con un dedo y suéltela: una vez en el centro, otra cerca del puente. Las dos veces la nota es la misma. ¿Suena igual también la cuerda?"
+      },
+      "view_string": "La cuerda entre la cejuela y el puente, el traste debajo; la cuerda dibujada a cámara lenta",
+      "view_harmonics": "La fuerza de los doce primeros armónicos; faltan: {{missing}}",
+      "view_trick": "Los seis primeros modos de la cuerda y el punto de pulsación",
+      "play": {
+        "title": "Pulsar la cuerda",
+        "hint": "Tome la cuerda en cualquier punto entre el traste y el puente, apártela y suéltela. Deslice el traste. ¿Qué cambia si pulsa en el centro en lugar de cerca del puente?",
+        "caption": "A la derecha el puente, a la izquierda la cejuela, en medio el traste. La cuerda dibujada {{slow}} veces más lenta de lo que vibra y {{taller}} veces más alta de lo que se desplaza. A trazos, el paralelogramo que recorren sus dos codos.",
+        "pluck": "Pulsar",
+        "at": "Punto de pulsación, fracción de la longitud desde el puente",
+        "at_hint": "El 50 % es el centro. La página empieza en un quinto (20 %). El punto encaja en ciento veinteavos de la longitud, así se aciertan exactamente la mitad, el tercio y el quinto.",
+        "height": "Desplazamiento en el punto de pulsación",
+        "height_hint": "Como mucho 1 cm, menos cerca de un extremo: la cuerda nunca sube con una pendiente mayor de 1 a 10; si no, la pulsación la estiraría de forma apreciable.",
+        "fret": "Traste: fracción de la cuerda que suena",
+        "fret_hint": "El 100 % es la cuerda al aire. Dos tercios dan la quinta, tres cuartos la cuarta, la mitad la octava, un cuarto dos octavas.",
+        "sound_hint": "Toca los {{count}} primeros armónicos como tonos senoidales, cada uno tan fuerte como tira del puente; los más altos se apagan antes (supuesto). Pulse para oírlo.",
+        "volume": "Volumen",
+        "tone": "Fundamental",
+        "ratio": "Veces la cuerda al aire",
+        "interval": "Sobre la cuerda al aire",
+        "swing": "Amplitud del 1.er armónico",
+        "bridge": "puente",
+        "nut": "cejuela",
+        "fret_label": "traste",
+        "status": {
+          "held": "Sujeta a {{at}} de la longitud desde el puente, {{h}} mm apartada. Al soltarla se pulsa.",
+          "missing": "Pulsada a {{at}}: fundamental {{hz}} Hz. Faltan los armónicos {{list}}.",
+          "none": "Pulsada a {{at}}: fundamental {{hz}} Hz. No falta ninguno de los doce primeros armónicos."
+        },
+        "verdict": "La misma nota, otro timbre. Dónde pulsa no cambia la fundamental: la fijan la longitud, la tensión y la masa. Cambia con qué fuerza suena cada armónico. En el centro faltan todos los pares, la octava la primera; cerca del puente muchos agudos suenan casi tan fuertes como la fundamental, y el sonido se vuelve claro y brillante.",
+        "second": "Tirón del 2.º armónico, fracción del 1.º",
+        "third": "Tirón del 3.er armónico, fracción del 1.º"
+      },
+      "harmonics": {
+        "axis": "Número del armónico",
+        "caption": "Los doce primeros armónicos. Relleno: su amplitud; contorno: su tirón sobre el puente, que toca el altavoz; ambos como fracción del del primero. Una cruz: este armónico tiene un nodo en el punto de pulsación y falta."
+      },
+      "change": {
+        "title": "Cambiar la cuerda",
+        "hint": "Tensión y masa por metro, como al afinar y al cambiar la cuerda. La longitud la fija el traste.",
+        "tension": "Tensión",
+        "tension_hint": "La página empieza con 121 N. Cuatro veces más da la octava superior, un cuarto la octava inferior.",
+        "density": "Masa por metro",
+        "density_hint": "La página empieza con 2,5 g por metro. Una cuerda cuatro veces más pesada suena una octava más grave.",
+        "speed": "Velocidad de las ondas",
+        "open": "Fundamental de la cuerda al aire",
+        "period": "Una oscilación de la cuerda al aire"
+      },
+      "model": {
+        "intro": "La cuerda de la página mide 1 m, pesa 2,5 g por metro y está tensada con 121 N. Las ondas recorren su longitud a 220 m/s. En su nota más grave cabe media onda entre los extremos: 110 Hz, el la dos octavas por debajo de 440 Hz. Con ella suenan sus múltiplos enteros, los armónicos.",
+        "tone": "La fundamental a partir de la longitud, la tensión y la masa por metro, las leyes de Mersenne; el n-ésimo armónico oscila n veces más rápido. Cuatro veces la tensión o un cuarto de la masa sube la nota una octava.",
+        "fret": "El traste deja sonar la fracción s de la cuerda, y la fundamental sube como 1/s. Acortada a dos tercios suena a 165 Hz, una quinta sobre la cuerda al aire (3 : 2, 702,0 cents); a tres cuartos a 146,7 Hz, una cuarta (4 : 3, 498,0 cents); a la mitad a 220 Hz, una octava; a un cuarto a 440 Hz.",
+        "interval": "Cuánto más aguda es la nota pisada que la de la cuerda al aire: como razón y en cents, 1200 cents por octava.",
+        "pluck": "Para pulsarla, la cuerda se aparta h a la distancia p = β·L del puente y se suelta desde el reposo. Al principio es un triángulo. Escrita como suma de sus modos sin(nπx/L), cada armónico recibe su propia amplitud aₙ y oscila con su propia frecuencia.",
+        "series": "La cuerda como suma de sus armónicos. Cada uno recibe tanto como oscila su propia forma en el punto de pulsación, dividido por n². A un quinto y con 5 mm, el primero oscila 3,72 mm, el segundo 1,51 mm, el tercero 0,67 mm.",
+        "young": "Si un armónico tiene un nodo en el punto de pulsación, sin(nπβ) = 0: falta por completo. Pulsada en el centro faltan todos los pares; el primero oscila 8h/π² = 4,05 mm, el tercero una novena parte. A un quinto faltan el quinto y el décimo; a un tercio, el tercero, el sexto, el noveno y el duodécimo. Lo descubrió Thomas Young hacia 1800.",
+        "motion": "El dibujo no necesita la suma. Al soltarla, el triángulo se divide en dos mitades que corren a izquierda y derecha y vuelven invertidas desde los extremos. Entre dos codos que se separan desde el punto de pulsación, la cuerda sigue recta. Los codos recorren un paralelogramo: el triángulo y su imagen especular puesta del revés.",
+        "dalembert": "La cuerda como media de dos ondas que corren en ambos sentidos a v (d'Alembert). y₀* es el triángulo prolongado invertido en cada extremo, de modo que se repite cada 2L.",
+        "mirrored": "Tras media oscilación, a 110 Hz tras 4,5 ms, la cuerda es el triángulo puesto del revés y reflejado de un extremo al otro. Pulsada a un quinto, su vértice está ahora a 0,8 m del puente, 5 mm por debajo de la posición de reposo."
+      },
+      "symbols": {
+        "f1": "fundamental",
+        "fn": "frecuencia del n-ésimo armónico",
+        "n": "número del armónico",
+        "L": "longitud que suena, del traste al puente",
+        "T": "tensión de la cuerda",
+        "mu": "masa de la cuerda por metro",
+        "s": "fracción de la cuerda que suena",
+        "L0": "longitud de la cuerda al aire, de la cejuela al puente",
+        "f10": "fundamental de la cuerda al aire",
+        "delta": "intervalo sobre la cuerda al aire",
+        "y": "desplazamiento de la cuerda",
+        "x": "lugar en la cuerda, desde el puente",
+        "t": "tiempo desde que se suelta",
+        "an": "amplitud del n-ésimo armónico",
+        "h": "desplazamiento en el punto de pulsación",
+        "beta": "punto de pulsación: distancia p desde el puente, como fracción de la longitud",
+        "y0s": "el triángulo, prolongado invertido en los extremos",
+        "v": "velocidad de las ondas",
+        "y0": "la cuerda al soltarla, el triángulo",
+        "Fn": "tirón del n-ésimo armónico sobre el puente",
+        "An": "fuerza del n-ésimo armónico en el altavoz",
+        "hmax": "el mayor desplazamiento, 1 cm",
+        "tau": "tiempo de extinción del primer armónico, supuesto"
+      },
+      "computed": {
+        "system": "La página no necesita un bucle temporal: forma, amplitudes y notas son fórmulas cerradas, calculadas en su navegador con las mismas fórmulas que el motor de cálculo de la página. La cuerda se dibuja como rectas por sus extremos y sus codos; eso es la cuerda, exactamente, sin serie.",
+        "pull": "Lo que oye la caja es el tirón de la cuerda sobre el puente: la tensión por su pendiente allí. Cada armónico tira n veces más fuerte de lo que dice su amplitud sola; su tirón cae como 1/n, su amplitud como 1/n². Pulsada en el centro, el primero, el tercero y el quinto tiran como 1 : 1/3 : 1/5; a un décimo, el segundo tira con el 95 %, el tercero con el 87 % del primero.",
+        "decay": "Lo que toca el altavoz: los 16 primeros armónicos como tonos senoidales, cada uno tan fuerte como su tirón sobre el puente respecto al más fuerte, tan alto como se ha pulsado. Que el n-ésimo se apague n veces más rápido que el primero, con τ = 2 s, el décimo por tanto en 0,2 s, es un supuesto, no un cálculo.",
+        "drawing": "El dibujo va 250 veces más lento que la cuerda y la muestra 15 veces más alta de lo que se desplaza. No pierde nada: a esta cámara lenta, una cuerda real tardaría minutos en apagarse.",
+        "left_out": "Se deja fuera: la rigidez de la cuerda, que sube un poco sus armónicos agudos por encima de los múltiplos enteros; que la pulsación estira la cuerda y aumenta su tensión (por eso la página mantiene su pendiente por debajo de 1 a 10); dedos y púas, que no dejan una esquina aguda; la cesión del puente y las resonancias de la caja; las pérdidas, que el dibujo omite del todo y el sonido solo supone; la oscilación fuera del plano del dibujo."
+      },
+      "sweet": {
+        "trick": "El truco: cada armónico es una forma propia en la que oscila la cuerda, con n vientres y nodos entre ellos. El dedo aparta la cuerda en un punto, y cada forma recibe tanto como oscila allí. Si tiene allí un nodo, no recibe nada.",
+        "numbers": "En el centro están los nodos de todas las formas pares: sin ellas la cuerda suena hueca. Cerca del puente oscilan casi todas las formas, también las agudas: el sonido se vuelve brillante. La fundamental sigue en 110 Hz, pulse donde pulse.",
+        "sources": "Thomas Young describió en 1800 que al pulsar faltan los armónicos con un nodo en el punto de pulsación; Hermann Helmholtz lo confirmó con resonadores y llamó hueco al sonido de una cuerda pulsada en el centro. Jean le Rond d'Alembert había resuelto en 1747 la cuerda vibrante como dos ondas que corren en sentidos opuestos."
+      },
+      "trick": {
+        "caption": "Los seis primeros modos, el puente a la derecha como arriba, a trazos el punto de pulsación. El punto muestra cuánto oscila cada modo allí; a la derecha, su amplitud tras la pulsación, como fracción de la del primero."
+      }
+    },
+    "checks": {
+      "cases": {
+        "pluck": {
+          "open": {
+            "title": "La cuerda al aire: 110 Hz",
+            "setting": "La cuerda de la página, al aire: 1 m, tensada con 121 N, 2,5 g por metro.",
+            "reads": "Una onda recorre la cuerda a la raíz cuadrada de la tensión entre la masa por metro, v = √(T/μ). En la fundamental los dos extremos son nodos y la longitud es media longitud de onda; de ahí las leyes de Mersenne: f = v/(2L) = (1/(2L))·√(T/μ).",
+            "why": "A mano: √(121/0,0025) = 220 m/s, dividido por 2 m: 110 Hz."
+          },
+          "fifth": {
+            "title": "Dos tercios: una quinta, 3 : 2",
+            "setting": "El traste a dos tercios de la longitud; la cuerda como al inicio.",
+            "reads": "La frecuencia es inversamente proporcional a la longitud de la cuerda; para una octava más aguda se reduce la longitud a la mitad. Una quinta justa es una razón de frecuencias de 3 : 2.",
+            "why": "Comprueba el traste: dos tercios de la longitud dan 3/2 de la frecuencia, 165 Hz en lugar de 110 Hz."
+          },
+          "swing": {
+            "title": "La amplitud de la octava: 1,51 mm",
+            "setting": "Pulsada a un quinto de la longitud desde el puente, 5 mm apartada, como al inicio.",
+            "reads": "Para pulsarla, la cuerda se aparta h a una distancia d de un extremo y se suelta desde el reposo; su forma inicial es un triángulo de dos rectas. Sus coeficientes de Fourier son Aₙ = (2h/(n²π²)) · L²/(d(L − d)) · sin(dnπ/L); se anulan cuando n es un múltiplo entero de L/d.",
+            "why": "A mano con L = 1 m, d = 0,2 m, h = 5 mm y n = 2: 2 · 5 mm/(4π²) · 1/0,16 · sin(0,4π) = 1,51 mm."
+          },
+          "young": {
+            "title": "Pulsada en el centro: ningún armónico par",
+            "setting": "Pulsada en el centro, 5 mm apartada.",
+            "reads": "Thomas Young mostró el primero: si una cuerda se pulsa, se golpea o se frota con arco en un nodo de uno de sus armónicos, faltan todos los modos que tienen allí un nodo. Excitada en el centro, faltan todos los parciales pares y el sonido se vuelve peculiarmente hueco; a un tercio faltan el tercero, el sexto y el noveno.",
+            "why": "Comprueba los nodos: la mayor amplitud de los armónicos 2.º, 4.º, 6.º, 8.º, 10.º y 12.º es cero, no solo pequeña."
+          },
+          "mirror": {
+            "title": "Tras media oscilación: el triángulo reflejado",
+            "setting": "Pulsada como al inicio, detenida tras media oscilación.",
+            "reads": "La cuerda pulsada se mantiene dentro de una envolvente, el paralelogramo formado por su forma inicial y su imagen especular invertida. D'Alembert resuelve la ecuación de ondas con dos ondas que corren a la misma velocidad en sentidos opuestos: soltada desde el reposo, u(x, t) = ½·[g(x − ct) + g(x + ct)].",
+            "why": "Comprueba el dibujo: donde está la imagen especular del punto de pulsación, a 0,8 m del puente, la cuerda está 5 mm por debajo del reposo tras media oscilación.",
+            "step": "Tras media oscilación, cada una de las dos ondas ha recorrido la longitud L. El triángulo prolongado invertido, desplazado L, es en cada punto x el triángulo invertido en L − x, tanto hacia la izquierda como hacia la derecha; su media es por tanto −y₀(L − x), y en x = L − d eso es −h."
+          },
+          "series": {
+            "title": "El dibujo es la suma de los armónicos",
+            "setting": "Pulsada como al inicio, detenida tras 0,3 oscilaciones; leída a 35 cm del puente.",
+            "reads": "La serie de Fourier completa de la cuerda pulsada: y(x, t) = Σ Aₙ · sin(nπx/L) · cos(2π · nc/(2L) · t). También sin coeficientes ni series de Fourier: dos ondas triangulares, una hacia la derecha y otra hacia la izquierda, suman el mismo movimiento de la cuerda.",
+            "why": "Comprueba el dibujo frente a la serie: 10 000 términos sumados a mano coinciden con la fórmula cerrada de la página, −2,1875 mm, hasta 6 · 10⁻¹¹."
+          }
+        }
+      },
+      "symbols": {
+        "pluck_f": "fundamental de la cuerda",
+        "pluck_v": "velocidad de las ondas",
+        "pluck_L": "longitud que suena",
+        "pluck_T": "tensión de la cuerda",
+        "pluck_mu": "masa de la cuerda por metro",
+        "pluck_f1": "fundamental con la longitud L",
+        "pluck_An": "amplitud del n-ésimo armónico",
+        "pluck_n": "número del armónico",
+        "pluck_h": "desplazamiento en el punto de pulsación",
+        "pluck_d": "distancia del punto de pulsación al puente",
+        "pluck_y": "desplazamiento de la cuerda",
+        "pluck_y0": "la cuerda al soltarla, el triángulo",
+        "pluck_x": "lugar en la cuerda, desde el puente",
+        "pluck_T1": "duración de una oscilación, 1/f₁",
+        "pluck_t": "tiempo desde que se suelta",
+        "pluck_c": "velocidad de las ondas"
+      }
+    }
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "zip": {
+      "at": {
+        "slips": "Sul tavolo c’è una strofa in cui molte cose compaiono due volte. Lei ritaglia ogni ripetizione e mette al suo posto un biglietto: tanto indietro, ricopiare tanti caratteri.",
+        "back": "Chi segue i biglietti dall’inizio alla fine riottiene la strofa, carattere per carattere. Non manca nulla; solo che nulla compare più due volte.",
+        "history": "Abraham Lempel e Jacob Ziv descrissero questi rimandi nel 1977, David Huffman le parole più corte per ciò che è frequente nel 1952. Phil Katz unì le due cose per il suo programma PKZIP. Il metodo si chiama Deflate e si trova nei file zip e nelle immagini PNG."
+      },
+      "view_text": "Il testo, carattere per carattere: ciò che un rimando copia è colorato, il punto da cui copia ha una cornice tratteggiata",
+      "view_sizes": "Il testo e il suo file: i byte così com’è, solo con parole corte, solo con rimandi, con entrambi",
+      "view_again": "Il file, compresso da una a cinque volte",
+      "view_course": "I byte del file rispetto ai byte di testo letti",
+      "text": {
+        "caption": "Colorato: copiato da un rimando; una barra segna l’inizio di ogni copia. Intenso: il rimando scelto. Tratteggiato: il punto da cui copia. «␣» è lo spazio."
+      },
+      "file": {
+        "title": "Che cosa c’è nel file:",
+        "pointer": "Rimando: {{back}} byte indietro, copiare {{length}} byte",
+        "caption": "«←5 ×18» significa: tornare indietro di 5 byte e copiarne 18 da lì. Premendo si vede il punto nel testo. Lettere come à hanno due byte; se un rimando ne taglia una a metà, il singolo byte compare come numero esadecimale tra ‹ ›.",
+        "back": "Decompresso di nuovo dai bit del file:"
+      },
+      "sizes": {
+        "raw": "così com’è: {{n}} byte",
+        "words": "solo parole corte: {{n}} byte",
+        "pointers": "solo rimandi: {{n}} byte",
+        "packed": "compresso: {{n}} byte",
+        "caption": "Ogni barra è lunga quanto i suoi byte. «Solo parole corte» comprende la tabella delle parole. Intenso nella barra più bassa: la tabella, se il file ne ha bisogno di una propria. L’involucro di un file zip, con nome e data, si aggiungerebbe ogni volta."
+      },
+      "course": {
+        "axis_file": "byte nel file",
+        "axis_text": "byte di testo letti",
+        "caption": "Continua: il file del testo qui sopra. Comincia con la sua tabella, se ne ha una. Tratteggiata: il testo così com’è, un byte per un byte."
+      },
+      "play": {
+        "title": "Un testo e il suo file",
+        "hint": "Scriva un testo con ripetizioni o ne scelga uno pronto. Avviato, si ricompone a partire dal file; «+1» legge un pezzo.",
+        "empty_again": "Svuota",
+        "step": "Leggi un pezzo",
+        "source": "Che cosa si comprime",
+        "text": "Testo",
+        "text_hint": "Al massimo {{most}} caratteri. Ciò che scrive resta nel suo browser, né salvato né inviato.",
+        "back": "Fin dove arriva indietro un rimando",
+        "back_hint": "All’estrema sinistra non ci sono rimandi. Deflate permette fino a 32 768 byte.",
+        "bytes": "byte",
+        "packed_tile": "Compresso",
+        "bits_note": "{{bits}} bit",
+        "share_tile": "Quota del testo",
+        "pointers_tile": "Rimandi",
+        "copied_note": "copiano {{n}} byte",
+        "plain_tile": "Scritto per esteso",
+        "sample": "Il ruscello salta sopra il primo sasso, il ruscello salta sopra il secondo sasso, il ruscello salta sopra il terzo sasso, e sotto l’ultimo sasso dorme un pesce.",
+        "status": {
+          "empty": "Scriva un testo da comprimere.",
+          "start": "Qui non c’è ancora nulla, solo il file di {{n}} byte. Ora viene letto.",
+          "pointer": "Pezzo {{i}} di {{all}}: tornare indietro di {{back}} byte e copiarne {{length}} da lì.",
+          "letter": "Pezzo {{i}} di {{all}}: «{{a}}» è nel file stesso.",
+          "shorter": "{{raw}} byte stanno in {{packed}}. Decompresso, il testo è di nuovo lo stesso.",
+          "longer": "Questo testo si allunga: {{packed}} byte invece di {{raw}}. C’è troppo poco da risparmiare.",
+          "same": "Qui non si guadagna nulla: {{packed}} byte prima e dopo."
+        }
+      },
+      "sources": {
+        "text": "Il suo testo",
+        "blah": "Blah blah blah",
+        "run": "La lettera a, 300 volte",
+        "letters": "120 lettere sorteggiate"
+      },
+      "credits": {
+        "blah": "L’esempio dalla spiegazione di Deflate di Antaeus Feldspar (1997).",
+        "run": "Una a, poi due rimandi al carattere precedente: un rimando copia al massimo 258 byte.",
+        "letters": "Ciascuna delle 26 lettere con la stessa probabilità, sorteggiate una volta. Nulla si ripete; si risparmia solo perché 26 lettere non hanno bisogno di 8 bit."
+      },
+      "again": {
+        "title": "E ancora una volta?",
+        "hint": "Il file compresso viene compresso di nuovo, cinque volte di seguito.",
+        "raw": "il testo: {{n}} byte",
+        "once": "compresso una volta: {{n}} byte",
+        "times": "compresso {{k}} volte: {{n}} byte",
+        "caption": "Ogni barra è il file della barra sopra, compresso ancora una volta.",
+        "first": "La prima compressione porta {{raw}} byte a {{once}}. Poi non si accorcia più; dopo la quinta volta sono {{last}}.",
+        "later": "Qui serve anche ripetere: compresso una volta sono {{once}} byte, {{k}} volte {{least}}. In cinque volte non si scende oltre. È l’eccezione.",
+        "never": "Nessuna compressione accorcia questo testo: {{raw}} byte, dopo la quinta volta {{last}}.",
+        "rare": "Di tutti i file di {{raw}} byte, un metodo può accorciarne di {{saved}} byte meno di uno su 10{{power}}, qualunque sia il metodo. Un testo con ripetizioni è uno di quei pochi.",
+        "rare_none": "Di tutti i file di una stessa lunghezza, un metodo può accorciarne di un byte meno di uno su 255, qualunque sia il metodo. Con Deflate, questo non è tra quelli."
+      },
+      "model": {
+        "intro": "Il file è una fila di bit. Vi si trovano caratteri scritti per esteso e rimandi. Entrambi sono parole di codice, e nessuna è l’inizio di un’altra; così non servono spazi vuoti.",
+        "pointer": "Un rimando costa i bit di due parole di codice, una per la lunghezza e una per la distanza, e qualche bit in più che indica quella esatta entro un gruppo di lunghezze o distanze.",
+        "pointer_numbers": "In «Blah blah blah blah blah!» il rimando costa 7 + 1 + 5 + 1 = 14 bit. Sostituisce 18 caratteri, che ne occuperebbero 144. E arriva dentro sé stesso: 5 indietro, lungo 18. Mentre si copia, ciò che serve subito dopo è sempre già lì.",
+        "words": "Il secondo trucco: ciò che è frequente riceve parole corte. Deflate ha per questo una tabella fissa, oppure ne costruisce una propria per il testo, secondo Huffman. Come nasce il suo albero lo mostra l’exhibit «Quanto c’è in un messaggio?». Anche la tabella propria deve entrare nel file; con testi corti spesso costa più di quanto risparmia.",
+        "file": "Il file intero: 3 bit dicono come è scritto, poi vengono la tabella, se ne ha una propria, tutti i pezzi e una parola per la fine.",
+        "file_numbers": "Nella tabella fissa un carattere comune costa 8 bit e la fine 7. «Blah blah blah blah blah!» occupa 3 + 7 · 8 + 14 + 7 = 80 bit, cioè 10 byte invece di 25.",
+        "counting": "Nessun metodo accorcia tutto. Ci sono 256ⁿ file di n byte, ma molti meno che siano più corti di k byte. Da un file corto se ne può ricavare solo uno lungo; quindi quasi tutti devono restare a mani vuote.",
+        "counting_numbers": "Meno di un file su 255 si può accorciare di un byte, meno di uno su 65 280 di due. Testi, tabelle e disegni sono tra quei pochi perché in essi molto si ripete."
+      },
+      "symbols": {
+        "byte": "byte",
+        "b": "bit di un rimando",
+        "cL": "parola di codice della lunghezza",
+        "eL": "bit aggiuntivi della lunghezza",
+        "cD": "parola di codice della distanza",
+        "eD": "bit aggiuntivi della distanza",
+        "B": "bit dell’intero file",
+        "T": "bit della tabella propria, altrimenti 0",
+        "bi": "bit del pezzo i, carattere o rimando",
+        "m": "numero di pezzi",
+        "E": "bit della parola di fine",
+        "n": "lunghezza del file",
+        "k": "più corto almeno di tanto",
+        "L": "lunghezza del rimando",
+        "D": "distanza all’indietro",
+        "F": "il punto più lontano a cui arriva un rimando",
+        "x": "il byte al posto i del testo",
+        "l": "lunghezza possibile",
+        "j": "conta i byte copiati"
+      },
+      "computed": {
+        "system": "Non c’è un’equazione del moto da risolvere, solo da cercare e contare. In ogni punto la pagina cerca il pezzo più lungo che compare già prima.",
+        "longest": "Al posto i si contano, per ogni distanza, i byte che coincidono. Vince il pezzo più lungo e, a parità, il più vicino; da 3 byte in su diventa un rimando.",
+        "text": "Poi la pagina scrive il file in più modi: con la tabella fissa e con una propria, con e senza rimandi, e invariato dietro un’intestazione di 40 bit. Vale il più corto. I bit sono autentici: nelle nostre prove la libreria zlib li decomprime senza errori.",
+        "left_out": "Tralasciati: l’involucro del file zip con nome, data e somma di controllo; la ricerca più abile dei programmi reali, i cui file possono quindi essere un po’ più corti; e i metodi che omettono qualcosa di proposito, come per immagini e suoni."
+      },
+      "sweet": {
+        "trick": "Il trucco: il file cresce solo dove arriva qualcosa di nuovo. Dove il testo si ripete, la sua linea è quasi orizzontale: nella tabella fissa un rimando dalla stessa distanza non costa di più per 10 caratteri che per 3.",
+        "again": "Per questo una seconda volta di solito non serve. Nel file quasi nulla compare più due volte, sembra quasi tirato ai dadi. Se lo si comprime ancora, si aggiunge solo una nuova intestazione."
+      }
+    },
+    "checks": {
+      "cases": {
+        "zip": {
+          "blah": {
+            "title": "Blah blah: 18 caratteri a partire da 5",
+            "setting": "Il testo «Blah blah blah blah blah!».",
+            "reads": "Ci sono sei caratteri, poi un rimando: 5 indietro, lungo 18 (Feldspar).",
+            "why": "Verifica la ricerca del pezzo più lungo, anche dove arriva dentro sé stesso."
+          },
+          "file": {
+            "title": "Lo stesso file: 80 bit",
+            "setting": "Il testo «Blah blah blah blah blah!».",
+            "reads": "Intestazione 3 bit, sette caratteri da 8, rimando 14, fine 7.",
+            "why": "Verifica che ogni pezzo costi tanti bit quanti dice la norma.",
+            "step": "Dalle tabelle della RFC 1951: la lunghezza 18 ha il codice 268 con 7 bit e 1 aggiuntivo, la distanza 5 il codice 4 con 5 bit e 1 aggiuntivo."
+          },
+          "run": {
+            "title": "300 volte a: 46 bit",
+            "setting": "Il testo di 300 lettere a.",
+            "reads": "Intestazione 3, una a 8, rimando di 258 byte 13, rimando di 41 byte 15, fine 7.",
+            "why": "Verifica la massima lunghezza che un rimando può avere e ciò che resta dopo.",
+            "step": "La lunghezza 258 ha un codice proprio di 8 bit, la lunghezza 41 il codice 273 con 7 bit e 3 aggiuntivi; la distanza 1 costa 5 bit entrambe le volte."
+          },
+          "longer": {
+            "title": "Tre lettere: 34 bit invece di 24",
+            "setting": "Il testo «xyz».",
+            "reads": "Intestazione 3, tre caratteri da 8, fine 7: il file ha 5 byte, il testo 3.",
+            "why": "Verifica che la pagina lo mostri quando comprimere non serve.",
+            "step": "Senza ripetizioni restano solo caratteri. Intestazione e fine si aggiungono sempre."
+          },
+          "rarity": {
+            "title": "15 byte in meno: un file su 10³⁶",
+            "setting": "Il testo «Blah blah blah blah blah!», 25 byte, compresso 10.",
+            "reads": "Tutti i file di 25 byte divisi per tutti quelli di al massimo 10, come potenza di dieci.",
+            "why": "Verifica ciò che è scritto accanto alle barre della seconda scheda. La pagina usa una formula; a mano sono undici addendi.",
+            "step": "Il principio dei cassetti: due file lunghi non devono dare lo stesso file corto. Quindi possono esserci al massimo tanti file accorciabili quanti sono i file corti."
+          }
+        }
+      },
+      "symbols": {
+        "zip_L": "lunghezza del rimando",
+        "zip_D": "distanza all’indietro",
+        "zip_x": "il byte al posto i",
+        "zip_B": "bit dell’intero file",
+        "zip_p": "potenza di dieci: al massimo un file su 10 alla x",
+        "zip_n": "byte del testo",
+        "zip_k": "di tanti byte più corto",
+        "zip_j": "conta le lunghezze dei file corti"
+      }
+    }
+  }
+}

@@ -9,7 +9,7 @@ page on the gene, and, in the full texts on Europe PMC, the passages used here o
 Freeland and Hurst (1998) only the abstracts were open; Crick et al. (1961) is told as Wikipedia tells it.
 
 There is no time loop: the page plays the browser port (``simulate/codon.ts``), held to this engine by
-``engine-cases.json``. The amino acids' values are written out again here from the source's table.
+``simulate/cases``. The amino acids' values are written out again here from the source's table.
 """
 
 from __future__ import annotations

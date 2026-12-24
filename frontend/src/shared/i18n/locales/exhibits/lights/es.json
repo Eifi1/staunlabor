@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "lights": {
+      "at": {
+        "ring": "Siete lámparas forman un anillo, con una tecla debajo de cada una. Una tecla conmuta su propia lámpara y las dos de al lado: lo que estaba encendido se apaga y lo que estaba apagado se enciende.",
+        "goal": "Las lámparas empiezan con un patrón cualquiera, y el objetivo es encender las siete o apagar las siete.",
+        "guess": "Antes de pulsar: ¿cuántas teclas necesita el punto de partida, y importa en qué orden las pulsa usted?"
+      },
+      "view_board": "Las lámparas y sus teclas, en un anillo o en una cuadrícula",
+      "view_trick": "Siete lámparas con cinco teclas pulsadas, seis con cuatro, y cuántas veces se conmuta cada lámpara",
+      "key_one": "Tecla {{k}}, pulsada una vez",
+      "key_other": "Tecla {{k}}, pulsada {{count}} veces",
+      "play": {
+        "title": "Lámparas y teclas",
+        "hint": "Toque una tecla: su lámpara y las de al lado se conmutan. El número de una tecla cuenta cuántas veces se ha pulsado.",
+        "caption_ring": "Fuera las lámparas, numeradas desde arriba; dentro, cada tecla debajo de su lámpara; una tecla señalada muestra las tres lámparas que conmuta. Enmarcadas: las teclas que llegan al objetivo con menos pulsaciones.",
+        "caption_grid": "Cada casilla es una lámpara con su tecla; una tecla conmuta su casilla y las de arriba, abajo, a la izquierda y a la derecha. Enmarcadas: las teclas que llegan al objetivo con menos pulsaciones.",
+        "shape": "Tablero",
+        "shapes": {
+          "ring": "Anillo",
+          "grid": "Cuadrícula"
+        },
+        "goal": "Objetivo",
+        "goals": {
+          "on": "todas encendidas",
+          "off": "todas apagadas"
+        },
+        "size_ring": "Lámparas en el anillo",
+        "size_ring_hint": "De 3 a 30. Si su número es divisible entre tres, solo se puede resolver una cuarta parte de los puntos de partida.",
+        "size_grid": "Lámparas por lado",
+        "size_grid_hint": "De 2 × 2 a 9 × 9. En 5 × 5 se puede resolver una cuarta parte de los puntos de partida.",
+        "show": "Mostrar teclas",
+        "show_hint": "Enmarca el menor número de teclas que llega al objetivo.",
+        "solve": "Resolver",
+        "again": "Otra vez",
+        "new": "Nuevo inicio",
+        "lit": "Lámparas encendidas",
+        "of": "de {{n}}",
+        "fewest": "Menos pulsaciones hasta el objetivo",
+        "other": "hasta «{{goal}}»: {{k}}",
+        "made": "Pulsaciones hasta ahora",
+        "odd": "teclas pulsadas un número impar de veces: {{k}}",
+        "ways": "Elecciones de teclas hasta el objetivo",
+        "rank": "rango {{r}}",
+        "share": "Puntos de partida resolubles",
+        "starts": "{{some}} de {{all}}",
+        "status": {
+          "done_on": "Las {{n}} lámparas encendidas. Pulsaciones: {{made}}.",
+          "done_off": "Las {{n}} lámparas apagadas. Pulsaciones: {{made}}.",
+          "open_one": "{{lit}} de {{n}} lámparas encendidas. El objetivo está a una pulsación.",
+          "open_other": "{{lit}} de {{n}} lámparas encendidas. El objetivo está a {{fewest}} pulsaciones.",
+          "stuck": "{{lit}} de {{n}} lámparas encendidas: desde aquí ninguna elección de teclas llega al objetivo. En este tablero solo se puede resolver el {{share}} % de los puntos de partida."
+        }
+      },
+      "trick": {
+        "seven": "Siete lámparas",
+        "six": "Seis lámparas",
+        "caption": "Izquierda: las cinco teclas de color pulsadas una vez cada una; el número de una lámpara cuenta cuántas veces se conmuta, y solo un número impar la cambia. Derecha: cuatro teclas pulsadas, cada lámpara conmutada dos veces, nada cambia."
+      },
+      "sweet": {
+        "trick": "Una tecla no mira las lámparas, las conmuta. Así que solo cuenta cuántas veces se conmuta cada lámpara, y de eso solo si es un número par o impar. Una tecla pulsada dos veces devuelve sus lámparas a como estaban; las mismas pulsaciones en cualquier orden conmutan cada lámpara las mismas veces. Solo importa qué teclas se pulsaron un número impar de veces.",
+        "numbers": "Con siete lámparas, las cinco teclas que no son las dos situadas dos puestos a cada lado de una lámpara conmutan esa lámpara tres veces y cada una de las demás dos veces: solo ella cambia. Cada lámpara se puede corregir por sí sola, así que cada uno de los 128 puntos de partida se puede resolver, de exactamente una manera. Con seis lámparas, las teclas 1, 2, 4 y 5 conmutan cada lámpara dos veces y no cambian nada; ninguna lámpara puede cambiarse sola, y solo 16 de los 64 puntos de partida se pueden resolver."
+      },
+      "model": {
+        "intro": "Una lámpara encendida es 1, una apagada es 0, y conmutar suma 1, con 1 + 1 = 0: aritmética con dos valores, módulo 2. Así resolvieron Anderson y Feil la cuadrícula de 5 × 5 (Mathematics Magazine, 1998); el anillo de siete funciona igual.",
+        "adding": "Tras las pulsaciones, las lámparas son el punto de partida más el patrón de cada tecla tantas veces como se pulsó. La suma no depende del orden, y un patrón sumado dos veces es nada: cada tecla cuenta una vez o ninguna.",
+        "boards": "En el anillo (izquierda) una lámpara la conmutan su propia tecla y las dos de al lado, alrededor del anillo; en la cuadrícula (derecha), la suya y hasta cuatro vecinas, sin las teclas más allá del borde. En ambos casos A es simétrica: la tecla j conmuta la lámpara i exactamente cuando la tecla i conmuta la lámpara j.",
+        "goal": "Las teclas que hay que pulsar resuelven N ecuaciones con dos valores: el cambio del punto de partida al objetivo, g todo unos para «todas encendidas» y todo ceros para «todas apagadas».",
+        "goal_numbers": "El primer punto de partida de la página, de la semilla 5: las lámparas 3 y 5 encendidas. Las teclas 2, 4 y 6 encienden las siete; las otras cuatro, 1, 3, 5 y 7, las apagan todas.",
+        "count": "r, el rango de A, es el número de teclas que actúan independientemente unas de otras; d = N − r elecciones de teclas independientes no cambian nada, los patrones silenciosos. Por eso, de los 2^N puntos de partida solo 2^r se pueden resolver, una fracción 2^−d, y cada uno de ellos con 2^d elecciones de teclas.",
+        "test": "Un punto de partida se puede resolver exactamente cuando cada patrón silencioso cubre un número par de las lámparas que deben cambiar (teorema 1 de Anderson y Feil, ya que A es simétrica): cada tecla conmuta un número par de las lámparas de un patrón silencioso, así que un número impar nunca se puede corregir.",
+        "grid_numbers": "5 × 5: rango 23, dos patrones silenciosos y su suma; 2²³ = 8 388 608 de los 33 554 432 puntos de partida se pueden resolver, una cuarta parte, cada uno de cuatro maneras. La configuración f de Anderson y Feil requiere 6 pulsaciones, la menor de sus cuatro maneras; de «todas encendidas» a «todas apagadas» hacen falta 15, tantas como el punto de partida más difícil (Jaap's Puzzle Page). En 4 × 4, d = 4, una dieciseisava parte de los puntos de partida; en 9 × 9, d = 8, uno de cada 256, y de «todas encendidas» a «todas apagadas» hay 256 maneras.",
+        "ring": "En un anillo, d vale 2 cuando el número de lámparas es divisible entre tres, y cero en otro caso (Sitaraman 2016): entonces las teclas pulsadas y no pulsadas según 1, 1, 0, 1, 1, 0, …, y ese patrón girado, no cambian nada.",
+        "ring_numbers": "Siete lámparas: los 128 puntos de partida se pueden resolver, cada uno de una manera. Seis lámparas: 16 de los 64, cada uno de cuatro maneras. Treinta lámparas: de nuevo una cuarta parte.",
+        "complement": "Pulsar todas las teclas de un anillo conmuta cada lámpara tres veces, es decir, todas. En un anillo donde cada punto de partida tiene una sola manera, las teclas hasta «todas encendidas» son por tanto exactamente las que se omiten hasta «todas apagadas», y sus pulsaciones suman n.",
+        "complement_numbers": "De los 128 puntos de partida con siete lámparas, 1, 7, 21, 35, 35, 21, 7 y 1 necesitan de 0 a 7 pulsaciones hasta «todas encendidas». Si vale cualquiera de los dos objetivos, como en el objeto expuesto, ninguno necesita más de tres, 2,41 en promedio."
+      },
+      "computed": {
+        "system": "Sin pasos de tiempo ni ecuación diferencial: N ecuaciones con dos valores, resueltas de nuevo tras cada pulsación.",
+        "reduce": "Eliminación de Gauss-Jordan módulo 2 sobre A junto a la matriz identidad: E es A reducida, R registra los pasos. Donde R·(g + s₀) es cero en las filas más allá del rango, una solución pulsa las teclas pivote que indica y deja las teclas libres sin pulsar.",
+        "fewest": "Las menos pulsaciones: cada una de las 2^d combinaciones de patrones silenciosos se suma por turno, y se queda la que tiene menos teclas.",
+        "solved": "El tablero más costoso, 9 × 9: 81 ecuaciones, la eliminación de 81 filas de 162 valores y 256 combinaciones que comparar.",
+        "starts": "Un nuevo inicio enciende cada lámpara con las mismas probabilidades, a partir de Mulberry32 y una semilla, así que todos los puntos de partida son igual de probables: en 5 × 5 se puede resolver aproximadamente uno de cada cuatro. El primer punto de partida de la página sale de la semilla 5; «Nuevo inicio» toma la siguiente.",
+        "left_out": "Se omite: las propias teclas y lámparas del objeto expuesto (una tecla que se atasca, una lámpara que falla); otros tableros (un toro, una cuadrícula hexagonal, cualquier red) y lámparas con más de dos estados; un método que una persona pueda seguir a mano, como perseguir las luces fila a fila hacia abajo por la cuadrícula."
+      },
+      "symbols": {
+        "s": "las lámparas tras las pulsaciones, 1 encendida, 0 apagada",
+        "s0": "las lámparas en el punto de partida",
+        "A": "los patrones de las teclas uno junto a otro: 1 donde la tecla j conmuta la lámpara i",
+        "x": "las teclas pulsadas un número impar de veces, 1 cada una",
+        "i": "el puesto de una lámpara en el anillo, contado alrededor",
+        "rc": "la fila y la columna de una lámpara en la cuadrícula",
+        "g": "el objetivo: todo 1 para «todas encendidas», todo 0 para «todas apagadas»",
+        "N": "lámparas, tantas como teclas",
+        "r": "el rango de A",
+        "d": "patrones silenciosos independientes, N − r",
+        "v": "un patrón silencioso: teclas que juntas no cambian ninguna lámpara",
+        "n": "lámparas en el anillo",
+        "x10": "las teclas hasta «todas encendidas» y hasta «todas apagadas»",
+        "one": "cada tecla una vez",
+        "count": "el número de teclas pulsadas",
+        "R": "los pasos de la eliminación, como matriz",
+        "E": "A reducida",
+        "p": "la columna del i-ésimo pivote",
+        "xstar": "las menos teclas",
+        "c": "si se suma el patrón silencioso k, 0 o 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "lights": {
+          "quarter": {
+            "title": "5 × 5: una cuarta parte de los puntos de partida",
+            "setting": "La cuadrícula de 5 × 5, objetivo «todas apagadas», la configuración g de Anderson y Feil.",
+            "reads": "Anderson y Feil: la eliminación de Gauss-Jordan da una matriz de rango 23 con dos variables libres; una configuración se puede ganar si y solo si es perpendicular a los dos vectores n1 y n2, así que de las 2²⁵ configuraciones solo una cuarta parte se puede ganar.",
+            "why": "Comprueba la eliminación de la página con el rango del artículo: 2²³ de 2²⁵ puntos de partida, el 25 %. Tampoco la página puede resolver g, como dice el artículo."
+          },
+          "four_ways": {
+            "title": "La f de Anderson y Feil: 6 pulsaciones",
+            "setting": "La cuadrícula de 5 × 5, objetivo «todas apagadas», la configuración f de Anderson y Feil.",
+            "reads": "Anderson y Feil: las cuatro estrategias ganadoras de una configuración ganable b son Rb, Rb + n1, Rb + n2 y Rb + n1 + n2; para f imprimen Rf y los dos vectores.",
+            "why": "Comprueba las menos pulsaciones de la página con los vectores impresos del artículo, sumados a mano: Rf pulsa 6 teclas, Rf + n1 14, las otras dos 12 cada una."
+          },
+          "ring_seven": {
+            "title": "Siete lámparas: los 128 puntos de partida",
+            "setting": "El anillo de siete, el primer punto de partida de la página.",
+            "reads": "Sitaraman: un anillo de longitud n es completamente resoluble si y solo si n ≢ 0 (mod 3); completamente resoluble significa que cada configuración de bombillas tiene una única elección de interruptores que las apaga todas.",
+            "why": "Comprueba el rango de la página para las siete lámparas del objeto expuesto: 7 no es múltiplo de 3, así que los 2⁷ = 128 puntos de partida, cada uno de una manera."
+          },
+          "ring_six": {
+            "title": "Seis lámparas: 16 de los 64 puntos de partida",
+            "setting": "El anillo de seis, objetivo «todas encendidas», solo la lámpara 1 encendida.",
+            "reads": "Sitaraman: en un anillo, un patrón que no cambia nada debe ser 1, 1, 0, 1, 1, 0, …, lo que es posible exactamente cuando n es divisible entre tres. Apuntes de seminario de la Universidad Ben-Gurión: si δ es la dimensión del núcleo, se pueden alcanzar 2^(|V| − δ) configuraciones.",
+            "why": "Comprueba el rango de la página para seis lámparas: se pueden resolver 16 puntos de partida, una cuarta parte; el de la página, con una lámpara encendida, no es uno de ellos.",
+            "step": "Ninguna fuente cuenta los puntos de partida de las seis lámparas. El patrón 110110 y sus giros 011011 y 101101, junto con no pulsar nada, son cuatro elecciones de teclas que no cambian nada, y dos cualesquiera de las tres suman la tercera: δ = 2. Por tanto 2^(6 − 2) = 16 de los 64 puntos de partida."
+          },
+          "nine": {
+            "title": "9 × 9: 256 maneras de «todas encendidas» a «todas apagadas»",
+            "setting": "La cuadrícula de 9 × 9, todas las lámparas encendidas, objetivo «todas apagadas».",
+            "reads": "La tabla de Anderson y Feil da la dimensión del espacio nulo para cuadrículas de n × n, 8 para 9 × 9; donde es cero, cada configuración se puede ganar de una manera. OEIS A075462 cuenta las soluciones del problema de todas encendidas: 256 para 9 × 9.",
+            "why": "Comprueba las maneras de la página en su tablero más costoso: 2⁸ = 256, el 8 de la tabla como número."
+          },
+          "fifteen": {
+            "title": "5 × 5: de «todas encendidas» a «todas apagadas» en 15",
+            "setting": "La cuadrícula de 5 × 5, todas las lámparas encendidas, objetivo «todas apagadas».",
+            "reads": "OEIS A075464: el menor número de pulsaciones que resuelve el problema de todas encendidas en un cuadrado de n × n, 15 para 5 × 5. Jaap's Puzzle Page: ninguna posición necesita más de 15 pulsaciones.",
+            "why": "Comprueba las menos pulsaciones de la página, la mejor de cuatro maneras, con las 15 publicadas."
+          }
+        }
+      },
+      "symbols": {
+        "lights_r": "rango de la matriz de la cuadrícula de 5 × 5",
+        "lights_N": "lámparas de la cuadrícula",
+        "lights_x": "una elección de teclas que resuelve f",
+        "lights_Rf": "la solución que imprime el artículo",
+        "lights_n12": "los dos vectores del artículo, patrones silenciosos",
+        "lights_count": "número de teclas pulsadas",
+        "lights_n": "lámparas en el anillo",
+        "lights_v": "teclas que juntas no cambian nada",
+        "lights_delta": "dimensión del núcleo: patrones silenciosos independientes",
+        "lights_null": "espacio nulo de la matriz de la cuadrícula de 9 × 9",
+        "lights_a": "menos pulsaciones de «todas encendidas» a «todas apagadas» en una cuadrícula de n × n"
+      }
+    }
+  }
+}

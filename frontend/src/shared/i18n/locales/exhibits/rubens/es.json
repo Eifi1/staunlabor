@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "rubens": {
+      "at": {
+        "pipe": "Un tubo largo, cerrado por ambos extremos, con una fila de agujeros pequeños en la parte de arriba. Está lleno de gas, y el gas que sale por los agujeros arde: una fila de llamas pequeñas, todas de la misma altura.",
+        "tone": "En un extremo, un altavoz toca un tono. Gire despacio el tono: con ciertos tonos las llamas forman de pronto ondas, altas y bajas, siempre a la misma distancia. Entre esos tonos vuelven a ser casi iguales."
+      },
+      "view": "El tubo de lado: a la izquierda el altavoz, a la derecha la tapa, arriba las llamas, y dentro del tubo cuánto hace oscilar el sonido la presión",
+      "play": {
+        "title": "Buscar el tono",
+        "hint": "Gire el tono hasta que las llamas formen ondas. Después suba el altavoz y observe qué hacen las llamas.",
+        "tone": "Tono",
+        "tone_hint": "Cuántas veces por segundo oscila la membrana del altavoz. Las marcas bajo la pista son los tonos del tubo, n·c/(2L).",
+        "drive": "Altavoz",
+        "drive_hint": "Con qué fuerza empuja el altavoz: la oscilación de presión de la onda que envía al tubo.",
+        "gas": "Gas en el tubo",
+        "gases": {
+          "propane": "Propano",
+          "methane": "Metano (gas natural)",
+          "air": "Aire"
+        },
+        "caption": "Arriba las llamas, cada una tan alta como el flujo de gas que la alimenta. Dentro del tubo la franja: cuánto hace oscilar el sonido la presión, dibujada de modo que llena el tubo en uno de sus tonos; la línea dentro muestra la presión como la muestra una luz estroboscópica algo desviada del tono: a cámara lenta. A trazos, la presión del gas: donde la franja la supera, en cada oscilación deja de salir gas durante un rato.",
+        "no_flames": "El aire no arde: no hay llamas, solo el sonido en el tubo.",
+        "sound_hint": "Toca el tono del altavoz como una sinusoide pura.",
+        "volume": "Volumen",
+        "nearest": "Tono del tubo más cercano, n = {{n}}",
+        "half_wave": "Media longitud de onda",
+        "cap": "Oscilación de presión en la tapa",
+        "level": "Nivel sonoro en la tapa",
+        "speed": "Velocidad del sonido en el gas",
+        "verdict": {
+          "nodes": "Las llamas más altas están donde la presión se queda quieta: en los nodos. Donde más oscila, las llamas son más bajas.",
+          "antinodes": "Con tanto volumen la imagen se invierte: las llamas más altas están ahora donde la presión oscila más."
+        },
+        "tallest": "Llama más alta, frente a una sin sonido",
+        "shortest": "Llama más baja, frente a una sin sonido",
+        "tall": "Llamas más altas que sus vecinas"
+      },
+      "chart": {
+        "cap": "Oscilación de presión en la tapa",
+        "tone": "Tono",
+        "caption": "La oscilación de presión en la tapa según el tono: picos en los tonos del tubo, entre ellos apenas más que la propia onda del altavoz. La línea está en su tono."
+      },
+      "change": {
+        "title": "Cambiar el tubo",
+        "hint": "Otro tubo, otras pérdidas, otra presión del gas.",
+        "length": "Longitud",
+        "length_hint": "Del altavoz a la tapa. Un tubo más largo tiene tonos más graves.",
+        "damping": "Pérdidas",
+        "damping_hint": "Paredes, agujeros y altavoz juntos, como una sola tasa: cuanto mayor, más bajos y anchos los picos.",
+        "gas_pa": "Presión del gas",
+        "gas_pa_hint": "Cuánto está la presión en el tubo por encima de la de la sala. Cuanto menor, antes se invierten las llamas.",
+        "f1": "Tono más grave",
+        "in_tune": "Oscilación en la tapa en el tono, aprox.",
+        "turn": "Oscilación a partir de la cual se invierten las llamas"
+      },
+      "model": {
+        "intro": "En el tubo hay una onda sonora estacionaria: el altavoz la envía, la tapa la devuelve, el altavoz otra vez, de un lado a otro. Solo con ciertos tonos las ondas devueltas llegan al compás de las nuevas, y el sonido se hace fuerte.",
+        "tones": "Los tonos de un tubo cerrado por ambos extremos: cabe un número entero de semiondas. En ambos extremos la presión oscila más; entre ellos están los nodos, donde se queda quieta, a media onda de distancia.",
+        "speeds": "Lo agudos que son los tonos depende del gas: en propano el sonido va a 246,59 m/s, en aire a 343 m/s, en metano a 445,01 m/s (a 20 °C). En el tubo de la página, de 1,5 m, el tono más grave es por eso 82,2 Hz en propano, 114,3 Hz en aire y 148,3 Hz en metano; el sexto en propano está en 493,2 Hz, donde media onda mide 25 cm.",
+        "sound": "El sonido estacionario en el punto x. Cuando cabe un número entero de semiondas en el tubo, el denominador es casi cero: la presión en la tapa oscila entonces unos 2cP₀/(γL), en el tubo de la página 205 Pa, más de ocho veces la onda del altavoz. Entre dos tonos apenas son 25 Pa.",
+        "flames_intro": "¿Y las llamas? El gas sale por un agujero tanto más deprisa cuanto mayor es la diferencia de presión, pero solo según su raíz cuadrada (Bernoulli); una llama es tan alta como el gas que la alimenta. Sin sonido el gas está 150 Pa por encima de la presión de la sala, y todas las llamas son iguales.",
+        "flames": "La altura de una llama es el flujo de gas promediado sobre una oscilación del sonido. Mientras la presión en el tubo está por debajo de la de la sala, no sale gas."
+      },
+      "symbols": {
+        "fn": "n-ésimo tono del tubo",
+        "n": "Número del tono: semiondas en el tubo",
+        "c": "Velocidad del sonido en el gas",
+        "l": "Longitud del altavoz a la tapa",
+        "lambda": "Longitud de onda del n-ésimo tono",
+        "p_hat": "Oscilación estacionaria de presión en el punto x, compleja",
+        "x": "Posición a lo largo del tubo, desde el altavoz",
+        "p0": "La onda que el altavoz envía al tubo",
+        "k": "Número de onda complejo",
+        "omega": "Frecuencia angular del altavoz",
+        "gamma": "Pérdidas, como una sola tasa",
+        "h": "Altura de una llama, con sonido y sin él",
+        "q": "Flujo de gas por el agujero, en promedio y sin sonido",
+        "r": "Oscilación de presión en el agujero, dividida por la presión del gas",
+        "theta": "Fase de la oscilación",
+        "pg": "Presión del gas por encima de la de la sala",
+        "p": "Presión del sonido",
+        "t": "Tiempo",
+        "ke": "Integrales elípticas completas de primera y segunda especie",
+        "m": "Sus parámetros"
+      },
+      "sweet": {
+        "trick": "El truco: la raíz cuadrada se curva. Si la presión sube un poco, el flujo de gas crece menos de lo que disminuye cuando la presión baja lo mismo. Por eso, donde el sonido hace oscilar la presión, sale en promedio menos gas, y las llamas allí son más bajas. Son altas en los nodos, donde la presión se queda quieta.",
+        "numbers": "Una llama es más baja donde el sonido hace oscilar la presión 1,53 veces la presión del gas: 0,844 de su altura sin sonido. En el sexto tono del tubo, las llamas en los vientres son un 15 % más bajas que las más altas.",
+        "turn": "Más fuerte aún, en cada oscilación la presión cae un rato por debajo de la de la sala y no sale gas; el resto de la oscilación empuja con más fuerza. A partir de 4,33 veces la presión del gas – con los 150 Pa de la página, un sonido de 147 dB – las llamas donde la presión oscila son más altas que sin sonido: la imagen se invierte.",
+        "sources": "Ficken y Stephenson (1979) encontraron las llamas altas en los nodos y vieron invertirse la imagen con poca presión de gas o sonido fuerte; en los vientres vieron cómo el tubo aspiraba gas, quizá también aire. Por qué se invierte no está del todo explicado, escriben Gardner, Gee y Dix (2009). La inversión del modelo es la de la raíz; la página no dice más al respecto."
+      },
+      "trick": {
+        "flame": "Llama, frente a una sin sonido",
+        "ratio": "Oscilación de presión en el agujero / presión del gas",
+        "caption": "Lo alta que es una llama según la oscilación de presión en su agujero dividida por la presión del gas. A trazos: dónde es más baja y dónde se invierte la imagen."
+      },
+      "computed": {
+        "system": "La página no necesita bucle de tiempo: el sonido en el tubo es una fórmula cerrada, la solución estacionaria de la ecuación de ondas amortiguada entre los dos extremos, y las llamas son su promedio. Se calcula en su navegador, con las mismas fórmulas que el motor de cálculo del sitio.",
+        "wave": "La ecuación de ondas amortiguada para la presión. En la tapa el gas no puede apartarse; en el altavoz entra la onda P₀. Sus modos son cos(nπx/L), con los valores propios (nπc/L)²: los tonos del tubo.",
+        "average": "El promedio de la raíz es una fórmula cerrada en las integrales elípticas completas K y E, que la página calcula con la media aritmético-geométrica.",
+        "drawing": "Un sonido que oscila cientos de veces por segundo no se puede mostrar fotograma a fotograma. Por eso el dibujo muestra la franja entre las presiones extremas y, dentro, la presión tal como la muestra una luz estroboscópica algo desviada del tono.",
+        "left_out": "Se deja fuera: qué altura tiene una llama real con su flujo y cómo parpadea con el sonido – el modelo toma la altura al paso del flujo; los propios agujeros, que desplazan hacia arriba los tonos graves de un tubo real (Gardner, Gee y Dix 2009), de modo que allí las llamas altas quedan a más de media onda; la mecánica del altavoz; pérdidas que crecen con el tono (aquí una sola tasa); el calor de las llamas, que calienta el gas y cambia su velocidad del sonido."
+      }
+    },
+    "checks": {
+      "cases": {
+        "rubens": {
+          "fundamental": {
+            "title": "El tono más grave en propano",
+            "setting": "El tubo de la página, 1,5 m, lleno de propano; el tono donde la presión en la tapa oscila más.",
+            "reads": "Un tubo cerrado por ambos extremos tiene vientres de presión en ambos extremos; su n-ésimo tono tiene n semiondas: f = nv/(2L). La tabla da v = 246,59 m/s para el propano a 20 °C.",
+            "why": "Comprueba los tonos del tubo y la velocidad del sonido del gas: el pico está en 82,13 Hz, la fórmula dice 82,20 Hz. Las pérdidas desplazan el pico un 0,08 % hacia abajo."
+          },
+          "air": {
+            "title": "El mismo tono en aire",
+            "setting": "El mismo tubo lleno de aire; el tono donde la presión en la tapa oscila más.",
+            "reads": "La misma fórmula con la velocidad del sonido en el aire, 343 m/s a 20 °C.",
+            "why": "Comprueba que el gas cuenta: en aire el tono más grave está en 114,29 Hz en lugar de 82,13 Hz, como dice la fórmula con 343 m/s (114,33 Hz)."
+          },
+          "spacing": {
+            "title": "La distancia entre las llamas altas",
+            "setting": "El tubo de la página con propano, en su sexto tono, 493,18 Hz.",
+            "reads": "Las llamas altas están en los nodos de presión, dos nodos están a media onda de distancia, y c = λf.",
+            "why": "Comprueba lo que se mide en la exposición con una regla: las dos llamas altas más cercanas a la tapa están a 24,998 cm; la fórmula dice 25 cm.",
+            "step": "La primera fuente da c = λf y la distancia entre dos picos de llama, media longitud de onda; la segunda la distancia entre dos nodos, λ/2. Así d = λ/2 = c/(2f)."
+          },
+          "tall": {
+            "title": "Tres llamas altas",
+            "setting": "El tubo de la página con propano, en su tercer tono, 246,59 Hz.",
+            "reads": "En su tercer tono el tubo tiene tres nodos de presión y cuatro vientres de presión, contando los extremos; las llamas son más altas en los nodos.",
+            "why": "Comprueba la imagen misma: la página cuenta las llamas más altas que sus vecinas y encuentra tres.",
+            "step": "La primera fuente muestra el tono con cuatro vientres de presión y tres nodos, la segunda las llamas altas en los nodos, la tercera n semiondas en el n-ésimo tono de un tubo cerrado por ambos extremos. Así, en el tercer tono, tres llamas altas."
+          },
+          "speed": {
+            "title": "La velocidad del sonido en metano",
+            "setting": "El tubo lleno de metano, la parte principal del gas natural; el altavoz a 12 Pa, el sexto tono, 890,02 Hz.",
+            "reads": "La tabla da 445,01 m/s para el metano a 20 °C. A partir de las llamas: c = λf = 2df.",
+            "why": "Comprueba que las llamas delatan la velocidad del sonido del gas: su distancia da 445,00 m/s. El altavoz está bajado de 25 Pa porque en metano el tubo suena más fuerte, y a 25 Pa las llamas altas ya no estarían en los nodos.",
+            "step": "La primera fuente da la velocidad del sonido, la segunda c = λf y la distancia entre dos picos de llama, media longitud de onda. Así c = 2·d·f."
+          },
+          "flow": {
+            "title": "La llama en la tapa",
+            "setting": "El tubo de la página con propano en su sexto tono; el altavoz tan fuerte (36,59 Pa) que la presión en la tapa oscila el doble que la presión del gas.",
+            "reads": "Una llama es tan alta como el flujo de gas, y el gas fluye según la raíz cuadrada de la diferencia de presión; promediado sobre una oscilación, mientras la presión dentro está por encima de la de la sala.",
+            "why": "Comprueba la fórmula cerrada de la página frente a una suma a mano sobre 100 000 puntos de una oscilación: 0,8555 de la altura sin sonido, ambas iguales hasta siete decimales. La llama es más baja aunque el gas empuja en promedio igual de fuerte.",
+            "step": "La fuente da altura de llama ∝ flujo de gas y flujo de gas ∝ √Δp. Con Δp = p_g + |p̂|·sin θ, promediado sobre una oscilación, y cero donde Δp cae por debajo de cero: h/h₀ = ⟨√max(0, 1 + r·sin θ)⟩ con r = |p̂|/p_g."
+          }
+        }
+      },
+      "symbols": {
+        "rubens_lambda": "Longitud de onda",
+        "rubens_L": "Longitud del tubo",
+        "rubens_n": "Número del tono: semiondas en el tubo",
+        "rubens_f": "Tono del tubo",
+        "rubens_v": "Velocidad del sonido en el gas",
+        "rubens_v_air": "Velocidad del sonido, en aire",
+        "rubens_c": "Velocidad del sonido en el gas",
+        "rubens_tone": "Tono del altavoz",
+        "rubens_d": "Distancia entre dos llamas altas",
+        "rubens_nodes": "Número de nodos de presión",
+        "rubens_antinodes": "Número de vientres de presión, contando los extremos",
+        "rubens_h": "Altura de la llama, con sonido y sin él",
+        "rubens_q": "Flujo de gas por el agujero, en promedio y sin sonido",
+        "rubens_r": "Oscilación de presión dividida por la presión del gas",
+        "rubens_theta": "Fase de la oscilación",
+        "rubens_p": "Oscilación de presión en el agujero",
+        "rubens_pg": "Presión del gas por encima de la de la sala"
+      }
+    }
+  }
+}

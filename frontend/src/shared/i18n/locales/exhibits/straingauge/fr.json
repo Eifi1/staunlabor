@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "straingauge": {
+      "at": {
+        "step": "Beaucoup de pèse-personnes reposent sur quatre petites barres de métal. Qui monte dessus les plie, si peu que cela ne se voit pas. Sur chaque barre sont collées des jauges de déformation : de fines pistes de métal qui vont et viennent comme un long fil.",
+        "wire": "Quand la barre plie, sa face supérieure s’étire, et la piste avec elle. Avec 75 kg, sa résistance électrique passe dans ce modèle de 350 à 350,26 ohms. C’est cette différence minuscule que la balance mesure.",
+        "page": "Vous voyez ici une des quatre barres et le circuit de quatre résistances appelé pont. Il n’y a encore personne dessus, et pourtant la balance affiche 25 kg. Mettez-la à zéro, puis faites monter quelqu’un."
+      },
+      "view_bar": "Une barre de la balance vue de côté avec ses jauges, au-dessus l’affichage",
+      "view_bridge": "Le pont de quatre résistances avec le voltmètre au milieu",
+      "view_trick": "Les tensions des deux milieux sur une échelle de 0 à 5 volts, en dessous la zone autour de 2,5 volts",
+      "scene": {
+        "load": "¼ × {{mass}} kg",
+        "strain": "Déformation {{strain}} · 10⁻⁶",
+        "stretched": "étirée",
+        "squeezed": "comprimée",
+        "caption": "Une barre vue de côté, encastrée à gauche. La flexion est fortement exagérée. Les jauges qui sont en réalité côte à côte sont dessinées l’une derrière l’autre."
+      },
+      "bridge": {
+        "caption": "Le pont : à gauche et à droite, deux résistances sur la même pile, entre elles le voltmètre. Les jauges sont en couleur, la flèche sur R₂ est le réglage."
+      },
+      "play": {
+        "title": "Mettez la balance à zéro",
+        "hint": "Déplacez le réglage jusqu’à ce que la balance vide affiche zéro, puis chargez-la. Chauffez le pont une fois avec une jauge et une fois avec quatre.",
+        "step_on": "Poser 75 kg",
+        "step_off": "Descendre",
+        "zero": "Zéro à vide",
+        "gauges": "Jauges dans le pont",
+        "mass": "Poids sur la balance",
+        "temp": "Température",
+        "trim": "Réglage de R₂",
+        "trim_hint": "Change R₂ de quelques millièmes.",
+        "thick": "Épaisseur de la barre",
+        "thick_hint": "La balance connaît sa barre et tient compte de son épaisseur.",
+        "shown": "Affichage",
+        "strain": "Déformation",
+        "change": "Variation de R₃",
+        "bridge": "Tension du pont",
+        "per_kg": "Tension par kg",
+        "noise": "Bruit du convertisseur",
+        "status": {
+          "empty_zero": "Il n’y a personne dessus et le pont est équilibré : la balance affiche zéro.",
+          "empty_off": "Il n’y a personne dessus, et pourtant la balance affiche {{shown}} kg : le pont n’est pas équilibré.",
+          "right": "{{mass}} kg étirent la piste de {{strain}} millionièmes. Le pont donne {{mv}} mV, la balance affiche {{shown}} kg.",
+          "offset": "Il y a {{mass}} kg sur la balance, elle affiche {{shown}} kg. Même vide, elle afficherait {{empty}} kg.",
+          "curve": "Il y a {{mass}} kg sur la balance, elle affiche {{shown}} kg. La tension du pont suit la charge presque, mais pas tout à fait.",
+          "scale": "Il y a {{mass}} kg sur la balance, elle affiche {{shown}} kg. Vide, elle affiche zéro, mais la température change un peu la tension que donne un kilogramme."
+        }
+      },
+      "model": {
+        "intro": "Dans ce modèle, chacune des quatre barres porte un quart du poids. Elle est encastrée à un bout, et la charge appuie sur l’autre. Sa face supérieure est donc étirée et sa face inférieure comprimée d’autant.",
+        "strain": "De quelle part la face supérieure s’allonge à l’endroit de la jauge. Avec 75 kg, 184 N appuient sur chaque barre, ce qui donne 376 millionièmes. Un fil d’un mètre s’allongerait ainsi de 0,38 mm. Pour un millième entier, il faut 200 kg.",
+        "girder": "Comment plie une planche entière :",
+        "wire": "Un fil étiré devient plus long et plus fin, et les deux augmentent sa résistance. Si son volume restait le même, la résistance augmenterait deux fois plus que la longueur. Pour le constantan, l’alliage courant des jauges, le total vaut lui aussi environ le double.",
+        "gauge": "En proportion, la résistance change k fois plus que la longueur. Avec 75 kg, c’est 0,26 sur 350 Ω, soit 0,075 %. 100 g de plus ajoutent encore un millionième.",
+        "between": "Lire des différences aussi fines directement sur la résistance est difficile. Le pont ne mesure donc que la différence : deux paires de résistances partagent une pile, et l’on mesure la tension entre leurs milieux.",
+        "bridge": "Chaque paire partage les 5 V de la pile. Si les rapports à gauche et à droite sont égaux, la tension entre les deux est nulle, quelle que soit la grandeur des résistances.",
+        "count": "Cela vaut pour de petites déformations et un pont équilibré. Les quatre jauges sont placées de sorte que deux s’étirent, deux se compriment et toutes agissent dans le même sens. Avec 75 kg, une donne 0,94 mV, quatre donnent 3,76 mV.",
+        "warm": "S’il fait 10 degrés de plus, la résistance augmente un peu, et la barre se dilate plus que la jauge collée dessus. Une seule jauge y voit 24,6 kg alors qu’il n’y a personne sur la balance. Deux jauges de la même paire chauffent autant l’une que l’autre : leur rapport reste, et la balance vide affiche toujours zéro. Sous 75 kg, il ne manque que 12 g.",
+        "real": "Les vraies jauges sont en outre adaptées au métal sur lequel elles sont collées. Cela annule déjà dans la jauge l’essentiel de cet effet et n’est pas compté ici."
+      },
+      "computed": {
+        "start": "Tout découle de formules, sans pas de temps. D’abord les quatre résistances :",
+        "ohms": "Le plus vaut pour les jauges étirées (R₁ et R₃), le moins pour les jauges comprimées (R₂ et R₄). La première parenthèse contient aussi de combien la barre se dilate plus que la jauge, la seconde la résistance du métal plus chaud. R₁ est de plus trop grande d’un millième, et R₂ peut être réglée. Les résistances qui ne sont pas des jauges ne changent pas.",
+        "display": "Comment l’affichage fait un poids de la tension : il la divise par ce que donne un kilogramme. Avec quatre jauges, ce sont 50 millionièmes de volt.",
+        "values": "Sont supposés la barre (24 mm de large, 9 mm d’épaisseur, la charge à 45 mm de la jauge) et le millième en trop de R₁. La barre est choisie pour que 50 kg posés sur elle étirent la jauge d’un millième. Avec deux jauges, cela s’accorde avec la fiche technique d’un capteur de pèse-personne : 1,0 mV par volt de la pile.",
+        "noise": "Le HX711, un convertisseur pour balances, a selon sa fiche technique un bruit de 50 milliardièmes de volt. Avec quatre jauges, cela correspond à 1 g, avec une seule à 4 g. Le capteur lui-même est moins stable : selon sa fiche technique, son zéro dérive de 1 % de son étendue pour 10 degrés.",
+        "left_out": "Ne sont pas dans le modèle : la barre qui s’assouplit à la chaleur et cède un peu sous une longue charge, les câbles, une charge hors du milieu, et la façon dont un vrai pèse-personne réunit ses quatre barres en un seul pont."
+      },
+      "sweet": {
+        "answer": "Comment une balance numérique pèse-t-elle ? Elle mesure de combien plie une pièce de métal. La flexion étire une jauge, et sa résistance change, avec 75 kg de moins d’un pour mille. Un pont de quatre résistances en fait une tension qui est nulle quand la balance est vide.",
+        "difference": "Le zéro, voilà l’astuce. La tension d’un seul milieu passe de 2,5000 à 2,5019 V. Qui l’amplifie amplifie aussi les 2,5 V. La différence entre les deux milieux part de zéro, et l’on peut ainsi agrandir fortement 3,76 mV.",
+        "zero": "Quatre jauges ne sont jamais tout à fait égales. Ici, l’une est trop grande d’un millième, et la balance vide affiche déjà 25 kg. Au lieu de régler une résistance, une balance peut aussi simplement soustraire la valeur qu’elle mesure à vide.",
+        "history": "Samuel Hunter Christie a publié le circuit en 1833. Charles Wheatstone l’a fait connaître en 1843, et il s’appelle depuis pont de Wheatstone. Edward Simmons et Arthur Ruge ont inventé la jauge de déformation indépendamment l’un de l’autre dans les années 1930.",
+        "scale": "Ce qu’affiche une balance pendant que la charge tombe encore :"
+      },
+      "trick": {
+        "left": "gauche",
+        "right": "droite",
+        "caption": "En haut, les 5 V entiers : les deux milieux se confondent. En bas, la même zone agrandie 500 fois, avec 75 kg sur la balance et quatre jauges."
+      },
+      "symbols": {
+        "eps": "déformation : de quelle part la jauge s’allonge",
+        "F": "force sur une barre",
+        "m": "poids sur la balance (masse)",
+        "g": "accélération de la pesanteur, 9,81",
+        "L": "distance de la force à la jauge",
+        "E": "rigidité du métal (module de Young)",
+        "b": "largeur de la barre",
+        "h": "épaisseur de la barre",
+        "dR": "variation de la résistance",
+        "R0": "résistance de la jauge sans charge",
+        "k": "facteur de jauge, environ 2",
+        "U": "tension entre les deux milieux",
+        "U0": "tension de la pile",
+        "R1": "résistance en haut à gauche",
+        "R2": "résistance en bas à gauche",
+        "R3": "résistance en bas à droite",
+        "R4": "résistance en haut à droite",
+        "n": "nombre de jauges dans le pont",
+        "Ri": "résistance d’une jauge",
+        "betaA": "dilatation thermique de la barre (aluminium)",
+        "betaK": "dilatation thermique de la jauge (constantan)",
+        "alpha": "hausse de la résistance par degré",
+        "dT": "échauffement au-dessus de 20 °C",
+        "mshown": "poids affiché",
+        "eps1": "déformation due à 1 kg sur la balance"
+      }
+    },
+    "checks": {
+      "cases": {
+        "straingauge": {
+          "quarter": {
+            "title": "Une jauge : 1,13 mV",
+            "setting": "90,3 kg, une jauge, pont équilibré : une déformation de 452 millionièmes.",
+            "reads": "La tension du pont.",
+            "why": "Vérifie le pont sur l’exemple calculé d’un cours universitaire. La source prend une droite, le pont lui-même donne 0,05 % de moins."
+          },
+          "full": {
+            "title": "Quatre jauges : 10 mV",
+            "setting": "199,7 kg, quatre jauges, pont équilibré : une déformation d’un millième.",
+            "reads": "La tension du pont.",
+            "why": "Vérifie que quatre jauges donnent quatre fois plus qu’une seule. Il faut pour cela que les signes soient justes."
+          },
+          "balance": {
+            "title": "Équilibre : R₂ à 350,44 Ω",
+            "setting": "Personne sur la balance, une jauge, 30 °C, R₂ augmentée de 1,25 millième.",
+            "reads": "La résistance R₂ pour laquelle le pont vide donne zéro.",
+            "why": "Vérifie la règle de l’équilibre. R₁ est trop grande, 350,35 Ω, et la chaleur a amené R₃ à 350,09 Ω.",
+            "step": "10 degrés changent la jauge du facteur q = 1,000246, donc R₃ = 350 Ω · q = 350,09 Ω. R₄ a 350 Ω. La règle donne alors R₂ = 350,35 Ω · 350,09 / 350 = 350,44 Ω."
+          },
+          "cell": {
+            "title": "Capteur d’un pèse-personne : 1,0 mV/V",
+            "setting": "200 kg, donc 50 kg sur chaque barre, deux jauges.",
+            "reads": "La tension du pont par volt de la pile.",
+            "why": "Vérifie la barre supposée sur une vraie pièce. La fiche technique admet 0,1 mV/V en plus ou en moins."
+          },
+          "bar": {
+            "title": "75 kg étirent de 376 millionièmes",
+            "setting": "75 kg sur la balance, barre épaisse de 9 mm.",
+            "reads": "La déformation à l’endroit de la jauge.",
+            "why": "Vérifie la formule de la déformation en passant par la contrainte dans le métal.",
+            "step": "183,9 N à 45 mm de distance plient avec 8,27 N·m. Divisés par le module de flexion de 0,324 cm³, cela fait 25,5 MPa, et divisés par 68 GPa 376 millionièmes."
+          },
+          "warm": {
+            "title": "10 degrés de plus : 24,6 kg",
+            "setting": "Personne sur la balance, une jauge, équilibrée à 20 °C, maintenant 30 °C.",
+            "reads": "Ce qu’affiche la balance vide.",
+            "why": "Vérifie ce qu’une seule jauge fait de la chaleur.",
+            "step": "Par degré, la résistance augmente de 8 millionièmes, et encore de deux fois les 8,3 millionièmes dont l’aluminium se dilate plus que le constantan. Avec ce facteur q, on calcule la tension du pont et on la divise par ce que donne 1 kg."
+          }
+        }
+      },
+      "symbols": {
+        "straingauge_eps": "déformation : de quelle part la jauge s’allonge",
+        "straingauge_F": "force sur une barre",
+        "straingauge_L": "distance de la force à la jauge",
+        "straingauge_E": "rigidité du métal (module de Young)",
+        "straingauge_b": "largeur de la barre",
+        "straingauge_h": "épaisseur de la barre",
+        "straingauge_k": "facteur de jauge, environ 2",
+        "straingauge_U": "tension entre les deux milieux",
+        "straingauge_U0": "tension de la pile",
+        "straingauge_R1": "résistance en haut à gauche",
+        "straingauge_R2": "résistance en bas à gauche",
+        "straingauge_R3": "résistance en bas à droite",
+        "straingauge_R4": "résistance en haut à droite",
+        "straingauge_betaA": "dilatation thermique de la barre (aluminium)",
+        "straingauge_betaK": "dilatation thermique de la jauge (constantan)",
+        "straingauge_alpha": "hausse de la résistance par degré",
+        "straingauge_dT": "échauffement au-dessus de 20 °C",
+        "straingauge_mshown": "poids affiché",
+        "straingauge_eps1": "déformation due à 1 kg sur la balance",
+        "straingauge_S": "module de flexion de la barre",
+        "straingauge_q": "facteur dont augmente la résistance de la jauge chaude"
+      }
+    }
+  }
+}

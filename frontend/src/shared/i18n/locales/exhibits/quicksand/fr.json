@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "quicksand": {
+      "at": {
+        "beach": "Une plage à marée basse. Le sable paraît ferme, mais de l’eau pousse d’en bas entre les grains. Si elle pousse assez fort, le sol ne porte plus : ce sont des sables mouvants, et qui se tient dessus s’enfonce.",
+        "page": "Ici, une figure se tient dessus. Vous réglez la force avec laquelle l’eau pousse, la quantité de sable et la charge que porte la figure. Jusqu’où s’enfonce-t-elle ?",
+        "danger": "C’est un modèle, pas un mode d’emploi. Les sables mouvants sont tout de même dangereux : on y reste coincé, et au bord de la mer la marée revient."
+      },
+      "view_beach": "La plage en coupe : des grains dans l’eau, des flèches pour la poussée d’en bas, une figure les bras écartés et une échelle de son enfoncement ; à gauche, son poids et la force qui la porte, sous forme de flèches",
+      "view_forces": "Deux forces selon la profondeur des plantes des pieds : la poussée dans les sables mouvants monte vite et atteint le poids à mi-chemin, la poussée dans l’eau seulement au sommet du crâne",
+      "scene": {
+        "weight": "Poids",
+        "lift": "Poussée",
+        "ground": "Sol",
+        "quick": "sables mouvants",
+        "firm": "sable ferme",
+        "water": "eau",
+        "thin": "trop peu de sable"
+      },
+      "chart": {
+        "sand": "dans les sables mouvants",
+        "water": "dans l’eau pure",
+        "depth": "profondeur des pieds",
+        "force": "force (N)",
+        "caption": "L’homme sans charge : là où la poussée et le poids se croisent, l’enfoncement s’arrête."
+      },
+      "play": {
+        "title": "Laissez la figure s’enfoncer",
+        "hint": "La flèche en cercle relance l’enfoncement. Si l’eau pousse trop faiblement, le sol porte et la figure reste en haut.",
+        "caption": "La figure et la profondeur sont à l’échelle, les grains et la charge ne le sont pas. Le rythme de l’enfoncement est choisi, non calculé.",
+        "who": "Qui se tient là ?",
+        "people": {
+          "man": "Homme",
+          "woman": "Femme"
+        },
+        "firm": "Sable ferme",
+        "quick": "Sables mouvants",
+        "water": "Eau seule",
+        "gradient": "Poussée de l’eau d’en bas",
+        "gradient_hint": "De combien de centimètres de colonne d’eau la pression baisse par centimètre vers le haut, au-delà de l’eau au repos. 0 signifie que l’eau est immobile.",
+        "load": "Charge de la figure",
+        "load_hint": "Un sac à dos, par exemple. Ici, elle est posée sur la tête pour rester au-dessus du sable.",
+        "solids": "Part des grains",
+        "solids_hint": "Le reste est de l’eau. En réalité, quelques grains seuls se déposeraient vite ; à 0, il reste de l’eau pure.",
+        "grain": "Masse volumique des grains",
+        "grain_hint": "Du quartz, dont est fait beaucoup de sable : 2650 kg/m³.",
+        "body": "Masse volumique de la figure",
+        "body_hint": "Une personne est à peu près aussi dense que l’eau, 1000 kg/m³ : un peu moins les poumons pleins, un peu plus après avoir expiré.",
+        "depth_tile": "Profondeur d’enfoncement",
+        "share_tile": "Part du corps enfoncée",
+        "density_tile": "Masse volumique du mélange",
+        "most_tile": "Charge qui l’enfonce entièrement dans les sables mouvants",
+        "need_tile": "Force avec laquelle l’eau doit pousser",
+        "contact_tile": "Appui restant entre les grains",
+        "status": {
+          "firm": "Le sol porte. Il cède quand la pression de l’eau baisse, par centimètre vers le haut, de {{need}} cm de colonne d’eau de plus que dans l’eau au repos. Les grains reposent encore les uns sur les autres avec {{left}} % de leur poids sous l’eau.",
+          "floats": "La figure s’enfonce de {{depth}} m, puis cela s’arrête : {{share}} % de son corps est en dessous.",
+          "at": {
+            "feet": "La surface est au niveau des pieds.",
+            "shanks": "La surface est au niveau des mollets.",
+            "thighs": "La surface est au niveau des cuisses.",
+            "lower_trunk": "La surface est entre la hanche et le nombril.",
+            "middle_trunk": "La surface est entre le nombril et le sternum.",
+            "chest": "La surface est au niveau de la poitrine.",
+            "head": "La surface est au niveau de la tête."
+          },
+          "under": "Avec sa charge, la figure pèse au moins autant que le mélange qu’elle peut déplacer : elle s’enfonce entièrement.",
+          "under_water": "Dans l’eau sans sable, rien de la figure ne reste ici au-dessus.",
+          "thin": "Si peu de grains ne reposent pas en réalité les uns sur les autres et ne portent personne. Le modèle le suppose quand même ; c’est pourquoi la figure reste ici en haut."
+        },
+        "need_note": "cm de colonne d’eau par cm de hauteur"
+      },
+      "sweet": {
+        "heavy": "Les sables mouvants sont lourds : un litre pèse presque deux kilogrammes, un litre de personne environ un. Plus la figure s’enfonce, plus elle déplace de sables mouvants et plus elle est portée. Quand la moitié de son corps est en dessous, ce qu’elle déplace pèse autant qu’elle. Elle ne s’enfonce pas davantage.",
+        "water": "Dans l’eau pure, l’enfoncement ne s’arrête que lorsque presque tout le corps est en dessous. Dans les sables mouvants, il faudrait dans ce modèle une charge de 72 kg pour enfoncer l’homme entièrement. Une étude d’Amsterdam et de Paris a trouvé la même chose en petit en 2005 : des billes aussi denses qu’une personne ne se sont enfoncées qu’à moitié.",
+        "stuck": "Pourquoi alors est-il si difficile d’en sortir ? Qui bouge sépare les sables mouvants en eau et en sable très tassé, et celui-ci retient la jambe. Selon l’estimation des chercheurs, retirer un pied à 1 cm par seconde demande à peu près la force qu’il faut pour soulever une voiture moyenne. Cette page ne le calcule pas.",
+        "tide": "D’après ce modèle et l’étude, debout, on ne s’enfonce donc pas entièrement. On peut tout de même se noyer : dans la mer, quand la marée monte et qu’on est coincé. Les garde-côtes britanniques conseillent : s’asseoir en arrière pour répartir son poids, empêcher les autres de venir aider, car ils pourraient rester coincés aussi, et appeler aussitôt les secours."
+      },
+      "model": {
+        "intro": "Dans le sable ferme, les grains reposent les uns sur les autres et portent. Dans les sables mouvants, c’est l’eau qui les porte. Deux questions décident : quand le sol perd-il sa tenue, et combien pèse alors le mélange ?",
+        "density": "Le mélange pèse autant que ses grains et son eau réunis ; il ne contient pas d’air.",
+        "density_numbers": "Trois cinquièmes de quartz et deux cinquièmes d’eau : cela fait 1,59 kg et 0,40 kg par litre, en tout 1990 kg/m³, environ deux fois plus que pour une personne.",
+        "critical": "L’eau qui coule vers le haut porte une partie des grains. Quand sa poussée i atteint la valeur i_c, elle les porte tous. Jusque-là, les grains appuient encore les uns sur les autres avec la part k.",
+        "critical_numbers": "Ici, la limite est 0,99. Avec environ la moitié de cette poussée, 0,5, il reste 49 %. Dans ce modèle, le sol porte tant qu’il en reste quelque chose. Le vrai sable s’amollit peu à peu et cède plus tôt sous un pied. Une secousse peut aussi le liquéfier, un séisme par exemple.",
+        "share": "Archimède : la figure s’enfonce jusqu’à ce que le mélange déplacé pèse autant qu’elle et sa charge. La part f de son corps est alors en dessous.",
+        "share_numbers": "Sans charge, seul compte le rapport des masses volumiques, 1000 à 1990 : 50 %. La masse disparaît. Une personne lourde s’enfonce de la même part qu’une personne légère.",
+        "most": "Telle est la charge que le mélange porte au-dessus de la figure avant qu’elle soit entièrement en dessous.",
+        "most_numbers": "Pour l’homme de 73 kg, c’est 72 kg, presque une seconde fois lui-même. Avec 20 kg, il s’enfonce de 1,21 m, jusqu’au-dessus du nombril.",
+        "diver": "Dans l’eau, une petite bulle d’air suffit à décider si quelque chose coule ou monte :",
+        "iceberg": "Ici aussi, le rapport des masses volumiques dit quelle part est en dessous :"
+      },
+      "computed": {
+        "parts": "Jusqu’où va la moitié d’un corps découle d’un tableau de Paolo de Leva (1996) : les masses et longueurs moyennes des parties du corps de jeunes hommes et de jeunes femmes. La page empile les parties à partir des plantes des pieds : pieds, jambes, cuisses, le morceau de la hanche au nombril, et ainsi de suite.",
+        "depth": "Les parties entièrement en dessous comptent avec toute leur hauteur, la suivante seulement avec le morceau qui manque encore.",
+        "numbers": "Les jambes de l’homme représentent 40 % de son corps. La moitié s’arrête donc plus haut : à 1,03 m des plantes des pieds, pour une taille de 1,74 m. C’est juste sous le nombril. Pour la femme, c’est 1,00 m.",
+        "left_out": "La vitesse d’enfoncement n’est pas calculée, car les sables mouvants deviennent plus fluides ou plus fermes à chaque mouvement. L’argile et le sel que peuvent contenir les vrais manquent. Le corps est supposé partout aussi dense, bien que les poumons allègent la poitrine. Les bras comptent avec la poitrine. La charge ne fait qu’appuyer ; qu’elle déplacerait elle aussi du mélange est laissé de côté."
+      },
+      "symbols": {
+        "rho": "masse volumique du mélange",
+        "c": "part du volume occupée par les grains",
+        "rhos": "masse volumique des grains",
+        "rhow": "masse volumique de l’eau, 1000",
+        "ic": "poussée de l’eau qui porte tous les grains",
+        "i": "poussée de l’eau d’en bas : baisse en mètres de colonne d’eau par mètre de hauteur, au-delà de l’eau au repos",
+        "k": "part avec laquelle les grains appuient encore les uns sur les autres",
+        "f": "part du corps sous la surface",
+        "m": "masse de la figure",
+        "ml": "masse de la charge",
+        "V": "volume du corps",
+        "rhob": "masse volumique du corps",
+        "mmax": "charge qui enfonce la figure entièrement",
+        "t": "profondeur des plantes des pieds",
+        "l": "hauteur de la partie j du corps, comptée depuis les plantes des pieds",
+        "a": "part de la partie j dans tout le corps",
+        "n": "partie du corps à la surface"
+      }
+    },
+    "checks": {
+      "cases": {
+        "quicksand": {
+          "density": {
+            "title": "Sables mouvants de quartz : 1990 kg/m³",
+            "setting": "60 % de grains de quartz, 40 % d’eau.",
+            "reads": "La masse volumique du mélange.",
+            "why": "Vérifie le poids du mélange avec la formule de la mécanique des sols. Wikipédia donne environ 2 g/cm³ pour les sables mouvants."
+          },
+          "critical": {
+            "title": "Quand le sol cède : à 0,624",
+            "setting": "39 % de grains de 2600 kg/m³, comme dans l’article de la source.",
+            "reads": "La poussée de l’eau qui porte tous les grains.",
+            "why": "Vérifie la limite sur une valeur qu’un article de recherche donne pour son propre sable."
+          },
+          "half": {
+            "title": "Deux fois plus dense : à moitié enfoncé",
+            "setting": "Un mélange de 2000 kg/m³, une figure de 1000 kg/m³ sans charge.",
+            "reads": "La part du corps sous la surface.",
+            "why": "Vérifie la poussée sur ce que dit l’étude de 2005 : les personnes ne s’enfoncent qu’à moitié."
+          },
+          "water": {
+            "title": "Dans l’eau : 99 % est en dessous",
+            "setting": "Pas de sable ; une figure de 990 kg/m³.",
+            "reads": "La part du corps sous la surface.",
+            "why": "Vérifie la même poussée sans sable, sur l’exemple d’un bulletin de natation : 99 kg qui peuvent déplacer 100 kg d’eau."
+          },
+          "waist": {
+            "title": "Juste sous le nombril : 1,032 m",
+            "setting": "L’homme sans charge dans des sables mouvants de 1990 kg/m³.",
+            "reads": "La profondeur des plantes des pieds.",
+            "why": "Vérifie où s’arrête la moitié sur le corps.",
+            "step": "La source donne les masses et longueurs des parties du corps. Les pieds et les jambes font 39,7 % du corps et 0,895 m de haut. Jusqu’à 50,25 %, il manque 10,5 % ; le morceau de la hanche au nombril a 11,2 % sur 0,146 m, donc 0,137 m s’ajoutent."
+          },
+          "load": {
+            "title": "Entièrement en dessous avec 72,27 kg seulement",
+            "setting": "L’homme avec une charge de 72,27 kg dans des sables mouvants de 1990 kg/m³.",
+            "reads": "Ce que les sables mouvants portent à cette profondeur en plus de l’homme.",
+            "why": "Vérifie la poussée sur tout le corps : de la charge à la profondeur, puis retour à la charge.",
+            "step": "Un corps déplace au plus son propre volume, ici 73 litres. Cette quantité de sables mouvants pèse 145,27 kg. On en retire les 73 kg de l’homme."
+          }
+        }
+      },
+      "symbols": {
+        "quicksand_rho": "masse volumique du mélange",
+        "quicksand_c": "part du volume occupée par les grains",
+        "quicksand_rhos": "masse volumique des grains",
+        "quicksand_rhow": "masse volumique de l’eau, 1000",
+        "quicksand_ic": "poussée de l’eau qui porte tous les grains",
+        "quicksand_f": "part du corps sous la surface",
+        "quicksand_rhob": "masse volumique du corps",
+        "quicksand_t": "profondeur des plantes des pieds",
+        "quicksand_mmax": "charge qui enfonce la figure entièrement",
+        "quicksand_V": "volume du corps",
+        "quicksand_m": "masse de la figure",
+        "quicksand_G": "masse volumique des grains divisée par celle de l’eau",
+        "quicksand_e": "volume de l’eau divisé par celui des grains",
+        "quicksand_l": "hauteurs des pieds, de la jambe, de la cuisse et du morceau de la hanche au nombril",
+        "quicksand_a": "leurs parts dans tout le corps, les deux jambes ensemble"
+      }
+    }
+  }
+}

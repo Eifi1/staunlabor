@@ -13,7 +13,7 @@ moved there), English Wikipedia's "Lift (force)", "Joukowsky transform", "Kutta 
 Turbulence Modeling Resource. Ladson's report itself was not read, nor NACA Report 824.
 
 There is no time loop on the server: the page draws the browser port
-(``simulate/wing.ts``), held to this engine by ``engine-cases.json``. The expected values are
+(``simulate/wing.ts``), held to this engine by ``simulate/cases``. The expected values are
 the sources' formulas worked by hand, never the engine's own functions.
 """
 

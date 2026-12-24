@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "led": {
+      "at": {
+        "board": "Fünf Leuchtdioden stehen in einer Reihe, jede hinter einem Widerstand, alle am selben Netzgerät. Vier haben eine feste Farbe: Infrarot, Rot, Grün und Blau. Der Kristall der fünften ist Ihrer. Darunter sehen Sie in den Kristall der gewählten Diode hinein.",
+        "play": "Drehen Sie die Spannung langsam auf. Welche leuchtet zuerst, welche zuletzt? Und können Sie aus vier Farben und vier Spannungen eine Naturkonstante ablesen?"
+      },
+      "view_board": "Fünf Leuchtdioden in einer Reihe; darunter der Kristall der gewählten Diode mit Elektronen, Löchern und dem Hügel dazwischen",
+      "view_line": "Die Spannung, bei der jede der vier Dioden zu leuchten beginnt, über der Frequenz ihres Lichts, mit einer Geraden durch die Punkte",
+      "view_warmth": "Für jede der vier wirklichen Dioden ein Balken: was die Batterie zu einem Lichtquant beiträgt und was die Wärme",
+      "names": {
+        "infrared": "Infrarot",
+        "red": "Rot",
+        "green": "Grün",
+        "blue": "Blau",
+        "own": "Eigene"
+      },
+      "scene": {
+        "gap": "Bandlücke {{ev}} eV",
+        "hill": "Hügel: noch {{ev}} eV",
+        "electrons": "Elektronen",
+        "holes": "Löcher"
+      },
+      "chart": {
+        "up": "Spannung in V, bei der die Diode zu leuchten beginnt",
+        "along": "Frequenz des Lichts in THz",
+        "slope": "Steigung: h = {{h}} · 10⁻³⁴ J·s",
+        "dots": "Infrarot, Rot, Grün und Blau",
+        "line": "Gerade durch die vier Punkte",
+        "whole": "so viel Volt ist ein ganzes Lichtquant wert",
+        "caption": "Jeder Punkt liegt unter der gestrichelten Linie, die Gerade steigt aber fast gleich steil. Im Modell stimmt h genau, weil es dort hineingesteckt wurde; wählen Sie «gemessen», um wirkliche Dioden zu sehen."
+      },
+      "warmth": {
+        "parts": "{{name}}: {{whole}} eV = {{battery}} + {{warmth}}",
+        "battery": "von der Batterie",
+        "warmth": "aus der Wärme",
+        "caption": "Ein Lichtquant jeder der vier gemessenen Dioden, gerade wenn sie zu glimmen beginnt."
+      },
+      "play": {
+        "title": "Spannung aufdrehen",
+        "hint": "Drehen Sie die Spannung auf und schauen Sie, wie der Hügel im Kristall schrumpft. Wählen Sie andere Dioden, oder geben Sie der fünften eine eigene Bandlücke. Schalten Sie dann bei der Geraden auf die gemessenen Spannungen um.",
+        "caption": "Oben die Dioden, gestrichelt umrandet, was das Auge nicht sieht. Unten der Kristall der gewählten: Wer über den Hügel kommt, fällt in ein Loch und gibt Licht ab. Zahl und Tempo der Elektronen sind nicht die wirklichen.",
+        "supply": "Spannung am Netzgerät",
+        "supply_hint": "Diode und Widerstand teilen sich diese Spannung. Die Marken stehen, wo die fünf Dioden zu leuchten beginnen.",
+        "gap": "Bandlücke der eigenen Diode",
+        "gap_hint": "So viel Energie gibt ein Elektron mindestens ab, wenn es im Kristall herunterfällt. Von 1.3 eV, infrarot, bis 3.1 eV, violett.",
+        "glow": "Als leuchtend gilt sie ab",
+        "glow_hint": "Der kleinste Strom, bei dem Sie die Diode leuchtend nennen. Zehnmal weniger Strom heisst für jede Farbe 60 mV weniger. Die Marke: 0.01 mA, wie in einem Praktikum der Universität von Connecticut.",
+        "diode": "Welche Diode anschauen?",
+        "readings": "Gerade durch welche Spannungen?",
+        "reading": {
+          "model": "Modell",
+          "diode": "gemessen",
+          "circuit": "gemessen, mit Widerstand"
+        },
+        "next": "Nächste Diode",
+        "reset": "Zurück an den Anfang",
+        "photon_tile": "Energie eines Lichtquants",
+        "start_tile": "Leuchtet ab, an der Diode",
+        "across_tile": "Spannung an der Diode",
+        "current_tile": "Strom",
+        "width_tile": "Breite der Farbe",
+        "alone_tile": "h aus dieser Diode allein",
+        "mean_tile": "h im Mittel der vier",
+        "line_tile": "h aus der Geraden",
+        "no_reading": "Die eigene Diode hat niemand gemessen.",
+        "status": {
+          "dark": "Bei {{v}} V leuchtet noch keine. Als erste kommt ab {{at}} V: {{next}}.",
+          "some": "Bei {{v}} V leuchten: {{names}}. Als nächste kommt ab {{at}} V: {{next}}.",
+          "all": "Bei {{v}} V leuchten alle fünf.",
+          "unseen": "Dieses Licht sieht das Auge nicht, manche Kamera schon."
+        }
+      },
+      "model": {
+        "intro": "In einem solchen Kristall können Elektronen nur bestimmte Energien haben. Es gibt ein oberes Band, ein unteres und dazwischen eine Lücke, in der kein Elektron Platz hat. Im unteren Band fehlen einzelne Elektronen; diese leeren Plätze heissen Löcher. Fällt ein Elektron von oben in ein Loch, gibt es die Energie als ein Lichtquant ab.",
+        "colour": "Die Energie eines Lichtquants legt seine Farbe fest. Sie ist so gross wie die Lücke, dazu kommt ein wenig Wärmebewegung. Eine grosse Lücke gibt blaues Licht, eine kleine rotes oder infrarotes. Bei der roten Diode hier sind es 1.88 eV, bei der blauen 2.65 eV. Ein Elektronvolt (eV) ist die Energie, die ein Elektron bei einem Volt gewinnt.",
+        "width": "Weil die Elektronen verschieden warm sind, ist die Farbe nicht ganz rein. Das Modell gibt der roten Diode bei 27 °C eine Breite von 16 nm, der blauen 8 nm. Wirkliche Dioden aus gemischten Kristallen leuchten meist breiter.",
+        "dots": "Die Lücke lässt sich auch ohne neuen Stoff verändern, nur durch die Grösse der Körner:",
+        "hill": "Die Diode besteht aus zwei Hälften: links viele Elektronen, rechts viele Löcher. An der Grenze steht für die Elektronen ein Hügel, ohne Spannung etwa so hoch wie die Lücke. Die Spannung trägt ihn ab. Darum braucht Blau mehr Volt als Rot: Seine Lücke ist grösser, und damit auch der Hügel.",
+        "current": "Über den Rest des Hügels hilft die Wärme. Je 60 mV mehr an der Diode lassen im Modell zehnmal so viel Strom fliessen. Einen scharfen Beginn gibt es also nicht; als leuchtend gilt die Diode hier ab 0.01 mA. Weiter oben bremst der Widerstand.",
+        "start": "Darum beginnt jede Diode zu leuchten, bevor die Spannung ein ganzes Lichtquant wert ist. Im Modell fehlen allen gleich viel, 0.33 V: Rot beginnt bei 1.55 V, Grün bei 1.85 V, Blau bei 2.32 V. Die 0.33 V sind nicht vorhergesagt, sondern das Mittel aus vier gemessenen Dioden.",
+        "planck": "Aus Farbe und Spannung lässt sich die Planck-Konstante h ablesen, die Zahl, die Frequenz in Energie übersetzt. Sie beträgt 6.626 · 10⁻³⁴ J·s.",
+        "alone": "Wer nur eine Diode nimmt, übergeht die fehlenden Volt und bekommt ein zu kleines h. Eine Gerade durch mehrere Dioden schert sich nicht darum: Fehlt allen gleich viel, rutscht sie nach unten und bleibt gleich steil.",
+        "board": "An der Universität von Kalifornien in Santa Barbara glommen vier Dioden bei 1.06, 1.50, 1.78 und 2.36 V. Einzeln ergeben sie im Mittel ein um 17 % zu kleines h, die Gerade liegt nur 3 % darunter. So gut trifft es nicht immer: Den vier fehlen zwischen 0.26 und 0.40 V, also nicht gleich viel. Misst man den Widerstand mit, liegt die Gerade 12 % zu tief. Die Methode ist umstritten: Ein Kritiker wendet ein, die Spannung aus der Stromkurve sei kleiner als die Bandlücke und die Wellenlänge des Herstellers nicht die längste der Diode. Und wann eine Diode zu leuchten beginnt, hängt auch von Auge und Strom ab.",
+        "backwards": "Umgekehrt geht es auch: Licht gibt seine Energie an Elektronen ab, und eine Spannung bremst sie:",
+        "white": "Weiss ist keine Farbe einer einzelnen Lücke. Die meisten weissen Leuchtdioden sind blaue unter einem gelben Leuchtstoff: Ein Teil des blauen Lichts kommt durch, der andere wird gelb, und zusammen sieht das weiss aus. Für die helle blaue Diode erhielten Isamu Akasaki, Hiroshi Amano und Shuji Nakamura 2014 den Nobelpreis.",
+        "lumen": "Laut der Königlich Schwedischen Akademie der Wissenschaften, die den Preis vergibt, gab die beste weisse Diode 2014 gut {{diode}} Lumen Licht je Watt, eine Glühlampe {{bulb}}, eine Leuchtstofflampe fast {{tube}}. Das ist rund {{times}}-mal so viel wie bei der Glühlampe und war ein Rekord, keine gewöhnliche Lampe.",
+        "bulb": "Die Glühlampe leuchtet, weil sie heiss ist, und das meiste davon sieht man nicht:"
+      },
+      "computed": {
+        "system": "Die Spannung des Netzgeräts teilt sich auf: Einen Teil nimmt die Diode, den Rest der Widerstand von 100 Ω. Beide führen denselben Strom, und der hängt von der Spannung an der Diode ab.",
+        "lambert": "Der Strom steht damit auf beiden Seiten der Gleichung, einmal im Exponenten. Lamberts W löst sie in einem Schritt auf: W(x) ist die Zahl w, für die w mal e hoch w gleich x ist.",
+        "solved": "Die Seite rechnet das für jede Reglerstellung neu, ohne Zeitschritte. Die Gerade ist die mit den kleinsten Fehlerquadraten durch die vier Punkte. Bei 3.6 V fliessen durch die rote Diode 19 mA, durch die blaue 11 mA.",
+        "left_out": "Weggelassen: wie viele Elektronen ohne Licht herunterfallen und wie viel Licht im Kristall stecken bleibt (die Seite sagt also nicht, wie hell eine Diode ist), der eigene Widerstand der Dioden und ihre Unterschiede, und dass Erwärmung die Lücke verkleinert."
+      },
+      "sweet": {
+        "trick": "Eine Leuchtdiode leuchtet, bevor sie es nach der Spannung dürfte. Die Batterie gibt jedem Elektron weniger Energie mit, als das Lichtquant nachher davonträgt. Den Rest holt sich das Elektron aus der Wärme des Kristalls: Nur wer zufällig genug Schwung hat, kommt über den Hügel.",
+        "numbers": "Bei der gemessenen blauen Diode gab die Batterie 2.36 eV, das Licht nahm 2.65 eV mit; 0.29 eV kamen aus der Wärme. Kalt wird die Diode davon in der Regel nicht, denn viele Elektronen fallen ohne Licht herunter und heizen sie. An einer geheizten Diode mit winziger Spannung wurde 2012 aber mehr Lichtleistung gemessen, als an elektrischer Leistung hineinging.",
+        "switch": "Auch der Transistor schaltet, indem eine Spannung einen solchen Hügel verkleinert:"
+      },
+      "symbols": {
+        "h": "Planck-Konstante",
+        "f": "Frequenz des Lichts",
+        "c": "Lichtgeschwindigkeit",
+        "lambda": "Wellenlänge des Lichts",
+        "Eg": "Bandlücke des Kristalls",
+        "k": "Boltzmann-Konstante",
+        "T": "Temperatur des Kristalls, hier 300 K",
+        "dlambda": "Breite der Farbe auf halber Höhe",
+        "I": "Strom durch die Diode",
+        "B": "Strom, der ganz ohne Hügel flösse",
+        "e": "Elementarladung (im Exponenten daneben: die Zahl 2.718)",
+        "U": "Spannung an der Diode",
+        "U0": "Spannung, bei der sie zu leuchten beginnt",
+        "Uf": "fehlende Spannung, im Modell 0.33 V",
+        "h1": "h aus einer einzelnen Diode",
+        "UN": "Spannung am Netzgerät",
+        "R": "Widerstand vor der Diode, 100 Ω",
+        "W": "Lamberts W-Funktion",
+        "I0": "Strom, ab dem sie als leuchtend gilt"
+      }
+    },
+    "checks": {
+      "cases": {
+        "led": {
+          "line": {
+            "title": "Die Gerade durch vier Dioden",
+            "setting": "Gemessene Spannungen, an der Diode.",
+            "reads": "Universität von Kalifornien, Santa Barbara, Vorführung 88.10: 1.06, 1.50, 1.78 und 2.36 V bei 940, 660, 568 und 468 nm ergeben eine Steigung von 6.410 · 10⁻³⁴ J·s.",
+            "why": "Prüft die Gerade der Seite: 6.42 gegen 6.41. Dort wurden die Energien zuvor auf drei Stellen gerundet."
+          },
+          "circuit": {
+            "title": "Mit dem Widerstand gemessen",
+            "setting": "Gemessene Spannungen, an Diode und Widerstand zusammen.",
+            "reads": "Dieselbe Vorführung: Über den ganzen Kreis gemessen, 1.19, 1.50, 1.80 und 2.36 V, ist die Steigung 5.79 · 10⁻³⁴ J·s, etwa 12 % zu klein.",
+            "why": "Prüft, was ein mitgemessener Widerstand anrichtet: 5.81 gegen 5.79, wieder bis auf die Rundung."
+          },
+          "green": {
+            "title": "Die grüne Diode allein",
+            "setting": "Grün, gemessene Spannungen.",
+            "reads": "Dieselbe Vorführung: 568 nm und 2.85 · 10⁻¹⁹ J, das sind 1.78 V, ergeben 5.40 · 10⁻³⁴ J·s.",
+            "why": "Prüft h aus einer einzelnen Diode: 5.40, um 18 % zu klein."
+          },
+          "mean": {
+            "title": "Das Mittel der vier",
+            "setting": "Gemessene Spannungen, an der Diode.",
+            "reads": "Dieselbe Vorführung: Das Mittel der vier Einzelwerte ist 5.48 · 10⁻³⁴ J·s, etwa 17 % zu klein.",
+            "why": "Prüft das Mittel der Seite: 5.48. Mehr Dioden helfen hier nicht, wenn allen etwas fehlt."
+          },
+          "width": {
+            "title": "Die Breite der Farbe",
+            "setting": "Eigene Diode mit 1.41 eV: Licht von 870 nm.",
+            "reads": "NPTEL, Vorlesung über Leuchtdioden: Die Breite ist 1.8 kT; für 870 nm und 300 K sind das 28.4 nm.",
+            "why": "Prüft, wie rein die Farbe im Modell ist: 28.3 nm. Die Seite rechnet mit 1.795 statt 1.8."
+          },
+          "red": {
+            "title": "Rot bei gewöhnlichem Strom",
+            "setting": "Rot bei 3.6 V am Netzgerät: 19 mA.",
+            "reads": "Wikipedia, Tabelle der Materialien: An roten Leuchtdioden liegen zwischen 1.63 und 2.03 V, in der Mitte also 1.83 V.",
+            "why": "Prüft das Modell weit über dem ersten Glimmen: 1.74 V. Erlaubt ist die halbe Spanne, 0.20 V oder 11 %."
+          }
+        }
+      },
+      "symbols": {
+        "led_h": "Planck-Konstante",
+        "led_e": "Elementarladung",
+        "led_f": "Frequenz des Lichts einer Diode",
+        "led_U": "Spannung, bei der sie zu glimmen beginnt",
+        "led_bar": "Mittel der vier Frequenzen und der vier Spannungen",
+        "led_h1": "h aus einer einzelnen Diode",
+        "led_lambda": "Wellenlänge des Lichts",
+        "led_c": "Lichtgeschwindigkeit",
+        "led_dlambda": "Breite der Farbe auf halber Höhe",
+        "led_k": "Boltzmann-Konstante",
+        "led_T": "Temperatur des Kristalls",
+        "led_Ur": "Spannung an einer roten Diode"
+      }
+    }
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "windturbine": {
+      "at": {
+        "wheel": "Egy kerék áll a szélben, oldalról nézve. A szél balról jön; a színes pontok a keréken átmenő levegőt mutatják, a szürkék azt, amelyik elmegy mellette.",
+        "brake": "A kerék a levegő sebességéből nyeri a teljesítményét: fékezi. Ön azt állítja be, mennyi marad a szélből messze a kerék mögött.",
+        "tube": "Ha erősebben fékez, minden köbméter többet ad. De a lefékezett levegőnek több hely kell: a cső hátul kitágul, elöl összeszűkül, és több szél megy el kívül."
+      },
+      "view_scene": "A szélkerék oldalról, a rajta átmenő és az azt kikerülő levegő, és a szél felosztása sávként",
+      "view_chart": "Teljesítmény a kerék körének négyzetméterére a szél függvényében",
+      "view_trick": "Mi jut át, mennyit ad le, és mennyit fog be a kerék, a megmaradó szél szerint",
+      "play": {
+        "title": "A szél fékezése",
+        "hint": "Állítsa be, mennyi szél marad a kerék mögött, és keresse meg, mikor fog a kerék a legtöbbet.",
+        "caption": "A sáv azt a szelet osztja fel, amely a kerék nélkül a körén átmenne. A kerék itt a számítás ideális kereke. Mindig ugyanakkorának van rajzolva, és a levegő gyorsabban fut, mint a valóságban.",
+        "best": "A legjobb fékezés",
+        "rest": "Megmaradó szél",
+        "rest_hint": "A levegő sebessége messze a kerék mögött, az előtte fújó szélhez mérve. A 100 % azt jelenti: nincs fékezve.",
+        "wind": "Szél",
+        "wind_hint": "A kerék előtt. A jelek: 8 m/s és a kétszerese.",
+        "diameter": "Átmérő",
+        "diameter_hint": "A 126 m-es jel a referenciaturbina, egy közzétett, 5 MW-os terv. A többi méretet ugyanúgy építettnek vesszük, négyzetméterenként azonos teljesítménnyel.",
+        "mean": "Az év átlagos szele",
+        "mean_hint": "Csak az éves termeléshez. Feltevés, hogy milyen gyakran fúj gyengébben és erősebben (Rayleigh-eloszlás).",
+        "ahead": "előtte",
+        "at_wheel": "a keréknél, {{m}} m",
+        "behind": "messze mögötte",
+        "share": {
+          "caught": "befogott",
+          "left": "továbbmegy",
+          "round": "kikerüli",
+          "most": "legfeljebb"
+        },
+        "status": {
+          "free": "A kerék nem fékez: az egész szél átmegy, és a kerék semmit sem fog be.",
+          "gentle": "Gyenge fékezés: a szél {{through}} %-a megy át a keréken, de energiájának csak {{given}} %-át adja le. Befogva: {{caught}} %.",
+          "best": "Ebben a modellben ennél jobb nincs: a szél {{through}} %-a megy át a keréken, és energiájának {{given}} %-át leadja. Befogva: {{caught}} %.",
+          "hard": "Túl erős fékezés: ami átjut, energiájának {{given}} %-át leadja, de a szél {{round}} %-a kívül megy el. Befogva: {{caught}} %."
+        },
+        "wind_tile": "A szélben, ezen a körön át",
+        "caught_tile": "Az ideális kerék most ennyit fog",
+        "best_tile": "Legfeljebb ennyit fog",
+        "machine_tile": "A referenciaturbina árama",
+        "machine_off": "Áll: csak 3 és 25 m/s között működik.",
+        "year_tile": "Villamos energia egy évben",
+        "capacity_tile": "Egy teljes terhelésű év hányada",
+        "even_tile": "Villamos energia egy év egyenletes szélben"
+      },
+      "chart": {
+        "caption": "A görbék: a szél teljesítménye, a legtöbb, amit ebből egy ideális kerék befog, és a referenciaturbina árama. A pontok: az ideális kerék, ahogyan Ön fékezi (hiányzik, ha kilógna az ábrából), és a turbina.",
+        "wind_line": "a szélben",
+        "best_line": "legfeljebb 59,3 %",
+        "machine_line": "referenciaturbina",
+        "axis_wind": "Szél (m/s)",
+        "axis_power": "W/m²"
+      },
+      "trick": {
+        "caption": "Balról jobbra a kerék egyre kevésbé fékez. Az egyik görbe emelkedik, a másik süllyed; a kerék a szorzatukat fogja be.",
+        "through": "a keréken átmenő szél",
+        "given": "az energia, amelyet ott lead",
+        "caught": "befogva: a kettő szorzata",
+        "axis": "megmaradó szél"
+      },
+      "sweet": {
+        "trick": "A keréknek két dolog kell: sok levegő, és abból sok sebesség. A kettő egyszerre nem megy. A lassabban továbbhaladó levegőnek több hely kell, ezért a kerék előtt feltorlódik, és a szél egy része kívül megy el. Aki mindent el akar venni, kevesebb levegőt kap.",
+        "numbers": "Az a legjobb, ha a sebesség harmada megmarad. Ha a szél teljesítményét 27 részre osztjuk, akkor 9 kívül megy el, 2 a levegővel halad tovább, és 16-ot a kerék fog be: 16/27, vagyis 59,3 %. Nem kell pontosan eltalálni: egyötöd és a fele között 56 % fölött marad.",
+        "real": "A szám egyetlen, vékony, ideális kerékre igaz, szabad szélben. A referenciaturbina a legjobb tartományában 45,5 %-ot alakít árammá; a tengelyen ez 48,2 %, a lehetséges 81 %-a. Erősebb szélben szándékosan kevesebbet vesz el, amint a generátora teljesen le van terhelve.",
+        "year": "Az utolsó százaléknál többet számít maga a szél: a kétszer olyan gyors szél nyolcszor akkora teljesítményt hordoz. Ezért ebben a modellben a változó, átlagosan 6 m/s-os szél 1,6-szer annyi villamos energiát ad a referenciaturbinának, mint az egyenletes 6 m/s-os."
+      },
+      "model": {
+        "intro": "A kereket vékony korongnak képzeljük, amely a teljes felületén egyenletesen vesz el energiát a levegőtől, súrlódás nélkül és anélkül, hogy megforgatná. Így számolt Albert Betz; Frederick Lanchester már előtte ugyanerre a maximumra jutott.",
+        "wind": "A szél teljesítménye egy akkora körön át, mint a kerék. A sebesség háromszor számít: a kétszer olyan gyors levegő kilogrammonként négyszer annyi energiát hordoz, és kétszer annyi érkezik belőle.",
+        "wind_numbers": "4 m/s-nál ez 39 W minden négyzetméterre, 8 m/s-nál 314 W. A 126 m átmérőjű körre 8 m/s-nál 3,91 MW jut.",
+        "middle": "Az erő szorozva a keréknél mért sebességgel az a teljesítmény, amelyet a kerék kap; bal oldalt a levegő elveszített lendületéből, jobb oldalt az energiájából adódik. A kettőnek egyeznie kell: a keréknél a levegő sebessége éppen az előtte és a mögötte mért átlaga.",
+        "share": "A befogott hányad. Az első tényező a keréken átmenő levegő, ahhoz mérve, ami a kerék nélkül a körén átmenne. A második az energiájának az a része, amelyet lead.",
+        "best": "A legmagasabb ponton a meredekség nulla. Ez egyharmadnál van így: a szél kétharmada átjut, és energiájának nyolckilencedét leadja.",
+        "best_numbers": "A 126 m-es keréknél ez azt jelenti: olyan levegőt fog be, amely messze előtte egy 103 m-es körön menne át; messze mögötte a cső 178 m széles. A 3,91 MW-ból 2,32 MW-ot fog be.",
+        "stop": "És ha a kerék mögött semmi szél nem marad? A képlet akkor is 50 %-ot mond, de az álló levegőnek végtelen hely kellene. Az ilyen erős fékezést a modell rosszul írja le: egy valódi kerék mögött a levegő ekkor örvényleni kezd, ahelyett hogy nyugodtan továbbhaladna."
+      },
+      "computed": {
+        "machine_intro": "A referenciaturbina egy terv, amelyet az amerikai NREL kutatóintézet tett közzé, hogy mindenki ugyanazokkal a számokkal számoljon: 126 m átmérő, 5 MW, 3 és 25 m/s között működik.",
+        "machine": "Az árama: a szél teljesítményének legjobb hányada, amíg a generátor teljesen le nincs terhelve, és utána nem több.",
+        "machine_numbers": "A tengelyen 48,2 %-kal és ennek 94,4 %-ával áramként 8 m/s-nál 1779 kW adódik; a NREL táblázatában 1771 kW áll. Itt 11,3 m/s-tól van teljesen leterhelve, a jelentésben 11,4 m/s-tól. Gyenge szélben ez az egyszerű szabály túl kedvező: 3 m/s-nál több mint kétszeresen.",
+        "often": "Milyen gyakran milyen gyorsan fúj a szél, ha csak az éves átlagát ismerjük: a Rayleigh-eloszlás. Egyszerűbb és pontatlanabb, mint egy helyszíni mérés.",
+        "year": "Egy év termelése: minden szélerősség a maga időtartamával. Egy teljes terhelésű évvel osztva a k hányadot adja. Az oldal a teljes terhelésig 200 lépést ad össze (Simpson-szabály); afölött zárt képlet van.",
+        "year_numbers": "Átlagosan 6 m/s mellett ez 10,8 GWh, egy teljes terhelésű év 25 %-a; ha mindig 6 m/s-mal fújna, 6,6 GWh lenne. Átlagosan 7 m/s mellett, ami 17 %-kal több, 38 %-kal több a villamos energia. Ennek a hányadnak semmi köze az 59,3 %-hoz. Összehasonlításul: a Chur melletti Haldenstein 3 MW-os szélturbinája a wind-data.ch szerint 2025-ben 4,27 GWh-t adott, egy teljes terhelésű év 16 %-át.",
+        "drawing": "A csőben lévő levegő a számítás három sebességével van rajzolva; a köztük lévő sima átmenet egy örvénycső képletéből származik. A cső szélessége abból következik, hogy levegő nem vész el.",
+        "left_out": "Kihagyva: hogy a szél magasabban erősebb és lökésekben jön; a ritkább levegő a hegyekben; a lapátok alakja; a kerék mögött forgó levegő; a szomszédos turbinák, amelyek a lefékezett szélben állnak; és a karbantartás miatti leállás."
+      },
+      "symbols": {
+        "PW": "a szél teljesítménye a kerék körén át",
+        "rho": "a levegő sűrűsége, 1,225 kg/m³",
+        "A": "a kerék által súrolt kör területe",
+        "v1": "a szél sebessége a kerék előtt",
+        "v": "a levegő sebessége a keréknél",
+        "v2": "a levegő sebessége messze a kerék mögött",
+        "F": "az erő, amellyel a kerék a levegőt fékezi",
+        "cP": "a szélteljesítmény befogott hányada",
+        "r": "ami a szélből megmarad: a messze mögötte és az előtte mért sebesség hányadosa",
+        "P": "a turbina árama, teljesítményként",
+        "PN": "generátorának teljes teljesítménye (névleges teljesítmény)",
+        "cM": "a legjobb hányada a tengelyen, 0,482",
+        "eta": "a generátor hatásfoka, 0,944",
+        "f": "az év hányada a szélsebesség m/s-ánként",
+        "mean": "a szél éves átlaga",
+        "E": "egy év termelése",
+        "T": "egy év hossza",
+        "k": "egy teljes terhelésű év hányada"
+      }
+    },
+    "checks": {
+      "cases": {
+        "windturbine": {
+          "betz": {
+            "title": "A legtöbb: 59,3 %",
+            "setting": "A szél harmada megmarad.",
+            "reads": "Ha r = 1/3, a levegő kétharmada átjut, és energiájának nyolckilencedét leadja.",
+            "why": "A Betz-határt ellenőrzi. Kézzel: 2/3 · 8/9 = 16/27 = 0,5926."
+          },
+          "two_thirds": {
+            "title": "A cső elöl: 102,9 m",
+            "setting": "A 126 m-es kerék a legjobb fékezéssel.",
+            "reads": "Messze a kerék előtt a cső területe csak kétharmada a kerék köréének.",
+            "why": "Azt ellenőrzi, mennyi levegő megy át a keréken. Kézzel: 126 m · √(2/3) = 102,9 m."
+          },
+          "eightfold": {
+            "title": "Kétszeres szél, nyolcszoros teljesítmény",
+            "setting": "25 m/s a 12,5 m/s-hoz képest.",
+            "reads": "A szél teljesítménye a sebességének harmadik hatványával nő.",
+            "why": "A harmadik hatványt ellenőrzi. Kézzel: 2³ = 8."
+          },
+          "table": {
+            "title": "A NREL táblázata 8 m/s-nál: 1771 kW",
+            "setting": "A 126 m-es referenciaturbina 8 m/s-nál.",
+            "reads": "A legjobb hányad a tengelyen szorozva a generátor hatásfokával és a szél teljesítményével.",
+            "why": "Az oldal egyszerű szabályát veti össze a forrás szimulált görbéjével. Az oldal 1779 kW-ot számol, 0,5 %-kal többet."
+          },
+          "rated": {
+            "title": "Teljes teljesítmény: 11,4 m/s-tól",
+            "setting": "A referenciaturbina 11,4 m/s-nál.",
+            "reads": "Az a szél, amelynél a legjobb hányad éppen a generátor 5 MW-ját adja.",
+            "why": "Azt ellenőrzi, hol törik meg a görbe. Az oldal 11,29 m/s-ot számol, 1 %-kal kevesebbet: a teljes teljesítmény közelében a jelentés szabályozása valamivel kevesebbet vesz el a legjobb hányadnál."
+          },
+          "year": {
+            "title": "Egy év átlagosan 6 m/s-mal: 24,7 % teljes terhelés",
+            "setting": "A referenciaturbina Rayleigh-eloszlású szélben, 6 m/s éves átlaggal.",
+            "reads": "Az összes szélerősségre vett integrál, zárt alakban megoldva a nem teljes gammafüggvénnyel.",
+            "why": "Az oldal összegét egy másik számítással veti össze. Levezetve: s = π/4 · (v/6)² mellett v³ és az eloszlás szorzatából a γ(5/2, s) függvény lesz. Ez 0,2467-et ad.",
+            "step": "A források az eloszlást és a turbinát adják meg, a hozamot nem. s = π/4 · (v/6)² mellett v³ szorozva az eloszlással a névleges teljesítményig γ(5/2, s) lesz; fölötte csak az számít, milyen gyakran esik a szél a névleges és a leállási sebesség közé."
+          }
+        }
+      },
+      "symbols": {
+        "windturbine_cP": "a szélteljesítmény befogott hányada",
+        "windturbine_r": "ami a szélből a kerék mögött megmarad",
+        "windturbine_d1": "a cső átmérője messze a kerék előtt",
+        "windturbine_d": "a kerék átmérője",
+        "windturbine_A1": "a cső területe messze a kerék előtt",
+        "windturbine_A": "a kerék által súrolt kör területe",
+        "windturbine_PW": "a szél teljesítménye",
+        "windturbine_P": "a turbina árama, teljesítményként",
+        "windturbine_cM": "a legjobb hányad a tengelyen, 0,482",
+        "windturbine_eta": "a generátor hatásfoka, 0,944",
+        "windturbine_rho": "a levegő sűrűsége",
+        "windturbine_v1": "a szél sebessége",
+        "windturbine_vN": "a szél, amely teljesen leterheli a generátort",
+        "windturbine_PN": "a generátor teljes teljesítménye",
+        "windturbine_k": "egy teljes terhelésű év hányada",
+        "windturbine_mean": "a szél éves átlaga",
+        "windturbine_gamma": "nem teljes gammafüggvény",
+        "windturbine_s": "a szélsebesség négyzetének rövidítése, az átlaghoz mérve"
+      }
+    }
+  }
+}

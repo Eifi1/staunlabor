@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "laser": {
+      "at": {
+        "box": "Két tükör között atomok ülnek. A bal tükör minden fényt visszaver, a jobb egy részét kiengedi. Egy pumpa energiát ad az atomoknak: gerjeszti őket. A gerjesztett atom az energiát fényvillanásként, egy fotonként adja vissza.",
+        "play": "Kezdje gyenge pumpálással: derengés minden irányban. Aztán pumpáljon erősen, és várjon néhány másodpercet. Végül cserélje a jobb tükröt puszta üvegre.",
+        "real": "Az első lézert Theodore Maiman kapcsolta be 1960. május 16-án, egy rubinnal. Azok a lézermutatók, amelyek sugárzása túllép egy bizonyos erősséget, súlyos szemkárosodást okozhatnak, írja a svájci Szövetségi Közegészségügyi Hivatal. Svájcban csak az 1-es osztályúak megengedettek, és csak beltérben."
+      },
+      "scene": {
+        "full": "100%",
+        "part": "{{r}}%",
+        "pump": "Pumpa",
+        "beam": "Sugár"
+      },
+      "chart": {
+        "axis_pump": "p pumpálás, élettartamonként",
+        "beam": "fotonok a sugárban, élettartamonként",
+        "excited": "gerjesztett atomok",
+        "threshold": "küszöb",
+        "none": "nincs küszöb: kevés az atom",
+        "caption": "Mindkét vonal a mérlegegyenletek szerint, a beállított tükörre. Teli pont: az Ön beállítása. Üres pont: a dobozban megszámolva, az utolsó öt élettartam alatt. Szaggatott: ennyi gerjesztett atomot kér a tükör."
+      },
+      "modes": {
+        "axis_photons": "n foton a sugárban, a tükrök között",
+        "axis_times": "pumpálás, a küszöb többszörösében",
+        "usual": "szokásos lézer",
+        "box": "a mi dobozunk",
+        "lamp": "izzólámpa, 2800 K",
+        "half": "n = 1: a fele hívott"
+      },
+      "play": {
+        "title": "Atomok két tükör között",
+        "hint": "Állítsa be, milyen erős a pumpálás, és mennyi fényt ver vissza a jobb tükör. A doboz minden atomra és minden fotonra külön dob kockával.",
+        "weak": "Gyenge pumpa",
+        "strong": "Erős pumpa",
+        "mirror_pick": "Jobb tükör",
+        "mirrors": {
+          "glass": "Puszta üveg, 4%",
+          "half": "50%",
+          "good": "80%"
+        },
+        "pump": "p pumpálás",
+        "pump_hint": "Átlagosan ennyiszer gerjeszt a pumpa egy nyugvó atomot annyi idő alatt, ameddig egy gerjesztett idegen fény nélkül az maradna (az élettartama, a képen három másodperc). A jel a küszöb.",
+        "mirror": "A jobb tükör visszaver",
+        "mirror_hint": "A többi kimegy: ez a sugár. 4%-ot már a puszta üveg is visszaver.",
+        "caption": "A teli pontok gerjesztett atomok, az üresek nyugvók. Egy piros vonalka egy foton: vízszintes a sugárban, ferde, ha oldalt megszökik. A hívottak amellett repülnek, amelyik hívta őket, ezért a csomók. Lassítva, nem méretarányos.",
+        "excited_tile": "Gerjesztett atomok, most",
+        "excited_note": "{{need}} kellene",
+        "inside_tile": "Fotonok a sugárban a tükrök között, most",
+        "called_tile": "Ebből hívott, átlagosan",
+        "beam_tile": "Kimegy élettartamonként, számolva",
+        "counted_tile": "Kimegy élettartamonként, megszámolva",
+        "threshold_tile": "Küszöb: p* pumpálás",
+        "status": {
+          "off": "A pumpa áll: nem jön több energia. Ami még világít, az elhal.",
+          "never": "Ez a tükör túl sokat enged ki: {{need}} gerjesztett atomot kér, a dobozban {{all}} van. Bármilyen erősen pumpál is, ebből nem lesz lézer.",
+          "below": "A küszöb alatt: a tükörnél több fény vész el, mint amennyit a hívott fotonok hozzáadnak. A sugár fényének átlagosan {{share}}%-a hívott.",
+          "above": "A küszöb fölött: a sugár fényének átlagosan {{share}}%-a hívott. Amivel erősebben pumpál, az nagyrészt a sugárba megy."
+        }
+      },
+      "model": {
+        "intro": "Egy gerjesztett atom előtt két út áll. Magától villan, valamikor és valamilyen irányba. Vagy egy arra repülő foton hívja: ekkor az atom egy második fotont ad le, ugyanolyan színűt, ugyanabba az irányba és az elsővel egy ütemben. A fizikában ez az indukált emisszió; Einstein 1916-ban jósolta meg.",
+        "called": "Minél több foton van már egy fajtából, annál hamarabb csatlakozik a következő. Egyetlen foton átlagosan annyit hív elő, ahány magától jön: a fele hívott. Száznál 100-ból 99.",
+        "axis": "A tükrök válogatnak. Csak a pontosan oda-vissza futó fény halad el újra ugyanazok mellett az atomok mellett. A ferde fény egy áthaladás után elment. Ezért lesz belőle sugár, és nem minden irányú derengés.",
+        "rates": "A doboz mérlege, élettartamonként. Fent az atomok: a pumpa a nyugvókat gerjeszti, a gerjesztettek maguktól villannak, vagy hívják őket. Lent a sugár fénye: hívott fotonok, egy csermelynyi magától jött, és amit a tükör kienged.",
+        "mirror": "A küszöb: oda-vissza annyi fénynek kell hozzáadódnia, amennyit a tükör kienged. Ha a felét veri vissza, a mi dobozunkban 34,7 gerjesztett atom kell, 80%-nál csak 11,2. A puszta üveg 161-et kér, és csak 120 van.",
+        "pump": "Ilyen erősen kell járnia a pumpának, hogy ennyi atom gerjesztett maradjon, noha maguktól is villannak. Az 50%-os tükörnél p* = 0,41.",
+        "clamped": "A küszöb fölött a gerjesztett atomok száma szinte megáll. Ha tovább nőne, a fény egyre gyorsabban szaporodna, és az azonnal vissza is hívná az atomokat. p = 0,5 és 1,5 között az 50%-os tükörnél csak 31-ről 34-re nő, a sugár viszont élettartamonként 16-ról 97 fotonra.",
+        "picture": "A repülő vonalkák csak kép. Az elmélet gyakoriságokat ad: milyen gyakran villan egy atom, hány foton érkezik egy érzékelőhöz. Hogy egy adott foton útközben hol van, azt nem mondja meg."
+      },
+      "computed": {
+        "system": "A doboz 24 oszlop, oszloponként 5 atommal. Minden lépésben minden foton egy oszloppal odébb megy, és minden atom dob. Az ábra vonalai a két mérlegegyenletből jönnek, a doboz csak a kockákból.",
+        "steady": "Ha már semmi sem változik, a mérleg mindkét oldala nulla. Ebből másodfokú egyenlet adódik a fotonok számára; ez a pozitív megoldása.",
+        "dice": "Messze a küszöb fölött a kocka és az egyenlet egyezik: p = 1-nél és 50%-os tükörrel az egyenlet élettartamonként 55 fotont ad, a doboz a próbafuttatásunkban 53-at. A küszöb közelében nagyobb az eltérés, mert a fotonok lökésekben jönnek: p = 0,6-nál egy próbában ötödével kevesebbet adott.",
+        "lamp": "Ennyi foton van egy fajtából egy izzó test fényében. 2800 K-es izzószálra és 632,8 nm-es vörös fényre ez 0,0003: nagyjából 3400 fotonból csak egy hívott.",
+        "tube": "Ennyi van egy igazi lézerben. Egy 1 mW-os hélium-neon lézer, 30 cm-rel a tükrei között, amelyek egyike 1%-ot enged ki, több mint 600 millió fotont tart, néhány fajta között elosztva.",
+        "assumed": "A doboz számai feltevések: egy foton minden századik gerjesztett atomot hív, amely mellett elhalad, egy élettartam a fény három oda-vissza útja, 100 villanásból 6 magától a sugárba megy. A szokásos lézerekben ez sokkal kevesebb, nagyjából százezerből egytől százmillióból egyig.",
+        "left_out": "Nem számoljuk a dobozon belüli veszteségeket, a nyugvó atomok által elnyelt fényt, több fényfajtát egyszerre, magát a hullámot és azt, hogyan szélesedik a sugár. Azt sem, hogy sok szilárdtestlézer bekapcsoláskor először villódzik. És Maiman rubinja másképp működik, mint a dobozunk: atomjai az alapállapotba esnek vissza, és ott újra elnyelhetik a fényt."
+      },
+      "sweet": {
+        "trick": "Egy lámpában minden atom magának villan, akkor és arra, amikor és amerre éppen adódik. A lézerben szinte minden fotont egy olyan hívott, amely már ott volt: ugyanaz a szín, ugyanaz az irány, ugyanaz az ütem. Ez a különbség.",
+        "jump": "Ehhez minden fotonnak átlagosan legalább egy utódja kell legyen, mielőtt a tükrön át elvész. Ez alatt marad a derengés, efölött a fény addig nő, amíg a pumpa már nem győzi.",
+        "caption": "Mindkét tengely tízes lépésekben, olyan lézerekre számolva, amelyek nem fogynak ki az atomokból. Szokásos lézer: tízmillió villanásból egy megy magától a sugárba. A küszöb fele és kétszerese között n ott 1-ről 10 millióra ugrik. A mi kis dobozunknak csak lágy törése van."
+      },
+      "symbols": {
+        "s": "a sugár fényének hívott része",
+        "n": "fotonok a sugárban a tükrök között",
+        "N": "gerjesztett atomok",
+        "M": "a doboz összes atomja, 120",
+        "p": "hányszor gerjesztődik egy nyugvó atom élettartamonként",
+        "b": "a villanások része, amely magától a sugárba megy, 0,06",
+        "k": "mennyi fényt enged ki a tükör élettartamonként",
+        "t": "idő, egy gerjesztett atom élettartamában számolva",
+        "R": "a jobb tükör által visszavert rész",
+        "q": "annak esélye, hogy egy elhaladó foton hív egy gerjesztett atomot, 0,01",
+        "Nth": "gerjesztett atomok a küszöbön",
+        "pth": "pumpálás a küszöbön",
+        "A": "rövidítés: k·(p + 1) − b·p·M fele",
+        "h": "Planck-állandó, 6,626·10⁻³⁴ J·s",
+        "c": "fénysebesség",
+        "lambda": "a fény hullámhossza",
+        "kB": "Boltzmann-állandó, 1,381·10⁻²³ J/K",
+        "T": "az izzószál hőmérséklete",
+        "P": "a sugár teljesítménye",
+        "L": "a tükrök távolsága",
+        "n_mode": "egy fajta, vagyis azonos színű és irányú fotonok"
+      },
+      "view_scene": "A doboz: atomok két tükör között, oda-vissza futó fotonok, jobbra kilép a sugár",
+      "view_chart": "Fotonok a sugárban és gerjesztett atomok, a pumpálás erőssége szerint",
+      "view_modes": "Fotonok a sugárban a pumpálás szerint, egy szokásos lézerre és a dobozunkra, mellettük egy izzólámpa"
+    },
+    "checks": {
+      "cases": {
+        "laser": {
+          "mirror": {
+            "title": "Fél tükör: 34,7 gerjesztett atom",
+            "setting": "Jobb tükör 50%, pumpálás 0,4, épp a küszöb alatt.",
+            "reads": "Wikipedia: a küszöbön egy oda-vissza út nyeresége kiegyenlíti az összes veszteséget, R₁·R₂·exp(2gl)·exp(−2αl) = 1.",
+            "why": "Azt ellenőrzi, mit kér a tükör az atomoktól. Kerekítéstől eltekintve pontos.",
+            "step": "A dobozban R₁ = 1 és α = 0. Egy út nyeresége, g·l, a gerjesztett atomok száma szorozva egy századdal. A 0,5·exp(0,02·N) = 1 egyenletből N = ln 2/0,02."
+          },
+          "balance": {
+            "title": "26,5 foton tartja az egyensúlyt",
+            "setting": "Jobb tükör 50%, pumpálás 1.",
+            "reads": "Saldutti, Yu és Mørk: a gerjesztett részecskék és a fotonok mérlegegyenletei. Wikipedia: a négyszintes lézerben az alsó szint gyakorlatilag üres.",
+            "why": "A fotonok számát ellenőrzi, amikor már semmi sem változik. Kerekítéstől eltekintve pontos.",
+            "step": "Az alsó szint üres, így semmi sem nyelődik el. Mindkét egyenlet nullára rendezve, N-re megoldva: balra, amit a fény kér, jobbra, amit a pumpa meghagy. Felezéssel keresve, hol egyenlők."
+          },
+          "clamped": {
+            "title": "Több pumpálás, alig több gerjesztett atom",
+            "setting": "Jobb tükör 80%, pumpálás 1,5, nagyjából a küszöb tizenötszöröse.",
+            "reads": "Saldutti, Yu és Mørk: ha a lézer működik, a gerjesztett részecskék száma a küszöbértéken marad. Itt ez ln(1/0,8)/0,02 = 11,16.",
+            "why": "Azt ellenőrzi, hogy a küszöb fölött az atomok már nem szaporodnak. 1% a megengedett: a szabály csak nagyon sok fotonnál pontos."
+          },
+          "dice": {
+            "title": "A kockás doboz az egyenlettel szemben",
+            "setting": "Jobb tükör 50%, pumpálás 1; 30 élettartam számolva, 8 beállás után.",
+            "reads": "Ugyanazok a mérlegegyenletek: amit a tükör élettartamonként kienged, az k·n.",
+            "why": "A képen látott kockákat veti össze a kézi számítással. 10% a megengedett, mert a dobott számok szórnak.",
+            "step": "Minden oda-vissza úton R rész marad, és egy élettartam három ilyen út: k = 3·ln 2 = 2,08. 26,5 fotonnal szorozva 55,2 élettartamonként."
+          },
+          "lamp": {
+            "title": "Egy izzólámpa: 0,0003 foton",
+            "setting": "Nem a doboz: 2800 K-es izzószál, 632,8 nm-es vörös fény.",
+            "reads": "Wikipedia, Planck törvénye: egy fénymódus átlagos energiája a nullponti energia nélkül ε/(exp(ε/kT) − 1), ahol ε egy fotoné.",
+            "why": "Azt a számot ellenőrzi, amellyel az oldal a lámpát és a lézert összeveti. Kerekítéstől eltekintve pontos."
+          },
+          "tube": {
+            "title": "Egy igazi lézer: 634 millió foton",
+            "setting": "Nem a doboz: hélium-neon lézer, 1 mW, 632,8 nm, 30 cm a tükrök között, az egyik 1%-ot enged ki.",
+            "reads": "Wikipedia: a kereskedelmi hélium-neon lézerek többnyire 15–50 cm hosszúak, és 0,5–50 mW-ot adnak; a kicsatoló tükör nagyjából 1%-ot enged át.",
+            "why": "A nagyságrendet ellenőrzi egy igazi lézerben. 1% a megengedett: kézzel oda-vissza utanként egyszerre vész el 1%, az oldal folyamatosan számol.",
+            "step": "Egy foton átlagosan 100 darab 0,6 m-es oda-vissza utat marad, vagyis 0,2 mikroszekundumot. Ezalatt a lézer 2·10⁻¹⁰ J-t ad le, osztva fotononként 3,14·10⁻¹⁹ J-lal."
+          }
+        }
+      },
+      "symbols": {
+        "laser_Nth": "gerjesztett atomok a küszöbön",
+        "laser_N": "gerjesztett atomok",
+        "laser_R": "a jobb tükör által visszavert rész",
+        "laser_q": "annak esélye, hogy egy elhaladó foton hív egy gerjesztett atomot, 0,01",
+        "laser_n": "fotonok a sugárban a tükrök között",
+        "laser_k": "mennyi fényt enged ki a tükör élettartamonként",
+        "laser_b": "a villanások része, amely magától a sugárba megy, 0,06",
+        "laser_p": "hányszor gerjesztődik egy nyugvó atom élettartamonként",
+        "laser_M": "a doboz összes atomja, 120",
+        "laser_B": "fotonok a sugárban élettartamonként",
+        "laser_h": "Planck-állandó",
+        "laser_c": "fénysebesség",
+        "laser_lambda": "a fény hullámhossza",
+        "laser_kB": "Boltzmann-állandó",
+        "laser_T": "az izzószál hőmérséklete",
+        "laser_P": "a sugár teljesítménye",
+        "laser_L": "a tükrök távolsága",
+        "laser_n_mode": "egy fajta, vagyis azonos színű és irányú fotonok"
+      }
+    }
+  }
+}

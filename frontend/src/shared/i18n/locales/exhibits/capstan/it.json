@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "capstan": {
+      "at": {
+        "post": "Sulla banchina c’è una bitta d’acciaio. Una barca tira la sua cima, la cima gira attorno alla bitta, e voi ne tenete l’altro capo in mano.",
+        "turns": "Senza nessun giro dovreste tirare forte quanto la barca. Passate giro dopo giro attorno alla bitta: a ogni giro vi serve la stessa frazione in meno, e dopo tre giri la vostra mano trattiene ciò che tira più di cento volte più forte.",
+        "ease": "Mollate un poco e la corda scivola, e allora lo stesso tiro non basta più a fermarla. Tirare a sé la barca attorno alla bitta fissa, invece, non vi riesce quasi."
+      },
+      "view_scene": "La bitta vista dall’alto con la corda, la barca e la mano",
+      "view_along": "La tensione lungo la corda",
+      "view_trick": "La parte del tiro della barca che serve alla mano, secondo i giri",
+      "play": {
+        "title": "Avvolgere, trattenere, mollare",
+        "hint": "Avvolgete la corda attorno alla bitta un quarto di giro alla volta (−¼ e +¼), scegliete la corda e la bitta, e regolate quanto forte tira la barca e trattiene la vostra mano. «Quanto basta» mette tanti quarti di giro quanti ne servono per trattenere; se la corda scivola già, ne servono di più. «Ricomincia» rimette la corda con un giro.",
+        "less": "Un quarto di giro in meno",
+        "more": "Un quarto di giro in più",
+        "enough": "Quanto basta",
+        "pair": "Corda e bitta",
+        "pairs": {
+          "euler": "μ = 1/3 di Eulero",
+          "climbing": "Corda da arrampicata su acciaio",
+          "wire": "Cavo d’acciaio su bitta d’acciaio",
+          "hmpe": "Cima d’ormeggio in HMPE su acciaio",
+          "custom": "Coefficiente proprio"
+        },
+        "turns": "Giri",
+        "turns_hint": "Quante volte la corda gira attorno alla bitta. Con mezzo giro torna verso la barca. I segni: un giro come all’inizio, e tre.",
+        "mu": "Coefficiente d’attrito statico μ",
+        "mu_hint": "Quanto la corda aderisce alla bitta. Chi muove questo cursore sceglie un coefficiente proprio; quello radente è allora il 93 % di esso. I segni: 0,10 la cima d’ormeggio, 0,15 il cavo d’acciaio, 0,25 la corda da arrampicata su acciaio.",
+        "load": "Tiro della barca",
+        "load_hint": "Quanto forte la barca tira la sua cima. Il segno: 20 kN come in questa pagina, quanto il peso di 2 tonnellate.",
+        "hand": "Tiro della vostra mano",
+        "hand_hint": "Quanto forte la vostra mano tiene il capo della corda. Il segno: 200 N come in questa pagina, quanto il peso di 20 kg.",
+        "radius": "Raggio della bitta",
+        "radius_hint": "Quanto è spessa la bitta. Non cambia nulla in ciò che si trattiene, solo in quanto forte la corda preme su di essa. Il segno: 15 cm come in questa pagina.",
+        "caption": "Dall’alto: a sinistra l’acqua con la barca, a destra la banchina con la bitta. Ogni giro è disegnato un po’ più all’esterno, così che si possano contare; la corda è spessa e scura quanto è tesa. Quando la corda scorre, scorrono con essa dei trattini.",
+        "moving": {
+          "rest": "tiene",
+          "out": "scivola",
+          "in": "rientra"
+        },
+        "boat_short": "Barca",
+        "hand_short": "Mano",
+        "turns_short": "Giri: {{n}}",
+        "status": {
+          "holds": "La corda tiene: con {{turns}} giri basterebbero {{hold}}, la vostra mano ne dà {{hand}}. Il resto, {{friction}}, lo prende l’attrito sulla bitta.",
+          "holds_alone": "La corda tiene: la vostra mano tira forte quanto la barca o di più. Potrebbe tirarla a sé solo con {{haul}}.",
+          "out": "La corda scivola verso la barca: la vostra mano la ferma solo con {{catch}}, oppure con {{turns}} giri.",
+          "out_never": "La corda scivola verso la barca: la vostra mano la ferma solo con {{catch}}; dieci giri non bastano.",
+          "in": "La vostra mano tira a sé la barca: con {{hand}} tira più forte di quanto trattengano insieme la barca e l’attrito."
+        },
+        "per_turn": "Per giro",
+        "factor": "Moltiplicazione",
+        "hold": "Trattenere richiede",
+        "catch": "Fermare richiede",
+        "haul": "Tirare a sé richiede",
+        "turns_hold": "Giri per trattenere",
+        "friction": "Attrito sulla bitta",
+        "press": "Pressione sulla bitta"
+      },
+      "chart": {
+        "caption": "La tensione lungo la corda, in scala logaritmica: a sinistra dove esce verso la barca, a destra dove esce verso la mano, in giri. Dove agisce l’attrito è una retta, dove la corda riposa è piatta. Tratteggiato: il punto più basso a cui la tensione potrebbe scendere. La linea: la vostra mano.",
+        "axis_turns": "giri",
+        "axis_tension": "tensione",
+        "hand_line": "mano"
+      },
+      "trick": {
+        "caption": "Quale parte del tiro della barca resta alla mano, secondo i giri, in scala logaritmica: una retta per ogni corda, perché ogni giro divide per lo stesso fattore. I punti: i mezzi giri e i giri interi della tavola di Eulero. In grassetto: la corda scelta.",
+        "axis_share": "parte per la mano"
+      },
+      "sweet": {
+        "trick": "Ogni giro divide il tiro che serve alla mano per lo stesso fattore. Perciò non cala della stessa quantità giro dopo giro, ma dello stesso numero di volte: ciò che un giro rende 4,81 volte più leggero, tre giri lo rendono 111 volte più leggero.",
+        "numbers": "Con la corda da arrampicata su acciaio, dopo tre giri 200 N trattengono i 20 kN della barca. Con l’1/3 di Eulero un giro divide per 8,12 e tre per 535; con il cavo d’acciaio sulla bitta d’acciaio per 2,57 e 16,9, con la cima d’ormeggio scivolosa per 1,87 e 6,6."
+      },
+      "model": {
+        "intro": "Dove la corda gira attorno alla bitta, preme su di essa: un breve tratto, piegato del piccolo angolo dθ, è premuto contro la bitta con T·dθ dalle tensioni ai suoi due capi. Lungo la corda, l’attrito può trattenere al massimo μ volte tanto.",
+        "piece": "Da un tratto all’altro la tensione cambia perciò al massimo della frazione μ·dθ (Eulero 1769, §§ 7–9): un’equazione del primo ordine, la cui soluzione è un’esponenziale.",
+        "capstan": "L’equazione dell’argano, secondo Eulero ed Eytelwein: su tutto l’angolo φ, 2π per giro, la tensione cresce del fattore e^(μφ). Il raggio della bitta non vi compare.",
+        "capstan_numbers": "Per giro questo è e^(2πμ): con la corda da arrampicata su acciaio (μ = 0,25) 4,81, con l’1/3 di Eulero 8,12, con il cavo d’acciaio sulla bitta d’acciaio (0,15) 2,57, con la cima d’ormeggio in HMPE (0,10) 1,87. Tre giri ne fanno 111, 535, 16,9 e 6,6.",
+        "range_intro": "Finché la corda è ferma, l’attrito può agire in entrambi i sensi. La mano trattiene la barca finché il suo tiro sta fra due limiti:",
+        "range": "Sotto, la barca tira a sé la corda attorno alla bitta; sopra, la mano tira a sé la barca; nel mezzo, la bitta trattiene quanto serve (Eulero, § 9).",
+        "range_numbers": "Per mezzo giro con il suo 1/3, Eulero calcolò 0,35092 e 2,84965 volte il carico: trattenere richiede poco più di un terzo, sollevare quasi il triplo. In questa pagina un giro di corda da arrampicata richiede 4158 N per trattenere i 20 kN della barca e 96,2 kN per tirarla a sé.",
+        "turns": "Quanti giri servono perché la mano trattenga con T_H il carico T_L: il logaritmo del loro rapporto, diviso per ciò che porta un giro.",
+        "turns_numbers": "Per 20 kN con 200 N, un rapporto di 100, la corda da arrampicata richiede 2,93 giri. A tre giri bastano già 180 N.",
+        "sliding_intro": "Una volta che la corda scorre, scivola, e il coefficiente radente μ_k è minore di quello statico μ_s: Kane (2007) misurò dodici corde da arrampicata su anelli d’acciaio con 0,23–0,29 da ferme e 0,22–0,27 scivolando; in media l’attrito radente era il 93 % di quello statico.",
+        "sliding": "Per fermare una corda che scorre la mano ha quindi bisogno di più di quanto le servisse per trattenerla, e la differenza cresce con l’angolo.",
+        "sliding_numbers": "Tre giri di corda da arrampicata (0,25 statico, 0,23 radente) trattengono i 20 kN con 180 N. Se la corda scivola, si ferma solo a 262 N, il 46 % in più; con 200 N servono allora 3,25 giri.",
+        "press": "Quanto forte la corda preme su un metro di bitta: la tensione divisa per il raggio. Una bitta spessa non trattiene meglio; distribuisce solo la stessa pressione su più corda.",
+        "press_numbers": "Dove arrivano i 20 kN della barca, la corda preme su una bitta di 15 cm di raggio con 1333 N per centimetro, su una di 30 cm con 667 N."
+      },
+      "computed": {
+        "system": "Lungo la corda è un’unica equazione del primo ordine, dT/dθ = −μ·T dal capo della barca, dove T = T_L. Tagliate la corda in K tratti uguali e lasciate che ogni tratto tolga la frazione μ·Δθ della tensione al suo inizio: questo è il metodo di Eulero.",
+        "steps": "Più tratti ci sono, più il prodotto si avvicina all’esponenziale, la soluzione esatta.",
+        "steps_numbers": "Tre giri di corda da arrampicata: in 12 tratti, di un quarto di giro ciascuno, alla mano resterebbe lo 0,25 % del tiro della barca, in 100 tratti lo 0,80 %, in 1000 tratti lo 0,888 %; esattamente è lo 0,898 %.",
+        "solved": "La pagina calcola con la soluzione esatta, senza passi. Che la corda tenga, scivoli o rientri dipende da ciò che faceva prima: una corda ferma comincia a scivolare solo sotto il tiro di tenuta, una che scorre si ferma di nuovo solo sopra il tiro d’arresto. Il browser calcola lo stesso del server.",
+        "left_out": "Lasciati fuori: il peso della corda (Eulero mostra ai §§ 15–24 che una corda pesante trattiene da sola il carico dopo abbastanza giri); il suo allungamento e la sua rigidità, che cambiano il rapporto per una corda rigida su una bitta sottile (Grandgeorge, Sano e Reis, 2022); giri che si accavallano; un coefficiente che cambia con il carico e la velocità; quanto veloce scorre una corda che scivola."
+      },
+      "symbols": {
+        "T": "tensione nella corda",
+        "theta": "angolo lungo la corda; dθ un breve tratto di esso",
+        "N": "forza con cui un tratto di corda preme sulla bitta",
+        "mu": "coefficiente d’attrito statico della corda sulla bitta",
+        "TL": "tiro al capo della barca",
+        "TH": "tiro al capo della mano",
+        "phi": "angolo totale di cui la corda gira attorno alla bitta",
+        "n": "numero di giri",
+        "TLH": "tiro alla barca e alla mano",
+        "TS": "tiro che ferma una corda che scorre",
+        "mus": "coefficiente d’attrito statico",
+        "muk": "coefficiente d’attrito radente",
+        "q": "pressione della corda sulla bitta per metro",
+        "r": "raggio della bitta",
+        "Tk": "tensione dopo il k-esimo tratto",
+        "dtheta": "angolo di un tratto",
+        "K": "numero di tratti"
+      }
+    },
+    "checks": {
+      "cases": {
+        "capstan": {
+          "euler_table": {
+            "title": "La tavola di Eulero, 4½ giri: 80,7 N trattengono 1000 kN",
+            "setting": "L’ipotesi di Eulero μ = 1/3, quattro giri e mezzo; la barca tira con 1000 kN, la mano con un dodicimillesimo di essi, 83,3 N.",
+            "reads": "La tensione all’altro capo è P·e^(−λγ), γ l’angolo totale; una forza maggiore mantiene a riposo il peso P finché non supera P·e^(λγ). Eulero suppone, come accade di solito, λ = 1/3, e calcola una tavola: a quattro giri e mezzo basta 0,000081 P. Se P pesasse 1000 libbre, 81/1000 di libbra, la dodicesima parte di una libbra, basterebbero a impedirne la discesa.",
+            "why": "Verifica il tiro di tenuta della pagina con la formula e la tavola di Eulero. A mano: 1 000 000 N · e^(−9π/3) = 80,7 N; Eulero: 0,000081 · 1 000 000 N = 81 N."
+          },
+          "euler_half": {
+            "title": "Mezzo giro: sollevare richiede 2,84965 volte il carico",
+            "setting": "Il μ = 1/3 di Eulero, mezzo giro, 1000 N sulla corda; la mano tira con 2850 N e la tira a sé per poco.",
+            "reads": "Per mezzo giro e λ = 1/3, con π = 3,14159, i due limiti del contrappeso Q sono 0,35092 P e 2,84965 P: se Q è più leggero P scende, se è più pesante P sale.",
+            "why": "Verifica il limite superiore, il tiro per tirare a sé. A mano: 1000 N · e^(π/3) = 2849,65 N, i 2,84965 P di Eulero."
+          },
+          "bollard": {
+            "title": "Cavo d’acciaio su bitta d’acciaio, tre giri: 5,9 %",
+            "setting": "Un cavo d’acciaio su una bitta d’acciaio (μ = 0,15), tre giri; la barca tira con 20 kN, la mano con 1200 N.",
+            "reads": "Un cavo d’acciaio posato su una bitta navale anch’essa d’acciaio (μ_H ≈ 0,15) per trattenere, con tre avvolgimenti completi (α = 6π = 1080°), ha bisogno nel migliore dei casi solo di circa il 5,9 % della forza F_z; il resto lo fa l’attrito statico.",
+            "why": "Verifica la parte che la mano deve trattenere. A mano: e^(−0,15 · 6π) = 0,0592, il 5,9 % della fonte."
+          },
+          "samson": {
+            "title": "Cima d’ormeggio, ottavo giro: da 100 t a 0,66 t",
+            "setting": "Una cima d’ormeggio in HMPE su acciaio (μ = 0,10), otto giri; il carico è il peso di 100 t, la mano al capo tira con 6500 N.",
+            "reads": "Le funi di Samson su un tamburo d’acciaio: l’AmSteel-Blue ha μ = 0,10; all’ottavo giro T1 = 100 tonnellate diventa T2 = 0,7 tonnellate. Una fune con un coefficiente maggiore toglie più carico con lo stesso numero di giri.",
+            "why": "Verifica il tiro di tenuta per un carico pesante. A mano: 980 665 N · e^(−0,10 · 16π) = 6435 N, il peso di 0,656 t, arrotondato le 0,7 tonnellate della fonte."
+          },
+          "nimitz": {
+            "title": "Cinque giri con μ = 0,6: un fattore di 153 552 935",
+            "setting": "Un coefficiente proprio μ = 0,6, cinque giri; il carico è il peso di due portaerei di 97 000 t ciascuna, la mano tira con il peso di 1,3 kg.",
+            "reads": "Il fattore 153 552 935 di cinque giri attorno a un argano con un coefficiente d’attrito di 0,6 significa, in teoria, che un bambino piccolo potrebbe trattenere (ma non muovere) il peso di due superportaerei della classe Nimitz, da 97 000 tonnellate ciascuna; per il bambino sarebbe solo poco più di 1 kg.",
+            "why": "Verifica il fattore e^(μφ) con numeri grandi. A mano: e^(0,6 · 10π) = 153 552 935; 194 000 000 kg divisi per esso fanno 1,26 kg."
+          },
+          "catch": {
+            "title": "Statico e radente, tre giri: 1,458 volte di più",
+            "setting": "La corda da arrampicata su acciaio (0,25 statico, 0,23 radente), tre giri; la barca tira con 20 kN, la mano con 200 N.",
+            "reads": "L’equazione dell’argano vale con il coefficiente statico o con quello dinamico; se il rapporto delle tensioni esce dall’intervallo da e^(−μφ) a e^(μφ), la corda scivola. Kane misurò corde da arrampicata su anelli d’acciaio a circa 0,25 statico e 0,23 radente; in media l’attrito radente era il 93 % di quello statico, simile al 90 % riportato per i cavi d’acciaio.",
+            "why": "Verifica quanto serve in più per fermare una corda che scorre che per trattenerne una ferma. A mano: e^((0,25 − 0,23) · 6π) = 1,458; 180 N trattengono, 262 N fermano.",
+            "step": "Nessuna fonte dà il rapporto. Trattenere richiede T_L·e^(−μ_s·φ) (attrito statico), fermare T_L·e^(−μ_k·φ) (attrito radente); dividendo resta e^((μ_s − μ_k)·φ)."
+          }
+        }
+      },
+      "symbols": {
+        "capstan_Q": "forza all’altro capo della corda (il contrappeso di Eulero)",
+        "capstan_P": "peso del carico",
+        "capstan_lambda": "coefficiente d’attrito (la λ di Eulero)",
+        "capstan_gamma": "angolo totale della corda attorno al palo",
+        "capstan_Qmax": "forza massima che non solleva ancora il carico",
+        "capstan_Fhz": "forza che trattiene e forza che tira",
+        "capstan_muH": "coefficiente d’attrito statico",
+        "capstan_alpha": "angolo di avvolgimento",
+        "capstan_T12": "tensione prima e dopo i giri",
+        "capstan_mu": "coefficiente d’attrito",
+        "capstan_theta": "angolo dei giri",
+        "capstan_Tlh": "tiro a cui la corda scivola, e tiro di tenuta",
+        "capstan_phi": "angolo totale della corda",
+        "capstan_musk": "coefficienti d’attrito statico e radente"
+      }
+    }
+  }
+}

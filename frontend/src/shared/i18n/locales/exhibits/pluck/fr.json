@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "pluck": {
+      "at": {
+        "string": "Une corde d’acier est tendue sur une longue caisse, du sillet au chevalet. Une frette glisse sous elle et l’appuie ; seule la partie entre la frette et le chevalet sonne alors. Raccourcie aux deux tiers, elle sonne une quinte plus haut ; à la moitié, une octave.",
+        "pluck": "Écartez la corde avec un doigt et lâchez-la : une fois au milieu, une fois près du chevalet. Les deux fois, la note est la même. La corde sonne-t-elle pareil aussi ?"
+      },
+      "view_string": "La corde entre le sillet et le chevalet, la frette dessous ; la corde dessinée au ralenti",
+      "view_harmonics": "La force des douze premiers harmoniques ; manquent : {{missing}}",
+      "view_trick": "Les six premiers modes de la corde et le point de pincement",
+      "play": {
+        "title": "Pincer la corde",
+        "hint": "Prenez la corde n’importe où entre la frette et le chevalet, écartez-la et lâchez-la. Faites glisser la frette. Qu’est-ce qui change si vous pincez au milieu plutôt que près du chevalet ?",
+        "caption": "À droite le chevalet, à gauche le sillet, entre les deux la frette. La corde dessinée {{slow}} fois plus lentement qu’elle ne vibre et {{taller}} fois plus haut qu’elle ne s’écarte. En tirets, le parallélogramme que parcourent ses deux coudes.",
+        "pluck": "Pincer",
+        "at": "Point de pincement, part de la longueur depuis le chevalet",
+        "at_hint": "50 % est le milieu. La page commence à un cinquième (20 %). Le point s’enclenche par cent-vingtièmes de la longueur, si bien que la moitié, le tiers et le cinquième sont atteints exactement.",
+        "height": "Écart au point de pincement",
+        "height_hint": "Au plus 1 cm, moins près d’une extrémité : la corde ne monte jamais plus raide que 1 pour 10, sinon le pincement l’étirerait sensiblement.",
+        "fret": "Frette : part de la corde qui sonne",
+        "fret_hint": "100 % est la corde à vide. Deux tiers donnent la quinte, trois quarts la quarte, la moitié l’octave, un quart deux octaves.",
+        "sound_hint": "Joue les {{count}} premiers harmoniques en sons sinusoïdaux, chacun aussi fort qu’il tire sur le chevalet ; les plus aigus s’éteignent plus vite (supposé). Pincez pour l’entendre.",
+        "volume": "Volume",
+        "tone": "Fondamentale",
+        "ratio": "Fois la corde à vide",
+        "interval": "Au-dessus de la corde à vide",
+        "swing": "Amplitude du 1er harmonique",
+        "bridge": "chevalet",
+        "nut": "sillet",
+        "fret_label": "frette",
+        "status": {
+          "held": "Tenue à {{at}} de la longueur depuis le chevalet, écartée de {{h}} mm. La lâcher la pince.",
+          "missing": "Pincée à {{at}} : fondamentale {{hz}} Hz. Manquent les harmoniques {{list}}.",
+          "none": "Pincée à {{at}} : fondamentale {{hz}} Hz. Aucun des douze premiers harmoniques ne manque."
+        },
+        "verdict": "La même note, un autre timbre. L’endroit où vous pincez ne change pas la fondamentale : la longueur, la tension et la masse la fixent. Il change la force avec laquelle chaque harmonique sonne avec elle. Au milieu, tous les pairs manquent, l’octave en premier ; près du chevalet, beaucoup d’aigus sonnent presque aussi fort que la fondamentale, et le son devient clair et mordant.",
+        "second": "Traction du 2e harmonique, part du 1er",
+        "third": "Traction du 3e harmonique, part du 1er"
+      },
+      "harmonics": {
+        "axis": "Numéro de l’harmonique",
+        "caption": "Les douze premiers harmoniques. Plein : leur amplitude ; contour : leur traction sur le chevalet, que joue le haut-parleur ; les deux en part de celle du premier. Une croix : cet harmonique a un nœud au point de pincement et manque."
+      },
+      "change": {
+        "title": "Changer la corde",
+        "hint": "Tension et masse par mètre, comme en accordant et en changeant la corde. La frette fixe la longueur.",
+        "tension": "Tension",
+        "tension_hint": "La page commence à 121 N. Quatre fois plus donne l’octave au-dessus, un quart l’octave au-dessous.",
+        "density": "Masse par mètre",
+        "density_hint": "La page commence à 2,5 g par mètre. Une corde quatre fois plus lourde sonne une octave plus bas.",
+        "speed": "Vitesse des ondes",
+        "open": "Fondamentale de la corde à vide",
+        "period": "Une oscillation de la corde à vide"
+      },
+      "model": {
+        "intro": "La corde de la page mesure 1 m, pèse 2,5 g par mètre et est tendue avec 121 N. Les ondes la parcourent à 220 m/s. Dans sa note la plus grave, une demi-onde tient entre les extrémités : 110 Hz, le la deux octaves sous 440 Hz. Avec elle sonnent ses multiples entiers, les harmoniques.",
+        "tone": "La fondamentale à partir de la longueur, de la tension et de la masse par mètre, les lois de Mersenne ; le n-ième harmonique oscille n fois plus vite. Quatre fois la tension ou un quart de la masse monte la note d’une octave.",
+        "fret": "La frette laisse sonner la part s de la corde, et la fondamentale monte comme 1/s. Raccourcie aux deux tiers, elle sonne à 165 Hz, une quinte au-dessus de la corde à vide (3 : 2, 702,0 cents) ; aux trois quarts à 146,7 Hz, une quarte (4 : 3, 498,0 cents) ; à la moitié à 220 Hz, une octave ; au quart à 440 Hz.",
+        "interval": "De combien la note appuyée est au-dessus de celle de la corde à vide : en rapport et en cents, 1200 cents par octave.",
+        "pluck": "Pour la pincer, on écarte la corde de h à la distance p = β·L du chevalet et on la lâche depuis le repos. Au début, c’est un triangle. Écrite comme somme de ses modes sin(nπx/L), chaque harmonique reçoit sa propre amplitude aₙ et oscille à sa propre fréquence.",
+        "series": "La corde comme somme de ses harmoniques. Chacun reçoit autant que sa propre forme s’écarte au point de pincement, divisé par n². À un cinquième et 5 mm, le premier oscille de 3,72 mm, le deuxième de 1,51 mm, le troisième de 0,67 mm.",
+        "young": "Si un harmonique a un nœud au point de pincement, sin(nπβ) = 0 : il manque entièrement. Pincée au milieu, tous les pairs manquent ; le premier oscille de 8h/π² = 4,05 mm, le troisième d’un neuvième de cela. À un cinquième manquent le cinquième et le dixième, à un tiers le troisième, le sixième, le neuvième et le douzième. Thomas Young l’a découvert vers 1800.",
+        "motion": "Le dessin n’a pas besoin de la somme. Lâché, le triangle se partage en deux moitiés qui courent à gauche et à droite et reviennent retournées des extrémités. Entre deux coudes qui s’écartent du point de pincement, la corde reste droite. Les coudes parcourent un parallélogramme : le triangle et son image miroir retournée.",
+        "dalembert": "La corde comme moyenne de deux ondes qui courent dans les deux sens à la vitesse v (d’Alembert). y₀* est le triangle prolongé retourné à chaque extrémité, de sorte qu’il se répète tous les 2L.",
+        "mirrored": "Après une demi-oscillation, à 110 Hz après 4,5 ms, la corde est le triangle retourné et renversé d’une extrémité à l’autre. Pincée à un cinquième, sa pointe est maintenant à 0,8 m du chevalet, 5 mm sous la position de repos."
+      },
+      "symbols": {
+        "f1": "fondamentale",
+        "fn": "fréquence du n-ième harmonique",
+        "n": "numéro de l’harmonique",
+        "L": "longueur qui sonne, de la frette au chevalet",
+        "T": "tension de la corde",
+        "mu": "masse de la corde par mètre",
+        "s": "part de la corde qui sonne",
+        "L0": "longueur de la corde à vide, du sillet au chevalet",
+        "f10": "fondamentale de la corde à vide",
+        "delta": "intervalle au-dessus de la corde à vide",
+        "y": "écart de la corde",
+        "x": "endroit sur la corde, depuis le chevalet",
+        "t": "temps depuis le lâcher",
+        "an": "amplitude du n-ième harmonique",
+        "h": "écart au point de pincement",
+        "beta": "point de pincement : distance p au chevalet, en part de la longueur",
+        "y0s": "le triangle, prolongé retourné aux extrémités",
+        "v": "vitesse des ondes",
+        "y0": "la corde au lâcher, le triangle",
+        "Fn": "traction du n-ième harmonique sur le chevalet",
+        "An": "force du n-ième harmonique dans le haut-parleur",
+        "hmax": "le plus grand écart, 1 cm",
+        "tau": "temps d’extinction du premier harmonique, supposé"
+      },
+      "computed": {
+        "system": "La page n’a pas besoin de boucle temporelle : forme, amplitudes et notes sont des formules fermées, calculées dans votre navigateur avec les mêmes formules que le moteur de calcul de la page. La corde est dessinée en droites passant par ses extrémités et ses coudes ; c’est la corde, exactement, sans série.",
+        "pull": "Ce que la caisse entend, c’est la traction de la corde sur le chevalet : la tension fois sa pente à cet endroit. Chaque harmonique tire n fois plus fort que ne le dit son amplitude seule ; sa traction décroît comme 1/n, son amplitude comme 1/n². Pincée au milieu, le premier, le troisième et le cinquième tirent comme 1 : 1/3 : 1/5 ; à un dixième, le deuxième tire avec 95 %, le troisième avec 87 % du premier.",
+        "decay": "Ce que joue le haut-parleur : les 16 premiers harmoniques en sons sinusoïdaux, chacun aussi fort que sa traction sur le chevalet rapportée à la plus forte, aussi fort que le pincement est haut. Que le n-ième s’éteigne n fois plus vite que le premier, avec τ = 2 s, le dixième donc en 0,2 s, est supposé, non calculé.",
+        "drawing": "Le dessin va 250 fois plus lentement que la corde et la montre 15 fois plus haut qu’elle ne s’écarte. Il ne perd rien : à ce ralenti, une vraie corde mettrait des minutes à s’éteindre.",
+        "left_out": "Laissé de côté : la raideur de la corde, qui élève un peu ses harmoniques aigus au-dessus des multiples entiers ; le fait qu’un pincement étire la corde et augmente sa tension (c’est pourquoi la page garde sa pente sous 1 pour 10) ; doigts et médiators, qui ne laissent pas d’angle vif ; la souplesse du chevalet et les résonances de la caisse ; les pertes, que le dessin omet entièrement et que le son ne fait que supposer ; l’oscillation hors du plan du dessin."
+      },
+      "sweet": {
+        "trick": "L’astuce : chaque harmonique est une forme propre dans laquelle la corde oscille, avec n ventres et des nœuds entre eux. Le doigt écarte la corde en un endroit, et chaque forme reçoit autant qu’elle s’écarte là. Si elle y a un nœud, elle ne reçoit rien.",
+        "numbers": "Au milieu se trouvent les nœuds de toutes les formes paires : sans elles, la corde sonne creux. Près du chevalet, presque toutes les formes s’écartent, les aiguës aussi : le son devient brillant. La fondamentale reste à 110 Hz, où que vous pinciez.",
+        "sources": "Thomas Young a décrit en 1800 que le pincement fait manquer les harmoniques ayant un nœud au point de pincement ; Hermann Helmholtz l’a confirmé avec des résonateurs et a qualifié de creux le son d’une corde pincée au milieu. Jean le Rond d’Alembert avait résolu en 1747 la corde vibrante comme deux ondes de sens opposés."
+      },
+      "trick": {
+        "caption": "Les six premiers modes, le chevalet à droite comme plus haut, en tirets le point de pincement. Le point montre de combien chaque mode s’écarte là ; à droite, son amplitude après le pincement, en part de celle du premier."
+      }
+    },
+    "checks": {
+      "cases": {
+        "pluck": {
+          "open": {
+            "title": "La corde à vide : 110 Hz",
+            "setting": "La corde de la page, à vide : 1 m, tendue avec 121 N, 2,5 g par mètre.",
+            "reads": "Une onde parcourt la corde à la racine carrée de la tension divisée par la masse par mètre, v = √(T/μ). Dans la fondamentale, les deux extrémités sont des nœuds et la longueur est une demi-longueur d’onde ; d’où les lois de Mersenne : f = v/(2L) = (1/(2L))·√(T/μ).",
+            "why": "À la main : √(121/0,0025) = 220 m/s, divisé par 2 m : 110 Hz."
+          },
+          "fifth": {
+            "title": "Deux tiers : une quinte, 3 : 2",
+            "setting": "La frette aux deux tiers de la longueur ; la corde comme au départ.",
+            "reads": "La fréquence est inversement proportionnelle à la longueur de la corde ; pour une octave plus haut, on divise la longueur par deux. Une quinte juste est un rapport de fréquences de 3 : 2.",
+            "why": "Vérifie la frette : deux tiers de la longueur donnent 3/2 de la fréquence, 165 Hz au lieu de 110 Hz."
+          },
+          "swing": {
+            "title": "L’amplitude de l’octave : 1,51 mm",
+            "setting": "Pincée à un cinquième de la longueur depuis le chevalet, écartée de 5 mm, comme au départ.",
+            "reads": "Pour la pincer, on écarte la corde de h à une distance d d’une extrémité et on la lâche depuis le repos ; sa forme initiale est un triangle de deux droites. Ses coefficients de Fourier sont Aₙ = (2h/(n²π²)) · L²/(d(L − d)) · sin(dnπ/L) ; ils s’annulent lorsque n est un multiple entier de L/d.",
+            "why": "À la main avec L = 1 m, d = 0,2 m, h = 5 mm et n = 2 : 2 · 5 mm/(4π²) · 1/0,16 · sin(0,4π) = 1,51 mm."
+          },
+          "young": {
+            "title": "Pincée au milieu : aucun harmonique pair",
+            "setting": "Pincée au milieu, écartée de 5 mm.",
+            "reads": "Thomas Young a montré le premier : si une corde est pincée, frappée ou frottée à l’archet en un nœud de l’un de ses harmoniques, tous les modes qui y ont un nœud sont absents. Excitée au milieu, tous les partiels pairs manquent et le son devient étrangement creux ; au tiers, le troisième, le sixième et le neuvième manquent.",
+            "why": "Vérifie les nœuds : la plus grande amplitude des 2e, 4e, 6e, 8e, 10e et 12e harmoniques est nulle, pas seulement petite."
+          },
+          "mirror": {
+            "title": "Après une demi-oscillation : le triangle renversé",
+            "setting": "Pincée comme au départ, arrêtée après une demi-oscillation.",
+            "reads": "La corde pincée reste dans une enveloppe, le parallélogramme formé par sa forme initiale et son image miroir retournée. D’Alembert résout l’équation d’onde avec deux ondes qui vont à la même vitesse en sens opposés : lâchée depuis le repos, u(x, t) = ½·[g(x − ct) + g(x + ct)].",
+            "why": "Vérifie le dessin : là où se trouve l’image miroir du point de pincement, à 0,8 m du chevalet, la corde est à 5 mm sous le repos après une demi-oscillation.",
+            "step": "Après une demi-oscillation, chacune des deux ondes a parcouru la longueur L. Le triangle prolongé retourné, décalé de L, est en tout point x le triangle retourné en L − x, vers la gauche comme vers la droite ; leur moyenne est donc −y₀(L − x), et en x = L − d cela fait −h."
+          },
+          "series": {
+            "title": "Le dessin est la somme des harmoniques",
+            "setting": "Pincée comme au départ, arrêtée après 0,3 oscillation ; lue à 35 cm du chevalet.",
+            "reads": "La série de Fourier complète de la corde pincée : y(x, t) = Σ Aₙ · sin(nπx/L) · cos(2π · nc/(2L) · t). On peut aussi se passer des coefficients et des séries de Fourier : deux ondes triangulaires, l’une vers la droite et l’autre vers la gauche, donnent ensemble le même mouvement de la corde.",
+            "why": "Vérifie le dessin contre la série : 10 000 termes sommés à la main rejoignent la formule fermée de la page, −2,1875 mm, à 6 · 10⁻¹¹ près."
+          }
+        }
+      },
+      "symbols": {
+        "pluck_f": "fondamentale de la corde",
+        "pluck_v": "vitesse des ondes",
+        "pluck_L": "longueur qui sonne",
+        "pluck_T": "tension de la corde",
+        "pluck_mu": "masse de la corde par mètre",
+        "pluck_f1": "fondamentale pour la longueur L",
+        "pluck_An": "amplitude du n-ième harmonique",
+        "pluck_n": "numéro de l’harmonique",
+        "pluck_h": "écart au point de pincement",
+        "pluck_d": "distance du point de pincement au chevalet",
+        "pluck_y": "écart de la corde",
+        "pluck_y0": "la corde au lâcher, le triangle",
+        "pluck_x": "endroit sur la corde, depuis le chevalet",
+        "pluck_T1": "durée d’une oscillation, 1/f₁",
+        "pluck_t": "temps depuis le lâcher",
+        "pluck_c": "vitesse des ondes"
+      }
+    }
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "electrolysis": {
+      "at": {
+        "tubes": "Egy pohár vízben két kis cső áll fejjel lefelé, mindkettő színültig vízzel. Mindegyik alatt egy drót vége van. A vízben kevés nátrium-szulfát, egy só van feloldva, hogy jól vezesse az áramot.",
+        "bubbles": "Amint egy elemet kötünk a drótokra, mindkettőről buborékok szállnak fel, és kiszorítják a vizet a csövekből. A negatív pólus drótja fölött hidrogén gyűlik, a pozitívé fölött oxigén.",
+        "play": "Állítsa be az áramot, és nézze, hogyan telnek meg a csövek. Változik-e a két gáz aránya, ha erősebb az áram, nagyobb a feszültség vagy melegebb a szoba?"
+      },
+      "view_scene": "Két cső két drót fölött egy pohár vízben, köztük az elem",
+      "view_energy": "Egy kilogramm hidrogén villamos energiája, és mennyi marad belőle a hidrogénben",
+      "view_trick": "Négy elektron mindkét drótnál, és a belőlük lett gázmolekulák",
+      "hydrogen": "Hidrogén",
+      "oxygen": "Oxigén",
+      "energy": {
+        "stored": "a hidrogénben marad",
+        "heat": "a vizet melegíti",
+        "drawn": "hőként érkezik a környezetből",
+        "axis": "kWh egy kilogramm hidrogénre",
+        "caption": "Ennyi villamos energia kell egy kilogramm hidrogénhez a beállított feszültségen. A függőleges vonal: a legkevesebb, 32,7 kWh. A hidrogénben 39,4 kWh van; ennyi szabadul fel, ha elég, és a keletkezett víz újra folyékony lesz."
+      },
+      "trick": {
+        "minus": "Drót a negatív póluson",
+        "plus": "Drót a pozitív póluson",
+        "minus_gas": "2 H₂-molekula",
+        "plus_gas": "1 O₂-molekula",
+        "caption": "Négy elektron mindkét drótnál: bal oldalt két hidrogénmolekula lesz belőlük, jobb oldalt egyetlen oxigénmolekula hagyja hátra őket. Minden gázmolekula ugyanannyi helyet foglal, itt egy négyzetet."
+      },
+      "play": {
+        "title": "Két cső megtöltése",
+        "hint": "Az idő gyorsítva telik, amíg 50 mL hidrogén össze nem gyűlik. Közben változtathatja az áramot, a feszültséget vagy a szoba hőmérsékletét: a már meglévő gázzal folytatódik.",
+        "current": "Áram",
+        "current_hint": "Ennyi töltés folyik át mindkét dróton másodpercenként. Kétszer akkora áram, kétszer annyi gáz ugyanannyi idő alatt. A jelölés: 0,5 A.",
+        "volts": "Feszültség",
+        "volts_hint": "Ekkora feszültség kell a cellának ehhez az áramhoz. A valóságban ez a drótoktól, a távolságuktól és az oldott anyagtól függ; itt szabadon választható. A jelölések: 1,23 V, a legkisebb; 1,48 V, innen az áram már a vizet is melegíti; 1,9 V, mint egy ipari cellában.",
+        "room": "Szobahőmérséklet",
+        "room_hint": "A meleg gáznak több hely kell: 40 °C-on 15 %-kal több, mint 0 °C-on, a hidrogénnek és az oxigénnek egyaránt.",
+        "fill": "50 mL-ig",
+        "caption": "Minden buborék 1 mL gázt jelent, a drótokon minden pont ugyanannyi elektront: egy hidrogénbuborékhoz két pont tartozik, egy oxigénbuborékhoz négy.",
+        "clock_tile": "Idő",
+        "charge_tile": "Töltés drótonként",
+        "electrons_tile": "Elektronok drótonként",
+        "water_tile": "Felbontott víz",
+        "work_tile": "Energia 1 kg hidrogénre",
+        "stored_tile": "ebből a hidrogénben",
+        "speeds": {
+          "10": "10 s másodpercenként",
+          "60": "1 perc másodpercenként",
+          "300": "5 perc másodpercenként"
+        },
+        "status": {
+          "idle": "{{volts}} V-nál nem keletkezik gáz: a víz felbontásához legalább {{least}} V kell.",
+          "fresh": "Mindkét cső még tele van vízzel.",
+          "first": "Szállnak az első buborékok, bal oldalt kétszer annyi, mint jobb oldalt.",
+          "going": "{{hydrogen}} mL hidrogén, {{oxygen}} mL oxigén: hidrogénből kétszer annyi, miközben mindkét dróton ugyanannyi töltés folyt át.",
+          "full": "A hidrogén csöve megtelt: {{hydrogen}} mL {{minutes}} perc alatt, mellette {{oxygen}} mL oxigén, feleannyi.",
+          "cool": "{{volts}} V-nál az áram kevesebb energiát hoz, mint amennyi a hidrogénben van; a többit a cella hőként a környezetből veszi fel.",
+          "even": "{{volts}} V-nál az áram gyakorlatilag teljes energiája a hidrogénben marad.",
+          "warm": "{{volts}} V-nál a villamos energia {{share}} %-a marad a hidrogénben, a többi a vizet melegíti."
+        }
+      },
+      "model": {
+        "intro": "Az áram a vizet, a H₂O-t két alkotórészére, hidrogénre és oxigénre bontja. A modell csak elektronokat számol: ahány átmegy a drótokon, annyi gáz keletkezik, és mindegyik a két gáz egyikét szolgálja.",
+        "halves": "A negatív póluson (felső sor) a víz elektronokat vesz fel, és hidrogén szabadul fel. A pozitív póluson (alsó sor) a víz elektronokat ad le, és oxigén szabadul fel. Négy elektronból így két hidrogénmolekula lesz, de csak egy oxigénmolekula.",
+        "whole": "Ha a két sort összeadjuk, az elektronok kiesnek, a H⁺ és az OH⁻ pedig újra vízzé egyesül. Ami marad: két vízmolekulából két hidrogénmolekula és egy oxigénmolekula lesz.",
+        "salt": "A tiszta víz körülbelül milliószor rosszabbul vezet, mint a tengervíz. Ezért van benne só: ionjai, töltött részecskék viszik az áramot egyik dróttól a másikig. A nátrium-szulfát közben változatlan marad. Konyhasóval nem jönne ki a számítás, mert a pozitív póluson az oxigén mellett mérgező klór is keletkezne.",
+        "faraday": "Faraday törvénye: a gáz mennyisége az I·t töltéssel nő. Minél több elektron kell egy molekulához, annál kevesebb molekula lesz ugyanakkora töltésből. Egy mól elektron töltése 96 485 C.",
+        "volume": "Egy mól bármely gázból ugyanannyi helyet foglal, 20 °C-on és egy atmoszférán 24,06 L-t. Ezért a térfogatok aránya az elektronokénak a fordítottja: négy a kettőhöz.",
+        "volume_numbers": "Fél amper 13,4 perc alatt tölti meg a hidrogén csövét: 50 mL 401 C-ból, ami 2,5 · 10²¹ elektron. Mellette 25 mL oxigén áll. Ehhez 37 mg víz bomlik fel; gázként ennek körülbelül 2000-szer annyi hely kell.",
+        "history": "William Nicholson és Anthony Carlisle 1800-ban Volta-oszloppal, az első elemmel bontotta a vizet, és a két gázt külön fogta fel. Tizenhárom óra után ezek 142 és 72 grain vizet szorítottak ki, ez 1,97 az 1-hez (Philosophical Magazine, 1800). Ez 9,2 mL hidrogén. Ha minden gázt felfogtak, 20 °C-on, akkor az áram átlagosan csak 1,6 mA volt.",
+        "least": "Egy mól víz felbontása legalább ΔG munkába kerül. A közben átfolyó két mól elektron 2·F·U energiát hoz. 1,23 V alatt ez nem elég.",
+        "least_real": "A valóságban több kell. Max Le Blanc a legtöbb savra és lúgra körülbelül 1,65 V-ot talált. Főleg az oxigén képződik nehezen, és a drótok, a víz és a buborékok is feszültségbe kerülnek. Hogy egy feszültség mekkora áramot hajt, azt ez a modell nem mondja meg; ezért állítja be Ön mindkettőt.",
+        "work": "Az egy kilogramm hidrogénhez kellő villamos energia a feszültséggel nő. A hidrogénben mólonként ΔH energia van. 1,48 V-nál az áram épp ennyit hoz; ami efölött van, a vizet melegíti, ami alatta hiányzik, azt a cella hőként veszi fel.",
+        "work_numbers": "Egy kilogramm hidrogénhez legalább 32,7 kWh áram kell, és 39,4 kWh van benne. 1,9 V-nál 50,5 kWh kell, ennek 78 %-a marad a hidrogénben. Az USA energiaügyi minisztériuma ipari cellákra 1,9 V-nál 51 kWh-t ad meg, a teljes berendezésre 55 kWh-t (2022-es állapot). 12 V-nál, amennyi egy iskolai készüléken lehet, csak 12 % marad a hidrogénben.",
+        "safety": "A hidrogén ég: az USA energiaügyi minisztériuma szerint könnyebben gyullad, mint a benzin vagy a földgáz, és a levegővel alkotott keverékek széles tartományában. Ez az oldal az elvet magyarázza el, nem útmutató."
+      },
+      "computed": {
+        "system": "Az egész modell egyetlen egyenlet: a töltés az árammal nő. Ebből következik mindkét gáz.",
+        "charge": "Q azt a töltést számolja, amely a két drót mindegyikén átfolyt. Egy mól hidrogénhez ebből 2·F kell, egy mól oxigénhez 4·F.",
+        "solved": "Állandó áramnál a megoldás egyenes: Q = I·t. Az oldal közelítés nélkül számolja, és az áram minden változásánál új egyenest kezd, amíg a hidrogén csöve meg nem telik. 1,23 V alatt ebben a modellben nem folyik áram.",
+        "left_out": "Kimaradt: hogy eleinte több oxigén oldódik a friss vízben, mint hidrogén, ezért a valódi mérések kissé kettő az egy fölött kezdődhetnek; a mellékreakciók; a vízgőz a csövekben, 20 °C-on mindkét oldalon körülbelül 2 %-kal nagyobb térfogat; a vízoszlop nyomása; és hogy az 1,23 V és az 1,48 V 25 °C-ra érvényes. A valódi buborékok sem egyforma nagyok a két drótnál."
+      },
+      "sweet": {
+        "trick": "Mindkét dróton ugyanaz az áram folyik: minden elektronra, amely a negatív póluson a vízbe lép, a pozitív póluson jut egy, amely kilép. Egy hidrogénmolekulához (H₂) két elektron kell, egy oxigénmolekula (O₂) négyet hagy hátra. Két hidrogénmolekulára tehát csak egy oxigénmolekula jut.",
+        "numbers": "Ugyanannyi gázmolekula azonos nyomáson és hőmérsékleten ugyanannyi helyet tölt ki, akár a könnyű hidrogéné, akár a körülbelül tizenhatszor nehezebb oxigéné (Avogadro törvénye). Ezért van bal oldalt kétszer annyi gáz, mint jobb oldalt, bármilyen áramnál és bármikor. Ugyanezt mondja a víz képlete: a H₂O-ban egy oxigénatomra két hidrogénatom jut, és mindkét gáz kétatomos molekulákból áll."
+      },
+      "symbols": {
+        "H2O": "víz",
+        "e": "elektron",
+        "H2": "hidrogén, molekulánként két atom",
+        "O2": "oxigén, molekulánként két atom",
+        "OH": "hidroxidion, negatív töltésű",
+        "Hplus": "hidrogénion, pozitív töltésű; a vízben egy vízmolekulához kötve",
+        "n": "a gáz mennyisége",
+        "I": "áram",
+        "t": "idő",
+        "z": "elektronok molekulánként: H₂-höz 2, O₂-höz 4",
+        "F": "Faraday-állandó, egy mól elektron töltése",
+        "V": "a gáz térfogata",
+        "R": "gázállandó",
+        "T": "hőmérséklet, az abszolút nulla foktól számolva",
+        "p": "légnyomás, egy atmoszféra",
+        "Umin": "a legkisebb feszültség, amely felbontja a vizet",
+        "G": "munka, amelybe egy mól víz legalább kerül (25 °C-on)",
+        "w": "villamos energia egy kilogramm hidrogénre",
+        "U": "a cella feszültsége",
+        "M": "egy mól hidrogén tömege",
+        "eta": "a villamos energia hidrogénben maradó része",
+        "UH": "feszültség, amelynél az áram épp ΔH-t hoz",
+        "dH": "teljes energia, amellyel egy mól víz a felbontáskor gazdagodik (25 °C-on)",
+        "Q": "az egyes drótokon átfolyt töltés"
+      }
+    },
+    "checks": {
+      "cases": {
+        "electrolysis": {
+          "faraday": {
+            "title": "Fél amper, tíz perc: 38 mL",
+            "setting": "0,5 A, 1,9 V, 25 °C; 300 C folyt át.",
+            "reads": "Wikipédia: n = I·t/(F·v), és egy H₂-molekulához két elektron kell. Egy mól gáz 25 °C-on és egy atmoszférán 24,465 L-t foglal el.",
+            "why": "Azt ellenőrzi, mennyi hidrogén lesz egy töltésből: 38,03 mL. A kerekítésig pontos."
+          },
+          "grains": {
+            "title": "1800-ban mérve: 142 a 72-höz",
+            "setting": "0,5 A, 1,9 V, 20 °C; amíg 9,20 mL hidrogén össze nem gyűlik.",
+            "reads": "Philosophical Magazine (1800): Nicholson és Carlisle két gáza 142 és 72 grain vizet szorított ki. Wikipédia: mellékreakciók nélkül kétszer annyi hidrogén keletkezik, mint oxigén.",
+            "why": "A kettő az egyhez arányt ellenőrzi egy mérésen: 1,972. Megengedett annyi, amennyit egy grain ide vagy oda jelent mindkét leolvasásnál: 2,1 %."
+          },
+          "least": {
+            "title": "1,23 V alatt nem keletkezik gáz",
+            "setting": "0,5 A-re állítva, 1,22 V, 20 °C; tíz perc után.",
+            "reads": "OpenStax: a cellának 1,229 V-nál nagyobb feszültség kell. Wikipédia: ΔG = 237,24 kJ egy mól vízre, közben két mól elektron folyik át.",
+            "why": "Az oldal legkisebb feszültségét, az energiából számolt 1,2294 V-ot az elektródpotenciálok táblázatának értékével veti össze. Annak három tizedesjegye van."
+          },
+          "whole": {
+            "title": "Egy kilogrammban 39,4 kWh van",
+            "setting": "0,5 A, 1,48 V, 20 °C.",
+            "reads": "Wikipédia: egy 100 %-os hatásfokú cella 39,4 kWh-t fogyasztana egy kilogramm hidrogénre. 1,48 V-nál az áram épp a felbontás teljes energiáját hozza.",
+            "why": "Az egy kilogrammra jutó energiát ellenőrzi: 39,35 kWh. A forrás mindkét száma három számjegyre van kerekítve."
+          },
+          "industry": {
+            "title": "Egy ipari cella: 51 kWh",
+            "setting": "0,5 A, 1,9 V, 20 °C.",
+            "reads": "Az USA energiaügyi minisztériuma, 2022-es állapot: a lúgos elektrolízis cellái 1,9 V-nál 51 kWh-t fogyasztanak kilogrammonként, ebből legfeljebb 2,5 % a cellán át elvesző hidrogénre megy.",
+            "why": "Ugyanazt a számítást ellenőrzi egy ipari cellán 1,9 V-nál: 50,5 kWh. Az oldal az elvesző hidrogént elhagyja, ezért 2,5 % a megengedett."
+          },
+          "share": {
+            "title": "1,9 V-nál 77,9 % marad a hidrogénben",
+            "setting": "0,5 A, 1,9 V, 20 °C.",
+            "reads": "Wikipédia (németül): a feszültséghatásfok 1,48 V osztva a cella feszültségével, 1,9 V-nál 77,9 %.",
+            "why": "Az oldalon megadott részt ellenőrzi: 78,0 %. A forrás az 1,4812 V-ot 1,48 V-ra kerekíti."
+          }
+        }
+      },
+      "symbols": {
+        "electrolysis_V": "a hidrogén térfogata",
+        "electrolysis_Q": "töltés, 0,5 A szorozva 600 s-mal",
+        "electrolysis_F": "Faraday-állandó",
+        "electrolysis_Vm": "egy mól gáz térfogata 25 °C-on",
+        "electrolysis_r": "a hidrogén térfogata osztva az oxigénével",
+        "electrolysis_Umin": "a legkisebb feszültség, amely felbontja a vizet",
+        "electrolysis_G": "munka, amelybe egy mól víz legalább kerül",
+        "electrolysis_w": "villamos energia egy kilogramm hidrogénre",
+        "electrolysis_U": "a cella feszültsége",
+        "electrolysis_M": "egy mól hidrogén tömege",
+        "electrolysis_eta": "a hidrogénben maradó rész",
+        "electrolysis_UH": "feszültség, amelynél az áram épp a hidrogén energiáját hozza"
+      }
+    }
+  }
+}

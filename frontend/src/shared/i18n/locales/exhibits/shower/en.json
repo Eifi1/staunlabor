@@ -1,0 +1,168 @@
+{
+  "experiments": {
+    "shower": {
+      "at": {
+        "cold": "You stand under the cold shower and turn the tap towards hot. It stays cold, so you turn further.",
+        "hot": "Then the warm water arrives, gets pleasant and right after that far too hot. You turn back, too far, and after a while it is too cold again.",
+        "pipe": "Here you see what stays hidden in the shower: the water that is already on its way. Let a hand do the turning, or turn the tap yourself."
+      },
+      "view_scene": "Tap, pipe with water of different warmth, and someone under the shower head",
+      "view_chart": "The temperature at the tap and at the shower head over the last ninety seconds",
+      "view_trick": "The temperature at the shower head with a hasty, a patient and a reckoning hand",
+      "scene": {
+        "pipe": "{{m}} m of pipe, the water takes {{s}} s",
+        "head": "at the head",
+        "tap": "at the tap"
+      },
+      "play": {
+        "title": "Turn it to 38 °C",
+        "hint": "At the start everything is cold. Choose who turns the tap, and watch what is on its way in the pipe.",
+        "caption": "The colour shows how warm the water is: blue 10 °C, pale yellow just right, red 60 °C. In the pipe every bit keeps the temperature it got at the tap.",
+        "patient": "As hasty as it goes without overshooting",
+        "hand": "Who turns the tap?",
+        "hands": {
+          "own": "You",
+          "reacts": "A hand that only feels",
+          "remembers": "A hand that reckons"
+        },
+        "own": "Tap",
+        "own_hint": "0% is fully cold, 100% fully hot. How warm your setting is you feel, as in the shower, only when the water arrives.",
+        "eager": "Haste of the hand",
+        "eager_hint": "This much of what is missing at the head the hand makes up in a second. The marks: up to the first nothing overshoots, from the second on it no longer calms down.",
+        "eager_hint_remembers": "This much of what is still missing the hand makes up in a second. It counts what is already on its way in the pipe.",
+        "pipe": "Pipe from tap to head",
+        "pipe_hint": "Copper pipe 13 mm across inside. With the tap next to the shower head the way is only a metre or two; it is long where the water is mixed elsewhere. The ten metres at the start are chosen so that the delay can be seen.",
+        "flow": "Flow",
+        "flow_hint": "According to the Swiss programme EnergieSchweiz, conventional shower heads use up to 18 litres a minute, those of efficiency class A less than 6. Less water takes longer through the pipe.",
+        "status": {
+          "own_way": "At the head it is {{head}} °C. What you set last arrives in {{s}} s at most.",
+          "own_there": "At the head it is {{head}} °C. Everything you have set has arrived.",
+          "right": "{{head}} °C at the head: right. The water in the pipe is right too.",
+          "stop": "At the head it is {{head}} °C. The tap is at its stop, {{tap}} °C, and goes no further.",
+          "passing": "At the head {{head}} °C is just right, but not for long: at the tap it is {{tap}} °C.",
+          "waits": "At the head it is {{head}} °C. The hand waits: at the tap it is already {{tap}} °C, the right water is on its way.",
+          "reckons": "At the head it is {{head}} °C, at the tap {{tap}} °C. The hand turns only as far as is still missing with the water in the pipe counted.",
+          "cold": "{{head}} °C at the head: too cold. The hand turns towards hot, at the tap it is {{tap}} °C.",
+          "hot": "{{head}} °C at the head: too hot. The hand turns towards cold, at the tap it is {{tap}} °C.",
+          "colder": "{{head}} °C at the head: too cold, and colder water is still to come. The hand turns towards hot, at the tap it is {{tap}} °C.",
+          "hotter": "{{head}} °C at the head: too hot, and hotter water is still to come. The hand turns towards cold, at the tap it is {{tap}} °C."
+        },
+        "delay_tile": "Delay",
+        "litres_tile": "Water in the pipe",
+        "hottest_tile": "Hottest water",
+        "settled_tile": "Right to within 1 °C after",
+        "not_settled": "not within ten minutes",
+        "product_tile": "Haste times delay",
+        "regime": {
+          "creeps": "up to 0.37: creeps up without overshooting",
+          "swings": "0.37 to 1.57: swings and calms down",
+          "grows": "over 1.57: swings ever wider, until the tap hits its stops"
+        },
+        "next_tile": "Next swing, as large as",
+        "no_swing": "nothing swings"
+      },
+      "chart": {
+        "caption": "Solid: what arrives at the head. Dashed: what the tap is mixing. It is the same curve, only earlier. The band: right to within 1 °C.",
+        "axis_c": "Temperature (°C)",
+        "axis_s": "seconds since the start"
+      },
+      "trick": {
+        "caption": "The same shower, three times from cold water, each measured at the head.",
+        "hasty": "hasty: 12% of what is missing per second",
+        "patient": "patient: 4.6% per second",
+        "remembers": "reckoning: 12% per second"
+      },
+      "sweet": {
+        "trick": "The hand does nothing silly: too cold, so hotter. But it feels old water, water from 8.0 seconds ago. When the first warmer water arrives, the tap is already at 37 °C. When it is right at the head at last, after 16 seconds, the tap mixes 51 °C, and a whole pipe of water that is too hot is still on its way.",
+        "numbers": "With the page's haste it gets as hot as 50.8 °C in this model, then as cold as 32.5 °C, and only after 83 seconds does it stay right. Taking your time is faster: at 4.6% per second nothing overshoots, and after 47 seconds it is right.",
+        "ways": "Faster still is a hand that remembers what it has already turned. It counts the water in the pipe and turns more slowly the closer the tap itself gets to 38 °C: right after 36 seconds, with no overshoot. For that it has to know how long the water is on its way. The engineer O. J. M. Smith described this controller in 1957.",
+        "elsewhere": "The same happens wherever the answer comes late. In the “beer game” traders easily order too much, because deliveries take weeks, and then too little again. A sluggish heating system is easily turned up too far as well."
+      },
+      "model": {
+        "intro": "The water moves through the pipe as a plug. Its delay is what the pipe holds divided by the flow.",
+        "delay": "Ten metres of copper pipe, 13 mm across inside, hold 1.33 litres. At 10 litres a minute the water is on its way for 8.0 seconds.",
+        "felt": "What arrives at the head was mixed by the tap one delay earlier.",
+        "hand": "The hand turns faster the more is missing at the head. k is its haste: at 0.12 per second and with 28 °C missing it turns by 3.4 °C in the first second.",
+        "together": "Together the two give one equation for x, how far the water is off the temperature you want. The mathematician Chris Budd calls it the shower equation.",
+        "equation": "How fast the temperature at the head changes depends on how wrong it was one delay earlier.",
+        "first_order": "Without a delay this would be the first-order equation of the basics: the error would die away however hasty the hand is, and nothing would overshoot.",
+        "limits": "With a delay only the product of haste and delay counts, k times τ. Up to 1/e, that is 0.37, the temperature creeps up. Up to π/2, that is 1.57, it swings and calms down. Beyond that every swing is larger than the last, until the tap hits its stops.",
+        "numbers": "The page starts at 0.96. With this pipe the limits are at 4.6 and 19.7% per second. If only 6 instead of 10 litres flow a minute, the water takes 13.3 seconds, the product rises to 1.59, and the same hand never comes to rest. With only two metres of pipe it is 0.19, and nothing overshoots any more."
+      },
+      "computed": {
+        "loop": "The page works in steps of 0.05 seconds and remembers all earlier positions of the tap: they are the water in the pipe. The tap mixes 10 to 60 °C and goes no further.",
+        "root_intro": "The limits follow from trying an error that runs like an exponential function. Put into the shower equation, it leaves a condition for λ.",
+        "root": "Up to kτ = 1/e it has real, negative solutions: the error dies away without swinging. After that the solutions are complex, and it swings. At kτ = π/2 the real part of the slowest solution becomes zero; beyond, it is positive.",
+        "period": "Exactly at the upper limit a swing takes four delays. For the page's hand it is 38 seconds, and every swing is still 19% as large as the one before, as long as the tap hits no stop.",
+        "remembers": "The hand that reckons adds to the temperature it feels what it has turned and does not feel yet: u(t) − u(t − τ). If the delay it assumes is right, it turns as if there were no pipe, and everything merely arrives later.",
+        "sources": "The shower equation and both limits are in Chris Budd's article in Plus magazine (2021), the upper one also in Matthew Peet's dissertation, whose first example is a shower. The four delays are in K. and T. Ohira (2023), what the pipe holds in a table after DIN EN 1057, Smith's controller in Wikipedia. Assumed are 10, 38 and 60 °C, 1 °C of leeway and the hand's haste.",
+        "left_out": "Left out: water that mixes on its way and warms the pipe; skin that feels late itself; a person who learns after the first swing; pressure that drops when a tap opens elsewhere; the supply lines, above all the hot water’s way from the boiler to the tap, for which one waits at the start. EnergieSchweiz also knows of temperature swings with strongly throttled shower heads, but puts them down to pressure losses, which are missing here."
+      },
+      "symbols": {
+        "tau": "delay of the water",
+        "V": "what the pipe holds",
+        "Q": "flow",
+        "T": "temperature at the head",
+        "u": "temperature the tap mixes",
+        "t": "time",
+        "k": "haste of the hand",
+        "wish": "temperature you want",
+        "x": "how far the water at the head is off the temperature you want",
+        "lambda": "how fast the error grows (positive) or dies away (negative)"
+      }
+    },
+    "checks": {
+      "cases": {
+        "shower": {
+          "under_way": {
+            "title": "Ten metres of pipe: 7.96 s on the way",
+            "setting": "Ten metres of copper pipe, 15 mm outside, 1 mm wall, 10 litres a minute.",
+            "reads": "The delay is the length of the pipe divided by the speed of the water. The table gives 0.13 litres a metre.",
+            "why": "Checks the delay. By hand: 1.3 litres at 10 litres a minute take 7.8 s. The page works with a bore of 13 mm, more exact than the rounded table, hence 2% more."
+          },
+          "creeps": {
+            "title": "Where overshooting begins: 0.37",
+            "setting": "Hands of different haste turn from cold water; wanted is the hastiest that never passes 38 °C. The page is set to one just below it.",
+            "reads": "Only up to kτ = 1/e does the temperature reach its aim without swinging.",
+            "why": "Checks the lower limit on the running tap, not on the formula. It finds 0.3695 instead of 0.3679: just above the limit the overshoot is smaller than the computer's rounding."
+          },
+          "grows": {
+            "title": "Where it no longer calms down: 1.571",
+            "setting": "The water in the pipe starts only 1 °C too cold; wanted is the hastiest hand whose swings still get smaller. The page is set to one just below it, from cold water.",
+            "reads": "The transition is at kτ = π/2.",
+            "why": "Checks the upper limit on the running tap: π/2 = 1.571."
+          },
+          "period": {
+            "title": "Four delays for one swing",
+            "setting": "The hand at the upper limit, kτ = π/2.",
+            "reads": "At the limit the swing keeps its size and takes four delays.",
+            "why": "Checks the beat, measured from crossing to crossing."
+          },
+          "half": {
+            "title": "At kτ = 1 too far by half: 52 °C",
+            "setting": "Ten metres of pipe and a hand with kτ = 1, from 10 °C.",
+            "reads": "Integrated step by step from one delay to the next: after two delays the error is minus half the first one.",
+            "why": "Checks the hottest water. By hand: 38 °C + 28 °C / 2 = 52 °C."
+          },
+          "remembers": {
+            "title": "The hand that reckons: 27.7 °C",
+            "setting": "The hand that reckons, at 12% per second; measured 1/k = 8.3 s after the first warmer water.",
+            "reads": "Smith's controller is to turn the loop with a delay into the loop without one, only later by the delay.",
+            "why": "Checks that it turns as if there were no pipe. By hand: 38 °C − 28 °C / e = 27.7 °C."
+          }
+        }
+      },
+      "symbols": {
+        "shower_tau": "delay of the water",
+        "shower_V": "what the pipe holds",
+        "shower_Q": "flow",
+        "shower_k": "haste of the hand",
+        "shower_P": "duration of a swing",
+        "shower_Tmax": "hottest water at the head",
+        "shower_Twish": "temperature you want",
+        "shower_T0": "temperature at the start",
+        "shower_T": "temperature at the head"
+      }
+    }
+  }
+}

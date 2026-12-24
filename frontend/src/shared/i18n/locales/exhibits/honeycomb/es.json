@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "honeycomb": {
+      "at": {
+        "comb": "Un panal visto de frente: celda junto a celda, todas del mismo tamaño. Las abejas las hacen hexagonales. Aquí también pueden ser triángulos, cuadrados o redondas. La página cuenta cuánta pared necesita cada forma.",
+        "build": "Mueva las paredes hasta que quede la menor pared posible. O empiece con cuadrados y deje ceder las esquinas."
+      },
+      "view_comb": "Parte de un panal visto de frente; una celda está destacada, con las paredes que le corresponden",
+      "view_bottom": "El extremo de una celda hexagonal con el fondo hacia arriba: tres rombos",
+      "view_bars": "Barras: la pared para cien celdas, según la forma",
+      "view_trick": "Lo que un pliegue hace con las paredes: la vertical se acorta, las inclinadas se alargan",
+      "play": {
+        "title": "Construir paredes y ahorrar cera",
+        "hint": "Arrastre el tirador redondo en la punta de la celda destacada o mueva los controles. Cada celda sigue midiendo 25 mm².",
+        "give": "Dejar ceder las esquinas",
+        "kind": "Forma de las celdas",
+        "kind_triangle": "triángulos",
+        "kind_square": "cuadrados",
+        "kind_round": "redondas",
+        "kind_hexagon": "hexágonos",
+        "kind_own": "propia",
+        "kind_yours": "su panal",
+        "caption": "A escala. Las líneas gruesas son las paredes que corresponden a una celda: de cada pared compartida se le cuenta la mitad.",
+        "caption_bottom": "El fondo de una celda hexagonal, vuelto hacia arriba. En trazos: el fondo plano con el que cabría lo mismo.",
+        "caption_bars": "Pared para cien celdas de 25 mm², con todas las paredes igual de gruesas.",
+        "one_cell": "una celda: {{mm}} mm",
+        "all_cells": "100 celdas: {{m}} m",
+        "tip_short": "ángulo de los rombos: {{deg}}°",
+        "bottom_short": "fondo: {{mm2}} mm²",
+        "rise": "Pliegue r",
+        "rise_hint": "Cuánto sobresalen en el centro el techo y el suelo de la celda. Con 0 las celdas están como ladrillos en un muro. La marca muestra el mejor pliegue para esta anchura.",
+        "width": "Anchura w",
+        "width_hint": "De una pared vertical a la otra. La altura se adapta para que la celda conserve su tamaño. La marca muestra la anchura del hexágono regular.",
+        "raise": "Fondo abombado x",
+        "raise_hint": "Cuánto se empuja hacia fuera el centro del fondo; una de cada dos esquinas entra lo mismo. En la celda cabe siempre lo mismo. La marca muestra dónde el fondo necesita menos cera.",
+        "wall": "Pared por celda",
+        "more": "Más que hexágonos",
+        "honey": "Miel de más",
+        "honey_note": "por kg de cera en hexágonos; al menos {{low}} kg",
+        "peak": "Ángulo de la punta",
+        "side": "Otros ángulos",
+        "bottom": "Pared en el fondo",
+        "saved": "Ahorrado en el fondo",
+        "tip": "Ángulo de los rombos",
+        "status": {
+          "triangle": "Triángulos: {{m}} m de pared para cien celdas, {{more}} % más que con hexágonos.",
+          "square": "Cuadrados: {{m}} m de pared para cien celdas, {{more}} % más que con hexágonos.",
+          "round": "Las celdas redondas no comparten pared y dejan huecos: {{m}} m, {{more}} % más que con hexágonos.",
+          "hexagon": "Hexágonos regulares: {{m}} m. Con celdas de igual tamaño no se puede con menos pared.",
+          "bricks": "Desplazadas como ladrillos, aún sin pliegue: {{m}} m, {{more}} % más que con hexágonos.",
+          "close": "Casi el hexágono regular: {{m}} m, apenas más que lo mínimo.",
+          "point": "Las paredes verticales han desaparecido, las celdas están de punta: {{m}} m, {{more}} % más que con hexágonos.",
+          "own": "Paredes plegadas: {{m}} m, {{more}} % más que con hexágonos regulares."
+        },
+        "bottom_note": "para dos celdas juntas"
+      },
+      "trick": {
+        "longer": "inclinadas: más",
+        "together": "juntas",
+        "saved": "vertical: menos",
+        "best": "1,44 mm: 120°",
+        "axis_bend": "pliegue r en mm",
+        "axis_wall": "pared de más o de menos, mm",
+        "caption": "Se pliega una celda de ladrillo de 5 mm de ancho. La pared vertical se acorta desde la primera décima de milímetro; las inclinadas al principio casi no crecen."
+      },
+      "sweet": {
+        "share": "En un panal cada pared pertenece a dos celdas. Por eso no gana la forma con el contorno más corto, el círculo, sino la mejor forma que encaja sin huecos junto a sus iguales.",
+        "bend": "¿Por qué seis esquinas y no cuatro? Desplace las filas de cuadrados media celda: no cuesta nada. Ahora pliegue las paredes horizontales. Con la primera décima de milímetro la pared vertical se acorta 0,1 mm, pero las dos inclinadas juntas solo se alargan 0,004 mm.",
+        "end": "Así sigue hasta que lo ganado y lo gastado se equilibran: con 120° en cada esquina. Hasta ahí se ha ahorrado el 6,7 % de la pared. Si las celdas se ensanchan además un poco, 5,4 en vez de 5 mm, son hexágonos regulares y queda otro 0,3 % menos."
+      },
+      "model": {
+        "intro": "Se calcula con un panal que no termina en ningún sitio. Todas las celdas son del mismo tamaño y todas las paredes igual de gruesas. Entonces la cantidad de cera es proporcional a la longitud de las paredes vistas de frente, y una celda paga la mitad de su contorno. De los polígonos regulares, solo el triángulo, el cuadrado y el hexágono llenan el plano por sí solos.",
+        "polygon": "La pared por celda: medio contorno de un polígono regular con N esquinas y el área A. Más esquinas significan menos contorno.",
+        "polygon_numbers": "Cien celdas de 25 mm² necesitan 1,140 m de pared como triángulos, 1,000 m como cuadrados y 0,931 m como hexágonos. Los cuadrados necesitan, pues, un 7,5 % más que los hexágonos y los triángulos un 22,5 %.",
+        "round": "El contorno más corto es el del círculo. Pero las celdas redondas solo se tocan en un punto. Cada una necesita toda su pared para sí: 1,772 m para cien, y entre ellas quedan huecos. Por qué las cosas redondas se colocan solas de seis en seis alrededor de una lo muestra:",
+        "family_intro": "Del cuadrado al hexágono lleva un camino sin saltos. La celda de esta página tiene dos paredes verticales a la distancia w, y su techo y su suelo están plegados r. Esas celdas encajan siempre sin huecos.",
+        "family": "La pared por celda: una vertical de longitud h y dos inclinadas. La altura h resulta de que el área A = w·(h + r) no cambia.",
+        "corner": "Con cualquier anchura hasta 9 mm la pared es más corta donde la pendiente es cero. Entonces en cada esquina se encuentran tres paredes a 120°, como tres películas de jabón.",
+        "proof": "Con esto solo se ha hallado lo mejor dentro de esta única familia. Que ninguna división del plano en celdas de igual tamaño se las arregla con menos pared, ni siquiera con paredes curvas o formas mezcladas, lo demostró Thomas Hales en 1999. La conjetura es antigua: su primera huella es de Marco Terencio Varrón, del año 36 a. C.",
+        "bound": "La cota de Hales, calculada para una celda. El hexágono regular la alcanza exactamente.",
+        "bottom_intro": "Un panal tiene celdas en ambos lados, que comparten el fondo. No es plano, sino que está hecho de tres rombos. También eso ahorra: si se empuja el centro de un fondo plano x hacia fuera y una de cada dos esquinas x hacia dentro, en la celda cabe lo mismo. El fondo crece, pero las paredes laterales se acortan.",
+        "bottom": "Lo que cuesta el fondo, para las dos celdas que lo comparten (una delante, una detrás) juntas: el área de los tres rombos menos lo que pierden las paredes laterales de la celda. s es el lado del hexágono.",
+        "bottom_numbers": "Aquí s = 3,1 mm. El fondo necesita menos cera con x = 1,1 mm: 20,4 en vez de 25 mm², es decir, un 18 % menos. El ángulo obtuso de los rombos es entonces de 109,47°. Tampoco eso es del todo lo mejor: László Fejes Tóth describió en 1964 un fondo de dos hexágonos y dos rombos que ahorra un poquito más.",
+        "honey": "Las abejas hacen la cera con miel. En un experimento de Whitcomb, en 1946, necesitaron de 6,66 a 8,80 kg de miel para un kilogramo; la cantidad no está determinada con exactitud. Con esas cifras, los cuadrados en vez de los hexágonos cuestan de 0,5 a 0,7 kg más de miel por cada kilogramo de cera que hay en las paredes de los hexágonos, y los triángulos de 1,5 a 2,0 kg.",
+        "how": "Cómo lo hacen las abejas es objeto de debate. Pirk y otros (2004) y Karihaloo y otros (2013) describieron celdas redondas cuya cera caliente fluye en las esquinas hasta que las paredes quedan rectas. Bauer y Bienefeld (2013) filmaron la construcción con una cámara térmica: la cera estaba demasiado fría para eso, y las abejas daban forma a los hexágonos con antenas, mandíbulas y patas. También Gallo y Chittka (2018) consideran demasiado simple la explicación del mero fluir. Que los hexágonos ahorren no dice, pues, cómo se forman.",
+        "square_test": "¿Qué pasa si a las abejas se les dan cuadrados? En un experimento del que se informó en 2026, una colonia recibió una base impresa con una rejilla cuadrada. Al principio, la mayoría de las celdas reconocibles tenían cuatro lados; más tarde, seis."
+      },
+      "computed": {
+        "closed": "Longitudes, áreas y ángulos son fórmulas; la página solo pone los números. El panal se mueve por sí mismo únicamente cuando ceden las esquinas.",
+        "downhill": "Al ceder, la anchura y el pliegue cambian siempre en la dirección en la que la pared se acorta más deprisa, y tanto más rápido cuanto más empinada es la bajada.",
+        "solved": "La página lo calcula en 240 pasos por segundo, con k = 4 mm/s. Desde cualquier comienzo de esta familia el camino termina en el hexágono regular. El ritmo se ha elegido libremente. No es un modelo de cómo fluye la cera ni de cómo construyen las abejas.",
+        "left_out": "No se incluye: las paredes reales son más gruesas en el borde superior y redondeadas en las esquinas, las celdas están algo inclinadas y en el borde del panal son distintas. Si una forma es más resistente que otra, la página no lo calcula."
+      },
+      "symbols": {
+        "LN": "pared por celda con el polígono regular",
+        "N": "número de esquinas",
+        "A": "área de una celda, aquí 25 mm²",
+        "L": "pared por celda",
+        "Lany": "pared por celda, de media, con cualquier división",
+        "w": "anchura de la celda",
+        "r": "pliegue: cuánto sobresalen techo y suelo",
+        "h": "longitud de la pared vertical",
+        "B": "superficie de cera que cuesta el fondo, para dos celdas juntas",
+        "s": "lado del hexágono",
+        "x": "cuánto se empuja hacia fuera el centro del fondo",
+        "wr": "anchura y pliegue de la celda",
+        "k": "ritmo con que ceden las esquinas",
+        "t": "tiempo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "honeycomb": {
+          "hexagons": {
+            "title": "Hexágonos: 0,931 m para cien celdas",
+            "setting": "Cien hexágonos regulares de 25 mm².",
+            "reads": "Cien veces la cota de Hales para una celda.",
+            "why": "Comprueba la pared del hexágono, con la que se comparan todas las demás."
+          },
+          "triangles": {
+            "title": "Triángulos: 1,140 m",
+            "setting": "Cien triángulos equiláteros de 25 mm².",
+            "reads": "Cien veces medio contorno de un triángulo, según la fórmula de los polígonos regulares.",
+            "why": "Comprueba los polígonos y que dos celdas comparten una pared."
+          },
+          "corner": {
+            "title": "El mejor pliegue: 120°",
+            "setting": "Celdas de ladrillo de 5 mm de ancho, plegadas 1,44 mm.",
+            "reads": "El ángulo con que se encuentran tres películas de jabón.",
+            "why": "Comprueba que la pared más corta tiene los ángulos que también adoptan las películas de jabón."
+          },
+          "honey": {
+            "title": "Cuadrados: 0,66 kg más de miel",
+            "setting": "Cuadrados en vez de hexágonos, 8,80 kg de miel por kilogramo de cera.",
+            "reads": "Lo que los cuadrados necesitan de más, por la miel por kilogramo de cera.",
+            "why": "Comprueba la conversión de pared en miel.",
+            "step": "La fuente solo da la miel para un kilogramo de cera. Que los cuadrados necesiten un 7,46 % más se sigue de la fórmula de los polígonos: 0,0746 · 8,80 kg = 0,66 kg."
+          },
+          "tip": {
+            "title": "El ángulo de los rombos: 109,47°",
+            "setting": "Un fondo hexagonal cuyo centro se ha empujado s/√8 = 1,10 mm hacia fuera.",
+            "reads": "El ángulo tetraédrico.",
+            "why": "Comprueba el fondo: donde menos cuesta, los rombos tienen el ángulo de la fuente."
+          },
+          "bottom": {
+            "title": "El mejor fondo: 20,4 mm²",
+            "setting": "El mismo fondo, comparado con un dodecaedro rómbico.",
+            "reads": "Tres de las doce caras del dodecaedro rómbico, menos los triángulos que les faltan a las paredes laterales.",
+            "why": "Comprueba la fórmula del fondo por un segundo camino.",
+            "step": "La fuente da la superficie del cuerpo entero, 8√2·a². Tres de sus doce rombos son 2√2·a² = 30,6 mm². Las seis paredes laterales pierden un triángulo cada una, en total s·a = 10,2 mm². Quedan 20,4 mm²."
+          }
+        }
+      },
+      "symbols": {
+        "honeycomb_A": "área de una celda",
+        "honeycomb_L": "pared para 100 celdas",
+        "honeycomb_theta": "ángulo de la esquina",
+        "honeycomb_honey": "miel que cuestan de más los cuadrados, por kilogramo de cera en hexágonos",
+        "honeycomb_alpha": "ángulo obtuso de los rombos",
+        "honeycomb_B": "superficie de cera que cuesta el fondo, para dos celdas juntas",
+        "honeycomb_a": "arista del rombo, 3s/√8",
+        "honeycomb_s": "lado del hexágono"
+      }
+    }
+  }
+}

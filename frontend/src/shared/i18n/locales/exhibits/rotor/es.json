@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "rotor": {
+      "at": {
+        "motor": "En bombas, ventiladores y máquinas herramienta hay a menudo un motor sin contactos deslizantes. En el centro lleva una rueda de barras metálicas unidas entre sí por ambos extremos. Solo toca sus cojinetes: ningún cable entra en ella.",
+        "coils": "Alrededor de la rueda hay bobinas atornilladas. Por cada una pasa corriente alterna, en cada una un poco más tarde que en la anterior.",
+        "you": "Aquí ve el campo que resulta. Usted carga la rueda, intercambia dos cables y quita bobinas."
+      },
+      "view_scene": "A la izquierda, el motor de frente: bobinas en un anillo, en el centro una flecha para el campo y la rueda con una barra de color; a la derecha, las corrientes de las bobinas y las velocidades",
+      "view_torque": "El par del motor a cada velocidad, la carga y el punto actual",
+      "view_kinds": "El par con tres, dos y una bobina: solo con una es cero en reposo",
+      "scene": {
+        "currents": "Corrientes en las bobinas",
+        "field": "Campo: {{n}}/min",
+        "swings": "Campo: solo va y viene",
+        "wheel": "Rueda: {{n}}/min",
+        "pulls": "Motor: {{n}} Nm",
+        "brakes": "Carga: {{n}} Nm",
+        "slowed": "25 veces más lento"
+      },
+      "chart": {
+        "axis_speed": "Velocidad de la rueda, vueltas/min",
+        "load": "a trazos: carga",
+        "torque_caption": "Con qué fuerza tira el motor a cada velocidad: a la izquierda hacia atrás, a la derecha hacia delante. El punto es la rueda ahora. Se estabiliza donde la curva cae en picado y cruza la carga.",
+        "kind_3": "3 bobinas",
+        "kind_2": "2 bobinas",
+        "kind_1": "1 bobina",
+        "kinds_caption": "Las mismas bobinas con corrientes igual de fuertes: las tres, dos en ángulo recto y solo una. Con una sola, el par en reposo es cero."
+      },
+      "play": {
+        "title": "Bobinas, campo y rueda",
+        "hint": "Compare la flecha del campo con la barra de color de la rueda. Luego aumente la carga, intercambie dos cables o deje solo una bobina.",
+        "push": "Empujar",
+        "coils": "Bobinas con corriente",
+        "three": "Tres",
+        "two": "Dos",
+        "one": "Una",
+        "wires": "Cables",
+        "wires_right": "En orden",
+        "wires_swapped": "Dos cambiados",
+        "caption": "En fino, el campo de cada bobina; en grueso, su suma; la línea a trazos es el camino de la punta de la flecha. El punto grande de color es una barra de la rueda: se va quedando atrás de la flecha, más deprisa con carga.",
+        "load": "Carga",
+        "load_hint": "Un freno que sujeta siempre con la misma fuerza. La marca derecha, 65,9 Nm, es la carga nominal: lo que el motor de nuestro ejercicio debe mover de forma continua.",
+        "most": "Fuerza del motor: par máximo",
+        "most_hint": "El mayor par que puede dar con tres bobinas. Con menos bobinas es menor, porque el campo es más débil.",
+        "slip": "Retraso con el tirón máximo: deslizamiento crítico",
+        "slip_hint": "Hasta aquí se retrasa la rueda cuando el motor tira con más fuerza. Si las barras conducen peor, el valor es mayor: el motor arranca con más fuerza, pero se retrasa más bajo carga.",
+        "field": "El campo gira",
+        "field_swings": "solo oscila",
+        "wheel": "Rueda en marcha",
+        "too_heavy": "carga excesiva",
+        "lag": "Retraso (deslizamiento)",
+        "start": "Tirón en reposo",
+        "strongest": "Tirón máximo",
+        "run_up": "El arranque dura",
+        "run_up_note": "desde el reposo hasta el 95 % de la velocidad final, sin ralentizar",
+        "run_up_none": "no arranca solo",
+        "status": {
+          "against": "El campo gira ahora contra la rueda y la frena.",
+          "hums": "El campo solo va y viene, y la rueda está parada. Empújela, varias veces si lleva carga.",
+          "one_heavy": "Una sola bobina no pasa de {{most}} Nm. Con esta carga tampoco sirve empujar.",
+          "starts": "En reposo el motor tira más de lo que frena la carga: la rueda arranca.",
+          "stays": "La rueda está parada: en reposo el motor solo tira con {{start}} Nm y la carga sujeta más. Una vez en marcha, podría con ella.",
+          "heavy": "La rueda está parada. Este motor no pasa de {{most}} Nm a ninguna velocidad.",
+          "free": "Sin carga, en este cálculo la rueda alcanza por completo al campo. Una rueda real siempre tiene algo de rozamiento y se queda un poco atrás.",
+          "run": "La rueda da {{n}} vueltas por minuto, {{less}} menos que el campo. Con este retraso el motor tira exactamente tanto como frena la carga.",
+          "run_only": "La rueda da {{n}} vueltas por minuto, {{less}} menos que las 3000 de la red, y puede con la carga. Desde el reposo no arrancaría así.",
+          "faster": "El motor tira más de lo que frena la carga: la rueda se acelera.",
+          "slower": "La carga frena más de lo que tira el motor: la rueda se frena."
+        }
+      },
+      "model": {
+        "sum_intro": "El campo de una bobina apunta siempre a lo largo de su eje. Con la corriente alterna crece, mengua y se invierte, pero no gira. Si tres bobinas están separadas un tercio de círculo y la corriente de cada una llega un tercio de periodo más tarde, la suma es algo nuevo.",
+        "sum": "Cada bobina aporta su campo a lo largo de su propio eje, cada una a su tiempo. La suma es igual de intensa en todo momento, una vez y media la de una sola bobina, y da una vuelta por periodo.",
+        "sum_numbers": "Con 50 periodos por segundo son 3000 vueltas por minuto. Si se intercambian dos cables, las corrientes llegan en orden inverso y el campo gira al revés. También bastan dos bobinas en ángulo recto si la segunda corriente llega un cuarto de periodo más tarde; su campo es tan intenso como el de una sola bobina.",
+        "halves_intro": "Una sola bobina no crea un campo giratorio. Pero su vaivén puede escribirse igual de bien como dos campos que giran uno contra otro.",
+        "halves": "Dos flechas de la mitad de longitud giran igual de rápido en sentidos opuestos. A través de la bobina se anulan; a lo largo de ella queda exactamente su vaivén. Sobre una rueda parada ambas actúan por igual, en los dos sentidos: se queda quieta.",
+        "slip_intro": "Cuando el campo pasa junto a la rueda, impulsa una corriente en sus barras, como en un generador. Sobre una corriente en un campo magnético actúa una fuerza, y esta arrastra la rueda tras el campo. Si la rueda fuera igual de rápida, ya nada pasaría a su lado: ni corriente ni fuerza. Por eso tiene que quedarse atrás.",
+        "slip": "El deslizamiento dice qué parte de la velocidad del campo le falta a la rueda: 0 es igual de rápida, 1 es parada. Más pares de polos, es decir, más juegos de bobinas alrededor, hacen el campo más lento.",
+        "slip_numbers": "Con uno, dos y tres pares de polos, a 50 Hz el campo gira 3000, 1500 y 1000 veces por minuto. Con la carga nominal, la rueda da aquí 2900 vueltas, un deslizamiento del 3,3 %. En los motores reales, según la Wikipedia alemana, suele ser del 1 al 8 %.",
+        "kloss": "La fórmula de Max Kloss. Primero el par crece con el retraso, en el deslizamiento crítico es máximo y después vuelve a caer: la corriente en las barras sigue aumentando, pero llega cada vez más tarde.",
+        "kloss_numbers": "Con los valores iniciales el motor tira como máximo con 132 Nm, y en reposo solo con 32 Nm. Una carga intermedia la mueve si ya está en marcha, pero no puede arrancarla. Si la carga supera el par máximo, la rueda se detiene. Con un deslizamiento crítico del 40 % tiraría en reposo con 91 Nm, pero con la carga nominal tendría un 11 % de deslizamiento en vez de un 3,3 %.",
+        "real": "Los motores de jaula reales arrancan con más fuerza que esta fórmula. En el modelo es, en reposo, cerca de la mitad de la carga nominal; para un tipo americano corriente, Wikipedia da del 75 al 275 %. Sus barras tienen una forma tal que la corriente alterna rápida del arranque solo usa el borde y allí encuentra más resistencia.",
+        "homopolar": "La fuerza sobre una corriente en un campo magnético, sin ningún campo giratorio, la muestra",
+        "coins": "También allí un campo magnético en movimiento arrastra metal que no toca:"
+      },
+      "computed": {
+        "steps": "Las corrientes y el campo se calculan directamente para cada instante. La velocidad de la rueda se sigue paso a paso a partir de su impulso, en pasos de media milésima de segundo como máximo.",
+        "motion": "Lo que el motor tira de más respecto a lo que frena la carga acelera la rueda. Cuanta más inercia tiene la rueda, más despacio ocurre. A una rueda parada la sujeta la carga hasta que el motor es más fuerte.",
+        "chosen": "El par máximo y el deslizamiento crítico proceden de un ejercicio resuelto de la Universidad de Rostock. Su motor tiene dos pares de polos y da 1450 vueltas por minuto; aquí tiene uno, para que el campo y el dibujo vayan al mismo compás. Elección nuestra es el momento de inercia de 0,05 kg·m²: de él depende que el arranque hasta el 95 % de la velocidad final dure 0,33 s con los valores iniciales.",
+        "left_out": "Se ha omitido: que el hierro solo se magnetiza hasta cierto punto; las pérdidas en las bobinas; las corrientes bruscas al conectar; y la vibración de un motor con una sola bobina. En él, en realidad, las corrientes de la rueda en marcha debilitan el medio campo que gira hacia atrás; aquí sigue igual de fuerte."
+      },
+      "sweet": {
+        "trick": "Nada en el motor empuja la rueda. Lo único que gira es el campo magnético: las bobinas son fuertes una tras otra, y así el máximo recorre un círculo, como una ola recorre un estadio aunque nadie se mueva de su sitio. El campo despierta una corriente en la propia rueda y tira de ella por ahí. Esto solo funciona mientras la rueda sea más lenta que el campo: siempre tiene que quedarse un poco atrás, y más con carga.",
+        "wires": "Tres bobinas tienen otra ventaja: en todo momento sus corrientes suman cero. Lo que entra por un cable vuelve por los otros. Por eso bastan tres cables y no hace falta un cuarto para la vuelta.",
+        "one": "Con una sola bobina, en reposo todo se anula. Pero si la rueda ya gira, el medio campo que la acompaña tira más que el otro: sigue acelerando, sea cual sea el sentido en que se la empujó. Por eso los motores de este tipo necesitan, en un enchufe corriente, ayuda para arrancar, a menudo un segundo devanado con un condensador.",
+        "history": "Galileo Ferraris mostró en 1885 un modelo con dos bobinas en ángulo recto y lo publicó en 1888. Con independencia de él, Nikola Tesla tenía un motor así en 1887 y obtuvo patentes en 1888. La rueda de barras unidas, el rotor de jaula, la inventó en 1889 Mijaíl Dolivo-Dobrovolski."
+      },
+      "symbols": {
+        "B": "campo de todas las bobinas juntas",
+        "Bhat": "campo máximo de una sola bobina",
+        "t": "tiempo",
+        "s": "deslizamiento: parte en que la rueda es más lenta que el campo",
+        "sk": "deslizamiento crítico: el del tirón máximo",
+        "Mk": "par máximo del motor",
+        "M": "par del motor",
+        "J": "momento de inercia de la rueda, 0,05",
+        "f": "frecuencia de la corriente alterna, 50 Hz",
+        "k": "número de la bobina: 0, 1, 2",
+        "ek": "flecha de longitud 1 a lo largo del eje de la bobina k",
+        "phi": "ángulo recorrido por la corriente desde su máximo, 2πft",
+        "ephi": "flecha de longitud 1, girada un ángulo φ respecto al eje de la bobina",
+        "n0": "velocidad del campo",
+        "n": "velocidad de la rueda",
+        "p": "número de pares de polos, aquí 1",
+        "omega": "velocidad angular de la rueda",
+        "ML": "par de la carga"
+      }
+    },
+    "checks": {
+      "cases": {
+        "rotor": {
+          "field": {
+            "title": "Tres bobinas: un campo de 1,5",
+            "setting": "Tres bobinas, los cables en orden, 10 Nm de carga, el motor inicial; calculado una décima de periodo después del máximo de la primera bobina.",
+            "reads": "En conjunto, el campo es una vez y media el máximo de una sola bobina.",
+            "why": "Comprueba que los tres campos se suman bien. El valor es el mismo en todo momento."
+          },
+          "rated": {
+            "title": "Con la carga nominal falta un 3,3 %",
+            "setting": "Tres bobinas, 65,9 Nm de carga, par máximo 131,8 Nm, deslizamiento crítico 12,4 %, la rueda ya en marcha.",
+            "reads": "Para el motor de 1450 vueltas por minuto, el ejercicio de Rostock da un 3,3 % de deslizamiento nominal y un 12,4 % crítico.",
+            "why": "Comprueba dónde se estabiliza la rueda con carga. A mano: 0,124 · (2 − √3) = 3,32 %. El ejercicio redondea a un decimal."
+          },
+          "start": {
+            "title": "En reposo: 32,29 Nm",
+            "setting": "Tres bobinas, 33 Nm de carga, par máximo 131,8 Nm, deslizamiento crítico 12,4 %, desde el reposo. Esta carga es demasiado grande por muy poco: la rueda sigue parada.",
+            "reads": "En reposo el deslizamiento es 1. Para ello el ejercicio de Rostock da un par de arranque de 32,29 Nm.",
+            "why": "Comprueba la curva en su comienzo. A mano 32,19 Nm, porque aquí el deslizamiento crítico está redondeado al 12,4 %."
+          },
+          "curve": {
+            "title": "Un punto de la curva: 146,4 Nm",
+            "setting": "Tres bobinas, par máximo 182,6 Nm, deslizamiento crítico 10 %; calculado con un deslizamiento del 20 %, 2400 vueltas por minuto. El botón ajusta el motor y 60 Nm de carga.",
+            "reads": "La solución de Darmstadt da una tabla de la curva de este motor; con un 20 % de deslizamiento figuran 146,4 Nm.",
+            "why": "Comprueba la curva más allá de su cima. A mano 2 · 182,6/2,5 = 146,1 Nm; la solución calculó con 183 Nm redondeados."
+          },
+          "one": {
+            "title": "Una sola bobina: 12,7 Nm como máximo",
+            "setting": "Una bobina, 12 Nm de carga, par máximo con tres bobinas 131,8 Nm, deslizamiento crítico 12,4 %, la rueda ya en marcha.",
+            "reads": "De los dos medios campos, uno arrastra y el otro frena. Queda la diferencia.",
+            "why": "Comprueba el cálculo con dos campos opuestos. A mano 14,64 · (1 − 0,132) = 12,72 Nm.",
+            "step": "Cada medio campo tiene un tercio de la intensidad que alcanzan las tres bobinas juntas, y el par crece con el cuadrado del campo: un noveno. Si respecto a uno la rueda tiene el deslizamiento s, respecto al otro tiene 2 − s."
+          },
+          "run_up": {
+            "title": "El arranque sin carga: 0,262 s",
+            "setting": "Tres bobinas, sin carga, par máximo 131,8 Nm, deslizamiento crítico 12,4 %, desde el reposo hasta un 5 % de deslizamiento.",
+            "reads": "Sin carga, todo el par acelera la rueda. El tiempo hasta el 95 % de la velocidad del campo puede calcularse entonces a mano.",
+            "why": "Comprueba el cálculo paso a paso durante todo el arranque. Con nuestro momento de inercia son 0,262 s.",
+            "step": "Sin carga, J·ω₀ por la disminución del deslizamiento por segundo es igual al par. Dividiendo por la fórmula de Kloss y sumando desde el deslizamiento 1 hasta 0,05, una parte da un cuadrado y la otra un logaritmo."
+          }
+        }
+      },
+      "symbols": {
+        "rotor_B": "campo de todas las bobinas juntas",
+        "rotor_Bhat": "campo máximo de una sola bobina",
+        "rotor_s": "deslizamiento: parte en que la rueda es más lenta que el campo",
+        "rotor_sk": "deslizamiento crítico: el del tirón máximo",
+        "rotor_Mk": "par máximo del motor",
+        "rotor_M": "par del motor",
+        "rotor_J": "momento de inercia de la rueda, 0,05",
+        "rotor_MN": "carga nominal como par, la mitad del par máximo",
+        "rotor_MA": "par en reposo",
+        "rotor_t": "tiempo del arranque",
+        "rotor_omega0": "velocidad angular del campo",
+        "rotor_s1": "deslizamiento al final del arranque, 0,05"
+      }
+    }
+  }
+}

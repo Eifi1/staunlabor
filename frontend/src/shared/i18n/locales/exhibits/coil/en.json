@@ -1,0 +1,193 @@
+{
+  "experiments": {
+    "coil": {
+      "at": {
+        "track": "A track of two ramps, left and right, curving up from a flat between them. Round the flat sits a coil of wire, and a small car carries a magnet through it. A digital meter, from −100 to +100 mA, shows what the car induces as it rolls through the coil — and nothing while a button is held.",
+        "buttons": "Two buttons switch the coil on, one each way. Press the first as the car comes into the coil and the second as soon as it is past the middle, and the car climbs higher up the other ramp with every pass, until it reaches the top of each."
+      },
+      "play": {
+        "title": "At the buttons",
+        "hint": "Press and hold + while the car comes into the coil, − as soon as it is past the middle. Too hard at full speed? Slow it down, or let the rule press and watch when it does.",
+        "let_go": "Let the car go",
+        "aim": "The aim: get the car up to both flags.",
+        "done": "Done: the car has reached both flags.",
+        "plus": "Button +, pulls the car into the coil",
+        "minus": "Button −, pushes the car out of the coil",
+        "plus_caption": "Coming in",
+        "minus_caption": "Going out",
+        "last_peak": "Last turn-around",
+        "goal": "Top of a ramp",
+        "tops": "Tops reached",
+        "time": "Time",
+        "autopilot": "Auto: perfect timing",
+        "autopilot_hint": "Let the rule press, and watch when it does.",
+        "keys": "On a keyboard: hold + or ← for plus, − or → for minus.",
+        "start": "Start: this far left of the coil",
+        "start_hint": "{{top}} cm: at the top of the ramp; {{half}} cm: halfway up."
+      },
+      "meter": {
+        "label": "The meter, in milliamperes",
+        "caption": "What the car induces",
+        "buttons_label": "The coil's current from the buttons, in milliamperes",
+        "buttons_caption": "What the buttons drive"
+      },
+      "track": {
+        "label": "The track from the side: two ramps, the coil in the middle, the car with its magnet"
+      },
+      "change": {
+        "title": "Change the exhibit",
+        "hint": "The exhibit's real numbers are not published; these are a table-top build that matches what a visitor sees. Every change starts the car again.",
+        "supply": "Battery",
+        "turns": "Turns of wire",
+        "turns_hint": "The same wire: more turns, more resistance, so less current — and yet each pass gains about the same.",
+        "mass": "Car's mass",
+        "rolling": "Rolling resistance",
+        "closed": "The meter stays connected between presses",
+        "closed_hint": "At the exhibit it does: the reading moves as the car rolls through, and that current brakes the car a little.",
+        "radius": "Ramp radius",
+        "radius_hint": "Each ramp is an arc of this radius, starting level at the flat: the smaller, the steeper and higher it rises over the same length.",
+        "mass_hint": "Up to 20 kg: a heavy car hardly slows in the coil."
+      },
+      "model": {
+        "flux_intro": "Everything starts with one curve: how much of the magnet's field passes through the coil's turns, with the car at a given place.",
+        "flux": "The magnet's flux through all the turns: largest with the magnet in the middle of the coil, small far away. The magnet is treated as a point; for this one the error is a few per cent.",
+        "coupling": "How fast that flux changes as the car moves along: positive coming in from the left, zero in the middle, negative going out. This one curve does two jobs.",
+        "induced": "The first job: the voltage the rolling magnet induces in the coil. That is what moves the meter when nobody presses — one swing coming in, the opposite one going out.",
+        "force": "The second job: the push the coil gives the car when a current flows. Because k changes sign in the middle, the current has to change sign there too — that is why there are two buttons, and why “plus coming in, minus going out” works whichever way the car is going.",
+        "circuit": "The coil's circuit: the button's voltage drives the current against the wire's resistance and against the voltage the car itself induces.",
+        "motion": "The car: the coil's push, gravity along the curved track, and rolling resistance — which grows on the curve, where the track also has to push the car round, by v²/R.",
+        "energy": "The battery's energy goes into the car's speed and height, into heat in the wire, into the coil's own field and into rolling resistance. The engine keeps that account, and it closes to a part in a million."
+      },
+      "symbols": {
+        "psi": "flux linkage, the magnet's flux through all the turns",
+        "x": "the car's position, from the coil's middle",
+        "mu0": "the magnetic constant",
+        "moment": "the magnet's strength (its dipole moment)",
+        "turns": "the number of turns",
+        "length": "the coil's length",
+        "radius": "the coil's radius",
+        "k": "coupling: volts per metre per second, and newtons per ampere",
+        "e": "the induced voltage",
+        "v": "the car's speed",
+        "force": "the coil's push on the car",
+        "i": "the current in the coil",
+        "inductance": "the coil's inductance",
+        "u": "the button's voltage: +U, 0 or −U",
+        "resistance": "the wire's resistance",
+        "mass": "the car's mass",
+        "g": "gravity",
+        "alpha": "the track's slope: zero on the flat, s/R up a ramp's arc",
+        "rolling": "rolling resistance, a share of the weight",
+        "tau": "the coil's time constant",
+        "gain": "the most energy one pass can give",
+        "full_current": "the current with a button held",
+        "supply": "the battery's voltage",
+        "top_speed": "the speed past which no pass gains anything",
+        "arc": "how far up the arc, from the flat's end",
+        "ramp_radius": "the ramps' radius"
+      },
+      "sweet": {
+        "timing": "The coil is fast and your hand is slow. The current follows a button within about {{tau}} ms; the car takes about {{between}} ms from the moment to press + to the moment to press −. The game is not the coil, it is the hand.",
+        "tau": "How quickly the current follows a button: after one time constant it has reached about two thirds of where it is going.",
+        "gain": "Energy gained in one pass",
+        "late": "How late the hand reaches the − button",
+        "reading": "Read the curve: switching on time gains the most; 20 ms late still gives about two thirds; 30 ms late and the car never reaches the top; some 60 ms late the pull that is left brakes the car. These figures hold for the default build.",
+        "gain_bound": "The most one pass can give: pulling in from far away to the middle gains I·Ψ(0), pushing out again the same. The induced voltage and rolling resistance take some of it.",
+        "top_speed": "However well you press, there is a top speed. The car drives a current of its own through the coil, which brakes it, the harder the faster it goes. At this speed the brake takes as much from a pass as the battery can give at most, even with plus pressed the whole way in and minus the whole way out; past it, the brake takes more. The formula leaves out the coil's inductance; with it the limit lies about 7 % higher."
+      },
+      "figures": {
+        "tau": "Time constant",
+        "between": "Between the buttons",
+        "current": "Current, button held",
+        "coasting": "Current, coasting",
+        "gain": "Best gain per pass",
+        "speed": "Speed for the top",
+        "vmax": "Top speed"
+      },
+      "computed": {
+        "system": "Together these are three differential equations: they say how fast the car's position, its speed and the coil's current change, each through the others — k(x) couples the mechanics and the circuit. The system has no solution in a closed form, so the engine steps it forward in time with the classical Runge–Kutta method (RK4): every {{step}} ms, {{steps}} steps for each second. Your browser runs exactly the same steps while you play.",
+        "circuit": "On its own, the circuit is the course's first-order system: after a button is pressed, the current rises towards U/R with the time constant L/R. The car's motion is a second-order system — position and speed — pushed by the coil and pulled by gravity on the ramps.",
+        "dot": "a dot means how fast the quantity changes in time: ẋ = dx/dt",
+        "fade": "below {{fade}} mm/s rolling resistance fades in, so a car at rest has no direction to resist",
+        "alpha": "the track's slope where the car is: zero on the flat, s/R up a ramp",
+        "kappa": "the track's curvature: zero on the flat, 1/R on a ramp — where the curve presses the car on the track by v²/R more"
+      }
+    },
+    "checks": {
+      "cases": {
+        "coil": {
+          "rl_rise": {
+            "title": "The current rises",
+            "setting": "Plus held, the car at the top of a ramp, far from the coil; read after four time constants.",
+            "reads": "Switched onto a voltage, the current in a coil rises only slowly, with the time constant τ = L/R.",
+            "why": "Checks the page's circuit: 94 mA after 5 ms, 96 mA in the end."
+          },
+          "wheeler": {
+            "title": "The coil's inductance",
+            "setting": "1600 turns, 60 mm mean diameter, 50 mm long.",
+            "reads": "Wheeler's formula of 1928, in inches and microhenries, good to 1 %.",
+            "why": "Checks the inductance: the page's 118.1 mH is the SI form of the same formula, Wheeler as printed gives 117.8 mH. The 0.28 % lie within his own per cent, as his 9 and 10 are rounded."
+          },
+          "flux_centre": {
+            "title": "The magnet's flux through the coil",
+            "setting": "The magnet, Ø 20 × 10 mm and 1.3 T, in the middle of the coil.",
+            "reads": "Each turn holds a share of the small magnet's flux; summed turn by turn over all 1600.",
+            "why": "Checks the curve Ψ(x) both the voltage and the force come from: the sum over the turns meets the page's closed form to 10⁻⁷.",
+            "step": "The first source gives a loop's field on its axis, the second that mutual inductance is the same both ways: the magnet's flux through the loop is its moment times that field per ampere. The third writes the same for a coil."
+          },
+          "charge": {
+            "title": "The charge, the same at any speed",
+            "setting": "No buttons, no rolling resistance, let go from halfway up a ramp; counted to the coil's middle.",
+            "reads": "Through the meter flows the change of flux over the resistance, however fast the car goes.",
+            "why": "Checks Faraday's law on the time loop: 888 µC. The 0.1 % off: the coil still holds L·i/R back at the middle, and the page draws 200 times a second.",
+            "step": "The source gives a search coil's charge without inductance. With it the same holds once the current is zero at start and end; at the middle it nearly is."
+          },
+          "period": {
+            "title": "Without the coil: a swing on arcs",
+            "setting": "Coil open, no rolling resistance, let go from halfway up a ramp; the time there and back.",
+            "reads": "On each arc the car swings half a period like a pendulum of length R; between them it crosses the flat twice at the speed of its drop.",
+            "why": "Checks the track and the time loop: 2.71554 s to five places.",
+            "step": "The first source gives the motion on a circular arc, with β = 0 for a body that slides rather than rolls; the second its period at any amplitude."
+          },
+          "brake": {
+            "title": "The coil's brake",
+            "setting": "A car a hundred times heavier, 15 kg, so it hardly slows; coil closed, no rolling resistance, let go from halfway up a ramp. Measured to its first turn on the right.",
+            "reads": "The induced voltage k·v drives a current that brakes with k²v²/R; over one pass (1/R)·∫k²v dx, with the speed v from the drop alone.",
+            "why": "Checks Lenz's brake, which stops the coasting car sooner: 1.10 mJ on the way through the coil, measured as the height the heavy car falls short on the other side.",
+            "step": "The sources give a magnet's drag in a coil and a moving conductor's power; summed along the way, with the speed from the energy, they give one pass's loss."
+          },
+          "energy_account": {
+            "title": "The energy account closes",
+            "setting": "Ten seconds pressing by the rule: plus coming in, minus going out.",
+            "reads": "What the battery gives becomes heat in the wire, rolling loss, sparks on letting go, the knock at the end stop, the car's motion and height, and energy in the coil's field.",
+            "why": "Checks everything together: 953 mJ from the battery, found again to 4 · 10⁻⁷.",
+            "step": "The sources give the energy in a coil's field and the current in the circuit; the account only adds the items up."
+          }
+        }
+      },
+      "symbols": {
+        "R": "the coil's resistance",
+        "a_in": "the coil's radius, in inches",
+        "b_in": "the coil's length, in inches",
+        "n": "turns",
+        "Psi": "flux through all the turns",
+        "dipole": "the magnet's magnetic moment",
+        "a": "a turn's mean radius",
+        "z": "a turn's distance from the magnet along the axis",
+        "Br": "the magnet's remanence",
+        "V": "the magnet's volume",
+        "Q": "charge through the meter",
+        "R_arc": "the ramps' arc radius",
+        "l": "length of the flat",
+        "v0": "speed on the flat",
+        "dE": "energy lost in one pass",
+        "coupling": "coupling dΨ/dx: volts per m/s, newtons per ampere",
+        "x": "the car's position",
+        "W": "losses: rolling, sparks, end stop",
+        "Emech": "the car's energy of motion and height",
+        "h0": "the height the car is let go from",
+        "hx": "the track's height at x"
+      }
+    }
+  }
+}

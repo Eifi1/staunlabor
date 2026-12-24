@@ -1,0 +1,101 @@
+{
+  "experiments": {
+    "arch": {
+      "at": {
+        "stones": "Aus losen Steinen, ohne Mörtel, wird ein Bogen gebaut. Steht der letzte Stein in der Mitte, trägt sich der Bogen selbst und dazu noch eine Last.",
+        "chain": "Daneben hängt eine Kette zwischen zwei Haken. Auf den Kopf gestellt, ist ihre Form die beste Form für einen Bogen."
+      },
+      "view": "Der Bogen von vorn: die Steine, die Stützlinie, die Fugen, an denen er sich zuerst öffnen würde, und die Last",
+      "play": {
+        "title": "Einen Bogen bauen",
+        "hint": "Machen Sie den Halbkreis dünner, bis er bricht, und wechseln Sie dann zum Kettenbogen. Stellen Sie eine Last darauf und schieben Sie sie hin und her.",
+        "shape": "Form",
+        "shapes": {
+          "semicircle": "Halbkreis",
+          "pointed": "Spitzbogen",
+          "catenary": "Kettenbogen"
+        },
+        "thickness": "Dicke der Steine",
+        "thickness_hint": "Von der Innen- zur Aussenseite des Bogens; die Spannweite beträgt 2 m.",
+        "stones": "Anzahl Steine",
+        "load": "Last",
+        "load_hint": "Gemessen am Gewicht des Bogens selbst.",
+        "at": "Lage der Last",
+        "at_hint": "Von der Mitte aus: −100 % am linken, 100 % am rechten Fuss.",
+        "chain": "Kette zeigen",
+        "chain_hint": "Die hängende Kette, auf den Kopf gestellt, durch die beiden Füsse und so hoch wie der Bogen.",
+        "safety": "Sicherheit",
+        "thrust": "Schub am Fuss",
+        "weight": "Gewicht des Bogens",
+        "stands": "Der Bogen steht: Die Stützlinie bleibt überall im Stein.",
+        "falls": "Der Bogen bricht: Keine Stützlinie bleibt überall im Stein. An den roten Fugen öffnet er sich."
+      },
+      "model": {
+        "intro": "Ein Stein drückt nur, er zieht nicht. Ein Bogen aus losen Steinen steht darum, solange jede Fuge zusammengedrückt wird und die Linie, entlang der der Druck läuft – die Stützlinie –, jede Fuge innerhalb des Steins kreuzt.",
+        "chain": "Die hängende Kette, auf den Kopf gestellt: Sie wird nur entlang ihrer selbst gezogen. Ein Bogen dieser Form wird nur entlang seiner selbst gedrückt.",
+        "joint": "Wo die Stützlinie die Fuge j kreuzt: das Drehmoment aller Kräfte links der Fuge um ihre Mitte, geteilt durch die Kraft quer durch die Fuge. Beides hängt vom Schub am Fuss ab, und den sucht die Seite so, dass die Linie möglichst in der Mitte bleibt.",
+        "stands": "Der Bogen steht, wenn eine Linie jede Fuge innerhalb des Steins kreuzt. Das kleinste λ, für das es eine solche Linie gibt, sagt, wie knapp: 1/λ ist die Sicherheit."
+      },
+      "symbols": {
+        "x": "der Abstand von der Mitte",
+        "h": "die Höhe des Bogens über seinen Füssen",
+        "a": "der Parameter der Kettenlinie",
+        "e": "wie weit die Stützlinie die Fuge neben ihrer Mitte kreuzt",
+        "m": "das Drehmoment aller Kräfte links der Fuge um ihre Mitte",
+        "n": "die Kraft quer durch die Fuge",
+        "t": "die Dicke der Steine",
+        "lambda": "wie weit die Linie höchstens von der Mitte abweicht, als Anteil der halben Dicke"
+      },
+      "sweet": {
+        "chain": "Die beste Form eines Bogens ist eine hängende Kette, umgedreht – so hat Robert Hooke es 1675 notiert, und Antoni Gaudí hat mit hängenden Ketten entworfen. Im Kettenbogen bleibt die Stützlinie unter dem eigenen Gewicht in der Mitte der Steine: bei sechzehn Steinen ab 3 cm Dicke um weniger als ein Hundertstel der halben Dicke daneben.",
+        "semicircle": "Der Halbkreis hat diese Form nicht. Er steht nur, wenn seine Steine mindestens 10.75 % so dick sind wie sein Radius – 10.7 % bei sechzehn Steinen. Mit 10 cm auf einen Meter bricht er; ein Spitzbogen gleicher Spannweite und Dicke steht.",
+        "load": "Eine Last verschiebt die Stützlinie. Steht sie am Viertelpunkt, bricht der Halbkreis mit 25 cm Dicke schon bei 80 % seines eigenen Gewichts, der Kettenbogen gleicher Höhe erst bei 141 %."
+      },
+      "computed": {
+        "system": "Der Bogen wird in gleich lange Steine geschnitten, die Fugen quer zur Mittellinie; jeder Stein wiegt so viel wie sein Viereck und drückt in dessen Schwerpunkt. Für jede Fuge hängen Druck und Drehmoment linear vom Schub, vom Auflager und von dessen Drehmoment ab; die Seite schneidet aus allen möglichen Werten jene heraus, die jede Fuge im Stein kreuzen, und sucht durch Halbieren das kleinste λ. Der Test findet für den Halbkreis die kleinste Dicke von 10.75 % des Radius, die Milankovitch 1907 berechnet hat.",
+        "left_out": "Weggelassen: das Rutschen der Steine (die Reibung hält), ihr Zerdrücken (sie sind fest genug), das Nachgeben der Widerlager. Die Seite zeigt, wo ein Bogen aufbricht, nicht, wie er fällt."
+      }
+    },
+    "checks": {
+      "cases": {
+        "arch": {
+          "milankovitch": {
+            "title": "Der dünnste Halbkreis, der steht",
+            "setting": "Halbkreis über 2 m, 40 Steine, ohne Last; die Dicke verringert, bis keine Stützlinie mehr in alle Steine passt.",
+            "reads": "Ein Halbkreisbogen aus Steinen ohne Mörtel steht nur, wenn er mindestens 0.1075 seines Radius dick ist: So hat es Milankovitch ausgerechnet, und Makris und Alexakis haben es bestätigt.",
+            "why": "Prüft, ob die Seite die Stützlinie in die Steine legt, wo es eben noch geht: Mit 40 Steinen steht der Bogen ab 0.10743 des Radius. Das sind 6 · 10⁻⁴ weniger als Milankovitchs Wert, der für Fugen an jeder Stelle gilt und auf vier Stellen gerundet ist."
+          },
+          "chain_push": {
+            "title": "Die umgedrehte Kette drückt, wie sie zieht",
+            "setting": "Kettenlinie über 2 m, 1 m hoch, nur 2 cm dick und aus 40 Steinen, ohne Last; die Kette eingeblendet.",
+            "reads": "Umgedreht wird der Zug der Kette zum Druck des Bogens. Waagrecht zieht die Kette überall gleich, mit T₀ = w·a; senkrecht trägt jeder Fuss das Gewicht der halben Kette, w·a·sinh(c/a). Der Schub am Fuss ist darum 1/(2·sinh(c/a)) des Gewichts.",
+            "why": "Prüft die Zahl «Schub am Fuss» der Seite: 20.68 % des Gewichts. 40 gerade Steine von 2 cm sind keine Kette; ihre Linie liegt 1.3 · 10⁻⁴ daneben.",
+            "step": "Die erste Quelle ist Hookes Satz: Wie die Kette hängt, steht der Bogen umgedreht. Die zweite gibt die Kette: waagrecht T₀ = w·a, senkrecht w·s mit s = a·sinh(x/a) bis zum Scheitel. Am Fuss, bei x = c, stehen also w·a und w·a·sinh(c/a); a folgt aus der Höhe, a·(cosh(c/a) − 1) = h."
+          },
+          "weight": {
+            "title": "Das Gewicht der Steine",
+            "setting": "Der Halbkreis der Seite: 2 m Spannweite, 25 cm dick, 16 Steine, 30 cm tief, 2400 kg/m³.",
+            "reads": "Jeder Stein ist entlang zweier Radien geschnitten, π/16 auseinander: das Dreieck bis zum äusseren Rand weniger das Dreieck bis zum inneren, ½(R₊² − R₋²)·sin(π/16).",
+            "why": "Prüft die Steine, aus denen die Seite Gewichte und Schwerpunkte nimmt: 561.86 kg, die Zahl «Gewicht des Bogens» der Seite.",
+            "step": "Die Quelle gibt die Fläche eines Dreiecks aus zwei Seiten und dem Winkel dazwischen. Ein Stein ist das Dreieck vom Mittelpunkt bis zum äusseren Rand, R₊ = R + t/2, weniger das bis zum inneren, R₋ = R − t/2; das mal Tiefe und Dichte."
+          }
+        }
+      },
+      "symbols": {
+        "arch_radius": "Radius der Mittellinie des Bogens",
+        "push": "Schub am Fuss, waagrecht",
+        "arch_weight": "Gewicht des ganzen Bogens",
+        "w_length": "Gewicht der Kette pro Meter",
+        "a_chain": "Parameter der Kettenlinie",
+        "half_span": "halbe Spannweite",
+        "rise": "Höhe des Bogens über seinen Füssen",
+        "stones": "Anzahl Steine",
+        "R_pm": "Radius des äusseren und des inneren Rands",
+        "arch_T0": "Zug der Kette im Scheitel, waagrecht",
+        "arch_density": "Dichte des Steins",
+        "arch_depth": "Tiefe des Bogens, quer zur Ansicht",
+        "arch_thickness": "Dicke der Steine"
+      }
+    }
+  }
+}

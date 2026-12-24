@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "damper": {
+      "at": {
+        "tower": "Una torre alta non sta ferma. Se il vento la spinge al ritmo giusto, il suo dondolio cresce, come un’altalena spinta sempre nello stesso momento. La torre lo sopporta; a chi sta in alto può venire la nausea.",
+        "ball": "Per questo nel Taipei 101, una torre di 508 m a Taiwan, una sfera d’acciaio di 660 tonnellate e 5,5 m di diametro pende da funi al 92° piano. Dei pistoni la collegano all’edificio. I visitatori possono guardarla.",
+        "you": "Qui è Lei ad appendere la sfera e a vedere il dondolio calmarsi. Poi la scordi: con funi più lunghe o più corte, con pistoni troppo deboli o troppo forti, con un altro vento."
+      },
+      "view_scene": "La sala sotto la cima della torre che dondola al vento, con la sfera appesa alle funi; accanto, l’intera torre in piccolo",
+      "view_trace": "Il dondolio della torre e la posizione della sfera nell’ultimo minuto",
+      "view_response": "Quanto dondola la torre a ogni ritmo del vento, con e senza sfera",
+      "view_lag": "Durante un dondolio: quanto è veloce la torre e dove si trova la sfera, in senso opposto",
+      "view_points": "Tre curve, con pistoni deboli, giusti e forti, che passano per gli stessi due punti",
+      "scene": {
+        "wind": "Vento",
+        "beyond": "più lontano di quanto disegnato"
+      },
+      "chart": {
+        "tower": "Torre",
+        "ball": "Sfera",
+        "now": "adesso",
+        "ago": "{{s}} s fa",
+        "axis": "Il vento spinge una volta avanti e indietro in … s",
+        "without": "senza sfera (tratteggiata)",
+        "with": "con la sfera",
+        "speed": "Torre: velocità e verso",
+        "place": "Sfera: dove si trova",
+        "one_sway": "un dondolio",
+        "weak": "pistoni troppo deboli",
+        "right": "pistoni giusti",
+        "strong": "pistoni troppo forti",
+        "trace_caption": "L’ultimo minuto, visto da terra: quanto la torre e la sfera si spostano a destra (in alto) e a sinistra (in basso).",
+        "response_caption": "Quanto dondola alla fine la torre da ciascun lato, a seconda del ritmo del vento. Il punto è il vento che ha impostato. Ciò che supera l’immagine è tagliato in alto."
+      },
+      "play": {
+        "title": "Calmare la torre",
+        "hint": "Appenda la sfera e aspetti un minuto del tempo della torre. Poi allunghi o accorci le funi, oppure porti i pistoni allo 0 % e cerchi il vento peggiore.",
+        "hang": "Appendere la sfera",
+        "take_out": "Togliere la sfera",
+        "tune": "Taratura migliore",
+        "in_beat": "Vento al ritmo della torre",
+        "worst_wind": "Vento peggiore",
+        "caption": "Di lato in centimetri secondo la scala in basso, circa sei volte più grande che in altezza. La linea tratteggiata è ferma rispetto al suolo; la freccia è la spinta del vento.",
+        "rope": "Lunghezza delle funi",
+        "rope_hint": "Da sola stabilisce il ritmo della sfera. Con 11,26 m la sfera di 660 t oscilla quasi al ritmo della torre.",
+        "pistons": "Freno dei pistoni",
+        "pistons_hint": "In percentuale del freno con cui la sfera smetterebbe appena di oscillare. A 660 t si adatta circa il 6 %.",
+        "mass": "Massa della sfera",
+        "mass_hint": "Il segno, 660 t, è la sfera del Taipei 101. Nel modello oscilla in una torre di cui si muovono 66 000 t.",
+        "wind": "Ritmo del vento",
+        "wind_hint": "In questo tempo il vento spinge una volta avanti e indietro. Il segno, 6,67 s, è il ritmo della torre.",
+        "own": "Smorzamento proprio della torre",
+        "own_hint": "Anche senza sfera la torre assorbe un po’ del suo slancio, per attrito nella struttura. Il segno, 1 %, è una nostra ipotesi.",
+        "worst": "Vento peggiore: dondolio",
+        "worst_note": "a un ritmo di {{s}} s",
+        "ball": "Ritmo della sfera",
+        "swing": "Oscillazione della sfera nella torre",
+        "behind": "Sfera in ritardo sulla torre",
+        "behind_note": "parte di un dondolio",
+        "taken": "Assorbito dai pistoni",
+        "gusts": "Con le raffiche, senza sfera = 100 %",
+        "endless": "cresce senza fine",
+        "status": {
+          "bare": "Senza la sfera, con questo vento la torre finisce per dondolare di {{bare}} cm da ciascun lato.",
+          "less": "Con la sfera la torre finisce per dondolare di {{house}} cm da ciascun lato invece di {{bare}} cm.",
+          "no_help": "Con questo vento la sfera non aiuta: la torre finisce per dondolare di {{house}} cm da ciascun lato, senza di essa di {{bare}} cm.",
+          "saved": "Con la sfera la torre finisce per dondolare di {{house}} cm da ciascun lato. Senza, nel modello, il dondolio crescerebbe senza fine.",
+          "endless": "Niente frena: nel modello questo vento fa crescere senza fine il dondolio della torre."
+        }
+      },
+      "model": {
+        "intro": "Si calcola con due masse: la parte della torre che dondola e la sfera che oscilla al suo interno. La torre ha un ritmo proprio; il Taipei 101 dondola circa 0,15 volte al secondo, una volta in 6,7 s.",
+        "assumed": "Tre valori sono nostre ipotesi. Facciamo dondolare 66 000 t: la sfera è lo 0,24 % dell’intero edificio, che pesa quindi circa 275 000 t, e in un’asta uniforme che si flette in cima ne conta un quarto. Lo smorzamento proprio lo poniamo all’1 %. E il vento è così forte che la sua spinta inclinerebbe la torre di 1 cm se soffiasse costante.",
+        "tower": "La torre torna indietro come una molla, si frena un po’ da sola e riceve la spinta del vento. L’ultimo termine è la trazione della sfera attraverso funi e pistoni.",
+        "ball": "Nella torre che dondola la sfera resta indietro, come se qualcosa la tirasse di lato. Il suo ritmo dipende solo dalla lunghezza delle funi, non dalla massa, come per ogni pendolo che si sposta poco.",
+        "ball_numbers": "Funi di 11,26 m danno un ritmo di 6,7 s. È la lunghezza di un pendolo semplice; nel Taipei 101 dei blocchi spostabili sulle funi regolano il ritmo.",
+        "pull": "Alla fine tutto oscilla al ritmo del vento. Allora la sfera tira sempre la torre verso il punto in cui si trova lei stessa, e tanto più forte quanto più è lontana.",
+        "pull_numbers": "Con l’impostazione iniziale si arriva a 470 kN, il peso di circa 48 t. La sfera è un quarto di dondolio dietro la torre (92°). La torre dondola ancora di 9,8 cm invece di 50 cm, la sfera vi oscilla di 81 cm.",
+        "tuning_intro": "Il vento non coglie sempre con precisione il ritmo della torre. Si cerca la sfera con cui anche il ritmo peggiore faccia il minor danno. Le regole sono di Jacob Pieter Den Hartog e John Brock.",
+        "best": "La sfera deve oscillare un po’ più lentamente della torre, e più è pesante, più forte va frenata.",
+        "height": "Più o meno di tanto dondola allora la torre con il vento peggiore, se essa stessa non frena affatto. Una sfera di un centesimo lascia 14,2 cm dove altrimenti il dondolio crescerebbe senza fine.",
+        "best_numbers": "Con lo smorzamento proprio dell’1 % sono 11,6 cm con il vento peggiore, a un ritmo di 7,0 s. Una sfera cinque volte più pesante, tarata di nuovo, porta a 5,9 cm.",
+        "wrong": "Regolata male aiuta poco. Con funi di 20 m sono 41 cm con il vento peggiore. Con pistoni quasi rigidi (60 %) sono 35 cm. Senza pistoni la torre sta quasi ferma al proprio ritmo, con 2,0 cm, ma a 7,0 s dondola di 53 cm, più che senza sfera.",
+        "gusts": "Il vento vero arriva a raffiche e non ha un ritmo fisso. Se spinge con la stessa forza a ogni ritmo, in questo modello la torre con la sfera dondola in media il 44 % in meno. Per il Taipei 101 si indica fino al 40 %. Le due cose si accordano, ma non confermano il modello: il nostro numero dipende dallo smorzamento ipotizzato dell’1 %.",
+        "real": "I pistoni veri frenano con il quadrato della velocità, quindi quasi per nulla con tempo calmo. L’8 agosto 2015, nel tifone Soudelor, la sfera oscillò di 1 m, più che mai prima. In quella tempesta il ritmo della torre rallentò fino al 7 %, e una sfera con funi fisse allora non si adatta più del tutto.",
+        "elsewhere": "Il Millennium Bridge di Londra cominciò a oscillare di lato sotto la folla all’apertura, nel giugno 2000, e molti si misero senza volerlo a camminare al suo ritmo. Se questo abbia dato il via al dondolio o ne sia stato solo una conseguenza è controverso. Poi vi furono montati 37 smorzatori viscosi, soprattutto contro il dondolio laterale, e 52 masse oscillanti contro il moto verticale."
+      },
+      "symbols": {
+        "x": "dondolio della torre",
+        "r": "spostamento della sfera, visto dalla torre",
+        "omega1": "ritmo della torre (pulsazione)",
+        "omega2": "ritmo della sfera (pulsazione)",
+        "both": "ritmo della torre e della sfera (pulsazione)",
+        "zeta1": "smorzamento proprio della torre",
+        "zeta2": "smorzamento dei pistoni",
+        "s": "di quanto il vento inclinerebbe la torre se spingesse costante",
+        "phi": "a che punto è il vento nel suo andirivieni",
+        "mu": "massa della sfera divisa per la massa della torre che dondola",
+        "g": "accelerazione di gravità",
+        "L": "lunghezza delle funi",
+        "F": "trazione della sfera sulla torre",
+        "m": "massa della sfera",
+        "omega": "ritmo del vento (pulsazione)",
+        "place": "posizione della sfera, vista da terra",
+        "h": "altezza dei due punti comuni: di quanto dondola lì la torre",
+        "X": "dondolio della torre con il suo ritardo, un numero complesso",
+        "Omega": "ritmo del vento diviso per quello della torre",
+        "f": "ritmo della sfera diviso per quello della torre",
+        "P": "trazione di funi e pistoni",
+        "i": "unità immaginaria"
+      },
+      "computed": {
+        "system": "Due equazioni differenziali del secondo ordine, legate dalla sfera: un oscillatore a due masse mosso dal vento. Come quattro equazioni del primo ordine, più la fase del vento, la pagina le calcola con il metodo classico di Runge-Kutta a passi di 0,01 s al massimo.",
+        "steady": "Dopo un po’ resta solo l’oscillazione al ritmo del vento. Per questa non servono passi: con i numeri complessi le equazioni differenziali diventano due equazioni ordinarie, e questa è la loro soluzione.",
+        "solved": "Lo stato, le cifre e la curva vengono da questa formula. La pagina cerca il ritmo peggiore sulla curva, prima in modo grossolano, poi restringendo il campo. La cifra per le raffiche è l’area sotto il quadrato della curva, come formula chiusa.",
+        "left_out": "Sono tralasciati i dondolii più rapidi della torre e la sua torsione, le oscillazioni ampie della sfera, il vero freno dei pistoni, i paracolpi che trattengono la sfera in un terremoto e due smorzatori più piccoli nella guglia della torre."
+      },
+      "sweet": {
+        "trick": "La sfera pende da funi e si accorge in ritardo che la torre si muove. Se i due ritmi sono quasi uguali e anche il vento spinge a quel ritmo, è indietro di circa un quarto di dondolio. Quando la torre va a destra, la sfera è ancora a sinistra, e viceversa. Così tira sempre contro il suo moto: la frena senza essere fissata a terra.",
+        "heat": "L’energia non è sparita, è nella sfera. Lì i pistoni gliela tolgono e ne fanno calore: con l’impostazione iniziale l’80 % di tutto ciò che il vento immette. Il resto lo assorbe la torre stessa.",
+        "lag_caption": "Un dondolio con l’impostazione iniziale, ogni curva portata alla propria altezza. Mentre la torre va a destra, la sfera pende a sinistra.",
+        "points": "E quanto forti devono essere i pistoni? In una torre senza smorzamento proprio tutte le curve passano per gli stessi due punti, per quanto si freni. Il picco più alto non scende quindi mai sotto quei punti. Con le funi giuste i due sono alla stessa altezza; con i pistoni giusti la curva lì è quasi piana.",
+        "points_caption": "Quanto dondola una torre senza smorzamento proprio, con 660 t alle funi dell’impostazione iniziale. Freno troppo debole: due picchi alti. Troppo forte: sfera e torre oscillano come un pezzo solo. I picchi delle curve sottili sono tagliati in alto."
+      }
+    },
+    "checks": {
+      "cases": {
+        "damper": {
+          "bare": {
+            "title": "Senza la sfera: 50 cm",
+            "setting": "Nessuna sfera, smorzamento proprio 1 %, il vento al ritmo della torre.",
+            "reads": "Spinta al proprio ritmo, una cosa oscilla 1/(2ζ) volte tanto quanto la stessa spinta la sposterebbe da ferma.",
+            "why": "Verifica quanto il vento fa dondolare la torre nuda. A mano: 1 cm/(2 · 0,01) = 50 cm."
+          },
+          "ropes": {
+            "title": "Le funi migliori: 11,26 m",
+            "setting": "660 t in una torre di cui dondolano 66 000 t, 0,15 volte al secondo.",
+            "reads": "La sfera deve oscillare 1/(1 + µ) volte la velocità della torre; la formula del pendolo ne fa una lunghezza.",
+            "why": "Verifica la lunghezza impostata da «Taratura migliore». A mano: 0,990 volte il ritmo della torre, cioè 11,262 m."
+          },
+          "pistons": {
+            "title": "I pistoni migliori: 13,4 %",
+            "setting": "Una sfera di un ventesimo della massa che dondola, 3300 t, alle sue funi migliori.",
+            "reads": "La regola semplice per lo smorzamento dei pistoni. La fonte calcola con la formula esatta, più lunga.",
+            "why": "Verifica lo smorzamento impostato da «Taratura migliore» sull’esempio numerico di un articolo: lì 0,134. La regola semplice di questa pagina dà 0,1336."
+          },
+          "points": {
+            "title": "Per questo punto passano tutte le curve: 14,2 cm",
+            "setting": "Nessuno smorzamento proprio, 660 t alle funi migliori, pistoni al 30 %, il vento a 6,48 s.",
+            "reads": "A due ritmi del vento i pistoni non contano. Con le funi migliori la torre dondola ugualmente a entrambi.",
+            "why": "Verifica il cuore della taratura. A mano: 1 cm · √(1 + 200) = 14,177 cm. Muova i pistoni: la cifra resta.",
+            "step": "La fonte dà la curva come frazione. Senza pistoni e con pistoni rigidi deve avere lì lo stesso valore assoluto; con β = 1/(1 + µ) si ha Ω² = β·(1 ± √(µ/(2 + µ))) e da qui l’altezza √(1 + 2/µ)."
+          },
+          "still": {
+            "title": "La torre sta ferma, la sfera oscilla di 100 cm",
+            "setting": "Nessuno smorzamento, nessun pistone, la sfera esattamente al ritmo del vento.",
+            "reads": "Se la sfera oscilla senza freno al ritmo del vento, la torre resta ferma: la sua trazione annulla in ogni istante la spinta del vento.",
+            "why": "Verifica l’assorbitore puro proposto da Hermann Frahm nel 1909. A mano: 1 cm/0,01 = 100 cm.",
+            "step": "Se la torre sta ferma, la trazione della sfera, m·ω²·A, deve essere uguale alla spinta del vento, M·ω²·s. Quindi A = s/µ."
+          },
+          "new_beat": {
+            "title": "Senza pistoni 7,04 s diventa il ritmo peggiore",
+            "setting": "660 t alle funi migliori, pistoni allo 0 %, smorzamento proprio 1 %.",
+            "reads": "Torre e sfera insieme hanno due ritmi nuovi, uno più lento e uno più rapido. Lì il denominatore della curva si annulla.",
+            "why": "Verifica che una sfera non frenata sposta soltanto il dondolio. A mano: Ω = 0,94653, quindi 6,667 s/0,94653 = 7,0433 s."
+          }
+        }
+      },
+      "symbols": {
+        "damper_A": "dondolio al proprio ritmo",
+        "damper_s": "spostamento con la stessa spinta, se costante",
+        "damper_zeta1": "smorzamento proprio della torre",
+        "damper_L": "lunghezza delle funi",
+        "damper_g": "accelerazione di gravità",
+        "damper_f1": "dondolii della torre al secondo",
+        "damper_beta": "ritmo della sfera diviso per quello della torre",
+        "damper_mu": "massa della sfera divisa per la massa che dondola",
+        "damper_zeta2": "smorzamento dei pistoni",
+        "damper_h": "dondolio nei punti comuni",
+        "damper_r": "spostamento della sfera",
+        "damper_Omega": "ritmo del vento diviso per quello della torre",
+        "damper_T": "tempo di un’andata e ritorno"
+      }
+    }
+  }
+}

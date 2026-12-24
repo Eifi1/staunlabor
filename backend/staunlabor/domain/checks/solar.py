@@ -18,7 +18,7 @@ silicon's 1.1 eV, which the page takes. No datasheet of a small cell was read:
 the cell is PVEducation's commercial cell per square centimetre, ten of them.
 
 There is no time loop: the page draws the browser port (``simulate/solar.ts``),
-held to this engine by ``engine-cases.json``; what is measured here is the
+held to this engine by ``simulate/cases``; what is measured here is the
 engine's :func:`figures`, the numbers the page shows. The expected values are
 the sources' formulas worked by hand, the cell's equation solved by halving,
 never the engine's Lambert ``W``.

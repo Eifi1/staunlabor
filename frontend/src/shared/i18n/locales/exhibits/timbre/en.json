@@ -1,0 +1,147 @@
+{
+  "experiments": {
+    "timbre": {
+      "at": {
+        "note": "When a flute and a violin play the same note, the air swings equally often in a second for both. Yet you hear at once which is playing.",
+        "slide": "Start with a single pure tone and slide in its overtones, tones of twice, three times, four times the frequency. Then take the fundamental away."
+      },
+      "view_mix": "Above, a wave over twelve milliseconds with its partials; below, ten bars: how strong each partial is",
+      "view_trick": "Three waves of different shapes made of the same ten partials",
+      "play": {
+        "title": "Mix a sound",
+        "hint": "Drag the bars or choose a mix. With the sound on you hear what changes and what does not.",
+        "add": "Add the partials",
+        "add_all": "Show them all",
+        "recipe": "Mix",
+        "recipe_own": "Mix: your own",
+        "recipe_triangle": "Triangle",
+        "recipe_square": "Square",
+        "recipe_sawtooth": "Sawtooth",
+        "first": "Fundamental",
+        "first_with": "with",
+        "first_without": "without",
+        "phase": "The partials start",
+        "phase_start": "all at zero",
+        "phase_crest": "all on their crests",
+        "phase_alternate": "in turn",
+        "highest": "Partials up to number",
+        "picked": "Choose a partial",
+        "level": "Strength of partial {{n}}",
+        "level_hint": "1 is as strong as the fundamental in the three mixes. The bar in the picture can be dragged as well.",
+        "pitch": "Frequency of the fundamental",
+        "partial_axis": "Partial: multiple of the fundamental",
+        "sound_hint": "A steady tone of exactly these partials, with the same mean strength for every mix.",
+        "caption": "Bold: the sum. Pale: the single partials. Dashed: the shape the mix tends to. The gauge on top shows one repetition. “In turn” means the even partials on their crests and the odd ones at zero; without even ones it changes nothing.",
+        "repeats": "Repetitions",
+        "top": "Highest partial",
+        "share": "Power in the fundamental",
+        "rms": "Mean strength",
+        "peak": "Furthest swing",
+        "status": {
+          "silent": "Silence: no partial sounds.",
+          "single": "A single partial: a pure tone of {{hz}} Hz.",
+          "tone": "{{parts}} partials, one note: the wave repeats {{hz}} times a second, as the fundamental alone does.",
+          "missing": "The fundamental is missing, and the wave still repeats {{hz}} times a second.",
+          "higher": "These partials have a larger common measure: the wave repeats {{hz}} times a second instead of {{f}} times."
+        }
+      },
+      "trick": {
+        "peak": "swing {{n}}",
+        "caption": "Ten partials of the “sawtooth” mix, equally strong in all three, only shifted against each other. Two repetitions."
+      },
+      "sweet": {
+        "note": "The note tells how often the wave repeats. The sound tells what it is mixed from. Flute and violin repeat equally often, but the flute puts most of it into its first few partials, and the violin has a long row of them.",
+        "phase": "So it seems natural that the ear hears the shape of the wave. Hardly: shift the partials against each other and quite different shapes appear. The furthest swing is 1.71, 2.93 or 1.50. The mean strength stays 0.88.",
+        "ear": "Hermann von Helmholtz mixed tones from tuning forks and heard no difference between such shifts. Later experiments found one, but a small one, somewhat larger for low tones. Switch the sound on and compare for yourself.",
+        "end": "A real instrument is recognised by more than its mix: by how the tone begins and dies away, by breath or bow. That is why nothing here sounds quite like a flute or a violin."
+      },
+      "model": {
+        "intro": "A steady tone can be put together from pure tones, its partials. The first is the fundamental, the others are called overtones. Their frequencies are whole multiples of the first.",
+        "sum": "The sound pressure is the sum of the partials. Each has a strength and a phase: the point of its swing at which it starts.",
+        "period": "After one swing of the fundamental every partial has completed a whole number of swings, and everything starts again. That is why every mix repeats equally often.",
+        "missing": "This holds even when the fundamental is missing: 440, 660 and 880 Hz together repeat 220 times a second. Mostly one still hears the note of 220 Hz. With few partials people differ; some hear the single overtones instead.",
+        "mixes": "The three mixes in order: triangle, square, sawtooth. With ever more partials and the right phases the sum approaches these shapes.",
+        "instruments": "No instrument sounds exactly like this, but each leans one way. The flute comes close to the pure tone. The low notes of the clarinet have strong odd and weak even partials, like the square; that sounds hollow. The violin bow moves the string much like a sawtooth, with even and odd partials.",
+        "links": "Where the mix comes from is shown by",
+        "power": "The mean strength of the wave, its root mean square. The phases do not appear in it: shifting changes the shape, not the strength.",
+        "share": "With ten partials the fundamental holds 98.6 % of the power in the triangle, 84.5 % in the square and 64.5 % in the sawtooth. That makes the triangle almost a pure tone already.",
+        "gibbs": "Beside every jump the sum shoots past the square: by 9.1 % of the jump with ten partials, still by 8.95 % with any number of them. More partials make the spike narrower, not lower."
+      },
+      "computed": {
+        "wave": "The wave is the sum of at most ten sine curves, worked out anew at every point drawn. The furthest swing is the largest value at 2000 points of one swing of the fundamental.",
+        "repeats": "How often the wave repeats is decided by the greatest common divisor of the numbers that sound. For 2, 3 and 4 it is 1, for 2, 4 and 6 it is 2.",
+        "sound": "The sound is made in the browser from the same numbers, phases included. It is always brought to the same mean strength. That is not quite equally loud to the ear, which hears middle frequencies better than low ones.",
+        "left_out": "Left out are the beginning and the dying away, breath and bow noise, the wavering of the pitch, and partials that are not whole multiples, as on a stiff piano string."
+      },
+      "symbols": {
+        "p": "sound pressure, relative to the full first partial",
+        "t": "time",
+        "n": "number of the partial",
+        "a": "strength of partial n",
+        "f": "frequency of the fundamental",
+        "phi": "phase of partial n",
+        "rms": "mean strength (root mean square)",
+        "delta": "overshoot as a share of the jump",
+        "x": "angle that is integrated over",
+        "frep": "repetitions of the wave",
+        "gcd": "greatest common divisor"
+      }
+    },
+    "checks": {
+      "cases": {
+        "timbre": {
+          "orchestra": {
+            "title": "The orchestra's tuning note: 1760 Hz",
+            "setting": "Fundamental 440 Hz, partials 1 to 4.",
+            "reads": "The fourth partial swings four times as fast as the fundamental.",
+            "why": "Checks that the partials are whole multiples."
+          },
+          "missing": {
+            "title": "Without the fundamental: 100 Hz",
+            "setting": "Fundamental 100 Hz, but only partials 2 to 5.",
+            "reads": "200, 300, 400 and 500 Hz have the greatest common divisor 100.",
+            "why": "Checks that the wave keeps its note when the fundamental is missing."
+          },
+          "overshoot": {
+            "title": "Past the mark: 8.95 %",
+            "setting": "Square, ten partials, all starting at zero.",
+            "reads": "The overshoot beside the jump for any number of partials.",
+            "why": "Checks the spike of the sum; with only ten partials it still lies a little higher, at 9.12 %."
+          },
+          "triangle": {
+            "title": "Almost a pure tone: 98.55 %",
+            "setting": "Triangle, ten partials.",
+            "reads": "The fundamental's share of the power, for infinitely many partials.",
+            "why": "Checks the strengths of the triangle's mix.",
+            "step": "The source gives the strengths, 1/n² for odd n. The power goes with the square, so with 1/n⁴, and 1 + 1/3⁴ + 1/5⁴ + … is π⁴/96. With ten partials it is 98.57 %."
+          },
+          "crests": {
+            "title": "Ten crests at once: 2.93",
+            "setting": "Sawtooth, ten partials, all starting on their crests.",
+            "reads": "At time zero every partial stands at its highest point.",
+            "why": "Checks that the phases change the swing.",
+            "step": "The sawtooth has all partials with the strength 1/n. When all are on their crests the strengths simply add up: 1 + 1/2 + 1/3 + … + 1/10 = 2.929."
+          },
+          "same_power": {
+            "title": "Shifted and equally strong: 0.88",
+            "setting": "Sawtooth, ten partials, starting in turn.",
+            "reads": "The square root of half the sum of the squares of all strengths.",
+            "why": "Checks that the phases change nothing about the mean strength.",
+            "step": "The mean square of a sine curve is half its strength squared, and the partials count one by one: 1 + 1/4 + … + 1/100 = 1.5498, halved 0.7749, and the square root of that 0.8803."
+          }
+        }
+      },
+      "symbols": {
+        "timbre_f4": "fourth partial",
+        "timbre_f": "frequency of the fundamental",
+        "timbre_frep": "repetitions of the wave",
+        "timbre_gcd": "greatest common divisor",
+        "timbre_delta": "overshoot as a share of the jump",
+        "timbre_x": "angle that is integrated over",
+        "timbre_s": "the fundamental's share of the power",
+        "timbre_peak": "furthest swing",
+        "timbre_rms": "mean strength (root mean square)"
+      }
+    }
+  }
+}

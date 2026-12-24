@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "antibody": {
+      "at": {
+        "antibody": "Los anticuerpos son proteínas de la sangre que se pegan a un punto determinado de un germen. Para que uno se pegue, su punta tiene que corresponder a ese punto, como una llave a una cerradura.",
+        "cells": "Los fabrican las células B, un tipo de glóbulos blancos. Cada célula B solo puede fabricar una única clase de anticuerpo y lo lleva en su superficie. Miles de millones de estas células circulan por su sangre. ¿De dónde sacan la llave para un germen que ayer ni siquiera existía?",
+        "page": "Aquí, a la izquierda, hay un germen con una cerradura al azar. Célula tras célula prueba en ella su llave."
+      },
+      "view_scene": "A la izquierda, un germen con salientes de distinta longitud; contra él, la llave de una célula con muescas de distinta profundidad; a la derecha, la descendencia de la célula cuya llave encaja; abajo, los fragmentos de gen de la célula",
+      "view_growth": "Cuántas células que encajan hay al cabo de cuántos días, en el primer encuentro con el germen y en el segundo",
+      "view_chance": "Qué probabilidad hay de que encaje al menos una de tantas células, para llaves de cuatro, cinco y seis muescas",
+      "scene": {
+        "germ": "Germen",
+        "cell": "Célula {{number}}",
+        "copies": "Células: {{copies}}",
+        "heavy": "Fragmentos de gen, cadena pesada",
+        "light": "cadena ligera"
+      },
+      "growth": {
+        "axis": "Células con la llave que encaja",
+        "first": "primer encuentro",
+        "second": "segundo encuentro",
+        "days": "días",
+        "caption": "Cada paso hacia arriba significa diez veces más, por eso duplicarse es aquí una recta. Arriba ya hay bastantes. Si en el segundo encuentro esperan más células que encajan, la recta empieza más arriba."
+      },
+      "chance": {
+        "axis": "Encaja al menos una llave, en %",
+        "cells": "tantas células",
+        "caption": "Calculado en este modelo, para 4, 5 y 6 muescas. Con cada muesca más hacen falta diez veces más células, y entonces también encaja una casi con seguridad."
+      },
+      "play": {
+        "title": "Busque la llave que encaja",
+        "hint": "Pruebe primero células sueltas y luego deje correr la búsqueda. Cuando una llave encaja, su célula se divide.",
+        "caption": "Durante la búsqueda, la imagen muestra solo dos células por segundo; se prueban todas. Un punto lleno en la llave significa que esa muesca es tan profunda como largo es el saliente. A la derecha se dibujan como mucho 400 células.",
+        "one": "Probar una célula",
+        "many": "Probar cien mil células",
+        "another": "Otro germen",
+        "days": "Días desde el acierto",
+        "days_hint": "Se puede mover en cuanto una llave encaja. El tiempo corre a un día por segundo.",
+        "cuts": "Muescas de la llave",
+        "cuts_hint": "Cada muesca tiene una de diez profundidades. Con cinco muescas encaja una de cada cien mil llaves, casi tan raro como que un anticuerpo cualquiera corresponda a un punto cualquiera.",
+        "division": "De una división a la siguiente",
+        "division_hint": "Las marcas: de 4 a 8 horas en células B que se dividen deprisa.",
+        "needed": "Células suficientes",
+        "needed_hint": "Cuántas células que encajan hacen falta. Es una suposición de esta página, no un número medido.",
+        "memory": "Cuántas veces más células la segunda vez",
+        "memory_hint": "Cuántas células que encajan quedaron del primer encuentro y esperan. También es una suposición.",
+        "tiles": {
+          "keys": "Llaves distintas",
+          "fits": "Encajan hasta ahora",
+          "share": "Probabilidad de al menos un acierto",
+          "half": "Células para una probabilidad del 50 %",
+          "sure": "Células para una probabilidad del 99 %",
+          "blood": "Encajan entre 2000 millones",
+          "first": "Suficientes en el primer encuentro tras",
+          "second": "Suficientes en el segundo encuentro tras",
+          "saved": "Ganado"
+        },
+        "status": {
+          "none": "El germen está aquí. Hay {{keys}} llaves distintas y una encaja.",
+          "search": "Células probadas: {{cells}}. Todavía no encaja ninguna llave. En el {{share}} % de los casos ya habría encajado una.",
+          "growing": "La llave de la célula {{first}} encaja. Se divide. Células tras {{days}} días: {{copies}}.",
+          "enough": "La célula {{first}} encajó y tras {{days}} días hay {{needed}} células: suficientes. En el segundo encuentro se tarda {{second}} días."
+        }
+      },
+      "model": {
+        "intro": "Tres pasos: el azar fabrica llaves antes de que haya un germen. El germen elige la que encaja. La célula elegida se multiplica.",
+        "pieces_intro": "En el genoma no hay sitio para heredar un gen propio para cada llave. En su lugar, el ser humano tiene fragmentos de gen en siete cajas, y cada célula B saca uno de cinco de ellas. Un anticuerpo consta de dos clases de cadenas: la pesada, hecha de los fragmentos V, D y J, y la ligera, de un V y un J. La ligera existe en dos tipos, kappa (κ) y lambda (λ).",
+        "pieces": "Tantas parejas de cadena pesada y ligera se pueden formar. Los fragmentos se suman al heredarse, pero se multiplican al combinarse: 162 fragmentos dan casi 2,5 millones de parejas.",
+        "joints": "Y esa es solo la parte menor. Donde se unen dos fragmentos se pierden letras del ADN y otras se añaden al azar. Ahí surge la mayor parte de la variedad. Qué forma resulta al final de un gen, esta página no puede calcularlo. Por eso sortea la forma misma: una llave con muescas de diez profundidades cada una, todas igual de probables.",
+        "chance": "La probabilidad de que encaje una llave cualquiera. Con cinco muescas es una de cada 100 000. Más o menos así estiman los investigadores la probabilidad de que un anticuerpo cualquiera agarre un punto cualquiera. Por eso la llave tiene aquí cinco muescas.",
+        "none": "La probabilidad de que entre n células no encaje ni una sola. Disminuye un poco con cada célula y se vuelve ínfima cuando son muchas.",
+        "none_numbers": "Con 69 315 células está a medias; con 460 515, en 99 de cada 100 casos encaja al menos una. En la sangre de una persona hay de 2000 a 4000 millones de células B. Si cada una llevara una llave recién sorteada, ya entre 2000 millones encajarían unas 20 000. En realidad muchas células son copias unas de otras, así que hay menos distintas.",
+        "copies_intro": "Una sola célula que encaja aún no protege; hacen falta muchas. El propio germen lo desencadena: la célula cuya llave agarra se divide, y toda su descendencia hereda la misma llave. Se llama selección clonal. Es una selección entre diferencias debidas al azar, como en las bacterias que sobreviven a un medicamento:",
+        "copies": "El número de células que encajan se duplica en cada tiempo de división T.",
+        "days": "Esto es lo que tardan N₀ células en convertirse en M. Si la segunda vez esperan k veces más, sobran las primeras duplicaciones. Cuánto tiempo ahorra eso no depende de cuántas se necesiten al final.",
+        "days_numbers": "De una célula a un millón hay 20 duplicaciones. A 8 horas por división, en este modelo son 6,6 días; a 4 horas, 3,3. Si esperan 100 células en lugar de una, son 4,4 días en lugar de 6,6. El millón y las cien son suposiciones. Que la segunda vez va más deprisa está bien comprobado; en ello se basan las vacunas.",
+        "better": "A esto se suma algo que el modelo omite: mientras las células se dividen, los genes de su llave cambian con una frecuencia inusual. La mayoría de los cambios perjudican o no aportan nada. Las células que se pegan mejor se imponen, y tras muchas rondas los anticuerpos se unen unas mil veces más fuerte que al principio."
+      },
+      "computed": {
+        "draws": "Cada célula se sortea de verdad: un número al azar para las muescas y otro para los fragmentos de gen. Los dos no están relacionados aquí. La página recorre célula tras célula hasta que una llave coincide en todas las muescas.",
+        "enough": "Tantas células hacen falta para que encaje al menos una con la probabilidad q, redondeado hacia arriba a células enteras.",
+        "assumed": "Proceden de fuentes el número de fragmentos de gen (un máximo; otras listas cuentan algunos menos), la probabilidad estimada de cerca de una entre cien mil y el tiempo de división de células que se dividen deprisa. Son supuestos las cinco muescas con diez profundidades, cuántas células bastan y cuántas esperan la segunda vez.",
+        "left_out": "Se omite: que una llave puede encajar mejor o peor; que un germen tiene muchos puntos donde agarrar; que las células que atacarían al propio cuerpo se eliminan antes; que algunos fragmentos salen con más frecuencia; el arranque antes de la primera división, la ayuda de las células T y las células que mueren o dejan de dividirse. Por eso los días de la página son los mínimos posibles y no predicen cuánto dura una enfermedad."
+      },
+      "sweet": {
+        "trick": "El truco: el cuerpo no conoce el germen, y tampoco le hace falta. Fabrica llaves por adelantado, a ciegas y en cantidades enormes. Luego espera a ver cuál encaja y copia solo esa.",
+        "numbers": "Una sola llave casi nunca encaja, una de cada 100 000. Con medio millón de llaves es al revés: sería una rara casualidad que no encajara ninguna. El casi nunca se vuelve casi siempre, solo por la cantidad.",
+        "lock": "Sin intención alguna, una llave así encaja en una cerradura para la que nadie la hizo. Cómo reconoce una cerradura de verdad la llave correcta:"
+      },
+      "symbols": {
+        "pairs": "número de parejas posibles de cadena pesada y ligera",
+        "heavy": "fragmentos de gen de la cadena pesada: 51, 25 y 6",
+        "kappa": "fragmentos de gen de la cadena ligera, tipo kappa: 40 y 5",
+        "lambda": "fragmentos de gen de la cadena ligera, tipo lambda: 31 y 4",
+        "chance": "probabilidad de que encaje una llave al azar",
+        "cuts": "número de muescas",
+        "none": "probabilidad de que no encaje ninguna de las n células",
+        "cells": "número de células probadas",
+        "clone": "células con la llave que encaja en el tiempo t",
+        "start": "células que encajan al principio",
+        "time": "tiempo desde el encuentro",
+        "division": "tiempo de una división a la siguiente",
+        "until": "tiempo hasta que hay suficientes",
+        "enough": "número de células que bastan",
+        "saved": "tiempo ganado en el segundo encuentro",
+        "memory": "cuántas veces más células esperan en el segundo encuentro",
+        "cells_for": "número de células que hacen falta",
+        "wanted": "probabilidad deseada de que encaje al menos una"
+      }
+    },
+    "checks": {
+      "cases": {
+        "antibody": {
+          "pieces": {
+            "title": "162 fragmentos, 2,5 millones de parejas",
+            "setting": "La página tal como empieza. Los controles no influyen aquí.",
+            "reads": "La lista de los fragmentos de gen útiles del ser humano, como máximo: V 51, D 25, J 6 para la cadena pesada; V 40 y J 5 para kappa, V 31 y J 4 para lambda. Se sacan al azar un V, un D y un J para la cadena pesada y un V y un J para la ligera.",
+            "why": "Comprueba entre cuántas parejas sortea la página. Debe coincidir hasta la unidad.",
+            "step": "Cadenas pesadas: 51 · 25 · 6 = 7650. Cadenas ligeras: 40 · 5 + 31 · 4 = 324, pues una cadena ligera es kappa o lambda. Multiplicado: 2 478 600. La fuente da los fragmentos; multiplicar es nuestro paso."
+          },
+          "none": {
+            "title": "Trescientas mil células y ninguna encaja",
+            "setting": "Cinco muescas, 300 000 células probadas.",
+            "reads": "La probabilidad de que un punto escape al sistema inmunitario es (1 − p) elevado al número de llaves, aproximadamente e elevado a menos p por ese número. La probabilidad p para una pareja cualquiera se estima en unos 10⁻⁵.",
+            "why": "Comprueba la probabilidad en la que se apoya toda la página: e⁻³ = 0,0498, es decir, 5 de cada 100 casos. La página muestra la otra cara, el 95,0 %. Calcula sin la aproximación de la fuente, por eso difieren en una cienmilésima y media."
+          },
+          "enough": {
+            "title": "Cuántas llaves bastan",
+            "setting": "Cinco muescas, 46 052 células probadas.",
+            "reads": "El 99 % de los gérmenes con 10 puntos donde agarrar cada uno debe ser reconocido por al menos un anticuerpo. De ahí salen, según p, entre 5 · 10⁴ y 5 · 10⁵ llaves distintas; para p = 10⁻⁵ es el número menor.",
+            "why": "Comprueba el camino inverso: de una probabilidad deseada al número de células. En cada punto basta entonces el 37 %, porque el germen tiene diez. La página calcula 46 052; la fuente redondea a una cifra, por eso se permite un décimo."
+          },
+          "draws": {
+            "title": "Un millón de células, sorteadas de verdad",
+            "setting": "Cuatro muescas, un millón de células probadas.",
+            "reads": "Con la probabilidad p por llave, un punto escapa a las n llaves con (1 − p) elevado a n: las llaves se sacan de forma independiente.",
+            "why": "Comprueba el sorteo mismo y no solo la fórmula. El azar dispersa un número así en unos 10; se permite el triple.",
+            "step": "Con cuatro muescas encaja una de cada 10 000 llaves. Entre un millón sacadas de forma independiente se esperan de media 1 000 000 / 10 000 = 100 que encajen."
+          },
+          "doubling": {
+            "title": "Dos días, seis divisiones",
+            "setting": "8 horas de una división a la siguiente, la célula que encaja ya encontrada, 2 días después.",
+            "reads": "El germen hace que se multiplique justo la célula que le corresponde, y toda su descendencia es igual. Las células B que se dividen deprisa tardan de 4 a 8 horas por división.",
+            "why": "Comprueba el crecimiento, contado división a división.",
+            "step": "48 horas son seis veces 8 horas: 2, 4, 8, 16, 32, 64 células. Las fuentes dan la multiplicación y el tiempo de división; que todas las células se dividan a la vez lo supone el modelo."
+          },
+          "saved": {
+            "title": "Lo que ahorran cien células que esperan",
+            "setting": "8 horas de una división a la siguiente, 100 veces más células la segunda vez.",
+            "reads": "En un segundo encuentro con el mismo germen, el sistema inmunitario lo reconoce y responde más deprisa y con más fuerza. Las células B que se dividen deprisa tardan de 4 a 8 horas por división.",
+            "why": "Comprueba el tiempo que gana la memoria en este modelo. La fuente solo dice que va más deprisa, no cuánto.",
+            "step": "La segunda vez sobran las duplicaciones de 1 a 100: log₂ 100 = 6,64 de 8 horas, es decir, 53,2 horas o 2,21 días."
+          }
+        }
+      },
+      "symbols": {
+        "antibody_K": "número de parejas posibles",
+        "antibody_P0": "probabilidad de que no encaje ninguna célula",
+        "antibody_p": "probabilidad de que encaje una llave",
+        "antibody_n": "número de células probadas",
+        "antibody_R": "número de llaves que bastan",
+        "antibody_pe": "probabilidad de que un punto escape",
+        "antibody_F": "número medio de llaves que encajan",
+        "antibody_N": "células al cabo del tiempo t",
+        "antibody_t": "tiempo desde el encuentro",
+        "antibody_T": "tiempo de una división a la siguiente",
+        "antibody_dt": "tiempo ganado",
+        "antibody_k": "cuántas veces más células esperan"
+      }
+    }
+  }
+}

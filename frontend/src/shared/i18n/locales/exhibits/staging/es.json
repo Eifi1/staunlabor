@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "staging": {
+      "at": {
+        "pad": "En la rampa hay un cohete de 100 toneladas. De ellas, 88 son combustible, algo menos de 10 son depósitos y motores, y solo 2 son lo que debe subir: la carga útil.",
+        "flight": "A los pocos minutos se deshace: la parte de abajo se ha vaciado y se queda atrás, luego la siguiente. Lo que parece un accidente está previsto.",
+        "you": "Construya el cohete con una a cuatro etapas y vea qué velocidad alcanza. O tome el Saturno V del primer alunizaje y haga que conserve sus depósitos vacíos."
+      },
+      "view_scene": "El cohete con sus etapas y el combustible dentro; al lado, una escala de velocidad con marcas para la órbita y la Luna",
+      "view_chart": "La mayor carga útil hasta la órbita con una, dos, tres, cuatro y cualquier número de etapas",
+      "view_trick": "La velocidad del Saturno V, una vez soltando etapas y otra con todos los depósitos vacíos a bordo",
+      "scene": {
+        "orbit": "órbita",
+        "moon": "hacia la Luna"
+      },
+      "play": {
+        "title": "Construir etapas y despegar",
+        "hint": "Elija el cohete y si suelta los depósitos vacíos. Los reguladores cambian la carga útil, el peso en vacío y el chorro.",
+        "caption": "En el cohete cuentan las superficies: en color el combustible, en gris depósitos y motores, arriba la carga útil. La escala muestra la velocidad que alcanzaría el cohete sin gravedad ni aire; lo que estos cuestan está incluido en las marcas. La secuencia no está a escala en el tiempo.",
+        "rocket": "Etapas del cohete",
+        "one": "1",
+        "two": "2",
+        "three": "3",
+        "four": "4",
+        "saturn": "Saturno V",
+        "drop": "Soltar las etapas vacías",
+        "drop_hint": "Desactivado, cada depósito vacío sigue en el cohete hasta el final.",
+        "payload": "Carga útil",
+        "payload_hint": "Lo que debe llegar, de 100 t en el despegue.",
+        "structure": "Peso en vacío de una etapa",
+        "structure_hint": "Depósitos y motores como parte de la etapa llena.",
+        "exhaust": "Chorro de escape",
+        "exhaust_hint": "La velocidad con que el gas sale por detrás. Con queroseno se llega a unos 3,4 km/s, con los mejores motores en el vacío a algo más de 3,5 km/s, con hidrógeno a unos 4,5 km/s.",
+        "saturn_note": "El Saturno V del Apolo 11 con los pesos de la tabla de la NASA. Sus valores son fijos.",
+        "status_short": "{{v}} km/s: faltan {{gap}} km/s para la órbita.",
+        "status_orbit": "{{v}} km/s: basta para la órbita, pero no para la Luna.",
+        "status_moon": "{{v}} km/s: basta para partir hacia la Luna.",
+        "status_saturn": "{{v}} km/s en este cálculo, algo menos que los 12,6 de la marca. En realidad voló a la Luna en 1969: la primera etapa se calcula aquí con su chorro a nivel del suelo, que más arriba es más rápido.",
+        "total_tile": "Velocidad",
+        "kept_tile": "con todos los depósitos a bordo",
+        "launch_tile": "Peso en el despegue",
+        "fuel_tile": "de él, combustible",
+        "payload_tile": "de él, carga útil",
+        "dropped_tile": "tirado por el camino"
+      },
+      "chart": {
+        "axis": "Carga útil hasta la órbita, de 100 t",
+        "stages": "número de etapas",
+        "caption": "Las toneladas que llegan como máximo a la órbita con el peso en vacío y el chorro que ha elegido. ∞ representa un depósito que se va tirando a sí mismo a medida que se vacía."
+      },
+      "trick": {
+        "flown": "soltando etapas: {{n}} km/s",
+        "kept": "conservándolo todo: {{n}} km/s",
+        "caption": "El Saturno V con el mismo combustible, calculado una vez como voló y otra sin soltar nada. Los tramos son sus tres etapas."
+      },
+      "sweet": {
+        "trick": "El último combustible tiene que acelerar todo lo que queda. Si los depósitos vacíos siguen en el cohete, empuja sobre todo depósitos vacíos. Si se tiran, el mismo combustible empuja mucho menos peso y lo hace mucho más rápido. Por eso los cohetes se deshacen.",
+        "numbers": "Nuestro cohete con 2 toneladas de carga útil alcanza de una pieza 7,3 km/s, demasiado poco para los 9,4 km/s hasta la órbita. Con el mismo combustible repartido en dos etapas llega a 10,1 km/s, con tres a 10,9 y con cuatro a 11,2. Cada etapa más aporta menos, y cada una es otro motor que tiene que encenderse.",
+        "saturn": "En el Saturno V, tirar etapas supone 11,8 en vez de 7,7 km/s. Con todos los depósitos a bordo no habría llegado, según este cálculo, ni siquiera a la órbita, y mucho menos a la Luna.",
+        "single": "El cohete de una pieza no está del todo excluido: con hidrógeno y un 10 % de peso en vacío subiría en este modelo 2,6 de 100 toneladas, y dos etapas subirían 7,8. Pero el hidrógeno necesita depósitos grandes y pesados. Hasta hoy ningún cohete de una sola etapa ha alcanzado la órbita desde la Tierra."
+      },
+      "model": {
+        "intro": "Un cohete empuja gas hacia atrás y por ello es empujado hacia delante. Cuánta velocidad gana depende solo de la rapidez del gas y de cuántas veces más ligero se vuelve.",
+        "burn": "Es la ecuación del cohete de Konstantín Tsiolkovski. El logaritmo crece despacio: volverse diez veces más ligero da solo el doble que volverse algo más de tres veces más ligero.",
+        "burn_numbers": "Por eso la velocidad llega al final. En nuestro cohete de una pieza, la primera mitad del combustible da 2,0 km/s y la segunda 5,3 km/s: empuja un cohete mucho más ligero.",
+        "goal": "Para mantenerse en una órbita baja hacen falta unos 7,8 km/s; cada kilogramo lleva entonces 30 megajulios de energía cinética. En la subida, la gravedad y el aire consumen otros 1,5 a 2 km/s. La página cuenta con 9,4 km/s en total, y con 3,2 km/s más para el camino a la Luna.",
+        "limit": "Quien no tira nada conserva depósitos y motores hasta el final. Por eso, incluso sin carga útil, hay una velocidad de la que no pasa.",
+        "limit_numbers": "Con un 10 % de peso en vacío y un chorro de 3,4 km/s son 7,8 km/s, demasiado poco. Solo por debajo del 6,3 % de peso en vacío subiría el cohete de una pieza, y aun así sin carga útil.",
+        "stages": "Con etapas, el cálculo empieza cada vez de nuevo, con un cohete más pequeño libre del lastre del anterior. Las velocidades se suman. Si todas las etapas son semejantes, lo mejor es que cada una aporte lo mismo.",
+        "stages_numbers": "En nuestro cohete de tres etapas, cada una lleva adelante 0,27 veces su peso inicial y da 3,6 km/s, en total 10,9 km/s."
+      },
+      "computed": {
+        "intro": "No hay nada que simular: cada número sale de la ecuación del cohete. Leída al revés, dice cuánta carga útil admite como máximo una meta.",
+        "most": "Si el paréntesis es negativo, no llega nada. Con un 10 % de peso en vacío y 3,4 km/s son 0 con una etapa, 2,8 con dos, 3,6 con tres y 3,9 con cuatro, de 100 toneladas. Más de 4,6 toneladas no es posible ni con cualquier número de etapas.",
+        "saturn": "Las etapas del Saturno V son distintas, así que cada una se calcula por separado. Resultan 3,3, 4,6 y 4,0 km/s, en total 11,8 km/s.",
+        "data": "Los pesos y el combustible quemado proceden de la tabla de la NASA sobre el Apolo 11: 2938 toneladas en el despegue, el 90 % de ellas combustible que se quemó, y 46 toneladas de carga útil. Lo que quedaba en un depósito se cuenta con lo que se soltó. Las velocidades del chorro son valores nominales; para la primera etapa, el del nivel del suelo.",
+        "left_out": "Se omite el vuelo mismo. La gravedad y el aire cuentan con el mismo número para todos los cohetes, aunque un cohete débil lucha más tiempo contra la gravedad. No se calculan los propulsores laterales que arden a la vez ni el combustible que una etapa reserva para aterrizar. Las etapas semejantes son una simplificación.",
+        "water": "Cómo surge el retroceso mismo lo muestra",
+        "orbit": "Por qué hay que ir tan rápido allá arriba lo muestra"
+      },
+      "symbols": {
+        "v": "velocidad que gana el cohete",
+        "ve": "velocidad del chorro de escape",
+        "m0": "peso antes de la combustión",
+        "m1": "peso después de la combustión",
+        "ln": "logaritmo natural",
+        "eps": "peso en vacío: parte de depósito y motores en la etapa llena",
+        "p": "parte del peso inicial que cada etapa lleva adelante",
+        "n": "número de etapas",
+        "pi": "carga útil como parte de todo el peso inicial",
+        "vk": "velocidad del chorro de la etapa k",
+        "mk": "peso del cohete al encenderse la etapa k",
+        "fk": "combustible que quema la etapa k"
+      }
+    },
+    "checks": {
+      "cases": {
+        "staging": {
+          "three": {
+            "title": "Tres etapas: 4,83 veces el chorro",
+            "setting": "Tres etapas semejantes, 11,1 % de peso en vacío, 0,1 % de carga útil, chorro de 3,4 km/s.",
+            "reads": "Cada etapa es un 80 % combustible y un 10 % peso en vacío; el otro 10 % es el cohete que va encima. Se vuelve, pues, cinco veces más ligero, tres veces seguidas.",
+            "why": "Comprueba la suma de las etapas. A mano: 3 · 3,4 · ln 5 = 16,42 km/s."
+          },
+          "single": {
+            "title": "De una pieza: 2,19 veces",
+            "setting": "Una etapa, 11,1 % de peso en vacío, 0,1 % de carga útil, chorro de 3,4 km/s.",
+            "reads": "La misma carga útil y el mismo peso en vacío, pero no se suelta nada. Queda el 11,2 % del peso inicial.",
+            "why": "Comprueba el cohete de una pieza: 7,44 km/s, ni la mitad que con tres etapas. La fuente redondea el factor a 2,19."
+          },
+          "saturn": {
+            "title": "Saturno V: ¿basta para la Luna?",
+            "setting": "El Saturno V del Apolo 11 con los pesos de la NASA.",
+            "reads": "Hasta la órbita se cuenta con 9,4 km/s y de allí a la Luna con 3,2 km/s, en total 12,6.",
+            "why": "Comprueba el cálculo en un cohete que voló. La página da 11,8 km/s, un 6 % menos: el chorro de la primera etapa se toma con su valor a nivel del suelo, y la órbita de la fuente es más alta que la del Apolo 11."
+          },
+          "moon_burn": {
+            "title": "El empuje hacia la Luna, medido",
+            "setting": "La tercera etapa del Saturno V, encendida de nuevo desde la órbita.",
+            "reads": "La NASA da la velocidad antes y después: 7,79 y 10,83 km/s. Entretanto el cohete subió 143 km; sin esa subida habría ganado 3,16 km/s.",
+            "why": "Comprueba la ecuación del cohete donde no frena el aire. El paso: la subida se descuenta mediante la energía. La página da 3,10 km/s, un 2 % menos.",
+            "step": "Sin la subida, la energía habría sido la misma: v² = v₂² + 2·GM·(1/r₁ − 1/r₂), con r₁ y r₂ antes y después del encendido. De ahí se resta la velocidad anterior al encendido."
+          },
+          "most": {
+            "title": "La mayor carga útil con dos etapas",
+            "setting": "Dos etapas, 10 % de peso en vacío, chorro de 3,4 km/s, 2,81 % de carga útil.",
+            "reads": "Cada etapa da la mitad de 9,4 km/s. Después queda una parte de e^(−4,7/3,4) = 0,251, y en ella van también depósito y motores.",
+            "why": "Comprueba la fórmula leída al revés: ((0,251 − 0,1)/0,9)² = 2,81 %. Con esta carga útil el cohete debe alcanzar exactamente 9,4 km/s.",
+            "step": "De la masa m de una etapa con todo lo que lleva encima queda m·e^(−Δv/vₑ) al agotarse el combustible. Si vacía pesa una décima parte de etapa y combustible juntos, lleva la parte (e^(−Δv/vₑ) − 0,1)/0,9; dos etapas iguales llevan su cuadrado."
+          },
+          "split": {
+            "title": "Dos etapas se reparten el trabajo a medias",
+            "setting": "Dos etapas semejantes, 2 % de carga útil.",
+            "reads": "La fuente dice: etapas semejantes deben dar velocidades semejantes. A mano se han probado todos los repartos en milésimas; la mitad es la que más carga útil lleva.",
+            "why": "Comprueba que la página da a las etapas el mejor tamaño. El valor es la parte de la velocidad que aporta la primera etapa."
+          }
+        }
+      },
+      "symbols": {
+        "staging_v": "velocidad que gana el cohete",
+        "staging_ve": "velocidad del chorro de escape",
+        "staging_m0": "peso antes de la combustión",
+        "staging_m1": "peso después de la combustión",
+        "staging_eps": "peso en vacío: parte de depósito y motores en la etapa llena",
+        "staging_p": "parte del peso inicial que cada etapa lleva adelante",
+        "staging_n": "número de etapas",
+        "staging_pi": "carga útil como parte de todo el peso inicial",
+        "staging_vk": "velocidad del chorro de la etapa k",
+        "staging_mk": "peso del cohete al encenderse la etapa k",
+        "staging_fk": "combustible que quema la etapa k"
+      }
+    }
+  }
+}

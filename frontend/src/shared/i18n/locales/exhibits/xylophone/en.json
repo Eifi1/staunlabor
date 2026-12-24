@@ -1,0 +1,196 @@
+{
+  "experiments": {
+    "xylophone": {
+      "at": {
+        "run": "A sloping run with wooden bars laid across it. Let a ball go at the top, and it rolls over the bars and strikes them one after the other.",
+        "bars": "Each bar sounds its own note: the shorter and the thicker, the higher. Its overtones do not lie at twice and three times its tone as on a string – unless it is hollowed out underneath like the bars of a xylophone and a marimba.",
+        "question": "Lay the bars in the right order and you hear a tune. But how much shorter must a bar be to sound an octave higher?"
+      },
+      "view_bar": "The bar from the side, with each mode's bend",
+      "view_run": "The run from above and from the side",
+      "view_spectrum": "The bar's three tones",
+      "view_trick": "How the undercut moves the overtones",
+      "play": {
+        "title": "The sounding bars on the run",
+        "hint": "Tap the bar to strike it there, and a bar of the run to set it one step higher. Then let the ball go.",
+        "strike": "Strike",
+        "roll": "Let the ball go",
+        "caption": "Left, the bar from the side, to scale along its length, its thickness drawn 2.5 times as large: underneath, the undercut; above, each mode's bend as wide as it swings now, much exaggerated (the fundamental thick); the triangles: the cords at the fundamental's nodes. Right, the run from above, its eight bars to the same scale, numbered by their step of the scale and bright while they ring; under it, the run from the side.",
+        "length": "Length of the bar",
+        "length_hint": "The page starts at 40 cm: 595.3 Hz. The second mark, 28.28 cm, sounds an octave higher. The run makes its eight bars from this one, shorter for a higher note.",
+        "thickness": "Thickness of the bar",
+        "thickness_hint": "The page starts at 2 cm. Twice as thick sounds an octave higher. At most so thick that the run's shortest bar is still five times as long as it is thick.",
+        "depth": "Depth of the undercut",
+        "depth_hint": "How much of the thickness is taken away in the middle; 0 means not cut.",
+        "width": "Width of the undercut",
+        "width_hint": "What share of the length the cut spans, a parabola across the middle.",
+        "tune_xylophone": "Like a xylophone: 1 : 3 : 6",
+        "tune_marimba": "Like a marimba: 1 : 4 : 9",
+        "uncut": "No undercut",
+        "octave": "An octave higher",
+        "at": "Where it is struck, share of the length",
+        "at_hint": "The page starts in the middle, where the ball strikes too. The mark at 22.4 % is a node of the fundamental: struck there, it is missing.",
+        "tunes": {
+          "scale": "Scale",
+          "jacques": "Frère Jacques"
+        },
+        "slope": "Slope of the run",
+        "slope_hint": "The page starts at 3°. The steeper, the faster the ball rolls and the quicker the tune.",
+        "fundamental": "Fundamental",
+        "second": "Second tone",
+        "third": "Third tone",
+        "times": "{{ratio}} × fundamental",
+        "octave_length": "Length an octave up",
+        "node": "Fundamental's node",
+        "decay": "Decay time, fundamental",
+        "tune_length": "Last bar after",
+        "speed": "Ball at the last bar",
+        "sound_hint": "Plays the three tones of the bar struck last and of the bar before it, as loud as they swing now; a tone above 4 kHz stays silent.",
+        "status": {
+          "rolling": "The ball is rolling towards the first bar.",
+          "struck": "The ball strikes bar {{k}} (step {{step}}) after {{t}} s, at {{v}} m/s.",
+          "middle": "Struck in the middle: fundamental {{hz}} Hz, the overtones at {{second}} and {{third}} times it. The second is silent: it has a node in the middle.",
+          "bar": "Struck at {{at}} % of the length: fundamental {{hz}} Hz, the overtones at {{second}} and {{third}} times it."
+        }
+      },
+      "spectrum": {
+        "axis": "× fundamental",
+        "caption": "The bar's three tones over its fundamental, each as high as it swings now; dashed, the whole multiples a string's overtones lie on."
+      },
+      "trick": {
+        "axis_depth": "Depth of the undercut",
+        "axis_ratio": "× fundamental",
+        "caption": "The second and the third tone over the fundamental as the cut across 60 % of the length goes deeper; dashed, the whole multiples 3, 4, 6, 9 and 10 that xylophones and marimbas are tuned to."
+      },
+      "model": {
+        "intro": "The page's bar is Honduran rosewood (22 GPa, 1025 kg/m³), 40 cm long and 2 cm thick. It lies on two cords and is free at both ends: a beam that bends.",
+        "beam": "Euler and Bernoulli's beam equation: the bending stiffness E·I pulls the bar back, its mass μ per metre keeps it moving. Where it is hollowed out underneath, both are smaller. At both free ends there is neither bending moment nor shear force.",
+        "tones": "Without an undercut only certain values λ_n meet all four conditions, each with its own frequency. For a rectangular bar of thickness t, I/A = t²/12.",
+        "roots": "The first solutions are λ₁ = 4.7300, λ₂ = 7.8532 and λ₃ = 10.9956. So the overtones lie at 2.7565 and 5.4039 times the fundamental, not at twice and three times as on a string. On the page's bar that is 595.3, 1640.9 and 3216.8 Hz. The tone rises with the thickness and falls with the square of the length.",
+        "octave": "The length an octave up, and the lengths of a scale: s semitones higher means 2^(s/12) times the frequency, so 2^(−s/24) times the length.",
+        "nodes": "An octave up therefore takes not half the length, as on a string, but L/√2: 28.28 cm instead of 40, 29.3 % shorter. Twice the thickness does it too: 1190.6 Hz. So the run's eight bars range from 40.00 to 28.28 cm. The fundamental stands still 22.4 % from each end, 8.97 cm on the page's bar; that is where the bar lies on its cords. The second tone has nodes at 13.2, 50 and 86.8 %, the third at 9.4, 35.6, 64.4 and 90.6 %.",
+        "cut": "The undercut: a parabola across the middle, d of the thickness deep in the middle and c of the length wide, as Orduña-Bustamante (1991) takes it.",
+        "tuning": "The cut takes stiffness from the middle, where the fundamental bends most: the fundamental falls more than the overtones. Cut right, the second tone stands at 3 and the third at 6 times the fundamental, as on a xylophone; or the second at 4 times, two octaves up, as on a marimba. The page finds the depth and the width: 16.1 % and 53.8 % for 1 : 3 : 6, 52.8 % and 47.5 % for 1 : 4 : 9; the page's bar then sounds at 506.9 and 299.5 Hz. The 10 that marimba makers tune the third tone to is beyond a parabola: tuned 1 : 4, the third stands at 9.40 times at most, at a width near 70 %.",
+        "blow": "A short blow at ξ₀ gives each mode as much energy as it swings there itself, squared. Then each swing shrinks in every period by the logarithmic decrement δ. For a rosewood bar's fundamental, Murata, Matsumoto and Nakamura (2023) show about 0.008 (read from their figure); that every mode keeps the same δ is assumed – their third mode lost about nine times as much a period.",
+        "blow_numbers": "Struck in the middle, the second tone gets nothing: it bends up on the left and down on the right and has a node in the middle. The third even swings wider there than the fundamental, 1 to 0.85. Struck at the end, all three get the same; struck on the fundamental's node, the fundamental is missing. The swings fall to 1/e in 0.210, 0.076 and 0.039 s; after 1.45 s the fundamental is 60 dB down.",
+        "run": "The ball rolls without slipping: part of its potential energy goes into its turning, and it speeds up only 5/7 as fast as it would sliding (a solid ball's moment of inertia is 2/5·m·r²).",
+        "numbers": "On the page's run, sloping at 3°, its bars 6 cm apart and the first 6 cm below the start, that is 0.367 m/s². The ball strikes the bars after 0.57 to 1.62 s, 0.24 s apart at first and 0.10 s at the end: the tune speeds up. At the last bar, 2.51 cm lower, it rolls at 0.59 m/s."
+      },
+      "computed": {
+        "system": "Each mode of the bar is a solution of the beam equation with free ends, and there is one only for certain ω: an eigenvalue problem. The page cuts the bar into pieces of the same section, the two uncut ends and the cut in 100 slices, each with the mean of h and of h³ over it.",
+        "krylov": "In a piece of constant E·I and μ the solution is a sum of cosh, sinh, cos and sin: Krylov's functions carry deflection, slope, bending moment and shear force exactly across the piece.",
+        "solved": "At the first end the bar is free (M = V = 0); the page carries two starts, (w₀, w₀′) = (1, 0) and (0, 1), across every piece. The second end is free too where the determinant of their M and V is naught: the page scans for these λ in quarters and halves the bracket until it cannot be halved. Each mode's shape comes from the same crossing, scaled so that its square, weighted by the mass, averages 1. Newton's method finds the cuts for 1 : 3 : 6 and 1 : 4 : 9 in depth and width.",
+        "drawing": "The browser runs the same computation (simulate/xylophone.ts), held to the server's cases. The rolling ball and the decay are closed forms; there is no time loop.",
+        "left_out": "Left out: shear and rotary inertia, which lower a thick bar's overtones (Murata and colleagues measured the third tone of their rectangular rosewood bar at 4.8 times the fundamental); the bar's width and its twisting modes; the cords and the resonator tube under it; how well each mode hands its sound to the air; the blow's length and a bounce of the ball; the knocks the ball takes on the bars, and its rolling resistance."
+      },
+      "sweet": {
+        "trick": "A bar is no string. A string is pulled back by its tension, and each of its modes fits whole half waves into it: the overtones lie at twice, three times the tone. A bar is pulled back by its own bending stiffness, which acts the more, the shorter the wave: the frequency grows with the square of the wavenumber. That is why an octave takes only L/√2, and why the overtones lie at 2.76 and 5.40 times.",
+        "numbers": "Hollow it out underneath and the bar goes soft where the fundamental bends most: the fundamental falls, the overtones less. As the cut deepens they climb past the whole numbers – first the second tone meets 3, then 4. The chart shows it for a cut across 60 % of the length."
+      },
+      "symbols": {
+        "E": "Young's modulus of the wood",
+        "I": "Second moment of area of the section",
+        "w": "Deflection of the bar",
+        "x": "Place along the bar",
+        "omega": "Angular frequency of the mode",
+        "mu": "Mass per metre of bar",
+        "L": "Length of the bar",
+        "lambda": "Eigenvalue of the n-th mode, β_n·L",
+        "fn": "Frequency of the n-th mode",
+        "t": "Thickness of the bar where it is not cut",
+        "rho": "Density of the wood",
+        "Loct": "Length that sounds an octave higher",
+        "s": "Semitones above the lowest note",
+        "Ls": "Length for s semitones higher",
+        "fs": "Frequency s semitones higher",
+        "h": "Thickness of the bar at x",
+        "d": "Depth of the cut in the middle, share of the thickness",
+        "u": "Place in the cut, from −1 to 1",
+        "c": "Width of the cut, share of the length",
+        "En": "Energy of the n-th mode after the blow",
+        "phi": "Shape of the n-th mode",
+        "xi0": "Place of the blow, share of the length",
+        "an": "Swing of the n-th mode",
+        "delta": "Logarithmic decrement, per period",
+        "a": "Acceleration of the ball along the run",
+        "g": "Gravitational acceleration",
+        "alpha": "Slope of the run",
+        "tk": "Time at which the ball strikes the k-th bar",
+        "sk": "Distance the ball rolls from the start to the k-th bar",
+        "v": "Speed of the ball at the k-th bar",
+        "drop": "Height the ball drops to the k-th bar",
+        "w0": "Deflection and slope at a piece's start",
+        "M": "Bending moment at a piece's start",
+        "V": "Shear force at a piece's start",
+        "S": "Krylov's functions of β·x",
+        "beta": "Wavenumber of the bending in the piece"
+      }
+    },
+    "checks": {
+      "cases": {
+        "xylophone": {
+          "fundamental": {
+            "title": "The bar's fundamental: 595.277 Hz",
+            "setting": "The page's bar: rosewood, 40 cm long, 2 cm thick, not cut, struck in the middle.",
+            "reads": "A beam without supports has free–free modes where cosh(β_nL)·cos(β_nL) − 1 = 0; the first roots are β₁L = 1.50562π, β₂L = 2.49975π, β₃L = 3.50001π. The first angular frequency is ω₁ = (22.3733/L²)·√(EI/μ). A rectangle of base b and height h has I = b·h³/12. Honduran rosewood: 1025 kg/m³, elastic modulus 22 GPa.",
+            "why": "Checks the page's fundamental against the source's formula, with the wood's values. By hand: 22.3733/(2π · 0.4²) · 0.02 · √(22·10⁹/(12 · 1025)) = 595.277 Hz."
+          },
+          "second": {
+            "title": "The second tone: 2.75653 times",
+            "setting": "The page's bar, struck at the end, where the second tone swings widest.",
+            "reads": "The roots β₁L = 1.50562π and β₂L = 2.49975π; the frequency grows with β².",
+            "why": "Checks that the page finds the roots: the second tone does not lie at twice the fundamental as on a string. By hand: (2.49975/1.50562)² = 2.75653."
+          },
+          "third": {
+            "title": "The third tone: 5.40391 times",
+            "setting": "The page's bar, struck in the middle, where the third tone swings widest.",
+            "reads": "The roots β₁L = 1.50562π and β₃L = 3.50001π.",
+            "why": "The overtone one hears when the ball strikes the bar in the middle. By hand: (3.50001/1.50562)² = 5.40391, not 3 as on a string."
+          },
+          "node": {
+            "title": "The fundamental's node: 22.4 % from the end",
+            "setting": "The page's bar, struck on the fundamental's node: the fundamental is missing.",
+            "reads": "The holes for a vibraphone bar's cord are placed at about the nodal points; for a uniform bar, 22.4 % from each end. Murata and colleagues hung their 300 mm bars 67 mm from the end, at the node of the bending mode.",
+            "why": "Checks the fundamental's shape: the page's bar stands still at 0.22416 of its length, 0.07 % beside the source's 22.4 %; allowed is its rounding to three figures."
+          },
+          "cut": {
+            "title": "Hollowed out, about an octave lower: 0.493 against a measured 0.521",
+            "setting": "Murata and colleagues' bars, 30 cm long and 2 cm thick, hollowed out 10 mm deep in the middle; on the page a parabola of the same depth and span: 50 % deep, 66.33 % wide.",
+            "reads": "Bars of 300 × 40 × 20 mm, the xylophone type arched out in the middle to 10 mm, radius of curvature 500 mm. Measured: the rectangular rosewood bar 925.2 Hz, the hollowed one 481.6 Hz. Orduña-Bustamante takes the undercut as a parabola with a depth and a width.",
+            "why": "Checks against a measurement how far the cut lowers the fundamental. The page gives 0.493, measured were 481.6/925.2 = 0.521: 5.3 % under. 10 % is allowed, since the page takes the thick bar as a thin beam; the authors' own finite elements gave 453.3/906.6 = 0.500.",
+            "step": "The arch of radius 500 mm and 10 mm depth spans 2·√(2 · 500 · 10 − 10²) = 199 mm, 0.6633 of the length; the page sets a parabola of the same depth and span in its place. No source computes this bar so."
+          },
+          "rolling": {
+            "title": "The ball at the last bar: 0.59324 m/s",
+            "setting": "The page's run: sloping at 3°, the last of eight bars 48 cm below the start.",
+            "reads": "An object rolling down an inclined plane without slipping accelerates at a = g·sin θ/(1 + (r_g/r)²). A solid ball has I = (2/5)·m·r².",
+            "why": "Checks the rolling ball: with (r_g/r)² = 2/5, a = 9.80665 · sin 3°/1.4 = 0.36660 m/s², and from rest after 0.48 m, v = √(2 · 0.36660 · 0.48) = 0.59324 m/s.",
+            "step": "From a steady acceleration from rest, v = √(2·a·s); the sources give a, not v."
+          }
+        }
+      },
+      "symbols": {
+        "xylophone_f1": "Fundamental of the bar",
+        "xylophone_L": "Length of the bar",
+        "xylophone_E": "Young's modulus of the wood",
+        "xylophone_I": "Second moment of area of the section",
+        "xylophone_mu": "Mass per metre of bar",
+        "xylophone_b": "Width of the bar",
+        "xylophone_t": "Thickness of the bar",
+        "xylophone_fn": "Frequency of the n-th mode",
+        "xylophone_betaL": "Root of cosh βL · cos βL − 1 = 0",
+        "xylophone_x1": "First node of the fundamental, from the end",
+        "xylophone_farch": "Fundamental of the hollowed bar, measured",
+        "xylophone_frect": "Fundamental of the rectangular bar, measured",
+        "xylophone_c": "Width of the parabola, share of the length",
+        "xylophone_R": "Radius of curvature of the arch",
+        "xylophone_dd": "Depth of the arch",
+        "xylophone_v": "Speed of the ball",
+        "xylophone_a": "Acceleration of the ball along the run",
+        "xylophone_s": "Distance rolled from rest",
+        "xylophone_theta": "Slope of the run",
+        "xylophone_rg": "Radius of gyration of the ball over its radius"
+      }
+    }
+  }
+}

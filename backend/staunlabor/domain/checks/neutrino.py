@@ -9,7 +9,7 @@ columns were read against its own equation (5). Freedman's paper of 1974 was not
 Wikipedia's. How the survival of 0.340 was measured does not depend on Super-Kamiokande, so ``alike`` compares two
 experiments through the page's cross-sections.
 
-The page draws the browser port (``simulate/neutrino.ts``), held to this engine by ``engine-cases.json``.
+The page draws the browser port (``simulate/neutrino.ts``), held to this engine by ``simulate/cases``.
 """
 
 from __future__ import annotations

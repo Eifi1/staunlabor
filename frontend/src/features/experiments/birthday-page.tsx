@@ -12,6 +12,7 @@ import { BirthdayComputed, BirthdayModel, BirthdayTrick } from "./birthday-secti
 import { CalendarView, MATCH_HUE, PERSON_HUE, type Room } from "./birthday-views";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/birthday";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { PreviewPending, type PreviewProps } from "./preview-mode";
@@ -125,6 +126,7 @@ export function BirthdayPage() {
   return (
     <ExhibitFrame
       exhibit="birthday"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.birthday.at.room")}</p>

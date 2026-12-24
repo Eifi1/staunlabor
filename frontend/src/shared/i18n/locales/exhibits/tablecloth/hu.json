@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "tablecloth": {
+      "at": {
+        "setup": "Egy megterített asztalon tányér áll, 40 cm-re az abrosz hátsó szélétől és 40 cm-re az asztal szélétől, amelyen át az abrosz lelóg. A tányér helyén állhat egy pohár víz vagy egy teli üveg is.",
+        "pull": "Fogja meg a lelógó végét, és rántsa meg: az abrosz kisuhan a tányér alól, amely alig mozdul. Ha viszont lassan húzza, a tányér jön az abrosszal, át a szélen, egészen a padlóig.",
+        "classic": "A bűvészek és a fizikaórák klasszikusa. Gyakran csak a tehetetlenséggel magyarázzák; a döntő a tányér és az abrosz közötti súrlódás."
+      },
+      "view_scene": "Az asztal oldalról: az abrosz, az edény, a húzó kéz",
+      "view_chart": "Az edény és az abrosz sebessége az idő függvényében",
+      "view_trick": "Mennyit csúszik az edény aszerint, milyen gyorsan húzzák az abroszt",
+      "play": {
+        "title": "Az abrosz kihúzása",
+        "hint": "Állítsa be a sebességet, és nyomja meg a „Húzás” gombot, vagy húzza végig az ujját a rajzon az abrosz végén: a mozdulata sebessége a rántásé. A rántás lassítva látszik.",
+        "pull": "Húzás",
+        "just": "Épp elég gyorsan",
+        "dish": "Edény",
+        "dish_plate": "Tányér",
+        "dish_glass": "Pohár víz",
+        "dish_bottle": "Üveg",
+        "slow": "Lassítás",
+        "speed": "Rántás",
+        "speed_hint": "Milyen gyorsan húzza el a kéz az abroszt, az első pillanattól (magát a rántást hirtelennek vesszük). A jel: épp elég gyorsan a 2 cm-nél kevesebbhez.",
+        "cloth": "Súrlódás az abroszon μ_D",
+        "cloth_hint": "Csúszósúrlódás az edény és az abrosz között: 0,16-ot mért a UCSB egy abroszon álló tányérra, 0,2-vel számol az olimpiai feladat. A selyem simább, a len és a gyapjú érdesebb.",
+        "table": "Súrlódás az asztalon μ_T",
+        "table_hint": "Csúszósúrlódás az edény és a csupasz asztal között (feltételezve: 0,4, mint az olimpiai feladatban). Lefékezi az edényt, amint az abrosz eltűnt alóla.",
+        "behind": "Abrosz az edény mögött L",
+        "behind_hint": "Meddig ér az abrosz az edény mögött: ennyi abrosznak kell kicsúsznia alóla.",
+        "edge": "Edény az asztal széléig D",
+        "edge_hint": "Milyen messze áll az edény attól a széltől, amelyen át az abroszt húzzák; azon túl leesik.",
+        "caption": "Az asztal oldalról, a padlóig tartó esés rövidebbre rajzolva. Szaggatott: ahol az edény állt; a vonás: 2 cm-rel odébb.",
+        "two_cm": "2 cm",
+        "swipe": "húzza az abrosz végét",
+        "slip": "Az abrosz alatt",
+        "off": "Sebesség az abroszról",
+        "impulse": "A súrlódás impulzusa",
+        "moved": "Elcsúszott",
+        "rides_note": "vele megy",
+        "falls_note": "leesik",
+        "leave": "Legkisebb rántás: elhagyja az abroszt",
+        "stay": "Legkisebb rántás: asztalon marad",
+        "target": "Legkisebb rántás: 2 cm alatt",
+        "lift": "Billenési határ μ",
+        "status": {
+          "ready": "Megterítve. A kéz {{v}} m/s sebességgel húz majd.",
+          "pulling": "Húzzák az abroszt …",
+          "stays": "{{dish}}: {{t}} s után {{u}} m/s sebességgel elhagyja az abroszt, és {{moved}} cm-rel odébb megáll – {{cloth}} cm az abroszon, {{table}} cm az asztalon.",
+          "under": "Kevesebb mint 2 cm: a trükk sikerült.",
+          "falls": "{{dish}}: {{t}} s után {{u}} m/s sebességgel elhagyja az abroszt, de átcsúszik az asztal szélén, és leesik.",
+          "rides": "{{dish}}: túl lassú – {{t}} s után olyan gyors, mint az abrosz, vele megy, és leesik az asztalról.",
+          "edge_on_cloth": "{{dish}}: még az abroszon van az asztal szélénél – leesik.",
+          "lifts_cloth": "Az abroszon a hátsó széle felemelkedik: {{mu}} · {{h}} cm több mint {{r}} cm – borulni kezd.",
+          "lifts_table": "Az asztalon fékezve az elülső széle felemelkedik: {{mu}} · {{h}} cm több mint {{r}} cm – borulni kezd."
+        }
+      },
+      "chart": {
+        "caption": "Az edény sebessége (az alatta lévő terület a megtett útja) és az abroszé; a pont: ahol elhagyja az abroszt.",
+        "cloth": "Abrosz",
+        "axis_time": "idő s-ban, eddig:",
+        "axis_speed": "sebesség m/s-ban"
+      },
+      "trick": {
+        "caption": "Mennyit csúszik az edény az egyes rántásoknál, logaritmikus tengelyeken; szaggatott: a gyors rántás határa, minden kétszerezésnél negyedére csökken. Árnyékolt: olyan lassú, hogy az edény vele megy.",
+        "rides": "vele megy",
+        "edge": "az asztal széle",
+        "two_cm": "2 cm",
+        "axis_speed": "rántás m/s-ban",
+        "axis_slide": "csúszás cm-ben"
+      },
+      "model": {
+        "intro": "Amíg az abrosz kicsúszik az edény alól, a csúszósúrlódás magával húzza; amint az abrosz hátsó széle áthaladt, a csupasz asztal fékezi. Mindkét erő minden sebességnél ugyanakkora (Coulomb súrlódási törvénye), és a modell a kéz rántását hirtelennek, aztán egyenletesnek veszi, ahogy a 2024-es Nemzetközi Fizikai Diákolimpia német válogatójának „Zaubertrick” feladata is.",
+        "friction": "Az abrosz az edényt a súlya és a súrlódási együttható szorzatával húzza; a tömegével osztva ez a gyorsulása: minden edényre ugyanaz, legyen nehéz vagy könnyű.",
+        "leave_intro": "Az abrosz v sebességgel halad tovább, az edény nyugalomból gyorsul. Az abrosz hátsó széle, amely L-lel az edény mögött van, akkor halad el alatta, amikor az abrosz L-lel többet tett meg, mint az edény.",
+        "leave": "Az az idő, amíg az abrosz kicsúszik az edény alól: a másodfokú egyenlet kisebbik gyöke. A √(2μ_D·g·L) sebesség alatt nincs gyök: az edény előbb éri el az abrosz sebességét, és vele megy.",
+        "leave_numbers": "Az oldal kezdetén, 1,5 m/s-nál, a UCSB 0,16-jával és 40 cm abrosszal a tányér mögött, az abrosz 0,32 s-ig csúszik ki alóla. 1,12 m/s alatt a tányér az abrosszal megy, és leesik az asztalról.",
+        "impulse": "A súrlódás impulzusa az ereje szorozva azzal az idővel, ameddig hat; ez az a lendület, amellyel az edény elhagyja az abroszt.",
+        "impulse_numbers": "A 0,6 kg-os tányért a súrlódás 0,32 s-ig 0,94 N-nal húzza: 0,30 N·s, így 0,50 m/s sebességgel hagyja el az abroszt. A gyorsabb rántás nem az erőt csökkenti, csak az időt.",
+        "slide": "Meddig jut az edény: gyorsulva az abroszon, aztán fékeződve az asztalon, mindkettő azzal az u sebességgel, amellyel elhagyja az abroszt.",
+        "slide_numbers": "A tányér 8,1 cm-t csúszik az abroszon és 3,2 cm-t az asztalon: összesen 11,3 cm-t. A pohár és az üveg ugyanennyit csúszik – a tömeg kiesik; csak az impulzusuk nő vele, 0,23 és 0,63 N·s.",
+        "least": "A leglassabb rántás, amely az edényt legfeljebb s távolságra hagyja a helyétől: a csúszás képlete megfordítva, ahol t* az az idő, ameddig az abrosz kicsúszhat alóla.",
+        "least_numbers": "A 2 cm-nél kevesebbhez 3,07 m/s kell; ahhoz, hogy egyáltalán az asztalon maradjon, 1,14 m/s. Az olimpiai feladat asztalán, egy váza egy 30 cm sugarú kerek asztal közepén, 0,2-vel és 0,4-del, ez 1,1 m/s, és a váza ekkor pontosan az asztal szélén áll meg.",
+        "fast": "Gyors rántásnál az abrosz széle nagyjából L/v alatt halad el, és a csúszás a sebesség négyzetével csökken.",
+        "fast_numbers": "A 3,07 kétszerese, 6,14 m/s, 4,7 mm-t enged csúszni a tányérnak: nagyjából a negyedét. 10 m/s-nál 1,8 mm.",
+        "tip_intro": "Egy magas edény felborulhat: a súrlódás a talpát húzza, a tehetetlensége a tömegközéppontjában hat, h magasan fölötte. A talp alatti nyomás μ·h-val tolódik el, hogy egyenesen tartsa, és nem juthat túl a talp r szélén.",
+        "tip": "Az edény akkor kezd borulni, ha a súrlódási együttható és a tömegközéppontja magasságának szorzata nagyobb, mint a talpa fél szélessége – az abroszon hátrafelé, az asztalon fékezve előre. Levezetett (Mechanics Map, „Slipping vs. Tipping”); hogy aztán fel is borul-e, azt az oldal nem számolja.",
+        "tip_numbers": "A teli üveg, tömegközéppontja 11 cm magasan egy 3,7 cm sugarú talpon, az asztalon fékezve felemeli elülső szélét: 0,4 · 11 cm = 4,4 cm. A pohár víz csak 0,64 fölött, a tányér soha (7,5)."
+      },
+      "computed": {
+        "system": "Az egész modell az edény egyetlen mozgásegyenlete, amelynek jobb oldala három állandó között vált: amíg az abrosz kicsúszik alóla, amíg vele megy, és a csupasz asztalon; az asztal szélén túl szabadon esik a padlóig, 0,75 m-rel lejjebb.",
+        "phases": "Az edény gyorsulása szakaszról szakaszra: a súrlódásé, μ_D·g, amíg az abrosz még alatta van és gyorsabb; semmi, amíg az abrosz sebességével megy; az asztalé, −μ_T·g, amint az abrosz eltűnt, amíg meg nem áll.",
+        "solved": "Minden szakasz állandó gyorsulású mozgás, pontosan megoldva; minden váltás – az abrosz szélének elhaladása, a sebességek egyenlővé válása, az asztal széle, a megállás, a padló – egy másodfokú egyenlet gyöke. Nincsenek időlépések: a böngésző ezekből a zárt alakokból számolja képkockáról képkockára, hol van az edény (a motorhoz igazítva).",
+        "left_out": "Kimaradt: hogyan hozza a kéz sebességre az abroszt (egy valódi rántás ezredmásodpercekig tart, ezalatt a súrlódás tovább hat); a tapadási súrlódás, amelyet a hirtelen rántás azonnal legyőz (a UCSB 0,19-et mért); az abrosz tömege, nyúlása és ráncai – egy ránc az edény oldalának nyomódik; a rántás szöge a szélen át; a felboruló edény; a lötyögő víz; a gördülés, a pattogás és a levegő."
+      },
+      "sweet": {
+        "trick": "A trükk nem az, hogy az edény túl nehéz ahhoz, hogy elmozduljon: a súrlódás minden edényt a súlya ugyanakkora hányadával húz, minden sebességnél. Az idő a döntő. Gyors rántásnál az abrosz eltűnik, mielőtt a súrlódás sok sebességet adhatna az edénynek – és a csúszás e sebesség négyzetével nő.",
+        "numbers": "1,5 m/s-nál az abrosz 0,32 s-ig csúszik ki a tányér alól, 3,07 m/s-nál 0,135 s-ig, 6,14 m/s-nál 0,066 s-ig; a tányér 11,3 cm-t, 2 cm-t és 4,7 mm-t csúszik."
+      },
+      "symbols": {
+        "F": "a súrlódás ereje az edényre",
+        "muD": "csúszósúrlódási együttható az edény és az abrosz között",
+        "m": "az edény tömege",
+        "g": "a nehézségi gyorsulás, 9,80665 m/s²",
+        "a": "az edény gyorsulása az abroszon",
+        "v": "az abrosz sebessége",
+        "t1": "az idő, amíg az abrosz kicsúszik az edény alól",
+        "L": "meddig ér az abrosz az edény mögött",
+        "J": "a súrlódás impulzusa",
+        "u": "az edény sebessége, amikor elhagyja az abroszt",
+        "s": "az edény teljes csúszása",
+        "muT": "csúszósúrlódási együttható az edény és az asztal között",
+        "vs": "a leglassabb rántás legfeljebb s csúszáshoz",
+        "tstar": "az idő, ameddig az abrosz ehhez kicsúszhat az edény alól",
+        "mu": "súrlódási együttható az edény talpa alatt",
+        "h": "az edény tömegközéppontjának magassága",
+        "r": "a talp közepétől a széléig",
+        "x": "az edény helye, a kiinduló helyétől",
+        "t": "idő a rántás kezdete óta",
+        "mus": "a súrlódási együtthatók az abroszon és az asztalon"
+      }
+    },
+    "checks": {
+      "cases": {
+        "tablecloth": {
+          "least_speed": {
+            "title": "Az olimpiai feladat asztala: 1,1072 m/s",
+            "setting": "Egy váza egy 30 cm sugarú kerek asztal közepén, az abrosz akkora, mint az asztal, μ_D = 0,2, μ_T = 0,4: a leglassabb rántás, amelynél az asztalon marad.",
+            "reads": "Az abroszt állandó sebességgel húzzák; az abroszon és az asztalon ható súrlódási erők nem függenek a csúszás sebességétől, F_D = μ_D·m·g és F_T = −μ_T·m·g. A legkisebb sebesség v_min = (√(1 + μ_D/μ_T) + 1/√(1 + μ_D/μ_T))·√(R·μ_D·g/2) = 1,1 m/s, ha R = 30 cm, μ_D = 0,2, μ_T = 0,4.",
+            "why": "Az oldal leglassabb, az edényt az asztalon tartó rántását veti össze a forrás zárt képletével. Kézzel: (√1,5 + 1/√1,5)·√(0,3 · 0,2 · 9,80665/2) = 2,04124 · 0,54240 = 1,1072 m/s; a forrás g = 9,81-gyel 1,1-re kerekít."
+          },
+          "at_edge": {
+            "title": "Ennél a sebességnél a szélen áll meg: 30 cm",
+            "setting": "Az olimpiai feladat asztala, a legkisebb sebességével, 1,1072 m/s-mal húzva.",
+            "reads": "A váza teljes csúszása d = v²_Vase/(2g)·(1/μ_D + 1/μ_T); a legkisebb sebességnél d = R adódik: a váza pontosan az asztal szélén áll meg.",
+            "why": "Az edény útját az oldalon, szakaszról szakaszra – az abroszon, aztán az asztalon fékeződve – veti össze a forrás állításával, hogy a legkisebb sebességnél a váza a szélen áll meg."
+          },
+          "off_speed": {
+            "title": "Le az abroszról 2 m/s-nál: 0,3198 m/s",
+            "setting": "Az olimpiai feladat asztala, az abroszt 2 m/s-mal húzva.",
+            "reads": "A váza legnagyobb sebessége az a sebesség, amellyel lecsúszik az abroszról: v_Vase = μ_D·g·t = v·(1 − √(1 − 2μ_D·g·R/v²)). Az abrosz közben (1 + x)·R utat tett meg v sebességgel, a váza x·R-t, μ_D·g gyorsulással.",
+            "why": "Azt veti össze, mikor halad el az oldalon az abrosz széle az edény alatt, és milyen gyors ekkor az edény. Kézzel: 2 · (1 − √(1 − 2 · 0,2 · 9,80665 · 0,3/4)) = 0,3198 m/s, 0,163 s után."
+          },
+          "slide": {
+            "title": "Az oldal kezdete: 11,27 cm",
+            "setting": "Az oldal tányérja, 40 cm-re az abrosz hátsó szélétől és az asztal szélétől, μ_D = 0,16 (a UCSB mérése), μ_T = 0,4, 1,5 m/s-mal húzva.",
+            "reads": "A teljes csúszás d = v²_Vase/(2g)·(1/μ_D + 1/μ_T), ahol v_Vase = v·(1 − √(1 − 2μ_D·g·R/v²)). A UCSB egy tányért mért az abroszán: μ_s = 0,19, μ_k = 0,16 (11,85 N kell ahhoz, hogy 73,2 N alatt csússzon); a pohár és az evőeszköz valószínűleg nem sokban tér el.",
+            "why": "Az oldal kezdetét veti össze a forrás képletével, az abrosz a tányér mögött és a hely a szélig egyaránt 40 cm. Kézzel: u = 0,5026 m/s, d = 0,5026²/(2 · 9,80665) · (1/0,16 + 1/0,4) = 11,27 cm."
+          },
+          "leave_speed": {
+            "title": "1,0848 m/s-nál lassabban vele megy",
+            "setting": "Az olimpiai feladat asztala 1,09 m/s-mal húzva, épp fölötte: a váza elhagyja az abroszt, de túl gyorsan ahhoz, hogy az asztalon megálljon.",
+            "reads": "κ az abrosz sebessége osztva azzal a sebességgel, amelyet a váza μ_D·g gyorsulással az egész sugáron elérne, √(2μ_D·g·R). Az abrosz elhagyásának valós ideje csak κ ≥ 1 esetén létezik; alatta a váza eléri az abrosz sebességét, és vele együtt lekerül az asztalról.",
+            "why": "Az oldal leglassabb rántását, amelynél az edény elhagyja az abroszt, veti össze a forrás κ = 1 feltételével. Kézzel: √(2 · 0,2 · 9,80665 · 0,3) = 1,0848 m/s."
+          },
+          "impulse": {
+            "title": "A súrlódás impulzusa a kezdetén: 0,3016 N·s",
+            "setting": "Az oldal kezdete: a 0,6 kg-os tányér, μ_D = 0,16, az abrosz széle 40 cm-rel mögötte, 1,5 m/s-mal húzva.",
+            "reads": "A súrlódási erő a csúszás megindulása után μ_k szorozva a nyomóerővel, és a csúszósúrlódás nem függ a sebességtől. Az impulzus a lendület változása, J = ∫F dt = m·v₂ − m·v₁. Az abrosz v·t utat tesz meg, a μ_D·g gyorsulással induló tányér ½·μ_D·g·t²-et.",
+            "why": "Az oldal impulzusát és a tányér lendületét veti össze. Kézzel: t az 1,5·t − ½ · 0,16 · 9,80665 · t² = 0,4 egyenletből a megoldóképlettel, 0,3203 s; J = 0,16 · 0,6 kg · 9,80665 m/s² · 0,3203 s = 0,9414 N · 0,3203 s = 0,3016 N·s.",
+            "step": "Egyik forrás sem adja meg az abrosz súrlódásának impulzusát. A μ_D·m·g súrlódás állandó, amíg az abrosz csúszik, így impulzusa, ∫F dt, az erő szorozva azzal a t idővel, amely alatt az abrosz kicsúszik, és ez a tányér m·u lendülete, amellyel elhagyja az abroszt."
+          }
+        }
+      },
+      "symbols": {
+        "tablecloth_vmin": "a leglassabb rántás, amelynél a váza az asztalon marad",
+        "tablecloth_muD": "csúszósúrlódás a váza és az abrosz között",
+        "tablecloth_muT": "csúszósúrlódás a váza és az asztal között",
+        "tablecloth_R": "az asztal sugara: abrosz a váza mögött és hely a szélig",
+        "tablecloth_d": "a váza teljes csúszása",
+        "tablecloth_vV": "a váza sebessége, amikor lecsúszik az abroszról",
+        "tablecloth_v": "az abrosz sebessége",
+        "tablecloth_kappa": "az abrosz sebessége osztva azzal, amelyet a váza a sugáron elérne",
+        "tablecloth_v1": "a leglassabb rántás, amelynél a váza elhagyja az abroszt",
+        "tablecloth_J": "a súrlódás impulzusa",
+        "tablecloth_m": "a tányér tömege",
+        "tablecloth_t": "az idő, amíg az abrosz kicsúszik a tányér alól"
+      }
+    }
+  }
+}

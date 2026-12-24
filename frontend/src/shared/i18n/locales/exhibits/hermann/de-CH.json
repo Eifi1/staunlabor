@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "hermann": {
+      "at": {
+        "grid": "Ein grosses Gitter aus schwarzen Quadraten, dazwischen weisse Linien. Lassen Sie den Blick darüber wandern: An den Kreuzungen sitzen graue Flecken – nur an der Kreuzung nicht, auf die Sie gerade schauen.",
+        "discs": "Auf einer zweiten Tafel sind die Linien grau, und auf jeder Kreuzung liegt eine weisse Scheibe. Mit jedem Sprung des Blicks blitzen in den Scheiben schwarze Punkte auf und verschwinden wieder.",
+        "wavy": "Sind die Linien ein wenig wellig, bleiben die Flecken und das Funkeln aus, obwohl an jeder Kreuzung weiterhin vier weisse Arme zusammenkommen."
+      },
+      "view_grid": "Das Gitter: schwarze Quadrate, weisse Linien dazwischen",
+      "view_filtered": "Das Gitter, gefiltert wie von Zellen mit Zentrum und Umfeld",
+      "play": {
+        "title": "Das Gitter",
+        "hint": "Lassen Sie den Blick über das erste Bild wandern. Das zweite zeigt dasselbe Gitter, wie es Zellen weitergeben, die das Licht in einem Zentrum zählen und das im Umfeld abziehen – mit dem Feld, das sie im gewählten Abstand vom Blickpunkt haben.",
+        "caption_grid": "Das Gitter, 12° breit; die Masse in Grad, wie das Auge sie sieht",
+        "caption_filtered": "Gefiltert: hell, wo das Bild heller ist als seine Umgebung, dunkel, wo dunkler, grau, wo gleich",
+        "square": "Seite der Quadrate",
+        "square_hint": "Wie breit ein schwarzes Quadrat dem Auge erscheint, in Grad Sehwinkel.",
+        "line": "Breite der Linien",
+        "line_hint": "Wie breit eine Linie dem Auge erscheint, in Grad Sehwinkel; höchstens so breit wie ein Quadrat.",
+        "eccentricity": "Abstand vom Blickpunkt",
+        "eccentricity_hint": "Wie weit neben der Stelle, auf die Sie schauen, die Zellen liegen, deren Bild gezeigt und gerechnet wird. Ihr Feld wächst nach aussen: Nach Spillmann ist sein Zentrum am Blickpunkt 4.5′ breit, 15° daneben 1.7°.",
+        "discs": "Scheiben auf den Kreuzungen",
+        "discs_hint": "Weisse Scheiben auf grauen Linien, 1.6-mal so breit wie eine Linie: das funkelnde Gitter.",
+        "wavy": "Wellige Linien",
+        "wavy_hint": "Jede Linie schwingt als Sinus von Kreuzung zu Kreuzung, um 8 % der Periode zur Seite; die Kreuzungen bleiben, wo sie sind.",
+        "wavy_note": "Mit welligen Linien sehen Menschen keine Flecken mehr (Geier und Kollegen, 2008). Der Filter behält sie: Hier versagt das Modell.",
+        "discs_note": "Die schwarzen Punkte in den Scheiben blitzen nur auf, wenn der Blick springt (Schrauf und Kollegen, 1997). Ein ruhender Filter kennt keine Sprünge und kein Aufblitzen."
+      },
+      "status": {
+        "darker": "Im Modell ist die Kreuzung um {{darkening}} dunkler als die Linie: ein grauer Fleck.",
+        "brighter": "Im Modell ist die Kreuzung um {{darkening}} heller als die Linie: kein grauer Fleck.",
+        "discs": "Im Modell ist die Scheibe um {{darkening}} heller als die graue Linie: kein dunkler Punkt.",
+        "even": "Im Modell sind Kreuzung und Linie fast gleich hell: kein Fleck."
+      },
+      "figures": {
+        "centre": "Zentrum des Feldes",
+        "line": "Filter auf der Linie",
+        "crossing": "Filter an der Kreuzung",
+        "disc": "Filter in der Scheibe",
+        "darkening": "Kreuzung dunkler um"
+      },
+      "chart": {
+        "hint": "Was der Filter entlang einer Linie über drei Kreuzungen gibt, für Ihr Gitter und Ihren Abstand vom Blickpunkt; bei welligen Linien folgt der Schnitt der Linie.",
+        "place": "Ort entlang der Linie",
+        "response": "Filter",
+        "crossing": "Kreuzung"
+      },
+      "model": {
+        "intro": "Hermann beschrieb die grauen Flecken 1870. Die übliche Erklärung geht auf Baumgartner zurück: Eine Ganglienzelle der Netzhaut zählt das Licht in einem kleinen Zentrum und zieht das Licht im Umfeld darum ab. Auf einer Kreuzung fällt Weiss in vier Arme des Umfelds, auf einer Linie nur in zwei: Die Zelle wird stärker gehemmt, die Kreuzung wirkt dunkler.",
+        "dog": "Das Feld als Differenz zweier Gaussglocken mit gleichem Gewicht, das Umfeld viermal so breit wie das Zentrum: Eine gleichmässige Fläche gibt null.",
+        "field": "Das Feld wächst mit dem Abstand vom Blickpunkt. Spillmann fand die Zentren am Blickpunkt 4–5′ breit, 1.7° bei 15° Abstand und 3.4° bei 60°; das Modell nimmt 4.5′ und dazwischen gerade Linien. Das Umfeld ist viermal so breit wie das Zentrum, wie Spillmanns ganzes Feld von 18′ gegen sein Zentrum von 4.5′.",
+        "size": "Bis 15° Abstand wächst das Zentrum gleichmässig. Seine Breite ist der Kreis, an dem die Differenz der Glocken das Vorzeichen wechselt: Innen zählt sie positiv, aussen negativ.",
+        "lines": "Der Anteil einer Glocke um x, der auf die Linien einer Richtung fällt: für jede Linie die Differenz zweier Fehlerfunktionen.",
+        "closed": "Das Schwarz sind die Stellen, die quer und hoch neben den Linien liegen. Eine Gaussglocke ist das Produkt einer Glocke quer und einer hoch, ihr Anteil auf dem Schwarz also das Produkt ihrer Anteile neben den Linien. Gefiltert ist das Bild der Anteil des Umfelds auf dem Schwarz weniger der des Zentrums, an jeder Stelle genau.",
+        "lone": "Eine einzelne Kreuzung, die nächsten Linien ausser Reichweite: Auf der Linie zählt, wie viel von jeder Glocke quer auf das Weiss fällt; an der Kreuzung liegt jede Glocke quer und hoch neben dem Weiss. Dunkler ist die Kreuzung, solange b_c + b_s grösser ist als 1: das Zentrum fast ganz auf Weiss, das Umfeld zu einem guten Teil.",
+        "numbers": "Auf der Seite (Quadrate 1.5°, Linien 0.3°, 2° neben dem Blickpunkt) ist das Zentrum 17.5′ breit. Der Filter gibt auf der Linie 0.518, an der Kreuzung 0.283: Sie ist um 0.236 dunkler. Am Blickpunkt, mit einem Zentrum von 4.5′, bleiben 0.015; am stärksten wird es 1.5° daneben, 0.245. Eine einzelne Kreuzung ist am dunkelsten, wenn die Linie 1.2-mal so breit ist wie das Zentrum – Spillmanns Regel, dass die Linie zur Grösse des Zentrums passen muss. Ab 4.25° Abstand, wo das Zentrum 0.54° misst, 1.8 Linienbreiten, macht das Modell die Kreuzungen heller als die Linien.",
+        "fails": "Wo es versagt: Mit welligen Linien gibt der Filter 0.237 statt 0.236; er behält seine Flecken, Menschen sehen keine (Geier und Kollegen, 2008). Mit weissen Scheiben auf grauen Linien liest er die Scheibe mit 0.524, die Linie mit 0.127: Die Scheibe ist hell, und vom Aufblitzen schwarzer Punkte, das nur mit Sprüngen des Blicks kommt (Schrauf und Kollegen, 1997), weiss er nichts. Das Modell erklärt einen Teil: die Flecken, den freien Blickpunkt, die Linienbreite, bei der sie am stärksten sind. Warum es gerade Linien braucht, erklärt es nicht."
+      },
+      "symbols": {
+        "K": "Gewicht, mit dem eine Zelle das Licht im Abstand r zählt",
+        "r": "Abstand von der Mitte des Feldes",
+        "sigma_c": "Breite der inneren Glocke, des Zentrums",
+        "sigma_s": "Breite der äusseren Glocke, des Umfelds",
+        "D_c": "Durchmesser des Zentrums",
+        "E": "Abstand vom Blickpunkt, bis 15°",
+        "k": "Umfeld über Zentrum: 18′ über 4.5′",
+        "b": "Anteil einer Glocke der Breite σ um x, der auf die Linien einer Richtung fällt",
+        "x": "Stelle quer zu den Linien, von einer Kreuzung aus",
+        "i": "Nummer der Linie",
+        "p": "Periode: Quadrat und Linie",
+        "w": "Breite einer Linie",
+        "sigma": "Breite einer Glocke, σ_c oder σ_s",
+        "F": "gefiltertes Bild: positiv heller als die Umgebung, negativ dunkler",
+        "xy": "Stelle im Gitter, quer und hoch, von einer Kreuzung aus",
+        "b_cs": "Anteile von Zentrum und Umfeld auf den Linien",
+        "F_LX": "Filter auf der Linie, halbwegs zwischen zwei Kreuzungen, und an der Kreuzung",
+        "x_erf": "Stelle, an der die Fehlerfunktion gerechnet wird",
+        "n": "Nummer des Glieds der Reihe",
+        "c": "Anteil einer Rasterzelle innerhalb einer Kante",
+        "d": "wie weit die Mitte der Zelle ausserhalb der Kante liegt, innerhalb negativ",
+        "h_n": "Ausdehnung der Zelle quer zur Kante",
+        "ell": "Anteil der Zelle auf den Linien, hoch oder quer",
+        "c_lines": "Anteile der Zelle auf der Linie hoch und auf der Linie quer",
+        "c_d": "Anteil der Zelle auf der Scheibe",
+        "L": "Helligkeit der Zelle ohne Scheiben: 0 schwarz, 1 weiss",
+        "L_disc": "Helligkeit der Zelle mit Scheiben: die Linien grau, ein Viertel des Weiss"
+      },
+      "sweet": {
+        "arms": "Vier Arme statt zwei: Auf einer Kreuzung liegt Weiss in vier Armen des Umfelds, auf einer Linie in zwei; ins Zentrum fällt kaum mehr. Die Zelle wird stärker gehemmt, und die Kreuzung wirkt dunkler.",
+        "gaze": "Und warum nicht dort, wohin Sie schauen? Am Blickpunkt sind die Felder winzig, ihr Zentrum 4.5′. Liegt so ein Feld mitten auf einer Kreuzung, sieht es fast nur Weiss, und die Kreuzung ist kaum dunkler als die Linie. Erst weiter draussen, wo das Zentrum etwa so breit ist wie eine Linie, wird der Fleck deutlich.",
+        "limits": "Wird das Zentrum viel breiter als die Linien, kehrt sich das im Modell um: Das Zentrum fasst an der Kreuzung zwei Linien statt einer, und sie wird heller als die Linie. Davon berichten die hier gelesenen Quellen nichts; das Modell hat an jeder Stelle nur eine Feldgrösse.",
+        "chart_hint": "Um wie viel die Kreuzung im Modell dunkler ist als die Linie, für jeden Abstand vom Blickpunkt und für Ihr Gitter.",
+        "eccentricity_axis": "Abstand vom Blickpunkt",
+        "darkening": "Kreuzung dunkler um",
+        "now": "Sie"
+      },
+      "computed": {
+        "system": "Kein Zeitschritt und keine Differentialgleichung: Für gerade Linien ist das gefilterte Bild eine geschlossene Formel aus Fehlerfunktionen. Die Fehlerfunktion rechnet die Seite selbst, mit einer Reihe positiver Glieder, im Browser wie im Python-Modell gleich; ab x = 6 ist sie 1 bis auf 2·10⁻¹⁷.",
+        "series": "Die Fehlerfunktion als Reihe positiver Glieder: Nichts hebt sich auf, und jedes Glied folgt aus dem vorigen mit einem Mal und einem Geteilt.",
+        "raster": "Scheiben und wellige Linien sind keine Streifen mehr; für sie gibt es keine solche Formel. Die Seite legt eine Periode des Gitters auf ein Raster von 128 mal 128 Zellen und filtert es Zelle für Zelle genau, die Glocken um die Periode gewickelt, denn das Gitter wiederholt sich. Auf geraden Linien trifft das Raster die Formel auf ein Tausendstel.",
+        "cell": "Jede Zelle bekommt ihre Helligkeit aus dem Abstand ihrer Mitte zu jeder Kante: halb an der Kante, ganz innen, nichts aussen. Wo sich eine Linie hoch und eine quer kreuzen, zählt jede Stelle einmal; mit Scheiben sind die Linien grau, ein Viertel des Weiss.",
+        "left_out": "Weggelassen, und gesagt: die Geradheit der Linien, auf die es nach Geier und Kollegen ankommt; die Sprünge des Blicks, ohne die nichts funkelt; die Zellen der Hirnrinde, die auf Linien und Kanten antworten; dass Zentrum, Umfeld und ihr Gewicht von Zelle zu Zelle verschieden sind und an jeder Stelle viele Feldgrössen zugleich arbeiten. Die Zahlen sind die eines Filters, keine gemessene Helligkeit."
+      }
+    },
+    "checks": {
+      "cases": {
+        "hermann": {
+          "gaze": {
+            "title": "Wo Sie hinschauen: kein Fleck",
+            "setting": "Quadrate 1.5°, Linien 1° breit; gelesen am Blickpunkt, mit einem Zentrum von 4.5′.",
+            "reads": "Die Differenz zweier Gaussglocken hat in der Summe null und antwortet nicht auf eine gleichmässige Fläche. Die grauen Flecken verschwinden, wenn man direkt auf eine Kreuzung schaut; nach Spillmann erklären die kleinen Felder am Blickpunkt, warum die Täuschung dort meist fehlt.",
+            "why": "Prüft, dass Zentrum und Umfeld dasselbe Gewicht haben: Wäre eines zu schwer, gäbe eine ganz weisse Stelle einen Rest, und jede Linie bekäme einen falschen Sockel.",
+            "step": "Am Blickpunkt ist das Umfeld 0.062° breit; das Schwarz liegt 0.5° von der Mitte der Kreuzung, 8.1 Breiten des Umfelds. So weit der Filter reicht, ist alles weiss: auf der Linie und an der Kreuzung null, bis auf Rundungen von 10⁻¹⁵."
+          },
+          "line": {
+            "title": "Auf einer Linie: 0.519",
+            "setting": "Quadrate 4°, Linien 0.3°, 2° neben dem Blickpunkt: Die nächsten Linien liegen ausser Reichweite des Filters.",
+            "reads": "Die Wahrscheinlichkeit, dass eine normalverteilte Grösse zwischen L_a und L_b liegt, ist ½(erf((L_b − μ)/(√2σ)) − erf((L_a − μ)/(√2σ))); gefiltert wird mit der Differenz zweier Gaussglocken; Spillmanns Felder: Zentren von 4–5′ am Blickpunkt und 1.7° bei 15°, das ganze Feld 18′.",
+            "why": "Prüft das gefilterte Bild selbst, mit der Fehlerfunktion der Standardbibliothek statt der Reihe der Seite und mit den Feldern von Hand aus Spillmanns Zahlen: Ein falscher Faktor √2, vertauschte Glocken oder eine falsche Feldgrösse verschöben den Wert.",
+            "step": "2° neben dem Blickpunkt ist das Zentrum 4.5′ + (1.7° − 4.5′)·2/15 = 17.5′ breit, σ_c = 0.06°, σ_s = 0.24°. Längs der Linie fällt jede Glocke ganz auf Weiss, quer ihr Anteil erf(w/(2√2σ)): erf 1.7689 − erf 0.4422 = 0.9876 − 0.4683 = 0.519."
+          },
+          "crossing": {
+            "title": "An der Kreuzung: 0.237 dunkler",
+            "setting": "Quadrate 4°, Linien 0.3°, 2° neben dem Blickpunkt; gelesen auf der Linie und an der Kreuzung.",
+            "reads": "Im Zentrum eines Feldes regen die Rezeptoren die Ganglienzelle bei mehr Licht an, im Umfeld hemmen sie sie; eine Kreuzung ist von mehr Helligkeit umgeben als die Mitte einer Linie und wirkt durch die stärkere Hemmung dunkler. Geier und Kollegen: Das ist Baumgartners Hypothese, die allgemein angenommene Erklärung.",
+            "why": "Prüft, wie das Modell die vier Arme zählt: Würde es die Mitte der Kreuzung doppelt zählen oder das Umfeld vergessen, stimmte die Abdunkelung nicht.",
+            "step": "Der Anteil einer Glocke auf dem Schwarz ist an der Kreuzung (1 − b)², auf der Linie 1 − b; gefiltert wird der Anteil des Umfelds auf dem Schwarz weniger der des Zentrums. Linie weniger Kreuzung: (b_c − b_s)(b_c + b_s − 1) = 0.519 · 0.456 = 0.237."
+          },
+          "fovea": {
+            "title": "Am Blickpunkt am dunkelsten bei Linien von 5.4′",
+            "setting": "Quadrate 4°, gelesen am Blickpunkt; gesucht wird die Linienbreite, bei der die Kreuzung am dunkelsten ist.",
+            "reads": "Spillmann: Damit die Täuschung stark ist, muss die Breite der Linien zur mittleren Grösse der Zentren passen; so fand man die Zentren am Blickpunkt 4–5′ breit, das ganze Feld 18′, und 1.7° bei 15° Abstand.",
+            "why": "Prüft die Form des Filters gegen die Regel, mit der Spillmann die Felder mass: Wäre das Umfeld viel breiter oder schmaler oder die Breite des Zentrums anders genommen, läge die beste Linie weit von 4.5′.",
+            "step": "Mit dem goldenen Schnitt zwischen 0.05° und 0.3° gesucht: am dunkelsten bei 5.42′, 1.2-mal das Zentrum von 4.5′. Erlaubt ist ein Viertel: «passen» und «4–5′» sind keine genauen Zahlen."
+          },
+          "wavy": {
+            "title": "Wellige Linien: Der Filter behält seine Flecken",
+            "setting": "Das Gitter der Seite mit welligen Linien; verglichen mit geraden.",
+            "reads": "Geier und Kollegen liessen die Täuschung mit einfachen Verzerrungen der Linien ganz verschwinden, während alle Voraussetzungen von Baumgartners Hypothese erhalten bleiben: Die Reize für die Felder sind paarweise gleichwertig; träfe die Hypothese zu, gäbe es auch im welligen Gitter Flecken – es gibt sie aber nicht.",
+            "why": "Prüft, wo das Modell versagt, und dass es ehrlich versagt: Ein Filter, der im welligen Gitter seine Flecken verlöre, widerspräche Geier und Kollegen und hätte etwas gerechnet, das nicht in ihm steckt.",
+            "step": "Abdunkelung mit welligen Linien, auf dem Raster: 0.237; mit geraden, aus der Formel: 0.236; das Verhältnis 1.006. Erlaubt ist ein Zehntel, für das Raster gegen die Formel und die schräge Lage der Linien an den Kreuzungen."
+          }
+        }
+      },
+      "symbols": {
+        "hermann_F": "gefiltertes Bild",
+        "hermann_K": "Differenz der beiden Gaussglocken",
+        "hermann_L": "Helligkeit, überall gleich: weiss",
+        "hermann_FL": "Filter auf der Linie, halbwegs zwischen zwei Kreuzungen",
+        "hermann_FX": "Filter an der Kreuzung",
+        "hermann_w": "Breite der Linie: 0.3°",
+        "hermann_sigma": "Breiten von Zentrum und Umfeld 2° neben dem Blickpunkt: 0.06° und 0.24°",
+        "hermann_b": "Anteile von Zentrum und Umfeld auf der Linie: erf(w/(2√2σ))",
+        "hermann_wstar": "Linienbreite, bei der die Kreuzung am Blickpunkt am dunkelsten ist",
+        "hermann_Dc": "Durchmesser des Zentrums am Blickpunkt nach Spillmann: 4–5′",
+        "hermann_ratio": "Abdunkelung mit welligen Linien über die mit geraden"
+      }
+    }
+  }
+}

@@ -14,7 +14,7 @@ model's speeds hold far from Jupiter, Horizons' 30 days off, where Jupiter still
 pulls: hence the 5 % on the two speeds.
 
 There is no time loop: the page draws the browser port (``simulate/slingshot.ts``),
-held to this engine by ``engine-cases.json``. The expected values are the sources'
+held to this engine by ``simulate/cases``. The expected values are the sources'
 numbers and formulas worked by hand, never the engine's closed forms.
 """
 

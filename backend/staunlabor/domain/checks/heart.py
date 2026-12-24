@@ -19,7 +19,7 @@ values come through Shi, Lawford and Hose's review (BioMed. Eng. OnLine 10
 
 What is measured is the engine's :func:`~staunlabor.domain.experiments.windkessel.figures`
 and its beat, the numbers the page shows through its port
-(``simulate/heart.ts``, held to the engine by ``engine-cases.json``). The
+(``simulate/heart.ts``, held to the engine by ``simulate/cases``). The
 expected values are the sources' formulas worked by hand, the page's heart
 written out again.
 """

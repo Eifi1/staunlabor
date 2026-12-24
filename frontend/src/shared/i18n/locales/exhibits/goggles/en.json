@@ -1,0 +1,174 @@
+{
+  "experiments": {
+    "goggles": {
+      "at": {
+        "goggles": "A ring hangs a few metres away, with balls beside it. Throwing through the ring is easy – until you put on the goggles. Their prisms shift everything you see a little to the side, and the first ball misses by far.",
+        "learn": "Keep throwing, and each ball comes a little closer to the ring, though you could not say what you are doing differently. After a few throws it goes through again.",
+        "off": "Then you take the goggles off and see the ring where it hangs. Still the next ball misses, this time to the other side. Here you throw ball after ball and put the goggles on and off."
+      },
+      "view_scene": "From above: you, the ring on the wall, where the goggles show it, and the throws",
+      "view_chart": "How far beside the ring each ball landed, throw by throw",
+      "view_trick": "The miss and the correction learned over 30 throws with the goggles and 30 without",
+      "play": {
+        "title": "Throw, goggles on and off",
+        "hint": "Throw ball after ball. Once it goes through the ring again, take the goggles off and keep throwing.",
+        "throw": "Throw",
+        "throw10": "10 throws",
+        "again": "Start over",
+        "worn": "Goggles",
+        "on": "on",
+        "off": "off",
+        "dioptres": "The goggles' prisms",
+        "dioptres_hint": "A prism dioptre (Δ) shifts the view by 1 cm at 1 m. The marks: 10, 20 and 30 Δ, which Fernández-Ruiz and Díaz had people throw through.",
+        "distance": "Distance to the ring",
+        "distance_hint": "The shift's angle stays the same, its length grows with the distance. The mark: 2 m, as in the experiments.",
+        "caption": "From above, stretched sideways: you at the bottom with the goggles, the wall at the top. The ring hangs in the middle; dashed, where you see it through the goggles. Dots: where the balls landed (filled with the goggles, hollow without); the dotted line: where the hand aims next.",
+        "you": "You",
+        "ring": "Ring",
+        "seen": "seen",
+        "aim": "Hand's aim",
+        "shift_tile": "Shift at the ring",
+        "angle_tile": "The prisms' deviation",
+        "scatter_tile": "Scatter of a throw",
+        "halving_tile": "Throws to halve the miss",
+        "ring_tile": "Through the ring on average from throw",
+        "never": "never, on average",
+        "settled_tile": "Left after many throws",
+        "learned_tile": "Correction learned",
+        "hits_tile": "Through the ring",
+        "hits_note": "of {{n}} throws",
+        "apex_tile": "Wedge of a thin glass prism",
+        "status": {
+          "plain": "No throw yet. These goggles have no prisms: you see the ring where it hangs.",
+          "none_on": "No throw yet. Through the goggles you see the ring {{shift}} cm to the right of where it hangs.",
+          "none_off": "No throw yet, no goggles: you see the ring where it hangs.",
+          "through": "Throw {{n}}: through the ring, {{x}} cm from the middle.",
+          "right": "Throw {{n}}: {{x}} cm off to the right.",
+          "left": "Throw {{n}}: {{x}} cm off to the left.",
+          "hits": "{{hits}} of {{n}} went through the ring."
+        }
+      },
+      "chart": {
+        "caption": "How far from the ring's middle each ball landed, in cm, right positive: dots filled with the goggles, hollow without, the throws with the goggles shaded. The line shows the same throws without the scatter, the grey band where the ball goes through the ring.",
+        "axis_throw": "Throws to",
+        "axis_miss": "off in cm",
+        "ring": "Ring"
+      },
+      "trick": {
+        "caption": "Without the scatter, with the page's goggles: the miss (line) shrinks because the hand learns a correction (dashed). Without the goggles that correction is itself the miss, to the other side.",
+        "miss": "Miss",
+        "learned": "correction learned",
+        "on": "with goggles",
+        "off": "without"
+      },
+      "model": {
+        "intro": "The model has two parts: the goggles' optics, which move the ring aside, and a hand that learns a little from every miss. It works in angles, as the thrower sees the ring; only at the wall do they become centimetres.",
+        "prism": "A prism turns the light by the angle d. A prism dioptre shifts the view by 1 cm at 1 m; at the distance L the ring is seen L·tan d beside where it hangs.",
+        "prism_numbers": "30 Δ turn the light by 16.70°, which at 2 m is 60 cm. Fernández-Ruiz and Díaz had people throw through 10, 20 and 30 Δ at a cross 2 m away, Spang and colleagues through prisms of about 16° at a spot 2.0 m away.",
+        "thin": "A thin prism with the apex angle a and the refractive index n turns the light by (n − 1)·a.",
+        "thin_numbers": "Of glass with n = 1.5, 30 Δ would take a wedge of 33.4°, twice the deviation; so thick a prism is no longer thin, and the formula holds only roughly. Fernández-Ruiz and Díaz stuck plastic Fresnel sheets on the goggles.",
+        "throw": "A throw: the hand aims at the ring where the eyes see it, less the correction it has learned so far, and scatters a little besides. The ball hits the wall the angle m off, at the wall L·tan m.",
+        "throw_numbers": "The scatter σ = 2.2° is what Spang and colleagues measured before the throwers put the goggles on; at 2 m that is 7.7 cm. The ring is 40 cm across inside and the ball 7 cm (assumed): it goes through if it lands less than 16.5 cm from the middle. Only the sideways miss is computed, since the prisms shift the view only sideways.",
+        "learn": "After each throw the hand moves its aim by the share B of the miss it saw, and keeps the share A of what it learned before. With A below 1 it forgets a little with every throw.",
+        "learn_numbers": "A = 0.99 and B = 0.11 are chosen so the model meets Spang and colleagues' 38 throwers: through prisms of 16° the first 30 throws miss by 5.32° on average (measured 5.30°), and 1.33° are left (their fitted curve: 1.33°).",
+        "closed": "Without the scatter it can be worked out: with the goggles, what lies above the remainder m* shrinks to the share A − B = 0.88 with every throw. The miss never vanishes, because the hand forgets a little with every throw.",
+        "closed_numbers": "So the miss halves about every 5.4 throws, and a twelfth of the deviation is left: at 30 Δ 1.39°, at 2 m 4.9 cm. From the 13th throw on the ball goes through the ring on average. Spang and colleagues too found the adaptation in throwing incomplete, 1.05° still after 120 throws.",
+        "after": "Without the goggles the correction learned is itself the miss, to the other side, and shrinks throw by throw in the same way.",
+        "after_numbers": "After 30 throws with 30 Δ the hand has learned 14.98°: the first ball without the goggles misses by 53.5 cm at 2 m, almost as far as the first one with them. Measured, this after-effect is smaller than what was learned: Spang and colleagues' throwers first missed by 10.7° without the goggles, where the model says 14.67°."
+      },
+      "computed": {
+        "system": "The whole model is a linear first-order recursion, throw by throw: the correction's distance from its goal c* shrinks by the same factor A − B every throw, plus the scatter. Its continuous counterpart is the first-order equation dc/dn = −k·(c − c*), which runs to its limit exponentially in the same way.",
+        "recursion": "The correction runs geometrically to c*; c* lies the remainder m* below the shift s.",
+        "solved": "The throws are computed one after the other. Each throw's scatter comes from a random generator with a fixed seed (Mulberry32, made normal by Marsaglia's polar method), so the same throws always fall the same way; the line without the scatter comes from the same recursion without z. A slider recomputes the same throws with the new goggles; «Start over» takes a new seed, like a new thrower.",
+        "left_out": "Left out: what a thrower makes up at once when the view jumps – Spang and colleagues' throwers missed with their first throw through the goggles by only 80 to 87.5 % of the deviation, without them by 63 to 69 % –, and that the after-effect is smaller than what was learned, as Fernández-Ruiz and Díaz found in every group; a second, slower learning (measured, the miss falls fast at first, then slowly, and after the goggles come off a little remains); up and down, the ball's arc and the time between throws; that everyone learns differently."
+      },
+      "sweet": {
+        "trick": "Your brain knows nothing of the goggles. It only sees how far the ball missed and moves the hand's aim by part of it on the next throw. So the miss shrinks throw by throw, and soon the hand aims almost as far beside the ring it sees as the goggles shift it. That correction stays when the goggles come off – and is now itself the miss, to the other side, until it is unlearned throw by throw in the same way.",
+        "numbers": "With 30 Δ at 2 m the first ball misses by 60 cm. Each throw takes away 11 % of the miss, it halves about every 5.4 throws, and from the 13th throw on the ball goes through the ring on average. After 30 throws the first one without the goggles misses by 53.5 cm, to the other side."
+      },
+      "symbols": {
+        "P": "the prisms' power in prism dioptres",
+        "d": "how far the prisms turn the light",
+        "xs": "how far beside where it hangs the ring is seen",
+        "L": "distance from the eyes to the ring",
+        "n": "the glass's refractive index",
+        "a": "the prism's apex angle",
+        "mn": "the n-th throw's miss, as an angle from the thrower",
+        "sn": "the view's shift at the n-th throw: d with the goggles, 0 without",
+        "cn": "the correction the hand has learned before the n-th throw",
+        "sigma": "a throw's scatter",
+        "zn": "the n-th throw's random number, normally distributed",
+        "xn": "how far from the ring's middle the ball lands",
+        "A": "the share of what was learned the hand keeps from throw to throw",
+        "B": "the share of the miss by which the hand moves its aim",
+        "mstar": "the remainder the miss settles at with the goggles",
+        "n_throws": "throws with the goggles before this one, from 0",
+        "N": "throws with the goggles before they come off",
+        "k": "throws without the goggles since, from 0",
+        "cN": "the correction after the N throws with the goggles",
+        "cstar": "the correction the hand runs to with the goggles",
+        "s": "the view's shift: d with the goggles, 0 without"
+      }
+    },
+    "checks": {
+      "cases": {
+        "goggles": {
+          "dioptre": {
+            "title": "30 prism dioptres at 2 m: 60 cm",
+            "setting": "Fernández-Ruiz and Díaz's goggles of 30 Δ, the ring 2 m away.",
+            "reads": "A prism of 1 Δ shifts by 1 cm at 100 cm; P = 100·tan d. Fernández-Ruiz and Díaz had people throw through sheets of 10, 20 and 30 dioptres at a cross 2 m in front of them.",
+            "why": "Checks how the page turns the goggles' power into a shift. By hand: 30 · 1 cm/m · 2 m = 60 cm."
+          },
+          "apex": {
+            "title": "A thin prism for 10 Δ: a wedge of 11.42°",
+            "setting": "Fernández-Ruiz and Díaz's weakest goggles, 10 Δ, as a thin glass prism with n = 1.5.",
+            "reads": "P = 100·tan d; a prism with the apex angle a and the refractive index n turns the light by d = (n − 1)·a.",
+            "why": "Checks the apex angle the page shows. By hand: d = arctan 0.1 = 5.711°, a = 5.711°/0.5 = 11.42°. n = 1.5 is an assumed glass."
+          },
+          "settle": {
+            "title": "What is left through 30 Δ: 1.392°",
+            "setting": "The page's goggles, 30 Δ, after many throws.",
+            "reads": "In these models one adjusts for a fraction of the previous error on each trial (learning fraction) and retains only a fraction of what had been learnt (retention fraction): S(i+1) = A·S(i) + B·e(i). Without forgetting, adaptation would end complete; with forgetting, never.",
+            "why": "Checks the page's closed form for what is left against the rule itself, applied 3000 times by hand: 1.392° remain, a twelfth of the 16.70°.",
+            "step": "No source gives the remainder as a formula. The rule with a single state, c ← A·c + B·(s − c), stands still where c = A·c + B·(s − c), so at c* = B·s/(1 − A + B); the miss s − c* is s·(1 − A)/(1 − A + B), with A = 0.99 and B = 0.11 exactly s/12."
+          },
+          "first": {
+            "title": "The first throw through 16°: 16° against a measured 13.5°",
+            "setting": "Prisms of 16° as Spang and colleagues', the ring 2 m away: the first throw.",
+            "reads": "Spang and colleagues: the first throw missed by 14.0° on average, 87.5 % of the prisms' deviation (to the right, 24 throwers), to the left by −12.7°, 80 % (16 throwers); all 38 together 13.5°. Kitazawa and colleagues found in pointing a first miss of about the whole displacement.",
+            "why": "Checks how far the first ball through the goggles misses. The model aims at the ring where it is seen and misses by the whole 16°; the throwers made up an eighth to a fifth at once. A fifth is allowed."
+          },
+          "after": {
+            "title": "The first 30 throws without the goggles: −3.99° against a measured −3.48°",
+            "setting": "Prisms of 16°, the ring 2 m away: 120 throws with the goggles, then 30 without.",
+            "reads": "Spang and colleagues, all 38 throwers: −3.48° on average over the first 30 throws after taking the goggles off, with them before 5.30°, 2.27°, 1.30° and 1.05° in blocks of 30. Fernández-Ruiz and Díaz: the adaptation was larger than the after-effect in every group.",
+            "why": "Checks the after-effect: at the first throw without the goggles the model has all it learned as the miss, 14.67°, where 10.7° were measured. Averaged over 30 throws the gap shrinks to 15 %. A fifth is allowed, as for the first throw."
+          },
+          "share": {
+            "title": "What a throw takes away: 11 % against about 9 %",
+            "setting": "The page's goggles, 30 Δ: the second throw against the first.",
+            "reads": "Fernández-Ruiz and Díaz after Kitazawa and colleagues: in some conditions each trial takes away about 9 % of the preceding error. Kitazawa and colleagues: errors decreased with trials by an amount proportional to the error in the preceding trial.",
+            "why": "Checks the learning share B: after the first throw the hand moves its aim by 11 % of the miss, so the second is 11 % smaller. The source is about pointing, not throwing, and holds «in some conditions»: a quarter is allowed."
+          }
+        }
+      },
+      "symbols": {
+        "goggles_xs": "shift at the wall",
+        "goggles_P": "the prisms' power",
+        "goggles_L": "distance to the ring",
+        "goggles_d": "the light's deviation",
+        "goggles_a": "the prism's apex angle",
+        "goggles_n": "refractive index",
+        "goggles_c": "correction learned",
+        "goggles_s": "the view's shift",
+        "goggles_AB": "retention and learning share",
+        "goggles_mstar": "what is left after many throws",
+        "goggles_m1": "the first throw's miss",
+        "goggles_mbar": "mean miss of the 30 throws without the goggles",
+        "goggles_m": "a throw's miss",
+        "goggles_m12": "the first and the second throw's miss",
+        "goggles_B": "learning share"
+      }
+    }
+  }
+}

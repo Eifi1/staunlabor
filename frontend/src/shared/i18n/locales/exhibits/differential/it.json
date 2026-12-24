@@ -1,0 +1,190 @@
+{
+  "experiments": {
+    "differential": {
+      "at": {
+        "bend": "Un’auto percorre una curva a destra. La ruota posteriore sinistra rotola sul cerchio più grande e deve andare più lontano della destra. Se fossero entrambe fisse su un solo asse, almeno una dovrebbe slittare. I kart e alcuni tram viaggiano così.",
+        "gears": "Accanto, il meccanismo dell’asse posteriore è aperto. Il motore fa girare una corona dentata con una gabbia. Nella gabbia due piccoli ingranaggi conici sono liberi su un perno e ingranano, a sinistra e a destra, con uno più grande, unito alla sua ruota. Sterzi, e poi metta una ruota sul ghiaccio."
+      },
+      "view_scene": "L’auto vista dall’alto e, accanto, gli ingranaggi conici del suo asse posteriore",
+      "view_trick": "Il piccolo ingranaggio tra i due grandi: diritto, in curva, una ruota trattenuta",
+      "view_chart": "La pendenza massima secondo l’aderenza di una ruota, aperto e bloccato",
+      "play": {
+        "title": "Sterzare, e una ruota sul ghiaccio",
+        "hint": "Sterzi a sinistra e a destra e osservi i piccoli ingranaggi. Poi: «Sul ghiaccio».",
+        "scene": "Marcia",
+        "scene_bend": "Curva",
+        "scene_ice": "Sul ghiaccio",
+        "axle": "Differenziale",
+        "axle_open": "aperto",
+        "axle_locked": "bloccato",
+        "ice": "Ghiaccio sotto",
+        "ice_none": "nessuna",
+        "ice_left": "sinistra",
+        "ice_right": "destra",
+        "ice_both": "entrambe",
+        "ice_short": "ghiaccio",
+        "steer": "Sterzata",
+        "steer_hint": "L’angolo medio delle ruote anteriori, positivo verso destra. A fondo corsa, a 32°, l’auto di questa pagina ha bisogno di un cerchio di 11,7 m.",
+        "track": "Carreggiata",
+        "track_hint": "La distanza tra le due ruote posteriori, da mezzeria a mezzeria. Solo essa stabilisce quanta strada in più fa la ruota esterna.",
+        "slope": "Pendenza",
+        "slope_hint": "Ciò che l’auto deve salire. I segni: la pendenza massima con una ruota sul ghiaccio (aderenza 0,1), 5 % aperto e 25 % bloccato, e con entrambe sull’asfalto 45 %.",
+        "grip": "Aderenza sul ghiaccio",
+        "grip_hint": "Quale parte del suo carico una ruota può al massimo trasmettere come spinta. Per il ghiaccio 0,10 è il valore usuale; misurato, varia molto. Asfalto asciutto: 0,9.",
+        "caption_bend": "A sinistra l’auto dall’alto: le ruote posteriori rotolano su due cerchi attorno a un punto e a ogni quarto di giro lo pneumatico lascia una macchia di colore. A destra l’asse posteriore visto da dietro, un dente o un raggio di ogni parte dipinto di scuro.",
+        "caption_ice": "A sinistra l’auto dall’alto sulla sua salita; le frecce mostrano la spinta di ogni ruota posteriore. Se non sale, la trattengono i freni delle ruote anteriori. A destra l’asse posteriore visto da dietro.",
+        "above": "dall’alto",
+        "behind": "da dietro",
+        "per_ten": "per 10 m dell’auto",
+        "asks": "{{slope}} % chiede {{need}} N",
+        "per_turn": "giri per giro della gabbia",
+        "tile_left": "Sinistra, percorso",
+        "tile_right": "Destra, percorso",
+        "tile_quarter": "Esterna in più, quarto di curva",
+        "quarter_note": "uguale con ogni raggio",
+        "tile_circle": "Cerchio della ruota più esterna",
+        "no_circle": "diritto, nessun cerchio",
+        "tile_front_left": "Sterzata ant. sinistra",
+        "tile_front_right": "Sterzata ant. destra",
+        "tile_need": "Spinta necessaria",
+        "tile_most": "Spinta possibile",
+        "tile_left_nm": "Coppia a sinistra",
+        "tile_right_nm": "Coppia a destra",
+        "tile_open": "Massima, aperto",
+        "tile_locked": "Massima, bloccato",
+        "status": {
+          "straight": "Diritto: le due ruote percorrono la stessa strada e i piccoli ingranaggi non girano sul loro perno.",
+          "way_right": "Curva a destra, raggio {{radius}} m: per 10 m dell’auto la ruota sinistra ha {{outer}} m di strada, la destra {{inner}} m.",
+          "way_left": "Curva a sinistra, raggio {{radius}} m: per 10 m dell’auto la ruota destra ha {{outer}} m di strada, la sinistra {{inner}} m.",
+          "evens": "I piccoli ingranaggi girano sul loro perno e compensano.",
+          "scrubs": "Bloccato, entrambe girano alla stessa velocità: ogni pneumatico slitta per il {{scrub}} % della strada.",
+          "level": "In piano, in questo modello, l’auto non ha bisogno di spinta per continuare: rotola con qualsiasi aderenza.",
+          "climbs": "L’auto sale: le servono {{need}} N e le ruote posteriori insieme potrebbero spingere con {{most}} N.",
+          "left_spins": "La ruota sinistra slitta, due volte più veloce della gabbia, e la destra sta ferma. Entrambe spingono ugualmente poco, {{most}} N insieme; ne servirebbero {{need}} N.",
+          "right_spins": "La ruota destra slitta, due volte più veloce della gabbia, e la sinistra sta ferma. Entrambe spingono ugualmente poco, {{most}} N insieme; ne servirebbero {{need}} N.",
+          "both_spin": "Entrambe le ruote posteriori slittano: insieme spingono con {{most}} N, ne servirebbero {{need}} N."
+        }
+      },
+      "model": {
+        "bend_intro": "In curva tutte e quattro le ruote rotolano su cerchi attorno allo stesso punto, che sta sul prolungamento dell’asse posteriore. Le due ruote posteriori distano tra loro la carreggiata, e così un cerchio è più grande dell’altro.",
+        "ways": "La strada è angolo per raggio. Sottraendo l’una dall’altra, il raggio scompare: resta l’angolo di cui gira l’auto per la carreggiata.",
+        "bend_numbers": "Con una carreggiata di 1,5 m sono 2,36 m in un quarto di curva e 9,42 m in un cerchio intero, in un parcheggio come su una strada larga. Con una sterzata di 20° il centro dell’asse posteriore segue un raggio di 7,4 m: per 10 m la ruota esterna deve fare 11,0 m, quella interna 9,0 m.",
+        "ackermann": "Perché nemmeno davanti uno pneumatico slitti di lato, ogni ruota anteriore deve stare perpendicolare al proprio raggio. Quella interna sterza quindi di più: con 20° al centro, 22° contro 18° (sterzo di Ackermann).",
+        "gears_intro": "Il motore fa girare la gabbia, non le ruote. La gabbia porta in giro i piccoli ingranaggi sul loro perno, e questi spingono uno grande per lato.",
+        "average": "È fissata solo la somma: la gabbia gira alla media delle due ruote. Di quanto una va più veloce, l’altra va più lenta. Come la somma si ripartisce lo decide la strada.",
+        "small": "Così veloci girano i piccoli ingranaggi sul loro perno. Diritto vi stanno fermi e trascinano entrambi i lati come un cuneo. Questa pagina calcola con 16 e 10 denti.",
+        "torque": "Un piccolo ingranaggio è una bilancia a bracci uguali: se premesse di più a sinistra che a destra, semplicemente girerebbe via. Perciò le due ruote ricevono sempre la stessa coppia, qualunque sia la loro velocità. L’attrito nel meccanismo qui è trascurato.",
+        "ice_intro": "Quando una ruota sta sul ghiaccio, l’equità diventa uno svantaggio: l’altra non riceve più di quanto questa riesca a trasmettere. Con il blocco le ruote sono unite, e ciascuna spinge quanto il suo fondo consente.",
+        "push": "Aperto conta due volte l’aderenza più debole; bloccato, la somma delle due. Carico per aderenza è la spinta massima di una ruota.",
+        "ice_numbers": "I numeri di questa pagina: aderenza 0,9 su asfalto asciutto, 0,1 sul ghiaccio, 1400 kg, metà dei quali sull’asse posteriore (ipotesi). Su una pendenza del 10 % all’auto servono 1366 N. Aperto, ogni ruota trasmette 342 N, 683 N insieme, e l’auto resta ferma. Bloccato, la ruota sull’asfalto spinge con 1025 N, e l’auto sale.",
+        "remedies": "Per questo fuoristrada, autocarri e trattori hanno spesso un blocco. Altre auto frenano la ruota che slitta: allora questa assorbe più coppia, e altrettanta va all’altra."
+      },
+      "computed": {
+        "system": "Qui non occorre simulare nulla passo per passo: da sterzata, carreggiata e passo seguono le strade, e da queste le velocità. In salita basta un equilibrio: la spinta delle ruote posteriori deve reggere la parte del peso che tira verso valle.",
+        "slope": "Spinta contro la forza della salita: massa e gravità si semplificano. Con una ruota sul ghiaccio è al massimo il 5 % aperto e il 25 % bloccato; con entrambe su asfalto asciutto il 45 %, purché il motore sia abbastanza forte.",
+        "solved": "Si suppone una piccola auto con passo di 2,7 m, carreggiata di 1,5 m e pneumatici con raggio di rotolamento di 0,3 m e larghi 0,2 m, a passo d’uomo, 1 m/s. A fondo corsa le serve un cerchio di 11,7 m.",
+        "left_out": "Trascurati: lo slittamento degli pneumatici sotto carico e ad alta velocità, dove gli angoli di Ackermann non valgono più; la resistenza al rotolamento; lo spostamento del carico verso il retro in salita; che una ruota che slitta aderisce meno di una sul punto di slittare; l’attrito nel meccanismo; il rapporto tra motore e gabbia. Che un asse bloccato ripartisca la spinta in parti uguali finché entrambe le ruote aderiscono è un’ipotesi."
+      },
+      "sweet": {
+        "trick": "Il piccolo ingranaggio è libero sul suo perno. Spingendo il perno, trascina entrambi i lati. Se un lato resta indietro, vi rotola sopra, e l’altro avanza esattamente di altrettanto. Così un albero fa girare due ruote a velocità diverse: stabilisce solo la media.",
+        "price": "Il prezzo: preme anche ugualmente forte sui due lati. Se una ruota sta sul ghiaccio, decide da sola quanto spingono entrambe. In questo modello, con una ruota sul ghiaccio, l’auto sale il 5 % aperto e il 25 % bloccato."
+      },
+      "trick": {
+        "caption": "Il piccolo ingranaggio di fronte, a sinistra e a destra i bordi dei due grandi. Le frecce mostrano fin dove arrivano ciascun bordo e il perno: il perno è sempre a metà.",
+        "straight": "diritto",
+        "bend": "in curva",
+        "held": "destra ferma"
+      },
+      "chart": {
+        "caption": "Una ruota sul fondo dell’asse orizzontale, l’altra su asfalto asciutto: la pendenza massima. I punti mostrano l’aderenza scelta per il ghiaccio.",
+        "slope": "Pendenza massima in %",
+        "grip": "Aderenza di una ruota"
+      },
+      "symbols": {
+        "s": "strada della ruota posteriore esterna e di quella interna",
+        "phi": "angolo di cui l’auto gira nella curva",
+        "R": "raggio della curva, al centro dell’asse posteriore",
+        "w": "carreggiata: distanza tra le ruote posteriori",
+        "delta": "sterzata media delle ruote anteriori",
+        "delta_io": "sterzata della ruota anteriore interna e di quella esterna",
+        "L": "passo: distanza tra gli assi",
+        "omega_lr": "velocità di rotazione della ruota sinistra e della destra",
+        "omega_k": "velocità di rotazione della gabbia",
+        "omega_z": "velocità di rotazione dei piccoli ingranaggi sul loro perno",
+        "Z": "denti di un ingranaggio grande, qui 16",
+        "z": "denti di un ingranaggio piccolo, qui 10",
+        "M_lr": "coppia sulla ruota sinistra e sulla destra",
+        "M_k": "coppia sulla gabbia",
+        "F": "spinta massima dell’asse posteriore, aperto e bloccato",
+        "F_any": "spinta massima dell’asse posteriore: riga superiore aperto, inferiore bloccato",
+        "mu": "aderenza sotto la ruota sinistra e la destra",
+        "N": "carico su una ruota posteriore",
+        "m": "massa dell’auto",
+        "g": "accelerazione di gravità",
+        "theta": "angolo della salita; la sua tangente per 100 è la pendenza in percento"
+      }
+    },
+    "checks": {
+      "cases": {
+        "differential": {
+          "twice": {
+            "title": "Una ruota ferma: l’altra al doppio",
+            "setting": "La ruota sinistra sul ghiaccio, pendenza del 10 %, differenziale aperto: la destra sta ferma.",
+            "reads": "La velocità di rotazione di un albero è la media di quelle degli altri. Nel caso estremo una ruota sta ferma e l’altra gira al doppio.",
+            "why": "Verifica la media dove si nota di più. A mano: la gabbia gira a 1 m/s ÷ 0,3 m = 3,33 rad/s; con una ruota a zero, all’altra restano 6,67 rad/s."
+          },
+          "inner": {
+            "title": "La ruota anteriore interna su un raggio di 5 m: 32,4°",
+            "setting": "Una sterzata media di 28,4° a destra, che porta l’asse posteriore su un raggio di 5 m.",
+            "reads": "Le equazioni di Ackermann seguono da tre triangoli rettangoli con il passo l e le distanze r, r − w/2 e r + w/2 dal centro di rotazione: tan φ = l/r, tan φᵢ = l/(r − w/2), tan φₒ = l/(r + w/2).",
+            "why": "Verifica che la ruota interna sterzi di più, e di quanto. A mano: arctan(2,7 m ÷ (5 m − 0,75 m)) = 32,4°."
+          },
+          "circle": {
+            "title": "A fondo corsa: un cerchio di 11,7 m",
+            "setting": "La sterzata massima di questa pagina, 32° al centro.",
+            "reads": "Il raggio di sterzata tra marciapiedi si esprime in modo semplificato come passo diviso per il seno dell’angolo di sterzo più mezza larghezza dello pneumatico. L’angolo è qui quello della ruota anteriore esterna.",
+            "why": "Verifica il cerchio della ruota più esterna. A mano: asse posteriore a 4,32 m, ruota esterna a 28,0°, 2 · (2,7 m ÷ sen 28,0° + 0,1 m) = 11,7 m."
+          },
+          "extra": {
+            "title": "Un cerchio intero: 9,42 m in più all’esterno",
+            "setting": "La curva della pagina, sterzata di 20°, carreggiata di 1,5 m, un giro completo.",
+            "reads": "In curva le ruote esterne devono percorrere più strada di quelle interne, perché corrono su un raggio maggiore.",
+            "why": "Verifica la strada di entrambe le ruote su un cerchio intero. A mano: 2π · 8,17 m − 2π · 6,67 m = 9,42 m.",
+            "step": "La fonte dice che la ruota esterna fa più strada, non quanta. La lunghezza di un cerchio è 2π per il raggio; i raggi differiscono della carreggiata w, quindi le lunghezze di 2π·w."
+          },
+          "seventy": {
+            "title": "La ruota sul ghiaccio slitta a 70 N·m: anche l’altra ne riceve solo 70",
+            "setting": "La ruota sinistra su un ghiaccio così scivoloso che slitta a 70 N·m (aderenza 0,068), pendenza del 10 %.",
+            "reads": "Uno pneumatico può cominciare a slittare già a 70 N·m, perché è sul ghiaccio. Poiché alle due ruote agisce sempre la stessa coppia, neanche quella che aderisce riceve più di 70 N·m, molto meno di quanto serve per muovere il veicolo.",
+            "why": "Verifica l’uguaglianza delle coppie sull’esempio della fonte. A mano: 70 N·m a sinistra, quindi 70 N·m a destra, benché la ruota destra stia sull’asfalto."
+          },
+          "locked": {
+            "title": "Bloccato con una ruota sul ghiaccio: 25 %",
+            "setting": "La ruota sinistra sul ghiaccio (0,1), la destra su asfalto asciutto (0,9), differenziale bloccato, pendenza del 25 %.",
+            "reads": "Bloccato, le due ruote girano alla stessa velocità e ciascuna può applicare tanta forza quanta ne consente la sua aderenza. Aderenze: 0,1 su ghiaccio bagnato e 0,9 su asfalto asciutto; per il ghiaccio 0,10 è il valore rappresentativo e le misure variano molto.",
+            "why": "Verifica la pendenza massima con il blocco. A mano: (0,1 + 0,9) ÷ 4 = 0,25, cinque volte il 5 % senza.",
+            "step": "La fonte non indica alcuna pendenza. Ogni ruota posteriore porta un quarto del peso (ipotesi), N = m·g·cos θ/4; la spinta (0,1 + 0,9)·N deve reggere m·g·sen θ, quindi tan θ = (0,1 + 0,9)/4."
+          }
+        }
+      },
+      "symbols": {
+        "differential_omega_lr": "velocità di rotazione della ruota sinistra e della destra",
+        "differential_omega_K": "velocità di rotazione della gabbia",
+        "differential_w": "carreggiata: distanza tra le ruote posteriori",
+        "differential_l": "passo: distanza tra gli assi",
+        "differential_r": "raggio della curva, al centro dell’asse posteriore",
+        "differential_M": "coppia sulla ruota sinistra e sulla destra",
+        "differential_mu": "aderenza sotto la ruota sinistra e la destra",
+        "differential_N": "carico su una ruota posteriore",
+        "differential_m": "massa dell’auto",
+        "differential_g": "accelerazione di gravità",
+        "differential_theta": "angolo della salita; la sua tangente per 100 è la pendenza in percento",
+        "differential_phi_i": "sterzata della ruota anteriore interna",
+        "differential_phi_o": "sterzata della ruota anteriore esterna",
+        "differential_D": "diametro del cerchio che serve alla ruota più esterna",
+        "differential_b": "larghezza dello pneumatico",
+        "differential_ds": "strada in più della ruota posteriore esterna in un cerchio intero"
+      }
+    }
+  }
+}

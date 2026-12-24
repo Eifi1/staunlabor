@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "rijke": {
+      "at": {
+        "tubes": "Senkrechte Rohre stehen nebeneinander, oben und unten offen. In jedem steckt ein Drahtgitter, das elektrisch geheizt wird, bis es glüht. Je nach Länge heult jedes Rohr in einem anderen Ton – eine Orgel aus heisser Luft.",
+        "grid": "Sitzt das Gitter ein Viertel der Rohrlänge über dem unteren Ende, heult das Rohr, solange das Gitter heiss ist. Sitzt es in der Mitte oder in der oberen Hälfte, bleibt das Rohr stumm, so heiss das Gitter auch glüht. Wo muss es sitzen, und warum dort?"
+      },
+      "view": "Das Rohr aufrecht mit dem geheizten Gitter, der kühlen Luft darunter und der warmen darüber; daneben die stehende Welle, Druck und Luftbewegung. Das Gitter lässt sich verschieben.",
+      "play": {
+        "title": "Das Gitter verschieben",
+        "hint": "Schieben Sie das heisse Gitter im Rohr hinauf oder hinab, in der Zeichnung oder am Regler. Wo heult das Rohr, wo bleibt es stumm?",
+        "grid": "Höhe des Gitters",
+        "grid_hint": "Wie hoch das Gitter über dem unteren Ende des Rohrs sitzt. Die Striche zeigen ein Viertel und die Hälfte der Länge. Höher als drei Viertel rechnet die Seite nicht.",
+        "heat": "Gitter heizen",
+        "heat_hint": "Das Gitter glüht und wärmt die Luft, die hindurchströmt. Ausgeschaltet verstummt das Rohr.",
+        "warming": "Erwärmung der Luft",
+        "warming_hint": "Um wie viel wärmer die Luft das Gitter verlässt, als sie gekommen ist. Mehr Wärme zieht mehr Luft durch das Rohr und braucht mehr Heizleistung.",
+        "sound_hint": "Spielt den Ton des Rohrs als reinen Sinuston, so stark, wie die gezeichnete Schwingung gerade ist.",
+        "volume": "Lautstärke",
+        "caption": "Das Rohr aufrecht, breiter gezeichnet, als es ist. Unten strömt kühle Luft (blau) zum Gitter, oben steigt die warme (orange), zehnmal langsamer gezeichnet, als sie strömt. Rechts die stehende Welle, verlangsamt wie unter einer Stroboskoplampe: Der Druck schwingt in der Mitte am stärksten, die Luft an den Enden. Die Schwingung wächst und schwindet mit der berechneten Rate; wie laut das Rohr wird, rechnet die Seite nicht.",
+        "pressure": "Druck",
+        "motion": "Luft",
+        "tone": "Ton",
+        "growth": "Anwachsrate",
+        "power": "Heizleistung",
+        "draft": "Aufwind",
+        "verdict": "Das Rohr heult mit dem Gitter zwischen {{lowest}} und {{highest}} cm über dem unteren Ende, am stärksten bei {{best}} cm, gut einem Viertel seiner Länge. In der Mitte und darüber bleibt es stumm, wie stark Sie auch heizen.",
+        "verdict_none": "Bei dieser Erwärmung heult das Rohr nirgends: Die Wärme facht die Schwingung schwächer an, als die Verluste sie dämpfen. Heizen Sie stärker – in der oberen Hälfte bleibt es aber auch dann stumm.",
+        "onset": "Nötige Erwärmung hier",
+        "onset_w": "Heizleistung dafür",
+        "tenfold": "Zehnmal stärker in"
+      },
+      "chart": {
+        "rate": "Rate",
+        "place": "Höhe des Gitters",
+        "drive": "Anfachung durch die Wärme",
+        "losses": "Verluste",
+        "sounds": "Hier heult das Rohr",
+        "here": "Sie sind hier",
+        "caption": "Wie stark die Wärme die Schwingung anfacht, über der Höhe des Gitters, bei {{warming}} K Erwärmung. Wo die Anfachung die Verluste (gestrichelt) übertrifft, heult das Rohr: die Fläche. In der oberen Hälfte ist sie negativ, dort dämpft die Wärme."
+      },
+      "change": {
+        "title": "Das Rohr ändern",
+        "hint": "Ein anderes Rohr, ein anderer Raum.",
+        "length": "Länge des Rohrs",
+        "length_hint": "Ein längeres Rohr klingt tiefer. Es wird auch schwerer angefacht: Die Wärme kommt um eine feste Zeit zu spät, und die ist ein kleinerer Teil seiner langsameren Schwingung.",
+        "diameter": "Durchmesser",
+        "diameter_hint": "Ein weiteres Rohr klingt etwas tiefer, denn die Endkorrektur wächst, und braucht für dieselbe Erwärmung mehr Leistung. Das Rohr bleibt mindestens fünfmal so lang wie weit.",
+        "air": "Temperatur der Luft",
+        "air_hint": "Die Luft im Raum und im Rohr. Wärmer klingt das Rohr höher, mit der Wurzel der absoluten Temperatur.",
+        "losses": "Verluste",
+        "losses_hint": "Wie schnell eine Schwingung ohne Wärme abklingt: durch Reibung an der Wand und den Schall, den die offenen Enden abgeben. Die Seite nimmt 10 pro Sekunde an, eine eigene Wahl.",
+        "tone": "Ton",
+        "end": "Endkorrektur je Ende",
+        "onset": "Nötige Erwärmung bei einem Viertel",
+        "onset_w": "Heizleistung dafür"
+      },
+      "model": {
+        "intro": "Ein Rohr, oben und unten offen, ist eine Orgelpfeife. In ihrem tiefsten Ton schwingt eine halbe Welle zwischen den Enden. In der Mitte schwingt der Druck am stärksten, an den offenen Enden kaum, denn dort ist draussen. Die Luft dagegen schwingt an den Enden am weitesten auf und ab, in der Mitte gar nicht.",
+        "tone": "Der Ton einer offenen Pfeife: eine halbe Welle über die Länge L′. Der Knoten des Drucks liegt etwas ausserhalb jedes Endes, 0.6133 Radien (Levine und Schwinger). Rijkes eigenes Rohr, 80 cm lang und 3.5 cm weit, bei 20 °C: 343.2 m/s, je Ende 1.07 cm mehr, 208.9 Hz. Ohne die Endkorrektur wären es 214.5 Hz: Sie senkt den Ton um 2.6 %. Von 0 °C auf 40 °C steigt der Ton um 7.1 %, von 201.7 auf 215.9 Hz.",
+        "rayleigh": "Warum heult das Rohr? Lord Rayleigh: Wärme, die der Luft im Moment der stärksten Verdichtung zugeführt wird, facht die Schwingung an; im Moment der stärksten Verdünnung dämpft sie sie. Das heisse Gitter gibt umso mehr Wärme ab, je schneller frische, kühle Luft vorbeiströmt. Der Aufwind trägt die Luft stetig nach oben, die Schwingung lässt sie auf und ab schwanken: Die Wärme schwankt mit, ein wenig verspätet. Diese Verspätung bringt einen Teil der Wärme in den Takt des Drucks.",
+        "drive": "So schnell facht die Wärme die Schwingung an, pro Sekunde. Der letzte Faktor ist Druck mal Luftbewegung am Gitter: unten positiv, in der Mitte null, wo die Luft nicht schwingt, oben negativ, wo die Wärme dämpft. Am grössten ist er 5.4 mm unter einem Viertel der Länge, bei 19.5 cm; die Endkorrekturen schieben ihn hinab.",
+        "losses": "Ohne Wärme klingt jede Schwingung ab: Die Luft reibt an der Wand, und die offenen Enden geben Schall ab. Die Seite fasst das in eine einzige Rate δ, 10 pro Sekunde, eine eigene Wahl.",
+        "growth": "Übertrifft die Anfachung die Verluste, wächst ein Hauch von Schall von selbst an, und das Rohr heult.",
+        "numbers": "Erwärmt das Gitter die Luft um 500 K, heult Rijkes Rohr mit dem Gitter zwischen 11.3 und 30.0 cm, am stärksten bei 20.9 cm. Bei 20 cm wächst der Schall mit 3.2 pro Sekunde und ist in 0.72 s zehnmal so stark; die Heizung gibt dort 1030 W, etwa das Kilowatt, das Rijke brauchte. Bei 800 K reicht die Zone von 6.8 bis 33.9 cm; unter 353 K heult das Rohr bei 20 cm gar nicht. In der Mitte facht die Wärme nichts an, darüber dämpft sie: Bei 60 cm stirbt jede Schwingung mit 32.8 pro Sekunde."
+      },
+      "symbols": {
+        "f": "Ton des Rohrs",
+        "c": "Schallgeschwindigkeit in der Luft des Rohrs",
+        "l": "Länge des Rohrs",
+        "l_eff": "Länge mit den Endkorrekturen",
+        "r": "Radius des Rohrs",
+        "theta": "Temperatur der Luft",
+        "drive": "Anfachung durch die Wärme",
+        "omega": "Kreisfrequenz des Tons",
+        "tau": "Verspätung der Wärme hinter der Luftbewegung",
+        "warming": "Erwärmung der Luft am Gitter",
+        "room": "Temperatur der Luft, absolut",
+        "x": "Höhe des Gitters über dem unteren Ende",
+        "end": "Endkorrektur je Ende",
+        "growth": "Anwachsrate: positiv wächst der Schall, negativ klingt er ab",
+        "losses": "Verluste: so schnell klingt eine Schwingung ohne Wärme ab",
+        "draft": "Geschwindigkeit der kühlen Luft, die zum Gitter aufsteigt",
+        "discharge": "Abflussbeiwert, 0.65",
+        "gravity": "Erdbeschleunigung",
+        "column": "Höhe der warmen Luftsäule über dem Gitter",
+        "power": "Heizleistung",
+        "rho": "Dichte der Luft im Raum",
+        "cp": "Wärmekapazität der Luft bei festem Druck",
+        "area": "Querschnitt des Rohrs",
+        "heat": "Wärme des Gitters: ihre Schwankung und ihr Mittel",
+        "swing": "Schwankung der Luftgeschwindigkeit am Gitter",
+        "t": "Zeit",
+        "wire": "Durchmesser des Drahts, 0.5 mm",
+        "s": "Eigenwert der Schwingung: Realteil das Anwachsen, Imaginärteil die Kreisfrequenz",
+        "k": "Stärke der Kopplung von Wärme und Schwingung",
+        "a": "Gezeichnete Schwingung, als Anteil ihrer vollen Grösse"
+      },
+      "computed": {
+        "system": "Gerechnet wird in Ihrem Browser, mit denselben Formeln wie im Rechenkern der Seite. Der Ton des Rohrs ist eine Eigenschwingung; die Wärme verschiebt ihren Eigenwert, und wird sein Realteil positiv, wächst sie an. Was die Wärme an das Gitter bringt, ist der Aufwind.",
+        "draft": "Die warme Luftsäule über dem Gitter, h hoch, zieht unten Luft an wie ein Kamin (der Kamineffekt, mit C = 0.65). Die Heizung gibt dieser Luft ihre Wärme. Ein tiefer sitzendes Gitter hat eine höhere Säule über sich, zieht mehr Luft durch und braucht für dieselbe Erwärmung mehr Leistung: bei 500 K ganz unten 1190 W, bei 20 cm 1030 W, bei 60 cm 595 W. Bei 20 cm steigt die Luft mit 1.77 m/s.",
+        "lag": "Die Wärme eines Drahts wächst mit der Wurzel der Geschwindigkeit der Luft, die ihn umströmt (Kings Gesetz): Schwankt die Geschwindigkeit um einen Anteil, schwankt die Wärme um die Hälfte davon. Sie folgt verspätet, um τ = 0.2 d/ū (Lighthill); der Draht ist 0.5 mm dick, eine eigene Wahl. Bei 20 cm und 500 K sind das 4.2° einer Schwingung – wenig, aber genug.",
+        "root": "Auf die tiefste Schwingung des Rohrs bezogen, gibt das eine Gleichung für s mit einer Lösung nahe bei iω: Ihr Imaginärteil ist der Ton, ihr Realteil das Anwachsen. In erster Ordnung ist er genau die Anfachung D von oben; die genaue Lösung, mit dem Newton-Verfahren gesucht, weicht bei 20 cm um weniger als ein Tausendstel davon ab.",
+        "swell": "Wie laut das Rohr wird, sagt das Modell nicht, denn es ist linear. Die gezeichnete Schwingung a wächst darum mit der Rate g aus einem Rauschen von einem Tausendstel und wird bei voller Grösse gehalten, die einfachste Form einer Schwingung, die von selbst anfängt; oder sie klingt mit g ab. Beides ist eine geschlossene Formel, so ist jedes Bild genau, wie lang es auch dauert.",
+        "drawing": "Die Zeichnung zeigt das Rohr breiter, als es ist, und die stehende Welle verlangsamt, wie eine Stroboskoplampe knapp neben dem Ton sie zeigt; die Luft strömt zehnmal langsamer, als sie es täte.",
+        "left_out": "Weggelassen: die warme Luft über dem Gitter, die den Ton eines echten Rohrs anhebt und seinen besten Platz verschiebt – die Seite rechnet das ganze Rohr bei der Raumtemperatur; der Teil der Wärme im Takt der Luftbewegung, der den Ton ebenfalls verschiebt; die Wand, die die warme Luft kühlt; die Verluste als eine einzige Rate; der Widerstand des Gitters gegen den Aufwind und seine Wärme durch Leitung und Strahlung; wie laut das Rohr wird (Heckl fand, dass die Wärme nicht mehr linear antwortet, sobald die Luft um ein Drittel des Aufwinds schwankt); die höheren Töne des Rohrs. Über drei Viertel der Höhe rechnet die Seite nicht: Dort ist die warme Säule so kurz, dass der Aufwind fast stillsteht."
+      },
+      "sweet": {
+        "trick": "Der Trick: Das Gitter braucht zwei Dinge zugleich. Die Luft muss dort schwingen, damit seine Wärme schwankt – am stärksten an den Enden. Und der Druck muss dort schwingen, damit die Wärme ihn antreibt – am stärksten in der Mitte. Das Produkt der beiden ist bei einem Viertel am grössten. In der oberen Hälfte schwingt die Luft gegen den Druck: Dort kommt die Wärme im falschen Moment und dämpft.",
+        "numbers": "Darum ist der Platz des Gitters nicht heikel, solange es in der unteren Hälfte sitzt: Bei 500 K heult Rijkes Rohr von 11.3 bis 30.0 cm. Der beste Platz liegt bei der Seite bei 20.9 cm, 4.5 % über dem Viertel, denn weiter oben ist der Aufwind schwächer, und die Wärme kommt etwas später.",
+        "sources": "Rijke fand es 1859 an einem Glasrohr von etwa 0.8 m Länge und 3.5 cm Durchmesser, das Gitter etwa 20 cm über dem Ende; elektrisch geheizt brauchte es etwa 1 kW. Lord Rayleigh erklärte es mit seinem Kriterium. Mit 1 kW bei 20 cm erwärmt das Gitter der Seite die Luft um 488 K, und der Schall wächst mit 2.9 pro Sekunde."
+      },
+      "trick": {
+        "pressure": "Druck",
+        "motion": "Luftbewegung",
+        "product": "Druck × Luftbewegung",
+        "share": "Anteil am Grössten",
+        "place": "Höhe im Rohr",
+        "caption": "Wie stark Druck und Luft in der tiefsten Schwingung schwingen, über der Höhe im Rohr, und ihr Produkt (gestrichelt): unten positiv, bei einem Viertel am grössten, in der Mitte null, oben negativ."
+      }
+    },
+    "checks": {
+      "cases": {
+        "rijke": {
+          "tone": {
+            "title": "Der Ton von Rijkes Rohr",
+            "setting": "Rijkes Rohr, 80 cm lang und 3.5 cm weit, bei 20 °C.",
+            "reads": "Eine Pfeife, an beiden Enden offen, schwingt mit einer halben Welle über ihre Länge; ihre offenen Enden sind Knoten des Drucks. Eine Pfeife mit endlichem Durchmesser wirkt etwas länger, 0.6133 Radien je Ende (Levine und Schwinger). Bei 20 °C läuft der Schall mit 343.2 m/s.",
+            "why": "Prüft den Ton, den die Seite spielt: 208.90 Hz gegen 208.89 Hz von Hand. Die 343.2 m/s der Tabelle sind die 343.215 m/s der Seite, gerundet."
+          },
+          "warm": {
+            "title": "Ein wärmerer Raum",
+            "setting": "Rijkes Rohr bei 40 °C statt bei 0 °C.",
+            "reads": "Die Schallgeschwindigkeit in trockener Luft wächst mit der Wurzel der absoluten Temperatur, c ≈ 331.32 m/s × √(1 + θ/273.15), und der Ton einer Pfeife mit ihr.",
+            "why": "Prüft, wie der Ton mit der Temperatur steigt: von 0 °C auf 40 °C um den Faktor √(313.15/273.15) = 1.0707, genau wie von Hand."
+          },
+          "middle": {
+            "title": "Das Gitter in der Mitte",
+            "setting": "Rijkes Rohr, das Gitter bei 40 cm, in der Mitte, die Luft um 500 K erwärmt.",
+            "reads": "In der Mitte hat die tiefste Schwingung ihren grössten Druck, aber die Luft schwingt dort nicht. Eine Wärmequelle in der Mitte spürt keine Luftbewegung, ihre Wärme schwankt nicht, und sie kann die Schwingung weder anfachen noch dämpfen.",
+            "why": "Prüft die Null in der Mitte: Die Anfachung der Seite ist dort null, bis auf die letzte Stelle von sin(π)."
+          },
+          "quarter": {
+            "title": "Der beste Platz",
+            "setting": "Rijkes Rohr, die Luft um 500 K erwärmt.",
+            "reads": "Rayleighs Kriterium: Wärme im Moment der stärksten Verdichtung facht die Schwingung an. Folgt die Wärme der Luftbewegung etwas verspätet, ist das Produkt von Druck und Wärme bei etwa einem Viertel der Länge am grössten.",
+            "why": "Prüft, wo die Seite das Gitter am besten findet: bei 20.9 cm statt 20.0 cm, 4.5 % darüber. Die Quellen sagen «etwa» ein Viertel. Die Endkorrekturen schieben den Platz 5.4 mm hinab, der Aufwind 1.4 cm hinauf: Weiter oben ist er schwächer, und die Wärme kommt später. Darum lässt der Fall 5 % zu."
+          },
+          "upper": {
+            "title": "Die obere Hälfte",
+            "setting": "Rijkes Rohr, das Gitter bei 60 cm, die Luft um 800 K erwärmt.",
+            "reads": "Sitzt das Gitter in der oberen Hälfte, bleibt das Rohr stumm. Wer eine Flamme von unten ins Rohr schiebt, hört den Ton bis etwa zu einem Viertel anwachsen, dann abnehmen und ab der Mitte verstummen.",
+            "why": "Prüft die stumme Hälfte: Die Seite liest das Anwachsen an 60 Stellen von der Mitte bis drei Viertel hinauf und bei 40 Erwärmungen von 20 bis 800 K – nirgends heult das Rohr."
+          },
+          "rijke": {
+            "title": "Rijkes eigenes Rohr",
+            "setting": "Rijkes Rohr, das Gitter bei 20 cm, mit 1 kW geheizt: die Luft um 488 K erwärmt.",
+            "reads": "Rijke nahm ein Glasrohr von etwa 0.8 m Länge und 3.5 cm Durchmesser, ein Drahtgitter etwa 20 cm über dem einen Ende, in der unteren Hälfte. Elektrisch geheizt brauchte es etwa 1 kW, und der Ton hielt an.",
+            "why": "Prüft, dass Rijkes Rohr mit seiner Heizung heult: Mit 1 kW wächst der Schall bei der Seite mit 2.9 pro Sekunde, und ab 678 W heult es.",
+            "step": "Die Verluste von 10 pro Sekunde und der Draht von 0.5 mm sind eine eigene Wahl der Seite. Darum prüft der Fall die Grössenordnung, nicht das Watt."
+          }
+        }
+      },
+      "symbols": {
+        "rijke_f": "Ton der Pfeife",
+        "rijke_n": "Nummer der Schwingung, 1 für die tiefste",
+        "rijke_v": "Schallgeschwindigkeit",
+        "rijke_L": "Länge des Rohrs",
+        "rijke_Lp": "Länge mit den Endkorrekturen",
+        "rijke_r": "Radius des Rohrs",
+        "rijke_c": "Schallgeschwindigkeit in trockener Luft",
+        "rijke_theta": "Temperatur der Luft",
+        "rijke_I": "Rayleigh-Integral: Druck mal Wärmeschwankung, über eine Schwingung gemittelt",
+        "rijke_T": "Dauer einer Schwingung",
+        "rijke_p": "Druckschwankung",
+        "rijke_q": "Schwankung der abgegebenen Wärme",
+        "rijke_u": "Schwankung der Luftgeschwindigkeit",
+        "rijke_tau": "Verspätung der Wärme",
+        "rijke_x": "Höhe des Gitters über dem unteren Ende",
+        "rijke_count": "Zahl der Stellen, an denen das Rohr heult",
+        "rijke_P": "Heizleistung",
+        "rijke_g": "Anwachsrate des Schalls"
+      }
+    }
+  }
+}

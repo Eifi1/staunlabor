@@ -1,0 +1,192 @@
+{
+  "experiments": {
+    "voltaic": {
+      "at": {
+        "lemon": "Egy citromban horganyzott szög és rézérme áll, és nem érnek egymáshoz. A közéjük kötött feszültségmérő körülbelül 0,9 V-ot mutat.",
+        "row": "Egy világító dióda sötét marad rajta. De ha több citromot sorba kötünk, az egyik rezét a következő cinkjéhez, halványan világít.",
+        "volta": "1800. március 20-án Alessandro Volta leírta a londoni Royal Societynek az első elemet: sok egymásra rakott fémpár, köztük sós vízzel átitatott karton vagy szövet. Úgy vélte, az áram a fémek érintkezéséből ered, és a sós vizet mellékesnek tartotta."
+      },
+      "view_scene": "Felvágott citromok sorban, mindegyikben két fémlap, és egy lámpa a vezetéken",
+      "view_chart": "Az áram egy–tizenkét citromnál",
+      "view_trick": "A feszültség, ha cinksó vagy rézsó kerül az oldatba",
+      "metals": {
+        "zinc": "Cink",
+        "iron": "Vas",
+        "nickel": "Nikkel",
+        "copper": "Réz"
+      },
+      "metals_the": {
+        "zinc": "a cink",
+        "iron": "a vas",
+        "nickel": "a nikkel",
+        "copper": "a réz"
+      },
+      "lamps": {
+        "red": "piros LED",
+        "white": "fehér LED",
+        "bulb": "izzó",
+        "resistor": "1000 Ω"
+      },
+      "chart": {
+        "axis_current": "Áram (mA)",
+        "axis_lemons": "Citromok a sorban",
+        "most": "legfeljebb {{most}} mA",
+        "caption": "Az áram a citromok számától függően. A diódán addig semmi sem folyik, amíg a sor feszültsége nem elég neki. Minden további citrom kevesebb áramot ad hozzá, mint az előző; a szaggatott határt egyetlen sor sem éri el."
+      },
+      "trick": {
+        "zinc": "cinksó: a feszültség csökken",
+        "copper": "rézsó: nincs hatása",
+        "daniell": "szaggatott: ha a réz részt venne",
+        "axis_shift": "A feszültség változása (mV)",
+        "axis_salt": "oldott só, hányszoros",
+        "caption": "Mit tesz a cink és a réz közti feszültség savban, ha több só van oldva. Lefelé tartó vonal: cinksó a Nernst-egyenlet szerint; a mögötte lévő sáv a híg sósavban mért meredekség a hibájával, egyenesként rajzolva. Vízszintes: rézsó, a mérés szerint hatástalan. Szaggatott: mit tenne a rézsó, ha rézionok vennék fel az elektronokat."
+      },
+      "play": {
+        "title": "Citromok sorba kötve",
+        "hint": "Válasszon két lapot és egy lámpát, és kössön sorba citromokat. A «Míg világít» annyit vesz, amennyi a diódának kell. Az óra addig jár, amíg áram folyik: másodpercenként negyedórát, legfeljebb egy napot.",
+        "until": "Míg világít",
+        "left": "Bal lap",
+        "right": "Jobb lap",
+        "lamp": "A vezetéken",
+        "lemons": "Citromok a sorban",
+        "lemons_hint": "Minden további citrom hozza a feszültségét és a belső ellenállását is.",
+        "resistance": "Belső ellenállás citromonként",
+        "resistance_hint": "Mennyire nehéz az áramnak átjutni a citromon. A nagyobb, egymáshoz közelebbi lapok csökkentik. A jel: 1727 Ω, egy citromon végzett mérésből.",
+        "caption": "A felvágott citromok. Pontok a vezetéken: elektronok útban a mínusz lapról a plusz lapra. A lében: a feloldódó fém ionjai, a sav hidrogénionjai (H⁺), a plusz lapnál pedig hidrogénbuborékok (H₂). A pontok tempója és száma rajzolt, nem számított.",
+        "current_tile": "Áram",
+        "electrons_tile": "Elektron másodpercenként",
+        "trillion": "billió",
+        "cell_tile": "Egy citrom, mérve",
+        "table_tile": "A táblázat szerint",
+        "open_tile": "A sor lámpa nélkül",
+        "lamp_tile": "A lámpán",
+        "dissolved_tile": "Feloldva citromonként",
+        "gas_tile": "Hidrogén citromonként",
+        "status": {
+          "same": "Két lap ugyanabból a fémből: egyik sem adja le könnyebben az elektronjait, mint a másik, nincs feszültség.",
+          "dark": "{{open}} V kevés: a diódának körülbelül {{volts}} V kell, és sötét marad. Ebben a modellben {{needed}} citromtól világít.",
+          "lit": "A dióda világít: {{current}} mA folyik át rajta és minden citromon. Mindegyikben oldódik {{metal}}.",
+          "bulb": "Az izzó sötét marad: {{current}} mA folyik, neki {{needs}} mA kell. Egyetlen sor sem ad {{most}} mA-nél többet, bármilyen hosszú is. A teljesítményéhez {{lemons}} ilyen citrom kellene.",
+          "resistor": "Az ellenálláson {{across}} V esik, és {{current}} mA folyik. Nélküle {{open}} V lenne: a többi a citromokban vész el."
+        }
+      },
+      "model": {
+        "intro": "A két lapnál más-más dolog történik. A cinknél atomok mennek ionként a lébe, és elektronokat hagynak a fémben. A réznél a sav hidrogénionjai elektronokat vesznek fel, és gázzá válnak. Hogy mindkettő folytatódjon, az elektronoknak a cinktől a rézhez kell jutniuk, és erre csak a vezeték van.",
+        "reaction": "Egy cinkatom két elektront ad le, két hidrogénion veszi fel őket. Közben a lében ionok vándorolnak, és zárják a kört.",
+        "table_intro": "Hogy két fém közül melyik adja le könnyebben az elektronjait, azt a standardpotenciálok táblázata mondja meg: minden fém a saját sójának oldatában, a hidrogénhez hasonlítva. Minél kisebb az érték, annál könnyebben ad le elektront a fém. A cink −0,76 V-nál áll, a réz +0,34 V-nál.",
+        "table": "Ha mindkét fém a saját sójában áll, a feszültség a két érték különbsége. Cinkre és rézre ez 1,10 V, az 1836-os Daniell-elem feszültsége.",
+        "table_numbers": "A citromban ez nem áll, mert a lében alig van oldott réz. Jerry Goodisman fémpárokat merített négyszázalékos citromsavba, és cinkre és rézre 0,91 V-ot mért. A cink és a nikkel még 0,93 V-ot is adott, ahol a táblázat alapján csak 0,50 V várható. Az oldal ezért minden párnak a mért feszültségét veszi. A réz helyére a hidrogén lép, és rá a Nernst-egyenlet érvényes:",
+        "nernst": "Minél több cink van már oldva, annál kisebb a feszültség; minél savasabb az oldat, annál nagyobb. Az oldott réz nem szerepel benne.",
+        "nernst_numbers": "Tízszer annyi oldott cink 21 °C-on ezen egyenlet szerint 29 mV-ba kerül. Goodisman híg sósavban 30 ± 2 mV-ot mért. Körülbelül 3,8-es pH alatt a feszültség már nem az egyenlet szerint követte a savasságot: valószínűleg azért, mert ott a cink áram nélkül is érezhetően oldódik. Az oldal ezért is mért értékeket vesz.",
+        "current_intro": "A citrom gyenge elem, mert a belseje ellenállásként fékezi az áramot. Sorban a feszültségek összeadódnak, de a belső ellenállások is.",
+        "current": "Amennyivel a sornak több feszültsége van, mint amennyi a diódának magának kell, az hajtja át az áramot a kör minden ellenállásán. Ha a feszültség nem elég, semmi sem folyik. A dióda itt állandó feszültségnek számít (R = 0), az izzó és az ellenállás saját feszültség nélküli ellenállásnak.",
+        "current_numbers": "A belső ellenállás az újdelhi Inter-University Accelerator Centre méréséből származik: egy citrom terhelés nélkül közel 0,9 V-ot adott, 1000 Ω-on 0,33 V-ot, tehát r = 1727 Ω. Ezzel az értékkel két citrom 0,04 mA-t hajt át a piros diódán, három 0,20 mA-t. A szokásos diódák 1 mA-től 20 mA fölé készülnek, ezért csak halványan világít.",
+        "limit": "Minden további citrom ugyanannyi feszültséget és ugyanannyi ellenállást hoz. Az áram ezért az alatt marad, amit egyetlen citrom rövidre zárva adna. És egyik citrom sem ad le E²/(4r)-nél nagyobb teljesítményt.",
+        "limit_numbers": "Az oldal cinkes-rezes citromára ez 0,53 mA és 0,12 mW. Egy zseblámpaizzónak (PR2 típus) 500 mA és 1,19 W kell: legalább 9841 ilyen citrom, méghozzá sok sorban egymás mellett.",
+        "faraday": "Minden feloldott cinkatomhoz két elektron tartozik. A feloldott tömeg ezért az átfolyt I·t töltéssel nő, és a sor minden citromában ugyanakkora (Faraday törvénye).",
+        "faraday_numbers": "Ha a piros dióda három citromról világít, az áram egy óra alatt 0,25 mg cinket old fel citromonként, egy nap alatt 5,9 mg-ot. Közben minden réznél 2,2 mL hidrogén keletkezik."
+      },
+      "computed": {
+        "system": "Amíg semmit sem állítunk át, az áram ebben a modellben állandó. Az idővel két mennyiség nő, minden citromban egyformán gyorsan: a feloldott tömeg, m, és a hidrogén térfogata, V.",
+        "rates": "Mindkettő az áram ütemében nő: két elektronra egy feloldott atom és egy gázmolekula jut. Állandó áramnál ez két egyenes.",
+        "solved": "Az oldal ezért nem számol időlépéseket, hanem az időt a képletekbe helyettesíti. A gáz térfogata 25 °C-ra és 1013 hPa-ra vonatkozik. Az óra 24 óra után megáll.",
+        "left_out": "Az igazi citrom idővel gyengül, és ez itt kimarad: a cink a savas lében áram nélkül is oldódik, hidrogénbuborékok ülnek ki a rézre, és a lapoknál lévő lé elhasználódik. Az igazi dióda nem egyszerre indul be, hanem már valamivel a feszültsége alatt is dereng. A feszültségeket citromsavban mérték, nem gyümölcsben, és egyetlen citrom belső ellenállása szolgál itt minden fémre. Hogy a vas és a nikkel a cinkhez hasonlóan atomonként két elektront ad le, az feltevés."
+      },
+      "sweet": {
+        "trick": "A citromban nem rejtőzik áram. Az elektronok a cinkből jönnek, amely feloldódik: minden cinkatom, amely a lébe megy, kettőt hagy belőlük a szögben. A vezetéken és a lámpán át a rézhez futnak, és ott a sav hidrogénionjai veszik fel őket. A cink és a sav e reakciója szabadítja fel azt az energiát, amely a lámpában világít. A citrom adja a savat, és engedi vándorolni az ionokat; a réz csak továbbadja az elektronokat.",
+        "proof": "Miből látszik ez? Jerry Goodisman kémikus megmérte a lapok tömegét működés előtt és után: a cink könnyebb lett, a réz nem. És sókat oldott híg sósavban, amelybe cink és réz merült. Több oldott cink csökkentette a feszültséget, több oldott réz nem változtatott rajta. Ha rézionok vennék fel az elektronokat, nőnie kellene."
+      },
+      "symbols": {
+        "Zn": "cinkatom a szögben",
+        "Zn2": "cinkion a lében, két elektronja hiányzik",
+        "e": "elektron",
+        "H": "hidrogénion a savból",
+        "H2": "hidrogénmolekula, gáz",
+        "Etab": "feszültség a táblázat szerint",
+        "E0": "a plusz és a mínusz póluson lévő fém standardpotenciálja",
+        "E": "egy citrom feszültsége terhelés nélkül",
+        "Estd": "feszültség, ha minden oldott anyag 1 mol/L és a gáz 1 atm",
+        "Rg": "gázállandó, 8,314",
+        "T": "hőmérséklet",
+        "F": "Faraday-állandó, 96 485",
+        "conc": "a cink- és a hidrogénionok koncentrációja",
+        "pH2": "a hidrogén nyomása",
+        "I": "áram",
+        "n": "citromok száma a sorban",
+        "UD": "a diódának kellő feszültség: 1,7 V piros, 3,4 V fehér",
+        "r": "egy citrom belső ellenállása",
+        "R": "ellenállás a vezetéken",
+        "P1": "egy citrom által leadott teljesítmény",
+        "m": "egy citromban feloldott tömeg",
+        "t": "az idő, amíg áram folyt",
+        "M": "moláris tömeg: cinkre 65,38",
+        "V": "a hidrogén térfogata egy lapnál",
+        "Tgas": "a gáz hőmérséklete, 298",
+        "p": "a levegő nyomása"
+      }
+    },
+    "checks": {
+      "cases": {
+        "voltaic": {
+          "daniell": {
+            "title": "Cink és réz a táblázat szerint: 1,10 V",
+            "setting": "Bal oldalt cink, jobb oldalt réz.",
+            "reads": "Wikipedia, „Daniell cell”: a cink standardpotenciálja −0,7618 V, a rézé +0,340 V, a feszültség terhelés nélkül 1,1018 V. Goodisman táblázatában 1,103 V áll, és mellette a 0,914 V, amelyet citromsavban mért.",
+            "why": "A táblázat szerinti feszültséget ellenőrzi, amelyet az oldal a mért mellé állít."
+          },
+          "loaded": {
+            "title": "Egy citrom 1000 Ω-on: 0,33 V",
+            "setting": "Egy citrom cinkkel és rézzel, egy 1000 Ω-os ellenállás.",
+            "reads": "Inter-University Accelerator Centre, Újdelhi: a réz és a cink közti feszültség közel 0,9 V; az ellenállással 0,33 V-ra csökken. Wikipedia: a belső ellenállás a két feszültségből és az ellenállásból adódik.",
+            "why": "Azt ellenőrzi, hogy az oldal citroma 1000 Ω-on annyira esik vissza, mint a mért. Belső ellenállása ebből a mérésből való; az oldalon 0,335 V van, mert terhelés nélkül 0,914 V-tal számol 0,9 V helyett. A megengedett eltérés 2%."
+          },
+          "slope": {
+            "title": "Több oldott cink csökkenti a feszültséget",
+            "setting": "Egy citrom cinkkel és rézzel; a trükk ábrája.",
+            "reads": "Goodisman: a cink-szulfáttal híg sósavban, nem citromban végzett méréseire illesztett egyenes meredeksége −0,0130 ± 0,0008 V az ln[Zn²⁺] egységenként; a rézionoknak nincs hatásuk.",
+            "why": "A Nernst-egyenletet cinkatomonként két elektronnal, 21 °C-on −0,0127 V, a méréssel veti össze. A megengedett eltérés a mérés hibája, 6%."
+          },
+          "three": {
+            "title": "Három citrom a piros diódán: 0,20 mA",
+            "setting": "Három citrom cinkkel és rézzel, egyenként 1727 Ω, és a piros dióda.",
+            "reads": "Wikipedia: a piros diódán körülbelül 1,7 V esik; ezt a feszültséget kivonjuk a forráséból, a maradékot pedig Ohm törvénye szerint elosztjuk.",
+            "why": "Az oldal által mutatott áramot ellenőrzi: (3 · 0,914 V − 1,7 V)/(3 · 1727 Ω) = 0,2011 mA.",
+            "step": "Citromokra egyik forrás sem számolja ki. Sorban a három citrom feszültsége és belső ellenállása összeadódik; a feszültségek összegéből lejön a diódáé."
+          },
+          "zinc": {
+            "title": "Egy nap alatt 5,9 mg cink",
+            "setting": "Három citrom a piros diódán, 24 órán át.",
+            "reads": "Wikipedia: állandó áramnál a tömeg m = I·t·M/(F·v), ahol v az ion vegyértéke. IUPAC: a cink atomtömege 65,38.",
+            "why": "Azt ellenőrzi, mennyi cink oldódik fel minden citromban: 0,2011 mA · 86 400 s · 65,38 g/mol/(2 · 96 485 C/mol) = 5,887 mg."
+          },
+          "bulb": {
+            "title": "Citromok egy izzóhoz: 9841",
+            "setting": "Tizenkét citrom cinkkel és rézzel, és az izzó.",
+            "reads": "Wikipedia: egy forrás akkor adja le a legnagyobb teljesítményt, ha a külső ellenállás akkora, mint a belső. A PR2 izzó adatlapja: 2,38 V, 0,50 A, 1,19 W.",
+            "why": "A szabályzók alatt álló számot ellenőrzi: 1,19 W osztva 0,1209 mW-tal, felfelé kerekítve.",
+            "step": "Ha a külső ellenállás r, a feszültség fele esik rajta, és a teljesítmény (E/2)²/r = E²/(4r). Ennél többet egyik citrom sem ad, akárhogy kötjük is össze őket; az izzó teljesítménye osztva ezzel az értékkel tehát a lehető legkisebb szám."
+          }
+        }
+      },
+      "symbols": {
+        "voltaic_Etab": "feszültség a táblázat szerint",
+        "voltaic_E0": "a réz és a cink standardpotenciálja",
+        "voltaic_U": "feszültség az ellenálláson",
+        "voltaic_E": "egy citrom feszültsége terhelés nélkül, 0,914 V",
+        "voltaic_R": "ellenállás, 1000 Ω",
+        "voltaic_r": "egy citrom belső ellenállása, 1727 Ω",
+        "voltaic_Zn": "a cinkionok koncentrációja",
+        "voltaic_Rg": "gázállandó",
+        "voltaic_T": "hőmérséklet, 294,15 K",
+        "voltaic_F": "Faraday-állandó",
+        "voltaic_I": "áram",
+        "voltaic_UD": "a piros dióda feszültsége",
+        "voltaic_m": "feloldott cink citromonként",
+        "voltaic_t": "idő",
+        "voltaic_M": "a cink moláris tömege",
+        "voltaic_N": "a citromok legkisebb száma",
+        "voltaic_P": "az izzó teljesítménye"
+      }
+    }
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "siren": {
+      "notes": "do,do♯,re,re♯,mi,fa,fa♯,sol,sol♯,la,la♯,si",
+      "at": {
+        "disc": "Ante usted gira un disco con anillos de agujeros. Acerque la boquilla a un anillo: un chorro de aire sopla a través de los agujeros que pasan, y el disco silba. Si gira más rápido, el tono sube.",
+        "chord": "Cuatro anillos tienen 24, 30, 36 y 48 agujeros. Sople sobre los cuatro a la vez y oirá un acorde mayor. ¿Sigue siendo un acorde mayor cuando el disco gira el doble de rápido?"
+      },
+      "view_disc": "El disco de frente con sus anillos de agujeros; soplado: {{holes}} agujeros",
+      "view_spectrum": "Arriba, cuánto está abierta la boquilla a lo largo del tiempo; abajo, las líneas del tono sobre la frecuencia",
+      "view_trick": "Los tonos de los cuatro anillos según la velocidad, ambos ejes logarítmicos: cuatro rectas paralelas",
+      "play": {
+        "title": "Soplar la sirena",
+        "hint": "Elija un anillo o arrastre la boquilla de anillo en anillo, y haga girar el disco más rápido o más lento. ¿Qué pasa con el acorde?",
+        "caption": "El disco de frente, dibujado {{slow}} veces más lento de lo que gira. Arriba, la boquilla sobre su anillo; se ilumina en la medida en que un agujero la abre. Dentro, el anillo de Seebeck con huecos desiguales.",
+        "blow": "Boquilla en",
+        "ring": "{{holes}} agujeros",
+        "seebeck_ring": "{{holes}} (Seebeck)",
+        "chord": "Acorde: los cuatro",
+        "speed": "Velocidad",
+        "speed_hint": "Vueltas por minuto. Los discos de Seebeck giraban de 6 a 12 veces por segundo, de 360 a 720 por minuto; la página empieza en 660.",
+        "sound_hint": "Toca las líneas de los anillos soplados como tonos sinusoidales puros, cada una tan fuerte como su fracción de la más fuerte, de {{low}} a {{high}} Hz.",
+        "volume": "Volumen",
+        "tone": "Tono",
+        "turns": "Vueltas por segundo",
+        "lower": "Línea del tono grave, fracción de la del agudo",
+        "status": {
+          "one": "{{hz}} Hz: {{note}}, {{cents}} cents",
+          "seebeck": "{{hz}} Hz ({{note}}) y, una octava más abajo, la repetición del patrón, {{low}} Hz ({{below}})",
+          "chord": "{{notes}}: de {{low}} a {{high}} Hz"
+        },
+        "verdict": "Un acorde mayor a cualquier velocidad. Cada anillo silba agujeros por vueltas, y los cuatro están siempre en la proporción 24 : 30 : 36 : 48, es decir 4 : 5 : 6 : 8. Si el disco gira más rápido, los cuatro tonos suben en el mismo factor; al doble de velocidad, cada uno sube una octava.",
+        "third": "Tercera mayor, 30 : 24",
+        "fifth": "Quinta, 36 : 24",
+        "ratio": "Octava, 48 : 24"
+      },
+      "spectrum": {
+        "time": "Arriba, los soplos durante {{ms}} ms",
+        "axis": "Frecuencia (Hz)",
+        "caption": "Arriba, cuánto está abierta la boquilla, durante dos repeticiones del patrón; abajo, las líneas del tono, cada una tan alta como su fracción de la más fuerte, en el color de su anillo. A trazos, el espectro de un solo soplo: las líneas quedan bajo él."
+      },
+      "change": {
+        "title": "Cambiar el disco",
+        "hint": "Qué ancho tienen el agujero y la boquilla, y qué desiguales son los huecos del anillo de Seebeck.",
+        "hole": "Ancho del agujero, fracción de la separación",
+        "hole_hint": "La página toma un quinto, como los agujeros de Seebeck de unos 2° cada 10°. A la mitad, agujero y puente tienen el mismo ancho.",
+        "nozzle": "Ancho de la boquilla, fracción de la separación",
+        "nozzle_hint": "Un décimo en la página. Con 0, cada soplo es un rectángulo; con agujero y boquilla de media separación, un triángulo.",
+        "shift": "Anillo de Seebeck: cada segundo hueco más corto en",
+        "shift_hint": "Como fracción de la separación. En Seebeck: 9½° y 10½° son el 5 %, 9° y 11° el 10 %, 5° y 7° un sexto.",
+        "open": "Soplo, fracción del tiempo",
+        "lower": "Anillo de Seebeck: línea del tono grave"
+      },
+      "model": {
+        "intro": "Cada agujero que pasa ante la boquilla deja pasar un breve soplo de aire. Un anillo de N agujeros en un disco que da n vueltas por segundo deja pasar N · n soplos por segundo: esa es la frecuencia del tono. El anillo de 24 agujeros a 11 vueltas por segundo da 264 soplos, un tono de 264 Hz.",
+        "tone": "La frecuencia del tono: agujeros por vueltas por segundo. La sirena E 57, con 9 aberturas, aúlla a 420 Hz a 2800 vueltas por minuto, y lo mismo el anillo de 36 agujeros a 700.",
+        "rings": "Los anillos están a radios en la proporción de sus agujeros, de modo que en cada anillo los agujeros quedan igual de separados. A 11 vueltas por segundo, los cuatro anillos dan 264, 330, 396 y 528 Hz.",
+        "chord": "Dos anillos juntos suenan en la proporción de sus agujeros, a cualquier velocidad. 4 : 5 : 6 es una tríada mayor en entonación justa, y con la octava: do, mi, sol y el do siguiente. La tercera mayor justa 5 : 4 mide 386,3 cents, la quinta justa 3 : 2 702,0 cents; en el piano son 400 y 700.",
+        "puff": "Cómo es un soplo lo deciden el agujero y la boquilla. La página toma ambos como ranuras de bordes rectos: el agujero de a veces la separación entre dos agujeros, la boquilla de b. Cuando el agujero se desliza sobre la boquilla, esta se abre de forma uniforme, queda abierta y vuelve a cerrarse. En el disco de la página, el agujero mide un quinto de la separación y la boquilla un décimo, como en Seebeck: sus agujeros de unos 2° cada 10°, su tubito de vidrio «algo más estrecho que los agujeros».",
+        "lines": "Los soplos se repiten con cada agujero; por eso el tono solo contiene múltiplos de f, los armónicos. Qué tan fuerte es el k-ésimo lo dice la forma del soplo: en el disco de la página 0,37, 0,28, 0,17 y 0,07 para los cuatro primeros, y el quinto falta del todo, porque cinco anchos de agujero caben exactamente en una separación. Con una boquilla tan estrecha como se quiera, cada soplo se vuelve un rectángulo; con agujero y boquilla de media separación, un triángulo con solo armónicos impares.",
+        "seebeck": "El anillo más interior es el de Seebeck: 18 agujeros, pero cada segundo hueco un 10 % más corto y el siguiente un 10 % más largo, como en su anillo de huecos de 9° y 11°. El patrón solo se repite tras dos agujeros: a 11 vueltas, junto a las líneas en 198 Hz y sus múltiplos aparecen líneas en 99 Hz y sus múltiplos impares.",
+        "pairs": "Las líneas del anillo de Seebeck, en múltiplos de la mitad de la frecuencia. Con el agujero y la boquilla de la página, la línea en 99 Hz tiene solo el 17,5 % de la intensidad de la línea en 198 Hz; con huecos desiguales en un 5 % (los 9½° y 10½° de Seebeck) es el 8,5 %, con un sexto (5° y 7°) el 31,8 %.",
+        "ear": "¿Qué oyó Seebeck? En los anillos con huecos desiguales, ambos tonos a la vez, a una octava: con 9½° y 10½° el agudo más fuerte, con 9° y 11° el grave algo más fuerte, con 5° y 7° el grave mucho más fuerte, aunque su línea es mucho más débil que la del agudo. La repetición está también en las líneas impares de encima: la de 297 Hz es más del doble de fuerte que la de 99 Hz. Ohm sostenía, en cambio, que un tono solo se oye donde hay una línea. Lo que el oído hace con las líneas, la página no lo calcula."
+      },
+      "symbols": {
+        "f": "frecuencia del tono, soplos por segundo",
+        "N": "número de agujeros del anillo",
+        "n": "vueltas del disco por segundo",
+        "f_N": "tono del anillo de N agujeros",
+        "A_k": "intensidad de la k-ésima línea, como fracción del soplo totalmente abierto",
+        "k": "número de la línea: 1 la fundamental, 2 el primer armónico superior …",
+        "a": "ancho del agujero, como fracción de la separación entre dos agujeros",
+        "b": "ancho de la boquilla, igual",
+        "f_k": "frecuencia de la k-ésima línea",
+        "A_m": "intensidad de la m-ésima línea del anillo de Seebeck",
+        "m": "número de la línea, en mitades de la frecuencia",
+        "G": "espectro de un solo soplo: max(a, b) · sinc(πνa) · sinc(πνb), ν en ciclos por separación",
+        "eps": "cada segundo hueco más corto en esta fracción de la separación, el siguiente más largo",
+        "f_m": "frecuencia de la m-ésima línea",
+        "q": "número del tono en semitonos, contado desde do0; la4 es 69",
+        "c": "distancia a la nota más cercana",
+        "rpm_unit": "rpm"
+      },
+      "computed": {
+        "system": "La página no necesita un bucle en el tiempo: tono, líneas y nombres son fórmulas cerradas, calculadas en su navegador con las mismas fórmulas que el motor de cálculo de la página. Las líneas son la serie de Fourier de cuánto está abierta la boquilla: un trapecio por cada agujero.",
+        "note": "El nombre de un tono: q cuenta los semitonos desde do0; la4, con 440 Hz, es 69. El entero más cercano da la nota, el resto en centésimas los cents. 264 Hz es do4 y 15,6 cents más alto, 330 Hz mi4 y 2,0 cents más alto.",
+        "sound": "El sonido: una sinusoide por cada línea, tan fuerte como su fracción de la más fuerte; de un anillo, las ocho primeras líneas, del anillo de Seebeck dieciséis. El altavoz las toca de 20 a 4000 Hz.",
+        "drawing": "El dibujo gira 40 veces más lento que el disco: si no, en cada imagen pasarían varios agujeros ante la boquilla, y el ojo solo vería un velo. La boquilla se ilumina en la medida en que está abierta.",
+        "left_out": "Se deja fuera: la forma redonda del agujero y de la boquilla, que se abren y se cierran con más suavidad que unos bordes rectos; cómo un soplo se convierte en sonido en la sala, la sala misma y lo fuerte que oye el oído cada línea; cuánto aire lleva un soplo; el arranque y la parada del disco."
+      },
+      "sweet": {
+        "trick": "El truco: aquí un tono es un recuento, soplos por segundo. Si el disco gira más rápido, los cuatro recuentos crecen en el mismo factor, y sus proporciones siguen siendo 24 : 30 : 36 : 48. El oído oye las proporciones como intervalos: el acorde sigue siendo mayor, solo que más agudo.",
+        "numbers": "A 5 vueltas por segundo el acorde suena con 120, 150, 180 y 240 Hz; a 22, con 528, 660, 792 y 1056 Hz, una octava por encima del acorde a 11: cada vez 4 : 5 : 6 : 8.",
+        "sources": "En 1841, August Seebeck, en Dresde, puso de 12 a 120 agujeros en discos de cartón, los hizo girar de 6 a 12 veces por segundo y sopló sobre ellos con un tubito de vidrio. La sirena debe su nombre a Charles Cagniard de la Tour, que construyó una mejorada en 1819."
+      },
+      "trick": {
+        "turns": "Vueltas por segundo, logarítmico",
+        "caption": "Los tonos de los cuatro anillos según la velocidad, ambos ejes logarítmicos: cuatro rectas paralelas. Su distancia es el intervalo, el mismo a cualquier velocidad."
+      }
+    },
+    "checks": {
+      "cases": {
+        "siren": {
+          "ports": {
+            "title": "La E 57: 420 Hz",
+            "setting": "El anillo de 36 agujeros a 700 vueltas por minuto: cuatro veces más agujeros que aberturas tiene la E 57, a un cuarto de su velocidad.",
+            "reads": "El tono de una sirena en hercios es el número de vueltas por segundo por el número de sus aberturas. La sirena E 57, con 9 aberturas, aúlla a 420 Hz a 2800 vueltas por minuto.",
+            "why": "Comprueba la fórmula básica en una sirena real: 9 × 2800/60 = 420 Hz. El anillo de 36 agujeros de la página da el mismo tono a 700 vueltas por minuto: solo cuentan los soplos por segundo."
+          },
+          "tone": {
+            "title": "El tono de la página: 264 Hz",
+            "setting": "El anillo de 24 agujeros a 11 vueltas por segundo, el inicio de la página.",
+            "reads": "El tono de una sirena es la frecuencia de los soplos de aire a través de las aberturas de un disco que gira. Los discos de Seebeck solían dar de 6 a 12 vueltas por segundo, soplados con un tubito de vidrio algo más estrecho que los agujeros.",
+            "why": "A mano: 24 agujeros por 11 vueltas son 264 soplos por segundo, un tono de 264 Hz."
+          },
+          "chord": {
+            "title": "La tercera mayor: 5 : 4",
+            "setting": "Los cuatro anillos a la vez, a 22 vueltas por segundo, el doble de rápido que al inicio.",
+            "reads": "En la entonación justa, un acorde mayor está en la proporción 4 : 5 : 6. Un disco de sirena con anillos de 24, 27, 30, 32, 36, 40, 45 y 48 agujeros toca una escala mayor: divididos por 24, 1, 9/8, 5/4, 4/3, 3/2, 5/3, 15/8, 2.",
+            "why": "Comprueba que el intervalo no depende de la velocidad: también a 22 vueltas, el anillo de 30 agujeros suena exactamente 5/4 veces más agudo que el de 24, 660 Hz frente a 528 Hz."
+          },
+          "pulse": {
+            "title": "Una boquilla estrecha: soplos rectangulares",
+            "setting": "El anillo de 24 agujeros, los agujeros de un quinto de la separación, la boquilla tan estrecha como se quiera.",
+            "reads": "Una onda de pulsos rectangulares de ciclo de trabajo d y altura A tiene la serie de Fourier A·d + (2A/π) · Σ (1/n) · sin(πnd) · cos(nωt).",
+            "why": "Comprueba las líneas: con una boquilla tan estrecha como se quiera, cada soplo es un rectángulo con d = 0,2, y la tercera línea vale (2/π) · sin(0,6π)/3 = 0,2018."
+          },
+          "triangle": {
+            "title": "La mitad de ancho: soplos triangulares",
+            "setting": "El anillo de 24 agujeros, agujero y boquilla de media separación cada uno.",
+            "reads": "El sonido de una sirena mecánica es una onda triangular: las aberturas se abren y se cierran de forma uniforme, y el sonido tiene armónicos en los múltiplos impares de la fundamental. Una onda triangular solo tiene armónicos impares; sus amplitudes caen con el cuadrado de su número.",
+            "why": "Comprueba la forma del soplo: agujero y boquilla de media separación abren la boquilla en triángulos sin pausa. Falta la segunda línea; la tercera tiene 1/9 de la intensidad de la primera."
+          },
+          "seebeck": {
+            "title": "El anillo de Seebeck: la línea del tono grave es débil",
+            "setting": "El anillo de Seebeck de 18 agujeros, cada segundo hueco un 10 % más corto y el siguiente un 10 % más largo, como sus 9° y 11°; agujero y boquilla de la página.",
+            "reads": "Seebeck puso cuatro anillos en un disco: 18 agujeros cada 20°, 36 cada 10°, 36 separados alternadamente 9½° y 10½° y 36 alternadamente 9° y 11°. Los dos últimos daban ambos tonos a la vez, a una octava. En el de 9° y 11° tuvo el grave por algo más fuerte que el agudo; sus agujeros medían unos 2°.",
+            "why": "Comprueba las líneas de un patrón que solo se repite tras dos agujeros: la línea del tono grave tiene solo el 17,5 % de la intensidad de la del agudo, y aun así Seebeck oyó el grave algo más fuerte.",
+            "step": "La página calcula las líneas a partir del espectro de un solo soplo y del factor |cos(πm(1 − ε)/2)| para los dos agujeros de un patrón. El caso las calcula sin ninguno de los dos: coloca los soplos como trapecios sobre las dos separaciones del patrón y suma sus coeficientes de Fourier con 100 000 puntos. Seebeck da lo que oyó, no las líneas."
+          }
+        }
+      },
+      "symbols": {
+        "siren_f": "frecuencia del tono, soplos por segundo",
+        "siren_N": "número de agujeros del anillo; en la E 57, sus aberturas",
+        "siren_n": "vueltas por segundo",
+        "siren_f30": "tono del anillo de 30 agujeros",
+        "siren_f24": "tono del anillo de 24 agujeros",
+        "siren_An": "intensidad de la n-ésima línea, como fracción del soplo totalmente abierto",
+        "siren_line": "número de la línea: 1 la fundamental, 2 el primer armónico superior …",
+        "siren_d": "ciclo de trabajo: fracción del tiempo que dura un soplo, aquí el ancho del agujero",
+        "siren_Am": "intensidad de la m-ésima línea del anillo de Seebeck",
+        "siren_m": "número de la línea, en mitades de la frecuencia del tono agudo",
+        "siren_g": "cuánto está abierta la boquilla, x separaciones después del primer agujero del patrón",
+        "siren_x": "recorrido del disco ante la boquilla, en separaciones entre dos agujeros"
+      }
+    }
+  }
+}

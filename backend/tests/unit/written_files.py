@@ -8,7 +8,9 @@ runs it."""
 from __future__ import annotations
 
 import importlib.util
+import json
 import math
+from functools import cache
 from pathlib import Path
 from typing import Any
 
@@ -84,3 +86,22 @@ def differences(
             return []
         return [f"{where}: {stored!r} in the file, {fresh!r} now"]
     return [] if stored == fresh else [f"{where}: {stored!r} in the file, {fresh!r} now"]
+
+
+@cache
+def words_of(language: str) -> dict[str, Any]:
+    """A language's whole catalogue: the site's words, and each exhibit's from
+    its own file (`locales/exhibits/<exhibit>/<language>.json`)."""
+
+    def lay(into: dict[str, Any], more: dict[str, Any]) -> None:
+        for key, value in more.items():
+            if isinstance(value, dict):
+                lay(into.setdefault(key, {}), value)
+            else:
+                into[key] = value
+
+    locales = Path(__file__).parents[3] / "frontend/src/shared/i18n/locales"
+    words: dict[str, Any] = json.loads((locales / f"{language}.json").read_text(encoding="utf-8"))
+    for file in sorted(locales.glob(f"exhibits/*/{language}.json")):
+        lay(words, json.loads(file.read_text(encoding="utf-8")))
+    return words

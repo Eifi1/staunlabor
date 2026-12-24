@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "rolling": {
+      "at": {
+        "ship": "Con mar gruesa, un portacontenedores navega justo contra las olas. Nada lo empuja hacia un lado. Entonces se inclina un poco, quizá por un movimiento del timón, y con cada segunda ola oscila más.",
+        "storm": "En octubre de 1998, un barco de la clase C11 se balanceó con violencia en el Pacífico Norte. Una investigación posterior mostró que en aquella tormenta era de esperar justamente esto. Se informó de inclinaciones de 35° a 40°. De casi 1300 contenedores en cubierta, un tercio cayó al mar. El barco no volcó.",
+        "page": "Aquí está usted en el puente de un barco modelo de ese tamaño y decide la velocidad y el rumbo. El tiempo corre ocho veces más rápido que en la realidad."
+      },
+      "view_scene": "A la izquierda, el barco de lado sobre las olas y debajo una barra que muestra con qué fuerza se endereza en ese momento. A la derecha, el mismo barco visto desde atrás, inclinado",
+      "view_trace": "La inclinación del barco en los últimos 200 segundos, con una línea por cada cresta que ha pasado por el centro del barco",
+      "view_map": "Mapa de velocidad y altura de las olas: en color, donde crece una inclinación pequeña; un punto para el barco",
+      "view_beat": "Un balanceo completo: arriba la inclinación, abajo la fuerza con que el barco se endereza. Al volver es grande, al alejarse es pequeña",
+      "scene": {
+        "side": "de lado, la proa a la derecha",
+        "behind": "desde atrás",
+        "stiff": "Con qué fuerza se endereza",
+        "calm": "como en agua tranquila",
+        "wave": "una cresta cada {{s}} s",
+        "own": "se balancea en {{s}} s",
+        "time": "tiempo: {{s}} s",
+        "heel": "inclinación {{deg}}°",
+        "over": "volcado"
+      },
+      "trace": {
+        "axis_heel": "inclinación en grados",
+        "axis_time": "segundos",
+        "caption": "La inclinación a la derecha y a la izquierda. Cada línea vertical es una cresta bajo el centro del barco."
+      },
+      "map": {
+        "axis_height": "altura de las olas en metros",
+        "axis_speed": "velocidad en nudos",
+        "grows": "crece una inclinación pequeña",
+        "now": "su barco",
+        "caption": "A qué velocidad y con qué altura de olas crece solo el balanceo en este modelo. El rumbo, el periodo de las olas, el del balanceo y la amortiguación son los que usted ha fijado."
+      },
+      "beat": {
+        "heel": "inclinación",
+        "stiff": "fuerza con que se endereza; línea: agua tranquila",
+        "back": "vuelve",
+        "out": "se aleja",
+        "caption": "Un balanceo del barco del principio, pasado algo más de un minuto. En ese tiempo pasan dos olas."
+      },
+      "play": {
+        "title": "Lleve el barco a través del mar",
+        "hint": "Déjelo correr primero. Busque después con la velocidad una salida de la zona coloreada del mapa. ¿Más rápido o más despacio?",
+        "caption": "A la izquierda, todas las alturas están exageradas tres veces, olas y barco por igual. La proa, la popa y los contenedores son un esbozo.",
+        "nudge": "Empujar",
+        "speed": "Velocidad",
+        "knots": "kn",
+        "speed_hint": "1 nudo son 1,852 km/h.",
+        "heading": "Olas desviadas de la proa",
+        "heading_hint": "0° significa justo de proa.",
+        "height": "Altura de las olas",
+        "period": "Periodo de las olas",
+        "period_hint": "Cada cuánto llegaría una cresta con el barco parado.",
+        "own": "Periodo de balanceo del barco",
+        "own_hint": "Una ida y vuelta en agua tranquila. Depende de la carga.",
+        "damping": "Amortiguación",
+        "damping_hint": "En porcentaje de la crítica, con la que un barco inclinado volvería sin oscilar.",
+        "encounter": "De cresta a cresta",
+        "beats": "Crestas en un periodo de balanceo",
+        "growth": "Dos olas multiplican una inclinación pequeña por",
+        "needed": "Una inclinación pequeña crece con olas desde",
+        "needed_none": "ni siquiera con 15 m",
+        "swing": "Variación de la estabilidad",
+        "largest": "Mayor inclinación hasta ahora",
+        "status": {
+          "grows": "Aquí crece una inclinación pequeña: dos olas la multiplican por {{n}}.",
+          "fades": "Aquí se apaga una inclinación pequeña: tras dos olas queda el {{percent}} %. Con una grande no siempre es así.",
+          "even": "Aquí una inclinación pequeña se queda casi igual.",
+          "largest": "La mayor hasta ahora ha sido de {{deg}}°.",
+          "over": "El barco modelo ha volcado a los {{s}} segundos. Al reiniciar vuelve a enderezarse."
+        }
+      },
+      "sweet": {
+        "trick": "La ola no empuja el barco: cambia la fuerza con que se endereza. La proa y la popa se ensanchan mucho por arriba. Si el centro del barco está en un valle, esos extremos anchos se hunden y el barco se mantiene firme. Si está sobre una cresta, los extremos salen del agua, la línea de flotación se estrecha y el barco se mantiene flojo.",
+        "twice": "Con el ritmo adecuado, el balanceo va así: el barco vuelve a la vertical con mucha fuerza y toma impulso. Luego se aleja hacia el otro lado y solo una fuerza pequeña lo frena. Llega, pues, más lejos que antes. Esto ocurre en ambos lados, dos veces en cada balanceo. Por eso tienen que llegar dos olas por balanceo.",
+        "speed": "El ritmo depende de la velocidad, porque un barco rápido encuentra las olas más a menudo. Con los valores del principio, a 8 nudos bastan olas de 2,2 m para que crezca una inclinación pequeña. A 2 nudos tendrían que medir 8,2 m, a 16 nudos 11,4 m, y a 20 nudos no bastan en este modelo ni 15 m. Por eso la Organización Marítima Internacional, la OMI, aconseja a los capitanes elegir rumbo y velocidad de modo que el tiempo de ola a ola no esté cerca del periodo de balanceo ni de su mitad.",
+        "over": "¿Puede volcar el barco? En este modelo, sí: a 5 nudos con olas de 13 m ocurre a los 108 segundos. El barco de 1998 no volcó, pero perdió un tercio de sus contenedores de cubierta."
+      },
+      "model": {
+        "intro": "Deciden dos ritmos: aquel con el que el barco encuentra las olas y aquel con el que se balancea por sí solo.",
+        "encounter": "Con qué frecuencia encuentran las olas al barco, como frecuencia angular: la de las propias olas y además una parte que crece con la velocidad contra ellas. Cuánto cuenta la velocidad depende, en aguas profundas, solo del periodo de las olas.",
+        "encounter_numbers": "Las olas con un periodo de 15,1 s miden 356 m de largo. A 8 nudos justo contra ellas llega una cresta cada 12,9 s, la mitad de lo que tarda el barco en un balanceo: 25,7 s. Con las olas a 60° de la proa, hacen falta 16 nudos para el mismo ritmo.",
+        "stability": "La altura metacéntrica GM mide con qué fuerza se endereza un barco poco inclinado. Las olas la hacen variar alrededor de su media.",
+        "stability_numbers": "Cuánto, lo tomamos de un ejemplo de cálculo de la sociedad de clasificación ABS para un portacontenedores de la misma eslora y manga: con olas de 15,06 m, GM varía 3,77 m hacia arriba y hacia abajo alrededor de una media de 4,52 m. Es un 83 %. Suponemos que la variación crece con la altura de las olas; con 8 m es un 44 %.",
+        "growth": "Si el ritmo encaja exactamente, un balanceo multiplica una inclinación pequeña por este factor. C impulsa, la amortiguación ζ frena. La fórmula vale mientras C sea pequeña.",
+        "growth_numbers": "Con olas de 8 m y una amortiguación de 0,03 es 1,66, y el cálculo exacto da lo mismo. Así, en cinco balanceos, 2,9° se convierten aquí en 33°. En un ensayo con maqueta sobre el accidente de 1998, también con olas de 8 m, el balanceo creció en cinco oscilaciones de unos pocos grados a más de 30°. Pero la amortiguación no procede de ese ensayo: 0,03 es el valor que supone ABS cuando no hay medición.",
+        "threshold": "El balanceo solo crece, pues, si la estabilidad varía lo suficiente. Eso lo distingue de la resonancia corriente, en la que hasta la fuerza más pequeña tiene algún efecto.",
+        "threshold_numbers": "Con la amortiguación 0,03, C tiene que superar 0,12, lo que corresponde a olas de 2,2 m. Con olas de 8 m el crecimiento cesa en cuanto la amortiguación pasa de 0,11.",
+        "limit": "La inclinación no crece para siempre. Muy inclinado, el barco modelo se endereza con menos fuerza de la que correspondería a su inclinación. Entonces se balancea más despacio y pierde el ritmo. Con los valores del principio llega a 38° y después se queda en 31°.",
+        "held": "Por eso aquí sirve de poco reducir la velocidad cuando el barco ya se balancea mucho: a 2 nudos se apaga una inclinación pequeña, pero un balanceo de más de 40° se mantiene, porque el barco muy inclinado se balancea más despacio y vuelve a encajar con las olas más lentas. A 16 nudos el balanceo se extingue. Es un resultado de este modelo, no un consejo para el puente.",
+        "ship": "Por qué se endereza un barco y de dónde sale GM lo muestra",
+        "pumping": "El mismo truco, dos veces en cada oscilación, lo aprovecha quien tira de la cuerda:",
+        "kapitza": "Un ritmo rápido también puede hacer lo contrario y sujetar algo inestable:"
+      },
+      "computed": {
+        "roll": "Todo el movimiento en una ecuación: la amortiguación y la fuerza que endereza, que varía con las olas. Para inclinaciones pequeñas es la ecuación de Mathieu con amortiguación. El último paréntesis hace que la fuerza desaparezca con la inclinación φᵥ; más allá, el barco vuelca.",
+        "steps": "Se calcula en pasos de 0,05 s con el método de Runge-Kutta. Para φᵥ tomamos 65°. Las tablas de ABS para el barco de ejemplo están entre unos 59° y 70°, según dónde esté la ola. Al principio el barco está inclinado 2°; totalmente vertical, seguiría vertical.",
+        "matrix": "Si crece una inclinación pequeña lo dice una sola ola: convierte la inclinación y la velocidad de giro en valores nuevos, siempre con la misma matriz. Si uno de sus dos valores propios es mayor que 1 en valor absoluto, la inclinación crece de ola en ola (teorema de Floquet).",
+        "needed": "La página encuentra la ola más baja con la que ocurre dividiendo por la mitad: 14 veces entre 0 y 15 m. Así se hace el mapa, nudo a nudo.",
+        "left_out": "Falta mucho de lo que cuenta en el mar: olas de distinta altura y longitud a la vez; el cabeceo y el movimiento vertical, que con olas de proa pueden aumentar aún más la variación; el empuje lateral de las olas oblicuas; una amortiguación que crece con la velocidad y la inclinación; la carga que se desplaza. Suponemos además que la variación es igual con cualquier longitud de ola y hasta 60° de la proa, y que la media de GM es la misma que en agua tranquila."
+      },
+      "symbols": {
+        "omega_e": "ritmo con que el barco encuentra las olas, como frecuencia angular",
+        "omega": "frecuencia angular de las olas para un barco parado",
+        "V": "velocidad del barco",
+        "alpha": "ángulo entre las olas y la proa, 0 de frente",
+        "g": "aceleración de la caída libre",
+        "GM": "altura metacéntrica en un momento",
+        "GM0": "su media",
+        "C": "parte en que varía la estabilidad",
+        "t": "tiempo, desde un valle bajo el centro del barco",
+        "phi_n": "inclinación al final del balanceo n",
+        "zeta": "amortiguación, como parte de la crítica",
+        "phi": "inclinación del barco",
+        "omega_0": "frecuencia angular del balanceo en agua tranquila",
+        "phi_v": "inclinación con la que desaparece la fuerza que endereza",
+        "M": "lo que hace una ola con la inclinación y la velocidad de giro",
+        "rate": "velocidad de giro del balanceo",
+        "Te": "tiempo de cresta a cresta, visto desde el barco"
+      }
+    },
+    "checks": {
+      "cases": {
+        "rolling": {
+          "oblique": {
+            "title": "Oblicuo contra las olas: 12,83 s",
+            "setting": "16 nudos, olas de 15,1 s a 60° de la proa.",
+            "reads": "La fórmula de la OMI para capitanes: periodo de las olas en segundos, velocidad en nudos.",
+            "why": "Comprueba el ritmo con velocidad y rumbo a la vez. La OMI redondea a 3 un número que sería 3,03; de ahí la tolerancia."
+          },
+          "sample": {
+            "title": "El barco de ejemplo de ABS: 8,29 s",
+            "setting": "22,14 nudos justo contra olas de 12,95 s y 15 m de altura.",
+            "reads": "Para esta velocidad, ABS da una frecuencia angular de 0,758 por segundo y un periodo de 8,29 s.",
+            "why": "Comprueba el mismo ritmo con un ejemplo ya calculado."
+          },
+          "storm": {
+            "title": "La tormenta de 1998: dos olas por balanceo",
+            "setting": "7,5 nudos contra olas de 15,4 s y 13,4 m de altura; el barco se balancea en 25,7 s.",
+            "reads": "La investigación halló entre 5 y 10 nudos una relación «cercana a 0,5» entre el ritmo de las olas y el periodo de balanceo.",
+            "why": "Comprueba si la tormenta alcanzó al barco con el ritmo peligroso. 7,5 nudos es el centro del intervalo y «cercana» es impreciso; por eso, un 5 % de tolerancia."
+          },
+          "edge": {
+            "title": "Sin amortiguación a 16 nudos: desde 11,15 m",
+            "setting": "16 nudos contra olas de 15,1 s, sin amortiguación.",
+            "reads": "El borde de la zona en que crecen las soluciones de la ecuación de Mathieu, como serie en las reglas de ABS.",
+            "why": "Comprueba el borde del mapa. La página lo calcula con la matriz; a mano sale de la serie."
+          },
+          "growth": {
+            "title": "Dos olas: 1,66 veces más lejos",
+            "setting": "8 nudos contra olas de 15,1 s y 8 m de altura, amortiguación del 3 %.",
+            "reads": "Una oscilación cuya rigidez varía en la parte f₀ al doble de su ritmo crece con la tasa ¼·f₀·ω.",
+            "why": "Comprueba con qué rapidez crece el balanceo. La fórmula solo es exacta para variaciones pequeñas; por eso, un 1 % de tolerancia.",
+            "step": "De la fuente: a la tasa ¼·C·ω₀ se le resta la amortiguación ζ·ω₀. En un periodo de balanceo 2π/ω₀ resulta el factor e elevado a 2π·(C/4 − ζ). Con C = 0,443 y ζ = 0,03 es 1,66."
+          }
+        }
+      },
+      "symbols": {
+        "rolling_Te": "tiempo de cresta a cresta, visto desde el barco",
+        "rolling_T": "periodo de las olas para un barco parado",
+        "rolling_V": "velocidad",
+        "rolling_alpha": "ángulo entre las olas y la proa",
+        "rolling_omega_e": "ritmo de las olas, como frecuencia angular",
+        "rolling_Tr": "periodo de balanceo del barco",
+        "rolling_p": "cuadrado de la relación entre balanceo y ritmo de las olas",
+        "rolling_q": "intensidad de la variación en la misma medida",
+        "rolling_omega_0": "frecuencia angular del balanceo",
+        "rolling_C": "parte en que varía la estabilidad",
+        "rolling_H": "altura de las olas",
+        "rolling_x": "factor por el que crece la inclinación",
+        "rolling_zeta": "amortiguación, como parte de la crítica"
+      }
+    }
+  }
+}

@@ -11,6 +11,7 @@ import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
 import { CoffeeBuild, CoffeeComputed, CoffeeModel, CoffeeTrick, ROWS, grams } from "./coffee-sections";
 import { MugsView, minutes } from "./coffee-views";
+import { CHECKS } from "./checks/coffee";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeldAnswer, useHeld, type Held } from "./held";
 import { useRunning } from "./play";
@@ -64,6 +65,7 @@ export function CoffeePage() {
   return (
     <ExhibitFrame
       exhibit="coffee"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.coffee.at.mugs")}</p>

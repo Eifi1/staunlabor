@@ -11,6 +11,7 @@ import { BucklingBuild, BucklingComputed, BucklingModel, BucklingTrick, topKg } 
 import { RULER_HUE, RulerView } from "./buckling-views";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/buckling";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeldAnswer, useHeld, type Held } from "./held";
 import { PreviewPending, type PreviewProps } from "./preview-mode";
@@ -80,6 +81,7 @@ export function BucklingPage() {
   return (
     <ExhibitFrame
       exhibit="buckling"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.buckling.at.ruler")}</p>

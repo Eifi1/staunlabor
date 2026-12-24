@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "caesar": {
+      "at": {
+        "wheel": "Due anelli con l’alfabeto stanno uno sull’altro; quello interno gira. Con la D dell’anello interno sotto la a di quello esterno, ogni lettera diventa quella tre posti più avanti: così, si dice, Cesare cifrava le sue lettere.",
+        "write": "Chi conosce lo spostamento rilegge il testo cifrato in un attimo. Chi non lo conosce vede un guazzabuglio di lettere – ma uno in cui ogni lettera ricorre tanto spesso quanto nel testo in chiaro, solo con un altro nome.",
+        "crack": "Qui la pagina forza il vostro testo soltanto da queste frequenze. Accorciatelo finché la pagina sbaglia: quanto testo serve?"
+      },
+      "view_wheel": "Il disco di Cesare: fuori il testo in chiaro, dentro il cifrato, girato dello spostamento",
+      "view_profile": "Quanto spesso ricorre ogni lettera nel testo cifrato, con le quote della lingua",
+      "view_chi": "χ² per ciascuno dei 26 spostamenti",
+      "play": {
+        "title": "Il disco e il testo cifrato",
+        "hint": "Scrivete un testo vostro o prendete l’inizio del libro. La pagina lo sposta e poi cerca lo spostamento soltanto dalle frequenze delle sue lettere – con tante lettere quante gliene lasciate.",
+        "language": "Lingua",
+        "languages": {
+          "de": "Tedesco",
+          "en": "Inglese",
+          "fr": "Francese",
+          "es": "Spagnolo",
+          "it": "Italiano"
+        },
+        "text": "Testo in chiaro",
+        "text_hint": "Ä, ö, ü diventano ae, oe, ue e ß ss; gli altri accenti cadono. Spazi, cifre e punteggiatura restano come sono e non contano.",
+        "source": "Inizio del libro: {{source}}, dal Progetto Gutenberg (pubblico dominio).",
+        "sample": "Inizio del libro",
+        "all": "Tutte le lettere",
+        "shift": "Spostamento",
+        "shift_hint": "Di quanto è girato l’anello interno: 3 era lo spostamento di Cesare, 0 lascia il testo com’è.",
+        "used": "Lettere per forzare",
+        "used_hint": "Solo le prime lettere del testo cifrato, tante quante indicate, entrano nel conteggio.",
+        "cipher": "Testo cifrato",
+        "read": "Spostato indietro di {{shift}}",
+        "caption": "Fuori il testo in chiaro, dentro il cifrato: ogni lettera sta sopra quella in cui si trasforma. A colori la lettera più frequente della lingua e la sua compagna, al centro lo spostamento.",
+        "profile_caption": "Barre: quanto spesso ricorre ogni lettera tra quelle contate del testo cifrato. Punti: le quote della lingua, fatte avanzare dello spostamento supposto. Dove coincidono, lo spostamento è trovato.",
+        "chi_caption": "χ² per ogni spostamento da 0 a 25: più è piccolo, meglio le lettere riportate indietro si adattano alla lingua. La barra più corta è la supposizione, il triangolo lo spostamento vero.",
+        "status": {
+          "right": "Con {{n}} lettere χ² indica lo spostamento {{guess}}: giusto, il testo è forzato.",
+          "wrong": "Con {{n}} lettere χ² indica lo spostamento {{guess}} – sbagliato, è {{shift}}. Troppo poco testo.",
+          "tie": "Con {{n}} lettere gli spostamenti {{tied}} vanno ugualmente bene; il conteggio non può decidere (quello giusto sarebbe {{shift}}).",
+          "empty": "Il testo non ha alcuna lettera che la pagina possa contare."
+        },
+        "figures": {
+          "letters": "Lettere contate",
+          "guess": "Spostamento supposto",
+          "chi": "χ² della supposizione",
+          "rule": "Secondo la lettera più frequente"
+        }
+      },
+      "run": {
+        "title": "Quanto testo serve?",
+        "hint": "La pagina estrae testi a caso secondo le quote delle lettere della lingua, lettera dopo lettera, e forza ciascuno di nuovo dopo ogni lettera. La curva mostra quale quota viene forzata giusta con quante lettere.",
+        "run": "Forzare 1000 testi",
+        "empty": "Ancora nessun testo. Premete «Forzare 1000 testi».",
+        "axis_letters": "lettere",
+        "axis_share": "forzati giusti (%)",
+        "series": "χ² su tutte le lettere",
+        "even": "la metà",
+        "nine": "nove su dieci",
+        "count": "Testi forzati",
+        "even_from": "La metà da lettere",
+        "nine_from": "Nove su dieci da lettere",
+        "at_used": "Giusti con {{n}} lettere",
+        "sample_text": "Ecco com’è il primo testo a caso:"
+      },
+      "trick": {
+        "chi": "χ² su tutte le lettere",
+        "top": "solo la lettera più frequente",
+        "axis_letters": "lettere",
+        "axis_share": "forzati giusti (%)",
+        "nine": "nove su dieci",
+        "caption": "Quota di 1000 testi tedeschi a caso il cui spostamento viene trovato, rispetto alla loro lunghezza: con χ² su tutte le 26 lettere e con la sola più frequente."
+      },
+      "model": {
+        "intro": "Le lettere diventano numeri, a = 0 fino a z = 25, e il disco conta modulo 26: ciò che va oltre la z ricomincia dalla a (Wikipedia, «Caesar cipher»).",
+        "wheel": "Cifrare fa avanzare ogni lettera di k posti, decifrare la riporta indietro di k. Due spostamenti sono uno solo, della loro somma: cifrare due volte non serve.",
+        "fold": "Prima il testo viene ridotto alle 26 lettere: ä, ö, ü diventano ae, oe, ue e ß ss, come le conta la tabella tedesca delle frequenze; gli altri accenti cadono (é in e, ñ in n). Spazi, cifre e punteggiatura restano come sono e non vengono né spostati né contati.",
+        "shares": "Le quote p_j delle lettere: il tedesco secondo Beutelspacher («Kryptologie», 2005), come le elenca la Wikipedia tedesca, e 17,40 %, n 9,78 %, i 7,55 %; con ß come ss una e è il 17,29 % di tutte le lettere. L’inglese secondo Lewand, il francese, lo spagnolo e l’italiano come li elenca la Wikipedia inglese, le loro lettere accentate sommate alla lettera di base.",
+        "chi": "Per ciascuno dei 26 spostamenti k il testo cifrato viene riportato indietro e il suo conteggio confrontato con quello atteso: il χ² di Pearson. Vince lo scarto più piccolo; due uguali fino a un bilionesimo sono un pareggio. L’inizio del romanzo di Kafka (334 lettere) è così forzato dalla sua ottava lettera in poi, con qualunque spostamento.",
+        "chance": "Quanto spesso riesce? Un testo a caso di n lettere viene estratto lettera dopo lettera secondo le quote, ciascuna indipendente dalla precedente – senza parole, senza coppie di lettere. Una sola lettera è sempre una e per χ²: questo è giusto con la probabilità p_e, il 17,29 % in tedesco.",
+        "run": "La quota di testi forzati giusti tra T testi a caso; un pareggio tra più spostamenti conta come testa o croce. I testi tedeschi sono forzati una volta su due da 5 lettere e nove volte su dieci da 14 (10 000 testi; i primi 1000 ci riescono da 13, 99 su 100 da 34). Per nove su dieci l’inglese richiede 17 lettere, il francese e lo spagnolo 14, l’italiano 11 (1000 testi ciascuno).",
+        "keys": "Lo spostamento ha solo 26 chiavi, e 25 di esse cambiano qualcosa; una sostituzione qualsiasi, ogni lettera per un’altra qualsiasi, ne ha 26! ≈ 4,03 · 10²⁶. La distanza di unicità di Shannon dice da quante lettere in poi, in media, una sola chiave dà ancora un testo sensato (Wikipedia, «Unicity distance»):",
+        "unicity": "Con la ridondanza dell’inglese, D = 3,2 bit per lettera, sono 1,47 lettere per lo spostamento e 27,6 per la sostituzione qualsiasi. Chi legge parole forza uno spostamento con poche lettere; il conteggio ne richiede di più, perché vede solo quante volte ricorre una lettera, non dove."
+      },
+      "computed": {
+        "system": "Non ci sono passi di tempo: il conteggio, χ² per tutti i 26 spostamenti, il più piccolo. Per i testi a caso, di nuovo dopo ogni lettera, e per questo con una scorciatoia:",
+        "shortcut": "χ² ordina gli spostamenti come S_k, che conta con i pesi w_j. Quando la lettera i arriva per la (c + 1)-esima volta, ogni S_k cresce di (2c + 1)/w: 26 addizioni per lettera invece di 676.",
+        "draw": "Ogni lettera viene da un numero a caso u tra 0 e 1 del generatore Mulberry32, il testo t dal seme della pagina più t, la sua i-esima lettera dalla i-esima estrazione: allungato alla somma W dei pesi e arrotondato per difetto, cade sulla prima lettera la cui somma cumulata W_j lo supera. Il browser estrae gli stessi testi del server, bit per bit.",
+        "data": "Gli inizi dei libri sono di pubblico dominio, dal Progetto Gutenberg: Kafka, «Die Verwandlung» (1915); Austen, «Pride and Prejudice» (1813); Proust, «Du côté de chez Swann» (1913); Cervantes, «Don Quijote» (1605); Collodi, «Le avventure di Pinocchio» (1883).",
+        "left_out": "Tralasciato: l’ordine delle lettere – coppie e parole, che un lettore usa e il conteggio no; testi le cui quote sono lontane da quelle della loro lingua, come elenchi di nomi o testi senza e; altri alfabeti; cifrari con più di uno spostamento."
+      },
+      "sweet": {
+        "trick": "Uno spostamento cambia solo il nome alle lettere; quante volte ricorre ciascuna resta. Le barre del testo cifrato sono quelle della lingua, fatte avanzare dello spostamento. χ² posa le quote della lingua sul conteggio in ciascuna delle 26 posizioni e prende quella in cui si adattano meglio – con tutte le lettere, anche le rare: una lettera dove la lingua si aspetta una q o una x costa molto.",
+        "numbers": "Basarsi solo sulla lettera più frequente non basta affatto. Con 10 lettere questa regola trova lo spostamento di un testo tedesco una volta su tre, una volta su due solo da 21 lettere, e con 100 lettere ne manca ancora uno su otto. χ² su tutte le lettere indovina l’82 % delle volte con 10 lettere, nove volte su dieci da 13 e sempre da 87."
+      },
+      "symbols": {
+        "x": "numero di una lettera in chiaro, a = 0 fino a z = 25",
+        "y": "numero di una lettera cifrata",
+        "k": "spostamento, da 0 a 25",
+        "ED": "cifrare e decifrare con lo spostamento k",
+        "chi": "χ² di Pearson del cifrato riportato indietro di k, rispetto alla lingua",
+        "C": "quante volte ricorre la lettera i nel cifrato contato",
+        "n": "lettere contate",
+        "p": "quota della lettera j nella lingua",
+        "khat": "lo spostamento supposto, quello con il χ² più piccolo",
+        "P": "quota dei testi di n lettere il cui spostamento viene trovato",
+        "T": "numero di testi a caso",
+        "K": "gli spostamenti con il χ² più piccolo nel testo t, più d’uno in un pareggio",
+        "pe": "quota della lettera più frequente, la e in tedesco",
+        "U": "distanza di unicità, in lettere",
+        "N": "numero di chiavi: 26 per lo spostamento, 26! per la sostituzione qualsiasi",
+        "D": "ridondanza della lingua per lettera",
+        "S": "la somma che ordina gli spostamenti come χ²",
+        "w": "peso della lettera j: la sua quota in millesimi di punto percentuale",
+        "W": "somma di tutti i pesi",
+        "i": "la lettera appena estratta",
+        "c": "quante volte era già uscita",
+        "u": "numero a caso tra 0 e 1",
+        "Wj": "somma cumulata dei pesi fino alla lettera j"
+      }
+    },
+    "checks": {
+      "cases": {
+        "caesar": {
+          "wheel": {
+            "title": "L’esempio di Wikipedia: 35 lettere su 35",
+            "setting": "Inglese, la frase di Wikipedia con tutte le lettere, spostamento 23.",
+            "reads": "Wikipedia cifra con uno spostamento di 3 a sinistra, equivalente a 23 a destra: THE QUICK BROWN FOX JUMPS OVER THE LAZY DOG diventa QEB NRFZH YOLTK CLU GRJMP LSBO QEB IXWV ALD. Come formula, E_n(x) = (x + n) mod 26, con A → 0 fino a Z → 25.",
+            "why": "Verifica il disco della pagina lettera per lettera rispetto al cifrato della fonte: un errore di verso, o nel passaggio oltre la Z, colpirebbe la maggior parte delle 35 lettere."
+          },
+          "worked_key": {
+            "title": "L’esempio di Practical Cryptography: chiave 7",
+            "setting": "Inglese, il testo dell’esempio decifrato, spostamento 7.",
+            "reads": "Practical Cryptography decifra un testo di 162 lettere con ciascuna delle 25 chiavi possibili e calcola per ciascuna χ²(C, E) = Σ (C_i − E_i)²/E_i, C_i contato, E_i atteso. Con la chiave 7 vale 33,67, con tutte le altre più di 460: la chiave era 7.",
+            "why": "Verifica che il χ² più piccolo della pagina cada sulla stessa chiave. La pagina conta con le quote inglesi di Lewand, che usa anche il calcolatore della fonte, e ottiene χ² = 30,7 alla chiave 7 invece di 33,67, e 1631,1 alla chiave 0 invece di 1634,09: la tabella dell’esempio differisce nelle ultime cifre, la chiave no."
+          },
+          "one_letter": {
+            "title": "Una lettera: forzato il 17,29 % delle volte",
+            "setting": "Tedesco, 10 000 testi a caso dal seme della pagina, 1 lettera contata.",
+            "reads": "Beutelspacher, secondo la Wikipedia tedesca: E 17,40 %, N 9,78 %, I 7,55 % … ẞ 0,31 %, le dieresi contate come ae, oe e ue, la ß come carattere a sé. Practical Cryptography: χ²(C, E) = Σ (C_i − E_i)²/E_i.",
+            "why": "Verifica il generatore casuale e il conteggio della pagina su un caso che si risolve a mano. Una quota di 10 000 testi varia del 6,6 % a tre deviazioni standard; la pagina trova il 17,66 %, il 2,1 % di scarto.",
+            "step": "Con una sola lettera χ² è minimo dove la lettera viene letta come la più frequente della lingua; il testo è quindi forzato esattamente quando la sua lettera è una e. Con ß come ss: 17,40/(100,31 − 0,31 + 2 · 0,31) = 17,40/100,62 = 0,17293."
+          },
+          "three_letters": {
+            "title": "Tre lettere: forzato il 35,75 % delle volte",
+            "setting": "Tedesco, 10 000 testi a caso dal seme della pagina, 3 lettere contate.",
+            "reads": "Le stesse quote secondo Beutelspacher, lo stesso χ² secondo Practical Cryptography; Wikipedia: un computer confronta la distribuzione osservata delle lettere con quella attesa, per esempio con la statistica del chi quadrato.",
+            "why": "Verifica la scorciatoia della pagina, che porta avanti χ² dopo ogni lettera tramite S_k, rispetto a χ² stesso, scritto su tutte le 26 lettere. La pagina trova il 36,14 %, l’1,1 % di scarto; tre deviazioni standard di 10 000 testi sono il 4,0 %.",
+            "step": "Tre lettere possono cadere in 3276 modi, come conteggio. Ognuno viene pesato con la sua probabilità 3!/∏C_i! · ∏p_i^C_i, χ² calcolato per tutti i 26 spostamenti e contato se il più piccolo è a quello giusto, un pareggio diviso: in tutto 0,3575."
+          },
+          "unicity": {
+            "title": "Sostituzione qualsiasi: 27,6 lettere",
+            "setting": "Inglese.",
+            "reads": "Wikipedia: la distanza di unicità attesa è U = H(k)/D, H(k) l’entropia dello spazio delle chiavi, D la ridondanza in bit per carattere. Una sostituzione semplice ha 26! = 4,0329 × 10^26 = 2^88,4 chiavi, H(k) = log₂(26!) = 88,4 bit; per l’inglese D = 3,2, quindi U = 88,4/3,2 = 28.",
+            "why": "Verifica la formula con cui la pagina dà allo spostamento, con le sue 26 chiavi, 1,47 lettere, sulla cifra della fonte: log₂(26!)/3,2 = 27,62 contro 88,4/3,2 = 27,625. Gli 88,4 della fonte sono arrotondati al decimo; sono quindi ammessi 6 · 10⁻⁴."
+          }
+        }
+      },
+      "symbols": {
+        "caesar_E": "lettera cifrata",
+        "caesar_x": "numero della lettera in chiaro, A = 0 fino a Z = 25",
+        "caesar_n": "spostamento verso destra",
+        "caesar_chi": "χ² di Pearson di una decifrazione",
+        "caesar_Ci": "quante volte viene contata la lettera i",
+        "caesar_Ei": "quante volte la si attende nella lingua",
+        "caesar_khat": "la chiave con il χ² più piccolo",
+        "caesar_P": "quota dei testi di n lettere il cui spostamento viene trovato",
+        "caesar_pE": "quota della E in tedesco, ß contata come ss",
+        "caesar_pi": "quota della lettera i in tedesco",
+        "caesar_K": "gli spostamenti con il χ² più piccolo",
+        "caesar_U": "distanza di unicità, in lettere",
+        "caesar_H": "entropia delle chiavi",
+        "caesar_D": "ridondanza dell’inglese per lettera"
+      }
+    }
+  }
+}

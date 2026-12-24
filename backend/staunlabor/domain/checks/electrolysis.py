@@ -14,7 +14,7 @@ machine-read text has 143 for the scan's 142). That report's "whole volume of ga
 page uses the grains.
 
 There is no time loop: the page draws the browser port (``simulate/electrolysis.ts``),
-held to this engine by ``engine-cases.json``. The expected values are worked here from
+held to this engine by ``simulate/cases``. The expected values are worked here from
 the sources' numbers, never by the engine's functions.
 """
 

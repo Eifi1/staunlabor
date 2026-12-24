@@ -7,16 +7,15 @@ the clocks agree and are wrong.
 
 from __future__ import annotations
 
-import json
 import math
 from dataclasses import replace
-from pathlib import Path
 
 import pytest
 
 from staunlabor.domain.checks import results
 from staunlabor.domain.experiments import uranium_lead as e
 from staunlabor.domain.experiments import zircon_figures
+from tests.unit.written_files import words_of
 
 PAGE = e.Setup()
 
@@ -149,8 +148,7 @@ def test_the_half_lives():
 
 
 def test_the_figures_in_no_formula_stand_as_their_sources_have_them():
-    locale = Path(__file__).parents[3] / "frontend/src/shared/i18n/locales/en.json"
-    words = json.loads(locale.read_text(encoding="utf-8"))["experiments"]["zircon"]
+    words = words_of("en")["experiments"]["zircon"]
     assert f"{SIZE_MM[0]} to {SIZE_MM[1]} millimetres" in words["at"]["crystal"]
     assert f"about {KEEPS_LEAD_C} °C" in words["model"]["leaks"]
     earth = f"{EARTH[0] / 1000:.2f} ± {EARTH[1] / 1000:.2f} billion"

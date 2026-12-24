@@ -1,0 +1,194 @@
+{
+  "experiments": {
+    "inductionhob": {
+      "at": {
+        "hob": "Sotto una lastra di vetro c’è una bobina piatta di filo di rame. Qui non c’è nulla di rovente e non brucia nessuna fiamma. Con sopra una padella d’acciaio, l’acqua bolle dopo pochi minuti. Nel vetro stesso non nasce calore; lo scalda soprattutto la padella calda che ci sta sopra.",
+        "play": "Sostituisca la padella con una di alluminio, la sollevi, o renda il suo fondo sottile come la pellicola di alluminio. Quando l’acqua si scalda ancora?"
+      },
+      "view_scene": "Il piano in sezione: la bobina sotto il vetro, il suo campo e sopra la padella con l’acqua",
+      "view_chart": "L’intensità della corrente nel fondo della padella, dalla faccia inferiore verso l’alto",
+      "view_trick": "La resistenza che un fondo d’acciaio o di alluminio aggiunge alla bobina, secondo lo spessore",
+      "scene": {
+        "pan": "Padella: {{w}} W",
+        "coil": "Bobina: {{w}} W",
+        "glass": "Vetro: 0 W",
+        "time": "dopo {{min}} min"
+      },
+      "chart": {
+        "up": "Corrente nel fondo, rispetto alla faccia inferiore",
+        "along": "Altezza nel fondo in mm, dal basso",
+        "skin": "profondità di penetrazione {{mm}} mm",
+        "beyond": "penetrazione {{mm}} mm: il fondo è più sottile",
+        "caption": "A sinistra la faccia inferiore, a destra il lato verso l’acqua. Tratteggiato: fin qui, in un fondo spesso, la corrente è scesa a poco più di un terzo."
+      },
+      "trick": {
+        "up": "Resistenza aggiunta dal fondo, in Ω",
+        "along": "Spessore del fondo in mm",
+        "steel": "acciaio",
+        "aluminium": "alluminio",
+        "foil": "pellicola, {{mm}} mm",
+        "coil": "la bobina stessa: {{ohm}} Ω",
+        "caption": "Più alta è la curva, più calore nasce nella padella a parità di corrente. I punti: un fondo di 3 mm per ciascun metallo e la pellicola. Ogni tacca verso destra significa dieci volte più spesso."
+      },
+      "play": {
+        "title": "Provare le padelle",
+        "hint": "Un litro d’acqua a 20 °C, trenta volte più in fretta che nella realtà. Ogni modifica riparte con acqua fresca.",
+        "caption": "Più il colore è intenso, più calore nasce in quel punto. Gli anelli sono il campo magnetico, che cambia verso molte migliaia di volte al secondo. Il fondo non è disegnato in scala.",
+        "metal": "Fondo della padella di",
+        "metals": {
+          "steel": "Acciaio",
+          "magnetic": "Inox magnetico",
+          "stainless": "Inox non magnetico",
+          "aluminium": "Alluminio",
+          "copper": "Rame"
+        },
+        "foil": "Fondo di pellicola di alluminio",
+        "thickness": "Spessore del fondo",
+        "thickness_hint": "Le tacche: la pellicola di alluminio, 0,016 mm, e il fondo iniziale, 3 mm.",
+        "gap": "Distanza dalla bobina",
+        "gap_hint": "A 5 mm la padella poggia sul vetro. Oltre, la sta sollevando.",
+        "asked": "Potenza richiesta",
+        "asked_hint": "È il calore che deve nascere nella padella. Il piano regola per questo la sua corrente, al massimo 30 A.",
+        "khz": "Frequenza",
+        "khz_hint": "Quante migliaia di volte al secondo la corrente va e viene nella bobina. Di solito sono circa 25–50 kHz.",
+        "pan_tile": "Calore nella padella",
+        "coil_tile": "Calore nella bobina",
+        "share_tile": "Quota della padella",
+        "amps_tile": "Corrente nella bobina",
+        "skin_tile": "Profondità di penetrazione",
+        "sheet_tile": "Resistenza di un quadrato",
+        "ohm_tile": "Contributo alla bobina",
+        "boil_tile": "Tempo fino a bollire",
+        "boil_note": "1 litro, senza perdite verso l’aria",
+        "most": "il massimo del piano",
+        "status": {
+          "reached": "Con {{amps}} A nella bobina nascono nella padella i {{pan}} W richiesti. La bobina stessa si scalda con {{coil}} W.",
+          "limited": "Il piano dà tutti i suoi {{amps}} A, eppure nella padella nascono solo {{pan}} W. Nella bobina sono {{coil}} W.",
+          "losing": "Il piano dà tutti i suoi {{amps}} A, ma la bobina scalda sé stessa con {{coil}} W, più della padella con {{pan}} W. Un piano vero se ne accorge e si spegne.",
+          "boils": "L’acqua bolle."
+        }
+      },
+      "model": {
+        "intro": "Nella bobina scorre una corrente che va e viene circa 24 000 volte al secondo. Con essa cambia il campo magnetico. Un campo che cambia fa girare in ogni metallo correnti in cerchio, le correnti parassite. Scaldano il metallo in cui scorrono. Il vetro non conduce corrente, perciò in esso non nasce calore.",
+        "second_coil": "Il fondo della padella agisce come una seconda bobina con una sola spira. Due bobine senza filo in mezzo si vedono anche in:",
+        "skin": "Una corrente che cambia non riempie tutto il metallo, ma si addensa dal lato della bobina. La profondità di penetrazione δ dice all’incirca quanto è spesso questo strato: lì la corrente è scesa a poco più di un terzo. Un metallo magnetico rende lo strato sottile, un buon conduttore pure, e così una frequenza più alta.",
+        "skin_numbers": "A 24 kHz sono 0,11 mm nell’acciaio di qui e 0,55 mm nell’alluminio, cinque volte tanto. L’acciaio è magnetico, l’alluminio no.",
+        "sheet": "La corrente passa peggio in uno strato sottile che in uno spesso. Lo si misura su un quadrato del fondo; la sua grandezza non conta. In un fondo spesso conta la profondità di penetrazione, in uno molto sottile lo spessore del fondo stesso.",
+        "sheet_numbers": "L’acciaio ha 2,09 mΩ, un fondo spesso di alluminio 0,052 mΩ, un quarantesimo. L’alluminio conduce circa otto volte meglio di questo acciaio, e la corrente ha cinque volte più spazio.",
+        "heat": "La bobina avverte la padella come una resistenza in più. Moltiplicata per il quadrato della corrente, dà il calore nella padella. La stessa corrente scalda anche il filo di rame della bobina. Più il contributo della padella è grande rispetto a quello del filo, più calore finisce nella padella.",
+        "heat_numbers": "L’acciaio aggiunge 2,28 Ω, l’alluminio 0,118 Ω, e il filo della bobina ha 0,144 Ω. Perciò con l’acciaio bastano 28,1 A per 1800 W, e il 94 per cento del calore nasce nella padella. Con l’alluminio perfino 30 A danno solo 106 W, e la bobina ne riceve di più, 129 W.",
+        "others": "Le correnti parassite non solo scaldano, ma frenano anche:",
+        "kitchen": "È più parsimonioso di una piastra comune? In misure di un istituto americano del 2014, con due apparecchi a induzione arrivava all’acqua dal 75 al 78 per cento dell’energia. Con una resistenza a spirale scoperta era l’83 per cento sotto una pentola grande e il 42 sotto una piccola. Il gas arrivava al 35 e al 30 per cento, però misurato in aria più fredda."
+      },
+      "computed": {
+        "system": "La pagina calcola dal campo magnetico la resistenza che la padella aggiunge alla bobina. Poi regola la corrente in modo da ottenere la potenza richiesta, ma mai oltre 30 A. Con questa potenza l’acqua si scalda fotogramma per fotogramma.",
+        "integral": "La formula è di Acero e altri (2020). Scompone il campo della bobina in onde di ogni larghezza. Le onde strette si smorzano presto sopra la bobina, perciò una distanza piccola aiuta. S riunisce le 25 spire, φ dice che cosa fa il fondo di ogni onda. La pagina calcola la somma in 200 passi.",
+        "layer": "Così risponde a un’onda un fondo di spessore d. φ₁ vale per un fondo spesso quanto si vuole, la frazione che segue per ciò che esce di nuovo dalla faccia superiore.",
+        "between": "Tra spesso e sottile, questa formula vale per la resistenza di un quadrato e per la curva della corrente. È ricavata qui, per un campo che viene solo dal basso.",
+        "chosen": "La bobina è quella del calcolo di Acero: 25 spire tra 25 e 75 mm di raggio, 5 mm sotto la padella. Scelti per questa pagina sono il limite di 30 A, il litro d’acqua e i 1800 W. I valori dei metalli sono in una tabella di Wikipedia; quello del rame lì è sbagliato di un fattore dieci.",
+        "left_out": "Mancano il nucleo magnetico sotto la bobina, che ne rafforza il campo, e il calore dovuto alla continua magnetizzazione dell’acciaio in un verso e nell’altro; secondo Wikipedia è meno di un decimo. L’acciaio vero si magnetizza più a fatica in campi forti, qui resta sempre uguale. Ad alta frequenza i fili della bobina si scaldano in più; manca anche questo, come le perdite dell’elettronica e dell’acqua verso l’aria."
+      },
+      "sweet": {
+        "trick": "Perché l’alluminio si scalda appena? Perché non è magnetico, si sente dire spesso. È solo metà della risposta. Semplicemente conduce troppo bene: la corrente trova tanto spazio che quasi non incontra resistenza. A parità di corrente nella bobina, la padella d’acciaio riceve 19 volte più calore.",
+        "foil": "Se si toglie spazio alla corrente, anche l’alluminio scalda. In questo modello un fondo di pellicola di alluminio da 0,016 mm aggiunge 2,73 Ω, più dell’acciaio. Ancora più sottile non è sempre meglio: sotto 0,009 mm scorre troppo poca corrente. Non è un esperimento da fare a casa: i produttori vietano la pellicola di alluminio sul piano, può fondere.",
+        "steel": "L’acciaio si crea da solo il suo strato sottile, perché è magnetico. Per questo il suo fondo può essere spesso. Una frequenza più alta aiuta anche l’alluminio: a 100 kHz in questo modello riceve 219 W invece di 106. Esistono piani che scaldano così anche alluminio e rame."
+      },
+      "symbols": {
+        "delta": "profondità di penetrazione: fin lì la corrente scende a poco più di un terzo",
+        "rho": "resistività del metallo: quanto conduce male",
+        "mur": "quante volte più forte diventa il campo magnetico nel metallo rispetto al vuoto: 200 nell’acciaio, 1 nell’alluminio",
+        "mu0": "costante magnetica, 4π · 10⁻⁷",
+        "omega": "pulsazione: 2π per la frequenza",
+        "f": "frequenza della corrente nella bobina",
+        "Rs": "resistenza di un quadrato del fondo, da un bordo all’altro",
+        "d": "spessore del fondo",
+        "P": "calore che nasce nella padella ogni secondo",
+        "I": "corrente nella bobina (valore efficace)",
+        "Rpan": "resistenza che la padella aggiunge alla bobina",
+        "Rcoil": "resistenza del filo di rame della bobina",
+        "eta": "quota del calore che nasce nella padella",
+        "z": "distanza dalla bobina al fondo della padella",
+        "ai": "raggio della i-esima spira",
+        "beta": "quanto sono strette le onde in cui è scomposto il campo",
+        "J1": "funzione di Bessel: la figura d’onda di un anello",
+        "phi": "risposta del fondo a un’onda",
+        "j": "l’unità immaginaria: sposta un’oscillazione di un quarto del suo periodo",
+        "phi1": "risposta di un fondo spesso quanto si vuole",
+        "kappa": "quanto in fretta un’onda si smorza nel metallo",
+        "gamma": "quanto in fretta il campo si smorza e si sfasa nel metallo",
+        "x": "altezza nel fondo, dalla faccia inferiore",
+        "J": "densità di corrente: corrente per ogni metro quadrato di sezione"
+      }
+    },
+    "checks": {
+      "cases": {
+        "inductionhob": {
+          "skin": {
+            "title": "Fin dove arriva la corrente nell’alluminio",
+            "setting": "Fondo di alluminio, 24 kHz.",
+            "reads": "La tabella di Wikipedia, da Moreland (1973): 0,022 pollici, cioè 0,559 mm.",
+            "why": "Verifica la formula della profondità di penetrazione: 0,548 mm. La tabella arrotonda al millesimo di pollice; questo scarto è ammesso."
+          },
+          "square": {
+            "title": "Un quadrato di inox magnetico",
+            "setting": "Fondo di inox magnetico di 3 mm, 24 kHz.",
+            "reads": "La stessa tabella: 3,5 mΩ per l’inox 432.",
+            "why": "Verifica la resistenza di un fondo spesso: 3,43 mΩ. La tabella arrotonda; è ammesso il tre per cento."
+          },
+          "foil": {
+            "title": "Un fondo di pellicola di alluminio",
+            "setting": "Fondo di alluminio di 0,016 mm, 24 kHz.",
+            "reads": "Wikipedia: se il metallo è più sottile della profondità di penetrazione, conta il suo spessore. La pellicola di alluminio è in genere di 0,016 mm.",
+            "why": "Verifica il fondo sottile: 1,78 mΩ, 34 volte più che con 3 mm."
+          },
+          "coil": {
+            "title": "Quanto si scalda la bobina",
+            "setting": "Padella di alluminio; il piano dà tutti i suoi 30 A.",
+            "reads": "Acero e altri (2020): la resistenza di una bobina di 25 spire con 30 fili sottili.",
+            "why": "Verifica il calore che il piano stesso perde: 129,3 W."
+          },
+          "pan": {
+            "title": "Che cosa aggiunge la padella d’acciaio",
+            "setting": "Fondo d’acciaio di 3 mm, a 5 mm dalla bobina, 24 kHz.",
+            "reads": "Acero e altri (2020), equazioni da 2 a 5.",
+            "why": "Calcola l’integrale una seconda volta, in altri punti e con altri passi: 2,277 Ω."
+          },
+          "boil": {
+            "title": "Un litro fino a bollire",
+            "setting": "Padella d’acciaio, 1800 W, un litro d’acqua a 20 °C.",
+            "reads": "Wikipedia: un chilogrammo d’acqua richiede circa 4184 J per un grado.",
+            "why": "Verifica il tempo fino a bollire, senza perdite verso l’aria: 186 s.",
+            "step": "Per 80 gradi un litro richiede 334 720 J. Con 1800 J al secondo ci vogliono 186 s."
+          }
+        }
+      },
+      "symbols": {
+        "inductionhob_delta": "profondità di penetrazione: fin lì la corrente scende a poco più di un terzo",
+        "inductionhob_rho": "resistività del metallo: quanto conduce male",
+        "inductionhob_omega": "pulsazione: 2π per la frequenza",
+        "inductionhob_mu0": "costante magnetica, 4π · 10⁻⁷",
+        "inductionhob_mur": "quante volte più forte diventa il campo magnetico nel metallo rispetto al vuoto: 200 nell’acciaio, 1 nell’alluminio",
+        "inductionhob_Rs": "resistenza di un quadrato del fondo, da un bordo all’altro",
+        "inductionhob_d": "spessore del fondo",
+        "inductionhob_I": "corrente nella bobina (valore efficace)",
+        "inductionhob_Rpan": "resistenza che la padella aggiunge alla bobina",
+        "inductionhob_phi": "risposta del fondo a un’onda",
+        "inductionhob_z": "distanza dalla bobina al fondo della padella",
+        "inductionhob_ai": "raggio della i-esima spira",
+        "inductionhob_J1": "funzione di Bessel: la figura d’onda di un anello",
+        "inductionhob_beta": "quanto sono strette le onde in cui è scomposto il campo",
+        "inductionhob_P": "calore che nasce nella padella ogni secondo",
+        "inductionhob_Pcoil": "calore che nasce nella bobina ogni secondo",
+        "inductionhob_n": "numero di spire: 25",
+        "inductionhob_l": "lunghezza media di una spira",
+        "inductionhob_ns": "numero di fili sottili nel cavo della bobina: 30",
+        "inductionhob_sigma": "conducibilità del rame",
+        "inductionhob_rs": "raggio di un filo sottile: 0,1 mm",
+        "inductionhob_t": "tempo fino a bollire",
+        "inductionhob_m": "massa dell’acqua: 1 kg",
+        "inductionhob_c": "calore che scalda di un grado un chilogrammo d’acqua",
+        "inductionhob_dT": "riscaldamento, da 20 a 100 °C"
+      }
+    }
+  }
+}

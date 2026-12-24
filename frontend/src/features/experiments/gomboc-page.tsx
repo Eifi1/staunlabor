@@ -7,6 +7,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/gomboc";
 import { ExhibitFrame } from "./exhibit-frame";
 import { GombocComputed, GombocModel, GombocTrick } from "./gomboc-sections";
 import { beside, lay, roll, type Stance } from "./gomboc-stance";
@@ -131,6 +132,7 @@ export function GombocPage() {
   return (
     <ExhibitFrame
       exhibit="gomboc"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.gomboc.at.body")}</p>

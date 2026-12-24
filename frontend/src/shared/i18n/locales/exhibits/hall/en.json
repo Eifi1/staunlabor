@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "hall": {
+      "at": {
+        "strip": "A current flows through a thin strip, from left to right. A wire sits at its upper edge and one at its lower edge, and both lead to a meter. It reads zero. Hold a magnet to the face of the strip and the needle swings: a voltage has appeared across the current, the Hall effect.",
+        "play": "Four strips lie ready, two of metal and two of the semiconductor germanium. Current and magnet point the same way for all of them, and yet with two the needle swings to the other side. Which are they, and what is running in them?"
+      },
+      "view_scene": "The strip from above: the charges in it, its charged edges, the magnetic field and the meter from edge to edge",
+      "view_chart": "The Hall voltage over the magnetic field for this strip and, dashed, for the one with the other sign",
+      "view_kinds": "Two strips with the same current: positive charges run to the right, negative ones to the left, and both are pushed to the upper edge",
+      "scene": {
+        "away": "The magnetic field points away from you, into the picture (crosses)",
+        "towards": "The magnetic field points at you, out of the picture (dots)",
+        "none": "No magnetic field",
+        "electrons": "Electrons run to the left, against the current",
+        "holes": "Holes run to the right, with the current",
+        "current": "Current",
+        "push_field": "push of the magnetic field",
+        "push_edge": "push of the charged edges"
+      },
+      "chart": {
+        "up": "upper edge against lower, in {{unit}}",
+        "along": "magnetic field in mT",
+        "copper": "copper",
+        "zinc": "zinc",
+        "n_germanium": "n-germanium",
+        "p_germanium": "p-germanium",
+        "caption": "Bold: the strip that is in. Dashed: the one with the other sign, at the same current and thickness. The ring stands at the magnetic field that is set."
+      },
+      "kinds": {
+        "positive": "Positive charges",
+        "negative": "Negative charges",
+        "current": "Current",
+        "caption": "Same current, same magnetic field, into the picture. The coloured arrow is the field’s push: upwards both times. Only the sign of the edges differs."
+      },
+      "play": {
+        "title": "Hold the magnet to it",
+        "hint": "Change the strip and watch the needle. Then turn the magnet over, and make the strip thinner.",
+        "caption": "The meter reads the upper edge against the lower one; its scale is set for each strip and thickness. Both pushes are drawn on one charge, and they cancel. The number and pace of the charges are not the real ones.",
+        "turn": "Turn the magnet",
+        "strip": "Strip",
+        "strips": {
+          "copper": "Copper",
+          "zinc": "Zinc",
+          "n_germanium": "Germanium, n",
+          "p_germanium": "Germanium, p"
+        },
+        "field": "Magnetic field",
+        "field_hint": "Above zero the field points away from you, below zero towards you. At zero the magnet is gone.",
+        "current": "Current",
+        "current_hint": "The metals here take up to 20 A, germanium up to 30 mA.",
+        "thickness": "Thickness of the strip",
+        "thickness_hint": "The mark stands at the thickness that is sold. Thinner means that the same amperes crowd through fewer charges, so these run faster.",
+        "drift_tile": "Pace of the charges",
+        "along_tile": "Once along the strip",
+        "carriers_tile": "Moving charges",
+        "status": {
+          "none": "Without a magnetic field the charges run straight on. Both edges are alike: {{u}}.",
+          "electrons_up": "The field pushes upwards, and the upper edge turns negative: {{u}}. So negative charges run here, against the current.",
+          "electrons_down": "The field pushes downwards, and the upper edge turns positive: {{u}}. So it is negative charges that gather below, and they run against the current.",
+          "holes_up": "The field pushes upwards, and the upper edge turns positive: {{u}}. So the current behaves as if positive charges ran along with it.",
+          "holes_down": "The field pushes downwards, and the upper edge turns negative: {{u}}. So something positive gathers below, as if positive charges ran along with the current."
+        }
+      },
+      "model": {
+        "intro": "A magnetic field pushes every moving charge aside, across its path and across the field. In the strip the charges therefore gather at one edge and are missing at the other. The charged edges push back.",
+        "balance": "They gather until both pushes are equally strong: on the left that of the edges, on the right that of the magnetic field. From then on the charges run straight again.",
+        "beam": "With no edges, free in a glass bulb, the same push bends the electrons’ path into a circle:",
+        "current": "The current is the charge that passes each second: number times charge times pace times cross-section.",
+        "voltage": "Put in the pace from the current, and the width drops out. What remains is current, magnetic field, thickness and one number of the material, the Hall coefficient R. It has the sign of the charge.",
+        "few": "The fewer the charges, the faster they must run for the same current, and the higher the voltage. By this reckoning 1.2 · 10²⁰ electrons carry the current in 1 mm³ of copper, and only 1.5 · 10¹² holes in 1 mm³ of the p-germanium, some 77 million times fewer. That is why, at 250 mT, 30 mA in germanium give 31 mV, and 12 A in the copper foil only 9 µV.",
+        "holes": "Germanium can be made with electrons to spare (n) or with some missing (p). Where one is missing there is a hole. When a neighbour moves in, the hole is one place further on, the other way. So holes wander with the current. That a hole behaves like a positive charge in a magnetic field too, although there are only electrons, is explained only by quantum mechanics. The same goes for zinc.",
+        "transistor": "Holes and electrons are what computers switch with, too:",
+        "both": "The model knows only one kind of charge in each strip. In zinc both run, and the measurement shows what is left of the two. Warm p-germanium enough and its sign turns over: the warmth frees more and more electrons, and as they are more mobile than the holes, they win in the measurement even before they are as many."
+      },
+      "computed": {
+        "system": "No time runs. The voltage follows directly from current, field, thickness and Hall coefficient; the edges take an instant to charge, and the model skips it.",
+        "back": "The other way round, the voltage tells what cannot be seen: how fast the charges run and how many there are. In the copper foil at 12 A it is 1.4 mm a second, 24 s for 35 mm. In the p-germanium at 30 mA it is 12.5 m a second.",
+        "strips": "The numbers for germanium were measured by the maker PHYWE on its own crystals; those for copper and zinc stand in a table of EPFL. The maker of the foils names 10 µV for copper (at 250 mT) and 7 µV for zinc (at 300 mT); the model gives 9.0 and 4.8 µV. For metals the value depends on source and sample, the sign does not.",
+        "left_out": "For copper, 1.4 electrons come out for every atom. So even there the picture of equal, free electrons is only roughly right. Left out is what disturbs a measurement: if the wires do not sit exactly opposite each other, the meter shows something even without a magnet, and warm contacts give voltages as large as those of the metals."
+      },
+      "sweet": {
+        "trick": "The current alone does not show what is running: positive charges to the right and negative ones to the left are the same current. The magnetic field pushes both to the same edge. That edge takes on the sign of whatever is running, and the meter shows it. In copper it is negative: there the electrons run against the current.",
+        "history": "Edwin Hall found the voltage in 1879 on a leaf of gold, eighteen years before the electron was discovered. The direction of the current is only an agreement, from plus to minus. In most metals the charges run the other way.",
+        "sensor": "If the strip is known, it measures the magnetic field instead. Such Hall sensors count the turns of wheels, for a car’s anti-lock brakes for instance, and notice in phones whether the cover with its small magnet is closed. Mostly they are made of semiconductors: few charges, much voltage.",
+        "inductor": "A Hall sensor measures a field at rest, too. A coil has to move for that:"
+      },
+      "symbols": {
+        "q": "charge of one carrier, negative for electrons",
+        "E": "electric field between the edges",
+        "v": "pace of the charges along the strip",
+        "B": "magnetic field",
+        "I": "current",
+        "n": "moving charges per volume",
+        "w": "width of the strip",
+        "d": "thickness of the strip",
+        "U": "Hall voltage, from edge to edge",
+        "R": "Hall coefficient of the material",
+        "e": "charge of an electron without its sign, 1.602 · 10⁻¹⁹ C"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hall": {
+          "copper_foil": {
+            "title": "Copper foil: 10 µV",
+            "setting": "Copper, 18 µm thick, 12 A, 250 mT.",
+            "reads": "PHYWE’s instructions for its copper foil: 10 µV take about 250 mT and about 12 A. The thickness is printed there as “18 mm”; for a thin foil micrometres are meant.",
+            "why": "Checks the voltage and its sign: −9.0 µV. The maker’s figures are round, and the Hall coefficient comes from another source; 12 % is allowed."
+          },
+          "zinc_foil": {
+            "title": "Zinc foil: 7 µV, the other way",
+            "setting": "Zinc, 25 µm thick, 12 A, 300 mT.",
+            "reads": "PHYWE’s instructions for its zinc foil: 7 µV take about 300 mT and 12 A; the sign is that of positive charges.",
+            "why": "Checks the sign above all. The page gives 4.8 µV: the Hall coefficient in EPFL’s table is a third smaller than the one the maker assumes. So 35 % is allowed."
+          },
+          "copper_carriers": {
+            "title": "How many electrons in copper?",
+            "setting": "Copper as it is sold. The number does not depend on current and field.",
+            "reads": "EPFL, laboratory notes H6: from R = −0.540 · 10⁻¹⁰ m³/C follow 1.1 · 10²⁹ charge carriers per m³.",
+            "why": "Checks the way from the coefficient to the number: 1.156. The table gives only two digits; 6 % is allowed."
+          },
+          "n_volts": {
+            "title": "n-germanium: −43.2 mV",
+            "setting": "Germanium n, 1 mm thick, 30 mA, 300 mT.",
+            "reads": "PHYWE, experiment P2530201: the voltage grows by 0.144 V per tesla, with a negative sign for electrons.",
+            "why": "Checks units and sign at 0.3 T. The page’s coefficient comes from the same measurement, so it agrees exactly."
+          },
+          "p_holes": {
+            "title": "p-germanium: how many holes?",
+            "setting": "Germanium p as it is sold.",
+            "reads": "PHYWE, experiment P2530101: 14.9 · 10²⁰ holes per m³.",
+            "why": "Checks the number: 14.97. The source cuts its figure off; 0.6 % is allowed."
+          },
+          "p_drift": {
+            "title": "p-germanium: 12.5 m/s",
+            "setting": "Germanium p, 1 mm thick, 30 mA.",
+            "reads": "PHYWE, experiment P2530101: mobility 0.238 m²/(V·s), resistance 35.0 Ω over 0.02 m. Wikipedia: the pace is mobility times electric field.",
+            "why": "Checks the pace by another road, along instead of across: 12.51 m/s. The mobility is rounded to three digits; 0.21 % is allowed.",
+            "step": "30 mA times 35.0 Ω is 1.05 V. Over 0.02 m that makes 52.5 V/m, and times 0.238 m²/(V·s) it is 12.495 m/s."
+          }
+        }
+      },
+      "symbols": {
+        "hall_U": "Hall voltage, upper edge against lower",
+        "hall_R": "Hall coefficient",
+        "hall_I": "current",
+        "hall_B": "magnetic field",
+        "hall_d": "thickness of the strip",
+        "hall_n": "moving charges per volume",
+        "hall_e": "charge of an electron without its sign",
+        "hall_v": "pace of the charges",
+        "hall_mu": "mobility of the holes",
+        "hall_R0": "resistance of the crystal",
+        "hall_l": "length of the crystal"
+      }
+    }
+  }
+}

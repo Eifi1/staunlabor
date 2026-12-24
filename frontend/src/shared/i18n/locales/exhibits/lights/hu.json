@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "lights": {
+      "at": {
+        "ring": "Hét lámpa áll körben, mindegyik alatt egy gomb. Egy gomb átkapcsolja a saját lámpáját és a két szomszédját: ami égett, kialszik, ami sötét volt, felgyullad.",
+        "goal": "A lámpák valamilyen mintából indulnak, és a cél az, hogy mind a hét égjen, vagy mind a hét kialudjon.",
+        "guess": "Mielőtt megnyomja: hány gombot kíván a kiinduló állás, és számít-e, milyen sorrendben nyomja meg őket?"
+      },
+      "view_board": "A lámpák és a gombjaik, körben vagy rácsban",
+      "view_trick": "Hét lámpa öt megnyomott gombbal, hat néggyel, és hogy hányszor kapcsol át egy-egy lámpa",
+      "key_one": "{{k}}. gomb, egyszer megnyomva",
+      "key_other": "{{k}}. gomb, megnyomások: {{count}}",
+      "play": {
+        "title": "Lámpák és gombok",
+        "hint": "Érintsen meg egy gombot: a lámpája és a mellette levők átkapcsolnak. A gombon levő szám azt számolja, hányszor nyomták meg.",
+        "caption_ring": "Kívül a lámpák, felülről számozva, belül mindegyik lámpa alatt a gombja; a mutatott gomb jelzi a három lámpát, amelyet kapcsol. Bekeretezve: a gombok, amelyek a legkevesebb nyomással érik el a célt.",
+        "caption_grid": "Minden mező egy lámpa a gombjával; egy gomb a saját mezőjét és a fölötte, alatta, balra és jobbra levőt kapcsolja. Bekeretezve: a gombok, amelyek a legkevesebb nyomással érik el a célt.",
+        "shape": "Tábla",
+        "shapes": {
+          "ring": "Kör",
+          "grid": "Rács"
+        },
+        "goal": "Cél",
+        "goals": {
+          "on": "mind ég",
+          "off": "mind sötét"
+        },
+        "size_ring": "Lámpák a körben",
+        "size_ring_hint": "3-tól 30-ig. Ha számuk osztható hárommal, a kiinduló állásoknak csak a negyede oldható meg.",
+        "size_grid": "Lámpák oldalanként",
+        "size_grid_hint": "2 × 2-től 9 × 9-ig. 5 × 5-nél a kiinduló állások negyede oldható meg.",
+        "show": "Gombok mutatása",
+        "show_hint": "Bekeretezi a célhoz vezető legkevesebb gombot.",
+        "solve": "Megoldás",
+        "again": "Újra",
+        "new": "Új kezdés",
+        "lit": "Égő lámpák",
+        "of": "összesen: {{n}}",
+        "fewest": "Legkevesebb nyomás a célig",
+        "other": "„{{goal}}” felé: {{k}}",
+        "made": "Eddigi nyomások",
+        "odd": "páratlanszor megnyomott gombok: {{k}}",
+        "ways": "Gombválasztások a célig",
+        "rank": "rang: {{r}}",
+        "share": "Megoldható kiinduló állások",
+        "starts": "{{some}} / {{all}}",
+        "status": {
+          "done_on": "Mind a(z) {{n}} lámpa ég. Nyomások: {{made}}.",
+          "done_off": "Mind a(z) {{n}} lámpa sötét. Nyomások: {{made}}.",
+          "open_one": "Égő lámpák: {{lit}} / {{n}}. A cél egy nyomásnyira van.",
+          "open_other": "Égő lámpák: {{lit}} / {{n}}. A célig hátralevő nyomások: {{fewest}}.",
+          "stuck": "Égő lámpák: {{lit}} / {{n}}: innen egyetlen gombválasztás sem éri el a célt. Ezen a táblán a kiinduló állásoknak csak {{share}} %-a oldható meg."
+        }
+      },
+      "trick": {
+        "seven": "Hét lámpa",
+        "six": "Hat lámpa",
+        "caption": "Balra: az öt színes gomb egyszer-egyszer megnyomva; a lámpán levő szám azt számolja, hányszor kapcsol át, és csak a páratlan szám változtat rajta. Jobbra: négy gomb megnyomva, minden lámpa kétszer kapcsol át, semmi sem változik."
+      },
+      "sweet": {
+        "trick": "Egy gomb nem nézi a lámpákat, átkapcsolja őket. Csak az számít tehát, hányszor kapcsol át egy-egy lámpa, és abból is csak az, hogy páros vagy páratlan számszor. A kétszer megnyomott gomb visszakapcsolja a lámpáit; ugyanazok a nyomások bármilyen sorrendben ugyanannyiszor kapcsolnak át minden lámpát. Csak az számít, mely gombokat nyomták meg páratlanszor.",
+        "numbers": "Hét lámpánál az öt gomb – mind, kivéve a kettőt, amely egy lámpától két hellyel jobbra és balra áll – azt a lámpát háromszor, minden mást kétszer kapcsol át: csak az az egy változik. Minden lámpa külön is helyrehozható, így a 128 kiinduló állás mindegyike megoldható, pontosan egyféleképpen. Hat lámpánál az 1., 2., 4. és 5. gomb minden lámpát kétszer kapcsol át, és semmit sem változtat; egyetlen lámpa sem változtatható egymagában, és a 64 kiinduló állásból csak 16 oldható meg."
+      },
+      "model": {
+        "intro": "Az égő lámpa 1, a sötét 0, az átkapcsolás pedig 1-et ad hozzá, ahol 1 + 1 = 0: számolás két értékkel, modulo 2. Anderson és Feil így oldotta meg az 5 × 5-ös rácsot (Mathematics Magazine, 1998); a hét lámpa köre ugyanígy megy.",
+        "adding": "A nyomások után a lámpák a kiinduló állás és minden gomb mintája, annyiszor hozzáadva, ahányszor megnyomták. Az összeadás nem függ a sorrendtől, és a kétszer hozzáadott minta semmi: minden gomb egyszer számít vagy egyszer sem.",
+        "boards": "A körben (balra) egy lámpát a saját gombja és a két szomszédos gomb kapcsol, körbe-körbe; a rácsban (jobbra) a saját és legfeljebb négy szomszéd, a szélen túli gombok nélkül. Mindkét esetben A szimmetrikus: a j-edik gomb pontosan akkor kapcsolja az i-edik lámpát, ha az i-edik gomb a j-ediket.",
+        "goal": "A megnyomandó gombok N kétértékű egyenletet oldanak meg: a változást a kiinduló állástól a célig, g csupa egyes a „mind ég”, csupa nulla a „mind sötét” célhoz.",
+        "goal_numbers": "Az oldal első kiinduló állása az 5-ös kezdőértékből: a 3. és az 5. lámpa ég. A 2., 4. és 6. gomb mind a hetet meggyújtja; a másik négy, az 1., 3., 5. és 7., mind a hetet eloltja.",
+        "count": "r, az A rangja, azt adja meg, hány gomb hat egymástól függetlenül; d = N − r független gombválasztás semmit sem változtat, ezek a csendes minták. Ezért a 2^N kiinduló állásból csak 2^r oldható meg, 2^−d hányad, és mindegyik 2^d gombválasztással.",
+        "test": "Egy kiinduló állás pontosan akkor oldható meg, ha minden csendes minta páros számú olyan lámpát fed le, amelynek változnia kell (Anderson és Feil 1. tétele, mivel A szimmetrikus): minden gomb páros számú lámpát kapcsol egy csendes minta lámpái közül, így a páratlan szám soha nem hozható helyre.",
+        "grid_numbers": "5 × 5: rang 23, két csendes minta és az összegük; a 33 554 432 kiinduló állásból 2²³ = 8 388 608 oldható meg, a negyedük, mindegyik négyféleképpen. Anderson és Feil f elrendezése 6 nyomást kíván, négy módja közül a legkevesebbet; „mind ég” állásból „mind sötét” állásba 15 kell, annyi, mint a legnehezebb kiinduló állásnál (Jaap's Puzzle Page). 4 × 4-nél d = 4, a kiinduló állások tizenhatoda; 9 × 9-nél d = 8, 256-ból egy, és „mind ég” állásból „mind sötét” állásba 256 mód van.",
+        "ring": "Körben d értéke 2, ha a lámpák száma osztható hárommal, különben nulla (Sitaraman 2016): ilyenkor az 1, 1, 0, 1, 1, 0, … szerint megnyomott és meg nem nyomott gombok, és ugyanez a minta elforgatva, semmit sem változtatnak.",
+        "ring_numbers": "Hét lámpa: mind a 128 kiinduló állás megoldható, mindegyik egyféleképpen. Hat lámpa: a 64-ből 16, mindegyik négyféleképpen. Harminc lámpa: ismét a negyedük.",
+        "complement": "Egy kör minden gombját megnyomva minden lámpa háromszor kapcsol át, vagyis mind. Olyan körben, ahol minden kiinduló állásnak egy megoldása van, a „mind ég” célhoz vezető gombok tehát pontosan azok, amelyeket a „mind sötét” célhoz kihagyunk, és a nyomások összege n.",
+        "complement_numbers": "A hét lámpa 128 kiinduló állásából 1, 7, 21, 35, 35, 21, 7 és 1 kíván 0–7 nyomást a „mind ég” célig. Ha bármelyik cél megfelel, mint a kiállításon, egyik sem kíván háromnál többet, átlagosan 2,41-et."
+      },
+      "computed": {
+        "system": "Se időlépések, se differenciálegyenlet: N kétértékű egyenlet, minden nyomás után újra megoldva.",
+        "reduce": "Gauss–Jordan-elimináció modulo 2 az A mátrixon az egységmátrix mellett: E a redukált A, R rögzíti a lépéseket. Ahol R·(g + s₀) a rangon túli sorokban nulla, egy megoldás megnyomja a megnevezett pivotgombokat, a szabad gombokat pedig érintetlenül hagyja.",
+        "fewest": "A legkevesebb nyomás: a csendes minták 2^d kombinációjának mindegyikét sorra hozzáadjuk, és a legkevesebb gombot kívánó marad.",
+        "solved": "A legköltségesebb tábla, 9 × 9: 81 egyenlet, 81 sor 162 értékkel való eliminációja és 256 összevetendő kombináció.",
+        "starts": "Az új kezdés minden lámpát egyenlő eséllyel gyújt meg, a Mulberry32-ből és egy kezdőértékből, így minden kiinduló állás egyformán valószínű: 5 × 5-nél nagyjából négyből egy oldható meg. Az oldal első kiinduló állása az 5-ös kezdőértékből jön; az „Új kezdés” a következőt veszi.",
+        "left_out": "Kimaradt: a kiállított tárgy saját gombjai és lámpái (egy beragadó gomb, egy kiégő lámpa); más táblák (tórusz, hatszögrács, tetszőleges hálózat) és kettőnél több állapotú lámpák; olyan eljárás, amelyet egy ember kézzel követhet, például a fények soronkénti lefelé kergetése a rácson."
+      },
+      "symbols": {
+        "s": "a lámpák a nyomások után, 1 ég, 0 sötét",
+        "s0": "a lámpák a kiinduló állásban",
+        "A": "a gombok mintái egymás mellett: 1, ahol a j-edik gomb az i-edik lámpát kapcsolja",
+        "x": "a páratlanszor megnyomott gombok, mindegyik 1",
+        "i": "egy lámpa helye a körben, körbe számolva",
+        "rc": "egy lámpa sora és oszlopa a rácsban",
+        "g": "a cél: csupa 1 a „mind ég”, csupa 0 a „mind sötét” célhoz",
+        "N": "lámpák, ugyanannyi, mint a gomb",
+        "r": "az A rangja",
+        "d": "független csendes minták, N − r",
+        "v": "csendes minta: gombok, amelyek együtt egyetlen lámpát sem változtatnak",
+        "n": "lámpák a körben",
+        "x10": "a gombok a „mind ég” és a „mind sötét” célhoz",
+        "one": "minden gomb egyszer",
+        "count": "a megnyomott gombok száma",
+        "R": "az elimináció lépései mátrixként",
+        "E": "a redukált A",
+        "p": "az i-edik pivot oszlopa",
+        "xstar": "a legkevesebb gomb",
+        "c": "hozzáadjuk-e a k-adik csendes mintát, 0 vagy 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "lights": {
+          "quarter": {
+            "title": "5 × 5: a kiinduló állások negyede",
+            "setting": "Az 5 × 5-ös rács, cél: „mind sötét”, Anderson és Feil g elrendezése.",
+            "reads": "Anderson és Feil: a Gauss–Jordan-elimináció 23-as rangú mátrixot ad két szabad változóval; egy elrendezés akkor és csak akkor nyerhető, ha merőleges a két n1 és n2 vektorra, így a 2²⁵ elrendezésnek csak a negyede nyerhető.",
+            "why": "Az oldal eliminációját a cikk rangjával veti össze: 2²⁵ kiinduló állásból 2²³, 25 %. Az oldal sem tudja megoldani g-t, ahogy a cikk mondja."
+          },
+          "four_ways": {
+            "title": "Anderson és Feil f elrendezése: 6 nyomás",
+            "setting": "Az 5 × 5-ös rács, cél: „mind sötét”, Anderson és Feil f elrendezése.",
+            "reads": "Anderson és Feil: egy nyerhető b elrendezés négy nyerő stratégiája Rb, Rb + n1, Rb + n2 és Rb + n1 + n2; f-hez kinyomtatják Rf-et és a két vektort.",
+            "why": "Az oldal legkevesebb nyomását a cikk nyomtatott vektoraival veti össze, kézzel összeadva: Rf 6 gombot nyom, Rf + n1 14-et, a másik kettő 12-t."
+          },
+          "ring_seven": {
+            "title": "Hét lámpa: mind a 128 kiinduló állás",
+            "setting": "A hét lámpa köre, az oldal első kiinduló állása.",
+            "reads": "Sitaraman: egy n hosszú gyűrű akkor és csak akkor teljesen megoldható, ha n ≢ 0 (mod 3); teljesen megoldható azt jelenti, hogy az izzók minden elrendezéséhez egyetlen olyan kapcsolóválasztás tartozik, amely mindet eloltja.",
+            "why": "Az oldal rangját veti össze a kiállított tárgy hét lámpájánál: a 7 nem többszöröse a 3-nak, így mind a 2⁷ = 128 kiinduló állás, mindegyik egyféleképpen."
+          },
+          "ring_six": {
+            "title": "Hat lámpa: a 64 kiinduló állásból 16",
+            "setting": "A hat lámpa köre, cél: „mind ég”, csak az 1. lámpa ég.",
+            "reads": "Sitaraman: körben egy semmit sem változtató mintának 1, 1, 0, 1, 1, 0, … alakúnak kell lennie, ami pontosan akkor lehetséges, ha n osztható hárommal. A Ben-Gurion Egyetem szemináriumi jegyzete: ha δ a mag dimenziója, 2^(|V| − δ) elrendezés érhető el.",
+            "why": "Az oldal rangját veti össze hat lámpánál: 16 kiinduló állás oldható meg, a negyedük; az oldal kiinduló állása, egy égő lámpa, nincs köztük.",
+            "step": "Egyetlen forrás sem számolja meg a hat lámpa kiinduló állásait. Az 110110 minta és elforgatottjai, 011011 és 101101, a semmit sem nyomással együtt négy gombválasztás, amely semmit sem változtat, és a háromból bármely kettő összege a harmadik: δ = 2. Tehát a 64 kiinduló állásból 2^(6 − 2) = 16."
+          },
+          "nine": {
+            "title": "9 × 9: 256 mód „mind ég” állásból „mind sötét” állásba",
+            "setting": "A 9 × 9-es rács, minden lámpa ég, cél: „mind sötét”.",
+            "reads": "Anderson és Feil táblázata megadja a nulltér dimenzióját n × n-es rácsokra, 9 × 9-re 8-at; ahol nulla, minden elrendezés egyféleképpen nyerhető. Az OEIS A075462 a csupa egyes feladat megoldásait számolja: 9 × 9-re 256.",
+            "why": "Az oldal módjait veti össze a legköltségesebb tábláján: 2⁸ = 256, a táblázat 8-asa darabszámként."
+          },
+          "fifteen": {
+            "title": "5 × 5: „mind ég” állásból „mind sötét” állásba 15 nyomással",
+            "setting": "Az 5 × 5-ös rács, minden lámpa ég, cél: „mind sötét”.",
+            "reads": "OEIS A075464: a legkevesebb kapcsolás, amely megoldja a csupa egyes feladatot egy n × n-es négyzeten, 5 × 5-re 15. Jaap's Puzzle Page: egyetlen állás sem kíván 15-nél több gombnyomást.",
+            "why": "Az oldal legkevesebb nyomását, négy mód közül a legjobbat, a közzétett 15-tel veti össze."
+          }
+        }
+      },
+      "symbols": {
+        "lights_r": "az 5 × 5-ös rács mátrixának rangja",
+        "lights_N": "a rács lámpái",
+        "lights_x": "egy f-et megoldó gombválasztás",
+        "lights_Rf": "a cikkben kinyomtatott megoldás",
+        "lights_n12": "a cikk két vektora, csendes minták",
+        "lights_count": "a megnyomott gombok száma",
+        "lights_n": "lámpák a körben",
+        "lights_v": "gombok, amelyek együtt semmit sem változtatnak",
+        "lights_delta": "a mag dimenziója: független csendes minták",
+        "lights_null": "a 9 × 9-es rács mátrixának nulltere",
+        "lights_a": "legkevesebb nyomás „mind ég” állásból „mind sötét” állásba egy n × n-es rácson"
+      }
+    }
+  }
+}

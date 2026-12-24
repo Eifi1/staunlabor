@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "shepard": {
+      "notes": "do,do♯,re,re♯,mi,fa,fa♯,sol,sol♯,la,la♯,si",
+      "at": {
+        "keys": "Ante usted hay doce teclas, una octava como en un piano. Púlselas una tras otra, de izquierda a derecha: cada tono suena un semitono más agudo que el anterior.",
+        "round": "Tras la última tecla vuelve a empezar por la izquierda – y también ese tono suena más agudo. Recorra la fila dos o tres veces. ¿Qué tecla toca el tono más agudo?"
+      },
+      "view_keys": "Las doce teclas, una octava de do a si",
+      "view_spectrum": "Los parciales del tono como barras sobre un eje de frecuencia logarítmico, la envolvente fija en trazos, un triángulo en su centro",
+      "view_circle": "Las doce notas en círculo, {{note}} resaltada",
+      "view_pole": "Cada parcial a lo largo de 24 pasos: líneas que suben, aparecen abajo y desaparecen arriba, y el centro, que se queda",
+      "play": {
+        "title": "Tocar las teclas",
+        "hint": "Pulse las teclas, suba o baje paso a paso, o deje que el tono se deslice. ¿Cuántas veces puede subir?",
+        "key": "Tecla {{note}}",
+        "steps": "Un semitono más allá",
+        "down": "Más grave",
+        "up": "Más agudo",
+        "glide": "Deslizar",
+        "glide_off": "No",
+        "glide_up": "Hacia arriba",
+        "glide_down": "Hacia abajo",
+        "glide_hint": "Sin escalones, una octava en {{seconds}} segundos, como el glissando de Risset.",
+        "sound_hint": "Toca los parciales como tonos sinusoidales puros, cada uno tan fuerte como su barra. El altavoz los toca de {{low}} a {{high}} Hz.",
+        "volume": "Volumen",
+        "caption": "Arriba las doce teclas. Debajo los parciales del tono, cada uno una barra tan alta como su intensidad, sobre un eje de frecuencia que dibuja cada octava igual de ancha; en trazos la envolvente, que no se mueve, y el triángulo su centro. Al lado las doce notas en círculo, la aguja en la que suena.",
+        "status": {
+          "start": "Pulse una tecla.",
+          "up": "{{note}}, más agudo que el tono anterior: hacia arriba el camino por el círculo es más corto.",
+          "down": "{{note}}, más grave que el tono anterior: hacia abajo el camino por el círculo es más corto.",
+          "either": "{{note}}, a media octava: los oyentes de Shepard oyeron este paso, en promedio, tantas veces más agudo como más grave.",
+          "same": "{{note}}, el mismo tono que antes.",
+          "gliding_up": "El tono se desliza hacia arriba, sin fin.",
+          "gliding_down": "El tono se desliza hacia abajo, sin fin."
+        },
+        "climbed": "Subido, en semitonos",
+        "centre": "Centro del espectro",
+        "loudest": "Parcial más fuerte",
+        "verdict": "Ninguna tecla toca el tono más agudo. Tras doce pasos hacia arriba cada parcial está donde antes estaba el siguiente más agudo: el espectro vuelve a ser exactamente el primero, y aun así cada paso sonó más agudo. Mientras tanto, el centro del espectro nunca se aparta más de {{wobble}} cents de {{peak}} Hz.",
+        "climbed_up": "Ha subido {{steps}} semitonos, y la tecla {{note}} tiene el mismo espectro que la primera vez.",
+        "climbed_down": "Ha bajado {{steps}} semitonos, y la tecla {{note}} tiene el mismo espectro que la primera vez.",
+        "wobble": "Mayor desvío del centro",
+        "loudness": "Suma de las intensidades"
+      },
+      "spectrum": {
+        "axis": "Frecuencia (Hz), logarítmica"
+      },
+      "change": {
+        "title": "Cambiar la envolvente",
+        "hint": "Dónde tiene su cima la envolvente y qué ancho tiene.",
+        "peak": "Cima de la envolvente",
+        "peak_hint": "La página toma do5 con 523 Hz. Desplazar la envolvente cambia la altura de los tonos, no su nota.",
+        "octaves": "Anchura de la envolvente, en octavas",
+        "octaves_hint": "Tantos parciales toca cada tecla: seis en esta página, diez en los de Shepard.",
+        "bottom": "Borde inferior",
+        "top": "Borde superior",
+        "wobble": "Mayor desvío del centro",
+        "loudness": "Suma de las intensidades"
+      },
+      "model": {
+        "intro": "Cada tecla no toca un solo tono sinusoidal, sino seis, a una octava uno de otro: la tecla do seis do de 65 Hz a 2093 Hz, la tecla la seis la de 110 Hz a 3520 Hz. Son todas las octavas de la misma nota entre 65 Hz y 4186 Hz, de do2 a do8.",
+        "partials": "Los parciales de la tecla s: cada octava de su nota que cae entre el borde inferior y el superior de la envolvente. Se cuenta desde do0 con 16,35 Hz, afinado a la4 con 440 Hz.",
+        "bell": "Lo fuerte que suena cada parcial lo fija una envolvente que nunca cambia: más fuerte en el centro, en do5 con 523 Hz, más débil hacia ambos lados y nula en los bordes. Shepard usó un coseno; casi cualquier campana suave que caiga por debajo del umbral de audición a ambos lados habría servido igual, escribió.",
+        "envelope": "La intensidad de un parcial como fracción de la intensidad en la cima: un coseno elevado de su distancia d a la cima, en octavas. Con w = 6 octavas, la tecla do tiene las intensidades 0, ¼, ¾, 1, ¾ y ¼.",
+        "step": "Un paso hacia arriba sube cada parcial un semitono, por el factor 1,0595, la raíz duodécima de 2. La envolvente se queda donde está: arriba los parciales se debilitan, abajo crece uno nuevo. Tras doce pasos cada parcial está exactamente donde antes estaba el siguiente más agudo – el espectro vuelve a ser el primero.",
+        "sum": "Las intensidades de todos los parciales juntas: iguales en cada tecla y también entre ellas, la mitad de su número, 3 con seis parciales. Ningún tono es más fuerte que otro.",
+        "ear": "¿Y el oído? Shepard hizo comparar a oyentes pares de estos tonos. Si ambos estaban cerca en el círculo de las doce notas, oían el camino más corto: de do a re más agudo, de do a la más grave. Cuanto más separados, menos seguros estaban; a media octava oían, en promedio, tantas veces más agudo como más grave (Deutsch 2010, según Shepard 1964)."
+      },
+      "symbols": {
+        "f": "frecuencia de un parcial",
+        "f_c0": "la nota do0, 16,35 Hz",
+        "s": "paso: semitonos desde do, de 0 a 11 para las doce teclas, cualquier número al deslizar",
+        "n": "número entero: la octava",
+        "f_u": "borde inferior de la envolvente, w/2 octavas bajo la cima",
+        "f_o": "borde superior de la envolvente, w/2 octavas sobre la cima",
+        "w_f": "intensidad del parcial en f, como fracción de la intensidad en la cima",
+        "d": "distancia a la cima",
+        "f_p": "cima de la envolvente, do5 con 523 Hz",
+        "w": "anchura de la envolvente",
+        "octaves_unit": "octavas",
+        "w_k": "intensidad del k-ésimo parcial",
+        "f_bar": "centro del espectro",
+        "f_k": "frecuencia del k-ésimo parcial",
+        "delta": "distancia en el círculo de las doce notas, contada hacia delante",
+        "s12": "los pasos del primer y del segundo tono",
+        "arrows": "oído como más agudo, como más grave, como ambos por igual"
+      },
+      "computed": {
+        "system": "La página no necesita un bucle temporal: cada tono es una fórmula cerrada, calculada en su navegador con las mismas fórmulas que el motor de cálculo de la página. Al deslizar solo crece el paso s con el tiempo, una octava en 16 segundos.",
+        "centre": "El centro del espectro: la media de los parciales en el eje logarítmico, cada uno contado con su intensidad. Con seis octavas nunca se aparta más de 10,8 cents de la cima, mientras cada parcial sube 1200 cents en una vuelta, una octava. En las teclas do y fa♯ está exactamente en la cima.",
+        "ear": "El hallazgo de Shepard como regla, tal como la página lo muestra: de uno a cinco semitonos hacia delante en el círculo cuentan como más agudo, de siete a once como más grave, seis como ambos. Con qué seguridad lo oye un oído, la página no lo calcula.",
+        "sound": "El sonido: un seno por cada parcial, con la amplitud √W, pues la intensidad crece con el cuadrado de la amplitud. El altavoz toca los parciales de 20 a 4000 Hz; lo que queda por encima se dibuja, pero no se toca.",
+        "left_out": "Omitido: lo fuerte que suena un parcial al oído – no depende solo de su intensidad, el oído oye más débiles los tonos graves y los muy agudos; que en la paradoja del tritono cada persona oye distinto según la nota (Deutsch 1986); la sala; el timbre de un instrumento – los parciales son tonos sinusoidales puros."
+      },
+      "sweet": {
+        "trick": "El truco: la altura de un tono tiene dos lados – la nota, que sigue girando en el círculo de las doce notas, y la altura, aguda o grave. El oído sigue cada parcial un semitono hacia arriba y oye: más agudo. Pero la altura está en la envolvente, y esa no se mueve. Los tonos de Shepard tienen nota, pero no altura.",
+        "numbers": "En una vuelta de doce pasos cada parcial sube 1200 cents; el centro del espectro se mueve como mucho 10,8 cents y al final está exactamente donde empezó. Con una envolvente de dos octavas se mueve hasta 126 cents, con diez solo 3,8 cents.",
+        "sources": "Roger Shepard construyó estos tonos por ordenador en 1964 en los Bell Telephone Laboratories, cada uno de diez parciales bajo una campana fija. Jean-Claude Risset los convirtió en un deslizamiento que sube sin fin."
+      },
+      "pole": {
+        "steps": "Pasos",
+        "caption": "Cada parcial a lo largo de 24 pasos, dos vueltas: sube, se debilita arriba y desaparece, mientras abajo aparece uno nuevo. En trazos el centro del espectro, que se queda. En vertical la frecuencia, logarítmica, de 65 Hz a 4186 Hz."
+      }
+    },
+    "checks": {
+      "cases": {
+        "shepard": {
+          "octaves": {
+            "title": "A una octava",
+            "setting": "La tecla la, la envolvente de la página: seis octavas en torno a do5.",
+            "reads": "Un tono de Shepard es una superposición de ondas sinusoidales separadas por octavas; los del propio Shepard tenían diez parciales así bajo una envolvente fija en forma de campana.",
+            "why": "Comprueba cómo la página construye un tono: la tecla la toca 110, 220, 440, 880, 1760 y 3520 Hz, cada parcial exactamente el doble del de debajo."
+          },
+          "semitone": {
+            "title": "Un semitono por paso",
+            "setting": "De la tecla do a la tecla do♯, la envolvente de la página.",
+            "reads": "Las frecuencias de los parciales se desplazan hacia arriba en pasos de un semitono, aproximadamente un 6 %; la envolvente se queda donde está.",
+            "why": "Comprueba el paso: cada parcial sube por el factor 1,0595, la raíz duodécima de 2, ni uno más ni uno menos."
+          },
+          "cycle": {
+            "title": "Tras doce pasos, de nuevo el primer tono",
+            "setting": "Doce pasos por encima de la tecla do, una octava más arriba, la envolvente de la página.",
+            "reads": "El decimotercer tono vuelve a ser el mismo que el primero, y el ciclo puede seguir sin fin.",
+            "why": "Comprueba el núcleo de la ilusión: tras doce pasos el espectro tiene los mismos parciales con las mismas intensidades que el primero, sin ninguna diferencia."
+          },
+          "weights": {
+            "title": "La intensidad de un parcial",
+            "setting": "La tecla do, la envolvente de la página: cima en do5, 36 semitonos a cada lado.",
+            "reads": "La intensidad de cada parcial es, por ejemplo, un coseno elevado de su distancia en semitonos a una frecuencia de cima. Shepard escribió que casi cualquier distribución suave que caiga por debajo del umbral de audición a ambos lados habría servido igual que su coseno.",
+            "why": "Comprueba las barras: do4 está 12 semitonos bajo la cima, un tercio de la semianchura; su intensidad es ½ · (1 + cos 60°) = ¾."
+          },
+          "middle": {
+            "title": "Igual de fuertes en el medio",
+            "setting": "La tecla fa♯, una envolvente de solo dos octavas en torno a do5, como en el ejemplo de la fuente.",
+            "reads": "En el ejemplo de la fuente cada tono tiene dos parciales: el primer tono es un do4 casi inaudible y un do5 fuerte, y en el medio de la octava fa♯4 y fa♯5 suenan igual de fuertes.",
+            "why": "Comprueba la simetría de la envolvente: fa♯4 y fa♯5 están media octava por debajo y por encima de la cima y ambos tienen la intensidad ½. La fuente nombra como cima B4 (si4); pero fa♯4 y fa♯5 solo suenan igual con una cima justo entre ellos, en do5."
+          },
+          "half_octave": {
+            "title": "Media octava: ni más agudo ni más grave",
+            "setting": "Las teclas do y fa♯, la envolvente de la página.",
+            "reads": "Los oyentes de Shepard oían los pares cercanos en la dirección del camino más corto en el círculo; a media octava los oían, en promedio, subir tantas veces como bajar. Shepard vio en ello una figura biestable, como el cubo de Necker.",
+            "why": "Comprueba por qué: en do y en fa♯ el centro del espectro está exactamente en la cima. Ninguno de los dos tonos está más alto.",
+            "step": "La envolvente es simétrica respecto a su cima. Los parciales de fa♯ están exactamente entre los de do, reflejados respecto a do5, y para cada parcial hay otro igual de fuerte a la misma distancia al otro lado de la cima: la media ponderada por la intensidad es la propia cima, en do como en fa♯. La fuente da los juicios de los oyentes, no los centros."
+          }
+        }
+      },
+      "symbols": {
+        "shepard_fk": "frecuencia del k-ésimo parcial, contando desde el más grave",
+        "shepard_fk1": "frecuencia del siguiente parcial hacia arriba",
+        "shepard_f_c": "frecuencia de un parcial de la tecla do",
+        "shepard_f_cs": "frecuencia del mismo parcial un paso más arriba, en do♯",
+        "shepard_wk": "intensidad del k-ésimo parcial, como fracción de la intensidad en la cima",
+        "shepard_s": "paso, en semitonos desde do",
+        "shepard_W": "intensidad del parcial, como fracción de la intensidad en la cima",
+        "shepard_d": "distancia a la cima, en semitonos",
+        "shepard_D": "semianchura de la envolvente, en semitonos",
+        "shepard_W_fs4": "intensidad de fa♯4",
+        "shepard_W_fs5": "intensidad de fa♯5",
+        "shepard_fbar": "centro del espectro",
+        "shepard_fp": "cima de la envolvente, do5"
+      }
+    }
+  }
+}

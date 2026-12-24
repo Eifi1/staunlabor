@@ -1,0 +1,169 @@
+{
+  "experiments": {
+    "shielding": {
+      "at": {
+        "sources": "A radioactive source sends out radiation, and a counter clicks at every hit. Plates go in between. There are three kinds to test: alpha particles (helium nuclei), beta particles (fast electrons) and gamma rays (light of very high energy).",
+        "plates": "With the first kind the counter falls silent behind a single sheet of paper. The second takes a few millimetres of aluminium. With the third it goes on clicking even behind a lead plate, only less often.",
+        "you": "Here all three fly side by side at the same plate: alpha from americium-241, beta from yttrium-90, gamma from caesium-137. You decide what the plate is made of and how thick it is."
+      },
+      "view_scene": "Alpha, beta and gamma rays fly from the left at the same plate; on the right a counter for each counts what gets through",
+      "view_share": "How much of alpha, beta and gamma gets through, by the thickness of the plate",
+      "view_reach": "The thickness that ends alpha and beta, and the thickness that halves gamma, in six materials",
+      "rays": {
+        "alpha": "Alpha",
+        "beta": "Beta",
+        "gamma": "Gamma"
+      },
+      "materials": {
+        "air": "Air",
+        "paper": "Paper",
+        "water": "Water",
+        "aluminium": "Aluminium",
+        "concrete": "Concrete",
+        "lead": "Lead"
+      },
+      "scene": {
+        "sent": "sent of each kind:",
+        "through": "got through"
+      },
+      "chart": {
+        "axis": "thickness in mm",
+        "caption": "How much gets through a plate of the chosen material in the model, by its thickness. Each number on the scale is ten times as thick as the one before. Dashed: your plate; the dots on it are the shares counted so far."
+      },
+      "reach": {
+        "alpha": "α ends",
+        "beta": "β ends",
+        "gamma": "γ is halved",
+        "caption": "The thickness after which alpha and beta end in the model (full dots) and the thickness that halves gamma (rings). From one line to the next it is a hundred times as thick."
+      },
+      "play": {
+        "title": "Put a plate in the way",
+        "hint": "Start with the sheet of paper. Then make the plate thicker, or take another material: can you bring all three down to zero?",
+        "burst": "{{count}} more",
+        "clear": "Clear the count",
+        "caption": "The plate is always drawn equally wide; how thick it is stands beneath it. A dot stays where a ray ends, to the scale of the plate. Here they all fly at the same speed.",
+        "material": "The plate is made of",
+        "thickness": "Thickness of the plate",
+        "thickness_hint": "From a hundredth of a millimetre to a metre. A sheet of office paper is about 0.1 mm thick.",
+        "sound_hint": "A click when something gets through; several at once make one click.",
+        "alpha_end": "Alpha ends after",
+        "beta_end": "Beta ends after",
+        "gamma_half": "Gamma is halved every",
+        "halvings": "Halvings in this plate",
+        "one_in": "Of gamma there gets through one in",
+        "rare": "fewer than one in a million",
+        "mass": "Mass of the plate",
+        "status": {
+          "plate": "{{material}}, {{thickness}}",
+          "percent": "{{value}}%",
+          "over": "more than {{value}}%",
+          "under": "less than {{value}}%",
+          "all": "{{plate}}: all three get through, all of the alpha and on average {{beta}} of the beta and {{gamma}} of the gamma.",
+          "alpha": "{{plate}}: alpha gets stuck. On average {{beta}} of the beta and {{gamma}} of the gamma get through.",
+          "both": "{{plate}}: alpha and beta get stuck. On average {{gamma}} of the gamma gets through."
+        }
+      },
+      "model": {
+        "intro": "All three bring a lot of energy: alpha 5.49 MeV here, beta up to 2.28 MeV, gamma 0.66 MeV. One MeV, a megaelectronvolt, is what an elementary charge gains by passing through a million volts. What stops them is the atoms in their way. So a plate's thickness counts for less than its mass.",
+        "mass": "The mass that stands in the way on each square centimetre: density times thickness. For a sheet of office paper it is 0.008 g/cm², for 5 mm of lead 5.7 g/cm².",
+        "alpha": "An alpha particle is charged and heavy. It knocks one electron after another, loses a little energy each time and flies on almost straight until its energy is used up. So all of them end after nearly the same distance. From tables of the US standards institute NIST follow 41 mm of air, 0.043 mm of water or 0.024 mm of aluminium. For paper the model gives 0.055 mm: a little over half a sheet.",
+        "beta": "Beta particles are charged too, but more than seven thousand times lighter than alpha particles. They are thrown to and fro, and they start with very different energies. So they thin out from the start, roughly exponentially. At the range R of the fastest the model lets the last ones end.",
+        "beta_numbers": "In aluminium, half are left in the model after every 0.51 mm, and after 4.1 mm it is over; four in a thousand get that far. How many there really are also depends on how source, plate and counter stand: four measured values for aluminium lie up to 28% from their mean. Braked beta particles also make X-rays, in lead about six times as much as in aluminium by a rule of thumb. The model leaves them out.",
+        "gamma": "A gamma quantum, a single particle of light, is not charged. It flies undisturbed until one single hit swallows it or throws it off course. The chance of that is the same on every centimetre. So after each half-value thickness half are left on average, and the curve never reaches zero.",
+        "gamma_numbers": "For the gamma rays of caesium-137 that is 5.5 mm of lead, 3.8 cm of concrete or 8.1 cm of water. A measurement from 2016 found 5.6 mm of lead and 3.8 cm of concrete. Ten such layers let one in 1024 through, twenty about one in a million.",
+        "weight": "Reckoned as mass, the materials lie close together: halving takes 6.2 g of lead on each square centimetre, and 8.1 to 9.3 g of the other five. At this energy lead shields mainly because it is so dense.",
+        "distance": "Distance helps even without a plate. A small source spreads its radiation over an ever larger sphere: twice the distance, a quarter of it on the same area.",
+        "distance_numbers": "From 10 cm to 1 m a hundredth is left. With lead, caesium-137 would take 3.7 cm for that in the model. The US environmental agency EPA names three principles of radiation protection: time, distance and shielding."
+      },
+      "computed": {
+        "tables": "The page reads alpha and gamma off tables by NIST. It puts paper together from hydrogen, carbon and oxygen; for alpha it takes concrete as quartz. The range of the beta particles is the formula by Katz and Penfold (1952) for aluminium. The model takes it as a mass for all six materials; in lead it is probably shorter, a NASA formula gives 0.64 there instead of 1.10 g/cm². How fast beta particles thin out follows a rule of thumb after Thümmel.",
+        "random": "For each gamma quantum the page draws from a random number u how deep it gets. For beta particles k times the density stands in place of μ, and none gets deeper than R.",
+        "scatter": "So the count scatters around the curve, as a real counter's does. Behind 5 mm of lead the model expects 532 of 1000 gamma quanta, and in about two cases out of three the number lies between 517 and 548. This page's first thousand give 554.",
+        "left_out": "Left out are: the air between source, plate and counter, which on its own stops alpha particles after 4 cm; that alpha particles of the same energy do not all get exactly as far; gamma quanta that are only thrown off course and still reach the counter, so that more arrives behind thick plates than here; the other radiation of the three substances; and natural radiation, which makes a counter click even without a source."
+      },
+      "sweet": {
+        "trick": "Alpha and beta particles are charged. They hand their energy to the atoms in their way in many small knocks. Once it is used up, it is over: there is a thickness that is enough. For alpha it is less than a sheet of paper, for these beta particles about four millimetres of aluminium.",
+        "gamma": "Gamma rays are light. A quantum loses nothing on the way until one single hit takes it out of the beam, and where that comes is up to chance. So there is no thickness that is enough, only one that halves: about 5.5 mm of lead for caesium-137. As much again, and a quarter is left. If the counter shows zero behind a thick plate, that only means: of so few rays none got through.",
+        "detector": "Some smoke detectors contain a little americium-241. Its alpha particles make the air in a chamber conduct, and smoke disturbs the current and so sets off the alarm. They do not get out: according to the EPA the casing of foil and ceramic is enough for that."
+      },
+      "symbols": {
+        "sigma": "mass of the plate per area",
+        "rho": "density of the material",
+        "x": "thickness of the plate",
+        "N": "beta particles that get through",
+        "N0": "rays that hit the plate",
+        "k": "how fast the beta particles thin out, 5.06 cm²/g in aluminium",
+        "R": "range of the fastest beta particles, 1.10 g/cm²",
+        "E": "largest energy of the beta particles, as a number in MeV",
+        "Nx": "gamma quanta that get through",
+        "mu": "attenuation coefficient: mean number of hits per centimetre",
+        "half": "half-value thickness",
+        "Nr": "radiation on an area at the distance r",
+        "r0": "distance before",
+        "r": "distance after",
+        "depth": "depth at which the quantum is hit",
+        "u": "random number between 0 and 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "shielding": {
+          "lead": {
+            "title": "Lead halves: 5.58 mm, measured",
+            "setting": "Lead, 5.58 mm thick: a little over half of the gamma does not get through.",
+            "reads": "Measured with a counter for the gamma rays of caesium-137 (662 keV), lead halves after 0.5581 cm, concrete after 3.8043 cm.",
+            "why": "Checks the half-value thickness against a measurement. The page gets 5.50 mm from NIST's table, 1.5% less; 3% is allowed."
+          },
+          "air": {
+            "title": "Alpha in air: 41.2 mm",
+            "setting": "Air, 41 mm thick: here the alpha particles only just do not end yet.",
+            "reads": "An alpha particle of 5486 keV gets 4.051 cm far in dry air at 15 °C and normal pressure.",
+            "why": "Checks the range in air against the figure of a university lab course. The page's air is at 20 °C and thinner: 40.51 mm · 1.2250/1.205 = 41.18 mm. The page gets 41.42 mm."
+          },
+          "foil": {
+            "title": "Alpha in aluminium: 25 thousandths of a millimetre",
+            "setting": "Aluminium, 0.025 mm thick: a thin foil in which the alpha particles only just end.",
+            "reads": "Bragg and Kleeman's rule: the ranges in two substances go inversely as their densities and as the square roots of their atomic masses.",
+            "why": "Checks the range in a metal with a rule of thumb, without the page's table. By hand 24.8 µm, the page gets 24.4 µm.",
+            "step": "The rule knows only one atomic mass per substance. For air the mean by mass stands here: 75.5% nitrogen, 23.2% oxygen and 1.3% argon give 14.8. Then 40,510 µm · 0.001225/2.699 · √(26.98/14.8) = 24.8 µm."
+          },
+          "metal": {
+            "title": "Beta in aluminium: over after 4.1 mm",
+            "setting": "Aluminium, 4.1 mm thick: the last beta particles end.",
+            "reads": "In 1972 NASA put measurements on electrons of 1 to 3 MeV into a formula for the range in g/cm², with the metal's atomic number Z and atomic weight A; on average it is 4.4% off.",
+            "why": "Checks the range of the fastest beta particles with a second formula. By hand: 2.28 · (2.096 · 0.48181 − 0.471) + 0.7 · 0.48181 − 0.453 = 1.113 g/cm², which over 2.699 g/cm³ is 4.12 mm; the page gets 4.06 mm."
+          },
+          "thin": {
+            "title": "Half of the beta particles: after 0.53 mm",
+            "setting": "Aluminium, 0.53 mm thick: just under half of the beta particles get through.",
+            "reads": "Four measured attenuation coefficients of aluminium for beta particles of up to 2.28 MeV: 5.4062, 5.0000, 5.5700 and 3.5000 cm²/g.",
+            "why": "Checks how fast beta particles thin out. The mean of the four is 4.87 cm²/g, so 0.53 mm; the page gets 0.51 mm. The four themselves lie up to 28% from their mean, and as much is allowed."
+          },
+          "ten": {
+            "title": "Ten half-value thicknesses: one in 1024",
+            "setting": "Lead, ten times 5.5 mm, 55 mm together.",
+            "reads": "Ten layers, each as thick as one half-value thickness, let 2⁻¹⁰, that is one 1024th, of the radiation through.",
+            "why": "Checks that every layer halves again. By hand: ½ multiplied by itself ten times is 1/1024 = 0.000977."
+          }
+        }
+      },
+      "symbols": {
+        "shielding_half": "half-value thickness",
+        "shielding_mu": "attenuation coefficient of the material",
+        "shielding_R20": "range in air of 20 °C",
+        "shielding_R15": "range in air of 15 °C, 40.51 mm",
+        "shielding_rho15": "density of air at 15 °C, 0.001225 g/cm³",
+        "shielding_rho20": "density of air at 20 °C, 0.001205 g/cm³",
+        "shielding_RAl": "range in aluminium",
+        "shielding_rhoAl": "density of aluminium, 2.699 g/cm³",
+        "shielding_AAl": "atomic mass of aluminium, 26.98",
+        "shielding_Aair": "mean atomic mass of air, 14.8",
+        "shielding_E": "largest energy of the beta particles, 2.28, as a number in MeV",
+        "shielding_ZA": "atomic number over atomic weight, 0.48181 for aluminium",
+        "shielding_k": "attenuation coefficient, mean of the four measurements: 4.87 cm²/g",
+        "shielding_N": "quanta that get through",
+        "shielding_N0": "quanta that hit the plate"
+      }
+    }
+  }
+}

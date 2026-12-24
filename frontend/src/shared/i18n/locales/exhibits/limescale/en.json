@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "limescale": {
+      "at": {
+        "rain": "Rain brings no stone with it. In the soil, roots and tiny creatures breathe out carbon dioxide (CO₂). The rain takes some of it up and turns a little acid. So it dissolves stone in the limestone below, and the clear water shows nothing of it.",
+        "fork": "Then the ways part. One drop comes into a cave, another into a kettle. In both places the water loses CO₂ and can no longer hold as much stone. In the cave a stalagmite grows, in the kettle a crust.",
+        "try": "Let a drop go. Set how much CO₂ there is in the soil and in the cave, or take the soil away altogether. The model gives the water enough time everywhere; in reality mostly less falls out."
+      },
+      "view_scene": "A mountain cut open: soil, limestone, on the left a cave with dripstones, on the right a tap over a kettle with a crust; at the top right the stone dissolved in a litre",
+      "view_trick": "The dissolved stone over the CO₂ in the air, one curve for the ground and one for the kettle, with the drop’s three places",
+      "scene": {
+        "soil": "Soil: {{n}} % CO₂",
+        "bare": "no soil",
+        "rock": "limestone, {{t}} °C",
+        "cave": "{{n}} % CO₂",
+        "leaves": "stays here",
+        "in_rock": "dissolved in rock",
+        "in_cave": "held in the cave",
+        "in_kettle": "held in the kettle"
+      },
+      "trick": {
+        "stone": "mg of stone in a litre",
+        "axis": "% CO₂ in the air (each power of ten equally wide)",
+        "ground": "at {{t}} °C",
+        "kettle_curve": "at {{t}} °C",
+        "at_soil": "soil {{n}}",
+        "at_cave": "cave {{n}}",
+        "at_kettle": "kettle {{n}}",
+        "caption": "How much stone a litre holds, at 10 °C in the mountain and at 90 °C in the kettle. There is 2 % CO₂ in the soil, 0.1 % in the cave and 0.042 % over the kettle, as outdoors. The way into the cave follows the curve, the way into the kettle the dashed line."
+      },
+      "play": {
+        "title": "The way of a drop",
+        "hint": "Let the drop fall and see at the top right how much stone a litre carries.",
+        "no_soil": "No soil",
+        "with_soil": "With soil",
+        "soil": "CO₂ in the soil’s air",
+        "soil_hint": "At the far left it is as much as in the air outdoors: bare rock.",
+        "ground": "Temperature in the mountain",
+        "ground_hint": "Rock and cave. Cold water dissolves more limestone than warm.",
+        "cave": "CO₂ in the cave",
+        "cave_hint": "The better a cave is aired, the less CO₂ there is in it.",
+        "kettle": "Temperature in the kettle",
+        "kettle_hint": "Up to 90 °C: that is as far as the measurements behind the model go.",
+        "caption": "On the left the cave, on the right the kettle; the number says how much stone a litre leaves there at most. The bars show what is dissolved in a litre. Dripstones and crust are not to scale.",
+        "rock_tile": "Stone in the water",
+        "hard_tile": "Hardness from lime",
+        "ph_tile": "pH in the rock",
+        "tip_tile": "Stalagmite, in 100 years",
+        "litre_tile": "Crust from one litre",
+        "year_tile": "Crust in a year, 1 L a day",
+        "classes": {
+          "0": "very soft",
+          "1": "soft",
+          "2": "medium hard",
+          "3": "fairly hard",
+          "4": "hard",
+          "5": "very hard"
+        },
+        "status": {
+          "both": "A litre carries {{rock}} mg of stone out of the mountain, which is {{fh}} °fH: {{kind}}. It leaves at most {{cave}} mg of that in the cave and at most {{kettle}} mg in the kettle.",
+          "no_cave": "A litre carries {{rock}} mg of stone, {{fh}} °fH: {{kind}}. The cave has hardly less CO₂ than the soil, or even more: no stalagmite grows there. At most {{kettle}} mg stay in the kettle.",
+          "bare": "Without soil a litre carries only {{rock}} mg of stone, {{fh}} °fH: {{kind}}. None of it falls out in the cave, no stalagmite grows there. At most {{kettle}} mg stay in the kettle."
+        }
+      },
+      "model": {
+        "intro": "Limestone is mainly calcium carbonate, CaCO₃. Water without CO₂ dissolves hardly any of it. With CO₂ the stone falls apart into charged particles, ions, which spread through the water.",
+        "dissolve": "Read to the right, stone dissolves: in the soil and in the rock. Read to the left, it forms again and CO₂ escapes: in the cave and in the kettle.",
+        "air": "The air outdoors has 0.042 % CO₂. In the rock above the cave of Milandre in the Swiss Jura 0.3 to 3.7 % were measured, in the cave itself, depending on the season, as little as outdoors or up to 3 %.",
+        "constants": "Four steps, four equilibria: CO₂ goes into the water, gives off one H⁺, then a second, and calcium and carbonate make the stone. The four numbers depend on the temperature.",
+        "cube": "Almost all the carbonate has become HCO₃⁻, two for each calcium. Put the four steps into one another and a cube root remains. This is an approximation; the page computes more exactly.",
+        "cube_numbers": "So eight times as much CO₂ carries about twice as much stone: at 10 °C it is 129 mg in a litre at 0.25 % and 273 mg at 2 %.",
+        "hardness": "Switzerland measures the hardness of water in French degrees (°fH). 10 mg of lime in a litre are 1 °fH. 273 mg make 27 °fH, “fairly hard” on the Swiss scale. In real tap water magnesium counts as well.",
+        "kettle": "Two things work in the kettle: the water gives its CO₂ off to the air, and hot water holds less lime than cold. In this model each alone would leave some 70 of the 273 mg, both together 22. A litre a day so makes a crust of at most 92 g in a year. Vinegar dissolves it again: its acid turns the carbonate into CO₂, which escapes.",
+        "growth": "This is how fast the tip of a stalagmite grows, after Dreybrodt and Romanov. What counts is how much more calcium the water brings than it can hold in the cave’s air. t is the temperature in °C.",
+        "growth_numbers": "At 10 °C and with 180 mg too much in a litre it is 0.28 mm a year, a metre in some 3600 years if everything stayed as it is. For similar water Dreybrodt gives 0.2 to 2 mm a year; such values have also been observed in caves."
+      },
+      "computed": {
+        "system": "Nothing is computed in small steps here. One single number is sought, the water’s acidity. All the ions follow from it and from the CO₂.",
+        "balance": "Water as a whole carries no charge: the positive charges stand on the left, the negative ones on the right. A small part of the calcium hangs on to an HCO₃⁻ or a carbonate.",
+        "activity": "Ions hold on to each other, so each counts for a little less than one. Without this correction after Debye and Hückel too little dissolved stone would come out.",
+        "solved": "The computer halves the range between pH 3 and pH 12 fifty times, until the charges come out even. Then it works out the correction anew and starts again, 14 times.",
+        "checked": "The constants are those of Plummer and Busenberg, who evaluated some 350 new measurements between 0 and 90 °C in 1982. With the same constants the U.S. Geological Survey’s program PHREEQC gives the same to 0.1 % up to 50 °C and to 0.7 % up to 90 °C.",
+        "left_out": "Left out above all is time: a kettle boils for minutes only, and part of the lime stays in the tea. Water in the rock is often cut off from the soil’s air and then dissolves less. Left out too are magnesium, gypsum and everything else in the water, and that a kitchen’s air has more CO₂ than the air outdoors."
+      },
+      "sweet": {
+        "trick": "Water holds as much stone as its CO₂ allows. The soil gives it plenty, and in the rock it dissolves what it can hold. Where the CO₂ escapes into the air, the stone falls out again. So stalagmite and crust are the same substance out of the same mountain: calcium carbonate.",
+        "numbers": "Under the air outdoors a litre holds 69 mg at 10 °C. Soil with 2 % CO₂ makes that 273 mg. In the cave with 0.1 % it can still hold 94 mg, in the kettle at 90 °C only 22 mg. What lies between becomes stone."
+      },
+      "symbols": {
+        "CaCO3": "calcium carbonate, the lime",
+        "CO2": "carbon dioxide dissolved in the water",
+        "Ca": "calcium ion",
+        "HCO3": "hydrogen carbonate ion",
+        "CO3": "carbonate ion",
+        "H": "hydrogen ion, what is acid",
+        "OH": "hydroxide ion",
+        "CaHCO3": "calcium joined to one HCO₃⁻",
+        "brackets": "amount of the substance in a litre",
+        "P": "pressure of the CO₂ in the air; 1 % is 0.01 atm",
+        "KH": "how much CO₂ the water takes up",
+        "K12": "how easily the first and the second H⁺ are given off",
+        "KC": "solubility product of lime",
+        "c": "dissolved calcium, as much as dissolved lime",
+        "W": "growth of the tip",
+        "alpha": "how fast the stone falls out of the film of water",
+        "cc": "calcium in the drip water, and what it can hold in the cave’s air",
+        "gamma": "how much of an ion counts",
+        "z": "the ion’s charge, 1 or 2",
+        "size": "size of the ion in water",
+        "I": "ionic strength: all the ions, each times its charge squared, divided by 2",
+        "A": "a number of water’s, 0.51 at 25 °C",
+        "B": "a number of water’s, 0.33 at 25 °C",
+        "b": "a small extra number, not zero for calcium alone"
+      }
+    },
+    "checks": {
+      "cases": {
+        "limescale": {
+          "manual": {
+            "title": "A litre at 25 °C: 166 mg",
+            "setting": "1 % CO₂ in the soil, 25 °C in the mountain.",
+            "reads": "PHREEQC’s manual, example 3: Pure water with calcite and CO₂ at 0.01 atm dissolves 1.657 mmol of calcite in a kilogram. One mmol weighs 100.087 mg.",
+            "why": "Checks the dissolved stone against a program others wrote. Its constants are slightly different; that makes 0.6 %."
+          },
+          "acidity": {
+            "title": "The same water: pH 7.29",
+            "setting": "1 % CO₂ in the soil, 25 °C in the mountain.",
+            "reads": "PHREEQC’s manual, example 3, table 16: pH 7.292.",
+            "why": "Checks the acidity, from which all the ions follow. Allowed are 0.015, the deviation is 0.005."
+          },
+          "cube": {
+            "title": "With the cube root: 268 mg",
+            "setting": "2 % CO₂ in the soil, 10 °C in the mountain.",
+            "reads": "Dreybrodt: The amount of lime grows with the cube root of the CO₂. The numbers for K_H, K_1, K_2 and K_C are Plummer and Busenberg’s, γ comes from Davies’s equation.",
+            "why": "Checks the stone in the water without the page’s balance of charges. By hand the carbonate and the pairs are missing; that makes 1.9 %.",
+            "step": "We have [Ca²⁺]·[CO₃²⁻] = K_C, and [CO₃²⁻] follows from K_H, K_1, K_2 and P. There are two HCO₃⁻ for each calcium. This gives 4c³·γ₁²·γ₂ = K_H·K_1·K_C·P/K_2."
+          },
+          "growth": {
+            "title": "The stalagmite: 0.27 mm a year",
+            "setting": "2 % CO₂ in the soil, 0.1 % in the cave, 10 °C.",
+            "reads": "Dreybrodt and Romanov, equations 3 and 5: At 10 °C, α = 1.32·10⁻⁵ cm/s; 1.168·10⁹ converts to centimetres a year.",
+            "why": "Checks the growth in the cave. The deviation of 2 % comes from the two amounts, which are worked out by hand here.",
+            "step": "The cube root gives 2.68 mmol in a litre for the soil and 0.92 for the cave. The difference is 1.76·10⁻⁶ mol/cm³. That makes 0.0271 cm a year."
+          },
+          "year": {
+            "title": "A year of tea: 91 g of crust",
+            "setting": "2 % CO₂ in the soil, 10 °C in the mountain, 90 °C in the kettle; a litre a day.",
+            "reads": "Wikipedia: Hot water dissolves less lime, and heating drives CO₂ off; both make lime fall out.",
+            "why": "Checks the kettle. It is the most that can fall out if the water has enough time.",
+            "step": "The cube root gives 268 mg for the soil and 18 mg for 90 °C and 0.042 % CO₂. The difference times 365 litres is 91 g."
+          }
+        }
+      },
+      "symbols": {
+        "limescale_m": "dissolved lime",
+        "limescale_pH": "how acid the water is",
+        "limescale_c": "dissolved calcium",
+        "limescale_KH": "CO₂ in the water for each atmosphere",
+        "limescale_K12": "constants of carbonic acid’s two steps",
+        "limescale_KC": "solubility product of calcite",
+        "limescale_P": "pressure of the CO₂, 0.02",
+        "limescale_gamma": "how much of a singly and of a doubly charged ion counts",
+        "limescale_W": "growth of the tip",
+        "limescale_alpha": "speed of deposition at 10 °C",
+        "limescale_cc": "calcium in the drip water and at equilibrium in the cave",
+        "limescale_M": "crust in a year"
+      }
+    }
+  }
+}

@@ -10,6 +10,7 @@ import { BuildPending } from "./build-pending";
 import { BungeeComputed, BungeeModel, BungeeTrick } from "./bungee-sections";
 import { SceneView } from "./bungee-views";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/bungee";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RestartButton, RunPauseButton, SpeedToggle } from "./play-controls";
@@ -68,6 +69,7 @@ export function BungeePage() {
   return (
     <ExhibitFrame
       exhibit="bungee"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.bungee.at.bridge")}</p>

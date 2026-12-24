@@ -1,0 +1,228 @@
+{
+  "experiments": {
+    "keys": {
+      "at": {
+        "room": "Anna und Ben stehen in einem Raum voller Leute und brauchen eine geheime Zahl, die nur sie beide kennen. Getroffen haben sie sich vorher nie. Sie rufen einander vier Zahlen zu, und jeder im Raum hört alle vier. Danach rechnet jeder für sich, und beide halten dieselbe Zahl in der Hand.",
+        "listener": "In der Mitte steht eine Lauscherin und schreibt alles mit. Sie können ihren Platz einnehmen und den Schlüssel suchen. Oder Sie setzen eine Betrügerin an ihre Stelle, die nicht nur zuhört, sondern eigene Zahlen weitergibt.",
+        "small": "So, nur mit viel grösseren Zahlen, werden im Internet Schlüssel vereinbart. Die Zahlen hier sind klein genug zum Mitrechnen: eine Vorführung, nichts für echte Geheimnisse."
+      },
+      "view_room": {
+        "listens": "Der Raum: links Anna, rechts Ben mit ihren geheimen Zahlen, zwischen ihnen die gerufenen Zahlen und die Lauscherin mit ihren Notizen",
+        "you": "Der Raum: links Anna, rechts Ben, ihre geheimen Zahlen verdeckt, in der Mitte Sie mit Ihren Notizen",
+        "forges": "Der Raum: links Anna, rechts Ben, in der Mitte die Betrügerin, die beiden ihre eigene Zahl weitergibt"
+      },
+      "view_clock": "Die Uhr mit {{p}} Zahlen, darauf die Versuche der Lauscherin als Sprünge",
+      "view_paint": "Der Austausch mit Farben: zwei Wege durch dieselben drei Farben zum gleichen Braun",
+      "view_jumps": "Die Potenzen der Basis der Reihe nach, als springende Punkte",
+      "room": {
+        "public": "öffentlich",
+        "anna": "Anna",
+        "ben": "Ben",
+        "listener": "Die Lauscherin notiert",
+        "you": "Sie notieren",
+        "forger": "Die Betrügerin, m = {{m}}",
+        "both_keys": "mit Anna {{a}}, mit Ben {{b}}"
+      },
+      "play": {
+        "title": "Vier Zahlen durch den Raum",
+        "hint": "Lassen Sie den Austausch laufen; danach probiert die Lauscherin einen Exponenten nach dem anderen. Oder wählen Sie selbst, wer in der Mitte steht.",
+        "step": "Ein Versuch weiter",
+        "redraw": "Neue Geheimnisse",
+        "middle": "In der Mitte steht",
+        "middles": {
+          "listens": "eine Lauscherin",
+          "you": "ich selbst",
+          "forges": "eine Betrügerin"
+        },
+        "captions": {
+          "listens": "Gestrichelt ist, was nur sein Besitzer sieht. Durch den Raum gehen p, g, A und B; der Schlüssel K geht nie hindurch.",
+          "you": "Sie hören p, g, A und B. Finden Sie den Exponenten, der A ergibt, dann haben Sie auch den Schlüssel.",
+          "forges": "Die Betrügerin fängt A und B ab und gibt beiden ihr eigenes M. Jeder rechnet richtig, aber mit ihr."
+        },
+        "clock_caption": "Die Uhr der Reste, mit der 0 oben: Jeder Versuch multipliziert einmal mehr mit g und springt weiter, von der 1 aus. Volle Punkte erreicht g irgendwann, leere nie. Umrandet sind A und B, und K, sobald es gefunden ist.",
+        "p": "Primzahl p",
+        "p_hint": "Öffentlich. So viele Zahlen hat die Uhr; der Regler springt von Primzahl zu Primzahl.",
+        "g": "Basis g",
+        "g_hint": "Öffentlich. Mit ihr wird multipliziert. Manche Basen erreichen alle Zahlen, manche nur wenige.",
+        "a": "Annas Geheimnis a",
+        "a_hint": "Annas Exponent. Er verlässt ihren Kopf nicht; gerufen wird nur A = gᵃ mod p.",
+        "b": "Bens Geheimnis b",
+        "b_hint": "Bens Exponent. Gerufen wird nur B = gᵇ mod p.",
+        "m": "Geheimnis m der Betrügerin",
+        "m_hint": "Ihr eigener Exponent: Sie gibt beiden M = gᵐ mod p weiter.",
+        "your_try": "Ihr Exponent",
+        "tried": "Exponent der Lauscherin",
+        "tried_hint": "Der Exponent, der gerade probiert wird. Ergibt er A, ist er so gut wie der echte.",
+        "moments": {
+          "open": "Anna und Ben vereinbaren laut p und g; beides steht für alle an der Tafel.",
+          "secrets": "Jeder denkt sich eine geheime Zahl und sagt sie niemandem.",
+          "calls_a": "Anna ruft A durch den Raum.",
+          "calls_b": "Ben ruft B zurück.",
+          "keys": "Beide rechnen mit der Zahl des anderen und dem eigenen Geheimnis."
+        },
+        "status": {
+          "not": "Anna und Ben haben beide {{key}}. Die Lauscherin probiert {{tried}}: {{power}} = {{value}}, gesucht ist {{call}}.",
+          "found": "Der Exponent {{tried}} ergibt {{power}} = {{call}}. Damit hat auch die Lauscherin den Schlüssel: {{sum}} = {{key}}.",
+          "you_not": "Sie probieren {{tried}}: {{power}} = {{value}}, gesucht ist {{call}}. Weiter.",
+          "you_found": "Gefunden: {{power}} = {{call}}. Der Schlüssel ist {{sum}} = {{key}}.",
+          "forged": "Anna hält {{a}} für den gemeinsamen Schlüssel, Ben {{b}}. Beide teilen ihn mit der Betrügerin, nicht miteinander, und merken es nicht.",
+          "forged_same": "Anna und Ben halten beide {{a}} für den gemeinsamen Schlüssel. Diesmal ist es zufällig dieselbe Zahl, aber die Betrügerin kennt sie auch, und beide merken es nicht."
+        },
+        "clock_caption_forges": "Die Uhr der Reste, mit der 0 oben: Von der 1 aus springt die Betrügerin m-mal weiter, jedes Mal wird mit g multipliziert, bis zu ihrem M. Umrandet sind A, B und M."
+      },
+      "figures": {
+        "call_a": "Anna ruft A",
+        "call_b": "Ben ruft B",
+        "key": "Schlüssel K",
+        "no_key": "kein gemeinsamer",
+        "order": "Zahlen, die g erreicht",
+        "order_full": "alle; das können hier {{roots}} Basen",
+        "order_weak": "von {{most}}: schwache Basis",
+        "steps": "Annas Multiplikationen",
+        "steps_note": "für A",
+        "tries": "Versuche bis zum Fund",
+        "tries_note": "mit Tabelle: {{table}} Einträge, Sprünge: {{leaps}}",
+        "same_key": "zufällig gleich, auch der Betrügerin bekannt",
+        "order_some": "von {{most}}: nicht alle"
+      },
+      "duel": {
+        "title": "Dasselbe mit grösseren Zahlen",
+        "hint": "Verlängern Sie die Primzahl und vergleichen Sie, was Anna rechnen muss und was die Lauscherin. Bis 26 Bit wird wirklich gerechnet, darüber geschätzt.",
+        "again": "Neue Geheimnisse",
+        "bits": "Länge von p",
+        "bits_hint": "In Binärstellen (Bit). Bis 26 Bit nimmt die Seite die grösste sichere Primzahl dieser Länge.",
+        "status_real": "p = {{p}}, g = {{g}}: Anna ruft {{a}}, Ben {{b}}, der Schlüssel ist {{key}}. Die Lauscherin muss bis {{secret}} zählen.",
+        "status_years": "Auf dem kürzeren Weg, mit einer Milliarde Schritten je Sekunde, bräuchte die Lauscherin {{years}} Jahre.",
+        "status_short": "Auf dem kürzeren Weg, mit einer Milliarde Schritten je Sekunde, ist die Lauscherin in weniger als einem Jahr fertig.",
+        "steps": "Annas Multiplikationen",
+        "tries": "Versuche der Lauscherin",
+        "leaps": "Schritte mit Tabelle",
+        "leaps_note": "{{table}} Einträge, Sprünge: {{leaps}}",
+        "most_steps": "Annas Multiplikationen, höchstens",
+        "most_tries": "Versuche, höchstens",
+        "most_leaps": "Schritte mit Tabelle, etwa"
+      },
+      "chart": {
+        "tries": "Lauscherin, jeden Exponenten probieren",
+        "leaps": "Lauscherin, mit Tabelle",
+        "steps": "Anna, höchstens",
+        "axis_work": "Rechenschritte",
+        "axis_bits": "Länge von p (Bit)",
+        "year": "ein Jahr, eine Milliarde je Sekunde",
+        "caption": "Rechenschritte in Zehnerpotenzen gegen die Länge der Primzahl: Annas Linie bleibt am Boden, die der Lauscherin steigen ohne Ende. Senkrecht die gewählte Länge."
+      },
+      "paint": {
+        "common": "für alle: Gelb",
+        "anna": "Annas Farbe",
+        "ben": "Bens Farbe",
+        "first": "Annas Mischung",
+        "second": "Bens Mischung",
+        "open": "offen getauscht",
+        "key": "der Schlüssel",
+        "again": "eigene Farbe dazu",
+        "caption": "Oben Gelb für alle und zwei geheime Farben, in der Mitte die Mischungen, die offen getauscht werden, unten rührt jeder noch einmal die eigene Farbe dazu. Beide Töpfe enthalten dieselben drei Farben."
+      },
+      "jumps": {
+        "axis": "Exponent k",
+        "caption": "Der Rest von {{g}}ᵏ bei Teilung durch {{p}}, für jeden Exponenten k (Basis und Primzahl wie oben eingestellt). Der Höhe eines Punktes sieht man seinen Exponenten nicht an."
+      },
+      "model": {
+        "intro": "Gerechnet wird mit Resten, wie auf einer Uhr: Nach p − 1 kommt wieder 0. Öffentlich sind eine Primzahl p und eine Basis g. Anna denkt sich einen geheimen Exponenten a, Ben einen Exponenten b, und beide rufen, was die Basis damit ergibt:",
+        "call": "Mit p = 23, g = 5 und a = 6 ist 5⁶ = 15 625 = 679 · 23 + 8: Anna ruft 8. Ben ruft mit b = 15 die 19.",
+        "key": "Jeder nimmt die gehörte Zahl hoch das eigene Geheimnis. Weil es auf die Reihenfolge der Exponenten nicht ankommt, haben beide dasselbe: 19⁶ und 8¹⁵ lassen bei Teilung durch 23 beide den Rest 2.",
+        "listener": "Wer einen Exponenten findet, der A ergibt, hat den Schlüssel, auch wenn es nicht Annas eigener ist. Bei p = 23 sind das höchstens 22 Versuche. Ein schneller Weg zurück ist nicht bekannt; dass es keinen gibt, hat niemand bewiesen.",
+        "order": "Die Potenzen einer Basis kommen immer zur 1 zurück, und die Zahl der Schritte teilt p − 1. Modulo 23 erreicht die 5 alle 22 Zahlen, die 2 nur 11 und die 22 nur 2. Mit p = 31 und g = 5 kommen nur 5, 25 und 1 vor: Es gibt nur drei mögliche Schlüssel. Schwach nennt die Seite eine Basis, die höchstens ein Viertel der Zahlen erreicht. Ist p sehr gross, genügt die Hälfte, wie bei der Basis 2 in RFC 3526. Basen, die alles erreichen, heissen Primitivwurzeln; 23 hat 10 davon.",
+        "middle": "Der Austausch sagt nicht, mit wem man spricht. Wer die Zahlen unterwegs ersetzen kann, gibt beiden das eigene M und hat danach mit jedem einen Schlüssel. Dagegen hilft zum Beispiel, dass die Zahlen unterschrieben sind oder beide den Schlüssel auf einem anderen Weg vergleichen.",
+        "real": "Verwendet werden Primzahlen ab 2048 Bit, das sind 617 Dezimalstellen (RFC 3526 und RFC 7919). Anna braucht dort höchstens 4096 Multiplikationen. Für so grosse Primzahlen ist auch die Tabelle nicht der beste Angriff, sondern das Zahlkörpersieb: Damit wurde 2019 ein Exponent zu einer Primzahl von 795 Bit (240 Stellen) gefunden, mit rund 3200 Kernjahren Rechenzeit (Boudot und andere). Eine grössere Rechnung dieser Art haben wir bis Dezember 2026 nicht gefunden.",
+        "quantum": "Ein genügend grosser Quantencomputer fände den Exponenten mit Shors Verfahren von 1994 rasch. Darum kommen heute Verfahren dazu, die auf anderen Aufgaben beruhen.",
+        "history": "Veröffentlicht haben das Verfahren Whitfield Diffie und Martin Hellman 1976, mit einem Gedanken von Ralph Merkle. 1997 wurde bekannt, dass James Ellis, Clifford Cocks und Malcolm Williamson beim britischen Nachrichtendienst GCHQ schon vorher auf Verfahren dieser Art gekommen waren."
+      },
+      "computed": {
+        "system": "Hier wird nichts integriert; alles sind ganze Zahlen. Eine Potenz rechnet die Seite nicht mit a − 1 Multiplikationen aus, sondern entlang der Binärstellen des Exponenten: für jede weitere Stelle quadrieren, für jede 1 einmal mit g multiplizieren, und nach jedem Schritt nur den Rest behalten.",
+        "power": "Das Beispiel von Diffie und Hellman: Für g¹⁸ quadriert man viermal und multipliziert einmal, fünf Schritte statt 17. Der Exponent 18 ist binär 10010, mit zwei Einsen.",
+        "leaps": "Der kürzere Weg der Lauscherin (Shanks): Sie legt eine Tabelle der ersten s Potenzen an und springt von A aus immer um s Exponenten zurück, bis sie in der Tabelle landet. Für 11ˣ mod 29 = 3 genügen 6 Einträge und 2 Sprünge: x = 17.",
+        "duel": "Bei 26 Bit sind das 8192 Einträge und höchstens gleich viele Sprünge statt bis zu 67 Millionen Versuche. Die Seite nimmt dort die grösste sichere Primzahl der gewählten Länge (auch (p − 1)/2 ist prim) und ihre kleinste Primitivwurzel; die Versuche gibt sie an, ohne sie auszuführen, denn sie sind dann gleich Annas Geheimnis. Mehr als 26 Bit fassen die ganzen Zahlen des Browsers beim Multiplizieren nicht. Die Geheimnisse kommen aus einem einfachen Zufallsgenerator, für echte Schlüssel wäre er untauglich.",
+        "left_out": "Weggelassen: das Zahlkörpersieb, der Angriff über die Teiler von p − 1 (Pohlig und Hellman), elliptische Kurven, Unterschriften und was mit dem Schlüssel danach verschlüsselt wird. Für sehr grosse Primzahlen zeichnet die Kurve «mit Tabelle» die Arbeit der Lauscherin darum zu hoch."
+      },
+      "sweet": {
+        "paint": "Mit Farben sieht man es sofort. Beide beginnen mit demselben Gelb, rühren eine geheime Farbe hinein und tauschen die Mischungen. Kommt die eigene Farbe noch einmal dazu, stecken in beiden Töpfen dieselben drei. Mischen geht schnell, und die Reihenfolge ist gleichgültig; entmischen kann die Lauscherin nicht.",
+        "jumps": "Mit Zahlen übernimmt der Rest das Mischen. Ohne ihn wäre es leicht: 5⁷ ist grösser als 5⁶, also liesse sich der Exponent einkreisen. Modulo 23 aber folgen auf 5⁶, 5⁷ und 5⁸ die Reste 8, 17 und 16. Ob ein Versuch nahe am Ziel lag, sieht man ihm nicht an.",
+        "numbers": "Darum ist der Hinweg kurz und der Rückweg lang. Jede weitere Binärstelle von p kostet Anna höchstens zwei Multiplikationen mehr, der Lauscherin verdoppelt sie die Versuche. Bei 200 Bit sind es für Anna höchstens 400, für die Lauscherin selbst mit Tabelle etwa 10³⁰: So rechneten es Diffie und Hellman 1976 vor."
+      },
+      "symbols": {
+        "p": "die Primzahl, für alle hörbar",
+        "g": "die Basis, für alle hörbar",
+        "ab": "die geheimen Exponenten von Anna und Ben, ganze Zahlen von 1 bis p − 1",
+        "AB": "die Zahlen, die Anna und Ben rufen",
+        "mod": "der Rest bei der Teilung",
+        "K": "der gemeinsame Schlüssel",
+        "x": "ein Exponent, den die Lauscherin findet",
+        "ord": "Ordnung der Basis: nach so vielen Schritten kommen ihre Potenzen zur 1 zurück",
+        "m": "der geheime Exponent der Betrügerin",
+        "M": "die Zahl, die sie beiden weitergibt",
+        "KAKB": "die Schlüssel, die Anna und Ben mit ihr teilen",
+        "S": "Quadrierungen und Multiplikationen für die Potenz mit dem Exponenten a",
+        "z": "Zahl der Einsen in der Binärschreibweise von a",
+        "s": "Länge der Tabelle",
+        "i": "Zahl der Sprünge",
+        "j": "Platz in der Tabelle, von 0 an"
+      }
+    },
+    "checks": {
+      "cases": {
+        "keys": {
+          "textbook": {
+            "title": "Das Lehrbuchbeispiel: Schlüssel 18",
+            "setting": "p = 23, g = 5, a = 4, b = 3.",
+            "reads": "Anna ruft 5⁴ mod 23 = 4, Ben 5³ mod 23 = 10. Beide kommen auf 18 (Wikipedia).",
+            "why": "Prüft den ganzen Austausch, Zahl für Zahl. Dass Annas Geheimnis und ihre gerufene Zahl hier beide 4 sind, ist Zufall."
+          },
+          "eighteen": {
+            "title": "Hoch 18 in fünf Schritten",
+            "setting": "p = 23, g = 5, a = 18.",
+            "reads": "Diffie und Hellman rechnen die 18. Potenz mit vier Quadrierungen und einer Multiplikation aus.",
+            "why": "Prüft, wie die Seite Annas Arbeit zählt, am Beispiel aus dem Aufsatz von 1976."
+          },
+          "comes_round": {
+            "title": "Die 4 modulo 7: nach drei Schritten zurück",
+            "setting": "p = 7, g = 4.",
+            "reads": "4, 16 und 64 lassen bei Teilung durch 7 die Reste 4, 2 und 1. Danach beginnt es von vorn: Die Ordnung ist 3 (Wikipedia).",
+            "why": "Prüft, wie viele Zahlen eine Basis erreicht. Mit dieser Basis gibt es nur drei mögliche Schlüssel."
+          },
+          "ten_roots": {
+            "title": "Zehn gute Basen modulo 23",
+            "setting": "p = 23, g = 7.",
+            "reads": "Wikipedias Tabelle nennt für 23 die Primitivwurzeln 5, 7, 10, 11, 14, 15, 17, 19, 20 und 21; ihre Zahl ist φ(22) = 10.",
+            "why": "Prüft die Ordnung aller Basen auf einmal: Die Seite zählt die, die alle 22 Zahlen erreichen."
+          },
+          "leaps": {
+            "title": "Der kürzere Weg: 11 hoch 17 modulo 29",
+            "setting": "p = 29, g = 11, a = 17.",
+            "reads": "Gesucht ist x mit 11ˣ mod 29 = 3. Mit einer Tabelle von 6 Potenzen genügen 2 Sprünge, Platz 5: x = 17 (deutsche Wikipedia).",
+            "why": "Prüft den Tabellenweg der Lauscherin mit Tabelle, Sprüngen und Fund."
+          },
+          "two_hundred": {
+            "title": "200 Bit: 10³⁰ Schritte",
+            "setting": "Länge von p: 200 Bit.",
+            "reads": "Diffie und Hellman schätzen die Arbeit der Lauscherin auf √p, also 2¹⁰⁰ oder etwa 10³⁰, gegen höchstens 400 Multiplikationen für Anna.",
+            "why": "Prüft die Schätzung hinter der Kurve. Verglichen werden die Zehnerpotenzen, 30.10 gegen 30; der Aufsatz rundet."
+          }
+        }
+      },
+      "symbols": {
+        "keys_K": "der gemeinsame Schlüssel",
+        "keys_AB": "die Zahlen, die Anna und Ben rufen",
+        "keys_ab": "ihre geheimen Exponenten",
+        "keys_p": "die Primzahl",
+        "keys_g": "die Basis",
+        "keys_ord": "Ordnung der Basis g modulo p: nach so vielen Schritten kommt 1",
+        "keys_phi": "Eulers Funktion: wie viele Zahlen von 1 bis n keinen Teiler mit n gemeinsam haben",
+        "keys_x": "der gesuchte Exponent",
+        "keys_s": "Länge der Tabelle",
+        "keys_i": "Zahl der Sprünge",
+        "keys_j": "Platz in der Tabelle, von 0 an",
+        "keys_n": "Länge von p in Binärstellen"
+      }
+    }
+  }
+}

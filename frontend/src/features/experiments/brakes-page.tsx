@@ -10,6 +10,7 @@ import { BrakesComputed, BrakesModel, BrakesTrick } from "./brakes-sections";
 import { GripChart, SceneView, SpeedChart } from "./brakes-views";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/brakes";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RestartButton, RunPauseButton } from "./play-controls";
@@ -56,6 +57,7 @@ export function BrakesPage() {
   return (
     <ExhibitFrame
       exhibit="brakes"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.brakes.at.cars")}</p>

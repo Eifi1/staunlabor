@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "quartz": {
+      "at": {
+        "watch": "Dentro de un reloj de cuarzo hay un diminuto diapasón de cuarzo, de algo más de tres milímetros de largo. Aquí está a la vista, dibujado en grande. Vibra 32 768 veces por segundo, demasiado rápido para el ojo y demasiado agudo para el oído.",
+        "push": "El cuarzo se dobla cuando se le aplica una tensión eléctrica. Y al revés, da una tensión cuando se dobla. Así, un pequeño circuito puede empujar el diapasón y escucharlo al mismo tiempo.",
+        "look": "Desde el diapasón, una cadena de interruptores lleva hasta la aguja. Siga el ritmo de izquierda a derecha y frene el tiempo hasta que pueda verlo."
+      },
+      "view_scene": "Un diapasón de cuarzo, una cadena de interruptores numerados con lámparas y una esfera con dos agujas de segundos",
+      "view_chart": "Cuántos segundos cuesta la temperatura al reloj en 30 días, con la cima a 25 °C",
+      "view_trick": "Cuarzo y acero comparados: el cuarzo se queda casi plano, el acero cae en picado",
+      "play": {
+        "title": "El reloj, abierto",
+        "hint": "Frene el tiempo y mire cómo cuenta la cadena. Caliente o enfríe el diapasón, cambie sus medidas o el número de divisiones. Con cada cambio, las dos agujas vuelven a empezar arriba.",
+        "caption": "La aguja gruesa es la del reloj, la fina muestra el segundo verdadero. Las lámparas y las púas demasiado rápidas para el ojo se ven pálidas. El diapasón está ampliado y su vibración, muy exagerada.",
+        "speeds": {
+          "1": "Tiempo real",
+          "1024": "1024× más lento",
+          "32768": "32 768× más lento"
+        },
+        "trim": "Afinar el diapasón",
+        "temperature": "Temperatura",
+        "temperature_hint": "La temperatura del diapasón. En la muñeca se acerca a la de su piel.",
+        "length": "Largo de las púas",
+        "length_hint": "Las púas más largas vibran más despacio. Hasta una milésima de milímetro cuenta.",
+        "thickness": "Grosor de las púas",
+        "thickness_hint": "Medido en la dirección en que vibran. Las púas más gruesas son más rígidas y vibran más rápido.",
+        "stages": "Divisiones entre dos",
+        "stages_hint": "Cuántos interruptores tiene la cadena. Cada uno reduce el ritmo a la mitad.",
+        "status": {
+          "right": "En este modelo el reloj va bien: {{n}} divisiones entre dos convierten {{hz}} vibraciones en un paso.",
+          "fast": "La aguja da {{steps}} pasos por segundo. El reloj va demasiado rápido.",
+          "slow": "La aguja solo da {{steps}} pasos por segundo. El reloj va demasiado lento.",
+          "gains_day": "El reloj adelanta {{s}} s al día.",
+          "loses_day": "El reloj atrasa {{s}} s al día.",
+          "gains_month": "El reloj adelanta {{s}} s en 30 días.",
+          "loses_month": "El reloj atrasa {{s}} s en 30 días."
+        },
+        "hz_tile": "El diapasón vibra a",
+        "steps_tile": "La aguja avanza a",
+        "day_tile": "Adelanto en un día",
+        "gain_note": "Menos: el reloj atrasa.",
+        "month_tile": "Adelanto en 30 días",
+        "shift_tile": "Por la temperatura",
+        "ppm_note": "ppm: millonésimas",
+        "trimmed_tile": "El largo correcto sería",
+        "nm_tile": "Largo para una millonésima"
+      },
+      "chart": {
+        "month": "segundos en 30 días",
+        "day": "segundos al día",
+        "temperature": "temperatura en °C",
+        "steel": "acero",
+        "quartz": "cuarzo",
+        "caption": "Solo el efecto de la temperatura, para un diapasón afinado a 25 °C. Con más calor o con más frío, el reloj siempre atrasa."
+      },
+      "sweet": {
+        "answer": "Los segundos los cuenta una cadena de interruptores, y lo que cuenta en realidad son vibraciones. El primer interruptor cambia con cada vibración, el segundo con cada dos, el tercero con cada cuatro. Tras quince interruptores han pasado 32 768 vibraciones, y la aguja recibe un empujón. Por eso el diapasón está afinado justo a ese número: es el producto de quince doses.",
+        "top": "Contar no basta: el ritmo también debe mantenerse. El truco está en el corte. El diapasón se corta del cristal de modo que vibre más rápido a unos 25 °C. Alrededor de una cima el terreno es plano, y un grado de más o de menos apenas cambia nada. Un diapasón de acero no tiene cima aquí. Con cada grado se vuelve igual de más lento.",
+        "caption": "Los dos diapasones van bien a 25 °C. El cuarzo también pierde, pero tan poco que aquí casi no se ve.",
+        "numbers": "Un grado más cuesta al diapasón de cuarzo 0,003 s al día; a uno típico de acero, 7,4 s. Con diez grados más son 0,29 s y 74 s. En el cuarzo, estar diez veces más lejos de la cima cuesta cien veces más, y por igual a ambos lados: también con frío el reloj se atrasa."
+      },
+      "model": {
+        "intro": "Cada púa es una barra sujeta por abajo y libre por arriba. Si se dobla, vuelve como un resorte, y su propia masa la lleva más allá del centro.",
+        "fork": "La rapidez con que vibra una barra así depende de sus medidas y de su material. Más gruesa es más rápida, más larga es más lenta. El ancho no importa.",
+        "fork_numbers": "Con cuarzo de 0,402 mm de grosor, este modelo necesita 3,284 mm de largo para 32 768 Hz. Una vibración dura entonces 30,5 millonésimas de segundo.",
+        "length": "El largo cuenta doble: si la púa es una millonésima demasiado larga, el diapasón vibra dos millonésimas más despacio.",
+        "length_numbers": "Una milésima de milímetro de más y el reloj atrasa 52,6 s al día. Para una precisión de una millonésima, el largo tendría que ser exacto hasta 1,64 nm. En lugar de cortar con tanta precisión, los diapasones reales se ajustan después, por ejemplo con láser.",
+        "chain_intro": "Cada interruptor de la cadena tiene dos posiciones. Cambia cuando el anterior vuelve atrás, es decir, la mitad de veces.",
+        "chain": "Cada paso divide el ritmo entre dos. Después de n interruptores queda dividido entre 2 elevado a n.",
+        "chain_numbers": "De 32 768 se pasa a 16 384, luego a 8192, y así hasta 2 y 1. Con un interruptor menos la aguja iría el doble de rápido; con uno más, la mitad.",
+        "temperature": "Lejos de la cima el diapasón se vuelve más lento, igual por los dos lados. La pérdida crece con el cuadrado de la distancia.",
+        "temperature_numbers": "A 5 °C faltan 13,6 millonésimas, es decir, 35,3 s en 30 días. A 45 °C es lo mismo. El número β viene de la hoja de datos de un fabricante; de una pieza a otra varía un poco.",
+        "beside_fork": "Un gran diapasón de acero que se puede oír:",
+        "beside_clock": "Un reloj al que un péndulo le marca el ritmo:"
+      },
+      "computed": {
+        "system": "La página usa fórmulas cerradas y cuenta vibraciones enteras. Las lámparas muestran esa cuenta, interruptor por interruptor.",
+        "count": "La aguja ha dado tantos pasos como veces cabe entero 2 elevado a n en el número de vibraciones. Lo que el ritmo se aparta de un paso por segundo se acumula a lo largo del día.",
+        "real": "El largo está ajustado a este modelo, no a un reloj real. Unos investigadores midieron un diapasón de verdad: 3,12 mm de largo y 0,402 mm de grosor. La fórmula le da 36 293 Hz, un 11 % más que los 32 768 Hz para los que se fabricó. Como razones probables citan el peso de los electrodos depositados sobre él, la dirección en el cristal y pequeñas diferencias de forma.",
+        "factory": "También hay diferencias de un diapasón a otro. Una hoja de datos admite 20 millonésimas de más o de menos a 25 °C, que serían 52 s en 30 días. Por eso muchos relojes baratos dejan que el diapasón vibre a propósito un poco demasiado rápido y se saltan unas cuantas vibraciones a intervalos fijos.",
+        "left_out": "Se deja fuera: el circuito que mantiene vibrando el diapasón y su efecto sobre el ritmo, los electrodos, las diferencias entre cristales, el envejecimiento y el pequeño motor de la aguja. Sin el circuito, el diapasón se pararía pronto."
+      },
+      "symbols": {
+        "f0": "frecuencia del diapasón a 25 °C",
+        "alpha": "primera solución de cos α · cosh α = −1, para una barra sujeta por un extremo",
+        "a": "grosor de la púa en la dirección de la vibración",
+        "l": "largo de la púa",
+        "E": "módulo de Young del cuarzo: su rigidez",
+        "rho": "densidad del cuarzo",
+        "df": "desviación de la frecuencia",
+        "dl": "lo que la púa mide de más",
+        "fn": "pasos de la aguja por segundo",
+        "f": "frecuencia del diapasón",
+        "n": "número de divisiones entre dos",
+        "beta": "lo curvada que es la cima",
+        "T": "temperatura del diapasón",
+        "T0": "temperatura en la cima, 25 °C",
+        "N": "pasos de la aguja hasta ahora",
+        "t": "tiempo",
+        "G": "lo que el reloj adelanta en un día",
+        "D": "duración del día, 86 400 s"
+      }
+    },
+    "checks": {
+      "cases": {
+        "quartz": {
+          "chain": {
+            "title": "Quince veces a la mitad: un paso",
+            "setting": "El diapasón afinado a 25 °C, 15 interruptores.",
+            "reads": "El ritmo se divide quince veces entre dos.",
+            "why": "Comprueba que la cadena convierte 32 768 vibraciones en exactamente un paso por segundo."
+          },
+          "real_fork": {
+            "title": "Un diapasón medido",
+            "setting": "Púas de 3,12 mm de largo y 0,402 mm de grosor a 25 °C.",
+            "reads": "La frecuencia se deduce del largo, el grosor, la rigidez y la densidad.",
+            "why": "Comprueba la fórmula con el cálculo de un artículo científico: 36 293 Hz. El diapasón se fabricó para 32 768 Hz; la página explica la diferencia del 11 % en «Cómo se calcula»."
+          },
+          "example": {
+            "title": "El ejemplo de la hoja de datos",
+            "setting": "El diapasón afinado a 45 °C, 20 grados por encima de la cima.",
+            "reads": "La pérdida es β por el cuadrado de la distancia a la cima.",
+            "why": "Comprueba la curva de la temperatura. El fabricante calcula −13,6 millonésimas."
+          },
+          "year": {
+            "title": "Diez grados de diferencia durante un año",
+            "setting": "El diapasón afinado a 35 °C.",
+            "reads": "La pérdida en millonésimas, por los segundos de un año.",
+            "why": "Comprueba el paso de millonésimas a segundos. Wikipedia da 110 s al año y toma β como −0,035; la página toma el −0,034 de la hoja de datos y llega a 107 s."
+          },
+          "cold_month": {
+            "title": "Un mes frío",
+            "setting": "El diapasón afinado a 5 °C, durante 30 días.",
+            "reads": "La pérdida en millonésimas, por los segundos de 30 días.",
+            "why": "Comprueba el lado frío de la curva. A mano, −35,25 s.",
+            "step": "La curva está en la fuente, el número es nuestro: −0,034 millonésimas por 20 por 20, por 30 días de 86 400 s."
+          },
+          "micron": {
+            "title": "Una milésima de milímetro de más",
+            "setting": "Púas 0,001 mm más largas que las afinadas, a 25 °C.",
+            "reads": "La frecuencia baja con el cuadrado del largo.",
+            "why": "Comprueba lo sensible que es el diapasón. A mano, −52,6 s al día.",
+            "step": "La fórmula está en la fuente, el número es nuestro. Dividimos el largo correcto entre el que sobra, tomamos el cuadrado y vemos lo que falta para 1. Por 86 400 s, eso es la pérdida de un día."
+          }
+        }
+      },
+      "symbols": {
+        "quartz_fn": "pasos de la aguja por segundo",
+        "quartz_f": "frecuencia del diapasón",
+        "quartz_n": "número de divisiones entre dos",
+        "quartz_a": "grosor de la púa en la dirección de la vibración",
+        "quartz_l": "largo de la púa",
+        "quartz_E": "módulo de Young del cuarzo",
+        "quartz_rho": "densidad del cuarzo",
+        "quartz_rel": "desviación de la frecuencia, como proporción",
+        "quartz_beta": "lo curvada que es la cima",
+        "quartz_T": "temperatura del diapasón",
+        "quartz_T0": "temperatura en la cima, 25 °C",
+        "quartz_G": "lo que el reloj adelanta",
+        "quartz_D": "segundos del periodo",
+        "quartz_l0": "largo afinado"
+      }
+    }
+  }
+}

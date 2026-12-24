@@ -1,0 +1,148 @@
+{
+  "experiments": {
+    "sampling": {
+      "at": {
+        "numbers": "Un son est une vibration de l’air. Un ordinateur ne peut la garder qu’en nombres : à intervalles égaux, il mesure jusqu’où va la vibration et note chaque valeur. Cela s’appelle échantillonner. Plus tard, il refait un son avec ces nombres.",
+        "page": "Ici, vous choisissez le son, combien de fois il est mesuré et avec quelle finesse. Au début, un sifflement de 7000 hertz, soit 7000 oscillations par seconde, est mesuré 8000 fois par seconde. Ce qui revient est un tout autre son."
+      },
+      "view_scene": "En haut, le son joué avec les instants où il est mesuré ; au milieu, les nombres ; en bas, le son qui en est tiré",
+      "view_chart": "Quel son revient pour chaque son joué",
+      "view_trick": "Trois sons différents qui passent par les neuf mêmes points",
+      "play": {
+        "title": "Mettre un son en nombres",
+        "hint": "Faites monter le son avec ▶ et regardez ce qui revient. Avec le son activé, vous entendez les deux.",
+        "hear_tone": "Original",
+        "hear_back": "Des nombres",
+        "sound_hint": "« Original » joue le son choisi, « Des nombres » celui qui est revenu, avec son erreur d’arrondi. Pendant que le son monte, vous entendez celui qui revient, sans l’erreur d’arrondi. Rien n’est enregistré.",
+        "tone": "Son",
+        "tone_hint": "Oscillations par seconde. Le repère est la moitié de la fréquence d’échantillonnage, si elle se trouve sur l’échelle.",
+        "rate": "Fréquence d’échantillonnage",
+        "rate_hint": "Combien de fois par seconde le son est mesuré. Les repères sont 8000, comme au téléphone numérique, et 44 100, comme sur le CD.",
+        "bits": "Précision",
+        "bits_hint": "Chaque valeur est écrite avec autant de zéros et de uns. Un bit de plus double le nombre de paliers. Le repère est à 8 bits.",
+        "filter": "Filtre avant la mesure",
+        "filter_hint": "Enlève tout ce qui se trouve à la moitié de la fréquence d’échantillonnage ou au-dessus. Ici, il est idéal.",
+        "caption": "Deux millièmes de seconde. En haut, le son joué ; les points sont les mesures. Au-dessous, les premiers nombres, et en bas le son tiré de tous les nombres. À 4 bits ou moins, les paliers sont dessinés en lignes.",
+        "back": "Revient",
+        "limit": "Moitié de la fréquence d’échantillonnage",
+        "per_cycle": "Mesures par oscillation",
+        "levels": "Paliers",
+        "error": "Erreur d’arrondi plus basse de",
+        "bits_s": "Bits par seconde",
+        "status": {
+          "same": "{{tone}} Hz reviennent à {{back}} Hz : il y a plus de deux mesures par oscillation.",
+          "edge": "Exactement deux mesures par oscillation : c’est la limite. Ici, elles tombent sur la crête et le creux, et {{tone}} Hz reviennent. Un quart d’oscillation plus tard, toutes les valeurs seraient nulles.",
+          "alias": "{{tone}} Hz deviennent {{back}} Hz : il y a moins de deux mesures par oscillation, et le son plus grave convient aux mêmes nombres.",
+          "still": "Chaque mesure tombe au même endroit de l’oscillation. Il sort toujours le même nombre, et l’on n’entend rien.",
+          "removed": "Le filtre enlève les {{tone}} Hz avant la mesure. On n’entend rien, mais pas de faux son non plus.",
+          "rounding": "L’erreur d’arrondi est {{db}} dB plus bas.",
+          "quarter": "Ici, les mesures tombent sur la crête et le creux. Un quart d’oscillation plus tard, toutes les valeurs seraient nulles."
+        }
+      },
+      "scene": {
+        "played": "Joué : {{hz}} Hz",
+        "filtered": "Enlevé par le filtre : {{hz}} Hz",
+        "numbers": "Nombres : {{list}}",
+        "back": "Revient : {{hz}} Hz",
+        "silent": "Revient : rien d’audible",
+        "time": "{{ms}} millièmes de seconde"
+      },
+      "chart": {
+        "back": "son qui revient, kHz",
+        "played": "son joué, kHz",
+        "limit": "limite : {{khz}} kHz",
+        "caption": "En tirets : ce qu’on aurait si chaque son revenait juste. Le trait épais montre ce qui sort. À la moitié de la fréquence d’échantillonnage, il se plie vers le bas, à zéro de nouveau vers le haut, comme une bande de papier pliée."
+      },
+      "sweet": {
+        "trick": "Les nombres disent seulement où en était la vibration aux instants de la mesure, rien du temps entre eux. Beaucoup de sons passent par les mêmes points, et quand on les retransforme en son, le plus grave l’emporte. Mesurés 8000 fois par seconde, 1000, 7000 et 9000 Hz donnent exactement les mêmes nombres.",
+        "answer": "Combien de fois, alors ? Plus de deux fois par oscillation du son le plus aigu que l’on veut garder. Le bon son est alors aussi le plus grave qui convient, et il revient inchangé, à l’arrondi près."
+      },
+      "trick": {
+        "caption": "Un millième de seconde, mesuré 8000 fois par seconde. Les trois sons passent par les mêmes points. Celui qui revient est celui du haut."
+      },
+      "model": {
+        "intro": "Les mesures se font à intervalles égaux. D’un son pur, chacune garde une seule valeur de la courbe.",
+        "same": "Si l’on retire de la fréquence des multiples entiers de la fréquence d’échantillonnage, aucune valeur mesurée ne change : entre deux mesures, il n’y a alors que des oscillations entières en plus ou en moins.",
+        "fold": "Ce qui revient est le plus grave de tous les sons qui ont ces valeurs : l’écart entre la fréquence et le multiple le plus proche de la fréquence d’échantillonnage. Si la soustraction donne un nombre négatif, seule compte sa valeur absolue, car un cosinus a les mêmes valeurs en avant et en arrière. Avec 8000 mesures, 7000 Hz deviennent 1000 Hz, presque trois octaves plus bas.",
+        "limit": "Un son reste inchangé s’il est au-dessous de la moitié de la fréquence d’échantillonnage. C’est le théorème d’échantillonnage de Nyquist et Shannon pour un son pur.",
+        "music": "La musique est faite de beaucoup de sons purs à la fois. S’ils sont tous sous la limite, tous reviennent justes. Un son au-dessus apparaît comme un faux son, et les nombres ne montrent plus qu’il est faux. C’est pourquoi le filtre vient avant la mesure, et non après.",
+        "disc": "L’être humain entend à peu près de 20 à 20 000 Hz. Il faut pour cela plus de 40 000 mesures par seconde. Le CD en prend 44 100 ; sa limite est donc à 22 050 Hz. Le filtre a besoin des 2050 Hz qui restent, car aucun filtre réel ne coupe d’un coup. Le téléphone numérique de la norme G.711 mesure 8000 fois et transmet de 300 à 3400 Hz.",
+        "bits": "Chaque valeur est arrondie à l’un des 2 puissance Q paliers. Un bit de plus divise le palier par deux et abaisse l’erreur d’arrondi d’environ 6 dB. La règle vaut pour un son qui utilise toute l’échelle et dont les erreurs se répartissent également sur le palier.",
+        "rounding": "Un son de 997 Hz, mesuré 44 100 fois par seconde, est avec 8 bits à 50 dB au-dessus de son erreur d’arrondi, et avec les 16 bits du CD à 98 dB. Si le son tombe juste dans la fréquence d’échantillonnage, comme 1000 Hz dans 8000, quelques nombres se répètent, et l’erreur s’écarte de la règle.",
+        "links": "Expériences voisines :"
+      },
+      "computed": {
+        "intro": "Aucun mouvement n’est résolu ici. Les valeurs mesurées sont des points d’une courbe cosinus, et la première mesure tombe sur une crête. Cela ne compte que si le son est exactement à la moitié de la fréquence d’échantillonnage ou à un multiple de celle-ci.",
+        "sinc": "Chaque mesure est remplacée par une onde qui a, à cet endroit, la hauteur de la valeur mesurée et vaut zéro à toutes les autres mesures. Additionnées, elles forment une courbe lisse par tous les points.",
+        "solved": "Pour un son pur, cette somme est le son le plus grave qui ait ces valeurs. La page le dessine directement. Seul ce qu’ajoute l’arrondi est additionné, sur les 16 mesures les plus proches de chaque côté, avec une fin en douceur. Pour l’écart en décibels, elle additionne les erreurs de toutes les mesures jusqu’à ce que les nombres se répètent.",
+        "left_out": "Sont laissés de côté tout ce qui n’est pas un son pur et constant, et le bruit faible que les ingénieurs du son ajoutent avant l’arrondi pour que l’erreur ne s’entende pas comme une distorsion. Le filtre est ici idéal. Et le téléphone a des paliers plus fins pour les sons faibles que pour les forts ; ici, tous sont égaux."
+      },
+      "symbols": {
+        "f": "fréquence du son joué",
+        "fs": "fréquence d’échantillonnage : mesures par seconde",
+        "n": "numéro de la mesure : 0, 1, 2 …",
+        "N": "un nombre entier",
+        "fr": "fréquence du son qui revient",
+        "step": "hauteur d’un palier, la vibration allant de −1 à 1",
+        "Q": "bits par valeur",
+        "L": "écart entre l’erreur d’arrondi et le son",
+        "x": "le son tiré des nombres",
+        "t": "temps depuis la première mesure",
+        "xn": "la n-ième valeur mesurée"
+      }
+    },
+    "checks": {
+      "cases": {
+        "sampling": {
+          "fold": {
+            "title": "Six dixièmes deviennent quatre",
+            "setting": "6000 Hz, 10 000 mesures par seconde.",
+            "reads": "Un son à 0,6 de la fréquence d’échantillonnage a les mêmes valeurs qu’un son à 0,4 : 4000 Hz.",
+            "why": "Vérifie le pli à la moitié de la fréquence d’échantillonnage. Une erreur de sens donnerait 6000 Hz."
+          },
+          "whistle": {
+            "title": "Le sifflement du début",
+            "setting": "7000 Hz, 8000 mesures par seconde.",
+            "reads": "Tous les sons |f + N · fₛ| ont les mêmes valeurs, et le plus petit revient : |7000 − 8000| = 1000 Hz.",
+            "why": "Vérifie le réglage par lequel la page commence."
+          },
+          "disc": {
+            "title": "La limite du CD",
+            "setting": "44 100 mesures par seconde.",
+            "reads": "Un CD peut garder des sons jusqu’à 22 050 Hz, la moitié de sa fréquence d’échantillonnage.",
+            "why": "Vérifie la limite sous laquelle un son revient juste."
+          },
+          "sixteen": {
+            "title": "16 bits : 98 décibels",
+            "setting": "997 Hz, 44 100 mesures par seconde, 16 bits.",
+            "reads": "Pour un son plein, l’erreur d’arrondi est, d’après la règle, 98,09 dB plus bas.",
+            "why": "Vérifie l’arrondi sur de vrais nombres : la page additionne 44 100 erreurs et arrive à 98,15 dB. À 997 Hz, aucune mesure d’une seconde ne tombe au même endroit de l’oscillation qu’une autre."
+          },
+          "phone": {
+            "title": "Le téléphone en bits",
+            "setting": "3400 Hz, 8000 mesures par seconde, 8 bits.",
+            "reads": "8000 mesures de 8 bits font 64 000 bits par seconde.",
+            "why": "Vérifie combien de bits il faut pour le son. Le téléphone répartit les paliers de ses 8 bits autrement que cette page ; la quantité est la même."
+          },
+          "one_bit": {
+            "title": "Un seul bit",
+            "setting": "997 Hz, 44 100 mesures par seconde, 1 bit.",
+            "reads": "Avec peu de paliers, l’erreur ne se répartit plus également et la règle ne tient plus : elle donnerait 7,78 dB, en réalité c’est 6,44 dB.",
+            "why": "Vérifie l’arrondi là où la règle pratique échoue.",
+            "step": "Chaque valeur devient +½ ou −½. L’erreur au carré vaut en moyenne ½ − 2/π + ¼ = 0,1134, le son au carré ½. Le rapport de 4,41 fait 6,44 dB."
+          }
+        }
+      },
+      "symbols": {
+        "sampling_fr": "son qui revient",
+        "sampling_f": "son joué",
+        "sampling_fs": "fréquence d’échantillonnage",
+        "sampling_N": "un nombre entier",
+        "sampling_fg": "moitié de la fréquence d’échantillonnage",
+        "sampling_L": "écart entre l’erreur d’arrondi et le son",
+        "sampling_Q": "bits par valeur",
+        "sampling_R": "bits par seconde"
+      }
+    }
+  }
+}

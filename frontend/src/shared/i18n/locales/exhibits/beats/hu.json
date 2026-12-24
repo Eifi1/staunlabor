@@ -1,0 +1,119 @@
+{
+  "experiments": {
+    "beats": {
+      "at": {
+        "forks": "Két hangvilla a rezonanciaszekrényén, egyformán hangolva – csak az egyik ágaira egy kis lovas van szorítva.",
+        "swell": "Ha mindkettőt megütjük, egyetlen hangot hallunk, amely lassan hangosabb és halkabb lesz, újra meg újra.",
+        "rider": "Ha a lovast kijjebb toljuk, a hang gyorsabban lebeg; a nyél felé tolva lassabban."
+      },
+      "view": "A két hangvilla a hangmagasságával, a második a lovassal, alattuk a hang lassítva",
+      "loudness_view": "A hangerő a megütés óta, a két villa együtt és egy egyedül",
+      "play": {
+        "title": "A villák megütése",
+        "hint": "Üsse meg mindkét villát, és nézze – vagy hallgassa –, hogyan erősödik és halkul a hang.",
+        "strike": "Megütés",
+        "sound_hint": "Lejátssza a két villát; a füle magától hallja a lebegést.",
+        "caption": "Fent a villák és közös hangjuk lassítva; lent a hangerő a megütés óta: folytonos vonallal a kettő együtt, szaggatottal egy egyedül.",
+        "slow": "A hang most, {{ms}} ms lassítva",
+        "waiting": "A villák hallgatnak. Üsse meg őket.",
+        "silent": "A villák elhallgattak.",
+        "ringing": "{{time}} s óta: a hangerő a megütésének {{loud}} %-a.",
+        "f1": "Első villa",
+        "f2": "Második villa, lovassal"
+      },
+      "figures": {
+        "beat": "Lebegés",
+        "period": "Idő két lebegés között",
+        "detuned": "Második villa",
+        "cents": "A hangok távolsága",
+        "heard": "Lebegések az elhalásig"
+      },
+      "change": {
+        "title": "A lovas eltolása",
+        "hint": "Tegye nehezebbé a lovast, vagy tolja el az ágak mentén.",
+        "mass": "A lovas tömege",
+        "mass_hint": "Minden ágon egy ekkora tömegű lovas.",
+        "position": "A lovas helye",
+        "position_hint": "A nyéltől (0 %) az ág csúcsáig (100 %)."
+      },
+      "chart": {
+        "loudness_hint": "A hangerő tíz másodpercen át: a kettő együtt lebeg, egy egyedül egyszerűen elhal.",
+        "sum": "Mindkét villa",
+        "one": "Egy villa",
+        "loudness": "Hangerő",
+        "time": "Idő",
+        "rider_hint": "Hány lebegést okoz másodpercenként a lovas a helye szerint, három tömegre.",
+        "beat": "Lebegés",
+        "position": "A lovas helye"
+      },
+      "model": {
+        "intro": "Minden villa a saját frekvenciáján rezeg, és lassan elhal. A fülénél a két rezgés összeadódik.",
+        "sum": "Az összeg egy átlagos frekvenciájú hang, amelynek erőssége lassan ingadozik: hol egy ütemben rezegnek a villák, hol egymás ellen.",
+        "beat": "A hangerő annyiszor ér csúcsot másodpercenként, amennyivel a frekvenciák eltérnek.",
+        "rider": "A lovas úgy fékezi az ágat, mint egy hozzáadott tömeg (Rayleigh): a nyél közelében, ahol az ág alig rezeg, szinte sehogy, a csúcson teljesen. A csúcsán az ág a tömege negyedeként hat."
+      },
+      "symbols": {
+        "x": "A levegő rezgése, a két villa együtt",
+        "f": "A két villa frekvenciája",
+        "t": "Idő a megütés óta",
+        "tau": "Egy villa lecsengési ideje",
+        "fb": "Lebegési frekvencia",
+        "m": "A lovas tömege minden ágon",
+        "phi": "Az ág rezgésalakja, a csúcson 1",
+        "s": "A lovas helye az ág mentén",
+        "mz": "Egy ág tömege"
+      },
+      "sweet": {
+        "closer": "A trükk: minél közelebb van egymáshoz a két hang, annál lassabb a lebegés. Itt csak 0,82 Hz-cel térnek el, 3,2 centtel – mégis jól hallható egy lebegés minden 1,22 s-ban, 23 az elhalásig.",
+        "tuning": "Így hangolják a hangszereket: két hangot együtt szólaltatnak meg, és addig állítanak, amíg a lebegés lelassul, majd eltűnik.",
+        "rider": "A lovas a nyél közelében alig hat, a csúcson teljesen: 1 g az ág 30 %-ánál 0,82 Hz-cel hangolja el a villát, a csúcson 38 Hz-cel."
+      },
+      "computed": {
+        "system": "Az oldal a második villa frekvenciáját Rayleigh módszerével számolja egy befogott ág rezgésalakjából (βL = 1,875), és összeadja a két lecsengő rezgést. Feltételezve: 440 Hz-es villa, 20 g-os ágak, 6 s lecsengési idő.",
+        "check": "Az oldal tesztjei a rezgésalakot az egyenletéhez tartják, ellenőrzik, hogy az ág a csúcsán a tömege negyedeként hat, és Rayleigh becslését összevetik egy csúcsán tömeget hordozó ág pontos frekvenciájával: 1 g-ra kevesebb mint 0,1 %-kal magasabb. A számítás az Ön böngészőjében fut, ugyanazokkal a képletekkel, mint az oldal számítómagja.",
+        "left_out": "Kimaradt: a rezonanciaszekrények és a terem; hogy maga a lovas is kissé megváltoztatja a rezgésalakot; a két ág csatolása és a nyél; a fül, amely a gyors lebegést már nem erősödésként és halkulásként hallja, hanem érdességként, végül két hangként."
+      }
+    },
+    "checks": {
+      "cases": {
+        "beats": {
+          "beat_rate": {
+            "title": "Annyi lebegés, amennyi a különbség",
+            "setting": "A lovas, 1 g minden ágon, a tőtől 30 %-nál; mindkét villa egyszerre megütve, tíz másodpercig.",
+            "reads": "Két hang összege az átlagos hang szorozva egy lassú burkolóval, amely másodpercenként |f₂ − f₁|-szer elcsendesedik.",
+            "why": "Azt a hangot ellenőrzi, amelyet az oldal rajzol és lejátszik: másodpercenként 0,8173 csend, 1,22 s-onként egy, annyi, amennyi a két hangmagasság különbsége. Az átlagos hang csúcsainál leolvasva, ahol az összeg egyenlő a burkolóval."
+          },
+          "tip_rider": {
+            "title": "A lovas a csúcson",
+            "setting": "1 g minden ágon, egészen a csúcson.",
+            "reads": "Egy ág úgy rezeg, mint egy befogott tartó az első rezgési alakjában. A csúcsán úgy hat, mintha tömegének negyede ülne ott, és a lovas teljes egészében hozzáadódik. Ugyanaz a merevség több tömeget hordoz: f = f₀·√(M*/(M* + m)).",
+            "why": "Azt ellenőrzi, mekkora tömeggel számít az ág a csúcsán: 20 g-jából 5 g-mal; a villa 440 Hz-ről 401,66 Hz-re süllyed. Itt a negyedet a rezgésalakon összegezve kapjuk, az oldal ¼-et helyettesít be.",
+            "step": "Az első forrás egy befogott tartó első rezgési alakját adja meg, a második azt, hogyan kapjuk meg a mozgási energiából a hatásos tömeget: M* = M·∫φ², ahol φ = 1 a csúcson. Egy s helyen ülő lovas m·φ(s)²-tel számít. Azonos merevség mellett a frekvencia 1/√tömeg szerint változik."
+          },
+          "rider_on_prong": {
+            "title": "A lovas lejjebb",
+            "setting": "1 g minden ágon, a tőtől a csúcsig tartó út 30 %-ánál, ahogy az oldal indul.",
+            "reads": "Lejjebb az ág kevésbé mozog: a lovas csak φ(s)²-tel számít, a rezgésalak négyzetével a saját helyén.",
+            "why": "A rezgésalakot ellenőrzi az ág belsejében: a második villa 439,18 Hz-en szól 440 Hz helyett.",
+            "step": "Mint a csúcson ülő lovasnál, φ(0,3)-mal az első forrás rezgésalakjából, úgy elosztva, hogy φ a csúcson 1 legyen."
+          }
+        }
+      },
+      "symbols": {
+        "y_sum": "a két hang együtt",
+        "amp": "egy hang amplitúdója",
+        "f_avg": "átlagos hangmagasság",
+        "f12": "a két villa hangmagassága",
+        "f_fork": "a villa hangmagassága lovas nélkül",
+        "f_rider": "a hangmagasság a lovassal",
+        "m_felt": "az ág tömege, ahogy a csúcson számít",
+        "m_prong": "egy ág tömege",
+        "m_rider": "a lovas tömege egy ágon",
+        "mode": "az első rezgési alak, a csúcson 1",
+        "s_rider": "a lovas helye, a tőtől (0) a csúcsig (1)",
+        "xi": "hely az ágon, a tőtől (0) a csúcsig (1)",
+        "beta_L": "a befogott tartó egyenletének első gyöke, 1,8751"
+      }
+    }
+  }
+}

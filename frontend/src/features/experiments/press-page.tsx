@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/press";
 import { ExhibitFrame } from "./exhibit-frame";
 import { startsRunning, useRunning } from "./play";
 import { RestartButton } from "./play-controls";
@@ -81,6 +82,7 @@ export function PressPage() {
   return (
     <ExhibitFrame
       exhibit="press"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.press.at.pump")}</p>

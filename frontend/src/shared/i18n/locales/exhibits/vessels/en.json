@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "vessels": {
+      "at": {
+        "fork": "A blood vessel comes in from the left and forks into two branches. You decide how wide each of the three is.",
+        "costs": "Through a narrow vessel the heart has to press the blood with a lot of pressure. A wide vessel holds a lot of blood, and keeping blood costs the body energy. Somewhere in between, the vessel is cheapest. Can you find the place?",
+        "model": "Cecil D. Murray described the idea in 1926. The page shows a model for vessels about 1 mm wide. It says nothing about any particular vessel in a person."
+      },
+      "view_fork": "A blood vessel that forks into two branches, with the blood running through it",
+      "view_cost": "What the chosen vessel costs, over its width",
+      "view_drag": "How strongly the blood drags on the wall, over the width, for two vessels",
+      "scene": {
+        "label": "{{width}} mm, drag {{drag}} Pa"
+      },
+      "chart": {
+        "up": "Cost in µW for 1 cm",
+        "along": "Width of the vessel in mm",
+        "push": "Pumping",
+        "keep": "Upkeep",
+        "sum": "Together",
+        "caption": "What 1 cm of the chosen vessel costs, for the blood it carries. The dot is your width. Where it costs more than the picture shows, the dot sits at the top edge."
+      },
+      "drag": {
+        "up": "Drag on the wall in Pa",
+        "along": "Width of the vessel in mm",
+        "narrow": "too narrow: widen",
+        "wide": "too wide: narrow",
+        "caption": "Strong line: a vessel with 2.5 mL a minute. Pale line: a branch with half of that. Each is cheapest where it crosses the dashed line."
+      },
+      "play": {
+        "title": "Look for the cheapest width",
+        "hint": "Choose a vessel and change its width until its wall turns green. Then the next one. The buttons below set all three at once.",
+        "vessel": "Which vessel?",
+        "parts": {
+          "trunk": "Trunk",
+          "upper": "Upper branch",
+          "lower": "Lower branch"
+        },
+        "rules_label": "Set all three widths by a rule",
+        "rules": {
+          "cubes": "Cheapest (3)",
+          "coronary": "As at the heart (2.39)",
+          "squares": "Same area (2)"
+        },
+        "half": "Halve",
+        "width": "Width",
+        "width_hint": "The inner diameter of the chosen vessel.",
+        "flow": "Blood in the trunk",
+        "flow_hint": "This much runs through, however wide the vessels are. The model keeps the flow fixed.",
+        "share": "Of it into the upper branch",
+        "share_hint": "The rest runs through the lower branch.",
+        "caption": "Ochre wall: too narrow. Blue wall: too wide. Green wall: the cheapest width. The dots run 40 times slower than the blood, very fast ones slower still.",
+        "fork_title": "The fork",
+        "push_tile": "Pumping",
+        "keep_tile": "Upkeep of the blood",
+        "drag_tile": "Drag on the wall",
+        "speed_tile": "Speed of the blood",
+        "drop_tile": "Pressure lost",
+        "drop_note": "{{times}} times that at the cheapest width",
+        "trunk_cube_tile": "Trunk's width cubed",
+        "branch_cubes_tile": "Branches' widths cubed, together",
+        "exponent_tile": "Exponent of the fork",
+        "no_exponent": "none: a branch is as wide as the trunk or wider",
+        "status": {
+          "narrow": "{{name}}: too narrow. Pumping is too dear, the centimetre costs {{more}} % more than it need. The blood drags on the wall with {{drag}} Pa.",
+          "wide": "{{name}}: too wide. Upkeep is too dear, the centimetre costs {{more}} % more than it need. The blood drags on the wall with {{drag}} Pa.",
+          "best": "{{name}}: the cheapest width. The blood drags on the wall with {{drag}} Pa.",
+          "fork": "The whole fork costs {{more}} % more than it need.",
+          "fork_best": "All three are right: the cubes of the branches' widths add up to roughly the cube of the trunk's."
+        }
+      },
+      "sweet": {
+        "feel": "No vessel knows the plan of the whole network. In the model it need not. At the cheapest width the blood drags on every wall alike, here with 1.5 Pa, whether much runs through or little. So one rule is enough: if it drags harder, widen. If it drags less, narrow.",
+        "answer": "In real arteries too the drag has a large say in how wide they are, at once and in the long run. Experiments have established that well. But it is not the same everywhere there. Measured on average in people were 1.1 to 1.3 Pa in the carotid artery of the neck, 0.3 to 0.5 Pa in the arteries of the upper arm and the thigh; in animals, about 1 to 5 Pa in the smallest arteries.",
+        "nearly": "A vessel need not hit the width exactly, for the curve is flat about its cheapest point. An analysis of 18 studies found the exponent 2.39 instead of 3 for the heart's own arteries. If the blood splits into two halves, a branch is then 0.75 times as wide as the trunk instead of 0.79 times. In this model such a fork costs only 0.8 % more than the cheapest."
+      },
+      "model": {
+        "intro": "Every stretch of vessel costs twice: the blood has to get through, and the blood inside has to be kept. The one speaks for wide vessels, the other for narrow ones.",
+        "cost": "On the left the power for pumping, by Hagen and Poiseuille's law, on the right the power for keeping the blood. Pumping gets cheaper with the fourth power of the width, upkeep dearer with the second.",
+        "prices": "The blood is taken as 3.5 mPa·s. What its upkeep costs is assumed here: λ is chosen so that the cheapest drag is 1.5 Pa, the value Reneman and Hoeks name as the theory's. That makes 643 W/m³. The ratios of the widths do not depend on it.",
+        "best": "The vessel is cheapest where upkeep costs exactly twice as much as pumping. The flow then grows with the cube of the width: eight times as much blood needs a vessel only twice as wide.",
+        "flat": "For 2.5 mL a minute that is 1.00 mm, for half of it 0.79 mm. A fifth too narrow costs 24 % more, a fifth too wide 12 % more.",
+        "cubes": "What comes through the trunk runs on through the branches. If all three are at their cheapest, the cubes of the branches' widths add up to the cube of the trunk's. That is Murray's law.",
+        "drag": "This is how strongly the blood drags on each square metre of wall. At the cheapest width the flow drops out: the drag is the same in every vessel.",
+        "measured": "The law does not hold for the whole body. Reneman and Hoeks conclude from measurements that the exponent changes, possibly from 2 in large arteries to about 3 in the smallest. With the exponent 2 the area of the cross-section stays the same, and with it the speed.",
+        "plants": "Plants too carry water through tubes. Katherine McCulloh and her co-authors found general agreement with the law in compound leaves and in vines. In the wood of conifers they found none: there the tubes hold up the tree as well.",
+        "half": "Half as wide at the same flow means 16 times the pressure lost on every centimetre. That vessel then costs 5.5 times as much as the cheapest. In a body the flow need not stay the same.",
+        "heart": "Why the blood flows between two heartbeats too:",
+        "lung": "Tubes that fork again and again, with air instead of blood:",
+        "tree": "How the water climbs through the tubes in the wood:"
+      },
+      "computed": {
+        "closed": "For each vessel closed formulas are enough, without time steps. What is reckoned is 1 cm each of the trunk and the branches.",
+        "exponent": "For three widths the page looks, by halving again and again, for the exponent x with which the sum comes out. The other way round, an exponent fixes how wide a branch gets for its part of the blood. That is how the three buttons set the branches.",
+        "assumed": "With all three buttons the trunk gets its cheapest width. What counts as the cheapest width here is at most 1.5 % off; that costs less than 0.1 % more.",
+        "left_out": "Left out are the pulse, the elastic walls, blood that gets thinner in narrow vessels and at a fast flow, the losses at the fork itself, eddies and the angle of the branches."
+      },
+      "symbols": {
+        "P": "Power a stretch of vessel costs",
+        "Q": "Flow, the blood per second",
+        "r": "Radius of the vessel, half its width",
+        "r_best": "Cheapest radius of the vessel",
+        "l": "Length of the stretch",
+        "mu": "Viscosity of the blood",
+        "lambda": "Power for the upkeep of a cubic metre of blood",
+        "Q0": "Flow in the trunk",
+        "Q12": "Flows in the branches",
+        "d0": "Width of the trunk",
+        "d12": "Widths of the branches",
+        "tau": "Drag on the wall (shear stress)",
+        "x": "Exponent of the fork"
+      }
+    },
+    "checks": {
+      "cases": {
+        "vessels": {
+          "cost": {
+            "title": "What a trunk of 1.4 mm costs",
+            "setting": "2.5 mL a minute, the trunk 1.4 mm wide.",
+            "reads": "The sum as Wikipedia writes it after Murray: 0.64 µW for pumping and 9.90 µW for upkeep, 10.54 µW a centimetre together.",
+            "why": "Checks both costs of a vessel."
+          },
+          "drag": {
+            "title": "The same drag everywhere",
+            "setting": "2.5 mL a minute, all three vessels at their cheapest width.",
+            "reads": "Alarcón, Byrne and Maini: the drag is the square root of upkeep times viscosity. With 643 W/m³ and 3.5 mPa·s that is 1.5 Pa.",
+            "why": "Checks the drag in the upper branch, which carries only half the blood."
+          },
+          "young": {
+            "title": "Two equal branches: 1.26",
+            "setting": "2.5 mL a minute, half into each branch.",
+            "reads": "Thomas Young's rule from the early 19th century: two equal branches belong to a trunk wider by the cube root of 2, 1.26 times.",
+            "why": "Checks the ratio of the cheapest widths."
+          },
+          "half": {
+            "title": "Half as wide: 16 times the pressure",
+            "setting": "2.5 mL a minute, the trunk at 0.498 mm half as wide as the cheapest.",
+            "reads": "The resistance falls with the fourth power of the radius. At half the width it is 16 times as large.",
+            "why": "Checks the pressure lost.",
+            "step": "At the same flow the pressure lost grows as many times as the resistance. 1 divided by ½ to the power of 4 is 16."
+          },
+          "least": {
+            "title": "The lowest point, found by trying",
+            "setting": "2.5 mL a minute, the trunk at its cheapest width of 0.997 mm.",
+            "reads": "By hand, widths are tried and the range is narrowed again and again. There is nothing below 7.52 µW a centimetre.",
+            "why": "Checks that the cheapest width really is the cheapest and that pumping is a third of the cost there.",
+            "step": "The page takes three times the cost of pumping at its cheapest width. That can be the lowest point only if upkeep costs exactly twice as much there."
+          },
+          "coronary": {
+            "title": "A fork as at the heart",
+            "setting": "2.5 mL a minute, half and half, the trunk 0.997 mm and the branches 0.746 mm wide.",
+            "reads": "An analysis of 18 studies found the exponent 2.39 for the heart's arteries. In this model such a fork costs 0.81 % more than the cheapest.",
+            "why": "Checks the extra cost of the whole fork.",
+            "step": "The branches are 2 to the power of −1/2.39 times as wide as the trunk, 0.748 times. The cost formula gives one sum for that and one for the cheapest fork; the two are compared."
+          }
+        }
+      },
+      "symbols": {
+        "vessels_P": "Power a stretch of vessel costs",
+        "vessels_Pmin": "Least power",
+        "vessels_l": "Length of the stretch",
+        "vessels_Q": "Flow, the blood per second",
+        "vessels_r": "Radius of the vessel",
+        "vessels_mu": "Viscosity of the blood",
+        "vessels_lambda": "Power for the upkeep of a cubic metre of blood",
+        "vessels_tau": "Drag on the wall (shear stress)",
+        "vessels_d0": "Width of the trunk",
+        "vessels_d1": "Width of a branch",
+        "vessels_p": "Pressure lost at the cheapest width",
+        "vessels_ph": "Pressure lost at half the width",
+        "vessels_k": "Extra cost of the fork"
+      }
+    }
+  }
+}

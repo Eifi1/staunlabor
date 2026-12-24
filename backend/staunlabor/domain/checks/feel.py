@@ -19,7 +19,7 @@ body's impedance were not; Biegelmeier's fingertips stand in, from German
 Wikipedia. Freiberger (1934) was not read.
 
 There is no time loop: the page draws the browser port (``simulate/feel.ts``),
-held to this engine by ``engine-cases.json``; what is measured here is the
+held to this engine by ``simulate/cases``; what is measured here is the
 engine's :func:`figures`, the numbers the page shows, and the functions its
 text and its chart's line quote. The expected values are the sources' numbers worked by hand,
 never the engine's functions.

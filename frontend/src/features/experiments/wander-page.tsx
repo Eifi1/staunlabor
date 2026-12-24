@@ -11,6 +11,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/wander";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HeldAnswer, useHeld, type Held } from "./held";
 import { startsRunning, useRunning } from "./play";
@@ -99,6 +100,7 @@ export function WanderPage() {
   return (
     <ExhibitFrame
       exhibit="wander"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.wander.at.walker")}</p>

@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/still";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RestartButton, RunPauseButton } from "./play-controls";
@@ -52,6 +53,7 @@ export function StillPage() {
   return (
     <ExhibitFrame
       exhibit="still"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.still.at.pot")}</p>

@@ -1,0 +1,130 @@
+{
+  "experiments": {
+    "slinky": {
+      "at": {
+        "hang": "A slinky, a long coil spring of metal, hangs from a hand. Its own weight pulls it out to 1.26 m: at the top the turns stand far apart, at the bottom they lie on each other.",
+        "drop": "The hand lets go. The top rushes down, the turns close one after another – and the bottom end stays in the air, as if nobody had let go. Only when the closed turns arrive at the bottom does the whole slinky fall."
+      },
+      "view": "The slinky on the hand, from the side, with its top and bottom ends and its centre of mass",
+      "play": {
+        "title": "Let go of the slinky",
+        "hint": "Let go and watch in slow motion. The turns that lie on each other are coloured; the dashed line shows where the bottom end hung, the larger dot the centre of mass. Below, the heights of the top end, the centre of mass and the bottom end, as far as the time has come.",
+        "let_go": "Let go",
+        "hang": "Hang it up again",
+        "clock": "t = {{t}} s",
+        "top": "Top end",
+        "centre": "Centre of mass",
+        "bottom": "Bottom end"
+      },
+      "figures": {
+        "length": "Hangs",
+        "closed": "Turns closed at the bottom",
+        "waits": "The bottom end waits"
+      },
+      "chart": {
+        "height": "Height against the hand",
+        "time": "Time since letting go",
+        "collapse": "t_c",
+        "stone": "A stone let go at the centre of mass"
+      },
+      "change": {
+        "title": "Change the exhibit",
+        "hint": "Mass and spring constant of the whole slinky. The pretension that holds its turns together stays at 0.24 N, its length closed at 58 mm.",
+        "mass": "Mass",
+        "stiffness": "Spring constant"
+      },
+      "model": {
+        "intro": "Every piece of the hanging slinky carries the weight of everything that hangs below it. At the top that is nearly the whole slinky, so the turns there stand far apart; further down it is less and less. Where it drops below the pretension, the force it takes to part two turns, they stay lying on each other.",
+        "open": "Down to this share of the mass, counted from the top, the turns stand open: there the weight below has dropped to the pretension. For this page's slinky that is 89 %; at the bottom about 10 turns lie on each other.",
+        "length": "This far below the hand the hanging slinky reaches: ℓ₁ closed, and the stretch of the open part, strongest at the top. Cross and Wheatland give it as their Eq. (11).",
+        "release": "When the hand lets go, at first only the top changes. The top turn snaps down and strikes the next, the two together strike the third, and so on: a front of closed turns runs downwards. Below it everything hangs as before, for each piece is still held by the piece above exactly as it was.",
+        "collapse": "When the front arrives at the bottom, Cross and Wheatland work out from momentum: at every moment the closed turns have exactly the momentum the weight of the whole slinky has given them so far. That gives their Eq. (18).",
+        "centre": "Between the turns all forces cancel in pairs; from outside only the weight acts. So the centre of mass falls like a stone from the very first instant, Eq. (19).",
+        "left": "What the model leaves out: the air; any swinging or twisting of the slinky; the hand, which here lets go at once and without a jerk. A real slinky closes its turns over a few turns behind the front; here the front is as sharp as the computation's pieces are short."
+      },
+      "symbols": {
+        "m": "the mass of the whole slinky",
+        "g": "the acceleration of gravity",
+        "xi1": "the share of the mass, counted from the top, with open turns",
+        "f1": "the pretension: the force that parts two turns",
+        "XB": "how far below the hand the bottom end hangs",
+        "l1": "the length of the slinky, closed",
+        "k": "the spring constant of the whole slinky, with open turns",
+        "tc": "the time from letting go until the front arrives at the bottom",
+        "xS": "how far below the hand the centre of mass is",
+        "XS": "the same, hanging",
+        "t": "the time since letting go",
+        "xi": "how far below the hand point mass i is",
+        "mi": "its mass: one piece, half a piece at either end",
+        "Fi": "the pull in piece i, between points i − 1 and i",
+        "di": "the length of piece i",
+        "n": "the number of pieces, 43",
+        "Pi": "the push of the turns lying on each other in piece i",
+        "kc": "the spring constant of the contact",
+        "cc": "the damping of the contact"
+      },
+      "sweet": {
+        "stone": "The slinky as a whole falls like a stone. In the 0.27 s its bottom end waits, its centre of mass falls 0.36 m, just as far as a stone in the same time. The top end falls 1.20 m in that time, all the way down but for the closed slinky; the bottom end not at all.",
+        "wait": "After {{tc}} s the front reaches the bottom end, by Cross and Wheatland's formula; in this page's chain it begins to fall after {{chain}} s. By then the centre of mass has fallen {{stone}} m.",
+        "heavier": "Heavier or softer, the slinky hangs longer, and its bottom end waits longer: t_c grows with the mass and drops with the spring constant."
+      },
+      "computed": {
+        "chain": "The computation cuts the slinky into 43 pieces of two turns each, a chain of 44 point masses. Each falls with g, pulled up by the piece above and down by the piece below. A piece pulls with the pretension f₁ and, stretched further, with n·k per metre.",
+        "contact": "Where two points come closer than the closed turns are long, a stiff spring with a damper pushes them apart, never together. The damper lets turns that strike each other lie still, as on a real slinky. Without it they would pass the blow on like the balls of Newton's cradle, and the bottom end would fall after only 0.19 s.",
+        "step": "The Runge–Kutta method solves the 88 first-order equations: the place and the speed of every point. The step is set by the stiff contacts, not by the slinky: a fifth of a swing of two turns lying on each other, 82 µs for this page's slinky, some 3300 steps until the strike at the bottom. The page computes with the same steps."
+      }
+    },
+    "checks": {
+      "cases": {
+        "slinky": {
+          "collapse": {
+            "title": "Until the front arrives at the bottom",
+            "setting": "The page's slinky, Cross and Wheatland's slinky A: 215.5 g, 0.69 N/m, 58 mm closed, pretension 0.24 N; let go.",
+            "reads": "The front of closed turns reaches the closed bottom end after t_c = √(m·ξ₁³/(3k)), Eq. (18).",
+            "why": "Tests the page's chain against the closed solution: 0.26928 s by the formula; the chain's bottom end has moved a micrometre after 0.26958 s. The 0.11 % come from the 43 pieces and from the contacts, which give a little; 0.5 % are allowed.",
+            "step": "The first source gives t_c for the share ξ₁ with open turns. The second says that the turns part only under more than the pretension f₁, and that the hanging slinky is at rest: each piece carries the weight below it. So the turns are closed where that weight is below f₁: mg·(1 − ξ₁) = f₁, here ξ₁ = 0.8864."
+          },
+          "measured": {
+            "title": "As long as measured",
+            "setting": "The same slinky: mass, closed length and turns as measured, k from Cross and Wheatland's fit to its fall, the pretension chosen so that it hangs 1.26 m long, as measured.",
+            "reads": "Cross and Wheatland give a time until the strike at the bottom of 0.27 s for their slinky A.",
+            "why": "Tests the model on a real slinky: 0.27 s computed, 0.16 % from the table's value. The table gives two digits, so ±0.005 s; 2 % are allowed."
+          },
+          "still": {
+            "title": "The bottom end waits",
+            "setting": "The same slinky, let go; stopped at nine tenths of t_c, after 0.242 s.",
+            "reads": "The bottom end begins to fall only when the turns from above reach it. Until then it has moved 0 mm.",
+            "why": "Tests that nothing in the chain runs down faster than the front: after 2968 steps the bottom end has moved by rounding errors only, 4·10⁻¹³ mm; a nanometre is allowed.",
+            "step": "The first source says the bottom end falls only when the turns from above reach it; the second, when that is: after t_c; the third, how ξ₁ follows from the pretension, as in the first case. After 0.9·t_c the front is not yet at the bottom."
+          },
+          "centre": {
+            "title": "The centre of mass falls like a stone",
+            "setting": "The same slinky, let go; stopped after 0.2 s, before the bottom end falls.",
+            "reads": "The centre of mass falls with the acceleration of gravity from the moment of letting go: x_com(t) = X_com + ½gt², Eq. (19). After 0.2 s that is 196.1 mm.",
+            "why": "Tests that the forces between the pieces and in the contacts cancel in pairs: after 2449 steps the chain's centre of mass lies exactly there, to 4·10⁻¹⁵; 10⁻⁹ is allowed."
+          },
+          "hanging": {
+            "title": "How long it hangs",
+            "setting": "The same slinky, hanging, not yet let go.",
+            "reads": "Hanging, the slinky reaches X_B = ℓ₁ + mg·ξ₁²/(2k) below the hand, Eq. (11): stretched wide at the top, closed at the bottom.",
+            "why": "Tests the hanging chain every case starts from: 1.26133 m by the formula, 1.26131 m in the chain. The 10⁻⁵ come from the piece in which the turns begin to touch and from the contacts, which give a little; 10⁻⁴ is allowed.",
+            "step": "As in the first case: ξ₁ from mg·(1 − ξ₁) = f₁."
+          }
+        }
+      },
+      "symbols": {
+        "slinky_tc": "time from letting go until the front arrives at the bottom",
+        "slinky_m": "mass of the slinky",
+        "slinky_xi1": "share of the mass with open turns",
+        "slinky_k": "spring constant of the whole slinky",
+        "slinky_f1": "pretension, the force that parts two turns",
+        "slinky_xB": "place of the bottom end below the hand",
+        "slinky_xcom": "place of the centre of mass below the hand",
+        "slinky_Xcom": "the same, hanging",
+        "slinky_t": "time since letting go",
+        "slinky_XB": "length of the hanging slinky",
+        "slinky_l1": "length of the closed slinky"
+      }
+    }
+  }
+}

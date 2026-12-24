@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "zip": {
+      "at": {
+        "slips": "Sobre la mesa hay un verso en el que muchas cosas están dos veces. Usted recorta cada repetición y pone en su lugar un papelito: tanto hacia atrás, copiar tantos caracteres.",
+        "back": "Quien sigue los papelitos de principio a fin recupera el verso, carácter por carácter. No falta nada; solo que ya nada está dos veces.",
+        "history": "Abraham Lempel y Jacob Ziv describieron estas referencias en 1977, y David Huffman las palabras más cortas para lo frecuente en 1952. Phil Katz unió ambas cosas para su programa PKZIP. El método se llama Deflate y está en los archivos zip y en las imágenes PNG."
+      },
+      "view_text": "El texto, carácter por carácter: lo que copia una referencia está coloreado, el lugar del que copia lleva un marco discontinuo",
+      "view_sizes": "El texto y su archivo: los bytes tal como está, solo con palabras cortas, solo con referencias, con ambas",
+      "view_again": "El archivo, comprimido de una a cinco veces",
+      "view_course": "Los bytes del archivo frente a los bytes de texto leídos",
+      "text": {
+        "caption": "Coloreado: copiado por una referencia; una barra marca el comienzo de cada copia. Intenso: la referencia elegida. Discontinuo: el lugar del que copia. «␣» es el espacio."
+      },
+      "file": {
+        "title": "Lo que hay en el archivo:",
+        "pointer": "Referencia: {{back}} bytes atrás, copiar {{length}} bytes",
+        "caption": "«←5 ×18» significa: retroceder 5 bytes y copiar 18 bytes desde allí. Al pulsar se ve el lugar en el texto. Letras como á tienen dos bytes; si una referencia parte una en dos, el byte suelto aparece como número hexadecimal entre ‹ ›.",
+        "back": "Descomprimido de nuevo a partir de los bits del archivo:"
+      },
+      "sizes": {
+        "raw": "tal como está: {{n}} bytes",
+        "words": "solo palabras cortas: {{n}} bytes",
+        "pointers": "solo referencias: {{n}} bytes",
+        "packed": "comprimido: {{n}} bytes",
+        "caption": "Cada barra es tan larga como sus bytes. «Solo palabras cortas» incluye la tabla de las palabras. Intenso en la barra inferior: la tabla, si el archivo necesita una propia. El envoltorio de un archivo zip, con nombre y fecha, se sumaría siempre."
+      },
+      "course": {
+        "axis_file": "bytes en el archivo",
+        "axis_text": "bytes de texto leídos",
+        "caption": "Continua: el archivo del texto de arriba. Empieza con su tabla, si la tiene. Discontinua: el texto tal como está, un byte por byte."
+      },
+      "play": {
+        "title": "Un texto y su archivo",
+        "hint": "Escriba un texto con repeticiones o elija uno preparado. Al iniciarlo se recompone a partir del archivo; «+1» lee una pieza.",
+        "empty_again": "Vaciar",
+        "step": "Leer una pieza",
+        "source": "Qué se comprime",
+        "text": "Texto",
+        "text_hint": "Como máximo {{most}} caracteres. Lo que escribe se queda en su navegador; no se guarda ni se envía.",
+        "back": "Hasta dónde alcanza una referencia",
+        "back_hint": "En el extremo izquierdo no hay referencias. Deflate permite hasta 32 768 bytes.",
+        "bytes": "bytes",
+        "packed_tile": "Comprimido",
+        "bits_note": "{{bits}} bits",
+        "share_tile": "Parte del texto",
+        "pointers_tile": "Referencias",
+        "copied_note": "copian {{n}} bytes",
+        "plain_tile": "Escrito tal cual",
+        "sample": "El arroyo salta sobre la primera piedra, el arroyo salta sobre la segunda piedra, el arroyo salta sobre la tercera piedra, y bajo la última piedra duerme un pez.",
+        "status": {
+          "empty": "Escriba un texto para comprimirlo.",
+          "start": "Todavía no hay nada, solo el archivo de {{n}} bytes. Ahora se lee.",
+          "pointer": "Pieza {{i}} de {{all}}: retroceder {{back}} bytes y copiar {{length}} bytes desde allí.",
+          "letter": "Pieza {{i}} de {{all}}: «{{a}}» está en el propio archivo.",
+          "shorter": "{{raw}} bytes caben en {{packed}}. Descomprimido, el texto vuelve a ser el mismo.",
+          "longer": "Este texto se alarga: {{packed}} bytes en vez de {{raw}}. Hay demasiado poco que ahorrar.",
+          "same": "Aquí no se gana nada: {{packed}} bytes antes y después."
+        }
+      },
+      "sources": {
+        "text": "Su propio texto",
+        "blah": "Blah blah blah",
+        "run": "La letra a, 300 veces",
+        "letters": "120 letras sorteadas"
+      },
+      "credits": {
+        "blah": "El ejemplo de la explicación de Deflate de Antaeus Feldspar (1997).",
+        "run": "Una a, luego dos referencias al carácter anterior: una referencia copia como máximo 258 bytes.",
+        "letters": "Cada una de las 26 letras con la misma probabilidad, sorteadas una vez. Nada se repite; solo se ahorra porque 26 letras no necesitan 8 bits."
+      },
+      "again": {
+        "title": "¿Y otra vez?",
+        "hint": "El archivo comprimido se comprime de nuevo, cinco veces seguidas.",
+        "raw": "el texto: {{n}} bytes",
+        "once": "comprimido una vez: {{n}} bytes",
+        "times": "comprimido {{k}} veces: {{n}} bytes",
+        "caption": "Cada barra es el archivo de la barra de arriba, comprimido una vez más.",
+        "first": "La primera compresión convierte {{raw}} bytes en {{once}}. Después ya no se acorta; tras la quinta vez son {{last}}.",
+        "later": "Aquí también ayuda repetir: comprimido una vez son {{once}} bytes; {{k}} veces, {{least}}. En cinco veces no baja de ahí. Es la excepción.",
+        "never": "Ninguna compresión acorta este texto: {{raw}} bytes, tras la quinta vez {{last}}.",
+        "rare": "De todos los archivos de {{raw}} bytes, un método puede acortar en {{saved}} bytes menos de uno entre 10{{power}}, sea cual sea el método. Un texto con repeticiones es uno de esos pocos.",
+        "rare_none": "De todos los archivos de una longitud, un método puede acortar en un byte menos de uno entre 255, sea cual sea el método. Con Deflate, este no está entre ellos."
+      },
+      "model": {
+        "intro": "El archivo es una fila de bits. En ella hay caracteres escritos tal cual y referencias. Ambos son palabras de código, y ninguna es el comienzo de otra; así no hacen falta huecos.",
+        "pointer": "Una referencia cuesta los bits de dos palabras de código, una para la longitud y otra para la distancia, y algunos bits más que precisan cuál es dentro de un grupo de longitudes o distancias.",
+        "pointer_numbers": "En «Blah blah blah blah blah!» la referencia cuesta 7 + 1 + 5 + 1 = 14 bits. Sustituye 18 caracteres, que ocuparían 144 bits. Y se alcanza a sí misma: 5 atrás, 18 de largo. Al copiar, lo que hace falta a continuación siempre está ya ahí.",
+        "words": "El segundo truco: lo frecuente recibe palabras cortas. Deflate tiene para ello una tabla fija o construye una propia para el texto, según Huffman. Cómo nace su árbol lo muestra la página «¿Cuánto hay en un mensaje?». La tabla propia también tiene que ir en el archivo; en textos cortos suele costar más de lo que ahorra.",
+        "file": "El archivo entero: 3 bits dicen cómo está escrito, luego vienen la tabla, si tiene una propia, todas las piezas y una palabra para el final.",
+        "file_numbers": "En la tabla fija, un carácter corriente cuesta 8 bits y el final 7. «Blah blah blah blah blah!» ocupa 3 + 7 · 8 + 14 + 7 = 80 bits, es decir, 10 bytes en vez de 25.",
+        "counting": "Ningún método lo acorta todo. Hay 256ⁿ archivos de n bytes, pero muchos menos que sean k bytes más cortos. De un archivo corto solo se puede obtener uno largo; así que casi todos tienen que quedarse sin nada.",
+        "counting_numbers": "Menos de un archivo entre 255 se puede acortar un byte; menos de uno entre 65 280, dos bytes. Los textos, las tablas y los dibujos están entre esos pocos porque en ellos mucho se repite."
+      },
+      "symbols": {
+        "byte": "bytes",
+        "b": "bits de una referencia",
+        "cL": "palabra de código de la longitud",
+        "eL": "bits adicionales de la longitud",
+        "cD": "palabra de código de la distancia",
+        "eD": "bits adicionales de la distancia",
+        "B": "bits de todo el archivo",
+        "T": "bits de la tabla propia, si no 0",
+        "bi": "bits de la pieza i, carácter o referencia",
+        "m": "número de piezas",
+        "E": "bits de la palabra del final",
+        "n": "longitud del archivo",
+        "k": "más corto al menos en esta cantidad",
+        "L": "longitud de la referencia",
+        "D": "distancia hacia atrás",
+        "F": "lo más lejos que alcanza una referencia",
+        "x": "el byte en el lugar i del texto",
+        "l": "longitud posible",
+        "j": "cuenta los bytes copiados"
+      },
+      "computed": {
+        "system": "No hay ninguna ecuación de movimiento que resolver, solo buscar y contar. En cada lugar la página busca la pieza más larga que ya está antes.",
+        "longest": "En el lugar i se cuentan, para cada distancia, los bytes que coinciden. Gana la pieza más larga y, entre iguales, la más cercana; a partir de 3 bytes se convierte en referencia.",
+        "text": "Después la página escribe el archivo de varias maneras: con la tabla fija y con una propia, con referencias y sin ellas, y sin cambios tras una cabecera de 40 bits. Vale la más corta. Los bits son auténticos: en nuestras pruebas la biblioteca zlib los descomprime sin errores.",
+        "left_out": "Queda fuera: el envoltorio del archivo zip con nombre, fecha y suma de control; la búsqueda más hábil de los programas reales, cuyos archivos pueden ser por eso algo más cortos; y los métodos que omiten algo a propósito, como en imágenes y sonido."
+      },
+      "sweet": {
+        "trick": "El truco: el archivo solo crece donde llega algo nuevo. Donde el texto se repite, su línea va casi horizontal: en la tabla fija, una referencia desde la misma distancia no cuesta más por 10 caracteres que por 3.",
+        "again": "Por eso una segunda vez casi nunca ayuda. En el archivo apenas queda nada repetido; parece casi echado a los dados. Si se comprime de nuevo, solo se añade otra cabecera."
+      }
+    },
+    "checks": {
+      "cases": {
+        "zip": {
+          "blah": {
+            "title": "Blah blah: 18 caracteres a partir de 5",
+            "setting": "El texto «Blah blah blah blah blah!».",
+            "reads": "Hay seis caracteres y luego una referencia: 5 atrás, 18 de largo (Feldspar).",
+            "why": "Comprueba la búsqueda de la pieza más larga, incluso donde se alcanza a sí misma."
+          },
+          "file": {
+            "title": "El mismo archivo: 80 bits",
+            "setting": "El texto «Blah blah blah blah blah!».",
+            "reads": "Cabecera 3 bits, siete caracteres de 8, referencia 14, final 7.",
+            "why": "Comprueba que cada pieza cuesta los bits que dice la norma.",
+            "step": "De las tablas de la RFC 1951: la longitud 18 tiene el código 268 con 7 bits y 1 adicional; la distancia 5, el código 4 con 5 bits y 1 adicional."
+          },
+          "run": {
+            "title": "300 veces a: 46 bits",
+            "setting": "El texto de 300 letras a.",
+            "reads": "Cabecera 3, una a 8, referencia de 258 bytes 13, referencia de 41 bytes 15, final 7.",
+            "why": "Comprueba la mayor longitud que puede tener una referencia y lo que queda después.",
+            "step": "La longitud 258 tiene un código propio de 8 bits; la longitud 41, el código 273 con 7 bits y 3 adicionales; la distancia 1 cuesta 5 bits las dos veces."
+          },
+          "longer": {
+            "title": "Tres letras: 34 bits en vez de 24",
+            "setting": "El texto «xyz».",
+            "reads": "Cabecera 3, tres caracteres de 8, final 7: el archivo tiene 5 bytes; el texto, 3.",
+            "why": "Comprueba que la página lo muestra cuando comprimir no sirve.",
+            "step": "Sin repeticiones solo quedan caracteres. La cabecera y el final siempre se suman."
+          },
+          "rarity": {
+            "title": "15 bytes menos: un archivo entre 10³⁶",
+            "setting": "El texto «Blah blah blah blah blah!», 25 bytes, comprimido 10.",
+            "reads": "Todos los archivos de 25 bytes divididos por todos los de 10 como máximo, como potencia de diez.",
+            "why": "Comprueba lo que dice el texto junto a las barras de la segunda tarjeta. La página usa una fórmula; a mano son once sumandos.",
+            "step": "El principio del palomar: dos archivos largos no pueden dar el mismo corto. Así que puede haber como máximo tantos acortables como archivos cortos hay."
+          }
+        }
+      },
+      "symbols": {
+        "zip_L": "longitud de la referencia",
+        "zip_D": "distancia hacia atrás",
+        "zip_x": "el byte en el lugar i",
+        "zip_B": "bits de todo el archivo",
+        "zip_p": "potencia de diez: como máximo un archivo entre 10 elevado a x",
+        "zip_n": "bytes del texto",
+        "zip_k": "tantos bytes más corto",
+        "zip_j": "cuenta las longitudes de los archivos cortos"
+      }
+    }
+  }
+}

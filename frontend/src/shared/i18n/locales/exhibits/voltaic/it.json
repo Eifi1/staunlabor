@@ -1,0 +1,192 @@
+{
+  "experiments": {
+    "voltaic": {
+      "at": {
+        "lemon": "In un limone sono infilati un chiodo zincato e una moneta di rame che non si toccano. Un voltmetro fra i due segna circa 0,9 V.",
+        "row": "Un diodo luminoso collegato lì resta spento. Ma se si uniscono più limoni in fila, il rame dell’uno con lo zinco del successivo, brilla debolmente.",
+        "volta": "Il 20 marzo 1800 Alessandro Volta descrisse alla Royal Society di Londra la prima pila: molte coppie di metalli impilate, con in mezzo cartone o panno imbevuto di acqua salata. Pensava che la corrente venisse dal contatto dei metalli e riteneva l’acqua salata secondaria."
+      },
+      "view_scene": "Limoni tagliati in fila, ciascuno con due piastre di metallo, e una lampada sul filo",
+      "view_chart": "La corrente con uno a dodici limoni",
+      "view_trick": "La tensione quando si aggiunge sale di zinco o sale di rame",
+      "metals": {
+        "zinc": "Zinco",
+        "iron": "Ferro",
+        "nickel": "Nichel",
+        "copper": "Rame"
+      },
+      "metals_the": {
+        "zinc": "lo zinco",
+        "iron": "il ferro",
+        "nickel": "il nichel",
+        "copper": "il rame"
+      },
+      "lamps": {
+        "red": "LED rosso",
+        "white": "LED bianco",
+        "bulb": "lampadina",
+        "resistor": "1000 Ω"
+      },
+      "chart": {
+        "axis_current": "Corrente (mA)",
+        "axis_lemons": "Limoni nella fila",
+        "most": "al massimo {{most}} mA",
+        "caption": "La corrente secondo il numero di limoni. In un diodo non passa nulla finché la tensione della fila non gli basta. Ogni limone in più aggiunge meno corrente del precedente; nessuna fila raggiunge il limite tratteggiato."
+      },
+      "trick": {
+        "zinc": "sale di zinco: la tensione scende",
+        "copper": "sale di rame: nessun effetto",
+        "daniell": "tratteggiato: se il rame partecipasse",
+        "axis_shift": "Variazione della tensione (mV)",
+        "axis_salt": "sale disciolto, multiplo",
+        "caption": "Che cosa fa la tensione fra zinco e rame nell’acido quando è disciolto più sale. Linea che scende: sale di zinco secondo l’equazione di Nernst; la fascia dietro è la pendenza misurata in acido cloridrico diluito con il suo errore, tracciata come retta. Orizzontale: sale di rame, misurato senza effetto. Tratteggiato: che cosa farebbe il sale di rame se gli ioni di rame prendessero gli elettroni."
+      },
+      "play": {
+        "title": "Limoni in fila",
+        "hint": "Scelga due piastre e una lampada e metta dei limoni in fila. «Finché brilla» ne prende quanti ne servono al diodo. L’orologio corre finché passa corrente: un quarto d’ora al secondo, un giorno al massimo.",
+        "until": "Finché brilla",
+        "left": "Piastra sinistra",
+        "right": "Piastra destra",
+        "lamp": "Sul filo",
+        "lemons": "Limoni nella fila",
+        "lemons_hint": "Ogni limone in più porta la sua tensione e anche la sua resistenza interna.",
+        "resistance": "Resistenza interna per limone",
+        "resistance_hint": "Quanto fatica la corrente ad attraversare il limone. Piastre più grandi e più vicine la abbassano. Il segno: 1727 Ω, da una misura su un limone.",
+        "caption": "I limoni tagliati. Punti sul filo: elettroni in cammino dalla piastra meno alla piastra più. Nel succo: ioni del metallo che si scioglie, ioni idrogeno (H⁺) dell’acido e, alla piastra più, bollicine di idrogeno (H₂). Il passo e il numero dei punti sono disegnati, non calcolati.",
+        "current_tile": "Corrente",
+        "electrons_tile": "Elettroni al secondo",
+        "trillion": "bilioni",
+        "cell_tile": "Un limone, misurato",
+        "table_tile": "Secondo la tabella",
+        "open_tile": "Fila senza lampada",
+        "lamp_tile": "Alla lampada",
+        "dissolved_tile": "Sciolto per limone",
+        "gas_tile": "Idrogeno per limone",
+        "status": {
+          "same": "Due piastre dello stesso metallo: nessuna cede i suoi elettroni più facilmente dell’altra, non c’è tensione.",
+          "dark": "{{open}} V sono troppo pochi: al diodo servono circa {{volts}} V e resta spento. In questo modello brilla a partire da {{needed}} limoni.",
+          "lit": "Il diodo brilla: {{current}} mA passano nel diodo e in ogni limone. In ciascuno si scioglie {{metal}}.",
+          "bulb": "La lampadina resta spenta: passano {{current}} mA, gliene servono {{needs}}. Nessuna fila supera {{most}} mA, per quanto lunga. Per darle la sua potenza ci vorrebbero {{lemons}} limoni così.",
+          "resistor": "Sulla resistenza ci sono {{across}} V e passano {{current}} mA. Senza di essa sarebbero {{open}} V: il resto si perde dentro i limoni."
+        }
+      },
+      "model": {
+        "intro": "A ogni piastra succede una cosa diversa. Allo zinco, degli atomi passano nel succo come ioni e lasciano elettroni nel metallo. Al rame, ioni idrogeno dell’acido prendono elettroni e diventano gas. Perché entrambe le cose continuino, gli elettroni devono andare dallo zinco al rame, e per questo c’è solo il filo.",
+        "reaction": "Un atomo di zinco cede due elettroni, due ioni idrogeno li prendono. Intanto nel succo si muovono ioni che chiudono il circuito.",
+        "table_intro": "Quale di due metalli cede più facilmente i suoi elettroni lo dice la tabella dei potenziali standard: ogni metallo in una soluzione del proprio sale, confrontato con l’idrogeno. Più basso è il valore, più facilmente il metallo cede elettroni. Lo zinco sta a −0,76 V, il rame a +0,34 V.",
+        "table": "Se ogni metallo sta nel proprio sale, la tensione è la differenza dei due valori. Per zinco e rame sono 1,10 V, la tensione della pila Daniell del 1836.",
+        "table_numbers": "Nel limone questo non vale, perché nel succo non c’è quasi rame disciolto. Jerry Goodisman immerse coppie di metalli in acido citrico al quattro per cento e lesse 0,91 V per zinco e rame. Zinco e nichel diedero persino 0,93 V, dove la tabella fa attendere solo 0,50 V. Perciò la pagina prende per ogni coppia la tensione misurata. Al posto del rame entra l’idrogeno, e per esso vale l’equazione di Nernst:",
+        "nernst": "Più zinco è già disciolto, più piccola è la tensione; più acida è la soluzione, più grande. Il rame disciolto non compare.",
+        "nernst_numbers": "Dieci volte più zinco disciolto costa, secondo questa equazione, 29 mV a 21 °C. Goodisman misurò 30 ± 2 mV in acido cloridrico diluito. Sotto un pH di circa 3,8 la tensione non seguiva più l’acidità come vuole l’equazione: probabilmente perché lì lo zinco si scioglie in misura sensibile anche senza corrente. Anche per questo la pagina prende valori misurati.",
+        "current_intro": "Un limone è una pila debole, perché il suo interno frena la corrente come una resistenza. In una fila si sommano le tensioni, ma anche le resistenze interne.",
+        "current": "La tensione che la fila ha in più di quella che serve al diodo spinge la corrente attraverso tutte le resistenze del circuito. Se la tensione non basta, non passa nulla. Un diodo conta qui come una tensione fissa (R = 0); la lampadina e la resistenza come resistenza senza tensione propria.",
+        "current_numbers": "La resistenza interna viene da una misura all’Inter-University Accelerator Centre di Nuova Delhi: un limone dava quasi 0,9 V senza carico e 0,33 V su 1000 Ω, quindi r = 1727 Ω. Con questo valore due limoni fanno passare 0,04 mA nel diodo rosso e tre 0,20 mA. I diodi comuni sono fatti per 1 mA fino a oltre 20 mA, perciò brilla solo debolmente.",
+        "limit": "Ogni limone in più porta altrettanta tensione e altrettanta resistenza. La corrente resta perciò sotto quella che darebbe un solo limone in cortocircuito. E nessun limone fornisce più potenza di E²/(4r).",
+        "limit_numbers": "Per il limone di questa pagina con zinco e rame sono 0,53 mA e 0,12 mW. Una lampadina da torcia (tipo PR2) richiede 500 mA e 1,19 W: almeno 9841 limoni così, e in molte file una accanto all’altra.",
+        "faraday": "A ogni atomo di zinco sciolto corrispondono due elettroni. La massa sciolta cresce perciò con la carica I·t che è passata, ed è uguale in ogni limone della fila (legge di Faraday).",
+        "faraday_numbers": "Con il diodo rosso acceso da tre limoni, la corrente scioglie 0,25 mg di zinco per limone in un’ora e 5,9 mg in un giorno. A ogni rame si formano intanto 2,2 mL di idrogeno."
+      },
+      "computed": {
+        "system": "Finché non si cambia nulla, in questo modello la corrente resta la stessa. Con il tempo crescono due grandezze, altrettanto in fretta in ogni limone: la massa sciolta m e il volume V dell’idrogeno.",
+        "rates": "Entrambe crescono al ritmo della corrente: per due elettroni ci sono un atomo sciolto e una molecola di gas. Con corrente costante sono due rette.",
+        "solved": "Perciò la pagina non calcola passi di tempo, ma mette il tempo nelle formule. Il volume di gas vale per 25 °C e 1013 hPa. L’orologio si ferma dopo 24 ore.",
+        "left_out": "Un limone vero si indebolisce con il tempo, e qui questo è tralasciato: lo zinco si scioglie nel succo acido anche senza corrente, bollicine di idrogeno si posano sul rame e il succo vicino alle piastre si consuma. Un diodo vero non parte di colpo, ma luccica già un po’ sotto la sua tensione. Le tensioni sono misurate in acido citrico, non nei frutti, e la resistenza interna di un solo limone vale qui per tutti i metalli. Che ferro e nichel cedano due elettroni per atomo, come lo zinco, è un’ipotesi."
+      },
+      "sweet": {
+        "trick": "Nel limone non c’è elettricità di scorta. Gli elettroni vengono dallo zinco, che si scioglie: ogni atomo di zinco che passa nel succo ne lascia due nel chiodo. Corrono attraverso il filo e la lampada fino al rame, e lì li prendono ioni idrogeno dell’acido. Questa reazione fra zinco e acido libera l’energia che splende nella lampada. Il limone fornisce l’acido e lascia muovere gli ioni; il rame passa soltanto gli elettroni.",
+        "proof": "Da che cosa si vede? Il chimico Jerry Goodisman pesò le piastre prima e dopo il funzionamento: lo zinco era più leggero, il rame no. E sciolse dei sali in acido cloridrico diluito, in cui erano immersi zinco e rame. Più zinco disciolto abbassava la tensione, più rame disciolto non la cambiava. Se gli ioni di rame prendessero gli elettroni, dovrebbe salire."
+      },
+      "symbols": {
+        "Zn": "atomo di zinco nel chiodo",
+        "Zn2": "ione di zinco nel succo, a cui mancano due elettroni",
+        "e": "elettrone",
+        "H": "ione idrogeno dell’acido",
+        "H2": "molecola di idrogeno, un gas",
+        "Etab": "tensione secondo la tabella",
+        "E0": "potenziale standard del metallo al polo più e al polo meno",
+        "E": "tensione di un limone senza carico",
+        "Estd": "tensione quando tutto ciò che è disciolto è a 1 mol/L e il gas a 1 atm",
+        "Rg": "costante dei gas, 8,314",
+        "T": "temperatura",
+        "F": "costante di Faraday, 96 485",
+        "conc": "concentrazione degli ioni di zinco e degli ioni idrogeno",
+        "pH2": "pressione dell’idrogeno",
+        "I": "corrente",
+        "n": "numero di limoni nella fila",
+        "UD": "tensione che serve al diodo: 1,7 V rosso, 3,4 V bianco",
+        "r": "resistenza interna di un limone",
+        "R": "resistenza sul filo",
+        "P1": "potenza fornita da un limone",
+        "m": "massa sciolta in un limone",
+        "t": "tempo per cui è passata la corrente",
+        "M": "massa molare: 65,38 per lo zinco",
+        "V": "volume dell’idrogeno a una piastra",
+        "Tgas": "temperatura del gas, 298",
+        "p": "pressione dell’aria"
+      }
+    },
+    "checks": {
+      "cases": {
+        "voltaic": {
+          "daniell": {
+            "title": "Zinco e rame secondo la tabella: 1,10 V",
+            "setting": "Zinco a sinistra, rame a destra.",
+            "reads": "Wikipedia, «Daniell cell»: potenziale standard dello zinco −0,7618 V, del rame +0,340 V, tensione senza carico 1,1018 V. Goodisman ha nella sua tabella 1,103 V e accanto gli 0,914 V che misurò in acido citrico.",
+            "why": "Controlla la tensione secondo la tabella che la pagina mette accanto a quella misurata."
+          },
+          "loaded": {
+            "title": "Un limone su 1000 Ω: 0,33 V",
+            "setting": "Un limone con zinco e rame, una resistenza di 1000 Ω.",
+            "reads": "Inter-University Accelerator Centre, Nuova Delhi: la tensione fra rame e zinco è di quasi 0,9 V; con la resistenza scende a 0,33 V. Wikipedia: la resistenza interna si ricava dalle due tensioni e dalla resistenza.",
+            "why": "Controlla che il limone della pagina ceda su 1000 Ω quanto quello misurato. La sua resistenza interna viene proprio da questa misura; la pagina ha 0,335 V perché conta con 0,914 V senza carico invece di 0,9 V. È ammesso il 2 %."
+          },
+          "slope": {
+            "title": "Più zinco disciolto abbassa la tensione",
+            "setting": "Un limone con zinco e rame; il grafico del trucco.",
+            "reads": "Goodisman: la retta per le sue misure con il solfato di zinco in acido cloridrico diluito, non in un limone, ha la pendenza −0,0130 ± 0,0008 V per unità di ln[Zn²⁺]; gli ioni di rame non hanno effetto.",
+            "why": "Confronta l’equazione di Nernst con due elettroni per atomo di zinco, −0,0127 V a 21 °C, con la misura. È ammesso il suo errore, il 6 %."
+          },
+          "three": {
+            "title": "Tre limoni e il diodo rosso: 0,20 mA",
+            "setting": "Tre limoni con zinco e rame, 1727 Ω ciascuno, e il diodo rosso.",
+            "reads": "Wikipedia: su un diodo rosso cadono circa 1,7 V; questa tensione si toglie da quella della sorgente e il resto si divide secondo la legge di Ohm.",
+            "why": "Controlla la corrente che la pagina mostra: (3 · 0,914 V − 1,7 V)/(3 · 1727 Ω) = 0,2011 mA.",
+            "step": "Nessuna fonte lo calcola per i limoni. In una fila si sommano le tensioni e le resistenze interne dei tre limoni; dalla somma delle tensioni si toglie quella del diodo."
+          },
+          "zinc": {
+            "title": "5,9 mg di zinco in un giorno",
+            "setting": "Tre limoni e il diodo rosso per 24 ore.",
+            "reads": "Wikipedia: con corrente costante la massa è m = I·t·M/(F·v), con v la valenza dello ione. IUPAC: lo zinco ha la massa atomica 65,38.",
+            "why": "Controlla quanto zinco si scioglie in ogni limone: 0,2011 mA · 86 400 s · 65,38 g/mol/(2 · 96 485 C/mol) = 5,887 mg."
+          },
+          "bulb": {
+            "title": "Limoni per una lampadina: 9841",
+            "setting": "Dodici limoni con zinco e rame e la lampadina.",
+            "reads": "Wikipedia: una sorgente fornisce la potenza massima quando la resistenza esterna è uguale a quella interna. Scheda tecnica della lampadina PR2: 2,38 V, 0,50 A, 1,19 W.",
+            "why": "Controlla il numero che sta sotto i cursori: 1,19 W diviso 0,1209 mW, arrotondato per eccesso.",
+            "step": "Se la resistenza esterna è r, su di essa c’è metà della tensione, e la potenza è (E/2)²/r = E²/(4r). Nessun limone dà di più, comunque li si colleghi; la potenza della lampadina divisa per questo valore è quindi il numero più piccolo possibile."
+          }
+        }
+      },
+      "symbols": {
+        "voltaic_Etab": "tensione secondo la tabella",
+        "voltaic_E0": "potenziali standard del rame e dello zinco",
+        "voltaic_U": "tensione sulla resistenza",
+        "voltaic_E": "tensione di un limone senza carico, 0,914 V",
+        "voltaic_R": "resistenza, 1000 Ω",
+        "voltaic_r": "resistenza interna di un limone, 1727 Ω",
+        "voltaic_Zn": "concentrazione degli ioni di zinco",
+        "voltaic_Rg": "costante dei gas",
+        "voltaic_T": "temperatura, 294,15 K",
+        "voltaic_F": "costante di Faraday",
+        "voltaic_I": "corrente",
+        "voltaic_UD": "tensione del diodo rosso",
+        "voltaic_m": "zinco sciolto per limone",
+        "voltaic_t": "tempo",
+        "voltaic_M": "massa molare dello zinco",
+        "voltaic_N": "numero più piccolo di limoni",
+        "voltaic_P": "potenza della lampadina"
+      }
+    }
+  }
+}

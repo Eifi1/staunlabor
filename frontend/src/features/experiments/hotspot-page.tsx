@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/hotspot";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HotspotComputed, HotspotModel, HotspotTrick, type TrickStart } from "./hotspot-sections";
 import { GlowView, ProfileView, SideView } from "./hotspot-views";
@@ -96,6 +97,7 @@ export function HotspotPage() {
   return (
     <ExhibitFrame
       exhibit="hotspot"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.hotspot.at.mirror")}</p>

@@ -1,0 +1,197 @@
+{
+  "experiments": {
+    "parrondo": {
+      "at": {
+        "coins": "Auf dem Tisch liegen die Münzen für zwei Spiele. Bei Spiel A werfen Sie eine Münze, die ein klein wenig seltener Kopf zeigt als Zahl: Kopf gewinnt einen Jeton, Zahl kostet einen.",
+        "each": "Bei Spiel B zählen Sie zuerst Ihre Jetons. Ist ihre Zahl durch drei teilbar, werfen Sie eine schlechte Münze, die nur einen von zehn Würfen gewinnt, sonst eine gute, die drei von vier gewinnt. Auch Spiel B verliert auf Dauer, wie Spiel A.",
+        "turns": "Spielen Sie nun abwechselnd: zweimal A, zweimal B und wieder von vorn. Oder lassen Sie vor jeder Runde eine faire Münze wählen. Aus zwei Verlustspielen wird ein Gewinnspiel."
+      },
+      "view_scene": "Die Spieler über ihrem Stand an Jetons, und wie sie sich auf die Reste beim Teilen durch drei verteilen",
+      "view_chart": "Der mittlere Stand über den Runden",
+      "view_trick": "Wie oft Spiel B die schlechte Münze wirft, Folge für Folge",
+      "scene": {
+        "round": "Runde {{n}} von {{of}}",
+        "next_A": "Jetzt: Spiel A",
+        "next_B": "Jetzt: Spiel B",
+        "next_R": "Jetzt: A oder B, die Münze wählt",
+        "done": "Alle Runden gespielt",
+        "capital": "Stand in Jetons",
+        "remainder": "Rest ÷ 3"
+      },
+      "play": {
+        "title": "Zwei Spiele, viele Spieler",
+        "hint": "Wählen Sie, in welcher Folge die beiden Spiele gespielt werden, und lassen Sie die Spieler laufen. «Alle Runden» spielt sie auf einmal zu Ende, «Neue Würfe» gibt allen Spielern neue Münzwürfe. Rot sind die Stände, bei denen Spiel B die schlechte Münze wirft.",
+        "pattern": "Folge der Spiele",
+        "patterns": {
+          "A": "Immer A",
+          "B": "Immer B",
+          "AB": "Abwechselnd: A B",
+          "AABB": "Je zwei: A A B B",
+          "AAABB": "A A A B B",
+          "ABB": "A B B",
+          "ABABB": "A B A B B, die beste",
+          "random": "Zufällig, je zur Hälfte"
+        },
+        "short": {
+          "A": "Spiel A allein",
+          "B": "Spiel B allein",
+          "AB": "die Folge A B",
+          "AABB": "die Folge A A B B",
+          "AAABB": "die Folge A A A B B",
+          "ABB": "die Folge A B B",
+          "ABABB": "die Folge A B A B B",
+          "random": "der Zufallswechsel"
+        },
+        "per_s": "{{n}}/s",
+        "epsilon": "Nachteil ε jeder Münze",
+        "epsilon_hint": "Um so viel gewinnt jede Münze seltener: Spiel A mit ½ − ε, Spiel B mit 1/10 − ε oder 3/4 − ε. Die Marken: 0.005 wie bei Harmer und Abbott, und 0.012, ab dem zweimal A, zweimal B nach 100 Runden nicht mehr gewinnt.",
+        "rounds": "Runden",
+        "rounds_hint": "Wie viele Runden jeder Spieler spielt. Die Marke: 100 Runden wie bei Harmer und Abbott.",
+        "players": "Spieler",
+        "players_hint": "Wie viele Spieler zugleich spielen, jeder mit seinen eigenen Würfen. Je mehr es sind, desto näher liegt ihr Mittel am erwarteten Stand. Die Marke: 1000 wie zu Beginn.",
+        "caption": "Jeder Balken zählt die Spieler mit diesem Stand; rot sind die durch drei teilbaren Stände, bei denen Spiel B die schlechte Münze wirft. Blau gestrichelt der erwartete mittlere Stand, violett das Mittel der Spieler. Rechts, welcher Teil der Spieler beim Teilen durch drei den Rest 0, 1 oder 2 lässt; der blaue Strich ist der erwartete Teil, gestrichelt ein Drittel.",
+        "all": "Alle Runden",
+        "redraw": "Neue Würfe",
+        "status": {
+          "round": "Runde {{n}} von {{of}}: Die {{players}} Spieler stehen im Mittel bei {{mean}} Jetons, erwartet sind {{expected}}; {{ahead}} % sind im Plus.",
+          "wins": "Auf Dauer gewinnt {{pattern}} {{rate}} Jetons je Runde: Spiel B wirft nur {{bad}} % seiner Würfe mit der schlechten Münze, weniger als die {{even}} %, bei denen sie ausgeglichen wären, und gewinnt mehr, als A verliert.",
+          "loses_b": "Auf Dauer verliert {{pattern}} {{rate}} Jetons je Runde: Spiel B wirft {{bad}} % seiner Würfe mit der schlechten Münze, mehr als die {{even}} %, bei denen sie ausgeglichen wären.",
+          "loses_a": "Auf Dauer verliert {{pattern}} {{rate}} Jetons je Runde: Spiel B wirft nur {{bad}} % seiner Würfe mit der schlechten Münze, weniger als {{even}} %, gewinnt aber weniger, als A verliert.",
+          "a_only": "Auf Dauer verliert {{pattern}} {{rate}} Jetons je Runde, zweimal ε.",
+          "fair": "Auf Dauer gewinnt und verliert {{pattern}} nichts."
+        },
+        "rate": "Gewinn je Runde auf Dauer",
+        "mean": "Erwartet nach {{n}} Runden",
+        "rate_b": "Spiel B allein je Runde",
+        "bad": "B wirft die schlechte Münze",
+        "no_b": "kein Spiel B",
+        "even": "Ausgeglichen bei",
+        "critical": "Gewinnt auf Dauer bis ε",
+        "critical_rounds": "Gewinnt nach {{n}} Runden bis ε",
+        "never": "gewinnt nie",
+        "forget": "Start vergessen nach",
+        "rounds_unit": "Runden"
+      },
+      "chart": {
+        "caption": "Der mittlere Stand über den Runden, von null an: blau erwartet für die gewählte Folge, gestrichelt für A allein und B allein, violett das Mittel der Spieler bis zur Runde jetzt.",
+        "rounds": "Runden",
+        "axis": "Stand",
+        "a": "A",
+        "b": "B",
+        "random": "Zufall"
+      },
+      "trick": {
+        "caption": "Welcher Teil der Würfe von Spiel B auf Dauer mit der schlechten Münze geschieht, für jede Folge beim oben gewählten ε. Gestrichelt der Teil, bei dem die Würfe von B ausgeglichen wären; rechts der Gewinn je Runde. Gewinnen kann eine Folge nur links der Linie.",
+        "even": "ausgeglichen: {{share}}",
+        "gain": "je Runde"
+      },
+      "model": {
+        "intro": "In jeder Runde gewinnt oder verliert man einen Jeton. Für die Münzen zählt nur, welchen Rest Ihr Stand beim Teilen durch drei lässt.",
+        "games": "Spiel A wirft eine Münze, die mit p_A gewinnt. Spiel B schaut zuerst auf den Stand X: Ist er durch drei teilbar, wirft es die schlechte Münze, sonst die gute (Harmer und Abbott, 1999, mit Parrondos Zahlen).",
+        "games_numbers": "Bei ε = 0.005 gewinnt Spiel A mit 0.495, Spiel B mit 0.095 oder 0.745. Spiel A allein verliert je Runde 2ε = 0.01 Jetons, in 100 Runden einen.",
+        "chain_intro": "Weil nur der Rest zählt, genügen drei Zahlen: wie wahrscheinlich man nach n Runden beim Rest 0, 1 oder 2 steht. Eine Runde verschiebt sie mit einer Matrix, und der erwartete Gewinn der Runde folgt aus ihnen.",
+        "chain": "Vom Rest 0 führt ein Gewinn zum Rest 1, ein Verlust zum Rest 2; vom Rest 2 führt ein Gewinn zum Rest 0. Jede Spalte der Matrix ist ein Rest, von dem aus gespielt wird, jede Zeile einer, zu dem es führt.",
+        "alone_intro": "Spiel B allein wirft die schlechte Münze nicht in einem Drittel der Runden. Von einem Vielfachen von drei verliert es meist und fällt auf den Rest 2; von dort bringt die gute Münze es meist zurück. Auf Dauer stellen sich die Reste so ein:",
+        "alone": "Bei ε = 0 steht Spiel B in 5/13 der Runden auf einem Vielfachen von drei, mehr als einem Drittel, und gewinnt damit genau die Hälfte der Runden: Es ist fair (Parrondo, Harmer und Abbott, 2000).",
+        "alone_numbers": "Bei ε = 0.005 wirft Spiel B in 38.36 % der Runden die schlechte Münze und verliert 0.0087 Jetons je Runde, 1.39 in 100 Runden.",
+        "key": "Ein Spiel, dessen Münzen nur vom Rest abhängen, gewinnt auf Dauer, wenn das Produkt seiner Gewinnchancen über die drei Reste grösser ist als das Produkt seiner Verlustchancen, und verliert, wenn es kleiner ist (Key, Klosek und Abbott, 2002). Für Spiel B sind bei ε = 0 beide 9/160.",
+        "key_numbers": "Bei ε = 0.005 sind es 0.0527 gegen 0.0588: Spiel B verliert. Wählt eine faire Münze vor jeder Runde A oder B, sind es 0.1134 gegen 0.1018: Das gemischte Spiel gewinnt.",
+        "rate": "Auf Dauer gewinnt eine Folge je Runde, was ihre Runden von A verlieren und ihre Runden von B gewinnen. Die Runden von B hängen am Teil b, in dem B die schlechte Münze wirft: Liegt er unter b*, gewinnen sie.",
+        "rate_numbers": "Bei ε = 0.005 liegt b* bei 37.69 %, Spiel B allein mit 38.36 % darüber. Zweimal A, zweimal B drückt b auf 34.67 %: Die Runden von B gewinnen 0.0393 Jetons, die von A verlieren 0.01, und die Folge gewinnt 0.0147 Jetons je Runde, 1.39 in 100 Runden.",
+        "mixed": "Wählt vor jeder Runde eine faire Münze A oder B, gewinnt man mit dem Mittel der beiden Chancen. Bei ε = 0 steht man dann nur in 245/709 = 34.6 % der Runden auf einem Vielfachen von drei, und das Spiel gewinnt 18/709 = 0.0254 Jetons je Runde (Parrondo, Harmer und Abbott, 2000; Ethier und Lee, 2019).",
+        "mixed_numbers": "Bei ε = 0.005 gewinnt der Zufallswechsel 0.0157 Jetons je Runde, 1.29 in 100 Runden.",
+        "patterns": "Nicht jede Folge gewinnt: A B, A B, … verliert bei ε = 0.005 auf Dauer 0.0067 Jetons je Runde, und bei ε = 0 bleibt sie als einzige Mischung fair. A A A B B gewinnt 2.05 Jetons in 100 Runden, A B B bei ε = 0 je Runde 2416/35601 = 0.0679, und die beste aller Folgen ist A B A B B mit 0.0757 (Dinis, 2008). Zweimal A, zweimal B gewinnt auf Dauer bis ε = 0.0124, nach 100 Runden bis 0.0121; Harmer und Abbott lasen «etwa 0.012» ab.",
+        "ratchet": "Juan Parrondo hat die Spiele 1996 als Bild einer Brownschen Ratsche erfunden: Teilchen in einem sägezahnförmigen Potential, das an- und ausgeschaltet wird, wandern bergauf, obwohl jeder der beiden Zustände allein sie bergab treibt. Spiel B ist der Sägezahn, bei dem sich die Stände sammeln; Spiel A schaltet ihn aus, und die Stände zerfliessen nach beiden Seiten, bis B sie wieder einfängt."
+      },
+      "computed": {
+        "system": "Gerechnet wird mit den drei Wahrscheinlichkeiten der Reste, nicht mit einzelnen Spielern: Jede Runde ist eine Multiplikation mit der Matrix ihres Spiels, und der Stand, den alle Spieler im Mittel erwarten, ist die Summe der erwarteten Gewinne. Eine Folge aus L Spielen wiederholt sich, also auch das Produkt T ihrer Matrizen.",
+        "eigen": "Auf Dauer stehen die Reste am Anfang jedes Durchgangs dort, wo T sie nicht mehr verändert: beim Eigenvektor von T zum Eigenwert 1. Bei drei Zuständen ist jeder seiner Einträge ein Hauptminor von I − T. Die beiden anderen Eigenwerte sagen, wie schnell der Start vergessen ist.",
+        "eigen_numbers": "Bei ε = 0.005 bleibt vom Einfluss des Starts je Runde der Faktor 0.661 bei zweimal A, zweimal B: Nach 11 Runden ist es noch ein Hundertstel. Bei Spiel B allein ist der Faktor 0.872, und es dauert 34 Runden.",
+        "crowd": "Die Spieler würfeln mit einem eigenen Zufallsgenerator (Mulberry32), Spieler j ab dem Startwert plus j. In jeder Runde zieht jeder zwei Zahlen: Die erste wählt das Spiel, wo die Folge zufällig ist, die zweite wirft die Münze. Gezogen werden beide in jeder Folge, so treffen alle Folgen dieselben Würfe. «Neue Würfe» rückt den Startwert um die Zahl der Spieler weiter.",
+        "solved": "Alles andere rechnet die Seite genau, ohne Simulation: den erwarteten Stand Runde für Runde, die Reste auf Dauer, den Gewinn je Runde und, durch fortgesetztes Halbieren, das ε, bei dem eine Folge nicht mehr gewinnt. Die Spieler zeigen, wie weit einzelne Stände um diesen Mittelwert streuen. Der Browser rechnet dasselbe wie der Server.",
+        "left_out": "Weggelassen: Spiele, deren Münzen von den letzten Ergebnissen statt vom Stand abhängen (Parrondo, Harmer und Abbott, 2000); andere Teiler als drei und andere Münzen; ein Spieler, der das Spiel nach seinem Stand wählt, denn das wären nicht mehr zwei Spiele, sondern ein drittes; die stetige Ratsche selbst; Einsätze von mehr als einem Jeton, und dass jemand pleitegeht."
+      },
+      "sweet": {
+        "trick": "Spiel B ist nur darum schlecht, weil es sich selbst in die Falle spielt: Von einem Vielfachen von drei fällt es meist eine Stufe tiefer, und die gute Münze bringt es zurück vor die schlechte. Die Runden von A rütteln den Stand aus dieser Falle. Danach steht B seltener vor der schlechten Münze, und seine Würfe gewinnen mehr, als die von A verlieren.",
+        "numbers": "Bei ε = 0.005 wirft Spiel B allein 38.4 % seiner Würfe mit der schlechten Münze; ausgeglichen wären sie bei 37.7 %. Zweimal A, zweimal B bringt den Teil auf 34.7 %, der Zufallswechsel auf 34.5 %, A B B auf 30.7 % und A B A B B auf 28.8 %. Nur A B bleibt mit 38.0 % darüber und verliert."
+      },
+      "symbols": {
+        "pA": "Gewinnchance von Spiel A je Runde",
+        "pB": "Gewinnchance von Spiel B beim Stand X",
+        "p12": "Gewinnchance der schlechten und der guten Münze von Spiel B",
+        "X": "Stand an Jetons",
+        "unit": "Jetons",
+        "eps": "Nachteil jeder Münze",
+        "sn": "Wahrscheinlichkeiten der Reste 0, 1, 2 nach n Runden",
+        "Pg": "Matrix einer Runde von Spiel g",
+        "r": "Rest des Stands beim Teilen durch drei",
+        "gn": "erwarteter Gewinn der Runde n",
+        "pi": "Wahrscheinlichkeiten der Reste auf Dauer",
+        "mu": "Gewinn je Runde auf Dauer",
+        "sAB": "Anteil der Runden von A und von B",
+        "b": "Teil der Würfe von B mit der schlechten Münze",
+        "bstar": "Teil, bei dem die Würfe von B ausgeglichen sind",
+        "pmix": "Gewinnchance, wenn eine faire Münze das Spiel wählt",
+        "pimix": "Wahrscheinlichkeiten der Reste auf Dauer, wenn eine Münze das Spiel wählt",
+        "T": "Matrix eines ganzen Durchgangs der Folge",
+        "L": "Zahl der Spiele in der Folge",
+        "minor": "I − T ohne Zeile und Spalte i",
+        "lambda": "die beiden anderen Eigenwerte von T"
+      }
+    },
+    "checks": {
+      "cases": {
+        "parrondo": {
+          "alone": {
+            "title": "Spiel B allein: die schlechte Münze in 5/13 der Runden",
+            "setting": "Spiel B allein, ohne Nachteil (ε = 0), 100 Runden.",
+            "reads": "Die Wahrscheinlichkeit, auf einem Vielfachen von drei zu stehen, ist wegen der Regeln von Spiel B grösser als 1/3. Die stationäre Verteilung des Rests beim Teilen durch drei ist bei ε = 0: π0 = 5/13, π1 = 2/13, π2 = 6/13. Dass das Spiel fair ist, zeigt π0·p1 + (π1 + π2)·p2 = 1/2.",
+            "why": "Prüft die Reste auf Dauer, aus den Hauptminoren der Seite, gegen die Brüche der Quelle: 5/13 = 0.3846, nicht ein Drittel."
+          },
+          "switched": {
+            "title": "Zufällig gewechselt: 245/709",
+            "setting": "A oder B, vor jeder Runde von einer fairen Münze gewählt, ohne Nachteil, 100 Runden.",
+            "reads": "Kommt Münze A ins Spiel, ändert sich die stationäre Verteilung: Wechselt man A und B zufällig, ist π0′ = 245/709, π1′ = 180/709, π2′ = 284/709. Das Spiel ist nicht mehr fair, denn π0′ = 0.346 liegt näher bei 1/3 als π0 = 0.385; die gute Münze wird öfter gespielt als zuvor.",
+            "why": "Prüft die Reste auf Dauer beim gemischten Spiel gegen die Quelle: 245/709 = 0.3456."
+          },
+          "steady": {
+            "title": "Spiel B bei ε = 0.005: die schlechte Münze in 0.3836 der Runden",
+            "setting": "Spiel B allein, ε = 0.005, 100 Runden.",
+            "reads": "Harmer und Abbott zeigen durch Simulation, dass mit M = 3 und ε = 0.005 auch Spiel B fast sicher verliert. Die Übergangsmatrix der Markow-Kette ergibt, dass auf Dauer in 0.3836 der Runden Münze 2 geworfen wird, die schlechte, und in 0.6164 Münze 3.",
+            "why": "Prüft den Teil der schlechten Münze mit Nachteil gegen die vier Stellen der Quelle: die Seite gibt 0.383612."
+          },
+          "best": {
+            "title": "Die beste Folge, A B A B B: 0.0757 Jetons je Runde",
+            "setting": "A B A B B, immer wieder, ohne Nachteil, 100 Runden.",
+            "reads": "Dinis (2008) fand, dass die Folge A B A B B auf Dauer am meisten je Runde gewinnt, nämlich µ(ABABB) = 3613392/47747645 ≈ 0.0756769.",
+            "why": "Prüft den Gewinn je Runde auf Dauer, aus den Resten am Anfang jedes Durchgangs, gegen den genauen Bruch von Ethier und Lee."
+          },
+          "two_two": {
+            "title": "Zweimal A, zweimal B, 100 Runden: 1.37 in Abb. 3",
+            "setting": "A A B B, immer wieder, ε = 0.005, 100 Runden von null an.",
+            "reads": "Harmer und Abbott spielen zweimal A, zweimal B und so fort: Man beginnt zu gewinnen. Ihre Abb. 3 zeigt die Folgen [a, b] mit ε = 0.005 über 100 Spiele, gemittelt über 50 000 Durchläufe; die Linie [2,2] endet bei 1.37.",
+            "why": "Prüft den erwarteten Stand nach 100 Runden, genau gerechnet, gegen die abgelesene Simulation: 1.39 gegen 1.37. Erlaubt ist ein Zehntel: drei Standardfehler ihrer 50 000 Durchläufe und das Ablesen."
+          },
+          "critical": {
+            "title": "Bis ε = 0.012 gewinnt zweimal A, zweimal B",
+            "setting": "A A B B, ε = 0.012, 100 Runden: gerade noch im Plus.",
+            "reads": "Wird ε grösser, fällt der Gewinn, bis ein kritischer Wert erreicht ist, etwa 0.012 (der Einschub von Abb. 3), bei dem das Wechseln keinen Gewinn mehr erwarten lässt. Der Einschub zeigt den Stand nach dem 100. Spiel.",
+            "why": "Prüft das ε, bei dem der erwartete Stand nach 100 Runden null wird, durch Halbieren gesucht: 0.01206 gegen «etwa 0.012». Erlaubt sind 5 %, ein Zehntel des Abstands der Teilstriche."
+          }
+        }
+      },
+      "symbols": {
+        "parrondo_pi0": "Teil der Runden auf einem Vielfachen von drei, mit der schlechten Münze",
+        "parrondo_pi12": "Teil der Runden beim Rest 1 und beim Rest 2",
+        "parrondo_p12": "Gewinnchance der schlechten und der guten Münze",
+        "parrondo_pi0mix": "Teil der Runden auf einem Vielfachen von drei, wenn eine Münze das Spiel wählt",
+        "parrondo_pmix": "Gewinnchance beim Rest 0 und bei den anderen, wenn eine Münze das Spiel wählt",
+        "parrondo_M": "Teiler, nach dem Spiel B seine Münze wählt",
+        "parrondo_eps": "Nachteil jeder Münze",
+        "parrondo_mu": "Gewinn je Runde auf Dauer",
+        "parrondo_X100": "mittlerer Stand nach 100 Runden, von null an",
+        "parrondo_epsc": "Nachteil, bei dem die Folge nicht mehr gewinnt"
+      }
+    }
+  }
+}

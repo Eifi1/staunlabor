@@ -1,0 +1,203 @@
+{
+  "experiments": {
+    "escapement": {
+      "at": {
+        "movement": "Le mouvement d’une horloge de parquet, ouvert par devant : le pendule qui bat la seconde, long d’un peu moins d’un mètre ; au-dessus l’ancre et ses deux palettes sur la roue d’échappement de 30 dents, dont l’axe porte l’aiguille des secondes. À côté, un poids de 12 livres pend à sa corde.",
+        "push": "Lancé à la main, le pendule oscille. À chaque oscillation, l’ancre laisse avancer la roue d’une demi-dent, et la dent donne au pendule une petite poussée. Sans le poids, l’oscillation s’éteint ; avec lui, l’horloge marche huit jours.",
+        "question": "La poussée vient du poids et ne doit pourtant pas dérégler la cadence. À quel endroit de l’oscillation doit-elle venir ?"
+      },
+      "view_scene": "Le mouvement vu de face : pendule, ancre, roue d’échappement avec l’aiguille des secondes, et le poids",
+      "view_chart": "L’amplitude du pendule au fil du temps",
+      "view_phase": "L’oscillation comme un point sur un cercle, et trois poussées",
+      "view_places": "Ce que l’échappement change à la marche, selon l’endroit de la poussée",
+      "scene": {
+        "unhooked": "décroché",
+        "beats": "battements : {{n}}"
+      },
+      "chart": {
+        "axis_h": "heures",
+        "axis_min": "minutes",
+        "axis_swing": "amplitude (°)"
+      },
+      "trick": {
+        "before": "avant : plus tôt",
+        "middle": "milieu : seulement plus ample",
+        "after": "après : plus tard",
+        "round": "tourne dans le sens horaire",
+        "anchor": "ancre",
+        "axis_place": "endroit de la poussée (°, − avant le milieu)",
+        "axis_rate": "s par jour",
+        "caption": "À gauche, l’oscillation comme un point qui parcourt un cercle : en travers l’angle, vers le haut la vitesse. Une poussée ne fait que monter la vitesse. Au milieu, elle pointe droit vers l’extérieur : le cercle grandit, le point reste où il était. Avant le milieu, il atterrit plus loin ; après, plus en arrière. À droite, ce que l’échappement fait d’une journée selon l’endroit de la poussée, pour le poids et le Q ci-dessus : les points calculés pas à pas, en tirets la moyenne de Hoyng, en pointillé l’ancre."
+      },
+      "play": {
+        "title": "Lancer et laisser marcher",
+        "hint": "Le pendule part à la main à 5°. « Graham » le pousse une fois par battement à l’endroit choisi, l’« ancre » le pousse pendant toute l’oscillation. Décrochez le poids et regardez l’oscillation mourir. Le tempo fait passer une ou dix minutes en une seconde.",
+        "caption": "À gauche, le mouvement : le pendule pend derrière la roue, au pivot de l’ancre, dessiné à son angle réel, en tirets sa dernière amplitude ; la roue avance d’une demi-dent par battement, et l’aiguille sur son axe est celle des secondes. À droite, l’amplitude au fil du temps, en tirets la moyenne de Hoyng depuis le dernier changement, à l’horizontale l’amplitude établie.",
+        "kind": "Échappement",
+        "kind_deadbeat": "Graham",
+        "kind_anchor": "Ancre",
+        "hook": "Poids",
+        "hooked": "accroché",
+        "unhooked": "décroché",
+        "speeds": {
+          "1": "Temps réel",
+          "60": "1 min par seconde",
+          "600": "10 min par seconde"
+        },
+        "weight": "Poids à la corde",
+        "weight_hint": "Il descend de 1,52 m en huit jours. Un quart de son travail arrive au pendule ; le reste se perd dans les roues et l’échappement. Le repère : 12 livres, 5,44 kg.",
+        "place": "Endroit de la poussée",
+        "place_hint": "Où l’échappement de Graham pousse le pendule, mesuré dans son sens de marche : négatif avant le milieu, positif après. L’ancre pousse pendant toute l’oscillation ; ce réglage ne vaut pas pour elle.",
+        "q": "Q du pendule",
+        "q_hint": "Le peu que le pendule perd dans l’air et la suspension : Q/π oscillations avant que l’amplitude tombe à 1/e. Une bonne horloge domestique a environ 10 000. Les repères : l’exemple de Hoyng, 2000, et l’horloge Shortt dans son vide, 110 000.",
+        "status": {
+          "free": "Sans le poids : l’oscillation meurt, à 1/e en {{h}} h.",
+          "stops": "Trop faible : la poussée ne tiendrait que {{deg}}° et n’atteint plus l’endroit de la poussée. L’horloge s’arrête.",
+          "stops_anchor": "Trop faible : l’ancre ne tiendrait que {{deg}}°, sous les 1,72° où ses palettes changent. L’horloge s’arrête.",
+          "settling": "S’établit : maintenant {{now}}°, établie à {{steady}}°.",
+          "steady_gains": "Établie à {{deg}}° : l’horloge avance de {{s}} s par jour.",
+          "steady_loses": "Établie à {{deg}}° : l’horloge retarde de {{s}} s par jour."
+        },
+        "amplitude_tile": "Amplitude établie",
+        "gain_tile": "Marche par jour",
+        "gain_note": "face à un petit pendule libre ; + avance, − retard",
+        "circular_tile": "dont erreur circulaire",
+        "escapement_tile": "dont échappement",
+        "escapement_note": "Moyenne de Hoyng : {{s}} s",
+        "heavier_tile": "10 % de poids en plus",
+        "power_tile": "Puissance du poids",
+        "beat_tile": "Poussée par battement",
+        "decay_tile": "Sans poids, à 1/e",
+        "decay_note": "{{n}} oscillations",
+        "settle_tile": "Établie après"
+      },
+      "model": {
+        "intro": "Le pendule de cette page bat la seconde : une petite oscillation dure 2 s aller-retour, chaque battement une seconde. La lentille est un point de 15 livres au bout d’une tige sans masse. Le calcul suit l’équation du mouvement dont part Hoyng (2014) dans son étude des pendules d’horloge.",
+        "motion": "L’accélération angulaire : la pesanteur vers le milieu, le frottement contre le mouvement et le couple τ de l’échappement.",
+        "motion_numbers": "Pour 2 s, L = 0,994 m. La lentille pèse 6,80 kg ; son moment d’inertie est I = M·L² = 6,72 kg·m².",
+        "q_intro": "Le frottement se résume en un nombre, le facteur de qualité Q. Selon Wikipédia, c’est 2π fois l’énergie stockée divisée par la perte en une oscillation, et on le mesure en comptant les oscillations jusqu’à ce que l’amplitude tombe à 1/e, puis en multipliant par π.",
+        "q": "Le facteur de qualité : 2π fois l’énergie divisée par la perte par oscillation, ou π fois les oscillations jusqu’à 1/e.",
+        "q_numbers": "Une bonne horloge domestique a un Q d’environ 10 000 : sans le poids, son amplitude tombe à 1/e en 3183 oscillations, 1 h 46 min. À Q = 1000, le calcul de cette page compte les oscillations et trouve π · 318,2 = 999,6.",
+        "power_intro": "Le travail vient du poids. Une horloge de parquet à huit jours, selon l’Antiquarian Horological Society, marche typiquement avec 12 livres qui descendent d’environ 5 pieds en huit jours : environ 1/8500 W.",
+        "power": "La puissance du poids qui descend, et le travail qui arrive au pendule à chaque battement : la part η de ce que le poids descend en l’un des N_b battements.",
+        "power_numbers": "Cela fait 117,7 µW. Les roues laissent descendre le poids d’autant à chaque battement, 2,2 µm, et il cède 118 µJ. Un quart arrive au pendule, 29,4 µJ ; le reste part dans le frottement des roues et les chutes de l’échappement (supposé ; selon Headrick, les échappements courants à eux seuls transmettent moins de la moitié). Les 3° de Wikipédia à Q 10 000 avec une lentille de 15 livres demanderaient 24 %.",
+        "balance_intro": "L’horloge garde la cadence si chaque battement rend ce que le pendule y perd. Pour une petite amplitude, c’est l’amplitude établie de Hoyng, λ = (e/2πε)^½, ici dans les grandeurs de la page.",
+        "balance": "Deux poussées par oscillation remplacent la perte 2πE/Q ; avec l’énergie d’une petite oscillation, l’amplitude établie s’ensuit.",
+        "balance_numbers": "Avec 12 livres et Q = 10 000, cela fait 3,05°, et le pendule porte 93,6 mJ : chaque poussée en remplace 3,1 dix-millièmes. Lancé à la main à 5°, il est établi à un centième près après 3,9 h. Plus de poids donne plus d’amplitude, selon la racine : deux fois plus lourd, 1,41 fois plus ample.",
+        "circular_intro": "La cadence n’est pourtant pas tout à fait la même : une amplitude plus grande dure un peu plus, c’est l’erreur circulaire. Wikipédia en donne la série.",
+        "circular": "La période pour une amplitude λ, en multiple de la période T₀ d’une petite oscillation.",
+        "circular_numbers": "Aux 3° d’une horloge de parquet selon Wikipédia, elle perd ainsi 14,80 s par jour, « environ 15 ». Le pendule de cette page perd 15,26 s à 3,05°, et 10 % de poids en plus coûtent encore 1,53 s. Voilà pourquoi les pendules oscillent peu : à 0,4 rad, 23°, ce serait un pour cent entier, 14 minutes par jour.",
+        "airy_intro": "Ce que la poussée elle-même change à la cadence, Airy l’a montré en 1826 : une poussée au point le plus bas laisse la période intacte ; avant, elle la raccourcit, après, elle l’allonge. Hoyng l’écrit pour une poussée à l’endroit a.",
+        "airy": "De combien les poussées allongent l’oscillation : la moitié du frottement, ε, fois la tangente de la phase ψ₁ où vient la poussée.",
+        "airy_numbers": "Au milieu ψ₁ = 0, et la poussée ne change rien : l’horloge perd exactement son erreur circulaire, et le calcul pas à pas trouve pour l’échappement moins d’un millième de seconde par jour. Un degré avant le milieu, elle avance de 1,50 s par jour, chaque battement arrive 17 µs plus tôt ; un degré après, elle retarde de 1,50 s. À Q = 2000, le frottement est cinq fois plus grand et l’amplitude n’est que de 1,36° : un degré avant le milieu y fait 23,4 s par jour.",
+        "anchor_intro": "L’ancre pousse le pendule pendant toute l’oscillation. Hoyng la traite comme un couple de taille fixe qui s’inverse là où le pendule passe ϕ₀ = 0,03 rad en s’éloignant : ensuite le pendule repousse la roue jusqu’à ce qu’il revienne, puis la dent le pousse à travers le milieu. Selon Airy, la première partie n’entretient rien et ne fait que raccourcir l’oscillation.",
+        "anchor": "D’autant l’ancre raccourcit l’oscillation : la moitié du frottement fois une racine qui croît avec l’amplitude. Son couple donne par battement le même travail que la poussée de Graham.",
+        "anchor_numbers": "Avec le poids et le Q de cette page, l’ancre fait avancer de 6,32 s par jour, et l’horloge retarde de 8,94 s en tout. Avec 2 kg, elle oscille de 1,85°, et 10 % de poids en plus ne changent la marche de l’ancre que de 0,01 s par jour, celle de Graham de 0,56 s : l’ancre compense presque l’erreur circulaire, comme l’écrit Wikipédia d’après Rawlings. À Q = 2000, elle n’atteint plus ses 1,72° et s’arrête."
+      },
+      "computed": {
+        "system": "Tout le modèle est un système du premier ordre : l’angle et la vitesse angulaire. Entre les deux intervient l’échappement : la poussée de Graham fait sauter la vitesse, le couple de l’ancre s’inverse.",
+        "equations": "L’équation du mouvement en deux équations du premier ordre ; là où le pendule passe l’endroit de la poussée, la vitesse angulaire saute de sorte que l’énergie croît de E_b.",
+        "events": "Résolu par la méthode classique de Runge-Kutta toutes les 5 ms, 400 pas par oscillation. Là où le pendule passe dans un pas l’endroit de la poussée ou de l’inversion, le calcul trouve l’instant en coupant le pas en deux 40 fois et agit exactement là ; il trouve de même les points de retour. Un battement mène ainsi de la vitesse après une poussée à celle après la suivante : B(ω).",
+        "secant": "L’horloge est établie quand un battement rend la vitesse avec laquelle il a commencé. La méthode de la sécante cherche ce point fixe, en partant de l’amplitude moyennée de Hoyng.",
+        "solved": "La durée du battement donne la marche, 86 400·(T₀/T − 1) s par jour ; l’erreur circulaire à partir de la période exacte à cette amplitude (par la moyenne arithmético-géométrique), l’échappement comme reste. La courbe de l’établissement est celle, moyennée, de Hoyng : λ² approche sa valeur établie en e^(−ω₀t/Q). Le navigateur calcule les mêmes lignes que le serveur.",
+        "left_out": "Laissé de côté : la taille de la lentille et la masse de la tige ; une résistance de l’air croissant avec le carré de la vitesse, et le ressort de suspension ; la vraie forme des palettes (une vraie ancre, avec ses faces bombées, tient l’amplitude presque fixe quand le poids change ; ici elle croît avec la racine du poids) ; le frottement des faces de repos et la chute des dents ; l’inertie de la roue ; la température et la pression de l’air."
+      },
+      "sweet": {
+        "trick": "Une poussée ne change que la vitesse du pendule, pas sa position. Au point le plus bas, la vitesse est déjà la plus grande : la poussée y rend seulement l’oscillation plus ample, et le pendule parcourt l’arc plus ample plus vite, dans le même temps. Avant le milieu, elle l’y amène plus tôt ; après, il revient plus tard. Voilà pourquoi l’échappement de Graham pousse au milieu : la force du poids ne change alors que l’amplitude. Et le pendule oscille peu, pour qu’une autre amplitude ne change guère la cadence.",
+        "numbers": "Avec le poids et le Q de cette page : au milieu rien, un degré plus tôt 1,50 s d’avance par jour, un degré plus tard 1,50 s de retard, l’ancre 6,32 s d’avance. Il reste l’erreur circulaire : 10 % de poids en plus élargissent l’oscillation et coûtent 1,53 s par jour."
+      },
+      "symbols": {
+        "theta": "angle du pendule",
+        "omega0": "pulsation des petites oscillations",
+        "Q": "facteur de qualité du pendule",
+        "tau": "couple de l’échappement",
+        "I": "moment d’inertie, M·L²",
+        "g": "accélération de la pesanteur",
+        "L": "longueur du pendule",
+        "E": "énergie du pendule",
+        "dE": "perte en une oscillation",
+        "N": "oscillations jusqu’à ce que l’amplitude tombe à 1/e",
+        "P": "puissance du poids",
+        "m": "masse du poids",
+        "h": "sa descente en huit jours",
+        "t": "durée de marche, huit jours",
+        "Eb": "travail par battement au pendule",
+        "eta": "part qui arrive au pendule",
+        "Nb": "battements en huit jours",
+        "lambda": "amplitude",
+        "M": "masse de la lentille",
+        "T": "période",
+        "T0": "période d’une petite oscillation",
+        "dT": "changement de la période dû à l’échappement",
+        "eps": "moitié du frottement, 1/(2Q)",
+        "psi1": "phase où vient la poussée",
+        "a": "endroit de la poussée, dans le sens de marche",
+        "phi0": "angle où le couple de l’ancre s’inverse",
+        "omega": "vitesse angulaire",
+        "omegak": "vitesse après la poussée, k-ième estimation",
+        "B": "un battement : de la vitesse après une poussée à celle après la suivante",
+        "F": "ce qu’un battement change à la vitesse"
+      }
+    },
+    "checks": {
+      "cases": {
+        "escapement": {
+          "power": {
+            "title": "Puissance du poids : 117,7 µW",
+            "setting": "L’horloge de la page : 12 livres qui descendent de 5 pieds en huit jours.",
+            "reads": "Antiquarian Horological Society : une horloge de parquet à huit jours du XVIIe siècle marche typiquement avec un poids de 12 livres (5,44 kg) qui descend d’environ 5 pieds en huit jours ; une telle horloge utilise environ 1/8500 de watt.",
+            "why": "Vérifie la puissance que la page attribue au poids avec le chiffre de la source : 5,443 kg · 9,807 m/s² · 1,524 m / 691 200 s = 117,7 µW, contre 1/8500 W = 117,6 µW. La source dit « environ »."
+          },
+          "decay": {
+            "title": "Sans poids, Q = 1000 : π · 318,2 oscillations = 999,6",
+            "setting": "Un pendule de Q = 1000, le poids décroché, lancé à la main à 5°.",
+            "reads": "Wikipédia : on mesure le Q d’un pendule en comptant les oscillations jusqu’à ce que l’amplitude tombe à 1/e = 36,8 %, puis en multipliant par π. Hoyng : ϕ̈ + 2εϕ̇ + sin ϕ = m(ϕ), le temps mis à l’échelle pour qu’une petite oscillation dure 2π.",
+            "why": "Vérifie le frottement de la page : elle compte les points de retour du pendule calculé pas à pas jusqu’à ce que l’amplitude passe sous 5°/e, 318,2 oscillations, fois π 999,6. Une amplitude de 5° n’est pas tout à fait petite, d’où 4·10⁻⁴."
+          },
+          "circular": {
+            "title": "Erreur circulaire à 3° : −14,80 s par jour",
+            "setting": "Une horloge dont le pendule, une fois établi, oscille de 3° : 5,28 kg, Q = 10 000.",
+            "reads": "Wikipédia : T = 2π√(L/g)·(1 + θ₀²/16 + 11θ₀⁴/3072 + …). Pour une horloge de parquet typique dont le pendule balaie 6°, une amplitude de 3°, l’écart avec la période des petites oscillations est d’environ 15 secondes par jour.",
+            "why": "Vérifie l’erreur circulaire de la page, tirée de la période exacte, avec la série de la source : 3° = 0,05236 rad, T/T₀ = 1 + 1,7135·10⁻⁴ + … ; l’horloge perd 86 400·(1 − T₀/T) = 14,80 s par jour."
+          },
+          "airy": {
+            "title": "Poussée au milieu : l’erreur circulaire seule, −15,26 s par jour",
+            "setting": "L’horloge de la page : 12 livres, Graham, la poussée au milieu, Q = 10 000.",
+            "reads": "Airy : si l’impulsion est donnée quand le pendule est à son point le plus bas, c vaut 0 et la durée de vibration n’est pas affectée ; une force avant le point le plus bas raccourcit la durée, après elle l’allonge. Wikipédia : une impulsion symétrique autour du point le plus bas rend la période indépendante de la force motrice. Hoyng : à l’état établi, λ = (e/2πε)^½.",
+            "why": "Vérifie que l’échappement n’ajoute rien au milieu : la marche que la page calcule pas à pas contre l’erreur circulaire seule à l’amplitude de Hoyng de 3,045°, selon la série de Wikipédia 15,26 s par jour. L’amplitude moyennée est plus petite de 7·10⁻⁵ que celle calculée pas à pas, d’où 1,6·10⁻⁴."
+          },
+          "before": {
+            "title": "Un degré avant le milieu, Q = 2000 : +20,3 s par jour",
+            "setting": "12 livres, Graham, la poussée 1° avant le milieu, Q = 2000.",
+            "reads": "Hoyng, annexe C : un échappement qui donne une seule impulsion par période à un angle fixe ϕ₁ ; à l’état établi λ = (e/2πε)^½ et la marche ψ̇ − 1 = −e/(32πε) − ε·tan ψ₁. Le dernier terme est l’erreur d’échappement : elle accélère l’horloge pour une impulsion avant le passage à zéro et la ralentit pour une après. Airy et Wikipédia : une poussée avant le point le plus bas raccourcit la période.",
+            "why": "Vérifie la marche que la page calcule pas à pas avec la moyenne de Hoyng : λ = 1,362°, sin ψ₁ = −1°/1,362°, ε = 1/4000 ; −3,05 s + 23,4 s = +20,3 s par jour. La moyenne sur une oscillation laisse de côté des termes d’ordre ε², ici 1,3·10⁻⁴."
+          },
+          "anchor": {
+            "title": "L’ancre au point de fonctionnement de Hoyng : +9,79 s par jour",
+            "setting": "L’ancre avec 14,72 kg et Q = 2000, de sorte que ε = 2,5·10⁻⁴ et μ = 2·10⁻⁵ comme chez Hoyng.",
+            "reads": "Hoyng : un couple constant μ qui passe à −μ après une demi-période, à un angle fixe ϕ₀ ; à l’état établi λ = ϕ₀·(2μ/(πεϕ₀))^½ et ψ̇ − 1 = −μϕ₀/(8πε) + ε·(2μ/(πεϕ₀) − 1)^½, pour cet échappement modèle et d’autres semblables comme l’échappement à recul. Avec ε = 2,5·10⁻⁴, ϕ₀ = 0,03 et μ = 2·10⁻⁵, le pendule avance d’environ 1,1·10⁻⁴, environ 10 s par jour. Airy : dans l’échappement à recul, la part de la force qui freine la montée et accélère la descente diminue toujours la durée.",
+            "why": "Vérifie l’ancre de la page avec la formule de Hoyng sur son propre exemple : −8,25 s + 18,04 s = +9,79 s par jour, 1,13·10⁻⁴. Le poids est choisi pour que le couple de l’ancre soit le μ = 2·10⁻⁵ de M·g·L de Hoyng."
+          }
+        }
+      },
+      "symbols": {
+        "escapement_P": "puissance du poids",
+        "escapement_m": "masse du poids",
+        "escapement_h": "sa descente pendant la durée de marche",
+        "escapement_t": "durée de marche, huit jours",
+        "escapement_Q": "facteur de qualité du pendule",
+        "escapement_N": "oscillations jusqu’à ce que l’amplitude tombe à 1/e",
+        "escapement_D": "marche de l’horloge par jour (+ avance, − retard)",
+        "escapement_T": "période, T₀ pour une petite amplitude",
+        "escapement_lambda": "amplitude",
+        "escapement_e": "travail des poussées par période, en unités de M·g·L",
+        "escapement_eps": "coefficient de frottement, 1/(2Q)",
+        "escapement_rate": "marche du pendule, 1 pour une petite oscillation libre",
+        "escapement_psi1": "phase de la poussée",
+        "escapement_phi1": "angle de la poussée",
+        "escapement_mu": "couple de l’ancre, en unités de M·g·L",
+        "escapement_phi0": "angle où le couple s’inverse"
+      }
+    }
+  }
+}

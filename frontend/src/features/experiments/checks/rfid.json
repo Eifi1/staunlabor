@@ -1,0 +1,181 @@
+[
+ {
+  "key": "field",
+  "unit": "nT",
+  "expected": 44.9,
+  "measured": 44.5325311067,
+  "deviation": 0.00818416243337,
+  "tolerance": 0.01,
+  "derived": false,
+  "setting": {
+   "distance_cm": 38.0,
+   "tilt_deg": 0.0,
+   "loop_cm": 10.0,
+   "amp_turns": 0.43,
+   "circuit": "tuned",
+   "tuned_mhz": 15.0
+  },
+  "sources": [
+   {
+    "cite": "Y. Lee, “Antenna Circuit Design for RFID Applications”, Microchip application note AN710 (2003), examples 1 and 2",
+    "url": "https://ww1.microchip.com/downloads/en/AppNotes/00710c.pdf",
+    "quote": "Assuming that the reader should provide a read range of 15 inches (38.1 cm) for the tag given in the previous example, the current and number of turns of a reader antenna coil is calculated from Equation 3: … (NI)rms = 2 (0.0449 × 10⁻⁶) (0.1² + (0.38)²)^(3/2) / ((4π × 10⁻⁷) (0.1²)) = 0.43 (ampere - turns)"
+   },
+   {
+    "cite": "Y. Lee, “Antenna Circuit Design for RFID Applications”, Microchip application note AN710 (2003), equation 3",
+    "url": "https://ww1.microchip.com/downloads/en/AppNotes/00710c.pdf",
+    "quote": "The magnetic field produced by a circular loop antenna is given by: Bz = µo I N a² / (2 (a² + r²)^(3/2)) = (µo I N a² / 2) (1/r³) for r² >> a² … I = current, a = radius of loop, r = distance from the center of loop … The above equation indicates that the magnetic field strength decays with 1/r³."
+   }
+  ]
+ },
+ {
+  "key": "best_loop",
+  "unit": "cm",
+  "expected": 11.313708499,
+  "measured": 11.3137084628,
+  "deviation": 3.19929968348e-09,
+  "tolerance": 1e-06,
+  "derived": false,
+  "setting": {
+   "distance_cm": 8.0,
+   "tilt_deg": 0.0,
+   "loop_cm": 11.3,
+   "amp_turns": 0.4,
+   "circuit": "tuned",
+   "tuned_mhz": 15.0
+  },
+  "sources": [
+   {
+    "cite": "Y. Lee, “Antenna Circuit Design for RFID Applications”, Microchip application note AN710 (2003), equation 12",
+    "url": "https://ww1.microchip.com/downloads/en/AppNotes/00710c.pdf",
+    "quote": "The optimum coil diameter is found as: a = √2 r where: a = radius of coil, r = read range. The result indicates that the optimum loop radius, a, is 1.414 times the demanded read range r."
+   }
+  ]
+ },
+ {
+  "key": "induced",
+  "unit": "V",
+  "expected": 8.2853433096,
+  "measured": 8.2853433096,
+  "deviation": 0.0,
+  "tolerance": 1e-09,
+  "derived": false,
+  "setting": {
+   "distance_cm": 0.0,
+   "tilt_deg": 0.0,
+   "loop_cm": 5.0,
+   "amp_turns": 0.4,
+   "circuit": "tuned",
+   "tuned_mhz": 15.0
+  },
+  "sources": [
+   {
+    "cite": "Y. Lee, “Antenna Circuit Design for RFID Applications”, Microchip application note AN710 (2003), equations 4 and 8",
+    "url": "https://ww1.microchip.com/downloads/en/AppNotes/00710c.pdf",
+    "quote": "V = – N dΨ/dt where: N = number of turns in the antenna coil, Ψ = magnetic flux through each turn … a generalized expression for induced voltage Vo in a tuned loop coil is given by: V0 = 2πfNSQBo cos α where: f = frequency of the arrival signal, N = number of turns of coil in the loop, S = area of the loop in square meters (m²), Q = quality factor of circuit, Bo = strength of the arrival signal, α = angle of arrival of the signal"
+   },
+   {
+    "cite": "Y. Lee, “Antenna Circuit Design for RFID Applications”, Microchip application note AN710 (2003), equation 3",
+    "url": "https://ww1.microchip.com/downloads/en/AppNotes/00710c.pdf",
+    "quote": "The magnetic field produced by a circular loop antenna is given by: Bz = µo I N a² / (2 (a² + r²)^(3/2)) = (µo I N a² / 2) (1/r³) for r² >> a² … I = current, a = radius of loop, r = distance from the center of loop … The above equation indicates that the magnetic field strength decays with 1/r³."
+   }
+  ]
+ },
+ {
+  "key": "capacitor",
+  "unit": "pF",
+  "expected": 32.1654551246,
+  "measured": 32.1654551246,
+  "deviation": 0.0,
+  "tolerance": 1e-09,
+  "derived": false,
+  "setting": {
+   "distance_cm": 15.0,
+   "tilt_deg": 0.0,
+   "loop_cm": 5.0,
+   "amp_turns": 0.4,
+   "circuit": "tuned",
+   "tuned_mhz": 15.0
+  },
+  "sources": [
+   {
+    "cite": "Infineon, “Card Coil Design Guide”, application note, revision 4.0 (2026), section 2.2.3",
+    "url": "https://www.infineon.com/assets/row/public/documents/30/42/infineon-sle66rxxx-appnote-ccdg-applicationnotes-en.pdf",
+    "quote": "The entire capacitance together with the inductance of the coil influence the resonance frequency of the card and its performance: fres = 1 / (2π √(Lcoil × Cres))"
+   },
+   {
+    "cite": "Infineon, “Card Coil Design Guide”, application note, revision 4.0 (2026), section 1.1",
+    "url": "https://www.infineon.com/assets/row/public/documents/30/42/infineon-sle66rxxx-appnote-ccdg-applicationnotes-en.pdf",
+    "quote": "The resonance frequency of a complete card should be in the range of 15 MHz operating at the lower limit of the field strength."
+   }
+  ]
+ },
+ {
+  "key": "limits",
+  "unit": "A/m",
+  "expected": 1.5,
+  "measured": 1.5,
+  "deviation": 2.96059473233e-16,
+  "tolerance": 1e-09,
+  "derived": true,
+  "setting": {
+   "distance_cm": 6.935448324032243,
+   "tilt_deg": 0.0,
+   "loop_cm": 5.0,
+   "amp_turns": 0.75,
+   "circuit": "tuned",
+   "tuned_mhz": 15.0
+  },
+  "sources": [
+   {
+    "cite": "Rohde & Schwarz, “Measurements on RFID Components according to 14443”, application note 1MA113, p. 4",
+    "url": "https://scdn.rohde-schwarz.com/ur/pws/dl_downloads/dl_application/application_notes/1ma113/1MA113_3e_meas_on_RFID_components.pdf",
+    "quote": "The PCD generates a magnetic field with a minimum field strength of Hmin 1.5 A/m and a maximum field strength of Hmax 7.5 A/m."
+   },
+   {
+    "cite": "Y. Lee, “Antenna Circuit Design for RFID Applications”, Microchip application note AN710 (2003), equation 3",
+    "url": "https://ww1.microchip.com/downloads/en/AppNotes/00710c.pdf",
+    "quote": "The magnetic field produced by a circular loop antenna is given by: Bz = µo I N a² / (2 (a² + r²)^(3/2)) = (µo I N a² / 2) (1/r³) for r² >> a² … I = current, a = radius of loop, r = distance from the center of loop … The above equation indicates that the magnetic field strength decays with 1/r³."
+   }
+  ]
+ },
+ {
+  "key": "answer",
+  "unit": "ppm",
+  "expected": 1793.32324169,
+  "measured": 1793.32324169,
+  "deviation": 3.80367025013e-15,
+  "tolerance": 1e-09,
+  "derived": true,
+  "setting": {
+   "distance_cm": 4.0,
+   "tilt_deg": 0.0,
+   "loop_cm": 5.0,
+   "amp_turns": 0.4,
+   "circuit": "tuned",
+   "tuned_mhz": 15.0
+  },
+  "sources": [
+   {
+    "cite": "Atmel, “Understanding the Requirements of ISO/IEC 14443 for Type B Proximity Contactless Identification Cards”, application note 2056B (2005), p. 7",
+    "url": "https://ww1.microchip.com/downloads/en/devicedoc/doc2056.pdf",
+    "quote": "Switching a resistor into the circuit increases the current through the card antenna. … In both cases, the load on the reader antenna changes, producing a weak signal to be detected by the PCD demodulator."
+   },
+   {
+    "cite": "Y. Lee, “Antenna Circuit Design for RFID Applications”, Microchip application note AN710 (2003), equations 4 and 8",
+    "url": "https://ww1.microchip.com/downloads/en/AppNotes/00710c.pdf",
+    "quote": "V = – N dΨ/dt where: N = number of turns in the antenna coil, Ψ = magnetic flux through each turn … a generalized expression for induced voltage Vo in a tuned loop coil is given by: V0 = 2πfNSQBo cos α where: f = frequency of the arrival signal, N = number of turns of coil in the loop, S = area of the loop in square meters (m²), Q = quality factor of circuit, Bo = strength of the arrival signal, α = angle of arrival of the signal"
+   },
+   {
+    "cite": "Y. Lee, “Antenna Circuit Design for RFID Applications”, Microchip application note AN710 (2003), equation 3",
+    "url": "https://ww1.microchip.com/downloads/en/AppNotes/00710c.pdf",
+    "quote": "The magnetic field produced by a circular loop antenna is given by: Bz = µo I N a² / (2 (a² + r²)^(3/2)) = (µo I N a² / 2) (1/r³) for r² >> a² … I = current, a = radius of loop, r = distance from the center of loop … The above equation indicates that the magnetic field strength decays with 1/r³."
+   },
+   {
+    "cite": "Wikipedia, “Inductance”, §Self-inductance of thin wire shapes, circular loop",
+    "url": "https://en.wikipedia.org/wiki/Inductance",
+    "quote": "L = μ0 r [ln(8r/a) − 2 + ¼Y + O(a²/r²)] … r: loop radius, a: wire radius"
+   }
+  ]
+ }
+]

@@ -21,7 +21,7 @@ change with height, not from tearing threads, so they are quoted and no case is
 held to them.
 
 There is no time loop: the page draws the browser port (``simulate/tree.ts``),
-held to this engine by ``engine-cases.json``; what is measured here is the
+held to this engine by ``simulate/cases``; what is measured here is the
 engine's :func:`figures`, the numbers the page shows. The expected values are the
 sources' numbers and formulas worked by hand.
 """

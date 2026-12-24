@@ -1,0 +1,184 @@
+{
+  "experiments": {
+    "touch": {
+      "at": {
+        "grid": "A telefon üvege alatt két rétegben finom, átlátszó vezetékek futnak, amelyek keresztezik egymást, de nem érnek össze. Itt 12 oszlop és 9 sor van, egymástól 5 mm-re. Minden kereszteződésben egy kis elektromos tér áll fenn.",
+        "finger": "Az ujj vezeti az áramot. Ha elég közel ér, ennek a térnek egy részét a testen át a földbe vezeti. A telefon azt méri, mennyi hiányzik az egyes kereszteződésekben.",
+        "do": "Húzza az ujjat az üvegen, a vezetékek közé is. Aztán húzzon rá kesztyűt, tegyen mellé egy vízcseppet vagy egy második ujjat. A rács egyszerűsített: a mért értékek egy modelléi, nem egy bizonyos telefonéi."
+      },
+      "view_panel": "Az üveg felülről: a kereszteződő vezetékek, a mért értékek, az ujjak és a kiszámított helyek",
+      "view_profile": "A mért értékek az üvegen keresztben, az ujj valódi és kiszámított helyével",
+      "view_trick": "Egy kereszteződés oldalról: ujj nélkül, ujjal és kesztyűs ujjal",
+      "scene": {
+        "finger": "{{n}}. ujj",
+        "drop": "Csepp"
+      },
+      "chart": {
+        "caption": "Az 1. ujjhoz legközelebbi sor mért értékei, a „Csak sorok és oszlopok” esetén az összes oszlopé. Szaggatottan az ujj közepe, folytonos vonallal a kiszámított hely."
+      },
+      "trick": {
+        "free": "szabadon",
+        "bare": "ujj",
+        "gloved": "kesztyűben",
+        "column": "oszlop",
+        "row": "sor",
+        "caption": "Egy kereszteződés oldalról, alul a vezetékek, fölöttük az üveg. 13 erővonalból három végződik a csupasz ujjban, és egy az 1 mm-es kesztyűt viselő ujjban. Ezek a modell arányai, kerekítve: 23 % és 10 %. A vonalak alakja csak jelzésszerű."
+      },
+      "play": {
+        "title": "Hol van az ujj?",
+        "hint": "Húzza az ujjat vagy a cseppet, vagy koppintson az üvegre. Billentyűzettel jelölje ki, és a nyilakkal mozgassa.",
+        "glove_on": "Kesztyű",
+        "drop_on": "Csepp",
+        "again": "Új mérés",
+        "read": "Mit mérünk",
+        "reads": {
+          "crossings": "Minden kereszteződést",
+          "lines": "Csak sorok és oszlopok"
+        },
+        "fingers": "Ujjak",
+        "glove": "A kesztyű vastagsága",
+        "glove_hint": "A 0 csupasz ujjat jelent. A kesztyűt műanyagként számoljuk.",
+        "threshold": "Küszöb",
+        "threshold_hint": "Annak arányában, amit egy csupasz ujj ad egy kereszteződésen. Alacsonyabbra állítva az üveg a vastagabb kesztyűt is megérzi, de könnyebben nézi ujjnak a zajt.",
+        "noise": "Zaj",
+        "noise_hint": "Minden egyes mérés véletlen hibája. Egy érintetlen kereszteződésnek itt 1000 fF (femtofarad) a kapacitása.",
+        "pitch": "A vezetékek távolsága",
+        "pitch_hint": "Az ujjbegy körülbelül 8 mm-en fekszik fel. Ha a vezetékek távolabb vannak egymástól, a hely pontatlanabb lesz.",
+        "cover": "Az üveg vastagsága",
+        "cover_hint": "Minél vastagabb az üveg, annál távolabb van az ujj a vezetékektől.",
+        "caption": "Az üveg felülről. Minél nagyobb egy teli pont, annál több tér hiányzik abban a kereszteződésben; az üres karika azt jelenti, hogy a kapacitás nőtt. A „Csak sorok és oszlopok” esetén helyettük oszlopok állnak a peremen. Szaggatottan az ujjak, kereszttel a kiszámított helyek.",
+        "share": "Egy ujj jele",
+        "share_note": "a csupasz ujjhoz mérve, zaj nélkül",
+        "most": "Legnagyobb mért érték",
+        "readings": "Mérések egy képhez",
+        "scan": "Egy kép ideje",
+        "scan_note": "a Microchip 2010-es példaidejeivel",
+        "status": {
+          "one": "Megvan: a kiszámított hely {{mm}} mm-re van az ujj közepétől.",
+          "two": "Mindkét ujj megvan. A két hely közül a pontatlanabb {{mm}} mm-re van a saját ujja közepétől.",
+          "half": "A két ujj közül csak az egyik van meg.",
+          "under": "Nem érzi: az ujj csak {{share}} %-át adja annak, amit egy csupasz ujj. A küszöb {{threshold}} %.",
+          "hidden": "Egyetlen kiszámított hely sincs 4 mm-en belül egy ujjhoz: a zaj, az egymástól túl távoli vezetékek vagy egy túl közeli szomszéd eltolhatja vagy elrejtheti.",
+          "extra": "Kiszámított helyek ujj nélkül: {{n}}.",
+          "ghosts": "Kiszámított helyek ujj nélkül: {{n}}. A sorok és oszlopok önmagukban nem árulják el, melyek tartoznak össze.",
+          "drop": "A csepp növeli maga alatt a kapacitást, nem csökkenti.",
+          "drop_lines": "A csepp ugyanabban az irányban terheli a vezetékeket, mint egy ujj."
+        }
+      },
+      "model": {
+        "intro": "Minden kereszteződésben az oszlop és a sor egy parányi kondenzátort alkot. Ha a telefon feszültséglökést küld az oszlopba, ezen át egy kevés töltés érkezik a sorba. Ezt a töltést mérjük, nem a nyomást.",
+        "left": "Ami egy kereszteződésből megmarad, a gyártó Microchip tervezési útmutatója szerint: az ujjon át a földbe vezető út töltést visz el, ugyanakkor az ujj kissé össze is köti az oszlopot és a sort.",
+        "ways": "A földbe vezető út három sorba kapcsolt kondenzátoron halad át: ujjbegy, test és telefon. A testre és a telefonra egyaránt 100 pF-ot feltételezünk, az útmutató példáját. A hidat itt vezettük le, olyan vezetőre, amely félig az oszlopok, félig a sorok fölött fekszik.",
+        "numbers": "Pontosan egy kereszteződésen így 1000 fF-ból 230 hiányzik. Egy kis akkumulátoros készüléknek az útmutató szerint 100 pF-nál jóval kevesebb is lehet a földhöz képest. Az ujj ekkor kevesebbet vesz el: 5 pF-nál csak 115 fF-ot, és 1 mm-es kesztyűvel ennek 57 %-a maradna 39 % helyett. A vízcseppnek nincs útja a földhöz. Csak a híd marad neki, és a kapacitás nő: egy 4 mm-es csepp alatt legfeljebb 82 fF-dal. Ha viszont a víz az áramkör más részeit is eléri, az útmutató szerint mégis érintésnek számíthat.",
+        "contact": "Az ujjbegy mint 8 mm átmérőjű korong. Az üveg és a kesztyű két rétegként fekszik közte és a vezetékek között.",
+        "contact_numbers": "1 mm üvegen át ez 1,78 pF, 1 mm-es kesztyűvel ennek a harmada. Egy rács kereszteződéseire az útmutató szerint ez a képlet nem alkalmazható, és egyszerű képlet nincs is. Itt csak azt jelképezi, hogyan csökken a hatás a vastagsággal.",
+        "spread": "Hogy az ujj hogyan oszlik el a vezetékek között, azt feltételezzük: egy haranggörbe, olyan széles, hogy egy 5 mm-re lévő vezeték még egytizedet kap. Ez az arány a Microchip egyik számpéldájában szerepel.",
+        "place": "A hely a legerősebb érték körüli kilenc mért érték súlypontja, mindkét irányban ugyanúgy számolva. Csak akkor számítanak érintésnek, ha az összegük eléri a küszöböt.",
+        "place_numbers": "Zaj nélkül a súlypont ebben a modellben mindkét irányban kevesebb mint 0,12 mm-rel véti el az ujjat. A legközelebbi vezeték önmagában legfeljebb 2,5 mm-t tévedne, egy egyszerűbb, három mért értékből számoló képlet, amelyet a Microchip ír le, itt legfeljebb 0,4 mm-t. Ez csak azért működik, mert az ujjbegy szélesebb a vezetékek távolságánál: 10 mm-es távolságnál a súlypont is legfeljebb 2,7 mm-t téved, és két vezeték között félúton még a csupasz ujj is az 50 %-os küszöb alatt marad.",
+        "lines": "Egyszerűbb minden vezetéket külön, a földhöz képest mérni. Az ujj jobban megváltoztatja, itt 751 fF-dal, és 21 mérés elég. Két ujj azonban két oszlopot és két sort ad, és ezek négyszer keresztezik egymást: a négy helyből kettő szellem."
+      },
+      "computed": {
+        "system": "Itt nem telik az idő. Minden képhez kiszámítunk minden kereszteződést, egy véletlen hibával együtt, és ezekben keressük a helyeket. Amit több ujj és a csepp megváltoztat, azt egyszerűen összeadjuk.",
+        "noise": "Mennyire tolja el a zaj a helyet egy irányban, sok kép négyzetes átlagaként.",
+        "noise_numbers": "5 fF zajnál ez körülbelül 0,2 mm. 20 fF-nál, ujj nélkül a modell 100 képből egyszer-kétszer jelez olyan érintést, amely nem az; 25 %-os küszöbnél körülbelül 50-szer.",
+        "scan": "Mind a 108 kereszteződést megmérni tovább tart, mint 21 vezetéket: a Microchip 2010-es példaidejeivel 108 ms a 8,4 ms helyett. A Microchip leír egy középutat: először a vezetékek, aztán csak a megérintettek kereszteződései. Két ujjnál ez négy, összesen 12,4 ms.",
+        "left_out": "Kimarad a vezetékek alakja és ellenállása, az alattuk lévő kijelző, a tenyér, az üveg széle és mindaz, amit a telefon szoftvere több képen át tesz."
+      },
+      "sweet": {
+        "trick": "Az üveg nem azt méri, nyomja-e valami, hanem azt, mennyi tér hiányzik. Ehhez valami vezetőnek kell közel kerülnie, amely össze van kötve a földdel. A kesztyűs ujj ugyanolyan jól vezet, de túl messze van: 1 mm műanyag annyit számít, mint 2 mm üveg.",
+        "numbers": "1 mm üveg mögött ebben a modellben 1 mm-es kesztyűvel a mért érték 39 %-a marad. Ez az 50 %-os küszöb alatt van, amellyel az oldal indul. 0,2 mm-en át az ujjat még megérzi, 76 %-kal. Egyes készülékek kesztyűhöz érzékenyebbre állíthatók: 25 %-os küszöbbel itt 1,9 mm-ig működne. Cserébe az üveg könnyebben nézi ujjnak a zajt.",
+        "place": "A hely is a hiányzó térből adódik. Az ujjbegy mindig több vezeték fölött fekszik, és mindegyik annál többet veszít, minél közelebb van hozzá. Ezekből a részekből a közepe sokkal finomabban kiszámítható, mint ahogy a vezetékek fekszenek."
+      },
+      "symbols": {
+        "left": "ami a kereszteződésből megmarad",
+        "Cxy": "az érintetlen kereszteződés kapacitása, itt 1 pF",
+        "Cf": "az ujjon át a földbe vezető út",
+        "Cxyt": "a híd, amelyet az ujj az oszlop és a sor között alkot",
+        "Ct": "az ujjbegy e kereszteződés fölötti része",
+        "Ch": "a test a földhöz képest, itt 100 pF",
+        "Cg": "a telefon a földhöz képest, itt feltételezve: 100 pF",
+        "cxy": "az ujjbegy ezen oszlop és ezen sor fölötti része",
+        "C": "a teljes ujjbegy a vezetékekhez képest",
+        "Cb": "a test és a telefon sorba kapcsolva, 50 pF",
+        "eps0": "elektromos állandó",
+        "A": "az ujjbegy felülete",
+        "d": "az üveg vastagsága",
+        "dg": "a kesztyű vastagsága",
+        "eps": "az üveg permittivitása, itt 4",
+        "epsg": "a kesztyű permittivitása, itt 2",
+        "w": "egy vezetékre jutó rész",
+        "u": "a vezeték távolsága az ujj közepétől, keresztben vagy hosszában",
+        "p": "a vezetékek távolsága",
+        "s": "a haranggörbe szélessége, 2,33 mm",
+        "x": "kiszámított hely egy irányban",
+        "Si": "ami az i-edik kereszteződésben hiányzik",
+        "xi": "az i-edik kereszteződés helye",
+        "sigmax": "a hely bizonytalansága",
+        "sigma": "egy mérés zaja"
+      }
+    },
+    "checks": {
+      "cases": {
+        "touch": {
+          "plate": {
+            "title": "Ujjbegy műanyagon át: 0,89 pF",
+            "setting": "Csupasz ujj 2 mm üvegen át. Kétszeres permittivitásával ez annyit számít, mint a forrás 1 mm-es műanyaga.",
+            "reads": "Az útmutató 8 mm-es koronggal számol: 0,89 pF.",
+            "why": "Az ujjbegyet mint kondenzátort ellenőrzi, amelytől a kesztyű hatása is függ. A forrás kerekíti az elektromos állandót."
+          },
+          "crossing": {
+            "title": "Pontosan a kereszteződésen 230 fF hiányzik",
+            "setting": "Csupasz ujj pontosan egy kereszteződésen, 1 mm üveg, zaj nélkül.",
+            "reads": "Az útmutató 2-1. egyenlete, kézzel: 4/5,272 = 0,759 pF marad, hozzá a 0,011 pF-os híd.",
+            "why": "Azt ellenőrzi, mennyi teret visz el az ujj. Az egyenlet a forrásé; hogy az ujjbegyből mennyi jut egy kereszteződésre, az ennek az oldalnak a feltevése."
+          },
+          "glove": {
+            "title": "1 mm-es kesztyűvel az ujjbegy harmada marad",
+            "setting": "1 mm üveg és 1 mm kesztyű, az ujj egy kereszteződésen.",
+            "reads": "Két réteg sorban: 1/4 az üveg, 1/2 a kesztyű. A 3/4-ből 1/4 marad.",
+            "why": "Azt ellenőrzi, hogy a kesztyű csak távolságként hat. A kereszteződésben a mért érték valamivel több mint harmada marad meg, mert ott nem arányosan csökken."
+          },
+          "wire": {
+            "title": "Vezeték az ujj alatt: 0,5–1,0 pF",
+            "setting": "Csak sorok és oszlopok, az ujj pontosan egy vezetéken.",
+            "reads": "A Microchip erős érintésre 0,5–1,0 pF-ot ad meg. A közepével, 0,75 pF-dal vetjük össze.",
+            "why": "A modell nagyságrendjét ellenőrzi egy gyártó példaértékein. 0,75 pF-ot talál; hogy ilyen pontosan a közepét találja el, véletlen."
+          },
+          "between": {
+            "title": "1 mm-rel a vezeték mellett: a számított hely 23,42 mm",
+            "setting": "Az ujj 23,5 mm-nél, a legközelebbi vezeték 22,5 mm-nél, zaj nélkül.",
+            "reads": "Három oszlop mért értékeinek súlypontja, kézzel számolva: 23,42 mm.",
+            "why": "Azt ellenőrzi, hogy a hely finomabb a rácsnál. A súlypont 0,08 mm-re van az ujjtól, a legközelebbi vezeték 1 mm-re.",
+            "step": "A forrás azt mondja, hogy a vezetékek között interpolálnak. Itt a súlypont ennek a módja; a részek az útmutató egyenletéből és a feltételezett haranggörbéből adódnak."
+          },
+          "ghosts": {
+            "title": "Két ujj, négy hely",
+            "setting": "Csak sorok és oszlopok, két ujj a 2. és 5. oszlopon, valamint a 3. és 7. soron.",
+            "reads": "A Microchip példája: két megérintett oszlop és két megérintett sor, négy kereszteződés, ebből kettő valódi érintés.",
+            "why": "Azt ellenőrzi, miért nem elegendők két ujjhoz a sorok és oszlopok önmagukban."
+          }
+        }
+      },
+      "symbols": {
+        "touch_C": "ujjbegy a vezetékhez képest",
+        "touch_eps0": "elektromos állandó, 8,85·10⁻¹²",
+        "touch_eps": "a fedőréteg permittivitása",
+        "touch_A": "az ujjbegy felülete, 50,3",
+        "touch_d": "a fedőréteg vastagsága",
+        "touch_S": "ami a kereszteződésben hiányzik",
+        "touch_Cxy": "érintetlen kereszteződés",
+        "touch_Cf": "az ujjon át a földbe vezető út",
+        "touch_Cxyt": "az ujjon át vezető híd",
+        "touch_q": "ami az ujjbegyből kesztyűvel megmarad",
+        "touch_dg": "a kesztyű vastagsága",
+        "touch_epsg": "a kesztyű permittivitása",
+        "touch_dC": "egy vezeték változása az ujj alatt",
+        "touch_x": "kiszámított hely",
+        "touch_Si": "ami az i-edik oszlopban hiányzik",
+        "touch_xi": "az i-edik oszlop helye",
+        "touch_n": "talált helyek",
+        "touch_nxy": "megérintett oszlopok és megérintett sorok"
+      }
+    }
+  }
+}

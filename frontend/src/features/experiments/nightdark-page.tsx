@@ -9,6 +9,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard, type Tile } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/nightdark";
 import { ExhibitFrame } from "./exhibit-frame";
 import { NightdarkComputed, NightdarkModel, NightdarkTrick } from "./nightdark-sections";
 import { CoverChart, ForestView, pretty, SkyView } from "./nightdark-views";
@@ -68,6 +69,7 @@ export function NightdarkPage() {
   return (
     <ExhibitFrame
       exhibit="nightdark"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.nightdark.at.wood")}</p>

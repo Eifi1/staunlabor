@@ -11,6 +11,7 @@ import { settingNumber, useCheckSetting } from "./check-setting";
 import { ClarinetComputed, ClarinetModel, ClarinetTrick } from "./clarinet-sections";
 import { ReedChart, TubesView } from "./clarinet-views";
 import { useGlidingTones } from "./doppler-sound";
+import { CHECKS } from "./checks/clarinet";
 import { ExhibitFrame } from "./exhibit-frame";
 import { useRunning } from "./play";
 import { RestartButton, RunPauseButton, SoundSwitch } from "./play-controls";
@@ -59,6 +60,7 @@ export function ClarinetPage() {
   return (
     <ExhibitFrame
       exhibit="clarinet"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.clarinet.at.tubes")}</p>

@@ -8,7 +8,7 @@ Two of them are weaker than they look, and their words say so: δ Cephei is one 
 stars the law was made from, and M31-V1's dust is not known, so the page finds it too far.
 
 There is no time loop; the page draws the browser port (``simulate/cepheid.ts``), held to
-this engine by ``engine-cases.json``. The expected values are the sources' formulas and
+this engine by ``simulate/cases``. The expected values are the sources' formulas and
 numbers written out again, never the engine's.
 """
 

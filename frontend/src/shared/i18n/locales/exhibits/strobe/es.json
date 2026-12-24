@@ -1,0 +1,151 @@
+{
+  "experiments": {
+    "strobe": {
+      "at": {
+        "wheel": "Una rueda con radios gira en la oscuridad, iluminada solo por una lámpara que destella brevemente. Con un mando usted ajusta la frecuencia de los destellos.",
+        "still": "A algunas frecuencias de destello la rueda se queda quieta, a otras avanza o retrocede lentamente, aunque todo el tiempo gira hacia delante con la misma velocidad.",
+        "film": "Lo mismo se ve en las películas, cuando las ruedas de una diligencia parecen girar hacia atrás: también una cámara solo toma imágenes sueltas."
+      },
+      "view": "La rueda en la oscuridad, tal como estaba en el último destello",
+      "play": {
+        "title": "La rueda bajo la lámpara de destellos",
+        "hint": "Cambie la frecuencia de destello y observe hacia dónde parece girar la rueda. Gira hacia delante todo el tiempo, en el sentido de las agujas del reloj.",
+        "flash": "Frecuencia de destello",
+        "flash_hint": "Cuántas veces por segundo destella la lámpara. Las marcas bajo la escala indican dónde se quedan quietos los radios.",
+        "mark": "Marcar un radio",
+        "mark_hint": "Colorea un radio. Así la rueda solo vuelve a verse igual tras una vuelta entera.",
+        "caption": "La rueda en la oscuridad, tal como estaba en el último destello. La imagen permanece hasta el siguiente destello: el dibujo no parpadea.",
+        "view_label": "{{flash}} destellos/s · {{rpm}} rpm",
+        "still_at": "Los radios se quedan quietos a",
+        "mark_still_at": "El radio marcado se queda quieto a"
+      },
+      "status": {
+        "spokes_still": "Los radios están quietos.",
+        "spokes_forwards": "Los radios parecen girar hacia delante, a {{rpm}} vueltas por minuto.",
+        "spokes_backwards": "Los radios parecen girar hacia atrás, a {{rpm}} vueltas por minuto.",
+        "spokes_undecided": "Medio radio por destello: hacia delante o hacia atrás, el ojo no puede decidirlo.",
+        "mark_still": "El radio marcado está quieto.",
+        "mark_forwards": "El radio marcado parece dar vueltas hacia delante, a {{rpm}} vueltas por minuto.",
+        "mark_backwards": "El radio marcado parece dar vueltas hacia atrás, a {{rpm}} vueltas por minuto.",
+        "mark_undecided": "El radio marcado avanza media vuelta por destello: su sentido queda indeciso."
+      },
+      "figures": {
+        "step": "Giro de destello a destello",
+        "seen_step": "Paso aparente por destello",
+        "seen": "Velocidad aparente",
+        "seen_turn": "Una vuelta aparente en",
+        "mark": "Radio marcado, aparente"
+      },
+      "units": {
+        "rpm": "rpm"
+      },
+      "change": {
+        "title": "Cambiar la rueda",
+        "hint": "Haga girar la rueda más rápido o más despacio y dele más o menos radios.",
+        "rpm": "Velocidad de la rueda",
+        "rpm_hint": "Vueltas por minuto, hacia delante, en el sentido de las agujas del reloj.",
+        "spokes": "Radios",
+        "spokes_hint": "Cuántos radios iguales tiene la rueda."
+      },
+      "model": {
+        "intro": "En la oscuridad el ojo solo ve la rueda en el instante de un destello. Entretanto sigue girando de manera uniforme, sin ser vista.",
+        "step": "De un destello al siguiente la rueda gira este ángulo: la parte de una vuelta que cabe en el tiempo entre dos destellos.",
+        "seen": "Los k radios son iguales, así que la rueda vuelve a verse igual tras una k-ésima parte de vuelta. El ojo toma cada radio por el más cercano del destello anterior: solo ve el paso que queda al quitar radios enteros, entre medio radio hacia atrás y medio hacia delante. Si f′ es negativa, la rueda parece girar hacia atrás.",
+        "still": "La rueda se queda quieta cuando entre dos destellos avanza exactamente uno, dos, tres … radios, es decir, cuando k·f = n·f_s.",
+        "mark": "Un radio marcado solo hay uno: su imagen solo se repite tras una vuelta entera, y vale la misma fórmula con k = 1."
+      },
+      "symbols": {
+        "dphi": "Giro de la rueda de destello a destello",
+        "f": "Velocidad de la rueda, vueltas por segundo",
+        "fs": "Frecuencia de destello, destellos por segundo",
+        "fseen": "Velocidad aparente de los radios; negativa: hacia atrás",
+        "k": "Número de radios iguales",
+        "n": "el número entero más cercano a k·f/f_s: radios enteros por destello",
+        "kf": "Radios que pasan por un punto cada segundo",
+        "fmark": "Velocidad aparente del radio marcado",
+        "m": "el número entero más cercano a f/f_s: vueltas enteras por destello"
+      },
+      "sweet": {
+        "behind": "El truco: a 30,5 destellos por segundo la rueda gira 59,0° de destello a destello, casi un radio, pues los radios están a 60° unos de otros. En el siguiente destello cada radio está 0,98° detrás del lugar donde estaba su vecino. Como todos son iguales, el ojo ve el mismo radio un poco retrocedido: la rueda retrocede a 5 vueltas por minuto, una vuelta en 12 s, aunque gira hacia delante 300 veces por minuto.",
+        "still": "A 30 destellos por segundo la rueda avanza exactamente un radio y se queda quieta, igual que a 15, 10 y 7,5 Hz, donde avanza dos, tres y cuatro radios. El radio marcado lo delata: a 30 Hz salta un radio en cada destello y da vueltas a las 300 vueltas por minuto reales. Solo se queda quieto a 5 Hz, un destello por vuelta.",
+        "fast": "Por encima de 60 destellos por segundo, el doble de los radios que pasan por un punto cada segundo (30), cada radio ha avanzado menos de medio radio en el siguiente destello: el ojo ve el giro real, 300 vueltas por minuto. Justo a 60 Hz es medio radio: hacia delante o hacia atrás, el ojo no puede decidirlo. Un poco por debajo, a 59,9 Hz, la rueda parece girar rápido hacia atrás.",
+        "strip": "La rueda en cinco destellos seguidos, con un radio marcado en color",
+        "flash": "Destello {{n}}",
+        "strip_caption": "Cinco destellos seguidos, con sus ajustes. El radio de color muestra cuánto gira de verdad la rueda: {{step}}° por destello. Los demás parecen haber girado {{seen}}°.",
+        "strip_undecided": "Cinco destellos seguidos, con sus ajustes. El radio de color muestra cuánto gira de verdad la rueda: {{step}}° por destello. Eso es medio radio: los demás podrían haber avanzado o retrocedido por igual."
+      },
+      "chart": {
+        "hint": "La velocidad aparente de su rueda frente a la frecuencia de destello: en línea continua los radios, en discontinua el radio marcado. Donde una curva cruza el cero, la imagen se queda quieta; la línea vertical es su frecuencia de destello.",
+        "spokes": "Radios",
+        "mark": "Radio marcado",
+        "seen": "Velocidad aparente",
+        "flash": "Frecuencia de destello",
+        "now": "ahora"
+      },
+      "computed": {
+        "system": "Aquí no hay ninguna ecuación diferencial que resolver: la rueda gira de manera uniforme y el giro aparente es una fórmula cerrada. Es el aliasing del tratamiento de señales: los destellos muestrean el giro, y lo que ocurre entre dos muestras queda invisible.",
+        "drawing": "El dibujo hace girar la rueda de manera uniforme en su navegador y solo la muestra donde estaba en un destello. No parpadea: la imagen permanece hasta que el siguiente destello la desplaza, para que la pantalla no titile. Si la lámpara destella más a menudo de lo que la pantalla puede mostrar imágenes nuevas, la pantalla muestra cada vez el último destello.",
+        "check": "Las pruebas de la página buscan directamente el radio más cercano, radio por radio, para ruedas de 1 a 12 radios a muchas velocidades y frecuencias de destello, y lo comparan con la fórmula; comprueban que el giro aparente de la imagen difiere del real en frecuencias de destello enteras. Se calcula en su navegador, con las mismas fórmulas que el motor de cálculo del sitio.",
+        "left_out": "Se deja de lado: el ojo más allá del radio más cercano. Con exactamente medio radio por destello no hay radio más cercano y el sentido queda indeciso. Si una imagen solo vuelve tras dos o más destellos y la lámpara destella deprisa, el ojo ve las imágenes superpuestas, el doble de radios y quietos, en lugar del movimiento que da la fórmula. Además: que un destello real dura algunos microsegundos y en él la rueda se difumina un poco; una rueda que acelera o frena."
+      }
+    },
+    "checks": {
+      "cases": {
+        "strobe": {
+          "still": {
+            "title": "Un destello por vuelta: quieto",
+            "setting": "Una rueda con un solo radio, 60 vueltas por segundo (3600 rpm), 60 destellos por segundo.",
+            "reads": "Un objeto que gira 60 veces por segundo, iluminado por 60 destellos por segundo, está en cada destello en el mismo punto de su giro y parece quieto.",
+            "why": "Comprueba que la página no ve vueltas enteras entre dos destellos: 0 en lugar de 60 vueltas por segundo."
+          },
+          "backwards": {
+            "title": "61 destellos: hacia atrás una vez por segundo",
+            "setting": "Como arriba, pero con 61 destellos por segundo.",
+            "reads": "A 61 destellos por segundo el objeto se ilumina cada vez un poco antes en su giro; solo tras 61 destellos se ve de nuevo en el mismo lugar. Parece girar hacia atrás una vez por segundo.",
+            "why": "Comprueba el sentido y la velocidad del giro aparente: −1 vuelta por segundo, hacia atrás, aunque gira hacia delante."
+          },
+          "twelve_spokes": {
+            "title": "Doce radios en una película",
+            "setting": "Una rueda con doce radios iguales, dos vueltas por segundo (120 rpm), 24 destellos por segundo como las imágenes de una película.",
+            "reads": "Una rueda de 12 radios gira dos veces por segundo y se filma a 24 imágenes por segundo: los radios están en el mismo lugar en cada imagen y la rueda parece quieta.",
+            "why": "Comprueba que la página no distingue radios iguales: la rueda solo gira una doceava parte de vuelta por destello, pero allí está entonces el radio siguiente."
+          },
+          "four_spokes": {
+            "title": "Cuatro radios: de las 9 a las 11:30",
+            "setting": "Una rueda de cuatro radios, 300 rpm, 24 destellos por segundo: 75° de destello a destello.",
+            "reads": "Si en el primer destello un radio está a las 12 y en el segundo el radio de las 9 ha pasado a las 11:30, la rueda parece girar hacia atrás. El ojo enlaza radios que se parecen y están cerca.",
+            "why": "Comprueba qué radio toma el ojo por el mismo: el más cercano, 15° antes de las 12, no el verdadero, 75° más allá. El paso aparente es −15° por destello.",
+            "step": "La primera fuente da el camino del radio en la esfera, de las 9 a las 11:30: dos horas y media, 2,5 · 30° = 75°. La segunda dice que el ojo toma el radio igual más cercano. Los radios están a 90° unos de otros, así que el más cercano está en 75° − 90° = −15°."
+          },
+          "marked": {
+            "title": "El radio marcado",
+            "setting": "La rueda de doce radios de la película, con uno de ellos marcado.",
+            "reads": "Cada radio que está en un lugar en una imagen es otro en la imagen siguiente; solo porque los radios son iguales nadie lo nota.",
+            "why": "Comprueba que la página cuenta el radio marcado como el mismo solo tras una vuelta entera, no tras una doceava parte: mientras los radios están quietos, él da vueltas a las 2 vueltas por segundo reales.",
+            "step": "La segunda fuente dice que en la imagen siguiente otro radio está en el mismo lugar: el siguiente, una doceava parte de vuelta más allá. El radio marcado avanza, pues, una doceava parte por imagen; a 24 imágenes por segundo, 24/12 = 2 vueltas por segundo."
+          },
+          "alias": {
+            "title": "El alias del giro",
+            "setting": "La rueda tal como empieza la página: seis radios, 300 rpm, 30,5 destellos por segundo.",
+            "reads": "Una oscilación compleja, como un giro, muestreada tiene las frecuencias alias f + N·f_s; una inversión del sentido es una frecuencia negativa. El ojo toma el radio más cercano, es decir, el alias más cercano a cero.",
+            "why": "Comprueba la fórmula de la página en su punto de partida: de todas las frecuencias alias 30 + N·30,5 Hz, −0,5 Hz es la más cercana a cero; dividida entre los seis radios: −0,0833 vueltas por segundo, 5 por minuto hacia atrás. Aquí el alias se busca probando, la página redondea.",
+            "step": "La primera fuente da las frecuencias alias de una oscilación compleja, f + N·f_s; la segunda interpreta una frecuencia negativa como un giro hacia atrás; la tercera dice que el ojo toma el radio más cercano. La imagen de los seis radios iguales se repite 6 · 5 = 30 veces por segundo; de sus frecuencias alias se toma la menor y se divide entre los seis radios."
+          }
+        }
+      },
+      "symbols": {
+        "strobe_f": "Velocidad, vueltas por segundo",
+        "strobe_fs": "Frecuencia de destello, o imágenes por segundo",
+        "strobe_fseen": "Velocidad aparente; negativa: hacia atrás",
+        "strobe_n": "el número entero más cercano a k·f/f_s",
+        "strobe_k": "Número de radios iguales",
+        "strobe_dphi": "Giro de la rueda de destello a destello",
+        "strobe_dphi_seen": "Paso aparente de destello a destello",
+        "strobe_fmark": "Velocidad aparente del radio marcado",
+        "strobe_falias": "Frecuencias alias de la imagen de los radios",
+        "strobe_kf": "Frecuencia de la imagen: radios que pasan por un punto cada segundo",
+        "strobe_N": "número entero que elige el alias"
+      }
+    }
+  }
+}

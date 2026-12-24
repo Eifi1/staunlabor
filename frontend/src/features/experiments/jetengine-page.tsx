@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/jetengine";
 import { ExhibitFrame } from "./exhibit-frame";
 import { JetengineComputed, JetengineModel, JetengineTrick } from "./jetengine-sections";
 import { EngineView, PowerView } from "./jetengine-views";
@@ -51,6 +52,7 @@ export function JetenginePage() {
   return (
     <ExhibitFrame
       exhibit="jetengine"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.jetengine.at.engine")}</p>

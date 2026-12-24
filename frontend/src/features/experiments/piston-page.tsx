@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/piston";
 import { ExhibitFrame } from "./exhibit-frame";
 import { PistonComputed, PistonModel, PistonTrick } from "./piston-sections";
 import { SceneView, TempChart, timeText, type Moment } from "./piston-views";
@@ -104,6 +105,7 @@ export function PistonPage() {
   return (
     <ExhibitFrame
       exhibit="piston"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.piston.at.tube")}</p>

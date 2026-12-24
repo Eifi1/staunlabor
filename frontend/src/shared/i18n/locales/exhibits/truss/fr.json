@@ -1,0 +1,191 @@
+{
+  "experiments": {
+    "truss": {
+      "at": {
+        "bridge": "Un pont vu de côté, long de 30 m : 23 barres droites, reliées à leurs bouts de façon à pouvoir tourner, chacune dessinée aussi épaisse que la force qui la tire ou la pousse. Sous le tablier pend une charge qui peut parcourir tout le pont.",
+        "do": "Faites rouler la charge et regardez des barres passer de la traction à la compression. Touchez ensuite une barre et retirez-la.",
+        "where": "De tels treillis franchissent des fleuves et se trouvent dans les charpentes et les grues. Le pont ferroviaire sur le Rhin à Eglisau, en Suisse, en a un en fer, long de 90 m et haut de 9 m."
+      },
+      "view_bridge": "Le pont de côté, chaque barre aussi épaisse que sa force, avec la charge",
+      "view_chart": "La force dans la barre choisie pendant que la charge traverse le pont",
+      "view_trick": "Un triangle, un carré qui penche et un carré avec une barre en travers",
+      "play": {
+        "title": "Charger, toucher, retirer",
+        "hint": "Touchez une barre ou choisissez-la avec le curseur, puis retirez-la.",
+        "take_out": "Retirer la barre",
+        "put_back": "Remettre la barre",
+        "kind": "Type",
+        "warren": "Warren",
+        "pratt": "Pratt",
+        "howe": "Howe",
+        "spread": "Charge",
+        "spread_one": "en un point",
+        "spread_all": "répartie",
+        "rod": "Barre choisie",
+        "rod_hint": "Comptées en bas depuis la gauche, puis en haut, puis entre les deux.",
+        "place": "Place de la charge",
+        "load": "Charge",
+        "load_hint": "100 kN, c’est le poids d’environ dix tonnes.",
+        "height": "Hauteur",
+        "height_hint": "Deux fois plus haut : moitié moins de force dans les barres du haut et du bas.",
+        "panel": "Longueur d’un panneau",
+        "panel_hint": "D’un nœud du tablier au suivant.",
+        "panels": "Nombre de panneaux",
+        "rod_mm": "Épaisseur des barres",
+        "rod_mm_hint": "Acier rond, toutes pareilles. L’épaisseur ne change pas les forces, seulement le moment où une barre flambe.",
+        "caption": "Plus une barre est large, plus sa force est grande. Les barres tirées sont deux brins, les poussées un bloc, les inactives en tirets. Quand le pont se replie, les forces ne valent plus : les barres sont grises.",
+        "pulled": "tirée",
+        "pushed": "poussée",
+        "pull_tile": "Plus forte traction",
+        "push_tile": "Plus forte compression",
+        "in_rod": "dans la barre {{rod}}",
+        "breaks_tile": "Porte au plus",
+        "by_rod": "puis la barre {{rod}} flambe",
+        "length_tile": "Barre choisie : longueur",
+        "strut_tile": "Barre choisie : flambe à",
+        "rods_tile": "Barres",
+        "rods_note": "entre {{joints}} nœuds",
+        "part": {
+          "lower": "membrure inférieure",
+          "upper": "membrure supérieure",
+          "end": "diagonale d’extrémité",
+          "upright": "montant",
+          "diagonal": "diagonale"
+        },
+        "status": {
+          "stands": "Le pont tient. La première à flamber serait la barre {{rod}}, sous {{kn}} kN de charge.",
+          "buckles": "Trop : la barre {{rod}} flambe. Dans ce modèle, le pont porte ainsi {{kn}} kN au plus.",
+          "over_support": "La charge est au-dessus de l’appui et n’a besoin d’aucune barre.",
+          "pulled": "La barre {{rod}} est tirée avec {{kn}} kN.",
+          "pushed": "La barre {{rod}} est poussée avec {{kn}} kN.",
+          "idle": "La barre {{rod}} ne porte rien en ce moment.",
+          "folds_pulled": "La barre {{rod}} manque ; {{kn}} kN la tiraient. Ses bouts s’écartent et le pont se replie.",
+          "folds_pushed": "La barre {{rod}} manque ; {{kn}} kN la poussaient. Ses bouts se rapprochent et le pont se replie.",
+          "loose": "La barre {{rod}} manque et le pont tient encore : sous cette charge, elle ne portait rien. Déplacez la charge : dès qu’on a besoin d’elle, le pont se replie.",
+          "never": "La barre {{rod}} manque et le pont de ce modèle tient : aucune charge sur le tablier n’a besoin d’elle. Dans un vrai pont, elle empêche la membrure supérieure, poussée, de flamber.",
+          "out_idle": "La barre {{rod}} manque ; sous cette charge, elle ne portait rien."
+        }
+      },
+      "chart": {
+        "caption": "La barre {{rod}} pendant qu’une seule charge va de gauche à droite. Le point : la charge maintenant.",
+        "pulled": "tirée",
+        "pushed": "poussée",
+        "place": "Place de la charge, jusqu’à"
+      },
+      "trick": {
+        "caption": "Trois, quatre et cinq barres, libres de tourner aux coins.",
+        "stiff": "tient",
+        "moves": "penche"
+      },
+      "model": {
+        "intro": "Le modèle suppose que les barres tournent sans frottement aux nœuds et que les charges ne pendent qu’aux nœuds. Une barre ne reçoit alors de forces qu’à ses deux bouts : elle est tirée ou poussée dans sa longueur, jamais pliée. Une charge entre deux nœuds est partagée entre eux par une courte poutre du tablier, selon la loi du levier.",
+        "joint": "À chaque nœud, les forces s’équilibrent : à l’horizontale leur somme est nulle, à la verticale les barres portent la charge du nœud. Aux deux appuis s’ajoute la force de ceux-ci.",
+        "joint_numbers": "Au départ, 100 kN pendent au milieu et chaque appui soutient 50 kN. La diagonale d’extrémité est inclinée : pour que sa part verticale fasse 50 kN, elle doit pousser avec 55,9 kN.",
+        "count": "Deux équations par nœud, une inconnue par barre et trois pour les appuis : si le compte est bon, chaque force est déterminée et aucune barre n’est de trop.",
+        "count_numbers": "Le pont de Warren a 13 nœuds et 23 barres : 26 = 23 + 3. Ceux de Pratt et de Howe ont 12 nœuds et 21 barres : 24 = 21 + 3. Ce compte est nécessaire mais ne suffit pas : les barres doivent aussi être au bon endroit.",
+        "chord": "Dans son ensemble, le pont agit comme une poutre : poussée en haut, tirée en bas. Cette équation vaut pour la barre au milieu de la membrure supérieure du pont de Warren, la charge étant au milieu.",
+        "chord_numbers": "100 kN sur 30 m de long et 5 m de haut donnent 150 kN, plus que la charge elle-même. Avec une hauteur moitié moindre, ce seraient 300 kN. Avec 90 m sur 9 m, les mesures d’Eglisau, une charge au milieu pousserait dans ce modèle avec deux fois et demie son poids.",
+        "euler": "Une longue barre poussée ne s’écrase pas : elle s’échappe de côté dès que la poussée atteint la charge d’Euler. Deux fois plus longue, c’est quatre fois moins.",
+        "euler_numbers": "Une barre ronde en acier, longue de 5 m et épaisse de 100 mm, supporte une poussée de 388 kN. Au milieu de la membrure supérieure, la poussée vaut une fois et demie la charge : elle flambe donc à 258 kN. Des barres deux fois plus épaisses porteraient seize fois plus. Voir aussi « La règle qui flambe ».",
+        "patterns": "Les ponts de Pratt et de Howe ne diffèrent que par le sens des diagonales. Sous une charge répartie, les diagonales intérieures de Pratt sont tirées ; à l’intérieur, les plus longues barres poussées sont les montants, de 5 m. Chez Howe, les diagonales sont poussées et, longues de 7,07 m, elles ne supportent que la moitié : 194 au lieu de 388 kN. Ici, où toutes les barres ont la même épaisseur, cela n’aide pas Pratt : dans les deux ponts, une diagonale d’extrémité flambe d’abord, à 329 kN. Le gain, c’est que les diagonales tirées de Pratt peuvent être plus minces.",
+        "real": "Les vrais ponts ont le plus souvent des nœuds rivetés, boulonnés ou soudés au lieu d’articulations ; leurs barres sont donc aussi un peu pliées. Dans des barres élancées, c’est peu à côté de la traction et de la compression."
+      },
+      "computed": {
+        "system": "Tous les nœuds à la fois : un système linéaire, de 26 équations pour le pont de Warren, résolu par l’élimination de Gauss.",
+        "motion": "La même matrice, transposée, dit comment bougent les nœuds si seule la barre k change de longueur. Le travail des charges est alors la force de cette barre fois son allongement. Si elle ne portait rien, aucune charge ne descend au premier mouvement, et rien ne se replie.",
+        "solved": "Le repli suit ce seul mouvement pas à pas par la méthode de Runge et Kutta, jusqu’à ce qu’un nœud touche l’eau, 6 m sous le tablier, ou que la charge ne puisse descendre plus bas. C’est le chemin qui est calculé, pas le temps : la vitesse n’est que dessinée.",
+        "left_out": "Laissés de côté : le poids propre du pont et le vent ; les nœuds rigides ; l’allongement et le raccourcissement des barres ; la seconde poutre et le contreventement ; le fait que des barres courtes et épaisses cèdent avant de flamber ; freinages, chocs et fatigue. Beaucoup de ponts ont des barres en trop et peuvent survivre à la perte d’une seule ; celui-ci n’en a aucune."
+      },
+      "sweet": {
+        "trick": "Trois barres de longueur fixe ne se ferment qu’en un seul triangle. Quatre se laissent pousser de travers sans qu’aucune s’allonge ni se raccourcisse ; seule une cinquième en travers partage le carré en deux triangles et le tient. D’où les triangles : une telle ossature ne change de forme que si une barre s’allonge ou se raccourcit, et à cela la barre résiste par traction ou compression.",
+        "along": "Quand une charge traverse le pont de Warren, les barres du haut sont toujours poussées et celles du bas toujours tirées. Mais la plupart des diagonales changent : la barre 16 est d’abord tirée avec jusqu’à 37,3 kN, puis aussitôt poussée avec jusqu’à 55,9 kN. Un câble ne suffirait pas ; elle doit savoir faire les deux.",
+        "missing": "Aucune barre de ces ponts n’est de trop. S’il en manque une, il reste aux autres exactement un mouvement, et la charge l’entraîne dès que la barre absente aurait quelque chose à porter. Dans le pont de Pratt, retirez la barre 12 pendant que la charge pend au milieu : le pont tient. Poussez ensuite la charge à gauche jusqu’au premier nœud : il se replie."
+      },
+      "symbols": {
+        "N": "force dans la barre k, positive en traction",
+        "alpha": "angle de la barre k avec l’horizontale, vu du nœud",
+        "Wj": "charge au nœud j",
+        "j": "nombre de nœuds",
+        "b": "nombre de barres",
+        "chord": "poussée au milieu de la membrure supérieure",
+        "W": "charge au milieu",
+        "span": "longueur du pont entre les appuis",
+        "h": "hauteur du pont",
+        "NE": "charge d’Euler",
+        "E": "module d’élasticité de l’acier, 200 GPa",
+        "I": "moment quadratique de la barre ronde",
+        "ell": "longueur de la barre",
+        "d": "épaisseur de la barre",
+        "A": "matrice des directions des barres aux nœuds",
+        "NR": "forces de toutes les barres et des trois appuis",
+        "Wall": "charges à tous les nœuds",
+        "v": "vitesses de tous les nœuds",
+        "ek": "seule la barre k change de longueur",
+        "uj": "vitesse à laquelle descend le nœud j",
+        "Nk": "force que portait la barre absente",
+        "elldot": "vitesse à laquelle ses bouts s’écartent"
+      }
+    },
+    "checks": {
+      "cases": {
+        "truss": {
+          "count": {
+            "title": "9 nœuds demandent 15 barres",
+            "setting": "Le pont de Warren à quatre panneaux.",
+            "reads": "Un treillis isostatique à 9 nœuds a 2 · 9 − 3 = 15 barres. Si l’on en retire une, l’ensemble cède.",
+            "why": "Vérifie que la page pose exactement autant de barres que les nœuds en demandent. Son pont à quatre panneaux a 5 nœuds en bas et 4 en haut."
+          },
+          "joint": {
+            "title": "La barre d’extrémité d’un manuel : 34,6 kN",
+            "setting": "Triangles équilatéraux de 5 m, quatre panneaux, 60 kN au milieu.",
+            "reads": "Une console de triangles équilatéraux, 30 kN pendus au bout libre : 0,866 · AB − 30 = 0, donc AB = 34,6 kN de traction.",
+            "why": "Vérifie les équations au nœud. Le bout du pont est cette console renversée : l’appui pousse vers le haut avec 30 kN, la force est donc aussi grande, mais en compression."
+          },
+          "pratt": {
+            "title": "Les diagonales de Pratt sont tirées : 212,1 kN",
+            "setting": "Le pont de Pratt, 600 kN répartis.",
+            "reads": "Un treillis Pratt a des montants et des diagonales qui descendent vers le centre ; sous une charge équilibrée, les diagonales intérieures sont en traction et les montants en compression.",
+            "why": "Vérifie le signe et la grandeur de la force dans la deuxième diagonale depuis la gauche, la barre 13.",
+            "step": "Aucune source ne donne la valeur. Une coupe dans le deuxième panneau : à gauche, l’appui soutient 250 kN et 100 kN pendent au premier nœud. La diagonale à 45° doit porter à la verticale les 150 kN restants : 150 · √2 = 212,1 kN."
+          },
+          "howe": {
+            "title": "Les diagonales de Howe sont poussées : −212,1 kN",
+            "setting": "Le pont de Howe, 600 kN répartis.",
+            "reads": "Contrairement au treillis Pratt, les diagonales sont en compression et les montants en traction.",
+            "why": "Vérifie la même barre 13 dans le pont de Howe : autant, mais en compression, car la diagonale penche dans l’autre sens.",
+            "step": "Aucune source ne donne la valeur. Une coupe dans le deuxième panneau : à gauche, l’appui soutient 250 kN et 100 kN pendent au premier nœud. La diagonale à 45° doit porter à la verticale les 150 kN restants : 150 · √2 = 212,1 kN."
+          },
+          "chord": {
+            "title": "La membrure supérieure : une fois et demie la charge",
+            "setting": "Le départ de la page : pont de Warren, 30 m de long, 5 m de haut, 100 kN au milieu.",
+            "reads": "Les membrures inférieure et supérieure portent traction et compression et jouent le même rôle que les semelles d’une poutre en I.",
+            "why": "Vérifie la plus forte compression de la page en prenant le pont comme une seule poutre.",
+            "step": "La source ne donne pas de formule. Une coupe près du milieu, moments autour du nœud chargé : l’appui tourne avec 50 kN · 15 m = 750 kN·m, la membrure supérieure s’y oppose à 5 m de haut : 750/5 = 150 kN."
+          },
+          "euler": {
+            "title": "À 258 kN, la membrure supérieure flambe",
+            "setting": "Le départ de la page, barres rondes en acier de 100 mm.",
+            "reads": "La charge critique d’Euler est la compression sous laquelle une colonne élancée fléchit soudain : P = π²·E·I/(K·L)², avec K = 1 pour deux bouts articulés. Pour un cercle, I = π·r⁴/4.",
+            "why": "Vérifie à quelle charge flambe la première barre : celle de 5 m supporte 387,6 kN et reçoit une fois et demie la charge, donc à 258,4 kN."
+          }
+        }
+      },
+      "symbols": {
+        "truss_b": "nombre de barres",
+        "truss_j": "nombre de nœuds",
+        "truss_N": "force dans la barre k, positive en traction",
+        "truss_push": "poussée au milieu de la membrure supérieure",
+        "truss_W": "charge au milieu",
+        "truss_span": "longueur du pont entre les appuis",
+        "truss_h": "hauteur du pont",
+        "truss_E": "module d’élasticité de l’acier, 200 GPa",
+        "truss_I": "moment quadratique de la barre ronde",
+        "truss_ell": "longueur de la barre",
+        "truss_R": "force de l’appui gauche",
+        "truss_W1": "charge au premier nœud après l’appui",
+        "truss_Wbreak": "charge à laquelle la barre flambe",
+        "truss_r": "rayon de la barre"
+      }
+    }
+  }
+}

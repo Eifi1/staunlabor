@@ -6,7 +6,7 @@ steady swing against the driven oscillator's, and the hand's work against
 the heat in the wire.
 
 The page draws the browser port (``simulate/inductor.ts``), held to this
-engine by ``engine-cases.json``. What is measured here is what the page
+engine by ``simulate/cases``. What is measured here is what the page
 shows: the voltage the crank's angle gives (:func:`voltage_v`), the needle
 stepped frame by frame (:func:`run`), and the field's brake on the coil
 (:func:`brake_n_m`). The expected values are worked out here from the

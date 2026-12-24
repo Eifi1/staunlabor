@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "queue": {
+      "at": {
+        "shop": "Egy bolt egyetlen pénztárral. A fizetés átlagosan egy percig tart, és óránként átlagosan 54 ember jön. Ez jól kijön: a pénztárnak óránként hat perce marad. Mégis hamarosan sor alakul ki.",
+        "play": "Ön dönti el, hány ember jön, hány pénztár van nyitva, és hogy egy közös sor van-e, vagy pénztáranként egy. A véletlent ki is kapcsolhatja: ekkor mindenki óra szerint érkezik, és mindenki pontosan egy percig fizet.",
+        "real": "A bolt modell. Az emberek egyesével jönnek, minden percben ugyanakkora valószínűséggel, és senki sem fordul vissza a sor láttán. Egy igazi boltban vannak csúcsidők, és aki sorba áll, a legrövidebb sort keresi."
+      },
+      "view_shop": "A bolt pénztárai és mindenki, aki ott vár vagy éppen fizet",
+      "view_day": "Hány ember áll a pénztáraknál a nap folyamán",
+      "view_trick": "Az emberek átlagos száma egy pénztárnál a kihasználtság függvényében",
+      "play": {
+        "title": "Egy nap a pénztárnál",
+        "hint": "A bolt tíz órán át van nyitva. Kapcsolja ki a véletlent, majd kapcsolja vissza.",
+        "another": "Új nap",
+        "close": "Zárásig",
+        "chance": "Ki mikor jön és meddig fizet",
+        "by_chance": "Véletlenül",
+        "by_clock": "Óra szerint",
+        "lines": "Sorban állás",
+        "one_line": "Egy közös sor",
+        "each_line": "Pénztáranként egy",
+        "speeds": {
+          "2": "2 perc másodpercenként",
+          "10": "10 perc másodpercenként"
+        },
+        "arrivals": "Ember óránként",
+        "arrivals_hint": "Az összes pénztárnál együtt. Egy pénztár átlagosan 60 embert győz; a jelnél minden pénztár az idő 90 %-ában foglalt.",
+        "tills": "Nyitott pénztárak",
+        "tills_hint": "Két vagy több pénztárnál megválaszthatja, hogyan álljanak sorba.",
+        "caption": "A várakozók az egyik színnel, a fizetők a másikkal szerepelnek. A hosszú sor visszakanyarodik; akik már nem férnek el, számként állnak a végén.",
+        "busy_tile": "A pénztár foglalt",
+        "people_tile": "Emberek, hosszú távon",
+        "wait_tile": "Várakozás, hosszú távon",
+        "must_tile": "Várniuk kell",
+        "other_each_tile": "Emberek, ha pénztáranként van sor",
+        "other_one_tile": "Emberek, ha közös a sor",
+        "today_tile": "Emberek, ma eddig",
+        "today_wait_tile": "Várakozás, ma eddig",
+        "came_tile": "Ma érkezett",
+        "endless": "vég nélkül nő",
+        "status": {
+          "spare": "Hosszú távon minden pénztárnak óránként ennyi ideig nincs dolga: {{spare}} perc. Mégis 100 emberből ennyinek kell várnia: {{must}}.",
+          "easy": "Hosszú távon minden pénztárnak óránként ennyi ideig nincs dolga: {{spare}} perc, és szinte senkinek sem kell várnia.",
+          "closed": "Zárás. Az emberek átlagos száma a pénztáraknál ma {{today}} volt, hosszú távon {{people}} lenne. Minden nap másképp alakul.",
+          "clock": "Minden óra szerint megy: senki sem vár, még ha minden pénztár az idő {{busy}} %-ában foglalt is.",
+          "full": "Átlagosan annyian jönnek, amennyit a pénztárak győznek. Már ez is túl sok: a sor átlagosan egyre hosszabb lesz.",
+          "over": "Többen jönnek, mint amennyit a pénztárak győznek. A sor addig nő, amíg a bolt nyitva van."
+        }
+      },
+      "scene": {
+        "clock": "Nyitva {{clock}} órája",
+        "count": "A pénztáraknál: {{n}}, vár: {{waiting}}",
+        "idle": "szabad"
+      },
+      "chart": {
+        "axis_hours": "óra a nyitás óta",
+        "axis_people": "emberek a pénztáraknál",
+        "this_day": "ez a nap",
+        "all_days": "az összes nap átlaga",
+        "long_run": "hosszú távon",
+        "caption": "Egyetlen nap messze eltér az átlagtól. Reggel üres a bolt; minél foglaltabbak a pénztárak, annál tovább tart, míg az összes nap átlaga eléri a hosszú távú értéket.",
+        "caption_clock": "Óra szerint minden nap ugyanúgy telik. Ahol a szám gyorsan ugrál fel-le, a vonal sávvá olvad össze."
+      },
+      "trick": {
+        "axis_busy": "kihasználtság, %",
+        "axis_people": "emberek a pénztárnál, átlagosan",
+        "chance": "minden véletlen",
+        "even": "mindenki egyforma ideig fizet",
+        "clock": "minden óra szerint",
+        "caption": "Egy pénztár. A pontozott vonal a fent beállított kihasználtság."
+      },
+      "sweet": {
+        "lost": "Egy szabad percet nem lehet eltenni. Ha éppen senki sem jön, elveszett. Ha utána egyszerre öten jönnek, a pénztárnak egymás után kell kiszolgálnia őket, és a korábbi szabad perc senkin sem segít. A véletlen összetorlasztja az érkezéseket és a hosszú fizetéseket; az óra egyenletesen osztaná el őket.",
+        "climb": "Minél kevesebb a pénztár tartaléka, annál tovább tart, míg egy ilyen torlódást ledolgoz. Ha az idő felében foglalt, átlagosan egy ember van ott; 80 %-nál 4, 90 %-nál 9, 95 %-nál 19. 90 és 95 % között csak három perccel kevesebb szabad ideje marad óránként, és több mint kétszer annyian vannak ott.",
+        "help": "A sor háromféleképpen lesz rövidebb. Ha mindenki egyforma ideig fizet, feleannyian várnak. Ha a bolt az óránkénti 54 embernek második pénztárat nyit, átlagosan 9 helyett 1,1 ember van ott. És ha óránként 108 ember két pénztár előtt egy közös sorba áll, 9 helyett 4,3 percet várnak: egyetlen pénztár sem áll üresen, amíg valaki vár."
+      },
+      "model": {
+        "intro": "A modell neve M/M/c: az érkezések és a kiszolgálási idők teljesen véletlenek, c pénztár van nyitva. Egy érkezés minden pillanatban egyformán valószínű, mindegy, mikor volt az előző. A kiszolgálási idők exponenciális eloszlásúak: sok rövid, kevés hosszú.",
+        "busy": "A kihasználtság: a percenként beérkező munka osztva a pénztárak számával. 1 alatt a pénztárak hosszú távon győzik.",
+        "balance": "Egy pénztár. Hosszú távon az emberek száma ugyanolyan gyakran nő n − 1-ről n-re, mint ahányszor n-ről n − 1-re csökken. Ebből következik, milyen gyakran vannak ott éppen n-en. A bolt az idő 1 − ϱ részében üres.",
+        "mean": "Az emberek átlagos száma, az éppen fizetőt is beszámítva. Ahogy ϱ közelít 1-hez, minden határon túl nő.",
+        "numbers": "ϱ = 0,9 esetén ez 9 ember: 0,9 fizet, 8,1 vár. Tíz érkezőből kilenc foglaltan találja a pénztárat.",
+        "little": "Little törvénye: hosszú távon annyian vannak ott, ahányan addig érkeznek, amíg egy ember ott marad. Bármilyen véletlenre és a sor bármilyen rendjére érvényes.",
+        "little_numbers": "Percenként 0,9 érkezéssel és 9 emberrel mindenki átlagosan 10 percig marad: 9 perc várakozás egy perc fizetésért.",
+        "erlang": "Több pénztár, egy közös sor. C annak a valószínűsége, hogy minden pénztár foglalt (Erlang C-képlete). Ebből következik az átlagos várakozás.",
+        "together": "Két pénztár, mindkettő az idő 90 %-ában foglalt: közös sorral átlagosan 9,5 ember van ott, és 4,3 percet várnak. Pénztáranként egy sorral ez két külön bolt, összesen 18 ember, és mindenki 9 percet vár. A különbség azért ekkora, mert a modellben mindenki vakon választ sort, és ott marad. Aki körülnéz és átáll, csökkenti.",
+        "even": "Egy pénztár, véletlen érkezések, tetszőleges szórású kiszolgálási idők (Pollaczek és Hincsin képlete). Exponenciális eloszlású időknél a σ szórás akkora, mint az s átlag. Ha mindenki egyforma ideig fizet, σ = 0, és pontosan feleannyian várnak.",
+        "history": "Az első munkát a sorokról Agner Krarup Erlang adta ki Koppenhágában 1909-ben. A telefonról szólt: egy telefonkezelő véletlenül érkező hívásokat kapcsol, és nem kaphat segítséget a szomszédaitól. 0,9-es kihasználtságnál a táblázatában 0,100 áll: tíz hívásból csak egyre felelnek azonnal."
+      },
+      "computed": {
+        "system": "Az oldal kétfélét számol: egyetlen napot, emberről emberre, és az összes lehetséges nap átlagát.",
+        "day": "Egyetlen nap. Egy u véletlen számból lesz a következő érkezésig eltelő z idő, és ugyanígy minden kiszolgálási idő, 1/λ helyett s-sel. Egy pénztárnál a kiszolgálás az érkezéskor kezdődik, vagy amikor az előző ember végzett. Közös sornál az ember ahhoz a pénztárhoz megy, amelyik elsőként szabadul fel.",
+        "course": "Az összes nap átlaga. Az emberek minden n számára egy elsőrendű differenciálegyenlet mondja meg, hogyan változik a valószínűsége, itt egy pénztárra és n = 1-től; n = 0 esetén a p₋₁-et és a −p₀/s-t tartalmazó tag kiesik.",
+        "solved": "Ezeket az egyenleteket egy véletlen ütem oldja meg: minden ütésre jön valaki, elmegy valaki, vagy nem történik semmi. A böngésző ütésről ütésre kiszámolja a valószínűségeket, majd átlagol aszerint, hány ütés esett egy adott időpontig. Reggel üres a bolt. Az idő 90 %-ában foglalt pénztárnál az összes nap átlaga tíz óra után 9 helyett 8,8 ember; csak mintegy tizennégy óra után hiányzik már csupán 1 % (Abate és Whitt, 1987). Egyetlen nap sokkal jobban eltér: nagyjából minden ötödik napon 4,5 ember alatt van a napi átlag, nagyjából minden negyediken 9 fölött.",
+        "left_out": "Kimaradtak a csúcsidők; a csoportok; akik visszafordulnak, a rövidebb sort keresik vagy átállnak; a pénztárak, amelyek sietnek, ha sokan várnak. Hogy a kiszolgálás átlagosan egy percig tart, feltevés, és a valódi idők másképp oszlanak el."
+      },
+      "symbols": {
+        "rho": "kihasználtság: az idő hányad részében foglalt egy pénztár",
+        "lambda": "percenként átlagosan érkező emberek",
+        "s": "átlagos kiszolgálási idő, itt 1 perc",
+        "c": "a nyitott pénztárak száma",
+        "pn": "az idő hányad részében vannak ott éppen n-en",
+        "L": "az emberek átlagos száma a pénztárnál",
+        "W": "az átlagos idő, amíg egy ember a pénztárnál marad",
+        "C": "annak valószínűsége, hogy minden pénztár foglalt",
+        "a": "λ·s, a munka pénztárakban mérve",
+        "Wq": "átlagos várakozás a kiszolgálásig",
+        "Lq": "a várakozók átlagos száma",
+        "sigma": "a kiszolgálási idő szórása",
+        "z": "idő a következő érkezésig",
+        "u": "véletlen szám 0 és 1 között",
+        "ak": "a k-adik ember érkezése",
+        "bk": "a kiszolgálásának kezdete",
+        "sk": "a kiszolgálási ideje",
+        "pnt": "annak valószínűsége, hogy a t időpontban n-en vannak ott",
+        "t": "a nyitás óta eltelt idő"
+      }
+    },
+    "checks": {
+      "cases": {
+        "queue": {
+          "nine": {
+            "title": "Kilenc tizedig foglalt: 9 ember",
+            "setting": "Egy pénztár, óránként 54 ember.",
+            "reads": "ϱ = 0,9 esetén átlagosan 0,9 osztva 0,1-del ember van ott.",
+            "why": "Az oldal fő számát ellenőrzi: hányan vannak egy pénztárnál hosszú távon."
+          },
+          "telephone": {
+            "title": "Erlang táblázata 1909-ből",
+            "setting": "Egy pénztár, óránként 54 ember.",
+            "reads": "Erlang annak a valószínűségét adja meg, hogy legfeljebb z ideig kell várni. z = 0-nál és 0,9-es kihasználtságnál 0,100 áll, tehát 90 % vár.",
+            "why": "Azt ellenőrzi, hányaknak kell várniuk. Erlangnál minden hívás egyforma hosszú volt; ezt a számot ez nem befolyásolja."
+          },
+          "together": {
+            "title": "Két pénztár, egy sor",
+            "setting": "Két pénztár, óránként 108 ember, egy közös sor.",
+            "reads": "Két pénztárra és ϱ = 0,9-re Adan és Resing 4,26 várakozást ad meg, átlagos kiszolgálási időkben.",
+            "why": "Erlang C-képletét és a belőle adódó várakozást ellenőrzi."
+          },
+          "spare": {
+            "title": "Két pénztár, ugyanolyan kevés tartalékkal",
+            "setting": "Két pénztár, óránként 114 ember, egy közös sor.",
+            "reads": "Két, 95 %-os pénztárnak együtt annyi tartaléka van, mint egy 90 %-osnak: egy tized pénztár. Adan és Resing 9,26 percet ad meg.",
+            "why": "A képletet a határhoz közelebb ellenőrzi, ahol a kis hibák nagyra nőnek."
+          },
+          "even": {
+            "title": "Mindenki egyforma ideig fizet",
+            "setting": "Egy pénztár, óránként 40 ember; a szám a trükk középső görbéjéhez tartozik.",
+            "reads": "ϱ = 2/3 és egyforma kiszolgálási idők esetén átlagosan 0,6667 ember vár.",
+            "why": "Az egyforma kiszolgálási idők görbéjét ellenőrzi; véletlen időkkel kétszer annyian lennének."
+          },
+          "morning": {
+            "title": "3 óra 20 perc után",
+            "setting": "Egy pénztár, óránként 54 ember, a bolt üresen nyit.",
+            "reads": "200 kiszolgálási idő után Abate és Whitt táblázata szerint még 15,0 % hiányzik a 9 emberből.",
+            "why": "Az összes nap átlagát ellenőrzi az ábrán, amíg még emelkedik."
+          }
+        }
+      },
+      "symbols": {
+        "queue_L": "az emberek átlagos száma a pénztárnál",
+        "queue_rho": "egy pénztár kihasználtsága",
+        "queue_P": "annak valószínűsége, hogy várni kell",
+        "queue_f": "annak valószínűsége, hogy nem kell várni, Erlang szerint",
+        "queue_Wq": "átlagos várakozás",
+        "queue_C": "annak valószínűsége, hogy minden pénztár foglalt",
+        "queue_c": "a pénztárak száma",
+        "queue_s": "átlagos kiszolgálási idő",
+        "queue_Lq": "a várakozók átlagos száma",
+        "queue_Lt": "az emberek átlagos száma a nyitás után t idővel"
+      }
+    }
+  }
+}

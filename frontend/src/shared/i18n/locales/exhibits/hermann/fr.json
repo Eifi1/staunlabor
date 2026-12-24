@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "hermann": {
+      "at": {
+        "grid": "Une grande grille de carrés noirs séparés par des lignes blanches. Laissez le regard la parcourir : aux croisements apparaissent des taches grises, sauf au croisement que vous regardez.",
+        "discs": "Sur un second panneau, les lignes sont grises et un disque blanc est posé sur chaque croisement. À chaque saut du regard, des points noirs scintillent dans les disques puis disparaissent.",
+        "wavy": "Si les lignes sont un peu ondulées, les taches et le scintillement ne viennent plus, bien que quatre bras blancs se rejoignent toujours à chaque croisement."
+      },
+      "view_grid": "La grille : des carrés noirs séparés par des lignes blanches",
+      "view_filtered": "La grille, filtrée comme par des cellules à centre et pourtour",
+      "play": {
+        "title": "La grille",
+        "hint": "Laissez le regard parcourir la première image. La seconde montre la même grille telle que la transmettent des cellules qui comptent la lumière dans un centre et retranchent celle du pourtour, avec le champ qu’elles ont à la distance choisie du point de fixation.",
+        "caption_grid": "La grille, large de 12° ; les dimensions en degrés, telles que l’œil les voit",
+        "caption_filtered": "Filtrée : claire où l’image est plus claire que son entourage, sombre où elle est plus sombre, grise où elle est égale",
+        "square": "Côté des carrés",
+        "square_hint": "La largeur apparente d’un carré noir pour l’œil, en degrés d’angle visuel.",
+        "line": "Largeur des lignes",
+        "line_hint": "La largeur apparente d’une ligne pour l’œil, en degrés d’angle visuel ; au plus aussi large qu’un carré.",
+        "eccentricity": "Distance au point de fixation",
+        "eccentricity_hint": "À quelle distance du point que vous regardez se trouvent les cellules dont l’image est montrée et calculée. Leur champ grandit vers l’extérieur : selon Spillmann, son centre mesure 4,5′ au point de fixation et 1,7° à 15° de celui-ci.",
+        "discs": "Disques sur les croisements",
+        "discs_hint": "Des disques blancs sur des lignes grises, 1,6 fois plus larges qu’une ligne : la grille scintillante.",
+        "wavy": "Lignes ondulées",
+        "wavy_hint": "Chaque ligne oscille en sinus d’un croisement à l’autre, de 8 % de la période sur le côté ; les croisements restent où ils sont.",
+        "wavy_note": "Avec des lignes ondulées, on ne voit plus de taches (Geier et ses collègues, 2008). Le filtre les garde : ici, le modèle échoue.",
+        "discs_note": "Les points noirs dans les disques ne scintillent que quand le regard saute (Schrauf et ses collègues, 1997). Un filtre au repos ne connaît ni sauts ni scintillement."
+      },
+      "status": {
+        "darker": "Dans le modèle, le croisement est plus sombre que la ligne de {{darkening}} : une tache grise.",
+        "brighter": "Dans le modèle, le croisement est plus clair que la ligne de {{darkening}} : pas de tache grise.",
+        "discs": "Dans le modèle, le disque est plus clair que la ligne grise de {{darkening}} : pas de point sombre.",
+        "even": "Dans le modèle, le croisement et la ligne sont presque aussi clairs l’un que l’autre : pas de tache."
+      },
+      "figures": {
+        "centre": "Centre du champ",
+        "line": "Filtre sur la ligne",
+        "crossing": "Filtre au croisement",
+        "disc": "Filtre dans le disque",
+        "darkening": "Croisement plus sombre de"
+      },
+      "chart": {
+        "hint": "Ce que donne le filtre le long d’une ligne à travers trois croisements, pour votre grille et votre distance au point de fixation ; avec des lignes ondulées, la coupe suit la ligne.",
+        "place": "Position le long de la ligne",
+        "response": "Filtre",
+        "crossing": "Croisement"
+      },
+      "model": {
+        "intro": "Hermann décrivit les taches grises en 1870. L’explication habituelle remonte à Baumgartner : une cellule ganglionnaire de la rétine compte la lumière dans un petit centre et en retranche la lumière du pourtour. Sur un croisement, le blanc tombe dans quatre bras du pourtour, sur une ligne dans deux seulement : la cellule est davantage inhibée et le croisement paraît plus sombre.",
+        "dog": "Le champ comme différence de deux cloches de Gauss de même poids, le pourtour quatre fois plus large que le centre : une surface uniforme donne zéro.",
+        "field": "Le champ grandit avec la distance au point de fixation. Spillmann trouva des centres de 4–5′ au point de fixation, de 1,7° à 15° et de 3,4° à 60° ; le modèle prend 4,5′ et des droites entre ces points. Le pourtour est quatre fois plus large que le centre, comme le champ entier de Spillmann, 18′, face à son centre de 4,5′.",
+        "size": "Jusqu’à 15°, le centre grandit régulièrement. Sa largeur est le cercle où la différence des cloches change de signe : à l’intérieur elle compte en positif, à l’extérieur en négatif.",
+        "lines": "La part d’une cloche autour de x qui tombe sur les lignes d’une direction : pour chaque ligne, la différence de deux fonctions d’erreur.",
+        "closed": "Le noir, ce sont les endroits qui se trouvent à côté des lignes en travers comme en hauteur. Une cloche de Gauss est le produit d’une cloche en travers et d’une en hauteur ; sa part sur le noir est donc le produit de ses parts à côté des lignes. L’image filtrée est la part du pourtour sur le noir moins celle du centre, exacte en tout point.",
+        "lone": "Un croisement isolé, les lignes suivantes hors de portée : sur la ligne compte la part de chaque cloche qui tombe en travers sur le blanc ; au croisement, chaque cloche se trouve à côté du blanc en travers et en hauteur. Le croisement est plus sombre tant que b_c + b_s dépasse 1 : le centre presque entièrement sur le blanc, le pourtour en bonne partie.",
+        "numbers": "Sur la page (carrés de 1,5°, lignes de 0,3°, à 2° du point de fixation), le centre mesure 17,5′. Le filtre donne 0,518 sur la ligne et 0,283 au croisement : il est plus sombre de 0,236. Au point de fixation, avec un centre de 4,5′, il reste 0,015 ; c’est le plus fort à 1,5° de lui, 0,245. Un croisement isolé est le plus sombre quand la ligne est 1,2 fois plus large que le centre : la règle de Spillmann selon laquelle la ligne doit correspondre à la taille du centre. À partir de 4,25°, où le centre mesure 0,54°, soit 1,8 largeur de ligne, le modèle rend les croisements plus clairs que les lignes.",
+        "fails": "Où il échoue : avec des lignes ondulées, le filtre donne 0,237 au lieu de 0,236 ; il garde ses taches, les gens n’en voient aucune (Geier et ses collègues, 2008). Avec des disques blancs sur des lignes grises, il lit le disque à 0,524 et la ligne à 0,127 : le disque est clair, et du scintillement de points noirs, qui ne vient qu’avec les sauts du regard (Schrauf et ses collègues, 1997), il ne sait rien. Le modèle explique une partie : les taches, le point de fixation dégagé, la largeur de ligne où elles sont le plus fortes. Pourquoi il faut des lignes droites, il ne l’explique pas."
+      },
+      "symbols": {
+        "K": "poids avec lequel une cellule compte la lumière à la distance r",
+        "r": "distance au milieu du champ",
+        "sigma_c": "largeur de la cloche intérieure, le centre",
+        "sigma_s": "largeur de la cloche extérieure, le pourtour",
+        "D_c": "diamètre du centre",
+        "E": "distance au point de fixation, jusqu’à 15°",
+        "k": "pourtour sur centre : 18′ sur 4,5′",
+        "b": "part d’une cloche de largeur σ autour de x qui tombe sur les lignes d’une direction",
+        "x": "position en travers des lignes, depuis un croisement",
+        "i": "numéro de la ligne",
+        "p": "période : carré et ligne",
+        "w": "largeur d’une ligne",
+        "sigma": "largeur d’une cloche, σ_c ou σ_s",
+        "F": "image filtrée : positive plus claire que l’entourage, négative plus sombre",
+        "xy": "position dans la grille, en travers et en hauteur, depuis un croisement",
+        "b_cs": "parts du centre et du pourtour sur les lignes",
+        "F_LX": "filtre sur la ligne, à mi-chemin entre deux croisements, et au croisement",
+        "x_erf": "point où la fonction d’erreur est calculée",
+        "n": "numéro du terme de la série",
+        "c": "part d’une cellule de la trame à l’intérieur d’un bord",
+        "d": "de combien le milieu de la cellule se trouve hors du bord, négatif à l’intérieur",
+        "h_n": "étendue de la cellule en travers du bord",
+        "ell": "part de la cellule sur les lignes, verticales ou horizontales",
+        "c_lines": "parts de la cellule sur la ligne verticale et sur la ligne horizontale",
+        "c_d": "part de la cellule sur le disque",
+        "L": "clarté de la cellule sans disques : 0 noir, 1 blanc",
+        "L_disc": "clarté de la cellule avec disques : les lignes grises, un quart du blanc"
+      },
+      "sweet": {
+        "arms": "Quatre bras au lieu de deux : sur un croisement, le blanc occupe quatre bras du pourtour, sur une ligne deux ; dans le centre, il n’en tombe guère plus. La cellule est davantage inhibée et le croisement paraît plus sombre.",
+        "gaze": "Et pourquoi pas là où vous regardez ? Au point de fixation, les champs sont minuscules, leur centre mesure 4,5′. Un tel champ au milieu d’un croisement ne voit presque que du blanc, et le croisement n’est guère plus sombre que la ligne. Ce n’est que plus loin, où le centre est à peu près aussi large qu’une ligne, que la tache devient nette.",
+        "limits": "Si le centre devient bien plus large que les lignes, le modèle inverse l’effet : au croisement le centre englobe deux lignes au lieu d’une, et le croisement devient plus clair que la ligne. Les sources lues ici n’en disent rien ; le modèle n’a qu’une taille de champ en chaque point.",
+        "chart_hint": "De combien le croisement est plus sombre que la ligne dans le modèle, pour chaque distance au point de fixation et pour votre grille.",
+        "eccentricity_axis": "Distance au point de fixation",
+        "darkening": "Croisement plus sombre de",
+        "now": "Vous"
+      },
+      "computed": {
+        "system": "Ni pas de temps ni équation différentielle : pour des lignes droites, l’image filtrée est une formule fermée de fonctions d’erreur. La page calcule elle-même la fonction d’erreur, par une série de termes positifs, la même dans le navigateur que dans le modèle Python ; à partir de x = 6, elle vaut 1 à 2·10⁻¹⁷ près.",
+        "series": "La fonction d’erreur comme série de termes positifs : rien ne s’annule, et chaque terme découle du précédent par une multiplication et une division.",
+        "raster": "Les disques et les lignes ondulées ne sont plus des bandes ; pour eux, il n’existe pas de telle formule. La page pose une période de la grille sur une trame de 128 sur 128 cellules et la filtre exactement, cellule par cellule, les cloches enroulées autour de la période, puisque la grille se répète. Sur des lignes droites, la trame rejoint la formule à un millième près.",
+        "cell": "Chaque cellule tire sa clarté de la distance de son milieu à chaque bord : moitié au bord, entière à l’intérieur, rien à l’extérieur. Là où une ligne verticale et une horizontale se croisent, chaque point compte une fois ; avec les disques, les lignes sont grises, un quart du blanc.",
+        "left_out": "Laissé de côté, et dit : la rectitude des lignes, qui selon Geier et ses collègues est ce qui compte ; les sauts du regard, sans lesquels rien ne scintille ; les cellules du cortex qui répondent aux lignes et aux bords ; le fait que centre, pourtour et leur poids varient d’une cellule à l’autre et que de nombreuses tailles de champ travaillent à la fois en chaque point. Les nombres sont ceux d’un filtre, non une clarté mesurée."
+      }
+    },
+    "checks": {
+      "cases": {
+        "hermann": {
+          "gaze": {
+            "title": "Là où vous regardez : pas de tache",
+            "setting": "Carrés de 1,5°, lignes larges de 1° ; lu au point de fixation, avec un centre de 4,5′.",
+            "reads": "La différence de deux cloches de Gauss a une somme nulle et ne répond pas à une surface uniforme. Les taches grises disparaissent quand on regarde directement un croisement ; selon Spillmann, les petits champs du point de fixation expliquent pourquoi l’illusion y est le plus souvent absente.",
+            "why": "Vérifie que centre et pourtour ont le même poids : si l’un était trop lourd, un endroit tout blanc laisserait un reste, et chaque ligne aurait un faux socle.",
+            "step": "Au point de fixation, le pourtour mesure 0,062° ; le noir se trouve à 0,5° du milieu du croisement, soit 8,1 largeurs du pourtour. Aussi loin que porte le filtre, tout est blanc : zéro sur la ligne et au croisement, aux arrondis de 10⁻¹⁵ près."
+          },
+          "line": {
+            "title": "Sur une ligne : 0,519",
+            "setting": "Carrés de 4°, lignes de 0,3°, à 2° du point de fixation : les lignes suivantes sont hors de portée du filtre.",
+            "reads": "La probabilité qu’une grandeur de loi normale se trouve entre L_a et L_b est ½(erf((L_b − μ)/(√2σ)) − erf((L_a − μ)/(√2σ))) ; le filtre est la différence de deux cloches de Gauss ; les champs de Spillmann : centres de 4–5′ au point de fixation et de 1,7° à 15°, le champ entier 18′.",
+            "why": "Vérifie l’image filtrée elle-même, avec la fonction d’erreur de la bibliothèque standard au lieu de la série de la page et avec les champs calculés à la main à partir des chiffres de Spillmann : un facteur √2 erroné, les cloches inversées ou une taille de champ fausse déplaceraient la valeur.",
+            "step": "À 2° du point de fixation, le centre mesure 4,5′ + (1,7° − 4,5′)·2/15 = 17,5′, σ_c = 0,06°, σ_s = 0,24°. Le long de la ligne, chaque cloche tombe entièrement sur le blanc, en travers sa part erf(w/(2√2σ)) : erf 1,7689 − erf 0,4422 = 0,9876 − 0,4683 = 0,519."
+          },
+          "crossing": {
+            "title": "Au croisement : plus sombre de 0,237",
+            "setting": "Carrés de 4°, lignes de 0,3°, à 2° du point de fixation ; lu sur la ligne et au croisement.",
+            "reads": "Au centre d’un champ, les récepteurs excitent la cellule ganglionnaire quand la lumière augmente, dans le pourtour ils l’inhibent ; un croisement est entouré de plus de clarté que le milieu d’une ligne et paraît plus sombre par l’inhibition plus forte. Geier et ses collègues : c’est l’hypothèse de Baumgartner, l’explication généralement admise.",
+            "why": "Vérifie comment le modèle compte les quatre bras : s’il comptait deux fois le milieu du croisement ou oubliait le pourtour, l’assombrissement ne correspondrait pas.",
+            "step": "La part d’une cloche sur le noir est (1 − b)² au croisement et 1 − b sur la ligne ; le filtre est la part du pourtour sur le noir moins celle du centre. Ligne moins croisement : (b_c − b_s)(b_c + b_s − 1) = 0,519 · 0,456 = 0,237."
+          },
+          "fovea": {
+            "title": "Au point de fixation, le plus sombre pour des lignes de 5,4′",
+            "setting": "Carrés de 4°, lu au point de fixation ; on cherche la largeur de ligne qui rend le croisement le plus sombre.",
+            "reads": "Spillmann : pour une illusion forte, la largeur des lignes doit correspondre à la taille moyenne des centres ; on a ainsi trouvé des centres de 4–5′ au point de fixation, le champ entier 18′, et 1,7° à 15°.",
+            "why": "Vérifie la forme du filtre face à la règle par laquelle Spillmann mesura les champs : si le pourtour était bien plus large ou plus étroit, ou la largeur du centre prise autrement, la meilleure ligne serait loin de 4,5′.",
+            "step": "Cherché par la section dorée entre 0,05° et 0,3° : le plus sombre à 5,42′, 1,2 fois le centre de 4,5′. Un quart est admis : « correspondre » et « 4–5′ » ne sont pas des chiffres exacts."
+          },
+          "wavy": {
+            "title": "Lignes ondulées : le filtre garde ses taches",
+            "setting": "La grille de la page avec des lignes ondulées ; comparée à des lignes droites.",
+            "reads": "Geier et ses collègues firent disparaître totalement l’illusion par de simples distorsions des lignes, alors que toutes les conditions de l’hypothèse de Baumgartner restent remplies : les stimuli des champs sont équivalents deux à deux ; si l’hypothèse était juste, la grille ondulée montrerait aussi des taches, ce qui n’est pas le cas.",
+            "why": "Vérifie où le modèle échoue, et qu’il échoue honnêtement : un filtre qui perdrait ses taches dans la grille ondulée contredirait Geier et ses collègues et aurait calculé quelque chose qui n’est pas en lui.",
+            "step": "Assombrissement avec des lignes ondulées, sur la trame : 0,237 ; avec des droites, par la formule : 0,236 ; le rapport 1,006. Un dixième est admis, pour la trame face à la formule et l’obliquité des lignes aux croisements."
+          }
+        }
+      },
+      "symbols": {
+        "hermann_F": "image filtrée",
+        "hermann_K": "différence des deux cloches de Gauss",
+        "hermann_L": "clarté, partout la même : blanc",
+        "hermann_FL": "filtre sur la ligne, à mi-chemin entre deux croisements",
+        "hermann_FX": "filtre au croisement",
+        "hermann_w": "largeur de la ligne : 0,3°",
+        "hermann_sigma": "largeurs du centre et du pourtour à 2° du point de fixation : 0,06° et 0,24°",
+        "hermann_b": "parts du centre et du pourtour sur la ligne : erf(w/(2√2σ))",
+        "hermann_wstar": "largeur de ligne qui rend le croisement au point de fixation le plus sombre",
+        "hermann_Dc": "diamètre du centre au point de fixation selon Spillmann : 4–5′",
+        "hermann_ratio": "assombrissement avec lignes ondulées sur celui avec lignes droites"
+      }
+    }
+  }
+}

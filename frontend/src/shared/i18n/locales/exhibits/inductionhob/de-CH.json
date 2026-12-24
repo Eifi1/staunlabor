@@ -1,0 +1,194 @@
+{
+  "experiments": {
+    "inductionhob": {
+      "at": {
+        "hob": "Unter einer Glasplatte liegt eine flache Spule aus Kupferdraht. Hier glüht nichts, und es brennt keine Flamme. Steht eine Pfanne aus Stahl darüber, kocht das Wasser in ihr nach wenigen Minuten. Im Glas selbst entsteht keine Wärme; warm wird es vor allem von der heissen Pfanne, die darauf steht.",
+        "play": "Tauschen Sie die Pfanne gegen eine aus Aluminium, heben Sie sie an, oder machen Sie ihren Boden so dünn wie Haushaltfolie. Wann wird das Wasser noch heiss?"
+      },
+      "view_scene": "Der Herd im Schnitt: die Spule unter dem Glas, ihr Feld und die Pfanne mit Wasser darüber",
+      "view_chart": "Die Stärke des Stroms im Boden der Pfanne, von der Unterseite nach oben",
+      "view_trick": "Der Widerstand, den ein Boden aus Stahl oder Aluminium zur Spule beiträgt, über seiner Dicke",
+      "scene": {
+        "pan": "Pfanne: {{w}} W",
+        "coil": "Spule: {{w}} W",
+        "glass": "Glas: 0 W",
+        "time": "nach {{min}} min"
+      },
+      "chart": {
+        "up": "Strom im Boden, verglichen mit der Unterseite",
+        "along": "Höhe im Boden in mm, von unten",
+        "skin": "Eindringtiefe {{mm}} mm",
+        "beyond": "Eindringtiefe {{mm}} mm: Der Boden ist dünner",
+        "caption": "Links ist die Unterseite, rechts die Seite zum Wasser. Gestrichelt: Bis hierhin ist der Strom in einem dicken Boden auf gut ein Drittel gefallen."
+      },
+      "trick": {
+        "up": "Widerstand, den der Boden beiträgt, in Ω",
+        "along": "Dicke des Bodens in mm",
+        "steel": "Stahl",
+        "aluminium": "Aluminium",
+        "foil": "Haushaltfolie, {{mm}} mm",
+        "coil": "die Spule selbst: {{ohm}} Ω",
+        "caption": "Je höher die Kurve, desto mehr Wärme entsteht bei gleichem Strom in der Pfanne. Die Punkte: je ein Boden von 3 mm und die Folie. Jeder Teilstrich nach rechts bedeutet zehnmal so dick."
+      },
+      "play": {
+        "title": "Pfannen ausprobieren",
+        "hint": "Ein Liter Wasser, 20 °C kalt, dreissigmal schneller als in Wirklichkeit. Jede Änderung beginnt mit frischem Wasser.",
+        "caption": "Je kräftiger die Farbe, desto mehr Wärme entsteht an dieser Stelle. Die Ringe sind das Magnetfeld; es wechselt viele Tausend Mal in der Sekunde die Richtung. Der Boden ist nicht massstäblich gezeichnet.",
+        "metal": "Boden der Pfanne aus",
+        "metals": {
+          "steel": "Stahl",
+          "magnetic": "Edelstahl, magnetisch",
+          "stainless": "Edelstahl, nicht magnetisch",
+          "aluminium": "Aluminium",
+          "copper": "Kupfer"
+        },
+        "foil": "Boden aus Haushaltfolie",
+        "thickness": "Dicke des Bodens",
+        "thickness_hint": "Die Marken: Haushaltfolie mit 0.016 mm und der Boden vom Start mit 3 mm.",
+        "gap": "Abstand zur Spule",
+        "gap_hint": "Bei 5 mm steht die Pfanne auf dem Glas. Darüber heben Sie sie an.",
+        "asked": "Verlangte Leistung",
+        "asked_hint": "So viel Wärme soll in der Pfanne entstehen. Der Herd stellt dafür seinen Strom ein, höchstens 30 A.",
+        "khz": "Frequenz",
+        "khz_hint": "So oft in der Sekunde geht der Strom in der Spule hin und her, in Tausend. Üblich sind etwa 25 bis 50 kHz.",
+        "pan_tile": "Wärme in der Pfanne",
+        "coil_tile": "Wärme in der Spule",
+        "share_tile": "Anteil der Pfanne",
+        "amps_tile": "Strom in der Spule",
+        "skin_tile": "Eindringtiefe",
+        "sheet_tile": "Widerstand eines Quadrats",
+        "ohm_tile": "Beitrag zur Spule",
+        "boil_tile": "Zeit bis zum Kochen",
+        "boil_note": "1 Liter, ohne Verluste an die Luft",
+        "most": "mehr gibt der Herd nicht her",
+        "status": {
+          "reached": "Mit {{amps}} A in der Spule entstehen in der Pfanne die verlangten {{pan}} W. Die Spule selbst wird mit {{coil}} W warm.",
+          "limited": "Der Herd gibt seine vollen {{amps}} A, und doch entstehen in der Pfanne nur {{pan}} W. In der Spule sind es {{coil}} W.",
+          "losing": "Der Herd gibt seine vollen {{amps}} A, aber die Spule heizt sich selbst mit {{coil}} W stärker als die Pfanne mit {{pan}} W. Ein echter Herd erkennt das und schaltet ab.",
+          "boils": "Das Wasser kocht."
+        }
+      },
+      "model": {
+        "intro": "Durch die Spule fliesst ein Strom, der rund 24 000 Mal in der Sekunde hin und her geht. Mit ihm wechselt das Magnetfeld. Ein wechselndes Feld treibt in jedem Metall Ströme im Kreis herum, sogenannte Wirbelströme. Sie heizen das Metall, durch das sie fliessen. Glas leitet keinen Strom, darum entsteht in ihm keine Wärme.",
+        "second_coil": "Der Boden der Pfanne wirkt dabei wie eine zweite Spule mit nur einer Windung. Zwei Spulen ohne Draht dazwischen zeigt auch:",
+        "skin": "Wechselnder Strom fliesst nicht im ganzen Metall, sondern drängt sich an die Seite zur Spule. Die Eindringtiefe δ sagt, wie dick diese Schicht etwa ist: Dort ist der Strom auf gut ein Drittel gefallen. Magnetisches Metall macht die Schicht dünn, gut leitendes auch, und eine höhere Frequenz ebenfalls.",
+        "skin_numbers": "Bei 24 kHz sind das im Stahl hier 0.11 mm, im Aluminium 0.55 mm, fünfmal so viel. Der Stahl ist magnetisch, das Aluminium nicht.",
+        "sheet": "Durch eine dünne Schicht kommt Strom schlechter als durch eine dicke. Das misst man an einem Quadrat des Bodens; seine Grösse spielt keine Rolle. In einem dicken Boden zählt die Eindringtiefe, in einem sehr dünnen die Dicke des Bodens selbst.",
+        "sheet_numbers": "Der Stahl hat 2.09 mΩ, ein dicker Boden aus Aluminium 0.052 mΩ, ein Vierzigstel davon. Aluminium leitet rund achtmal so gut wie dieser Stahl, und der Strom hat fünfmal so viel Platz.",
+        "heat": "Die Spule spürt die Pfanne als zusätzlichen Widerstand. Mal dem Strom im Quadrat ergibt er die Wärme in der Pfanne. Derselbe Strom heizt auch den Kupferdraht der Spule. Je grösser der Beitrag der Pfanne neben dem des Drahts ist, desto mehr Wärme landet in ihr.",
+        "heat_numbers": "Der Stahl trägt 2.28 Ω bei, das Aluminium 0.118 Ω, der Draht der Spule hat 0.144 Ω. Darum reichen beim Stahl 28.1 A für 1800 W, und 94 Prozent der Wärme entstehen in der Pfanne. Beim Aluminium geben selbst 30 A nur 106 W, und die Spule bekommt mit 129 W mehr ab.",
+        "others": "Wirbelströme heizen nicht nur, sie bremsen auch:",
+        "kitchen": "Ist das sparsamer als eine gewöhnliche Platte? In Messungen eines amerikanischen Instituts von 2014 kamen bei zwei Induktionsgeräten 75 bis 78 Prozent der Energie im Wasser an. Bei einer Platte mit offener Heizspirale waren es 83 Prozent unter einem grossen Topf und 42 unter einem kleinen. Gas kam auf 35 und 30 Prozent, allerdings in kühlerer Luft gemessen."
+      },
+      "computed": {
+        "system": "Die Seite rechnet den Widerstand, den die Pfanne zur Spule beiträgt, aus dem Magnetfeld. Danach stellt sie den Strom so ein, dass die verlangte Leistung entsteht, aber nie über 30 A. Das Wasser wird mit dieser Leistung Bild für Bild wärmer.",
+        "integral": "Die Formel stammt von Acero und anderen (2020). Sie zerlegt das Feld der Spule in Wellen aller Breiten. Schmale Wellen klingen über der Spule schnell ab, darum hilft ein kleiner Abstand. S fasst die 25 Windungen zusammen, φ sagt, was der Boden aus jeder Welle macht. Die Summe rechnet die Seite in 200 Schritten.",
+        "layer": "So antwortet ein Boden der Dicke d auf eine Welle. φ₁ gilt für einen beliebig dicken Boden, der Bruch dahinter für das, was an der oberen Seite wieder austritt.",
+        "between": "Für den Widerstand eines Quadrats und für die Kurve des Stroms gilt zwischen dick und dünn diese Formel. Sie ist hier hergeleitet, für ein Feld, das nur von unten kommt.",
+        "chosen": "Die Spule ist die aus der Rechnung von Acero: 25 Windungen zwischen 25 und 75 mm Radius, 5 mm unter der Pfanne. Für diese Seite gewählt sind die Grenze von 30 A, der Liter Wasser und die 1800 W. Die Werte der Metalle stehen in einer Tabelle bei Wikipedia; der Wert für Kupfer ist dort um den Faktor zehn verschrieben.",
+        "left_out": "Es fehlen der magnetische Kern unter der Spule, der ihr Feld verstärkt, und die Wärme aus dem ständigen Ummagnetisieren des Stahls; laut Wikipedia ist das weniger als ein Zehntel. Echter Stahl lässt sich in starken Feldern schwerer weiter magnetisieren, hier bleibt er immer gleich. Bei hoher Frequenz heizen sich die Drähte der Spule zusätzlich; auch das fehlt, ebenso die Verluste der Elektronik und des Wassers an die Luft."
+      },
+      "sweet": {
+        "trick": "Warum wird Aluminium kaum warm? Oft heisst es, weil es nicht magnetisch ist. Das ist nur die halbe Antwort. Es leitet einfach zu gut: Der Strom findet so viel Platz, dass er kaum auf Widerstand stösst. Bei gleichem Strom in der Spule bekommt die Stahlpfanne 19-mal so viel Wärme.",
+        "foil": "Nimmt man dem Strom den Platz weg, heizt auch Aluminium. In diesem Modell trägt ein Boden aus Haushaltfolie von 0.016 mm 2.73 Ω bei, mehr als der Stahl. Noch dünner ist nicht immer besser: Unter 0.009 mm fliesst zu wenig Strom. Ein Versuch für zu Hause ist das nicht: Hersteller untersagen Aluminiumfolie auf dem Kochfeld, sie kann schmelzen.",
+        "steel": "Der Stahl macht sich seine dünne Schicht selbst, weil er magnetisch ist. Darum darf sein Boden dick sein. Höhere Frequenz hilft dem Aluminium ebenfalls: Bei 100 kHz bekommt es in diesem Modell 219 statt 106 W. Es gibt Herde, die so auch Aluminium und Kupfer heizen."
+      },
+      "symbols": {
+        "delta": "Eindringtiefe: Bis dort fällt der Strom auf gut ein Drittel",
+        "rho": "spezifischer Widerstand des Metalls: wie schlecht es leitet",
+        "mur": "wie viel stärker das Magnetfeld im Metall wird als im leeren Raum: 200 im Stahl, 1 in Aluminium",
+        "mu0": "magnetische Feldkonstante, 4π · 10⁻⁷",
+        "omega": "Kreisfrequenz: 2π mal die Frequenz",
+        "f": "Frequenz des Stroms in der Spule",
+        "Rs": "Widerstand eines Quadrats des Bodens, von Kante zu Kante",
+        "d": "Dicke des Bodens",
+        "P": "Wärme, die in der Pfanne in jeder Sekunde entsteht",
+        "I": "Strom in der Spule (Effektivwert)",
+        "Rpan": "Widerstand, den die Pfanne zur Spule beiträgt",
+        "Rcoil": "Widerstand des Kupferdrahts in der Spule",
+        "eta": "Anteil der Wärme, der in der Pfanne entsteht",
+        "z": "Abstand von der Spule zum Boden der Pfanne",
+        "ai": "Radius der i-ten Windung",
+        "beta": "wie eng die Wellen sind, in die das Feld zerlegt ist",
+        "J1": "Bessel-Funktion: das Wellenmuster eines Rings",
+        "phi": "Antwort des Bodens auf eine Welle",
+        "j": "die imaginäre Einheit: verschiebt eine Schwingung um einen Viertel ihrer Dauer",
+        "phi1": "Antwort eines beliebig dicken Bodens",
+        "kappa": "wie rasch eine Welle im Metall abklingt",
+        "gamma": "wie rasch das Feld im Metall abklingt und sich verschiebt",
+        "x": "Höhe im Boden, von der Unterseite an",
+        "J": "Stromdichte: Strom durch jeden Quadratmeter Querschnitt"
+      }
+    },
+    "checks": {
+      "cases": {
+        "inductionhob": {
+          "skin": {
+            "title": "Wie tief der Strom in Aluminium reicht",
+            "setting": "Boden aus Aluminium, 24 kHz.",
+            "reads": "Die Tabelle bei Wikipedia, nach Moreland (1973): 0.022 Zoll, also 0.559 mm.",
+            "why": "Prüft die Formel für die Eindringtiefe: 0.548 mm. Die Tabelle rundet auf ein Tausendstel Zoll; so viel Abweichung ist erlaubt."
+          },
+          "square": {
+            "title": "Ein Quadrat aus magnetischem Edelstahl",
+            "setting": "Boden aus magnetischem Edelstahl, 3 mm dick, 24 kHz.",
+            "reads": "Dieselbe Tabelle: 3.5 mΩ für den Edelstahl 432.",
+            "why": "Prüft den Widerstand eines dicken Bodens: 3.43 mΩ. Die Tabelle rundet; drei Prozent sind erlaubt."
+          },
+          "foil": {
+            "title": "Ein Boden aus Haushaltfolie",
+            "setting": "Boden aus Aluminium, 0.016 mm dick, 24 kHz.",
+            "reads": "Wikipedia: Ist das Metall dünner als die Eindringtiefe, zählt seine Dicke. Haushaltfolie ist meist 0.016 mm dick.",
+            "why": "Prüft den dünnen Boden: 1.78 mΩ, 34-mal so viel wie bei 3 mm."
+          },
+          "coil": {
+            "title": "Wie warm die Spule wird",
+            "setting": "Pfanne aus Aluminium; der Herd gibt seine vollen 30 A.",
+            "reads": "Acero und andere (2020): der Widerstand einer Spule aus 25 Windungen zu 30 feinen Drähten.",
+            "why": "Prüft die Wärme, die der Herd selbst verliert: 129.3 W."
+          },
+          "pan": {
+            "title": "Was die Stahlpfanne beiträgt",
+            "setting": "Boden aus Stahl, 3 mm dick, 5 mm über der Spule, 24 kHz.",
+            "reads": "Acero und andere (2020), Gleichungen 2 bis 5.",
+            "why": "Rechnet das Integral ein zweites Mal, an anderen Stellen und mit anderen Schritten: 2.277 Ω."
+          },
+          "boil": {
+            "title": "Ein Liter bis zum Kochen",
+            "setting": "Pfanne aus Stahl, 1800 W, ein Liter Wasser von 20 °C.",
+            "reads": "Wikipedia: Ein Kilogramm Wasser braucht etwa 4184 J für ein Grad.",
+            "why": "Prüft die Zeit bis zum Kochen, ohne Verluste an die Luft: 186 s.",
+            "step": "Für 80 Grad braucht ein Liter 334 720 J. Bei 1800 J in der Sekunde dauert das 186 s."
+          }
+        }
+      },
+      "symbols": {
+        "inductionhob_delta": "Eindringtiefe: Bis dort fällt der Strom auf gut ein Drittel",
+        "inductionhob_rho": "spezifischer Widerstand des Metalls: wie schlecht es leitet",
+        "inductionhob_omega": "Kreisfrequenz: 2π mal die Frequenz",
+        "inductionhob_mu0": "magnetische Feldkonstante, 4π · 10⁻⁷",
+        "inductionhob_mur": "wie viel stärker das Magnetfeld im Metall wird als im leeren Raum: 200 im Stahl, 1 in Aluminium",
+        "inductionhob_Rs": "Widerstand eines Quadrats des Bodens, von Kante zu Kante",
+        "inductionhob_d": "Dicke des Bodens",
+        "inductionhob_I": "Strom in der Spule (Effektivwert)",
+        "inductionhob_Rpan": "Widerstand, den die Pfanne zur Spule beiträgt",
+        "inductionhob_phi": "Antwort des Bodens auf eine Welle",
+        "inductionhob_z": "Abstand von der Spule zum Boden der Pfanne",
+        "inductionhob_ai": "Radius der i-ten Windung",
+        "inductionhob_J1": "Bessel-Funktion: das Wellenmuster eines Rings",
+        "inductionhob_beta": "wie eng die Wellen sind, in die das Feld zerlegt ist",
+        "inductionhob_P": "Wärme, die in der Pfanne in jeder Sekunde entsteht",
+        "inductionhob_Pcoil": "Wärme, die in der Spule in jeder Sekunde entsteht",
+        "inductionhob_n": "Zahl der Windungen: 25",
+        "inductionhob_l": "mittlere Länge einer Windung",
+        "inductionhob_ns": "Zahl der feinen Drähte im Kabel der Spule: 30",
+        "inductionhob_sigma": "Leitfähigkeit des Kupfers",
+        "inductionhob_rs": "Radius eines feinen Drahts: 0.1 mm",
+        "inductionhob_t": "Zeit bis zum Kochen",
+        "inductionhob_m": "Masse des Wassers: 1 kg",
+        "inductionhob_c": "Wärme, die ein Kilogramm Wasser um ein Grad erwärmt",
+        "inductionhob_dT": "Erwärmung, von 20 auf 100 °C"
+      }
+    }
+  }
+}

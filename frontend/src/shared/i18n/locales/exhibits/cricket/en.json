@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "cricket": {
+      "at": {
+        "sings": "It is a summer evening in North America. In the shrubs sings a snowy tree cricket, also called the thermometer cricket: small, pale, and with a very even song.",
+        "count": "Count its chirps for 7 seconds and add 5. Then look at the thermometer. How close are you?"
+      },
+      "view_scene": "A cricket on a twig, beside it a dot for each chirp and a thermometer",
+      "view_chart": "Chirps a minute over the temperature, for three crickets",
+      "view_recipe": "A temperature scale: first 5 degrees, then a dot for each chirp up to 20 degrees",
+      "chart": {
+        "up": "Chirps a minute",
+        "along": "Temperature in °C",
+        "east": "East",
+        "west": "West",
+        "riley": "Riley",
+        "caption": "Three lines, three crickets, the chosen one bold. Rings: Walker's recordings from Ohio, read off his figure. Below and above them his line is only drawn on. Dashed: the same factor for every ten degrees. Dot: your evening."
+      },
+      "recipe": {
+        "count": "{{n}} chirps in {{s}} s",
+        "caption": "Each chirp in 7 seconds stands for one degree. The 5 fills the stretch below, where no cricket sings any more."
+      },
+      "play": {
+        "title": "Count the chirps",
+        "hint": "Let the cricket sing and count along. The dice bring an evening whose temperature you do not know yet.",
+        "dice": "Unknown evening",
+        "show": "Show the thermometer",
+        "singer": "Who sings?",
+        "singers": {
+          "east": "Eastern US",
+          "west": "Western US",
+          "riley": "Riley's tree cricket"
+        },
+        "recipe": "Recipe",
+        "option": "{{s}} s, plus {{add}}: {{scale}}",
+        "who": {
+          "celsius": "For the east, in Celsius: converted from Walker's line and rounded.",
+          "walker": "For the east, in Fahrenheit: by Thomas Walker, 1962.",
+          "west": "For the west, in Fahrenheit: also by Walker.",
+          "dolbear": "Amos Dolbear's famous rule of 1897, in Fahrenheit. He did not name his cricket."
+        },
+        "temp": "Temperature",
+        "temp_hint": "Below 8.9 °C the cricket is silent in this model.",
+        "hidden": "The temperature is hidden until the time is up.",
+        "sound_hint": "Each chirp as a short, high tone.",
+        "caption": "With each chirp, arcs appear at the wing and a dot on the right. The bar at the bottom shows the counting time. On an unknown evening you count alone, and the dots come only at the end.",
+        "count_tile": "Counted",
+        "reading_tile": "Reading",
+        "error_tile": "Reading minus thermometer",
+        "rate_tile": "Chirps a minute",
+        "worth_tile": "One chirp more adds",
+        "spread_tile": "Crickets from Ohio differ by about",
+        "steady_tile": "With a fixed factor per ten degrees",
+        "self": "Count for yourself",
+        "later": "Only after the count",
+        "silent": "It is silent",
+        "in_f": "{{f}} °F, which is {{c}} °C",
+        "status": {
+          "ready": "Start, and count along for {{s}} seconds.",
+          "counting": "Count along, for {{s}} seconds.",
+          "done": "{{count}} chirps, plus {{add}}: {{reading}}. The thermometer shows {{temp}} °C.",
+          "silent": "At {{temp}} °C it does not sing. Without chirps there is nothing to read.",
+          "wrong": "This recipe does not suit this cricket.",
+          "beyond": "None of Walker's recordings from Ohio was made in such warmth. Here the line is only drawn on.",
+          "below": "None of Walker's recordings from Ohio was made in such cool air. Here the line is only drawn on."
+        }
+      },
+      "sweet": {
+        "why": "Why 13 seconds, and why 40? Walker's line reaches zero chirps at 40.5 °F. And for each degree Fahrenheit, 13.2 seconds bring exactly one chirp more. So whoever counts for 13 seconds counts the degrees above 40.",
+        "celsius": "In Celsius, the same line has its zero at 4.7 °C, and one chirp per degree takes 7.3 seconds. Rounded: 7 seconds, plus 5.",
+        "coarse": "Counting so briefly has its price. One counts whole chirps only, and one more or fewer is a whole degree here. Whoever counts longer reads more finely."
+      },
+      "model": {
+        "intro": "As a cricket warms, it can rub its wings together faster. In the model it is always exactly as warm as the air. Then its beat gives the temperature away.",
+        "line": "The entomologist Thomas Walker recorded crickets from Ohio in the laboratory and laid a straight line through the measurements. Each degree Celsius adds 8.2 chirps a minute, counted from 4.7 °C.",
+        "numbers": "At 20 °C that is 126 chirps a minute, at 25 °C already 167. In Walker's figure 35 recordings can be told apart, between 18 and 31 °C. Of these, 32 lie at most 1 °C from the line, the worst 1.6 °C.",
+        "back": "The recipe is the same line read backwards. Count for exactly 60/k seconds and each chirp is one degree. Then only the zero point has to be added.",
+        "factor": "Many chemical reactions speed up by about the same factor for every ten degrees, called Q₁₀. On Walker's line the cricket chirps 2.0 times as fast at 25 °C as at 15 °C, but at 30 °C only 1.7 times as fast as at 20 °C. So a fixed factor fits only over a stretch.",
+        "bend": "Nature is not quite straight either. Carl and Edward Bessey counted in Nebraska in 1897 and saw that below 60 °F (15.6 °C) the crickets chirp somewhat faster than their line says. They drew a curve there.",
+        "others": "The recipe holds only for the right cricket. In the western US the same species sings faster. Riley's tree cricket looks almost the same and sings far more slowly: at 20 °C the recipe for the east reads 15 °C.",
+        "dolbear": "Dolbear's famous rule, 15 seconds plus 40, does not suit this cricket well either. At 25 °C it reads 27.8 °C. Walker doubted its accuracy. His advice was to compare the local crickets with a thermometer oneself. That holds all the more outside North America, where other species sing.",
+        "ends": "At 48 °F (8.9 °C) B. B. Fulton still heard crickets sing, near their lower limit. The model has them silent below it.",
+        "reaction": "A chemical clock that ticks by itself:",
+        "enzyme": "What makes reactions in the body fast:"
+      },
+      "computed": {
+        "closed": "Everything here is a ready formula, without time steps. The cricket on the page sings exactly in the line's time.",
+        "count": "Only whole chirps are counted. The count begins half a gap before the first one, so it is the number rounded.",
+        "steady": "The dashed curve has a fixed factor for every ten degrees. It meets the line at 15 and 25 °C. At 10 °C it would give 60 chirps a minute instead of 43, at 30 °C 234 instead of 208.",
+        "lines": "The line for the west is Walker's recipe for it, turned round. The one for Riley's cricket is read off his figure, which shows Fulton's data, to about two chirps.",
+        "left_out": "Left out are: differences from cricket to cricket, a cricket warmer or colder than the air, the Besseys' curve in the cold, and pauses in the song. The tones are simplified: the eight or eleven pulses of a chirp follow evenly, at a fixed pitch. Real ones come in small groups, and in warmth they sound higher."
+      },
+      "symbols": {
+        "N": "chirps a minute",
+        "k": "slope of the line: this many more chirps a minute for each degree",
+        "T": "temperature",
+        "T0": "zero of the line: there it would be no chirps",
+        "n": "chirps counted",
+        "t": "counting time",
+        "Q": "factor by which the cricket chirps faster ten degrees on",
+        "N15": "chirps a minute at 15 °C",
+        "Ns": "chirps a minute with a fixed factor",
+        "floor": "rounded down to a whole number"
+      }
+    },
+    "checks": {
+      "cases": {
+        "cricket": {
+          "dolbear": {
+            "title": "Dolbear's own example",
+            "setting": "A cricket with 100 chirps a minute, here at 16.9 °C. Recipe: 15 s, plus 40.",
+            "reads": "Dolbear, 1897: 100 chirps a minute mean 65 °F. That is 18.3 °C.",
+            "why": "Checks the recipe. That the thermometer shows less is due to Dolbear's rule, not to the calculation."
+          },
+          "second": {
+            "title": "The song at 25 °C",
+            "setting": "Eastern US, 25 °C.",
+            "reads": "Walker, “Singing Insects of North America”: about 2.8 chirps a second.",
+            "why": "Checks the line against a second statement by the same researcher. His number is rounded."
+          },
+          "nebraska": {
+            "title": "Four crickets in Nebraska",
+            "setting": "Eastern US, 66.5 °F, which is 19.2 °C.",
+            "reads": "The Besseys counted 122, 121, 122 and 118 chirps a minute for four crickets, 120.8 on average. The line gives 119.",
+            "why": "Checks the line on crickets that did not go into it. Three per cent are allowed: these four alone differ by as much."
+          },
+          "oregon": {
+            "title": "A cricket from Oregon",
+            "setting": "Western US, 71 °F, which is 21.7 °C.",
+            "reads": "Fulton counted 155 chirps a minute in a room. The line for the west gives 158.",
+            "why": "Checks the line for the west. Fulton's cricket from Ohio made 130 in the same room, where Walker's line would give 139: single crickets differ."
+          },
+          "riley": {
+            "title": "The double",
+            "setting": "Riley's tree cricket, 70 °F, which is 21.1 °C.",
+            "reads": "Fulton: only 90 chirps a minute, where the other cricket in Oregon makes 160. The line gives 91.",
+            "why": "Checks that the line read off the figure agrees with Fulton's text."
+          },
+          "doubling": {
+            "title": "Twice as fast in ten degrees",
+            "setting": "Eastern US, from 15 to 25 °C.",
+            "reads": "From Walker's printed line: a factor of 1.97.",
+            "why": "Checks the factor the dashed curve goes by.",
+            "step": "15 °C is 59 °F, 25 °C is 77 °F. Put into Walker's line, they give 84.5 and 166.6 chirps a minute. Divided: 1.97."
+          }
+        }
+      },
+      "symbols": {
+        "cricket_N": "chirps a minute",
+        "cricket_f": "chirps a second",
+        "cricket_F": "temperature in Fahrenheit",
+        "cricket_k": "slope of the line",
+        "cricket_b": "intercept of the line, at 0 °F",
+        "cricket_Q": "factor from 15 to 25 °C",
+        "cricket_N25": "chirps a minute at 25 °C",
+        "cricket_N15": "chirps a minute at 15 °C"
+      }
+    }
+  }
+}

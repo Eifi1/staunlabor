@@ -1,0 +1,151 @@
+{
+  "experiments": {
+    "window": {
+      "at": {
+        "dive": "Vous plongez dans une eau calme et regardez vers le haut. Vous ne voyez le ciel que dans une fenêtre ronde et lumineuse au-dessus de vous – mais tout le ciel y tient, d’un horizon à l’autre.",
+        "mirror": "Autour de la fenêtre, la surface de l’eau est un miroir : elle montre le fond du bassin. Plongez plus profond, et la fenêtre s’élargit à la surface ; l’angle sous lequel vous la voyez reste le même.",
+        "name": "On l’appelle la fenêtre de Snell, d’après la loi de la réfraction de Willebrord Snellius. Un poisson qui regarde vers le haut voit toujours ainsi le monde au-dessus de l’eau."
+      },
+      "section_view": "Le bassin en coupe : des rayons du ciel déviés vers l’œil à la surface et, au-delà de la fenêtre, les lignes de visée que la surface renvoie vers le fond",
+      "up_view": "La vue vers le haut : tout le ciel dans une fenêtre ronde, le fond reflété tout autour",
+      "strip_view": "Le bord de la fenêtre, très étiré : le ciel à l’intérieur, le miroir à l’extérieur, une étroite frange colorée entre les deux",
+      "play": {
+        "title": "Plonger plus profond, regarder en haut",
+        "hint": "Faites glisser l’œil vers le haut ou vers le bas et choisissez l’eau, le verre ou le diamant : voyez la taille de la fenêtre et son ouverture.",
+        "depth": "Profondeur de l’œil",
+        "depth_hint": "À quelle profondeur l’œil se trouve sous la surface. Le bassin a 4 m de profondeur.",
+        "material": "Matière",
+        "materials": {
+          "water": "Eau",
+          "glass": "Verre",
+          "diamond": "Diamant"
+        },
+        "index": "Indice de réfraction",
+        "index_hint": "Pour la lumière jaune. L’eau a 1,333, le verre à vitre 1,52, le diamant 2,417. Plus l’indice est grand, plus la fenêtre est étroite.",
+        "section_caption": "Le bassin en coupe, les graduations du fond tous les 1 m. En clair, les rayons du ciel dans l’eau, d’autant plus clairs que la surface laisse passer de lumière, celui du soleil en doré ; en tirets, celui de l’horizon, qui ne fait que raser. En tirets turquoise, les lignes de visée au-delà de la fenêtre, que la surface renvoie entièrement vers le fond. Faites glisser l’œil vers le haut ou vers le bas.",
+        "up_caption": "La vue vers le haut, dessinée de sorte que des angles égaux depuis la verticale soient à égale distance du centre. Les anneaux en tirets sont tous les 15° au-dessus de l’horizon et se resserrent vers le bord. Le soleil est à 30° de hauteur. Tout autour, le miroir avec les lignes du fond, tous les 1 m.",
+        "strip_caption": "Le bord de la fenêtre, très étiré : à gauche le ciel, à droite le miroir. Les traits en haut montrent où la fenêtre s’arrête pour le bleu ({{blue}} nm) et pour le rouge ({{red}} nm).",
+        "status": "À {{depth}} m de profondeur, tout le ciel tient au-dessus de vous dans un cercle de {{diameter}} m de diamètre. Vous le voyez sous {{across}}° au lieu de 180°.",
+        "mirror_line": "Tout autour, la surface reflète le fond, à partir de {{from}} m du point sous vous."
+      },
+      "figures": {
+        "diameter": "Fenêtre à la surface, diamètre",
+        "across": "Fenêtre, angle total",
+        "critical": "Angle critique, depuis la verticale",
+        "low_sky": "Les 10° les plus bas du ciel, au bord",
+        "straight_up": "Réfléchi à la verticale",
+        "fringe": "Frange, du rouge au bleu"
+      },
+      "chart": {
+        "hint": "Où un point du ciel apparaît sous l’eau, mesuré depuis la verticale, selon sa hauteur au-dessus de l’horizon, pour l’indice {{index}} ; en tirets, sans eau. Avec cela, la part de sa lumière qui entre dans l’eau.",
+        "seen": "Sous l’eau",
+        "straight": "Sans eau",
+        "light": "Lumière dans l’eau",
+        "angle": "Angle depuis la verticale",
+        "elevation": "Hauteur au-dessus de l’horizon"
+      },
+      "model": {
+        "intro": "La lumière du ciel arrive sur l’eau sous tous les angles jusqu’à 90° de la verticale. En entrant, elle est déviée vers la verticale, d’autant plus qu’elle arrive rasante.",
+        "snell": "La loi de la réfraction (de Snell) : la lumière d’un point situé à ε au-dessus de l’horizon arrive à α de la verticale et continue dans l’eau à θ.",
+        "critical": "Même la lumière de l’horizon, α = 90°, n’entre pas plus inclinée que l’angle critique θc : 48,6° pour l’eau. Tout le ciel tient donc dans un cône de 2θc, environ 97°.",
+        "radius": "Ce cône coupe la surface selon un cercle. L’œil étant à la profondeur d, son rayon est r : pour l’eau, 1,13 fois la profondeur.",
+        "squeeze": "Le ciel est comprimé vers le bord, comme dans un objectif fisheye : sa moitié supérieure, de 45° à 90° au-dessus de l’horizon, n’occupe que les 32° du milieu ; les 10° les plus bas tiennent à moins de 1° du bord, les 20° les plus bas à moins de 3,8°.",
+        "fresnel": "Les formules de Fresnel disent combien de lumière traverse la surface, pour la lumière non polarisée la moyenne des deux polarisations. Plus la lumière est rasante, plus elle est réfléchie : depuis 10° au-dessus de l’horizon, environ deux tiers entrent dans l’eau, depuis 5° deux cinquièmes, depuis l’horizon rien. C’est pourquoi le bord de la fenêtre est sombre.",
+        "normal": "À la verticale, la surface ne réfléchit que cette part : 2 % pour l’eau.",
+        "mirror": "Si l’œil regarde plus loin que θc de la verticale, sa ligne de visée atteint la surface au-delà de l’angle critique et est entièrement réfléchie (réflexion totale interne). Là, la surface montre le fond, à x du point sous l’œil, H étant la profondeur du bassin : l’œil à 2 m dans un bassin de 4 m, à partir de 6,8 m.",
+        "cauchy": "La lumière bleue est un peu plus déviée que la rouge. La page prend l’indice selon Cauchy, à partir de l’indice à la raie jaune du sodium ; pour l’eau, B = 3140 nm².",
+        "colours": "La fenêtre est donc un peu plus étroite pour le bleu que pour le rouge : dans l’eau, elle s’arrête à 48,4° pour le bleu (486 nm) et à 48,7° pour le rouge (656 nm). Sur son bord le plus extérieur, large de 0,29°, seule la lumière rouge passe encore : une étroite frange colorée. Dans le verre (1,52), la fenêtre fait 82,3°, dans le diamant (2,417) seulement 48,9°."
+      },
+      "symbols": {
+        "alpha": "angle de la lumière dans l’air, depuis la verticale",
+        "epsilon": "hauteur du point au-dessus de l’horizon",
+        "n": "indice de réfraction (air : 1)",
+        "theta": "angle dans l’eau, depuis la verticale",
+        "theta_c": "angle critique",
+        "r": "rayon de la fenêtre à la surface",
+        "d": "profondeur de l’œil",
+        "t": "part de la lumière qui entre dans l’eau",
+        "r_sp": "part réfléchie, pour chacune des deux polarisations",
+        "r0": "part réfléchie, à la verticale",
+        "x": "distance du fond reflété au point sous l’œil",
+        "h": "profondeur du bassin",
+        "n_lambda": "indice de réfraction à la longueur d’onde λ",
+        "n_d": "indice de réfraction à la raie du sodium",
+        "b": "combien l’indice augmente vers le bleu",
+        "lambda": "longueur d’onde",
+        "lambda_d": "longueur d’onde de la raie du sodium, 589,3 nm"
+      },
+      "sweet": {
+        "trick": "L’astuce : l’eau dévie toute la lumière vers la verticale, la lumière rasante plus que toute autre. Ainsi, la moitié du ciel, large de 180°, tient dans un cône de 97°. Plus bas, le cône reste aussi ouvert ; il coupe seulement la surface plus loin. C’est pourquoi la fenêtre grandit avec la profondeur : à 1 m, elle a 2,27 m de large, à 2 m le double.",
+        "rim": "Au bord, le ciel bas se resserre, et c’est là que passe le moins de lumière. Juste à côté commence le miroir, qui renvoie toute la lumière."
+      },
+      "computed": {
+        "system": "Rien n’est calculé pas à pas ici : chaque nombre découle directement de la loi de la réfraction, des formules de Fresnel et de la réflexion. Le calcul se fait dans votre navigateur, avec les mêmes formules que le moteur de la page.",
+        "colour": "Les couleurs de la vue vers le haut : pour chaque longueur d’onde de la lumière visible, la page prend autant de lumière du jour que la surface en laisse passer à cette couleur, et autant du fond qu’elle en réfléchit. L’observateur de référence de la CIE en fait la couleur à l’écran.",
+        "left_out": "Laissé de côté : les vagues – une surface ridée brise la fenêtre, ici elle est parfaitement lisse ; la couleur et la luminosité propres du ciel, ici blanc et partout également clair ; le bleu de l’eau et la lumière qu’elle diffuse, qui voile la fenêtre en eau trouble ; le masque de plongée, qui met de l’air devant l’œil ; le scintillement du soleil."
+      }
+    },
+    "checks": {
+      "cases": {
+        "window": {
+          "critical": {
+            "title": "L’angle critique de l’eau",
+            "setting": "L’installation : de l’eau d’indice 1,333, l’œil à 2 m ; l’angle depuis la verticale à partir duquel la page montre le miroir au lieu du ciel.",
+            "reads": "À partir de l’angle critique arcsin(n₂/n₁), il n’y a plus de lumière réfractée. De l’eau (1,333) vers l’air (1), cela fait 48,6°.",
+            "why": "Vérifie où la page passe du ciel au miroir : à 48,6066°, trouvé par dichotomie entre 30° et 70°."
+          },
+          "span": {
+            "title": "La fenêtre fait 97°",
+            "setting": "Comme ci-dessus.",
+            "reads": "Sous l’eau, tout le ciel tient dans un cône deux fois plus ouvert que l’angle critique : la fenêtre comprime les 180° au-dessus de l’eau en 97°.",
+            "why": "Vérifie l’angle total de la fenêtre que donne la page : 97,21°."
+          },
+          "squeeze": {
+            "title": "Le ciel se resserre vers le bord",
+            "setting": "Comme ci-dessus ; un point du ciel à 20° au-dessus de l’horizon.",
+            "reads": "La lumière qui arrive sur l’eau à 70° de la verticale continue dans l’eau à 44,8°. Un point à 20° au-dessus de l’horizon apparaît donc à 3,8° du bord de la fenêtre, un point à 10° à 1° seulement.",
+            "why": "Vérifie l’effet fisheye : à quel point la page rapproche le ciel bas du bord, 3,78° avant l’endroit où elle passe au miroir."
+          },
+          "radius": {
+            "title": "La fenêtre à la surface",
+            "setting": "Comme ci-dessus : l’œil à 2 m sous la surface.",
+            "reads": "La fenêtre est un cône autour de la verticale, deux fois plus ouvert que l’angle critique.",
+            "why": "Vérifie où la page fait arriver le rayon de l’horizon sur la surface : à 2,27 m du point au-dessus de l’œil.",
+            "step": "La source donne le cône de demi-angle θc. Il coupe la surface, à d au-dessus de l’œil, selon un cercle ; dans le triangle rectangle formé par la profondeur et le rayon, tan θc = r/d, donc r = d·tan θc."
+          },
+          "straight_up": {
+            "title": "À la verticale, l’eau réfléchit 2 %",
+            "setting": "Comme ci-dessus ; la lumière verticale venant d’en haut, au milieu de la fenêtre.",
+            "reads": "À la verticale, il n’y a pas de différence entre les polarisations, et la part réfléchie vaut ((n₁ − n₂)/(n₁ + n₂))². Plus la lumière est rasante, plus elle est réfléchie, et à l’horizon la luminosité de la fenêtre tombe à zéro.",
+            "why": "Vérifie les formules de Fresnel, telles que la page les applique partout, à leur point le plus simple : 2,04 % réfléchis, 98 % entrent dans l’eau."
+          },
+          "fringe": {
+            "title": "La frange colorée du bord",
+            "setting": "Comme ci-dessus : de l’eau, le rouge à la raie C de Fraunhofer (656,3 nm), le bleu à la raie F (486,1 nm).",
+            "reads": "L’indice de l’eau distillée à 20 °C, mesuré par Daimon et Masumura, sous forme de formule en fonction de la longueur d’onde. Avec lui, l’angle critique change, et donc le bord de la fenêtre, d’une couleur à l’autre.",
+            "why": "Vérifie la frange telle que la page la calcule avec les deux termes de Cauchy : 0,2916° entre le bord rouge et le bord bleu ; dans l’eau mesurée, 0,2906°, un tiers de pour cent de moins.",
+            "step": "De la formule de la source, les indices en C et en F (la longueur d’onde en µm) ; pour chacun, l’angle critique arcsin(1/n) ; la frange est leur différence, δ = arcsin(1/n_C) − arcsin(1/n_F)."
+          }
+        }
+      },
+      "symbols": {
+        "window_critical": "angle critique, depuis la verticale",
+        "window_n1": "indice de réfraction de l’eau",
+        "window_n2": "indice de réfraction de l’air",
+        "window_across": "angle total de la fenêtre",
+        "window_from_edge": "distance au bord de la fenêtre",
+        "window_refraction": "angle dans l’eau, depuis la verticale",
+        "window_incidence": "angle dans l’air, depuis la verticale",
+        "window_elevation": "hauteur au-dessus de l’horizon",
+        "window_radius": "rayon de la fenêtre à la surface",
+        "window_depth": "profondeur de l’œil",
+        "window_straight_up": "part réfléchie à la verticale",
+        "window_air": "indice de réfraction de l’air",
+        "window_fringe": "largeur de la frange colorée",
+        "window_nCF": "indice de réfraction en C (656,3 nm) et en F (486,1 nm)",
+        "window_lambda": "longueur d’onde",
+        "window_sellmeier": "coefficients de la source : Bᵢ sans unité, Cᵢ en µm²"
+      }
+    }
+  }
+}

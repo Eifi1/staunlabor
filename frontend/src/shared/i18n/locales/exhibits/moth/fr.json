@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "moth": {
+      "at": {
+        "black": "La phalène du bouleau est un papillon de nuit, clair tacheté de noir. En 1848, on en captura une noire vivante à Manchester, une rareté. Moins de cinquante ans plus tard, 98 % y auraient été noires. Aucune n’avait changé de couleur : les noires avaient plus de descendants.",
+        "birds": "Le jour, elle reste immobile sur les branches et les troncs. Sur une écorce à lichens, la claire se remarque à peine, sur une écorce noircie, la sombre, et les oiseaux mangent ce qu’ils voient. Quand l’air est devenu plus propre, tout s’est inversé : à Caldy Common, près de Liverpool, 93 % des phalènes capturées étaient encore sombres en 1959, 12 % en 1998.",
+        "play": "Ici, cent phalènes sont posées sur un tronc, et chaque année est une génération. Vous décidez de ce que rapporte un bon camouflage, du moment où l’air devient propre et du nombre de phalènes claires qui arrivent de la campagne."
+      },
+      "view_bark": "Cent phalènes sur un tronc, sombres et claires, l’écorce couverte de suie ou propre",
+      "view_course": "La part des phalènes sombres de 1848 à 2048 avec les comptages de Caldy Common",
+      "view_race": "La part des phalènes sombres au fil des ans, une fois avec la version sombre dominante, une fois avec elle récessive",
+      "scene": {
+        "sooty": "{{year}} : écorce noircie",
+        "clean": "{{year}} : écorce propre",
+        "dark": "sombres : {{n}} sur 100"
+      },
+      "chart": {
+        "axis_dark": "phalènes sombres (%)",
+        "axis_year": "année",
+        "sooty": "air chargé de suie",
+        "clean": "air propre"
+      },
+      "race": {
+        "axis_years": "années",
+        "dominant": "dominante :",
+        "recessive": "récessive :",
+        "half": "moitié après {{years}} ans"
+      },
+      "play": {
+        "title": "Deux siècles sur le tronc",
+        "hint": "Laissez passer les années, six par seconde, ou sautez avec « +10 ans ». Sur le tronc noirci, ce sont les phalènes claires qui se remarquent, dès 1974 les sombres. Mettez ensuite les arrivées à zéro et recommencez : les claires reviennent-elles aussi ainsi ?",
+        "one": "+1 an",
+        "ten": "+10 ans",
+        "reveal": "Montrer le gène clair caché",
+        "reveal_hint": "Un point jaune sur chaque phalène sombre qui porte aussi une version claire du gène. Les oiseaux n’en voient rien.",
+        "year": "Année",
+        "sooty": "Descendants des sombres dans la suie",
+        "sooty_hint": "Autant, là où un même nombre de phalènes claires en a 100. 100 signifie : aucune différence. Le repère : 150, la valeur de Haldane en 1924.",
+        "clean": "Descendants des sombres dans l’air propre",
+        "clean_hint": "Autant, là où un même nombre de phalènes claires en a 100. Avec 85, le modèle est proche des comptages.",
+        "newcomers": "Arrivées de la campagne par an",
+        "newcomers_hint": "Autant de phalènes sur cent viennent chaque année de lieux qui n’ont jamais connu la suie. Dans le modèle, toutes sont claires.",
+        "clears": "Air propre dès",
+        "clears_hint": "Dans le modèle, l’air devient propre d’un seul coup. En réalité, il a fallu bien des années.",
+        "start": "Phalènes sombres en 1848",
+        "start_hint": "Personne ne les a comptées alors. Le repère : 1 %, l’hypothèse de Haldane.",
+        "caption_bark": "Cent phalènes, une pour chaque pour cent. Les mieux camouflées sont difficiles à voir ici aussi, c’est voulu. Dehors, elles ne sont pas si serrées.",
+        "caption_course": "La part des phalènes sombres, en trait épais jusqu’à l’année choisie. Fond gris : les années de suie. Points : ce qui a été compté à Caldy Common, près de Liverpool, de 1959 à 1998.",
+        "dark_tile": "Phalènes sombres",
+        "genes_tile": "Version claire parmi toutes les copies du gène",
+        "hidden_tile": "Sombres avec une version claire cachée",
+        "peak_tile": "Plus forte part de sombres",
+        "half_tile": "Années dès 1848 jusqu’à ce que la moitié soit sombre",
+        "back_tile": "Années d’air propre jusqu’à repasser sous la moitié",
+        "misfit_tile": "Écart aux comptages, points de pourcentage",
+        "status": {
+          "rising": "{{year}}, air chargé de suie : {{dark}} % des phalènes sont sombres, et leur part augmente.",
+          "level": "{{year}}, air chargé de suie : {{dark}} % des phalènes sont sombres. D’une année à l’autre, presque plus rien ne change.",
+          "thinning": "{{year}}, air chargé de suie : {{dark}} % des phalènes sont sombres, et leur part diminue. L’arrivée des claires pèse plus que le camouflage des sombres.",
+          "waiting": "{{year}}, air propre, et pourtant {{dark}} % des phalènes sont sombres. {{genes}} % des copies du gène sont claires, mais seulement {{pale}} % des phalènes.",
+          "falling": "{{year}}, air propre : {{dark}} % des phalènes sont encore sombres, et leur part diminue.",
+          "gone": "{{year}}, air propre : les phalènes sombres sont une rareté, {{dark}} %.",
+          "still": "{{year}} : {{dark}} % des phalènes sont sombres. Sombres et claires ont autant de descendants, et aucune n’arrive : rien ne bouge tant que l’air reste le même."
+        }
+      },
+      "model": {
+        "intro": "Dans ce modèle, un seul gène décide de la couleur. Chaque phalène en porte deux copies, l’une de la mère, l’autre du père, et il en existe deux versions, une sombre et une claire. Une seule copie sombre rend toute la phalène sombre : la version sombre est dominante, la claire récessive. La page « Les petits pois de Mendel » montre comment les copies se transmettent.",
+        "seen": "Une phalène n’est claire qu’avec deux copies claires. Si les phalènes s’accouplent sans égard à la couleur, cela arrive avec la probabilité p fois p. Toutes les autres sont sombres.",
+        "step": "Voilà comment change la part de la version sombre en un an, le temps d’une génération. Pour chaque descendant d’une phalène claire, il y a w descendants d’une sombre. Avec w = 1, q reste ce qu’il est ; si w est plus grand, q augmente, s’il est plus petit, q diminue.",
+        "haldane": "Le calcul est de J. B. S. Haldane. En 1924, il supposa qu’à Manchester 1 % des phalènes peut-être étaient sombres en 1848, et 99 % cinquante générations plus tard. Il conclut que les sombres avaient dû avoir 50 % de descendants en plus. C’était bien plus de sélection qu’on n’en prêtait jusque-là à l’évolution. Calculé année par année, 43 % suffisent, et avec 50 %, il faut 45 ans. Les 1 % et les 99 % étaient toutefois estimés, non comptés.",
+        "hidden": "Voilà la part des phalènes sombres qui portent aussi une copie claire. Rien ne le montre, mais elles la transmettent.",
+        "hidden_numbers": "Si 9 % des phalènes sont claires, 30 % de toutes les copies le sont, et 46 % des phalènes sombres en portent une. Sur dix copies claires, sept se trouvent dans des phalènes sombres sans qu’on les voie.",
+        "floor": "Dans l’air chargé de suie, la part des phalènes claires baisse jusqu’à ce reste si chaque année une part m arrive de lieux propres. Les arrivées remplacent alors juste ce que la sélection enlève.",
+        "floor_numbers": "Avec 3 % d’arrivées et w = 1,5, cela fait 9 %. À Caldy Common, de 1959 à 1970, 6 à 11 % des phalènes étaient claires chaque année. Sans arrivées, il y en aurait moins de 0,1 % en 1974 dans ce modèle, et en 2048, malgré l’air propre, 99,8 % seraient encore sombres.",
+        "birds": "Est-ce vraiment l’œuvre des oiseaux ? Pendant six étés, Michael Majerus a lâché de nuit 4864 phalènes dans son jardin près de Cambridge, où l’air était propre. Quatre heures après le lever du soleil, 29 % des sombres et 21 % des claires manquaient. Il a vu neuf espèces d’oiseaux en manger. L’analyse, parue en 2012 après sa mort, donne aux sombres une chance de survivre à la journée plus faible de 9 %, avec une incertitude de 3 à 16 %.",
+        "dispute": "Une dispute avait précédé. Dans les années 1950, Bernard Kettlewell avait montré que les oiseaux prennent plus souvent les phalènes voyantes. On a reproché à juste titre à ses expériences d’avoir posé trop de phalènes à la fois sur des troncs. Qu’il ait triché, comme un livre l’a affirmé plus tard, les auteurs de 2012 le jugent sans fondement. Majerus a voulu éviter ces défauts et a trouvé la même différence. Les troncs ne sont d’ailleurs pas si aberrants : sur 135 phalènes qu’il a trouvées dans les arbres, 48 étaient sur le tronc.",
+        "real": "Dehors, c’est plus embrouillé qu’ici. Il existe des formes intermédiaires, et la suie n’était pas partout aussi épaisse. On ne sait qu’à peu près jusqu’où les phalènes et leurs chenilles se déplacent, et la question reste ouverte de savoir si autre chose que le camouflage a aidé les sombres. Que les oiseaux aient joué le premier rôle est tenu pour bien établi."
+      },
+      "computed": {
+        "system": "Tout le modèle est un seul nombre, la part q de la version sombre, et une règle qui en fait la part de l’année suivante. Votre navigateur l’applique 200 fois de suite, de 1848 à 2048.",
+        "year": "D’abord la sélection, puis les arrivées, qui réduisent la part des copies sombres de la fraction m. Dans la suie vaut une valeur de w, dans l’air propre l’autre.",
+        "curve": "Des pas annuels, on peut aussi faire une courbe lisse, donc de la règle une équation différentielle, et celle-ci se résout à la main. Cela convient tant que les phalènes sombres et claires ont presque autant de descendants. Ici, la différence est grande : si 1 % doit devenir 99 % en cinquante ans, la courbe demande 49 % de descendants en plus, les pas annuels seulement 43 %.",
+        "misfit": "Un réglage convient-il aux 40 comptages de Caldy Common ? A est la moyenne quadratique des 40 écarts, en points de pourcentage.",
+        "fit": "Avec les valeurs du début, cela fait 2,4 points de pourcentage, sans arrivées 46. Ce n’est pas une prédiction : les arrivées, l’année 1974 et les 85 descendants sont choisis pour que la courbe passe près des points, et d’autres valeurs conviennent presque aussi bien, par exemple 2,5 %, 1973 et 83. À partir de séries de comptages comme celle-ci, on a estimé le désavantage des sombres à 8 à 35 %, selon le lieu et l’époque ; ici, il est de 15 %.",
+        "left_out": "Sont laissés de côté le hasard, qui décide quand il ne reste que quelques animaux (la page « Le hasard dans l’hérédité » le montre), les formes intermédiaires, rangées avec les claires dans les comptages, les différences d’un bois à l’autre, les phalènes sombres parmi les arrivées et tout ce qui, hors la couleur, aide ou nuit."
+      },
+      "sweet": {
+        "eyes": "Une espèce peut changer en quelques décennies si la différence compte beaucoup et si elle se voit. Car les oiseaux mangent des phalènes, pas des gènes. Une copie sombre se montre sur chaque phalène qui la porte et l’aide dès le premier jour. Une copie claire à côté d’une sombre, personne ne la voit.",
+        "race": "Une comparaison dans la suie montre combien cela compte : une copie sur mille est sombre, et les phalènes sombres ont 50 % de descendants en plus. Après 16 ans, la moitié des phalènes sont sombres. Si la version sombre était récessive, deux de ces copies rares devraient d’abord se rencontrer dans une même phalène. Il faudrait alors 2020 ans pour arriver à la moitié.",
+        "caption": "La part des phalènes sombres, calculée à partir d’une copie sombre sur mille, sans arrivées. Sur l’axe du temps, chaque pas est dix fois plus long que le précédent.",
+        "back": "C’est pourquoi le retour n’est pas l’aller à l’envers. Dans l’air propre, la version claire a l’avantage, mais là où presque toutes les phalènes sont sombres, elle est presque toujours cachée. Sans arrivées, les claires ne reviendraient dans ce modèle qu’après plus de deux siècles. La version sombre, elle, ne peut pas se cacher : rare et désavantagée, elle voit sa part diminuer chaque année de plus d’un sixième avec les valeurs du début."
+      },
+      "symbols": {
+        "D": "part des phalènes sombres",
+        "p": "part de la version claire parmi toutes les copies du gène, p = 1 − q",
+        "q": "part de la version sombre",
+        "q1": "part de la version sombre un an plus tard",
+        "qn": "part de la version sombre l’année n",
+        "w": "descendants d’une phalène sombre pour chacun d’une claire",
+        "h": "part des sombres qui portent aussi une copie claire",
+        "pR": "part des phalènes claires qui reste",
+        "m": "part des phalènes qui arrivent chaque année, toutes claires",
+        "A": "écart aux comptages",
+        "Z": "part comptée des phalènes sombres la même année"
+      }
+    },
+    "checks": {
+      "cases": {
+        "moth": {
+          "year": {
+            "title": "Une année de sélection à la main",
+            "setting": "1 % de phalènes sombres en 1848, 150 descendants pour 100, sans arrivées ; l’année 1849.",
+            "reads": "Cook et Turner 2020 écrivent ainsi la règle de Haldane : si pour chaque copie claire 1 + s copies sombres passent à la génération suivante, qₙ devient la part (1 + s)qₙ/[1 + s·qₙ(2 − qₙ)].",
+            "why": "Vérifie le pas annuel sur lequel repose tout le reste. De 1 % de phalènes sombres, on passe à 1,49 %."
+          },
+          "fifty": {
+            "title": "Les cinquante générations de Haldane",
+            "setting": "1 % de phalènes sombres en 1848, 150 descendants pour 100, sans arrivées ; l’année 1898.",
+            "reads": "Cook et Turner 2020 : Haldane supposa 1 % en 1848 et 99 % après 50 générations, une par an. Les sombres auraient dû avoir 50 % de descendants de plus que les claires.",
+            "why": "Vérifie combien d’années il faut de 1 à 99 %. Ici, il en faut 45, car refait, le calcul donne 43 % de descendants en plus pour cinquante. Le but est flou : 98 % sont atteints après 35 ans. On admet 15 %."
+          },
+          "hidden": {
+            "title": "Quatre sur dix portent les deux",
+            "setting": "Air chargé de suie, avec tant d’arrivées que 94,2 % des phalènes sont sombres ; l’année 1959.",
+            "reads": "Cook et Turner 2020 : quand 94,2 % des phalènes du Wirral étaient sombres, environ 40 % des sombres portaient aussi une copie claire, si l’on estime la part de la version claire par la racine de la part des phalènes claires.",
+            "why": "Vérifie les copies claires cachées. La racine de 5,8 % est 24,1 %, ce qui donne 38,8 %. La source donne un chiffre arrondi à la dizaine ; on admet une demi-dizaine, 12,5 %."
+          },
+          "floor": {
+            "title": "Les claires ne disparaissent jamais tout à fait",
+            "setting": "150 descendants pour 100, 3 % d’arrivées par an ; 1973, la dernière année de suie.",
+            "reads": "Cook et Turner 2020 donnent la règle pour une année sans arrivées. Avec elles, il reste des copies sombres la part 1 − m.",
+            "why": "Vérifie le reste de phalènes claires que maintiennent les arrivées, après 125 ans de suie : 9 %.",
+            "step": "La part des copies sombres reste la même quand w + (1 − w)p² = (1 − m)w. Résolu pour p², cela donne m·w/(w − 1)."
+          },
+          "half": {
+            "title": "1985 : encore une bonne moitié",
+            "setting": "Les valeurs du début ; l’année 1985.",
+            "reads": "Grant et Clarke 1999, tableau 1, Caldy Common 1985 : en juin 189 phalènes sombres et 144 autres, en juillet 271 et 256.",
+            "why": "Vérifie le milieu du recul sur le plus grand comptage des années 1980, 460 sur 860. Le hasard disperse une telle part de 1,7 point de pourcentage ; on admet le double, 6,4 %. Le modèle a été ajusté à ces comptages."
+          },
+          "quarter": {
+            "title": "1991 : encore un quart",
+            "setting": "Les valeurs du début ; l’année 1991.",
+            "reads": "Clarke, Clarke et Grant 1993 : sur 933 phalènes capturées en 1991 dans le Wirral, près de Liverpool, seules 25,8 % étaient encore sombres.",
+            "why": "Vérifie le modèle six ans plus tard. Le hasard disperse une telle part de 1,4 point de pourcentage ; on admet le double, 11 %. Ce comptage aussi est de ceux auxquels le modèle a été ajusté."
+          }
+        }
+      },
+      "symbols": {
+        "moth_q0": "part de la version sombre en 1848, 1 − √0,99",
+        "moth_q1": "part de la version sombre un an plus tard",
+        "moth_s": "avantage des phalènes sombres, s = w − 1 = 0,5",
+        "moth_D1": "part des phalènes sombres en 1849",
+        "moth_Dn": "part des phalènes sombres après n ans",
+        "moth_n": "années depuis 1848 ; on cherche la première où c’est vrai",
+        "moth_h": "part des sombres qui portent aussi une copie claire",
+        "moth_p": "part de la version claire parmi toutes les copies",
+        "moth_pR": "part des phalènes claires qui reste",
+        "moth_m": "part des phalènes qui arrivent chaque année",
+        "moth_w": "descendants d’une phalène sombre pour chacun d’une claire",
+        "moth_Z": "part comptée des phalènes sombres"
+      }
+    }
+  }
+}

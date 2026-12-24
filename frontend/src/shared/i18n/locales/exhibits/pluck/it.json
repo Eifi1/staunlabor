@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "pluck": {
+      "at": {
+        "string": "Su una lunga cassa è tesa una corda d’acciaio, dal capotasto al ponticello. Un tasto scorre sotto di essa e la preme; allora suona solo la parte fra il tasto e il ponticello. Accorciata a due terzi, suona una quinta più alta; a metà, un’ottava.",
+        "pluck": "Spostate la corda con un dito e lasciatela andare: una volta al centro, una volta vicino al ponticello. Entrambe le volte la nota è la stessa. La corda suona anche uguale?"
+      },
+      "view_string": "La corda fra capotasto e ponticello, il tasto sotto; la corda disegnata al rallentatore",
+      "view_harmonics": "L’intensità delle prime dodici armoniche; mancano: {{missing}}",
+      "view_trick": "I primi sei modi della corda e il punto di pizzico",
+      "play": {
+        "title": "Pizzicare la corda",
+        "hint": "Prendete la corda in un punto qualsiasi fra il tasto e il ponticello, spostatela e lasciatela andare. Fate scorrere il tasto. Che cosa cambia se pizzicate al centro invece che vicino al ponticello?",
+        "caption": "A destra il ponticello, a sinistra il capotasto, in mezzo il tasto. La corda disegnata {{slow}} volte più lenta di come vibra e {{taller}} volte più alta di quanto si sposta. Tratteggiato, il parallelogramma che percorrono i suoi due spigoli.",
+        "pluck": "Pizzica",
+        "at": "Punto di pizzico, frazione della lunghezza dal ponticello",
+        "at_hint": "Il 50 % è il centro. La pagina parte da un quinto (20 %). Il punto scatta a centoventesimi della lunghezza, così metà, terzo e quinto si colgono esattamente.",
+        "height": "Spostamento nel punto di pizzico",
+        "height_hint": "Al massimo 1 cm, meno vicino a un estremo: la corda non sale mai più ripida di 1 a 10, altrimenti il pizzico la allungherebbe in modo sensibile.",
+        "fret": "Tasto: frazione della corda che suona",
+        "fret_hint": "Il 100 % è la corda a vuoto. Due terzi danno la quinta, tre quarti la quarta, metà l’ottava, un quarto due ottave.",
+        "sound_hint": "Suona le prime {{count}} armoniche come toni sinusoidali, ciascuna forte quanto tira sul ponticello; le più alte si spengono prima (ipotesi). Pizzicate per sentirlo.",
+        "volume": "Volume",
+        "tone": "Fondamentale",
+        "ratio": "Volte la corda a vuoto",
+        "interval": "Sopra la corda a vuoto",
+        "swing": "Ampiezza della 1ª armonica",
+        "bridge": "ponticello",
+        "nut": "capotasto",
+        "fret_label": "tasto",
+        "status": {
+          "held": "Tenuta a {{at}} della lunghezza dal ponticello, spostata di {{h}} mm. Lasciarla andare la pizzica.",
+          "missing": "Pizzicata a {{at}}: fondamentale {{hz}} Hz. Mancano le armoniche {{list}}.",
+          "none": "Pizzicata a {{at}}: fondamentale {{hz}} Hz. Delle prime dodici armoniche non ne manca nessuna."
+        },
+        "verdict": "La stessa nota, un altro timbro. Il punto in cui pizzicate non cambia la fondamentale: la fissano lunghezza, tensione e massa. Cambia quanto forte suona con essa ogni armonica. Al centro mancano tutte le pari, prima l’ottava; vicino al ponticello molte acute suonano forti quasi quanto la fondamentale, e il suono diventa chiaro e tagliente.",
+        "second": "Trazione della 2ª armonica, frazione della 1ª",
+        "third": "Trazione della 3ª armonica, frazione della 1ª"
+      },
+      "harmonics": {
+        "axis": "Numero dell’armonica",
+        "caption": "Le prime dodici armoniche. Pieno: la loro ampiezza; contorno: la loro trazione sul ponticello, che suona l’altoparlante; entrambe come frazione di quella della prima. Una croce: questa armonica ha un nodo nel punto di pizzico e manca."
+      },
+      "change": {
+        "title": "Cambiare la corda",
+        "hint": "Tensione e massa per metro, come quando si accorda e si cambia la corda. La lunghezza la fissa il tasto.",
+        "tension": "Tensione",
+        "tension_hint": "La pagina parte da 121 N. Quattro volte tanto dà l’ottava sopra, un quarto l’ottava sotto.",
+        "density": "Massa per metro",
+        "density_hint": "La pagina parte da 2,5 g al metro. Una corda quattro volte più pesante suona un’ottava più bassa.",
+        "speed": "Velocità delle onde",
+        "open": "Fondamentale della corda a vuoto",
+        "period": "Un’oscillazione della corda a vuoto"
+      },
+      "model": {
+        "intro": "La corda della pagina è lunga 1 m, pesa 2,5 g al metro ed è tesa con 121 N. Le onde la percorrono a 220 m/s. Nella sua nota più bassa fra gli estremi sta mezza onda: 110 Hz, il la due ottave sotto 440 Hz. Con essa suonano i suoi multipli interi, le armoniche.",
+        "tone": "La fondamentale da lunghezza, tensione e massa per metro, le leggi di Mersenne; l’n-esima armonica oscilla n volte più veloce. Quattro volte la tensione o un quarto della massa alza la nota di un’ottava.",
+        "fret": "Il tasto lascia suonare la frazione s della corda, e la fondamentale sale come 1/s. Accorciata a due terzi suona a 165 Hz, una quinta sopra la corda a vuoto (3 : 2, 702,0 cent); a tre quarti a 146,7 Hz, una quarta (4 : 3, 498,0 cent); a metà a 220 Hz, un’ottava; a un quarto a 440 Hz.",
+        "interval": "Quanto la nota premuta sta sopra quella della corda a vuoto: come rapporto e in cent, 1200 cent per ottava.",
+        "pluck": "Per pizzicarla, la corda viene spostata di h alla distanza p = β·L dal ponticello e lasciata andare da ferma. All’inizio è un triangolo. Scritta come somma dei suoi modi sin(nπx/L), ogni armonica riceve la sua ampiezza aₙ e oscilla alla sua frequenza.",
+        "series": "La corda come somma delle sue armoniche. Ciascuna riceve tanto quanto la sua forma si sposta nel punto di pizzico, diviso per n². A un quinto e con 5 mm, la prima oscilla di 3,72 mm, la seconda di 1,51 mm, la terza di 0,67 mm.",
+        "young": "Se un’armonica ha un nodo nel punto di pizzico, sin(nπβ) = 0: manca del tutto. Pizzicata al centro mancano tutte le pari; la prima oscilla di 8h/π² = 4,05 mm, la terza di un nono di questo. A un quinto mancano la quinta e la decima, a un terzo la terza, la sesta, la nona e la dodicesima. Lo scoprì Thomas Young verso il 1800.",
+        "motion": "Il disegno non ha bisogno della somma. Lasciato andare, il triangolo si divide in due metà che corrono a sinistra e a destra e tornano capovolte dagli estremi. Fra due spigoli che si allontanano dal punto di pizzico, la corda resta dritta. Gli spigoli percorrono un parallelogramma: il triangolo e la sua immagine speculare capovolta.",
+        "dalembert": "La corda come media di due onde che corrono nei due versi a v (d’Alembert). y₀* è il triangolo prolungato capovolto a ogni estremo, in modo che si ripeta ogni 2L.",
+        "mirrored": "Dopo mezza oscillazione, a 110 Hz dopo 4,5 ms, la corda è il triangolo capovolto e specchiato da un estremo all’altro. Pizzicata a un quinto, la sua punta sta ora a 0,8 m dal ponticello, 5 mm sotto la posizione di riposo."
+      },
+      "symbols": {
+        "f1": "fondamentale",
+        "fn": "frequenza dell’n-esima armonica",
+        "n": "numero dell’armonica",
+        "L": "lunghezza che suona, dal tasto al ponticello",
+        "T": "tensione della corda",
+        "mu": "massa della corda per metro",
+        "s": "frazione della corda che suona",
+        "L0": "lunghezza della corda a vuoto, dal capotasto al ponticello",
+        "f10": "fondamentale della corda a vuoto",
+        "delta": "intervallo sopra la corda a vuoto",
+        "y": "spostamento della corda",
+        "x": "punto sulla corda, dal ponticello",
+        "t": "tempo dal rilascio",
+        "an": "ampiezza dell’n-esima armonica",
+        "h": "spostamento nel punto di pizzico",
+        "beta": "punto di pizzico: distanza p dal ponticello, come frazione della lunghezza",
+        "y0s": "il triangolo, prolungato capovolto agli estremi",
+        "v": "velocità delle onde",
+        "y0": "la corda al rilascio, il triangolo",
+        "Fn": "trazione dell’n-esima armonica sul ponticello",
+        "An": "intensità dell’n-esima armonica nell’altoparlante",
+        "hmax": "lo spostamento massimo, 1 cm",
+        "tau": "tempo di smorzamento della prima armonica, ipotizzato"
+      },
+      "computed": {
+        "system": "La pagina non ha bisogno di un ciclo temporale: forma, ampiezze e note sono formule chiuse, calcolate nel vostro browser con le stesse formule del motore di calcolo della pagina. La corda è disegnata come rette per i suoi estremi e i suoi spigoli; questa è la corda, esattamente, senza serie.",
+        "pull": "Ciò che la cassa sente è la trazione della corda sul ponticello: la tensione per la sua pendenza lì. Ogni armonica tira n volte più forte di quanto dica la sola ampiezza; la sua trazione cala come 1/n, la sua ampiezza come 1/n². Pizzicata al centro, la prima, la terza e la quinta tirano come 1 : 1/3 : 1/5; a un decimo, la seconda tira con il 95 %, la terza con l’87 % della prima.",
+        "decay": "Ciò che suona l’altoparlante: le prime 16 armoniche come toni sinusoidali, ciascuna forte quanto la sua trazione sul ponticello rispetto alla più forte, alta quanto è alto il pizzico. Che l’n-esima si spenga n volte più in fretta della prima, con τ = 2 s, la decima quindi in 0,2 s, è un’ipotesi, non un calcolo.",
+        "drawing": "Il disegno va 250 volte più lento della corda e la mostra 15 volte più alta di quanto si sposta. Non perde nulla: a questo rallentatore, una corda vera impiegherebbe minuti a spegnersi.",
+        "left_out": "Tralasciato: la rigidità della corda, che alza un poco le armoniche acute sopra i multipli interi; il fatto che un pizzico allunga la corda e ne aumenta la tensione (per questo la pagina tiene la pendenza sotto 1 a 10); dita e plettri, che non lasciano uno spigolo vivo; la cedevolezza del ponticello e le risonanze della cassa; le perdite, che il disegno omette del tutto e il suono solo ipotizza; l’oscillazione fuori dal piano del disegno."
+      },
+      "sweet": {
+        "trick": "Il trucco: ogni armonica è una forma propria in cui oscilla la corda, con n ventri e nodi fra di essi. Il dito sposta la corda in un punto, e ogni forma riceve tanto quanto lì si sposta. Se lì ha un nodo, non riceve nulla.",
+        "numbers": "Al centro stanno i nodi di tutte le forme pari: senza di esse la corda suona vuota. Vicino al ponticello si spostano quasi tutte le forme, anche le acute: il suono diventa brillante. La fondamentale resta 110 Hz, ovunque pizzichiate.",
+        "sources": "Thomas Young descrisse nel 1800 che pizzicando mancano le armoniche con un nodo nel punto di pizzico; Hermann Helmholtz lo confermò con risuonatori e chiamò vuoto il suono di una corda pizzicata al centro. Jean le Rond d’Alembert aveva risolto nel 1747 la corda vibrante come due onde che corrono in versi opposti."
+      },
+      "trick": {
+        "caption": "I primi sei modi, il ponticello a destra come sopra, tratteggiato il punto di pizzico. Il punto mostra quanto si sposta lì ogni modo; a destra, la sua ampiezza dopo il pizzico, come frazione di quella del primo."
+      }
+    },
+    "checks": {
+      "cases": {
+        "pluck": {
+          "open": {
+            "title": "La corda a vuoto: 110 Hz",
+            "setting": "La corda della pagina, a vuoto: 1 m, tesa con 121 N, 2,5 g al metro.",
+            "reads": "Un’onda percorre la corda alla radice quadrata della tensione divisa per la massa per metro, v = √(T/μ). Nella fondamentale i due estremi sono nodi e la lunghezza è mezza lunghezza d’onda; da qui le leggi di Mersenne: f = v/(2L) = (1/(2L))·√(T/μ).",
+            "why": "A mano: √(121/0,0025) = 220 m/s, diviso per 2 m: 110 Hz."
+          },
+          "fifth": {
+            "title": "Due terzi: una quinta, 3 : 2",
+            "setting": "Il tasto a due terzi della lunghezza; la corda come all’inizio.",
+            "reads": "La frequenza è inversamente proporzionale alla lunghezza della corda; per un’ottava più alta si dimezza la lunghezza. Una quinta giusta è un rapporto di frequenze di 3 : 2.",
+            "why": "Verifica il tasto: due terzi della lunghezza danno 3/2 della frequenza, 165 Hz invece di 110 Hz."
+          },
+          "swing": {
+            "title": "L’ampiezza dell’ottava: 1,51 mm",
+            "setting": "Pizzicata a un quinto della lunghezza dal ponticello, spostata di 5 mm, come all’inizio.",
+            "reads": "Per pizzicarla, la corda viene spostata di h a una distanza d da un estremo e lasciata andare da ferma; la sua forma iniziale è un triangolo di due rette. I suoi coefficienti di Fourier sono Aₙ = (2h/(n²π²)) · L²/(d(L − d)) · sin(dnπ/L); si annullano quando n è un multiplo intero di L/d.",
+            "why": "A mano con L = 1 m, d = 0,2 m, h = 5 mm e n = 2: 2 · 5 mm/(4π²) · 1/0,16 · sin(0,4π) = 1,51 mm."
+          },
+          "young": {
+            "title": "Pizzicata al centro: nessuna armonica pari",
+            "setting": "Pizzicata al centro, spostata di 5 mm.",
+            "reads": "Thomas Young mostrò per primo: se una corda è pizzicata, percossa o strofinata con l’arco in un nodo di una delle sue armoniche, mancano tutti i modi che lì hanno un nodo. Eccitata al centro, mancano tutti i parziali pari e il suono diventa stranamente vuoto; a un terzo mancano il terzo, il sesto e il nono.",
+            "why": "Verifica i nodi: l’ampiezza massima della 2ª, 4ª, 6ª, 8ª, 10ª e 12ª armonica è zero, non solo piccola."
+          },
+          "mirror": {
+            "title": "Dopo mezza oscillazione: il triangolo specchiato",
+            "setting": "Pizzicata come all’inizio, fermata dopo mezza oscillazione.",
+            "reads": "La corda pizzicata resta dentro un inviluppo, il parallelogramma formato dalla sua forma iniziale e dalla sua immagine speculare capovolta. D’Alembert risolve l’equazione delle onde con due onde che corrono alla stessa velocità in versi opposti: lasciata andare da ferma, u(x, t) = ½·[g(x − ct) + g(x + ct)].",
+            "why": "Verifica il disegno: dove sta l’immagine speculare del punto di pizzico, a 0,8 m dal ponticello, la corda è 5 mm sotto il riposo dopo mezza oscillazione.",
+            "step": "Dopo mezza oscillazione ciascuna delle due onde ha percorso la lunghezza L. Il triangolo prolungato capovolto, spostato di L, è in ogni punto x il triangolo capovolto in L − x, verso sinistra come verso destra; la loro media è quindi −y₀(L − x), e in x = L − d ciò vale −h."
+          },
+          "series": {
+            "title": "Il disegno è la somma delle armoniche",
+            "setting": "Pizzicata come all’inizio, fermata dopo 0,3 oscillazioni; letta a 35 cm dal ponticello.",
+            "reads": "La serie di Fourier completa della corda pizzicata: y(x, t) = Σ Aₙ · sin(nπx/L) · cos(2π · nc/(2L) · t). Si può fare anche senza coefficienti e serie di Fourier: due onde triangolari, una verso destra e una verso sinistra, danno insieme lo stesso moto della corda.",
+            "why": "Verifica il disegno contro la serie: 10 000 termini sommati a mano raggiungono la formula chiusa della pagina, −2,1875 mm, entro 6 · 10⁻¹¹."
+          }
+        }
+      },
+      "symbols": {
+        "pluck_f": "fondamentale della corda",
+        "pluck_v": "velocità delle onde",
+        "pluck_L": "lunghezza che suona",
+        "pluck_T": "tensione della corda",
+        "pluck_mu": "massa della corda per metro",
+        "pluck_f1": "fondamentale con la lunghezza L",
+        "pluck_An": "ampiezza dell’n-esima armonica",
+        "pluck_n": "numero dell’armonica",
+        "pluck_h": "spostamento nel punto di pizzico",
+        "pluck_d": "distanza del punto di pizzico dal ponticello",
+        "pluck_y": "spostamento della corda",
+        "pluck_y0": "la corda al rilascio, il triangolo",
+        "pluck_x": "punto sulla corda, dal ponticello",
+        "pluck_T1": "durata di un’oscillazione, 1/f₁",
+        "pluck_t": "tempo dal rilascio",
+        "pluck_c": "velocità delle onde"
+      }
+    }
+  }
+}

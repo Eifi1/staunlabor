@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "surfer": {
+      "at": {
+        "web": "Once páginas web, de la A a la K, y enlaces entre ellas. En una de ellas empieza un navegante. No lee nada: tira los dados para elegir qué enlace sigue. De vez en cuando se aburre y salta a una página cualquiera.",
+        "count": "Se cuenta dónde cae. Cada anillo muestra qué parte de su tiempo pasa a la larga en la página; el relleno, cómo ha sido hasta ahora. Esa parte es el peso de la página, su PageRank.",
+        "play": "Usted puede poner y quitar enlaces, hacer que el navegante no salte nunca o salte siempre, y ayudar a la última página a ponerse delante con una granja de enlaces. El método es el de 1998; un buscador actual tiene en cuenta mucho más."
+      },
+      "view_web": "La red: páginas como anillos tan grandes como su parte, enlaces como flechas y, encima, el navegante",
+      "view_shares": "Las partes de las páginas en barras, calculadas y contadas hasta ahora",
+      "view_near": "Cuánto falta aún para las partes correctas, según los clics del navegante y según las rondas del cálculo",
+      "view_votes": "Enlaces hacia cada página y su parte, la página más importante arriba",
+      "view_boredom": "Las partes de las páginas según la probabilidad de seguir un enlace",
+      "page_label": "Página {{page}}, parte {{share}} %",
+      "farm_page_label": "Página de la granja {{page}}, parte {{share}} %",
+      "play": {
+        "title": "Por la red al azar",
+        "hint": "Ponga en marcha al navegante. O toque dos páginas una tras otra: el enlace de la primera a la segunda se pone o se quita.",
+        "step": "Un clic más",
+        "again": "Tiradas nuevas",
+        "network": "Red",
+        "networks": {
+          "eleven": "Once páginas",
+          "three": "Tres páginas",
+          "ring": "Seis en círculo"
+        },
+        "speed": "Clics por segundo",
+        "speeds": {
+          "2": "2",
+          "50": "50",
+          "5000": "5000"
+        },
+        "caption_web": "El área de un anillo es la parte de la página; el relleno, el recorrido hasta ahora. Cuanto más grueso es un enlace, más transporta.",
+        "caption_shares": "Contorno: la parte a la larga, calculada. Relleno: cuántas veces ha estado allí el navegante hasta ahora.",
+        "caption_near": "Cuánto de las partes está aún en páginas equivocadas. A trazos: 1/√n. Para una cifra más, el navegante necesita cien veces más clics; el cálculo, con d = 0,85, unas 14 rondas más.",
+        "d": "Probabilidad d de seguir un enlace",
+        "d_hint": "Si no, el navegante se aburre y salta. En 1998 d solía ser 0,85. Con 1 solo salta desde los callejones sin salida; con 0, siempre.",
+        "farm": "Granja de enlaces para {{page}}, páginas",
+        "farm_hint": "Tantas páginas nuevas enlazan solo a {{page}}, y {{page}} ya solo enlaza a ellas.",
+        "links_back": "Enlaces como al principio",
+        "farm_page": "página de la granja {{k}}",
+        "status": {
+          "chosen": "Elegida: {{page}}. Toque una segunda página para poner o quitar el enlace hacia ella.",
+          "start": "Sorteada para empezar: {{page}}.",
+          "link": "Clic {{n}}: siguió el enlace de {{from}} a {{to}}.",
+          "jump": "Clic {{n}}: salto de {{from}} a {{to}}.",
+          "run": "Tras {{n}} clics, el {{wrong}} % de las partes está aún en páginas equivocadas."
+        }
+      },
+      "figures": {
+        "clicks": "Clics",
+        "jumps": "de ellos, saltos: {{n}}",
+        "wrong": "Aún mal repartido",
+        "first": "En cabeza: página {{page}}",
+        "back": "De nuevo allí, de media tras",
+        "back_unit": "clics",
+        "looked": "Página {{page}}",
+        "place": "puesto {{place}}, enlaces hacia ella: {{links}}",
+        "rounds": "Rondas hasta menos de 0,1 % de error",
+        "rounds_never": "más de 200 o nunca"
+      },
+      "near": {
+        "axis": "clics o rondas",
+        "surfer": "navegante, según los clics",
+        "rounds": "cálculo, según las rondas"
+      },
+      "votes": {
+        "links": "enlaces a la página",
+        "share": "parte"
+      },
+      "boredom": {
+        "axis": "probabilidad d de seguir un enlace"
+      },
+      "sweet": {
+        "who": "No cuenta cuántos enlaces llevan a una página, sino de dónde vienen. En la red de once páginas, tal como está al principio, a C lleva un solo enlace y a E seis. Aun así, C tiene el 34,3 % y E solo el 8,1 %: ese único enlace viene de B, la página más importante, y B no tiene otro con el que C deba compartir.",
+        "caption_votes": "A la izquierda, cada marca es un enlace a la página. A la derecha, su parte, con los enlaces y el d ajustados arriba, sin granja de enlaces.",
+        "try": "Pruébelo arriba: un enlace nuevo de B a K sube K del 1,6 al 13,3 %, igual que C, que ahora tiene que compartir. Un enlace de J a K solo lleva K al 2,3 %.",
+        "boredom": "Sin el aburrimiento no funcionaría. B y C solo se enlazan entre sí: quien llega allí se queda. Con d = 1, el navegante pasa a la larga todo su tiempo en esas dos páginas, y de las otras nueve ya no se sabe nada. Con d = 0 salta siempre y todas las páginas son iguales. El valor de 1998 está en medio.",
+        "caption_boredom": "La parte de cada página, de «siempre aburrido» a la izquierda a «nunca» a la derecha. Con letra, las tres mayores; la línea vertical es el d ajustado."
+      },
+      "model": {
+        "intro": "Una página es importante si enlazan a ella páginas importantes. Parece un círculo vicioso, pues también el peso de esas está en los enlaces. El navegante lo rompe: a la larga pasa en cada página una parte fija del tiempo, y esas partes se relacionan así:",
+        "share": "A la página i llega de dos maneras: por un salto, que da en cada una de las N páginas con la misma frecuencia, o por un enlace de una página j, que reparte su parte por igual entre sus enlaces. Una página sin enlaces cuenta como si enlazara a todas. Juntas, las partes suman 1.",
+        "c": "Para C en la red de once páginas: de los saltos viene el 1,6 %, y todo lo demás de B, que solo tiene ese enlace y pasa el 85 % de su parte.",
+        "ends": "Dos cosas detendrían a un navegante que solo sigue enlaces. Un callejón sin salida como A no tiene enlaces; desde allí salta siempre. Una trampa son páginas que solo se enlazan entre sí, como B y C; de ella solo saca el aburrimiento. El informe de 1999 la llama «rank sink», un sumidero del peso.",
+        "back": "Tantos clics pasan de media hasta que vuelve a la misma página: 2,6 en B, 62 en G.",
+        "farm": "Una granja de enlaces son m páginas que solo enlazan a una página de destino, mientras esta solo enlaza a ellas. En una red sin callejones sin salida y con d = 0,85, multiplica por 3,6 lo que llega de fuera y añade 0,46 · m/N. En la red de once páginas, seis páginas de granja suben K del 1,6 al 21,4 %, por delante de B. Por eso los buscadores tienen que reconocer esos grupos.",
+        "written": "En el artículo de 1998 figura 1 − d sin la N. Escritos así, todos los números son N veces mayores, 4,23 en lugar de 0,384 para B, y suman N, no 1 como dice allí. El texto también llama d a la probabilidad de aburrirse; según la fórmula, esa es 1 − d. Aquí se calcula con partes que suman 1.",
+        "history": "Sergey Brin y Larry Page describieron el método en la Universidad de Stanford en 1998; su nombre, PageRank, juega con Page y con «web page», página web. Para 26 millones de páginas, una estación de trabajo mediana tardaba unas horas. La idea es más antigua: en 1895 Edmund Landau propuso un cálculo así para hallar al ganador de un torneo de ajedrez.",
+        "today": "La parte no dice nada sobre el tema de una página. Ya el buscador de 1998 miraba además las palabras buscadas, lo cerca que están unas de otras y el texto de los enlaces. Hoy es solo uno de muchos criterios."
+      },
+      "symbols": {
+        "x_i": "parte de la página i, entre 0 y 1",
+        "d": "probabilidad de seguir un enlace, aquí 0,85",
+        "N": "número de páginas",
+        "j": "cada página j con un enlace a la página i",
+        "L_j": "número de enlaces en la página j",
+        "x_abc": "partes de las páginas A, B y C",
+        "T_i": "clics hasta volver a la página i, de media",
+        "y": "parte de la página de destino",
+        "x": "lo que llega de fuera a la página de destino, incluida su porción de los saltos",
+        "m": "número de páginas de la granja",
+        "vec": "todas las partes, escritas una debajo de otra",
+        "G": "tabla de los pasos: de la página j en la columna a la página i en la fila",
+        "S": "parte que va de j a i: 1 entre el número de enlaces en j si uno de ellos lleva a i, si no 0; si j no tiene enlaces, 1/N",
+        "k": "número de la ronda",
+        "e_k": "porción de las partes que tras k rondas está aún en páginas equivocadas",
+        "n": "número de clics",
+        "n_i": "visitas a la página i"
+      },
+      "computed": {
+        "system": "Aquí no corre el tiempo: las partes son un sistema de ecuaciones lineales con una incógnita por página. Para 23 páginas como máximo se resuelve exactamente, por eliminación.",
+        "eigen": "Se buscan las partes que un clic más ya no cambia: el vector propio de la tabla G para el valor propio 1.",
+        "rounds": "Para una red real la eliminación cuesta demasiado. Se empieza con partes iguales y cada página pasa la suya por sus enlaces, ronda tras ronda. Lo que está mal se reduce cada vez al menos en el factor d: con las once páginas es menos de una milésima tras 29 rondas. En el informe de 1999 bastaron unas 52 rondas para 322 millones de enlaces; 0,85⁵² es 0,0002.",
+        "run": "El navegante tira un número al azar por clic. Su recuento se acerca despacio a las partes: tras 100 clics está mal de media el 9 %, tras 10 000 aún el 0,9 %.",
+        "never": "Con d = 1 el cálculo por rondas no llega a la meta: B y C intercambian sus partes cada vez, para siempre. Allí se muestra el límite cuando d tiende a 1, la media a lo largo de mucho tiempo.",
+        "left_out": "Se dejan fuera: las palabras buscadas, los enlaces que cuentan más que otros y las páginas que aparecen y desaparecen. Y nadie navega así; el navegante es una imagen para el cálculo."
+      }
+    },
+    "checks": {
+      "cases": {
+        "surfer": {
+          "eleven": {
+            "title": "Once páginas: B tiene el 38,4 %",
+            "setting": "Once páginas, d = 0,85.",
+            "reads": "Con el dibujo de Wikipedia figura la solución exacta como fracción: 222 822 800 entre 579 662 461.",
+            "why": "Comprueba las partes, incluido el callejón sin salida A, que cuenta como un enlace a todas las páginas."
+          },
+          "half": {
+            "title": "Más aburrimiento: E tiene el 15,2 %",
+            "setting": "Once páginas, d = 0,5.",
+            "reads": "La misma fuente da la solución para cualquier d. Para E es esta fracción.",
+            "why": "Comprueba cómo dependen las partes de d. Con d = 0,85, E tiene el 8,1 %."
+          },
+          "three": {
+            "title": "Tres páginas, nunca aburrido: A tiene el 40 %",
+            "setting": "Tres páginas, d = 1.",
+            "reads": "Page, Brin, Motwani y Winograd dibujan tres páginas con las partes 0,4, 0,2 y 0,4.",
+            "why": "Comprueba el cálculo sin saltos. Aquí se hace con d = 1 − 10⁻⁹, lo que solo se nota muy por detrás de la coma."
+          },
+          "farm": {
+            "title": "Granja de seis páginas: F tiene el 41,7 %",
+            "setting": "Seis páginas en círculo y seis páginas de granja para F, d = 0,85.",
+            "reads": "El manual de Leskovec, Rajaraman y Ullman: la granja multiplica lo que llega de fuera por 1/(1 − d²) y añade d/(1 + d) · m/N.",
+            "why": "Comprueba la granja de enlaces. Sin ella, F tendría el 16,7 %, como cada una de las seis páginas.",
+            "step": "El manual omite la porción de los saltos que da en la página de destino, porque en una red grande no cuenta. Aquí hay que incluirla. Con t = (1 − d)/N, A tiene la parte t, B tiene t(1 + d), y así hasta E. Con lo que pasa E y el propio t resulta x = t(1 + d + … + d⁵) = (1 − d⁶)/N."
+          },
+          "rate": {
+            "title": "Cada ronda deja el 85 % del error",
+            "setting": "Once páginas, d = 0,85.",
+            "reads": "Haveliwala y Kamvar demuestran que el segundo valor propio de la tabla es, en valor absoluto, como máximo d. A la larga, el error se reduce en ese factor en cada ronda.",
+            "why": "Comprueba las rondas. Como B y C intercambian sin cesar sus partes, aquí es exactamente d. Se compara el error tras 60 rondas con el de tras 59."
+          },
+          "run": {
+            "title": "100 000 clics: el 38,5 % en B",
+            "setting": "Once páginas, d = 0,85, las primeras tiradas de la página, 100 000 clics.",
+            "reads": "Brin y Page: la probabilidad de que el navegante al azar visite una página es su PageRank.",
+            "why": "Comprueba las tiradas con la parte calculada. Con tantos clics el recuento se dispersa unos 0,12 puntos porcentuales; se admite algo más del triple."
+          }
+        }
+      },
+      "symbols": {
+        "surfer_xB": "parte de la página B",
+        "surfer_xE": "parte de la página E",
+        "surfer_xABC": "partes de las tres páginas",
+        "surfer_d": "probabilidad de seguir un enlace",
+        "surfer_y": "parte de la página de destino F",
+        "surfer_x": "lo que llega a F de fuera, incluida su propia porción de los saltos",
+        "surfer_m": "número de páginas de la granja, 6",
+        "surfer_N": "número total de páginas, 12",
+        "surfer_e": "porción de las partes que está mal tras k rondas",
+        "surfer_lambda": "segundo mayor valor propio de la tabla de los pasos",
+        "surfer_nB": "visitas a B",
+        "surfer_n": "clics, 100 000"
+      }
+    }
+  }
+}

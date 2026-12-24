@@ -1,0 +1,108 @@
+{
+  "experiments": {
+    "chair": {
+      "kinds": {
+        "chair": "A szék",
+        "skewed": "A torz szék",
+        "scattered": "A rudak"
+      },
+      "at": {
+        "boxes": "Egy asztalon egy hosszú doboz áll, elején három, egymás melletti kukucskálólyukkal. Bármelyiken benézve egy széket lát.",
+        "round": "Aztán nézzen be a dobozba oldalról: az első lyuk mögött egy szék áll; a második mögött egy eltorzult szék — különböző hosszúságú lábak, nem négyzet alakú ülőlap; a harmadik mögött a levegőben lógó rudak, amelyek sehol sem érnek össze."
+      },
+      "model": {
+        "directions": "Egy lyuknál lévő szem irányokat lát, nem távolságokat. Minden P pont elcsúszhat a látóvonalán az E szemtől közelebb vagy távolabb, és a kép nem változik:",
+        "skewed": "A torz szék minden pontot olyan tényezővel tol el, amely a széken át folytonosan változik. Ez a leképezés megőrzi a szemen átmenő egyeneseket, így az egyenes rudak egyenesek maradnak, az illesztések összeérnek — ez egy szék, csak nem az, amire gondol:",
+        "scattered": "A rudak mindegyike saját tényezővel csúszik el. Mindegyik ugyanabba az irányba mutató rúd marad, de két rúd, amely egy illesztésben találkozott, most csak a látóvonalon találkozik, két különböző mélységben.",
+        "cave": "Platón barlangba zárt foglyokról beszél, akik csak árnyékokat látnak a falon, és azokat tartják a dolgoknak. A kukucskálólyuk ez a fal: egy kép és végtelen sok tárgy, amely vethetné. A doboz körüli nézet a kilépés a barlangból."
+      },
+      "sweet": {
+        "question": "Mennyire pontosnak kell lennie a lyuknak? Ha a szem δ-val oldalra mozdul, két pont, amely d₁ és d₂ távolságban egy vonalba esett, körülbelül ennyivel távolodik el egymástól:",
+        "tolerance": "Ezeknél a dobozoknál a rudak egy illesztése már {{tolerance}} mm után egy ívpercnyire nyílik — ennyit különböztet meg egy éles szem. Egy második szem {{baseline}} mm-rel oldalt {{binocular}}° szélesnek látja a réseket: ezért egy lyuk és egy szem.",
+        "brain": "Hogy a rudak egy nagyobb lyukon át is széknek látszanak, az az agy műve: a pupilla minden pontot kissé elmos, és egy rossz mélységben lévő elmosódott rést az agy széknek olvas, mert székek vannak. A torz szék sosem esik szét — a szem mozgatásakor csak az alakja hajlik."
+      },
+      "figures": {
+        "tolerance": "A szem elmozdulhat",
+        "binocular": "Rés, második szem",
+        "acuity": "A szem felbontása",
+        "joints": "Illesztések"
+      },
+      "equations": {
+        "slide": "Hová mehet egy pont anélkül, hogy a kép megváltozna: bárhová a szemtől rajta át húzódó egyenesen, közelebb vagy távolabb.",
+        "skew": "Egyetlen szabály az egész székre: minden pont olyan tényezővel csúszik el, amely attól függ, hol van, így az egyenes rudak egyenesek maradnak.",
+        "gap": "Milyen messze látszik egymástól két pont, amely egy vonalba esett, miután a szem elmozdult: minél jobban eltér a távolságuk, annál gyorsabban válnak szét."
+      },
+      "symbols": {
+        "p": "a szék egy pontja",
+        "p_moved": "ahová ez a pont kerül",
+        "eye": "a szem, a lyuknál",
+        "lambda": "mennyire a látóvonala mentén: 1 felett távolabb, 1 alatt közelebb",
+        "w": "egy rögzített irány, amely meghatározza, hogyan változik a tényező a széken át",
+        "dot": "a skaláris szorzat: milyen messze fekszik a pont ebben az irányban",
+        "gap": "a két pont közötti szög, ahogy a szem látja őket",
+        "delta": "mennyit mozdult el a szem oldalra",
+        "distances": "a két pont távolsága a szemtől"
+      },
+      "auto": "Automatikus: egyszer körbe",
+      "auto_hint": "A nézet két másodpercig a lyukaknál időzik, aztán egyszer körbejárja a kamrát, és visszatér. Érintsen meg egy csúszkát, hogy átvegye az irányítást.",
+      "views": {
+        "title": "A kamrában",
+        "hint": "Forgassa és döntse meg a nézetet: mindhárom együtt mozog. 0° és 0° esetén pontosan a lyukak helyéről néz — és a három egyetlen székké válik.",
+        "view": "{{name}}, az elforgatott nézőpontból",
+        "align": "Nézzen be a lyukakon",
+        "aligned": "A lyukakon át: egy szék, háromszor",
+        "apart": "Innen: három különböző dolog",
+        "turn": "Forgatás",
+        "tilt": "Döntés",
+        "eye": "Oldalra tolt szem",
+        "eye_hint": "65 mm-nél a másik szem néz be."
+      }
+    },
+    "checks": {
+      "cases": {
+        "chair": {
+          "one_picture": {
+            "title": "A lyukon át: egy kép",
+            "setting": "Pontosan a kukucskálólyukon át nézve, forgatás és döntés nélkül.",
+            "reads": "Egy (X, Y, Z) pont a képen az (f·X/Z, f·Y/Z) helyre kerül; egy látóvonal minden pontja ugyanoda kerül.",
+            "why": "Azt ellenőrzi, hogy a torz szék és a szétszórt rudak sarokról sarokra a szék képét adják: a képek csupán 10⁻¹⁶ távolságra vannak egymástól, vagyis egyáltalán nem térnek el."
+          },
+          "straight_rods": {
+            "title": "Torz, mégis egyenes",
+            "setting": "A torz szék: egy-egy pont minden rúd ¼, ½ és ¾ részénél.",
+            "reads": "Egy projektív leképezés megőrzi az egyeneseket: a torz szék rúdjai egyenesek, és a sarkokban találkoznak.",
+            "why": "Az oldal torzítását ellenőrzi: a pontok 10⁻¹⁶ m-re vannak a rúdtól, vagyis rajta."
+          },
+          "parallax": {
+            "title": "Mennyit mozdulhat a szem",
+            "setting": "A szétszórt rudak; a szem oldalra vagy felfelé mozdítva, amíg az első sarok egy ívpercnyire szét nem nyílik.",
+            "reads": "Egy látóvonal két pontja d₁ és d₂ távolságban δ·sin φ·|1/d₁ − 1/d₂| szöggel válik szét, ha a szem δ-val elmozdul.",
+            "why": "Az oldal által megadott 0,16 mm-t ellenőrzi: kevesebb, mint a kukucskálólyuk. Az oldal felezéssel keresi meg, itt a képlet áll; a kettő 4 · 10⁻⁵ pontossággal egyezik.",
+            "step": "A forrás megadja, milyen gyorsan mozdul el egy pont a látóvonalra merőlegesen: V·sin φ/d. Két pontra a különbség, kis elmozdulásra δ áll V·t helyett."
+          },
+          "second_eye": {
+            "title": "Mit lát a második szem",
+            "setting": "A szétszórt rudak, a második szem 65 mm-rel az első mellett.",
+            "reads": "Kis szögeknél a sarkok b·sin φ·|1/d₁ − 1/d₂| szöggel válnak szét.",
+            "why": "Az oldal 6,6°-át ellenőrzi, ez az oka az egyetlen kukucskálólyuknak. A képlet 1,7 %-kal többet ad, mert fél méterre lévő rudaknál a 65 mm már nem kis lépés; az oldal pontosan számolja ki a szöget.",
+            "step": "A forrás kis szögekre adja meg a diszparitást; a 65 mm a felnőttek szemtávolsága a második forrás szerint (átlagosan 63 mm körül)."
+          }
+        }
+      },
+      "symbols": {
+        "xy": "hely a képen",
+        "XYZ": "a pont helye a szemtől nézve, Z előre",
+        "focal": "a képernyő távolsága a szemtől",
+        "P": "a szék egy pontja",
+        "eye": "a szem a kukucskálólyuknál",
+        "w": "a torzítás",
+        "delta": "a szem elmozdulása",
+        "alpha": "látásélesség, egy ívperc",
+        "phi": "a mozgás és a látóvonal közötti szög",
+        "d12": "a két vég távolsága a szemtől",
+        "eta": "a két vég közötti szög",
+        "b": "a két szem távolsága"
+      }
+    }
+  }
+}

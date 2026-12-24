@@ -1,0 +1,204 @@
+{
+  "experiments": {
+    "rocket": {
+      "at": {
+        "build": "Une bouteille en plastique vide de 1,5 litre, avec des ailerons et un nez, se tient la tête en bas sur une rampe de lancement. Un peu d’eau entre par le goulot, puis une pompe à vélo ajoute de l’air jusqu’à ce que le manomètre indique 4 bar au-dessus de la pression extérieure.",
+        "launch": "Un coup sur la gâchette libère la bouteille : l’eau jaillit du goulot et la fusée monte en sifflant à des dizaines de mètres. Sans eau, seul l’air s’échappe et elle ne va pas loin ; presque pleine, elle décolle à peine.",
+        "question": "Un classique des cours de physique et des camps de vacances : quelle quantité d’eau donne le vol le plus haut ?"
+      },
+      "view": "La fusée à eau : la bouteille de près avec {{water}} ml d’eau, à côté son vol, maintenant à {{height}} m de haut.",
+      "play": {
+        "title": "Remplir, pomper, lancer",
+        "hint": "Réglez l’eau et la pression, puis appuyez sur « Lancer ». Au ralenti, vous voyez l’eau jaillir, puis la bouffée d’air.",
+        "launch": "Lancer",
+        "again": "Retour sur la rampe",
+        "fill": "Eau",
+        "fill_hint": "La part de la bouteille remplie d’eau : maintenant {{ml}} ml. Le reste est de l’air, qui pousse l’eau dehors.",
+        "pressure": "Pression",
+        "pressure_hint": "De combien la pompe élève l’air de la bouteille au-dessus de la pression extérieure, comme l’indique le manomètre.",
+        "ready": "Sur la rampe : {{ml}} ml d’eau à {{bar}} bar.",
+        "phase": {
+          "water": "L’eau jaillit.",
+          "air": "L’eau est sortie ; l’air qui reste s’échappe d’un coup.",
+          "rise": "Plus rien ne pousse : la fusée monte sur son élan.",
+          "fall": "Arrivée en haut, elle retombe."
+        },
+        "landed": "Atterrie après {{time}} s ; son point le plus haut était à {{height}} m.",
+        "time": "Temps",
+        "height": "Hauteur",
+        "speed": "Vitesse",
+        "peak": "Point le plus haut",
+        "water": "Eau à bord",
+        "gauge": "Pression dans la bouteille",
+        "caption": "À gauche, la bouteille de près ; à droite, son vol sur une échelle jusqu’à {{top}} m."
+      },
+      "chart": {
+        "height": "Point le plus haut",
+        "fill": "Eau dans la bouteille",
+        "pulse": "avec la bouffée d’air",
+        "bare": "sans la bouffée d’air",
+        "best": "le plus haut : {{fill}} %",
+        "here": "votre remplissage",
+        "caption": "Chaque remplissage lancé une fois, à votre pression. La fusée monte le plus haut avec {{best}} % d’eau, {{height}} m. Sans la bouffée d’air après l’eau, ce serait {{bare}} %, {{bare_height}} m.",
+        "dv": "Vitesse",
+        "ideal": "L’eau seule, sans pesanteur ni air",
+        "first": "Tsiolkovski avec le premier jet",
+        "last": "Tsiolkovski avec le dernier jet",
+        "most": "jusqu’à {{fill}} %, l’air chasse tout",
+        "trick_caption": "Ce que l’eau seule donne à la fusée, sans pesanteur ni résistance de l’air, et les deux bornes tirées de l’équation de Tsiolkovski : calculées avec le premier jet, rapide, et avec le dernier, lent."
+      },
+      "change": {
+        "title": "Modifier la fusée",
+        "hint": "Une autre bouteille, un autre goulot, une fusée plus lourde, une autre forme, et la façon dont l’air se comporte en se détendant.",
+        "volume": "Bouteille",
+        "volume_hint": "Ce que contient la bouteille.",
+        "nozzle": "Goulot",
+        "nozzle_hint": "L’ouverture du goulot par laquelle l’eau jaillit : au plus un tiers de la largeur de la bouteille.",
+        "dry": "Masse à vide",
+        "dry_hint": "La fusée vide : bouteille, ailerons et nez.",
+        "diameter": "Diamètre",
+        "diameter_hint": "La largeur de la bouteille : la résistance de l’air en dépend.",
+        "drag": "Coefficient de traînée C_d",
+        "drag_hint": "À quel point la fusée est profilée : environ 0,5 pour une fusée-bouteille avec nez et ailerons.",
+        "exponent": "Exposant n",
+        "exponent_hint": "Comment l’air se détend : 1,4 sans chaleur venue de l’extérieur (adiabatique), 1 si la bouteille le garde chaud (isotherme). L’air humide est entre les deux.",
+        "spent": "Aussi pleine, l’air est revenu à la pression extérieure avant que l’eau soit sortie : {{left}} g d’eau volent comme lest."
+      },
+      "figures": {
+        "jet": "Premier jet",
+        "thrust": "Poussée au départ",
+        "burn": "Eau sortie après",
+        "burnout": "Vitesse, eau sortie",
+        "top": "Vitesse après la bouffée",
+        "apogee": "Point le plus haut",
+        "flight": "Durée du vol",
+        "most": "Remplissage maximal qui se vide"
+      },
+      "model": {
+        "intro": "L’air pompé est le ressort, l’eau la masse que la fusée jette vers le bas. Trois équations décrivent l’eau dans le goulot.",
+        "jet": "Bernoulli entre la surface de l’eau dans la bouteille et le jet : la surpression se change entièrement en mouvement de l’eau. Le lent mouvement de l’eau dans la bouteille elle-même est laissé de côté.",
+        "adiabatic": "L’air se détend pendant que l’eau sort, trop vite pour prendre de la chaleur à la bouteille : sa pression baisse, et le jet avec elle. Pour de l’air sec, n = 1,4.",
+        "thrust": "Chaque seconde, le jet emporte ρAu kilogrammes à la vitesse u : c’est la poussée, le double de la surpression sur l’aire du goulot.",
+        "numbers": "À 4 bar, l’eau quitte le goulot de 22 mm à 28,3 m/s, et la poussée est de 304 N : la fusée à moitié pleine accélère à 346 m/s², 35 fois la pesanteur. Après 0,105 s l’eau est sortie ; la fusée va alors à 35,2 m/s et n’est qu’à 1,7 m de haut. L’air restant pousse encore 16 ms et ajoute 2,3 m/s. Ensuite la fusée monte sur son élan jusqu’à 37,3 m, arrive en haut après 2,5 s et atterrit après 5,6 s.",
+        "rocket": "L’équation de la fusée de Tsiolkovski : sans pesanteur ni résistance de l’air, chaque gramme d’eau qui sort à u donne à la fusée u·dm/m. Avec u fixe, la somme est le logarithme du rapport des masses ; ici u baisse pendant que l’air se détend, et la somme parcourt chaque gramme.",
+        "limit": "Pour la bouteille à moitié pleine, l’eau seule donne ainsi 36,6 m/s. Calculé avec le premier jet, rapide, ce serait 59,4 m/s ; avec le dernier, lent, 28,0 m/s : l’équation de Tsiolkovski est la limite, et la vérité se trouve entre ses deux versions. La pesanteur et la résistance de l’air en retirent 1,4 m/s en un dixième de seconde."
+      },
+      "symbols": {
+        "u": "Vitesse du jet d’eau",
+        "p": "Pression de l’air dans la bouteille",
+        "pa": "Pression de l’air extérieur",
+        "rho": "Masse volumique de l’eau",
+        "V": "Volume de l’air dans la bouteille",
+        "start": "Pression et volume d’air au départ",
+        "n": "Exposant de la détente : 1,4 adiabatique, 1 isotherme",
+        "F": "Poussée",
+        "A": "Aire du goulot",
+        "dv": "Gain de vitesse",
+        "masses": "Masse de la fusée avec et sans l’eau",
+        "y": "Hauteur",
+        "v": "Vitesse de la fusée",
+        "m": "Masse de la fusée avec l’eau et l’air",
+        "g": "Accélération de la pesanteur",
+        "rho_air": "Masse volumique de l’air extérieur",
+        "cd": "Coefficient de traînée",
+        "AR": "Section de la bouteille",
+        "mdot": "Air qui sort chaque seconde",
+        "star": "Pression, masse volumique et vitesse du son dans le goulot",
+        "gamma": "Rapport des capacités thermiques de l’air, 1,4",
+        "hc": "Hauteur que la fusée gagne encore après la poussée",
+        "vb": "Vitesse à la fin de la poussée",
+        "M": "Masse de la fusée vide avec l’air qui reste",
+        "psi": "Résistance de l’air par unité de masse",
+        "fmax": "Plus grande part d’eau que l’air chasse entièrement"
+      },
+      "computed": {
+        "system": "Trois tronçons, chacun un système d’équations différentielles ordinaires, résolus pas à pas par la méthode de Runge-Kutta classique : toutes les 0,1 ms tant que la fusée pousse, toutes les 5 ms ensuite. Là où un tronçon s’achève, le pas est coupé, en le divisant 60 fois par deux.",
+        "water": "L’eau : le volume d’air augmente de ce qui sort par le goulot ; la poussée tire la fusée vers le haut, le poids et la résistance de l’air vers le bas, et sa masse diminue avec l’eau. Tant que la poussée ne dépasse pas le poids, elle reste sur la rampe.",
+        "air": "La bouffée d’air : l’air restant s’écoule par le goulot tant que sa pression dépasse celle de l’extérieur. Au-delà de 1,89 fois celle-ci, il atteint la vitesse du son dans le goulot et ne va pas plus vite (écoulement bloqué) ; en dessous, il se détend jusqu’à la pression extérieure.",
+        "coast": "Ensuite la fusée monte sur son élan, contre son poids et la résistance de l’air. Pour ce tronçon, il existe une solution fermée : la hauteur qu’elle gagne encore.",
+        "check": "Les pas sont vérifiés : le temps jusqu’à la sortie de l’eau, contre l’intégrale sur le volume d’air, au milliardième près ; la poussée de l’eau sans pesanteur ni air, contre la somme de Tsiolkovski ; la montée, contre la solution fermée ci-dessus.",
+        "left_out": "Laissés de côté : le lent mouvement de l’eau dans la bouteille elle-même ; l’inertie de l’eau et la pesanteur apparente dans la bouteille accélérée, qui se compensent largement ; l’air et l’eau qui sortent mélangés à la fin, ce qui coûte de la poussée, tandis que d’autres effets laissés de côté en ajoutent : avec la bouffée d’air, le modèle approche à 4 % près trois des quatre vols mesurés par Fischer et ses collègues et reste 11 % en dessous du quatrième, sans elle de 10 à 24 % en dessous des quatre ; le brouillard de vapeur qui se condense ; la rampe, la bouteille qui se dilate sous la pression, le vent et l’inclinaison. La fusée monte et retombe à la verticale, sans parachute."
+      },
+      "sweet": {
+        "why": "Pourquoi pas le plus d’eau possible ? L’eau est la masse que la fusée rejette, et davantage d’eau donne davantage de poussée, tant que l’air presse. Mais chaque millilitre d’eau prend la place de l’air : avec peu d’air, sa pression chute vite, le jet ralentit, et la dernière eau vole avec la fusée au lieu de la pousser.",
+        "water": "Au-delà d’un certain remplissage, l’air est revenu à la pression extérieure avant que l’eau soit sortie. À 4 bar, c’est 68 % ; ce qu’on verse en plus vole comme lest.",
+        "most": "L’air chasse toute l’eau tant qu’il peut se détendre, de la pression de départ à la pression extérieure, de plus que le volume de l’eau.",
+        "pulse": "L’eau seule, sans pesanteur ni air, donne le plus avec 38 % d’eau, 38,8 m/s. L’air qui sort encore après aide le plus là où il y avait peu d’eau : avec lui, à 4 bar, la fusée monte le plus haut avec 28 % d’eau, 43,8 m ; sans lui, ce serait 38 % et 36,4 m. Un tiers, la règle empirique, monte à 43,4 m, moins de 1 % sous le meilleur : le maximum est large. Sans eau, la fusée monte à 13,6 m avec l’air seul ; avec 80 %, à 3,1 m seulement."
+      }
+    },
+    "checks": {
+      "cases": {
+        "rocket": {
+          "flight": {
+            "title": "Un vol mesuré",
+            "setting": "Le lancement 1 de Fischer et de ses collègues : 1 l, 350 ml d’eau, 3,5 bar absolus contre leur pression extérieure de 1 bar (2,5 bar au-dessus), 143 g à vide, 8 cm de large. Repris du reste de leur article : leur tuyère de 9 mm, C_d = 0,6 et n = 1,35.",
+            "reads": "Mesuré, lu sur la vidéo contre une règle placée à côté de la rampe : 17,5 ± 0,5 m.",
+            "why": "Confronte le modèle entier à un vol réel : la page donne 17,4 m, 0,3 % de moins. 5 % sont admis : la mesure elle-même est précise à 3 %, et la tuyère, C_d et n sont supposés. Sans la bouffée d’air, le modèle donnerait 15,5 m, 11 % de trop peu ; le cas vérifie donc aussi la bouffée d’air."
+          },
+          "burn": {
+            "title": "Jusqu’à ce que l’eau soit sortie",
+            "setting": "Comme ci-dessus ; calculé pas à pas jusqu’à ce que l’air remplisse toute la bouteille.",
+            "reads": "Avec p·Vⁿ = p₀·V₀ⁿ et le jet de Bernoulli, la durée de combustion est l’intégrale t_b = (1/A)·√(ρ/2)·∫ dV/√(p₀V₀ⁿV⁻ⁿ − p_a) de V₀ au volume de la bouteille.",
+            "why": "Vérifie les pas de la page dans le temps contre une intégrale sur le volume d’air : 0,105 s, au milliardième près. Un air qui se détendrait mal (isotherme au lieu d’adiabatique) donnerait un autre temps."
+          },
+          "reference": {
+            "title": "Un calcul publié",
+            "setting": "La fusée de Fischer et de ses collègues : 1 l, 0,35 l d’eau, 3 bar absolus (2 bar au-dessus de l’extérieur), une tuyère de 9 mm, 125 g à vide, 8 cm de large, C_d = 1, air humide avec n = 1,35.",
+            "reads": "Leur solution de Runge-Kutta des mêmes équations : v_b ≈ 15,32 m/s quand l’eau est sortie, à 2,71 m de haut.",
+            "why": "Vérifie toute la phase de l’eau contre le calcul d’autres auteurs : la page donne 15,27 m/s à 2,70 m, 0,34 % plus lentement. La source prend 1 bar de pression extérieure au lieu de 1,013 bar, g = 9,81 et 1,8 g d’air au lieu de 2,3 g à 20 °C ; c’est pourquoi un pour cent est admis."
+          },
+          "tsiolkovsky": {
+            "title": "L’équation de la fusée de Tsiolkovski",
+            "setting": "La bouteille de la page, calculée sans pesanteur ni résistance de l’air, avec l’eau seule.",
+            "reads": "Sans forces extérieures, −m·dv = v_e·dm ; avec v_e fixe, on en tire Δv = v_e·ln(m₀/m_f).",
+            "why": "Vérifie les pas de la page dans le temps contre une somme sur l’eau : 36,60 m/s, au milliardième près. Comme le jet ralentit, cela se situe entre Tsiolkovski avec le premier jet (59,4 m/s) et avec le dernier (28,0 m/s).",
+            "step": "La source prend v_e fixe. Ici v_e baisse avec la pression : chaque gramme d’eau donne dv = u·dm/m avec la vitesse u à laquelle il sort, d’où Δv = ∫ u·dm/m sur l’eau, avec dm = ρ·dV, u tiré de Bernoulli et la pression de p·Vⁿ."
+          },
+          "coast": {
+            "title": "La montée sans poussée",
+            "setting": "La bouteille de la page, de la fin de la bouffée d’air au point le plus haut.",
+            "reads": "Avec la résistance de l’air ψv², ψ = ρ_L·C_d·A_R/(2M), la fusée gagne encore h_c = (1/(2ψ))·ln(1 + ψ·v²/g) après la poussée.",
+            "why": "Vérifie les pas de 5 ms contre la solution fermée : 37,29 m, au milliardième près. M est la fusée vide avec l’air qui reste. Une résistance de mauvais signe ou sans le facteur ½ se verrait."
+          },
+          "best": {
+            "title": "Le meilleur remplissage",
+            "setting": "La bouteille de la page à 4 bar ; on cherche le remplissage avec lequel elle monte le plus haut.",
+            "reads": "En règle empirique, un tiers de la bouteille, dans un maximum large ; la valeur exacte se trouve le mieux en essayant.",
+            "why": "Confronte le modèle à la règle empirique : le plus haut avec 28,5 % au lieu de 33,3 %, 15 % d’écart. Sans la bouffée d’air, ce serait 38 % ; un tiers se situe entre les deux et ne monte que 0,8 % moins haut que le meilleur. Une règle pour toute bouteille et toute pression : un cinquième d’écart est admis."
+          }
+        }
+      },
+      "symbols": {
+        "rocket_hmes": "Point le plus haut mesuré",
+        "rocket_hmax": "Point le plus haut du modèle",
+        "rocket_Pa": "Pression de l’air extérieur",
+        "rocket_rho": "Masse volumique de l’eau",
+        "rocket_ve": "Vitesse du jet",
+        "rocket_y": "Hauteur de la fusée",
+        "rocket_Ae": "Aire de la tuyère",
+        "rocket_tb": "Durée de combustion, jusqu’à la sortie de l’eau",
+        "rocket_V": "Volume d’air dans la bouteille",
+        "rocket_V0": "Volume d’air au départ",
+        "rocket_Vb": "Volume de la bouteille",
+        "rocket_p0": "Pression au départ",
+        "rocket_n": "Exposant de la détente",
+        "rocket_v": "Vitesse de la fusée",
+        "rocket_D": "Facteur de traînée ½·ρ_L·C_d·A_R",
+        "rocket_M": "Masse de la fusée vide",
+        "rocket_mair": "Masse de l’air dans la bouteille",
+        "rocket_dv": "Gain de vitesse",
+        "rocket_m0": "Masse avec l’eau",
+        "rocket_mf": "Masse sans l’eau",
+        "rocket_u": "Vitesse du jet quand la masse dm sort",
+        "rocket_m": "Masse de la fusée",
+        "rocket_hc": "Hauteur encore gagnée après la poussée",
+        "rocket_psi": "Résistance de l’air par unité de masse",
+        "rocket_vmax": "Vitesse à la fin de la poussée",
+        "rocket_rhoair": "Masse volumique de l’air extérieur",
+        "rocket_cd": "Coefficient de traînée",
+        "rocket_AR": "Section de la fusée",
+        "rocket_fill": "Part de la bouteille remplie d’eau"
+      }
+    }
+  }
+}

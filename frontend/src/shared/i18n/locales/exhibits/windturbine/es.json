@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "windturbine": {
+      "at": {
+        "wheel": "Una rueda está en el viento, vista de lado. El viento viene de la izquierda; los puntos de color son el aire que atraviesa la rueda, los grises el que pasa de largo.",
+        "brake": "La rueda saca su potencia de la velocidad del aire: lo frena. Usted ajusta cuánto viento queda lejos detrás de la rueda.",
+        "tube": "Si frena más, cada metro cúbico da más. Pero el aire frenado necesita más sitio: el tubo se ensancha detrás y se estrecha delante, y más viento pasa por fuera."
+      },
+      "view_scene": "El aerogenerador de lado, el aire que lo atraviesa y el que lo rodea, y el reparto del viento en una barra",
+      "view_chart": "Potencia por metro cuadrado del círculo de la rueda según el viento",
+      "view_trick": "Lo que pasa, lo que cede y lo que capta la rueda, según el viento que queda",
+      "play": {
+        "title": "Frenar el viento",
+        "hint": "Ajuste cuánto viento queda detrás de la rueda y busque el punto en que la rueda capta más.",
+        "caption": "La barra reparte el viento que cruzaría el círculo de la rueda si esta no estuviera. La rueda es aquí la rueda ideal del cálculo. Se dibuja siempre del mismo tamaño, y el aire corre más rápido que en la realidad.",
+        "best": "Frenar lo mejor posible",
+        "rest": "Viento que queda",
+        "rest_hint": "La velocidad del aire lejos detrás de la rueda, comparada con la del viento delante. 100 % significa sin frenar.",
+        "wind": "Viento",
+        "wind_hint": "Delante de la rueda. Las marcas: 8 m/s y el doble.",
+        "diameter": "Diámetro",
+        "diameter_hint": "La marca de 126 m es la turbina de referencia, un diseño publicado de 5 MW. Los demás tamaños se suponen construidos igual, con la misma potencia por metro cuadrado.",
+        "mean": "Viento medio del año",
+        "mean_hint": "Solo para la producción anual. Con qué frecuencia sopla más débil o más fuerte es una suposición (distribución de Rayleigh).",
+        "ahead": "delante",
+        "at_wheel": "en la rueda, {{m}} m",
+        "behind": "lejos detrás",
+        "share": {
+          "caught": "captado",
+          "left": "sigue",
+          "round": "por fuera",
+          "most": "como máximo"
+        },
+        "status": {
+          "free": "La rueda no frena: todo el viento pasa y no capta nada.",
+          "gentle": "Frenado suave: el {{through}} % del viento atraviesa la rueda, pero solo cede el {{given}} % de su energía. Captado: {{caught}} %.",
+          "best": "En este modelo no se puede mejorar: el {{through}} % del viento atraviesa la rueda y cede el {{given}} % de su energía. Captado: {{caught}} %.",
+          "hard": "Frenado excesivo: lo que pasa cede el {{given}} % de su energía, pero el {{round}} % del viento va por fuera. Captado: {{caught}} %."
+        },
+        "wind_tile": "En el viento por este círculo",
+        "caught_tile": "La rueda ideal capta ahora",
+        "best_tile": "Capta como máximo",
+        "machine_tile": "Electricidad de la turbina de referencia",
+        "machine_off": "Está parada: solo funciona entre 3 y 25 m/s.",
+        "year_tile": "Electricidad en un año",
+        "capacity_tile": "Parte de un año a plena potencia",
+        "even_tile": "Electricidad en un año de viento constante"
+      },
+      "chart": {
+        "caption": "Las curvas: la potencia del viento, lo máximo que capta de ella una rueda ideal y la electricidad de la turbina de referencia. Los puntos: la rueda ideal tal como usted la frena (falta si se sale del gráfico) y la turbina.",
+        "wind_line": "en el viento",
+        "best_line": "como máximo 59,3 %",
+        "machine_line": "turbina de referencia",
+        "axis_wind": "Viento (m/s)",
+        "axis_power": "W por m²"
+      },
+      "trick": {
+        "caption": "De izquierda a derecha la rueda frena cada vez menos. Una curva sube, la otra baja; la rueda capta su producto.",
+        "through": "viento que atraviesa la rueda",
+        "given": "energía que cede al hacerlo",
+        "caught": "captado: lo uno por lo otro",
+        "axis": "viento que queda"
+      },
+      "sweet": {
+        "trick": "La rueda necesita dos cosas: mucho aire y mucha velocidad de ese aire. Las dos a la vez no pueden ser. El aire que sigue más despacio necesita más sitio, por eso se acumula delante de la rueda y una parte del viento pasa por fuera. Quien quiere quitárselo todo recibe menos aire.",
+        "numbers": "Lo mejor es dejar un tercio de la velocidad. Si se divide la potencia del viento en 27 partes, 9 pasan entonces por fuera, 2 siguen con el aire y 16 las capta la rueda: 16/27, el 59,3 %. No hace falta acertar con exactitud: entre un quinto y la mitad se mantiene por encima del 56 %.",
+        "real": "La cifra vale para una sola rueda, delgada e ideal, en viento libre. En su mejor zona, la turbina de referencia convierte en electricidad el 45,5 %; en el eje es el 48,2 %, el 81 % de lo posible. Con viento más fuerte toma menos a propósito, en cuanto su generador está a plena carga.",
+        "year": "Más que el último por ciento importa el viento mismo: un viento el doble de rápido lleva ocho veces más potencia. Por eso, en este modelo, un viento cambiante con una media de 6 m/s da a la turbina de referencia 1,6 veces más electricidad que uno constante de 6 m/s."
+      },
+      "model": {
+        "intro": "Se imagina la rueda como un disco delgado que quita energía al aire por igual en toda su superficie, sin rozamiento y sin ponerlo a girar. Así calculó Albert Betz; Frederick Lanchester había llegado antes que él al mismo máximo.",
+        "wind": "La potencia del viento a través de un círculo tan grande como la rueda. La velocidad cuenta tres veces: el aire el doble de rápido lleva cuatro veces más energía por kilogramo, y llega el doble de aire.",
+        "wind_numbers": "A 4 m/s son 39 W por metro cuadrado; a 8 m/s, 314 W. El círculo de 126 m de diámetro recibe 3,91 MW a 8 m/s.",
+        "middle": "Fuerza por velocidad en la rueda es la potencia que recibe la rueda; a la izquierda sale de la cantidad de movimiento que pierde el aire, a la derecha de su energía. Ambas deben coincidir: en la rueda, el aire tiene justo la media de su velocidad delante y detrás.",
+        "share": "La parte captada. El primer factor es el aire que atraviesa la rueda, comparado con el que cruzaría su círculo sin ella. El segundo es la parte de su energía que cede.",
+        "best": "En el punto más alto la pendiente es cero. Eso ocurre con un tercio: pasan dos tercios del viento y ceden ocho novenos de su energía.",
+        "best_numbers": "Para la rueda de 126 m esto significa: capta aire que lejos delante pasaría por un círculo de 103 m; lejos detrás, su tubo mide 178 m de ancho. De los 3,91 MW capta 2,32 MW.",
+        "stop": "¿Y si detrás de la rueda no queda nada de viento? La fórmula sigue dando el 50 %, pero el aire parado necesitaría un espacio infinito. El modelo describe mal un frenado tan fuerte: detrás de una rueda real, el aire forma entonces remolinos en vez de seguir tranquilo."
+      },
+      "computed": {
+        "machine_intro": "La turbina de referencia es un diseño que el instituto de investigación estadounidense NREL publicó para que todos calculen con las mismas cifras: 126 m de diámetro, 5 MW, en marcha de 3 a 25 m/s.",
+        "machine": "Su electricidad: su mejor parte de la potencia del viento hasta que el generador está a plena carga, y a partir de ahí no más.",
+        "machine_numbers": "Con el 48,2 % en el eje y el 94,4 % de eso como electricidad, da 1779 kW a 8 m/s; la tabla del NREL dice 1771 kW. Aquí está a plena carga desde 11,3 m/s, en el informe desde 11,4 m/s. Con viento débil esta regla sencilla es demasiado favorable: a 3 m/s da más del doble.",
+        "often": "Con qué frecuencia sopla el viento a cada velocidad, si solo se conoce su media anual: la distribución de Rayleigh. Es más sencilla y menos exacta que una medición en el lugar.",
+        "year": "La producción de un año: cada fuerza del viento con su duración. Dividida entre un año a plena potencia da la parte k. La página suma 200 pasos hasta la plena potencia (regla de Simpson); por encima hay una fórmula cerrada.",
+        "year_numbers": "Con 6 m/s de media son 10,8 GWh, el 25 % de un año a plena potencia; si soplara siempre a 6 m/s, serían 6,6 GWh. Con 7 m/s de media, un 17 % más, hay un 38 % más de electricidad. Esta parte no tiene nada que ver con el 59,3 %. Para comparar: el aerogenerador de 3 MW de Haldenstein, cerca de Coira, produjo 4,27 GWh en 2025 según wind-data.ch, el 16 % de un año a plena potencia.",
+        "drawing": "El aire del tubo está dibujado con las tres velocidades del cálculo; el paso suave entre ellas viene de la fórmula de un tubo de vórtices. Su anchura resulta de que no se pierde aire.",
+        "left_out": "Se deja fuera: que el viento es más fuerte a mayor altura y viene a ráfagas; el aire menos denso en la montaña; la forma de las palas; el aire que gira detrás de la rueda; las turbinas vecinas que están en el viento frenado; y las paradas por mantenimiento."
+      },
+      "symbols": {
+        "PW": "potencia del viento por el círculo de la rueda",
+        "rho": "densidad del aire, 1,225 kg/m³",
+        "A": "área del círculo que barre la rueda",
+        "v1": "velocidad del viento delante de la rueda",
+        "v": "velocidad del aire en la rueda",
+        "v2": "velocidad del aire lejos detrás de la rueda",
+        "F": "fuerza con que la rueda frena el aire",
+        "cP": "parte captada de la potencia del viento",
+        "r": "lo que queda del viento: velocidad lejos detrás entre velocidad delante",
+        "P": "electricidad de la turbina, como potencia",
+        "PN": "plena potencia de su generador (potencia nominal)",
+        "cM": "su mejor parte en el eje, 0,482",
+        "eta": "rendimiento del generador, 0,944",
+        "f": "parte del año por cada m/s de velocidad",
+        "mean": "media anual del viento",
+        "E": "producción de un año",
+        "T": "duración de un año",
+        "k": "parte de un año a plena potencia"
+      }
+    },
+    "checks": {
+      "cases": {
+        "windturbine": {
+          "betz": {
+            "title": "Lo máximo: 59,3 %",
+            "setting": "Queda un tercio del viento.",
+            "reads": "Con r = 1/3 pasan dos tercios del aire y ceden ocho novenos de su energía.",
+            "why": "Comprueba el límite de Betz. A mano: 2/3 · 8/9 = 16/27 = 0,5926."
+          },
+          "two_thirds": {
+            "title": "El tubo delante: 102,9 m",
+            "setting": "La rueda de 126 m, frenada lo mejor posible.",
+            "reads": "Lejos delante de la rueda, el tubo tiene solo dos tercios del área del círculo de la rueda.",
+            "why": "Comprueba cuánto aire atraviesa la rueda. A mano: 126 m · √(2/3) = 102,9 m."
+          },
+          "eightfold": {
+            "title": "Doble viento, ocho veces la potencia",
+            "setting": "25 m/s frente a 12,5 m/s.",
+            "reads": "La potencia del viento crece con el cubo de su velocidad.",
+            "why": "Comprueba el cubo. A mano: 2³ = 8."
+          },
+          "table": {
+            "title": "La tabla del NREL a 8 m/s: 1771 kW",
+            "setting": "La turbina de referencia de 126 m a 8 m/s.",
+            "reads": "Mejor parte en el eje por el rendimiento del generador por la potencia del viento.",
+            "why": "Comprueba la regla sencilla de la página frente a la curva simulada de la fuente. La página calcula 1779 kW, un 0,5 % más."
+          },
+          "rated": {
+            "title": "Plena potencia: desde 11,4 m/s",
+            "setting": "La turbina de referencia a 11,4 m/s.",
+            "reads": "El viento con el que la mejor parte da justo los 5 MW del generador.",
+            "why": "Comprueba dónde se dobla la curva. La página calcula 11,29 m/s, un 1 % menos: cerca de la plena potencia, la regulación del informe toma algo menos que la mejor parte."
+          },
+          "year": {
+            "title": "Un año con 6 m/s de media: 24,7 % de la plena potencia",
+            "setting": "La turbina de referencia en un viento con distribución de Rayleigh y 6 m/s de media anual.",
+            "reads": "La integral sobre todas las fuerzas del viento, resuelta en forma cerrada con la función gamma incompleta.",
+            "why": "Comprueba la suma de la página con otro cálculo. Deducido: con s = π/4 · (v/6)², v³ por la distribución se convierte en la función γ(5/2, s). Eso da 0,2467.",
+            "step": "Las fuentes dan la distribución y la turbina, no el rendimiento. Con s = π/4 · (v/6)², v³ por la distribución hasta la potencia nominal se vuelve γ(5/2, s); por encima solo cuenta cuántas veces el viento está entre el nominal y el de parada."
+          }
+        }
+      },
+      "symbols": {
+        "windturbine_cP": "parte captada de la potencia del viento",
+        "windturbine_r": "lo que queda del viento detrás de la rueda",
+        "windturbine_d1": "diámetro del tubo lejos delante de la rueda",
+        "windturbine_d": "diámetro de la rueda",
+        "windturbine_A1": "área del tubo lejos delante de la rueda",
+        "windturbine_A": "área del círculo que barre la rueda",
+        "windturbine_PW": "potencia del viento",
+        "windturbine_P": "electricidad de la turbina, como potencia",
+        "windturbine_cM": "mejor parte en el eje, 0,482",
+        "windturbine_eta": "rendimiento del generador, 0,944",
+        "windturbine_rho": "densidad del aire",
+        "windturbine_v1": "velocidad del viento",
+        "windturbine_vN": "viento que pone el generador a plena carga",
+        "windturbine_PN": "plena potencia del generador",
+        "windturbine_k": "parte de un año a plena potencia",
+        "windturbine_mean": "media anual del viento",
+        "windturbine_gamma": "función gamma incompleta",
+        "windturbine_s": "abreviatura del cuadrado de la velocidad del viento, medida con la media"
+      }
+    }
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "experiments": {
+    "resonance": {
+      "at": {
+        "rods": "Sechs Stahlstäbe verschiedener Länge stehen eingespannt in einem Tisch, den ein Motor ein wenig hin und her rüttelt.",
+        "one": "Bei einem bestimmten Takt schwingt ein einziger Stab weit aus, die anderen bleiben fast ruhig. Etwas schneller, und ein anderer übernimmt."
+      },
+      "view": "Die Stäbe von vorn auf ihrem Tisch, unter jedem seine Eigenfrequenz",
+      "play": {
+        "title": "Den Takt suchen",
+        "hint": "Rütteln Sie den Tisch und verschieben Sie den Takt langsam. «Durchfahren» steigert ihn von selbst und zeichnet auf, wie weit jeder Stab dabei schwingt.",
+        "shake": "Rütteln",
+        "stop": "Anhalten",
+        "sweep": "Durchfahren",
+        "calm": "Zur Ruhe",
+        "beat": "Takt des Tisches",
+        "beat_hint": "Wie oft der Tisch in der Sekunde hin und her geht.",
+        "sweeping": "Der Takt steigt um 0.05 Hz pro Sekunde; ziehen Sie den Regler, um anzuhalten.",
+        "damping": "Dämpfung",
+        "damping_hint": "Wie schnell ein Stab von selbst zur Ruhe kommt: der Anteil der Dämpfung, bei der er gar nicht mehr schwingen würde.",
+        "sound_hint": "Jeder Stab klingt mit seiner Eigenfrequenz, sieben Oktaven höher, und so laut, wie er schwingt.",
+        "widest": "Weitester Ausschlag",
+        "table": "Der Tisch, hin und her",
+        "rod": "Stab {{n}} ({{hz}} Hz)"
+      },
+      "chart": {
+        "swing": "Ausschlag der Spitze",
+        "beat": "Takt des Tisches",
+        "swept": "Stab {{n}}, beim Durchfahren",
+        "caption": "Wie weit jeder Stab schwingt, wenn der Tisch lange genug im selben Takt rüttelt; gestrichelt, was beim Durchfahren davon ankommt"
+      },
+      "model": {
+        "intro": "Jeder Stab ist unten eingespannt und oben frei. Von seinen Schwingungsformen zählt hier nur die erste: der ganze Stab biegt sich nach einer Seite.",
+        "frequency": "Seine Eigenfrequenz: je länger der Stab, desto tiefer – fast mit dem Quadrat der Länge. Aufrecht stehend drückt ihn sein eigenes Gewicht der Länge nach zusammen und senkt sie noch etwas: beim Meterstab um ein Zehntel.",
+        "motion": "Der Tisch rüttelt, und seine Beschleunigung schiebt jeden Stab an, gewichtet mit Γ = 1.566 für die Form der ersten Schwingung. Die Dämpfung nimmt ihm dabei Schwung.",
+        "steady": "Lange genug im selben Takt gerüttelt, schwingt die Spitze so weit. Im Gleichschritt (r = 1) ist das Γ·Y/(2ζ)."
+      },
+      "symbols": {
+        "beta": "die erste Lösung von cosh β · cos β = −1: 1.8751",
+        "lambda": "wie stark das eigene Gewicht die erste Schwingungsform des Stabs weicher macht: 1.571",
+        "g": "Fallbeschleunigung, 9.81 m/s²",
+        "l": "die Länge des Stabs",
+        "e": "der Elastizitätsmodul des Stahls",
+        "i": "das Flächenmoment des runden Stabs vom Durchmesser d",
+        "rho": "die Dichte des Stahls",
+        "a": "der Querschnitt",
+        "q": "wie weit die Spitze gegenüber dem Tisch ausschlägt",
+        "omega": "die Eigenfrequenz als Kreisfrequenz",
+        "zeta": "die Dämpfung, als Anteil der Dämpfung, bei der der Stab gar nicht mehr schwingen würde",
+        "gamma": "wie stark das Rütteln die Form der ersten Schwingung anschiebt",
+        "yb": "wo der Tisch gerade ist",
+        "r": "der Takt des Tisches, geteilt durch die Eigenfrequenz",
+        "y": "wie weit der Tisch hin und her geht"
+      },
+      "sweet": {
+        "step": "Ein kleiner Anstoss im richtigen Takt bewegt mehr als ein grosser im falschen. Der Tisch geht nur 1 mm hin und her; im Gleichschritt mit dem 80 cm langen Stab, bei 2.09 Hz, schwingt dessen Spitze 78 mm weit, seine Nachbarn höchstens 4 mm. Drei Prozent neben dem Takt sind es nur noch 26 mm.",
+        "patience": "Resonanz braucht Geduld: Bei 2.09 Hz wächst der Ausschlag in 7.6 s erst auf knapp zwei Drittel. Wer schneller durchfährt, verpasst sie: Mit 0.05 Hz pro Sekunde schwingt derselbe Stab höchstens 38 mm weit, halb so weit, und erst bei 2.3 Hz.",
+        "everywhere": "Derselbe Gleichschritt lässt ein Glas unter dem richtigen Ton zerspringen, eine Brücke unter Marschschritten schwingen und eine Saite den Ton eines Instruments aufnehmen."
+      },
+      "computed": {
+        "system": "Jeder Stab wird als eine einzige Schwingung gerechnet: seine erste Form mit ihrer Eigenfrequenz, angeschoben vom Rütteln des Tisches, mit Runge–Kutta in Schritten von einer Millisekunde. Beim Durchfahren steigt der Takt zwischen den Schritten. Der Test hält die Konstanten der ersten Form an die Werte jeder Tabelle (β₁² = 3,516, Γ = 1.566) und die schrittweise Rechnung an die geschlossene Formel.",
+        "sound": "Der Ton entsteht im Browser und ist aus, bis Sie ihn einschalten; nichts davon wird gespeichert oder gesendet.",
+        "left_out": "Weggelassen: die höheren Schwingungsformen (die zweite liegt 6.27-mal höher), die Versteifung des Stabs bei weiten Ausschlägen, das Nachgeben des Tisches."
+      }
+    },
+    "checks": {
+      "cases": {
+        "resonance": {
+          "tone": {
+            "title": "Der Ton des kürzesten Stabs",
+            "setting": "Der 50-cm-Stab, 2 mm Stahl; der Tisch genau in seinem Takt.",
+            "reads": "Ein unten eingespannter Stab schwingt mit ω₀ = (β₁L)²/L²·√(EI/μ), β₁L = 0.596864π. Sein Gewicht drückt ihn zusammen und macht ihn weicher: Zwischen keinem Gewicht und Greenhills Knicken fällt ω² hier auf einer Geraden.",
+            "why": "Prüft Wurzel, Steifigkeit und Gewicht im Ton, den die Seite unter jeden Stab schreibt: 5.58 Hz; das Gewicht nimmt 2.5 % von ω². Die Seite senkt ω² nach Rayleigh um 0.4 % steiler als die Gerade zu Greenhills genauem Knicken, daher 5 · 10⁻⁵.",
+            "step": "Die erste Quelle gibt den Ton ohne Gewicht, die zweite die Länge, bei der der Stab unter seinem Gewicht knickt und sein Ton auf null fällt. Dazwischen ist ω² als Gerade in der Last angenommen, eine Näherung; die Toleranz trägt sie."
+          },
+          "buckling": {
+            "title": "Zu lang für sein Gewicht",
+            "setting": "Ein einzelner Stab aus demselben 2-mm-Stahl, immer länger, bis die Rechnung ihn nicht mehr nimmt, weil er unter seinem Gewicht knickt.",
+            "reads": "Eine freistehende Säule knickt unter ihrem eigenen Gewicht, sobald sie höher ist als (9B²/4·EI/(ρgA))^(1/3), B die erste Nullstelle der Besselfunktion J₋₁/₃.",
+            "why": "Prüft, was das Gewicht dem Ton nimmt, dort, wo es ihn ganz nimmt: 1.720 m nach der Quelle, 1.723 m nach der Seite. Die Seite rechnet mit der Form der Schwingung statt der des Knickens; das hebt die Knicklast um 0.4 % und die Länge um ein Drittel davon."
+          },
+          "in_step": {
+            "title": "Im Takt: der Stab schwingt weit",
+            "setting": "Der Tisch genau im Takt des 80-cm-Stabs, 2.09 Hz, 1 mm hin und her, Dämpfung 0.01; zwei Minuten aus der Ruhe.",
+            "reads": "Der Tisch schiebt die Schwingung des Stabs mit Γ·Ω²·Y an, Γ = ∫φ/∫φ²; im Takt schwingt die Spitze stetig um Γ·Y/(2ζ).",
+            "why": "Prüft Zeitschleife, Anstoss und Dämpfung: 78.3 mm aus 1 mm Tisch. Γ = 1.566 ist hier aus der Form der Quelle summiert, nicht aus der Engine genommen.",
+            "step": "Die erste Quelle gibt den angetriebenen Schwinger, die zweite die Form der Schwingung, die dritte den Beteiligungsfaktor für eine Form mit der Masse eins; für eine Form mit 1 an der Spitze wird er ∫φ/∫φ²."
+          },
+          "neighbour": {
+            "title": "Daneben: der Nachbar rührt sich kaum",
+            "setting": "Wie oben; abgelesen am 90-cm-Stab, dessen eigener Takt 1.61 Hz ist.",
+            "reads": "Dieselbe Formel ausserhalb des Takts: Γ·r²·Y/√((1 − r²)² + (2ζr)²), r = Ω/ω.",
+            "why": "Prüft, dass der Tisch mit seiner Beschleunigung schiebt, Ω²·Y, und nicht mit einer festen Kraft: 3.86 mm; mit der Kraft ω²·Y wären es 2.30 mm. Nach zwei Minuten bleiben 6 · 10⁻⁶ vom Anlauf.",
+            "step": "Wie oben: der angetriebene Schwinger der ersten Quelle, mit der Form und dem Beteiligungsfaktor der beiden anderen."
+          },
+          "growth": {
+            "title": "Aus der Ruhe: wie schnell die Schwingung wächst",
+            "setting": "Der Tisch genau im Takt des 80-cm-Stabs, aus der Ruhe; gezählt, bis die Schwingung 1 − 1/e der stetigen erreicht.",
+            "reads": "Aus der Ruhe ist die Bewegung die stetige Schwingung plus eine, die mit e^(−ζωt) abklingt; ungefähr wächst sie wie 1 − e^(−ζωt), erreicht 1 − 1/e also nach etwa 1/(2πζ) = 15.9 Schwingungen.",
+            "why": "Prüft, wie die Zeitschleife Dämpfung und Anlauf verbindet: genau gerechnet 15.842 Schwingungen, 7.57 s bei 2.09 Hz. Die einfache Regel liegt 0.5 % darüber, weil der Anlauf selbst Glieder der Grösse ζ hat.",
+            "step": "Die Quelle gibt die Lösung als stetige Schwingung plus eine abklingende mit ω₁ = ω√(1 − ζ²) und der Rate ζω; deren zwei Konstanten sind hier so gewählt, dass Ort und Geschwindigkeit bei null beginnen."
+          }
+        }
+      },
+      "symbols": {
+        "rod_beta": "erste Wurzel von cosh x·cos x = −1",
+        "rod_L": "Länge des Stabs",
+        "rod_EI": "Biegesteifigkeit des Stabs, E·πd⁴/64",
+        "rod_mu": "Masse des Stabs pro Meter",
+        "rod_load": "Gewicht gegen Steifigkeit, μgL³/(EI)",
+        "rod_qc": "Last, bei der der Stab knickt, 7.837",
+        "rod_B": "erste Nullstelle der Besselfunktion J₋₁/₃, 1.86635",
+        "rod_hc": "Länge, ab der der Stab unter seinem Gewicht knickt",
+        "rod_rho": "Dichte des Stahls, 7850",
+        "rod_A": "Querschnitt des Stabs",
+        "rod_w": "Schwingweite der Spitze gegen den Tisch",
+        "rod_Gamma": "Beteiligungsfaktor der ersten Schwingung, 1.566",
+        "rod_Omega": "Kreisfrequenz des Tischs",
+        "rod_Y": "Weg des Tischs zu jeder Seite, 1 mm",
+        "rod_omega": "Kreisfrequenz des Stabs",
+        "rod_zeta": "Dämpfungsgrad, 0.01",
+        "rod_phi": "Form der ersten Schwingung, 1 an der Spitze",
+        "rod_xi": "Ort entlang des Stabs, x/L",
+        "rod_tip": "Auslenkung der Spitze",
+        "rod_X": "stetige Schwingweite im Takt",
+        "rod_omega1": "Kreisfrequenz der abklingenden Schwingung"
+      }
+    }
+  }
+}

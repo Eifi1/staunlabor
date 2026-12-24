@@ -1,0 +1,169 @@
+{
+  "experiments": {
+    "waggle": {
+      "at": {
+        "home": "Une abeille a trouvé un bon champ de fleurs. De retour dans la ruche sombre, elle court un petit bout tout droit sur le rayon vertical en frétillant de l’abdomen. Puis elle revient au départ par une boucle, une fois à droite, une fois à gauche, et refait le même trajet. D’autres abeilles la suivent de près, puis s’envolent.",
+        "code": "Karl von Frisch a déchiffré la danse ; en 1973, il a reçu le prix Nobel. Sur le rayon, « en haut » représente le soleil. Si les fleurs sont à 40° à gauche du soleil, la course droite pointe à 40° à gauche du haut. Et plus elles sont loin, plus l’abeille frétille longtemps.",
+        "play": "Ici, le rayon et la carte sont côte à côte. Posez des fleurs sur la carte et voyez comment l’abeille danse pour elles. Ou lisez une danse et cherchez vous-même les fleurs."
+      },
+      "view_dance": "À gauche, le rayon avec l’abeille qui danse ; à droite, la carte avec la ruche, le soleil et les fleurs",
+      "view_run": "La durée d’une course frétillante selon la distance des fleurs",
+      "view_turn": "De combien tourne en une heure la danse pour un même lieu, au long d’un jour de juin et d’un jour de septembre",
+      "scene": {
+        "comb": "ruche : haut = soleil",
+        "map": "dehors : la carte",
+        "north": "N",
+        "east": "E",
+        "south": "S",
+        "west": "O",
+        "no_dance": "pas de danse"
+      },
+      "chart": {
+        "axis_run": "course (s)",
+        "axis_distance": "distance (km)"
+      },
+      "turn": {
+        "axis_turn": "rotation en une heure (°)",
+        "axis_clock": "heure",
+        "even": "régulier : 15°",
+        "june": "21 juin",
+        "autumn": "23 septembre"
+      },
+      "play": {
+        "title": "Le rayon et la carte",
+        "hint": "Faites glisser les fleurs sur la carte, ou touchez un endroit. « +1 heure » fait avancer le soleil, les fleurs restent. Sous « Lire une danse », seule l’abeille connaît le lieu : lisez l’angle sur l’anneau, un trait tous les 10°, et la durée en bas à gauche. La courbe dit à quelle distance cela correspond.",
+        "mode": "Que voulez-vous faire ?",
+        "mode_set": "Poser des fleurs",
+        "mode_read": "Lire une danse",
+        "hour": "+1 heure",
+        "another": "Autre danse",
+        "check": "Vérifier",
+        "distance_set": "Distance des fleurs",
+        "distance_read": "Distance de votre fanion",
+        "bearing_set": "Direction des fleurs",
+        "bearing_read": "Direction de votre fanion",
+        "bearing_hint": "Depuis la ruche, dans le sens des aiguilles d’une montre : 0° est le nord, 90° l’est, 180° le sud, 270° l’ouest.",
+        "clock": "Heure",
+        "clock_hint": "L’horloge à Winterthour, à l’heure d’été en été. Elle décide où se trouve le soleil.",
+        "day": "Jour",
+        "sun_up": "Tourner la carte jusqu’à ce que le soleil soit en haut",
+        "sun_up_hint": "La course sur le rayon et le chemin sur la carte pointent alors dans la même direction.",
+        "patch": "Montrer combien les danses se dispersent",
+        "patch_hint": "La tache vers laquelle pointe, dans ce modèle, un peu moins de la moitié des danses pour ce lieu. À la lecture, seulement après « Vérifier ».",
+        "caption_dance": "Tirets jaunes : à gauche « en haut », à droite le soleil. Rose : à gauche la course frétillante, à droite le chemin des fleurs. L’angle entre les deux est le même des deux côtés.",
+        "caption_run": "Une courbe mesurée sur des abeilles : la durée de la course frétillante pour des fleurs à cette distance. En tirets, la durée ci-dessus ; la bande est la dispersion d’une danse à l’autre.",
+        "sun_tile": "Direction du soleil, depuis le nord",
+        "angle_tile": "Angle de la course, positif à droite du haut",
+        "run_tile": "Durée d’une course frétillante",
+        "turn_tile": "Rotation de la danse dans l’heure qui vient, vers la gauche",
+        "stale_tile": "Écart dans une heure avec l’angle de maintenant",
+        "aside_tile": "Dispersion des danses au but, de chaque côté",
+        "status": {
+          "night": "{{clock}} : le soleil est sous l’horizon ; dans ce modèle, aucune abeille ne danse maintenant.",
+          "up": "Les fleurs sont à {{distance}} m, presque exactement dans la direction du soleil. L’abeille court presque droit vers le haut et frétille pendant {{run}} s.",
+          "down": "Les fleurs sont à {{distance}} m, presque exactement à l’opposé du soleil. L’abeille court presque droit vers le bas et frétille pendant {{run}} s.",
+          "right": "Les fleurs sont à {{distance}} m, à {{angle}}° à droite du soleil. La course de l’abeille pointe à {{angle}}° à droite du haut, et elle frétille pendant {{run}} s.",
+          "left": "Les fleurs sont à {{distance}} m, à {{angle}}° à gauche du soleil. La course de l’abeille pointe à {{angle}}° à gauche du haut, et elle frétille pendant {{run}} s.",
+          "reading": "Où sont les fleurs ? Plantez votre fanion sur la carte et appuyez sur « Vérifier ».",
+          "inside": "Bien lu : votre fanion est à {{apart}} m des fleurs. Dans ce modèle, un peu moins de la moitié des danses elles-mêmes sont aussi précises.",
+          "outside": "Votre fanion est à {{apart}} m des fleurs : un écart de {{aside}}° en direction et de {{beyond}} m en distance."
+        }
+      },
+      "model": {
+        "intro": "Une danse contient deux indications, une direction et une distance. Toutes deux sont dans la partie droite, la course frétillante. La boucle du retour ne fait que ramener l’abeille au départ.",
+        "angle": "L’angle de la course à partir du haut est la direction des fleurs moins celle du soleil. Positif veut dire à droite, négatif à gauche. L’abeille traduit ainsi une direction dans le ciel en une direction par rapport à la pesanteur, car dans la ruche sombre on ne voit pas de soleil, mais il y a bien un haut.",
+        "sun": "Dehors non plus, le soleil n’a pas besoin d’être visible. Un morceau de ciel bleu suffit : sa lumière est polarisée, dans une direction qui dépend de la position du soleil, et les abeilles le perçoivent.",
+        "time": "Voici la durée de la course frétillante, en nombres arrondis : deux droites qui se rejoignent à un kilomètre environ. Une seconde signifie environ 500 m, 1,7 s un kilomètre ; au-delà, chaque seconde de plus ajoute environ 1,5 km.",
+        "measured": "Patrick Kohl et Benjamin Rutschmann ont déterminé ces droites en 2021 sur 56 danses d’abeilles carnioliennes, avec des mangeoires à une distance de 100 m à 1,7 km. Au-delà, la seconde droite est simplement prolongée. Cela s’accorde avec von Frisch, qui donnait environ 4 s pour 4,5 km ; ici, c’est 4,1 s. D’autres abeilles, dans un autre paysage, frétillent d’autres durées : un autre étalonnage lit dans quatre secondes 2,8 km seulement, et non 4,4 km.",
+        "aside": "Les danses pour un même lieu ne pointent pas toutes exactement pareil. Elles s’écartent typiquement de l’angle σ sur le côté. Au but, cela compte d’autant plus qu’il est loin.",
+        "numbers": "Ici σ = 11,6°, la valeur avec laquelle un groupe de recherche reporte sur des cartes les danses lues. À un kilomètre, cela fait 200 m de chaque côté, à 4,5 km plus de 900 m. En distance, la danse est plus précise : pour des fleurs à un kilomètre, la dispersion va d’environ 890 à 1190 m.",
+        "arrive": "La danse amène donc les autres à proximité, pas au but. Dans une expérience, on a suivi au radar le vol de 47 abeilles qui avaient suivi une danse : d’abord un trajet droit à peu près dans la direction indiquée, puis une recherche sinueuse. Seules 3 ont trouvé la mangeoire, qui n’avait pas d’odeur. Avec des fleurs, le parfum resté sur la danseuse aide pour la fin du trajet. Les abeilles cherchent d’ailleurs plus près du but que ne l’indiquent les courses isolées ; cela s’accorde avec l’idée qu’elles font la moyenne d’environ huit courses.",
+        "proof": "Les abeilles lisent-elles vraiment la danse, ou suivent-elles seulement l’odeur ? On en a longtemps débattu. Von Frisch a couché une ruche sur le côté et caché le ciel : sans haut et sans soleil, les abeilles dansaient en désordre, et celles qui sortaient cherchaient dans les quatre directions. Il a redressé la ruche, et en quelques minutes elles volaient dans la direction de la nourriture. Rien n’avait changé à l’odeur.",
+        "real": "Les vraies abeilles ne mesurent pas de mètres. Elles estiment le chemin d’après la quantité de paysage qui défile devant leurs yeux. Pour des fleurs proches de la ruche, elles dansent seulement en rond ; à certains angles, leurs danses pointent régulièrement un peu à côté ; et leur vivacité dit aux autres si la nourriture est bonne. Rien de cela n’est dans ce modèle."
+      },
+      "computed": {
+        "order": "Rien n’est suivi pas à pas ici, il n’y a pas d’équation différentielle. Le jour et l’heure donnent la position du soleil au-dessus de Winterthour, par le même calcul que dans « Le cadran solaire où l’on se place ». On la soustrait de la direction des fleurs, et la distance est traduite en secondes. Quand vous faites glisser les fleurs, cela se refait pour chaque image.",
+        "azimuth": "La direction du soleil, comptée depuis le nord en passant par l’est. L’angle horaire H croît de 15° par heure, mais pas A : c’est le cœur de l’astuce.",
+        "spread": "La dispersion en direction est σ = 1/√κ avec κ = 24,5, un nombre de la statistique des directions. La dispersion de la durée monte ici en ligne droite de 0,10 s à 100 m jusqu’à 0,19 s à 1,7 km. Ces deux extrémités sont mesurées ; la droite entre elles et au-delà est notre hypothèse. La tache sur la carte s’étend d’une dispersion de chaque côté ; 47 % des danses y tombent.",
+        "left_out": "Sont laissés de côté le vent, les collines et les détours, la dispersion d’une course à l’autre dans une même danse, la danse en rond et tout ce que les abeilles savent déjà de leur région. La longueur de la course sur l’image n’est pas à l’échelle ; sa durée est juste."
+      },
+      "sweet": {
+        "up": "L’abeille le dit par un angle et une durée : voler à tel angle du soleil, pendant tant de temps. L’astuce est qu’elle remplace le soleil par « en haut ». Tournez la carte jusqu’à ce que le soleil soit en haut, et les deux images montrent la même chose.",
+        "turn": "Seulement, le soleil ne reste pas en place. Les fleurs, si ; c’est pourquoi la danse pour elles tourne au cours de la journée, du même angle que le soleil mais en sens inverse. Et pas régulièrement.",
+        "caption": "De combien la danse pour un même lieu tourne vers la gauche en une heure, reporté au milieu de l’heure. En tirets : 15°, comme si le soleil faisait régulièrement le tour de l’horizon.",
+        "speed": "Le 21 juin à Winterthour, c’est environ 10° par heure tôt le matin et 33° autour de midi. Le soleil est alors haut, et un petit bout de sa trajectoire balaie beaucoup de directions. Qui garderait l’ancien angle de 13 à 14 heures arriverait à 570 m de fleurs situées à un kilomètre. En septembre, c’est 20° au plus.",
+        "clock": "Les abeilles compensent cela. Elles connaissent la course du soleil et ont une horloge interne : celle qui danse longtemps dans la ruche fait tourner sa danse."
+      },
+      "symbols": {
+        "alpha": "angle de la course à partir du haut, positif à droite, en degrés",
+        "beta": "direction des fleurs depuis la ruche, en degrés",
+        "A": "direction du soleil, son azimut, en degrés",
+        "t": "durée d’une course frétillante, en secondes",
+        "d": "distance des fleurs, en kilomètres",
+        "s": "écart sur le côté au but, en mètres",
+        "D": "distance des fleurs, en mètres",
+        "sigma": "écart typique des danses en direction, 11,6°",
+        "H": "angle horaire du soleil, 15° par heure à partir du midi vrai",
+        "delta": "déclinaison du soleil, son angle au-dessus de l’équateur céleste, en degrés",
+        "phi": "latitude, à Winterthour 47,5°"
+      }
+    },
+    "checks": {
+      "cases": {
+        "waggle": {
+          "left": {
+            "title": "À 40° à gauche du soleil",
+            "setting": "Fleurs à 1000 m, direction 50° ; 21 juin, 9:00. Le soleil est à 90°.",
+            "reads": "Von Frisch 1973 : si le but est à 40° à gauche du soleil, la danseuse tourne la course droite de 40° à gauche de la verticale.",
+            "why": "Vérifie la traduction du soleil en « haut » et le signe : la gauche reste la gauche. À neuf heures, le soleil est à 89,9° ; un demi-degré est permis."
+          },
+          "west": {
+            "title": "À midi, de la nourriture à l’ouest",
+            "setting": "Fleurs à 1000 m, direction 270° ; 21 juin, 13:27. Le soleil est au sud, à 180°.",
+            "reads": "Schürch et Couvillon 2013 : nourriture à l’ouest de la ruche, soleil au sud, donc à 90° à droite du soleil. L’abeille danse elle aussi à 90°.",
+            "why": "Vérifie à la fois l’autre côté et la position du soleil. À Winterthour, ce jour-là, le midi vrai est à 13:27, heure d’été."
+          },
+          "run": {
+            "title": "Des fleurs à 1,7 km",
+            "setting": "Fleurs à 1700 m, direction 165° ; 21 juin, 11:00.",
+            "reads": "Kohl et Rutschmann 2021 : à 1,7 km, la course frétillante durait en moyenne 2,20 s, avec une dispersion de 0,19 s.",
+            "why": "Vérifie la droite au point mesuré le plus éloigné. Elle a été ajustée à cette mesure, ce n’est donc pas une prévision. La dispersion elle-même est permise, 8,6 %."
+          },
+          "far": {
+            "title": "Bien au-delà de la mesure",
+            "setting": "Fleurs à 4500 m, direction 165° ; 21 juin, 11:00.",
+            "reads": "Von Frisch 1973 : pour des distances de 200 à 4500 m, la durée du frétillement passe d’environ 0,5 à environ 4 secondes.",
+            "why": "Vérifie la droite prolongée sur une mesure à laquelle elle n’a pas été ajustée. La source donne des secondes entières ; une demie est permise, 12,5 %."
+          },
+          "noon": {
+            "title": "Midi, l’heure rapide",
+            "setting": "Fleurs à 1000 m au sud ; 21 juin, 13:00. On compte la rotation jusqu’à 14:00.",
+            "reads": "L’Observatoire naval des États-Unis donne la formule de la direction du soleil. Von Frisch 1973 : la danse tourne du même angle que le soleil, mais en sens inverse.",
+            "step": "Autour du midi vrai, H est petit. A change alors cos δ/sin(φ − δ) fois autant que H, et H croît de 15° par heure. Avec φ = 47,5° et δ = 23,44°, cela fait 33,8°.",
+            "why": "Vérifie à quelle vitesse la danse tourne. Sur une heure entière, c’est 33,2°, un peu moins qu’à l’instant de midi ; 3 % sont permis."
+          },
+          "aside": {
+            "title": "Deux cents mètres à côté",
+            "setting": "Fleurs à 1000 m, direction 165° ; 21 juin, 11:00.",
+            "reads": "Ohlinger et autres 2025 : la direction d’une danse est calculée comme une loi de von Mises avec κ = 24,5, parce que les danses sont imprécises.",
+            "step": "Pour une loi aussi étroite, l’écart-type est 1/√κ = 0,202, en radians, soit 11,6°. Deux lieux à la distance D, tournés de σ l’un par rapport à l’autre, sont écartés de 2D·sin(σ/2).",
+            "why": "Vérifie la dispersion sur le côté. À un kilomètre, c’est 202 m."
+          }
+        }
+      },
+      "symbols": {
+        "waggle_alpha": "angle de la course à partir du haut, positif à droite",
+        "waggle_beta": "direction des fleurs",
+        "waggle_A": "direction du soleil",
+        "waggle_t": "durée d’une course frétillante",
+        "waggle_da": "rotation de la danse en une heure, négative vers la gauche",
+        "waggle_delta": "déclinaison du soleil, 23,44° le 21 juin",
+        "waggle_phi": "latitude, 47,5°",
+        "waggle_s": "écart sur le côté au but",
+        "waggle_D": "distance des fleurs, 1000 m",
+        "waggle_sigma": "écart-type de la direction",
+        "waggle_kappa": "mesure de la netteté de la direction, 24,5 ; plus elle est grande, plus c’est étroit"
+      }
+    }
+  }
+}

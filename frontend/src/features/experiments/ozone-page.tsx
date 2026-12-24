@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard, type Tile } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/ozone";
 import { ExhibitFrame } from "./exhibit-frame";
 import { OzoneComputed, OzoneModel, OzoneTrick } from "./ozone-sections";
 import { ProfileView, SceneView, shareText } from "./ozone-views";
@@ -87,6 +88,7 @@ export function OzonePage() {
   return (
     <ExhibitFrame
       exhibit="ozone"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.ozone.at.thin")}</p>

@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "tablecloth": {
+      "at": {
+        "setup": "En una mesa puesta hay un plato, a 40 cm del borde trasero del mantel y a 40 cm del borde de la mesa, por el que cuelga el mantel. En lugar del plato puede haber un vaso de agua o una botella llena.",
+        "pull": "Agarre el extremo que cuelga y dé un tirón: el mantel sale disparado de debajo del plato, que apenas se mueve. Si tira despacio, en cambio, el plato viene con el mantel, por el borde y al suelo.",
+        "classic": "Un clásico de los magos y de las clases de física. A menudo se explica solo con la inercia; lo que decide es el rozamiento entre el plato y el mantel."
+      },
+      "view_scene": "La mesa de lado: el mantel, la vajilla, la mano que tira",
+      "view_chart": "La velocidad de la vajilla y la del mantel a lo largo del tiempo",
+      "view_trick": "Cuánto se desliza la vajilla según lo rápido que se tire del mantel",
+      "play": {
+        "title": "Tirar del mantel",
+        "hint": "Ajuste la velocidad y pulse «Tirar», o deslice el dedo por el extremo del mantel en el dibujo: la velocidad de su gesto es la del tirón. El tirón se muestra a cámara lenta.",
+        "pull": "Tirar",
+        "just": "Lo bastante rápido",
+        "dish": "Vajilla",
+        "dish_plate": "Plato",
+        "dish_glass": "Vaso de agua",
+        "dish_bottle": "Botella",
+        "slow": "Cámara lenta",
+        "speed": "Tirón",
+        "speed_hint": "La velocidad con que la mano retira el mantel, desde el primer instante (el tirón mismo se toma como súbito). La marca: justo lo bastante rápido para menos de 2 cm.",
+        "cloth": "Rozamiento en el mantel μ_D",
+        "cloth_hint": "Rozamiento dinámico entre la vajilla y el mantel: 0,16 midió la UCSB para un plato sobre un mantel, 0,2 toma el problema de la olimpiada. La seda es más lisa, el lino y la lana más ásperos.",
+        "table": "Rozamiento en la mesa μ_T",
+        "table_hint": "Rozamiento dinámico entre la vajilla y la mesa desnuda (supuesto: 0,4, como en el problema de la olimpiada). Frena la vajilla en cuanto el mantel ya no está.",
+        "behind": "Mantel detrás de la vajilla L",
+        "behind_hint": "Hasta dónde llega el mantel detrás de la vajilla: tanto mantel tiene que deslizarse por debajo de ella.",
+        "edge": "Vajilla hasta el borde de la mesa D",
+        "edge_hint": "A qué distancia está la vajilla del borde por el que se tira del mantel; más allá, cae.",
+        "caption": "La mesa de lado, la caída al suelo dibujada más corta. A trazos: dónde estaba la vajilla; la raya: 2 cm más allá.",
+        "two_cm": "2 cm",
+        "swipe": "deslice el extremo del mantel",
+        "slip": "Bajo el mantel",
+        "off": "Velocidad al salir",
+        "impulse": "Impulso del rozamiento",
+        "moved": "Deslizado",
+        "rides_note": "viaja con él",
+        "falls_note": "cae",
+        "leave": "Sale del mantel desde",
+        "stay": "Queda en la mesa desde",
+        "target": "Menos de 2 cm desde",
+        "lift": "El borde se levanta desde μ",
+        "status": {
+          "ready": "Mesa puesta. La mano tirará a {{v}} m/s.",
+          "pulling": "Se está tirando del mantel …",
+          "stays": "{{dish}}: sale del mantel tras {{t}} s a {{u}} m/s y se detiene {{moved}} cm más allá – {{cloth}} cm sobre el mantel, {{table}} cm sobre la mesa.",
+          "under": "Menos de 2 cm: el truco ha salido bien.",
+          "falls": "{{dish}}: sale del mantel tras {{t}} s a {{u}} m/s, pero se desliza por el borde de la mesa y cae.",
+          "rides": "{{dish}}: demasiado lento – tras {{t}} s va tan rápido como el mantel, viaja con él y cae de la mesa.",
+          "edge_on_cloth": "{{dish}}: aún sobre el mantel en el borde de la mesa – cae.",
+          "lifts_cloth": "Sobre el mantel se levanta su borde trasero: {{mu}} · {{h}} cm es más que {{r}} cm – empieza a volcar.",
+          "lifts_table": "Al frenar sobre la mesa se levanta su borde delantero: {{mu}} · {{h}} cm es más que {{r}} cm – empieza a volcar."
+        }
+      },
+      "chart": {
+        "caption": "La velocidad de la vajilla (el área bajo ella es su recorrido) y la del mantel; el punto: donde sale del mantel.",
+        "cloth": "Mantel",
+        "axis_time": "tiempo en s, hasta",
+        "axis_speed": "velocidad en m/s"
+      },
+      "trick": {
+        "caption": "Cuánto se desliza la vajilla con cada tirón, en ejes logarítmicos; a trazos: el límite del tirón rápido, una cuarta parte por cada vez que se dobla. Sombreado: tan lento que viaja con el mantel.",
+        "rides": "viaja con él",
+        "edge": "borde de la mesa",
+        "two_cm": "2 cm",
+        "axis_speed": "tirón en m/s",
+        "axis_slide": "deslizamiento en cm"
+      },
+      "model": {
+        "intro": "Mientras el mantel se desliza bajo la vajilla, el rozamiento dinámico la arrastra; en cuanto ha pasado el borde trasero del mantel, la mesa desnuda la frena. Ambas fuerzas son iguales a cualquier velocidad (la ley de rozamiento de Coulomb), y el modelo toma el tirón de la mano como súbito y después constante, como lo hace el problema «Zaubertrick» de la selección alemana para la Olimpiada Internacional de Física de 2024.",
+        "friction": "El mantel tira de la vajilla con su peso por el coeficiente de rozamiento; dividido por su masa, su aceleración: la misma para cualquier vajilla, pesada o ligera.",
+        "leave_intro": "El mantel sigue a v, la vajilla acelera desde el reposo. El borde trasero del mantel, L detrás de la vajilla, ha pasado bajo ella cuando el mantel ha avanzado L más que la vajilla.",
+        "leave": "El tiempo que el mantel se desliza bajo la vajilla: la raíz menor de la ecuación cuadrática. Por debajo de la velocidad √(2μ_D·g·L) no hay raíz: la vajilla alcanza antes la velocidad del mantel y viaja con él.",
+        "leave_numbers": "Al empezar la página, 1,5 m/s con los 0,16 de la UCSB y 40 cm de mantel detrás del plato, el mantel se desliza bajo él durante 0,32 s. Por debajo de 1,12 m/s el plato viaja con el mantel y cae de la mesa.",
+        "impulse": "El impulso del rozamiento es su fuerza por el tiempo que actúa; es la cantidad de movimiento con que la vajilla sale del mantel.",
+        "impulse_numbers": "Sobre el plato de 0,6 kg el rozamiento tira con 0,94 N durante 0,32 s: 0,30 N·s, así que sale del mantel a 0,50 m/s. Un tirón más rápido no reduce la fuerza, solo el tiempo.",
+        "slide": "Cuánto avanza la vajilla: acelerando sobre el mantel, luego frenando sobre la mesa, ambas cosas con la velocidad u con que sale del mantel.",
+        "slide_numbers": "El plato se desliza 8,1 cm sobre el mantel y 3,2 cm sobre la mesa: 11,3 cm en total. El vaso y la botella se deslizan igual – la masa se cancela; solo su impulso crece con ella, 0,23 y 0,63 N·s.",
+        "least": "El tirón más lento que deja la vajilla a lo sumo a s de donde estaba: la fórmula del deslizamiento al revés, t* el tiempo que el mantel puede deslizarse bajo ella.",
+        "least_numbers": "Para menos de 2 cm hacen falta 3,07 m/s; para quedarse siquiera en la mesa, 1,14 m/s. En la mesa del problema de la olimpiada, un jarrón en el centro de una mesa redonda de 30 cm de radio, con 0,2 y 0,4, son 1,1 m/s, y el jarrón se detiene entonces justo en el borde.",
+        "fast": "Con un tirón rápido, el borde del mantel pasa en unos L/v, y el deslizamiento cae con el cuadrado de la velocidad.",
+        "fast_numbers": "El doble de 3,07, 6,14 m/s, deja deslizarse el plato 4,7 mm: más o menos una cuarta parte. A 10 m/s son 1,8 mm.",
+        "tip_intro": "Una pieza alta puede volcar: el rozamiento tira de su pie, su inercia actúa en su centro de masas, a h por encima. La presión bajo el pie se desplaza μ·h para mantenerla derecha, y no puede pasar del borde r del pie.",
+        "tip": "La pieza empieza a volcar cuando el coeficiente de rozamiento por la altura de su centro es mayor que el medio ancho de su pie – sobre el mantel hacia atrás, al frenar sobre la mesa hacia delante. Deducido (Mechanics Map, «Slipping vs. Tipping»); si luego se cae, la página no lo calcula.",
+        "tip_numbers": "La botella llena, con su centro a 11 cm de altura sobre un pie de 3,7 cm de radio, levanta su borde delantero al frenar sobre la mesa: 0,4 · 11 cm = 4,4 cm. El vaso de agua solo a partir de 0,64, el plato nunca (7,5)."
+      },
+      "computed": {
+        "system": "Todo el modelo es una ecuación de movimiento de la vajilla cuyo lado derecho cambia entre tres constantes: mientras el mantel se desliza bajo ella, mientras viaja con él y sobre la mesa desnuda; por el borde de la mesa cae libremente al suelo, 0,75 m más abajo.",
+        "phases": "La aceleración de la vajilla, fase a fase: la del rozamiento, μ_D·g, mientras el mantel sigue debajo y es más rápido; ninguna mientras viaja a la velocidad del mantel; la de la mesa, −μ_T·g, en cuanto el mantel ya no está, hasta que se para.",
+        "solved": "Cada fase es un movimiento con aceleración constante, resuelto exactamente; cada cambio – el borde del mantel que pasa, las velocidades que se igualan, el borde de la mesa, la parada, el suelo – es la raíz de una ecuación cuadrática. Sin pasos de tiempo: el navegador calcula con estas fórmulas cerradas, fotograma a fotograma, dónde está la vajilla (contrastado con el motor).",
+        "left_out": "Se omite: cómo la mano lleva el mantel a su velocidad (un tirón real dura milisegundos, en los que el rozamiento actúa más tiempo); el rozamiento estático, que el tirón súbito rompe al instante (la UCSB midió 0,19); la masa, el estiramiento y los pliegues del mantel – un pliegue empuja el costado de la vajilla; el ángulo del tirón por el borde; la vajilla que se cae; el agua que se agita; rodar, rebotar y el aire."
+      },
+      "sweet": {
+        "trick": "El truco no es que la vajilla sea demasiado pesada para moverse: el rozamiento tira de cada pieza con la misma fracción de su peso, a cualquier velocidad. Es el tiempo. Con un tirón rápido, el mantel ya no está antes de que el rozamiento le haya dado mucha velocidad a la vajilla – y el deslizamiento crece con el cuadrado de esa velocidad.",
+        "numbers": "A 1,5 m/s el mantel se desliza bajo el plato durante 0,32 s, a 3,07 m/s durante 0,135 s, a 6,14 m/s durante 0,066 s; el plato se desliza 11,3 cm, 2 cm y 4,7 mm."
+      },
+      "symbols": {
+        "F": "fuerza del rozamiento sobre la vajilla",
+        "muD": "coeficiente de rozamiento dinámico entre vajilla y mantel",
+        "m": "masa de la vajilla",
+        "g": "aceleración de la gravedad, 9,80665 m/s²",
+        "a": "aceleración de la vajilla sobre el mantel",
+        "v": "velocidad del mantel",
+        "t1": "tiempo que el mantel se desliza bajo la vajilla",
+        "L": "hasta dónde llega el mantel detrás de la vajilla",
+        "J": "impulso del rozamiento",
+        "u": "velocidad de la vajilla al salir del mantel",
+        "s": "deslizamiento total de la vajilla",
+        "muT": "coeficiente de rozamiento dinámico entre vajilla y mesa",
+        "vs": "el tirón más lento para un deslizamiento de a lo sumo s",
+        "tstar": "tiempo que el mantel puede deslizarse bajo la vajilla para ello",
+        "mu": "coeficiente de rozamiento bajo el pie de la vajilla",
+        "h": "altura del centro de masas de la vajilla",
+        "r": "del centro del pie a su borde",
+        "x": "posición de la vajilla, desde donde estaba",
+        "t": "tiempo desde el comienzo del tirón",
+        "mus": "coeficientes de rozamiento sobre el mantel y sobre la mesa"
+      }
+    },
+    "checks": {
+      "cases": {
+        "tablecloth": {
+          "least_speed": {
+            "title": "La mesa del problema de la olimpiada: 1,1072 m/s",
+            "setting": "Un jarrón en el centro de una mesa redonda de 30 cm de radio, tan grande como su mantel, μ_D = 0,2, μ_T = 0,4: el tirón más lento con el que se queda en la mesa.",
+            "reads": "Se tira del mantel a velocidad constante; las fuerzas de rozamiento sobre mantel y mesa no dependen de la velocidad de deslizamiento, F_D = μ_D·m·g y F_T = −μ_T·m·g. La velocidad mínima es v_min = (√(1 + μ_D/μ_T) + 1/√(1 + μ_D/μ_T))·√(R·μ_D·g/2) = 1,1 m/s para R = 30 cm, μ_D = 0,2, μ_T = 0,4.",
+            "why": "Contrasta el tirón más lento con el que la vajilla se queda en la mesa con la fórmula cerrada de la fuente. A mano: (√1,5 + 1/√1,5)·√(0,3 · 0,2 · 9,80665/2) = 2,04124 · 0,54240 = 1,1072 m/s; la fuente, con g = 9,81, redondea a 1,1."
+          },
+          "at_edge": {
+            "title": "A esa velocidad se detiene en el borde: 30 cm",
+            "setting": "La mesa del problema de la olimpiada, con el tirón a su velocidad mínima, 1,1072 m/s.",
+            "reads": "El deslizamiento total del jarrón es d = v²_Vase/(2g)·(1/μ_D + 1/μ_T); a la velocidad mínima resulta d = R: el jarrón se detiene justo en el borde de la mesa.",
+            "why": "Contrasta el recorrido de la vajilla en la página, fase a fase – sobre el mantel, luego frenando sobre la mesa –, con la afirmación de la fuente de que a la velocidad mínima el jarrón se detiene en el borde."
+          },
+          "off_speed": {
+            "title": "Fuera del mantel a 2 m/s: 0,3198 m/s",
+            "setting": "La mesa del problema de la olimpiada, el mantel retirado a 2 m/s.",
+            "reads": "La mayor velocidad del jarrón es su velocidad en el momento en que se desliza fuera del mantel: v_Vase = μ_D·g·t = v·(1 − √(1 − 2μ_D·g·R/v²)). El mantel ha recorrido (1 + x)·R a v mientras el jarrón recorría x·R acelerando a μ_D·g.",
+            "why": "Contrasta cuándo el borde del mantel de la página pasa bajo la vajilla y a qué velocidad va esta entonces. A mano: 2 · (1 − √(1 − 2 · 0,2 · 9,80665 · 0,3/4)) = 0,3198 m/s, tras 0,163 s."
+          },
+          "slide": {
+            "title": "El comienzo de la página: 11,27 cm",
+            "setting": "El plato de la página, a 40 cm del borde trasero del mantel y del borde de la mesa, μ_D = 0,16 (medido por la UCSB), μ_T = 0,4, con un tirón de 1,5 m/s.",
+            "reads": "El deslizamiento total es d = v²_Vase/(2g)·(1/μ_D + 1/μ_T), con v_Vase = v·(1 − √(1 − 2μ_D·g·R/v²)). La UCSB midió un plato sobre su mantel: μ_s = 0,19, μ_k = 0,16 (11,85 N para mantenerlo deslizándose bajo 73,2 N); vasos y cubiertos probablemente no muy distintos.",
+            "why": "Contrasta el comienzo de la página con la fórmula de la fuente, con el mantel detrás del plato y el espacio hasta el borde ambos de 40 cm. A mano: u = 0,5026 m/s, d = 0,5026²/(2 · 9,80665) · (1/0,16 + 1/0,4) = 11,27 cm."
+          },
+          "leave_speed": {
+            "title": "Más despacio que 1,0848 m/s, viaja con el mantel",
+            "setting": "La mesa del problema de la olimpiada con un tirón de 1,09 m/s, justo por encima: el jarrón sale del mantel, pero demasiado rápido para detenerse en la mesa.",
+            "reads": "κ es la velocidad del mantel dividida por la velocidad que alcanzaría el jarrón acelerando a μ_D·g a lo largo de todo el radio, √(2μ_D·g·R). Solo hay un tiempo real para salir del mantel si κ ≥ 1; por debajo, el jarrón alcanza la velocidad del mantel y sale de la mesa con él.",
+            "why": "Contrasta el tirón más lento con el que la vajilla sale del mantel con el κ = 1 de la fuente. A mano: √(2 · 0,2 · 9,80665 · 0,3) = 1,0848 m/s."
+          },
+          "impulse": {
+            "title": "El impulso del rozamiento al comienzo: 0,3016 N·s",
+            "setting": "El comienzo de la página: el plato de 0,6 kg, μ_D = 0,16, el borde del mantel 40 cm detrás de él, con un tirón de 1,5 m/s.",
+            "reads": "La fuerza de rozamiento una vez iniciado el deslizamiento es μ_k por la fuerza normal, y el rozamiento dinámico no depende de la velocidad. Un impulso es el cambio de la cantidad de movimiento, J = ∫F dt = m·v₂ − m·v₁. El mantel recorre v·t mientras el plato, acelerando a μ_D·g, recorre ½·μ_D·g·t².",
+            "why": "Contrasta el impulso de la página y la cantidad de movimiento del plato. A mano: t de 1,5·t − ½ · 0,16 · 9,80665 · t² = 0,4 con la fórmula de la ecuación cuadrática, 0,3203 s; J = 0,16 · 0,6 kg · 9,80665 m/s² · 0,3203 s = 0,9414 N · 0,3203 s = 0,3016 N·s.",
+            "step": "Ninguna fuente da el impulso del rozamiento del mantel. El rozamiento μ_D·m·g es constante mientras el mantel se desliza, así que su impulso ∫F dt es la fuerza por el tiempo t que tarda el mantel en pasar, y eso es la cantidad de movimiento m·u con que el plato sale del mantel."
+          }
+        }
+      },
+      "symbols": {
+        "tablecloth_vmin": "el tirón más lento con el que el jarrón se queda en la mesa",
+        "tablecloth_muD": "rozamiento dinámico entre jarrón y mantel",
+        "tablecloth_muT": "rozamiento dinámico entre jarrón y mesa",
+        "tablecloth_R": "radio de la mesa: mantel detrás del jarrón y espacio hasta el borde",
+        "tablecloth_d": "deslizamiento total del jarrón",
+        "tablecloth_vV": "velocidad del jarrón al deslizarse fuera del mantel",
+        "tablecloth_v": "velocidad del mantel",
+        "tablecloth_kappa": "velocidad del mantel dividida por la que alcanzaría el jarrón a lo largo del radio",
+        "tablecloth_v1": "el tirón más lento con el que el jarrón sale del mantel",
+        "tablecloth_J": "impulso del rozamiento",
+        "tablecloth_m": "masa del plato",
+        "tablecloth_t": "tiempo que el mantel se desliza bajo el plato"
+      }
+    }
+  }
+}

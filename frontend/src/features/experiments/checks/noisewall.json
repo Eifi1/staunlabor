@@ -1,0 +1,166 @@
+[
+ {
+  "key": "touch",
+  "unit": "dB",
+  "expected": 5.0,
+  "measured": 4.7712125472,
+  "deviation": 0.0457574905607,
+  "tolerance": 0.05,
+  "derived": false,
+  "setting": {
+   "vehicle": "lorry",
+   "speed_kmh": 80.0,
+   "wall_m": 1.0,
+   "road_m": 8.0,
+   "behind_m": 20.0,
+   "ear_m": 3.375
+  },
+  "sources": [
+   {
+    "cite": "Federal Highway Administration (U.S. Department of Transportation), “Keeping the Noise Down: Highway Traffic Noise Barriers”, as kept by the Internet Archive",
+    "url": "https://web.archive.org/web/2023/https://www.fhwa.dot.gov/environMent/noise/noise_barriers/design_construction/keepdown.cfm",
+    "quote": "A noise barrier can achieve a 5 dB noise level reduction, when it is tall enough to break the line-of-sight from the highway to the home or receiver. After it breaks the line-of-sight, it can achieve approximately 1.5dB of additional noise level reduction for each meter of barrier height."
+   },
+   {
+    "cite": "S. P. Maher, R. S. Matoza, C. de Groot-Hedlin, K. Kim and K. L. Gee, “Evaluating the applicability of a screen diffraction approximation to local volcano infrasound”, Volcanica 4 (2021) 67–85, eq. 2",
+    "url": "https://doi.org/10.30909/vol.04.01.6785",
+    "quote": "Lacanna and Ripepe [2013] present a logarithmic fit to this chart which was originally introduced by Tatge [1973] and is commonly used in engineering applications: IL_pT = 10 log(3 + 20N)"
+   }
+  ]
+ },
+ {
+  "key": "chart",
+  "unit": "dB",
+  "expected": 14.9114557194,
+  "measured": 15.3222103974,
+  "deviation": 0.0275462493894,
+  "tolerance": 0.04,
+  "derived": false,
+  "setting": {
+   "vehicle": "lorry",
+   "speed_kmh": 80.0,
+   "wall_m": 3.0,
+   "road_m": 8.0,
+   "behind_m": 20.0,
+   "ear_m": 1.6
+  },
+  "sources": [
+   {
+    "cite": "S. P. Maher et al. (2021), as above, eq. 3",
+    "url": "https://doi.org/10.30909/vol.04.01.6785",
+    "quote": "We therefore follow the approach of Yamamoto and Takagi [1992], who provide independent fits in the ranges −0.3 < N < 1 and N ≥ 1 … 10 log10(N) + 13 for N ≥ 1."
+   },
+   {
+    "cite": "A. Kok and A. van Beek, “Amendments for CNOSSOS-EU”, RIVM Letter report 2019-0023, annex 7, “Pure diffraction” (with C″ = 1 for one edge)",
+    "url": "https://doi.org/10.21945/RIVM-2019-0023",
+    "quote": "The attenuation due to diffraction is given by: Δdif = −10 lg(3 + max(−2, 40 C″ δ/λ))"
+   }
+  ]
+ },
+ {
+  "key": "tanh",
+  "unit": "dB",
+  "expected": 12.0925414634,
+  "measured": 12.6785372621,
+  "deviation": 0.0484592755392,
+  "tolerance": 0.06,
+  "derived": false,
+  "setting": {
+   "vehicle": "lorry",
+   "speed_kmh": 80.0,
+   "wall_m": 3.0,
+   "road_m": 8.0,
+   "behind_m": 20.0,
+   "ear_m": 1.6
+  },
+  "sources": [
+   {
+    "cite": "Arup, Strutt Help, “Barrier Attenuation”",
+    "url": "https://strutt.arup.com/help/Environmental_Noise/EnviroBarrierAtten.htm",
+    "quote": "IL = -[5 + 20log_10(sqrt(2 pi N_F)/tanh(sqrt(2 pi N_F)))] where, N_F = 2(delta/lambda) is the Fresnel number"
+   },
+   {
+    "cite": "A. Kok and A. van Beek, “Amendments for CNOSSOS-EU”, RIVM Letter report 2019-0023, annex 7, “Pure diffraction” (with C″ = 1 for one edge)",
+    "url": "https://doi.org/10.21945/RIVM-2019-0023",
+    "quote": "The attenuation due to diffraction is given by: Δdif = −10 lg(3 + max(−2, 40 C″ δ/λ))"
+   }
+  ]
+ },
+ {
+  "key": "lorry",
+  "unit": "dB",
+  "expected": 107.97438805,
+  "measured": 107.97438805,
+  "deviation": 0.0,
+  "tolerance": 1e-09,
+  "derived": false,
+  "setting": {
+   "vehicle": "lorry",
+   "speed_kmh": 70.0,
+   "wall_m": 3.0,
+   "road_m": 8.0,
+   "behind_m": 20.0,
+   "ear_m": 1.6
+  },
+  "sources": [
+   {
+    "cite": "A. Kok and A. van Beek, RIVM Letter report 2019-0023, table F-1, category 3 (heavy vehicles), 1000 Hz: A_R, A_P",
+    "url": "https://doi.org/10.21945/RIVM-2019-0023",
+    "quote": "Coefficients AR,i,m and BR,i,m for rolling noise and AP,i,m and BP,i,m for propulsion noise … 105,3 … 104,6"
+   },
+   {
+    "cite": "M.-A. Pallas, A. Le Bellec and D. Ecotière, “Matching noise emission from French medium-heavy vehicles and CNOSSOS models”, ICA 2019, §2.1",
+    "url": "https://pub.dega-akustik.de/ICA2019/data/articles/000990.pdf",
+    "quote": "the total power radiated by the point source LWT,i is composed of a propulsion noise component LWP,i and a rolling noise component LWR,i, depending on vehicle speed v … where the operator ⊕ stands for the energetic sum of both components … and vref = 70 km/h."
+   }
+  ]
+ },
+ {
+  "key": "rule",
+  "unit": "dB(A)",
+  "expected": 8.76071428571,
+  "measured": 13.8297537785,
+  "deviation": 0.578610296773,
+  "tolerance": 0.6,
+  "derived": false,
+  "setting": {
+   "vehicle": "lorry",
+   "speed_kmh": 80.0,
+   "wall_m": 3.0,
+   "road_m": 8.0,
+   "behind_m": 20.0,
+   "ear_m": 1.6
+  },
+  "sources": [
+   {
+    "cite": "Federal Highway Administration (U.S. Department of Transportation), “Keeping the Noise Down: Highway Traffic Noise Barriers”, as kept by the Internet Archive",
+    "url": "https://web.archive.org/web/2023/https://www.fhwa.dot.gov/environMent/noise/noise_barriers/design_construction/keepdown.cfm",
+    "quote": "A noise barrier can achieve a 5 dB noise level reduction, when it is tall enough to break the line-of-sight from the highway to the home or receiver. After it breaks the line-of-sight, it can achieve approximately 1.5dB of additional noise level reduction for each meter of barrier height."
+   }
+  ]
+ },
+ {
+  "key": "light",
+  "unit": "mm",
+  "expected": 13.6647374152,
+  "measured": 13.6647356359,
+  "deviation": 1.30211623753e-07,
+  "tolerance": 1e-06,
+  "derived": true,
+  "setting": {
+   "vehicle": "lorry",
+   "speed_kmh": 80.0,
+   "wall_m": 3.0,
+   "road_m": 8.0,
+   "behind_m": 20.0,
+   "ear_m": 1.6
+  },
+  "sources": [
+   {
+    "cite": "A. Kok and A. van Beek, “Amendments for CNOSSOS-EU”, RIVM Letter report 2019-0023, annex 7, “Pure diffraction” (with C″ = 1 for one edge)",
+    "url": "https://doi.org/10.21945/RIVM-2019-0023",
+    "quote": "The attenuation due to diffraction is given by: Δdif = −10 lg(3 + max(−2, 40 C″ δ/λ))"
+   }
+  ]
+ }
+]

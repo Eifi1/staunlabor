@@ -1,0 +1,199 @@
+{
+  "experiments": {
+    "arcs": {
+      "at": {
+        "nozzles": "En el suelo hay boquillas en fila, cada una apuntando en diagonal al estanque de la siguiente. El agua sale tan lisa que cada chorro salta sobre el camino como una varilla de vidrio curvada.",
+        "pieces": "Luego una válvula corta el chorro en trozos cortos. Cada trozo vuela solo por el aire y, sin embargo, dibuja el mismo arco que hace un momento dibujaba el chorro entero.",
+        "question": "¿Vuela un trozo corto menos lejos que el chorro entero, más lejos o exactamente igual? ¿Y por qué el chorro se mantiene tan liso?"
+      },
+      "view_scene": "La boquilla y el estanque siguiente de lado, con el chorro o sus trozos en vuelo",
+      "view_chart": "Cuánto tiempo sigue entero un chorro según el diámetro de la boquilla, y cuánto vuela este chorro",
+      "view_trick": "Agua que salió de la boquilla a intervalos iguales, sobre su arco",
+      "play": {
+        "title": "Cortar el chorro",
+        "hint": "Elija si la válvula queda abierta o corta el chorro en trozos, y ajuste la altura de presión, el ángulo y la boquilla. Discontinuo: el arco del chorro entero. El anillo: el centro de masa del trozo más reciente.",
+        "valve": "Válvula",
+        "valve_steady": "Abierta",
+        "valve_pieces": "Trozos",
+        "head": "Altura de presión",
+        "head_hint": "La presión en la boquilla como altura de una columna de agua. El agua sale tan rápido como caería libremente desde esa altura: desde 1 m, a 4,43 m/s. Ningún arco sube por encima de esta altura.",
+        "angle": "Ángulo",
+        "angle_hint": "Qué tan empinada apunta la boquilla. A 45° el agua llega más lejos, el doble de la altura de presión; a 30° y a 60° cae igual de lejos.",
+        "nozzle": "Boquilla",
+        "nozzle_hint": "El diámetro de la boquilla. Un chorro delgado se rompe antes en gotas. Las marcas: 8 mm como en esta página y la boquilla más delgada cuyo chorro aún llega entero.",
+        "open": "Válvula abierta",
+        "open_hint": "Cuánto tiempo queda abierta la válvula para un trozo. Con 0,1 s un trozo mide 44 cm en la boquilla.",
+        "caption": "Discontinuo, el arco del chorro entero, y encima la altura de presión. El chorro está dibujado más grueso de lo que es.",
+        "head_line": "Altura de presión",
+        "lands": "Alcance",
+        "range": "Alcance",
+        "apex": "Punto más alto",
+        "flight": "Tiempo de vuelo",
+        "piece": "Trozo en la boquilla",
+        "piece_apex": "Trozo arriba",
+        "thicker": "Más grueso arriba",
+        "re": "Re en la boquilla",
+        "re_note": "turbulento en un tubo por encima de {{limit}}",
+        "re_straw": "Re en una pajita",
+        "re_straw_note": "laminar por debajo de {{limit}}",
+        "breakup": "Entero durante",
+        "drop": "Gotas",
+        "whole_from": "Entero desde boquilla",
+        "status": {
+          "steady": "El chorro entero cae a {{range}} m, tras {{flight}} s. Llega entero: solo se rompería en gotas tras {{breakup}} s.",
+          "pieces": "Cada trozo, de {{piece}} cm en la boquilla, cae a {{range}} m – exactamente donde cae el chorro entero.",
+          "drops": "Tras {{t}} s, el {{share}} % de su vuelo, el chorro se rompe en gotas de {{drop}} mm. También las gotas caen a {{range}} m."
+        }
+      },
+      "chart": {
+        "caption": "Cuánto tiempo sigue entero un chorro según el diámetro de la boquilla; la línea es el tiempo de vuelo de este chorro. Donde la curva queda por encima, llega entero.",
+        "flight": "Tiempo de vuelo",
+        "whole_from": "entero desde",
+        "axis_nozzle": "Boquilla hasta",
+        "axis_time": "entero durante (s)"
+      },
+      "trick": {
+        "caption": "Agua que salió de la boquilla a intervalos iguales: cada porción vuela su propio lanzamiento, todas sobre el mismo arco. Arriba, donde son lentas, se juntan. En color: un trozo.",
+        "fast": "en la boquilla",
+        "slow": "arriba {{speed}}, {{times}} veces más grueso"
+      },
+      "model": {
+        "intro": "En un chorro libre el agua está a la presión del aire; la tensión superficial añade lo mismo, muy poco, a lo largo de un chorro liso. Así ninguna porción de agua empuja a otra: cada una vuela sola como una piedra lanzada, y un trozo es solo una selección de porciones.",
+        "torricelli": "Torricelli: el agua sale de la boquilla tan rápido como caería libremente desde la altura de presión h.",
+        "path": "Cada porción avanza en horizontal a velocidad constante y cae como en caída libre: una parábola.",
+        "range": "De vuelta a la altura de la boquilla cae tras el tiempo de vuelo T en el alcance R; está más alta a la mitad del tiempo de vuelo.",
+        "range_numbers": "Con 1 m de altura de presión, el agua sale de la boquilla de 8 mm a 4,43 m/s, 0,22 L/s. A 45° cae a 2,00 m tras 0,64 s, el doble de la altura de presión y más lejos que con cualquier otro ángulo; el arco mide 0,50 m de alto. A 30° y a 60° cae igual de lejos, a 1,73 m.",
+        "thicker": "Por cada sección del chorro pasa la misma agua, y arriba es más lenta (Bernoulli): allí el chorro es más grueso.",
+        "thicker_numbers": "Arriba el agua vuela a solo 3,13 m/s, la parte horizontal de su velocidad; el radio del chorro allí es de 4,76 en lugar de 4 mm, 1,19 veces el de la boquilla. Un trozo de 0,1 s mide 44 cm en la boquilla y solo 31 cm arriba.",
+        "centre": "El centro de masa de un trozo es la media de sus porciones. El trozo está curvado a lo largo del arco, así que el centro queda un poco por debajo, sobre una parábola propia.",
+        "centre_numbers": "La tensión superficial redondea los extremos de un trozo y puede romperlo en gotas, pero actúa por dentro: solo la gravedad mueve el centro de masa, como a una piedra. Para un trozo de 0,1 s, el centro vuela 4,1 mm por debajo del arco del chorro.",
+        "reynolds": "El número de Reynolds compara inercia y viscosidad: en la boquilla y en las pajitas de un depósito de calma delante de ella.",
+        "reynolds_numbers": "En la boquilla Re ronda 35 300; en un tubo largo el agua ya fluiría turbulenta por encima de unos 2000. El chorro sigue liso porque el agua se calma antes: en pajitas estrechas, donde Re queda por debajo de unos 500, como describe la patente de Fuller de una boquilla laminar. Después sale por una abertura delgada, sin tubo largo en el que pudiera arremolinarse de nuevo. Supuesto: un depósito de 15 cm de diámetro lleno de pajitas de 5 mm, en las que Re = 63.",
+        "rayleigh": "Rayleigh: un chorro es inestable. Una onda sobre él crece, más deprisa con la longitud de onda λ ≈ 9,02·a, hasta estrangularlo en gotas; cada gota contiene el agua de una longitud de onda.",
+        "breakup": "La onda crece en el factor e en cada intervalo √(ρD³/σ)·(1 + 3Z). Empieza en la onda más pequeña que tiene por sí sola una superficie de agua, la térmica δ₀, y el chorro se rompe cuando es tan grande como su radio.",
+        "breakup_numbers": "En 2025 Kooij y sus colegas hallaron, en chorros lisos de hasta 4 mm, que no importaba si la boquilla era rugosa o pulida: el comienzo es la onda térmica de la superficie, 0,45 Å para el agua. Para la boquilla de 8 mm, ln(a₀/δ₀) = 18,3, y la onda crece en el factor e cada 0,084 s: el chorro sigue entero 1,54 s, 2,4 veces lo que vuela, 6,82 m en línea recta. Eso depende solo de la boquilla, no de la velocidad. Aquí llega entero desde 4,5 mm; un chorro de 2 mm se rompe tras 0,18 s, el 28 % de su vuelo, en gotas de 3,8 mm. Las ondas de la boquilla de 8 mm miden 36 mm, sus gotas 15 mm."
+      },
+      "computed": {
+        "system": "Todo el modelo son dos ecuaciones: cada porción de agua es un lanzamiento, integrado dos veces, y la onda sobre el chorro crece según una ecuación lineal de primer orden, exponencialmente, como una población con tasa de crecimiento fija.",
+        "equations": "Solo la gravedad acelera una porción. La onda crece con la tasa Ω, así que el chorro se rompe tras ln(a₀/δ₀) intervalos 1/Ω.",
+        "solved": "Ambas se resuelven en forma cerrada. Fotograma a fotograma, la página coloca cada porción donde la sitúa su edad; las gotas son porciones separadas una longitud de onda. La boquilla más delgada cuyo chorro aún llega entero la busca dividiendo a la mitad una y otra vez entre 1 y 20 mm.",
+        "left_out": "Omitido: el aire, que frena un trozo corto algo más que al chorro, cuyo cuerpo tras la punta apenas toca; la apertura y el cierre de la válvula, que en una real deja una cola más lenta que pulveriza; cómo se redondean y retraen los extremos de un trozo, lo que mueve sus porciones pero no su centro de masa; que el chorro se comprime y estira por el camino, lo que cambia el crecimiento de la onda (el tiempo de ruptura es el de un chorro recto de la misma boquilla); ondas de la bomba y las tuberías, que solo acortan el chorro; remolinos de una boquilla sin calma, que lo rompen mucho antes."
+      },
+      "sweet": {
+        "trick": "En un chorro libre el agua está a la presión del aire: ninguna porción empuja a la siguiente, cada una vuela sola como una piedra lanzada, y su destino queda fijado en cuanto sale de la boquilla. La válvula solo elige qué porciones vuelan, no cómo. Por eso un trozo dibuja exactamente el arco del chorro entero.",
+        "numbers": "Las porciones salen de la boquilla a intervalos iguales, pero arriba, donde van a solo 3,13 en lugar de 4,43 m/s, se juntan: allí el chorro se vuelve 1,19 veces más grueso, y un trozo de 44 cm se acorta a 31 cm. Y como también la tensión superficial actúa solo por dentro, el centro de masa de un trozo vuela su parábola incluso cuando el trozo se rompe en gotas."
+      },
+      "symbols": {
+        "v0": "velocidad en la boquilla",
+        "g": "aceleración de la gravedad",
+        "h": "altura de presión: la presión en la boquilla como altura de una columna de agua",
+        "xy": "posición de la porción, horizontal y vertical desde la boquilla",
+        "t": "tiempo desde que la porción salió de la boquilla",
+        "theta": "ángulo de la boquilla sobre la horizontal",
+        "R": "alcance a la altura de la boquilla",
+        "H": "altura del arco sobre la boquilla",
+        "T": "tiempo de vuelo hasta la altura de la boquilla",
+        "Q": "agua por segundo a través de la boquilla",
+        "a": "radio del chorro, a₀ en la boquilla",
+        "v": "velocidad del agua en ese punto",
+        "centre": "centro de masa del trozo",
+        "dt": "tiempo que la válvula está abierta para un trozo",
+        "tau": "edad del centro del trozo",
+        "Re": "número de Reynolds",
+        "D": "diámetro de la boquilla",
+        "nu": "viscosidad cinemática del agua",
+        "DT": "diámetro del depósito de calma",
+        "d": "diámetro de una pajita",
+        "omega": "tasa de crecimiento de una onda",
+        "k": "número de onda: 2π entre la longitud de onda",
+        "sigma": "tensión superficial del agua",
+        "rho": "densidad del agua",
+        "bessel": "funciones de Bessel modificadas",
+        "lambda": "longitud de onda de la onda que crece más deprisa",
+        "drop": "diámetro de una gota",
+        "tb": "tiempo hasta que el chorro se rompe",
+        "delta0": "onda térmica de la superficie, el comienzo",
+        "Z": "número de Ohnesorge: viscosidad frente a inercia y tensión superficial",
+        "kB": "constante de Boltzmann",
+        "Troom": "temperatura del agua",
+        "mu": "viscosidad del agua",
+        "delta": "altura de la onda",
+        "Omega": "tasa de crecimiento de la onda más rápida"
+      }
+    },
+    "checks": {
+      "cases": {
+        "arcs": {
+          "range": {
+            "title": "El alcance: 2,00 m, el doble de la altura de presión",
+            "setting": "El chorro de esta página: 1 m de altura de presión, 45°, boquilla de 8 mm.",
+            "reads": "Wikipedia: en terreno llano un lanzamiento llega a d = v²·sin(2θ)/g, lo más lejos a 45°. Torricelli: por una abertura a una profundidad h el agua sale con v = √(2gh), tan rápido como un cuerpo que cae libremente desde esa altura.",
+            "why": "Comprueba el alcance al que la página dibuja el estanque siguiente: v = 4,4287 m/s, d = v²/g = 2h = 2,000 m."
+          },
+          "thicker": {
+            "title": "Arriba 1,19 veces más grueso",
+            "setting": "El chorro de esta página, en el punto más alto de su arco.",
+            "reads": "Bush: por cada sección pasa lo mismo, Q = πa²U₀ = πr²U(z), y por Bernoulli la velocidad crece con la caída z; sin tensión superficial (We → ∞), r/a = (1 + 2gz/U₀²)^(−1/4). Lo escribe para un chorro que cae en vertical.",
+            "why": "Comprueba lo grueso que la página dibuja el chorro arriba: a 45°, r/a = (1 − sin²45°)^(−1/4) = 2^(1/4) = 1,1892.",
+            "step": "Bush lo escribe para un chorro que cae en vertical. A lo largo del arco valen los mismos dos balances, la misma agua por cada sección y Bernoulli; arriba la caída es z = −H = −v²·sin²θ/(2g), así que r/a = (1 − sin²θ)^(−1/4) = 1/√cos θ."
+          },
+          "sag": {
+            "title": "El centro de masa de un trozo: 4,086 mm bajo el arco",
+            "setting": "Un trozo de 0,1 s del chorro de esta página, centrado sobre el punto más alto.",
+            "reads": "Wikipedia: cada porción está en x(t) = v₀t·cos θ, y(t) = v₀t·sin θ − ½gt², sobre el arco y = tan θ·x − g/(2v₀²cos²θ)·x². Un cuerpo se mueve como si toda su masa estuviera concentrada en su centro de masa.",
+            "why": "Comprueba a qué distancia bajo el arco queda el centro de masa, g·Δt²/24 en la página, frente a 10 000 porciones iguales que salieron uniformemente de la boquilla durante los 0,1 s, promediadas a mano: 4,086 mm.",
+            "step": "Ninguna fuente da el centro de masa de un trozo. Es la media de sus porciones, que salieron de la boquilla uniformemente durante el tiempo Δt, así que se promedia la trayectoria sobre sus edades: la media de t² es τ² + Δt²/12, y el centro queda g·Δt²/24 por debajo del arco."
+          },
+          "wavelength": {
+            "title": "La onda más rápida de Rayleigh: 36,06 mm",
+            "setting": "La boquilla de esta página, 8 mm, es decir, 4 mm de radio.",
+            "reads": "Wikipedia: una onda de número de onda k crece con ω² = σk/(ρa²)·I₁(ka)/I₀(ka)·(1 − k²a²); lo más rápido en λmax ≈ 9,02·a. Bush: kR₀ = 0,697.",
+            "why": "Comprueba la longitud de onda de las gotas en la página frente al máximo de la tasa de crecimiento, buscado a mano: ka = 0,69702, λ = 2π · 4 mm / 0,69702 = 36,057 mm. La página usa el 9,02 de las fuentes, 36,08 mm: un 0,06 % de diferencia, se permite un 0,1 %, porque 9,02 y 0,697 tienen tres cifras."
+          },
+          "breakup": {
+            "title": "Entero durante 6,82 m",
+            "setting": "El chorro de esta página: boquilla de 8 mm, 4,43 m/s.",
+            "reads": "Kooij y sus colegas: un chorro sin perturbar se rompe tras L/D = ln(D/(2δ₀))·We^(1/2)·(1 + 3Z), con We = ρDV²/γ y el número de Ohnesorge Z = μ/√(2ρRγ); el comienzo es la onda térmica δ₀ = √(k_B·T/(√8·π²·γ)), 0,5 Å para el agua. Agua a 20 °C: 72,8 mN/m, 1,0016 mPa·s, 0,9982071 g/cm³.",
+            "why": "Comprueba cuánto tiempo mantiene la página el chorro entero: δ₀ = 0,446 Å a 20 °C, We = 2151, Z = 0,0013, así que L = 8 mm · 18,31 · 46,38 · 1,0039 = 6,82 m en línea recta; a 4,43 m/s son 1,54 s."
+          },
+          "growth": {
+            "title": "Un chorro de 1 cm: 0,12 s para el factor e",
+            "setting": "Una boquilla de 1 cm.",
+            "reads": "Bush: de la mayor tasa de crecimiento se sigue el tiempo característico de ruptura 2,91·√(ρR₀³/σ); un chorro de agua de 1 cm de diámetro tiene unos 1/8 s.",
+            "why": "Comprueba el intervalo de la página, √(ρD³/σ)·(1 + 3Z) = 0,1175 s, frente a los 0,1205 s de Bush: un 2,5 % de diferencia, se permite un 3 %, porque la ley de escala de Kooij toma √8 = 2,83 en lugar del máximo 2,91 (un 2,8 % menos), y la viscosidad añade un 0,4 %."
+          }
+        }
+      },
+      "symbols": {
+        "arcs_d": "alcance del lanzamiento",
+        "arcs_v": "velocidad en la boquilla",
+        "arcs_h": "altura de presión",
+        "arcs_r": "radio del chorro en z",
+        "arcs_a": "radio del chorro en la boquilla",
+        "arcs_z": "caída bajo la boquilla, negativa arriba",
+        "arcs_U0": "velocidad en la boquilla",
+        "arcs_mean": "centro de masa del trozo",
+        "arcs_N": "número de porciones",
+        "arcs_tk": "edad de la k-ésima porción",
+        "arcs_sag": "distancia del centro de masa bajo el arco",
+        "arcs_dt": "tiempo que la válvula está abierta",
+        "arcs_omega": "tasa de crecimiento de la onda",
+        "arcs_sigma": "tensión superficial",
+        "arcs_k": "número de onda",
+        "arcs_rho": "densidad del agua",
+        "arcs_bessel": "funciones de Bessel modificadas",
+        "arcs_lambda": "longitud de onda de la onda más rápida",
+        "arcs_L": "longitud tras la que el chorro se rompe",
+        "arcs_D": "diámetro de la boquilla, R su radio",
+        "arcs_delta0": "onda térmica al comienzo",
+        "arcs_We": "número de Weber",
+        "arcs_Z": "número de Ohnesorge",
+        "arcs_kT": "constante de Boltzmann por la temperatura",
+        "arcs_mu": "viscosidad del agua",
+        "arcs_tB": "tiempo de ruptura de Bush",
+        "arcs_te": "tiempo en que la onda de la página crece en el factor e",
+        "arcs_R0": "radio del chorro"
+      }
+    }
+  }
+}

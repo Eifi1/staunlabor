@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "smoke": {
+      "view": "Le tambour à fumée en coupe, sa peau enfoncée par le cerclage du trou, et l’anneau de fumée qui en sort en s’envolant vers le haut",
+      "at": {
+        "drum": "Un tambour large et plat, de près de deux mètres de diamètre et rempli de fumée, se trouve à hauteur de hanche. Son dessus est une peau tendue percée en son milieu d’un trou de 30 cm, bordé d’un cerclage que l’on enfonce.",
+        "press": "Enfoncez le cerclage et un anneau de fumée s’envole du trou et monte à travers la salle. Appuyez trop fort et la fumée ne fait que tourbillonner et se disperser ; appuyez trop doucement et il ne se passe rien du tout. Environ une demi-seconde, c’est le mieux."
+      },
+      "play": {
+        "title": "Au tambour",
+        "hint": "Faites glisser le cerclage vers le bas et relâchez, vite ou lentement, ou appuyez sur le bouton : c’est la vitesse qui décide si un anneau s’envole.",
+        "hint_auto": "Trois appuis à la suite : un coup sec, une demi-seconde et une poussée lente. Regardez ce que chacun fait sortir du trou.",
+        "press": "Appuyer",
+        "auto": "Automatique : trois appuis",
+        "auto_hint": "Un coup sec de {{fast}} s, un appui de {{best}} s et une poussée lente de {{slow}} s, l’un après l’autre.",
+        "duration": "Durée de l’appui",
+        "depth": "Enfoncement",
+        "drag": "Ou faites glisser le cerclage vers le bas dans le dessin et relâchez.",
+        "last": "Dernier appui",
+        "jet": "Air sortant du trou",
+        "reynolds": "Nombre de Reynolds de l’anneau",
+        "speed": "Vitesse de l’anneau",
+        "force": "Force sur la main",
+        "verdict": {
+          "ring": "Un anneau s’envole",
+          "too_fast": "Trop fort : la fumée tourbillonne et se disperse",
+          "too_slow": "Trop doux : la fumée s’en va à la dérive",
+          "none": "Enfoncez le cerclage"
+        }
+      },
+      "change": {
+        "title": "Modifier l’exposition",
+        "hint": "Les vraies valeurs de l’exposition ne sont pas publiées ; celles-ci correspondent à ce que voit un visiteur : un tambour d’environ 1.9 m, profond de 30 cm, un trou de 30 cm, enfoncé de 8 cm au plus.",
+        "diameter": "Diamètre du tambour",
+        "hole": "Trou",
+        "ring": "Cerclage du trou",
+        "stroke": "Enfoncement maximal",
+        "tension": "Tension de la peau",
+        "tension_hint": "Supposée : la force avec laquelle la peau est tendue. Elle ne change que la force sur la main, pas l’anneau.",
+        "draught": "Courant d’air de la salle (modèle)",
+        "draught_hint": "Un anneau plus lent que l’air de la salle est emporté avant de se former. Réglé de sorte qu’un appui plus lent qu’environ 1.3 s ne produise rien.",
+        "turbulent": "Turbulent à partir de (modèle)",
+        "turbulent_hint": "Au-delà de ce nombre de Reynolds, l’anneau est turbulent et étale sa fumée. Réglé de sorte qu’un appui plus rapide qu’environ 0.2 s ne produise aucun anneau visible."
+      },
+      "model": {
+        "intro": "L’appui chasse de l’air du tambour ; l’air qui sort du trou s’enroule en un anneau ; la vitesse et l’intensité de l’anneau décident s’il s’envole.",
+        "area": "Le cerclage enfonce la peau, et la peau entre le cerclage et le bord prend la forme d’une membrane tendue. Le tambour perd ce volume par centimètre d’enfoncement.",
+        "jet": "Ce volume sort par le trou, onze fois plus petit, qui descend avec l’anneau : l’air en sort douze fois plus vite que la main ne descend.",
+        "circulation": "L’air chassé s’enroule en un anneau tourbillonnaire ; sa circulation, l’intensité de sa rotation, vaut la moitié de l’intégrale du carré de la vitesse de l’air, moins le carré de la vitesse à laquelle descend le bord du trou.",
+        "formation": "Un anneau n’absorbe pas plus qu’une colonne d’air longue de quatre diamètres de trou ; une plus longue laisse un jet derrière lui. Un appui complet en donne ici 3,3.",
+        "speed": "Un anneau vole à une vitesse fixée par sa circulation et sa taille, d’autant plus vite qu’il tourbillonne fort.",
+        "reynolds": "Son nombre de Reynolds dit à quel point il est turbulent : au-delà d’un seuil, l’anneau abandonne sa fumée dans son sillage.",
+        "hand": "La main sent le ressort de la peau et la contre-pression de l’air, qui croît avec le carré de la vitesse."
+      },
+      "symbols": {
+        "v": "le volume chassé",
+        "x": "l’enfoncement du cerclage",
+        "aeff": "la surface effective du tambour",
+        "rbig": "le rayon du tambour",
+        "a": "le rayon du cerclage autour du trou",
+        "rh": "le rayon du trou",
+        "u": "la vitesse de l’air sortant du trou",
+        "ah": "la surface du trou",
+        "gamma": "la circulation de l’anneau",
+        "t": "le temps",
+        "l": "la longueur de la colonne d’air chassée",
+        "d": "le diamètre du trou",
+        "uring": "la vitesse de l’anneau",
+        "rring": "le rayon de l’anneau",
+        "core": "le rayon du noyau de l’anneau",
+        "re": "le nombre de Reynolds de l’anneau",
+        "nu": "la viscosité cinématique de l’air",
+        "f": "la force sur la main",
+        "k": "la raideur de la peau",
+        "tension": "la tension de la peau",
+        "rho": "la masse volumique de l’air",
+        "z": "la hauteur de l’anneau au-dessus du trou",
+        "alpha": "la rapidité avec laquelle un anneau turbulent s’élargit"
+      },
+      "computed": {
+        "system": "L’appui lui-même n’a pas besoin d’être calculé pas à pas : la circulation de l’anneau est une somme sur l’appui tel qu’il est échantillonné, y compris quand vous faites glisser le cerclage vous-même. Le vol, ce sont deux équations différentielles, la hauteur et le rayon, résolues par la méthode de Runge–Kutta d’ordre quatre toutes les 10 ms : un anneau laminaire garde sa taille et ne ralentit que parce que la viscosité épaissit son noyau ; un anneau turbulent s’élargit en volant, en conservant son impulsion, et ralentit avec le cube de sa taille.",
+        "a0": "le rayon du noyau au moment où l’anneau se forme"
+      },
+      "sweet": {
+        "window": "Tout est question de vitesse : un appui complet produit un anneau entre {{fastest}} s et {{slowest}} s, le mieux vers {{best}} s.",
+        "fast": "Plus vite, l’anneau tourbillonne si fort qu’il devient turbulent et répand sa fumée dans l’air.",
+        "slow": "Plus lentement, il avance moins vite que l’air même de la salle, qui emporte la bouffée avant qu’elle ne se soit formée.",
+        "both": "Les deux croissent ensemble avec la vitesse de l’appui — l’intensité de l’anneau et sa vitesse —, c’est pourquoi la fenêtre a deux bords.",
+        "force": "Et la main paie pour un appui rapide : la contre-pression de l’air croît avec le carré de la vitesse, {{fast}} N pour un coup sec contre {{slow}} N pour une poussée lente, où seule compte la peau.",
+        "assumed": "Ce qui est supposé : les deux seuils, réglés sur l’exposition (un anneau réussit le mieux à environ une demi-seconde), la taille de l’anneau et de son noyau, telles qu’on les mesure sur de vrais anneaux, et la tension de la peau. La vibration propre de la peau et l’aspiration au relâchement sont laissées de côté.",
+        "none": "Avec ces réglages, aucun appui ne produit d’anneau : la fenêtre s’est refermée.",
+        "open_slow": "Avec si peu de courant d’air, une pression complète fait un anneau à toute cadence plus lente que {{fastest}} s : aucun n’est trop lent pour l’air de la salle ; seul un coup plus rapide devient turbulent.",
+        "open_fast": "Avec un seuil si haut, une pression complète fait un anneau à toute cadence plus rapide que {{slowest}} s : aucun coup ne devient turbulent ; seule une poussée plus lente est emportée.",
+        "open_both": "Avec ces réglages, toute pression complète fait un anneau, si rapide ou si lente soit-elle."
+      },
+      "chart": {
+        "duration": "Durée de l’appui",
+        "reynolds": "Nombre de Reynolds",
+        "threshold": "Turbulent à partir de",
+        "speed": "Vitesse de l’anneau",
+        "draught": "Courant d’air de la salle",
+        "force": "Force sur la main"
+      },
+      "figures": {
+        "fastest": "Appui le plus rapide",
+        "slowest": "Appui le plus lent",
+        "best": "Meilleur appui",
+        "ratio": "Air sortant, par vitesse de la main",
+        "stroke": "Colonne d’air, en diamètres de trou"
+      }
+    },
+    "checks": {
+      "cases": {
+        "smoke": {
+          "membrane_area": {
+            "title": "Combien d’air un appui chasse",
+            "setting": "Le tambour de la page : 1,9 m de large, un trou de 30 cm dans un cerclage de 40 cm.",
+            "reads": "Le cerclage entraîne la peau vers le bas ; entre le cerclage et le bord, la peau tendue prend la forme w(r) = x·ln(R/r)/ln(R/a). Sommé anneau par anneau, le tambour perd 0,80 m² par mètre d’enfoncement, 11,3 fois la surface du trou.",
+            "why": "Vérifie le chiffre « Air sortant, par vitesse de la main » de la page : 11,30. Ici, la peau est sommée en 4000 anneaux ; la page calcule l’intégrale sous forme fermée.",
+            "step": "Quand la peau est au repos, le membre de gauche de l’équation de la source disparaît : u″ + u′/r = 0, donc (r·u′)′ = 0 et u = A + B·ln r. Au bord, u = 0 ; au cerclage, u vaut l’enfoncement."
+          },
+          "slug_length": {
+            "title": "La colonne d’air d’un appui complet",
+            "setting": "Comme ci-dessus ; un appui complet de 8 cm en une demi-seconde.",
+            "reads": "Ce que perd le tambour doit passer par le trou : 11,3 fois plus vite que la main. Comme le trou descend avec la main, l’air en sort à 12,3 fois la vitesse de la main ; sur tout l’appui, la colonne devient 12,3 fois plus longue que la course de la main.",
+            "why": "Vérifie le chiffre « Colonne d’air, en diamètres de trou » de la page : 98 cm d’air, 3,28 diamètres de trou.",
+            "step": "La première source donne la continuité, A₁v₁ = A₂v₂ ; la deuxième, que la vitesse par rapport au trou est celle dans la salle plus celle du trou. La surface A_eff est celle du cas ci-dessus, avec la forme de la peau tirée de la troisième source."
+          },
+          "ring_speed": {
+            "title": "La vitesse de l’anneau",
+            "setting": "Comme ci-dessus ; l’anneau d’un appui complet d’une demi-seconde.",
+            "reads": "Un anneau tourbillonnaire à noyau mince vole à U = Γ/(4πR)·(ln(8R/a) − ¼) : la formule de Kelvin. La page prend un anneau large de 0,6 diamètre de trou et un noyau de 0,35 fois cette largeur.",
+            "why": "Vérifie la formule par laquelle la page fixe le vol et le « trop lent » : 1,511 m/s à partir de la circulation que la page trouve pour cet appui. La circulation elle-même, ce cas ne la vérifie pas."
+          }
+        }
+      },
+      "symbols": {
+        "a_eff": "volume que le tambour perd par mètre d’enfoncement",
+        "a_hole": "surface du trou",
+        "ring_radius": "rayon du cerclage que l’on enfonce",
+        "hole_radius": "rayon du trou",
+        "drum_radius": "rayon du tambour",
+        "r_skin": "distance au centre du tambour",
+        "u_skin": "profondeur de la peau à cet endroit",
+        "AB_const": "deux constantes, fixées par le bord et le cerclage",
+        "slug": "longueur de la colonne d’air",
+        "hole_d": "diamètre du trou",
+        "press_depth": "enfoncement du cerclage",
+        "ring_u": "vitesse de l’anneau de fumée",
+        "circulation": "circulation de l’anneau",
+        "ring_r": "rayon de l’anneau de fumée",
+        "core_a": "rayon de son noyau"
+      }
+    }
+  }
+}

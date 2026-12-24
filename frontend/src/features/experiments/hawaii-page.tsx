@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/hawaii";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HawaiiComputed, HawaiiModel, HawaiiTrick } from "./hawaii-sections";
 import { AgesChart, PlateView } from "./hawaii-views";
@@ -53,6 +54,7 @@ export function HawaiiPage() {
   return (
     <ExhibitFrame
       exhibit="hawaii"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.hawaii.at.row")}</p>

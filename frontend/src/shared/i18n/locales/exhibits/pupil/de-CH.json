@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "pupil": {
+      "at": {
+        "mirror": "Sie schauen in einen Spiegel. Eine Lampe leuchtet nur in Ihr linkes Auge, das rechte bleibt im Schatten. Im Spiegel sehen Sie beide Pupillen enger werden, die im Schatten so sehr wie die im Licht. Das ist ein Reflex: Niemand kann ihn unterdrücken.",
+        "range": "Wie viel bringt das? Von einer bewölkten Nacht ohne Mond bis zum klaren Himmel am Mittag wird das Licht hundert Millionen Mal heller. Die Pupille eines Zwanzigjährigen misst dabei nachts 8.1 mm und mittags 2.15 mm.",
+        "play": "Hier stellen Sie das Licht ein, von der Nacht bis zum Mittag, dazu Ihr Alter, wie gross das helle Feld ist und ob es in beide Augen fällt oder nur in eines."
+      },
+      "view_eyes": "Beide Augen von vorn",
+      "view_curve": "Die Weite der Pupille über der Leuchtdichte",
+      "view_trick": "Das Licht auf der Netzhaut über der Leuchtdichte",
+      "view": {
+        "shade": "im Schatten",
+        "width": "beide Pupillen: {{d}} mm",
+        "scale": "5 mm"
+      },
+      "play": {
+        "title": "Zwei Augen im Licht",
+        "hint": "Schieben Sie das Licht von der Nacht bis zum Mittag, oder lassen Sie es nur in ein Auge fallen: Beide Pupillen bleiben gleich weit.",
+        "eyes": "Licht fällt in",
+        "eyes_both": "beide Augen",
+        "eyes_one": "nur das linke Auge",
+        "night": "Nacht",
+        "noon": "Mittag",
+        "luminance": "Leuchtdichte",
+        "luminance_hint": "Wie hell das Feld ist, das Sie anschauen. Die Seite beginnt bei 1 cd/m². 0.0001 cd/m² ist ein bewölkter Nachthimmel ohne Mond, 10 000 cd/m² ein klarer Himmel am Mittag.",
+        "field": "Helles Feld, Durchmesser",
+        "field_hint": "Wie gross das Helle erscheint, als Winkel. Die Seite beginnt bei 60°; Winn und Kollegen massen mit 10° und Licht in einem Auge.",
+        "age": "Alter",
+        "years": "Jahre",
+        "age_hint": "Die Formel gilt von 20 bis 83 Jahren. Die Seite beginnt bei 30.",
+        "diameter": "Beide Pupillen",
+        "area": "Fläche einer Pupille",
+        "retina": "Netzhaut im Licht",
+        "held": "Weniger Licht als nachts",
+        "span": "Spanne Nacht bis Mittag",
+        "limit": "Höchstens, nach der Formel",
+        "caption": "Beide Augen von vorn, die Pupillen im Massstab der Iris. Fällt das Licht nur ins linke Auge, liegt das rechte im Schatten.",
+        "status": {
+          "both": "Beide Pupillen {{d}} mm weit. Gegenüber der Nacht ist das Licht {{light}} Zehnerpotenzen heller; die Pupillen nehmen davon {{pupil}} weg, auf die Netzhaut kommen {{retina}}.",
+          "one": "Nur das linke Auge im Licht, und doch sind beide Pupillen {{d}} mm weit. Gegenüber der Nacht ist das Licht {{light}} Zehnerpotenzen heller; die Pupillen nehmen davon {{pupil}} weg, auf die Netzhaut kommen {{retina}}."
+        }
+      },
+      "curve": {
+        "axis_l": "Leuchtdichte (cd/m²)",
+        "axis_d": "Pupille (mm)",
+        "both": "beide Augen im Licht",
+        "one": "ein Auge im Licht",
+        "caption": "Die Weite beider Pupillen von der Nacht bis zum Mittag, für Ihr Alter und Ihr Feld: durchgezogen mit Licht in beiden Augen, gestrichelt in einem. Der Punkt ist Ihre Einstellung."
+      },
+      "trick": {
+        "axis_l": "Leuchtdichte (cd/m²)",
+        "axis_t": "Netzhaut (Troland)",
+        "gap": "Pupille ÷{{k}}",
+        "line": "Gerade, Steigung {{s}}",
+        "caption": "Das Licht auf der Netzhaut über der Leuchtdichte, beides in Zehnerpotenzen, für 30 Jahre, ein Feld von 60° und beide Augen. Gepunktet die Gerade durch die Kurve, gestrichelt eine Pupille, die so weit bliebe wie in der Nacht. Der Abstand am Mittag ist, was die Pupille wegnimmt."
+      },
+      "model": {
+        "intro": "Wie weit eine Pupille in gleichbleibendem Licht ist, fassten Watson und Yellott 2012 in einer Formel zusammen. Was zählt, ist nicht die Leuchtdichte allein, sondern sie mal die Fläche des hellen Felds, und ob das Licht in ein Auge fällt oder in beide.",
+        "flux": "Die Lichtmenge, die an der Hornhaut wirkt. Fällt das Licht nur in ein Auge, wirkt es wie ein Zehntel davon in beiden: Die Pupillen bleiben weiter.",
+        "sd_intro": "Im Bezugsalter gilt die Formel von Stanley und Davies (1995), mit der Lichtmenge F:",
+        "sd": "Ganz im Dunkeln misst die Pupille 7.75 mm, im grellsten Licht 7.75 − 5.75 = 2 mm. Am Start, 1 cd/m² auf einem Feld von 60°, ist F = 2827 und die Pupille im Bezugsalter 5.16 mm weit.",
+        "age_intro": "In anderem Alter verschiebt sich die Weite um einen Betrag pro Jahr, der selbst von der Weite abhängt. Das Bezugsalter ist das geschätzte mittlere Alter der Versuchspersonen von Stanley und Davies:",
+        "age": "Ältere Pupillen öffnen sich im Dunkeln weniger: Bei 7.75 mm werden sie pro Jahr um 0.053 mm enger, bei 2 mm um 0.002 mm weiter. Die Formel gilt von 20 bis 83 Jahren; mit 30 Jahren misst die Pupille am Start 5.12 mm.",
+        "both": "Die Formel gibt eine einzige Weite. Das genügt: Typischerweise sind beide Pupillen etwa gleich weit, ob ein Auge beleuchtet ist oder beide. Das Auge im Schatten wird mit dem beleuchteten enger; das heisst konsensuelle Lichtreaktion.",
+        "troland_intro": "Wie viel Licht auf die Netzhaut fällt, misst man in Troland: die Leuchtdichte mal die Fläche der Pupille in Quadratmillimetern.",
+        "troland": "Am Start, 1 cd/m² und 5.12 mm, sind das 20.6 Troland. Im Auge im Schatten kommt nichts an, auch wenn seine Pupille so weit ist wie die andere.",
+        "decades_intro": "Gegenüber der Nacht, 10⁻⁴ cd/m², teilt sich jede Zunahme des Lichts in zwei Teile: was die Pupille wegnimmt, ihre Fläche in der Nacht durch die jetzige, und was auf die Netzhaut kommt.",
+        "decades": "In Zehnerpotenzen gezählt: Am Mittag ist das Licht 8 Zehnerpotenzen heller als in der Nacht. Die Pupillen eines Dreissigjährigen nehmen davon 1.09 weg, das 12.3-Fache; auf die Netzhaut kommen 6.91."
+      },
+      "computed": {
+        "system": "Die Seite braucht keine Zeitschleife: Jede Zahl ist eine geschlossene Formel, in Ihrem Browser gerechnet wie von der Engine auf dem Server, in denselben Schritten. Die Formel beschreibt die Pupille, wenn sie sich auf das Licht eingestellt hat; wie schnell sie das tut, steht nicht darin.",
+        "fit": "Die Gerade durch die Kurve des Tricks, nach der Methode der kleinsten Quadrate: x sind die Logarithmen der Leuchtdichte an 81 Punkten im Abstand eines Zehntels einer Zehnerpotenz, von 10⁻⁴ bis 10⁴ cd/m², y die der Beleuchtung der Netzhaut. Für 30 Jahre, 60° und beide Augen steigt sie um 0.837 Zehnerpotenzen pro Zehnerpotenz Licht, liegt bei 1 cd/m² bei 1.208 und erklärt 99.8 % der Streuung.",
+        "left_out": "Weggelassen: wie schnell die Pupille sich einstellt, ihre Verzögerung und ihre Unruhe; Licht in einem Auge, während das andere eigenes Licht sieht (die Formel kennt nur ein Auge im Dunkeln oder beide im selben Licht); die Unterschiede zwischen Menschen gleichen Alters; Kinder, die die Arbeit nur mit wenigen Daten erreicht; ein helles Feld neben der Blickrichtung; die Farbe des Lichts; was hinter der Pupille geschieht."
+      },
+      "sweet": {
+        "trick": "Der Trick: Die Pupille ist nicht die Blende, die das Licht der Welt ausgleicht. Von acht Zehnerpotenzen nimmt sie gut eine weg; den Rest schafft die Netzhaut, die sich auf ganz verschiedene Helligkeiten einstellen kann. Dafür ist die Pupille schnell, und eine enge Pupille macht das Bild schärfer.",
+        "numbers": "Auf den acht Zehnerpotenzen der Seite ändert die Pupille eines Dreissigjährigen ihre Fläche um das 12.3-Fache, eines Zwanzigjährigen um das 14.1-Fache, eines Achtzigjährigen um das 5.2-Fache. Selbst völlig dunkel und unendlich hell wären es nach der Formel höchstens das 17.1-Fache, mit 20 Jahren. Im Bild steigt das Licht auf der Netzhaut darum fast gerade an, mit der Steigung 0.837 statt 1."
+      },
+      "symbols": {
+        "F": "Lichtmenge, die an der Hornhaut wirkt",
+        "L": "Leuchtdichte des hellen Felds",
+        "a": "Fläche des hellen Felds, in Quadratgrad",
+        "theta": "Durchmesser des hellen Felds, als Winkel",
+        "M": "Augenfaktor: 0.1 mit einem Auge im Licht, 1 mit beiden",
+        "e": "Zahl der Augen im Licht",
+        "Dsd": "Weite der Pupille im Bezugsalter",
+        "F846": "Lichtmenge, auf die die Formel bezogen ist (Stanley und Davies)",
+        "D": "Weite beider Pupillen",
+        "y": "Alter",
+        "y0": "Bezugsalter",
+        "T": "Beleuchtung der Netzhaut",
+        "p": "Fläche der Pupille",
+        "L0": "Leuchtdichte in der Nacht, das dunkle Ende der Seite",
+        "p0": "Fläche der Pupille in dieser Nacht",
+        "T0": "Beleuchtung der Netzhaut in dieser Nacht",
+        "sT": "Steigung der Geraden",
+        "bT": "Wert der Geraden bei 1 cd/m², als Zehnerpotenz",
+        "xy": "Logarithmen der Leuchtdichte und der Beleuchtung der Netzhaut an den 81 Punkten",
+        "means": "ihre Mittelwerte"
+      }
+    },
+    "checks": {
+      "cases": {
+        "pupil": {
+          "demonstration": {
+            "title": "Die Vorführung der Autoren: 4.839 mm",
+            "setting": "1 cd/m² auf einem Feld von 60°, beide Augen, 40 Jahre.",
+            "reads": "Watson und Yellott zeigen ihre Formel in einer Vorführung (Bild 17). Eingestellt auf ein Feld von 60°, 40 Jahre, beide Augen und 1 cd/m², zeigt sie 4.839 mm.",
+            "why": "Prüft die ganze Formel auf einmal: die Lichtmenge F = 1 · 900π = 2827, die Weite nach Stanley und Davies, 5.159 mm, und das Alter, 11.42 Jahre über dem Bezugsalter mal −0.0280 mm pro Jahr. Das Bild rundet auf drei Stellen."
+          },
+          "one_eye": {
+            "title": "Ein Auge im Licht: 3.828 mm",
+            "setting": "100 cd/m² auf einem Feld von 60°, nur das linke Auge im Licht, 30 Jahre.",
+            "reads": "Die Wirkung hängt von der Zahl der Augen e ab: M(1) = 0.1, M(2) = 1. Die Lichtmenge, die die Pupille steuert, ist das Produkt aus Leuchtdichte, Fläche und diesem Faktor, F = L·a·M(e).",
+            "why": "Prüft den Augenfaktor: Mit einem Auge im Licht zählen 100 cd/m² wie 10 cd/m² in beiden, F = 100 · 900π · 0.1 = 28 274, und beide Pupillen messen 3.828 mm. Das rechte Auge bleibt im Schatten, und seine Pupille ist genauso weit."
+          },
+          "winn": {
+            "title": "Gemessen von Winn und Kollegen: 5.90 mm mit 50 Jahren",
+            "setting": "9 cd/m² auf einem Feld von 10°, ein Auge im Licht, 50 Jahre.",
+            "reads": "Winn und Kollegen massen die Pupillen von 91 Menschen zwischen 17 und 83 Jahren, mit Licht in einem Auge und einem hellen Feld von 10°. Bei 9 cd/m² legten sie eine Gerade mit der Steigung −0.043 mm pro Jahr und dem Achsenabschnitt 8.046 mm durch ihre Messungen.",
+            "why": "Prüft die Formel an Messungen: Die Gerade gibt mit 50 Jahren 8.046 − 0.043 · 50 = 5.896 mm, die Seite 5.920 mm. Einzelne Augen streuen um etwa 1 mm um die Gerade; über 91 Augen ist die Gerade selbst auf etwa 1/√91 mm = 0.105 mm genau, 1.8 % von 5.896 mm."
+          },
+          "troland": {
+            "title": "Ein Auge geblendet: 44 605 Troland",
+            "setting": "10 000 cd/m² auf einem Feld von 60°, nur das linke Auge im Licht, 30 Jahre.",
+            "reads": "Das Troland ist über die Leuchtdichte definiert: T = L × p, L die Leuchtdichte in cd/m², p die Fläche der Pupille in mm².",
+            "why": "Prüft das Licht auf der Netzhaut im geblendeten Auge: Die Pupillen messen 2.383 mm, ihre Fläche ist 4.461 mm², und 10 000 cd/m² mal 4.461 mm² ergeben 44 605 Troland. Das rechte Auge im Schatten bekommt nichts, obwohl seine Pupille genauso eng ist."
+          },
+          "span": {
+            "title": "Was die Pupille allein schafft: das 12.3-Fache",
+            "setting": "Der Himmel am Mittag, 10 000 cd/m², auf einem Feld von 60°, beide Augen, 30 Jahre.",
+            "reads": "Beim Menschen liegt die Weite der Pupille ungefähr zwischen 2 und 8 mm, und die Beleuchtung der Netzhaut ist proportional zur Fläche der Pupille. Der Pupillenreflex passt das Licht, das die Netzhaut erreicht, sehr schnell um etwa den Faktor zehn an. Ein bewölkter Nachthimmel ohne Mond hat 100 µcd/m², ein klarer Himmel am Mittag 10 kcd/m².",
+            "why": "Prüft die Antwort auf die Frage der Seite: Mit 30 Jahren misst die Pupille nachts 7.570 mm und mittags 2.157 mm; ihre Fläche schrumpft um (7.570/2.157)² = 12.3, während das Licht 10⁸-mal heller wird.",
+            "step": "Bei gleicher Leuchtdichte ist das Troland proportional zur Fläche der Pupille (T = L·p). Was die Pupille allein ändert, ist also ihre Fläche in der Nacht durch ihre Fläche am Mittag, das Quadrat des Verhältnisses der Durchmesser. Die Quellen geben den Bereich (2 bis 8 mm, das 16-Fache) und das «etwa zehnfache»; die 12.3 sind die Formel an den Enden der Seite."
+          },
+          "fit": {
+            "title": "Die Gerade der Autoren: Steigung 0.836772",
+            "setting": "Ein Feld von 60°, beide Augen, 30 Jahre; die Gerade über alle Leuchtdichten von 10⁻⁴ bis 10⁴ cd/m².",
+            "reads": "Watson und Yellott zeigen die Beleuchtung der Netzhaut in Troland über der Leuchtdichte, beide logarithmisch, mit der bestpassenden Geraden: 0.836772 x + 1.20782, r² = 0.998, für ein Feld von 60°, 30 Jahre und beide Augen, von 10⁻⁴ bis 10⁴ cd/m². Die Kurven sind auffallend gerade.",
+            "why": "Prüft die ganze Kurve auf einmal, nicht nur einen Punkt: Die Steigung der Seite ist 0.8367720, die der Autoren 0.836772. Sie liegt unter 1, weil die Pupille enger wird.",
+            "step": "Wie die Autoren ihre Gerade gelegt haben, schreiben sie nicht. Die Seite nimmt die kleinsten Quadrate über 81 Punkte im Abstand eines Zehntels einer Zehnerpotenz und trifft damit alle sechs gedruckten Stellen, auch den Achsenabschnitt 1.20782; mit Punkten im Abstand eines Hundertstels wäre die Steigung 0.83584."
+          }
+        }
+      },
+      "symbols": {
+        "pupil_D": "Weite beider Pupillen",
+        "pupil_Dsd": "Weite nach Stanley und Davies, im Bezugsalter",
+        "pupil_F": "Lichtmenge, die an der Hornhaut wirkt: Leuchtdichte mal Feldfläche mal Augenfaktor",
+        "pupil_y": "Alter",
+        "pupil_y0": "Bezugsalter, 28.58 Jahre",
+        "pupil_L": "Leuchtdichte",
+        "pupil_theta": "Durchmesser des hellen Felds",
+        "pupil_M": "Augenfaktor: 0.1 für ein Auge, 1 für beide",
+        "pupil_e": "Zahl der Augen im Licht",
+        "pupil_a": "Fläche des hellen Felds",
+        "pupil_Dw": "Weite auf der Geraden von Winn und Kollegen",
+        "pupil_b": "Achsenabschnitt der Geraden",
+        "pupil_s": "Steigung der Geraden pro Lebensjahr",
+        "pupil_T": "Beleuchtung der Netzhaut",
+        "pupil_p": "Fläche der Pupille",
+        "pupil_d": "Durchmesser der Pupille",
+        "pupil_k": "Faktor, um den die Pupille allein das Licht ändert",
+        "pupil_p01": "Fläche der Pupille in der Nacht und am Mittag",
+        "pupil_slope": "Steigung der Geraden",
+        "pupil_intercept": "Wert der Geraden bei 1 cd/m², als Zehnerpotenz",
+        "pupil_xy": "Logarithmen der Leuchtdichte und der Beleuchtung der Netzhaut an den 81 Punkten"
+      }
+    }
+  }
+}

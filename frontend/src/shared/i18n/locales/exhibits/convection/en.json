@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "convection": {
+      "at": {
+        "dish": "A flat glass dish holds five millimetres of silicone oil on a hot plate, a glass lid over it. Glittering flakes in the oil show how it moves. Turn the heating up slowly.",
+        "cells": "For long nothing happens: the heat creeps up through the oil, still. Then the flakes draw stripes: the oil turns in rolls, rising along one line and sinking along the next. Does this come little by little, or all at once?"
+      },
+      "view_side": "The layer of oil from the side, two pairs of rolls wide, with the oil's paths",
+      "view_top": "The dish from above, with the stripes of the rolls",
+      "play": {
+        "title": "Heat the layer",
+        "hint": "Turn the heating up and watch. When does the oil start to turn, and how fast?",
+        "heating": "Heating",
+        "heating_hint": "How much warmer the bottom is than the top, on a logarithmic scale. The mark is the threshold at which the layer tips over.",
+        "threshold": "Threshold",
+        "meter": "Rayleigh number against the threshold",
+        "meter_value": "Ra = {{ra}}, threshold {{critical}}",
+        "out_of_reach": "For this oil at this depth the threshold is at {{onset}} K, more than the plate's {{most}} K: the layer stays still.",
+        "far": "{{times}} times the threshold. The model is the rolls' law near the threshold; this far above it, real rolls wobble, break up and turn turbulent. The page does not compute that.",
+        "minute": "A minute a second",
+        "still": "Still again",
+        "rayleigh": "Rayleigh number",
+        "onset": "Threshold at",
+        "amplitude": "Amplitude A",
+        "time": "Time in the oil",
+        "caption": "Left, a cut through the layer from the side, true to scale: the hot plate below, the lid above, the oil warm at the bottom and cool at the top. Once the rolls turn, dashed lines show the oil's paths and colours the warm plumes rising and the cool ones sinking, the plainer the stronger the rolls. Right, the whole dish from above with the stripes of the rolls.",
+        "verdict": "Not little by little: up to the threshold, Ra = {{critical}}, here {{onset}} K, the oil stays still and every disturbance dies. Only above it do rolls turn, and they grow until they settle at √ε."
+      },
+      "chart": {
+        "final": "Amplitude, settled",
+        "ra": "Rayleigh number",
+        "here": "Now",
+        "caption": "Where the rolls settle, against the Rayleigh number: nothing up to the threshold, √ε above it. The point is the layer now; while the rolls grow, it lags behind the curve."
+      },
+      "change": {
+        "title": "Change the dish",
+        "hint": "Another depth, another oil, with or without the lid. A changed dish starts still.",
+        "depth": "Depth of the oil",
+        "depth_hint": "The Rayleigh number grows as the cube of the depth: twice as deep, eight times as much.",
+        "oil": "Oil",
+        "oils": {
+          "thin": "Thin, 10 mm²/s",
+          "medium": "Medium, 100 mm²/s",
+          "thick": "Thick, 1000 mm²/s"
+        },
+        "lid": "Lid",
+        "lid_hint": "Without the lid the oil is free at the top and slides: it tips over at Ra = 1100.65 instead of 1707.76, with wider rolls.",
+        "open": "Open, the surface pulls too: warmer oil has a smaller surface tension, and the cooler surface around pulls it away (Bénard–Marangoni convection). In a thin open layer that can be the stronger drive; Bénard's own cells of 1900 were of this kind. The model leaves it out.",
+        "onset": "Threshold at",
+        "pair": "Pair of rolls",
+        "settle": "Time scale τ₀",
+        "prandtl": "Prandtl number"
+      },
+      "model": {
+        "intro": "At the bottom the oil is warmer and so lighter than above: it would rise. Its viscosity holds it back, and a warm blob that rises loses its heat to its neighbours. The Rayleigh number weighs the buoyancy against both.",
+        "rayleigh": "The Rayleigh number: buoyancy against viscosity and conduction. For the page's 5 mm of the medium oil it is 107.1 per kelvin of heating, so 1071 at 10 K.",
+        "threshold": "A small disturbance of the still layer, rolls of a certain width, grows or dies. On the line between, it just stands, and its rising speed W(z) solves an eigenvalue problem.",
+        "neutral": "To each wavenumber a belongs exactly one Rayleigh number at which rolls of that width neither grow nor die: the neutral curve. Between the bottom and a lid its lowest point is at Ra_c = 1707.76 and a_c = 3.116; a pair of rolls is 2π/a_c = 2.016 depths wide, 10.08 mm in the page's oil. Without the lid the surface is free: 1100.65 at a_c = 2.682, a pair 2.342 depths wide.",
+        "growth": "Above the threshold the disturbance grows, but not without end: the rolls carry heat upwards, which weakens their drive, and they settle.",
+        "amplitude": "The amplitude equation without its spatial part: below the threshold, ε < 0, A dies; above it A grows and settles at √ε. A is counted in the rolls' strength at twice the threshold, ε = 1.",
+        "time": "The time scale τ₀ comes from conduction through the layer, d²/κ: 11.96 s in the page's layer, four times as long twice as deep. With the threshold comes the heating it takes: 15.94 K under the lid, 10.27 K open.",
+        "left_out": "Left out: where the rolls lie and how they bend; the model's rolls are straight and endless, while in a round dish they bend towards the wall. The amplitude equation's spatial part, so the rolls come everywhere at once. What happens far above the threshold, where the rolls wobble, break up and turn turbulent. With the dish open, the surface's pull (Marangoni) and the heat it loses to the air. That the oil thins as it warms: the model takes its properties at one temperature and lets the density count only in the buoyancy (Boussinesq). How fast the plate warms."
+      },
+      "symbols": {
+        "ra": "Rayleigh number",
+        "g": "gravitational acceleration",
+        "alpha": "the oil's thermal expansion, by volume",
+        "dt": "how much warmer the bottom is than the top",
+        "d": "depth of the oil",
+        "nu": "kinematic viscosity",
+        "kappa": "thermal diffusivity, k/(ρ·c_p)",
+        "w": "the rolls' rising speed over the height, their shape",
+        "dz": "derivative with respect to the height",
+        "z": "height in the layer, in depths",
+        "a": "the rolls' wavenumber, in 1/d",
+        "k": "2π over the width of a pair of rolls",
+        "amp": "the rolls' amplitude, counted in their strength at ε = 1",
+        "t": "time",
+        "tau": "the amplitude equation's time scale",
+        "eps": "how far past the threshold (negative below it)",
+        "ra_c": "Rayleigh number at the threshold",
+        "q": "roots of (q² − a²)³ = −a²·Ra",
+        "b": "complex number making W nought at the wall, and level",
+        "lambda": "auxiliary: Ra = λ³a⁴",
+        "theta": "the rolls' warmth over the height, their shape",
+        "mean": "mean over the layer's height",
+        "pr": "Prandtl number: viscosity against thermal diffusivity",
+        "frame": "time in the oil per frame"
+      },
+      "computed": {
+        "system": "The page computes in your browser, with the same formulas as the page's engine. First the threshold: the eigenvalue problem's solution is a sum of a cosine and hyperbolic cosines, open of a sine and hyperbolic sines.",
+        "modes": "The walls ask for W = W′ = 0 and no disturbance of the warmth. That leaves one equation in λ, which the page solves by halving, for each wavenumber; the curve's lowest point it finds by the golden section and two parabolas. Open, it takes the upper half of a layer twice as deep with two rows of rolls, as in Ghorai's lecture notes.",
+        "time": "From the rolls' shape at the threshold follows their time scale. Between the bottom and a lid it comes to 1/19.649 and 0.5116: the numbers Cross found in 1980, 19.65 and 0.5117.",
+        "step": "The general solution of the amplitude equation, the Stuart–Landau equation. The page puts it in frame by frame, exactly, however long the frame: no step makes an error. A small disturbance is always there: A never falls below a thousandth, and from it the rolls grow.",
+        "drawing": "The rolls are drawn from their shape at the threshold, the plainer the larger A. How fast the dashes run along the paths is drawn, not computed."
+      },
+      "sweet": {
+        "trick": "The trick: the still layer tips over. Every width of rolls has its own threshold, the neutral curve; narrow rolls rub too much, wide ones carry their heat too far sideways. The lowest point decides: below it every disturbance dies, above it the width at the lowest point grows first, a pair of rolls a little over two depths wide.",
+        "numbers": "Above it the motion does not come gradually but as √ε: 10 % past the threshold the rolls already turn at 0.32 of their strength at twice the threshold, 1 % past it at 0.1. Only there they come slowly: in the page's layer they take 12.9 minutes 10 % past the threshold, 106 minutes 1 % past it. The disturbance grows at ε/τ₀, the eigenvalue, and that goes to nought at the threshold.",
+        "sources": "The thresholds are Chandrasekhar's (1961) and Reid and Harris's, the time scale and the curve's curvature M. C. Cross's (1980). Henri Bénard saw such cells in 1900; Lord Rayleigh worked out in 1916 when a heated layer tips over. The oils are silicone oils from Gelest's table."
+      },
+      "trick": {
+        "lid": "With lid",
+        "open": "Open",
+        "ra": "Rayleigh number",
+        "width": "Width of a pair of rolls, in depths",
+        "caption": "The neutral curve: the Rayleigh number at which rolls of a width neither grow nor die, with the lid and open. The points are their lowest, the thresholds."
+      }
+    },
+    "checks": {
+      "cases": {
+        "convection": {
+          "onset": {
+            "title": "The threshold under the lid",
+            "setting": "The page's layer with the lid, heated to the threshold: 15.94 K.",
+            "reads": "Reid and Harris solved the eigenvalue problem for a layer between two rigid walls: a_c = 3.117 and R_c = 1707.762. Wikipedia rounds it to 1708.",
+            "why": "Checks the eigenvalue solver the page finds the threshold with: 1707.7618, 1.3·10⁻⁷ from the source's value."
+          },
+          "width": {
+            "title": "A pair of rolls, two depths",
+            "setting": "The page's layer, 5 mm, with the lid, heated 20 % past the threshold.",
+            "reads": "The rolls form with the critical wavenumber q_c = 3.117 and wavelength λ_c = 2π/q_c = 2.016, both measured in the layer's depth d (Chandrasekhar 1961).",
+            "why": "Checks the width of the rolls the page draws: 10.081 mm for a pair in 5 mm of oil, against 2.016 × 5 mm = 10.08 mm."
+          },
+          "open": {
+            "title": "Open: a lower threshold",
+            "setting": "The page's layer without the lid, heated to its threshold: 10.27 K.",
+            "reads": "A rigid bottom and a free surface, like a kettle without a lid: Ra = 1100.65. It is the odd solution of a layer twice as deep between two walls: 17610.39/2⁴ at a_c = 5.365/2 ≈ 2.682.",
+            "why": "Checks the open dish: 1100.6496, by the same computation as under the lid, the layer as the upper half."
+          },
+          "settle": {
+            "title": "The rolls' time scale",
+            "setting": "The page's layer: 5 mm of silicone oil of 100 mm²/s under the lid.",
+            "reads": "Cross derived the amplitude equation for rigid walls: τ₀⁻¹ = 19.65·Pr/(Pr + 0.5117), in κ/d². From Gelest's table, 0.966 g/cm³, 3.7·10⁻⁴ cal/(cm·s·°C) and 0.36 cal/(g·°C), κ = k/(ρ·c_p) = 1.064·10⁻⁷ m²/s and Pr = 940.",
+            "why": "Checks how fast the rolls grow on the page: τ₀ = 11.965 s from the rolls' shape, against 11.964 s after Cross. A mistake in the rolls' shape or in the condition τ₀ follows from would show here."
+          },
+          "curve": {
+            "title": "The curve's curvature",
+            "setting": "The page's layer with the lid, 5 % past the threshold.",
+            "reads": "The amplitude equation τ₀ ∂A/∂t = εA + ξ₀² ∂²A/∂x² − g|A|²A; for rigid walls ξ₀² = 0.148 (Cross 1980).",
+            "why": "Checks the neutral curve round its lowest point, which the page draws in the trick: 0.1480 from its second derivative.",
+            "step": "Rolls wider or narrower by k − k_c stand in the equation as A ∝ e^{i(k − k_c)x}: they grow at (ε − ξ₀²(k − k_c)²)/τ₀ and stand still where ε = ξ₀²(k − k_c)². So the neutral curve is Ra(k)/Ra_c − 1 = ξ₀²(k − k_c)², k in 1/d, and ξ₀² is half its second derivative over Ra_c."
+          },
+          "root": {
+            "title": "The rolls grow as √ε",
+            "setting": "The page's layer with the lid, 40 % past the threshold: 22.31 K.",
+            "reads": "The Landau equation d|A|/dt = σ|A| − (l/2)|A|³ settles at |A| = (2σ/l)^½; with σ proportional to the distance from the threshold, the amplitude grows as its root.",
+            "why": "Checks the page's step, frame by frame at a second of the oil's time, for 6000 s, once 10 % and once 40 % past the threshold: the rolls settle in the ratio √0.4/√0.1 = 2, to 10⁻¹⁴."
+          }
+        }
+      },
+      "symbols": {
+        "convection_W": "the rolls' rising speed over the height, their shape",
+        "convection_D": "derivative with respect to the height z",
+        "convection_a": "the rolls' wavenumber, in 1/d",
+        "convection_Ra": "Rayleigh number",
+        "convection_z": "height, in depths, the middle at 0",
+        "convection_Rc": "Rayleigh number at the threshold",
+        "convection_lambda": "width of a pair of rolls, in depths",
+        "convection_qc": "critical wavenumber, in 1/d",
+        "convection_d": "depth of the oil",
+        "convection_pair": "width of a pair of rolls",
+        "convection_tau0": "the amplitude equation's time scale",
+        "convection_Pr": "Prandtl number",
+        "convection_kappa": "thermal diffusivity",
+        "convection_k": "thermal conductivity",
+        "convection_rho": "density",
+        "convection_cp": "specific heat capacity",
+        "convection_nu": "kinematic viscosity",
+        "convection_A": "the rolls' amplitude",
+        "convection_eps": "how far past the threshold, Ra/Ra_c − 1",
+        "convection_xi": "the amplitude equation's coherence length, squared, in d²",
+        "convection_g": "Landau coefficient",
+        "convection_kk": "the rolls' wavenumber, in 1/d, k_c at the threshold",
+        "convection_x": "position across the rolls, in d",
+        "convection_sigma": "growth rate of a small disturbance",
+        "convection_l": "Landau constant"
+      }
+    }
+  }
+}

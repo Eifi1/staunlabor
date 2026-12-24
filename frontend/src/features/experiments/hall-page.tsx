@@ -7,6 +7,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/hall";
 import { ExhibitFrame } from "./exhibit-frame";
 import { HallComputed, HallModel, HallTrick } from "./hall-sections";
 import { digitsOf, StripView, VoltageChart, writeVolts } from "./hall-views";
@@ -85,6 +86,7 @@ export function HallPage() {
   return (
     <ExhibitFrame
       exhibit="hall"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.hall.at.strip")}</p>

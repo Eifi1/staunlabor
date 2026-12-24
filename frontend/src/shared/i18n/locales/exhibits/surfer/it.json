@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "surfer": {
+      "at": {
+        "web": "Undici pagine web, dalla A alla K, e link fra loro. Su una di esse comincia un navigatore. Non legge nulla: tira i dadi per scegliere quale link seguire. Ogni tanto si annoia e salta su una pagina qualsiasi.",
+        "count": "Si conta dove capita. Ogni anello mostra quale parte del suo tempo passa a lungo andare sulla pagina, il riempimento com’è stato finora. Questa quota è il peso della pagina, il suo PageRank.",
+        "play": "Lei può mettere e togliere link, far saltare il navigatore mai o sempre, e aiutare l’ultima pagina a passare davanti con una link farm. Il metodo è quello del 1998; un motore di ricerca di oggi tiene conto di molto altro."
+      },
+      "view_web": "La rete: le pagine come anelli grandi quanto la loro quota, i link come frecce e, sopra, il navigatore",
+      "view_shares": "Le quote delle pagine in barre, calcolate e contate finora",
+      "view_near": "Quanto le quote sono ancora sbagliate, secondo i clic del navigatore e secondo i giri del calcolo",
+      "view_votes": "I link verso ogni pagina e la sua quota, la pagina più importante in alto",
+      "view_boredom": "Le quote delle pagine secondo la probabilità di seguire un link",
+      "page_label": "Pagina {{page}}, quota {{share}} %",
+      "farm_page_label": "Pagina della farm {{page}}, quota {{share}} %",
+      "play": {
+        "title": "A caso attraverso la rete",
+        "hint": "Faccia partire il navigatore. Oppure tocchi due pagine una dopo l’altra: il link dalla prima alla seconda viene messo o tolto.",
+        "step": "Un clic in più",
+        "again": "Nuovi lanci",
+        "network": "Rete",
+        "networks": {
+          "eleven": "Undici pagine",
+          "three": "Tre pagine",
+          "ring": "Sei in cerchio"
+        },
+        "speed": "Clic al secondo",
+        "speeds": {
+          "2": "2",
+          "50": "50",
+          "5000": "5000"
+        },
+        "caption_web": "L’area di un anello è la quota della pagina, il riempimento il percorso finora. Più un link è spesso, più trasporta.",
+        "caption_shares": "Contorno: la quota a lungo andare, calcolata. Pieno: quante volte il navigatore c’è stato finora.",
+        "caption_near": "Quanto delle quote sta ancora sulle pagine sbagliate. Tratteggiato: 1/√n. Per una cifra in più il navigatore ha bisogno di cento volte tanti clic, il calcolo, con d = 0,85, di circa 14 giri in più.",
+        "d": "Probabilità d di seguire un link",
+        "d_hint": "Altrimenti il navigatore si annoia e salta. Nel 1998 d era di solito 0,85. Con 1 salta solo dai vicoli ciechi, con 0 ogni volta.",
+        "farm": "Link farm per {{page}}, pagine",
+        "farm_hint": "Tante pagine nuove rimandano solo a {{page}}, e {{page}} rimanda ormai solo a loro.",
+        "links_back": "Link come all’inizio",
+        "farm_page": "pagina della farm {{k}}",
+        "status": {
+          "chosen": "Scelta: {{page}}. Tocchi una seconda pagina per mettere o togliere il link verso di essa.",
+          "start": "Sorteggiata per l’inizio: {{page}}.",
+          "link": "Clic {{n}}: seguito il link da {{from}} a {{to}}.",
+          "jump": "Clic {{n}}: salto da {{from}} a {{to}}.",
+          "run": "Dopo {{n}} clic il {{wrong}} % delle quote sta ancora sulle pagine sbagliate."
+        }
+      },
+      "figures": {
+        "clicks": "Clic",
+        "jumps": "di cui salti: {{n}}",
+        "wrong": "Ancora mal distribuito",
+        "first": "In testa: pagina {{page}}",
+        "back": "Di nuovo lì, in media dopo",
+        "back_unit": "clic",
+        "looked": "Pagina {{page}}",
+        "place": "posto {{place}}, link verso di essa: {{links}}",
+        "rounds": "Giri fino a meno dello 0,1 % di errore",
+        "rounds_never": "più di 200 o mai"
+      },
+      "near": {
+        "axis": "clic o giri",
+        "surfer": "navigatore, secondo i clic",
+        "rounds": "calcolo, secondo i giri"
+      },
+      "votes": {
+        "links": "link alla pagina",
+        "share": "quota"
+      },
+      "boredom": {
+        "axis": "probabilità d di seguire un link"
+      },
+      "sweet": {
+        "who": "Non conta quanti link portano a una pagina, ma da dove vengono. Nella rete di undici pagine, com’è all’inizio, a C porta un solo link, a E ne portano sei. Eppure C ha il 34,3 % ed E solo l’8,1 %: quell’unico link viene da B, la pagina più importante, e B non ne ha un secondo con cui C debba dividere.",
+        "caption_votes": "A sinistra, ogni segno è un link alla pagina. A destra, la sua quota, con i link e il d impostati sopra, senza link farm.",
+        "try": "Provi qui sopra: un nuovo link da B a K porta K dall’1,6 al 13,3 %, alla pari con C, che ora deve dividere. Un link da J a K porta K solo al 2,3 %.",
+        "boredom": "Senza la noia non funzionerebbe. B e C rimandano solo l’una all’altra: chi ci arriva ci resta. Con d = 1 il navigatore passa a lungo andare tutto il suo tempo su queste due pagine, e delle altre nove non si sa più nulla. Con d = 0 salta ogni volta e tutte le pagine sono uguali. Il valore del 1998 sta in mezzo.",
+        "caption_boredom": "La quota di ogni pagina, da «sempre annoiato» a sinistra a «mai» a destra. Con la lettera le tre più grandi; la linea verticale è il d impostato."
+      },
+      "model": {
+        "intro": "Una pagina è importante se pagine importanti rimandano a essa. Sembra un circolo vizioso, perché anche il loro peso sta nei link. Il navigatore lo spezza: a lungo andare passa su ogni pagina una parte fissa del tempo, e queste quote sono legate così:",
+        "share": "Sulla pagina i arriva in due modi: con un salto, che colpisce ognuna delle N pagine con la stessa frequenza, o con un link da una pagina j, che divide la sua quota in parti uguali fra i suoi link. Una pagina senza link conta come se rimandasse a tutte. Insieme le quote fanno 1.",
+        "c": "Per C nella rete di undici pagine: dai salti viene l’1,6 %, tutto il resto da B, che ha solo questo link e passa avanti l’85 % della sua quota.",
+        "ends": "Due cose fermerebbero un navigatore che segue solo link. Un vicolo cieco come A non ha uscita; da lì salta sempre. Una trappola sono pagine che rimandano solo l’una all’altra, come B e C; ne fa uscire solo la noia. Il rapporto del 1999 la chiama «rank sink», uno scarico per il peso.",
+        "back": "Tanti clic ci vogliono in media perché torni sulla stessa pagina: 2,6 per B, 62 per G.",
+        "farm": "Una link farm sono m pagine che rimandano solo a una pagina bersaglio, e il bersaglio solo a loro. In una rete senza vicoli ciechi, con d = 0,85, moltiplica per 3,6 ciò che viene da fuori e aggiunge 0,46 · m/N. Nella rete di undici pagine sei pagine della farm portano K dall’1,6 al 21,4 %, davanti a B. Per questo i motori di ricerca devono riconoscere tali gruppi.",
+        "written": "Nell’articolo del 1998 c’è 1 − d senza la N. Scritti così, tutti i numeri sono N volte più grandi, 4,23 invece di 0,384 per B, e insieme fanno N, non 1 come vi si legge. Il testo chiama inoltre d la probabilità di annoiarsi; secondo la formula questa è 1 − d. Qui si calcola con quote che insieme fanno 1.",
+        "history": "Sergey Brin e Larry Page descrissero il metodo all’Università di Stanford nel 1998; il suo nome, PageRank, gioca su Page e su «web page», la pagina web. Per 26 milioni di pagine una workstation media impiegava alcune ore. L’idea è più vecchia: nel 1895 Edmund Landau propose un calcolo simile per trovare il vincitore di un torneo di scacchi.",
+        "today": "La quota non dice nulla sull’argomento di una pagina. Già il motore di ricerca del 1998 guardava anche le parole cercate, quanto sono vicine fra loro e il testo dei link. Oggi è solo uno di molti criteri."
+      },
+      "symbols": {
+        "x_i": "quota della pagina i, fra 0 e 1",
+        "d": "probabilità di seguire un link, qui 0,85",
+        "N": "numero di pagine",
+        "j": "ogni pagina j con un link alla pagina i",
+        "L_j": "numero di link sulla pagina j",
+        "x_abc": "quote delle pagine A, B e C",
+        "T_i": "clic fino al ritorno sulla pagina i, in media",
+        "y": "quota della pagina bersaglio",
+        "x": "ciò che arriva da fuori alla pagina bersaglio, compresa la sua parte dei salti",
+        "m": "numero di pagine della farm",
+        "vec": "tutte le quote, scritte una sotto l’altra",
+        "G": "tabella dei passaggi: dalla pagina j nella colonna alla pagina i nella riga",
+        "S": "parte che va da j a i: 1 diviso il numero di link su j se uno di essi porta a i, altrimenti 0; se j non ha link, 1/N",
+        "k": "numero del giro",
+        "e_k": "parte delle quote ancora sulle pagine sbagliate dopo k giri",
+        "n": "numero di clic",
+        "n_i": "visite alla pagina i"
+      },
+      "computed": {
+        "system": "Qui non scorre il tempo: le quote sono un sistema di equazioni lineari con un’incognita per pagina. Per 23 pagine al massimo si risolve esattamente, per eliminazione.",
+        "eigen": "Si cercano le quote che un clic in più non cambia più: l’autovettore della tabella G per l’autovalore 1.",
+        "rounds": "Per una rete vera l’eliminazione costa troppo. Si parte da quote uguali e ogni pagina passa la sua lungo i suoi link, giro dopo giro. Ciò che è ancora sbagliato si riduce ogni volta almeno del fattore d: con le undici pagine è meno di un millesimo dopo 29 giri. Nel rapporto del 1999 bastarono circa 52 giri per 322 milioni di link; 0,85⁵² è 0,0002.",
+        "run": "Il navigatore estrae un numero a caso per clic. Il suo conteggio si avvicina lentamente alle quote: dopo 100 clic è sbagliato in media il 9 %, dopo 10 000 ancora lo 0,9 %.",
+        "never": "Con d = 1 il calcolo a giri non arriva mai alla meta: B e C si scambiano le quote ogni volta, per sempre. Lì si mostra il limite per d che tende a 1, la media su un tempo lungo.",
+        "left_out": "Tralasciati: le parole cercate, i link che contano più di altri e le pagine che vanno e vengono. E nessuno naviga così; il navigatore è un’immagine per il calcolo."
+      }
+    },
+    "checks": {
+      "cases": {
+        "surfer": {
+          "eleven": {
+            "title": "Undici pagine: B ha il 38,4 %",
+            "setting": "Undici pagine, d = 0,85.",
+            "reads": "Con il disegno di Wikipedia c’è la soluzione esatta come frazione: 222 822 800 su 579 662 461.",
+            "why": "Verifica le quote, con il vicolo cieco A, che conta come un link a tutte le pagine."
+          },
+          "half": {
+            "title": "Annoiato più spesso: E ha il 15,2 %",
+            "setting": "Undici pagine, d = 0,5.",
+            "reads": "La stessa fonte dà la soluzione per ogni d. Per E è questa frazione.",
+            "why": "Verifica come le quote dipendono da d. Con d = 0,85 E ha l’8,1 %."
+          },
+          "three": {
+            "title": "Tre pagine, mai annoiato: A ha il 40 %",
+            "setting": "Tre pagine, d = 1.",
+            "reads": "Page, Brin, Motwani e Winograd disegnano tre pagine con le quote 0,4, 0,2 e 0,4.",
+            "why": "Verifica il calcolo senza salti. Qui si fa con d = 1 − 10⁻⁹, il che si nota solo molto dopo la virgola."
+          },
+          "farm": {
+            "title": "Link farm di sei pagine: F ha il 41,7 %",
+            "setting": "Sei pagine in cerchio e sei pagine della farm per F, d = 0,85.",
+            "reads": "Il manuale di Leskovec, Rajaraman e Ullman: la farm moltiplica ciò che viene da fuori per 1/(1 − d²) e aggiunge d/(1 + d) · m/N.",
+            "why": "Verifica la link farm. Senza di essa F avrebbe il 16,7 %, come ognuna delle sei pagine.",
+            "step": "Il manuale tralascia la parte dei salti che colpisce la pagina bersaglio, perché in una rete grande non conta. Qui va compresa. Con t = (1 − d)/N, A ha la quota t, B ha t(1 + d) e così via fino a E. Con ciò che passa E e con il proprio t si ha x = t(1 + d + … + d⁵) = (1 − d⁶)/N."
+          },
+          "rate": {
+            "title": "Ogni giro lascia l’85 % dell’errore",
+            "setting": "Undici pagine, d = 0,85.",
+            "reads": "Haveliwala e Kamvar dimostrano che il secondo autovalore della tabella è al massimo d in valore assoluto. A lungo andare l’errore si riduce di questo fattore a ogni giro.",
+            "why": "Verifica i giri. Poiché B e C si scambiano di continuo le quote, qui è esattamente d. Si confronta l’errore dopo 60 giri con quello dopo 59."
+          },
+          "run": {
+            "title": "100 000 clic: il 38,5 % su B",
+            "setting": "Undici pagine, d = 0,85, i primi lanci della pagina, 100 000 clic.",
+            "reads": "Brin e Page: la probabilità che il navigatore a caso visiti una pagina è il suo PageRank.",
+            "why": "Verifica i lanci con la quota calcolata. Con tanti clic il conteggio si disperde di circa 0,12 punti percentuali; è ammesso poco più del triplo."
+          }
+        }
+      },
+      "symbols": {
+        "surfer_xB": "quota della pagina B",
+        "surfer_xE": "quota della pagina E",
+        "surfer_xABC": "quote delle tre pagine",
+        "surfer_d": "probabilità di seguire un link",
+        "surfer_y": "quota della pagina bersaglio F",
+        "surfer_x": "ciò che arriva da fuori a F, compresa la sua parte dei salti",
+        "surfer_m": "numero di pagine della farm, 6",
+        "surfer_N": "numero di tutte le pagine, 12",
+        "surfer_e": "parte delle quote che è sbagliata dopo k giri",
+        "surfer_lambda": "secondo autovalore della tabella dei passaggi",
+        "surfer_nB": "visite a B",
+        "surfer_n": "clic, 100 000"
+      }
+    }
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "experiments": {
+    "descent": {
+      "at": {
+        "fog": "Una fitta nebbia copre il terreno. Non si vede dove sia la valle, si sente solo la pendenza sotto i piedi. Allora si fa un passo in discesa, si sente di nuovo e si va avanti.",
+        "machine": "Qui sceglie lei quanto sono lunghi i passi. Quelli troppo corti arrivano lentamente, quelli troppo lunghi non arrivano. Nel terzo terreno l’altezza è un errore: chi vi scende trova una retta tra quindici punti."
+      },
+      "view_map": "Il terreno dall’alto con le curve di livello, nella nebbia o sereno, il cammino fatto e il passo successivo",
+      "view_height": "L’altezza sopra il punto più basso dopo ogni passo",
+      "view_data": "Quindici punti di statura e massa e la retta che corrisponde al luogo sulla mappa",
+      "view_trick": "La stessa valle in sezione, percorsa con passi corti, lunghi e troppo lunghi",
+      "play": {
+        "title": "Scendere a tentoni",
+        "hint": "Avvii il cammino, o proceda un passo alla volta. Un tocco sulla mappa fissa una nuova partenza.",
+        "land": "Terreno",
+        "lands": {
+          "valley": "Valle lunga",
+          "hills": "Due conche",
+          "line": "Errore di una retta"
+        },
+        "fog": "Nebbia",
+        "fog_note": "Il cammino è lo stesso, che si veda il terreno o no.",
+        "one_step": "Un passo",
+        "step": "Ampiezza del passo η",
+        "step_hint": "Il passo è lungo questo numero per la pendenza. Dove è piano, si accorcia da sé.",
+        "momentum": "Slancio β",
+        "momentum_hint": "Questa parte dell’ultimo passo continua nel successivo, come in una palla che rotola.",
+        "stretch": "Curvatura trasversale della valle",
+        "stretch_hint": "Nel senso della lunghezza la curvatura è 1. Con 1 la valle è una scodella rotonda, con 20 un lungo solco.",
+        "start_x": "Partenza, verso destra",
+        "start_y": "Partenza, verso l’alto",
+        "start_hint": "Misurato dal centro della mappa.",
+        "start_mass": "Partenza: massa a 1,65 m",
+        "start_mass_hint": "Quanto la retta prevede all’inizio per una statura di 1,65 m. Con 0 non sa ancora nulla.",
+        "start_more": "Partenza: in più ogni 10 cm",
+        "start_more_hint": "Quanto in più la retta prevede all’inizio per ogni 10 cm di statura.",
+        "caption": "Dall’alto: più blu, più basso. Anello: la partenza. Tratteggiato: il passo successivo. Croce: il fondo di una conca, nascosto nella nebbia.",
+        "captions": {
+          "valley": "Lei regola quanto la valle è più curva di traverso che nel senso della lunghezza.",
+          "hills": "A destra c’è la conca profonda, a sinistra quella poco profonda.",
+          "line": "Verso destra la massa a 1,65 m, da −16 a 112 kg; verso l’alto l’aumento ogni 10 cm, da −34 a 46 kg."
+        },
+        "steps_tile": "Passi",
+        "height_tile": "Altezza qui",
+        "error_tile": "Errore qui",
+        "slope_tile": "Pendenza qui",
+        "curve_tile": "Curvatura massima sul fondo",
+        "limit_tile": "Troppo lungo da η",
+        "best_tile": "Miglior η senza slancio",
+        "deeper": "nella conca profonda",
+        "status": {
+          "start": "Alla partenza l’altezza è {{height}} e la pendenza {{slope}}. Il primo passo va dritto in discesa.",
+          "start_line": "All’inizio la retta dice {{mass}} kg a 1,65 m e {{more}} kg in più ogni 10 cm. Il suo errore è {{height}} kg².",
+          "walking": "Passo {{n}}: altezza {{height}}, pendenza {{slope}}.",
+          "walking_line": "Passo {{n}}: la retta dice {{mass}} kg a 1,65 m e {{more}} kg in più ogni 10 cm. Errore: {{height}} kg².",
+          "outside": "Passo {{n}}: il luogo è fuori dalla mappa, a un’altezza di {{height}}.",
+          "valley": "Passo {{n}}, sul fondo della valle: è piano, più giù non si va.",
+          "deep": "Passo {{n}}, nella conca profonda: nulla su questa mappa è più in basso.",
+          "shallow": "Passo {{n}}, nella conca poco profonda: è piano, ma altrove il terreno è più basso.",
+          "level": "Passo {{n}}, su terreno piano, senza essere in una conca: nessuna pendenza indica la via.",
+          "line": "Passo {{n}}: la retta si adatta quanto può una retta: {{mass}} kg a 1,65 m, {{more}} kg in più ogni 10 cm. Errore: {{height}} kg².",
+          "lost": "Passo {{n}}, molto lontano dalla mappa; qui il calcolo si ferma. I passi sono troppo lunghi.",
+          "restless": "Neanche dopo {{n}} passi è in quiete; qui il calcolo si ferma."
+        },
+        "across": "di traverso alla valle"
+      },
+      "chart": {
+        "height": "Verso destra i passi, verso l’alto l’altezza sopra il punto più basso, in potenze di dieci.",
+        "data": "Verso destra la statura in m, verso l’alto la massa in kg. Punti: misurati. Spessa: la retta che corrisponde al luogo sulla mappa. Sottili: di quanto sbaglia."
+      },
+      "trick": {
+        "short": "arriva",
+        "long": "oscilla, arriva",
+        "over": "oscilla e si allontana",
+        "caption": "La stessa valle in sezione, nove passi da ogni anello. Sotto, ampiezza del passo per curvatura: sotto 2 si va verso l’interno, sopra verso l’esterno."
+      },
+      "sweet": {
+        "trick": "Il trucco: non occorre vedere il terreno, basta la pendenza sotto i piedi. Per una macchina che impara, il luogo sulla mappa è un insieme di numeri e l’altezza è il suo errore. Sente in quale direzione l’errore diminuisce, sposta un poco tutti i numeri da quella parte e sente di nuovo.",
+        "length": "Solo l’ampiezza del passo deve essere giusta. Poiché ogni passo è tanto lungo quanto è ripida la pendenza, verso il fondo i passi si accorciano da sé. Ma se l’ampiezza è eccessiva, si finisce sul versante opposto più in alto di prima, dove è ancora più ripido, e il passo dopo si allunga ancora.",
+        "hollow": "Questo non garantisce il punto più basso. Il cammino finisce dove è piano, anche nella conca poco profonda. Di 1066 partenze distribuite in modo uniforme, 637 portano alla conca profonda con un’ampiezza di 0,1; con uno slancio di 0,9 sono 728."
+      },
+      "model": {
+        "intro": "Il terreno è una funzione f: a ogni luogo p della mappa corrisponde un’altezza. Chi sta nella nebbia conosce solo la pendenza in quel luogo, la sua direzione e la sua ripidezza. Da qui nasce il passo successivo.",
+        "step": "Il luogo nuovo è quello vecchio, spostato in discesa di η volte la pendenza. Il gradiente ∇f punta dritto in salita, da qui il segno meno. Sulla mappa ogni passo è perpendicolare alla curva di livello.",
+        "parabola": "Quanto può essere lungo un passo? Sul fondo, quasi ogni conca liscia in sezione somiglia a una parabola. In una parabola la pendenza è la curvatura per la distanza dal fondo, e la domanda ha una risposta esatta.",
+        "limit": "Ogni passo moltiplica la distanza dal fondo per lo stesso numero 1 − ηλ. Diminuisce solo se questo sta tra −1 e 1. L’ampiezza del passo deve quindi restare sotto 2/λ. Se il numero è negativo, a ogni passo si cambia versante.",
+        "limit_numbers": "Una valle ha due curvature, all’inizio 1 nel senso della lunghezza e 10 di traverso. La maggiore fissa il limite, qui 0,2: esattamente lì si oscilla senza fine; a 0,21 ogni oscillazione è 1,1 volte la precedente. La minore dà il ritmo: 160 passi a 0,05, 812 a 0,01. Per una partenza qualsiasi il migliore è 0,182, perché allora le due distanze calano altrettanto in fretta: 50 passi. Dalla partenza della pagina 0,175 è ancora più rapido, con 43.",
+        "momentum_intro": "In un lungo solco si procede in fretta di traverso e piano nel senso della lunghezza. Lì aiuta lo slancio: una parte dell’ultimo passo si conserva, come in una palla che rotola. Ciò che di traverso si annulla, per il lungo si somma.",
+        "momentum": "v accumula le pendenze, le vecchie attenuate di β a ogni passo. Con β = 0 resta il passo ordinario. Lo slancio consente anche passi più ampi, fino a (2 + 2β)/λ.",
+        "momentum_numbers": "Nella valle iniziale, con η = 0,05 bastano 71 passi con uno slancio di 0,5 invece di 160. Con 0,9 ne servono 183, perché troppo slancio continua a oscillare a lungo. Con le due conche, il cammino dalla partenza a sinistra attraversa con 0,9 quella poco profonda e finisce nella profonda. Non ci si può contare.",
+        "line_intro": "Ora l’apprendimento. Si conoscono quindici stature e la massa media di ciascuna, di donne americane tra i 30 e i 39 anni. Una retta deve prevedere la massa dalla statura. Ha due numeri, a e b, e ogni coppia è un luogo sulla mappa.",
+        "error": "L’altezza del terreno: per ogni punto, di quanto la retta sbaglia, al quadrato, e la metà della media. Al quadrato, il troppo conta come il poco, e gli errori grandi pesano di più.",
+        "line_numbers": "Da 0 kg, cioè senza sapere nulla, il cammino arriva dopo 105 passi con η = 0,1 e dopo appena 5 con 0,9: 62,04 kg a 1,65 m e 6,13 kg in più ogni 10 cm. La retta sbaglia allora ancora di 0,7 kg in media quadratica; una linea curva si adatterebbe un po’ meglio. Questa retta si potrebbe anche calcolare direttamente. Per una rete neurale in generale una formula simile non esiste.",
+        "floor": "Le unità contano. Qui la statura si conta da 1,65 m e a passi di 10 cm, e il terreno è quasi rotondo: in una direzione è curvo 1,2 volte quanto nell’altra. Contata da terra e in metri sarebbero 1145 volte, un solco senza fine.",
+        "many": "Una rete neurale impara secondo lo stesso schema, solo che il suo terreno non ha due direzioni, ma tante quanti sono i pesi: circa 60 milioni in AlexNet, che nel 2012 riconosceva immagini. Le pendenze in tutte le direzioni le calcola la retropropagazione, strato per strato, da dietro in avanti. Che il cammino possa finire in una conca poco profonda fu a lungo ritenuto un grande svantaggio. Yann LeCun, Yoshua Bengio e Geoffrey Hinton sostengono che in molti problemi pratici non lo è.",
+        "history": "Augustin-Louis Cauchy propose il metodo nel 1847. Voleva risolvere equazioni, per esempio per l’orbita di un corpo celeste con le sue sei incognite. Notava già che il passo deve essere abbastanza piccolo e contava di scriverne ancora. Quel lavoro, a quanto pare, non esiste.",
+        "perceptron": "Una macchina che fa a meno della pendenza e impara solo dalle risposte sbagliate la mostra un altro exhibit:"
+      },
+      "computed": {
+        "system": "Qui non scorre tempo, si contano passi. Dopo ogni modifica la pagina calcola tutto il cammino in una volta e poi lo mostra passo dopo passo. Le pendenze sono note come formule, qui per prime quelle dell’errore.",
+        "slopes": "La pendenza dell’errore nelle due direzioni a e b. Ogni punto tira i due numeri con il proprio errore r: così la retta impara da ciò che sbaglia.",
+        "hills": "Il terreno con le due conche: una scodella larga e poco profonda da cui sono tolte due campane. Profondità, luogo e larghezza sono inventati: 2, (1,8; −0,6) e 0,9 a destra, 0,5, (−1,8; 0,5) e 0,7 a sinistra.",
+        "curvature": "La curvatura massima e la minima in un luogo, dalle derivate seconde. Sul fondo della conca profonda la massima arriva a 2,56, quindi il limite è 0,78.",
+        "end": "Il cammino è arrivato quando la pendenza e lo slancio rimasto sono al massimo 0,001. Il calcolo si ferma dopo 2000 passi, e anche a cento mezze larghezze di mappa dal centro.",
+        "left_out": "Si tralascia che l’ampiezza del passo si può adattare lungo la via; Cauchy la determinava di nuovo a ogni passo. Inoltre le reti misurano per lo più la pendenza solo su una parte degli esempi, il che rende irregolare il cammino. La valle e le conche sono inventate e non hanno unità."
+      },
+      "symbols": {
+        "p": "luogo dopo n passi",
+        "n": "numero di passi",
+        "eta": "ampiezza del passo",
+        "f": "altezza del terreno, per una macchina il suo errore",
+        "grad": "gradiente: punta dritto in salita, grande quanto la pendenza",
+        "x": "distanza dal fondo dopo n passi",
+        "lambda": "curvatura del terreno: di quanto cresce la pendenza per unità di lunghezza",
+        "v": "pendenze accumulate, zero all’inizio",
+        "beta": "slancio: parte che resta da un passo all’altro",
+        "E": "errore della retta",
+        "a": "massa che la retta prevede a 1,65 m",
+        "b": "massa prevista in più ogni 10 cm",
+        "ab": "i due numeri della retta",
+        "u": "statura oltre 1,65 m, a passi di 10 cm",
+        "m": "massa media a questa statura",
+        "N": "numero di punti, 15",
+        "r": "errore nel punto i: previsione meno misura",
+        "xy": "luogo sulla mappa, verso destra e verso l’alto",
+        "t": "profondità della campana k",
+        "xk": "centro della campana k",
+        "w": "larghezza della campana k",
+        "second": "derivate seconde dell’altezza verso destra, verso l’alto e mista"
+      }
+    },
+    "checks": {
+      "cases": {
+        "descent": {
+          "limit": {
+            "title": "Il passo più lungo nella valle: 0,2",
+            "setting": "Valle lunga, 10 volte più curva di traverso, ampiezza del passo 0,21, senza slancio.",
+            "reads": "Ampiezza del passo per curvatura deve restare sotto 2, altrimenti la distanza dal fondo cresce.",
+            "why": "Verifica il limite con la maggiore delle due curvature. Il passo impostato è appena sopra: il cammino si allontana oscillando."
+          },
+          "heavy": {
+            "title": "Con slancio, fino a 0,38",
+            "setting": "La stessa valle, slancio 0,9, ampiezza del passo 0,37.",
+            "reads": "Con slancio β, ampiezza del passo per curvatura può arrivare a 2 + 2β.",
+            "why": "Verifica che lo slancio sposti il limite. Senza, 0,37 sarebbe troppo; con esso il cammino arriva."
+          },
+          "best": {
+            "title": "Il passo migliore: resta 0,8182",
+            "setting": "La stessa valle, ampiezza del passo 2/11, senza slancio.",
+            "reads": "Con il passo migliore la distanza dal fondo si riduce ogni volta alla stessa parte, per il lungo e di traverso.",
+            "why": "Verifica il cammino percorso, in media su dieci passi. Più lunga è la valle, più la parte si avvicina a 1."
+          },
+          "line": {
+            "title": "La retta imparata: 6,1272 kg ogni 10 cm",
+            "setting": "Errore di una retta, partenza a 0 kg, ampiezza del passo 0,9, senza slancio.",
+            "reads": "La pendenza della retta con l’errore più piccolo, dalle somme dei quindici punti.",
+            "why": "Verifica che la discesa trovi la stessa retta della formula diretta. Arriva a 6,1273, perché si ferma appena prima del fondo."
+          },
+          "left": {
+            "title": "L’errore che resta: 0,2497 kg²",
+            "setting": "Errore di una retta, partenza a 0 kg, ampiezza del passo 0,1, senza slancio.",
+            "reads": "La fonte divide la somma degli errori al quadrato per 13 e ottiene 0,5762. Qui è divisa per 30.",
+            "why": "Verifica l’altezza del terreno nel punto più basso. Non diventa zero: i punti non stanno esattamente su una retta."
+          },
+          "ten": {
+            "title": "Dieci passi per il lungo: restano 2,0956",
+            "setting": "Valle lunga, partenza a 3,5 a sinistra del fondo, ampiezza del passo 0,05, senza slancio.",
+            "reads": "Per il lungo la curvatura è 1, quindi dopo ogni passo resta il 95 % della distanza.",
+            "why": "Verifica il cammino passo dopo passo con il prodotto già svolto. Derivato dal fattore 1 − ηλ della fonte.",
+            "step": "La fonte dà il fattore di ogni passo, 1 − ηλ. Con η = 0,05 e λ = 1 vale 0,95; dopo dieci passi resta 3,5 · 0,95¹⁰."
+          }
+        }
+      },
+      "symbols": {
+        "descent_etamax": "ampiezza del passo da cui il cammino non arriva più",
+        "descent_lambda": "curvatura massima della valle; per i dieci passi quella per il lungo",
+        "descent_beta": "slancio: parte che resta da un passo all’altro",
+        "descent_q": "parte della distanza che resta dopo ogni passo",
+        "descent_kappa": "rapporto delle due curvature, 10",
+        "descent_lambdas": "curvatura massima e minima",
+        "descent_b": "massa in più per metro di statura",
+        "descent_h": "statura i",
+        "descent_m": "massa media a questa statura",
+        "descent_N": "numero di punti, 15",
+        "descent_E": "errore della retta",
+        "descent_s": "dispersione attorno alla retta nella fonte",
+        "descent_x": "luogo lungo la valle dopo dieci passi e alla partenza",
+        "descent_eta": "ampiezza del passo"
+      }
+    }
+  }
+}

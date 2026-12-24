@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard, type Tile } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/osmosis";
 import { ExhibitFrame } from "./exhibit-frame";
 import { OsmosisComputed, OsmosisModel, OsmosisTrick } from "./osmosis-sections";
 import { CourseView, SceneView, timeOf } from "./osmosis-views";
@@ -68,6 +69,7 @@ export function OsmosisPage() {
   return (
     <ExhibitFrame
       exhibit="osmosis"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.osmosis.at.egg")}</p>

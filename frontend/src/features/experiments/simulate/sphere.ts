@@ -9,7 +9,7 @@
  * the model, its constants and its step are the engine's, copied rather than
  * improved (the order of every sum, Python's half-to-even `round`), and
  * `simulate.test.ts` holds this file to what the engine answers for the cases
- * it wrote (`engine-cases.json`, written by `scripts/write-experiments-cases.py`;
+ * it wrote (`simulate/cases`, written by `scripts/write-experiments-cases.py`;
  * the backend suite fails when the engine and the file drift apart). A change
  * to the physics is made in Python first.
  *

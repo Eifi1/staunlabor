@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "iontrap": {
+      "at": {
+        "trap": "Between four metal rods a single charged atom, an ion, floats in empty space. Nothing touches it. A laser makes it glow, and a sensitive camera shows it as a point of light.",
+        "field": "What holds it is an electric field. One that stands still cannot: where it pushes the ion to the middle in one direction, it pulls it out in the other. So the field is turned round, many millions of times a second.",
+        "you": "Here you stop the field or let it flip, and choose the ion, the voltage and the frequency. At the starting values everything runs 23.5 million times slower than it really does."
+      },
+      "view_scene": "An ion as a ball on a saddle that flips up and down, and below it its path between four rods",
+      "view_chart": "The ion's path over time in both directions, between the rods",
+      "view_edge": "The number q of the three ions at this voltage and frequency, and the edge up to which the field holds",
+      "view_trick": "Two flips of the field: above, the ion's shiver; below, the push inwards and outwards",
+      "scene": {
+        "energy": "Energy of the ion in the field",
+        "rods": "The trap, seen along its rods"
+      },
+      "chart": {
+        "rod": "rod",
+        "a": "direction A",
+        "b": "direction B",
+        "flips": "{{n}} flips",
+        "caption": "The ion's path once let go, towards the rods A and towards the rods B. The rods stand at the top and the bottom; a cross marks where the ion hits one."
+      },
+      "lanes": {
+        "caption": "One single number, q, decides. Tinted: how far the flipping field holds. At the same voltage light ions have a larger q than heavy ones; an arrow means still further right."
+      },
+      "trick": {
+        "farther": "farther out",
+        "nearer": "farther in",
+        "inwards": "push inwards: {{times}} times",
+        "outwards": "outwards: {{times}} times",
+        "caption": "Two flips of the field at the starting values, to a first approximation. Above: where the ion is. Below: how hard the field pushes there, compared with an ion that does not shiver."
+      },
+      "play": {
+        "title": "Let an ion go",
+        "hint": "Stop the field: the ion slips away. Let it flip again, then raise the voltage until the ion is lost all the same.",
+        "let_go": "Let go",
+        "caption": "Above, the ion's energy as a saddle: it is pulled downhill. The height is no height in space. The ion is let go some 0.2 mm off the middle so that its path can be seen; an ion cooled with laser light moves far less.",
+        "field": "The field",
+        "fields": {
+          "still": "stands still",
+          "flip": "flips"
+        },
+        "ion": "The ion",
+        "ions": {
+          "magnesium": "Magnesium",
+          "calcium": "Calcium",
+          "barium": "Barium"
+        },
+        "volts": "Voltage",
+        "volts_hint": "The highest value of the alternating voltage between the two pairs of rods. The mark, 1600 V, is our choice for the Innsbruck trap.",
+        "mhz": "Frequency",
+        "mhz_hint": "How many million times a second the field flips there and back. The mark, 23.5 MHz, is the frequency of the Innsbruck trap.",
+        "q": "Number q (holds below 0.908)",
+        "edge": "Holds below",
+        "swing": "Slow swing",
+        "swing_note": "simple formula: {{simple}} MHz",
+        "depth": "Hold up to the rod, about",
+        "pair": "Two ions side by side",
+        "pair_note": "held at {{mhz}} MHz along the rods",
+        "nothing": "nothing holds",
+        "status": {
+          "still": "The field stands still: the ion rolls off the saddle and hits a rod after {{time}} ns.",
+          "held": "The ion stays trapped: it swings slowly about the middle, {{swing}} million times a second, and shivers in time with the field.",
+          "wide": "Near the middle the ion would stay trapped. Let go this far out, it swings wider than the trap and hits a rod after {{time}} ns.",
+          "lost": "Lost: at q = {{q}} the flipping field does not hold this ion. It hits a rod after {{time}} ns."
+        }
+      },
+      "model": {
+        "intro": "The ion here is an atom with one electron missing: it carries one positive elementary charge. The model follows it across the rods, in two directions; along the rods, in a real trap, two tips with a steady voltage hold it.",
+        "saddle": "The ion's electrical energy between the rods: a saddle, uphill to one pair of rods, downhill to the other. The cosine tips it over in time with the voltage.",
+        "still": "Why it never works without flipping: in empty space the curvatures of the electrical energy in the three directions always cancel. If it goes uphill in one direction, it goes downhill in another; there is no hollow (Earnshaw's theorem). At 1600 V this page's calcium ion hits a rod after 36 ns.",
+        "motion": "Mass times acceleration equals force, for each direction on its own. The two equations differ only in sign: what pushes to the middle in x pulls outwards in y, and half an oscillation later the other way round.",
+        "q": "Count the time in flips of the field and a single number is left. Below 0.908 an ion near the middle stays trapped, above it the ion is lost, however it is let go; only far beyond this page's values would there be narrow stretches that hold again.",
+        "q_numbers": "The trap's dimensions follow one in Innsbruck: about 0.8 mm from the middle to the rods, 23.5 MHz, calcium-40. At 1600 V, q = 0.554, and the ion is lost from 2624 V on. The source says only a few kilovolts from peak to peak. We chose the 1600 V so that the ion swings close to the 5.0 MHz observed there: in the model at 4.94. So this does not confirm the model.",
+        "mass": "The lighter the ion, the larger q. At 23.5 MHz magnesium is lost from as little as 1575 V, barium only from 9055 V. This is how atoms are sorted by their mass; a relative of this trap is a widespread mass spectrometer. And it works for larger things too: in 1959 charged grains of aluminium floated in such a trap, at around 50 Hz.",
+        "bowl": "As long as q is small, the flipping field acts on average like a round bowl. The ion swings in it with the angular frequency ω; D is how high the bowl reaches at the rods. That height is derived here.",
+        "bowl_numbers": "At the starting values the simple formula gives 4.60 MHz instead of 4.94: q is already a little large for it. The bowl is about 111 eV deep (an elementary charge gains 1 eV in passing through 1 V). An atom at room temperature brings only 0.04 eV of kinetic energy on average.",
+        "pair": "Two ions in the same trap repel each other and come to rest where the trap pushes them together just as hard.",
+        "pair_numbers": "At 1.2 MHz along the rods that is 5.0 µm for calcium. In Innsbruck ions stood that far apart, enough for a laser beam to hit each one singly.",
+        "disc": "In his Nobel lecture in 1989 Wolfgang Paul showed the idea with a steel ball on a saddle-shaped disc that turned. That is related but not the same: in the trap the saddle does not turn, it flips, and another equation governs that.",
+        "uses": "For the ion trap Hans Dehmelt and Wolfgang Paul received one half of the 1989 Nobel Prize in Physics, Norman Ramsey the other. Today trapped ions serve as very accurate clocks and as building blocks of quantum computers."
+      },
+      "computed": {
+        "system": "Each of the two directions is a differential equation of second order, so two numbers: position and speed. Its coefficient varies in time with the field; this is Mathieu's equation.",
+        "matrix": "Because the equation is linear, every flip of the field does the same to position and speed: it multiplies them by a matrix M. If the sum of its diagonal is less than 2 in size, its eigenvalues lie on the unit circle and nothing grows.",
+        "solved": "The page works out the path by the classical Runge–Kutta method, 100 steps a flip, for 24 flips or up to the rod. For M it steps through one flip in 400 steps from the starts (1, 0) and (0, 1). The edge q = 0.908 was found by halving; the slow swing follows from M as well.",
+        "left_out": "Left out are the tips at the ends of the rods, whose field pushes the ion outwards a little; the rods' real shape; stray fields that shift the ion off the middle; the laser that cools it and makes it glow; and quantum mechanics, which an ion cooled nearly to rest follows."
+      },
+      "sweet": {
+        "trick": "The field pushes the ion inwards for as long as outwards, and one might think the two cancel. But the field is stronger farther out, and the ion shivers in time with it. When the field pushes inwards, the ion happens to be farther out; when it pushes outwards, the ion is farther in. So the push inwards wins every time.",
+        "numbers": "At the starting values the push inwards is, at its strongest, 1.28 times what it would be on an ion that does not shiver, the push outwards only 0.72 times: a first approximation, good for small q.",
+        "limit": "Too much of it does harm: with more voltage the ion shivers more, and from q = 0.908 on its swings build up instead of staying small. Then less voltage or a faster flip helps.",
+        "kapitza": "A close relative of this trick keeps a rod upright in the exhibit “The pendulum that stands upside down”."
+      },
+      "symbols": {
+        "W": "electrical energy of the ion",
+        "e": "elementary charge, the ion's charge",
+        "V0": "highest value of the voltage between the pairs of rods",
+        "r0": "distance from the middle to the rods",
+        "Omega": "angular frequency of the field, 2π times its frequency",
+        "t": "time",
+        "xy": "position of the ion from the middle, towards the two pairs of rods",
+        "m": "mass of the ion",
+        "acc": "acceleration in the two directions",
+        "q": "the number that decides",
+        "omega": "angular frequency of the slow swing",
+        "D": "height of the bowl at the rods, as a voltage",
+        "d": "distance of two ions at rest",
+        "eps0": "electric constant",
+        "omegaz": "angular frequency of the swing along the rods",
+        "M": "matrix of one flip",
+        "state": "position and speed, before and after a flip"
+      }
+    },
+    "checks": {
+      "cases": {
+        "iontrap": {
+          "edge": {
+            "title": "Calcium is lost from 2624 V on",
+            "setting": "Calcium-40 at 23.5 MHz, 0.8 mm from the middle to the rods, the voltage just below the edge.",
+            "reads": "Without a steady voltage, the region where Mathieu's equation stays bounded ends where b₁(q) becomes zero. The source gives b₁ as a series up to q⁸.",
+            "why": "Checks the edge past which the ion is lost. By hand: b₁(q) = 0 at q = 0.90805, which for calcium at 23.5 MHz is 2623.9 V.",
+            "step": "For a = 0 the stable region begins at q = 0 and ends at the curve a = b₁(q). Its zero, put into q = 2eV₀/(m·r₀²·Ω²) and solved for V₀, gives the voltage."
+          },
+          "swing": {
+            "title": "The slow swing: 4.94 MHz",
+            "setting": "The starting values: calcium-40, 1600 V, 23.5 MHz.",
+            "reads": "The source's continued fraction ties a and q to the exponent ν of Mathieu's equation. With a = 0 and q = 0.5537, ν = 0.42013; the ion swings ν/2 times per flip of the field.",
+            "why": "Checks the flip worked out step by step against the continued fraction. By hand: 0.42013 · 23.5 MHz/2 = 4.9366 MHz. In the Innsbruck trap 5.0 MHz were observed, at a voltage the source does not give exactly. Our 1600 V are chosen so that the swing comes close to that; so this does not confirm the model."
+          },
+          "simple": {
+            "title": "Barium: 1.33 MHz by the simple formula",
+            "setting": "Barium-138 at 1600 V and 23.5 MHz, q = 0.16.",
+            "reads": "Leaving the shiver aside, the ion moves as if it lay in a bowl, with the angular frequency eV₀/(√2·Ω·m·r₀²).",
+            "why": "Checks that at small q the flipping field acts like a bowl. By hand 1.3331 MHz; the page works exactly and has 1.3399, half a per cent more: that is the next term, 3q²/16."
+          },
+          "depth": {
+            "title": "The bowl is 111 eV deep",
+            "setting": "The starting values: calcium-40, 1600 V, 23.5 MHz.",
+            "reads": "The bowl has the energy ½·m·ω²·(x² + y²) with ω = eV₀/(√2·Ω·m·r₀²). For his round trap Paul gives the depth (q/8)·V.",
+            "why": "Checks how firmly the ion is held. By hand: ½·m·ω²·r₀² = 110.74 eV, the same as q·V₀/8.",
+            "step": "At the rod x = r₀ and y = 0. With the source's ω, ½·m·ω²·r₀² becomes e²V₀²/(4·m·Ω²·r₀²), and that is e·q·V₀/8."
+          },
+          "pair": {
+            "title": "Two ions, 5 µm apart",
+            "setting": "Two calcium ions side by side, held at 1.2 MHz along the rods.",
+            "reads": "In the Innsbruck string the ions stood about 5 µm apart, at 1.2 MHz along the rods. For two ions the distance is (2·e²/(4πε₀·m·ω²))^(1/3).",
+            "why": "Checks the distance against a laboratory's value. By hand the formula gives 4.96 µm; the source has only one digit."
+          },
+          "still": {
+            "title": "In a still field: at the rod after 36 ns",
+            "setting": "Calcium-40, 1600 V, the field stands still.",
+            "reads": "At a steady voltage the force towards one pair of rods always points outwards and grows with the distance from the middle.",
+            "why": "Checks the stepped path where there is a closed solution. By hand: arcosh(1/0.12)/√(eV₀/(m·r₀²)) = 36.17 ns.",
+            "step": "From m·ÿ = (eV₀/r₀²)·y follows ÿ = κ²·y and, let go from rest, y = y₀·cosh(κt). With y₀ = 0.12·r₀, y = r₀ when cosh(κt) = 1/0.12."
+          }
+        }
+      },
+      "symbols": {
+        "iontrap_q": "the number that decides",
+        "iontrap_V0": "highest value of the voltage",
+        "iontrap_m": "mass of the ion",
+        "iontrap_r0": "distance from the middle to the rods",
+        "iontrap_Omega": "angular frequency of the field",
+        "iontrap_e": "elementary charge",
+        "iontrap_nu": "exponent of Mathieu's equation",
+        "iontrap_f": "frequency of the field",
+        "iontrap_fs": "frequency of the slow swing",
+        "iontrap_D": "depth of the bowl",
+        "iontrap_d": "distance of the two ions",
+        "iontrap_eps0": "electric constant",
+        "iontrap_omegaz": "angular frequency of the swing along the rods",
+        "iontrap_t": "time until the rod"
+      }
+    }
+  }
+}

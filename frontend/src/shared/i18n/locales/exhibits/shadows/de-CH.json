@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "shadows": {
+      "at": {
+        "lamps": "Drei Lampen stehen nebeneinander, eine rote, eine grüne und eine blaue. Zusammen leuchten sie eine weisse Wand weiss an.",
+        "hand": "Halten Sie die Hand davor, wirft sie drei Schatten, einen für jede Lampe. Keiner ist schwarz: Sie sind gelb, magenta und cyan, und wo sich zwei überlagern, rot, grün oder blau. Nur wo sich alle drei decken, ist es schwarz."
+      },
+      "wall_view": "Die Wand von vorn mit den Schatten der drei Lampen; der Ring markiert die Stelle, die Sie lesen",
+      "plan_view": "Die drei Lampen, die Hand und die Wand von oben, mit dem Schatten jeder Lampe",
+      "chart_view": "Die Farbtafel: der Rand der Spektralfarben, das Dreieck der drei Lampen, die Farben auf der Wand und die gewählte Stelle",
+      "play": {
+        "title": "Drei Lampen und eine Hand",
+        "hint": "Ziehen Sie in der Ansicht von oben eine Lampe oder die Hand, dimmen Sie eine Lampe am Schieber und tippen Sie auf die Wand, um eine Stelle zu lesen.",
+        "caption": "Links die Wand von vorn, 70 cm breit; rechts von oben: jede Lampe, ihre Strahlen an der Hand vorbei zur Wand, oben die Farben der Wand auf der Höhe der Lampen, die Klammer zeigt den Ausschnitt links. Die Lampen sind die drei Farben des Bildschirms, darum zeigt er jede Mischung so, wie sie gerechnet ist.",
+        "chart_caption": "Die Farbtafel (CIE 1931): Jede Mischung der drei Lampen liegt im gestrichelten Dreieck, Rot, Grün und Blau in seinen Ecken, Gelb, Cyan und Magenta auf seinen Seiten, Weiss darin. Der Ring ist die gewählte Stelle.",
+        "red": "Rote Lampe",
+        "green": "Grüne Lampe",
+        "blue": "Blaue Lampe",
+        "brightness_hint": "Ihr Licht in Prozent des vollen; 0 % ist aus.",
+        "ten_cm": "10 cm",
+        "labels": {
+          "wall": "Wand",
+          "lamps": "Lampen, von oben"
+        },
+        "shapes": {
+          "hand": "Hand",
+          "rod": "Stab"
+        },
+        "lamp_names": {
+          "red": "Rot",
+          "green": "Grün",
+          "blue": "Blau"
+        },
+        "reach_some": "Hierhin leuchten: {{lamps}}.",
+        "reach_none": "Hierhin leuchtet keine Lampe.",
+        "partly": "Im Halbschatten, zum Teil: {{lamps}}.",
+        "together": "Zusammen: {{colour}}.",
+        "colours": {
+          "white": "Weiss",
+          "cyan": "Cyan (Blaugrün)",
+          "magenta": "Magenta (Purpur)",
+          "yellow": "Gelb",
+          "red": "Rot",
+          "green": "Grün",
+          "blue": "Blau",
+          "black": "Schwarz"
+        },
+        "screen": "Auf dem Bildschirm: Rot {{r}}, Grün {{g}}, Blau {{b}} von 255."
+      },
+      "figures": {
+        "red": "Rotes Licht",
+        "green": "Grünes Licht",
+        "blue": "Blaues Licht",
+        "luminance": "Helligkeit",
+        "scale": "Schatten, vergrössert",
+        "apart": "Roter bis blauer Schatten",
+        "penumbra": "Halbschatten",
+        "x": "Farbort x",
+        "y": "Farbort y"
+      },
+      "change": {
+        "title": "Hand oder Stab, Lampen und Abstand",
+        "hint": "Stellen Sie einen Stab statt der Hand vor die Wand, machen Sie die Lampen grösser oder kleiner und rücken Sie die Hand näher an die Wand.",
+        "shape": "Vor der Wand",
+        "lamp": "Durchmesser der Lampen",
+        "lamp_hint": "Eine punktförmige Lampe (0 cm) wirft scharfe Schatten, eine grosse einen breiten Halbschatten.",
+        "distance": "Abstand der Hand von der Wand",
+        "distance_hint": "Mindestens 20 cm vor jeder Lampe. Je näher an der Wand, desto kleiner die Schatten und desto enger beisammen."
+      },
+      "chart": {
+        "red": "Rote Lampe",
+        "green": "Grüne Lampe",
+        "blue": "Blaue Lampe",
+        "light": "Licht",
+        "along": "Entlang der Wand",
+        "strip": "Die Farben der Wand entlang derselben Linie"
+      },
+      "model": {
+        "intro": "Ein Schatten ist der Teil der Wand, an den das Licht einer Lampe nicht hinkommt. Von einer punktförmigen Lampe aus gesehen deckt die Hand auf der Wand ihre eigene Form ab, vergrössert: der Strahlensatz.",
+        "cast": "Ein Punkt der Hand im Abstand d von der Wand wirft seinen Schatten dorthin, wo der Strahl von der Lampe durch ihn die Wand trifft. Der Schatten ist L/(L − d)-mal so gross wie die Hand: hier 1.21-mal, die Lampen 2 m und die Hand 35 cm vor der Wand; die Schatten der roten und der blauen Lampe liegen 8.5 cm auseinander.",
+        "penumbra": "Eine Lampe mit dem Durchmesser D wird an jedem Rand des Schattens nur zum Teil verdeckt: Dort liegt ein Halbschatten der Breite p. Die Seite rechnet für jede Stelle, welcher Anteil der runden Lampe hinter der Hand liegt; bei Lampen von 2 cm ist der Halbschatten 4.2 mm breit.",
+        "adds": "Licht addiert sich (Grassmann): Was das Auge aus zwei Lichtern auf derselben Stelle macht, ist die Summe dessen, was es aus jedem macht. Wo die Hand das blaue Licht abhält, bleiben Rot und Grün – zusammen Gelb. Der Schatten der roten Lampe bekommt Grün und Blau, Cyan; der der grünen Rot und Blau, Magenta.",
+        "sum": "Die Lampen sind hier die drei Grundfarben des Bildschirms (sRGB); jede leuchtet einen seiner drei Kanäle an. Eine Stelle bekommt von jeder Lampe deren Helligkeit b mal den Anteil s, den die Hand frei lässt.",
+        "chart": "Helligkeit und Farbort: Die Matrix des sRGB-Standards rechnet die drei Kanäle in die Normfarbwerte X, Y, Z der CIE um. Y ist die Helligkeit; die voll beleuchtete Wand hat Y = 1. Der Farbort x, y gibt den Farbton ohne die Helligkeit; eine Mischung liegt auf der Geraden zwischen ihren Teilen.",
+        "curve": "Der Bildschirm bekommt nicht das Licht C selbst, sondern den Wert V nach der Kurve des sRGB-Standards: Halb so viel Licht wird als 188 von 255 gezeigt, nicht als 128."
+      },
+      "symbols": {
+        "xs": "wo der Schatten eines Punkts auf der Wand liegt",
+        "xl": "wo die Lampe steht, entlang der Wand",
+        "xo": "wo der Punkt der Hand ist, entlang der Wand",
+        "l": "Abstand der Lampe von der Wand",
+        "d": "Abstand der Hand von der Wand",
+        "p": "Breite des Halbschattens",
+        "lamp": "Durchmesser der Lampe",
+        "rgb": "Licht in den drei Kanälen des Bildschirms, 1 das volle",
+        "b": "Helligkeit der Lampe, Anteil ihres vollen Lichts",
+        "s": "Anteil der Lampe, den die Hand frei lässt",
+        "xyz": "Normfarbwerte der CIE; Y die Helligkeit, 1 die weisse Wand",
+        "xy": "Farbort, der Farbton ohne die Helligkeit",
+        "c": "Licht eines Kanals, linear, 0 bis 1",
+        "v": "Wert, den der Bildschirm bekommt, 0 bis 1 (mal 255)"
+      },
+      "sweet": {
+        "missing": "Der Trick: Ein Schatten ist hier nicht dunkel. Ihm fehlt nur das Licht einer Lampe; die beiden anderen leuchten weiter hin. Darum hat jeder Schatten die Farbe der beiden anderen Lampen zusammen, und wo sich zwei Schatten decken, die Farbe der einen Lampe, die bleibt.",
+        "bright": "Gleich hell sind die Schatten auch nicht. Das Auge sieht Grün viel heller als Rot und Blau: Der gelbe Schatten hat 93 % der Helligkeit der Wand, der cyanfarbene 79 %, der magentafarbene nur 28 %. Wo sich zwei Schatten decken, lässt Grün 72 %, Rot 21 % und Blau 7 %.",
+        "dim": "Dimmen Sie die grüne Lampe auf ein Viertel, wird der gelbe Schatten orange: Rot 255, Grün 137, Blau 0 auf dem Bildschirm, und sein Farbort rückt von x = 0.419 auf 0.533 zum Rot hin, auf der Geraden zwischen Rot und Grün.",
+        "chart_hint": "Das Licht jeder Lampe entlang der Wand auf der Höhe der Lampen, in Prozent ihres vollen Lichts, über den Ausschnitt der Wand von vorn; darunter die Farben der Wand entlang derselben Linie. Wo eine Kurve auf null fällt, liegt der Schatten dieser Lampe."
+      },
+      "computed": {
+        "system": "Die Seite rechnet jede Stelle der Wand für sich. Für jede Lampe sucht sie, wo der Strahl von der Stelle zur Mitte der Lampe die Ebene der Hand trifft. Von der Stelle aus gesehen ist die runde Lampe dort eine Scheibe mit dem Radius D/2 · d/L; der Teil dieser Scheibe, der in den Umriss der Hand fällt, ist genau der Teil der Lampe, den die Hand verdeckt. Die Fläche einer Scheibe in einem Vieleck rechnet die Seite exakt, Kante für Kante.",
+        "colours": "Die Lampen sind die Grundfarben des sRGB-Standards (IEC 61966-2-1), in dem auch Ihr Bildschirm rechnet. Licht wird linear addiert, dann mit der Kurve des Standards in die Werte des Bildschirms übersetzt und mit seiner Matrix in Helligkeit und Farbort.",
+        "check": "Die Tests der Seite prüfen die Fläche der Scheibe gegen Kreissegmente, den Halbschatten gegen seine Breite D·d/(L − d), jede Mischung gegen die Mischformel der CIE und die Kurve gegen ihre Konstanten. Gerechnet wird in Ihrem Browser, mit denselben Formeln wie im Rechenkern der Seite.",
+        "left_out": "Weggelassen: die echten Farben der Lampen (eine rote, grüne oder blaue Lampe ist satter als die Farben eines Bildschirms – spektrales Grün bei 530 nm liegt ausserhalb seines Dreiecks –, und weiss wird es nur, wenn die drei abgestimmt sind); dass das Licht mit dem Abstand von der Lampe und mit dem Winkel schwächer wird (hier beleuchtet jede Lampe die Wand gleichmässig); Licht, das der Raum und die Hand zurückwerfen und das die Schatten etwas aufhellt; die Tiefe der Hand (ihr Umriss ist flach und parallel zur Wand); und was das Auge aus einer Farbe neben einer anderen macht – der Kontrast lässt einen Schatten farbiger wirken, als er gemessen ist."
+      }
+    },
+    "checks": {
+      "cases": {
+        "shadows": {
+          "curve": {
+            "title": "Die Kurve des Bildschirms",
+            "setting": "Die Hand wie zu Beginn, die grüne Lampe auf 50 %; die Stelle auf der hellen Wand oben rechts.",
+            "reads": "Der sRGB-Standard übersetzt das Licht C in den Wert V: 12.92·C bis 0.0031308, darüber 1.055·C^(1/2.4) − 0.055.",
+            "why": "Prüft, dass die Seite das Licht durch die Kurve schickt und nicht linear: Halbes grünes Licht wird 0.7354, 188 von 255, nicht 0.5."
+          },
+          "white": {
+            "title": "Alle drei zusammen: Weiss",
+            "setting": "Die Hand wie zu Beginn, alle Lampen voll; die Stelle auf der hellen Wand.",
+            "reads": "Rot, Grün und Blau zusammen ergeben Weiss; der Weisspunkt des sRGB-Standards (D65) liegt bei x = 0.3127, y = 0.3290.",
+            "why": "Prüft, dass die drei Lampen zusammen das Weiss des Bildschirms geben: x = 0.31272 aus der Matrix des Standards, auf die vier Stellen genau, die er angibt."
+          },
+          "luminance": {
+            "title": "Der gelbe Schatten: 93 % hell",
+            "setting": "Der Stab 1 m vor der Wand, alle Lampen voll; die Stelle mitten im Schatten der blauen Lampe, der hier für sich liegt.",
+            "reads": "Wo sich Rot und Grün treffen, ist es gelb; die Helligkeit einer Mischung ist die Summe der Helligkeiten ihrer Teile: Y = 0.2126 + 0.7152.",
+            "why": "Prüft, dass sich das Licht der Lampen addiert und dass die Seite die Helligkeit richtig gewichtet: 0.9278 der hellen Wand, wo ein Mittel der drei Kanäle zwei Drittel gäbe."
+          },
+          "orange": {
+            "title": "Grün auf ein Viertel: Orange",
+            "setting": "Der Stab 1 m vor der Wand, die grüne Lampe auf 25 %; die Stelle im Schatten der blauen Lampe.",
+            "reads": "Der Farbort einer Mischung aus den Farborten x, y und den Leuchtdichten L ihrer Teile: x_mix = (x₁/y₁·L₁ + x₂/y₂·L₂)/(L₁/y₁ + L₂/y₂).",
+            "why": "Prüft die Mischung, wenn eine Lampe gedimmt ist: x = 0.5325, vom Gelb (0.419) zum Rot hin. Die Tabelle des Standards hat vier Stellen, darum ein Spielraum von 5·10⁻⁴."
+          },
+          "position": {
+            "title": "Wo der Schatten beginnt",
+            "setting": "Der Stab (4 cm breit) 1 m vor der Wand, die blaue Lampe 2 m vor der Wand und 20 cm rechts der Mitte; die Stelle am linken Rand ihres Schattens.",
+            "reads": "Zentralprojektion von der Lampe aus: Ein Punkt im Abstand x₃ von der Lampe landet auf einer Ebene im Abstand f bei f/x₃ mal seiner seitlichen Lage.",
+            "why": "Prüft, wohin die Seite den Schatten wirft: Der Rand des Stabs bei −2 cm landet, von der Lampe bei +20 cm aus, bei −24 cm, wo die halbe Lampe verdeckt ist.",
+            "step": "Von der Lampe aus liegt der Rand des Stabs 22 cm links und 1 m entfernt, die Wand 2 m: f/x₃ = 2, also 44 cm links der Lampe, bei −24 cm. Bei einer runden Lampe ist dort genau die Hälfte verdeckt, aus Symmetrie."
+          },
+          "penumbra": {
+            "title": "Der Halbschatten",
+            "setting": "Der Stab 1 m vor der Wand, die Lampen 5 cm gross; die Stelle am linken Rand des Schattens der blauen Lampe.",
+            "reads": "Eine ausgedehnte Lampe wirft einen Halbschatten, in dem nur ein Teil von ihr verdeckt ist; je breiter die Lampe, desto unschärfer der Schatten.",
+            "why": "Prüft die Breite des Halbschattens, den die Seite rechnet: 5 cm von ganz hell bis ganz im Schatten.",
+            "step": "Der Rand des Stabs wirft von jedem Punkt der Lampe aus einen eigenen Schatten; von den beiden Rändern der Lampe aus liegen sie D·d/(L − d) auseinander (dieselbe Projektion, f/x₃): 5 cm · 1 m/1 m = 5 cm."
+          }
+        }
+      },
+      "symbols": {
+        "shd_v": "Wert, den der Bildschirm bekommt",
+        "shd_c": "Licht eines Kanals, linear",
+        "shd_x": "Farbort x",
+        "shd_xyz": "Normfarbwerte der CIE",
+        "shd_y": "Helligkeit der Mischung, die helle Wand 1",
+        "shd_yrg": "Helligkeit der roten und der grünen Lampe",
+        "shd_xmix": "Farbort der Mischung",
+        "shd_xy12": "Farborte der beiden Lichter",
+        "shd_l12": "Leuchtdichten der beiden Lichter",
+        "shd_image": "Rand des Schattens, seitlich von der Lampe aus",
+        "shd_point": "Rand des Stabs, seitlich von der Lampe aus",
+        "shd_f": "Abstand der Wand von der Lampe",
+        "shd_x3": "Abstand des Stabs von der Lampe",
+        "shd_p": "Breite des Halbschattens",
+        "shd_lamp": "Durchmesser der Lampe",
+        "shd_d": "Abstand des Stabs von der Wand",
+        "shd_l": "Abstand der Lampe von der Wand"
+      }
+    }
+  }
+}

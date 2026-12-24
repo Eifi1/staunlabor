@@ -8,6 +8,7 @@ import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
+import { CHECKS } from "./checks/igloo";
 import { ExhibitFrame } from "./exhibit-frame";
 import { IglooComputed, IglooModel, IglooTrick } from "./igloo-sections";
 import { SceneView, WallChart, type Left } from "./igloo-views";
@@ -57,6 +58,7 @@ export function IglooPage() {
   return (
     <ExhibitFrame
       exhibit="igloo"
+      checks={CHECKS}
       atTheExhibit={
         <>
           <p>{t("experiments.igloo.at.house")}</p>

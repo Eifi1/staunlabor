@@ -1,0 +1,197 @@
+{
+  "experiments": {
+    "tensegrity": {
+      "at": {
+        "prism": "A small tower stands on the table: three wooden sticks, 17.8 cm long, that touch nowhere. Two triangles of fishing line join their ends, and three more strings run from the foot of each stick to the top of the next.",
+        "turn": "Turn the top and it springs back; let go and it stands as before. Tie the three side strings a millimetre longer and the same sticks fall into a loose jumble.",
+        "question": "Why does the top stand turned by 150°, and where does the stiffness come from when only strings hold the sticks?"
+      },
+      "view_scene": "The prism: three sticks, two triangles of end strings, three side strings",
+      "view_chart": "The hand's torque over the twist",
+      "view_trick": "The side string's length over the twist",
+      "view_modes": "The stiffness matrix's 18 eigenvalues",
+      "scene": {
+        "hand": "hand {{torque}} mN·m",
+        "twist": "twist {{deg}}°"
+      },
+      "chart": {
+        "axis_twist": "twist of the top",
+        "axis_torque": "hand's torque (mN·m)",
+        "caption": "The torque a hand needs to hold the top at each twist: naught at 150°, pointing back towards it on either side, the steeper the tighter the strings. Shaded: where every string hangs slack. The scale reaches the torques at 135° and 165°; further off the curve leaves the frame."
+      },
+      "trick": {
+        "tied": "tied at",
+        "axis_twist": "twist of the top",
+        "axis_length": "side string (mm)",
+        "caption": "The side string's length over the twist, the sticks' length fixed and the end strings just taut: shortest at 150°. Dashed, the length it is tied to; where the curve lies below it, the string hangs slack and the top turns freely."
+      },
+      "modes": {
+        "loose": "1 mm loose",
+        "fits": "just fits",
+        "tight": "1 mm short",
+        "axis": "eigenvalue (N/m)",
+        "caption": "The stiffness matrix's 18 eigenvalues for your sticks, the side strings tied a millimetre too long, just to fit and a millimetre short; the naught ones counted on the left, the twist's (the seventh) drawn larger. Only the pull lifts it off naught."
+      },
+      "play": {
+        "title": "Turn, tighten, let go",
+        "hint": "Drag the top triangle sideways, or move the twist, to turn the top by hand; «Let go» lets it turn back by itself. Side strings tied shorter pull harder; tied longer, the prism goes slack.",
+        "caption": "The prism a little from above, or straight down: the sticks push (red), the strings pull (blue, the thicker the harder), a slack string hangs dashed. The green arc is the hand's push on the top.",
+        "let_go": "Let go",
+        "view": "View",
+        "view_side": "From the side",
+        "view_top": "From above",
+        "twist": "Twist of the top",
+        "twist_hint": "Measured along a stick, from its foot to its top. Counted from the upright prism, whose side strings stand straight, it is 120° less.",
+        "tighten": "Side strings tied shorter",
+        "tighten_hint": "Than the length that just fits: more is tighter, below naught looser. The end strings stay 76.2 mm.",
+        "strut": "Stick length",
+        "strut_hint": "Burkhardt's model has 7 inches, 177.8 mm. At 111.9 mm the side strings come out as long as the end strings: nine equal strings.",
+        "status": {
+          "rest": "Stands at 150°: the side strings pull with {{side}} N, the sticks push with {{strut}} N.",
+          "fits": "Just fits: it stands at 150°, but with no pull in the strings a small turn costs nothing, and it wobbles.",
+          "loose": "Loose: every string hangs slack from {{lo}}° to {{hi}}°, and the top turns freely there.",
+          "held": "Held at {{twist}}°: the hand needs {{torque}} mN·m, the prism pushes back towards 150°.",
+          "held_free": "Held at {{twist}}°: every string hangs slack, the hand feels nothing.",
+          "touch": "Here the sticks would cross: a real prism jams."
+        },
+        "twist_tile": "Twist",
+        "height_tile": "Height",
+        "side_tile": "Side string pulls",
+        "end_tile": "End string pulls",
+        "strut_tile": "Stick pushes",
+        "torque_tile": "Hand's torque",
+        "stiffness_tile": "Stiffness against turning",
+        "mode_tile": "The twist's eigenvalue",
+        "mode_note": "{{n}} of 18 eigenvalues naught",
+        "gap_tile": "Gap between sticks",
+        "free_tile": "Turns freely, either way",
+        "free_note": "from {{lo}}° to {{hi}}°"
+      },
+      "model": {
+        "intro": "Burkhardt counts the prism on a cylinder: the bottom triangle's corners at 0°, 120° and 240° on a circle of radius r, the top's turned by θ and h higher. Each stick runs from a foot to the top corner of the same name, each side string from it to the next top corner back.",
+        "chord": "The length of a chord between two points on a cylinder of radius r, from their difference in height and in angle.",
+        "side_intro": "With the sticks' length s fixed, the stick's chord gives the height, and the side string, 120° back, follows:",
+        "side": "The side string at the twist θ: shortest where sin(θ − π/3) = 1, at θ = 150°.",
+        "side_numbers": "Burkhardt's 7 in sticks and 3 in end strings (r = 43.99 mm) make it 157.82 mm, 6.2135 in. Tied at that length the side string holds the prism at 150°: any turn would have to stretch it.",
+        "force_intro": "Which forces hold it there, Tibert and Pellegrino write in force densities, each member's force over its length: at every corner they balance.",
+        "balance": "At each corner the force densities times the members' directions add up to naught; upright, a stick and a side string share the height, so their force densities are equal and opposite; across, a stable prism needs q_l² = 3·q_b·q_t.",
+        "force_numbers": "With equal triangles the side strings carry √3 times the end strings' force density and the sticks −√3: the one self-stress Aloui et al. give. Tied 1 mm short, the side strings pull with 3.41 N, the end strings with 0.95 N, and the sticks push with 3.84 N: 21.6, 12.5 and −21.6 N/m.",
+        "stretch_intro": "Where the pull comes from: the side strings are tied shorter than they just fit, the nylon stretches, and the prism settles at the radius at which the strings' energy is least.",
+        "stretch": "A string pulls in proportion to its stretch, a slack one not at all; the prism takes the radius at which the strings' energy no longer falls.",
+        "stretch_numbers": "A nylon line 0.5 mm thick (2.93 GPa) has EA = 575 N. The strings stretch by 0.6 %, the radius grows from 43.99 to 44.07 mm, and the prism stands 156.1 mm high.",
+        "hand_intro": "A hand that turns the top feels how fast the strings' energy rises with the twist:",
+        "hand": "The torque the hand holds against: naught at 150° and pointing back towards it on either side; its slope there, the stiffness against turning, grows with the pull T.",
+        "hand_numbers": "Turned back to 140° the hand needs 50.2 mN·m and the top rises 1.2 mm; turned on to 160°, 50.2 mN·m the other way, and it sinks 0.9 mm. At 120° it takes 0.42 N·m, the side strings pulling with 13.3 N. The stiffness is 0.218 N·m a radian, 3.8 mN·m a degree. At 165° the sticks pass 1.6 mm apart.",
+        "loose": "Tied too long, every string hangs slack over a range of twists: a millimetre too long, from 132.3° to 167.7°, and the top flops 17.7° either way."
+      },
+      "computed": {
+        "system": "The prism as one system: six corners with three coordinates each, 18 unknowns, and twelve members. Its stiffness is Guest's tangent stiffness matrix:",
+        "matrix": "Each member adds its axial stiffness, less its force density, along its direction, and its force density in every direction (its stress matrix). The matrix's eigenvalues λ are the prism's stiffnesses, its eigenvectors the ways it moves.",
+        "maxwell_intro": "How many eigenvalues to expect at naught, Maxwell's rule says, as Calladine extended it (in Tibert's thesis):",
+        "maxwell": "Three times the corners, less the members and the six ways of moving as a whole, is the mechanisms less the self-stresses. For the prism naught: one self-stress, so one mechanism, the top turning and sinking together, which stretches no member at first.",
+        "solved": "Computed in the browser: the radius by halving ∂E/∂r a hundred times between the end strings just taut and the sticks lying flat; where the top comes to rest, by halving on the sign of the torque; the 18 eigenvalues by Jacobi's rotations, each setting one entry off the diagonal to naught, sweep after sweep.",
+        "modes_numbers": "Burkhardt's prism tied 1 mm short: six eigenvalues naught (the prism moving as a whole), the twist's 73.4 N/m, the strings' from 5.08 kN/m, the sticks' 5.66 MN/m. Without pull the twist's is naught too, seven in all; a millimetre loose, nine.",
+        "left_out": "Left out: gravity (a few grams against newtons of pull); the sticks' own shortening in the shape; knots and screw eyes; the shape of a loose prism, which its strings do not settle (the page draws its triangles at their strings' length); turns that break the three-fold symmetry; how fast the top springs back."
+      },
+      "sweet": {
+        "trick": "Burkhardt's “trick”: with the sticks' length fixed, turning the top first brings the ends of each side string closer, then apart again. Tied at the shortest length, at 150°, the top cannot turn without stretching a string, so the strings hold the sticks where they are.",
+        "numbers": "Near 150° the string's length hardly changes: a millimetre too long lets the top turn 17.7° either way. That is why it must be tied short: the pull stiffens the one motion the lengths alone do not stop, 0.218 N·m a radian at 3.41 N."
+      },
+      "symbols": {
+        "l": "a chord's length",
+        "dz": "difference in height",
+        "r": "radius of the triangles' circle",
+        "dtheta": "difference in angle",
+        "t": "a side string's length",
+        "s": "a stick's length",
+        "theta": "the top's twist, along a stick",
+        "q": "force density, force over length (tension positive)",
+        "x": "a corner's position",
+        "qsl": "a stick's and a side string's force density",
+        "qbt": "the bottom and the top end strings' force density",
+        "T": "a string's pull",
+        "EA": "the line's axial stiffness, modulus times cross-section",
+        "l0": "a string's length unstretched",
+        "E": "the strings' energy",
+        "M": "the hand's torque",
+        "k": "stiffness against turning at 150°",
+        "K": "the stiffness matrix, 18 by 18",
+        "a": "a member's direction at its two corners",
+        "g": "a member's axial stiffness, and that less its force density",
+        "S": "a member's stress matrix",
+        "lambda": "an eigenvalue, a stiffness",
+        "v": "an eigenvector, a way of moving",
+        "j": "corners, 6",
+        "b": "members, 12",
+        "m": "mechanisms",
+        "ss": "self-stresses"
+      }
+    },
+    "checks": {
+      "cases": {
+        "tensegrity": {
+          "burkhardt": {
+            "title": "Burkhardt's model: the side string 6.2135 in",
+            "setting": "Sticks 7 in, end strings 3 in, the side strings tied just to fit.",
+            "reads": "Burkhardt: minimise s² + 2r² cos θ − 2r² cos(2π/3 − θ); the solution is θ = 5π/6 = 150°. In his experiment s = 7 and u = 3, so r² = 3 and t² = 49 − 6√3 = 38.6077: t = 6.2135 inches (158 mm). Tied at this minimum the structure is stable: the “trick”.",
+            "why": "Checks the page's side string against the source's figure: √(49 − 6√3) = 6.2135 in = 157.82 mm. The same formula by another hand: exact."
+          },
+          "twist": {
+            "title": "Let go at 120°, back at 150°",
+            "setting": "Burkhardt's model tied 1 mm short, the top held at 120°, then let go.",
+            "reads": "Burkhardt: θ = 5π/6 = 150°. Wikipedia: the triangles of the rod tops and bottoms are rotated with respect to each other by 5π/6 radians (150 degrees). Tibert and Pellegrino: counted from the upright side cable, the strut is longest at θ = π(1/2 − j/v), 30° for v = 3, j = 1.",
+            "why": "Checks where the page's prism comes to rest: it halves on the hand's torque from 120° and lands at 150.000°, where the side string is shortest. The review's 30° from the upright prism and the 120° a stick spans there make the same 150°."
+          },
+          "equal": {
+            "title": "Nine equal strings: sticks 1.468 times as long",
+            "setting": "Sticks 1.468 times the end strings, 111.86 mm, the side strings tied just to fit.",
+            "reads": "Tibert and Pellegrino: a triangular prism with nine cables of length 1; Pellegrino's optimisation gives struts of 1.468, against the theoretical √(1 + 2/√3) ≈ 1.4679; Motro's dynamic relaxation converged to 1.468.",
+            "why": "Checks the page's geometry against two numerical form-findings: with sticks of 1.468 the page's side strings come out 1.00016 times the end strings, all nine alike. 1.468 is rounded in its last digit, which allows 7.3·10⁻⁴; the deviation of 1.6·10⁻⁴ is that rounding."
+          },
+          "self_stress": {
+            "title": "The self-stress: √3 to 1",
+            "setting": "Burkhardt's model tied 1 mm short, let go.",
+            "reads": "Aloui et al.: the Triplex has one self-stress state, w₁[−√3, −√3, −√3, √3, √3, √3, 1, 1, 1, 1, 1, 1]: three struts, three lateral cables, six horizontal cables. Tibert and Pellegrino: vertical equilibrium gives q_s = −q_l, and a stable prism needs q_l² − 3q_b q_t = 0.",
+            "why": "Checks the forces the page's prism settles with: the side strings' force density over the end strings', 21.6/12.5 N/m = 1.7321 = √3. The computation never sets it: it follows from the strings' stretch and the radius of least energy."
+          },
+          "no_prestress": {
+            "title": "Without pull, the twist costs nothing",
+            "setting": "Burkhardt's model, the side strings tied exactly to fit, let go.",
+            "reads": "Tibert, after Calladine: 3j − b − c = m − s. Aloui et al.: the prism has one self-stress state. Tibert: in the absence of prestress the framework has zero stiffness in that direction. Guest: for any mechanism, the material stiffness matrix gives zero stiffness.",
+            "why": "With 6 corners, 12 members and 6 ways of moving as a whole, m − s = 0: one self-stress, so one mechanism. Without pull the stiffness matrix's seventh eigenvalue must be naught; the page's is 1.2·10⁻¹⁰ N/m, rounding in a matrix whose largest is 5.7 MN/m. Derived: no source counts the prism's eigenvalues.",
+            "step": "No source counts the prism's eigenvalues. Maxwell's rule as Calladine extended it gives m − s = 18 − 12 − 6 = 0, Aloui et al. one self-stress, so one mechanism; along a mechanism Guest's material part gives nothing, and without pull the stress matrix is naught too: the seventh eigenvalue is naught."
+          },
+          "prestress": {
+            "title": "Tied 1 mm short: the twist's 73.42 N/m",
+            "setting": "Burkhardt's model tied 1 mm short, let go.",
+            "reads": "Guest: K = AĜAᵀ + S, ĝ = g − t̂; along a mechanism the material part gives nothing and the force is S·m alone; if Q = DᵀSD is positive definite, every mechanism has positive stiffness. Tibert: with prestress, the stiffness is proportional to it.",
+            "why": "Checks the seventh eigenvalue against the stress matrix along the mechanism, by hand: the top turning, the height following the sticks, less the turn and lift of the whole; 3·3.41 N·√3·(44.07 mm)²/157.75 mm = 0.2181 N·m over 2.971·10⁻³ m²: 73.42 N/m. The mechanism mixes a little with the strings' stretch: 1.7·10⁻⁵. Derived.",
+            "step": "No source writes the prism's twist eigenvalue. Along the mechanism m (the top turning a radian, the height following the sticks) only Guest's stress matrix acts: mᵀSm is the strings' pull times their lengths' second derivative, 3·T·√3·r²/t, the stiffness against turning. Divided by mᵀm, less the turn and lift of the whole, it is the eigenvalue: (3√3·T·r²/t)/((3/2)(r² + (dh/dθ)²))."
+          }
+        }
+      },
+      "symbols": {
+        "tensegrity_t": "the side string's length",
+        "tensegrity_s": "a stick's length",
+        "tensegrity_r": "radius of the triangles' circle",
+        "tensegrity_u": "an end string's length",
+        "tensegrity_theta": "the top's twist, along a stick",
+        "tensegrity_v": "corners of each end polygon, 3",
+        "tensegrity_jj": "how many corners apart a stick's ends are, 1",
+        "tensegrity_ql": "the side strings' force density",
+        "tensegrity_qb": "the bottom end strings' force density",
+        "tensegrity_qt": "the top end strings' force density",
+        "tensegrity_qs": "the sticks' force density",
+        "tensegrity_j": "corners, 6",
+        "tensegrity_b": "members, 12",
+        "tensegrity_m": "mechanisms",
+        "tensegrity_ss": "self-stresses",
+        "tensegrity_lambda7": "the stiffness matrix's seventh eigenvalue",
+        "tensegrity_T": "the side strings' pull",
+        "tensegrity_h": "the prism's height",
+        "tensegrity_mvec": "the mechanism: the corners' motion for a radian of turn",
+        "tensegrity_S": "the stress matrix"
+      }
+    }
+  }
+}

@@ -10,7 +10,7 @@ free top. Pearson's Marangoni threshold is not used: the museum's exhibit is
 warm fluid rising, buoyancy, and the page leaves the open surface's pull out.
 
 The page draws the browser port (``simulate/convection.ts``), held to this
-engine by ``engine-cases.json``. What is measured here is the engine the port
+engine by ``simulate/cases``. What is measured here is the engine the port
 copies: the threshold and roll width the page's meter and drawing use,
 :func:`onset`, the rolls' time :func:`settle_s` and their amplitude, stepped
 frame by frame with :func:`run`.

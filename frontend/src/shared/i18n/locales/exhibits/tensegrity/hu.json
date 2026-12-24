@@ -1,0 +1,197 @@
+{
+  "experiments": {
+    "tensegrity": {
+      "at": {
+        "prism": "Az asztalon kis torony áll: három 17,8 cm-es fapálca, amely sehol sem ér egymáshoz. Két horgászzsinór-háromszög köti össze a végeiket, és további három zsinór fut minden pálca talpától a következő tetejéig.",
+        "turn": "Fordítsa el a felső részt, és visszarugózik; engedje el, és áll, mint előtte. Kösse a három oldalzsinórt egy milliméterrel hosszabbra, és ugyanazok a pálcák laza kupacba esnek össze.",
+        "question": "Miért áll a felső rész 150°-kal elfordulva, és honnan jön a merevség, ha csak zsinórok tartják a pálcákat?"
+      },
+      "view_scene": "A prizma: három pálca, két végzsinór-háromszög, három oldalzsinór",
+      "view_chart": "A kéz forgatónyomatéka a csavarás függvényében",
+      "view_trick": "Az oldalzsinór hossza a csavarás függvényében",
+      "view_modes": "A merevségi mátrix 18 sajátértéke",
+      "scene": {
+        "hand": "kéz {{torque}} mN·m",
+        "twist": "csavarás {{deg}}°"
+      },
+      "chart": {
+        "axis_twist": "a felső rész csavarása",
+        "axis_torque": "a kéz nyomatéka (mN·m)",
+        "caption": "A nyomaték, amellyel egy kéz a felső részt minden csavarásnál megtartja: 150°-nál nulla, mindkét oldalon oda visszafelé mutat, annál meredekebb, minél feszesebbek a zsinórok. Szürke: ahol minden zsinór lazán lóg. A skála a 135°-nál és 165°-nál fellépő nyomatékig ér; azon túl a görbe kilép a keretből."
+      },
+      "trick": {
+        "tied": "kötve",
+        "axis_twist": "a felső rész csavarása",
+        "axis_length": "oldalzsinór (mm)",
+        "caption": "Az oldalzsinór hossza a csavarás függvényében, rögzített pálcahosszal és épp feszes végzsinórokkal: 150°-nál a legrövidebb. Szaggatottan a hossz, amelyre kötötték; ahol a görbe alatta fut, a zsinór lazán lóg, és a felső rész szabadon forog."
+      },
+      "modes": {
+        "loose": "1 mm-rel hosszabb",
+        "fits": "épp illik",
+        "tight": "1 mm-rel rövidebb",
+        "axis": "sajátérték (N/m)",
+        "caption": "A merevségi mátrix 18 sajátértéke az Ön pálcáira, az oldalzsinórok egy milliméterrel túl hosszúra, épp illeszkedőre és egy milliméterrel rövidebbre kötve; a nullák balra számolva, a csavarásé (a hetedik) nagyobbra rajzolva. Csak a húzás emeli el a nullától."
+      },
+      "play": {
+        "title": "Forgatni, feszíteni, elengedni",
+        "hint": "Húzza oldalra a felső háromszöget, vagy állítsa a csavarást, hogy kézzel forgassa a felső részt; az „Elengedés” hagyja magától visszafordulni. A rövidebbre kötött oldalzsinórok erősebben húznak; hosszabbra kötve a prizma ellazul.",
+        "caption": "A prizma kissé felülről vagy egyenesen felülről: a pálcák nyomnak (piros), a zsinórok húznak (kék, minél vastagabb, annál erősebben), a laza zsinór szaggatottan lóg. A zöld ív a kéz nyomása a felső részen.",
+        "let_go": "Elengedés",
+        "view": "Nézet",
+        "view_side": "Oldalról",
+        "view_top": "Felülről",
+        "twist": "A felső rész csavarása",
+        "twist_hint": "Egy pálca mentén mérve, a talpától a tetejéig. Az egyenes prizmától számolva, amelynek oldalzsinórjai függőlegesek, 120°-kal kevesebb.",
+        "tighten": "Oldalzsinórok rövidebbre kötve",
+        "tighten_hint": "Mint az épp illeszkedő hossz: több feszesebb, nulla alatt lazább. A végzsinórok 76,2 mm-esek maradnak.",
+        "strut": "Pálcahossz",
+        "strut_hint": "Burkhardt modellje 7 hüvelykes, 177,8 mm. 111,9 mm-nél az oldalzsinórok ugyanolyan hosszúak lesznek, mint a végzsinórok: kilenc egyforma zsinór.",
+        "status": {
+          "rest": "150°-nál áll: az oldalzsinórok {{side}} N-nal húznak, a pálcák {{strut}} N-nal nyomnak.",
+          "fits": "Épp illik: 150°-nál áll, de húzás nélkül a zsinórokban egy kis fordítás semmibe sem kerül, és inog.",
+          "loose": "Laza: {{lo}}° és {{hi}}° között minden zsinór lazán lóg, és ott a felső rész szabadon forog.",
+          "held": "{{twist}}°-nál tartva: a kéznek {{torque}} mN·m kell, a prizma 150° felé nyom vissza.",
+          "held_free": "{{twist}}°-nál tartva: minden zsinór lazán lóg, a kéz semmit sem érez.",
+          "touch": "Itt a pálcák keresztezenék egymást: egy valódi prizma beakad."
+        },
+        "twist_tile": "Csavarás",
+        "height_tile": "Magasság",
+        "side_tile": "Oldalzsinór húz",
+        "end_tile": "Végzsinór húz",
+        "strut_tile": "Pálca nyom",
+        "torque_tile": "A kéz nyomatéka",
+        "stiffness_tile": "Forgási merevség",
+        "mode_tile": "A csavarás sajátértéke",
+        "mode_note": "18 sajátértékből {{n}} nulla",
+        "gap_tile": "Pálcák távolsága",
+        "free_tile": "Szabadon forog, oldalanként",
+        "free_note": "{{lo}}°-tól {{hi}}°-ig"
+      },
+      "model": {
+        "intro": "Burkhardt hengeren írja le a prizmát: az alsó háromszög csúcsai 0°-nál, 120°-nál és 240°-nál egy r sugarú körön, a felsőé θ-val elforgatva és h-val magasabban. Minden pálca egy talptól az azonos nevű felső csúcsig fut, minden oldalzsinór onnan az előző felső csúcsig.",
+        "chord": "Egy r sugarú henger két pontja közötti húr hossza, a magasság- és szögkülönbségükből.",
+        "side_intro": "Rögzített s pálcahossznál a pálca húrja adja a magasságot, és ebből következik az oldalzsinór, 120°-kal visszafelé:",
+        "side": "Az oldalzsinór θ csavarásnál: ott a legrövidebb, ahol sin(θ − π/3) = 1, θ = 150°-nál.",
+        "side_numbers": "Burkhardt 7 hüvelykes pálcái és 3 hüvelykes végzsinórjai (r = 43,99 mm) 157,82 mm-t adnak, 6,2135 hüvelyket. Erre a hosszra kötve az oldalzsinór 150°-nál tartja a prizmát: minden fordításnak meg kellene nyújtania.",
+        "force_intro": "Hogy milyen erők tartják ott, Tibert és Pellegrino erősűrűségekkel írja le, minden elem erejét a hosszával osztva: minden csúcsban kiegyenlítik egymást.",
+        "balance": "Minden csúcsban az erősűrűségek és az elemek irányainak szorzatai nullára adódnak; függőlegesen egy pálca és egy oldalzsinór osztozik a magasságon, így erősűrűségük egyenlő és ellentétes; vízszintesen egy stabil prizma q_l² = 3·q_b·q_t-t kíván.",
+        "force_numbers": "Egyenlő háromszögeknél az oldalzsinórok a végzsinórok erősűrűségének √3-szorosát viselik, a pálcák −√3-at: az az egyetlen sajátfeszültségi állapot, amelyet Aloui és társai megadnak. 1 mm-rel rövidebbre kötve az oldalzsinórok 3,41 N-nal, a végzsinórok 0,95 N-nal húznak, a pálcák 3,84 N-nal nyomnak: 21,6, 12,5 és −21,6 N/m.",
+        "stretch_intro": "Honnan jön a húzás: az oldalzsinórokat rövidebbre kötötték, mint ami épp illik, a nejlon megnyúlik, és a prizma azon a sugáron áll be, ahol a zsinórok energiája a legkisebb.",
+        "stretch": "Egy zsinór a nyúlásával arányosan húz, egy laza egyáltalán nem; a prizma azt a sugarat veszi fel, ahol a zsinórok energiája már nem csökken.",
+        "stretch_numbers": "Egy 0,5 mm-es nejlonzsinór (2,93 GPa) EA-ja 575 N. A zsinórok 0,6 %-kal nyúlnak meg, a sugár 43,99-ről 44,07 mm-re nő, és a prizma 156,1 mm magas.",
+        "hand_intro": "Egy kéz, amely a felső részt forgatja, érzi, milyen gyorsan nő a zsinórok energiája a csavarással:",
+        "hand": "A nyomaték, amellyel szemben a kéz tart: 150°-nál nulla, és mindkét oldalon oda visszafelé mutat; meredeksége ott, a forgási merevség, a T húzással nő.",
+        "hand_numbers": "140°-ra visszafordítva a kéznek 50,2 mN·m kell, és a felső rész 1,2 mm-t emelkedik; 160°-ra továbbfordítva 50,2 mN·m a másik irányba, és 0,9 mm-t süllyed. 120°-nál 0,42 N·m kell, az oldalzsinórok 13,3 N-nal húznak. A merevség radiánonként 0,218 N·m, fokonként 3,8 mN·m. 165°-nál a pálcák 1,6 mm-re haladnak el egymás mellett.",
+        "loose": "Túl hosszúra kötve a csavarás egy tartományában minden zsinór lazán lóg: egy milliméterrel hosszabban 132,3°-tól 167,7°-ig, és a felső rész oldalanként 17,7°-ot lötyög."
+      },
+      "computed": {
+        "system": "A prizma egyetlen rendszerként: hat csúcs, mindegyik három koordinátával, 18 ismeretlen, és tizenkét elem. Merevsége Guest érintő merevségi mátrixa:",
+        "matrix": "Minden elem hozzáadja tengelyirányú merevségét, csökkentve erősűrűségével, a saját irányában, és erősűrűségét minden irányban (feszültségi mátrixát). A mátrix λ sajátértékei a prizma merevségei, sajátvektorai a mozgásmódjai.",
+        "maxwell_intro": "Hány nulla sajátérték várható, azt Maxwell szabálya mondja meg, ahogy Calladine kiterjesztette (Tibert disszertációjában):",
+        "maxwell": "A csúcsok háromszorosa, mínusz az elemek és a hat egészként való mozgás, egyenlő a mechanizmusok és a sajátfeszültségi állapotok különbségével. A prizmánál nulla: egy sajátfeszültségi állapot, tehát egy mechanizmus – a felső rész egyszerre fordul és süllyed, eleinte egyetlen elemet sem nyújtva meg.",
+        "solved": "A böngészőben számolva: a sugár ∂E/∂r százszori felezésével az épp feszes végzsinórok és a fekvő pálcák között; ahol a felső rész megáll, felezéssel a nyomaték előjele szerint; a 18 sajátérték Jacobi forgatásaival, amelyek söprésről söprésre egy-egy átlón kívüli elemet nulláznak.",
+        "modes_numbers": "Burkhardt prizmája 1 mm-rel rövidebbre kötve: hat sajátérték nulla (a prizma egészként mozog), a csavarásé 73,4 N/m, a zsinóroké 5,08 kN/m-től, a pálcáké 5,66 MN/m. Húzás nélkül a csavarásé is nulla, összesen hét; egy milliméterrel lazábban kilenc.",
+        "left_out": "Kihagyva: a nehézségi erő (néhány gramm a newtonnyi húzással szemben); maguknak a pálcáknak a rövidülése az alakban; csomók és csavarszemek; a laza prizma alakja, amelyet zsinórjai nem rögzítenek (az oldal háromszögeit zsinórjaik hosszával rajzolja); a háromfogású szimmetriát megtörő forgatások; hogy milyen gyorsan rugózik vissza a felső rész."
+      },
+      "sweet": {
+        "trick": "Burkhardt „trükkje”: rögzített pálcahossznál a felső rész forgatásakor minden oldalzsinór végei előbb közelednek, aztán ismét távolodnak. A legrövidebb hosszra, 150°-nál kötve a felső rész nem fordulhat el anélkül, hogy egy zsinórt meg ne nyújtana: így tartják a zsinórok ott a pálcákat, ahol vannak.",
+        "numbers": "150° közelében a zsinór hossza alig változik: egy milliméterrel hosszabban a felső rész oldalanként 17,7°-ot fordulhat. Ezért kell rövidebbre kötni: a húzás merevíti azt az egyetlen mozgást, amelyet a hosszak magukban nem állítanak meg, 3,41 N-nál radiánonként 0,218 N·m-rel."
+      },
+      "symbols": {
+        "l": "egy húr hossza",
+        "dz": "magasságkülönbség",
+        "r": "a háromszögek körének sugara",
+        "dtheta": "szögkülönbség",
+        "t": "egy oldalzsinór hossza",
+        "s": "egy pálca hossza",
+        "theta": "a felső rész csavarása, egy pálca mentén",
+        "q": "erősűrűség, erő osztva hosszal (húzás pozitív)",
+        "x": "egy csúcs helye",
+        "qsl": "egy pálca és egy oldalzsinór erősűrűsége",
+        "qbt": "az alsó és a felső végzsinórok erősűrűsége",
+        "T": "egy zsinór húzóereje",
+        "EA": "a zsinór tengelyirányú merevsége, modulus szorozva keresztmetszettel",
+        "l0": "egy zsinór nyújtatlan hossza",
+        "E": "a zsinórok energiája",
+        "M": "a kéz nyomatéka",
+        "k": "forgási merevség 150°-nál",
+        "K": "merevségi mátrix, 18-szor 18",
+        "a": "egy elem iránya két csúcsánál",
+        "g": "egy elem tengelyirányú merevsége, és ez erősűrűségével csökkentve",
+        "S": "egy elem feszültségi mátrixa",
+        "lambda": "egy sajátérték, egy merevség",
+        "v": "egy sajátvektor, egy mozgásmód",
+        "j": "csúcsok, 6",
+        "b": "elemek, 12",
+        "m": "mechanizmusok",
+        "ss": "sajátfeszültségi állapotok"
+      }
+    },
+    "checks": {
+      "cases": {
+        "tensegrity": {
+          "burkhardt": {
+            "title": "Burkhardt modellje: az oldalzsinór 6,2135 hüvelyk",
+            "setting": "7 hüvelykes pálcák, 3 hüvelykes végzsinórok, az oldalzsinórok épp illeszkedőre kötve.",
+            "reads": "Burkhardt: minimalizálni kell s² + 2r² cos θ − 2r² cos(2π/3 − θ)-t; a megoldás θ = 5π/6 = 150°. Kísérletében s = 7 és u = 3, így r² = 3 és t² = 49 − 6√3 = 38,6077: t = 6,2135 hüvelyk (158 mm). Erre a minimumra kötve a szerkezet stabil: ez a „trükk”.",
+            "why": "Az oldal oldalzsinórját ellenőrzi a forrás számával szemben: √(49 − 6√3) = 6,2135 hüvelyk = 157,82 mm. Ugyanaz a képlet más kéztől: pontos."
+          },
+          "twist": {
+            "title": "120°-nál elengedve, vissza 150°-ra",
+            "setting": "Burkhardt modellje 1 mm-rel rövidebbre kötve, a felső rész 120°-nál tartva, majd elengedve.",
+            "reads": "Burkhardt: θ = 5π/6 = 150°. Wikipédia: a rudak tetejei és aljai alkotta háromszögek 5π/6 radiánnal (150 fokkal) vannak elforgatva egymáshoz képest. Tibert és Pellegrino: a függőleges oldalkötéltől számolva a rúd θ = π(1/2 − j/v)-nél a leghosszabb, v = 3, j = 1 esetén 30°.",
+            "why": "Azt ellenőrzi, hol áll meg az oldal prizmája: 120°-tól a kéz nyomatéka szerint felez, és 150,000°-nál köt ki, ahol az oldalzsinór a legrövidebb. Az áttekintés 30°-a az egyenes prizmától és a 120°, amelyet ott egy pálca átfog, ugyanazt a 150°-ot adja."
+          },
+          "equal": {
+            "title": "Kilenc egyforma zsinór: 1,468-szor hosszabb pálcák",
+            "setting": "A pálcák a végzsinórok 1,468-szorosai, 111,86 mm, az oldalzsinórok épp illeszkedőre kötve.",
+            "reads": "Tibert és Pellegrino: háromszög alapú prizma kilenc 1 hosszúságú kötéllel; Pellegrino optimalizálása 1,468-as rudakat ad, szemben az elméleti √(1 + 2/√3) ≈ 1,4679-del; Motro dinamikus relaxációja 1,468-hoz konvergált.",
+            "why": "Az oldal geometriáját két numerikus alakkereséssel szemben ellenőrzi: 1,468-as pálcákkal az oldal oldalzsinórjai a végzsinórok 1,00016-szorosai, mind a kilenc egyforma. Az 1,468 utolsó jegyében kerekített, ami 7,3·10⁻⁴-et enged meg; az 1,6·10⁻⁴-es eltérés ez a kerekítés."
+          },
+          "self_stress": {
+            "title": "A sajátfeszültség: √3 az 1-hez",
+            "setting": "Burkhardt modellje 1 mm-rel rövidebbre kötve, elengedve.",
+            "reads": "Aloui és társai: a Triplexnek egy sajátfeszültségi állapota van, w₁[−√3, −√3, −√3, √3, √3, √3, 1, 1, 1, 1, 1, 1]: három rúd, három oldalkötél, hat vízszintes kötél. Tibert és Pellegrino: a függőleges egyensúly q_s = −q_l-t ad, és egy stabil prizma q_l² − 3q_b q_t = 0-t kíván.",
+            "why": "Azokat az erőket ellenőrzi, amelyekkel az oldal prizmája beáll: az oldalzsinórok erősűrűsége osztva a végzsinórokéval, 21,6/12,5 N/m = 1,7321 = √3. A számítás sosem rögzíti: a zsinórok nyúlásából és a legkisebb energia sugarából következik."
+          },
+          "no_prestress": {
+            "title": "Húzás nélkül a csavarás semmibe sem kerül",
+            "setting": "Burkhardt modellje, az oldalzsinórok pontosan illeszkedőre kötve, elengedve.",
+            "reads": "Tibert, Calladine nyomán: 3j − b − c = m − s. Aloui és társai: a prizmának egy sajátfeszültségi állapota van. Tibert: előfeszítés nélkül a szerkezetnek abban az irányban nincs merevsége. Guest: bármely mechanizmusra az anyagi merevségi mátrix nem ad merevséget.",
+            "why": "6 csúccsal, 12 elemmel és 6 egészként való mozgással m − s = 0: egy sajátfeszültségi állapot, tehát egy mechanizmus. Húzás nélkül a merevségi mátrix hetedik sajátértékének nullának kell lennie; az oldalé 1,2·10⁻¹⁰ N/m, kerekítés egy olyan mátrixban, amelynek legnagyobbja 5,7 MN/m. Levezetett: egyik forrás sem számolja a prizma sajátértékeit.",
+            "step": "Egyik forrás sem számolja a prizma sajátértékeit. Maxwell szabálya Calladine kiterjesztésében m − s = 18 − 12 − 6 = 0-t ad, Aloui és társai egy sajátfeszültségi állapotot, tehát egy mechanizmust; egy mechanizmus mentén Guest anyagi része semmit sem ad, és húzás nélkül a feszültségi mátrix is nulla: a hetedik sajátérték nulla."
+          },
+          "prestress": {
+            "title": "1 mm-rel rövidebbre kötve: a csavarás 73,42 N/m",
+            "setting": "Burkhardt modellje 1 mm-rel rövidebbre kötve, elengedve.",
+            "reads": "Guest: K = AĜAᵀ + S, ĝ = g − t̂; egy mechanizmus mentén az anyagi rész semmit sem ad, és az erő egyedül S·m; ha Q = DᵀSD pozitív definit, minden mechanizmusnak pozitív a merevsége. Tibert: előfeszítéssel a merevség arányos vele.",
+            "why": "A hetedik sajátértéket ellenőrzi a feszültségi mátrixszal szemben a mechanizmus mentén, kézzel: a felső rész fordul, a magasság követi a pálcákat, levonva az egész fordulását és emelkedését; 3·3,41 N·√3·(44,07 mm)²/157,75 mm = 0,2181 N·m osztva 2,971·10⁻³ m²-rel: 73,42 N/m. A mechanizmus kissé keveredik a zsinórok nyúlásával: 1,7·10⁻⁵. Levezetett.",
+            "step": "Egyik forrás sem írja fel a prizma csavarási sajátértékét. Az m mechanizmus mentén (a felső rész egy radiánnyit fordul, a magasság követi a pálcákat) csak Guest feszültségi mátrixa hat: mᵀSm a zsinórok húzóereje szorozva hosszuk második deriváltjával, 3·T·√3·r²/t, a forgási merevség. mᵀm-mel osztva, levonva az egész fordulását és emelkedését, ez a sajátérték: (3√3·T·r²/t)/((3/2)(r² + (dh/dθ)²))."
+          }
+        }
+      },
+      "symbols": {
+        "tensegrity_t": "az oldalzsinór hossza",
+        "tensegrity_s": "egy pálca hossza",
+        "tensegrity_r": "a háromszögek körének sugara",
+        "tensegrity_u": "egy végzsinór hossza",
+        "tensegrity_theta": "a felső rész csavarása, egy pálca mentén",
+        "tensegrity_v": "minden végsokszög csúcsai, 3",
+        "tensegrity_jj": "hány csúccsal vannak eltolva egy pálca végei, 1",
+        "tensegrity_ql": "az oldalzsinórok erősűrűsége",
+        "tensegrity_qb": "az alsó végzsinórok erősűrűsége",
+        "tensegrity_qt": "a felső végzsinórok erősűrűsége",
+        "tensegrity_qs": "a pálcák erősűrűsége",
+        "tensegrity_j": "csúcsok, 6",
+        "tensegrity_b": "elemek, 12",
+        "tensegrity_m": "mechanizmusok",
+        "tensegrity_ss": "sajátfeszültségi állapotok",
+        "tensegrity_lambda7": "a merevségi mátrix hetedik sajátértéke",
+        "tensegrity_T": "az oldalzsinórok húzóereje",
+        "tensegrity_h": "a prizma magassága",
+        "tensegrity_mvec": "a mechanizmus: a csúcsok mozgása egy radiánnyi fordulásra",
+        "tensegrity_S": "a feszültségi mátrix"
+      }
+    }
+  }
+}

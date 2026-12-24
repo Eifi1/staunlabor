@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "bubbles": {
+      "at": {
+        "column": "Une haute colonne de verre est remplie d’une huile de silicone claire et très épaisse. En bas, une buse laisse monter des bulles d’air dans l’huile.",
+        "slow": "Les bulles montent si lentement qu’on peut les suivre des yeux, et elles restent presque parfaitement rondes.",
+        "second": "Envoyez une deuxième bulle après la première. Si la deuxième est plus grosse, elle rattrape la première, et les deux ne font plus qu’une seule bulle. Pourquoi la plus grosse est-elle plus rapide ?"
+      },
+      "view_scene": "La colonne d’huile avec les deux bulles et, à côté, leur hauteur au fil du temps",
+      "view_trick": "À quelle vitesse monte une bulle, selon son diamètre",
+      "play": {
+        "title": "Faire monter deux bulles",
+        "hint": "Réglez l’huile et les deux bulles ; les bulles montent d’elles-mêmes. « Même taille » rend la deuxième bulle aussi grosse que la première, « Deuxième deux fois plus grosse » deux fois plus grosse. Le rythme fait passer le temps plus vite.",
+        "equal": "Même taille",
+        "double": "Deuxième deux fois plus grosse",
+        "surface": "Surface des bulles",
+        "surface_clean": "Propre",
+        "surface_rigid": "Rigide",
+        "viscosity": "Épaisseur de l’huile",
+        "viscosity_hint": "La viscosité cinématique de l’huile de silicone ; 1 mm²/s vaut 1 cSt, l’unité de l’étiquette. Une huile dix fois plus épaisse, des bulles dix fois plus lentes. Les repères : 1000 mm²/s comme sur cette page, et 10 000 mm²/s.",
+        "first": "Première bulle, diamètre",
+        "first_hint": "La taille de la bulle qui monte en premier. Le repère : 4 mm comme sur cette page.",
+        "second": "Deuxième bulle, diamètre",
+        "second_hint": "La taille de la bulle qui monte ensuite. Les repères : 4 mm, aussi grosse que la première, et 6 mm comme sur cette page.",
+        "delay": "Deuxième bulle après",
+        "delay_hint": "Combien de secondes après la première la deuxième bulle quitte la buse. Le repère : 10 s comme sur cette page.",
+        "caption": "À gauche la colonne, 1 m de la buse à la surface, avec les hauteurs en cm ; les bulles sont dessinées {{times}} fois plus grosses. La deuxième attend à la buse, en pointillé, jusqu’à son départ. À droite la hauteur de chaque bulle au fil du temps ; à partir du point, les deux montent comme une seule bulle.",
+        "first_tile": "Première bulle",
+        "second_tile": "Deuxième bulle",
+        "ratio": "Deuxième plus rapide",
+        "catch_tile": "Rattrapée après",
+        "height_tile": "Rattrapée à",
+        "never": "pas dans la colonne",
+        "re": "Nombre de Reynolds de la plus grosse",
+        "flat": "Plus large que haute",
+        "slower": "Plus lente avec l’inertie",
+        "clean_only": "seulement pour des bulles propres",
+        "tau": "Temps de démarrage τ",
+        "status": {
+          "caught": "La deuxième bulle monte {{ratio}} fois plus vite et rattrape la première après {{t}} s, à {{h}} cm au-dessus de la buse. Ensemble, elles continuent de monter comme une bulle de {{d}} mm à {{v}} mm/s.",
+          "at_once": "La deuxième bulle touche la première dès la buse : les deux ne font aussitôt plus qu’une bulle de {{d}} mm, qui monte à {{v}} mm/s.",
+          "too_late": "La deuxième bulle monte {{ratio}} fois plus vite, mais la première atteint la surface avant d’être rattrapée : elles sont alors encore à {{gap}} cm l’une de l’autre.",
+          "equal": "Des bulles de même taille montent aussi vite l’une que l’autre, toutes deux à {{v}} mm/s : l’écart entre elles reste de {{gap}} cm jusqu’à ce que la première arrive en haut.",
+          "behind": "La deuxième bulle est plus petite et ne monte que {{ratio}} fois plus vite : elle reste en arrière, et quand la première arrive en haut, elles sont à {{gap}} cm l’une de l’autre."
+        }
+      },
+      "chart": {
+        "axis_t": "temps ({{unit}})",
+        "axis_h": "hauteur (cm)",
+        "caught": "rattrapée"
+      },
+      "trick": {
+        "caption": "À quelle vitesse monte une bulle dans l’huile de cette page, selon son diamètre : propre (trait plein) et à surface rigide (pointillé). Ce sont deux paraboles : deux fois le diamètre, quatre fois la vitesse. Les points sont les deux bulles.",
+        "axis_d": "diamètre (mm)",
+        "axis_v": "mm/s",
+        "rigid": "rigide",
+        "clean": "propre",
+        "dot": "{{n}} : {{v}} mm/s"
+      },
+      "model": {
+        "intro": "Une bulle monte parce que l’huile qu’elle déplace est plus lourde que l’air qu’elle contient. L’huile la freine d’autant plus qu’elle monte vite. Au bout d’un instant, la poussée et le frottement s’équilibrent, et la bulle monte régulièrement.",
+        "balance": "Poussée égale frottement : la poussée croît avec le volume de la bulle, avec R³ ; le frottement dans l’huile épaisse seulement avec son rayon R et sa vitesse u. Pour une sphère à surface rigide, k = 6 (Stokes) ; pour une bulle propre, k = 4.",
+        "hadamard": "Hadamard et Rybczynski (1911) : voici à quelle vitesse monte une sphère de gaz ou de liquide dans un autre liquide. Comme la viscosité de l’air est plus de cinquante mille fois plus petite que celle de l’huile, il reste pratiquement g·R²/(3ν) : la vitesse croît avec le carré de la taille.",
+        "hadamard_numbers": "Dans l’huile de cette page, 1000 mm²/s et 970 kg/m³, une bulle de 4 mm monte à 13,1 mm/s, une de 6 mm à 29,4 mm/s : 1,5 fois plus grosse, 2,25 fois plus rapide. L’air de la bulle, 1,18 kg/m³, n’ôte que 0,12 % à la poussée.",
+        "surface": "Quelle surface ? Le long de la peau d’une bulle propre, l’huile glisse, l’air à l’intérieur circule avec elle, et le frottement est moindre. Dans l’eau, de simples traces de savon ou de saleté s’amassent sur les petites bulles et rendent leur peau rigide ; elles montent alors comme des sphères solides. L’huile de silicone est apolaire : Takemura, Magnaudet et Dimitrakopoulos (2009) n’ont trouvé aucune trace de contamination dans leurs essais à l’huile de silicone, et le frottement correspondait à des bulles propres. Les bulles de cette page sont donc propres.",
+        "stokes": "Stokes (1851) : une sphère à surface rigide ne monte qu’aux deux tiers de cette vitesse.",
+        "stokes_numbers": "Avec une surface rigide, la bulle de 4 mm monterait à 8,7 mm/s au lieu de 13,1 mm/s.",
+        "catch_intro": "Les deux bulles quittent la même buse, la deuxième Δt plus tard, et chacune monte à sa propre vitesse. La deuxième touche la première quand la distance entre leurs centres s’est réduite à la somme des rayons ; elles deviennent alors une bulle ayant le volume des deux.",
+        "catch": "Les hauteurs sont des droites dans le temps ; là où la deuxième s’approche de la première jusqu’aux rayons, elle l’a rattrapée. La nouvelle bulle a le volume des deux, d’où d³ = d₁³ + d₂³.",
+        "catch_numbers": "Sur cette page, la première bulle est à 130,6 mm de hauteur quand la deuxième part ; entre leurs surfaces, il y a 125,6 mm. La deuxième gagne 16,3 mm/s et touche la première 7,7 s plus tard, 17,7 s après le départ de la première, à 22,7 cm au-dessus de la buse. La nouvelle bulle de 6,5 mm continue de monter à 34,9 mm/s et arrive en haut après 39,8 s ; la première seule aurait mis 76,6 s.",
+        "equal": "Des bulles de même taille vont aussi vite l’une que l’autre et ne se rattrapent jamais. En écoulement rampant, cela vaut même en tenant compte de l’huile que chaque bulle entraîne et qui emporte l’autre : deux sphères égales gardent leur distance (Stimson et Jeffery, 1926). C’est donc la taille qui permet à la deuxième bulle de rattraper la première. Avec un peu d’inertie, ce n’est plus tout à fait vrai : Steinberger, Pruppacher et Neiburger (1968) ont laissé tomber deux sphères égales l’une derrière l’autre, à des nombres de Reynolds de 0,06 à 0,22, et celle de derrière tombait plus vite. La bulle de 6 mm de cette page, à 0,18, est dans cet intervalle : des bulles égales peuvent ainsi se rejoindre lentement dans la colonne. Cette page le laisse de côté.",
+        "inertia_intro": "Sans aucune inertie, une bulle qui monte reste une sphère, quelle que soit sa taille (Taylor et Acrivos, 1964). Avec un peu d’inertie, à un nombre de Reynolds et un nombre de Weber inférieurs à 1, elle s’aplatit légèrement et ralentit un peu.",
+        "inertia": "Le nombre de Reynolds compare l’inertie au frottement, le nombre de Weber l’inertie à la tension superficielle. Selon Taylor et Acrivos, la bulle est χ fois plus large que haute, et son coefficient de traînée C_D augmente de Re/8 + We/12.",
+        "inertia_numbers": "Pour la bulle de 6 mm de cette page, Re = 0,18 et, avec la tension superficielle de l’huile de 21 mN/m, We = 0,24 : elle est 3,7 % plus large que haute et monte 3,8 % plus lentement, à 28,3 mm/s au lieu de 29,4 mm/s. Avec les réglages de cette page, Re reste sous 0,2 ; jusqu’à Re = 1, Stokes est juste à 10 % près. La page fait monter les bulles à la vitesse sans inertie ; ces chiffres montrent à quel point cela convient."
+      },
+      "computed": {
+        "system": "Chaque bulle suit une équation différentielle du premier ordre : sa vitesse u s’approche de la vitesse limite u∞ d’autant plus vite qu’elle en est encore loin. Ce qui est accéléré, c’est surtout l’huile autour de la bulle, autant d’huile qu’en contient la moitié du volume de la bulle (la masse ajoutée, Legendre et Zenit).",
+        "relax": "L’équation est linéaire, sa solution une exponentielle : après le temps τ, la bulle a 63 % de sa vitesse limite, après 3τ 95 %. Pour une bulle propre, τ = d²/(24ν), en laissant de côté la masse de l’air.",
+        "relax_numbers": "Pour la bulle de 4 mm dans l’huile de cette page, τ = 0,67 ms, pour celle de 6 mm 1,5 ms : après 2,0 ms, la plus petite a 95 % de sa vitesse. C’est pourquoi la page fait partir chaque bulle aussitôt à sa vitesse limite.",
+        "solved": "Ainsi la hauteur de chaque bulle est une droite, z = u·(t − t₀), et l’instant où la deuxième touche la première est la solution d’une équation linéaire : des formules fermées, sans pas de temps. Le navigateur calcule les mêmes lignes que le serveur.",
+        "left_out": "Laissé de côté : la traction que chaque bulle exerce sur l’autre par l’huile qu’elle entraîne (en écoulement rampant, elle ne décroît qu’avec la distance et ne change rien pour des bulles de même taille) ; la poussée dans le sillage avec un peu d’inertie (Steinberger et collègues) ; le film d’huile entre deux bulles qui se touchent, qui met un moment à s’écouler avant qu’elles fusionnent ; la paroi de la colonne, qui freine une bulle proche ; le fait que les bulles grossissent un peu en montant, avec moins d’huile au-dessus d’elles ; la température de l’huile (les viscosités du fabricant valent à 25 °C) ; le démarrage et la force d’histoire."
+      },
+      "sweet": {
+        "trick": "La poussée d’une bulle croît avec son volume, c’est-à-dire avec le cube de son diamètre. Le frottement dans l’huile épaisse ne croît qu’avec le diamètre lui-même. C’est pourquoi une bulle plus grosse monte plus vite, avec le carré de son diamètre : deux fois plus grosse, quatre fois plus rapide. Si la colonne est assez haute, la plus grosse rattrape toujours la plus petite.",
+        "numbers": "Sur cette page, la deuxième bulle est 1,5 fois plus grosse que la première, 6 mm au lieu de 4, et monte 2,25 fois plus vite. Des bulles de même taille vont aussi vite l’une que l’autre et gardent leur distance. Dans une huile dix fois plus épaisse, tout monte dix fois plus lentement, le rapport reste ; une bulle de 1 mm met 34 heures pour le mètre dans une huile de 100 000 mm²/s."
+      },
+      "symbols": {
+        "rho": "masse volumique de l’huile",
+        "rhob": "masse volumique de l’air dans la bulle",
+        "g": "accélération de la pesanteur",
+        "R": "rayon de la bulle",
+        "k": "facteur de frottement : 4 pour une bulle propre, 6 pour une sphère rigide",
+        "mu": "viscosité de l’huile",
+        "u": "vitesse de la bulle",
+        "mub": "viscosité de l’air",
+        "nu": "viscosité cinématique de l’huile",
+        "us": "vitesse d’une sphère à surface rigide",
+        "z": "hauteur des centres au-dessus de la buse",
+        "u12": "vitesses des deux bulles",
+        "t": "temps depuis le départ de la première bulle",
+        "dt": "de combien la deuxième bulle part plus tard",
+        "d12": "diamètres des deux bulles",
+        "tc": "instant où la deuxième touche la première",
+        "d": "diamètre de la bulle réunie",
+        "Re": "nombre de Reynolds",
+        "We": "nombre de Weber",
+        "sigma": "tension superficielle de l’huile",
+        "chi": "largeur sur hauteur de la bulle",
+        "CD": "coefficient de traînée",
+        "uinf": "vitesse limite",
+        "tau": "temps de démarrage",
+        "V": "volume de la bulle",
+        "trel": "temps depuis que la bulle a été lâchée"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bubbles": {
+          "hadamard": {
+            "title": "Hadamard–Rybczynski, 4 mm : 13,06 mm/s",
+            "setting": "La première bulle de la page, 4 mm, propre, dans l’huile de silicone KF-96-1,000cs : 1000 mm²/s et 970 kg/m³ à 25 °C.",
+            "reads": "Wikipédia : l’équation de Hadamard-Rybczynski donne la vitesse limite d’une bulle sphérique qui se déplace lentement dans un fluide, W_b = (2/3)·R²g(ρ_b − ρ₀)/μ₀·(μ₀ + μ_b)/(2μ₀ + 3μ_b) ; la tension superficielle et l’inertie sont négligées. Takemura et ses collègues n’ont trouvé aucune contamination dans l’huile de silicone KF-96 ; le frottement correspondait à des bulles propres. L’air : ρ = pM/(RT) et μ = 2,791·10⁻⁷·T^0,7355.",
+            "why": "Vérifie la vitesse à laquelle la page fait monter la première bulle avec l’équation de la source, avec les chiffres du fabricant et l’air à 25 °C. À la main : (2/3) · (2 mm)² · 9,80665 m/s² · (970 − 1,18) kg/m³ / 0,97 Pa·s · (0,97 + 1,84·10⁻⁵)/(1,94 + 5,5·10⁻⁵) = 13,06 mm/s."
+          },
+          "stokes": {
+            "title": "Surface rigide, 4 mm : 8,71 mm/s",
+            "setting": "La même bulle avec une surface rigide, comme une bulle contaminée.",
+            "reads": "Wikipédia : une particule dans un fluide visqueux soumise seulement à son poids, à la poussée et au frottement atteint la vitesse limite v = (2/9)·(ρ_p − ρ_f)/μ·g·R² ; si ρ_p < ρ_f, vers le haut. Legendre et Zenit : pour des bulles contaminées, c’est la courbe de la sphère solide qui vaut.",
+            "why": "Vérifie la surface rigide avec la loi de Stokes : (2/9) · (970 − 1,18) kg/m³ / 0,97 Pa·s · 9,80665 m/s² · (2 mm)² = 8,71 mm/s, les deux tiers de la bulle propre."
+          },
+          "relaxation": {
+            "title": "Temps de démarrage, 4 mm : 0,667 ms",
+            "setting": "La première bulle de la page, 4 mm, propre, lâchée au repos.",
+            "reads": "Legendre et Zenit : avec la masse ajoutée C_M = 1/2, la bulle suit du/dt + u/τ = −2g avec τ = d²/(24νK(Re)), K = 1 aux petits nombres de Reynolds ; u = u∞(1 − exp(−t/τ)), 95 % après environ 3τ. La masse propre de la bulle est négligée.",
+            "why": "Vérifie le temps de démarrage de la page avec la formule de la source : (4 mm)² / (24 · 1000 mm²/s) = 0,667 ms. La page ajoute la masse de l’air à la masse ajoutée de l’huile ; cela fait 0,24 % de plus, 0,5 % sont admis."
+          },
+          "acrivos": {
+            "title": "Avec l’inertie, 6 mm : 28,26 mm/s",
+            "setting": "La deuxième bulle de la page, 6 mm, propre, dans l’huile de la page.",
+            "reads": "Legendre et Zenit : pour Re ≪ 1, Taylor et Acrivos (1964) donnent χ = 1 + (5/32)·We et C_D = (16/Re)·[1 + Re/8 + We/12], avec Re = ρdu/μ et We = du²ρ/σ ; sans inertie, C_D = 16/Re, le frottement 4πμRu. La tension superficielle du KF-96 est comprise entre 20 et 21 mN/m.",
+            "why": "Vérifie la vitesse avec inertie qu’affiche la page avec la traînée de Taylor et Acrivos, résolue à la main par dichotomie : 28,26 mm/s au lieu de 29,38 mm/s sans inertie, à Re = 0,17 et We = 0,22. La page tient compte de la viscosité de l’air ; cela fait 1·10⁻⁵, 10⁻⁴ sont admis."
+          },
+          "catch": {
+            "title": "Rattrapée après 17,69 s",
+            "setting": "Les deux bulles de la page : 4 mm, puis 6 mm, 10 s plus tard.",
+            "reads": "Wikipédia : la force nette croît comme R³ et la traînée de Stokes comme R, donc la vitesse limite croît comme R² et varie beaucoup avec la taille. La vitesse de chaque bulle selon Hadamard et Rybczynski.",
+            "why": "Vérifie l’instant où la page réunit les bulles : la première est à 130,6 mm de hauteur quand la deuxième part, avec 125,6 mm entre leurs surfaces ; la deuxième gagne 16,32 mm/s, met 7,69 s et touche la première 17,69 s après son départ.",
+            "step": "Aucune source ne donne le rattrapage. Chaque bulle monte à sa vitesse depuis la buse, la deuxième Δt plus tard : z₁ = u₁t, z₂ = u₂(t − Δt). Elles se touchent quand z₁ − z₂ vaut la somme des rayons, (d₁ + d₂)/2."
+          },
+          "equal": {
+            "title": "Bulles de même taille : 126,6 mm d’écart",
+            "setting": "Deux bulles de 4 mm, à 10 s d’intervalle.",
+            "reads": "Datt et Elfring sur Stimson et Jeffery (1926) : deux sphères de même taille qui sédimentent l’une derrière l’autre dans un fluide newtonien vont à la même vitesse et gardent leur distance initiale. Steinberger, Pruppacher et Neiburger (1968) : à des nombres de Reynolds de 0,060 à 0,216, la sphère supérieure de deux sphères égales tombait plus vite que l’inférieure, contrairement à la théorie de Stimson et Jeffery.",
+            "why": "Vérifie que la page ne réunit pas des bulles de même taille : 130,6 mm entre leurs centres et 126,6 mm entre leurs surfaces quand la deuxième part, et tout autant quand la première arrive en haut. La page laisse de côté la traction entre les bulles ; selon la source, en écoulement rampant, elle ne change rien à la distance."
+          }
+        }
+      },
+      "symbols": {
+        "bubbles_W": "vitesse limite de la bulle",
+        "bubbles_R": "rayon de la bulle",
+        "bubbles_rho": "masse volumique de l’huile et de l’air",
+        "bubbles_mu": "viscosité de l’huile et de l’air",
+        "bubbles_muo": "viscosité de l’huile",
+        "bubbles_air": "pression de l’air, masse molaire de l’air, constante des gaz, température",
+        "bubbles_v": "vitesse limite, vers le haut",
+        "bubbles_rhopf": "masse volumique de la particule (l’air) et du fluide (l’huile)",
+        "bubbles_tau": "temps de démarrage",
+        "bubbles_d": "diamètre de la bulle",
+        "bubbles_nu": "viscosité cinématique de l’huile",
+        "bubbles_ub": "vitesse de la bulle et sa vitesse limite",
+        "bubbles_u": "vitesse de la bulle",
+        "bubbles_t": "temps depuis le lâcher",
+        "bubbles_CD": "coefficient de traînée",
+        "bubbles_Re": "nombre de Reynolds",
+        "bubbles_We": "nombre de Weber",
+        "bubbles_Rd": "rayon et diamètre de la bulle",
+        "bubbles_sigma": "tension superficielle de l’huile",
+        "bubbles_tc": "instant du contact, depuis le départ de la première bulle",
+        "bubbles_u12": "vitesses des deux bulles",
+        "bubbles_dt": "de combien la deuxième bulle part plus tard",
+        "bubbles_d12": "diamètres des deux bulles",
+        "bubbles_z": "hauteur des centres au-dessus de la buse"
+      }
+    }
+  }
+}
